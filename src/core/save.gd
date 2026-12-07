@@ -95,6 +95,19 @@ func record_quiz(topic: String, qid: String, ok: bool) -> void:
 	_dirty = true
 
 
+## True when at least 4 of the last 10 quiz answers exist and fewer than half were right.
+func struggling() -> bool:
+	var log: Array = d["qlog"]
+	if log.size() < 4:
+		return false
+	var n := mini(10, log.size())
+	var ok := 0
+	for i in n:
+		if log[log.size() - 1 - i]["ok"]:
+			ok += 1
+	return float(ok) / float(n) < 0.5
+
+
 func episode_done(id: String) -> bool:
 	return (d["done"] as Dictionary).has(id)
 

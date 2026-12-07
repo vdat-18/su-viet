@@ -182,6 +182,8 @@ func _max_hp() -> float:
 	var hp := 100.0 + Save.perm_level("hp") * 10.0 + float(mods["maxhp"])
 	if assist:
 		hp *= 1.4
+	elif Save.struggling():
+		hp *= 1.2  # adaptive: gentle help when recent quiz answers were mostly wrong
 	return hp
 
 
@@ -1266,8 +1268,15 @@ func _open_pause() -> void:
 
 func _open_quiz() -> void:
 	var qs: Array = Data.questions_for(str(ep["id"]))
-	var seen: Array = Save.get_v("qlog", []).map(func(x): return x["q"])
+	var qlog: Array = Save.get_v("qlog", [])
+	var seen: Array = qlog.map(func(x): return x["q"])
+	var last_ok := {}
+	for x in qlog:
+		last_ok[x["q"]] = x["ok"]
+	var missed := qs.filter(func(q): return last_ok.has(q["id"]) and not last_ok[q["id"]])
 	var pool := qs.filter(func(q): return not seen.has(q["id"]))
+	if not missed.is_empty() and (pool.is_empty() or randf() < 0.5):
+		pool = missed  # spaced repetition: revisit what the learner got wrong
 	if pool.is_empty():
 		pool = qs
 	if pool.is_empty():
@@ -1277,7 +1286,7 @@ func _open_quiz() -> void:
 	var panel: Control = load("res://src/ui/quiz_panel.gd").new()
 	panel.set("question", q)
 	panel.set("title_key", "quiz_tide_title")
-	panel.set("npc", "ong_thay")
+	panel.set("npc", "ong_thay" if str(ep["id"]) == "ep11_bachdang938" else "ong_su")
 	panel.connect("answered", func(ok: bool):
 		quiz_total += 1
 		if ok:
