@@ -1,0 +1,729 @@
+{
+ "id": "ep08_khuc",
+ "status": "draft",
+ "era": {
+  "vi": "Thời tự chủ",
+  "en": "The Autonomy Era"
+ },
+ "year": {
+  "vi": "905",
+  "en": "905"
+ },
+ "title": {
+  "vi": "Họ Khúc tự chủ",
+  "en": "The Khuc Family Takes Charge"
+ },
+ "blurb": {
+  "vi": "Năm 905, Khúc Thừa Dụ vào thành Đại La và tự xưng tiết độ sứ. Họ Khúc cai quản đất nước ba đời, đặt nền móng cho thời kỳ tự chủ.",
+  "en": "In 905 Khuc Thua Du entered the citadel of Dai La and took the title of governor. The Khuc family ruled for three generations and laid the groundwork for self-rule."
+ },
+ "objective": {
+  "vi": "Giữ vững thành Đại La và đánh bại thủ lĩnh quân cướp!",
+  "en": "Hold the citadel of Dai La and defeat the bandit chief!"
+ },
+ "art": {
+  "bg": "ep08_khuc_bg",
+  "card": "ep08_khuc_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "defend",
+  "modifier": "none",
+  "faction_color": "#5a5a2a",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 0,
+    "heavy": 0
+   },
+   {
+    "light": 3,
+    "archer": 2,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 2,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Thủ lĩnh quân cướp (hư cấu)",
+    "en": "Bandit chief (fictional)"
+   },
+   "hp": 500,
+   "escort": {
+    "light": 2
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep08_khuc_b1",
+   "who": "ong_su",
+   "text": {
+    "vi": "Đầu thế kỷ X, nhà Đường ở Trung Hoa suy yếu, đất nước loạn lạc. Quan lại nhà Đường cai quản vùng An Nam từ thành Đại La, tức Tống Bình, nay thuộc Hà Nội.",
+    "en": "In the early 10th century the Tang dynasty in China was weakening and the land was in turmoil. Tang officials governed Annam from the citadel of Dai La, also called Tong Binh, now part of Hanoi."
+   },
+   "unlock": [
+    "c08_background"
+   ]
+  },
+  {
+   "art": "ep08_khuc_b2",
+   "who": "ong_su",
+   "text": {
+    "vi": "Khúc Thừa Dụ là hào trưởng ở Hồng Châu, nay thuộc Hải Dương. Năm 905, được nhân dân ủng hộ, ông vào thành Đại La và tự xưng tiết độ sứ.",
+    "en": "Khuc Thua Du was a local chieftain in Hong Chau, now in Hai Duong. In 905, with the people's support, he entered the citadel of Dai La and took the title of tiet do su, or governor."
+   },
+   "unlock": [
+    "c08_khuc_thua_du"
+   ]
+  },
+  {
+   "art": "ep08_khuc_b3",
+   "who": "ong_su",
+   "text": {
+    "vi": "Triều Đường lúc ấy đã yếu nên công nhận ông, phong chức Đồng bình chương sự. Dù vậy, trên thực tế người Việt tự cai quản đất nước.",
+    "en": "The weakened Tang court recognised him and gave him the title Dong binh chuong su. In practice, though, the Viet governed themselves."
+   },
+   "unlock": [
+    "c08_tiet_do_su"
+   ]
+  },
+  {
+   "art": "ep08_khuc_b4",
+   "who": "mit",
+   "text": {
+    "vi": "Cháu là Mít, con nhà thợ gốm gần thành Đại La. Cháu giúp mang nước và báo tin cho lính gác. Cháu xin góp sức!",
+    "en": "I am Mit, a potter's child from near Dai La. I carry water and bring news to the guards. Let me help!"
+   },
+   "unlock": [
+    "c08_fiction"
+   ]
+  },
+  {
+   "art": "ep08_khuc_b5",
+   "who": "ong_su",
+   "text": {
+    "vi": "Năm 907 Khúc Thừa Dụ mất, con là Khúc Hạo nối quyền. Khúc Hạo muốn xây dựng bộ máy cai quản vững vàng, gần gũi với dân.",
+    "en": "In 907 Khuc Thua Du died and his son Khuc Hao took over. Khuc Hao wanted a steady government close to the people."
+   },
+   "unlock": [
+    "c08_khuc_hao"
+   ]
+  },
+  {
+   "art": "ep08_khuc_b6",
+   "who": "ong_su",
+   "text": {
+    "vi": "Đến lượt em! Giữ thành Đại La trước các toán cướp nhân lúc loạn lạc. Chúc em may mắn!",
+    "en": "Your turn! Hold the citadel of Dai La against bandit bands taking advantage of the chaos. Good luck!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep08_khuc_b7",
+   "who": "ong_su",
+   "text": {
+    "vi": "Khúc Hạo cho định lại thuế cho công bằng, bỏ lao dịch nặng nề và lập sổ hộ khẩu. Ông chia đất nước thành lộ, phủ, châu, giáp, xã để cai quản chặt chẽ.",
+    "en": "Khuc Hao made taxes fairer, ended heavy forced labour and set up household registers. He divided the land into lo, phu, chau, giap and xa to govern it closely."
+   },
+   "unlock": [
+    "c08_reforms"
+   ]
+  },
+  {
+   "art": "ep08_khuc_b8",
+   "who": "ong_su",
+   "text": {
+    "vi": "Năm 917 Khúc Thừa Mỹ nối quyền Khúc Hạo. Năm 930, quân Nam Hán, một nước ở phía nam Trung Hoa, tiến đánh, bắt Khúc Thừa Mỹ và chấm dứt thời họ Khúc.",
+    "en": "In 917 Khuc Thua My succeeded Khuc Hao. In 930 the army of Southern Han, a state in southern China, attacked, captured Khuc Thua My and ended the Khuc period."
+   },
+   "unlock": [
+    "c08_khuc_thua_my"
+   ]
+  },
+  {
+   "art": "ep08_khuc_b9",
+   "who": "ong_su",
+   "text": {
+    "vi": "Họ Khúc chưa xưng vua và vẫn nhận chức do triều phương Bắc phong. Nhưng nhiều sử gia coi đây là bước đầu giành quyền tự chủ, mở đường cho các chiến thắng sau này.",
+    "en": "The Khuc did not take the title of king and still accepted titles from northern courts. But many historians see this as a first step toward self-rule that paved the way for later victories."
+   },
+   "unlock": [
+    "c08_autonomy",
+    "c08_dates"
+   ]
+  },
+  {
+   "art": "ep08_khuc_b10",
+   "who": "ong_su",
+   "text": {
+    "vi": "Ít lâu sau, Dương Đình Nghệ đã đuổi quân Nam Hán khỏi thành. Hãy lật sang trang sau nhé!",
+    "en": "Not long after, Duong Dinh Nghe drove the Southern Han army out of the citadel. Turn the page!"
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Năm 905, Khúc Thừa Dụ vào Đại La và tự xưng tiết độ sứ.",
+   "en": "In 905, Khuc Thua Du entered Dai La and took the title of governor."
+  },
+  {
+   "vi": "Khúc Hạo cải cách: thuế công bằng, bỏ lao dịch nặng, lập sổ hộ khẩu, chia lộ phủ châu giáp xã.",
+   "en": "Khuc Hao reformed: fair taxes, less forced labour, household registers, and lo-phu-chau-giap-xa divisions."
+  },
+  {
+   "vi": "Năm 930, Nam Hán bắt Khúc Thừa Mỹ, chấm dứt thời họ Khúc.",
+   "en": "In 930 Southern Han captured Khuc Thua My, ending the Khuc period."
+  },
+  {
+   "vi": "Mít và các toán cướp trong game là hư cấu; năm 923 và 930 còn được các sách chép khác nhau.",
+   "en": "Mit and the bandits in the game are fiction; the years 923 and 930 are given differently in books."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Đặt quân gần cổng thành để chặn từng toán cướp.",
+   "en": "Keep your troops near the gate to block each bandit band."
+  },
+  {
+   "vi": "Cung thủ ở sau bức tường hạ địch từ xa. Đừng để chúng bị dồn vào.",
+   "en": "Archers behind the wall hit enemies from afar. Do not let them get cornered."
+  },
+  {
+   "vi": "Hạ lính hộ vệ trước khi tiến lên đánh thủ lĩnh.",
+   "en": "Defeat the escorts before pushing on to the chief."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "mit",
+    "name": {
+     "vi": "Mít",
+     "en": "Mit"
+    },
+    "text": {
+     "vi": "Có một toán nữa đang kéo đến! Giữ cổng nhé!",
+     "en": "Another band is coming! Hold the gate!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The Historian"
+    },
+    "text": {
+     "vi": "Thủ lĩnh quân cướp, một nhân vật hư cấu, kéo tới cửa thành.",
+     "en": "The bandit chief, a fictional character, approaches the gate."
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "mit",
+    "name": {
+     "vi": "Mít",
+     "en": "Mit"
+    },
+    "text": {
+     "vi": "Hắn đang nổi giận, đừng nao núng!",
+     "en": "He is angry, stay steady!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The Historian"
+    },
+    "text": {
+     "vi": "Thành Đại La được giữ vững!",
+     "en": "The citadel of Dai La is safe!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Thủ lĩnh quân cướp trong game đã bị đánh bại.",
+    "en": "The bandit chief in the game has been defeated."
+   },
+   "codex": "c08_fiction"
+  }
+ },
+ "codex": [
+  {
+   "id": "c08_background",
+   "kind": "true",
+   "title": {
+    "vi": "Nhà Đường suy yếu",
+    "en": "The Tang dynasty weakens"
+   },
+   "body": {
+    "vi": "Cuối thế kỷ IX đầu thế kỷ X, nhà Đường suy yếu và loạn lạc. Quan lại nhà Đường cai quản An Nam từ thành Đại La (Tống Bình), nay thuộc Hà Nội. Đó là cơ hội cho các hào trưởng địa phương.",
+    "en": "In the late 9th and early 10th centuries the Tang dynasty weakened and China fell into turmoil. Tang officials governed Annam from the citadel of Dai La (Tong Binh), now part of Hanoi. This gave local chieftains a chance."
+   },
+   "source": "Wikipedia vi: Họ Khúc; Wikipedia en: Khúc Thừa Dụ, Third Era of Northern Domination",
+   "vocab": [
+    {
+     "en": "turmoil",
+     "vi": "loạn lạc"
+    },
+    {
+     "en": "chieftain",
+     "vi": "hào trưởng"
+    }
+   ]
+  },
+  {
+   "id": "c08_khuc_thua_du",
+   "kind": "true",
+   "title": {
+    "vi": "Khúc Thừa Dụ",
+    "en": "Khuc Thua Du"
+   },
+   "body": {
+    "vi": "Khúc Thừa Dụ là hào trưởng ở Hồng Châu, nay thuộc Hải Dương. Năm 905, sau khi quan Đường bị loại bỏ, ông vào thành Đại La với sự ủng hộ của dân và tự xưng tiết độ sứ. Ông mất năm 907.",
+    "en": "Khuc Thua Du was a local chieftain of Hong Chau, now in Hai Duong. In 905, after the Tang governor was removed, he entered the citadel of Dai La with popular support and took the title tiet do su. He died in 907."
+   },
+   "source": "Wikipedia vi: Họ Khúc; Wikipedia en: Khúc Thừa Dụ; Dân Việt",
+   "vocab": [
+    {
+     "en": "popular support",
+     "vi": "sự ủng hộ của dân"
+    },
+    {
+     "en": "to enter",
+     "vi": "tiến vào"
+    }
+   ]
+  },
+  {
+   "id": "c08_tiet_do_su",
+   "kind": "true",
+   "title": {
+    "vi": "Tiết độ sứ",
+    "en": "Tiet do su"
+   },
+   "body": {
+    "vi": "Tiết độ sứ là chức quan đứng đầu một vùng, nắm cả quân sự và hành chính, do triều đình phong. Triều Đường suy yếu nên công nhận Khúc Thừa Dụ, dù thực quyền nằm trong tay người Việt.",
+    "en": "Tiet do su was the title of the head of a region, holding both military and civil power, normally granted by the court. The weak Tang court recognised Khuc Thua Du although real power lay with the Viet."
+   },
+   "source": "Wikipedia vi: Họ Khúc; Wikipedia en: Khúc Thừa Dụ",
+   "vocab": [
+    {
+     "en": "governor",
+     "vi": "tiết độ sứ"
+    },
+    {
+     "en": "to recognise",
+     "vi": "công nhận"
+    }
+   ]
+  },
+  {
+   "id": "c08_khuc_hao",
+   "kind": "true",
+   "title": {
+    "vi": "Khúc Hạo",
+    "en": "Khuc Hao"
+   },
+   "body": {
+    "vi": "Khúc Hạo nối chức cha năm 907. Các sử gia thường coi ông là nhà cải cách đầu tiên của thời tự chủ. Triều Hậu Lương, thay nhà Đường ở phương Bắc, cũng công nhận ông là tiết độ sứ. Ông mất năm 917.",
+    "en": "Khuc Hao took his father's post in 907. Historians often call him the first reformer of the autonomy era. The Later Liang dynasty, which replaced the Tang in the north, also recognised him as governor. He died in 917."
+   },
+   "source": "Wikipedia vi: Họ Khúc, Cải cách thời Khúc Hạo; Wikipedia en: Khúc Hạo",
+   "vocab": [
+    {
+     "en": "reformer",
+     "vi": "nhà cải cách"
+    },
+    {
+     "en": "to succeed",
+     "vi": "nối ngôi"
+    }
+   ]
+  },
+  {
+   "id": "c08_reforms",
+   "kind": "true",
+   "title": {
+    "vi": "Cải cách của Khúc Hạo",
+    "en": "Khuc Hao's reforms"
+   },
+   "body": {
+    "vi": "Khúc Hạo cho định thuế công bằng hơn, bỏ lao dịch nặng nề và lập sổ hộ khẩu. Ông chia nước thành lộ, phủ, châu, giáp và xã, đặt quan cai quản ở xã. Mục đích là quản lý chặt và gần dân.",
+    "en": "Khuc Hao set fairer taxes, ended heavy forced labour and made household registers. He divided the land into lo, phu, chau, giap and xa and appointed officials to each village. The aim was close, steady government."
+   },
+   "source": "Wikipedia vi: Cải cách thời Khúc Hạo, Họ Khúc",
+   "vocab": [
+    {
+     "en": "reform",
+     "vi": "cải cách"
+    },
+    {
+     "en": "household register",
+     "vi": "sổ hộ khẩu"
+    },
+    {
+     "en": "tax",
+     "vi": "thuế"
+    }
+   ]
+  },
+  {
+   "id": "c08_khuc_thua_my",
+   "kind": "true",
+   "title": {
+    "vi": "Khúc Thừa Mỹ và Nam Hán",
+    "en": "Khuc Thua My and Southern Han"
+   },
+   "body": {
+    "vi": "Khúc Thừa Mỹ nối quyền năm 917, xin Hậu Lương công nhận và gọi Nam Hán là ngụy đình. Quân Nam Hán đánh vào, bắt ông đưa về Phiên Ngung (Quảng Châu). Thời họ Khúc kết thúc, thường ghi là năm 930.",
+    "en": "Khuc Thua My took power in 917, sought recognition from Later Liang and called Southern Han an illegitimate court. Southern Han attacked and took him to Panyu (Guangzhou). The Khuc period ended, usually dated 930."
+   },
+   "source": "Wikipedia vi: Họ Khúc; Wikipedia en: Khúc Thừa Mỹ, Ngô dynasty",
+   "vocab": [
+    {
+     "en": "to capture",
+     "vi": "bắt giữ"
+    },
+    {
+     "en": "illegitimate",
+     "vi": "không chính thống"
+    }
+   ]
+  },
+  {
+   "id": "c08_dates",
+   "kind": "legend",
+   "title": {
+    "vi": "Điều còn tranh luận",
+    "en": "What is still debated"
+   },
+   "body": {
+    "vi": "Toàn thư và Cương mục ghi năm 923, các sử Trung Quốc cũ ghi 930; nhiều nhà sử học nghiêng về 930. Toàn thư không nhắc Khúc Thừa Dụ. Quan hệ Khúc Hạo, Khúc Thừa Mỹ là cha con hay anh em cũng được chép khác nhau.",
+    "en": "The Toan thu and Cuong muc say 923, older Chinese histories say 930; many historians favour 930. The Toan thu does not mention Khuc Thua Du. Whether Khuc Hao and Khuc Thua My were father and son or brothers is recorded differently."
+   },
+   "source": "Wikipedia vi: Họ Khúc; Wikipedia en: Khúc Thừa Mỹ, Khúc Hạo, Khúc clan",
+   "vocab": [
+    {
+     "en": "debated",
+     "vi": "còn tranh luận"
+    },
+    {
+     "en": "record",
+     "vi": "ghi chép"
+    }
+   ]
+  },
+  {
+   "id": "c08_autonomy",
+   "kind": "true",
+   "title": {
+    "vi": "Ý nghĩa của thời họ Khúc",
+    "en": "Why the Khuc period matters"
+   },
+   "body": {
+    "vi": "Họ Khúc cai quản ba đời. Họ chưa xưng vua và vẫn nhận chức do triều phương Bắc phong, nhưng thực tế tự quản lý đất nước. Nhiều sử gia xem đây là bước đầu của nền tự chủ, trước chiến thắng Bạch Đằng 938.",
+    "en": "The Khuc ruled for three generations. They did not take the title of king and still accepted titles from northern courts, but in practice they governed the land themselves. Many historians see this as an early step toward self-rule, before the Bach Dang victory of 938."
+   },
+   "source": "Wikipedia vi: Họ Khúc; Wikipedia en: Khúc clan, Third Era of Northern Domination",
+   "vocab": [
+    {
+     "en": "self-rule",
+     "vi": "tự chủ"
+    },
+    {
+     "en": "generation",
+     "vi": "thế hệ"
+    }
+   ]
+  },
+  {
+   "id": "c08_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Mít và quân cướp trong game",
+    "en": "Mit and the bandits in the game"
+   },
+   "body": {
+    "vi": "Mít, thủ lĩnh quân cướp và các toán cướp tấn công thành là hư cấu do trò chơi tạo ra. Không có tài liệu về những trận đánh đó. Chỉ các nhân vật Khúc Thừa Dụ, Khúc Hạo, Khúc Thừa Mỹ là có thật.",
+    "en": "Mit, the bandit chief and the bandit bands attacking the citadel are fictional, created by the game. There is no record of those fights. Only Khuc Thua Du, Khuc Hao and Khuc Thua My are real."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "bandit",
+     "vi": "kẻ cướp"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q08_01",
+   "topic": "ep08_khuc",
+   "q": {
+    "vi": "Ai tự xưng tiết độ sứ ở thành Đại La năm 905?",
+    "en": "Who took the title of tiet do su at Dai La citadel in 905?"
+   },
+   "choices": [
+    {
+     "vi": "Khúc Thừa Dụ",
+     "en": "Khuc Thua Du"
+    },
+    {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    },
+    {
+     "vi": "Lê Hoàn",
+     "en": "Le Hoan"
+    },
+    {
+     "vi": "Mai Thúc Loan",
+     "en": "Mai Thuc Loan"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Khúc Thừa Dụ là hào trưởng ở Hồng Châu.",
+    "en": "Khuc Thua Du was a chieftain of Hong Chau."
+   }
+  },
+  {
+   "id": "q08_02",
+   "topic": "ep08_khuc",
+   "q": {
+    "vi": "Khúc Thừa Dụ vào thành nào năm 905?",
+    "en": "Which citadel did Khuc Thua Du enter in 905?"
+   },
+   "choices": [
+    {
+     "vi": "Cổ Loa",
+     "en": "Co Loa"
+    },
+    {
+     "vi": "Đại La (Tống Bình)",
+     "en": "Dai La (Tong Binh)"
+    },
+    {
+     "vi": "Hoa Lư",
+     "en": "Hoa Lu"
+    },
+    {
+     "vi": "Vạn An",
+     "en": "Van An"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Đại La nay thuộc Hà Nội.",
+    "en": "Dai La is now part of Hanoi."
+   }
+  },
+  {
+   "id": "q08_03",
+   "topic": "ep08_khuc",
+   "q": {
+    "vi": "Khúc Thừa Dụ quê ở vùng nào?",
+    "en": "Where was Khuc Thua Du from?"
+   },
+   "choices": [
+    {
+     "vi": "Hoan Châu (Nghệ An)",
+     "en": "Hoan Chau (Nghe An)"
+    },
+    {
+     "vi": "Đường Lâm",
+     "en": "Duong Lam"
+    },
+    {
+     "vi": "Hồng Châu (nay thuộc Hải Dương)",
+     "en": "Hong Chau (now in Hai Duong)"
+    },
+    {
+     "vi": "Ái Châu",
+     "en": "Ai Chau"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Hồng Châu còn gọi là Chu Diên, nay thuộc Hải Dương.",
+    "en": "Hong Chau, also called Chu Dien, is now in Hai Duong."
+   }
+  },
+  {
+   "id": "q08_04",
+   "topic": "ep08_khuc",
+   "q": {
+    "vi": "Khúc Hạo đã làm gì để cai quản đất nước tốt hơn?",
+    "en": "What did Khuc Hao do to govern the land better?"
+   },
+   "choices": [
+    {
+     "vi": "Đóng cọc trên sông",
+     "en": "Planted stakes in rivers"
+    },
+    {
+     "vi": "Dời đô lên núi",
+     "en": "Moved the capital to the mountains"
+    },
+    {
+     "vi": "Đúc tiền vàng",
+     "en": "Minted gold coins"
+    },
+    {
+     "vi": "Định thuế công bằng, bỏ lao dịch nặng, lập sổ hộ khẩu",
+     "en": "Set fair taxes, ended heavy forced labour, made household registers"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Các cải cách này được xem là bước đầu của nền tự chủ.",
+    "en": "These reforms are seen as an early step of self-rule."
+   }
+  },
+  {
+   "id": "q08_05",
+   "topic": "ep08_khuc",
+   "q": {
+    "vi": "Ai nối chức tiết độ sứ sau Khúc Thừa Dụ năm 907?",
+    "en": "Who succeeded Khuc Thua Du as governor in 907?"
+   },
+   "choices": [
+    {
+     "vi": "Khúc Thừa Mỹ",
+     "en": "Khuc Thua My"
+    },
+    {
+     "vi": "Khúc Hạo",
+     "en": "Khuc Hao"
+    },
+    {
+     "vi": "Dương Đình Nghệ",
+     "en": "Duong Dinh Nghe"
+    },
+    {
+     "vi": "Kiều Công Tiễn",
+     "en": "Kieu Cong Tien"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Khúc Thừa Mỹ nối chức năm 917.",
+    "en": "Khuc Thua My took over in 917."
+   }
+  },
+  {
+   "id": "q08_06",
+   "topic": "ep08_khuc",
+   "q": {
+    "vi": "Nước nào đánh bắt Khúc Thừa Mỹ và chấm dứt thời họ Khúc?",
+    "en": "Which state attacked and captured Khuc Thua My, ending the Khuc period?"
+   },
+   "choices": [
+    {
+     "vi": "Nhà Tống",
+     "en": "The Song dynasty"
+    },
+    {
+     "vi": "Nhà Minh",
+     "en": "The Ming dynasty"
+    },
+    {
+     "vi": "Nam Hán",
+     "en": "Southern Han"
+    },
+    {
+     "vi": "Chăm Pa",
+     "en": "Champa"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Sự kiện này thường được ghi là năm 930.",
+    "en": "This event is usually dated 930."
+   }
+  },
+  {
+   "id": "q08_07",
+   "topic": "ep08_khuc",
+   "q": {
+    "vi": "'Reform' trong tiếng Việt nghĩa là gì?",
+    "en": "What is 'reform' in Vietnamese?"
+   },
+   "choices": [
+    {
+     "vi": "Cải cách",
+     "en": "A change made to improve something"
+    },
+    {
+     "vi": "Chiến tranh",
+     "en": "War"
+    },
+    {
+     "vi": "Bữa tiệc",
+     "en": "A feast"
+    },
+    {
+     "vi": "Con thuyền",
+     "en": "A boat"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Khúc Hạo được gọi là nhà cải cách.",
+    "en": "Khuc Hao is called a reformer."
+   }
+  },
+  {
+   "id": "q08_08",
+   "topic": "ep08_khuc",
+   "q": {
+    "vi": "Tiết độ sứ là chức quan như thế nào?",
+    "en": "What kind of post is a tiet do su?"
+   },
+   "choices": [
+    {
+     "vi": "Một loại nhà sư",
+     "en": "A kind of monk"
+    },
+    {
+     "vi": "Người lái đò",
+     "en": "A ferry pilot"
+    },
+    {
+     "vi": "Người thu thuế chợ",
+     "en": "A market tax collector"
+    },
+    {
+     "vi": "Người đứng đầu một vùng, nắm cả quân sự và hành chính",
+     "en": "The head of a region holding both military and civil power"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Chức này thường do triều đình phong.",
+    "en": "The post was normally granted by the court."
+   }
+  }
+ ]
+}

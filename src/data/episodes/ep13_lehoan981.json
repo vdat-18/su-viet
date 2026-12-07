@@ -1,0 +1,752 @@
+{
+ "id": "ep13_lehoan981",
+ "status": "draft",
+ "era": {
+  "vi": "Thời Đinh – Tiền Lê",
+  "en": "The Dinh and Early Le Dynasties"
+ },
+ "year": {
+  "vi": "981",
+  "en": "981"
+ },
+ "title": {
+  "vi": "Lê Hoàn đánh Tống 981",
+  "en": "Le Hoan Against the Song, 981"
+ },
+ "blurb": {
+  "vi": "Năm 980, Lê Hoàn lên ngôi, lập nhà Tiền Lê. Năm 981, quân Tống tiến vào Đại Cồ Việt theo đường thủy và đường bộ, nhưng bị đánh bại.",
+  "en": "In 980 Le Hoan took the throne and founded the Early Le dynasty. In 981 the Song army invaded Dai Co Viet by river and by land, but was defeated."
+ },
+ "objective": {
+  "vi": "Nhử hạm đội Tống vào sông và hạ chủ tướng Hầu Nhân Bảo!",
+  "en": "Lure the Song fleet up the river and defeat their commander Hou Renbao!"
+ },
+ "art": {
+  "bg": "ep13_lehoan981_bg",
+  "card": "ep13_lehoan981_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "water",
+  "objective": "boss",
+  "modifier": "none",
+  "faction_color": "#9a2a2a",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 1,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 2,
+    "heavy": 2
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 3
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Hầu Nhân Bảo (chủ tướng quân Tống)",
+    "en": "Hou Renbao (Song commander)"
+   },
+   "hp": 700,
+   "escort": {
+    "light": 2,
+    "heavy": 1
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep13_lehoan981_b1",
+   "who": "ong_su",
+   "text": {
+    "vi": "Tháng 10 năm 979, Đinh Tiên Hoàng mất. Con ông là Đinh Toàn mới năm sáu tuổi nối ngôi. Lê Hoàn, người giữ chức Thập đạo tướng quân, đứng ra phụ chính.",
+    "en": "In October 979 Dinh Tien Hoang died. His young son Dinh Toan, aged five or six, took the throne. Le Hoan, who held the post of Thap dao tuong quan, acted as regent."
+   },
+   "unlock": [
+    "c13_background"
+   ]
+  },
+  {
+   "art": "ep13_lehoan981_b2",
+   "who": "ong_su",
+   "text": {
+    "vi": "Thấy triều đình non yếu, nhà Tống ở Trung Hoa chuẩn bị đem quân sang. Năm 980, Thái hậu Dương Vân Nga cùng các tướng lĩnh tôn Lê Hoàn lên ngôi. Nhà Tiền Lê bắt đầu.",
+    "en": "Seeing a weak court, the Song dynasty of China prepared to send an army. In 980 the Queen Mother Duong Van Nga and the generals raised Le Hoan to the throne. The Early Le dynasty began."
+   },
+   "unlock": [
+    "c13_throne",
+    "c13_song_plan"
+   ]
+  },
+  {
+   "art": "ep13_lehoan981_b3",
+   "who": "ong_su",
+   "text": {
+    "vi": "Đầu năm 981, quân Tống do Hầu Nhân Bảo chỉ huy tiến vào theo hai đường: bộ binh đi đường bộ, hạm đội đi theo đường thủy vào sông Bạch Đằng.",
+    "en": "In early 981 the Song army under Hou Renbao advanced along two routes: infantry by land, and a fleet by water up the Bach Dang River."
+   },
+   "unlock": [
+    "c13_routes"
+   ]
+  },
+  {
+   "art": "ep13_lehoan981_b4",
+   "who": "tep",
+   "text": {
+    "vi": "Cháu là Tép, con nhà chài ở cửa sông. Cháu thuộc từng ngách sông. Cháu xin dẫn thuyền nhẹ nhử giặc!",
+    "en": "I am Tep, a fisher's child at the river mouth. I know every channel. Let me lead the light boats to lure the enemy!"
+   },
+   "unlock": [
+    "c13_fiction"
+   ]
+  },
+  {
+   "art": "ep13_lehoan981_b5",
+   "who": "ong_su",
+   "text": {
+    "vi": "Lúc đầu, quân ta gặp bất lợi trên sông Bạch Đằng và phải lui. Nhưng Lê Hoàn tiếp tục chuẩn bị để phản công.",
+    "en": "At first our forces were at a disadvantage on the Bach Dang River and fell back. But Le Hoan went on preparing to strike back."
+   },
+   "unlock": [
+    "c13_bach_dang"
+   ]
+  },
+  {
+   "art": "ep13_lehoan981_b6",
+   "who": "ong_su",
+   "text": {
+    "vi": "Đến lượt em! Nhử thuyền Tống vào sâu trong sông rồi hạ chủ tướng Hầu Nhân Bảo. Chúc em may mắn!",
+    "en": "Your turn! Lure the Song ships deep into the river and defeat Commander Hou Renbao. Good luck!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep13_lehoan981_b7",
+   "who": "ong_su",
+   "text": {
+    "vi": "Sử Tống chép rằng Lê Hoàn giả vờ xin hàng để quân Tống chủ quan. Cuối tháng 4 năm 981 quân Tống bại trận, Hầu Nhân Bảo bị giết. Các sách chép nơi ông mất khác nhau.",
+    "en": "Song records say Le Hoan pretended to surrender so that the Song grew careless. In late April 981 the Song were beaten and Hou Renbao was killed. Books differ on where he died."
+   },
+   "unlock": [
+    "c13_hau_nhan_bao"
+   ]
+  },
+  {
+   "art": "ep13_lehoan981_b8",
+   "who": "ong_su",
+   "text": {
+    "vi": "Các sách cũ nhắc đến trận phục kích ở Chi Lăng, nơi một đạo quân Tống trên đường bộ bị đánh tan. Các nhà nghiên cứu vẫn bàn cãi về địa điểm chính xác.",
+    "en": "Older books mention an ambush at Chi Lang, where a Song force on the land route was broken. Researchers still debate the exact locations."
+   },
+   "unlock": [
+    "c13_chi_lang"
+   ]
+  },
+  {
+   "art": "ep13_lehoan981_b9",
+   "who": "ong_su",
+   "text": {
+    "vi": "Quân Tống rút lui. Sau chiến thắng, Lê Hoàn trả lại các tướng Tống bị bắt, xin nối lại quan hệ. Năm 990 sứ Tống sang nước ta, Lê Hoàn ra đón.",
+    "en": "The Song withdrew. After the victory Le Hoan returned the captured Song generals and asked to renew relations. In 990 a Song envoy came to our land and Le Hoan received him."
+   },
+   "unlock": [
+    "c13_aftermath"
+   ]
+  },
+  {
+   "art": "ep13_lehoan981_b10",
+   "who": "ong_su",
+   "text": {
+    "vi": "Một số bài viết nói Lê Hoàn dùng lại cọc ngầm của Ngô Quyền ở Bạch Đằng. Điều này chưa chắc chắn, nên em hãy xem thẻ ghi chú nhé!",
+    "en": "Some writers say Le Hoan reused Ngo Quyen's hidden stakes at Bach Dang. This is not certain, so check the codex card!"
+   },
+   "unlock": [
+    "c13_stakes_disputed"
+   ]
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Năm 979 Đinh Tiên Hoàng mất; năm 980 Lê Hoàn được tôn lên ngôi, lập nhà Tiền Lê.",
+   "en": "In 979 Dinh Tien Hoang died; in 980 Le Hoan was raised to the throne, founding the Early Le dynasty."
+  },
+  {
+   "vi": "Năm 981 quân Tống do Hầu Nhân Bảo chỉ huy tiến vào theo đường thủy và đường bộ.",
+   "en": "In 981 the Song army under Hou Renbao advanced by water and by land."
+  },
+  {
+   "vi": "Quân Tống bị đánh bại, Hầu Nhân Bảo bị giết, quân Tống rút lui.",
+   "en": "The Song were defeated, Hou Renbao was killed and the Song withdrew."
+  },
+  {
+   "vi": "Tép là nhân vật hư cấu; nơi mất của Hầu Nhân Bảo và địa điểm Chi Lăng còn tranh luận.",
+   "en": "Tep is fiction; where Hou Renbao died and the location of Chi Lang are still debated."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Thuyền nhẹ chạy nhanh, hãy dùng chúng nhử thuyền nặng vào sâu.",
+   "en": "Light boats are fast, use them to lure heavy ones deeper."
+  },
+  {
+   "vi": "Cung thủ địch bắn từ xa, hãy áp sát nhanh để chặn chúng.",
+   "en": "Enemy archers shoot from afar, close in quickly to stop them."
+  },
+  {
+   "vi": "Đừng lao thẳng vào tướng Hầu Nhân Bảo. Hạ lính hộ vệ trước.",
+   "en": "Do not charge Commander Hou Renbao head-on. Defeat his escorts first."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "tep",
+    "name": {
+     "vi": "Tép",
+     "en": "Tep"
+    },
+    "text": {
+     "vi": "Hạm đội Tống đang tới gần! Chuẩn bị nhử chúng!",
+     "en": "The Song fleet is coming close! Get ready to lure them!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The Historian"
+    },
+    "text": {
+     "vi": "Chủ tướng Hầu Nhân Bảo của quân Tống tiến vào sông.",
+     "en": "The Song commander Hou Renbao sails into the river."
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "tep",
+    "name": {
+     "vi": "Tép",
+     "en": "Tep"
+    },
+    "text": {
+     "vi": "Thuyền lớn đang rối loạn rồi! Đánh tiếp!",
+     "en": "The big ships are in disorder! Keep attacking!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The Historian"
+    },
+    "text": {
+     "vi": "Quân Tống bại trận! Đại Cồ Việt giữ vững bờ cõi!",
+     "en": "The Song army is beaten! Dai Co Viet holds its land!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Chủ tướng Hầu Nhân Bảo đã bị đánh bại.",
+    "en": "Commander Hou Renbao has been defeated."
+   },
+   "codex": "c13_hau_nhan_bao"
+  }
+ },
+ "codex": [
+  {
+   "id": "c13_background",
+   "kind": "true",
+   "title": {
+    "vi": "Sau Đinh Tiên Hoàng",
+    "en": "After Dinh Tien Hoang"
+   },
+   "body": {
+    "vi": "Tháng 10 năm 979, Đinh Tiên Hoàng và con là Đinh Liễn bị giết trong cung. Sử chính thống chép thủ phạm là Đỗ Thích, một số nhà sử học nghi ngờ. Đinh Toàn còn nhỏ nối ngôi, Lê Hoàn làm phụ chính.",
+    "en": "In October 979 Dinh Tien Hoang and his son Dinh Lien were killed in the palace. The official account blames Do Thich, which some historians doubt. The young Dinh Toan took the throne with Le Hoan as regent."
+   },
+   "source": "Wikipedia vi: Đinh Tiên Hoàng; Wikipedia en: Song–Đại Cồ Việt war",
+   "vocab": [
+    {
+     "en": "regent",
+     "vi": "người phụ chính"
+    },
+    {
+     "en": "heir",
+     "vi": "người nối ngôi"
+    }
+   ]
+  },
+  {
+   "id": "c13_throne",
+   "kind": "true",
+   "title": {
+    "vi": "Lê Hoàn lên ngôi",
+    "en": "Le Hoan takes the throne"
+   },
+   "body": {
+    "vi": "Năm 980, trước nguy cơ quân Tống kéo sang, Thái hậu Dương Vân Nga và các tướng lĩnh tôn Lê Hoàn lên ngôi vua. Từ đó bắt đầu nhà Tiền Lê. Từ năm 971 ông đã giữ chức Thập đạo tướng quân.",
+    "en": "In 980, facing the threat of a Song attack, Queen Mother Duong Van Nga and the generals raised Le Hoan to king. This began the Early Le dynasty. From 971 he had held the post of Thap dao tuong quan."
+   },
+   "source": "Khoa Lịch sử, ĐH KHXH&NV (Trần Bá Chí); Wikipedia en: Song–Đại Cồ Việt war",
+   "vocab": [
+    {
+     "en": "queen mother",
+     "vi": "thái hậu"
+    },
+    {
+     "en": "to raise to the throne",
+     "vi": "tôn lên ngôi"
+    }
+   ]
+  },
+  {
+   "id": "c13_song_plan",
+   "kind": "true",
+   "title": {
+    "vi": "Kế hoạch của nhà Tống",
+    "en": "The Song plan"
+   },
+   "body": {
+    "vi": "Năm 980 vua Tống Thái Tông ra lệnh tiến quân; Hầu Nhân Bảo giữ chức chủ tướng. Nhà Tống nói là để trừ mối nguy cho vua nhỏ, nhưng mục đích chính là đánh chiếm Hoa Lư, kinh đô Đại Cồ Việt.",
+    "en": "In 980 Emperor Taizong of Song ordered an advance, with Hou Renbao as chief commander. Song claimed it was to remove threats to the child ruler, but the real aim was to take Hoa Lu, the capital of Dai Co Viet."
+   },
+   "source": "Khoa Lịch sử ĐH KHXH&NV (Trần Bá Chí); Wikipedia en: Song–Đại Cồ Việt war",
+   "vocab": [
+    {
+     "en": "commander",
+     "vi": "chủ tướng"
+    },
+    {
+     "en": "to advance",
+     "vi": "tiến quân"
+    }
+   ]
+  },
+  {
+   "id": "c13_routes",
+   "kind": "true",
+   "title": {
+    "vi": "Hai đường tiến quân",
+    "en": "Two routes of attack"
+   },
+   "body": {
+    "vi": "Quân Tống tiến theo hai đường: bộ binh đi đường bộ, thủy binh đi đường thủy vào sông Bạch Đằng. Các sách chép tuyến đường bộ khác nhau. Hai bên đánh nhau từ đầu năm 981.",
+    "en": "The Song advanced by two routes: infantry by land and a fleet by water into the Bach Dang River. Books describe the land route differently. Fighting began in early 981."
+   },
+   "source": "Wikipedia en: Song–Đại Cồ Việt war; Người Kể Sử; lichsuvietnam.org",
+   "vocab": [
+    {
+     "en": "route",
+     "vi": "tuyến đường"
+    },
+    {
+     "en": "infantry",
+     "vi": "bộ binh"
+    }
+   ]
+  },
+  {
+   "id": "c13_bach_dang",
+   "kind": "true",
+   "title": {
+    "vi": "Bạch Đằng năm 981",
+    "en": "Bach Dang in 981"
+   },
+   "body": {
+    "vi": "Ngày 24-1-981 hạm đội Tống vào sông Bạch Đằng. Phần lớn sách cho rằng quân ta lúc đầu thất thế. Theo các nghiên cứu hiện đại, ngày 28-4-981 diễn ra trận quyết chiến cuối cùng. Các sử cũ không chép rõ trận này.",
+    "en": "On 24 January 981 the Song fleet entered the Bach Dang River. Most books say our side was at first at a disadvantage. According to modern studies, the decisive battle took place on 28 April 981. The older chronicles do not record this battle clearly."
+   },
+   "source": "Khoa Lịch sử ĐH KHXH&NV (Trần Bá Chí); Người Kể Sử; Wikipedia vi: Chiến tranh Tống–Đại Cồ Việt",
+   "vocab": [
+    {
+     "en": "fleet",
+     "vi": "hạm đội"
+    },
+    {
+     "en": "decisive",
+     "vi": "quyết định"
+    }
+   ]
+  },
+  {
+   "id": "c13_chi_lang",
+   "kind": "true",
+   "title": {
+    "vi": "Chi Lăng",
+    "en": "Chi Lang"
+   },
+   "body": {
+    "vi": "Đại Việt sử ký toàn thư và nhiều sách phổ thông nhắc đến Chi Lăng, ải ở vùng Lạng Sơn, như nơi quân ta phục kích quân Tống trên đường bộ. Một số nhà nghiên cứu cho rằng địa danh bị hiểu sai. Đây là điểm còn tranh luận.",
+    "en": "The Dai Viet su ky toan thu and many popular books mention Chi Lang, a pass in the Lang Son area, as where our forces ambushed the Song on the land route. Some researchers think the place name was misread. This is still debated."
+   },
+   "source": "Wikipedia vi: Chiến tranh Tống–Đại Cồ Việt; Wikipedia en: Song–Đại Cồ Việt war; Người Kể Sử",
+   "vocab": [
+    {
+     "en": "ambush",
+     "vi": "phục kích"
+    },
+    {
+     "en": "pass",
+     "vi": "ải, đèo"
+    }
+   ]
+  },
+  {
+   "id": "c13_hau_nhan_bao",
+   "kind": "true",
+   "title": {
+    "vi": "Hầu Nhân Bảo",
+    "en": "Hou Renbao"
+   },
+   "body": {
+    "vi": "Hầu Nhân Bảo là chủ tướng quân Tống và bị giết trong cuộc kháng chiến này. Các sách chép nơi ông chết khác nhau: Chi Lăng theo sử cũ, Bạch Đằng theo nhiều nghiên cứu mới. Sử Tống chép Lê Hoàn giả vờ xin hàng để quân Tống chủ quan.",
+    "en": "Hou Renbao was the Song chief commander and was killed in this war. Books differ on where he died: Chi Lang in older histories, Bach Dang in many newer studies. Song records say Le Hoan feigned surrender so that the Song grew careless."
+   },
+   "source": "Wikipedia en: Song–Đại Cồ Việt war; Khoa Lịch sử ĐH KHXH&NV; Wikipedia vi: Chiến tranh Tống–Đại Cồ Việt",
+   "vocab": [
+    {
+     "en": "to feign",
+     "vi": "giả vờ"
+    },
+    {
+     "en": "surrender",
+     "vi": "đầu hàng"
+    }
+   ]
+  },
+  {
+   "id": "c13_aftermath",
+   "kind": "true",
+   "title": {
+    "vi": "Sau chiến thắng",
+    "en": "After the victory"
+   },
+   "body": {
+    "vi": "Quân Tống rút lui vào tháng 4 năm 981. Lê Hoàn trả lại hai tướng Tống bị bắt, xin nối lại quan hệ và nhà Tống đồng ý. Năm 990 sứ Tống sang nước ta, Lê Hoàn ra tận ngoài thành đón.",
+    "en": "The Song withdrew in April 981. Le Hoan returned two captured Song generals and asked to renew relations, and the Song agreed. In 990 a Song envoy came to our land and Le Hoan went outside the city to receive him."
+   },
+   "source": "Wikipedia en: Song–Đại Cồ Việt war; Khoa Lịch sử ĐH KHXH&NV (Trần Bá Chí)",
+   "vocab": [
+    {
+     "en": "envoy",
+     "vi": "sứ giả"
+    },
+    {
+     "en": "to renew",
+     "vi": "nối lại"
+    }
+   ]
+  },
+  {
+   "id": "c13_stakes_disputed",
+   "kind": "legend",
+   "title": {
+    "vi": "Cọc ngầm năm 981?",
+    "en": "Hidden stakes in 981?"
+   },
+   "body": {
+    "vi": "Một số bài viết cho rằng Lê Hoàn dùng lại cọc ngầm của Ngô Quyền trên sông Bạch Đằng. Các sử cũ không chép rõ, và các nhà nghiên cứu vẫn tranh luận, nên không thể khẳng định là chuyện chắc chắn.",
+    "en": "Some writers say Le Hoan reused Ngo Quyen's hidden stakes on the Bach Dang River. Older chronicles do not record it clearly and researchers still debate it, so it cannot be called certain."
+   },
+   "source": "Báo Dân Việt; Người Kể Sử; Wikipedia vi: Chiến tranh Tống–Đại Cồ Việt",
+   "vocab": [
+    {
+     "en": "stakes",
+     "vi": "cọc"
+    },
+    {
+     "en": "debate",
+     "vi": "tranh luận"
+    }
+   ]
+  },
+  {
+   "id": "c13_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Tép và các trận đánh trong game",
+    "en": "Tep and the fights in the game"
+   },
+   "body": {
+    "vi": "Tép là nhân vật do trò chơi tạo ra, không có trong sử sách. Trận đánh trên sông trong game là sự đơn giản hóa; thuyền, vũ khí và đội hình lấy cảm hứng từ tranh dân gian chứ không phải bản tái hiện chính xác.",
+    "en": "Tep is a character created by the game and is not in the history books. The river battle in the game is a simplification; the boats, weapons and formations are inspired by folk art, not an accurate reconstruction."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "simplification",
+     "vi": "sự đơn giản hóa"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q13_01",
+   "topic": "ep13_lehoan981",
+   "q": {
+    "vi": "Ai được tôn lên ngôi vua năm 980, lập nhà Tiền Lê?",
+    "en": "Who was raised to the throne in 980, founding the Early Le dynasty?"
+   },
+   "choices": [
+    {
+     "vi": "Lê Hoàn",
+     "en": "Le Hoan"
+    },
+    {
+     "vi": "Đinh Toàn",
+     "en": "Dinh Toan"
+    },
+    {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    },
+    {
+     "vi": "Lý Thái Tổ",
+     "en": "Ly Thai To"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Lê Hoàn khi đó giữ chức Thập đạo tướng quân và phụ chính.",
+    "en": "Le Hoan then held the post of Thap dao tuong quan and was regent."
+   }
+  },
+  {
+   "id": "q13_02",
+   "topic": "ep13_lehoan981",
+   "q": {
+    "vi": "Ai cùng các tướng lĩnh tôn Lê Hoàn lên ngôi?",
+    "en": "Who, together with the generals, raised Le Hoan to the throne?"
+   },
+   "choices": [
+    {
+     "vi": "Bà Triệu",
+     "en": "Lady Trieu"
+    },
+    {
+     "vi": "Thái hậu Dương Vân Nga",
+     "en": "Queen Mother Duong Van Nga"
+    },
+    {
+     "vi": "Hai Bà Trưng",
+     "en": "The Trung Sisters"
+    },
+    {
+     "vi": "Thái hậu Dương Tam Kha",
+     "en": "Queen Mother Duong Tam Kha"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Dương Vân Nga là thái hậu của triều Đinh.",
+    "en": "Duong Van Nga was the queen mother of the Dinh court."
+   }
+  },
+  {
+   "id": "q13_03",
+   "topic": "ep13_lehoan981",
+   "q": {
+    "vi": "Ai là chủ tướng quân Tống sang đánh Đại Cồ Việt năm 981?",
+    "en": "Who was the chief commander of the Song army that attacked Dai Co Viet in 981?"
+   },
+   "choices": [
+    {
+     "vi": "Lưu Hoằng Tháo",
+     "en": "Liu Hongcao"
+    },
+    {
+     "vi": "Mã Viện",
+     "en": "Ma Yuan"
+    },
+    {
+     "vi": "Hầu Nhân Bảo",
+     "en": "Hou Renbao"
+    },
+    {
+     "vi": "Dương Tư Húc",
+     "en": "Yang Zixu"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Lưu Hoằng Tháo là tướng Nam Hán năm 938; Mã Viện là tướng Hán; Dương Tư Húc là tướng Đường.",
+    "en": "Liu Hongcao was a Southern Han commander in 938; Ma Yuan was Han; Yang Zixu was Tang."
+   }
+  },
+  {
+   "id": "q13_04",
+   "topic": "ep13_lehoan981",
+   "q": {
+    "vi": "Cuộc kháng chiến chống Tống của Lê Hoàn diễn ra vào năm nào?",
+    "en": "In which year was Le Hoan's war against the Song?"
+   },
+   "choices": [
+    {
+     "vi": "938",
+     "en": "938"
+    },
+    {
+     "vi": "1077",
+     "en": "1077"
+    },
+    {
+     "vi": "1288",
+     "en": "1288"
+    },
+    {
+     "vi": "981",
+     "en": "981"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Năm 1077 là cuộc kháng chiến chống Tống thời Lý.",
+    "en": "1077 was the war against the Song under the Ly dynasty."
+   }
+  },
+  {
+   "id": "q13_05",
+   "topic": "ep13_lehoan981",
+   "q": {
+    "vi": "Hạm đội Tống tiến vào Đại Cồ Việt theo con sông nào?",
+    "en": "Up which river did the Song fleet sail into Dai Co Viet?"
+   },
+   "choices": [
+    {
+     "vi": "Sông Hồng",
+     "en": "The Red River"
+    },
+    {
+     "vi": "Sông Bạch Đằng",
+     "en": "The Bach Dang River"
+    },
+    {
+     "vi": "Sông Mê Kông",
+     "en": "The Mekong River"
+    },
+    {
+     "vi": "Sông Hương",
+     "en": "The Perfume River"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Bạch Đằng cũng là nơi diễn ra trận đánh năm 938.",
+    "en": "Bach Dang was also the site of the battle in 938."
+   }
+  },
+  {
+   "id": "q13_06",
+   "topic": "ep13_lehoan981",
+   "q": {
+    "vi": "Sử cũ nhắc đến trận phục kích quân Tống ở đâu, dù địa điểm còn tranh luận?",
+    "en": "Where do older histories place the ambush of the Song, though the location is debated?"
+   },
+   "choices": [
+    {
+     "vi": "Hoa Lư",
+     "en": "Hoa Lu"
+    },
+    {
+     "vi": "Cổ Loa",
+     "en": "Co Loa"
+    },
+    {
+     "vi": "Chi Lăng",
+     "en": "Chi Lang"
+    },
+    {
+     "vi": "Vạn An",
+     "en": "Van An"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Chi Lăng là ải ở vùng Lạng Sơn.",
+    "en": "Chi Lang is a pass in the Lang Son area."
+   }
+  },
+  {
+   "id": "q13_07",
+   "topic": "ep13_lehoan981",
+   "q": {
+    "vi": "Sau chiến thắng, Lê Hoàn làm gì với các tướng Tống bị bắt?",
+    "en": "After the victory, what did Le Hoan do with the captured Song generals?"
+   },
+   "choices": [
+    {
+     "vi": "Giữ làm tướng của mình",
+     "en": "Kept them as his own generals"
+    },
+    {
+     "vi": "Đưa lên núi",
+     "en": "Sent them to the mountains"
+    },
+    {
+     "vi": "Bán cho Chăm Pa",
+     "en": "Sold them to Champa"
+    },
+    {
+     "vi": "Trả lại họ và xin nối lại quan hệ",
+     "en": "Returned them and asked to renew relations"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Năm 990 sứ Tống sang nước ta.",
+    "en": "In 990 a Song envoy came to our land."
+   }
+  },
+  {
+   "id": "q13_08",
+   "topic": "ep13_lehoan981",
+   "q": {
+    "vi": "'Ambush' trong tiếng Việt là gì?",
+    "en": "What is 'ambush' in Vietnamese?"
+   },
+   "choices": [
+    {
+     "vi": "Phục kích",
+     "en": "A surprise attack from a hiding place"
+    },
+    {
+     "vi": "Đàm phán",
+     "en": "Negotiation"
+    },
+    {
+     "vi": "Lễ cưới",
+     "en": "A wedding"
+    },
+    {
+     "vi": "Mùa gặt",
+     "en": "Harvest"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Phục kích là mai phục rồi đánh bất ngờ.",
+    "en": "An ambush is hiding and then attacking by surprise."
+   }
+  }
+ ]
+}

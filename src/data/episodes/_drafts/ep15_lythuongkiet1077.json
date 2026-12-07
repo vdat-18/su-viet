@@ -1,0 +1,762 @@
+{
+ "id": "ep15_lythuongkiet1077",
+ "status": "draft",
+ "era": {
+  "vi": "Thời Lý",
+  "en": "The Ly Dynasty"
+ },
+ "year": {
+  "vi": "1075–1077",
+  "en": "1075–1077"
+ },
+ "title": {
+  "vi": "Lý Thường Kiệt và sông Như Nguyệt",
+  "en": "Ly Thuong Kiet and the Nhu Nguyet River"
+ },
+ "blurb": {
+  "vi": "Năm 1075 Lý Thường Kiệt chủ động đánh sang đất Tống để chặn mũi nhọn của giặc. Đầu năm 1077 ông lập phòng tuyến trên sông Như Nguyệt, chặn đứng quân Tống do Quách Quỳ chỉ huy.",
+  "en": "In 1075 Ly Thuong Kiet struck first across the border to blunt the Song threat. In early 1077 he held a defence line on the Nhu Nguyet River and stopped the Song army led by Guo Kui."
+ },
+ "objective": {
+  "vi": "Giữ vững phòng tuyến sông Như Nguyệt và hạ tướng Quách Quỳ!",
+  "en": "Hold the Nhu Nguyet river line and defeat Commander Guo Kui!"
+ },
+ "art": {
+  "bg": "ep15_lythuongkiet1077_bg",
+  "card": "ep15_lythuongkiet1077_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "water",
+  "objective": "boss",
+  "modifier": "none",
+  "faction_color": "#b83a2e",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 1,
+    "heavy": 0
+   },
+   {
+    "light": 3,
+    "archer": 3,
+    "heavy": 2
+   },
+   {
+    "light": 4,
+    "archer": 4,
+    "heavy": 3
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Quách Quỳ",
+    "en": "Guo Kui"
+   },
+   "hp": 600,
+   "escort": {
+    "light": 2
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep15_lythuongkiet1077_b1",
+   "who": "ong_su",
+   "unlock": [
+    "c15_background",
+    "c15_ly_thuong_kiet"
+   ],
+   "text": {
+    "vi": "Giữa thế kỷ 11, nhà Lý trị vì ở Thăng Long. Vua Lý Nhân Tông lên ngôi từ năm 1072 khi còn nhỏ. Thái úy Lý Thường Kiệt là vị tướng lớn lo việc quân. Phía bắc, nhà Tống đang chuẩn bị đánh nước ta.",
+    "en": "In the mid-11th century the Ly dynasty ruled from Thang Long. King Ly Nhan Tong took the throne in 1072 while still young. Grand Marshal Ly Thuong Kiet was the great general in charge of the army. To the north, the Song state was preparing to attack us."
+   }
+  },
+  {
+   "art": "ep15_lythuongkiet1077_b2",
+   "who": "ong_su",
+   "unlock": [
+    "c15_tien_phat"
+   ],
+   "text": {
+    "vi": "Lý Thường Kiệt chủ trương tiên phát chế nhân: chờ giặc đến thì không bằng đánh trước để chặn mũi nhọn của chúng. Đây là cách phòng thủ chủ động.",
+    "en": "Ly Thuong Kiet held to the idea of tien phat che nhan: waiting for the enemy to arrive is worse than striking first to blunt its edge. It was a way of defending actively."
+   }
+  },
+  {
+   "art": "ep15_lythuongkiet1077_b3",
+   "who": "ong_su",
+   "unlock": [
+    "c15_ung_chau"
+   ],
+   "text": {
+    "vi": "Cuối năm 1075, quân ta tiến đánh các châu Khâm, Liêm và Ung Châu của nhà Tống. Ung Châu bị vây hơn bốn mươi ngày rồi thất thủ vào đầu năm 1076. Sau đó quân ta rút về nước chuẩn bị phòng thủ.",
+    "en": "In late 1075 our forces attacked the Song prefectures of Kham, Liem and Ung. Ung Chau was besieged for over forty days and fell in early 1076. Our army then withdrew home to prepare its defence."
+   }
+  },
+  {
+   "art": "ep15_lythuongkiet1077_b4",
+   "who": "be_mo",
+   "unlock": [
+    "c15_fiction"
+   ],
+   "text": {
+    "vi": "Cháu là Mơ, người đưa tin của trại quân bên sông. Cháu chạy rất nhanh và biết lối tắt qua bãi lau. Cháu sẽ báo cho các bạn mỗi khi giặc sang sông!",
+    "en": "I am Mo, a messenger of the riverside camp. I run fast and know the shortcuts through the reeds. I will warn you whenever the enemy tries to cross!"
+   }
+  },
+  {
+   "art": "ep15_lythuongkiet1077_b5",
+   "who": "ong_su",
+   "unlock": [
+    "c15_line"
+   ],
+   "text": {
+    "vi": "Đầu năm 1077, quân Tống do Quách Quỳ chỉ huy kéo đến bờ bắc sông Như Nguyệt, nay là sông Cầu. Lý Thường Kiệt đã dựng phòng tuyến dọc bờ nam với lũy đất và hàng rào tre.",
+    "en": "In early 1077 the Song army under Guo Kui reached the north bank of the Nhu Nguyet River, today's Cau River. Ly Thuong Kiet had built a defence line along the south bank with an earthen rampart and bamboo fences."
+   }
+  },
+  {
+   "art": "ep15_lythuongkiet1077_b6",
+   "who": "ong_su",
+   "unlock": [
+    "c15_poem"
+   ],
+   "text": {
+    "vi": "Tương truyền, một đêm trên sông vang lên bài thơ Nam quốc sơn hà, như tiếng thần ngâm trong đền. Cả bài thơ lẫn tác giả đều còn nhiều tranh luận. Giờ hãy giữ vững bờ sông!",
+    "en": "Tradition says that one night the poem Nam quoc son ha rang out over the river, as if chanted by a spirit in a temple. The poem and its author are both still debated. Now hold the riverbank!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep15_lythuongkiet1077_b7",
+   "who": "ong_su",
+   "unlock": [
+    "c15_crossing"
+   ],
+   "text": {
+    "vi": "Quân Tống nhiều lần tìm cách vượt sông nhưng đều bị chặn lại. Thuyền chiến của họ lại bị cản trên đường ra biển. Bệnh tật cũng làm quân Tống hao hụt nhiều.",
+    "en": "The Song army tried several times to cross the river but was turned back. Their warships were blocked on the way along the coast. Disease also thinned their ranks."
+   }
+  },
+  {
+   "art": "ep15_lythuongkiet1077_b8",
+   "who": "ong_su",
+   "unlock": [
+    "c15_counter"
+   ],
+   "text": {
+    "vi": "Rồi quân ta bất ngờ vượt sông đánh vào doanh trại địch. Sau đó Lý Thường Kiệt đề nghị giảng hòa, quân Tống đồng ý rồi rút về. Đất nước được giữ yên.",
+    "en": "Then our forces crossed the river by surprise and struck the enemy camps. Afterwards Ly Thuong Kiet proposed peace talks, the Song army agreed and withdrew. The country stayed safe."
+   }
+  },
+  {
+   "art": "ep15_lythuongkiet1077_b9",
+   "who": "ong_su",
+   "unlock": [
+    "c15_poem_author"
+   ],
+   "text": {
+    "vi": "Nhiều người coi bài thơ Nam quốc sơn hà là lời tuyên bố độc lập đầu tiên. Dân gian gắn nó với Lý Thường Kiệt, nhưng các nhà sử học chưa chứng minh được ông là tác giả.",
+    "en": "Many people call Nam quoc son ha an early declaration of independence. Tradition links it to Ly Thuong Kiet, but historians have not been able to prove he wrote it."
+   }
+  },
+  {
+   "art": "ep15_lythuongkiet1077_b10",
+   "who": "ong_su",
+   "text": {
+    "vi": "Em đã giữ vững sông Như Nguyệt! Trang sử tiếp theo mở ra ở thời Trần, khi đất nước đứng trước đoàn quân Mông Cổ hùng mạnh.",
+    "en": "You held the Nhu Nguyet River! The next page opens in the Tran era, when the country faced the mighty Mongol armies."
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Cuối năm 1075 đến đầu 1076, Lý Thường Kiệt chủ động đánh các châu Khâm, Liêm, Ung của nhà Tống để chặn mũi nhọn giặc.",
+   "en": "From late 1075 to early 1076 Ly Thuong Kiet struck the Song prefectures of Kham, Liem and Ung first to blunt the Song threat."
+  },
+  {
+   "vi": "Đầu năm 1077, quân Tống không vượt được phòng tuyến sông Như Nguyệt. Sau đó hai bên giảng hòa và quân Tống rút về.",
+   "en": "In early 1077 the Song army could not break the Nhu Nguyet river line. The two sides then made peace and the Song army withdrew."
+  },
+  {
+   "vi": "Bài thơ Nam quốc sơn hà thường được gắn với Lý Thường Kiệt, nhưng tác giả và thời điểm ra đời còn tranh luận.",
+   "en": "The poem Nam quoc son ha is often linked to Ly Thuong Kiet, but its author and date are still debated."
+  },
+  {
+   "vi": "Trong sử, trận cuối kết thúc bằng giảng hòa. Cảnh hạ tướng Quách Quỳ, nhân vật Mơ và các chi tiết thuyền bè là của trò chơi.",
+   "en": "In history the final stage ended in a peace settlement. Defeating Guo Kui, the character Mo and the boat details belong to the game."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Đặt lính cầm giáo ở hàng đầu bờ sông, cung thủ phía sau để bắn qua đầu.",
+   "en": "Put spear soldiers at the front of the riverbank and archers behind to shoot over them."
+  },
+  {
+   "vi": "Hạ cung thủ địch trước, vì chúng bắn sang bờ ta rất đau.",
+   "en": "Take out enemy archers first, since they hurt badly across the water."
+  },
+  {
+   "vi": "Khi tướng Quách Quỳ xuất hiện, đừng đuổi theo một mình. Hãy giữ đội hình rồi mới tấn công.",
+   "en": "When Guo Kui appears, do not chase alone. Keep your formation and then attack."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "be_mo",
+    "name": {
+     "vi": "Mơ",
+     "en": "Mo"
+    },
+    "text": {
+     "vi": "Giặc đang đóng bè bên kia sông! Giữ chặt bờ nam!",
+     "en": "The enemy is building rafts across the river! Hold the south bank!"
+    }
+   },
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Phòng tuyến Như Nguyệt có lũy đất và hàng rào tre. Hãy tận dụng!",
+     "en": "The Nhu Nguyet line has an earthen rampart and bamboo fences. Use them!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Quách Quỳ, tướng quân Tống, đã tới bờ bắc sông.",
+     "en": "Guo Kui, the Song general, has reached the north bank of the river."
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "be_mo",
+    "name": {
+     "vi": "Mơ",
+     "en": "Mo"
+    },
+    "text": {
+     "vi": "Tướng Tống đang nổi giận! Giữ vững hàng quân!",
+     "en": "The Song general is angry! Hold the line steady!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Phòng tuyến Như Nguyệt đứng vững. Bờ cõi được giữ yên!",
+     "en": "The Nhu Nguyet line holds. The land is kept safe!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Tướng Quách Quỳ đã bị đánh bại trong game. Trong sử, trận này kết thúc bằng giảng hòa.",
+    "en": "Guo Kui is defeated in the game. In history this stage ended with a peace settlement."
+   },
+   "codex": "c15_counter"
+  }
+ },
+ "codex": [
+  {
+   "id": "c15_ly_thuong_kiet",
+   "kind": "true",
+   "title": {
+    "vi": "Lý Thường Kiệt",
+    "en": "Ly Thuong Kiet"
+   },
+   "body": {
+    "vi": "Lý Thường Kiệt (1019–1105) là vị tướng lớn và quan đầu triều nhà Lý, giữ chức thái úy. Ông chỉ huy cuộc chiến chống quân Tống những năm 1075–1077, dưới thời vua Lý Nhân Tông.",
+    "en": "Ly Thuong Kiet (1019–1105) was a great general and senior official of the Ly dynasty, holding the rank of grand marshal (thai uy). He led the war against the Song army in 1075–1077, under King Ly Nhan Tong."
+   },
+   "source": "Wikipedia: Lý Thường Kiệt; cauchuyenlichsu.vn; Wikipedia: Lý dynasty",
+   "vocab": [
+    {
+     "en": "general",
+     "vi": "tướng"
+    },
+    {
+     "en": "grand marshal",
+     "vi": "thái úy"
+    }
+   ]
+  },
+  {
+   "id": "c15_background",
+   "kind": "true",
+   "title": {
+    "vi": "Nhà Lý và nhà Tống",
+    "en": "The Ly and the Song"
+   },
+   "body": {
+    "vi": "Nhà Tống là một nhà nước lớn ở phía bắc. Các sách giáo khoa và sử học Việt Nam cho rằng nhà Tống chuẩn bị đánh nước ta, gom lương thảo và quân ở vùng biên. Nhà Lý quyết định ra tay trước để tự vệ.",
+    "en": "The Song was a large state to the north. Vietnamese textbooks and histories say the Song prepared to attack us, gathering supplies and troops near the border. The Ly decided to act first in self-defence."
+   },
+   "source": "SGK Lịch sử 7 (tóm tắt trên loigiaihay, vietjack); cauchuyenlichsu.vn; Wikipedia: Song–Đại Việt war",
+   "vocab": [
+    {
+     "en": "border",
+     "vi": "biên giới"
+    },
+    {
+     "en": "self-defence",
+     "vi": "tự vệ"
+    }
+   ]
+  },
+  {
+   "id": "c15_tien_phat",
+   "kind": "true",
+   "title": {
+    "vi": "Tiên phát chế nhân",
+    "en": "Tien phat che nhan: strike first"
+   },
+   "body": {
+    "vi": "Tiên phát chế nhân nghĩa là ra tay trước để chế ngự đối phương. Lý Thường Kiệt cho rằng ngồi yên chờ giặc đến không bằng đánh trước để chặn mũi nhọn. Đó là một cách phòng thủ chủ động.",
+    "en": "Tien phat che nhan means to strike first to gain control of the opponent. Ly Thuong Kiet felt that sitting still and waiting for the enemy was worse than striking first to blunt its edge. It was an active kind of defence."
+   },
+   "source": "Tạp chí Quốc phòng toàn dân; cauchuyenlichsu.vn; SGK Lịch sử 7",
+   "vocab": [
+    {
+     "en": "pre-emptive",
+     "vi": "đánh phủ đầu"
+    },
+    {
+     "en": "to blunt",
+     "vi": "làm cùn, chặn đà tiến"
+    }
+   ]
+  },
+  {
+   "id": "c15_ung_chau",
+   "kind": "true",
+   "title": {
+    "vi": "Cuộc tiến công 1075–1076",
+    "en": "The campaign of 1075–1076"
+   },
+   "body": {
+    "vi": "Cuối năm 1075, quân ta đánh các châu Khâm, Liêm rồi vây Ung Châu. Thành bị vây hơn bốn mươi ngày, thường nói là 42 ngày, rồi thất thủ đầu năm 1076. Quân ta rút về nước. Số quân và ngày tháng chính xác còn khác nhau giữa các sách.",
+    "en": "In late 1075 our forces attacked Kham and Liem and besieged Ung Chau. The city was besieged for over forty days, often given as 42, and fell in early 1076. Our army withdrew home. Exact troop numbers and dates differ between books."
+   },
+   "source": "Wikipedia: Battle of Như Nguyệt River; Wikipedia: Song–Đại Việt war; SGK Lịch sử 7; danviet.vn",
+   "vocab": [
+    {
+     "en": "siege",
+     "vi": "cuộc vây thành"
+    },
+    {
+     "en": "prefecture",
+     "vi": "châu"
+    }
+   ]
+  },
+  {
+   "id": "c15_line",
+   "kind": "true",
+   "title": {
+    "vi": "Phòng tuyến sông Như Nguyệt",
+    "en": "The Nhu Nguyet river line"
+   },
+   "body": {
+    "vi": "Sông Như Nguyệt là khúc sông Cầu ngày nay, ở vùng Bắc Ninh, chắn đường quân Tống tiến về Thăng Long. Lý Thường Kiệt cho dựng phòng tuyến dọc bờ nam với lũy đất và hàng rào tre, cho thuyền tuần phòng trên sông.",
+    "en": "The Nhu Nguyet River is part of today's Cau River, in the Bac Ninh region, blocking the Song road to Thang Long. Ly Thuong Kiet built a line along the south bank with an earthen rampart and bamboo fences, and boats patrolled the river."
+   },
+   "source": "Wikipedia: Battle of Như Nguyệt River; cauchuyenlichsu.vn; SGK Lịch sử 7",
+   "vocab": [
+    {
+     "en": "rampart",
+     "vi": "lũy"
+    },
+    {
+     "en": "bamboo",
+     "vi": "tre"
+    }
+   ]
+  },
+  {
+   "id": "c15_crossing",
+   "kind": "true",
+   "title": {
+    "vi": "Quân Tống không vượt được sông",
+    "en": "The Song army cannot cross"
+   },
+   "body": {
+    "vi": "Quân Tống do Quách Quỳ chỉ huy đóng ở bờ bắc và nhiều lần tìm cách qua sông, nhưng bị quân ta đánh lui. Thủy quân Tống cũng không đến được để tiếp ứng. Quân Tống hao hụt vì giao tranh và bệnh tật. Các sách ghi con số khác nhau.",
+    "en": "The Song army under Guo Kui camped on the north bank and tried several times to cross, but our forces drove them back. The Song navy also could not arrive to help. The Song lost men to fighting and disease. Books give different figures."
+   },
+   "source": "Wikipedia: Battle of Như Nguyệt River; SGK Lịch sử 7; kidsup.net",
+   "vocab": [
+    {
+     "en": "to cross",
+     "vi": "vượt qua"
+    },
+    {
+     "en": "disease",
+     "vi": "bệnh tật"
+    }
+   ]
+  },
+  {
+   "id": "c15_counter",
+   "kind": "true",
+   "title": {
+    "vi": "Phản công và giảng hòa",
+    "en": "Counterattack and peace"
+   },
+   "body": {
+    "vi": "Đầu năm 1077, quân ta vượt sông đánh vào các doanh trại Tống. Sau đó Lý Thường Kiệt đề nghị giảng hòa, Quách Quỳ chấp nhận và rút quân. Có sách coi kết quả của trận là chưa phân thắng bại rõ rệt. Ngày tháng cụ thể các sách ghi khác nhau.",
+    "en": "In early 1077 our forces crossed the river and struck the Song camps. Ly Thuong Kiet then proposed peace, Guo Kui accepted and withdrew. Some books call the outcome inconclusive. Books give different exact dates."
+   },
+   "source": "Wikipedia: Battle of Như Nguyệt River; SGK Lịch sử 7; quanlynhanuoc.vn",
+   "vocab": [
+    {
+     "en": "counterattack",
+     "vi": "cuộc phản công"
+    },
+    {
+     "en": "peace talks",
+     "vi": "đàm phán hòa bình"
+    }
+   ]
+  },
+  {
+   "id": "c15_poem",
+   "kind": "true",
+   "title": {
+    "vi": "Bài thơ Nam quốc sơn hà",
+    "en": "The poem Nam quoc son ha"
+   },
+   "body": {
+    "vi": "Bài thơ bốn câu bằng chữ Hán nói rằng sông núi nước Nam thuộc về vua nước Nam, điều đó đã được định sẵn, và kẻ xâm phạm sẽ thất bại. Sử cũ chép chuyện thần ngâm thơ trong đền bên sông Như Nguyệt trước trận đánh.",
+    "en": "This four-line poem in classical Chinese says the rivers and mountains of the southern land belong to the southern king, that this is already decided, and that invaders will fail. Old chronicles tell of a spirit chanting it in a temple by the Nhu Nguyet before the battle."
+   },
+   "source": "Wikipedia: Nam quốc sơn hà; Dân trí; Văn hóa Nghệ An",
+   "vocab": [
+    {
+     "en": "poem",
+     "vi": "bài thơ"
+    },
+    {
+     "en": "invader",
+     "vi": "kẻ xâm lược"
+    }
+   ]
+  },
+  {
+   "id": "c15_poem_author",
+   "kind": "legend",
+   "title": {
+    "vi": "Ai là tác giả bài thơ?",
+    "en": "Who wrote the poem?"
+   },
+   "body": {
+    "vi": "Dân gian gắn bài thơ với Lý Thường Kiệt, nhưng sử cũ chỉ chép là thần ngâm. Nhà sử học Hà Văn Tấn nói chưa ai chứng minh được ông là tác giả. Một sách cũ lại gắn thơ với năm 981. Sách Ngữ văn 9 bộ Cánh diều ghi tác giả khuyết danh.",
+    "en": "Tradition links the poem to Ly Thuong Kiet, but the old chronicles only say a spirit chanted it. Historian Ha Van Tan said no one has proven he wrote it. An old book ties a version of the poem to the year 981. The Canh Dieu Grade 9 literature book lists the author as anonymous."
+   },
+   "source": "Dân trí 07/01/2026; Văn hóa Nghệ An; Wikipedia: Nam quốc sơn hà",
+   "vocab": [
+    {
+     "en": "author",
+     "vi": "tác giả"
+    },
+    {
+     "en": "anonymous",
+     "vi": "khuyết danh"
+    }
+   ]
+  },
+  {
+   "id": "c15_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Mơ và chi tiết trong game",
+    "en": "Mo and details in the game"
+   },
+   "body": {
+    "vi": "Mơ là nhân vật do trò chơi tạo ra, không có trong sử sách. Các lời thoại, hình dáng thuyền và trang phục là hư cấu lấy cảm hứng từ tranh dân gian. Việc hạ tướng Quách Quỳ như một trùm cuối cũng chỉ có trong game.",
+    "en": "Mo is a character created by the game and is not in the history books. The dialogue, boat designs and clothing are fiction inspired by folk art. Defeating Guo Kui as a final boss also exists only in the game."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "messenger",
+     "vi": "người đưa tin"
+    },
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q15_01",
+   "topic": "ep15_lythuongkiet1077",
+   "q": {
+    "vi": "Ai chỉ huy cuộc kháng chiến chống quân Tống những năm 1075–1077?",
+    "en": "Who led the resistance to the Song army in 1075–1077?"
+   },
+   "choices": [
+    {
+     "vi": "Lý Thường Kiệt",
+     "en": "Ly Thuong Kiet"
+    },
+    {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    },
+    {
+     "vi": "Lê Lợi",
+     "en": "Le Loi"
+    },
+    {
+     "vi": "Trần Quốc Tuấn",
+     "en": "Tran Quoc Tuan"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Lý Thường Kiệt giữ chức thái úy dưới thời vua Lý Nhân Tông.",
+    "en": "Ly Thuong Kiet was grand marshal under King Ly Nhan Tong."
+   }
+  },
+  {
+   "id": "q15_02",
+   "topic": "ep15_lythuongkiet1077",
+   "q": {
+    "vi": "'Tiên phát chế nhân' nghĩa là gì?",
+    "en": "What does 'tien phat che nhan' mean?"
+   },
+   "choices": [
+    {
+     "vi": "Đóng cửa thành chờ giặc",
+     "en": "Shut the gates and wait"
+    },
+    {
+     "vi": "Ra tay trước để chặn mũi nhọn của giặc",
+     "en": "Strike first to blunt the enemy's edge"
+    },
+    {
+     "vi": "Xin hòa ngay",
+     "en": "Ask for peace at once"
+    },
+    {
+     "vi": "Dời đô đi xa",
+     "en": "Move the capital far away"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Lý Thường Kiệt chọn phòng thủ chủ động thay vì ngồi chờ.",
+    "en": "Ly Thuong Kiet chose active defence instead of waiting."
+   }
+  },
+  {
+   "id": "q15_03",
+   "topic": "ep15_lythuongkiet1077",
+   "q": {
+    "vi": "Cuối năm 1075, quân Lý tiến đánh những châu nào của nhà Tống?",
+    "en": "Which Song prefectures did the Ly forces attack in late 1075?"
+   },
+   "choices": [
+    {
+     "vi": "Quảng Châu, Hàng Châu và Tô Châu",
+     "en": "Guangzhou, Hangzhou and Suzhou"
+    },
+    {
+     "vi": "Ái Châu, Hoan Châu và Diễn Châu",
+     "en": "Ai, Hoan and Dien"
+    },
+    {
+     "vi": "Khâm, Liêm và Ung Châu",
+     "en": "Kham, Liem and Ung"
+    },
+    {
+     "vi": "Hoa Lư, Cổ Loa và Đại La",
+     "en": "Hoa Lu, Co Loa and Dai La"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Ung Châu bị vây hơn bốn mươi ngày rồi thất thủ.",
+    "en": "Ung Chau was besieged for over forty days before it fell."
+   }
+  },
+  {
+   "id": "q15_04",
+   "topic": "ep15_lythuongkiet1077",
+   "q": {
+    "vi": "Phòng tuyến của Lý Thường Kiệt được dựng trên con sông nào?",
+    "en": "On which river did Ly Thuong Kiet build his defence line?"
+   },
+   "choices": [
+    {
+     "vi": "Sông Bạch Đằng",
+     "en": "The Bach Dang River"
+    },
+    {
+     "vi": "Sông Gianh",
+     "en": "The Gianh River"
+    },
+    {
+     "vi": "Sông Mê Kông",
+     "en": "The Mekong River"
+    },
+    {
+     "vi": "Sông Như Nguyệt (nay là sông Cầu)",
+     "en": "The Nhu Nguyet River (today's Cau River)"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Như Nguyệt là khúc sông Cầu ở vùng Bắc Ninh.",
+    "en": "The Nhu Nguyet is the stretch of the Cau River in the Bac Ninh region."
+   }
+  },
+  {
+   "id": "q15_05",
+   "topic": "ep15_lythuongkiet1077",
+   "q": {
+    "vi": "Phòng tuyến sông Như Nguyệt được dựng ở bờ nào?",
+    "en": "Which bank was the Nhu Nguyet line built on?"
+   },
+   "choices": [
+    {
+     "vi": "Bờ nam",
+     "en": "The south bank"
+    },
+    {
+     "vi": "Bờ bắc",
+     "en": "The north bank"
+    },
+    {
+     "vi": "Giữa sông trên một hòn đảo",
+     "en": "On an island mid-river"
+    },
+    {
+     "vi": "Ngoài cửa biển",
+     "en": "Out at the sea mouth"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Quân Tống đóng ở bờ bắc, quân ta giữ bờ nam.",
+    "en": "The Song army camped on the north bank while our forces held the south bank."
+   }
+  },
+  {
+   "id": "q15_06",
+   "topic": "ep15_lythuongkiet1077",
+   "q": {
+    "vi": "Cuối cùng quân Tống ra sao ở sông Như Nguyệt?",
+    "en": "What finally happened to the Song army at the Nhu Nguyet?"
+   },
+   "choices": [
+    {
+     "vi": "Chiếm được Thăng Long",
+     "en": "It captured Thang Long"
+    },
+    {
+     "vi": "Không vượt được sông, hai bên giảng hòa và quân Tống rút về",
+     "en": "It could not cross; peace was made and the Song army withdrew"
+    },
+    {
+     "vi": "Ở lại cai trị nước ta",
+     "en": "It stayed to rule our country"
+    },
+    {
+     "vi": "Đóng đô ở Hoa Lư",
+     "en": "It set up a capital at Hoa Lu"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Phòng tuyến đứng vững, đất nước được giữ yên.",
+    "en": "The line held and the country stayed safe."
+   }
+  },
+  {
+   "id": "q15_07",
+   "topic": "ep15_lythuongkiet1077",
+   "q": {
+    "vi": "Về tác giả bài thơ Nam quốc sơn hà, điều nào đúng nhất?",
+    "en": "About the author of the poem Nam quoc son ha, which is most accurate?"
+   },
+   "choices": [
+    {
+     "vi": "Chắc chắn do vua Lý Nhân Tông viết",
+     "en": "King Ly Nhan Tong certainly wrote it"
+    },
+    {
+     "vi": "Chắc chắn do Trần Hưng Đạo viết",
+     "en": "Tran Hung Dao certainly wrote it"
+    },
+    {
+     "vi": "Dân gian gắn với Lý Thường Kiệt nhưng chưa chứng minh được, nên còn tranh luận",
+     "en": "Tradition links it to Ly Thuong Kiet but this is unproven and still debated"
+    },
+    {
+     "vi": "Do một người lính Tống viết",
+     "en": "A Song soldier wrote it"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Sử cũ chỉ chép là tiếng thần ngâm, nên tác giả vẫn là câu hỏi mở.",
+    "en": "The old chronicles only say a spirit chanted it, so the author remains an open question."
+   }
+  },
+  {
+   "id": "q15_08",
+   "topic": "ep15_lythuongkiet1077",
+   "q": {
+    "vi": "'Defence line' trong tiếng Việt là gì?",
+    "en": "What is 'defence line' in Vietnamese?"
+   },
+   "choices": [
+    {
+     "vi": "Kinh đô",
+     "en": "Kinh đô"
+    },
+    {
+     "vi": "Thủy triều",
+     "en": "Thủy triều"
+    },
+    {
+     "vi": "Bài thơ",
+     "en": "Bài thơ"
+    },
+    {
+     "vi": "Phòng tuyến",
+     "en": "Phòng tuyến"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Phòng tuyến là hàng rào phòng thủ chặn đường tiến của địch.",
+    "en": "A defence line is a barrier that blocks the enemy's advance."
+   }
+  }
+ ]
+}

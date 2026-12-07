@@ -1,0 +1,20 @@
+{
+ "bg": "Top-down view of a riverbank landing on a wide river with sandy shore, reed beds, a wooden jetty and low walls of a new citadel at the edge, soft morning mist, open ground for a battle arena, no people",
+ "card": "Wide scene of a royal procession of wooden boats with banners arriving at a riverside citadel at dawn, hills in the distance, a golden dragon shape in the clouds above, calm and festive",
+ "beats": {
+  "ep14_lythaito1010_b1": "A young king in simple yellow robes being honoured by court officials in an old wooden palace hall, warm lamplight, solemn but peaceful",
+  "ep14_lythaito1010_b2": "A small Buddhist temple among rice fields with monks walking in the courtyard and a young boy reading a book on the steps",
+  "ep14_lythaito1010_b3": "The rocky limestone mountains of Hoa Lu with a cramped fortified valley, a small walled palace squeezed between steep cliffs",
+  "ep14_lythaito1010_b4": "A king seated at a table with a brush and long scroll, officials standing respectfully, a map of a broad river plain on the wall",
+  "ep14_lythaito1010_b5": "A young fisher child on a small wooden boat in morning mist on a wide river, reed banks, friendly and brave",
+  "ep14_lythaito1010_b6": "A river landing with villagers and guards preparing wooden stakes and shields near the shore, early morning mist",
+  "ep14_lythaito1010_b7": "A long line of decorated wooden boats with banners sailing along a wide river toward a new citadel, afternoon light",
+  "ep14_lythaito1010_b8": "A golden dragon rising from the river into the sky above a royal boat, folk-art style, glowing clouds, wonder",
+  "ep14_lythaito1010_b9": "A bustling new capital with tiled roofs, markets, boats on the river and pagoda towers, peaceful and prosperous",
+  "ep14_lythaito1010_b10": "A scroll unrolling to show a river line with a distant general on a hillside looking toward a river at dusk"
+ },
+ "portraits": {
+  "ly_cong_uan": "Portrait of a dignified Vietnamese king of the 11th century in yellow robes and a simple crown, calm kind face, bust, folk art style",
+  "be_ti": "Portrait of a cheerful young fisher child with a conical hat and a small paddle, bust, friendly smile"
+ }
+}

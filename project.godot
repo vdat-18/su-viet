@@ -1,0 +1,40 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="Sử Việt: Bạch Đằng 938"
+config/description="Game lịch sử Việt Nam cho học sinh. Chương 1: Bạch Đằng 938."
+run/main_scene="res://src/main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+run/max_fps=60
+
+[autoload]
+
+Loc="*res://src/core/loc.gd"
+Data="*res://src/core/data.gd"
+Save="*res://src/core/save.gd"
+Sfx="*res://src/core/sfx.gd"
+Tutor="*res://src/core/tutor.gd"
+Fx="*res://src/core/fx.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/handheld/orientation=0
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=false
+pointing/emulate_mouse_from_touch=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=2
+anti_aliasing/quality/msaa_2d=1
+environment/defaults/default_clear_color=Color(0.16, 0.1, 0.06, 1)

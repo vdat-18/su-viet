@@ -1,0 +1,20 @@
+{
+ "bg": "Top-down view of a flooded riverside arena: shallow blue water around a small mound with a Lac village fence of bamboo, reed beds, mud banks and scattered stepping stones, no people",
+ "card": "Wide scene: a mountain on one side and a wide river on the other, with a great bronze drum in the foreground and soft misty clouds above, evoking an ancient legend",
+ "beats": {
+  "ep01_hongbang_b1": "An open magical book glowing on a wooden table in a hut, golden light rising from its pages, gentle lantern light",
+  "ep01_hongbang_b2": "A curious child standing beside a glowing open book, eyes wide, an old kind storyteller smiling nearby",
+  "ep01_hongbang_b3": "A dragon-like lord of the waters and a graceful lady of the mountains beside a large glowing sac of eggs, a hundred small eggs shimmering, stylized legend scene",
+  "ep01_hongbang_b4": "A king in a feathered headdress on a hill throne at Phong Chau, with villagers in ancient Dong Son style clothing bringing rice and drums, stylized legend scene",
+  "ep01_hongbang_b5": "A mountain spirit holding back rising waves while a water spirit with a wave crown rises from a river, a princess watching from a hilltop, stylized legend scene",
+  "ep01_hongbang_b6": "Calm river after the flood, villagers repairing a bamboo fence in the morning light, water falling back, hopeful mood",
+  "ep01_hongbang_b7": "Archaeologists brushing earth from a large ancient bronze drum with boats, birds and dancing figures carved on it, in an excavation pit, sunny day",
+  "ep01_hongbang_b8": "A child and an old storyteller looking at a bronze drum and a stone temple on a green hill, a festival banner-less crowd far away, warm light",
+  "ep01_hongbang_b9": "A festival procession climbing the steps of a hilltop temple at spring time, incense smoke and flowers, peaceful and respectful"
+ },
+ "portraits": {
+  "p_ong_su": "Portrait of a kindly elderly scholar with a white beard, a simple scholar's hat and long robe, holding a brush and an old book, warm smile",
+  "p_minh": "Portrait of a cheerful Vietnamese child about ten years old with short hair and a simple modern shirt, curious expression",
+  "p_thuy_tinh": "Portrait of a legendary water spirit with a crown of waves and a robe of flowing blue water, stern but non-scary expression"
+ }
+}

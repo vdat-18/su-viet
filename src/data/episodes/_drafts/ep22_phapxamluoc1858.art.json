@@ -1,0 +1,21 @@
+{
+ "bg": "Top-down arena terrain: a sandy coastal bay with shallow turquoise water on one side and a beach with scattered rocks and palm trees on the other, a small headland, no people, no ships, no text, soft folk-art colours",
+ "card": "Wide scene: a historic bay of central Vietnam at dawn with a fleet of old sail-and-steam ships on the horizon, fishing boats near the shore, green mountain peninsula, a distant citadel flag, dramatic calm sky, no text, child-friendly",
+ "beats": {
+  "ep22_phapxamluoc1858_b1": "A royal palace courtyard in Hue with a coronation ceremony, officials in robes holding banners, yellow silk canopy, perfumed incense, calm festive mood, seen from a distance with no recognisable faces",
+  "ep22_phapxamluoc1858_b2": "A line of old steam-and-sail warships entering a wide bay at dawn, dark sea, Son Tra peninsula green hills in the background, tense but not violent, no people close up",
+  "ep22_phapxamluoc1858_b3": "A small fishing village on a beach with round basket boats, a boy pointing at ships on the horizon, warm folk-art colours",
+  "ep22_phapxamluoc1858_b4": "Earthen defence lines and wooden fences along a coastal plain, flags fluttering, villagers carrying baskets of supplies, calm determined mood, no fighting shown",
+  "ep22_phapxamluoc1858_b5": "A simple map-like scene: the long S-shaped coastline of Vietnam seen from above in folk-art style, a ship icon sailing from the central coast toward the south, no text",
+  "ep22_phapxamluoc1858_b6": "A watchtower on a sandy cape overlooking the sea with the flagship of an old fleet approaching, flags on the tower, dramatic sunset sky",
+  "ep22_phapxamluoc1858_b7": "A treaty signing table with a scroll, brush and seal in a royal hall, officials in old robes seen from behind, sombre muted colours, no text",
+  "ep22_phapxamluoc1858_b8": "A large map scroll on a table with six small provinces of southern Vietnam highlighted by colour, brush and inkstone beside it, no text",
+  "ep22_phapxamluoc1858_b9": "A royal citadel gate at dusk with its flag lowered and a new unfamiliar flag in the distance, silent street, sad but dignified mood, no people close up",
+  "ep22_phapxamluoc1858_b10": "A lantern lit in a village window at night, a path leading out of the village toward distant hills and a rising dawn, hopeful mood"
+ },
+ "portraits": {
+  "son_chai": "Portrait of a cheerful Vietnamese fisherman's boy of about ten, tanned skin, simple brown tunic, conical hat pushed back, sea in the background, Dong Ho woodblock folk-art character, friendly face",
+  "gia_long": "Respectful stylised folk-art portrait of the first Nguyen emperor Gia Long in imperial yellow court robes and winged hat, dignified calm expression, not photorealistic",
+  "nguyen_tri_phuong": "Respectful stylised folk-art portrait of a 19th-century Vietnamese mandarin general Nguyen Tri Phuong in court robes with a scholar-official hat, wise and resolute expression, not photorealistic"
+ }
+}

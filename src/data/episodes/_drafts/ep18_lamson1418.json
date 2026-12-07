@@ -1,0 +1,751 @@
+{
+ "id": "ep18_lamson1418",
+ "status": "draft",
+ "era": {
+  "vi": "Thời Lê sơ",
+  "en": "The Early Le Dynasty"
+ },
+ "year": {
+  "vi": "1418–1427",
+  "en": "1418–1427"
+ },
+ "title": {
+  "vi": "Khởi nghĩa Lam Sơn",
+  "en": "The Lam Son Uprising"
+ },
+ "blurb": {
+  "vi": "Lê Lợi dựng cờ ở Lam Sơn, Nguyễn Trãi hiến kế và viết thư dụ hàng. Sau nhiều năm gian khổ, nghĩa quân phục kích đoàn viện binh nhà Minh ở ải Chi Lăng và giành lại độc lập.",
+  "en": "Le Loi raises his banner at Lam Son while Nguyen Trai advises and writes letters urging surrender. After years of hardship, the rebels ambush a Ming relief army at Chi Lang Pass and win back independence."
+ },
+ "objective": {
+  "vi": "Phục kích trong sương, hạ tướng Liễu Thăng ở ải Chi Lăng!",
+  "en": "Ambush the column in the fog and defeat Commander Liu Sheng at Chi Lang Pass!"
+ },
+ "art": {
+  "bg": "ep18_lamson1418_bg",
+  "card": "ep18_lamson1418_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "boss",
+  "modifier": "fog",
+  "faction_color": "#a83232",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 0,
+    "heavy": 1
+   },
+   {
+    "light": 3,
+    "archer": 2,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Liễu Thăng",
+    "en": "Liu Sheng"
+   },
+   "hp": 600,
+   "escort": {
+    "light": 2
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep18_lamson1418_b1",
+   "who": "ong_su",
+   "unlock": [
+    "c18_minh_rule"
+   ],
+   "text": {
+    "vi": "Năm 1407, nhà Minh đánh bại nhà Hồ và đặt quyền cai trị trực tiếp lên Đại Việt, gọi vùng này là tỉnh Giao Chỉ. Nhiều cuộc nổi dậy nổ ra nhưng đều bị dẹp.",
+    "en": "In 1407 the Ming dynasty defeated the Ho dynasty and took direct control of Dai Viet, calling the region the province of Jiaozhi. Many revolts broke out, but all were put down."
+   }
+  },
+  {
+   "art": "ep18_lamson1418_b2",
+   "who": "ong_su",
+   "unlock": [
+    "c18_le_loi"
+   ],
+   "text": {
+    "vi": "Ở Lam Sơn, Thanh Hóa, có Lê Lợi, người thuộc một gia đình có thế lực trong vùng. Năm 1416, ông cùng 18 người bạn thề đánh quân Minh tại Lũng Nhai.",
+    "en": "At Lam Son in Thanh Hoa lived Le Loi, from a landholding family of the region. In 1416 he and 18 companions swore an oath at Lung Nhai to fight the Ming army."
+   }
+  },
+  {
+   "art": "ep18_lamson1418_b3",
+   "who": "ong_su",
+   "text": {
+    "vi": "Ngày 7 tháng 2 năm 1418, Lê Lợi xưng Bình Định vương và dựng cờ khởi nghĩa. Những năm đầu rất gian nan: quân Minh mạnh, nghĩa quân phải đánh du kích và nhiều lần rút lên núi.",
+    "en": "On 7 February 1418 Le Loi took the title Binh Dinh Vuong (Prince of Pacification) and raised the banner of revolt. The early years were hard: the Ming were strong, so the rebels fought as guerrillas and often retreated into the mountains."
+   }
+  },
+  {
+   "art": "ep18_lamson1418_b4",
+   "who": "ong_su",
+   "unlock": [
+    "c18_nguyen_trai"
+   ],
+   "text": {
+    "vi": "Nguyễn Trãi, người học rộng, gia nhập nghĩa quân làm quân sư. Ông viết thư cho các tướng Minh, khuyên họ bỏ chiến tranh và ra hàng. Năm 1424, nghĩa quân tiến vào Nghệ An làm căn cứ mới.",
+    "en": "Nguyen Trai, a learned scholar, joined the rebels as an adviser. He wrote letters to Ming commanders urging them to stop fighting and surrender. In 1424 the rebels marched into Nghe An to make it a new base."
+   }
+  },
+  {
+   "art": "ep18_lamson1418_b5",
+   "who": "ong_su",
+   "unlock": [
+    "c18_tot_dong"
+   ],
+   "text": {
+    "vi": "Tháng 11 năm 1426, ở Tốt Động – Chúc Động, nghĩa quân phục kích quân Minh, một chiến thắng lớn. Tướng Vương Thông phải rút về thành Đông Quan, nay là Hà Nội, và bị vây ở đó.",
+    "en": "In November 1426, at Tot Dong and Chuc Dong, the rebels ambushed the Ming army in a great victory. General Wang Tong fell back to Dong Quan citadel, today's Hanoi, and was besieged there."
+   }
+  },
+  {
+   "art": "ep18_lamson1418_b6",
+   "who": "ong_su",
+   "unlock": [
+    "c18_scout_fiction"
+   ],
+   "text": {
+    "vi": "Cuối năm 1427, viện binh nhà Minh do Liễu Thăng chỉ huy kéo qua đường Lạng Sơn để giải vây. Đến lượt em! Hãy mai phục ở ải Chi Lăng, nơi sương mù che khuất đường đi.",
+    "en": "In late 1427 a Ming relief army led by Liu Sheng marched along the Lang Son road to rescue the besieged troops. Your turn! Set an ambush at Chi Lang Pass, where fog hides the road."
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep18_lamson1418_b7",
+   "who": "ong_su",
+   "unlock": [
+    "c18_chi_lang"
+   ],
+   "text": {
+    "vi": "Tại Chi Lăng, quân ta giả thua để nhử kỵ binh Minh vào vùng đất lầy rồi phục kích. Liễu Thăng bị giết. Sau đó đoàn viện binh còn lại bị chặn đánh ở Xương Giang, Hoàng Phúc bị bắt, Mộc Thạnh rút lui.",
+    "en": "At Chi Lang our forces pretended to flee, luring Ming cavalry onto marshy ground and then ambushing them. Liu Sheng was killed. The rest of the relief army was then stopped near Xuong Giang, Huang Fu was captured, and Mu Sheng retreated."
+   }
+  },
+  {
+   "art": "ep18_lamson1418_b8",
+   "who": "ong_su",
+   "unlock": [
+    "c18_dong_quan_oath"
+   ],
+   "text": {
+    "vi": "Hết hy vọng được cứu, Vương Thông xin hòa. Hội thề Đông Quan cuối năm 1427 cho phép quân Minh rút về nước an toàn, theo thỏa thuận hai bên.",
+    "en": "With no hope of rescue, Wang Tong asked for peace. The Dong Quan oath in late 1427 allowed the Ming troops to withdraw safely, under an agreement between both sides."
+   }
+  },
+  {
+   "art": "ep18_lamson1418_b9",
+   "who": "ong_su",
+   "unlock": [
+    "c18_binh_ngo"
+   ],
+   "text": {
+    "vi": "Nguyễn Trãi soạn Bình Ngô đại cáo, công bố chiến thắng với cả nước. Bài có câu nổi tiếng: Việc nhân nghĩa cốt ở yên dân.",
+    "en": "Nguyen Trai wrote the Binh Ngo dai cao, announcing the victory to the whole country. It holds a famous line: the work of humaneness is to bring peace to the people."
+   }
+  },
+  {
+   "art": "ep18_lamson1418_b10",
+   "who": "ong_su",
+   "unlock": [
+    "c18_dynasty",
+    "c18_sword_legend"
+   ],
+   "text": {
+    "vi": "Năm 1428, Lê Lợi lên ngôi, lập nhà Hậu Lê, còn gọi là nhà Lê sơ. Em đã giúp viết nên một trang sử gian khổ mà vẻ vang!",
+    "en": "In 1428 Le Loi took the throne and founded the Later Le dynasty, also called the Early Le. You helped write a page of history that was hard-won and glorious!"
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Năm 1418, Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn chống sự cai trị của nhà Minh; Nguyễn Trãi là quân sư và là người soạn thư từ, hịch văn.",
+   "en": "In 1418 Le Loi raised the banner at Lam Son against Ming rule; Nguyen Trai was his adviser and writer of letters and proclamations."
+  },
+  {
+   "vi": "Trận Tốt Động – Chúc Động (1426) và trận Chi Lăng – Xương Giang (1427) là những chiến thắng then chốt, đều dùng kế phục kích.",
+   "en": "The battles of Tot Dong - Chuc Dong (1426) and Chi Lang - Xuong Giang (1427) were key victories, both won by ambush."
+  },
+  {
+   "vi": "Hội thề Đông Quan cuối năm 1427 cho quân Minh rút về nước; năm 1428 Lê Lợi lên ngôi, lập nhà Hậu Lê.",
+   "en": "The Dong Quan oath in late 1427 let the Ming army withdraw; in 1428 Le Loi took the throne and founded the Later Le dynasty."
+  },
+  {
+   "vi": "Sương mù ở màn chơi chỉ là cách trò chơi tạo không khí. Nhân vật cậu bé trinh sát và truyền thuyết gươm thần không phải sử liệu chắc chắn.",
+   "en": "The fog in the level is only the game's way of setting the mood. The young scout and the magic sword legend are not firm history."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Đừng lao ra ngay! Hãy nhử địch đi theo em vào giữa khu sương mù rồi mới quay lại đánh.",
+   "en": "Do not rush out! Lure the enemy into the fog before you turn and strike."
+  },
+  {
+   "vi": "Cung thủ địch yếu khi bị tiếp cận. Hãy hạ chúng trước, rồi mới đối đầu lính giáp nặng.",
+   "en": "Enemy archers are weak up close. Take them out first, then face the heavy troops."
+  },
+  {
+   "vi": "Tướng Liễu Thăng có đoàn hộ tống. Hãy dọn đám lính trước khi đánh tướng.",
+   "en": "The commander has an escort. Clear the soldiers before you attack him."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "linh_tre_lam_son",
+    "name": {
+     "vi": "Cậu bé trinh sát",
+     "en": "The young scout"
+    },
+    "text": {
+     "vi": "Sương dày quá, chúng ở trong tầm rồi. Giả thua để nhử chúng vào nào!",
+     "en": "The fog is thick and they are in range. Pretend to retreat and lure them in!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The historian"
+    },
+    "text": {
+     "vi": "Đoàn viện binh của Liễu Thăng đang tiến vào ải. Hãy giữ vững!",
+     "en": "Liu Sheng's relief column is marching into the pass. Hold steady!"
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The historian"
+    },
+    "text": {
+     "vi": "Tướng địch đã lún sâu vào bẫy. Dồn sức đánh ngay!",
+     "en": "The enemy commander is deep in the trap. Strike with all you have!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "linh_tre_lam_son",
+    "name": {
+     "vi": "Cậu bé trinh sát",
+     "en": "The young scout"
+    },
+    "text": {
+     "vi": "Chi Lăng toàn thắng! Đất nước sắp được yên!",
+     "en": "Victory at Chi Lang! Peace is near for our land!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Tướng Liễu Thăng đã bị hạ ở Chi Lăng, đoàn viện binh tan vỡ.",
+    "en": "Commander Liu Sheng has fallen at Chi Lang and the relief army is broken."
+   },
+   "codex": "c18_chi_lang"
+  }
+ },
+ "codex": [
+  {
+   "id": "c18_minh_rule",
+   "kind": "true",
+   "title": {
+    "vi": "Nhà Minh cai trị Đại Việt",
+    "en": "Ming rule over Dai Viet"
+   },
+   "body": {
+    "vi": "Năm 1407, quân Minh đánh bại nhà Hồ và lập tỉnh Giao Chỉ, đặt quan cai trị trực tiếp. Chế độ này kéo dài đến năm 1428. Trong thời gian đó nhiều cuộc khởi nghĩa nổ ra, trong đó có Lam Sơn.",
+    "en": "In 1407 the Ming army defeated the Ho dynasty and set up the province of Jiaozhi under direct Ming officials. This lasted until 1428. Many revolts broke out in that time, including Lam Son."
+   },
+   "source": "Wikipedia: Jiaozhi (Ming province), Fourth Era of Northern Domination; Wikipedia vi: Khởi nghĩa Lam Sơn",
+   "vocab": [
+    {
+     "en": "province",
+     "vi": "tỉnh"
+    },
+    {
+     "en": "occupation",
+     "vi": "sự chiếm đóng"
+    }
+   ]
+  },
+  {
+   "id": "c18_le_loi",
+   "kind": "true",
+   "title": {
+    "vi": "Lê Lợi và Hội thề Lũng Nhai",
+    "en": "Le Loi and the Lung Nhai oath"
+   },
+   "body": {
+    "vi": "Lê Lợi (1385–1433) sinh ở Lam Sơn, Thanh Hóa, trong một gia đình có thế lực. Đầu năm 1416 ông cùng 18 người thề đánh quân Minh ở Lũng Nhai. Ngày 7/2/1418 ông xưng Bình Định vương, dựng cờ khởi nghĩa.",
+    "en": "Le Loi (1385-1433) was born at Lam Son, Thanh Hoa, into a landholding family. In early 1416 he and 18 others swore to fight the Ming at Lung Nhai. On 7 February 1418 he took the title Binh Dinh Vuong and raised the revolt."
+   },
+   "source": "Wikipedia en/vi: Lam Sơn uprising, Lê Lợi; VOER: Khởi nghĩa Lam Sơn",
+   "vocab": [
+    {
+     "en": "oath",
+     "vi": "lời thề"
+    },
+    {
+     "en": "to raise a banner",
+     "vi": "dựng cờ"
+    }
+   ]
+  },
+  {
+   "id": "c18_nguyen_trai",
+   "kind": "true",
+   "title": {
+    "vi": "Nguyễn Trãi",
+    "en": "Nguyen Trai"
+   },
+   "body": {
+    "vi": "Nguyễn Trãi (1380–1442) là nhà thơ, nhà tư tưởng, sinh ở Thăng Long. Ông làm quân sư cho Lê Lợi, soạn thư gửi các tướng Minh để thuyết phục họ ra hàng. Các sách chép năm ông gia nhập khác nhau, khoảng 1417 đến 1420.",
+    "en": "Nguyen Trai (1380-1442) was a poet and thinker born in Thang Long. He served Le Loi as adviser and wrote letters to Ming commanders to persuade them to surrender. Sources give different years for his joining, roughly 1417 to 1420."
+   },
+   "source": "Wikipedia en: Nguyễn Trãi, Lam Sơn uprising",
+   "vocab": [
+    {
+     "en": "adviser",
+     "vi": "quân sư, cố vấn"
+    },
+    {
+     "en": "scholar",
+     "vi": "học giả"
+    }
+   ]
+  },
+  {
+   "id": "c18_tot_dong",
+   "kind": "true",
+   "title": {
+    "vi": "Tốt Động – Chúc Động (1426)",
+    "en": "Tot Dong - Chuc Dong (1426)"
+   },
+   "body": {
+    "vi": "Trận diễn ra khoảng 5–7/11/1426 ở vùng Chương Mỹ, Hà Nội ngày nay. Nghĩa quân dùng phục kích; tướng Minh Trần Hiệp bị giết, Vương Thông bị thương và chạy về Đông Quan. Sử Việt chép khoảng 5 vạn quân Minh bị diệt; con số này chưa kiểm chứng chắc chắn.",
+    "en": "The battle took place around 5-7 November 1426 near Chuong My, in today's Hanoi. The rebels used ambush; the Ming general Chen Qia (Tran Hiep) was killed and Wang Tong, wounded, fled to Dong Quan. Vietnamese sources say about 50,000 Ming troops were lost; this figure is not firmly verified."
+   },
+   "source": "Wikipedia en: Lam Sơn uprising; Người Kể Sử: Trận Tốt Động – Chúc Động",
+   "vocab": [
+    {
+     "en": "ambush",
+     "vi": "phục kích"
+    },
+    {
+     "en": "wounded",
+     "vi": "bị thương"
+    }
+   ]
+  },
+  {
+   "id": "c18_chi_lang",
+   "kind": "true",
+   "title": {
+    "vi": "Chi Lăng – Xương Giang (1427)",
+    "en": "Chi Lang - Xuong Giang (1427)"
+   },
+   "body": {
+    "vi": "Cuối năm 1427, viện binh nhà Minh do Liễu Thăng chỉ huy bị phục kích ở ải Chi Lăng, Lạng Sơn. Quân ta giả thua nhử kỵ binh vào đầm lầy. Liễu Thăng bị giết. Mộc Thạnh rút lui, Hoàng Phúc bị bắt. Các sách ghi ngày khác nhau, từ tháng 9 đến tháng 10 năm 1427.",
+    "en": "In late 1427 the Ming relief army led by Liu Sheng was ambushed at Chi Lang Pass in Lang Son. Our forces feigned retreat and drew cavalry into marshes. Liu Sheng was killed. Mu Sheng retreated and Huang Fu was captured. Sources give dates from September to October 1427."
+   },
+   "source": "Wikipedia en: Battle of Chi Lăng, Lam Sơn uprising; VOER: Khởi nghĩa Lam Sơn",
+   "vocab": [
+    {
+     "en": "pass",
+     "vi": "ải, đèo"
+    },
+    {
+     "en": "relief army",
+     "vi": "viện binh"
+    }
+   ]
+  },
+  {
+   "id": "c18_dong_quan_oath",
+   "kind": "true",
+   "title": {
+    "vi": "Hội thề Đông Quan",
+    "en": "The Dong Quan oath"
+   },
+   "body": {
+    "vi": "Bị vây và hết đường cứu viện, Vương Thông cùng Lê Lợi làm lễ thề ở Đông Quan. Quân Minh được rút về nước an toàn. Nhiều sách ghi mốc kết thúc cuộc chiến là ngày 10/12/1427.",
+    "en": "Besieged and without hope of rescue, Wang Tong and Le Loi held an oath ceremony at Dong Quan. The Ming troops were allowed to withdraw safely. Many books date the end of the war to 10 December 1427."
+   },
+   "source": "Wikipedia en: Lam Sơn uprising; VOER: Khởi nghĩa Lam Sơn",
+   "vocab": [
+    {
+     "en": "agreement",
+     "vi": "thỏa thuận"
+    },
+    {
+     "en": "to withdraw",
+     "vi": "rút quân"
+    }
+   ]
+  },
+  {
+   "id": "c18_binh_ngo",
+   "kind": "true",
+   "title": {
+    "vi": "Bình Ngô đại cáo",
+    "en": "Binh Ngo dai cao"
+   },
+   "body": {
+    "vi": "Nguyễn Trãi soạn Bình Ngô đại cáo theo lệnh Lê Lợi để công bố chiến thắng, khoảng đầu năm 1428. Bài mở đầu bằng câu nổi tiếng: Việc nhân nghĩa cốt ở yên dân. Bản dịch tiếng Việt phổ biến thường được trích dẫn.",
+    "en": "Nguyen Trai wrote the Binh Ngo dai cao on Le Loi's order to announce the victory, around early 1428. It opens with a famous line: the work of humaneness is to bring peace to the people. A widely used Vietnamese translation is usually quoted."
+   },
+   "source": "Wikipedia en: Lam Sơn uprising, Nguyễn Trãi; VOER: Khởi nghĩa Lam Sơn",
+   "vocab": [
+    {
+     "en": "proclamation",
+     "vi": "bản tuyên cáo"
+    },
+    {
+     "en": "humaneness",
+     "vi": "lòng nhân nghĩa"
+    }
+   ]
+  },
+  {
+   "id": "c18_dynasty",
+   "kind": "true",
+   "title": {
+    "vi": "Nhà Hậu Lê ra đời",
+    "en": "The Later Le dynasty begins"
+   },
+   "body": {
+    "vi": "Lê Lợi lên ngôi hoàng đế ngày 29/4/1428, niên hiệu Thuận Thiên, lập nhà Hậu Lê, hay Lê sơ. Chính quyền Giao Chỉ của nhà Minh bị bãi bỏ, độc lập được khôi phục. Lê Lợi mất năm 1433.",
+    "en": "Le Loi took the throne on 29 April 1428 with the reign name Thuan Thien and founded the Later Le dynasty, or Early Le. The Ming administration of Jiaozhi was abolished and independence restored. Le Loi died in 1433."
+   },
+   "source": "Wikipedia en: Lê Lợi, Jiaozhi (Ming province)",
+   "vocab": [
+    {
+     "en": "dynasty",
+     "vi": "triều đại"
+    },
+    {
+     "en": "independence",
+     "vi": "độc lập"
+    }
+   ]
+  },
+  {
+   "id": "c18_sword_legend",
+   "kind": "legend",
+   "title": {
+    "vi": "Gươm thần và Hồ Gươm",
+    "en": "The magic sword and Sword Lake"
+   },
+   "body": {
+    "vi": "Truyền thuyết kể Lê Lợi nhận được gươm thần, sau chiến thắng trả gươm cho Rùa Vàng ở hồ Hoàn Kiếm. Đây là truyền thuyết, không phải sử liệu có kiểm chứng. Truyện nói lên ước mong hòa bình của dân ta.",
+    "en": "A legend says Le Loi received a magic sword and, after victory, returned it to the Golden Turtle in Hoan Kiem lake. This is a legend, not verified history. The tale expresses our people's wish for peace."
+   },
+   "source": "Wikipedia en: Lê Lợi (marks it as legend)",
+   "vocab": [
+    {
+     "en": "legend",
+     "vi": "truyền thuyết"
+    },
+    {
+     "en": "sword",
+     "vi": "gươm, kiếm"
+    }
+   ]
+  },
+  {
+   "id": "c18_scout_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Cậu bé trinh sát (hư cấu)",
+    "en": "The young scout (fiction)"
+   },
+   "body": {
+    "vi": "Cậu bé trinh sát là nhân vật do trò chơi tạo ra, không có trong sử sách. Sương mù ở màn chơi chỉ để tạo không khí; các nguồn không xác nhận có sương mù ở Chi Lăng. Số lượng quân trong màn chơi cũng chỉ là mô phỏng.",
+    "en": "The young scout is a character made by the game and is not in the history books. The fog in the level only sets the mood; sources do not confirm fog at Chi Lang. The troop numbers in the level are also only a simulation."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "scout",
+     "vi": "trinh sát"
+    },
+    {
+     "en": "fog",
+     "vi": "sương mù"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q18_01",
+   "topic": "ep18_lamson1418",
+   "q": {
+    "vi": "Năm 1418, Lê Lợi làm gì ở Lam Sơn?",
+    "en": "In 1418, what did Le Loi do at Lam Son?"
+   },
+   "choices": [
+    {
+     "vi": "Dời đô ra Thăng Long",
+     "en": "Moved the capital to Thang Long"
+    },
+    {
+     "vi": "Xưng Bình Định vương và dựng cờ khởi nghĩa",
+     "en": "Took the title Binh Dinh Vuong and raised the banner of revolt"
+    },
+    {
+     "vi": "Đánh quân Mông – Nguyên",
+     "en": "Fought the Mongol-Yuan army"
+    },
+    {
+     "vi": "Lên ngôi hoàng đế",
+     "en": "Became emperor"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Ông lên ngôi hoàng đế muộn hơn, năm 1428.",
+    "en": "He became emperor later, in 1428."
+   }
+  },
+  {
+   "id": "q18_02",
+   "topic": "ep18_lamson1418",
+   "q": {
+    "vi": "Ai soạn Bình Ngô đại cáo?",
+    "en": "Who wrote the Binh Ngo dai cao?"
+   },
+   "choices": [
+    {
+     "vi": "Trần Hưng Đạo",
+     "en": "Tran Hung Dao"
+    },
+    {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    },
+    {
+     "vi": "Lý Thường Kiệt",
+     "en": "Ly Thuong Kiet"
+    },
+    {
+     "vi": "Nguyễn Trãi",
+     "en": "Nguyen Trai"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Nguyễn Trãi soạn theo lệnh Lê Lợi để công bố chiến thắng.",
+    "en": "Nguyen Trai wrote it on Le Loi's order to announce the victory."
+   }
+  },
+  {
+   "id": "q18_03",
+   "topic": "ep18_lamson1418",
+   "q": {
+    "vi": "Kế nào đã giúp quân ta thắng ở ải Chi Lăng?",
+    "en": "Which tactic helped our forces win at Chi Lang Pass?"
+   },
+   "choices": [
+    {
+     "vi": "Giả thua nhử kỵ binh vào đất lầy rồi phục kích",
+     "en": "Feigning retreat and ambushing cavalry on marshy ground"
+    },
+    {
+     "vi": "Dùng thuyền bao vây",
+     "en": "Surrounding them with boats"
+    },
+    {
+     "vi": "Đốt rừng",
+     "en": "Burning the forest"
+    },
+    {
+     "vi": "Xây thành cao",
+     "en": "Building tall walls"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Kỵ binh sa lầy nên mất sức mạnh.",
+    "en": "The bogged-down cavalry lost its strength."
+   }
+  },
+  {
+   "id": "q18_04",
+   "topic": "ep18_lamson1418",
+   "q": {
+    "vi": "Ai là tướng Minh bị giết trong trận Chi Lăng năm 1427?",
+    "en": "Which Ming commander was killed at the Battle of Chi Lang in 1427?"
+   },
+   "choices": [
+    {
+     "vi": "Mã Viện",
+     "en": "Ma Yuan"
+    },
+    {
+     "vi": "Toa Đô",
+     "en": "Sogetu"
+    },
+    {
+     "vi": "Liễu Thăng",
+     "en": "Liu Sheng"
+    },
+    {
+     "vi": "Lưu Hoằng Tháo",
+     "en": "Liu Hongcao"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Các tên còn lại thuộc những thời kỳ khác.",
+    "en": "The other names belong to other periods."
+   }
+  },
+  {
+   "id": "q18_05",
+   "topic": "ep18_lamson1418",
+   "q": {
+    "vi": "Hội thề Đông Quan cho phép điều gì?",
+    "en": "What did the Dong Quan oath allow?"
+   },
+   "choices": [
+    {
+     "vi": "Nhà Minh giữ thành Đông Quan",
+     "en": "The Ming to keep Dong Quan citadel"
+    },
+    {
+     "vi": "Lê Lợi nhường ngôi",
+     "en": "Le Loi to give up his post"
+    },
+    {
+     "vi": "Quân Lam Sơn giải tán",
+     "en": "The Lam Son army to disband"
+    },
+    {
+     "vi": "Quân Minh rút về nước an toàn",
+     "en": "The Ming troops to withdraw safely"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Đây là thỏa thuận kết thúc cuộc chiến cuối năm 1427.",
+    "en": "This agreement ended the war in late 1427."
+   }
+  },
+  {
+   "id": "q18_06",
+   "topic": "ep18_lamson1418",
+   "q": {
+    "vi": "Năm 1428, Lê Lợi lập ra triều đại nào?",
+    "en": "Which dynasty did Le Loi found in 1428?"
+   },
+   "choices": [
+    {
+     "vi": "Nhà Trần",
+     "en": "The Tran dynasty"
+    },
+    {
+     "vi": "Nhà Hậu Lê (Lê sơ)",
+     "en": "The Later Le (Early Le) dynasty"
+    },
+    {
+     "vi": "Nhà Hồ",
+     "en": "The Ho dynasty"
+    },
+    {
+     "vi": "Nhà Lý",
+     "en": "The Ly dynasty"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Lê Lợi lên ngôi ngày 29/4/1428.",
+    "en": "Le Loi took the throne on 29 April 1428."
+   }
+  },
+  {
+   "id": "q18_07",
+   "topic": "ep18_lamson1418",
+   "q": {
+    "vi": "Câu chuyện Lê Lợi trả gươm thần cho Rùa Vàng thuộc loại nào?",
+    "en": "What kind of story is Le Loi returning the magic sword to the Golden Turtle?"
+   },
+   "choices": [
+    {
+     "vi": "Sử liệu đã kiểm chứng",
+     "en": "Verified history"
+    },
+    {
+     "vi": "Một hiệp ước",
+     "en": "A treaty"
+    },
+    {
+     "vi": "Truyền thuyết",
+     "en": "A legend"
+    },
+    {
+     "vi": "Một bài thi",
+     "en": "An exam question"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Đây là truyền thuyết, không phải sử liệu kiểm chứng.",
+    "en": "It is a legend, not verified history."
+   }
+  },
+  {
+   "id": "q18_08",
+   "topic": "ep18_lamson1418",
+   "q": {
+    "vi": "'Ambush' trong tiếng Việt nghĩa là gì?",
+    "en": "What is 'ambush' in Vietnamese?"
+   },
+   "choices": [
+    {
+     "vi": "Phục kích",
+     "en": "A surprise attack from hiding"
+    },
+    {
+     "vi": "Lời thề",
+     "en": "Oath"
+    },
+    {
+     "vi": "Bản đồ",
+     "en": "Map"
+    },
+    {
+     "vi": "Đầu hàng",
+     "en": "Surrender"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Ambush là mai phục rồi bất ngờ tấn công, như ở Tốt Động và Chi Lăng.",
+    "en": "An ambush is a surprise attack from hiding, as at Tot Dong and Chi Lang."
+   }
+  }
+ ]
+}

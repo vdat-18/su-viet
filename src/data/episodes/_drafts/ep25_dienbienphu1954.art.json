@@ -1,0 +1,19 @@
+{
+ "bg": "Top-down arena terrain: a green mountain valley floor with rice-paddy edges, winding red-earth trails, patches of bamboo and low forested hills at the borders, light mist, no people, no vehicles, no text, soft folk-art colours",
+ "card": "Wide scene: a long line of civilian porters with shoulder poles and loaded bicycles winding through misty green mountains toward a valley at dawn, a red flag far ahead, hopeful and heroic mood, no weapons firing, no text, child-friendly",
+ "beats": {
+  "ep25_dienbienphu1954_b1": "A broad green mountain valley ringed by forested hills with a small airstrip and fortified hilltops at dawn, mist in the valley, calm strategic view, no people close up",
+  "ep25_dienbienphu1954_b2": "Soldiers and villagers pulling a heavy cannon on ropes up a steep forested mountain path, camouflage branches, teamwork, folk-art style, no weapons firing",
+  "ep25_dienbienphu1954_b3": "A long line of civilians in conical hats and headscarves with shoulder poles and heavily loaded bicycles pushed along a mountain trail among bamboo and mist, folk-art, warm earth tones",
+  "ep25_dienbienphu1954_b4": "A young woman in a headscarf pushing a loaded bicycle uphill in light rain, a friend with a shoulder pole behind her, green mountain, determined mood",
+  "ep25_dienbienphu1954_b5": "A misty hillside with trenches zigzagging toward a fortified hilltop, a red flag with yellow star waiting at the foot of the hill, tense calm dawn, no people",
+  "ep25_dienbienphu1954_b6": "A red flag with yellow star raised on top of a hill command bunker at golden evening, soldiers in the distance cheering, smoke clearing, solemn victorious mood, no gore",
+  "ep25_dienbienphu1954_b7": "A grand lakeside meeting hall in Switzerland with a long table, flags of several nations and delegates seen from behind, snowy mountains in the window, calm diplomatic mood, no text",
+  "ep25_dienbienphu1954_b8": "A wooden bridge over a calm river with two banks and green fields, a painted line down the middle of the bridge, dawn mist, quiet mood, no people",
+  "ep25_dienbienphu1954_b9": "A quiet memorial garden with lotus flowers, incense and an old bicycle leaning on a tree, a girl placing a flower, soft evening light, respectful mood"
+ },
+ "portraits": {
+  "hanh_dancong": "Portrait of a determined young Vietnamese woman about twenty in a brown tunic and checked headscarf with a shoulder pole, Dong Ho woodblock folk-art character, friendly resolute face",
+  "vo_nguyen_giap": "Respectful stylised folk-art portrait of General Vo Nguyen Giap in a plain olive military-style jacket and cap, calm thoughtful expression, not photorealistic"
+ }
+}

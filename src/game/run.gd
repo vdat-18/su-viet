@@ -1,0 +1,1366 @@
+extends Node2D
+## The action level. Parameterised by an episode's "mode" block:
+##   type "tide_stakes": prep (low tide, place stakes) -> rise (lure) -> high -> ebb (ships impale on stakes).
+##   type "waves": survive waves then defeat a boss. Optional "fog" modifier and "defend" objective.
+
+const W := 1280.0
+const H := 720.0
+const PREP_TIME := 16.0
+const RISE_TIME := 20.0
+const HIGH_TIME := 5.0
+const EBB_TIME := 22.0
+const WEAPONS := {
+	"cung": {"rate": 0.27, "dmg": 12.0, "speed": 760.0, "pierce": 0, "life": 0.95, "melee": false},
+	"giao": {"rate": 0.62, "dmg": 30.0, "speed": 560.0, "pierce": 2, "life": 1.0, "melee": false},
+	"cheo": {"rate": 0.42, "dmg": 24.0, "speed": 0.0, "pierce": 0, "life": 0.0, "melee": true},
+}
+const KINDS := {
+	"light": {"hp": 26.0, "speed": 178.0, "radius": 20.0, "h": 74.0, "contact": 7.0, "merit": 1, "draft": 0.0, "rate": 0.0},
+	"archer": {"hp": 34.0, "speed": 108.0, "radius": 22.0, "h": 80.0, "contact": 5.0, "merit": 2, "draft": 0.32, "rate": 1.9},
+	"heavy": {"hp": 120.0, "speed": 62.0, "radius": 36.0, "h": 156.0, "contact": 16.0, "merit": 4, "draft": 0.62, "rate": 0.0},
+}
+
+var args: Dictionary = {}
+var ep: Dictionary = {}
+var mode: Dictionary = {}
+var tide_mode := false
+var land := false
+var fog := false
+var defend := false
+
+var state := "intro"
+var time_total := 0.0
+var cycles := 3
+var cycle := 0
+var boss_cycle := false
+var phase := "prep"
+var phase_t := 0.0
+var phase_dur := PREP_TIME
+var tide := 0.1
+var wave_queue: Array = []
+var spawn_timer := 0.0
+var boss: Unit = null
+var boss_spawned := false
+var boss_dead := false
+var boss_hp_saved := -1.0
+var enemies: Array = []
+var stakes: Array = []
+var projs: Array = []
+var player: Unit
+var target: Unit = null
+var texts: Array = []
+var parts: Array = []
+
+var mods := {"dmg": 1.0, "speed": 1.0, "dash_cd": 1.0, "stake_cap": 0, "stake_dmg": 1.0, "multishot": 0, "pierce": 0,
+	"melee_r": 1.0, "prep_bonus": 0.0, "stuck_bonus": 1.0, "fire_stake": false, "maxhp": 0, "regen": 0.0, "merit_mul": 1.0}
+var weapon := "cung"
+var atk_cd := 0.0
+var dash_t := 0.0
+var dash_cd_t := 0.0
+var dash_dir := Vector2.ZERO
+var stake_cd := 0.0
+var stakes_left := 8
+var run_merit := 0
+var kills := 0
+var stuck_kills := 0
+var quiz_right := 0
+var quiz_total := 0
+var taken: Array = []
+var shake_off := Vector2.ZERO
+var hurt_flash := 0.0
+var swing_t := 0.0
+var swing_dir := Vector2.RIGHT
+var heat := 0
+var assist := false
+var touch: Control = null
+var _prev_phase := ""
+var _first := {}
+var bot := false
+var bot_stake := false
+var bot_passive := false
+var _bot_i := 0
+
+var layer_stakes: Node2D
+var layer_units: Node2D
+var layer_proj: Node2D
+var overlay: Node2D
+var hud: CanvasLayer
+var ui: Control
+var hud_phase: Label
+var hud_hint: Label
+var hud_hp: ProgressBar
+var hud_tide: ProgressBar
+var hud_stakes: Label
+var hud_cycle: Label
+var hud_merit: Label
+var hud_boss: ProgressBar
+var hud_boss_name: Label
+var banner: Label
+var bark_panel: PanelContainer
+var bark_pic: TextureRect
+var bark_text: RichTextLabel
+var bark_t := 0.0
+var modal: Control = null
+var ready_btn: Button
+
+
+class Stake extends Node2D:
+	var run: Node2D
+	var tex: Texture2D
+	var fire := false
+
+	func _draw() -> void:
+		var vis := 1.0
+		if run.tide_mode and run.tide > 0.4:
+			vis = clampf(1.0 - (run.tide - 0.4) * 2.2, 0.2, 1.0)
+		var col := Color(1, 1, 1, vis)
+		if tex:
+			var s := 64.0 / float(tex.get_height())
+			var sz := Vector2(tex.get_width(), tex.get_height()) * s
+			draw_texture_rect(tex, Rect2(-sz * 0.5, sz), false, col)
+		else:
+			draw_line(Vector2(0, 22), Vector2(0, -22), Color(0.4, 0.25, 0.1, vis), 8.0)
+		if fire:
+			draw_circle(Vector2(0, -22), 7.0, Color(1.0, 0.5, 0.1, 0.7 * vis))
+
+
+class Overlay extends Node2D:
+	var run: Node2D
+
+	func _draw() -> void:
+		run.draw_overlay(self)
+
+
+func _ready() -> void:
+	var id: String = str(args.get("episode", Data.episodes[0]["id"]))
+	ep = Data.episode(id)
+	mode = ep.get("mode", {})
+	tide_mode = mode.get("type", "waves") == "tide_stakes"
+	land = mode.get("terrain", "water") == "land"
+	fog = mode.get("modifier", "") == "fog"
+	defend = mode.get("objective", "boss") == "defend"
+	cycles = int(mode.get("cycles", mode.get("waves", []).size() if not tide_mode else 3))
+	if not tide_mode:
+		cycles = (mode.get("waves", []) as Array).size()
+	bot = OS.get_cmdline_user_args().has("--bot")
+	bot_passive = OS.get_cmdline_user_args().has("--passive")
+	heat = int(Save.get_v("heat", 0))
+	assist = bool(Save.get_v("assist", false))
+	weapon = str(Save.get_v("weapon", "cung"))
+	if not (Save.get_v("unlocks") as Array).has(weapon):
+		weapon = "cung"
+	stakes_left = _stake_cap()
+	Save.set_v("runs", int(Save.get_v("runs", 0)) + 1)
+
+	layer_stakes = Node2D.new()
+	add_child(layer_stakes)
+	layer_units = Node2D.new()
+	add_child(layer_units)
+	layer_proj = Node2D.new()
+	add_child(layer_proj)
+	var ov := Overlay.new()
+	ov.run = self
+	overlay = ov
+	add_child(overlay)
+	_make_player()
+	if defend:
+		_make_target()
+	_build_hud()
+	Sfx.music("battle")
+	state = "intro"
+	_show_banner(Loc.pick(ep.get("title", "")), Loc.pick(ep.get("objective", {"vi": "Hạ tướng địch!", "en": "Defeat the enemy commander!"})))
+	get_tree().create_timer(2.6).timeout.connect(func():
+		if state == "intro":
+			_begin_cycle())
+
+
+func _stake_cap() -> int:
+	return 8 + int(mods["stake_cap"]) + Save.perm_level("stakes") * 2
+
+
+func _max_hp() -> float:
+	var hp := 100.0 + Save.perm_level("hp") * 10.0 + float(mods["maxhp"])
+	if assist:
+		hp *= 1.4
+	return hp
+
+
+func _make_player() -> void:
+	player = Unit.new()
+	player.team = 0
+	player.kind = "player"
+	player.max_hp = _max_hp()
+	player.hp = player.max_hp
+	player.radius = 22.0
+	player.speed = 255.0
+	player.tex_h = 84.0
+	player.land = land
+	player.tex = Fx.tex("spr_hero_land") if land and Fx.tex("spr_hero_land") else Fx.tex("spr_player")
+	player.position = Vector2(300, H * 0.5)
+	player.heading = 0.0
+	layer_units.add_child(player)
+
+
+func _make_target() -> void:
+	target = Unit.new()
+	target.team = 0
+	target.kind = "target"
+	target.max_hp = 400.0
+	target.hp = 400.0
+	target.radius = 60.0
+	target.tex_h = 150.0
+	target.tex = Fx.tex("spr_target")
+	target.position = Vector2(150, H * 0.5)
+	target.heading = -PI * 0.5
+	layer_units.add_child(target)
+
+
+
+# ---------------------------------------------------------------- test bot (--bot)
+func _bot_move() -> Vector2:
+	bot_stake = false
+	if phase == "prep" and tide_mode:
+		var tgt := Vector2(640.0 + (_bot_i % 2) * 70.0, 150.0 + (_bot_i % 8) * 62.0)
+		if player.position.distance_to(tgt) < 26.0:
+			bot_stake = true
+			if stake_cd <= 0.0 and stakes_left > 0:
+				_bot_i += 1
+		if stakes_left <= 0:
+			tgt = Vector2(330, 360)
+		return (tgt - player.position).normalized()
+	var home := Vector2(330.0, 360.0)
+	var v := (home - player.position) * 0.01
+	var n := _nearest_enemy(player.position)
+	if n and n.position.distance_to(player.position) < 260.0:
+		var away: Vector2 = (player.position - n.position).normalized()
+		v += away + away.orthogonal() * 0.6
+	return v.limit_length(1.0)
+
+
+# ---------------------------------------------------------------- phases
+func _begin_cycle() -> void:
+	state = "play"
+	boss_cycle = (cycle >= cycles)
+	if tide_mode:
+		_set_phase("prep")
+	else:
+		_set_phase("rise")
+		_queue_wave()
+	_update_cycle_label()
+
+
+func _set_phase(p: String) -> void:
+	if bot:
+		print("BOT phase=%s cycle=%d tide_t=%.1f enemies=%d stakes=%d hp=%d" % [p, cycle, time_total, enemies.size(), stakes.size(), int(player.hp)])
+	phase = p
+	phase_t = 0.0
+	match p:
+		"prep":
+			phase_dur = PREP_TIME + float(mods["prep_bonus"])
+			stakes_left = mini(stakes_left + 3, _stake_cap()) if cycle > 0 else _stake_cap()
+			_bark("prep")
+			Sfx.play("horn", 0.7)
+			if ready_btn:
+				ready_btn.visible = true
+		"rise":
+			phase_dur = RISE_TIME
+			for e in enemies:
+				e.retreating = false
+			if tide_mode:
+				_queue_wave()
+				_bark("rise")
+				Sfx.play("horn", 0.9, 1.2)
+			if ready_btn:
+				ready_btn.visible = false
+		"high":
+			phase_dur = HIGH_TIME
+			_bark("high")
+		"ebb":
+			phase_dur = EBB_TIME
+			_bark("ebb")
+			Sfx.play("horn", 0.7, 0.8)
+	_refresh_phase_label()
+
+
+func _queue_wave() -> void:
+	wave_queue.clear()
+	var waves: Array = mode.get("waves", [])
+	var spec: Dictionary = {}
+	if cycle < waves.size():
+		spec = waves[cycle]
+	var hm := 1.0 + 0.25 * heat
+	for k in ["heavy", "archer", "light"]:
+		var n := int(round(float(spec.get(k, 0)) * hm))
+		for i in n:
+			wave_queue.append(k)
+	wave_queue.shuffle()
+	if boss_cycle and not boss_spawned:
+		wave_queue.push_front("boss")
+		var esc: Dictionary = mode.get("boss", {}).get("escort", {})
+		for k in esc:
+			for i in int(esc[k]):
+				wave_queue.append(k)
+	spawn_timer = 0.5 if not tide_mode else 0.0
+
+
+func _cycle_done() -> void:
+	# retreat survivors, then quiz, then upgrade, then next cycle
+	for e in enemies.duplicate():
+		if not e.is_boss:
+			_remove_enemy(e, false)
+	projs_clear()
+	if boss_dead:
+		_end_run(true)
+		return
+	if boss_cycle:
+		# boss survived the tide: another tide cycle (boss keeps its health)
+		state = "play"
+		if tide_mode:
+			_set_phase("prep")
+		else:
+			_queue_wave()
+			_set_phase("rise")
+		return
+	cycle += 1
+	Save.add_merit(0)
+	state = "quiz"
+	_open_quiz()
+
+
+func projs_clear() -> void:
+	for p in projs:
+		if is_instance_valid(p):
+			p.queue_free()
+	projs.clear()
+
+
+# ---------------------------------------------------------------- main loop
+func _process(delta: float) -> void:
+	if state == "intro" or state == "end":
+		_update_fx(delta)
+		return
+	if Input.is_action_just_pressed("pause") and modal == null:
+		_open_pause()
+		return
+	if state != "play":
+		_update_fx(delta)
+		return
+	time_total += delta
+	Save.d["play_seconds"] = float(Save.d["play_seconds"]) + delta
+	_update_phase(delta)
+	_update_player(delta)
+	_update_enemies(delta)
+	_update_projs(delta)
+	_update_stuck(delta)
+	_update_fx(delta)
+	_update_hud()
+	queue_redraw()
+	overlay.queue_redraw()
+	_check_end(delta)
+
+
+func _update_phase(delta: float) -> void:
+	phase_t += delta
+	if tide_mode:
+		match phase:
+			"prep":
+				tide = 0.1
+				if phase_t >= phase_dur:
+					_set_phase("rise")
+			"rise":
+				tide = lerpf(0.1, 0.95, clampf(phase_t / phase_dur, 0.0, 1.0))
+				if phase_t >= phase_dur:
+					_set_phase("high")
+			"high":
+				tide = 0.95
+				if phase_t >= phase_dur:
+					_set_phase("ebb")
+			"ebb":
+				tide = lerpf(0.95, 0.1, clampf(phase_t / phase_dur, 0.0, 1.0))
+				if phase_t >= phase_dur:
+					_cycle_done()
+					return
+		# early finish: everything dead after the wave arrived
+		if phase in ["high", "ebb"] and wave_queue.is_empty() and enemies.is_empty() and not boss_cycle:
+			if phase_t > 1.2:
+				_cycle_done()
+				return
+		if boss_dead and enemies.is_empty():
+			_cycle_done()
+			return
+	else:
+		tide = 0.9
+		if wave_queue.is_empty() and enemies.is_empty():
+			if boss_cycle and boss_dead:
+				_cycle_done()
+				return
+			if not boss_cycle or boss_spawned:
+				if phase_t > 1.2:
+					_cycle_done()
+					return
+	# spawning
+	if (not tide_mode and phase == "rise") or (tide_mode and phase == "rise" and tide >= 0.45) or (tide_mode and phase in ["high", "ebb"]):
+		if wave_queue.size() > 0:
+			spawn_timer -= delta
+			if spawn_timer <= 0.0:
+				_spawn(wave_queue.pop_front())
+				spawn_timer = 0.9 if tide_mode else 1.1
+
+
+func _check_end(_delta: float) -> void:
+	if player.hp <= 0.0:
+		_end_run(false)
+	elif target and target.hp <= 0.0:
+		_end_run(false)
+
+
+# ---------------------------------------------------------------- player
+func _move_input() -> Vector2:
+	if bot:
+		return _bot_move()
+	var v := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if touch and touch.get("move_vec") != null and (touch.get("move_vec") as Vector2).length() > 0.1:
+		v = touch.get("move_vec")
+	return v
+
+
+func _aim_dir() -> Vector2:
+	if bot:
+		var nb := _nearest_enemy(player.position)
+		return (nb.position - player.position).normalized() if nb else Vector2.RIGHT
+	var joy := Vector2(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X), Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y))
+	if joy.length() > 0.4:
+		return joy.normalized()
+	if touch or enemies.size() > 0 and Input.get_connected_joypads().size() > 0:
+		var n := _nearest_enemy(player.position)
+		if n:
+			return (n.position - player.position).normalized()
+	var m := get_global_mouse_position() - player.position
+	if m.length() < 4.0:
+		return Vector2.RIGHT.rotated(player.heading)
+	return m.normalized()
+
+
+func _nearest_enemy(p: Vector2) -> Unit:
+	var best: Unit = null
+	var bd := 1e9
+	for e in enemies:
+		var d := p.distance_squared_to(e.position)
+		if d < bd:
+			bd = d
+			best = e
+	return best
+
+
+func _update_player(delta: float) -> void:
+	hurt_flash = maxf(0.0, hurt_flash - delta * 3.0)
+	player.hurt_cd = maxf(0.0, player.hurt_cd - delta)
+	atk_cd = maxf(0.0, atk_cd - delta)
+	stake_cd = maxf(0.0, stake_cd - delta)
+	dash_cd_t = maxf(0.0, dash_cd_t - delta)
+	swing_t = maxf(0.0, swing_t - delta)
+	if float(mods["regen"]) > 0.0:
+		player.hp = minf(player.max_hp, player.hp + float(mods["regen"]) * delta)
+	var mv := _move_input()
+	var spd: float = player.speed * float(mods["speed"])
+	if dash_t > 0.0:
+		dash_t -= delta
+		player.vel = dash_dir * 720.0
+		player.immune_t = 0.2
+		if randf() < 0.6:
+			_particle(player.position, Color(0.8, 0.9, 1.0, 0.8), 1)
+	else:
+		player.vel = player.vel.lerp(mv * spd, clampf(delta * 11.0, 0.0, 1.0))
+		player.immune_t = maxf(0.0, player.immune_t - delta)
+		if (Input.is_action_just_pressed("dash") or (touch and touch.get("dash_pressed") == true)) and dash_cd_t <= 0.0:
+			var dd := mv if mv.length() > 0.2 else Vector2.RIGHT.rotated(player.heading)
+			dash_dir = dd.normalized()
+			dash_t = 0.2
+			dash_cd_t = 1.1 * float(mods["dash_cd"])
+			Sfx.play("dash")
+			Fx.shake(2.0)
+	if touch:
+		touch.set("dash_pressed", false)
+	player.position += player.vel * delta
+	_clamp_to_water(player)
+	if player.vel.length() > 20.0:
+		player.heading = lerp_angle(player.heading, player.vel.angle(), clampf(delta * 12.0, 0.0, 1.0))
+	# attack
+	var attacking: bool = (bot and enemies.size() > 0 and not (bot_passive and phase != "ebb")) or Input.is_action_pressed("attack") or (touch != null and touch.get("attack_down") == true)
+	if attacking and atk_cd <= 0.0 and dash_t <= 0.0:
+		_player_attack()
+	# stake
+	var want_stake: bool = bot_stake or Input.is_action_pressed("stake") or (touch != null and touch.get("stake_pressed") == true)
+	if touch:
+		touch.set("stake_pressed", false)
+	if want_stake and tide_mode and stake_cd <= 0.0:
+		_place_stake()
+
+
+func _player_attack() -> void:
+	var w: Dictionary = WEAPONS[weapon]
+	var dir := _aim_dir()
+	player.heading = lerp_angle(player.heading, dir.angle(), 0.5)
+	atk_cd = float(w["rate"])
+	if w["melee"]:
+		swing_t = 0.18
+		swing_dir = dir
+		Sfx.play("swing")
+		var r := 105.0 * float(mods["melee_r"])
+		for e in enemies.duplicate():
+			var rel: Vector2 = e.position - player.position
+			if rel.length() < r + e.radius and absf(angle_difference(dir.angle(), rel.angle())) < deg_to_rad(80.0):
+				var resist := 0.35 if e.kind == "heavy" or e.is_boss else 1.0
+				e.knock = rel.normalized() * 380.0 * resist
+				_damage_enemy(e, float(w["dmg"]) * float(mods["dmg"]))
+	else:
+		Sfx.play("shoot", 0.7, 1.0 if weapon == "cung" else 0.8)
+		var n := 1 + int(mods["multishot"])
+		var spread := deg_to_rad(9.0)
+		for i in n:
+			var off := (i - (n - 1) * 0.5) * spread
+			var p := Proj.new()
+			p.team = 0
+			p.position = player.position + dir * 26.0
+			p.vel = dir.rotated(off) * float(w["speed"])
+			p.dmg = float(w["dmg"]) * float(mods["dmg"])
+			p.life = float(w["life"])
+			p.pierce = int(w["pierce"]) + int(mods["pierce"])
+			p.length = 34.0 if weapon == "cung" else 52.0
+			p.radius = 10.0 if weapon == "cung" else 14.0
+			p.fire = bool(mods["fire_stake"]) and weapon == "cung" and false
+			layer_proj.add_child(p)
+			projs.append(p)
+
+
+func _place_stake() -> void:
+	if phase != "prep" and tide > 0.4:
+		_float_text(player.position, Loc.t("hint_water_high"), UI.INDIGO)
+		stake_cd = 0.6
+		return
+	if stakes_left <= 0:
+		_float_text(player.position, Loc.t("hint_no_stakes"), UI.RED)
+		stake_cd = 0.6
+		return
+	for s in stakes:
+		if s.position.distance_to(player.position) < 34.0:
+			stake_cd = 0.2
+			return
+	var st := Stake.new()
+	st.run = self
+	st.tex = Fx.tex("spr_stake")
+	st.fire = bool(mods["fire_stake"])
+	st.position = player.position
+	layer_stakes.add_child(st)
+	stakes.append(st)
+	stakes_left -= 1
+	stake_cd = 0.28
+	Sfx.play("stake")
+	Fx.shake(2.5)
+	_particle(player.position, Color(0.7, 0.85, 1.0, 0.9), 8)
+	_first_event("first_stake")
+
+
+func _clamp_to_water(u: Unit) -> void:
+	if land:
+		u.position.x = clampf(u.position.x, 30.0, W - 30.0)
+		u.position.y = clampf(u.position.y, 40.0, H - 40.0)
+		return
+	u.position.x = clampf(u.position.x, 30.0, W + 140.0 if u.team == 1 else W - 30.0)
+	u.position.y = clampf(u.position.y, _bank_top() + u.radius, _bank_bot() - u.radius)
+
+
+func _bank_top() -> float:
+	return 78.0 + (1.0 - tide) * 50.0 if tide_mode else 82.0
+
+
+func _bank_bot() -> float:
+	return 642.0 - (1.0 - tide) * 50.0 if tide_mode else 638.0
+
+
+# ---------------------------------------------------------------- enemies
+func _spawn(kind: String) -> void:
+	var u := Unit.new()
+	u.team = 1
+	u.land = land
+	var hm := 1.0 + 0.06 * heat
+	if kind == "boss":
+		var b: Dictionary = mode.get("boss", {})
+		u.kind = "boss"
+		u.is_boss = true
+		u.max_hp = float(b.get("hp", 600.0)) * (1.0 + 0.15 * heat)
+		u.hp = u.max_hp if boss_hp_saved < 0.0 else boss_hp_saved
+		u.speed = 80.0
+		u.radius = 62.0
+		u.tex_h = 240.0
+		u.contact_dmg = 22.0
+		u.draft = 0.72
+		u.merit = 25
+		u.shoot_rate = 2.6
+		u.armor = 0.8 if tide_mode else 0.0
+		u.tex = Fx.tex("spr_land_boss") if land and Fx.tex("spr_land_boss") else Fx.tex("spr_boss")
+		boss = u
+		boss_spawned = true
+		_show_boss_bar(b)
+		_bark("boss")
+	else:
+		var k: Dictionary = KINDS[kind]
+		u.kind = kind
+		u.max_hp = float(k["hp"]) * (1.0 + 0.1 * heat)
+		u.hp = u.max_hp
+		u.speed = float(k["speed"]) * hm
+		u.radius = float(k["radius"])
+		u.tex_h = float(k["h"])
+		u.contact_dmg = float(k["contact"])
+		u.draft = float(k["draft"]) if (tide_mode and not land) else 0.0
+		u.merit = int(k["merit"])
+		u.shoot_rate = float(k["rate"])
+		u.armor = 0.75 if (kind == "heavy" and tide_mode) else 0.0
+		u.tex = _enemy_tex(kind)
+		if kind == "archer":
+			u.tint = Color(1.0, 0.82, 0.82)
+	if land:
+		u.tint = Color.from_string(str(mode.get("faction_color", "#ffffff")), Color.WHITE).lerp(Color.WHITE, 0.55) if kind != "boss" else Color.WHITE
+	u.shoot_cd = randf_range(0.5, 1.8)
+	u.spawn_t = 0.6
+	# spawn position
+	if land:
+		var side := randi() % 3
+		match side:
+			0: u.position = Vector2(W + 40, randf_range(80, H - 80))
+			1: u.position = Vector2(randf_range(500, W - 60), -40)
+			_: u.position = Vector2(randf_range(500, W - 60), H + 40)
+	else:
+		u.position = Vector2(W + 90, randf_range(_bank_top() + 80, _bank_bot() - 80))
+	u.heading = PI
+	layer_units.add_child(u)
+	enemies.append(u)
+
+
+func _enemy_tex(kind: String) -> Texture2D:
+	if land:
+		var t: Texture2D = Fx.tex("spr_land_" + kind)
+		if t:
+			return t
+	return Fx.tex("spr_enemy_big") if kind == "heavy" else Fx.tex("spr_enemy_small")
+
+
+func _goal_for(e: Unit) -> Node2D:
+	if target and target.hp > 0.0 and (e.position.distance_to(target.position) < e.position.distance_to(player.position) * 1.4 or e.kind == "heavy"):
+		return target
+	return player
+
+
+func _update_enemies(delta: float) -> void:
+	for e in enemies.duplicate():
+		if not is_instance_valid(e):
+			continue
+		e.spawn_t = maxf(0.0, e.spawn_t - delta)
+		e.hurt_cd = maxf(0.0, e.hurt_cd - delta)
+		e.immune_t = maxf(0.0, e.immune_t - delta)
+		e.knock = e.knock.move_toward(Vector2.ZERO, 900.0 * delta)
+		if fog:
+			var d: float = e.position.distance_to(player.position)
+			e.fog_alpha = clampf(1.15 - (d - 260.0) / 160.0, 0.05, 1.0)
+		var goal := _goal_for(e)
+		var to: Vector2 = goal.position - e.position
+		var dist := to.length()
+		var dir := to / maxf(dist, 0.001)
+		var desired := Vector2.ZERO
+		if e.is_stuck():
+			e.stuck_t -= delta
+			if e.stuck_t <= 0.0:
+				e.immune_t = 5.0
+			desired = Vector2.ZERO
+			e.vel = Vector2.ZERO
+		elif e.charge_t > 0.0:
+			e.charge_t -= delta
+			if e.charge_t > 0.0 and e.charge_t < 0.7:
+				desired = e.charge_dir * 560.0
+		else:
+			var spd: float = e.speed * (0.75 if assist else 1.0)
+			match e.kind:
+				"light":
+					e.ai_t += delta
+					desired = (dir + dir.orthogonal() * sin(e.ai_t * 3.0) * 0.45).normalized() * spd
+				"archer":
+					if dist > 340.0:
+						desired = dir * spd
+					elif dist < 240.0:
+						desired = -dir * spd * 0.7
+					else:
+						desired = dir.orthogonal() * spd * 0.6
+					e.shoot_cd -= delta
+					if e.shoot_cd <= 0.0 and e.spawn_t <= 0.0:
+						e.shoot_cd = e.shoot_rate
+						_enemy_shot(e, goal.position, 1, 0.0, 9.0)
+				"heavy":
+					desired = dir * spd
+				"boss":
+					desired = dir * spd * (1.25 if e.hp < e.max_hp * 0.33 else 1.0)
+					_boss_ai(e, delta, goal)
+		if tide_mode and not land and phase == "ebb" and e.draft > 0.0 and tide < e.draft + 0.06 and not e.is_stuck():
+			if not e.retreating:
+				e.retreating = true
+				if e.is_boss:
+					_float_text(e.position, Loc.t("retreat"), UI.INDIGO)
+		if e.retreating and not e.is_stuck() and e.charge_t <= 0.0:
+			desired = Vector2(e.speed * 1.15, 0.0)
+		if e.charge_t <= 0.0 or e.charge_t >= 0.7:
+			e.vel = e.vel.lerp(desired, clampf(delta * 3.0, 0.0, 1.0)) if not e.is_stuck() else Vector2.ZERO
+		else:
+			e.vel = desired
+		e.position += (e.vel + e.knock) * delta
+		if e.vel.length() > 10.0:
+			e.heading = lerp_angle(e.heading, e.vel.angle(), clampf(delta * 5.0, 0.0, 1.0))
+		_clamp_to_water(e)
+		if e.retreating and e.position.x > W + 70.0:
+			_escape(e)
+			continue
+		# contact with player
+		if player.position.distance_to(e.position) < player.radius + e.radius * 0.8 and e.spawn_t <= 0.0:
+			_hurt_player(e.contact_dmg * (0.6 if assist else 1.0), e)
+			if e.charge_t > 0.0:
+				e.charge_t = 0.0
+		if target and target.hp > 0.0 and target.position.distance_to(e.position) < target.radius + e.radius * 0.8 and e.spawn_t <= 0.0:
+			if e.hurt_cd <= 0.0:
+				e.hurt_cd = 0.8
+				target.hp -= e.contact_dmg * 0.7
+				target.flash = 1.0
+				_float_text(target.position, "-%d" % int(e.contact_dmg * 0.7), UI.RED)
+	# separation
+	for i in enemies.size():
+		for j in range(i + 1, enemies.size()):
+			var a: Unit = enemies[i]
+			var b: Unit = enemies[j]
+			var d := a.position.distance_to(b.position)
+			var minimum := (a.radius + b.radius) * 0.8
+			if d < minimum and d > 0.01:
+				var push := (a.position - b.position).normalized() * (minimum - d) * 0.5
+				if not a.is_stuck():
+					a.position += push
+				if not b.is_stuck():
+					b.position -= push
+
+
+func _boss_ai(e: Unit, delta: float, goal: Node2D) -> void:
+	if e.is_stuck():
+		return
+	e.shoot_cd -= delta
+	e.ai_t += delta
+	if e.shoot_cd <= 0.0 and e.charge_t <= 0.0:
+		var n := 5 if e.hp > e.max_hp * 0.5 else 7
+		e.shoot_cd = 2.6 if e.hp > e.max_hp * 0.5 else 2.0
+		for i in n:
+			var off := (i - (n - 1) * 0.5) * deg_to_rad(12.0)
+			_enemy_shot(e, goal.position, 1, off, 10.0, 300.0)
+		Sfx.play("shoot", 0.6, 0.7)
+	if e.hp < e.max_hp * 0.66 and e.phase == 0:
+		e.phase = 1
+		_bark("boss2")
+		_float_text(e.position, Loc.t("boss_rage"), UI.RED)
+	if e.hp < e.max_hp * 0.5 and e.ai_t > 7.0 and e.charge_t <= 0.0:
+		e.ai_t = 0.0
+		e.charge_dir = (goal.position - e.position).normalized()
+		e.charge_t = 1.5
+		_float_text(e.position, "!", UI.RED)
+	if e.phase >= 1 and fmod(e.ai_t, 9.0) < delta and enemies.size() < 9:
+		_spawn("light")
+
+
+func _enemy_shot(e: Unit, at: Vector2, _n: int, off: float, dmg: float, spd: float = 330.0) -> void:
+	var p := Proj.new()
+	p.team = 1
+	p.position = e.position
+	p.vel = (at - e.position).normalized().rotated(off) * spd
+	p.dmg = dmg * (0.6 if assist else 1.0)
+	p.life = 2.4
+	p.radius = 9.0
+	p.color = Color("5a1d1d")
+	layer_proj.add_child(p)
+	projs.append(p)
+
+
+func _hurt_player(dmg: float, _src: Node2D = null) -> void:
+	if player.hurt_cd > 0.0 or player.immune_t > 0.0:
+		return
+	player.hp -= dmg
+	player.hurt_cd = 0.7
+	player.flash = 1.0
+	hurt_flash = 1.0
+	Fx.shake(7.0)
+	Fx.hitstop(0.05)
+	Sfx.play("hurt")
+	_float_text(player.position, "-%d" % int(dmg), UI.RED)
+	_particle(player.position, Color(0.9, 0.2, 0.1, 0.9), 6)
+
+
+# ---------------------------------------------------------------- projectiles & damage
+func _update_projs(delta: float) -> void:
+	for p in projs.duplicate():
+		if not is_instance_valid(p):
+			projs.erase(p)
+			continue
+		if p.life <= 0.0 or p.position.x < -80.0 or p.position.x > W + 160.0 or p.position.y < -80.0 or p.position.y > H + 80.0:
+			projs.erase(p)
+			p.queue_free()
+			continue
+		if p.team == 0:
+			for e in enemies:
+				if p.hit_ids.has(e.get_instance_id()):
+					continue
+				if p.position.distance_to(e.position) < e.radius + p.radius:
+					p.hit_ids.append(e.get_instance_id())
+					_damage_enemy(e, p.dmg)
+					if p.pierce <= 0:
+						p.life = 0.0
+						break
+					p.pierce -= 1
+		else:
+			if p.position.distance_to(player.position) < player.radius + p.radius:
+				_hurt_player(p.dmg)
+				p.life = 0.0
+			elif target and target.hp > 0.0 and p.position.distance_to(target.position) < target.radius:
+				target.hp -= p.dmg * 0.5
+				target.flash = 1.0
+				p.life = 0.0
+
+
+func _damage_enemy(e: Unit, dmg: float) -> void:
+	if not is_instance_valid(e) or e.hp <= 0.0:
+		return
+	var d := dmg * (1.5 if e.is_stuck() else 1.0)
+	if not e.is_stuck() and e.armor > 0.0:
+		d *= (1.0 - e.armor)
+		_first_event("first_armor")
+	e.hp -= d
+	e.flash = 1.0
+	Sfx.play("hit", 0.7)
+	Fx.shake(2.0 if not e.is_boss else 1.5)
+	_float_text(e.position + Vector2(randf_range(-10, 10), -e.radius), str(int(d)), UI.PAPER if not e.is_stuck() else UI.GOLD)
+	_particle(e.position, Color(1.0, 0.95, 0.8, 0.9), 3)
+	if e.hp <= 0.0:
+		_kill(e)
+
+
+func _kill(e: Unit) -> void:
+	kills += 1
+	var m := int(round(float(e.merit) * float(mods["merit_mul"]) * (1.0 + 0.3 * heat)))
+	run_merit += m
+	Fx.hitstop(0.06 if not e.is_boss else 0.25)
+	Fx.shake(5.0 if not e.is_boss else 16.0)
+	Sfx.play("boom" if e.kind != "light" else "splash", 0.8)
+	_particle(e.position, Color(0.8, 0.9, 1.0, 0.9), 14)
+	_particle(e.position, Color(0.6, 0.4, 0.2, 0.9), 8)
+	_float_text(e.position, "+%d" % m, UI.GOLD)
+	if e.is_stuck():
+		stuck_kills += 1
+	if e.is_boss:
+		boss_dead = true
+		boss = null
+		hud_boss.visible = false
+		hud_boss_name.visible = false
+		_first_event("boss_down")
+		_bark("win")
+	_remove_enemy(e, true)
+
+
+func _escape(e: Unit) -> void:
+	if e.is_boss:
+		boss_hp_saved = e.hp
+		boss_spawned = false
+		boss = null
+		hud_boss.visible = false
+		hud_boss_name.visible = false
+		Fx.main.toast(Loc.t("boss_escaped"), UI.INDIGO)
+	else:
+		_float_text(Vector2(W - 120.0, e.position.y), Loc.t("escaped"), UI.INDIGO)
+	_remove_enemy(e, false)
+
+
+func _remove_enemy(e: Unit, _killed: bool) -> void:
+	enemies.erase(e)
+	if is_instance_valid(e):
+		e.queue_free()
+
+
+func _update_stuck(delta: float) -> void:
+	if bot and phase == "ebb" and int(phase_t * 2.0) != int((phase_t - delta) * 2.0):
+		var info := []
+		for e in enemies:
+			info.append("%s x=%d%s%s hp=%d" % [e.kind, int(e.position.x), " R" if e.retreating else "", " S" if e.is_stuck() else "", int(e.hp)])
+		print("  ebb t=%.1f tide=%.2f player_x=%d :: %s" % [phase_t, tide, int(player.position.x), " | ".join(info)])
+	if not tide_mode or land:
+		return
+	for e in enemies.duplicate():
+		if not is_instance_valid(e):
+			continue
+		if e.is_stuck():
+			var dps := 14.0 if not e.is_boss else 34.0
+			e.hp -= dps * float(mods["stake_dmg"]) * delta
+			if randf() < delta * 3.0:
+				_float_text(e.position + Vector2(randf_range(-20, 20), -10), "cọc!", UI.RED)
+			if e.hp <= 0.0:
+				_kill(e)
+			continue
+		if e.draft <= 0.0 or e.immune_t > 0.0 or tide >= e.draft:
+			continue
+		for s in stakes:
+			if s.position.distance_to(e.position) < e.radius * 0.75 + 16.0:
+				_impale(e, s)
+				break
+
+
+func _impale(e: Unit, s: Node2D) -> void:
+	if bot:
+		print("BOT impale %s tide=%.2f" % [e.kind, tide])
+	var base := 9.0 if e.kind == "heavy" else (6.0 if e.kind == "archer" else 8.0)
+	e.stuck_t = base * float(mods["stuck_bonus"])
+	e.hp -= 22.0 * float(mods["stake_dmg"])
+	e.flash = 1.0
+	Sfx.play("crack")
+	Fx.shake(9.0)
+	Fx.hitstop(0.08)
+	_particle(e.position, Color(0.75, 0.5, 0.25, 0.95), 14)
+	_float_text(e.position, Loc.t("impaled"), UI.RED)
+	_first_event("first_stuck")
+	if bool(mods["fire_stake"]):
+		for o in enemies:
+			if o != e and o.position.distance_to(e.position) < 140.0:
+				_damage_enemy(o, 22.0)
+	if e.hp <= 0.0:
+		_kill(e)
+
+
+func _first_event(ev: String) -> void:
+	if _first.has(ev):
+		return
+	_first[ev] = true
+	var hints: Dictionary = ep.get("events", {})
+	if hints.has(ev):
+		var h: Dictionary = hints[ev]
+		if h.has("tip"):
+			Fx.main.toast(Loc.t("tip") + ": " + Loc.pick(h["tip"]), UI.GREEN)
+		if h.has("codex"):
+			Save.unlock_codex(str(h["codex"]))
+
+
+# ---------------------------------------------------------------- fx
+func _float_text(pos: Vector2, text: String, color: Color) -> void:
+	texts.append({"p": pos, "t": text, "age": 0.0, "c": color})
+
+
+func _particle(pos: Vector2, color: Color, n: int) -> void:
+	for i in n:
+		parts.append({"p": pos, "v": Vector2.from_angle(randf() * TAU) * randf_range(40.0, 230.0), "life": randf_range(0.3, 0.7), "age": 0.0, "c": color, "s": randf_range(2.0, 6.0)})
+
+
+func _update_fx(delta: float) -> void:
+	for t in texts:
+		t["age"] += delta
+	texts = texts.filter(func(t): return t["age"] < 0.9)
+	for p in parts:
+		p["age"] += delta
+		p["p"] += p["v"] * delta
+		p["v"] *= 0.94
+	parts = parts.filter(func(p): return p["age"] < p["life"])
+	position = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * Fx.shake_amount
+	if bark_t > 0.0:
+		bark_t -= delta
+		if bark_t <= 0.0:
+			bark_panel.visible = false
+	player.queue_redraw()
+	queue_redraw()
+	overlay.queue_redraw()
+
+
+func _draw() -> void:
+	var bgname: String = str(ep.get("art", {}).get("bg", "bg_arena"))
+	var bg := Fx.tex(bgname)
+	if bg:
+		draw_texture_rect(bg, Rect2(0, 0, W, H), false)
+	else:
+		draw_rect(Rect2(0, 0, W, H), Color("6fa8b5"))
+	if tide_mode and not land:
+		draw_rect(Rect2(0, 0, W, H), Color(0.08, 0.2, 0.45, 0.06 + tide * 0.30))
+		var top := _bank_top()
+		var bank_b := _bank_bot()
+		var mud := Color(0.46, 0.34, 0.2, 0.95)
+		var wet := Color(0.3, 0.22, 0.14, 0.85)
+		var pts_t := PackedVector2Array([Vector2(0, 0)])
+		var pts_b := PackedVector2Array([Vector2(0, H)])
+		var x := 0.0
+		while x <= W + 40.0:
+			pts_t.append(Vector2(x, top + sin(x * 0.02 + 1.0) * 8.0 + sin(x * 0.05) * 4.0))
+			pts_b.append(Vector2(x, bank_b - sin(x * 0.021) * 8.0 - sin(x * 0.047 + 2.0) * 4.0))
+			x += 40.0
+		pts_t.append(Vector2(W + 40, 0))
+		pts_b.append(Vector2(W + 40, H))
+		draw_colored_polygon(pts_t, mud)
+		draw_colored_polygon(pts_b, mud)
+		draw_polyline(pts_t.slice(1, pts_t.size() - 1), wet, 6.0)
+		draw_polyline(pts_b.slice(1, pts_b.size() - 1), wet, 6.0)
+	if not land:
+		var tt := Time.get_ticks_msec() * 0.001
+		for i in 9:
+			var y := 120.0 + i * 62.0
+			var pts := PackedVector2Array()
+			for k in 33:
+				var xx := k * 40.0
+				pts.append(Vector2(xx, y + sin(xx * 0.02 + tt * 1.4 + i) * 6.0))
+			draw_polyline(pts, Color(1, 1, 1, 0.10), 3.0)
+	# melee swing arc
+	if swing_t > 0.0 and is_instance_valid(player):
+		var a := swing_dir.angle()
+		draw_arc(player.position, 105.0 * float(mods["melee_r"]), a - deg_to_rad(80), a + deg_to_rad(80), 20, Color(1, 1, 1, swing_t * 4.0), 8.0)
+
+
+func draw_overlay(o: Node2D) -> void:
+	for p in parts:
+		var c: Color = p["c"]
+		c.a *= 1.0 - float(p["age"]) / float(p["life"])
+		o.draw_circle(p["p"], float(p["s"]), c)
+	var f: Font = ThemeDB.fallback_font
+	for t in texts:
+		var c: Color = t["c"]
+		c.a = 1.0 - float(t["age"]) / 0.9
+		var pos: Vector2 = t["p"] + Vector2(-20, -30.0 * float(t["age"]) - 20.0)
+		o.draw_string_outline(f, pos, str(t["t"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 26, 6, Color(0.1, 0.05, 0.02, c.a))
+		o.draw_string(f, pos, str(t["t"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 26, c)
+	for e in enemies:
+		if is_instance_valid(e) and e.charge_t > 0.7:
+			o.draw_line(e.position, e.position + e.charge_dir * 700.0, Color(0.9, 0.1, 0.1, 0.35 + 0.3 * sin(time_total * 25.0)), 14.0)
+	if fog and is_instance_valid(player):
+		for i in 6:
+			var r := 330.0 + i * 70.0
+			o.draw_arc(player.position, r, 0.0, TAU, 48, Color(0.1, 0.1, 0.15, 0.10 + i * 0.07), 70.0)
+	if hurt_flash > 0.0:
+		o.draw_rect(Rect2(-20, -20, W + 40, H + 40), Color(0.8, 0.1, 0.05, hurt_flash * 0.25))
+
+
+# ---------------------------------------------------------------- HUD
+func _build_hud() -> void:
+	hud = CanvasLayer.new()
+	hud.layer = 5
+	add_child(hud)
+	ui = Control.new()
+	UI.full(ui)
+	ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud.add_child(ui)
+	# top bar
+	var top := VBoxContainer.new()
+	top.position = Vector2(16, 10)
+	top.add_theme_constant_override("separation", 4)
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.add_child(top)
+	var hpl := UI.label(Loc.t("hud_hp"), 16, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
+	hpl.add_theme_color_override("font_outline_color", UI.INK)
+	hpl.add_theme_constant_override("outline_size", 5)
+	top.add_child(hpl)
+	hud_hp = ProgressBar.new()
+	hud_hp.custom_minimum_size = Vector2(250, 22)
+	hud_hp.show_percentage = false
+	hud_hp.add_theme_stylebox_override("fill", UI.box(UI.RED, UI.INK, 8, 2, 0))
+	hud_hp.add_theme_stylebox_override("background", UI.box(Color(0, 0, 0, 0.5), UI.INK, 8, 2, 0))
+	top.add_child(hud_hp)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	top.add_child(row)
+	hud_merit = UI.label("", 20, UI.GOLD, HORIZONTAL_ALIGNMENT_LEFT, false)
+	hud_stakes = UI.label("", 20, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
+	hud_cycle = UI.label("", 18, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
+	for l in [hud_merit, hud_stakes, hud_cycle]:
+		(l as Label).add_theme_color_override("font_outline_color", UI.INK)
+		(l as Label).add_theme_constant_override("outline_size", 6)
+		row.add_child(l)
+	# tide gauge (top centre)
+	var tb := VBoxContainer.new()
+	tb.position = Vector2(W * 0.5 - 220, 8)
+	tb.custom_minimum_size = Vector2(440, 0)
+	tb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud_phase = UI.label("", 26, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
+	hud_phase.add_theme_color_override("font_outline_color", UI.INK)
+	hud_phase.add_theme_constant_override("outline_size", 8)
+	hud_tide = ProgressBar.new()
+	hud_tide.custom_minimum_size = Vector2(440, 18)
+	hud_tide.show_percentage = false
+	hud_tide.max_value = 1.0
+	hud_tide.add_theme_stylebox_override("fill", UI.box(Color("3b6fb5"), UI.INK, 8, 2, 0))
+	hud_tide.add_theme_stylebox_override("background", UI.box(Color("6b4a2a"), UI.INK, 8, 2, 0))
+	hud_hint = UI.label("", 18, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
+	hud_hint.add_theme_color_override("font_outline_color", UI.INK)
+	hud_hint.add_theme_constant_override("outline_size", 6)
+	tb.add_child(hud_phase)
+	if tide_mode:
+		tb.add_child(hud_tide)
+	tb.add_child(hud_hint)
+	ui.add_child(tb)
+	# boss bar
+	hud_boss_name = UI.label("", 22, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
+	hud_boss_name.position = Vector2(W * 0.5 - 300, H - 96)
+	hud_boss_name.custom_minimum_size = Vector2(600, 0)
+	hud_boss_name.add_theme_color_override("font_outline_color", UI.INK)
+	hud_boss_name.add_theme_constant_override("outline_size", 6)
+	hud_boss_name.visible = false
+	ui.add_child(hud_boss_name)
+	hud_boss = ProgressBar.new()
+	hud_boss.position = Vector2(W * 0.5 - 300, H - 64)
+	hud_boss.custom_minimum_size = Vector2(600, 24)
+	hud_boss.show_percentage = false
+	hud_boss.add_theme_stylebox_override("fill", UI.box(UI.RED, UI.INK, 8, 2, 0))
+	hud_boss.add_theme_stylebox_override("background", UI.box(Color(0, 0, 0, 0.55), UI.INK, 8, 2, 0))
+	hud_boss.visible = false
+	ui.add_child(hud_boss)
+	# banner
+	banner = UI.label("", 44, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
+	banner.custom_minimum_size = Vector2(1000, 0)
+	banner.position = Vector2(W * 0.5 - 500, H * 0.38)
+	banner.add_theme_color_override("font_outline_color", UI.INK)
+	banner.add_theme_constant_override("outline_size", 14)
+	banner.visible = false
+	ui.add_child(banner)
+	# bark panel
+	bark_panel = PanelContainer.new()
+	bark_panel.position = Vector2(20, H - 150)
+	bark_panel.custom_minimum_size = Vector2(620, 110)
+	bark_panel.visible = false
+	bark_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 12)
+	bark_pic = TextureRect.new()
+	bark_pic.custom_minimum_size = Vector2(88, 88)
+	bark_pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bark_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	hb.add_child(bark_pic)
+	bark_text = UI.rich("", 20)
+	bark_text.custom_minimum_size = Vector2(480, 0)
+	hb.add_child(bark_text)
+	bark_panel.add_child(hb)
+	ui.add_child(bark_panel)
+	# ready button (skip prep)
+	if tide_mode:
+		ready_btn = UI.button(Loc.t("btn_ready"), func():
+			if phase == "prep" and state == "play":
+				_set_phase("rise"), Vector2(210, 52))
+		ready_btn.position = Vector2(W - 240, H - 76)
+		ready_btn.visible = false
+		ui.add_child(ready_btn)
+	# touch controls
+	if bool(Save.get_v("touch", false)) or DisplayServer.is_touchscreen_available():
+		var tc: Control = load("res://src/game/touch_controls.gd").new()
+		tc.set("show_stake", tide_mode)
+		ui.add_child(tc)
+		touch = tc
+	# pause button
+	var pb := UI.button("II", func(): _open_pause(), Vector2(52, 44))
+	pb.position = Vector2(W - 72, 12)
+	ui.add_child(pb)
+
+
+func _update_hud() -> void:
+	hud_hp.max_value = player.max_hp
+	hud_hp.value = player.hp
+	hud_merit.text = "%s %d" % [Loc.t("hud_merit"), run_merit]
+	hud_stakes.visible = tide_mode
+	hud_stakes.text = "%s %d/%d" % [Loc.t("hud_stakes"), stakes_left, _stake_cap()]
+	hud_tide.value = tide
+	if boss and is_instance_valid(boss):
+		hud_boss.max_value = boss.max_hp
+		hud_boss.value = boss.hp
+	if phase != _prev_phase:
+		_prev_phase = phase
+		_refresh_phase_label()
+	if tide_mode and phase == "prep":
+		hud_hint.text = Loc.t("hint_prep") + "  (%ds)" % int(ceil(phase_dur - phase_t))
+	elif tide_mode and phase == "rise":
+		hud_hint.text = Loc.t("hint_rise")
+	elif tide_mode and phase == "high":
+		hud_hint.text = Loc.t("hint_high")
+	elif tide_mode and phase == "ebb":
+		hud_hint.text = Loc.t("hint_ebb") + "  (%ds)" % int(ceil(phase_dur - phase_t))
+	else:
+		hud_hint.text = Loc.t("hint_waves")
+
+
+func _refresh_phase_label() -> void:
+	if tide_mode:
+		hud_phase.text = Loc.t("phase_" + phase)
+	else:
+		hud_phase.text = Loc.t("wave") + " %d/%d" % [mini(cycle + 1, cycles), cycles] if not boss_cycle else Loc.t("phase_boss")
+
+
+func _update_cycle_label() -> void:
+	if boss_cycle:
+		hud_cycle.text = Loc.t("phase_boss")
+	else:
+		hud_cycle.text = "%s %d/%d" % [Loc.t("hud_cycle"), cycle + 1, cycles]
+
+
+func _show_banner(title: String, sub: String) -> void:
+	banner.text = title + "\n" + sub
+	banner.modulate.a = 0.0
+	banner.visible = true
+	var tw := create_tween()
+	tw.tween_property(banner, "modulate:a", 1.0, 0.4)
+	tw.tween_interval(1.6)
+	tw.tween_property(banner, "modulate:a", 0.0, 0.5)
+	tw.tween_callback(func(): banner.visible = false)
+
+
+func _show_boss_bar(b: Dictionary) -> void:
+	hud_boss.visible = true
+	hud_boss_name.visible = true
+	hud_boss_name.text = Loc.pick(b.get("name", {"vi": "Tướng địch", "en": "Enemy commander"}))
+	_show_banner(Loc.pick(b.get("name", "")), Loc.t("boss_arrives"))
+	Sfx.play("horn", 1.0, 0.7)
+
+
+func _bark(key: String) -> void:
+	var barks: Dictionary = ep.get("barks", {})
+	var list: Array = barks.get(key, [])
+	if list.is_empty():
+		return
+	var b: Dictionary = list[randi() % list.size()]
+	bark_pic.texture = Fx.tex("p_" + str(b.get("who", "ngo_quyen")))
+	bark_text.text = "[b]" + Loc.pick(b.get("name", "")) + "[/b]\n" + Loc.both(b.get("text", ""))
+	bark_panel.visible = true
+	bark_t = 5.5
+
+
+# ---------------------------------------------------------------- modal flows
+func _open_pause() -> void:
+	if modal:
+		return
+	var prev := state
+	state = "pause"
+	var m := Control.new()
+	UI.full(m)
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.55)
+	UI.full(dim)
+	m.add_child(dim)
+	var c := CenterContainer.new()
+	UI.full(c)
+	m.add_child(c)
+	var pn := UI.panel()
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 12)
+	vb.custom_minimum_size = Vector2(380, 0)
+	vb.add_child(UI.label(Loc.t("paused"), 34, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.button(Loc.t("btn_resume"), func():
+		m.queue_free()
+		modal = null
+		state = prev))
+	vb.add_child(UI.button(Loc.t("btn_codex"), func():
+		Fx.main.toast(Loc.t("codex_in_timeline"))))
+	vb.add_child(UI.button(Loc.t("btn_quit_run"), func():
+		m.queue_free()
+		modal = null
+		Fx.goto("timeline")))
+	pn.add_child(vb)
+	c.add_child(pn)
+	ui.add_child(m)
+	modal = m
+
+
+func _open_quiz() -> void:
+	var qs: Array = Data.questions_for(str(ep["id"]))
+	var seen: Array = Save.get_v("qlog", []).map(func(x): return x["q"])
+	var pool := qs.filter(func(q): return not seen.has(q["id"]))
+	if pool.is_empty():
+		pool = qs
+	if pool.is_empty():
+		_open_upgrades()
+		return
+	var q: Dictionary = pool[randi() % pool.size()]
+	var panel: Control = load("res://src/ui/quiz_panel.gd").new()
+	panel.set("question", q)
+	panel.set("title_key", "quiz_tide_title")
+	panel.set("npc", "ong_thay")
+	panel.connect("answered", func(ok: bool):
+		quiz_total += 1
+		if ok:
+			quiz_right += 1
+			player.hp = minf(player.max_hp, player.hp + 25.0)
+			run_merit += 10
+			Fx.main.toast(Loc.t("quiz_bonus"), UI.GREEN)
+		Save.record_quiz(str(ep["id"]), str(q["id"]), ok))
+	panel.connect("closed", func():
+		panel.queue_free()
+		modal = null
+		_open_upgrades())
+	ui.add_child(panel)
+	modal = panel
+	if bot:
+		get_tree().create_timer(0.4).timeout.connect(func():
+			panel._pick(int(q["answer"]))
+			get_tree().create_timer(0.3).timeout.connect(func(): panel.closed.emit()))
+
+
+func _open_upgrades() -> void:
+	var panel: Control = load("res://src/ui/upgrade_panel.gd").new()
+	var pool: Array = Data.upgrades.filter(func(u): return not taken.has(u["id"]) or u.get("repeat", false))
+	pool.shuffle()
+	panel.set("choices", pool.slice(0, 3))
+	panel.connect("picked", func(u: Dictionary):
+		_apply_upgrade(u)
+		panel.queue_free()
+		modal = null
+		_begin_cycle())
+	ui.add_child(panel)
+	modal = panel
+	state = "choice"
+	if bot and not (panel.get("choices") as Array).is_empty():
+		get_tree().create_timer(0.4).timeout.connect(func(): panel.picked.emit((panel.get("choices") as Array)[0]))
+
+
+func _apply_upgrade(u: Dictionary) -> void:
+	taken.append(u["id"])
+	for k in u.get("add", {}):
+		mods[k] = mods[k] + u["add"][k]
+	for k in u.get("mul", {}):
+		mods[k] = float(mods[k]) * float(u["mul"][k])
+	for k in u.get("set", {}):
+		mods[k] = u["set"][k]
+	if u.has("heal"):
+		player.hp = minf(player.max_hp, player.hp + float(u["heal"]))
+	if u["add"].has("maxhp") if u.has("add") else false:
+		player.max_hp = _max_hp()
+		player.hp += float(u["add"]["maxhp"])
+	stakes_left = mini(stakes_left + int(u.get("stakes", 0)), _stake_cap())
+	if u.has("codex"):
+		Save.unlock_codex(str(u["codex"]))
+	Sfx.play("upgrade")
+
+
+func _end_run(win: bool) -> void:
+	if state == "end":
+		return
+	if bot:
+		print("BOT END win=%s kills=%d stuck_kills=%d merit=%d t=%.0f" % [win, kills, stuck_kills, run_merit, time_total])
+	state = "end"
+	Engine.time_scale = Fx.base_ts
+	var stars := 0
+	if win:
+		stars = 1
+		if player.hp >= player.max_hp * 0.5:
+			stars += 1
+		if quiz_total > 0 and float(quiz_right) / float(quiz_total) >= 0.66:
+			stars += 1
+		Save.set_v("wins", int(Save.get_v("wins", 0)) + 1)
+		Save.mark_done(str(ep["id"]), stars)
+	else:
+		Save.set_v("deaths", int(Save.get_v("deaths", 0)) + 1)
+	Save.set_v("kills", int(Save.get_v("kills", 0)) + kills)
+	var gain := int(round(float(run_merit) * (1.0 if win else 0.6)))
+	Save.add_merit(gain)
+	Save.save()
+	Sfx.play("win" if win else "lose")
+	var res := {"episode": ep["id"], "win": win, "stars": stars, "merit": gain, "kills": kills, "stuck_kills": stuck_kills,
+		"quiz_right": quiz_right, "quiz_total": quiz_total, "time": int(time_total), "upgrades": taken}
+	get_tree().create_timer(1.6).timeout.connect(func():
+		if win:
+			Fx.goto("story", {"episode": ep["id"], "beats": "outro", "then": "results", "results": res})
+		else:
+			Fx.goto("results", res))

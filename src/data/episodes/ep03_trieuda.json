@@ -1,0 +1,425 @@
+{
+ "id": "ep03_trieuda",
+ "status": "draft",
+ "era": {"vi": "Thời Bắc thuộc", "en": "The Northern Domination"},
+ "year": {"vi": "Khoảng 179 TCN", "en": "About 179 BCE"},
+ "title": {"vi": "Triệu Đà và nước Nam Việt", "en": "Trieu Da and Nam Viet"},
+ "blurb": {
+  "vi": "Triệu Đà lập nước Nam Việt, sáp nhập Âu Lạc và chia thành Giao Chỉ, Cửu Chân. Các sử gia còn bàn cãi: ông là vua của một triều đại Việt hay một người nước ngoài chinh phục? Và thời Bắc thuộc bắt đầu từ năm nào?",
+  "en": "Trieu Da founded Nam Viet, took over Au Lac and divided it into Giao Chi and Cuu Chan. Historians still debate: was he the king of a Vietnamese dynasty or a foreign conqueror? And when did the Northern Domination begin?"
+ },
+ "objective": {
+  "vi": "Vượt màn sương núi, chặn tướng tiên phong Nam Việt tiến vào vùng đất của các Lạc tướng!",
+  "en": "Push through the mountain mist and stop the Nam Viet vanguard commander from entering the lands of the Lac lords!"
+ },
+ "art": {"bg": "ep03_trieuda_bg", "card": "ep03_trieuda_card"},
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "boss",
+  "modifier": "fog",
+  "faction_color": "#6b4a8a",
+  "waves": [
+   {"light": 3, "archer": 1, "heavy": 0},
+   {"light": 4, "archer": 2, "heavy": 2},
+   {"light": 4, "archer": 3, "heavy": 3}
+  ],
+  "boss": {
+   "name": {"vi": "Tướng tiên phong Nam Việt (hư cấu)", "en": "Nam Viet vanguard commander (fiction)"},
+   "hp": 600,
+   "escort": {"light": 2}
+  }
+ },
+ "intro": [
+  {
+   "art": "ep03_trieuda_b1",
+   "who": "ong_su",
+   "unlock": ["c03_zhao_tuo_who"],
+   "text": {
+    "vi": "Trang này là chuyện về Triệu Đà, một quan của nhà Tần ở vùng Lĩnh Nam. Khi nhà Tần sụp đổ, ông giữ vùng đất phía nam và tự lập nên nước Nam Việt, với kinh đô ở Phiên Ngung, nay thuộc Quảng Châu.",
+    "en": "This page is about Trieu Da, an official of the Qin dynasty in the Lingnan region. When Qin collapsed he held the southern lands and founded his own state, Nam Viet, with its capital at Panyu, now part of Guangzhou."
+   }
+  },
+  {
+   "art": "ep03_trieuda_b2",
+   "who": "minh",
+   "text": {
+    "vi": "Vậy Triệu Đà là người Việt hay người Hán hả ông?",
+    "en": "So was Trieu Da Viet or Han, Grandfather?"
+   }
+  },
+  {
+   "art": "ep03_trieuda_b3",
+   "who": "ong_su",
+   "unlock": ["c03_nam_viet", "c03_han_relations"],
+   "text": {
+    "vi": "Ông xuất thân từ phía bắc, còn dân trong nước Nam Việt có nhiều người Việt. Khoảng năm 204 TCN ông lập nước. Năm 196 TCN sứ giả Lục Giả của nhà Hán đến, Triệu Đà nhận thần phục trên danh nghĩa. Sau này quan hệ hai bên lúc căng lúc dịu, đến năm 179 TCN thì dịu lại.",
+    "en": "He came from the north, but the people of Nam Viet included many Viet. Around 204 BCE he founded the state. In 196 BCE the Han envoy Lu Jia arrived, and Trieu Da accepted nominal submission. Relations later swung between tense and calm, and eased again in 179 BCE."
+   }
+  },
+  {
+   "art": "ep03_trieuda_b4",
+   "who": "ong_su",
+   "unlock": ["c03_179"],
+   "text": {
+    "vi": "Khi quan hệ với nhà Hán êm xuôi, Triệu Đà hướng về phía nam và sáp nhập Âu Lạc. Mốc thời gian còn tranh luận: sử cũ ghi 207 TCN, nhiều sách hiện đại dùng khoảng 179 TCN.",
+    "en": "When relations with Han calmed, Trieu Da turned south and took over Au Lac. The date is debated: old histories give 207 BCE, many modern books use about 179 BCE."
+   }
+  },
+  {
+   "art": "ep03_trieuda_b5",
+   "who": "ong_su",
+   "text": {
+    "vi": "Trong game, em hãy chặn một đội quân tiên phong hư cấu giữa màn sương núi. Sương mù che khuất tầm nhìn, nên hãy giữ đội hình gần nhau nhé!",
+    "en": "In the game, stop an imaginary vanguard force in the mountain mist. Fog hides your view, so keep your squad close together!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep03_trieuda_b6",
+   "who": "ong_su",
+   "unlock": ["c03_commanderies"],
+   "text": {
+    "vi": "Sau khi sáp nhập, Triệu Đà chia vùng đất thành hai quận Giao Chỉ và Cửu Chân, cử quan sang trông coi. Nhưng các Lạc tướng người Việt vẫn cai quản dân như trước.",
+    "en": "After the takeover, Trieu Da divided the land into two commanderies, Giao Chi and Cuu Chan, and sent officials to oversee them. But local Lac lords still governed their people as before."
+   }
+  },
+  {
+   "art": "ep03_trieuda_b7",
+   "who": "minh",
+   "text": {
+    "vi": "Vậy thời Bắc thuộc bắt đầu từ năm nào ạ?",
+    "en": "So in which year did the Northern Domination begin?"
+   }
+  },
+  {
+   "art": "ep03_trieuda_b8",
+   "who": "ong_su",
+   "unlock": ["c03_bac_thuoc_start", "c03_han_111"],
+   "text": {
+    "vi": "Các nhà sử học chưa thống nhất. Nhiều sách giáo khoa dùng mốc khoảng 179 TCN. Có người chọn 207 TCN, có người lại tính từ năm 111 TCN, khi nhà Hán diệt nước Nam Việt và đặt quận huyện cai trị chặt chẽ hơn.",
+    "en": "Historians do not fully agree. Many textbooks use about 179 BCE. Some pick 207 BCE, and others count from 111 BCE, when Han destroyed Nam Viet and set up tighter commandery rule."
+   }
+  },
+  {
+   "art": "ep03_trieuda_b9",
+   "who": "ong_su",
+   "unlock": ["c03_historians", "c03_fiction"],
+   "text": {
+    "vi": "Các sử gia cũng cãi nhau về Triệu Đà: sử Việt xưa coi nhà Triệu là một triều đại của nước ta, còn từ thế kỷ XVIII nhiều người coi ông là kẻ xâm lược. Đừng vội kết luận, hãy đọc nhiều nguồn. Lật trang sau nào!",
+    "en": "Historians also argue about Trieu Da: old Vietnamese histories counted the Trieu as a dynasty of our country, while from the 18th century many saw him as an invader. Do not rush to a verdict, read many sources. Turn the page!"
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Triệu Đà lập nước Nam Việt khoảng 204 TCN, kinh đô Phiên Ngung, và sáp nhập Âu Lạc (207 TCN hoặc khoảng 179 TCN tùy sách).",
+   "en": "Trieu Da founded Nam Viet around 204 BCE, with its capital at Panyu, and took over Au Lac (207 BCE or about 179 BCE, depending on the book)."
+  },
+  {
+   "vi": "Vùng đất Âu Lạc được chia thành Giao Chỉ và Cửu Chân; các Lạc tướng người Việt vẫn cai quản dân.",
+   "en": "The Au Lac lands were divided into Giao Chi and Cuu Chan; local Lac lords still governed their people."
+  },
+  {
+   "vi": "Mốc bắt đầu Bắc thuộc còn tranh luận: 207 TCN, khoảng 179 TCN hoặc 111 TCN. Nhà Hán diệt Nam Việt năm 111 TCN.",
+   "en": "The start of the Northern Domination is debated: 207 BCE, about 179 BCE or 111 BCE. Han destroyed Nam Viet in 111 BCE."
+  },
+  {
+   "vi": "Tướng tiên phong và lời thoại trong game là hư cấu.",
+   "en": "The vanguard commander and all dialogue in the game are fiction."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Trong sương mù, đừng tách quân quá xa nhau. Hãy giữ đội hình gọn.",
+   "en": "In fog, do not spread your troops too far apart. Keep a tight formation."
+  },
+  {
+   "vi": "Cung thủ địch ẩn trong sương, hãy đưa lính nhẹ lên chặn chúng.",
+   "en": "Enemy archers hide in the mist, so send light troops forward to catch them."
+  },
+  {
+   "vi": "Hạ lính hộ vệ trước, rồi dồn lực đánh tướng tiên phong.",
+   "en": "Defeat the escorts first, then focus your force on the vanguard commander."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "ong_su",
+    "name": {"vi": "Ông Sử", "en": "Ong Su"},
+    "text": {"vi": "Có tiếng chân trong sương, đợt mới sắp tới!", "en": "Footsteps in the mist, a new wave is coming!"}
+   },
+   {
+    "who": "minh",
+    "name": {"vi": "Minh", "en": "Minh"},
+    "text": {"vi": "Cháu chẳng nhìn thấy gì cả, giữ gần nhau nhé!", "en": "I cannot see anything, stay close together!"}
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {"vi": "Ông Sử", "en": "Ong Su"},
+    "text": {"vi": "Tướng tiên phong, nhân vật hư cấu của game, xuất hiện từ trong sương!", "en": "The vanguard commander, a fictional character of the game, appears out of the mist!"}
+   }
+  ],
+  "boss2": [
+   {
+    "who": "ong_su",
+    "name": {"vi": "Ông Sử", "en": "Ong Su"},
+    "text": {"vi": "Hắn đã nao núng, đánh dồn đi!", "en": "He is shaken, press the attack!"}
+   }
+  ],
+  "win": [
+   {
+    "who": "minh",
+    "name": {"vi": "Minh", "en": "Minh"},
+    "text": {"vi": "Sương tan rồi! Nhưng câu chuyện này còn nhiều chỗ chưa rõ.", "en": "The mist has cleared! But this story still has a lot that is unclear."}
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Đội tiên phong đã bị chặn lại. Trong lịch sử, Âu Lạc vẫn bị sáp nhập, và thời Bắc thuộc đang bắt đầu.",
+    "en": "The vanguard is stopped. In history, Au Lac was still taken over, and the Northern Domination was beginning."
+   },
+   "codex": "c03_179"
+  }
+ },
+ "codex": [
+  {
+   "id": "c03_zhao_tuo_who",
+   "kind": "true",
+   "title": {"vi": "Triệu Đà là ai?", "en": "Who was Trieu Da?"},
+   "body": {
+    "vi": "Triệu Đà (Zhao Tuo) là một viên quan thời nhà Tần, quê ở phía bắc Trung Hoa, từng giữ quận Nam Hải. Khi nhà Tần suy yếu, ông giữ vùng Lĩnh Nam và lập nên nước Nam Việt. Ông mất khoảng năm 137 TCN.",
+    "en": "Trieu Da (Zhao Tuo) was an official of the Qin dynasty from northern China who held Nanhai commandery. As Qin weakened, he kept the Lingnan region and founded the state of Nam Viet. He died around 137 BCE."
+   },
+   "source": "Wikipedia en: Zhao Tuo, Nanyue",
+   "vocab": [
+    {"en": "official", "vi": "quan chức"},
+    {"en": "dynasty", "vi": "triều đại"}
+   ]
+  },
+  {
+   "id": "c03_nam_viet",
+   "kind": "true",
+   "title": {"vi": "Nước Nam Việt", "en": "The state of Nam Viet"},
+   "body": {
+    "vi": "Khoảng năm 204 TCN, Triệu Đà lập nước Nam Việt, đóng đô ở Phiên Ngung (nay là Quảng Châu) và xưng Vũ Vương. Đất Nam Việt gồm vùng Lĩnh Nam, nơi nhiều người Việt sinh sống. Nước này tồn tại đến năm 111 TCN.",
+    "en": "Around 204 BCE, Trieu Da founded Nam Viet, made Panyu (now Guangzhou) his capital and took the title Martial King. Nam Viet covered the Lingnan region, where many Viet people lived. The state lasted until 111 BCE."
+   },
+   "source": "Wikipedia en: Nanyue, Zhao Tuo",
+   "vocab": [
+    {"en": "to found", "vi": "lập nên"},
+    {"en": "capital", "vi": "kinh đô"}
+   ]
+  },
+  {
+   "id": "c03_han_relations",
+   "kind": "true",
+   "title": {"vi": "Nam Việt và nhà Hán", "en": "Nam Viet and the Han"},
+   "body": {
+    "vi": "Năm 196 TCN sứ giả Lục Giả của nhà Hán thuyết phục Triệu Đà thần phục trên danh nghĩa. Sau đó Lã Hậu cấm bán hàng vào Nam Việt, Triệu Đà xưng đế và đánh Trường Sa. Năm 179 TCN, dưới thời Hán Văn Đế, ông lại thần phục và bỏ danh hiệu đế.",
+    "en": "In 196 BCE the Han envoy Lu Jia persuaded Trieu Da to accept nominal submission. Later Empress Lu banned trade, and Trieu Da declared himself emperor and attacked Changsha. In 179 BCE, under Emperor Wen, he submitted again and dropped the title of emperor."
+   },
+   "source": "Wikipedia en: Nanyue, Zhao Tuo",
+   "vocab": [
+    {"en": "envoy", "vi": "sứ giả"},
+    {"en": "submission", "vi": "sự thần phục"}
+   ]
+  },
+  {
+   "id": "c03_179",
+   "kind": "true",
+   "title": {"vi": "Sáp nhập Âu Lạc: năm nào?", "en": "Taking over Au Lac: which year?"},
+   "body": {
+    "vi": "Sử cũ ghi Triệu Đà diệt Âu Lạc năm 207 TCN. Nhiều sách hiện đại dựa vào Sử ký của Tư Mã Thiên và dùng khoảng 179 TCN, sau khi Lã Hậu qua đời. Tư Mã Thiên không kể một trận đánh lớn, nên chi tiết cuộc sáp nhập còn mơ hồ.",
+    "en": "Old histories say Trieu Da destroyed Au Lac in 207 BCE. Many modern books follow Sima Qian's Records and use about 179 BCE, after Empress Lu died. Sima Qian describes no big battle, so the details of the takeover remain unclear."
+   },
+   "source": "Wikipedia vi: Bắc thuộc; voer.edu.vn: Bắc thuộc lần thứ 1; Wikipedia en: Âu Lạc",
+   "vocab": [
+    {"en": "to disagree", "vi": "bất đồng ý kiến"},
+    {"en": "uncertain", "vi": "không chắc chắn"}
+   ]
+  },
+  {
+   "id": "c03_commanderies",
+   "kind": "true",
+   "title": {"vi": "Giao Chỉ và Cửu Chân", "en": "Giao Chi and Cuu Chan"},
+   "body": {
+    "vi": "Triệu Đà chia vùng Âu Lạc thành hai quận: Giao Chỉ ở đồng bằng sông Hồng và Cửu Chân ở vùng sông Mã, sông Cả. Mỗi quận có quan của nhà Triệu trông coi, nhưng chế độ Lạc tướng của người Việt vẫn được giữ.",
+    "en": "Trieu Da divided the Au Lac region into two commanderies: Giao Chi in the Red River plain and Cuu Chan along the Ma and Ca rivers. Each had an official of the Trieu state, but the local Lac lord system was kept."
+   },
+   "source": "Wikipedia vi: Thời kỳ Bắc thuộc lần thứ nhất; Wikipedia en: Âu Lạc, Nanyue",
+   "vocab": [
+    {"en": "to oversee", "vi": "trông coi"},
+    {"en": "local lord", "vi": "thủ lĩnh địa phương"}
+   ]
+  },
+  {
+   "id": "c03_bac_thuoc_start",
+   "kind": "true",
+   "title": {"vi": "Bắc thuộc bắt đầu khi nào?", "en": "When did the Northern Domination begin?"},
+   "body": {
+    "vi": "Bắc thuộc là thời kỳ nước ta chịu sự cai trị của các triều đại phương Bắc. Có ba cách tính mốc bắt đầu: 207 TCN, khoảng 179 TCN (nhiều sách giáo khoa dùng) hoặc 111 TCN, khi nhà Hán diệt nhà Triệu. Thời kỳ thứ nhất kéo dài đến năm 40.",
+    "en": "The Northern Domination is the period when our country was ruled by northern dynasties. There are three ways to count its start: 207 BCE, about 179 BCE (used by many textbooks) or 111 BCE, when Han destroyed the Trieu. The first period lasted until 40 CE."
+   },
+   "source": "Wikipedia vi: Bắc thuộc, Thời kỳ Bắc thuộc lần thứ nhất; voer.edu.vn",
+   "vocab": [
+    {"en": "period", "vi": "thời kỳ"},
+    {"en": "to rule", "vi": "cai trị"}
+   ]
+  },
+  {
+   "id": "c03_han_111",
+   "kind": "true",
+   "title": {"vi": "Nhà Hán diệt Nam Việt", "en": "Han destroys Nam Viet"},
+   "body": {
+    "vi": "Năm 112 TCN, thừa tướng Nam Việt là Lữ Gia giết vua Triệu Hưng và mẹ ông. Năm 111 TCN, Hán Vũ Đế đem quân diệt Nam Việt và chia đất thành các quận. Giao Chỉ trở thành quận lớn và quan trọng, cai trị chặt chẽ hơn.",
+    "en": "In 112 BCE, Nam Viet's prime minister Lu Jia killed King Trieu Hung and his mother. In 111 BCE Emperor Wu of Han sent armies, destroyed Nam Viet and divided it into commanderies. Giao Chi became a large, important commandery, ruled more tightly."
+   },
+   "source": "Wikipedia en: Han conquest of Nanyue, Nanyue; Wikipedia vi: Thời kỳ Bắc thuộc lần thứ nhất",
+   "vocab": [
+    {"en": "prime minister", "vi": "thừa tướng"},
+    {"en": "to conquer", "vi": "chinh phục"}
+   ]
+  },
+  {
+   "id": "c03_historians",
+   "kind": "true",
+   "title": {"vi": "Vua Việt hay kẻ xâm lược?", "en": "Vietnamese king or invader?"},
+   "body": {
+    "vi": "Sử gia Lê Văn Hưu (thế kỷ XIII) chép nhà Triệu như một triều đại của nước ta; Đại Việt sử ký toàn thư cũng làm vậy. Từ thế kỷ XVIII, Ngô Thì Sĩ xem Triệu Đà là kẻ ngoại xâm. Ngày nay các sử gia vẫn còn bàn luận về điều này.",
+    "en": "The historian Le Van Huu (13th century) counted the Trieu as a dynasty of our country, and so did the Dai Viet su ky toan thu. From the 18th century, Ngo Thi Si treated Trieu Da as a foreign invader. Historians still discuss this today."
+   },
+   "source": "Wikipedia en: Zhao Tuo, Nanyue; nghiencuuquocte.org",
+   "vocab": [
+    {"en": "invader", "vi": "kẻ xâm lược"},
+    {"en": "historian", "vi": "nhà sử học"}
+   ]
+  },
+  {
+   "id": "c03_fiction",
+   "kind": "fiction",
+   "title": {"vi": "Tướng tiên phong trong game", "en": "The vanguard commander in the game"},
+   "body": {
+    "vi": "Viên tướng tiên phong Nam Việt, trận đánh trong sương núi và các lời thoại là hư cấu của trò chơi. Sử sách không ghi chi tiết cuộc sáp nhập Âu Lạc, nên game chỉ dựng lên một màn chơi minh họa.",
+    "en": "The vanguard commander, the battle in the mountain mist and all dialogue are fiction made for the game. The records give no details of the takeover of Au Lac, so the game invents an illustrative level."
+   },
+   "source": "Game",
+   "vocab": [
+    {"en": "vanguard", "vi": "đội tiên phong"},
+    {"en": "illustrative", "vi": "để minh họa"}
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q03_01",
+   "topic": "ep03_trieuda",
+   "q": {"vi": "Triệu Đà lập nên nước nào?", "en": "Which state did Trieu Da found?"},
+   "choices": [
+    {"vi": "Nam Việt", "en": "Nam Viet"},
+    {"vi": "Âu Lạc", "en": "Au Lac"},
+    {"vi": "Đại Cồ Việt", "en": "Dai Co Viet"},
+    {"vi": "Vạn Xuân", "en": "Van Xuan"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Nam Việt có kinh đô ở Phiên Ngung, nay là Quảng Châu.", "en": "Nam Viet had its capital at Panyu, now Guangzhou."}
+  },
+  {
+   "id": "q03_02",
+   "topic": "ep03_trieuda",
+   "q": {"vi": "Năm 196 TCN, sứ giả Lục Giả của nhà Hán thuyết phục Triệu Đà làm gì?", "en": "In 196 BCE, what did the Han envoy Lu Jia persuade Trieu Da to do?"},
+   "choices": [
+    {"vi": "Thần phục nhà Hán trên danh nghĩa", "en": "Accept nominal submission to Han"},
+    {"vi": "Giao nộp toàn bộ đất đai", "en": "Hand over all his land"},
+    {"vi": "Dời đô về Cổ Loa", "en": "Move his capital to Co Loa"},
+    {"vi": "Đánh Âu Lạc ngay lập tức", "en": "Attack Au Lac at once"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Triệu Đà vẫn tự cai quản Nam Việt.", "en": "Trieu Da still ruled Nam Viet by himself."}
+  },
+  {
+   "id": "q03_03",
+   "topic": "ep03_trieuda",
+   "q": {"vi": "Triệu Đà chia vùng Âu Lạc thành hai quận nào?", "en": "Into which two commanderies did Trieu Da divide the Au Lac region?"},
+   "choices": [
+    {"vi": "Giao Chỉ và Cửu Chân", "en": "Giao Chi and Cuu Chan"},
+    {"vi": "Nhật Nam và Hợp Phố", "en": "Nhat Nam and Hepu"},
+    {"vi": "Phong Châu và Hoan Châu", "en": "Phong Chau and Hoan Chau"},
+    {"vi": "Đại La và Hoa Lư", "en": "Dai La and Hoa Lu"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Giao Chỉ ở đồng bằng sông Hồng, Cửu Chân ở vùng sông Mã, sông Cả.", "en": "Giao Chi was in the Red River plain, Cuu Chan along the Ma and Ca rivers."}
+  },
+  {
+   "id": "q03_04",
+   "topic": "ep03_trieuda",
+   "q": {"vi": "Dưới thời Triệu Đà, ai vẫn cai quản dân ở địa phương?", "en": "Under Trieu Da, who still governed the people locally?"},
+   "choices": [
+    {"vi": "Các Lạc tướng người Việt", "en": "Local Viet Lac lords"},
+    {"vi": "Các tướng nhà Nguyễn", "en": "Generals of the Nguyen dynasty"},
+    {"vi": "Chỉ riêng vua Hùng", "en": "Only the Hung King"},
+    {"vi": "Các thương nhân nước ngoài", "en": "Foreign merchants"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Chế độ Lạc tướng được giữ lại.", "en": "The Lac lord system was kept."}
+  },
+  {
+   "id": "q03_05",
+   "topic": "ep03_trieuda",
+   "q": {"vi": "Nhà Hán diệt nước Nam Việt vào năm nào?", "en": "In which year did Han destroy Nam Viet?"},
+   "choices": [
+    {"vi": "111 TCN", "en": "111 BCE"},
+    {"vi": "40", "en": "40 CE"},
+    {"vi": "938", "en": "938 CE"},
+    {"vi": "257 TCN", "en": "257 BCE"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Hán Vũ Đế đem quân diệt Nam Việt năm 111 TCN.", "en": "Emperor Wu of Han destroyed Nam Viet in 111 BCE."}
+  },
+  {
+   "id": "q03_06",
+   "topic": "ep03_trieuda",
+   "q": {"vi": "Nhiều sách giáo khoa dùng mốc nào cho việc bắt đầu thời Bắc thuộc?", "en": "Which date do many textbooks use for the start of the Northern Domination?"},
+   "choices": [
+    {"vi": "Khoảng 179 TCN", "en": "About 179 BCE"},
+    {"vi": "Khoảng 2879 TCN", "en": "About 2879 BCE"},
+    {"vi": "Năm 938", "en": "938 CE"},
+    {"vi": "Năm 1010", "en": "1010 CE"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Mốc này còn tranh luận; cũng có người dùng 207 TCN hoặc 111 TCN.", "en": "The date is still debated; some use 207 BCE or 111 BCE."}
+  },
+  {
+   "id": "q03_07",
+   "topic": "ep03_trieuda",
+   "q": {"vi": "Vì sao các sử gia còn bàn cãi về Triệu Đà?", "en": "Why do historians still debate Trieu Da?"},
+   "choices": [
+    {"vi": "Sử cũ coi nhà Triệu là triều đại của nước ta, còn nhiều người sau coi ông là kẻ ngoại xâm", "en": "Old histories counted the Trieu as our dynasty, while many later writers saw him as a foreign invader"},
+    {"vi": "Vì ông chưa từng có thật", "en": "Because he never existed"},
+    {"vi": "Vì ông sống ở thế kỷ XX", "en": "Because he lived in the 20th century"},
+    {"vi": "Vì ông là vua Hùng đời thứ 18", "en": "Because he was the 18th Hung King"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Cách nhìn thay đổi theo thời gian và theo nguồn tư liệu.", "en": "Views change over time and with the sources."}
+  },
+  {
+   "id": "q03_08",
+   "topic": "ep03_trieuda",
+   "q": {"vi": "'Envoy' trong tiếng Việt là gì?", "en": "What is 'envoy' in Vietnamese?"},
+   "choices": [
+    {"vi": "Sứ giả", "en": "A messenger sent by a ruler to another state"},
+    {"vi": "Thuyền chiến", "en": "A warship"},
+    {"vi": "Nhà sử học", "en": "A historian"},
+    {"vi": "Cái thành", "en": "A citadel"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Lục Giả là sứ giả của nhà Hán.", "en": "Lu Jia was an envoy of the Han."}
+  }
+ ]
+}

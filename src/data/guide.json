@@ -1,0 +1,14 @@
+{
+  "names": {
+    "ong_su": {"vi": "Ông Sử", "en": "Ong Su"},
+    "minh": {"vi": "Minh", "en": "Minh"},
+    "ngo_quyen": {"vi": "Ngô Quyền", "en": "Ngo Quyen"},
+    "ha": {"vi": "Hà", "en": "Ha"}
+  },
+  "prologue": [
+    {"art": "title", "who": "ong_su", "text": {"vi": "Chào em! Ông là Ông Sử, người giữ Cuốn Sử Ký của đất nước này. Từ ngàn xưa, mỗi việc lớn đều được ghi vào đây.", "en": "Hello! I am Ong Su, keeper of this land's Chronicle. Since ancient times, every great deed has been written in this book."}},
+    {"art": "bg_hub", "who": "ong_su", "text": {"vi": "Cuốn sách này có phép lạ: ai mở ra sẽ được đưa về đúng thời đó, để tận mắt thấy, tận tay làm, rồi hiểu vì sao lịch sử diễn ra như vậy.", "en": "This book is magical: whoever opens it is carried back to that very time, to see with their own eyes, act with their own hands, and understand why history happened as it did."}},
+    {"art": "title", "who": "ong_su", "text": {"vi": "Nếu em thất bại, cuốn sách chỉ tua lại để em học thêm, không có gì đáng sợ cả. Mỗi lần thử là một lần hiểu thêm.", "en": "If you fail, the book simply rewinds so you can learn more. There is nothing to fear. Every try teaches you something."}},
+    {"art": "bg_hub", "who": "ong_su", "text": {"vi": "Hãy chọn một trang trên dòng thời gian. Hỏi Ông bất cứ điều gì, nhưng nhớ: có chuyện là sử thật, có chuyện là truyền thuyết, có chuyện do trò chơi bịa ra. Ông sẽ luôn nói rõ!", "en": "Choose a page on the timeline. Ask me anything, but remember: some stories are true history, some are legend, and some are invented by the game. I will always tell you which!"}}
+  ]
+}

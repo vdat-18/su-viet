@@ -1,0 +1,22 @@
+{
+ "bg": "Top-down view of a wide river arena with muddy banks, shallow sandbars, reeds and small wooden jetties on both sides, grey-blue water, no people",
+ "card": "Wide scene of a great wooden fleet entering a river mouth under a pale sky, small light boats rowing ahead, banners and forested mountains on the horizon",
+ "beats": {
+  "ep13_lehoan981_b1": "A young boy in royal robes on a big throne in a palace hall, an older general standing protectively beside him, grave mood",
+  "ep13_lehoan981_b2": "A queen mother in a royal robe holding a yellow-gold robe toward a general while courtiers look on, solemn ceremony",
+  "ep13_lehoan981_b3": "A map-like scene with two arrows of marching soldiers and a fleet of ships approaching a river mouth, folk-art style",
+  "ep13_lehoan981_b4": "A fisher's child in a straw hat steering a small light boat among reeds at the river mouth, cheerful and brave",
+  "ep13_lehoan981_b5": "Small rowing boats pulling back along a river while large ships follow, a general watching from a hilltop, tense mood, non-violent",
+  "ep13_lehoan981_b6": "A wide river at dawn with a fleet of heavy ships entering and small light boats waiting among reeds, ready for the clash",
+  "ep13_lehoan981_b7": "A messenger boat flying a white cloth sailing toward a large ship, a general on shore watching calmly, folk-art style",
+  "ep13_lehoan981_b8": "A narrow mountain pass with rocky cliffs on both sides and soldiers hidden behind rocks and trees, an army marching below",
+  "ep13_lehoan981_b9": "An envoy in robes being welcomed outside a city gate by a king and officials, banners and gifts, friendly ceremony",
+  "ep13_lehoan981_b10": "A river at low tide with sharp wooden stakes poking above the water and a question mark made of clouds above it, no text"
+ },
+ "portraits": {
+  "tep": "Portrait of a cheerful Vietnamese fisher's child of about 12 in a straw hat holding a small oar, river reeds behind",
+  "le_hoan": "Portrait of a strong determined Vietnamese king of the late 10th century in a simple crown and golden robe, steady gaze",
+  "duong_van_nga": "Portrait of a dignified Vietnamese queen mother of the 10th century in a royal robe and simple headdress, calm face",
+  "hau_nhan_bao": "Portrait of a stern foreign Song dynasty commander in armour and a plumed helmet, serious expression, no gore"
+ }
+}

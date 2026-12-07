@@ -1,0 +1,1082 @@
+{
+ "id": "ep11_bachdang938",
+ "status": "flagship",
+ "era": {
+  "vi": "Thời tự chủ",
+  "en": "The Autonomy Era"
+ },
+ "year": {
+  "vi": "Cuối 938",
+  "en": "Late 938"
+ },
+ "title": {
+  "vi": "Bạch Đằng 938",
+  "en": "Bach Dang, 938"
+ },
+ "blurb": {
+  "vi": "Kiều Công Tiễn phản bội, cầu cứu Nam Hán. Ngô Quyền dùng thủy triều và cọc ngầm để đánh tan hạm đội xâm lược trên sông Bạch Đằng.",
+  "en": "Kieu Cong Tien betrays his people and asks Southern Han for help. Ngo Quyen uses the tide and hidden stakes to destroy the invading fleet on the Bach Dang River."
+ },
+ "objective": {
+  "vi": "Nhử thuyền địch qua bãi cọc và hạ tướng Hoằng Tháo!",
+  "en": "Lure the ships over the stakes and defeat Commander Hongcao!"
+ },
+ "art": {
+  "bg": "bg_arena",
+  "card": "s4_tide"
+ },
+ "mode": {
+  "type": "tide_stakes",
+  "terrain": "water",
+  "cycles": 3,
+  "objective": "boss",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 0,
+    "heavy": 1
+   },
+   {
+    "light": 3,
+    "archer": 2,
+    "heavy": 2
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 3
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Lưu Hoằng Tháo",
+    "en": "Liu Hongcao"
+   },
+   "hp": 650,
+   "escort": {
+    "light": 2,
+    "heavy": 1
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "s1_dai_la",
+   "who": "ong_su",
+   "unlock": [
+    "c938_background",
+    "c938_duong_dinh_nghe"
+   ],
+   "text": {
+    "vi": "Năm 937. Dương Đình Nghệ, vị tiết độ sứ từng đuổi quân Nam Hán khỏi thành Đại La, bị Kiều Công Tiễn giết hại và cướp quyền.",
+    "en": "The year 937. Duong Dinh Nghe, the governor who once drove the Southern Han army out of Dai La citadel, was killed by Kieu Cong Tien, who seized power."
+   }
+  },
+  {
+   "art": "s1_dai_la",
+   "who": "ong_su",
+   "unlock": [
+    "c938_kieu_cong_tien",
+    "c938_nam_han"
+   ],
+   "text": {
+    "vi": "Sợ bị trả thù, Công Tiễn sai người sang cầu cứu vua Nam Hán, một nước ở phía nam Trung Hoa. Hạm đội của họ sắp kéo tới!",
+    "en": "Afraid of revenge, Cong Tien sent messengers to ask the king of Southern Han, a state in southern China, for help. Their fleet was about to sail in!"
+   }
+  },
+  {
+   "art": "s2_meet",
+   "who": "ngo_quyen",
+   "unlock": [
+    "c938_ngo_quyen"
+   ],
+   "text": {
+    "vi": "Ta là Ngô Quyền, con rể của Dương tiết độ sứ. Ta kéo quân từ Ái Châu ra để trừng trị kẻ phản bội và giữ yên bờ cõi.",
+    "en": "I am Ngo Quyen, son-in-law of Governor Duong. I marched from Ai Chau to punish the traitor and protect our land."
+   }
+  },
+  {
+   "art": "s2_meet",
+   "who": "ha",
+   "unlock": [
+    "c938_ha_fiction"
+   ],
+   "text": {
+    "vi": "Cháu là Hà, lái đò ở cửa sông này. Cháu thuộc từng khúc sông, từng con nước. Cháu xin giúp một tay!",
+    "en": "I am Ha, a ferry pilot at this river mouth. I know every bend and every tide. Let me help!"
+   }
+  },
+  {
+   "art": "s3_stakes",
+   "who": "ngo_quyen",
+   "unlock": [
+    "c938_tide"
+   ],
+   "text": {
+    "vi": "Sông Bạch Đằng nước triều lên xuống rất mạnh. Thuyền giặc to và nặng. Ta sẽ cho đóng cọc nhọn, bịt sắt, giấu dưới nước lúc triều dâng.",
+    "en": "The tide on the Bach Dang River rises and falls with great force. The enemy ships are big and heavy. We will plant sharpened, iron-tipped stakes that hide beneath the water at high tide."
+   }
+  },
+  {
+   "art": "s3_stakes",
+   "who": "ong_su",
+   "text": {
+    "vi": "Đến lượt em! Lúc nước kiệt, hãy cắm cọc. Khi triều lên, nhử thuyền giặc đi qua bãi cọc. Khi triều rút, phản công. Chúc em may mắn!",
+    "en": "Your turn! At low tide, plant the stakes. When the tide rises, lure the ships over them. When it falls, strike back. Good luck!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "s4_tide",
+   "who": "ong_su",
+   "unlock": [
+    "c938_stakes"
+   ],
+   "text": {
+    "vi": "Thuyền Nam Hán đuổi theo thuyền nhẹ của quân ta vào cửa sông. Khi nước rút, cọc nhọn lộ ra, thuyền lớn mắc kẹt, quân giặc rối loạn.",
+    "en": "The Southern Han ships chased our light boats into the river mouth. As the water fell, the sharp stakes were revealed, the big ships were trapped, and the enemy fell into chaos."
+   }
+  },
+  {
+   "art": "s4_tide",
+   "who": "ong_su",
+   "unlock": [
+    "c938_hoang_thao",
+    "c938_hai_mon"
+   ],
+   "text": {
+    "vi": "Chủ tướng Lưu Hoằng Tháo tử trận. Vua Nam Hán đang đóng quân ở Hải Môn để tiếp ứng, nghe tin con chết liền thu quân về nước.",
+    "en": "Commander Liu Hongcao died in the battle. The Southern Han king, waiting at Hai Mon with reinforcements, heard of his son's death and withdrew his army."
+   }
+  },
+  {
+   "art": "s5_victory",
+   "who": "ong_su",
+   "unlock": [
+    "c938_after"
+   ],
+   "text": {
+    "vi": "Năm 939, Ngô Quyền xưng vương, đóng đô ở Cổ Loa. Đất nước bước vào thời kỳ độc lập, tự chủ.",
+    "en": "In 939, Ngo Quyen proclaimed himself king and made Co Loa his capital. The country entered an age of independence and self-rule."
+   }
+  },
+  {
+   "art": "s5_victory",
+   "who": "ong_su",
+   "text": {
+    "vi": "Em đã viết xong một trang sử. Hãy lật sang trang sau, cuốn sách còn nhiều chuyện lắm!",
+    "en": "You have finished writing a page of history. Turn to the next one, the book holds many more stories!"
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Năm 938, Ngô Quyền đánh tan hạm đội Nam Hán trên sông Bạch Đằng, chấm dứt âm mưu xâm lược của Nam Hán.",
+   "en": "In 938, Ngo Quyen destroyed the Southern Han fleet on the Bach Dang River, ending their invasion attempt."
+  },
+  {
+   "vi": "Chìa khóa chiến thắng là thủy triều: cọc nhọn bịt sắt giấu dưới nước lúc triều lên, thuyền giặc mắc cọc khi triều rút.",
+   "en": "The key to victory was the tide: iron-tipped stakes hidden at high tide caught the enemy ships as the water fell."
+  },
+  {
+   "vi": "Năm 939, Ngô Quyền xưng vương, đóng đô ở Cổ Loa.",
+   "en": "In 939, Ngo Quyen proclaimed himself king and set his capital at Co Loa."
+  },
+  {
+   "vi": "Nhân vật Hà, các lời thoại và các con thuyền trong game là hư cấu hoặc lấy cảm hứng, không phải chi tiết lịch sử chắc chắn.",
+   "en": "The character Ha, the dialogue and the boat designs are fiction or inspired by the era, not firm historical details."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Cắm cọc lúc nước kiệt, ở giữa sông. Cọc chìm khi nước lên, thuyền giặc sẽ không thấy.",
+   "en": "Plant stakes at low tide, in the middle of the river. They sink from view as the water rises."
+  },
+  {
+   "vi": "Đừng đánh nhau khi triều lên. Hãy nhử thuyền lớn đi qua bãi cọc rồi chờ nước rút.",
+   "en": "Do not fight while the tide rises. Lure the big ships over the stakes and wait for the water to fall."
+  },
+  {
+   "vi": "Thuyền nhỏ bơi nhanh không mắc cọc. Hãy dùng cung hạ chúng trước.",
+   "en": "Small fast boats do not get caught. Take them out with your bow first."
+  }
+ ],
+ "barks": {
+  "prep": [
+   {
+    "who": "ngo_quyen",
+    "name": {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    },
+    "text": {
+     "vi": "Nước đang kiệt. Cắm cọc cho nhanh, mỗi cọc là một mũi chặn đường giặc!",
+     "en": "The water is low. Plant the stakes quickly, each one blocks the enemy's path!"
+    }
+   },
+   {
+    "who": "ong_thay",
+    "name": {
+     "vi": "Ông thầy xem nước",
+     "en": "The tide reader"
+    },
+    "text": {
+     "vi": "Cọc phải nằm giữa dòng, nơi thuyền lớn đi qua.",
+     "en": "Stakes must sit mid-river, where the big ships pass."
+    }
+   }
+  ],
+  "rise": [
+   {
+    "who": "ngo_quyen",
+    "name": {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    },
+    "text": {
+     "vi": "Triều đang lên. Nhử chúng đi qua bãi cọc, đừng để bị bắt kịp!",
+     "en": "The tide is rising. Lure them over the stakes, do not let them catch you!"
+    }
+   }
+  ],
+  "high": [
+   {
+    "who": "be_do",
+    "name": {
+     "vi": "Cậu bé giữ đò",
+     "en": "The ferry boy"
+    },
+    "text": {
+     "vi": "Nước lên cao rồi, cọc chìm hết! Giặc không thấy đâu!",
+     "en": "The water is high, the stakes are all hidden! The enemy cannot see them!"
+    }
+   }
+  ],
+  "ebb": [
+   {
+    "who": "ngo_quyen",
+    "name": {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    },
+    "text": {
+     "vi": "Nước rút rồi! Cọc đang lộ ra, tấn công!",
+     "en": "The water is falling! The stakes are showing, attack!"
+    }
+   },
+   {
+    "who": "ong_thay",
+    "name": {
+     "vi": "Ông thầy xem nước",
+     "en": "The tide reader"
+    },
+    "text": {
+     "vi": "Thuyền lớn mắc cạn rồi, ra tay đi!",
+     "en": "The big ships are stranded, strike now!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "hoang_thao",
+    "name": {
+     "vi": "Lưu Hoằng Tháo",
+     "en": "Liu Hongcao"
+    },
+    "text": {
+     "vi": "Ta dẫn hạm đội Nam Hán đến đây. Kẻ nào dám cản đường?",
+     "en": "I lead the Southern Han fleet. Who dares block my way?"
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "ngo_quyen",
+    "name": {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    },
+    "text": {
+     "vi": "Hắn nổi giận rồi! Giữ vững, dẫn hắn về phía cọc!",
+     "en": "He is furious! Stay steady and lead him toward the stakes!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ngo_quyen",
+    "name": {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    },
+    "text": {
+     "vi": "Bạch Đằng toàn thắng! Bờ cõi được giữ yên!",
+     "en": "Victory at Bach Dang! Our land is safe!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "first_stake": {
+   "tip": {
+    "vi": "Cọc được đóng ngầm dưới sông và bịt sắt nhọn.",
+    "en": "The stakes were driven under the river and tipped with iron."
+   },
+   "codex": "c938_stakes"
+  },
+  "first_stuck": {
+   "tip": {
+    "vi": "Thuyền lớn mắc cọc khi nước rút. Đó chính là kế của Ngô Quyền!",
+    "en": "Big ships get caught when the water falls. That was Ngo Quyen's plan!"
+   },
+   "codex": "c938_tide"
+  },
+  "boss_down": {
+   "tip": {
+    "vi": "Chủ tướng Hoằng Tháo đã bị đánh bại.",
+    "en": "Commander Hongcao has been defeated."
+   },
+   "codex": "c938_hoang_thao"
+  },
+  "first_armor": {
+   "tip": {
+    "vi": "Thuyền lớn có giáp dày, tên bắn khó thủng. Hãy dùng cọc ngầm!",
+    "en": "Big ships have thick armor and arrows barely hurt them. Use the hidden stakes!"
+   }
+  }
+ },
+ "codex": [
+  {
+   "id": "c938_background",
+   "kind": "true",
+   "title": {
+    "vi": "Giao Châu sau họ Khúc",
+    "en": "Giao Chau after the Khuc family"
+   },
+   "body": {
+    "vi": "Năm 930, Nam Hán lật đổ họ Khúc. Năm 931, Dương Đình Nghệ đuổi quân Nam Hán khỏi Đại La và tự xưng tiết độ sứ, người đứng đầu một vùng.",
+    "en": "In 930 Southern Han overthrew the Khuc family. In 931 Duong Dinh Nghe drove the Southern Han army out of Dai La and declared himself governor (tiet do su), the head of the region."
+   },
+   "source": "Wikipedia: Battle of Bạch Đằng (938), Ngô dynasty",
+   "vocab": [
+    {
+     "en": "governor",
+     "vi": "tiết độ sứ / thống đốc"
+    },
+    {
+     "en": "citadel",
+     "vi": "thành"
+    }
+   ]
+  },
+  {
+   "id": "c938_duong_dinh_nghe",
+   "kind": "true",
+   "title": {
+    "vi": "Dương Đình Nghệ",
+    "en": "Duong Dinh Nghe"
+   },
+   "body": {
+    "vi": "Dương Đình Nghệ đuổi quân Nam Hán năm 931 và cai quản Giao Châu. Năm 937, ông bị Kiều Công Tiễn giết hại.",
+    "en": "Duong Dinh Nghe expelled the Southern Han army in 931 and ruled Giao Chau. In 937 he was killed by Kieu Cong Tien."
+   },
+   "source": "Wikipedia: Ngô dynasty, Kiều Công Tiễn",
+   "vocab": [
+    {
+     "en": "to expel",
+     "vi": "đuổi đi"
+    },
+    {
+     "en": "revenge",
+     "vi": "trả thù"
+    }
+   ]
+  },
+  {
+   "id": "c938_kieu_cong_tien",
+   "kind": "true",
+   "title": {
+    "vi": "Kiều Công Tiễn",
+    "en": "Kieu Cong Tien"
+   },
+   "body": {
+    "vi": "Kiều Công Tiễn giết Dương Đình Nghệ năm 937 để cướp quyền, rồi cầu cứu Nam Hán khi Ngô Quyền kéo quân ra. Có sách chép ông bị Ngô Quyền giết ngay trong cuộc đánh, có sách chép ông bị xử tử: các nguồn chép khác nhau.",
+    "en": "Kieu Cong Tien killed Duong Dinh Nghe in 937 to seize power, then asked Southern Han for help when Ngo Quyen marched against him. Some sources say he was killed by Ngo Quyen during the fighting, others that he was executed: the sources differ."
+   },
+   "source": "Wikipedia: Kiều Công Tiễn; Mộc Bản Triều Nguyễn",
+   "vocab": [
+    {
+     "en": "traitor",
+     "vi": "kẻ phản bội"
+    },
+    {
+     "en": "to seize power",
+     "vi": "cướp quyền"
+    }
+   ]
+  },
+  {
+   "id": "c938_nam_han",
+   "kind": "true",
+   "title": {
+    "vi": "Nam Hán",
+    "en": "Southern Han"
+   },
+   "body": {
+    "vi": "Nam Hán là một nước ở phía nam Trung Hoa vào thời Ngũ đại thập quốc. Họ nhiều lần muốn khống chế vùng đất của người Việt.",
+    "en": "Southern Han was a state in southern China during the Five Dynasties and Ten Kingdoms period. It repeatedly tried to control the land of the Viet people."
+   },
+   "source": "Wikipedia: Ngô dynasty, Third Era of Northern Domination",
+   "vocab": [
+    {
+     "en": "fleet",
+     "vi": "hạm đội"
+    },
+    {
+     "en": "invasion",
+     "vi": "cuộc xâm lược"
+    }
+   ]
+  },
+  {
+   "id": "c938_ngo_quyen",
+   "kind": "true",
+   "title": {
+    "vi": "Ngô Quyền",
+    "en": "Ngo Quyen"
+   },
+   "body": {
+    "vi": "Ngô Quyền là con rể và là tướng của Dương Đình Nghệ. Năm 938 ông đánh bại Kiều Công Tiễn và đại phá quân Nam Hán trên sông Bạch Đằng. Năm 939 ông xưng vương, đóng đô ở Cổ Loa.",
+    "en": "Ngo Quyen was Duong Dinh Nghe's son-in-law and general. In 938 he defeated Kieu Cong Tien and crushed the Southern Han army on the Bach Dang River. In 939 he proclaimed himself king and made Co Loa his capital."
+   },
+   "source": "Wikipedia: Ngô Quyền; Bảo tàng Lịch sử quốc gia",
+   "vocab": [
+    {
+     "en": "general",
+     "vi": "tướng"
+    },
+    {
+     "en": "son-in-law",
+     "vi": "con rể"
+    }
+   ]
+  },
+  {
+   "id": "c938_ha_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Hà, cậu lái đò",
+    "en": "Ha, the ferry pilot"
+   },
+   "body": {
+    "vi": "Hà là nhân vật do trò chơi tạo ra để người chơi nhập vai. Hà không có trong sử sách. Các cuộc trò chuyện của Hà với Ngô Quyền cũng là hư cấu.",
+    "en": "Ha is a character created by the game so players can step into the story. Ha is not in the history books, and his conversations with Ngo Quyen are fiction."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "ferry",
+     "vi": "chuyến đò"
+    },
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    }
+   ]
+  },
+  {
+   "id": "c938_tide",
+   "kind": "true",
+   "title": {
+    "vi": "Thủy triều ở Bạch Đằng",
+    "en": "The tide at Bach Dang"
+   },
+   "body": {
+    "vi": "Cửa sông Bạch Đằng chịu ảnh hưởng của thủy triều: nước dâng lên rồi rút xuống. Ngô Quyền đã biết lợi dụng quy luật này, đợi triều lên cho thuyền giặc vào, rồi đánh khi triều rút.",
+    "en": "The Bach Dang river mouth is affected by tides: the water rises and then falls. Ngo Quyen used this pattern, letting the enemy ships in on the rising tide and striking as the tide fell."
+   },
+   "source": "Bảo tàng Lịch sử; Người Kể Sử",
+   "vocab": [
+    {
+     "en": "tide",
+     "vi": "thủy triều"
+    },
+    {
+     "en": "high tide",
+     "vi": "triều cao"
+    },
+    {
+     "en": "low tide",
+     "vi": "triều thấp"
+    },
+    {
+     "en": "ebb",
+     "vi": "triều rút"
+    }
+   ]
+  },
+  {
+   "id": "c938_stakes",
+   "kind": "true",
+   "title": {
+    "vi": "Bãi cọc ngầm",
+    "en": "The hidden stakes"
+   },
+   "body": {
+    "vi": "Ngô Quyền cho cắm hàng nghìn cọc gỗ lớn, vót nhọn, bịt sắt, giấu dưới nước khi triều lên. Thuyền giặc đuổi theo thuyền nhẹ của ta, vượt qua bãi cọc mà không biết.",
+    "en": "Ngo Quyen had thousands of large wooden stakes planted, sharpened and tipped with iron, hidden under the water at high tide. The enemy ships chased our light boats and crossed the stakes without knowing."
+   },
+   "source": "Mộc Bản Triều Nguyễn; Người Kể Sử",
+   "vocab": [
+    {
+     "en": "stake",
+     "vi": "cọc"
+    },
+    {
+     "en": "sharpened",
+     "vi": "được vót nhọn"
+    },
+    {
+     "en": "hidden",
+     "vi": "được giấu"
+    }
+   ]
+  },
+  {
+   "id": "c938_iron_tips",
+   "kind": "true",
+   "title": {
+    "vi": "Cọc bịt sắt",
+    "en": "Iron-tipped stakes"
+   },
+   "body": {
+    "vi": "Theo các sử liệu, đầu cọc được vót nhọn và bịt sắt để đâm thủng thân thuyền. Trong game, cọc bịt sắt gây sát thương cao hơn.",
+    "en": "According to historical sources, the stake tips were sharpened and capped with iron to pierce ship hulls. In the game, iron-tipped stakes deal more damage."
+   },
+   "source": "Mộc Bản Triều Nguyễn",
+   "vocab": [
+    {
+     "en": "iron",
+     "vi": "sắt"
+    },
+    {
+     "en": "hull",
+     "vi": "thân tàu"
+    }
+   ]
+  },
+  {
+   "id": "c938_hoang_thao",
+   "kind": "true",
+   "title": {
+    "vi": "Lưu Hoằng Tháo",
+    "en": "Liu Hongcao"
+   },
+   "body": {
+    "vi": "Lưu Hoằng Tháo là con vua Nam Hán, chỉ huy hạm đội sang đánh. Ông chết trong trận Bạch Đằng. Sách chép khác nhau: có nơi nói tử trận, có nơi nói chết đuối khi thuyền mắc cọc.",
+    "en": "Liu Hongcao was a son of the Southern Han king and commanded the invasion fleet. He died at the Battle of Bach Dang. Sources differ: some say he was killed in battle, others that he drowned when his ship was caught on the stakes."
+   },
+   "source": "Wikipedia; Cương mục (qua nguồn thứ cấp)",
+   "vocab": [
+    {
+     "en": "commander",
+     "vi": "chủ tướng"
+    },
+    {
+     "en": "to drown",
+     "vi": "chết đuối"
+    }
+   ]
+  },
+  {
+   "id": "c938_hai_mon",
+   "kind": "true",
+   "title": {
+    "vi": "Vua Nam Hán ở Hải Môn",
+    "en": "The Southern Han king at Hai Mon"
+   },
+   "body": {
+    "vi": "Theo Đại Việt sử ký toàn thư (qua sách báo hiện đại), vua Nam Hán là Lưu Nghiễm đóng quân ở Hải Môn để tiếp ứng. Nghe tin con tử trận, ông thu quân về.",
+    "en": "According to the Dai Viet su ky toan thu (quoted in modern articles), the Southern Han king Liu Yan stationed forces at Hai Mon as reinforcements. Hearing that his son had died, he withdrew."
+   },
+   "source": "Đại Việt sử ký toàn thư (qua nguồn thứ cấp, cần đối chiếu bản gốc)",
+   "vocab": [
+    {
+     "en": "reinforcements",
+     "vi": "quân tiếp viện"
+    },
+    {
+     "en": "to withdraw",
+     "vi": "rút quân"
+    }
+   ]
+  },
+  {
+   "id": "c938_after",
+   "kind": "true",
+   "title": {
+    "vi": "Sau chiến thắng",
+    "en": "After the victory"
+   },
+   "body": {
+    "vi": "Năm 939 Ngô Quyền xưng vương và đóng đô ở Cổ Loa. Ông mất năm 944. Chiến thắng Bạch Đằng mở đầu thời kỳ độc lập, tự chủ lâu dài của nước ta.",
+    "en": "In 939 Ngo Quyen proclaimed himself king and made Co Loa his capital. He died in 944. The victory at Bach Dang began a long age of independence and self-rule for our country."
+   },
+   "source": "Wikipedia: Ngô Quyền, Ngô dynasty",
+   "vocab": [
+    {
+     "en": "independence",
+     "vi": "độc lập"
+    },
+    {
+     "en": "capital",
+     "vi": "kinh đô"
+    }
+   ]
+  },
+  {
+   "id": "c938_who_idea",
+   "kind": "legend",
+   "title": {
+    "vi": "Ai nghĩ ra kế cọc ngầm?",
+    "en": "Who thought of the stake plan?"
+   },
+   "body": {
+    "vi": "Một truyền thuyết cho rằng tướng Kiều Công Hãn là người đề xuất kế cắm cọc. Đây chỉ là truyền thuyết, không phải sử liệu chắc chắn. Nhiều sách ghi công này cho Ngô Quyền.",
+    "en": "One legend says the general Kieu Cong Han proposed the stake plan. This is only a legend, not firm history. Many books credit Ngo Quyen with it."
+   },
+   "source": "Giáo dục.net.vn; Wikipedia",
+   "vocab": [
+    {
+     "en": "legend",
+     "vi": "truyền thuyết"
+    },
+    {
+     "en": "proposal",
+     "vi": "đề xuất"
+    }
+   ]
+  },
+  {
+   "id": "c938_archaeology",
+   "kind": "legend",
+   "title": {
+    "vi": "Bãi cọc thật ở đâu?",
+    "en": "Where are the real stakes?"
+   },
+   "body": {
+    "vi": "Các bãi cọc đã khai quật ở Yên Giang, Vạn Muối, Má Ngựa chủ yếu thuộc trận Bạch Đằng năm 1288 thời Trần. Bãi cọc của năm 938 chưa được xác nhận chắc chắn. Bãi cọc Cao Quỳ được một số chuyên gia liên hệ với năm 938 nhưng còn tranh luận.",
+    "en": "The stake fields excavated at Yen Giang, Van Muoi and Ma Ngua mostly date from the 1288 Battle of Bach Dang under the Tran dynasty. Stakes from 938 have not been firmly confirmed. The Cao Quy stake field is linked to 938 by some experts, but this is still debated."
+   },
+   "source": "Lao Động; Tiền Phong; Wikipedia",
+   "vocab": [
+    {
+     "en": "archaeology",
+     "vi": "khảo cổ học"
+    },
+    {
+     "en": "excavation",
+     "vi": "cuộc khai quật"
+    }
+   ]
+  },
+  {
+   "id": "c938_boats",
+   "kind": "fiction",
+   "title": {
+    "vi": "Thuyền và vũ khí trong game",
+    "en": "Boats and weapons in the game"
+   },
+   "body": {
+    "vi": "Hình dáng thuyền, vũ khí và trang phục trong game lấy cảm hứng từ tranh dân gian và đồ vật cổ, không phải tái hiện chính xác năm 938, vì chưa có nhiều tư liệu về chi tiết này.",
+    "en": "The boats, weapons and clothing in the game are inspired by folk art and old artifacts, not accurate reconstructions of 938, because we have little material on these details."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "folk art",
+     "vi": "tranh dân gian"
+    },
+    {
+     "en": "weapon",
+     "vi": "vũ khí"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q938_01",
+   "topic": "938",
+   "q": {
+    "vi": "Ai chỉ huy quân dân ta đánh quân Nam Hán trên sông Bạch Đằng năm 938?",
+    "en": "Who led our people against the Southern Han army on the Bach Dang River in 938?"
+   },
+   "choices": [
+    {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    },
+    {
+     "vi": "Đinh Bộ Lĩnh",
+     "en": "Dinh Bo Linh"
+    },
+    {
+     "vi": "Lê Lợi",
+     "en": "Le Loi"
+    },
+    {
+     "vi": "Trần Hưng Đạo",
+     "en": "Tran Hung Dao"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Ngô Quyền, con rể và là tướng của Dương Đình Nghệ.",
+    "en": "Ngo Quyen, son-in-law and general of Duong Dinh Nghe."
+   }
+  },
+  {
+   "id": "q938_02",
+   "topic": "938",
+   "q": {
+    "vi": "Trận Bạch Đằng do Ngô Quyền chỉ huy diễn ra vào năm nào?",
+    "en": "In which year did Ngo Quyen's Battle of Bach Dang take place?"
+   },
+   "choices": [
+    {
+     "vi": "938",
+     "en": "938"
+    },
+    {
+     "vi": "1288",
+     "en": "1288"
+    },
+    {
+     "vi": "40",
+     "en": "40"
+    },
+    {
+     "vi": "1010",
+     "en": "1010"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Năm 938. Năm 1288 là trận Bạch Đằng thời Trần.",
+    "en": "In 938. The 1288 battle was fought under the Tran dynasty."
+   }
+  },
+  {
+   "id": "q938_03",
+   "topic": "938",
+   "q": {
+    "vi": "Ngô Quyền dùng cách nào để đánh bại thuyền lớn của địch?",
+    "en": "How did Ngo Quyen defeat the enemy's big ships?"
+   },
+   "choices": [
+    {
+     "vi": "Cọc nhọn bịt sắt giấu dưới nước, kết hợp thủy triều",
+     "en": "Iron-tipped stakes hidden under water, combined with the tide"
+    },
+    {
+     "vi": "Dùng voi chiến",
+     "en": "War elephants"
+    },
+    {
+     "vi": "Đốt rừng",
+     "en": "Burning the forest"
+    },
+    {
+     "vi": "Xây thành cao",
+     "en": "Building tall walls"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Cọc ngầm chỉ nguy hiểm khi nước rút xuống, nên Ngô Quyền nhử địch vào lúc triều lên.",
+    "en": "Hidden stakes are dangerous only when the water falls, so Ngo Quyen lured the enemy in at high tide."
+   }
+  },
+  {
+   "id": "q938_04",
+   "topic": "938",
+   "q": {
+    "vi": "Vì sao quân ta phản công lúc nước rút?",
+    "en": "Why did our forces strike back as the tide fell?"
+   },
+   "choices": [
+    {
+     "vi": "Cọc lộ ra, thuyền lớn của địch bị mắc kẹt",
+     "en": "The stakes appeared and the enemy's big ships were trapped"
+    },
+    {
+     "vi": "Trời tối",
+     "en": "It was dark"
+    },
+    {
+     "vi": "Địch hết lương thực",
+     "en": "The enemy ran out of food"
+    },
+    {
+     "vi": "Có bão",
+     "en": "There was a storm"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Khi nước rút, thuyền lớn có mớn nước sâu bị cọc chặn lại.",
+    "en": "As the water fell, the deep-hulled big ships were stopped by the stakes."
+   }
+  },
+  {
+   "id": "q938_05",
+   "topic": "938",
+   "q": {
+    "vi": "Ai bị Kiều Công Tiễn giết hại vào năm 937?",
+    "en": "Who did Kieu Cong Tien kill in 937?"
+   },
+   "choices": [
+    {
+     "vi": "Dương Đình Nghệ",
+     "en": "Duong Dinh Nghe"
+    },
+    {
+     "vi": "Khúc Thừa Dụ",
+     "en": "Khuc Thua Du"
+    },
+    {
+     "vi": "Lý Nam Đế",
+     "en": "Ly Nam De"
+    },
+    {
+     "vi": "Mai Thúc Loan",
+     "en": "Mai Thuc Loan"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Dương Đình Nghệ là tiết độ sứ, cha vợ của Ngô Quyền.",
+    "en": "Duong Dinh Nghe was the governor and Ngo Quyen's father-in-law."
+   }
+  },
+  {
+   "id": "q938_06",
+   "topic": "938",
+   "q": {
+    "vi": "Sau khi bị Ngô Quyền đánh, Kiều Công Tiễn đã làm gì?",
+    "en": "After Ngo Quyen attacked him, what did Kieu Cong Tien do?"
+   },
+   "choices": [
+    {
+     "vi": "Cầu cứu Nam Hán",
+     "en": "Asked Southern Han for help"
+    },
+    {
+     "vi": "Đầu hàng ngay",
+     "en": "Surrendered at once"
+    },
+    {
+     "vi": "Bỏ trốn sang Chăm Pa",
+     "en": "Fled to Champa"
+    },
+    {
+     "vi": "Xin Ngô Quyền tha",
+     "en": "Begged Ngo Quyen for mercy"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Chính lời cầu cứu đó đã dẫn hạm đội Nam Hán tới Bạch Đằng.",
+    "en": "That call for help brought the Southern Han fleet to Bach Dang."
+   }
+  },
+  {
+   "id": "q938_07",
+   "topic": "938",
+   "q": {
+    "vi": "Ai chỉ huy hạm đội Nam Hán sang đánh nước ta năm 938?",
+    "en": "Who commanded the Southern Han fleet in 938?"
+   },
+   "choices": [
+    {
+     "vi": "Lưu Hoằng Tháo, con vua Nam Hán",
+     "en": "Liu Hongcao, son of the Southern Han king"
+    },
+    {
+     "vi": "Triệu Đà",
+     "en": "Zhao Tuo"
+    },
+    {
+     "vi": "Mã Viện",
+     "en": "Ma Yuan"
+    },
+    {
+     "vi": "Toa Đô",
+     "en": "Sogetu"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Các tên còn lại thuộc những thời kỳ khác.",
+    "en": "The other names belong to different periods."
+   }
+  },
+  {
+   "id": "q938_08",
+   "topic": "938",
+   "q": {
+    "vi": "Năm 939, Ngô Quyền đã làm gì?",
+    "en": "What did Ngo Quyen do in 939?"
+   },
+   "choices": [
+    {
+     "vi": "Xưng vương, đóng đô ở Cổ Loa",
+     "en": "Proclaimed himself king and made Co Loa his capital"
+    },
+    {
+     "vi": "Dời đô ra Thăng Long",
+     "en": "Moved the capital to Thang Long"
+    },
+    {
+     "vi": "Đánh quân Tống",
+     "en": "Fought the Song army"
+    },
+    {
+     "vi": "Nhường ngôi",
+     "en": "Gave up the throne"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Thăng Long được chọn làm kinh đô sau này, năm 1010.",
+    "en": "Thang Long became the capital later, in 1010."
+   }
+  },
+  {
+   "id": "q938_09",
+   "topic": "938",
+   "q": {
+    "vi": "Thủy triều là gì?",
+    "en": "What is a tide?"
+   },
+   "choices": [
+    {
+     "vi": "Mực nước biển và cửa sông dâng lên, hạ xuống theo chu kỳ",
+     "en": "The regular rise and fall of sea and river-mouth water levels"
+    },
+    {
+     "vi": "Một loại thuyền",
+     "en": "A kind of boat"
+    },
+    {
+     "vi": "Một cơn bão",
+     "en": "A storm"
+    },
+    {
+     "vi": "Dòng nước chảy một chiều",
+     "en": "A one-way river current"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Chu kỳ này giúp Ngô Quyền tính được lúc nào cọc ngầm lộ ra.",
+    "en": "This cycle let Ngo Quyen work out when the stakes would be exposed."
+   }
+  },
+  {
+   "id": "q938_10",
+   "topic": "938",
+   "q": {
+    "vi": "Các bãi cọc đã khai quật ở Yên Giang, Vạn Muối chủ yếu thuộc trận nào?",
+    "en": "Which battle do the stake fields excavated at Yen Giang and Van Muoi mostly belong to?"
+   },
+   "choices": [
+    {
+     "vi": "Bạch Đằng năm 1288 (nhà Trần)",
+     "en": "Bach Dang in 1288 (Tran dynasty)"
+    },
+    {
+     "vi": "Bạch Đằng năm 938",
+     "en": "Bach Dang in 938"
+    },
+    {
+     "vi": "Chi Lăng năm 1427",
+     "en": "Chi Lang in 1427"
+    },
+    {
+     "vi": "Rạch Gầm năm 1785",
+     "en": "Rach Gam in 1785"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Bãi cọc năm 938 chưa được xác nhận chắc chắn, đây là điều hay bị nhầm.",
+    "en": "Stakes from 938 have not been firmly confirmed, a common mix-up."
+   }
+  },
+  {
+   "id": "q938_11",
+   "topic": "938",
+   "q": {
+    "vi": "'Ebb tide' trong tiếng Việt là gì?",
+    "en": "What is 'ebb tide' in Vietnamese?"
+   },
+   "choices": [
+    {
+     "vi": "Triều rút",
+     "en": "Falling tide"
+    },
+    {
+     "vi": "Triều lên",
+     "en": "Rising tide"
+    },
+    {
+     "vi": "Cơn bão",
+     "en": "Storm"
+    },
+    {
+     "vi": "Bãi cát",
+     "en": "Sandbank"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Ebb tide là lúc nước rút xuống, đúng lúc cọc lộ ra!",
+    "en": "Ebb tide is when the water falls, exactly when the stakes appear!"
+   }
+  },
+  {
+   "id": "q938_12",
+   "topic": "938",
+   "q": {
+    "vi": "Ngô Quyền có quan hệ thế nào với Dương Đình Nghệ?",
+    "en": "How was Ngo Quyen related to Duong Dinh Nghe?"
+   },
+   "choices": [
+    {
+     "vi": "Là con rể",
+     "en": "Son-in-law"
+    },
+    {
+     "vi": "Là em trai",
+     "en": "Younger brother"
+    },
+    {
+     "vi": "Là kẻ thù",
+     "en": "Enemy"
+    },
+    {
+     "vi": "Là cháu nội",
+     "en": "Grandson"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Vì vậy ông kéo quân ra trừng trị Kiều Công Tiễn.",
+    "en": "That is why he marched out to punish Kieu Cong Tien."
+   }
+  }
+ ]
+}

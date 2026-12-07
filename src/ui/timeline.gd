@@ -1,0 +1,168 @@
+extends Control
+## The history timeline: one card per episode, in chronological order.
+
+var args: Dictionary = {}
+var _detail: PanelContainer
+var _detail_box: VBoxContainer
+var _selected := ""
+
+
+func _ready() -> void:
+	Sfx.music("menu")
+	var content := UI.page(self, Loc.t("timeline_title"), "menu")
+	# top toolbar
+	var bar := HBoxContainer.new()
+	bar.add_theme_constant_override("separation", 10)
+	content.add_child(bar)
+	bar.add_child(UI.button(Loc.t("btn_codex"), func(): Fx.goto("codex", {"back": "timeline"}), Vector2(140, 44)))
+	bar.add_child(UI.button(Loc.t("btn_tutor"), func(): Fx.goto("tutor", {"back": "timeline"}), Vector2(140, 44)))
+	bar.add_child(UI.button(Loc.t("btn_vocab"), func(): Fx.goto("vocab", {"back": "timeline"}), Vector2(140, 44)))
+	bar.add_child(UI.button(Loc.t("btn_shop"), func(): Fx.goto("shop"), Vector2(140, 44)))
+	bar.add_child(UI.button(Loc.t("btn_settings"), func(): Fx.goto("settings", {"back": "timeline"}), Vector2(140, 44)))
+	var sp := Control.new()
+	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar.add_child(sp)
+	bar.add_child(UI.label("%s: %d" % [Loc.t("hud_merit"), int(Save.get_v("merit", 0))], 24, UI.RED, HORIZONTAL_ALIGNMENT_RIGHT, false))
+	# timeline scroller
+	var sc := ScrollContainer.new()
+	sc.custom_minimum_size = Vector2(0, 262)
+	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	content.add_child(sc)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 16)
+	sc.add_child(row)
+	var last_era := ""
+	var focus: Control = null
+	for ep in Data.episodes:
+		var era := Loc.pick(ep.get("era", ""))
+		if era != last_era:
+			last_era = era
+			var lbl := UI.label(era, 22, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
+			lbl.custom_minimum_size = Vector2(40, 230)
+			lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			lbl.rotation_degrees = 0
+			var pn := PanelContainer.new()
+			pn.add_theme_stylebox_override("panel", UI.box(UI.INDIGO, UI.INK, 10, 3, 8))
+			pn.add_child(lbl)
+			pn.custom_minimum_size = Vector2(150, 232)
+			lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			lbl.custom_minimum_size = Vector2(130, 0)
+			row.add_child(pn)
+		var card := _card(ep)
+		row.add_child(card)
+		if not Save.episode_done(ep["id"]) and Data.is_unlocked(ep) and focus == null:
+			focus = card
+	# ensure the first unfinished card is scrolled into view
+	if focus:
+		await get_tree().process_frame
+		sc.scroll_horizontal = int(maxf(0.0, focus.position.x - 200.0))
+	# detail panel
+	_detail = PanelContainer.new()
+	_detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_detail_box = VBoxContainer.new()
+	_detail_box.add_theme_constant_override("separation", 8)
+	_detail.add_child(_detail_box)
+	content.add_child(_detail)
+	var first_ep: Dictionary = {}
+	for ep in Data.episodes:
+		if Data.is_unlocked(ep) and not Save.episode_done(ep["id"]):
+			first_ep = ep
+			break
+	if first_ep.is_empty() and Data.episodes.size() > 0:
+		first_ep = Data.episodes[0]
+	if not first_ep.is_empty():
+		_select(first_ep)
+
+
+func _card(ep: Dictionary) -> Control:
+	var unlocked := Data.is_unlocked(ep)
+	var done := Save.episode_done(ep["id"])
+	var pn := PanelContainer.new()
+	pn.custom_minimum_size = Vector2(250, 232)
+	var border := UI.GREEN if done else (UI.RED if unlocked else Color(UI.INK, 0.4))
+	pn.add_theme_stylebox_override("panel", UI.box(UI.PAPER if unlocked else Color(UI.PAPER_DARK, 0.7), border, 14, 4, 10))
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 6)
+	pn.add_child(vb)
+	var art_name := str(ep.get("art", {}).get("card", "title"))
+	var img := UI.tex_rect(art_name)
+	img.custom_minimum_size = Vector2(0, 80)
+	if not unlocked:
+		img.modulate = Color(0.35, 0.35, 0.4)
+	vb.add_child(img)
+	vb.add_child(UI.label(Loc.pick(ep.get("year", "")), 20, UI.RED))
+	var t := UI.label(Loc.pick(ep.get("title", "")), 20, UI.INK)
+	t.custom_minimum_size = Vector2(220, 46)
+	vb.add_child(t)
+	var stars := int((Save.get_v("stars") as Dictionary).get(ep["id"], 0))
+	var st := ""
+	for i in 3:
+		st += "*" if i < stars else "-"
+	var lbl := UI.label(("[%s]" % st) if done else (Loc.t("locked") if not unlocked else Loc.t("new")), 18, UI.GREEN if done else Color(UI.INK, 0.6))
+	vb.add_child(lbl)
+	if str(ep.get("status", "draft")) == "draft":
+		vb.add_child(UI.label(Loc.t("draft_tag"), 14, Color(UI.INK, 0.5)))
+	var b := Button.new()
+	b.flat = true
+	b.mouse_filter = Control.MOUSE_FILTER_PASS
+	UI.full(b)
+	b.pressed.connect(func():
+		Sfx.play("click")
+		_select(ep))
+	pn.add_child(b)
+	return pn
+
+
+func _select(ep: Dictionary) -> void:
+	_selected = ep["id"]
+	for c in _detail_box.get_children():
+		c.queue_free()
+	var unlocked := Data.is_unlocked(ep)
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 20)
+	_detail_box.add_child(hb)
+	var pic := UI.tex_rect(str(ep.get("art", {}).get("card", "title")))
+	pic.custom_minimum_size = Vector2(250, 140)
+	hb.add_child(pic)
+	var vb := VBoxContainer.new()
+	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vb.add_theme_constant_override("separation", 6)
+	hb.add_child(vb)
+	vb.add_child(UI.label("%s - %s" % [Loc.pick(ep.get("year", "")), Loc.pick(ep.get("title", ""))], 26, UI.RED))
+	vb.add_child(UI.rich(Loc.both(ep.get("blurb", "")), 18))
+	if str(ep.get("status", "draft")) == "draft":
+		vb.add_child(UI.label(Loc.t("draft_notice"), 15, Color(UI.INK, 0.6)))
+	var btns := HBoxContainer.new()
+	btns.add_theme_constant_override("separation", 12)
+	vb.add_child(btns)
+	if unlocked:
+		btns.add_child(UI.button(Loc.t("btn_story_play"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "run"}), Vector2(210, 50)))
+		btns.add_child(UI.button(Loc.t("btn_skip_story"), func(): Fx.goto("run", {"episode": ep["id"]}), Vector2(160, 50)))
+	else:
+		btns.add_child(UI.label(Loc.t("locked_hint"), 20, Color(UI.INK, 0.7), HORIZONTAL_ALIGNMENT_LEFT, false))
+	# settings: weapon and heat
+	var opts := HBoxContainer.new()
+	opts.add_theme_constant_override("separation", 10)
+	btns.add_child(opts)
+	opts.add_child(UI.label(Loc.t("weapon") + ":", 20, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false))
+	var ob := OptionButton.new()
+	var unlocks: Array = Save.get_v("unlocks", ["cung"])
+	var idx := 0
+	var n := 0
+	for w in ["cung", "giao", "cheo"]:
+		if unlocks.has(w):
+			ob.add_item(Loc.t("w_" + w), n)
+			ob.set_item_metadata(n, w)
+			if w == Save.get_v("weapon"):
+				idx = n
+			n += 1
+	ob.select(idx)
+	ob.item_selected.connect(func(i): Save.set_v("weapon", ob.get_item_metadata(i)))
+	opts.add_child(ob)
+	opts.add_child(UI.label(Loc.t("heat") + ":", 20, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false))
+	var hb2 := OptionButton.new()
+	for h in 4:
+		hb2.add_item("%s %d" % [Loc.t("heat_level"), h], h)
+	hb2.select(int(Save.get_v("heat", 0)))
+	hb2.item_selected.connect(func(i): Save.set_v("heat", i))
+	opts.add_child(hb2)

@@ -1,0 +1,75 @@
+class_name Unit
+extends Node2D
+## A boat or soldier. Drawn from a sprite (top-down, pointing up) or a procedural fallback.
+
+var kind := "light"
+var team := 1                  # 0 = player side, 1 = enemy
+var hp := 30.0
+var max_hp := 30.0
+var radius := 24.0
+var speed := 120.0
+var vel := Vector2.ZERO
+var heading := 0.0             # radians, 0 = pointing right
+var tex: Texture2D = null
+var tex_h := 90.0              # drawn height in pixels
+var tint := Color.WHITE
+var draft := 0.0               # stuck on a stake when tide < draft and overlapping
+var contact_dmg := 8.0
+var shoot_cd := 0.0
+var shoot_rate := 0.0
+var ai_t := 0.0
+var flash := 0.0
+var stuck_t := 0.0
+var immune_t := 0.0
+var hurt_cd := 0.0
+var knock := Vector2.ZERO
+var merit := 1
+var land := false
+var is_boss := false
+var phase := 0
+var charge_t := 0.0
+var charge_dir := Vector2.ZERO
+var spawn_t := 0.0
+var fog_alpha := 1.0
+var retreating := false
+var armor := 0.0               # damage reduction while NOT stuck on a stake
+
+
+func _process(delta: float) -> void:
+	flash = maxf(0.0, flash - delta * 4.0)
+	queue_redraw()
+
+
+func is_stuck() -> bool:
+	return stuck_t > 0.0
+
+
+func _draw() -> void:
+	var a := fog_alpha
+	var rot := heading + PI * 0.5
+	var col := tint
+	col.a = a
+	if flash > 0.0:
+		col = col.lerp(Color(1, 1, 1, a), flash)
+	var tilt := 0.0
+	if is_stuck():
+		tilt = sin(Time.get_ticks_msec() * 0.03) * 0.06
+	draw_set_transform(Vector2.ZERO, rot + tilt, Vector2.ONE)
+	if tex:
+		var s := tex_h / float(tex.get_height())
+		var sz := Vector2(tex.get_width(), tex.get_height()) * s
+		draw_texture_rect(tex, Rect2(-sz * 0.5, sz), false, col)
+	else:
+		draw_circle(Vector2.ZERO, radius, Color(tint, a))
+		draw_line(Vector2.ZERO, Vector2(0, -radius * 1.4), Color(0, 0, 0, a), 3.0)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	if is_stuck():
+		draw_arc(Vector2.ZERO, radius + 6.0, 0.0, TAU, 24, Color(0.85, 0.15, 0.1, 0.9 * a), 4.0)
+		for i in 3:
+			var ph := Time.get_ticks_msec() * 0.004 + i * 2.0
+			draw_circle(Vector2(sin(ph) * 14.0, -radius - 8.0 - fmod(ph * 6.0, 18.0)), 4.0, Color(1, 1, 1, 0.5 * a))
+	if hp < max_hp and a > 0.5:
+		var w := maxf(radius * 2.0, 40.0)
+		var y := -tex_h * 0.5 - 12.0
+		draw_rect(Rect2(-w * 0.5, y, w, 6.0), Color(0, 0, 0, 0.6))
+		draw_rect(Rect2(-w * 0.5, y, w * clampf(hp / max_hp, 0.0, 1.0), 6.0), Color(0.85, 0.2, 0.15) if team == 1 else Color(0.3, 0.7, 0.3))

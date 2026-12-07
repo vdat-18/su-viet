@@ -1,0 +1,726 @@
+{
+ "id": "ep07_maithucloan_phunghung",
+ "status": "draft",
+ "era": {
+  "vi": "Thời Bắc thuộc",
+  "en": "The Northern Domination Era"
+ },
+ "year": {
+  "vi": "722 và cuối thế kỷ VIII",
+  "en": "722 and the late 8th century"
+ },
+ "title": {
+  "vi": "Mai Hắc Đế và Bố Cái Đại Vương",
+  "en": "The Black Emperor and the Great King"
+ },
+ "blurb": {
+  "vi": "Dưới ách đô hộ nhà Đường, Mai Thúc Loan xưng Mai Hắc Đế và Phùng Hưng được tôn là Bố Cái Đại Vương: hai cuộc khởi nghĩa của người Việt cách nhau hơn nửa thế kỷ.",
+  "en": "Under Tang rule, Mai Thuc Loan took the title Mai Hac De and Phung Hung was honoured as Bo Cai Dai Vuong: two Viet uprisings more than half a century apart."
+ },
+ "objective": {
+  "vi": "Vây thành Tống Bình và hạ viên quan đô hộ!",
+  "en": "Besiege the citadel of Tong Binh and defeat the protectorate governor!"
+ },
+ "art": {
+  "bg": "ep07_maithucloan_phunghung_bg",
+  "card": "ep07_maithucloan_phunghung_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "boss",
+  "modifier": "none",
+  "faction_color": "#8a5a1e",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 1,
+    "heavy": 0
+   },
+   {
+    "light": 3,
+    "archer": 2,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Cao Chính Bình (quan đô hộ)",
+    "en": "Cao Chinh Binh (Tang governor)"
+   },
+   "hp": 550,
+   "escort": {
+    "light": 2
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep07_maithucloan_phunghung_b1",
+   "who": "ong_su",
+   "text": {
+    "vi": "Từ năm 679, nhà Đường đặt An Nam đô hộ phủ để cai trị đất của người Việt. Trong hàng trăm năm Bắc thuộc, người Việt nhiều lần nổi dậy.",
+    "en": "From 679 the Tang dynasty set up the Annam Protectorate to rule the land of the Viet people. Over centuries of Northern Domination the Viet rose up many times."
+   },
+   "unlock": [
+    "c07_bac_thuoc"
+   ]
+  },
+  {
+   "art": "ep07_maithucloan_phunghung_b2",
+   "who": "ong_su",
+   "text": {
+    "vi": "Mai Thúc Loan quê ở Hoan Châu, nay thuộc Nghệ An. Ông nổi dậy, xưng Mai Hắc Đế, và xây thành Vạn An làm căn cứ. Theo các sử đời Đường, việc này xảy ra năm 722.",
+    "en": "Mai Thuc Loan came from Hoan Chau, now in Nghe An. He rose up, took the title Mai Hac De, and built the citadel of Van An as his base. Tang histories date this to 722."
+   },
+   "unlock": [
+    "c07_mai",
+    "c07_mai_dates"
+   ]
+  },
+  {
+   "art": "ep07_maithucloan_phunghung_b3",
+   "who": "ong_su",
+   "text": {
+    "vi": "Nhà Đường sai Dương Tư Húc đem quân sang đàn áp. Cuộc khởi nghĩa thất bại, nhưng tên tuổi Mai Hắc Đế vẫn được nhân dân nhớ đến và thờ phụng.",
+    "en": "The Tang sent Yang Zixu with an army to crush the revolt. It failed, but the name of Mai Hac De is still remembered and honoured by the people."
+   },
+   "unlock": [
+    "c07_tang_response",
+    "c07_lychee"
+   ]
+  },
+  {
+   "art": "ep07_maithucloan_phunghung_b4",
+   "who": "ong_su",
+   "text": {
+    "vi": "Hơn nửa thế kỷ sau, ở Đường Lâm có Phùng Hưng, người khỏe mạnh và có uy tín. Cùng em là Phùng Hải, ông đem quân vây phủ đô hộ ở Tống Bình, nơi quan đô hộ Cao Chính Bình đóng.",
+    "en": "More than half a century later, in Duong Lam lived Phung Hung, a strong man respected by many. With his brother Phung Hai he led troops to besiege the protectorate seat at Tong Binh, where the governor Cao Chinh Binh was based."
+   },
+   "unlock": [
+    "c07_phung_hung"
+   ]
+  },
+  {
+   "art": "ep07_maithucloan_phunghung_b5",
+   "who": "bong",
+   "text": {
+    "vi": "Cháu là Bống, người làng Đường Lâm. Cháu lo cơm nước và tin tức cho nghĩa quân, xin được giúp sức!",
+    "en": "I am Bong from Duong Lam village. I carry food and news for the rebels. Let me help!"
+   },
+   "unlock": [
+    "c07_fiction"
+   ]
+  },
+  {
+   "art": "ep07_maithucloan_phunghung_b6",
+   "who": "ong_su",
+   "text": {
+    "vi": "Đến lượt em! Hãy dẫn nghĩa quân vây thành, hạ quân lính canh giữ và hạ viên quan đô hộ. Chúc em may mắn!",
+    "en": "Your turn! Lead the rebels around the citadel, defeat its guards and the governor. Good luck!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep07_maithucloan_phunghung_b7",
+   "who": "ong_su",
+   "text": {
+    "vi": "Sử chép rằng Cao Chính Bình bị bệnh nặng và chết khi thành bị vây. Phùng Hưng vào phủ đô hộ và cai quản đất An Nam. Trong game, hạ viên quan đô hộ chỉ là cách chơi.",
+    "en": "The records say Cao Chinh Binh fell seriously ill and died while the citadel was besieged. Phung Hung entered the protectorate seat and ruled Annam. In the game, defeating the governor is just gameplay."
+   },
+   "unlock": [
+    "c07_phung_hung"
+   ]
+  },
+  {
+   "art": "ep07_maithucloan_phunghung_b8",
+   "who": "ong_su",
+   "text": {
+    "vi": "Phùng Hưng mất, con là Phùng An nối nghiệp và tôn cha là Bố Cái Đại Vương. Sau đó nhà Đường cử Triệu Xương sang, Phùng An phải quy phục.",
+    "en": "After Phung Hung died, his son Phung An took over and honoured his father as Bo Cai Dai Vuong. The Tang then sent Trieu Xuong, and Phung An had to submit."
+   },
+   "unlock": [
+    "c07_bo_cai"
+   ]
+  },
+  {
+   "art": "ep07_maithucloan_phunghung_b9",
+   "who": "ong_su",
+   "text": {
+    "vi": "Các sách chép năm Phùng Hưng khởi nghĩa và năm ông mất khác nhau. Em hãy xem thẻ ghi chú để biết các cách chép nhé!",
+    "en": "Books give different years for Phung Hung's uprising and death. Check the codex card to see the different accounts!"
+   },
+   "unlock": [
+    "c07_phung_dates"
+   ]
+  },
+  {
+   "art": "ep07_maithucloan_phunghung_b10",
+   "who": "ong_su",
+   "text": {
+    "vi": "Hai cuộc khởi nghĩa không giữ được độc lập lâu dài, nhưng đã nuôi dưỡng lòng tự hào dân tộc cho các thế hệ sau.",
+    "en": "Neither uprising kept independence for long, but both fed the pride of later generations."
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Mai Thúc Loan xưng Mai Hắc Đế, lập thành Vạn An; quân Đường do Dương Tư Húc đàn áp.",
+   "en": "Mai Thuc Loan took the title Mai Hac De and built Van An; a Tang army under Yang Zixu crushed the revolt."
+  },
+  {
+   "vi": "Phùng Hưng quê ở Đường Lâm, vây Tống Bình; Cao Chính Bình ốm và chết.",
+   "en": "Phung Hung of Duong Lam besieged Tong Binh; Cao Chinh Binh fell ill and died."
+  },
+  {
+   "vi": "Phùng An nối nghiệp, tôn cha là Bố Cái Đại Vương, rồi quy phục nhà Đường.",
+   "en": "Phung An succeeded him, honoured his father as Bo Cai Dai Vuong, and later submitted to the Tang."
+  },
+  {
+   "vi": "Các mốc năm của hai cuộc khởi nghĩa còn khác nhau giữa các sách. Bống và cảnh đánh quan đô hộ trong game là hư cấu.",
+   "en": "The years of both uprisings differ between books. Bong and the governor fight in the game are fiction."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Quân mình đông nhưng quân canh thành có cung thủ. Hãy hạ cung thủ trước.",
+   "en": "Your troops are many but the garrison has archers. Take out the archers first."
+  },
+  {
+   "vi": "Đừng lao vào giữa trận một mình. Hãy giữ đội hình gần nhau.",
+   "en": "Do not rush into the middle alone. Keep your formation close together."
+  },
+  {
+   "vi": "Hạ lính hộ vệ trước khi đánh viên quan đô hộ.",
+   "en": "Defeat the guards before you attack the governor."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "bong",
+    "name": {
+     "vi": "Bống",
+     "en": "Bong"
+    },
+    "text": {
+     "vi": "Quân giữ thành đang ló ra, chuẩn bị nào!",
+     "en": "The garrison is coming out, get ready!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The Historian"
+    },
+    "text": {
+     "vi": "Viên quan đô hộ cố thủ trong thành, không dám ra ngoài.",
+     "en": "The governor holds out inside the citadel and does not dare come out."
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "bong",
+    "name": {
+     "vi": "Bống",
+     "en": "Bong"
+    },
+    "text": {
+     "vi": "Hắn yếu rồi, đánh tiếp đi!",
+     "en": "He is weakening, keep attacking!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The Historian"
+    },
+    "text": {
+     "vi": "Tống Bình được vây chặt! Nghĩa quân thắng thế!",
+     "en": "Tong Binh is surrounded! The rebels have the upper hand!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Viên quan đô hộ đã bị đánh bại (trong game).",
+    "en": "The governor has been defeated (in the game)."
+   },
+   "codex": "c07_phung_hung"
+  }
+ },
+ "codex": [
+  {
+   "id": "c07_bac_thuoc",
+   "kind": "true",
+   "title": {
+    "vi": "An Nam đô hộ phủ",
+    "en": "The Annam Protectorate"
+   },
+   "body": {
+    "vi": "Năm 679 nhà Đường lập An Nam đô hộ phủ để cai trị vùng đất của người Việt. Đứng đầu là quan đô hộ do triều Đường cử sang. Tên An Nam bắt nguồn từ đây.",
+    "en": "In 679 the Tang dynasty set up the Annam Protectorate to govern the Viet lands, headed by a governor sent from the Tang court. The name Annam comes from this."
+   },
+   "source": "Wikipedia en: Annan (Tang protectorate); Journal of the Royal Asiatic Society (Cambridge)",
+   "vocab": [
+    {
+     "en": "protectorate",
+     "vi": "đô hộ phủ"
+    },
+    {
+     "en": "governor",
+     "vi": "quan đô hộ"
+    }
+   ]
+  },
+  {
+   "id": "c07_mai",
+   "kind": "true",
+   "title": {
+    "vi": "Mai Thúc Loan",
+    "en": "Mai Thuc Loan"
+   },
+   "body": {
+    "vi": "Mai Thúc Loan người Hoan Châu, nay thuộc Nghệ An. Ông nổi dậy chống nhà Đường, xưng Mai Hắc Đế, nghĩa là Hắc Đế (Vua Đen), và xây thành Vạn An. Nhân dân lập đền thờ ông ở Nghệ An.",
+    "en": "Mai Thuc Loan was from Hoan Chau, now Nghe An. He rose against the Tang, took the title Mai Hac De (the 'Black Emperor'), and built the citadel of Van An. People built temples to him in Nghe An."
+   },
+   "source": "Wikipedia vi: Mai Hắc Đế; Wikipedia en: Mai Thúc Loan; SGK Lịch sử 6",
+   "vocab": [
+    {
+     "en": "emperor",
+     "vi": "hoàng đế"
+    },
+    {
+     "en": "temple",
+     "vi": "đền thờ"
+    }
+   ]
+  },
+  {
+   "id": "c07_tang_response",
+   "kind": "true",
+   "title": {
+    "vi": "Quân Đường tới đàn áp",
+    "en": "The Tang army arrives"
+   },
+   "body": {
+    "vi": "Nhà Đường sai Dương Tư Húc đem quân sang đàn áp. Sách đời Đường ghi khoảng 10 vạn quân, nhưng con số quân hai bên trong sử còn khác nhau. Cuộc khởi nghĩa thất bại.",
+    "en": "The Tang sent Yang Zixu with an army. Tang books say about 100,000 troops, but troop numbers on both sides differ in the sources. The uprising failed."
+   },
+   "source": "Wikipedia vi: Mai Hắc Đế; Wikipedia en: Mai Thúc Loan; Tân/Cựu Đường thư (qua Wikipedia)",
+   "vocab": [
+    {
+     "en": "army",
+     "vi": "quân đội"
+    },
+    {
+     "en": "to crush",
+     "vi": "đàn áp"
+    }
+   ]
+  },
+  {
+   "id": "c07_mai_dates",
+   "kind": "legend",
+   "title": {
+    "vi": "Năm nào Mai Thúc Loan khởi nghĩa?",
+    "en": "When did Mai Thuc Loan rise up?"
+   },
+   "body": {
+    "vi": "Sử đời Đường ghi năm 722, nhiều học giả theo mốc này. Một số sách Việt (như Việt điện u linh) và sách giáo khoa ghi năm 713. Mốc kết thúc thường là 722 hoặc 723. Chưa có kết luận chắc chắn.",
+    "en": "Tang histories say 722 and many scholars follow it. Some Vietnamese books (such as Viet dien u linh) and school textbooks say 713. The end is usually given as 722 or 723. There is no firm answer."
+   },
+   "source": "Wikipedia vi: Mai Hắc Đế; Cambridge JRAS; SGK Lịch sử 6",
+   "vocab": [
+    {
+     "en": "uncertain",
+     "vi": "chưa chắc chắn"
+    },
+    {
+     "en": "date",
+     "vi": "mốc thời gian"
+    }
+   ]
+  },
+  {
+   "id": "c07_lychee",
+   "kind": "legend",
+   "title": {
+    "vi": "Chuyện cống vải",
+    "en": "The lychee tribute story"
+   },
+   "body": {
+    "vi": "Truyền thuyết kể ông dẫn dân phu gánh vải tiến vua Đường rồi nổi dậy. Các nhà sử học nghi ngờ chuyện này, vì việc cống vải cho nhà Đường nổi tiếng là vải từ miền nam Trung Hoa, không phải từ Hoan Châu.",
+    "en": "A legend says he led porters carrying lychees to the Tang court and then rebelled. Historians doubt this, because the famous lychee tribute to the Tang came from southern China, not from Hoan Chau."
+   },
+   "source": "Wikipedia vi: Mai Hắc Đế (nêu là truyền thuyết)",
+   "vocab": [
+    {
+     "en": "lychee",
+     "vi": "quả vải"
+    },
+    {
+     "en": "porter",
+     "vi": "phu khuân vác"
+    }
+   ]
+  },
+  {
+   "id": "c07_phung_hung",
+   "kind": "true",
+   "title": {
+    "vi": "Phùng Hưng vây Tống Bình",
+    "en": "Phung Hung besieges Tong Binh"
+   },
+   "body": {
+    "vi": "Phùng Hưng quê ở Đường Lâm, người giàu và khỏe. Ông cùng em là Phùng Hải khởi nghĩa, vây phủ đô hộ ở Tống Bình. Quan đô hộ Cao Chính Bình ốm chết, Phùng Hưng vào cai quản phủ.",
+    "en": "Phung Hung came from Duong Lam, a wealthy and strong man. With his brother Phung Hai he rose up and besieged the protectorate seat at Tong Binh. Governor Cao Chinh Binh fell ill and died, and Phung Hung entered the seat to rule."
+   },
+   "source": "Wikipedia en: Phùng Hưng; Người Kể Sử: Phùng Hưng; SGK Lịch sử 6",
+   "vocab": [
+    {
+     "en": "to besiege",
+     "vi": "bao vây"
+    },
+    {
+     "en": "citadel",
+     "vi": "thành"
+    }
+   ]
+  },
+  {
+   "id": "c07_bo_cai",
+   "kind": "true",
+   "title": {
+    "vi": "Bố Cái Đại Vương",
+    "en": "Bo Cai Dai Vuong"
+   },
+   "body": {
+    "vi": "Sau khi Phùng Hưng mất, con là Phùng An tôn cha là Bố Cái Đại Vương. 'Bố Cái' thường được hiểu là cha mẹ, nghĩa là Vua cha mẹ lớn; cũng có người cho đó là Vua Cái. Sau đó nhà Đường cử Triệu Xương sang và Phùng An quy phục.",
+    "en": "After Phung Hung died, his son Phung An honoured him as Bo Cai Dai Vuong. 'Bo Cai' is often read as 'father and mother', a great parent-king; others read it as 'Great King'. The Tang then sent Trieu Xuong and Phung An submitted."
+   },
+   "source": "Wikipedia en: Phùng Hưng; Người Kể Sử: Phùng Hưng",
+   "vocab": [
+    {
+     "en": "posthumous",
+     "vi": "sau khi mất"
+    },
+    {
+     "en": "to submit",
+     "vi": "quy phục"
+    }
+   ]
+  },
+  {
+   "id": "c07_phung_dates",
+   "kind": "legend",
+   "title": {
+    "vi": "Các mốc năm của Phùng Hưng",
+    "en": "The years of Phung Hung"
+   },
+   "body": {
+    "vi": "Sách giáo khoa ghi khởi nghĩa khoảng 776–791. Một số nguồn ghi 766–791 hoặc 782; về năm mất, Đại Việt sử ký toàn thư ghi 802 trong khi nhiều nhà nghiên cứu ghi 791. Phùng An quy phục năm 791 hoặc 803. Các sách chưa thống nhất.",
+    "en": "Textbooks give about 776 to 791. Some sources say 766 to 791 or 782; for his death, the Dai Viet su ky toan thu says 802 while many researchers say 791. Phung An submitted in 791 or 803. Books do not agree."
+   },
+   "source": "SGK Lịch sử 6; Wikipedia en: Phùng Hưng; Người Kể Sử; Cambridge JRAS",
+   "vocab": [
+    {
+     "en": "disputed",
+     "vi": "còn tranh cãi"
+    },
+    {
+     "en": "textbook",
+     "vi": "sách giáo khoa"
+    }
+   ]
+  },
+  {
+   "id": "c07_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Bống và cảnh đánh trong game",
+    "en": "Bong and the fights in the game"
+   },
+   "body": {
+    "vi": "Bống là nhân vật hư cấu. Cảnh đánh viên quan đô hộ Cao Chính Bình trong game cũng là hư cấu để chơi: theo sử, ông ốm chết trong lúc thành bị vây, không có trận đánh tay đôi.",
+    "en": "Bong is a fictional character. The fight with Governor Cao Chinh Binh in the game is also fiction for play: in the records he fell ill and died during the siege, with no duel."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "siege",
+     "vi": "cuộc bao vây"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q07_01",
+   "topic": "ep07_maithucloan_phunghung",
+   "q": {
+    "vi": "Mai Thúc Loan xưng là gì khi khởi nghĩa?",
+    "en": "What title did Mai Thuc Loan take when he rose up?"
+   },
+   "choices": [
+    {
+     "vi": "Mai Hắc Đế",
+     "en": "Mai Hac De"
+    },
+    {
+     "vi": "Bố Cái Đại Vương",
+     "en": "Bo Cai Dai Vuong"
+    },
+    {
+     "vi": "Vạn Thắng Vương",
+     "en": "Van Thang Vuong"
+    },
+    {
+     "vi": "Triệu Việt Vương",
+     "en": "Trieu Viet Vuong"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "'Hắc Đế' nghĩa là Vua Đen.",
+    "en": "'Hac De' means the Black Emperor."
+   }
+  },
+  {
+   "id": "q07_02",
+   "topic": "ep07_maithucloan_phunghung",
+   "q": {
+    "vi": "Mai Thúc Loan xây thành nào làm căn cứ?",
+    "en": "Which citadel did Mai Thuc Loan build as his base?"
+   },
+   "choices": [
+    {
+     "vi": "Thành Cổ Loa",
+     "en": "The Co Loa citadel"
+    },
+    {
+     "vi": "Thành Hoa Lư",
+     "en": "The Hoa Lu citadel"
+    },
+    {
+     "vi": "Thành Thăng Long",
+     "en": "The Thang Long citadel"
+    },
+    {
+     "vi": "Thành Vạn An",
+     "en": "The Van An citadel"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Vạn An thuộc vùng Nghệ An ngày nay.",
+    "en": "Van An is in today's Nghe An area."
+   }
+  },
+  {
+   "id": "q07_03",
+   "topic": "ep07_maithucloan_phunghung",
+   "q": {
+    "vi": "Tướng nhà Đường nào được cử sang đàn áp khởi nghĩa Mai Thúc Loan?",
+    "en": "Which Tang commander was sent to crush Mai Thuc Loan's uprising?"
+   },
+   "choices": [
+    {
+     "vi": "Hầu Nhân Bảo",
+     "en": "Hou Renbao"
+    },
+    {
+     "vi": "Dương Tư Húc",
+     "en": "Yang Zixu"
+    },
+    {
+     "vi": "Mã Viện",
+     "en": "Ma Yuan"
+    },
+    {
+     "vi": "Triệu Xương",
+     "en": "Zhao Chang"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Triệu Xương là quan nhà Đường đối phó với Phùng An, không phải với Mai Thúc Loan.",
+    "en": "Zhao Chang was the Tang official who dealt with Phung An, not with Mai Thuc Loan."
+   }
+  },
+  {
+   "id": "q07_04",
+   "topic": "ep07_maithucloan_phunghung",
+   "q": {
+    "vi": "Phùng Hưng quê ở đâu?",
+    "en": "Where was Phung Hung from?"
+   },
+   "choices": [
+    {
+     "vi": "Hoa Lư",
+     "en": "Hoa Lu"
+    },
+    {
+     "vi": "Hồng Châu",
+     "en": "Hong Chau"
+    },
+    {
+     "vi": "Đường Lâm",
+     "en": "Duong Lam"
+    },
+    {
+     "vi": "Vạn An",
+     "en": "Van An"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Đường Lâm nay thuộc Hà Nội (Sơn Tây).",
+    "en": "Duong Lam is now in Hanoi (Son Tay)."
+   }
+  },
+  {
+   "id": "q07_05",
+   "topic": "ep07_maithucloan_phunghung",
+   "q": {
+    "vi": "Phùng Hưng bao vây nơi nào?",
+    "en": "What did Phung Hung besiege?"
+   },
+   "choices": [
+    {
+     "vi": "Phủ đô hộ ở Tống Bình",
+     "en": "The protectorate seat at Tong Binh"
+    },
+    {
+     "vi": "Thành Gia Ninh",
+     "en": "The Gia Ninh stronghold"
+    },
+    {
+     "vi": "Kinh thành Hoa Lư",
+     "en": "The Hoa Lu capital"
+    },
+    {
+     "vi": "Sông Bạch Đằng",
+     "en": "The Bach Dang River"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Tống Bình nay thuộc Hà Nội.",
+    "en": "Tong Binh is in present-day Hanoi."
+   }
+  },
+  {
+   "id": "q07_06",
+   "topic": "ep07_maithucloan_phunghung",
+   "q": {
+    "vi": "Ai nối nghiệp Phùng Hưng sau khi ông mất?",
+    "en": "Who succeeded Phung Hung after his death?"
+   },
+   "choices": [
+    {
+     "vi": "Em trai là Phùng Hải",
+     "en": "His brother Phung Hai"
+    },
+    {
+     "vi": "Con trai là Phùng An",
+     "en": "His son Phung An"
+    },
+    {
+     "vi": "Mai Thúc Loan",
+     "en": "Mai Thuc Loan"
+    },
+    {
+     "vi": "Khúc Thừa Dụ",
+     "en": "Khuc Thua Du"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Phùng An tôn cha là Bố Cái Đại Vương.",
+    "en": "Phung An honoured his father as Bo Cai Dai Vuong."
+   }
+  },
+  {
+   "id": "q07_07",
+   "topic": "ep07_maithucloan_phunghung",
+   "q": {
+    "vi": "Sau khi mất, Phùng Hưng được tôn xưng là gì?",
+    "en": "What title was Phung Hung given after his death?"
+   },
+   "choices": [
+    {
+     "vi": "Mai Hắc Đế",
+     "en": "Mai Hac De"
+    },
+    {
+     "vi": "Lý Nam Đế",
+     "en": "Ly Nam De"
+    },
+    {
+     "vi": "Đinh Tiên Hoàng",
+     "en": "Dinh Tien Hoang"
+    },
+    {
+     "vi": "Bố Cái Đại Vương",
+     "en": "Bo Cai Dai Vuong"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Mai Hắc Đế là danh hiệu của Mai Thúc Loan.",
+    "en": "Mai Hac De was the title of Mai Thuc Loan."
+   }
+  },
+  {
+   "id": "q07_08",
+   "topic": "ep07_maithucloan_phunghung",
+   "q": {
+    "vi": "'Uprising' trong tiếng Việt là gì?",
+    "en": "What is 'uprising' in Vietnamese?"
+   },
+   "choices": [
+    {
+     "vi": "Cuộc thi đua",
+     "en": "A competition"
+    },
+    {
+     "vi": "Lễ hội",
+     "en": "A festival"
+    },
+    {
+     "vi": "Cuộc khởi nghĩa",
+     "en": "A revolt by people against rulers"
+    },
+    {
+     "vi": "Chuyến đi chợ",
+     "en": "A trip to market"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Khởi nghĩa là nổi dậy chống lại sự cai trị bất công.",
+    "en": "An uprising is a revolt against unjust rule."
+   }
+  }
+ ]
+}

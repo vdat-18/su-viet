@@ -1,0 +1,771 @@
+{
+ "id": "ep22_phapxamluoc1858",
+ "status": "draft",
+ "era": {
+  "vi": "Thời Nguyễn và Pháp thuộc",
+  "en": "The Nguyen Dynasty and French Rule"
+ },
+ "year": {
+  "vi": "1802 – 1884",
+  "en": "1802 - 1884"
+ },
+ "title": {
+  "vi": "Đà Nẵng 1858",
+  "en": "Da Nang, 1858"
+ },
+ "blurb": {
+  "vi": "Triều Nguyễn thành lập năm 1802. Ngày 1/9/1858, liên quân Pháp và Tây Ban Nha tấn công Đà Nẵng, mở đầu cuộc xâm lược. Qua các hiệp ước 1862, 1874, 1883 và 1884, nước ta dần mất độc lập.",
+  "en": "The Nguyen dynasty was founded in 1802. On 1 September 1858 a French and Spanish fleet attacked Da Nang, beginning the invasion. Through the treaties of 1862, 1874, 1883 and 1884 the country gradually lost its independence."
+ },
+ "objective": {
+  "vi": "Giữ vững bờ biển Đà Nẵng và hạ soái hạm!",
+  "en": "Hold the Da Nang coast and defeat the flagship!"
+ },
+ "art": {
+  "bg": "ep22_phapxamluoc1858_bg",
+  "card": "ep22_phapxamluoc1858_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "water",
+  "objective": "boss",
+  "modifier": "none",
+  "faction_color": "#3b5b8c",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 0,
+    "heavy": 1
+   },
+   {
+    "light": 3,
+    "archer": 2,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Soái hạm viễn chinh",
+    "en": "The expedition flagship"
+   },
+   "hp": 600,
+   "escort": {
+    "light": 2
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep22_phapxamluoc1858_b1",
+   "who": "ong_su",
+   "unlock": [
+    "c22_gialong",
+    "c22_vietnam_name"
+   ],
+   "text": {
+    "vi": "Năm 1802, Nguyễn Ánh lên ngôi hoàng đế, niên hiệu Gia Long, mở đầu triều Nguyễn và đóng đô ở Phú Xuân (Huế). Năm 1804, quốc hiệu Việt Nam được chính thức đặt.",
+    "en": "In 1802 Nguyen Anh became emperor with the reign name Gia Long, founding the Nguyen dynasty and setting his capital at Phu Xuan (Hue). In 1804 the name Viet Nam was officially adopted."
+   }
+  },
+  {
+   "art": "ep22_phapxamluoc1858_b2",
+   "who": "ong_su",
+   "unlock": [
+    "c22_danang"
+   ],
+   "text": {
+    "vi": "Hơn nửa thế kỷ sau, các nước châu Âu mở rộng buôn bán và ảnh hưởng ở châu Á. Ngày 1 tháng 9 năm 1858, liên quân Pháp và Tây Ban Nha nổ súng tấn công cửa biển Đà Nẵng.",
+    "en": "More than half a century later, European powers were expanding trade and influence in Asia. On 1 September 1858 a joint French and Spanish fleet opened fire on the port of Da Nang."
+   }
+  },
+  {
+   "art": "ep22_phapxamluoc1858_b3",
+   "who": "son_chai",
+   "unlock": [
+    "c22_son_fiction"
+   ],
+   "text": {
+    "vi": "Cháu là Sơn, con nhà chài ở Đà Nẵng. Tàu to quá, đầy cả cửa biển! Cháu sẽ giúp ông Sử trông sóng gió.",
+    "en": "I am Son, a fisherman's child from Da Nang. The ships are huge and fill the whole bay! I will help the Storyteller watch the waves."
+   }
+  },
+  {
+   "art": "ep22_phapxamluoc1858_b4",
+   "who": "ong_su",
+   "unlock": [
+    "c22_nguyen_tri_phuong"
+   ],
+   "text": {
+    "vi": "Quân triều đình do Nguyễn Tri Phương chỉ huy cùng nhân dân địa phương chống cự. Quân Pháp không thể tiến sâu vào đất liền.",
+    "en": "Court troops under Nguyen Tri Phuong, together with local people, stood their ground. The French forces could not advance deep inland."
+   }
+  },
+  {
+   "art": "ep22_phapxamluoc1858_b5",
+   "who": "ong_su",
+   "text": {
+    "vi": "Sau khoảng năm tháng, họ chỉ chiếm được bán đảo Sơn Trà. Đầu năm 1859, họ chuyển hướng vào phía Nam, đánh vào Gia Định (Sài Gòn).",
+    "en": "After about five months they held only the Son Tra peninsula. In early 1859 they turned south and moved on Gia Dinh (Saigon)."
+   }
+  },
+  {
+   "art": "ep22_phapxamluoc1858_b6",
+   "who": "ong_su",
+   "text": {
+    "vi": "Nhiệm vụ của em: giữ vững bờ biển Đà Nẵng và hạ soái hạm dẫn đầu. Đây chỉ là trò chơi, lịch sử thật phức tạp hơn nhiều!",
+    "en": "Your mission: hold the Da Nang coast and defeat the leading flagship. This is only a game, the real history is far more complicated!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep22_phapxamluoc1858_b7",
+   "who": "ong_su",
+   "unlock": [
+    "c22_1862"
+   ],
+   "text": {
+    "vi": "Cuộc kháng cự kéo dài. Ngày 5/6/1862, triều đình ký Hiệp ước Nhâm Tuất: nhượng ba tỉnh miền Đông Nam Kỳ (Gia Định, Định Tường, Biên Hòa) và đảo Côn Lôn, mở ba cửa biển cho Pháp buôn bán, cho tự do truyền đạo.",
+    "en": "The resistance dragged on. On 5 June 1862 the court signed the Treaty of Nham Tuat: it gave up three eastern provinces of Cochinchina (Gia Dinh, Dinh Tuong, Bien Hoa) and Con Lon island, opened three ports to French trade and allowed freedom of missionary work."
+   }
+  },
+  {
+   "art": "ep22_phapxamluoc1858_b8",
+   "who": "ong_su",
+   "unlock": [
+    "c22_1874"
+   ],
+   "text": {
+    "vi": "Ngày 15/3/1874, Hiệp ước Giáp Tuất được ký, thừa nhận quyền của Pháp trên toàn bộ Nam Kỳ.",
+    "en": "On 15 March 1874 the Treaty of Giap Tuat was signed, recognising French authority over all of Cochinchina."
+   }
+  },
+  {
+   "art": "ep22_phapxamluoc1858_b9",
+   "who": "ong_su",
+   "unlock": [
+    "c22_1883",
+    "c22_1884"
+   ],
+   "text": {
+    "vi": "Hiệp ước Hác-măng (25/8/1883) và Hiệp ước Pa-tơ-nốt (6/6/1884) đặt Bắc Kỳ và Trung Kỳ dưới sự bảo hộ của Pháp. Từ đó nước ta dần mất độc lập.",
+    "en": "The Harmand Treaty (25 August 1883) and the Patenotre Treaty (6 June 1884) placed Tonkin and Annam under French protection. From then on the country lost its independence step by step."
+   }
+  },
+  {
+   "art": "ep22_phapxamluoc1858_b10",
+   "who": "ong_su",
+   "unlock": [
+    "c22_debate"
+   ],
+   "text": {
+    "vi": "Mất độc lập không có nghĩa là người Việt thôi đấu tranh. Các phong trào yêu nước vẫn nối tiếp nhau, em sẽ gặp họ ở màn sau!",
+    "en": "Losing independence did not mean the Vietnamese stopped striving. Patriotic movements followed one after another, and you will meet them in the next episode!"
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Năm 1802 Nguyễn Ánh lên ngôi (Gia Long), lập triều Nguyễn, kinh đô ở Phú Xuân (Huế).",
+   "en": "In 1802 Nguyen Anh became emperor (Gia Long), founding the Nguyen dynasty with its capital at Phu Xuan (Hue)."
+  },
+  {
+   "vi": "Ngày 1/9/1858 liên quân Pháp và Tây Ban Nha tấn công Đà Nẵng, mở đầu cuộc xâm lược nước ta.",
+   "en": "On 1 September 1858 a French and Spanish force attacked Da Nang, starting the invasion of our country."
+  },
+  {
+   "vi": "Các hiệp ước 1862 (Nhâm Tuất), 1874 (Giáp Tuất), 1883 (Hác-măng) và 1884 (Pa-tơ-nốt) khiến nước ta dần mất độc lập.",
+   "en": "The treaties of 1862, 1874, 1883 and 1884 made the country lose its independence in stages."
+  },
+  {
+   "vi": "Nhân vật Sơn và các lời thoại của Sơn là hư cấu. Các nhà sử học đánh giá khác nhau về chính sách của triều đình.",
+   "en": "The character Son and his lines are fiction. Historians judge the court's policy in different ways."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Hạ lính cung trước, chúng bắn từ xa rất khó chịu.",
+   "en": "Take down the archers first, they hurt from far away."
+  },
+  {
+   "vi": "Đừng lao theo soái hạm một mình, hãy dọn thuyền hộ tống trước.",
+   "en": "Do not chase the flagship alone, clear its escorts first."
+  },
+  {
+   "vi": "Giữ khoảng cách với thuyền lớn và đánh vòng bên sườn.",
+   "en": "Keep your distance from big ships and attack from the side."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "son_chai",
+    "name": {
+     "vi": "Sơn",
+     "en": "Son"
+    },
+    "text": {
+     "vi": "Lại thêm một đợt thuyền vào cửa biển! Giữ vững nhé!",
+     "en": "Another wave of ships is entering the bay! Hold steady!"
+    }
+   },
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Quân triều đình và dân địa phương cùng chống cự trên bờ biển.",
+     "en": "Court troops and local people stood together on the coast."
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Soái hạm đã tới! Dọn thuyền hộ tống trước đã.",
+     "en": "The flagship has arrived! Clear its escorts first."
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "son_chai",
+    "name": {
+     "vi": "Sơn",
+     "en": "Son"
+    },
+    "text": {
+     "vi": "Nó bị hư hại rồi! Cố lên thêm chút nữa!",
+     "en": "It is damaged! A little more!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Đà Nẵng giữ vững! Nhưng cuộc chiến còn dài, em nhé.",
+     "en": "Da Nang holds! But the struggle is long, remember."
+    }
+   },
+   {
+    "who": "son_chai",
+    "name": {
+     "vi": "Sơn",
+     "en": "Son"
+    },
+    "text": {
+     "vi": "Cháu sẽ nhớ mãi ngày hôm nay!",
+     "en": "I will remember this day forever!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Soái hạm đã bị đánh bại. Trận Đà Nẵng khiến quân xâm lược không tiến nhanh như họ mong đợi.",
+    "en": "The flagship is defeated. The Da Nang battle stopped the invaders from advancing as fast as they had hoped."
+   },
+   "codex": "c22_danang"
+  }
+ },
+ "codex": [
+  {
+   "id": "c22_gialong",
+   "kind": "true",
+   "title": {
+    "vi": "Gia Long lên ngôi",
+    "en": "Gia Long takes the throne"
+   },
+   "body": {
+    "vi": "Năm 1802, Nguyễn Ánh lên ngôi hoàng đế, niên hiệu Gia Long, mở đầu triều Nguyễn. Ông đóng đô ở Phú Xuân, nay thuộc thành phố Huế.",
+    "en": "In 1802 Nguyen Anh became emperor with the reign name Gia Long, starting the Nguyen dynasty. He set his capital at Phu Xuan, now part of Hue city."
+   },
+   "source": "Britannica: Gia Long; Wikipedia: Nguyễn dynasty; luatminhkhue.vn",
+   "vocab": [
+    {
+     "en": "dynasty",
+     "vi": "triều đại"
+    },
+    {
+     "en": "emperor",
+     "vi": "hoàng đế"
+    }
+   ]
+  },
+  {
+   "id": "c22_vietnam_name",
+   "kind": "true",
+   "title": {
+    "vi": "Quốc hiệu Việt Nam",
+    "en": "The name Viet Nam"
+   },
+   "body": {
+    "vi": "Tháng 2 năm 1804, triều đình chính thức đặt quốc hiệu Việt Nam. Sách sử chép khác nhau về tên nước trong hai năm 1802–1804, nên game không nêu tên đó.",
+    "en": "In February 1804 the court officially adopted the name Viet Nam. Sources give different names for the country in 1802-1804, so the game does not state one."
+   },
+   "source": "vjol.info.vn (Khoa học xã hội Việt Nam); Wikipedia: Gia Long",
+   "vocab": [
+    {
+     "en": "official",
+     "vi": "chính thức"
+    },
+    {
+     "en": "name of a country",
+     "vi": "quốc hiệu"
+    }
+   ]
+  },
+  {
+   "id": "c22_danang",
+   "kind": "true",
+   "title": {
+    "vi": "Đà Nẵng, ngày 1/9/1858",
+    "en": "Da Nang, 1 September 1858"
+   },
+   "body": {
+    "vi": "Ngày 1/9/1858, liên quân Pháp và Tây Ban Nha tấn công cửa biển Đà Nẵng. Quân dân ta chống cự nên họ không tiến sâu được. Sau khoảng năm tháng họ chỉ chiếm được bán đảo Sơn Trà.",
+    "en": "On 1 September 1858 a joint French and Spanish force attacked the port of Da Nang. Our troops and people resisted, so they could not advance far. After about five months they held only the Son Tra peninsula."
+   },
+   "source": "SGK Lịch sử 8 (Kết nối tri thức) bài 17; Wikipedia: Chiến dịch Nam Kỳ / Cochinchina campaign",
+   "vocab": [
+    {
+     "en": "invasion",
+     "vi": "cuộc xâm lược"
+    },
+    {
+     "en": "peninsula",
+     "vi": "bán đảo"
+    }
+   ]
+  },
+  {
+   "id": "c22_nguyen_tri_phuong",
+   "kind": "true",
+   "title": {
+    "vi": "Nguyễn Tri Phương",
+    "en": "Nguyen Tri Phuong"
+   },
+   "body": {
+    "vi": "Nguyễn Tri Phương là quan lớn của triều Nguyễn, chỉ huy quân triều đình chống lại cuộc tấn công của liên quân Pháp và Tây Ban Nha ở Đà Nẵng năm 1858.",
+    "en": "Nguyen Tri Phuong was a senior official of the Nguyen court. He commanded the court's troops against the French and Spanish attack at Da Nang in 1858."
+   },
+   "source": "SGK Lịch sử 8; Wikipedia tiếng Việt: Chiến dịch Nam Kỳ",
+   "vocab": [
+    {
+     "en": "to command",
+     "vi": "chỉ huy"
+    },
+    {
+     "en": "official (person)",
+     "vi": "quan"
+    }
+   ]
+  },
+  {
+   "id": "c22_1862",
+   "kind": "true",
+   "title": {
+    "vi": "Hiệp ước Nhâm Tuất 1862",
+    "en": "Treaty of Nham Tuat, 1862"
+   },
+   "body": {
+    "vi": "Ngày 5/6/1862, triều đình ký với Pháp Hiệp ước Nhâm Tuất: nhượng ba tỉnh Gia Định, Định Tường, Biên Hòa và đảo Côn Lôn, mở ba cửa biển Đà Nẵng, Ba Lạt, Quảng Yên, cho tự do truyền đạo.",
+    "en": "On 5 June 1862 the court signed the Treaty of Nham Tuat: it ceded the provinces of Gia Dinh, Dinh Tuong and Bien Hoa and Con Lon island, opened the ports of Da Nang, Ba Lat and Quang Yen, and allowed missionary work."
+   },
+   "source": "SGK Lịch sử 8; Wikipedia: Treaty of Saigon (1862) / Cochinchina campaign",
+   "vocab": [
+    {
+     "en": "treaty",
+     "vi": "hiệp ước"
+    },
+    {
+     "en": "to cede",
+     "vi": "nhượng lại"
+    }
+   ]
+  },
+  {
+   "id": "c22_1874",
+   "kind": "true",
+   "title": {
+    "vi": "Hiệp ước Giáp Tuất 1874",
+    "en": "Treaty of Giap Tuat, 1874"
+   },
+   "body": {
+    "vi": "Ngày 15/3/1874, đại diện Pháp là Philastre và đại diện triều đình là Nguyễn Văn Tường ký hiệp ước, thừa nhận quyền của Pháp ở toàn bộ Nam Kỳ.",
+    "en": "On 15 March 1874 Philastre for France and Nguyen Van Tuong for the court signed a treaty recognising French authority over all of Cochinchina."
+   },
+   "source": "Wikipedia: Treaty of Saigon (1874); SGK Lịch sử 8",
+   "vocab": [
+    {
+     "en": "to sign",
+     "vi": "ký"
+    },
+    {
+     "en": "authority",
+     "vi": "quyền hành"
+    }
+   ]
+  },
+  {
+   "id": "c22_1883",
+   "kind": "true",
+   "title": {
+    "vi": "Hiệp ước Hác-măng 1883",
+    "en": "Harmand Treaty, 1883"
+   },
+   "body": {
+    "vi": "Hiệp ước Hác-măng (Harmand), theo sách giáo khoa Việt Nam ký ngày 25/8/1883, công nhận nền bảo hộ của Pháp ở Bắc Kỳ và Trung Kỳ. Một số tài liệu tiếng Anh ghi ngày khác.",
+    "en": "The Harmand Treaty, dated 25 August 1883 in Vietnamese textbooks, recognised French protection over Tonkin and Annam. A few English sources give a different date."
+   },
+   "source": "SGK Lịch sử 8; Wikipedia: French conquest of Vietnam",
+   "vocab": [
+    {
+     "en": "protection",
+     "vi": "sự bảo hộ"
+    },
+    {
+     "en": "protectorate",
+     "vi": "xứ bảo hộ"
+    }
+   ]
+  },
+  {
+   "id": "c22_1884",
+   "kind": "true",
+   "title": {
+    "vi": "Hiệp ước Pa-tơ-nốt 1884",
+    "en": "Patenotre Treaty, 1884"
+   },
+   "body": {
+    "vi": "Ngày 6/6/1884, Hiệp ước Pa-tơ-nốt (Patenôtre) chính thức xác nhận nền bảo hộ của Pháp. Sách giáo khoa coi đây là mốc Pháp cơ bản hoàn thành cuộc xâm lược nước ta.",
+    "en": "On 6 June 1884 the Patenotre Treaty formally confirmed French protection. Textbooks treat this as the point when France had basically completed its conquest."
+   },
+   "source": "SGK Lịch sử 8; Wikipedia: Treaty of Saigon (1874) & French conquest of Vietnam",
+   "vocab": [
+    {
+     "en": "conquest",
+     "vi": "cuộc chinh phục"
+    },
+    {
+     "en": "independence",
+     "vi": "độc lập"
+    }
+   ]
+  },
+  {
+   "id": "c22_debate",
+   "kind": "legend",
+   "title": {
+    "vi": "Các nhà sử học đánh giá khác nhau",
+    "en": "Historians see it differently"
+   },
+   "body": {
+    "vi": "Các nhà sử học có những cách đánh giá khác nhau về chính sách của triều đình nhà Nguyễn trước cuộc xâm lược. Game chỉ nêu các sự kiện và ngày tháng đã được nhiều nguồn xác nhận.",
+    "en": "Historians judge the Nguyen court's policy during the invasion in different ways. The game states only events and dates confirmed by several sources."
+   },
+   "source": "Tổng hợp từ SGK Lịch sử 8 và các tài liệu tham khảo (xem file research)",
+   "vocab": [
+    {
+     "en": "opinion",
+     "vi": "quan điểm"
+    },
+    {
+     "en": "to judge",
+     "vi": "đánh giá"
+    }
+   ]
+  },
+  {
+   "id": "c22_son_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Sơn, cậu bé làng chài",
+    "en": "Son, the fishing-village boy"
+   },
+   "body": {
+    "vi": "Sơn là nhân vật do trò chơi tạo ra để người chơi nhập vai. Sơn không có trong sử sách, các lời thoại của Sơn là hư cấu.",
+    "en": "Son is a character created by the game so players can step into the story. He is not in the history books, and his lines are fiction."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "fisherman",
+     "vi": "ngư dân"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q22_01",
+   "topic": "ep22_phapxamluoc1858",
+   "q": {
+    "vi": "Nguyễn Ánh lên ngôi hoàng đế, lấy niên hiệu Gia Long vào năm nào?",
+    "en": "In which year did Nguyen Anh become emperor with the reign name Gia Long?"
+   },
+   "choices": [
+    {
+     "vi": "1858",
+     "en": "1858"
+    },
+    {
+     "vi": "1802",
+     "en": "1802"
+    },
+    {
+     "vi": "1884",
+     "en": "1884"
+    },
+    {
+     "vi": "1945",
+     "en": "1945"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Năm 1802, mở đầu triều Nguyễn.",
+    "en": "In 1802, the start of the Nguyen dynasty."
+   }
+  },
+  {
+   "id": "q22_02",
+   "topic": "ep22_phapxamluoc1858",
+   "q": {
+    "vi": "Ngày 1/9/1858 có sự kiện gì?",
+    "en": "What happened on 1 September 1858?"
+   },
+   "choices": [
+    {
+     "vi": "Liên quân Pháp và Tây Ban Nha tấn công Đà Nẵng",
+     "en": "A French and Spanish force attacked Da Nang"
+    },
+    {
+     "vi": "Triều Nguyễn thành lập",
+     "en": "The Nguyen dynasty was founded"
+    },
+    {
+     "vi": "Hiệp ước Pa-tơ-nốt được ký",
+     "en": "The Patenotre Treaty was signed"
+    },
+    {
+     "vi": "Tuyên ngôn Độc lập được đọc",
+     "en": "The Declaration of Independence was read"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Đây là mốc mở đầu cuộc xâm lược của Pháp.",
+    "en": "This marks the start of the French invasion."
+   }
+  },
+  {
+   "id": "q22_03",
+   "topic": "ep22_phapxamluoc1858",
+   "q": {
+    "vi": "Ai chỉ huy quân triều đình chống cuộc tấn công ở Đà Nẵng năm 1858?",
+    "en": "Who commanded the court's troops against the attack at Da Nang in 1858?"
+   },
+   "choices": [
+    {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    },
+    {
+     "vi": "Phan Đình Phùng",
+     "en": "Phan Dinh Phung"
+    },
+    {
+     "vi": "Nguyễn Tri Phương",
+     "en": "Nguyen Tri Phuong"
+    },
+    {
+     "vi": "Trần Hưng Đạo",
+     "en": "Tran Hung Dao"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Ba người còn lại sống ở những thời kỳ khác.",
+    "en": "The other three lived in other periods."
+   }
+  },
+  {
+   "id": "q22_04",
+   "topic": "ep22_phapxamluoc1858",
+   "q": {
+    "vi": "Hiệp ước Nhâm Tuất (5/6/1862) nhượng những vùng đất nào?",
+    "en": "Which lands did the Treaty of Nham Tuat (5 June 1862) give up?"
+   },
+   "choices": [
+    {
+     "vi": "Toàn bộ Bắc Kỳ",
+     "en": "All of Tonkin"
+    },
+    {
+     "vi": "Ba tỉnh miền Đông Nam Kỳ và đảo Côn Lôn",
+     "en": "Three eastern provinces of Cochinchina and Con Lon island"
+    },
+    {
+     "vi": "Chỉ thành Huế",
+     "en": "Only Hue citadel"
+    },
+    {
+     "vi": "Hai tỉnh Thanh Hóa và Nghệ An",
+     "en": "The two provinces Thanh Hoa and Nghe An"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Đó là Gia Định, Định Tường, Biên Hòa và đảo Côn Lôn.",
+    "en": "These were Gia Dinh, Dinh Tuong, Bien Hoa and Con Lon island."
+   }
+  },
+  {
+   "id": "q22_05",
+   "topic": "ep22_phapxamluoc1858",
+   "q": {
+    "vi": "Hiệp ước Giáp Tuất (15/3/1874) thừa nhận điều gì?",
+    "en": "What did the Treaty of Giap Tuat (15 March 1874) recognise?"
+   },
+   "choices": [
+    {
+     "vi": "Nền độc lập hoàn toàn của Việt Nam",
+     "en": "Full independence of Viet Nam"
+    },
+    {
+     "vi": "Kinh đô dời ra Thăng Long",
+     "en": "The capital moving to Thang Long"
+    },
+    {
+     "vi": "Việc Pháp rút khỏi Đông Dương",
+     "en": "France leaving Indochina"
+    },
+    {
+     "vi": "Quyền của Pháp trên toàn bộ Nam Kỳ",
+     "en": "French authority over all of Cochinchina"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Nam Kỳ là vùng đất phía Nam của nước ta.",
+    "en": "Cochinchina is the southern region of our country."
+   }
+  },
+  {
+   "id": "q22_06",
+   "topic": "ep22_phapxamluoc1858",
+   "q": {
+    "vi": "Hiệp ước nào ký ngày 6/6/1884 chính thức xác nhận nền bảo hộ của Pháp?",
+    "en": "Which treaty, signed on 6 June 1884, formally confirmed French protection?"
+   },
+   "choices": [
+    {
+     "vi": "Hiệp ước Pa-tơ-nốt",
+     "en": "The Patenotre Treaty"
+    },
+    {
+     "vi": "Hiệp ước Nhâm Tuất",
+     "en": "The Treaty of Nham Tuat"
+    },
+    {
+     "vi": "Hiệp ước Giơ-ne-vơ",
+     "en": "The Geneva Accords"
+    },
+    {
+     "vi": "Hiệp ước Giáp Tuất",
+     "en": "The Treaty of Giap Tuat"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Hiệp ước Pa-tơ-nốt được xem là mốc Pháp cơ bản hoàn thành cuộc xâm lược.",
+    "en": "The Patenotre Treaty is seen as the point when France basically completed its conquest."
+   }
+  },
+  {
+   "id": "q22_07",
+   "topic": "ep22_phapxamluoc1858",
+   "q": {
+    "vi": "'Treaty' trong tiếng Việt là gì?",
+    "en": "What is 'treaty' in Vietnamese?"
+   },
+   "choices": [
+    {
+     "vi": "Triều đại",
+     "en": "Trieu dai (a dynasty)"
+    },
+    {
+     "vi": "Hiệp ước",
+     "en": "Hiep uoc (an agreement between states)"
+    },
+    {
+     "vi": "Bán đảo",
+     "en": "Ban dao (a peninsula)"
+    },
+    {
+     "vi": "Kinh đô",
+     "en": "Kinh do (a capital)"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Treaty là văn bản thỏa thuận chính thức giữa các nước.",
+    "en": "A treaty is a formal written agreement between countries."
+   }
+  },
+  {
+   "id": "q22_08",
+   "topic": "ep22_phapxamluoc1858",
+   "q": {
+    "vi": "'Dynasty' nghĩa là gì?",
+    "en": "What does 'dynasty' mean?"
+   },
+   "choices": [
+    {
+     "vi": "Một loại thuyền chiến",
+     "en": "A type of warship"
+    },
+    {
+     "vi": "Một bản đồ cổ",
+     "en": "An old map"
+    },
+    {
+     "vi": "Một dòng họ nối đời cai trị đất nước",
+     "en": "A family that rules a country for generations"
+    },
+    {
+     "vi": "Một cửa biển",
+     "en": "A seaport"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Nhà Nguyễn là một dynasty, gồm nhiều vua nối nhau.",
+    "en": "The Nguyen were a dynasty, with many emperors one after another."
+   }
+  }
+ ]
+}

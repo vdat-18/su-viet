@@ -1,0 +1,751 @@
+{
+ "id": "ep19_lethanhtong",
+ "status": "draft",
+ "era": {
+  "vi": "Thời Lê sơ",
+  "en": "The Early Le Dynasty"
+ },
+ "year": {
+  "vi": "1460–1497",
+  "en": "1460-1497"
+ },
+ "title": {
+  "vi": "Lê Thánh Tông và thời Hồng Đức",
+  "en": "Le Thanh Tong and the Hong Duc Era"
+ },
+ "blurb": {
+  "vi": "Vua Lê Thánh Tông trị vì từ 1460 đến 1497, cải cách bộ máy nhà nước, đề cao thi cử và cho ban hành bộ luật nổi tiếng thời Hồng Đức. Lưu ý: đây là thời bình, màn chơi chiến đấu chỉ là một cách chơi mô phỏng, không phải một trận đánh có thật.",
+  "en": "King Le Thanh Tong ruled from 1460 to 1497, reformed the state, promoted exams and issued the famous law code of the Hong Duc era. Note: this was a time of peace, so the combat level is only a gameplay abstraction, not a real battle."
+ },
+ "objective": {
+  "vi": "Giữ vững kinh thành trước toán đạo tặc hư cấu để các quan và sĩ tử yên tâm làm việc!",
+  "en": "Defend the capital from a fictional band of raiders so officials and scholars can work in peace!"
+ },
+ "art": {
+  "bg": "ep19_lethanhtong_bg",
+  "card": "ep19_lethanhtong_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "defend",
+  "modifier": "none",
+  "faction_color": "#7a5a2c",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 0,
+    "heavy": 0
+   },
+   {
+    "light": 3,
+    "archer": 2,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Thủ lĩnh đạo tặc (hư cấu)",
+    "en": "The raider chief (fictional)"
+   },
+   "hp": 500,
+   "escort": {
+    "light": 2
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep19_lethanhtong_b1",
+   "who": "ong_su",
+   "unlock": [
+    "c19_reign"
+   ],
+   "text": {
+    "vi": "Tháng 6 năm 1460, Lê Thánh Tông lên ngôi, trị vì đến năm 1497. Niên hiệu đầu là Quang Thuận (1460–1469), sau đổi thành Hồng Đức (từ 1470), nên thời ông cũng gọi là thời Hồng Đức.",
+    "en": "In June 1460 Le Thanh Tong took the throne and ruled until 1497. His first era name was Quang Thuan (1460-1469), later changed to Hong Duc (from 1470), so his reign is also called the Hong Duc era."
+   }
+  },
+  {
+   "art": "ep19_lethanhtong_b2",
+   "who": "ong_su",
+   "unlock": [
+    "c19_admin"
+   ],
+   "text": {
+    "vi": "Ông cải cách bộ máy nhà nước: bỏ các chức tể tướng cũ, lập Lục bộ và Ngự sử đài để giám sát quan lại, chia cả nước thành 13 thừa tuyên. Đến năm 1471, nước ta có đủ 13 thừa tuyên.",
+    "en": "He reformed the state: he abolished the old chief-minister posts, set up the Six Ministries and an Inspectorate to watch over officials, and divided the country into 13 provinces. By 1471 the country had all 13."
+   }
+  },
+  {
+   "art": "ep19_lethanhtong_b3",
+   "who": "ong_su",
+   "unlock": [
+    "c19_exams"
+   ],
+   "text": {
+    "vi": "Muốn làm quan phải thi. Cứ ba năm có một khoa thi, qua ba kỳ: thi Hương, thi Hội và thi Đình. Dưới triều ông có 12 khoa thi Hội và hơn 500 người đỗ tiến sĩ.",
+    "en": "To become an official you had to pass exams. Every three years an exam was held in three stages: the Provincial (Huong), the Metropolitan (Hoi) and the Palace (Dinh) exams. Under his reign there were 12 Metropolitan exams and over 500 people became tien si (doctors)."
+   }
+  },
+  {
+   "art": "ep19_lethanhtong_b4",
+   "who": "ong_su",
+   "unlock": [
+    "c19_law"
+   ],
+   "text": {
+    "vi": "Bộ luật nổi tiếng mang tên Hồng Đức, tên chính thức là Quốc triều hình luật. Luật có nhiều điều bảo vệ sản xuất nông nghiệp, và cho con gái được thừa kế tài sản trong nhiều trường hợp.",
+    "en": "The famous code is called Hong Duc, and its official name is Quoc trieu hinh luat. It has many articles protecting farming, and it let daughters inherit property in many cases."
+   }
+  },
+  {
+   "art": "ep19_lethanhtong_b5",
+   "who": "ong_su",
+   "unlock": [
+    "c19_stelae",
+    "c19_temple"
+   ],
+   "text": {
+    "vi": "Năm 1484, nhà vua cho dựng bia tiến sĩ ở Văn Miếu để ghi tên những người đỗ đạt. Bia đặt trên lưng rùa đá. Hiện còn 82 tấm, được UNESCO ghi nhận năm 2011.",
+    "en": "In 1484 the king had stone stelae raised at the Temple of Literature to record the names of those who passed. The stelae stand on stone turtles. 82 survive today and were recognized by UNESCO in 2011."
+   }
+  },
+  {
+   "art": "ep19_lethanhtong_b6",
+   "who": "ong_su",
+   "unlock": [
+    "c19_raiders_fiction"
+   ],
+   "text": {
+    "vi": "Một nước thịnh trị vẫn cần giữ yên kinh thành. Trong màn chơi này, em hãy bảo vệ kinh thành trước một toán đạo tặc hư cấu. Đây chỉ là trò chơi mô phỏng, không phải trận đánh trong sử sách!",
+    "en": "A flourishing country still needs a safe capital. In this level, defend the capital from a fictional band of raiders. This is only a game simulation, not a battle from the history books!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep19_lethanhtong_b7",
+   "who": "ong_su",
+   "unlock": [
+    "c19_champa"
+   ],
+   "text": {
+    "vi": "Ngoài việc trị nước, năm 1471 nhà vua đem quân đánh Chiêm Thành, chiếm kinh đô Vijaya của Champa ngày 22 tháng 3. Đất Quảng Nam được lập thành thừa tuyên thứ 13.",
+    "en": "Besides governing, in 1471 the king led an army against Champa and took the Cham capital Vijaya on 22 March. The land of Quang Nam became the 13th province."
+   }
+  },
+  {
+   "art": "ep19_lethanhtong_b8",
+   "who": "ong_su",
+   "unlock": [
+    "c19_history"
+   ],
+   "text": {
+    "vi": "Năm 1479, bộ Đại Việt sử ký toàn thư do Ngô Sĩ Liên biên soạn được hoàn thành. Nhờ bộ sử này, chúng ta biết được rất nhiều chuyện xưa.",
+    "en": "In 1479 the Dai Viet su ky toan thu, compiled by Ngo Si Lien, was completed. Thanks to this history book we know many stories of the past."
+   }
+  },
+  {
+   "art": "ep19_lethanhtong_b9",
+   "who": "ong_su",
+   "unlock": [
+    "c19_legend"
+   ],
+   "text": {
+    "vi": "Lê Thánh Tông mất ngày 3 tháng 3 năm 1497, con là Lê Hiến Tông nối ngôi. Một số truyện kể về ông, như giấc mộng khi mẹ mang thai, chỉ là truyền thuyết.",
+    "en": "Le Thanh Tong died on 3 March 1497 and his son Le Hien Tong succeeded him. Some stories told about him, such as a dream when his mother was expecting, are only legends."
+   }
+  },
+  {
+   "art": "ep19_lethanhtong_b10",
+   "who": "ong_su",
+   "text": {
+    "vi": "Nhờ luật pháp, thi cử và học hành, thời Hồng Đức được nhớ đến là một thời thịnh trị. Em đã học được rất nhiều rồi đấy!",
+    "en": "Through law, exams and learning, the Hong Duc era is remembered as a prosperous time. You have learned a great deal!"
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Lê Thánh Tông trị vì 1460–1497; niên hiệu Hồng Đức bắt đầu từ năm 1470. Ông cải cách bộ máy nhà nước và chia nước thành 13 thừa tuyên.",
+   "en": "Le Thanh Tong reigned 1460-1497; the Hong Duc era name began in 1470. He reformed the state and divided the country into 13 provinces."
+  },
+  {
+   "vi": "Thi cử ba kỳ (Hương, Hội, Đình) là cách chính để chọn quan; bia tiến sĩ ở Văn Miếu được dựng từ năm 1484.",
+   "en": "Exams in three stages (Huong, Hoi, Dinh) were the main way to choose officials; the doctoral stelae at the Temple of Literature were raised from 1484."
+  },
+  {
+   "vi": "Bộ luật Hồng Đức (Quốc triều hình luật) có nhiều điều bảo vệ nông nghiệp và quyền thừa kế của phụ nữ. Năm 1471, quân ta chiếm Vijaya của Champa.",
+   "en": "The Hong Duc Code (Quoc trieu hinh luat) protected farming and women's inheritance rights. In 1471 our army took Champa's capital Vijaya."
+  },
+  {
+   "vi": "Màn chơi chiến đấu và toán đạo tặc là hư cấu, chỉ là cách chơi mô phỏng của trò chơi.",
+   "en": "The combat level and the raiders are fiction, only a gameplay abstraction."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Đây là màn phòng thủ. Hãy đứng gần trung tâm để bảo vệ và đừng đi quá xa.",
+   "en": "This is a defend level. Stay near the center to protect it and do not wander far."
+  },
+  {
+   "vi": "Hạ cung thủ trước, vì chúng bắn từ xa và gây nhiều phiền toái.",
+   "en": "Take down the archers first, since they shoot from a distance and cause trouble."
+  },
+  {
+   "vi": "Dọn hết lính hộ tống rồi mới dốc sức đánh tên thủ lĩnh.",
+   "en": "Clear the escort before you focus on the raider chief."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "thu_sinh",
+    "name": {
+     "vi": "Cậu học trò",
+     "en": "The young student"
+    },
+    "text": {
+     "vi": "Em còn kỳ thi Hương nữa, mong các anh giữ yên kinh thành cho em ôn bài!",
+     "en": "I have the provincial exam ahead, please keep the capital safe so I can study!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The historian"
+    },
+    "text": {
+     "vi": "Thủ lĩnh toán đạo tặc hư cấu xuất hiện. Hãy bảo vệ kinh thành!",
+     "en": "The fictional raider chief appears. Defend the capital!"
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The historian"
+    },
+    "text": {
+     "vi": "Hắn đã yếu đi. Giữ vững hàng phòng thủ và đánh dứt điểm!",
+     "en": "He is weakening. Hold the defense and finish him!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "thu_sinh",
+    "name": {
+     "vi": "Cậu học trò",
+     "en": "The young student"
+    },
+    "text": {
+     "vi": "Kinh thành bình yên rồi! Em lại được ôn bài!",
+     "en": "The capital is safe again! Now I can get back to studying!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Toán đạo tặc hư cấu đã bị đẩy lui. Kinh thành yên bình.",
+    "en": "The fictional raiders have been driven off. The capital is at peace."
+   },
+   "codex": "c19_raiders_fiction"
+  }
+ },
+ "codex": [
+  {
+   "id": "c19_reign",
+   "kind": "true",
+   "title": {
+    "vi": "Lê Thánh Tông lên ngôi",
+    "en": "Le Thanh Tong takes the throne"
+   },
+   "body": {
+    "vi": "Lê Thánh Tông (1442–1497), tên là Lê Tư Thành, lên ngôi tháng 6/1460. Niên hiệu Quang Thuận (1460–1469), rồi Hồng Đức (1470–1497). Ông là vua thứ năm của nhà Lê sơ. Mất ngày 3/3/1497.",
+    "en": "Le Thanh Tong (1442-1497), personal name Le Tu Thanh, took the throne in June 1460. His era names were Quang Thuan (1460-1469) and then Hong Duc (1470-1497). He was the fifth king of the Early Le. He died on 3 March 1497."
+   },
+   "source": "Wikipedia vi/en: Lê Thánh Tông",
+   "vocab": [
+    {
+     "en": "reign",
+     "vi": "triều đại, thời trị vì"
+    },
+    {
+     "en": "era name",
+     "vi": "niên hiệu"
+    }
+   ]
+  },
+  {
+   "id": "c19_admin",
+   "kind": "true",
+   "title": {
+    "vi": "Cải cách bộ máy nhà nước",
+    "en": "Reforming the state"
+   },
+   "body": {
+    "vi": "Lê Thánh Tông bỏ các chức tể tướng cũ, lập Lục bộ, Lục khoa và Ngự sử đài, chia cả nước thành 13 thừa tuyên (có thêm Quảng Nam năm 1471). Các sách chép năm hoàn thành việc chia khác nhau, khoảng 1469–1471.",
+    "en": "Le Thanh Tong abolished the old chief-minister posts, set up the Six Ministries, Six Offices and an Inspectorate, and divided the country into 13 provinces (with Quang Nam added in 1471). Books date the completion of the division differently, around 1469-1471."
+   },
+   "source": "Wikipedia vi/en: Lê Thánh Tông; VnDoc: Lịch sử 11 bài 10",
+   "vocab": [
+    {
+     "en": "minister",
+     "vi": "bộ trưởng, quan đại thần"
+    },
+    {
+     "en": "province",
+     "vi": "tỉnh, thừa tuyên"
+    }
+   ]
+  },
+  {
+   "id": "c19_exams",
+   "kind": "true",
+   "title": {
+    "vi": "Thi cử thời Hồng Đức",
+    "en": "Exams in the Hong Duc era"
+   },
+   "body": {
+    "vi": "Cứ ba năm có một khoa thi, gồm thi Hương, thi Hội và thi Đình. Theo nhiều tài liệu, dưới triều Lê Thánh Tông có 12 khoa thi Hội và 501 người đỗ tiến sĩ. Thi cử trở thành cách chính để chọn quan.",
+    "en": "An exam was held every three years, with the Provincial (Huong), Metropolitan (Hoi) and Palace (Dinh) stages. Many sources say there were 12 Metropolitan exams and 501 doctors (tien si) in his reign. Exams became the main way to choose officials."
+   },
+   "source": "Wikipedia vi/en: Lê Thánh Tông; NXB Trẻ: Lê Thánh Tông - nhà cải cách",
+   "vocab": [
+    {
+     "en": "examination",
+     "vi": "kỳ thi"
+    },
+    {
+     "en": "official",
+     "vi": "quan chức"
+    }
+   ]
+  },
+  {
+   "id": "c19_law",
+   "kind": "true",
+   "title": {
+    "vi": "Bộ luật Hồng Đức",
+    "en": "The Hong Duc Code"
+   },
+   "body": {
+    "vi": "Tên chính thức là Quốc triều hình luật, tên Hồng Đức là cách gọi quen. Các bản còn lại có khoảng 720 điều. Luật nghiêm trị việc phá đê, hại mùa màng, giết trâu bò, và cho con gái thừa kế, vợ quản lý tài sản. Năm ban hành chưa thống nhất: 1483 thường được nêu.",
+    "en": "Its official name is Quoc trieu hinh luat; Hong Duc is the popular name. Surviving versions have about 720 articles. It punished harming dikes, crops and cattle, and let daughters inherit and wives manage property. The date is not agreed: 1483 is often given."
+   },
+   "source": "Wikipedia vi: Quốc triều hình luật; Wikipedia en: Lê Thánh Tông",
+   "vocab": [
+    {
+     "en": "law code",
+     "vi": "bộ luật"
+    },
+    {
+     "en": "inheritance",
+     "vi": "quyền thừa kế"
+    }
+   ]
+  },
+  {
+   "id": "c19_stelae",
+   "kind": "true",
+   "title": {
+    "vi": "Bia tiến sĩ",
+    "en": "The doctoral stelae"
+   },
+   "body": {
+    "vi": "Từ năm 1484, các tấm bia đá khắc tên người đỗ tiến sĩ được dựng ở Văn Miếu, đặt trên lưng rùa đá. Ban đầu có khoảng 116 bia, nay còn 82 bia. Chúng được UNESCO ghi vào Danh sách Ký ức Thế giới năm 2011.",
+    "en": "From 1484, stone stelae carved with the names of doctoral graduates were raised at the Temple of Literature, standing on stone turtles. About 116 were made at first and 82 survive. UNESCO added them to the Memory of the World Register in 2011."
+   },
+   "source": "Wikipedia en: Temple of Literature, Hanoi",
+   "vocab": [
+    {
+     "en": "stele",
+     "vi": "bia đá"
+    },
+    {
+     "en": "graduate",
+     "vi": "người đỗ đạt"
+    }
+   ]
+  },
+  {
+   "id": "c19_temple",
+   "kind": "true",
+   "title": {
+    "vi": "Văn Miếu – Quốc Tử Giám",
+    "en": "Temple of Literature"
+   },
+   "body": {
+    "vi": "Văn Miếu được vua Lý Thánh Tông cho xây năm 1070 để thờ Khổng Tử. Năm 1076, Quốc Tử Giám được lập ngay trong khuôn viên và là trường đại học đầu tiên của nước ta.",
+    "en": "The Temple of Literature was built under King Ly Thanh Tong in 1070 to honor Confucius. In 1076 the Imperial Academy was set up in the same grounds and became our country's first national university."
+   },
+   "source": "Wikipedia en: Temple of Literature, Hanoi",
+   "vocab": [
+    {
+     "en": "temple",
+     "vi": "đền, miếu"
+    },
+    {
+     "en": "university",
+     "vi": "trường đại học"
+    }
+   ]
+  },
+  {
+   "id": "c19_champa",
+   "kind": "true",
+   "title": {
+    "vi": "Chiến dịch Chiêm Thành 1471",
+    "en": "The Champa campaign of 1471"
+   },
+   "body": {
+    "vi": "Năm 1471, Lê Thánh Tông thân chinh đánh Champa và chiếm kinh đô Vijaya ngày 22/3/1471. Vua Champa Maha Sajan bị bắt hoặc chết trong năm đó, còn một tiểu quốc nhỏ ở Panduranga tiếp tục tồn tại. Đất Quảng Nam được lập thành thừa tuyên.",
+    "en": "In 1471 Le Thanh Tong personally led a campaign against Champa and took the capital Vijaya on 22 March 1471. The Cham king Maha Sajan was captured or died that year, and a small remnant state at Panduranga continued. The land of Quang Nam became a province."
+   },
+   "source": "Wikipedia en: Champa–Đại Việt War (1471), Lê Thánh Tông; Wikipedia vi: Lê Thánh Tông",
+   "vocab": [
+    {
+     "en": "campaign",
+     "vi": "chiến dịch"
+    },
+    {
+     "en": "capital",
+     "vi": "kinh đô"
+    }
+   ]
+  },
+  {
+   "id": "c19_history",
+   "kind": "true",
+   "title": {
+    "vi": "Đại Việt sử ký toàn thư",
+    "en": "Dai Viet su ky toan thu"
+   },
+   "body": {
+    "vi": "Năm 1460 Lê Thánh Tông ra lệnh cho Ngô Sĩ Liên biên soạn sử nước nhà. Bộ Đại Việt sử ký toàn thư hoàn thành năm 1479. Đây là một nguồn sử quan trọng được dùng trong rất nhiều bài học lịch sử.",
+    "en": "In 1460 Le Thanh Tong ordered Ngo Si Lien to compile the national history. The Dai Viet su ky toan thu was completed in 1479. It is an important source used in many history lessons."
+   },
+   "source": "Wikipedia en: Lê Thánh Tông",
+   "vocab": [
+    {
+     "en": "history book",
+     "vi": "sách sử"
+    },
+    {
+     "en": "to compile",
+     "vi": "biên soạn"
+    }
+   ]
+  },
+  {
+   "id": "c19_legend",
+   "kind": "legend",
+   "title": {
+    "vi": "Giấc mộng của mẹ vua",
+    "en": "The dream of the king's mother"
+   },
+   "body": {
+    "vi": "Có truyền thuyết kể rằng khi mang thai, mẹ của Lê Thánh Tông mơ thấy Ngọc Hoàng ban cho một đứa trẻ trên trời. Đây chỉ là truyền thuyết, không phải sử liệu có kiểm chứng.",
+    "en": "A legend says that when she was expecting, Le Thanh Tong's mother dreamed that the Jade Emperor gave her a child from heaven. This is only a legend, not verified history."
+   },
+   "source": "Wikipedia en: Lê Thánh Tông (marks it as legend)",
+   "vocab": [
+    {
+     "en": "legend",
+     "vi": "truyền thuyết"
+    },
+    {
+     "en": "dream",
+     "vi": "giấc mơ"
+    }
+   ]
+  },
+  {
+   "id": "c19_raiders_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Toán đạo tặc và màn chơi (hư cấu)",
+    "en": "The raiders and the level (fiction)"
+   },
+   "body": {
+    "vi": "Toán đạo tặc, tên thủ lĩnh và cậu học trò là nhân vật hư cấu của trò chơi. Thời Hồng Đức chủ yếu là thời bình; màn chơi chiến đấu chỉ là cách chơi mô phỏng, không phải trận đánh trong sử sách.",
+    "en": "The raiders, their chief and the young student are fictional characters from the game. The Hong Duc era was mostly a time of peace; the combat level is only a gameplay abstraction, not a battle from history books."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "raider",
+     "vi": "kẻ cướp, toán cướp"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q19_01",
+   "topic": "ep19_lethanhtong",
+   "q": {
+    "vi": "Lê Thánh Tông trị vì trong khoảng thời gian nào?",
+    "en": "During which years did Le Thanh Tong reign?"
+   },
+   "choices": [
+    {
+     "vi": "1428–1433",
+     "en": "1428-1433"
+    },
+    {
+     "vi": "1460–1497",
+     "en": "1460-1497"
+    },
+    {
+     "vi": "1789–1792",
+     "en": "1789-1792"
+    },
+    {
+     "vi": "1010–1028",
+     "en": "1010-1028"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Ông lên ngôi tháng 6/1460 và mất ngày 3/3/1497.",
+    "en": "He took the throne in June 1460 and died on 3 March 1497."
+   }
+  },
+  {
+   "id": "q19_02",
+   "topic": "ep19_lethanhtong",
+   "q": {
+    "vi": "Cứ ba năm, các kỳ thi để chọn quan gồm những cấp nào?",
+    "en": "In the exams held every three years to choose officials, which stages were there?"
+   },
+   "choices": [
+    {
+     "vi": "Chỉ thi Hương",
+     "en": "Only the Huong exam"
+    },
+    {
+     "vi": "Thi cờ và thi vẽ",
+     "en": "Chess and drawing"
+    },
+    {
+     "vi": "Thi bắn cung và đua thuyền",
+     "en": "Archery and boat races"
+    },
+    {
+     "vi": "Thi Hương, thi Hội, thi Đình",
+     "en": "Huong, Hoi and Dinh exams"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Ba kỳ thi này nối tiếp nhau, từ cấp tỉnh đến cung đình.",
+    "en": "These three stages ran in order, from provincial to palace level."
+   }
+  },
+  {
+   "id": "q19_03",
+   "topic": "ep19_lethanhtong",
+   "q": {
+    "vi": "Tên chính thức của bộ luật thường gọi là Luật Hồng Đức là gì?",
+    "en": "What is the official name of the code usually called the Hong Duc Code?"
+   },
+   "choices": [
+    {
+     "vi": "Quốc triều hình luật",
+     "en": "Quoc trieu hinh luat"
+    },
+    {
+     "vi": "Hoàng Việt luật lệ",
+     "en": "Hoang Viet luat le"
+    },
+    {
+     "vi": "Hình thư",
+     "en": "Hinh thu"
+    },
+    {
+     "vi": "Đại Việt sử ký",
+     "en": "Dai Viet su ky"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Tên Hồng Đức lấy từ niên hiệu của nhà vua.",
+    "en": "The name Hong Duc comes from the king's era name."
+   }
+  },
+  {
+   "id": "q19_04",
+   "topic": "ep19_lethanhtong",
+   "q": {
+    "vi": "Bộ luật Hồng Đức có điểm nào sau đây?",
+    "en": "Which of these is a feature of the Hong Duc Code?"
+   },
+   "choices": [
+    {
+     "vi": "Bắt mọi người đi lính",
+     "en": "It made everyone join the army"
+    },
+    {
+     "vi": "Cấm mọi việc học",
+     "en": "It banned all education"
+    },
+    {
+     "vi": "Cho con gái được thừa kế tài sản trong nhiều trường hợp",
+     "en": "It let daughters inherit property in many cases"
+    },
+    {
+     "vi": "Bỏ hết quan lại",
+     "en": "It removed all officials"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Luật cũng bảo vệ nông nghiệp, như cấm phá đê và giết trâu bò.",
+    "en": "The code also protected farming, for example by forbidding damage to dikes and killing of cattle."
+   }
+  },
+  {
+   "id": "q19_05",
+   "topic": "ep19_lethanhtong",
+   "q": {
+    "vi": "Bia tiến sĩ ở Văn Miếu được bắt đầu dựng từ năm nào?",
+    "en": "In what year did the raising of doctoral stelae at the Temple of Literature begin?"
+   },
+   "choices": [
+    {
+     "vi": "1802",
+     "en": "1802"
+    },
+    {
+     "vi": "1070",
+     "en": "1070"
+    },
+    {
+     "vi": "1288",
+     "en": "1288"
+    },
+    {
+     "vi": "1484",
+     "en": "1484"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Năm 1070 là năm xây Văn Miếu, còn bia bắt đầu từ năm 1484.",
+    "en": "1070 is when the temple was built; the stelae began in 1484."
+   }
+  },
+  {
+   "id": "q19_06",
+   "topic": "ep19_lethanhtong",
+   "q": {
+    "vi": "Bia tiến sĩ được đặt trên lưng con vật nào?",
+    "en": "On which animal's back do the doctoral stelae stand?"
+   },
+   "choices": [
+    {
+     "vi": "Voi",
+     "en": "An elephant"
+    },
+    {
+     "vi": "Rùa",
+     "en": "A turtle"
+    },
+    {
+     "vi": "Rồng",
+     "en": "A dragon"
+    },
+    {
+     "vi": "Ngựa",
+     "en": "A horse"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Rùa là một trong bốn linh vật, tượng trưng cho trí tuệ và sự trường tồn.",
+    "en": "The turtle is one of four sacred creatures, standing for wisdom and long life."
+   }
+  },
+  {
+   "id": "q19_07",
+   "topic": "ep19_lethanhtong",
+   "q": {
+    "vi": "Năm 1471, Lê Thánh Tông đã chiếm kinh đô nào?",
+    "en": "Which capital did Le Thanh Tong take in 1471?"
+   },
+   "choices": [
+    {
+     "vi": "Thăng Long",
+     "en": "Thang Long"
+    },
+    {
+     "vi": "Phú Xuân",
+     "en": "Phu Xuan"
+    },
+    {
+     "vi": "Vijaya của Champa",
+     "en": "Vijaya of Champa"
+    },
+    {
+     "vi": "Cổ Loa",
+     "en": "Co Loa"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Ông chiếm Vijaya ngày 22/3/1471; đất Quảng Nam trở thành thừa tuyên.",
+    "en": "He took Vijaya on 22 March 1471; the land of Quang Nam became a province."
+   }
+  },
+  {
+   "id": "q19_08",
+   "topic": "ep19_lethanhtong",
+   "q": {
+    "vi": "'Stele' trong tiếng Việt nghĩa là gì?",
+    "en": "What is a 'stele' in Vietnamese?"
+   },
+   "choices": [
+    {
+     "vi": "Bia đá",
+     "en": "A carved stone slab"
+    },
+    {
+     "vi": "Thanh gươm",
+     "en": "A sword"
+    },
+    {
+     "vi": "Chiếc thuyền",
+     "en": "A boat"
+    },
+    {
+     "vi": "Cây cầu",
+     "en": "A bridge"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Bia tiến sĩ là những bia đá khắc tên người đỗ đạt.",
+    "en": "The doctoral stelae are stone slabs carved with the names of graduates."
+   }
+  }
+ ]
+}

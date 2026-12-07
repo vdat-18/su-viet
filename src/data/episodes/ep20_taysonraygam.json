@@ -1,0 +1,752 @@
+{
+ "id": "ep20_taysonraygam",
+ "status": "draft",
+ "era": {
+  "vi": "Thời Tây Sơn",
+  "en": "The Tay Son Era"
+ },
+ "year": {
+  "vi": "1771–1785",
+  "en": "1771-1785"
+ },
+ "title": {
+  "vi": "Tây Sơn nổi dậy và Rạch Gầm – Xoài Mút",
+  "en": "The Tay Son Rise and Rach Gam - Xoai Mut"
+ },
+ "blurb": {
+  "vi": "Ba anh em Nguyễn Nhạc, Nguyễn Huệ, Nguyễn Lữ khởi nghĩa ở Tây Sơn năm 1771. Đầu năm 1785, Nguyễn Huệ nhử và phục kích hạm đội Xiêm trên sông Tiền, đoạn từ Rạch Gầm đến Xoài Mút.",
+  "en": "The brothers Nguyen Nhac, Nguyen Hue and Nguyen Lu begin the Tay Son revolt in 1771. In early 1785 Nguyen Hue lures and ambushes the Siamese fleet on the Tien River, between Rach Gam and Xoai Mut."
+ },
+ "objective": {
+  "vi": "Nhử hạm đội Xiêm vào đoạn sông phục kích và hạ chủ tướng Chiêu Tăng!",
+  "en": "Lure the Siamese fleet into the ambush stretch of river and defeat their commander Chieu Tang!"
+ },
+ "art": {
+  "bg": "ep20_taysonraygam_bg",
+  "card": "ep20_taysonraygam_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "water",
+  "objective": "boss",
+  "modifier": "none",
+  "faction_color": "#c4952b",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 1,
+    "heavy": 1
+   },
+   {
+    "light": 3,
+    "archer": 2,
+    "heavy": 2
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Chiêu Tăng (Krom Luang Thepharirak)",
+    "en": "Krom Luang Thepharirak (Chieu Tang)"
+   },
+   "hp": 600,
+   "escort": {
+    "light": 2,
+    "heavy": 1
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep20_taysonraygam_b1",
+   "who": "ong_su",
+   "unlock": [
+    "c20_background"
+   ],
+   "text": {
+    "vi": "Giữa thế kỷ 18, vùng Đàng Trong do các chúa Nguyễn cai quản. Sau khi chúa Nguyễn Phúc Khoát mất năm 1765, quyền thần Trương Phúc Loan nắm quyền. Thuế nặng và quan lại tham nhũng khiến dân khổ.",
+    "en": "In the mid-18th century the southern region, Dang Trong, was ruled by the Nguyen lords. After Lord Nguyen Phuc Khoat died in 1765, the regent Truong Phuc Loan held power. Heavy taxes and corrupt officials made life hard for the people."
+   }
+  },
+  {
+   "art": "ep20_taysonraygam_b2",
+   "who": "ong_su",
+   "unlock": [
+    "c20_brothers"
+   ],
+   "text": {
+    "vi": "Năm 1771, ba anh em Nguyễn Nhạc, Nguyễn Huệ và Nguyễn Lữ nổi dậy ở vùng Tây Sơn, Bình Định. Họ không liên quan đến họ Nguyễn chúa. Nhiều nông dân và người dân miền núi theo họ.",
+    "en": "In 1771 the three brothers Nguyen Nhac, Nguyen Hue and Nguyen Lu rose up in the Tay Son area of Binh Dinh. They were unrelated to the Nguyen lords. Many farmers and highland people followed them."
+   }
+  },
+  {
+   "art": "ep20_taysonraygam_b3",
+   "who": "ong_su",
+   "unlock": [
+    "c20_rise"
+   ],
+   "text": {
+    "vi": "Năm 1773, Tây Sơn chiếm thành Quy Nhơn. Khoảng năm 1776–1777, họ hạ Gia Định, các chúa Nguyễn mất quyền. Năm 1778, Nguyễn Nhạc xưng hoàng đế, niên hiệu Thái Đức. Nguyễn Ánh, một người họ Nguyễn chúa, trốn thoát.",
+    "en": "In 1773 the Tay Son captured Quy Nhon citadel. Around 1776-1777 they took Gia Dinh and the Nguyen lords lost power. In 1778 Nguyen Nhac proclaimed himself emperor with the reign name Thai Duc. Nguyen Anh, a member of the Nguyen lords' family, escaped."
+   }
+  },
+  {
+   "art": "ep20_taysonraygam_b4",
+   "who": "ong_su",
+   "unlock": [
+    "c20_nguyen_anh",
+    "c20_siam"
+   ],
+   "text": {
+    "vi": "Năm 1784, Nguyễn Ánh sang cầu viện nước Xiêm. Quân Xiêm cùng một số quân Chân Lạp tiến vào đồng bằng sông Cửu Long, lập căn cứ ở vùng Trà Tân.",
+    "en": "In 1784 Nguyen Anh asked the kingdom of Siam for help. Siamese troops, with some Cambodian forces, moved into the Mekong Delta and set up a base around Tra Tan."
+   }
+  },
+  {
+   "art": "ep20_taysonraygam_b5",
+   "who": "ong_su",
+   "unlock": [
+    "c20_nguyen_hue"
+   ],
+   "text": {
+    "vi": "Đầu năm 1785, Nguyễn Huệ đưa quân vào Mỹ Tho. Ông không đánh thẳng căn cứ của địch, mà nhử chúng bằng những trận nhỏ và lời nghị hòa giả để địch chủ quan.",
+    "en": "In early 1785 Nguyen Hue brought his forces to My Tho. He did not attack the enemy base directly, but lured them with small raids and feigned peace talks so that they grew careless."
+   }
+  },
+  {
+   "art": "ep20_taysonraygam_b6",
+   "who": "ong_su",
+   "unlock": [
+    "c20_terrain"
+   ],
+   "text": {
+    "vi": "Ông chọn đoạn sông Tiền dài khoảng 7 km từ Rạch Gầm đến Xoài Mút làm bãi phục kích. Đến lượt em! Hãy nhử hạm đội Xiêm vào đoạn sông này rồi đánh chặn đầu và đuôi.",
+    "en": "He chose a stretch of the Tien River about 7 km long, from Rach Gam to Xoai Mut, for the ambush. Your turn! Lure the Siamese fleet into this stretch and strike at its head and tail."
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep20_taysonraygam_b7",
+   "who": "ong_su",
+   "unlock": [
+    "c20_ambush"
+   ],
+   "text": {
+    "vi": "Khoảng ngày 19–20 tháng 1 năm 1785, hạm đội Xiêm tiến vào đoạn sông phục kích. Hai cánh thủy binh Tây Sơn từ Rạch Gầm và Xoài Mút lao ra chặn đầu và đuôi, pháo hai bên bờ nổ vang.",
+    "en": "Around 19-20 January 1785 the Siamese fleet entered the ambush stretch. Two Tay Son naval wings rushed out from Rach Gam and Xoai Mut to block the head and tail, while cannon on both banks opened fire."
+   }
+  },
+  {
+   "art": "ep20_taysonraygam_b8",
+   "who": "ong_su",
+   "unlock": [
+    "c20_numbers"
+   ],
+   "text": {
+    "vi": "Hạm đội Xiêm gần như bị tiêu diệt. Chiêu Tăng và Chiêu Sương cùng vài nghìn quân thoát về Băng Cốc qua đường Campuchia hồi tháng 3 năm 1785. Nguyễn Ánh chạy sang Xiêm và ở đó đến tháng 8 năm 1787.",
+    "en": "The Siamese fleet was nearly destroyed. Chieu Tang and Chieu Suong escaped with a few thousand troops through Cambodia and reached Bangkok in March 1785. Nguyen Anh fled to Siam and stayed there until August 1787."
+   }
+  },
+  {
+   "art": "ep20_taysonraygam_b9",
+   "who": "ong_su",
+   "text": {
+    "vi": "Năm 1786, Nguyễn Huệ tiến ra Bắc, lật đổ chính quyền chúa Trịnh. Năm 1788, ông lên ngôi hoàng đế, hiệu Quang Trung. Một trang sử mới của Tây Sơn đang chờ em phía trước.",
+    "en": "In 1786 Nguyen Hue marched north and overthrew the Trinh lords. In 1788 he became emperor with the reign name Quang Trung. A new Tay Son page of history awaits you ahead."
+   }
+  },
+  {
+   "art": "ep20_taysonraygam_b10",
+   "who": "ong_su",
+   "unlock": [
+    "c20_game_fiction"
+   ],
+   "text": {
+    "vi": "Em đã làm tốt lắm! Các con số về quân số và thương vong của trận này còn khác nhau giữa các nguồn, nhưng thắng lợi của Tây Sơn thì được ghi nhận rõ ràng.",
+    "en": "Well done! The numbers of troops and losses in this battle differ between sources, but the Tay Son victory is clearly recorded."
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Năm 1771, ba anh em Nguyễn Nhạc, Nguyễn Huệ, Nguyễn Lữ khởi nghĩa ở Tây Sơn, Bình Định. Năm 1778, Nguyễn Nhạc xưng hoàng đế.",
+   "en": "In 1771 the brothers Nguyen Nhac, Nguyen Hue and Nguyen Lu began the revolt at Tay Son, Binh Dinh. In 1778 Nguyen Nhac proclaimed himself emperor."
+  },
+  {
+   "vi": "Năm 1784, Nguyễn Ánh cầu viện Xiêm. Đầu năm 1785, Nguyễn Huệ phục kích hạm đội Xiêm trên đoạn sông Tiền từ Rạch Gầm đến Xoài Mút.",
+   "en": "In 1784 Nguyen Anh asked Siam for help. In early 1785 Nguyen Hue ambushed the Siamese fleet on the Tien River from Rach Gam to Xoai Mut."
+  },
+  {
+   "vi": "Ông nhử địch bằng những trận nhỏ và lời nghị hòa giả, rồi dùng thủy binh và pháo chặn cả đầu lẫn đuôi đoàn thuyền.",
+   "en": "He lured the enemy with small raids and feigned talks, then used naval units and cannon to block both the head and tail of the fleet."
+  },
+  {
+   "vi": "Số quân và thương vong trong trận còn khác nhau giữa các nguồn. Nhân vật cô bé chèo đò và các tên thuyền trong game là hư cấu.",
+   "en": "Troop numbers and losses in the battle differ between sources. The boat girl and the boat designs in the game are fictional."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Nước là địa hình chính. Hãy giữ thuyền ở giữa dòng để có chỗ xoay trở.",
+   "en": "Water is the main terrain. Keep your boat mid-stream so you have room to maneuver."
+  },
+  {
+   "vi": "Đừng lao vào đoàn thuyền lớn. Nhử chúng tách ra rồi đánh từng nhóm.",
+   "en": "Do not charge the big fleet. Lure groups apart and hit them one at a time."
+  },
+  {
+   "vi": "Hạ cung thủ trước, rồi mới đánh thuyền nặng và tướng Chiêu Tăng.",
+   "en": "Take out the archers first, then the heavy boats and Chieu Tang."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "co_be_cheo_do",
+    "name": {
+     "vi": "Cô bé chèo đò",
+     "en": "The young boat girl"
+    },
+    "text": {
+     "vi": "Em biết từng khúc sông này! Nhử chúng vào đây nào!",
+     "en": "I know every bend of this river! Lure them in here!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The historian"
+    },
+    "text": {
+     "vi": "Chủ tướng Chiêu Tăng đã tiến vào đoạn sông phục kích. Giữ vững!",
+     "en": "Commander Chieu Tang has entered the ambush stretch. Hold firm!"
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The historian"
+    },
+    "text": {
+     "vi": "Hạm đội địch đã rối loạn. Dồn sức hạ chủ tướng!",
+     "en": "The enemy fleet is in disorder. Focus everything on its commander!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "co_be_cheo_do",
+    "name": {
+     "vi": "Cô bé chèo đò",
+     "en": "The young boat girl"
+    },
+    "text": {
+     "vi": "Rạch Gầm toàn thắng! Dòng sông yên bình trở lại!",
+     "en": "Victory at Rach Gam! The river is calm again!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Chủ tướng Chiêu Tăng đã bị hạ trong màn chơi. Ngoài đời thật, ông thoát được về Băng Cốc.",
+    "en": "Commander Chieu Tang is defeated in the level. In real history he escaped to Bangkok."
+   },
+   "codex": "c20_ambush"
+  }
+ },
+ "codex": [
+  {
+   "id": "c20_background",
+   "kind": "true",
+   "title": {
+    "vi": "Đàng Trong thời chúa Nguyễn",
+    "en": "Dang Trong under the Nguyen lords"
+   },
+   "body": {
+    "vi": "Giữa thế kỷ 18, các chúa Nguyễn cai quản Đàng Trong. Sau năm 1765, quyền thần Trương Phúc Loan nắm quyền. Thuế nặng và tình trạng tham nhũng là một trong những lý do khiến nông dân nổi dậy.",
+    "en": "In the mid-18th century the Nguyen lords ruled Dang Trong. After 1765 the regent Truong Phuc Loan held power. Heavy taxes and corruption were among the reasons farmers rose up."
+   },
+   "source": "Wikipedia en: Tây Sơn dynasty; Wikipedia vi: Nhà Tây Sơn",
+   "vocab": [
+    {
+     "en": "regent",
+     "vi": "quyền thần, nhiếp chính"
+    },
+    {
+     "en": "tax",
+     "vi": "thuế"
+    }
+   ]
+  },
+  {
+   "id": "c20_brothers",
+   "kind": "true",
+   "title": {
+    "vi": "Ba anh em Tây Sơn",
+    "en": "The Tay Son brothers"
+   },
+   "body": {
+    "vi": "Năm 1771, Nguyễn Nhạc, Nguyễn Huệ và Nguyễn Lữ khởi nghĩa ở vùng Tây Sơn, Bình Định. Họ không cùng dòng họ với các chúa Nguyễn. Các sách ghi thứ bậc của Nguyễn Huệ và Nguyễn Lữ không giống nhau.",
+    "en": "In 1771 Nguyen Nhac, Nguyen Hue and Nguyen Lu began a revolt in the Tay Son area of Binh Dinh. They were not of the same family as the Nguyen lords. Sources differ on the birth order of Nguyen Hue and Nguyen Lu."
+   },
+   "source": "Wikipedia vi/en: Nhà Tây Sơn / Tây Sơn dynasty",
+   "vocab": [
+    {
+     "en": "brother",
+     "vi": "anh em trai"
+    },
+    {
+     "en": "revolt",
+     "vi": "cuộc nổi dậy"
+    }
+   ]
+  },
+  {
+   "id": "c20_rise",
+   "kind": "true",
+   "title": {
+    "vi": "Tây Sơn lớn mạnh",
+    "en": "The Tay Son grow strong"
+   },
+   "body": {
+    "vi": "Năm 1773 Tây Sơn chiếm Quy Nhơn. Việc hạ Gia Định và chấm dứt chính quyền các chúa Nguyễn được ghi vào khoảng năm 1776 hoặc 1777, tùy nguồn. Năm 1778, Nguyễn Nhạc xưng hoàng đế, niên hiệu Thái Đức, đóng đô ở Quy Nhơn.",
+    "en": "In 1773 the Tay Son took Quy Nhon. The fall of Gia Dinh and the end of the Nguyen lords is dated around 1776 or 1777, depending on the source. In 1778 Nguyen Nhac proclaimed himself emperor, reign name Thai Duc, with his capital at Quy Nhon."
+   },
+   "source": "Wikipedia vi: Nhà Tây Sơn; Wikipedia en: Tây Sơn dynasty",
+   "vocab": [
+    {
+     "en": "citadel",
+     "vi": "thành trì"
+    },
+    {
+     "en": "emperor",
+     "vi": "hoàng đế"
+    }
+   ]
+  },
+  {
+   "id": "c20_nguyen_anh",
+   "kind": "true",
+   "title": {
+    "vi": "Nguyễn Ánh cầu viện Xiêm",
+    "en": "Nguyen Anh asks Siam for help"
+   },
+   "body": {
+    "vi": "Nguyễn Ánh là người họ Nguyễn chúa trốn thoát khi Tây Sơn thắng. Năm 1784 ông sang cầu viện Xiêm. Sau trận Rạch Gầm, ông chạy sang Xiêm và ở Băng Cốc đến tháng 8/1787. Về sau ông lập ra nhà Nguyễn năm 1802.",
+    "en": "Nguyen Anh was a member of the Nguyen lords' family who escaped when the Tay Son won. In 1784 he asked Siam for help. After Rach Gam he fled to Siam and stayed in Bangkok until August 1787. He later founded the Nguyen dynasty in 1802."
+   },
+   "source": "Wikipedia en: Battle of Rạch Gầm–Xoài Mút, Tây Sơn dynasty",
+   "vocab": [
+    {
+     "en": "heir",
+     "vi": "người thừa kế"
+    },
+    {
+     "en": "exile",
+     "vi": "sự lưu vong"
+    }
+   ]
+  },
+  {
+   "id": "c20_siam",
+   "kind": "true",
+   "title": {
+    "vi": "Quân Xiêm",
+    "en": "The Siamese forces"
+   },
+   "body": {
+    "vi": "Xiêm là một vương quốc ở phía tây Đông Nam Á thời đó. Quân Xiêm do Krom Luang Thepharirak (Việt Nam gọi là Chiêu Tăng) chỉ huy, cùng Chiêu Sương. Họ vào đồng bằng sông Cửu Long theo lời mời của Nguyễn Ánh.",
+    "en": "Siam was a kingdom in western Southeast Asia at that time. The Siamese forces were led by Krom Luang Thepharirak (called Chieu Tang in Vietnamese sources) and Chieu Suong. They entered the Mekong Delta at Nguyen Anh's request."
+   },
+   "source": "Wikipedia en: Battle of Rạch Gầm–Xoài Mút, Krom Luang Thepharirak",
+   "vocab": [
+    {
+     "en": "kingdom",
+     "vi": "vương quốc"
+    },
+    {
+     "en": "ally",
+     "vi": "đồng minh"
+    }
+   ]
+  },
+  {
+   "id": "c20_nguyen_hue",
+   "kind": "true",
+   "title": {
+    "vi": "Nguyễn Huệ chỉ huy",
+    "en": "Nguyen Hue in command"
+   },
+   "body": {
+    "vi": "Đầu năm 1785, Nguyễn Huệ dẫn quân vào Nam, đóng ở Mỹ Tho. Ông tránh đánh thẳng vào căn cứ Trà Tân của địch, dùng các trận nhỏ và lời nghị hòa giả để làm địch chủ quan, rồi mới chọn nơi quyết chiến.",
+    "en": "In early 1785 Nguyen Hue led his forces south and based them at My Tho. He avoided attacking the enemy base at Tra Tan directly, using small raids and feigned peace talks to make the enemy overconfident before choosing the place for the decisive battle."
+   },
+   "source": "Báo Giáo dục: Nhìn lại trận Rạch Gầm; Wikipedia en: Battle of Rạch Gầm–Xoài Mút",
+   "vocab": [
+    {
+     "en": "overconfident",
+     "vi": "chủ quan, quá tự tin"
+    },
+    {
+     "en": "to lure",
+     "vi": "nhử, dụ"
+    }
+   ]
+  },
+  {
+   "id": "c20_terrain",
+   "kind": "true",
+   "title": {
+    "vi": "Đoạn sông phục kích",
+    "en": "The ambush stretch of river"
+   },
+   "body": {
+    "vi": "Nguyễn Huệ chọn đoạn sông Tiền dài khoảng 7 km từ Rạch Gầm đến Xoài Mút, gần Mỹ Tho. Đây là vùng sông rộng có nhiều nhánh và cù lao, thích hợp để giấu thủy binh và đặt pháo hai bên bờ.",
+    "en": "Nguyen Hue chose a stretch of the Tien River about 7 km long from Rach Gam to Xoai Mut, near My Tho. It is a wide river area with branches and islets, good for hiding naval units and placing cannon on the banks."
+   },
+   "source": "Báo Giáo dục; Wikipedia en: Battle of Rạch Gầm–Xoài Mút",
+   "vocab": [
+    {
+     "en": "river branch",
+     "vi": "nhánh sông"
+    },
+    {
+     "en": "islet",
+     "vi": "cù lao"
+    }
+   ]
+  },
+  {
+   "id": "c20_ambush",
+   "kind": "true",
+   "title": {
+    "vi": "Trận phục kích",
+    "en": "The ambush"
+   },
+   "body": {
+    "vi": "Khi hạm đội Xiêm vào đoạn sông, hai đội thủy binh Tây Sơn ẩn ở nhánh Rạch Gầm và Xoài Mút lao ra chặn đầu và đuôi, pháo và bộ binh hai bờ cùng nã vào. Ngày trận được ghi từ 18 rạng 19 đến 20/1/1785, tùy nguồn.",
+    "en": "When the Siamese fleet entered the stretch, two Tay Son naval units hidden in the Rach Gam and Xoai Mut branches rushed out to block the head and tail, while cannon and infantry on both banks fired. The battle date is given as 18-19 to 20 January 1785, depending on the source."
+   },
+   "source": "Báo Giáo dục; Wikipedia en: Battle of Rạch Gầm–Xoài Mút",
+   "vocab": [
+    {
+     "en": "cannon",
+     "vi": "đại bác"
+    },
+    {
+     "en": "to block",
+     "vi": "chặn"
+    }
+   ]
+  },
+  {
+   "id": "c20_numbers",
+   "kind": "legend",
+   "title": {
+    "vi": "Con số quân và thương vong",
+    "en": "Troop numbers and losses"
+   },
+   "body": {
+    "vi": "Các nguồn nêu số quân Xiêm khoảng 50.000 người và 300 thuyền, số bị tiêu diệt khoảng 40.000, nhưng đây là con số gây tranh cãi và khó kiểm chứng. Chỉ chắc chắn rằng hạm đội Xiêm gần như bị phá hủy và Tây Sơn thắng.",
+    "en": "Sources give about 50,000 Siamese troops and 300 boats, with about 40,000 destroyed, but these figures are disputed and hard to verify. What is certain is that the Siamese fleet was nearly destroyed and the Tay Son won."
+   },
+   "source": "Wikipedia en: Battle of Rạch Gầm–Xoài Mút; Báo Giáo dục",
+   "vocab": [
+    {
+     "en": "figure",
+     "vi": "con số"
+    },
+    {
+     "en": "disputed",
+     "vi": "còn tranh cãi"
+    }
+   ]
+  },
+  {
+   "id": "c20_game_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Cô bé chèo đò và thuyền trong game (hư cấu)",
+    "en": "The boat girl and the boats (fiction)"
+   },
+   "body": {
+    "vi": "Cô bé chèo đò là nhân vật do trò chơi tạo ra, không có trong sử sách. Hình dáng thuyền, vũ khí và trang phục trong game lấy cảm hứng từ tranh dân gian, không phải tái hiện chính xác.",
+    "en": "The young boat girl is a character created by the game and is not in the history books. The boats, weapons and clothing are inspired by folk art, not accurate reconstructions."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "inspired",
+     "vi": "lấy cảm hứng"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q20_01",
+   "topic": "ep20_taysonraygam",
+   "q": {
+    "vi": "Ba anh em nào khởi nghĩa Tây Sơn năm 1771?",
+    "en": "Which three brothers began the Tay Son revolt in 1771?"
+   },
+   "choices": [
+    {
+     "vi": "Lê Lợi và hai em",
+     "en": "Le Loi and two brothers"
+    },
+    {
+     "vi": "Nguyễn Nhạc, Nguyễn Huệ, Nguyễn Lữ",
+     "en": "Nguyen Nhac, Nguyen Hue, Nguyen Lu"
+    },
+    {
+     "vi": "Trần Quốc Tuấn và hai em",
+     "en": "Tran Quoc Tuan and two brothers"
+    },
+    {
+     "vi": "Đinh Bộ Lĩnh và hai em",
+     "en": "Dinh Bo Linh and two brothers"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Họ khởi nghĩa ở vùng Tây Sơn, Bình Định.",
+    "en": "They rose up in the Tay Son area of Binh Dinh."
+   }
+  },
+  {
+   "id": "q20_02",
+   "topic": "ep20_taysonraygam",
+   "q": {
+    "vi": "Năm 1778, Nguyễn Nhạc làm gì?",
+    "en": "What did Nguyen Nhac do in 1778?"
+   },
+   "choices": [
+    {
+     "vi": "Cầu viện Xiêm",
+     "en": "Asked Siam for help"
+    },
+    {
+     "vi": "Ra Bắc hỏi tội chúa Trịnh",
+     "en": "Marched north to punish the Trinh lords"
+    },
+    {
+     "vi": "Đánh quân Thanh",
+     "en": "Fought the Qing army"
+    },
+    {
+     "vi": "Xưng hoàng đế, niên hiệu Thái Đức",
+     "en": "Proclaimed himself emperor with the reign name Thai Duc"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Ông đóng đô ở Quy Nhơn.",
+    "en": "He set his capital at Quy Nhon."
+   }
+  },
+  {
+   "id": "q20_03",
+   "topic": "ep20_taysonraygam",
+   "q": {
+    "vi": "Ai sang cầu viện Xiêm năm 1784?",
+    "en": "Who asked Siam for help in 1784?"
+   },
+   "choices": [
+    {
+     "vi": "Nguyễn Ánh",
+     "en": "Nguyen Anh"
+    },
+    {
+     "vi": "Trương Phúc Loan",
+     "en": "Truong Phuc Loan"
+    },
+    {
+     "vi": "Nguyễn Lữ",
+     "en": "Nguyen Lu"
+    },
+    {
+     "vi": "Nguyễn Huệ",
+     "en": "Nguyen Hue"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Lời cầu viện của Nguyễn Ánh đã đưa quân Xiêm vào đồng bằng sông Cửu Long.",
+    "en": "His request brought Siamese troops into the Mekong Delta."
+   }
+  },
+  {
+   "id": "q20_04",
+   "topic": "ep20_taysonraygam",
+   "q": {
+    "vi": "Ai chỉ huy quân Tây Sơn trong trận Rạch Gầm – Xoài Mút?",
+    "en": "Who commanded the Tay Son forces at Rach Gam - Xoai Mut?"
+   },
+   "choices": [
+    {
+     "vi": "Lê Thánh Tông",
+     "en": "Le Thanh Tong"
+    },
+    {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    },
+    {
+     "vi": "Nguyễn Huệ",
+     "en": "Nguyen Hue"
+    },
+    {
+     "vi": "Nguyễn Nhạc",
+     "en": "Nguyen Nhac"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Nguyễn Huệ dẫn quân vào Nam đầu năm 1785.",
+    "en": "Nguyen Hue led his forces south in early 1785."
+   }
+  },
+  {
+   "id": "q20_05",
+   "topic": "ep20_taysonraygam",
+   "q": {
+    "vi": "Nguyễn Huệ làm cho quân Xiêm chủ quan bằng cách nào?",
+    "en": "How did Nguyen Hue make the Siamese forces overconfident?"
+   },
+   "choices": [
+    {
+     "vi": "Bỏ thành chạy trốn",
+     "en": "By abandoning the citadel"
+    },
+    {
+     "vi": "Đốt hết thuyền của mình",
+     "en": "By burning all his own boats"
+    },
+    {
+     "vi": "Ngừng chiến suốt một năm",
+     "en": "By stopping the war for a year"
+    },
+    {
+     "vi": "Dùng những trận nhỏ và lời nghị hòa giả",
+     "en": "With small raids and feigned peace talks"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Nhờ vậy ông nhử được địch vào đoạn sông đã chọn.",
+    "en": "This let him lure the enemy into the chosen stretch of river."
+   }
+  },
+  {
+   "id": "q20_06",
+   "topic": "ep20_taysonraygam",
+   "q": {
+    "vi": "Vì sao đoạn sông từ Rạch Gầm đến Xoài Mút thích hợp để phục kích?",
+    "en": "Why was the stretch from Rach Gam to Xoai Mut good for an ambush?"
+   },
+   "choices": [
+    {
+     "vi": "Nó nằm gần Thăng Long",
+     "en": "It was close to Thang Long"
+    },
+    {
+     "vi": "Nó có nhiều nhánh và cù lao để giấu thủy binh, đặt pháo hai bờ",
+     "en": "It had branches and islets to hide naval units and place cannon on the banks"
+    },
+    {
+     "vi": "Nó hoàn toàn khô cạn",
+     "en": "It was completely dry"
+    },
+    {
+     "vi": "Nó nằm trên núi cao",
+     "en": "It lay high in the mountains"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Hai đội thủy binh ẩn trong hai nhánh rồi chặn đầu và đuôi địch.",
+    "en": "Two naval units hid in the two branches and then blocked the enemy's head and tail."
+   }
+  },
+  {
+   "id": "q20_07",
+   "topic": "ep20_taysonraygam",
+   "q": {
+    "vi": "Kết quả của trận Rạch Gầm – Xoài Mút là gì?",
+    "en": "What was the result of the Battle of Rach Gam - Xoai Mut?"
+   },
+   "choices": [
+    {
+     "vi": "Tây Sơn thua",
+     "en": "The Tay Son lost"
+    },
+    {
+     "vi": "Hai bên hòa nhau",
+     "en": "It was a draw"
+    },
+    {
+     "vi": "Hạm đội Xiêm gần như bị tiêu diệt",
+     "en": "The Siamese fleet was almost destroyed"
+    },
+    {
+     "vi": "Trận chưa bao giờ diễn ra",
+     "en": "The battle never happened"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Chiêu Tăng thoát về Băng Cốc cùng vài nghìn quân; Nguyễn Ánh chạy sang Xiêm.",
+    "en": "Chieu Tang escaped to Bangkok with a few thousand troops; Nguyen Anh fled to Siam."
+   }
+  },
+  {
+   "id": "q20_08",
+   "topic": "ep20_taysonraygam",
+   "q": {
+    "vi": "'To lure' trong tiếng Việt nghĩa là gì?",
+    "en": "What does 'to lure' mean in Vietnamese?"
+   },
+   "choices": [
+    {
+     "vi": "Nhử, dụ",
+     "en": "To tempt someone into a trap"
+    },
+    {
+     "vi": "Đo đạc",
+     "en": "To measure"
+    },
+    {
+     "vi": "Đầu hàng",
+     "en": "To surrender"
+    },
+    {
+     "vi": "Xây dựng",
+     "en": "To build"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Nguyễn Huệ lure quân Xiêm vào đoạn sông phục kích.",
+    "en": "Nguyen Hue lured the Siamese into the ambush stretch."
+   }
+  }
+ ]
+}

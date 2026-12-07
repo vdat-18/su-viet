@@ -1,0 +1,22 @@
+{
+ "bg": "Top-down view of a fortress battlefield arena with a wooden palisade wall and gate on one side, trodden earth, grass, a few boulders and tall limestone rocks at the edges, warm brown and green tones, no people",
+ "card": "Wide scene of the Hoa Lu valley with steep limestone mountains, a young commander with an army of banners marching toward a wooden fortress at sunrise",
+ "beats": {
+  "ep12_dinhbolinh_b1": "A weakened royal court with an empty throne, local lords in different coloured robes pulling a map of the country in different directions, folk-art style",
+  "ep12_dinhbolinh_b2": "A young man with a calm face in a river-delta village with tall limestone mountains behind, two loyal companions standing beside him",
+  "ep12_dinhbolinh_b3": "A group of village children playing at war with reed-flower banners, one boy carried on a bamboo seat, buffalo grazing nearby, joyful",
+  "ep12_dinhbolinh_b4": "A farmer's child leading the way along a narrow path between limestone rocks, pointing ahead",
+  "ep12_dinhbolinh_b5": "A commander at a table sharing tea with a local lord in a courtyard, both smiling, soldiers at ease in the background",
+  "ep12_dinhbolinh_b6": "A wooden fortress gate with banners on a hill and an army approaching at dawn, ready for battle",
+  "ep12_dinhbolinh_b7": "Local lords bowing before a young commander outside a fortress gate, banners lowered in respect, bright morning light",
+  "ep12_dinhbolinh_b8": "An emperor in a yellow-gold robe seated in a new palace hall with curved roofs, mountains and a moat outside, ceremonial mood",
+  "ep12_dinhbolinh_b9": "Old round coins with a square hole spread on a table with a small mint workshop in the background, warm light, no readable writing",
+  "ep12_dinhbolinh_b10": "A large black iron pot over embers and a bamboo cage in a palace courtyard, a storyteller's cloud above them, legend-style, no people harmed"
+ },
+ "portraits": {
+  "lau": "Portrait of a cheerful Vietnamese farmer's child of about 12 with a reed-flower in hand and a simple brown tunic, limestone hills behind",
+  "dinh_bo_linh": "Portrait of a determined Vietnamese leader of the 10th century in a simple robe with a plain headband, strong thoughtful face",
+  "nguyen_bac": "Portrait of a loyal middle-aged Vietnamese general of the 10th century in light armor, steady gaze",
+  "do_canh_thac": "Portrait of a fictional-looking stern regional warlord of the 10th century with a bandage on one ear, in dark armor, stern but not frightening"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "bg": "Top-down view of a grassy hillside battleground with a dirt road leading to a walled citadel corner, scattered rocks and small bushes, warm earthy colours, no people",
+ "card": "Wide scene of rebel villagers with spears and banners gathered below the walls of an old citadel at dawn, rice fields and hills behind",
+ "beats": {
+  "ep07_maithucloan_phunghung_b1": "A walled colonial citadel of the 7th century with a foreign banner above its gate, villagers carrying baskets outside, humble and watchful mood",
+  "ep07_maithucloan_phunghung_b2": "A strong young man in a dark robe addressing villagers on a hilltop in central Vietnam, a wooden fortress being built behind him",
+  "ep07_maithucloan_phunghung_b3": "A big army with banners marching along a coastal road toward a wooden fortress, villagers watching from the hills, non-violent",
+  "ep07_maithucloan_phunghung_b4": "Two brothers with farmer clothes and swords leading villagers with spears toward a walled city across rice fields",
+  "ep07_maithucloan_phunghung_b5": "A village girl with a basket of rice and a lantern on a country path, cheerful, rice fields in evening light",
+  "ep07_maithucloan_phunghung_b6": "A besieged citadel with rebel villagers camped around it, campfires and banners, calm before the clash",
+  "ep07_maithucloan_phunghung_b7": "An empty governor's hall with an open gate while villagers peacefully enter, a sick-bed visible through a window, non-graphic",
+  "ep07_maithucloan_phunghung_b8": "A young successor in mourning cloth placing incense at a family shrine with a large portrait of his father, villagers kneeling",
+  "ep07_maithucloan_phunghung_b9": "An old scroll and a hanging calendar with several different dates, a magnifying glass, folk-art style, no readable writing",
+  "ep07_maithucloan_phunghung_b10": "Villagers lighting incense at a hillside temple at sunset, banners and flowers, solemn proud mood"
+ },
+ "portraits": {
+  "bong": "Portrait of a cheerful Vietnamese village girl of about 12 with braided hair and a traditional brown blouse, rice field behind her",
+  "mai_hac_de": "Portrait of a dark-skinned strong Vietnamese leader of the 8th century in a simple dark robe with a cloth headband, serious and proud",
+  "phung_hung": "Portrait of a tall broad-shouldered Vietnamese village chief of the 8th century in a plain brown robe, friendly yet strong face",
+  "cao_chinh_binh": "Portrait of a stern middle-aged foreign Tang dynasty governor in official hat and robes, tired expression, no gore"
+ }
+}

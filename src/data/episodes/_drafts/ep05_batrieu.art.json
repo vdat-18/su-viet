@@ -1,0 +1,19 @@
+{
+ "bg": "Top-down view of a misty forest clearing arena: packed earth path, large banyan trees, ferns, boulders, a small stream and drifting white fog patches, no people",
+ "card": "Wide scene: a green mountain range wrapped in clouds above a forest and a winding river, a faint outline of an elephant in the mist as a legend motif, soft morning light",
+ "beats": {
+  "ep05_batrieu_b1": "A walled southern fort with a foreign banner without letters over a river port, villagers carrying baskets of tribute under watchful officials, heavy mood, non-graphic",
+  "ep05_batrieu_b2": "A child excitedly pointing at an open glowing book that shows a big elephant in the mist, an old storyteller smiling",
+  "ep05_batrieu_b3": "A young woman of ancient Viet land in a plain tunic looking over green mountains, thoughtful and determined, stylized folk art",
+  "ep05_batrieu_b4": "Villagers training with spears and bamboo shields on a misty mountain top, a young woman standing at the front, stylized folk art",
+  "ep05_batrieu_b5": "A Wu general in armor on horseback at the edge of a misty forest with his troops lining up behind him, banners without letters",
+  "ep05_batrieu_b6": "A commander at a table of gifts and silk speaking with local chiefs outside a camp tent, soldiers waiting in the background, non-graphic",
+  "ep05_batrieu_b7": "A lone misty mountain at dusk with a faint glowing light on its peak, a feeling of mystery and remembrance, no people",
+  "ep05_batrieu_b8": "A child tilting his head in wonder beside an old storyteller, an open book showing a golden robe and an elephant in sketch style",
+  "ep05_batrieu_b9": "A village shrine in a green mountain setting with incense smoke, flowers and visitors paying respects, warm light"
+ },
+ "portraits": {
+  "p_ba_trieu": "Portrait of a young woman leader with long dark hair and a simple golden-yellow robe, courageous and calm, stylized folk art",
+  "p_luc_dan": "Portrait of an ancient Wu general in layered armor with a plumed helmet, composed and serious, not frightening"
+ }
+}

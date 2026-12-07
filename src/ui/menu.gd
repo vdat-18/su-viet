@@ -1,0 +1,79 @@
+extends Control
+## Title screen.
+
+var args: Dictionary = {}
+
+
+func _ready() -> void:
+	Sfx.music("menu")
+	var bg := UI.tex_rect("title")
+	UI.full(bg)
+	add_child(bg)
+	var shade := ColorRect.new()
+	shade.color = Color(0.1, 0.05, 0.02, 0.38)
+	UI.full(shade)
+	add_child(shade)
+	var m := MarginContainer.new()
+	UI.full(m)
+	m.add_theme_constant_override("margin_left", 60)
+	m.add_theme_constant_override("margin_top", 40)
+	m.add_theme_constant_override("margin_bottom", 36)
+	m.add_theme_constant_override("margin_right", 60)
+	add_child(m)
+	var root := HBoxContainer.new()
+	m.add_child(root)
+	var left := VBoxContainer.new()
+	left.add_theme_constant_override("separation", 12)
+	left.custom_minimum_size = Vector2(430, 0)
+	root.add_child(left)
+	var title := UI.label(Loc.t("game_title"), 84, UI.PAPER)
+	title.add_theme_color_override("font_outline_color", UI.INK)
+	title.add_theme_constant_override("outline_size", 18)
+	left.add_child(title)
+	var sub := UI.label(Loc.t("game_subtitle"), 28, UI.GOLD)
+	sub.add_theme_color_override("font_outline_color", UI.INK)
+	sub.add_theme_constant_override("outline_size", 10)
+	left.add_child(sub)
+	var sp := Control.new()
+	sp.custom_minimum_size = Vector2(0, 20)
+	left.add_child(sp)
+	var has_progress: bool = (Save.get_v("done") as Dictionary).size() > 0 or Save.get_v("runs", 0) > 0
+	left.add_child(UI.button(Loc.t("btn_continue") if has_progress else Loc.t("btn_play"), _play, Vector2(0, 62)))
+	left.add_child(UI.button(Loc.t("btn_timeline"), func(): Fx.goto("timeline")))
+	left.add_child(UI.button(Loc.t("btn_tutor"), func(): Fx.goto("tutor", {"back": "menu"})))
+	left.add_child(UI.button(Loc.t("btn_codex"), func(): Fx.goto("codex", {"back": "menu"})))
+	left.add_child(UI.button(Loc.t("btn_vocab"), func(): Fx.goto("vocab", {"back": "menu"})))
+	left.add_child(UI.button(Loc.t("btn_settings"), func(): Fx.goto("settings", {"back": "menu"})))
+	left.add_child(UI.button(Loc.t("btn_teacher"), func(): Fx.goto("teacher")))
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	root.add_child(spacer)
+	var right := VBoxContainer.new()
+	right.add_theme_constant_override("separation", 10)
+	root.add_child(right)
+	var lang_row := HBoxContainer.new()
+	lang_row.add_theme_constant_override("separation", 6)
+	for l in ["vi", "en"]:
+		var b := UI.button(l.to_upper(), func():
+			Loc.set_language(l)
+			Save.set_v("lang", l)
+			Fx.goto("menu"), Vector2(70, 46))
+		if Loc.lang == l:
+			b.disabled = true
+		lang_row.add_child(b)
+	right.add_child(lang_row)
+	var foot := UI.label(Loc.t("draft_notice"), 16, UI.PAPER)
+	foot.add_theme_color_override("font_outline_color", UI.INK)
+	foot.add_theme_constant_override("outline_size", 6)
+	foot.custom_minimum_size = Vector2(300, 0)
+	right.add_child(foot)
+	var ver := UI.label("v0.1 - Godot 4.7", 14, UI.PAPER)
+	ver.position = Vector2(20, 690)
+	add_child(ver)
+
+
+func _play() -> void:
+	if Save.mark_seen("prologue"):
+		Fx.goto("story", {"beats": "prologue", "then": "timeline"})
+	else:
+		Fx.goto("timeline")

@@ -1,0 +1,747 @@
+{
+ "id": "ep14_lythaito1010",
+ "status": "draft",
+ "era": {
+  "vi": "Thời Lý",
+  "en": "The Ly Dynasty"
+ },
+ "year": {
+  "vi": "1009–1010",
+  "en": "1009–1010"
+ },
+ "title": {
+  "vi": "Dời đô về Thăng Long",
+  "en": "Moving the Capital to Thang Long"
+ },
+ "blurb": {
+  "vi": "Năm 1009 Lý Công Uẩn lên ngôi, lập ra nhà Lý. Năm 1010 ông ban Chiếu dời đô, đưa kinh đô từ Hoa Lư ra Đại La và đặt tên là Thăng Long.",
+  "en": "In 1009 Ly Cong Uan became king and founded the Ly dynasty. In 1010 he issued the Edict on the Transfer of the Capital, moving the court from Hoa Lu to Dai La and naming it Thang Long."
+ },
+ "objective": {
+  "vi": "Bảo vệ đoàn người dời đô và giữ vững bến sông Đại La!",
+  "en": "Protect the travelling court and hold the Dai La riverbank!"
+ },
+ "art": {
+  "bg": "ep14_lythaito1010_bg",
+  "card": "ep14_lythaito1010_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "defend",
+  "modifier": "fog",
+  "faction_color": "#d9a520",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 0,
+    "heavy": 0
+   },
+   {
+    "light": 3,
+    "archer": 2,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Đầu lĩnh giặc cỏ (hư cấu)",
+    "en": "Raider chief (fiction)"
+   },
+   "hp": 500,
+   "escort": {
+    "light": 2
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep14_lythaito1010_b1",
+   "who": "ong_su",
+   "unlock": [
+    "c14_le_end",
+    "c14_ly_cong_uan"
+   ],
+   "text": {
+    "vi": "Cuối năm 1009, vua Lê Long Đĩnh của nhà Tiền Lê qua đời. Triều đình tôn Lý Công Uẩn, một viên chỉ huy quân cấm vệ, lên làm vua. Nhà Lý bắt đầu từ đây.",
+    "en": "In late 1009 King Le Long Dinh of the Early Le dynasty died. The court raised Ly Cong Uan, a commander of the palace guard, to the throne. The Ly dynasty began."
+   }
+  },
+  {
+   "art": "ep14_lythaito1010_b2",
+   "who": "ong_su",
+   "unlock": [
+    "c14_birth_legend"
+   ],
+   "text": {
+    "vi": "Lý Công Uẩn sinh năm 974 ở Cổ Pháp, nay thuộc Bắc Ninh. Sử chép ông lớn lên trong chùa, giữa các nhà sư. Nhiều chuyện kỳ lạ về lúc ông chào đời chỉ là truyền thuyết.",
+    "en": "Ly Cong Uan was born in 974 at Co Phap, now in Bac Ninh. The records say he grew up in a temple among monks. Many marvellous tales about his birth are only legends."
+   }
+  },
+  {
+   "art": "ep14_lythaito1010_b3",
+   "who": "ong_su",
+   "unlock": [
+    "c14_hoa_lu"
+   ],
+   "text": {
+    "vi": "Lúc ấy kinh đô đặt ở Hoa Lư, vùng núi đá thuộc Ninh Bình, nơi nhà Đinh và nhà Tiền Lê đã chọn. Vua mới thấy Hoa Lư quá chật hẹp để làm kinh đô của một đất nước thái bình.",
+    "en": "The capital then stood at Hoa Lu, a rocky mountain region in Ninh Binh, chosen earlier by the Dinh and Early Le dynasties. The new king judged Hoa Lu too narrow to be the capital of a peaceful country."
+   }
+  },
+  {
+   "art": "ep14_lythaito1010_b4",
+   "who": "ong_su",
+   "unlock": [
+    "c14_chieu"
+   ],
+   "text": {
+    "vi": "Nhà vua ban Chiếu dời đô. Chiếu nói thành Đại La nằm giữa trời đất, đất rộng, bằng phẳng, cao ráo, tránh được ngập lụt. Chiếu kết thúc bằng câu hỏi: các quan nghĩ sao?",
+    "en": "The king issued the Edict on the Transfer of the Capital. It says Dai La lies at the centre of the land, broad, flat, high and dry, safe from floods. The edict ends by asking the officials what they think."
+   }
+  },
+  {
+   "art": "ep14_lythaito1010_b5",
+   "who": "be_ti",
+   "unlock": [
+    "c14_fiction_ti"
+   ],
+   "text": {
+    "vi": "Cháu là Tí, con nhà chài ở bến sông. Cháu biết từng khúc sông và từng làn sương sớm. Cháu xin dẫn các bạn giữ bến khi đoàn thuyền cập bến!",
+    "en": "I am Ti, a fisher's child from the river landing. I know every bend of the river and every morning mist. Let me help you hold the landing when the boats arrive!"
+   }
+  },
+  {
+   "art": "ep14_lythaito1010_b6",
+   "who": "ong_su",
+   "text": {
+    "vi": "Lưu ý: các trận đánh giữ bến trong màn này do trò chơi nghĩ ra. Sử sách không chép chuyện đó. Đến lượt em bảo vệ đoàn người dời đô!",
+    "en": "Note: the fights to hold the landing in this level are invented by the game. The history books do not record them. Now it is your turn to protect the travelling court!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep14_lythaito1010_b7",
+   "who": "ong_su",
+   "unlock": [
+    "c14_move_1010"
+   ],
+   "text": {
+    "vi": "Sử cũ ghi rằng tháng 7 năm Canh Tuất, tức năm 1010, nhà vua dời đô từ Hoa Lư ra thành Đại La. Chiếu dời đô được chép lại trong Đại Việt sử ký toàn thư.",
+    "en": "The old chronicles record that in the seventh lunar month of the year Canh Tuat, 1010, the king moved the capital from Hoa Lu to the citadel of Dai La. The edict was copied into the Dai Viet su ky toan thu."
+   }
+  },
+  {
+   "art": "ep14_lythaito1010_b8",
+   "who": "ong_su",
+   "unlock": [
+    "c14_dragon"
+   ],
+   "text": {
+    "vi": "Tương truyền khi thuyền vua cập bến Đại La, có rồng vàng bay lên. Vua lấy đó làm điềm lành và đặt tên là Thăng Long, nghĩa là rồng bay lên. Đây là truyền thuyết.",
+    "en": "Tradition says that as the king's boat reached Dai La, a golden dragon rose into the sky. He took it as a good omen and named the place Thang Long, meaning Ascending Dragon. This is a legend."
+   }
+  },
+  {
+   "art": "ep14_lythaito1010_b9",
+   "who": "ong_su",
+   "unlock": [
+    "c14_after"
+   ],
+   "text": {
+    "vi": "Thăng Long chính là Hà Nội ngày nay. Triều Lý kéo dài hơn hai thế kỷ, đến năm 1225. Hoa Lư được đổi thành phủ Tràng An, cả nước chia thành 24 lộ.",
+    "en": "Thang Long is today's Ha Noi. The Ly dynasty lasted more than two centuries, until 1225. Hoa Lu became Trang An district and the country was divided into 24 routes."
+   }
+  },
+  {
+   "art": "ep14_lythaito1010_b10",
+   "who": "ong_su",
+   "text": {
+    "vi": "Em đã hoàn thành màn mở đầu thời Lý! Hãy lật sang trang tiếp theo: một vị tướng lừng danh sắp ra trận bên dòng sông Như Nguyệt.",
+    "en": "You have finished the opening of the Ly era! Turn the page: a famous general is about to take his stand beside the Nhu Nguyet river."
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Năm 1009 Lý Công Uẩn lên ngôi, lập nên nhà Lý. Ông từng chỉ huy quân cấm vệ dưới triều Tiền Lê.",
+   "en": "In 1009 Ly Cong Uan took the throne and founded the Ly dynasty. He had commanded the palace guard under the Early Le."
+  },
+  {
+   "vi": "Năm 1010 ông dời đô từ Hoa Lư ra Đại La và đặt tên là Thăng Long, nay là Hà Nội.",
+   "en": "In 1010 he moved the capital from Hoa Lu to Dai La and named it Thang Long, today's Ha Noi."
+  },
+  {
+   "vi": "Chiếu dời đô nêu lý do: Đại La ở trung tâm, đất rộng, bằng phẳng, cao ráo, tránh ngập lụt.",
+   "en": "The edict gave the reasons: Dai La is central, broad, flat, high and dry, and safe from floods."
+  },
+  {
+   "vi": "Chuyện rồng vàng là truyền thuyết. Nhân vật Tí và các trận đánh trong màn này là hư cấu của trò chơi.",
+   "en": "The golden dragon is a legend. The character Ti and the battles in this level are fiction made up for the game."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Giữ đội hình gần bến sông, đừng đuổi theo địch quá xa.",
+   "en": "Stay close to the riverbank and do not chase the enemy too far."
+  },
+  {
+   "vi": "Sương mù làm hạn chế tầm nhìn. Hãy để cung thủ đứng phía sau lính cầm giáo.",
+   "en": "Fog limits your view. Keep archers behind your spear soldiers."
+  },
+  {
+   "vi": "Hạ lính nhẹ trước để thủ lĩnh mất hộ vệ, rồi mới tập trung đánh thủ lĩnh.",
+   "en": "Defeat the light troops first so the chief loses his escort, then focus on the chief."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "be_ti",
+    "name": {
+     "vi": "Tí",
+     "en": "Ti"
+    },
+    "text": {
+     "vi": "Sương lên rồi! Giữ chặt bến sông nhé!",
+     "en": "The mist is rising! Hold the landing tight!"
+    }
+   },
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Đoàn thuyền dời đô sắp tới. Hãy giữ vững đội hình!",
+     "en": "The boats of the royal move are nearly here. Keep your formation!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Đầu lĩnh giặc cỏ xuất hiện. Nhân vật này do trò chơi nghĩ ra!",
+     "en": "The raider chief appears. This character is invented by the game!"
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "be_ti",
+    "name": {
+     "vi": "Tí",
+     "en": "Ti"
+    },
+    "text": {
+     "vi": "Hắn tức giận rồi! Đánh gọn hộ vệ trước!",
+     "en": "He is furious! Clear his escort first!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Bến Đại La đã yên. Thăng Long sẵn sàng đón vua!",
+     "en": "The Dai La landing is safe. Thang Long is ready to welcome the king!"
+    }
+   },
+   {
+    "who": "be_ti",
+    "name": {
+     "vi": "Tí",
+     "en": "Ti"
+    },
+    "text": {
+     "vi": "Chúng ta làm được rồi!",
+     "en": "We did it!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Đầu lĩnh giặc cỏ đã bị đánh bại. Nhớ rằng nhân vật này chỉ có trong trò chơi.",
+    "en": "The raider chief is defeated. Remember, this character exists only in the game."
+   },
+   "codex": "c14_fiction_ti"
+  }
+ },
+ "codex": [
+  {
+   "id": "c14_le_end",
+   "kind": "true",
+   "title": {
+    "vi": "Nhà Lý bắt đầu",
+    "en": "The Ly dynasty begins"
+   },
+   "body": {
+    "vi": "Vua Lê Long Đĩnh của nhà Tiền Lê mất vào tháng 11 năm 1009. Triều đình tôn Lý Công Uẩn lên ngôi, lập ra nhà Lý. Các sách ghi ngày lên ngôi hơi khác nhau, thường là 20 hoặc 21 tháng 11.",
+    "en": "King Le Long Dinh of the Early Le dynasty died in November 1009. The court enthroned Ly Cong Uan, founding the Ly dynasty. Books give slightly different dates for the accession, usually 20 or 21 November."
+   },
+   "source": "Wikipedia: Lý Thái Tổ; Lý dynasty; Hoàng thành Thăng Long",
+   "vocab": [
+    {
+     "en": "dynasty",
+     "vi": "triều đại"
+    },
+    {
+     "en": "to enthrone",
+     "vi": "tôn lên ngôi"
+    }
+   ]
+  },
+  {
+   "id": "c14_ly_cong_uan",
+   "kind": "true",
+   "title": {
+    "vi": "Lý Công Uẩn",
+    "en": "Ly Cong Uan"
+   },
+   "body": {
+    "vi": "Lý Công Uẩn (974–1028) sinh ở Cổ Pháp, nay thuộc Bắc Ninh. Sử chép ông được nuôi dạy trong chùa, rồi làm quan cao dưới triều Tiền Lê, chỉ huy quân cấm vệ. Sau khi lên ngôi, ông được gọi là Lý Thái Tổ.",
+    "en": "Ly Cong Uan (974–1028) was born at Co Phap, now in Bac Ninh. The records say he was raised in a temple, then became a senior officer under the Early Le, commanding the palace guard. As king he is called Ly Thai To."
+   },
+   "source": "Wikipedia: Lý Thái Tổ; Hoàng thành Thăng Long",
+   "vocab": [
+    {
+     "en": "palace guard",
+     "vi": "quân cấm vệ"
+    },
+    {
+     "en": "monk",
+     "vi": "nhà sư"
+    }
+   ]
+  },
+  {
+   "id": "c14_birth_legend",
+   "kind": "legend",
+   "title": {
+    "vi": "Chuyện kỳ lạ về thân thế",
+    "en": "Marvellous tales of his birth"
+   },
+   "body": {
+    "vi": "Nhiều truyền thuyết kể về lúc Lý Công Uẩn ra đời: điềm báo, ánh hào quang, dấu hiệu trên tay, lời tiên đoán về nhà Lý. Các sách chia những chuyện này vào mục truyền thuyết, không phải sử liệu chắc chắn.",
+    "en": "Many legends surround the birth of Ly Cong Uan: omens, a glowing light, marks on his hands, prophecies about the Ly rise. Books class these among legends, not firm history."
+   },
+   "source": "Wikipedia: Lý Thái Tổ; Hoàng thành Thăng Long",
+   "vocab": [
+    {
+     "en": "legend",
+     "vi": "truyền thuyết"
+    },
+    {
+     "en": "omen",
+     "vi": "điềm báo"
+    }
+   ]
+  },
+  {
+   "id": "c14_hoa_lu",
+   "kind": "true",
+   "title": {
+    "vi": "Hoa Lư, kinh đô cũ",
+    "en": "Hoa Lu, the old capital"
+   },
+   "body": {
+    "vi": "Hoa Lư ở Ninh Bình là kinh đô của nhà Đinh và nhà Tiền Lê. Thời đó nước ta gọi là Đại Cồ Việt. Lý Công Uẩn cho rằng Hoa Lư chật hẹp, nhiều núi đá, không còn hợp làm kinh đô.",
+    "en": "Hoa Lu in Ninh Binh was the capital of the Dinh and Early Le dynasties. The country was then called Dai Co Viet. Ly Cong Uan felt Hoa Lu was narrow and rocky and no longer suited a capital."
+   },
+   "source": "Wikipedia: Edict on the Transfer of the Capital; Nhân Dân; Hoàng thành Thăng Long",
+   "vocab": [
+    {
+     "en": "narrow",
+     "vi": "chật hẹp"
+    },
+    {
+     "en": "rocky",
+     "vi": "nhiều đá"
+    }
+   ]
+  },
+  {
+   "id": "c14_chieu",
+   "kind": "true",
+   "title": {
+    "vi": "Chiếu dời đô",
+    "en": "The Edict on the Transfer of the Capital"
+   },
+   "body": {
+    "vi": "Chiếu nêu gương các triều đại xưa từng dời đô. Chiếu nhận xét nhà Đinh, nhà Tiền Lê giữ yên một chỗ nên vận nước ngắn. Đại La được khen là nơi trung tâm, rộng, bằng phẳng, cao ráo, không lo ngập lụt. Cuối chiếu, vua hỏi ý các quan.",
+    "en": "The edict cites older dynasties that moved their capitals. It says the Dinh and Early Le stayed in one place and their rule was short. Dai La is praised as central, broad, flat, high and dry, free of floods. At the end the king asks his officials' opinion."
+   },
+   "source": "Wikipedia: Edict on the Transfer of the Capital; Hoàng thành Thăng Long; VnExpress",
+   "vocab": [
+    {
+     "en": "edict",
+     "vi": "chiếu, sắc lệnh"
+    },
+    {
+     "en": "flood",
+     "vi": "lũ lụt"
+    }
+   ]
+  },
+  {
+   "id": "c14_move_1010",
+   "kind": "true",
+   "title": {
+    "vi": "Dời đô năm 1010",
+    "en": "The move of 1010"
+   },
+   "body": {
+    "vi": "Theo Đại Việt sử ký toàn thư, nhà vua dời đô vào tháng 7 năm Canh Tuất (1010). Đại La nằm ở vị trí Hà Nội ngày nay, bên sông Hồng. Các nguồn ghi ngày soạn chiếu khác nhau: có nơi ghi 1009, có nơi ghi mùa thu 1010.",
+    "en": "According to the Dai Viet su ky toan thu, the king moved the capital in the seventh lunar month of Canh Tuat (1010). Dai La lies where Ha Noi stands today, beside the Red River. Sources give different dates for writing the edict: 1009 in some, autumn 1010 in others."
+   },
+   "source": "Hoàng thành Thăng Long; thanglong.chinhphu.vn; Wikipedia: Edict on the Transfer of the Capital",
+   "vocab": [
+    {
+     "en": "citadel",
+     "vi": "thành"
+    },
+    {
+     "en": "to move",
+     "vi": "dời, chuyển"
+    }
+   ]
+  },
+  {
+   "id": "c14_dragon",
+   "kind": "legend",
+   "title": {
+    "vi": "Rồng vàng và tên Thăng Long",
+    "en": "The golden dragon and the name Thang Long"
+   },
+   "body": {
+    "vi": "Sử cũ kể khi vua đến Đại La, có rồng vàng bay lên nên đặt tên Thăng Long, nghĩa là rồng bay lên. Các sách hiện đại xem đây là truyền thuyết. Điều chắc chắn là Đại La được đổi tên thành Thăng Long.",
+    "en": "Old chronicles tell that a golden dragon rose as the king reached Dai La, so he named it Thang Long, meaning Ascending Dragon. Modern books treat this as a legend. What is certain is that Dai La was renamed Thang Long."
+   },
+   "source": "Wikipedia: Lý Thái Tổ; Hoàng thành Thăng Long; hanoionline.vn",
+   "vocab": [
+    {
+     "en": "dragon",
+     "vi": "rồng"
+    },
+    {
+     "en": "to ascend",
+     "vi": "bay lên"
+    }
+   ]
+  },
+  {
+   "id": "c14_after",
+   "kind": "true",
+   "title": {
+    "vi": "Sau khi dời đô",
+    "en": "After the move"
+   },
+   "body": {
+    "vi": "Hoa Lư được đổi thành phủ Tràng An, Cổ Pháp thành phủ Thiên Đức, cả nước chia thành 24 lộ. Lý Thái Tổ trị vì đến khi mất năm 1028. Nhà Lý tồn tại đến năm 1225, khoảng 216 năm.",
+    "en": "Hoa Lu became Trang An district, Co Phap became Thien Duc district, and the country was divided into 24 routes. Ly Thai To ruled until his death in 1028. The Ly dynasty lasted until 1225, about 216 years."
+   },
+   "source": "Hoàng thành Thăng Long; Wikipedia: Lý Thái Tổ; Lý dynasty",
+   "vocab": [
+    {
+     "en": "route (administrative)",
+     "vi": "lộ"
+    },
+    {
+     "en": "to rule",
+     "vi": "trị vì"
+    }
+   ]
+  },
+  {
+   "id": "c14_fiction_ti",
+   "kind": "fiction",
+   "title": {
+    "vi": "Tí và các trận đánh trong game",
+    "en": "Ti and the battles in the game"
+   },
+   "body": {
+    "vi": "Tí là nhân vật do trò chơi tạo ra, không có trong sử sách. Đầu lĩnh giặc cỏ và các trận giữ bến cũng là hư cấu. Sử sách không chép chuyện đoàn dời đô bị tấn công.",
+    "en": "Ti is a character created by the game and is not in the history books. The raider chief and the fights at the landing are also fiction. The records do not describe the royal move being attacked."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "landing (riverbank)",
+     "vi": "bến sông"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q14_01",
+   "topic": "ep14_lythaito1010",
+   "q": {
+    "vi": "Ai là người lập ra nhà Lý năm 1009?",
+    "en": "Who founded the Ly dynasty in 1009?"
+   },
+   "choices": [
+    {
+     "vi": "Lý Công Uẩn",
+     "en": "Ly Cong Uan"
+    },
+    {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    },
+    {
+     "vi": "Đinh Bộ Lĩnh",
+     "en": "Dinh Bo Linh"
+    },
+    {
+     "vi": "Trần Hưng Đạo",
+     "en": "Tran Hung Dao"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Lý Công Uẩn, sau này gọi là Lý Thái Tổ, lên ngôi sau khi Lê Long Đĩnh mất.",
+    "en": "Ly Cong Uan, later called Ly Thai To, took the throne after Le Long Dinh died."
+   }
+  },
+  {
+   "id": "q14_02",
+   "topic": "ep14_lythaito1010",
+   "q": {
+    "vi": "Trước năm 1010, kinh đô của nước ta đặt ở đâu?",
+    "en": "Before 1010, where was our capital?"
+   },
+   "choices": [
+    {
+     "vi": "Thăng Long",
+     "en": "Thang Long"
+    },
+    {
+     "vi": "Hoa Lư",
+     "en": "Hoa Lu"
+    },
+    {
+     "vi": "Cổ Loa",
+     "en": "Co Loa"
+    },
+    {
+     "vi": "Huế",
+     "en": "Hue"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Hoa Lư ở Ninh Bình là kinh đô của nhà Đinh và nhà Tiền Lê.",
+    "en": "Hoa Lu in Ninh Binh was the capital of the Dinh and Early Le dynasties."
+   }
+  },
+  {
+   "id": "q14_03",
+   "topic": "ep14_lythaito1010",
+   "q": {
+    "vi": "Năm 1010 nhà vua dời đô từ Hoa Lư ra đâu?",
+    "en": "In 1010, where did the king move the capital from Hoa Lu?"
+   },
+   "choices": [
+    {
+     "vi": "Phú Xuân",
+     "en": "Phu Xuan"
+    },
+    {
+     "vi": "Vạn Kiếp",
+     "en": "Van Kiep"
+    },
+    {
+     "vi": "Đại La, sau đổi tên là Thăng Long",
+     "en": "Dai La, later renamed Thang Long"
+    },
+    {
+     "vi": "Lam Kinh",
+     "en": "Lam Kinh"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Đại La nằm ở vị trí Hà Nội ngày nay.",
+    "en": "Dai La lies where Ha Noi stands today."
+   }
+  },
+  {
+   "id": "q14_04",
+   "topic": "ep14_lythaito1010",
+   "q": {
+    "vi": "Chiếu dời đô khen Đại La vì lý do nào?",
+    "en": "Which reason does the edict give for praising Dai La?"
+   },
+   "choices": [
+    {
+     "vi": "Có nhiều núi đá để làm thành",
+     "en": "It has many rocky hills for walls"
+    },
+    {
+     "vi": "Gần biển nhất",
+     "en": "It is the closest place to the sea"
+    },
+    {
+     "vi": "Có nhiều mỏ vàng",
+     "en": "It has many gold mines"
+    },
+    {
+     "vi": "Ở trung tâm, đất rộng, bằng phẳng, cao ráo, tránh ngập lụt",
+     "en": "It is central, broad, flat, high and dry, and safe from floods"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Chiếu cho rằng Hoa Lư chật hẹp, còn Đại La rộng và thuận tiện.",
+    "en": "The edict says Hoa Lu was narrow while Dai La was broad and convenient."
+   }
+  },
+  {
+   "id": "q14_05",
+   "topic": "ep14_lythaito1010",
+   "q": {
+    "vi": "Chuyện rồng vàng bay lên ở Đại La là gì?",
+    "en": "What is the story of the golden dragon rising at Dai La?"
+   },
+   "choices": [
+    {
+     "vi": "Một truyền thuyết",
+     "en": "A legend"
+    },
+    {
+     "vi": "Một sự kiện được khảo cổ chứng minh",
+     "en": "An event proven by archaeology"
+    },
+    {
+     "vi": "Một lệnh của nhà vua",
+     "en": "An order from the king"
+    },
+    {
+     "vi": "Một bài toán thời xưa",
+     "en": "An old arithmetic problem"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Sách hiện đại xem đây là truyền thuyết, không phải sử liệu chắc chắn.",
+    "en": "Modern books treat it as a legend, not firm history."
+   }
+  },
+  {
+   "id": "q14_06",
+   "topic": "ep14_lythaito1010",
+   "q": {
+    "vi": "Tên Thăng Long có nghĩa là gì?",
+    "en": "What does the name Thang Long mean?"
+   },
+   "choices": [
+    {
+     "vi": "Sông lớn",
+     "en": "Big river"
+    },
+    {
+     "vi": "Thành cao",
+     "en": "Tall citadel"
+    },
+    {
+     "vi": "Rồng bay lên",
+     "en": "Ascending dragon"
+    },
+    {
+     "vi": "Núi thiêng",
+     "en": "Sacred mountain"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Thăng là bay lên, Long là rồng.",
+    "en": "Thang means to rise and Long means dragon."
+   }
+  },
+  {
+   "id": "q14_07",
+   "topic": "ep14_lythaito1010",
+   "q": {
+    "vi": "'Kinh đô' trong tiếng Anh là gì?",
+    "en": "What is 'kinh do' in English?"
+   },
+   "choices": [
+    {
+     "vi": "Fleet",
+     "en": "Fleet"
+    },
+    {
+     "vi": "Capital",
+     "en": "Capital"
+    },
+    {
+     "vi": "Stake",
+     "en": "Stake"
+    },
+    {
+     "vi": "Edict",
+     "en": "Edict"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Capital là thành phố trung tâm nơi vua và triều đình đóng.",
+    "en": "A capital is the main city where the king and court are based."
+   }
+  },
+  {
+   "id": "q14_08",
+   "topic": "ep14_lythaito1010",
+   "q": {
+    "vi": "'Edict' (trong 'Edict on the Transfer of the Capital') nghĩa là gì?",
+    "en": "What does 'edict' mean, as in 'Edict on the Transfer of the Capital'?"
+   },
+   "choices": [
+    {
+     "vi": "Một loại thuyền",
+     "en": "A kind of boat"
+    },
+    {
+     "vi": "Một ngọn núi",
+     "en": "A mountain"
+    },
+    {
+     "vi": "Một cuộc chiến",
+     "en": "A war"
+    },
+    {
+     "vi": "Chiếu, văn bản mệnh lệnh của vua",
+     "en": "A royal order written down and announced"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Chiếu dời đô là văn bản do vua ban để thông báo việc dời đô.",
+    "en": "The edict was a text issued by the king announcing the move of the capital."
+   }
+  }
+ ]
+}

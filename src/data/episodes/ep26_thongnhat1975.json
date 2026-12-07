@@ -1,0 +1,741 @@
+{
+ "id": "ep26_thongnhat1975",
+ "status": "draft",
+ "era": {
+  "vi": "Thời hiện đại",
+  "en": "The Modern Era"
+ },
+ "year": {
+  "vi": "1975 – 1976",
+  "en": "1975 - 1976"
+ },
+ "title": {
+  "vi": "Mùa xuân 1975 và thống nhất",
+  "en": "Spring 1975 and Reunification"
+ },
+ "blurb": {
+  "vi": "Cuộc Tổng tiến công và nổi dậy mùa xuân 1975, ngày 30/4/1975 kết thúc chiến tranh, và năm 1976 đất nước thống nhất. Màn chơi là một phép ẩn dụ về việc nối lại con đường sau chiến tranh: bạn giữ chiếc cầu trước những đợt sạt lở, không phải một trận đánh có thật.",
+  "en": "The Spring 1975 offensive, the end of the war on 30 April 1975, and the reunification of the country in 1976. The level is a metaphor for reconnecting roads after the war: you hold a bridge against landslides, it is not a real battle."
+ },
+ "objective": {
+  "vi": "Giữ vững chiếc cầu qua những đợt sạt lở!",
+  "en": "Hold the bridge against the landslides!"
+ },
+ "art": {
+  "bg": "ep26_thongnhat1975_bg",
+  "card": "ep26_thongnhat1975_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "defend",
+  "modifier": "none",
+  "faction_color": "#8a7f6a",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 0,
+    "heavy": 0
+   },
+   {
+    "light": 3,
+    "archer": 2,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Trận sạt lở lớn",
+    "en": "The great landslide"
+   },
+   "hp": 500,
+   "escort": {
+    "light": 2
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep26_thongnhat1975_b1",
+   "who": "ong_su",
+   "unlock": [
+    "c26_background",
+    "c26_tay_nguyen"
+   ],
+   "text": {
+    "vi": "Mùa xuân 1975, cuộc Tổng tiến công và nổi dậy mở màn bằng Chiến dịch Tây Nguyên (4–24/3). Trận Buôn Ma Thuột bắt đầu ngày 10/3.",
+    "en": "In spring 1975 the General Offensive and Uprising opened with the Central Highlands campaign (4-24 March). The battle of Buon Ma Thuot began on 10 March."
+   }
+  },
+  {
+   "art": "ep26_thongnhat1975_b2",
+   "who": "ong_su",
+   "unlock": [
+    "c26_hcm_campaign"
+   ],
+   "text": {
+    "vi": "Ngày 14/4, Bộ Chính trị đặt tên chiến dịch cuối cùng là Chiến dịch Hồ Chí Minh. Chiến dịch bắt đầu lúc 17 giờ ngày 26/4/1975.",
+    "en": "On 14 April the Politburo named the final campaign the Ho Chi Minh Campaign. It began at 5 pm on 26 April 1975."
+   }
+  },
+  {
+   "art": "ep26_thongnhat1975_b3",
+   "who": "ong_su",
+   "unlock": [
+    "c26_apr30"
+   ],
+   "text": {
+    "vi": "Trưa ngày 30/4/1975, Tổng thống Dương Văn Minh tuyên bố đầu hàng. Chiến tranh ở Việt Nam kết thúc sau nhiều năm, và nhiều gia đình ở cả hai miền đã chịu mất mát.",
+    "en": "At midday on 30 April 1975 President Duong Van Minh announced surrender. The war in Viet Nam ended after many years, and families on both sides had suffered losses."
+   }
+  },
+  {
+   "art": "ep26_thongnhat1975_b4",
+   "who": "hoa_cau",
+   "unlock": [
+    "c26_hoa_fiction"
+   ],
+   "text": {
+    "vi": "Cháu là Hòa, con của một người thợ cầu. Sau chiến tranh nhiều cầu đường bị hư hỏng. Cháu muốn giúp nối lại con đường về nhà!",
+    "en": "I am Hoa, the child of a bridge builder. After the war many roads and bridges were damaged. I want to help reconnect the road home!"
+   }
+  },
+  {
+   "art": "ep26_thongnhat1975_b5",
+   "who": "ong_su",
+   "text": {
+    "vi": "Nhiệm vụ của em: giữ vững chiếc cầu trước những đợt sạt lở để con đường thông suốt. Đây là phép ẩn dụ của trò chơi, không phải một trận đánh!",
+    "en": "Your mission: hold the bridge against landslides so the road stays open. This is a metaphor in the game, not a battle!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep26_thongnhat1975_b6",
+   "who": "ong_su",
+   "unlock": [
+    "c26_consult"
+   ],
+   "text": {
+    "vi": "Từ 15 đến 21/11/1975, Hội nghị hiệp thương chính trị họp ở Sài Gòn và quyết định tổ chức tổng tuyển cử chung để bầu Quốc hội cả nước.",
+    "en": "From 15 to 21 November 1975 a political consultative conference met in Saigon and decided to hold nationwide elections for a single National Assembly."
+   }
+  },
+  {
+   "art": "ep26_thongnhat1975_b7",
+   "who": "ong_su",
+   "unlock": [
+    "c26_election76"
+   ],
+   "text": {
+    "vi": "Ngày 25/4/1976, cả nước bầu Quốc hội chung. Kỳ họp đầu tiên của Quốc hội thống nhất diễn ra từ 24/6 đến 3/7/1976.",
+    "en": "On 25 April 1976 the whole country voted for one National Assembly. Its first session ran from 24 June to 3 July 1976."
+   }
+  },
+  {
+   "art": "ep26_thongnhat1975_b8",
+   "who": "ong_su",
+   "unlock": [
+    "c26_reunify",
+    "c26_hcmcity"
+   ],
+   "text": {
+    "vi": "Ngày 2/7/1976, Quốc hội đặt tên nước là Cộng hòa xã hội chủ nghĩa Việt Nam, thủ đô là Hà Nội, quốc kỳ cờ đỏ sao vàng, quốc ca Tiến quân ca. Thành phố Sài Gòn–Gia Định được đặt tên là Thành phố Hồ Chí Minh.",
+    "en": "On 2 July 1976 the National Assembly named the country the Socialist Republic of Viet Nam, with Hanoi as capital, the red flag with a yellow star as flag and Tien Quan Ca as anthem. The city of Saigon-Gia Dinh was named Ho Chi Minh City."
+   }
+  },
+  {
+   "art": "ep26_thongnhat1975_b9",
+   "who": "ong_su",
+   "unlock": [
+    "c26_perspectives"
+   ],
+   "text": {
+    "vi": "Ở Việt Nam, 30/4 được gọi là Ngày Giải phóng miền Nam, thống nhất đất nước. Mỗi người, mỗi nơi có cảm xúc và cách gọi khác nhau, nhưng ai cũng mong hòa bình.",
+    "en": "In Viet Nam, 30 April is called the Day of Liberation of the South and National Reunification. Different people and places feel and speak about it differently, but everyone hopes for peace."
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Chiến dịch Tây Nguyên (4–24/3/1975) mở màn cuộc Tổng tiến công và nổi dậy mùa xuân 1975; trận Buôn Ma Thuột bắt đầu ngày 10/3.",
+   "en": "The Central Highlands campaign (4-24 March 1975) opened the Spring 1975 offensive; the battle of Buon Ma Thuot began on 10 March."
+  },
+  {
+   "vi": "Chiến dịch Hồ Chí Minh bắt đầu ngày 26/4; trưa 30/4/1975 chiến tranh kết thúc.",
+   "en": "The Ho Chi Minh Campaign began on 26 April; the war ended at midday on 30 April 1975."
+  },
+  {
+   "vi": "Ngày 2/7/1976, Quốc hội thống nhất đặt tên nước là Cộng hòa xã hội chủ nghĩa Việt Nam, thủ đô Hà Nội.",
+   "en": "On 2 July 1976 the unified National Assembly named the country the Socialist Republic of Viet Nam, with Hanoi as capital."
+  },
+  {
+   "vi": "Nhân vật Hòa là hư cấu; màn chơi là phép ẩn dụ. Mỗi người có cách nhìn khác nhau về ngày 30/4.",
+   "en": "The character Hoa is fiction; the level is a metaphor. People view 30 April in different ways."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Chiếc cầu ở giữa, đừng để đá sạt lở chạm vào nó.",
+   "en": "The bridge is in the middle, do not let landslide rocks reach it."
+  },
+  {
+   "vi": "Dọn những mảng đất nhỏ trước khi trận sạt lở lớn xuống.",
+   "en": "Clear the small slides before the great landslide comes."
+  },
+  {
+   "vi": "Luôn quay lại gần chiếc cầu để bảo vệ nó.",
+   "en": "Keep returning close to the bridge to protect it."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "hoa_cau",
+    "name": {
+     "vi": "Hòa",
+     "en": "Hoa"
+    },
+    "text": {
+     "vi": "Đất đá đang sạt xuống, giữ cầu nhé!",
+     "en": "Earth and rocks are sliding down, protect the bridge!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Trận sạt lở lớn đang tới. Giữ vững chiếc cầu!",
+     "en": "The great landslide is coming. Hold the bridge steady!"
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "hoa_cau",
+    "name": {
+     "vi": "Hòa",
+     "en": "Hoa"
+    },
+    "text": {
+     "vi": "Cầu vẫn đứng vững! Cố thêm chút nữa!",
+     "en": "The bridge still stands! Just a bit more!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Con đường đã thông. Chúc mừng em!",
+     "en": "The road is open. Well done!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Đợt sạt lở lớn đã qua, chiếc cầu vẫn vững.",
+    "en": "The great landslide has passed and the bridge still stands."
+   },
+   "codex": "c26_reunify"
+  }
+ },
+ "codex": [
+  {
+   "id": "c26_background",
+   "kind": "true",
+   "title": {
+    "vi": "Mùa xuân 1975",
+    "en": "Spring 1975"
+   },
+   "body": {
+    "vi": "Cuộc Tổng tiến công và nổi dậy mùa xuân 1975 gồm ba chiến dịch lớn, mở đầu bằng chiến dịch Tây Nguyên và kết thúc bằng chiến dịch Hồ Chí Minh.",
+    "en": "The General Offensive and Uprising of spring 1975 included three major campaigns, opening with the Central Highlands campaign and ending with the Ho Chi Minh Campaign."
+   },
+   "source": "dtn.haui.edu.vn; Wikipedia: 1975 spring offensive",
+   "vocab": [
+    {
+     "en": "offensive",
+     "vi": "cuộc tiến công"
+    },
+    {
+     "en": "uprising",
+     "vi": "cuộc nổi dậy"
+    }
+   ]
+  },
+  {
+   "id": "c26_tay_nguyen",
+   "kind": "true",
+   "title": {
+    "vi": "Chiến dịch Tây Nguyên",
+    "en": "The Central Highlands campaign"
+   },
+   "body": {
+    "vi": "Chiến dịch Tây Nguyên kéo dài từ 4 đến 24/3/1975. Trận Buôn Ma Thuột bắt đầu ngày 10/3. Các nguồn tiếng Anh ghi ngày thành phố này bị chiếm khác nhau, nên game chỉ nêu ngày bắt đầu trận.",
+    "en": "The Central Highlands campaign ran from 4 to 24 March 1975. The battle of Buon Ma Thuot began on 10 March. English sources give different dates for the city's capture, so the game states only the start date."
+   },
+   "source": "dtn.haui.edu.vn; Wikipedia: 1975 spring offensive; Wikipedia: Fall of Saigon",
+   "vocab": [
+    {
+     "en": "highlands",
+     "vi": "cao nguyên"
+    },
+    {
+     "en": "campaign",
+     "vi": "chiến dịch"
+    }
+   ]
+  },
+  {
+   "id": "c26_hcm_campaign",
+   "kind": "true",
+   "title": {
+    "vi": "Chiến dịch Hồ Chí Minh",
+    "en": "The Ho Chi Minh Campaign"
+   },
+   "body": {
+    "vi": "Ngày 14/4/1975 Bộ Chính trị đặt tên chiến dịch cuối cùng là Chiến dịch Hồ Chí Minh. Chiến dịch bắt đầu lúc 17 giờ ngày 26/4 và kết thúc ngày 30/4/1975.",
+    "en": "On 14 April 1975 the Politburo named the final campaign the Ho Chi Minh Campaign. It began at 5 pm on 26 April and ended on 30 April 1975."
+   },
+   "source": "baotanglichsu.vn; tulieuvankien.dangcongsan.vn; Wikipedia: Fall of Saigon",
+   "vocab": [
+    {
+     "en": "final",
+     "vi": "cuối cùng"
+    },
+    {
+     "en": "to name",
+     "vi": "đặt tên"
+    }
+   ]
+  },
+  {
+   "id": "c26_apr30",
+   "kind": "true",
+   "title": {
+    "vi": "Ngày 30/4/1975",
+    "en": "30 April 1975"
+   },
+   "body": {
+    "vi": "Buổi trưa ngày 30/4/1975, Tổng thống Dương Văn Minh tuyên bố đầu hàng vô điều kiện (các nguồn ghi 11 giờ 30 hoặc 11 giờ 45). Chiến tranh ở Việt Nam kết thúc, để lại nhiều mất mát cho các gia đình ở cả hai miền.",
+    "en": "At midday on 30 April 1975 President Duong Van Minh announced unconditional surrender (sources say 11:30 or 11:45 am). The war in Viet Nam ended, leaving many families on both sides with losses."
+   },
+   "source": "vi.wikipedia.org: Sự kiện 30 tháng 4 năm 1975; baotanglichsu.vn; Wikipedia: Fall of Saigon; Britannica",
+   "vocab": [
+    {
+     "en": "surrender",
+     "vi": "đầu hàng"
+    },
+    {
+     "en": "peace",
+     "vi": "hòa bình"
+    }
+   ]
+  },
+  {
+   "id": "c26_consult",
+   "kind": "true",
+   "title": {
+    "vi": "Hội nghị hiệp thương 1975",
+    "en": "The 1975 consultative conference"
+   },
+   "body": {
+    "vi": "Từ 15 đến 21/11/1975, Hội nghị hiệp thương chính trị họp ở Sài Gòn–Gia Định và quyết định tổng tuyển cử bầu Quốc hội chung của cả nước.",
+    "en": "From 15 to 21 November 1975 the political consultative conference met in Saigon-Gia Dinh and decided on nationwide elections for one National Assembly."
+   },
+   "source": "chinhphu.vn (Chính phủ nhiệm kỳ Quốc hội khóa VI)",
+   "vocab": [
+    {
+     "en": "conference",
+     "vi": "hội nghị"
+    },
+    {
+     "en": "to decide",
+     "vi": "quyết định"
+    }
+   ]
+  },
+  {
+   "id": "c26_election76",
+   "kind": "true",
+   "title": {
+    "vi": "Tổng tuyển cử 25/4/1976",
+    "en": "The 25 April 1976 election"
+   },
+   "body": {
+    "vi": "Ngày 25/4/1976, cả nước tổ chức tổng tuyển cử. Quốc hội khóa VI họp kỳ đầu tiên từ 24/6 đến 3/7/1976.",
+    "en": "On 25 April 1976 the whole country held a general election. The 6th National Assembly held its first session from 24 June to 3 July 1976."
+   },
+   "source": "chinhphu.vn; daibieunhandan.vn; hatinh.gov.vn",
+   "vocab": [
+    {
+     "en": "election",
+     "vi": "cuộc bầu cử"
+    },
+    {
+     "en": "assembly",
+     "vi": "quốc hội, hội đồng"
+    }
+   ]
+  },
+  {
+   "id": "c26_reunify",
+   "kind": "true",
+   "title": {
+    "vi": "Thống nhất đất nước 2/7/1976",
+    "en": "Reunification, 2 July 1976"
+   },
+   "body": {
+    "vi": "Ngày 2/7/1976, Quốc hội thông qua nghị quyết đặt tên nước là Cộng hòa xã hội chủ nghĩa Việt Nam, thủ đô Hà Nội, quốc kỳ cờ đỏ sao vàng, quốc ca Tiến quân ca.",
+    "en": "On 2 July 1976 the National Assembly passed a resolution naming the country the Socialist Republic of Viet Nam, with Hanoi as capital, the red flag with a yellow star and Tien Quan Ca as anthem."
+   },
+   "source": "chinhphu.vn; daibieunhandan.vn; Wikipedia: Fall of Saigon",
+   "vocab": [
+    {
+     "en": "reunification",
+     "vi": "thống nhất đất nước"
+    },
+    {
+     "en": "capital",
+     "vi": "thủ đô"
+    }
+   ]
+  },
+  {
+   "id": "c26_hcmcity",
+   "kind": "true",
+   "title": {
+    "vi": "Thành phố Hồ Chí Minh",
+    "en": "Ho Chi Minh City"
+   },
+   "body": {
+    "vi": "Cùng ngày 2/7/1976, Quốc hội đặt tên thành phố Sài Gòn–Gia Định là Thành phố Hồ Chí Minh. Một số nhà nghiên cứu cho rằng đây là việc đặt tên hơn là đổi tên.",
+    "en": "On the same day, 2 July 1976, the National Assembly named the city of Saigon-Gia Dinh Ho Chi Minh City. Some researchers say it was a naming rather than a renaming."
+   },
+   "source": "vov.vn; baovanhoa.vn; lsvn.vn; Wikipedia: Fall of Saigon",
+   "vocab": [
+    {
+     "en": "city",
+     "vi": "thành phố"
+    },
+    {
+     "en": "to name",
+     "vi": "đặt tên"
+    }
+   ]
+  },
+  {
+   "id": "c26_perspectives",
+   "kind": "legend",
+   "title": {
+    "vi": "Cách gọi và cách nhìn ngày 30/4",
+    "en": "Names and views of 30 April"
+   },
+   "body": {
+    "vi": "Ở Việt Nam, 30/4 là Ngày Giải phóng miền Nam, thống nhất đất nước. Tài liệu nước ngoài thường gọi là Fall of Saigon. Nhiều người có cảm xúc và cách nhìn khác nhau về ngày này.",
+    "en": "In Viet Nam, 30 April is the Day of Liberation of the South and National Reunification. Foreign sources often call it the Fall of Saigon. Many people feel and think about this day in different ways."
+   },
+   "source": "Wikipedia: Fall of Saigon; Britannica: Fall of Saigon; baotanglichsu.vn",
+   "vocab": [
+    {
+     "en": "perspective",
+     "vi": "cách nhìn"
+    },
+    {
+     "en": "liberation",
+     "vi": "sự giải phóng"
+    }
+   ]
+  },
+  {
+   "id": "c26_hoa_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Hòa, cậu bé thợ cầu",
+    "en": "Hoa, the bridge builder's child"
+   },
+   "body": {
+    "vi": "Hòa là nhân vật do trò chơi tạo ra. Hòa không có trong sử sách, các lời thoại của Hòa là hư cấu. Chiếc cầu và các đợt sạt lở trong màn chơi là phép ẩn dụ.",
+    "en": "Hoa is a character created by the game. He is not in the history books, and his lines are fiction. The bridge and landslides in the level are a metaphor."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "bridge",
+     "vi": "cầu"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q26_01",
+   "topic": "ep26_thongnhat1975",
+   "q": {
+    "vi": "Chiến tranh ở Việt Nam kết thúc vào ngày nào?",
+    "en": "On what date did the war in Viet Nam end?"
+   },
+   "choices": [
+    {
+     "vi": "2/9/1945",
+     "en": "2 September 1945"
+    },
+    {
+     "vi": "30/4/1975",
+     "en": "30 April 1975"
+    },
+    {
+     "vi": "7/5/1954",
+     "en": "7 May 1954"
+    },
+    {
+     "vi": "2/7/1976",
+     "en": "2 July 1976"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Trưa 30/4/1975, Tổng thống Dương Văn Minh tuyên bố đầu hàng.",
+    "en": "At midday on 30 April 1975 President Duong Van Minh announced surrender."
+   }
+  },
+  {
+   "id": "q26_02",
+   "topic": "ep26_thongnhat1975",
+   "q": {
+    "vi": "Chiến dịch cuối cùng của cuộc Tổng tiến công mùa xuân 1975 mang tên gì?",
+    "en": "What was the final campaign of the Spring 1975 offensive called?"
+   },
+   "choices": [
+    {
+     "vi": "Chiến dịch Hồ Chí Minh",
+     "en": "The Ho Chi Minh Campaign"
+    },
+    {
+     "vi": "Chiến dịch Điện Biên Phủ",
+     "en": "The Dien Bien Phu campaign"
+    },
+    {
+     "vi": "Chiến dịch Bạch Đằng",
+     "en": "The Bach Dang campaign"
+    },
+    {
+     "vi": "Chiến dịch Đà Nẵng",
+     "en": "The Da Nang campaign"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Tên được đặt ngày 14/4 và chiến dịch bắt đầu ngày 26/4.",
+    "en": "The name was set on 14 April and the campaign began on 26 April."
+   }
+  },
+  {
+   "id": "q26_03",
+   "topic": "ep26_thongnhat1975",
+   "q": {
+    "vi": "Cuộc Tổng tiến công mùa xuân 1975 mở màn bằng chiến dịch nào?",
+    "en": "Which campaign opened the Spring 1975 offensive?"
+   },
+   "choices": [
+    {
+     "vi": "Chiến dịch Việt Bắc",
+     "en": "The Viet Bac campaign"
+    },
+    {
+     "vi": "Chiến dịch Hà Nội",
+     "en": "The Hanoi campaign"
+    },
+    {
+     "vi": "Chiến dịch Tây Nguyên",
+     "en": "The Central Highlands campaign"
+    },
+    {
+     "vi": "Chiến dịch Huế",
+     "en": "The Hue campaign"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Chiến dịch Tây Nguyên kéo dài từ 4 đến 24/3/1975.",
+    "en": "The Central Highlands campaign ran from 4 to 24 March 1975."
+   }
+  },
+  {
+   "id": "q26_04",
+   "topic": "ep26_thongnhat1975",
+   "q": {
+    "vi": "Ngày 2/7/1976 Quốc hội đặt tên nước là gì?",
+    "en": "What name did the National Assembly give the country on 2 July 1976?"
+   },
+   "choices": [
+    {
+     "vi": "Đại Việt",
+     "en": "Dai Viet"
+    },
+    {
+     "vi": "Đại Nam",
+     "en": "Dai Nam"
+    },
+    {
+     "vi": "Vạn Xuân",
+     "en": "Van Xuan"
+    },
+    {
+     "vi": "Cộng hòa xã hội chủ nghĩa Việt Nam",
+     "en": "The Socialist Republic of Viet Nam"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Cùng ngày, Hà Nội được xác định là thủ đô.",
+    "en": "On the same day Hanoi was confirmed as the capital."
+   }
+  },
+  {
+   "id": "q26_05",
+   "topic": "ep26_thongnhat1975",
+   "q": {
+    "vi": "Thủ đô của nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành phố nào?",
+    "en": "Which city is the capital of the Socialist Republic of Viet Nam?"
+   },
+   "choices": [
+    {
+     "vi": "Huế",
+     "en": "Hue"
+    },
+    {
+     "vi": "Hà Nội",
+     "en": "Hanoi"
+    },
+    {
+     "vi": "Đà Nẵng",
+     "en": "Da Nang"
+    },
+    {
+     "vi": "Thành phố Hồ Chí Minh",
+     "en": "Ho Chi Minh City"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Hà Nội được xác định là thủ đô ngày 2/7/1976.",
+    "en": "Hanoi was confirmed as the capital on 2 July 1976."
+   }
+  },
+  {
+   "id": "q26_06",
+   "topic": "ep26_thongnhat1975",
+   "q": {
+    "vi": "Thành phố Sài Gòn–Gia Định được đặt tên mới là gì vào ngày 2/7/1976?",
+    "en": "What new name was given to Saigon-Gia Dinh on 2 July 1976?"
+   },
+   "choices": [
+    {
+     "vi": "Thành phố Hồ Chí Minh",
+     "en": "Ho Chi Minh City"
+    },
+    {
+     "vi": "Thành phố Huế",
+     "en": "Hue City"
+    },
+    {
+     "vi": "Thành phố Hải Phòng",
+     "en": "Hai Phong City"
+    },
+    {
+     "vi": "Thành phố Cần Thơ",
+     "en": "Can Tho City"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Quốc hội đặt tên này cùng ngày đặt tên nước.",
+    "en": "The Assembly set this name on the same day as the country's name."
+   }
+  },
+  {
+   "id": "q26_07",
+   "topic": "ep26_thongnhat1975",
+   "q": {
+    "vi": "'Reunification' trong tiếng Việt là gì?",
+    "en": "What is 'reunification' in Vietnamese?"
+   },
+   "choices": [
+    {
+     "vi": "Chia cắt",
+     "en": "Chia cat (dividing)"
+    },
+    {
+     "vi": "Di dân",
+     "en": "Di dan (migration)"
+    },
+    {
+     "vi": "Thống nhất đất nước",
+     "en": "Thong nhat dat nuoc (bringing a country together again)"
+    },
+    {
+     "vi": "Mất mùa",
+     "en": "Mat mua (crop failure)"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Re- nghĩa là lại, unification nghĩa là hợp nhất.",
+    "en": "Re- means again and unification means joining as one."
+   }
+  },
+  {
+   "id": "q26_08",
+   "topic": "ep26_thongnhat1975",
+   "q": {
+    "vi": "Từ nào có nghĩa là 'hòa bình'?",
+    "en": "Which word means 'hoa binh'?"
+   },
+   "choices": [
+    {
+     "vi": "Border",
+     "en": "Border"
+    },
+    {
+     "vi": "Peace",
+     "en": "Peace"
+    },
+    {
+     "vi": "Storm",
+     "en": "Storm"
+    },
+    {
+     "vi": "Treaty",
+     "en": "Treaty"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Peace là trạng thái không có chiến tranh.",
+    "en": "Peace is the state of no war."
+   }
+  }
+ ]
+}

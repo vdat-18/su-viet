@@ -1,0 +1,752 @@
+{
+ "id": "ep12_dinhbolinh",
+ "status": "draft",
+ "era": {
+  "vi": "Thời Đinh – Tiền Lê",
+  "en": "The Dinh and Early Le Dynasties"
+ },
+ "year": {
+  "vi": "Khoảng 965–968",
+  "en": "c. 965–968"
+ },
+ "title": {
+  "vi": "Dẹp loạn 12 sứ quân",
+  "en": "Ending the Twelve Warlords"
+ },
+ "blurb": {
+  "vi": "Sau khi Ngô Quyền mất, đất nước chia rẽ giữa nhiều thủ lĩnh gọi là sứ quân. Đinh Bộ Lĩnh từ Hoa Lư dẹp loạn, năm 968 lên ngôi hoàng đế và đặt tên nước là Đại Cồ Việt.",
+  "en": "After Ngo Quyen died, the land split among many local lords called su quan. Dinh Bo Linh set out from Hoa Lu, ended the chaos, and in 968 became emperor of Dai Co Viet."
+ },
+ "objective": {
+  "vi": "Công phá thành của một sứ quân và đánh bại tướng giữ thành!",
+  "en": "Storm a warlord's fortress and defeat its commander!"
+ },
+ "art": {
+  "bg": "ep12_dinhbolinh_bg",
+  "card": "ep12_dinhbolinh_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "boss",
+  "modifier": "none",
+  "faction_color": "#7a3a1a",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 1,
+    "heavy": 0
+   },
+   {
+    "light": 4,
+    "archer": 2,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Đỗ Cảnh Thạc (sứ quân)",
+    "en": "Do Canh Thac (warlord)"
+   },
+   "hp": 600,
+   "escort": {
+    "light": 2,
+    "heavy": 1
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep12_dinhbolinh_b1",
+   "who": "ong_su",
+   "text": {
+    "vi": "Năm 944 Ngô Quyền mất. Dương Tam Kha cướp ngôi, rồi triều đình nhà Ngô ngày càng yếu. Nhiều thủ lĩnh địa phương chiếm giữ từng vùng và gọi mình là sứ quân.",
+    "en": "In 944 Ngo Quyen died. Duong Tam Kha seized the throne and the Ngo court grew ever weaker. Many local leaders took control of their regions and called themselves su quan."
+   },
+   "unlock": [
+    "c12_background",
+    "c12_su_quan"
+   ]
+  },
+  {
+   "art": "ep12_dinhbolinh_b2",
+   "who": "ong_su",
+   "text": {
+    "vi": "Đinh Bộ Lĩnh quê ở vùng Đại Hoàng, Hoa Lư, nay thuộc Ninh Bình. Cha ông là Đinh Công Trứ từng làm thứ sử Hoan Châu. Ông có những người bạn đồng hành như Nguyễn Bặc và Đinh Điền.",
+    "en": "Dinh Bo Linh came from the Dai Hoang area of Hoa Lu, now in Ninh Binh. His father Dinh Cong Tru had been governor of Hoan Chau. He had companions such as Nguyen Bac and Dinh Dien."
+   },
+   "unlock": [
+    "c12_dinh_bo_linh"
+   ]
+  },
+  {
+   "art": "ep12_dinhbolinh_b3",
+   "who": "ong_su",
+   "text": {
+    "vi": "Dân gian kể rằng hồi nhỏ ông cùng trẻ chăn trâu lấy bông lau làm cờ để tập trận. Đây là truyền thuyết thú vị, nhưng chưa phải chuyện chắc chắn trong sử sách.",
+    "en": "Folk tales say that as a boy he played at war with cowherd friends, using reed flowers as banners. It is a charming legend, but not firm history."
+   },
+   "unlock": [
+    "c12_legend_co_lau"
+   ]
+  },
+  {
+   "art": "ep12_dinhbolinh_b4",
+   "who": "lau",
+   "text": {
+    "vi": "Cháu là Lau, con nhà làm ruộng ở Hoa Lư. Cháu biết đường mòn qua núi đá. Cháu xin dẫn đường!",
+    "en": "I am Lau, a farmer's child from Hoa Lu. I know the mountain paths through the rocks. Let me guide you!"
+   },
+   "unlock": [
+    "c12_fiction"
+   ]
+  },
+  {
+   "art": "ep12_dinhbolinh_b5",
+   "who": "ong_su",
+   "text": {
+    "vi": "Đinh Bộ Lĩnh không chỉ dùng sức mạnh. Ông dùng cả thuyết phục và liên minh. Một số sứ quân như Trần Lãm, Phạm Bạch Hổ, Ngô Xương Xí đã theo ông.",
+    "en": "Dinh Bo Linh did not rely on force alone. He used persuasion and alliances too. Some warlords, such as Tran Lam, Pham Bach Ho and Ngo Xuong Xi, joined him."
+   },
+   "unlock": [
+    "c12_method"
+   ]
+  },
+  {
+   "art": "ep12_dinhbolinh_b6",
+   "who": "ong_su",
+   "text": {
+    "vi": "Đến lượt em! Hãy công phá thành của một sứ quân và hạ tướng giữ thành. Chúc em may mắn!",
+    "en": "Your turn! Storm a warlord's fortress and defeat its commander. Good luck!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep12_dinhbolinh_b7",
+   "who": "ong_su",
+   "text": {
+    "vi": "Đến năm 968, các sứ quân đã bị đánh bại hoặc quy phục, nước nhà được thống nhất. Đinh Bộ Lĩnh được tôn là Vạn Thắng Vương, nghĩa là vua muôn trận thắng.",
+    "en": "By 968 the warlords had been defeated or had submitted, and the country was united. Dinh Bo Linh was honoured as Van Thang Vuong, meaning 'King of Ten Thousand Victories'."
+   },
+   "unlock": [
+    "c12_968"
+   ]
+  },
+  {
+   "art": "ep12_dinhbolinh_b8",
+   "who": "ong_su",
+   "text": {
+    "vi": "Cũng năm 968, ông lên ngôi hoàng đế, sử gọi là Đinh Tiên Hoàng. Ông đặt tên nước là Đại Cồ Việt và chọn Hoa Lư, nơi có nhiều núi đá, làm kinh đô.",
+    "en": "In the same year, 968, he became emperor, known as Dinh Tien Hoang. He named the state Dai Co Viet and chose Hoa Lu, a place with many rocky mountains, as the capital."
+   },
+   "unlock": [
+    "c12_hoa_lu"
+   ]
+  },
+  {
+   "art": "ep12_dinhbolinh_b9",
+   "who": "ong_su",
+   "text": {
+    "vi": "Năm 970, ông đặt niên hiệu Thái Bình và cho đúc tiền Thái Bình hưng bảo, một dấu hiệu cho thấy nước ta tự chủ.",
+    "en": "In 970 he adopted the era name Thai Binh and had Thai Binh hung bao coins minted, a sign of the country's independence."
+   },
+   "unlock": [
+    "c12_thai_binh"
+   ]
+  },
+  {
+   "art": "ep12_dinhbolinh_b10",
+   "who": "ong_su",
+   "text": {
+    "vi": "Có sách chép ông đặt vạc dầu và cũi hổ để răn kẻ phạm tội. Đó là chuyện còn đáng ngờ, nên em hãy xem thẻ truyền thuyết nhé!",
+    "en": "Some books say he put a cauldron of oil and a tiger cage in the courtyard to warn wrongdoers. That story is doubtful, so check the legend card!"
+   },
+   "unlock": [
+    "c12_legend_vac_dau"
+   ]
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Sau năm 944, đất nước chia rẽ giữa nhiều sứ quân, thường gọi là loạn 12 sứ quân.",
+   "en": "After 944 the land split among many warlords, usually called the Twelve Warlords period."
+  },
+  {
+   "vi": "Đinh Bộ Lĩnh dùng cả đánh lẫn thuyết phục để thống nhất đất nước vào năm 968.",
+   "en": "Dinh Bo Linh used both force and persuasion to unite the country in 968."
+  },
+  {
+   "vi": "Năm 968 ông lên ngôi, đặt tên nước là Đại Cồ Việt, đóng đô ở Hoa Lư.",
+   "en": "In 968 he became emperor, named the state Dai Co Viet and made Hoa Lu his capital."
+  },
+  {
+   "vi": "Lau và cảnh công thành trong game là hư cấu; cờ lau và vạc dầu là truyền thuyết hoặc chuyện chưa chắc.",
+   "en": "Lau and the fortress fight in the game are fiction; the reed banners and the oil cauldron are legends or doubtful tales."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Đội hình gần nhau sẽ an toàn hơn khi tiến lên thành.",
+   "en": "A close formation is safer when advancing on the fortress."
+  },
+  {
+   "vi": "Cung thủ trên tường bắn rất đau. Hạ chúng trước.",
+   "en": "Archers on the wall hurt a lot. Take them out first."
+  },
+  {
+   "vi": "Lính nặng chậm nhưng chắc. Đừng để chúng bao vây em.",
+   "en": "Heavy troops are slow but tough. Do not let them surround you."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "lau",
+    "name": {
+     "vi": "Lau",
+     "en": "Lau"
+    },
+    "text": {
+     "vi": "Bên kia núi có động tĩnh! Chuẩn bị nào!",
+     "en": "Something is stirring beyond the hill! Get ready!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The Historian"
+    },
+    "text": {
+     "vi": "Tướng giữ thành của một sứ quân bước ra chặn đường.",
+     "en": "A warlord's fortress commander steps out to block the way."
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "lau",
+    "name": {
+     "vi": "Lau",
+     "en": "Lau"
+    },
+    "text": {
+     "vi": "Hắn lung lay rồi! Đừng dừng lại!",
+     "en": "He is wobbling! Do not stop!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The Historian"
+    },
+    "text": {
+     "vi": "Thành đã hạ! Đất nước thêm một bước tiến tới thống nhất!",
+     "en": "The fortress has fallen! The country is one step closer to unity!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Tướng giữ thành của sứ quân đã bị đánh bại (trong game).",
+    "en": "The warlord's commander has been defeated (in the game)."
+   },
+   "codex": "c12_method"
+  }
+ },
+ "codex": [
+  {
+   "id": "c12_background",
+   "kind": "true",
+   "title": {
+    "vi": "Sau Ngô Quyền",
+    "en": "After Ngo Quyen"
+   },
+   "body": {
+    "vi": "Ngô Quyền mất năm 944, Dương Tam Kha cướp ngôi và giữ ngôi đến khoảng năm 950. Triều Ngô yếu dần, quyền lực cát cứ nổi lên. Một số sách tính loạn từ 944, số khác tính từ khoảng 965.",
+    "en": "Ngo Quyen died in 944 and Duong Tam Kha seized the throne until about 950. The Ngo court weakened and regional power-holders rose. Some books count the chaos from 944, others from about 965."
+   },
+   "source": "Wikipedia vi: Loạn 12 sứ quân; Wikipedia en: Anarchy of the 12 Warlords",
+   "vocab": [
+    {
+     "en": "to seize",
+     "vi": "chiếm lấy"
+    },
+    {
+     "en": "regional",
+     "vi": "thuộc địa phương"
+    }
+   ]
+  },
+  {
+   "id": "c12_su_quan",
+   "kind": "true",
+   "title": {
+    "vi": "Mười hai sứ quân",
+    "en": "The Twelve Warlords"
+   },
+   "body": {
+    "vi": "Sứ quân là các thủ lĩnh địa phương chiếm giữ từng vùng như Đỗ Cảnh Thạc, Kiều Công Hãn, Ngô Xương Xí, Phạm Bạch Hổ, Trần Lãm. Con số 12 là cách gọi chung, có sách cho rằng không đúng cho mọi thời điểm.",
+    "en": "Su quan were local leaders holding their own regions, such as Do Canh Thac, Kieu Cong Han, Ngo Xuong Xi, Pham Bach Ho and Tran Lam. The number 12 is a common label; some books say it did not hold at every moment."
+   },
+   "source": "Wikipedia vi: Loạn 12 sứ quân; Wikipedia en: Anarchy of the 12 Warlords",
+   "vocab": [
+    {
+     "en": "warlord",
+     "vi": "sứ quân"
+    },
+    {
+     "en": "fortress",
+     "vi": "thành lũy"
+    }
+   ]
+  },
+  {
+   "id": "c12_dinh_bo_linh",
+   "kind": "true",
+   "title": {
+    "vi": "Đinh Bộ Lĩnh",
+    "en": "Dinh Bo Linh"
+   },
+   "body": {
+    "vi": "Đinh Bộ Lĩnh sinh năm 924 ở vùng Đại Hoàng, Hoa Lư. Cha là Đinh Công Trứ. Ông cùng Nguyễn Bặc, Đinh Điền và những người khác xây dựng lực lượng, rồi dẹp các sứ quân.",
+    "en": "Dinh Bo Linh was born in 924 in the Dai Hoang area of Hoa Lu. His father was Dinh Cong Tru. With Nguyen Bac, Dinh Dien and others he built up his forces and then defeated the warlords."
+   },
+   "source": "Wikipedia vi: Đinh Tiên Hoàng; VnExpress",
+   "vocab": [
+    {
+     "en": "companion",
+     "vi": "người bạn đồng hành"
+    },
+    {
+     "en": "to build up",
+     "vi": "xây dựng"
+    }
+   ]
+  },
+  {
+   "id": "c12_method",
+   "kind": "true",
+   "title": {
+    "vi": "Đánh và thuyết phục",
+    "en": "Force and persuasion"
+   },
+   "body": {
+    "vi": "Đinh Bộ Lĩnh vừa đánh vừa lôi kéo: Trần Lãm ở Bố Hải Khẩu liên kết với ông; Phạm Bạch Hổ và Ngô Xương Xí sau này theo ông. Ông cũng đánh những thành khó như thành của Đỗ Cảnh Thạc.",
+    "en": "Dinh Bo Linh both fought and recruited: Tran Lam at Bo Hai Khau joined forces with him; Pham Bach Ho and Ngo Xuong Xi later followed him. He also fought hard fortresses such as that of Do Canh Thac."
+   },
+   "source": "Wikipedia vi: Loạn 12 sứ quân; Wikipedia en: Anarchy of the 12 Warlords",
+   "vocab": [
+    {
+     "en": "persuasion",
+     "vi": "sự thuyết phục"
+    },
+    {
+     "en": "alliance",
+     "vi": "liên minh"
+    }
+   ]
+  },
+  {
+   "id": "c12_968",
+   "kind": "true",
+   "title": {
+    "vi": "Năm 968",
+    "en": "The year 968"
+   },
+   "body": {
+    "vi": "Năm 968 loạn chấm dứt, Đinh Bộ Lĩnh được tôn là Vạn Thắng Vương. Cũng năm đó ông lên ngôi, hiệu Đinh Tiên Hoàng, lập triều Đinh, đặt tên nước là Đại Cồ Việt, nghĩa là nước Việt lớn.",
+    "en": "In 968 the chaos ended and Dinh Bo Linh was honoured as Van Thang Vuong. The same year he became emperor, Dinh Tien Hoang, founded the Dinh dynasty, and named the state Dai Co Viet, 'Great Viet'."
+   },
+   "source": "Wikipedia vi: Đinh Tiên Hoàng, Loạn 12 sứ quân; VnExpress; Wikipedia en: Đinh dynasty",
+   "vocab": [
+    {
+     "en": "united",
+     "vi": "thống nhất"
+    },
+    {
+     "en": "dynasty",
+     "vi": "triều đại"
+    }
+   ]
+  },
+  {
+   "id": "c12_thai_binh",
+   "kind": "true",
+   "title": {
+    "vi": "Niên hiệu Thái Bình",
+    "en": "The Thai Binh era"
+   },
+   "body": {
+    "vi": "Năm 970 Đinh Tiên Hoàng đặt niên hiệu Thái Bình và cho đúc tiền Thái Bình hưng bảo. Dùng niên hiệu riêng và đúc tiền riêng cho thấy nước ta muốn tự chủ.",
+    "en": "In 970 Dinh Tien Hoang adopted the era name Thai Binh and minted Thai Binh hung bao coins. Having his own era name and coins showed the country's wish for self-rule."
+   },
+   "source": "Wikipedia vi: Đinh Tiên Hoàng; VnExpress",
+   "vocab": [
+    {
+     "en": "coin",
+     "vi": "đồng tiền"
+    },
+    {
+     "en": "era name",
+     "vi": "niên hiệu"
+    }
+   ]
+  },
+  {
+   "id": "c12_hoa_lu",
+   "kind": "true",
+   "title": {
+    "vi": "Kinh đô Hoa Lư",
+    "en": "The capital Hoa Lu"
+   },
+   "body": {
+    "vi": "Hoa Lư thuộc Ninh Bình, có nhiều núi đá vôi. Đây là căn cứ đầu tiên của Đinh Bộ Lĩnh. Khi làm vua, ông đặt kinh đô ở đó và cho xây thành, hào, cung điện.",
+    "en": "Hoa Lu is in Ninh Binh, with many limestone mountains. It was Dinh Bo Linh's first base. As emperor he made it his capital and built walls, moats and palaces."
+   },
+   "source": "VnExpress; Wikipedia en: Hoa Lư Ancient Capital; Wikipedia vi: Đinh Tiên Hoàng",
+   "vocab": [
+    {
+     "en": "limestone",
+     "vi": "đá vôi"
+    },
+    {
+     "en": "moat",
+     "vi": "hào nước"
+    }
+   ]
+  },
+  {
+   "id": "c12_legend_co_lau",
+   "kind": "legend",
+   "title": {
+    "vi": "Cờ lau tập trận",
+    "en": "Reed banners at play"
+   },
+   "body": {
+    "vi": "Truyền thuyết kể Đinh Bộ Lĩnh hồi nhỏ chăn trâu, cùng bạn lấy bông lau làm cờ, đóng giả quân lính và rước ông trên kiệu. Đây là chuyện dân gian, không phải sử liệu chắc chắn.",
+    "en": "Legend says that as a boy he herded buffalo, and with friends used reed flowers as banners, playing soldiers and carrying him on a litter. This is a folk tale, not firm history."
+   },
+   "source": "VnExpress; Wikipedia vi: Đinh Tiên Hoàng (phần truyền thuyết)",
+   "vocab": [
+    {
+     "en": "legend",
+     "vi": "truyền thuyết"
+    },
+    {
+     "en": "banner",
+     "vi": "lá cờ"
+    }
+   ]
+  },
+  {
+   "id": "c12_legend_vac_dau",
+   "kind": "legend",
+   "title": {
+    "vi": "Vạc dầu và cũi hổ",
+    "en": "The oil cauldron and tiger cage"
+   },
+   "body": {
+    "vi": "Một số sử cũ chép ông đặt vạc dầu lớn và cũi hổ ở sân triều để răn người phạm tội. Chuyện này khó kiểm chứng và các nhà nghiên cứu xem rất thận trọng, nên ở đây xếp vào truyền thuyết.",
+    "en": "Some old chronicles say he placed a large oil cauldron and a tiger cage in the court to warn wrongdoers. It is hard to verify and researchers treat it with caution, so it is listed here as a legend."
+   },
+   "source": "Wikipedia vi: Đinh Tiên Hoàng; sử cũ qua nguồn thứ cấp",
+   "vocab": [
+    {
+     "en": "cauldron",
+     "vi": "cái vạc"
+    },
+    {
+     "en": "wrongdoer",
+     "vi": "kẻ phạm tội"
+    }
+   ]
+  },
+  {
+   "id": "c12_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Lau và trận công thành",
+    "en": "Lau and the fortress fight"
+   },
+   "body": {
+    "vi": "Lau là nhân vật do trò chơi tạo ra. Trận công thành trong game chỉ lấy cảm hứng từ chiến dịch dẹp các sứ quân, không phải trận cụ thể. Tên các tướng và sứ quân là có thật.",
+    "en": "Lau is a character created by the game. The fortress fight in the game is only inspired by the campaign against the warlords, not one specific battle. The names of the generals and warlords are real."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "inspired by",
+     "vi": "lấy cảm hứng từ"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q12_01",
+   "topic": "ep12_dinhbolinh",
+   "q": {
+    "vi": "Ai dẹp loạn 12 sứ quân và lên ngôi hoàng đế năm 968?",
+    "en": "Who ended the Twelve Warlords period and became emperor in 968?"
+   },
+   "choices": [
+    {
+     "vi": "Đinh Bộ Lĩnh",
+     "en": "Dinh Bo Linh"
+    },
+    {
+     "vi": "Lê Hoàn",
+     "en": "Le Hoan"
+    },
+    {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    },
+    {
+     "vi": "Lý Công Uẩn",
+     "en": "Ly Cong Uan"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Sau này ông được gọi là Đinh Tiên Hoàng.",
+    "en": "He is later called Dinh Tien Hoang."
+   }
+  },
+  {
+   "id": "q12_02",
+   "topic": "ep12_dinhbolinh",
+   "q": {
+    "vi": "Đinh Bộ Lĩnh lên ngôi vào năm nào?",
+    "en": "In which year did Dinh Bo Linh become emperor?"
+   },
+   "choices": [
+    {
+     "vi": "938",
+     "en": "938"
+    },
+    {
+     "vi": "968",
+     "en": "968"
+    },
+    {
+     "vi": "1010",
+     "en": "1010"
+    },
+    {
+     "vi": "1288",
+     "en": "1288"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "938 là năm Bạch Đằng của Ngô Quyền.",
+    "en": "938 was Ngo Quyen's Bach Dang victory."
+   }
+  },
+  {
+   "id": "q12_03",
+   "topic": "ep12_dinhbolinh",
+   "q": {
+    "vi": "Kinh đô của nước Đại Cồ Việt ở đâu?",
+    "en": "Where was the capital of Dai Co Viet?"
+   },
+   "choices": [
+    {
+     "vi": "Cổ Loa",
+     "en": "Co Loa"
+    },
+    {
+     "vi": "Thăng Long",
+     "en": "Thang Long"
+    },
+    {
+     "vi": "Hoa Lư",
+     "en": "Hoa Lu"
+    },
+    {
+     "vi": "Huế",
+     "en": "Hue"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Hoa Lư nay thuộc Ninh Bình.",
+    "en": "Hoa Lu is now in Ninh Binh."
+   }
+  },
+  {
+   "id": "q12_04",
+   "topic": "ep12_dinhbolinh",
+   "q": {
+    "vi": "'Đại Cồ Việt' có nghĩa là gì?",
+    "en": "What does 'Dai Co Viet' mean?"
+   },
+   "choices": [
+    {
+     "vi": "Nước của sông",
+     "en": "Land of rivers"
+    },
+    {
+     "vi": "Nước muôn xuân",
+     "en": "Land of ten thousand springs"
+    },
+    {
+     "vi": "Nước phương Nam",
+     "en": "The southern land"
+    },
+    {
+     "vi": "Nước Việt lớn",
+     "en": "Great Viet"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Muôn xuân là nghĩa của Vạn Xuân thời Lý Nam Đế.",
+    "en": "'Ten thousand springs' is the meaning of Van Xuan under Ly Nam De."
+   }
+  },
+  {
+   "id": "q12_05",
+   "topic": "ep12_dinhbolinh",
+   "q": {
+    "vi": "Đinh Bộ Lĩnh được tôn là Vạn Thắng Vương có nghĩa là gì?",
+    "en": "What does the title Van Thang Vuong, given to Dinh Bo Linh, mean?"
+   },
+   "choices": [
+    {
+     "vi": "Vua của biển",
+     "en": "King of the sea"
+    },
+    {
+     "vi": "Vua muôn trận thắng",
+     "en": "King of Ten Thousand Victories"
+    },
+    {
+     "vi": "Vua ngàn năm",
+     "en": "King of a thousand years"
+    },
+    {
+     "vi": "Vua của rừng",
+     "en": "King of the forest"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Danh hiệu này gắn với việc thu phục các sứ quân.",
+    "en": "The title is linked to bringing the warlords under control."
+   }
+  },
+  {
+   "id": "q12_06",
+   "topic": "ep12_dinhbolinh",
+   "q": {
+    "vi": "Đinh Bộ Lĩnh thống nhất đất nước bằng cách nào?",
+    "en": "How did Dinh Bo Linh unite the country?"
+   },
+   "choices": [
+    {
+     "vi": "Chỉ dùng cọc ngầm trên sông",
+     "en": "Only with hidden stakes in rivers"
+    },
+    {
+     "vi": "Nhờ quân đội nước ngoài",
+     "en": "With a foreign army"
+    },
+    {
+     "vi": "Bằng cách ngồi chờ",
+     "en": "By waiting and doing nothing"
+    },
+    {
+     "vi": "Vừa đánh vừa thuyết phục, liên minh với một số sứ quân",
+     "en": "By both fighting and persuading, allying with some warlords"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Trần Lãm, Phạm Bạch Hổ và Ngô Xương Xí đều từng theo ông.",
+    "en": "Tran Lam, Pham Bach Ho and Ngo Xuong Xi all came to follow him."
+   }
+  },
+  {
+   "id": "q12_07",
+   "topic": "ep12_dinhbolinh",
+   "q": {
+    "vi": "Câu chuyện nào dưới đây là truyền thuyết, chưa phải sử liệu chắc chắn?",
+    "en": "Which story below is a legend rather than firm history?"
+   },
+   "choices": [
+    {
+     "vi": "Hồi nhỏ ông dùng bông lau làm cờ tập trận",
+     "en": "As a boy he used reed flowers as banners to play at war"
+    },
+    {
+     "vi": "Năm 968 ông lên ngôi hoàng đế",
+     "en": "In 968 he became emperor"
+    },
+    {
+     "vi": "Ông đặt tên nước là Đại Cồ Việt",
+     "en": "He named the state Dai Co Viet"
+    },
+    {
+     "vi": "Năm 970 ông đúc tiền Thái Bình hưng bảo",
+     "en": "In 970 he minted Thai Binh hung bao coins"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Ba điều còn lại được nhiều sách ghi chép là sự kiện lịch sử.",
+    "en": "The other three are recorded by many books as historical events."
+   }
+  },
+  {
+   "id": "q12_08",
+   "topic": "ep12_dinhbolinh",
+   "q": {
+    "vi": "'Warlord' trong tiếng Việt gần nghĩa nhất với từ nào?",
+    "en": "Which Vietnamese word is closest to 'warlord'?"
+   },
+   "choices": [
+    {
+     "vi": "Nhà sư",
+     "en": "A monk"
+    },
+    {
+     "vi": "Sứ quân",
+     "en": "Su quan, a local lord with his own army"
+    },
+    {
+     "vi": "Thợ gốm",
+     "en": "A potter"
+    },
+    {
+     "vi": "Người lái đò",
+     "en": "A ferry pilot"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Các sứ quân chiếm giữ từng vùng và có quân riêng.",
+    "en": "The su quan held their own regions and had their own troops."
+   }
+  }
+ ]
+}

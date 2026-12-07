@@ -1,0 +1,578 @@
+{
+ "game_title": {
+  "vi": "Sử Việt",
+  "en": "Su Viet"
+ },
+ "game_subtitle": {
+  "vi": "Cuốn Sử Ký xuyên thời gian",
+  "en": "The Chronicle Through Time"
+ },
+ "draft_notice": {
+  "vi": "Nội dung đang là bản nháp, chưa được giáo viên/nhà sử học duyệt. Hãy đối chiếu với sách giáo khoa.",
+  "en": "Content is a draft and has not yet been reviewed by teachers or historians. Please check it against your textbook."
+ },
+ "draft_tag": {
+  "vi": "Bản nháp AI",
+  "en": "AI draft"
+ },
+ "btn_play": {
+  "vi": "Bắt đầu",
+  "en": "Start"
+ },
+ "btn_continue": {
+  "vi": "Tiếp tục",
+  "en": "Continue"
+ },
+ "btn_timeline": {
+  "vi": "Dòng thời gian",
+  "en": "Timeline"
+ },
+ "btn_tutor": {
+  "vi": "Hỏi Ông Sử",
+  "en": "Ask Ong Su"
+ },
+ "btn_codex": {
+  "vi": "Sử Ký",
+  "en": "Chronicle"
+ },
+ "btn_vocab": {
+  "vi": "Từ vựng",
+  "en": "Vocabulary"
+ },
+ "btn_settings": {
+  "vi": "Cài đặt",
+  "en": "Settings"
+ },
+ "btn_teacher": {
+  "vi": "Giáo viên",
+  "en": "Teacher"
+ },
+ "btn_shop": {
+  "vi": "Cửa hàng",
+  "en": "Shop"
+ },
+ "btn_back": {
+  "vi": "Quay lại",
+  "en": "Back"
+ },
+ "btn_skip": {
+  "vi": "Bỏ qua",
+  "en": "Skip"
+ },
+ "btn_open": {
+  "vi": "Mở",
+  "en": "Open"
+ },
+ "btn_send": {
+  "vi": "Gửi",
+  "en": "Send"
+ },
+ "btn_test": {
+  "vi": "Thử",
+  "en": "Test"
+ },
+ "btn_reset": {
+  "vi": "Xóa tiến trình",
+  "en": "Reset progress"
+ },
+ "btn_retry": {
+  "vi": "Chơi lại",
+  "en": "Play again"
+ },
+ "btn_resume": {
+  "vi": "Tiếp tục chơi",
+  "en": "Resume"
+ },
+ "btn_quit_run": {
+  "vi": "Về dòng thời gian",
+  "en": "Back to timeline"
+ },
+ "btn_ready": {
+  "vi": "Sẵn sàng!",
+  "en": "Ready!"
+ },
+ "btn_take": {
+  "vi": "Chọn",
+  "en": "Take"
+ },
+ "btn_buy": {
+  "vi": "Mua",
+  "en": "Buy"
+ },
+ "btn_story_play": {
+  "vi": "Nghe kể rồi vào trận",
+  "en": "Hear the story, then play"
+ },
+ "btn_skip_story": {
+  "vi": "Vào trận ngay",
+  "en": "Play now"
+ },
+ "btn_ask_tutor": {
+  "vi": "Hỏi Ông Sử về thẻ này",
+  "en": "Ask Ong Su about this"
+ },
+ "owned": {
+  "vi": "Đã có",
+  "en": "Owned"
+ },
+ "tap_continue": {
+  "vi": "Chạm / Space để tiếp",
+  "en": "Tap / Space to continue"
+ },
+ "reset_done": {
+  "vi": "Đã xóa tiến trình.",
+  "en": "Progress cleared."
+ },
+ "paused": {
+  "vi": "Tạm dừng",
+  "en": "Paused"
+ },
+ "codex_in_timeline": {
+  "vi": "Mở Sử Ký từ dòng thời gian sau trận.",
+  "en": "Open the Chronicle from the timeline after the run."
+ },
+ "new_card": {
+  "vi": "Thẻ Sử Ký mới",
+  "en": "New Chronicle card"
+ },
+ "tip": {
+  "vi": "Học nhanh",
+  "en": "Did you know"
+ },
+ "kind_true": {
+  "vi": "Sử thật",
+  "en": "Historical"
+ },
+ "kind_legend": {
+  "vi": "Truyền thuyết / còn tranh cãi",
+  "en": "Legend / disputed"
+ },
+ "kind_fiction": {
+  "vi": "Hư cấu của game",
+  "en": "Fiction in this game"
+ },
+ "timeline_title": {
+  "vi": "Dòng thời gian lịch sử Việt Nam",
+  "en": "Vietnamese History Timeline"
+ },
+ "locked": {
+  "vi": "Chưa mở",
+  "en": "Locked"
+ },
+ "new": {
+  "vi": "Mới",
+  "en": "New"
+ },
+ "locked_hint": {
+  "vi": "Hoàn thành tập trước để mở tập này.",
+  "en": "Finish the previous episode to unlock this one."
+ },
+ "weapon": {
+  "vi": "Vũ khí",
+  "en": "Weapon"
+ },
+ "w_cung": {
+  "vi": "Cung",
+  "en": "Bow"
+ },
+ "w_giao": {
+  "vi": "Giáo",
+  "en": "Spear"
+ },
+ "w_cheo": {
+  "vi": "Chèo",
+  "en": "Oar"
+ },
+ "heat": {
+  "vi": "Con nước",
+  "en": "Current"
+ },
+ "heat_level": {
+  "vi": "Cấp",
+  "en": "Level"
+ },
+ "hud_hp": {
+  "vi": "Sức khỏe",
+  "en": "Health"
+ },
+ "hud_merit": {
+  "vi": "Công",
+  "en": "Merit"
+ },
+ "hud_stakes": {
+  "vi": "Cọc",
+  "en": "Stakes"
+ },
+ "hud_cycle": {
+  "vi": "Con nước",
+  "en": "Tide"
+ },
+ "wave": {
+  "vi": "Đợt",
+  "en": "Wave"
+ },
+ "phase_prep": {
+  "vi": "NƯỚC KIỆT - đóng cọc!",
+  "en": "LOW TIDE - build the stakes!"
+ },
+ "phase_rise": {
+  "vi": "TRIỀU LÊN - nhử địch!",
+  "en": "TIDE RISING - lure them in!"
+ },
+ "phase_high": {
+  "vi": "TRIỀU CAO",
+  "en": "HIGH TIDE"
+ },
+ "phase_ebb": {
+  "vi": "TRIỀU RÚT - phản công!",
+  "en": "TIDE FALLING - strike!"
+ },
+ "phase_boss": {
+  "vi": "TRẬN QUYẾT CHIẾN",
+  "en": "THE DECISIVE BATTLE"
+ },
+ "hint_prep": {
+  "vi": "Nhấn E / chuột phải để cắm cọc. Cọc sẽ chìm khi nước lên.",
+  "en": "Press E / right-click to plant a stake. Stakes vanish under rising water."
+ },
+ "hint_rise": {
+  "vi": "Dẫn thuyền địch bơi qua bãi cọc đang chìm!",
+  "en": "Lead the enemy boats over the hidden stakes!"
+ },
+ "hint_high": {
+  "vi": "Giữ vững, đừng để địch bắt kịp.",
+  "en": "Hold on, do not let them catch you."
+ },
+ "hint_ebb": {
+  "vi": "Nước rút, thuyền lớn sẽ mắc cọc. Hạ chúng!",
+  "en": "The water drops and big ships get caught. Finish them!"
+ },
+ "hint_waves": {
+  "vi": "WASD di chuyển, chuột bắn, Space lướt.",
+  "en": "WASD move, mouse to shoot, Space to dash."
+ },
+ "hint_water_high": {
+  "vi": "Nước cao quá, không cắm được!",
+  "en": "Water too high to plant!"
+ },
+ "hint_no_stakes": {
+  "vi": "Hết cọc!",
+  "en": "Out of stakes!"
+ },
+ "impaled": {
+  "vi": "Mắc cọc!",
+  "en": "Stuck!"
+ },
+ "boss_rage": {
+  "vi": "Nổi giận!",
+  "en": "Enraged!"
+ },
+ "boss_arrives": {
+  "vi": "Chủ tướng xuất hiện!",
+  "en": "The commander arrives!"
+ },
+ "quiz_title": {
+  "vi": "Câu hỏi",
+  "en": "Question"
+ },
+ "quiz_tide_title": {
+  "vi": "Ông thầy xem nước hỏi",
+  "en": "The tide reader asks"
+ },
+ "quiz_right": {
+  "vi": "Chính xác!",
+  "en": "Correct!"
+ },
+ "quiz_wrong": {
+  "vi": "Chưa đúng.",
+  "en": "Not quite."
+ },
+ "quiz_bonus": {
+  "vi": "Trả lời đúng: +25 máu, +10 công",
+  "en": "Correct: +25 health, +10 merit"
+ },
+ "btn_continue2": {
+  "vi": "Tiếp",
+  "en": "Next"
+ },
+ "choose_upgrade": {
+  "vi": "Chọn một Phúc",
+  "en": "Choose a boon"
+ },
+ "tc_attack": {
+  "vi": "Đánh",
+  "en": "Hit"
+ },
+ "tc_dash": {
+  "vi": "Lướt",
+  "en": "Dash"
+ },
+ "tc_stake": {
+  "vi": "Cọc",
+  "en": "Stake"
+ },
+ "results_win": {
+  "vi": "Chiến thắng!",
+  "en": "Victory!"
+ },
+ "results_lose": {
+  "vi": "Cuốn sách tua lại...",
+  "en": "The book rewinds..."
+ },
+ "res_kills": {
+  "vi": "Hạ địch",
+  "en": "Enemies defeated"
+ },
+ "res_stuck": {
+  "vi": "Địch mắc cọc bị hạ",
+  "en": "Enemies finished on stakes"
+ },
+ "res_quiz": {
+  "vi": "Trả lời đúng",
+  "en": "Correct answers"
+ },
+ "res_time": {
+  "vi": "Thời gian",
+  "en": "Time"
+ },
+ "recap_title": {
+  "vi": "Điều bạn vừa chơi, trong lịch sử",
+  "en": "What you just played, in history"
+ },
+ "tips_title": {
+  "vi": "Mẹo cho lần sau",
+  "en": "Tips for next time"
+ },
+ "codex_unlocked": {
+  "vi": "Thẻ Sử Ký đã mở",
+  "en": "Chronicle cards unlocked"
+ },
+ "codex_title": {
+  "vi": "Sử Ký",
+  "en": "Chronicle"
+ },
+ "codex_hint": {
+  "vi": "thẻ đã mở. Chơi để mở thêm.",
+  "en": "cards unlocked. Play to unlock more."
+ },
+ "codex_empty": {
+  "vi": "Chưa có thẻ nào. Hãy vào trận để mở thẻ đầu tiên.",
+  "en": "No cards yet. Play to unlock the first one."
+ },
+ "source": {
+  "vi": "Nguồn",
+  "en": "Source"
+ },
+ "vocab_title": {
+  "vi": "Từ vựng tiếng Anh",
+  "en": "English words"
+ },
+ "vocab_title2": {
+  "vi": "Luyện từ vựng tiếng Anh",
+  "en": "English Vocabulary Practice"
+ },
+ "vocab_need_more": {
+  "vi": "Mở thêm thẻ Sử Ký để có đủ từ vựng luyện tập (cần ít nhất 4 từ).",
+  "en": "Unlock more Chronicle cards to get enough words (at least 4 needed)."
+ },
+ "vocab_what": {
+  "vi": "Từ này nghĩa là gì?",
+  "en": "What does this word mean?"
+ },
+ "tutor_title": {
+  "vi": "Hỏi Ông Sử",
+  "en": "Ask Ong Su"
+ },
+ "tutor_name": {
+  "vi": "Ông Sử",
+  "en": "Ong Su"
+ },
+ "tutor_online": {
+  "vi": "Đang kết nối AI",
+  "en": "AI connected"
+ },
+ "tutor_offline": {
+  "vi": "Chế độ ngoại tuyến (tra trong Sử Ký)",
+  "en": "Offline mode (searching the Chronicle)"
+ },
+ "tutor_offline_tag": {
+  "vi": "tra từ Sử Ký",
+  "en": "from the Chronicle"
+ },
+ "tutor_rules": {
+  "vi": "Ông Sử chỉ trả lời dựa trên các thẻ Sử Ký đã duyệt. Điều gì chưa biết, Ông sẽ nói thật và nhờ em hỏi thầy cô.",
+  "en": "Ong Su only answers from approved Chronicle cards. If he does not know, he will say so and ask you to check with your teacher."
+ },
+ "tutor_hello": {
+  "vi": "Chào em! Ông là Ông Sử, người giữ Cuốn Sử Ký. Em muốn hỏi gì về lịch sử nào?",
+  "en": "Hello! I am Ong Su, keeper of the Chronicle. What would you like to ask about history?"
+ },
+ "tutor_what_is": {
+  "vi": "Hãy kể về",
+  "en": "Tell me about"
+ },
+ "tutor_placeholder": {
+  "vi": "Gõ câu hỏi của em...",
+  "en": "Type your question..."
+ },
+ "tutor_thinking": {
+  "vi": "Ông đang lật sách...",
+  "en": "Ong Su is turning the pages..."
+ },
+ "tutor_fail": {
+  "vi": "Ông chưa kết nối được. Em thử hỏi lại hoặc tra trong Sử Ký nhé.",
+  "en": "I could not connect. Please try again or look in the Chronicle."
+ },
+ "tutor_unknown": {
+  "vi": "Ông chưa tìm thấy điều này trong Sử Ký. Em thử hỏi cách khác, hoặc hỏi thầy cô nhé!",
+  "en": "I could not find that in the Chronicle. Try asking another way, or ask your teacher!"
+ },
+ "you": {
+  "vi": "Em",
+  "en": "You"
+ },
+ "settings_title": {
+  "vi": "Cài đặt",
+  "en": "Settings"
+ },
+ "set_language": {
+  "vi": "Ngôn ngữ",
+  "en": "Language"
+ },
+ "set_bilingual": {
+  "vi": "Song ngữ Việt - Anh (học tiếng Anh)",
+  "en": "Bilingual Vietnamese - English"
+ },
+ "set_music": {
+  "vi": "Nhạc",
+  "en": "Music"
+ },
+ "set_sfx": {
+  "vi": "Hiệu ứng",
+  "en": "Effects"
+ },
+ "set_voice": {
+  "vi": "Giọng kể",
+  "en": "Narration"
+ },
+ "set_shake": {
+  "vi": "Rung màn hình",
+  "en": "Screen shake"
+ },
+ "set_assist": {
+  "vi": "Chế độ hỗ trợ (dễ hơn)",
+  "en": "Assist mode (easier)"
+ },
+ "set_touch": {
+  "vi": "Nút cảm ứng",
+  "en": "Touch controls"
+ },
+ "set_ai": {
+  "vi": "Bật gia sư AI",
+  "en": "Enable AI tutor"
+ },
+ "set_proxy": {
+  "vi": "Máy chủ AI",
+  "en": "AI server"
+ },
+ "set_nick": {
+  "vi": "Biệt danh",
+  "en": "Nickname"
+ },
+ "set_nick_hint": {
+  "vi": "Không dùng tên thật",
+  "en": "Do not use a real name"
+ },
+ "set_class": {
+  "vi": "Mã lớp",
+  "en": "Class code"
+ },
+ "privacy_note": {
+  "vi": "Game không thu thập họ tên, email hay vị trí. Tiến trình chỉ lưu trên máy này.",
+  "en": "The game does not collect names, emails or location. Progress is stored on this device only."
+ },
+ "teacher_title": {
+  "vi": "Bảng giáo viên",
+  "en": "Teacher dashboard"
+ },
+ "teacher_pin": {
+  "vi": "Nhập mã PIN giáo viên",
+  "en": "Enter teacher PIN"
+ },
+ "teacher_wrong": {
+  "vi": "Sai mã PIN",
+  "en": "Wrong PIN"
+ },
+ "t_playtime": {
+  "vi": "Thời gian chơi",
+  "en": "Play time"
+ },
+ "t_runs": {
+  "vi": "Số trận",
+  "en": "Runs"
+ },
+ "t_wins": {
+  "vi": "Thắng",
+  "en": "Wins"
+ },
+ "t_episodes": {
+  "vi": "Tập hoàn thành",
+  "en": "Episodes done"
+ },
+ "t_codex": {
+  "vi": "Thẻ Sử Ký",
+  "en": "Cards"
+ },
+ "t_tutor_q": {
+  "vi": "Số câu hỏi gia sư",
+  "en": "Tutor questions asked"
+ },
+ "t_by_episode": {
+  "vi": "Kết quả câu hỏi theo tập",
+  "en": "Quiz results by episode"
+ },
+ "t_weak": {
+  "vi": "Cần ôn thêm",
+  "en": "Needs review"
+ },
+ "t_content_warn": {
+  "vi": "Lưu ý: các tập đánh dấu 'Bản nháp AI' do AI soạn, cần giáo viên đối chiếu sách giáo khoa trước khi dùng dạy học.",
+  "en": "Note: episodes tagged 'AI draft' were written by AI and must be checked against the textbook before classroom use."
+ },
+ "t_export": {
+  "vi": "Xuất báo cáo (JSON)",
+  "en": "Export report (JSON)"
+ },
+ "t_exported": {
+  "vi": "Đã lưu:",
+  "en": "Saved:"
+ },
+ "t_unlock_all": {
+  "vi": "Mở tất cả các tập",
+  "en": "Unlock all episodes"
+ },
+ "t_gen": {
+  "vi": "Tạo câu hỏi mới bằng AI (để duyệt)",
+  "en": "Generate new questions with AI (for review)"
+ },
+ "t_gen_done": {
+  "vi": "Số câu hỏi nháp đã tạo",
+  "en": "Draft questions created"
+ },
+ "shop_title": {
+  "vi": "Cửa hàng công đức",
+  "en": "Merit Shop"
+ },
+ "retreat": {
+  "vi": "Rút lui!",
+  "en": "Retreating!"
+ },
+ "escaped": {
+  "vi": "Thoát!",
+  "en": "Escaped!"
+ },
+ "boss_escaped": {
+  "vi": "Chủ tướng tháo chạy ra biển! Hắn sẽ quay lại theo con nước sau.",
+  "en": "The commander flees out to sea! He will return with the next tide."
+ }
+}

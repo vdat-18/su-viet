@@ -1,0 +1,774 @@
+{
+ "id": "ep16_diephong_mongnguyen",
+ "status": "draft",
+ "era": {
+  "vi": "Thời Trần",
+  "en": "The Tran Dynasty"
+ },
+ "year": {
+  "vi": "1258–1285",
+  "en": "1258–1285"
+ },
+ "title": {
+  "vi": "Diên Hồng và hào khí Đông A",
+  "en": "Dien Hong and the Spirit of the Tran"
+ },
+ "blurb": {
+  "vi": "Nhà Trần ba lần chống quân Mông – Nguyên. Từ Đông Bộ Đầu năm 1258, Hội nghị Diên Hồng, Hịch tướng sĩ, đến các trận Tây Kết, Hàm Tử, Chương Dương năm 1285.",
+  "en": "The Tran dynasty resisted the Mongol-Yuan armies three times. From Dong Bo Dau in 1258, the Dien Hong Conference and the Proclamation to the Officers, to the battles of Tay Ket, Ham Tu and Chuong Duong in 1285."
+ },
+ "objective": {
+  "vi": "Giữ vững Thăng Long và hạ tướng Toa Đô!",
+  "en": "Hold the capital region and defeat Commander Sogetu!"
+ },
+ "art": {
+  "bg": "ep16_diephong_mongnguyen_bg",
+  "card": "ep16_diephong_mongnguyen_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "defend",
+  "modifier": "none",
+  "faction_color": "#2f6f9f",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 1,
+    "heavy": 1
+   },
+   {
+    "light": 3,
+    "archer": 3,
+    "heavy": 2
+   },
+   {
+    "light": 4,
+    "archer": 4,
+    "heavy": 3
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Toa Đô",
+    "en": "Sogetu"
+   },
+   "hp": 650,
+   "escort": {
+    "light": 2,
+    "heavy": 1
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep16_diephong_mongnguyen_b1",
+   "who": "ong_su",
+   "unlock": [
+    "c16_1258"
+   ],
+   "text": {
+    "vi": "Đầu năm 1258, quân Mông Cổ từ Vân Nam tiến vào Đại Việt và chiếm Thăng Long. Quân nhà Trần phản công ở bến Đông Bộ Đầu bên sông Hồng. Quân Mông Cổ thua và rút lui.",
+    "en": "In early 1258 a Mongol army came from Yunnan into Dai Viet and took Thang Long. The Tran army counterattacked at the Dong Bo Dau landing on the Red River. The Mongols lost and withdrew."
+   }
+  },
+  {
+   "art": "ep16_diephong_mongnguyen_b2",
+   "who": "ong_su",
+   "unlock": [
+    "c16_thu_do"
+   ],
+   "text": {
+    "vi": "Thái sư Trần Thủ Độ lúc ấy rất kiên quyết. Sử chép khi vua hỏi nên làm gì, ông đáp rằng đầu thần chưa rơi xuống đất thì xin bệ hạ đừng lo.",
+    "en": "Grand Preceptor Tran Thu Do was very resolute. The chronicles record that when the king asked what to do, he answered that as long as his own head had not fallen, the king should not worry."
+   }
+  },
+  {
+   "art": "ep16_diephong_mongnguyen_b3",
+   "who": "ong_su",
+   "unlock": [
+    "c16_dien_hong"
+   ],
+   "text": {
+    "vi": "Cuối năm 1284, nhà Nguyên chuẩn bị đánh nước ta lần nữa. Thượng hoàng Trần Thánh Tông mời các bô lão cả nước họp ở thềm điện Diên Hồng, hỏi nên hòa hay nên đánh. Các bô lão đều đáp: đánh!",
+    "en": "In late 1284 the Yuan state prepared to invade again. Retired King Tran Thanh Tong invited elders from all over the country to the Dien Hong hall and asked whether to make peace or fight. The elders all answered: fight!"
+   }
+  },
+  {
+   "art": "ep16_diephong_mongnguyen_b4",
+   "who": "ong_su",
+   "unlock": [
+    "c16_hich"
+   ],
+   "text": {
+    "vi": "Trần Quốc Tuấn, tức Hưng Đạo Vương, được giao chỉ huy quân đội. Ông soạn Hịch tướng sĩ để khích lệ các tướng chăm luyện quân và quyết tâm giữ nước.",
+    "en": "Tran Quoc Tuan, known as Hung Dao Vuong, was entrusted with commanding the army. He wrote the Proclamation to the Officers to urge his commanders to train their troops and stay resolved to defend the land."
+   }
+  },
+  {
+   "art": "ep16_diephong_mongnguyen_b5",
+   "who": "be_lua",
+   "unlock": [
+    "c16_fiction"
+   ],
+   "text": {
+    "vi": "Cháu là Lúa, cô bé đưa tin ở làng ven sông. Cháu biết đường tắt qua ruộng. Cháu sẽ báo tin khi quân Nguyên áp sát!",
+    "en": "I am Lua, a messenger girl from a riverside village. I know the shortcuts through the fields. I will bring word when the Yuan army gets close!"
+   }
+  },
+  {
+   "art": "ep16_diephong_mongnguyen_b6",
+   "who": "ong_su",
+   "unlock": [
+    "c16_1285"
+   ],
+   "text": {
+    "vi": "Năm 1285, quân Nguyên do Thoát Hoan chỉ huy kéo vào từ phía bắc, còn Toa Đô tiến lên từ phía nam. Thăng Long bị chiếm. Nhưng quân Trần đang chuẩn bị phản công. Đến lượt em!",
+    "en": "In 1285 the Yuan army under Toghon came in from the north while Sogetu advanced from the south. Thang Long was taken. But the Tran army was getting ready to strike back. Your turn!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep16_diephong_mongnguyen_b7",
+   "who": "ong_su",
+   "unlock": [
+    "c16_chuong_duong",
+    "c16_pham_ngu_lao"
+   ],
+   "text": {
+    "vi": "Tháng 5 và tháng 6 năm 1285, quân Trần giành thắng lợi ở Tây Kết, Hàm Tử và Chương Dương, rồi tiến về Thăng Long. Trần Quang Khải, Trần Nhật Duật, Phạm Ngũ Lão là những tướng tham gia các trận này.",
+    "en": "In May and June 1285 the Tran army won at Tay Ket, Ham Tu and Chuong Duong and advanced on Thang Long. Tran Quang Khai, Tran Nhat Duat and Pham Ngu Lao were among the commanders in these battles."
+   }
+  },
+  {
+   "art": "ep16_diephong_mongnguyen_b8",
+   "who": "ong_su",
+   "unlock": [
+    "c16_toa_do"
+   ],
+   "text": {
+    "vi": "Toa Đô bị tiêu diệt trong cuộc phản công này. Các sách ghi chỗ ông chết khác nhau: Tây Kết hoặc Chương Dương. Quân Nguyên phải rút về phía bắc.",
+    "en": "Sogetu was killed in this counteroffensive. Books differ on where he died: Tay Ket or Chuong Duong. The Yuan army had to retreat north."
+   }
+  },
+  {
+   "art": "ep16_diephong_mongnguyen_b9",
+   "who": "ong_su",
+   "unlock": [
+    "c16_after"
+   ],
+   "text": {
+    "vi": "Nhưng cuộc chiến chưa kết thúc. Năm 1287 quân Nguyên quay lại lần thứ ba. Trận quyết định sẽ diễn ra trên sông Bạch Đằng năm 1288. Đó là câu chuyện của màn tiếp theo!",
+    "en": "But the war was not over. In 1287 the Yuan army returned a third time. The decisive battle came on the Bach Dang River in 1288. That is the story of the next level!"
+   }
+  },
+  {
+   "art": "ep16_diephong_mongnguyen_b10",
+   "who": "ong_su",
+   "text": {
+    "vi": "Em đã giữ vững Thăng Long cùng quân dân nhà Trần! Hãy lật sang trang sau, nơi dòng Bạch Đằng đang chờ.",
+    "en": "You held Thang Long with the Tran people and army! Turn the page, where the Bach Dang River awaits."
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Năm 1258 quân Mông Cổ chiếm Thăng Long rồi thua ở Đông Bộ Đầu và rút lui.",
+   "en": "In 1258 the Mongol army took Thang Long, then lost at Dong Bo Dau and withdrew."
+  },
+  {
+   "vi": "Cuối năm 1284, Hội nghị Diên Hồng hỏi ý các bô lão. Họ đều chọn đánh. Trần Quốc Tuấn soạn Hịch tướng sĩ.",
+   "en": "In late 1284 the Dien Hong Conference asked the elders. They chose to fight. Tran Quoc Tuan wrote the Proclamation to the Officers."
+  },
+  {
+   "vi": "Năm 1285 quân Trần thắng ở Tây Kết, Hàm Tử, Chương Dương và đưa quân Nguyên rút lui. Toa Đô bị tiêu diệt.",
+   "en": "In 1285 the Tran army won at Tay Ket, Ham Tu and Chuong Duong and forced the Yuan army back. Sogetu was killed."
+  },
+  {
+   "vi": "Nhân vật Lúa và các cảnh trong game là hư cấu. Trận Bạch Đằng 1288 là chuyện của màn sau.",
+   "en": "The character Lua and the game scenes are fiction. The Bach Dang battle of 1288 is the story of the next level."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Đặt lính cầm giáo chặn đường chính, cung thủ đứng phía sau.",
+   "en": "Put spear soldiers across the main path and archers behind them."
+  },
+  {
+   "vi": "Lính nặng của địch chậm. Hãy kéo chúng vào tầm bắn của cung thủ.",
+   "en": "Enemy heavy troops are slow. Draw them into your archers' range."
+  },
+  {
+   "vi": "Toa Đô có hộ vệ mạnh. Hạ hộ vệ trước rồi mới vây tướng.",
+   "en": "Sogetu has a strong escort. Defeat the escort first, then surround the commander."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "be_lua",
+    "name": {
+     "vi": "Lúa",
+     "en": "Lua"
+    },
+    "text": {
+     "vi": "Quân Nguyên áp sát rồi! Giữ chặt hàng quân!",
+     "en": "The Yuan army is close! Hold the line!"
+    }
+   },
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Quân Trần đã sẵn sàng phản công. Hãy giữ đội hình!",
+     "en": "The Tran army is ready to strike back. Keep your formation!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Toa Đô, tướng Nguyên từ phía nam, xuất hiện trên chiến trường.",
+     "en": "Sogetu, the Yuan general from the south, enters the battlefield."
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "be_lua",
+    "name": {
+     "vi": "Lúa",
+     "en": "Lua"
+    },
+    "text": {
+     "vi": "Hộ vệ của tướng giặc còn nhiều! Đánh gọn từng nhóm!",
+     "en": "The general's escort is still strong! Clear them group by group!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Thăng Long đã giữ vững. Hào khí Đông A vang vọng!",
+     "en": "Thang Long holds. The spirit of the Tran echoes!"
+    }
+   },
+   {
+    "who": "be_lua",
+    "name": {
+     "vi": "Lúa",
+     "en": "Lua"
+    },
+    "text": {
+     "vi": "Tuyệt quá, chúng ta thắng rồi!",
+     "en": "Wonderful, we won!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Toa Đô đã bị đánh bại. Trong sử, ông tử trận năm 1285, sách ghi chỗ chết khác nhau.",
+    "en": "Sogetu is defeated. In history he was killed in 1285, though books differ on where."
+   },
+   "codex": "c16_toa_do"
+  }
+ },
+ "codex": [
+  {
+   "id": "c16_1258",
+   "kind": "true",
+   "title": {
+    "vi": "Lần thứ nhất: Đông Bộ Đầu 1258",
+    "en": "First invasion: Dong Bo Dau, 1258"
+   },
+   "body": {
+    "vi": "Đầu năm 1258, quân Mông Cổ từ Vân Nam vào Đại Việt và chiếm Thăng Long. Quân nhà Trần phản công ở bến Đông Bộ Đầu và thắng. Quân Mông Cổ rút lui. Các sách ghi ngày tháng khác nhau, chủ yếu là tháng 1 năm 1258.",
+    "en": "In early 1258 a Mongol army from Yunnan entered Dai Viet and took Thang Long. The Tran army counterattacked at the Dong Bo Dau landing and won. The Mongols withdrew. Books give different dates, mostly January 1258."
+   },
+   "source": "Wikipedia: Mongol invasions of Vietnam; vusta.vn; scov.gov.vn",
+   "vocab": [
+    {
+     "en": "landing (river port)",
+     "vi": "bến sông"
+    },
+    {
+     "en": "to withdraw",
+     "vi": "rút lui"
+    }
+   ]
+  },
+  {
+   "id": "c16_thu_do",
+   "kind": "true",
+   "title": {
+    "vi": "Trần Thủ Độ",
+    "en": "Tran Thu Do"
+   },
+   "body": {
+    "vi": "Trần Thủ Độ là thái sư, người nắm triều chính nhà Trần thời đó. Theo Đại Việt sử ký toàn thư, khi vua Trần Thái Tông hỏi nên làm gì trước quân Mông Cổ, ông đáp: đầu thần chưa rơi xuống đất thì xin bệ hạ đừng lo.",
+    "en": "Tran Thu Do was grand preceptor and the leading figure of the Tran court. According to the Dai Viet su ky toan thu, when King Tran Thai Tong asked what to do about the Mongols, he replied: while his head had not fallen, the king should not worry."
+   },
+   "source": "VnExpress; vusta.vn; scov.gov.vn (trích Đại Việt sử ký toàn thư)",
+   "vocab": [
+    {
+     "en": "grand preceptor",
+     "vi": "thái sư"
+    },
+    {
+     "en": "resolute",
+     "vi": "kiên quyết"
+    }
+   ]
+  },
+  {
+   "id": "c16_dien_hong",
+   "kind": "true",
+   "title": {
+    "vi": "Hội nghị Diên Hồng",
+    "en": "The Dien Hong Conference"
+   },
+   "body": {
+    "vi": "Cuối năm 1284, Thượng hoàng Trần Thánh Tông mời các bô lão trong nước họp ở thềm điện Diên Hồng để hỏi nên hòa hay đánh. Theo Toàn thư, các bô lão đều nói: đánh. Một số sách ghi sự kiện vào đầu năm 1285.",
+    "en": "In late 1284 retired King Tran Thanh Tong invited elders from across the country to the Dien Hong hall to ask whether to make peace or fight. According to the Toan thu, the elders all said: fight. Some books place the event in early 1285."
+   },
+   "source": "Wikipedia tiếng Việt: Hội nghị Diên Hồng; namdinh.ninhbinh.gov.vn; kinhtedothi.vn",
+   "vocab": [
+    {
+     "en": "elder",
+     "vi": "bô lão"
+    },
+    {
+     "en": "conference",
+     "vi": "hội nghị"
+    }
+   ]
+  },
+  {
+   "id": "c16_hich",
+   "kind": "true",
+   "title": {
+    "vi": "Hịch tướng sĩ",
+    "en": "The Proclamation to the Officers"
+   },
+   "body": {
+    "vi": "Trần Quốc Tuấn, Hưng Đạo Vương, soạn bài hịch này khoảng cuối năm 1284 trước cuộc chiến lần hai. Ông nhắc các tướng đừng lơ là, hãy luyện binh, học binh thư và sẵn sàng bảo vệ đất nước. Bản chữ Hán gốc do sử sách lưu lại còn cần đối chiếu.",
+    "en": "Tran Quoc Tuan, Hung Dao Vuong, wrote this proclamation around late 1284 before the second war. He told his commanders not to be careless, to train troops, study military books and be ready to defend the land. The original classical Chinese text and its transmission still need checking."
+   },
+   "source": "Người Kể Sử; baophapluat.vn; vanvn.net",
+   "vocab": [
+    {
+     "en": "proclamation",
+     "vi": "bài hịch"
+    },
+    {
+     "en": "officer",
+     "vi": "tướng sĩ, sĩ quan"
+    }
+   ]
+  },
+  {
+   "id": "c16_1285",
+   "kind": "true",
+   "title": {
+    "vi": "Lần thứ hai: 1285",
+    "en": "Second invasion: 1285"
+   },
+   "body": {
+    "vi": "Năm 1285 quân Nguyên do Thoát Hoan chỉ huy vào từ phía bắc, còn Toa Đô tiến lên từ phía nam, phía Chăm Pa. Quân Nguyên chiếm Thăng Long. Sau đó thiếu lương, bị phản công và đến tháng 6 phải rút. Số quân các sách ghi khác nhau.",
+    "en": "In 1285 the Yuan army under Toghon came from the north while Sogetu advanced from the south, from Champa. The Yuan army took Thang Long. Short of food and under counterattack, it had to retreat by June. Books give different troop numbers."
+   },
+   "source": "Wikipedia: Mongol invasions of Vietnam; Wikipedia tiếng Việt: Chiến tranh Nguyên Mông – Đại Việt lần 2; danviet.vn",
+   "vocab": [
+    {
+     "en": "supplies",
+     "vi": "lương thực, tiếp tế"
+    },
+    {
+     "en": "counteroffensive",
+     "vi": "cuộc phản công"
+    }
+   ]
+  },
+  {
+   "id": "c16_chuong_duong",
+   "kind": "true",
+   "title": {
+    "vi": "Tây Kết, Hàm Tử, Chương Dương",
+    "en": "Tay Ket, Ham Tu, Chuong Duong"
+   },
+   "body": {
+    "vi": "Mùa hè 1285, quân Trần thắng ở Tây Kết, Hàm Tử và Chương Dương rồi tiến về Thăng Long. Trần Quang Khải cùng Phạm Ngũ Lão đánh ở Chương Dương. Trần Nhật Duật được sách ghi công ở Hàm Tử. Ngày chính xác các sách ghi khác nhau, thường là tháng 5 hoặc 6.",
+    "en": "In summer 1285 the Tran army won at Tay Ket, Ham Tu and Chuong Duong and advanced on Thang Long. Tran Quang Khai and Pham Ngu Lao fought at Chuong Duong. Books credit Tran Nhat Duat at Ham Tu. Exact dates differ, usually May or June."
+   },
+   "source": "Wikipedia: Battle of Chương Dương; giaoduc.net.vn; baotanglichsu.vn",
+   "vocab": [
+    {
+     "en": "to advance",
+     "vi": "tiến quân"
+    },
+    {
+     "en": "victory",
+     "vi": "chiến thắng"
+    }
+   ]
+  },
+  {
+   "id": "c16_pham_ngu_lao",
+   "kind": "true",
+   "title": {
+    "vi": "Phạm Ngũ Lão",
+    "en": "Pham Ngu Lao"
+   },
+   "body": {
+    "vi": "Phạm Ngũ Lão (1255–1320) là danh tướng nhà Trần. Ông được Hưng Đạo Vương phát hiện tài năng và tiến cử lên triều. Ông có công trong các cuộc kháng chiến năm 1285 và 1288, nổi tiếng với bài thơ Thuật hoài.",
+    "en": "Pham Ngu Lao (1255–1320) was a famous Tran general. Hung Dao Vuong noticed his talent and recommended him to the court. He served in the resistance of 1285 and 1288 and is remembered for the poem Thuat hoai."
+   },
+   "source": "Wikipedia: Phạm Ngũ Lão; mekongasean.vn",
+   "vocab": [
+    {
+     "en": "talent",
+     "vi": "tài năng"
+    },
+    {
+     "en": "to recommend",
+     "vi": "tiến cử"
+    }
+   ]
+  },
+  {
+   "id": "c16_toa_do",
+   "kind": "true",
+   "title": {
+    "vi": "Toa Đô",
+    "en": "Sogetu"
+   },
+   "body": {
+    "vi": "Toa Đô (Sogetu) là tướng Nguyên chỉ huy cánh quân từ phía nam. Ông bị tiêu diệt năm 1285. Toàn thư ghi ông bị chém ở Tây Kết, còn một số sách tiếng Anh ghi ở Chương Dương. Chỗ chết còn khác nhau giữa các nguồn.",
+    "en": "Sogetu was the Yuan general commanding the southern wing. He was killed in 1285. The Toan thu records him as killed at Tay Ket, while some English sources say Chuong Duong. The place of his death differs between sources."
+   },
+   "source": "Wikipedia tiếng Việt: Toa Đô; Wikipedia: Mongol invasions of Vietnam; danviet.vn",
+   "vocab": [
+    {
+     "en": "wing (of an army)",
+     "vi": "cánh quân"
+    },
+    {
+     "en": "to differ",
+     "vi": "khác nhau"
+    }
+   ]
+  },
+  {
+   "id": "c16_after",
+   "kind": "true",
+   "title": {
+    "vi": "Sau 1285 và lần thứ ba",
+    "en": "After 1285 and the third invasion"
+   },
+   "body": {
+    "vi": "Năm 1287 quân Nguyên quay lại lần thứ ba. Trận Bạch Đằng ngày 9 tháng 4 năm 1288 là trận quyết định, sẽ kể ở màn sau. Cuối cùng nhà Nguyên không chinh phục được Đại Việt, hai bên giữ quan hệ triều cống danh nghĩa.",
+    "en": "In 1287 the Yuan army returned a third time. The Bach Dang battle on 9 April 1288 was the decisive one, told in the next level. In the end the Yuan did not conquer Dai Viet, and the two sides kept a nominal tribute relationship."
+   },
+   "source": "Wikipedia: Mongol invasions of Vietnam; Wikipedia: Battle of Bạch Đằng (1288)",
+   "vocab": [
+    {
+     "en": "to conquer",
+     "vi": "chinh phục"
+    },
+    {
+     "en": "tribute",
+     "vi": "triều cống"
+    }
+   ]
+  },
+  {
+   "id": "c16_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Lúa và các cảnh trong game",
+    "en": "Lua and the scenes in the game"
+   },
+   "body": {
+    "vi": "Lúa là nhân vật do trò chơi tạo ra, không có trong sử sách. Lời thoại và hình dáng quân lính là hư cấu lấy cảm hứng từ tranh dân gian. Các trận thủ thành trong màn này là cách trò chơi thể hiện cuộc phản công, không phải tái hiện từng trận.",
+    "en": "Lua is a character created by the game and is not in the history books. The dialogue and soldiers' looks are fiction inspired by folk art. The defence battles in this level are the game's way of showing the counteroffensive, not a reenactment of each battle."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "messenger",
+     "vi": "người đưa tin"
+    },
+    {
+     "en": "reenactment",
+     "vi": "sự tái hiện"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q16_01",
+   "topic": "ep16_diephong_mongnguyen",
+   "q": {
+    "vi": "Quân Mông Cổ chiếm Thăng Long lần đầu vào năm nào?",
+    "en": "In which year did the Mongol army first take Thang Long?"
+   },
+   "choices": [
+    {
+     "vi": "1258",
+     "en": "1258"
+    },
+    {
+     "vi": "938",
+     "en": "938"
+    },
+    {
+     "vi": "1010",
+     "en": "1010"
+    },
+    {
+     "vi": "1427",
+     "en": "1427"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Đầu năm 1258, rồi quân Trần phản công ở Đông Bộ Đầu.",
+    "en": "In early 1258, before the Tran army counterattacked at Dong Bo Dau."
+   }
+  },
+  {
+   "id": "q16_02",
+   "topic": "ep16_diephong_mongnguyen",
+   "q": {
+    "vi": "Ai mời các bô lão họp ở thềm điện Diên Hồng?",
+    "en": "Who invited the elders to the Dien Hong hall?"
+   },
+   "choices": [
+    {
+     "vi": "Lý Công Uẩn",
+     "en": "Ly Cong Uan"
+    },
+    {
+     "vi": "Thượng hoàng Trần Thánh Tông",
+     "en": "Retired King Tran Thanh Tong"
+    },
+    {
+     "vi": "Lý Thường Kiệt",
+     "en": "Ly Thuong Kiet"
+    },
+    {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Ông hỏi nên hòa hay nên đánh.",
+    "en": "He asked whether to make peace or fight."
+   }
+  },
+  {
+   "id": "q16_03",
+   "topic": "ep16_diephong_mongnguyen",
+   "q": {
+    "vi": "Các bô lão ở Diên Hồng trả lời thế nào?",
+    "en": "How did the elders at Dien Hong answer?"
+   },
+   "choices": [
+    {
+     "vi": "Xin hòa",
+     "en": "Make peace"
+    },
+    {
+     "vi": "Dời đô",
+     "en": "Move the capital"
+    },
+    {
+     "vi": "Đánh",
+     "en": "Fight"
+    },
+    {
+     "vi": "Im lặng",
+     "en": "They stayed silent"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Toàn thư chép các phụ lão đều nói: đánh.",
+    "en": "The Toan thu records that the elders all said: fight."
+   }
+  },
+  {
+   "id": "q16_04",
+   "topic": "ep16_diephong_mongnguyen",
+   "q": {
+    "vi": "Ai soạn Hịch tướng sĩ?",
+    "en": "Who wrote the Proclamation to the Officers?"
+   },
+   "choices": [
+    {
+     "vi": "Trần Thủ Độ",
+     "en": "Tran Thu Do"
+    },
+    {
+     "vi": "Phạm Ngũ Lão",
+     "en": "Pham Ngu Lao"
+    },
+    {
+     "vi": "Lê Lợi",
+     "en": "Le Loi"
+    },
+    {
+     "vi": "Trần Quốc Tuấn (Hưng Đạo Vương)",
+     "en": "Tran Quoc Tuan (Hung Dao Vuong)"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Bài hịch khuyên các tướng luyện binh và quyết tâm giữ nước.",
+    "en": "The proclamation urged commanders to train troops and stay resolved to defend the land."
+   }
+  },
+  {
+   "id": "q16_05",
+   "topic": "ep16_diephong_mongnguyen",
+   "q": {
+    "vi": "Trận nào sau đây thuộc cuộc phản công mùa hè năm 1285?",
+    "en": "Which of these battles belongs to the summer counteroffensive of 1285?"
+   },
+   "choices": [
+    {
+     "vi": "Chương Dương",
+     "en": "Chuong Duong"
+    },
+    {
+     "vi": "Bạch Đằng 938",
+     "en": "Bach Dang 938"
+    },
+    {
+     "vi": "Chi Lăng",
+     "en": "Chi Lang"
+    },
+    {
+     "vi": "Rạch Gầm",
+     "en": "Rach Gam"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Tây Kết, Hàm Tử và Chương Dương là các trận của năm 1285.",
+    "en": "Tay Ket, Ham Tu and Chuong Duong were battles of 1285."
+   }
+  },
+  {
+   "id": "q16_06",
+   "topic": "ep16_diephong_mongnguyen",
+   "q": {
+    "vi": "Khi vua hỏi nên làm gì năm 1258, Trần Thủ Độ trả lời ý chính thế nào?",
+    "en": "In 1258 when the king asked what to do, what was the main point of Tran Thu Do's reply?"
+   },
+   "choices": [
+    {
+     "vi": "Hãy đầu hàng ngay",
+     "en": "Surrender at once"
+    },
+    {
+     "vi": "Đầu thần chưa rơi xuống đất thì bệ hạ đừng lo",
+     "en": "While my head has not fallen, Your Majesty need not worry"
+    },
+    {
+     "vi": "Hãy dời đô vào Nam",
+     "en": "Move the capital south"
+    },
+    {
+     "vi": "Hãy chờ xin viện binh",
+     "en": "Wait and ask for reinforcements"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Câu nói này được Toàn thư ghi lại.",
+    "en": "This saying is recorded in the Toan thu."
+   }
+  },
+  {
+   "id": "q16_07",
+   "topic": "ep16_diephong_mongnguyen",
+   "q": {
+    "vi": "'Resistance' (như trong 'three resistances') nghĩa là gì?",
+    "en": "What does 'resistance' mean, as in 'the three resistances'?"
+   },
+   "choices": [
+    {
+     "vi": "Một món ăn",
+     "en": "A kind of food"
+    },
+    {
+     "vi": "Một cây cầu",
+     "en": "A bridge"
+    },
+    {
+     "vi": "Cuộc kháng chiến",
+     "en": "A struggle against invaders"
+    },
+    {
+     "vi": "Một bài thơ",
+     "en": "A poem"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Nhà Trần có ba lần kháng chiến chống quân Mông – Nguyên.",
+    "en": "The Tran dynasty fought three resistances against the Mongol-Yuan."
+   }
+  },
+  {
+   "id": "q16_08",
+   "topic": "ep16_diephong_mongnguyen",
+   "q": {
+    "vi": "Cuộc kháng chiến lần thứ ba của nhà Trần được quyết định bởi trận nổi tiếng nào?",
+    "en": "Which famous battle decided the Tran dynasty's third resistance?"
+   },
+   "choices": [
+    {
+     "vi": "Đông Bộ Đầu năm 1258",
+     "en": "Dong Bo Dau in 1258"
+    },
+    {
+     "vi": "Như Nguyệt năm 1077",
+     "en": "Nhu Nguyet in 1077"
+    },
+    {
+     "vi": "Chương Dương năm 1285",
+     "en": "Chuong Duong in 1285"
+    },
+    {
+     "vi": "Bạch Đằng năm 1288",
+     "en": "Bach Dang in 1288"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Đó là câu chuyện của màn tiếp theo.",
+    "en": "That is the story of the next level."
+   }
+  }
+ ]
+}

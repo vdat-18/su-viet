@@ -1,0 +1,17 @@
+# Secrets (never commit, never ship in game client)
+.env
+tools/.cache/
+
+# Godot
+.godot/
+*.translation
+export_presets.cfg
+.import/
+build/
+exports/
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,741 @@
+{
+ "id": "ep27_doimoi1986",
+ "status": "draft",
+ "era": {
+  "vi": "Thời hiện đại",
+  "en": "The Modern Era"
+ },
+ "year": {
+  "vi": "1986 – 2007",
+  "en": "1986 - 2007"
+ },
+ "title": {
+  "vi": "Đổi Mới 1986",
+  "en": "Doi Moi, 1986"
+ },
+ "blurb": {
+  "vi": "Tháng 12/1986, Đại hội VI mở đầu công cuộc Đổi Mới: kinh tế nhiều thành phần, đầu tư nước ngoài, khoán hộ nông dân, xuất khẩu gạo, hội nhập quốc tế. Màn chơi là một phép ẩn dụ: bạn bảo vệ vụ mùa và phiên chợ khỏi bão và lũ, các cơn bão tượng trưng cho thử thách, không phải kẻ thù.",
+  "en": "In December 1986 the Sixth Congress launched Doi Moi: a multi-sector economy, foreign investment, household farming contracts, rice exports and international integration. The level is a metaphor: you protect a harvest and a market from storms and floods, and the storms stand for challenges, not for enemies."
+ },
+ "objective": {
+  "vi": "Bảo vệ vụ mùa và phiên chợ qua bão lũ!",
+  "en": "Protect the harvest and the market through storms and floods!"
+ },
+ "art": {
+  "bg": "ep27_doimoi1986_bg",
+  "card": "ep27_doimoi1986_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "water",
+  "objective": "defend",
+  "modifier": "none",
+  "faction_color": "#4a90b8",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 0,
+    "heavy": 0
+   },
+   {
+    "light": 3,
+    "archer": 2,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Cơn bão lớn",
+    "en": "The great storm"
+   },
+   "hp": 600,
+   "escort": {
+    "light": 2
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep27_doimoi1986_b1",
+   "who": "ong_su",
+   "unlock": [
+    "c27_background",
+    "c27_congress"
+   ],
+   "text": {
+    "vi": "Cuối thập niên 1980, nền kinh tế gặp nhiều khó khăn và lạm phát rất cao. Tháng 12 năm 1986, Đại hội VI của Đảng Cộng sản Việt Nam mở đầu công cuộc Đổi Mới.",
+    "en": "In the late 1980s the economy was in difficulty and inflation was very high. In December 1986 the Sixth Congress of the Communist Party of Viet Nam launched the Doi Moi reforms."
+   }
+  },
+  {
+   "art": "ep27_doimoi1986_b2",
+   "who": "ong_su",
+   "unlock": [
+    "c27_mixed"
+   ],
+   "text": {
+    "vi": "Đại hội khẳng định nền kinh tế nhiều thành phần cùng tồn tại và đề ra ba chương trình kinh tế lớn, trong đó có sản xuất hàng xuất khẩu.",
+    "en": "The Congress affirmed that several economic sectors could exist side by side and set out three major economic programmes, including production for export."
+   }
+  },
+  {
+   "art": "ep27_doimoi1986_b3",
+   "who": "ong_su",
+   "unlock": [
+    "c27_fdi",
+    "c27_khoan10"
+   ],
+   "text": {
+    "vi": "Ngày 29/12/1987, Quốc hội thông qua Luật Đầu tư nước ngoài. Ngày 5/4/1988, Nghị quyết 10 (Khoán 10) coi hộ nông dân là đơn vị kinh tế tự chủ và cho nhận đất lâu dài.",
+    "en": "On 29 December 1987 the National Assembly passed the Foreign Investment Law. On 5 April 1988 Resolution 10 (Khoan 10) treated the farm household as an independent economic unit and gave it land for the long term."
+   }
+  },
+  {
+   "art": "ep27_doimoi1986_b4",
+   "who": "mua_nongdan",
+   "unlock": [
+    "c27_mua_fiction"
+   ],
+   "text": {
+    "vi": "Cháu là Mùa, nhà cháu làm ruộng. Cháu mong mùa lúa này bội thu, nhưng bão lũ cứ rình rập. Giúp cháu giữ vụ mùa và phiên chợ nhé!",
+    "en": "I am Mua, and my family farms rice. I hope this season's harvest is plentiful, but storms and floods keep threatening. Please help me protect the harvest and the market!"
+   }
+  },
+  {
+   "art": "ep27_doimoi1986_b5",
+   "who": "ong_su",
+   "text": {
+    "vi": "Nhiệm vụ của em: bảo vệ vụ mùa và phiên chợ khỏi những đợt bão lũ. Cơn bão ở đây là phép ẩn dụ cho thử thách, không phải kẻ thù hay một trận đánh có thật!",
+    "en": "Your mission: protect the harvest and the market from waves of storms and floods. The storm here is a metaphor for challenges, not an enemy or a real battle!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep27_doimoi1986_b6",
+   "who": "ong_su",
+   "unlock": [
+    "c27_rice"
+   ],
+   "text": {
+    "vi": "Năm 1989, lần đầu tiên Việt Nam không chỉ đủ lương thực trong nước mà còn xuất khẩu hơn một triệu tấn gạo (các nguồn ghi 1,2 hoặc 1,4 triệu tấn).",
+    "en": "In 1989, for the first time, Viet Nam not only had enough food at home but also exported more than one million tonnes of rice (sources say 1.2 or 1.4 million tonnes)."
+   }
+  },
+  {
+   "art": "ep27_doimoi1986_b7",
+   "who": "ong_su",
+   "unlock": [
+    "c27_1995"
+   ],
+   "text": {
+    "vi": "Năm 1995, Việt Nam bình thường hóa quan hệ với Hoa Kỳ và ngày 28/7/1995 trở thành thành viên thứ bảy của ASEAN.",
+    "en": "In 1995 Viet Nam normalised relations with the United States and on 28 July 1995 became the seventh member of ASEAN."
+   }
+  },
+  {
+   "art": "ep27_doimoi1986_b8",
+   "who": "ong_su",
+   "unlock": [
+    "c27_wto"
+   ],
+   "text": {
+    "vi": "Ngày 11/1/2007, Việt Nam trở thành thành viên thứ 150 của Tổ chức Thương mại Thế giới (WTO).",
+    "en": "On 11 January 2007 Viet Nam became the 150th member of the World Trade Organization (WTO)."
+   }
+  },
+  {
+   "art": "ep27_doimoi1986_b9",
+   "who": "ong_su",
+   "unlock": [
+    "c27_debate"
+   ],
+   "text": {
+    "vi": "Đổi Mới là một chặng đường dài, có thành tựu và cả thách thức. Các nhà nghiên cứu vẫn bàn về nguồn gốc và cách đánh giá. Em hãy nhớ các mốc chính và tiếp tục tò mò nhé!",
+    "en": "Doi Moi was a long journey with both achievements and challenges. Researchers still discuss its origins and how to judge it. Remember the main milestones and stay curious!"
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Tháng 12/1986, Đại hội VI của Đảng Cộng sản Việt Nam mở đầu Đổi Mới; kinh tế nhiều thành phần được khẳng định.",
+   "en": "In December 1986 the Sixth Congress of the Communist Party of Viet Nam launched Doi Moi; a multi-sector economy was affirmed."
+  },
+  {
+   "vi": "Luật Đầu tư nước ngoài (29/12/1987) và Nghị quyết 10 (5/4/1988) mở đường cho đầu tư và nông nghiệp phát triển.",
+   "en": "The Foreign Investment Law (29 Dec 1987) and Resolution 10 (5 Apr 1988) opened the way for investment and farming growth."
+  },
+  {
+   "vi": "Năm 1989 Việt Nam xuất khẩu hơn một triệu tấn gạo; 1995 gia nhập ASEAN; 2007 gia nhập WTO.",
+   "en": "In 1989 Viet Nam exported over one million tonnes of rice; 1995 joined ASEAN; 2007 joined the WTO."
+  },
+  {
+   "vi": "Nhân vật Mùa là hư cấu; bão và lũ trong màn chơi là phép ẩn dụ cho thử thách.",
+   "en": "The character Mua is fiction; the storms and floods in the level are a metaphor for challenges."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Phiên chợ ở giữa, đứng gần để che chắn cho nó.",
+   "en": "The market is in the middle, stay close to shield it."
+  },
+  {
+   "vi": "Dọn những đợt sóng nhỏ trước khi cơn bão lớn tới.",
+   "en": "Clear the small waves before the great storm arrives."
+  },
+  {
+   "vi": "Đừng đi quá xa, luôn quay lại bảo vệ vụ mùa.",
+   "en": "Do not go too far, keep coming back to protect the harvest."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "mua_nongdan",
+    "name": {
+     "vi": "Mùa",
+     "en": "Mua"
+    },
+    "text": {
+     "vi": "Nước đang dâng! Giữ vụ mùa nhé!",
+     "en": "The water is rising! Protect the harvest!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Cơn bão lớn đang tới. Bình tĩnh, giữ vững phiên chợ!",
+     "en": "The great storm is coming. Stay calm and hold the market steady!"
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "mua_nongdan",
+    "name": {
+     "vi": "Mùa",
+     "en": "Mua"
+    },
+    "text": {
+     "vi": "Lúa vẫn còn! Cố thêm chút nữa!",
+     "en": "The rice is still safe! A little more!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Bão tan, vụ mùa và phiên chợ đều an toàn. Giỏi lắm!",
+     "en": "The storm is gone and both harvest and market are safe. Well done!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Cơn bão lớn đã tan, vụ mùa và phiên chợ an toàn.",
+    "en": "The great storm has faded and the harvest and market are safe."
+   },
+   "codex": "c27_rice"
+  }
+ },
+ "codex": [
+  {
+   "id": "c27_background",
+   "kind": "true",
+   "title": {
+    "vi": "Trước Đổi Mới",
+    "en": "Before Doi Moi"
+   },
+   "body": {
+    "vi": "Cuối thập niên 1980, nền kinh tế Việt Nam gặp nhiều khó khăn, lạm phát ở mức rất cao. Các nguồn ghi con số lạm phát khác nhau nên game không nêu con số cụ thể.",
+    "en": "In the late 1980s Viet Nam's economy was in difficulty and inflation was very high. Sources give different inflation figures, so the game does not state an exact number."
+   },
+   "source": "nvsk.vnanet.vn; The Diplomat; ipus.snu.ac.kr (Viet Hanh Ho, Doi Moi in Vietnam)",
+   "vocab": [
+    {
+     "en": "inflation",
+     "vi": "lạm phát"
+    },
+    {
+     "en": "economy",
+     "vi": "nền kinh tế"
+    }
+   ]
+  },
+  {
+   "id": "c27_congress",
+   "kind": "true",
+   "title": {
+    "vi": "Đại hội VI, tháng 12/1986",
+    "en": "The Sixth Congress, December 1986"
+   },
+   "body": {
+    "vi": "Đại hội VI của Đảng Cộng sản Việt Nam, họp tháng 12/1986, được xem là điểm khởi đầu của công cuộc Đổi Mới, đổi mới trước hết về kinh tế.",
+    "en": "The Sixth Congress of the Communist Party of Viet Nam, held in December 1986, is seen as the starting point of Doi Moi, which began with economic renewal."
+   },
+   "source": "nvsk.vnanet.vn (Đảng lãnh đạo công cuộc Đổi mới); congthuong.vn; Wikipedia: Economic history of Vietnam",
+   "vocab": [
+    {
+     "en": "congress",
+     "vi": "đại hội"
+    },
+    {
+     "en": "renewal",
+     "vi": "sự đổi mới"
+    }
+   ]
+  },
+  {
+   "id": "c27_mixed",
+   "kind": "true",
+   "title": {
+    "vi": "Kinh tế nhiều thành phần",
+    "en": "A multi-sector economy"
+   },
+   "body": {
+    "vi": "Đại hội VI khẳng định kinh tế nhiều thành phần cùng tồn tại và đề ra ba chương trình kinh tế lớn, trong đó có chương trình sản xuất hàng xuất khẩu. Doanh nghiệp tư nhân dần được cho phép hoạt động.",
+    "en": "The Sixth Congress affirmed that several economic sectors could exist together and set three major economic programmes, including one for export goods. Private businesses were gradually permitted."
+   },
+   "source": "nvsk.vnanet.vn; Wikipedia: Economic history of Vietnam; factsanddetails.com",
+   "vocab": [
+    {
+     "en": "sector",
+     "vi": "thành phần, khu vực"
+    },
+    {
+     "en": "private",
+     "vi": "tư nhân"
+    }
+   ]
+  },
+  {
+   "id": "c27_fdi",
+   "kind": "true",
+   "title": {
+    "vi": "Luật Đầu tư nước ngoài 1987",
+    "en": "The 1987 Foreign Investment Law"
+   },
+   "body": {
+    "vi": "Quốc hội thông qua Luật Đầu tư nước ngoài ngày 29/12/1987, văn bản đầu tiên về đầu tư nước ngoài, mở cửa cho các nhà đầu tư nước ngoài vào Việt Nam.",
+    "en": "The National Assembly passed the Foreign Investment Law on 29 December 1987, the first law on foreign investment, opening the door to foreign investors in Viet Nam."
+   },
+   "source": "nvsk.vnanet.vn; ipus.snu.ac.kr (Viet Hanh Ho)",
+   "vocab": [
+    {
+     "en": "investment",
+     "vi": "đầu tư"
+    },
+    {
+     "en": "foreign",
+     "vi": "nước ngoài"
+    }
+   ]
+  },
+  {
+   "id": "c27_khoan10",
+   "kind": "true",
+   "title": {
+    "vi": "Nghị quyết 10 (Khoán 10)",
+    "en": "Resolution 10 (Khoan 10)"
+   },
+   "body": {
+    "vi": "Ngày 5/4/1988, Bộ Chính trị ra Nghị quyết 10 về đổi mới quản lý nông nghiệp. Hộ nông dân được xem là đơn vị kinh tế tự chủ ở nông thôn và được nhận đất khoán lâu dài.",
+    "en": "On 5 April 1988 the Politburo issued Resolution 10 on agricultural management reform. The farm household was treated as an independent economic unit in the countryside and could receive land contracts for the long term."
+   },
+   "source": "nvsk.vnanet.vn (Đổi mới 1986-1995); nhandan.vn (Nguyễn Văn Linh)",
+   "vocab": [
+    {
+     "en": "household",
+     "vi": "hộ gia đình"
+    },
+    {
+     "en": "contract",
+     "vi": "hợp đồng, khoán"
+    }
+   ]
+  },
+  {
+   "id": "c27_rice",
+   "kind": "true",
+   "title": {
+    "vi": "Xuất khẩu gạo 1989",
+    "en": "Rice exports in 1989"
+   },
+   "body": {
+    "vi": "Năm 1989, Việt Nam lần đầu vừa đủ lương thực trong nước vừa xuất khẩu hơn một triệu tấn gạo. Các nguồn ghi 1,2 hoặc 1,4 triệu tấn nên game nói hơn một triệu tấn.",
+    "en": "In 1989 Viet Nam, for the first time, had enough food at home and also exported more than one million tonnes of rice. Sources say 1.2 or 1.4 million tonnes, so the game says over one million."
+   },
+   "source": "nvsk.vnanet.vn; congthuong.vn; Wikipedia: Economic history of Vietnam",
+   "vocab": [
+    {
+     "en": "to export",
+     "vi": "xuất khẩu"
+    },
+    {
+     "en": "harvest",
+     "vi": "vụ mùa, thu hoạch"
+    }
+   ]
+  },
+  {
+   "id": "c27_1995",
+   "kind": "true",
+   "title": {
+    "vi": "Năm 1995: ASEAN và Hoa Kỳ",
+    "en": "1995: ASEAN and the United States"
+   },
+   "body": {
+    "vi": "Năm 1995 Việt Nam bình thường hóa quan hệ với Hoa Kỳ. Ngày 28/7/1995, Việt Nam trở thành thành viên thứ bảy của ASEAN, khối hợp tác các nước Đông Nam Á.",
+    "en": "In 1995 Viet Nam normalised relations with the United States. On 28 July 1995 Viet Nam became the seventh member of ASEAN, the Southeast Asian regional group."
+   },
+   "source": "asean.org (Vietnam in ASEAN); Britannica: Vietnam since c.1990; factsanddetails.com",
+   "vocab": [
+    {
+     "en": "member",
+     "vi": "thành viên"
+    },
+    {
+     "en": "regional",
+     "vi": "thuộc khu vực"
+    }
+   ]
+  },
+  {
+   "id": "c27_wto",
+   "kind": "true",
+   "title": {
+    "vi": "Gia nhập WTO 2007",
+    "en": "Joining the WTO in 2007"
+   },
+   "body": {
+    "vi": "Ngày 11/1/2007, Việt Nam trở thành thành viên thứ 150 của Tổ chức Thương mại Thế giới (WTO).",
+    "en": "On 11 January 2007 Viet Nam became the 150th member of the World Trade Organization (WTO)."
+   },
+   "source": "wto.org (Viet Nam accession page); Britannica: Vietnam since c.1990",
+   "vocab": [
+    {
+     "en": "trade",
+     "vi": "thương mại"
+    },
+    {
+     "en": "organization",
+     "vi": "tổ chức"
+    }
+   ]
+  },
+  {
+   "id": "c27_debate",
+   "kind": "legend",
+   "title": {
+    "vi": "Đổi Mới bắt đầu từ đâu?",
+    "en": "Where did Doi Moi begin?"
+   },
+   "body": {
+    "vi": "Một số nhà nghiên cứu cho rằng Đổi Mới là kết quả của quá trình tìm tòi, thử nghiệm trước năm 1986 chứ không chỉ một quyết định tại Đại hội VI. Các nhà nghiên cứu cũng đánh giá khác nhau về kết quả và thách thức.",
+    "en": "Some researchers argue that Doi Moi grew out of earlier searching and experiments before 1986 rather than one decision at the Sixth Congress. Researchers also judge its results and challenges differently."
+   },
+   "source": "ipus.snu.ac.kr (Viet Hanh Ho); The Diplomat (The Myth of Doi Moi); resolve.cambridge.org",
+   "vocab": [
+    {
+     "en": "origin",
+     "vi": "nguồn gốc"
+    },
+    {
+     "en": "challenge",
+     "vi": "thách thức"
+    }
+   ]
+  },
+  {
+   "id": "c27_mua_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Mùa, cô bé nông dân",
+    "en": "Mua, the farm girl"
+   },
+   "body": {
+    "vi": "Mùa là nhân vật do trò chơi tạo ra. Mùa không có trong sử sách, các lời thoại của Mùa là hư cấu. Bão và lũ trong màn chơi là phép ẩn dụ cho thử thách.",
+    "en": "Mua is a character created by the game. She is not in the history books, and her lines are fiction. The storms and floods in the level are a metaphor for challenges."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "metaphor",
+     "vi": "phép ẩn dụ"
+    },
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q27_01",
+   "topic": "ep27_doimoi1986",
+   "q": {
+    "vi": "Công cuộc Đổi Mới được mở đầu bởi đại hội nào, vào năm nào?",
+    "en": "Which congress launched Doi Moi, and in which year?"
+   },
+   "choices": [
+    {
+     "vi": "Đại hội I, năm 1930",
+     "en": "The First Congress, 1930"
+    },
+    {
+     "vi": "Đại hội VI, năm 1986",
+     "en": "The Sixth Congress, 1986"
+    },
+    {
+     "vi": "Đại hội II, năm 1951",
+     "en": "The Second Congress, 1951"
+    },
+    {
+     "vi": "Đại hội X, năm 2006",
+     "en": "The Tenth Congress, 2006"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Đại hội VI họp vào tháng 12/1986.",
+    "en": "The Sixth Congress met in December 1986."
+   }
+  },
+  {
+   "id": "q27_02",
+   "topic": "ep27_doimoi1986",
+   "q": {
+    "vi": "Văn bản nào ngày 29/12/1987 mở cửa cho các nhà đầu tư nước ngoài?",
+    "en": "Which law of 29 December 1987 opened the door to foreign investors?"
+   },
+   "choices": [
+    {
+     "vi": "Luật Đầu tư nước ngoài",
+     "en": "The Foreign Investment Law"
+    },
+    {
+     "vi": "Luật Hôn nhân",
+     "en": "The Marriage Law"
+    },
+    {
+     "vi": "Luật Giao thông",
+     "en": "The Traffic Law"
+    },
+    {
+     "vi": "Luật Quốc tịch",
+     "en": "The Nationality Law"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Đây là văn bản đầu tiên về đầu tư nước ngoài.",
+    "en": "This was the first law on foreign investment."
+   }
+  },
+  {
+   "id": "q27_03",
+   "topic": "ep27_doimoi1986",
+   "q": {
+    "vi": "Nghị quyết 10 (Khoán 10) năm 1988 coi đơn vị nào là đơn vị kinh tế tự chủ ở nông thôn?",
+    "en": "In Resolution 10 (Khoan 10) of 1988, which unit was treated as the independent economic unit in the countryside?"
+   },
+   "choices": [
+    {
+     "vi": "Thành phố",
+     "en": "The city"
+    },
+    {
+     "vi": "Nhà máy lớn",
+     "en": "The big factory"
+    },
+    {
+     "vi": "Hộ nông dân",
+     "en": "The farm household"
+    },
+    {
+     "vi": "Cảng biển",
+     "en": "The seaport"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Hộ nông dân được nhận đất khoán lâu dài.",
+    "en": "Farm households could receive land contracts for the long term."
+   }
+  },
+  {
+   "id": "q27_04",
+   "topic": "ep27_doimoi1986",
+   "q": {
+    "vi": "Năm 1989, Việt Nam đạt được điều gì về lúa gạo?",
+    "en": "What did Viet Nam achieve with rice in 1989?"
+   },
+   "choices": [
+    {
+     "vi": "Ngừng trồng lúa",
+     "en": "Stopped growing rice"
+    },
+    {
+     "vi": "Chỉ nhập khẩu gạo",
+     "en": "Only imported rice"
+    },
+    {
+     "vi": "Cấm mọi buôn bán gạo",
+     "en": "Banned all rice trade"
+    },
+    {
+     "vi": "Lần đầu đủ ăn và xuất khẩu hơn một triệu tấn gạo",
+     "en": "For the first time had enough to eat and exported over one million tonnes of rice"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Các nguồn ghi 1,2 hoặc 1,4 triệu tấn.",
+    "en": "Sources say 1.2 or 1.4 million tonnes."
+   }
+  },
+  {
+   "id": "q27_05",
+   "topic": "ep27_doimoi1986",
+   "q": {
+    "vi": "Việt Nam gia nhập ASEAN vào ngày 28/7 năm nào?",
+    "en": "In which year did Viet Nam join ASEAN on 28 July?"
+   },
+   "choices": [
+    {
+     "vi": "1975",
+     "en": "1975"
+    },
+    {
+     "vi": "1995",
+     "en": "1995"
+    },
+    {
+     "vi": "1986",
+     "en": "1986"
+    },
+    {
+     "vi": "2007",
+     "en": "2007"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Việt Nam là thành viên thứ bảy của ASEAN.",
+    "en": "Viet Nam was ASEAN's seventh member."
+   }
+  },
+  {
+   "id": "q27_06",
+   "topic": "ep27_doimoi1986",
+   "q": {
+    "vi": "Việt Nam trở thành thành viên thứ 150 của WTO vào năm nào?",
+    "en": "In which year did Viet Nam become the 150th member of the WTO?"
+   },
+   "choices": [
+    {
+     "vi": "2007",
+     "en": "2007"
+    },
+    {
+     "vi": "1995",
+     "en": "1995"
+    },
+    {
+     "vi": "1989",
+     "en": "1989"
+    },
+    {
+     "vi": "1976",
+     "en": "1976"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Ngày cụ thể là 11/1/2007.",
+    "en": "The exact date was 11 January 2007."
+   }
+  },
+  {
+   "id": "q27_07",
+   "topic": "ep27_doimoi1986",
+   "q": {
+    "vi": "'Economy' trong tiếng Việt là gì?",
+    "en": "What is 'economy' in Vietnamese?"
+   },
+   "choices": [
+    {
+     "vi": "Nền nghệ thuật",
+     "en": "Nen nghe thuat (the arts)"
+    },
+    {
+     "vi": "Nền quân sự",
+     "en": "Nen quan su (the military)"
+    },
+    {
+     "vi": "Nền kinh tế",
+     "en": "Nen kinh te (the system of making, trading and using goods and money)"
+    },
+    {
+     "vi": "Nền thể thao",
+     "en": "Nen the thao (sports)"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Doi Moi bắt đầu bằng đổi mới kinh tế.",
+    "en": "Doi Moi began with economic renewal."
+   }
+  },
+  {
+   "id": "q27_08",
+   "topic": "ep27_doimoi1986",
+   "q": {
+    "vi": "'To export' nghĩa là gì?",
+    "en": "What does 'to export' mean?"
+   },
+   "choices": [
+    {
+     "vi": "Mua hàng từ nước ngoài",
+     "en": "To buy goods from other countries"
+    },
+    {
+     "vi": "Bán hàng hóa ra nước ngoài",
+     "en": "To sell goods to other countries"
+    },
+    {
+     "vi": "Làm hỏng hàng hóa",
+     "en": "To spoil goods"
+    },
+    {
+     "vi": "Cất hàng vào kho",
+     "en": "To store goods in a warehouse"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Xuất khẩu gạo là một thành tựu của thời kỳ Đổi Mới.",
+    "en": "Exporting rice was an achievement of the Doi Moi period."
+   }
+  }
+ ]
+}

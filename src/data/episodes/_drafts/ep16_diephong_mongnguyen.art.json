@@ -1,0 +1,22 @@
+{
+ "bg": "Top-down view of green rice fields and dirt roads beside a wide river with a timber landing, low earthen defences, bamboo groves and a distant walled city, open ground for a battle arena, no people",
+ "card": "Wide scene of a great hall with open front steps where many elderly villagers stand together raising their hands, banners and drums, warm light, folk-art style, with warships on a river far behind",
+ "beats": {
+  "ep16_diephong_mongnguyen_b1": "A river landing with Vietnamese warships and soldiers attacking an invading army that is retreating along the bank, banners flying, no gore",
+  "ep16_diephong_mongnguyen_b2": "A senior minister in dark robes standing firmly in front of a seated king in a palace hall, serious and determined",
+  "ep16_diephong_mongnguyen_b3": "Many white-haired village elders standing on the steps of a grand wooden hall with a retired king and a young king looking on, lanterns and banners",
+  "ep16_diephong_mongnguyen_b4": "A noble prince seated at a desk writing a long scroll by lamplight, generals in armor standing and listening in a camp tent",
+  "ep16_diephong_mongnguyen_b5": "A young village girl with a bag running through green rice fields beside a river, determined and quick",
+  "ep16_diephong_mongnguyen_b6": "A great river with approaching foreign war boats and a distant city, dark clouds, Vietnamese soldiers watching from a hillside",
+  "ep16_diephong_mongnguyen_b7": "Vietnamese warships and soldiers advancing along a wide river with red banners, bright summer morning, brave and organized",
+  "ep16_diephong_mongnguyen_b8": "An enemy general's banner falling on a river bank while soldiers withdraw, calm illustration without gore",
+  "ep16_diephong_mongnguyen_b9": "A map-like river delta at dusk with a distant narrow river mouth glowing, hinting at a coming big battle",
+  "ep16_diephong_mongnguyen_b10": "Peaceful capital city gates opening at sunrise, banners and citizens cheering"
+ },
+ "portraits": {
+  "tran_hung_dao": "Portrait of a dignified Vietnamese prince-general of the 13th century in armor and a plumed helmet, firm wise face, bust, folk art style",
+  "tran_thu_do": "Portrait of a firm elderly Vietnamese minister of the 13th century in dark court robes, serious face, bust",
+  "be_lua": "Portrait of a bright young village girl messenger with braided hair and a cloth bag, bust, friendly smile",
+  "toa_do": "Portrait of a stern Mongol-Yuan general of the 13th century in armor and a fur-trimmed helmet, serious face, bust, respectful historical style"
+ }
+}

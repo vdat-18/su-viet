@@ -1,0 +1,739 @@
+{
+ "id": "ep24_cachmang1945",
+ "status": "draft",
+ "era": {
+  "vi": "Thời hiện đại",
+  "en": "The Modern Era"
+ },
+ "year": {
+  "vi": "Tháng 8 – 2/9/1945",
+  "en": "August - 2 September 1945"
+ },
+ "title": {
+  "vi": "Tháng Tám 1945",
+  "en": "August 1945"
+ },
+ "blurb": {
+  "vi": "Giữa tháng 8/1945, Tổng khởi nghĩa giành chính quyền trong cả nước. Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập ở Quảng trường Ba Đình. Màn chơi là một phép ẩn dụ: bạn đưa lá cờ đến Ba Đình qua những cơn lốc, không phải một trận đánh có thật.",
+  "en": "In mid-August 1945 the General Uprising took power across the country. On 2 September 1945 President Ho Chi Minh read the Declaration of Independence at Ba Dinh Square. The level is a gameplay abstraction: you carry a flag to Ba Dinh through whirlwinds, it is not a real battle."
+ },
+ "objective": {
+  "vi": "Đưa lá cờ đến Ba Đình an toàn qua cơn lốc!",
+  "en": "Carry the flag safely to Ba Dinh through the whirlwind!"
+ },
+ "art": {
+  "bg": "ep24_cachmang1945_bg",
+  "card": "ep24_cachmang1945_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "defend",
+  "modifier": "none",
+  "faction_color": "#7d8c9e",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 0,
+    "heavy": 0
+   },
+   {
+    "light": 3,
+    "archer": 2,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Cơn lốc lớn",
+    "en": "The great whirlwind"
+   },
+   "hp": 500,
+   "escort": {
+    "light": 2
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep24_cachmang1945_b1",
+   "who": "ong_su",
+   "unlock": [
+    "c24_background"
+   ],
+   "text": {
+    "vi": "Giữa tháng 8 năm 1945, Nhật Bản đầu hàng Đồng minh. Mặt trận Việt Minh lãnh đạo cuộc Tổng khởi nghĩa, kéo dài khoảng 15 ngày, từ 13 đến 28 tháng 8.",
+    "en": "In mid-August 1945 Japan surrendered to the Allies. The Viet Minh front led the General Uprising, which lasted about 15 days, from 13 to 28 August."
+   }
+  },
+  {
+   "art": "ep24_cachmang1945_b2",
+   "who": "ong_su",
+   "unlock": [
+    "c24_august"
+   ],
+   "text": {
+    "vi": "Ngày 19/8, Hà Nội giành chính quyền. Ngày 23/8 đến lượt Huế, ngày 25/8 là Sài Gòn và Nam Bộ. Cả nước tràn ngập cờ đỏ.",
+    "en": "On 19 August Hanoi took power. Hue followed on 23 August, and Saigon and the South on 25 August. The whole country filled with red flags."
+   }
+  },
+  {
+   "art": "ep24_cachmang1945_b3",
+   "who": "ong_su",
+   "unlock": [
+    "c24_baodai"
+   ],
+   "text": {
+    "vi": "Ngày 30/8, vua Bảo Đại, vị vua cuối cùng của triều Nguyễn, làm lễ thoái vị ở cổng Ngọ Môn, Huế. Chế độ quân chủ ở Việt Nam chấm dứt.",
+    "en": "On 30 August Emperor Bao Dai, the last emperor of the Nguyen dynasty, took part in the abdication ceremony at the Ngo Mon gate in Hue. Monarchy in Viet Nam came to an end."
+   }
+  },
+  {
+   "art": "ep24_cachmang1945_b4",
+   "who": "mai_hanoi",
+   "unlock": [
+    "c24_mai_fiction"
+   ],
+   "text": {
+    "vi": "Cháu là Mai ở Hà Nội. Nhà cháu sắp đi dự một buổi lễ lớn ở vườn hoa Ba Đình. Cháu xin được cầm lá cờ nhé!",
+    "en": "I am Mai from Hanoi. My family is going to a great ceremony in Ba Dinh garden. Please let me carry the flag!"
+   }
+  },
+  {
+   "art": "ep24_cachmang1945_b5",
+   "who": "ong_su",
+   "text": {
+    "vi": "Nhiệm vụ của em: đưa lá cờ đến Ba Đình qua những cơn lốc. Đây là phép ẩn dụ của trò chơi, không phải một trận đánh có thật!",
+    "en": "Your mission: carry the flag to Ba Dinh through the whirlwinds. This is a metaphor in the game, not a real battle!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep24_cachmang1945_b6",
+   "who": "ong_su",
+   "unlock": [
+    "c24_ceremony",
+    "c24_name",
+    "c24_crowd"
+   ],
+   "text": {
+    "vi": "Chiều ngày 2 tháng 9 năm 1945, lúc 14 giờ, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập ở Quảng trường Ba Đình, Hà Nội, tuyên bố nước Việt Nam Dân chủ Cộng hòa ra đời. Chính phủ lâm thời ra mắt nhân dân.",
+    "en": "On the afternoon of 2 September 1945, at 2 pm, President Ho Chi Minh read the Declaration of Independence at Ba Dinh Square in Hanoi, announcing the birth of the Democratic Republic of Viet Nam. The Provisional Government was presented to the people."
+   }
+  },
+  {
+   "art": "ep24_cachmang1945_b7",
+   "who": "ong_su",
+   "unlock": [
+    "c24_declaration"
+   ],
+   "text": {
+    "vi": "Bản Tuyên ngôn mở đầu bằng câu: Tất cả mọi người đều sinh ra có quyền bình đẳng. Văn kiện nhắc đến Tuyên ngôn Độc lập của Mỹ (1776) và Tuyên ngôn Nhân quyền và Dân quyền của Pháp.",
+    "en": "The Declaration opens with the words: all people are born with equal rights. The text refers to the American Declaration of Independence (1776) and the French Declaration of the Rights of Man and of the Citizen."
+   }
+  },
+  {
+   "art": "ep24_cachmang1945_b8",
+   "who": "ong_su",
+   "unlock": [
+    "c24_flag",
+    "c24_nationalday"
+   ],
+   "text": {
+    "vi": "Bản Tuyên ngôn khẳng định rằng nước Việt Nam có quyền hưởng tự do và độc lập. Trong buổi lễ, cờ đỏ sao vàng được kéo lên và bài Tiến quân ca vang lên.",
+    "en": "The Declaration states that Viet Nam has the right to enjoy freedom and independence. During the ceremony the red flag with a yellow star was raised and the song Tien Quan Ca was played."
+   }
+  },
+  {
+   "art": "ep24_cachmang1945_b9",
+   "who": "ong_su",
+   "text": {
+    "vi": "Ngày 2 tháng 9 từ đó là Quốc khánh của nước ta. Còn nhiều thử thách phía trước, nhưng em đã chứng kiến một trang sử lớn!",
+    "en": "From then on 2 September has been our National Day. Many challenges lay ahead, but you have witnessed a great page of history!"
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Tổng khởi nghĩa tháng 8/1945: Hà Nội 19/8, Huế 23/8, Sài Gòn 25/8; lễ thoái vị của vua Bảo Đại ở Huế ngày 30/8.",
+   "en": "General Uprising of August 1945: Hanoi 19 Aug, Hue 23 Aug, Saigon 25 Aug; Emperor Bao Dai's abdication ceremony in Hue on 30 Aug."
+  },
+  {
+   "vi": "Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập ở Quảng trường Ba Đình, tuyên bố nước Việt Nam Dân chủ Cộng hòa.",
+   "en": "On 2 September 1945 President Ho Chi Minh read the Declaration of Independence at Ba Dinh Square, announcing the Democratic Republic of Viet Nam."
+  },
+  {
+   "vi": "Tuyên ngôn nhắc đến các tuyên ngôn nổi tiếng của Mỹ và Pháp, và khẳng định Việt Nam có quyền hưởng tự do và độc lập.",
+   "en": "The Declaration refers to famous American and French declarations and states that Viet Nam has the right to freedom and independence."
+  },
+  {
+   "vi": "Nhân vật Mai là hư cấu; màn chơi là phép ẩn dụ, không phải một trận đánh có thật.",
+   "en": "The character Mai is fiction; the level is a metaphor, not a real battle."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Lá cờ ở giữa, hãy đứng gần để che gió cho nó.",
+   "en": "The flag stands in the middle, stay close to shield it from the wind."
+  },
+  {
+   "vi": "Dọn các luồng gió nhỏ trước, rồi mới đối mặt cơn lốc lớn.",
+   "en": "Clear the small gusts first, then face the big whirlwind."
+  },
+  {
+   "vi": "Đừng đi quá xa lá cờ, hãy luôn quay về bảo vệ nó.",
+   "en": "Do not wander too far from the flag, keep returning to protect it."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "mai_hanoi",
+    "name": {
+     "vi": "Mai",
+     "en": "Mai"
+    },
+    "text": {
+     "vi": "Gió mạnh quá! Giữ chặt lá cờ nhé!",
+     "en": "The wind is strong! Hold the flag tight!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Cơn lốc lớn đang tới. Bình tĩnh, Ba Đình ở ngay phía trước!",
+     "en": "The great whirlwind is coming. Stay calm, Ba Dinh is just ahead!"
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "mai_hanoi",
+    "name": {
+     "vi": "Mai",
+     "en": "Mai"
+    },
+    "text": {
+     "vi": "Cờ vẫn bay! Sắp tới nơi rồi!",
+     "en": "The flag is still flying! Almost there!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Lá cờ đã đến Ba Đình. Chúc mừng em!",
+     "en": "The flag has reached Ba Dinh. Well done!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Cơn lốc đã tan, lá cờ vẫn bay.",
+    "en": "The whirlwind has faded and the flag still flies."
+   },
+   "codex": "c24_flag"
+  }
+ },
+ "codex": [
+  {
+   "id": "c24_background",
+   "kind": "true",
+   "title": {
+    "vi": "Mùa hè năm 1945",
+    "en": "Summer 1945"
+   },
+   "body": {
+    "vi": "Giữa tháng 8/1945, Nhật Bản đầu hàng Đồng minh. Mặt trận Việt Minh, do Hồ Chí Minh đứng đầu, lãnh đạo cuộc Tổng khởi nghĩa giành chính quyền.",
+    "en": "In mid-August 1945 Japan surrendered to the Allies. The Viet Minh front, led by Ho Chi Minh, led the General Uprising to take power."
+   },
+   "source": "Wikipedia: August Revolution; Wikipedia tiếng Việt: Cách mạng tháng Tám; vanban.chinhphu.vn",
+   "vocab": [
+    {
+     "en": "uprising",
+     "vi": "cuộc khởi nghĩa"
+    },
+    {
+     "en": "to surrender",
+     "vi": "đầu hàng"
+    }
+   ]
+  },
+  {
+   "id": "c24_august",
+   "kind": "true",
+   "title": {
+    "vi": "Cách mạng tháng Tám",
+    "en": "The August Revolution"
+   },
+   "body": {
+    "vi": "Cuộc Tổng khởi nghĩa kéo dài khoảng 15 ngày, từ 13 đến 28/8/1945. Hà Nội giành chính quyền 19/8, Huế 23/8, Sài Gòn và Nam Bộ 25/8.",
+    "en": "The General Uprising lasted about 15 days, from 13 to 28 August 1945. Hanoi took power on 19 August, Hue on 23 August, and Saigon and the South on 25 August."
+   },
+   "source": "nhandan.vn; Wikipedia tiếng Việt: Cách mạng tháng Tám; Đề cương tuyên truyền 80 năm CMT8",
+   "vocab": [
+    {
+     "en": "revolution",
+     "vi": "cách mạng"
+    },
+    {
+     "en": "to take power",
+     "vi": "giành chính quyền"
+    }
+   ]
+  },
+  {
+   "id": "c24_baodai",
+   "kind": "true",
+   "title": {
+    "vi": "Vua Bảo Đại thoái vị",
+    "en": "Emperor Bao Dai abdicates"
+   },
+   "body": {
+    "vi": "Bảo Đại là vị vua cuối cùng của triều Nguyễn. Lễ thoái vị diễn ra ngày 30/8/1945 ở Ngọ Môn, Huế. Ngày ban chiếu thoái vị được chép khác nhau (25/8 hoặc 28/8), nên game nêu ngày làm lễ.",
+    "en": "Bao Dai was the last emperor of the Nguyen dynasty. The abdication ceremony took place on 30 August 1945 at Ngo Mon in Hue. The date of the abdication edict is given differently (25 or 28 August), so the game uses the ceremony date."
+   },
+   "source": "nhandan.vn; Wikipedia: Abolition of the Nguyễn dynasty; giaoduc.net.vn",
+   "vocab": [
+    {
+     "en": "to abdicate",
+     "vi": "thoái vị"
+    },
+    {
+     "en": "monarchy",
+     "vi": "chế độ quân chủ"
+    }
+   ]
+  },
+  {
+   "id": "c24_ceremony",
+   "kind": "true",
+   "title": {
+    "vi": "Lễ ngày 2/9/1945",
+    "en": "The ceremony of 2 September 1945"
+   },
+   "body": {
+    "vi": "Lúc 14 giờ ngày 2/9/1945 tại Quảng trường Ba Đình, Hà Nội, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập. Chính phủ lâm thời ra mắt, quốc kỳ được kéo lên và bài Tiến quân ca vang lên.",
+    "en": "At 2 pm on 2 September 1945 at Ba Dinh Square in Hanoi, President Ho Chi Minh read the Declaration of Independence. The Provisional Government was presented, the national flag raised and Tien Quan Ca played."
+   },
+   "source": "nhandan.vn (Tuyên ngôn Độc lập: Thời khắc lịch sử); qdnd.vn; Wikipedia: National Day (Vietnam)",
+   "vocab": [
+    {
+     "en": "ceremony",
+     "vi": "buổi lễ"
+    },
+    {
+     "en": "square",
+     "vi": "quảng trường"
+    }
+   ]
+  },
+  {
+   "id": "c24_name",
+   "kind": "true",
+   "title": {
+    "vi": "Nước Việt Nam Dân chủ Cộng hòa",
+    "en": "The Democratic Republic of Viet Nam"
+   },
+   "body": {
+    "vi": "Tuyên ngôn Độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa. Chính phủ lâm thời của nước này ra mắt quốc dân trong buổi lễ ngày 2/9/1945.",
+    "en": "The Declaration of Independence announced the birth of the Democratic Republic of Viet Nam. Its Provisional Government was presented to the nation at the ceremony on 2 September 1945."
+   },
+   "source": "vi.wikipedia.org: Tuyên ngôn độc lập (VNDCCH); giaoduc.net.vn; Wikipedia: Declaration of independence of the DRV",
+   "vocab": [
+    {
+     "en": "republic",
+     "vi": "nước cộng hòa"
+    },
+    {
+     "en": "government",
+     "vi": "chính phủ"
+    }
+   ]
+  },
+  {
+   "id": "c24_declaration",
+   "kind": "true",
+   "title": {
+    "vi": "Tuyên ngôn Độc lập",
+    "en": "The Declaration of Independence"
+   },
+   "body": {
+    "vi": "Tuyên ngôn mở đầu bằng câu: Tất cả mọi người đều sinh ra có quyền bình đẳng. Văn bản viện dẫn Tuyên ngôn Độc lập của Mỹ (1776) và Tuyên ngôn Nhân quyền và Dân quyền của Pháp. Cuối bản có câu: Nước Việt Nam có quyền hưởng tự do và độc lập.",
+    "en": "The Declaration opens with the line: all people are born with equal rights. It cites the American Declaration of Independence (1776) and the French Declaration of the Rights of Man and of the Citizen. Near its end: Viet Nam has the right to enjoy freedom and independence."
+   },
+   "source": "nhandan.vn; vi.wikipedia.org; vov.vn; Wikipedia: Vietnamese Declaration of Independence",
+   "vocab": [
+    {
+     "en": "equal",
+     "vi": "bình đẳng"
+    },
+    {
+     "en": "right (noun)",
+     "vi": "quyền"
+    }
+   ]
+  },
+  {
+   "id": "c24_crowd",
+   "kind": "legend",
+   "title": {
+    "vi": "Có bao nhiêu người dự lễ?",
+    "en": "How many people attended?"
+   },
+   "body": {
+    "vi": "Các nguồn chép số người dự lễ ở Ba Đình khác nhau: có nguồn viết hàng nghìn người, có nguồn viết hàng chục vạn người. Vì vậy game chỉ nói là rất đông.",
+    "en": "Sources give different numbers for the crowd at Ba Dinh: some say thousands of people, others say several hundred thousand. So the game just says a very large crowd."
+   },
+   "source": "Wikipedia: Declaration of independence of the DRV (en); vi.wikipedia.org",
+   "vocab": [
+    {
+     "en": "crowd",
+     "vi": "đám đông"
+    },
+    {
+     "en": "estimate",
+     "vi": "ước tính"
+    }
+   ]
+  },
+  {
+   "id": "c24_flag",
+   "kind": "true",
+   "title": {
+    "vi": "Cờ đỏ sao vàng và Tiến quân ca",
+    "en": "The red flag and Tien Quan Ca"
+   },
+   "body": {
+    "vi": "Trong buổi lễ 2/9/1945, cờ đỏ sao vàng được kéo lên và bài Tiến quân ca vang lên. Năm 1976, Quốc hội xác định cờ đỏ sao vàng là quốc kỳ và Tiến quân ca là quốc ca của nước Việt Nam thống nhất.",
+    "en": "At the ceremony on 2 September 1945 the red flag with a yellow star was raised and Tien Quan Ca was played. In 1976 the National Assembly confirmed them as the flag and anthem of the reunified country."
+   },
+   "source": "nhandan.vn; chinhphu.vn (Nghị quyết Quốc hội 2/7/1976)",
+   "vocab": [
+    {
+     "en": "flag",
+     "vi": "cờ"
+    },
+    {
+     "en": "anthem",
+     "vi": "quốc ca"
+    }
+   ]
+  },
+  {
+   "id": "c24_nationalday",
+   "kind": "true",
+   "title": {
+    "vi": "Quốc khánh 2/9",
+    "en": "National Day, 2 September"
+   },
+   "body": {
+    "vi": "Ngày 2 tháng 9 là Quốc khánh của Việt Nam, kỷ niệm ngày đọc Tuyên ngôn Độc lập năm 1945.",
+    "en": "2 September is the National Day of Viet Nam, marking the day the Declaration of Independence was read in 1945."
+   },
+   "source": "Wikipedia: National Day (Vietnam); Đề cương tuyên truyền 80 năm CMT8 & Quốc khánh",
+   "vocab": [
+    {
+     "en": "National Day",
+     "vi": "Quốc khánh"
+    },
+    {
+     "en": "to celebrate",
+     "vi": "kỷ niệm"
+    }
+   ]
+  },
+  {
+   "id": "c24_mai_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Mai, cô bé Hà Nội",
+    "en": "Mai, the girl from Hanoi"
+   },
+   "body": {
+    "vi": "Mai là nhân vật do trò chơi tạo ra. Mai và gia đình cô không có trong sử sách, các lời thoại của Mai là hư cấu. Màn chơi với cơn lốc là phép ẩn dụ.",
+    "en": "Mai is a character created by the game. She and her family are not in the history books, and her lines are fiction. The whirlwind level is a metaphor."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "whirlwind",
+     "vi": "cơn lốc"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q24_01",
+   "topic": "ep24_cachmang1945",
+   "q": {
+    "vi": "Tuyên ngôn Độc lập được đọc vào ngày nào?",
+    "en": "On what date was the Declaration of Independence read?"
+   },
+   "choices": [
+    {
+     "vi": "19/8/1945",
+     "en": "19 August 1945"
+    },
+    {
+     "vi": "2/9/1945",
+     "en": "2 September 1945"
+    },
+    {
+     "vi": "30/4/1975",
+     "en": "30 April 1975"
+    },
+    {
+     "vi": "7/5/1954",
+     "en": "7 May 1954"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Ngày 2/9 từ đó là Quốc khánh.",
+    "en": "2 September has been the National Day ever since."
+   }
+  },
+  {
+   "id": "q24_02",
+   "topic": "ep24_cachmang1945",
+   "q": {
+    "vi": "Tuyên ngôn Độc lập được đọc ở đâu?",
+    "en": "Where was the Declaration of Independence read?"
+   },
+   "choices": [
+    {
+     "vi": "Quảng trường Ba Đình, Hà Nội",
+     "en": "Ba Dinh Square, Hanoi"
+    },
+    {
+     "vi": "Ngọ Môn, Huế",
+     "en": "Ngo Mon gate, Hue"
+    },
+    {
+     "vi": "Bến Nhà Rồng, Sài Gòn",
+     "en": "Nha Rong wharf, Saigon"
+    },
+    {
+     "vi": "Cổ Loa",
+     "en": "Co Loa"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Buổi lễ diễn ra lúc 14 giờ ở Hà Nội.",
+    "en": "The ceremony took place at 2 pm in Hanoi."
+   }
+  },
+  {
+   "id": "q24_03",
+   "topic": "ep24_cachmang1945",
+   "q": {
+    "vi": "Bản Tuyên ngôn nhắc đến những văn kiện nổi tiếng của những nước nào?",
+    "en": "Which countries' famous documents does the Declaration refer to?"
+   },
+   "choices": [
+    {
+     "vi": "Nhật và Hàn Quốc",
+     "en": "Japan and Korea"
+    },
+    {
+     "vi": "Anh và Úc",
+     "en": "Britain and Australia"
+    },
+    {
+     "vi": "Mỹ và Pháp",
+     "en": "The United States and France"
+    },
+    {
+     "vi": "Lào và Thái Lan",
+     "en": "Laos and Thailand"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Đó là Tuyên ngôn Độc lập Mỹ (1776) và Tuyên ngôn Nhân quyền và Dân quyền của Pháp.",
+    "en": "These are the American Declaration of Independence (1776) and the French Declaration of the Rights of Man and of the Citizen."
+   }
+  },
+  {
+   "id": "q24_04",
+   "topic": "ep24_cachmang1945",
+   "q": {
+    "vi": "Ai là vị vua cuối cùng của triều Nguyễn, thoái vị ngày 30/8/1945 ở Huế?",
+    "en": "Who was the last emperor of the Nguyen dynasty, whose abdication ceremony was on 30 August 1945 in Hue?"
+   },
+   "choices": [
+    {
+     "vi": "Gia Long",
+     "en": "Gia Long"
+    },
+    {
+     "vi": "Hàm Nghi",
+     "en": "Ham Nghi"
+    },
+    {
+     "vi": "Tự Đức",
+     "en": "Tu Duc"
+    },
+    {
+     "vi": "Bảo Đại",
+     "en": "Bao Dai"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Chế độ quân chủ ở Việt Nam chấm dứt sau đó.",
+    "en": "Monarchy in Viet Nam ended afterwards."
+   }
+  },
+  {
+   "id": "q24_05",
+   "topic": "ep24_cachmang1945",
+   "q": {
+    "vi": "Thành phố nào giành chính quyền ngày 19/8/1945?",
+    "en": "Which city took power on 19 August 1945?"
+   },
+   "choices": [
+    {
+     "vi": "Huế",
+     "en": "Hue"
+    },
+    {
+     "vi": "Hà Nội",
+     "en": "Hanoi"
+    },
+    {
+     "vi": "Sài Gòn",
+     "en": "Saigon"
+    },
+    {
+     "vi": "Đà Nẵng",
+     "en": "Da Nang"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Huế là ngày 23/8, Sài Gòn là ngày 25/8.",
+    "en": "Hue was 23 August and Saigon was 25 August."
+   }
+  },
+  {
+   "id": "q24_06",
+   "topic": "ep24_cachmang1945",
+   "q": {
+    "vi": "Theo Tuyên ngôn Độc lập, nước Việt Nam có quyền hưởng điều gì?",
+    "en": "According to the Declaration, what does Viet Nam have the right to enjoy?"
+   },
+   "choices": [
+    {
+     "vi": "Tự do và độc lập",
+     "en": "Freedom and independence"
+    },
+    {
+     "vi": "Chỉ buôn bán tự do",
+     "en": "Only free trade"
+    },
+    {
+     "vi": "Một vị vua mới",
+     "en": "A new king"
+    },
+    {
+     "vi": "Quyền phá hủy thành quách",
+     "en": "The right to destroy citadels"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Câu này nằm ở gần cuối bản Tuyên ngôn.",
+    "en": "This sentence is near the end of the Declaration."
+   }
+  },
+  {
+   "id": "q24_07",
+   "topic": "ep24_cachmang1945",
+   "q": {
+    "vi": "'Independence' trong tiếng Việt là gì?",
+    "en": "What is 'independence' in Vietnamese?"
+   },
+   "choices": [
+    {
+     "vi": "Đầu hàng",
+     "en": "Dau hang (surrender)"
+    },
+    {
+     "vi": "Thuế",
+     "en": "Thue (tax)"
+    },
+    {
+     "vi": "Độc lập",
+     "en": "Doc lap (being free from outside rule)"
+    },
+    {
+     "vi": "Đê điều",
+     "en": "De dieu (dykes)"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Independence là tự mình làm chủ đất nước.",
+    "en": "Independence is governing your country yourself."
+   }
+  },
+  {
+   "id": "q24_08",
+   "topic": "ep24_cachmang1945",
+   "q": {
+    "vi": "'Declaration' trong 'Declaration of Independence' nghĩa là gì?",
+    "en": "What does 'declaration' mean in 'Declaration of Independence'?"
+   },
+   "choices": [
+    {
+     "vi": "Một hiệp ước thương mại",
+     "en": "A trade treaty"
+    },
+    {
+     "vi": "Bản tuyên bố, tuyên ngôn",
+     "en": "A formal public statement"
+    },
+    {
+     "vi": "Một bản đồ",
+     "en": "A map"
+    },
+    {
+     "vi": "Một loại cờ",
+     "en": "A kind of flag"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Tuyên ngôn là lời tuyên bố công khai, trang trọng.",
+    "en": "A declaration is a formal, public statement."
+   }
+  }
+ ]
+}

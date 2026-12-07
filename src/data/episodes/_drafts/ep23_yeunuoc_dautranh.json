@@ -1,0 +1,750 @@
+{
+ "id": "ep23_yeunuoc_dautranh",
+ "status": "draft",
+ "era": {
+  "vi": "Thời Nguyễn và Pháp thuộc",
+  "en": "The Nguyen Dynasty and French Rule"
+ },
+ "year": {
+  "vi": "1885 – 1911",
+  "en": "1885 - 1911"
+ },
+ "title": {
+  "vi": "Những con đường cứu nước",
+  "en": "Paths to Save the Country"
+ },
+ "blurb": {
+  "vi": "Từ phong trào Cần Vương của Phan Đình Phùng, đến Phan Bội Châu với Đông Du, Phan Châu Trinh với Duy Tân, và chuyến ra đi năm 1911 của Nguyễn Tất Thành. Màn chơi là một phép ẩn dụ: bạn giữ ngọn đèn lớp học trước cơn giông, không phải một trận đánh có thật.",
+  "en": "From the Can Vuong movement and Phan Dinh Phung, to Phan Boi Chau's Dong Du, Phan Chau Trinh's Duy Tan, and Nguyen Tat Thanh's departure in 1911. The level is a gameplay abstraction: you guard a classroom lantern from a storm, it is not a real battle."
+ },
+ "objective": {
+  "vi": "Giữ ngọn đèn lớp học sáng qua đêm giông!",
+  "en": "Keep the classroom lantern burning through the stormy night!"
+ },
+ "art": {
+  "bg": "ep23_yeunuoc_dautranh_bg",
+  "card": "ep23_yeunuoc_dautranh_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "defend",
+  "modifier": "fog",
+  "faction_color": "#6b7a8f",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 0,
+    "heavy": 0
+   },
+   {
+    "light": 3,
+    "archer": 2,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Cơn giông đêm",
+    "en": "The night squall"
+   },
+   "hp": 500,
+   "escort": {
+    "light": 2
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep23_yeunuoc_dautranh_b1",
+   "who": "ong_su",
+   "unlock": [
+    "c23_canvuong",
+    "c23_hamnghi"
+   ],
+   "text": {
+    "vi": "Tháng 7 năm 1885, vua Hàm Nghi ra chiếu Cần Vương, kêu gọi giúp vua cứu nước. Phong trào nổ ra ở Trung Kỳ và Bắc Kỳ.",
+    "en": "In July 1885 Emperor Ham Nghi issued the Can Vuong edict, calling on people to help the king save the country. The movement spread across Annam and Tonkin."
+   }
+  },
+  {
+   "art": "ep23_yeunuoc_dautranh_b2",
+   "who": "ong_su",
+   "unlock": [
+    "c23_phandinhphung"
+   ],
+   "text": {
+    "vi": "Phan Đình Phùng lãnh đạo khởi nghĩa Hương Khê, căn cứ ở vùng núi Vũ Quang, trải trên bốn tỉnh Thanh Hóa, Nghệ An, Hà Tĩnh, Quảng Bình. Khi ông mất, cuối năm 1895, cuộc khởi nghĩa dần tan rã.",
+    "en": "Phan Dinh Phung led the Huong Khe uprising from a base in the Vu Quang mountains, spread over four provinces: Thanh Hoa, Nghe An, Ha Tinh and Quang Binh. When he died in late 1895 the uprising gradually faded."
+   }
+  },
+  {
+   "art": "ep23_yeunuoc_dautranh_b3",
+   "who": "ong_su",
+   "unlock": [
+    "c23_phanboichau",
+    "c23_dongdu"
+   ],
+   "text": {
+    "vi": "Sang thế kỷ XX, nhiều người yêu nước tìm đường mới. Phan Bội Châu lập Duy Tân hội năm 1904 và tổ chức phong trào Đông Du từ 1905, đưa thanh niên sang Nhật học tập.",
+    "en": "In the 20th century many patriots looked for new paths. Phan Boi Chau founded the Duy Tan Hoi society in 1904 and organised the Dong Du movement from 1905, sending young people to study in Japan."
+   }
+  },
+  {
+   "art": "ep23_yeunuoc_dautranh_b4",
+   "who": "ong_su",
+   "unlock": [
+    "c23_phanchautrinh",
+    "c23_duytan"
+   ],
+   "text": {
+    "vi": "Phan Châu Trinh chọn con đường khác: Duy Tân, nghĩa là mở mang dân trí, chấn hưng dân khí và cải thiện đời sống. Ông không đồng ý với kế hoạch nhờ Nhật giúp bằng quân sự.",
+    "en": "Phan Chau Trinh chose a different path: Duy Tan, meaning raising public knowledge, boosting public spirit and improving livelihoods. He did not agree with the plan of seeking Japanese military help."
+   }
+  },
+  {
+   "art": "ep23_yeunuoc_dautranh_b5",
+   "who": "tam_hoctro",
+   "unlock": [
+    "c23_tam_fiction"
+   ],
+   "text": {
+    "vi": "Cháu là Tâm, học trò lớp học đêm. Ở đây chúng cháu học chữ, học cách sống tốt và cách yêu nước. Cháu sẽ giữ ngọn đèn cho sáng!",
+    "en": "I am Tam, a pupil at the night class. Here we learn to read, to live well and to love our country. I will keep the lantern bright!"
+   }
+  },
+  {
+   "art": "ep23_yeunuoc_dautranh_b6",
+   "who": "ong_su",
+   "text": {
+    "vi": "Nhiệm vụ của em: giữ ngọn đèn lớp học sáng suốt đêm giông. Đây là phép ẩn dụ của trò chơi, không phải một trận đánh có thật!",
+    "en": "Your mission: keep the classroom lantern burning through the stormy night. This is a metaphor in the game, not a real battle!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep23_yeunuoc_dautranh_b7",
+   "who": "ong_su",
+   "unlock": [
+    "c23_duytan"
+   ],
+   "text": {
+    "vi": "Năm 1907 trường Đông Kinh Nghĩa Thục mở ở Hà Nội, Phan Châu Trinh cùng nhiều người tham gia hoạt động. Năm 1908, sau phong trào chống thuế ở Trung Kỳ, Phan Châu Trinh bị bắt.",
+    "en": "In 1907 the Dong Kinh Nghia Thuc school opened in Hanoi and Phan Chau Trinh joined its activities. In 1908, after the tax protests in Annam, Phan Chau Trinh was arrested."
+   }
+  },
+  {
+   "art": "ep23_yeunuoc_dautranh_b8",
+   "who": "ong_su",
+   "text": {
+    "vi": "Phan Châu Trinh mất ngày 24/3/1926 ở Sài Gòn, Phan Bội Châu mất năm 1940 ở Huế. Hai ông chọn con đường khác nhau nhưng cùng mong đất nước độc lập.",
+    "en": "Phan Chau Trinh died on 24 March 1926 in Saigon and Phan Boi Chau died in 1940 in Hue. They chose different paths but shared a hope for an independent country."
+   }
+  },
+  {
+   "art": "ep23_yeunuoc_dautranh_b9",
+   "who": "ong_su",
+   "unlock": [
+    "c23_nguyentatthanh"
+   ],
+   "text": {
+    "vi": "Ngày 5/6/1911, người thanh niên Nguyễn Tất Thành rời bến Nhà Rồng ở Sài Gòn trên tàu Amiral Latouche-Tréville, làm phụ bếp dưới tên Văn Ba, để tìm con đường cứu nước. Sau này ông được biết đến với tên Hồ Chí Minh.",
+    "en": "On 5 June 1911 the young Nguyen Tat Thanh left Nha Rong wharf in Saigon aboard the ship Amiral Latouche-Treville, working as a kitchen helper under the name Van Ba, to look for a way to save the country. He later became known as Ho Chi Minh."
+   }
+  },
+  {
+   "art": "ep23_yeunuoc_dautranh_b10",
+   "who": "ong_su",
+   "unlock": [
+    "c23_debate"
+   ],
+   "text": {
+    "vi": "Mỗi người một con đường, từ khởi nghĩa, du học đến cải cách giáo dục. Các nhà sử học vẫn đánh giá khác nhau về hiệu quả của từng cách. Chuyện của em còn nhiều trang phía trước!",
+    "en": "Each person took a different path, from uprising and study abroad to education reform. Historians still judge the results of each path differently. Your story still has many pages ahead!"
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Phong trào Cần Vương (từ 1885) do vua Hàm Nghi phát động; Phan Đình Phùng lãnh đạo khởi nghĩa Hương Khê và mất cuối năm 1895.",
+   "en": "The Can Vuong movement (from 1885) was launched by Emperor Ham Nghi; Phan Dinh Phung led the Huong Khe uprising and died in late 1895."
+  },
+  {
+   "vi": "Phan Bội Châu lập Duy Tân hội (1904) và tổ chức Đông Du (từ 1905), đưa thanh niên sang Nhật học.",
+   "en": "Phan Boi Chau founded Duy Tan Hoi (1904) and organised Dong Du (from 1905), sending young people to study in Japan."
+  },
+  {
+   "vi": "Phan Châu Trinh chủ trương Duy Tân: khai dân trí, chấn dân khí, hậu dân sinh.",
+   "en": "Phan Chau Trinh promoted Duy Tan: raise knowledge, boost spirit, improve livelihoods."
+  },
+  {
+   "vi": "Ngày 5/6/1911, Nguyễn Tất Thành rời bến Nhà Rồng đi tìm đường cứu nước. Nhân vật Tâm là hư cấu, màn chơi là phép ẩn dụ.",
+   "en": "On 5 June 1911 Nguyen Tat Thanh left Nha Rong wharf to seek a way to save the country. The character Tam is fiction and the level is a metaphor."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Ngọn đèn ở giữa sân, hãy đứng gần để bảo vệ nó.",
+   "en": "The lantern is in the middle of the yard, stay close to protect it."
+  },
+  {
+   "vi": "Sương mù che tầm nhìn, hãy theo ánh đèn mà đi.",
+   "en": "Fog hides your view, follow the light of the lantern."
+  },
+  {
+   "vi": "Dọn các luồng gió nhỏ trước khi cơn giông lớn đến.",
+   "en": "Clear the small gusts before the big squall arrives."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "tam_hoctro",
+    "name": {
+     "vi": "Tâm",
+     "en": "Tam"
+    },
+    "text": {
+     "vi": "Gió nổi lên rồi! Che đèn lại!",
+     "en": "The wind is rising! Shield the lantern!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Cơn giông đêm đã tới! Giữ đèn cháy sáng nhé.",
+     "en": "The night squall has arrived! Keep the lantern burning."
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "tam_hoctro",
+    "name": {
+     "vi": "Tâm",
+     "en": "Tam"
+    },
+    "text": {
+     "vi": "Đèn còn sáng! Cố thêm chút nữa!",
+     "en": "The lantern is still lit! A little longer!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Trời sáng rồi, ngọn đèn vẫn cháy. Cảm ơn em!",
+     "en": "Dawn has come and the lantern still burns. Thank you!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Cơn giông đã qua, ngọn đèn lớp học vẫn sáng.",
+    "en": "The storm has passed and the classroom lantern still shines."
+   },
+   "codex": "c23_duytan"
+  }
+ },
+ "codex": [
+  {
+   "id": "c23_canvuong",
+   "kind": "true",
+   "title": {
+    "vi": "Phong trào Cần Vương",
+    "en": "The Can Vuong movement"
+   },
+   "body": {
+    "vi": "Cần Vương nghĩa là giúp vua. Năm 1885, vua Hàm Nghi ra chiếu kêu gọi giúp vua chống Pháp. Phong trào nổ ra ở Trung Kỳ và Bắc Kỳ, kéo dài đến khoảng năm 1896.",
+    "en": "Can Vuong means helping the king. In 1885 Emperor Ham Nghi issued an edict calling people to help him resist the French. The movement spread across Annam and Tonkin and lasted until about 1896."
+   },
+   "source": "Wikipedia: Cần Vương movement; SGK Lịch sử 8 (bài 17); luatminhkhue.vn",
+   "vocab": [
+    {
+     "en": "to resist",
+     "vi": "chống cự"
+    },
+    {
+     "en": "movement",
+     "vi": "phong trào"
+    }
+   ]
+  },
+  {
+   "id": "c23_hamnghi",
+   "kind": "true",
+   "title": {
+    "vi": "Vua Hàm Nghi",
+    "en": "Emperor Ham Nghi"
+   },
+   "body": {
+    "vi": "Hàm Nghi là vị vua trẻ của triều Nguyễn, được xem là biểu tượng của phong trào Cần Vương. Ông ra chiếu Cần Vương năm 1885.",
+    "en": "Ham Nghi was a young Nguyen emperor, seen as the figurehead of the Can Vuong movement. He issued the Can Vuong edict in 1885."
+   },
+   "source": "Wikipedia: Cần Vương movement; alphahistory.com; SGK Lịch sử 8",
+   "vocab": [
+    {
+     "en": "figurehead",
+     "vi": "người đứng đầu mang tính biểu tượng"
+    },
+    {
+     "en": "edict",
+     "vi": "chiếu chỉ"
+    }
+   ]
+  },
+  {
+   "id": "c23_phandinhphung",
+   "kind": "true",
+   "title": {
+    "vi": "Phan Đình Phùng",
+    "en": "Phan Dinh Phung"
+   },
+   "body": {
+    "vi": "Phan Đình Phùng lãnh đạo khởi nghĩa Hương Khê (Hà Tĩnh) với căn cứ ở Vũ Quang. Ông mất cuối năm 1895 (một số tài liệu ghi 1896). Năm sinh được chép khác nhau nên game không nêu.",
+    "en": "Phan Dinh Phung led the Huong Khe uprising (Ha Tinh) from a base at Vu Quang. He died in late 1895 (some sources say 1896). His birth year is given differently, so the game omits it."
+   },
+   "source": "Wikipedia: Phan Đình Phùng; baohatinh.vn; hatinh.gov.vn; luatminhkhue.vn",
+   "vocab": [
+    {
+     "en": "uprising",
+     "vi": "cuộc khởi nghĩa"
+    },
+    {
+     "en": "base",
+     "vi": "căn cứ"
+    }
+   ]
+  },
+  {
+   "id": "c23_phanboichau",
+   "kind": "true",
+   "title": {
+    "vi": "Phan Bội Châu",
+    "en": "Phan Boi Chau"
+   },
+   "body": {
+    "vi": "Phan Bội Châu là nhà yêu nước quê Nghệ An. Ông cùng các đồng chí lập Duy Tân hội năm 1904, tổ chức Đông Du từ 1905 và mất năm 1940 ở Huế.",
+    "en": "Phan Boi Chau was a patriot from Nghe An. With his comrades he founded Duy Tan Hoi in 1904, organised Dong Du from 1905, and died in 1940 in Hue."
+   },
+   "source": "Wikipedia: Phan Bội Châu; Wikipedia: Duy Tân Hội; Wikipedia: Đông Du",
+   "vocab": [
+    {
+     "en": "patriot",
+     "vi": "người yêu nước"
+    },
+    {
+     "en": "society",
+     "vi": "hội"
+    }
+   ]
+  },
+  {
+   "id": "c23_dongdu",
+   "kind": "true",
+   "title": {
+    "vi": "Phong trào Đông Du",
+    "en": "The Dong Du movement"
+   },
+   "body": {
+    "vi": "Đông Du nghĩa là đi sang phía Đông. Từ năm 1905, thanh niên Việt Nam được đưa sang Nhật Bản học tập. Phan Bội Châu mong họ trở về giúp đất nước.",
+    "en": "Dong Du means traveling east. From 1905 young Vietnamese were sent to study in Japan. Phan Boi Chau hoped they would return to help the country."
+   },
+   "source": "Wikipedia: Đông Du; cyberleninka (Phan Bội Châu and the Đông Du movement)",
+   "vocab": [
+    {
+     "en": "to study abroad",
+     "vi": "du học"
+    },
+    {
+     "en": "student",
+     "vi": "học sinh"
+    }
+   ]
+  },
+  {
+   "id": "c23_phanchautrinh",
+   "kind": "true",
+   "title": {
+    "vi": "Phan Châu Trinh",
+    "en": "Phan Chau Trinh"
+   },
+   "body": {
+    "vi": "Phan Châu Trinh quê Quảng Nam. Ông chủ trương cải cách bằng giáo dục và không tán thành việc nhờ Nhật giúp về quân sự. Năm 1908 ông bị bắt sau phong trào chống thuế ở Trung Kỳ, mất ngày 24/3/1926 ở Sài Gòn.",
+    "en": "Phan Chau Trinh came from Quang Nam. He favoured reform through education and did not agree with seeking Japanese military help. He was arrested in 1908 after the tax protests in Annam and died on 24 March 1926 in Saigon."
+   },
+   "source": "Wikipedia: Phan Châu Trinh; hoanghamobile.com/tin-tuc/phan-chu-trinh",
+   "vocab": [
+    {
+     "en": "reform",
+     "vi": "cải cách"
+    },
+    {
+     "en": "to arrest",
+     "vi": "bắt giữ"
+    }
+   ]
+  },
+  {
+   "id": "c23_duytan",
+   "kind": "true",
+   "title": {
+    "vi": "Phong trào Duy Tân",
+    "en": "The Duy Tan reform movement"
+   },
+   "body": {
+    "vi": "Khẩu hiệu của Phan Châu Trinh: Khai dân trí, chấn dân khí, hậu dân sinh. Năm 1907 trường Đông Kinh Nghĩa Thục mở ở Hà Nội, ông cũng tham gia. Đừng nhầm với vua Duy Tân sau này.",
+    "en": "Phan Chau Trinh's slogan: raise public knowledge, boost public spirit, improve livelihoods. In 1907 the Dong Kinh Nghia Thuc school opened in Hanoi and he took part. Do not confuse it with the later Emperor Duy Tan."
+   },
+   "source": "Wikipedia: Phan Châu Trinh; Wikipedia: Duy Tân Hội; nguồn báo giáo dục về Đông Kinh Nghĩa Thục",
+   "vocab": [
+    {
+     "en": "knowledge",
+     "vi": "dân trí / tri thức"
+    },
+    {
+     "en": "livelihood",
+     "vi": "đời sống, sinh kế"
+    }
+   ]
+  },
+  {
+   "id": "c23_nguyentatthanh",
+   "kind": "true",
+   "title": {
+    "vi": "Nguyễn Tất Thành rời Sài Gòn",
+    "en": "Nguyen Tat Thanh leaves Saigon"
+   },
+   "body": {
+    "vi": "Ngày 5/6/1911, Nguyễn Tất Thành rời bến Nhà Rồng trên tàu Amiral Latouche-Tréville, làm phụ bếp với tên Văn Ba. Tàu đến Marseille sau khoảng một tháng. Ông sau được biết đến là Hồ Chí Minh.",
+    "en": "On 5 June 1911 Nguyen Tat Thanh left Nha Rong wharf on the ship Amiral Latouche-Treville, working as a kitchen helper named Van Ba. The ship reached Marseille after about a month. He later became known as Ho Chi Minh."
+   },
+   "source": "Wikipedia tiếng Việt: Bến Nhà Rồng; tuoitre.vn; hatinh.gov.vn; Wikipedia: Nguyễn Tất Thành",
+   "vocab": [
+    {
+     "en": "wharf",
+     "vi": "bến tàu"
+    },
+    {
+     "en": "kitchen helper",
+     "vi": "phụ bếp"
+    }
+   ]
+  },
+  {
+   "id": "c23_debate",
+   "kind": "legend",
+   "title": {
+    "vi": "Đánh giá khác nhau",
+    "en": "Different assessments"
+   },
+   "body": {
+    "vi": "Các nhà sử học đánh giá khác nhau về từng con đường: khởi nghĩa vũ trang, nhờ nước ngoài giúp, hay cải cách giáo dục. Ngày thành lập Duy Tân hội (1904) và Đông Du (1905) cũng được chép hơi khác nhau giữa các nguồn.",
+    "en": "Historians judge each path differently: armed uprising, foreign help, or education reform. The dates of Duy Tan Hoi (1904) and Dong Du (1905) are also given slightly differently across sources."
+   },
+   "source": "Wikipedia: Đông Du; Wikipedia: Duy Tân Hội; cyberleninka; Vietnam Law Magazine",
+   "vocab": [
+    {
+     "en": "assessment",
+     "vi": "sự đánh giá"
+    },
+    {
+     "en": "different",
+     "vi": "khác nhau"
+    }
+   ]
+  },
+  {
+   "id": "c23_tam_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Tâm, học trò lớp học đêm",
+    "en": "Tam, the night-class pupil"
+   },
+   "body": {
+    "vi": "Tâm là nhân vật do trò chơi tạo ra. Tâm và lớp học đêm trong màn chơi là hư cấu, ngọn đèn và cơn giông là phép ẩn dụ.",
+    "en": "Tam is a character created by the game. Tam and the night class in the level are fiction, and the lantern and the storm are metaphors."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "metaphor",
+     "vi": "phép ẩn dụ"
+    },
+    {
+     "en": "lantern",
+     "vi": "đèn lồng"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q23_01",
+   "topic": "ep23_yeunuoc_dautranh",
+   "q": {
+    "vi": "'Cần Vương' có nghĩa là gì?",
+    "en": "What does 'Can Vuong' mean?"
+   },
+   "choices": [
+    {
+     "vi": "Đi sang phía Đông",
+     "en": "Traveling east"
+    },
+    {
+     "vi": "Giúp vua",
+     "en": "Helping the king"
+    },
+    {
+     "vi": "Mở mang dân trí",
+     "en": "Raising public knowledge"
+    },
+    {
+     "vi": "Xây thành mới",
+     "en": "Building a new citadel"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Cần Vương là kêu gọi giúp vua cứu nước.",
+    "en": "Can Vuong is a call to help the king save the country."
+   }
+  },
+  {
+   "id": "q23_02",
+   "topic": "ep23_yeunuoc_dautranh",
+   "q": {
+    "vi": "Ai lãnh đạo khởi nghĩa Hương Khê, căn cứ ở Vũ Quang?",
+    "en": "Who led the Huong Khe uprising, based at Vu Quang?"
+   },
+   "choices": [
+    {
+     "vi": "Phan Đình Phùng",
+     "en": "Phan Dinh Phung"
+    },
+    {
+     "vi": "Phan Bội Châu",
+     "en": "Phan Boi Chau"
+    },
+    {
+     "vi": "Phan Châu Trinh",
+     "en": "Phan Chau Trinh"
+    },
+    {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Phan Đình Phùng mất cuối năm 1895, cuộc khởi nghĩa dần tan rã.",
+    "en": "Phan Dinh Phung died in late 1895 and the uprising gradually faded."
+   }
+  },
+  {
+   "id": "q23_03",
+   "topic": "ep23_yeunuoc_dautranh",
+   "q": {
+    "vi": "Phong trào Đông Du do Phan Bội Châu tổ chức nhằm mục đích gì?",
+    "en": "What was the aim of the Dong Du movement organised by Phan Boi Chau?"
+   },
+   "choices": [
+    {
+     "vi": "Xây trường học ở Hà Nội",
+     "en": "Building schools in Hanoi"
+    },
+    {
+     "vi": "Mở cảng buôn bán",
+     "en": "Opening trading ports"
+    },
+    {
+     "vi": "Đưa thanh niên sang Nhật Bản học tập",
+     "en": "Sending young people to study in Japan"
+    },
+    {
+     "vi": "Dời đô vào Huế",
+     "en": "Moving the capital to Hue"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Đông Du bắt đầu từ năm 1905.",
+    "en": "Dong Du began in 1905."
+   }
+  },
+  {
+   "id": "q23_04",
+   "topic": "ep23_yeunuoc_dautranh",
+   "q": {
+    "vi": "Khẩu hiệu 'Khai dân trí' của Phan Châu Trinh nghĩa là gì?",
+    "en": "What does Phan Chau Trinh's slogan 'Khai dan tri' mean?"
+   },
+   "choices": [
+    {
+     "vi": "Tăng thuế",
+     "en": "Raising taxes"
+    },
+    {
+     "vi": "Mở mang hiểu biết cho người dân",
+     "en": "Raising the knowledge of the people"
+    },
+    {
+     "vi": "Đi du lịch nước ngoài",
+     "en": "Traveling abroad"
+    },
+    {
+     "vi": "Xây pháo đài",
+     "en": "Building forts"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Dân trí là trình độ hiểu biết của người dân.",
+    "en": "Dan tri is the level of knowledge of the people."
+   }
+  },
+  {
+   "id": "q23_05",
+   "topic": "ep23_yeunuoc_dautranh",
+   "q": {
+    "vi": "Phan Châu Trinh khác Phan Bội Châu ở điểm nào?",
+    "en": "How did Phan Chau Trinh differ from Phan Boi Chau?"
+   },
+   "choices": [
+    {
+     "vi": "Ông không muốn đất nước độc lập",
+     "en": "He did not want independence"
+    },
+    {
+     "vi": "Ông chỉ muốn làm quan",
+     "en": "He only wanted to be an official"
+    },
+    {
+     "vi": "Ông sinh ở nước ngoài",
+     "en": "He was born abroad"
+    },
+    {
+     "vi": "Ông không tán thành việc nhờ Nhật giúp về quân sự",
+     "en": "He did not agree with seeking Japanese military help"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Hai ông cùng mong đất nước tốt đẹp nhưng chọn cách khác nhau.",
+    "en": "Both hoped for a better country but chose different ways."
+   }
+  },
+  {
+   "id": "q23_06",
+   "topic": "ep23_yeunuoc_dautranh",
+   "q": {
+    "vi": "Ngày 5/6/1911, Nguyễn Tất Thành làm gì?",
+    "en": "What did Nguyen Tat Thanh do on 5 June 1911?"
+   },
+   "choices": [
+    {
+     "vi": "Rời bến Nhà Rồng ở Sài Gòn để đi tìm đường cứu nước",
+     "en": "Left Nha Rong wharf in Saigon to look for a way to save the country"
+    },
+    {
+     "vi": "Đọc Tuyên ngôn Độc lập",
+     "en": "Read the Declaration of Independence"
+    },
+    {
+     "vi": "Dẫn quân vào Huế",
+     "en": "Led troops into Hue"
+    },
+    {
+     "vi": "Mở trường Đông Kinh Nghĩa Thục",
+     "en": "Opened the Dong Kinh Nghia Thuc school"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Ông làm phụ bếp trên tàu với tên Văn Ba.",
+    "en": "He worked as a kitchen helper on the ship under the name Van Ba."
+   }
+  },
+  {
+   "id": "q23_07",
+   "topic": "ep23_yeunuoc_dautranh",
+   "q": {
+    "vi": "'Patriot' trong tiếng Việt là gì?",
+    "en": "What is 'patriot' in Vietnamese?"
+   },
+   "choices": [
+    {
+     "vi": "Thợ thuyền",
+     "en": "Tho thuyen (a boatman)"
+    },
+    {
+     "vi": "Thầy thuốc",
+     "en": "Thay thuoc (a doctor)"
+    },
+    {
+     "vi": "Người yêu nước",
+     "en": "Nguoi yeu nuoc (someone who loves their country)"
+    },
+    {
+     "vi": "Nhà buôn",
+     "en": "Nha buon (a merchant)"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Phan Đình Phùng, Phan Bội Châu, Phan Châu Trinh đều là những patriot.",
+    "en": "Phan Dinh Phung, Phan Boi Chau and Phan Chau Trinh were all patriots."
+   }
+  },
+  {
+   "id": "q23_08",
+   "topic": "ep23_yeunuoc_dautranh",
+   "q": {
+    "vi": "'Reform' nghĩa là gì?",
+    "en": "What does 'reform' mean?"
+   },
+   "choices": [
+    {
+     "vi": "Bỏ chạy",
+     "en": "To run away"
+    },
+    {
+     "vi": "Thay đổi để tốt hơn",
+     "en": "To change something in order to improve it"
+    },
+    {
+     "vi": "Cất giữ",
+     "en": "To store away"
+    },
+    {
+     "vi": "Đóng cửa",
+     "en": "To close a door"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Phan Châu Trinh chủ trương reform bằng giáo dục.",
+    "en": "Phan Chau Trinh promoted reform through education."
+   }
+  }
+ ]
+}

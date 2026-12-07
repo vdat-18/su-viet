@@ -1,0 +1,121 @@
+extends Node
+## Local save. Anonymous by design: no real name or email is ever collected.
+
+signal codex_unlocked(id: String)
+
+const PATH := "user://save.json"
+var d: Dictionary = {}
+var _dirty := false
+var _timer := 0.0
+
+
+func _defaults() -> Dictionary:
+	return {
+		"lang": "vi", "bilingual": true, "music": 0.55, "sfx": 0.8, "voice": true,
+		"shake": true, "assist": false, "touch": false,
+		"nickname": "", "class_code": "", "teacher_pin": "1938",
+		"proxy_url": "http://127.0.0.1:8787", "ai_enabled": true,
+		"codex": [], "done": {}, "stars": {}, "seen": [],
+		"merit": 0, "unlocks": ["cung"], "weapon": "cung", "heat": 0,
+		"perm": {}, "runs": 0, "wins": 0, "deaths": 0, "kills": 0, "play_seconds": 0.0,
+		"quiz": {}, "qlog": [], "unlock_all": false, "tutor_questions": 0,
+	}
+
+
+func _ready() -> void:
+	d = _defaults()
+	if FileAccess.file_exists(PATH):
+		var f := FileAccess.open(PATH, FileAccess.READ)
+		if f:
+			var p: Variant = JSON.parse_string(f.get_as_text())
+			if p is Dictionary:
+				for k in p:
+					d[k] = p[k]
+	Loc.lang = str(d["lang"])
+	Loc.bilingual = bool(d["bilingual"])
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+func _process(delta: float) -> void:
+	_timer += delta
+	if _timer > 5.0:
+		_timer = 0.0
+		if _dirty:
+			save()
+
+
+func set_v(k: String, v: Variant) -> void:
+	d[k] = v
+	_dirty = true
+
+
+func get_v(k: String, fallback: Variant = null) -> Variant:
+	return d.get(k, fallback)
+
+
+func save() -> void:
+	_dirty = false
+	var f := FileAccess.open(PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(d, "\t"))
+
+
+func has_codex(id: String) -> bool:
+	return (d["codex"] as Array).has(id)
+
+
+func unlock_codex(id: String) -> bool:
+	if has_codex(id) or not Data.codex.has(id):
+		return false
+	(d["codex"] as Array).append(id)
+	_dirty = true
+	codex_unlocked.emit(id)
+	save()
+	return true
+
+
+func mark_seen(key: String) -> bool:
+	var a: Array = d["seen"]
+	if a.has(key):
+		return false
+	a.append(key)
+	_dirty = true
+	return true
+
+
+func record_quiz(topic: String, qid: String, ok: bool) -> void:
+	var q: Dictionary = d["quiz"]
+	if not q.has(topic):
+		q[topic] = {"right": 0, "wrong": 0}
+	q[topic]["right" if ok else "wrong"] += 1
+	var log: Array = d["qlog"]
+	log.append({"q": qid, "ok": ok})
+	if log.size() > 300:
+		log.pop_front()
+	_dirty = true
+
+
+func episode_done(id: String) -> bool:
+	return (d["done"] as Dictionary).has(id)
+
+
+func mark_done(id: String, stars: int) -> void:
+	(d["done"] as Dictionary)[id] = true
+	var s: Dictionary = d["stars"]
+	s[id] = maxi(int(s.get(id, 0)), stars)
+	_dirty = true
+	save()
+
+
+func add_merit(n: int) -> void:
+	d["merit"] = int(d["merit"]) + n
+	_dirty = true
+
+
+func perm_level(id: String) -> int:
+	return int((d["perm"] as Dictionary).get(id, 0))
+
+
+func reset_all() -> void:
+	d = _defaults()
+	save()

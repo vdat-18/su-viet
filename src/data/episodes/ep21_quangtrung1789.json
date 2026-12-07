@@ -1,0 +1,754 @@
+{
+ "id": "ep21_quangtrung1789",
+ "status": "draft",
+ "era": {
+  "vi": "Thời Tây Sơn",
+  "en": "The Tay Son Era"
+ },
+ "year": {
+  "vi": "1788–1789",
+  "en": "1788-1789"
+ },
+ "title": {
+  "vi": "Quang Trung và Ngọc Hồi – Đống Đa",
+  "en": "Quang Trung and Ngoc Hoi - Dong Da"
+ },
+ "blurb": {
+  "vi": "Cuối năm 1788, Nguyễn Huệ lên ngôi hoàng đế, hiệu Quang Trung, rồi kéo quân ra Bắc. Trong dịp Tết Kỷ Dậu 1789, quân Tây Sơn đánh Hà Hồi, Ngọc Hồi, Đống Đa và đánh tan quân Thanh.",
+  "en": "In late 1788 Nguyen Hue proclaims himself emperor with the reign name Quang Trung and marches north. During the Lunar New Year of Ky Dau, 1789, the Tay Son army strikes Ha Hoi, Ngoc Hoi and Dong Da and routs the Qing army."
+ },
+ "objective": {
+  "vi": "Phá đồn Ngọc Hồi và hạ tổng đốc Tôn Sĩ Nghị!",
+  "en": "Break the Ngoc Hoi fort and defeat Governor-General Sun Shiyi!"
+ },
+ "art": {
+  "bg": "ep21_quangtrung1789_bg",
+  "card": "ep21_quangtrung1789_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "boss",
+  "modifier": "none",
+  "faction_color": "#2f5d8a",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 1,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 2,
+    "heavy": 2
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 3
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Tôn Sĩ Nghị",
+    "en": "Sun Shiyi"
+   },
+   "hp": 650,
+   "escort": {
+    "light": 2,
+    "heavy": 1
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep21_quangtrung1789_b1",
+   "who": "ong_su",
+   "unlock": [
+    "c21_background"
+   ],
+   "text": {
+    "vi": "Vua Lê Chiêu Thống, nhà Hậu Lê, bỏ sang Trung Quốc xin nhà Thanh giúp lấy lại ngai vàng. Cuối năm 1788, quân Thanh do Tôn Sĩ Nghị chỉ huy kéo vào nước ta và đến Thăng Long.",
+    "en": "King Le Chieu Thong of the Later Le fled to China and asked the Qing dynasty to help him regain the throne. In late 1788 a Qing army led by Sun Shiyi entered our country and reached Thang Long."
+   }
+  },
+  {
+   "art": "ep21_quangtrung1789_b2",
+   "who": "ong_su",
+   "unlock": [
+    "c21_qing_army"
+   ],
+   "text": {
+    "vi": "Số quân Thanh được ghi rất khác nhau tùy nguồn, từ vài chục nghìn quân chính quy đến vài trăm nghìn kể cả dân binh và phu dịch. Chưa ai biết chắc con số đúng.",
+    "en": "The size of the Qing army is recorded very differently depending on the source, from a few tens of thousands of regular troops to several hundred thousand including militia and laborers. Nobody knows the true figure for sure."
+   }
+  },
+  {
+   "art": "ep21_quangtrung1789_b3",
+   "who": "ong_su",
+   "unlock": [
+    "c21_proclaim"
+   ],
+   "text": {
+    "vi": "Ngày 25 tháng 11 âm lịch, tức khoảng 22 tháng 12 năm 1788, Nguyễn Huệ lên ngôi hoàng đế ở Phú Xuân, hiệu Quang Trung, và cho quân xuất phát ra Bắc. Một số nguồn ghi ngày hơi khác.",
+    "en": "On the 25th day of the 11th lunar month, around 22 December 1788, Nguyen Hue proclaimed himself emperor at Phu Xuan with the reign name Quang Trung, and set his army marching north. Some sources give a slightly different day."
+   }
+  },
+  {
+   "art": "ep21_quangtrung1789_b4",
+   "who": "ong_su",
+   "unlock": [
+    "c21_march"
+   ],
+   "text": {
+    "vi": "Đến Nghệ An ngày 29 tháng 11 âm lịch, quân Tây Sơn nghỉ hơn mười ngày để tuyển thêm quân. Theo Đại Nam chính biên liệt truyện, quân mới và cũ khoảng 10 vạn người, hơn 100 voi chiến. Số liệu này còn có chỗ tranh luận.",
+    "en": "Reaching Nghe An on the 29th of the 11th lunar month, the Tay Son army rested more than ten days to recruit more men. According to the Dai Nam chinh bien liet truyen, old and new troops numbered about 100,000, with over 100 war elephants. These figures are still debated."
+   }
+  },
+  {
+   "art": "ep21_quangtrung1789_b5",
+   "who": "ong_su",
+   "unlock": [
+    "c21_ha_hoi"
+   ],
+   "text": {
+    "vi": "Ngày 20 tháng 12 âm lịch, tức 15 tháng 1 năm 1789, Quang Trung đến Tam Điệp. Đêm 30 Tết, quân Tây Sơn từ đây xuất phát. Chặng cuối này kéo dài khoảng năm ngày, và đó mới là cuộc hành quân thần tốc nổi tiếng.",
+    "en": "On the 20th of the 12th lunar month, 15 January 1789, Quang Trung reached Tam Diep. On the night of 30 Tet the Tay Son army set out from there. This last stretch took about five days, and that is the famous lightning march."
+   }
+  },
+  {
+   "art": "ep21_quangtrung1789_b6",
+   "who": "ong_su",
+   "unlock": [
+    "c21_game_fiction"
+   ],
+   "text": {
+    "vi": "Quân Thanh đang ăn Tết, đóng ở các đồn quanh Thăng Long. Đến lượt em! Hãy phá đồn Ngọc Hồi và hạ tổng đốc Tôn Sĩ Nghị.",
+    "en": "The Qing troops were celebrating Tet in forts around Thang Long. Your turn! Break the Ngoc Hoi fort and defeat Governor-General Sun Shiyi."
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep21_quangtrung1789_b7",
+   "who": "ong_su",
+   "unlock": [
+    "c21_ngoc_hoi"
+   ],
+   "text": {
+    "vi": "Mùng 3 Tết, quân Tây Sơn đến Hà Hồi, cách Thăng Long khoảng 20 km, và vây đồn. Quân Thanh ở đây đầu hàng hoặc tan rã, các nguồn chép hơi khác nhau.",
+    "en": "On the 3rd day of Tet, the Tay Son army reached Ha Hoi, about 20 km from Thang Long, and surrounded the fort. The Qing troops there surrendered or scattered; sources differ slightly."
+   }
+  },
+  {
+   "art": "ep21_quangtrung1789_b8",
+   "who": "ong_su",
+   "unlock": [
+    "c21_dong_da"
+   ],
+   "text": {
+    "vi": "Đêm mùng 4 Tết, một cánh quân Tây Sơn tập kích đồn Khương Thượng ở Đống Đa. Sầm Nghi Đống, tướng Thanh giữ đồn, chết khi đồn thất thủ. Nguồn chép khác nhau về tên người chỉ huy cánh quân và cách ông chết.",
+    "en": "On the night of the 4th day of Tet, a Tay Son column raided the Khuong Thuong fort at Dong Da. Sam Nghi Dong, the Qing general holding the fort, died when it fell. Sources differ on the name of the column's commander and on how he died."
+   }
+  },
+  {
+   "art": "ep21_quangtrung1789_b9",
+   "who": "ong_su",
+   "unlock": [
+    "c21_result"
+   ],
+   "text": {
+    "vi": "Mùng 5 Tết, tức 30 tháng 1 năm 1789, quân Tây Sơn dùng ván ghép che đỡ, đưa voi chiến phá đồn Ngọc Hồi. Tôn Sĩ Nghị bỏ chạy. Chiều hôm đó, Quang Trung vào Thăng Long.",
+    "en": "On the 5th day of Tet, 30 January 1789, the Tay Son army used shield boards for cover and sent war elephants to break the Ngoc Hoi fort. Sun Shiyi fled. That afternoon Quang Trung entered Thang Long."
+   }
+  },
+  {
+   "art": "ep21_quangtrung1789_b10",
+   "who": "ong_su",
+   "unlock": [
+    "c21_coin_legend"
+   ],
+   "text": {
+    "vi": "Lê Chiêu Thống chạy sang Trung Quốc. Sau đó nhà Thanh công nhận Quang Trung cai quản nước ta. Em đã hoàn thành chiến dịch mùa xuân Kỷ Dậu!",
+    "en": "Le Chieu Thong fled to China. Afterwards the Qing recognized Quang Trung as ruler of our country. You have completed the spring campaign of Ky Dau!"
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Ngày 25 tháng 11 âm lịch (khoảng 22/12/1788), Nguyễn Huệ lên ngôi hoàng đế, hiệu Quang Trung, và xuất quân ra Bắc.",
+   "en": "On the 25th day of the 11th lunar month (around 22 December 1788) Nguyen Hue became emperor as Quang Trung and marched north."
+  },
+  {
+   "vi": "Cuộc hành quân thần tốc thực ra là chặng cuối: khoảng năm ngày từ Tam Điệp đến Thăng Long, sau gần một tháng chuẩn bị và tuyển quân.",
+   "en": "The lightning march was really the last stretch: about five days from Tam Diep to Thang Long, after nearly a month of marching and recruiting."
+  },
+  {
+   "vi": "Quân Tây Sơn hạ Hà Hồi (mùng 3 Tết), tập kích Khương Thượng (đêm mùng 4) và phá Ngọc Hồi (mùng 5 Tết, 30/1/1789), rồi vào Thăng Long.",
+   "en": "The Tay Son took Ha Hoi (3rd of Tet), raided Khuong Thuong (night of the 4th) and broke Ngoc Hoi (5th of Tet, 30 January 1789), then entered Thang Long."
+  },
+  {
+   "vi": "Số quân hai bên và số thương vong còn khác nhau giữa các nguồn. Nhân vật cậu bé dắt voi trong game là hư cấu.",
+   "en": "Troop numbers and casualties differ between sources. The young elephant keeper in the game is fictional."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Hãy đi theo hướng đã định và đừng dừng lâu. Tốc độ là sức mạnh của quân Tây Sơn.",
+   "en": "Keep moving in your chosen direction and do not stop long. Speed is the Tay Son army's strength."
+  },
+  {
+   "vi": "Lính giáp nặng chịu đòn tốt. Hãy hạ cung thủ trước, rồi mới đánh lính nặng.",
+   "en": "Heavy troops take hits well. Take out the archers first, then the heavy troops."
+  },
+  {
+   "vi": "Tôn Sĩ Nghị có đoàn hộ tống. Hãy dọn hộ tống trước rồi mới dồn sức đánh tướng.",
+   "en": "Sun Shiyi has an escort. Clear the escort before you focus on the commander."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "cau_be_dat_voi",
+    "name": {
+     "vi": "Cậu bé dắt voi",
+     "en": "The young elephant keeper"
+    },
+    "text": {
+     "vi": "Voi đã sẵn sàng! Nhanh lên, đến Ngọc Hồi trước khi trời sáng!",
+     "en": "The elephants are ready! Hurry, reach Ngoc Hoi before dawn!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The historian"
+    },
+    "text": {
+     "vi": "Tổng đốc Tôn Sĩ Nghị đang ở trong đồn. Hãy phá vòng bảo vệ!",
+     "en": "Governor-General Sun Shiyi is inside the fort. Break through the defenses!"
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The historian"
+    },
+    "text": {
+     "vi": "Đồn đã rung chuyển. Dồn sức đánh tướng địch!",
+     "en": "The fort is shaking. Strike hard at the enemy commander!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "cau_be_dat_voi",
+    "name": {
+     "vi": "Cậu bé dắt voi",
+     "en": "The young elephant keeper"
+    },
+    "text": {
+     "vi": "Ngọc Hồi đã thất thủ! Thăng Long đang chờ chúng ta!",
+     "en": "Ngoc Hoi has fallen! Thang Long is waiting for us!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Đồn Ngọc Hồi đã bị phá. Ngoài đời thật, Tôn Sĩ Nghị bỏ chạy về biên giới.",
+    "en": "The Ngoc Hoi fort is broken. In real history Sun Shiyi fled toward the border."
+   },
+   "codex": "c21_ngoc_hoi"
+  }
+ },
+ "codex": [
+  {
+   "id": "c21_background",
+   "kind": "true",
+   "title": {
+    "vi": "Vì sao quân Thanh sang nước ta",
+    "en": "Why the Qing army came"
+   },
+   "body": {
+    "vi": "Lê Chiêu Thống, vua Hậu Lê, chạy sang Long Châu, Trung Quốc, cầu viện nhà Thanh. Cuối năm 1788, hai đạo quân Thanh do Tôn Sĩ Nghị và Hứa Thế Hanh dẫn đầu kéo vào nước ta.",
+    "en": "Le Chieu Thong, king of the Later Le, fled to Longzhou in China and asked the Qing for help. In late 1788 two Qing armies led by Sun Shiyi and Xu Shiheng entered our country."
+   },
+   "source": "Wikipedia en: Battle of Ngọc Hồi–Đống Đa; Người Kể Sử: Trận Ngọc Hồi – Đống Đa",
+   "vocab": [
+    {
+     "en": "throne",
+     "vi": "ngai vàng"
+    },
+    {
+     "en": "to request help",
+     "vi": "cầu viện"
+    }
+   ]
+  },
+  {
+   "id": "c21_qing_army",
+   "kind": "legend",
+   "title": {
+    "vi": "Quân Thanh đông bao nhiêu?",
+    "en": "How big was the Qing army?"
+   },
+   "body": {
+    "vi": "Sử Trung Quốc ghi khoảng 29.500 quân chính quy và 6.000 quân địa phương, kèm khoảng 100.000–120.000 dân binh. Sử Việt ghi 200.000–290.000. Có nguồn ghi tới 500.000. Nhiều sử gia cho rằng các số lớn là khoa trương. Chưa có con số chắc chắn.",
+    "en": "Chinese records give about 29,500 regular troops and 6,000 local troops, plus about 100,000-120,000 militia. Vietnamese records give 200,000-290,000. One source says up to 500,000. Many historians think the large numbers are exaggerated. There is no certain figure."
+   },
+   "source": "Wikipedia vi/en: Trận Ngọc Hồi – Đống Đa; Người Kể Sử",
+   "vocab": [
+    {
+     "en": "exaggerated",
+     "vi": "phóng đại, khoa trương"
+    },
+    {
+     "en": "militia",
+     "vi": "dân binh"
+    }
+   ]
+  },
+  {
+   "id": "c21_proclaim",
+   "kind": "true",
+   "title": {
+    "vi": "Nguyễn Huệ lên ngôi Quang Trung",
+    "en": "Nguyen Hue becomes Quang Trung"
+   },
+   "body": {
+    "vi": "Nguyễn Huệ lên ngôi hoàng đế ở Phú Xuân, hiệu Quang Trung, ngày 25 tháng 11 âm lịch năm Mậu Thân, khoảng 22/12/1788, rồi xuất quân ra Bắc. Một số nguồn ghi ngày lên ngôi hơi khác nhau.",
+    "en": "Nguyen Hue proclaimed himself emperor at Phu Xuan with the reign name Quang Trung on the 25th of the 11th lunar month of Mau Than, around 22 December 1788, then set out north. Some sources give the date a little differently."
+   },
+   "source": "Wikipedia vi: Trận Ngọc Hồi – Đống Đa; Wikipedia en: Battle of Ngọc Hồi–Đống Đa",
+   "vocab": [
+    {
+     "en": "emperor",
+     "vi": "hoàng đế"
+    },
+    {
+     "en": "reign name",
+     "vi": "niên hiệu"
+    }
+   ]
+  },
+  {
+   "id": "c21_march",
+   "kind": "true",
+   "title": {
+    "vi": "Hành quân thần tốc: sự thật",
+    "en": "The lightning march: the facts"
+   },
+   "body": {
+    "vi": "Từ khoảng 22/12/1788, quân Tây Sơn đến Nghệ An (29/11 âm lịch), nghỉ hơn 10 ngày để tuyển quân, đến Tam Điệp ngày 15/1/1789. Chặng thần tốc là từ đêm 30 Tết (25/1) đến mùng 5 (30/1): khoảng năm ngày. Cả chiến dịch kéo dài khoảng 39 ngày.",
+    "en": "From about 22 December 1788 the Tay Son reached Nghe An (29th of the 11th lunar month), rested over 10 days to recruit, and reached Tam Diep on 15 January 1789. The lightning stretch ran from the night of 30 Tet (25 January) to the 5th (30 January): about five days. The whole campaign took about 39 days."
+   },
+   "source": "Wikipedia vi: Trận Ngọc Hồi – Đống Đa; Người Kể Sử; Wikipedia en",
+   "vocab": [
+    {
+     "en": "march",
+     "vi": "cuộc hành quân"
+    },
+    {
+     "en": "to recruit",
+     "vi": "tuyển quân"
+    }
+   ]
+  },
+  {
+   "id": "c21_ha_hoi",
+   "kind": "true",
+   "title": {
+    "vi": "Từ Tam Điệp đến Hà Hồi",
+    "en": "From Tam Diep to Ha Hoi"
+   },
+   "body": {
+    "vi": "Tại Tam Điệp (Ninh Bình), Quang Trung chia quân thành nhiều đạo. Đêm 30 Tết quân xuất phát, hạ các đồn Gián Khẩu, Nguyệt Quyết, Nhật Tảo, rồi đến Hà Hồi ngày mùng 3 Tết. Hà Hồi cách Thăng Long khoảng 20 km.",
+    "en": "At Tam Diep (Ninh Binh), Quang Trung split his forces into several columns. On the night of 30 Tet they set out, took the forts of Gian Khau, Nguyet Quyet and Nhat Tao, and reached Ha Hoi on the 3rd of Tet. Ha Hoi is about 20 km from Thang Long."
+   },
+   "source": "Wikipedia vi/en: Trận Ngọc Hồi – Đống Đa; Người Kể Sử",
+   "vocab": [
+    {
+     "en": "column",
+     "vi": "đạo quân, mũi quân"
+    },
+    {
+     "en": "fort",
+     "vi": "đồn"
+    }
+   ]
+  },
+  {
+   "id": "c21_ngoc_hoi",
+   "kind": "true",
+   "title": {
+    "vi": "Trận Ngọc Hồi",
+    "en": "The fight at Ngoc Hoi"
+   },
+   "body": {
+    "vi": "Đồn Ngọc Hồi ở Thanh Trì có chông sắt và địa lôi. Sáng mùng 5 Tết (30/1/1789), quân Tây Sơn dùng ván ghép che đỡ, đưa voi chiến tiến vào phá đồn. Các sách ghi chi tiết ván che hơi khác nhau.",
+    "en": "The Ngoc Hoi fort in Thanh Tri had spikes and land mines. On the morning of the 5th of Tet (30 January 1789), the Tay Son used shield boards for cover and sent war elephants in to break the fort. Books describe the shield details a little differently."
+   },
+   "source": "Người Kể Sử: Trận Ngọc Hồi – Đống Đa; Wikipedia vi/en",
+   "vocab": [
+    {
+     "en": "shield",
+     "vi": "tấm khiên, ván che"
+    },
+    {
+     "en": "war elephant",
+     "vi": "voi chiến"
+    }
+   ]
+  },
+  {
+   "id": "c21_dong_da",
+   "kind": "true",
+   "title": {
+    "vi": "Đồn Khương Thượng (Đống Đa)",
+    "en": "Khuong Thuong fort (Dong Da)"
+   },
+   "body": {
+    "vi": "Đêm mùng 4 Tết, một cánh quân Tây Sơn tập kích đồn Khương Thượng ở Đống Đa. Tướng Thanh Sầm Nghi Đống chết khi đồn thất thủ, nhưng cách chết được chép khác nhau. Tên người chỉ huy cánh quân cũng có nhiều ý kiến.",
+    "en": "On the night of the 4th of Tet, a Tay Son column raided the Khuong Thuong fort at Dong Da. The Qing general Sam Nghi Dong died when it fell, but accounts differ on how. There are also several opinions on the name of the column's commander."
+   },
+   "source": "Wikipedia vi: Trận Ngọc Hồi – Đống Đa; Người Kể Sử",
+   "vocab": [
+    {
+     "en": "raid",
+     "vi": "cuộc tập kích"
+    },
+    {
+     "en": "to fall",
+     "vi": "thất thủ"
+    }
+   ]
+  },
+  {
+   "id": "c21_result",
+   "kind": "true",
+   "title": {
+    "vi": "Kết quả",
+    "en": "The outcome"
+   },
+   "body": {
+    "vi": "Quân Thanh tan vỡ. Tôn Sĩ Nghị bỏ chạy về biên giới với rất ít tùy tùng. Lê Chiêu Thống cũng chạy sang Trung Quốc. Chiều mùng 5 Tết, Quang Trung vào Thăng Long. Năm 1789, nhà Thanh công nhận Quang Trung cai quản nước ta.",
+    "en": "The Qing army collapsed. Sun Shiyi fled toward the border with very few followers. Le Chieu Thong also fled to China. On the afternoon of the 5th of Tet, Quang Trung entered Thang Long. In 1789 the Qing recognized Quang Trung as ruler of our country."
+   },
+   "source": "Wikipedia vi/en: Trận Ngọc Hồi – Đống Đa, Tây Sơn dynasty",
+   "vocab": [
+    {
+     "en": "to flee",
+     "vi": "bỏ chạy"
+    },
+    {
+     "en": "to recognize",
+     "vi": "công nhận"
+    }
+   ]
+  },
+  {
+   "id": "c21_coin_legend",
+   "kind": "legend",
+   "title": {
+    "vi": "Giai thoại gieo đồng tiền",
+    "en": "The coin-tossing anecdote"
+   },
+   "body": {
+    "vi": "Một số sách nhắc đến giai thoại gieo đồng tiền trước khi Quang Trung xuất quân. Câu chuyện được truyền lại nhưng tính xác thực chưa được xác nhận, nên ở đây xếp vào truyền thuyết.",
+    "en": "Some books mention an anecdote about tossing coins before Quang Trung set out. The story has been passed down, but its authenticity is not confirmed, so it is listed here as a legend."
+   },
+   "source": "Wikipedia vi: Trận Ngọc Hồi – Đống Đa",
+   "vocab": [
+    {
+     "en": "anecdote",
+     "vi": "giai thoại"
+    },
+    {
+     "en": "coin",
+     "vi": "đồng tiền"
+    }
+   ]
+  },
+  {
+   "id": "c21_game_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Cậu bé dắt voi và màn chơi (hư cấu)",
+    "en": "The elephant keeper and the level (fiction)"
+   },
+   "body": {
+    "vi": "Cậu bé dắt voi là nhân vật do trò chơi tạo ra, không có trong sử sách. Số lính, đường đi và các chi tiết trong màn chơi chỉ là mô phỏng, không phải tái hiện chính xác.",
+    "en": "The young elephant keeper is a character created by the game and is not in the history books. The soldier numbers, routes and details in the level are only a simulation, not an exact reconstruction."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "simulation",
+     "vi": "bản mô phỏng"
+    },
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q21_01",
+   "topic": "ep21_quangtrung1789",
+   "q": {
+    "vi": "Nguyễn Huệ lên ngôi hoàng đế, hiệu Quang Trung, vào thời điểm nào?",
+    "en": "When did Nguyen Hue proclaim himself emperor with the reign name Quang Trung?"
+   },
+   "choices": [
+    {
+     "vi": "Năm 1802",
+     "en": "In 1802"
+    },
+    {
+     "vi": "Khoảng 22/12/1788 (25 tháng 11 âm lịch)",
+     "en": "Around 22 December 1788 (25th of the 11th lunar month)"
+    },
+    {
+     "vi": "Năm 938",
+     "en": "In 938"
+    },
+    {
+     "vi": "Năm 1428",
+     "en": "In 1428"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Ông lên ngôi ở Phú Xuân rồi xuất quân ra Bắc.",
+    "en": "He took the throne at Phu Xuan and then marched north."
+   }
+  },
+  {
+   "id": "q21_02",
+   "topic": "ep21_quangtrung1789",
+   "q": {
+    "vi": "Vì sao quân Thanh kéo vào nước ta cuối năm 1788?",
+    "en": "Why did the Qing army enter our country in late 1788?"
+   },
+   "choices": [
+    {
+     "vi": "Vì họ đi du lịch",
+     "en": "Because they were touring"
+    },
+    {
+     "vi": "Vì chúa Trịnh mời",
+     "en": "Because the Trinh lords invited them"
+    },
+    {
+     "vi": "Vì Nguyễn Ánh mời",
+     "en": "Because Nguyen Anh invited them"
+    },
+    {
+     "vi": "Vì vua Lê Chiêu Thống cầu viện để lấy lại ngai vàng",
+     "en": "Because King Le Chieu Thong asked for help to regain his throne"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Lê Chiêu Thống chạy sang Long Châu, Trung Quốc xin viện binh.",
+    "en": "Le Chieu Thong fled to Longzhou in China to ask for troops."
+   }
+  },
+  {
+   "id": "q21_03",
+   "topic": "ep21_quangtrung1789",
+   "q": {
+    "vi": "Quân Tây Sơn nghỉ ở đâu hơn mười ngày để tuyển thêm quân?",
+    "en": "Where did the Tay Son army rest over ten days to recruit more men?"
+   },
+   "choices": [
+    {
+     "vi": "Nghệ An",
+     "en": "Nghe An"
+    },
+    {
+     "vi": "Cao Bằng",
+     "en": "Cao Bang"
+    },
+    {
+     "vi": "Đà Lạt",
+     "en": "Da Lat"
+    },
+    {
+     "vi": "Cà Mau",
+     "en": "Ca Mau"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Từ Nghệ An quân tiến tiếp đến Tam Điệp.",
+    "en": "From Nghe An the army went on to Tam Diep."
+   }
+  },
+  {
+   "id": "q21_04",
+   "topic": "ep21_quangtrung1789",
+   "q": {
+    "vi": "Cuộc hành quân thần tốc kéo dài bao lâu, tính từ Tam Điệp đến Thăng Long?",
+    "en": "How long did the lightning march last, from Tam Diep to Thang Long?"
+   },
+   "choices": [
+    {
+     "vi": "Một năm",
+     "en": "One year"
+    },
+    {
+     "vi": "Khoảng hai tháng",
+     "en": "About two months"
+    },
+    {
+     "vi": "Khoảng năm ngày, từ đêm 30 Tết đến mùng 5 Tết",
+     "en": "About five days, from the night of 30 Tet to the 5th of Tet"
+    },
+    {
+     "vi": "Một giờ",
+     "en": "One hour"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Cả chiến dịch từ Phú Xuân dài khoảng 39 ngày, kể cả những ngày nghỉ tuyển quân.",
+    "en": "The whole campaign from Phu Xuan lasted about 39 days, including the recruiting rest."
+   }
+  },
+  {
+   "id": "q21_05",
+   "topic": "ep21_quangtrung1789",
+   "q": {
+    "vi": "Ở Hà Hồi ngày mùng 3 Tết điều gì đã xảy ra?",
+    "en": "What happened at Ha Hoi on the 3rd of Tet?"
+   },
+   "choices": [
+    {
+     "vi": "Quân Tây Sơn thua trận",
+     "en": "The Tay Son lost"
+    },
+    {
+     "vi": "Quang Trung bị bắt",
+     "en": "Quang Trung was captured"
+    },
+    {
+     "vi": "Đồn không có người",
+     "en": "The fort was empty"
+    },
+    {
+     "vi": "Quân Thanh ở đồn đầu hàng hoặc tan rã",
+     "en": "The Qing garrison there surrendered or scattered"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Hà Hồi cách Thăng Long khoảng 20 km.",
+    "en": "Ha Hoi is about 20 km from Thang Long."
+   }
+  },
+  {
+   "id": "q21_06",
+   "topic": "ep21_quangtrung1789",
+   "q": {
+    "vi": "Quân Tây Sơn dùng gì để phá đồn Ngọc Hồi?",
+    "en": "What did the Tay Son use to break the Ngoc Hoi fort?"
+   },
+   "choices": [
+    {
+     "vi": "Cọc ngầm dưới sông",
+     "en": "Hidden stakes in a river"
+    },
+    {
+     "vi": "Ván ghép che đỡ và voi chiến",
+     "en": "Shield boards for cover and war elephants"
+    },
+    {
+     "vi": "Máy bay",
+     "en": "Aircraft"
+    },
+    {
+     "vi": "Thuyền chiến",
+     "en": "War boats"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Đồn Ngọc Hồi có chông sắt và địa lôi.",
+    "en": "The Ngoc Hoi fort had spikes and land mines."
+   }
+  },
+  {
+   "id": "q21_07",
+   "topic": "ep21_quangtrung1789",
+   "q": {
+    "vi": "Tôn Sĩ Nghị đã làm gì khi đồn Ngọc Hồi bị phá?",
+    "en": "What did Sun Shiyi do when the Ngoc Hoi fort was broken?"
+   },
+   "choices": [
+    {
+     "vi": "Đầu hàng Quang Trung",
+     "en": "Surrendered to Quang Trung"
+    },
+    {
+     "vi": "Đi đánh Xiêm",
+     "en": "Went to fight Siam"
+    },
+    {
+     "vi": "Bỏ chạy về biên giới",
+     "en": "Fled toward the border"
+    },
+    {
+     "vi": "Ở lại làm vua",
+     "en": "Stayed on as king"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Lê Chiêu Thống cũng chạy sang Trung Quốc.",
+    "en": "Le Chieu Thong also fled to China."
+   }
+  },
+  {
+   "id": "q21_08",
+   "topic": "ep21_quangtrung1789",
+   "q": {
+    "vi": "'To flee' trong tiếng Việt nghĩa là gì?",
+    "en": "What does 'to flee' mean in Vietnamese?"
+   },
+   "choices": [
+    {
+     "vi": "Bỏ chạy",
+     "en": "To run away from danger"
+    },
+    {
+     "vi": "Xây dựng",
+     "en": "To build"
+    },
+    {
+     "vi": "Học bài",
+     "en": "To study"
+    },
+    {
+     "vi": "Chiến thắng",
+     "en": "To win"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Tôn Sĩ Nghị và Lê Chiêu Thống đều flee sang Trung Quốc hoặc về biên giới.",
+    "en": "Sun Shiyi and Le Chieu Thong both fled toward China or the border."
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "bg": "Top-down arena terrain: a large open grassy city square with a low stone platform area in the middle, rows of flowering trees along the edges, paved paths crossing, no people, no text, soft folk-art colours",
+ "card": "Wide scene: a huge square in Hanoi filled with a distant crowd holding red flags with yellow stars around a simple wooden platform, bright sky, flowering trees, joyful and dignified, no legible text, child-friendly",
+ "beats": {
+  "ep24_cachmang1945_b1": "Crowds of villagers and townspeople with red flags and bamboo poles marching along a country road at sunrise, folk-art style, faces stylised and small, joyful energy",
+  "ep24_cachmang1945_b2": "Hanoi's Opera House square filled with people waving red flags with a yellow star, sunny day, festive, folk-art, no legible text",
+  "ep24_cachmang1945_b3": "The grand Ngo Mon gate of Hue citadel with a ceremony below, people gathered, a flag being raised, golden roof tiles, calm solemn mood",
+  "ep24_cachmang1945_b4": "A girl and her family walking in a Hanoi street at dawn with a small red flag with yellow star, old tube houses and flowering trees, warm light",
+  "ep24_cachmang1945_b5": "A red flag with yellow star on a pole in an open grassy square with swirling wind and leaves around, big sky, no people close up",
+  "ep24_cachmang1945_b6": "A huge open square in Hanoi with a simple wooden platform and a flag, a vast crowd of people gathered, bright afternoon sky, folk-art style, no legible text, faces tiny",
+  "ep24_cachmang1945_b7": "An open book with a quill and a scroll glowing softly, beside small flags of different colours, blank pages, no legible writing",
+  "ep24_cachmang1945_b8": "A flag with a yellow star rising on a tall pole against a blue sky with a crowd below holding hands, folk-art, joyful, no text",
+  "ep24_cachmang1945_b9": "Fireworks-like folk-art flowers blooming in a night sky above a lit-up city with lanterns and flags, celebratory mood, no text"
+ },
+ "portraits": {
+  "mai_hanoi": "Portrait of a cheerful Hanoi schoolgirl about ten with two short braids in a light cotton blouse holding a small red flag with a yellow star, Dong Ho woodblock folk-art character, friendly face",
+  "ho_chi_minh": "Respectful stylised folk-art portrait of Ho Chi Minh as an older man with a thin beard and kind eyes in a simple light-coloured high-collar jacket, gentle dignified expression, not photorealistic"
+ }
+}

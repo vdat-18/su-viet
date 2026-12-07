@@ -1,0 +1,22 @@
+{
+ "bg": "Top-down view of a misty river marsh arena, winding water channels between tall reed beds and small mud islands, soft green and grey tones, no people",
+ "card": "Wide scene of small wooden boats gliding at night through a reed-filled marsh in thick mist, torches glowing faintly, a far-off river camp in the fog",
+ "beats": {
+  "ep06_lynamde_b1": "An ancient riverside Vietnamese stronghold of the 6th century with a foreign banner being taken down and villagers cheering",
+  "ep06_lynamde_b2": "A leader in a crown and long robe standing before a crowd under a great banner, a new palace with curved roofs behind him, celebration",
+  "ep06_lynamde_b3": "A retreating army marching into green mountains toward a dark cave entrance, a general handing a sword to another general",
+  "ep06_lynamde_b4": "A cheerful village boy in a straw hat standing in a small boat among reeds, pointing the way through mist",
+  "ep06_lynamde_b5": "A general in a small boat at night in a reed marsh, warriors in other boats with torches hidden behind reeds",
+  "ep06_lynamde_b6": "A calm marsh at dawn with mist and several waiting boats, a hand-drawn map-like feeling, ready for battle",
+  "ep06_lynamde_b7": "Boats attacking an enemy riverside camp at night while a rival army general falls back, banners flying, non-graphic",
+  "ep06_lynamde_b8": "A king on a simple throne in a river-town hall, a rival leader approaching with a retinue, tense but dignified",
+  "ep06_lynamde_b9": "A glowing golden dragon claw on a helmet in folk-art style, clouds and soft light, a river spirit watching",
+  "ep06_lynamde_b10": "A sunrise over a calm river delta with a banner of a new country raised, rice fields and boats, hopeful mood"
+ },
+ "portraits": {
+  "say": "Portrait of a cheerful Vietnamese village boy of about 12 with a conical straw hat and bright eyes, marsh reeds behind him",
+  "ly_nam_de": "Portrait of a dignified 6th-century Vietnamese emperor with a simple crown and dark robe, calm and determined face",
+  "trieu_quang_phuc": "Portrait of a determined Vietnamese general in simple armor and cloth headband, marsh reeds behind him",
+  "duong_san": "Portrait of a stern foreign general in 6th-century armor and a plumed helmet, serious expression, no gore"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "bg": "Top-down view of a wide tidal river mouth with muddy banks, reed beds, narrow channels and wooden stakes just visible below the water, mangrove green edges, open water space for a naval battle arena, no people",
+ "card": "Wide scene of many wooden war boats stuck among rows of sharp wooden stakes in a river at low tide, smaller light boats with red banners circling, hills and mist in the background, dramatic evening light",
+ "beats": {
+  "ep17_bachdang1288_b1": "A big foreign army camp outside a deserted old capital city at dusk, empty streets, a lone banner, hunger hinted by empty sacks",
+  "ep17_bachdang1288_b2": "Light war boats attacking a fleet of heavy cargo boats at a rocky sea passage among islands, grain sacks floating, no gore",
+  "ep17_bachdang1288_b3": "A prince-general in armor standing on a river bank pointing down the river at a map spread on a drum, officers gathered, evening",
+  "ep17_bachdang1288_b4": "A boy rowing a small wooden boat on a tidal river mouth among reeds, determined and cheerful",
+  "ep17_bachdang1288_b5": "Workers carving and driving sharp wooden stakes into a muddy riverbed at low tide, covering them with reeds and grass",
+  "ep17_bachdang1288_b6": "A tide chart style folk-art picture showing a river with water level rising and falling, small boats and big ships, simple and clear",
+  "ep17_bachdang1288_b7": "Big war ships stuck on rows of stakes as the tide falls, small boats with red banners rushing in, Vietnamese soldiers with long spears, no gore",
+  "ep17_bachdang1288_b8": "Two panels in folk-art style showing the same river with a fleet stuck on stakes, one in an ancient era and one in the later era, a golden thread connecting them",
+  "ep17_bachdang1288_b9": "Excavated old wooden stakes standing in dark mud at a field site with archaeologists' tents in the distance, museum-like calm",
+  "ep17_bachdang1288_b10": "A peaceful river at sunrise with fishing boats, a stone monument on the bank and a flock of white birds flying"
+ },
+ "portraits": {
+  "tran_hung_dao": "Portrait of a dignified Vietnamese prince-general of the 13th century in armor and a plumed helmet, firm wise face, bust, folk art style",
+  "tran_khanh_du": "Portrait of a resolute Vietnamese naval commander of the 13th century in armor and a simple helmet, bust, folk art style",
+  "be_say": "Portrait of a cheerful young boy boatman with a conical hat and a paddle, bust, friendly smile",
+  "o_ma_nhi": "Portrait of a stern Yuan dynasty admiral of the 13th century in armor with a pointed helmet, serious face, bust, respectful historical style"
+ }
+}

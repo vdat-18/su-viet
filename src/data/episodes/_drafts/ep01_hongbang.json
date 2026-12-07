@@ -1,0 +1,441 @@
+{
+ "id": "ep01_hongbang",
+ "status": "draft",
+ "era": {"vi": "Thời dựng nước", "en": "The Age of Founding"},
+ "year": {"vi": "Thời Hùng Vương (truyền thuyết)", "en": "The Hung Kings' age (legend)"},
+ "title": {"vi": "Hồng Bàng – Văn Lang", "en": "Hong Bang and Van Lang"},
+ "blurb": {
+  "vi": "Cuốn Sách Sử mở trang đầu tiên. Truyền thuyết kể về Lạc Long Quân, Âu Cơ và các vua Hùng, còn các nhà khảo cổ tìm thấy trống đồng Đông Sơn dưới lòng đất.",
+  "en": "The Chronicle Book opens its first page. Legend tells of Lac Long Quan, Au Co and the Hung Kings, while archaeologists find Dong Son bronze drums under the ground."
+ },
+ "objective": {
+  "vi": "Giữ làng Lạc trước đoàn quân nước của thần Thủy Tinh trong truyền thuyết!",
+  "en": "Defend the Lac village from the water spirit Thuy Tinh's host, as told in the legend!"
+ },
+ "art": {"bg": "ep01_hongbang_bg", "card": "ep01_hongbang_card"},
+ "mode": {
+  "type": "waves",
+  "terrain": "water",
+  "objective": "defend",
+  "modifier": "none",
+  "faction_color": "#2f6f8f",
+  "waves": [
+   {"light": 3, "archer": 0, "heavy": 0},
+   {"light": 3, "archer": 2, "heavy": 1},
+   {"light": 4, "archer": 3, "heavy": 2}
+  ],
+  "boss": {
+   "name": {"vi": "Thủy Tinh (truyền thuyết)", "en": "Thuy Tinh (legend)"},
+   "hp": 550,
+   "escort": {"light": 2}
+  }
+ },
+ "intro": [
+  {
+   "art": "ep01_hongbang_b1",
+   "who": "ong_su",
+   "unlock": ["c01_ong_su", "c01_legend_status"],
+   "text": {
+    "vi": "Chào em! Ta là Ông Sử, người giữ Cuốn Sách Sử thần kỳ. Em vừa mở trang đầu tiên: thời Hồng Bàng, câu chuyện xa xưa nhất của người Việt. Phần lớn trang này là truyền thuyết, không phải sử liệu chắc chắn.",
+    "en": "Hello! I am Ong Su, keeper of the magical Chronicle Book. You have just opened the very first page: the Hong Bang age, the oldest story of the Viet people. Most of this page is legend, not firm history."
+   }
+  },
+  {
+   "art": "ep01_hongbang_b2",
+   "who": "minh",
+   "unlock": ["c01_minh"],
+   "text": {
+    "vi": "Cháu là Minh. Cháu chỉ định xem thử cuốn sách thôi, sao trang sách lại sáng lên thế ạ? Trang này kể chuyện gì vậy ông?",
+    "en": "I am Minh. I only meant to peek at the book, so why is the page glowing? What story does this page tell, Grandfather?"
+   }
+  },
+  {
+   "art": "ep01_hongbang_b3",
+   "who": "ong_su",
+   "unlock": ["c01_lac_long_au_co"],
+   "text": {
+    "vi": "Truyền thuyết kể rằng Lạc Long Quân ở miền sông nước kết duyên với Âu Cơ ở miền núi. Âu Cơ sinh ra một bọc trăm trứng, nở thành một trăm người con. Năm mươi con theo cha xuống biển, năm mươi con theo mẹ lên núi.",
+    "en": "Legend says Lac Long Quan of the waters married Au Co of the mountains. Au Co gave birth to a sac of one hundred eggs, which hatched into one hundred children. Fifty followed their father to the sea, and fifty followed their mother to the mountains."
+   }
+  },
+  {
+   "art": "ep01_hongbang_b4",
+   "who": "ong_su",
+   "unlock": ["c01_hung_vuong"],
+   "text": {
+    "vi": "Theo truyền thuyết, người con trưởng được tôn làm vua, gọi là Hùng Vương, đặt tên nước là Văn Lang, đóng đô ở Phong Châu. Sách xưa chép rằng có mười tám đời vua Hùng. Đó là điều sách chép, chưa phải điều đã được chứng minh.",
+    "en": "In the legend, the eldest child became king, called Hung Vuong, named the country Van Lang and ruled from Phong Chau. Old books say there were eighteen generations of Hung Kings. That is what the books record, not something proven."
+   }
+  },
+  {
+   "art": "ep01_hongbang_b5",
+   "who": "ong_su",
+   "unlock": ["c01_son_tinh"],
+   "text": {
+    "vi": "Một truyền thuyết nổi tiếng kể về thời vua Hùng thứ mười tám: thần núi Sơn Tinh và thần nước Thủy Tinh cùng cầu hôn công chúa Mị Nương. Thủy Tinh thua cuộc nên dâng nước đánh trả. Đến lượt em giữ làng nhé!",
+    "en": "A famous legend tells of the eighteenth Hung King: the mountain spirit Son Tinh and the water spirit Thuy Tinh both asked to marry Princess My Nuong. Thuy Tinh lost, so he raised the floods in revenge. Your turn to defend the village!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep01_hongbang_b6",
+   "who": "ong_su",
+   "text": {
+    "vi": "Nước rút rồi, làng được giữ yên. Truyện này được kể để giải thích lũ lụt hằng năm ở miền Bắc, và ca ngợi sức người chống thiên tai. Đây là truyền thuyết, không phải một trận đánh có thật.",
+    "en": "The water is falling and the village is safe. This tale explains the yearly floods in the north and praises people's strength against natural disasters. It is a legend, not a real battle."
+   }
+  },
+  {
+   "art": "ep01_hongbang_b7",
+   "who": "ong_su",
+   "unlock": ["c01_dong_son", "c01_trong_dong"],
+   "text": {
+    "vi": "Nhưng câu chuyện còn một nửa nằm dưới lòng đất. Các nhà khảo cổ tìm thấy dấu vết văn hóa Đông Sơn: người xưa trồng lúa nước, đúc đồng, làm ra những chiếc trống đồng khắc hình thuyền và chim.",
+    "en": "But half of the story lies under the ground. Archaeologists have found traces of the Dong Son culture: people grew wet rice, cast bronze, and made bronze drums carved with boats and birds."
+   }
+  },
+  {
+   "art": "ep01_hongbang_b8",
+   "who": "minh",
+   "text": {
+    "vi": "Vậy các vua Hùng có thật không ạ?",
+    "en": "So were the Hung Kings real?"
+   }
+  },
+  {
+   "art": "ep01_hongbang_b9",
+   "who": "ong_su",
+   "unlock": ["c01_arch_limits", "c01_gio_to"],
+   "text": {
+    "vi": "Khảo cổ cho thấy từng có một xã hội thời đồ đồng ở đồng bằng sông Hồng, nhưng chưa xác nhận danh sách mười tám đời vua hay các niên đại trong sách. Dù vậy, người Việt vẫn tưởng nhớ các vua Hùng; năm 2012 UNESCO ghi danh tín ngưỡng thờ cúng Hùng Vương ở Phú Thọ. Lật sang trang sau nào!",
+    "en": "Archaeology shows there was a Bronze Age society in the Red River plain, but it has not confirmed the list of eighteen kings or the dates in the books. Even so, the Viet people still honour the Hung Kings; in 2012 UNESCO listed the worship of the Hung Kings in Phu Tho. Let us turn the page!"
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Thời Hồng Bàng – Văn Lang chủ yếu là truyền thuyết: Lạc Long Quân, Âu Cơ, bọc trăm trứng và các vua Hùng.",
+   "en": "The Hong Bang and Van Lang age is mostly legend: Lac Long Quan, Au Co, the sac of one hundred eggs and the Hung Kings."
+  },
+  {
+   "vi": "Khảo cổ học (văn hóa Đông Sơn, trống đồng) chứng minh một xã hội đồ đồng có thật, nhưng chưa xác nhận danh sách vua Hùng.",
+   "en": "Archaeology (the Dong Son culture, bronze drums) proves a real Bronze Age society, but has not confirmed the list of Hung Kings."
+  },
+  {
+   "vi": "Truyện Sơn Tinh – Thủy Tinh là truyền thuyết giải thích lũ lụt, không phải sự kiện lịch sử.",
+   "en": "The Son Tinh and Thuy Tinh tale is a legend explaining floods, not a historical event."
+  },
+  {
+   "vi": "Ông Sử và bé Minh là nhân vật hư cấu của trò chơi.",
+   "en": "Ong Su and Minh are fictional characters of the game."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Giữ đội hình gần làng để cung thủ bắn che chắn cho lính cận chiến.",
+   "en": "Stay close to the village so your archers can cover your melee fighters."
+  },
+  {
+   "vi": "Hạ cung thủ đối phương trước, rồi mới tập trung vào lính nặng.",
+   "en": "Take out the enemy archers first, then focus on the heavy fighters."
+  },
+  {
+   "vi": "Thủy Tinh có nhiều máu. Hãy giữ sức cho đợt cuối rồi mới tung đòn quyết định.",
+   "en": "Thuy Tinh has lots of health. Save your strength for the last wave, then strike hard."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "ong_su",
+    "name": {"vi": "Ông Sử", "en": "Ong Su"},
+    "text": {"vi": "Nước đang dâng! Giữ vững hàng rào quanh làng nhé.", "en": "The water is rising! Hold the fence around the village."}
+   },
+   {
+    "who": "minh",
+    "name": {"vi": "Minh", "en": "Minh"},
+    "text": {"vi": "Đợt mới đến rồi, cháu sẵn sàng!", "en": "Here comes a new wave, I am ready!"}
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {"vi": "Ông Sử", "en": "Ong Su"},
+    "text": {"vi": "Thủy Tinh, thần nước trong truyền thuyết, xuất hiện rồi! Cẩn thận sóng lớn.", "en": "Thuy Tinh, the water spirit of the legend, has appeared! Beware the big waves."}
+   }
+  ],
+  "boss2": [
+   {
+    "who": "ong_su",
+    "name": {"vi": "Ông Sử", "en": "Ong Su"},
+    "text": {"vi": "Thủy Tinh đã yếu đi, cố thêm chút nữa!", "en": "Thuy Tinh is weakening, a little more!"}
+   }
+  ],
+  "win": [
+   {
+    "who": "minh",
+    "name": {"vi": "Minh", "en": "Minh"},
+    "text": {"vi": "Làng được giữ yên rồi! Trang sử đầu tiên thật kỳ lạ.", "en": "The village is safe! What a strange first page of history."}
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Thủy Tinh rút nước. Trong truyền thuyết, năm nào ông cũng quay lại gây lũ.",
+    "en": "Thuy Tinh pulls back the water. In the legend, he returns every year to bring floods."
+   },
+   "codex": "c01_son_tinh"
+  }
+ },
+ "codex": [
+  {
+   "id": "c01_legend_status",
+   "kind": "true",
+   "title": {"vi": "Hồng Bàng: truyện hay sử?", "en": "Hong Bang: story or history?"},
+   "body": {
+    "vi": "Thời Hồng Bàng được xem là giai đoạn truyền thuyết. Sách cổ như Đại Việt sử ký toàn thư (thế kỷ XV) chép niên đại từ năm 2879 TCN đến 258 TCN, nhưng các niên đại này chưa được chứng minh bằng bằng chứng khảo cổ.",
+    "en": "The Hong Bang age is regarded as a legendary period. Old books such as the Dai Viet su ky toan thu (15th century) record dates from 2879 BCE to 258 BCE, but these dates have not been proven by archaeological evidence."
+   },
+   "source": "Wikipedia vi và en: Hồng Bàng; Đại Việt sử ký toàn thư (qua nguồn thứ cấp)",
+   "vocab": [
+    {"en": "legend", "vi": "truyền thuyết"},
+    {"en": "chronicle", "vi": "sử biên niên"}
+   ]
+  },
+  {
+   "id": "c01_lac_long_au_co",
+   "kind": "legend",
+   "title": {"vi": "Lạc Long Quân và Âu Cơ", "en": "Lac Long Quan and Au Co"},
+   "body": {
+    "vi": "Truyền thuyết kể Lạc Long Quân kết duyên cùng Âu Cơ; bà sinh một bọc trăm trứng nở ra trăm con. Họ chia nhau, năm mươi con xuống biển, năm mươi con lên núi. Các sách chép khác nhau ở chi tiết, ví dụ về dòng dõi của Âu Cơ.",
+    "en": "Legend says Lac Long Quan married Au Co, who bore a sac of one hundred eggs that hatched into one hundred children. They split up, fifty going to the sea and fifty to the mountains. Books differ on details, such as Au Co's parentage."
+   },
+   "source": "Lĩnh Nam chích quái; Đại Việt sử ký toàn thư; Wikipedia: Lạc Long Quân",
+   "vocab": [
+    {"en": "egg", "vi": "trứng"},
+    {"en": "ancestor", "vi": "tổ tiên"}
+   ]
+  },
+  {
+   "id": "c01_hung_vuong",
+   "kind": "legend",
+   "title": {"vi": "Hùng Vương và nước Văn Lang", "en": "The Hung Kings and Van Lang"},
+   "body": {
+    "vi": "Theo truyền thuyết, người con trưởng lên làm vua, hiệu Hùng Vương, lập nước Văn Lang, kinh đô Phong Châu (Phú Thọ ngày nay). Sách chép có 18 đời vua Hùng, nhưng vị trí các bộ và danh sách vua còn nhiều tranh luận.",
+    "en": "In the legend, the eldest child became king with the title Hung Vuong and founded Van Lang, with its capital at Phong Chau (modern Phu Tho). Books list 18 generations of Hung Kings, but the regions and the king list are much debated."
+   },
+   "source": "Việt sử lược; Đại Việt sử ký toàn thư; Wikipedia vi và en: Hồng Bàng",
+   "vocab": [
+    {"en": "capital", "vi": "kinh đô"},
+    {"en": "generation", "vi": "đời, thế hệ"}
+   ]
+  },
+  {
+   "id": "c01_dong_son",
+   "kind": "true",
+   "title": {"vi": "Văn hóa Đông Sơn", "en": "The Dong Son culture"},
+   "body": {
+    "vi": "Ở đồng bằng sông Hồng, sông Mã, các nhà khảo cổ tìm thấy chuỗi văn hóa Phùng Nguyên, Đồng Đậu, Gò Mun rồi Đông Sơn. Cư dân Đông Sơn trồng lúa nước và đúc đồng rất giỏi. Nhiều nhà nghiên cứu liên hệ văn hóa này với thời Hùng Vương, nhưng chưa được chứng minh chắc chắn.",
+    "en": "In the Red River and Ma River plains, archaeologists found a sequence of cultures: Phung Nguyen, Dong Dau, Go Mun, then Dong Son. Dong Son people grew wet rice and were skilled bronze casters. Many Vietnamese researchers link this culture to the Hung Kings' age, but the link is not firmly proven."
+   },
+   "source": "Wikipedia vi và en: Hồng Bàng; Wikipedia: Bronze drum",
+   "vocab": [
+    {"en": "bronze", "vi": "đồng (hợp kim đồng và thiếc)"},
+    {"en": "archaeologist", "vi": "nhà khảo cổ"},
+    {"en": "wet rice", "vi": "lúa nước"}
+   ]
+  },
+  {
+   "id": "c01_trong_dong",
+   "kind": "true",
+   "title": {"vi": "Trống đồng Đông Sơn", "en": "Dong Son bronze drums"},
+   "body": {
+    "vi": "Trống đồng Đông Sơn là hiện vật nổi tiếng nhất của văn hóa Đông Sơn, có tuổi khoảng 2.000–2.500 năm. Trống Ngọc Lũ, tìm thấy ở Hà Nam và nay ở Bảo tàng Lịch sử quốc gia, khắc hình thuyền, chim và người nhảy múa. Trống được xếp vào Bảo vật quốc gia.",
+    "en": "Dong Son bronze drums are the most famous objects of the Dong Son culture, about 2,000 to 2,500 years old. The Ngoc Lu drum, found in Ha Nam and now in the National Museum of Vietnamese History, shows boats, birds and dancing people. It is listed as a National Treasure."
+   },
+   "source": "Bảo tàng Lịch sử quốc gia; Wikipedia: Bronze drum, Ngọc Lũ drum; Lao Động",
+   "vocab": [
+    {"en": "drum", "vi": "cái trống"},
+    {"en": "museum", "vi": "bảo tàng"}
+   ]
+  },
+  {
+   "id": "c01_arch_limits",
+   "kind": "true",
+   "title": {"vi": "Khảo cổ chứng minh được gì?", "en": "What does archaeology prove?"},
+   "body": {
+    "vi": "Khảo cổ chứng minh một xã hội đồ đồng phát triển ở Bắc Bộ. Nhưng đồ vật không ghi tên vua, nên chưa xác nhận được danh sách 18 đời vua Hùng hay các niên đại trong sách cổ. Truyền thuyết và khảo cổ cần được đặt cạnh nhau, không nên trộn lẫn.",
+    "en": "Archaeology proves a developed Bronze Age society in northern Vietnam. But objects do not record kings' names, so the list of 18 Hung Kings and the dates in old books are not confirmed. Legend and archaeology should be set side by side, not mixed up."
+   },
+   "source": "Wikipedia vi và en: Hồng Bàng; nghiencuulichsu.com",
+   "vocab": [
+    {"en": "evidence", "vi": "bằng chứng"},
+    {"en": "to confirm", "vi": "xác nhận"}
+   ]
+  },
+  {
+   "id": "c01_son_tinh",
+   "kind": "legend",
+   "title": {"vi": "Sơn Tinh – Thủy Tinh", "en": "Son Tinh and Thuy Tinh"},
+   "body": {
+    "vi": "Truyền thuyết kể rằng vào thời vua Hùng thứ mười tám, Sơn Tinh (thần núi Tản Viên) và Thủy Tinh (thần nước) cùng cầu hôn Mị Nương. Sơn Tinh thắng cuộc; Thủy Tinh hằng năm dâng nước trả thù nhưng thua. Truyện giải thích lũ lụt ở miền Bắc.",
+    "en": "Legend says that in the time of the eighteenth Hung King, Son Tinh (spirit of Tan Vien mountain) and Thuy Tinh (water spirit) both asked to marry My Nuong. Son Tinh won; Thuy Tinh raises floods each year in revenge but loses. The tale explains floods in the north."
+   },
+   "source": "Wikipedia: Sơn Tinh – Thủy Tinh; Ngữ văn lớp 6 (loigiaihay, vietjack)",
+   "vocab": [
+    {"en": "flood", "vi": "lũ lụt"},
+    {"en": "spirit", "vi": "vị thần, linh hồn"}
+   ]
+  },
+  {
+   "id": "c01_gio_to",
+   "kind": "true",
+   "title": {"vi": "Tưởng nhớ các vua Hùng", "en": "Remembering the Hung Kings"},
+   "body": {
+    "vi": "Ngày nay, người Việt cúng tưởng nhớ các vua Hùng ở đền Hùng, Phú Thọ, mở hội vào đầu tháng Ba âm lịch. Năm 2012, UNESCO ghi danh Tín ngưỡng thờ cúng Hùng Vương ở Phú Thọ là Di sản văn hóa phi vật thể của nhân loại.",
+    "en": "Today, Vietnamese people honour the Hung Kings at the Hung Temple in Phu Tho, with a festival at the start of the third lunar month. In 2012 UNESCO inscribed the Worship of Hung Kings in Phu Tho on the Representative List of the Intangible Cultural Heritage of Humanity."
+   },
+   "source": "UNESCO: Worship of Hùng kings in Phú Thọ (ich.unesco.org, 7.COM 11.36)",
+   "vocab": [
+    {"en": "festival", "vi": "lễ hội"},
+    {"en": "heritage", "vi": "di sản"}
+   ]
+  },
+  {
+   "id": "c01_ong_su",
+   "kind": "fiction",
+   "title": {"vi": "Ông Sử", "en": "Ong Su"},
+   "body": {
+    "vi": "Ông Sử là nhân vật do trò chơi tạo ra: người kể chuyện, giữ Cuốn Sách Sử thần kỳ. Ông không có trong sử sách. Cuốn sách biết nói cũng chỉ là hư cấu để dẫn dắt câu chuyện.",
+    "en": "Ong Su is a character created by the game: the chronicler who keeps the magical Chronicle Book. He is not in the history books. The magic book is also fiction, used to guide the story."
+   },
+   "source": "Game",
+   "vocab": [
+    {"en": "chronicler", "vi": "người ghi chép sử"},
+    {"en": "magical", "vi": "thần kỳ"}
+   ]
+  },
+  {
+   "id": "c01_minh",
+   "kind": "fiction",
+   "title": {"vi": "Minh, em bé mở sách", "en": "Minh, the child who opens the book"},
+   "body": {
+    "vi": "Minh là em bé do trò chơi tạo ra để người chơi nhập vai và mở Cuốn Sách Sử. Minh không có trong lịch sử. Mọi cuộc trò chuyện của Minh với Ông Sử đều là hư cấu.",
+    "en": "Minh is a child created by the game so players can step into the story and open the Chronicle Book. Minh is not in history. All of Minh's conversations with Ong Su are fiction."
+   },
+   "source": "Game",
+   "vocab": [
+    {"en": "fiction", "vi": "hư cấu"},
+    {"en": "character", "vi": "nhân vật"}
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q01_01",
+   "topic": "ep01_hongbang",
+   "q": {"vi": "Theo truyền thuyết, Âu Cơ sinh ra bao nhiêu trứng?", "en": "According to the legend, how many eggs did Au Co bear?"},
+   "choices": [
+    {"vi": "Một trăm trứng", "en": "One hundred eggs"},
+    {"vi": "Mười trứng", "en": "Ten eggs"},
+    {"vi": "Năm mươi trứng", "en": "Fifty eggs"},
+    {"vi": "Một nghìn trứng", "en": "One thousand eggs"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Bọc trăm trứng nở ra trăm người con; năm mươi theo cha xuống biển, năm mươi theo mẹ lên núi.", "en": "The sac of one hundred eggs hatched into one hundred children; fifty followed their father to the sea and fifty their mother to the mountains."}
+  },
+  {
+   "id": "q01_02",
+   "topic": "ep01_hongbang",
+   "q": {"vi": "Theo truyền thuyết, người con trưởng trở thành ai?", "en": "In the legend, what did the eldest child become?"},
+   "choices": [
+    {"vi": "Hùng Vương, vua nước Văn Lang", "en": "Hung Vuong, king of Van Lang"},
+    {"vi": "Thục Phán, vua Âu Lạc", "en": "Thuc Phan, king of Au Lac"},
+    {"vi": "Triệu Đà, vua Nam Việt", "en": "Trieu Da, king of Nam Viet"},
+    {"vi": "Ngô Quyền, vua nước ta", "en": "Ngo Quyen, king of our land"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Các nhân vật còn lại thuộc những thời kỳ sau.", "en": "The other figures belong to later periods."}
+  },
+  {
+   "id": "q01_03",
+   "topic": "ep01_hongbang",
+   "q": {"vi": "Theo truyền thuyết và sách cổ, kinh đô nước Văn Lang ở đâu?", "en": "According to legend and old books, where was Van Lang's capital?"},
+   "choices": [
+    {"vi": "Phong Châu", "en": "Phong Chau"},
+    {"vi": "Thăng Long", "en": "Thang Long"},
+    {"vi": "Huế", "en": "Hue"},
+    {"vi": "Hoa Lư", "en": "Hoa Lu"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Phong Châu thuộc vùng Phú Thọ ngày nay. Các kinh đô còn lại xuất hiện muộn hơn nhiều.", "en": "Phong Chau lies in modern Phu Tho. The other capitals came much later."}
+  },
+  {
+   "id": "q01_04",
+   "topic": "ep01_hongbang",
+   "q": {"vi": "Điều nào đúng về thời Hồng Bàng?", "en": "Which statement about the Hong Bang age is true?"},
+   "choices": [
+    {"vi": "Phần lớn là truyền thuyết; khảo cổ chưa xác nhận danh sách 18 đời vua Hùng", "en": "It is mostly legend; archaeology has not confirmed the list of 18 Hung Kings"},
+    {"vi": "Mọi chi tiết đều đã được khảo cổ chứng minh", "en": "Every detail has been proven by archaeology"},
+    {"vi": "Thời kỳ này hoàn toàn không có bằng chứng nào", "en": "There is no evidence at all from this time"},
+    {"vi": "Đây là thời có chữ viết chính thức của nhà nước", "en": "This was a time of official state writing"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Đông Sơn cho thấy một xã hội đồ đồng có thật, nhưng danh sách vua và niên đại trong sách chưa được xác nhận.", "en": "Dong Son shows a real Bronze Age society, but the king list and dates in the books are not confirmed."}
+  },
+  {
+   "id": "q01_05",
+   "topic": "ep01_hongbang",
+   "q": {"vi": "Trống đồng Ngọc Lũ của văn hóa Đông Sơn khắc những hình gì?", "en": "What images are carved on the Dong Son culture's Ngoc Lu drum?"},
+   "choices": [
+    {"vi": "Thuyền, chim và người nhảy múa", "en": "Boats, birds and dancing people"},
+    {"vi": "Xe tăng và máy bay", "en": "Tanks and aeroplanes"},
+    {"vi": "Chữ Hán", "en": "Chinese characters"},
+    {"vi": "Tháp Chăm", "en": "Cham towers"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Hoa văn trên trống cho ta biết về đời sống của người xưa.", "en": "The patterns on the drum tell us about the daily life of the people long ago."}
+  },
+  {
+   "id": "q01_06",
+   "topic": "ep01_hongbang",
+   "q": {"vi": "Năm 2012, UNESCO ghi danh điều gì liên quan đến các vua Hùng?", "en": "In 2012, what did UNESCO inscribe in connection with the Hung Kings?"},
+   "choices": [
+    {"vi": "Tín ngưỡng thờ cúng Hùng Vương ở Phú Thọ", "en": "The Worship of the Hung Kings in Phu Tho"},
+    {"vi": "Thành Cổ Loa", "en": "Co Loa Citadel"},
+    {"vi": "Trống đồng Ngọc Lũ", "en": "The Ngoc Lu drum"},
+    {"vi": "Sông Bạch Đằng", "en": "The Bach Dang River"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Đây là di sản văn hóa phi vật thể, không phải một di tích hay hiện vật.", "en": "It is intangible cultural heritage, not a monument or an object."}
+  },
+  {
+   "id": "q01_07",
+   "topic": "ep01_hongbang",
+   "q": {"vi": "'Legend' trong tiếng Việt nghĩa là gì?", "en": "What is 'legend' in Vietnamese?"},
+   "choices": [
+    {"vi": "Truyền thuyết", "en": "A traditional story passed down, not always true"},
+    {"vi": "Bản đồ", "en": "A map"},
+    {"vi": "Biên giới", "en": "A border"},
+    {"vi": "Thuế", "en": "A tax"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Truyền thuyết là chuyện được truyền miệng qua nhiều đời, có thể pha yếu tố kỳ lạ.", "en": "A legend is a story handed down over generations, which may include fantastic elements."}
+  },
+  {
+   "id": "q01_08",
+   "topic": "ep01_hongbang",
+   "q": {"vi": "Truyền thuyết Sơn Tinh – Thủy Tinh được dùng để giải thích điều gì?", "en": "What does the Son Tinh and Thuy Tinh legend help to explain?"},
+   "choices": [
+    {"vi": "Lũ lụt hằng năm ở miền Bắc", "en": "The yearly floods in the north"},
+    {"vi": "Cách đúc trống đồng", "en": "How to cast bronze drums"},
+    {"vi": "Nguồn gốc chữ Quốc ngữ", "en": "The origin of the Quoc ngu script"},
+    {"vi": "Ngày Tết", "en": "The date of Tet"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Đây là truyền thuyết giải thích thiên nhiên, không phải một trận đánh có thật.", "en": "It is a legend explaining nature, not a real battle."}
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "bg": "Top-down view of a wide calm river with a green south bank holding an earthen rampart and bamboo fences and a muddy north bank with reeds, wooden rafts and small boats on the water, open space for a battle arena, no people",
+ "card": "Wide scene of two river banks facing each other, the near bank with a long earthen wall and bamboo fence and red banners, boats on the river, misty hills behind, dramatic evening sky",
+ "beats": {
+  "ep15_lythuongkiet1077_b1": "An old wooden palace hall with a young king on a throne and an elder general in armor standing beside him, a map on the wall",
+  "ep15_lythuongkiet1077_b2": "A general explaining a plan with a stick on a map spread on a table, officers listening closely, lamp light",
+  "ep15_lythuongkiet1077_b3": "Soldiers with banners marching from boats onto a river shore toward a walled town, smoke and clouds, no gore",
+  "ep15_lythuongkiet1077_b4": "A quick young child messenger running through tall reeds beside a river camp with a small bag, friendly and determined",
+  "ep15_lythuongkiet1077_b5": "A long earthen rampart with dense bamboo fences along a river bank, soldiers standing guard, wide river and far bank in the distance",
+  "ep15_lythuongkiet1077_b6": "A small riverside temple at night with glowing lanterns, mist over the river and a faint glowing line of poetry shapes in the air, mysterious but gentle",
+  "ep15_lythuongkiet1077_b7": "Rafts and boats at the river with soldiers on the far bank unable to cross, defenders on the near bank with shields and long spears",
+  "ep15_lythuongkiet1077_b8": "Soldiers crossing a river at night with torches in small boats, moon over the water, calm and tense",
+  "ep15_lythuongkiet1077_b9": "An old stone tablet and a scroll with brush strokes beside a river bank at sunrise, symbolic of a famous poem",
+  "ep15_lythuongkiet1077_b10": "A great gate opening toward a snowy northern road with a distant stormy horizon, hinting at a new era"
+ },
+ "portraits": {
+  "ly_thuong_kiet": "Portrait of a dignified elderly Vietnamese general of the 11th century in armor and a plumed helmet, wise calm face, bust, folk art style",
+  "be_mo": "Portrait of a quick young messenger child with a small cloth bag and bright eyes, bust, friendly",
+  "quach_quy": "Portrait of a stern Song dynasty general in armor with a tall helmet, serious face, bust, respectful historical style"
+ }
+}

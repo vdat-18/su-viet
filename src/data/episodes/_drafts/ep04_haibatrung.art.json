@@ -1,0 +1,20 @@
+{
+ "bg": "Top-down view of a riverside battlefield arena: dry packed earth, a curved riverbank on one side, scattered reeds and rocks, bamboo clumps and simple wooden fences, no people",
+ "card": "Wide scene: a wide river mouth at dawn with a rocky sandbank, rebel banners without letters fluttering, drums and spears gathered, golden sunrise over rice fields",
+ "beats": {
+  "ep04_haibatrung_b1": "A stern provincial official in a Han-style robe seated in a hall, villagers bringing baskets of tribute, tense mood, non-graphic",
+  "ep04_haibatrung_b2": "A child and an old storyteller looking at an open glowing book that shows a river and mountains, a question mark shaped cloud above",
+  "ep04_haibatrung_b3": "Two young women of ancient Viet lords in elegant dress standing together on a hill overlooking rice fields, resolute faces, stylized folk art",
+  "ep04_haibatrung_b4": "Crowds of villagers and chiefs gathered on a river sandbank at dawn raising banners and bronze drums, a sense of oath and unity",
+  "ep04_haibatrung_b5": "Rebel soldiers with spears and bamboo shields marching toward a Han-style fort on a hill, banners without letters, bright daylight",
+  "ep04_haibatrung_b6": "A queen on a throne in a hall with feathered fans, surrounded by lords in ancient Viet dress, celebration mood, stylized folk art",
+  "ep04_haibatrung_b7": "A large fleet of Han ships sailing along the coast and an army camp on shore with banners, evening sky, non-graphic",
+  "ep04_haibatrung_b8": "A quiet riverbank at twilight with two lotus flowers and a soft glow on the water, a sense of remembrance, no people",
+  "ep04_haibatrung_b9": "A temple courtyard with incense smoke, red lanterns and visitors offering flowers, warm afternoon light"
+ },
+ "portraits": {
+  "p_trung_trac": "Portrait of a young noblewoman leader with a headdress and elegant ancient Viet dress, determined and dignified",
+  "p_trung_nhi": "Portrait of a young noblewoman with braided hair and a bright scarf, brave and warm expression",
+  "p_to_dinh": "Portrait of an ancient Han provincial governor in a dark robe and tall hat, severe expression, not frightening"
+ }
+}

@@ -1,0 +1,66 @@
+extends Control
+## Spend merit on variety (weapons) and small permanent boosts.
+
+var args: Dictionary = {}
+var _merit_lbl: Label
+var _list: VBoxContainer
+
+
+func _ready() -> void:
+	var content := UI.page(self, Loc.t("shop_title"), "timeline")
+	_merit_lbl = UI.label("", 28, UI.GOLD)
+	content.add_child(_merit_lbl)
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content.add_child(sc)
+	_list = VBoxContainer.new()
+	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_list.add_theme_constant_override("separation", 10)
+	sc.add_child(_list)
+	_refresh()
+
+
+func _refresh() -> void:
+	_merit_lbl.text = "%s: %d" % [Loc.t("hud_merit"), int(Save.get_v("merit", 0))]
+	for c in _list.get_children():
+		c.queue_free()
+	for p in Data.perms:
+		_list.add_child(_row(p))
+
+
+func _row(p: Dictionary) -> Control:
+	var pn := PanelContainer.new()
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 16)
+	pn.add_child(hb)
+	var vb := VBoxContainer.new()
+	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hb.add_child(vb)
+	var id: String = p["id"]
+	var is_weapon: bool = p.get("weapon", "") != ""
+	var lvl := Save.perm_level(id)
+	var maxl := int(p.get("max", 1))
+	var owned: bool = (Save.get_v("unlocks") as Array).has(p.get("weapon", "")) if is_weapon else lvl >= maxl
+	var title := Loc.pick(p["name"]) + ("" if is_weapon else "  (%d/%d)" % [lvl, maxl])
+	vb.add_child(UI.label(title, 24, UI.RED))
+	vb.add_child(UI.rich(Loc.both(p["desc"]), 19))
+	var cost := int(p["cost"]) * (lvl + 1)
+	var b := UI.button(Loc.t("owned") if owned else "%s (%d)" % [Loc.t("btn_buy"), cost], func(): _buy(p, cost), Vector2(200, 50))
+	b.disabled = owned or int(Save.get_v("merit", 0)) < cost
+	hb.add_child(b)
+	return pn
+
+
+func _buy(p: Dictionary, cost: int) -> void:
+	if int(Save.get_v("merit", 0)) < cost:
+		return
+	Save.set_v("merit", int(Save.get_v("merit")) - cost)
+	if p.get("weapon", "") != "":
+		var u: Array = Save.get_v("unlocks")
+		if not u.has(p["weapon"]):
+			u.append(p["weapon"])
+	else:
+		(Save.d["perm"] as Dictionary)[p["id"]] = Save.perm_level(p["id"]) + 1
+	Save.save()
+	Sfx.play("upgrade")
+	_refresh()

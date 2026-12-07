@@ -1,0 +1,19 @@
+{
+ "bg": "Top-down view of a misty mountain-pass arena: a dirt road between forested slopes, boulders, a shallow stream crossing and scattered pine trees, thick low fog patches, no people",
+ "card": "Wide scene: a southern coastal capital city with tiled roofs and a harbor on a wide river, mountains behind, soldiers' banners without writing, warm morning light",
+ "beats": {
+  "ep03_trieuda_b1": "An ancient official in a long robe overlooking a southern river valley and a walled city at sunrise, scrolls in his hands",
+  "ep03_trieuda_b2": "A child pointing at a map and an old storyteller thoughtfully stroking his beard, an open glowing book between them",
+  "ep03_trieuda_b3": "A court scene: an envoy bowing before a king in a pavilion, a jade seal on a cushion, gift boxes beside them",
+  "ep03_trieuda_b4": "A king's army with banners marching south through hills toward a distant earthen citadel, a map hovering faintly in the sky",
+  "ep03_trieuda_b5": "Soldiers advancing through thick mountain mist along a forest road, only silhouettes of spears and banners visible",
+  "ep03_trieuda_b6": "A map with two highlighted regions along a delta and a river valley, officials in robes next to local village lords in feathered headdresses",
+  "ep03_trieuda_b7": "A child holding a long timeline scroll with three markers, an old storyteller smiling beside him",
+  "ep03_trieuda_b8": "A large imperial army and ships arriving at a southern coastal capital, battle banners, harbor and city walls in the distance, non-graphic",
+  "ep03_trieuda_b9": "Two old scholars with brushes looking at different history books on a desk, thoughtful debate mood, lamplight"
+ },
+ "portraits": {
+  "p_trieu_da": "Portrait of an elderly southern king in a crown with beaded strings and a dark robe, wise and calm expression",
+  "p_nam_viet_tien_phong": "Portrait of an ancient vanguard commander in leather armor with a feathered helmet, determined but not frightening"
+ }
+}

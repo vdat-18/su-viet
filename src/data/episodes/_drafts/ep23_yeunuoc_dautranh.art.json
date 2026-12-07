@@ -1,0 +1,24 @@
+{
+ "bg": "Top-down arena terrain: a quiet village courtyard of packed earth with a stone well, a few bamboo clumps and low tile-roofed house edges at the borders, fallen leaves, dim dusky lighting, no people, no text",
+ "card": "Wide scene: a night classroom in a Vietnamese village house glowing with lanterns, children and a teacher in silhouette, a storm gathering over bamboo outside and a distant ship on a river, no text, child-friendly",
+ "beats": {
+  "ep23_yeunuoc_dautranh_b1": "A young emperor's royal edict scroll held up before gathered villagers and scholars in a mountain clearing, banners, folk-art style, faces small and stylised",
+  "ep23_yeunuoc_dautranh_b2": "A misty mountain base camp with bamboo huts and workshops hammering tools, forest, banners, calm determined mood, no fighting",
+  "ep23_yeunuoc_dautranh_b3": "Young Vietnamese students in simple tunics boarding a small ship at a river dock at dawn, bundles on shoulders, eager faces, folk-art style",
+  "ep23_yeunuoc_dautranh_b4": "An open-air village school under a banyan tree, a teacher with a blackboard and children sitting on mats, new books and a lantern, warm gentle colours",
+  "ep23_yeunuoc_dautranh_b5": "A night classroom in a village house with oil lanterns, children on wooden benches, rain starting outside the window, cosy mood",
+  "ep23_yeunuoc_dautranh_b6": "A single big paper lantern glowing in a village yard at night with dark storm clouds and wind swirling leaves around it, magical mood, no people",
+  "ep23_yeunuoc_dautranh_b7": "A modern school hall in old Hanoi with rows of students and hanging lanterns, bookshelves, pale golden light, no text",
+  "ep23_yeunuoc_dautranh_b8": "Two incense bowls on a simple altar with white chrysanthemums and a calligraphy scroll with no legible characters, quiet respectful mood",
+  "ep23_yeunuoc_dautranh_b9": "A steamship at a river wharf in Saigon at dawn, a young man in plain clothes with a small bundle walking up the gangway, palm trees, soft warm light",
+  "ep23_yeunuoc_dautranh_b10": "Several different roads leading from a village toward the sea, a river and the hills, with a sunrise over all of them, folk-art style, hopeful"
+ },
+ "portraits": {
+  "tam_hoctro": "Portrait of a bright Vietnamese schoolgirl about eleven in a simple brown tunic with two braids holding a small paper lantern, Dong Ho woodblock folk-art character, friendly face",
+  "phan_dinh_phung": "Respectful stylised folk-art portrait of the scholar-leader Phan Dinh Phung in a traditional dark tunic and turban, serious dignified expression, mountain background, not photorealistic",
+  "phan_boi_chau": "Respectful stylised folk-art portrait of the patriot Phan Boi Chau with a thin beard in a simple traditional tunic, thoughtful expression, not photorealistic",
+  "phan_chau_trinh": "Respectful stylised folk-art portrait of the reformer Phan Chau Trinh in a traditional scholar's tunic and headcloth, calm teacherly expression, not photorealistic",
+  "nguyen_tat_thanh": "Respectful stylised folk-art portrait of a young Vietnamese man in plain working clothes with a small bundle, calm determined gaze, a ship behind him, not photorealistic",
+  "ham_nghi": "Respectful stylised folk-art portrait of a very young emperor in yellow court robes, serious expression, not photorealistic"
+ }
+}

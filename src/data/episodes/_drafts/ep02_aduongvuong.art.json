@@ -1,0 +1,19 @@
+{
+ "bg": "Top-down view of an earthen citadel arena: thick curved earth ramparts with wooden palisades, a moat with water, a gate in the north wall, packed-earth ground and scattered bamboo stakes, no people",
+ "card": "Wide scene: a large ancient earthen citadel with curving walls and wooden watchtowers on a plain beside a river, lanterns glowing at dusk, a giant golden turtle shimmering faintly in the water as a legend motif",
+ "beats": {
+  "ep02_aduongvuong_b1": "A mountain chieftain in an ancient crown and bronze-era clothing standing before warriors with bronze spears and shields on a hill, stylized folk art",
+  "ep02_aduongvuong_b2": "A child pointing at a spiral-shaped earthen citadel seen from above on a table map, an old storyteller beside him",
+  "ep02_aduongvuong_b3": "Archaeologists measuring a huge earth rampart with a ruler and stakes, grass-covered walls curving into the distance",
+  "ep02_aduongvuong_b4": "A great golden turtle rising from a river beside half-built citadel walls, workers watching in wonder, stylized legend scene",
+  "ep02_aduongvuong_b5": "A table with many three-edged bronze arrowheads and a bronze crossbow trigger piece, a glowing mythical crossbow drawn faintly in the air above",
+  "ep02_aduongvuong_b6": "A young prince and a princess standing by a bridge at dusk, a crossbow on a table between them, gentle sad mood, stylized legend scene",
+  "ep02_aduongvuong_b7": "An ancient king of the southern coast in a pavilion unrolling a map, officials around him, scrolls on a table, bright morning",
+  "ep02_aduongvuong_b8": "A child and an old storyteller looking at an open book showing a map with two highlighted regions along a river",
+  "ep02_aduongvuong_b9": "Two map regions along a delta and a coastal plain marked by banners without writing, villagers with a local lord in the foreground, hopeful calm mood"
+ },
+ "portraits": {
+  "p_an_duong_vuong": "Portrait of a legendary king with a golden crown, a dignified face and a bronze-age robe with spiral patterns",
+  "p_nam_viet_tuong": "Portrait of an ancient southern general in leather and bronze armor with a plumed helmet, serious but not frightening"
+ }
+}

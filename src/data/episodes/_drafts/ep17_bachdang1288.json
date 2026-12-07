@@ -1,0 +1,776 @@
+{
+ "id": "ep17_bachdang1288",
+ "status": "draft",
+ "era": {
+  "vi": "Thời Trần",
+  "en": "The Tran Dynasty"
+ },
+ "year": {
+  "vi": "Tháng 4 năm 1288",
+  "en": "April 1288"
+ },
+ "title": {
+  "vi": "Bạch Đằng 1288",
+  "en": "Bach Dang, 1288"
+ },
+ "blurb": {
+  "vi": "Quân Nguyên thiếu lương phải rút lui. Trần Hưng Đạo dùng thủy triều và bãi cọc trên sông Bạch Đằng, đúng như Ngô Quyền ba trăm năm mươi năm trước, để đánh tan hạm đội Nguyên.",
+  "en": "The Yuan army ran short of food and had to retreat. Tran Hung Dao used the tide and a stake field on the Bach Dang River, as Ngo Quyen had 350 years earlier, to destroy the Yuan fleet."
+ },
+ "objective": {
+  "vi": "Nhử thuyền Nguyên qua bãi cọc và bắt tướng Ô Mã Nhi!",
+  "en": "Lure the Yuan ships over the stakes and capture Admiral Omar!"
+ },
+ "art": {
+  "bg": "ep17_bachdang1288_bg",
+  "card": "ep17_bachdang1288_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "water",
+  "objective": "boss",
+  "modifier": "none",
+  "faction_color": "#1f7a6d",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 1,
+    "heavy": 1
+   },
+   {
+    "light": 3,
+    "archer": 3,
+    "heavy": 2
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 3
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Ô Mã Nhi",
+    "en": "Omar"
+   },
+   "hp": 700,
+   "escort": {
+    "light": 2,
+    "heavy": 1
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep17_bachdang1288_b1",
+   "who": "ong_su",
+   "unlock": [
+    "c17_why"
+   ],
+   "text": {
+    "vi": "Cuối năm 1287, quân Nguyên kéo vào Đại Việt lần thứ ba. Họ chiếm Thăng Long khi thành đã trống, nhưng nhanh chóng thiếu lương thực.",
+    "en": "In late 1287 the Yuan army entered Dai Viet for the third time. They took Thang Long once the city had been emptied, but soon ran short of food."
+   }
+  },
+  {
+   "art": "ep17_bachdang1288_b2",
+   "who": "ong_su",
+   "unlock": [
+    "c17_van_don"
+   ],
+   "text": {
+    "vi": "Đầu năm 1288, tướng Trần Khánh Dư đánh tan đoàn thuyền chở lương của Trương Văn Hổ ở Vân Đồn. Quân Nguyên mất nguồn tiếp tế và quyết định rút về phía bắc.",
+    "en": "In early 1288 the Tran commander Tran Khanh Du smashed the supply fleet of Zhang Wenhu at Van Don. The Yuan army lost its supplies and decided to withdraw north."
+   }
+  },
+  {
+   "art": "ep17_bachdang1288_b3",
+   "who": "ong_su",
+   "unlock": [
+    "c17_hung_dao"
+   ],
+   "text": {
+    "vi": "Trần Quốc Tuấn, tức Trần Hưng Đạo, chỉ huy quân đội nhà Trần. Ông biết hạm đội Nguyên rút theo đường sông Bạch Đằng, nơi Ngô Quyền từng thắng quân Nam Hán năm 938.",
+    "en": "Tran Quoc Tuan, known as Tran Hung Dao, led the Tran army. He knew the Yuan fleet would retreat by the Bach Dang River, where Ngo Quyen had beaten the Southern Han in 938."
+   }
+  },
+  {
+   "art": "ep17_bachdang1288_b4",
+   "who": "be_say",
+   "unlock": [
+    "c17_fiction"
+   ],
+   "text": {
+    "vi": "Cháu là Sậy, cậu bé chèo thuyền nhỏ trong đội nghi binh. Cháu thuộc từng con nước ở cửa sông. Cháu xin giúp nhử thuyền lớn vào bãi cọc!",
+    "en": "I am Say, a boy who rows a small boat in the lure squadron. I know every tide at the river mouth. Let me help lure the big ships onto the stakes!"
+   }
+  },
+  {
+   "art": "ep17_bachdang1288_b5",
+   "who": "ong_su",
+   "unlock": [
+    "c17_stakes"
+   ],
+   "text": {
+    "vi": "Trước trận, quân ta cắm cọc gỗ nhọn xuống lòng các nhánh sông, rồi phủ cỏ che đi. Cọc được đóng trong lòng sông Bạch Đằng ở những chỗ thuyền địch phải đi qua.",
+    "en": "Before the battle our forces planted sharpened wooden stakes in the beds of the river branches and covered them with grass. The stakes lay in the Bach Dang riverbed where enemy ships had to pass."
+   }
+  },
+  {
+   "art": "ep17_bachdang1288_b6",
+   "who": "ong_su",
+   "unlock": [
+    "c17_plan"
+   ],
+   "text": {
+    "vi": "Kế hoạch là nhử địch lúc triều lên, rồi đánh khi triều rút. Nhớ nhé: thuyền nhẹ của ta nhử, thuyền lớn của địch sẽ mắc cọc. Đến lượt em!",
+    "en": "The plan was to lure the enemy at high tide and strike when the tide fell. Remember: our light boats lure, the enemy's big ships get caught on the stakes. Your turn!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep17_bachdang1288_b7",
+   "who": "ong_su",
+   "unlock": [
+    "c17_battle"
+   ],
+   "text": {
+    "vi": "Ngày 9 tháng 4 năm 1288, hạm đội Nguyên rút xuống sông Bạch Đằng. Quân ta nhử họ lúc triều lên. Khi nước rút, thuyền địch vướng cọc và bị đánh tan. Hơn bốn trăm thuyền bị bắt, theo nhiều sách.",
+    "en": "On 9 April 1288 the Yuan fleet retreated down the Bach Dang River. Our forces lured it at high tide. As the water fell, the enemy ships snagged on the stakes and were broken up. Over four hundred ships were captured, according to many books."
+   }
+  },
+  {
+   "art": "ep17_bachdang1288_b8",
+   "who": "ong_su",
+   "unlock": [
+    "c17_contrast"
+   ],
+   "text": {
+    "vi": "Ô Mã Nhi, chỉ huy thủy quân Nguyên, bị bắt sống. Em có nhận ra không? Cùng một dòng sông, cùng một kế dùng thủy triều và cọc, cách nhau ba trăm năm mươi năm, từ Ngô Quyền năm 938 đến Trần Hưng Đạo năm 1288.",
+    "en": "Omar, the Yuan naval commander, was taken prisoner. Did you notice? The same river, the same trick of tide and stakes, 350 years apart, from Ngo Quyen in 938 to Tran Hung Dao in 1288."
+   }
+  },
+  {
+   "art": "ep17_bachdang1288_b9",
+   "who": "ong_su",
+   "unlock": [
+    "c17_archaeology"
+   ],
+   "text": {
+    "vi": "Ngày nay, các bãi cọc ở Yên Giang, Đồng Vạn Muối, Đồng Má Ngựa được liên hệ với trận 1288 và là Di tích quốc gia đặc biệt. Bằng chứng khảo cổ cho năm 938 thì chưa được xác nhận chắc chắn.",
+    "en": "Today the stake fields at Yen Giang, Dong Van Muoi and Dong Ma Ngua are linked to the 1288 battle and form a Special National Monument. Archaeological proof for 938 has not been firmly confirmed."
+   }
+  },
+  {
+   "art": "ep17_bachdang1288_b10",
+   "who": "ong_su",
+   "unlock": [
+    "c17_after"
+   ],
+   "text": {
+    "vi": "Quân Nguyên không chinh phục được Đại Việt và hai bên giữ quan hệ triều cống danh nghĩa. Em đã viết thêm một trang sử rực rỡ. Hẹn gặp ở màn sau!",
+    "en": "The Yuan did not conquer Dai Viet and the two sides kept a nominal tribute relationship. You have written another bright page of history. See you in the next level!"
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Đầu năm 1288, quân Nguyên thiếu lương, đoàn thuyền lương bị đánh ở Vân Đồn và họ phải rút.",
+   "en": "In early 1288 the Yuan army ran short of food, its supply fleet was struck at Van Don and it had to retreat."
+  },
+  {
+   "vi": "Ngày 9 tháng 4 năm 1288, Trần Hưng Đạo nhử hạm đội Nguyên vào bãi cọc lúc triều lên và đánh khi triều rút. Ô Mã Nhi bị bắt.",
+   "en": "On 9 April 1288 Tran Hung Dao lured the Yuan fleet onto the stakes at high tide and struck as the tide fell. Omar was captured."
+  },
+  {
+   "vi": "Cùng một sông, cùng một kế, cách nhau 350 năm: Bạch Đằng 938 và Bạch Đằng 1288. Bãi cọc đã khai quật chủ yếu liên hệ với 1288.",
+   "en": "The same river, the same trick, 350 years apart: Bach Dang 938 and Bach Dang 1288. The excavated stake fields are mainly linked to 1288."
+  },
+  {
+   "vi": "Nhân vật Sậy, lời thoại và các chi tiết thuyền trong game là hư cấu hoặc lấy cảm hứng, không phải chi tiết lịch sử chắc chắn.",
+   "en": "The character Say, the dialogue and the boat details are fiction or inspired by the era, not firm historical details."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Dùng thuyền nhẹ nhử thuyền lớn đi qua bãi cọc, đừng đối đầu trực diện khi triều lên.",
+   "en": "Use light boats to lure the big ships over the stakes; do not fight head-on at high tide."
+  },
+  {
+   "vi": "Cung thủ địch bắn rát. Hãy hạ chúng trước khi tập trung vào thuyền lớn.",
+   "en": "Enemy archers fire hard. Take them out before focusing on the big ships."
+  },
+  {
+   "vi": "Khi Ô Mã Nhi xuất hiện, hạ hộ vệ trước rồi mới vây thuyền của ông ta.",
+   "en": "When Omar appears, defeat his escort first and then surround his ship."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "be_say",
+    "name": {
+     "vi": "Sậy",
+     "en": "Say"
+    },
+    "text": {
+     "vi": "Triều đang lên! Nhử thuyền lớn vào chỗ có cọc đi!",
+     "en": "The tide is rising! Lure the big ships to where the stakes are!"
+    }
+   },
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Nhớ kế của Ngô Quyền: nhử lúc triều lên, đánh lúc triều rút.",
+     "en": "Remember Ngo Quyen's trick: lure at high tide, strike at ebb."
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Ô Mã Nhi, chỉ huy thủy quân Nguyên, dẫn thuyền vào cửa sông.",
+     "en": "Omar, commander of the Yuan fleet, leads his ships into the river mouth."
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "be_say",
+    "name": {
+     "vi": "Sậy",
+     "en": "Say"
+    },
+    "text": {
+     "vi": "Thuyền chỉ huy đang mắc cọc! Đánh ngay!",
+     "en": "The flagship is snagged on the stakes! Strike now!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Bạch Đằng toàn thắng! Hạm đội Nguyên bị đánh tan!",
+     "en": "Victory at Bach Dang! The Yuan fleet is broken!"
+    }
+   },
+   {
+    "who": "be_say",
+    "name": {
+     "vi": "Sậy",
+     "en": "Say"
+    },
+    "text": {
+     "vi": "Chúng ta làm được rồi!",
+     "en": "We did it!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Ô Mã Nhi bị bắt sống. Sử chép ông bị bắt rồi dâng lên Thượng hoàng.",
+    "en": "Omar is taken prisoner. The chronicles say he was captured and presented to the retired king."
+   },
+   "codex": "c17_battle"
+  }
+ },
+ "codex": [
+  {
+   "id": "c17_why",
+   "kind": "true",
+   "title": {
+    "vi": "Quân Nguyên thiếu lương",
+    "en": "The Yuan army runs short of food"
+   },
+   "body": {
+    "vi": "Quân Nguyên vào Đại Việt lần thứ ba từ tháng 10 năm 1287. Họ chiếm Thăng Long đầu năm 1288 khi thành đã trống nhưng thiếu lương thực. Thoát Hoan quyết định rút quân, còn thủy quân của Ô Mã Nhi chọn đường sông Bạch Đằng.",
+    "en": "The Yuan army entered Dai Viet for the third time from October 1287. They took Thang Long in early 1288, an emptied city, but lacked food. Toghon decided to retreat, while Omar's navy chose the Bach Dang River route."
+   },
+   "source": "Wikipedia: Battle of Bạch Đằng (1288); Wikipedia tiếng Việt: Trận Bạch Đằng (1288)",
+   "vocab": [
+    {
+     "en": "supplies",
+     "vi": "lương thực, tiếp tế"
+    },
+    {
+     "en": "to retreat",
+     "vi": "rút lui"
+    }
+   ]
+  },
+  {
+   "id": "c17_van_don",
+   "kind": "true",
+   "title": {
+    "vi": "Trận Vân Đồn",
+    "en": "The battle of Van Don"
+   },
+   "body": {
+    "vi": "Đầu năm 1288, Trần Khánh Dư chặn đánh đoàn thuyền lương của Trương Văn Hổ ở Vân Đồn, vùng biển Quảng Ninh. Đoàn thuyền bị đánh tan và phải quay về, khiến quân Nguyên ở Thăng Long thiếu tiếp tế. Số lương bị mất được các sách ghi khác nhau.",
+    "en": "In early 1288 Tran Khanh Du struck the supply fleet of Zhang Wenhu at Van Don, off the coast of Quang Ninh. The fleet was broken up and turned back, leaving the Yuan army at Thang Long short of supplies. Books give different figures for the grain lost."
+   },
+   "source": "Wikipedia: Battle of Bạch Đằng (1288); nhatbaovanhoa.com; Nguyên sử (qua zing news)",
+   "vocab": [
+    {
+     "en": "supply fleet",
+     "vi": "đoàn thuyền tiếp tế"
+    },
+    {
+     "en": "coast",
+     "vi": "bờ biển"
+    }
+   ]
+  },
+  {
+   "id": "c17_hung_dao",
+   "kind": "true",
+   "title": {
+    "vi": "Trần Hưng Đạo",
+    "en": "Tran Hung Dao"
+   },
+   "body": {
+    "vi": "Trần Quốc Tuấn, được tôn là Hưng Đạo Đại Vương, là tổng chỉ huy quân đội nhà Trần trong các cuộc kháng chiến chống Nguyên Mông. Ông soạn Hịch tướng sĩ và chỉ huy trận Bạch Đằng năm 1288, cùng với Trần Khánh Dư và nhiều tướng khác.",
+    "en": "Tran Quoc Tuan, honoured as Hung Dao Dai Vuong, was commander-in-chief of the Tran army in the resistance against the Mongol-Yuan. He wrote the Proclamation to the Officers and led the Bach Dang battle of 1288 together with Tran Khanh Du and other commanders."
+   },
+   "source": "Wikipedia: Trần Hưng Đạo; Wikipedia: Battle of Bạch Đằng (1288); giaoduc.net.vn",
+   "vocab": [
+    {
+     "en": "commander-in-chief",
+     "vi": "tổng chỉ huy"
+    },
+    {
+     "en": "to honour",
+     "vi": "tôn vinh"
+    }
+   ]
+  },
+  {
+   "id": "c17_plan",
+   "kind": "true",
+   "title": {
+    "vi": "Kế dùng thủy triều",
+    "en": "The tide plan"
+   },
+   "body": {
+    "vi": "Toàn thư chép quân ta đóng cọc dưới sông, phủ cỏ che đi. Hôm ấy, nhân lúc triều lên, quân ta ra khiêu chiến rồi giả thua. Giặc đuổi theo. Khi nước triều xuống, thuyền giặc vướng cọc. Các sách khác nhau về thời gian chính xác trong ngày.",
+    "en": "The Toan thu records that our forces drove stakes into the river and covered them with grass. That day, at high tide, our forces offered battle and feigned defeat. The enemy chased. As the tide fell, the enemy ships snagged on the stakes. Books differ on exact times of day."
+   },
+   "source": "Đại Việt sử ký toàn thư (qua nghiencuulichsu.com, znews.vn); Wikipedia: Battle of Bạch Đằng (1288)",
+   "vocab": [
+    {
+     "en": "to lure",
+     "vi": "nhử, dụ"
+    },
+    {
+     "en": "to feign",
+     "vi": "giả vờ"
+    }
+   ]
+  },
+  {
+   "id": "c17_stakes",
+   "kind": "true",
+   "title": {
+    "vi": "Bãi cọc 1288",
+    "en": "The stakes of 1288"
+   },
+   "body": {
+    "vi": "Cọc làm bằng gỗ lim, gỗ táu, vót nhọn, đóng ở các nhánh sông Chanh, Rút, Kênh. Một số nguồn nói đầu cọc bịt sắt. Toàn thư ghi Hưng Đạo Vương cho đóng cọc, còn có nguồn nói ông giao việc cho Nguyễn Khoái. Sách nhắc nhiều đến Ghềnh Cốc, nhưng điểm này còn tranh luận.",
+    "en": "The stakes were made of ironwood and sharpened, driven into the Chanh, Rut and Kenh river branches. Some sources say the tips were capped with iron. The Toan thu says Hung Dao Vuong had the stakes planted, while another source says he entrusted the work to Nguyen Khoai. Books often mention Ghenh Coc, but this point is debated."
+   },
+   "source": "Bảo tàng Lịch sử quốc gia; Wikipedia tiếng Việt: Trận Bạch Đằng (1288); danviet.vn",
+   "vocab": [
+    {
+     "en": "stake",
+     "vi": "cọc"
+    },
+    {
+     "en": "ironwood",
+     "vi": "gỗ lim"
+    }
+   ]
+  },
+  {
+   "id": "c17_battle",
+   "kind": "true",
+   "title": {
+    "vi": "Trận Bạch Đằng, 9/4/1288",
+    "en": "The Battle of Bach Dang, 9 April 1288"
+   },
+   "body": {
+    "vi": "Ngày 9 tháng 4 năm 1288 (mùng 8 tháng 3 âm lịch), hạm đội Nguyên rút xuống sông Bạch Đằng và bị đánh tan. Ô Mã Nhi bị bắt, theo Toàn thư dâng lên Thượng hoàng Trần Thánh Tông. Hơn bốn trăm thuyền bị bắt, nhưng số liệu các sách khác nhau.",
+    "en": "On 9 April 1288 (8th day of the third lunar month) the Yuan fleet retreated down the Bach Dang River and was broken up. Omar was captured and, according to the Toan thu, presented to retired king Tran Thanh Tong. Over four hundred ships were captured, but books give different numbers."
+   },
+   "source": "Wikipedia: Battle of Bạch Đằng (1288); Wikipedia tiếng Việt: Trận Bạch Đằng (1288); znews.vn",
+   "vocab": [
+    {
+     "en": "admiral",
+     "vi": "đô đốc, chỉ huy thủy quân"
+    },
+    {
+     "en": "captured",
+     "vi": "bị bắt"
+    }
+   ]
+  },
+  {
+   "id": "c17_contrast",
+   "kind": "true",
+   "title": {
+    "vi": "Hai trận Bạch Đằng: 938 và 1288",
+    "en": "Two battles of Bach Dang: 938 and 1288"
+   },
+   "body": {
+    "vi": "Năm 938, Ngô Quyền thắng hạm đội Nam Hán. Năm 1288, Trần Hưng Đạo thắng hạm đội Nguyên. Hai trận cách nhau 350 năm, cùng dùng thủy triều và cọc. Bằng chứng cho 1288 gồm cả sử sách lẫn bãi cọc khai quật. Với 938, hiện chủ yếu có sử sách, bãi cọc chưa được xác nhận chắc chắn.",
+    "en": "In 938 Ngo Quyen beat a Southern Han fleet. In 1288 Tran Hung Dao beat a Yuan fleet. The two battles were 350 years apart and both used the tide and stakes. Evidence for 1288 includes both chronicles and excavated stake fields. For 938 there is mainly written evidence; stakes have not been firmly confirmed."
+   },
+   "source": "Wikipedia: Battle of Bạch Đằng (938); Wikipedia: Battle of Bạch Đằng (1288); Lao Động; Tiền Phong",
+   "vocab": [
+    {
+     "en": "evidence",
+     "vi": "bằng chứng"
+    },
+    {
+     "en": "century",
+     "vi": "thế kỷ"
+    }
+   ]
+  },
+  {
+   "id": "c17_archaeology",
+   "kind": "true",
+   "title": {
+    "vi": "Khảo cổ bãi cọc",
+    "en": "The archaeology of the stakes"
+   },
+   "body": {
+    "vi": "Có ba bãi cọc ở Quảng Yên, Quảng Ninh: Yên Giang, Đồng Vạn Muối, Đồng Má Ngựa, khai quật từ năm 1958. Cọc dài khoảng 1,5 đến 3 mét. Khu di tích là Di tích quốc gia đặc biệt từ năm 2012. Ngoài ra, bãi cọc Cao Quỳ ở Hải Phòng còn đang được nghiên cứu về niên đại.",
+    "en": "Three stake fields lie at Quang Yen, Quang Ninh: Yen Giang, Dong Van Muoi and Dong Ma Ngua, excavated since 1958. Stakes are about 1.5 to 3 metres long. The site became a Special National Monument in 2012. The Cao Quy stake field in Hai Phong is also still being studied for its age."
+   },
+   "source": "Bảo tàng Lịch sử quốc gia; Wikipedia tiếng Việt: Khu di tích lịch sử Bạch Đằng; Báo Quảng Ninh; Institute of Nautical Archaeology",
+   "vocab": [
+    {
+     "en": "archaeology",
+     "vi": "khảo cổ học"
+    },
+    {
+     "en": "monument",
+     "vi": "di tích"
+    }
+   ]
+  },
+  {
+   "id": "c17_after",
+   "kind": "true",
+   "title": {
+    "vi": "Sau chiến thắng",
+    "en": "After the victory"
+   },
+   "body": {
+    "vi": "Thoát Hoan rút bộ binh về nước và bị tổn thất nặng. Quân Nguyên không chinh phục được Đại Việt. Vua Trần Nhân Tông về sau giữ quan hệ triều cống danh nghĩa với nhà Nguyên. Một số nhà nghiên cứu nước ngoài nhìn nhận cuộc chiến khác nhau, đây là điều các sách nêu.",
+    "en": "Toghon withdrew by land with heavy losses. The Yuan did not conquer Dai Viet. King Tran Nhan Tong later kept a nominal tribute relationship with the Yuan. Some foreign scholars see the war differently, as books note."
+   },
+   "source": "Wikipedia: Battle of Bạch Đằng (1288); Wikipedia: Mongol invasions of Vietnam",
+   "vocab": [
+    {
+     "en": "tribute",
+     "vi": "triều cống"
+    },
+    {
+     "en": "heavy losses",
+     "vi": "tổn thất nặng"
+    }
+   ]
+  },
+  {
+   "id": "c17_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Sậy và chi tiết trong game",
+    "en": "Say and details in the game"
+   },
+   "body": {
+    "vi": "Sậy là nhân vật do trò chơi tạo ra, không có trong sử sách. Lời thoại, hình dáng thuyền, vũ khí, trang phục là hư cấu hoặc lấy cảm hứng từ tranh dân gian. Cảnh đánh ở cuối là cách trò chơi thể hiện trận Bạch Đằng, không phải tái hiện chính xác.",
+    "en": "Say is a character created by the game and is not in the history books. The dialogue, boats, weapons and clothing are fiction or inspired by folk art. The final fight is the game's way of showing the Bach Dang battle, not an exact reconstruction."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "reconstruction",
+     "vi": "sự tái hiện"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q17_01",
+   "topic": "ep17_bachdang1288",
+   "q": {
+    "vi": "Trận Bạch Đằng nổi tiếng của nhà Trần diễn ra vào năm nào?",
+    "en": "In which year did the Tran dynasty's famous Bach Dang battle take place?"
+   },
+   "choices": [
+    {
+     "vi": "1288",
+     "en": "1288"
+    },
+    {
+     "vi": "938",
+     "en": "938"
+    },
+    {
+     "vi": "1077",
+     "en": "1077"
+    },
+    {
+     "vi": "1427",
+     "en": "1427"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Ngày 9 tháng 4 năm 1288. Năm 938 là trận Bạch Đằng của Ngô Quyền.",
+    "en": "On 9 April 1288. The year 938 was Ngo Quyen's Bach Dang battle."
+   }
+  },
+  {
+   "id": "q17_02",
+   "topic": "ep17_bachdang1288",
+   "q": {
+    "vi": "Ai là tổng chỉ huy quân nhà Trần ở trận Bạch Đằng 1288?",
+    "en": "Who was commander-in-chief of the Tran army at Bach Dang in 1288?"
+   },
+   "choices": [
+    {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    },
+    {
+     "vi": "Trần Quốc Tuấn (Trần Hưng Đạo)",
+     "en": "Tran Quoc Tuan (Tran Hung Dao)"
+    },
+    {
+     "vi": "Lý Thường Kiệt",
+     "en": "Ly Thuong Kiet"
+    },
+    {
+     "vi": "Lê Lợi",
+     "en": "Le Loi"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Ngô Quyền chỉ huy trận Bạch Đằng năm 938.",
+    "en": "Ngo Quyen led the Bach Dang battle in 938."
+   }
+  },
+  {
+   "id": "q17_03",
+   "topic": "ep17_bachdang1288",
+   "q": {
+    "vi": "Vì sao quân Nguyên phải rút khỏi Thăng Long đầu năm 1288?",
+    "en": "Why did the Yuan army have to leave Thang Long in early 1288?"
+   },
+   "choices": [
+    {
+     "vi": "Bị bão phá hết thuyền",
+     "en": "A storm wrecked all its ships"
+    },
+    {
+     "vi": "Đã chiếm xong cả nước",
+     "en": "It had finished conquering the country"
+    },
+    {
+     "vi": "Thiếu lương thực, đoàn thuyền lương bị đánh ở Vân Đồn",
+     "en": "It lacked food, and its supply fleet was struck at Van Don"
+    },
+    {
+     "vi": "Vua Trần mời họ ở lại",
+     "en": "The Tran king invited them to stay"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Trần Khánh Dư đánh tan đoàn thuyền lương ở Vân Đồn.",
+    "en": "Tran Khanh Du smashed the supply fleet at Van Don."
+   }
+  },
+  {
+   "id": "q17_04",
+   "topic": "ep17_bachdang1288",
+   "q": {
+    "vi": "Quân Trần dùng thủy triều và cọc như thế nào?",
+    "en": "How did the Tran forces use the tide and stakes?"
+   },
+   "choices": [
+    {
+     "vi": "Đốt cọc để làm cầu",
+     "en": "They burned the stakes to make a bridge"
+    },
+    {
+     "vi": "Chờ địch ngủ rồi bắn tên",
+     "en": "They waited for the enemy to sleep and shot arrows"
+    },
+    {
+     "vi": "Dùng cọc để dựng nhà",
+     "en": "They used the stakes to build houses"
+    },
+    {
+     "vi": "Nhử thuyền địch lúc triều lên, rồi đánh khi nước rút khiến thuyền vướng cọc",
+     "en": "They lured the ships at high tide and struck as the water fell and ships snagged on the stakes"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Thuyền lớn mắc cọc khi nước rút. Đây cũng là kế của Ngô Quyền năm 938.",
+    "en": "Big ships snagged when the water fell. It was also Ngo Quyen's trick in 938."
+   }
+  },
+  {
+   "id": "q17_05",
+   "topic": "ep17_bachdang1288",
+   "q": {
+    "vi": "'Stake' trong tiếng Việt là gì?",
+    "en": "What is 'stake' in Vietnamese?"
+   },
+   "choices": [
+    {
+     "vi": "Cọc",
+     "en": "Cọc"
+    },
+    {
+     "vi": "Thuyền",
+     "en": "Thuyền"
+    },
+    {
+     "vi": "Cung",
+     "en": "Cung"
+    },
+    {
+     "vi": "Sông",
+     "en": "Sông"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Stake là cây gỗ nhọn đóng xuống đất hoặc lòng sông.",
+    "en": "A stake is a pointed post driven into the ground or riverbed."
+   }
+  },
+  {
+   "id": "q17_06",
+   "topic": "ep17_bachdang1288",
+   "q": {
+    "vi": "Hai trận Bạch Đằng (938 và 1288) cách nhau bao nhiêu năm?",
+    "en": "How many years apart were the two Bach Dang battles (938 and 1288)?"
+   },
+   "choices": [
+    {
+     "vi": "100 năm",
+     "en": "100 years"
+    },
+    {
+     "vi": "350 năm",
+     "en": "350 years"
+    },
+    {
+     "vi": "500 năm",
+     "en": "500 years"
+    },
+    {
+     "vi": "1000 năm",
+     "en": "1000 years"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "1288 trừ 938 bằng 350. Cùng một sông, cùng một kế dùng thủy triều và cọc.",
+    "en": "1288 minus 938 is 350. The same river, the same tide-and-stakes trick."
+   }
+  },
+  {
+   "id": "q17_07",
+   "topic": "ep17_bachdang1288",
+   "q": {
+    "vi": "Các bãi cọc khai quật ở Yên Giang, Đồng Vạn Muối, Đồng Má Ngựa được liên hệ chủ yếu với trận nào?",
+    "en": "Which battle are the stake fields excavated at Yen Giang, Dong Van Muoi and Dong Ma Ngua mainly linked to?"
+   },
+   "choices": [
+    {
+     "vi": "Bạch Đằng năm 938, đã xác nhận chắc chắn",
+     "en": "Bach Dang in 938, firmly confirmed"
+    },
+    {
+     "vi": "Đông Bộ Đầu năm 1258",
+     "en": "Dong Bo Dau in 1258"
+    },
+    {
+     "vi": "Bạch Đằng năm 1288",
+     "en": "Bach Dang in 1288"
+    },
+    {
+     "vi": "Như Nguyệt năm 1077",
+     "en": "Nhu Nguyet in 1077"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Bãi cọc của năm 938 chưa được xác nhận chắc chắn.",
+    "en": "Stakes from 938 have not been firmly confirmed."
+   }
+  },
+  {
+   "id": "q17_08",
+   "topic": "ep17_bachdang1288",
+   "q": {
+    "vi": "Ai là chỉ huy thủy quân Nguyên bị bắt ở Bạch Đằng 1288?",
+    "en": "Which Yuan naval commander was captured at Bach Dang in 1288?"
+   },
+   "choices": [
+    {
+     "vi": "Toa Đô",
+     "en": "Sogetu"
+    },
+    {
+     "vi": "Lưu Hoằng Tháo",
+     "en": "Liu Hongcao"
+    },
+    {
+     "vi": "Quách Quỳ",
+     "en": "Guo Kui"
+    },
+    {
+     "vi": "Ô Mã Nhi",
+     "en": "Omar"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Toa Đô thuộc năm 1285, Lưu Hoằng Tháo thuộc năm 938, Quách Quỳ thuộc năm 1077.",
+    "en": "Sogetu belongs to 1285, Liu Hongcao to 938 and Guo Kui to 1077."
+   }
+  }
+ ]
+}

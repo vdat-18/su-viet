@@ -1,0 +1,25 @@
+{
+  "upgrades": [
+    {"id": "up_fire_arrow", "name": {"vi": "Tên tẩm dầu", "en": "Oiled arrows"}, "desc": {"vi": "Sát thương +25%.", "en": "Damage +25%."}, "mul": {"dmg": 1.25}},
+    {"id": "up_iron_stake", "name": {"vi": "Cọc bịt sắt", "en": "Iron-tipped stakes"}, "desc": {"vi": "Cọc gây sát thương +60%. Đúng như Ngô Quyền năm 938!", "en": "Stakes deal +60% damage. Just like Ngo Quyen in 938!"}, "mul": {"stake_dmg": 1.6}, "rarity": "rare", "codex": "c938_iron_tips"},
+    {"id": "up_strong_oar", "name": {"vi": "Chèo khỏe", "en": "Strong rowing"}, "desc": {"vi": "Tốc độ +12%.", "en": "Speed +12%."}, "mul": {"speed": 1.12}},
+    {"id": "up_quick_dash", "name": {"vi": "Lướt nhanh", "en": "Quick dash"}, "desc": {"vi": "Hồi chiêu lướt giảm 25%.", "en": "Dash cooldown -25%."}, "mul": {"dash_cd": 0.75}},
+    {"id": "up_tide_reader", "name": {"vi": "Thầy xem nước", "en": "Tide reader"}, "desc": {"vi": "Thêm 6 giây chuẩn bị lúc nước kiệt.", "en": "6 extra seconds of preparation at low tide."}, "add": {"prep_bonus": 6.0}},
+    {"id": "up_more_stakes", "name": {"vi": "Thêm vật liệu", "en": "More timber"}, "desc": {"vi": "+4 cọc tối đa và nhận ngay 4 cọc.", "en": "+4 max stakes and 4 stakes now."}, "add": {"stake_cap": 4}, "stakes": 4},
+    {"id": "up_vest", "name": {"vi": "Áo giáp mây", "en": "Rattan armor"}, "desc": {"vi": "Máu tối đa +25 và hồi 25.", "en": "Max health +25 and heal 25."}, "add": {"maxhp": 25}, "heal": 25},
+    {"id": "up_supply", "name": {"vi": "Dân làng tiếp tế", "en": "Village supplies"}, "desc": {"vi": "Hồi 40 máu.", "en": "Heal 40 health."}, "heal": 40, "repeat": true},
+    {"id": "up_double", "name": {"vi": "Bắn hai mũi", "en": "Double shot"}, "desc": {"vi": "Bắn thêm 1 mũi mỗi lần (cung, giáo).", "en": "Fire 1 extra projectile (bow, spear)."}, "add": {"multishot": 1}, "rarity": "rare"},
+    {"id": "up_pierce", "name": {"vi": "Mũi xuyên", "en": "Piercing tips"}, "desc": {"vi": "Đạn xuyên thêm 1 kẻ địch.", "en": "Projectiles pierce 1 more enemy."}, "add": {"pierce": 1}},
+    {"id": "up_wide_oar", "name": {"vi": "Chèo quét rộng", "en": "Wide sweep"}, "desc": {"vi": "Tầm quét của chèo +30%.", "en": "Oar sweep range +30%."}, "mul": {"melee_r": 1.3}},
+    {"id": "up_fire_stake", "name": {"vi": "Cọc lửa", "en": "Fire stakes"}, "desc": {"vi": "Khi địch mắc cọc, lửa lan sang thuyền gần đó.", "en": "When an enemy is caught, fire spreads to nearby ships."}, "set": {"fire_stake": true}, "rarity": "rare"},
+    {"id": "up_calm_water", "name": {"vi": "Dòng nước êm", "en": "Calm water"}, "desc": {"vi": "Địch mắc cọc bị kẹt lâu hơn 40%.", "en": "Caught enemies stay stuck 40% longer."}, "mul": {"stuck_bonus": 1.4}},
+    {"id": "up_regen", "name": {"vi": "Nghĩa dân đồng lòng", "en": "United villagers"}, "desc": {"vi": "Hồi 1.5 máu mỗi giây.", "en": "Regenerate 1.5 health per second."}, "add": {"regen": 1.5}, "rarity": "rare"},
+    {"id": "up_merit", "name": {"vi": "Công lao ghi sử", "en": "Deeds recorded"}, "desc": {"vi": "Nhận công +40%.", "en": "Merit +40%."}, "mul": {"merit_mul": 1.4}}
+  ],
+  "perms": [
+    {"id": "hp", "name": {"vi": "Cơ thể rắn rỏi", "en": "Sturdy body"}, "desc": {"vi": "Máu khởi đầu +10 mỗi cấp.", "en": "Starting health +10 per level."}, "cost": 20, "max": 5},
+    {"id": "stakes", "name": {"vi": "Kho gỗ lớn", "en": "Big timber store"}, "desc": {"vi": "Số cọc khởi đầu +2 mỗi cấp.", "en": "Starting stakes +2 per level."}, "cost": 25, "max": 3},
+    {"id": "w_giao", "weapon": "giao", "name": {"vi": "Giáo xuyên", "en": "Spear"}, "desc": {"vi": "Mở khóa vũ khí Giáo: chậm, xuyên nhiều địch.", "en": "Unlock the Spear: slow, pierces many enemies."}, "cost": 40, "max": 1},
+    {"id": "w_cheo", "weapon": "cheo", "name": {"vi": "Chèo chiến", "en": "War oar"}, "desc": {"vi": "Mở khóa Chèo: đánh quét gần, hất địch lên bãi cọc.", "en": "Unlock the Oar: close sweep that knocks enemies onto stakes."}, "cost": 50, "max": 1}
+  ]
+}

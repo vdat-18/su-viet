@@ -1,0 +1,439 @@
+{
+ "id": "ep05_batrieu",
+ "status": "draft",
+ "era": {"vi": "Thời Bắc thuộc", "en": "The Northern Domination"},
+ "year": {"vi": "Năm 248", "en": "248 CE"},
+ "title": {"vi": "Bà Triệu", "en": "Lady Trieu"},
+ "blurb": {
+  "vi": "Năm 248, một người phụ nữ họ Triệu khởi nghĩa ở Cửu Chân chống nhà Ngô. Sử sách chỉ ghi vắn tắt; nhiều chi tiết như voi chiến, áo vàng, núi Nưa là truyền thuyết và truyền miệng về sau.",
+  "en": "In 248 CE a woman of the Trieu family rose up in Cuu Chan against the Eastern Wu. The records are brief; many details such as war elephants, golden robes and Nua Mountain come from later legend and oral tradition."
+ },
+ "objective": {
+  "vi": "Xuyên qua rừng sương, chặn viên tướng nhà Ngô Lục Dận!",
+  "en": "Make your way through the misty forest and stop the Wu general Luc Dan!"
+ },
+ "art": {"bg": "ep05_batrieu_bg", "card": "ep05_batrieu_card"},
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "boss",
+  "modifier": "fog",
+  "faction_color": "#2e7d4f",
+  "waves": [
+   {"light": 3, "archer": 1, "heavy": 0},
+   {"light": 4, "archer": 3, "heavy": 2},
+   {"light": 5, "archer": 3, "heavy": 3}
+  ],
+  "boss": {
+   "name": {"vi": "Lục Dận", "en": "Luc Dan"},
+   "hp": 650,
+   "escort": {"light": 2}
+  }
+ },
+ "intro": [
+  {
+   "art": "ep05_batrieu_b1",
+   "who": "ong_su",
+   "unlock": ["c05_wu_rule"],
+   "text": {
+    "vi": "Gần hai trăm năm sau Hai Bà Trưng, nhà Hán đã sụp đổ. Vùng Giao Châu thuộc nhà Đông Ngô, một trong ba nước của thời Tam Quốc. Sử Việt ghi quan lại nhà Ngô cai trị tàn bạo, dân chúng khổ cực.",
+    "en": "Nearly two hundred years after the Trung sisters, the Han dynasty had fallen. The Giao Chau region belonged to Eastern Wu, one of the Three Kingdoms. Vietnamese histories record Wu officials as harsh, and the people suffered."
+   }
+  },
+  {
+   "art": "ep05_batrieu_b2",
+   "who": "minh",
+   "text": {
+    "vi": "Bà Triệu là ai hả ông? Cháu nghe nói bà cưỡi voi ra trận.",
+    "en": "Who was Lady Trieu, Grandfather? I heard she rode an elephant into battle."
+   }
+  },
+  {
+   "art": "ep05_batrieu_b3",
+   "who": "ong_su",
+   "unlock": ["c05_who"],
+   "text": {
+    "vi": "Người ta gọi bà là Bà Triệu, Triệu Thị Trinh hay Triệu Ẩu. Tên riêng thật của bà không rõ, và các sách cũng không thống nhất về tuổi bà, thường chép khoảng hơn hai mươi tuổi. Điều chắc chắn là có một cuộc nổi dậy năm 248.",
+    "en": "People call her Lady Trieu, Trieu Thi Trinh or Trieu Au. Her real given name is unknown, and books disagree about her age, usually putting it at a little over twenty. What is certain is that there was an uprising in 248 CE."
+   }
+  },
+  {
+   "art": "ep05_batrieu_b4",
+   "who": "ong_su",
+   "unlock": ["c05_uprising_248", "c05_brother_nua"],
+   "text": {
+    "vi": "Năm 248, cuộc nổi dậy bùng lên ở Cửu Chân rồi lan sang Giao Chỉ. Truyền thống Việt Nam kể bà cùng anh là Triệu Quốc Đạt tập hợp nghĩa sĩ và luyện quân ở núi Nưa. Đó là truyền thống, chưa được các sử liệu cổ xác nhận.",
+    "en": "In 248 CE, the uprising broke out in Cuu Chan and spread to Giao Chi. Vietnamese tradition says she and her brother Trieu Quoc Dat gathered fighters and trained them at Nua Mountain. This is tradition, not confirmed by early records."
+   }
+  },
+  {
+   "art": "ep05_batrieu_b5",
+   "who": "ong_su",
+   "text": {
+    "vi": "Nhà Ngô sai tướng Lục Dận sang dẹp loạn. Trong game, hãy lần qua rừng sương và chặn đội quân của ông. Lời thoại trong game đều là hư cấu, không phải lời nói thật của các nhân vật!",
+    "en": "Wu sent the general Luc Dan to put down the revolt. In the game, make your way through the misty forest and stop his army. All dialogue in the game is fiction, not the real words of these people!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep05_batrieu_b6",
+   "who": "ong_su",
+   "unlock": ["c05_lu_yin"],
+   "text": {
+    "vi": "Theo sử liệu Trung Quốc, Lục Dận vừa dùng quân đội vừa chiêu dụ các thủ lĩnh bằng của cải và lời hứa. Sau vài tháng giao tranh, cuộc nổi dậy bị dẹp.",
+    "en": "According to Chinese records, Luc Dan used both troops and persuasion, winning chiefs over with gifts and promises. After several months of fighting, the revolt was put down."
+   }
+  },
+  {
+   "art": "ep05_batrieu_b7",
+   "who": "ong_su",
+   "unlock": ["c05_end"],
+   "text": {
+    "vi": "Về số phận của bà, các sách chép khác nhau: có sách nói bà bị giết, có sách nói bà tự vẫn. Nơi an táng của bà cũng không rõ.",
+    "en": "Books differ on her fate: some say she was put to death, others that she took her own life. Her burial place is also unknown."
+   }
+  },
+  {
+   "art": "ep05_batrieu_b8",
+   "who": "minh",
+   "text": {
+    "vi": "Vậy chuyện bà cưỡi voi và mặc áo vàng có thật không ạ?",
+    "en": "So are the stories of the elephant and the golden robe true?"
+   }
+  },
+  {
+   "art": "ep05_batrieu_b9",
+   "who": "ong_su",
+   "unlock": ["c05_elephant", "c05_saying", "c05_legacy", "c05_fiction"],
+   "text": {
+    "vi": "Đó là truyền thuyết và lời truyền miệng được kể thêm về sau, nên ta không dám khẳng định. Dù vậy, người Việt vẫn tôn vinh bà như một nữ anh hùng. Hãy lật sang trang sau nhé!",
+    "en": "Those are legends and oral tales added over time, so we cannot be sure of them. Even so, the Viet people honour her as a heroine. Turn the page!"
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Năm 248, một cuộc nổi dậy nổ ra ở Cửu Chân, lan sang Giao Chỉ, chống nhà Đông Ngô; người lãnh đạo là Bà Triệu (Triệu Thị Trinh, Triệu Ẩu).",
+   "en": "In 248 CE an uprising broke out in Cuu Chan, spread to Giao Chi and opposed the Eastern Wu; its leader was Lady Trieu (Trieu Thi Trinh, Trieu Au)."
+  },
+  {
+   "vi": "Nhà Ngô sai Lục Dận sang dẹp, ông vừa đánh vừa chiêu dụ các thủ lĩnh, và cuộc nổi dậy bị dẹp sau vài tháng.",
+   "en": "Wu sent Luc Dan, who fought and also won over chiefs, and the revolt was put down after several months."
+  },
+  {
+   "vi": "Anh trai, núi Nưa, voi chiến và áo vàng là truyền thống hoặc truyền thuyết; số phận bà được chép khác nhau.",
+   "en": "The brother, Nua Mountain, war elephant and golden robe are tradition or legend; accounts of her fate differ."
+  },
+  {
+   "vi": "Các lời thoại và trận đánh trong game là hư cấu hoặc lấy cảm hứng.",
+   "en": "The dialogue and battles in the game are fiction or inspired by the story."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Sương mù che tầm nhìn: giữ đội hình gần nhau để không bị tách lẻ.",
+   "en": "Fog hides your view: keep your squad close so no one gets cut off."
+  },
+  {
+   "vi": "Cung thủ địch bắn từ trong sương. Đưa lính nhẹ lên chặn chúng trước.",
+   "en": "Enemy archers shoot from the mist. Send light troops to stop them first."
+  },
+  {
+   "vi": "Lục Dận có nhiều máu. Hãy hạ lính hộ vệ rồi dồn lực vào ông.",
+   "en": "Luc Dan has lots of health. Defeat the escorts, then focus your force on him."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "ong_su",
+    "name": {"vi": "Ông Sử", "en": "Ong Su"},
+    "text": {"vi": "Quân Ngô lại tiến lên, bám sát nhau trong sương!", "en": "More Wu troops advance, stay close together in the mist!"}
+   },
+   {
+    "who": "minh",
+    "name": {"vi": "Minh", "en": "Minh"},
+    "text": {"vi": "Cháu nghe tiếng trống trong rừng, cẩn thận!", "en": "I hear drums in the forest, be careful!"}
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {"vi": "Ông Sử", "en": "Ong Su"},
+    "text": {"vi": "Tướng nhà Ngô Lục Dận đã đến. Ông là nhân vật có thật trong sử sách!", "en": "The Wu general Luc Dan has arrived. He is a real figure in the records!"}
+   }
+  ],
+  "boss2": [
+   {
+    "who": "ong_su",
+    "name": {"vi": "Ông Sử", "en": "Ong Su"},
+    "text": {"vi": "Ông ta đang yếu dần, cố lên!", "en": "He is growing weaker, keep going!"}
+   }
+  ],
+  "win": [
+   {
+    "who": "minh",
+    "name": {"vi": "Minh", "en": "Minh"},
+    "text": {"vi": "Xong rồi! Nhưng ông Sử nói sử thật thì kết cục khác.", "en": "We did it! But Ong Su says the real history ended differently."}
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Lục Dận bị chặn lại trong game. Trong lịch sử, ông là người dẹp được cuộc nổi dậy năm 248.",
+    "en": "Luc Dan is stopped in the game. In history, he was the one who put down the 248 revolt."
+   },
+   "codex": "c05_lu_yin"
+  }
+ },
+ "codex": [
+  {
+   "id": "c05_wu_rule",
+   "kind": "true",
+   "title": {"vi": "Giao Châu thời Đông Ngô", "en": "Giao Chau under Eastern Wu"},
+   "body": {
+    "vi": "Sau khi nhà Hán sụp đổ, thời Tam Quốc, vùng Giao Châu (nay là miền Bắc và Bắc Trung Bộ Việt Nam) thuộc nước Đông Ngô. Sử Việt ghi quan lại nhà Ngô cai trị tàn bạo, bắt dân nộp nhiều sản vật.",
+    "en": "After the Han fell, in the Three Kingdoms period, the Giao Chau region (today's northern and north-central Vietnam) belonged to the state of Eastern Wu. Vietnamese histories record Wu officials as harsh, forcing people to hand over much produce."
+   },
+   "source": "Bảo tàng Lịch sử quốc gia: Cuộc khởi nghĩa của Triệu Thị Trinh; Wikipedia en: Jiaozhou (region), Lady Triệu",
+   "vocab": [
+    {"en": "Three Kingdoms", "vi": "Tam Quốc"},
+    {"en": "harsh", "vi": "khắc nghiệt, tàn bạo"}
+   ]
+  },
+  {
+   "id": "c05_who",
+   "kind": "true",
+   "title": {"vi": "Bà Triệu là ai?", "en": "Who was Lady Trieu?"},
+   "body": {
+    "vi": "Bà được gọi là Bà Triệu, Triệu Thị Trinh hay Triệu Ẩu. Tên riêng thật của bà không rõ. Nhiều sách chép bà sinh khoảng năm 226 và mất lúc 21–23 tuổi, nhưng đây là con số không chắc chắn. Quê bà được cho là ở Cửu Chân, Thanh Hóa ngày nay.",
+    "en": "She is called Lady Trieu, Trieu Thi Trinh or Trieu Au. Her real given name is unknown. Many books say she was born around 226 and died at 21 to 23, but these figures are uncertain. Her home is said to be in Cuu Chan, modern Thanh Hoa."
+   },
+   "source": "Wikipedia en: Lady Triệu; Bảo tàng Lịch sử quốc gia; Quân đội nhân dân",
+   "vocab": [
+    {"en": "heroine", "vi": "nữ anh hùng"},
+    {"en": "uncertain", "vi": "không chắc chắn"}
+   ]
+  },
+  {
+   "id": "c05_uprising_248",
+   "kind": "true",
+   "title": {"vi": "Cuộc nổi dậy năm 248", "en": "The uprising of 248"},
+   "body": {
+    "vi": "Năm 248, người dân Cửu Chân nổi dậy, rồi lan sang Giao Chỉ, chống nhà Đông Ngô. Sách Tam quốc chí của Trung Quốc ghi cuộc nổi dậy này và việc Lục Dận dẹp yên nhưng không nêu tên một người phụ nữ cầm đầu. Bà được nhắc trong các ghi chép khác.",
+    "en": "In 248, people in Cuu Chan rose up, then the revolt spread to Giao Chi, against Eastern Wu. China's Records of the Three Kingdoms notes this revolt and Luc Dan's success but does not name a woman leader. She appears in other accounts."
+   },
+   "source": "Wikipedia en: Lady Triệu, Jiao Province Campaign; Bảo tàng Lịch sử quốc gia",
+   "vocab": [
+    {"en": "revolt", "vi": "cuộc nổi dậy"},
+    {"en": "to spread", "vi": "lan rộng"}
+   ]
+  },
+  {
+   "id": "c05_brother_nua",
+   "kind": "legend",
+   "title": {"vi": "Anh trai và núi Nưa", "en": "Her brother and Nua Mountain"},
+   "body": {
+    "vi": "Truyền thống Việt Nam kể bà có anh là Triệu Quốc Đạt, và hai anh em tập hợp nghĩa sĩ, luyện quân trên núi Nưa (Thanh Hóa) trước khi khởi nghĩa. Các sử liệu cổ không xác nhận những chi tiết này.",
+    "en": "Vietnamese tradition says she had a brother, Trieu Quoc Dat, and that the two gathered fighters and trained them on Nua Mountain (Thanh Hoa) before the uprising. Early records do not confirm these details."
+   },
+   "source": "Bảo tàng Lịch sử quốc gia; Wikipedia en: Lady Triệu",
+   "vocab": [
+    {"en": "brother", "vi": "anh trai"},
+    {"en": "mountain", "vi": "núi"}
+   ]
+  },
+  {
+   "id": "c05_lu_yin",
+   "kind": "true",
+   "title": {"vi": "Lục Dận dẹp cuộc nổi dậy", "en": "Luc Dan puts down the revolt"},
+   "body": {
+    "vi": "Nhà Ngô sai tướng Lục Dận sang Giao Châu. Theo sử Trung Quốc, ông vừa dùng quân đội vừa chiêu dụ các thủ lĩnh bằng của cải và lời hứa. Sau vài tháng giao tranh, cuộc nổi dậy bị dẹp. Các sách chép số quân của ông khác nhau.",
+    "en": "Wu sent the general Luc Dan to Giao Chau. According to Chinese records he used both troops and persuasion, winning over chiefs with gifts and promises. After several months of fighting the revolt was put down. Books give different numbers for his troops."
+   },
+   "source": "Wikipedia en: Lady Triệu, Jiao Province Campaign; Bảo tàng Lịch sử quốc gia",
+   "vocab": [
+    {"en": "to persuade", "vi": "thuyết phục"},
+    {"en": "troops", "vi": "quân lính"}
+   ]
+  },
+  {
+   "id": "c05_elephant",
+   "kind": "legend",
+   "title": {"vi": "Voi chiến và áo vàng", "en": "The war elephant and the golden robe"},
+   "body": {
+    "vi": "Hình ảnh bà cưỡi voi, mặc áo vàng ra trận, và những chuyện lạ về vóc dáng của bà chỉ có trong sách và truyện kể về sau. Các nhà sử học coi đó là truyền thuyết. Nó thể hiện lòng ngưỡng mộ của người đời sau.",
+    "en": "The images of her riding an elephant into battle in a golden robe, and the strange tales about her build, appear only in later books and stories. Historians treat them as legend. They show the admiration of later generations."
+   },
+   "source": "Wikipedia en: Lady Triệu; Bảo tàng Lịch sử quốc gia",
+   "vocab": [
+    {"en": "elephant", "vi": "con voi"},
+    {"en": "admiration", "vi": "sự ngưỡng mộ"}
+   ]
+  },
+  {
+   "id": "c05_saying",
+   "kind": "legend",
+   "title": {"vi": "Lời tuyên bố nổi tiếng", "en": "The famous declaration"},
+   "body": {
+    "vi": "Sách cũ kể bà từng nói muốn cưỡi cơn gió mạnh, đạp sóng dữ, chém cá kình ở biển Đông. Từng chữ được chép khác nhau, chưa chắc là lời bà nói thật. Vì vậy trong game, nhân vật lịch sử không có lời thoại tự bịa.",
+    "en": "Later books say she once declared she wished to ride the great winds, tread the fierce waves and slay the sea whales. The wording differs between books, and it may not be her real words. That is why historical figures have no invented lines in the game."
+   },
+   "source": "Wikipedia en: Lady Triệu (các dị bản)",
+   "vocab": [
+    {"en": "wave", "vi": "con sóng"},
+    {"en": "declaration", "vi": "lời tuyên bố"}
+   ]
+  },
+  {
+   "id": "c05_end",
+   "kind": "legend",
+   "title": {"vi": "Số phận của Bà Triệu", "en": "Lady Trieu's fate"},
+   "body": {
+    "vi": "Các sách chép khác nhau: có sách nói bà bị giết, có sách nói bà tự vẫn, và nơi an táng không rõ. Truyền thống Việt Nam kể bà hy sinh ở núi Tùng, Hậu Lộc, Thanh Hóa. Ngày mất cũng được ghi khác nhau.",
+    "en": "Books differ: some say she was put to death, others that she took her own life, and her burial place is unknown. Vietnamese tradition says she died on Tung Mountain, Hau Loc, Thanh Hoa. The date of her death is also given differently."
+   },
+   "source": "Wikipedia en: Lady Triệu; Bảo tàng Lịch sử quốc gia; Quân đội nhân dân",
+   "vocab": [
+    {"en": "fate", "vi": "số phận"},
+    {"en": "burial place", "vi": "nơi an táng"}
+   ]
+  },
+  {
+   "id": "c05_legacy",
+   "kind": "true",
+   "title": {"vi": "Bà Triệu trong ký ức người Việt", "en": "Lady Trieu in Vietnamese memory"},
+   "body": {
+    "vi": "Dù nổi dậy thất bại, Bà Triệu được người Việt nhớ đến như một nữ anh hùng chống Bắc thuộc. Sách sử và truyện dân gian nhiều đời đều tôn vinh bà. Cách kể về bà thay đổi theo thời gian, nên cần phân biệt sử liệu với truyền thuyết.",
+    "en": "Although the revolt failed, Lady Trieu is remembered by the Viet as a heroine against the Northern Domination. Histories and folk tales across many eras honour her. How she is told changes over time, so we should separate records from legend."
+   },
+   "source": "Bảo tàng Lịch sử quốc gia; Wikipedia en: Lady Triệu",
+   "vocab": [
+    {"en": "to honour", "vi": "tôn vinh"},
+    {"en": "memory", "vi": "ký ức"}
+   ]
+  },
+  {
+   "id": "c05_fiction",
+   "kind": "fiction",
+   "title": {"vi": "Rừng sương và lời thoại trong game", "en": "The misty forest and dialogue in the game"},
+   "body": {
+    "vi": "Trận đánh trong rừng sương, các đội quân và lời thoại trong game là hư cấu hoặc lấy cảm hứng. Sử sách ghi rất ít về diễn biến. Ông Sử và Minh là nhân vật hư cấu.",
+    "en": "The battle in the misty forest, the armies and the dialogue in the game are fiction or inspired by the story. The records say very little about how events unfolded. Ong Su and Minh are fictional characters."
+   },
+   "source": "Game",
+   "vocab": [
+    {"en": "forest", "vi": "khu rừng"},
+    {"en": "inspired", "vi": "lấy cảm hứng"}
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q05_01",
+   "topic": "ep05_batrieu",
+   "q": {"vi": "Cuộc nổi dậy của Bà Triệu diễn ra vào năm nào?", "en": "In which year did Lady Trieu's uprising take place?"},
+   "choices": [
+    {"vi": "Năm 248", "en": "248 CE"},
+    {"vi": "Năm 40", "en": "40 CE"},
+    {"vi": "Năm 938", "en": "938 CE"},
+    {"vi": "Năm 111 TCN", "en": "111 BCE"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Năm 40 là khởi nghĩa Hai Bà Trưng; năm 938 là chiến thắng Bạch Đằng.", "en": "40 CE was the Trung sisters' uprising; 938 CE was the Bach Dang victory."}
+  },
+  {
+   "id": "q05_02",
+   "topic": "ep05_batrieu",
+   "q": {"vi": "Lúc đó vùng Giao Châu thuộc triều đại nào?", "en": "Which state ruled the Giao Chau region at that time?"},
+   "choices": [
+    {"vi": "Đông Ngô", "en": "Eastern Wu"},
+    {"vi": "Nam Hán", "en": "Southern Han"},
+    {"vi": "Nhà Tống", "en": "The Song"},
+    {"vi": "Nhà Triệu", "en": "The Trieu"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Đông Ngô là một trong ba nước của thời Tam Quốc.", "en": "Eastern Wu was one of the Three Kingdoms."}
+  },
+  {
+   "id": "q05_03",
+   "topic": "ep05_batrieu",
+   "q": {"vi": "Cuộc nổi dậy bắt đầu ở đâu rồi lan sang đâu?", "en": "Where did the uprising begin, and where did it spread?"},
+   "choices": [
+    {"vi": "Bắt đầu ở Cửu Chân, lan sang Giao Chỉ", "en": "Began in Cuu Chan, spread to Giao Chi"},
+    {"vi": "Bắt đầu ở Cổ Loa, lan sang Phiên Ngung", "en": "Began at Co Loa, spread to Panyu"},
+    {"vi": "Bắt đầu ở Hát Môn, lan sang Lãng Bạc", "en": "Began at Hat Mon, spread to Lang Bac"},
+    {"vi": "Bắt đầu ở Hoa Lư, lan sang Thăng Long", "en": "Began at Hoa Lu, spread to Thang Long"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Cửu Chân thuộc Thanh Hóa ngày nay; Giao Chỉ là vùng đồng bằng sông Hồng.", "en": "Cuu Chan covers modern Thanh Hoa; Giao Chi is the Red River plain."}
+  },
+  {
+   "id": "q05_04",
+   "topic": "ep05_batrieu",
+   "q": {"vi": "Nhà Ngô sai tướng nào sang dẹp cuộc nổi dậy?", "en": "Which general did Wu send to put down the revolt?"},
+   "choices": [
+    {"vi": "Lục Dận", "en": "Luc Dan"},
+    {"vi": "Mã Viện", "en": "Ma Vien"},
+    {"vi": "Tô Định", "en": "To Dinh"},
+    {"vi": "Triệu Quốc Đạt", "en": "Trieu Quoc Dat"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Mã Viện dẹp khởi nghĩa Hai Bà Trưng; Tô Định là thái thú thời Hai Bà Trưng.", "en": "Ma Vien crushed the Trung sisters' uprising; To Dinh was the governor in their time."}
+  },
+  {
+   "id": "q05_05",
+   "topic": "ep05_batrieu",
+   "q": {"vi": "Theo sử liệu Trung Quốc, Lục Dận dẹp cuộc nổi dậy bằng cách nào?", "en": "According to Chinese records, how did Luc Dan put down the revolt?"},
+   "choices": [
+    {"vi": "Vừa dùng quân đội, vừa chiêu dụ thủ lĩnh bằng của cải và lời hứa", "en": "With both troops and persuasion, winning chiefs over with gifts and promises"},
+    {"vi": "Chỉ dùng cọc ngầm", "en": "Only with hidden stakes"},
+    {"vi": "Chỉ dùng voi chiến", "en": "Only with war elephants"},
+    {"vi": "Nhờ một trận lũ lớn", "en": "Thanks to a great flood"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Cọc ngầm là kế của Ngô Quyền năm 938, không phải thời Bà Triệu.", "en": "Hidden stakes were Ngo Quyen's plan in 938, not in Lady Trieu's time."}
+  },
+  {
+   "id": "q05_06",
+   "topic": "ep05_batrieu",
+   "q": {"vi": "Chi tiết nào về Bà Triệu là truyền thuyết, không phải sử liệu chắc chắn?", "en": "Which detail about Lady Trieu is legend, not firm history?"},
+   "choices": [
+    {"vi": "Bà cưỡi voi, mặc áo vàng ra trận", "en": "She rode an elephant into battle in a golden robe"},
+    {"vi": "Có một cuộc nổi dậy năm 248", "en": "There was an uprising in 248 CE"},
+    {"vi": "Nhà Ngô sai Lục Dận sang dẹp", "en": "Wu sent Luc Dan to put it down"},
+    {"vi": "Cuộc nổi dậy bắt đầu ở Cửu Chân", "en": "The uprising began in Cuu Chan"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Ba chi tiết còn lại được ghi trong các nguồn chính hơn.", "en": "The other three are recorded in more reliable sources."}
+  },
+  {
+   "id": "q05_07",
+   "topic": "ep05_batrieu",
+   "q": {"vi": "Điều gì về Bà Triệu là KHÔNG chắc chắn?", "en": "What about Lady Trieu is NOT certain?"},
+   "choices": [
+    {"vi": "Tên riêng thật, tuổi và số phận của bà", "en": "Her real given name, her age and her fate"},
+    {"vi": "Việc có cuộc nổi dậy năm 248", "en": "That there was an uprising in 248 CE"},
+    {"vi": "Việc nhà Ngô cai trị Giao Châu", "en": "That Wu ruled Giao Chau"},
+    {"vi": "Việc Lục Dận được sai sang", "en": "That Luc Dan was sent"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Các sách chép khác nhau về tên riêng, tuổi và cái chết của bà.", "en": "Books differ on her given name, age and death."}
+  },
+  {
+   "id": "q05_08",
+   "topic": "ep05_batrieu",
+   "q": {"vi": "'Heroine' trong tiếng Việt là gì?", "en": "What is 'heroine' in Vietnamese?"},
+   "choices": [
+    {"vi": "Nữ anh hùng", "en": "A brave woman admired for great deeds"},
+    {"vi": "Thuyền chiến", "en": "A warship"},
+    {"vi": "Nữ thương nhân", "en": "A female merchant"},
+    {"vi": "Cái trống", "en": "A drum"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Bà Triệu được người Việt tôn vinh như một nữ anh hùng.", "en": "The Viet honour Lady Trieu as a heroine."}
+  }
+ ]
+}

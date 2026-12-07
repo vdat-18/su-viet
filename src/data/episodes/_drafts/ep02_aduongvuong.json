@@ -1,0 +1,426 @@
+{
+ "id": "ep02_aduongvuong",
+ "status": "draft",
+ "era": {"vi": "Thời dựng nước", "en": "The Age of Founding"},
+ "year": {"vi": "Khoảng 257–179 TCN", "en": "About 257-179 BCE"},
+ "title": {"vi": "An Dương Vương và thành Cổ Loa", "en": "An Duong Vuong and Co Loa Citadel"},
+ "blurb": {
+  "vi": "Truyền thuyết kể Thục Phán lập nước Âu Lạc và xây thành Cổ Loa. Khảo cổ tìm thấy thành đất khổng lồ và hàng vạn mũi tên đồng; còn nỏ thần và chuyện Mỵ Châu – Trọng Thủy là truyền thuyết.",
+  "en": "Legend says Thuc Phan founded Au Lac and built Co Loa Citadel. Archaeology has found huge earth walls and thousands of bronze arrowheads, while the magic crossbow and the tale of My Chau and Trong Thuy are legend."
+ },
+ "objective": {
+  "vi": "Giữ vững thành Cổ Loa trước đội quân Nam Việt đang kéo tới!",
+  "en": "Hold Co Loa Citadel against the Nam Viet army that is marching in!"
+ },
+ "art": {"bg": "ep02_aduongvuong_bg", "card": "ep02_aduongvuong_card"},
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "defend",
+  "modifier": "none",
+  "faction_color": "#8a5a2b",
+  "waves": [
+   {"light": 3, "archer": 1, "heavy": 0},
+   {"light": 4, "archer": 3, "heavy": 1},
+   {"light": 4, "archer": 4, "heavy": 3}
+  ],
+  "boss": {
+   "name": {"vi": "Tướng Nam Việt (hư cấu)", "en": "Nam Viet commander (fiction)"},
+   "hp": 600,
+   "escort": {"light": 2}
+  }
+ },
+ "intro": [
+  {
+   "art": "ep02_aduongvuong_b1",
+   "who": "ong_su",
+   "unlock": ["c02_au_lac", "c02_shu_dispute"],
+   "text": {
+    "vi": "Trang sách tiếp theo kể rằng Thục Phán, thủ lĩnh người Âu Việt, đánh bại vua Hùng cuối cùng khoảng năm 258–257 TCN, xưng là An Dương Vương và lập nước Âu Lạc. Đó là lời kể truyền thống; nguồn gốc của ông còn được các nhà sử học bàn cãi.",
+    "en": "The next page says that Thuc Phan, leader of the Au Viet people, defeated the last Hung King around 258-257 BCE, took the title An Duong Vuong and founded Au Lac. That is the traditional account; historians still debate where he came from."
+   }
+  },
+  {
+   "art": "ep02_aduongvuong_b2",
+   "who": "minh",
+   "text": {
+    "vi": "Ông ơi, thành Cổ Loa có thật không ạ? Cháu nghe nói thành xoáy như vỏ ốc.",
+    "en": "Grandfather, is Co Loa Citadel real? I heard it spirals like a snail shell."
+   }
+  },
+  {
+   "art": "ep02_aduongvuong_b3",
+   "who": "ong_su",
+   "unlock": ["c02_co_loa"],
+   "text": {
+    "vi": "Thành Cổ Loa có thật, ở gần Hà Nội ngày nay. Khảo cổ thấy nhiều vòng thành đất rất lớn, phần trong còn có đoạn có từ khoảng 400–350 TCN, nghĩa là có thể xưa hơn thời An Dương Vương trong truyền thuyết.",
+    "en": "Co Loa Citadel is real and lies near modern Hanoi. Archaeologists found several huge earth walls, and part of the inner wall dates to about 400-350 BCE, so it may be older than An Duong Vuong's time in the legend."
+   }
+  },
+  {
+   "art": "ep02_aduongvuong_b4",
+   "who": "ong_su",
+   "unlock": ["c02_loa_snail"],
+   "text": {
+    "vi": "Còn câu chuyện thành xoáy ốc và Rùa Vàng giúp vua xây thành là truyền thuyết. Hãy nhớ: truyền thuyết thì hay, nhưng không phải bằng chứng.",
+    "en": "The snail-spiral story and the Golden Turtle helping the king build the citadel are legend. Remember: legends are wonderful, but they are not evidence."
+   }
+  },
+  {
+   "art": "ep02_aduongvuong_b5",
+   "who": "ong_su",
+   "unlock": ["c02_no_than", "c02_arrowheads"],
+   "text": {
+    "vi": "Truyền thuyết kể về chiếc nỏ thần của Cao Lỗ. Khảo cổ thì tìm thấy hàng vạn mũi tên đồng ba cạnh và cả bộ phận lẫy nỏ bằng đồng ở Cổ Loa. Trong game, em hãy dùng cung nỏ giữ thành nhé!",
+    "en": "Legend tells of Cao Lo's magic crossbow. Archaeologists, meanwhile, found thousands of three-edged bronze arrowheads and bronze crossbow trigger parts at Co Loa. In the game, use your crossbows to hold the citadel!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep02_aduongvuong_b6",
+   "who": "ong_su",
+   "unlock": ["c02_my_chau"],
+   "text": {
+    "vi": "Trong game, em đã giữ được thành. Nhưng truyền thuyết kể khác: Trọng Thủy, con trai Triệu Đà, kết hôn với Mỵ Châu rồi làm hỏng nỏ thần, nên thành thất thủ. Các sách kể kết cục của câu chuyện này rất khác nhau.",
+    "en": "In the game, you held the citadel. But the legend tells it differently: Trong Thuy, son of Trieu Da, married My Chau and spoiled the magic crossbow, so the citadel fell. Books tell the ending of this story very differently."
+   }
+  },
+  {
+   "art": "ep02_aduongvuong_b7",
+   "who": "ong_su",
+   "unlock": ["c02_zhao_tuo"],
+   "text": {
+    "vi": "Còn lịch sử thì sao? Triệu Đà, vua nước Nam Việt, đã sáp nhập Âu Lạc. Sách cũ ghi năm 207 TCN, nhiều sách hiện đại dùng mốc khoảng 179 TCN. Sử ký của Tư Mã Thiên không tả một trận chiến, chỉ nói Triệu Đà dùng của cải và uy hiếp.",
+    "en": "And what does history say? Trieu Da, king of Nam Viet, took over Au Lac. Older books give 207 BCE, many modern books use about 179 BCE. Sima Qian's Records describe no big battle, only Trieu Da using wealth and threats."
+   }
+  },
+  {
+   "art": "ep02_aduongvuong_b8",
+   "who": "minh",
+   "text": {
+    "vi": "Vậy sau đó đất Âu Lạc thuộc về ai ạ?",
+    "en": "So who ruled the Au Lac lands after that?"
+   }
+  },
+  {
+   "art": "ep02_aduongvuong_b9",
+   "who": "ong_su",
+   "unlock": ["c02_fiction"],
+   "text": {
+    "vi": "Triệu Đà chia vùng đất này thành hai quận Giao Chỉ và Cửu Chân, cử quan sang trông coi, nhưng vẫn để các Lạc tướng người Việt cai quản dân. Hãy lật sang trang sau để gặp Triệu Đà nhé!",
+    "en": "Trieu Da divided the land into two commanderies, Giao Chi and Cuu Chan, and sent officials to oversee them, but local Viet lords still governed their people. Turn the page to meet Trieu Da!"
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Theo truyền thuyết, Thục Phán lập nước Âu Lạc khoảng 258–257 TCN, xưng An Dương Vương, đóng đô ở Cổ Loa.",
+   "en": "According to tradition, Thuc Phan founded Au Lac around 258-257 BCE, took the title An Duong Vuong and set his capital at Co Loa."
+  },
+  {
+   "vi": "Thành Cổ Loa có thật và rất lớn; khảo cổ tìm thấy hàng vạn mũi tên đồng ba cạnh. Nỏ thần, Rùa Vàng, Mỵ Châu – Trọng Thủy là truyền thuyết.",
+   "en": "Co Loa is real and huge; archaeologists found thousands of three-edged bronze arrowheads. The magic crossbow, the Golden Turtle and My Chau-Trong Thuy are legend."
+  },
+  {
+   "vi": "Triệu Đà sáp nhập Âu Lạc (mốc 207 TCN hoặc khoảng 179 TCN, tùy sách) và chia thành Giao Chỉ, Cửu Chân.",
+   "en": "Trieu Da took over Au Lac (207 BCE or about 179 BCE, depending on the book) and divided it into Giao Chi and Cuu Chan."
+  },
+  {
+   "vi": "Tướng Nam Việt trong game và các lời thoại là hư cấu.",
+   "en": "The Nam Viet commander in the game and all dialogue are fiction."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Đặt cung thủ phía sau tường thành để họ bắn mà ít bị đánh trúng.",
+   "en": "Place archers behind the walls so they can shoot without being hit as often."
+  },
+  {
+   "vi": "Quân giáp nặng tiến chậm. Hãy bắn chúng từ xa trước khi chúng đến chân thành.",
+   "en": "Heavy troops move slowly. Shoot them from far away before they reach the wall."
+  },
+  {
+   "vi": "Tướng Nam Việt thường đi cùng lính hộ vệ. Hạ lính hộ vệ trước rồi mới đánh tướng.",
+   "en": "The commander arrives with escorts. Defeat the escorts first, then fight the commander."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "ong_su",
+    "name": {"vi": "Ông Sử", "en": "Ong Su"},
+    "text": {"vi": "Đợt tấn công mới đang áp sát tường thành!", "en": "A new attack is closing in on the walls!"}
+   },
+   {
+    "who": "minh",
+    "name": {"vi": "Minh", "en": "Minh"},
+    "text": {"vi": "Cung thủ vào vị trí nào!", "en": "Archers, take position!"}
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {"vi": "Ông Sử", "en": "Ong Su"},
+    "text": {"vi": "Tướng Nam Việt trong game đã đến cổng thành. Nhân vật này là hư cấu!", "en": "The game's Nam Viet commander has reached the gate. This character is fiction!"}
+   }
+  ],
+  "boss2": [
+   {
+    "who": "ong_su",
+    "name": {"vi": "Ông Sử", "en": "Ong Su"},
+    "text": {"vi": "Hắn lung lay rồi, dồn sức bắn đi!", "en": "He is wavering, focus your shots!"}
+   }
+  ],
+  "win": [
+   {
+    "who": "minh",
+    "name": {"vi": "Minh", "en": "Minh"},
+    "text": {"vi": "Giữ được Cổ Loa rồi! Nhưng sách còn nhiều điều muốn kể.", "en": "We held Co Loa! But the book has more to tell."}
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Tướng Nam Việt trong game bị đánh lui. Trong truyền thuyết và sử sách, kết cục khác hẳn.",
+    "en": "The game's Nam Viet commander is driven back. In the legend and the records, the ending is very different."
+   },
+   "codex": "c02_zhao_tuo"
+  }
+ },
+ "codex": [
+  {
+   "id": "c02_au_lac",
+   "kind": "legend",
+   "title": {"vi": "Thục Phán lập nước Âu Lạc", "en": "Thuc Phan founds Au Lac"},
+   "body": {
+    "vi": "Theo sử cũ, Thục Phán, thủ lĩnh người Âu Việt, đánh bại vua Hùng cuối cùng khoảng 258–257 TCN, xưng An Dương Vương, hợp hai vùng Âu Việt và Lạc Việt thành nước Âu Lạc, đóng đô ở Cổ Loa. Đây là truyền thống, tư liệu còn mỏng.",
+    "en": "Old histories say Thuc Phan, leader of the Au Viet, defeated the last Hung King around 258-257 BCE, took the title An Duong Vuong, joined the Au Viet and Lac Viet lands into Au Lac, and made Co Loa his capital. This is tradition, and records are thin."
+   },
+   "source": "Wikipedia: Âu Lạc, An Dương Vương; Việt sử lược (qua nguồn thứ cấp)",
+   "vocab": [
+    {"en": "kingdom", "vi": "vương quốc"},
+    {"en": "tradition", "vi": "truyền thống, lời truyền lại"}
+   ]
+  },
+  {
+   "id": "c02_shu_dispute",
+   "kind": "legend",
+   "title": {"vi": "Thục Phán từ đâu đến?", "en": "Where did Thuc Phan come from?"},
+   "body": {
+    "vi": "Có truyền thuyết cho rằng Thục Phán là hậu duệ nước Thục ở Trung Hoa. Một số sử gia hiện đại ủng hộ, nhưng nhiều người nghi ngờ. Một cách hiểu khác là ông đứng đầu người Âu Việt ở vùng núi phía bắc. Các nhà sử học chưa thống nhất.",
+    "en": "One tradition says Thuc Phan descended from the state of Shu in China. Some modern historians support this, but many doubt it. Another view is that he led the Au Viet people in the northern mountains. Historians have not agreed."
+   },
+   "source": "Wikipedia: An Dương Vương, Âu Lạc",
+   "vocab": [
+    {"en": "descendant", "vi": "hậu duệ"},
+    {"en": "to debate", "vi": "tranh luận"}
+   ]
+  },
+  {
+   "id": "c02_co_loa",
+   "kind": "true",
+   "title": {"vi": "Thành Cổ Loa có thật", "en": "Co Loa is real"},
+   "body": {
+    "vi": "Cổ Loa gần Hà Nội có ba vòng thành đất: thành Ngoại, thành Trung, thành Nội, vây quanh khu rộng khoảng 600 ha. Có đoạn tường cao tới khoảng 12 m. Một đoạn thành trong được định niên đại 400–350 TCN, nên một số phần có thể xưa hơn An Dương Vương.",
+    "en": "Co Loa near Hanoi has three earth walls: the outer, middle and inner citadels, enclosing about 600 hectares. Some wall sections reach about 12 metres high. A part of the inner wall is dated to 400-350 BCE, so some parts may be older than An Duong Vuong."
+   },
+   "source": "Wikipedia: Citadel of Cổ Loa; Âu Lạc; Báo Nhân Dân",
+   "vocab": [
+    {"en": "rampart", "vi": "thành lũy đất"},
+    {"en": "hectare", "vi": "héc-ta"}
+   ]
+  },
+  {
+   "id": "c02_loa_snail",
+   "kind": "legend",
+   "title": {"vi": "Thành xoáy ốc và Rùa Vàng", "en": "The snail citadel and the Golden Turtle"},
+   "body": {
+    "vi": "Truyền thuyết kể thành mới xây cứ sập, cho đến khi Rùa Vàng (Kim Quy) hiện lên giúp vua xây thành. Thành được cho là có hình xoáy như vỏ ốc, nên gọi là Cổ Loa. Đây là truyền thuyết, không phải bằng chứng lịch sử.",
+    "en": "Legend says the new walls kept collapsing until the Golden Turtle (Kim Quy) appeared and helped the king build the citadel. It was said to spiral like a snail shell, giving the name Co Loa. This is legend, not historical evidence."
+   },
+   "source": "Lĩnh Nam chích quái (qua nguồn thứ cấp); Wikipedia: Citadel of Cổ Loa, Kim Quy",
+   "vocab": [
+    {"en": "turtle", "vi": "rùa"},
+    {"en": "spiral", "vi": "xoắn ốc"}
+   ]
+  },
+  {
+   "id": "c02_no_than",
+   "kind": "legend",
+   "title": {"vi": "Nỏ thần Liên Châu", "en": "The magic Lien Chau crossbow"},
+   "body": {
+    "vi": "Truyền thuyết kể Rùa Vàng tặng vua một chiếc móng làm lẫy nỏ; Cao Lỗ chế ra chiếc nỏ thần bắn được rất nhiều mũi tên một lần. Phần phép màu là truyền thuyết. Nhưng khảo cổ có tìm thấy lẫy nỏ bằng đồng, cho thấy nỏ là vũ khí có thật.",
+    "en": "Legend says the Golden Turtle gave the king a claw to make a crossbow trigger, and Cao Lo built a magic crossbow that shot many arrows at once. The magic is legend. But archaeologists did find bronze crossbow triggers, showing that crossbows were real weapons."
+   },
+   "source": "VnExpress; Znews; Kiến thức: nỏ thần An Dương Vương; Wikipedia: Âu Lạc",
+   "vocab": [
+    {"en": "crossbow", "vi": "nỏ"},
+    {"en": "trigger", "vi": "lẫy nỏ, cò"}
+   ]
+  },
+  {
+   "id": "c02_arrowheads",
+   "kind": "true",
+   "title": {"vi": "Mũi tên đồng ba cạnh", "en": "Three-edged bronze arrowheads"},
+   "body": {
+    "vi": "Ở Cổ Loa đã tìm thấy hàng vạn mũi tên đồng ba cạnh và khuôn đúc, ví dụ một kho hơn mười nghìn mũi tên ở Cầu Vực năm 1959. Chúng cho thấy người xưa có nghề đúc đồng rất giỏi và sản xuất vũ khí với số lượng lớn.",
+    "en": "Tens of thousands of three-edged bronze arrowheads and casting moulds have been found at Co Loa, including a hoard of over ten thousand at Cau Vuc in 1959. They show that people then were skilled bronze casters and made weapons in great numbers."
+   },
+   "source": "VnExpress: Mũi tên ba cạnh của nỏ thần; Wikipedia: Citadel of Cổ Loa",
+   "vocab": [
+    {"en": "arrowhead", "vi": "mũi tên"},
+    {"en": "mould", "vi": "khuôn đúc"}
+   ]
+  },
+  {
+   "id": "c02_my_chau",
+   "kind": "legend",
+   "title": {"vi": "Mỵ Châu và Trọng Thủy", "en": "My Chau and Trong Thuy"},
+   "body": {
+    "vi": "Truyền thuyết kể Trọng Thủy, con Triệu Đà, kết hôn với công chúa Mỵ Châu rồi làm hỏng nỏ thần, giúp cha đánh thắng. Các bản kể khác nhau về cách làm hỏng nỏ và kết cục của các nhân vật. Đây là truyện dân gian, không phải sử liệu.",
+    "en": "Legend says Trong Thuy, son of Trieu Da, married Princess My Chau and spoiled the magic crossbow, helping his father win. Versions differ on how the crossbow was spoiled and on the characters' fates. This is a folk story, not a historical record."
+   },
+   "source": "Wikipedia: Mỵ Châu, An Dương Vương, Âu Lạc; Hoàng thành Thăng Long; Wikisource",
+   "vocab": [
+    {"en": "princess", "vi": "công chúa"},
+    {"en": "betrayal", "vi": "sự phản bội"}
+   ]
+  },
+  {
+   "id": "c02_zhao_tuo",
+   "kind": "true",
+   "title": {"vi": "Triệu Đà sáp nhập Âu Lạc", "en": "Trieu Da takes over Au Lac"},
+   "body": {
+    "vi": "Triệu Đà, vua nước Nam Việt, sáp nhập Âu Lạc. Sử cũ ghi năm 207 TCN, nhiều sách hiện đại dùng khoảng 179 TCN. Tư Mã Thiên không tả một cuộc chiến, chỉ nói ông dùng của cải và uy hiếp. Triệu Đà chia đất thành Giao Chỉ và Cửu Chân, vẫn giữ các Lạc tướng.",
+    "en": "Trieu Da, king of Nam Viet, took over Au Lac. Old histories give 207 BCE, many modern books use about 179 BCE. Sima Qian describes no war, only wealth and threats. Trieu Da split the land into Giao Chi and Cuu Chan and kept the local Lac lords."
+   },
+   "source": "Wikipedia vi: Bắc thuộc lần thứ nhất; Wikipedia en: Âu Lạc, Nanyue; voer.edu.vn",
+   "vocab": [
+    {"en": "commandery", "vi": "quận (đơn vị hành chính thời xưa)"},
+    {"en": "to annex", "vi": "sáp nhập"}
+   ]
+  },
+  {
+   "id": "c02_fiction",
+   "kind": "fiction",
+   "title": {"vi": "Tướng Nam Việt trong game", "en": "The Nam Viet commander in the game"},
+   "body": {
+    "vi": "Viên tướng Nam Việt làm trùm màn chơi và lời thoại của ông là hư cấu, không có trong sử sách. Trận phòng thủ Cổ Loa trong game chỉ lấy cảm hứng từ truyền thuyết, không tái hiện một trận đánh có thật.",
+    "en": "The Nam Viet commander who is this level's boss and his dialogue are fiction and not in the history books. The defence of Co Loa in the game is inspired by legend and does not recreate a real battle."
+   },
+   "source": "Game",
+   "vocab": [
+    {"en": "commander", "vi": "tướng chỉ huy"},
+    {"en": "defence", "vi": "sự phòng thủ"}
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q02_01",
+   "topic": "ep02_aduongvuong",
+   "q": {"vi": "Theo truyền thống, ai lập nước Âu Lạc và xưng là An Dương Vương?", "en": "According to tradition, who founded Au Lac and took the title An Duong Vuong?"},
+   "choices": [
+    {"vi": "Thục Phán", "en": "Thuc Phan"},
+    {"vi": "Triệu Đà", "en": "Trieu Da"},
+    {"vi": "Ngô Quyền", "en": "Ngo Quyen"},
+    {"vi": "Cao Lỗ", "en": "Cao Lo"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Thục Phán, thủ lĩnh người Âu Việt. Triệu Đà là vua Nam Việt, người sáp nhập Âu Lạc.", "en": "Thuc Phan, leader of the Au Viet. Trieu Da was the king of Nam Viet who took over Au Lac."}
+  },
+  {
+   "id": "q02_02",
+   "topic": "ep02_aduongvuong",
+   "q": {"vi": "Kinh đô của nước Âu Lạc là ở đâu?", "en": "Where was the capital of Au Lac?"},
+   "choices": [
+    {"vi": "Cổ Loa", "en": "Co Loa"},
+    {"vi": "Phong Châu", "en": "Phong Chau"},
+    {"vi": "Thăng Long", "en": "Thang Long"},
+    {"vi": "Mê Linh", "en": "Me Linh"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Cổ Loa gần Hà Nội ngày nay. Phong Châu là kinh đô Văn Lang theo truyền thuyết.", "en": "Co Loa is near modern Hanoi. Phong Chau was Van Lang's capital in the legend."}
+  },
+  {
+   "id": "q02_03",
+   "topic": "ep02_aduongvuong",
+   "q": {"vi": "Khảo cổ học cho thấy điều gì về Cổ Loa?", "en": "What does archaeology show about Co Loa?"},
+   "choices": [
+    {"vi": "Có ba vòng thành đất rất lớn", "en": "It has three huge earth walls"},
+    {"vi": "Chỉ có một túp lều nhỏ", "en": "It was only a tiny hut"},
+    {"vi": "Được xây bằng vàng", "en": "It was built of gold"},
+    {"vi": "Không có thật", "en": "It does not exist"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Ba vòng thành: thành Ngoại, thành Trung, thành Nội.", "en": "Three walls: the outer, middle and inner citadels."}
+  },
+  {
+   "id": "q02_04",
+   "topic": "ep02_aduongvuong",
+   "q": {"vi": "Hiện vật nào đã được tìm thấy với số lượng hàng vạn ở Cổ Loa?", "en": "Which object was found in the tens of thousands at Co Loa?"},
+   "choices": [
+    {"vi": "Mũi tên đồng ba cạnh", "en": "Three-edged bronze arrowheads"},
+    {"vi": "Súng thần công", "en": "Cannons"},
+    {"vi": "Thuyền sắt", "en": "Iron ships"},
+    {"vi": "Tiền giấy", "en": "Paper money"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Một kho hơn mười nghìn mũi tên đã được phát hiện ở Cầu Vực năm 1959.", "en": "A hoard of over ten thousand was found at Cau Vuc in 1959."}
+  },
+  {
+   "id": "q02_05",
+   "topic": "ep02_aduongvuong",
+   "q": {"vi": "Chi tiết nào sau đây là truyền thuyết?", "en": "Which of these details is legend?"},
+   "choices": [
+    {"vi": "Rùa Vàng tặng vua móng để làm lẫy nỏ thần", "en": "The Golden Turtle gave the king a claw for the magic crossbow trigger"},
+    {"vi": "Cổ Loa có ba vòng thành đất", "en": "Co Loa has three earth walls"},
+    {"vi": "Người xưa đúc mũi tên bằng đồng", "en": "People cast arrowheads from bronze"},
+    {"vi": "Triệu Đà là vua Nam Việt", "en": "Trieu Da was king of Nam Viet"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Ba chi tiết còn lại có bằng chứng khảo cổ hoặc sử liệu.", "en": "The other three have archaeological or historical support."}
+  },
+  {
+   "id": "q02_06",
+   "topic": "ep02_aduongvuong",
+   "q": {"vi": "Triệu Đà là vua của nước nào?", "en": "Of which state was Trieu Da king?"},
+   "choices": [
+    {"vi": "Nam Việt", "en": "Nam Viet"},
+    {"vi": "Nam Hán", "en": "Southern Han"},
+    {"vi": "Văn Lang", "en": "Van Lang"},
+    {"vi": "Chăm Pa", "en": "Champa"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Triệu Đà là vua Nam Việt. Nam Hán là một nước khác, ở thế kỷ X.", "en": "Trieu Da was king of Nam Viet. Southern Han was a different state, from the 10th century."}
+  },
+  {
+   "id": "q02_07",
+   "topic": "ep02_aduongvuong",
+   "q": {"vi": "Sau khi sáp nhập Âu Lạc, Triệu Đà chia đất thành những quận nào?", "en": "After taking over Au Lac, which commanderies did Trieu Da divide the land into?"},
+   "choices": [
+    {"vi": "Giao Chỉ và Cửu Chân", "en": "Giao Chi and Cuu Chan"},
+    {"vi": "Nam Hải và Quế Lâm", "en": "Nanhai and Guilin"},
+    {"vi": "Thăng Long và Hoa Lư", "en": "Thang Long and Hoa Lu"},
+    {"vi": "Phong Châu và Mê Linh", "en": "Phong Chau and Me Linh"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Triệu Đà vẫn giữ các Lạc tướng người Việt cai quản dân.", "en": "Local Viet Lac lords still governed their people."}
+  },
+  {
+   "id": "q02_08",
+   "topic": "ep02_aduongvuong",
+   "q": {"vi": "'Crossbow' trong tiếng Việt là gì?", "en": "What is 'crossbow' in Vietnamese?"},
+   "choices": [
+    {"vi": "Nỏ", "en": "A weapon that shoots arrows with a trigger"},
+    {"vi": "Cái trống", "en": "A drum"},
+    {"vi": "Thành lũy", "en": "A rampart"},
+    {"vi": "Con rùa", "en": "A turtle"}
+   ],
+   "answer": 0,
+   "explain": {"vi": "Nỏ có lẫy; lẫy nỏ bằng đồng đã được tìm thấy ở Cổ Loa.", "en": "A crossbow has a trigger; bronze crossbow triggers were found at Co Loa."}
+  }
+ ]
+}

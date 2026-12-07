@@ -1,0 +1,753 @@
+{
+ "id": "ep06_lynamde",
+ "status": "draft",
+ "era": {
+  "vi": "Thời Bắc thuộc",
+  "en": "The Northern Domination Era"
+ },
+ "year": {
+  "vi": "544",
+  "en": "544"
+ },
+ "title": {
+  "vi": "Vạn Xuân 544",
+  "en": "Van Xuan, 544"
+ },
+ "blurb": {
+  "vi": "Lý Bí đánh đuổi quan quân nhà Lương, lập nước Vạn Xuân. Khi nhà Lương quay lại, Triệu Quang Phục giữ đầm Dạ Trạch và đánh du kích suốt nhiều năm.",
+  "en": "Ly Bi drives out the Liang officials and founds the state of Van Xuan. When Liang returns, Trieu Quang Phuc holds the Da Trach marsh and fights a guerrilla war for years."
+ },
+ "objective": {
+  "vi": "Giữ đầm Dạ Trạch trong sương mù và đánh bại tướng Dương Sàn!",
+  "en": "Hold the Da Trach marsh in the mist and defeat the Liang general Duong San!"
+ },
+ "art": {
+  "bg": "ep06_lynamde_bg",
+  "card": "ep06_lynamde_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "water",
+  "objective": "boss",
+  "modifier": "fog",
+  "faction_color": "#7a2e2e",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 0,
+    "heavy": 1
+   },
+   {
+    "light": 3,
+    "archer": 2,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 2,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Dương Sàn (tướng nhà Lương)",
+    "en": "Duong San (Liang general)"
+   },
+   "hp": 600,
+   "escort": {
+    "light": 2
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep06_lynamde_b1",
+   "who": "ong_su",
+   "text": {
+    "vi": "Thế kỷ VI, vùng Giao Châu của người Việt nằm dưới quyền nhà Lương của Trung Hoa. Năm 542, thủ lĩnh Lý Bí nổi dậy; viên thứ sử nhà Lương là Tiêu Tư phải bỏ chạy về Quảng Châu.",
+    "en": "In the 6th century the Viet homeland of Giao Chau was ruled by the Liang dynasty of China. In 542 the local leader Ly Bi rose up, and the Liang governor Tieu Tu had to flee to Guangzhou."
+   },
+   "unlock": [
+    "c06_ly_bi"
+   ]
+  },
+  {
+   "art": "ep06_lynamde_b2",
+   "who": "ong_su",
+   "text": {
+    "vi": "Năm 544, Lý Bí xưng đế, hiệu thường gọi là Lý Nam Đế, và đặt tên nước là Vạn Xuân, nghĩa là muôn mùa xuân, với mong ước đất nước bền lâu.",
+    "en": "In 544 Ly Bi proclaimed himself emperor, usually called Ly Nam De, and named the state Van Xuan, meaning 'ten thousand springs', in the hope that it would last for ages."
+   },
+   "unlock": [
+    "c06_van_xuan"
+   ]
+  },
+  {
+   "art": "ep06_lynamde_b3",
+   "who": "ong_su",
+   "text": {
+    "vi": "Nhà Lương không chịu thua. Năm 545 họ đem quân sang đánh, Trần Bá Tiên là một tướng của họ. Năm 546 thành Gia Ninh thất thủ, Lý Nam Đế phải lui về hang Khuất Lão và giao quân cho Triệu Quang Phục.",
+    "en": "Liang would not give up. In 545 it sent an army, with Tran Ba Tien as one of its generals. In 546 the stronghold of Gia Ninh fell, and Ly Nam De withdrew to the Khuat Lao cave and handed his army to Trieu Quang Phuc."
+   },
+   "unlock": [
+    "c06_liang",
+    "c06_khuat_lao"
+   ]
+  },
+  {
+   "art": "ep06_lynamde_b4",
+   "who": "say",
+   "text": {
+    "vi": "Cháu là Sậy, ở ven đầm Dạ Trạch. Cháu thuộc từng lạch nước trong sương mù. Cháu xin dẫn đường!",
+    "en": "I am Say, I live by the Da Trach marsh. I know every channel in the mist. Let me be your guide!"
+   },
+   "unlock": [
+    "c06_fiction_say"
+   ]
+  },
+  {
+   "art": "ep06_lynamde_b5",
+   "who": "ong_su",
+   "text": {
+    "vi": "Triệu Quang Phục chọn đầm Dạ Trạch làm nơi đóng quân. Ban ngày ông cho quân ẩn náu, ban đêm dùng thuyền nhỏ bất ngờ đánh vào doanh trại quân Lương.",
+    "en": "Trieu Quang Phuc chose the Da Trach marsh as his base. By day his troops hid; by night they used small boats to strike the Liang camps by surprise."
+   },
+   "unlock": [
+    "c06_trieu",
+    "c06_da_trach"
+   ]
+  },
+  {
+   "art": "ep06_lynamde_b6",
+   "who": "ong_su",
+   "text": {
+    "vi": "Đến lượt em! Hãy ẩn mình trong sương, đánh nhanh rồi lui, và hạ tướng Dương Sàn. Chúc em may mắn!",
+    "en": "Your turn! Hide in the mist, strike fast and fall back, and defeat General Duong San. Good luck!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep06_lynamde_b7",
+   "who": "ong_su",
+   "text": {
+    "vi": "Khoảng năm 550, nhà Lương rối loạn vì loạn Hầu Cảnh. Triệu Quang Phục nhân cơ hội phản công, đánh bại và giết Dương Sàn, giành lại thành Long Biên.",
+    "en": "Around 550 Liang was shaken by the Hou Jing rebellion. Trieu Quang Phuc seized the chance to counterattack, defeated and killed Duong San, and retook Long Bien."
+   },
+   "unlock": [
+    "c06_trieu_win"
+   ]
+  },
+  {
+   "art": "ep06_lynamde_b8",
+   "who": "ong_su",
+   "text": {
+    "vi": "Sau đó ông lên làm vua, gọi là Triệu Việt Vương. Năm 571 Lý Phật Tử, một người họ Lý, đánh Triệu Việt Vương rồi lên ngôi, sử gọi là Hậu Lý Nam Đế.",
+    "en": "He then became king, known as Trieu Viet Vuong. In 571 Ly Phat Tu, a man of the Ly family, attacked him and took the throne, and is known in history as Hau Ly Nam De."
+   },
+   "unlock": [
+    "c06_after"
+   ]
+  },
+  {
+   "art": "ep06_lynamde_b9",
+   "who": "ong_su",
+   "text": {
+    "vi": "Dân gian kể rằng Triệu Quang Phục có chiếc vuốt rồng thần giúp ông thắng trận. Đó là truyền thuyết, không phải chuyện chắc chắn trong sử sách.",
+    "en": "Folk tales say Trieu Quang Phuc had a magic dragon claw that helped him win. That is a legend, not firm history."
+   },
+   "unlock": [
+    "c06_legend_claw"
+   ]
+  },
+  {
+   "art": "ep06_lynamde_b10",
+   "who": "ong_su",
+   "text": {
+    "vi": "Vạn Xuân kéo dài đến năm 602, khi quân nhà Tùy kéo sang. Nhưng tên gọi và ước mơ độc lập của nước Vạn Xuân vẫn được nhớ mãi!",
+    "en": "Van Xuan lasted until 602, when the Sui army came. But the name and the dream of independence of Van Xuan have never been forgotten!"
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Năm 544, Lý Bí xưng đế và đặt tên nước là Vạn Xuân.",
+   "en": "In 544, Ly Bi proclaimed himself emperor and named the state Van Xuan."
+  },
+  {
+   "vi": "Triệu Quang Phục dùng đầm Dạ Trạch để đánh du kích quân Lương.",
+   "en": "Trieu Quang Phuc used the Da Trach marsh to fight a guerrilla war against Liang."
+  },
+  {
+   "vi": "Khoảng năm 550 ông giết tướng Dương Sàn, giành lại Long Biên.",
+   "en": "Around 550 he killed General Duong San and retook Long Bien."
+  },
+  {
+   "vi": "Nhân vật Sậy là hư cấu; các mốc năm có thể khác nhau tùy sách.",
+   "en": "The character Say is fiction; some dates differ from book to book."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Sương mù che mắt cả hai bên. Hãy đánh khi địch tới gần.",
+   "en": "Mist hides both sides. Strike when the enemy comes close."
+  },
+  {
+   "vi": "Thuyền nhẹ di chuyển nhanh: đánh rồi lui, đừng đứng yên.",
+   "en": "Light boats are fast: hit and retreat, do not stand still."
+  },
+  {
+   "vi": "Hạ cung thủ trước, rồi mới đối đầu thuyền nặng và tướng Dương Sàn.",
+   "en": "Take out archers first, then face the heavy boats and General Duong San."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "say",
+    "name": {
+     "vi": "Sậy",
+     "en": "Say"
+    },
+    "text": {
+     "vi": "Sương lên rồi! Đây là lúc đánh bất ngờ!",
+     "en": "The mist is rising! Now is the time for a surprise strike!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The Historian"
+    },
+    "text": {
+     "vi": "Tướng Dương Sàn của nhà Lương dẫn quân tiến vào vùng đầm.",
+     "en": "The Liang general Duong San leads his troops into the marsh."
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "say",
+    "name": {
+     "vi": "Sậy",
+     "en": "Say"
+    },
+    "text": {
+     "vi": "Hắn lạc trong sương rồi! Đánh đi!",
+     "en": "He is lost in the mist! Attack!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The Historian"
+    },
+    "text": {
+     "vi": "Dạ Trạch giữ vững! Vạn Xuân còn hy vọng!",
+     "en": "Da Trach holds! Van Xuan still has hope!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Tướng Dương Sàn đã bị đánh bại ở đầm Dạ Trạch.",
+    "en": "General Duong San has been defeated at Da Trach."
+   },
+   "codex": "c06_trieu_win"
+  }
+ },
+ "codex": [
+  {
+   "id": "c06_ly_bi",
+   "kind": "true",
+   "title": {
+    "vi": "Lý Bí nổi dậy",
+    "en": "Ly Bi rises up"
+   },
+   "body": {
+    "vi": "Lý Bí là thủ lĩnh người Việt ở Giao Châu. Năm 542 ông nổi dậy chống nhà Lương; viên thứ sử Tiêu Tư bỏ chạy. Một số sách chép là năm 541 hoặc 543, nên ghi 542 theo sách giáo khoa và Wikipedia tiếng Việt.",
+    "en": "Ly Bi was a Viet leader in Giao Chau. In 542 he rose against the Liang dynasty and the governor Tieu Tu fled. Some books give 541 or 543; this game follows textbooks and Vietnamese Wikipedia with 542."
+   },
+   "source": "Wikipedia vi: Nhà Tiền Lý; Wikipedia en: Early Lý dynasty; SGK Lịch sử 6 (hoc247)",
+   "vocab": [
+    {
+     "en": "to rise up",
+     "vi": "nổi dậy"
+    },
+    {
+     "en": "governor",
+     "vi": "thứ sử / quan cai trị"
+    }
+   ]
+  },
+  {
+   "id": "c06_van_xuan",
+   "kind": "true",
+   "title": {
+    "vi": "Nước Vạn Xuân",
+    "en": "The state of Van Xuan"
+   },
+   "body": {
+    "vi": "Năm 544 Lý Bí xưng đế, thường gọi là Lý Nam Đế, đặt tên nước là Vạn Xuân, nghĩa là muôn mùa xuân, mong đất nước bền lâu. Nhiều sách ghi kinh đô là Long Biên; một số sách nhắc đến vùng cửa sông Tô Lịch.",
+    "en": "In 544 Ly Bi proclaimed himself emperor, usually called Ly Nam De, and named the state Van Xuan, 'ten thousand springs', hoping it would last. Many books place the capital at Long Bien; some mention the To Lich river area."
+   },
+   "source": "Wikipedia en: Early Lý dynasty; SGK Lịch sử 6 (hoc247); scov.gov.vn",
+   "vocab": [
+    {
+     "en": "emperor",
+     "vi": "hoàng đế"
+    },
+    {
+     "en": "capital",
+     "vi": "kinh đô"
+    }
+   ]
+  },
+  {
+   "id": "c06_liang",
+   "kind": "true",
+   "title": {
+    "vi": "Nhà Lương quay lại",
+    "en": "Liang strikes back"
+   },
+   "body": {
+    "vi": "Năm 545 nhà Lương sai quân sang đánh, có Dương Phiêu và Trần Bá Tiên. Lý Nam Đế thua, rút về Gia Ninh. Năm 546 Gia Ninh thất thủ. Trần Bá Tiên sau này lập nhà Trần ở Trung Hoa.",
+    "en": "In 545 Liang sent an army including Duong Phieu and Tran Ba Tien. Ly Nam De lost and retreated to Gia Ninh, which fell in 546. Tran Ba Tien later founded the Chen dynasty in China."
+   },
+   "source": "Wikipedia vi: Nhà Tiền Lý; Wikipedia en: Early Lý dynasty",
+   "vocab": [
+    {
+     "en": "to retreat",
+     "vi": "rút lui"
+    },
+    {
+     "en": "stronghold",
+     "vi": "thành lũy"
+    }
+   ]
+  },
+  {
+   "id": "c06_khuat_lao",
+   "kind": "true",
+   "title": {
+    "vi": "Hang Khuất Lão",
+    "en": "The Khuat Lao cave"
+   },
+   "body": {
+    "vi": "Sau khi thất bại, Lý Nam Đế lui về hang Khuất Lão và giao quân cho Triệu Quang Phục. Ông mất khoảng năm 548. Một số sách chép năm 547 hoặc 548 và nguyên nhân mất khác nhau.",
+    "en": "After his defeats Ly Nam De withdrew to the Khuat Lao cave and handed his army to Trieu Quang Phuc. He died around 548. Some books give 547 or 548, and the cause of death is reported differently."
+   },
+   "source": "Wikipedia vi: Nhà Tiền Lý; Wikipedia en: Early Lý dynasty",
+   "vocab": [
+    {
+     "en": "cave",
+     "vi": "hang động"
+    },
+    {
+     "en": "to hand over",
+     "vi": "giao lại"
+    }
+   ]
+  },
+  {
+   "id": "c06_trieu",
+   "kind": "true",
+   "title": {
+    "vi": "Triệu Quang Phục",
+    "en": "Trieu Quang Phuc"
+   },
+   "body": {
+    "vi": "Triệu Quang Phục là tướng của Lý Nam Đế. Ông nhận quyền chỉ huy quân kháng chiến và lập căn cứ ở đầm Dạ Trạch, nên dân gọi là Dạ Trạch Vương. Sau này ông làm vua, gọi là Triệu Việt Vương.",
+    "en": "Trieu Quang Phuc was a general of Ly Nam De. He took command of the resistance and set up a base in the Da Trach marsh, so people called him the Da Trach King. Later he became king, called Trieu Viet Vuong."
+   },
+   "source": "Hoàng thành Thăng Long (hoangthanhthanglong.vn); Wikipedia en: Triệu Việt Vương",
+   "vocab": [
+    {
+     "en": "resistance",
+     "vi": "kháng chiến"
+    },
+    {
+     "en": "base",
+     "vi": "căn cứ"
+    }
+   ]
+  },
+  {
+   "id": "c06_da_trach",
+   "kind": "true",
+   "title": {
+    "vi": "Du kích ở Dạ Trạch",
+    "en": "Guerrilla war at Da Trach"
+   },
+   "body": {
+    "vi": "Đầm Dạ Trạch có nhiều bãi lau sậy và nước, khó cho quân đông tiến vào. Theo nhiều sách, ban ngày quân Triệu ẩn náu, ban đêm dùng thuyền nhỏ đánh úp doanh trại quân Lương.",
+    "en": "The Da Trach marsh had reed beds and water that made it hard for large armies to enter. According to many books, Trieu's troops hid by day and used small boats to raid Liang camps by night."
+   },
+   "source": "SGK Lịch sử 6 (hoc247); Hoàng thành Thăng Long; Wikipedia en: Early Lý dynasty",
+   "vocab": [
+    {
+     "en": "guerrilla",
+     "vi": "du kích"
+    },
+    {
+     "en": "marsh",
+     "vi": "đầm lầy"
+    },
+    {
+     "en": "raid",
+     "vi": "đánh úp"
+    }
+   ]
+  },
+  {
+   "id": "c06_trieu_win",
+   "kind": "true",
+   "title": {
+    "vi": "Dương Sàn bị đánh bại",
+    "en": "Duong San is defeated"
+   },
+   "body": {
+    "vi": "Khoảng năm 550, nhà Lương rối loạn vì loạn Hầu Cảnh. Triệu Quang Phục phản công, đánh bại tướng Dương Sàn và lấy lại Long Biên. Các sách chép năm lên ngôi của ông khác nhau: 548, 550 hoặc 555.",
+    "en": "Around 550 Liang was in turmoil because of the Hou Jing rebellion. Trieu Quang Phuc counterattacked, defeated General Duong San and retook Long Bien. Books give different years for his enthronement: 548, 550 or 555."
+   },
+   "source": "Wikipedia vi: Nhà Tiền Lý; Wikipedia en: Early Lý dynasty, Triệu Việt Vương; SGK Lịch sử 6 (hoc247)",
+   "vocab": [
+    {
+     "en": "to defeat",
+     "vi": "đánh bại"
+    },
+    {
+     "en": "rebellion",
+     "vi": "cuộc nổi loạn"
+    }
+   ]
+  },
+  {
+   "id": "c06_after",
+   "kind": "true",
+   "title": {
+    "vi": "Sau Triệu Việt Vương",
+    "en": "After Trieu Viet Vuong"
+   },
+   "body": {
+    "vi": "Lý Phật Tử, một người họ Lý, tranh quyền với Triệu Việt Vương. Năm 571 ông đánh Triệu Việt Vương rồi lên ngôi, gọi là Hậu Lý Nam Đế. Năm 602 quân nhà Tùy kéo sang và Vạn Xuân kết thúc; một vài sách ghi 603.",
+    "en": "Ly Phat Tu, a man of the Ly family, competed with Trieu Viet Vuong. In 571 he attacked him and took the throne, called Hau Ly Nam De. In 602 the Sui army came and Van Xuan ended; a few books say 603."
+   },
+   "source": "Wikipedia vi: Nhà Tiền Lý; Wikipedia en: Early Lý dynasty; hoc247",
+   "vocab": [
+    {
+     "en": "throne",
+     "vi": "ngai vàng"
+    },
+    {
+     "en": "to take the throne",
+     "vi": "lên ngôi"
+    }
+   ]
+  },
+  {
+   "id": "c06_legend_claw",
+   "kind": "legend",
+   "title": {
+    "vi": "Vuốt rồng thần",
+    "en": "The magic dragon claw"
+   },
+   "body": {
+    "vi": "Truyền thuyết kể rằng thần Chử Đồng Tử cho Triệu Quang Phục vuốt rồng gắn lên mũ để đánh thắng giặc. Đây là chuyện dân gian, không có bằng chứng sử học chắc chắn.",
+    "en": "A legend says the spirit Chu Dong Tu gave Trieu Quang Phuc a dragon claw to fix on his helmet and beat the enemy. This is a folk story with no firm historical evidence."
+   },
+   "source": "Wikipedia vi: Nhà Tiền Lý (nêu là truyền thuyết); văn hóa dân gian",
+   "vocab": [
+    {
+     "en": "legend",
+     "vi": "truyền thuyết"
+    },
+    {
+     "en": "helmet",
+     "vi": "mũ trận"
+    }
+   ]
+  },
+  {
+   "id": "c06_fiction_say",
+   "kind": "fiction",
+   "title": {
+    "vi": "Sậy, cậu bé ven đầm",
+    "en": "Say, the marsh boy"
+   },
+   "body": {
+    "vi": "Sậy là nhân vật do trò chơi tạo ra để đồng hành cùng người chơi. Sậy không có trong sử sách. Mọi lời thoại của Sậy và các trận đánh trong game đều là hư cấu.",
+    "en": "Say is a character created by the game to accompany the player. Say is not in the history books. All of Say's lines and the battles in the game are fiction."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "guide",
+     "vi": "người dẫn đường"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q06_01",
+   "topic": "ep06_lynamde",
+   "q": {
+    "vi": "Ai xưng đế năm 544 và đặt tên nước là Vạn Xuân?",
+    "en": "Who proclaimed himself emperor in 544 and named the state Van Xuan?"
+   },
+   "choices": [
+    {
+     "vi": "Lý Bí (Lý Nam Đế)",
+     "en": "Ly Bi (Ly Nam De)"
+    },
+    {
+     "vi": "Triệu Quang Phục",
+     "en": "Trieu Quang Phuc"
+    },
+    {
+     "vi": "Khúc Thừa Dụ",
+     "en": "Khuc Thua Du"
+    },
+    {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Lý Bí xưng đế năm 544, sau này thường được gọi là Lý Nam Đế.",
+    "en": "Ly Bi proclaimed himself emperor in 544 and is usually called Ly Nam De."
+   }
+  },
+  {
+   "id": "q06_02",
+   "topic": "ep06_lynamde",
+   "q": {
+    "vi": "Tên nước 'Vạn Xuân' có nghĩa là gì?",
+    "en": "What does the name 'Van Xuan' mean?"
+   },
+   "choices": [
+    {
+     "vi": "Nước của muôn thuyền",
+     "en": "Land of countless boats"
+    },
+    {
+     "vi": "Đất lúa vàng",
+     "en": "Land of golden rice"
+    },
+    {
+     "vi": "Muôn mùa xuân, mong nước bền lâu",
+     "en": "Ten thousand springs, a hope that the state would last"
+    },
+    {
+     "vi": "Thành cao",
+     "en": "The high citadel"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Tên nước thể hiện mong ước đất nước tồn tại lâu dài.",
+    "en": "The name expresses the hope that the country would endure."
+   }
+  },
+  {
+   "id": "q06_03",
+   "topic": "ep06_lynamde",
+   "q": {
+    "vi": "Ai chỉ huy kháng chiến và lập căn cứ ở đầm Dạ Trạch?",
+    "en": "Who led the resistance from a base in the Da Trach marsh?"
+   },
+   "choices": [
+    {
+     "vi": "Lý Phật Tử",
+     "en": "Ly Phat Tu"
+    },
+    {
+     "vi": "Triệu Quang Phục",
+     "en": "Trieu Quang Phuc"
+    },
+    {
+     "vi": "Trần Bá Tiên",
+     "en": "Tran Ba Tien"
+    },
+    {
+     "vi": "Phùng Hưng",
+     "en": "Phung Hung"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Triệu Quang Phục nhận quân từ Lý Nam Đế và đánh du kích ở Dạ Trạch.",
+    "en": "Trieu Quang Phuc took over the army from Ly Nam De and fought a guerrilla war at Da Trach."
+   }
+  },
+  {
+   "id": "q06_04",
+   "topic": "ep06_lynamde",
+   "q": {
+    "vi": "Quân của Triệu Quang Phục đánh du kích ở Dạ Trạch theo cách nào?",
+    "en": "How did Trieu Quang Phuc's troops fight at Da Trach?"
+   },
+   "choices": [
+    {
+     "vi": "Ban ngày ẩn náu, ban đêm dùng thuyền nhỏ đánh úp doanh trại địch",
+     "en": "They hid by day and raided enemy camps by night in small boats"
+    },
+    {
+     "vi": "Đóng cọc trên sông",
+     "en": "They planted stakes in the river"
+    },
+    {
+     "vi": "Dùng voi chiến",
+     "en": "They used war elephants"
+    },
+    {
+     "vi": "Đắp thành đá cao",
+     "en": "They built tall stone walls"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Đầm lầy nhiều lau sậy giúp quân ta ẩn náu.",
+    "en": "The reed-filled marsh helped our troops hide."
+   }
+  },
+  {
+   "id": "q06_05",
+   "topic": "ep06_lynamde",
+   "q": {
+    "vi": "Tướng nhà Lương nào bị Triệu Quang Phục đánh bại khoảng năm 550?",
+    "en": "Which Liang general did Trieu Quang Phuc defeat around 550?"
+   },
+   "choices": [
+    {
+     "vi": "Tiêu Tư",
+     "en": "Tieu Tu"
+    },
+    {
+     "vi": "Hầu Nhân Bảo",
+     "en": "Hou Renbao"
+    },
+    {
+     "vi": "Mã Viện",
+     "en": "Ma Yuan"
+    },
+    {
+     "vi": "Dương Sàn",
+     "en": "Duong San"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Hầu Nhân Bảo là tướng nhà Tống, Mã Viện là tướng nhà Hán, thuộc thời kỳ khác.",
+    "en": "Hou Renbao was a Song general and Ma Yuan a Han general, from other periods."
+   }
+  },
+  {
+   "id": "q06_06",
+   "topic": "ep06_lynamde",
+   "q": {
+    "vi": "Năm 571, ai đánh Triệu Việt Vương rồi lên ngôi, gọi là Hậu Lý Nam Đế?",
+    "en": "In 571, who attacked Trieu Viet Vuong and took the throne as Hau Ly Nam De?"
+   },
+   "choices": [
+    {
+     "vi": "Đinh Bộ Lĩnh",
+     "en": "Dinh Bo Linh"
+    },
+    {
+     "vi": "Lý Phật Tử",
+     "en": "Ly Phat Tu"
+    },
+    {
+     "vi": "Lê Hoàn",
+     "en": "Le Hoan"
+    },
+    {
+     "vi": "Lý Công Uẩn",
+     "en": "Ly Cong Uan"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Lý Phật Tử là người họ Lý; sử gọi ông là Hậu Lý Nam Đế để phân biệt với Lý Bí.",
+    "en": "Ly Phat Tu was of the Ly family; history calls him Hau Ly Nam De to tell him apart from Ly Bi."
+   }
+  },
+  {
+   "id": "q06_07",
+   "topic": "ep06_lynamde",
+   "q": {
+    "vi": "Vạn Xuân kết thúc vào năm nào khi quân nhà Tùy kéo sang?",
+    "en": "In which year did Van Xuan end when the Sui army arrived?"
+   },
+   "choices": [
+    {
+     "vi": "Năm 938",
+     "en": "In 938"
+    },
+    {
+     "vi": "Năm 40",
+     "en": "In 40"
+    },
+    {
+     "vi": "Năm 602",
+     "en": "In 602"
+    },
+    {
+     "vi": "Năm 1010",
+     "en": "In 1010"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Một vài sách ghi 603, nhưng phần lớn ghi 602.",
+    "en": "A few books say 603, but most say 602."
+   }
+  },
+  {
+   "id": "q06_08",
+   "topic": "ep06_lynamde",
+   "q": {
+    "vi": "'Guerrilla' trong tiếng Việt là gì?",
+    "en": "What is 'guerrilla' in Vietnamese?"
+   },
+   "choices": [
+    {
+     "vi": "Du kích",
+     "en": "Hit-and-run fighting by small groups"
+    },
+    {
+     "vi": "Hòa bình",
+     "en": "Peace"
+    },
+    {
+     "vi": "Cung điện",
+     "en": "Palace"
+    },
+    {
+     "vi": "Lễ hội",
+     "en": "Festival"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Du kích là cách đánh bằng các toán nhỏ, bất ngờ, như ở Dạ Trạch.",
+    "en": "Guerrilla fighting uses small, surprise attacks, like at Da Trach."
+   }
+  }
+ ]
+}

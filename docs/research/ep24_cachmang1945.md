@@ -1,0 +1,18 @@
+# ep24 - Cách mạng tháng Tám & Tuyên ngôn Độc lập 2/9/1945
+
+## Verified key facts
+- Japan surrendered to the Allies mid-August 1945; Viet Minh-led General Uprising ran about 15 days (13–28 Aug 1945). Sources: https://vanban.chinhphu.vn/giai-doan-1945-1954-khang-chien-va-kien-quoc/i-tu-uy-ban-dan-toc-giai-phong-den-chinh-phu-lam-thoi-nuoc-viet-nam-dan-chu-cong-hoa-10001588 ; https://en.wikipedia.org/wiki/August_Revolution (via search) ; https://thuonghieucongluan.com.vn/ngay-22-8-1945-song-cach-mang-cuon-cuon-nhieu-tinh-dong-loat-gianh-chinh-quyen-a276396.html ; https://vi.wikipedia.org/wiki/C%C3%A1ch_m%E1%BA%A1ng_th%C3%A1ng_T%C3%A1m
+- Hanoi 19/8, Huế 23/8, Saigon & the South 25/8. Sources: Tây Ninh propaganda outline "80 năm Cách mạng tháng Tám thành công (19/8/1945)" https://binhminh.tayninh.gov.vn/tin-tuc-su-kien/de-cuong-tuyen-truyen-ky-niem-80-nam-cach-mang-thang-tam-thanh-cong-19-8-1945-19-8-2025-va-quoc--1015220 ; https://nhandan.vn/ocop/ngay-2381945-co-do-hue-gianh-chinh-quyen-ve-tay-nhan-dan-post902065.html ; https://giaoduc.net.vn/gdvn-post161062.gd
+- Bảo Đại abdication ceremony 30/8/1945 at Ngọ Môn, Huế. Sources: https://nhandan.vn/nhat-ky-cach-mang-thang-tam/ ; https://giaoduc.net.vn/gdvn-post161042.gd ; https://special.nhandan.vn/sukienvuabaodaithoaivi_chinhquyenvetaynhandan/index.html
+- 2 September 1945, 14:00, Ba Đình Square, Hà Nội: Hồ Chí Minh reads the Declaration; Provisional Government presented; flag raised; Tiến quân ca played; DRVN proclaimed. Sources: https://nhandan.vn/special/tuyenngondoclap_ynghia/index.html ; https://www.qdnd.vn/tu-lieu-ho-so/ngay-nay-nam-xua/ngay-2-9-1945-bac-ho-doc-tuyen-ngon-doc-lap-704315 ; https://vi.wikipedia.org/wiki/Tuy%C3%AAn_ng%C3%B4n_%C4%91%E1%BB%99c_l%E1%BA%ADp_(Vi%E1%BB%87t_Nam_D%C3%A2n_ch%E1%BB%A7_C%E1%BB%99ng_h%C3%B2a) ; https://en.wikipedia.org/wiki/Declaration_of_independence_of_the_Democratic_Republic_of_Vietnam
+- Quoted words (verified): opening "Tất cả mọi người đều sinh ra có quyền bình đẳng" (https://nhandan.vn/special/tuyenngondoclap_ynghia/index.html ; discussed in https://vov.vn/chinh-tri/tuyen-ngon-doc-lap-tu-quyen-con-nguoi-den-quyen-dan-toc-424715.vov and https://tapchitoaan.vn/tuyen-ngon-doc-lap-su-ke-thua-phat-trien-nhung-gia-tri-tu-tuong-tien-bo-cua-thoi-dai7052.html ) and "Nước Việt Nam có quyền hưởng tự do và độc lập" (nhandan.vn and vi.wikipedia.org both give this exact phrase). Declaration draws on the 1776 US Declaration and the French Declaration of the Rights of Man and of the Citizen.
+- Flag/anthem confirmed as national symbols by the National Assembly on 2/7/1976: https://chinhphu.vn/giai-doan-1976-1985-dat-nuoc-thong-nhat-xay-dung-va-bao-ve-to-quoc-xhcn/i-chinh-phu-nhiem-ky-quoc-hoi-khoa-vi-1976-1981-2892
+- 2/9 is the National Day: https://en.wikipedia.org/wiki/National_Day_(Vietnam)
+
+## Disputed / uncertain (omitted or labelled)
+- Date of Bảo Đại's abdication edict (25 vs 28 Aug) vs ceremony 30 Aug: game uses the ceremony date and notes the difference.
+- Crowd size at Ba Đình ("thousands" vs "hàng chục vạn"): card kind "legend"; game says "very large crowd".
+- The last full sentence of the Declaration: the two sources differ in tiny wording ("sự thật"/"sự thực"; "tự do độc lập"/"tự do và độc lập"). Only the shared phrase "Nước Việt Nam có quyền hưởng tự do và độc lập" is quoted.
+- French declaration date (1789 vs 1791 in the Declaration's own text): year omitted for the French document.
+- Role of foreign advisers in drafting (OSS claim in one source): omitted.
+- Fiction: Mai; the whirlwind level is a metaphor. No quotes are attributed to any historical figure other than the verified Declaration lines.

@@ -1,0 +1,742 @@
+{
+ "id": "ep25_dienbienphu1954",
+ "status": "draft",
+ "era": {
+  "vi": "Thời hiện đại",
+  "en": "The Modern Era"
+ },
+ "year": {
+  "vi": "13/3 – 7/5/1954",
+  "en": "13 March - 7 May 1954"
+ },
+ "title": {
+  "vi": "Điện Biên Phủ 1954",
+  "en": "Dien Bien Phu, 1954"
+ },
+ "blurb": {
+  "vi": "Chiến dịch Điện Biên Phủ (13/3 – 7/5/1954) và Hiệp định Giơ-ne-vơ (tháng 7/1954). Hãy cùng hiểu sức mạnh của chiến lược, lòng dũng cảm và vai trò của hàng chục vạn dân công đã gánh gạo, đạn qua núi rừng.",
+  "en": "The Dien Bien Phu campaign (13 March - 7 May 1954) and the Geneva Accords (July 1954). Discover the power of strategy, courage, and the role of hundreds of thousands of civilian porters who carried food and ammunition through the mountains."
+ },
+ "objective": {
+  "vi": "Mở đường cho đoàn dân công và chiếm cứ điểm Đồi A1!",
+  "en": "Open the way for the porters and take the Hill A1 strongpoint!"
+ },
+ "art": {
+  "bg": "ep25_dienbienphu1954_bg",
+  "card": "ep25_dienbienphu1954_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "boss",
+  "modifier": "fog",
+  "faction_color": "#3b5b8c",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 1,
+    "heavy": 1
+   },
+   {
+    "light": 3,
+    "archer": 3,
+    "heavy": 2
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 3
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Cứ điểm Đồi A1",
+    "en": "Hill A1 strongpoint"
+   },
+   "hp": 700,
+   "escort": {
+    "light": 2,
+    "heavy": 1
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep25_dienbienphu1954_b1",
+   "who": "ong_su",
+   "unlock": [
+    "c25_background",
+    "c25_giap"
+   ],
+   "text": {
+    "vi": "Năm 1954, cuộc kháng chiến chống thực dân Pháp bước vào giai đoạn quyết định. Quân Pháp lập tập đoàn cứ điểm ở thung lũng Điện Biên. Đại tướng Võ Nguyên Giáp chỉ huy chiến dịch phía Việt Nam.",
+    "en": "In 1954 the resistance war against French colonial rule entered a decisive stage. French forces built a fortified base in the Dien Bien valley. General Vo Nguyen Giap commanded the campaign on the Vietnamese side."
+   }
+  },
+  {
+   "art": "ep25_dienbienphu1954_b2",
+   "who": "ong_su",
+   "unlock": [
+    "c25_strategy"
+   ],
+   "text": {
+    "vi": "Bộ chỉ huy quyết định đổi cách đánh, từ đánh nhanh thắng nhanh sang đánh chắc tiến chắc. Bộ đội đào hào bao vây và kéo pháo vào các sườn núi.",
+    "en": "The command decided to change tactics, from fast attack to steady, sure advance. Soldiers dug trenches around the base and hauled artillery onto mountain slopes."
+   }
+  },
+  {
+   "art": "ep25_dienbienphu1954_b3",
+   "who": "ong_su",
+   "unlock": [
+    "c25_dancong",
+    "c25_bicycle"
+   ],
+   "text": {
+    "vi": "Phía sau mặt trận, hàng chục vạn dân công thuộc nhiều dân tộc gánh gạo, đạn, thuốc qua núi rừng. Hơn 20 nghìn chiếc xe đạp thồ chở hàng trăm ki-lô-gam mỗi xe.",
+    "en": "Behind the front, hundreds of thousands of civilian porters from many ethnic groups carried rice, ammunition and medicine through mountains and forest. More than 20,000 cargo bicycles carried hundreds of kilograms each."
+   }
+  },
+  {
+   "art": "ep25_dienbienphu1954_b4",
+   "who": "hanh_dancong",
+   "unlock": [
+    "c25_hanh_fiction"
+   ],
+   "text": {
+    "vi": "Em là Hạnh, đi dân công hỏa tuyến. Đường núi dốc, trời mưa, nhưng chúng em thay nhau đẩy xe, gạo và thuốc nhất định phải tới nơi!",
+    "en": "I am Hanh, a front-line porter. The mountain road is steep and it rains, but we take turns pushing, and the rice and medicine must get through!"
+   }
+  },
+  {
+   "art": "ep25_dienbienphu1954_b5",
+   "who": "ong_su",
+   "text": {
+    "vi": "Chiến dịch mở màn ngày 13 tháng 3 năm 1954. Hai bên đều chịu nhiều mất mát. Nhiệm vụ của em: mở đường cho đoàn dân công và chiếm cứ điểm Đồi A1.",
+    "en": "The campaign opened on 13 March 1954. Both sides suffered heavy losses. Your mission: open the way for the porters and take the Hill A1 strongpoint."
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep25_dienbienphu1954_b6",
+   "who": "ong_su",
+   "unlock": [
+    "c25_victory"
+   ],
+   "text": {
+    "vi": "Ngày 7/5/1954, các cứ điểm cuối cùng, trong đó có đồi A1, bị chiếm. Lúc 17 giờ 30, chỉ huy De Castries cùng bộ tham mưu bị bắt. Chiến dịch kéo dài khoảng 56 ngày đêm.",
+    "en": "On 7 May 1954 the last strongpoints, including Hill A1, were taken. At 5:30 pm commander De Castries and his staff were captured. The campaign lasted about 56 days and nights."
+   }
+  },
+  {
+   "art": "ep25_dienbienphu1954_b7",
+   "who": "ong_su",
+   "unlock": [
+    "c25_geneva"
+   ],
+   "text": {
+    "vi": "Hội nghị Giơ-ne-vơ họp từ 26/4 đến 21/7/1954. Hiệp định được ký ngày 20–21/7, chấm dứt chiến sự ở Đông Dương; Pháp công nhận độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Việt Nam.",
+    "en": "The Geneva Conference met from 26 April to 21 July 1954. The accords were signed on 20-21 July, ending hostilities in Indochina; France recognised Viet Nam's independence, sovereignty, unity and territorial integrity."
+   }
+  },
+  {
+   "art": "ep25_dienbienphu1954_b8",
+   "who": "ong_su",
+   "unlock": [
+    "c25_17th"
+   ],
+   "text": {
+    "vi": "Vĩ tuyến 17, dọc sông Bến Hải, được chọn làm giới tuyến quân sự tạm thời, không phải biên giới chính trị. Tổng tuyển cử dự kiến vào tháng 7/1956.",
+    "en": "The 17th parallel, along the Ben Hai River, became a provisional military demarcation line, not a political border. Nationwide elections were planned for July 1956."
+   }
+  },
+  {
+   "art": "ep25_dienbienphu1954_b9",
+   "who": "ong_su",
+   "unlock": [
+    "c25_election"
+   ],
+   "text": {
+    "vi": "Chiến thắng đến sau nhiều hy sinh của cả hai phía và của rất nhiều người dân. Cuộc tổng tuyển cử dự kiến đã không diễn ra, và câu chuyện của đất nước còn tiếp tục ở màn sau.",
+    "en": "Victory came after many sacrifices on both sides and by very many civilians. The planned elections did not take place, and the country's story continues in the next episode."
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Chiến dịch Điện Biên Phủ diễn ra từ 13/3 đến 7/5/1954, do Đại tướng Võ Nguyên Giáp chỉ huy phía Việt Nam; khoảng 56 ngày đêm.",
+   "en": "The Dien Bien Phu campaign ran from 13 March to 7 May 1954 under General Vo Nguyen Giap on the Vietnamese side; about 56 days and nights."
+  },
+  {
+   "vi": "Quyết định đổi cách đánh sang đánh chắc tiến chắc là then chốt của chiến thắng.",
+   "en": "The decision to change to a steady, sure advance was a key to the victory."
+  },
+  {
+   "vi": "Hàng chục vạn dân công và hơn 20 nghìn xe đạp thồ đã chuyển lương thực, đạn dược ra mặt trận.",
+   "en": "Hundreds of thousands of porters and more than 20,000 cargo bicycles carried food and ammunition to the front."
+  },
+  {
+   "vi": "Hiệp định Giơ-ne-vơ (tháng 7/1954) chấm dứt chiến sự, lập giới tuyến quân sự tạm thời ở vĩ tuyến 17. Nhân vật Hạnh là hư cấu.",
+   "en": "The Geneva Accords (July 1954) ended hostilities and set a provisional military line at the 17th parallel. The character Hanh is fiction."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Sương mù che tầm nhìn, hãy đi cùng đoàn dân công.",
+   "en": "Fog hides your view, stay close to the porter convoy."
+  },
+  {
+   "vi": "Dọn lính hộ tống trước khi lao vào cứ điểm.",
+   "en": "Clear the escorts before rushing the strongpoint."
+  },
+  {
+   "vi": "Bắn từ xa vào lính cung, dùng đòn mạnh với lính hạng nặng.",
+   "en": "Shoot the archers from afar and use strong attacks on heavy troops."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "hanh_dancong",
+    "name": {
+     "vi": "Hạnh",
+     "en": "Hanh"
+    },
+    "text": {
+     "vi": "Đoàn xe đạp sắp qua đèo, giữ đường cho chúng em nhé!",
+     "en": "The bicycle convoy is about to cross the pass, keep the road open for us!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Đồi A1 ở ngay phía trước. Bình tĩnh và tiến chắc từng bước.",
+     "en": "Hill A1 is just ahead. Stay calm and advance steadily, step by step."
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "hanh_dancong",
+    "name": {
+     "vi": "Hạnh",
+     "en": "Hanh"
+    },
+    "text": {
+     "vi": "Sắp xong rồi! Cố lên!",
+     "en": "Almost done! Keep going!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Ngọn cờ đã tung bay trên đồi A1. Em đã làm rất tốt!",
+     "en": "The flag now flies over Hill A1. You did very well!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Cứ điểm cuối cùng đã bị chiếm, chiến dịch kết thúc.",
+    "en": "The last strongpoint is taken and the campaign is over."
+   },
+   "codex": "c25_victory"
+  }
+ },
+ "codex": [
+  {
+   "id": "c25_background",
+   "kind": "true",
+   "title": {
+    "vi": "Điện Biên Phủ 1954",
+    "en": "Dien Bien Phu, 1954"
+   },
+   "body": {
+    "vi": "Chiến dịch Điện Biên Phủ diễn ra từ 13/3 đến 7/5/1954 ở tỉnh Điện Biên ngày nay. Phía Pháp có một tập đoàn cứ điểm do Christian de Castries chỉ huy. Chiến thắng thúc đẩy Hội nghị Giơ-ne-vơ.",
+    "en": "The Dien Bien Phu campaign ran from 13 March to 7 May 1954 in today's Dien Bien province. The French side had a fortified base commanded by Christian de Castries. The victory pushed the Geneva Conference forward."
+   },
+   "source": "Wikipedia tiếng Việt: Chiến dịch Điện Biên Phủ; Wikipedia: Battle of Dien Bien Phu",
+   "vocab": [
+    {
+     "en": "campaign",
+     "vi": "chiến dịch"
+    },
+    {
+     "en": "valley",
+     "vi": "thung lũng"
+    }
+   ]
+  },
+  {
+   "id": "c25_giap",
+   "kind": "true",
+   "title": {
+    "vi": "Đại tướng Võ Nguyên Giáp",
+    "en": "General Vo Nguyen Giap"
+   },
+   "body": {
+    "vi": "Võ Nguyên Giáp là Tổng tư lệnh Quân đội nhân dân Việt Nam, giữ cương vị chỉ huy và Bí thư Đảng ủy mặt trận trong chiến dịch Điện Biên Phủ.",
+    "en": "Vo Nguyen Giap was the commander-in-chief of the Vietnam People's Army and served as commander and party secretary of the front during the Dien Bien Phu campaign."
+   },
+   "source": "Wikipedia tiếng Việt: Chiến dịch Điện Biên Phủ; nhandan.vn (megastory Điện Biên Phủ)",
+   "vocab": [
+    {
+     "en": "commander",
+     "vi": "chỉ huy"
+    },
+    {
+     "en": "general",
+     "vi": "đại tướng"
+    }
+   ]
+  },
+  {
+   "id": "c25_strategy",
+   "kind": "true",
+   "title": {
+    "vi": "Đánh chắc, tiến chắc",
+    "en": "Steady, sure advance"
+   },
+   "body": {
+    "vi": "Bộ chỉ huy chuyển từ phương châm đánh nhanh thắng nhanh sang đánh chắc tiến chắc. Bộ đội đào hào bao vây, kéo pháo vào núi. Nhiều nguồn coi đây là quyết định then chốt.",
+    "en": "The command moved from a fast-attack approach to a steady, sure advance. Soldiers dug encircling trenches and hauled artillery into the mountains. Many sources see this as the key decision."
+   },
+   "source": "baonghean.vn; hatinh.gov.vn (Điện Biên Phủ - Trận đánh của thế giới); nhandan.vn",
+   "vocab": [
+    {
+     "en": "strategy",
+     "vi": "chiến lược"
+    },
+    {
+     "en": "trench",
+     "vi": "chiến hào"
+    }
+   ]
+  },
+  {
+   "id": "c25_dancong",
+   "kind": "true",
+   "title": {
+    "vi": "Dân công hỏa tuyến",
+    "en": "Front-line civilian porters"
+   },
+   "body": {
+    "vi": "Hàng chục vạn dân công từ Tây Bắc, Việt Bắc và nhiều vùng khác vận chuyển lương thực, đạn dược. Một thống kê ghi 261.451 người; các nguồn khác tính theo lượt người nên con số khác nhau.",
+    "en": "Hundreds of thousands of porters from the Northwest, Viet Bac and other regions carried food and ammunition. One count gives 261,451 people; other sources count trips, so the numbers differ."
+   },
+   "source": "Wikipedia tiếng Việt: Chiến dịch Điện Biên Phủ; vietnamnet.vn; dantri.com.vn",
+   "vocab": [
+    {
+     "en": "porter",
+     "vi": "người khuân vác, dân công"
+    },
+    {
+     "en": "supplies",
+     "vi": "hàng tiếp tế"
+    }
+   ]
+  },
+  {
+   "id": "c25_bicycle",
+   "kind": "true",
+   "title": {
+    "vi": "Xe đạp thồ",
+    "en": "Cargo bicycles"
+   },
+   "body": {
+    "vi": "Hơn 20 nghìn xe đạp thồ được dùng để chở hàng. Xe được gia cố bằng tre và gỗ, một chiếc có thể chở hàng trăm ki-lô-gam, nhiều nhất khoảng 200 kg theo một số nguồn.",
+    "en": "More than 20,000 cargo bicycles were used. They were reinforced with bamboo and wood, and one could carry hundreds of kilograms, up to about 200 kg according to some sources."
+   },
+   "source": "vov.vn; hanoionline.vn; vietnamnet.vn; Wikipedia: Battle of Dien Bien Phu",
+   "vocab": [
+    {
+     "en": "bicycle",
+     "vi": "xe đạp"
+    },
+    {
+     "en": "to carry",
+     "vi": "chở, mang"
+    }
+   ]
+  },
+  {
+   "id": "c25_victory",
+   "kind": "true",
+   "title": {
+    "vi": "Ngày 7/5/1954",
+    "en": "7 May 1954"
+   },
+   "body": {
+    "vi": "Ngày 7/5/1954 các cứ điểm cuối cùng bị chiếm. Lúc 17 giờ 30, De Castries và bộ tham mưu bị bắt. Chiến dịch kéo dài khoảng 55–56 ngày đêm tùy cách tính. Cả hai bên đều chịu nhiều tổn thất.",
+    "en": "On 7 May 1954 the last strongpoints were taken. At 5:30 pm De Castries and his staff were captured. The campaign lasted about 55-56 days depending on how you count. Both sides suffered heavy losses."
+   },
+   "source": "vietnamplus.vn (Ngày 7/5/1954); en.nhandan.vn; Wikipedia: Battle of Dien Bien Phu; bacninh.gov.vn",
+   "vocab": [
+    {
+     "en": "to capture",
+     "vi": "bắt giữ"
+    },
+    {
+     "en": "loss",
+     "vi": "tổn thất"
+    }
+   ]
+  },
+  {
+   "id": "c25_geneva",
+   "kind": "true",
+   "title": {
+    "vi": "Hiệp định Giơ-ne-vơ",
+    "en": "The Geneva Accords"
+   },
+   "body": {
+    "vi": "Hội nghị Giơ-ne-vơ họp từ 26/4 đến 21/7/1954. Hiệp định về Việt Nam được ký ngày 20/7, Tuyên bố cuối cùng ngày 21/7; sách giáo khoa thường ghi 21/7. Pháp công nhận độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ Việt Nam.",
+    "en": "The Geneva Conference ran from 26 April to 21 July 1954. The agreement on Viet Nam was signed on 20 July and the Final Declaration on 21 July; textbooks usually give 21 July. France recognised Viet Nam's independence, sovereignty, unity and territorial integrity."
+   },
+   "source": "Wikipedia: 1954 Geneva Conference; nhandan.vn (Hiệp định Geneva); chinhphu.vn; Britannica: Geneva Accords",
+   "vocab": [
+    {
+     "en": "accords",
+     "vi": "hiệp định"
+    },
+    {
+     "en": "sovereignty",
+     "vi": "chủ quyền"
+    }
+   ]
+  },
+  {
+   "id": "c25_17th",
+   "kind": "true",
+   "title": {
+    "vi": "Vĩ tuyến 17",
+    "en": "The 17th parallel"
+   },
+   "body": {
+    "vi": "Hiệp định lập giới tuyến quân sự tạm thời ở vĩ tuyến 17, dọc sông Bến Hải, cùng một khu phi quân sự. Văn kiện nhấn mạnh đây không phải biên giới chính trị hay lãnh thổ.",
+    "en": "The accords set a provisional military demarcation line at the 17th parallel along the Ben Hai River, with a demilitarised zone. The documents stress it was not a political or territorial border."
+   },
+   "source": "nhandan.vn; luatminhkhue.vn; Wikipedia: 1954 Geneva Conference",
+   "vocab": [
+    {
+     "en": "provisional",
+     "vi": "tạm thời"
+    },
+    {
+     "en": "border",
+     "vi": "biên giới"
+    }
+   ]
+  },
+  {
+   "id": "c25_election",
+   "kind": "legend",
+   "title": {
+    "vi": "Tổng tuyển cử 1956",
+    "en": "The planned 1956 elections"
+   },
+   "body": {
+    "vi": "Hiệp định dự kiến tổng tuyển cử vào tháng 7/1956. Cuộc tổng tuyển cử đó không diễn ra. Các bên và các nhà sử học giải thích lý do khác nhau, nên game chỉ nêu sự việc.",
+    "en": "The accords planned nationwide elections for July 1956. Those elections did not take place. The parties and historians explain the reasons differently, so the game only states the fact."
+   },
+   "source": "Wikipedia: 1954 Geneva Conference; jurist.org; alphahistory.com (Geneva Accords)",
+   "vocab": [
+    {
+     "en": "election",
+     "vi": "cuộc bầu cử"
+    },
+    {
+     "en": "to explain",
+     "vi": "giải thích"
+    }
+   ]
+  },
+  {
+   "id": "c25_hanh_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Hạnh, cô dân công",
+    "en": "Hanh, the porter"
+   },
+   "body": {
+    "vi": "Hạnh là nhân vật do trò chơi tạo ra để tượng trưng cho những người dân công. Hạnh không có trong sử sách, các lời thoại của Hạnh là hư cấu.",
+    "en": "Hanh is a character created by the game to represent the porters. She is not in the history books, and her lines are fiction."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "to represent",
+     "vi": "tượng trưng cho"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q25_01",
+   "topic": "ep25_dienbienphu1954",
+   "q": {
+    "vi": "Chiến dịch Điện Biên Phủ diễn ra trong khoảng thời gian nào?",
+    "en": "When did the Dien Bien Phu campaign take place?"
+   },
+   "choices": [
+    {
+     "vi": "Từ 1/9 đến 2/9/1945",
+     "en": "From 1 to 2 September 1945"
+    },
+    {
+     "vi": "Từ 13/3 đến 7/5/1954",
+     "en": "From 13 March to 7 May 1954"
+    },
+    {
+     "vi": "Từ 26/4 đến 30/4/1975",
+     "en": "From 26 to 30 April 1975"
+    },
+    {
+     "vi": "Từ 5/6/1862 đến 6/6/1884",
+     "en": "From 5 June 1862 to 6 June 1884"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Chiến dịch kéo dài khoảng 56 ngày đêm.",
+    "en": "The campaign lasted about 56 days and nights."
+   }
+  },
+  {
+   "id": "q25_02",
+   "topic": "ep25_dienbienphu1954",
+   "q": {
+    "vi": "Ai là người chỉ huy chiến dịch Điện Biên Phủ phía Việt Nam?",
+    "en": "Who commanded the Dien Bien Phu campaign on the Vietnamese side?"
+   },
+   "choices": [
+    {
+     "vi": "Đại tướng Võ Nguyên Giáp",
+     "en": "General Vo Nguyen Giap"
+    },
+    {
+     "vi": "Nguyễn Tri Phương",
+     "en": "Nguyen Tri Phuong"
+    },
+    {
+     "vi": "Phan Đình Phùng",
+     "en": "Phan Dinh Phung"
+    },
+    {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Ông là Tổng tư lệnh Quân đội nhân dân Việt Nam.",
+    "en": "He was commander-in-chief of the Vietnam People's Army."
+   }
+  },
+  {
+   "id": "q25_03",
+   "topic": "ep25_dienbienphu1954",
+   "q": {
+    "vi": "Quyết định then chốt về cách đánh trong chiến dịch là gì?",
+    "en": "What was the key decision about tactics in the campaign?"
+   },
+   "choices": [
+    {
+     "vi": "Bỏ cuộc và rút lui",
+     "en": "Giving up and withdrawing"
+    },
+    {
+     "vi": "Chỉ đánh vào ban ngày",
+     "en": "Fighting only in the daytime"
+    },
+    {
+     "vi": "Chuyển từ đánh nhanh thắng nhanh sang đánh chắc tiến chắc",
+     "en": "Changing from a fast attack to a steady, sure advance"
+    },
+    {
+     "vi": "Chờ viện binh từ nước ngoài",
+     "en": "Waiting for reinforcements from abroad"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Bộ đội đào hào bao vây và kéo pháo vào núi.",
+    "en": "Soldiers dug trenches around the base and hauled artillery into the mountains."
+   }
+  },
+  {
+   "id": "q25_04",
+   "topic": "ep25_dienbienphu1954",
+   "q": {
+    "vi": "Dân công hỏa tuyến đóng vai trò gì trong chiến dịch?",
+    "en": "What role did the front-line porters play in the campaign?"
+   },
+   "choices": [
+    {
+     "vi": "Chỉ huy các trận đánh",
+     "en": "Commanding the battles"
+    },
+    {
+     "vi": "Ký hiệp định ở Giơ-ne-vơ",
+     "en": "Signing the Geneva accords"
+    },
+    {
+     "vi": "Xây thành Huế",
+     "en": "Building Hue citadel"
+    },
+    {
+     "vi": "Vận chuyển lương thực, đạn dược, thuốc men ra mặt trận",
+     "en": "Carrying food, ammunition and medicine to the front"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Hàng chục vạn dân công đã vượt núi rừng để tiếp tế cho mặt trận.",
+    "en": "Hundreds of thousands of porters crossed mountains and forests to supply the front."
+   }
+  },
+  {
+   "id": "q25_05",
+   "topic": "ep25_dienbienphu1954",
+   "q": {
+    "vi": "Phương tiện nào được gia cố bằng tre, gỗ để chở hàng trăm ki-lô-gam hàng hóa?",
+    "en": "Which vehicle was reinforced with bamboo and wood to carry hundreds of kilograms?"
+   },
+   "choices": [
+    {
+     "vi": "Máy bay",
+     "en": "The aeroplane"
+    },
+    {
+     "vi": "Xe đạp thồ",
+     "en": "The cargo bicycle"
+    },
+    {
+     "vi": "Tàu hỏa",
+     "en": "The train"
+    },
+    {
+     "vi": "Xe tăng",
+     "en": "The tank"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Có hơn 20 nghìn xe đạp thồ tham gia vận chuyển.",
+    "en": "More than 20,000 cargo bicycles took part in the transport."
+   }
+  },
+  {
+   "id": "q25_06",
+   "topic": "ep25_dienbienphu1954",
+   "q": {
+    "vi": "Theo Hiệp định Giơ-ne-vơ, vĩ tuyến 17 là gì?",
+    "en": "According to the Geneva Accords, what was the 17th parallel?"
+   },
+   "choices": [
+    {
+     "vi": "Giới tuyến quân sự tạm thời, không phải biên giới chính trị",
+     "en": "A provisional military line, not a political border"
+    },
+    {
+     "vi": "Biên giới quốc gia vĩnh viễn",
+     "en": "A permanent national border"
+    },
+    {
+     "vi": "Tên một dòng sông",
+     "en": "The name of a river"
+    },
+    {
+     "vi": "Ranh giới giữa hai làng",
+     "en": "A boundary between two villages"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Giới tuyến chạy dọc sông Bến Hải.",
+    "en": "The line ran along the Ben Hai River."
+   }
+  },
+  {
+   "id": "q25_07",
+   "topic": "ep25_dienbienphu1954",
+   "q": {
+    "vi": "'Porter' trong tiếng Việt là gì?",
+    "en": "What is 'porter' in Vietnamese?"
+   },
+   "choices": [
+    {
+     "vi": "Thợ làm thuyền",
+     "en": "A boat builder"
+    },
+    {
+     "vi": "Người dạy học",
+     "en": "A teacher"
+    },
+    {
+     "vi": "Người khuân vác, người gánh hàng (dân công)",
+     "en": "A person who carries loads (dan cong)"
+    },
+    {
+     "vi": "Nhà thơ",
+     "en": "A poet"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Porter mang hàng đi qua những quãng đường dài.",
+    "en": "A porter carries goods over long distances."
+   }
+  },
+  {
+   "id": "q25_08",
+   "topic": "ep25_dienbienphu1954",
+   "q": {
+    "vi": "'Campaign' trong 'chiến dịch Điện Biên Phủ' có nghĩa là gì?",
+    "en": "What does 'campaign' mean in 'the Dien Bien Phu campaign'?"
+   },
+   "choices": [
+    {
+     "vi": "Một loại thuyền",
+     "en": "A type of boat"
+    },
+    {
+     "vi": "Một chuỗi hoạt động có kế hoạch nhằm đạt một mục tiêu",
+     "en": "A planned series of actions to reach a goal"
+    },
+    {
+     "vi": "Một bài hát",
+     "en": "A song"
+    },
+    {
+     "vi": "Một bữa ăn",
+     "en": "A meal"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Chiến dịch Điện Biên Phủ kéo dài từ 13/3 đến 7/5/1954.",
+    "en": "The Dien Bien Phu campaign lasted from 13 March to 7 May 1954."
+   }
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+extends Control
+
+var args: Dictionary = {}
+
+
+func _ready() -> void:
+	var content := UI.page(self, Loc.t("settings_title"), str(args.get("back", "menu")))
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content.add_child(sc)
+	var vb := VBoxContainer.new()
+	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vb.add_theme_constant_override("separation", 12)
+	var pn := UI.panel(vb)
+	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(pn)
+	# language
+	var lr := HBoxContainer.new()
+	lr.add_theme_constant_override("separation", 10)
+	lr.add_child(UI.label(Loc.t("set_language"), 22))
+	for l in ["vi", "en"]:
+		var b := UI.button(l.to_upper(), func():
+			Loc.set_language(l)
+			Save.set_v("lang", l)
+			Fx.goto("settings", args), Vector2(80, 46))
+		b.disabled = Loc.lang == l
+		lr.add_child(b)
+	vb.add_child(lr)
+	vb.add_child(_check(Loc.t("set_bilingual"), "bilingual", func(v): Loc.bilingual = v))
+	vb.add_child(_slider(Loc.t("set_music"), "music", func(): Sfx.refresh_volume()))
+	vb.add_child(_slider(Loc.t("set_sfx"), "sfx", func(): pass))
+	vb.add_child(_check(Loc.t("set_voice"), "voice"))
+	vb.add_child(_check(Loc.t("set_shake"), "shake"))
+	vb.add_child(_check(Loc.t("set_assist"), "assist"))
+	vb.add_child(_check(Loc.t("set_touch"), "touch"))
+	vb.add_child(_check(Loc.t("set_ai"), "ai_enabled", func(_v): Tutor.check()))
+	var pr := HBoxContainer.new()
+	pr.add_theme_constant_override("separation", 10)
+	pr.add_child(UI.label(Loc.t("set_proxy"), 20))
+	var le := LineEdit.new()
+	le.text = str(Save.get_v("proxy_url"))
+	le.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	le.text_changed.connect(func(t): Save.set_v("proxy_url", t.strip_edges()))
+	pr.add_child(le)
+	pr.add_child(UI.button(Loc.t("btn_test"), func():
+		Tutor.check()
+		await get_tree().create_timer(1.2).timeout
+		Fx.main.toast(Loc.t("tutor_online") if Tutor.online else Loc.t("tutor_offline")), Vector2(120, 46)))
+	vb.add_child(pr)
+	var nr := HBoxContainer.new()
+	nr.add_theme_constant_override("separation", 10)
+	nr.add_child(UI.label(Loc.t("set_nick"), 20))
+	var ne := LineEdit.new()
+	ne.text = str(Save.get_v("nickname"))
+	ne.placeholder_text = Loc.t("set_nick_hint")
+	ne.max_length = 20
+	ne.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ne.text_changed.connect(func(t): Save.set_v("nickname", t.strip_edges()))
+	nr.add_child(ne)
+	nr.add_child(UI.label(Loc.t("set_class"), 20))
+	var ce := LineEdit.new()
+	ce.text = str(Save.get_v("class_code"))
+	ce.placeholder_text = "A1-2026"
+	ce.max_length = 12
+	ce.custom_minimum_size = Vector2(160, 0)
+	ce.text_changed.connect(func(t): Save.set_v("class_code", t.strip_edges()))
+	nr.add_child(ce)
+	vb.add_child(nr)
+	vb.add_child(UI.label(Loc.t("privacy_note"), 16, Color(UI.INK, 0.65)))
+	vb.add_child(UI.button(Loc.t("btn_reset"), func():
+		Save.reset_all()
+		Fx.main.toast(Loc.t("reset_done"))
+		Fx.goto("menu"), Vector2(260, 46)))
+
+
+func _check(text: String, key: String, extra: Callable = Callable()) -> CheckButton:
+	var c := CheckButton.new()
+	c.text = text
+	c.button_pressed = bool(Save.get_v(key, false))
+	c.add_theme_font_size_override("font_size", 22)
+	c.toggled.connect(func(v):
+		Save.set_v(key, v)
+		if extra.is_valid():
+			extra.call(v))
+	return c
+
+
+func _slider(text: String, key: String, extra: Callable) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 12)
+	var l := UI.label(text, 22)
+	l.custom_minimum_size = Vector2(220, 0)
+	h.add_child(l)
+	var s := HSlider.new()
+	s.min_value = 0.0
+	s.max_value = 1.0
+	s.step = 0.05
+	s.value = float(Save.get_v(key, 0.5))
+	s.custom_minimum_size = Vector2(320, 30)
+	s.value_changed.connect(func(v):
+		Save.set_v(key, v)
+		extra.call())
+	h.add_child(s)
+	return h

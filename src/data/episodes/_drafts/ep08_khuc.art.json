@@ -1,0 +1,22 @@
+{
+ "bg": "Top-down view of an old Vietnamese walled citadel courtyard arena with a stone gate, packed earth ground, banners on the walls, a few trees outside, warm olive and brown tones, no people",
+ "card": "Wide scene of a local chieftain's procession entering the gate of a river-town citadel while townspeople cheer and wave green banners",
+ "beats": {
+  "ep08_khuc_b1": "An old walled river-town of the 10th century with an aged foreign banner drooping on the wall, misty fields around it",
+  "ep08_khuc_b2": "A local village chieftain in a plain robe walking through the open gate of a citadel followed by cheering townspeople",
+  "ep08_khuc_b3": "A messenger on horseback carrying a rolled scroll with a ribbon toward a seated governor in a hall, no readable writing",
+  "ep08_khuc_b4": "A cheerful potter's child with clay pots by a pond near a citadel wall, village rooftops in the background",
+  "ep08_khuc_b5": "A thoughtful young governor in a council hall surrounded by officials looking at rolls of paper, simple wooden furniture",
+  "ep08_khuc_b6": "Guards on a citadel wall at dusk watching dark figures with torches far away in the fields",
+  "ep08_khuc_b7": "Village officials writing in ledgers at a village gate while farmers bring rice, a map of districts on the wall, peaceful scene",
+  "ep08_khuc_b8": "A governor being led away by foreign soldiers through a gate while townspeople watch sadly, non-violent",
+  "ep08_khuc_b9": "A staircase made of stones, each step labelled with a symbol rather than text, climbing toward a bright sunrise",
+  "ep08_khuc_b10": "A far-off army marching on a dusty road at sunrise toward a river-town, banners fluttering, hopeful mood"
+ },
+ "portraits": {
+  "mit": "Portrait of a cheerful Vietnamese potter's child of about 11 with a clay-smudged cheek and a simple tunic, pottery behind him",
+  "khuc_thua_du": "Portrait of an elderly dignified Vietnamese chieftain of the early 10th century in a simple robe and cloth cap, wise gentle face",
+  "khuc_hao": "Portrait of a calm middle-aged Vietnamese governor of the early 10th century in an official robe, thoughtful expression",
+  "thu_linh_cuop": "Portrait of a rough fictional bandit chief with a headscarf and a scruffy beard, scowling but cartoonish, no weapons shown"
+ }
+}
