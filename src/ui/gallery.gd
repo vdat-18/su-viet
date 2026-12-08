@@ -33,6 +33,7 @@ var _press := Vector2.ZERO
 
 
 func _ready() -> void:
+	add_to_group("voice_listeners")
 	var content := UI.page(self, Loc.t("gallery_title"), str(args.get("back", "explore")))
 	content.add_theme_constant_override("separation", 8)
 	_items = INDEX.build()
@@ -277,6 +278,15 @@ func _step(d: int) -> void:
 		_show(list[pos])
 
 
+## Web: voice.pck arrived while this screen was open (see core/voicepack.gd).
+func voice_ready() -> void:
+	var fresh: Array = INDEX.build()
+	for i in mini(fresh.size(), _items.size()):
+		_items[i]["voice"] = fresh[i]["voice"]  # in place: the tiles hold these same dictionaries
+	if _overlay and _overlay.visible:
+		_read.visible = str(_items[_shown]["voice"]) != "" and Loc.lang == "vi"
+
+
 func _toggle_read() -> void:
 	if _reading:
 		Sfx.stop_voice()
@@ -323,6 +333,9 @@ func _input(event: InputEvent) -> void:
 		_step(-1)
 	elif event.is_action_pressed("ui_right"):
 		_step(1)
+	elif _read.visible and ((event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R)
+			or (event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_Y)):
+		_toggle_read()  # left / right turn the pictures, so the button needs its own key (as in the drum game)
 	else:
 		return
 	get_viewport().set_input_as_handled()

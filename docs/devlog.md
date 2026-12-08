@@ -19,3 +19,4 @@
 - Sửa lỗi web: giọng đọc gọi trước khi `voice.pck` tải xong bị câm cả phiên.
 - Sửa ngày Tết 2030 (2/2 theo lịch Việt Nam, không phải 3/2); đã tính lại cả bảng âm lịch 2026–2030.
 - Web: màn Nghe kể tự cập nhật khi giọng đọc tải xong.
+- Phòng tranh: đọc to bằng R / nút Y; cập nhật khi giọng đọc web tải xong.
