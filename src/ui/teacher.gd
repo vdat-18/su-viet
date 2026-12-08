@@ -9,7 +9,11 @@ var _status: Label
 
 func _ready() -> void:
 	var content := UI.page(self, Loc.t("teacher_title"), "menu")
-	if bool(args.get("ok", false)):
+	if OS.get_cmdline_user_args().has("--export-test"):  # dev: exercise the report export headless
+		_dashboard(content)
+		_export()
+		print("EXPORT ", _status.text)
+	elif bool(args.get("ok", false)):
 		_dashboard(content)
 	else:
 		_gate(content)
@@ -115,6 +119,28 @@ func _export() -> void:
 	if f:
 		f.store_string(JSON.stringify(report, "\t"))
 		_status.text = Loc.t("t_exported") + " " + ProjectSettings.globalize_path("user://report.json")
+	# spreadsheet-friendly copy: one row per episode, then one row per question answered
+	var c := FileAccess.open("user://report.csv", FileAccess.WRITE)
+	if c:
+		c.store_string("﻿")  # BOM so Excel reads Vietnamese correctly
+		c.store_csv_line(PackedStringArray(["type", "id", "title", "right", "wrong", "percent"]))
+		for ep in Data.episodes:
+			var q: Dictionary = (Save.get_v("quiz") as Dictionary).get(ep["id"], {"right": 0, "wrong": 0})
+			var tot := int(q["right"]) + int(q["wrong"])
+			c.store_csv_line(PackedStringArray(["episode", str(ep["id"]), Loc.pick(ep.get("title", "")), str(int(q["right"])), str(int(q["wrong"])), str(int(float(q["right"]) / float(tot) * 100.0)) if tot > 0 else ""]))
+		var per: Dictionary = {}
+		for r in Save.d["qlog"]:
+			var id := str(r["q"])
+			if not per.has(id):
+				per[id] = [0, 0]
+			per[id][0 if r["ok"] else 1] += 1
+		var text_of: Dictionary = {}
+		for qq in Data.quiz:
+			text_of[str(qq["id"])] = Loc.pick(qq.get("q", ""))
+		for id in per:
+			var t := int(per[id][0]) + int(per[id][1])
+			c.store_csv_line(PackedStringArray(["question", id, str(text_of.get(id, "")), str(per[id][0]), str(per[id][1]), str(int(float(per[id][0]) / float(t) * 100.0))]))
+		_status.text += "  +  report.csv"
 
 
 func _gen_quiz() -> void:

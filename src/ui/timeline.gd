@@ -133,19 +133,20 @@ func _select(ep: Dictionary) -> void:
 	if str(ep.get("status", "draft")) == "draft":
 		vb.add_child(UI.label(Loc.t("draft_notice"), 15, Color(UI.INK, 0.6)))
 	var btns := HBoxContainer.new()
-	btns.add_theme_constant_override("separation", 12)
+	btns.add_theme_constant_override("separation", 6)
 	vb.add_child(btns)
 	if unlocked:
-		btns.add_child(UI.button(Loc.t("btn_story_play"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "run"}), Vector2(210, 50)))
-		btns.add_child(UI.button(Loc.t("btn_skip_story"), func(): Fx.goto("run", {"episode": ep["id"]}), Vector2(160, 50)))
+		btns.add_child(UI.button(Loc.t("btn_story_play"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "run"}), Vector2(190, 50)))
+		btns.add_child(UI.button(Loc.t("btn_skip_story"), func(): Fx.goto("run", {"episode": ep["id"]}), Vector2(140, 50)))
+		btns.add_child(UI.button(Loc.t("btn_watch"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "watch"}), Vector2(150, 50)))
 	else:
 		btns.add_child(UI.label(Loc.t("locked_hint"), 20, Color(UI.INK, 0.7), HORIZONTAL_ALIGNMENT_LEFT, false))
 	# settings: weapon and heat
 	var opts := HBoxContainer.new()
-	opts.add_theme_constant_override("separation", 10)
+	opts.add_theme_constant_override("separation", 6)
 	btns.add_child(opts)
-	opts.add_child(UI.label(Loc.t("weapon") + ":", 20, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false))
 	var ob := OptionButton.new()
+	ob.tooltip_text = Loc.t("weapon")
 	var unlocks: Array = Save.get_v("unlocks", ["cung"])
 	var idx := 0
 	var n := 0
@@ -159,10 +160,10 @@ func _select(ep: Dictionary) -> void:
 	ob.select(idx)
 	ob.item_selected.connect(func(i): Save.set_v("weapon", ob.get_item_metadata(i)))
 	opts.add_child(ob)
-	opts.add_child(UI.label(Loc.t("heat") + ":", 20, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false))
 	var hb2 := OptionButton.new()
+	hb2.tooltip_text = Loc.t("heat")
 	for h in 4:
-		hb2.add_item("%s %d" % [Loc.t("heat_level"), h], h)
+		hb2.add_item("%s %d" % [Loc.t("heat"), h], h)
 	hb2.select(int(Save.get_v("heat", 0)))
 	hb2.item_selected.connect(func(i): Save.set_v("heat", i))
 	opts.add_child(hb2)

@@ -128,5 +128,11 @@ func _finish() -> void:
 			Fx.goto("run", {"episode": _ep_id})
 		"results":
 			Fx.goto("results", args.get("results", {}))
+		"watch":  # story-only mode: intro, then outro, no battle
+			Fx.goto("story", {"episode": _ep_id, "beats": "outro", "then": "watched"})
+		"watched":
+			if not Save.episode_done(_ep_id):
+				Save.mark_done(_ep_id, 0)  # unlocks the next episode, earns no stars
+			Fx.goto("timeline")
 		_:
 			Fx.goto("timeline")

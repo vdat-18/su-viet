@@ -718,5 +718,9 @@
  "rank_4": {
   "vi": "Trạng nguyên",
   "en": "Trang nguyen (first laureate)"
+ },
+ "btn_watch": {
+  "vi": "Chỉ xem truyện",
+  "en": "Story only"
  }
 }

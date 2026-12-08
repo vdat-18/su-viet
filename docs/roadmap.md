@@ -21,6 +21,10 @@ Nguyên tắc chọn tính năng:
 | Động lực | Học vị theo số tập đã qua (Sĩ tử → Trạng nguyên) | `menu.gd` |
 | Điều khiển | Hướng dẫn 3 bước lần đầu, tự động tấn công, bộ đệm phím lướt | `run.gd`, Cài đặt |
 | Cảm giác | Tăng tốc nhạy, bóng mờ khi lướt, vòng hồi chiêu, "Né hay!", liên hoàn, vệt chém, nhân vật đứng thẳng có bóng đổ | `run.gd`, `unit.gd` |
+| Luật riêng | ep17 Bạch Đằng 1288 dùng cọc + thủy triều (đúng sử: Hưng Đạo Vương lặp lại kế Ngô Quyền) | `ep17_bachdang1288.json` |
+| Dễ tiếp cận | "Chỉ xem truyện": xem mở đầu + kết, mở tập sau, không có sao | `story.gd`, `timeline.gd` |
+| Giáo viên | Xuất `report.csv` (theo tập và theo từng câu hỏi), mở được bằng Excel | `teacher.gd` |
+| Kiểm thử | `bash tools/smoke.sh`: bot chơi cả 25 tập, báo lỗi script | chạy khoảng 40 phút |
 | Cân bằng | Màn đất liền: máu địch ×0.8, sát thương va chạm ×0.7 | bot thắng khoảng một nửa |
 
 ## B. Làm tiếp, theo thứ tự ưu tiên
@@ -31,30 +35,26 @@ Hiện 24 tập dùng chung khuôn "3 đợt + chủ tướng", nên trận Đi�
 
 | Tập | Luật riêng đề xuất | Bài học gắn với cơ chế |
 |---|---|---|
-| ep17 Bạch Đằng 1288 | Dùng lại hệ cọc + thủy triều của ep11 | Trần Hưng Đạo lặp lại kế cọc |
 | ep15 Như Nguyệt 1077 | Giữ phòng tuyến bờ nam: địch chỉ qua được ở vài bến | Phòng tuyến sông Như Nguyệt |
 | ep16 Mông–Nguyên | "Vườn không nhà trống": phá kho lương trước khi địch tới | Kế thanh dã |
 | ep18 Lam Sơn | Phục kích: nấp trong bụi, đánh khi địch vào ải | Chi Lăng – Xương Giang |
 | ep21 Quang Trung 1789 | Chạy đua thời gian: các đồn nối tiếp, có đồng hồ | Hành quân thần tốc |
 | ep25 Điện Biên Phủ | Đào hào tiến dần: chỉ an toàn khi đứng trong hào | Chiến thuật vây lấn |
 
-Cách làm: thêm trường `mode.rule` trong JSON tập, mỗi luật là một khối nhỏ trong `run.gd`. Bắt đầu bằng ep17 vì dùng lại code có sẵn. Mỗi luật cần đối chiếu `docs/research/<tập>.md` trước khi viết lời mô tả.
+Cách làm: thêm trường `mode.rule` trong JSON tập, mỗi luật là một khối nhỏ trong `run.gd`. ep17 đã xong; tiếp theo nên là ep15 (phòng tuyến) vì chỉ cần giới hạn chỗ địch xuất hiện. Mỗi luật cần đối chiếu `docs/research/<tập>.md` trước khi viết lời mô tả.
 
 ### B2. Bảo đảm chơi hết một mạch không lỗi
 
 - Chạy thử tay toàn bộ luồng: Menu → Dòng thời gian → truyện → màn chơi → câu hỏi → kết quả → tập kế.
 - Thử trên màn hình cảm ứng (nút ảo) và tay cầm.
-- Viết bài test tự động bằng bot cho cả 25 tập, báo lỗi script (hiện chạy tay từng tập).
 
 ### B3. Dễ tiếp cận cho học sinh nhỏ
 
 - Cỡ chữ lớn (tùy chọn trong Cài đặt).
 - Đọc to câu hỏi bằng giọng đọc (cần credit TTS, khoảng 200 câu).
-- Chế độ "chỉ xem truyện": bỏ qua trận đánh, vẫn mở thẻ Sử Ký.
 
 ### B4. Giáo viên và lớp học
 
-- Xuất báo cáo CSV: mỗi câu hỏi đúng/sai bao nhiêu lần, chủ đề yếu.
 - Giáo viên chọn danh sách tập cho cả lớp (mã lớp), không cần tài khoản.
 - Phiếu bài tập in được từ thẻ Sử Ký.
 
