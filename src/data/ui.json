@@ -642,5 +642,13 @@
  "review_again": {
   "vi": "Thi lại",
   "en": "Try again"
+ },
+ "perfect_dodge": {
+  "vi": "Né hay!",
+  "en": "Perfect dodge!"
+ },
+ "combo_bonus": {
+  "vi": "Liên hoàn x%d! +2 công",
+  "en": "Combo x%d! +2 merit"
  }
 }

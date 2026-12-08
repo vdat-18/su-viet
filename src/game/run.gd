@@ -58,6 +58,12 @@ var atk_cd := 0.0
 var dash_t := 0.0
 var dash_cd_t := 0.0
 var dash_dir := Vector2.ZERO
+var dash_buf := 0.0          # input buffer: a dash pressed slightly early still happens
+var dodged := false          # perfect dodge already rewarded during this dash
+var ghosts: Array = []       # dash afterimages: {p, rot, age}
+var combo := 0
+var combo_t := 0.0
+var best_combo := 0
 var stake_cd := 0.0
 var stakes_left := 8
 var run_merit := 0
@@ -546,6 +552,12 @@ func _update_player(delta: float) -> void:
 	stake_cd = maxf(0.0, stake_cd - delta)
 	dash_cd_t = maxf(0.0, dash_cd_t - delta)
 	swing_t = maxf(0.0, swing_t - delta)
+	for g in ghosts:
+		g["age"] = float(g["age"]) + delta
+	ghosts = ghosts.filter(func(g): return float(g["age"]) < 0.25)
+	combo_t = maxf(0.0, combo_t - delta)
+	if combo_t <= 0.0:
+		combo = 0
 	if float(mods["regen"]) > 0.0:
 		player.hp = minf(player.max_hp, player.hp + float(mods["regen"]) * delta)
 	var mv := _move_input()
@@ -556,10 +568,24 @@ func _update_player(delta: float) -> void:
 		player.immune_t = 0.2
 		if randf() < 0.6:
 			_particle(player.position, Color(0.8, 0.9, 1.0, 0.8), 1)
+		ghosts.append({"p": player.position, "rot": player.heading, "age": 0.0})
 	else:
-		player.vel = player.vel.lerp(mv * spd, clampf(delta * 11.0, 0.0, 1.0))
+		# snappy, frame-rate independent acceleration; stopping is quicker than starting
+		if mv.length() > 0.1:
+			player.vel = player.vel.move_toward(mv * spd, 2600.0 * delta)
+		else:
+			player.vel = player.vel.move_toward(Vector2.ZERO, 3400.0 * delta)
 		player.immune_t = maxf(0.0, player.immune_t - delta)
-		if (Input.is_action_just_pressed("dash") or (touch and touch.get("dash_pressed") == true)) and dash_cd_t <= 0.0:
+		if Input.is_action_just_pressed("dash") or (touch and touch.get("dash_pressed") == true):
+			dash_buf = 0.15
+		dash_buf = maxf(0.0, dash_buf - delta)
+		if bot and dash_cd_t <= 0.0:
+			var bn := _nearest_enemy(player.position)
+			if bn and bn.position.distance_to(player.position) < bn.radius + 70.0:
+				dash_buf = 0.15
+		if dash_buf > 0.0 and dash_cd_t <= 0.0:
+			dash_buf = 0.0
+			dodged = false
 			var dd := mv if mv.length() > 0.2 else Vector2.RIGHT.rotated(player.heading)
 			dash_dir = dd.normalized()
 			dash_t = 0.2
@@ -599,12 +625,16 @@ func _player_attack() -> void:
 		swing_dir = dir
 		Sfx.play("swing")
 		var r := 105.0 * float(mods["melee_r"])
+		var hit_any := false
 		for e in enemies.duplicate():
 			var rel: Vector2 = e.position - player.position
 			if rel.length() < r + e.radius and absf(angle_difference(dir.angle(), rel.angle())) < deg_to_rad(80.0):
 				var resist := 0.35 if e.kind == "heavy" or e.is_boss else 1.0
 				e.knock = rel.normalized() * 380.0 * resist
 				_damage_enemy(e, float(w["dmg"]) * float(mods["dmg"]))
+				hit_any = true
+		if hit_any:
+			Fx.hitstop(0.035)
 	else:
 		Sfx.play("shoot", 0.7, 1.0 if weapon == "cung" else 0.8)
 		var n := 1 + int(mods["multishot"])
@@ -878,8 +908,12 @@ func _enemy_shot(e: Unit, at: Vector2, _n: int, off: float, dmg: float, spd: flo
 
 
 func _hurt_player(dmg: float, _src: Node2D = null) -> void:
+	if dash_t > 0.0 and not dodged:
+		_perfect_dodge()
+		return
 	if player.hurt_cd > 0.0 or player.immune_t > 0.0:
 		return
+	combo = 0
 	player.hp -= dmg
 	player.hurt_cd = 0.7
 	player.flash = 1.0
@@ -889,6 +923,18 @@ func _hurt_player(dmg: float, _src: Node2D = null) -> void:
 	Sfx.play("hurt")
 	_float_text(player.position, "-%d" % int(dmg), UI.RED)
 	_particle(player.position, Color(0.9, 0.2, 0.1, 0.9), 6)
+
+
+func _perfect_dodge() -> void:
+	dodged = true
+	if bot:
+		print("BOT perfect_dodge")
+	dash_cd_t = minf(dash_cd_t, 0.35)  # reward: dash comes back sooner
+	run_merit += 1
+	_float_text(player.position + Vector2(-30, -40), Loc.t("perfect_dodge"), UI.GOLD)
+	_particle(player.position, Color(1.0, 0.9, 0.4, 1.0), 10)
+	Sfx.play("dash", 0.8, 1.4)
+	Fx.slowmo(0.35, 0.22)
 
 
 # ---------------------------------------------------------------- projectiles & damage
@@ -907,6 +953,8 @@ func _update_projs(delta: float) -> void:
 					continue
 				if p.position.distance_to(e.position) < e.radius + p.radius:
 					p.hit_ids.append(e.get_instance_id())
+					if not e.is_boss:
+						e.knock += p.vel.normalized() * (60.0 if e.kind == "heavy" else 150.0)
 					_damage_enemy(e, p.dmg)
 					if p.pierce <= 0:
 						p.life = 0.0
@@ -931,12 +979,23 @@ func _damage_enemy(e: Unit, dmg: float) -> void:
 		_first_event("first_armor")
 	e.hp -= d
 	e.flash = 1.0
+	_add_combo()
 	Sfx.play("hit", 0.7)
 	Fx.shake(2.0 if not e.is_boss else 1.5)
 	_float_text(e.position + Vector2(randf_range(-10, 10), -e.radius), str(int(d)), UI.PAPER if not e.is_stuck() else UI.GOLD)
 	_particle(e.position, Color(1.0, 0.95, 0.8, 0.9), 3)
 	if e.hp <= 0.0:
 		_kill(e)
+
+
+func _add_combo() -> void:
+	combo += 1
+	combo_t = 1.8
+	best_combo = maxi(best_combo, combo)
+	if combo % 10 == 0:
+		run_merit += 2
+		_float_text(player.position + Vector2(-40, -60), Loc.t("combo_bonus") % combo, UI.GOLD)
+		Sfx.play("upgrade", 0.6, 1.3)
 
 
 func _kill(e: Unit) -> void:
@@ -1108,9 +1167,35 @@ func _draw() -> void:
 				pts.append(Vector2(xx, y + sin(xx * 0.02 + tt * 1.4 + i) * 6.0))
 			draw_polyline(pts, Color(1, 1, 1, 0.10), 3.0)
 	# melee swing arc
+	# dash afterimages (drawn under the units)
+	if is_instance_valid(player) and player.tex:
+		var t: Texture2D = player.tex
+		var sc := player.tex_h / float(t.get_height())
+		var sz := Vector2(t.get_width(), t.get_height()) * sc
+		for g in ghosts:
+			if land:
+				draw_set_transform(g["p"], 0.0, Vector2(player.face, 1.0))
+			else:
+				draw_set_transform(g["p"], float(g["rot"]) + PI * 0.5, Vector2.ONE)
+			draw_texture_rect(t, Rect2(-sz * 0.5, sz), false, Color(0.6, 0.85, 1.0, 0.45 * (1.0 - float(g["age"]) / 0.25)))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	# dash cooldown ring under the player
+	if is_instance_valid(player) and dash_cd_t > 0.0:
+		var full := 1.1 * float(mods["dash_cd"])
+		var frac := 1.0 - clampf(dash_cd_t / full, 0.0, 1.0)
+		draw_arc(player.position, player.radius + 14.0, -PI * 0.5, -PI * 0.5 + TAU * frac, 32, Color(0.7, 0.9, 1.0, 0.55), 4.0)
+	# melee swing: a filled, fading crescent
 	if swing_t > 0.0 and is_instance_valid(player):
 		var a := swing_dir.angle()
-		draw_arc(player.position, 105.0 * float(mods["melee_r"]), a - deg_to_rad(80), a + deg_to_rad(80), 20, Color(1, 1, 1, swing_t * 4.0), 8.0)
+		var r := 105.0 * float(mods["melee_r"])
+		var k := swing_t / 0.18
+		var pts := PackedVector2Array()
+		for i in 17:
+			pts.append(player.position + Vector2.from_angle(a - deg_to_rad(80) + deg_to_rad(160) * i / 16.0) * r)
+		for i in range(16, -1, -1):
+			pts.append(player.position + Vector2.from_angle(a - deg_to_rad(80) + deg_to_rad(160) * i / 16.0) * r * 0.55)
+		draw_colored_polygon(pts, Color(1.0, 0.95, 0.8, 0.35 * k))
+		draw_arc(player.position, r, a - deg_to_rad(80), a + deg_to_rad(80), 20, Color(1, 1, 1, k), 6.0)
 
 
 func draw_overlay(o: Node2D) -> void:
@@ -1147,6 +1232,12 @@ func draw_overlay(o: Node2D) -> void:
 		for i in 6:
 			var r := 330.0 + i * 70.0
 			o.draw_arc(player.position, r, 0.0, TAU, 48, Color(0.1, 0.1, 0.15, 0.10 + i * 0.07), 70.0)
+	if combo >= 3 and is_instance_valid(player):
+		var cp := player.position + Vector2(-34, player.radius + 42)
+		var ctext := "x%d" % combo
+		var cs := 22 + mini(combo, 30) / 2
+		o.draw_string_outline(f, cp, ctext, HORIZONTAL_ALIGNMENT_LEFT, -1, cs, 6, Color(0.1, 0.05, 0.02, minf(1.0, combo_t)))
+		o.draw_string(f, cp, ctext, HORIZONTAL_ALIGNMENT_LEFT, -1, cs, Color(1.0, 0.82, 0.3, minf(1.0, combo_t)))
 	if hurt_flash > 0.0:
 		o.draw_rect(Rect2(-20, -20, W + 40, H + 40), Color(0.8, 0.1, 0.05, hurt_flash * 0.25))
 
@@ -1475,6 +1566,7 @@ func _end_run(win: bool) -> void:
 	if state == "end":
 		return
 	if bot:
+		print("BOT best_combo=", best_combo)
 		print("BOT END win=%s kills=%d stuck_kills=%d merit=%d t=%.0f" % [win, kills, stuck_kills, run_merit, time_total])
 	state = "end"
 	Engine.time_scale = Fx.base_ts

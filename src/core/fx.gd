@@ -42,6 +42,15 @@ func hitstop(seconds: float) -> void:
 	Engine.time_scale = base_ts
 
 
+## Short slow motion (e.g. a perfect dodge). Uses real time so it always ends.
+func slowmo(scale: float, seconds: float) -> void:
+	if Engine.time_scale < base_ts * 0.5:
+		return
+	Engine.time_scale = base_ts * scale
+	await get_tree().create_timer(seconds, true, false, true).timeout
+	Engine.time_scale = base_ts
+
+
 func shake(amount: float) -> void:
 	if Save.get_v("shake", true):
 		shake_amount = maxf(shake_amount, amount)

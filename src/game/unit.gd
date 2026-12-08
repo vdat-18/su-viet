@@ -32,6 +32,7 @@ var charge_dir := Vector2.ZERO
 var spawn_t := 0.0
 var fog_alpha := 1.0
 var retreating := false
+var face := 1.0                # land sprites: 1 = facing right, -1 = facing left
 var armor := 0.0               # damage reduction while NOT stuck on a stake
 
 
@@ -54,7 +55,17 @@ func _draw() -> void:
 	var tilt := 0.0
 	if is_stuck():
 		tilt = sin(Time.get_ticks_msec() * 0.03) * 0.06
-	draw_set_transform(Vector2.ZERO, rot + tilt, Vector2.ONE)
+	if land and tex:
+		# soft ground shadow so the character does not float
+		draw_set_transform(Vector2(0, tex_h * 0.46), 0.0, Vector2(1.0, 0.32))
+		draw_circle(Vector2.ZERO, tex_h * 0.3, Color(0.1, 0.06, 0.02, 0.28 * a))
+		# standing character art: keep it upright, face left/right, and bob while walking
+		if absf(cos(heading)) > 0.15:
+			face = -1.0 if cos(heading) < 0.0 else 1.0
+		var bob := absf(sin(Time.get_ticks_msec() * 0.014)) * 4.0 if vel.length() > 25.0 else 0.0
+		draw_set_transform(Vector2(0, -bob), tilt, Vector2(face, 1.0))
+	else:
+		draw_set_transform(Vector2.ZERO, rot + tilt, Vector2.ONE)
 	if tex:
 		var s := tex_h / float(tex.get_height())
 		var sz := Vector2(tex.get_width(), tex.get_height()) * s
