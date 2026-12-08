@@ -1,6 +1,6 @@
 {
 	"sd_title": {"vi": "Tìm điểm khác", "en": "Spot the Difference"},
-	"sd_intro": {"vi": "Hai bức tranh có 5 chỗ khác nhau. Chạm vào chỗ khác ở bức nào cũng được.", "en": "The two pictures differ in 5 places. Tap a difference on either one."},
+	"sd_intro": {"vi": "Hai bức tranh có 5 chỗ khác nhau. Chạm vào chỗ khác ở bức nào cũng được (hoặc dùng phím mũi tên và Enter).", "en": "The two pictures differ in 5 places. Tap a difference on either one (or use arrows and Enter)."},
 	"sd_hint": {"vi": "Gợi ý", "en": "Hint"},
 	"sd_new": {"vi": "Tranh khác", "en": "New picture"},
 	"sd_found": {"vi": "Đúng rồi! Tìm tiếp nhé.", "en": "Yes! Keep looking."},

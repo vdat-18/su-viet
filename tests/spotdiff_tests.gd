@@ -147,6 +147,22 @@ func t_screen() -> Array:
 	if s._count.text != "5/5" or s._caption.get_child_count() != 2 or not s._hint_btn.disabled:
 		e.append("finish state " + s._count.text)
 	s.new_game()
+	var pic: Control = s._pics[1]
+	var send := func(action: String):
+		var ev := InputEventKey.new()
+		ev.pressed = true
+		ev.keycode = {"ui_left": KEY_LEFT, "ui_right": KEY_RIGHT, "ui_accept": KEY_ENTER}[action]
+		pic._gui_input(ev)
+	send.call("ui_accept")
+	var mid: Vector2 = pic.cursor
+	send.call("ui_right")
+	if mid.x < 0 or pic.cursor.x <= mid.x or s._pics[0].cursor != pic.cursor:
+		e.append("keyboard aim does not move")
+	pic.aim(s._centre(0))
+	send.call("ui_accept")
+	if s._found.size() != 1:
+		e.append("keyboard accept does not mark")
+	s.new_game()
 	if s._count.text != "0/5" or s._caption.get_child_count() != 0:
 		e.append("new game not reset")
 	s.free()

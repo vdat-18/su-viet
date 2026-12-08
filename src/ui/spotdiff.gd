@@ -9,6 +9,7 @@ const Gallery := preload("res://src/core/gallery_index.gd")
 const PIC_W := 592           # on-screen width of one picture; the art is scaled to this before editing
 const MIN_HIT := 44.0        # smallest tap radius in logical pixels (about 48 px across on a 844x390 phone)
 const HIT_SLACK := 1.25
+const STEP := 24.0           # image pixels per arrow press, under the smallest hit radius
 
 
 ## One picture with the markers drawn on top. Positions are in image pixels.
@@ -19,9 +20,11 @@ class Pic:
 	var marks: Array = []        # {pos, r, n}
 	var hint: Dictionary = {}    # {pos, r}
 	var miss := Vector2(-1, -1)
+	var cursor := Vector2(-1, -1)  # keyboard / gamepad aim; hidden until an arrow or accept is pressed
 
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_STOP
+		focus_exited.connect(func(): aim(Vector2(-1, -1)))
 		resized.connect(queue_redraw)
 
 	## Where the picture sits inside the control (aspect kept).
@@ -32,7 +35,38 @@ class Pic:
 		var k := minf(size.x / s.x, size.y / s.y)
 		return Rect2((size - s * k) * 0.5, s * k)
 
+	signal aimed(at: Vector2)
+
+	func aim(at: Vector2) -> void:
+		aimed.emit(at)
+
+	## Arrows move the aim, accept taps it; at an edge the arrow is left alone so focus can move on.
+	func _key(ev: InputEvent) -> void:
+		if tex == null:
+			return
+		var dir := Vector2.ZERO
+		for a: Array in [["ui_left", Vector2.LEFT], ["ui_right", Vector2.RIGHT], ["ui_up", Vector2.UP], ["ui_down", Vector2.DOWN]]:
+			if ev.is_action_pressed(a[0], true):
+				dir = a[1]
+		var accept := ev.is_action_pressed("ui_accept")
+		if dir == Vector2.ZERO and not accept:
+			return
+		var s := tex.get_size()
+		if cursor.x < 0:
+			aim(s * 0.5)
+		elif accept:
+			tapped.emit(cursor)
+		else:
+			var to := (cursor + dir * STEP).clamp(Vector2.ZERO, s)
+			if to == cursor:
+				return
+			aim(to)
+		accept_event()
+
 	func _gui_input(ev: InputEvent) -> void:  # touch arrives as an emulated mouse click
+		if ev is InputEventKey or ev is InputEventJoypadButton or ev is InputEventJoypadMotion:
+			_key(ev)
+			return
 		var m := ev as InputEventMouseButton
 		if m and m.pressed and m.button_index == MOUSE_BUTTON_LEFT and area().has_point(m.position):
 			accept_event()
@@ -63,6 +97,12 @@ class Pic:
 			var p: Vector2 = a.position + miss * k
 			draw_arc(p, 12.0, 0.0, TAU, 24, Color(UI.INK, 0.8), 5.0, true)
 			draw_arc(p, 12.0, 0.0, TAU, 24, Color(UI.PAPER, 0.9), 2.0, true)
+		if cursor.x >= 0:
+			var p: Vector2 = a.position + cursor * k
+			for pass_: Array in [[UI.INK, 7.0], [UI.PAPER, 3.0]]:
+				draw_arc(p, 18.0, 0.0, TAU, 32, pass_[0], pass_[1], true)
+				for d: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+					draw_line(p + d * 10.0, p + d * 28.0, pass_[0], pass_[1])
 
 
 var args: Dictionary = {}
@@ -105,6 +145,11 @@ func _ready() -> void:
 		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		p.custom_minimum_size = Vector2(0, PIC_W * 2.0 / 3.0)
 		p.tapped.connect(tap)
+		p.focus_mode = Control.FOCUS_ALL
+		p.aimed.connect(func(at: Vector2):  # the aim shows on both pictures, like the marks
+			for q in _pics:
+				q.cursor = at
+				q.queue_redraw())
 		row.add_child(p)
 		_pics.append(p)
 
@@ -174,6 +219,9 @@ func new_game(first: bool = false) -> void:
 	_spots = []
 	_found = []
 	_hinted = -1
+	for p in _pics:
+		p.miss = Vector2(-1, -1)
+		p.cursor = Vector2(-1, -1)
 	for ch in _caption.get_children():
 		_caption.remove_child(ch)
 		ch.queue_free()
