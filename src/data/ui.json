@@ -248,8 +248,8 @@
   "en": "The water drops and big ships get caught. Finish them!"
  },
  "hint_waves": {
-  "vi": "WASD di chuyển, chuột bắn, Space lướt.",
-  "en": "WASD move, mouse to shoot, Space to dash."
+  "vi": "Chuột đánh · Space lướt · 1 2 3 ra lệnh",
+  "en": "Mouse attack · Space dash · 1 2 3 orders"
  },
  "hint_water_high": {
   "vi": "Nước cao quá, không cắm được!",
@@ -734,5 +734,49 @@
  "line_intro": {
   "vi": "Giặc không đánh em mà tìm cách vượt sông! Chặn chúng trước khi chạm lũy tre ở bờ nam (phía dưới).",
   "en": "The enemy is not after you: they want to cross the river! Stop them before they reach the bamboo rampart on the south bank (bottom)."
+ },
+ "cmd_follow": {
+  "vi": "Theo ta",
+  "en": "Follow"
+ },
+ "cmd_hold": {
+  "vi": "Giữ trận",
+  "en": "Hold"
+ },
+ "cmd_charge": {
+  "vi": "Xung phong",
+  "en": "Charge"
+ },
+ "hud_allies": {
+  "vi": "Quân ta",
+  "en": "Our troops"
+ },
+ "hud_morale": {
+  "vi": "Sĩ khí địch",
+  "en": "Enemy morale"
+ },
+ "ambush": {
+  "vi": "Phục kích!",
+  "en": "Ambush!"
+ },
+ "enemy_from": {
+  "vi": "Quân địch tiến vào từ phía %s!",
+  "en": "Enemy troops coming from the %s!"
+ },
+ "dir_n": {
+  "vi": "Bắc",
+  "en": "north"
+ },
+ "dir_s": {
+  "vi": "Nam",
+  "en": "south"
+ },
+ "dir_e": {
+  "vi": "Đông",
+  "en": "east"
+ },
+ "dir_w": {
+  "vi": "Tây",
+  "en": "west"
  }
 }

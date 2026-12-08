@@ -12,7 +12,12 @@ Nguyên tắc chọn tính năng:
 
 | Nhóm | Tính năng | Ghi chú |
 |---|---|---|
-| Nội dung | 25 tập theo dòng thời gian, mỗi tập có truyện, Sử Ký, câu hỏi, giọng đọc tiếng Việt | Bản nháp AI, chưa có giáo viên duyệt |
+| Nội dung | 30 tập theo dòng thời gian (thêm 931 Dương Đình Nghệ, nhà Hồ 1400–1407, Trịnh–Nguyễn, 1930–1931, 1954–1973), mỗi tập có truyện, Sử Ký, câu hỏi, giọng đọc | Bản nháp AI, chưa có giáo viên duyệt; ghi chú nguồn ở `docs/research/` |
+| Trận đánh | Bản đồ lớn hơn màn hình, camera đi theo, bản đồ nhỏ, mũi tên báo địch ngoài màn, báo hướng địch tiến vào | `run.gd` |
+| Trận đánh | Quân ta đi theo, ra lệnh 1 Theo ta / 2 Giữ trận / 3 Xung phong | `army.gd` |
+| Trận đánh | Địch tiến theo tốp có chỉ huy cầm cờ; hạ chỉ huy hoặc chủ tướng thì địch tháo chạy (sĩ khí) | `squads.gd` |
+| Trận đánh | Địa hình: rừng/lau sậy để nấp và phục kích (sát thương ×2), đầm lầy làm chậm, tường/rào chắn tên, ải hẹp | `terrain.gd`, `src/data/maps.json` |
+| Luật riêng | ep15 Như Nguyệt: giữ phòng tuyến bờ nam, địch vượt qua thì mất điểm phòng tuyến | `run.gd` (`mode.rule = "line"`) |
 | Học | Câu hỏi giữa các đợt, hỏi lại câu sai (lặp lại ngắt quãng) | `run.gd` |
 | Học | Cuộn sử liệu nhặt trong màn, liệt kê lại ở màn kết quả | `run.gd`, `results.gd` |
 | Học | Ôn tập "Thi Hương" 10 câu, ưu tiên câu từng sai | `review.gd` |

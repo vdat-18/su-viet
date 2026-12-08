@@ -28,6 +28,13 @@ Các tập được viết bởi AI từ tìm kiếm web (chủ yếu Wikipedia 
 - ep26: giọng trung lập quanh "Tổng thống Dương Văn Minh" và tên gọi 30/4 — cần người đọc duyệt.
 - ep27: thẻ "Đổi Mới bắt đầu từ đâu?" chỉ từ tóm tắt học thuật; chưa có phần đời sống hằng ngày.
 
+- ep10 (931 Dương Đình Nghệ): tên tướng Nam Hán "Trần Bảo" làm trùm; mốc 931; ghi chú ở `docs/research/ep10_duongdinhnghe931.md`.
+- ep17b (nhà Hồ 1400–1407): câu nói của Hồ Nguyên Trừng chỉ kiểm qua trích dẫn thứ cấp — **đối chiếu Toàn thư bản in**; số quân (215.000 theo sử gia hiện đại / 800.000 theo Toàn thư, ghi là có thể phóng đại); ngày trận Đa Bang 19 hay 20-1-1407; "thợ giỏi bị bắt sang Trung Quốc" chỉ từ Wikipedia; trang UNESCO thành nhà Hồ không đọc được (403).
+- ep19b (Trịnh–Nguyễn 1627–1672): lời khuyên "Hoành Sơn nhất đái" là truyền thuyết (đã gắn nhãn); năm kết thúc 1672 (vài sách nước ngoài ghi 1673); đánh giá nhà Mạc nêu cả hai cách nhìn; Nam tiến nêu người Chăm, Khmer sống ở đó trước; chiều dài Lũy Thầy và người dựng Chùa Cầu ghi "sách chép khác nhau".
+- ep23b (1930–1931): ngày thành lập Đảng (6/1–7/2, 3/2 được chọn năm 1960) — đã có thẻ giải thích; câu "Không thành công cũng thành nhân" không tìm được nguồn gốc, không đặt vào miệng Nguyễn Thái Học; số người chết 12/9/1930 (217 hay 140–200) chỉ để trong thẻ "còn tranh cãi"; người đứng đầu VNQDĐ (SGK: Nguyễn Thái Học; en.wiki: Nguyễn Khắc Nhu là chủ tịch từ 1928).
+- ep25b (1954–1973): số B-52 bị bắn rơi (34 theo phía Việt Nam / 15 theo phía Mỹ) — đã ghi cả hai; nhân vật "Hạnh dân công" là hư cấu.
+- Địa hình trong trận (`src/data/maps.json`): chỉ là địa hình để chơi, không phải bản đồ lịch sử; nếu tập nào vẽ ải, đồn, hào thì đối chiếu với lời kể trong tập.
+
 ## Quy tắc đã áp dụng
 Nhân vật lịch sử không có lời thoại bịa; chỉ Ông Sử và nhân vật hư cấu (có thẻ Codex nhãn "hư cấu") nói chuyện. Con số quân số/thương vong bị bỏ khi không chắc.
 Trùm là nhân vật lịch sử trong màn chơi chỉ là **trừu tượng gameplay** (đã ghi trong outro/Codex ở các tập liên quan).

@@ -29,6 +29,17 @@ var fog := false
 var defend := false
 var line_rule := false       # mode.rule == "line": enemies try to cross a rampart on the left (ep15 Nhu Nguyet)
 var line_hp := 10
+var WW := 1280.0              # world size: land and river battles are bigger than the screen and the camera follows the hero
+var WH := 720.0
+var cam: Camera2D
+var army = null               # army.gd: allied troops the player commands (follow / hold / charge)
+var terrain = null            # terrain.gd: forests, marsh, walls, chokepoints
+var squads = null             # squads.gd: enemy squads, officers, morale and rout
+var group_id := 0
+var _wave_size := 0
+var ambush_cd := 0.0
+var hud_cmd: Array = []
+var hud_allies: Label
 const LINE_Y := 500.0         # the south-bank rampart in the level art
 
 var state := "intro"
@@ -142,6 +153,36 @@ class Stake extends Node2D:
 			draw_circle(Vector2(0, -22), 7.0, Color(1.0, 0.5, 0.1, 0.7 * vis))
 
 
+class Minimap extends Control:
+	## small map of the whole battlefield (only when the world is bigger than the screen)
+	var run: Node2D
+
+	func _process(_d: float) -> void:
+		queue_redraw()
+
+	func _draw() -> void:
+		var sz := size
+		var k := Vector2(sz.x / run.WW, sz.y / run.WH)
+		draw_rect(Rect2(Vector2.ZERO, sz), Color(0.95, 0.88, 0.7, 0.78))
+		draw_rect(Rect2(Vector2.ZERO, sz), Color(0.23, 0.14, 0.09), false, 2.0)
+		if run.cam:
+			var c: Vector2 = run.cam.get_screen_center_position()
+			draw_rect(Rect2((c - Vector2(640, 360)) * k, Vector2(1280, 720) * k), Color(0.23, 0.14, 0.09, 0.7), false, 1.5)
+		if run.target and run.target.hp > 0.0:
+			draw_rect(Rect2(run.target.position * k - Vector2(5, 5), Vector2(10, 10)), Color(0.2, 0.35, 0.8))
+		for sc in run.scrolls:
+			draw_circle(sc["p"] * k, 3.5, Color(0.95, 0.7, 0.1))
+		if run.army:
+			for a in run.army.allies:
+				if is_instance_valid(a):
+					draw_circle(a.position * k, 2.5, Color(0.15, 0.6, 0.2))
+		for e in run.enemies:
+			if is_instance_valid(e):
+				draw_circle(e.position * k, 6.0 if e.is_boss else 3.0, Color(0.8, 0.1, 0.08))
+		draw_circle(run.player.position * k, 4.5, Color(0.95, 0.75, 0.1))
+		draw_arc(run.player.position * k, 4.5, 0.0, TAU, 12, Color(0.2, 0.1, 0.05), 1.5)
+
+
 class Overlay extends Node2D:
 	var run: Node2D
 
@@ -171,13 +212,27 @@ func _ready() -> void:
 		weapon = "cung"
 	stakes_left = _stake_cap()
 	Save.set_v("runs", int(Save.get_v("runs", 0)) + 1)
+	if not tide_mode and not line_rule:
+		WW = 2240.0
+		WH = 1260.0 if land else H
+	_setup_inputs()
 
+	terrain = _module("res://src/game/terrain.gd")
+	if terrain:
+		terrain.set("run", self)
+		add_child(terrain)
+		terrain.setup(self, ep, Vector2(WW, WH))
 	layer_stakes = Node2D.new()
 	add_child(layer_stakes)
 	layer_units = Node2D.new()
 	add_child(layer_units)
 	layer_proj = Node2D.new()
 	add_child(layer_proj)
+	squads = _module("res://src/game/squads.gd")
+	if squads:
+		squads.set("run", self)
+		add_child(squads)
+		squads.setup(self)
 	var ov := Overlay.new()
 	ov.run = self
 	overlay = ov
@@ -185,6 +240,21 @@ func _ready() -> void:
 	_make_player()
 	if defend:
 		_make_target()
+	army = _module("res://src/game/army.gd")
+	if army:
+		army.set("run", self)
+		add_child(army)
+		army.setup(self, int(mode.get("army", 6 if land else 4)))
+	cam = Camera2D.new()
+	cam.limit_left = 0
+	cam.limit_top = 0
+	cam.limit_right = int(WW)
+	cam.limit_bottom = int(WH)
+	cam.position_smoothing_enabled = true
+	cam.position_smoothing_speed = 7.0
+	cam.position = player.position
+	add_child(cam)
+	cam.make_current()
 	_build_hud()
 	Sfx.music("battle")
 	state = "intro"
@@ -192,6 +262,38 @@ func _ready() -> void:
 	get_tree().create_timer(2.6).timeout.connect(func():
 		if state == "intro":
 			_begin_cycle())
+
+
+func _module(path: String):
+	if not ResourceLoader.exists(path):
+		return null
+	var scr = load(path)
+	if scr == null or not scr.can_instantiate():
+		return null
+	return scr.new()
+
+
+func _setup_inputs() -> void:
+	for pair in [["cmd_follow", KEY_1], ["cmd_hold", KEY_2], ["cmd_charge", KEY_3]]:
+		if not InputMap.has_action(pair[0]):
+			InputMap.add_action(pair[0])
+			var ev := InputEventKey.new()
+			ev.physical_keycode = pair[1]
+			InputMap.action_add_event(pair[0], ev)
+
+
+func _command(cmd: String) -> void:
+	if army == null:
+		return
+	army.command(cmd)
+	_refresh_cmd_buttons()
+
+
+func _refresh_cmd_buttons() -> void:
+	var cur: String = str(army.get("mode")) if army else ""
+	for b in hud_cmd:
+		var on: bool = str((b as Button).get_meta("cmd")) == cur
+		(b as Button).modulate = Color(1, 1, 1) if on else Color(0.72, 0.72, 0.72)
 
 
 func _stake_cap() -> int:
@@ -218,7 +320,9 @@ func _make_player() -> void:
 	player.tex_h = 84.0
 	player.land = land
 	player.tex = Fx.tex("spr_hero_land") if land and Fx.tex("spr_hero_land") else Fx.tex("spr_player")
-	player.position = Vector2(300, H * 0.5)
+	player.position = Vector2(300, WH * 0.5)
+	if terrain and terrain.player_start() != Vector2.ZERO:
+		player.position = terrain.player_start()
 	player.heading = 0.0
 	layer_units.add_child(player)
 
@@ -232,7 +336,10 @@ func _make_target() -> void:
 	target.radius = 60.0
 	target.tex_h = 150.0
 	target.tex = Fx.tex("spr_target")
-	target.position = Vector2(150, H * 0.5)
+	target.position = Vector2(150, WH * 0.5)
+	if terrain and terrain.player_start() != Vector2.ZERO:
+		target.position = terrain.player_start() + Vector2(-150, 0)
+		target.position.x = maxf(target.position.x, 90.0)
 	target.heading = -PI * 0.5
 	layer_units.add_child(target)
 
@@ -288,7 +395,14 @@ func _drop_scroll(at: Vector2) -> void:
 	var c: Dictionary = left[randi() % left.size()]
 	var pos := at
 	if pos == Vector2.ZERO:
-		pos = Vector2(randf_range(420.0, W - 260.0), randf_range(_bank_top() + 90.0, minf(_bank_bot() - 90.0, H * 0.62)) if not land else randf_range(140.0, H * 0.62))
+		if WW > W:
+			pos = player.position + Vector2(randf_range(220.0, 420.0) * (1.0 if randf() < 0.5 else -1.0), randf_range(-160.0, 120.0))
+			pos.x = clampf(pos.x, 120.0, WW - 120.0)
+			pos.y = clampf(pos.y, 140.0, WH - 220.0) if land else clampf(pos.y, _bank_top() + 90.0, _bank_bot() - 160.0)
+			if terrain:
+				pos = terrain.push_out(pos, 40.0)
+		else:
+			pos = Vector2(randf_range(420.0, W - 260.0), randf_range(_bank_top() + 90.0, minf(_bank_bot() - 90.0, H * 0.62)) if not land else randf_range(140.0, H * 0.62))
 	scrolls.append({"p": pos, "id": str(c["id"]), "t": 0.0})
 	if not bot and Save.mark_seen("tip_scroll"):
 		Fx.main.toast(Loc.t("tip_scroll"), UI.GREEN)
@@ -370,6 +484,7 @@ func _queue_wave() -> void:
 		for i in n:
 			wave_queue.append(k)
 	wave_queue.shuffle()
+	_wave_size = wave_queue.size()
 	if boss_cycle and not boss_spawned:
 		wave_queue.push_front("boss")
 		var esc: Dictionary = mode.get("boss", {}).get("escort", {})
@@ -398,6 +513,8 @@ func _cycle_done() -> void:
 			_set_phase("rise")
 		return
 	cycle += 1
+	if army:
+		army.on_wave_end()
 	Save.add_merit(0)
 	state = "quiz"
 	_open_quiz()
@@ -425,6 +542,12 @@ func _process(delta: float) -> void:
 	Save.d["play_seconds"] = float(Save.d["play_seconds"]) + delta
 	_update_phase(delta)
 	_update_player(delta)
+	if army:
+		army.update(delta)
+	if squads:
+		squads.update(delta)
+	if cam:
+		cam.position = player.position
 	_update_scrolls(delta)
 	_update_enemies(delta)
 	_update_projs(delta)
@@ -502,8 +625,22 @@ func _update_phase(delta: float) -> void:
 		if wave_queue.size() > 0:
 			spawn_timer -= delta
 			if spawn_timer <= 0.0:
-				_spawn(wave_queue.pop_front())
-				spawn_timer = 0.9 if tide_mode else 1.1
+				if tide_mode or wave_queue[0] == "boss":
+					group_id += 1
+					_spawn(wave_queue.pop_front())
+					spawn_timer = 0.9 if tide_mode else 1.6
+				else:
+					# a squad marches in together from one entry point
+					group_id += 1
+					var at := _entry_point()
+					if wave_queue.size() == _wave_size and not bot:
+						_announce_entry(at)
+					var n := mini(wave_queue.size(), randi_range(3, 5))
+					for i in n:
+						if wave_queue.is_empty() or wave_queue[0] == "boss":
+							break
+						_spawn(wave_queue.pop_front(), at + Vector2(randf_range(-60, 60), randf_range(-60, 60)))
+					spawn_timer = 3.4 + 0.4 * n
 
 
 func _check_end(_delta: float) -> void:
@@ -568,8 +705,17 @@ func _update_player(delta: float) -> void:
 		combo = 0
 	if float(mods["regen"]) > 0.0:
 		player.hp = minf(player.max_hp, player.hp + float(mods["regen"]) * delta)
+	ambush_cd = maxf(0.0, ambush_cd - delta)
+	if Input.is_action_just_pressed("cmd_follow"):
+		_command("follow")
+	elif Input.is_action_just_pressed("cmd_hold"):
+		_command("hold")
+	elif Input.is_action_just_pressed("cmd_charge"):
+		_command("charge")
 	var mv := _move_input()
 	var spd: float = player.speed * float(mods["speed"])
+	if terrain and dash_t <= 0.0:
+		spd *= terrain.speed_mul(player.position)
 	if dash_t > 0.0:
 		dash_t -= delta
 		player.vel = dash_dir * 720.0
@@ -603,6 +749,8 @@ func _update_player(delta: float) -> void:
 	if touch:
 		touch.set("dash_pressed", false)
 	player.position += player.vel * delta
+	if terrain:
+		player.position = terrain.push_out(player.position, player.radius * 0.8)
 	_clamp_to_water(player)
 	if player.vel.length() > 20.0:
 		player.heading = lerp_angle(player.heading, player.vel.angle(), clampf(delta * 12.0, 0.0, 1.0))
@@ -693,10 +841,11 @@ func _place_stake() -> void:
 
 func _clamp_to_water(u: Unit) -> void:
 	if land:
-		u.position.x = clampf(u.position.x, 30.0, W - 30.0)
-		u.position.y = clampf(u.position.y, 40.0, H - 40.0)
+		var out := 60.0 if (u.team == 1 and (u.spawn_t > 0.0 or (squads and squads.is_routing(u)))) else 0.0
+		u.position.x = clampf(u.position.x, 30.0 - out, WW - 30.0 + out)
+		u.position.y = clampf(u.position.y, 40.0 - out, WH - 40.0 + out)
 		return
-	u.position.x = clampf(u.position.x, 30.0, W + 140.0 if u.team == 1 else W - 30.0)
+	u.position.x = clampf(u.position.x, 30.0, WW + 140.0 if u.team == 1 else WW - 30.0)
 	u.position.y = clampf(u.position.y, _bank_top() + u.radius, _bank_bot() - u.radius)
 
 
@@ -709,7 +858,39 @@ func _bank_bot() -> float:
 
 
 # ---------------------------------------------------------------- enemies
-func _spawn(kind: String) -> void:
+func _announce_entry(at: Vector2) -> void:
+	var d := at - player.position
+	var key := ("dir_e" if d.x > 0.0 else "dir_w") if absf(d.x) >= absf(d.y) else ("dir_s" if d.y > 0.0 else "dir_n")
+	Fx.main.toast(Loc.t("enemy_from") % Loc.t(key), UI.RED)
+	Sfx.play("horn", 0.8, 0.9)
+
+
+func _entry_point() -> Vector2:
+	if terrain:
+		var pts: Array = terrain.entry_points()
+		if not pts.is_empty():
+			# prefer entries that are not right next to the hero
+			var far: Array = pts.filter(func(q): return (q as Vector2).distance_to(player.position) > 650.0)
+			var pool: Array = far if not far.is_empty() else pts
+			return pool[randi() % pool.size()]
+	if land:
+		var best := Vector2(WW + 40, WH * 0.5)
+		for i in 6:
+			var q: Vector2
+			match randi() % 3:
+				0: q = Vector2(WW + 40, randf_range(120, WH - 120))
+				1: q = Vector2(randf_range(WW * 0.3, WW - 80), -40)
+				_: q = Vector2(randf_range(WW * 0.3, WW - 80), WH + 40)
+			if q.distance_to(player.position) > 700.0:
+				return q
+			best = q
+		return best
+	if line_rule:
+		return Vector2(randf_range(220.0, W - 180.0), _bank_top() + 30.0)
+	return Vector2(WW + 90, randf_range(_bank_top() + 100, _bank_bot() - 100))
+
+
+func _spawn(kind: String, at: Vector2 = Vector2.INF) -> void:
 	var u := Unit.new()
 	u.team = 1
 	u.land = land
@@ -758,19 +939,26 @@ func _spawn(kind: String) -> void:
 	u.shoot_cd = randf_range(0.5, 1.8)
 	u.spawn_t = 0.6
 	# spawn position
-	if land:
+	if at != Vector2.INF:
+		u.position = at
+		if not land:
+			u.position.y = clampf(u.position.y, _bank_top() + u.radius, _bank_bot() - u.radius)
+	elif land:
 		var side := randi() % 3
 		match side:
-			0: u.position = Vector2(W + 40, randf_range(80, H - 80))
-			1: u.position = Vector2(randf_range(500, W - 60), -40)
-			_: u.position = Vector2(randf_range(500, W - 60), H + 40)
+			0: u.position = Vector2(WW + 40, randf_range(80, WH - 80))
+			1: u.position = Vector2(randf_range(500, WW - 60), -40)
+			_: u.position = Vector2(randf_range(500, WW - 60), WH + 40)
 	elif line_rule:
 		u.position = Vector2(randf_range(180.0, W - 140.0), _bank_top() + 30.0)  # from the north bank
 	else:
-		u.position = Vector2(W + 90, randf_range(_bank_top() + 80, _bank_bot() - 80))
-	u.heading = PI * 0.5 if line_rule else PI
+		u.position = Vector2(WW + 90, randf_range(_bank_top() + 80, _bank_bot() - 80))
+	u.heading = PI * 0.5 if line_rule else (u.position.direction_to(player.position).angle() if land else PI)
+	u.set_meta("group", group_id)
 	layer_units.add_child(u)
 	enemies.append(u)
+	if squads:
+		squads.on_spawn(u)
 
 
 func _enemy_tex(kind: String) -> Texture2D:
@@ -784,6 +972,11 @@ func _enemy_tex(kind: String) -> Texture2D:
 func _goal_for(e: Unit) -> Node2D:
 	if target and target.hp > 0.0 and (e.position.distance_to(target.position) < e.position.distance_to(player.position) * 1.4 or e.kind == "heavy"):
 		return target
+	if army:
+		var dp := e.position.distance_to(player.position)
+		var a = army.nearest_ally(e.position, minf(dp * 0.8, 320.0))
+		if a:
+			return a
 	return player
 
 
@@ -799,6 +992,8 @@ func _update_enemies(delta: float) -> void:
 			var d: float = e.position.distance_to(player.position)
 			e.fog_alpha = clampf(1.15 - (d - 260.0) / 160.0, 0.05, 1.0)
 		var goal := _goal_for(e)
+		var routing: bool = squads != null and squads.is_routing(e)
+		var unseen: bool = terrain != null and goal == player and terrain.hidden(player.position) and e.position.distance_to(player.position) > 240.0
 		var to: Vector2 = goal.position - e.position
 		var dist := to.length()
 		var dir := to / maxf(dist, 0.001)
@@ -827,7 +1022,7 @@ func _update_enemies(delta: float) -> void:
 					else:
 						desired = dir.orthogonal() * spd * 0.6
 					e.shoot_cd -= delta
-					if e.shoot_cd <= 0.0 and e.spawn_t <= 0.0:
+					if e.shoot_cd <= 0.0 and e.spawn_t <= 0.0 and not routing and not unseen:
 						e.shoot_cd = e.shoot_rate
 						_enemy_shot(e, goal.position, 1, 0.0, 9.0)
 				"heavy":
@@ -838,6 +1033,10 @@ func _update_enemies(delta: float) -> void:
 			if line_rule and (e.kind == "light" or e.kind == "heavy"):
 				# they are not after the player: they want to get across the river line
 				desired = Vector2(sin(e.ai_t * 2.2 + e.position.x * 0.01) * 0.3, 1.0).normalized() * spd * 0.55
+			if unseen and not e.is_boss:
+				desired *= 0.35  # lost sight of the hero in the forest / reeds: they hesitate
+			if squads:
+				desired = squads.steer(e, desired, delta)
 		if tide_mode and not land and phase == "ebb" and e.draft > 0.0 and tide < e.draft + 0.06 and not e.is_stuck():
 			if not e.retreating:
 				e.retreating = true
@@ -849,15 +1048,23 @@ func _update_enemies(delta: float) -> void:
 			e.vel = e.vel.lerp(desired, clampf(delta * 3.0, 0.0, 1.0)) if not e.is_stuck() else Vector2.ZERO
 		else:
 			e.vel = desired
-		e.position += (e.vel + e.knock) * delta
+		var smul: float = terrain.speed_mul(e.position) if terrain else 1.0
+		e.position += (e.vel * smul + e.knock) * delta
+		if terrain and not routing:
+			e.position = terrain.push_out(e.position, e.radius * 0.8)
 		if e.vel.length() > 10.0:
 			e.heading = lerp_angle(e.heading, e.vel.angle(), clampf(delta * 5.0, 0.0, 1.0))
 		_clamp_to_water(e)
-		if e.retreating and e.position.x > W + 70.0:
+		if e.retreating and e.position.x > WW + 70.0:
 			_escape(e)
+			continue
+		if routing and (e.position.x < 0.0 or e.position.y < 0.0 or e.position.x > WW or e.position.y > WH or (not land and e.position.x > WW - 40.0)):
+			_rout(e)
 			continue
 		if line_rule and not e.is_boss and e.position.y > LINE_Y:
 			_breach(e)
+			continue
+		if routing:
 			continue
 		# contact with player
 		if player.position.distance_to(e.position) < player.radius + e.radius * 0.8 and e.spawn_t <= 0.0:
@@ -959,7 +1166,10 @@ func _update_projs(delta: float) -> void:
 		if not is_instance_valid(p):
 			projs.erase(p)
 			continue
-		if p.life <= 0.0 or p.position.x < -80.0 or p.position.x > W + 160.0 or p.position.y < -80.0 or p.position.y > H + 80.0:
+		if terrain and p.life > 0.0 and terrain.blocks(p.position):
+			_particle(p.position, Color(0.6, 0.45, 0.3, 0.9), 3)
+			p.life = 0.0
+		if p.life <= 0.0 or p.position.x < -80.0 or p.position.x > WW + 160.0 or p.position.y < -80.0 or p.position.y > WH + 80.0:
 			projs.erase(p)
 			p.queue_free()
 			continue
@@ -971,14 +1181,17 @@ func _update_projs(delta: float) -> void:
 					p.hit_ids.append(e.get_instance_id())
 					if not e.is_boss:
 						e.knock += p.vel.normalized() * (60.0 if e.kind == "heavy" else 150.0)
-					_damage_enemy(e, p.dmg)
+					_damage_enemy(e, p.dmg, bool(p.get_meta("ally", false)))
 					if p.pierce <= 0:
 						p.life = 0.0
 						break
 					p.pierce -= 1
 		else:
 			if p.position.distance_to(player.position) < player.radius + p.radius:
-				_hurt_player(p.dmg)
+				var cv: float = terrain.cover(player.position) if terrain else 0.0
+				_hurt_player(p.dmg * (1.0 - cv))
+				p.life = 0.0
+			elif army and army.hit_by_enemy_shot(p.position, p.radius, p.dmg):
 				p.life = 0.0
 			elif target and target.hp > 0.0 and p.position.distance_to(target.position) < target.radius:
 				target.hp -= p.dmg * 0.5
@@ -986,16 +1199,23 @@ func _update_projs(delta: float) -> void:
 				p.life = 0.0
 
 
-func _damage_enemy(e: Unit, dmg: float) -> void:
+func _damage_enemy(e: Unit, dmg: float, from_ally := false) -> void:
 	if not is_instance_valid(e) or e.hp <= 0.0:
 		return
 	var d := dmg * (1.5 if e.is_stuck() else 1.0)
+	if not from_ally and terrain and ambush_cd <= 0.0 and terrain.hidden(player.position):
+		# striking from cover: the enemy did not see it coming
+		ambush_cd = 3.0
+		d *= 2.0
+		_float_text(e.position + Vector2(-40, -e.radius - 30), Loc.t("ambush"), UI.GOLD)
+		Fx.hitstop(0.06)
 	if not e.is_stuck() and e.armor > 0.0:
 		d *= (1.0 - e.armor)
 		_first_event("first_armor")
 	e.hp -= d
 	e.flash = 1.0
-	_add_combo()
+	if not from_ally:
+		_add_combo()
 	Sfx.play("hit", 0.7)
 	Fx.shake(2.0 if not e.is_boss else 1.5)
 	_float_text(e.position + Vector2(randf_range(-10, 10), -e.radius), str(int(d)), UI.PAPER if not e.is_stuck() else UI.GOLD)
@@ -1035,6 +1255,8 @@ func _kill(e: Unit) -> void:
 		hud_boss_name.visible = false
 		_first_event("boss_down")
 		_bark("win")
+	if squads:
+		squads.on_kill(e)
 	_remove_enemy(e, true)
 
 
@@ -1047,7 +1269,16 @@ func _escape(e: Unit) -> void:
 		hud_boss_name.visible = false
 		Fx.main.toast(Loc.t("boss_escaped"), UI.INDIGO)
 	else:
-		_float_text(Vector2(W - 120.0, e.position.y), Loc.t("escaped"), UI.INDIGO)
+		_float_text(Vector2(WW - 120.0, e.position.y), Loc.t("escaped"), UI.INDIGO)
+	_remove_enemy(e, false)
+
+
+func _rout(e: Unit) -> void:
+	# a fleeing soldier left the field: counts as beaten, half merit
+	kills += 1
+	run_merit += maxi(1, int(e.merit / 2))
+	if bot:
+		print("BOT routed ", e.kind)
 	_remove_enemy(e, false)
 
 
@@ -1149,7 +1380,10 @@ func _update_fx(delta: float) -> void:
 		p["p"] += p["v"] * delta
 		p["v"] *= 0.94
 	parts = parts.filter(func(p): return p["age"] < p["life"])
-	position = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * Fx.shake_amount
+	if cam:
+		cam.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * Fx.shake_amount
+	else:
+		position = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * Fx.shake_amount
 	if bark_t > 0.0:
 		bark_t -= delta
 		if bark_t <= 0.0:
@@ -1162,10 +1396,23 @@ func _update_fx(delta: float) -> void:
 func _draw() -> void:
 	var bgname: String = str(ep.get("art", {}).get("bg", "bg_arena"))
 	var bg := Fx.tex(bgname)
-	if bg:
+	if bg and WW <= W and WH <= H:
 		draw_texture_rect(bg, Rect2(0, 0, W, H), false)
+	elif bg:
+		# world bigger than the picture: mirror-tile it so the seams match
+		var ty := 0
+		while ty * H < WH:
+			var tx := 0
+			while tx * W < WW:
+				var fx := -1.0 if tx % 2 == 1 else 1.0
+				var fy := -1.0 if ty % 2 == 1 else 1.0
+				draw_set_transform(Vector2(tx * W + (W if fx < 0 else 0.0), ty * H + (H if fy < 0 else 0.0)), 0.0, Vector2(fx, fy))
+				draw_texture_rect(bg, Rect2(0, 0, W, H), false)
+				tx += 1
+			ty += 1
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	else:
-		draw_rect(Rect2(0, 0, W, H), Color("6fa8b5"))
+		draw_rect(Rect2(0, 0, WW, WH), Color("6fa8b5"))
 	if line_rule:
 		# guide line along the south-bank rampart that is painted in the level art
 		var weak := line_hp <= 3
@@ -1194,7 +1441,7 @@ func _draw() -> void:
 		for i in 9:
 			var y := 120.0 + i * 62.0
 			var pts := PackedVector2Array()
-			for k in 33:
+			for k in int(WW / 40.0) + 2:
 				var xx := k * 40.0
 				pts.append(Vector2(xx, y + sin(xx * 0.02 + tt * 1.4 + i) * 6.0))
 			draw_polyline(pts, Color(1, 1, 1, 0.10), 3.0)
@@ -1270,8 +1517,25 @@ func draw_overlay(o: Node2D) -> void:
 		var cs := 22 + mini(combo, 30) / 2
 		o.draw_string_outline(f, cp, ctext, HORIZONTAL_ALIGNMENT_LEFT, -1, cs, 6, Color(0.1, 0.05, 0.02, minf(1.0, combo_t)))
 		o.draw_string(f, cp, ctext, HORIZONTAL_ALIGNMENT_LEFT, -1, cs, Color(1.0, 0.82, 0.3, minf(1.0, combo_t)))
+	var view := Rect2(Vector2.ZERO, Vector2(W, H))
+	if cam:
+		view = Rect2(cam.get_screen_center_position() - Vector2(W, H) * 0.5, Vector2(W, H))
 	if hurt_flash > 0.0:
-		o.draw_rect(Rect2(-20, -20, W + 40, H + 40), Color(0.8, 0.1, 0.05, hurt_flash * 0.25))
+		o.draw_rect(view.grow(20.0), Color(0.8, 0.1, 0.05, hurt_flash * 0.25))
+	if WW > W or WH > H:
+		# arrows at the screen edge point to enemies you cannot see yet
+		var inner := view.grow(-34.0)
+		var c := inner.get_center()
+		for e in enemies:
+			if not is_instance_valid(e) or view.has_point(e.position):
+				continue
+			var d: Vector2 = (e.position - c)
+			var k := minf(absf(inner.size.x * 0.5 / maxf(absf(d.x), 0.01)), absf(inner.size.y * 0.5 / maxf(absf(d.y), 0.01)))
+			var ap := c + d * k
+			var dirn := d.normalized()
+			var col := Color(0.9, 0.15, 0.1, 0.85) if not e.is_boss else Color(1.0, 0.8, 0.2, 0.95)
+			var sz := 16.0 if not e.is_boss else 24.0
+			o.draw_colored_polygon(PackedVector2Array([ap + dirn * sz, ap - dirn * sz * 0.6 + dirn.orthogonal() * sz * 0.7, ap - dirn * sz * 0.6 - dirn.orthogonal() * sz * 0.7]), col)
 
 
 # ---------------------------------------------------------------- HUD
@@ -1397,6 +1661,33 @@ func _build_hud() -> void:
 		tc.set("show_stake", tide_mode)
 		ui.add_child(tc)
 		touch = tc
+	if WW > W or WH > H:
+		var mm := Minimap.new()
+		mm.run = self
+		mm.position = Vector2(16, 96)
+		mm.size = Vector2(224, 224.0 * WH / WW)
+		mm.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ui.add_child(mm)
+	# troop commands (keys 1 2 3)
+	if army:
+		var cr := VBoxContainer.new()
+		cr.add_theme_constant_override("separation", 6)
+		cr.position = Vector2(W - 172, 96)
+		for c in [["follow", "1 "], ["hold", "2 "], ["charge", "3 "]]:
+			var cmd: String = c[0]
+			var b := UI.button(c[1] + Loc.t("cmd_" + cmd), func(): _command(cmd), Vector2(156, 44))
+			b.set_meta("cmd", cmd)
+			b.focus_mode = Control.FOCUS_NONE
+			cr.add_child(b)
+			hud_cmd.append(b)
+		ui.add_child(cr)
+		hud_allies = UI.label("", 18, UI.PAPER, HORIZONTAL_ALIGNMENT_RIGHT, false)
+		hud_allies.add_theme_color_override("font_outline_color", UI.INK)
+		hud_allies.add_theme_constant_override("outline_size", 6)
+		hud_allies.position = Vector2(W - 520, 64)
+		hud_allies.custom_minimum_size = Vector2(500, 0)
+		ui.add_child(hud_allies)
+		_refresh_cmd_buttons()
 	# pause button
 	var pb := UI.button("II", func(): _open_pause(), Vector2(52, 44))
 	pb.position = Vector2(W - 72, 12)
@@ -1407,6 +1698,11 @@ func _update_hud() -> void:
 	hud_hp.max_value = player.max_hp
 	hud_hp.value = player.hp
 	hud_merit.text = "%s %d" % [Loc.t("hud_merit"), run_merit]
+	if hud_allies:
+		var t := "%s: %d" % [Loc.t("hud_allies"), army.alive_count()]
+		if squads and not tide_mode and not enemies.is_empty():
+			t += "   %s: %d%%" % [Loc.t("hud_morale"), int(round(squads.morale() * 100.0))]
+		hud_allies.text = t
 	hud_stakes.visible = tide_mode
 	hud_stakes.text = "%s %d/%d" % [Loc.t("hud_stakes"), stakes_left, _stake_cap()]
 	hud_tide.value = tide
