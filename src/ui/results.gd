@@ -14,7 +14,7 @@ func _ready() -> void:
 	hb.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	content.add_child(hb)
 	var left := PanelContainer.new()
-	left.custom_minimum_size = Vector2(420, 0)
+	left.custom_minimum_size = Vector2(380, 0)
 	hb.add_child(left)
 	var lv := VBoxContainer.new()
 	lv.add_theme_constant_override("separation", 8)
@@ -48,17 +48,28 @@ func _ready() -> void:
 	rv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rv.add_theme_constant_override("separation", 10)
 	sc.add_child(rv)
+	var read: Array = args.get("scrolls", [])
+	if not read.is_empty():
+		rv.add_child(UI.label(Loc.t("res_learned"), 26, UI.GREEN))
+		for id in read:
+			var c: Dictionary = Data.codex.get(str(id), {})
+			if c.is_empty():
+				continue
+			var lt := UI.rich("[b]" + Loc.pick(c.get("title", "")) + "[/b]  " + UI.kind_badge(str(c.get("kind", "true"))) + "
+" + Loc.pick(c.get("body", "")), 19)
+			lt.custom_minimum_size = Vector2(640, 0)
+			rv.add_child(lt)
 	rv.add_child(UI.label(Loc.t("recap_title"), 28, UI.RED))
 	var recap: Array = ep.get("recap", [])
 	for r in recap:
 		var rt := UI.rich("• " + Loc.both(r), 21)
-		rt.custom_minimum_size = Vector2(700, 0)
+		rt.custom_minimum_size = Vector2(640, 0)
 		rv.add_child(rt)
 	if not win:
 		rv.add_child(UI.label(Loc.t("tips_title"), 24, UI.INDIGO))
 		for tip in ep.get("tips", []):
 			var tt := UI.rich("• " + Loc.both(tip), 20)
-			tt.custom_minimum_size = Vector2(700, 0)
+			tt.custom_minimum_size = Vector2(640, 0)
 			rv.add_child(tt)
 	var cards: Array = []
 	for c in ep.get("codex", []):
@@ -66,9 +77,9 @@ func _ready() -> void:
 			cards.append(c)
 	rv.add_child(UI.label("%s: %d/%d" % [Loc.t("codex_unlocked"), cards.size(), (ep.get("codex", []) as Array).size()], 22, UI.GREEN))
 	var btns := HBoxContainer.new()
-	btns.add_theme_constant_override("separation", 12)
+	btns.add_theme_constant_override("separation", 10)
 	right.add_child(btns)
-	btns.add_child(UI.button(Loc.t("btn_retry"), func(): Fx.goto("run", {"episode": ep["id"]}), Vector2(200, 54)))
-	btns.add_child(UI.button(Loc.t("btn_codex"), func(): Fx.goto("codex", {"back": "timeline", "episode": ep["id"]}), Vector2(180, 54)))
+	btns.add_child(UI.button(Loc.t("btn_retry"), func(): Fx.goto("run", {"episode": ep["id"]}), Vector2(170, 54)))
+	btns.add_child(UI.button(Loc.t("btn_codex"), func(): Fx.goto("codex", {"back": "timeline", "episode": ep["id"]}), Vector2(150, 54)))
 	btns.add_child(UI.button(Loc.t("btn_tutor"), func(): Fx.goto("tutor", {"back": "timeline"}), Vector2(180, 54)))
-	btns.add_child(UI.button(Loc.t("btn_timeline"), func(): Fx.goto("timeline"), Vector2(220, 54)))
+	btns.add_child(UI.button(Loc.t("btn_timeline"), func(): Fx.goto("timeline"), Vector2(200, 54)))

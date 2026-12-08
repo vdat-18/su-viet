@@ -85,6 +85,7 @@ var tut_atk := 0
 var tut_box: PanelContainer
 var scrolls: Array = []  # history scrolls to pick up: {p, id, t}
 var scrolls_got := 0
+var scrolls_read: Array = []
 var tut_lbl: Label
 
 var layer_stakes: Node2D
@@ -293,6 +294,7 @@ func _read_scroll(id: String) -> void:
 		return
 	Save.unlock_codex(id)
 	scrolls_got += 1
+	scrolls_read.append(id)
 	if bot:
 		print("BOT scroll ", id)
 	run_merit += 3
@@ -1488,7 +1490,7 @@ func _end_run(win: bool) -> void:
 	Save.save()
 	Sfx.play("win" if win else "lose")
 	var res := {"episode": ep["id"], "win": win, "stars": stars, "merit": gain, "kills": kills, "stuck_kills": stuck_kills,
-		"quiz_right": quiz_right, "quiz_total": quiz_total, "time": int(time_total), "upgrades": taken}
+		"quiz_right": quiz_right, "quiz_total": quiz_total, "time": int(time_total), "upgrades": taken, "scrolls": scrolls_read}
 	get_tree().create_timer(1.6).timeout.connect(func():
 		if win:
 			Fx.goto("story", {"episode": ep["id"], "beats": "outro", "then": "results", "results": res})

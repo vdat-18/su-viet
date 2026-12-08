@@ -598,5 +598,9 @@
  "tip_scroll": {
   "vi": "Có cuộn sử liệu phát sáng trên bản đồ! Chạy tới nhặt để đọc một sự kiện thật và mở thẻ Sử Ký.",
   "en": "A glowing history scroll is on the map! Run over it to read a real fact and unlock a Codex card."
+ },
+ "res_learned": {
+  "vi": "Sử liệu bạn vừa nhặt được",
+  "en": "Records you collected"
  }
 }

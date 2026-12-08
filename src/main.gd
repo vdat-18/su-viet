@@ -79,6 +79,10 @@ func _args_from_cmdline() -> Dictionary:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--ep="):
 			out["episode"] = a.substr(5)
+		elif a.begins_with("--scrolls="):  # dev: preview the results screen with collected records
+			out["scrolls"] = Array(a.substr(10).split(","))
+			out["win"] = true
+			out["stars"] = 2
 	return out
 
 
