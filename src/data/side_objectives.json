@@ -208,6 +208,14 @@
    "n": 2
   }
  },
+ "ep24_cachmang1945": {
+  "type": "no_hurt_target",
+  "pct": 60,
+  "alt": {
+   "type": "scrolls",
+   "n": 1
+  }
+ },
  "ep25_dienbienphu1954": {
   "type": "scrolls",
   "n": 2,
@@ -225,11 +233,11 @@
   }
  },
  "ep26_thongnhat1975": {
-  "type": "no_hurt_target",
-  "pct": 60,
+  "type": "rescue",
+  "n": 3,
   "alt": {
-   "type": "scrolls",
-   "n": 2
+   "type": "no_hurt_target",
+   "pct": 60
   }
  },
  "ep27_doimoi1986": {

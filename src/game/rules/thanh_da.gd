@@ -183,6 +183,20 @@ func _toast(msg: String, col: Color) -> void:
 		Fx.main.toast(msg, col)
 
 
+## Optional hook for the test bot (run._bot_move): walk to the nearest granary that still holds rice.
+func bot_goal() -> Vector2:
+	var pl: Unit = run.player
+	var best := Vector2.INF
+	var bd := INF
+	for g in granaries:
+		if g["state"] == "full":
+			var d: float = pl.position.distance_to(g["p"])
+			if d < bd:
+				bd = d
+				best = g["p"]
+	return best
+
+
 ## Bot test only (--bot-rule): drift towards the nearest full granary when no enemy is close.
 func _bot_walk(delta: float) -> void:
 	var pl: Unit = run.player

@@ -19,6 +19,7 @@
   "objective": "boss",
   "modifier": "none",
   "faction_color": "#b03a2e",
+  "rule": "tap_hop",
   "waves": [
    {"light": 3, "archer": 1, "heavy": 0},
    {"light": 4, "archer": 2, "heavy": 2},

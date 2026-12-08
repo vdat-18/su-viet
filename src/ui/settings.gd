@@ -85,6 +85,7 @@ func _ready() -> void:
 	vb.add_child(UI.button(Playtime.text("set_parent"), func(): Fx.goto("parent"), Vector2(260, 46)))
 	# progress backup / move by text code (route "transfer")
 	vb.add_child(UI.button(Transfer.text("set_transfer"), func(): Fx.goto("transfer", {"back": "settings"}), Vector2(260, 46)))
+	vb.add_child(UI.button(Loc.t("pf_switch_btn"), func(): Fx.goto("profiles", {"back": "settings"}), Vector2(260, 46)))
 
 
 func _check(text: String, key: String, extra: Callable = Callable(), def: bool = false) -> CheckButton:

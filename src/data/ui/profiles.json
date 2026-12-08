@@ -1,0 +1,22 @@
+{
+  "pf_title": {"vi": "Hồ sơ học sinh", "en": "Pupil profiles"},
+  "pf_intro": {"vi": "Nhiều bạn dùng chung một máy? Mỗi bạn có một hồ sơ riêng với tiến độ riêng. Tên chỉ lưu trên máy này, không gửi đi đâu cả. Không dùng tên thật cũng được.", "en": "Sharing one computer? Each pupil gets their own profile and progress. Names stay on this computer and are never sent anywhere. You do not have to use your real name."},
+  "pf_default": {"vi": "Học sinh %d", "en": "Pupil %d"},
+  "pf_playing": {"vi": "Đang chơi", "en": "Playing now"},
+  "pf_play": {"vi": "Chọn", "en": "Pick"},
+  "pf_rename": {"vi": "Đổi tên", "en": "Rename"},
+  "pf_delete": {"vi": "Xóa", "en": "Delete"},
+  "pf_add": {"vi": "Thêm hồ sơ mới", "en": "Add a new profile"},
+  "pf_full": {"vi": "Đã đủ 8 hồ sơ. Hãy xóa một hồ sơ để thêm mới.", "en": "All 8 profiles are used. Delete one to add another."},
+  "pf_name_ph": {"vi": "Gõ tên hoặc biệt danh (tối đa 16 chữ)", "en": "Type a name or nickname (up to 16 letters)"},
+  "pf_save": {"vi": "Lưu", "en": "Save"},
+  "pf_cancel": {"vi": "Thôi", "en": "Cancel"},
+  "pf_stats": {"vi": "%d tập, %d sao, %d thẻ Sử Ký", "en": "%d episodes, %d stars, %d cards"},
+  "pf_confirm": {"vi": "Xóa hồ sơ \"%s\" và toàn bộ tiến độ của hồ sơ này? Không thể khôi phục.", "en": "Delete profile \"%s\" and all its progress? This cannot be undone."},
+  "pf_confirm_yes": {"vi": "Xóa hẳn", "en": "Delete for good"},
+  "pf_confirm_no": {"vi": "Thôi, giữ lại", "en": "No, keep it"},
+  "pf_last": {"vi": "Phải còn ít nhất một hồ sơ.", "en": "At least one profile must stay."},
+  "pf_switched": {"vi": "Đang chơi với hồ sơ: %s", "en": "Now playing as: %s"},
+  "pf_switch_btn": {"vi": "Đổi hồ sơ", "en": "Switch profile"},
+  "pf_current": {"vi": "Hồ sơ: %s", "en": "Profile: %s"}
+}

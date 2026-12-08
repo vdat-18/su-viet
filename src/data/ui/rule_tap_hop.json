@@ -1,0 +1,38 @@
+{
+ "rule_tap_hop_intro": {
+  "vi": "Cờ khởi nghĩa đã dựng! Đứng trong vòng vàng ở mỗi cột cờ để kêu gọi thêm người theo về. Mỗi nơi theo về gửi thêm lính và giúp em bớt đau.",
+  "en": "The banner is raised! Stand in the gold ring at each flagpole to call more people to join. Each place that joins sends soldiers and helps you take less damage."
+ },
+ "rule_tap_hop_rally": {
+  "vi": "Đang kêu gọi! Đứng yên một lát, vòng xanh sẽ đầy. Đồng đội đứng gần cũng giúp.",
+  "en": "Rallying! Stay a moment and the green ring fills. Allies nearby help too."
+ },
+ "rule_tap_hop_first": {
+  "vi": "Một nơi đã theo về! Sử sách chép nhiều nơi hưởng ứng. Số nơi và vị trí trong game là thiết kế trò chơi, không phải lịch sử.",
+  "en": "A place has joined! Records say many places joined in. The number and positions in the game are game design, not history."
+ },
+ "rule_tap_hop_joined_short": {
+  "vi": "Theo về!",
+  "en": "Joined!"
+ },
+ "rule_tap_hop_enough": {
+  "vi": "Đã đủ sức mạnh! Giờ có thể đối đầu với thái thú Tô Định.",
+  "en": "Strong enough now! Time to face Governor To Dinh."
+ },
+ "rule_tap_hop_wait": {
+  "vi": "Tô Định chờ quân của ta mạnh thêm. Hãy kêu gọi thêm các cột cờ!",
+  "en": "To Dinh waits for our force to grow. Rally more flagpoles!"
+ },
+ "rule_tap_hop_hud": {
+  "vi": "Nơi theo về: %d/%d",
+  "en": "Places joined: %d/%d"
+ },
+ "rule_tap_hop_hud_need": {
+  "vi": "Cần ít nhất %d nơi",
+  "en": "Need at least %d"
+ },
+ "rule_tap_hop_hud_ok": {
+  "vi": "Quân ta đã mạnh!",
+  "en": "Our force is strong!"
+ }
+}

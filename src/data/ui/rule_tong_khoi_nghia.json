@@ -1,0 +1,78 @@
+{
+ "tkn_intro": {
+  "vi": "Tháng Tám 1945: nhân dân cả nước cùng đứng lên! Đứng trong vòng sáng để mọi người kéo đến, rồi đi tới nơi tiếp theo. Cờ đỏ cuối cùng ở Ba Đình. Các điểm trên bản đồ là ý tưởng của trò chơi, còn các ngày là thật.",
+  "en": "August 1945: people across the country rose together! Stand in the glowing ring so people can join, then go to the next place. The last red flag is at Ba Dinh. The spots on the map are a game idea; the dates are real."
+ },
+ "tkn_next": {
+  "vi": "Tiếp theo: %s. Đi tới vòng sáng!",
+  "en": "Next: %s. Walk to the glowing ring!"
+ },
+ "tkn_blocked": {
+  "vi": "Có toán lính chặn đường! Đẩy lùi chúng để mọi người kéo đến nhanh hơn.",
+  "en": "A squad is blocking the way! Push it back so people can join faster."
+ },
+ "tkn_joined": {
+  "vi": "Mọi người đã cùng đứng lên ở %s!",
+  "en": "People have risen together in %s!"
+ },
+ "tkn_ft_joined": {
+  "vi": "Dòng người đông thêm!",
+  "en": "The crowd grows!"
+ },
+ "tkn_ceremony": {
+  "vi": "Chiều 2/9/1945, lúc 14 giờ, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập ở Quảng trường Ba Đình, Hà Nội. Nước Việt Nam Dân chủ Cộng hòa ra đời!",
+  "en": "On the afternoon of 2 September 1945, at 2 pm, President Ho Chi Minh read the Declaration of Independence at Ba Dinh Square in Hanoi. The Democratic Republic of Viet Nam was born!"
+ },
+ "tkn_ft_ceremony": {
+  "vi": "2/9/1945",
+  "en": "2 Sep 1945"
+ },
+ "tkn_wait_boss": {
+  "vi": "Hãy đến đủ các nơi trước đã. Ba Đình đang chờ!",
+  "en": "Visit all the places first. Ba Dinh is waiting!"
+ },
+ "tkn_place_hanoi": {
+  "vi": "Hà Nội 19/8",
+  "en": "Hanoi 19 Aug"
+ },
+ "tkn_place_hue": {
+  "vi": "Huế 23/8",
+  "en": "Hue 23 Aug"
+ },
+ "tkn_place_saigon": {
+  "vi": "Sài Gòn 25/8",
+  "en": "Saigon 25 Aug"
+ },
+ "tkn_place_badinh": {
+  "vi": "Ba Đình 2/9",
+  "en": "Ba Dinh 2 Sep"
+ },
+ "tkn_name_hanoi": {
+  "vi": "Hà Nội",
+  "en": "Hanoi"
+ },
+ "tkn_name_hue": {
+  "vi": "Huế",
+  "en": "Hue"
+ },
+ "tkn_name_saigon": {
+  "vi": "Sài Gòn",
+  "en": "Saigon"
+ },
+ "tkn_name_badinh": {
+  "vi": "Ba Đình",
+  "en": "Ba Dinh"
+ },
+ "tkn_hud": {
+  "vi": "Đà tiến: %d%%\nĐến: %s",
+  "en": "Momentum: %d%%\nGo to: %s"
+ },
+ "tkn_hud_block": {
+  "vi": "Đà tiến: %d%%\nLính chặn! Đẩy lùi",
+  "en": "Momentum: %d%%\nBlocked! Push back"
+ },
+ "tkn_hud_done": {
+  "vi": "Ngày 2/9/1945",
+  "en": "2 September 1945"
+ }
+}

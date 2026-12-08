@@ -175,6 +175,19 @@
   ]
  },
 
+ "ep24_cachmang1945": {
+  "_why": "Game abstraction, not a real battlefield: an open plaza with a road linking four gathering places (Hanoi, Hue, Saigon, Ba Dinh) used by the tong_khoi_nghia rule. Nothing here is a historical claim.",
+  "start": [0.13, 0.5],
+  "entries": [[0.97, 0.1], [0.97, 0.9], [0.5, 0.97]],
+  "features": [
+   {"type": "road", "pts": [[0.05, 0.5], [0.3, 0.32], [0.46, 0.68], [0.66, 0.32], [0.9, 0.5]], "w": 0.05},
+   {"type": "grass", "x": 0.2, "y": 0.8, "w": 0.14, "h": 0.12},
+   {"type": "grass", "x": 0.55, "y": 0.12, "w": 0.16, "h": 0.1},
+   {"type": "tree", "x": 0.38, "y": 0.5, "r": 0.03},
+   {"type": "tree", "x": 0.56, "y": 0.5, "r": 0.03},
+   {"type": "hut", "x": 0.78, "y": 0.78, "r": 0.035}
+  ]
+ },
  "ep25_dienbienphu1954": {
   "_why": "The intro says soldiers dug trenches around the base and the goal is the Hill A1 strongpoint: a valley between hills (painted), approach trenches with cover, a porters' road, and an earthwork ring on Hill A1.",
   "start": [0.1, 0.55],
@@ -195,6 +208,56 @@
    {"type": "forest", "x": 0.7, "y": 0.82, "w": 0.2, "h": 0.18},
    {"type": "grass", "x": 0.3, "y": 0.8, "w": 0.12, "h": 0.1},
    {"type": "marsh", "x": 0.62, "y": 0.73, "w": 0.09, "h": 0.07}
+  ]
+ },
+ "ep12_dinhbolinh": {
+  "_why": "Game design, not history: three rival camps (palisade squares, placed by dep_loan.gd) and a fortress on the east side where the boss waits; plain terrain only.",
+  "start": [0.1, 0.5],
+  "entries": [[0.97, 0.3], [0.97, 0.7], [0.75, 0.05]],
+  "features": [
+   {"type": "road", "pts": [[0.0, 0.5], [0.3, 0.45], [0.6, 0.5], [0.8, 0.5]], "w": 0.05},
+   {"type": "river", "pts": [[0.5, 0.0], [0.52, 0.4], [0.48, 0.7], [0.5, 1.0]], "w": 0.05},
+   {"type": "rock", "x": 0.2, "y": 0.62, "r": 0.04},
+   {"type": "rock", "x": 0.72, "y": 0.75, "r": 0.04},
+   {"type": "rock", "x": 0.55, "y": 0.1, "r": 0.035},
+   {"type": "forest", "x": 0.15, "y": 0.15, "w": 0.16, "h": 0.15},
+   {"type": "forest", "x": 0.78, "y": 0.2, "w": 0.15, "h": 0.14},
+   {"type": "grass", "x": 0.3, "y": 0.88, "w": 0.14, "h": 0.1}
+  ]
+ },
+ "ep22_phapxamluoc1858": {
+  "_why": "Game design: a beach below the sea strip (ven_bien rule). Short earthwork lines (trench zones) give cover from ship shells; a few rocks. Not a claim about real fortifications.",
+  "start": [0.5, 0.75],
+  "entries": [[0.2, 0.2], [0.5, 0.2], [0.8, 0.2]],
+  "features": [
+   {"type": "trench", "pts": [[0.14, 0.45], [0.3, 0.47], [0.4, 0.45]], "w": 0.05},
+   {"type": "trench", "pts": [[0.6, 0.45], [0.7, 0.47], [0.86, 0.45]], "w": 0.05},
+   {"type": "trench", "pts": [[0.35, 0.7], [0.5, 0.68], [0.65, 0.7]], "w": 0.05},
+   {"type": "rock", "x": 0.5, "y": 0.42, "r": 0.035},
+   {"type": "rock", "x": 0.08, "y": 0.65, "r": 0.04},
+   {"type": "rock", "x": 0.92, "y": 0.65, "r": 0.04}
+  ]
+ }
+,
+
+ "ep26_thongnhat1975": {
+  "_why": "Game metaphor, not a real place (docs/research/ep26_thongnhat1975.md): three roads from the east lead to one bridge over a river on the west. The roads are bands of fast ground; the posts are drawn by src/game/rules/tien_nhanh.gd.",
+  "start": [0.3, 0.45],
+  "target": [0.2, 0.4],
+  "entries": [[0.97, 0.12], [0.97, 0.88], [0.5, 0.02]],
+  "features": [
+   {"type": "river", "pts": [[0.2, 0.0], [0.2, 0.4], [0.2, 1.0]], "w": 0.07},
+   {"type": "road", "pts": [[0.55, 0.15], [0.4, 0.28], [0.2, 0.4]], "w": 0.04},
+   {"type": "road", "pts": [[0.62, 0.5], [0.4, 0.45], [0.2, 0.4]], "w": 0.04},
+   {"type": "road", "pts": [[0.5, 0.88], [0.38, 0.65], [0.2, 0.4]], "w": 0.04},
+   {"type": "forest", "x": 0.78, "y": 0.3, "w": 0.14, "h": 0.12},
+   {"type": "forest", "x": 0.8, "y": 0.72, "w": 0.14, "h": 0.1},
+   {"type": "grass", "x": 0.45, "y": 0.72, "w": 0.1, "h": 0.1},
+   {"type": "grass", "x": 0.45, "y": 0.2, "w": 0.1, "h": 0.1},
+   {"type": "rock", "x": 0.33, "y": 0.2, "r": 0.03},
+   {"type": "rock", "x": 0.3, "y": 0.78, "r": 0.03},
+   {"type": "rock", "x": 0.7, "y": 0.35, "r": 0.035},
+   {"type": "rock", "x": 0.72, "y": 0.68, "r": 0.035}
   ]
  }
 }

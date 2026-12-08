@@ -30,6 +30,7 @@
   "terrain": "land",
   "objective": "defend",
   "modifier": "none",
+  "rule": "tien_nhanh",
   "faction_color": "#8a7f6a",
   "waves": [
    {

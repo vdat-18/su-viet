@@ -1,0 +1,34 @@
+{
+ "rule_dep_loan_intro": {
+  "vi": "Dẹp loạn từng bước! Đứng trong vòng vàng của trại sứ quân để thu phục trại. Đánh xong mỗi đợt giặc, trại cũng gần được thu phục hơn.",
+  "en": "Ending the chaos step by step! Stand in the gold ring of a warlord camp to win it over. Each cleared wave also brings a camp closer."
+ },
+ "rule_dep_loan_coach": {
+  "vi": "Mẹo: đứng trong vòng vàng của trại để thu phục nhanh. Thu phục hết các trại thì mới mở đường tới thành của Đỗ Cảnh Thạc.",
+  "en": "Tip: stand in a camp's gold ring to win it faster. Win all the camps to open the way to Do Canh Thac's fortress."
+ },
+ "rule_dep_loan_camp": {
+  "vi": "Một trại sứ quân đã được thu phục! Giặc yếu đi một chút.",
+  "en": "A warlord camp is won over! The enemy grows a little weaker."
+ },
+ "rule_dep_loan_wait": {
+  "vi": "Còn trại chưa thu phục. Hãy đứng trong vòng vàng của trại để mở đường tới thành.",
+  "en": "Some camps are still not won. Stand in a camp's gold ring to open the way to the fortress."
+ },
+ "rule_dep_loan_done": {
+  "vi": "Các trại đã được thu phục! Đường tới thành Đỗ Cảnh Thạc đã mở. (Trò chơi đơn giản hóa: sử sách ghi cả đánh lẫn thuyết phục.)",
+  "en": "All camps are won! The way to Do Canh Thac's fortress is open. (Game simplification: sources record both fighting and persuading.)"
+ },
+ "rule_dep_loan_hud": {
+  "vi": "Trại sứ quân đã thu phục: %d/%d",
+  "en": "Warlord camps won: %d/%d"
+ },
+ "rule_dep_loan_hud_done": {
+  "vi": "Đã thu phục hết các trại! Đánh thành!",
+  "en": "All camps won! Take the fortress!"
+ },
+ "rule_dep_loan_label": {
+  "vi": "Trại sứ quân",
+  "en": "Warlord camp"
+ }
+}

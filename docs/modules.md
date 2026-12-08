@@ -29,6 +29,7 @@ Modules should `extends Node2D` (rule, side, coach) and can draw through the hoo
 | `entry_point() -> Vector2` | rule only | where the next enemy squad enters; `Vector2.INF` = default |
 | `enemy_desired(e, desired, delta) -> Vector2` | rule only | override enemy steering |
 | `enemy_speed_mul(e) -> float` | rule only | multiplies terrain speed |
+| `bot_goal() -> Vector2` | rule only, test bot (`--bot`) only | where the bot walks when no enemy is within 200 px; `Vector2.INF` = no special goal |
 | `hurt_mul(dmg, src) -> float` | rule only | multiplies damage to the hero; `0` blocks it |
 | `done() -> bool`, `title() -> String` | side only, at the end | a won battle with `done()` true gives `bonus` and +15 merit |
 

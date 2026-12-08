@@ -3,7 +3,9 @@ extends Node
 
 signal codex_unlocked(id: String)
 
-const PATH := "user://save.json"
+const PATH := "user://save.json"  # the original save = profile 1 (see core/profiles.gd)
+const Profiles = preload("res://src/core/profiles.gd")
+var path := PATH  # save file of the active pupil profile
 var d: Dictionary = {}
 var _dirty := false
 var _timer := 0.0
@@ -27,9 +29,17 @@ func _defaults() -> Dictionary:
 
 
 func _ready() -> void:
+	load_profile(Profiles.active_path())
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+## Load a save file (defaults for anything missing). Used at start and when a pupil profile is picked.
+func load_profile(p_path: String) -> void:
+	path = p_path
 	d = _defaults()
-	if FileAccess.file_exists(PATH):
-		var f := FileAccess.open(PATH, FileAccess.READ)
+	_dirty = false
+	if FileAccess.file_exists(path):
+		var f := FileAccess.open(path, FileAccess.READ)
 		if f:
 			var p: Variant = JSON.parse_string(f.get_as_text())
 			if p is Dictionary:
@@ -37,7 +47,6 @@ func _ready() -> void:
 					d[k] = p[k]
 	Loc.lang = str(d["lang"])
 	Loc.bilingual = bool(d["bilingual"])
-	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
 func _process(delta: float) -> void:
@@ -59,7 +68,7 @@ func get_v(k: String, fallback: Variant = null) -> Variant:
 
 func save() -> void:
 	_dirty = false
-	var f := FileAccess.open(PATH, FileAccess.WRITE)
+	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(d, "\t"))
 

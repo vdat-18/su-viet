@@ -28,6 +28,7 @@
  "mode": {
   "type": "waves",
   "terrain": "water",
+  "rule": "ven_bien",
   "objective": "boss",
   "modifier": "none",
   "faction_color": "#3b5b8c",

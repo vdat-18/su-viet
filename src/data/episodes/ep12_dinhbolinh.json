@@ -30,6 +30,7 @@
   "terrain": "land",
   "objective": "boss",
   "modifier": "none",
+  "rule": "dep_loan",
   "faction_color": "#7a3a1a",
   "waves": [
    {

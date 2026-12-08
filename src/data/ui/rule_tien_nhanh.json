@@ -1,0 +1,65 @@
+{
+ "tn_intro": {
+  "vi": "Nối đường cho nhanh! Chạy đến từng nút đường khi nó sáng và đứng đó một lúc. Mỗi nút nối xong sẽ gọi một đoàn người đến giữ cầu (luật chơi, không phải lịch sử).",
+  "en": "Reconnect the roads fast! Run to each road post when it lights up and stand there for a moment. Each post you connect sends a column of helpers to the bridge (game rule, not history)."
+ },
+ "tn_open": {
+  "vi": "Đường %d đã mở! Còn %d giây.",
+  "en": "Road %d is open! %d seconds left."
+ },
+ "tn_connected": {
+  "vi": "Đã nối đường %d! Một đoàn người đang đến cầu.",
+  "en": "Road %d connected! A column is heading to the bridge."
+ },
+ "tn_connected_late": {
+  "vi": "Đã nối đường %d, hơi muộn. Một người đến cầu.",
+  "en": "Road %d connected, a little late. One helper heads to the bridge."
+ },
+ "tn_unlock_next": {
+  "vi": "Đường %d cũng mở ra rồi!",
+  "en": "Road %d opens too!"
+ },
+ "tn_late": {
+  "vi": "Hết giờ cho đường %d. Vẫn nối được, nhưng đoàn nhỏ hơn.",
+  "en": "Time is up for road %d. You can still connect it, but the column is smaller."
+ },
+ "tn_hist_1": {
+  "vi": "Ngoài đời: cuộc Tổng tiến công và nổi dậy mùa xuân 1975 mở màn bằng Chiến dịch Tây Nguyên (4–24/3).",
+  "en": "In real history: the spring 1975 General Offensive and Uprising opened with the Central Highlands campaign (4-24 March)."
+ },
+ "tn_hist_2": {
+  "vi": "Ngoài đời: Chiến dịch Hồ Chí Minh bắt đầu lúc 17 giờ ngày 26/4/1975.",
+  "en": "In real history: the Ho Chi Minh Campaign began at 5 pm on 26 April 1975."
+ },
+ "tn_hist_3": {
+  "vi": "Ngoài đời: trưa ngày 30/4/1975, chiến tranh kết thúc. Năm 1976, đất nước thống nhất.",
+  "en": "In real history: at midday on 30 April 1975 the war ended. In 1976 the country was reunified."
+ },
+ "tn_all": {
+  "vi": "Cả ba con đường đã nối về cầu! %d/3 đúng giờ. Hạng: %s (+%d điểm công).",
+  "en": "All three roads are joined at the bridge! %d/3 on time. Grade: %s (+%d merit)."
+ },
+ "tn_grade_1": {"vi": "Cố lên", "en": "Keep going"},
+ "tn_grade_2": {"vi": "Nhanh", "en": "Fast"},
+ "tn_grade_3": {"vi": "Rất nhanh", "en": "Very fast"},
+ "tn_hud": {
+  "vi": "Đường nối %d/3 · đúng giờ %d",
+  "en": "Roads joined %d/3 · on time %d"
+ },
+ "tn_hud_open": {
+  "vi": "Đường %d: còn %d giây",
+  "en": "Road %d: %d s left"
+ },
+ "tn_hud_late": {
+  "vi": "Đường %d: quá giờ, vẫn nối được",
+  "en": "Road %d: late, still open"
+ },
+ "tn_name": {
+  "vi": "Đường %d",
+  "en": "Road %d"
+ },
+ "tn_bridge": {
+  "vi": "Cầu (ẩn dụ)",
+  "en": "The bridge (metaphor)"
+ }
+}

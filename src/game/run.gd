@@ -449,8 +449,14 @@ func _bot_move() -> Vector2:
 	if not scrolls.is_empty() and enemies.size() <= 2:
 		return (scrolls[0]["p"] - player.position).normalized()
 	var home := Vector2(640.0, 430.0) if line_rule else Vector2(330.0, 360.0)
-	var v := (home - player.position) * 0.01
 	var n := _nearest_enemy(player.position)
+	if rule and rule.has_method("bot_goal") and not (n and n.position.distance_to(player.position) < 200.0):
+		var bg: Vector2 = rule.bot_goal()  # optional rule hook: where the test bot should walk (INF = nowhere special)
+		if bg != Vector2.INF:
+			if player.position.distance_to(bg) < 30.0:
+				return Vector2.ZERO
+			return (bg - player.position).normalized()
+	var v := (home - player.position) * 0.01
 	if n and n.position.distance_to(player.position) < 260.0:
 		var away: Vector2 = (player.position - n.position).normalized()
 		v += away + away.orthogonal() * 0.6
@@ -1231,9 +1237,28 @@ func _update_enemies(delta: float) -> void:
 			smul *= float(rule.enemy_speed_mul(e))
 		if slow_t > 0.0:
 			smul *= 0.6 if e.is_boss else 0.45
+		var pos_before: Vector2 = e.position
 		e.position += (e.vel * smul + e.knock) * delta
 		if terrain and not routing:
 			e.position = terrain.push_out(e.position, e.radius * 0.8)
+		if not routing and not e.is_stuck() and not e.retreating and dist > 120.0 and desired.length() > 20.0 and e.charge_t <= 0.0:
+			# stuck detector: a soldier pushing straight into a rock slides nowhere. After ~1.5 s without
+			# progress it sidesteps (alternating side) for a moment, which gets it round the obstacle.
+			var nudge_t: float = float(e.get_meta("nudge_t", 0.0))
+			if nudge_t > 0.0:
+				nudge_t -= delta
+				e.position += desired.normalized().orthogonal() * float(e.get_meta("nudge_s", 1.0)) * e.speed * 0.9 * delta
+				if terrain:
+					e.position = terrain.push_out(e.position, e.radius * 0.8)
+				e.set_meta("nudge_t", nudge_t)
+			else:
+				var idle: float = float(e.get_meta("idle_t", 0.0))
+				idle = idle + delta if e.position.distance_to(pos_before) < 15.0 * delta else 0.0
+				if idle > 1.5:
+					idle = 0.0
+					e.set_meta("nudge_t", 1.2)
+					e.set_meta("nudge_s", -float(e.get_meta("nudge_s", -1.0)))
+				e.set_meta("idle_t", idle)
 		if e.vel.length() > 10.0:
 			e.heading = lerp_angle(e.heading, e.vel.angle(), clampf(delta * 5.0, 0.0, 1.0))
 		_clamp_to_water(e)
@@ -2167,6 +2192,7 @@ func _end_run(win: bool) -> void:
 		return
 	if bot:
 		print("BOT best_combo=", best_combo)
+		print("BOT hp=%d target=%d" % [int(player.hp), int(target.hp) if target else -1])
 		print("BOT END win=%s kills=%d stuck_kills=%d merit=%d t=%.0f" % [win, kills, stuck_kills, run_merit, time_total])
 	state = "end"
 	Engine.time_scale = Fx.base_ts

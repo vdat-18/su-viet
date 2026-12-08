@@ -27,6 +27,7 @@
  },
  "mode": {
   "type": "waves",
+  "rule": "tong_khoi_nghia",
   "terrain": "land",
   "objective": "defend",
   "modifier": "none",
