@@ -1,0 +1,17 @@
+{
+  "daily_btn": {"vi": "Thử thách hôm nay", "en": "Today's challenge"},
+  "daily_title": {"vi": "Thử thách hôm nay", "en": "Today's challenge"},
+  "daily_intro": {"vi": "Hôm nay có %d câu hỏi dành cho bạn!", "en": "Questions for you today: %d"},
+  "daily_hello": {"vi": "Rất vui được gặp bạn. Mình cùng học nhé!", "en": "Good to see you. Let's learn together!"},
+  "daily_streak": {"vi": "Chuỗi ngày học: %d", "en": "Learning streak (days): %d"},
+  "daily_total": {"vi": "Tổng số ngày bạn đã tham gia: %d", "en": "Days you have joined in: %d"},
+  "daily_start": {"vi": "Bắt đầu", "en": "Start"},
+  "daily_resume": {"vi": "Làm tiếp", "en": "Continue"},
+  "daily_done": {"vi": "Bạn đã xong thử thách hôm nay!", "en": "Today's challenge is done!"},
+  "daily_score": {"vi": "Trả lời đúng: %d/%d", "en": "Correct answers: %d/%d"},
+  "daily_tomorrow": {"vi": "Ngày mai sẽ có thử thách mới.", "en": "A new challenge arrives tomorrow."},
+  "daily_battle": {"vi": "Ra trận (tùy chọn)", "en": "Battle (optional)"},
+  "daily_battle_hint": {"vi": "Trận hôm nay: %s", "en": "Today's battle: %s"},
+  "daily_review": {"vi": "Ôn lại (%d câu)", "en": "Review (%d due)"},
+  "daily_due": {"vi": "Câu cần ôn hôm nay: %d", "en": "Due today: %d"}
+}

@@ -13,14 +13,24 @@ Sử Việt là game miễn phí cho học sinh. Chúng tôi cố gắng **khôn
 ## Game lưu gì, ở đâu
 
 Game lưu một tệp tiến độ trên máy: các tập đã chơi, số sao, thẻ Sử Ký đã mở, số câu trả lời đúng/sai,
-thời gian chơi, cài đặt, biệt danh và mã lớp (nếu có nhập), và các mã bài / mã kết quả của chế độ lớp học.
+thời gian chơi, số phút mở game trong ngày, giới hạn giờ chơi và mã PIN phụ huynh (nếu đặt), cài đặt,
+biệt danh và mã lớp (nếu có nhập), và các mã bài / mã kết quả của chế độ lớp học.
 
 - **Bản web:** tệp này nằm trong bộ nhớ của trình duyệt trên máy đó. Máy khác hoặc trình duyệt khác sẽ không thấy.
   Xóa dữ liệu duyệt web (hoặc dùng chế độ ẩn danh) thì tiến độ mất.
 - **Bản cài trên máy tính:** tệp nằm trong thư mục dữ liệu người dùng của máy.
-- Nút **"Xóa tiến trình"** trong Cài đặt xóa toàn bộ tiến độ trên máy đó.
+- Nút **"Xóa toàn bộ dữ liệu"** (Cài đặt, mục "Dành cho phụ huynh", hỏi xác nhận trước khi xóa) xóa tiến độ, cài đặt,
+  mã PIN và các tệp báo cáo game đã ghi trên máy đó. Tệp đã tải về từ trình duyệt (ví dụ CSV) cần tự xóa.
+- **Cài như ứng dụng / chơi không cần mạng:** trình duyệt giữ thêm một bản sao các tệp của game để chạy ngoại tuyến.
+  Bản sao này không chứa thông tin của bạn; xóa dữ liệu trang web trong trình duyệt sẽ xóa cả nó.
 
 Không có gì trong số này được gửi lên máy chủ nào.
+
+## Khu vực phụ huynh
+
+Mục "Dành cho phụ huynh" cho xem tóm tắt việc học, đặt giới hạn giờ chơi mỗi ngày (game chỉ nhắc nghỉ, không khóa)
+và xóa dữ liệu. Cửa vào là mã PIN hoặc một phép tính cho người lớn; đây là rào nhẹ, không phải bảo mật thật.
+Không có báo cáo nào được gửi đi.
 
 ## Chế độ lớp học
 
@@ -60,7 +70,12 @@ trực tuyến để thu mã kết quả), hãy làm theo quy định về dữ 
 - **No accounts.** No sign-up, no log-in.
 - **We do not collect names, e-mail, phone numbers, location or photos.**
 - **No data leaves the device.** Progress is saved only on the device (in the web build: in that browser's storage).
-  Clearing browser data deletes it. *Reset progress* in Settings deletes it too.
+  Clearing browser data deletes it. *Delete all data* (Settings, "For parents", asks for confirmation) deletes progress,
+  settings, PINs and the report files the game wrote; files downloaded from the browser must be deleted by hand.
+- **Parent area:** a learning summary, a daily play-time reminder (it does not lock the game) and data deletion, behind
+  a PIN or a sum for grown-ups. The minutes the game was open today, the limit and the PIN are stored on the device only.
+- **Install / offline play:** the browser keeps a copy of the game files so it runs without a network. That copy holds
+  no information about you.
 - **Nicknames only.** The nickname and class code fields are optional. Do not use real full names.
 - **No ads, no in-game purchases, no trackers, no cookies.**
 - **Classroom codes** (lesson code, result code) are made offline on the device. A result code holds only a nickname,

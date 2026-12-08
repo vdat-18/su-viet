@@ -57,9 +57,9 @@ func _ready() -> void:
 	left.add_child(UI.button(Loc.t("btn_review"), func(): Fx.goto("review", {"back": "menu"})))
 	var row2 := HBoxContainer.new()
 	row2.add_theme_constant_override("separation", 12)
-	var bo := UI.button(Loc.t("btn_order"), func(): Fx.goto("order", {"back": "menu"}))
-	var bv := UI.button(Loc.t("btn_vocab"), func(): Fx.goto("vocab", {"back": "menu"}))
-	for b2 in [bo, bv]:
+	var bd := UI.button(Loc.t("daily_btn"), func(): Fx.goto("daily", {"back": "menu"}))
+	var bx := UI.button(Loc.t("hub_btn"), func(): Fx.goto("explore", {"back": "menu"}))
+	for b2 in [bd, bx]:
 		b2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row2.add_child(b2)
 	left.add_child(row2)

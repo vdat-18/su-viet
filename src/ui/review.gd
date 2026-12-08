@@ -1,6 +1,9 @@
 extends Control
 ## "Thi Hương" review: 10 questions from episodes the player has reached.
-## Questions answered wrong before come first (spaced repetition); every answer shows an explanation.
+## Questions due today (src/core/srs.gd) come first, then other misses; every answer shows an explanation.
+
+const SRS := preload("res://src/core/srs.gd")
+const Daily := preload("res://src/ui/daily.gd")
 
 var args: Dictionary = {}
 var _qs: Array = []
@@ -13,8 +16,10 @@ const N := 10
 
 
 func _ready() -> void:
+	Daily.ensure_strings()
 	Sfx.music("story")
 	_content = UI.page(self, Loc.t("review_title"), str(args.get("back", "menu")))
+	_content.add_child(UI.label(Loc.t("daily_due") % SRS.due_count(), 22, UI.RED))
 	_qs = _pick_questions()
 	_status = UI.label("", 22, UI.INDIGO)
 	_content.add_child(_status)
@@ -41,7 +46,10 @@ func _reached_episodes() -> Array:
 func _pick_questions() -> Array:
 	var eps := _reached_episodes()
 	# history only: the English-vocabulary questions have their own practice screen
-	var pool: Array = Data.quiz.filter(func(q): return eps.has(str(q.get("topic", ""))) and not _is_vocab(q))
+	var pool: Array = Data.quiz.filter(func(q): return eps.has(str(q.get("topic", ""))) and not SRS.is_vocab(q))
+	# due questions first, even from an episode that no longer counts as reached
+	var due: Array = SRS.due_questions()
+	pool = pool.filter(func(q): return not due.has(q))
 	# last result per question id
 	var last: Dictionary = {}
 	for r in Save.d["qlog"]:
@@ -53,17 +61,12 @@ func _pick_questions() -> Array:
 	unseen.shuffle()
 	known.shuffle()
 	var out: Array = []
-	for group in [missed, unseen, known]:
+	for group in [due, missed, unseen, known]:
 		for q in group:
 			if out.size() >= N:
 				break
 			out.append(q)
 	return out
-
-
-func _is_vocab(q: Dictionary) -> bool:
-	var t := str((q.get("q", {}) as Dictionary).get("vi", ""))
-	return t.contains("tiếng Anh") or t.contains("tiếng Việt")
 
 
 func _next() -> void:

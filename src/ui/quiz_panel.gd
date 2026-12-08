@@ -6,6 +6,7 @@ extends Control
 signal answered(ok: bool)
 signal closed
 
+const SRS := preload("res://src/core/srs.gd")
 const VO_DIR := "res://assets/audio/vo/quiz/"
 const LETTERS := "ABCDEFGH"
 const OWN_UI := "res://src/data/ui/read_aloud.json"
@@ -204,4 +205,6 @@ func _pick(i: int) -> void:
 	_fb.text = head + "  " + Loc.both(question.get("explain", ""))
 	_next.visible = true
 	Sfx.play("good" if ok else "bad")
+	# every quiz (battle, review, daily) passes here, so the schedule needs no other hook
+	SRS.record(str(question.get("id", "")), ok)
 	answered.emit(ok)

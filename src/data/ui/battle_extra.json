@@ -1,0 +1,21 @@
+{
+  "endless_title": {"vi": "Thủ thành vô tận", "en": "Endless defence"},
+  "endless_intro": {"vi": "Chọn một triều đại và một bản đồ. Địch đến từng đợt, càng lúc càng đông. Giữ được bao nhiêu đợt?", "en": "Pick a dynasty and a map. Enemies come in waves that keep growing. How many can you hold?"},
+  "endless_best": {"vi": "Kỷ lục: %d đợt", "en": "Best: %d waves"},
+  "endless_none": {"vi": "Chưa có kỷ lục", "en": "No record yet"},
+  "endless_locked": {"vi": "Hoàn thành một màn của thời này để mở khóa.", "en": "Finish a level from this period to unlock it."},
+  "endless_goal": {"vi": "Trụ càng nhiều đợt càng tốt!", "en": "Survive as many waves as you can!"},
+  "endless_wave": {"vi": "Đợt %d", "en": "Wave %d"},
+  "endless_big": {"vi": "Đợt lớn!", "en": "Big wave!"},
+  "endless_bonus": {"vi": "Qua đợt %d: +%d công", "en": "Wave %d held: +%d merit"},
+  "endless_over": {"vi": "Trận thủ thành kết thúc", "en": "The defence is over"},
+  "endless_result": {"vi": "Trụ được %d đợt  •  Hạ %d địch  •  +%d công", "en": "Held %d waves  •  %d enemies beaten  •  +%d merit"},
+  "endless_new_best": {"vi": "Kỷ lục mới!", "en": "New record!"},
+  "endless_again": {"vi": "Chơi lại", "en": "Play again"},
+  "endless_back": {"vi": "Chọn bản đồ khác", "en": "Choose another map"},
+  "ally_joins": {"vi": "%s đến giúp! Kỹ năng trong game: %s.", "en": "%s joins you! Game skill: %s."},
+  "ally_shop_title": {"vi": "Tướng đồng hành", "en": "Hero allies"},
+  "ally_shop_note": {"vi": "Mỗi vị chỉ xuất hiện đúng thời của mình. Kỹ năng là sáng tạo của trò chơi.", "en": "Each hero appears only in their own time. Skills are made up for the game."},
+  "ally_ready": {"vi": "Đã mở", "en": "Unlocked"},
+  "ally_locked": {"vi": "Thắng màn \"%s\" để mở", "en": "Win \"%s\" to unlock"}
+}

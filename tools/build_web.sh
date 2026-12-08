@@ -40,6 +40,12 @@ if [ "$1" != "--site-only" ]; then
 		echo "ERROR: web export failed (build/web/index.html or index.pck missing). See the Godot output above."
 		exit 1
 	fi
+	for f in index.manifest.json index.service.worker.js index.offline.html; do
+		if [ ! -f "build/web/$f" ]; then
+			echo "ERROR: PWA file build/web/$f missing. Check progressive_web_app/* in export_presets.cfg."
+			exit 1
+		fi
+	done
 	echo "Web export OK: $(du -sh build/web | cut -f1) in build/web/"
 	# GitHub Pages refuses files over 100 MB; the whole download should also stay small for school networks.
 	PCK_MB=$(( $(wc -c < build/web/index.pck) / 1048576 ))

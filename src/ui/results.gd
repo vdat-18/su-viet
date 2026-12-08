@@ -3,6 +3,7 @@ extends Control
 ## In classroom mode it also shows the result code the student gives to the teacher.
 
 const CL := preload("res://src/ui/classroom.gd")
+const Badges := preload("res://src/core/badges.gd")
 
 var args: Dictionary = {}
 
@@ -55,6 +56,10 @@ func _ready() -> void:
 	rv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rv.add_theme_constant_override("separation", 10)
 	sc.add_child(rv)
+	if args.has("quiz_total"):  # real runs only: announce badges once
+		Badges.ensure_strings()
+		for id in Badges.take_new():
+			rv.add_child(UI.label("★ %s %s - %s" % [Loc.t("album_new_badge"), Loc.t("badge_" + id), Loc.t("badge_%s_d" % id)], 22, UI.RED))
 	var read: Array = args.get("scrolls", [])
 	if not read.is_empty():
 		rv.add_child(UI.label(Loc.t("res_learned"), 26, UI.GREEN))

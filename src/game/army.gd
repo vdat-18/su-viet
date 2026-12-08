@@ -422,6 +422,16 @@ func on_wave_end() -> void:
 	_say(pl.position, _t("army_reinforce") % missing, Color(0.6, 0.95, 0.55))
 
 
+## Bring up to n fresh soldiers (never more than two above the starting roster). Returns how many came.
+func reinforce(n: int) -> int:
+	var count := maxi(0, mini(n, _start_count + 2 - alive_count()))
+	var pl: Unit = run.player
+	for i in count:
+		var a := _spawn_ally(_most_missing_type(), pl.position + Vector2(randf_range(-90, 90), randf_range(-90, 90)))
+		run._particle(a.position, Color(0.6, 1.0, 0.6, 0.9), 8)
+	return count
+
+
 ## Damage one ally (also usable by run.gd for special attacks).
 func damage_ally(a: Unit, dmg: float) -> void:
 	if not is_instance_valid(a) or a.hp <= 0.0:

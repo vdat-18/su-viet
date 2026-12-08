@@ -1,0 +1,862 @@
+{
+ "people": [
+  {
+   "id": "an_duong_vuong",
+   "name": {
+    "vi": "An Dương Vương (Thục Phán)",
+    "en": "An Duong Vuong (Thuc Phan)"
+   },
+   "years": null,
+   "uncertain": false,
+   "episode": "ep02_aduongvuong",
+   "cards": [
+    "c02_au_lac"
+   ],
+   "event": {
+    "vi": "Theo sử cũ, lập nước Âu Lạc, đóng đô ở Cổ Loa",
+    "en": "By old histories, founded Au Lac with its capital at Co Loa"
+   },
+   "line": {
+    "card": "c02_au_lac",
+    "vi": "Theo sử cũ, Thục Phán, thủ lĩnh người Âu Việt, đánh bại vua Hùng cuối cùng khoảng 258–257 TCN, xưng An Dương Vương, hợp hai vùng Âu Việt và Lạc Việt thành nước Âu Lạc, đóng đô ở Cổ Loa.",
+    "en": "Old histories say Thuc Phan, leader of the Au Viet, defeated the last Hung King around 258-257 BCE, took the title An Duong Vuong, joined the Au Viet and Lac Viet lands into Au Lac, and made Co Loa his capital."
+   }
+  },
+  {
+   "id": "trieu_da",
+   "name": {
+    "vi": "Triệu Đà",
+    "en": "Trieu Da (Zhao Tuo)"
+   },
+   "years": {
+    "vi": "mất khoảng 137 TCN",
+    "en": "died about 137 BCE"
+   },
+   "uncertain": true,
+   "episode": "ep03_trieuda",
+   "cards": [
+    "c03_zhao_tuo_who",
+    "c03_nam_viet"
+   ],
+   "event": {
+    "vi": "Lập nước Nam Việt và sáp nhập Âu Lạc",
+    "en": "Founded Nam Viet and annexed Au Lac"
+   },
+   "line": {
+    "card": "c03_historians",
+    "vi": "Sử gia Lê Văn Hưu (thế kỷ XIII) chép nhà Triệu như một triều đại của nước ta; Đại Việt sử ký toàn thư cũng làm vậy.",
+    "en": "The historian Le Van Huu (13th century) counted the Trieu as a dynasty of our country, and so did the Dai Viet su ky toan thu."
+   }
+  },
+  {
+   "id": "trung_sisters",
+   "name": {
+    "vi": "Hai Bà Trưng",
+    "en": "The Trung Sisters"
+   },
+   "years": null,
+   "uncertain": false,
+   "episode": "ep04_haibatrung",
+   "cards": [
+    "c04_sisters",
+    "c04_hat_mon"
+   ],
+   "event": {
+    "vi": "Dựng cờ khởi nghĩa ở cửa sông Hát năm 40",
+    "en": "Raised the revolt at the mouth of the Hat River in the year 40"
+   },
+   "line": {
+    "card": "c04_sisters",
+    "vi": "Hai chị em lãnh đạo cuộc khởi nghĩa đầu tiên chống Bắc thuộc do phụ nữ đứng đầu.",
+    "en": "The sisters led the first uprising against the Northern Domination headed by women."
+   }
+  },
+  {
+   "id": "ba_trieu",
+   "name": {
+    "vi": "Bà Triệu",
+    "en": "Lady Trieu"
+   },
+   "years": {
+    "vi": "sinh khoảng 226, mất lúc 21–23 tuổi",
+    "en": "born about 226, died aged 21–23"
+   },
+   "uncertain": true,
+   "episode": "ep05_batrieu",
+   "cards": [
+    "c05_who",
+    "c05_uprising_248"
+   ],
+   "event": {
+    "vi": "Khởi nghĩa ở Cửu Chân năm 248 chống nhà Ngô",
+    "en": "Rose in Cuu Chan in 248 against the Wu"
+   },
+   "line": {
+    "card": "c05_saying",
+    "vi": "Sách cũ kể bà từng nói muốn cưỡi cơn gió mạnh, đạp sóng dữ, chém cá kình ở biển Đông.",
+    "en": "Later books say she once declared she wished to ride the great winds, tread the fierce waves and slay the sea whales."
+   }
+  },
+  {
+   "id": "ly_bi",
+   "name": {
+    "vi": "Lý Bí (Lý Nam Đế)",
+    "en": "Ly Bi (Ly Nam De)"
+   },
+   "years": {
+    "vi": "mất khoảng 548",
+    "en": "died about 548"
+   },
+   "uncertain": true,
+   "episode": "ep06_lynamde",
+   "cards": [
+    "c06_ly_bi",
+    "c06_van_xuan"
+   ],
+   "event": {
+    "vi": "Xưng đế năm 544, đặt tên nước là Vạn Xuân",
+    "en": "Became emperor in 544 and named the state Van Xuan"
+   },
+   "line": {
+    "card": "c06_van_xuan",
+    "vi": "Năm 544 Lý Bí xưng đế, thường gọi là Lý Nam Đế, đặt tên nước là Vạn Xuân, nghĩa là muôn mùa xuân, mong đất nước bền lâu.",
+    "en": "In 544 Ly Bi proclaimed himself emperor, usually called Ly Nam De, and named the state Van Xuan, 'ten thousand springs', hoping it would last."
+   }
+  },
+  {
+   "id": "trieu_quang_phuc",
+   "name": {
+    "vi": "Triệu Quang Phục",
+    "en": "Trieu Quang Phuc"
+   },
+   "years": null,
+   "uncertain": false,
+   "episode": "ep06_lynamde",
+   "cards": [
+    "c06_trieu",
+    "c06_da_trach"
+   ],
+   "event": {
+    "vi": "Đánh du kích ở đầm Dạ Trạch chống quân Lương",
+    "en": "Fought a guerrilla war in the Da Trach marsh against the Liang"
+   },
+   "line": {
+    "card": "c06_da_trach",
+    "vi": "Theo nhiều sách, ban ngày quân Triệu ẩn náu, ban đêm dùng thuyền nhỏ đánh úp doanh trại quân Lương.",
+    "en": "According to many books, Trieu's troops hid by day and used small boats to raid Liang camps by night."
+   }
+  },
+  {
+   "id": "mai_thuc_loan",
+   "name": {
+    "vi": "Mai Thúc Loan",
+    "en": "Mai Thuc Loan"
+   },
+   "years": null,
+   "uncertain": false,
+   "episode": "ep07_maithucloan_phunghung",
+   "cards": [
+    "c07_mai"
+   ],
+   "event": {
+    "vi": "Chống nhà Đường, xưng Mai Hắc Đế",
+    "en": "Rose against the Tang and took the title Mai Hac De"
+   },
+   "line": {
+    "card": "c07_mai",
+    "vi": "Ông nổi dậy chống nhà Đường, xưng Mai Hắc Đế, nghĩa là Hắc Đế (Vua Đen), và xây thành Vạn An.",
+    "en": "He rose against the Tang, took the title Mai Hac De (the 'Black Emperor'), and built the citadel of Van An."
+   }
+  },
+  {
+   "id": "phung_hung",
+   "name": {
+    "vi": "Phùng Hưng",
+    "en": "Phung Hung"
+   },
+   "years": null,
+   "uncertain": false,
+   "episode": "ep07_maithucloan_phunghung",
+   "cards": [
+    "c07_phung_hung",
+    "c07_bo_cai"
+   ],
+   "event": {
+    "vi": "Vây phủ đô hộ ở Tống Bình, được tôn là Bố Cái Đại Vương",
+    "en": "Besieged the protectorate at Tong Binh; honoured as Bo Cai Dai Vuong"
+   },
+   "line": {
+    "card": "c07_bo_cai",
+    "vi": "Sau khi Phùng Hưng mất, con là Phùng An tôn cha là Bố Cái Đại Vương.",
+    "en": "After Phung Hung died, his son Phung An honoured him as Bo Cai Dai Vuong."
+   }
+  },
+  {
+   "id": "khuc_thua_du",
+   "name": {
+    "vi": "Khúc Thừa Dụ",
+    "en": "Khuc Thua Du"
+   },
+   "years": {
+    "vi": "mất 907",
+    "en": "died 907"
+   },
+   "uncertain": false,
+   "episode": "ep08_khuc",
+   "cards": [
+    "c08_khuc_thua_du"
+   ],
+   "event": {
+    "vi": "Vào thành Đại La năm 905, tự xưng tiết độ sứ",
+    "en": "Entered Dai La in 905 and declared himself military governor"
+   },
+   "line": {
+    "card": "c08_khuc_thua_du",
+    "vi": "Năm 905, sau khi quan Đường bị loại bỏ, ông vào thành Đại La với sự ủng hộ của dân và tự xưng tiết độ sứ.",
+    "en": "In 905, after the Tang governor was removed, he entered the citadel of Dai La with popular support and took the title tiet do su."
+   }
+  },
+  {
+   "id": "khuc_hao",
+   "name": {
+    "vi": "Khúc Hạo",
+    "en": "Khuc Hao"
+   },
+   "years": {
+    "vi": "mất 917",
+    "en": "died 917"
+   },
+   "uncertain": false,
+   "episode": "ep08_khuc",
+   "cards": [
+    "c08_khuc_hao",
+    "c08_reforms"
+   ],
+   "event": {
+    "vi": "Nối chức cha năm 907 và làm cải cách",
+    "en": "Succeeded his father in 907 and made reforms"
+   },
+   "line": {
+    "card": "c08_khuc_hao",
+    "vi": "Các sử gia thường coi ông là nhà cải cách đầu tiên của thời tự chủ.",
+    "en": "Historians often call him the first reformer of the autonomy era."
+   }
+  },
+  {
+   "id": "duong_dinh_nghe",
+   "name": {
+    "vi": "Dương Đình Nghệ",
+    "en": "Duong Dinh Nghe"
+   },
+   "years": {
+    "vi": "mất 937",
+    "en": "died 937"
+   },
+   "uncertain": false,
+   "episode": "ep10_duongdinhnghe931",
+   "cards": [
+    "c10_duong_dinh_nghe",
+    "c10_931"
+   ],
+   "event": {
+    "vi": "Đuổi quân Nam Hán khỏi Đại La năm 931",
+    "en": "Drove the Southern Han out of Dai La in 931"
+   },
+   "line": {
+    "card": "c10_931",
+    "vi": "Năm 931, Dương Đình Nghệ kéo quân từ Ái Châu ra vây thành Đại La.",
+    "en": "In 931 Duong Dinh Nghe marched from Ai Chau and besieged the citadel of Dai La."
+   }
+  },
+  {
+   "id": "ngo_quyen",
+   "name": {
+    "vi": "Ngô Quyền",
+    "en": "Ngo Quyen"
+   },
+   "years": {
+    "vi": "mất 944",
+    "en": "died 944"
+   },
+   "uncertain": false,
+   "episode": "ep11_bachdang938",
+   "cards": [
+    "c938_ngo_quyen",
+    "c938_stakes",
+    "c938_tide"
+   ],
+   "event": {
+    "vi": "Dùng cọc ngầm thắng quân Nam Hán trên sông Bạch Đằng năm 938",
+    "en": "Beat the Southern Han with hidden stakes on the Bach Dang in 938"
+   },
+   "line": {
+    "card": "c938_tide",
+    "vi": "Ngô Quyền đã biết lợi dụng quy luật này, đợi triều lên cho thuyền giặc vào, rồi đánh khi triều rút.",
+    "en": "Ngo Quyen used this pattern, letting the enemy ships in on the rising tide and striking as the tide fell."
+   }
+  },
+  {
+   "id": "dinh_bo_linh",
+   "name": {
+    "vi": "Đinh Bộ Lĩnh",
+    "en": "Dinh Bo Linh"
+   },
+   "years": {
+    "vi": "sinh 924",
+    "en": "born 924"
+   },
+   "uncertain": false,
+   "episode": "ep12_dinhbolinh",
+   "cards": [
+    "c12_dinh_bo_linh",
+    "c12_968"
+   ],
+   "event": {
+    "vi": "Dẹp loạn 12 sứ quân, lên ngôi năm 968",
+    "en": "Ended the Twelve Warlords period and took the throne in 968"
+   },
+   "line": {
+    "card": "c12_968",
+    "vi": "Năm 968 loạn chấm dứt, Đinh Bộ Lĩnh được tôn là Vạn Thắng Vương.",
+    "en": "In 968 the chaos ended and Dinh Bo Linh was honoured as Van Thang Vuong."
+   }
+  },
+  {
+   "id": "le_hoan",
+   "name": {
+    "vi": "Lê Hoàn",
+    "en": "Le Hoan"
+   },
+   "years": null,
+   "uncertain": false,
+   "episode": "ep13_lehoan981",
+   "cards": [
+    "c13_throne",
+    "c13_bach_dang"
+   ],
+   "event": {
+    "vi": "Lên ngôi năm 980, đánh bại quân Tống năm 981",
+    "en": "Became king in 980 and defeated the Song in 981"
+   },
+   "line": {
+    "card": "c13_throne",
+    "vi": "Năm 980, trước nguy cơ quân Tống kéo sang, Thái hậu Dương Vân Nga và các tướng lĩnh tôn Lê Hoàn lên ngôi vua.",
+    "en": "In 980, facing the threat of a Song attack, Queen Mother Duong Van Nga and the generals raised Le Hoan to king."
+   }
+  },
+  {
+   "id": "ly_cong_uan",
+   "name": {
+    "vi": "Lý Công Uẩn",
+    "en": "Ly Cong Uan"
+   },
+   "years": {
+    "vi": "974–1028",
+    "en": "974–1028"
+   },
+   "uncertain": false,
+   "episode": "ep14_lythaito1010",
+   "cards": [
+    "c14_ly_cong_uan",
+    "c14_move_1010"
+   ],
+   "event": {
+    "vi": "Dời đô từ Hoa Lư ra Thăng Long năm 1010",
+    "en": "Moved the capital from Hoa Lu to Thang Long in 1010"
+   },
+   "line": {
+    "card": "c14_chieu",
+    "vi": "Đại La được khen là nơi trung tâm, rộng, bằng phẳng, cao ráo, không lo ngập lụt.",
+    "en": "Dai La is praised as central, broad, flat, high and dry, free of floods."
+   }
+  },
+  {
+   "id": "ly_thuong_kiet",
+   "name": {
+    "vi": "Lý Thường Kiệt",
+    "en": "Ly Thuong Kiet"
+   },
+   "years": {
+    "vi": "1019–1105",
+    "en": "1019–1105"
+   },
+   "uncertain": false,
+   "episode": "ep15_lythuongkiet1077",
+   "cards": [
+    "c15_ly_thuong_kiet",
+    "c15_line"
+   ],
+   "event": {
+    "vi": "Lập phòng tuyến sông Như Nguyệt chặn quân Tống",
+    "en": "Built the Nhu Nguyet River defence line against the Song"
+   },
+   "line": {
+    "card": "c15_line",
+    "vi": "Lý Thường Kiệt cho dựng phòng tuyến dọc bờ nam với lũy đất và hàng rào tre, cho thuyền tuần phòng trên sông.",
+    "en": "Ly Thuong Kiet built a line along the south bank with an earthen rampart and bamboo fences, and boats patrolled the river."
+   }
+  },
+  {
+   "id": "tran_thu_do",
+   "name": {
+    "vi": "Trần Thủ Độ",
+    "en": "Tran Thu Do"
+   },
+   "years": null,
+   "uncertain": false,
+   "episode": "ep16_diephong_mongnguyen",
+   "cards": [
+    "c16_thu_do"
+   ],
+   "event": {
+    "vi": "Thái sư thời kháng chiến 1258: xin vua đừng lo",
+    "en": "Grand preceptor in 1258 who told the king not to worry"
+   },
+   "line": {
+    "card": "c16_thu_do",
+    "vi": "Theo Đại Việt sử ký toàn thư, khi vua Trần Thái Tông hỏi nên làm gì trước quân Mông Cổ, ông đáp: đầu thần chưa rơi xuống đất thì xin bệ hạ đừng lo.",
+    "en": "According to the Dai Viet su ky toan thu, when King Tran Thai Tong asked what to do about the Mongols, he replied: while his head had not fallen, the king should not worry."
+   }
+  },
+  {
+   "id": "tran_hung_dao",
+   "name": {
+    "vi": "Trần Hưng Đạo",
+    "en": "Tran Hung Dao"
+   },
+   "years": null,
+   "uncertain": false,
+   "episode": "ep17_bachdang1288",
+   "cards": [
+    "c17_hung_dao",
+    "c16_hich"
+   ],
+   "event": {
+    "vi": "Soạn Hịch tướng sĩ và chỉ huy trận Bạch Đằng 1288",
+    "en": "Wrote the Call to Officers and commanded at Bach Dang in 1288"
+   },
+   "line": {
+    "card": "c16_hich",
+    "vi": "Ông nhắc các tướng đừng lơ là, hãy luyện binh, học binh thư và sẵn sàng bảo vệ đất nước.",
+    "en": "He told his commanders not to be careless, to train troops, study military books and be ready to defend the land."
+   }
+  },
+  {
+   "id": "pham_ngu_lao",
+   "name": {
+    "vi": "Phạm Ngũ Lão",
+    "en": "Pham Ngu Lao"
+   },
+   "years": {
+    "vi": "1255–1320",
+    "en": "1255–1320"
+   },
+   "uncertain": false,
+   "episode": "ep16_diephong_mongnguyen",
+   "cards": [
+    "c16_pham_ngu_lao"
+   ],
+   "event": {
+    "vi": "Danh tướng nhà Trần, nổi tiếng với bài thơ Thuật hoài",
+    "en": "Tran general famous for the poem Thuat hoai"
+   },
+   "line": {
+    "card": "c16_pham_ngu_lao",
+    "vi": "Ông được Hưng Đạo Vương phát hiện tài năng và tiến cử lên triều.",
+    "en": "Hung Dao Vuong noticed his talent and recommended him to the court."
+   }
+  },
+  {
+   "id": "ho_quy_ly",
+   "name": {
+    "vi": "Hồ Quý Ly",
+    "en": "Ho Quy Ly"
+   },
+   "years": {
+    "vi": "sinh khoảng 1336",
+    "en": "born about 1336"
+   },
+   "uncertain": true,
+   "episode": "ep17b_nhaho1400",
+   "cards": [
+    "c17b_ho_quy_ly"
+   ],
+   "event": {
+    "vi": "Lên ngôi năm 1400, đổi tên nước là Đại Ngu",
+    "en": "Took the throne in 1400 and renamed the state Dai Ngu"
+   },
+   "line": {
+    "card": "c17b_ho_quy_ly",
+    "vi": "Năm 1400, ông phế vua nhỏ Trần Thiếu Đế, cháu ngoại của mình, rồi lên ngôi và đổi tên nước thành Đại Ngu.",
+    "en": "In 1400 he removed the child king Tran Thieu De, his own grandson, took the throne and renamed the country Dai Ngu."
+   }
+  },
+  {
+   "id": "le_loi",
+   "name": {
+    "vi": "Lê Lợi",
+    "en": "Le Loi"
+   },
+   "years": {
+    "vi": "1385–1433",
+    "en": "1385–1433"
+   },
+   "uncertain": false,
+   "episode": "ep18_lamson1418",
+   "cards": [
+    "c18_le_loi"
+   ],
+   "event": {
+    "vi": "Dựng cờ khởi nghĩa Lam Sơn năm 1418",
+    "en": "Raised the Lam Son uprising in 1418"
+   },
+   "line": {
+    "card": "c18_le_loi",
+    "vi": "Ngày 7/2/1418 ông xưng Bình Định vương, dựng cờ khởi nghĩa.",
+    "en": "On 7 February 1418 he took the title Binh Dinh Vuong and raised the revolt."
+   }
+  },
+  {
+   "id": "nguyen_trai",
+   "name": {
+    "vi": "Nguyễn Trãi",
+    "en": "Nguyen Trai"
+   },
+   "years": {
+    "vi": "1380–1442",
+    "en": "1380–1442"
+   },
+   "uncertain": false,
+   "episode": "ep18_lamson1418",
+   "cards": [
+    "c18_nguyen_trai",
+    "c18_binh_ngo"
+   ],
+   "event": {
+    "vi": "Soạn Bình Ngô đại cáo",
+    "en": "Wrote the Great Proclamation on the Defeat of the Ngo"
+   },
+   "line": {
+    "card": "c18_binh_ngo",
+    "vi": "Bài mở đầu bằng câu nổi tiếng: Việc nhân nghĩa cốt ở yên dân.",
+    "en": "It opens with a famous line: the work of humaneness is to bring peace to the people."
+   }
+  },
+  {
+   "id": "le_thanh_tong",
+   "name": {
+    "vi": "Lê Thánh Tông",
+    "en": "Le Thanh Tong"
+   },
+   "years": {
+    "vi": "1442–1497",
+    "en": "1442–1497"
+   },
+   "uncertain": false,
+   "episode": "ep19_lethanhtong",
+   "cards": [
+    "c19_reign",
+    "c19_law"
+   ],
+   "event": {
+    "vi": "Trị vì thời Hồng Đức, ban hành bộ luật nổi tiếng",
+    "en": "Ruled in the Hong Duc era and issued the famous law code"
+   },
+   "line": {
+    "card": "c19_law",
+    "vi": "Luật nghiêm trị việc phá đê, hại mùa màng, giết trâu bò, và cho con gái thừa kế, vợ quản lý tài sản.",
+    "en": "It punished harming dikes, crops and cattle, and let daughters inherit and wives manage property."
+   }
+  },
+  {
+   "id": "nguyen_hoang",
+   "name": {
+    "vi": "Nguyễn Hoàng",
+    "en": "Nguyen Hoang"
+   },
+   "years": {
+    "vi": "1525–1613",
+    "en": "1525–1613"
+   },
+   "uncertain": false,
+   "episode": "ep19b_trinhnguyen",
+   "cards": [
+    "c19b_nguyenhoang"
+   ],
+   "event": {
+    "vi": "Vào trấn thủ Thuận Hóa năm 1558",
+    "en": "Went south to govern Thuan Hoa in 1558"
+   },
+   "line": {
+    "card": "c19b_nguyenhoang",
+    "vi": "Ông chiêu mộ dân khai hoang, mở rộng buôn bán.",
+    "en": "He gathered settlers to clear land and encouraged trade."
+   }
+  },
+  {
+   "id": "dao_duy_tu",
+   "name": {
+    "vi": "Đào Duy Từ",
+    "en": "Dao Duy Tu"
+   },
+   "years": {
+    "vi": "1572–1634",
+    "en": "1572–1634"
+   },
+   "uncertain": false,
+   "episode": "ep19b_trinhnguyen",
+   "cards": [
+    "c19b_luythay"
+   ],
+   "event": {
+    "vi": "Bày kế đắp Lũy Thầy ở Quảng Bình",
+    "en": "Planned the Thay Ramparts in Quang Binh"
+   },
+   "line": {
+    "card": "c19b_luythay",
+    "vi": "Người đời kính trọng gọi ông là thầy, nên gọi là Lũy Thầy.",
+    "en": "People respectfully called him \"teacher\" (thay), so the walls are known as Luy Thay."
+   }
+  },
+  {
+   "id": "quang_trung",
+   "name": {
+    "vi": "Nguyễn Huệ (Quang Trung)",
+    "en": "Nguyen Hue (Quang Trung)"
+   },
+   "years": null,
+   "uncertain": false,
+   "episode": "ep21_quangtrung1789",
+   "cards": [
+    "c21_proclaim",
+    "c21_ngoc_hoi",
+    "c20_nguyen_hue"
+   ],
+   "event": {
+    "vi": "Đại phá quân Thanh dịp Tết Kỷ Dậu 1789",
+    "en": "Crushed the Qing army at the Lunar New Year of 1789"
+   },
+   "line": {
+    "card": "c21_ngoc_hoi",
+    "vi": "Sáng mùng 5 Tết (30/1/1789), quân Tây Sơn dùng ván ghép che đỡ, đưa voi chiến tiến vào phá đồn.",
+    "en": "On the morning of the 5th of Tet (30 January 1789), the Tay Son used shield boards for cover and sent war elephants in to break the fort."
+   }
+  },
+  {
+   "id": "gia_long",
+   "name": {
+    "vi": "Nguyễn Ánh (Gia Long)",
+    "en": "Nguyen Anh (Gia Long)"
+   },
+   "years": null,
+   "uncertain": false,
+   "episode": "ep22_phapxamluoc1858",
+   "cards": [
+    "c22_gialong",
+    "c20_nguyen_anh"
+   ],
+   "event": {
+    "vi": "Lên ngôi năm 1802, mở đầu triều Nguyễn",
+    "en": "Took the throne in 1802, opening the Nguyen dynasty"
+   },
+   "line": {
+    "card": "c22_gialong",
+    "vi": "Năm 1802, Nguyễn Ánh lên ngôi hoàng đế, niên hiệu Gia Long, mở đầu triều Nguyễn.",
+    "en": "In 1802 Nguyen Anh became emperor with the reign name Gia Long, starting the Nguyen dynasty."
+   }
+  },
+  {
+   "id": "nguyen_tri_phuong",
+   "name": {
+    "vi": "Nguyễn Tri Phương",
+    "en": "Nguyen Tri Phuong"
+   },
+   "years": null,
+   "uncertain": false,
+   "episode": "ep22_phapxamluoc1858",
+   "cards": [
+    "c22_nguyen_tri_phuong"
+   ],
+   "event": {
+    "vi": "Chỉ huy quân triều đình ở Đà Nẵng năm 1858",
+    "en": "Led the court's army at Da Nang in 1858"
+   },
+   "line": {
+    "card": "c22_nguyen_tri_phuong",
+    "vi": "Nguyễn Tri Phương là quan lớn của triều Nguyễn, chỉ huy quân triều đình chống lại cuộc tấn công của liên quân Pháp và Tây Ban Nha ở Đà Nẵng năm 1858.",
+    "en": "Nguyen Tri Phuong was a senior official of the Nguyen court. He commanded the court's troops against the French and Spanish attack at Da Nang in 1858."
+   }
+  },
+  {
+   "id": "ham_nghi",
+   "name": {
+    "vi": "Vua Hàm Nghi",
+    "en": "Emperor Ham Nghi"
+   },
+   "years": null,
+   "uncertain": false,
+   "episode": "ep23_yeunuoc_dautranh",
+   "cards": [
+    "c23_hamnghi"
+   ],
+   "event": {
+    "vi": "Vị vua trẻ ra chiếu Cần Vương năm 1885",
+    "en": "The young emperor who issued the Can Vuong edict in 1885"
+   },
+   "line": {
+    "card": "c23_hamnghi",
+    "vi": "Hàm Nghi là vị vua trẻ của triều Nguyễn, được xem là biểu tượng của phong trào Cần Vương.",
+    "en": "Ham Nghi was a young Nguyen emperor, seen as the figurehead of the Can Vuong movement."
+   }
+  },
+  {
+   "id": "phan_dinh_phung",
+   "name": {
+    "vi": "Phan Đình Phùng",
+    "en": "Phan Dinh Phung"
+   },
+   "years": {
+    "vi": "mất cuối 1895 (có tài liệu ghi 1896)",
+    "en": "died late 1895 (some sources say 1896)"
+   },
+   "uncertain": true,
+   "episode": "ep23_yeunuoc_dautranh",
+   "cards": [
+    "c23_phandinhphung"
+   ],
+   "event": {
+    "vi": "Lãnh đạo khởi nghĩa Hương Khê",
+    "en": "Led the Huong Khe uprising"
+   },
+   "line": {
+    "card": "c23_phandinhphung",
+    "vi": "Phan Đình Phùng lãnh đạo khởi nghĩa Hương Khê (Hà Tĩnh) với căn cứ ở Vũ Quang.",
+    "en": "Phan Dinh Phung led the Huong Khe uprising (Ha Tinh) from a base at Vu Quang."
+   }
+  },
+  {
+   "id": "phan_boi_chau",
+   "name": {
+    "vi": "Phan Bội Châu",
+    "en": "Phan Boi Chau"
+   },
+   "years": {
+    "vi": "mất 1940",
+    "en": "died 1940"
+   },
+   "uncertain": false,
+   "episode": "ep23_yeunuoc_dautranh",
+   "cards": [
+    "c23_phanboichau",
+    "c23_dongdu"
+   ],
+   "event": {
+    "vi": "Tổ chức phong trào Đông Du từ 1905",
+    "en": "Organised the Go East movement from 1905"
+   },
+   "line": {
+    "card": "c23_phanboichau",
+    "vi": "Ông cùng các đồng chí lập Duy Tân hội năm 1904, tổ chức Đông Du từ 1905 và mất năm 1940 ở Huế.",
+    "en": "With his comrades he founded Duy Tan Hoi in 1904, organised Dong Du from 1905, and died in 1940 in Hue."
+   }
+  },
+  {
+   "id": "phan_chau_trinh",
+   "name": {
+    "vi": "Phan Châu Trinh",
+    "en": "Phan Chau Trinh"
+   },
+   "years": {
+    "vi": "mất 1926",
+    "en": "died 1926"
+   },
+   "uncertain": false,
+   "episode": "ep23_yeunuoc_dautranh",
+   "cards": [
+    "c23_phanchautrinh",
+    "c23_duytan"
+   ],
+   "event": {
+    "vi": "Chủ trương cải cách bằng giáo dục, phong trào Duy Tân",
+    "en": "Sought reform through education; the Duy Tan movement"
+   },
+   "line": {
+    "card": "c23_phanchautrinh",
+    "vi": "Ông chủ trương cải cách bằng giáo dục và không tán thành việc nhờ Nhật giúp về quân sự.",
+    "en": "He favoured reform through education and did not agree with seeking Japanese military help."
+   }
+  },
+  {
+   "id": "nguyen_thai_hoc",
+   "name": {
+    "vi": "Nguyễn Thái Học",
+    "en": "Nguyen Thai Hoc"
+   },
+   "years": {
+    "vi": "1902–1930",
+    "en": "1902–1930"
+   },
+   "uncertain": false,
+   "episode": "ep23b_1930",
+   "cards": [
+    "c23b_nguyenthaihoc",
+    "c23b_yenbai"
+   ],
+   "event": {
+    "vi": "Đứng đầu Việt Nam Quốc dân Đảng, khởi nghĩa Yên Bái",
+    "en": "Headed the Vietnamese Nationalist Party; the Yen Bai uprising"
+   },
+   "line": {
+    "card": "c23b_nguyenthaihoc",
+    "vi": "Việt Nam Quốc dân Đảng thành lập ngày 25/12/1927 ở Hà Nội, do Nguyễn Thái Học (sinh năm 1902) đứng đầu, nhằm đánh đổ ách cai trị của thực dân Pháp.",
+    "en": "The Vietnamese Nationalist Party (Viet Nam Quoc Dan Dang) was founded on 25 December 1927 in Hanoi, led by Nguyen Thai Hoc (born 1902), with the aim of ending French colonial rule."
+   }
+  },
+  {
+   "id": "ho_chi_minh",
+   "name": {
+    "vi": "Hồ Chí Minh",
+    "en": "Ho Chi Minh"
+   },
+   "years": null,
+   "uncertain": false,
+   "episode": "ep24_cachmang1945",
+   "cards": [
+    "c24_ceremony",
+    "c23_nguyentatthanh",
+    "c23b_nguyenaiquoc"
+   ],
+   "event": {
+    "vi": "Đọc Tuyên ngôn Độc lập ngày 2/9/1945",
+    "en": "Read the Declaration of Independence on 2 September 1945"
+   },
+   "line": {
+    "card": "c24_declaration",
+    "vi": "Cuối bản có câu: Nước Việt Nam có quyền hưởng tự do và độc lập.",
+    "en": "Near its end: Viet Nam has the right to enjoy freedom and independence."
+   }
+  },
+  {
+   "id": "vo_nguyen_giap",
+   "name": {
+    "vi": "Võ Nguyên Giáp",
+    "en": "Vo Nguyen Giap"
+   },
+   "years": null,
+   "uncertain": false,
+   "episode": "ep25_dienbienphu1954",
+   "cards": [
+    "c25_giap"
+   ],
+   "event": {
+    "vi": "Tổng tư lệnh trong chiến dịch Điện Biên Phủ 1954",
+    "en": "Commander-in-chief in the 1954 Dien Bien Phu campaign"
+   },
+   "line": {
+    "card": "c25_giap",
+    "vi": "Võ Nguyên Giáp là Tổng tư lệnh Quân đội nhân dân Việt Nam, giữ cương vị chỉ huy và Bí thư Đảng ủy mặt trận trong chiến dịch Điện Biên Phủ.",
+    "en": "Vo Nguyen Giap was the commander-in-chief of the Vietnam People's Army and served as commander and party secretary of the front during the Dien Bien Phu campaign."
+   }
+  }
+ ]
+}

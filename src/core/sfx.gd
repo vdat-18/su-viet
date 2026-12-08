@@ -6,6 +6,12 @@ var _music: AudioStreamPlayer
 var _voice: AudioStreamPlayer
 var _cache: Dictionary = {}
 var _music_name := ""
+var _amb: Array[AudioStreamPlayer] = []  # two players so ambiences can cross-fade
+var _amb_i := 0
+var _amb_name := ""
+var _amb_owner := 0
+var _amb_gain: Array[float] = [0.0, 0.0]
+var _cue: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -18,6 +24,12 @@ func _ready() -> void:
 	add_child(_music)
 	_voice = AudioStreamPlayer.new()
 	add_child(_voice)
+	for i in 2:
+		var p := AudioStreamPlayer.new()
+		add_child(p)
+		_amb.append(p)
+	_cue = AudioStreamPlayer.new()
+	add_child(_cue)
 
 
 func _load(path: String) -> AudioStream:
@@ -51,12 +63,66 @@ func music(name: String) -> void:
 	if s == null:
 		_music.stop()
 		return
-	if s is AudioStreamWAV:
-		(s as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD
-		(s as AudioStreamWAV).loop_end = (s as AudioStreamWAV).data.size() / 2
+	_set_loop(s)
 	_music.stream = s
 	_apply_music_volume()
 	_music.play()
+
+
+## Loop the whole file. loop_end counts samples; data.size() would be wrong for compressed (QOA) imports.
+func _set_loop(s: AudioStream) -> void:
+	var w := s as AudioStreamWAV
+	if w:
+		w.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		w.loop_end = int(w.get_length() * w.mix_rate)
+
+
+## Cross-fade to a looping background ambience ("" = silence). Follows the SFX volume.
+## owner lets a screen that is being freed release only its own ambience.
+func ambience(name: String, owner: Object = null) -> void:
+	_amb_owner = owner.get_instance_id() if owner else 0
+	if name == _amb_name:
+		return
+	_amb_name = name
+	_amb_i = 1 - _amb_i
+	_amb_gain[_amb_i] = 0.0
+	var p := _amb[_amb_i]
+	p.stop()
+	var s := _load("res://assets/audio/amb_%s.wav" % name) if name != "" else null
+	if s:
+		_set_loop(s)
+		p.stream = s
+		p.volume_db = -80.0
+		p.play()
+
+
+func release_ambience(owner: Object) -> void:
+	if owner.get_instance_id() == _amb_owner:
+		ambience("")
+		_cue.stop()
+
+
+## One-shot musical cue (drum, flute...). Follows the music volume.
+func cue(name: String) -> void:
+	var s := _load("res://assets/audio/cue_%s.wav" % name)
+	if s == null:
+		return
+	_cue.stream = s
+	_cue.volume_db = linear_to_db(clampf(float(Save.get_v("music", 0.55)) * 0.8, 0.0001, 1.0))
+	_cue.play()
+
+
+func _process(delta: float) -> void:
+	var vol := float(Save.get_v("sfx", 0.8)) * 0.45
+	for i in _amb.size():
+		var p := _amb[i]
+		if not p.playing:
+			continue
+		var target := 1.0 if i == _amb_i and _amb_name != "" else 0.0
+		_amb_gain[i] = move_toward(_amb_gain[i], target, delta / maxf(Engine.time_scale, 0.01) * 0.9)
+		p.volume_db = linear_to_db(clampf(_amb_gain[i] * vol, 0.0001, 1.0))
+		if target == 0.0 and _amb_gain[i] <= 0.0:
+			p.stop()
 
 
 func _apply_music_volume() -> void:

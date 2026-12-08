@@ -1,0 +1,653 @@
+{
+ "note": "lat/lon are approximate, for a simplified sketch; uncertain=true means the spot is especially rough or traditional",
+ "places": [
+  {
+   "id": "co_loa",
+   "name": {
+    "vi": "Cổ Loa",
+    "en": "Co Loa"
+   },
+   "lat": 21.11,
+   "lon": 105.87,
+   "cards": [
+    "c02_co_loa",
+    "c938_after"
+   ],
+   "episodes": [
+    "ep02_aduongvuong",
+    "ep11_bachdang938"
+   ],
+   "clue": {
+    "vi": "Thành đất ba vòng, kinh đô của Âu Lạc và của Ngô Quyền",
+    "en": "Earthen citadel with three rings, capital of Au Lac and of Ngo Quyen"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "hat_mon",
+   "name": {
+    "vi": "Hát Môn",
+    "en": "Hat Mon"
+   },
+   "lat": 21.12,
+   "lon": 105.57,
+   "cards": [
+    "c04_hat_mon"
+   ],
+   "episodes": [
+    "ep04_haibatrung"
+   ],
+   "clue": {
+    "vi": "Nơi Hai Bà Trưng dựng cờ năm 40",
+    "en": "Where the Trung Sisters rose in the year 40"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "me_linh",
+   "name": {
+    "vi": "Mê Linh",
+    "en": "Me Linh"
+   },
+   "lat": 21.18,
+   "lon": 105.72,
+   "cards": [
+    "c04_sisters",
+    "c04_65"
+   ],
+   "episodes": [
+    "ep04_haibatrung"
+   ],
+   "clue": {
+    "vi": "Quê Hai Bà Trưng và nơi đóng đô",
+    "en": "Home and capital of the Trung Sisters"
+   },
+   "uncertain": true
+  },
+  {
+   "id": "nui_nua",
+   "name": {
+    "vi": "Núi Nưa",
+    "en": "Mount Nua"
+   },
+   "lat": 19.71,
+   "lon": 105.62,
+   "cards": [
+    "c05_brother_nua"
+   ],
+   "episodes": [
+    "ep05_batrieu"
+   ],
+   "clue": {
+    "vi": "Truyền thuyết kể Bà Triệu luyện quân ở đây",
+    "en": "Legend says Lady Trieu trained her troops here"
+   },
+   "uncertain": true
+  },
+  {
+   "id": "da_trach",
+   "name": {
+    "vi": "Đầm Dạ Trạch",
+    "en": "Da Trach marsh"
+   },
+   "lat": 20.83,
+   "lon": 105.98,
+   "cards": [
+    "c06_da_trach"
+   ],
+   "episodes": [
+    "ep06_lynamde"
+   ],
+   "clue": {
+    "vi": "Căn cứ du kích của Triệu Quang Phục",
+    "en": "Guerrilla base of Trieu Quang Phuc"
+   },
+   "uncertain": true
+  },
+  {
+   "id": "duong_lam",
+   "name": {
+    "vi": "Đường Lâm",
+    "en": "Duong Lam"
+   },
+   "lat": 21.16,
+   "lon": 105.47,
+   "cards": [
+    "c07_phung_hung"
+   ],
+   "episodes": [
+    "ep07_maithucloan_phunghung"
+   ],
+   "clue": {
+    "vi": "Quê của Phùng Hưng",
+    "en": "Home of Phung Hung"
+   },
+   "uncertain": true
+  },
+  {
+   "id": "van_an",
+   "name": {
+    "vi": "Thành Vạn An",
+    "en": "Van An citadel"
+   },
+   "lat": 18.7,
+   "lon": 105.5,
+   "cards": [
+    "c07_mai"
+   ],
+   "episodes": [
+    "ep07_maithucloan_phunghung"
+   ],
+   "clue": {
+    "vi": "Thành do Mai Thúc Loan xây",
+    "en": "Citadel built by Mai Thuc Loan"
+   },
+   "uncertain": true
+  },
+  {
+   "id": "thang_long",
+   "name": {
+    "vi": "Đại La – Thăng Long (Hà Nội)",
+    "en": "Dai La – Thang Long (Hanoi)"
+   },
+   "lat": 21.03,
+   "lon": 105.85,
+   "cards": [
+    "c14_move_1010",
+    "c10_931",
+    "c16_1258",
+    "c24_ceremony"
+   ],
+   "episodes": [
+    "ep14_lythaito1010",
+    "ep10_duongdinhnghe931",
+    "ep16_diephong_mongnguyen",
+    "ep24_cachmang1945"
+   ],
+   "clue": {
+    "vi": "Nơi Lý Thái Tổ dời đô đến năm 1010",
+    "en": "Where Ly Thai To moved the capital in 1010"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "hoa_lu",
+   "name": {
+    "vi": "Hoa Lư",
+    "en": "Hoa Lu"
+   },
+   "lat": 20.28,
+   "lon": 105.91,
+   "cards": [
+    "c12_hoa_lu",
+    "c14_hoa_lu"
+   ],
+   "episodes": [
+    "ep12_dinhbolinh",
+    "ep14_lythaito1010"
+   ],
+   "clue": {
+    "vi": "Kinh đô của Đinh Bộ Lĩnh",
+    "en": "Dinh Bo Linh's capital"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "bach_dang",
+   "name": {
+    "vi": "Sông Bạch Đằng",
+    "en": "Bach Dang River"
+   },
+   "lat": 20.94,
+   "lon": 106.77,
+   "cards": [
+    "c938_stakes",
+    "c13_bach_dang",
+    "c17_battle"
+   ],
+   "episodes": [
+    "ep11_bachdang938",
+    "ep13_lehoan981",
+    "ep17_bachdang1288"
+   ],
+   "clue": {
+    "vi": "Cọc ngầm và thủy triều đánh tan hạm đội giặc",
+    "en": "Hidden stakes and the tide broke invading fleets"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "chi_lang",
+   "name": {
+    "vi": "Ải Chi Lăng",
+    "en": "Chi Lang pass"
+   },
+   "lat": 21.62,
+   "lon": 106.57,
+   "cards": [
+    "c18_chi_lang",
+    "c13_chi_lang"
+   ],
+   "episodes": [
+    "ep18_lamson1418",
+    "ep13_lehoan981"
+   ],
+   "clue": {
+    "vi": "Phục kích viện binh Liễu Thăng năm 1427",
+    "en": "Ambush of Lieu Thang's relief army in 1427"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "nhu_nguyet",
+   "name": {
+    "vi": "Sông Như Nguyệt",
+    "en": "Nhu Nguyet River"
+   },
+   "lat": 21.23,
+   "lon": 105.99,
+   "cards": [
+    "c15_line"
+   ],
+   "episodes": [
+    "ep15_lythuongkiet1077"
+   ],
+   "clue": {
+    "vi": "Phòng tuyến của Lý Thường Kiệt",
+    "en": "Ly Thuong Kiet's defence line"
+   },
+   "uncertain": true
+  },
+  {
+   "id": "van_don",
+   "name": {
+    "vi": "Vân Đồn",
+    "en": "Van Don"
+   },
+   "lat": 21.05,
+   "lon": 107.45,
+   "cards": [
+    "c17_van_don"
+   ],
+   "episodes": [
+    "ep17_bachdang1288"
+   ],
+   "clue": {
+    "vi": "Trần Khánh Dư chặn đoàn thuyền lương",
+    "en": "Tran Khanh Du stopped the supply fleet"
+   },
+   "uncertain": true
+  },
+  {
+   "id": "tay_do",
+   "name": {
+    "vi": "Thành nhà Hồ (Tây Đô)",
+    "en": "Ho citadel (Tay Do)"
+   },
+   "lat": 20.08,
+   "lon": 105.6,
+   "cards": [
+    "c17b_tay_do"
+   ],
+   "episodes": [
+    "ep17b_nhaho1400"
+   ],
+   "clue": {
+    "vi": "Thành đá do Hồ Quý Ly cho xây",
+    "en": "Stone citadel built by Ho Quy Ly"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "lam_son",
+   "name": {
+    "vi": "Lam Sơn",
+    "en": "Lam Son"
+   },
+   "lat": 19.93,
+   "lon": 105.41,
+   "cards": [
+    "c18_le_loi"
+   ],
+   "episodes": [
+    "ep18_lamson1418"
+   ],
+   "clue": {
+    "vi": "Nơi Lê Lợi dựng cờ khởi nghĩa",
+    "en": "Where Le Loi raised his uprising"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "tot_dong",
+   "name": {
+    "vi": "Tốt Động – Chúc Động",
+    "en": "Tot Dong – Chuc Dong"
+   },
+   "lat": 20.89,
+   "lon": 105.68,
+   "cards": [
+    "c18_tot_dong"
+   ],
+   "episodes": [
+    "ep18_lamson1418"
+   ],
+   "clue": {
+    "vi": "Trận phục kích quân Minh năm 1426",
+    "en": "Ambush of the Ming in 1426"
+   },
+   "uncertain": true
+  },
+  {
+   "id": "ngoc_hoi",
+   "name": {
+    "vi": "Ngọc Hồi",
+    "en": "Ngoc Hoi"
+   },
+   "lat": 20.92,
+   "lon": 105.85,
+   "cards": [
+    "c21_ngoc_hoi"
+   ],
+   "episodes": [
+    "ep21_quangtrung1789"
+   ],
+   "clue": {
+    "vi": "Đồn giặc bị voi chiến Tây Sơn phá sáng mùng 5 Tết",
+    "en": "Fort broken by Tay Son war elephants on the 5th day of Tet"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "dong_da",
+   "name": {
+    "vi": "Đống Đa",
+    "en": "Dong Da"
+   },
+   "lat": 21.01,
+   "lon": 105.82,
+   "cards": [
+    "c21_dong_da"
+   ],
+   "episodes": [
+    "ep21_quangtrung1789"
+   ],
+   "clue": {
+    "vi": "Đồn Khương Thượng bị tập kích đêm mùng 4 Tết",
+    "en": "Khuong Thuong fort raided on the 4th night of Tet"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "song_gianh",
+   "name": {
+    "vi": "Sông Gianh",
+    "en": "Gianh River"
+   },
+   "lat": 17.7,
+   "lon": 106.45,
+   "cards": [
+    "c19b_war"
+   ],
+   "episodes": [
+    "ep19b_trinhnguyen"
+   ],
+   "clue": {
+    "vi": "Ranh giới Đàng Ngoài và Đàng Trong",
+    "en": "Boundary of Dang Ngoai and Dang Trong"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "ben_hai",
+   "name": {
+    "vi": "Sông Bến Hải (vĩ tuyến 17)",
+    "en": "Ben Hai River (17th parallel)"
+   },
+   "lat": 17.0,
+   "lon": 107.05,
+   "cards": [
+    "c25_17th",
+    "c25b_division"
+   ],
+   "episodes": [
+    "ep25_dienbienphu1954",
+    "ep25b_1954_1973"
+   ],
+   "clue": {
+    "vi": "Giới tuyến quân sự tạm thời năm 1954",
+    "en": "Temporary military line of 1954"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "hue",
+   "name": {
+    "vi": "Phú Xuân (Huế)",
+    "en": "Phu Xuan (Hue)"
+   },
+   "lat": 16.47,
+   "lon": 107.58,
+   "cards": [
+    "c21_proclaim",
+    "c22_gialong",
+    "c24_baodai"
+   ],
+   "episodes": [
+    "ep21_quangtrung1789",
+    "ep22_phapxamluoc1858",
+    "ep24_cachmang1945"
+   ],
+   "clue": {
+    "vi": "Kinh đô triều Nguyễn",
+    "en": "Capital of the Nguyen dynasty"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "da_nang",
+   "name": {
+    "vi": "Đà Nẵng",
+    "en": "Da Nang"
+   },
+   "lat": 16.07,
+   "lon": 108.22,
+   "cards": [
+    "c22_danang"
+   ],
+   "episodes": [
+    "ep22_phapxamluoc1858"
+   ],
+   "clue": {
+    "vi": "Nơi liên quân Pháp – Tây Ban Nha tấn công năm 1858",
+    "en": "Attacked by French and Spanish forces in 1858"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "hoi_an",
+   "name": {
+    "vi": "Hội An",
+    "en": "Hoi An"
+   },
+   "lat": 15.88,
+   "lon": 108.33,
+   "cards": [
+    "c19b_hoian"
+   ],
+   "episodes": [
+    "ep19b_trinhnguyen"
+   ],
+   "clue": {
+    "vi": "Phố cảng buôn bán lớn của Đàng Trong",
+    "en": "Great trading port of Dang Trong"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "tay_son",
+   "name": {
+    "vi": "Tây Sơn",
+    "en": "Tay Son"
+   },
+   "lat": 13.93,
+   "lon": 108.9,
+   "cards": [
+    "c20_brothers"
+   ],
+   "episodes": [
+    "ep20_taysonraygam"
+   ],
+   "clue": {
+    "vi": "Nơi ba anh em họ Nguyễn khởi nghĩa năm 1771",
+    "en": "Where the three brothers rose in 1771"
+   },
+   "uncertain": true
+  },
+  {
+   "id": "rach_gam",
+   "name": {
+    "vi": "Rạch Gầm – Xoài Mút",
+    "en": "Rach Gam – Xoai Mut"
+   },
+   "lat": 10.33,
+   "lon": 106.25,
+   "cards": [
+    "c20_terrain",
+    "c20_ambush"
+   ],
+   "episodes": [
+    "ep20_taysonraygam"
+   ],
+   "clue": {
+    "vi": "Phục kích hạm đội Xiêm đầu năm 1785",
+    "en": "Ambush of the Siamese fleet in early 1785"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "yen_bai",
+   "name": {
+    "vi": "Yên Bái",
+    "en": "Yen Bai"
+   },
+   "lat": 21.72,
+   "lon": 104.89,
+   "cards": [
+    "c23b_yenbai"
+   ],
+   "episodes": [
+    "ep23b_1930"
+   ],
+   "clue": {
+    "vi": "Cuộc khởi nghĩa tháng 2/1930",
+    "en": "The uprising of February 1930"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "vu_quang",
+   "name": {
+    "vi": "Vũ Quang",
+    "en": "Vu Quang"
+   },
+   "lat": 18.3,
+   "lon": 105.45,
+   "cards": [
+    "c23_phandinhphung"
+   ],
+   "episodes": [
+    "ep23_yeunuoc_dautranh"
+   ],
+   "clue": {
+    "vi": "Căn cứ của Phan Đình Phùng",
+    "en": "Phan Dinh Phung's base"
+   },
+   "uncertain": true
+  },
+  {
+   "id": "vinh",
+   "name": {
+    "vi": "Vinh – Bến Thủy",
+    "en": "Vinh – Ben Thuy"
+   },
+   "lat": 18.66,
+   "lon": 105.7,
+   "cards": [
+    "c23b_nghetinh"
+   ],
+   "episodes": [
+    "ep23b_1930"
+   ],
+   "clue": {
+    "vi": "Mở đầu phong trào Xô viết Nghệ Tĩnh",
+    "en": "Start of the Nghe Tinh Soviets movement"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "dien_bien",
+   "name": {
+    "vi": "Điện Biên Phủ",
+    "en": "Dien Bien Phu"
+   },
+   "lat": 21.39,
+   "lon": 103.02,
+   "cards": [
+    "c25_background",
+    "c25_victory"
+   ],
+   "episodes": [
+    "ep25_dienbienphu1954"
+   ],
+   "clue": {
+    "vi": "Chiến thắng ngày 7/5/1954",
+    "en": "Victory of 7 May 1954"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "buon_ma_thuot",
+   "name": {
+    "vi": "Buôn Ma Thuột",
+    "en": "Buon Ma Thuot"
+   },
+   "lat": 12.67,
+   "lon": 108.04,
+   "cards": [
+    "c26_tay_nguyen"
+   ],
+   "episodes": [
+    "ep26_thongnhat1975"
+   ],
+   "clue": {
+    "vi": "Trận mở đầu ngày 10/3/1975 ở Tây Nguyên",
+    "en": "Battle begun on 10 March 1975 in the Central Highlands"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "sai_gon",
+   "name": {
+    "vi": "Sài Gòn (TP. Hồ Chí Minh)",
+    "en": "Saigon (Ho Chi Minh City)"
+   },
+   "lat": 10.77,
+   "lon": 106.7,
+   "cards": [
+    "c26_apr30",
+    "c23_nguyentatthanh",
+    "c26_hcmcity"
+   ],
+   "episodes": [
+    "ep26_thongnhat1975",
+    "ep23_yeunuoc_dautranh"
+   ],
+   "clue": {
+    "vi": "Nơi Nguyễn Tất Thành ra đi năm 1911",
+    "en": "Where Nguyen Tat Thanh set sail in 1911"
+   },
+   "uncertain": false
+  }
+ ]
+}

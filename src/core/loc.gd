@@ -14,6 +14,13 @@ func _ready() -> void:
 		var parsed: Variant = JSON.parse_string(f.get_as_text())
 		if parsed is Dictionary:
 			_ui = parsed
+	# each feature keeps its own strings file, merged on top (docs/modules.md)
+	for file in DirAccess.get_files_at("res://src/data/ui"):
+		if not file.ends_with(".json"):
+			continue
+		var extra: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://src/data/ui/" + file))
+		if extra is Dictionary:
+			_ui.merge(extra, true)
 
 
 func set_language(l: String) -> void:

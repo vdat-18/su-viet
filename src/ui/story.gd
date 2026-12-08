@@ -3,11 +3,51 @@ extends Control
 ##   args.beats == "prologue"  -> Data.guide["prologue"]
 ##   args.beats == "intro"/"outro" -> episode["intro"/"outro"]
 ## args.then: "run" | "results" | "timeline"
+## Staging: slow pan/zoom over the art, cross-fades, weather particles, ambience and era cues.
+## Save key "motion" (default true) turns off pan/zoom and particles.
+
+## One letter per beat, [intro, outro]: l leaves, m mist, e embers, r rain, d dust motes.
+const SCENERY := {
+	"ep01_hongbang": ["ddmlr", "mddd"], "ep02_aduongvuong": ["ellme", "emld"],
+	"ep03_trieuda": ["llllm", "ldld"], "ep04_haibatrung": ["lldee", "emml"],
+	"ep05_batrieu": ["dlllm", "emld"], "ep06_lynamde": ["llemmm", "mldl"],
+	"ep07_maithucloan_phunghung": ["llelle", "elld"], "ep08_khuc": ["eldlle", "ledl"],
+	"ep10_duongdinhnghe931": ["elllee", "eldl"], "ep11_bachdang938": ["eellmm", "mmld"],
+	"ep12_dinhbolinh": ["elllle", "llld"], "ep13_lehoan981": ["delmme", "mldm"],
+	"ep14_lythaito1010": ["ddllmm", "mmld"], "ep15_lythuongkiet1077": ["deemem", "meld"],
+	"ep16_diephong_mongnguyen": ["eeddle", "eeld"], "ep17_bachdang1288": ["eelmmm", "mmmd"],
+	"ep17b_nhaho1400": ["dddlle", "emld"], "ep18_lamson1418": ["llllee", "eldl"],
+	"ep19_lethanhtong": ["dddddl", "eddl"], "ep19b_trinhnguyen": ["ddlell", "mmll"],
+	"ep20_taysonraygam": ["llemmm", "memd"], "ep21_quangtrung1789": ["dlllle", "eeel"],
+	"ep22_phapxamluoc1858": ["dmmeme", "eddl"], "ep23_yeunuoc_dautranh": ["elddlr", "dlml"],
+	"ep23b_1930": ["ddddeeelr", "eeld"], "ep24_cachmang1945": ["llldr", "lddl"],
+	"ep25_dienbienphu1954": ["llllr", "emml"], "ep25b_1954_1973": ["mlllr", "dddl"],
+	"ep26_thongnhat1975": ["elllr", "dddl"], "ep27_doimoi1986": ["dddlr", "ldld"],
+}
+const AMBIENCE := {"l": "leaves", "m": "mist", "e": "embers", "r": "rain", "d": ""}
+## Camera moves: [zoom from, zoom to, focus from, focus to]; focus is a fraction of the screen.
+const MOVES := [
+	[1.04, 1.14, Vector2(0.5, 0.5), Vector2(0.4, 0.4)],
+	[1.13, 1.13, Vector2(0.05, 0.4), Vector2(0.95, 0.4)],
+	[1.15, 1.04, Vector2(0.65, 0.35), Vector2(0.5, 0.5)],
+	[1.13, 1.13, Vector2(0.95, 0.5), Vector2(0.05, 0.3)],
+]
+const MOVE_SECONDS := 18.0
 
 var args: Dictionary = {}
 var _beats: Array = []
 var _i := 0
-var _art: TextureRect
+var _art: TextureRect  # incoming / current picture
+var _old: TextureRect  # outgoing picture during a cross-fade
+var _move: Array = MOVES[0]
+var _old_move: Array = MOVES[0]
+var _t := 0.0
+var _old_t := 0.0
+var _moves_used := 0
+var _fade: Tween
+var _motion := true
+var _weather: Weather
+var _mood := ""
 var _name: Label
 var _text: RichTextLabel
 var _pic: TextureRect
@@ -31,19 +71,27 @@ func _ready() -> void:
 	if _beats.is_empty():
 		_finish()
 		return
-	_art = UI.tex_rect("title")
-	UI.full(_art)
-	add_child(_art)
-	var vign := ColorRect.new()
-	vign.color = Color(0, 0, 0, 0.0)
-	UI.full(vign)
-	add_child(vign)
+	_motion = bool(Save.get_v("motion", true))
+	clip_contents = true
+	var backing := ColorRect.new()
+	backing.color = Color(0.1, 0.05, 0.02)
+	backing.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI.full(backing)
+	add_child(backing)
+	_old = _layer()
+	_art = _layer()
+	if _motion:
+		_weather = Weather.new()
+		_weather.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		UI.full(_weather)
+		add_child(_weather)
 	var bottom := PanelContainer.new()
 	bottom.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	bottom.offset_top = -230
 	bottom.offset_left = 40
 	bottom.offset_right = -40
 	bottom.offset_bottom = -26
+	bottom.mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(bottom)
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 18)
@@ -76,7 +124,85 @@ func _ready() -> void:
 	_hint.custom_minimum_size = Vector2(150, 0)
 	side.add_child(_hint)
 	side.add_child(UI.button(Loc.t("btn_skip"), _finish, Vector2(150, 52)))
+	_pass_through(bottom)
 	_show(0)
+	Sfx.cue(_era_cue())
+
+
+func _layer() -> TextureRect:
+	var r := UI.tex_rect("title")
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.modulate.a = 0.0
+	UI.full(r)
+	add_child(r)
+	return r
+
+
+func _pass_through(n: Node) -> void:
+	if n is Control and not n is BaseButton:
+		(n as Control).mouse_filter = Control.MOUSE_FILTER_PASS
+	for c in n.get_children():
+		_pass_through(c)
+
+
+func _exit_tree() -> void:
+	Sfx.release_ambience(self)
+
+
+func _era_cue() -> String:
+	var era: Variant = Data.episode(_ep_id).get("era", "") if _ep_id != "" else ""
+	var name := Loc.pick(era, "vi")
+	if "dựng nước" in name:
+		return "drum"
+	if "hiện đại" in name or "Pháp" in name:
+		return "modern"
+	return "flute"
+
+
+func _set_mood(i: int) -> void:
+	var kind: String = str(args.get("beats", "intro"))
+	var row: Array = SCENERY.get(_ep_id, [])
+	var letters := "d" if kind == "prologue" else "l"
+	if kind != "prologue" and not row.is_empty():
+		letters = row[1 if kind == "outro" else 0]
+	var mood := letters[mini(i, letters.length() - 1)]
+	if mood == "e" and _mood != "e" and i > 0:
+		Sfx.cue("war")
+	_mood = mood
+	Sfx.ambience(AMBIENCE.get(mood, ""), self)
+	if _weather:
+		_weather.set_mood(mood)
+
+
+func _set_art(t: Texture2D) -> void:
+	if t == _art.texture and _art.modulate.a > 0.0:
+		return  # same painting: let the camera keep moving
+	if _fade:
+		_fade.kill()
+	_old.texture = _art.texture
+	_old.modulate.a = _art.modulate.a
+	_old_move = _move
+	_old_t = _t
+	_art.texture = t
+	_art.modulate.a = 0.0
+	_move = MOVES[_moves_used % MOVES.size()]
+	_moves_used += 1
+	_t = 0.0
+	_frame_art(_art, _move, _t)
+	_frame_art(_old, _old_move, _old_t)
+	var dur := 0.9 if _motion else 0.35
+	_fade = create_tween()
+	_fade.tween_property(_art, "modulate:a", 1.0, dur)
+	_fade.tween_property(_old, "modulate:a", 0.0, 0.05)
+
+
+## Zooming about a pivot inside the screen can never uncover an edge.
+func _frame_art(r: TextureRect, move: Array, t: float) -> void:
+	if not _motion:
+		return
+	var k := smoothstep(0.0, 1.0, clampf(t / MOVE_SECONDS, 0.0, 1.0))
+	r.pivot_offset = size * (move[2] as Vector2).lerp(move[3], k)
+	r.scale = Vector2.ONE * lerpf(move[0], move[1], k)
 
 
 func _show(i: int) -> void:
@@ -88,7 +214,8 @@ func _show(i: int) -> void:
 	var t: Texture2D = Fx.tex(art_name)
 	if t == null:
 		t = Fx.tex(str(Data.episode(_ep_id).get("art", {}).get("card", "title")))
-	_art.texture = t
+	_set_art(t)
+	_set_mood(i)
 	var who := str(b.get("who", "ong_su"))
 	_pic.texture = Fx.tex("p_" + who)
 	_pic.visible = _pic.texture != null
@@ -104,11 +231,14 @@ func _show(i: int) -> void:
 		Sfx.speak(vo)
 	else:
 		Sfx.stop_voice()
-	_art.modulate = Color(1, 1, 1, 0)
-	create_tween().tween_property(_art, "modulate:a", 1.0, 0.5)
 
 
 func _process(delta: float) -> void:
+	if _art:
+		_t += delta
+		_old_t += delta
+		_frame_art(_art, _move, _t)
+		_frame_art(_old, _old_move, _old_t)
 	if _text and _text.visible_characters < _full_chars:
 		_typing += delta * 70.0
 		_text.visible_characters = int(_typing)
@@ -117,15 +247,20 @@ func _process(delta: float) -> void:
 		_next.modulate.a = (0.55 + 0.45 * sin(Time.get_ticks_msec() * 0.006)) if done else 0.0
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	var go := false
+## Mouse and touch (touch arrives as an emulated mouse click, so it advances only once).
+func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		go = true
-	elif event is InputEventKey and event.pressed and event.keycode in [KEY_SPACE, KEY_ENTER]:
-		go = true
-	elif event is InputEventScreenTouch and event.pressed:
-		go = true
-	if not go or _beats.is_empty():
+		accept_event()
+		_advance()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_SPACE, KEY_ENTER]:
+		_advance()
+
+
+func _advance() -> void:
+	if _beats.is_empty():
 		return
 	if _text.visible_characters < _full_chars:
 		_text.visible_characters = _full_chars
@@ -152,3 +287,76 @@ func _finish() -> void:
 			Fx.goto("timeline")
 		_:
 			Fx.goto("timeline")
+
+
+## Light weather drawn over the painting (under the text box). Cheap enough for the web build.
+class Weather extends Control:
+	const COUNT := {"l": 22, "m": 9, "e": 46, "r": 90, "d": 28}
+	var _mood := ""
+	var _p: Array = []
+	var _puff: GradientTexture2D
+	var _time := 0.0
+
+	func _init() -> void:
+		var g := Gradient.new()
+		g.set_color(0, Color(1, 1, 1, 1))
+		g.set_color(1, Color(1, 1, 1, 0))
+		_puff = GradientTexture2D.new()
+		_puff.gradient = g
+		_puff.fill = GradientTexture2D.FILL_RADIAL
+		_puff.fill_from = Vector2(0.5, 0.5)
+		_puff.fill_to = Vector2(1.0, 0.5)
+
+	func set_mood(m: String) -> void:
+		if m == _mood:
+			return
+		_mood = m
+		_p.clear()
+		for i in int(COUNT.get(m, 0)):
+			# x, y are screen fractions; s size/speed factor; a phase
+			_p.append({"x": randf(), "y": randf(), "s": randf_range(0.5, 1.3), "a": randf() * TAU})
+		modulate.a = 0.0
+		create_tween().tween_property(self, "modulate:a", 1.0, 1.2)
+
+	func _process(delta: float) -> void:
+		_time += delta
+		var v := Vector2.ZERO  # screen fractions per second
+		match _mood:
+			"l": v = Vector2(0.035, 0.07)
+			"m": v = Vector2(0.018, 0.0)
+			"e": v = Vector2(0.012, -0.09)
+			"r": v = Vector2(-0.12, 1.1)
+			"d": v = Vector2(0.006, -0.012)
+		for q: Dictionary in _p:
+			q["x"] = wrapf(q["x"] + v.x * q["s"] * delta, -0.25, 1.25)
+			q["y"] = wrapf(q["y"] + v.y * q["s"] * delta, -0.1, 1.1)
+		queue_redraw()
+
+	func _draw() -> void:
+		for q: Dictionary in _p:
+			var s: float = q["s"]
+			var a: float = q["a"]
+			var wob := sin(_time * 1.4 + a)
+			var at := Vector2(q["x"], q["y"]) * size
+			match _mood:
+				"l":
+					at.x += wob * 18.0
+					var dir := Vector2.from_angle(a + _time * s + wob * 0.5) * 12.0 * s
+					var side := dir.orthogonal() * 0.45 * (0.35 + absf(sin(_time * 2.0 + a)))
+					var col := Color(0.45, 0.58, 0.2).lerp(Color(0.85, 0.55, 0.15), absf(sin(a)))
+					draw_colored_polygon(PackedVector2Array([at - dir, at + side, at + dir, at - side]), Color(col, 0.85))
+				"m":
+					# keep the banks of mist in the lower half so faces stay clear
+					at.y = size.y * (0.38 + 0.3 * float(q["y"])) + wob * 6.0
+					var box := Vector2(760, 120) * s
+					draw_texture_rect(_puff, Rect2(at - box * 0.5, box), false, Color(0.93, 0.95, 0.96, 0.24))
+				"e":
+					at.x += wob * 14.0
+					var glow := 0.55 + 0.45 * sin(_time * 5.0 + a * 3.0)
+					draw_texture_rect(_puff, Rect2(at - Vector2.ONE * 8.0 * s, Vector2.ONE * 16.0 * s), false, Color(1.0, 0.45, 0.1, 0.5 * glow))
+					draw_circle(at, 1.8 * s, Color(1.0, 0.82, 0.4, 0.5 + 0.5 * glow))
+				"r":
+					draw_line(at, at + Vector2(-3, 26) * s, Color(0.82, 0.87, 0.95, 0.35), 1.2)
+				"d":
+					at += Vector2(wob, cos(_time * 0.9 + a)) * 10.0
+					draw_circle(at, 1.7 * s, Color(1.0, 0.9, 0.6, 0.25 + 0.3 * absf(wob)))

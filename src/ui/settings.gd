@@ -1,6 +1,7 @@
 extends Control
 
 const QuizPanel := preload("res://src/ui/quiz_panel.gd")
+const Playtime := preload("res://src/core/playtime.gd")
 
 var args: Dictionary = {}
 
@@ -37,6 +38,7 @@ func _ready() -> void:
 	# read quiz questions aloud for children who do not read fast yet (text in src/data/ui/read_aloud.json)
 	vb.add_child(_check(QuizPanel.text("set_read_aloud"), "read_aloud"))
 	vb.add_child(_check(Loc.t("set_shake"), "shake"))
+	vb.add_child(_check(Playtime.text("set_motion"), "motion", Callable(), true))
 	vb.add_child(_check(Loc.t("set_assist"), "assist"))
 	vb.add_child(_check(Loc.t("set_auto_attack"), "auto_attack"))
 	vb.add_child(_check(Loc.pick({"vi": "Chữ lớn (dễ đọc hơn)", "en": "Large text (easier to read)"}), "big_text",
@@ -76,16 +78,14 @@ func _ready() -> void:
 	nr.add_child(ce)
 	vb.add_child(nr)
 	vb.add_child(UI.label(Loc.t("privacy_note"), 16, Color(UI.INK, 0.65)))
-	vb.add_child(UI.button(Loc.t("btn_reset"), func():
-		Save.reset_all()
-		Fx.main.toast(Loc.t("reset_done"))
-		Fx.goto("menu"), Vector2(260, 46)))
+	# deleting data lives behind the parent gate, so a child cannot wipe progress (or the time limit) by one tap
+	vb.add_child(UI.button(Playtime.text("set_parent"), func(): Fx.goto("parent"), Vector2(260, 46)))
 
 
-func _check(text: String, key: String, extra: Callable = Callable()) -> CheckButton:
+func _check(text: String, key: String, extra: Callable = Callable(), def: bool = false) -> CheckButton:
 	var c := CheckButton.new()
 	c.text = text
-	c.button_pressed = bool(Save.get_v(key, false))
+	c.button_pressed = bool(Save.get_v(key, def))
 	c.add_theme_font_size_override("font_size", UI.fs(22))
 	c.toggled.connect(func(v):
 		Save.set_v(key, v)

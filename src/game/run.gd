@@ -3,6 +3,7 @@ extends Node2D
 ##   type "tide_stakes": prep (low tide, place stakes) -> rise (lure) -> high -> ebb (ships impale on stakes).
 ##   type "waves": survive waves then defeat a boss. Optional "fog" modifier and "defend" objective.
 
+const Eras := preload("res://src/game/eras.gd")
 const W := 1280.0
 const H := 720.0
 const PREP_TIME := 16.0
@@ -40,6 +41,11 @@ var side = null               # objectives.gd: optional side objective that earn
 var coach = null              # coach.gd: one-time tactical tips during battle
 var briefing_choice := ""     # formation picked on the briefing screen before battle
 var bonus := false            # side objective completed
+var endless := false          # survival mode: waves without end, no boss, record the best wave
+var hero_ally = null          # hero_ally.gd: a historical ally with one skill
+var slow_t := 0.0             # hero skills: enemies slowed / damage up / hero faster
+var buff_t := 0.0
+var haste_t := 0.0
 var hud_rule: Label
 var group_id := 0
 var _announced := false
@@ -201,6 +207,7 @@ class Overlay extends Node2D:
 
 
 func _ready() -> void:
+	Eras.load_strings()
 	var id: String = str(args.get("episode", Data.episodes[0]["id"]))
 	ep = Data.episode(id)
 	mode = ep.get("mode", {})
@@ -209,6 +216,7 @@ func _ready() -> void:
 	fog = mode.get("modifier", "") == "fog"
 	defend = mode.get("objective", "boss") == "defend"
 	line_rule = str(mode.get("rule", "")) == "line"
+	endless = bool(args.get("endless", false)) or OS.get_cmdline_user_args().has("--endless")
 	cycles = int(mode.get("cycles", mode.get("waves", []).size() if not tide_mode else 3))
 	if not tide_mode:
 		cycles = (mode.get("waves", []) as Array).size()
@@ -226,7 +234,7 @@ func _ready() -> void:
 		WW = 2240.0
 		WH = 1260.0 if land else H
 	var rname := str(mode.get("rule", ""))
-	if rname != "" and rname != "line":
+	if rname != "" and rname != "line" and not endless:  # episode rules count on a fixed number of waves
 		rule = _module("res://src/game/rules/%s.gd" % rname)
 		if rule:
 			rule.set("run", self)
@@ -262,11 +270,12 @@ func _ready() -> void:
 		army.set("run", self)
 		add_child(army)
 		army.setup(self, int(mode.get("army", 6 if land else 4)))
+	hero_ally = _attach("res://src/game/hero_ally.gd")
 	if rule:
 		add_child(rule)
 		if rule.has_method("setup"):
 			rule.setup(self)
-	side = _attach("res://src/game/objectives.gd")
+	side = _attach("res://src/game/objectives.gd") if not endless else null
 	coach = _attach("res://src/game/coach.gd") if not bot else null
 	cam = Camera2D.new()
 	cam.limit_left = 0
@@ -281,7 +290,7 @@ func _ready() -> void:
 	_build_hud()
 	Sfx.music("battle")
 	state = "intro"
-	var brief = _module("res://src/game/briefing.gd") if not bot and not args.has("no_brief") else null
+	var brief = _module("res://src/game/briefing.gd") if not bot and not endless and not args.has("no_brief") else null
 	if brief:
 		hud.add_child(brief)
 		brief.done.connect(func(choice: String):
@@ -296,7 +305,7 @@ func _ready() -> void:
 
 
 func _start_intro() -> void:
-	_show_banner(Loc.pick(ep.get("title", "")), Loc.pick(ep.get("objective", {"vi": "Hạ tướng địch!", "en": "Defeat the enemy commander!"})))
+	_show_banner(Loc.pick(ep.get("title", "")), Loc.t("endless_goal") if endless else Loc.pick(ep.get("objective", {"vi": "Hạ tướng địch!", "en": "Defeat the enemy commander!"})))
 	get_tree().create_timer(2.6).timeout.connect(func():
 		if state == "intro":
 			_begin_cycle())
@@ -439,7 +448,7 @@ func _begin_cycle() -> void:
 	state = "play"
 	if cycle == 0 and not bot and not Save.get_v("tutorial_off", false) and not Save.d["seen"].has("tutorial_controls"):
 		tut = 0
-	boss_cycle = (cycle >= cycles)
+	boss_cycle = (cycle >= cycles) and not endless
 	if tide_mode:
 		_set_phase("prep")
 	else:
@@ -546,6 +555,12 @@ func _queue_wave() -> void:
 	if cycle < waves.size():
 		spec = waves[cycle]
 	var hm := 1.0 + 0.25 * heat
+	if endless and not waves.is_empty():
+		spec = waves[cycle % waves.size()]
+		hm *= minf(1.0 + 0.1 * cycle, 3.0)
+		if (cycle + 1) % 5 == 0:
+			hm *= 1.3
+			Fx.main.toast(Loc.t("endless_big"), UI.RED)
 	for k in ["heavy", "archer", "light"]:
 		var n := int(round(float(spec.get(k, 0)) * hm))
 		for i in n:
@@ -570,6 +585,9 @@ func _cycle_done() -> void:
 		if not e.is_boss:
 			_remove_enemy(e, false)
 	projs_clear()
+	if endless:
+		_endless_next()
+		return
 	if boss_dead:
 		_end_run(true)
 		return
@@ -588,6 +606,33 @@ func _cycle_done() -> void:
 	Save.add_merit(0)
 	state = "quiz"
 	_open_quiz()
+
+
+## Endless mode: pay for the wave, heal a little, a quiz every third wave and a card after every wave.
+func _endless_next() -> void:
+	cycle += 1
+	var pay := 4 + cycle
+	run_merit += pay
+	Fx.main.toast(Loc.t("endless_bonus") % [cycle, pay], UI.GOLD)
+	player.hp = minf(player.max_hp, player.hp + 12.0)
+	if target:
+		target.hp = minf(target.max_hp, target.hp + target.max_hp * 0.15)
+	if line_rule:
+		line_hp = mini(line_hp + 2, 10)
+		_update_cycle_label()
+	if army:
+		army.on_wave_end()
+	if bot:
+		print("BOT endless cleared=%d hp=%d t=%.0f" % [cycle, int(player.hp), time_total])
+		for a in OS.get_cmdline_user_args():
+			if a.begins_with("--endless-stop=") and cycle >= int(a.get_slice("=", 1)):
+				_end_run(false)
+				return
+	if cycle % 3 == 0:
+		state = "quiz"
+		_open_quiz()
+	else:
+		_open_upgrades()
 
 
 func projs_clear() -> void:
@@ -612,8 +657,13 @@ func _process(delta: float) -> void:
 	Save.d["play_seconds"] = float(Save.d["play_seconds"]) + delta
 	_update_phase(delta)
 	_update_player(delta)
+	slow_t = maxf(0.0, slow_t - delta)
+	buff_t = maxf(0.0, buff_t - delta)
+	haste_t = maxf(0.0, haste_t - delta)
 	if army:
 		army.update(delta)
+	if hero_ally:
+		hero_ally.update(delta)
 	if squads:
 		squads.update(delta)
 	_hook("update", [delta])
@@ -789,7 +839,7 @@ func _update_player(delta: float) -> void:
 	elif Input.is_action_just_pressed("cmd_charge"):
 		_command("charge")
 	var mv := _move_input()
-	var spd: float = player.speed * float(mods["speed"])
+	var spd: float = player.speed * float(mods["speed"]) * (1.25 if haste_t > 0.0 else 1.0)
 	if terrain and dash_t <= 0.0:
 		spd *= terrain.speed_mul(player.position)
 	if dash_t > 0.0:
@@ -1028,6 +1078,10 @@ func _spawn(kind: String, at: Vector2 = Vector2.INF) -> void:
 		u.hp = u.max_hp if kind != "boss" or boss_hp_saved < 0.0 else u.hp
 		u.contact_dmg *= 0.7
 		u.tint = Color.from_string(str(mode.get("faction_color", "#ffffff")), Color.WHITE).lerp(Color.WHITE, 0.55) if kind != "boss" else Color.WHITE
+	if endless:
+		u.max_hp *= 1.0 + 0.06 * cycle
+		u.hp = u.max_hp
+		u.contact_dmg *= minf(1.0 + 0.03 * cycle, 2.0)
 	u.shoot_cd = randf_range(0.5, 1.8)
 	u.spawn_t = 0.6
 	# spawn position
@@ -1148,6 +1202,8 @@ func _update_enemies(delta: float) -> void:
 		var smul: float = terrain.speed_mul(e.position) if terrain else 1.0
 		if rule and rule.has_method("enemy_speed_mul"):
 			smul *= float(rule.enemy_speed_mul(e))
+		if slow_t > 0.0:
+			smul *= 0.6 if e.is_boss else 0.45
 		e.position += (e.vel * smul + e.knock) * delta
 		if terrain and not routing:
 			e.position = terrain.push_out(e.position, e.radius * 0.8)
@@ -1316,7 +1372,7 @@ func _can_ambush() -> bool:
 func _damage_enemy(e: Unit, dmg: float, from_ally := false, amb := false) -> void:
 	if not is_instance_valid(e) or e.hp <= 0.0:
 		return
-	var d := dmg * (1.5 if e.is_stuck() else 1.0)
+	var d := dmg * (1.5 if e.is_stuck() else 1.0) * (1.35 if buff_t > 0.0 else 1.0)
 	if amb:
 		# struck from cover: the enemy did not see it coming
 		d *= 2.0
@@ -1658,6 +1714,8 @@ func draw_overlay(o: Node2D) -> void:
 			var col := Color(0.9, 0.15, 0.1, 0.85) if not e.is_boss else Color(1.0, 0.8, 0.2, 0.95)
 			var sz := 16.0 if not e.is_boss else 24.0
 			o.draw_colored_polygon(PackedVector2Array([ap + dirn * sz, ap - dirn * sz * 0.6 + dirn.orthogonal() * sz * 0.7, ap - dirn * sz * 0.6 - dirn.orthogonal() * sz * 0.7]), col)
+	if hero_ally:
+		hero_ally.draw_tag(o)
 	_hook("draw_overlay", [o])
 
 
@@ -1891,7 +1949,11 @@ func _update_hud() -> void:
 
 
 func _refresh_phase_label() -> void:
-	if tide_mode:
+	if endless:
+		hud_phase.text = Loc.t("endless_wave") % (cycle + 1)
+		if tide_mode:
+			hud_phase.text += "  •  " + Loc.t("phase_" + phase)
+	elif tide_mode:
 		hud_phase.text = Loc.t("phase_" + phase)
 	else:
 		hud_phase.text = Loc.t("wave") + " %d/%d" % [mini(cycle + 1, cycles), cycles] if not boss_cycle else Loc.t("phase_boss")
@@ -1902,6 +1964,8 @@ func _update_cycle_label() -> void:
 		hud_cycle.text = "%s: %d" % [Loc.t("line_name"), maxi(line_hp, 0)]
 	elif not tide_mode:
 		hud_cycle.text = ""  # the top label already shows "Wave n/3"
+	elif endless:
+		hud_cycle.text = ""
 	elif boss_cycle:
 		hud_cycle.text = Loc.t("phase_boss")
 	else:
@@ -1968,7 +2032,10 @@ func _open_pause() -> void:
 	vb.add_child(UI.button(Loc.t("btn_quit_run"), func():
 		m.queue_free()
 		modal = null
-		Fx.goto("timeline")))
+		if endless:
+			_end_run(false)  # leaving keeps the merit and the record
+		else:
+			Fx.goto("timeline")))
 	pn.add_child(vb)
 	c.add_child(pn)
 	ui.add_child(m)
@@ -2018,9 +2085,9 @@ func _open_quiz() -> void:
 
 func _open_upgrades() -> void:
 	var panel: Control = load("res://src/ui/upgrade_panel.gd").new()
-	# stake/tide upgrades do nothing outside the Bach Dang 938 tide mode, so never offer them there
-	var tide_only := ["up_iron_stake", "up_tide_reader", "up_more_stakes", "up_fire_stake", "up_calm_water"]
-	var pool: Array = Data.upgrades.filter(func(u): return (not taken.has(u["id"]) or u.get("repeat", false)) and (tide_mode or not tide_only.has(u["id"])))
+	# only cards that fit this period and this kind of battle (see eras.gd)
+	var group: String = Eras.group_of(str(ep["id"]))
+	var pool: Array = Data.upgrades.filter(func(u): return (not taken.has(u["id"]) or u.get("repeat", false)) and Eras.card_fits(u, group, tide_mode, land, bool(WEAPONS[weapon]["melee"])))
 	pool.shuffle()
 	panel.set("choices", pool.slice(0, 3))
 	panel.connect("picked", func(u: Dictionary):
@@ -2062,6 +2129,9 @@ func _end_run(win: bool) -> void:
 		print("BOT END win=%s kills=%d stuck_kills=%d merit=%d t=%.0f" % [win, kills, stuck_kills, run_merit, time_total])
 	state = "end"
 	Engine.time_scale = Fx.base_ts
+	if endless:
+		_end_endless()
+		return
 	var stars := 0
 	if win:
 		stars = 1
@@ -2091,3 +2161,38 @@ func _end_run(win: bool) -> void:
 			Fx.goto("story", {"episode": ep["id"], "beats": "outro", "then": "results", "results": res})
 		else:
 			Fx.goto("results", res))
+
+
+func _end_endless() -> void:
+	var key: String = Eras.dynasty_key(ep)
+	var new_best: bool = Eras.record_wave(key, cycle)
+	Save.set_v("kills", int(Save.get_v("kills", 0)) + kills)
+	Save.add_merit(run_merit)
+	Save.save()
+	Sfx.play("win" if new_best else "lose")
+	if bot:
+		print("BOT END endless waves=%d kills=%d merit=%d best=%d new=%s t=%.0f" % [cycle, kills, run_merit, Eras.best_wave(key), new_best, time_total])
+	var m := Control.new()
+	UI.full(m)
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.6)
+	UI.full(dim)
+	m.add_child(dim)
+	var c := CenterContainer.new()
+	UI.full(c)
+	m.add_child(c)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 14)
+	vb.custom_minimum_size = Vector2(620, 0)
+	vb.add_child(UI.label(Loc.t("endless_over"), 34, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("endless_result") % [cycle, kills, run_merit], 24, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
+	var best_text: String = Loc.t("endless_new_best") if new_best else Loc.t("endless_best") % Eras.best_wave(key)
+	vb.add_child(UI.label(best_text, 24, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
+	var again := {"episode": ep["id"], "endless": true}
+	vb.add_child(UI.button(Loc.t("endless_again"), func(): Fx.goto("run", again)))
+	vb.add_child(UI.button(Loc.t("endless_back"), func(): Fx.goto("endless")))
+	var pn := UI.panel()
+	pn.add_child(vb)
+	c.add_child(pn)
+	ui.add_child(m)
+	modal = m

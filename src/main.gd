@@ -16,7 +16,16 @@ const SCENES := {
 	"review": "res://src/ui/review.gd",
 	"order": "res://src/ui/order_game.gd",
 	"classroom": "res://src/ui/classroom.gd",
+	"explore": "res://src/ui/explore.gd",
+	"daily": "res://src/ui/daily.gd",
+	"album": "res://src/ui/album.gd",
+	"vnmap": "res://src/ui/vnmap.gd",
+	"minigames": "res://src/ui/minigames.gd",
+	"people": "res://src/ui/people.gd",
+	"endless": "res://src/ui/endless.gd",
+	"parent": "res://src/ui/parent.gd",
 }
+const Playtime := preload("res://src/core/playtime.gd")
 
 var ui: Control
 var holder: Control
@@ -62,6 +71,7 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--scene="):
 			start = a.substr(8)
+	add_child(Playtime.new())
 	_swap(start, _args_from_cmdline())
 
 

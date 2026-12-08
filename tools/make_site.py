@@ -6,6 +6,9 @@ If build/web/ holds a Godot web export it is copied to build/site/play/; otherwi
 No cookies, no trackers, no external fonts/scripts: everything is local files.
 Ends with a check that every internal link and image in the site resolves (exit code 1 if not).
 
+The PWA files of the export (manifest, service worker, offline page, icons) use relative paths, so they work
+under any base path; the build stops if one is missing.
+
 Usage: python tools/make_site.py
 Env:   SITE_BASE  absolute path the site is served from (default "/su-viet/"), used only by 404.html,
                   because GitHub Pages serves 404.html for missing URLs at any depth.
@@ -94,7 +97,7 @@ def page(title, body, depth=0, desc=""):
     up = "../" * depth
     nav = " ".join([
         link(up + "index.html", bi("Trang chủ", "Home")),
-        link(up + "play/", bi("Chơi", "Play")),
+        link(up + "play/index.html", bi("Chơi", "Play")),
         link(up + "teacher.html", bi("Giáo viên", "Teachers")),
         link(up + "worksheets/index.html", bi("Phiếu bài tập", "Worksheets")),
     ])
@@ -320,7 +323,7 @@ def build_index(episodes):
 <div>
 <h1>Sử Việt</h1>
 <p class="tagline">{tag}</p>
-<a class="play" href="play/" data-in>{play}</a>
+<a class="play" href="play/index.html" data-in>{play}</a>
 <p class="small">{play_note}</p>
 </div>
 <div>{img}</div>
@@ -422,7 +425,7 @@ def build_credits():
 def build_404():
     body = """<h1>404</h1>
 <p>{msg}</p>
-<p><a class="btn" href="{base}index.html">{home}</a> <a class="btn" href="{base}play/">{play}</a></p>""".format(
+<p><a class="btn" href="{base}index.html">{home}</a> <a class="btn" href="{base}play/index.html">{play}</a></p>""".format(
         msg=bi("Không tìm thấy trang này.", "This page was not found."),
         home=bi("Về trang chủ", "Home"), play=bi("Chơi game", "Play"), base=BASE)
     # absolute links: GitHub Pages serves this file for missing URLs at any depth
@@ -550,6 +553,7 @@ def build_play():
     dst = OUT / "play"
     if (WEB / "index.html").exists():
         shutil.copytree(WEB, dst)
+        check_pwa(dst)
         print("  play/ <- build/web (%d files)" % sum(1 for _ in dst.rglob("*") if _.is_file()))
         return
     body = "<h1>%s</h1><p>%s</p>" % (bi("Bản web chưa sẵn sàng", "The web build is not ready"),
@@ -557,6 +561,18 @@ def build_play():
                                         "The web version is being prepared. The worksheets are available."))
     write("play/index.html", page("Sử Việt", body, 1))
     print("  play/: build/web/ not found, wrote a notice page (run tools/build_web.sh for the real game)")
+
+
+def check_pwa(play):
+    """The game must stay installable and work offline: manifest, service worker, offline page and icons.
+    Links point at play/index.html because that, not "play/", is what Godot's service worker caches."""
+    missing = [n for n in ("index.manifest.json", "index.service.worker.js", "index.offline.html")
+               if not (play / n).exists()]
+    if not missing:
+        manifest = json.loads((play / "index.manifest.json").read_text(encoding="utf-8"))
+        missing = [i["src"] for i in manifest.get("icons", []) if not (play / i["src"]).exists()]
+    if missing:
+        sys.exit("ERROR: PWA files missing from play/: %s (re-export with tools/build_web.sh)" % ", ".join(missing))
 
 
 def write(rel, text):

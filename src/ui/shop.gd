@@ -1,5 +1,8 @@
 extends Control
-## Spend merit on variety (weapons) and small permanent boosts.
+## Spend merit on variety (weapons) and small permanent boosts. Also lists the hero allies.
+
+const Eras := preload("res://src/game/eras.gd")
+const HeroAlly := preload("res://src/game/hero_ally.gd")
 
 var args: Dictionary = {}
 var _merit_lbl: Label
@@ -7,8 +10,9 @@ var _list: VBoxContainer
 
 
 func _ready() -> void:
+	Eras.load_strings()
 	var content := UI.page(self, Loc.t("shop_title"), "timeline")
-	_merit_lbl = UI.label("", 28, UI.GOLD)
+	_merit_lbl = UI.label("", 28, UI.RED)
 	content.add_child(_merit_lbl)
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -26,6 +30,10 @@ func _refresh() -> void:
 		c.queue_free()
 	for p in Data.perms:
 		_list.add_child(_row(p))
+	_list.add_child(UI.label(Loc.t("ally_shop_title"), 30, UI.RED))
+	_list.add_child(UI.label(Loc.t("ally_shop_note"), 18, UI.INK))
+	for h in HeroAlly.all():
+		_list.add_child(_hero_row(h))
 
 
 func _row(p: Dictionary) -> Control:
@@ -48,6 +56,19 @@ func _row(p: Dictionary) -> Control:
 	var b := UI.button(Loc.t("owned") if owned else "%s (%d)" % [Loc.t("btn_buy"), cost], func(): _buy(p, cost), Vector2(200, 50))
 	b.disabled = owned or int(Save.get_v("merit", 0)) < cost
 	hb.add_child(b)
+	return pn
+
+
+func _hero_row(h: Dictionary) -> Control:
+	var pn := PanelContainer.new()
+	var vb := VBoxContainer.new()
+	pn.add_child(vb)
+	var open: bool = HeroAlly.unlocked(h)
+	var ep: Dictionary = Data.episode(str((h["episodes"] as Array)[0]))
+	var status: String = Loc.t("ally_ready") if open else Loc.t("ally_locked") % Loc.pick(ep.get("title", ""))
+	vb.add_child(UI.label("%s  -  %s" % [Loc.pick(h["name"]), Loc.pick(h["skill_name"])], 24, UI.RED))
+	vb.add_child(UI.rich(Loc.both(h["desc"]), 19))
+	vb.add_child(UI.label(status, 18, UI.GREEN if open else Color(UI.INK, 0.65)))
 	return pn
 
 

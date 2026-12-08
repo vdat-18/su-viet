@@ -1,0 +1,194 @@
+{
+ "album_title": {
+  "vi": "Album Sử Ký",
+  "en": "Chronicle Album"
+ },
+ "album_btn": {
+  "vi": "Album Sử Ký",
+  "en": "Album"
+ },
+ "album_tab_stamps": {
+  "vi": "Tem Sử Ký",
+  "en": "Stamps"
+ },
+ "album_tab_badges": {
+  "vi": "Huy hiệu",
+  "en": "Badges"
+ },
+ "album_stamps_count": {
+  "vi": "Tem đã sưu tầm",
+  "en": "Stamps collected"
+ },
+ "album_badges_count": {
+  "vi": "Huy hiệu đã đạt",
+  "en": "Badges earned"
+ },
+ "album_prev": {
+  "vi": "Thời trước",
+  "en": "Earlier era"
+ },
+ "album_next": {
+  "vi": "Thời sau",
+  "en": "Later era"
+ },
+ "album_locked": {
+  "vi": "Chưa mở",
+  "en": "Locked"
+ },
+ "album_locked_hint": {
+  "vi": "Tem này chưa mở. Hãy chơi tập dưới đây để tìm nó:",
+  "en": "This stamp is still locked. Play this episode to find it:"
+ },
+ "album_close": {
+  "vi": "Đóng",
+  "en": "Close"
+ },
+ "album_earned": {
+  "vi": "Đã đạt",
+  "en": "Earned"
+ },
+ "album_not_yet": {
+  "vi": "Chưa đạt",
+  "en": "Not yet"
+ },
+ "album_new_badge": {
+  "vi": "Huy hiệu mới!",
+  "en": "New badge!"
+ },
+ "badge_first_card": {
+  "vi": "Con tem đầu tiên",
+  "en": "First stamp"
+ },
+ "badge_first_card_d": {
+  "vi": "Mở thẻ Sử Ký đầu tiên.",
+  "en": "Unlock your first Chronicle card."
+ },
+ "badge_cards25": {
+  "vi": "Người sưu tầm",
+  "en": "Collector"
+ },
+ "badge_cards25_d": {
+  "vi": "Sưu tầm 25 thẻ.",
+  "en": "Collect 25 cards."
+ },
+ "badge_cards100": {
+  "vi": "Tủ sách sử",
+  "en": "History shelf"
+ },
+ "badge_cards100_d": {
+  "vi": "Sưu tầm 100 thẻ.",
+  "en": "Collect 100 cards."
+ },
+ "badge_cards_all": {
+  "vi": "Trọn bộ Sử Ký",
+  "en": "The whole Chronicle"
+ },
+ "badge_cards_all_d": {
+  "vi": "Sưu tầm tất cả các thẻ.",
+  "en": "Collect every card."
+ },
+ "badge_true50": {
+  "vi": "Tìm sử thật",
+  "en": "Fact finder"
+ },
+ "badge_true50_d": {
+  "vi": "Sưu tầm 50 thẻ Sử thật.",
+  "en": "Collect 50 Historical cards."
+ },
+ "badge_legend10": {
+  "vi": "Người giữ truyền thuyết",
+  "en": "Legend keeper"
+ },
+ "badge_legend10_d": {
+  "vi": "Sưu tầm 10 thẻ Truyền thuyết / còn tranh cãi.",
+  "en": "Collect 10 Legend / disputed cards."
+ },
+ "badge_fiction5": {
+  "vi": "Mắt tinh",
+  "en": "Sharp eye"
+ },
+ "badge_fiction5_d": {
+  "vi": "Sưu tầm 5 thẻ hư cấu để biết điều gì được tưởng tượng thêm.",
+  "en": "Collect 5 Fiction cards and learn what was made up."
+ },
+ "badge_full_episode": {
+  "vi": "Trọn một tập",
+  "en": "Full page"
+ },
+ "badge_full_episode_d": {
+  "vi": "Sưu tầm đủ thẻ của một tập.",
+  "en": "Collect every card of one episode."
+ },
+ "badge_full_era": {
+  "vi": "Trọn một thời",
+  "en": "Full era"
+ },
+ "badge_full_era_d": {
+  "vi": "Sưu tầm đủ thẻ của một thời kỳ.",
+  "en": "Collect every card of one era."
+ },
+ "badge_quiz10": {
+  "vi": "Trả lời giỏi",
+  "en": "Good answers"
+ },
+ "badge_quiz10_d": {
+  "vi": "Trả lời đúng 10 câu hỏi.",
+  "en": "Answer 10 questions correctly."
+ },
+ "badge_quiz50": {
+  "vi": "Nhà thông thái",
+  "en": "Scholar"
+ },
+ "badge_quiz50_d": {
+  "vi": "Trả lời đúng 50 câu hỏi.",
+  "en": "Answer 50 questions correctly."
+ },
+ "badge_streak5": {
+  "vi": "Năm câu liền",
+  "en": "Five in a row"
+ },
+ "badge_streak5_d": {
+  "vi": "Trả lời đúng 5 câu liên tiếp.",
+  "en": "Answer 5 questions in a row correctly."
+ },
+ "badge_comeback": {
+  "vi": "Sai rồi sửa",
+  "en": "Learned from it"
+ },
+ "badge_comeback_d": {
+  "vi": "Trả lời đúng một câu từng trả lời sai.",
+  "en": "Get right a question you once got wrong."
+ },
+ "badge_first_win": {
+  "vi": "Chiến thắng đầu tiên",
+  "en": "First victory"
+ },
+ "badge_first_win_d": {
+  "vi": "Thắng một trận.",
+  "en": "Win a battle."
+ },
+ "badge_done10": {
+  "vi": "Lữ khách thời gian",
+  "en": "Time traveller"
+ },
+ "badge_done10_d": {
+  "vi": "Hoàn thành 10 tập.",
+  "en": "Finish 10 episodes."
+ },
+ "badge_stars3": {
+  "vi": "Ba sao",
+  "en": "Three stars"
+ },
+ "badge_stars3_d": {
+  "vi": "Đạt 3 sao ở một tập.",
+  "en": "Earn 3 stars in one episode."
+ },
+ "badge_curious": {
+  "vi": "Ham hỏi",
+  "en": "Curious mind"
+ },
+ "badge_curious_d": {
+  "vi": "Hỏi Ông Sử 3 câu.",
+  "en": "Ask Ong Su 3 questions."
+ }
+}
