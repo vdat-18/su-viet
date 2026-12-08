@@ -15,7 +15,7 @@ Dành cho người đưa game lên mạng. Lệnh dựng trang: `bash tools/buil
 - **Máy chủ:** không cần tiêu đề COOP/COEP (bản không đa luồng). Nên bật nén gzip hoặc brotli cho `.wasm` (39 MB còn khoảng 10 MB) và `Cache-Control` dài cho `.pck`.
 
 ## Kích thước (đo gần nhất)
-`index.pck` khoảng 60 MB, `index.wasm` 39 MB (khoảng 10 MB khi nén). Phần lớn là tranh nền (≈ 31 MB) và giọng đọc (22 MB). Muốn nhỏ hơn: tải giọng đọc theo từng bài, hoặc giảm bitrate giọng đọc.
+`index.pck` khoảng 39 MB, `index.wasm` 39 MB (khoảng 10 MB khi nén). Giọng đọc nằm riêng ở `voice.pck` (22 MB), game tải ngầm sau khi đã vào. `bash tools/build_web.sh` tự tạo file này; khi đưa lên máy chủ phải để cạnh `index.html`. Giọng đọc không có khi chơi ngoại tuyến.
 
 ## Thử trên thiết bị thật (không tự động được)
 - Chạm và kéo cần điều khiển, rung, vùng an toàn (tai thỏ), xoay ngang.

@@ -121,6 +121,7 @@ func _ready() -> void:
 		start = "first_run"
 	add_child(Playtime.new())
 	add_child(preload("res://src/core/webguard.gd").new())  # pause on tab switch, slow-device hint
+	add_child(preload("res://src/core/voicepack.gd").new())  # web: narration arrives after start
 	_swap(start, _args_from_cmdline())
 
 

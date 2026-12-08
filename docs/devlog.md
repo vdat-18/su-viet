@@ -6,3 +6,4 @@
 - Dễ dùng: tương phản cao, gamepad A/B, ô chữ dùng được bằng phím, nút cao ≥ 56.
 - Sửa lỗi: nút tắt tiếng đổi ngôn ngữ, trống đồng với cần gamepad, mã chuyển máy mất tiến độ mới.
 - Chưa thử trên điện thoại / trình duyệt thật.
+- Web: giọng đọc tách ra `voice.pck`, gói vào game giảm 60 → 39 MB (chưa thử trên trình duyệt).

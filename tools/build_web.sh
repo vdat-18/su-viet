@@ -46,6 +46,8 @@ if [ "$1" != "--site-only" ]; then
 			exit 1
 		fi
 	done
+	bash tools/godot.sh --headless --path . -s res://tools/make_voice_pck.gd -- "$(pwd -W 2>/dev/null || pwd)/build/web/voice.pck"
+	[ -s build/web/voice.pck ] || { echo "ERROR: build/web/voice.pck (narration) missing."; exit 1; }
 	echo "Web export OK: $(du -sh build/web | cut -f1) in build/web/"
 	# GitHub Pages refuses files over 100 MB; the whole download should also stay small for school networks.
 	PCK_MB=$(( $(wc -c < build/web/index.pck) / 1048576 ))
