@@ -12,13 +12,12 @@ func _ready() -> void:
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	content.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 12)
-	var pn := UI.panel(vb)
-	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.add_child(pn)
-	# language
+	var col := VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_theme_constant_override("separation", 16)
+	sc.add_child(col)
+	# one titled card per topic, so the page reads as six small groups instead of one long list
+	var vb := _section(col, "set_sec_lang")
 	var lr := HBoxContainer.new()
 	lr.add_theme_constant_override("separation", 10)
 	var ll := UI.label(Loc.t("set_language"), 22, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
@@ -33,20 +32,24 @@ func _ready() -> void:
 		lr.add_child(b)
 	vb.add_child(lr)
 	vb.add_child(_check(Loc.t("set_bilingual"), "bilingual", func(v): Loc.bilingual = v))
+	vb.add_child(_check(Loc.pick({"vi": "Chữ lớn (dễ đọc hơn)", "en": "Large text (easier to read)"}), "big_text",
+		func(_v): Fx.goto("settings", args)))
+	vb = _section(col, "set_sec_sound")
 	vb.add_child(_slider(Loc.t("set_music"), "music", func(): Sfx.refresh_volume()))
 	vb.add_child(_slider(Loc.t("set_sfx"), "sfx", func(): pass))
 	vb.add_child(_check(Loc.t("set_voice"), "voice"))
 	# read quiz questions aloud for children who do not read fast yet (text in src/data/ui/read_aloud.json)
 	vb.add_child(_check(QuizPanel.text("set_read_aloud"), "read_aloud"))
+	vb = _section(col, "set_sec_play")
+	vb.add_child(_check(Loc.t("set_assist"), "assist"))
+	vb.add_child(_check(Loc.t("set_auto_attack"), "auto_attack"))
+	vb.add_child(_check(Loc.t("set_touch"), "touch"))
+	vb = _section(col, "set_sec_fx")
 	vb.add_child(_check(Loc.t("set_shake"), "shake"))
 	# low-effects mode: fewer particles, no shake, no ambience (files read it: see docs; strings in transfer.json)
 	vb.add_child(_check(Transfer.text("set_low_fx"), "low_fx"))
 	vb.add_child(_check(Playtime.text("set_motion"), "motion", Callable(), true))
-	vb.add_child(_check(Loc.t("set_assist"), "assist"))
-	vb.add_child(_check(Loc.t("set_auto_attack"), "auto_attack"))
-	vb.add_child(_check(Loc.pick({"vi": "Chữ lớn (dễ đọc hơn)", "en": "Large text (easier to read)"}), "big_text",
-		func(_v): Fx.goto("settings", args)))
-	vb.add_child(_check(Loc.t("set_touch"), "touch"))
+	vb = _section(col, "set_sec_ai")
 	vb.add_child(_check(Loc.t("set_ai"), "ai_enabled", func(_v): Tutor.check()))
 	var pr := HBoxContainer.new()
 	pr.add_theme_constant_override("separation", 10)
@@ -61,6 +64,7 @@ func _ready() -> void:
 		await get_tree().create_timer(1.2).timeout
 		Fx.main.toast(Loc.t("tutor_online") if Tutor.online else Loc.t("tutor_offline")), Vector2(120, 46)))
 	vb.add_child(pr)
+	vb = _section(col, "set_sec_me")
 	var nr := HBoxContainer.new()
 	nr.add_theme_constant_override("separation", 10)
 	nr.add_child(UI.label(Loc.t("set_nick"), 20, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false))
@@ -81,11 +85,26 @@ func _ready() -> void:
 	nr.add_child(ce)
 	vb.add_child(nr)
 	vb.add_child(UI.label(Loc.t("privacy_note"), 16, Color(UI.INK, 0.65)))
+	var br := HFlowContainer.new()
+	br.add_theme_constant_override("h_separation", 12)
+	br.add_theme_constant_override("v_separation", 10)
+	vb.add_child(br)
 	# deleting data lives behind the parent gate, so a child cannot wipe progress (or the time limit) by one tap
-	vb.add_child(UI.button(Playtime.text("set_parent"), func(): Fx.goto("parent"), Vector2(260, 46)))
+	br.add_child(UI.button(Playtime.text("set_parent"), func(): Fx.goto("parent"), Vector2(260, 52)))
 	# progress backup / move by text code (route "transfer")
-	vb.add_child(UI.button(Transfer.text("set_transfer"), func(): Fx.goto("transfer", {"back": "settings"}), Vector2(260, 46)))
-	vb.add_child(UI.button(Loc.t("pf_switch_btn"), func(): Fx.goto("profiles", {"back": "settings"}), Vector2(260, 46)))
+	br.add_child(UI.button(Transfer.text("set_transfer"), func(): Fx.goto("transfer", {"back": "settings"}), Vector2(260, 52)))
+	br.add_child(UI.button(Loc.t("pf_switch_btn"), func(): Fx.goto("profiles", {"back": "settings"}), Vector2(260, 52)))
+
+
+## A titled card; returns the box to put the rows in.
+func _section(parent: Control, title_key: String) -> VBoxContainer:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	var pn := UI.panel(box)
+	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	parent.add_child(pn)
+	box.add_child(UI.label(Loc.t(title_key), 26, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false))
+	return box
 
 
 func _check(text: String, key: String, extra: Callable = Callable(), def: bool = false) -> CheckButton:

@@ -1,0 +1,26 @@
+{
+  "set_sec_lang": {
+    "vi": "Ngôn ngữ và chữ",
+    "en": "Language and text"
+  },
+  "set_sec_sound": {
+    "vi": "Âm thanh",
+    "en": "Sound"
+  },
+  "set_sec_play": {
+    "vi": "Cách chơi",
+    "en": "How to play"
+  },
+  "set_sec_fx": {
+    "vi": "Hiệu ứng",
+    "en": "Effects"
+  },
+  "set_sec_ai": {
+    "vi": "Gia sư AI",
+    "en": "AI tutor"
+  },
+  "set_sec_me": {
+    "vi": "Hồ sơ và dữ liệu",
+    "en": "Profile and data"
+  }
+}

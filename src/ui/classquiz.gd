@@ -183,6 +183,7 @@ func _refresh_setup() -> void:
 		var on := bool(_sel.get(id, false))
 		var b: Button = _ep_btns[id]
 		b.text = ("✔ " if on else "☐ ") + Loc.pick(ep.get("title", id))
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # long English titles wrap instead of being cut
 		b.modulate = Color.WHITE if on else Color(1, 1, 1, 0.65)
 	for pair in _count_btns:
 		var b: Button = pair[1]
