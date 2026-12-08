@@ -232,9 +232,10 @@ func _build() -> void:
 	elif not run.tide_mode:
 		root.add_child(UI.label(_t("brief_no_army"), 18, Color(UI.INK, 0.8)))
 
-	var go := UI.button(_t("brief_start"), func(): _finish(), Vector2(360, 62))
+	# the one button that matters: big, red, centred (formation is optional, "follow" is already chosen)
+	var go := UI.primary(UI.button(_t("brief_start"), func(): _finish(), Vector2(440, 76)))
 	go.focus_mode = Control.FOCUS_NONE
-	go.add_theme_stylebox_override("normal", UI.box(UI.GOLD, UI.INK, 14, 3, 16))
+	go.add_theme_font_size_override("font_size", UI.fs(30))
 	go.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	root.add_child(go)
 

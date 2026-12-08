@@ -18,7 +18,7 @@ func _defaults() -> Dictionary:
 	return {
 		"lang": "vi", "bilingual": true, "music": 0.55, "sfx": 0.8, "voice": true,
 		"shake": true, "assist": false, "touch": false,
-		"nickname": "", "class_code": "", "teacher_pin": "1938",
+		"nickname": "", "class_code": "", "teacher_pin": "",  # empty = not chosen yet: the adult area asks for one on first open
 		"proxy_url": "http://127.0.0.1:8787", "ai_enabled": true,
 		"codex": [], "done": {}, "stars": {}, "seen": [],
 		"merit": 0, "unlocks": ["cung"], "weapon": "cung", "heat": 0,

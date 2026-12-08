@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover">
+		<meta name="theme-color" content="#2a1a0f">
+		<title>$GODOT_PROJECT_NAME</title>
+		<style>
+html, body, #canvas { margin: 0; padding: 0; border: 0; }
+body { color: #f5e6c4; background-color: #2a1a0f; overflow: hidden; touch-action: none; font-family: 'Noto Sans', 'Segoe UI', Arial, sans-serif; }
+#canvas { display: block; }
+#canvas:focus { outline: none; }
+#status { position: absolute; inset: 0; background: #2a1a0f; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; visibility: hidden; text-align: center; padding: 0 24px; }
+#status h1 { margin: 0; font-size: clamp(34px, 8vw, 64px); letter-spacing: 2px; color: #f5e6c4; text-shadow: 0 3px 0 #7a1f12; }
+#status p { margin: 0; font-size: clamp(16px, 3.4vw, 22px); color: #e0b64a; }
+#bar { width: min(420px, 80vw); height: 14px; border: 3px solid #f5e6c4; border-radius: 10px; overflow: hidden; background: #3b2416; }
+#bar > div { height: 100%; width: 0%; background: #c0392b; transition: width .2s; }
+#pct { font-size: 18px; min-height: 1.3em; }
+#hint { font-size: 15px; opacity: .8; max-width: 480px; }
+#status-notice { display: none; background: #5b3943; border: 1px solid #9b3943; border-radius: .5rem; color: #fff; line-height: 1.4; margin: 0 1rem; padding: 1rem; max-width: 520px; }
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="$GODOT_URL.icon.png" />
+		<link rel="apple-touch-icon" href="$GODOT_URL.apple-touch-icon.png"/>
+$GODOT_HEAD_INCLUDE
+	</head>
+	<body>
+		<canvas id="canvas">Trình duyệt của bạn không hỗ trợ canvas. / Your browser does not support canvas.</canvas>
+		<noscript>Cần bật JavaScript để chơi. / Please turn on JavaScript to play.</noscript>
+
+		<div id="status">
+			<h1>SỬ VIỆT</h1>
+			<p>Cuốn sử ký xuyên thời gian</p>
+			<div id="bar"><div id="fill"></div></div>
+			<div id="pct">Đang tải… / Loading…</div>
+			<div id="hint">Lần đầu hơi lâu một chút, những lần sau sẽ nhanh hơn. Hãy xoay ngang điện thoại để chơi tốt hơn.<br>First load takes a moment; next time is faster. On a phone, turn it sideways.</div>
+			<div id="status-notice"></div>
+		</div>
+
+		<script src="$GODOT_URL"></script>
+		<script>
+// keep the browser's "install app" offer so the game's own button can open it later
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.__installEv = e; });
+const GODOT_CONFIG = $GODOT_CONFIG;
+const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const overlay = document.getElementById('status');
+	const fill = document.getElementById('fill');
+	const pct = document.getElementById('pct');
+	const notice = document.getElementById('status-notice');
+	const bar = document.getElementById('bar');
+	let initializing = true;
+
+	function show() { overlay.style.visibility = 'visible'; }
+
+	function fail(text) {
+		console.error(text);
+		bar.style.display = 'none';
+		pct.style.display = 'none';
+		notice.style.display = 'block';
+		notice.textContent = text;
+		initializing = false;
+		show();
+	}
+
+	function friendly(err) {
+		const msg = (err instanceof Error) ? err.message : String(err);
+		return 'Không tải được game. Hãy thử tải lại trang, hoặc dùng Chrome / Edge / Safari bản mới.\n' +
+			'Could not load the game. Reload the page, or use a recent Chrome / Edge / Safari.\n\n(' + msg + ')';
+	}
+
+	const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
+	if (missing.length !== 0) {
+		fail('Trình duyệt này quá cũ hoặc đang tắt WebGL, nên chưa chơi được. Hãy dùng Chrome, Edge, Firefox hoặc Safari bản mới.\n' +
+			'This browser is too old or has WebGL turned off. Please use a recent Chrome, Edge, Firefox or Safari.\n\n' + missing.join(', '));
+		return;
+	}
+	show();
+	engine.startGame({
+		'onProgress': function (current, total) {
+			if (current > 0 && total > 0) {
+				const p = Math.min(100, Math.round(current / total * 100));
+				fill.style.width = p + '%';
+				pct.textContent = p + '%  (' + (current / 1048576).toFixed(0) + ' / ' + (total / 1048576).toFixed(0) + ' MB)';
+			}
+		},
+	}).then(() => {
+		if (initializing) { overlay.remove(); initializing = false; }
+	}, (err) => fail(friendly(err)));
+}());
+		</script>
+	</body>
+</html>

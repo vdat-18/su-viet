@@ -47,7 +47,7 @@ Chế độ lớp học **không cần mạng và không cần tài khoản**. T
 ### Bước 1. Thầy cô tạo mã bài
 
 1. Ở màn hình đầu, bấm nút **Giáo viên** và nhập mã PIN giáo viên.
-   Mã PIN mặc định là `1938`. Mã PIN chỉ để học sinh không vô tình mở vào; nó không phải là mật khẩu bảo mật.
+   Lần đầu mở khu Giáo viên, bạn tự đặt mã PIN (4–8 chữ số). Mã PIN chỉ để học sinh không vô tình mở vào; nó không phải là mật khẩu bảo mật.
    Vì mã mặc định ai cũng biết, thầy cô nên **đổi PIN** ở thẻ **"Máy này"** (4 đến 8 chữ số, chỉ lưu trên máy đó).
 2. Mở thẻ **"1. Tạo mã bài"**. Chọn các tập cho bài học hôm nay.
 3. Chọn có cho phép **"Chỉ xem truyện"** hay không. Câu hỏi lịch sử luôn bật.
@@ -151,7 +151,7 @@ yet been reviewed by a historian: please check them against your textbook. Every
 **Historical**, **Legend / disputed** or **Fiction in this game**, and lists its source. Battles are simplified game
 mechanics; in peacetime episodes and many modern ones the gameplay is a metaphor (each episode description says so).
 
-**Classroom mode (offline, no accounts):** open *Teacher* (default PIN `1938`, a light gate, not security; change it in the *This device* tab), make a
+**Classroom mode (offline, no accounts):** open *Teacher* (you choose a PIN the first time you open it, a light gate, not security; change it in the *This device* tab), make a
 **lesson code** from the episodes you choose and write it on the board. Pupils press *Join class*, type the code and a
 nickname (no full names). After each episode they get a **result code** (nickname, episode, win, stars, quiz score,
 which questions were wrong, and a short lesson tag)

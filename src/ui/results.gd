@@ -5,6 +5,7 @@ extends Control
 const CL := preload("res://src/ui/classroom.gd")
 const Badges := preload("res://src/core/badges.gd")
 const PT := preload("res://src/core/playtest.gd")
+const WebShare := preload("res://src/core/webshare.gd")
 
 var args: Dictionary = {}
 
@@ -103,8 +104,9 @@ func _ready() -> void:
 		right.add_child(CL.code_panel(entry))
 	if counted:
 		right.add_child(_feedback_row(str(args.get("episode", ""))))
-	var btns := HBoxContainer.new()
-	btns.add_theme_constant_override("separation", 10)
+	var btns := HFlowContainer.new()  # wraps to a second row when the share button is there
+	btns.add_theme_constant_override("h_separation", 10)
+	btns.add_theme_constant_override("v_separation", 8)
 	right.add_child(btns)
 	# One obvious next step: after a win the next lesson, after a loss another try.
 	var nxt: Dictionary = Data.next_episode(str(ep["id"])) if win else {}
@@ -117,6 +119,11 @@ func _ready() -> void:
 	else:
 		btns.add_child(UI.button(Loc.t("btn_tutor"), func(): Fx.goto("tutor", {"back": "timeline"}), Vector2(180, 54)))
 	btns.add_child(UI.button(Loc.t("btn_timeline"), func(): Fx.goto("timeline"), Vector2(170, 54)))
+	if win and WebShare.available():  # web only: phone share sheet, or copy
+		btns.add_child(UI.button(Loc.t("share_btn"), func():
+			var how := WebShare.share(Loc.t("share_text") % [Loc.pick(ep.get("title", "")), int(args.get("stars", 0))])
+			if how == "copied":
+				Fx.main.toast(Loc.t("share_copied"), UI.GREEN), Vector2(130, 54)))
 
 
 ## Optional, skippable feedback for the teacher's playtest data: difficulty (3 buttons) and fun (2 buttons).

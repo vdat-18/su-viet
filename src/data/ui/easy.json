@@ -21,5 +21,11 @@
 "set_sec_about": {"vi": "Giới thiệu", "en": "About"},
 "set_adv_show": {"vi": "Nâng cao (dành cho người lớn) ▾", "en": "Advanced (for adults) ▾"},
 "set_adv_hide": {"vi": "Ẩn phần nâng cao ▴", "en": "Hide advanced ▴"},
+"t_pin_first": {"vi": "Đặt mã PIN 4–8 số cho khu người lớn", "en": "Choose a 4–8 digit PIN for the adult area"},
+"share_btn": {"vi": "Chia sẻ", "en": "Share"},
+"share_text": {"vi": "Mình vừa chiến thắng \"%s\" với %d sao trong game Sử Việt!", "en": "I just won \"%s\" with %d stars in the history game Sử Việt!"},
+"share_copied": {"vi": "Đã chép nội dung để dán vào tin nhắn.", "en": "Copied, ready to paste into a message."},
+"menu_install": {"vi": "Cài như ứng dụng", "en": "Install as an app"},
+"menu_install_na": {"vi": "Trên iPhone: bấm nút Chia sẻ của Safari rồi chọn \"Thêm vào Màn hình chính\". Trên máy khác, dùng menu trình duyệt > Cài đặt ứng dụng.", "en": "On iPhone: tap Safari's Share button, then \"Add to Home Screen\". Elsewhere: browser menu > Install app."},
 "q_hint": {"vi": "Gợi ý", "en": "Hint"}
 }

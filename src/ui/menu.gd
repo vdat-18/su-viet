@@ -5,6 +5,7 @@ const CL := preload("res://src/ui/classroom.gd")
 const Today := preload("res://src/core/today.gd")
 const Suggest := preload("res://src/core/suggest.gd")
 const SRS := preload("res://src/core/srs.gd")
+const WebShare := preload("res://src/core/webshare.gd")
 
 var args: Dictionary = {}
 
@@ -93,6 +94,9 @@ func _ready() -> void:
 		right.add_child(UI.button("%s: %s" % [Loc.t("cl_class_btn"), Save.get_v("class_lesson", "")], func(): Fx.goto("classroom", {"mode": "class"}), Vector2(330, 56)))
 	if DisplayServer.get_name() != "headless" and OS.has_feature("web"):  # fullscreen is the single biggest help on a small browser tab
 		right.add_child(UI.button("⛶ " + Loc.t("menu_full"), _fullscreen, Vector2(330, 52)))
+		right.add_child(UI.button(Loc.t("menu_install"), func():
+			if not WebShare.install():
+				Fx.main.toast(Loc.t("menu_install_na")), Vector2(330, 52)))
 	_home_cards(right)
 
 

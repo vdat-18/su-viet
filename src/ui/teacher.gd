@@ -57,7 +57,8 @@ func _gate(content: VBoxContainer) -> void:
 	vb.add_theme_constant_override("separation", 12)
 	vb.custom_minimum_size = Vector2(420, 0)
 	pn.add_child(vb)
-	vb.add_child(UI.label(Loc.t("teacher_pin"), 26, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
+	var first := str(Save.get_v("teacher_pin", "")) == ""  # nobody has chosen a PIN yet: choose one now
+	vb.add_child(UI.label(Loc.t("t_pin_first") if first else Loc.t("teacher_pin"), 26, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
 	var le := LineEdit.new()
 	le.secret = true
 	le.max_length = 8
@@ -67,7 +68,15 @@ func _gate(content: VBoxContainer) -> void:
 	var msg := UI.label("", 18, UI.RED, HORIZONTAL_ALIGNMENT_CENTER)
 	vb.add_child(msg)
 	var go := func():
-		if le.text == str(Save.get_v("teacher_pin", "1938")):
+		if first:
+			var p := le.text.strip_edges()
+			if p.length() < 4 or not p.is_valid_int() or p[0] == "-" or p[0] == "+":
+				msg.text = Loc.t("t_pin_bad")
+				return
+			Save.set_v("teacher_pin", p)
+			Save.save()
+			Fx.goto("teacher", {"ok": true})
+		elif le.text == str(Save.get_v("teacher_pin", "")):
 			Fx.goto("teacher", {"ok": true})
 		else:
 			msg.text = Loc.t("teacher_wrong")
