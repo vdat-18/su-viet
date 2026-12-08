@@ -156,6 +156,14 @@ def read_engine():
         eng["values"].setdefault(field, set()).update(v for v in (default, value) if v)
     eng["keys"].update(re.findall(r'\bmode\.get\(\s*"(\w+)"', text))
     eng["keys"].update(re.findall(r'\bmode\[\s*"(\w+)"\s*\]', text))
+    # per-episode rule modules: mode.rule = "<name>" loads src/game/rules/<name>.gd; they may read more mode keys
+    rules_dir = SRC / "game" / "rules"
+    if rules_dir.is_dir():
+        for f in rules_dir.glob("*.gd"):
+            eng["values"].setdefault("rule", set()).add(f.stem)
+            rt = f.read_text(encoding="utf-8")
+            eng["keys"].update(re.findall(r'\bmode\.get\(\s*"(\w+)"', rt))
+            eng["keys"].update(re.findall(r'\bmode\[\s*"(\w+)"\s*\]', rt))
     return eng
 
 
@@ -508,6 +516,11 @@ def check_ui():
         if ui is not None:
             error(where, "schema", "expected an object of key -> {vi, en}")
         return
+    # feature string files src/data/ui/*.json are merged on top of ui.json by Loc
+    for extra in sorted((DATA / "ui").glob("*.json")) if (DATA / "ui").is_dir() else []:
+        more = load_json(extra, "ui/" + extra.name)
+        if isinstance(more, dict):
+            ui.update(more)
     for key, v in ui.items():
         if bi(v, where, key, "ui-text"):
             ph = [sorted(PLACEHOLDER.findall(v[lang])) for lang in LANGS]

@@ -4,8 +4,10 @@ extends Node2D
 ##
 ## run.gd calls setup() once. Area queries (speed_mul / cover / hidden) are O(1) lookups
 ## in a grid baked at setup; collisions (push_out / blocks) test only the few solids
-## registered in the bucket under the point. Everything is drawn once in _draw();
-## reeds sway in a small child layer redrawn ~12 times a second.
+## registered in the bucket under the point. On big worlds the ground and every static
+## shape are painted once into a texture that run.gd draws (draw_ground); on small worlds
+## the shapes are drawn once in _draw() over the episode picture. Reeds sway in a small
+## child layer redrawn ~12 times a second.
 ##
 ## Layouts: src/data/maps.json (fractions of the world size), else a preset generated
 ## deterministically from the episode id. Water levels keep the river open; tide and
@@ -78,6 +80,13 @@ var flows := {}
 var sway: Node2D
 var icon: Node2D
 var _rng := RandomNumberGenerator.new()
+# drawing: on big worlds the ground and all static shapes are painted once into a texture
+var _cv: CanvasItem = null   # where the paint helpers draw right now (self, or the Painter)
+var _baked := false           # true on big worlds (see draw_ground)
+var _vp: SubViewport
+var _painter: Node2D
+var _pal: Dictionary = {}    # ground colours: base, light, dark, grass, dirt, water, road
+var _edge := ""              # maps.json "edge": "palisade" draws a post ring on the world edge
 
 
 class Sway extends Node2D:
@@ -171,6 +180,7 @@ func setup(run_node, ep: Dictionary, world_size: Vector2) -> void:
 	var maps := _load_maps()
 	if maps.has(ep_id) and maps[ep_id] is Dictionary:
 		layout = maps[ep_id]
+	var custom := layout
 	if (layout.get("features", []) as Array).is_empty():
 		var preset := str(layout.get("preset", ""))
 		if preset == "":
@@ -194,6 +204,8 @@ func setup(run_node, ep: Dictionary, world_size: Vector2) -> void:
 	_build_nav()
 	_scatter()
 	_make_children()
+	_cv = self
+	_setup_ground(ep, custom)
 	queue_redraw()
 
 
@@ -243,6 +255,15 @@ func is_hidden(p: Vector2) -> bool:
 	if g_hidden.is_empty():
 		return false
 	return g_hidden[_ci(p)] == 1
+
+
+## True when p lies in a zone of type t ("marsh", "road", ...). Not for per-frame use on
+## many units: it loops over the zones (the coach calls it a few times a second).
+func in_zone(p: Vector2, t: String) -> bool:
+	for z in zones:
+		if z["t"] == t and _zone_has(z, p):
+			return true
+	return false
 
 
 ## A projectile at p hits a wall / rock / palisade / hut.
@@ -945,7 +966,373 @@ func _make_children() -> void:
 	icon.visible = false
 
 
-# ================================================================ drawing
+# ================================================================ ground (big worlds)
+## The episode picture is 1280x720; stretched over a 2240-wide world it looks blurry and its
+## painted walls / rivers do not match the terrain. On big worlds we paint our own ground
+## instead (colours taken from the picture), together with every static terrain shape, ONCE
+## into a SubViewport texture. run.gd then draws that texture: one quad per frame, cheap on the web.
+
+func _setup_ground(ep: Dictionary, custom: Dictionary) -> void:
+	_baked = world.x > 1280.5 or world.y > 720.5
+	_edge = str(custom.get("edge", ""))
+	_pal = _palette(ep, custom)
+	if not _baked:
+		if _vp != null:
+			_vp.queue_free()
+			_vp = null
+			_painter = null
+		return
+	if _vp == null:
+		_vp = SubViewport.new()
+		_vp.disable_3d = true
+		_vp.transparent_bg = false
+		_vp.gui_disable_input = true
+		var p := Painter.new()
+		p.terrain = self
+		_painter = p
+		_vp.add_child(_painter)
+		add_child(_vp)
+	# keep the texture inside common GPU limits if a rule ever makes the world huge
+	var k := minf(1.0, 4096.0 / maxf(world.x, world.y))
+	_vp.size = Vector2i(ceili(world.x * k), ceili(world.y * k))
+	_painter.scale = Vector2(k, k)
+	_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+	_painter.queue_redraw()
+
+
+## run.gd calls this first in _draw. true = we painted the ground (big worlds),
+## false = run.gd draws the episode picture as before (small tide / line levels).
+func draw_ground(canvas: CanvasItem, _bg: Texture2D) -> bool:
+	if not _baked or _vp == null:
+		return false
+	canvas.draw_texture_rect(_vp.get_texture(), Rect2(Vector2.ZERO, world), false)
+	return true
+
+
+## The painted battlefield (null on small worlds): handy for a minimap.
+func ground_texture() -> Texture2D:
+	return _vp.get_texture() if _baked and _vp != null else null
+
+
+func _palette(ep: Dictionary, custom: Dictionary) -> Dictionary:
+	var avg := _art_average(ep)
+	var g: Dictionary = custom.get("ground", {}) if custom.get("ground", {}) is Dictionary else {}
+	var base := avg.lerp(Color("c0a066"), 0.3).lightened(0.05)
+	if g.has("base"):
+		base = Color(str(g["base"]))
+	var grass := base.lerp(Color("7f9a45"), 0.55)
+	if g.has("grass"):
+		grass = Color(str(g["grass"]))
+	var water := avg.lerp(Color("4f8f9a"), 0.7) if not is_land else Color("4f8f9a").lerp(avg, 0.15)
+	if g.has("water"):
+		water = Color(str(g["water"]))
+	return {
+		"base": base, "light": base.lightened(0.1), "dark": base.darkened(0.1),
+		"grass": grass, "dirt": base.lerp(EARTH, 0.5), "water": water,
+		"road": SAND.lerp(base, 0.35),
+	}
+
+
+## Average colour of the inner part of the episode picture (frames and borders left out).
+func _art_average(ep: Dictionary) -> Color:
+	var fallback := Color("b39060")
+	var art: Variant = ep.get("art", {})
+	if not art is Dictionary or str((art as Dictionary).get("bg", "")) == "":
+		return fallback
+	var tex: Texture2D = Fx.tex(str(art["bg"]))
+	if tex == null:
+		return fallback
+	var img := tex.get_image()
+	if img == null or img.is_empty():
+		return fallback
+	if img.is_compressed() and img.decompress() != OK:
+		return fallback
+	img.convert(Image.FORMAT_RGBA8)
+	img.resize(40, 24, Image.INTERPOLATE_BILINEAR)
+	var sum := Vector3.ZERO
+	var n := 0
+	for y in range(3, 21):
+		for x in range(4, 36):
+			var c := img.get_pixel(x, y)
+			sum += Vector3(c.r, c.g, c.b)
+			n += 1
+	if n == 0:
+		return fallback
+	sum /= float(n)
+	return Color(sum.x, sum.y, sum.z)
+
+
+class Painter extends Node2D:
+	## lives inside a SubViewport that renders once: the ground and all static terrain
+	var terrain
+
+	func _draw() -> void:
+		terrain.paint_static(self)
+
+
+func paint_static(ci: CanvasItem) -> void:
+	_cv = ci
+	if _baked:
+		_paint_ground()
+	_paint_features()
+	_cv = self
+
+
+func _draw() -> void:
+	if _baked:
+		return  # everything static lives in the baked ground texture (see draw_ground)
+	paint_static(self)
+
+
+func _paint_ground() -> void:
+	var R := RandomNumberGenerator.new()
+	R.seed = hash(ep_id + "ground")
+	var area := world.x * world.y
+	_cv.draw_rect(Rect2(Vector2.ZERO, world), _pal["base"] if is_land else _pal["water"])
+	if not is_land:
+		_paint_water(R)
+		return
+	# painterly mottling: big soft blobs a shade lighter / darker than the base
+	for i in int(area / 52000.0):
+		var c := Vector2(R.randf() * world.x, R.randf() * world.y)
+		var rx := R.randf_range(90.0, 240.0)
+		var col: Color = _pal["light"] if R.randf() < 0.5 else _pal["dark"]
+		_cv.draw_colored_polygon(_blob(c, rx, rx * R.randf_range(0.45, 0.8), R.randi(), 0.12), Color(col, 0.35))
+	# meadows with a darker brushed rim
+	var grass: Color = _pal["grass"]
+	for i in int(area / 140000.0):
+		var c := Vector2(R.randf() * world.x, R.randf() * world.y)
+		var rx := R.randf_range(110.0, 230.0)
+		var b := _blob(c, rx, rx * R.randf_range(0.5, 0.75), R.randi(), 0.14)
+		_cv.draw_colored_polygon(b, Color(grass, 0.42))
+		_outline(b, Color(grass.darkened(0.3), 0.3), 2.5)
+	# bare dirt patches with a few cracks
+	for i in int(area / 420000.0) + 2:
+		var c := Vector2(R.randf_range(0.1, 0.9) * world.x, R.randf_range(0.1, 0.9) * world.y)
+		var rx := R.randf_range(60.0, 120.0)
+		_cv.draw_colored_polygon(_blob(c, rx, rx * 0.55, R.randi(), 0.18), Color(_pal["dirt"], 0.3))
+		for k in 3:
+			var p := c + Vector2(R.randf_range(-rx, rx) * 0.5, R.randf_range(-rx, rx) * 0.25)
+			var q := p + Vector2(R.randf_range(10.0, 22.0), R.randf_range(-6.0, 6.0))
+			_cv.draw_polyline(PackedVector2Array([p, q, q + Vector2(R.randf_range(6.0, 14.0), R.randf_range(-6.0, 6.0))]), Color(INK, 0.25), 1.5)
+	_paint_tufts(R, Rect2(Vector2.ZERO, world), int(area / 6000.0))
+	_paint_specks(R, Rect2(Vector2.ZERO, world), int(area / 26000.0))
+	_paint_edges(R)
+
+
+## grass tufts: a few short blades with an ink outline, batched into two multiline calls
+func _paint_tufts(R: RandomNumberGenerator, rect: Rect2, n: int) -> void:
+	var outl := PackedVector2Array()
+	var fill := PackedVector2Array()
+	var col: Color = (_pal["grass"] as Color).darkened(0.18)
+	for i in n:
+		var p := rect.position + Vector2(R.randf() * rect.size.x, R.randf() * rect.size.y)
+		if _on_open_ground(p):
+			var blades := R.randi_range(3, 5)
+			var ln := R.randf_range(7.0, 13.0)
+			for b in blades:
+				var a := -PI * 0.5 + (float(b) - float(blades - 1) * 0.5) * 0.38 + R.randf_range(-0.1, 0.1)
+				var tip := p + Vector2.from_angle(a) * ln * R.randf_range(0.7, 1.0)
+				outl.append_array([p, tip])
+				fill.append_array([p, tip])
+	if outl.is_empty():
+		return
+	_cv.draw_multiline(outl, Color(INK, 0.4), 3.8)
+	_cv.draw_multiline(fill, col, 1.8)
+
+
+## pebbles and little flowers
+func _paint_specks(R: RandomNumberGenerator, rect: Rect2, n: int) -> void:
+	var flowers := [PLUME, OCHRE, Color("d9704a"), Color("e8b4c0")]
+	for i in n:
+		var p := rect.position + Vector2(R.randf() * rect.size.x, R.randf() * rect.size.y)
+		if not _on_open_ground(p):
+			continue
+		if R.randf() < 0.45:
+			var r := R.randf_range(2.2, 4.5)
+			_cv.draw_circle(p + Vector2(1, 1.5), r + 1.2, Color(INK, 0.45))
+			_cv.draw_circle(p, r, Color("b9b2a0").lerp(_pal["base"], 0.3))
+			_cv.draw_circle(p + Vector2(-r * 0.3, -r * 0.3), r * 0.4, Color(1, 1, 1, 0.35))
+		else:
+			var col: Color = flowers[R.randi() % flowers.size()]
+			for k in 4:
+				_cv.draw_circle(p + Vector2.from_angle(k * PI * 0.5 + 0.4) * 2.6, 2.1, col)
+			_cv.draw_circle(p, 1.4, Color(OCHRE.darkened(0.3)))
+
+
+## not on a road / river / marsh and not under a rock, wall or hut (decor only)
+func _on_open_ground(p: Vector2) -> bool:
+	for z in zones:
+		if z["t"] in ["road", "river", "marsh", "trench", "stakes", "sandbar"] and _zone_has(z, p):
+			return false
+	return not _on_solid(p, 8.0)
+
+
+## darker rim and bushes along the edges of the world (the edge itself cannot be walked)
+func _paint_edges(R: RandomNumberGenerator) -> void:
+	for i in 5:
+		var w := 14.0 + i * 12.0
+		var col := Color(INK, 0.05)
+		_cv.draw_rect(Rect2(0, 0, world.x, w), col)
+		_cv.draw_rect(Rect2(0, world.y - w, world.x, w), col)
+		_cv.draw_rect(Rect2(0, 0, w, world.y), col)
+		_cv.draw_rect(Rect2(world.x - w, 0, w, world.y), col)
+	if _edge == "palisade":
+		_paint_edge_palisade()
+		return
+	if _edge == "rampart":
+		_paint_edge_rampart()
+		return
+	# bushes hugging the border
+	var pts: Array = []
+	var x := R.randf_range(0.0, 40.0)
+	while x < world.x:
+		pts.append(Vector2(x, R.randf_range(-6.0, 10.0)))
+		pts.append(Vector2(x + R.randf_range(-15.0, 15.0), world.y - R.randf_range(-6.0, 10.0)))
+		x += R.randf_range(60.0, 120.0)
+	var y := R.randf_range(40.0, 80.0)
+	while y < world.y:
+		pts.append(Vector2(R.randf_range(-6.0, 8.0), y))
+		pts.append(Vector2(world.x - R.randf_range(-6.0, 8.0), y + R.randf_range(-15.0, 15.0)))
+		y += R.randf_range(60.0, 120.0)
+	for p in pts:
+		_bush(p, R.randf_range(18.0, 28.0), R)
+
+
+func _bush(p: Vector2, r: float, R: RandomNumberGenerator) -> void:
+	var col: Color = [MOSS, JADE, LEAF.darkened(0.1)][R.randi() % 3]
+	var lobes := [Vector2(-r * 0.55, r * 0.1), Vector2(r * 0.55, r * 0.15), Vector2(0, -r * 0.25)]
+	for o in lobes:
+		_cv.draw_circle(p + o, r * 0.7 + 3.0, INK)
+	for o in lobes:
+		_cv.draw_circle(p + o, r * 0.7, col)
+	for o in lobes:
+		_cv.draw_circle(p + o + Vector2(-r * 0.15, -r * 0.2), r * 0.3, Color(col.lightened(0.25), 0.7))
+
+
+## an earth bank along the world edge (maps.json "edge": "rampart"): for walls that were
+## built of earth, such as Co Loa's outer wall; drawn like the rampart solids
+func _paint_edge_rampart() -> void:
+	var w := 24.0  # units are kept 30-40 px from the edge, so they stand just inside the bank
+	var rects := [Rect2(0, 0, world.x, w), Rect2(0, world.y - w, world.x, w), Rect2(0, 0, w, world.y), Rect2(world.x - w, 0, w, world.y)]
+	# shadow on the field side, then ink rim, earth body and the walkway on top
+	_cv.draw_rect(Rect2(w, w, world.x - w * 2.0, world.y - w * 2.0), Color(INK, 0.2), false, 10.0)
+	for r in rects:
+		_cv.draw_rect(r, EARTH)
+	_cv.draw_rect(Rect2(w, w, world.x - w * 2.0, world.y - w * 2.0), INK, false, 3.0)
+	var mid := w * 0.45
+	_cv.draw_rect(Rect2(mid, mid, world.x - mid * 2.0, world.y - mid * 2.0), SAND.darkened(0.05), false, w * 0.3)
+	# grass marks on the slope
+	var k := 8.0
+	while k < world.x:
+		for y in [w * 0.85, world.y - w * 0.85]:
+			_cv.draw_line(Vector2(k, y - 3.0), Vector2(k, y + 3.0), Color(GRASS, 0.85), 2.0)
+		k += 14.0
+	k = 8.0
+	while k < world.y:
+		for x in [w * 0.85, world.x - w * 0.85]:
+			_cv.draw_line(Vector2(x - 3.0, k), Vector2(x + 3.0, k), Color(GRASS, 0.85), 2.0)
+		k += 14.0
+
+
+## a ring of sharpened posts on the world edge (maps.json "edge": "palisade"),
+## standing for the outer wall painted in the episode picture; the edge is never walkable anyway
+func _paint_edge_palisade() -> void:
+	var step := 15.0
+	var inset := 13.0
+	var posts: Array = []
+	var x := inset
+	while x <= world.x - inset:
+		posts.append(Vector2(x, inset))
+		posts.append(Vector2(x, world.y - inset))
+		x += step
+	var y := inset + step
+	while y < world.y - inset:
+		posts.append(Vector2(inset, y))
+		posts.append(Vector2(world.x - inset, y))
+		y += step
+	for p in posts:
+		_cv.draw_circle(p + Vector2(4, 6), 9.0, Color(INK, 0.25))
+	for p in posts:
+		_cv.draw_circle(p, 9.0, INK)
+	for p in posts:
+		_cv.draw_circle(p, 7.0, WOOD.lightened(0.18))
+		_cv.draw_circle(p + Vector2(-1.5, -1.5), 2.8, Color(SAND, 0.9))
+
+
+## water levels: open river in the middle, earth banks along the top and bottom edges
+func _paint_water(R: RandomNumberGenerator) -> void:
+	var water: Color = _pal["water"]
+	var s := world.y / 720.0
+	var top := 82.0 * s
+	var bot := 638.0 * s
+	# slow current: long light and dark streaks
+	for i in int(world.x * (bot - top) / 26000.0):
+		var p := Vector2(R.randf() * world.x, R.randf_range(top + 30.0, bot - 30.0))
+		var l := R.randf_range(40.0, 120.0)
+		var light := R.randf() < 0.6
+		_cv.draw_line(p, p + Vector2(l, R.randf_range(-3.0, 3.0)), Color(1, 1, 1, 0.09) if light else Color(water.darkened(0.25), 0.25), R.randf_range(2.0, 4.0))
+	for i in int(world.x / 260.0):
+		var c := Vector2(R.randf() * world.x, R.randf_range(top + 80.0, bot - 80.0))
+		_cv.draw_colored_polygon(_blob(c, R.randf_range(120.0, 220.0), R.randf_range(30.0, 60.0), R.randi(), 0.1), Color(water.darkened(0.12), 0.25))
+	_paint_bank(R, top, -1.0)
+	_paint_bank(R, bot, 1.0)
+
+
+## one river bank; dir -1 = land above the shore line, +1 = land below it
+func _paint_bank(R: RandomNumberGenerator, shore: float, dir: float) -> void:
+	var water: Color = _pal["water"]
+	var edge := world.y if dir > 0.0 else 0.0
+	var line := PackedVector2Array()
+	var x := -20.0
+	var ph := R.randf() * TAU
+	while x <= world.x + 40.0:
+		line.append(Vector2(x, shore + dir * (sin(x * 0.013 + ph) * 7.0 + sin(x * 0.041 + ph * 2.0) * 3.0 - 4.0)))
+		x += 24.0
+	# shallows: a paler band on the water side
+	var shallow := PackedVector2Array()
+	for p in line:
+		shallow.append(p - Vector2(0, dir * 26.0))
+	_band(line, shallow, Color(water.lightened(0.18), 0.45))
+	# land
+	var land := line.duplicate()
+	land.append(Vector2(world.x + 40.0, edge))
+	land.append(Vector2(-20.0, edge))
+	_cv.draw_colored_polygon(land, _pal["base"])
+	var mid := PackedVector2Array()
+	for p in line:
+		mid.append(p + Vector2(0, dir * 22.0))
+	var grass_edge := mid.duplicate()
+	grass_edge.append(Vector2(world.x + 40.0, edge))
+	grass_edge.append(Vector2(-20.0, edge))
+	_cv.draw_colored_polygon(grass_edge, Color(_pal["grass"], 0.55))
+	# muddy lip, wet line and ink outline along the shore
+	_cv.draw_polyline(line, Color(_pal["dirt"], 0.9), 12.0)
+	var wet := PackedVector2Array()
+	for p in line:
+		wet.append(p - Vector2(0, dir * 8.0))
+	_cv.draw_polyline(wet, Color(1, 1, 1, 0.3), 2.5)
+	_cv.draw_polyline(line, Color(INK, 0.65), 3.0)
+	# tufts, specks and bushes on the bank
+	var band := Rect2(0, minf(shore, edge), world.x, absf(shore - edge))
+	var inner := band.grow_individual(0, -18.0 if dir > 0.0 else 0.0, 0, 0.0 if dir > 0.0 else -18.0)
+	_paint_tufts(R, inner, int(world.x / 18.0))
+	_paint_specks(R, inner, int(world.x / 60.0))
+	var bx := R.randf_range(0.0, 60.0)
+	while bx < world.x:
+		_bush(Vector2(bx, edge - dir * R.randf_range(4.0, 22.0)), R.randf_range(16.0, 24.0), R)
+		bx += R.randf_range(70.0, 150.0)
+
+
+## filled band between two polylines of the same length
+func _band(a: PackedVector2Array, b: PackedVector2Array, col: Color) -> void:
+	var poly := a.duplicate()
+	for i in range(b.size() - 1, -1, -1):
+		poly.append(b[i])
+	_cv.draw_colored_polygon(poly, col)
+
+
+# ================================================================ drawing (zones and solids)
 func _blob(c: Vector2, rx: float, ry: float, seed: int, wob: float = 0.07) -> PackedVector2Array:
 	var pts := PackedVector2Array()
 	var n := clampi(int((rx + ry) / 9.0), 20, 64)
@@ -979,16 +1366,26 @@ func _ribbon(pts: PackedVector2Array, hw: float, col: Color) -> void:
 	for i in n - 1:
 		var a := i * 2
 		idx.append_array([a, a + 1, a + 2, a + 1, a + 3, a + 2])
-	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), idx, verts, cols)
+	RenderingServer.canvas_item_add_triangle_array(_cv.get_canvas_item(), idx, verts, cols)
+
+
+## the polyline shifted sideways by off (positive = left of the direction of travel)
+func _offset(pts: PackedVector2Array, off: float) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	var n := pts.size()
+	for i in n:
+		var d := (pts[mini(i + 1, n - 1)] - pts[maxi(i - 1, 0)]).normalized()
+		out.append(pts[i] + Vector2(-d.y, d.x) * off)
+	return out
 
 
 func _outline(pts: PackedVector2Array, col: Color, width: float) -> void:
 	var p := pts.duplicate()
 	p.append(pts[0])
-	draw_polyline(p, col, width, true)
+	_cv.draw_polyline(p, col, width, true)
 
 
-func _draw() -> void:
+func _paint_features() -> void:
 	for t in DRAW_ORDER:
 		for z in zones:
 			if z["t"] == t:
@@ -1016,59 +1413,56 @@ func _draw_zone(z: Dictionary) -> void:
 	match t:
 		"road":
 			if line:
-				_ribbon(z["pts"], float(z["hw"]) + 5.0, Color(EARTH, 0.32))
-				_ribbon(z["pts"], float(z["hw"]), Color(SAND, 0.5))
-				_dashes(z["pts"], 38.0, Color(WOOD, 0.28), 4.0, 0.0)
+				var pts: PackedVector2Array = z["pts"]
+				var hw: float = z["hw"]
+				var road: Color = _pal.get("road", SAND)
+				_ribbon(pts, hw + 7.0, Color(EARTH, 0.4))
+				_ribbon(pts, hw, Color(road, 0.85))
+				_ribbon(pts, hw * 0.5, Color(road.lightened(0.1), 0.5))
+				# cart ruts and stones on the verge
+				for off in [-hw * 0.4, hw * 0.4]:
+					_cv.draw_polyline(_offset(pts, off), Color(WOOD, 0.22), 2.5, true)
+				_dashes(pts, 38.0, Color(WOOD, 0.2), 3.0, 0.0)
+				_road_stones(pts, hw, sd)
 			else:
 				var b := _blob(z["c"], z["rx"], z["ry"], sd, 0.03)
-				draw_colored_polygon(b, Color(SAND, 0.5))
+				_cv.draw_colored_polygon(b, Color(_pal.get("road", SAND), 0.7))
 		"river":
+			var water: Color = Color(_pal.get("water", WATER))
 			if line:
-				_ribbon(z["pts"], float(z["hw"]) + 6.0, Color(JADE, 0.16))
-				_ribbon(z["pts"], float(z["hw"]), Color(WATER, 0.24))
-				_ripples_line(z["pts"], float(z["hw"]))
+				var pts: PackedVector2Array = z["pts"]
+				var hw: float = z["hw"]
+				_ribbon(pts, hw + 15.0, Color(_pal.get("dirt", EARTH), 0.85))   # muddy bank
+				_ribbon(pts, hw + 6.0, Color(SAND.lerp(water, 0.25), 0.9))       # wet sand
+				_ribbon(pts, hw, water)
+				_ribbon(pts, hw * 0.55, water.lightened(0.1))                     # paler middle
+				for off in [-hw - 6.0, hw + 6.0]:
+					_cv.draw_polyline(_offset(pts, off), Color(INK, 0.45), 2.5, true)
+				_ripples_line(pts, hw)
 			else:
 				var b := _blob(z["c"], z["rx"], z["ry"], sd, 0.05)
-				draw_colored_polygon(b, Color(WATER, 0.42))
-				_outline(b, Color(JADE, 0.5), 3.0)
+				_cv.draw_colored_polygon(_blob(z["c"], float(z["rx"]) + 12.0, float(z["ry"]) + 12.0, sd, 0.05), Color(_pal.get("dirt", EARTH), 0.8))
+				_cv.draw_colored_polygon(b, water)
+				_outline(b, Color(INK, 0.45), 2.5)
 		"marsh":
 			if line:
-				_ribbon(z["pts"], float(z["hw"]), Color(MARSH, 0.45))
+				_ribbon(z["pts"], float(z["hw"]), Color(MARSH, 0.55))
 				return
-			var c: Vector2 = z["c"]
-			var rx: float = z["rx"]
-			var ry: float = z["ry"]
-			var b := _blob(c, rx, ry, sd, 0.1)
-			draw_colored_polygon(b, Color(MARSH, 0.42))
-			draw_colored_polygon(_blob(c + Vector2(rx * 0.1, ry * 0.05), rx * 0.62, ry * 0.58, sd + 7, 0.14), Color(Color("3c4a2c"), 0.32))
-			_outline(b, Color(INK, 0.45), 3.0)
-			var R := RandomNumberGenerator.new()
-			R.seed = sd
-			for i in int(rx * ry / 2600.0) + 3:
-				var a := R.randf() * TAU
-				var k := sqrt(R.randf()) * 0.8
-				var p := c + Vector2(cos(a) * rx, sin(a) * ry) * k
-				draw_set_transform(p, 0.0, Vector2(1.0, 0.45))
-				draw_arc(Vector2.ZERO, R.randf_range(9.0, 16.0), PI * 1.1, PI * 1.9, 8, Color(PLUME, 0.45), 2.5)
-				draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-				if R.randf() < 0.4:
-					var q := p + Vector2(R.randf_range(-20, 20), R.randf_range(-12, 12))
-					for s in 3:
-						draw_line(q, q + Vector2((s - 1) * 4.0, -10.0 - s % 2 * 4.0), Color(INK, 0.55), 2.0)
+			_draw_marsh(z)
 		"sandbar":
 			if line:
 				_ribbon(z["pts"], float(z["hw"]), Color(SAND, 0.6))
 				return
 			var b := _blob(z["c"], z["rx"], z["ry"], sd, 0.12)
-			draw_colored_polygon(b, Color(SAND, 0.62))
-			_outline(b, Color(OCHRE, 0.6), 3.0)
+			_cv.draw_colored_polygon(b, Color(SAND, 0.75))
+			_outline(b, Color(OCHRE, 0.7), 3.0)
 		"stakes":
 			var R := RandomNumberGenerator.new()
 			R.seed = sd
 			var box: Rect2 = z["box"]
 			if not line:
 				var b := _blob(z["c"], z["rx"], z["ry"], sd, 0.08)
-				draw_colored_polygon(b, Color(EARTH, 0.2))
+				_cv.draw_colored_polygon(b, Color(EARTH, 0.25))
 			var y := box.position.y + 18.0
 			while y < box.end.y:
 				var x := box.position.x + 18.0
@@ -1076,37 +1470,94 @@ func _draw_zone(z: Dictionary) -> void:
 					var p := Vector2(x + R.randf_range(-8, 8), y + R.randf_range(-8, 8))
 					if _inside_shrunk(z, p, 0.92):
 						var a := R.randf_range(-0.4, 0.4)
+						_cv.draw_circle(p + Vector2(4, 6), 6.0, Color(INK, 0.18))
 						for k in 2:
 							var d := Vector2.from_angle(a + PI * 0.25 + k * PI * 0.5) * 11.0
-							draw_line(p - d, p + d, INK, 5.0)
-							draw_line(p - d, p + d, WOOD.lightened(0.15), 2.5)
-						draw_circle(p, 2.5, INK)
+							_cv.draw_line(p - d, p + d, INK, 5.0)
+							_cv.draw_line(p - d, p + d, WOOD.lightened(0.15), 2.5)
+						_cv.draw_circle(p, 2.5, INK)
 					x += 34.0
 				y += 30.0
 		"trench":
 			var pts: PackedVector2Array = z["pts"]
 			var hw: float = z["hw"]
-			_ribbon(pts, hw * 1.3, Color(EARTH, 0.4))
+			_ribbon(pts, hw * 1.3, Color(EARTH, 0.5))
 			var zz := PackedVector2Array()
 			for i in pts.size():
 				var dn := (pts[mini(i + 1, pts.size() - 1)] - pts[maxi(i - 1, 0)]).normalized()
 				zz.append(pts[i] + Vector2(-dn.y, dn.x) * hw * 0.38 * (1.0 if i % 2 == 0 else -1.0))
-			draw_polyline(zz, INK, hw * 1.05 + 4.0, true)
-			draw_polyline(zz, Color("2a1a10"), hw * 1.05, true)
+			_cv.draw_polyline(zz, INK, hw * 1.05 + 4.0, true)
+			_cv.draw_polyline(zz, Color("2a1a10"), hw * 1.05, true)
 			_dashes(pts, 26.0, Color(SAND, 0.75), 5.0, hw * 1.05)
 			_dashes(pts, 26.0, Color(SAND, 0.75), 5.0, -hw * 1.05)
 		"forest":
 			if not line:
+				# shade under the canopy, with fallen leaves
 				var b := _blob(z["c"], z["rx"], z["ry"], sd, 0.06)
-				draw_colored_polygon(b, Color(DEEP, 0.24))
+				_cv.draw_colored_polygon(b, Color(DEEP, 0.32))
 				_outline(b, Color(INK, 0.3), 3.0)
+				var R := RandomNumberGenerator.new()
+				R.seed = sd
+				for i in int(float(z["rx"]) * float(z["ry"]) / 900.0):
+					var a := R.randf() * TAU
+					var p: Vector2 = z["c"] + Vector2(cos(a) * float(z["rx"]), sin(a) * float(z["ry"])) * sqrt(R.randf()) * 0.95
+					_cv.draw_circle(p, R.randf_range(1.5, 3.0), Color(OCHRE.darkened(0.2), 0.5))
 		"reeds", "grass":
-			var col := Color(MARSH, 0.22) if t == "reeds" else Color(GRASS, 0.3)
+			var col := Color(MARSH.lerp(WATER, 0.3), 0.4) if t == "reeds" else Color(_pal.get("grass", GRASS), 0.55)
 			if line:
 				_ribbon(z["pts"], float(z["hw"]), col)
 			else:
 				var b := _blob(z["c"], z["rx"], z["ry"], sd, 0.1)
-				draw_colored_polygon(b, col)
+				_cv.draw_colored_polygon(b, col)
+				_outline(b, Color(col.darkened(0.35), 0.4), 2.0)
+
+
+## marsh: dark wet ground with pools of water, a few reed stems and mud bubbles
+func _draw_marsh(z: Dictionary) -> void:
+	var sd: int = int(z["seed"])
+	var c: Vector2 = z["c"]
+	var rx: float = z["rx"]
+	var ry: float = z["ry"]
+	var b := _blob(c, rx, ry, sd, 0.1)
+	var mud := MARSH.lerp(_pal.get("dirt", EARTH), 0.25)
+	_cv.draw_colored_polygon(b, Color(mud, 0.75))
+	_cv.draw_colored_polygon(_blob(c + Vector2(rx * 0.08, ry * 0.05), rx * 0.7, ry * 0.65, sd + 7, 0.14), Color(Color("3c4a2c"), 0.4))
+	_outline(b, Color(INK, 0.5), 3.0)
+	var R := RandomNumberGenerator.new()
+	R.seed = sd
+	var water: Color = Color(_pal.get("water", WATER)).darkened(0.1)
+	for i in int(rx * ry / 2200.0) + 3:
+		var a := R.randf() * TAU
+		var p := c + Vector2(cos(a) * rx, sin(a) * ry) * sqrt(R.randf()) * 0.72
+		var pr := R.randf_range(12.0, 26.0)
+		var pool := _blob(p, pr, pr * 0.5, R.randi(), 0.16)
+		_cv.draw_colored_polygon(pool, Color(water, 0.85))
+		_outline(pool, Color(INK, 0.4), 1.5)
+		_cv.draw_set_transform(p + Vector2(-pr * 0.2, -pr * 0.12), 0.0, Vector2(1.0, 0.45))
+		_cv.draw_arc(Vector2.ZERO, pr * 0.55, PI * 1.1, PI * 1.8, 8, Color(PLUME, 0.6), 2.0)
+		_cv.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		if R.randf() < 0.5:
+			var q := p + Vector2(pr * R.randf_range(0.8, 1.2), R.randf_range(-6.0, 6.0))
+			for s in 3:
+				var tip := q + Vector2((s - 1) * 4.0, -12.0 - s % 2 * 5.0)
+				_cv.draw_line(q, tip, Color(INK, 0.6), 3.2)
+				_cv.draw_line(q, tip, REED.darkened(0.1), 1.6)
+		else:
+			_cv.draw_arc(p + Vector2(pr * 0.9, 4.0), 2.5, 0.0, TAU, 8, Color(PLUME, 0.5), 1.2)
+
+
+func _road_stones(pts: PackedVector2Array, hw: float, sd: int) -> void:
+	var R := RandomNumberGenerator.new()
+	R.seed = sd
+	for i in range(1, pts.size() - 1):
+		if R.randf() < 0.82:
+			continue
+		var d := (pts[i + 1] - pts[i - 1]).normalized()
+		var side := 1.0 if R.randf() < 0.5 else -1.0
+		var p := pts[i] + Vector2(-d.y, d.x) * side * (hw + R.randf_range(2.0, 9.0))
+		var r := R.randf_range(3.0, 5.5)
+		_cv.draw_circle(p, r + 1.5, Color(INK, 0.55))
+		_cv.draw_circle(p, r, Color("c9c0aa"))
 
 
 func _dashes(pts: PackedVector2Array, every: float, col: Color, size: float, off: float) -> void:
@@ -1123,10 +1574,10 @@ func _dashes(pts: PackedVector2Array, every: float, col: Color, size: float, off
 		while s < l:
 			var p := a + d * s + nrm * off
 			if off == 0.0:
-				draw_line(p - d * size, p + d * size, col, size * 0.7)
+				_cv.draw_line(p - d * size, p + d * size, col, size * 0.7)
 			else:
-				draw_circle(p, size, col)
-				draw_arc(p, size, 0.0, TAU, 10, Color(INK, 0.6), 1.5)
+				_cv.draw_circle(p, size, col)
+				_cv.draw_arc(p, size, 0.0, TAU, 10, Color(INK, 0.6), 1.5)
 			s += every
 		carry = s - l
 
@@ -1138,7 +1589,7 @@ func _ripples_line(pts: PackedVector2Array, hw: float) -> void:
 		var d := (pts[mini(i + 1, pts.size() - 1)] - a).normalized()
 		var nrm := Vector2(-d.y, d.x)
 		var p := a + nrm * hw * (0.45 if k % 2 == 0 else -0.35)
-		draw_line(p - d * 12.0, p + d * 12.0, Color(1, 1, 1, 0.32), 3.0)
+		_cv.draw_line(p - d * 12.0, p + d * 12.0, Color(1, 1, 1, 0.32), 3.0)
 		k += 1
 
 
@@ -1153,42 +1604,42 @@ func _draw_wall(s: Dictionary, pass_i: int) -> void:
 	var fill := EARTH if t == "rampart" else (TERRA if t == "wall" else WOOD)
 	match pass_i:
 		0:  # ground shadow + ink outline
-			draw_line(a + Vector2(5, 9), b + Vector2(5, 9), Color(INK, 0.2), r * 2.0)
-			draw_line(a, b, INK, r * 2.0 + 6.0)
-			draw_circle(a, r + 3.0, INK)
-			draw_circle(b, r + 3.0, INK)
+			_cv.draw_line(a + Vector2(5, 9), b + Vector2(5, 9), Color(INK, 0.2), r * 2.0)
+			_cv.draw_line(a, b, INK, r * 2.0 + 6.0)
+			_cv.draw_circle(a, r + 3.0, INK)
+			_cv.draw_circle(b, r + 3.0, INK)
 		1:  # body
-			draw_line(a, b, fill, r * 2.0)
-			draw_circle(a, r, fill)
-			draw_circle(b, r, fill)
+			_cv.draw_line(a, b, fill, r * 2.0)
+			_cv.draw_circle(a, r, fill)
+			_cv.draw_circle(b, r, fill)
 		2:  # top: walkway / brick band
 			if t == "rampart":
-				draw_line(a, b, SAND.darkened(0.05), r * 0.6)
+				_cv.draw_line(a, b, SAND.darkened(0.05), r * 0.6)
 			elif t == "wall":
-				draw_line(a - nrm * r * 0.25, b - nrm * r * 0.25, Color(OCHRE, 0.6), 4.0)
+				_cv.draw_line(a - nrm * r * 0.25, b - nrm * r * 0.25, Color(OCHRE, 0.6), 4.0)
 		3:  # details
 			match t:
 				"rampart":
 					var k := 6.0
 					while k < l:
 						var p := a + d * k
-						draw_line(p + nrm * r * 0.55, p + nrm * r * 0.95, Color(GRASS, 0.85), 2.0)
-						draw_line(p - nrm * r * 0.55, p - nrm * r * 0.95, Color(GRASS, 0.85), 2.0)
+						_cv.draw_line(p + nrm * r * 0.55, p + nrm * r * 0.95, Color(GRASS, 0.85), 2.0)
+						_cv.draw_line(p - nrm * r * 0.55, p - nrm * r * 0.95, Color(GRASS, 0.85), 2.0)
 						k += 14.0
 				"wall":
 					var k := 8.0
 					while k < l - 4.0:
 						var p := a + d * k + nrm * r * 0.55
-						draw_rect(Rect2(p - Vector2(5, 5), Vector2(10, 10)), TERRA.darkened(0.3))
+						_cv.draw_rect(Rect2(p - Vector2(5, 5), Vector2(10, 10)), TERRA.darkened(0.3))
 						k += 22.0
 				"palisade":
 					var k := 0.0
 					var sr := maxf(5.0, r * 0.85)
 					while k <= l:
 						var p := a + d * k
-						draw_circle(p, sr + 1.5, INK)
-						draw_circle(p, sr, WOOD.lightened(0.18))
-						draw_circle(p + Vector2(-1, -1), sr * 0.4, Color(SAND, 0.9))
+						_cv.draw_circle(p, sr + 1.5, INK)
+						_cv.draw_circle(p, sr, WOOD.lightened(0.18))
+						_cv.draw_circle(p + Vector2(-1, -1), sr * 0.4, Color(SAND, 0.9))
 						k += sr * 1.8
 
 
@@ -1210,14 +1661,14 @@ func _draw_rock(s: Dictionary) -> void:
 	var sh := PackedVector2Array()
 	for p in poly:
 		sh.append(p + Vector2(6, 9))
-	draw_colored_polygon(sh, Color(INK, 0.3))
-	draw_colored_polygon(poly, SLATE)
+	_cv.draw_colored_polygon(sh, Color(INK, 0.3))
+	_cv.draw_colored_polygon(poly, SLATE)
 	var hi := PackedVector2Array()
 	for p in poly:
 		hi.append(c + (p - c) * 0.58 + Vector2(-r * 0.18, -r * 0.24))
-	draw_colored_polygon(hi, Color("c9d2d8"))
+	_cv.draw_colored_polygon(hi, Color("c9d2d8"))
 	_outline(poly, INK, 3.0)
-	draw_line(c + Vector2(-r * 0.1, r * 0.1), c + Vector2(r * 0.4, r * 0.45), Color(INK, 0.5), 2.0)
+	_cv.draw_line(c + Vector2(-r * 0.1, r * 0.1), c + Vector2(r * 0.4, r * 0.45), Color(INK, 0.5), 2.0)
 
 
 func _draw_hut(s: Dictionary) -> void:
@@ -1233,20 +1684,20 @@ func _draw_hut(s: Dictionary) -> void:
 	var sh := PackedVector2Array()
 	for p in corners:
 		sh.append(p + Vector2(7, 9))
-	draw_colored_polygon(sh, Color(INK, 0.3))
-	draw_colored_polygon(PackedVector2Array([corners[0], corners[1], ridge_b, ridge_a]), THATCH.lightened(0.18))
-	draw_colored_polygon(PackedVector2Array([corners[3], ridge_a, ridge_b, corners[2]]), THATCH.darkened(0.12))
-	draw_colored_polygon(PackedVector2Array([corners[0], ridge_a, corners[3]]), THATCH)
-	draw_colored_polygon(PackedVector2Array([corners[1], corners[2], ridge_b]), THATCH.darkened(0.05))
+	_cv.draw_colored_polygon(sh, Color(INK, 0.3))
+	_cv.draw_colored_polygon(PackedVector2Array([corners[0], corners[1], ridge_b, ridge_a]), THATCH.lightened(0.18))
+	_cv.draw_colored_polygon(PackedVector2Array([corners[3], ridge_a, ridge_b, corners[2]]), THATCH.darkened(0.12))
+	_cv.draw_colored_polygon(PackedVector2Array([corners[0], ridge_a, corners[3]]), THATCH)
+	_cv.draw_colored_polygon(PackedVector2Array([corners[1], corners[2], ridge_b]), THATCH.darkened(0.05))
 	_outline(corners, INK, 3.0)
-	draw_line(ridge_a, ridge_b, INK, 3.0)
+	_cv.draw_line(ridge_a, ridge_b, INK, 3.0)
 	for p in [corners[0], corners[1], corners[2], corners[3]]:
-		draw_line(p, ridge_a if p == corners[0] or p == corners[3] else ridge_b, Color(INK, 0.7), 2.0)
+		_cv.draw_line(p, ridge_a if p == corners[0] or p == corners[3] else ridge_b, Color(INK, 0.7), 2.0)
 	# thatch strokes
 	for i in 4:
 		var k := (float(i) + 0.5) / 4.0
 		var p := corners[0].lerp(corners[1], k)
-		draw_line(p, p.lerp(ridge_a.lerp(ridge_b, k), 0.7), Color(INK, 0.25), 1.5)
+		_cv.draw_line(p, p.lerp(ridge_a.lerp(ridge_b, k), 0.7), Color(INK, 0.25), 1.5)
 
 
 func _draw_big_tree(s: Dictionary) -> void:
@@ -1255,39 +1706,65 @@ func _draw_big_tree(s: Dictionary) -> void:
 	var R := RandomNumberGenerator.new()
 	R.seed = int(s["seed"])
 	var cr := r * 2.1
-	draw_circle(c + Vector2(8, 12), cr, Color(INK, 0.25))
+	_cv.draw_circle(c + Vector2(8, 12), cr, Color(INK, 0.25))
 	# trunk and roots peeking out under the crown
 	for i in 5:
 		var a := PI * 0.15 + PI * 0.7 * float(i) / 4.0
-		draw_line(c, c + Vector2.from_angle(a) * cr * 1.05, INK, 9.0)
-		draw_line(c, c + Vector2.from_angle(a) * cr * 1.02, TERRA, 5.0)
+		_cv.draw_line(c, c + Vector2.from_angle(a) * cr * 1.05, INK, 9.0)
+		_cv.draw_line(c, c + Vector2.from_angle(a) * cr * 1.02, TERRA, 5.0)
 	var lobes: Array = []
 	for i in 7:
 		var a := TAU * float(i) / 7.0 + R.randf_range(-0.2, 0.2)
 		lobes.append({"p": c + Vector2.from_angle(a) * cr * 0.55 + Vector2(0, -r * 0.3), "r": cr * R.randf_range(0.5, 0.62)})
 	lobes.append({"p": c + Vector2(0, -r * 0.3), "r": cr * 0.6})
 	for l in lobes:
-		draw_circle(l["p"], float(l["r"]) + 3.0, INK)
+		_cv.draw_circle(l["p"], float(l["r"]) + 3.0, INK)
 	for l in lobes:
-		draw_circle(l["p"], float(l["r"]), DEEP.lerp(MOSS, 0.55))
+		_cv.draw_circle(l["p"], float(l["r"]), DEEP.lerp(MOSS, 0.55))
 	for l in lobes:
-		draw_circle((l["p"] as Vector2) + Vector2(-5, -6), float(l["r"]) * 0.45, Color(LEAF, 0.7))
+		_cv.draw_circle((l["p"] as Vector2) + Vector2(-5, -6), float(l["r"]) * 0.45, Color(LEAF, 0.7))
 
 
+## forest trees, back to front: ground shadows first, then per tree a trunk and a crown of
+## overlapping lobes (ink rim, fill, sunlit top-left, shaded underside)
 func _draw_crowns() -> void:
 	if trees.is_empty():
 		return
 	for t in trees:
-		draw_circle((t["p"] as Vector2) + Vector2(7, 10), float(t["r"]), Color(INK, 0.2))
-	for t in trees:
-		draw_circle(t["p"], float(t["r"]) + 3.0, Color(INK, 0.92))
-	for t in trees:
-		draw_circle(t["p"], float(t["r"]), Color(t["c"], 0.94))
+		var r: float = t["r"]
+		_cv.draw_set_transform((t["p"] as Vector2) + Vector2(r * 0.35, r * 0.85), 0.0, Vector2(1.0, 0.42))
+		_cv.draw_circle(Vector2.ZERO, r * 1.15, Color(INK, 0.22))
+	_cv.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	for t in trees:
 		var p: Vector2 = t["p"]
 		var r: float = t["r"]
-		draw_circle(p + Vector2(-r * 0.28, -r * 0.3), r * 0.42, Color(LEAF.lightened(0.15), 0.55))
-		draw_arc(p + Vector2(r * 0.1, r * 0.12), r * 0.55, 0.2, 1.6, 6, Color(INK, 0.35), 2.0)
+		var col: Color = t["c"]
+		var sd := int(p.x * 7.0 + p.y * 13.0)
+		# trunk peeking out below the crown
+		var trunk := Rect2(p + Vector2(-r * 0.13, r * 0.2), Vector2(r * 0.26, r * 0.85))
+		_cv.draw_rect(trunk.grow(2.0), INK)
+		_cv.draw_rect(trunk, WOOD)
+		_cv.draw_rect(Rect2(trunk.position, Vector2(trunk.size.x * 0.35, trunk.size.y)), WOOD.lightened(0.2))
+		var lobes := [
+			[Vector2(-r * 0.45, r * 0.02), r * 0.6],
+			[Vector2(r * 0.45, r * 0.06), r * 0.58],
+			[Vector2(r * 0.05 * float(sd % 3 - 1), -r * 0.42), r * 0.62],
+			[Vector2(0, r * 0.1), r * 0.66],
+		]
+		for l in lobes:
+			_cv.draw_circle(p + (l[0] as Vector2), float(l[1]) + 3.0, INK)
+		for l in lobes:
+			_cv.draw_circle(p + (l[0] as Vector2), float(l[1]), col)
+		# shaded underside, then light on the upper left
+		_cv.draw_arc(p + Vector2(0, r * 0.12), r * 0.58, 0.35, PI - 0.35, 10, Color(col.darkened(0.3), 0.8), r * 0.16)
+		for l in lobes:
+			var lp: Vector2 = p + (l[0] as Vector2) + Vector2(-float(l[1]) * 0.25, -float(l[1]) * 0.3)
+			_cv.draw_circle(lp, float(l[1]) * 0.42, Color(col.lightened(0.22), 0.75))
+		# a few leaf marks
+		for k in 3:
+			var a := 0.6 + k * 1.7 + float(sd % 5) * 0.3
+			var q := p + Vector2.from_angle(a) * r * 0.45
+			_cv.draw_arc(q, r * 0.16, PI * 1.1, PI * 1.9, 5, Color(INK, 0.35), 1.6)
 
 
 ## called by the Sway child: reed / grass clumps with swaying tips

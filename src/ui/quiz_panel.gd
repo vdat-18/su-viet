@@ -1,8 +1,14 @@
 extends Control
 ## One multiple-choice question, shown by a character. Emits answered(ok) then closed.
+## Read-aloud: when assets/audio/vo/quiz/<id>.mp3 exists (made by tools/gen_quiz_vo.py) a speaker
+## button reads the question and the choices; setting "read_aloud" plays it automatically.
 
 signal answered(ok: bool)
 signal closed
+
+const VO_DIR := "res://assets/audio/vo/quiz/"
+const LETTERS := "ABCDEFGH"
+const OWN_UI := "res://src/data/ui/read_aloud.json"
 
 var question: Dictionary = {}
 var title_key := "quiz_title"
@@ -12,6 +18,74 @@ var _buttons: Array = []
 var _order: Array = []
 var _fb: RichTextLabel
 var _next: Button
+var _speaker: Button
+
+static var _own_ui: Dictionary = {}
+
+
+## Fixed per-question rotation of the choices. MUST match choice_order() in tools/gen_quiz_vo.py,
+## so the letters read aloud match the letters on the buttons. The right answer is the first
+## choice in ~40% of the data; rotating by a hash of the id spreads it evenly over A-D.
+static func choice_order(qid: String, n: int) -> Array:
+	var k := 0
+	for i in qid.length():
+		k += qid.unicode_at(i)
+	k = k % n if n > 0 else 0
+	var out: Array = []
+	for i in n:
+		out.append((k + i) % n)
+	return out
+
+
+static func vo_path(q: Dictionary) -> String:
+	return VO_DIR + str(q.get("id", "")) + ".mp3"
+
+
+## True when the read-aloud mp3 for this question is in the game. ResourceLoader.exists also
+## finds imported mp3s in exported (web) builds, where the raw .mp3 file is not packed.
+static func has_vo(q: Dictionary) -> bool:
+	return str(q.get("id", "")) != "" and ResourceLoader.exists(vo_path(q))
+
+
+## UI text from src/data/ui/read_aloud.json. Uses Loc first; reads the file itself in case
+## Loc does not merge src/data/ui/*.json yet.
+static func text(key: String) -> String:
+	var s := Loc.t(key)
+	if s != key:
+		return s
+	if _own_ui.is_empty():
+		var f := FileAccess.open(OWN_UI, FileAccess.READ)
+		if f:
+			var parsed: Variant = JSON.parse_string(f.get_as_text())
+			if parsed is Dictionary:
+				_own_ui = parsed
+	return Loc.pick(_own_ui.get(key, key))
+
+
+## Small speaker drawn in code: emoji are missing from the web build's font.
+static func speaker_icon(px: int) -> ImageTexture:
+	var img := Image.create(px, px, false, Image.FORMAT_RGBA8)
+	var ink := UI.INK
+	var c := Vector2(px * 0.3, px * 0.5)
+	for y in px:
+		for x in px:
+			var fx := float(x) + 0.5
+			var fy := float(y) + 0.5
+			var on := false
+			# box + cone
+			if fx >= px * 0.1 and fx <= px * 0.3 and absf(fy - px * 0.5) <= px * 0.13:
+				on = true
+			elif fx > px * 0.3 and fx <= px * 0.52 and absf(fy - px * 0.5) <= px * 0.13 + (fx - px * 0.3) * 1.2:
+				on = true
+			else:
+				# two sound waves (arcs right of the cone)
+				var d := Vector2(fx, fy).distance_to(c)
+				var ang := absf(atan2(fy - c.y, fx - c.x))
+				if ang < 0.8 and (absf(d - px * 0.42) < px * 0.05 or absf(d - px * 0.6) < px * 0.05):
+					on = true
+			if on:
+				img.set_pixel(x, y, ink)
+	return ImageTexture.create_from_image(img)
 
 
 func _ready() -> void:
@@ -38,13 +112,40 @@ func _ready() -> void:
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.add_child(vb)
 	vb.add_child(UI.label(Loc.t(title_key), 28, UI.RED))
+	# question text, with the speaker button beside it when the recording exists
+	var qrow := HBoxContainer.new()
+	qrow.add_theme_constant_override("separation", 12)
+	vb.add_child(qrow)
 	var q := UI.rich(Loc.both(question.get("q", "")), 24)
-	vb.add_child(q)
-	_order = range((question.get("choices", []) as Array).size())
-	_order.shuffle()
-	for i in _order:
-		var ch: Variant = question["choices"][i]
-		var b := UI.button(Loc.both(ch).replace("[i]", "").replace("[/i]", ""), func(): _pick(i), Vector2(0, 56))
+	q.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	qrow.add_child(q)
+	if has_vo(question):
+		_speaker = UI.button(text("read_aloud_btn"), read_aloud, Vector2(0, 52))
+		_speaker.icon = speaker_icon(UI.fs(26))
+		_speaker.tooltip_text = text("read_aloud_tip")
+		var side := VBoxContainer.new()
+		side.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		side.add_child(_speaker)
+		# the auto-read switch sits right here (also in Settings) so a teacher finds it easily
+		var auto := CheckBox.new()
+		auto.text = text("read_aloud_auto")
+		auto.button_pressed = bool(Save.get_v("read_aloud", false))
+		auto.add_theme_font_size_override("font_size", UI.fs(18))
+		auto.add_theme_color_override("font_color", UI.INK)
+		auto.custom_minimum_size = Vector2(0, 44)  # big enough to tap on a classroom tablet
+		auto.toggled.connect(func(v: bool):
+			Save.set_v("read_aloud", v)
+			if v and not _done:
+				read_aloud())
+		side.add_child(auto)
+		qrow.add_child(side)
+	var choices: Array = question.get("choices", [])
+	# same order (and letters) as the recording, see choice_order()
+	_order = choice_order(str(question.get("id", "")), choices.size())
+	for slot in _order.size():
+		var i: int = _order[slot]
+		var label := "%s.  %s" % [LETTERS[slot], Loc.both(choices[i]).replace("[i]", "").replace("[/i]", "")]
+		var b := UI.button(label, func(): _pick(i), Vector2(0, 56))
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		vb.add_child(b)
@@ -56,12 +157,40 @@ func _ready() -> void:
 	_next.visible = false
 	vb.add_child(_next)
 	c.add_child(pn)
+	if _speaker:
+		# stop reading as soon as the question closes (closed may also be emitted by run.gd's bot).
+		# Only panels with a recording do this, so other narration is not cut off.
+		closed.connect(Sfx.stop_voice)
+	if _speaker and bool(Save.get_v("read_aloud", false)) and bool(Save.get_v("voice", true)):
+		read_aloud.call_deferred()
+
+
+func _exit_tree() -> void:
+	# Only when leaving unanswered (e.g. the run is quit mid-question): after an answer the voice is
+	# already stopped, and the review screen frees this panel at the end of the frame in which the
+	# NEXT panel has started its auto-read, which an unconditional stop here would cut off.
+	if _speaker and not _done:
+		Sfx.stop_voice()
+
+
+func read_aloud() -> void:
+	if not has_vo(question):
+		return
+	if not bool(Save.get_v("voice", true)):
+		# Sfx.speak is silent while the voice setting is off; tell the child why nothing plays
+		if Fx.main and Fx.main.has_method("toast"):
+			Fx.main.toast(text("read_aloud_voice_off"))
+		return
+	Sfx.speak(vo_path(question))
 
 
 func _pick(i: int) -> void:
 	if _done:
 		return
 	_done = true
+	if _speaker:
+		Sfx.stop_voice()  # the child has answered; let them read the explanation in peace
+		_speaker.disabled = true
 	var ok: bool = i == int(question.get("answer", 0))
 	for pair in _buttons:
 		var b: Button = pair[1]

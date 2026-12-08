@@ -12,6 +12,8 @@ var _name: Label
 var _text: RichTextLabel
 var _pic: TextureRect
 var _hint: Label
+var _next: Label  # pulsing arrow: shown when the line is fully typed
+var _count: Label
 var _typing := 0.0
 var _full_chars := 0
 var _ep_id := ""
@@ -55,15 +57,25 @@ func _ready() -> void:
 	_name = UI.label("", 26, UI.RED)
 	vb.add_child(_name)
 	_text = UI.rich("", 24)
-	_text.custom_minimum_size = Vector2(900, 100)
+	_text.custom_minimum_size = Vector2(600, 100)
 	_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(_text)
 	var side := VBoxContainer.new()
 	side.add_theme_constant_override("separation", 8)
 	hb.add_child(side)
-	_hint = UI.label(Loc.t("tap_continue"), 16, Color(UI.INK, 0.6))
+	side.custom_minimum_size = Vector2(150, 0)
+	var count_row := HBoxContainer.new()
+	count_row.alignment = BoxContainer.ALIGNMENT_END
+	count_row.add_theme_constant_override("separation", 8)
+	_next = UI.label("▼", 22, UI.RED, HORIZONTAL_ALIGNMENT_RIGHT, false)
+	_count = UI.label("", 18, Color(UI.INK, 0.8), HORIZONTAL_ALIGNMENT_RIGHT, false)
+	count_row.add_child(_next)
+	count_row.add_child(_count)
+	side.add_child(count_row)
+	_hint = UI.label(Loc.t("tap_continue"), 16, Color(UI.INK, 0.8), HORIZONTAL_ALIGNMENT_RIGHT)
+	_hint.custom_minimum_size = Vector2(150, 0)
 	side.add_child(_hint)
-	side.add_child(UI.button(Loc.t("btn_skip"), _finish, Vector2(120, 44)))
+	side.add_child(UI.button(Loc.t("btn_skip"), _finish, Vector2(150, 52)))
 	_show(0)
 
 
@@ -86,6 +98,7 @@ func _show(i: int) -> void:
 	_full_chars = _text.get_total_character_count()
 	_text.visible_characters = 0
 	_typing = 0.0
+	_count.text = "%d / %d" % [i + 1, _beats.size()]
 	var vo := "res://assets/audio/vo/%s_%s%d.mp3" % [_ep_id if _ep_id != "" else "guide", str(args.get("beats", "intro")), i]
 	if Loc.lang == "vi":
 		Sfx.speak(vo)
@@ -99,6 +112,9 @@ func _process(delta: float) -> void:
 	if _text and _text.visible_characters < _full_chars:
 		_typing += delta * 70.0
 		_text.visible_characters = int(_typing)
+	if _next:
+		var done: bool = _text.visible_characters >= _full_chars
+		_next.modulate.a = (0.55 + 0.45 * sin(Time.get_ticks_msec() * 0.006)) if done else 0.0
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -1,11 +1,14 @@
 extends Control
 ## Title screen.
 
+const CL := preload("res://src/ui/classroom.gd")
+
 var args: Dictionary = {}
 
 
 func _ready() -> void:
 	Sfx.music("menu")
+	CL.ensure_strings()
 	var bg := UI.tex_rect("title")
 	UI.full(bg)
 	add_child(bg)
@@ -47,7 +50,7 @@ func _ready() -> void:
 	rk.add_theme_constant_override("outline_size", 6)
 	left.add_child(rk)
 	var has_progress: bool = (Save.get_v("done") as Dictionary).size() > 0 or Save.get_v("runs", 0) > 0
-	left.add_child(UI.button(Loc.t("btn_continue") if has_progress else Loc.t("btn_play"), _play, Vector2(0, 62)))
+	left.add_child(UI.primary(UI.button(Loc.t("btn_continue") if has_progress else Loc.t("btn_play"), _play, Vector2(0, 62))))
 	left.add_child(UI.button(Loc.t("btn_timeline"), func(): Fx.goto("timeline")))
 	left.add_child(UI.button(Loc.t("btn_tutor"), func(): Fx.goto("tutor", {"back": "menu"})))
 	left.add_child(UI.button(Loc.t("btn_codex"), func(): Fx.goto("codex", {"back": "menu"})))
@@ -85,6 +88,16 @@ func _ready() -> void:
 			b.disabled = true
 		lang_row.add_child(b)
 	right.add_child(lang_row)
+	# Classroom is the main use: a big, easy-to-find button. In a lesson it shows the lesson code.
+	var in_class := Save.in_class()
+	var join := UI.button(("%s: %s" % [Loc.t("cl_class_btn"), Save.get_v("class_lesson", "")]) if in_class else Loc.t("cl_join_btn"),
+		func(): Fx.goto("classroom", {"mode": "class" if in_class else "join"}), Vector2(330, 76))
+	join.add_theme_font_size_override("font_size", UI.fs(28))
+	join.add_theme_stylebox_override("normal", UI.box(UI.GOLD, UI.INK, 14, 4, 16))
+	join.add_theme_stylebox_override("hover", UI.box(UI.GOLD.lightened(0.15), UI.RED, 14, 4, 16))
+	join.add_theme_stylebox_override("pressed", UI.box(UI.GOLD.darkened(0.1), UI.RED, 14, 4, 16))
+	join.add_theme_color_override("font_pressed_color", UI.INK)  # theme's paper-white text is unreadable on gold
+	right.add_child(join)
 	var foot := UI.label(Loc.t("draft_notice"), 16, UI.PAPER)
 	foot.add_theme_color_override("font_outline_color", UI.INK)
 	foot.add_theme_constant_override("outline_size", 6)

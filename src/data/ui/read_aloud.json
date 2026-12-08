@@ -1,0 +1,7 @@
+{
+  "read_aloud_btn": {"vi": "Nghe đọc", "en": "Listen"},
+  "read_aloud_tip": {"vi": "Bấm để nghe đọc câu hỏi và các đáp án", "en": "Press to hear the question and the answers read aloud (in Vietnamese)"},
+  "read_aloud_auto": {"vi": "Tự động đọc", "en": "Auto-read"},
+  "set_read_aloud": {"vi": "Tự động đọc câu hỏi (cho bạn nhỏ chưa đọc nhanh)", "en": "Read questions aloud automatically (Vietnamese voice)"},
+  "read_aloud_voice_off": {"vi": "Giọng kể đang tắt. Hãy bật \"Giọng kể\" trong Cài đặt nhé!", "en": "Narration is off. Turn on \"Narration\" in Settings to listen."}
+}

@@ -18,8 +18,8 @@
   "en": "In late 1788 Nguyen Hue proclaims himself emperor with the reign name Quang Trung and marches north. During the Lunar New Year of Ky Dau, 1789, the Tay Son army strikes Ha Hoi, Ngoc Hoi and Dong Da and routs the Qing army."
  },
  "objective": {
-  "vi": "Phá đồn Ngọc Hồi và hạ tổng đốc Tôn Sĩ Nghị!",
-  "en": "Break the Ngoc Hoi fort and defeat Governor-General Sun Shiyi!"
+  "vi": "Hành quân thần tốc: hạ đồn Gián Khẩu, Hà Hồi rồi phá đồn Ngọc Hồi!",
+  "en": "Lightning march: take Gian Khau and Ha Hoi, then break the Ngoc Hoi fort!"
  },
  "art": {
   "bg": "ep12_dinhbolinh_bg",
@@ -33,19 +33,14 @@
   "faction_color": "#2f5d8a",
   "waves": [
    {
-    "light": 3,
+    "light": 4,
     "archer": 1,
     "heavy": 1
    },
    {
-    "light": 4,
+    "light": 5,
     "archer": 2,
     "heavy": 2
-   },
-   {
-    "light": 4,
-    "archer": 3,
-    "heavy": 3
    }
   ],
   "boss": {
@@ -55,10 +50,12 @@
    },
    "hp": 650,
    "escort": {
-    "light": 2,
-    "heavy": 1
+    "light": 4,
+    "archer": 2,
+    "heavy": 2
    }
-  }
+  },
+  "rule": "than_toc"
  },
  "intro": [
   {
@@ -194,16 +191,16 @@
  ],
  "tips": [
   {
-   "vi": "Hãy đi theo hướng đã định và đừng dừng lâu. Tốc độ là sức mạnh của quân Tây Sơn.",
-   "en": "Keep moving in your chosen direction and do not stop long. Speed is the Tay Son army's strength."
+   "vi": "Mỗi đồn có một đồng hồ. Đến đồn trước khi hết giờ thì địch chưa kịp có thêm quân. Đây là luật chơi, giúp em hiểu vì sao đi nhanh lại có lợi.",
+   "en": "Each fort has a clock. Reach it before time runs out and the enemy has no time to bring more troops. This is a game rule that shows why speed helps."
   },
   {
-   "vi": "Lính giáp nặng chịu đòn tốt. Hãy hạ cung thủ trước, rồi mới đánh lính nặng.",
-   "en": "Heavy troops take hits well. Take out the archers first, then the heavy troops."
+   "vi": "Ngoài đời, quân Tây Sơn đi từ Tam Điệp (đêm 30 Tết) đến Thăng Long (mùng 5 Tết) chỉ khoảng năm ngày, hạ lần lượt các đồn trên đường.",
+   "en": "In real history the Tay Son went from Tam Diep (night of 30 Tet) to Thang Long (5th of Tet) in only about five days, taking the forts on the road one after another."
   },
   {
-   "vi": "Tôn Sĩ Nghị có đoàn hộ tống. Hãy dọn hộ tống trước rồi mới dồn sức đánh tướng.",
-   "en": "Sun Shiyi has an escort. Clear the escort before you focus on the commander."
+   "vi": "Đồn Ngọc Hồi có chông sắt. Hãy đi theo đường lớn, rồi dọn đoàn hộ tống trước khi dồn sức đánh Tôn Sĩ Nghị.",
+   "en": "The Ngoc Hoi fort had iron spikes. Keep to the main road, and clear Sun Shiyi's escort before you focus on him."
   }
  ],
  "barks": {

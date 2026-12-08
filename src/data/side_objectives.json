@@ -1,0 +1,243 @@
+{
+ "_note": "Side objectives are game challenges, not historical events. Types: rescue (n), officers (n), keep_allies (n), no_hurt_target (pct), scrolls (n). 'alt' is used when the first type cannot work in a run. Officers never appear on tide or 'line' levels (enemies arrive one by one there), so those use other types.",
+ "ep01_hongbang": {
+  "type": "rescue",
+  "n": 3,
+  "alt": {
+   "type": "no_hurt_target",
+   "pct": 50
+  }
+ },
+ "ep02_aduongvuong": {
+  "type": "no_hurt_target",
+  "pct": 50,
+  "alt": {
+   "type": "keep_allies",
+   "n": 3
+  }
+ },
+ "ep03_trieuda": {
+  "type": "officers",
+  "n": 2,
+  "alt": {
+   "type": "keep_allies",
+   "n": 3
+  }
+ },
+ "ep04_haibatrung": {
+  "type": "keep_allies",
+  "n": 4,
+  "alt": {
+   "type": "officers",
+   "n": 2
+  }
+ },
+ "ep05_batrieu": {
+  "type": "rescue",
+  "n": 3,
+  "alt": {
+   "type": "officers",
+   "n": 2
+  }
+ },
+ "ep06_lynamde": {
+  "type": "scrolls",
+  "n": 2,
+  "alt": {
+   "type": "keep_allies",
+   "n": 3
+  }
+ },
+ "ep07_maithucloan_phunghung": {
+  "type": "officers",
+  "n": 3,
+  "alt": {
+   "type": "keep_allies",
+   "n": 3
+  }
+ },
+ "ep08_khuc": {
+  "type": "no_hurt_target",
+  "pct": 60,
+  "alt": {
+   "type": "keep_allies",
+   "n": 3
+  }
+ },
+ "ep10_duongdinhnghe931": {
+  "type": "keep_allies",
+  "n": 4,
+  "alt": {
+   "type": "officers",
+   "n": 2
+  }
+ },
+ "ep11_bachdang938": {
+  "type": "scrolls",
+  "n": 2,
+  "alt": {
+   "type": "rescue",
+   "n": 2
+  }
+ },
+ "ep12_dinhbolinh": {
+  "type": "officers",
+  "n": 3,
+  "alt": {
+   "type": "keep_allies",
+   "n": 3
+  }
+ },
+ "ep13_lehoan981": {
+  "type": "keep_allies",
+  "n": 3,
+  "alt": {
+   "type": "officers",
+   "n": 2
+  }
+ },
+ "ep14_lythaito1010": {
+  "type": "no_hurt_target",
+  "pct": 50,
+  "alt": {
+   "type": "keep_allies",
+   "n": 3
+  }
+ },
+ "ep15_lythuongkiet1077": {
+  "type": "keep_allies",
+  "n": 3,
+  "alt": {
+   "type": "scrolls",
+   "n": 2
+  }
+ },
+ "ep16_diephong_mongnguyen": {
+  "type": "rescue",
+  "n": 3,
+  "alt": {
+   "type": "no_hurt_target",
+   "pct": 50
+  }
+ },
+ "ep17_bachdang1288": {
+  "type": "scrolls",
+  "n": 2,
+  "alt": {
+   "type": "rescue",
+   "n": 2
+  }
+ },
+ "ep17b_nhaho1400": {
+  "type": "no_hurt_target",
+  "pct": 50,
+  "alt": {
+   "type": "keep_allies",
+   "n": 3
+  }
+ },
+ "ep18_lamson1418": {
+  "type": "officers",
+  "n": 3,
+  "alt": {
+   "type": "keep_allies",
+   "n": 3
+  }
+ },
+ "ep19_lethanhtong": {
+  "type": "no_hurt_target",
+  "pct": 60,
+  "alt": {
+   "type": "keep_allies",
+   "n": 3
+  }
+ },
+ "ep19b_trinhnguyen": {
+  "type": "rescue",
+  "n": 4,
+  "alt": {
+   "type": "no_hurt_target",
+   "pct": 50
+  }
+ },
+ "ep20_taysonraygam": {
+  "type": "officers",
+  "n": 2,
+  "alt": {
+   "type": "keep_allies",
+   "n": 3
+  }
+ },
+ "ep21_quangtrung1789": {
+  "type": "keep_allies",
+  "n": 4,
+  "alt": {
+   "type": "officers",
+   "n": 3
+  }
+ },
+ "ep22_phapxamluoc1858": {
+  "type": "keep_allies",
+  "n": 3,
+  "alt": {
+   "type": "scrolls",
+   "n": 2
+  }
+ },
+ "ep23_yeunuoc_dautranh": {
+  "type": "rescue",
+  "n": 3,
+  "alt": {
+   "type": "no_hurt_target",
+   "pct": 50
+  }
+ },
+ "ep23b_1930": {
+  "type": "no_hurt_target",
+  "pct": 60,
+  "alt": {
+   "type": "scrolls",
+   "n": 2
+  }
+ },
+ "ep24_cachmang1945": {
+  "type": "no_hurt_target",
+  "pct": 50,
+  "alt": {
+   "type": "scrolls",
+   "n": 2
+  }
+ },
+ "ep25_dienbienphu1954": {
+  "type": "scrolls",
+  "n": 2,
+  "alt": {
+   "type": "keep_allies",
+   "n": 3
+  }
+ },
+ "ep25b_1954_1973": {
+  "type": "rescue",
+  "n": 3,
+  "alt": {
+   "type": "no_hurt_target",
+   "pct": 50
+  }
+ },
+ "ep26_thongnhat1975": {
+  "type": "no_hurt_target",
+  "pct": 60,
+  "alt": {
+   "type": "scrolls",
+   "n": 2
+  }
+ },
+ "ep27_doimoi1986": {
+  "type": "rescue",
+  "n": 4,
+  "alt": {
+   "type": "no_hurt_target",
+   "pct": 50
+  }
+ }
+}

@@ -1,8 +1,9 @@
 {
- "_doc": "Battlefield terrain per episode, read by src/game/terrain.gd. All numbers are fractions of the world size: x and w of the width, y and h of the height; r (radius), line width w on 'pts' features and wall thickness t are fractions of the world HEIGHT. x,y is always the CENTRE. Zones (no collision): forest, reeds, grass (cover + hide), marsh, river, sandbar, stakes (slow), trench (cover 0.6), road (fast) - either an ellipse {x,y,w,h} / circle {x,y,r} or a band {pts:[[x,y],...], w}. Solids: rock, hut, tree {x,y,r}; rocks {x,y,w,h,n} (random group); wall, palisade, rampart as {pts:[[x,y],...]} or {arc:[cx,cy,rx,ry,deg0,deg1], gaps:[[deg0,deg1],...]} (0 deg = right, 90 = down) or a rectangle {x,y,w,h}. entries = where enemy groups come in, start = hero start, target = suggested spot for the defended object. Episodes not listed get a seeded preset (land_boss / land_defend / water / water_calm); an entry may also be just {\"preset\": \"...\"}. Features are only terrain: they make no historical claim beyond what the episode text says.",
+ "_doc": "Battlefield terrain per episode, read by src/game/terrain.gd. All numbers are fractions of the world size: x and w of the width, y and h of the height; r (radius), line width w on 'pts' features and wall thickness t are fractions of the world HEIGHT. x,y is always the CENTRE. Zones (no collision): forest, reeds, grass (cover + hide), marsh, river, sandbar, stakes (slow), trench (cover 0.6), road (fast) - either an ellipse {x,y,w,h} / circle {x,y,r} or a band {pts:[[x,y],...], w}. Solids: rock, hut, tree {x,y,r}; rocks {x,y,w,h,n} (random group); wall, palisade, rampart as {pts:[[x,y],...]} or {arc:[cx,cy,rx,ry,deg0,deg1], gaps:[[deg0,deg1],...]} (0 deg = right, 90 = down) or a rectangle {x,y,w,h}. entries = where enemy groups come in, start = hero start, target = suggested spot for the defended object. Episodes not listed get a seeded preset (land_boss / land_defend / water / water_calm); an entry may also be just {\"preset\": \"...\"}. Optional look-only keys (big worlds, where terrain.gd paints the ground instead of stretching the episode picture): edge = 'palisade' (a ring of wooden posts) or 'rampart' (an earth bank) is drawn on the unwalkable world edge where the picture painted the outer wall - pick the one that matches what the wall was built of; ground = {base, grass, water} hex colours override the colours taken from the picture. Features are only terrain: they make no historical claim beyond what the episode text says.",
 
  "ep02_aduongvuong": {
-  "_why": "Co Loa: the codex describes several earth walls (outer, middle, inner). The painted palisade ring is the outer wall; we add middle and inner earth ramparts with gates, and the stake barriers painted in the art.",
+  "_why": "Co Loa: the codex and docs/research/ep02 describe three earth walls (outer, middle, inner). On big maps the earth bank drawn on the world edge (edge: rampart) is the outer wall (the old picture painted it as a palisade ring); we add middle and inner earth ramparts with gates, and the stake barriers painted in the art.",
+  "edge": "rampart",
   "start": [0.565, 0.5],
   "target": [0.5, 0.5],
   "entries": [[0.5, 0.07], [0.05, 0.45], [0.95, 0.56]],
@@ -155,6 +156,7 @@
 
  "ep21_quangtrung1789": {
   "_why": "Break the Ngoc Hoi fort: the codex says the fort had spikes; the painted palisade ring is the fort, with an inner earth rampart and barracks around the commander, and spike fields before it.",
+  "edge": "palisade",
   "start": [0.42, 0.74],
   "entries": [[0.73, 0.42], [0.97, 0.5], [0.3, 0.05]],
   "features": [

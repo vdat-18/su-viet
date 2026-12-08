@@ -1,0 +1,62 @@
+{
+ "td_intro": {
+  "vi": "Kế \"vườn không nhà trống\": đứng cạnh mỗi kho lương để chở lương đi trước khi giặc tới!",
+  "en": "The \"empty gardens, empty houses\" plan: stand next to each granary to carry the rice away before the enemy comes!"
+ },
+ "td_intro2": {
+  "vi": "Giặc không có gì ăn sẽ đói, yếu và chậm đi. Kho nào giặc tới trước sẽ nuôi chúng.",
+  "en": "With nothing to eat, the enemy grows hungry, weak and slow. A granary the enemy reaches first feeds them."
+ },
+ "td_history": {
+  "vi": "Năm 1285 nhà Trần làm \"vườn không nhà trống\" để giặc không có lương ăn. Quân Nguyên chiếm Thăng Long nhưng thiếu lương, bị phản công và phải rút.",
+  "en": "In 1285 the Tran used \"empty gardens, empty houses\" so the enemy had no food. The Yuan army took Thang Long but ran short of food, was counterattacked and had to retreat."
+ },
+ "td_history2": {
+  "vi": "(Kho lương và việc giặc khỏe lên khi cướp lương là cách đơn giản hóa của trò chơi.)",
+  "en": "(The granaries, and the enemy growing stronger from seized rice, are a game simplification.)"
+ },
+ "td_all": {
+  "vi": "Mọi kho đều trống! Giặc không tìm được gì để ăn.",
+  "en": "Every granary is empty! The enemy finds nothing to eat."
+ },
+ "td_taken": {
+  "vi": "Giặc tới kho trước và cướp được lương. Chúng khỏe lại!",
+  "en": "The enemy reached a granary first and seized the rice. They grow stronger!"
+ },
+ "td_saved": {
+  "vi": "Đã chở lương đi!",
+  "en": "Rice carried away!"
+ },
+ "td_seized": {
+  "vi": "Giặc cướp lương!",
+  "en": "Rice seized!"
+ },
+ "td_label": {
+  "vi": "Kho lương",
+  "en": "Granary"
+ },
+ "td_label_empty": {
+  "vi": "Kho trống",
+  "en": "Empty"
+ },
+ "td_label_taken": {
+  "vi": "Giặc đã cướp",
+  "en": "Seized"
+ },
+ "td_hud": {
+  "vi": "Kho lương đã chở đi: %d/%d",
+  "en": "Granaries emptied: %d/%d"
+ },
+ "td_hud_taken": {
+  "vi": "Giặc cướp được: %d",
+  "en": "Seized by the enemy: %d"
+ },
+ "td_hud_hungry": {
+  "vi": "Giặc đói: yếu và chậm hơn %d%%",
+  "en": "Enemy hungry: %d%% weaker and slower"
+ },
+ "td_hud_fed": {
+  "vi": "Giặc no: mạnh và nhanh hơn %d%%",
+  "en": "Enemy well fed: %d%% stronger and faster"
+ }
+}

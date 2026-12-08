@@ -1,0 +1,307 @@
+extends Node2D
+## Side objective: one optional extra goal per battle. It is a game challenge, not a
+## historical event, and every title says so on the briefing screen.
+##
+## Data: src/data/side_objectives.json, keyed by episode id:
+##   {"type": "rescue" | "officers" | "keep_allies" | "no_hurt_target" | "scrolls",
+##    "n": count, "pct": percent (no_hurt_target), "alt": {...same shape...}}
+## "alt" is used when the first choice cannot work in this run (for example every history
+## scroll of the episode is already read, so none will drop).
+## run.gd: a won battle with done() == true sets run.bonus (+15 merit, shown on results).
+
+const PATH := "res://src/data/side_objectives.json"
+const TOUCH_R := 46.0       # how close the hero must get to a villager
+const WALK := 95.0          # rescued villagers walk to safety at this speed
+const GONE_T := 3.5         # ... and fade out after this many seconds
+
+var run
+var kind := ""              # "" = no side objective in this episode / run
+var n := 0
+var pct := 0
+var got := 0                # rescued villagers or defeated officers
+var folk: Array = []        # rescue: {p: Vector2, safe: Vector2, saved: bool, t: float, ph: float}
+var _scroll0 := 0
+var _cheered := false       # the "side objective done" toast is shown once
+var _time := 0.0
+
+
+func setup(run_node) -> void:
+	run = run_node
+	var all: Variant = _read()
+	if not (all is Dictionary):
+		return
+	var cfg: Variant = (all as Dictionary).get(str(run.ep.get("id", "")), null)
+	if not (cfg is Dictionary):
+		return
+	if not _try(cfg) and (cfg as Dictionary).get("alt", null) is Dictionary:
+		_try(cfg["alt"])
+	if run.bot and kind != "":
+		print("BOT side ", kind, " n=", n, " pct=", pct)
+
+
+func _read() -> Variant:
+	if not FileAccess.file_exists(PATH):
+		return null
+	return JSON.parse_string(FileAccess.get_file_as_string(PATH))
+
+
+## Use this config if it can be finished in this run; returns false otherwise.
+func _try(cfg: Dictionary) -> bool:
+	var t := str(cfg.get("type", ""))
+	var want := int(cfg.get("n", 0))
+	match t:
+		"rescue":
+			if want <= 0:
+				return false
+			n = want
+			_place_folk()
+			if folk.is_empty():
+				return false
+			n = folk.size()  # a small map may fit fewer; never ask for more than are there
+		"officers":
+			# tide and "line" levels send boats one by one, so squads there never get officers
+			if run.squads == null or want <= 0 or run.tide_mode or run.line_rule:
+				return false
+			n = want
+		"keep_allies":
+			if run.army == null or want <= 0 or int(run.army.alive_count()) < want:
+				return false
+			n = want
+		"no_hurt_target":
+			if run.target == null:
+				return false
+			pct = clampi(int(cfg.get("pct", 50)), 1, 99)
+		"scrolls":
+			# scrolls only drop for cards the player has not read yet
+			var unread := 0
+			for c in run.ep.get("codex", []):
+				if c is Dictionary and not Save.has_codex(str(c.get("id", ""))):
+					unread += 1
+			n = mini(want, unread)
+			if n <= 0:
+				return false
+			_scroll0 = int(run.scrolls_got)
+		_:
+			return false
+	kind = t
+	return true
+
+
+# ---------------------------------------------------------------- rescue
+## Villagers wait at spots spread over the field, away from the hero's start.
+## Positions are seeded by episode id so a class sees the same map on every computer.
+func _place_folk() -> void:
+	folk.clear()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(str(run.ep.get("id", ""))) + 77
+	var ww: float = run.WW
+	var wh: float = run.WH
+	var y0 := 110.0
+	var y1 := wh - 150.0
+	if not run.land and run.has_method("_bank_top"):
+		y0 = float(run._bank_top()) + 70.0
+		y1 = float(run._bank_bot()) - 90.0
+	var start: Vector2 = run.player.position
+	var safe: Vector2 = run.target.position if run.target != null else start
+	# keep villagers away from where enemy squads walk in, so they are not met at the door
+	var entries: Array = run.terrain.entry_points() if run.terrain != null else []
+	var tries := 0
+	while folk.size() < n and tries < 400:
+		tries += 1
+		var p := Vector2(rng.randf_range(160.0, ww - 160.0), rng.randf_range(y0, y1))
+		if p.distance_to(start) < minf(380.0, ww * 0.25):
+			continue
+		if run.target != null and p.distance_to(run.target.position) < 260.0:
+			continue
+		var ok := true
+		for q in entries:
+			if p.distance_to(q) < 300.0:
+				ok = false
+				break
+		for f in folk:
+			if p.distance_to(f["p"]) < 260.0:
+				ok = false
+				break
+		if not ok:
+			continue
+		if run.terrain:
+			p = run.terrain.push_out(p, 30.0)
+		folk.append({"p": p, "safe": safe, "saved": false, "t": 0.0, "ph": rng.randf() * TAU})
+
+
+func _update_folk(delta: float) -> void:
+	var pl = run.player
+	for f in folk:
+		if not f["saved"]:
+			if is_instance_valid(pl) and pl.position.distance_to(f["p"]) < pl.radius + TOUCH_R:
+				f["saved"] = true
+				got += 1
+				run._float_text(f["p"] + Vector2(0, -50), _t("side_saved_one") % [got, n], UI.GREEN)
+				run._particle(f["p"], UI.GOLD, 10)
+				Sfx.play("upgrade")
+		else:
+			f["t"] = float(f["t"]) + delta
+			var to: Vector2 = f["safe"] - f["p"]
+			if to.length() > 8.0:
+				f["p"] = f["p"] + to.normalized() * minf(WALK * delta, to.length())
+
+
+# ---------------------------------------------------------------- hooks
+func update(delta: float) -> void:
+	_time += delta
+	if kind == "rescue":
+		_update_folk(delta)
+	if not _cheered and kind in ["rescue", "officers", "scrolls"] and done():
+		_cheered = true
+		Fx.main.toast(_t("side_done_toast"), UI.GREEN)
+
+
+func on_kill(e, _from_ally := false) -> void:
+	if kind == "officers" and e != null and is_instance_valid(e) and bool(e.get_meta("officer", false)):
+		got += 1
+		if got <= n:
+			# squads.gd already shows "Officer down!" just above the unit; put the count higher
+			run._float_text(e.position + Vector2(-40.0, -float(e.tex_h) * 0.5 - 75.0), _t("side_officer_one") % [got, n], UI.GOLD)
+
+
+func draw_overlay(o) -> void:
+	if kind != "rescue":
+		return
+	var view := _view_rect()
+	var nearest := Vector2.INF
+	var any_seen := false
+	for f in folk:
+		var a := 1.0
+		if f["saved"]:
+			a = clampf(1.0 - float(f["t"]) / GONE_T, 0.0, 1.0)
+			if a <= 0.0:
+				continue
+		_draw_villager(o, f["p"], f["ph"], f["saved"], a)
+		if not f["saved"] and view.has_point(f["p"]):
+			any_seen = true
+		elif not f["saved"]:
+			if nearest == Vector2.INF or run.player.position.distance_to(f["p"]) < run.player.position.distance_to(nearest):
+				nearest = f["p"]
+	# point to the nearest waiting villager only when none is already on screen
+	if not any_seen and nearest != Vector2.INF and view.size.x > 0.0:
+		_edge_arrow(o, view, nearest)
+
+
+## The visible part of the world (the camera follows the hero).
+func _view_rect() -> Rect2:
+	if run.cam == null:
+		return Rect2(Vector2.ZERO, Vector2(run.WW, run.WH))
+	var c: Vector2 = run.cam.get_screen_center_position()
+	return Rect2(c - Vector2(640, 360), Vector2(1280, 720))
+
+
+func _draw_villager(o, p: Vector2, ph: float, saved: bool, a: float) -> void:
+	var bob := sin(_time * 3.0 + ph) * 2.0
+	var c := p + Vector2(0, bob)
+	if not run.land:
+		# a small bamboo raft on water levels
+		o.draw_rect(Rect2(c + Vector2(-26, 10), Vector2(52, 12)), Color(0.48, 0.29, 0.15, a))
+		for i in 4:
+			o.draw_line(c + Vector2(-26 + i * 13, 10), c + Vector2(-26 + i * 13, 22), Color(0.23, 0.14, 0.09, a), 1.5)
+	if not saved:
+		# pulsing gold ring = "come and help me"
+		var r := 34.0 + sin(_time * 4.0 + ph) * 4.0
+		o.draw_arc(c, r, 0.0, TAU, 32, Color(UI.GOLD, 0.85 * a), 3.0)
+	var ink := Color(UI.INK, a)
+	o.draw_line(c + Vector2(-5, 10), c + Vector2(-7, 18), ink, 3.0)
+	o.draw_line(c + Vector2(5, 10), c + Vector2(7, 18), ink, 3.0)
+	o.draw_rect(Rect2(c + Vector2(-8, -6), Vector2(16, 17)), Color(UI.INDIGO, a))
+	var arm_up := -14.0 if not saved and fmod(_time * 2.0 + ph, 2.0) < 1.0 else -2.0  # waving
+	o.draw_line(c + Vector2(7, -3), c + Vector2(15, arm_up), ink, 3.0)
+	o.draw_line(c + Vector2(-7, -3), c + Vector2(-13, 4), ink, 3.0)
+	o.draw_circle(c + Vector2(0, -11), 6.0, Color(0.93, 0.78, 0.6, a))
+	# conical hat
+	o.draw_colored_polygon(PackedVector2Array([c + Vector2(-13, -12), c + Vector2(13, -12), c + Vector2(0, -25)]), Color(0.93, 0.84, 0.6, a))
+	o.draw_polyline(PackedVector2Array([c + Vector2(-13, -12), c + Vector2(13, -12), c + Vector2(0, -25), c + Vector2(-13, -12)]), ink, 1.5)
+
+
+func _edge_arrow(o, view: Rect2, to: Vector2) -> void:
+	var c := view.get_center()
+	var d := (to - c).normalized()
+	var inner := view.grow(-46.0)
+	# walk from the centre along d until the inner rectangle edge
+	var tx := INF if is_zero_approx(d.x) else ((inner.end.x if d.x > 0.0 else inner.position.x) - c.x) / d.x
+	var ty := INF if is_zero_approx(d.y) else ((inner.end.y if d.y > 0.0 else inner.position.y) - c.y) / d.y
+	var p := c + d * minf(tx, ty)
+	var s := d.orthogonal()
+	o.draw_circle(p, 20.0, Color(UI.PAPER, 0.9))
+	o.draw_arc(p, 20.0, 0.0, TAU, 24, UI.GOLD, 3.0)
+	o.draw_colored_polygon(PackedVector2Array([p + d * 14.0, p - d * 8.0 + s * 9.0, p - d * 8.0 - s * 9.0]), UI.GREEN)
+
+
+# ---------------------------------------------------------------- results
+func done() -> bool:
+	match kind:
+		"rescue", "officers":
+			return got >= n
+		"keep_allies":
+			return run.army != null and int(run.army.alive_count()) >= n
+		"no_hurt_target":
+			return run.target != null and is_instance_valid(run.target) and _target_pct() > pct
+		"scrolls":
+			return int(run.scrolls_got) - _scroll0 >= n
+	return false
+
+
+func _target_pct() -> int:
+	var t = run.target
+	if t == null or not is_instance_valid(t) or t.max_hp <= 0.0:
+		return 0
+	return int(floor(maxf(t.hp, 0.0) / t.max_hp * 100.0))
+
+
+## Full sentence for the briefing and results screens.
+func title() -> String:
+	match kind:
+		"rescue":
+			return _t("side_rescue") % n
+		"officers":
+			return _t("side_officers") % n
+		"keep_allies":
+			return _t("side_keep_allies") % n
+		"no_hurt_target":
+			return _t("side_no_hurt_target") % pct
+		"scrolls":
+			return _t("side_scrolls") % n
+	return ""
+
+
+## Short progress line for the HUD (top right, gold).
+func hud_text() -> String:
+	if kind == "":
+		return ""
+	var mark := _t("side_hud_ok") if done() else ""
+	match kind:
+		"rescue":
+			return _t("side_hud_rescue") % [got, n] + mark
+		"officers":
+			return _t("side_hud_officers") % [mini(got, n), n] + mark
+		"keep_allies":
+			return _t("side_hud_keep_allies") % [int(run.army.alive_count()), n] + mark
+		"no_hurt_target":
+			return _t("side_hud_target") % [_target_pct(), pct] + mark
+		"scrolls":
+			return _t("side_hud_scrolls") % [mini(int(run.scrolls_got) - _scroll0, n), n] + mark
+	return ""
+
+
+## UI string: Loc first; falls back to our own strings file in case Loc does not merge
+## src/data/ui/*.json in this build yet.
+static var _own: Dictionary = {}
+
+static func _t(key: String) -> String:
+	var s := Loc.t(key)
+	if s != key:
+		return s
+	if _own.is_empty():
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://src/data/ui/tactics.json"))
+		_own = parsed if parsed is Dictionary else {"_": {}}
+	var e: Variant = _own.get(key)
+	if e is Dictionary:
+		return str(e.get(Loc.lang, e.get("vi", key)))
+	return key

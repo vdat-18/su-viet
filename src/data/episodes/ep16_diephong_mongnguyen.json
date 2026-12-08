@@ -18,8 +18,8 @@
   "en": "The Tran dynasty resisted the Mongol-Yuan armies three times. From Dong Bo Dau in 1258, the Dien Hong Conference and the Proclamation to the Officers, to the battles of Tay Ket, Ham Tu and Chuong Duong in 1285."
  },
  "objective": {
-  "vi": "Giữ vững Thăng Long và hạ tướng Toa Đô!",
-  "en": "Hold the capital region and defeat Commander Sogetu!"
+  "vi": "Chở lương khỏi các kho trước khi giặc tới, giữ vững Thăng Long và hạ tướng Toa Đô!",
+  "en": "Carry the rice out of the granaries before the enemy comes, hold the capital region and defeat Commander Sogetu!"
  },
  "art": {
   "bg": "ep03_trieuda_bg",
@@ -39,13 +39,13 @@
    },
    {
     "light": 3,
-    "archer": 3,
+    "archer": 2,
     "heavy": 2
    },
    {
     "light": 4,
-    "archer": 4,
-    "heavy": 3
+    "archer": 3,
+    "heavy": 2
    }
   ],
   "boss": {
@@ -58,7 +58,9 @@
     "light": 2,
     "heavy": 1
    }
-  }
+  },
+  "rule": "thanh_da",
+  "army": 8
  },
  "intro": [
   {
@@ -191,6 +193,10 @@
   }
  ],
  "tips": [
+  {
+   "vi": "Vườn không nhà trống: chạy tới kho lương gần giặc nhất trước. Kho nào giặc tới trước sẽ nuôi chúng.",
+   "en": "Empty gardens, empty houses: run first to the granary closest to the enemy. Any granary the enemy reaches first will feed them."
+  },
   {
    "vi": "Đặt lính cầm giáo chặn đường chính, cung thủ đứng phía sau.",
    "en": "Put spear soldiers across the main path and archers behind them."

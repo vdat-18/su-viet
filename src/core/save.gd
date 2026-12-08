@@ -19,6 +19,10 @@ func _defaults() -> Dictionary:
 		"merit": 0, "unlocks": ["cung"], "weapon": "cung", "heat": 0,
 		"perm": {}, "runs": 0, "wins": 0, "deaths": 0, "kills": 0, "play_seconds": 0.0,
 		"quiz": {}, "qlog": [], "unlock_all": false, "tutor_questions": 0,
+		# classroom mode (offline): the joined lesson code, the student's nickname and their result codes
+		"class_lesson": "", "class_nick": "", "class_results": [], "class_watch": "",
+		# teacher side of classroom mode: last lesson made and the result codes pasted in
+		"teacher_lesson": "", "teacher_lesson_sel": [], "teacher_lesson_story": true, "teacher_import": "",
 	}
 
 
@@ -131,4 +135,22 @@ func perm_level(id: String) -> int:
 
 func reset_all() -> void:
 	d = _defaults()
+	save()
+
+
+## Classroom mode is on while a lesson code is stored.
+func in_class() -> bool:
+	return str(d.get("class_lesson", "")) != ""
+
+
+## Keep a class result (one per code), newest last, capped so the save stays small.
+func add_class_result(entry: Dictionary) -> void:
+	var a: Array = d["class_results"]
+	for r in a:
+		if str(r.get("code", "")) == str(entry.get("code", "")):
+			return
+	a.append(entry)
+	while a.size() > 200:
+		a.pop_front()
+	_dirty = true
 	save()

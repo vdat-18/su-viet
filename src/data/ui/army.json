@@ -1,0 +1,12 @@
+{
+ "army_ambush_set": {"vi": "Quân ta nấp kín, chờ lệnh!", "en": "Our troops hide in the cover and wait!"},
+ "army_ambush_go": {"vi": "Phục kích! Xông ra!", "en": "Ambush! Attack!"},
+ "army_ambush_none": {"vi": "Gần đây không có chỗ nấp. Quân ta dàn hàng giữ!", "en": "No cover nearby. Our troops hold the line!"},
+ "army_line_set": {"vi": "Dàn hàng chặn đường!", "en": "Form a line across their path!"},
+ "army_follow_set": {"vi": "Theo sát chủ tướng!", "en": "Stay close to the leader!"},
+ "army_follow": {"vi": "Theo ta!", "en": "Follow me!"},
+ "army_hold": {"vi": "Giữ vững trận địa!", "en": "Hold the line!"},
+ "army_charge": {"vi": "Xung phong!", "en": "Charge!"},
+ "army_reinforce": {"vi": "Tiếp viện +%d", "en": "Reinforcements +%d"},
+ "army_ambush": {"vi": "Mai phục", "en": "Ambush"}
+}

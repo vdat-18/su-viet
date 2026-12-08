@@ -1,0 +1,138 @@
+{
+ "brief_goal": {
+  "vi": "Nhiệm vụ chính",
+  "en": "Main goal"
+ },
+ "brief_side": {
+  "vi": "Nhiệm vụ phụ (thưởng thêm 15 công)",
+  "en": "Side goal (+15 merit bonus)"
+ },
+ "brief_side_note": {
+  "vi": "Nhiệm vụ phụ là thử thách của trò chơi, không phải sự kiện lịch sử.",
+  "en": "Side goals are game challenges, not historical events."
+ },
+ "brief_tide": {
+  "vi": "Màn này em lái thuyền nhử một mình, không có quân đi theo (cách chơi của trò chơi).",
+  "en": "In this level you steer the lure boat alone, with no troops (game rule)."
+ },
+ "brief_no_army": {
+  "vi": "Màn này không có quân ta đi theo.",
+  "en": "No troops come with you in this level."
+ },
+ "brief_pick": {
+  "vi": "Chọn đội hình cho %d quân ta (phím 1, 2, 3):",
+  "en": "Choose a formation for your %d troops (keys 1, 2, 3):"
+ },
+ "brief_ambush": {
+  "vi": "Mai phục",
+  "en": "Ambush"
+ },
+ "brief_line": {
+  "vi": "Dàn trận",
+  "en": "Battle line"
+ },
+ "brief_follow": {
+  "vi": "Theo sát",
+  "en": "Follow me"
+ },
+ "brief_ambush_desc": {
+  "vi": "Quân ta nấp sẵn trong rừng, lau sậy hoặc cỏ cao gần nhất và đứng giữ chỗ. Địch đi qua thì đánh bất ngờ.",
+  "en": "Your troops hide in the nearest forest, reeds or tall grass and hold there. They strike by surprise when the enemy passes."
+ },
+ "brief_line_desc": {
+  "vi": "Quân ta đứng thành một hàng ở phía trước em để chặn đường địch.",
+  "en": "Your troops stand in a line in front of you to block the enemy."
+ },
+ "brief_follow_desc": {
+  "vi": "Quân ta đi theo em khắp nơi.",
+  "en": "Your troops follow you everywhere."
+ },
+ "brief_keys_note": {
+  "vi": "Khi đánh, em vẫn ra lệnh được: phím 1 Theo ta, 2 Giữ trận, 3 Xung phong.",
+  "en": "During battle you can still give orders: key 1 Follow, 2 Hold, 3 Charge."
+ },
+ "brief_start": {
+  "vi": "Vào trận! (Enter)",
+  "en": "To battle! (Enter)"
+ },
+ "brief_lg_hero": {
+  "vi": "Em",
+  "en": "You"
+ },
+ "brief_lg_enemy": {
+  "vi": "Hướng địch tới",
+  "en": "Enemy comes from"
+ },
+ "brief_lg_target": {
+  "vi": "Nơi cần giữ",
+  "en": "Place to defend"
+ },
+ "brief_lg_allies": {
+  "vi": "Quân ta",
+  "en": "Your troops"
+ },
+ "brief_lg_folk": {
+  "vi": "Người dân cần giúp",
+  "en": "People to help"
+ },
+ "brief_lg_hide": {
+  "vi": "Rừng, lau sậy, cỏ cao: chỗ nấp",
+  "en": "Forest, reeds, tall grass: hiding places"
+ },
+ "side_rescue": {
+  "vi": "Đưa %d người dân đến nơi an toàn: đi tới chỗ họ đang vẫy tay.",
+  "en": "Bring %d villagers to safety: go to them where they wave."
+ },
+ "side_officers": {
+  "vi": "Hạ %d đội trưởng địch (người cầm cờ).",
+  "en": "Defeat %d enemy officers (the ones with flags)."
+ },
+ "side_keep_allies": {
+  "vi": "Thắng trận mà vẫn còn ít nhất %d quân ta.",
+  "en": "Win with at least %d of your troops still standing."
+ },
+ "side_no_hurt_target": {
+  "vi": "Thắng trận mà nơi cần giữ còn hơn %d%% sức bền.",
+  "en": "Win while the place you defend keeps more than %d%% of its strength."
+ },
+ "side_scrolls": {
+  "vi": "Nhặt %d cuộn sử trong trận này.",
+  "en": "Pick up %d history scrolls in this battle."
+ },
+ "side_hud_rescue": {
+  "vi": "Phụ: cứu dân %d/%d",
+  "en": "Side: villagers %d/%d"
+ },
+ "side_hud_officers": {
+  "vi": "Phụ: đội trưởng %d/%d",
+  "en": "Side: officers %d/%d"
+ },
+ "side_hud_keep_allies": {
+  "vi": "Phụ: quân ta %d (cần %d)",
+  "en": "Side: troops %d (need %d)"
+ },
+ "side_hud_target": {
+  "vi": "Phụ: nơi cần giữ %d%% (cần trên %d%%)",
+  "en": "Side: defended place %d%% (need over %d%%)"
+ },
+ "side_hud_scrolls": {
+  "vi": "Phụ: cuộn sử %d/%d",
+  "en": "Side: scrolls %d/%d"
+ },
+ "side_hud_ok": {
+  "vi": " - xong!",
+  "en": " - done!"
+ },
+ "side_saved_one": {
+  "vi": "An toàn rồi! %d/%d",
+  "en": "Safe! %d/%d"
+ },
+ "side_officer_one": {
+  "vi": "Đội trưởng: %d/%d",
+  "en": "Officers: %d/%d"
+ },
+ "side_done_toast": {
+  "vi": "Xong nhiệm vụ phụ! Thắng trận để nhận thưởng.",
+  "en": "Side goal done! Win the battle to get the bonus."
+ }
+}

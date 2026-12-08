@@ -1,0 +1,134 @@
+{
+ "_about": "Allied troop types and which ones each episode uses (read by src/game/army.gd). 'pattern' is repeated over the ally slots (ally i gets pattern[i % size]). Any episode not listed uses default_land / default_water. Every non-default choice carries the research sentence it rests on in 'source'; game-only inventions say so in 'note'. Names are shown only in small floating text.",
+ "default_land": ["spear", "spear", "archer"],
+ "default_water": ["spear", "spear", "archer"],
+ "types": {
+  "spear": {
+   "name": {"vi": "Lính giáo", "en": "Spearman"},
+   "role": "melee", "look": "sprite", "hp": 55, "speed": 205, "radius": 17, "dmg": 7, "knock": 130, "cd": [0.75, 0.95],
+   "tex_h": 58, "tint": "#ebffeb", "water_tint": "#c7ffd1"
+  },
+  "archer": {
+   "name": {"vi": "Lính cung", "en": "Archer"},
+   "role": "ranged", "look": "sprite", "mark": "bow", "hp": 40, "speed": 190, "radius": 17, "dmg": 6, "cd": [1.2, 1.45], "shot": "arrow",
+   "tex_h": 54, "tint": "#ebf5ff", "water_tint": "#d1f0ff"
+  },
+  "elephant": {
+   "name": {"vi": "Voi chiến", "en": "War elephant"},
+   "role": "melee", "look": "elephant", "hp": 150, "speed": 135, "radius": 32, "dmg": 12, "knock": 300, "trample": 70, "cd": [1.2, 1.45],
+   "tex_h": 130, "tint": "#ebffeb",
+   "note": "Game balance (not from sources): slow, tough, knocks enemies back."
+  },
+  "cavalry": {
+   "name": {"vi": "Kỵ binh", "en": "Cavalry"},
+   "role": "melee", "look": "horse", "hp": 60, "speed": 290, "radius": 22, "dmg": 8, "knock": 200, "charge": 1.8, "cd": [0.9, 1.1],
+   "tex_h": 100, "tint": "#ebffeb",
+   "note": "Defined for later use. No episode uses it yet: the research found only enemy cavalry (Ming at Da Bang and Chi Lang), not Vietnamese cavalry."
+  },
+  "villager": {
+   "name": {"vi": "Dân làng", "en": "Villager"},
+   "role": "melee", "look": "person", "hat": "non_la", "shirt": "#8a6a45", "pants": "#3b3226", "item": "screen",
+   "hp": 55, "speed": 205, "radius": 17, "dmg": 7, "knock": 150, "cd": [0.75, 0.95], "tex_h": 68,
+   "note": "Fictional helper for the metaphor levels (storms, wind). Holds a bamboo screen to block the wind."
+  },
+  "lantern": {
+   "name": {"vi": "Người cầm đèn", "en": "Lantern bearer"},
+   "role": "ranged", "look": "person", "hat": "non_la", "shirt": "#6a5440", "pants": "#3b3226", "item": "lantern", "shot": "light",
+   "hp": 40, "speed": 190, "radius": 17, "dmg": 6, "cd": [1.2, 1.45], "tex_h": 66,
+   "note": "Fictional helper for the metaphor levels: throws sparks of light at the storm (game metaphor)."
+  },
+  "volunteer": {
+   "name": {"vi": "Thanh niên xung phong", "en": "Youth volunteer"},
+   "role": "melee", "look": "person", "hat": "non_la", "shirt": "#6b7a4a", "pants": "#3e4a2c", "item": "shovel",
+   "hp": 55, "speed": 205, "radius": 17, "dmg": 7, "knock": 150, "cd": [0.75, 0.95], "tex_h": 68
+  },
+  "sandbag": {
+   "name": {"vi": "Người chở bao cát", "en": "Sandbag carrier"},
+   "role": "ranged", "look": "person", "hat": "non_la", "shirt": "#7a6a50", "pants": "#3b3226", "item": "sack", "shot": "sack",
+   "hp": 40, "speed": 190, "radius": 17, "dmg": 6, "cd": [1.2, 1.45], "tex_h": 66,
+   "note": "Fictional helper for the flood / landslide metaphor levels: throws sandbags to hold back the water and mud."
+  },
+  "soldier": {
+   "name": {"vi": "Bộ đội", "en": "Soldier"},
+   "role": "melee", "look": "person", "hat": "helmet", "shirt": "#5d6b3a", "pants": "#46512c", "item": "rifle_back",
+   "hp": 55, "speed": 205, "radius": 17, "dmg": 7, "knock": 130, "cd": [0.75, 0.95], "tex_h": 68
+  },
+  "rifleman": {
+   "name": {"vi": "Bộ đội (súng trường)", "en": "Rifleman"},
+   "role": "ranged", "look": "person", "hat": "helmet", "shirt": "#5d6b3a", "pants": "#46512c", "item": "rifle", "shot": "bullet",
+   "hp": 40, "speed": 190, "radius": 17, "dmg": 6, "cd": [1.2, 1.45], "tex_h": 66
+  },
+  "rescue_boat": {
+   "name": {"vi": "Thuyền cứu hộ", "en": "Rescue boat"},
+   "role": "ranged", "look": "sprite", "hp": 40, "speed": 190, "radius": 17, "dmg": 6, "cd": [1.2, 1.45], "shot": "sack",
+   "tex_h": 52, "water_tint": "#fff0c8",
+   "note": "Fictional helper boat for the flood metaphor level: throws sandbags instead of arrows."
+  },
+  "village_boat": {
+   "name": {"vi": "Thuyền dân làng", "en": "Village boat"},
+   "role": "melee", "look": "sprite", "hp": 55, "speed": 205, "radius": 17, "dmg": 7, "knock": 130, "cd": [0.75, 0.95],
+   "tex_h": 56, "water_tint": "#e6f5ff",
+   "note": "Fictional helper boat for the flood metaphor level."
+  }
+ },
+ "episodes": {
+  "ep04_haibatrung": {
+   "pattern": ["spear", "spear", "archer"],
+   "note": "No elephants on purpose. The research drops the elephant story.",
+   "source": "docs/research/ep04_haibatrung.md: \"Chuyện cưỡi voi, câu 'Giặc đến nhà đàn bà cũng đánh' (diễn giải bị tranh luận): bỏ.\""
+  },
+  "ep05_batrieu": {
+   "pattern": ["spear", "spear", "archer"],
+   "note": "No elephants on purpose: the elephant is legend, and the codex says so.",
+   "source": "docs/research/ep05_batrieu.md: \"Voi, áo vàng, vóc dáng, trở thành thần, ...: legend\""
+  },
+  "ep17b_nhaho1400": {
+   "pattern": ["spear", "spear", "archer", "spear", "elephant", "archer"],
+   "source": "docs/research/ep17b_nhaho1400.md: \"Da Bang fortress on the Red River fell about 19-20 January 1407; Ho war elephants were hit by fire-arrows / guns and stampeded; Ming cavalry disguised horses with lion images.\" Codex (ep17b): \"Sử chép quân Minh trùm hình sư tử lên ngựa và dùng hỏa khí, làm voi chiến nhà Hồ hoảng sợ quay lại.\"",
+   "note": "The Ho army had war elephants. How many, and how they fought here, is a game simplification."
+  },
+  "ep18_lamson1418": {
+   "pattern": ["spear", "spear", "archer"],
+   "note": "Default. The research mentions only Ming cavalry (the enemy) at Chi Lang, so no cavalry or elephants for our side."
+  },
+  "ep21_quangtrung1789": {
+   "pattern": ["spear", "spear", "archer", "spear", "elephant", "archer"],
+   "source": "docs/research/ep21_quangtrung1789.md: \"Đại Nam chính biên liệt truyện: ~100,000 old+new troops, 100+ elephants.\" and \"Ngọc Hồi tactics: shield boards (20 boards, wet straw per Đại Nam chính biên liệt truyện) then elephants\". Codex: \"quân Tây Sơn dùng ván ghép che đỡ, đưa voi chiến phá đồn Ngọc Hồi.\"",
+   "note": "One elephant in six allies is a game simplification, not a real ratio."
+  },
+  "ep23_yeunuoc_dautranh": {
+   "pattern": ["villager", "villager", "lantern"],
+   "source": "docs/research/ep23_yeunuoc_dautranh.md: \"Fiction: Tâm and the night-class level (metaphor).\"",
+   "note": "The enemies are gusts of a storm, so the helpers are fictional villagers, not soldiers."
+  },
+  "ep23b_1930": {
+   "pattern": ["villager", "villager", "lantern"],
+   "source": "docs/research/ep23b_1930.md: \"The level is a metaphor like ep23 (lantern) and ep24 (flag): the player keeps a fire in a village communal-house yard burning; the 'enemies' are bursts of rain\"",
+   "note": "Fictional villagers helping to keep the fire burning."
+  },
+  "ep24_cachmang1945": {
+   "pattern": ["villager", "villager", "lantern"],
+   "source": "docs/research/ep24_cachmang1945.md: \"Fiction: Mai; the whirlwind level is a metaphor.\"",
+   "note": "Fictional townspeople helping carry the flag through the wind."
+  },
+  "ep25_dienbienphu1954": {
+   "pattern": ["soldier", "rifleman", "rifleman"],
+   "source": "docs/research/ep25_dienbienphu1954.md: \"Fiction: Hạnh and her lines; the level is a stylised game battle (no real-battle reconstruction).\"",
+   "note": "Simple drawn soldiers in green, no spears or bows. Uniform details are not claimed."
+  },
+  "ep25b_1954_1973": {
+   "pattern": ["volunteer", "volunteer", "sandbag"],
+   "source": "docs/research/ep25b_1954_1973.md: \"soldiers, youth volunteers (thanh niên xung phong) and civilian labourers built and repaired it under heavy bombing\" and \"the convoy, the rockslides and the forest flood in the level are a game metaphor for keeping the road open, not a real battle.\""
+  },
+  "ep26_thongnhat1975": {
+   "pattern": ["volunteer", "villager", "sandbag"],
+   "source": "docs/research/ep26_thongnhat1975.md: \"Fiction: Hòa; the bridge/landslide level is a metaphor.\"",
+   "note": "Fictional helpers holding the bridge against landslides."
+  },
+  "ep27_doimoi1986": {
+   "pattern": ["village_boat", "village_boat", "rescue_boat"],
+   "source": "docs/research/ep27_doimoi1986.md: \"Fiction: Mùa; storms/floods are a metaphor for challenges (the blurb says so).\"",
+   "note": "Fictional village boats; they throw sandbags instead of arrows."
+  }
+ }
+}

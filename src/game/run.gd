@@ -128,6 +128,10 @@ var hud_tide: ProgressBar
 var hud_stakes: Label
 var hud_cycle: Label
 var hud_merit: Label
+var hud_hp_text: Label
+var hud_info: PanelContainer
+var hud_touchy := false
+var hud_stakes_box: Control
 var hud_boss: ProgressBar
 var hud_boss_name: Label
 var banner: Label
@@ -1663,39 +1667,47 @@ func _build_hud() -> void:
 	hud.layer = 5
 	add_child(hud)
 	ui = Control.new()
+	ui.theme = UI.make_theme()  # a CanvasLayer does not inherit the app theme, so buttons here need it set
 	UI.full(ui)
 	ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.add_child(ui)
-	# top bar
+	var touchy: bool = bool(Save.get_v("touch", false)) or DisplayServer.is_touchscreen_available()
+	hud_touchy = touchy
+	# top bar: lacquer plate with health, merit and stakes
 	var top := VBoxContainer.new()
-	top.position = Vector2(16, 10)
-	top.add_theme_constant_override("separation", 4)
+	top.add_theme_constant_override("separation", 6)
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ui.add_child(top)
-	var hpl := UI.label(Loc.t("hud_hp"), 16, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
-	hpl.add_theme_color_override("font_outline_color", UI.INK)
-	hpl.add_theme_constant_override("outline_size", 5)
-	top.add_child(hpl)
+	var hp_row := HBoxContainer.new()
+	hp_row.add_theme_constant_override("separation", 8)
+	hp_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hp_row.add_child(UI.icon("heart", 30.0))
 	hud_hp = ProgressBar.new()
-	hud_hp.custom_minimum_size = Vector2(250, 22)
+	hud_hp.custom_minimum_size = Vector2(240, 24)
 	hud_hp.show_percentage = false
-	hud_hp.add_theme_stylebox_override("fill", UI.box(UI.RED, UI.INK, 8, 2, 0))
-	hud_hp.add_theme_stylebox_override("background", UI.box(Color(0, 0, 0, 0.5), UI.INK, 8, 2, 0))
-	top.add_child(hud_hp)
+	hud_hp.add_theme_stylebox_override("fill", UI.box(Color("d8402a"), UI.INK, 8, 2, 0))
+	hud_hp.add_theme_stylebox_override("background", UI.box(Color(0, 0, 0, 0.55), UI.INK, 8, 2, 0))
+	hp_row.add_child(hud_hp)
+	hud_hp_text = UI.label("", 18, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
+	hud_hp_text.add_theme_font_override("font", UI.FONT_STRONG)
+	hp_row.add_child(hud_hp_text)
+	top.add_child(hp_row)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 14)
+	row.add_theme_constant_override("separation", 18)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top.add_child(row)
-	hud_merit = UI.label("", 20, UI.GOLD, HORIZONTAL_ALIGNMENT_LEFT, false)
-	hud_stakes = UI.label("", 20, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
+	var merit_box := UI.hud_stat("coin", UI.GOLD)
+	var stakes_box := UI.hud_stat("stake")
+	hud_merit = merit_box.get_meta("value")
+	hud_stakes = stakes_box.get_meta("value")
+	hud_stakes_box = stakes_box
 	hud_cycle = UI.label("", 18, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
-	for l in [hud_merit, hud_stakes, hud_cycle]:
-		(l as Label).add_theme_color_override("font_outline_color", UI.INK)
-		(l as Label).add_theme_constant_override("outline_size", 6)
-		row.add_child(l)
+	for n in [merit_box, stakes_box, hud_cycle]:
+		row.add_child(n)
+	var top_plate := UI.hud_plate(top)
+	top_plate.position = Vector2(12, 8)
+	ui.add_child(top_plate)
 	# tide gauge (top centre)
 	var tb := VBoxContainer.new()
-	tb.position = Vector2(W * 0.5 - 220, 8)
 	tb.custom_minimum_size = Vector2(440, 0)
 	tb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud_phase = UI.label("", 26, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
@@ -1722,7 +1734,9 @@ func _build_hud() -> void:
 	if tide_mode:
 		tb.add_child(hud_tide)
 	tb.add_child(hud_hint)
-	ui.add_child(tb)
+	var tb_plate := UI.hud_plate(tb)
+	tb_plate.position = Vector2(W * 0.5 - 240, 6)
+	ui.add_child(tb_plate)
 	ui.add_child(tut_box)
 	# boss bar
 	hud_boss_name = UI.label("", 22, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
@@ -1770,12 +1784,13 @@ func _build_hud() -> void:
 	if tide_mode:
 		ready_btn = UI.button(Loc.t("btn_ready"), func():
 			if phase == "prep" and state == "play":
-				_set_phase("rise"), Vector2(210, 52))
-		ready_btn.position = Vector2(W - 240, H - 76)
+				_set_phase("rise"), Vector2(210, 72 if touchy else 52))
+		# on touch screens the corner belongs to the thumb buttons, so the ready button sits left of them
+		ready_btn.position = Vector2(W - 440, H - 250) if touchy else Vector2(W - 240, H - 76)
 		ready_btn.visible = false
 		ui.add_child(ready_btn)
 	# touch controls
-	if bool(Save.get_v("touch", false)) or DisplayServer.is_touchscreen_available():
+	if touchy:
 		var tc: Control = load("res://src/game/touch_controls.gd").new()
 		tc.set("show_stake", tide_mode)
 		ui.add_child(tc)
@@ -1791,32 +1806,41 @@ func _build_hud() -> void:
 	if army:
 		var cr := VBoxContainer.new()
 		cr.add_theme_constant_override("separation", 6)
-		cr.position = Vector2(W - 172, 96)
+		cr.position = Vector2(W - 196, 142)
 		for c in [["follow", "1 "], ["hold", "2 "], ["charge", "3 "]]:
 			var cmd: String = c[0]
-			var b := UI.button(c[1] + Loc.t("cmd_" + cmd), func(): _command(cmd), Vector2(156, 44))
+			var b := UI.button(c[1] + Loc.t("cmd_" + cmd), func(): _command(cmd), Vector2(180, 64 if touchy else 48))
+			b.add_theme_font_size_override("font_size", 19)
 			b.set_meta("cmd", cmd)
 			b.focus_mode = Control.FOCUS_NONE
 			cr.add_child(b)
 			hud_cmd.append(b)
 		ui.add_child(cr)
-		hud_allies = UI.label("", 18, UI.PAPER, HORIZONTAL_ALIGNMENT_RIGHT, false)
-		hud_allies.add_theme_color_override("font_outline_color", UI.INK)
-		hud_allies.add_theme_constant_override("outline_size", 6)
-		hud_allies.position = Vector2(W - 520, 64)
-		hud_allies.custom_minimum_size = Vector2(500, 0)
-		ui.add_child(hud_allies)
+		hud_allies = UI.label("", 20, UI.PAPER, HORIZONTAL_ALIGNMENT_RIGHT, false)
+		hud_allies.add_theme_font_override("font", UI.FONT_STRONG)
 		_refresh_cmd_buttons()
 	hud_rule = UI.label("", 18, UI.GOLD, HORIZONTAL_ALIGNMENT_RIGHT, false)
-	hud_rule.add_theme_color_override("font_outline_color", UI.INK)
-	hud_rule.add_theme_constant_override("outline_size", 6)
-	hud_rule.position = Vector2(W - 520, 88)
-	hud_rule.custom_minimum_size = Vector2(500, 0)
+	hud_rule.add_theme_font_override("font", UI.FONT_STRONG)
 	hud_rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ui.add_child(hud_rule)
+	var info := VBoxContainer.new()
+	info.alignment = BoxContainer.ALIGNMENT_END
+	info.add_theme_constant_override("separation", 2)
+	info.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if hud_allies:
+		var ally_row := HBoxContainer.new()
+		ally_row.alignment = BoxContainer.ALIGNMENT_END
+		ally_row.add_theme_constant_override("separation", 6)
+		ally_row.add_child(UI.icon("shield", 26.0))
+		ally_row.add_child(hud_allies)
+		info.add_child(ally_row)
+	info.add_child(hud_rule)
+	hud_info = UI.hud_plate(info)
+	hud_info.position = Vector2(W - 380, 10)
+	hud_info.custom_minimum_size = Vector2(180, 0)
+	ui.add_child(hud_info)
 	# pause button
-	var pb := UI.button("II", func(): _open_pause(), Vector2(52, 44))
-	pb.position = Vector2(W - 72, 12)
+	var pb := UI.button("II", func(): _open_pause(), Vector2(72, 64) if touchy else Vector2(52, 44))
+	pb.position = Vector2(W - 92, 8) if touchy else Vector2(W - 72, 12)
 	ui.add_child(pb)
 
 
@@ -1829,16 +1853,20 @@ func _update_hud() -> void:
 				if ht != "":
 					parts_t.append(ht)
 		hud_rule.text = "\n".join(parts_t)
+		hud_rule.visible = hud_rule.text != ""
+		hud_info.visible = hud_rule.visible or hud_allies != null
+		hud_info.position.x = W - (104.0 if hud_touchy else 84.0) - hud_info.size.x  # right-aligned next to the pause button
 	hud_hp.max_value = player.max_hp
 	hud_hp.value = player.hp
-	hud_merit.text = "%s %d" % [Loc.t("hud_merit"), run_merit]
+	hud_hp_text.text = "%d" % ceili(player.hp)
+	hud_merit.text = str(run_merit)
 	if hud_allies:
-		var t := "%s: %d" % [Loc.t("hud_allies"), army.alive_count()]
+		var t := "%d" % army.alive_count()
 		if squads and not tide_mode and not enemies.is_empty():
 			t += "   %s: %d%%" % [Loc.t("hud_morale"), int(round(squads.morale() * 100.0))]
 		hud_allies.text = t
-	hud_stakes.visible = tide_mode
-	hud_stakes.text = "%s %d/%d" % [Loc.t("hud_stakes"), stakes_left, _stake_cap()]
+	hud_stakes_box.visible = tide_mode
+	hud_stakes.text = "%d/%d" % [stakes_left, _stake_cap()]
 	hud_tide.value = tide
 	if boss and is_instance_valid(boss):
 		hud_boss.max_value = boss.max_hp

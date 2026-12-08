@@ -18,8 +18,8 @@
   "en": "The Dien Bien Phu campaign (13 March - 7 May 1954) and the Geneva Accords (July 1954). Discover the power of strategy, courage, and the role of hundreds of thousands of civilian porters who carried food and ammunition through the mountains."
  },
  "objective": {
-  "vi": "Mở đường cho đoàn dân công và chiếm cứ điểm Đồi A1!",
-  "en": "Open the way for the porters and take the Hill A1 strongpoint!"
+  "vi": "Đào hào tiến chắc tới Đồi A1, rồi chiếm cứ điểm!",
+  "en": "Dig a trench steadily toward Hill A1, then take the strongpoint!"
  },
  "art": {
   "bg": "ep03_trieuda_bg",
@@ -58,7 +58,8 @@
     "light": 2,
     "heavy": 1
    }
-  }
+  },
+  "rule": "vay_lan"
  },
  "intro": [
   {
@@ -182,16 +183,20 @@
  ],
  "tips": [
   {
-   "vi": "Sương mù che tầm nhìn, hãy đi cùng đoàn dân công.",
-   "en": "Fog hides your view, stay close to the porter convoy."
+   "vi": "Đứng ở đầu hào (vòng vàng) để đào nhanh hơn. Đồng đội đứng gần cũng đào giúp.",
+   "en": "Stand at the trench head (gold ring) to dig faster. Allies nearby help too."
+  },
+  {
+   "vi": "Ở trong hào, em ít bị trúng đạn hơn. Vòng đỏ là chỗ đạn địch sắp rơi (luật của trò chơi).",
+   "en": "Inside the trench you are hit less. A red circle shows where enemy fire will land (a game rule)."
+  },
+  {
+   "vi": "Đợt tấn công cuối vào Đồi A1 chỉ bắt đầu khi chiến hào đã tới nơi: đánh chắc, tiến chắc.",
+   "en": "The final attack on Hill A1 only starts once the trench gets there: a steady, sure advance."
   },
   {
    "vi": "Dọn lính hộ tống trước khi lao vào cứ điểm.",
    "en": "Clear the escorts before rushing the strongpoint."
-  },
-  {
-   "vi": "Bắn từ xa vào lính cung, dùng đòn mạnh với lính hạng nặng.",
-   "en": "Shoot the archers from afar and use strong attacks on heavy troops."
   }
  ],
  "barks": {

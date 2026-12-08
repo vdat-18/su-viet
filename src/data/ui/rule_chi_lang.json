@@ -1,0 +1,66 @@
+{
+ "chl_intro": {
+  "vi": "Mai phục ở ải Chi Lăng! Nấp trong rừng, đừng đánh vội. Chờ quân Minh đi sâu tới cờ đỏ bên đầm lầy, quân ta sẽ cùng xông ra.",
+  "en": "Set the ambush at Chi Lang Pass! Hide in the forest and do not strike yet. Wait until the Ming column marches deep in, to the red flag by the marsh, then our troops all charge out."
+ },
+ "chl_next": {
+  "vi": "Một đoàn quân Minh nữa đang vào ải. Nấp kín, chờ chúng tới cờ đỏ!",
+  "en": "Another Ming column is entering the pass. Stay hidden and wait for them to reach the red flag!"
+ },
+ "chl_boss": {
+  "vi": "Đoàn viện binh của Liễu Thăng đang vào ải. Chờ tướng giặc đi sâu vào bẫy!",
+  "en": "Liu Sheng's relief column is entering the pass. Wait until the commander is deep in the trap!"
+ },
+ "chl_lure": {
+  "vi": "Chúng thấy em rồi! Giả thua: chạy về phía cờ đỏ để nhử chúng vào đầm lầy.",
+  "en": "They have seen you! Pretend to flee: run toward the red flag to lure them into the marsh."
+ },
+ "chl_spring": {
+  "vi": "Phục kích! Quân ta từ hai bên rừng đổ ra đánh. Quân Minh hoảng loạn!",
+  "en": "Ambush! Our troops burst out of the forest on both sides. The Ming troops panic!"
+ },
+ "chl_spring_boss": {
+  "vi": "Phục kích! Liễu Thăng đã sa vào bẫy. Dồn sức hạ tướng giặc!",
+  "en": "Ambush! Liu Sheng has walked into the trap. Strike the enemy commander with all you have!"
+ },
+ "chl_early": {
+  "vi": "Đánh sớm quá! Phần sau đoàn quân kịp quay đầu chạy thoát. (Đây là luật của trò chơi.)",
+  "en": "Too early! The back of the column had time to turn round and escape. (This is a game rule.)"
+ },
+ "chl_hud_wait": {
+  "vi": "Nấp kín, chờ quân Minh",
+  "en": "Hide, wait for the Ming"
+ },
+ "chl_hud_march": {
+  "vi": "Địch vào ải %d%%: chờ!",
+  "en": "Ming in pass %d%%: wait!"
+ },
+ "chl_hud_sprung": {
+  "vi": "Phục kích! Đúng lúc %d/%d",
+  "en": "Ambush! On time %d/%d"
+ },
+ "chl_hud_early": {
+  "vi": "Đánh sớm! Đúng lúc %d/%d",
+  "en": "Too early! On time %d/%d"
+ },
+ "chl_ft_seen": {
+  "vi": "Thấy rồi! Đuổi theo!",
+  "en": "Spotted! After them!"
+ },
+ "chl_ft_ambush": {
+  "vi": "PHỤC KÍCH!",
+  "en": "AMBUSH!"
+ },
+ "chl_ft_turn": {
+  "vi": "Quay đầu!",
+  "en": "Turn back!"
+ },
+ "chl_ft_bonus": {
+  "vi": "Đúng lúc! +5",
+  "en": "Right on time! +5"
+ },
+ "chl_flag": {
+  "vi": "Điểm phục kích",
+  "en": "Ambush point"
+ }
+}

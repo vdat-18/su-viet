@@ -1,10 +1,18 @@
 extends Control
 ## End-of-run summary with a short "what you just played, in history" recap.
+## In classroom mode it also shows the result code the student gives to the teacher.
+
+const CL := preload("res://src/ui/classroom.gd")
 
 var args: Dictionary = {}
 
 
 func _ready() -> void:
+	CL.ensure_strings()
+	if OS.is_debug_build() and OS.get_cmdline_user_args().has("--demo-class"):  # dev screenshot: a won battle inside a pretend lesson
+		CL.demo_state(self)
+		args = {"episode": Data.episodes[2]["id"], "win": true, "stars": 3, "kills": 40, "quiz_right": 3, "quiz_total": 3,
+			"merit": 120, "time": 300, "bonus": true, "side": "(demo)"}
 	var win: bool = bool(args.get("win", false))
 	Sfx.music("story")
 	var ep := Data.episode(str(args.get("episode", "")))
@@ -23,10 +31,7 @@ func _ready() -> void:
 	pic.custom_minimum_size = Vector2(0, 200)
 	lv.add_child(pic)
 	var stars := int(args.get("stars", 0))
-	var st := ""
-	for i in 3:
-		st += "* " if i < stars else "- "
-	lv.add_child(UI.label(st, 44, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	lv.add_child(UI.stars(stars, 46.0))
 	for line in [
 		"%s: %d" % [Loc.t("res_kills"), int(args.get("kills", 0))],
 		"%s: %d" % [Loc.t("res_stuck"), int(args.get("stuck_kills", 0))],
@@ -35,6 +40,8 @@ func _ready() -> void:
 		"%s: %d s" % [Loc.t("res_time"), int(args.get("time", 0))],
 	]:
 		lv.add_child(UI.label(line, 22))
+	if bool(args.get("bonus", false)):  # side objective done (run.gd: won battle + side.done())
+		lv.add_child(UI.label("%s: %s ✓" % [Loc.t("res_side_done"), str(args.get("side", ""))], 21, UI.GREEN))
 	var right := VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right.add_theme_constant_override("separation", 10)
@@ -76,6 +83,10 @@ func _ready() -> void:
 		if Save.has_codex(c["id"]):
 			cards.append(c)
 	rv.add_child(UI.label("%s: %d/%d" % [Loc.t("codex_unlocked"), cards.size(), (ep.get("codex", []) as Array).size()], 22, UI.GREEN))
+	# classroom: one result code per finished battle of a lesson episode
+	var entry := CL.result_for_run(args) if args.has("quiz_total") else {}
+	if not entry.is_empty():
+		right.add_child(CL.code_panel(entry))
 	var btns := HBoxContainer.new()
 	btns.add_theme_constant_override("separation", 10)
 	right.add_child(btns)

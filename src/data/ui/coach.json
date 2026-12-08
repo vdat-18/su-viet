@@ -1,0 +1,42 @@
+{
+ "coach_prefix": {
+  "vi": "Mẹo trận",
+  "en": "Battle tip"
+ },
+ "coach_cover": {
+  "vi": "Em đang nấp kín (trong rừng, bụi lau hay cỏ cao)! Giặc ở xa khó thấy em. Đánh ngay từ chỗ nấp: sát thương ×2 (phục kích).",
+  "en": "You are hidden (in forest, reeds or tall grass)! Far-away enemies can hardly see you. Strike from cover: ×2 damage (ambush)."
+ },
+ "coach_officer": {
+  "vi": "Lính cầm cờ là đội trưởng của tốp giặc. Hạ người đó, cả tốp mất tinh thần và dễ tháo chạy.",
+  "en": "The soldier with the banner leads his squad. Take him down and the whole squad loses heart and may flee."
+ },
+ "coach_allies": {
+  "vi": "Quân ta đi cùng em! Dùng các nút lệnh bên phải (hoặc phím 1, 2, 3): Giữ trận để chặn giặc, Xung phong khi giặc đã yếu, Theo ta để gọi quân về.",
+  "en": "Your troops are with you! Use the order buttons on the right (or keys 1, 2, 3): Hold to block the enemy, Charge when the enemy is weak, Follow to call them back."
+ },
+ "coach_low_hp_army": {
+  "vi": "Em sắp hết máu! Lùi về phía sau quân ta, để đồng đội che cho em.",
+  "en": "Your health is low! Step back behind your troops and let them shield you."
+ },
+ "coach_low_hp": {
+  "vi": "Em sắp hết máu! Lùi ra xa giặc, dùng Lướt (phím Space hoặc nút Lướt) để né tên.",
+  "en": "Your health is low! Back away from the enemy and Dash (Space key or the Dash button) to dodge arrows."
+ },
+ "coach_rout": {
+  "vi": "Một tốp giặc mất tinh thần đã tháo chạy! Không cần đuổi theo, hãy đánh tốp khác.",
+  "en": "An enemy squad lost heart and is fleeing! No need to chase them, go after another squad."
+ },
+ "coach_marsh": {
+  "vi": "Đầm lầy làm ai đi qua cũng chậm, cả giặc cũng vậy. Đánh giặc khi chúng đang lội đầm!",
+  "en": "Marsh slows everyone down, the enemy too. Strike while they are wading through it!"
+ },
+ "coach_shelter": {
+  "vi": "Giặc có cung thủ. Đứng sau đá, tường hay trong rừng thì tên bắn trúng em sẽ đau ít hơn.",
+  "en": "The enemy has archers. Behind rocks or walls, or in the forest, their arrows hurt you less."
+ },
+ "coach_road": {
+  "vi": "Đi trên đường thì nhanh hơn, nhưng trên đường không có chỗ nấp.",
+  "en": "Roads are faster, but there is no cover on a road."
+ }
+}

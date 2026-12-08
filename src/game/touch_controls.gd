@@ -31,8 +31,8 @@ func _btn(name: String) -> Vector3:
 	var s := _size_v()
 	match name:
 		"attack": return Vector3(s.x - 130, s.y - 130, 90)
-		"dash": return Vector3(s.x - 280, s.y - 90, 62)
-		"stake": return Vector3(s.x - 100, s.y - 290, 62)
+		"dash": return Vector3(s.x - 280, s.y - 90, 66)
+		"stake": return Vector3(s.x - 100, s.y - 290, 66)
 	return Vector3.ZERO
 
 
@@ -88,8 +88,9 @@ func _draw() -> void:
 		var col := Color(0.72, 0.2, 0.12, 0.55) if n == "attack" else (Color(0.17, 0.23, 0.4, 0.55) if n == "dash" else Color(0.85, 0.63, 0.17, 0.6))
 		draw_circle(c, b.z, col)
 		draw_arc(c, b.z, 0.0, TAU, 40, ink, 4.0)
-		var f: Font = ThemeDB.fallback_font
+		var f: Font = UI.FONT_STRONG
 		var label := Loc.t("tc_" + n)
-		var sz := 20
+		var sz := 26
 		var w := f.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x
-		draw_string(f, c + Vector2(-w * 0.5, 7), label, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, Color.WHITE)
+		draw_string_outline(f, c + Vector2(-w * 0.5, 9), label, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, 6, UI.INK)
+		draw_string(f, c + Vector2(-w * 0.5, 9), label, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, UI.PAPER)

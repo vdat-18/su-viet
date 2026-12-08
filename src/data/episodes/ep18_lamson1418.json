@@ -18,8 +18,8 @@
   "en": "Le Loi raises his banner at Lam Son while Nguyen Trai advises and writes letters urging surrender. After years of hardship, the rebels ambush a Ming relief army at Chi Lang Pass and win back independence."
  },
  "objective": {
-  "vi": "Phục kích trong sương, hạ tướng Liễu Thăng ở ải Chi Lăng!",
-  "en": "Ambush the column in the fog and defeat Commander Liu Sheng at Chi Lang Pass!"
+  "vi": "Nấp trong rừng, chờ quân Minh đi sâu vào ải rồi mới phục kích. Hạ tướng Liễu Thăng!",
+  "en": "Hide in the forest and wait until the Ming column is deep in the pass before you ambush. Defeat Commander Liu Sheng!"
  },
  "art": {
   "bg": "ep05_batrieu_bg",
@@ -30,6 +30,7 @@
   "terrain": "land",
   "objective": "boss",
   "modifier": "fog",
+  "rule": "chi_lang",
   "faction_color": "#a83232",
   "waves": [
    {
@@ -55,7 +56,8 @@
    },
    "hp": 600,
    "escort": {
-    "light": 2
+    "light": 3,
+    "heavy": 1
    }
   }
  },
@@ -191,16 +193,16 @@
  ],
  "tips": [
   {
-   "vi": "Đừng lao ra ngay! Hãy nhử địch đi theo em vào giữa khu sương mù rồi mới quay lại đánh.",
-   "en": "Do not rush out! Lure the enemy into the fog before you turn and strike."
+   "vi": "Đừng đánh vội! Nấp trong rừng, chờ đoàn quân Minh đi tới cờ đỏ bên đầm lầy. Khi đó quân mai phục hai bên sẽ cùng xông ra.",
+   "en": "Do not strike too soon! Hide in the forest and wait for the Ming column to reach the red flag by the marsh. Then the troops hidden on both sides charge out together."
   },
   {
-   "vi": "Cung thủ địch yếu khi bị tiếp cận. Hãy hạ chúng trước, rồi mới đối đầu lính giáp nặng.",
-   "en": "Enemy archers are weak up close. Take them out first, then face the heavy troops."
+   "vi": "Nếu địch thấy em, hãy giả thua: chạy về phía đầm lầy để nhử chúng vào bẫy. Ở Chi Lăng, quân ta cũng giả thua để nhử quân Minh vào đầm lầy.",
+   "en": "If the enemy sees you, pretend to flee: run toward the marsh to lure them into the trap. At Chi Lang our forces also feigned retreat to draw the Ming into the marshes."
   },
   {
-   "vi": "Tướng Liễu Thăng có đoàn hộ tống. Hãy dọn đám lính trước khi đánh tướng.",
-   "en": "The commander has an escort. Clear the soldiers before you attack him."
+   "vi": "Đánh sớm thì phần sau đoàn quân sẽ quay đầu chạy thoát (cách trò chơi đơn giản hóa). Trong màn chơi, tướng Liễu Thăng đi cùng đoàn quân cuối.",
+   "en": "Strike too early and the back of the column turns round and escapes (a game simplification). In this level, Commander Liu Sheng marches with the last column."
   }
  ],
  "barks": {

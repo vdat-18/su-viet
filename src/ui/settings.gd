@@ -1,5 +1,7 @@
 extends Control
 
+const QuizPanel := preload("res://src/ui/quiz_panel.gd")
+
 var args: Dictionary = {}
 
 
@@ -32,6 +34,8 @@ func _ready() -> void:
 	vb.add_child(_slider(Loc.t("set_music"), "music", func(): Sfx.refresh_volume()))
 	vb.add_child(_slider(Loc.t("set_sfx"), "sfx", func(): pass))
 	vb.add_child(_check(Loc.t("set_voice"), "voice"))
+	# read quiz questions aloud for children who do not read fast yet (text in src/data/ui/read_aloud.json)
+	vb.add_child(_check(QuizPanel.text("set_read_aloud"), "read_aloud"))
 	vb.add_child(_check(Loc.t("set_shake"), "shake"))
 	vb.add_child(_check(Loc.t("set_assist"), "assist"))
 	vb.add_child(_check(Loc.t("set_auto_attack"), "auto_attack"))

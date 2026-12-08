@@ -5,7 +5,7 @@ tools/.cache/
 # Godot
 .godot/
 *.translation
-export_presets.cfg
+# export_presets.cfg is committed on purpose: it holds no secrets (no signing passwords)
 .import/
 build/
 exports/

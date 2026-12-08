@@ -12,8 +12,28 @@ const GREEN := Color("3f6b3a")
 const BASE_FONT := 22
 const BIG_TEXT_SCALE := 1.18
 const BIG_TEXT_LIMIT := 28
+const TITLE_SIZE := 26  # labels this large are headings
+const FONT_BODY := preload("res://assets/fonts/BeVietnamPro-Regular.ttf")
+const FONT_STRONG := preload("res://assets/fonts/BeVietnamPro-SemiBold.ttf")
+const FONT_ITALIC := preload("res://assets/fonts/BeVietnamPro-Italic.ttf")
+const FONT_TITLE := preload("res://assets/fonts/Phudu.ttf")
+const TITLE_WEIGHT := 700
+const PRESS_SCALE := 0.95
+const HOVER_SCALE := 1.03
+const ANIM_TIME := 0.1
+## Nine-patch paper frame: thick ink outline, thin vermilion rule, a turmeric lozenge in each corner.
+const FRAME_SVG := """<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96">
+<rect x="2" y="2" width="92" height="92" rx="14" fill="#f4e6c8" fill-opacity="0.97" stroke="#3b2416" stroke-width="4"/>
+<rect x="9" y="9" width="78" height="78" rx="8" fill="none" stroke="#b8321f" stroke-opacity="0.55" stroke-width="1.5"/>
+<g fill="#d9a12b" stroke="#3b2416" stroke-width="1.5">
+<path d="M9 3l6 6-6 6-6-6z"/><path d="M87 3l6 6-6 6-6-6z"/><path d="M9 81l6 6-6 6-6-6z"/><path d="M87 81l6 6-6 6-6-6z"/>
+</g></svg>"""
+const FRAME_MARGIN := 20
+const HUD_BG := Color("1c1412")  # lacquer black
 
 static var _big_btn: Dictionary = {}
+static var _frame: StyleBoxTexture
+static var _title_font: FontVariation
 
 
 static func box(bg: Color, border: Color = INK, radius: int = 12, bw: int = 3, pad: int = 12) -> StyleBoxFlat:
@@ -31,18 +51,23 @@ static func box(bg: Color, border: Color = INK, radius: int = 12, bw: int = 3, p
 
 static func make_theme() -> Theme:
 	var t := Theme.new()
+	t.default_font = FONT_BODY
 	t.default_font_size = BASE_FONT
+	for type: String in ["Button", "OptionButton", "CheckButton"]:
+		t.set_font("font", type, FONT_STRONG)
+	t.set_font("italics_font", "RichTextLabel", FONT_ITALIC)
+	t.set_font("bold_font", "RichTextLabel", FONT_STRONG)
 	t.set_color("font_color", "Label", INK)
 	t.set_color("font_color", "RichTextLabel", INK)
 	t.set_color("default_color", "RichTextLabel", INK)
 	t.set_color("font_color", "Button", INK)
 	t.set_color("font_hover_color", "Button", RED)
 	t.set_color("font_pressed_color", "Button", PAPER)
-	t.set_color("font_disabled_color", "Button", Color(INK, 0.4))
+	t.set_color("font_disabled_color", "Button", Color(INK, 0.65))
 	var bb := _button_boxes()
 	for k: String in bb:
 		t.set_stylebox(k, "Button", bb[k])
-	t.set_stylebox("panel", "PanelContainer", box(Color(PAPER, 0.96), INK, 16, 4, 18))
+	t.set_stylebox("panel", "PanelContainer", frame())
 	t.set_stylebox("normal", "LineEdit", box(Color.WHITE, INK, 8, 2, 10))
 	t.set_stylebox("focus", "LineEdit", box(Color.WHITE, RED, 8, 3, 10))
 	t.set_color("font_color", "LineEdit", INK)
@@ -54,14 +79,153 @@ static func make_theme() -> Theme:
 	return t
 
 
+## Display face for headings (variable font pinned to a bold weight).
+static func title_font() -> FontVariation:
+	if _title_font == null:
+		_title_font = FontVariation.new()
+		_title_font.base_font = FONT_TITLE
+		_title_font.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): TITLE_WEIGHT}
+	return _title_font
+
+
+static func frame() -> StyleBoxTexture:
+	if _frame == null:
+		var img := Image.new()
+		img.load_svg_from_string(FRAME_SVG)
+		_frame = StyleBoxTexture.new()
+		_frame.texture = ImageTexture.create_from_image(img)
+		_frame.set_texture_margin_all(FRAME_MARGIN)
+		_frame.content_margin_left = 18.0
+		_frame.content_margin_right = 18.0
+		_frame.content_margin_top = 11.0
+		_frame.content_margin_bottom = 11.0
+	return _frame
+
+
+## A button face raised off the paper like a carved block; `depth` 0 means pushed in.
+static func _raised(bg: Color, border: Color, depth: int = 4) -> StyleBoxFlat:
+	var s := box(bg, border, 14, 3, 16)
+	if depth > 0:
+		s.shadow_color = Color(INK, 0.45)
+		s.shadow_size = 1
+		s.shadow_offset = Vector2(0, depth)
+	return s
+
+
 static func _button_boxes() -> Dictionary:
 	return {
-		"normal": box(PAPER_DARK, INK, 14, 3, 16),
-		"hover": box(Color("f0d890"), RED, 14, 3, 16),
-		"pressed": box(RED, INK, 14, 3, 16),
-		"disabled": box(Color(PAPER_DARK, 0.5), Color(INK, 0.4), 14, 3, 16),
+		"normal": _raised(PAPER_DARK, INK),
+		"hover": _raised(Color("f0d890"), RED),
+		"pressed": _raised(RED, INK, 0),
+		"disabled": _raised(Color(PAPER_DARK, 0.6), Color(INK, 0.4), 0),
 		"focus": box(Color(0, 0, 0, 0), GOLD, 14, 4, 16),
 	}
+
+
+## The one main action of a screen: vermilion face, paper text.
+static func primary(b: Button) -> Button:
+	b.add_theme_stylebox_override("normal", _raised(RED, INK))
+	b.add_theme_stylebox_override("hover", _raised(RED.lightened(0.12), GOLD))
+	b.add_theme_stylebox_override("pressed", _raised(RED.darkened(0.15), INK, 0))
+	for k: String in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color"]:
+		b.add_theme_color_override(k, PAPER)
+	return b
+
+
+## Grow on hover, sink on press. The offset transform is visual only, so containers keep their layout.
+static func _animate(b: Button) -> void:
+	b.offset_transform_enabled = true
+	b.offset_transform_pivot_ratio = Vector2(0.5, 0.5)
+	var to := func(k: float):
+		if not b.disabled and b.is_inside_tree():
+			b.create_tween().tween_property(b, "offset_transform_scale", Vector2(k, k), ANIM_TIME)
+	b.mouse_entered.connect(to.bind(HOVER_SCALE))
+	b.mouse_exited.connect(to.bind(1.0))
+	b.button_down.connect(to.bind(PRESS_SCALE))
+	b.button_up.connect(to.bind(1.0))
+
+
+## Small glyphs for the battle HUD, drawn from polygons so they stay sharp at any scale.
+## kinds: heart, coin (old square-holed coin = merit), stake, shield (allies).
+static func icon(kind: String, size: float = 28.0) -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(size, size)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.draw.connect(func():
+		for part: Array in _icon_parts(kind):
+			var pts := PackedVector2Array()
+			for p: Vector2 in part[0]:
+				pts.append(p * size)
+			c.draw_colored_polygon(pts, part[1])
+			if part[2]:
+				pts.append(pts[0])
+				c.draw_polyline(pts, INK, maxf(1.5, size * 0.07), true))
+	return c
+
+
+## Each part: [unit-square polygon, fill colour, outlined?]
+static func _icon_parts(kind: String) -> Array:
+	match kind:
+		"heart":
+			var h := PackedVector2Array()
+			for i in 40:
+				var a := TAU * i / 40.0
+				h.append(Vector2(0.5 + 0.031 * 16.0 * pow(sin(a), 3.0),
+					0.46 - 0.031 * (13.0 * cos(a) - 5.0 * cos(2.0 * a) - 2.0 * cos(3.0 * a) - cos(4.0 * a))))
+			return [[h, Color("d8402a"), true]]
+		"coin":
+			var ring := PackedVector2Array()
+			for i in 24:
+				ring.append(Vector2(0.5, 0.5) + Vector2.from_angle(TAU * i / 24.0) * 0.44)
+			return [[ring, GOLD, true], [PackedVector2Array([Vector2(0.38, 0.38), Vector2(0.62, 0.38), Vector2(0.62, 0.62), Vector2(0.38, 0.62)]), HUD_BG, true]]
+		"stake":
+			return [[PackedVector2Array([Vector2(0.5, 0.04), Vector2(0.66, 0.34), Vector2(0.58, 0.96), Vector2(0.42, 0.96), Vector2(0.34, 0.34)]), Color("c98b4a"), true]]
+		"shield":
+			return [[PackedVector2Array([Vector2(0.1, 0.1), Vector2(0.9, 0.1), Vector2(0.9, 0.52), Vector2(0.5, 0.96), Vector2(0.1, 0.52)]), Color("5b8f6a"), true]]
+	return []
+
+
+## Dark lacquer plate behind HUD text: every colour on it reads at 4.5:1 or better.
+static func hud_plate(child: Control) -> PanelContainer:
+	var p := PanelContainer.new()
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var s := box(HUD_BG, Color(GOLD, 0.85), 12, 2, 12)
+	s.bg_color.a = 0.82
+	p.add_theme_stylebox_override("panel", s)
+	p.add_child(child)
+	return p
+
+
+## HUD readout: icon + value. Returns the box; the value Label is meta "value".
+static func hud_stat(kind: String, color: Color = PAPER, size: int = 22) -> HBoxContainer:
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 6)
+	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hb.add_child(icon(kind, size + 4.0))
+	var l := label("", size, color, HORIZONTAL_ALIGNMENT_LEFT, false)
+	l.add_theme_font_override("font", FONT_STRONG)
+	hb.add_child(l)
+	hb.set_meta("value", l)
+	return hb
+
+
+## Row of `total` stars with `got` of them filled.
+static func stars(got: int, size: float = 24.0, total: int = 3) -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(size * 1.15 * total, size)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.draw.connect(func():
+		var r := size * 0.5
+		var x := (c.size.x - size * 1.15 * total) * 0.5 + size * 0.575
+		for i in total:
+			var pts := PackedVector2Array()
+			for k in 10:
+				var rad := r if k % 2 == 0 else r * 0.46
+				pts.append(Vector2(x + i * size * 1.15, r) + Vector2.from_angle(-PI * 0.5 + k * PI / 5.0) * rad)
+			c.draw_colored_polygon(pts, GOLD if i < got else Color(INK, 0.15))
+			pts.append(pts[0])
+			c.draw_polyline(pts, INK, maxf(1.5, size * 0.06), true))
+	return c
 
 
 ## Font size honouring the "large text" accessibility option (save key big_text).
@@ -87,6 +251,7 @@ static func button(text: String, cb: Callable, min_size: Vector2 = Vector2(0, 52
 		for k: String in _big_btn:
 			b.add_theme_stylebox_override(k, _big_btn[k])
 	b.custom_minimum_size = min_size
+	_animate(b)
 	b.pressed.connect(func():
 		Sfx.play("click")
 		cb.call())
@@ -97,6 +262,8 @@ static func label(text: String, size: int = 22, color: Color = INK, align: int =
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_size_override("font_size", fs(size))
+	if size >= TITLE_SIZE:
+		l.add_theme_font_override("font", title_font())
 	l.add_theme_color_override("font_color", color)
 	l.horizontal_alignment = align as HorizontalAlignment
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wrap else TextServer.AUTOWRAP_OFF

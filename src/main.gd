@@ -15,6 +15,7 @@ const SCENES := {
 	"vocab": "res://src/ui/vocab.gd",
 	"review": "res://src/ui/review.gd",
 	"order": "res://src/ui/order_game.gd",
+	"classroom": "res://src/ui/classroom.gd",
 }
 
 var ui: Control

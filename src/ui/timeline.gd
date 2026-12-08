@@ -9,6 +9,14 @@ var _selected := ""
 
 func _ready() -> void:
 	Sfx.music("menu")
+	# In classroom mode every "back to timeline" lands on the lesson's own list instead.
+	# (Built in place: a nested Fx.goto during a scene swap would be ignored.)
+	if Save.in_class() and not bool(args.get("free", false)):
+		var cl: Control = load("res://src/ui/classroom.gd").new()
+		cl.set("args", {"mode": "class"})
+		add_child(cl)
+		UI.full(cl)
+		return
 	var content := UI.page(self, Loc.t("timeline_title"), "menu")
 	# top toolbar
 	var bar := HBoxContainer.new()
@@ -95,13 +103,14 @@ func _card(ep: Dictionary) -> Control:
 	t.custom_minimum_size = Vector2(220, 46)
 	vb.add_child(t)
 	var stars := int((Save.get_v("stars") as Dictionary).get(ep["id"], 0))
-	var st := ""
-	for i in 3:
-		st += "*" if i < stars else "-"
-	var lbl := UI.label(("[%s]" % st) if done else (Loc.t("locked") if not unlocked else Loc.t("new")), 18, UI.GREEN if done else Color(UI.INK, 0.6))
-	vb.add_child(lbl)
+	if done:
+		var row := UI.stars(stars, 22.0)
+		row.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		vb.add_child(row)
+	else:
+		vb.add_child(UI.label(Loc.t("new") if unlocked else Loc.t("locked"), 18, UI.RED if unlocked else Color(UI.INK, 0.75)))
 	if str(ep.get("status", "draft")) == "draft":
-		vb.add_child(UI.label(Loc.t("draft_tag"), 14, Color(UI.INK, 0.5)))
+		vb.add_child(UI.label(Loc.t("draft_tag"), 14, Color(UI.INK, 0.75)))
 	var b := Button.new()
 	b.flat = true
 	b.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -136,7 +145,7 @@ func _select(ep: Dictionary) -> void:
 	btns.add_theme_constant_override("separation", 6)
 	vb.add_child(btns)
 	if unlocked:
-		btns.add_child(UI.button(Loc.t("btn_story_play"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "run"}), Vector2(190, 50)))
+		btns.add_child(UI.primary(UI.button(Loc.t("btn_story_play"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "run"}), Vector2(190, 50))))
 		btns.add_child(UI.button(Loc.t("btn_skip_story"), func(): Fx.goto("run", {"episode": ep["id"]}), Vector2(140, 50)))
 		btns.add_child(UI.button(Loc.t("btn_watch"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "watch"}), Vector2(150, 50)))
 	else:
@@ -144,7 +153,7 @@ func _select(ep: Dictionary) -> void:
 	# settings: weapon and heat
 	var opts := HBoxContainer.new()
 	opts.add_theme_constant_override("separation", 6)
-	btns.add_child(opts)
+	vb.add_child(opts)
 	var ob := OptionButton.new()
 	ob.tooltip_text = Loc.t("weapon")
 	var unlocks: Array = Save.get_v("unlocks", ["cung"])

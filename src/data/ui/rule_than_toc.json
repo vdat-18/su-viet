@@ -1,0 +1,59 @@
+{
+ "tt_intro": {
+  "vi": "Hành quân thần tốc! Hãy hạ lần lượt từng đồn trên đường lên Thăng Long. Đến mỗi đồn trước khi hết giờ thì địch chưa kịp có thêm quân (luật chơi).",
+  "en": "Lightning march! Take the forts on the road to Thang Long one after another. Reach each fort before the clock runs out and the enemy has no time to bring more troops (game rule)."
+ },
+ "tt_intro_history": {
+  "vi": "Ngoài đời, quân Tây Sơn đi từ Tam Điệp (đêm 30 Tết) đến Thăng Long (mùng 5 Tết) chỉ trong khoảng 5 ngày.",
+  "en": "In real history the Tay Son army went from Tam Diep (night of 30 Tet) to Thang Long (5th of Tet) in only about 5 days."
+ },
+ "tt_leg": {
+  "vi": "Tiến về đồn %s! Hãy đến nơi trong %d giây.",
+  "en": "March on the %s fort! Get there within %d seconds."
+ },
+ "tt_leg_nh": {
+  "vi": "Đồn Ngọc Hồi có chông sắt. Vùng chông làm em đi chậm, hãy đi theo đường lớn.",
+  "en": "The Ngoc Hoi fort had iron spikes. The spike fields slow you down, so keep to the main road."
+ },
+ "tt_on_time": {
+  "vi": "Đến kịp! Quân trong đồn chưa dàn trận xong (luật chơi). Đánh ngay!",
+  "en": "Just in time! The garrison is not ready yet (game rule). Attack now!"
+ },
+ "tt_late": {
+  "vi": "Chậm rồi! Đồn %s đã kịp gọi thêm quân (luật chơi). Cứ đánh tiếp, em vẫn thắng được!",
+  "en": "Too slow! The %s fort called in more troops (game rule). Keep fighting, you can still win!"
+ },
+ "tt_taken_gk": {
+  "vi": "Đã hạ đồn Gián Khẩu! Sử chép: trên đường đến Hà Hồi, quân Tây Sơn hạ các đồn Gián Khẩu, Nguyệt Quyết, Nhật Tảo (trong game gộp thành một đồn).",
+  "en": "Gian Khau is taken! History says: on the way to Ha Hoi the Tay Son took the forts of Gian Khau, Nguyet Quyet and Nhat Tao (merged into one fort in the game)."
+ },
+ "tt_taken_hh": {
+  "vi": "Đã hạ đồn Hà Hồi! Sử chép: mùng 3 Tết, quân Thanh ở đây đầu hàng hoặc tan rã. Hà Hồi cách Thăng Long khoảng 20 km.",
+  "en": "Ha Hoi is taken! History says: on the 3rd of Tet the Qing garrison there surrendered or scattered. Ha Hoi is about 20 km from Thang Long."
+ },
+ "tt_taken_nh": {
+  "vi": "Đồn Ngọc Hồi đã vỡ! Sử chép: mùng 5 Tết (30/1/1789) quân Tây Sơn phá đồn Ngọc Hồi, chiều hôm đó Quang Trung vào Thăng Long.",
+  "en": "The Ngoc Hoi fort is broken! History says: on the 5th of Tet (30 January 1789) the Tay Son broke the Ngoc Hoi fort, and that afternoon Quang Trung entered Thang Long."
+ },
+ "tt_speed": {
+  "vi": "Tốc độ hành quân: đến kịp %d/%d đồn. %s +%d công trạng.",
+  "en": "March speed: on time at %d of %d forts. %s +%d merit."
+ },
+ "tt_grade_3": {"vi": "Thần tốc!", "en": "Lightning fast!"},
+ "tt_grade_2": {"vi": "Khá nhanh!", "en": "Quite fast!"},
+ "tt_grade_1": {"vi": "Lần sau đi nhanh hơn nhé!", "en": "Try to march faster next time!"},
+ "tt_hud_leg": {"vi": "Thần tốc: đồn %d/%d %s", "en": "Lightning march: fort %d/%d %s"},
+ "tt_hud_clock": {"vi": "Còn %d giây để đến đồn", "en": "%d s left to reach the fort"},
+ "tt_hud_arrived": {"vi": "Đã đến! Hạ hết quân trong đồn", "en": "You are there! Defeat the garrison"},
+ "tt_hud_late": {"vi": "Đến muộn: địch có thêm quân", "en": "Late: enemy reinforcements"},
+ "tt_hud_ontime": {"vi": "đến kịp: %d", "en": "on time: %d"},
+ "tt_name_td": {"vi": "Tam Điệp", "en": "Tam Diep"},
+ "tt_name_gk": {"vi": "Gián Khẩu", "en": "Gian Khau"},
+ "tt_name_hh": {"vi": "Hà Hồi", "en": "Ha Hoi"},
+ "tt_name_nh": {"vi": "Ngọc Hồi", "en": "Ngoc Hoi"},
+ "tt_name_tl": {"vi": "Thăng Long", "en": "Thang Long"},
+ "tt_date_td": {"vi": "đêm 30 Tết", "en": "night of 30 Tet"},
+ "tt_date_hh": {"vi": "mùng 3 Tết", "en": "3rd of Tet"},
+ "tt_date_nh": {"vi": "mùng 5 Tết", "en": "5th of Tet"},
+ "tt_date_tl": {"vi": "chiều mùng 5 Tết", "en": "afternoon, 5th of Tet"}
+}
