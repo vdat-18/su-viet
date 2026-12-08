@@ -1,0 +1,198 @@
+{
+ "_doc": "Battlefield terrain per episode, read by src/game/terrain.gd. All numbers are fractions of the world size: x and w of the width, y and h of the height; r (radius), line width w on 'pts' features and wall thickness t are fractions of the world HEIGHT. x,y is always the CENTRE. Zones (no collision): forest, reeds, grass (cover + hide), marsh, river, sandbar, stakes (slow), trench (cover 0.6), road (fast) - either an ellipse {x,y,w,h} / circle {x,y,r} or a band {pts:[[x,y],...], w}. Solids: rock, hut, tree {x,y,r}; rocks {x,y,w,h,n} (random group); wall, palisade, rampart as {pts:[[x,y],...]} or {arc:[cx,cy,rx,ry,deg0,deg1], gaps:[[deg0,deg1],...]} (0 deg = right, 90 = down) or a rectangle {x,y,w,h}. entries = where enemy groups come in, start = hero start, target = suggested spot for the defended object. Episodes not listed get a seeded preset (land_boss / land_defend / water / water_calm); an entry may also be just {\"preset\": \"...\"}. Features are only terrain: they make no historical claim beyond what the episode text says.",
+
+ "ep02_aduongvuong": {
+  "_why": "Co Loa: the codex describes several earth walls (outer, middle, inner). The painted palisade ring is the outer wall; we add middle and inner earth ramparts with gates, and the stake barriers painted in the art.",
+  "start": [0.565, 0.5],
+  "target": [0.5, 0.5],
+  "entries": [[0.5, 0.07], [0.05, 0.45], [0.95, 0.56]],
+  "features": [
+   {"type": "river", "pts": [[0.06, 0.18], [0.035, 0.5], [0.06, 0.82]], "w": 0.09},
+   {"type": "river", "pts": [[0.94, 0.18], [0.965, 0.5], [0.94, 0.82]], "w": 0.09},
+   {"type": "rampart", "arc": [0.5, 0.5, 0.27, 0.3, 205, 335], "gaps": [[257, 283]]},
+   {"type": "rampart", "arc": [0.5, 0.5, 0.27, 0.3, 25, 155], "gaps": [[77, 103]]},
+   {"type": "rampart", "arc": [0.5, 0.5, 0.115, 0.165, 0, 360], "gaps": [[68, 112], [158, 202], [308, 352]]},
+   {"type": "stakes", "x": 0.28, "y": 0.33, "w": 0.09, "h": 0.1},
+   {"type": "stakes", "x": 0.72, "y": 0.33, "w": 0.09, "h": 0.1},
+   {"type": "stakes", "x": 0.27, "y": 0.66, "w": 0.09, "h": 0.1},
+   {"type": "stakes", "x": 0.73, "y": 0.66, "w": 0.09, "h": 0.1},
+   {"type": "grass", "x": 0.2, "y": 0.5, "w": 0.07, "h": 0.14},
+   {"type": "grass", "x": 0.8, "y": 0.47, "w": 0.07, "h": 0.14},
+   {"type": "rock", "x": 0.36, "y": 0.5, "r": 0.028},
+   {"type": "rock", "x": 0.64, "y": 0.5, "r": 0.028}
+  ]
+ },
+
+ "ep04_haibatrung": {
+  "_why": "Rebels march on the Han strongholds: a palisaded stronghold by the river (painted on the right), bamboo groves on the rebels' side, a river to wade, and a rock gap on the road.",
+  "start": [0.14, 0.42],
+  "entries": [[0.66, 0.5], [0.97, 0.28], [0.97, 0.72]],
+  "features": [
+   {"type": "forest", "x": 0.07, "y": 0.2, "w": 0.16, "h": 0.34},
+   {"type": "forest", "x": 0.08, "y": 0.84, "w": 0.18, "h": 0.3},
+   {"type": "river", "pts": [[0.9, 0.0], [0.89, 0.15], [0.91, 0.3], [0.85, 0.48], [0.82, 0.6], [0.82, 0.75], [0.77, 0.9], [0.72, 1.0]], "w": 0.13},
+   {"type": "reeds", "x": 0.84, "y": 0.24, "w": 0.06, "h": 0.12},
+   {"type": "reeds", "x": 0.93, "y": 0.62, "w": 0.08, "h": 0.14},
+   {"type": "reeds", "x": 0.74, "y": 0.84, "w": 0.07, "h": 0.12},
+   {"type": "palisade", "arc": [0.64, 0.5, 0.1, 0.2, 0, 360], "gaps": [[160, 200], [290, 322], [36, 68]]},
+   {"type": "road", "pts": [[0.54, 0.5], [0.42, 0.47], [0.25, 0.5], [0.0, 0.46]], "w": 0.06},
+   {"type": "rock", "x": 0.42, "y": 0.36, "r": 0.035},
+   {"type": "rock", "x": 0.425, "y": 0.29, "r": 0.04},
+   {"type": "rock", "x": 0.42, "y": 0.585, "r": 0.035},
+   {"type": "rock", "x": 0.415, "y": 0.655, "r": 0.04},
+   {"type": "rock", "x": 0.27, "y": 0.18, "r": 0.03},
+   {"type": "rock", "x": 0.13, "y": 0.58, "r": 0.035},
+   {"type": "rock", "x": 0.645, "y": 0.81, "r": 0.028},
+   {"type": "rock", "x": 0.21, "y": 0.9, "r": 0.03},
+   {"type": "rock", "x": 0.75, "y": 0.16, "r": 0.03},
+   {"type": "grass", "x": 0.3, "y": 0.27, "w": 0.1, "h": 0.12},
+   {"type": "grass", "x": 0.3, "y": 0.75, "w": 0.12, "h": 0.12},
+   {"type": "marsh", "x": 0.57, "y": 0.88, "w": 0.13, "h": 0.12}
+  ]
+ },
+
+ "ep05_batrieu": {
+  "_why": "The objective says 'make your way through the misty forest': forest patches and the two big painted banyans, the painted stream and rocks.",
+  "start": [0.12, 0.44],
+  "entries": [[0.97, 0.58], [0.6, 0.04], [0.97, 0.92]],
+  "features": [
+   {"type": "forest", "x": 0.17, "y": 0.15, "w": 0.34, "h": 0.28},
+   {"type": "forest", "x": 0.86, "y": 0.75, "w": 0.28, "h": 0.4},
+   {"type": "forest", "x": 0.44, "y": 0.7, "w": 0.16, "h": 0.2},
+   {"type": "forest", "x": 0.6, "y": 0.33, "w": 0.12, "h": 0.15},
+   {"type": "tree", "x": 0.15, "y": 0.15, "r": 0.045},
+   {"type": "tree", "x": 0.88, "y": 0.74, "r": 0.045},
+   {"type": "river", "pts": [[0.6, 0.06], [0.7, 0.12], [0.78, 0.2], [0.86, 0.32], [1.0, 0.4]], "w": 0.07},
+   {"type": "road", "pts": [[1.0, 0.58], [0.75, 0.52], [0.5, 0.5], [0.25, 0.55], [0.0, 0.5]], "w": 0.06},
+   {"type": "rock", "x": 0.555, "y": 0.14, "r": 0.045},
+   {"type": "rock", "x": 0.72, "y": 0.25, "r": 0.028},
+   {"type": "rock", "x": 0.07, "y": 0.63, "r": 0.045},
+   {"type": "rock", "x": 0.27, "y": 0.86, "r": 0.05},
+   {"type": "rock", "x": 0.35, "y": 0.93, "r": 0.035},
+   {"type": "marsh", "x": 0.3, "y": 0.4, "w": 0.12, "h": 0.14},
+   {"type": "grass", "x": 0.67, "y": 0.66, "w": 0.1, "h": 0.12},
+   {"type": "grass", "x": 0.42, "y": 0.28, "w": 0.09, "h": 0.12}
+  ]
+ },
+
+ "ep14_lythaito1010": {
+  "_why": "Hold the Dai La riverbank: enemies land from the river (painted water and jetty at the top), the painted citadel wall at the bottom is solid with its gate open, reeds on the bank.",
+  "start": [0.3, 0.55],
+  "entries": [[0.68, 0.08], [0.3, 0.06], [0.97, 0.3]],
+  "features": [
+   {"type": "river", "pts": [[0.0, 0.08], [0.3, 0.1], [0.6, 0.12], [1.0, 0.1]], "w": 0.2},
+   {"type": "reeds", "x": 0.13, "y": 0.17, "w": 0.24, "h": 0.1},
+   {"type": "reeds", "x": 0.9, "y": 0.24, "w": 0.17, "h": 0.12},
+   {"type": "reeds", "x": 0.55, "y": 0.21, "w": 0.08, "h": 0.06},
+   {"type": "wall", "pts": [[0.0, 0.68], [0.215, 0.865], [0.44, 0.865]]},
+   {"type": "wall", "pts": [[0.56, 0.865], [0.785, 0.865], [1.0, 0.68]]},
+   {"type": "road", "pts": [[0.5, 1.0], [0.5, 0.7], [0.6, 0.42], [0.66, 0.2]], "w": 0.06},
+   {"type": "palisade", "pts": [[0.2, 0.4], [0.3, 0.4]]},
+   {"type": "palisade", "pts": [[0.7, 0.44], [0.82, 0.44]]},
+   {"type": "hut", "x": 0.4, "y": 0.3, "r": 0.03},
+   {"type": "hut", "x": 0.8, "y": 0.6, "r": 0.03},
+   {"type": "rock", "x": 0.18, "y": 0.28, "r": 0.022},
+   {"type": "rock", "x": 0.9, "y": 0.37, "r": 0.022},
+   {"type": "forest", "x": 0.95, "y": 0.47, "w": 0.1, "h": 0.16},
+   {"type": "grass", "x": 0.36, "y": 0.66, "w": 0.1, "h": 0.1}
+  ]
+ },
+
+ "ep16_diephong_mongnguyen": {
+  "_why": "Hold the capital region; Lua comes from a riverside village and knows the shortcuts through the fields: village huts, paddy fields (marsh), the painted stream with a ford, and a rocky gap on the road.",
+  "start": [0.22, 0.5],
+  "entries": [[0.97, 0.48], [0.85, 0.05], [0.8, 0.95]],
+  "features": [
+   {"type": "river", "pts": [[0.56, 0.17], [0.555, 0.3], [0.56, 0.47], [0.52, 0.62], [0.47, 0.79], [0.44, 0.97]], "w": 0.07},
+   {"type": "road", "pts": [[1.0, 0.48], [0.7, 0.47], [0.53, 0.5], [0.3, 0.52], [0.0, 0.5]], "w": 0.06},
+   {"type": "hut", "x": 0.12, "y": 0.31, "r": 0.03},
+   {"type": "hut", "x": 0.2, "y": 0.3, "r": 0.03},
+   {"type": "hut", "x": 0.28, "y": 0.35, "r": 0.028},
+   {"type": "hut", "x": 0.1, "y": 0.7, "r": 0.03},
+   {"type": "hut", "x": 0.19, "y": 0.72, "r": 0.03},
+   {"type": "marsh", "x": 0.33, "y": 0.72, "w": 0.13, "h": 0.14},
+   {"type": "marsh", "x": 0.72, "y": 0.65, "w": 0.12, "h": 0.1},
+   {"type": "reeds", "x": 0.6, "y": 0.3, "w": 0.05, "h": 0.14},
+   {"type": "reeds", "x": 0.5, "y": 0.62, "w": 0.05, "h": 0.12},
+   {"type": "forest", "x": 0.73, "y": 0.25, "w": 0.18, "h": 0.2},
+   {"type": "forest", "x": 0.24, "y": 0.16, "w": 0.14, "h": 0.13},
+   {"type": "rock", "x": 0.37, "y": 0.31, "r": 0.045},
+   {"type": "rock", "x": 0.63, "y": 0.38, "r": 0.04},
+   {"type": "rock", "x": 0.44, "y": 0.66, "r": 0.04},
+   {"type": "rock", "x": 0.93, "y": 0.68, "r": 0.05},
+   {"type": "rock", "x": 0.82, "y": 0.37, "r": 0.04},
+   {"type": "rock", "x": 0.83, "y": 0.29, "r": 0.04},
+   {"type": "rock", "x": 0.82, "y": 0.6, "r": 0.04},
+   {"type": "rock", "x": 0.81, "y": 0.68, "r": 0.04}
+  ]
+ },
+
+ "ep18_lamson1418": {
+  "_why": "Ambush the relief column at Chi Lang Pass: the codex says our side feigned retreat and drew cavalry into marshes. A rocky pass mouth on the road (170 px gap), forest on both flanks to hide in, and marsh at the west end of the pass.",
+  "start": [0.12, 0.33],
+  "entries": [[0.97, 0.5], [0.97, 0.43], [0.88, 0.05]],
+  "features": [
+   {"type": "road", "pts": [[1.0, 0.5], [0.8, 0.5], [0.6, 0.5], [0.42, 0.52], [0.34, 0.56]], "w": 0.07},
+   {"type": "river", "pts": [[0.6, 0.06], [0.7, 0.12], [0.78, 0.2], [0.86, 0.32], [1.0, 0.38]], "w": 0.07},
+   {"type": "rock", "x": 0.66, "y": 0.385, "r": 0.045},
+   {"type": "rock", "x": 0.645, "y": 0.3, "r": 0.05},
+   {"type": "rock", "x": 0.665, "y": 0.215, "r": 0.045},
+   {"type": "rock", "x": 0.66, "y": 0.615, "r": 0.045},
+   {"type": "rock", "x": 0.675, "y": 0.7, "r": 0.05},
+   {"type": "rock", "x": 0.655, "y": 0.785, "r": 0.045},
+   {"type": "forest", "x": 0.47, "y": 0.31, "w": 0.2, "h": 0.16},
+   {"type": "forest", "x": 0.47, "y": 0.72, "w": 0.22, "h": 0.17},
+   {"type": "forest", "x": 0.15, "y": 0.11, "w": 0.28, "h": 0.2},
+   {"type": "forest", "x": 0.87, "y": 0.79, "w": 0.24, "h": 0.32},
+   {"type": "tree", "x": 0.88, "y": 0.78, "r": 0.04},
+   {"type": "marsh", "x": 0.26, "y": 0.6, "w": 0.15, "h": 0.22},
+   {"type": "grass", "x": 0.12, "y": 0.76, "w": 0.12, "h": 0.14},
+   {"type": "rock", "x": 0.555, "y": 0.13, "r": 0.04},
+   {"type": "rock", "x": 0.07, "y": 0.6, "r": 0.04},
+   {"type": "rock", "x": 0.27, "y": 0.88, "r": 0.045}
+  ]
+ },
+
+ "ep21_quangtrung1789": {
+  "_why": "Break the Ngoc Hoi fort: the codex says the fort had spikes; the painted palisade ring is the fort, with an inner earth rampart and barracks around the commander, and spike fields before it.",
+  "start": [0.42, 0.74],
+  "entries": [[0.73, 0.42], [0.97, 0.5], [0.3, 0.05]],
+  "features": [
+   {"type": "rampart", "arc": [0.72, 0.4, 0.14, 0.22, 0, 360], "gaps": [[148, 186], [78, 112], [252, 290]]},
+   {"type": "hut", "x": 0.69, "y": 0.33, "r": 0.03},
+   {"type": "hut", "x": 0.8, "y": 0.5, "r": 0.028},
+   {"type": "stakes", "x": 0.47, "y": 0.44, "w": 0.12, "h": 0.17},
+   {"type": "stakes", "x": 0.62, "y": 0.75, "w": 0.12, "h": 0.1},
+   {"type": "road", "pts": [[0.5, 1.0], [0.5, 0.86], [0.62, 0.7], [0.72, 0.63]], "w": 0.06},
+   {"type": "rock", "x": 0.215, "y": 0.245, "r": 0.03},
+   {"type": "rock", "x": 0.83, "y": 0.33, "r": 0.03},
+   {"type": "rock", "x": 0.14, "y": 0.6, "r": 0.035},
+   {"type": "rock", "x": 0.82, "y": 0.7, "r": 0.025},
+   {"type": "grass", "x": 0.24, "y": 0.47, "w": 0.12, "h": 0.14},
+   {"type": "grass", "x": 0.33, "y": 0.25, "w": 0.1, "h": 0.1}
+  ]
+ },
+
+ "ep25_dienbienphu1954": {
+  "_why": "The intro says soldiers dug trenches around the base and the goal is the Hill A1 strongpoint: a valley between hills (painted), approach trenches with cover, a porters' road, and an earthwork ring on Hill A1.",
+  "start": [0.1, 0.55],
+  "entries": [[0.83, 0.42], [0.97, 0.64], [0.72, 0.05]],
+  "features": [
+   {"type": "river", "pts": [[0.56, 0.17], [0.555, 0.3], [0.56, 0.47], [0.52, 0.62], [0.47, 0.79], [0.44, 0.97]], "w": 0.07},
+   {"type": "road", "pts": [[0.0, 0.56], [0.2, 0.55], [0.4, 0.52], [0.53, 0.49], [0.66, 0.5]], "w": 0.06},
+   {"type": "trench", "pts": [[0.06, 0.67], [0.2, 0.67], [0.32, 0.63], [0.44, 0.62]], "w": 0.045},
+   {"type": "trench", "pts": [[0.58, 0.63], [0.66, 0.61], [0.7, 0.52]], "w": 0.045},
+   {"type": "trench", "pts": [[0.6, 0.33], [0.66, 0.26], [0.72, 0.24]], "w": 0.04},
+   {"type": "rampart", "arc": [0.83, 0.42, 0.08, 0.14, 0, 360], "gaps": [[160, 200], [70, 110]]},
+   {"type": "rock", "x": 0.855, "y": 0.36, "r": 0.022},
+   {"type": "rock", "x": 0.37, "y": 0.31, "r": 0.045},
+   {"type": "rock", "x": 0.25, "y": 0.27, "r": 0.04},
+   {"type": "rock", "x": 0.93, "y": 0.72, "r": 0.05},
+   {"type": "rock", "x": 0.62, "y": 0.4, "r": 0.03},
+   {"type": "forest", "x": 0.14, "y": 0.22, "w": 0.18, "h": 0.17},
+   {"type": "forest", "x": 0.7, "y": 0.82, "w": 0.2, "h": 0.18},
+   {"type": "grass", "x": 0.3, "y": 0.8, "w": 0.12, "h": 0.1},
+   {"type": "marsh", "x": 0.62, "y": 0.73, "w": 0.09, "h": 0.07}
+  ]
+ }
+}

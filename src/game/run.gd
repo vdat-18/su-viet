@@ -36,7 +36,7 @@ var army = null               # army.gd: allied troops the player commands (foll
 var terrain = null            # terrain.gd: forests, marsh, walls, chokepoints
 var squads = null             # squads.gd: enemy squads, officers, morale and rout
 var group_id := 0
-var _wave_size := 0
+var _announced := false
 var ambush_cd := 0.0
 var hud_cmd: Array = []
 var hud_allies: Label
@@ -177,7 +177,7 @@ class Minimap extends Control:
 				if is_instance_valid(a):
 					draw_circle(a.position * k, 2.5, Color(0.15, 0.6, 0.2))
 		for e in run.enemies:
-			if is_instance_valid(e):
+			if is_instance_valid(e) and not (run.fog and e.fog_alpha < 0.5):
 				draw_circle(e.position * k, 6.0 if e.is_boss else 3.0, Color(0.8, 0.1, 0.08))
 		draw_circle(run.player.position * k, 4.5, Color(0.95, 0.75, 0.1))
 		draw_arc(run.player.position * k, 4.5, 0.0, TAU, 12, Color(0.2, 0.1, 0.05), 1.5)
@@ -240,7 +240,7 @@ func _ready() -> void:
 	_make_player()
 	if defend:
 		_make_target()
-	army = _module("res://src/game/army.gd")
+	army = _module("res://src/game/army.gd") if not tide_mode else null  # the tide levels are tuned around a lone lure boat
 	if army:
 		army.set("run", self)
 		add_child(army)
@@ -271,6 +271,13 @@ func _module(path: String):
 	if scr == null or not scr.can_instantiate():
 		return null
 	return scr.new()
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch and event.pressed and event.index > 0:
+		for b in hud_cmd:
+			if (b as Button).get_global_rect().has_point(event.position):
+				_command(str(b.get_meta("cmd")))
 
 
 func _setup_inputs() -> void:
@@ -340,6 +347,8 @@ func _make_target() -> void:
 	if terrain and terrain.player_start() != Vector2.ZERO:
 		target.position = terrain.player_start() + Vector2(-150, 0)
 		target.position.x = maxf(target.position.x, 90.0)
+	if terrain and terrain.target_start() != Vector2.ZERO:
+		target.position = terrain.target_start()
 	target.heading = -PI * 0.5
 	layer_units.add_child(target)
 
@@ -484,7 +493,7 @@ func _queue_wave() -> void:
 		for i in n:
 			wave_queue.append(k)
 	wave_queue.shuffle()
-	_wave_size = wave_queue.size()
+	_announced = false
 	if boss_cycle and not boss_spawned:
 		wave_queue.push_front("boss")
 		var esc: Dictionary = mode.get("boss", {}).get("escort", {})
@@ -625,15 +634,16 @@ func _update_phase(delta: float) -> void:
 		if wave_queue.size() > 0:
 			spawn_timer -= delta
 			if spawn_timer <= 0.0:
-				if tide_mode or wave_queue[0] == "boss":
+				if tide_mode or line_rule or wave_queue[0] == "boss":
 					group_id += 1
 					_spawn(wave_queue.pop_front())
-					spawn_timer = 0.9 if tide_mode else 1.6
+					spawn_timer = 0.9 if tide_mode else (1.1 if line_rule else 1.6)
 				else:
 					# a squad marches in together from one entry point
 					group_id += 1
 					var at := _entry_point()
-					if wave_queue.size() == _wave_size and not bot:
+					if not _announced and not bot:
+						_announced = true
 						_announce_entry(at)
 					var n := mini(wave_queue.size(), randi_range(3, 5))
 					for i in n:
@@ -755,7 +765,8 @@ func _update_player(delta: float) -> void:
 	if player.vel.length() > 20.0:
 		player.heading = lerp_angle(player.heading, player.vel.angle(), clampf(delta * 12.0, 0.0, 1.0))
 	# attack
-	var attacking: bool = (bot and enemies.size() > 0 and not (bot_passive and phase != "ebb")) or Input.is_action_pressed("attack") or (touch != null and touch.get("attack_down") == true)
+	var mouse_atk := Input.is_action_pressed("attack") and not (get_viewport().gui_get_hovered_control() is Button)
+	var attacking: bool = (bot and enemies.size() > 0 and not (bot_passive and phase != "ebb")) or mouse_atk or (touch != null and touch.get("attack_down") == true)
 	if auto_attack and not attacking and tut != 1:
 		var ne := _nearest_enemy(player.position)
 		attacking = ne != null and ne.position.distance_to(player.position) < (150.0 if WEAPONS[weapon]["melee"] else 460.0)
@@ -782,17 +793,24 @@ func _player_attack() -> void:
 		Sfx.play("swing")
 		var r := 105.0 * float(mods["melee_r"])
 		var hit_any := false
+		var amb_swing := false
+		for e in enemies:
+			var rr: Vector2 = e.position - player.position
+			if rr.length() < r + e.radius and absf(angle_difference(dir.angle(), rr.angle())) < deg_to_rad(80.0):
+				amb_swing = _can_ambush()
+				break
 		for e in enemies.duplicate():
 			var rel: Vector2 = e.position - player.position
 			if rel.length() < r + e.radius and absf(angle_difference(dir.angle(), rel.angle())) < deg_to_rad(80.0):
 				var resist := 0.35 if e.kind == "heavy" or e.is_boss else 1.0
 				e.knock = rel.normalized() * 380.0 * resist
-				_damage_enemy(e, float(w["dmg"]) * float(mods["dmg"]))
+				_damage_enemy(e, float(w["dmg"]) * float(mods["dmg"]), false, amb_swing)
 				hit_any = true
 		if hit_any:
 			Fx.hitstop(0.035)
 	else:
 		Sfx.play("shoot", 0.7, 1.0 if weapon == "cung" else 0.8)
+		var amb_shot := _can_ambush()
 		var n := 1 + int(mods["multishot"])
 		var spread := deg_to_rad(9.0)
 		for i in n:
@@ -802,6 +820,8 @@ func _player_attack() -> void:
 			p.position = player.position + dir * 26.0
 			p.vel = dir.rotated(off) * float(w["speed"])
 			p.dmg = float(w["dmg"]) * float(mods["dmg"])
+			if amb_shot:
+				p.set_meta("amb", true)
 			p.life = float(w["life"])
 			p.pierce = int(w["pierce"]) + int(mods["pierce"])
 			p.length = 34.0 if weapon == "cung" else 52.0
@@ -841,7 +861,9 @@ func _place_stake() -> void:
 
 func _clamp_to_water(u: Unit) -> void:
 	if land:
-		var out := 60.0 if (u.team == 1 and (u.spawn_t > 0.0 or (squads and squads.is_routing(u)))) else 0.0
+		if u.team == 1 and not u.has_meta("entered") and u.position.x > 30.0 and u.position.x < WW - 30.0 and u.position.y > 40.0 and u.position.y < WH - 40.0:
+			u.set_meta("entered", true)
+		var out := 60.0 if (u.team == 1 and (not u.has_meta("entered") or (squads and squads.is_routing(u)))) else 0.0
 		u.position.x = clampf(u.position.x, 30.0 - out, WW - 30.0 + out)
 		u.position.y = clampf(u.position.y, 40.0 - out, WH - 40.0 + out)
 		return
@@ -993,10 +1015,12 @@ func _update_enemies(delta: float) -> void:
 			e.fog_alpha = clampf(1.15 - (d - 260.0) / 160.0, 0.05, 1.0)
 		var goal := _goal_for(e)
 		var routing: bool = squads != null and squads.is_routing(e)
-		var unseen: bool = terrain != null and goal == player and terrain.hidden(player.position) and e.position.distance_to(player.position) > 240.0
+		var unseen: bool = terrain != null and (WW > W or WH > H) and goal == player and terrain.is_hidden(player.position) and e.position.distance_to(player.position) > 240.0
 		var to: Vector2 = goal.position - e.position
 		var dist := to.length()
 		var dir := to / maxf(dist, 0.001)
+		if terrain and (WW > W or WH > H) and dist > 90.0 and not e.is_boss:
+			dir = terrain.path_dir(e.position, goal.position)  # go round walls through their gates
 		var desired := Vector2.ZERO
 		if e.is_stuck():
 			e.stuck_t -= delta
@@ -1061,7 +1085,7 @@ func _update_enemies(delta: float) -> void:
 		if routing and (e.position.x < 0.0 or e.position.y < 0.0 or e.position.x > WW or e.position.y > WH or (not land and e.position.x > WW - 40.0)):
 			_rout(e)
 			continue
-		if line_rule and not e.is_boss and e.position.y > LINE_Y:
+		if line_rule and not e.is_boss and not routing and e.position.y > LINE_Y:
 			_breach(e)
 			continue
 		if routing:
@@ -1181,7 +1205,8 @@ func _update_projs(delta: float) -> void:
 					p.hit_ids.append(e.get_instance_id())
 					if not e.is_boss:
 						e.knock += p.vel.normalized() * (60.0 if e.kind == "heavy" else 150.0)
-					_damage_enemy(e, p.dmg, bool(p.get_meta("ally", false)))
+					_damage_enemy(e, p.dmg, bool(p.get_meta("ally", false)), bool(p.get_meta("amb", false)))
+					p.set_meta("amb", false)
 					if p.pierce <= 0:
 						p.life = 0.0
 						break
@@ -1199,13 +1224,22 @@ func _update_projs(delta: float) -> void:
 				p.life = 0.0
 
 
-func _damage_enemy(e: Unit, dmg: float, from_ally := false) -> void:
+func _can_ambush() -> bool:
+	# hero hidden in forest/reeds on a big battlefield; one ambush every 3 s
+	if terrain == null or ambush_cd > 0.0 or not (WW > W or WH > H):
+		return false
+	if not terrain.is_hidden(player.position):
+		return false
+	ambush_cd = 3.0
+	return true
+
+
+func _damage_enemy(e: Unit, dmg: float, from_ally := false, amb := false) -> void:
 	if not is_instance_valid(e) or e.hp <= 0.0:
 		return
 	var d := dmg * (1.5 if e.is_stuck() else 1.0)
-	if not from_ally and terrain and ambush_cd <= 0.0 and terrain.hidden(player.position):
-		# striking from cover: the enemy did not see it coming
-		ambush_cd = 3.0
+	if amb:
+		# struck from cover: the enemy did not see it coming
 		d *= 2.0
 		_float_text(e.position + Vector2(-40, -e.radius - 30), Loc.t("ambush"), UI.GOLD)
 		Fx.hitstop(0.06)
@@ -1216,12 +1250,13 @@ func _damage_enemy(e: Unit, dmg: float, from_ally := false) -> void:
 	e.flash = 1.0
 	if not from_ally:
 		_add_combo()
-	Sfx.play("hit", 0.7)
-	Fx.shake(2.0 if not e.is_boss else 1.5)
+	if not from_ally:
+		Sfx.play("hit", 0.7)
+		Fx.shake(2.0 if not e.is_boss else 1.5)
 	_float_text(e.position + Vector2(randf_range(-10, 10), -e.radius), str(int(d)), UI.PAPER if not e.is_stuck() else UI.GOLD)
 	_particle(e.position, Color(1.0, 0.95, 0.8, 0.9), 3)
 	if e.hp <= 0.0:
-		_kill(e)
+		_kill(e, from_ally)
 
 
 func _add_combo() -> void:
@@ -1234,14 +1269,15 @@ func _add_combo() -> void:
 		Sfx.play("upgrade", 0.6, 1.3)
 
 
-func _kill(e: Unit) -> void:
+func _kill(e: Unit, from_ally := false) -> void:
 	kills += 1
 	if e.kind == "heavy" and randf() < 0.35:
 		_drop_scroll(e.position)
 	var m := int(round(float(e.merit) * float(mods["merit_mul"]) * (1.0 + 0.3 * heat)))
 	run_merit += m
-	Fx.hitstop(0.06 if not e.is_boss else 0.25)
-	Fx.shake(5.0 if not e.is_boss else 16.0)
+	if not from_ally or e.is_boss:
+		Fx.hitstop(0.06 if not e.is_boss else 0.25)
+		Fx.shake(5.0 if not e.is_boss else 16.0)
 	Sfx.play("boom" if e.kind != "light" else "splash", 0.8)
 	_particle(e.position, Color(0.8, 0.9, 1.0, 0.9), 14)
 	_particle(e.position, Color(0.6, 0.4, 0.2, 0.9), 8)
@@ -1398,6 +1434,9 @@ func _draw() -> void:
 	var bg := Fx.tex(bgname)
 	if bg and WW <= W and WH <= H:
 		draw_texture_rect(bg, Rect2(0, 0, W, H), false)
+	elif bg and absf(WW / WH - W / H) < 0.01:
+		# same 16:9 shape: scale the picture over the whole world so terrain layouts line up with the painted walls and rivers
+		draw_texture_rect(bg, Rect2(0, 0, WW, WH), false)
 	elif bg:
 		# world bigger than the picture: mirror-tile it so the seams match
 		var ty := 0
@@ -1527,7 +1566,7 @@ func draw_overlay(o: Node2D) -> void:
 		var inner := view.grow(-34.0)
 		var c := inner.get_center()
 		for e in enemies:
-			if not is_instance_valid(e) or view.has_point(e.position):
+			if not is_instance_valid(e) or view.has_point(e.position) or (fog and e.fog_alpha < 0.5):
 				continue
 			var d: Vector2 = (e.position - c)
 			var k := minf(absf(inner.size.x * 0.5 / maxf(absf(d.x), 0.01)), absf(inner.size.y * 0.5 / maxf(absf(d.y), 0.01)))

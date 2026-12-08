@@ -430,7 +430,7 @@ func _unclaim(a: Ally) -> void:
 
 
 func _valid_enemy(e) -> bool:
-	return e != null and is_instance_valid(e) and not e.is_queued_for_deletion() and e.hp > 0.0
+	return e != null and is_instance_valid(e) and not e.is_queued_for_deletion() and e.hp > 0.0 and not bool(e.get_meta("routing", false))
 
 
 func _in_world(p: Vector2) -> bool:
@@ -501,7 +501,7 @@ func _contacts() -> void:
 		if not is_instance_valid(a) or a.hp <= 0.0:
 			continue
 		for e in run.enemies:
-			if not is_instance_valid(e) or e.hp <= 0.0:
+			if not is_instance_valid(e) or e.hp <= 0.0 or bool(e.get_meta("routing", false)):
 				continue
 			var dv: Vector2 = a.position - e.position
 			var m: float = a.radius + e.radius * 0.8
