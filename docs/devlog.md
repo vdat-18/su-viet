@@ -9,3 +9,4 @@
 - Web: giọng đọc tách ra `voice.pck`, gói vào game giảm 60 → 39 MB (chưa thử trên trình duyệt).
 - Tìm điểm khác chơi được bằng bàn phím / gamepad.
 - Sửa `run_tests.sh`: trước đây chỉ bộ test cuối quyết định đạt/hỏng; nay chạy mọi file trong `tests/`.
+- Sửa `build_web.sh` luôn báo lỗi do chép nhầm `web_shell.html` vào trang công khai.

@@ -621,7 +621,7 @@ def main():
     (OUT / "img").mkdir()
     for f in STATIC.iterdir():
         # skip .gdignore and any Godot .import side files
-        if f.is_file() and not f.name.startswith(".") and f.suffix != ".import":
+        if f.is_file() and not f.name.startswith(".") and f.suffix != ".import" and f.name != "web_shell.html":  # Godot export template, not a page
             shutil.copy2(f, OUT / f.name)
     (OUT / ".nojekyll").write_text("", encoding="utf-8")  # GitHub Pages: serve files as they are
 
