@@ -7,6 +7,7 @@ extends Control
 
 const Seasons := preload("res://src/core/seasons.gd")
 const Today := preload("res://src/core/today.gd")
+const Badges := preload("res://src/core/badges.gd")
 const W := 820.0
 
 var args: Dictionary = {}
@@ -93,6 +94,9 @@ func _answer(idx: int) -> void:
 	_add(UI.label(Loc.t("se_right") if idx == right else Loc.t("se_wrong") % right_txt, 24, UI.INDIGO))
 	_add(UI.label(Loc.t("se_why") % Loc.pick(q["why"]), 21))
 	Seasons.award(str(_ev["id"]), _year)
+	Badges.ensure_strings()
+	for id: String in Badges.take_new():  # the reward is shown here, not after some later battle
+		_add(UI.label("★ %s %s - %s" % [Loc.t("album_new_badge"), Loc.t("badge_" + id), Loc.t("badge_%s_d" % id)], 22, UI.RED))
 	_add(UI.label(Loc.t("se_finished"), 21, Color(UI.INK, 0.8)))
 	_box.add_child(UI.button(Loc.t("se_to_menu"), func(): Fx.goto(str(args.get("back", "menu"))), Vector2(W, 56)))
 	if _other:
