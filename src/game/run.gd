@@ -35,6 +35,12 @@ var cam: Camera2D
 var army = null               # army.gd: allied troops the player commands (follow / hold / charge)
 var terrain = null            # terrain.gd: forests, marsh, walls, chokepoints
 var squads = null             # squads.gd: enemy squads, officers, morale and rout
+var rule = null               # src/game/rules/<mode.rule>.gd: the episode's own rule (see docs/modules.md)
+var side = null               # objectives.gd: optional side objective that earns a bonus
+var coach = null              # coach.gd: one-time tactical tips during battle
+var briefing_choice := ""     # formation picked on the briefing screen before battle
+var bonus := false            # side objective completed
+var hud_rule: Label
 var group_id := 0
 var _announced := false
 var ambush_cd := 0.0
@@ -215,6 +221,13 @@ func _ready() -> void:
 	if not tide_mode and not line_rule:
 		WW = 2240.0
 		WH = 1260.0 if land else H
+	var rname := str(mode.get("rule", ""))
+	if rname != "" and rname != "line":
+		rule = _module("res://src/game/rules/%s.gd" % rname)
+		if rule:
+			rule.set("run", self)
+			if rule.has_method("configure"):
+				rule.configure(self)  # may change WW / WH before the terrain is laid out
 	_setup_inputs()
 
 	terrain = _module("res://src/game/terrain.gd")
@@ -245,6 +258,12 @@ func _ready() -> void:
 		army.set("run", self)
 		add_child(army)
 		army.setup(self, int(mode.get("army", 6 if land else 4)))
+	if rule:
+		add_child(rule)
+		if rule.has_method("setup"):
+			rule.setup(self)
+	side = _attach("res://src/game/objectives.gd")
+	coach = _attach("res://src/game/coach.gd") if not bot else null
 	cam = Camera2D.new()
 	cam.limit_left = 0
 	cam.limit_top = 0
@@ -258,10 +277,44 @@ func _ready() -> void:
 	_build_hud()
 	Sfx.music("battle")
 	state = "intro"
+	var brief = _module("res://src/game/briefing.gd") if not bot and not args.has("no_brief") else null
+	if brief:
+		hud.add_child(brief)
+		brief.done.connect(func(choice: String):
+			briefing_choice = choice
+			if army and army.has_method("set_formation"):
+				army.set_formation(choice)
+			_hook("on_briefing", [choice])
+			_start_intro())
+		brief.open(self)
+	else:
+		_start_intro()
+
+
+func _start_intro() -> void:
 	_show_banner(Loc.pick(ep.get("title", "")), Loc.pick(ep.get("objective", {"vi": "Hạ tướng địch!", "en": "Defeat the enemy commander!"})))
 	get_tree().create_timer(2.6).timeout.connect(func():
 		if state == "intro":
 			_begin_cycle())
+
+
+## Optional module: instance it, give it run, add it to the tree and call setup(run).
+func _attach(path: String):
+	var m = _module(path)
+	if m == null:
+		return null
+	m.set("run", self)
+	add_child(m)
+	if m.has_method("setup"):
+		m.setup(self)
+	return m
+
+
+## Call an optional hook on the episode rule, the side objective and the coach.
+func _hook(name: String, a: Array = []) -> void:
+	for m in [rule, side, coach]:
+		if m != null and m.has_method(name):
+			m.callv(name, a)
 
 
 func _module(path: String):
@@ -393,6 +446,7 @@ func _begin_cycle() -> void:
 		_drop_scroll(Vector2.ZERO)
 	if line_rule and cycle == 0:
 		Fx.main.toast(Loc.t("line_intro"), UI.GREEN)
+	_hook("on_wave_start", [cycle])
 
 
 # ---------------------------------------------------------------- history scrolls (learn while moving)
@@ -505,6 +559,9 @@ func _queue_wave() -> void:
 
 func _cycle_done() -> void:
 	# retreat survivors, then quiz, then upgrade, then next cycle
+	_hook("on_cycle_done", [cycle])
+	if state == "end":
+		return
 	for e in enemies.duplicate():
 		if not e.is_boss:
 			_remove_enemy(e, false)
@@ -555,6 +612,7 @@ func _process(delta: float) -> void:
 		army.update(delta)
 	if squads:
 		squads.update(delta)
+	_hook("update", [delta])
 	if cam:
 		cam.position = player.position
 	_update_scrolls(delta)
@@ -660,6 +718,10 @@ func _check_end(_delta: float) -> void:
 		_end_run(false)
 	elif line_rule and line_hp <= 0:
 		_end_run(false)
+	elif rule and rule.has_method("end_check"):
+		var r := int(rule.end_check())  # 1 = won by the rule, -1 = lost by the rule
+		if r != 0:
+			_end_run(r > 0)
 
 
 # ---------------------------------------------------------------- player
@@ -888,6 +950,10 @@ func _announce_entry(at: Vector2) -> void:
 
 
 func _entry_point() -> Vector2:
+	if rule and rule.has_method("entry_point"):
+		var rp: Vector2 = rule.entry_point()
+		if rp != Vector2.INF:
+			return rp
 	if terrain:
 		var pts: Array = terrain.entry_points()
 		if not pts.is_empty():
@@ -981,6 +1047,7 @@ func _spawn(kind: String, at: Vector2 = Vector2.INF) -> void:
 	enemies.append(u)
 	if squads:
 		squads.on_spawn(u)
+	_hook("on_spawn", [u])
 
 
 func _enemy_tex(kind: String) -> Texture2D:
@@ -1061,6 +1128,8 @@ func _update_enemies(delta: float) -> void:
 				desired *= 0.35  # lost sight of the hero in the forest / reeds: they hesitate
 			if squads:
 				desired = squads.steer(e, desired, delta)
+			if rule and rule.has_method("enemy_desired"):
+				desired = rule.enemy_desired(e, desired, delta)
 		if tide_mode and not land and phase == "ebb" and e.draft > 0.0 and tide < e.draft + 0.06 and not e.is_stuck():
 			if not e.retreating:
 				e.retreating = true
@@ -1073,6 +1142,8 @@ func _update_enemies(delta: float) -> void:
 		else:
 			e.vel = desired
 		var smul: float = terrain.speed_mul(e.position) if terrain else 1.0
+		if rule and rule.has_method("enemy_speed_mul"):
+			smul *= float(rule.enemy_speed_mul(e))
 		e.position += (e.vel * smul + e.knock) * delta
 		if terrain and not routing:
 			e.position = terrain.push_out(e.position, e.radius * 0.8)
@@ -1160,6 +1231,10 @@ func _hurt_player(dmg: float, _src: Node2D = null) -> void:
 		return
 	if player.hurt_cd > 0.0 or player.immune_t > 0.0:
 		return
+	if rule and rule.has_method("hurt_mul"):
+		dmg *= float(rule.hurt_mul(dmg, _src))
+		if dmg <= 0.0:
+			return
 	combo = 0
 	player.hp -= dmg
 	player.hurt_cd = 0.7
@@ -1293,6 +1368,7 @@ func _kill(e: Unit, from_ally := false) -> void:
 		_bark("win")
 	if squads:
 		squads.on_kill(e)
+	_hook("on_kill", [e, from_ally])
 	_remove_enemy(e, true)
 
 
@@ -1432,7 +1508,9 @@ func _update_fx(delta: float) -> void:
 func _draw() -> void:
 	var bgname: String = str(ep.get("art", {}).get("bg", "bg_arena"))
 	var bg := Fx.tex(bgname)
-	if bg and WW <= W and WH <= H:
+	if terrain and terrain.has_method("draw_ground") and terrain.draw_ground(self, bg):
+		pass  # the terrain painted its own ground for the big world
+	elif bg and WW <= W and WH <= H:
 		draw_texture_rect(bg, Rect2(0, 0, W, H), false)
 	elif bg and absf(WW / WH - W / H) < 0.01:
 		# same 16:9 shape: scale the picture over the whole world so terrain layouts line up with the painted walls and rivers
@@ -1452,6 +1530,7 @@ func _draw() -> void:
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	else:
 		draw_rect(Rect2(0, 0, WW, WH), Color("6fa8b5"))
+	_hook("draw_world", [self])
 	if line_rule:
 		# guide line along the south-bank rampart that is painted in the level art
 		var weak := line_hp <= 3
@@ -1575,6 +1654,7 @@ func draw_overlay(o: Node2D) -> void:
 			var col := Color(0.9, 0.15, 0.1, 0.85) if not e.is_boss else Color(1.0, 0.8, 0.2, 0.95)
 			var sz := 16.0 if not e.is_boss else 24.0
 			o.draw_colored_polygon(PackedVector2Array([ap + dirn * sz, ap - dirn * sz * 0.6 + dirn.orthogonal() * sz * 0.7, ap - dirn * sz * 0.6 - dirn.orthogonal() * sz * 0.7]), col)
+	_hook("draw_overlay", [o])
 
 
 # ---------------------------------------------------------------- HUD
@@ -1727,6 +1807,13 @@ func _build_hud() -> void:
 		hud_allies.custom_minimum_size = Vector2(500, 0)
 		ui.add_child(hud_allies)
 		_refresh_cmd_buttons()
+	hud_rule = UI.label("", 18, UI.GOLD, HORIZONTAL_ALIGNMENT_RIGHT, false)
+	hud_rule.add_theme_color_override("font_outline_color", UI.INK)
+	hud_rule.add_theme_constant_override("outline_size", 6)
+	hud_rule.position = Vector2(W - 520, 88)
+	hud_rule.custom_minimum_size = Vector2(500, 0)
+	hud_rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.add_child(hud_rule)
 	# pause button
 	var pb := UI.button("II", func(): _open_pause(), Vector2(52, 44))
 	pb.position = Vector2(W - 72, 12)
@@ -1734,6 +1821,14 @@ func _build_hud() -> void:
 
 
 func _update_hud() -> void:
+	if hud_rule:
+		var parts_t: Array = []
+		for m in [rule, side]:
+			if m != null and m.has_method("hud_text"):
+				var ht := str(m.hud_text())
+				if ht != "":
+					parts_t.append(ht)
+		hud_rule.text = "\n".join(parts_t)
 	hud_hp.max_value = player.max_hp
 	hud_hp.value = player.hp
 	hud_merit.text = "%s %d" % [Loc.t("hud_merit"), run_merit]
@@ -1951,12 +2046,18 @@ func _end_run(win: bool) -> void:
 	else:
 		Save.set_v("deaths", int(Save.get_v("deaths", 0)) + 1)
 	Save.set_v("kills", int(Save.get_v("kills", 0)) + kills)
+	bonus = win and side != null and side.has_method("done") and bool(side.done())
+	if bonus:
+		run_merit += 15
 	var gain := int(round(float(run_merit) * (1.0 if win else 0.6)))
 	Save.add_merit(gain)
 	Save.save()
 	Sfx.play("win" if win else "lose")
 	var res := {"episode": ep["id"], "win": win, "stars": stars, "merit": gain, "kills": kills, "stuck_kills": stuck_kills,
-		"quiz_right": quiz_right, "quiz_total": quiz_total, "time": int(time_total), "upgrades": taken, "scrolls": scrolls_read}
+		"quiz_right": quiz_right, "quiz_total": quiz_total, "time": int(time_total), "upgrades": taken, "scrolls": scrolls_read,
+		"bonus": bonus, "side": (side.title() if side != null and side.has_method("title") else ""), "formation": briefing_choice}
+	if bot:
+		print("BOT bonus=%s side=%s" % [bonus, res["side"]])
 	get_tree().create_timer(1.6).timeout.connect(func():
 		if win:
 			Fx.goto("story", {"episode": ep["id"], "beats": "outro", "then": "results", "results": res})
