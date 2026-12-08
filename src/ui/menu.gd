@@ -2,6 +2,9 @@ extends Control
 ## Title screen.
 
 const CL := preload("res://src/ui/classroom.gd")
+const Today := preload("res://src/core/today.gd")
+const Suggest := preload("res://src/core/suggest.gd")
+const SRS := preload("res://src/core/srs.gd")
 
 var args: Dictionary = {}
 
@@ -92,6 +95,7 @@ func _ready() -> void:
 	join.add_theme_stylebox_override("pressed", UI.box(UI.GOLD.darkened(0.1), UI.RED, 14, 4, 16))
 	join.add_theme_color_override("font_pressed_color", UI.INK)  # theme's paper-white text is unreadable on gold
 	right.add_child(join)
+	_home_cards(right)
 	var foot := UI.label(Loc.t("draft_notice"), 16, UI.PAPER)
 	foot.add_theme_color_override("font_outline_color", UI.INK)
 	foot.add_theme_constant_override("outline_size", 6)
@@ -107,3 +111,32 @@ func _play() -> void:
 		Fx.goto("story", {"beats": "prologue", "then": "timeline"})
 	else:
 		Fx.goto("timeline")
+
+
+## Today-in-history banner (only when today has an event) and the "today's tip" card with the streak.
+func _home_cards(right: VBoxContainer) -> void:
+	var evs := Today.todays_events()
+	if not evs.is_empty():
+		var b := UI.button("%s\n%s" % [Loc.t("hm_today_head"), Today.banner_text(evs)], func(): Fx.goto("today", {"back": "menu"}), Vector2(330, 64))
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.add_theme_font_size_override("font_size", UI.fs(17))
+		right.add_child(b)
+	var ids: Array = []
+	for ep in Data.episodes:
+		ids.append(str(ep["id"]))
+	var day := SRS.day_number()
+	var sv: Dictionary = Save.d
+	var sg := Suggest.suggest(sv, {"day": day, "due": SRS.due_count(day), "episodes": ids})
+	var fmt: Array = (sg["fmt"] as Array).duplicate()
+	if sg["label_key"] == "hm_s_episode" and not fmt.is_empty():
+		fmt[0] = Loc.pick(Data.episode(str(fmt[0])).get("title", fmt[0]))
+	var text := Loc.t(str(sg["label_key"]))
+	if not fmt.is_empty():
+		text = text % fmt
+	var st := Suggest.streak(sv, day)
+	if st > 0:
+		text += "\n" + Loc.t("hm_streak") % st
+	var card := UI.button("%s\n%s" % [Loc.t("hm_tip_head"), text], func(): Fx.goto(str(sg["route"]), sg["args"]), Vector2(330, 64))
+	card.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	card.add_theme_font_size_override("font_size", UI.fs(17))
+	right.add_child(card)

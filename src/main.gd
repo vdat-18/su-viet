@@ -43,6 +43,19 @@ const SCENES := {
 	"factcheck": "res://src/ui/factcheck.gd",
 	"dynasties": "res://src/ui/dynasties.gd",
 	"exam": "res://src/ui/exam.gd",
+	"lesson": "res://src/ui/lesson.gd",
+	"playtest": "res://src/ui/playtest.gd",
+	"sorter": "res://src/ui/sorter.gd",
+	"compare": "res://src/ui/compare.gd",
+	"crossword": "res://src/ui/crossword.gd",
+	"whoami": "res://src/ui/whoami.gd",
+	"flashcards": "res://src/ui/flashcards.gd",
+	"memory": "res://src/ui/memory.gd",
+	"bingo": "res://src/ui/bingo.gd",
+	"blitz": "res://src/ui/blitz.gd",
+	"stats": "res://src/ui/stats.gd",
+	"mapquiz": "res://src/ui/mapquiz.gd",
+	"tactics_codex": "res://src/ui/tactics_codex.gd",
 }
 const Playtime := preload("res://src/core/playtime.gd")
 

@@ -30,6 +30,7 @@
   "terrain": "land",
   "objective": "defend",
   "modifier": "fog",
+  "rule": "doi_do",
   "faction_color": "#d9a520",
   "waves": [
    {

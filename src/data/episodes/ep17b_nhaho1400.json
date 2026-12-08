@@ -29,6 +29,7 @@
   "type": "waves",
   "terrain": "land",
   "objective": "defend",
+  "rule": "tay_do",
   "modifier": "none",
   "faction_color": "#4f7d6a",
   "waves": [

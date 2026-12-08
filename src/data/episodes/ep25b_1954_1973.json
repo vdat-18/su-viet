@@ -28,7 +28,8 @@
  "mode": {
   "type": "waves",
   "terrain": "land",
-  "objective": "defend",
+  "objective": "boss",
+  "rule": "truong_son",
   "modifier": "fog",
   "faction_color": "#6b7a5a",
   "waves": [

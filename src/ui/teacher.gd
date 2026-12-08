@@ -103,12 +103,14 @@ func _dashboard(content: VBoxContainer) -> void:
 			_:
 				_device_section(vb)
 	# printable material (the test comes with its answer key, so it stays behind the PIN)
-	var sp := Control.new()
-	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bar.add_child(sp)
-	for it in [["ws_title", "worksheet"], ["t_exam_short", "exam"]]:
+	var pr := HFlowContainer.new()
+	pr.add_theme_constant_override("h_separation", 10)
+	pr.add_theme_constant_override("v_separation", 8)
+	content.add_child(pr)
+	content.move_child(pr, bar.get_index() + 1)
+	for it in [["ws_title", "worksheet"], ["t_exam_short", "exam"], ["lsn_title", "lesson"], ["plt_title", "playtest"], ["bg_title", "bingo"]]:
 		var route: String = it[1]
-		bar.add_child(UI.button(Loc.t(it[0]), func(): Fx.goto(route, {"back": "teacher", "back_args": {"ok": true}}), Vector2(170, 52)))
+		pr.add_child(UI.button(Loc.t(it[0]), func(): Fx.goto(route, {"back": "teacher", "back_args": {"ok": true}}), Vector2(170, 52)))
 	_show_tab(str(args.get("tab", "lesson")))
 
 

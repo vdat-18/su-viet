@@ -1,0 +1,275 @@
+{
+  "note": "AI-drafted strategy codex. Every item is check:true: a teacher or historian must review it before release. No new historical claim: each text is a condensed restatement of an episode codex card (card ids in 'card'), the glossary or docs/research. Labels per use: true = recorded in the sources the game uses; disputed = sources disagree or evidence is incomplete; game = a game mechanic or tip, not a historical claim. Sources: docs/research/tactics_codex.md",
+  "same_idea": {
+    "a": "ep11_bachdang938",
+    "b": "ep17_bachdang1288",
+    "item": "coc_ngam",
+    "card": "c17_contrast",
+    "check": true,
+    "title": {"vi": "Cùng một sông, cùng một kế, cách nhau 350 năm", "en": "Same river, same idea, 350 years apart"},
+    "text": {
+      "vi": "Năm 938, Ngô Quyền thắng hạm đội Nam Hán trên sông Bạch Đằng. Năm 1288, Trần Hưng Đạo thắng hạm đội Nguyên trên cùng dòng sông. Hai trận cách nhau 350 năm và cùng dùng thủy triều và cọc.",
+      "en": "In 938 Ngo Quyen beat the Southern Han fleet on the Bach Dang River. In 1288 Tran Hung Dao beat the Yuan fleet on the same river. The two battles are 350 years apart and both used the tide and stakes."
+    },
+    "caveat": {
+      "vi": "Bằng chứng cho 1288 gồm cả sử sách lẫn bãi cọc khai quật (Yên Giang, Vạn Muối, Má Ngựa). Với 938, hiện chủ yếu có sử sách; bãi cọc của năm 938 chưa được xác nhận chắc chắn.",
+      "en": "Evidence for 1288 includes both chronicles and excavated stake fields (Yen Giang, Van Muoi, Ma Ngua). For 938 there is mainly written evidence; a stake field of 938 is not firmly confirmed."
+    }
+  },
+  "items": [
+    {
+      "id": "vuon_khong",
+      "check": true,
+      "name": {"vi": "Vườn không nhà trống", "en": "Empty gardens, empty houses"},
+      "gloss": "vuon_khong_nha_trong",
+      "def": {
+        "vi": "Đưa hết người và lương thực đi nơi khác, không để lại gì cho địch dùng.",
+        "en": "Move people and food away so that nothing is left for the enemy to use."
+      },
+      "uses": [
+        {"ep": "ep17_bachdang1288", "label": "true", "card": "c17_why", "note": {"vi": "Quân Nguyên chiếm Thăng Long khi thành đã trống và nhanh chóng thiếu lương thực.", "en": "The Yuan army took Thang Long while it stood empty and soon ran short of food."}},
+        {"ep": "ep16_diephong_mongnguyen", "label": "game", "note": {"vi": "Trong màn chơi, em chạy tới kho lương gần giặc nhất trước để giặc không có gì ăn.", "en": "In the level you run to the granary closest to the enemy first so the enemy cannot feed on it."}}
+      ],
+      "example": {
+        "ep": "ep17_bachdang1288", "card": "c17_why",
+        "year": {"vi": "Cuối 1287 – đầu 1288", "en": "Late 1287 - early 1288"},
+        "text": {"vi": "Quân Nguyên vào Đại Việt lần thứ ba từ tháng 10 năm 1287. Họ chiếm Thăng Long khi thành đã trống nhưng thiếu lương thực, và Thoát Hoan quyết định rút quân.", "en": "The Yuan army entered Dai Viet a third time from October 1287. They took Thang Long when the city was empty but short of food, and Toghon decided to retreat."}
+      },
+      "caveat": {"vi": "Sách chỉ chép thành đã trống và quân Nguyên thiếu lương. Việc xếp đây là ví dụ của vườn không nhà trống là cách học của game, giáo viên cần xem lại.", "en": "The sources only say the city was empty and the Yuan ran short of food. Filing it as an example of this idea is the game's way of teaching; a teacher should review it."},
+      "clue": {"vi": "Giặc vào được thành nhưng thấy người và lương thực đã được đưa đi hết, không còn gì để dùng.", "en": "The invaders get into the city but find the people and the food all moved away, so there is nothing for them to use."},
+      "distract": ["cat_tiep_te", "than_toc", "du_hang"]
+    },
+    {
+      "id": "cat_tiep_te",
+      "check": true,
+      "name": {"vi": "Cắt đường tiếp tế", "en": "Cutting the supply line"},
+      "def": {
+        "vi": "Đánh vào đoàn thuyền chở lương của địch để quân địch ở xa thiếu tiếp tế.",
+        "en": "Strike the enemy's supply ships so that the enemy army far away runs short of supplies."
+      },
+      "uses": [
+        {"ep": "ep17_bachdang1288", "label": "true", "card": "c17_van_don", "note": {"vi": "Trần Khánh Dư đánh tan đoàn thuyền lương của Trương Văn Hổ ở Vân Đồn.", "en": "Tran Khanh Du broke up Zhang Wenhu's supply fleet at Van Don."}}
+      ],
+      "example": {
+        "ep": "ep17_bachdang1288", "card": "c17_van_don",
+        "year": {"vi": "Đầu 1288", "en": "Early 1288"},
+        "text": {"vi": "Trần Khánh Dư chặn đánh đoàn thuyền lương của Trương Văn Hổ ở Vân Đồn, vùng biển Quảng Ninh. Đoàn thuyền bị đánh tan và phải quay về, khiến quân Nguyên ở Thăng Long thiếu tiếp tế. Số lương bị mất được các sách ghi khác nhau.", "en": "Tran Khanh Du intercepted Zhang Wenhu's supply fleet at Van Don, off Quang Ninh. The fleet was broken up and turned back, leaving the Yuan army at Thang Long short of supplies. Books give different amounts of grain lost."}
+      },
+      "caveat": {"vi": "Không dùng số lượng lương, vì các sách ghi khác nhau.", "en": "No grain figure is used because books differ."},
+      "clue": {"vi": "Đoàn thuyền chở lương nuôi quân giặc bị đánh tan giữa đường, quân giặc ở xa phải tính chuyện rút lui.", "en": "The ships carrying food for the invading army are destroyed on the way, and the army far from home has to think about retreating."},
+      "distract": ["vuon_khong", "coc_ngam", "phong_tuyen"]
+    },
+    {
+      "id": "coc_ngam",
+      "check": true,
+      "name": {"vi": "Cọc ngầm theo thủy triều", "en": "Hidden stakes and the tide"},
+      "gloss": "coc",
+      "def": {
+        "vi": "Đóng cọc nhọn xuống lòng sông, giấu dưới nước lúc triều lên. Nhử thuyền địch đi qua, đợi triều rút thì thuyền mắc cọc.",
+        "en": "Drive sharpened stakes into the river bed, hidden under water at high tide. Lure the enemy ships over them and wait for the ebb, when the ships snag on the stakes."
+      },
+      "uses": [
+        {"ep": "ep11_bachdang938", "label": "disputed", "card": "c938_stakes", "note": {"vi": "Sử sách chép Ngô Quyền dùng thủy triều và cọc. Bãi cọc của năm 938 chưa được xác nhận chắc chắn.", "en": "The histories say Ngo Quyen used the tide and stakes. A stake field of 938 is not firmly confirmed."}},
+        {"ep": "ep17_bachdang1288", "label": "true", "card": "c17_stakes", "note": {"vi": "Có cả sử sách lẫn bãi cọc khai quật ở Yên Giang, Vạn Muối, Má Ngựa.", "en": "Supported by chronicles and excavated stake fields at Yen Giang, Van Muoi, Ma Ngua."}},
+        {"ep": "ep13_lehoan981", "label": "disputed", "card": "c13_stakes_disputed", "note": {"vi": "Một số bài viết nói Lê Hoàn dùng lại cọc ngầm năm 981, nhưng sử cũ không chép rõ và còn tranh luận.", "en": "Some articles say Le Hoan reused the stakes in 981, but old records are unclear and it is debated."}}
+      ],
+      "example": {
+        "ep": "ep17_bachdang1288", "card": "c17_plan",
+        "year": {"vi": "9/4/1288", "en": "9 April 1288"},
+        "text": {"vi": "Toàn thư chép quân ta đóng cọc dưới sông, phủ cỏ che đi. Nhân lúc triều lên, quân ta ra khiêu chiến rồi giả thua, giặc đuổi theo. Khi nước triều xuống, thuyền giặc vướng cọc. Ô Mã Nhi bị bắt.", "en": "The Toan thu records that stakes were planted in the river and covered with grass. At high tide our force offered battle and feigned defeat, and the enemy gave chase. As the tide fell, the enemy ships snagged on the stakes. Omar was captured."}
+      },
+      "caveat": {"vi": "Ai cắm cọc và chi tiết bịt sắt: các nguồn khác nhau. Truyền thuyết ai là người nghĩ ra kế cọc năm 938 không phải sử liệu chắc chắn.", "en": "Who planted the stakes and whether they were iron-tipped: sources differ. The legend of who thought up the stake plan in 938 is not firm history."},
+      "clue": {"vi": "Giặc đuổi theo thuyền nhẹ vào cửa sông lúc nước lên. Khi nước rút, thuyền lớn của giặc mắc kẹt vào những chiếc cọc giấu dưới nước.", "en": "The enemy chases light boats into the river mouth at high tide. When the water drops, the enemy's big ships are stuck on stakes that were hidden under the water."},
+      "distract": ["phuc_kich", "phong_tuyen", "cat_tiep_te"],
+      "same_idea": true
+    },
+    {
+      "id": "phuc_kich",
+      "check": true,
+      "name": {"vi": "Phục kích ở nơi hiểm yếu", "en": "Ambush at a difficult spot"},
+      "gloss": "phuc_kich",
+      "def": {
+        "vi": "Nấp kín để bất ngờ đánh khi địch đi qua, chọn nơi địa hình khó như ải, đầm lầy hay khúc sông.",
+        "en": "Hide and strike by surprise as the enemy passes, choosing hard ground such as a pass, a marsh or a stretch of river."
+      },
+      "uses": [
+        {"ep": "ep18_lamson1418", "label": "true", "card": "c18_chi_lang", "note": {"vi": "Tốt Động – Chúc Động (1426) và Chi Lăng – Xương Giang (1427) đều dùng phục kích.", "en": "Tot Dong - Chuc Dong (1426) and Chi Lang - Xuong Giang (1427) both used ambushes."}},
+        {"ep": "ep20_taysonraygam", "label": "true", "card": "c20_ambush", "note": {"vi": "Rạch Gầm – Xoài Mút (đầu 1785): thủy binh ẩn ở hai nhánh sông lao ra chặn đầu và đuôi hạm đội Xiêm.", "en": "Rach Gam - Xoai Mut (early 1785): river forces hidden in two branches rushed out to block the head and tail of the Siamese fleet."}},
+        {"ep": "ep13_lehoan981", "label": "disputed", "card": "c13_chi_lang", "note": {"vi": "Sử cũ nhắc trận phục kích ở Chi Lăng năm 981, nhưng địa điểm chính xác còn tranh luận.", "en": "Old books mention an ambush at Chi Lang in 981, but the exact place is debated."}}
+      ],
+      "example": {
+        "ep": "ep18_lamson1418", "card": "c18_chi_lang",
+        "year": {"vi": "Cuối 1427", "en": "Late 1427"},
+        "text": {"vi": "Viện binh nhà Minh do Liễu Thăng chỉ huy bị phục kích ở ải Chi Lăng, Lạng Sơn. Liễu Thăng bị giết; sau đó đoàn quân còn lại bị chặn đánh ở Xương Giang. Các sách ghi ngày khác nhau, từ tháng 9 đến tháng 10 năm 1427.", "en": "The Ming relief army under Liu Sheng was ambushed at the Chi Lang pass in Lang Son. Liu Sheng was killed, and the rest were later stopped at Xuong Giang. Books give different dates, from September to October 1427."}
+      },
+      "caveat": {"vi": "Số quân Minh bị diệt ở Tốt Động (khoảng 5 vạn theo sử Việt) chưa kiểm chứng chắc chắn nên không dùng.", "en": "The Ming losses at Tot Dong (about 50,000 in Vietnamese chronicles) are unverified and not used."},
+      "clue": {"vi": "Quân ta nấp trong rừng hai bên con đường qua ải. Khi đoàn quân giặc đã tiến sâu vào, quân mai phục cùng xông ra.", "en": "Our soldiers hide in the forest on both sides of the road through a pass. When the enemy column has marched deep inside, the hidden troops rush out together."},
+      "distract": ["than_toc", "du_hang", "vuon_khong"]
+    },
+    {
+      "id": "gia_thua",
+      "check": true,
+      "name": {"vi": "Giả thua, nhử địch vào bẫy", "en": "Feigned defeat to draw the enemy in"},
+      "def": {
+        "vi": "Giả vờ thua hoặc rút lui để địch đuổi theo vào nơi ta đã chuẩn bị sẵn.",
+        "en": "Pretend to lose or retreat so that the enemy chases into a place we have prepared."
+      },
+      "uses": [
+        {"ep": "ep17_bachdang1288", "label": "true", "card": "c17_plan", "note": {"vi": "Nhân lúc triều lên, quân ta khiêu chiến rồi giả thua; giặc đuổi theo.", "en": "At high tide our force offered battle and feigned defeat; the enemy gave chase."}},
+        {"ep": "ep18_lamson1418", "label": "true", "card": "c18_chi_lang", "note": {"vi": "Tại Chi Lăng, quân ta giả thua nhử kỵ binh Minh vào đầm lầy.", "en": "At Chi Lang our force feigned defeat to draw the Ming cavalry into a marsh."}},
+        {"ep": "ep11_bachdang938", "label": "disputed", "card": "c938_stakes", "note": {"vi": "Thuyền Nam Hán đuổi theo thuyền nhẹ của quân ta qua bãi cọc (bãi cọc 938 chưa xác nhận chắc chắn).", "en": "Southern Han ships chased our light boats over the stake field (a 938 stake field is not firmly confirmed)."}}
+      ],
+      "example": {
+        "ep": "ep17_bachdang1288", "card": "c17_plan",
+        "year": {"vi": "9/4/1288", "en": "9 April 1288"},
+        "text": {"vi": "Nhân lúc triều lên, quân ta ra khiêu chiến rồi giả thua. Giặc đuổi theo, và khi nước triều xuống thuyền giặc vướng cọc.", "en": "At high tide our force offered battle and feigned defeat. The enemy gave chase, and as the tide fell their ships snagged on the stakes."}
+      },
+      "caveat": {"vi": "Các sách khác nhau về thời gian chính xác trong ngày.", "en": "Books differ on the exact time of day."},
+      "clue": {"vi": "Quân ta ra khiêu chiến rồi giả vờ thua chạy. Giặc mừng rỡ đuổi theo mà không biết mình đang đi vào chỗ ta đã chuẩn bị.", "en": "Our soldiers offer battle and then pretend to lose and run. The enemy chases happily without knowing it is heading into a place we prepared."},
+      "distract": ["than_toc", "tien_phat", "cat_tiep_te"]
+    },
+    {
+      "id": "lam_chu_quan",
+      "check": true,
+      "name": {"vi": "Làm địch chủ quan rồi chọn nơi quyết chiến", "en": "Making the enemy careless, then choosing where to fight"},
+      "def": {
+        "vi": "Tránh đánh thẳng vào chỗ địch mạnh; dùng trận nhỏ và lời xin hòa hoặc xin hàng để địch lơ là, rồi mới đánh trận quyết định ở nơi mình chọn.",
+        "en": "Avoid attacking the strong point head on; use small fights and offers of peace or surrender to make the enemy careless, then fight the decisive battle at a place of your choosing."
+      },
+      "uses": [
+        {"ep": "ep20_taysonraygam", "label": "true", "card": "c20_nguyen_hue", "note": {"vi": "Nguyễn Huệ tránh đánh thẳng vào căn cứ Trà Tân, dùng các trận nhỏ và lời nghị hòa giả rồi mới chọn nơi quyết chiến.", "en": "Nguyen Hue avoided the Tra Tan base, used small fights and a false peace offer, and only then chose the place for the decisive battle."}},
+        {"ep": "ep13_lehoan981", "label": "true", "note": {"vi": "Sử Tống chép Lê Hoàn giả vờ xin hàng để quân Tống chủ quan.", "en": "Song records say Le Hoan pretended to ask to surrender so the Song army grew careless."}}
+      ],
+      "example": {
+        "ep": "ep20_taysonraygam", "card": "c20_nguyen_hue",
+        "year": {"vi": "Đầu 1785", "en": "Early 1785"},
+        "text": {"vi": "Nguyễn Huệ dẫn quân vào Nam, đóng ở Mỹ Tho. Ông tránh đánh thẳng vào căn cứ Trà Tân của địch, dùng các trận nhỏ và lời nghị hòa giả để làm địch chủ quan, rồi chọn đoạn sông Tiền từ Rạch Gầm đến Xoài Mút làm nơi quyết chiến.", "en": "Nguyen Hue led his army south and camped at My Tho. He avoided the enemy base at Tra Tan, used small fights and a false peace offer to make the enemy careless, then chose the stretch of the Tien River from Rach Gam to Xoai Mut for the decisive battle."}
+      },
+      "caveat": {"vi": "Con số quân Xiêm và thương vong gây tranh cãi nên không dùng.", "en": "Siamese troop numbers and casualties are disputed and not used."},
+      "clue": {"vi": "Vị tướng tránh đánh thẳng vào căn cứ địch. Ông dùng vài trận nhỏ và lời xin hòa giả để địch lơ là, rồi mới chọn nơi quyết chiến.", "en": "The general avoids attacking the enemy base head on. He uses a few small fights and a false peace offer to make the enemy careless, and only then picks the place for the decisive battle."},
+      "distract": ["phong_tuyen", "danh_chac", "tien_phat"]
+    },
+    {
+      "id": "than_toc",
+      "check": true,
+      "name": {"vi": "Hành quân thần tốc", "en": "Lightning march"},
+      "def": {
+        "vi": "Hành quân với tốc độ rất nhanh, vừa đi vừa hạ các đồn trên đường.",
+        "en": "March at very high speed, taking the forts on the way."
+      },
+      "uses": [
+        {"ep": "ep21_quangtrung1789", "label": "true", "card": "c21_march", "note": {"vi": "Quang Trung chia quân thành nhiều đạo ở Tam Điệp, hạ Gián Khẩu, Hà Hồi rồi phá đồn Ngọc Hồi.", "en": "Quang Trung split his army into several columns at Tam Diep, took Gian Khau and Ha Hoi, then broke the Ngoc Hoi fort."}}
+      ],
+      "example": {
+        "ep": "ep21_quangtrung1789", "card": "c21_march",
+        "year": {"vi": "Đêm 30 Tết – mùng 5 Tết (25–30/1/1789)", "en": "30th night of Tet - 5th of Tet (25-30 January 1789)"},
+        "text": {"vi": "Chặng thần tốc là từ đêm 30 Tết (25/1) đến mùng 5 (30/1): khoảng năm ngày từ Tam Điệp đến Thăng Long. Cả chiến dịch, tính từ lúc đến Nghệ An, kéo dài khoảng 39 ngày.", "en": "The lightning stretch ran from the night of 30th Tet (25 January) to the 5th of Tet (30 January): about five days from Tam Diep to Thang Long. The whole campaign, counted from reaching Nghe An, lasted about 39 days."}
+      },
+      "caveat": {"vi": "Thần tốc chỉ là chặng cuối khoảng năm ngày, không phải cả chiến dịch. Số quân hai bên không dùng vì các sách không thống nhất.", "en": "The lightning march is only the last stage of about five days, not the whole campaign. Troop numbers are not used because sources disagree."},
+      "clue": {"vi": "Từ Tam Điệp, quân đi suốt đêm giao thừa, chia nhiều đạo, liên tiếp hạ các đồn, chỉ khoảng năm ngày đã tới Thăng Long.", "en": "From Tam Diep the army marches through New Year's Eve in several columns, taking forts one after another, and reaches Thang Long in only about five days."},
+      "distract": ["danh_chac", "vuon_khong", "tien_phat"]
+    },
+    {
+      "id": "tien_phat",
+      "check": true,
+      "name": {"vi": "Tiên phát chế nhân (đánh trước chặn mũi nhọn)", "en": "Strike first to blunt the enemy"},
+      "def": {
+        "vi": "Ra tay trước để chế ngự đối phương: ngồi yên chờ giặc đến không bằng đánh trước để chặn mũi nhọn của chúng. Đó là cách phòng thủ chủ động.",
+        "en": "Act first to control the opponent: waiting for the enemy to arrive is worse than striking first to blunt their spearhead. It is an active kind of defence."
+      },
+      "uses": [
+        {"ep": "ep15_lythuongkiet1077", "label": "true", "card": "c15_tien_phat", "note": {"vi": "Lý Thường Kiệt chủ động đánh các châu Khâm, Liêm, Ung của nhà Tống (1075–1076).", "en": "Ly Thuong Kiet attacked the Song prefectures of Kham, Liem and Ung on his own initiative (1075-1076)."}}
+      ],
+      "example": {
+        "ep": "ep15_lythuongkiet1077", "card": "c15_ung_chau",
+        "year": {"vi": "Cuối 1075 – đầu 1076", "en": "Late 1075 - early 1076"},
+        "text": {"vi": "Quân ta đánh các châu Khâm, Liêm rồi vây Ung Châu. Thành bị vây hơn bốn mươi ngày (thường nói là 42 ngày) rồi thất thủ đầu năm 1076. Quân ta rút về nước. Số quân và ngày tháng chính xác khác nhau giữa các sách.", "en": "Our army attacked Kham and Liem, then besieged Ung Chau. The city was besieged for over forty days (often said to be 42) and fell in early 1076. Our army then withdrew. Troop numbers and exact dates differ between books."}
+      },
+      "caveat": {"vi": "Số quân và ngày tháng chính xác khác nhau giữa các sách.", "en": "Troop numbers and exact dates differ between books."},
+      "clue": {"vi": "Biết giặc đang chuẩn bị sang đánh, thay vì ngồi chờ, vị tướng đem quân sang đánh các châu của giặc trước.", "en": "Knowing that the enemy is preparing to invade, the general does not sit and wait but leads his army to attack the enemy's prefectures first."},
+      "distract": ["phong_tuyen", "than_toc", "vuon_khong"]
+    },
+    {
+      "id": "phong_tuyen",
+      "check": true,
+      "name": {"vi": "Lập phòng tuyến chặn sông", "en": "A defence line at the river"},
+      "gloss": "phong_tuyen",
+      "def": {
+        "vi": "Dựng hàng công sự và đặt quân dọc một tuyến, như một khúc sông, để chặn địch tiến.",
+        "en": "Build defences and place troops along a line, such as a river, to stop the enemy advance."
+      },
+      "uses": [
+        {"ep": "ep15_lythuongkiet1077", "label": "true", "card": "c15_line", "note": {"vi": "Phòng tuyến sông Như Nguyệt (nay là sông Cầu) với lũy đất và hàng rào tre dọc bờ nam.", "en": "The Nhu Nguyet line (today's Cau River) with an earth rampart and bamboo fence along the south bank."}}
+      ],
+      "example": {
+        "ep": "ep15_lythuongkiet1077", "card": "c15_line",
+        "year": {"vi": "Đầu 1077", "en": "Early 1077"},
+        "text": {"vi": "Quân Tống do Quách Quỳ chỉ huy đến bờ bắc sông Như Nguyệt. Lý Thường Kiệt cho dựng phòng tuyến dọc bờ nam với lũy đất và hàng rào tre, cho thuyền tuần phòng trên sông. Về sau hai bên giảng hòa và quân Tống rút về.", "en": "The Song army under Guo Kui reached the north bank of the Nhu Nguyet river. Ly Thuong Kiet built a line along the south bank with an earth rampart and a bamboo fence, with boats patrolling the river. Later both sides made peace and the Song army withdrew."}
+      },
+      "caveat": {"vi": "Có sách coi kết quả của trận là chưa phân thắng bại rõ rệt. Bài thơ Nam quốc sơn hà gắn với trận này nhưng tác giả còn tranh luận.", "en": "Some books treat the result as not clearly decided. The poem Nam quoc son ha is linked to this battle but its author is debated."},
+      "clue": {"vi": "Đón giặc ở bờ sông: đắp lũy đất và hàng rào tre dọc bờ, cho thuyền tuần tra để chặn giặc sang sông.", "en": "Meet the enemy at a river: build an earth rampart and bamboo fence along the bank and send boats on patrol to stop the enemy crossing."},
+      "distract": ["tien_phat", "phuc_kich", "du_hang"]
+    },
+    {
+      "id": "danh_chac",
+      "check": true,
+      "name": {"vi": "Đánh chắc, tiến chắc (vây lấn)", "en": "Steady attack, steady advance (creeping siege)"},
+      "def": {
+        "vi": "Không lao vào đánh nhanh mà đào hào bao vây, kéo pháo vào sườn núi và tiến dần từng bước tới cứ điểm.",
+        "en": "Instead of a quick strike, dig trenches around the enemy, haul guns onto the hillsides and advance step by step toward the strongpoints."
+      },
+      "uses": [
+        {"ep": "ep25_dienbienphu1954", "label": "true", "card": "c25_strategy", "note": {"vi": "Bộ chỉ huy chuyển từ đánh nhanh thắng nhanh sang đánh chắc tiến chắc. Trong màn chơi, em đào hào để tiến tới Đồi A1.", "en": "The command changed from a quick strike to steady attack, steady advance. In the level you dig trenches to reach Hill A1."}}
+      ],
+      "example": {
+        "ep": "ep25_dienbienphu1954", "card": "c25_strategy",
+        "year": {"vi": "13/3 – 7/5/1954", "en": "13 March - 7 May 1954"},
+        "text": {"vi": "Chiến dịch Điện Biên Phủ do Đại tướng Võ Nguyên Giáp chỉ huy phía Việt Nam. Bộ chỉ huy chuyển từ đánh nhanh thắng nhanh sang đánh chắc tiến chắc: bộ đội đào hào bao vây, kéo pháo vào núi. Nhiều nguồn coi đây là quyết định then chốt. Chiến dịch kéo dài khoảng 55–56 ngày đêm tùy cách tính.", "en": "General Vo Nguyen Giap commanded the Vietnamese side at Dien Bien Phu. The command changed from a quick strike to steady attack, steady advance: troops dug trenches around the base and hauled guns into the hills. Many sources see this as the key decision. The campaign lasted about 55-56 days and nights depending on how they are counted."}
+      },
+      "caveat": {"vi": "Tên gọi vây lấn lấy từ tên luật chơi của màn ep25 trong game; sử liệu dùng cụm đánh chắc tiến chắc.", "en": "The name 'creeping siege' comes from the game's ep25 rule; the sources use the phrase steady attack, steady advance."},
+      "clue": {"vi": "Bộ chỉ huy đổi cách đánh: đào hào bao vây, kéo pháo vào sườn núi, tiến dần từng bước tới cứ điểm.", "en": "The command changes its way of fighting: it digs trenches around the base, hauls guns onto the hillsides and moves closer step by step."},
+      "distract": ["than_toc", "tien_phat", "gia_thua"]
+    },
+    {
+      "id": "du_hang",
+      "check": true,
+      "name": {"vi": "Dụ hàng bằng thư và lời khuyên", "en": "Persuading the enemy to surrender"},
+      "def": {
+        "vi": "Viết thư, khuyên địch bỏ chiến tranh và ra hàng, thay vì chỉ dùng sức mạnh.",
+        "en": "Write letters urging the enemy to give up the war and surrender, instead of using force alone."
+      },
+      "uses": [
+        {"ep": "ep18_lamson1418", "label": "true", "card": "c18_nguyen_trai", "note": {"vi": "Nguyễn Trãi làm quân sư, soạn thư gửi các tướng Minh để thuyết phục họ ra hàng.", "en": "Nguyen Trai, as adviser, wrote letters to Ming generals to persuade them to surrender."}},
+        {"ep": "ep05_batrieu", "label": "true", "card": "c05_lu_yin", "note": {"vi": "Phía đối phương cũng dùng: theo sử Trung Quốc, Lục Dận vừa dùng quân đội vừa chiêu dụ các thủ lĩnh bằng của cải và lời hứa (248).", "en": "The other side used it too: Chinese records say Luc Dan used both troops and offers of wealth and promises to win over leaders (248)."}}
+      ],
+      "example": {
+        "ep": "ep18_lamson1418", "card": "c18_dong_quan_oath",
+        "year": {"vi": "Cuối 1427", "en": "Late 1427"},
+        "text": {"vi": "Nguyễn Trãi viết thư cho các tướng Minh, khuyên họ bỏ chiến tranh và ra hàng. Cuối 1427, bị vây ở Đông Quan và hết đường cứu viện, Vương Thông cùng Lê Lợi làm lễ thề; quân Minh được rút về nước an toàn.", "en": "Nguyen Trai wrote to the Ming generals urging them to give up the war and surrender. In late 1427, besieged at Dong Quan with no hope of rescue, Vuong Thong swore an oath with Le Loi; the Ming army was allowed to withdraw safely."}
+      },
+      "caveat": {"vi": "Sách không nói chỉ riêng các lá thư đã khiến quân Minh rút. Năm gia nhập của Nguyễn Trãi được chép khác nhau (khoảng 1417–1420).", "en": "The sources do not say the letters alone made the Ming withdraw. Books give different years for Nguyen Trai joining (about 1417-1420)."},
+      "clue": {"vi": "Vị quân sư viết thư gửi các tướng giặc, khuyên họ bỏ chiến tranh và ra hàng.", "en": "The adviser writes letters to the enemy generals, urging them to give up the war and surrender."},
+      "distract": ["tien_phat", "vuon_khong", "danh_chac"]
+    },
+    {
+      "id": "tong_tien_cong",
+      "check": true,
+      "name": {"vi": "Tổng tiến công và nổi dậy (xuân 1975)", "en": "General offensive and uprising (spring 1975)"},
+      "def": {
+        "vi": "Một kế hoạch lớn gồm chuỗi chiến dịch nối nhau nhằm một mục tiêu chung. Mùa xuân 1975 có ba chiến dịch lớn, mở đầu bằng chiến dịch Tây Nguyên và kết thúc bằng chiến dịch Hồ Chí Minh.",
+        "en": "A large plan made of campaigns that follow one another toward a single goal. Spring 1975 had three major campaigns, opening with the Central Highlands campaign and ending with the Ho Chi Minh campaign."
+      },
+      "uses": [
+        {"ep": "ep26_thongnhat1975", "label": "game", "card": "c26_background", "note": {"vi": "Màn chơi chỉ là phép ẩn dụ về nối lại con đường sau chiến tranh, không phải một trận đánh có thật.", "en": "The level is only a metaphor for reopening the road after the war, not a real battle."}}
+      ],
+      "example": {
+        "ep": "ep26_thongnhat1975", "card": "c26_tay_nguyen",
+        "year": {"vi": "4/3 – 30/4/1975", "en": "4 March - 30 April 1975"},
+        "text": {"vi": "Chiến dịch Tây Nguyên kéo dài từ 4 đến 24/3/1975; trận Buôn Ma Thuột bắt đầu ngày 10/3. Chiến dịch Hồ Chí Minh bắt đầu lúc 17 giờ ngày 26/4 và kết thúc ngày 30/4/1975.", "en": "The Central Highlands campaign ran from 4 to 24 March 1975; the Buon Ma Thuot battle began on 10 March. The Ho Chi Minh campaign began at 17:00 on 26 April and ended on 30 April 1975."}
+      },
+      "caveat": {"vi": "Phần giải thích riêng về nổi dậy chưa có trong tài liệu đang dùng; giáo viên nên bổ sung. Có nhiều cách gọi và cách nhìn ngày 30/4.", "en": "A separate explanation of the 'uprising' part is not in the sources used; a teacher should add it. There are different names and views of 30 April."},
+      "clue": {"vi": "Ba chiến dịch lớn nối nhau năm 1975: mở đầu ở Tây Nguyên và kết thúc bằng chiến dịch mang tên Hồ Chí Minh.", "en": "Three major campaigns follow each other in 1975: the first in the Central Highlands and the last named the Ho Chi Minh campaign."},
+      "distract": ["danh_chac", "than_toc", "tien_phat"]
+    }
+  ]
+}

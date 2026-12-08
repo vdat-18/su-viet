@@ -15,6 +15,7 @@ Loc="*res://src/core/loc.gd"
 Data="*res://src/core/data.gd"
 Save="*res://src/core/save.gd"
 Sfx="*res://src/core/sfx.gd"
+Music="*res://src/core/music.gd"
 Tutor="*res://src/core/tutor.gd"
 Fx="*res://src/core/fx.gd"
 

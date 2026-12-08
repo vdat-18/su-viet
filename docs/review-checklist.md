@@ -41,3 +41,50 @@ Trùm là nhân vật lịch sử trong màn chơi chỉ là **trừu tượng g
 
 ## Pháp lý
 Điều khoản bảo vệ dữ liệu trẻ em tại Việt Nam chưa được xác minh. Thiết kế ẩn danh (không tài khoản).
+
+<!-- review-pack:begin (tu sinh boi tools/make_review_pack.py, dung sua tay) -->
+## Gói rà soát tự sinh (đồng bộ với danh sách tay phía trên)
+
+Chạy `PYTHONIOENCODING=utf-8 python tools/make_review_pack.py` để tạo lại. Chi tiết từng mục, có ô Đúng / Cần sửa / Ghi chú: `docs/teacher-review-pack.md` (bản in: `docs/teacher-review-pack.html`). Phần tự sinh này không thay thế danh sách tay.
+
+- Dấu vân tay dữ liệu: `e742cd172a01`; tổng số mục cần rà: 604; mục ghim: 13.
+
+| Tập / nhóm | Tổng | Một nguồn | Tranh cãi | Số / mốc | Truyền thuyết | Cần người kiểm |
+|---|---:|---:|---:|---:|---:|---:|
+| ep01 | 25 | 2 | 5 | 3 | 6 | 1 |
+| ep02 | 19 | 1 | 2 | 3 | 7 | 1 |
+| ep03 | 15 | 1 | 2 | 4 | 0 | 1 |
+| ep04 | 19 | 2 | 2 | 5 | 3 | 1 |
+| ep05 | 16 | 3 | 5 | 4 | 8 | 1 |
+| ep06 | 22 | 2 | 7 | 7 | 3 | 2 |
+| ep07 | 19 | 2 | 5 | 5 | 7 | 2 |
+| ep08 | 15 | 0 | 6 | 6 | 1 | 1 |
+| ep10 | 27 | 3 | 9 | 12 | 5 | 1 |
+| ep11 | 4 | 0 | 1 | 1 | 2 | 0 |
+| ep12 | 15 | 3 | 4 | 3 | 4 | 3 |
+| ep13 | 19 | 1 | 7 | 5 | 2 | 3 |
+| ep14 | 13 | 1 | 3 | 5 | 5 | 2 |
+| ep15 | 18 | 3 | 6 | 9 | 2 | 3 |
+| ep16 | 18 | 4 | 4 | 5 | 0 | 2 |
+| ep17 | 15 | 4 | 6 | 7 | 1 | 3 |
+| ep17b | 22 | 4 | 8 | 13 | 1 | 2 |
+| ep18 | 20 | 5 | 5 | 9 | 2 | 4 |
+| ep19 | 16 | 3 | 3 | 5 | 2 | 1 |
+| ep19b | 24 | 1 | 8 | 13 | 3 | 1 |
+| ep20 | 12 | 4 | 6 | 7 | 2 | 2 |
+| ep21 | 17 | 5 | 7 | 9 | 4 | 2 |
+| ep22 | 16 | 1 | 3 | 11 | 2 | 1 |
+| ep23 | 13 | 0 | 7 | 7 | 2 | 1 |
+| ep23b | 30 | 5 | 9 | 19 | 9 | 1 |
+| ep24 | 17 | 2 | 5 | 8 | 2 | 1 |
+| ep25 | 21 | 2 | 5 | 10 | 2 | 3 |
+| ep25b | 24 | 1 | 7 | 18 | 3 | 2 |
+| ep26 | 16 | 0 | 4 | 9 | 2 | 2 |
+| ep27 | 13 | 3 | 3 | 7 | 2 | 2 |
+| cmp | 31 | 0 | 9 | 24 | 1 | 2 |
+| dyn | 31 | 0 | 14 | 25 | 1 | 1 |
+| today | 2 | 0 | 2 | 1 | 2 | 1 |
+
+Tập có mục cần rà (từ dữ liệu / ghi chú nghiên cứu) nhưng CHƯA được nhắc trong danh sách tay phía trên: ep11.
+
+<!-- review-pack:end -->

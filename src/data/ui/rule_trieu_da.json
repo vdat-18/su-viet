@@ -1,0 +1,42 @@
+{
+ "tdd_rule_intro": {
+  "vi": "Biên giới Nam Việt: đánh nhiều thì thế căng lên, đứng ở trạm sứ giả một lúc thì thế dịu xuống. Lịch sử cũng vậy: lúc căng lúc dịu giữa Nam Việt và nhà Hán. (Số liệu là luật chơi, không phải lịch sử. Kẻ địch là hư cấu.)",
+  "en": "The Nam Viet border: fighting raises the tension, standing at the envoy post for a while lowers it. History swung the same way between Nam Viet and Han. (The numbers are game rules, not history. The enemy is fiction.)"
+ },
+ "tdd_rule_tense": {
+  "vi": "Thế căng! Sử chép: sau lệnh cấm vận của Lã Hậu, Triệu Đà xưng đế và đánh Trường Sa. Địch hung hãn hơn, hãy về trạm sứ giả.",
+  "en": "Tension is high! The records say: after Empress Lu's embargo, Trieu Da declared himself emperor and attacked Changsha. The enemy grows fierce, so return to the envoy post."
+ },
+ "tdd_rule_calm": {
+  "vi": "Thế dịu lại. Sử chép: năm 196 TCN sứ Lục Giả đến, Triệu Đà thần phục trên danh nghĩa; đến năm 179 TCN, dưới thời Hán Văn Đế, ông lại thần phục.",
+  "en": "Calm returns. The records say: in 196 BCE the envoy Lu Jia came and Trieu Da accepted nominal submission; in 179 BCE, under Emperor Wen of Han, he submitted again."
+ },
+ "tdd_rule_boss": {
+  "vi": "Tướng tiên phong hư cấu xuất hiện. Hãy giữ thế dịu trước khi giao chiến.",
+  "en": "The fictional vanguard commander appears. Keep the tension low before the fight."
+ },
+ "tdd_rule_boss_dead": {
+  "vi": "Bài học: sách xưa chép nhà Triệu là một triều đại Việt, từ thế kỷ XVIII nhiều người coi đó là xâm lược. Sử gia đọc nguồn theo cách khác nhau, em hãy đọc nhiều nguồn.",
+  "en": "Lesson: old books counted the Trieu as a Vietnamese dynasty, while from the 18th century many saw an invasion. Historians read the sources differently, so read many sources."
+ },
+ "tdd_rule_post": {
+  "vi": "Trạm sứ giả",
+  "en": "Envoy post"
+ },
+ "tdd_rule_hud": {
+  "vi": "Thế căng: %d/100 (%s)",
+  "en": "Tension: %d/100 (%s)"
+ },
+ "tdd_rule_s_calm": {
+  "vi": "dịu",
+  "en": "calm"
+ },
+ "tdd_rule_s_mid": {
+  "vi": "vừa",
+  "en": "steady"
+ },
+ "tdd_rule_s_tense": {
+  "vi": "căng",
+  "en": "tense"
+ }
+}

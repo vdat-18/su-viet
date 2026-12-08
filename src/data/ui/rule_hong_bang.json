@@ -1,0 +1,58 @@
+{
+ "hb_rule_intro": {
+  "vi": "[Truyền thuyết] Thủy Tinh dâng nước đánh Sơn Tinh. Nước lũ dâng dần về làng, quân nước chạy nhanh hơn trong nước. Hãy đứng trên gò đất (vòng vàng) cho đầy vòng để đắp đất, nước sẽ lùi lại. (Gò đất, số liệu là thiết kế trò chơi.)",
+  "en": "[Legend] Thuy Tinh raises the flood against Son Tinh. The water creeps towards the village and the water host runs faster in it. Stand on an earth mound (gold ring) until the ring fills to raise earth and push the water back. (Mounds and numbers are game design.)"
+ },
+ "hb_rule_fact": {
+  "vi": "[Có thật] Văn hóa Đông Sơn: người xưa trồng lúa nước, đúc đồng và làm trống đồng khắc hình thuyền, chim. Trống đồng Ngọc Lũ khoảng 2.000 đến 2.500 năm tuổi.",
+  "en": "[True] The Dong Son culture: people grew wet rice, cast bronze and made bronze drums carved with boats and birds. The Ngoc Lu drum is about 2,000 to 2,500 years old."
+ },
+ "hb_rule_legend": {
+  "vi": "[Truyền thuyết] Thủy Tinh tới! Truyện Sơn Tinh – Thủy Tinh kể về thời vua Hùng thứ mười tám, không phải một trận đánh có thật.",
+  "en": "[Legend] Thuy Tinh arrives! The Son Tinh and Thuy Tinh tale is set in the time of the eighteenth Hung King and is not a real battle."
+ },
+ "hb_rule_fall": {
+  "vi": "Nước rút bớt. Em vẫn nên đắp thêm đất khi nước dâng lên lại.",
+  "en": "The water falls a little. Keep raising earth when it rises again."
+ },
+ "hb_rule_lesson": {
+  "vi": "Bài học: truyền thuyết này giải thích lũ lụt hằng năm ở miền Bắc và ca ngợi sức người chống thiên tai. Bằng chứng thật nằm ở khảo cổ Đông Sơn.",
+  "en": "Lesson: this legend explains the yearly floods in the north and praises people's strength against natural disasters. The real evidence lies in Dong Son archaeology."
+ },
+ "hb_rule_warn": {
+  "vi": "Nước sắp tới làng! Chạy tới gò đất để đắp đất.",
+  "en": "The water is nearly at the village! Run to an earth mound to raise earth."
+ },
+ "hb_rule_first": {
+  "vi": "Nước lùi lại! Mỗi gò cần nghỉ một lúc rồi mới đắp tiếp được. Hãy luân phiên các gò.",
+  "en": "The water falls back! Each mound needs a rest before the next use, so take turns between mounds."
+ },
+ "hb_rule_raised": {
+  "vi": "Nước lùi!",
+  "en": "Water back!"
+ },
+ "hb_rule_hud": {
+  "vi": "Nước lũ (truyền thuyết): %d%%",
+  "en": "Flood (legend): %d%%"
+ },
+ "hb_rule_hud2": {
+  "vi": "Gò đất sẵn sàng: %d/%d",
+  "en": "Mounds ready: %d/%d"
+ },
+ "hb_rule_hud_hit": {
+  "vi": "Nước đang ngập làng!",
+  "en": "The water is flooding the village!"
+ },
+ "hb_rule_tag": {
+  "vi": "Truyền thuyết",
+  "en": "Legend"
+ },
+ "hb_rule_site": {
+  "vi": "Đắp đất",
+  "en": "Raise earth"
+ },
+ "hb_rule_site_rest": {
+  "vi": "Đang nghỉ",
+  "en": "Resting"
+ }
+}

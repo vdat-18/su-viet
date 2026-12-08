@@ -19,3 +19,39 @@ if [ -n "$GODOT" ]; then
 else
 	bash tools/godot.sh --headless --path . -s res://tests/journal_tests.gd --quit-after 3000
 fi
+
+if [ -n "$GODOT" ]; then
+	"$GODOT" --headless --path . -s res://tests/lesson_tests.gd --quit-after 3000
+else
+	bash tools/godot.sh --headless --path . -s res://tests/lesson_tests.gd --quit-after 3000
+fi
+
+if [ -n "$GODOT" ]; then
+	"$GODOT" --headless --path . -s res://tests/mapquiz_tests.gd --quit-after 3000
+else
+	bash tools/godot.sh --headless --path . -s res://tests/mapquiz_tests.gd --quit-after 3000
+fi
+
+if [ -n "$GODOT" ]; then
+	"$GODOT" --headless --path . -s res://tests/classquiz_tests.gd --quit-after 3000
+else
+	bash tools/godot.sh --headless --path . -s res://tests/classquiz_tests.gd --quit-after 3000
+fi
+
+if [ -n "$GODOT" ]; then
+	"$GODOT" --headless --path . -s res://tests/suggest_tests.gd --quit-after 3000
+else
+	bash tools/godot.sh --headless --path . -s res://tests/suggest_tests.gd --quit-after 3000
+fi
+
+if [ -n "$GODOT" ]; then
+	"$GODOT" --headless --path . -s res://tests/sorter_check.gd --quit-after 3000
+else
+	bash tools/godot.sh --headless --path . -s res://tests/sorter_check.gd --quit-after 3000
+fi
+
+if [ -n "$GODOT" ]; then
+	"$GODOT" --headless --path . -s res://tests/compare_check.gd --quit-after 3000
+else
+	bash tools/godot.sh --headless --path . -s res://tests/compare_check.gd --quit-after 3000
+fi

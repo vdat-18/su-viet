@@ -12,9 +12,9 @@ const MAIN := [
 	["explore_games_btn", "minigames", "hub_d_games"], ["hub_album", "album", "hub_d_album"], ["explore_map_btn", "vnmap", "hub_d_map"],
 ]
 const MORE := [
-	["hub_learn", [["btn_tutor", "tutor"], ["nb_btn", "notebook"], ["jn_btn", "journal"], ["btn_vocab", "vocab"], ["gl_title", "glossary"], ["dyn_title", "dynasties"]]],
-	["hub_play", [["g2_title", "minigames2"], ["btn_order", "order"], ["pq_title", "picquiz"], ["fc_title", "factcheck"], ["cr_title", "crossroads"], ["duel_title", "duel"], ["cq_title", "classquiz"], ["hub_endless", "endless"]]],
-	["hub_discover", [["explore_people_btn", "people"], ["yl_title", "yearline"], ["td_title", "today"], ["cert_title", "certificate"]]],
+	["hub_learn", [["btn_tutor", "tutor"], ["nb_btn", "notebook"], ["jn_btn", "journal"], ["btn_vocab", "vocab"], ["gl_title", "glossary"], ["dyn_title", "dynasties"], ["tc_title", "tactics_codex"], ["fl_title", "flashcards"]]],
+	["hub_play", [["g2_title", "minigames2"], ["btn_order", "order"], ["pq_title", "picquiz"], ["fc_title", "factcheck"], ["so_title", "sorter"], ["cw_title", "crossword"], ["wh_title", "whoami"], ["mm_title", "memory"], ["bz_title", "blitz"], ["cr_title", "crossroads"], ["duel_title", "duel"], ["cq_title", "classquiz"], ["hub_endless", "endless"]]],
+	["hub_discover", [["explore_people_btn", "people"], ["yl_title", "yearline"], ["td_title", "today"], ["cmp_title", "compare"], ["st_title", "stats"], ["cert_title", "certificate"]]],
 ]
 
 

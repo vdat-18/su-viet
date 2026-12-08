@@ -30,6 +30,7 @@ const FRAME_SVG := """<svg xmlns="http://www.w3.org/2000/svg" width="96" height=
 </g></svg>"""
 const FRAME_MARGIN := 20
 const HUD_BG := Color("1c1412")  # lacquer black
+const ACCESS := preload("res://src/core/access.gd")
 const KEYNAV := preload("res://src/ui/keynav.gd")
 const HINT_LAYER := preload("res://src/ui/hint_layer.gd")
 const HOLD_SEC := 0.5  # press-and-hold on touch shows the button's usage hint
@@ -64,12 +65,18 @@ static func box(bg: Color, border: Color = INK, radius: int = 12, bw: int = 3, p
 
 static func make_theme() -> Theme:
 	var t := Theme.new()
-	t.default_font = FONT_BODY
-	t.default_font_size = BASE_FONT
+	var body: Font = ACCESS.font(FONT_BODY, "body")
+	var strong: Font = ACCESS.font(FONT_STRONG, "strong")
+	t.default_font = body
+	t.default_font_size = fs(BASE_FONT)
 	for type: String in ["Button", "OptionButton", "CheckButton"]:
-		t.set_font("font", type, FONT_STRONG)
-	t.set_font("italics_font", "RichTextLabel", FONT_ITALIC)
-	t.set_font("bold_font", "RichTextLabel", FONT_STRONG)
+		t.set_font("font", type, strong)
+	# easy-read mode: no italics, taller line gap
+	t.set_font("italics_font", "RichTextLabel", body if ACCESS.dyslexia() else FONT_ITALIC)
+	t.set_font("bold_font", "RichTextLabel", strong)
+	if ACCESS.dyslexia():
+		t.set_constant("line_spacing", "Label", ACCESS.LINE_SPACING)
+		t.set_constant("line_separation", "RichTextLabel", ACCESS.LINE_SPACING)
 	t.set_color("font_color", "Label", INK)
 	t.set_color("font_color", "RichTextLabel", INK)
 	t.set_color("default_color", "RichTextLabel", INK)
@@ -105,7 +112,7 @@ static func make_theme() -> Theme:
 	tip.shadow_offset = Vector2(0, 3)
 	t.set_stylebox("panel", "TooltipPanel", tip)
 	t.set_color("font_color", "TooltipLabel", INK)
-	t.set_font("font", "TooltipLabel", FONT_BODY)
+	t.set_font("font", "TooltipLabel", body)
 	t.set_font_size("font_size", "TooltipLabel", 20)
 	t.set_constant("outline_size", "TooltipLabel", 0)
 	install_hints()
@@ -312,9 +319,17 @@ static func stars(got: int, size: float = 24.0, total: int = 3) -> Control:
 ## Font size honouring the "large text" accessibility option (save key big_text).
 ## Sizes of BIG_TEXT_LIMIT and above are left alone so big titles do not break layouts.
 static func fs(size: int) -> int:
-	if size < BIG_TEXT_LIMIT and bool(Save.get_v("big_text", false)):
-		return roundi(size * BIG_TEXT_SCALE)
+	if size < BIG_TEXT_LIMIT:
+		var pct: int = ACCESS.text_scale()
+		if pct != 100:
+			return roundi(size * pct / 100.0)
 	return size
+
+
+## Right / wrong / careful marker drawn as a shape (circle+tick, square+cross, triangle+bar) so a state
+## never rests on red/green alone. kind: "ok", "bad", "warn". Zero-size when the pupil turned markers off.
+static func mark(kind: String, size: float = 28.0) -> Control:
+	return ACCESS.mark(kind, size)
 
 
 static func button(text: String, cb: Callable, min_size: Vector2 = Vector2(0, 52)) -> Button:
@@ -574,7 +589,7 @@ static func rich(bbcode: String, size: int = 22) -> RichTextLabel:
 	r.scroll_active = false
 	size = fs(size)
 	r.add_theme_font_size_override("normal_font_size", size)
-	r.add_theme_font_size_override("italics_font_size", int(size * 0.85))
+	r.add_theme_font_size_override("italics_font_size", size if ACCESS.dyslexia() else int(size * 0.85))
 	r.add_theme_font_size_override("bold_font_size", size)
 	r.text = bbcode
 	return r
@@ -605,7 +620,7 @@ static func page(parent: Control, title: String, back: String = "timeline", back
 	full(bg)
 	parent.add_child(bg)
 	var tint := ColorRect.new()
-	tint.color = Color(PAPER, 0.80)  # fade the illustrated paper so it never competes with text
+	tint.color = Color(PAPER, 1.0 if ACCESS.dyslexia() else 0.80)  # fade the illustrated paper so it never competes with text
 	full(tint)
 	parent.add_child(tint)
 	var m := MarginContainer.new()

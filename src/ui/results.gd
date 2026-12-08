@@ -4,6 +4,7 @@ extends Control
 
 const CL := preload("res://src/ui/classroom.gd")
 const Badges := preload("res://src/core/badges.gd")
+const PT := preload("res://src/core/playtest.gd")
 
 var args: Dictionary = {}
 
@@ -15,6 +16,10 @@ func _ready() -> void:
 		args = {"episode": Data.episodes[2]["id"], "win": true, "stars": 3, "kills": 40, "quiz_right": 3, "quiz_total": 3,
 			"merit": 120, "time": 300, "bonus": true, "side": "(demo)"}
 	var win: bool = bool(args.get("win", false))
+	# classroom playtest: one finished real battle = one attempt (own file, see core/playtest.gd); not for the dev demo
+	var counted: bool = args.has("quiz_total") and str(args.get("side", "")) != "(demo)" and Data.episode(str(args.get("episode", ""))).size() > 0
+	if counted:
+		counted = PT.record_run(str(args.get("episode", "")), bool(args.get("win", false)), int(args.get("time", 0)))
 	Sfx.music("story")
 	var ep := Data.episode(str(args.get("episode", "")))
 	var content := UI.page(self, Loc.t("results_win") if win else Loc.t("results_lose"), "timeline")
@@ -94,6 +99,8 @@ func _ready() -> void:
 	var entry := CL.result_for_run(args) if args.has("quiz_total") else {}
 	if not entry.is_empty():
 		right.add_child(CL.code_panel(entry))
+	if counted:
+		right.add_child(_feedback_row(str(args.get("episode", ""))))
 	var btns := HBoxContainer.new()
 	btns.add_theme_constant_override("separation", 10)
 	right.add_child(btns)
@@ -101,3 +108,35 @@ func _ready() -> void:
 	btns.add_child(UI.button(Loc.t("btn_codex"), func(): Fx.goto("codex", {"back": "timeline", "episode": ep["id"]}), Vector2(150, 54)))
 	btns.add_child(UI.button(Loc.t("btn_tutor"), func(): Fx.goto("tutor", {"back": "timeline"}), Vector2(180, 54)))
 	btns.add_child(UI.button(Loc.t("btn_timeline"), func(): Fx.goto("timeline"), Vector2(200, 54)))
+
+
+## Optional, skippable feedback for the teacher's playtest data: difficulty (3 buttons) and fun (2 buttons).
+func _feedback_row(ep_id: String) -> Control:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	var ask := UI.label(Loc.t("plt_ask"), 18, Color(UI.INK, 0.75))
+	ask.custom_minimum_size = Vector2(560, 0)
+	box.add_child(ask)
+	var thanks := UI.label(Loc.t("plt_thanks"), 18, UI.GREEN)
+	thanks.custom_minimum_size = Vector2(560, 0)
+	thanks.visible = false
+	box.add_child(thanks)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	box.add_child(row)
+	var groups := {"diff": [], "fun": []}
+	var pick := func(kind: String, v: String):
+		if PT.vote(ep_id, kind, v):
+			for b in groups[kind]:
+				(b as Button).disabled = true
+			thanks.visible = true
+	for v in PT.DIFFS:
+		var b := UI.button(Loc.t("plt_diff_" + v), func(): pick.call("diff", v), Vector2(130, 46))
+		groups["diff"].append(b)
+		row.add_child(b)
+	row.add_child(Control.new())
+	for v in PT.FUNS:
+		var b := UI.button(Loc.t("plt_fun_" + v), func(): pick.call("fun", v), Vector2(110, 46))
+		groups["fun"].append(b)
+		row.add_child(b)
+	return box

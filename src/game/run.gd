@@ -25,6 +25,7 @@ const KINDS := {
 	"heavy": {"hp": 120.0, "speed": 62.0, "radius": 36.0, "h": 156.0, "contact": 16.0, "merit": 4, "draft": 0.62, "rate": 0.0},
 }
 
+const Access := preload("res://src/core/access.gd")
 var args: Dictionary = {}
 var ep: Dictionary = {}
 var mode: Dictionary = {}
@@ -299,7 +300,8 @@ func _ready() -> void:
 	add_child(cam)
 	cam.make_current()
 	_build_hud()
-	Sfx.music("battle")
+	Music.play(Music.mood_for_episode(str(ep.get("id", ""))))
+	Music.prewarm(["boss", "win", "lose"])
 	state = "intro"
 	_adapt_setup()
 	var brief = _module("res://src/game/briefing.gd") if not bot and not endless and not short and not args.has("no_brief") else null
@@ -1129,6 +1131,7 @@ func _spawn(kind: String, at: Vector2 = Vector2.INF) -> void:
 		u.tex = Fx.tex("spr_land_boss") if land and Fx.tex("spr_land_boss") else Fx.tex("spr_boss")
 		boss = u
 		boss_spawned = true
+		Music.play("boss")
 		_show_boss_bar(b)
 		_bark("boss")
 	else:
@@ -1801,7 +1804,7 @@ func draw_overlay(o: Node2D) -> void:
 	var view := Rect2(Vector2.ZERO, Vector2(W, H))
 	if cam:
 		view = Rect2(cam.get_screen_center_position() - Vector2(W, H) * 0.5, Vector2(W, H))
-	if hurt_flash > 0.0:
+	if hurt_flash > 0.0 and not Access.reduce_motion():
 		o.draw_rect(view.grow(20.0), Color(0.8, 0.1, 0.05, hurt_flash * 0.25))
 	if WW > W or WH > H:
 		# arrows at the screen edge point to enemies you cannot see yet

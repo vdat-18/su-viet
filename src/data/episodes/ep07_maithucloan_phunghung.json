@@ -27,6 +27,7 @@
  },
  "mode": {
   "type": "waves",
+  "rule": "mai_thuc_loan",
   "terrain": "land",
   "objective": "boss",
   "modifier": "none",

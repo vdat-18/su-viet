@@ -18,6 +18,7 @@
   "terrain": "land",
   "objective": "boss",
   "modifier": "fog",
+  "rule": "ba_trieu",
   "faction_color": "#2e7d4f",
   "waves": [
    {"light": 3, "archer": 1, "heavy": 0},

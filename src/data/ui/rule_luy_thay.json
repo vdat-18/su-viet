@@ -1,0 +1,42 @@
+{
+ "lt_rule_intro": {
+  "vi": "Lũy đất với ba cổng! Toán cướp (hư cấu) chỉ qua được cổng, mỗi lần ít người. Đứng ở cổng để gia cố khi lũy yếu. (Ba cổng, độ bền và thời gian là thiết kế trò chơi, không phải lịch sử.)",
+  "en": "An earth rampart with three gates! The (fictional) bandits can only pass through the gates, a few at a time. Stand at a gate to reinforce it when it weakens. (Three gates, strength and timings are game design, not history.)"
+ },
+ "lt_rule_lesson": {
+  "vi": "Sử sách: khoảng năm 1630-1631, theo kế của Đào Duy Từ, chúa Nguyễn cho đắp lũy đất ở Quảng Bình. Các sách ghi chiều dài khác nhau. Đây là chuyện có thật, nhưng màn chơi này là làng hư cấu, không đứng về bên nào.",
+  "en": "History: around 1630-1631, following Dao Duy Tu's plan, the Nguyen lord had earth ramparts built in Quang Binh. Books give different lengths. This is true history, but this level is a fictional village and takes no side."
+ },
+ "lt_rule_cost": {
+  "vi": "Cuộc chiến Trịnh - Nguyễn kéo dài từ 1627 đến 1672, hai bên đánh nhau bảy lần lớn mà không bên nào thắng hẳn. Người khổ nhất là dân thường.",
+  "en": "The Trinh-Nguyen war lasted from 1627 to 1672: seven major campaigns and no clear winner. Ordinary people suffered the most."
+ },
+ "lt_rule_weak": {
+  "vi": "Cổng đang yếu! Chạy tới gia cố.",
+  "en": "A gate is weakening! Run there to reinforce it."
+ },
+ "lt_rule_breach": {
+  "vi": "Một cổng bị chọc thủng! Cướp tràn qua nhiều hơn.",
+  "en": "A gate has been breached! More bandits pour through."
+ },
+ "lt_rule_mend": {
+  "vi": "Gia cố xong, lũy lại vững hơn.",
+  "en": "Reinforced: the rampart holds firmer again."
+ },
+ "lt_rule_rebuilt": {
+  "vi": "Sau mỗi đợt, dân làng sửa lại lũy. (Thiết kế trò chơi.)",
+  "en": "After each wave the villagers repair the rampart. (Game design.)"
+ },
+ "lt_rule_hud": {
+  "vi": "Lũy: %d%% | %d%% | %d%%",
+  "en": "Wall: %d%% | %d%% | %d%%"
+ },
+ "lt_rule_hud_hold": {
+  "vi": "Đứng ở cổng để gia cố",
+  "en": "Stand at a gate to mend"
+ },
+ "lt_rule_hud_breach": {
+  "vi": "Có cổng bị thủng!",
+  "en": "A gate is breached!"
+ }
+}

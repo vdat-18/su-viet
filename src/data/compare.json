@@ -1,0 +1,260 @@
+{
+ "note": "Data for the 'So sanh hai su kien' screen (src/ui/compare.gd, src/core/compare_gen.gd). AI draft, every fact traced to an episode codex card in docs/research/compare.md. check:true = needs teacher review. episodes: hand-picked short table cells (opponent, tactic, result) built from the cards listed in 'cards'; leaders / places point at people.json / places.json. pairs: hand-curated same/diff lines and quiz items, written only for the pairs listed here. Never auto-generate comparison text for other pairs.",
+ "check": true,
+ "default_pair": ["ep11_bachdang938", "ep17_bachdang1288"],
+ "episodes": {
+  "ep04_haibatrung": {
+   "y": 40,
+   "leaders": ["trung_sisters"],
+   "places": ["hat_mon", "me_linh"],
+   "cards": ["c04_han_rule", "c04_sisters", "c04_hat_mon", "c04_65", "c04_ma_yuan", "c04_end"],
+   "opp_key": "han",
+   "opp": {"vi": "Đông Hán (thái thú Tô Định; sau đó Mã Viện được cử sang đàn áp)", "en": "Eastern Han (Governor To Dinh; later Ma Vien was sent to crush the revolt)"},
+   "tactic_key": "uprising",
+   "tactic": {"vi": "Khởi nghĩa ở cửa sông Hát, đánh Mê Linh rồi các thành của nhà Hán. Sử sách chỉ chép sơ lược, không có chiến thuật cụ thể.", "en": "Rose at the Hat river mouth, attacked Me Linh and then the Han strongholds. The records give only brief outlines, with no detailed tactics."},
+   "result_key": "defeated",
+   "result": {"vi": "Giành quyền tự chủ hơn ba năm, Trưng Trắc làm vua; thất bại trước Mã Viện (năm 43). Số phận hai bà có hai cách kể.", "en": "Held independence a little over three years with Trung Trac as queen; defeated by Ma Vien (43 CE). The sisters' fate has two accounts."}
+  },
+  "ep05_batrieu": {
+   "y": 248,
+   "leaders": ["ba_trieu"],
+   "places": ["nui_nua"],
+   "cards": ["c05_wu_rule", "c05_who", "c05_uprising_248", "c05_lu_yin", "c05_brother_nua", "c05_elephant", "c05_end"],
+   "opp_key": "wu",
+   "opp": {"vi": "Đông Ngô (tướng Lục Dận được cử sang đàn áp)", "en": "Eastern Wu (the general Luc Dan was sent to crush the revolt)"},
+   "tactic_key": "uprising",
+   "tactic": {"vi": "Khởi nghĩa ở Cửu Chân rồi lan sang Giao Chỉ. Sử sách rất ngắn; núi Nưa, voi trận, áo giáp vàng là truyền thuyết hoặc truyền miệng.", "en": "Revolt began in Cuu Chan and spread to Giao Chi. The records are very brief; Nua Mountain, the war elephant and the golden robe are legend or oral tradition."},
+   "result_key": "defeated",
+   "result": {"vi": "Bị Lục Dận dẹp sau vài tháng (hắn dùng cả quân lẫn dụ hàng thủ lĩnh). Số phận bà có nhiều cách kể.", "en": "Put down by Luc Dan after several months (he used both troops and persuasion of chiefs). Accounts of her fate differ."}
+  },
+  "ep11_bachdang938": {
+   "y": 938,
+   "leaders": ["ngo_quyen"],
+   "places": ["bach_dang"],
+   "cards": ["c938_ngo_quyen", "c938_nam_han", "c938_hoang_thao", "c938_tide", "c938_stakes", "c938_after", "c938_archaeology"],
+   "opp_key": "south_han",
+   "opp": {"vi": "Nam Hán (hạm đội do Lưu Hoằng Tháo chỉ huy)", "en": "Southern Han (fleet commanded by Liu Hongcao)"},
+   "tactic_key": "tide_stakes",
+   "tactic": {"vi": "Dùng thủy triều và cọc gỗ bịt sắt cắm ngầm: nhử thuyền giặc vào lúc nước lên, đánh khi nước rút.", "en": "Used the tide and hidden iron-tipped stakes: let the enemy ships in on the rising tide and struck as the water fell."},
+   "result_key": "fleet_destroyed",
+   "result": {"vi": "Đánh tan hạm đội Nam Hán, Lưu Hoằng Tháo chết. Năm 939 Ngô Quyền xưng vương.", "en": "Southern Han fleet crushed, Liu Hongcao died. In 939 Ngo Quyen proclaimed himself king."}
+  },
+  "ep13_lehoan981": {
+   "y": 981,
+   "leaders": ["le_hoan"],
+   "places": ["bach_dang", "chi_lang"],
+   "cards": ["c13_throne", "c13_song_plan", "c13_routes", "c13_bach_dang", "c13_chi_lang", "c13_hau_nhan_bao", "c13_aftermath", "c13_stakes_disputed"],
+   "opp_key": "song",
+   "opp": {"vi": "Tống (tổng chỉ huy Hầu Nhân Bảo)", "en": "Song (chief commander Hou Renbao)"},
+   "tactic_key": "two_routes",
+   "tactic": {"vi": "Chống quân Tống tiến theo hai đường, thủy và bộ. Nơi diễn ra trận quyết định (Bạch Đằng hay Chi Lăng) vẫn còn tranh luận.", "en": "Met the Song advance by two routes, water and land. Where the decisive fight happened (Bach Dang or Chi Lang) is still debated."},
+   "result_key": "song_withdrew",
+   "result": {"vi": "Quân Tống rút về (tháng 4 năm 981), Hầu Nhân Bảo bị giết. Lê Hoàn trả hai tướng Tống bị bắt và xin giao hảo trở lại.", "en": "The Song withdrew (April 981), Hou Renbao was killed. Le Hoan returned two captured Song generals and asked to renew relations."}
+  },
+  "ep15_lythuongkiet1077": {
+   "y": 1075,
+   "leaders": ["ly_thuong_kiet"],
+   "places": ["nhu_nguyet"],
+   "cards": ["c15_ly_thuong_kiet", "c15_tien_phat", "c15_ung_chau", "c15_line", "c15_crossing", "c15_counter"],
+   "opp_key": "song",
+   "opp": {"vi": "Tống (quân do Quách Quỳ chỉ huy)", "en": "Song (army led by Guo Kui)"},
+   "tactic_key": "river_line",
+   "tactic": {"vi": "Tiến công trước (tiên phát chế nhân) năm 1075-1076, rồi giữ phòng tuyến sông Như Nguyệt với lũy đất và rào tre.", "en": "Struck first (tien phat che nhan) in 1075-1076, then held the Nhu Nguyet river line with an earthen rampart and bamboo fences."},
+   "result_key": "peace",
+   "result": {"vi": "Quân Tống không vượt được sông; hai bên giảng hòa đầu năm 1077 và quân Tống rút. Có sách gọi kết cục là chưa phân thắng bại.", "en": "The Song could not cross; the two sides made peace in early 1077 and the Song withdrew. Some books call the outcome inconclusive."}
+  },
+  "ep16_diephong_mongnguyen": {
+   "y": 1258,
+   "leaders": ["tran_hung_dao"],
+   "leader_note": {"vi": "Năm 1258 triều đình do vua Trần Thái Tông và Thái sư Trần Thủ Độ đứng đầu; ở lần chống Nguyên thứ hai, Trần Quốc Tuấn viết Hịch tướng sĩ và là tổng chỉ huy.", "en": "In 1258 the court was led by King Tran Thai Tong and Grand Preceptor Tran Thu Do; in the second war against the Yuan, Tran Quoc Tuan wrote the Proclamation to the Officers and was commander-in-chief."},
+   "places": ["thang_long"],
+   "cards": ["c16_1258", "c16_dien_hong", "c16_hich", "c16_1285", "c16_chuong_duong", "c16_toa_do", "c16_after"],
+   "opp_key": "yuan",
+   "opp": {"vi": "Mông - Nguyên (1258 quân Mông Cổ; 1285 quân Nguyên do Thoát Hoan và Toa Đô chỉ huy)", "en": "Mongol-Yuan (the Mongols in 1258; the Yuan army under Toghon and Sogetu in 1285)"},
+   "tactic_key": "counter_battles",
+   "tactic": {"vi": "Phản công ở Đông Bộ Đầu (1258); hội nghị Diên Hồng hỏi ý các bô lão (cuối 1284); phản công ở Tây Kết, Hàm Tử, Chương Dương (1285).", "en": "Counterattack at Dong Bo Dau (1258); the Dien Hong Conference asked the elders (late 1284); counterattacks at Tay Ket, Ham Tu and Chuong Duong (1285)."},
+   "result_key": "yuan_pushed_back",
+   "result": {"vi": "1258 quân Mông Cổ rút lui; 1285 quân Nguyên thiếu lương, bị phản công và phải rút trước tháng 6; Toa Đô bị giết.", "en": "In 1258 the Mongols withdrew; in 1285 the short-of-food Yuan army was counterattacked and had to retreat by June; Sogetu was killed."}
+  },
+  "ep17_bachdang1288": {
+   "y": 1288,
+   "leaders": ["tran_hung_dao"],
+   "places": ["bach_dang", "van_don"],
+   "cards": ["c17_why", "c17_van_don", "c17_hung_dao", "c17_plan", "c17_stakes", "c17_battle", "c17_contrast", "c17_after"],
+   "opp_key": "yuan",
+   "opp": {"vi": "Nguyên (thủy quân do Ô Mã Nhi chỉ huy; Thoát Hoan rút bộ)", "en": "Yuan (navy under Omar; Toghon withdrew by land)"},
+   "tactic_key": "tide_stakes",
+   "tactic": {"vi": "Cắm cọc ngầm ở sông Bạch Đằng, giả thua nhử địch lúc nước lên, đánh khi nước rút. Trước đó đánh đoàn thuyền lương ở Vân Đồn.", "en": "Drove stakes into the Bach Dang River, feigned defeat at high tide and struck as the water fell. Earlier the supply fleet was hit at Van Don."},
+   "result_key": "fleet_destroyed",
+   "result": {"vi": "Hạm đội Nguyên bị đánh tan, Ô Mã Nhi bị bắt (9/4/1288). Nguyên không chiếm được Đại Việt; hai bên giữ quan hệ triều cống trên danh nghĩa.", "en": "Yuan fleet broken up, Omar captured (9 April 1288). The Yuan did not conquer Dai Viet; a nominal tribute relationship was kept."}
+  },
+  "ep18_lamson1418": {
+   "y": 1418,
+   "leaders": ["le_loi"],
+   "places": ["lam_son", "tot_dong", "chi_lang"],
+   "cards": ["c18_minh_rule", "c18_le_loi", "c18_nguyen_trai", "c18_tot_dong", "c18_chi_lang", "c18_dong_quan_oath", "c18_dynasty"],
+   "opp_key": "ming",
+   "opp": {"vi": "Minh (đang đô hộ Đại Việt từ 1407; viện binh do Liễu Thăng chỉ huy)", "en": "Ming (ruling Dai Viet since 1407; relief army led by Liu Sheng)"},
+   "tactic_key": "pass_ambush",
+   "tactic": {"vi": "Phục kích: ở Tốt Động - Chúc Động (1426) và Chi Lăng - Xương Giang (1427), giả vờ rút lui để dụ kỵ binh vào đầm lầy.", "en": "Ambushes: at Tot Dong - Chuc Dong (1426) and Chi Lang - Xuong Giang (1427), where a feigned retreat drew cavalry into marshes."},
+   "result_key": "ming_withdrew",
+   "result": {"vi": "Lễ thề Đông Quan, quân Minh được rút về an toàn; năm 1428 Lê Lợi lên ngôi, lập nhà Hậu Lê.", "en": "The Dong Quan oath let the Ming troops withdraw safely; in 1428 Le Loi took the throne and founded the Later Le dynasty."}
+  },
+  "ep21_quangtrung1789": {
+   "y": 1788,
+   "leaders": ["quang_trung"],
+   "places": ["ngoc_hoi", "dong_da"],
+   "cards": ["c21_background", "c21_proclaim", "c21_march", "c21_ha_hoi", "c21_ngoc_hoi", "c21_dong_da", "c21_result"],
+   "opp_key": "qing",
+   "opp": {"vi": "Thanh (sang giúp Lê Chiêu Thống; các tướng Tôn Sĩ Nghị, Hứa Thế Hanh)", "en": "Qing (came to help Le Chieu Thong; generals Sun Shiyi and Xu Shiheng)"},
+   "tactic_key": "speed_columns",
+   "tactic": {"vi": "Hành quân thần tốc, chia nhiều cánh quân từ Tam Điệp; dùng ván che và voi chiến phá đồn Ngọc Hồi (mùng 5 Tết Kỷ Dậu, 30/1/1789).", "en": "Rapid march, columns split at Tam Diep; shield boards and war elephants broke the Ngoc Hoi fort (5th of Tet, 30 January 1789)."},
+   "result_key": "qing_collapsed",
+   "result": {"vi": "Quân Thanh tan rã; Quang Trung vào Thăng Long chiều mùng 5 Tết. Năm 1789 nhà Thanh công nhận Quang Trung.", "en": "The Qing army collapsed; Quang Trung entered Thang Long on the afternoon of the 5th of Tet. In 1789 the Qing recognized Quang Trung."}
+  }
+ },
+ "pairs": [
+  {
+   "a": "ep11_bachdang938", "b": "ep17_bachdang1288", "status": "draft", "check": true,
+   "src": ["c17_contrast", "c938_archaeology", "c17_van_don", "c938_after", "c17_after"],
+   "same": [
+    {"vi": "Cả hai trận đều diễn ra trên sông Bạch Đằng, đều dùng thủy triều và cọc để đánh thuyền địch.", "en": "Both battles were on the Bach Dang River and both used the tide and stakes against enemy ships."},
+    {"vi": "Cả hai lần quân xâm lược đều bị đánh tan hạm đội và phải lui.", "en": "In both, the invader's fleet was broken up and the invasion failed."}
+   ],
+   "diff": [
+    {"vi": "938: Ngô Quyền đánh hạm đội Nam Hán. 1288: Trần Hưng Đạo đánh hạm đội Nguyên. Hai trận cách nhau khoảng 350 năm.", "en": "938: Ngo Quyen beat a Southern Han fleet. 1288: Tran Hung Dao beat a Yuan fleet. The battles were about 350 years apart."},
+    {"vi": "Bằng chứng: với 1288 có cả sử sách và các bãi cọc đã khai quật; với 938 chủ yếu là sử sách, cọc của năm 938 chưa được xác nhận chắc chắn.", "en": "Evidence: for 1288 there are both chronicles and excavated stake fields; for 938 it is mainly written evidence, and stakes from 938 are not firmly confirmed."},
+    {"vi": "Năm 1288 còn có trận đánh đoàn thuyền lương ở Vân Đồn trước đó.", "en": "In 1288 the supply fleet had also been struck earlier at Van Don."}
+   ],
+   "quiz": [
+    {"q": {"vi": "Các bãi cọc khai quật ở Yên Giang, Vạn Muối, Mã Ngựa phần lớn thuộc về trận nào?", "en": "The stake fields excavated at Yen Giang, Van Muoi and Ma Ngua mostly belong to which battle?"}, "answer": "b"},
+    {"q": {"vi": "Trận nào dùng cả thủy triều và cọc?", "en": "Which battle used both the tide and stakes?"}, "answer": "both"},
+    {"q": {"vi": "Trước trận nào, đoàn thuyền lương của địch bị đánh ở Vân Đồn?", "en": "Before which battle was the enemy supply fleet struck at Van Don?"}, "answer": "b"}
+   ]
+  },
+  {
+   "a": "ep04_haibatrung", "b": "ep05_batrieu", "status": "draft", "check": true,
+   "src": ["c04_sisters", "c04_65", "c04_ma_yuan", "c05_who", "c05_uprising_248", "c05_lu_yin", "c05_legacy"],
+   "same": [
+    {"vi": "Cả hai là khởi nghĩa chống ách đô hộ phương Bắc, do phụ nữ lãnh đạo, và đều thất bại.", "en": "Both were uprisings against Northern Domination led by women, and both were put down."},
+    {"vi": "Sử sách chép ngắn; nhiều chi tiết quen thuộc là truyền thuyết hoặc do trò chơi hư cấu.", "en": "The records are brief; many familiar details are legend, or invented for the game."}
+   ],
+   "diff": [
+    {"vi": "Năm 40 (Đông Hán, hai chị em Trưng Trắc, Trưng Nhị) và năm 248 (Đông Ngô, bà Triệu).", "en": "40 CE (Eastern Han, the two sisters Trung Trac and Trung Nhi) and 248 CE (Eastern Wu, Lady Trieu)."},
+    {"vi": "Hai Bà Trưng lên ngôi, đóng đô ở Mê Linh, giữ quyền tự chủ hơn ba năm. Với bà Triệu, sử sách chỉ chép cuộc nổi dậy bị dẹp sau vài tháng.", "en": "The Trung sisters took the throne at Me Linh and held independence a little over three years. For Lady Trieu the records only note a revolt put down after several months."},
+    {"vi": "Nhà Hán cử Mã Viện; nhà Ngô cử Lục Dận.", "en": "Han sent Ma Vien; Wu sent Luc Dan."},
+    {"vi": "Sử Trung Quốc ghi cuộc nổi dậy năm 248 nhưng không nêu tên một nữ thủ lĩnh.", "en": "Chinese records note the 248 revolt but do not name a woman leader."}
+   ],
+   "quiz": [
+    {"q": {"vi": "Cuộc khởi nghĩa nào do hai chị em lãnh đạo?", "en": "Which uprising was led by two sisters?"}, "answer": "a"},
+    {"q": {"vi": "Cuộc khởi nghĩa nào bị tướng Lục Dận dẹp?", "en": "Which uprising was put down by the general Luc Dan?"}, "answer": "b"},
+    {"q": {"vi": "Cuộc khởi nghĩa nào chống ách đô hộ phương Bắc?", "en": "Which uprising was against Northern Domination?"}, "answer": "both"}
+   ]
+  },
+  {
+   "a": "ep13_lehoan981", "b": "ep15_lythuongkiet1077", "status": "draft", "check": true,
+   "src": ["c13_song_plan", "c13_routes", "c13_hau_nhan_bao", "c13_aftermath", "c15_tien_phat", "c15_ung_chau", "c15_crossing", "c15_counter"],
+   "same": [
+    {"vi": "Cả hai lần Đại Cồ Việt / Đại Việt đều chống quân Tống và quân Tống đều rút về.", "en": "Both times Dai Co Viet / Dai Viet faced a Song army, and the Song army withdrew."},
+    {"vi": "Cả hai cuộc chiến đều kết thúc khi quân Tống rút về (981: Lê Hoàn xin giao hảo trở lại; 1077: hai bên giảng hòa).", "en": "Both wars ended with the Song army withdrawing (981: Le Hoan asked to renew relations; 1077: the two sides made peace)."}
+   ],
+   "diff": [
+    {"vi": "981: Lê Hoàn (nhà Tiền Lê) chống quân Tống do Hầu Nhân Bảo chỉ huy. 1075-1077: Lý Thường Kiệt (nhà Lý) chống quân do Quách Quỳ chỉ huy.", "en": "981: Le Hoan (Early Le) against the army of Hou Renbao. 1075-1077: Ly Thuong Kiet (Ly dynasty) against the army of Guo Kui."},
+    {"vi": "Năm 1075-1076 nhà Lý đánh trước sang đất Tống (Khâm, Liêm, Ung Châu); năm 981 quân Tống tiến vào hai đường thủy và bộ.", "en": "In 1075-1076 the Ly struck first across the border (Kham, Liem, Ung Chau); in 981 the Song came in by two routes, water and land."},
+    {"vi": "Năm 981 Hầu Nhân Bảo bị giết; năm 1077 Quách Quỳ nhận giảng hòa rồi rút quân.", "en": "In 981 Hou Renbao was killed; in 1077 Guo Kui accepted peace and withdrew."},
+    {"vi": "Năm 1077 có phòng tuyến sông Như Nguyệt; năm 981 nơi diễn ra trận quyết định còn tranh luận.", "en": "In 1077 there was the Nhu Nguyet river line; in 981 the place of the decisive fight is still debated."}
+   ],
+   "quiz": [
+    {"q": {"vi": "Cuộc chiến nào bắt đầu bằng việc đánh sang các châu Khâm, Liêm, Ung của nhà Tống?", "en": "Which war began with a strike on the Song prefectures of Kham, Liem and Ung?"}, "answer": "b"},
+    {"q": {"vi": "Trong cuộc chiến nào chủ tướng Tống bị giết?", "en": "In which war was the Song chief commander killed?"}, "answer": "a"},
+    {"q": {"vi": "Cuộc chiến nào là chống quân Tống?", "en": "Which war was against the Song army?"}, "answer": "both"}
+   ]
+  },
+  {
+   "a": "ep15_lythuongkiet1077", "b": "ep16_diephong_mongnguyen", "status": "draft", "check": true,
+   "src": ["c15_ly_thuong_kiet", "c15_tien_phat", "c15_line", "c15_counter", "c16_dien_hong", "c16_1285", "c16_chuong_duong", "c16_after"],
+   "same": [
+    {"vi": "Cả hai lần Đại Việt đều chống một đế quốc lớn ở phương Bắc và không bị chiếm.", "en": "Both times Dai Viet faced a large northern empire and was not conquered."},
+    {"vi": "Cả hai gắn với một văn bản nổi tiếng: bài thơ Nam quốc sơn hà (tác giả còn tranh luận) và Hịch tướng sĩ của Trần Quốc Tuấn.", "en": "Each is linked to a famous text: the poem Nam quoc son ha (author debated) and Tran Quoc Tuan's Proclamation to the Officers."}
+   ],
+   "diff": [
+    {"vi": "1075-1077: nhà Lý chống quân Tống. 1258-1285: nhà Trần chống quân Mông - Nguyên (còn lần thứ ba năm 1288).", "en": "1075-1077: the Ly against the Song. 1258-1285: the Tran against the Mongol-Yuan (with a third invasion in 1288)."},
+    {"vi": "Nhà Lý tiến công trước, rồi giữ một phòng tuyến sông. Nhà Trần họp hội nghị Diên Hồng hỏi ý các bô lão, rồi phản công qua nhiều trận (Tây Kết, Hàm Tử, Chương Dương).", "en": "The Ly struck first, then held a river line. The Tran held the Dien Hong Conference to ask the elders, then counterattacked in several battles (Tay Ket, Ham Tu, Chuong Duong)."},
+    {"vi": "Năm 1077 hai bên giảng hòa; năm 1285 quân Nguyên thiếu lương, bị phản công và phải rút.", "en": "In 1077 the two sides made peace; in 1285 the short-of-food Yuan army was counterattacked and had to retreat."}
+   ],
+   "quiz": [
+    {"q": {"vi": "Cuộc kháng chiến nào có hội nghị Diên Hồng hỏi ý các bô lão?", "en": "Which resistance included the Dien Hong Conference asking the elders?"}, "answer": "b"},
+    {"q": {"vi": "Cuộc kháng chiến nào bắt đầu bằng việc đánh trước sang đất địch?", "en": "Which resistance began by striking first into enemy land?"}, "answer": "a"},
+    {"q": {"vi": "Trong cuộc kháng chiến nào Đại Việt không bị chiếm?", "en": "In which resistance was Dai Viet not conquered?"}, "answer": "both"}
+   ]
+  },
+  {
+   "a": "ep18_lamson1418", "b": "ep21_quangtrung1789", "status": "draft", "check": true,
+   "src": ["c18_minh_rule", "c18_tot_dong", "c18_chi_lang", "c18_dong_quan_oath", "c18_dynasty", "c21_background", "c21_march", "c21_ngoc_hoi", "c21_result"],
+   "same": [
+    {"vi": "Cả hai đều đánh bại quân đội từ phương Bắc: nhà Minh và nhà Thanh.", "en": "Both defeated armies from the north: the Ming and the Qing."},
+    {"vi": "Cả hai thủ lĩnh (Lê Lợi, Nguyễn Huệ) đều xưng danh hiệu khi khởi sự hoặc trước trận quyết định (Bình Định Vương năm 1418; hoàng đế Quang Trung cuối năm 1788).", "en": "Both leaders (Le Loi, Nguyen Hue) took a title at the start or before the decisive campaign (Binh Dinh Vuong in 1418; Emperor Quang Trung in late 1788)."}
+   ],
+   "diff": [
+    {"vi": "Lam Sơn kéo dài nhiều năm (1418-1427) chống ách đô hộ của nhà Minh đã kéo dài từ 1407. Chiến dịch 1788-1789 là đánh quân Thanh sang giúp Lê Chiêu Thống, quãng thần tốc chỉ khoảng năm ngày.", "en": "Lam Son lasted years (1418-1427) against Ming rule that began in 1407. The 1788-1789 campaign was against a Qing army that came to help Le Chieu Thong, with a lightning stretch of about five days."},
+    {"vi": "Lam Sơn thắng bằng phục kích (Tốt Động, Chi Lăng). Tây Sơn hành quân thần tốc, chia nhiều cánh, dùng ván che và voi chiến phá đồn Ngọc Hồi.", "en": "Lam Son won by ambush (Tot Dong, Chi Lang). The Tay Son marched fast in several columns and used shield boards and war elephants to break the Ngoc Hoi fort."},
+    {"vi": "Kết cục: lễ thề Đông Quan, năm 1428 Lê Lợi lập nhà Hậu Lê. Năm 1789 Quang Trung vào Thăng Long và nhà Thanh công nhận ông.", "en": "Outcome: the Dong Quan oath, then Le Loi founded the Later Le dynasty in 1428. In 1789 Quang Trung entered Thang Long and the Qing recognized him."}
+   ],
+   "quiz": [
+    {"q": {"vi": "Cuộc đấu tranh nào dùng voi chiến phá đồn Ngọc Hồi?", "en": "Which struggle used war elephants to break the Ngoc Hoi fort?"}, "answer": "b"},
+    {"q": {"vi": "Cuộc đấu tranh nào kết thúc bằng lễ thề Đông Quan?", "en": "Which struggle ended with the Dong Quan oath?"}, "answer": "a"},
+    {"q": {"vi": "Cuộc đấu tranh nào đánh bại quân đội từ phương Bắc?", "en": "Which struggle defeated an army from the north?"}, "answer": "both"}
+   ]
+  },
+  {
+   "a": "ep11_bachdang938", "b": "ep13_lehoan981", "status": "draft", "check": true,
+   "src": ["c938_stakes", "c938_tide", "c13_routes", "c13_bach_dang", "c13_chi_lang", "c13_stakes_disputed", "c13_aftermath"],
+   "same": [
+    {"vi": "Cả hai cuộc chiến có hạm đội địch tiến vào sông Bạch Đằng và đều kết thúc với việc quân xâm lược rút lui.", "en": "In both wars an enemy fleet entered the Bach Dang River, and both ended with the invaders withdrawing."}
+   ],
+   "diff": [
+    {"vi": "938: Ngô Quyền chống Nam Hán. 981: Lê Hoàn chống nhà Tống.", "en": "938: Ngo Quyen against Southern Han. 981: Le Hoan against the Song."},
+    {"vi": "Sử sách ghi rõ việc cắm cọc ngầm năm 938. Việc dùng cọc năm 981 các sử cũ không chép rõ và còn tranh luận.", "en": "Sources record hidden stakes in 938. Stakes in 981 are not clearly recorded in the old chronicles and are debated."},
+    {"vi": "Năm 981 quân Tống đi hai đường, thủy và bộ; có sách nhắc Chi Lăng, nhưng nơi quyết định còn tranh luận.", "en": "In 981 the Song came by two routes, water and land; some books mention Chi Lang, but where it was decided is still debated."}
+   ],
+   "quiz": [
+    {"q": {"vi": "Cuộc chiến nào có tranh luận về việc có dùng cọc ngầm hay không?", "en": "In which war is the use of hidden stakes still debated?"}, "answer": "b"},
+    {"q": {"vi": "Cuộc chiến nào chống quân Nam Hán?", "en": "Which war was against Southern Han?"}, "answer": "a"},
+    {"q": {"vi": "Hạm đội địch tiến vào sông Bạch Đằng trong cuộc chiến nào?", "en": "In which war did an enemy fleet enter the Bach Dang River?"}, "answer": "both"}
+   ]
+  },
+  {
+   "a": "ep16_diephong_mongnguyen", "b": "ep17_bachdang1288", "status": "draft", "check": true,
+   "src": ["c16_1285", "c16_dien_hong", "c16_toa_do", "c16_after", "c17_why", "c17_van_don", "c17_battle", "c17_after"],
+   "same": [
+    {"vi": "Cùng một cuộc kháng chiến của nhà Trần chống Mông - Nguyên, với Trần Quốc Tuấn là thống soái.", "en": "The same Tran-dynasty resistance against the Mongol-Yuan, with Tran Quoc Tuan as commander-in-chief."},
+    {"vi": "Cả hai lần quân Nguyên thiếu lương và phải rút.", "en": "Both times the Yuan army was short of food and had to retreat."}
+   ],
+   "diff": [
+    {"vi": "1285 (lần thứ hai): Thoát Hoan từ phía bắc, Toa Đô từ phía nam; quân Trần thắng ở Tây Kết, Hàm Tử, Chương Dương, Toa Đô bị giết.", "en": "1285 (second war): Toghon from the north, Sogetu from the south; the Tran won at Tay Ket, Ham Tu and Chuong Duong, and Sogetu was killed."},
+    {"vi": "1288 (lần thứ ba): đoàn thuyền lương bị đánh ở Vân Đồn, rồi thủy quân Nguyên bị đánh tan trên sông Bạch Đằng ngày 9/4/1288, Ô Mã Nhi bị bắt.", "en": "1288 (third war): the supply fleet was struck at Van Don, then the Yuan navy was broken up on the Bach Dang River on 9 April 1288, and Omar was captured."}
+   ],
+   "quiz": [
+    {"q": {"vi": "Ở lần nào Ô Mã Nhi bị bắt?", "en": "In which war was Omar captured?"}, "answer": "b"},
+    {"q": {"vi": "Ở lần nào hội nghị Diên Hồng được họp?", "en": "In which war was the Dien Hong Conference held?"}, "answer": "a"},
+    {"q": {"vi": "Trong cuộc chiến năm 1285 hay 1288, Trần Quốc Tuấn là thống soái quân Trần ở lần nào?", "en": "In the war of 1285 or the war of 1288, in which was Tran Quoc Tuan commander of the Tran army?"}, "answer": "both"}
+   ]
+  },
+  {
+   "a": "ep17_bachdang1288", "b": "ep18_lamson1418", "status": "draft", "check": true,
+   "src": ["c17_plan", "c17_stakes", "c17_after", "c18_chi_lang", "c18_dong_quan_oath", "c18_minh_rule"],
+   "same": [
+    {"vi": "Cả hai thắng bằng cách giả thua hoặc giả rút lui để dụ địch vào chỗ bất lợi: thuyền mắc cọc khi nước rút (1288), kỵ binh sa đầm lầy (1427).", "en": "Both won by feigning defeat or retreat to draw the enemy into a bad spot: ships snagged on stakes as the tide fell (1288), cavalry drawn into marshes (1427)."}
+   ],
+   "diff": [
+    {"vi": "1288: nhà Trần chống quân Nguyên đang xâm lược, dùng thủy triều và cọc trên sông. 1427: nghĩa quân Lam Sơn chống ách đô hộ nhà Minh, phục kích ở ải Chi Lăng.", "en": "1288: the Tran against an invading Yuan army, using the tide and stakes on a river. 1427: the Lam Son rebels against Ming rule, ambushing at Chi Lang Pass."},
+    {"vi": "Cuộc chiến Lam Sơn kết thúc bằng lễ thề Đông Quan và việc lập nhà Hậu Lê năm 1428; năm 1288 Nguyên không chiếm được Đại Việt và hai bên giữ quan hệ triều cống trên danh nghĩa.", "en": "The Lam Son war ended with the Dong Quan oath and the founding of the Later Le in 1428; in 1288 the Yuan did not conquer Dai Viet and a nominal tribute relationship was kept."}
+   ],
+   "quiz": [
+    {"q": {"vi": "Trận nào dựa vào thủy triều?", "en": "Which battle relied on the tide?"}, "answer": "a"},
+    {"q": {"vi": "Cuộc chiến nào kết thúc bằng lễ thề Đông Quan?", "en": "Which war ended with the Dong Quan oath?"}, "answer": "b"},
+    {"q": {"vi": "Trận nào dùng cách giả thua hoặc giả rút để dụ địch?", "en": "Which battle used a feigned defeat or retreat to lure the enemy?"}, "answer": "both"}
+   ]
+  }
+ ]
+}

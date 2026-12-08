@@ -1,0 +1,14 @@
+{
+ "mus_vol": {"vi": "Nhạc nền", "en": "Background music"},
+ "mus_note": {"vi": "Nhạc tạo ngay trong máy, không dùng tệp âm thanh. Kéo về 0 để tắt.", "en": "Music is generated on your device, with no audio files. Slide to 0 to mute."},
+ "mus_mood_menu": {"vi": "Màn hình chính", "en": "Main menu"},
+ "mus_mood_story": {"vi": "Kể chuyện", "en": "Story"},
+ "mus_mood_ancient": {"vi": "Thời dựng nước (nhịp trống đồng)", "en": "Founding age (bronze-drum beat)"},
+ "mus_mood_lytran": {"vi": "Lý - Trần (sáo và đàn thưa)", "en": "Ly-Tran (flute and zither, sparse)"},
+ "mus_mood_resist": {"vi": "Kháng chiến (nhịp dồn)", "en": "Resistance (driving pulse)"},
+ "mus_mood_modern": {"vi": "Thời hiện đại (êm dịu)", "en": "Modern era (calm)"},
+ "mus_mood_battle": {"vi": "Chiến đấu", "en": "Battle"},
+ "mus_mood_boss": {"vi": "Trận quyết định", "en": "Boss / final wave"},
+ "mus_mood_win": {"vi": "Chiến thắng", "en": "Victory"},
+ "mus_mood_lose": {"vi": "Thất bại", "en": "Defeat"}
+}

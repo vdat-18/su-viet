@@ -1,0 +1,37 @@
+{
+ "dd_rule_intro": {
+  "vi": "Khảo sát đất Đại La! Đứng trong vòng vàng cạnh cột cờ, khi quanh đó không có địch, cho thanh đầy. Mỗi điểm xong sẽ hồi sức và giảm sát thương. Mỗi đợt mở thêm một điểm. (Cột khảo sát và các con số là thiết kế trò chơi; giặc là hư cấu.)",
+  "en": "Survey the land of Dai La! Stand in the gold ring by a flag pole, with no enemy nearby, until the bar fills. Each finished post heals you and cuts damage. One more post opens each wave. (Survey posts and numbers are game design; the raiders are fiction.)"
+ },
+ "dd_rule_n1": {"vi": "Giữa trời đất", "en": "Centre of the land"},
+ "dd_rule_n2": {"vi": "Rộng và phẳng", "en": "Broad and flat"},
+ "dd_rule_n3": {"vi": "Cao ráo, tránh lụt", "en": "High and dry"},
+ "dd_rule_p1": {
+  "vi": "[Có thật] Chiếu dời đô nói thành Đại La nằm giữa trời đất. Vua Lý Thái Tổ coi đó là lợi thế để đóng đô.",
+  "en": "[True] The Edict on the Transfer of the Capital says Dai La lies at the centre of the land. King Ly Thai To saw this as an advantage for a capital."
+ },
+ "dd_rule_p2": {
+  "vi": "[Có thật] Chiếu dời đô khen Đại La đất rộng và bằng phẳng, khác với Hoa Lư chật hẹp.",
+  "en": "[True] The edict praises Dai La as broad and flat, unlike narrow Hoa Lu."
+ },
+ "dd_rule_p3": {
+  "vi": "[Có thật] Chiếu dời đô nói Đại La cao ráo, tránh được ngập lụt. Chiếu kết thúc bằng câu hỏi ý kiến các quan.",
+  "en": "[True] The edict says Dai La is high and dry, safe from floods. It ends by asking the officials what they think."
+ },
+ "dd_rule_all": {
+  "vi": "Đã khảo sát đủ ba điểm mà Chiếu dời đô nêu. Năm 1010 nhà vua dời đô từ Hoa Lư ra Đại La, sau đổi tên là Thăng Long.",
+  "en": "All three points named in the edict are surveyed. In 1010 the king moved the capital from Hoa Lu to Dai La, later renamed Thang Long."
+ },
+ "dd_rule_blocked": {
+  "vi": "Còn địch gần điểm khảo sát! Hạ chúng trước đã.",
+  "en": "Enemies are near the survey post! Beat them back first."
+ },
+ "dd_rule_legend": {
+  "vi": "[Truyền thuyết] Tương truyền có rồng vàng bay lên khi thuyền vua cập bến, nên đặt tên Thăng Long. Đây là truyền thuyết, không phải bằng chứng. Thủ lĩnh giặc là hư cấu.",
+  "en": "[Legend] Tradition says a golden dragon rose as the king's boat arrived, hence the name Thang Long. This is a legend, not evidence. The raider chief is fiction."
+ },
+ "dd_rule_hud": {
+  "vi": "Khảo sát đất Đại La: %d/%d điểm",
+  "en": "Surveying Dai La: %d/%d posts"
+ }
+}

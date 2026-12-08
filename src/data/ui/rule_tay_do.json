@@ -1,0 +1,46 @@
+{
+ "td_rule_intro": {
+  "vi": "Thành đá Tây Đô! Đứng trong tường thành để bớt đau. Đứng cạnh súng thần công để nạp đạn rồi súng bắn vào quân Minh. Lòng dân tụt dần: lòng dân thấp thì súng chậm và yếu. (Số súng, tầm bắn và thời gian là thiết kế trò chơi, không phải lịch sử.)",
+  "en": "The stone citadel of Tay Do! Stand inside the walls to take less damage. Stand next to a gun to load it, then it fires on the Ming troops. Popular support drains over time: when it is low the guns are slow and weak. (The number of guns, their range and the timings are game design, not history.)"
+ },
+ "td_rule_lesson_wall": {
+  "vi": "Sử sách: Thành nhà Hồ xây bằng những khối đá lớn, nhiều khối nặng hơn 10 tấn. Đây là điểm mạnh có thật của nhà Hồ.",
+  "en": "History: the Ho citadel was built of huge stone blocks, many weighing over 10 tonnes. This was a real strength of the Ho."
+ },
+ "td_rule_lesson_gun": {
+  "vi": "Sử sách: Hồ Nguyên Trừng giỏi chế tạo súng. Nhưng ở Đa Bang năm 1407, chính quân Minh dùng súng và tên lửa làm voi chiến của nhà Hồ hoảng sợ.",
+  "en": "History: Ho Nguyen Trung was skilled at making guns. But at Da Bang in 1407 it was the Ming who used guns and fire-arrows to panic the Ho war elephants."
+ },
+ "td_rule_lesson_support": {
+  "vi": "Sử sách chép: năm 1405 Hồ Nguyên Trừng nói ông không sợ đánh, chỉ sợ lòng dân không theo (các bản dịch hơi khác nhau). Nhiều nhà sử học cho rằng cải cách của nhà Hồ táo bạo nhưng quá gấp nên mất lòng dân; cách đánh giá này còn được bàn luận.",
+  "en": "The chronicles record that in 1405 Ho Nguyen Trung said he did not fear fighting, only that the people would not follow (translations differ a little). Many historians say the Ho reforms were bold but too fast and lost popular support; this judgement is still debated."
+ },
+ "td_rule_low": {
+  "vi": "Lòng dân xuống thấp: súng nạp chậm và yếu. Hãy bảo vệ dân bằng cách hạ địch.",
+  "en": "Popular support is low: the guns load slowly and hit weakly. Defeat enemies to win people's trust back."
+ },
+ "td_rule_boss": {
+  "vi": "Trương Phụ đến! Trong game em còn giữ được thành. Trong lịch sử, Đa Bang thất thủ vào khoảng 19-20 tháng 1 năm 1407.",
+  "en": "Zhang Fu arrives! In the game you can still hold the citadel. In history Da Bang fell around 19-20 January 1407."
+ },
+ "td_rule_fire": {
+  "vi": "Bắn!",
+  "en": "Fire!"
+ },
+ "td_rule_hud": {
+  "vi": "Súng sẵn sàng: %d/%d  |  Lòng dân: %d%%",
+  "en": "Guns ready: %d/%d  |  Support: %d%%"
+ },
+ "td_rule_hud_in": {
+  "vi": "Trong tường đá: bớt sát thương",
+  "en": "Inside stone walls: less damage"
+ },
+ "td_rule_hud_out": {
+  "vi": "Ngoài thành: không có tường che",
+  "en": "Outside the walls: no cover"
+ },
+ "td_rule_hud_low": {
+  "vi": "Lòng dân thấp! Súng yếu",
+  "en": "Support low! Guns weak"
+ }
+}

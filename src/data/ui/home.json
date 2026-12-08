@@ -1,0 +1,9 @@
+{
+  "hm_today_head": {"vi": "Hôm nay trong lịch sử", "en": "Today in history"},
+  "hm_tip_head": {"vi": "Gợi ý hôm nay", "en": "Today's tip"},
+  "hm_s_daily": {"vi": "Làm thử thách mỗi ngày", "en": "Do the daily challenge"},
+  "hm_s_review": {"vi": "Ôn lại %d câu đã sai", "en": "Review %d missed questions"},
+  "hm_s_episode": {"vi": "Chơi tiếp: %s", "en": "Play next: %s"},
+  "hm_s_explore": {"vi": "Khám phá thêm ở khu vui học", "en": "Explore more in the fun hub"},
+  "hm_streak": {"vi": "Chuỗi ngày học: %d", "en": "Learning streak (days): %d"}
+}

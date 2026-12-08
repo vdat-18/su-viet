@@ -18,6 +18,7 @@
   "terrain": "land",
   "objective": "boss",
   "modifier": "fog",
+  "rule": "trieu_da",
   "faction_color": "#6b4a8a",
   "waves": [
    {"light": 3, "archer": 1, "heavy": 0},

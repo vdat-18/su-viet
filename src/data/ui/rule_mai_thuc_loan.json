@@ -1,0 +1,30 @@
+{
+ "mt_rule_intro": {
+  "vi": "Sử chép Phùng Hưng vây phủ đô hộ ở Tống Bình (có thật). Trong game, các đoàn xe lương tiến về cổng thành: hãy chặn chúng lại! (Đoàn xe lương là thiết kế trò chơi, không phải sử liệu.)",
+  "en": "The records say Phung Hung besieged the protectorate seat at Tong Binh (true). In the game, supply convoys head for the gate: intercept them! (The convoys are game design, not a source.)"
+ },
+ "mt_rule_cut": {
+  "vi": "Chặn được đoàn xe lương! Thành bị cô lập hơn.",
+  "en": "Convoy intercepted! The citadel is more cut off."
+ },
+ "mt_rule_fed": {
+  "vi": "Một đoàn xe vào được thành: quân canh mạnh thêm.",
+  "en": "A convoy reached the gate: the garrison grows stronger."
+ },
+ "mt_rule_boss": {
+  "vi": "Theo sử, Cao Chính Bình ốm nặng và chết khi thành bị vây (có thật). Việc chặn lương làm ông yếu đi chỉ là thiết kế trò chơi.",
+  "en": "In the records, Cao Chinh Binh fell seriously ill and died while the citadel was besieged (true). That cutting supplies weakens him is only game design."
+ },
+ "mt_rule_hud": {
+  "vi": "Chặn lương: %d | Lọt vào thành: %d",
+  "en": "Convoys cut: %d | Reached the gate: %d"
+ },
+ "mt_rule_hud_go": {
+  "vi": "Chạy tới đoàn xe lương (vòng vàng)!",
+  "en": "Run to the supply convoy (gold ring)!"
+ },
+ "mt_rule_gate": {
+  "vi": "Phủ đô hộ Tống Bình",
+  "en": "Tong Binh seat"
+ }
+}

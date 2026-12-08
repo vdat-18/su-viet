@@ -1,0 +1,38 @@
+{
+ "nt_rule_intro": {
+  "vi": "Gọi bà con về sân đình: đứng ở ngọn đèn của xóm một lúc, bà con sẽ đi về sân đình; đừng để mưa quét qua đoàn người. Các Xô viết ở Nghệ An và Hà Tĩnh có mở lớp dạy chữ Quốc ngữ. (Cảnh trong màn chơi là hư cấu; số liệu là luật chơi, không phải lịch sử.)",
+  "en": "Call the villagers to the yard: stand at a hamlet's lantern for a moment and the villagers walk to the communal-house yard; keep the rain away from the group. Soviets in Nghe An and Ha Tinh did open Quoc ngu literacy classes. (The scene in this level is fiction; the numbers are game rules, not history.)"
+ },
+ "nt_rule_first": {
+  "vi": "Bà con đã tới sân đình. Sử sách chép: ở nhiều làng, các Xô viết mở lớp dạy chữ Quốc ngữ, như ở đình làng Quỳnh Đôi (Nghệ An). Bà con quây quần cũng giúp giữ lửa. (Người trong màn chơi là hư cấu.)",
+  "en": "The villagers have reached the yard. Sources say that in many villages the soviets opened Quoc ngu literacy classes, as in the communal house at Quynh Doi (Nghe An). A bigger crowd also helps keep the fire. (The people in this level are fiction.)"
+ },
+ "nt_rule_scatter": {
+  "vi": "Mưa quét qua, bà con chạy về xóm trú tạm. Lát nữa sẽ thử lại.",
+  "en": "The rain swept over them and the villagers hurried back to shelter in their hamlet. They will try again soon."
+ },
+ "nt_rule_boss": {
+  "vi": "Trận mưa giông lớn tới. Sử sách ghi: từ tháng 9/1930 nhiều xã ở Nghệ An, Hà Tĩnh do Xô viết quản lý, bỏ một số thứ thuế như thuế thân, thuế chợ, thuế đò, thuế muối.",
+  "en": "The great rainstorm arrives. Sources record that from September 1930 many villages in Nghe An and Ha Tinh were run by soviets, which abolished some taxes such as the poll tax and the market, ferry and salt taxes."
+ },
+ "nt_rule_end": {
+  "vi": "Mưa tạnh. Ngoài đời thật, phong trào bị đàn áp trong năm 1931 nhưng để lại bài học cho các cuộc đấu tranh sau này. Các nhà sử học còn bàn về mức độ do Đảng tổ chức và mức độ tự phát.",
+  "en": "The rain has passed. In real life the movement was suppressed during 1931 but left lessons for later struggles. Historians still discuss how far it was organised by the Party and how far it was spontaneous."
+ },
+ "nt_rule_hud_title": {
+  "vi": "Lớp học ở sân đình (hư cấu)",
+  "en": "Yard class (fiction)"
+ },
+ "nt_rule_hud_crowd": {
+  "vi": "Bà con ở sân đình: %d/%d",
+  "en": "Villagers in the yard: %d/%d"
+ },
+ "nt_rule_hud_hamlets": {
+  "vi": "Xóm sẵn sàng: %d, đang đi: %d",
+  "en": "Hamlets ready: %d, walking: %d"
+ },
+ "nt_rule_hamlet": {
+  "vi": "Xóm",
+  "en": "Hamlet"
+ }
+}

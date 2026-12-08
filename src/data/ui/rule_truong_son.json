@@ -1,0 +1,78 @@
+{
+ "ts_rule_intro": {
+  "vi": "Đây là một cảnh tưởng tượng, không phải trận đánh có thật. Dẫn đường cho từng người gùi hàng đi từ Bắc vào Nam. Đá lở hay lũ chặn đường thì đứng lại dọn. (Các con số là luật chơi, không phải lịch sử.)",
+  "en": "This is an imagined scene, not a real battle. Guide each carrier along the road from North to South. When a rockslide or flood blocks the road, stand there and clear it. (The numbers are game rules, not history.)"
+ },
+ "ts_rule_blocked": {
+  "vi": "Đường bị chặn. Đứng gần chỗ bị chặn một lúc để dọn đường; người gùi hàng sẽ chờ.",
+  "en": "The road is blocked. Stand near the block for a moment to clear it; the carrier will wait."
+ },
+ "ts_rule_cleared": {
+  "vi": "Đường đã thông. Đoàn đi tiếp.",
+  "en": "The road is clear. The convoy moves on."
+ },
+ "ts_rule_warning": {
+  "vi": "Báo động máy bay! Đứng gần người gùi hàng để họ vào chỗ ẩn trước khi hết giờ. Ai ở trong vòng đỏ mà không được che chắn sẽ mất hàng. (Luật chơi.)",
+  "en": "Air-raid warning! Stay near a carrier so they take cover before the countdown ends. Anyone inside the red circle without cover loses their load. (Game rule.)"
+ },
+ "ts_rule_safe": {
+  "vi": "Mọi người đã kịp ẩn. Hố bom để lại trên đường cần được lấp.",
+  "en": "Everyone took cover in time. The raid left a crater in the road that needs filling."
+ },
+ "ts_rule_lost": {
+  "vi": "Một chuyến hàng bị mất. Trong đời thật, những người mở đường và giữ đường chịu nhiều gian khổ, và nhiều người đã hy sinh.",
+  "en": "A load was lost. In real life the people who built and kept the road faced great hardship, and many of them died."
+ },
+ "ts_rule_lesson": {
+  "vi": "Sự thật: Đoàn 559 được thành lập ngày 19/5/1959 để mở đường vận tải dọc Trường Sơn. Lúc đầu hàng được gùi và thồ, từ giữa những năm 1960 mới có đường cho xe ô tô. Bộ đội, thanh niên xung phong và dân công sửa đường dưới bom đạn.",
+  "en": "True: Group 559 was set up on 19 May 1959 to open a supply road along the Truong Son range. At first loads were carried on backs and pack, and only from the mid-1960s were there roads for trucks. Soldiers, youth volunteers and civilian workers repaired it under bombing."
+ },
+ "ts_rule_paris": {
+  "vi": "Đủ hàng đã tới nơi. Sự thật: Hiệp định Paris được ký ngày 27/1/1973; điều 15 nói vĩ tuyến 17 chỉ là giới tuyến tạm thời. Đất nước vẫn còn chia cắt đến năm 1975.",
+  "en": "Enough loads arrived. True: the Paris Agreement was signed on 27 January 1973; Article 15 says the 17th parallel is only provisional. The country stayed divided until 1975."
+ },
+ "ts_rule_fail": {
+  "vi": "Đoàn không đưa đủ hàng tới nơi. Thử lại: dọn đường nhanh và ở gần người gùi hàng khi có báo động.",
+  "en": "The convoy did not get enough loads through. Try again: clear blocks quickly and stay near the carriers during a warning."
+ },
+ "ts_rule_ft_lost": {
+  "vi": "Mất hàng",
+  "en": "Load lost"
+ },
+ "ts_rule_ft_delivered": {
+  "vi": "Hàng đã tới",
+  "en": "Delivered"
+ },
+ "ts_rule_hud": {
+  "vi": "Hàng đã tới: %d/%d  Mất: %d/%d  Còn %d giây",
+  "en": "Delivered: %d/%d  Lost: %d/%d  %d s left"
+ },
+ "ts_rule_hud_warn": {
+  "vi": "Báo động! Ở gần người gùi hàng (%d)",
+  "en": "Warning! Stay near a carrier (%d)"
+ },
+ "ts_rule_hud_block": {
+  "vi": "Có chỗ bị chặn: đến dọn đường",
+  "en": "A block on the road: go and clear it"
+ },
+ "ts_rule_hud_done": {
+  "vi": "Đoàn đã tới nơi!",
+  "en": "The convoy has arrived!"
+ },
+ "ts_rule_hud_fail": {
+  "vi": "Đoàn không tới được nơi.",
+  "en": "The convoy did not make it."
+ },
+ "ts_rule_parallel": {
+  "vi": "Vĩ tuyến 17 (giới tuyến quân sự tạm thời, 1954; vẽ theo sơ đồ)",
+  "en": "17th parallel (provisional military line, 1954; schematic)"
+ },
+ "ts_rule_north": {
+  "vi": "Miền Bắc",
+  "en": "North"
+ },
+ "ts_rule_south": {
+  "vi": "Miền Nam",
+  "en": "South"
+ }
+}

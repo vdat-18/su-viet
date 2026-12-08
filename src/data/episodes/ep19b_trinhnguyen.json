@@ -30,6 +30,7 @@
   "terrain": "land",
   "objective": "defend",
   "modifier": "none",
+  "rule": "luy_thay",
   "faction_color": "#5c5a4e",
   "waves": [
    {

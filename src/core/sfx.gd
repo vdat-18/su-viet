@@ -59,6 +59,15 @@ func music(name: String) -> void:
 	if name == _music_name:
 		return
 	_music_name = name
+	# Procedural music (core/music.gd) takes over when it is installed as the Music autoload.
+	var pm := get_node_or_null("/root/Music")
+	if pm:
+		_music.stop()
+		if name == "":
+			pm.call("stop")
+		else:
+			pm.call("play", name)
+		return
 	var s := _load("res://assets/audio/music_%s.wav" % name)
 	if s == null:
 		_music.stop()
@@ -133,6 +142,9 @@ func _apply_music_volume() -> void:
 
 func refresh_volume() -> void:
 	_apply_music_volume()
+	var pm := get_node_or_null("/root/Music")
+	if pm:
+		pm.call("refresh_volume")
 
 
 func speak(path: String) -> void:

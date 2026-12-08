@@ -1,0 +1,20 @@
+{
+  "bz_title": {"vi": "Hỏi nhanh 60 giây", "en": "60-second blitz"},
+  "bz_intro": {"vi": "Có 60 giây. Mỗi câu chọn một trong hai đáp án. Đúng liên tiếp để được thưởng thêm điểm!", "en": "You have 60 seconds. Pick one of two answers each time. Answer right in a row for bonus points!"},
+  "bz_keys": {"vi": "Bàn phím: mũi tên trái / phải hoặc A / D.", "en": "Keyboard: left / right arrows or A / D."},
+  "bz_pool_done": {"vi": "Câu hỏi lấy từ %d trận bạn đã hoàn thành.", "en": "Questions come from the %d battles you have finished."},
+  "bz_pool_all": {"vi": "Bạn chưa hoàn thành trận nào, nên câu hỏi lấy từ mọi trận.", "en": "You have not finished a battle yet, so questions come from every battle."},
+  "bz_start": {"vi": "Bắt đầu", "en": "Start"},
+  "bz_again": {"vi": "Chơi lại", "en": "Play again"},
+  "bz_time": {"vi": "Thời gian: %d", "en": "Time: %d"},
+  "bz_score": {"vi": "Điểm: %d", "en": "Score: %d"},
+  "bz_combo": {"vi": "Chuỗi đúng: %d", "en": "Streak: %d"},
+  "bz_right": {"vi": "Đúng! +%d", "en": "Right! +%d"},
+  "bz_wrong": {"vi": "Chưa đúng. Đáp án: %s", "en": "Not quite. Answer: %s"},
+  "bz_over": {"vi": "Hết giờ!", "en": "Time is up!"},
+  "bz_final": {"vi": "Điểm của bạn: %d", "en": "Your score: %d"},
+  "bz_stats": {"vi": "Trả lời đúng %d / %d câu. Chuỗi dài nhất: %d", "en": "Right answers: %d of %d. Longest streak: %d"},
+  "bz_best": {"vi": "Kỷ lục: %d", "en": "Best score: %d"},
+  "bz_new_best": {"vi": "Kỷ lục mới!", "en": "New best score!"},
+  "bz_empty": {"vi": "Chưa có câu hỏi nào.", "en": "No questions yet."}
+}

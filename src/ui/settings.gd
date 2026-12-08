@@ -3,6 +3,7 @@ extends Control
 const QuizPanel := preload("res://src/ui/quiz_panel.gd")
 const Playtime := preload("res://src/core/playtime.gd")
 const Transfer := preload("res://src/core/transfer.gd")
+const Access := preload("res://src/core/access.gd")
 
 var args: Dictionary = {}
 
@@ -94,6 +95,12 @@ func _ready() -> void:
 	# progress backup / move by text code (route "transfer")
 	br.add_child(UI.button(Transfer.text("set_transfer"), func(): Fx.goto("transfer", {"back": "settings"}), Vector2(260, 52)))
 	br.add_child(UI.button(Loc.t("pf_switch_btn"), func(): Fx.goto("profiles", {"back": "settings"}), Vector2(260, 52)))
+	# accessibility: text size, dyslexia-friendly text, colour-blind marks, reduce motion
+	var acc := VBoxContainer.new()
+	var apn := UI.panel(acc)
+	apn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_child(apn)
+	Access.build_section(acc)
 
 
 ## A titled card; returns the box to put the rows in.
