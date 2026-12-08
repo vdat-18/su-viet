@@ -72,6 +72,7 @@ var swing_t := 0.0
 var swing_dir := Vector2.RIGHT
 var heat := 0
 var assist := false
+var auto_attack := false  # kids / phones: swing automatically at the nearest enemy in range
 var touch: Control = null
 var _prev_phase := ""
 var _first := {}
@@ -154,6 +155,7 @@ func _ready() -> void:
 	bot_passive = OS.get_cmdline_user_args().has("--passive")
 	heat = int(Save.get_v("heat", 0))
 	assist = bool(Save.get_v("assist", false))
+	auto_attack = bool(Save.get_v("auto_attack", false))
 	weapon = str(Save.get_v("weapon", "cung"))
 	if not (Save.get_v("unlocks") as Array).has(weapon):
 		weapon = "cung"
@@ -516,7 +518,7 @@ func _aim_dir() -> Vector2:
 	var joy := Vector2(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X), Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y))
 	if joy.length() > 0.4:
 		return joy.normalized()
-	if touch or enemies.size() > 0 and Input.get_connected_joypads().size() > 0:
+	if touch or auto_attack or enemies.size() > 0 and Input.get_connected_joypads().size() > 0:
 		var n := _nearest_enemy(player.position)
 		if n:
 			return (n.position - player.position).normalized()
@@ -572,6 +574,9 @@ func _update_player(delta: float) -> void:
 		player.heading = lerp_angle(player.heading, player.vel.angle(), clampf(delta * 12.0, 0.0, 1.0))
 	# attack
 	var attacking: bool = (bot and enemies.size() > 0 and not (bot_passive and phase != "ebb")) or Input.is_action_pressed("attack") or (touch != null and touch.get("attack_down") == true)
+	if auto_attack and not attacking and tut != 1:
+		var ne := _nearest_enemy(player.position)
+		attacking = ne != null and ne.position.distance_to(player.position) < (150.0 if WEAPONS[weapon]["melee"] else 460.0)
 	if attacking and atk_cd <= 0.0 and dash_t <= 0.0:
 		_player_attack()
 	# stake

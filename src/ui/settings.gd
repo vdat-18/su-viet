@@ -17,7 +17,9 @@ func _ready() -> void:
 	# language
 	var lr := HBoxContainer.new()
 	lr.add_theme_constant_override("separation", 10)
-	lr.add_child(UI.label(Loc.t("set_language"), 22))
+	var ll := UI.label(Loc.t("set_language"), 22, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
+	ll.custom_minimum_size = Vector2(220, 0)
+	lr.add_child(ll)
 	for l in ["vi", "en"]:
 		var b := UI.button(l.to_upper(), func():
 			Loc.set_language(l)
@@ -32,6 +34,7 @@ func _ready() -> void:
 	vb.add_child(_check(Loc.t("set_voice"), "voice"))
 	vb.add_child(_check(Loc.t("set_shake"), "shake"))
 	vb.add_child(_check(Loc.t("set_assist"), "assist"))
+	vb.add_child(_check(Loc.t("set_auto_attack"), "auto_attack"))
 	vb.add_child(_check(Loc.t("set_touch"), "touch"))
 	vb.add_child(_check(Loc.t("set_ai"), "ai_enabled", func(_v): Tutor.check()))
 	var pr := HBoxContainer.new()
@@ -88,7 +91,7 @@ func _check(text: String, key: String, extra: Callable = Callable()) -> CheckBut
 func _slider(text: String, key: String, extra: Callable) -> HBoxContainer:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 12)
-	var l := UI.label(text, 22)
+	var l := UI.label(text, 22, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
 	l.custom_minimum_size = Vector2(220, 0)
 	h.add_child(l)
 	var s := HSlider.new()

@@ -602,5 +602,9 @@
  "res_learned": {
   "vi": "Sử liệu bạn vừa nhặt được",
   "en": "Records you collected"
+ },
+ "set_auto_attack": {
+  "vi": "Tự động tấn công (hợp cho bạn nhỏ và điện thoại)",
+  "en": "Auto-attack (good for young players and phones)"
  }
 }
