@@ -58,6 +58,7 @@ var _sleep_shown := -1
 
 
 func _ready() -> void:
+	add_to_group("voice_listeners")
 	Sfx.music("story")
 	_back = str(args.get("back", "menu"))
 	_motion = bool(Save.get_v("motion", true)) and not bool(Save.get_v("low_fx", false))
@@ -70,6 +71,13 @@ func _ready() -> void:
 			play_entry(k)
 			return
 	_show_picker()
+
+
+## Web: voice.pck arrived while this screen was open (see core/voicepack.gd).
+func voice_ready() -> void:
+	_build_entries()
+	if not in_player:
+		_show_picker()
 
 
 func _exit_tree() -> void:
