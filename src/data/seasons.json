@@ -23,7 +23,7 @@
     {
       "id": "tet_nguyen_dan", "draft": true, "badge": "season_tet_nguyen_dan",
       "title": {"vi": "Tết Nguyên đán", "en": "Lunar New Year (Tết)"},
-      "rule": {"type": "lunar", "days": 6, "start": {"2026": [2, 17], "2027": [2, 6], "2028": [1, 26], "2029": [2, 13], "2030": [2, 3]}},
+      "rule": {"type": "lunar", "days": 6, "start": {"2026": [2, 17], "2027": [2, 6], "2028": [1, 26], "2029": [2, 13], "2030": [2, 2]}},
       "story": {
         "vi": "Tết Nguyên đán là lễ đón năm mới theo âm lịch, từ mùng 1 tháng Giêng, và là dịp lễ truyền thống quan trọng nhất của người Việt. Chữ \"Nguyên\" nghĩa là bắt đầu, chữ \"đán\" nghĩa là buổi sáng, nên Nguyên đán là buổi sáng đầu tiên của năm. Vì tính theo cả Mặt Trăng lẫn Mặt Trời, ngày Tết rơi vào khoảng cuối tháng 1 đến giữa tháng 2 dương lịch và thay đổi mỗi năm. Trước Tết, các gia đình dọn dẹp nhà cửa, cúng tổ tiên; những ngày đầu năm, mọi người sum họp, chúc nhau sức khỏe và bình an, và trẻ em được mừng tuổi.",
         "en": "Tết Nguyên đán is the lunar new year, starting on the 1st day of the first lunar month, and it is the most important traditional festival for Vietnamese people. The word \"Nguyên\" means beginning and \"đán\" means morning, so Nguyên đán is the first morning of the year. Because the calendar follows both the Moon and the Sun, Tết falls between late January and mid February and changes from year to year. Before Tết families clean their homes and make offerings to their ancestors; in the first days of the year people gather, wish each other health and peace, and children receive lucky money."

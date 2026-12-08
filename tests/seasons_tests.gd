@@ -10,7 +10,7 @@ var _fail := 0
 func _initialize() -> void:
 	await process_frame
 	S = load("res://src/core/seasons.gd")
-	var tests: Array[Callable] = [t_national_day, t_empty, t_soon, t_tet_window, t_table_years, t_year_wrap, t_content, t_junk, t_ui_keys]
+	var tests: Array[Callable] = [t_tet_2030, t_national_day, t_empty, t_soon, t_tet_window, t_table_years, t_year_wrap, t_content, t_junk, t_ui_keys]
 	for t in tests:
 		var errs: Array = t.call()
 		for m in errs:
@@ -62,6 +62,16 @@ func t_tet_window() -> Array:
 	if S.active(_d(2026, 2, 14)).get("id", "") != "tet_nguyen_dan":
 		e.append("3 days before Tet is soon")
 	return e
+
+
+## Vietnam counts the lunar calendar at UTC+7: Tet 2030 is 2 February (3 February in China).
+func t_tet_2030() -> Array:
+	var table: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://src/data/seasons.json"))
+	for ev: Dictionary in table["events"]:
+		if ev["id"] == "tet_nguyen_dan":
+			var d: Array = ev["rule"]["start"]["2030"]
+			return [] if int(d[0]) == 2 and int(d[1]) == 2 else ["Tet 2030 is %s" % str(d)]
+	return ["no Tet event"]
 
 
 func t_table_years() -> Array:
