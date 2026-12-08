@@ -456,10 +456,42 @@ func _bot_move() -> Vector2:
 			if player.position.distance_to(bg) < 30.0:
 				return Vector2.ZERO
 			return (bg - player.position).normalized()
-	var v := (home - player.position) * 0.01
-	if n and n.position.distance_to(player.position) < 260.0:
-		var away: Vector2 = (player.position - n.position).normalized()
-		v += away + away.orthogonal() * 0.6
+	if line_rule:  # ep15: run to the enemy that is closest to breaching the rampart and fight it there
+		var adv: Unit = null
+		for e: Unit in enemies:
+			if not e.is_boss and (adv == null or e.position.y > adv.position.y):
+				adv = e
+		if adv:
+			var gp := Vector2(adv.position.x, clampf(adv.position.y - 110.0, 110.0, LINE_Y - 60.0))
+			return Vector2.ZERO if player.position.distance_to(gp) < 25.0 else (gp - player.position).normalized()
+	var guard: bool = target != null and target.hp > 0.0 and not line_rule  # defend the place: stand between it and the enemy
+	if guard:
+		var gt := _nearest_enemy(target.position)
+		home = target.position + ((gt.position - target.position).normalized() if gt else Vector2.RIGHT) * (target.radius + 110.0)
+	var v := (home - player.position) * (0.02 if guard else 0.01)
+	var scared := player.hp < player.max_hp * 0.4  # low health: keep a wider distance
+	var push := Vector2.ZERO
+	for e: Unit in enemies:
+		var d: float = e.position.distance_to(player.position)
+		var reach := 340.0 if scared else 280.0
+		if guard and not scared and e.position.distance_to(target.position) < target.radius + 300.0:
+			reach = 130.0  # they are hitting the place we defend: stay in the fight
+		if d < reach and d > 1.0:
+			push += (player.position - e.position) / d * ((reach - d) / reach) * (1.0 + e.contact_dmg / 10.0)
+	if push.length() > 0.05:
+		var pn: Vector2 = push.normalized()
+		var side: float = signf(pn.orthogonal().dot(home - player.position))
+		v += pn + pn.orthogonal() * 0.6 * (side if side != 0.0 else 1.0)
+	for pr in projs:  # sidestep enemy shots that are flying at the hero
+		if not is_instance_valid(pr) or pr.team == 0:
+			continue
+		var rel: Vector2 = pr.position - player.position
+		if rel.length() < 230.0 and pr.vel.length() > 1.0 and rel.dot(pr.vel) < 0.0:
+			var lat: Vector2 = pr.vel.normalized().orthogonal()
+			v += lat * (signf(-rel.dot(lat)) if rel.dot(lat) != 0.0 else 1.0) * 0.9
+	var pp: Vector2 = player.position  # do not get pinned against the edge of the field
+	var m := 90.0
+	v += Vector2(clampf((m - pp.x) / m, 0.0, 1.0) - clampf((pp.x - (WW - m)) / m, 0.0, 1.0), clampf((m - pp.y) / m, 0.0, 1.0) - clampf((pp.y - (WH - m)) / m, 0.0, 1.0)) * 1.2
 	return v.limit_length(1.0)
 
 
@@ -821,6 +853,11 @@ func _move_input() -> Vector2:
 func _aim_dir() -> Vector2:
 	if bot:
 		var nb := _nearest_enemy(player.position)
+		if nb and nb.position.distance_to(player.position) > 130.0:
+			for e: Unit in enemies:  # nothing in the hero's face: shoot the nearest archer first
+				if e.shoot_rate > 0.0 and e.position.distance_to(player.position) < 380.0 and (nb.kind != "archer" or e.position.distance_to(player.position) < nb.position.distance_to(player.position) + 120.0):
+					nb = e
+					break
 		return (nb.position - player.position).normalized() if nb else Vector2.RIGHT
 	var joy := Vector2(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X), Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y))
 	if joy.length() > 0.4:
@@ -892,6 +929,12 @@ func _update_player(delta: float) -> void:
 		if bot and dash_cd_t <= 0.0:
 			var bn := _nearest_enemy(player.position)
 			if bn and bn.position.distance_to(player.position) < bn.radius + 70.0:
+				dash_buf = 0.15
+			var crowd := 0
+			for ce: Unit in enemies:  # surrounded: dash out
+				if ce.position.distance_to(player.position) < ce.radius + 110.0:
+					crowd += 1
+			if crowd >= 2:
 				dash_buf = 0.15
 		if dash_buf > 0.0 and dash_cd_t <= 0.0:
 			dash_buf = 0.0

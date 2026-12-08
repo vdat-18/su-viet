@@ -1,0 +1,948 @@
+{
+ "_note": "AI-drafted entries (check:true) need teacher review. Solar dates only. Sources: docs/research/*.md and docs/research/today.md. kind: true | legend (legend = disputed or conventional date).",
+ "events": [
+  {
+   "id": "tongtuyencu_1946",
+   "d": 6,
+   "m": 1,
+   "y": 1946,
+   "kind": "true",
+   "episode": "ep24_cachmang1945",
+   "card": "",
+   "title": {
+    "vi": "Tổng tuyển cử đầu tiên",
+    "en": "The first general election"
+   },
+   "text": {
+    "vi": "Ngày 6/1/1946, cả nước tổ chức Tổng tuyển cử đầu tiên để bầu Quốc hội của nước Việt Nam Dân chủ Cộng hòa.",
+    "en": "On 6 January 1946 the whole country held its first general election to choose the National Assembly of the Democratic Republic of Viet Nam."
+   },
+   "source": "docs/research/today.md (daibieunhandan.vn; nhandan.vn)",
+   "note": {
+    "vi": "Chưa có thẻ Sử Ký riêng trong game. Cần giáo viên đối chiếu.",
+    "en": "No codex card in the game yet. Needs teacher review."
+   },
+   "check": true
+  },
+  {
+   "id": "wto_2007",
+   "d": 11,
+   "m": 1,
+   "y": 2007,
+   "kind": "true",
+   "episode": "ep27_doimoi1986",
+   "card": "c27_wto",
+   "title": {
+    "vi": "Việt Nam gia nhập WTO",
+    "en": "Viet Nam joins the WTO"
+   },
+   "text": {
+    "vi": "Ngày 11/1/2007, Việt Nam trở thành thành viên thứ 150 của Tổ chức Thương mại Thế giới (WTO).",
+    "en": "On 11 January 2007 Viet Nam became the 150th member of the World Trade Organization."
+   },
+   "source": "docs/research/ep27_doimoi1986.md (wto.org)",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "paris_1973",
+   "d": 27,
+   "m": 1,
+   "y": 1973,
+   "kind": "true",
+   "episode": "ep25b_1954_1973",
+   "card": "c25b_paris",
+   "title": {
+    "vi": "Hiệp định Pa-ri",
+    "en": "The Paris Accords"
+   },
+   "text": {
+    "vi": "Ngày 27/1/1973, Hiệp định chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam được ký tại Pa-ri.",
+    "en": "On 27 January 1973 the Agreement on Ending the War and Restoring Peace in Viet Nam was signed in Paris."
+   },
+   "source": "docs/research/ep25b_1954_1973.md",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "ngochoi_1789",
+   "d": 30,
+   "m": 1,
+   "y": 1789,
+   "kind": "true",
+   "episode": "ep21_quangtrung1789",
+   "card": "c21_ngoc_hoi",
+   "title": {
+    "vi": "Quang Trung vào Thăng Long",
+    "en": "Quang Trung enters Thang Long"
+   },
+   "text": {
+    "vi": "Ngày mùng 5 Tết Kỷ Dậu (30/1/1789), đồn Ngọc Hồi bị phá và vua Quang Trung vào Thăng Long.",
+    "en": "On the fifth day of Tet in the year Ky Dau (30 January 1789) the Ngoc Hoi fort was broken and Quang Trung entered Thang Long."
+   },
+   "source": "docs/research/ep21_quangtrung1789.md (vi/en Wikipedia; nguoikesu.com)",
+   "note": {
+    "vi": "Một nguồn ghi ông vào thành buổi trưa thay vì buổi chiều nên không nêu giờ.",
+    "en": "One source says he entered at noon rather than the afternoon, so no hour is given."
+   },
+   "check": true
+  },
+  {
+   "id": "dang_1930",
+   "d": 3,
+   "m": 2,
+   "y": 1930,
+   "kind": "legend",
+   "episode": "ep23b_1930",
+   "card": "c23b_date",
+   "title": {
+    "vi": "Ngày kỷ niệm thành lập Đảng",
+    "en": "Founding anniversary of the Communist Party"
+   },
+   "text": {
+    "vi": "Ngày 3/2 được Đại hội III (tháng 9/1960) chọn làm ngày kỷ niệm thành lập Đảng. Hội nghị hợp nhất các tổ chức cộng sản diễn ra đầu năm 1930; các nguồn ghi ngày bắt đầu và kết thúc hội nghị hơi khác nhau.",
+    "en": "3 February was fixed as the anniversary by the Third National Congress (September 1960). The conference uniting the communist groups took place in early 1930; sources give slightly different start and end dates."
+   },
+   "source": "docs/research/ep23b_1930.md",
+   "note": {
+    "vi": "Ngày kỷ niệm là quy ước chính thức; ngày chính xác của hội nghị còn được nêu khác nhau.",
+    "en": "The anniversary is an official convention; the exact conference dates are given differently."
+   },
+   "check": true
+  },
+  {
+   "id": "yenbai_1930",
+   "d": 10,
+   "m": 2,
+   "y": 1930,
+   "kind": "true",
+   "episode": "ep23b_1930",
+   "card": "c23b_yenbai",
+   "title": {
+    "vi": "Khởi nghĩa Yên Bái",
+    "en": "The Yen Bai uprising"
+   },
+   "text": {
+    "vi": "Đêm 9 rạng 10/2/1930, binh lính người Việt trong quân đội Pháp cùng đảng viên Việt Nam Quốc dân đảng nổi dậy ở Yên Bái. Cuộc khởi nghĩa thất bại trong vài ngày.",
+    "en": "On the night of 9-10 February 1930 Vietnamese soldiers of the French colonial garrison rose with members of the Nationalist Party at Yen Bai. The uprising failed within days."
+   },
+   "source": "docs/research/ep23b_1930.md",
+   "note": {
+    "vi": "Giờ nổ ra (khoảng 1 giờ sáng ngày 10/2) được ghi hơi khác nhau, nên chỉ nói đêm 9 rạng 10/2.",
+    "en": "The hour (about 1 a.m. on 10 February) varies by source, so only the night of 9-10 February is stated."
+   },
+   "check": true
+  },
+  {
+   "id": "danang_1965",
+   "d": 8,
+   "m": 3,
+   "y": 1965,
+   "kind": "true",
+   "episode": "ep25b_1954_1973",
+   "card": "",
+   "title": {
+    "vi": "Lính Mỹ đổ bộ Đà Nẵng",
+    "en": "US Marines land at Da Nang"
+   },
+   "text": {
+    "vi": "Ngày 8/3/1965, khoảng 3.500 lính thủy đánh bộ Mỹ đổ bộ lên Đà Nẵng.",
+    "en": "On 8 March 1965 about 3,500 US Marines landed at Da Nang."
+   },
+   "source": "docs/research/ep25b_1954_1973.md (Britannica)",
+   "note": {
+    "vi": "Chưa có thẻ Sử Ký riêng. Cần giáo viên đối chiếu.",
+    "en": "No codex card yet. Needs teacher review."
+   },
+   "check": true
+  },
+  {
+   "id": "buonmathuot_1975",
+   "d": 10,
+   "m": 3,
+   "y": 1975,
+   "kind": "true",
+   "episode": "ep26_thongnhat1975",
+   "card": "c26_tay_nguyen",
+   "title": {
+    "vi": "Trận Buôn Ma Thuột mở màn",
+    "en": "The Buon Ma Thuot attack begins"
+   },
+   "text": {
+    "vi": "Ngày 10/3/1975, trận đánh Buôn Ma Thuột bắt đầu trong chiến dịch Tây Nguyên (4-24/3/1975).",
+    "en": "On 10 March 1975 the battle of Buon Ma Thuot began within the Central Highlands campaign (4-24 March 1975)."
+   },
+   "source": "docs/research/ep26_thongnhat1975.md",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "dbp_start_1954",
+   "d": 13,
+   "m": 3,
+   "y": 1954,
+   "kind": "true",
+   "episode": "ep25_dienbienphu1954",
+   "card": "c25_background",
+   "title": {
+    "vi": "Mở màn chiến dịch Điện Biên Phủ",
+    "en": "Dien Bien Phu campaign begins"
+   },
+   "text": {
+    "vi": "Ngày 13/3/1954, chiến dịch Điện Biên Phủ bắt đầu. Tướng Võ Nguyên Giáp chỉ huy phía Việt Nam; tướng Đờ Cát-xtơ-ri chỉ huy phía Pháp.",
+    "en": "The Dien Bien Phu campaign began on 13 March 1954. General Vo Nguyen Giap commanded the Vietnamese side and General de Castries the French."
+   },
+   "source": "docs/research/ep25_dienbienphu1954.md",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "giapthan_1874",
+   "d": 15,
+   "m": 3,
+   "y": 1874,
+   "kind": "true",
+   "episode": "ep22_phapxamluoc1858",
+   "card": "c22_1874",
+   "title": {
+    "vi": "Hòa ước Giáp Tuất",
+    "en": "Treaty of Giap Tuat"
+   },
+   "text": {
+    "vi": "Ngày 15/3/1874, hòa ước Giáp Tuất (Hiệp ước Sài Gòn) được ký; Pháp có quyền kiểm soát toàn bộ Nam Kỳ.",
+    "en": "On 15 March 1874 the Treaty of Giap Tuat (Treaty of Saigon) was signed; France gained authority over all of Cochinchina."
+   },
+   "source": "docs/research/ep22_phapxamluoc1858.md (Wikipedia: Treaty of Saigon 1874)",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "khoan10_1988",
+   "d": 5,
+   "m": 4,
+   "y": 1988,
+   "kind": "true",
+   "episode": "ep27_doimoi1986",
+   "card": "c27_khoan10",
+   "title": {
+    "vi": "Nghị quyết 10 (Khoán 10)",
+    "en": "Resolution 10 (Khoan 10)"
+   },
+   "text": {
+    "vi": "Ngày 5/4/1988, Nghị quyết 10 coi hộ nông dân là đơn vị kinh tế tự chủ và giao đất lâu dài cho nông dân.",
+    "en": "On 5 April 1988 Resolution 10 treated the farm household as an autonomous economic unit with long-term land contracts."
+   },
+   "source": "docs/research/ep27_doimoi1986.md (nvsk.vnanet.vn)",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "hcm_name_1975",
+   "d": 14,
+   "m": 4,
+   "y": 1975,
+   "kind": "true",
+   "episode": "ep26_thongnhat1975",
+   "card": "c26_hcm_campaign",
+   "title": {
+    "vi": "Đặt tên Chiến dịch Hồ Chí Minh",
+    "en": "The Ho Chi Minh Campaign is named"
+   },
+   "text": {
+    "vi": "Ngày 14/4/1975, chiến dịch giải phóng Sài Gòn được đặt tên là Chiến dịch Hồ Chí Minh.",
+    "en": "On 14 April 1975 the campaign to take Saigon was named the Ho Chi Minh Campaign."
+   },
+   "source": "docs/research/ep26_thongnhat1975.md",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "election_1976",
+   "d": 25,
+   "m": 4,
+   "y": 1976,
+   "kind": "true",
+   "episode": "ep26_thongnhat1975",
+   "card": "c26_election76",
+   "title": {
+    "vi": "Tổng tuyển cử cả nước 1976",
+    "en": "The nationwide election of 1976"
+   },
+   "text": {
+    "vi": "Ngày 25/4/1976, cả nước thống nhất bầu Quốc hội chung.",
+    "en": "On 25 April 1976 the reunified country voted for a single National Assembly."
+   },
+   "source": "docs/research/ep26_thongnhat1975.md",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "geneva_open_1954",
+   "d": 26,
+   "m": 4,
+   "y": 1954,
+   "kind": "true",
+   "episode": "ep25_dienbienphu1954",
+   "card": "c25_geneva",
+   "title": {
+    "vi": "Hội nghị Giơ-ne-vơ khai mạc",
+    "en": "The Geneva Conference opens"
+   },
+   "text": {
+    "vi": "Ngày 26/4/1954, Hội nghị Giơ-ne-vơ bắt đầu; hội nghị kéo dài đến 21/7/1954.",
+    "en": "The Geneva Conference began on 26 April 1954 and ran until 21 July 1954."
+   },
+   "source": "docs/research/ep25_dienbienphu1954.md",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "hcm_start_1975",
+   "d": 26,
+   "m": 4,
+   "y": 1975,
+   "kind": "true",
+   "episode": "ep26_thongnhat1975",
+   "card": "c26_hcm_campaign",
+   "title": {
+    "vi": "Chiến dịch Hồ Chí Minh nổ súng",
+    "en": "The Ho Chi Minh Campaign opens fire"
+   },
+   "text": {
+    "vi": "Lúc 17 giờ ngày 26/4/1975, Chiến dịch Hồ Chí Minh bắt đầu. Chiến dịch kết thúc ngày 30/4/1975.",
+    "en": "At 17:00 on 26 April 1975 the Ho Chi Minh Campaign began. It ended on 30 April 1975."
+   },
+   "source": "docs/research/ep26_thongnhat1975.md",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "apr30_1975",
+   "d": 30,
+   "m": 4,
+   "y": 1975,
+   "kind": "true",
+   "episode": "ep26_thongnhat1975",
+   "card": "c26_apr30",
+   "title": {
+    "vi": "Ngày 30 tháng 4 năm 1975",
+    "en": "30 April 1975"
+   },
+   "text": {
+    "vi": "Trưa 30/4/1975, Tổng thống Dương Văn Minh tuyên bố đầu hàng; chiến tranh kết thúc. Ở Việt Nam đây là Ngày Thống nhất (Giải phóng miền Nam), còn nhiều nơi ở nước ngoài gọi là \"Sài Gòn sụp đổ\".",
+    "en": "At midday on 30 April 1975 President Duong Van Minh announced surrender and the war ended. In Viet Nam it is Reunification (Liberation) Day; abroad it is often called the \"Fall of Saigon\"."
+   },
+   "source": "docs/research/ep26_thongnhat1975.md",
+   "note": {
+    "vi": "Mỗi người có cảm nhận khác nhau về ngày này; game giữ trung lập.",
+    "en": "People feel differently about this day; the game stays neutral."
+   },
+   "check": true
+  },
+  {
+   "id": "vinh_1may_1930",
+   "d": 1,
+   "m": 5,
+   "y": 1930,
+   "kind": "true",
+   "episode": "ep23b_1930",
+   "card": "c23b_nghetinh",
+   "title": {
+    "vi": "Biểu tình ở Vinh - Bến Thủy",
+    "en": "Demonstration at Vinh - Ben Thuy"
+   },
+   "text": {
+    "vi": "Ngày 1/5/1930, công nhân và nông dân biểu tình ở Vinh - Bến Thủy nhân Ngày Quốc tế Lao động, mở đầu cao trào Xô viết Nghệ - Tĩnh.",
+    "en": "On 1 May 1930 workers and peasants demonstrated at Vinh - Ben Thuy on International Workers' Day, opening the Nghe-Tinh Soviets movement."
+   },
+   "source": "docs/research/ep23b_1930.md (National Museum of History)",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "dbp_end_1954",
+   "d": 7,
+   "m": 5,
+   "y": 1954,
+   "kind": "true",
+   "episode": "ep25_dienbienphu1954",
+   "card": "c25_victory",
+   "title": {
+    "vi": "Chiến thắng Điện Biên Phủ",
+    "en": "Victory at Dien Bien Phu"
+   },
+   "text": {
+    "vi": "Ngày 7/5/1954, các cứ điểm cuối cùng bị chiếm; tướng Đờ Cát-xtơ-ri và bộ chỉ huy bị bắt lúc 17 giờ 30. Chiến dịch kéo dài khoảng 55-56 ngày.",
+    "en": "On 7 May 1954 the last strongpoints fell; General de Castries and his staff were captured at 17:30. The campaign lasted about 55-56 days."
+   },
+   "source": "docs/research/ep25_dienbienphu1954.md (vietnamplus.vn)",
+   "note": {
+    "vi": "Giờ cắm cờ trên đồi A1 ghi khác nhau giữa các nguồn nên không nêu.",
+    "en": "The time the flag was raised on Hill A1 differs by source, so it is not stated."
+   },
+   "check": true
+  },
+  {
+   "id": "doan559_1959",
+   "d": 19,
+   "m": 5,
+   "y": 1959,
+   "kind": "legend",
+   "episode": "ep25b_1954_1973",
+   "card": "c25b_truongson",
+   "title": {
+    "vi": "Đoàn 559 và đường Trường Sơn",
+    "en": "Group 559 and the Truong Son road"
+   },
+   "text": {
+    "vi": "Ngày 19/5/1959 được lấy làm ngày truyền thống của Đoàn 559, đơn vị mở tuyến đường vận tải từ miền Bắc vào miền Nam dọc dãy Trường Sơn.",
+    "en": "19 May 1959 is the traditional day of Group 559, the unit that opened a supply route from North to South along the Truong Son range."
+   },
+   "source": "docs/research/ep25b_1954_1973.md",
+   "note": {
+    "vi": "Còn tranh cãi: quyết định chính thức của Bộ Quốc phòng được một số nguồn ghi là 12/9/1959.",
+    "en": "Disputed: some sources give 12 September 1959 for the formal Defence Ministry decision."
+   },
+   "check": true
+  },
+  {
+   "id": "gialong_1802",
+   "d": 1,
+   "m": 6,
+   "y": 1802,
+   "kind": "true",
+   "episode": "ep22_phapxamluoc1858",
+   "card": "c22_gialong",
+   "title": {
+    "vi": "Nguyễn Ánh lên ngôi, niên hiệu Gia Long",
+    "en": "Nguyen Anh takes the throne as Gia Long"
+   },
+   "text": {
+    "vi": "Ngày 1/6/1802, Nguyễn Ánh xưng đế, niên hiệu Gia Long, đóng đô ở Phú Xuân (Huế).",
+    "en": "On 1 June 1802 Nguyen Anh proclaimed himself emperor with the reign name Gia Long, with his capital at Phu Xuan (Hue)."
+   },
+   "source": "docs/research/ep22_phapxamluoc1858.md (Britannica: Gia Long; Wikipedia: Nguyen dynasty)",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "nhamtuat_1862",
+   "d": 5,
+   "m": 6,
+   "y": 1862,
+   "kind": "true",
+   "episode": "ep22_phapxamluoc1858",
+   "card": "c22_1862",
+   "title": {
+    "vi": "Hòa ước Nhâm Tuất",
+    "en": "Treaty of Nham Tuat"
+   },
+   "text": {
+    "vi": "Ngày 5/6/1862, triều đình nhà Nguyễn ký hòa ước công nhận quyền cai trị của Pháp ở ba tỉnh miền Đông Nam Kỳ (Gia Định, Định Tường, Biên Hòa) và đảo Côn Lôn.",
+    "en": "On 5 June 1862 the Nguyen court signed a treaty recognising French rule in three eastern provinces of the south (Gia Dinh, Dinh Tuong, Bien Hoa) and Con Lon island."
+   },
+   "source": "docs/research/ep22_phapxamluoc1858.md",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "nharong_1911",
+   "d": 5,
+   "m": 6,
+   "y": 1911,
+   "kind": "true",
+   "episode": "ep23_yeunuoc_dautranh",
+   "card": "c23_nguyentatthanh",
+   "title": {
+    "vi": "Nguyễn Tất Thành rời bến Nhà Rồng",
+    "en": "Nguyen Tat Thanh leaves Saigon"
+   },
+   "text": {
+    "vi": "Ngày 5/6/1911, Nguyễn Tất Thành rời bến Nhà Rồng trên tàu Amiral Latouche-Tréville, làm phụ bếp với tên Văn Ba. Tàu cập cảng Mác-xây sau khoảng một tháng.",
+    "en": "On 5 June 1911 Nguyen Tat Thanh left Nha Rong wharf on the ship Amiral Latouche-Treville as a kitchen helper named Van Ba. The ship reached Marseille after about a month."
+   },
+   "source": "docs/research/ep23_yeunuoc_dautranh.md",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "patenotre_1884",
+   "d": 6,
+   "m": 6,
+   "y": 1884,
+   "kind": "true",
+   "episode": "ep22_phapxamluoc1858",
+   "card": "c22_1884",
+   "title": {
+    "vi": "Hòa ước Pa-tơ-nốt",
+    "en": "Patenotre Treaty"
+   },
+   "text": {
+    "vi": "Ngày 6/6/1884, hòa ước Pa-tơ-nốt xác nhận quyền bảo hộ của Pháp. Sách giáo khoa coi đây là mốc Pháp cơ bản hoàn thành việc xâm lược.",
+    "en": "On 6 June 1884 the Patenotre Treaty confirmed the French protectorate. Textbooks treat it as the point where the conquest was basically complete."
+   },
+   "source": "docs/research/ep22_phapxamluoc1858.md",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "nguyenthaihoc_1930",
+   "d": 17,
+   "m": 6,
+   "y": 1930,
+   "kind": "true",
+   "episode": "ep23b_1930",
+   "card": "c23b_nguyenthaihoc",
+   "title": {
+    "vi": "Nguyễn Thái Học bị xử tử",
+    "en": "Nguyen Thai Hoc is executed"
+   },
+   "text": {
+    "vi": "Ngày 17/6/1930, Nguyễn Thái Học cùng 12 đồng chí (tất cả 13 người) bị thực dân Pháp xử tử ở Yên Bái.",
+    "en": "On 17 June 1930 Nguyen Thai Hoc and 12 comrades (13 in all) were executed by the French at Yen Bai."
+   },
+   "source": "docs/research/ep23b_1930.md",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "hocitadel_2011",
+   "d": 27,
+   "m": 6,
+   "y": 2011,
+   "kind": "true",
+   "episode": "ep17b_nhaho1400",
+   "card": "c17b_tay_do",
+   "title": {
+    "vi": "Thành nhà Hồ thành Di sản Thế giới",
+    "en": "The Citadel of the Ho Dynasty becomes a World Heritage site"
+   },
+   "text": {
+    "vi": "Ngày 27/6/2011, UNESCO ghi tên Thành nhà Hồ (Thanh Hóa) vào Danh sách Di sản Thế giới.",
+    "en": "On 27 June 2011 UNESCO inscribed the Citadel of the Ho Dynasty (Thanh Hoa) on the World Heritage List."
+   },
+   "source": "docs/research/ep17b_nhaho1400.md",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "reunify_1976",
+   "d": 2,
+   "m": 7,
+   "y": 1976,
+   "kind": "true",
+   "episode": "ep26_thongnhat1975",
+   "card": "c26_reunify",
+   "title": {
+    "vi": "Nước Cộng hòa Xã hội Chủ nghĩa Việt Nam",
+    "en": "The Socialist Republic of Viet Nam"
+   },
+   "text": {
+    "vi": "Ngày 2/7/1976, Quốc hội đặt tên nước là Cộng hòa Xã hội Chủ nghĩa Việt Nam, thủ đô Hà Nội, quốc kỳ cờ đỏ sao vàng, quốc ca Tiến quân ca; Sài Gòn - Gia Định được đổi tên thành Thành phố Hồ Chí Minh.",
+    "en": "On 2 July 1976 the National Assembly named the country the Socialist Republic of Viet Nam, with Hanoi as capital, the red flag with a yellow star and Tien Quan Ca as anthem; Saigon-Gia Dinh was renamed Ho Chi Minh City."
+   },
+   "source": "docs/research/ep26_thongnhat1975.md (chinhphu.vn)",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "geneva_end_1954",
+   "d": 21,
+   "m": 7,
+   "y": 1954,
+   "kind": "true",
+   "episode": "ep25_dienbienphu1954",
+   "card": "c25_geneva",
+   "title": {
+    "vi": "Hội nghị Giơ-ne-vơ kết thúc",
+    "en": "The Geneva Conference ends"
+   },
+   "text": {
+    "vi": "Ngày 21/7/1954, Hội nghị Giơ-ne-vơ kết thúc. Pháp công nhận độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Việt Nam; giới tuyến quân sự tạm thời đặt ở vĩ tuyến 17.",
+    "en": "The Geneva Conference ended on 21 July 1954. France recognised Viet Nam's independence, sovereignty, unity and territorial integrity; a provisional military line was set at the 17th parallel."
+   },
+   "source": "docs/research/ep25_dienbienphu1954.md",
+   "note": {
+    "vi": "Hiệp định được ký ngày 20/7, Tuyên bố cuối cùng ngày 21/7 (ngày trong sách giáo khoa).",
+    "en": "The agreement was signed on 20 July and the Final Declaration on 21 July (the textbook date)."
+   },
+   "check": true
+  },
+  {
+   "id": "asean_1995",
+   "d": 28,
+   "m": 7,
+   "y": 1995,
+   "kind": "true",
+   "episode": "ep27_doimoi1986",
+   "card": "c27_1995",
+   "title": {
+    "vi": "Việt Nam gia nhập ASEAN",
+    "en": "Viet Nam joins ASEAN"
+   },
+   "text": {
+    "vi": "Ngày 28/7/1995, Việt Nam trở thành thành viên thứ bảy của ASEAN.",
+    "en": "On 28 July 1995 Viet Nam became the seventh member of ASEAN."
+   },
+   "source": "docs/research/ep27_doimoi1986.md (asean.org)",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "hanoi_1945",
+   "d": 19,
+   "m": 8,
+   "y": 1945,
+   "kind": "true",
+   "episode": "ep24_cachmang1945",
+   "card": "c24_august",
+   "title": {
+    "vi": "Cách mạng tháng Tám thắng lợi ở Hà Nội",
+    "en": "The August Revolution succeeds in Hanoi"
+   },
+   "text": {
+    "vi": "Ngày 19/8/1945, nhân dân Hà Nội giành chính quyền. Tổng khởi nghĩa trong cả nước kéo dài khoảng 15 ngày (13-28/8/1945).",
+    "en": "On 19 August 1945 the people of Hanoi took power. The General Uprising across the country ran about 15 days (13-28 August 1945)."
+   },
+   "source": "docs/research/ep24_cachmang1945.md",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "hue_1945",
+   "d": 23,
+   "m": 8,
+   "y": 1945,
+   "kind": "true",
+   "episode": "ep24_cachmang1945",
+   "card": "c24_august",
+   "title": {
+    "vi": "Tổng khởi nghĩa ở Huế",
+    "en": "The August uprising in Hue"
+   },
+   "text": {
+    "vi": "Ngày 23/8/1945, Cách mạng tháng Tám giành chính quyền ở Huế, sau Hà Nội (19/8).",
+    "en": "On 23 August 1945 the August Revolution took power in Hue, after Hanoi (19 August)."
+   },
+   "source": "docs/research/ep24_cachmang1945.md",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "harmand_1883",
+   "d": 25,
+   "m": 8,
+   "y": 1883,
+   "kind": "true",
+   "episode": "ep22_phapxamluoc1858",
+   "card": "c22_1883",
+   "title": {
+    "vi": "Hòa ước Hác-măng",
+    "en": "Harmand Treaty"
+   },
+   "text": {
+    "vi": "Ngày 25/8/1883, hòa ước Hác-măng công nhận quyền bảo hộ của Pháp ở Bắc Kỳ và Trung Kỳ.",
+    "en": "On 25 August 1883 the Harmand Treaty recognised a French protectorate over Tonkin and Annam."
+   },
+   "source": "docs/research/ep22_phapxamluoc1858.md",
+   "note": {
+    "vi": "Ngày 25/8/1883 là ngày trong sách giáo khoa Việt Nam; có một nguồn tiếng Anh ghi ngày khác.",
+    "en": "25 August is the date in Vietnamese textbooks; one English source gives a different day."
+   },
+   "check": true
+  },
+  {
+   "id": "saigon_1945",
+   "d": 25,
+   "m": 8,
+   "y": 1945,
+   "kind": "true",
+   "episode": "ep24_cachmang1945",
+   "card": "c24_august",
+   "title": {
+    "vi": "Tổng khởi nghĩa ở Sài Gòn và Nam Bộ",
+    "en": "The uprising in Saigon and the South"
+   },
+   "text": {
+    "vi": "Ngày 25/8/1945, Cách mạng tháng Tám giành chính quyền ở Sài Gòn và Nam Bộ.",
+    "en": "On 25 August 1945 the August Revolution took power in Saigon and the South."
+   },
+   "source": "docs/research/ep24_cachmang1945.md",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "baodai_1945",
+   "d": 30,
+   "m": 8,
+   "y": 1945,
+   "kind": "true",
+   "episode": "ep24_cachmang1945",
+   "card": "c24_baodai",
+   "title": {
+    "vi": "Vua Bảo Đại thoái vị",
+    "en": "Emperor Bao Dai abdicates"
+   },
+   "text": {
+    "vi": "Ngày 30/8/1945, lễ thoái vị của vua Bảo Đại diễn ra ở Ngọ Môn, Huế.",
+    "en": "On 30 August 1945 Emperor Bao Dai's abdication ceremony took place at Ngo Mon gate in Hue."
+   },
+   "source": "docs/research/ep24_cachmang1945.md (nhandan.vn; giaoduc.net.vn)",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "danang_1858",
+   "d": 1,
+   "m": 9,
+   "y": 1858,
+   "kind": "true",
+   "episode": "ep22_phapxamluoc1858",
+   "card": "c22_danang",
+   "title": {
+    "vi": "Pháp - Tây Ban Nha tấn công Đà Nẵng",
+    "en": "French-Spanish attack on Da Nang"
+   },
+   "text": {
+    "vi": "Ngày 1/9/1858, liên quân Pháp và Tây Ban Nha tấn công Đà Nẵng. Nguyễn Tri Phương chỉ huy quân triều đình chống giữ.",
+    "en": "On 1 September 1858 a French and Spanish force attacked Da Nang. Nguyen Tri Phuong led the court's defence."
+   },
+   "source": "docs/research/ep22_phapxamluoc1858.md",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "tuyenngon_1945",
+   "d": 2,
+   "m": 9,
+   "y": 1945,
+   "kind": "true",
+   "episode": "ep24_cachmang1945",
+   "card": "c24_ceremony",
+   "title": {
+    "vi": "Tuyên ngôn Độc lập",
+    "en": "The Declaration of Independence"
+   },
+   "text": {
+    "vi": "Ngày 2/9/1945, lúc 14 giờ, tại Quảng trường Ba Đình (Hà Nội), Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập, khai sinh nước Việt Nam Dân chủ Cộng hòa.",
+    "en": "On 2 September 1945 at 14:00, in Ba Dinh Square in Hanoi, President Ho Chi Minh read the Declaration of Independence, proclaiming the Democratic Republic of Viet Nam."
+   },
+   "source": "docs/research/ep24_cachmang1945.md (nhandan.vn)",
+   "note": {
+    "vi": "Số người dự lễ được ghi khác nhau nên game không nêu số.",
+    "en": "Crowd-size figures differ, so the game gives no number."
+   },
+   "check": true
+  },
+  {
+   "id": "hungnguyen_1930",
+   "d": 12,
+   "m": 9,
+   "y": 1930,
+   "kind": "true",
+   "episode": "ep23b_1930",
+   "card": "c23b_nghetinh",
+   "title": {
+    "vi": "Biểu tình ở Hưng Nguyên",
+    "en": "The Hung Nguyen march"
+   },
+   "text": {
+    "vi": "Ngày 12/9/1930, nông dân Hưng Nguyên (Nghệ An) kéo đi biểu tình; máy bay Pháp ném bom vào đoàn người, nhiều người chết. Ngày này được tưởng niệm hằng năm.",
+    "en": "On 12 September 1930 peasants of Hung Nguyen marched in protest; French aircraft bombed the crowd and very many were killed. The day is commemorated each year."
+   },
+   "source": "docs/research/ep23b_1930.md",
+   "note": {
+    "vi": "Số người chết được ghi khác nhau giữa các nguồn nên không nêu số.",
+    "en": "Death tolls differ between sources, so no number is given."
+   },
+   "check": true
+  },
+  {
+   "id": "b52_start_1972",
+   "d": 18,
+   "m": 12,
+   "y": 1972,
+   "kind": "true",
+   "episode": "ep25b_1954_1973",
+   "card": "c25b_12days",
+   "title": {
+    "vi": "Bắt đầu 12 ngày đêm 1972",
+    "en": "The twelve days and nights begin"
+   },
+   "text": {
+    "vi": "Ngày 18/12/1972, máy bay B-52 Mỹ bắt đầu ném bom Hà Nội, Hải Phòng và nhiều nơi khác. Đợt này được gọi là \"12 ngày đêm\" (18-29/12/1972).",
+    "en": "On 18 December 1972 US B-52 bombers began raiding Hanoi, Hai Phong and other places. This is called the \"12 days and nights\" (18-29 December 1972)."
+   },
+   "source": "docs/research/ep25b_1954_1973.md",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  },
+  {
+   "id": "toanquoc_1946",
+   "d": 19,
+   "m": 12,
+   "y": 1946,
+   "kind": "true",
+   "episode": "ep24_cachmang1945",
+   "card": "",
+   "title": {
+    "vi": "Toàn quốc kháng chiến",
+    "en": "The call for national resistance"
+   },
+   "text": {
+    "vi": "Tối 19/12/1946, tín hiệu kháng chiến toàn quốc được phát ra ở Hà Nội. Chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến; đài Tiếng nói Việt Nam phát lời kêu gọi vào sáng 20/12/1946.",
+    "en": "On the evening of 19 December 1946 the signal for nationwide resistance was given in Hanoi. President Ho Chi Minh issued the Call for National Resistance, which Radio Voice of Viet Nam broadcast on the morning of 20 December 1946."
+   },
+   "source": "docs/research/today.md (nhandan.vn; baohatinh.vn; baovanhoa.vn)",
+   "note": {
+    "vi": "Giờ chính xác (khoảng 20 giờ) chỉ có ở một nguồn nên không nêu. Chưa có thẻ Sử Ký riêng.",
+    "en": "The exact hour (about 8 p.m.) appears in only one source, so it is not stated. No codex card yet."
+   },
+   "check": true
+  },
+  {
+   "id": "vnqdd_1927",
+   "d": 25,
+   "m": 12,
+   "y": 1927,
+   "kind": "true",
+   "episode": "ep23b_1930",
+   "card": "c23b_nguyenthaihoc",
+   "title": {
+    "vi": "Việt Nam Quốc dân đảng thành lập",
+    "en": "The Vietnamese Nationalist Party is founded"
+   },
+   "text": {
+    "vi": "Ngày 25/12/1927, Việt Nam Quốc dân đảng thành lập ở Hà Nội, Nguyễn Thái Học là người lãnh đạo, với mục tiêu chấm dứt ách thống trị của thực dân Pháp.",
+    "en": "On 25 December 1927 the Vietnamese Nationalist Party was founded in Hanoi with Nguyen Thai Hoc as leader, aiming to end French colonial rule."
+   },
+   "source": "docs/research/ep23b_1930.md",
+   "note": {
+    "vi": "Hầu hết nguồn ghi 25/12/1927; một đoạn trên Wikipedia tiếng Việt ghi 1926.",
+    "en": "Most sources give 25 December 1927; one passage of Vietnamese Wikipedia writes 1926."
+   },
+   "check": true
+  },
+  {
+   "id": "b52_end_1972",
+   "d": 29,
+   "m": 12,
+   "y": 1972,
+   "kind": "true",
+   "episode": "ep25b_1954_1973",
+   "card": "c25b_12days",
+   "title": {
+    "vi": "Kết thúc 12 ngày đêm 1972",
+    "en": "The twelve days and nights end"
+   },
+   "text": {
+    "vi": "Ngày 29/12/1972 là ngày cuối của \"12 ngày đêm\" theo sử Việt Nam. Tên gọi của trận này là \"Hà Nội - Điện Biên Phủ trên không\".",
+    "en": "29 December 1972 is the last of the \"12 days and nights\" in Vietnamese accounts. The Vietnamese name for the battle is \"Hanoi - Dien Bien Phu in the air\"."
+   },
+   "source": "docs/research/ep25b_1954_1973.md",
+   "note": {
+    "vi": "Một số nguồn tiếng Anh ghi Mỹ ngừng ném bom phía bắc vĩ tuyến 20 vào ngày 30/12.",
+    "en": "Some English sources say US bombing north of the 20th parallel stopped on 30 December."
+   },
+   "check": true
+  },
+  {
+   "id": "fdi_1987",
+   "d": 29,
+   "m": 12,
+   "y": 1987,
+   "kind": "true",
+   "episode": "ep27_doimoi1986",
+   "card": "c27_fdi",
+   "title": {
+    "vi": "Luật Đầu tư nước ngoài",
+    "en": "The Foreign Investment Law"
+   },
+   "text": {
+    "vi": "Ngày 29/12/1987, Quốc hội thông qua Luật Đầu tư nước ngoài, bộ luật đầu tiên về việc này của Việt Nam.",
+    "en": "On 29 December 1987 the National Assembly passed the Foreign Investment Law, Viet Nam's first such law."
+   },
+   "source": "docs/research/ep27_doimoi1986.md (nvsk.vnanet.vn)",
+   "note": {
+    "vi": "",
+    "en": ""
+   },
+   "check": true
+  }
+ ]
+}

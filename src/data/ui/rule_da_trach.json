@@ -1,0 +1,62 @@
+{
+ "dt_intro": {
+  "vi": "Đầm Dạ Trạch! Sách chép đầm có lau sậy và nước, quân đông khó tiến vào: địch đi chậm trong đảo lau. Ban đêm, hãy đứng gần trại lương của quân Lương để đánh úp, rồi rút về đảo. (Số trại, vị trí và thời gian là thiết kế trò chơi, không phải lịch sử.)",
+  "en": "The Da Trach marsh! Books say it had reeds and water that made it hard for large armies to enter: enemies move slowly in the reed island. At night, stand near a Liang supply camp to raid it, then fall back to the island. (The number of camps, their places and the timings are game design, not history.)"
+ },
+ "dt_lesson": {
+  "vi": "Sử sách: theo nhiều sách, ban ngày quân Triệu Quang Phục ẩn náu, ban đêm dùng thuyền nhỏ đánh úp doanh trại quân Lương.",
+  "en": "History: according to many books, Trieu Quang Phuc's troops hid by day and used small boats to raid Liang camps by night."
+ },
+ "dt_night": {
+  "vi": "Trời tối rồi! Đứng gần trại lương để đánh úp.",
+  "en": "Night has fallen! Stand near a supply camp to raid it."
+ },
+ "dt_day": {
+  "vi": "Trời sáng: lính canh tỉnh táo, chưa đánh úp được. Chờ đêm hoặc dọn địch.",
+  "en": "Daylight: the guards are awake, no raid yet. Wait for night or clear enemies."
+ },
+ "dt_raided": {
+  "vi": "Cháy trại!",
+  "en": "Camp burned!"
+ },
+ "dt_retreat": {
+  "vi": "Địch đuổi theo! Rút về đảo lau để chúng chậm lại.",
+  "en": "The enemy gives chase! Fall back to the reed island to slow them down."
+ },
+ "dt_safe": {
+  "vi": "Về tới đảo lau rồi. Nghỉ một chút lấy sức.",
+  "en": "Back on the reed island. Rest a moment."
+ },
+ "dt_enough": {
+  "vi": "Quân Lương thiếu lương, đã yếu đi. Tướng Dương Sàn sắp tiến vào đầm.",
+  "en": "Liang is short of supplies and weaker. General Duong San is about to enter the marsh."
+ },
+ "dt_wait": {
+  "vi": "Tướng Dương Sàn chờ thêm quân lương. Hãy đánh úp thêm một trại!",
+  "en": "General Duong San waits for supplies. Raid one more camp!"
+ },
+ "dt_hud": {
+  "vi": "Lương thảo quân Lương: %d/%d trại",
+  "en": "Liang supplies: %d/%d camps"
+ },
+ "dt_hud_night": {
+  "vi": "Ban đêm: đánh úp!",
+  "en": "Night: raid!"
+ },
+ "dt_hud_day": {
+  "vi": "Ban ngày: ẩn náu",
+  "en": "Day: hide"
+ },
+ "dt_hud_alert": {
+  "vi": "Địch đuổi: rút về đảo (%d s)",
+  "en": "Enemy chasing: back to the island (%d s)"
+ },
+ "dt_hud_need": {
+  "vi": "Cần đánh úp %d trại trước khi tướng đến",
+  "en": "Raid %d camps before the general comes"
+ },
+ "dt_hud_ok": {
+  "vi": "Quân Lương thiếu lương!",
+  "en": "Liang is short of supplies!"
+ }
+}

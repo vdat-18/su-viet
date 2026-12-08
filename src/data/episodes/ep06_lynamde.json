@@ -30,6 +30,7 @@
   "terrain": "water",
   "objective": "boss",
   "modifier": "fog",
+  "rule": "da_trach",
   "faction_color": "#7a2e2e",
   "waves": [
    {

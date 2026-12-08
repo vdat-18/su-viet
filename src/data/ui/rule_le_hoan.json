@@ -1,0 +1,54 @@
+{
+ "lh_intro": {
+  "vi": "Quân Tống tiến theo hai đường: thủy và bộ. Em chọn mặt trận để bố trí: đứng ở cờ một lúc, bãi phục kích sẽ làm địch bị thương. Một lần chỉ bố trí được một nơi. (Số liệu là luật chơi, không phải lịch sử.)",
+  "en": "The Song advanced by two routes: river and land. Choose a front to prepare: stand at a flag for a moment and its ambush ground will wound the enemy. Only one front can be prepared at a time. (The numbers are game rules, not history.)"
+ },
+ "lh_name_river": {
+  "vi": "Mặt trận sông",
+  "en": "River front"
+ },
+ "lh_name_land": {
+  "vi": "Mặt trận đường bộ",
+  "en": "Land front"
+ },
+ "lh_prep_river": {
+  "vi": "Bãi phục kích trên sông đã sẵn sàng. Theo phần lớn sách, ngày 24-1-981 hạm đội Tống vào sông Bạch Đằng và lúc đầu quân ta thất thế.",
+  "en": "The river ambush ground is ready. According to most books, the Song fleet entered the Bach Dang River on 24 January 981 and our side was at first at a disadvantage."
+ },
+ "lh_prep_land": {
+  "vi": "Bãi phục kích đường bộ đã sẵn sàng. Quân Tống đi cả đường bộ; các sách chép tuyến này khác nhau, và Chi Lăng vẫn là điểm còn tranh luận.",
+  "en": "The land ambush ground is ready. The Song also came by land; books describe this route differently, and Chi Lang is still a debated place."
+ },
+ "lh_expired": {
+  "vi": "Bãi phục kích hết tác dụng. Hãy bố trí lại ở mặt trận đang bị ép nhất.",
+  "en": "The ambush ground has worn off. Prepare again at the front under most pressure."
+ },
+ "lh_boss": {
+  "vi": "Hầu Nhân Bảo tới! Sử Tống chép Lê Hoàn giả vờ xin hàng để quân Tống chủ quan. Đó chỉ là một nguồn và còn tranh luận, nên trò chơi không dùng làm luật.",
+  "en": "Hou Renbao arrives! Song records say Le Hoan feigned surrender to make the Song careless. That is one source and is debated, so the game does not use it as a rule."
+ },
+ "lh_boss_dead": {
+  "vi": "Hầu Nhân Bảo bị giết trong cuộc chiến này, nhưng các sách chép nơi ông chết khác nhau: Chi Lăng theo sử cũ, Bạch Đằng theo nhiều nghiên cứu mới.",
+  "en": "Hou Renbao was killed in this war, but books differ on where: Chi Lang in older histories, Bach Dang in many newer studies."
+ },
+ "lh_hud_title": {
+  "vi": "Hai mặt trận (đứng ở cờ để bố trí)",
+  "en": "Two fronts (stand at a flag to prepare)"
+ },
+ "lh_hud_front": {
+  "vi": "%s: %s",
+  "en": "%s: %s"
+ },
+ "lh_state_idle": {
+  "vi": "chưa bố trí",
+  "en": "not prepared"
+ },
+ "lh_state_on": {
+  "vi": "bãi phục kích còn %d giây",
+  "en": "ambush ground, %d s left"
+ },
+ "lh_cap": {
+  "vi": "đang bố trí...",
+  "en": "preparing..."
+ }
+}

@@ -1,0 +1,246 @@
+{
+ "note": "Dynasty chart for src/ui/dynasties.gd. AI draft from secondary sources, traced row by row in docs/research/dynasties.md. check:true = needs teacher review. kind: true | legend | disputed (dates differ between sources). level 1 = phase inside the period above it. next = the period that followed (quiz); ambig = periods never offered as a wrong answer for that question; pool = may appear as a wrong option.",
+ "check": true,
+ "periods": [
+  {
+   "id": "hong_bang", "level": 0, "kind": "legend", "pool": true, "next": "thuc",
+   "name": {"vi": "Hồng Bàng – Văn Lang (các vua Hùng)", "en": "Hong Bang - Van Lang (the Hung Kings)"},
+   "years": {"vi": "Truyền thuyết; theo truyền thống chép khoảng 2879 – 258 TCN", "en": "Legend; tradition says about 2879 - 258 BCE"},
+   "capital": {"vi": "Phong Châu (theo truyền thuyết và sử cũ)", "en": "Phong Chau (by legend and old histories)"},
+   "rulers": [{"vi": "18 đời Hùng Vương (theo truyền thuyết)", "en": "18 reigns of the Hung Kings (by legend)"}],
+   "summary": {"vi": "Câu chuyện Lạc Long Quân, Âu Cơ và các vua Hùng là truyền thuyết. Các mốc năm kể trên là theo truyền thống, không có bằng chứng sử liệu chắc chắn. Khảo cổ học chỉ cho biết có những nền văn hóa thật như Phùng Nguyên và Đông Sơn.", "en": "The story of Lac Long Quan, Au Co and the Hung Kings is a legend. The years above are only what tradition says, with no firm historical proof. Archaeology only shows that real cultures such as Phung Nguyen and Dong Son existed."},
+   "note": {"vi": "Đây là truyền thuyết, không phải sử thật.", "en": "This is legend, not proven history."},
+   "episodes": ["ep01_hongbang"], "people": [], "terms": ["truyen_thuyet", "van_lang", "dong_son"]
+  },
+  {
+   "id": "thuc", "level": 0, "kind": "disputed", "pool": true, "next": "trieu", "ambig": ["bac_thuoc"],
+   "name": {"vi": "Nhà Thục – Âu Lạc", "en": "The Thuc - Au Lac"},
+   "years": {"vi": "Khoảng 257 TCN – 207 hoặc khoảng 179 TCN", "en": "About 257 BCE - 207 or about 179 BCE"},
+   "capital": {"vi": "Cổ Loa", "en": "Co Loa"},
+   "rulers": [{"vi": "An Dương Vương (Thục Phán)", "en": "An Duong Vuong (Thuc Phan)"}],
+   "summary": {"vi": "Theo sử cũ, Thục Phán hợp Âu Việt và Lạc Việt thành nước Âu Lạc, đóng đô ở Cổ Loa. Sau đó Triệu Đà sáp nhập Âu Lạc.", "en": "Old histories say Thuc Phan joined the Au Viet and Lac Viet lands into Au Lac, with its capital at Co Loa. Later Trieu Da annexed Au Lac."},
+   "note": {"vi": "Các sách không thống nhất: sử cũ ghi Âu Lạc mất năm 207 TCN, sử học hiện đại thường nêu khoảng 179 TCN. Phần kể về Thục có nhiều chi tiết truyền thuyết.", "en": "Books differ: old histories put the fall of Au Lac in 207 BCE, modern historians often give about 179 BCE. The Thuc story has many legendary details."},
+   "episodes": ["ep02_aduongvuong"], "people": ["an_duong_vuong"], "terms": ["au_lac"]
+  },
+  {
+   "id": "trieu", "level": 0, "kind": "disputed", "pool": true, "next": "bac_thuoc",
+   "name": {"vi": "Nhà Triệu – Nam Việt", "en": "The Trieu - Nam Viet"},
+   "years": {"vi": "Khoảng 204 – 111 TCN", "en": "About 204 - 111 BCE"},
+   "capital": {"vi": "Phiên Ngung (nay thuộc Quảng Châu, Trung Quốc)", "en": "Phien Ngung (today part of Guangzhou, China)"},
+   "rulers": [{"vi": "Triệu Đà (Triệu Vũ Vương), mất khoảng 137 TCN", "en": "Trieu Da (Trieu Vu Vuong), died about 137 BCE"}],
+   "summary": {"vi": "Triệu Đà, một quan nhà Tần, lập nước Nam Việt và sáp nhập Âu Lạc. Năm 111 TCN nhà Hán diệt nhà Triệu.", "en": "Trieu Da, an official of the Qin, founded Nam Viet and annexed Au Lac. In 111 BCE the Han destroyed the Trieu."},
+   "note": {"vi": "Các sử gia chưa thống nhất nhà Triệu có phải triều đại của nước ta không: Lê Văn Hưu và Đại Việt sử ký toàn thư xem là có, nhiều nhà sử học hiện đại xem là nước ngoài.", "en": "Historians disagree whether the Trieu were a dynasty of our country: Le Van Huu and the Dai Viet su ky toan thu say yes, many modern historians say it was foreign."},
+   "episodes": ["ep03_trieuda"], "people": ["trieu_da"], "terms": ["nam_viet", "giao_chi"]
+  },
+  {
+   "id": "bac_thuoc", "level": 0, "kind": "disputed", "pool": true, "next": "ngo",
+   "name": {"vi": "Thời Bắc thuộc", "en": "The Northern rule (Bac thuoc)"},
+   "years": {"vi": "Khoảng 179 TCN (có sách tính từ 207 hoặc 111 TCN) – 938", "en": "About 179 BCE (some books count from 207 or 111 BCE) - 938"},
+   "capital": {"vi": "Các triều Hán, Ngô, Tấn, Tùy, Đường cai trị từ phương Bắc; trụ sở ở Giao Châu, sau là phủ Đô hộ An Nam", "en": "Ruled from the north by the Han, Wu, Jin, Sui and Tang; seats in Giao Chau, later the An Nam Protectorate"},
+   "rulers": [],
+   "summary": {"vi": "Hơn một nghìn năm nước ta bị các triều đại phương Bắc cai trị, xen kẽ những cuộc nổi dậy và những lúc tự chủ. Phần này chia thành các giai đoạn nhỏ bên dưới.", "en": "For over a thousand years our land was ruled by northern dynasties, with uprisings and spells of self-rule in between. It is split into smaller phases below."},
+   "note": {"vi": "Mốc bắt đầu còn tranh luận: 207, khoảng 179 hoặc 111 TCN. Cách chia giai đoạn cũng khác nhau giữa các sách.", "en": "The start is disputed: 207, about 179 or 111 BCE. Books also divide the phases differently."},
+   "episodes": [], "people": [], "terms": ["bac_thuoc", "giao_chi", "an_nam"]
+  },
+  {
+   "id": "bt1", "level": 1, "kind": "disputed",
+   "name": {"vi": "Bắc thuộc lần thứ nhất", "en": "First Northern rule"},
+   "years": {"vi": "Khoảng 179 TCN – năm 40", "en": "About 179 BCE - 40 CE"},
+   "capital": {"vi": "Giao Chỉ (trụ sở nhà Hán)", "en": "Giao Chi (Han seat)"},
+   "rulers": [],
+   "summary": {"vi": "Giai đoạn đầu tiên, kết thúc khi Hai Bà Trưng khởi nghĩa.", "en": "The first phase, ended by the Trung Sisters' uprising."},
+   "note": {"vi": "Năm bắt đầu khác nhau giữa các sách (xem mục Thời Bắc thuộc).", "en": "The start year differs between books (see the Northern rule entry)."},
+   "episodes": ["ep03_trieuda"], "people": [], "terms": ["bac_thuoc"]
+  },
+  {
+   "id": "trung", "level": 1, "kind": "true",
+   "name": {"vi": "Hai Bà Trưng", "en": "The Trung Sisters"},
+   "years": {"vi": "40 – 43", "en": "40 - 43 CE"},
+   "capital": {"vi": "Mê Linh", "en": "Me Linh"},
+   "rulers": [{"vi": "Trưng Trắc và Trưng Nhị", "en": "Trung Trac and Trung Nhi"}],
+   "summary": {"vi": "Hai chị em khởi nghĩa chống nhà Đông Hán, giành được nhiều thành và giữ độc lập hơn ba năm.", "en": "The sisters rose against the Eastern Han, took many towns and stayed independent for over three years."},
+   "note": {"vi": "", "en": ""},
+   "episodes": ["ep04_haibatrung"], "people": ["trung_sisters"], "terms": ["khoi_nghia"]
+  },
+  {
+   "id": "bt2", "level": 1, "kind": "true",
+   "name": {"vi": "Bắc thuộc lần thứ hai", "en": "Second Northern rule"},
+   "years": {"vi": "43 – 541", "en": "43 - 541 CE"},
+   "capital": {"vi": "Giao Châu (trụ sở nhà Hán và các triều sau)", "en": "Giao Chau (seat of the Han and later courts)"},
+   "rulers": [],
+   "summary": {"vi": "Có cuộc khởi nghĩa của Bà Triệu năm 248.", "en": "It includes Lady Trieu's uprising in 248."},
+   "note": {"vi": "Cách chia giai đoạn theo Wikipedia tiếng Việt; một số sách gộp hai giai đoạn đầu làm một.", "en": "Phases follow the Vietnamese Wikipedia; some books merge the first two phases."},
+   "episodes": ["ep05_batrieu"], "people": ["ba_trieu"], "terms": ["bac_thuoc"]
+  },
+  {
+   "id": "tien_ly", "level": 1, "kind": "disputed",
+   "name": {"vi": "Nhà Tiền Lý – Vạn Xuân", "en": "The Former Ly - Van Xuan"},
+   "years": {"vi": "544 – 602", "en": "544 - 602"},
+   "capital": {"vi": "Long Biên (một nguồn ghi vùng cửa sông Tô Lịch)", "en": "Long Bien (one source says the To Lich river mouth)"},
+   "rulers": [{"vi": "Lý Nam Đế (Lý Bí)", "en": "Ly Nam De (Ly Bi)"}, {"vi": "Triệu Việt Vương (Triệu Quang Phục)", "en": "Trieu Viet Vuong (Trieu Quang Phuc)"}, {"vi": "Hậu Lý Nam Đế (Lý Phật Tử, từ 571)", "en": "Hau Ly Nam De (Ly Phat Tu, from 571)"}],
+   "summary": {"vi": "Lý Bí xưng đế, đặt tên nước là Vạn Xuân năm 544. Năm 602 nhà Tùy đánh, Lý Phật Tử đầu hàng.", "en": "Ly Bi took the title of emperor and named the country Van Xuan in 544. In 602 the Sui attacked and Ly Phat Tu surrendered."},
+   "note": {"vi": "Một số sách ghi năm kết thúc là 603. Năm Triệu Quang Phục lên ngôi cũng được chép khác nhau.", "en": "Some books give 603 as the end. The year Trieu Quang Phuc took the throne is also recorded differently."},
+   "episodes": ["ep06_lynamde"], "people": ["ly_bi", "trieu_quang_phuc"], "terms": ["xung_de", "van_xuan"]
+  },
+  {
+   "id": "bt3", "level": 1, "kind": "disputed",
+   "name": {"vi": "Bắc thuộc lần thứ ba", "en": "Third Northern rule"},
+   "years": {"vi": "602 – 938", "en": "602 - 938"},
+   "capital": {"vi": "Phủ Đô hộ An Nam của nhà Đường (lập năm 679)", "en": "The Tang An Nam Protectorate (set up in 679)"},
+   "rulers": [],
+   "summary": {"vi": "Thời Tùy, Đường, rồi Nam Hán. Có khởi nghĩa Mai Thúc Loan (năm 722) và Phùng Hưng (cuối thế kỷ VIII).", "en": "The Sui, Tang and then Southern Han. It saw the uprisings of Mai Thuc Loan (in 722) and Phung Hung (late 8th century)."},
+   "note": {"vi": "Năm Mai Thúc Loan khởi nghĩa: 722 theo sử nhà Đường, 713 theo một số sách. Năm Phùng Hưng mất: 791 hoặc 802. Năm kết thúc: 938 hay 939 tùy cách tính.", "en": "Mai Thuc Loan's revolt: 722 in Tang records, 713 in some books. Phung Hung's death: 791 or 802. The end: 938 or 939 depending on how it is counted."},
+   "episodes": ["ep07_maithucloan_phunghung"], "people": ["mai_thuc_loan", "phung_hung"], "terms": ["bac_thuoc", "an_nam"]
+  },
+  {
+   "id": "tu_chu", "level": 1, "kind": "disputed",
+   "name": {"vi": "Họ Khúc, họ Dương tự chủ", "en": "The Khuc and Duong self-rule"},
+   "years": {"vi": "905 – 938", "en": "905 - 938"},
+   "capital": {"vi": "Đại La (Hà Nội ngày nay)", "en": "Dai La (today's Ha Noi)"},
+   "rulers": [{"vi": "Khúc Thừa Dụ (từ 905)", "en": "Khuc Thua Du (from 905)"}, {"vi": "Khúc Hạo (907 – 917)", "en": "Khuc Hao (907 - 917)"}, {"vi": "Dương Đình Nghệ (từ 931, mất 937)", "en": "Duong Dinh Nghe (from 931, died 937)"}],
+   "summary": {"vi": "Năm 905 Khúc Thừa Dụ giữ Đại La và xưng tiết độ sứ. Năm 931 Dương Đình Nghệ đuổi quân Nam Hán. Năm 937 Kiều Công Tiễn giết Dương Đình Nghệ.", "en": "In 905 Khuc Thua Du held Dai La and took the title of tiet do su. In 931 Duong Dinh Nghe drove out the Southern Han. In 937 Kieu Cong Tien killed Duong Dinh Nghe."},
+   "note": {"vi": "Họ Khúc mất năm 930 theo sử gia hiện đại, năm 923 theo Toàn thư.", "en": "The Khuc fell in 930 by modern historians, in 923 by the Toan thu."},
+   "episodes": ["ep08_khuc", "ep10_duongdinhnghe931", "ep11_bachdang938"], "people": ["khuc_thua_du", "khuc_hao", "duong_dinh_nghe"], "terms": ["tu_chu", "tiet_do_su", "doc_lap"]
+  },
+  {
+   "id": "ngo", "level": 0, "kind": "true", "pool": true, "next": "dinh",
+   "name": {"vi": "Nhà Ngô", "en": "The Ngo"},
+   "years": {"vi": "939 – 965 (một số sách ghi đến 968)", "en": "939 - 965 (some sources say 968)"},
+   "capital": {"vi": "Cổ Loa", "en": "Co Loa"},
+   "rulers": [{"vi": "Ngô Quyền (939 – 944)", "en": "Ngo Quyen (939 - 944)"}, {"vi": "Dương Tam Kha, cướp ngôi (944 – 950)", "en": "Duong Tam Kha, who seized the throne (944 - 950)"}, {"vi": "Ngô Xương Văn (950 – 965)", "en": "Ngo Xuong Van (950 - 965)"}],
+   "summary": {"vi": "Sau chiến thắng Bạch Đằng cuối năm 938, Ngô Quyền xưng vương năm 939 và đóng đô ở Cổ Loa. Sau khi ông mất, triều đình yếu dần.", "en": "After the Bach Dang victory in late 938, Ngo Quyen took the title of king in 939 and set his capital at Co Loa. After he died the court weakened."},
+   "note": {"vi": "Năm kết thúc nhà Ngô được chép là 965 hoặc 968.", "en": "The end of the Ngo is given as 965 or 968."},
+   "episodes": ["ep11_bachdang938", "ep12_dinhbolinh"], "people": ["ngo_quyen"], "terms": ["xung_vuong", "doc_lap"]
+  },
+  {
+   "id": "dinh", "level": 0, "kind": "true", "pool": true, "next": "tien_le",
+   "name": {"vi": "Nhà Đinh", "en": "The Dinh"},
+   "years": {"vi": "968 – 980", "en": "968 - 980"},
+   "capital": {"vi": "Hoa Lư", "en": "Hoa Lu"},
+   "rulers": [{"vi": "Đinh Bộ Lĩnh (Đinh Tiên Hoàng), xưng hoàng đế năm 968", "en": "Dinh Bo Linh (Dinh Tien Hoang), emperor in 968"}],
+   "summary": {"vi": "Đinh Bộ Lĩnh dẹp loạn 12 sứ quân, xưng hoàng đế, đặt tên nước là Đại Cồ Việt, đóng đô ở Hoa Lư.", "en": "Dinh Bo Linh ended the chaos of the Twelve Warlords, became emperor, named the country Dai Co Viet and made Hoa Lu his capital."},
+   "note": {"vi": "Thời loạn 12 sứ quân bắt đầu năm 944 theo sách tiếng Việt, năm 965 theo một số sách tiếng Anh.", "en": "The Twelve Warlords chaos began in 944 in Vietnamese books and 965 in some English ones."},
+   "episodes": ["ep12_dinhbolinh"], "people": ["dinh_bo_linh"], "terms": ["dai_co_viet", "hoang_de", "su_quan"]
+  },
+  {
+   "id": "tien_le", "level": 0, "kind": "true", "pool": true, "next": "ly",
+   "name": {"vi": "Nhà Tiền Lê", "en": "The Early Le"},
+   "years": {"vi": "980 – 1009", "en": "980 - 1009"},
+   "capital": {"vi": "Hoa Lư", "en": "Hoa Lu"},
+   "rulers": [{"vi": "Lê Hoàn (lên ngôi năm 980)", "en": "Le Hoan (took the throne in 980)"}, {"vi": "Lê Long Đĩnh (mất tháng 11 năm 1009)", "en": "Le Long Dinh (died November 1009)"}],
+   "summary": {"vi": "Năm 980 Thái hậu Dương Vân Nga và các tướng đưa Lê Hoàn lên ngôi. Năm 981 ông đánh bại quân Tống.", "en": "In 980 Queen Mother Duong Van Nga and the generals raised Le Hoan to the throne. In 981 he beat the Song army."},
+   "note": {"vi": "", "en": ""},
+   "episodes": ["ep13_lehoan981"], "people": ["le_hoan"], "terms": ["thai_hau", "dai_co_viet"]
+  },
+  {
+   "id": "ly", "level": 0, "kind": "true", "pool": true, "next": "tran",
+   "name": {"vi": "Nhà Lý", "en": "The Ly"},
+   "years": {"vi": "1009 – 1225", "en": "1009 - 1225"},
+   "capital": {"vi": "Thăng Long (từ 1010)", "en": "Thang Long (from 1010)"},
+   "rulers": [{"vi": "Lý Thái Tổ (Lý Công Uẩn, 974 – 1028), lên ngôi năm 1009", "en": "Ly Thai To (Ly Cong Uan, 974 - 1028), took the throne in 1009"}, {"vi": "Lý Chiêu Hoàng, vua cuối cùng, nhường ngôi cho Trần Cảnh năm 1225", "en": "Ly Chieu Hoang, the last ruler, handed the throne to Tran Canh in 1225"}],
+   "summary": {"vi": "Lý Công Uẩn lên ngôi tháng 11 năm 1009 và dời đô về Thăng Long. Nhà Lý kéo dài khoảng 216 năm. Lý Thường Kiệt đánh Tống năm 1075–1077.", "en": "Ly Cong Uan took the throne in November 1009 and moved the capital to Thang Long. The Ly lasted about 216 years. Ly Thuong Kiet fought the Song in 1075-1077."},
+   "note": {"vi": "Ngày lên ngôi ghi là 20 hoặc 21 tháng 11 năm 1009; chiếu dời đô được chép vào năm 1009 hoặc mùa thu 1010.", "en": "The accession is dated 20 or 21 November 1009; the edict to move the capital is placed in 1009 or autumn 1010."},
+   "episodes": ["ep14_lythaito1010", "ep15_lythuongkiet1077"], "people": ["ly_cong_uan", "ly_thuong_kiet"], "terms": ["dai_viet", "kinh_do", "doi_do"]
+  },
+  {
+   "id": "tran", "level": 0, "kind": "true", "pool": true, "next": "ho",
+   "name": {"vi": "Nhà Trần", "en": "The Tran"},
+   "years": {"vi": "1225 (cuối năm) – 1400", "en": "1225 (end of the year) - 1400"},
+   "capital": {"vi": "Thăng Long (1225 – 1397), sau đó Thanh Hóa (1397 – 1400)", "en": "Thang Long (1225 - 1397), then Thanh Hoa (1397 - 1400)"},
+   "rulers": [{"vi": "Trần Thái Tông (1226 – 1258)", "en": "Tran Thai Tong (1226 - 1258)"}, {"vi": "Trần Thánh Tông (1258 – 1278)", "en": "Tran Thanh Tong (1258 - 1278)"}, {"vi": "Trần Nhân Tông (1278 – 1293)", "en": "Tran Nhan Tong (1278 - 1293)"}, {"vi": "Trần Anh Tông (1293 – 1314)", "en": "Tran Anh Tong (1293 - 1314)"}],
+   "summary": {"vi": "Nhà Trần ba lần đánh thắng quân Mông – Nguyên (kể trong game: Diên Hồng, Bạch Đằng 1288). Trần Thủ Độ, Trần Hưng Đạo, Phạm Ngũ Lão là những nhân vật nổi bật.", "en": "The Tran beat the Mongol-Yuan armies three times (in the game: Dien Hong, Bach Dang 1288). Tran Thu Do, Tran Hung Dao and Pham Ngu Lao are well-known figures."},
+   "note": {"vi": "Năm lập triều ghi là 1225 (cuối năm); năm đầu trị vì của Trần Thái Tông ghi là 1226.", "en": "The founding is put at 1225 (end of the year); Tran Thai Tong's first reign year is given as 1226."},
+   "episodes": ["ep16_diephong_mongnguyen", "ep17_bachdang1288"], "people": ["tran_thu_do", "tran_hung_dao", "pham_ngu_lao"], "terms": ["dai_viet"]
+  },
+  {
+   "id": "ho", "level": 0, "kind": "disputed", "pool": true, "next": "minh_thuoc",
+   "name": {"vi": "Nhà Hồ", "en": "The Ho"},
+   "years": {"vi": "1400 – 1407", "en": "1400 - 1407"},
+   "capital": {"vi": "Tây Đô (thành nhà Hồ, Thanh Hóa)", "en": "Tay Do (the Ho Citadel, Thanh Hoa)"},
+   "rulers": [{"vi": "Hồ Quý Ly (lên ngôi năm 1400)", "en": "Ho Quy Ly (took the throne in 1400)"}, {"vi": "Hồ Hán Thương", "en": "Ho Han Thuong"}],
+   "summary": {"vi": "Hồ Quý Ly lên ngôi, đặt tên nước là Đại Ngu. Tháng 6 năm 1407 cha con Hồ Quý Ly bị quân Minh bắt.", "en": "Ho Quy Ly took the throne and named the country Dai Ngu. In June 1407 Ho Quy Ly and his son were captured by the Ming army."},
+   "note": {"vi": "Năm Hồ Quý Ly nhường ngôi cho Hồ Hán Thương được chép là cuối 1400 hoặc 1401.", "en": "The year Ho Quy Ly handed the throne to Ho Han Thuong is given as late 1400 or 1401."},
+   "episodes": ["ep17b_nhaho1400"], "people": ["ho_quy_ly"], "terms": ["dai_ngu"]
+  },
+  {
+   "id": "minh_thuoc", "level": 0, "kind": "disputed", "pool": true, "next": "le_so",
+   "name": {"vi": "Thời thuộc Minh", "en": "The Ming rule"},
+   "years": {"vi": "1407 – 1427 (có sách ghi 1428)", "en": "1407 - 1427 (some books say 1428)"},
+   "capital": {"vi": "Nhà Minh cai trị trực tiếp, lập thành tỉnh Giao Chỉ", "en": "The Ming ruled directly and made it the province of Giao Chi"},
+   "rulers": [],
+   "summary": {"vi": "Nhà Minh đánh bại nhà Hồ, cai trị trực tiếp, thu thuế nặng. Khởi nghĩa Lam Sơn (1418 – 1427) do Lê Lợi lãnh đạo chấm dứt ách đô hộ.", "en": "The Ming beat the Ho, ruled directly and levied heavy taxes. The Lam Son uprising (1418 - 1427), led by Le Loi, ended it."},
+   "note": {"vi": "Một số sách gọi đây là Bắc thuộc lần thứ tư.", "en": "Some books call this the fourth Northern rule."},
+   "episodes": ["ep17b_nhaho1400", "ep18_lamson1418"], "people": ["le_loi", "nguyen_trai"], "terms": ["khoi_nghia", "nghia_quan"]
+  },
+  {
+   "id": "le_so", "level": 0, "kind": "true", "pool": true,
+   "name": {"vi": "Nhà Hậu Lê – thời Lê sơ", "en": "The Later Le - early Le period"},
+   "years": {"vi": "1428 – 1527", "en": "1428 - 1527"},
+   "capital": {"vi": "Thăng Long (thời Lê gọi là Đông Kinh)", "en": "Thang Long (called Dong Kinh under the Le)"},
+   "rulers": [{"vi": "Lê Thái Tổ (Lê Lợi, 1428 – 1433)", "en": "Le Thai To (Le Loi, 1428 - 1433)"}, {"vi": "Lê Thánh Tông (1460 – 1497)", "en": "Le Thanh Tong (1460 - 1497)"}],
+   "summary": {"vi": "Lê Lợi lên ngôi ngày 29 tháng 4 năm 1428. Thời Lê Thánh Tông (niên hiệu Hồng Đức) là thời thịnh trị. Năm 1527 Mạc Đăng Dung ép vua Lê Cung Hoàng nhường ngôi.", "en": "Le Loi took the throne on 29 April 1428. The reign of Le Thanh Tong (era Hong Duc) was a time of strength. In 1527 Mac Dang Dung forced King Le Cung Hoang to give up the throne."},
+   "note": {"vi": "", "en": ""},
+   "episodes": ["ep18_lamson1418", "ep19_lethanhtong"], "people": ["le_loi", "nguyen_trai", "le_thanh_tong"], "terms": ["nien_hieu", "bo_luat"]
+  },
+  {
+   "id": "mac", "level": 0, "kind": "disputed", "pool": true,
+   "name": {"vi": "Nhà Mạc", "en": "The Mac"},
+   "years": {"vi": "1527 – 1592 (họ Mạc giữ Cao Bằng đến 1677)", "en": "1527 - 1592 (the Mac held Cao Bang until 1677)"},
+   "capital": {"vi": "Thăng Long", "en": "Thang Long"},
+   "rulers": [{"vi": "Mạc Đăng Dung (lên ngôi năm 1527)", "en": "Mac Dang Dung (took the throne in 1527)"}, {"vi": "Mạc Mậu Hợp (bị bắt và giết năm 1592)", "en": "Mac Mau Hop (captured and killed in 1592)"}],
+   "summary": {"vi": "Mạc Đăng Dung lập nhà Mạc ở Thăng Long. Triều Lê được dựng lại ở phía nam (từ 1533) nên có Nam triều và Bắc triều, đánh nhau gần 60 năm.", "en": "Mac Dang Dung founded the Mac at Thang Long. The Le court was restored in the south (from 1533), so there were a Southern and a Northern court, fighting for almost 60 years."},
+   "note": {"vi": "Năm kết thúc: 1592 (mất Thăng Long) hoặc 1677 (mất Cao Bằng), tùy sách.", "en": "End year: 1592 (loss of Thang Long) or 1677 (loss of Cao Bang), depending on the book."},
+   "episodes": ["ep19b_trinhnguyen"], "people": [], "terms": []
+  },
+  {
+   "id": "le_trung_hung", "level": 0, "kind": "true", "pool": true,
+   "name": {"vi": "Nhà Hậu Lê – thời Lê trung hưng", "en": "The Later Le - restored Le period"},
+   "years": {"vi": "1533 – 1789", "en": "1533 - 1789"},
+   "capital": {"vi": "Tây Kinh (Thanh Hóa) trước 1592, từ 1592 là Thăng Long", "en": "Tay Kinh (Thanh Hoa) before 1592, Thang Long from 1592"},
+   "rulers": [{"vi": "Lê Trang Tông (được Nguyễn Kim dựng lên năm 1533)", "en": "Le Trang Tong (set up by Nguyen Kim in 1533)"}, {"vi": "Lê Chiêu Thống, vua cuối, chạy sang Trung Quốc", "en": "Le Chieu Thong, the last king, who fled to China"}],
+   "summary": {"vi": "Từ 1592 vua Lê chỉ còn là hình thức, quyền hành thực tế nằm trong tay chúa Trịnh. Triều Lê chấm dứt năm 1789.", "en": "From 1592 the Le kings were only figureheads and the Trinh lords held real power. The Le dynasty ended in 1789."},
+   "note": {"vi": "", "en": ""},
+   "episodes": ["ep19b_trinhnguyen", "ep21_quangtrung1789"], "people": [], "terms": []
+  },
+  {
+   "id": "trinh_nguyen", "level": 1, "kind": "disputed",
+   "name": {"vi": "Chúa Trịnh – chúa Nguyễn (đất nước chia cắt)", "en": "Trinh and Nguyen lords (a divided country)"},
+   "years": {"vi": "Chiến tranh 1627 – 1672; chúa Nguyễn ở phía nam đến khoảng 1776 – 1777", "en": "War 1627 - 1672; the Nguyen lords in the south until about 1776 - 1777"},
+   "capital": {"vi": "Hai vùng: chúa Trịnh cai quản phía bắc, chúa Nguyễn cai quản phía nam", "en": "Two regions: the Trinh lords governed the north, the Nguyen lords the south"},
+   "rulers": [{"vi": "Chúa Trịnh (Trịnh Tùng, Trịnh Tráng…)", "en": "Trinh lords (Trinh Tung, Trinh Trang...)"}, {"vi": "Chúa Nguyễn (Nguyễn Hoàng, Nguyễn Phúc Nguyên…)", "en": "Nguyen lords (Nguyen Hoang, Nguyen Phuc Nguyen...)"}],
+   "summary": {"vi": "Hai thế lực trong cùng triều Lê chia nhau cai quản. Có bảy đợt giao tranh lớn từ 1627 đến 1672, không bên nào thắng hẳn. Chúa Nguyễn mở rộng đất về phương nam.", "en": "Two powers under the same Le court shared the country. There were seven major campaigns from 1627 to 1672 with no clear winner. The Nguyen lords pushed the land southward."},
+   "note": {"vi": "Một số sách nước ngoài ghi chiến tranh kết thúc năm 1673. Năm chúa Nguyễn mất Gia Định: 1776 hoặc 1777.", "en": "Some foreign books say the war ended in 1673. The Nguyen lords lost Gia Dinh in 1776 or 1777."},
+   "episodes": ["ep19b_trinhnguyen"], "people": ["nguyen_hoang", "dao_duy_tu"], "terms": []
+  },
+  {
+   "id": "tay_son", "level": 0, "kind": "true", "pool": true, "next": "nguyen", "ambig": ["le_trung_hung"],
+   "name": {"vi": "Nhà Tây Sơn", "en": "The Tay Son"},
+   "years": {"vi": "1778 – 1802 (khởi nghĩa từ 1771)", "en": "1778 - 1802 (uprising from 1771)"},
+   "capital": {"vi": "Quy Nhơn (thành Đồ Bàn); từ 1788 là Phú Xuân", "en": "Quy Nhon (Do Ban citadel); from 1788 Phu Xuan"},
+   "rulers": [{"vi": "Thái Đức (Nguyễn Nhạc, 1778 – 1788)", "en": "Thai Duc (Nguyen Nhac, 1778 - 1788)"}, {"vi": "Quang Trung (Nguyễn Huệ, 1788 – 1792)", "en": "Quang Trung (Nguyen Hue, 1788 - 1792)"}, {"vi": "Cảnh Thịnh (Nguyễn Quang Toản, 1792 – 1802)", "en": "Canh Thinh (Nguyen Quang Toan, 1792 - 1802)"}],
+   "summary": {"vi": "Anh em Tây Sơn nổi dậy năm 1771. Nguyễn Huệ lên ngôi Quang Trung ngày 22 tháng 12 năm 1788 và đại thắng quân Thanh đầu năm 1789. Năm 1802 Nguyễn Ánh đánh bại Tây Sơn.", "en": "The Tay Son brothers rose in 1771. Nguyen Hue was proclaimed Quang Trung on 22 December 1788 and beat the Qing army in early 1789. In 1802 Nguyen Anh defeated the Tay Son."},
+   "note": {"vi": "Có sách tính từ 1771 (khởi nghĩa), có sách tính từ 1778 (Nguyễn Nhạc xưng đế).", "en": "Some books count from 1771 (the uprising), others from 1778 (Nguyen Nhac takes the title of emperor)."},
+   "episodes": ["ep20_taysonraygam", "ep21_quangtrung1789"], "people": ["quang_trung"], "terms": ["hoang_de"]
+  },
+  {
+   "id": "nguyen", "level": 0, "kind": "true", "pool": true, "next": "modern",
+   "name": {"vi": "Nhà Nguyễn", "en": "The Nguyen"},
+   "years": {"vi": "1802 – 1945", "en": "1802 - 1945"},
+   "capital": {"vi": "Phú Xuân (Huế)", "en": "Phu Xuan (Hue)"},
+   "rulers": [{"vi": "Gia Long (Nguyễn Ánh), lên ngôi ngày 1 tháng 6 năm 1802", "en": "Gia Long (Nguyen Anh), took the throne on 1 June 1802"}, {"vi": "Hàm Nghi (ra chiếu Cần Vương tháng 7 năm 1885)", "en": "Ham Nghi (issued the Can Vuong edict in July 1885)"}, {"vi": "Bảo Đại, vua cuối cùng, thoái vị ngày 30 tháng 8 năm 1945", "en": "Bao Dai, the last emperor, abdicated on 30 August 1945"}],
+   "summary": {"vi": "Triều đại phong kiến cuối cùng. Tên nước Việt Nam được dùng chính thức từ tháng 2 năm 1804. Năm 1858 Pháp tấn công Đà Nẵng; năm 1884 hiệp ước Patenôtre xác lập quyền bảo hộ của Pháp.", "en": "The last dynasty under emperors. The name Viet Nam was officially adopted in February 1804. In 1858 France attacked Da Nang; in 1884 the Patenotre treaty confirmed the French protectorate."},
+   "note": {"vi": "Ngày ra chiếu thoái vị của Bảo Đại được chép là 25 hoặc 28 tháng 8; lễ thoái vị diễn ra ngày 30 tháng 8 năm 1945.", "en": "Bao Dai's abdication edict is dated 25 or 28 August; the ceremony took place on 30 August 1945."},
+   "episodes": ["ep22_phapxamluoc1858", "ep23_yeunuoc_dautranh", "ep23b_1930", "ep24_cachmang1945"], "people": ["gia_long", "nguyen_tri_phuong", "ham_nghi", "phan_dinh_phung", "phan_boi_chau", "phan_chau_trinh", "nguyen_thai_hoc"], "terms": ["can_vuong", "thuc_dan", "nien_hieu"]
+  },
+  {
+   "id": "modern", "level": 0, "kind": "true", "pool": true,
+   "name": {"vi": "Từ năm 1945 đến nay (không còn vua)", "en": "From 1945 on (no more emperors)"},
+   "years": {"vi": "Từ 2 tháng 9 năm 1945", "en": "From 2 September 1945"},
+   "capital": {"vi": "Hà Nội", "en": "Ha Noi"},
+   "rulers": [{"vi": "Hồ Chí Minh đọc Tuyên ngôn Độc lập ngày 2 tháng 9 năm 1945", "en": "Ho Chi Minh read the Declaration of Independence on 2 September 1945"}],
+   "summary": {"vi": "Đây không phải một triều đại. Nước Việt Nam Dân chủ Cộng hòa ra đời ngày 2 tháng 9 năm 1945. Ngày 2 tháng 7 năm 1976 cả nước thống nhất lấy tên Cộng hòa Xã hội Chủ nghĩa Việt Nam, thủ đô Hà Nội.", "en": "This is not a dynasty. The Democratic Republic of Viet Nam was proclaimed on 2 September 1945. On 2 July 1976 the reunified country took the name Socialist Republic of Viet Nam, with Ha Noi as capital."},
+   "note": {"vi": "", "en": ""},
+   "episodes": ["ep24_cachmang1945", "ep25_dienbienphu1954", "ep25b_1954_1973", "ep26_thongnhat1975", "ep27_doimoi1986"], "people": ["ho_chi_minh", "vo_nguyen_giap"], "terms": ["cach_mang", "tuyen_ngon", "thong_nhat", "doi_moi"]
+  }
+ ]
+}

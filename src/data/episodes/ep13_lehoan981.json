@@ -29,6 +29,7 @@
   "type": "waves",
   "terrain": "water",
   "objective": "boss",
+  "rule": "le_hoan",
   "modifier": "none",
   "faction_color": "#9a2a2a",
   "waves": [

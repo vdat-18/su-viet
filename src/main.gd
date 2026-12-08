@@ -36,6 +36,10 @@ const SCENES := {
 	"profiles": "res://src/ui/profiles.gd",
 	"classquiz": "res://src/ui/classquiz.gd",
 	"worksheet": "res://src/ui/worksheet.gd",
+	"today": "res://src/ui/today.gd",
+	"factcheck": "res://src/ui/factcheck.gd",
+	"dynasties": "res://src/ui/dynasties.gd",
+	"exam": "res://src/ui/exam.gd",
 }
 const Playtime := preload("res://src/core/playtime.gd")
 

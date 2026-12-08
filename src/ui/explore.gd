@@ -4,9 +4,9 @@ extends Control
 var args: Dictionary = {}
 
 const SECTIONS := [
-	["hub_learn", [["btn_codex", "codex"], ["btn_review", "review"], ["btn_tutor", "tutor"], ["nb_btn", "notebook"], ["btn_vocab", "vocab"], ["gl_title", "glossary"], ["ws_title", "worksheet"]]],
-	["hub_play", [["explore_games_btn", "minigames"], ["g2_title", "minigames2"], ["btn_order", "order"], ["hub_endless", "endless"], ["cr_title", "crossroads"], ["duel_title", "duel"], ["cq_title", "classquiz"]]],
-	["hub_discover", [["hub_album", "album"], ["explore_map_btn", "vnmap"], ["explore_people_btn", "people"], ["cert_title", "certificate"], ["yl_title", "yearline"]]],
+	["hub_learn", [["btn_codex", "codex"], ["btn_review", "review"], ["btn_tutor", "tutor"], ["nb_btn", "notebook"], ["btn_vocab", "vocab"], ["gl_title", "glossary"], ["ws_title", "worksheet"], ["exm_title", "exam"], ["dyn_title", "dynasties"]]],
+	["hub_play", [["explore_games_btn", "minigames"], ["g2_title", "minigames2"], ["btn_order", "order"], ["hub_endless", "endless"], ["cr_title", "crossroads"], ["duel_title", "duel"], ["cq_title", "classquiz"], ["fc_title", "factcheck"]]],
+	["hub_discover", [["hub_album", "album"], ["explore_map_btn", "vnmap"], ["explore_people_btn", "people"], ["cert_title", "certificate"], ["yl_title", "yearline"], ["td_title", "today"]]],
 ]
 
 

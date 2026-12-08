@@ -1,0 +1,34 @@
+{
+ "cl_rule_intro": {
+  "vi": "Giữ thành Cổ Loa! Bệ cung nỏ giữa thành tự bắn quân địch ở gần. Khi hết mũi tên đồng, em hãy chạy tới kho tên (vòng vàng) để tiếp thêm. (Bệ nỏ, số mũi tên, tầm bắn là thiết kế trò chơi.)",
+  "en": "Hold Co Loa! The crossbow emplacement in the middle of the citadel shoots nearby enemies on its own. When it runs out of bronze arrowheads, run to the arrow store (gold ring) to resupply it. (The emplacement, ammo and range are game design.)"
+ },
+ "cl_rule_store": {
+  "vi": "Đang tiếp mũi tên cho bệ nỏ. Đứng yên trong vòng vàng cho tới khi thanh đầy.",
+  "en": "Resupplying the crossbow. Stay in the gold ring until the bar is full."
+ },
+ "cl_rule_fact": {
+  "vi": "[Có thật] khảo cổ tìm thấy hàng vạn mũi tên đồng ba cạnh và lẫy nỏ bằng đồng ở Cổ Loa. Thành có ba vòng thành đất.",
+  "en": "[True] archaeologists found thousands of three-edged bronze arrowheads and bronze crossbow trigger parts at Co Loa. The citadel has three earth walls."
+ },
+ "cl_rule_legend": {
+  "vi": "[Truyền thuyết] Rùa Vàng cho móng làm lẫy nỏ thần, nhưng điều đó không phải bằng chứng. Bằng chứng thật là mũi tên đồng và thành đất.",
+  "en": "[Legend] the Golden Turtle gave a claw to be the trigger of the magic crossbow, but that is not evidence. The real evidence is the bronze arrowheads and the earth walls."
+ },
+ "cl_rule_empty": {
+  "vi": "Bệ nỏ hết mũi tên! Chạy tới kho tên (vòng vàng) để tiếp thêm.",
+  "en": "The crossbow is out of arrowheads! Run to the arrow store (gold ring) to resupply."
+ },
+ "cl_rule_empty_short": {
+  "vi": "Hết tên!",
+  "en": "Out of arrows!"
+ },
+ "cl_rule_hud": {
+  "vi": "Nỏ: %d/%d mũi tên đồng",
+  "en": "Crossbow: %d/%d bronze arrowheads"
+ },
+ "cl_rule_hud_empty": {
+  "vi": "Hết tên! Tới kho tên",
+  "en": "Empty! Go to the arrow store"
+ }
+}

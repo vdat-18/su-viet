@@ -1,0 +1,62 @@
+{
+ "dl_intro": {
+  "vi": "Đại La bị Nam Hán chiếm. Hãy đứng trong vòng đỏ ở từng cổng thành để hạ cổng. Quân canh gần cổng sẽ làm chậm việc này.",
+  "en": "Southern Han holds Dai La. Stand in the red ring at each city gate to take it. Guards near the gate slow you down."
+ },
+ "dl_take": {
+  "vi": "Đang hạ cổng! Đứng yên, vòng xanh sẽ đầy. Đồng đội đứng gần cũng giúp.",
+  "en": "Taking the gate! Stay put and the green ring fills. Allies nearby help too."
+ },
+ "dl_contest": {
+  "vi": "Quân canh còn gần cổng! Hãy đánh lui chúng để hạ cổng nhanh hơn.",
+  "en": "Guards are still near the gate! Drive them off to take it faster."
+ },
+ "dl_first": {
+  "vi": "Một cổng đã hạ! Số cổng và vị trí trong game là thiết kế trò chơi, không phải lịch sử.",
+  "en": "A gate is taken! The number and place of the gates are game design, not history."
+ },
+ "dl_taken_short": {
+  "vi": "Hạ cổng!",
+  "en": "Gate taken!"
+ },
+ "dl_wait": {
+  "vi": "Viện binh Nam Hán chưa tới. Hãy hạ nốt các cổng thành trước!",
+  "en": "The Southern Han relief army has not come yet. Take the remaining gates first!"
+ },
+ "dl_relief": {
+  "vi": "Viện binh Nam Hán đã tới sớm hơn! Trong sử, thành đã thất thủ trước khi viện binh đến. Em hãy nhanh tay hơn!",
+  "en": "The Southern Han relief army arrives early! In history the citadel fell before the relief came. Be quicker!"
+ },
+ "dl_fell": {
+  "vi": "Thành Đại La đã về tay ta! Sử chép: thành bị hạ trước khi viện binh Nam Hán đến, tướng giữ thành là Lý Tiến bỏ chạy về nước.",
+  "en": "Dai La is ours! The chronicles say the citadel fell before the Southern Han relief arrived, and its commander Ly Tien fled home."
+ },
+ "dl_fell_late": {
+  "vi": "Thành Đại La đã về tay ta, nhưng viện binh đã tới. Trong sử, thành thất thủ trước khi viện binh đến.",
+  "en": "Dai La is ours, but the relief has already come. In history the citadel fell before the relief arrived."
+ },
+ "dl_boss_after": {
+  "vi": "Trần Bảo đến vây thành. Theo sử, Dương Đình Nghệ ra đánh, Trần Bảo thua và chết trận. (Toàn thư; Tư trị thông giám)",
+  "en": "Tran Bao arrives and besieges the citadel. In the records Duong Dinh Nghe came out to fight and Tran Bao was beaten and died. (Toan thu; Zizhi Tongjian)"
+ },
+ "dl_boss_early": {
+  "vi": "Trần Bảo đến khi thành chưa hạ hết cổng. Trong sử, thành đã thất thủ trước rồi mới tới lượt Trần Bảo, ông ta thua và chết trận. (Toàn thư; Tư trị thông giám)",
+  "en": "Tran Bao arrives before every gate is taken. In history the citadel had already fallen before Tran Bao came, and he was beaten and died. (Toan thu; Zizhi Tongjian)"
+ },
+ "dl_hud": {
+  "vi": "Cổng thành đã hạ: %d/%d",
+  "en": "Gates taken: %d/%d"
+ },
+ "dl_hud_relief": {
+  "vi": "Viện binh Nam Hán đang tiến: %d%%",
+  "en": "Southern Han relief marching: %d%%"
+ },
+ "dl_hud_here": {
+  "vi": "Viện binh đã tới! Hạ nốt các cổng.",
+  "en": "The relief has arrived! Take the last gates."
+ },
+ "dl_hud_fell": {
+  "vi": "Thành đã hạ! Đón Trần Bảo.",
+  "en": "Citadel taken! Meet Tran Bao."
+ }
+}

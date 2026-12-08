@@ -29,6 +29,7 @@
   "type": "waves",
   "terrain": "water",
   "objective": "boss",
+  "rule": "rach_gam",
   "modifier": "none",
   "faction_color": "#c4952b",
   "waves": [
