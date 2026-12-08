@@ -71,7 +71,7 @@ func _ready() -> void:
 	if _beats.is_empty():
 		_finish()
 		return
-	_motion = bool(Save.get_v("motion", true))
+	_motion = bool(Save.get_v("motion", true)) and not bool(Save.get_v("low_fx", false))
 	clip_contents = true
 	var backing := ColorRect.new()
 	backing.color = Color(0.1, 0.05, 0.02)

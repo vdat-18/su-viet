@@ -24,6 +24,10 @@ const SCENES := {
 	"people": "res://src/ui/people.gd",
 	"endless": "res://src/ui/endless.gd",
 	"parent": "res://src/ui/parent.gd",
+	"notebook": "res://src/ui/notebook.gd",
+	"certificate": "res://src/ui/certificate.gd",
+	"transfer": "res://src/ui/transfer.gd",
+	"minigames2": "res://src/ui/minigames2.gd",
 }
 const Playtime := preload("res://src/core/playtime.gd")
 
@@ -92,6 +96,8 @@ func _args_from_cmdline() -> Dictionary:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--ep="):
 			out["episode"] = a.substr(5)
+		elif a == "--nobrief":  # dev: skip the briefing screen
+			out["no_brief"] = true
 		elif a.begins_with("--scrolls="):  # dev: preview the results screen with collected records
 			out["scrolls"] = Array(a.substr(10).split(","))
 			out["win"] = true

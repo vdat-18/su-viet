@@ -52,7 +52,7 @@ func slowmo(scale: float, seconds: float) -> void:
 
 
 func shake(amount: float) -> void:
-	if Save.get_v("shake", true):
+	if Save.get_v("shake", true) and not Save.get_v("low_fx", false):
 		shake_amount = maxf(shake_amount, amount)
 
 

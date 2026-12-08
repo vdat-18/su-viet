@@ -216,7 +216,7 @@ func _finished(merit: int) -> void:
 	if ep != "":
 		_text(vb, Loc.t("daily_battle_hint") % Loc.pick(Data.episode(ep).get("title", ep)), 20, UI.GREEN)
 		vb.move_child(hb, -1)
-		hb.add_child(UI.primary(UI.button(Loc.t("daily_battle"), func(): Fx.goto("run", {"episode": ep}), Vector2(260, 54))))
+		hb.add_child(UI.primary(UI.button(Loc.t("daily_battle"), func(): Fx.goto("run", {"episode": ep, "short": true, "back": "daily"}), Vector2(260, 54))))
 	var due := SRS.due_count(_today)
 	if due > 0:
 		hb.add_child(UI.button(Loc.t("daily_review") % due, func(): Fx.goto("review", {"back": "daily"}), Vector2(260, 54)))

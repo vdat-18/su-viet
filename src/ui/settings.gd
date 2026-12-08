@@ -2,6 +2,7 @@ extends Control
 
 const QuizPanel := preload("res://src/ui/quiz_panel.gd")
 const Playtime := preload("res://src/core/playtime.gd")
+const Transfer := preload("res://src/core/transfer.gd")
 
 var args: Dictionary = {}
 
@@ -38,6 +39,8 @@ func _ready() -> void:
 	# read quiz questions aloud for children who do not read fast yet (text in src/data/ui/read_aloud.json)
 	vb.add_child(_check(QuizPanel.text("set_read_aloud"), "read_aloud"))
 	vb.add_child(_check(Loc.t("set_shake"), "shake"))
+	# low-effects mode: fewer particles, no shake, no ambience (files read it: see docs; strings in transfer.json)
+	vb.add_child(_check(Transfer.text("set_low_fx"), "low_fx"))
 	vb.add_child(_check(Playtime.text("set_motion"), "motion", Callable(), true))
 	vb.add_child(_check(Loc.t("set_assist"), "assist"))
 	vb.add_child(_check(Loc.t("set_auto_attack"), "auto_attack"))
@@ -80,6 +83,8 @@ func _ready() -> void:
 	vb.add_child(UI.label(Loc.t("privacy_note"), 16, Color(UI.INK, 0.65)))
 	# deleting data lives behind the parent gate, so a child cannot wipe progress (or the time limit) by one tap
 	vb.add_child(UI.button(Playtime.text("set_parent"), func(): Fx.goto("parent"), Vector2(260, 46)))
+	# progress backup / move by text code (route "transfer")
+	vb.add_child(UI.button(Transfer.text("set_transfer"), func(): Fx.goto("transfer", {"back": "settings"}), Vector2(260, 46)))
 
 
 func _check(text: String, key: String, extra: Callable = Callable(), def: bool = false) -> CheckButton:

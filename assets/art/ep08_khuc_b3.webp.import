@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/ep08_khuc_b3.webp-da9c453c9a7ec1e56bf8b96a3f2
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.6
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

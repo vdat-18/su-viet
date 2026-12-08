@@ -1,0 +1,166 @@
+{
+ "nb_title": {
+  "vi": "Sổ học tập",
+  "en": "Learning notebook"
+ },
+ "nb_btn": {
+  "vi": "Sổ học tập",
+  "en": "Learning notebook"
+ },
+ "nb_summary_none": {
+  "vi": "Sổ còn trống, và đó là chỗ để bắt đầu. Chơi một tập là có trang đầu tiên!",
+  "en": "The notebook is empty, which is a fine place to start. Play one episode to fill the first page!"
+ },
+ "nb_summary": {
+  "vi": "Bạn đã hoàn thành %d/%d tập, sưu tầm %d thẻ và trả lời đúng %d câu hỏi. Cứ đi từng bước nhé!",
+  "en": "You have finished %d of %d episodes, collected %d cards and answered %d questions correctly. Keep going, one step at a time!"
+ },
+ "nb_summary_review": {
+  "vi": "Có %d chủ đề đáng ôn lại một chút. Ôn một lần là nhớ lâu hơn!",
+  "en": "%d topics are worth a little review. One more go helps you remember longer!"
+ },
+ "nb_summary_good": {
+  "vi": "Các chủ đề bạn đã học đều khá vững. Giỏi lắm!",
+  "en": "The topics you have studied are all going well. Great work!"
+ },
+ "nb_section_eps": {
+  "vi": "Từng tập",
+  "en": "Episode by episode"
+ },
+ "nb_section_review": {
+  "vi": "Nên ôn lại",
+  "en": "Worth reviewing"
+ },
+ "nb_review_none": {
+  "vi": "Chưa có chủ đề nào cần ôn. Tuyệt!",
+  "en": "Nothing needs reviewing right now. Wonderful!"
+ },
+ "nb_review_row": {
+  "vi": "Đúng %d/%d câu. Ôn lại để nhớ chắc hơn.",
+  "en": "%d of %d right. A review will help it stick."
+ },
+ "nb_review_go": {
+  "vi": "Ôn tập ngay",
+  "en": "Review now"
+ },
+ "nb_review_due": {
+  "vi": "Câu hỏi đến hạn ôn hôm nay: %d",
+  "en": "Questions due for review today: %d"
+ },
+ "nb_quiz": {
+  "vi": "Câu hỏi",
+  "en": "Quiz"
+ },
+ "nb_quiz_none": {
+  "vi": "chưa làm",
+  "en": "not tried yet"
+ },
+ "nb_quiz_val": {
+  "vi": "đúng %d/%d",
+  "en": "%d/%d right"
+ },
+ "nb_cards": {
+  "vi": "Thẻ",
+  "en": "Cards"
+ },
+ "nb_stars": {
+  "vi": "Sao",
+  "en": "Stars"
+ },
+ "nb_mastery_new": {
+  "vi": "Chưa bắt đầu",
+  "en": "Not started"
+ },
+ "nb_mastery_try": {
+  "vi": "Nên ôn thêm",
+  "en": "Review soon"
+ },
+ "nb_mastery_ok": {
+  "vi": "Đang tiến bộ",
+  "en": "Getting there"
+ },
+ "nb_mastery_good": {
+  "vi": "Vững",
+  "en": "Solid"
+ },
+ "nb_locked": {
+  "vi": "Tập này đang chờ bạn.",
+  "en": "This episode is waiting for you."
+ },
+ "nb_cert_btn": {
+  "vi": "Giấy khen",
+  "en": "Certificate"
+ },
+ "nb_open_album": {
+  "vi": "Album Sử Ký",
+  "en": "Chronicle Album"
+ },
+ "cert_title": {
+  "vi": "Giấy khen",
+  "en": "Certificate"
+ },
+ "cert_head": {
+  "vi": "GIẤY KHEN",
+  "en": "CERTIFICATE OF MERIT"
+ },
+ "cert_given": {
+  "vi": "Trao tặng",
+  "en": "Awarded to"
+ },
+ "cert_default_name": {
+  "vi": "Học trò nhỏ",
+  "en": "Young scholar"
+ },
+ "cert_for": {
+  "vi": "đã chăm chỉ học Sử Việt",
+  "en": "for diligent study of Vietnamese history"
+ },
+ "cert_rank": {
+  "vi": "Danh hiệu",
+  "en": "Title"
+ },
+ "cert_eps": {
+  "vi": "Số tập đã hoàn thành",
+  "en": "Episodes finished"
+ },
+ "cert_cards": {
+  "vi": "Số thẻ sưu tầm",
+  "en": "Cards collected"
+ },
+ "cert_date": {
+  "vi": "Ngày",
+  "en": "Date"
+ },
+ "cert_seal": {
+  "vi": "Sử\nViệt",
+  "en": "Su\nViet"
+ },
+ "cert_save": {
+  "vi": "Lưu hình ảnh",
+  "en": "Save image"
+ },
+ "cert_saved": {
+  "vi": "Đã lưu: %s",
+  "en": "Saved: %s"
+ },
+ "cert_downloaded": {
+  "vi": "Đã tải về máy: %s",
+  "en": "Downloaded: %s"
+ },
+ "cert_fail": {
+  "vi": "Chưa lưu được hình. Bạn có thể chụp màn hình giấy khen.",
+  "en": "Could not save the image. You can take a screenshot of the certificate."
+ },
+ "cert_hint": {
+  "vi": "Giấy khen đổi theo tiến bộ của bạn. Cứ chơi tiếp để có danh hiệu cao hơn!",
+  "en": "The certificate grows with your progress. Keep playing for a higher title!"
+ },
+ "cert_web_view": {
+  "vi": "Hãy chụp màn hình để giữ giấy khen.",
+  "en": "Take a screenshot to keep your certificate."
+ },
+ "cert_making": {
+  "vi": "Đang vẽ giấy khen...",
+  "en": "Drawing the certificate..."
+ }
+}

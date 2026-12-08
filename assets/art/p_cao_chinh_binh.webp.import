@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/p_cao_chinh_binh.webp-403a21a7fc873582c4ac1f4
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.6
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

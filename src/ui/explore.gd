@@ -17,7 +17,8 @@ func _ready() -> void:
 		["hub_album", "album"], ["explore_map_btn", "vnmap"],
 		["explore_games_btn", "minigames"], ["explore_people_btn", "people"],
 		["btn_order", "order"], ["btn_vocab", "vocab"],
-		["hub_endless", "endless"],
+		["hub_endless", "endless"], ["nb_btn", "notebook"],
+		["g2_title", "minigames2"], ["cert_title", "certificate"],
 	]:
 		var route: String = it[1]
 		grid.add_child(UI.button(Loc.t(it[0]), func(): Fx.goto(route, {"back": "explore"}), Vector2(420, 96)))

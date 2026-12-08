@@ -8,6 +8,8 @@ const W := 1280.0
 const H := 720.0
 const PREP_TIME := 16.0
 const RISE_TIME := 20.0
+const HELPER_DMG := 0.8      # Ông Sử's help: enemy damage x0.8, enemy hp x0.9
+const HELPER_HP := 0.9
 const HIGH_TIME := 5.0
 const EBB_TIME := 22.0
 const WEAPONS := {
@@ -42,6 +44,9 @@ var coach = null              # coach.gd: one-time tactical tips during battle
 var briefing_choice := ""     # formation picked on the briefing screen before battle
 var bonus := false            # side objective completed
 var endless := false          # survival mode: waves without end, no boss, record the best wave
+var short := false            # "trận ngắn": one wave, no boss / rule / briefing, merit only (args.short, args.back)
+var helper := false           # "Ông Sử cho thêm gợi ý": optional gentle help after 2 losses in a row (strings: battle2.json)
+var helper_avail := false     # the offer is open to this pupil on this episode (shows the toggle in the pause menu)
 var hero_ally = null          # hero_ally.gd: a historical ally with one skill
 var slow_t := 0.0             # hero skills: enemies slowed / damage up / hero faster
 var buff_t := 0.0
@@ -220,7 +225,10 @@ func _ready() -> void:
 	cycles = int(mode.get("cycles", mode.get("waves", []).size() if not tide_mode else 3))
 	if not tide_mode:
 		cycles = (mode.get("waves", []) as Array).size()
-	bot = OS.get_cmdline_user_args().has("--bot")
+	short = (bool(args.get("short", false)) or OS.get_cmdline_user_args().has("--short")) and not endless  # --short: test hook
+	if short:
+		cycles = 1
+	bot =OS.get_cmdline_user_args().has("--bot")
 	bot_passive = OS.get_cmdline_user_args().has("--passive")
 	heat = int(Save.get_v("heat", 0))
 	assist = bool(Save.get_v("assist", false))
@@ -229,12 +237,13 @@ func _ready() -> void:
 	if not (Save.get_v("unlocks") as Array).has(weapon):
 		weapon = "cung"
 	stakes_left = _stake_cap()
-	Save.set_v("runs", int(Save.get_v("runs", 0)) + 1)
+	if not short:
+		Save.set_v("runs", int(Save.get_v("runs", 0)) + 1)
 	if not tide_mode and not line_rule:
 		WW = 2240.0
 		WH = 1260.0 if land else H
 	var rname := str(mode.get("rule", ""))
-	if rname != "" and rname != "line" and not endless:  # episode rules count on a fixed number of waves
+	if rname != "" and rname != "line" and not endless and not short:  # episode rules count on a fixed number of waves
 		rule = _module("res://src/game/rules/%s.gd" % rname)
 		if rule:
 			rule.set("run", self)
@@ -275,7 +284,7 @@ func _ready() -> void:
 		add_child(rule)
 		if rule.has_method("setup"):
 			rule.setup(self)
-	side = _attach("res://src/game/objectives.gd") if not endless else null
+	side = _attach("res://src/game/objectives.gd") if not endless and not short else null
 	coach = _attach("res://src/game/coach.gd") if not bot else null
 	cam = Camera2D.new()
 	cam.limit_left = 0
@@ -290,7 +299,8 @@ func _ready() -> void:
 	_build_hud()
 	Sfx.music("battle")
 	state = "intro"
-	var brief = _module("res://src/game/briefing.gd") if not bot and not endless and not args.has("no_brief") else null
+	_adapt_setup()
+	var brief = _module("res://src/game/briefing.gd") if not bot and not endless and not short and not args.has("no_brief") else null
 	if brief:
 		hud.add_child(brief)
 		brief.done.connect(func(choice: String):
@@ -305,6 +315,10 @@ func _ready() -> void:
 
 
 func _start_intro() -> void:
+	if helper_avail and not helper and not bot and not args.has("helper_asked"):
+		args["helper_asked"] = true
+		_open_helper_offer()
+		return
 	_show_banner(Loc.pick(ep.get("title", "")), Loc.t("endless_goal") if endless else Loc.pick(ep.get("objective", {"vi": "Hạ tướng địch!", "en": "Defeat the enemy commander!"})))
 	get_tree().create_timer(2.6).timeout.connect(func():
 		if state == "intro":
@@ -446,9 +460,9 @@ func _bot_move() -> Vector2:
 # ---------------------------------------------------------------- phases
 func _begin_cycle() -> void:
 	state = "play"
-	if cycle == 0 and not bot and not Save.get_v("tutorial_off", false) and not Save.d["seen"].has("tutorial_controls"):
+	if cycle == 0 and not bot and not short and not Save.get_v("tutorial_off", false) and not Save.d["seen"].has("tutorial_controls"):
 		tut = 0
-	boss_cycle = (cycle >= cycles) and not endless
+	boss_cycle = (cycle >= cycles) and not endless and not short
 	if tide_mode:
 		_set_phase("prep")
 	else:
@@ -459,6 +473,8 @@ func _begin_cycle() -> void:
 		_drop_scroll(Vector2.ZERO)
 	if line_rule and cycle == 0:
 		Fx.main.toast(Loc.t("line_intro"), UI.GREEN)
+	if helper:
+		_helper_hint()
 	_hook("on_wave_start", [cycle])
 
 
@@ -554,6 +570,11 @@ func _queue_wave() -> void:
 	var spec: Dictionary = {}
 	if cycle < waves.size():
 		spec = waves[cycle]
+	if short and not waves.is_empty():  # short battle: the first two waves together make the one wave (about 2 minutes)
+		spec = (waves[0] as Dictionary).duplicate()
+		var w2: Dictionary = waves[1] if waves.size() > 1 else waves[0]
+		for k in ["heavy", "archer", "light"]:
+			spec[k] = int(spec.get(k, 0)) + int(w2.get(k, 0))
 	var hm := 1.0 + 0.25 * heat
 	if endless and not waves.is_empty():
 		spec = waves[cycle % waves.size()]
@@ -585,6 +606,9 @@ func _cycle_done() -> void:
 		if not e.is_boss:
 			_remove_enemy(e, false)
 	projs_clear()
+	if short:
+		_end_run(true)  # one wave only
+		return
 	if endless:
 		_endless_next()
 		return
@@ -1082,6 +1106,9 @@ func _spawn(kind: String, at: Vector2 = Vector2.INF) -> void:
 		u.max_hp *= 1.0 + 0.06 * cycle
 		u.hp = u.max_hp
 		u.contact_dmg *= minf(1.0 + 0.03 * cycle, 2.0)
+	if helper:  # Ông Sử's help: enemies a little weaker (hp -10%)
+		u.max_hp *= HELPER_HP
+		u.hp *= HELPER_HP
 	u.shoot_cd = randf_range(0.5, 1.8)
 	u.spawn_t = 0.6
 	# spawn position
@@ -1223,7 +1250,7 @@ func _update_enemies(delta: float) -> void:
 			continue
 		# contact with player
 		if player.position.distance_to(e.position) < player.radius + e.radius * 0.8 and e.spawn_t <= 0.0:
-			_hurt_player(e.contact_dmg * (0.6 if assist else 1.0), e)
+			_hurt_player(e.contact_dmg * (0.6 if assist else 1.0) * (HELPER_DMG if helper else 1.0), e)
 			if e.charge_t > 0.0:
 				e.charge_t = 0.0
 		if target and target.hp > 0.0 and target.position.distance_to(e.position) < target.radius + e.radius * 0.8 and e.spawn_t <= 0.0:
@@ -1277,7 +1304,7 @@ func _enemy_shot(e: Unit, at: Vector2, _n: int, off: float, dmg: float, spd: flo
 	p.team = 1
 	p.position = e.position
 	p.vel = (at - e.position).normalized().rotated(off) * spd
-	p.dmg = dmg * (0.6 if assist else 1.0)
+	p.dmg = dmg * (0.6 if assist else 1.0) * (HELPER_DMG if helper else 1.0)
 	p.life = 2.4
 	p.radius = 9.0
 	p.color = Color("5a1d1d")
@@ -1417,6 +1444,9 @@ func _kill(e: Unit, from_ally := false) -> void:
 	_particle(e.position, Color(0.8, 0.9, 1.0, 0.9), 14)
 	_particle(e.position, Color(0.6, 0.4, 0.2, 0.9), 8)
 	_float_text(e.position, "+%d" % m, UI.GOLD)
+	if helper and not e.is_boss and randf() < 0.2 and player.hp < player.max_hp:  # more healing drops
+		player.hp = minf(player.max_hp, player.hp + 7.0)
+		_float_text(player.position + Vector2(0, -26), Loc.t("helper_heal") % 7, UI.GREEN)
 	if e.is_stuck():
 		stuck_kills += 1
 	if e.is_boss:
@@ -1539,6 +1569,8 @@ func _float_text(pos: Vector2, text: String, color: Color) -> void:
 
 
 func _particle(pos: Vector2, color: Color, n: int) -> void:
+	if Save.get_v("low_fx", false):
+		n = int(ceil(n * 0.3))  # low-effects mode: fewer particles
 	for i in n:
 		parts.append({"p": pos, "v": Vector2.from_angle(randf() * TAU) * randf_range(40.0, 230.0), "life": randf_range(0.3, 0.7), "age": 0.0, "c": color, "s": randf_range(2.0, 6.0)})
 
@@ -2029,11 +2061,20 @@ func _open_pause() -> void:
 		state = prev))
 	vb.add_child(UI.button(Loc.t("btn_codex"), func():
 		Fx.main.toast(Loc.t("codex_in_timeline"))))
+	vb.add_child(UI.button(Loc.t("review_cards"), func(): _open_card_review(pn)))
+	if helper_avail:
+		var hb: Button = UI.button(Loc.t("helper_on") if helper else Loc.t("helper_off"), func(): pass)
+		hb.pressed.connect(func():
+			helper = not helper
+			hb.text = Loc.t("helper_on") if helper else Loc.t("helper_off"))
+		vb.add_child(hb)
 	vb.add_child(UI.button(Loc.t("btn_quit_run"), func():
 		m.queue_free()
 		modal = null
 		if endless:
 			_end_run(false)  # leaving keeps the merit and the record
+		elif short:
+			Fx.goto(str(args.get("back", "menu")))
 		else:
 			Fx.goto("timeline")))
 	pn.add_child(vb)
@@ -2132,6 +2173,10 @@ func _end_run(win: bool) -> void:
 	if endless:
 		_end_endless()
 		return
+	if short:
+		_end_short(win)
+		return
+	_adapt_record(win)
 	var stars := 0
 	if win:
 		stars = 1
@@ -2153,7 +2198,7 @@ func _end_run(win: bool) -> void:
 	Sfx.play("win" if win else "lose")
 	var res := {"episode": ep["id"], "win": win, "stars": stars, "merit": gain, "kills": kills, "stuck_kills": stuck_kills,
 		"quiz_right": quiz_right, "quiz_total": quiz_total, "time": int(time_total), "upgrades": taken, "scrolls": scrolls_read,
-		"bonus": bonus, "side": (side.title() if side != null and side.has_method("title") else ""), "formation": briefing_choice}
+		"helper": helper, "bonus": bonus, "side": (side.title() if side != null and side.has_method("title") else ""), "formation": briefing_choice}
 	if bot:
 		print("BOT bonus=%s side=%s" % [bonus, res["side"]])
 	get_tree().create_timer(1.6).timeout.connect(func():
@@ -2196,3 +2241,150 @@ func _end_endless() -> void:
 	c.add_child(pn)
 	ui.add_child(m)
 	modal = m
+
+
+# ---------------------------------------------------------------- short battle ("trận ngắn")
+## One wave, merit only: no stars, no "done" flag, no wins/deaths count. Returns to args.back (default "menu").
+func _end_short(win: bool) -> void:
+	var gain := int(round(float(run_merit) * (1.0 if win else 0.6)))
+	Save.set_v("kills", int(Save.get_v("kills", 0)) + kills)
+	Save.add_merit(gain)
+	Save.save()
+	Sfx.play("win" if win else "lose")
+	if bot:
+		print("BOT END short win=%s kills=%d merit=%d t=%.0f" % [win, kills, gain, time_total])
+	var m := Control.new()
+	UI.full(m)
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.6)
+	UI.full(dim)
+	m.add_child(dim)
+	var c := CenterContainer.new()
+	UI.full(c)
+	m.add_child(c)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 14)
+	vb.custom_minimum_size = Vector2(620, 0)
+	vb.add_child(UI.label(Loc.t("short_win_title") if win else Loc.t("short_lose_title"), 34, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("short_result") % [kills, gain], 24, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
+	var back := str(args.get("back", "menu"))
+	vb.add_child(UI.primary(UI.button(Loc.t("short_back"), func(): Fx.goto(back))))
+	var pn := UI.panel()
+	pn.add_child(vb)
+	c.add_child(pn)
+	ui.add_child(m)
+	modal = m
+
+
+# ---------------------------------------------------------------- adaptive help ("Ông Sử cho thêm gợi ý")
+## Save key "adapt": {episode_id: {"losses": consecutive losses, "helped": runs played with the help, "last_helped": bool}}.
+## Rule-based and on-device. The help is only ever offered (never silent), can be turned off in the pause menu,
+## and does not touch the star / merit rules (same as the existing "assist" setting); results show that it was on.
+func _adapt_entry() -> Dictionary:
+	var a: Variant = Save.get_v("adapt", {})
+	if a is Dictionary and (a as Dictionary).get(str(ep["id"]), null) is Dictionary:
+		return (a as Dictionary)[str(ep["id"])]
+	return {}
+
+
+func _adapt_setup() -> void:
+	if short or endless or assist:
+		return
+	if bot:
+		if OS.get_cmdline_user_args().has("--helper"):  # test hook: play the bot with the help on
+			helper = true
+			helper_avail = true
+		return
+	helper_avail = int(_adapt_entry().get("losses", 0)) >= 2
+
+
+func _adapt_record(win: bool) -> void:
+	if bot and not OS.get_cmdline_user_args().has("--adapt-record"):
+		return  # bot runs must not touch the real save's adaptive state
+	var a: Dictionary = Save.get_v("adapt", {}) if Save.get_v("adapt", {}) is Dictionary else {}
+	var id := str(ep["id"])
+	var e: Dictionary = a.get(id, {}) if a.get(id, {}) is Dictionary else {}
+	e["losses"] = 0 if win else int(e.get("losses", 0)) + 1
+	e["last_helped"] = helper
+	if helper:
+		e["helped"] = int(e.get("helped", 0)) + 1
+	a[id] = e
+	Save.set_v("adapt", a)
+
+
+func _open_helper_offer() -> void:
+	var m := Control.new()
+	UI.full(m)
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.55)
+	UI.full(dim)
+	m.add_child(dim)
+	var c := CenterContainer.new()
+	UI.full(c)
+	m.add_child(c)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 12)
+	vb.custom_minimum_size = Vector2(640, 0)
+	var pic := UI.tex_rect("p_ong_su", TextureRect.EXPAND_IGNORE_SIZE, TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
+	pic.custom_minimum_size = Vector2(0, 150)
+	vb.add_child(pic)
+	vb.add_child(UI.label(Loc.t("helper_offer_title"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("helper_offer_text"), 21, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
+	var choose := func(on: bool):
+		helper = on
+		m.queue_free()
+		modal = null
+		_start_intro()
+	vb.add_child(UI.primary(UI.button(Loc.t("helper_yes"), func(): choose.call(true))))
+	vb.add_child(UI.button(Loc.t("helper_no"), func(): choose.call(false)))
+	var pn := UI.panel()
+	pn.add_child(vb)
+	c.add_child(pn)
+	ui.add_child(m)
+	modal = m
+
+
+## One of the episode's tips, shown as a toast at the start of each wave while the help is on.
+func _helper_hint() -> void:
+	var tips: Array = ep.get("tips", [])
+	if tips.is_empty() or bot:
+		return
+	Fx.main.toast(Loc.t("helper_hint") % Loc.both(tips[cycle % tips.size()]), UI.INDIGO)
+
+
+# ---------------------------------------------------------------- pause: review cards picked up this run
+func _open_card_review(pause_panel: Control) -> void:
+	pause_panel.visible = false
+	var pn := UI.panel()
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 10)
+	vb.custom_minimum_size = Vector2(700, 0)
+	vb.add_child(UI.label(Loc.t("review_cards_title"), 28, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
+	var sc := ScrollContainer.new()
+	sc.custom_minimum_size = Vector2(700, 360)
+	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var lv := VBoxContainer.new()
+	lv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lv.add_theme_constant_override("separation", 10)
+	sc.add_child(lv)
+	var any := false
+	for id in scrolls_read:
+		var cd: Dictionary = Data.codex.get(str(id), {})
+		if cd.is_empty():
+			continue
+		any = true
+		var rt := UI.rich("[b]" + Loc.pick(cd.get("title", "")) + "[/b]  " + UI.kind_badge(str(cd.get("kind", "true"))) + "\n" + Loc.pick(cd.get("body", "")), 19)
+		rt.custom_minimum_size = Vector2(660, 0)
+		lv.add_child(rt)
+	if not any:
+		lv.add_child(UI.label(Loc.t("review_cards_none"), 21, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(sc)
+	pn.add_child(vb)
+	var holder := pause_panel.get_parent()
+	vb.add_child(UI.button(Loc.t("review_cards_back"), func():
+		pn.get_parent().queue_free()
+		pause_panel.visible = true))
+	var cc := CenterContainer.new()
+	UI.full(cc)
+	cc.add_child(pn)
+	holder.get_parent().add_child(cc)

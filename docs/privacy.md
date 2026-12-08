@@ -32,6 +32,15 @@ Mục "Dành cho phụ huynh" cho xem tóm tắt việc học, đặt giới h�
 và xóa dữ liệu. Cửa vào là mã PIN hoặc một phép tính cho người lớn; đây là rào nhẹ, không phải bảo mật thật.
 Không có báo cáo nào được gửi đi.
 
+## Mã chuyển (sao lưu tiến độ)
+
+Cài đặt có mục "Sao lưu / chuyển tiến độ": game tạo một đoạn chữ (mã chuyển) ngay trên máy để em cất giữ hoặc dán sang máy khác.
+Mã **chỉ chứa tiến độ chơi**: các tập đã chơi và số sao, thẻ Sử Ký đã mở, công trạng, vũ khí và nâng cấp đã mở,
+số lần chơi/thắng/thua, thời gian chơi, kết quả câu hỏi và lịch ôn tập, huy hiệu, chuỗi ngày học, kỷ lục chế độ vô tận.
+Mã **không chứa**: mã PIN phụ huynh, giới hạn giờ chơi, biệt danh, mã lớp, mã bài/mã kết quả lớp học, cài đặt, địa chỉ máy chủ AI.
+Mã không đi đâu cả: chỉ hiện trên màn hình hoặc được chép vào bộ nhớ tạm khi em bấm nút. Khi nhập, game kiểm tra từng trường,
+không chạy bất cứ thứ gì trong mã, và hỏi xác nhận trước khi ghi đè (có thể hoàn tác một lần).
+
 ## Chế độ lớp học
 
 Mã bài và mã kết quả là những đoạn chữ ngắn, được **tạo ngay trên máy, không cần mạng**.
@@ -78,6 +87,11 @@ trực tuyến để thu mã kết quả), hãy làm theo quy định về dữ 
   no information about you.
 - **Nicknames only.** The nickname and class code fields are optional. Do not use real full names.
 - **No ads, no in-game purchases, no trackers, no cookies.**
+- **Transfer code (progress backup):** Settings, "Back up / move progress" makes a text code on the device. It holds progress
+  only: episodes and stars, unlocked cards, merit, unlocked weapons and upgrades, run counts, play time, quiz results and the
+  review schedule, badges, daily streak and endless-mode records. It does **not** hold the parent PIN, play-time limit, nickname,
+  class code, classroom codes, settings or the AI server address. It is only shown on screen or copied to the clipboard when the
+  pupil presses the button. Importing checks every field, never runs anything from the code, and asks before overwriting (one undo).
 - **Classroom codes** (lesson code, result code) are made offline on the device. A result code holds only a nickname,
   the episode, win or not, stars, quiz score, which questions were wrong and a short lesson tag, and reaches the teacher
   only when the pupil shows or pastes it.

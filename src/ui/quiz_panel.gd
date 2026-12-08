@@ -198,8 +198,10 @@ func _pick(i: int) -> void:
 		b.disabled = true
 		if pair[0] == int(question.get("answer", 0)):
 			b.add_theme_stylebox_override("disabled", UI.box(Color("bfe0a8"), UI.GREEN, 14, 4, 16))
+			b.text = "✔ " + b.text  # mark by symbol too, not colour alone
 		elif pair[0] == i:
 			b.add_theme_stylebox_override("disabled", UI.box(Color("f0b4a8"), UI.RED, 14, 4, 16))
+			b.text = "✘ " + b.text
 	_fb.visible = true
 	var head := "[b][color=#3f6b3a]" + Loc.t("quiz_right") + "[/color][/b]" if ok else "[b][color=#b8321f]" + Loc.t("quiz_wrong") + "[/color][/b]"
 	_fb.text = head + "  " + Loc.both(question.get("explain", ""))

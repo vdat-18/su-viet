@@ -80,6 +80,8 @@ func _set_loop(s: AudioStream) -> void:
 ## Cross-fade to a looping background ambience ("" = silence). Follows the SFX volume.
 ## owner lets a screen that is being freed release only its own ambience.
 func ambience(name: String, owner: Object = null) -> void:
+	if Save.get_v("low_fx", false):
+		name = ""
 	_amb_owner = owner.get_instance_id() if owner else 0
 	if name == _amb_name:
 		return

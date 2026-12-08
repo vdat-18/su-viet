@@ -1,0 +1,689 @@
+{
+ "note": "Each item cites an episode id and the verbatim sentence(s) it comes from. kind=cause: answer is why the event happened; kind=effect: answer is what followed. uncertain=true items are skipped in play.",
+ "items": [
+  {
+   "id": "han_ruling",
+   "episode": "ep04_haibatrung",
+   "kind": "cause",
+   "event": {
+    "vi": "Năm 40, Hai Bà Trưng dựng cờ khởi nghĩa.",
+    "en": "In 40 CE the Trung sisters raised their banner."
+   },
+   "answer": {
+    "vi": "Sử sách ghi thái thú Tô Định cai trị tàn bạo, đánh thuế nặng.",
+    "en": "Histories record that Governor To Dinh ruled harshly with heavy taxes."
+   },
+   "source": {
+    "vi": "Đến thời Đông Hán, thái thú Tô Định bị sử sách ghi là cai trị tàn bạo, đánh thuế nặng.",
+    "en": "Under the Eastern Han, Governor To Dinh is recorded as ruling harshly with heavy taxes.",
+    "where": "/intro/0/text"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "han_return",
+   "episode": "ep04_haibatrung",
+   "kind": "effect",
+   "event": {
+    "vi": "Tô Định bị đẩy lui, Trưng Trắc lên ngôi vua.",
+    "en": "To Dinh was driven out and Trung Trac became queen."
+   },
+   "answer": {
+    "vi": "Vua Hán sai tướng Mã Viện đem quân sang.",
+    "en": "The Han emperor sent General Ma Vien with an army."
+   },
+   "source": {
+    "vi": "Nhà Hán không bỏ cuộc. Vua Hán Quang Vũ sai tướng Mã Viện đem quân sang, khoảng 20.000 quân cùng 2.000 thuyền theo các sách.",
+    "en": "Han did not give up. Emperor Guangwu sent the general Ma Vien with an army, about 20,000 soldiers and 2,000 ships according to some books.",
+    "where": "/outro/1/text"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "rebel_end43",
+   "episode": "ep04_haibatrung",
+   "kind": "effect",
+   "event": {
+    "vi": "Cuộc khởi nghĩa Hai Bà Trưng kết thúc năm 43.",
+    "en": "The Trung sisters' uprising ended in 43 CE."
+   },
+   "answer": {
+    "vi": "Nhà Hán cai trị chặt chẽ hơn và thời Bắc thuộc lần thứ hai bắt đầu.",
+    "en": "Han ruled more tightly and the second Northern Domination began."
+   },
+   "source": {
+    "vi": "Sau đó, nhà Hán cai trị chặt chẽ hơn và thời Bắc thuộc lần thứ hai bắt đầu.",
+    "en": "Afterwards Han ruled more tightly and the second Northern Domination began.",
+    "where": "/outro/2/text"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "luong_chaos",
+   "episode": "ep06_lynamde",
+   "kind": "cause",
+   "event": {
+    "vi": "Khoảng năm 550, Triệu Quang Phục phản công, giết Dương Sàn và giành lại Long Biên.",
+    "en": "Around 550, Trieu Quang Phuc struck back, killed Duong San and retook Long Bien."
+   },
+   "answer": {
+    "vi": "Nhà Lương rối loạn vì loạn Hầu Cảnh.",
+    "en": "Liang was in turmoil because of the Hau Canh rebellion."
+   },
+   "source": {
+    "vi": "Khoảng năm 550, nhà Lương rối loạn vì loạn Hầu Cảnh.",
+    "en": "Around 550 Liang was shaken by the Hou Jing rebellion.",
+    "where": "/outro/0/text"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "khuc_end",
+   "episode": "ep08_khuc",
+   "kind": "effect",
+   "event": {
+    "vi": "Năm 930, quân Nam Hán tiến đánh nước ta.",
+    "en": "In 930 the Southern Han army attacked."
+   },
+   "answer": {
+    "vi": "Khúc Thừa Mỹ bị bắt, thời họ Khúc chấm dứt.",
+    "en": "Khuc Thua My was captured and the Khuc family's rule ended."
+   },
+   "source": {
+    "vi": "Năm 930, quân Nam Hán, một nước ở phía nam Trung Hoa, tiến đánh, bắt Khúc Thừa Mỹ và chấm dứt thời họ Khúc.",
+    "en": "In 930 the army of Southern Han, a state in southern China, attacked, captured Khuc Thua My and ended the Khuc period.",
+    "where": "/outro/1/text"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "kieu_help",
+   "episode": "ep11_bachdang938",
+   "kind": "cause",
+   "event": {
+    "vi": "Năm 938, hạm đội Nam Hán kéo đến sông Bạch Đằng.",
+    "en": "In 938 a Southern Han fleet came to the Bach Dang river."
+   },
+   "answer": {
+    "vi": "Kiều Công Tiễn phản bội và cầu cứu Nam Hán.",
+    "en": "Kieu Cong Tien betrayed his people and asked Southern Han for help."
+   },
+   "source": {
+    "vi": "Kiều Công Tiễn phản bội, cầu cứu Nam Hán.",
+    "en": "Kieu Cong Tien betrays his people and asks Southern Han for help.",
+    "where": "/blurb"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "ngo_king",
+   "episode": "ep11_bachdang938",
+   "kind": "effect",
+   "event": {
+    "vi": "Ngô Quyền đánh tan hạm đội Nam Hán năm 938.",
+    "en": "Ngo Quyen smashed the Southern Han fleet in 938."
+   },
+   "answer": {
+    "vi": "Năm 939, Ngô Quyền xưng vương, đóng đô ở Cổ Loa.",
+    "en": "In 939 Ngo Quyen took the title king and made Co Loa his capital."
+   },
+   "source": {
+    "vi": "Năm 939, Ngô Quyền xưng vương, đóng đô ở Cổ Loa.",
+    "en": "In 939, Ngo Quyen proclaimed himself king and made Co Loa his capital.",
+    "where": "/outro/2/text"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "su_quan",
+   "episode": "ep12_dinhbolinh",
+   "kind": "cause",
+   "event": {
+    "vi": "Loạn 12 sứ quân.",
+    "en": "The Twelve Warlords' disorder."
+   },
+   "answer": {
+    "vi": "Sau khi Ngô Quyền mất, đất nước chia rẽ giữa nhiều thủ lĩnh.",
+    "en": "After Ngo Quyen died, the country split among many chiefs."
+   },
+   "source": {
+    "vi": "Sau khi Ngô Quyền mất, đất nước chia rẽ giữa nhiều thủ lĩnh gọi là sứ quân.",
+    "en": "After Ngo Quyen died, the land split among many local lords called su quan.",
+    "where": "/blurb"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "le_hoan_throne",
+   "episode": "ep13_lehoan981",
+   "kind": "cause",
+   "event": {
+    "vi": "Năm 980, Lê Hoàn lên ngôi, lập nhà Tiền Lê.",
+    "en": "In 980 Le Hoan took the throne and founded the Early Le dynasty."
+   },
+   "answer": {
+    "vi": "Năm 979, Đinh Tiên Hoàng mất.",
+    "en": "In 979 Dinh Tien Hoang died."
+   },
+   "source": {
+    "vi": "Năm 979 Đinh Tiên Hoàng mất; năm 980 Lê Hoàn được tôn lên ngôi, lập nhà Tiền Lê.",
+    "en": "In 979 Dinh Tien Hoang died; in 980 Le Hoan was raised to the throne, founding the Early Le dynasty.",
+    "where": "/recap/0"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "tong_beaten",
+   "episode": "ep13_lehoan981",
+   "kind": "effect",
+   "event": {
+    "vi": "Năm 981, quân Tống do Hầu Nhân Bảo chỉ huy tiến vào Đại Cồ Việt.",
+    "en": "In 981 the Song army led by Hau Nhan Bao marched into Dai Co Viet."
+   },
+   "answer": {
+    "vi": "Quân Tống bị đánh bại, Hầu Nhân Bảo bị giết, quân Tống rút lui.",
+    "en": "The Song army was beaten, Hau Nhan Bao was killed and the Song army withdrew."
+   },
+   "source": {
+    "vi": "Quân Tống bị đánh bại, Hầu Nhân Bảo bị giết, quân Tống rút lui.",
+    "en": "The Song were defeated, Hou Renbao was killed and the Song withdrew.",
+    "where": "/recap/2"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "dai_la_why",
+   "episode": "ep14_lythaito1010",
+   "kind": "cause",
+   "event": {
+    "vi": "Năm 1010, vua Lý dời đô từ Hoa Lư ra Đại La.",
+    "en": "In 1010 the Ly king moved the capital from Hoa Lu to Dai La."
+   },
+   "answer": {
+    "vi": "Đại La ở trung tâm, đất rộng, bằng phẳng, cao ráo, tránh ngập lụt.",
+    "en": "Dai La is central, with wide, flat, high ground that avoids floods."
+   },
+   "source": {
+    "vi": "Chiếu dời đô nêu lý do: Đại La ở trung tâm, đất rộng, bằng phẳng, cao ráo, tránh ngập lụt.",
+    "en": "The edict gave the reasons: Dai La is central, broad, flat, high and dry, and safe from floods.",
+    "where": "/recap/2"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "ly_strike",
+   "episode": "ep15_lythuongkiet1077",
+   "kind": "cause",
+   "event": {
+    "vi": "Cuối năm 1075, Lý Thường Kiệt đánh các châu Khâm, Liêm, Ung của nhà Tống.",
+    "en": "In late 1075 Ly Thuong Kiet attacked the Song prefectures of Kham, Liem and Ung."
+   },
+   "answer": {
+    "vi": "Để chặn mũi nhọn của giặc.",
+    "en": "To blunt the enemy's spearhead."
+   },
+   "source": {
+    "vi": "Cuối năm 1075 đến đầu 1076, Lý Thường Kiệt chủ động đánh các châu Khâm, Liêm, Ung của nhà Tống để chặn mũi nhọn giặc.",
+    "en": "From late 1075 to early 1076 Ly Thuong Kiet struck the Song prefectures of Kham, Liem and Ung first to blunt the Song threat.",
+    "where": "/recap/0"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "nhu_nguyet",
+   "episode": "ep15_lythuongkiet1077",
+   "kind": "effect",
+   "event": {
+    "vi": "Đầu năm 1077, quân Tống không vượt được phòng tuyến sông Như Nguyệt.",
+    "en": "In early 1077 the Song army could not cross the Nhu Nguyet defence line."
+   },
+   "answer": {
+    "vi": "Hai bên giảng hòa và quân Tống rút về.",
+    "en": "Both sides made peace and the Song army went home."
+   },
+   "source": {
+    "vi": "Sau đó hai bên giảng hòa và quân Tống rút về.",
+    "en": "The two sides then made peace and the Song army withdrew.",
+    "where": "/recap/1"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "dien_hong",
+   "episode": "ep16_diephong_mongnguyen",
+   "kind": "effect",
+   "event": {
+    "vi": "Cuối năm 1284, Hội nghị Diên Hồng hỏi ý các bô lão.",
+    "en": "In late 1284 the Dien Hong Conference asked the elders for their view."
+   },
+   "answer": {
+    "vi": "Các bô lão đều chọn đánh.",
+    "en": "The elders all chose to fight."
+   },
+   "source": {
+    "vi": "Cuối năm 1284, Hội nghị Diên Hồng hỏi ý các bô lão. Họ đều chọn đánh.",
+    "en": "In late 1284 the Dien Hong Conference asked the elders. They chose to fight.",
+    "where": "/recap/1"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "nguyen_retreat",
+   "episode": "ep17_bachdang1288",
+   "kind": "cause",
+   "event": {
+    "vi": "Đầu năm 1288, quân Nguyên phải rút.",
+    "en": "In early 1288 the Yuan army had to retreat."
+   },
+   "answer": {
+    "vi": "Quân Nguyên thiếu lương, đoàn thuyền lương bị đánh ở Vân Đồn.",
+    "en": "The Yuan army ran short of food and its supply ships were attacked at Van Don."
+   },
+   "source": {
+    "vi": "Đầu năm 1288, quân Nguyên thiếu lương, đoàn thuyền lương bị đánh ở Vân Đồn và họ phải rút.",
+    "en": "In early 1288 the Yuan army ran short of food, its supply fleet was struck at Van Don and it had to retreat.",
+    "where": "/recap/0"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "bd1288_stakes",
+   "episode": "ep17_bachdang1288",
+   "kind": "effect",
+   "event": {
+    "vi": "Ngày 9/4/1288, quân ta nhử hạm đội Nguyên vào sông Bạch Đằng lúc triều lên.",
+    "en": "On 9 April 1288 our army lured the Yuan fleet into the Bach Dang river at high tide."
+   },
+   "answer": {
+    "vi": "Khi nước rút, thuyền địch vướng cọc và bị đánh tan.",
+    "en": "When the water fell, the enemy ships snagged on the stakes and were smashed."
+   },
+   "source": {
+    "vi": "Khi nước rút, thuyền địch vướng cọc và bị đánh tan.",
+    "en": "As the water fell, the enemy ships snagged on the stakes and were broken up.",
+    "where": "/outro/0/text"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "ho_lost",
+   "episode": "ep17b_nhaho1400",
+   "kind": "cause",
+   "event": {
+    "vi": "Nhà Hồ thua quân Minh năm 1407.",
+    "en": "The Ho dynasty lost to the Ming in 1407."
+   },
+   "answer": {
+    "vi": "Quân Minh đông và mạnh, cải cách quá gấp, lòng dân chưa theo.",
+    "en": "The Ming army was large and strong, the reforms were too hasty and the people had not yet followed."
+   },
+   "source": {
+    "vi": "Các nhà sử học nêu nhiều lý do: quân Minh đông và mạnh, cải cách quá gấp, lòng dân chưa theo.",
+    "en": "Historians give several reasons: the Ming army was large and strong, the reforms were too fast, and the people did not yet follow.",
+    "where": "/outro/3/text"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "minh_rule",
+   "episode": "ep17b_nhaho1400",
+   "kind": "effect",
+   "event": {
+    "vi": "Tháng 6 năm 1407, cha con Hồ Quý Ly bị bắt.",
+    "en": "In June 1407 Ho Quy Ly and his son were captured."
+   },
+   "answer": {
+    "vi": "Nước ta bị nhà Minh cai trị khoảng hai mươi năm.",
+    "en": "Our country was ruled by the Ming for about twenty years."
+   },
+   "source": {
+    "vi": "Tháng 6 năm 1407 cha con Hồ Quý Ly bị bắt. Nước ta bị nhà Minh cai trị khoảng hai mươi năm.",
+    "en": "In June 1407 Ho Quy Ly and his son were captured. Our country was ruled by the Ming for about twenty years.",
+    "where": "/recap/2"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "vuong_thong",
+   "episode": "ep18_lamson1418",
+   "kind": "cause",
+   "event": {
+    "vi": "Vương Thông xin hòa với nghĩa quân Lam Sơn.",
+    "en": "Vuong Thong asked the Lam Son army for peace."
+   },
+   "answer": {
+    "vi": "Hết hy vọng được cứu.",
+    "en": "He had lost all hope of being rescued."
+   },
+   "source": {
+    "vi": "Hết hy vọng được cứu, Vương Thông xin hòa.",
+    "en": "With no hope of rescue, Wang Tong asked for peace.",
+    "where": "/outro/1/text"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "dong_quan",
+   "episode": "ep18_lamson1418",
+   "kind": "effect",
+   "event": {
+    "vi": "Cuối năm 1427, có Hội thề Đông Quan.",
+    "en": "In late 1427 the Dong Quan oath took place."
+   },
+   "answer": {
+    "vi": "Quân Minh được rút về nước an toàn, theo thỏa thuận hai bên.",
+    "en": "The Ming army could withdraw safely, by agreement of both sides."
+   },
+   "source": {
+    "vi": "Hội thề Đông Quan cuối năm 1427 cho phép quân Minh rút về nước an toàn, theo thỏa thuận hai bên.",
+    "en": "The Dong Quan oath in late 1427 allowed the Ming troops to withdraw safely, under an agreement between both sides.",
+    "where": "/outro/1/text"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "champa1471",
+   "episode": "ep19_lethanhtong",
+   "kind": "effect",
+   "event": {
+    "vi": "Năm 1471, nhà vua đem quân đánh Chiêm Thành, chiếm kinh đô Vijaya.",
+    "en": "In 1471 the king led an army against Champa and took its capital Vijaya."
+   },
+   "answer": {
+    "vi": "Đất Quảng Nam được lập thành thừa tuyên thứ 13.",
+    "en": "The land of Quang Nam became the 13th province."
+   },
+   "source": {
+    "vi": "Ngoài việc trị nước, năm 1471 nhà vua đem quân đánh Chiêm Thành, chiếm kinh đô Vijaya của Champa ngày 22 tháng 3. Đất Quảng Nam được lập thành thừa tuyên thứ 13.",
+    "en": "Besides governing, in 1471 the king led an army against Champa and took the Cham capital Vijaya on 22 March. The land of Quang Nam became the 13th province.",
+    "where": "/outro/0/text"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "gianh",
+   "episode": "ep19b_trinhnguyen",
+   "kind": "effect",
+   "event": {
+    "vi": "Năm 1672, Trịnh và Nguyễn ngừng đánh nhau.",
+    "en": "In 1672 the Trinh and the Nguyen stopped fighting."
+   },
+   "answer": {
+    "vi": "Sông Gianh ở Quảng Bình trở thành ranh giới.",
+    "en": "The Gianh river in Quang Binh became the boundary."
+   },
+   "source": {
+    "vi": "Năm 1672, hai bên ngừng đánh. Sông Gianh ở Quảng Bình trở thành ranh giới.",
+    "en": "In 1672 the fighting stopped. The Gianh River in Quang Binh became the border.",
+    "where": "/outro/0/text"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "hard_times",
+   "episode": "ep19b_trinhnguyen",
+   "kind": "cause",
+   "event": {
+    "vi": "Ở thế kỷ 18, dân ở cả hai miền rất khổ.",
+    "en": "In the 18th century people in both regions suffered greatly."
+   },
+   "answer": {
+    "vi": "Thuế nặng, quan lại tham nhũng và mất mùa.",
+    "en": "Heavy taxes, corrupt officials and failed harvests."
+   },
+   "source": {
+    "vi": "Sang thế kỷ 18, ở cả hai miền, thuế nặng, quan lại tham nhũng và mất mùa làm dân rất khổ.",
+    "en": "In the 18th century, in both regions, heavy taxes, corrupt officials and failed harvests made life very hard.",
+    "where": "/outro/3/text"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "siam_help",
+   "episode": "ep20_taysonraygam",
+   "kind": "cause",
+   "event": {
+    "vi": "Đầu năm 1785, Nguyễn Huệ phục kích hạm đội Xiêm trên sông Tiền.",
+    "en": "In early 1785 Nguyen Hue ambushed the Siamese fleet on the Tien river."
+   },
+   "answer": {
+    "vi": "Năm 1784, Nguyễn Ánh cầu viện Xiêm.",
+    "en": "In 1784 Nguyen Anh asked Siam for help."
+   },
+   "source": {
+    "vi": "Năm 1784, Nguyễn Ánh cầu viện Xiêm. Đầu năm 1785, Nguyễn Huệ phục kích hạm đội Xiêm trên đoạn sông Tiền từ Rạch Gầm đến Xoài Mút.",
+    "en": "In 1784 Nguyen Anh asked Siam for help. In early 1785 Nguyen Hue ambushed the Siamese fleet on the Tien River from Rach Gam to Xoai Mut.",
+    "where": "/recap/1"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "ngoc_hoi",
+   "episode": "ep21_quangtrung1789",
+   "kind": "effect",
+   "event": {
+    "vi": "Mùng 5 Tết 1789, quân Tây Sơn đưa voi chiến phá đồn Ngọc Hồi.",
+    "en": "On the fifth day of Tet 1789 the Tay Son army sent war elephants to break the Ngoc Hoi fort."
+   },
+   "answer": {
+    "vi": "Tôn Sĩ Nghị bỏ chạy, chiều hôm đó Quang Trung vào Thăng Long.",
+    "en": "Ton Si Nghi fled and that afternoon Quang Trung entered Thang Long."
+   },
+   "source": {
+    "vi": "Mùng 5 Tết, tức 30 tháng 1 năm 1789, quân Tây Sơn dùng ván ghép che đỡ, đưa voi chiến phá đồn Ngọc Hồi. Tôn Sĩ Nghị bỏ chạy. Chiều hôm đó, Quang Trung vào Thăng Long.",
+    "en": "On the 5th day of Tet, 30 January 1789, the Tay Son army used shield boards for cover and sent war elephants to break the Ngoc Hoi fort. Sun Shiyi fled. That afternoon Quang Trung entered Thang Long.",
+    "where": "/outro/2/text"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "lose_independence",
+   "episode": "ep22_phapxamluoc1858",
+   "kind": "cause",
+   "event": {
+    "vi": "Nước ta dần mất độc lập.",
+    "en": "Our country gradually lost its independence."
+   },
+   "answer": {
+    "vi": "Các hiệp ước 1862, 1874, 1883 và 1884.",
+    "en": "The treaties of 1862, 1874, 1883 and 1884."
+   },
+   "source": {
+    "vi": "Các hiệp ước 1862 (Nhâm Tuất), 1874 (Giáp Tuất), 1883 (Hác-măng) và 1884 (Pa-tơ-nốt) khiến nước ta dần mất độc lập.",
+    "en": "The treaties of 1862, 1874, 1883 and 1884 made the country lose its independence in stages.",
+    "where": "/recap/2"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "nhamtuat",
+   "episode": "ep22_phapxamluoc1858",
+   "kind": "effect",
+   "event": {
+    "vi": "Ngày 5/6/1862, triều đình ký Hiệp ước Nhâm Tuất.",
+    "en": "On 5 June 1862 the court signed the Treaty of Nham Tuat."
+   },
+   "answer": {
+    "vi": "Nhượng ba tỉnh miền Đông Nam Kỳ và đảo Côn Lôn cho Pháp.",
+    "en": "Three eastern provinces of Nam Ky and Con Lon island were ceded to France."
+   },
+   "source": {
+    "vi": "Ngày 5/6/1862, triều đình ký Hiệp ước Nhâm Tuất: nhượng ba tỉnh miền Đông Nam Kỳ (Gia Định, Định Tường, Biên Hòa) và đảo Côn Lôn, mở ba cửa biển cho Pháp buôn bán, cho tự do truyền đạo.",
+    "en": "On 5 June 1862 the court signed the Treaty of Nham Tuat: it gave up three eastern provinces of Cochinchina (Gia Dinh, Dinh Tuong, Bien Hoa) and Con Lon island, opened three ports to French trade and allowed freedom of missionary work.",
+    "where": "/outro/0/text"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "hung_nguyen",
+   "episode": "ep23b_1930",
+   "kind": "effect",
+   "event": {
+    "vi": "Ngày 12/9/1930, hàng nghìn nông dân Hưng Nguyên đi biểu tình.",
+    "en": "On 12 September 1930 thousands of farmers in Hung Nguyen marched in protest."
+   },
+   "answer": {
+    "vi": "Thực dân Pháp cho máy bay ném bom, làm rất nhiều người thiệt mạng.",
+    "en": "The French colonial army bombed from aircraft and very many people died."
+   },
+   "source": {
+    "vi": "Thực dân Pháp cho máy bay ném bom, làm rất nhiều người thiệt mạng.",
+    "en": "The French colonial authorities sent aircraft to bomb them, and very many people died.",
+    "where": "/outro/1/text"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "xo_viet",
+   "episode": "ep23b_1930",
+   "kind": "effect",
+   "event": {
+    "vi": "Phong trào Xô viết Nghệ Tĩnh bị đàn áp trong năm 1931.",
+    "en": "The Nghe Tinh Soviet movement was crushed in 1931."
+   },
+   "answer": {
+    "vi": "Phong trào để lại bài học cho các cuộc đấu tranh sau này.",
+    "en": "The movement left lessons for later struggles."
+   },
+   "source": {
+    "vi": "Phong trào Xô viết Nghệ Tĩnh (1930 – 1931) lên cao từ tháng 9/1930, bị đàn áp trong năm 1931 nhưng để lại bài học cho các cuộc đấu tranh sau này.",
+    "en": "The Nghe-Tinh Soviets movement (1930 - 1931) peaked from September 1930 and was suppressed during 1931, but it left lessons for later struggles.",
+    "where": "/recap/2"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "quoc_khanh",
+   "episode": "ep24_cachmang1945",
+   "kind": "effect",
+   "event": {
+    "vi": "Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập ở Ba Đình.",
+    "en": "On 2 September 1945 President Ho Chi Minh read the Declaration of Independence at Ba Dinh."
+   },
+   "answer": {
+    "vi": "Ngày 2 tháng 9 từ đó là Quốc khánh của nước ta.",
+    "en": "From then on 2 September is our National Day."
+   },
+   "source": {
+    "vi": "Ngày 2 tháng 9 từ đó là Quốc khánh của nước ta.",
+    "en": "From then on 2 September has been our National Day.",
+    "where": "/outro/3/text"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "dbp_key",
+   "episode": "ep25_dienbienphu1954",
+   "kind": "cause",
+   "event": {
+    "vi": "Chiến dịch Điện Biên Phủ thắng lợi năm 1954.",
+    "en": "The Dien Bien Phu campaign was won in 1954."
+   },
+   "answer": {
+    "vi": "Quyết định đổi cách đánh sang đánh chắc tiến chắc là then chốt.",
+    "en": "The decision to change to steady fighting and steady advance was the key."
+   },
+   "source": {
+    "vi": "Quyết định đổi cách đánh sang đánh chắc tiến chắc là then chốt của chiến thắng.",
+    "en": "The decision to change to a steady, sure advance was a key to the victory.",
+    "where": "/recap/1"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "geneva",
+   "episode": "ep25_dienbienphu1954",
+   "kind": "effect",
+   "event": {
+    "vi": "Tháng 7/1954, Hiệp định Giơ-ne-vơ được ký.",
+    "en": "In July 1954 the Geneva Agreement was signed."
+   },
+   "answer": {
+    "vi": "Chấm dứt chiến sự, lập giới tuyến quân sự tạm thời ở vĩ tuyến 17.",
+    "en": "It ended the fighting and set a temporary military line at the 17th parallel."
+   },
+   "source": {
+    "vi": "Hiệp định Giơ-ne-vơ (tháng 7/1954) chấm dứt chiến sự, lập giới tuyến quân sự tạm thời ở vĩ tuyến 17.",
+    "en": "The Geneva Accords (July 1954) ended hostilities and set a provisional military line at the 17th parallel.",
+    "where": "/recap/3"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "no_election",
+   "episode": "ep25b_1954_1973",
+   "kind": "effect",
+   "event": {
+    "vi": "Tổng tuyển cử năm 1956 không diễn ra.",
+    "en": "The general election of 1956 did not take place."
+   },
+   "answer": {
+    "vi": "Đất nước tạm chia hai miền.",
+    "en": "The country stayed temporarily divided into two zones."
+   },
+   "source": {
+    "vi": "Năm 1954, vĩ tuyến 17 là giới tuyến quân sự tạm thời; tổng tuyển cử năm 1956 không diễn ra và đất nước tạm chia hai miền.",
+    "en": "In 1954 the 17th parallel became a provisional military line; the 1956 elections did not take place and the country stayed divided into two zones.",
+    "where": "/recap/0"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "paris",
+   "episode": "ep25b_1954_1973",
+   "kind": "effect",
+   "event": {
+    "vi": "Ngày 27/1/1973, Hiệp định Paris được ký.",
+    "en": "On 27 January 1973 the Paris Agreement was signed."
+   },
+   "answer": {
+    "vi": "Quân Mỹ rút về nước, nhưng đất nước vẫn tạm chia hai miền.",
+    "en": "American troops went home, but the country was still temporarily divided."
+   },
+   "source": {
+    "vi": "Quân Mỹ rút về nước, nhưng đất nước vẫn tạm chia hai miền và chiến sự chưa dừng hẳn.",
+    "en": "American troops went home, but the country was still divided into two zones and the fighting had not fully stopped.",
+    "where": "/outro/3/text"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "unify1976",
+   "episode": "ep26_thongnhat1975",
+   "kind": "effect",
+   "event": {
+    "vi": "Ngày 2/7/1976, Quốc hội thống nhất họp.",
+    "en": "On 2 July 1976 the unified National Assembly met."
+   },
+   "answer": {
+    "vi": "Đặt tên nước là Cộng hòa xã hội chủ nghĩa Việt Nam, thủ đô Hà Nội.",
+    "en": "It named the country the Socialist Republic of Vietnam, with Hanoi as capital."
+   },
+   "source": {
+    "vi": "Ngày 2/7/1976, Quốc hội thống nhất đặt tên nước là Cộng hòa xã hội chủ nghĩa Việt Nam, thủ đô Hà Nội.",
+    "en": "On 2 July 1976 the unified National Assembly named the country the Socialist Republic of Viet Nam, with Hanoi as capital.",
+    "where": "/recap/2"
+   },
+   "uncertain": false
+  },
+  {
+   "id": "doimoi_law",
+   "episode": "ep27_doimoi1986",
+   "kind": "effect",
+   "event": {
+    "vi": "Luật Đầu tư nước ngoài (1987) và Nghị quyết 10 (1988).",
+    "en": "The Foreign Investment Law (1987) and Resolution 10 (1988)."
+   },
+   "answer": {
+    "vi": "Mở đường cho đầu tư và nông nghiệp phát triển.",
+    "en": "They opened the way for investment and farming to grow."
+   },
+   "source": {
+    "vi": "Luật Đầu tư nước ngoài (29/12/1987) và Nghị quyết 10 (5/4/1988) mở đường cho đầu tư và nông nghiệp phát triển.",
+    "en": "The Foreign Investment Law (29 Dec 1987) and Resolution 10 (5 Apr 1988) opened the way for investment and farming growth.",
+    "where": "/recap/1"
+   },
+   "uncertain": false
+  }
+ ]
+}

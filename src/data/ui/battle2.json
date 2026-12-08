@@ -1,0 +1,20 @@
+{
+  "helper_offer_title": {"vi": "Ông Sử cho thêm gợi ý?", "en": "Ông Sử offers some help?"},
+  "helper_offer_text": {"vi": "Trận này hơi khó rồi. Ông Sử có thể giúp: địch yếu hơn một chút, nhặt máu dễ hơn và có thêm lời gợi ý. Sao và công trạng vẫn tính như thường. Con có thể tắt bất cứ lúc nào trong menu tạm dừng.", "en": "This battle has been tough. Ông Sử can help: slightly weaker enemies, more healing and extra hints. Stars and merit are counted as usual. You can turn it off any time in the pause menu."},
+  "helper_yes": {"vi": "Nhận gợi ý của Ông Sử", "en": "Accept Ông Sử's help"},
+  "helper_no": {"vi": "Con tự chơi", "en": "I'll play on my own"},
+  "helper_on": {"vi": "Ông Sử cho thêm gợi ý: BẬT", "en": "Ông Sử's help: ON"},
+  "helper_off": {"vi": "Ông Sử cho thêm gợi ý: TẮT", "en": "Ông Sử's help: OFF"},
+  "helper_heal": {"vi": "+%d máu", "en": "+%d HP"},
+  "helper_hint": {"vi": "Ông Sử gợi ý: %s", "en": "Ông Sử's hint: %s"},
+  "helper_used": {"vi": "Trận này có Ông Sử gợi ý", "en": "Ông Sử's help was on"},
+  "short_btn": {"vi": "Ra trận ngắn", "en": "Short battle"},
+  "short_win_title": {"vi": "Trận ngắn: thắng!", "en": "Short battle: won!"},
+  "short_lose_title": {"vi": "Trận ngắn: chưa thắng", "en": "Short battle: not won"},
+  "short_result": {"vi": "Hạ %d địch, được +%d công trạng. Trận ngắn không tính sao.", "en": "%d enemies down, +%d merit. Short battles give no stars."},
+  "short_back": {"vi": "Xong", "en": "Done"},
+  "review_cards": {"vi": "Ôn thẻ đã nhặt", "en": "Review collected cards"},
+  "review_cards_title": {"vi": "Thẻ Sử Ký đã nhặt trong trận này", "en": "History cards collected this battle"},
+  "review_cards_none": {"vi": "Con chưa nhặt thẻ nào trong trận này. Hãy tìm cuộn giấy vàng trên chiến trường!", "en": "No cards yet this battle. Look for the golden scrolls on the field!"},
+  "review_cards_back": {"vi": "Quay lại", "en": "Back"}
+}

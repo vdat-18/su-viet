@@ -43,6 +43,8 @@ func _ready() -> void:
 		lv.add_child(UI.label(line, 22))
 	if bool(args.get("bonus", false)):  # side objective done (run.gd: won battle + side.done())
 		lv.add_child(UI.label("%s: %s ✓" % [Loc.t("res_side_done"), str(args.get("side", ""))], 21, UI.GREEN))
+	if bool(args.get("helper", false)):  # adaptive help was on (src/game/run.gd); shown so it is never silent
+		lv.add_child(UI.label(Loc.t("helper_used"), 19, UI.INDIGO))
 	var right := VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right.add_theme_constant_override("separation", 10)
