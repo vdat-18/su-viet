@@ -650,5 +650,41 @@
  "combo_bonus": {
   "vi": "Liên hoàn x%d! +2 công",
   "en": "Combo x%d! +2 merit"
+ },
+ "quiz_su_title": {
+  "vi": "Ông Sử hỏi",
+  "en": "Ong Su asks"
+ },
+ "btn_order": {
+  "vi": "Xếp dòng thời gian",
+  "en": "Order the timeline"
+ },
+ "order_title": {
+  "vi": "Xếp dòng thời gian",
+  "en": "Order the timeline"
+ },
+ "order_help": {
+  "vi": "Bấm các sự kiện theo thứ tự từ XƯA nhất đến GẦN đây nhất.",
+  "en": "Tap the events from the EARLIEST to the MOST RECENT."
+ },
+ "order_right": {
+  "vi": "Đúng rồi!",
+  "en": "Correct!"
+ },
+ "order_wrong": {
+  "vi": "Chưa đúng. Sự kiện xưa hơn là:",
+  "en": "Not yet. The earlier event is:"
+ },
+ "order_done": {
+  "vi": "Hoàn thành! Sai %d lần.",
+  "en": "Done! %d mistakes."
+ },
+ "order_perfect": {
+  "vi": "Tuyệt vời, không sai lần nào!",
+  "en": "Perfect, no mistakes!"
+ },
+ "order_need": {
+  "vi": "Em cần mở ít nhất 3 tập trên Dòng thời gian để chơi trò này.",
+  "en": "Reach at least 3 episodes on the Timeline to play this."
  }
 }

@@ -43,7 +43,14 @@ func _ready() -> void:
 	left.add_child(UI.button(Loc.t("btn_tutor"), func(): Fx.goto("tutor", {"back": "menu"})))
 	left.add_child(UI.button(Loc.t("btn_codex"), func(): Fx.goto("codex", {"back": "menu"})))
 	left.add_child(UI.button(Loc.t("btn_review"), func(): Fx.goto("review", {"back": "menu"})))
-	left.add_child(UI.button(Loc.t("btn_vocab"), func(): Fx.goto("vocab", {"back": "menu"})))
+	var row2 := HBoxContainer.new()
+	row2.add_theme_constant_override("separation", 12)
+	var bo := UI.button(Loc.t("btn_order"), func(): Fx.goto("order", {"back": "menu"}))
+	var bv := UI.button(Loc.t("btn_vocab"), func(): Fx.goto("vocab", {"back": "menu"}))
+	for b2 in [bo, bv]:
+		b2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row2.add_child(b2)
+	left.add_child(row2)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	var bs := UI.button(Loc.t("btn_settings"), func(): Fx.goto("settings", {"back": "menu"}))

@@ -1502,7 +1502,7 @@ func _open_quiz() -> void:
 	var q: Dictionary = pool[randi() % pool.size()]
 	var panel: Control = load("res://src/ui/quiz_panel.gd").new()
 	panel.set("question", q)
-	panel.set("title_key", "quiz_tide_title")
+	panel.set("title_key", "quiz_tide_title" if str(ep["id"]) == "ep11_bachdang938" else "quiz_su_title")
 	panel.set("npc", "ong_thay" if str(ep["id"]) == "ep11_bachdang938" else "ong_su")
 	panel.connect("answered", func(ok: bool):
 		quiz_total += 1
