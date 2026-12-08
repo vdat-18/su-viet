@@ -15,6 +15,9 @@ A free, bilingual (Vietnamese + English) top-down action game about Vietnamese h
 - **Dành cho giáo viên / For teachers:** https://vdat-18.github.io/su-viet/teacher.html
 - **Phiếu bài tập in được / Printable worksheets:** https://vdat-18.github.io/su-viet/worksheets/
 
+Ngoài màn chơi chính / Beyond the battles: hành trình, tìm kiếm, phòng tranh, ghép tranh, tìm điểm khác,
+trống đồng, nghe kể chuyện, ôn tập câu sai, sự kiện ngày lễ.
+
 ## Dùng trong lớp học / Classroom use
 
 - **Chế độ lớp học không cần mạng:** giáo viên tạo **mã bài** (chọn các tập), học sinh vào lớp bằng mã bài và
@@ -49,6 +52,8 @@ python -m http.server 8000 --directory build/site   # test at http://localhost:8
 - `export_presets.cfg` có hai preset: **Web** (`build/web/index.html`) và **Windows Desktop** (`build/windows/SuViet.exe`).
 - `tools/make_site.py` tạo `build/site/`: trang chủ, `play/` (game), `teacher.html`, `worksheets/`, `privacy.html`,
   `credits.html`, `404.html`. Trang tĩnh, không cookie, không công cụ theo dõi, không tải phông chữ hay thư viện từ ngoài.
+- Giọng đọc nằm riêng ở `play/voice.pck` và được tải ngầm sau khi vào game; phải đăng cùng `index.pck`.
+  Danh sách việc cần thử trước khi phát hành: [`docs/release-web.md`](docs/release-web.md).
 - Đăng lên GitHub Pages: đẩy nội dung `build/site/` lên nhánh/thư mục mà Pages phục vụ.
 
 ## Cấu trúc / Layout
@@ -58,12 +63,16 @@ python -m http.server 8000 --directory build/site   # test at http://localhost:8
 - `docs/research/*.md` — sự kiện đã kiểm chứng, nguồn, và mục "Disputed / uncertain" của từng tập.
 - `docs/history-bible.md`, `docs/review-checklist.md` — nguồn sự thật và danh sách điểm cần duyệt.
 - `docs/modules.md` — cách viết luật riêng cho từng trận và cách kiểm thử.
+- `docs/devlog.md` — nhật ký thay đổi ngắn.
 - `tools/` — công cụ dữ liệu, âm thanh, proxy AI, build web.
 - `site/` — tài nguyên tĩnh cho trang web (CSS, ảnh), dùng bởi `tools/make_site.py`.
 
 ## Kiểm thử không cần giao diện / Headless test
 
 ```bash
+bash tools/run_tests.sh      # mọi bộ test trong tests/
+bash tools/qa_bots.sh        # bot chơi thử cả 30 tập
+bash tools/smoke_ui.sh vi en # quét bố cục các màn hình
 bash tools/godot.sh --headless --path . --quit-after 6000 -- --scene=run --ep=ep06_lynamde --bot --ts=8
 python tools/check_data.py
 ```
