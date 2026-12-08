@@ -686,5 +686,37 @@
  "order_need": {
   "vi": "Em cần mở ít nhất 3 tập trên Dòng thời gian để chơi trò này.",
   "en": "Reach at least 3 episodes on the Timeline to play this."
+ },
+ "rank_label": {
+  "vi": "Học vị",
+  "en": "Rank"
+ },
+ "rank_eps": {
+  "vi": "tập",
+  "en": "episodes"
+ },
+ "rank_cards": {
+  "vi": "thẻ Sử Ký",
+  "en": "Codex cards"
+ },
+ "rank_0": {
+  "vi": "Sĩ tử",
+  "en": "Student (Si tu)"
+ },
+ "rank_1": {
+  "vi": "Tú tài",
+  "en": "Tu tai (junior graduate)"
+ },
+ "rank_2": {
+  "vi": "Cử nhân",
+  "en": "Cu nhan (graduate)"
+ },
+ "rank_3": {
+  "vi": "Tiến sĩ",
+  "en": "Tien si (doctor)"
+ },
+ "rank_4": {
+  "vi": "Trạng nguyên",
+  "en": "Trang nguyen (first laureate)"
  }
 }

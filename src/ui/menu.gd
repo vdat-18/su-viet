@@ -34,9 +34,18 @@ func _ready() -> void:
 	sub.add_theme_color_override("font_outline_color", UI.INK)
 	sub.add_theme_constant_override("outline_size", 10)
 	left.add_child(sub)
-	var sp := Control.new()
-	sp.custom_minimum_size = Vector2(0, 20)
-	left.add_child(sp)
+	# scholar rank from progress (real titles of the old examination system)
+	var done_n := (Save.get_v("done") as Dictionary).size()
+	var total_n := Data.episodes.size()
+	var rank_key := "rank_0"
+	for th in [[total_n, "rank_4"], [15, "rank_3"], [8, "rank_2"], [3, "rank_1"]]:
+		if done_n >= int(th[0]):
+			rank_key = str(th[1])
+			break
+	var rk := UI.label("%s: %s   •   %d/%d %s   •   %d/%d %s" % [Loc.t("rank_label"), Loc.t(rank_key), done_n, total_n, Loc.t("rank_eps"), (Save.d["codex"] as Array).size(), Data.codex.size(), Loc.t("rank_cards")], 18, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
+	rk.add_theme_color_override("font_outline_color", UI.INK)
+	rk.add_theme_constant_override("outline_size", 6)
+	left.add_child(rk)
 	var has_progress: bool = (Save.get_v("done") as Dictionary).size() > 0 or Save.get_v("runs", 0) > 0
 	left.add_child(UI.button(Loc.t("btn_continue") if has_progress else Loc.t("btn_play"), _play, Vector2(0, 62)))
 	left.add_child(UI.button(Loc.t("btn_timeline"), func(): Fx.goto("timeline")))
@@ -82,7 +91,7 @@ func _ready() -> void:
 	foot.custom_minimum_size = Vector2(300, 0)
 	right.add_child(foot)
 	var ver := UI.label("v0.2 - Godot 4.7", 14, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
-	ver.position = Vector2(20, 690)
+	ver.position = Vector2(1120, 694)
 	add_child(ver)
 
 

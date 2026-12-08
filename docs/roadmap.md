@@ -1,0 +1,81 @@
+# Kế hoạch hoàn thiện game "Sử Việt"
+
+Cập nhật: 2026-12-08. Mục tiêu: học sinh cấp 1–2 **chơi để học lịch sử**, không phải học rồi mới được chơi.
+
+Nguyên tắc chọn tính năng:
+
+1. Mỗi tính năng phải làm người chơi **gặp lại kiến thức** (đọc, trả lời, sắp xếp, nhớ lại) hoặc làm việc **điều khiển nhân vật** dễ chịu hơn.
+2. Nội dung sử chỉ lấy từ thẻ Sử Ký đã có nguồn và nhãn (Sử thật / Truyền thuyết / Hư cấu). Không sinh nội dung sử mới khi chưa có nguồn.
+3. Ưu tiên việc không tốn credit AI và chạy được ngoại tuyến.
+
+## A. Đã xong
+
+| Nhóm | Tính năng | Ghi chú |
+|---|---|---|
+| Nội dung | 25 tập theo dòng thời gian, mỗi tập có truyện, Sử Ký, câu hỏi, giọng đọc tiếng Việt | Bản nháp AI, chưa có giáo viên duyệt |
+| Học | Câu hỏi giữa các đợt, hỏi lại câu sai (lặp lại ngắt quãng) | `run.gd` |
+| Học | Cuộn sử liệu nhặt trong màn, liệt kê lại ở màn kết quả | `run.gd`, `results.gd` |
+| Học | Ôn tập "Thi Hương" 10 câu, ưu tiên câu từng sai | `review.gd` |
+| Học | Trò "Xếp dòng thời gian" | `order_game.gd` |
+| Học | Hỏi Ông Sử (AI có căn cứ, có chế độ ngoại tuyến), luyện từ vựng Anh | cần chạy `tools/ai_proxy.py` để dùng AI |
+| Động lực | Học vị theo số tập đã qua (Sĩ tử → Trạng nguyên) | `menu.gd` |
+| Điều khiển | Hướng dẫn 3 bước lần đầu, tự động tấn công, bộ đệm phím lướt | `run.gd`, Cài đặt |
+| Cảm giác | Tăng tốc nhạy, bóng mờ khi lướt, vòng hồi chiêu, "Né hay!", liên hoàn, vệt chém, nhân vật đứng thẳng có bóng đổ | `run.gd`, `unit.gd` |
+| Cân bằng | Màn đất liền: máu địch ×0.8, sát thương va chạm ×0.7 | bot thắng khoảng một nửa |
+
+## B. Làm tiếp, theo thứ tự ưu tiên
+
+### B1. Mỗi tập có một "luật chơi riêng" gắn với sự kiện (giá trị cao nhất)
+
+Hiện 24 tập dùng chung khuôn "3 đợt + chủ tướng", nên trận Điện Biên Phủ chơi giống khởi nghĩa Bà Triệu. Người chơi nhớ sử tốt nhất khi **cơ chế chính là bài học** (như cọc và thủy triều ở Bạch Đằng 938).
+
+| Tập | Luật riêng đề xuất | Bài học gắn với cơ chế |
+|---|---|---|
+| ep17 Bạch Đằng 1288 | Dùng lại hệ cọc + thủy triều của ep11 | Trần Hưng Đạo lặp lại kế cọc |
+| ep15 Như Nguyệt 1077 | Giữ phòng tuyến bờ nam: địch chỉ qua được ở vài bến | Phòng tuyến sông Như Nguyệt |
+| ep16 Mông–Nguyên | "Vườn không nhà trống": phá kho lương trước khi địch tới | Kế thanh dã |
+| ep18 Lam Sơn | Phục kích: nấp trong bụi, đánh khi địch vào ải | Chi Lăng – Xương Giang |
+| ep21 Quang Trung 1789 | Chạy đua thời gian: các đồn nối tiếp, có đồng hồ | Hành quân thần tốc |
+| ep25 Điện Biên Phủ | Đào hào tiến dần: chỉ an toàn khi đứng trong hào | Chiến thuật vây lấn |
+
+Cách làm: thêm trường `mode.rule` trong JSON tập, mỗi luật là một khối nhỏ trong `run.gd`. Bắt đầu bằng ep17 vì dùng lại code có sẵn. Mỗi luật cần đối chiếu `docs/research/<tập>.md` trước khi viết lời mô tả.
+
+### B2. Bảo đảm chơi hết một mạch không lỗi
+
+- Chạy thử tay toàn bộ luồng: Menu → Dòng thời gian → truyện → màn chơi → câu hỏi → kết quả → tập kế.
+- Thử trên màn hình cảm ứng (nút ảo) và tay cầm.
+- Viết bài test tự động bằng bot cho cả 25 tập, báo lỗi script (hiện chạy tay từng tập).
+
+### B3. Dễ tiếp cận cho học sinh nhỏ
+
+- Cỡ chữ lớn (tùy chọn trong Cài đặt).
+- Đọc to câu hỏi bằng giọng đọc (cần credit TTS, khoảng 200 câu).
+- Chế độ "chỉ xem truyện": bỏ qua trận đánh, vẫn mở thẻ Sử Ký.
+
+### B4. Giáo viên và lớp học
+
+- Xuất báo cáo CSV: mỗi câu hỏi đúng/sai bao nhiêu lần, chủ đề yếu.
+- Giáo viên chọn danh sách tập cho cả lớp (mã lớp), không cần tài khoản.
+- Phiếu bài tập in được từ thẻ Sử Ký.
+
+### B5. Phát hành
+
+- Bản web: cần tải Godot export templates (khoảng 1 GB) — chờ bạn đồng ý tải.
+- Thay 74 ảnh vẽ bằng code bằng tranh thật (AI hoặc họa sĩ).
+- Đưa kho mã lên GitHub (cần bạn tạo repo).
+
+## C. Việc cần con người, AI không thay được
+
+1. **Giáo viên/nhà sử học duyệt 25 tập.** Danh sách điểm yếu ở `docs/review-checklist.md` (ví dụ ep21 "39 ngày / 5 ngày", ep05 nguồn yếu).
+2. **Học sinh thật chơi thử** 5–10 em: xem chỗ nào kẹt, chán, hay không hiểu. Bot không đo được độ khó thật.
+3. **Kiểm tra pháp lý** về dữ liệu trẻ em tại Việt Nam trước khi phát hành (chưa xác minh).
+4. Kiểm tra tranh chân dung Trần Hưng Đạo lấy từ Wikimedia Commons (tranh thời Nguyễn, không phải chân dung đương thời).
+
+## D. Rủi ro đang mở
+
+| Rủi ro | Tình trạng |
+|---|---|
+| Sai sử | Chưa có người duyệt; mọi tập gắn nhãn "Bản nháp AI" |
+| Độ khó | Chỉ đo bằng bot; ep25 bot thua cả hai lần |
+| Giọng đọc | 245 file đã sinh, chưa nghe kiểm tra phát âm |
+| Ảnh tạm | 74 ảnh vẽ bằng code, kém hơn 237 ảnh còn lại |
