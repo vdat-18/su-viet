@@ -12,3 +12,4 @@
 - Sửa `build_web.sh` luôn báo lỗi do chép nhầm `web_shell.html` vào trang công khai.
 - "Chọn bài" ở menu mở màn Hành trình; danh sách cũ ở nút "Danh sách & tuỳ chọn".
 - Gamepad/bàn phím: trống đồng nghe lại bằng R/Y; màn chào giữ nguyên ô đang chọn.
+- Bot chơi đủ 30 tập: thắng hết, 0 lỗi script.
