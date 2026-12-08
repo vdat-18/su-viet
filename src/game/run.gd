@@ -622,6 +622,10 @@ func _spawn(kind: String) -> void:
 		if kind == "archer":
 			u.tint = Color(1.0, 0.82, 0.82)
 	if land:
+		# land levels have no tide/stakes advantage, so enemies are softer than on water
+		u.max_hp *= 0.8
+		u.hp = u.max_hp if kind != "boss" or boss_hp_saved < 0.0 else u.hp
+		u.contact_dmg *= 0.7
 		u.tint = Color.from_string(str(mode.get("faction_color", "#ffffff")), Color.WHITE).lerp(Color.WHITE, 0.55) if kind != "boss" else Color.WHITE
 	u.shoot_cd = randf_range(0.5, 1.8)
 	u.spawn_t = 0.6
