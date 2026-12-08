@@ -38,7 +38,7 @@ func _load(path: String) -> AudioStream:
 	var s: AudioStream = null
 	if ResourceLoader.exists(path):
 		s = load(path)
-	_cache[path] = s
+		_cache[path] = s  # a miss is not remembered: on the web the narration arrives after start
 	return s
 
 

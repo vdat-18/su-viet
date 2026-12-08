@@ -16,3 +16,4 @@
 - Sửa bố cục tràn đáy ở đố bản đồ và tủ trang phục (quét mọi màn, 2 cỡ, vi/en).
 - Ngày lễ: đáp án xáo trộn, không phải cuộn mới thấy; đoạn trích tìm kiếm ngăn cách rõ.
 - Ngày lễ: làm xong câu đố là thấy huy hiệu ngay.
+- Sửa lỗi web: giọng đọc gọi trước khi `voice.pck` tải xong bị câm cả phiên.
