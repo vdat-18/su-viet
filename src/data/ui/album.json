@@ -190,5 +190,21 @@
  "badge_curious_d": {
   "vi": "Hỏi Ông Sử 3 câu.",
   "en": "Ask Ong Su 3 questions."
+ },
+ "badge_festival": {
+  "vi": "Ngày hội",
+  "en": "Festival day"
+ },
+ "badge_festival_d": {
+  "vi": "Hoàn thành một thử thách dịp lễ.",
+  "en": "Finish a holiday challenge."
+ },
+ "badge_festival3": {
+  "vi": "Mùa lễ hội",
+  "en": "Festival season"
+ },
+ "badge_festival3_d": {
+  "vi": "Hoàn thành 3 thử thách dịp lễ.",
+  "en": "Finish 3 holiday challenges."
  }
 }

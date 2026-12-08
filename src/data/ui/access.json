@@ -1,14 +1,54 @@
 {
-"acc_title": {"vi": "Dễ đọc, dễ nhìn", "en": "Easy to read and see"},
-"acc_text_size": {"vi": "Cỡ chữ", "en": "Text size"},
-"acc_size_100": {"vi": "100%", "en": "100%"},
-"acc_size_115": {"vi": "115%", "en": "115%"},
-"acc_size_130": {"vi": "130%", "en": "130%"},
-"acc_dyslexia": {"vi": "Chế độ dễ đọc (giãn chữ, giãn dòng, không chữ nghiêng, nền trơn)", "en": "Easy-read mode (wider letters and lines, no italics, plain background)"},
-"acc_marks": {"vi": "Dấu hiệu đúng / sai bằng hình (không chỉ dựa vào màu)", "en": "Right / wrong shown by shape, not colour alone"},
-"acc_reduce_motion": {"vi": "Giảm chuyển động (không rung màn hình, không nháy sáng)", "en": "Reduce motion (no screen shake, no flashes)"},
-"acc_sample": {"vi": "Chữ mẫu: Hai Bà Trưng khởi nghĩa năm 40.", "en": "Sample text: the Trung sisters rose up in the year 40."},
-"acc_mark_ok": {"vi": "Đúng", "en": "Correct"},
-"acc_mark_bad": {"vi": "Sai", "en": "Wrong"},
-"acc_mark_warn": {"vi": "Chú ý", "en": "Careful"}
+ "acc_title": {
+  "vi": "Dễ đọc, dễ nhìn",
+  "en": "Easy to read and see"
+ },
+ "acc_text_size": {
+  "vi": "Cỡ chữ",
+  "en": "Text size"
+ },
+ "acc_size_100": {
+  "vi": "100%",
+  "en": "100%"
+ },
+ "acc_size_115": {
+  "vi": "115%",
+  "en": "115%"
+ },
+ "acc_size_130": {
+  "vi": "130%",
+  "en": "130%"
+ },
+ "acc_dyslexia": {
+  "vi": "Chế độ dễ đọc (giãn chữ, giãn dòng, không chữ nghiêng, nền trơn)",
+  "en": "Easy-read mode (wider letters and lines, no italics, plain background)"
+ },
+ "acc_marks": {
+  "vi": "Dấu hiệu đúng / sai bằng hình (không chỉ dựa vào màu)",
+  "en": "Right / wrong shown by shape, not colour alone"
+ },
+ "acc_reduce_motion": {
+  "vi": "Giảm chuyển động (không rung màn hình, không nháy sáng)",
+  "en": "Reduce motion (no screen shake, no flashes)"
+ },
+ "acc_sample": {
+  "vi": "Chữ mẫu: Hai Bà Trưng khởi nghĩa năm 40.",
+  "en": "Sample text: the Trung sisters rose up in the year 40."
+ },
+ "acc_mark_ok": {
+  "vi": "Đúng",
+  "en": "Correct"
+ },
+ "acc_mark_bad": {
+  "vi": "Sai",
+  "en": "Wrong"
+ },
+ "acc_mark_warn": {
+  "vi": "Chú ý",
+  "en": "Careful"
+ },
+ "acc_contrast": {
+  "vi": "Tương phản cao (chữ đậm, nền trơn)",
+  "en": "High contrast (solid text, plain background)"
+ }
 }

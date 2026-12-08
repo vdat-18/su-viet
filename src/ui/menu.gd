@@ -5,6 +5,7 @@ const CL := preload("res://src/ui/classroom.gd")
 const Today := preload("res://src/core/today.gd")
 const Suggest := preload("res://src/core/suggest.gd")
 const SRS := preload("res://src/core/srs.gd")
+const SeasonCard := preload("res://src/ui/season_card.gd")
 const WebShare := preload("res://src/core/webshare.gd")
 
 var args: Dictionary = {}
@@ -60,7 +61,10 @@ func _ready() -> void:
 	left.add_child(play)
 	if has_progress:
 		var nx := Data.next_episode()
-		left.add_child(UI.label(Loc.t("menu_next") % Loc.pick(nx.get("title", "")), 20, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false))
+		var nl := UI.label(Loc.t("menu_next") % Loc.pick(nx.get("title", "")), 20, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
+		nl.add_theme_color_override("font_outline_color", UI.INK)
+		nl.add_theme_constant_override("outline_size", 6)
+		left.add_child(nl)
 	var gap := Control.new()
 	gap.custom_minimum_size = Vector2(0, 10)
 	left.add_child(gap)
@@ -70,8 +74,8 @@ func _ready() -> void:
 	for it in [[Loc.t("menu_pick"), func(): Fx.goto("timeline")], [Loc.t("hub_btn"), func(): Fx.goto("explore", {"back": "menu"})], [Loc.t("btn_settings"), func(): Fx.goto("settings", {"back": "menu"})]]:
 		var b := UI.button(it[0], it[1], Vector2(0, 60))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.add_theme_font_size_override("font_size", UI.fs(22))
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.add_theme_font_size_override("font_size", UI.fs(20))
+		b.autowrap_mode = TextServer.AUTOWRAP_OFF
 		row.add_child(b)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -85,18 +89,19 @@ func _ready() -> void:
 		var b := UI.button(l.to_upper(), func():
 			Loc.set_language(l)
 			Save.set_v("lang", l)
-			Fx.goto("menu"), Vector2(70, 46))
+			Fx.goto("menu"), Vector2(70, 56))
 		if Loc.lang == l:
 			b.disabled = true
 		lang_row.add_child(b)
+	lang_row.add_child(UI.button("🔍 " + Loc.t("sr_btn"), func(): Fx.goto("search", {"back": "menu"}), Vector2(110, 56)))
 	right.add_child(lang_row)
 	if Save.in_class():  # a pupil who joined a lesson still gets a way back to it
 		right.add_child(UI.button("%s: %s" % [Loc.t("cl_class_btn"), Save.get_v("class_lesson", "")], func(): Fx.goto("classroom", {"mode": "class"}), Vector2(330, 56)))
 	if DisplayServer.get_name() != "headless" and OS.has_feature("web"):  # fullscreen is the single biggest help on a small browser tab
-		right.add_child(UI.button("⛶ " + Loc.t("menu_full"), _fullscreen, Vector2(330, 52)))
+		right.add_child(UI.button("⛶ " + Loc.t("menu_full"), _fullscreen, Vector2(330, 56)))
 		right.add_child(UI.button(Loc.t("menu_install"), func():
 			if not WebShare.install():
-				Fx.main.toast(Loc.t("menu_install_na")), Vector2(330, 52)))
+				Fx.main.toast(Loc.t("menu_install_na")), Vector2(330, 56)))
 	_home_cards(right)
 
 
@@ -115,6 +120,9 @@ func _play() -> void:
 
 ## Today-in-history banner (only when today has an event) and the "today's tip" card with the streak.
 func _home_cards(right: VBoxContainer) -> void:
+	var sc := SeasonCard.make()  # holiday card, only around a festival
+	if sc:
+		right.add_child(sc)
 	var evs := Today.todays_events()
 	if not evs.is_empty():
 		var b := UI.button("%s\n%s" % [Loc.t("hm_today_head"), Today.banner_text(evs)], func(): Fx.goto("today", {"back": "menu"}), Vector2(330, 64))

@@ -43,6 +43,11 @@ static func dyslexia() -> bool:
 	return bool(Save.get_v("dyslexia", false))
 
 
+## High contrast: plain paper behind every page and no faded (semi-transparent) text.
+static func high_contrast() -> bool:
+	return bool(Save.get_v("high_contrast", false))
+
+
 static func marks_on() -> bool:
 	return bool(Save.get_v("cb_marks", true))
 
@@ -200,6 +205,9 @@ static func build_section(parent: Control) -> void:
 	box.add_child(plain_panel(sample))
 	box.add_child(_check(text("acc_dyslexia"), dyslexia(), func(v):
 		Save.set_v("dyslexia", v)
+		apply()))
+	box.add_child(_check(text("acc_contrast"), high_contrast(), func(v):
+		Save.set_v("high_contrast", v)
 		apply()))
 	box.add_child(_check(text("acc_marks"), marks_on(), func(v):
 		Save.set_v("cb_marks", v)

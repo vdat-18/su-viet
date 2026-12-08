@@ -1,0 +1,13 @@
+{
+	"gallery_title": {"vi": "Phòng tranh", "en": "Art Gallery"},
+	"gallery_btn": {"vi": "Phòng tranh", "en": "Art Gallery"},
+	"gallery_count": {"vi": "Tranh đã mở: %d/%d", "en": "Pictures unlocked: %d/%d"},
+	"gallery_locked": {"vi": "🔒 Chưa mở", "en": "🔒 Locked"},
+	"gallery_play_to_open": {"vi": "Chơi bài %s để mở", "en": "Play %s to unlock"},
+	"gallery_prev": {"vi": "Trước", "en": "Previous"},
+	"gallery_next": {"vi": "Sau", "en": "Next"},
+	"gallery_close": {"vi": "Đóng", "en": "Close"},
+	"gallery_read": {"vi": "Đọc to", "en": "Read aloud"},
+	"gallery_stop": {"vi": "Dừng đọc", "en": "Stop"},
+	"gallery_empty": {"vi": "Chưa có tranh nào.", "en": "No pictures yet."}
+}

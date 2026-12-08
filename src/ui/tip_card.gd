@@ -50,7 +50,7 @@ func _build() -> void:
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(sp)
-	head.add_child(UI.button(Loc.t("pq_dyk_more"), next_tip, Vector2(150, 44)))
+	head.add_child(UI.button(Loc.t("pq_dyk_more"), next_tip, Vector2(150, 56)))
 	var body := UI.label(Loc.pick(tip["text"]), 22, UI.INK)
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_box.add_child(body)

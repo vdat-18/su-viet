@@ -1,0 +1,14 @@
+{
+"wg_report": {"vi": "Báo lỗi / góp ý", "en": "Report a problem / feedback"},
+"wg_report_url": {"vi": "-", "en": "-"},
+"wg_fps_title": {"vi": "Game hơi giật?", "en": "Is the game a bit choppy?"},
+"wg_fps_text": {"vi": "Bật chế độ nhẹ để game chạy mượt hơn trên máy này. Bạn có thể đổi lại trong Cài đặt.", "en": "Turn on light mode so the game runs smoother on this device. You can change it back in Settings."},
+"wg_fps_on": {"vi": "Bật chế độ nhẹ", "en": "Turn on light mode"},
+"wg_fps_off": {"vi": "Để nguyên", "en": "Keep as is"},
+"wg_mute_on": {"vi": "Đang bật âm thanh - bấm để tắt tiếng", "en": "Sound on - press to mute"},
+"wg_mute_off": {"vi": "Đang tắt tiếng - bấm để bật lại", "en": "Muted - press to unmute"},
+"wg_mute_word_on": {"vi": "Âm", "en": "Sound"},
+"wg_mute_word_off": {"vi": "Tắt", "en": "Mute"},
+"wg_shot_btn": {"vi": "Lưu ảnh", "en": "Save picture"},
+"wg_shot_done": {"vi": "Đã lưu ảnh", "en": "Picture saved"}
+}

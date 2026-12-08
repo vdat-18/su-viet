@@ -12,6 +12,7 @@ const DEFS: Array = [
 	["full_episode", 1], ["full_era", 1],
 	["quiz10", 10], ["quiz50", 50], ["streak5", 5], ["comeback", 1],
 	["first_win", 1], ["done10", 10], ["stars3", 1], ["curious", 3],
+	["festival", 1], ["festival3", 3],
 ]
 
 
@@ -100,4 +101,5 @@ static func _stats() -> Dictionary:
 		"quiz10": right, "quiz50": right, "streak5": streak, "comeback": comeback,
 		"first_win": int(Save.get_v("wins", 0)), "done10": (Save.get_v("done", {}) as Dictionary).size(),
 		"stars3": stars3, "curious": int(Save.get_v("tutor_questions", 0)),
+		"festival": (Save.get_v("seasons_done", []) as Array).size(), "festival3": (Save.get_v("seasons_done", []) as Array).size(),
 	}

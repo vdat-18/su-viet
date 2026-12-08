@@ -509,6 +509,9 @@ def check_guide(guide, all_codex, npcs, names):
 PLACEHOLDER = re.compile(r"%(?:\d+\$)?[-+0]*\d*(?:\.\d+)?[sdf]")
 
 
+UI_BLOBS = {"yl_data"}
+
+
 def check_ui():
     where = "ui.json"
     ui = load_json(DATA / where, where)
@@ -522,6 +525,8 @@ def check_ui():
         if isinstance(more, dict):
             ui.update(more)
     for key, v in ui.items():
+        if key in UI_BLOBS:   # data tables stored in the ui files (yearline numbers), not texts
+            continue
         if bi(v, where, key, "ui-text"):
             ph = [sorted(PLACEHOLDER.findall(v[lang])) for lang in LANGS]
             if ph[0] != ph[1]:

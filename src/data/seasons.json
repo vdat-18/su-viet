@@ -1,0 +1,176 @@
+{
+  "_note": "DRAFT content written by an AI: every event has draft:true and needs a teacher / historian review before release. Lunar dates are a per-year table of the SOLAR date of the first day (start) and must be checked against an official calendar.",
+  "events": [
+    {
+      "id": "tet_duong_lich", "draft": true, "badge": "season_tet_duong_lich",
+      "title": {"vi": "Tết Dương lịch", "en": "New Year's Day"},
+      "rule": {"type": "solar", "from": [1, 1], "to": [1, 1]},
+      "story": {
+        "vi": "Ngày 1 tháng 1 là ngày đầu tiên của năm theo dương lịch. Dương lịch tính một năm theo thời gian Trái Đất đi hết một vòng quanh Mặt Trời. Ngày nay Việt Nam dùng dương lịch trong giấy tờ, trường học và công việc hằng ngày, nên ngày 1 tháng 1 là ngày nghỉ lễ chính thức. Người Việt vẫn giữ Tết Nguyên đán theo âm lịch là Tết lớn nhất trong năm.",
+        "en": "The 1st of January is the first day of the year in the solar (Gregorian) calendar. This calendar counts a year by the time the Earth takes to travel once around the Sun. Today Vietnam uses it for official papers, schools and daily work, so 1 January is an official public holiday. Vietnamese people still keep Tết Nguyên đán, based on the lunar calendar, as the biggest celebration of the year."
+      },
+      "quiz": {
+        "q": {"vi": "Dương lịch tính một năm dựa vào điều gì?", "en": "What does the solar calendar base a year on?"},
+        "choices": [
+          {"vi": "Mặt Trăng tròn rồi khuyết", "en": "The Moon growing full and thin"},
+          {"vi": "Trái Đất đi hết một vòng quanh Mặt Trời", "en": "The Earth going once around the Sun"},
+          {"vi": "Mùa gặt lúa", "en": "The rice harvest"}
+        ],
+        "correct": 1,
+        "why": {"vi": "Dương lịch dựa vào chuyển động của Trái Đất quanh Mặt Trời; âm lịch mới dựa chủ yếu vào Mặt Trăng.", "en": "The solar calendar follows the Earth's journey around the Sun; the lunar calendar follows mainly the Moon."}
+      }
+    },
+    {
+      "id": "tet_nguyen_dan", "draft": true, "badge": "season_tet_nguyen_dan",
+      "title": {"vi": "Tết Nguyên đán", "en": "Lunar New Year (Tết)"},
+      "rule": {"type": "lunar", "days": 6, "start": {"2026": [2, 17], "2027": [2, 6], "2028": [1, 26], "2029": [2, 13], "2030": [2, 3]}},
+      "story": {
+        "vi": "Tết Nguyên đán là lễ đón năm mới theo âm lịch, từ mùng 1 tháng Giêng, và là dịp lễ truyền thống quan trọng nhất của người Việt. Chữ \"Nguyên\" nghĩa là bắt đầu, chữ \"đán\" nghĩa là buổi sáng, nên Nguyên đán là buổi sáng đầu tiên của năm. Vì tính theo cả Mặt Trăng lẫn Mặt Trời, ngày Tết rơi vào khoảng cuối tháng 1 đến giữa tháng 2 dương lịch và thay đổi mỗi năm. Trước Tết, các gia đình dọn dẹp nhà cửa, cúng tổ tiên; những ngày đầu năm, mọi người sum họp, chúc nhau sức khỏe và bình an, và trẻ em được mừng tuổi.",
+        "en": "Tết Nguyên đán is the lunar new year, starting on the 1st day of the first lunar month, and it is the most important traditional festival for Vietnamese people. The word \"Nguyên\" means beginning and \"đán\" means morning, so Nguyên đán is the first morning of the year. Because the calendar follows both the Moon and the Sun, Tết falls between late January and mid February and changes from year to year. Before Tết families clean their homes and make offerings to their ancestors; in the first days of the year people gather, wish each other health and peace, and children receive lucky money."
+      },
+      "quiz": {
+        "q": {"vi": "Vì sao ngày Tết Nguyên đán thay đổi mỗi năm trên lịch dương?", "en": "Why does the date of Tết change each year on the solar calendar?"},
+        "choices": [
+          {"vi": "Vì Tết tính theo âm lịch", "en": "Because Tết follows the lunar calendar"},
+          {"vi": "Vì nhà nước chọn ngày mới mỗi năm", "en": "Because the state picks a new day each year"},
+          {"vi": "Vì Tết luôn vào ngày mưa", "en": "Because Tết always comes on a rainy day"}
+        ],
+        "correct": 0,
+        "why": {"vi": "Tết bắt đầu từ mùng 1 tháng Giêng âm lịch, mà năm âm lịch không dài đúng bằng năm dương lịch.", "en": "Tết starts on the 1st of the first lunar month, and a lunar year is not exactly as long as a solar year."}
+      }
+    },
+    {
+      "id": "gio_to_hung_vuong", "draft": true, "badge": "season_gio_to_hung_vuong",
+      "title": {"vi": "Giỗ Tổ Hùng Vương", "en": "Hùng Kings' Commemoration Day"},
+      "rule": {"type": "lunar", "days": 1, "start": {"2026": [4, 26], "2027": [4, 16], "2028": [4, 4], "2029": [4, 23], "2030": [4, 12]}},
+      "story": {
+        "vi": "Giỗ Tổ Hùng Vương diễn ra vào ngày mùng 10 tháng 3 âm lịch để tưởng nhớ các vua Hùng, những vị vua đầu tiên của nước Văn Lang theo truyền thuyết và truyền thống dân tộc. Lễ hội chính được tổ chức ở Đền Hùng, tỉnh Phú Thọ. Câu ca dân gian nhắc rằng dù đi đâu cũng nhớ ngày giỗ Tổ mùng mười tháng Ba. Từ năm 2007, đây là ngày nghỉ lễ chính thức, và tín ngưỡng thờ cúng Hùng Vương ở Phú Thọ được UNESCO ghi danh là di sản văn hóa phi vật thể năm 2012.",
+        "en": "Hùng Kings' Commemoration Day falls on the 10th day of the third lunar month and honors the Hùng kings, the first rulers of the state of Văn Lang according to legend and national tradition. The main festival is held at the Hùng Temple in Phú Thọ province. A folk saying reminds everyone, wherever they go, to remember the Founders' death anniversary on the tenth of the third month. Since 2007 it has been an official public holiday, and in 2012 UNESCO inscribed the worship of the Hùng Kings in Phú Thọ as an intangible cultural heritage."
+      },
+      "quiz": {
+        "q": {"vi": "Lễ hội chính của Giỗ Tổ Hùng Vương được tổ chức ở đâu?", "en": "Where is the main Hùng Kings festival held?"},
+        "choices": [
+          {"vi": "Đền Hùng, Phú Thọ", "en": "The Hùng Temple, Phú Thọ"},
+          {"vi": "Cố đô Huế", "en": "The ancient capital Huế"},
+          {"vi": "Thành nhà Hồ, Thanh Hóa", "en": "The Hồ Citadel, Thanh Hóa"}
+        ],
+        "correct": 0,
+        "why": {"vi": "Đền Hùng ở tỉnh Phú Thọ là nơi thờ các vua Hùng và là nơi diễn ra lễ hội chính.", "en": "The Hùng Temple in Phú Thọ province is where the Hùng kings are worshipped and where the main festival takes place."}
+      }
+    },
+    {
+      "id": "giai_phong_30_4", "draft": true, "badge": "season_giai_phong_30_4",
+      "title": {"vi": "30 tháng 4: Ngày Giải phóng miền Nam, thống nhất đất nước", "en": "30 April: Reunification Day"},
+      "rule": {"type": "solar", "from": [4, 30], "to": [4, 30]},
+      "story": {
+        "vi": "Ngày 30 tháng 4 năm 1975, chính quyền Sài Gòn tuyên bố đầu hàng và cuộc chiến tranh kéo dài nhiều năm ở Việt Nam kết thúc. Từ ngày đó, đất nước không còn bị chia cắt thành hai miền về mặt quân sự và chính trị. Năm 1976, cả nước thống nhất và lấy tên là Cộng hòa Xã hội Chủ nghĩa Việt Nam. Chiến tranh để lại mất mát rất lớn cho nhiều gia đình ở cả hai phía, nên ngày này cũng là dịp để nhớ đến những người đã hy sinh và trân trọng hòa bình.",
+        "en": "On 30 April 1975 the Saigon government announced its surrender and the long war in Vietnam came to an end. From that day the country was no longer divided into two parts in military and political terms. In 1976 the whole country was formally reunified under the name Socialist Republic of Vietnam. The war caused great losses for many families on both sides, so this day is also a time to remember those who died and to value peace."
+      },
+      "quiz": {
+        "q": {"vi": "Chiến tranh ở Việt Nam kết thúc vào năm nào?", "en": "In which year did the war in Vietnam end?"},
+        "choices": [
+          {"vi": "1954", "en": "1954"},
+          {"vi": "1975", "en": "1975"},
+          {"vi": "1986", "en": "1986"}
+        ],
+        "correct": 1,
+        "why": {"vi": "Ngày 30 tháng 4 năm 1975, chiến tranh kết thúc; năm 1954 là Hiệp định Geneva, còn 1986 là năm bắt đầu công cuộc Đổi mới.", "en": "The war ended on 30 April 1975; 1954 was the Geneva Accords and 1986 was the start of the Đổi mới reforms."}
+      }
+    },
+    {
+      "id": "lao_dong_1_5", "draft": true, "badge": "season_lao_dong_1_5",
+      "title": {"vi": "1 tháng 5: Ngày Quốc tế Lao động", "en": "1 May: International Workers' Day"},
+      "rule": {"type": "solar", "from": [5, 1], "to": [5, 1]},
+      "story": {
+        "vi": "Ngày 1 tháng 5 là ngày của người lao động trên khắp thế giới. Ngày này bắt nguồn từ các cuộc biểu tình lớn của công nhân ở thành phố Chicago, Hoa Kỳ, năm 1886, đòi làm việc tối đa tám giờ mỗi ngày. Năm 1889, một đại hội quốc tế của các tổ chức lao động đã chọn ngày 1 tháng 5 để người lao động nhiều nước cùng đấu tranh cho quyền lợi của mình. Ở Việt Nam, đây là ngày nghỉ lễ chính thức để ghi nhớ đóng góp của người lao động.",
+        "en": "1 May is a day for working people all around the world. It grew out of large workers' demonstrations in Chicago, in the United States, in 1886, demanding a working day of at most eight hours. In 1889 an international congress of labor organizations chose 1 May so that workers in many countries could stand together for their rights. In Vietnam it is an official public holiday to recognize the contribution of working people."
+      },
+      "quiz": {
+        "q": {"vi": "Công nhân ở Chicago năm 1886 đòi điều gì?", "en": "What did the Chicago workers demand in 1886?"},
+        "choices": [
+          {"vi": "Làm việc tối đa tám giờ mỗi ngày", "en": "A working day of at most eight hours"},
+          {"vi": "Được nghỉ cả tuần", "en": "A whole week off"},
+          {"vi": "Xây thêm trường học", "en": "More schools to be built"}
+        ],
+        "correct": 0,
+        "why": {"vi": "Yêu cầu \"tám giờ làm việc\" là khởi nguồn của Ngày Quốc tế Lao động.", "en": "The call for an \"eight-hour working day\" is the origin of International Workers' Day."}
+      }
+    },
+    {
+      "id": "quoc_khanh_2_9", "draft": true, "badge": "season_quoc_khanh_2_9",
+      "title": {"vi": "2 tháng 9: Quốc khánh", "en": "2 September: National Day"},
+      "rule": {"type": "solar", "from": [9, 2], "to": [9, 2]},
+      "story": {
+        "vi": "Ngày 2 tháng 9 năm 1945, tại Quảng trường Ba Đình ở Hà Nội, Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập. Bản tuyên ngôn khai sinh nước Việt Nam Dân chủ Cộng hòa, nhà nước dân chủ đầu tiên ở Đông Nam Á. Hàng chục vạn người dân đã đến dự buổi lễ hôm đó. Từ đó, ngày 2 tháng 9 được kỷ niệm hằng năm là Quốc khánh của Việt Nam.",
+        "en": "On 2 September 1945, at Ba Đình Square in Hà Nội, President Hồ Chí Minh read the Declaration of Independence. The declaration announced the birth of the Democratic Republic of Vietnam. Many thousands of people came to the ceremony that day. Since then 2 September has been celebrated every year as Vietnam's National Day."
+      },
+      "quiz": {
+        "q": {"vi": "Bản Tuyên ngôn Độc lập được đọc ở đâu?", "en": "Where was the Declaration of Independence read?"},
+        "choices": [
+          {"vi": "Quảng trường Ba Đình, Hà Nội", "en": "Ba Đình Square, Hà Nội"},
+          {"vi": "Kinh thành Huế", "en": "The Imperial City of Huế"},
+          {"vi": "Dinh Độc Lập, Sài Gòn", "en": "Independence Palace, Sài Gòn"}
+        ],
+        "correct": 0,
+        "why": {"vi": "Ngày 2 tháng 9 năm 1945, bản Tuyên ngôn được đọc tại Quảng trường Ba Đình, Hà Nội.", "en": "On 2 September 1945 the Declaration was read at Ba Đình Square in Hà Nội."}
+      }
+    },
+    {
+      "id": "trung_thu", "draft": true, "badge": "season_trung_thu",
+      "title": {"vi": "Tết Trung thu", "en": "Mid-Autumn Festival"},
+      "rule": {"type": "lunar", "days": 1, "start": {"2026": [9, 25], "2027": [9, 15], "2028": [10, 3], "2029": [9, 22], "2030": [9, 12]}},
+      "story": {
+        "vi": "Tết Trung thu rơi vào đêm rằm tháng 8 âm lịch, khi trăng thường tròn và sáng nhất mùa thu. Từ xa xưa, đây là dịp người nông dân mừng mùa màng và ngắm trăng sau vụ thu hoạch. Ngày nay Trung thu là tết của thiếu nhi, với đèn ông sao, đèn lồng, múa lân, và bánh nướng, bánh dẻo. Các gia đình thường bày mâm cỗ trông trăng và cùng nhau phá cỗ.",
+        "en": "The Mid-Autumn Festival falls on the night of the 15th day of the eighth lunar month, when the Moon is usually at its fullest and brightest in autumn. Since long ago it has been a time when farmers celebrated the season and watched the Moon after the harvest. Today it is above all a festival for children, with star lanterns, lion dances and mooncakes. Families set out a tray of treats to admire the Moon and enjoy together."
+      },
+      "quiz": {
+        "q": {"vi": "Tết Trung thu vào ngày nào âm lịch?", "en": "On which lunar date is the Mid-Autumn Festival?"},
+        "choices": [
+          {"vi": "Mùng 1 tháng Giêng", "en": "The 1st day of the first month"},
+          {"vi": "Rằm tháng 8", "en": "The 15th day of the eighth month"},
+          {"vi": "Mùng 10 tháng 3", "en": "The 10th day of the third month"}
+        ],
+        "correct": 1,
+        "why": {"vi": "Trung thu là rằm (ngày 15) tháng 8 âm lịch, đêm trăng tròn giữa mùa thu.", "en": "Mid-Autumn is the 15th day of the eighth lunar month, a full-moon night in the middle of autumn."}
+      }
+    },
+    {
+      "id": "nha_giao_20_11", "draft": true, "badge": "season_nha_giao_20_11",
+      "title": {"vi": "20 tháng 11: Ngày Nhà giáo Việt Nam", "en": "20 November: Vietnamese Teachers' Day"},
+      "rule": {"type": "solar", "from": [11, 20], "to": [11, 20]},
+      "story": {
+        "vi": "Ngày 20 tháng 11 là ngày học sinh, sinh viên bày tỏ lòng biết ơn thầy cô giáo. Ngày này được chọn gắn với việc một tổ chức quốc tế của các nhà giáo thông qua bản Hiến chương các nhà giáo vào năm 1957. Ở Việt Nam, Ngày Nhà giáo được tổ chức từ năm 1982. Học sinh thường tặng hoa, viết thiệp và hát tặng thầy cô. Truyền thống này gắn với lời dạy xưa \"tôn sư trọng đạo\", nghĩa là kính trọng thầy và coi trọng điều thầy dạy.",
+        "en": "20 November is the day when students show their gratitude to their teachers. The date is linked to a charter for teachers that an international organization of teachers adopted in 1957. In Vietnam Teachers' Day has been celebrated since 1982. Students usually give flowers, write cards and sing for their teachers. The custom connects to the old saying \"tôn sư trọng đạo\", which means respecting teachers and valuing what they teach."
+      },
+      "quiz": {
+        "q": {"vi": "\"Tôn sư trọng đạo\" có nghĩa gần nhất là gì?", "en": "What does \"tôn sư trọng đạo\" mean most closely?"},
+        "choices": [
+          {"vi": "Học thật nhanh để thi đứng đầu", "en": "Study fast to come first in exams"},
+          {"vi": "Kính trọng thầy và coi trọng điều thầy dạy", "en": "Respect teachers and value what they teach"},
+          {"vi": "Đi học đúng giờ", "en": "Arrive at school on time"}
+        ],
+        "correct": 1,
+        "why": {"vi": "\"Tôn sư\" là kính trọng thầy, \"trọng đạo\" là coi trọng đạo lý, kiến thức thầy truyền dạy.", "en": "\"Tôn sư\" is respecting the teacher, and \"trọng đạo\" is valuing the principles and knowledge the teacher passes on."}
+      }
+    },
+    {
+      "id": "quan_doi_22_12", "draft": true, "badge": "season_quan_doi_22_12",
+      "title": {"vi": "22 tháng 12: Ngày thành lập Quân đội nhân dân Việt Nam", "en": "22 December: Founding of the Vietnam People's Army"},
+      "rule": {"type": "solar", "from": [12, 22], "to": [12, 22]},
+      "story": {
+        "vi": "Ngày 22 tháng 12 năm 1944, trong khu rừng ở vùng Nguyên Bình, tỉnh Cao Bằng, Đội Việt Nam Tuyên truyền Giải phóng quân được thành lập theo chỉ thị của Hồ Chí Minh. Đội do Võ Nguyên Giáp chỉ huy, lúc đầu chỉ có 34 người. Đây là đội quân tiền thân của Quân đội nhân dân Việt Nam. Ngày 22 tháng 12 hằng năm được kỷ niệm là ngày thành lập quân đội, và là dịp để nhớ đến những người lính đã bảo vệ đất nước.",
+        "en": "On 22 December 1944, in a forest in the Nguyên Bình area of Cao Bằng province, the Vietnam Propaganda and Liberation Army Unit was founded on the instruction of Hồ Chí Minh. It was commanded by Võ Nguyên Giáp and at first had only 34 members. This unit was the forerunner of the Vietnam People's Army. 22 December is celebrated each year as the army's founding day and as a time to remember the soldiers who defended the country."
+      },
+      "quiz": {
+        "q": {"vi": "Đội quân đầu tiên được thành lập ở tỉnh nào?", "en": "In which province was the first unit founded?"},
+        "choices": [
+          {"vi": "Quảng Ninh", "en": "Quảng Ninh"},
+          {"vi": "Cao Bằng", "en": "Cao Bằng"},
+          {"vi": "Nghệ An", "en": "Nghệ An"}
+        ],
+        "correct": 1,
+        "why": {"vi": "Đội được thành lập trong rừng thuộc huyện Nguyên Bình, tỉnh Cao Bằng, ngày 22 tháng 12 năm 1944.", "en": "The unit was founded in a forest in Nguyên Bình district, Cao Bằng province, on 22 December 1944."}
+      }
+    }
+  ]
+}

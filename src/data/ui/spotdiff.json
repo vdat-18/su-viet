@@ -1,0 +1,12 @@
+{
+	"sd_title": {"vi": "Tìm điểm khác", "en": "Spot the Difference"},
+	"sd_intro": {"vi": "Hai bức tranh có 5 chỗ khác nhau. Chạm vào chỗ khác ở bức nào cũng được.", "en": "The two pictures differ in 5 places. Tap a difference on either one."},
+	"sd_hint": {"vi": "Gợi ý", "en": "Hint"},
+	"sd_new": {"vi": "Tranh khác", "en": "New picture"},
+	"sd_found": {"vi": "Đúng rồi! Tìm tiếp nhé.", "en": "Yes! Keep looking."},
+	"sd_miss": {"vi": "Chỗ này giống nhau. Thử chỗ khác nhé.", "en": "These match here. Try another spot."},
+	"sd_again": {"vi": "Chỗ này bạn tìm được rồi.", "en": "You already found this one."},
+	"sd_hinted": {"vi": "Nhìn vào vòng nét đứt rồi chạm vào đó.", "en": "Look inside the dashed ring, then tap it."},
+	"sd_win": {"vi": "Giỏi lắm! Bạn đã tìm đủ %d điểm khác.", "en": "Well done! You found all %d differences."},
+	"sd_empty": {"vi": "Chưa mở được tranh này.", "en": "This picture could not be opened."}
+}

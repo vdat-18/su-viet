@@ -1,0 +1,8 @@
+# Nhật ký phát triển (ngắn)
+
+## 2026-12-09
+- Mới: màn chào lần đầu, tìm kiếm, sự kiện ngày lễ (nội dung nháp, cần duyệt), phòng tranh, ghép tranh, hành trình, tìm điểm khác, trống đồng.
+- Web: tự tạm dừng khi ẩn tab, gợi ý chế độ nhẹ, nút tắt tiếng, lưu ảnh kết quả.
+- Dễ dùng: tương phản cao, gamepad A/B, ô chữ dùng được bằng phím, nút cao ≥ 56.
+- Sửa lỗi: nút tắt tiếng đổi ngôn ngữ, trống đồng với cần gamepad, mã chuyển máy mất tiến độ mới.
+- Chưa thử trên điện thoại / trình duyệt thật.

@@ -576,6 +576,8 @@ static func label(text: String, size: int = 22, color: Color = INK, align: int =
 	l.add_theme_font_size_override("font_size", fs(size))
 	if size >= TITLE_SIZE:
 		l.add_theme_font_override("font", title_font())
+	if color.a < 1.0 and ACCESS.high_contrast():
+		color.a = 1.0  # high contrast: no faded text
 	l.add_theme_color_override("font_color", color)
 	l.horizontal_alignment = align as HorizontalAlignment
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wrap else TextServer.AUTOWRAP_OFF
@@ -620,7 +622,7 @@ static func page(parent: Control, title: String, back: String = "timeline", back
 	full(bg)
 	parent.add_child(bg)
 	var tint := ColorRect.new()
-	tint.color = Color(PAPER, 1.0 if ACCESS.dyslexia() else 0.80)  # fade the illustrated paper so it never competes with text
+	tint.color = Color(PAPER, 1.0 if (ACCESS.dyslexia() or ACCESS.high_contrast()) else 0.80)  # fade the illustrated paper so it never competes with text
 	full(tint)
 	parent.add_child(tint)
 	var m := MarginContainer.new()
@@ -636,7 +638,7 @@ static func page(parent: Control, title: String, back: String = "timeline", back
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 16)
 	vb.add_child(hb)
-	hb.add_child(button("< " + Loc.t("btn_back"), func(): Fx.goto(back, back_args), Vector2(150, 48)))
+	hb.add_child(button("< " + Loc.t("btn_back"), func(): Fx.goto(back, back_args), Vector2(150, 56)))
 	var esc := preload("res://src/ui/esc_back.gd").new()
 	esc.back = back
 	esc.back_args = back_args

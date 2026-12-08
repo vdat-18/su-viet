@@ -1,0 +1,23 @@
+{
+ "dr_title": {"vi": "Trống đồng", "en": "Bronze drum"},
+ "dr_intro": {"vi": "Nghe và nhìn nhịp trống, rồi gõ lại đúng thứ tự. Gõ sai thì được nghe lại, không bị thua.", "en": "Listen and watch the drum pattern, then tap it back in the same order. A wrong tap just plays it again: you cannot lose."},
+ "dr_keys": {"vi": "Chạm vào mặt gõ, hoặc dùng phím 1-4 hay phím mũi tên.", "en": "Tap a pad, or use keys 1-4 or the arrow keys."},
+ "dr_note": {"vi": "Tiếng trống do máy tạo ra, không phải tiếng trống đồng thật.", "en": "The drum sounds are made by the computer. They are not recordings of real bronze drums."},
+ "dr_start": {"vi": "Bắt đầu", "en": "Start"},
+ "dr_restart": {"vi": "Chơi từ đầu", "en": "Start over"},
+ "dr_replay": {"vi": "Nghe lại", "en": "Hear it again"},
+ "dr_level": {"vi": "Cấp %d", "en": "Level %d"},
+ "dr_best": {"vi": "Cấp cao nhất đã qua: %d", "en": "Best level cleared: %d"},
+ "dr_ready": {"vi": "Bấm Bắt đầu khi bạn sẵn sàng.", "en": "Press Start when you are ready."},
+ "dr_listen": {"vi": "Nghe nhé...", "en": "Listen..."},
+ "dr_beat": {"vi": "Nhịp %d/%d: %s", "en": "Beat %d/%d: %s"},
+ "dr_turn": {"vi": "Đến lượt bạn! Đã gõ %d/%d", "en": "Your turn! %d/%d tapped"},
+ "dr_good": {"vi": "Đúng rồi! Thêm một nhịp nữa.", "en": "That is right! Here comes a longer one."},
+ "dr_good_more": {"vi": "Đúng rồi! Thử một nhịp mới.", "en": "That is right! Try a new one."},
+ "dr_again": {"vi": "Chưa đúng. Cùng nghe lại nhé.", "en": "Not quite. Let us hear it again."},
+ "dr_pad_0": {"vi": "Tùng", "en": "Boom"},
+ "dr_pad_1": {"vi": "Cắc", "en": "Clack"},
+ "dr_pad_2": {"vi": "Tang", "en": "Tang"},
+ "dr_pad_3": {"vi": "Bập", "en": "Bop"},
+ "dr_fact": {"vi": "Bạn có biết?", "en": "Did you know?"}
+}

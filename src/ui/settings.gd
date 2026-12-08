@@ -28,7 +28,7 @@ func _ready() -> void:
 		var b := UI.button(l.to_upper(), func():
 			Loc.set_language(l)
 			Save.set_v("lang", l)
-			Fx.goto("settings", args), Vector2(80, 46))
+			Fx.goto("settings", args), Vector2(80, 56))
 		b.disabled = Loc.lang == l
 		lr.add_child(b)
 	vb.add_child(lr)
@@ -57,8 +57,8 @@ func _ready() -> void:
 	br.add_theme_constant_override("v_separation", 10)
 	bk.add_child(br)
 	# progress backup / move by text code (route "transfer")
-	br.add_child(UI.button(Transfer.text("set_transfer"), func(): Fx.goto("transfer", {"back": "settings"}), Vector2(260, 52)))
-	br.add_child(UI.button(Loc.t("pf_switch_btn"), func(): Fx.goto("profiles", {"back": "settings"}), Vector2(260, 52)))
+	br.add_child(UI.button(Transfer.text("set_transfer"), func(): Fx.goto("transfer", {"back": "settings"}), Vector2(260, 56)))
+	br.add_child(UI.button(Loc.t("pf_switch_btn"), func(): Fx.goto("profiles", {"back": "settings"}), Vector2(260, 56)))
 	# accessibility: text size, dyslexia-friendly text, colour-blind marks, reduce motion
 	var acc := VBoxContainer.new()
 	var apn := UI.panel(acc)
@@ -88,7 +88,7 @@ func _ready() -> void:
 	pr.add_child(UI.button(Loc.t("btn_test"), func():
 		Tutor.check()
 		await get_tree().create_timer(1.2).timeout
-		Fx.main.toast(Loc.t("tutor_online") if Tutor.online else Loc.t("tutor_offline")), Vector2(120, 46)))
+		Fx.main.toast(Loc.t("tutor_online") if Tutor.online else Loc.t("tutor_offline")), Vector2(120, 56)))
 	vb.add_child(pr)
 	vb = _section(adv, "set_sec_me")
 	var nr := HBoxContainer.new()
@@ -112,11 +112,13 @@ func _ready() -> void:
 	vb.add_child(nr)
 	vb.add_child(UI.label(Loc.t("privacy_note"), 16, Color(UI.INK, 0.65)))
 	# deleting data lives behind the parent gate, so a child cannot wipe progress (or the time limit) by one tap
-	vb.add_child(UI.button(Playtime.text("set_parent"), func(): Fx.goto("parent"), Vector2(260, 52)))
+	vb.add_child(UI.button(Playtime.text("set_parent"), func(): Fx.goto("parent"), Vector2(260, 56)))
 	# about: version and the content notice, out of the way of the menu
 	var ab := _section(col, "set_sec_about")
 	ab.add_child(UI.label("Sử Việt  v0.2", 20, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false))
 	ab.add_child(UI.label(Loc.t("draft_notice"), 18, Color(UI.INK, 0.85)))
+	if Loc.t("wg_report_url").begins_with("http"):  # set the URL in webguard.json to show it
+		ab.add_child(UI.button(Loc.t("wg_report"), func(): OS.shell_open(Loc.t("wg_report_url")), Vector2(260, 56)))
 
 
 ## A titled card; returns the box to put the rows in.

@@ -8,7 +8,7 @@ var args: Dictionary = {}
 
 func _ready() -> void:
 	Eras.load_strings()
-	var content := UI.page(self, Loc.t("endless_title"), "menu")
+	var content := UI.page(self, Loc.t("endless_title"), str(args.get("back", "menu")))
 	content.add_child(UI.label(Loc.t("endless_intro"), 20))
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL

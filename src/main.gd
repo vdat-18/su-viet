@@ -56,6 +56,14 @@ const SCENES := {
 	"stats": "res://src/ui/stats.gd",
 	"mapquiz": "res://src/ui/mapquiz.gd",
 	"tactics_codex": "res://src/ui/tactics_codex.gd",
+	"first_run": "res://src/ui/first_run.gd",
+	"search": "res://src/ui/search.gd",
+	"season": "res://src/ui/season.gd",
+	"gallery": "res://src/ui/gallery.gd",
+	"jigsaw": "res://src/ui/jigsaw.gd",
+	"journey": "res://src/ui/journey.gd",
+	"spotdiff": "res://src/ui/spotdiff.gd",
+	"drum": "res://src/ui/drum.gd",
 }
 const Playtime := preload("res://src/core/playtime.gd")
 
@@ -93,6 +101,7 @@ func _ready() -> void:
 	UI.full(fade)
 	ui.add_child(fade)
 	ui.add_child(preload("res://src/ui/rotate_hint.gd").new())  # portrait hint on phones
+	ui.add_child(preload("res://src/ui/mute_button.gd").new())  # one-tap mute everywhere outside battle
 	Save.codex_unlocked.connect(func(id):
 		var c: Dictionary = Data.codex.get(id, {})
 		toast(Loc.t("new_card") + ": " + Loc.pick(c.get("title", id)), UI.GOLD))
@@ -102,10 +111,16 @@ func _ready() -> void:
 			for n in a.substr(8).split(","):
 				_shots.append(int(n))
 	var start: String = "menu"
+	var forced := false
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--scene="):
 			start = a.substr(8)
+			forced = true
+	# a brand-new visitor (no progress, never saw it) is asked once how they want to play
+	if not forced and not (Save.d["seen"] as Array).has("first_run") and (Save.get_v("done") as Dictionary).is_empty() and int(Save.get_v("runs", 0)) == 0:
+		start = "first_run"
 	add_child(Playtime.new())
+	add_child(preload("res://src/core/webguard.gd").new())  # pause on tab switch, slow-device hint
 	_swap(start, _args_from_cmdline())
 
 
@@ -155,6 +170,7 @@ func _swap(scene: String, args: Dictionary) -> void:
 		current = null
 	Engine.time_scale = Fx.base_ts
 	get_tree().paused = false
+	_pad_menu_keys(scene != "run")
 	var path: String = SCENES.get(scene, SCENES["menu"])
 	var scr: GDScript = load(path)
 	var node: Node = scr.new()
@@ -164,6 +180,20 @@ func _swap(scene: String, args: Dictionary) -> void:
 	if node is Control:
 		UI.full(node as Control)
 	current = node
+
+
+## Gamepad A / B press and leave buttons on menu screens. Removed during a battle, where
+## those buttons belong to the fight.
+func _pad_menu_keys(on: bool) -> void:
+	for pair in [["ui_accept", JOY_BUTTON_A], ["ui_cancel", JOY_BUTTON_B]]:
+		var ev := InputEventJoypadButton.new()
+		ev.button_index = pair[1]
+		ev.device = -1
+		var has := InputMap.action_has_event(pair[0], ev)
+		if on and not has:
+			InputMap.action_add_event(pair[0], ev)
+		elif not on and has:
+			InputMap.action_erase_event(pair[0], ev)
 
 
 func toast(msg: String, color: Color = UI.INK) -> void:

@@ -28,6 +28,7 @@ const SPEC := {
 	"tutor_questions": ["int", 0, MAX_INT], "quiz": ["quiz", 0, 0], "qlog": ["qlog", 0, 300],
 	"daily_srs": ["srs", 0, 0], "badges": ["ids", 0, 0], "daily_streak": ["int", 0, 100000],
 	"daily_total": ["int", 0, 100000], "daily_last": ["int", -100, 1000000], "endless_best": ["ints", 0, 100000],
+	"seasons_done": ["ids", 0, 0], "jigsaw_best": ["ints", 0, 100000], "drum_best": ["int", 0, 1000],
 }
 
 static var _strings: Dictionary = {}
@@ -259,7 +260,7 @@ static func _is_id(v: Variant) -> bool:
 		return false
 	for i in s.length():
 		var c := s.unicode_at(i)
-		var ok := (c >= 48 and c <= 57) or (c >= 65 and c <= 90) or (c >= 97 and c <= 122) or c in [45, 46, 58, 95]
+		var ok := (c >= 48 and c <= 57) or (c >= 65 and c <= 90) or (c >= 97 and c <= 122) or c in [45, 46, 58, 64, 95]
 		if not ok:
 			return false
 	return true

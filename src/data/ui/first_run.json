@@ -1,0 +1,14 @@
+{
+	"fr_title": {"vi": "Em muốn chơi thế nào?", "en": "How would you like to play?"},
+	"fr_q_lang": {"vi": "1. Ngôn ngữ", "en": "1. Language"},
+	"fr_q_style": {"vi": "2. Cách chơi", "en": "2. Play style"},
+	"fr_q_device": {"vi": "3. Em chơi bằng gì?", "en": "3. What are you playing on?"},
+	"fr_lang_vi": {"vi": "Tiếng Việt", "en": "Tiếng Việt"},
+	"fr_lang_en": {"vi": "English", "en": "English"},
+	"fr_easy": {"vi": "Dễ cho bé", "en": "Easy for kids"},
+	"fr_normal": {"vi": "Bình thường", "en": "Normal"},
+	"fr_touch": {"vi": "Cảm ứng (điện thoại)", "en": "Touch (phone)"},
+	"fr_keys": {"vi": "Bàn phím và chuột", "en": "Keyboard and mouse"},
+	"fr_start": {"vi": "Bắt đầu chơi", "en": "Start playing"},
+	"fr_skip": {"vi": "Bỏ qua", "en": "Skip"}
+}

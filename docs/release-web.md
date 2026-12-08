@@ -1,0 +1,28 @@
+# Phát hành bản web (checklist)
+
+Dành cho người đưa game lên mạng. Lệnh dựng trang: `bash tools/build_web.sh` (xuất `build/web`, dựng `build/site`, chép game vào `build/site/play`).
+
+## Trước khi xuất
+1. `bash tools/run_tests.sh`, `python tools/check_data.py`, `python tools/check_ui_strings.py` đều không lỗi.
+2. `bash tools/smoke_ui.sh vi en` (và `SIZE=844x390` cho điện thoại ngang) báo `SMOKE_UI PASS`.
+3. Nén ảnh: `python tools/set_art_import.py 0.4 640` (chất lượng WebP 0.4, chân dung tối đa 640 px). Sau đó nhập lại: `godot --headless --path . --import`.
+4. Nội dung đánh dấu bản nháp (các tập `status: draft`, 9 dịp lễ trong `src/data/seasons.json`, bản đồ, thuật ngữ) cần thầy cô hoặc nhà sử học duyệt; xem `docs/review-checklist.md`.
+
+## Cấu hình
+- **Liên kết Báo lỗi / góp ý:** điền URL (bắt đầu bằng `http`) vào khóa `wg_report_url` trong `src/data/ui/webguard.json`, cả vi và en. Để `-` thì nút bị ẩn.
+- **Màn tải:** `site/web_shell.html` (đã nối trong `export_presets.cfg`).
+- **PWA:** bật sẵn; biểu tượng và trang ngoại tuyến nằm ở `site/pwa/`.
+- **Máy chủ:** không cần tiêu đề COOP/COEP (bản không đa luồng). Nên bật nén gzip hoặc brotli cho `.wasm` (39 MB còn khoảng 10 MB) và `Cache-Control` dài cho `.pck`.
+
+## Kích thước (đo gần nhất)
+`index.pck` khoảng 60 MB, `index.wasm` 39 MB (khoảng 10 MB khi nén). Phần lớn là tranh nền (≈ 31 MB) và giọng đọc (22 MB). Muốn nhỏ hơn: tải giọng đọc theo từng bài, hoặc giảm bitrate giọng đọc.
+
+## Thử trên thiết bị thật (không tự động được)
+- Chạm và kéo cần điều khiển, rung, vùng an toàn (tai thỏ), xoay ngang.
+- Chia sẻ, Lưu ảnh, "Cài như ứng dụng" (Android Chrome; iPhone dùng Safari > Thêm vào Màn hình chính).
+- Tự tạm dừng khi chuyển tab; gợi ý chế độ nhẹ trên máy yếu; nút loa tắt tiếng.
+- Chế độ riêng tư của trình duyệt: phải thấy thông báo "Chưa lưu được tiến trình".
+- Safari iPhone, Chrome Android, Firefox, Edge; mạng 4G (thời gian tải lần đầu).
+
+## Quyền riêng tư
+Game không thu thập dữ liệu; tiến trình lưu cục bộ trong trình duyệt. Xem `docs/privacy.md` (trang `privacy.html` trên site).

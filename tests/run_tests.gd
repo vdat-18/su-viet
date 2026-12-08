@@ -155,6 +155,9 @@ func test_transfer_roundtrip() -> Array:
 	_save.set_v("merit", 1234)
 	_save.set_v("weapon", "cung")
 	_save.set_v("play_seconds", 12.5)
+	_save.set_v("seasons_done", ["tet@2027"])
+	_save.set_v("jigsaw_best", {"3x2": 4})
+	_save.set_v("drum_best", 5)
 	_save.set_v("qlog", [{"q": "q01_01", "ok": true}, {"q": "q01_02", "ok": false}])
 	var code: String = Transfer.export_code()
 	_chk(e, code.begins_with("SVT1."), "code prefix")
@@ -167,6 +170,7 @@ func test_transfer_roundtrip() -> Array:
 		_chk(e, int((d["stars"] as Dictionary)["ep01_hongbang"]) == 3, "stars survive")
 		_chk(e, absf(float(d["play_seconds"]) - 12.5) < 0.001, "float survives")
 		_chk(e, (d["qlog"] as Array).size() == 2, "qlog survives")
+		_chk(e, (d.get("seasons_done", []) as Array) == ["tet@2027"] and int(d.get("drum_best", 0)) == 5 and int((d.get("jigsaw_best", {}) as Dictionary).get("3x2", 0)) == 4, "new progress survives")
 	# whitespace/line breaks inside a pasted code are tolerated
 	var spaced: String = code.substr(0, 20) + "\n " + code.substr(20)
 	_chk(e, bool(Transfer.decode(spaced)["ok"]), "whitespace tolerated")

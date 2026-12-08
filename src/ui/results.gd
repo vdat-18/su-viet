@@ -111,19 +111,23 @@ func _ready() -> void:
 	# One obvious next step: after a win the next lesson, after a loss another try.
 	var nxt: Dictionary = Data.next_episode(str(ep["id"])) if win else {}
 	if not nxt.is_empty():
-		btns.add_child(UI.primary(UI.button(Loc.t("btn_next_ep") + " >", func(): Fx.goto("story", {"episode": str(nxt["id"]), "beats": "intro", "then": "run"}), Vector2(220, 54))))
-	var retry := UI.button(Loc.t("btn_retry"), func(): Fx.goto("run", {"episode": ep["id"]}), Vector2(150, 54))
+		btns.add_child(UI.primary(UI.button(Loc.t("btn_next_ep") + " >", func(): Fx.goto("story", {"episode": str(nxt["id"]), "beats": "intro", "then": "run"}), Vector2(220, 56))))
+	var retry := UI.button(Loc.t("btn_retry"), func(): Fx.goto("run", {"episode": ep["id"]}), Vector2(150, 56))
 	btns.add_child(UI.primary(retry) if nxt.is_empty() else retry)
 	if win:
-		btns.add_child(UI.button(Loc.t("btn_codex"), func(): Fx.goto("codex", {"back": "timeline", "episode": ep["id"]}), Vector2(130, 54)))
+		btns.add_child(UI.button(Loc.t("btn_codex"), func(): Fx.goto("codex", {"back": "timeline", "episode": ep["id"]}), Vector2(130, 56)))
 	else:
-		btns.add_child(UI.button(Loc.t("btn_tutor"), func(): Fx.goto("tutor", {"back": "timeline"}), Vector2(180, 54)))
-	btns.add_child(UI.button(Loc.t("btn_timeline"), func(): Fx.goto("timeline"), Vector2(170, 54)))
+		btns.add_child(UI.button(Loc.t("btn_tutor"), func(): Fx.goto("tutor", {"back": "timeline"}), Vector2(180, 56)))
+	btns.add_child(UI.button(Loc.t("btn_timeline"), func(): Fx.goto("timeline"), Vector2(170, 56)))
+	if WebShare.available():  # web only: keep a picture of this result
+		btns.add_child(UI.button(Loc.t("wg_shot_btn"), func():
+			if preload("res://src/core/webshot.gd").save_png_web():
+				Fx.main.toast(Loc.t("wg_shot_done")), Vector2(150, 56)))
 	if win and WebShare.available():  # web only: phone share sheet, or copy
 		btns.add_child(UI.button(Loc.t("share_btn"), func():
 			var how := WebShare.share(Loc.t("share_text") % [Loc.pick(ep.get("title", "")), int(args.get("stars", 0))])
 			if how == "copied":
-				Fx.main.toast(Loc.t("share_copied"), UI.GREEN), Vector2(130, 54)))
+				Fx.main.toast(Loc.t("share_copied"), UI.GREEN), Vector2(130, 56)))
 
 
 ## Optional, skippable feedback for the teacher's playtest data: difficulty (3 buttons) and fun (2 buttons).
@@ -147,12 +151,12 @@ func _feedback_row(ep_id: String) -> Control:
 				(b as Button).disabled = true
 			thanks.visible = true
 	for v in PT.DIFFS:
-		var b := UI.button(Loc.t("plt_diff_" + v), func(): pick.call("diff", v), Vector2(130, 46))
+		var b := UI.button(Loc.t("plt_diff_" + v), func(): pick.call("diff", v), Vector2(130, 56))
 		groups["diff"].append(b)
 		row.add_child(b)
 	row.add_child(Control.new())
 	for v in PT.FUNS:
-		var b := UI.button(Loc.t("plt_fun_" + v), func(): pick.call("fun", v), Vector2(110, 46))
+		var b := UI.button(Loc.t("plt_fun_" + v), func(): pick.call("fun", v), Vector2(110, 56))
 		groups["fun"].append(b)
 		row.add_child(b)
 	return box

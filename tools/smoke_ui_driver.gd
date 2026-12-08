@@ -255,7 +255,7 @@ func _audit(name: String, scr: Node) -> void:
 			var avail := rect.size.x - sb.get_minimum_size().x
 			if bt.autowrap_mode == TextServer.AUTOWRAP_OFF and w > avail + 2 and not bt.clip_text and rect.size.x > 0:
 				print("UIW|CLIPPED|%s|Button text %dpx wider than %dpx: %s" % [name, w, avail, txt.substr(0, 40)])
-			elif bt.clip_text and w > avail + 2:
+			elif bt.clip_text and w > avail + 2 and bt.autowrap_mode == TextServer.AUTOWRAP_OFF:
 				print("UIW|CLIPPED|%s|Button text clipped (%dpx>%dpx): %s" % [name, w, avail, txt.substr(0, 40)])
 		# clipped by ancestor with clip_contents that is not a scroll container
 		var ca := _clip_ancestor(c, scr.get_parent())

@@ -50,6 +50,7 @@ func _ready() -> void:
 	var gs := ScrollContainer.new()
 	gs.custom_minimum_size = Vector2(CELL * 14 + 8, CELL * 6)
 	gs.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	gs.follow_focus = true
 	left.add_child(gs)
 	_grid = Control.new()
 	gs.add_child(_grid)
@@ -128,7 +129,10 @@ func _rebuild() -> void:
 		p.position = Vector2(c.x * CELL, c.y * CELL)
 		p.size = Vector2(CELL, CELL)
 		p.mouse_filter = Control.MOUSE_FILTER_STOP
+		p.focus_mode = Control.FOCUS_ALL
 		p.gui_input.connect(_cell_input.bind(c))
+		# deferred: a click focuses before gui_input runs, and must still see the old cursor
+		p.focus_entered.connect(_cell_focused.bind(c), CONNECT_DEFERRED)
 		_grid.add_child(p)
 		_boxes[c] = p
 		if nums.has(c):
@@ -142,6 +146,15 @@ func _rebuild() -> void:
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		p.add_child(l)
 		_cells[c] = l
+		var ring := Panel.new()
+		ring.size = Vector2(CELL, CELL)
+		ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ring.add_theme_stylebox_override("panel", UI.box(Color(0, 0, 0, 0), UI.RED, 4, 4, 0))
+		ring.visible = false
+		p.add_child(ring)
+		p.focus_entered.connect(ring.show)
+		p.focus_exited.connect(ring.hide)
+	_link_cells()
 	_sel = 0
 	_cur = 0
 	_status.text = Loc.t("cw_empty") if _words.is_empty() else Loc.t("cw_hint")
@@ -215,6 +228,42 @@ func _refresh() -> void:
 			all = false
 	if all:
 		_status.text = Loc.t("cw_done")
+	# keep the focus ring on the typing cursor
+	var cur_box: Panel = _boxes.get(sel_cells[_cur]) if sel_cells.size() > _cur else null
+	var f := get_viewport().gui_get_focus_owner()
+	if cur_box != null and f != cur_box and _boxes.values().has(f):
+		cur_box.grab_focus()
+
+
+## Arrow keys / d-pad go to the next cell in that row or column, skipping gaps.
+## At the edge the neighbour stays unset, so Godot's own search can leave the grid.
+func _link_cells() -> void:
+	var dirs := {SIDE_LEFT: Vector2i.LEFT, SIDE_RIGHT: Vector2i.RIGHT, SIDE_TOP: Vector2i.UP, SIDE_BOTTOM: Vector2i.DOWN}
+	var span := maxi(int(_puz.get("w", 0)), int(_puz.get("h", 0)))
+	for c in _boxes:
+		var p: Panel = _boxes[c]
+		for side in dirs:
+			for k in range(1, span):
+				var n: Vector2i = c + dirs[side] * k
+				if _boxes.has(n):
+					p.set_focus_neighbor(side, p.get_path_to(_boxes[n]))
+					break
+
+
+## Focus arrived by keyboard / gamepad: move the cursor there, keeping the current word if it fits.
+func _cell_focused(c: Vector2i) -> void:
+	if not _boxes.has(c) or not (_boxes[c] as Panel).has_focus():
+		return
+	var cs: Array = Gen.cells(_words[_sel])
+	if cs[_cur] == c:
+		return
+	if not cs.has(c):
+		for i in _words.size():
+			if Gen.cells(_words[i]).has(c):
+				_sel = i
+				break
+	_cur = Gen.cells(_words[_sel]).find(c)
+	_refresh()
 
 
 func _select(i: int) -> void:
@@ -229,8 +278,14 @@ func _select(i: int) -> void:
 
 
 func _cell_input(e: InputEvent, c: Vector2i) -> void:
-	if not (e is InputEventMouseButton and e.pressed) and not (e is InputEventScreenTouch and e.pressed):
-		return
+	# touch arrives as an emulated left click; handling ScreenTouch too would switch direction twice
+	var click: bool = e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT
+	if not click:
+		# the project's ui_accept has no gamepad button, so A is checked here
+		var pad_a: bool = e is InputEventJoypadButton and e.pressed and e.button_index == JOY_BUTTON_A
+		if not pad_a and not e.is_action_pressed("ui_accept"):
+			return
+		accept_event()
 	var first := -1
 	for i in _words.size():
 		var cs: Array = Gen.cells(_words[i])

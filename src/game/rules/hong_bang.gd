@@ -122,7 +122,8 @@ func in_water(p: Vector2) -> bool:
 
 func update(delta: float) -> void:
 	_t += delta
-	level = minf(1.15, level + (RISE_BOSS if run.boss_cycle else RISE) * delta)
+	var ease := 0.65 if Save.get_v("assist", false) else 1.0  # "easy for kids": the flood climbs slower
+	level = minf(1.15, level + (RISE_BOSS if run.boss_cycle else RISE) * ease * delta)
 	peak = maxf(peak, minf(level, 1.0))
 	if level >= 0.8:
 		_say("warn", "hb_rule_warn", UI.RED)

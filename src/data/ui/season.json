@@ -1,0 +1,17 @@
+{
+  "se_title": {"vi": "Ngày lễ", "en": "Holiday"},
+  "se_card_head_now": {"vi": "Hôm nay là ngày lễ", "en": "A holiday today"},
+  "se_card_head_soon": {"vi": "Sắp đến ngày lễ", "en": "A holiday is coming"},
+  "se_soon_tomorrow": {"vi": "Ngày mai", "en": "Tomorrow"},
+  "se_soon_days": {"vi": "Còn %d ngày", "en": "In %d days"},
+  "se_done_tag": {"vi": "Đã đọc", "en": "Done"},
+  "se_none": {"vi": "Hôm nay chưa có ngày lễ nào. Hẹn bạn vào dịp lễ sau!", "en": "No holiday today. See you at the next one!"},
+  "se_soon_note": {"vi": "Ngày lễ này sắp tới: %s", "en": "This holiday is coming: %s"},
+  "se_quiz_head": {"vi": "Câu hỏi nhỏ", "en": "A small question"},
+  "se_right": {"vi": "Đúng rồi!", "en": "Correct!"},
+  "se_wrong": {"vi": "Chưa đúng lần này, không sao cả. Đáp án là: %s", "en": "Not this time, and that is fine. The answer is: %s"},
+  "se_why": {"vi": "Vì sao: %s", "en": "Why: %s"},
+  "se_finished": {"vi": "Bạn đã đọc xong ngày lễ này. Huy hiệu lễ hội đã được ghi lại.", "en": "You finished this holiday. Your holiday badge is saved."},
+  "se_draft": {"vi": "Nội dung bản nháp do AI soạn, cần thầy cô kiểm tra lại.", "en": "Draft content written by AI; a teacher should review it."},
+  "se_to_menu": {"vi": "Về màn hình chính", "en": "Back to the menu"}
+}

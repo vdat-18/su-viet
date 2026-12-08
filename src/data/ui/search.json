@@ -1,0 +1,13 @@
+{
+ "sr_title": {"vi": "Tìm kiếm", "en": "Search"},
+ "sr_btn": {"vi": "Tìm kiếm", "en": "Search"},
+ "sr_ph": {"vi": "Tìm nhân vật, triều đại, sự kiện...", "en": "Search people, dynasties, events..."},
+ "sr_empty": {"vi": "Gõ tên một nhân vật, triều đại hay sự kiện", "en": "Type the name of a person, dynasty or event"},
+ "sr_none": {"vi": "Chưa tìm thấy gì.", "en": "Nothing found yet."},
+ "sr_tip": {"vi": "Thử gõ ít chữ hơn, hoặc bỏ dấu cũng được. Ví dụ: \"trung\", \"ly\", \"bach dang\".", "en": "Try fewer letters; accents are optional. For example: \"trung\", \"ly\", \"bach dang\"."},
+ "sr_k_person": {"vi": "Nhân vật", "en": "People"},
+ "sr_k_dynasty": {"vi": "Triều đại", "en": "Dynasties"},
+ "sr_k_term": {"vi": "Từ điển", "en": "Dictionary"},
+ "sr_k_episode": {"vi": "Sự kiện (các chặng)", "en": "Events (episodes)"},
+ "sr_k_card": {"vi": "Thẻ Sử Ký", "en": "Codex cards"}
+}

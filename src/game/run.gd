@@ -295,7 +295,7 @@ func _ready() -> void:
 	cam.limit_right = int(WW)
 	cam.limit_bottom = int(WH)
 	cam.position_smoothing_enabled = true
-	cam.position_smoothing_speed = 7.0
+	cam.position_smoothing_speed = 7.0 / maxf(1.0, Fx.base_ts)  # fast-forwarded bot runs: smoothing must not overshoot
 	cam.position = player.position
 	add_child(cam)
 	cam.make_current()
@@ -2282,6 +2282,8 @@ func _end_run(win: bool) -> void:
 		print("BOT best_combo=", best_combo)
 		print("BOT hp=%d target=%d" % [int(player.hp), int(target.hp) if target else -1])
 		print("BOT END win=%s kills=%d stuck_kills=%d merit=%d t=%.0f" % [win, kills, stuck_kills, run_merit, time_total])
+		if OS.get_cmdline_user_args().has("--botquit"):  # QA scripts: no need to wait for a timeout
+			get_tree().create_timer(1.0, true, false, true).timeout.connect(get_tree().quit)  # bound to the tree: survives this node
 	state = "end"
 	Engine.time_scale = Fx.base_ts
 	if endless:

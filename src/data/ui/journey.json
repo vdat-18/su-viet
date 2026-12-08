@@ -1,0 +1,11 @@
+{
+ "jr_title": {"vi": "Hành trình", "en": "Journey"},
+ "jr_lesson": {"vi": "Bài %d", "en": "Lesson %d"},
+ "jr_done": {"vi": "Đã xong · %d sao", "en": "Done · stars: %d"},
+ "jr_next": {"vi": "Tiếp theo", "en": "Up next"},
+ "jr_open": {"vi": "Đã mở", "en": "Open"},
+ "jr_locked": {"vi": "Đang khoá", "en": "Locked"},
+ "jr_play": {"vi": "Chơi", "en": "Play"},
+ "jr_need": {"vi": "Bài này còn khoá. Hãy hoàn thành bài %d “%s” trước nhé!", "en": "This lesson is locked. Finish lesson %d “%s” first!"},
+ "jr_now": {"vi": "Em đang ở bài %d “%s”.", "en": "You are now at lesson %d “%s”."}
+}
