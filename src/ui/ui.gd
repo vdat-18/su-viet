@@ -74,6 +74,9 @@ static func make_theme() -> Theme:
 	t.set_color("font_color", "RichTextLabel", INK)
 	t.set_color("default_color", "RichTextLabel", INK)
 	t.set_color("font_color", "Button", INK)
+	t.set_color("font_focus_color", "Button", INK)  # Godot defaults this to near-white, unreadable on paper
+	t.set_color("font_hover_color", "Button", INK)
+	t.set_color("font_pressed_color", "Button", PAPER)  # pressed face is vermilion
 	t.set_color("font_hover_color", "Button", RED)
 	t.set_color("font_pressed_color", "Button", PAPER)
 	t.set_color("font_disabled_color", "Button", Color(INK, 0.65))

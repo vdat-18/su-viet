@@ -19,21 +19,22 @@ func _ready() -> void:
 	body.add_child(scroll)
 	var col := VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	col.add_theme_constant_override("separation", 10)
+	col.add_theme_constant_override("separation", 6)
 	scroll.add_child(col)
 	for sec in SECTIONS:
 		var head := UI.label(Loc.t(sec[0]), 26, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false)
 		col.add_child(head)
 		var grid := GridContainer.new()
-		grid.columns = 3
-		grid.add_theme_constant_override("h_separation", 16)
-		grid.add_theme_constant_override("v_separation", 14)
+		grid.columns = 4
+		grid.add_theme_constant_override("h_separation", 12)
+		grid.add_theme_constant_override("v_separation", 10)
 		col.add_child(grid)
 		for it in sec[1]:
 			var route: String = it[1]
-			var b := UI.button(Loc.t(it[0]), func(): Fx.goto(route, {"back": "explore"}), Vector2(0, 64))
+			var b := UI.button(Loc.t(it[0]), func(): Fx.goto(route, {"back": "explore"}), Vector2(0, 58))
+			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			grid.add_child(b)
 		var sp := Control.new()
-		sp.custom_minimum_size = Vector2(0, 12)
+		sp.custom_minimum_size = Vector2(0, 4)
 		col.add_child(sp)

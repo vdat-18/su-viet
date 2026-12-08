@@ -34,6 +34,11 @@ func _ready() -> void:
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(sp)
+	# weapon and difficulty are global choices, so they live on the toolbar rather than in every episode's panel
+	bar.add_child(_options())
+	var gap3 := Control.new()
+	gap3.custom_minimum_size = Vector2(12, 0)
+	bar.add_child(gap3)
 	var merit := UI.hud_stat("coin", UI.GOLD, 24)
 	(merit.get_meta("value") as Label).text = str(int(Save.get_v("merit", 0)))
 	merit.tooltip_text = Loc.t("hud_merit")
@@ -77,7 +82,7 @@ func _ready() -> void:
 	_detail = PanelContainer.new()
 	_detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_detail_box = VBoxContainer.new()
-	_detail_box.add_theme_constant_override("separation", 8)
+	_detail_box.add_theme_constant_override("separation", 12)
 	_detail.add_child(_detail_box)
 	content.add_child(_detail)
 	var first_ep: Dictionary = {}
@@ -144,26 +149,28 @@ func _select(ep: Dictionary) -> void:
 	hb.add_child(pic)
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 6)
+	vb.add_theme_constant_override("separation", 10)
 	hb.add_child(vb)
 	vb.add_child(UI.label("%s - %s" % [Loc.pick(ep.get("year", "")), Loc.pick(ep.get("title", ""))], 26, UI.RED))
-	vb.add_child(UI.rich(Loc.both(ep.get("blurb", "")), 18))
+	vb.add_child(UI.rich(Loc.both(ep.get("blurb", "")), 20))
 	if str(ep.get("status", "draft")) == "draft":
 		vb.add_child(UI.label(Loc.t("draft_notice"), 15, Color(UI.INK, 0.6)))
 	var btns := HBoxContainer.new()
 	btns.add_theme_constant_override("separation", 6)
 	vb.add_child(btns)
 	if unlocked:
-		btns.add_child(UI.primary(UI.button(Loc.t("btn_story_play"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "run"}), Vector2(190, 50))))
-		btns.add_child(UI.button(Loc.t("btn_skip_story"), func(): Fx.goto("run", {"episode": ep["id"]}), Vector2(140, 50)))
-		btns.add_child(UI.button(Loc.t("btn_watch"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "watch"}), Vector2(150, 50)))
+		btns.add_child(UI.primary(UI.button(Loc.t("btn_story_play"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "run"}), Vector2(210, 56))))
+		btns.add_child(UI.button(Loc.t("btn_skip_story"), func(): Fx.goto("run", {"episode": ep["id"]}), Vector2(150, 56)))
+		btns.add_child(UI.button(Loc.t("btn_watch"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "watch"}), Vector2(160, 56)))
 	else:
 		btns.add_child(UI.label(Loc.t("locked_hint"), 20, Color(UI.INK, 0.7), HORIZONTAL_ALIGNMENT_LEFT, false))
-	# settings: weapon and heat
+
+
+func _options() -> HBoxContainer:
 	var opts := HBoxContainer.new()
 	opts.add_theme_constant_override("separation", 6)
-	vb.add_child(opts)
 	var ob := OptionButton.new()
+	ob.custom_minimum_size = Vector2(0, 52)
 	ob.tooltip_text = Loc.t("weapon")
 	var unlocks: Array = Save.get_v("unlocks", ["cung"])
 	var idx := 0
@@ -179,6 +186,7 @@ func _select(ep: Dictionary) -> void:
 	ob.item_selected.connect(func(i): Save.set_v("weapon", ob.get_item_metadata(i)))
 	opts.add_child(ob)
 	var hb2 := OptionButton.new()
+	hb2.custom_minimum_size = Vector2(0, 52)
 	hb2.tooltip_text = Loc.t("heat_tip")
 	for h in 4:
 		hb2.add_item(Loc.t("heat_%d" % h), h)
@@ -187,8 +195,6 @@ func _select(ep: Dictionary) -> void:
 	var dl := UI.label(Loc.t("heat_label") + ":", 18, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
 	dl.tooltip_text = Loc.t("heat_tip")
 	dl.mouse_filter = Control.MOUSE_FILTER_PASS
-	var gap2 := Control.new()
-	gap2.custom_minimum_size = Vector2(10, 0)
-	opts.add_child(gap2)
 	opts.add_child(dl)
 	opts.add_child(hb2)
+	return opts
