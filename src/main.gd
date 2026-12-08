@@ -33,6 +33,9 @@ const SCENES := {
 	"wardrobe": "res://src/ui/wardrobe.gd",
 	"yearline": "res://src/ui/yearline.gd",
 	"glossary": "res://src/ui/glossary.gd",
+	"picquiz": "res://src/ui/picquiz.gd",
+	"listen": "res://src/ui/listen.gd",
+	"journal": "res://src/ui/journal.gd",
 	"profiles": "res://src/ui/profiles.gd",
 	"classquiz": "res://src/ui/classquiz.gd",
 	"worksheet": "res://src/ui/worksheet.gd",
@@ -76,6 +79,7 @@ func _ready() -> void:
 	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UI.full(fade)
 	ui.add_child(fade)
+	ui.add_child(preload("res://src/ui/rotate_hint.gd").new())  # portrait hint on phones
 	Save.codex_unlocked.connect(func(id):
 		var c: Dictionary = Data.codex.get(id, {})
 		toast(Loc.t("new_card") + ": " + Loc.pick(c.get("title", id)), UI.GOLD))

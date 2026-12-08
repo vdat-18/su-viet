@@ -1,0 +1,21 @@
+{
+ "pq_title": {"vi": "Nhìn tranh đoán chuyện", "en": "Guess the Story from the Picture"},
+ "pq_help": {"vi": "Nhìn một góc của bức tranh. Tranh này kể về chuyện nào?", "en": "Look at a piece of the picture. Which story does it show?"},
+ "pq_round": {"vi": "Câu %d/%d", "en": "Round %d/%d"},
+ "pq_right": {"vi": "✔ Đúng rồi!", "en": "✔ Correct!"},
+ "pq_wrong": {"vi": "✘ Chưa đúng. Đáp án là: %s", "en": "✘ Not quite. The answer is: %s"},
+ "pq_fact_head": {"vi": "Em có biết?", "en": "Did you know?"},
+ "pq_source": {"vi": "Nguồn: %s", "en": "Source: %s"},
+ "pq_next": {"vi": "Câu tiếp", "en": "Next"},
+ "pq_finish": {"vi": "Xem kết quả", "en": "See results"},
+ "pq_perfect": {"vi": "Tuyệt vời! Đúng cả %d/%d tranh.", "en": "Wonderful! All %d of %d pictures right."},
+ "pq_done": {"vi": "Xong! Đúng %d/%d tranh.", "en": "Done! %d of %d pictures right."},
+ "pq_again": {"vi": "Chơi lại", "en": "Play again"},
+ "pq_need": {"vi": "Em cần chơi thêm vài tập truyện để có tranh mà đoán. Hãy chơi một tập rồi quay lại nhé.", "en": "Play a few more episodes to get pictures to guess. Play an episode and come back."},
+ "pq_kind_true": {"vi": "Sử thật", "en": "History"},
+ "pq_kind_legend": {"vi": "Truyền thuyết", "en": "Legend"},
+ "pq_kind_fiction": {"vi": "Hư cấu", "en": "Fiction"},
+ "pq_dyk": {"vi": "Bạn có biết?", "en": "Did you know?"},
+ "pq_dyk_more": {"vi": "Điều khác", "en": "Another one"},
+ "pq_dyk_src": {"vi": "Nguồn: %s", "en": "Source: %s"}
+}

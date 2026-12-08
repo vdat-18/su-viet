@@ -20,7 +20,7 @@ var _status: Label
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("exm_title"), str(args.get("back", "explore")))
+	var content := UI.page(self, Loc.t("exm_title"), str(args.get("back", "explore")), args.get("back_args", {}))
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

@@ -12,6 +12,11 @@ var _stick_origin := Vector2.ZERO
 var _stick_pos := Vector2.ZERO
 var _atk_id := -1
 
+const Haptics := preload("res://src/core/haptics.gd")
+const SafeArea := preload("res://src/core/safe_area.gd")
+const MIN_PX := 96.0  # smallest button diameter on the real screen, whatever the window size
+const MAX_R := 100.0
+
 
 func _ready() -> void:
 	UI.full(self)
@@ -27,13 +32,43 @@ func _size_v() -> Vector2:
 	return get_viewport_rect().size
 
 
+## Screen pixels per canvas unit (the 1280x720 canvas is stretched with "keep" aspect).
+func _k() -> float:
+	var w := Vector2(get_window().size)
+	var c := _size_v()
+	return maxf(0.1, minf(w.x / c.x, w.y / c.y))
+
+
+func _inset() -> Vector4:
+	return SafeArea.insets(_size_v())
+
+
+## Radius in canvas units: the design size, grown so the button is at least MIN_PX across on screen.
+func _r(base: float) -> float:
+	return clampf(maxf(base, MIN_PX * 0.5 / _k()), base, maxf(base, MAX_R))
+
+
+## Vector3(centre x, centre y, radius). Right-hand cluster clears the notch / home bar.
 func _btn(name: String) -> Vector3:
 	var s := _size_v()
+	var m := _inset()
+	var ra := _r(90.0)
+	var rd := _r(66.0)
+	var rs := _r(66.0)
+	var ax := s.x - m.z - ra - 40.0
+	var ay := s.y - m.w - ra - 40.0
 	match name:
-		"attack": return Vector3(s.x - 130, s.y - 130, 90)
-		"dash": return Vector3(s.x - 280, s.y - 90, 66)
-		"stake": return Vector3(s.x - 100, s.y - 290, 66)
+		"attack": return Vector3(ax, ay, ra)
+		"dash": return Vector3(ax - ra - rd - 24.0, s.y - m.w - rd - maxf(0.0, 24.0 - (rd - 66.0)), rd)
+		"stake": return Vector3(s.x - m.z - rs - 34.0, ay - ra - rs - 24.0, rs)
 	return Vector3.ZERO
+
+
+## Centre of the idle stick ring.
+func _stick_home() -> Vector2:
+	var s := _size_v()
+	var m := _inset()
+	return Vector2(m.x + 150.0, s.y - m.w - 150.0)
 
 
 func _hit(name: String, p: Vector2) -> bool:
@@ -46,11 +81,14 @@ func _input(event: InputEvent) -> void:
 		var p: Vector2 = event.position
 		if event.pressed:
 			if _hit("attack", p):
+				Haptics.tap()
 				attack_down = true
 				_atk_id = event.index
 			elif _hit("dash", p):
+				Haptics.tap()
 				dash_pressed = true
 			elif show_stake and _hit("stake", p):
+				Haptics.tap()
 				stake_pressed = true
 			elif p.x < _size_v().x * 0.5 and _stick_id == -1:
 				_stick_id = event.index
@@ -78,8 +116,7 @@ func _draw() -> void:
 		draw_arc(_stick_origin, 90.0, 0.0, TAU, 40, ink, 4.0)
 		draw_circle(_stick_origin + move_vec * 90.0, 36.0, Color(0.72, 0.2, 0.12, 0.7))
 	else:
-		var s := _size_v()
-		draw_arc(Vector2(150, s.y - 150), 90.0, 0.0, TAU, 40, Color(ink, 0.25), 3.0)
+		draw_arc(_stick_home(), 90.0, 0.0, TAU, 40, Color(ink, 0.25), 3.0)
 	for n in ["attack", "dash", "stake"]:
 		if n == "stake" and not show_stake:
 			continue

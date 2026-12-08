@@ -26,5 +26,41 @@
   "hub_discover": {
     "vi": "Khám phá",
     "en": "Discover"
+  },
+  "hub_d_codex": {
+    "vi": "Đọc thẻ lịch sử đã mở",
+    "en": "Read the history cards you unlocked"
+  },
+  "hub_d_review": {
+    "vi": "Trả lời lại câu hỏi để nhớ lâu",
+    "en": "Answer questions again to remember"
+  },
+  "hub_d_listen": {
+    "vi": "Ngồi nghe kể và ngắm tranh",
+    "en": "Sit back, listen and look at the pictures"
+  },
+  "hub_d_games": {
+    "vi": "Chơi nhanh vài phút",
+    "en": "Quick games for a few minutes"
+  },
+  "hub_d_album": {
+    "vi": "Sưu tầm tem và huy hiệu",
+    "en": "Collect stamps and badges"
+  },
+  "hub_d_map": {
+    "vi": "Xem chuyện xảy ra ở đâu",
+    "en": "See where it all happened"
+  },
+  "hub_more": {
+    "vi": "Xem thêm ▼",
+    "en": "More ▼"
+  },
+  "hub_less": {
+    "vi": "Thu gọn ▲",
+    "en": "Less ▲"
+  },
+  "t_exam_short": {
+    "vi": "Đề kiểm tra",
+    "en": "Printable test"
   }
 }

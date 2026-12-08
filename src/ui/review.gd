@@ -3,6 +3,7 @@ extends Control
 ## Questions due today (src/core/srs.gd) come first, then other misses; every answer shows an explanation.
 
 const SRS := preload("res://src/core/srs.gd")
+const Journal := preload("res://src/core/journal.gd")
 const Daily := preload("res://src/ui/daily.gd")
 
 var args: Dictionary = {}
@@ -186,6 +187,7 @@ func _next() -> void:
 
 
 func _finish() -> void:
+	Journal.touch("review")
 	var merit := _right * 2
 	Save.add_merit(merit)
 	Save.save()

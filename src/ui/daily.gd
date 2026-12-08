@@ -4,6 +4,7 @@ extends Control
 ## Save keys: daily_set (today's questions and progress), daily_streak, daily_last, daily_total.
 
 const SRS := preload("res://src/core/srs.gd")
+const Journal := preload("res://src/core/journal.gd")
 const STRINGS := "res://src/data/ui/daily.json"
 const N := 3
 
@@ -184,6 +185,7 @@ func _reward() -> void:
 	if done_today(_today):
 		return
 	mark_day(_today)
+	Journal.touch("daily")
 	_set["merit"] = int(_set["right"]) * 2
 	Save.add_merit(int(_set["merit"]))
 	Save.set_v("daily_set", _set)

@@ -336,6 +336,7 @@ static func button(text: String, cb: Callable, min_size: Vector2 = Vector2(0, 52
 	attach_hint(b)
 	b.pressed.connect(func():
 		Sfx.play("click")
+		preload("res://src/core/haptics.gd").tap()
 		cb.call())
 	return b
 

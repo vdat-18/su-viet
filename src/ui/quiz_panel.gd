@@ -7,6 +7,8 @@ signal answered(ok: bool)
 signal closed
 
 const SRS := preload("res://src/core/srs.gd")
+const Journal := preload("res://src/core/journal.gd")
+const Haptics := preload("res://src/core/haptics.gd")
 const VO_DIR := "res://assets/audio/vo/quiz/"
 const LETTERS := "ABCDEFGH"
 const OWN_UI := "res://src/data/ui/read_aloud.json"
@@ -209,4 +211,9 @@ func _pick(i: int) -> void:
 	Sfx.play("good" if ok else "bad")
 	# every quiz (battle, review, daily) passes here, so the schedule needs no other hook
 	SRS.record(str(question.get("id", "")), ok)
+	Journal.touch("quiz")
+	if ok:
+		Haptics.good()
+	else:
+		Haptics.bad()
 	answered.emit(ok)

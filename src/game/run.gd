@@ -4,6 +4,8 @@ extends Node2D
 ##   type "waves": survive waves then defeat a boss. Optional "fog" modifier and "defend" objective.
 
 const Eras := preload("res://src/game/eras.gd")
+const Journal := preload("res://src/core/journal.gd")
+const Haptics := preload("res://src/core/haptics.gd")
 const W := 1280.0
 const H := 720.0
 const PREP_TIME := 16.0
@@ -1386,6 +1388,7 @@ func _hurt_player(dmg: float, _src: Node2D = null) -> void:
 		return
 	if player.hurt_cd > 0.0 or player.immune_t > 0.0:
 		return
+	Haptics.bad()
 	if rule and rule.has_method("hurt_mul"):
 		dmg *= float(rule.hurt_mul(dmg, _src))
 		if dmg <= 0.0:
@@ -2255,6 +2258,7 @@ func _end_run(win: bool) -> void:
 			stars += 1
 		Save.set_v("wins", int(Save.get_v("wins", 0)) + 1)
 		Save.mark_done(str(ep["id"]), stars)
+		Journal.touch("battle")
 	else:
 		Save.set_v("deaths", int(Save.get_v("deaths", 0)) + 1)
 	Save.set_v("kills", int(Save.get_v("kills", 0)) + kills)

@@ -1,40 +1,76 @@
 extends Control
-## Hub for everything beyond "play". Grouped so no screen has a wall of buttons.
+## Hub for everything beyond "play". Six big cards first; the rest stays folded so a child is not
+## faced with a wall of buttons. Worksheets and printable tests live in the teacher area.
 
 var args: Dictionary = {}
 
-const SECTIONS := [
-	["hub_learn", [["btn_codex", "codex"], ["btn_review", "review"], ["btn_tutor", "tutor"], ["nb_btn", "notebook"], ["btn_vocab", "vocab"], ["gl_title", "glossary"], ["ws_title", "worksheet"], ["exm_title", "exam"], ["dyn_title", "dynasties"]]],
-	["hub_play", [["explore_games_btn", "minigames"], ["g2_title", "minigames2"], ["btn_order", "order"], ["hub_endless", "endless"], ["cr_title", "crossroads"], ["duel_title", "duel"], ["cq_title", "classquiz"], ["fc_title", "factcheck"]]],
-	["hub_discover", [["hub_album", "album"], ["explore_map_btn", "vnmap"], ["explore_people_btn", "people"], ["cert_title", "certificate"], ["yl_title", "yearline"], ["td_title", "today"]]],
+## Remembered while the game runs, so coming back from an extra activity keeps the list open.
+static var _open := false
+
+const MAIN := [
+	["btn_codex", "codex", "hub_d_codex"], ["btn_review", "review", "hub_d_review"], ["ls_title", "listen", "hub_d_listen"],
+	["explore_games_btn", "minigames", "hub_d_games"], ["hub_album", "album", "hub_d_album"], ["explore_map_btn", "vnmap", "hub_d_map"],
+]
+const MORE := [
+	["hub_learn", [["btn_tutor", "tutor"], ["nb_btn", "notebook"], ["jn_btn", "journal"], ["btn_vocab", "vocab"], ["gl_title", "glossary"], ["dyn_title", "dynasties"]]],
+	["hub_play", [["g2_title", "minigames2"], ["btn_order", "order"], ["pq_title", "picquiz"], ["fc_title", "factcheck"], ["cr_title", "crossroads"], ["duel_title", "duel"], ["cq_title", "classquiz"], ["hub_endless", "endless"]]],
+	["hub_discover", [["explore_people_btn", "people"], ["yl_title", "yearline"], ["td_title", "today"], ["cert_title", "certificate"]]],
 ]
 
 
 func _ready() -> void:
-	var back := str(args.get("back", "menu"))
-	var body := UI.page(self, Loc.t("hub_title"), back)
+	if args.has("back"):
+		_open = bool(args.get("more", false))  # a fresh visit starts folded
+	var body := UI.page(self, Loc.t("hub_title"), str(args.get("back", "menu")))
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	body.add_child(scroll)
 	var col := VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	col.add_theme_constant_override("separation", 6)
+	col.add_theme_constant_override("separation", 18)
 	scroll.add_child(col)
-	for sec in SECTIONS:
-		var head := UI.label(Loc.t(sec[0]), 26, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false)
-		col.add_child(head)
-		var grid := GridContainer.new()
-		grid.columns = 4
-		grid.add_theme_constant_override("h_separation", 12)
-		grid.add_theme_constant_override("v_separation", 10)
-		col.add_child(grid)
+	var main := _grid(col, 3, 24, 22)
+	for it in MAIN:
+		var cell := VBoxContainer.new()
+		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		cell.add_theme_constant_override("separation", 8)
+		var b := _go(it[0], it[1], 128)
+		b.add_theme_font_size_override("font_size", UI.fs(27))
+		cell.add_child(b)
+		cell.add_child(UI.label(Loc.t(it[2]), 18, UI.INK))
+		main.add_child(cell)
+	var more := VBoxContainer.new()
+	more.add_theme_constant_override("separation", 8)
+	for sec in MORE:
+		more.add_child(UI.label(Loc.t(sec[0]), 24, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false))
+		var grid := _grid(more, 4, 12, 10)
 		for it in sec[1]:
-			var route: String = it[1]
-			var b := UI.button(Loc.t(it[0]), func(): Fx.goto(route, {"back": "explore"}), Vector2(0, 58))
-			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			grid.add_child(b)
-		var sp := Control.new()
-		sp.custom_minimum_size = Vector2(0, 4)
-		col.add_child(sp)
+			grid.add_child(_go(it[0], it[1], 60))
+	var toggle := UI.button("", func(): pass, Vector2(320, 60))
+	toggle.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var refresh := func():
+		more.visible = _open
+		toggle.text = Loc.t("hub_less" if _open else "hub_more")
+	toggle.pressed.connect(func():
+		_open = not _open
+		refresh.call())
+	refresh.call()
+	col.add_child(toggle)
+	col.add_child(more)
+
+
+func _grid(parent: Control, columns: int, h: int, v: int) -> GridContainer:
+	var g := GridContainer.new()
+	g.columns = columns
+	g.add_theme_constant_override("h_separation", h)
+	g.add_theme_constant_override("v_separation", v)
+	parent.add_child(g)
+	return g
+
+
+func _go(label_key: String, route: String, height: float) -> Button:
+	var b := UI.button(Loc.t(label_key), func(): Fx.goto(route, {"back": "explore"}), Vector2(0, height))
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return b

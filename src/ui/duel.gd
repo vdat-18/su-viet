@@ -5,6 +5,7 @@ extends Control
 ## Merit: +PART_MERIT for each player, +WIN_MERIT more for a winner, once per duel, at most
 ## DAY_CAP per day (Save keys duel_day / duel_merit_today).
 
+const Journal := preload("res://src/core/journal.gd")
 const SRS := preload("res://src/core/srs.gd")  # only for is_vocab() / day_number(): read-only helpers
 const ROUND_CHOICES := [5, 8, 10]
 const TIMER_SECS := 20
@@ -387,6 +388,7 @@ func _award(winner: int) -> Array:
 
 
 func _finish() -> void:
+	Journal.touch("duel")
 	_clear()
 	var winner := -1
 	if _scores[0] != _scores[1]:
