@@ -574,5 +574,29 @@
  "boss_escaped": {
   "vi": "Chủ tướng tháo chạy ra biển! Hắn sẽ quay lại theo con nước sau.",
   "en": "The commander flees out to sea! He will return with the next tide."
+ },
+ "tut_move": {
+  "vi": "Bài tập 1/3: di chuyển bằng WASD hoặc phím mũi tên (cần điều khiển ảo trên điện thoại).",
+  "en": "Practice 1/3: move with WASD or arrow keys (virtual stick on phones)."
+ },
+ "tut_attack": {
+  "vi": "Bài tập 2/3: tấn công bằng chuột trái hoặc phím J (nút tấn công trên điện thoại). Còn {n} đòn.",
+  "en": "Practice 2/3: attack with left mouse or J (attack button on phones). {n} swings left."
+ },
+ "tut_dash": {
+  "vi": "Bài tập 3/3: nhấn Space để lướt. Lướt giúp né đòn trong tích tắc!",
+  "en": "Practice 3/3: press Space to dash. Dashing dodges hits for a moment!"
+ },
+ "tut_done": {
+  "vi": "Tốt lắm! Trận đánh bắt đầu. Phím Esc để tạm dừng.",
+  "en": "Well done! The battle begins. Press Esc to pause."
+ },
+ "scroll_found": {
+  "vi": "Sử liệu",
+  "en": "Record"
+ },
+ "tip_scroll": {
+  "vi": "Có cuộn sử liệu phát sáng trên bản đồ! Chạy tới nhặt để đọc một sự kiện thật và mở thẻ Sử Ký.",
+  "en": "A glowing history scroll is on the map! Run over it to read a real fact and unlock a Codex card."
  }
 }

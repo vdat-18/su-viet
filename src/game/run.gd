@@ -79,6 +79,13 @@ var bot := false
 var bot_stake := false
 var bot_passive := false
 var _bot_i := 0
+var tut := -1  # first-run controls practice: 0 move, 1 attack, 2 dash, -1 off
+var tut_move := 0.0
+var tut_atk := 0
+var tut_box: PanelContainer
+var scrolls: Array = []  # history scrolls to pick up: {p, id, t}
+var scrolls_got := 0
+var tut_lbl: Label
 
 var layer_stakes: Node2D
 var layer_units: Node2D
@@ -230,6 +237,8 @@ func _bot_move() -> Vector2:
 		if stakes_left <= 0:
 			tgt = Vector2(330, 360)
 		return (tgt - player.position).normalized()
+	if not scrolls.is_empty() and enemies.size() <= 2:
+		return (scrolls[0]["p"] - player.position).normalized()
 	var home := Vector2(330.0, 360.0)
 	var v := (home - player.position) * 0.01
 	var n := _nearest_enemy(player.position)
@@ -242,6 +251,8 @@ func _bot_move() -> Vector2:
 # ---------------------------------------------------------------- phases
 func _begin_cycle() -> void:
 	state = "play"
+	if cycle == 0 and not bot and not Save.get_v("tutorial_off", false) and not Save.d["seen"].has("tutorial_controls"):
+		tut = 0
 	boss_cycle = (cycle >= cycles)
 	if tide_mode:
 		_set_phase("prep")
@@ -249,6 +260,53 @@ func _begin_cycle() -> void:
 		_set_phase("rise")
 		_queue_wave()
 	_update_cycle_label()
+	if tut < 0:
+		_drop_scroll(Vector2.ZERO)
+
+
+# ---------------------------------------------------------------- history scrolls (learn while moving)
+func _drop_scroll(at: Vector2) -> void:
+	var taken_ids: Array = scrolls.map(func(x): return x["id"])
+	var left: Array = (ep.get("codex", []) as Array).filter(func(c): return not Save.has_codex(str(c["id"])) and not taken_ids.has(c["id"]))
+	if left.is_empty():
+		return
+	var c: Dictionary = left[randi() % left.size()]
+	var pos := at
+	if pos == Vector2.ZERO:
+		pos = Vector2(randf_range(420.0, W - 260.0), randf_range(_bank_top() + 90.0, minf(_bank_bot() - 90.0, H * 0.62)) if not land else randf_range(140.0, H * 0.62))
+	scrolls.append({"p": pos, "id": str(c["id"]), "t": 0.0})
+	if not bot and Save.mark_seen("tip_scroll"):
+		Fx.main.toast(Loc.t("tip_scroll"), UI.GREEN)
+
+
+func _update_scrolls(delta: float) -> void:
+	for sc in scrolls.duplicate():
+		sc["t"] = float(sc["t"]) + delta
+		if player.position.distance_to(sc["p"]) < player.radius + 30.0:
+			scrolls.erase(sc)
+			_read_scroll(str(sc["id"]))
+
+
+func _read_scroll(id: String) -> void:
+	var c: Dictionary = Data.codex.get(id, {})
+	if c.is_empty():
+		return
+	Save.unlock_codex(id)
+	scrolls_got += 1
+	if bot:
+		print("BOT scroll ", id)
+	run_merit += 3
+	Sfx.play("upgrade")
+	_float_text(player.position, "+3 " + Loc.t("hud_merit"), UI.GOLD)
+	var body: String = Loc.pick(c.get("body", ""))
+	var first := body.split(". ")[0]
+	if not first.ends_with("."):
+		first += "."
+	bark_pic.texture = Fx.tex("p_ong_su")
+	bark_text.text = "[b]" + Loc.t("scroll_found") + ": " + Loc.pick(c.get("title", "")) + "[/b]  " + UI.kind_badge(str(c.get("kind", "true"))) + "
+" + first
+	bark_panel.visible = true
+	bark_t = 7.0
 
 
 func _set_phase(p: String) -> void:
@@ -351,6 +409,7 @@ func _process(delta: float) -> void:
 	Save.d["play_seconds"] = float(Save.d["play_seconds"]) + delta
 	_update_phase(delta)
 	_update_player(delta)
+	_update_scrolls(delta)
 	_update_enemies(delta)
 	_update_projs(delta)
 	_update_stuck(delta)
@@ -361,7 +420,29 @@ func _process(delta: float) -> void:
 	_check_end(delta)
 
 
+func _update_tutorial(delta: float) -> void:
+	match tut:
+		0:
+			tut_move += player.vel.length() * delta
+			if tut_move > 450.0:
+				tut = 1
+				Sfx.play("upgrade")
+		1:
+			if tut_atk >= 3:
+				tut = 2
+				Sfx.play("upgrade")
+		2:
+			if dash_t > 0.0:
+				tut = -1
+				Save.mark_seen("tutorial_controls")
+				Fx.main.toast(Loc.t("tut_done"), UI.GREEN)
+				_drop_scroll(Vector2.ZERO)
+
+
 func _update_phase(delta: float) -> void:
+	if tut >= 0:
+		_update_tutorial(delta)
+		return
 	phase_t += delta
 	if tide_mode:
 		match phase:
@@ -500,6 +581,8 @@ func _update_player(delta: float) -> void:
 
 
 func _player_attack() -> void:
+	if tut == 1:
+		tut_atk += 1
 	var w: Dictionary = WEAPONS[weapon]
 	var dir := _aim_dir()
 	player.heading = lerp_angle(player.heading, dir.angle(), 0.5)
@@ -851,6 +934,8 @@ func _damage_enemy(e: Unit, dmg: float) -> void:
 
 func _kill(e: Unit) -> void:
 	kills += 1
+	if e.kind == "heavy" and randf() < 0.35:
+		_drop_scroll(e.position)
 	var m := int(round(float(e.merit) * float(mods["merit_mul"]) * (1.0 + 0.3 * heat)))
 	run_merit += m
 	Fx.hitstop(0.06 if not e.is_boss else 0.25)
@@ -1022,6 +1107,21 @@ func _draw() -> void:
 
 
 func draw_overlay(o: Node2D) -> void:
+	var sf: Font = ThemeDB.fallback_font
+	for sc in scrolls:
+		var p: Vector2 = sc["p"] + Vector2(0, sin(float(sc["t"]) * 3.0) * 6.0)
+		var glow := 0.45 + 0.3 * sin(float(sc["t"]) * 5.0)
+		o.draw_circle(p, 50.0, Color(1.0, 0.85, 0.3, glow * 0.45))
+		o.draw_arc(p, 46.0, 0.0, TAU, 40, Color(1.0, 0.9, 0.4, glow), 3.0)
+		o.draw_rect(Rect2(p + Vector2(-26, -17), Vector2(52, 34)), Color(0.96, 0.9, 0.74))
+		o.draw_rect(Rect2(p + Vector2(-26, -17), Vector2(52, 34)), Color(0.25, 0.15, 0.1), false, 2.5)
+		o.draw_rect(Rect2(p + Vector2(-33, -21), Vector2(8, 42)), Color(0.7, 0.17, 0.15))
+		o.draw_rect(Rect2(p + Vector2(25, -21), Vector2(8, 42)), Color(0.7, 0.17, 0.15))
+		for i in 3:
+			o.draw_line(p + Vector2(-17, -8 + i * 8), p + Vector2(17, -8 + i * 8), Color(0.3, 0.2, 0.15, 0.7), 2.0)
+		var lp := p + Vector2(-34, -40)
+		o.draw_string_outline(sf, lp, Loc.t("scroll_found"), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, 6, Color(0.1, 0.05, 0.02))
+		o.draw_string(sf, lp, Loc.t("scroll_found"), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, UI.GOLD)
 	for p in parts:
 		var c: Color = p["c"]
 		c.a *= 1.0 - float(p["age"]) / float(p["life"])
@@ -1094,6 +1194,14 @@ func _build_hud() -> void:
 	hud_tide.max_value = 1.0
 	hud_tide.add_theme_stylebox_override("fill", UI.box(Color("3b6fb5"), UI.INK, 8, 2, 0))
 	hud_tide.add_theme_stylebox_override("background", UI.box(Color("6b4a2a"), UI.INK, 8, 2, 0))
+	tut_box = PanelContainer.new()
+	tut_box.add_theme_stylebox_override("panel", UI.box(Color(UI.PAPER, 0.94), UI.RED, 14, 4, 16))
+	tut_box.position = Vector2(W * 0.5 - 330, H * 0.68)
+	tut_box.custom_minimum_size = Vector2(660, 0)
+	tut_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tut_lbl = UI.label("", 24, UI.INK, HORIZONTAL_ALIGNMENT_CENTER)
+	tut_box.add_child(tut_lbl)
+	tut_box.visible = false
 	hud_hint = UI.label("", 18, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
 	hud_hint.add_theme_color_override("font_outline_color", UI.INK)
 	hud_hint.add_theme_constant_override("outline_size", 6)
@@ -1102,6 +1210,7 @@ func _build_hud() -> void:
 		tb.add_child(hud_tide)
 	tb.add_child(hud_hint)
 	ui.add_child(tb)
+	ui.add_child(tut_box)
 	# boss bar
 	hud_boss_name = UI.label("", 22, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
 	hud_boss_name.position = Vector2(W * 0.5 - 300, H - 96)
@@ -1177,7 +1286,11 @@ func _update_hud() -> void:
 	if phase != _prev_phase:
 		_prev_phase = phase
 		_refresh_phase_label()
-	if tide_mode and phase == "prep":
+	tut_box.visible = tut >= 0
+	if tut >= 0:
+		tut_lbl.text = Loc.t("tut_move") if tut == 0 else (Loc.t("tut_attack").replace("{n}", str(maxi(0, 3 - tut_atk))) if tut == 1 else Loc.t("tut_dash"))
+		hud_hint.text = ""
+	elif tide_mode and phase == "prep":
 		hud_hint.text = Loc.t("hint_prep") + "  (%ds)" % int(ceil(phase_dur - phase_t))
 	elif tide_mode and phase == "rise":
 		hud_hint.text = Loc.t("hint_rise")
@@ -1197,7 +1310,9 @@ func _refresh_phase_label() -> void:
 
 
 func _update_cycle_label() -> void:
-	if boss_cycle:
+	if not tide_mode:
+		hud_cycle.text = ""  # the top label already shows "Wave n/3"
+	elif boss_cycle:
 		hud_cycle.text = Loc.t("phase_boss")
 	else:
 		hud_cycle.text = "%s %d/%d" % [Loc.t("hud_cycle"), cycle + 1, cycles]
@@ -1313,7 +1428,9 @@ func _open_quiz() -> void:
 
 func _open_upgrades() -> void:
 	var panel: Control = load("res://src/ui/upgrade_panel.gd").new()
-	var pool: Array = Data.upgrades.filter(func(u): return not taken.has(u["id"]) or u.get("repeat", false))
+	# stake/tide upgrades do nothing outside the Bach Dang 938 tide mode, so never offer them there
+	var tide_only := ["up_iron_stake", "up_tide_reader", "up_more_stakes", "up_fire_stake", "up_calm_water"]
+	var pool: Array = Data.upgrades.filter(func(u): return (not taken.has(u["id"]) or u.get("repeat", false)) and (tide_mode or not tide_only.has(u["id"])))
 	pool.shuffle()
 	panel.set("choices", pool.slice(0, 3))
 	panel.connect("picked", func(u: Dictionary):
