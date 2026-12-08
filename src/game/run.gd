@@ -1889,7 +1889,17 @@ func _build_hud() -> void:
 	tut_box.custom_minimum_size = Vector2(660, 0)
 	tut_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tut_lbl = UI.label("", 24, UI.INK, HORIZONTAL_ALIGNMENT_CENTER)
-	tut_box.add_child(tut_lbl)
+	tut_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var tut_vb := VBoxContainer.new()
+	tut_vb.add_theme_constant_override("separation", 8)
+	tut_vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tut_box.add_child(tut_vb)
+	tut_vb.add_child(tut_lbl)
+	var tut_skip := UI.button(Loc.t("tut_skip"), func():  # never trap a player in the practice
+		tut = -1
+		Save.mark_seen("tutorial_controls"), Vector2(180, 52 if hud_touchy else 44))
+	tut_skip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	tut_vb.add_child(tut_skip)
 	tut_box.visible = false
 	hud_hint = UI.label("", 18, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
 	hud_hint.add_theme_color_override("font_outline_color", UI.INK)
@@ -2040,7 +2050,8 @@ func _update_hud() -> void:
 		_refresh_phase_label()
 	tut_box.visible = tut >= 0
 	if tut >= 0:
-		tut_lbl.text = Loc.t("tut_move") if tut == 0 else (Loc.t("tut_attack").replace("{n}", str(maxi(0, 3 - tut_atk))) if tut == 1 else Loc.t("tut_dash"))
+		var sfx := "_t" if hud_touchy else ""  # touch players get touch wording, not keyboard keys
+		tut_lbl.text = Loc.t("tut_move" + sfx) if tut == 0 else (Loc.t("tut_attack" + sfx).replace("{n}", str(maxi(0, 3 - tut_atk))) if tut == 1 else Loc.t("tut_dash" + sfx))
 		hud_hint.text = ""
 	elif tide_mode and phase == "prep":
 		hud_hint.text = Loc.t("hint_prep") + "  (%ds)" % int(ceil(phase_dur - phase_t))
@@ -2133,8 +2144,29 @@ func _open_pause() -> void:
 		m.queue_free()
 		modal = null
 		state = prev))
-	vb.add_child(UI.button(Loc.t("btn_codex"), func():
-		Fx.main.toast(Loc.t("codex_in_timeline"))))
+	vb.add_child(UI.button(Loc.t("pause_restart"), func():
+		m.queue_free()
+		modal = null
+		Fx.goto("run", args)))
+	for sl in [["set_music", "music"], ["set_sfx", "sfx"]]:  # sound without leaving the battle
+		var sh := HBoxContainer.new()
+		sh.add_theme_constant_override("separation", 10)
+		var sn := UI.label(Loc.t(sl[0]), 20, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
+		sn.custom_minimum_size = Vector2(110, 0)
+		sh.add_child(sn)
+		var hs := HSlider.new()
+		hs.max_value = 1.0
+		hs.step = 0.05
+		hs.value = float(Save.get_v(sl[1], 0.5))
+		hs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		hs.custom_minimum_size = Vector2(0, 36)
+		hs.value_changed.connect(func(v):
+			Save.set_v(sl[1], v)
+			Sfx.refresh_volume())
+		sh.add_child(hs)
+		vb.add_child(sh)
+	vb.add_child(UI.button(Loc.t("pause_help"), func():
+		Fx.main.toast("%s\n%s\n%s" % [Loc.t("tut_move_t" if hud_touchy else "tut_move"), Loc.t("tut_attack_t" if hud_touchy else "tut_attack").replace("{n}", "3"), Loc.t("tut_dash_t" if hud_touchy else "tut_dash")])))
 	vb.add_child(UI.button(Loc.t("review_cards"), func(): _open_card_review(pn)))
 	if helper_avail:
 		var hb: Button = UI.button(Loc.t("helper_on") if helper else Loc.t("helper_off"), func(): pass)
@@ -2142,15 +2174,22 @@ func _open_pause() -> void:
 			helper = not helper
 			hb.text = Loc.t("helper_on") if helper else Loc.t("helper_off"))
 		vb.add_child(hb)
-	vb.add_child(UI.button(Loc.t("btn_quit_run"), func():
-		m.queue_free()
-		modal = null
-		if endless:
-			_end_run(false)  # leaving keeps the merit and the record
-		elif short:
-			Fx.goto(str(args.get("back", "menu")))
-		else:
-			Fx.goto("timeline")))
+	var quit_btn := UI.button(Loc.t("pause_quit"), func(): pass)
+	quit_btn.pressed.connect(func():
+		if quit_btn.get_meta("sure", false):
+			m.queue_free()
+			modal = null
+			if endless:
+				_end_run(false)  # leaving keeps the merit and the record
+			elif short:
+				Fx.goto(str(args.get("back", "menu")))
+			else:
+				Fx.goto("timeline")
+		else:  # first press asks, second press leaves: no silent loss of a battle
+			quit_btn.set_meta("sure", true)
+			quit_btn.text = Loc.t("pause_confirm"))
+	quit_btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vb.add_child(quit_btn)
 	pn.add_child(vb)
 	c.add_child(pn)
 	ui.add_child(m)

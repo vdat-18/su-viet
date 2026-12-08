@@ -50,7 +50,32 @@ func _ready() -> void:
 	# low-effects mode: fewer particles, no shake, no ambience (files read it: see docs; strings in transfer.json)
 	vb.add_child(_check(Transfer.text("set_low_fx"), "low_fx"))
 	vb.add_child(_check(Playtime.text("set_motion"), "motion", Callable(), true))
-	vb = _section(col, "set_sec_ai")
+	# backup first and always visible: losing progress is the one thing a player can't undo
+	var bk := _section(col, "set_sec_backup")
+	var br := HFlowContainer.new()
+	br.add_theme_constant_override("h_separation", 12)
+	br.add_theme_constant_override("v_separation", 10)
+	bk.add_child(br)
+	# progress backup / move by text code (route "transfer")
+	br.add_child(UI.button(Transfer.text("set_transfer"), func(): Fx.goto("transfer", {"back": "settings"}), Vector2(260, 52)))
+	br.add_child(UI.button(Loc.t("pf_switch_btn"), func(): Fx.goto("profiles", {"back": "settings"}), Vector2(260, 52)))
+	# accessibility: text size, dyslexia-friendly text, colour-blind marks, reduce motion
+	var acc := VBoxContainer.new()
+	var apn := UI.panel(acc)
+	apn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_child(apn)
+	Access.build_section(acc)
+	# everything below is for adults and tinkerers: folded away so a child sees a short page
+	var adv := VBoxContainer.new()
+	adv.add_theme_constant_override("separation", 16)
+	adv.visible = false
+	var adv_btn := UI.button(Loc.t("set_adv_show"), func(): pass, Vector2(0, 56))
+	adv_btn.pressed.connect(func():
+		adv.visible = not adv.visible
+		adv_btn.text = Loc.t("set_adv_hide" if adv.visible else "set_adv_show"))
+	col.add_child(adv_btn)
+	col.add_child(adv)
+	vb = _section(adv, "set_sec_ai")
 	vb.add_child(_check(Loc.t("set_ai"), "ai_enabled", func(_v): Tutor.check()))
 	var pr := HBoxContainer.new()
 	pr.add_theme_constant_override("separation", 10)
@@ -65,7 +90,7 @@ func _ready() -> void:
 		await get_tree().create_timer(1.2).timeout
 		Fx.main.toast(Loc.t("tutor_online") if Tutor.online else Loc.t("tutor_offline")), Vector2(120, 46)))
 	vb.add_child(pr)
-	vb = _section(col, "set_sec_me")
+	vb = _section(adv, "set_sec_me")
 	var nr := HBoxContainer.new()
 	nr.add_theme_constant_override("separation", 10)
 	nr.add_child(UI.label(Loc.t("set_nick"), 20, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false))
@@ -86,21 +111,12 @@ func _ready() -> void:
 	nr.add_child(ce)
 	vb.add_child(nr)
 	vb.add_child(UI.label(Loc.t("privacy_note"), 16, Color(UI.INK, 0.65)))
-	var br := HFlowContainer.new()
-	br.add_theme_constant_override("h_separation", 12)
-	br.add_theme_constant_override("v_separation", 10)
-	vb.add_child(br)
 	# deleting data lives behind the parent gate, so a child cannot wipe progress (or the time limit) by one tap
-	br.add_child(UI.button(Playtime.text("set_parent"), func(): Fx.goto("parent"), Vector2(260, 52)))
-	# progress backup / move by text code (route "transfer")
-	br.add_child(UI.button(Transfer.text("set_transfer"), func(): Fx.goto("transfer", {"back": "settings"}), Vector2(260, 52)))
-	br.add_child(UI.button(Loc.t("pf_switch_btn"), func(): Fx.goto("profiles", {"back": "settings"}), Vector2(260, 52)))
-	# accessibility: text size, dyslexia-friendly text, colour-blind marks, reduce motion
-	var acc := VBoxContainer.new()
-	var apn := UI.panel(acc)
-	apn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	col.add_child(apn)
-	Access.build_section(acc)
+	vb.add_child(UI.button(Playtime.text("set_parent"), func(): Fx.goto("parent"), Vector2(260, 52)))
+	# about: version and the content notice, out of the way of the menu
+	var ab := _section(col, "set_sec_about")
+	ab.add_child(UI.label("Sử Việt  v0.2", 20, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false))
+	ab.add_child(UI.label(Loc.t("draft_notice"), 18, Color(UI.INK, 0.85)))
 
 
 ## A titled card; returns the box to put the rows in.

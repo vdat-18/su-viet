@@ -2,6 +2,9 @@ extends Node
 ## Local save. Anonymous by design: no real name or email is ever collected.
 
 signal codex_unlocked(id: String)
+signal save_failed
+
+var failed := false
 
 const PATH := "user://save.json"  # the original save = profile 1 (see core/profiles.gd)
 const Profiles = preload("res://src/core/profiles.gd")
@@ -38,13 +41,17 @@ func load_profile(p_path: String) -> void:
 	path = p_path
 	d = _defaults()
 	_dirty = false
+	var had_lang := false
 	if FileAccess.file_exists(path):
 		var f := FileAccess.open(path, FileAccess.READ)
 		if f:
 			var p: Variant = JSON.parse_string(f.get_as_text())
 			if p is Dictionary:
+				had_lang = p.has("lang")
 				for k in p:
 					d[k] = p[k]
+	if not had_lang:  # first visit: follow the browser / OS language instead of forcing Vietnamese
+		d["lang"] = "vi" if OS.get_locale_language() in ["vi", ""] else "en"
 	Loc.lang = str(d["lang"])
 	Loc.bilingual = bool(d["bilingual"])
 
@@ -71,6 +78,17 @@ func save() -> void:
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(d, "\t"))
+		failed = false
+	elif not failed:  # tell the player once (private mode / blocked storage), not every 5 seconds
+		failed = true
+		save_failed.emit()
+
+
+## A tab that is hidden or closed on the web may never send a close request, so save when focus is lost.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_PAUSED:
+		if _dirty:
+			save()
 
 
 func has_codex(id: String) -> bool:

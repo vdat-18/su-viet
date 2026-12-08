@@ -637,6 +637,10 @@ static func page(parent: Control, title: String, back: String = "timeline", back
 	hb.add_theme_constant_override("separation", 16)
 	vb.add_child(hb)
 	hb.add_child(button("< " + Loc.t("btn_back"), func(): Fx.goto(back, back_args), Vector2(150, 48)))
+	var esc := preload("res://src/ui/esc_back.gd").new()
+	esc.back = back
+	esc.back_args = back_args
+	parent.add_child(esc)
 	var t := label(title, 38, RED, HORIZONTAL_ALIGNMENT_LEFT, false)
 	hb.add_child(t)
 	var rule := ornament_rule()

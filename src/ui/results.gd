@@ -106,10 +106,17 @@ func _ready() -> void:
 	var btns := HBoxContainer.new()
 	btns.add_theme_constant_override("separation", 10)
 	right.add_child(btns)
-	btns.add_child(UI.button(Loc.t("btn_retry"), func(): Fx.goto("run", {"episode": ep["id"]}), Vector2(170, 54)))
-	btns.add_child(UI.button(Loc.t("btn_codex"), func(): Fx.goto("codex", {"back": "timeline", "episode": ep["id"]}), Vector2(150, 54)))
-	btns.add_child(UI.button(Loc.t("btn_tutor"), func(): Fx.goto("tutor", {"back": "timeline"}), Vector2(180, 54)))
-	btns.add_child(UI.button(Loc.t("btn_timeline"), func(): Fx.goto("timeline"), Vector2(200, 54)))
+	# One obvious next step: after a win the next lesson, after a loss another try.
+	var nxt: Dictionary = Data.next_episode(str(ep["id"])) if win else {}
+	if not nxt.is_empty():
+		btns.add_child(UI.primary(UI.button(Loc.t("btn_next_ep") + " >", func(): Fx.goto("story", {"episode": str(nxt["id"]), "beats": "intro", "then": "run"}), Vector2(220, 54))))
+	var retry := UI.button(Loc.t("btn_retry"), func(): Fx.goto("run", {"episode": ep["id"]}), Vector2(150, 54))
+	btns.add_child(UI.primary(retry) if nxt.is_empty() else retry)
+	if win:
+		btns.add_child(UI.button(Loc.t("btn_codex"), func(): Fx.goto("codex", {"back": "timeline", "episode": ep["id"]}), Vector2(130, 54)))
+	else:
+		btns.add_child(UI.button(Loc.t("btn_tutor"), func(): Fx.goto("tutor", {"back": "timeline"}), Vector2(180, 54)))
+	btns.add_child(UI.button(Loc.t("btn_timeline"), func(): Fx.goto("timeline"), Vector2(170, 54)))
 
 
 ## Optional, skippable feedback for the teacher's playtest data: difficulty (3 buttons) and fun (2 buttons).

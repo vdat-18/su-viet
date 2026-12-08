@@ -153,6 +153,11 @@ func _ready() -> void:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		vb.add_child(b)
 		_buttons.append([i, b])
+	# stuck? one hint removes a wrong answer (no penalty, nobody is left staring at the screen)
+	if _buttons.size() > 2:
+		_hint = UI.button(Loc.t("q_hint"), _use_hint, Vector2(160, 46))
+		_hint.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		vb.add_child(_hint)
 	_fb = UI.rich("", 21)
 	_fb.visible = false
 	vb.add_child(_fb)
@@ -166,6 +171,43 @@ func _ready() -> void:
 		closed.connect(Sfx.stop_voice)
 	if _speaker and bool(Save.get_v("read_aloud", false)) and bool(Save.get_v("voice", true)):
 		read_aloud.call_deferred()
+
+
+var _hint: Button
+
+
+func _use_hint() -> void:
+	if _done:
+		return
+	var wrong: Array = _buttons.filter(func(p): return p[0] != int(question.get("answer", 0)) and not (p[1] as Button).disabled)
+	if wrong.size() > 1:  # always leave at least one wrong choice so it is still a question
+		var b: Button = (wrong[randi() % wrong.size()] as Array)[1]
+		b.disabled = true
+		b.modulate.a = 0.45
+	_hint.disabled = true
+
+
+## Keys 1-4 / A-D answer, Enter or Space continues.
+func _unhandled_key_input(event: InputEvent) -> void:
+	var k := event as InputEventKey
+	if k == null or not k.pressed or k.echo:
+		return
+	if _done:
+		if _next and _next.visible and (k.keycode == KEY_ENTER or k.keycode == KEY_KP_ENTER or k.keycode == KEY_SPACE):
+			get_viewport().set_input_as_handled()
+			closed.emit()
+		return
+	var slot := -1
+	if k.keycode >= KEY_1 and k.keycode <= KEY_4:
+		slot = k.keycode - KEY_1
+	elif k.keycode >= KEY_A and k.keycode <= KEY_D:
+		slot = k.keycode - KEY_A
+	if slot >= 0 and slot < _order.size():
+		var idx: int = _order[slot]
+		for p in _buttons:
+			if p[0] == idx and not (p[1] as Button).disabled:
+				get_viewport().set_input_as_handled()
+				_pick(idx)
 
 
 func _exit_tree() -> void:
@@ -191,6 +233,8 @@ func _pick(i: int) -> void:
 	if _done:
 		return
 	_done = true
+	if _hint:
+		_hint.visible = false
 	if _speaker:
 		Sfx.stop_voice()  # the child has answered; let them read the explanation in peace
 		_speaker.disabled = true

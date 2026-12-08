@@ -281,6 +281,8 @@ func _finish() -> void:
 			Fx.goto("run", {"episode": _ep_id})
 		"results":
 			Fx.goto("results", args.get("results", {}))
+		"play_next":  # after the prologue: straight into the first unfinished episode
+			Fx.goto("story", {"episode": str(Data.next_episode()["id"]), "beats": "intro", "then": "run"})
 		"watch":  # story-only mode: intro, then outro, no battle
 			Fx.goto("story", {"episode": _ep_id, "beats": "outro", "then": "watched"})
 		"watched":

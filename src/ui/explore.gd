@@ -13,8 +13,9 @@ const MAIN := [
 ]
 const MORE := [
 	["hub_learn", [["btn_tutor", "tutor"], ["nb_btn", "notebook"], ["jn_btn", "journal"], ["btn_vocab", "vocab"], ["gl_title", "glossary"], ["dyn_title", "dynasties"], ["tc_title", "tactics_codex"], ["fl_title", "flashcards"]]],
-	["hub_play", [["g2_title", "minigames2"], ["btn_order", "order"], ["pq_title", "picquiz"], ["fc_title", "factcheck"], ["so_title", "sorter"], ["cw_title", "crossword"], ["wh_title", "whoami"], ["mm_title", "memory"], ["bz_title", "blitz"], ["cr_title", "crossroads"], ["duel_title", "duel"], ["cq_title", "classquiz"], ["hub_endless", "endless"]]],
+	["hub_play", [["daily_btn", "daily"], ["g2_title", "minigames2"], ["btn_order", "order"], ["pq_title", "picquiz"], ["fc_title", "factcheck"], ["so_title", "sorter"], ["cw_title", "crossword"], ["wh_title", "whoami"], ["mm_title", "memory"], ["bz_title", "blitz"], ["cr_title", "crossroads"], ["duel_title", "duel"], ["cq_title", "classquiz"], ["hub_endless", "endless"]]],
 	["hub_discover", [["explore_people_btn", "people"], ["yl_title", "yearline"], ["td_title", "today"], ["cmp_title", "compare"], ["st_title", "stats"], ["cert_title", "certificate"]]],
+	["hub_adults", [["cl_join_btn", "classroom"], ["btn_teacher", "teacher"]]],
 ]
 
 
@@ -70,7 +71,11 @@ func _grid(parent: Control, columns: int, h: int, v: int) -> GridContainer:
 
 
 func _go(label_key: String, route: String, height: float) -> Button:
-	var b := UI.button(Loc.t(label_key), func(): Fx.goto(route, {"back": "explore"}), Vector2(0, height))
+	var b := UI.button(Loc.t(label_key), func():
+		var a := {"back": "explore"}
+		if route == "classroom":
+			a["mode"] = "class" if Save.in_class() else "join"
+		Fx.goto(route, a), Vector2(0, height))
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return b

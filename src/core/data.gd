@@ -74,3 +74,18 @@ func is_unlocked(ep: Dictionary) -> bool:
 	if i <= 0:
 		return true
 	return Save.episode_done(episodes[i - 1]["id"])
+
+
+## The episode a player should do next: first one not finished yet (the last one when all are done).
+## `after` (an episode id) asks for the one following it instead.
+func next_episode(after: String = "") -> Dictionary:
+	var start := 0
+	if after != "":
+		for i in episodes.size():
+			if episodes[i]["id"] == after:
+				start = i + 1
+				break
+	for i in range(start, episodes.size()):
+		if not Save.episode_done(str(episodes[i]["id"])):
+			return episodes[i]
+	return episodes[episodes.size() - 1] if after == "" else {}

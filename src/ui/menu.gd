@@ -53,21 +53,25 @@ func _ready() -> void:
 	rk.add_theme_constant_override("outline_size", 6)
 	left.add_child(rk)
 	var has_progress: bool = (Save.get_v("done") as Dictionary).size() > 0 or Save.get_v("runs", 0) > 0
-	left.add_child(UI.primary(UI.button(Loc.t("btn_continue") if has_progress else Loc.t("btn_play"), _play, Vector2(0, 62))))
-	left.add_child(UI.button(Loc.t("btn_timeline"), func(): Fx.goto("timeline"), Vector2(0, 56)))
-	left.add_child(UI.button(Loc.t("daily_btn"), func(): Fx.goto("daily", {"back": "menu"}), Vector2(0, 56)))
-	left.add_child(UI.button(Loc.t("hub_btn"), func(): Fx.goto("explore", {"back": "menu"}), Vector2(0, 56)))
+	# One obvious thing to press; the rest is quieter. Teacher / class tools live under Explore > For adults.
+	var play := UI.primary(UI.button(Loc.t("btn_continue") if has_progress else Loc.t("btn_play"), _play, Vector2(0, 84)))
+	play.add_theme_font_size_override("font_size", UI.fs(34))
+	left.add_child(play)
+	if has_progress:
+		var nx := Data.next_episode()
+		left.add_child(UI.label(Loc.t("menu_next") % Loc.pick(nx.get("title", "")), 20, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false))
 	var gap := Control.new()
-	gap.custom_minimum_size = Vector2(0, 14)
+	gap.custom_minimum_size = Vector2(0, 10)
 	left.add_child(gap)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
-	var bs := UI.button(Loc.t("btn_settings"), func(): Fx.goto("settings", {"back": "menu"}))
-	var bt := UI.button(Loc.t("btn_teacher"), func(): Fx.goto("teacher"))
-	for b in [bs, bt]:
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(b)
 	left.add_child(row)
+	for it in [[Loc.t("menu_pick"), func(): Fx.goto("timeline")], [Loc.t("hub_btn"), func(): Fx.goto("explore", {"back": "menu"})], [Loc.t("btn_settings"), func(): Fx.goto("settings", {"back": "menu"})]]:
+		var b := UI.button(it[0], it[1], Vector2(0, 60))
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.add_theme_font_size_override("font_size", UI.fs(22))
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		row.add_child(b)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	root.add_child(spacer)
@@ -85,32 +89,24 @@ func _ready() -> void:
 			b.disabled = true
 		lang_row.add_child(b)
 	right.add_child(lang_row)
-	# Classroom is the main use: a big, easy-to-find button. In a lesson it shows the lesson code.
-	var in_class := Save.in_class()
-	var join := UI.button(("%s: %s" % [Loc.t("cl_class_btn"), Save.get_v("class_lesson", "")]) if in_class else Loc.t("cl_join_btn"),
-		func(): Fx.goto("classroom", {"mode": "class" if in_class else "join"}), Vector2(330, 76))
-	join.add_theme_font_size_override("font_size", UI.fs(28))
-	join.add_theme_stylebox_override("normal", UI.box(UI.GOLD, UI.INK, 14, 4, 16))
-	join.add_theme_stylebox_override("hover", UI.box(UI.GOLD.lightened(0.15), UI.RED, 14, 4, 16))
-	join.add_theme_stylebox_override("pressed", UI.box(UI.GOLD.darkened(0.1), UI.RED, 14, 4, 16))
-	join.add_theme_color_override("font_pressed_color", UI.INK)  # theme's paper-white text is unreadable on gold
-	right.add_child(join)
+	if Save.in_class():  # a pupil who joined a lesson still gets a way back to it
+		right.add_child(UI.button("%s: %s" % [Loc.t("cl_class_btn"), Save.get_v("class_lesson", "")], func(): Fx.goto("classroom", {"mode": "class"}), Vector2(330, 56)))
+	if DisplayServer.get_name() != "headless" and OS.has_feature("web"):  # fullscreen is the single biggest help on a small browser tab
+		right.add_child(UI.button("⛶ " + Loc.t("menu_full"), _fullscreen, Vector2(330, 52)))
 	_home_cards(right)
-	var foot := UI.label(Loc.t("draft_notice"), 16, UI.PAPER)
-	foot.add_theme_color_override("font_outline_color", UI.INK)
-	foot.add_theme_constant_override("outline_size", 6)
-	foot.custom_minimum_size = Vector2(300, 0)
-	right.add_child(foot)
-	var ver := UI.label("v0.2 - Godot 4.7", 14, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
-	ver.position = Vector2(1120, 694)
-	add_child(ver)
 
 
+func _fullscreen() -> void:
+	var full := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if full else DisplayServer.WINDOW_MODE_FULLSCREEN)
+
+
+## One press = into the next lesson. First time: a short prologue (skippable), then lesson 1.
 func _play() -> void:
 	if Save.mark_seen("prologue"):
-		Fx.goto("story", {"beats": "prologue", "then": "timeline"})
+		Fx.goto("story", {"beats": "prologue", "then": "play_next"})
 	else:
-		Fx.goto("timeline")
+		Fx.goto("story", {"episode": str(Data.next_episode()["id"]), "beats": "intro", "then": "run"})
 
 
 ## Today-in-history banner (only when today has an event) and the "today's tip" card with the streak.

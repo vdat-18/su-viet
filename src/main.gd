@@ -96,6 +96,7 @@ func _ready() -> void:
 	Save.codex_unlocked.connect(func(id):
 		var c: Dictionary = Data.codex.get(id, {})
 		toast(Loc.t("new_card") + ": " + Loc.pick(c.get("title", id)), UI.GOLD))
+	Save.save_failed.connect(func(): toast(Loc.t("save_failed"), UI.RED))
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="):
 			for n in a.substr(8).split(","):
