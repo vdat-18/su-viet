@@ -35,6 +35,8 @@ func _ready() -> void:
 	vb.add_child(_check(Loc.t("set_shake"), "shake"))
 	vb.add_child(_check(Loc.t("set_assist"), "assist"))
 	vb.add_child(_check(Loc.t("set_auto_attack"), "auto_attack"))
+	vb.add_child(_check(Loc.pick({"vi": "Chữ lớn (dễ đọc hơn)", "en": "Large text (easier to read)"}), "big_text",
+		func(_v): Fx.goto("settings", args)))
 	vb.add_child(_check(Loc.t("set_touch"), "touch"))
 	vb.add_child(_check(Loc.t("set_ai"), "ai_enabled", func(_v): Tutor.check()))
 	var pr := HBoxContainer.new()
@@ -80,7 +82,7 @@ func _check(text: String, key: String, extra: Callable = Callable()) -> CheckBut
 	var c := CheckButton.new()
 	c.text = text
 	c.button_pressed = bool(Save.get_v(key, false))
-	c.add_theme_font_size_override("font_size", 22)
+	c.add_theme_font_size_override("font_size", UI.fs(22))
 	c.toggled.connect(func(v):
 		Save.set_v(key, v)
 		if extra.is_valid():

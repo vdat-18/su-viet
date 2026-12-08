@@ -57,7 +57,8 @@
    "escort": {
     "light": 2
    }
-  }
+  },
+  "rule": "line"
  },
  "intro": [
   {
@@ -191,16 +192,16 @@
  ],
  "tips": [
   {
-   "vi": "Đặt lính cầm giáo ở hàng đầu bờ sông, cung thủ phía sau để bắn qua đầu.",
-   "en": "Put spear soldiers at the front of the riverbank and archers behind to shoot over them."
+   "vi": "Quân Tống từ bờ bắc tìm cách vượt sông sang bờ nam. Hãy chặn thuyền địch trước khi chúng chạm lũy tre phía dưới.",
+   "en": "The Song army tries to cross from the north bank to the south bank. Stop the enemy boats before they reach the bamboo rampart at the bottom."
   },
   {
-   "vi": "Hạ cung thủ địch trước, vì chúng bắn sang bờ ta rất đau.",
-   "en": "Take out enemy archers first, since they hurt badly across the water."
+   "vi": "Thuyền lớn làm phòng tuyến hư hại nặng hơn thuyền nhỏ. Hãy ưu tiên chặn thuyền lớn.",
+   "en": "Big boats damage the line more than small ones. Stop the big boats first."
   },
   {
-   "vi": "Khi tướng Quách Quỳ xuất hiện, đừng đuổi theo một mình. Hãy giữ đội hình rồi mới tấn công.",
-   "en": "When Guo Kui appears, do not chase alone. Keep your formation and then attack."
+   "vi": "Cung thủ địch không vượt sông mà đứng bắn. Lướt (Space) để né tên rồi quay lại giữ lũy.",
+   "en": "Enemy archers do not cross; they stand and shoot. Dash (Space) to dodge, then return to guard the rampart."
   }
  ],
  "barks": {

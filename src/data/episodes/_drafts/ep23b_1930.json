@@ -1,0 +1,775 @@
+{
+ "id": "ep23b_1930",
+ "status": "draft",
+ "era": {
+  "vi": "Thời Nguyễn và Pháp thuộc",
+  "en": "The Nguyen Dynasty and French Rule"
+ },
+ "year": {
+  "vi": "1930 – 1931",
+  "en": "1930 - 1931"
+ },
+ "title": {
+  "vi": "Ngọn lửa năm 1930",
+  "en": "The Flame of 1930"
+ },
+ "blurb": {
+  "vi": "Đầu năm 1930, Nguyễn Ái Quốc chủ trì hội nghị thành lập Đảng Cộng sản Việt Nam. Tháng 2/1930, khởi nghĩa Yên Bái của Việt Nam Quốc dân Đảng nổ ra. Trong hai năm 1930 – 1931, phong trào Xô viết Nghệ Tĩnh lên cao rồi bị đàn áp. Màn chơi là một phép ẩn dụ: bạn giữ bếp lửa sân đình qua trận mưa giông, không phải một trận đánh có thật.",
+  "en": "In early 1930 Nguyen Ai Quoc chaired the conference that founded the Communist Party of Viet Nam. In February 1930 the Yen Bai uprising of the Vietnamese Nationalist Party broke out. In 1930 - 1931 the Nghe-Tinh Soviets movement rose high and was then suppressed. The level is a gameplay abstraction: you guard a fire in a village yard through a rainstorm, it is not a real battle."
+ },
+ "objective": {
+  "vi": "Giữ bếp lửa sân đình cháy qua trận mưa giông!",
+  "en": "Keep the village fire burning through the rainstorm!"
+ },
+ "art": {
+  "bg": "ep23b_1930_bg",
+  "card": "ep23b_1930_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "defend",
+  "modifier": "none",
+  "faction_color": "#5f7388",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 0,
+    "heavy": 0
+   },
+   {
+    "light": 3,
+    "archer": 2,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Trận mưa giông lớn",
+    "en": "The great rainstorm"
+   },
+   "hp": 500,
+   "escort": {
+    "light": 2
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep23b_1930_b1",
+   "who": "ong_su",
+   "unlock": [
+    "c23b_nguyenaiquoc"
+   ],
+   "text": {
+    "vi": "Cuối những năm 1920, ở Việt Nam xuất hiện ba tổ chức cộng sản hoạt động riêng rẽ. Đầu năm 1930, Nguyễn Ái Quốc triệu tập và chủ trì một hội nghị bí mật ở Cửu Long, Hương Cảng (Hồng Kông) để hợp nhất các tổ chức ấy.",
+    "en": "In the late 1920s three separate communist organisations appeared in Viet Nam. In early 1930 Nguyen Ai Quoc called and chaired a secret conference in Kowloon, Hong Kong, to unite them."
+   }
+  },
+  {
+   "art": "ep23b_1930_b2",
+   "who": "ong_su",
+   "unlock": [
+    "c23b_founding"
+   ],
+   "text": {
+    "vi": "Hội nghị quyết định lập một đảng duy nhất, lấy tên là Đảng Cộng sản Việt Nam. Hội nghị thông qua Chính cương vắn tắt và Sách lược vắn tắt do Nguyễn Ái Quốc soạn.",
+    "en": "The conference decided to form a single party named the Communist Party of Viet Nam. It adopted the Brief Political Platform and the Brief Strategy drafted by Nguyen Ai Quoc."
+   }
+  },
+  {
+   "art": "ep23b_1930_b3",
+   "who": "minh",
+   "text": {
+    "vi": "Ông ơi, hội nghị họp nhiều ngày, vậy sao ngày kỷ niệm lại là mồng 3 tháng 2 ạ?",
+    "en": "Grandfather, the conference lasted many days, so why is the anniversary on 3 February?"
+   }
+  },
+  {
+   "art": "ep23b_1930_b4",
+   "who": "ong_su",
+   "unlock": [
+    "c23b_date"
+   ],
+   "text": {
+    "vi": "Câu hỏi hay! Tài liệu ghi các đại biểu bắt đầu họp từ ngày 6/1 và về nước ngày 8/2/1930. Đến năm 1960, Đại hội lần thứ III của Đảng quyết định lấy ngày 3/2 làm ngày kỷ niệm thành lập Đảng.",
+    "en": "Good question! Documents say the delegates began meeting on 6 January and went home on 8 February 1930. In 1960 the Party's Third Congress decided to mark 3 February as the founding anniversary."
+   }
+  },
+  {
+   "art": "ep23b_1930_b5",
+   "who": "ong_su",
+   "unlock": [
+    "c23b_nguyenthaihoc",
+    "c23b_yenbai"
+   ],
+   "text": {
+    "vi": "Cũng đầu năm 1930, ở Bắc Kỳ, Việt Nam Quốc dân Đảng do Nguyễn Thái Học lãnh đạo quyết định khởi nghĩa. Đêm 9 rạng sáng 10/2/1930, binh lính người Việt trong quân đội Pháp cùng các đảng viên nổi dậy ở Yên Bái và một số nơi khác.",
+    "en": "Also in early 1930, in Tonkin, the Vietnamese Nationalist Party led by Nguyen Thai Hoc decided to rise up. On the night of 9-10 February 1930, Vietnamese soldiers in the French colonial army and party members rose at Yen Bai and several other places."
+   }
+  },
+  {
+   "art": "ep23b_1930_b6",
+   "who": "ong_su",
+   "unlock": [
+    "c23b_saying"
+   ],
+   "text": {
+    "vi": "Cuộc khởi nghĩa thất bại sau ít ngày. Ngày 17/6/1930, Nguyễn Thái Học cùng 12 đồng chí bị thực dân Pháp xử tử ở Yên Bái. Ngày nay ông được nhớ đến như một người yêu nước.",
+    "en": "The uprising failed within days. On 17 June 1930 Nguyen Thai Hoc and 12 comrades were executed by the French colonial authorities at Yen Bai. Today he is remembered as a patriot."
+   }
+  },
+  {
+   "art": "ep23b_1930_b7",
+   "who": "ong_su",
+   "unlock": [
+    "c23b_nghetinh"
+   ],
+   "text": {
+    "vi": "Ngày 1/5/1930, công nhân và nông dân vùng Vinh – Bến Thủy biểu tình nhân Ngày Quốc tế Lao động. Từ đó phong trào đấu tranh lan rộng ở hai tỉnh Nghệ An và Hà Tĩnh.",
+    "en": "On 1 May 1930 workers and peasants around Vinh - Ben Thuy demonstrated on International Workers' Day. From then on the movement spread across the two provinces of Nghe An and Ha Tinh."
+   }
+  },
+  {
+   "art": "ep23b_1930_b8",
+   "who": "minh",
+   "unlock": [
+    "c23b_beplua_fiction"
+   ],
+   "text": {
+    "vi": "Cháu sẽ giữ bếp lửa giữa sân đình để bà con ngồi học chữ và sưởi ấm. Nhưng mây đen kéo tới rồi ông ơi!",
+    "en": "I will look after the fire in the village yard so people can sit, learn to read and keep warm. But dark clouds are coming, Grandfather!"
+   }
+  },
+  {
+   "art": "ep23b_1930_b9",
+   "who": "ong_su",
+   "text": {
+    "vi": "Nhiệm vụ của em: giữ bếp lửa sân đình cháy qua trận mưa giông. Đây là phép ẩn dụ của trò chơi, không phải một trận đánh có thật!",
+    "en": "Your mission: keep the village fire burning through the rainstorm. This is a metaphor in the game, not a real battle!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep23b_1930_b10",
+   "who": "ong_su",
+   "unlock": [
+    "c23b_xoviet"
+   ],
+   "text": {
+    "vi": "Từ tháng 9/1930, ở nhiều làng xã Nghệ An và Hà Tĩnh, bộ máy cai trị cũ tan rã. Nông dân lập chính quyền kiểu mới gọi là Xô viết: chia ruộng đất công cho người nghèo, bỏ một số thứ thuế, mở lớp dạy chữ Quốc ngữ.",
+    "en": "From September 1930 the old local administration broke down in many villages of Nghe An and Ha Tinh. Peasants set up a new kind of village government called soviets: they shared communal land with the poor, ended some taxes and opened classes to teach reading and writing."
+   }
+  },
+  {
+   "art": "ep23b_1930_b11",
+   "who": "ong_su",
+   "text": {
+    "vi": "Ngày 12/9/1930, hàng nghìn nông dân Hưng Nguyên đi biểu tình. Thực dân Pháp cho máy bay ném bom, làm rất nhiều người thiệt mạng. Ngày 12/9 nay là ngày kỷ niệm Xô viết Nghệ Tĩnh.",
+    "en": "On 12 September 1930 thousands of peasants from Hung Nguyen marched in a demonstration. The French colonial authorities sent aircraft to bomb them, and very many people died. 12 September is now the day of remembrance of the Nghe-Tinh Soviets."
+   }
+  },
+  {
+   "art": "ep23b_1930_b12",
+   "who": "ong_su",
+   "text": {
+    "vi": "Thực dân Pháp đưa thêm quân, lập nhiều đồn và bắt giam rất nhiều người. Trong năm 1931, các Xô viết lần lượt tan rã và phong trào tạm lắng xuống.",
+    "en": "The French colonial authorities brought in more troops, built many posts and jailed very many people. During 1931 the soviets broke up one after another and the movement died down for a time."
+   }
+  },
+  {
+   "art": "ep23b_1930_b13",
+   "who": "ong_su",
+   "unlock": [
+    "c23b_lessons"
+   ],
+   "text": {
+    "vi": "Phong trào bị đàn áp nhưng để lại nhiều bài học, nhất là bài học công nhân và nông dân đoàn kết với nhau. Sách sử Việt Nam thường gọi đây là cuộc tập dượt đầu tiên cho Cách mạng tháng Tám năm 1945. Trang sau sẽ kể tiếp!",
+    "en": "The movement was suppressed, but it left many lessons, above all that workers and peasants can stand together. Vietnamese history books often call it the first rehearsal for the August Revolution of 1945. The next page continues the story!"
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Đầu năm 1930, Nguyễn Ái Quốc chủ trì hội nghị ở Cửu Long (Hồng Kông), hợp nhất các tổ chức cộng sản thành Đảng Cộng sản Việt Nam; ngày kỷ niệm là 3/2.",
+   "en": "In early 1930 Nguyen Ai Quoc chaired a conference in Kowloon (Hong Kong) that united the communist organisations into the Communist Party of Viet Nam; the anniversary is 3 February."
+  },
+  {
+   "vi": "Đêm 9 rạng 10/2/1930, khởi nghĩa Yên Bái của Việt Nam Quốc dân Đảng nổ ra rồi thất bại; ngày 17/6/1930 Nguyễn Thái Học và 12 đồng chí bị xử tử.",
+   "en": "On the night of 9-10 February 1930 the Yen Bai uprising of the Vietnamese Nationalist Party broke out and failed; on 17 June 1930 Nguyen Thai Hoc and 12 comrades were executed."
+  },
+  {
+   "vi": "Phong trào Xô viết Nghệ Tĩnh (1930 – 1931) lên cao từ tháng 9/1930, bị đàn áp trong năm 1931 nhưng để lại bài học cho các cuộc đấu tranh sau này.",
+   "en": "The Nghe-Tinh Soviets movement (1930 - 1931) peaked from September 1930 and was suppressed during 1931, but it left lessons for later struggles."
+  },
+  {
+   "vi": "Bếp lửa sân đình, những đợt mưa và trận mưa giông lớn trong màn chơi là hư cấu; đó là phép ẩn dụ, không phải một trận đánh có thật. Lời thoại của Minh cũng là hư cấu.",
+   "en": "The village fire, the bursts of rain and the great rainstorm in the level are fiction; they are a metaphor, not a real battle. Minh's lines are fiction too."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Bếp lửa ở giữa sân, hãy đứng gần để che mưa cho nó.",
+   "en": "The fire is in the middle of the yard, stay close to shelter it from the rain."
+  },
+  {
+   "vi": "Dọn các đợt mưa nhỏ trước, rồi mới đối mặt trận mưa giông lớn.",
+   "en": "Clear the small bursts of rain first, then face the great rainstorm."
+  },
+  {
+   "vi": "Đừng đi quá xa bếp lửa, hãy luôn quay về giữ lửa.",
+   "en": "Do not wander too far from the fire, keep coming back to tend it."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "minh",
+    "name": {
+     "vi": "Minh",
+     "en": "Minh"
+    },
+    "text": {
+     "vi": "Mưa tới rồi! Che bếp lửa lại!",
+     "en": "The rain is here! Shelter the fire!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Trận mưa giông lớn đã tới. Bình tĩnh, giữ cho lửa đừng tắt!",
+     "en": "The great rainstorm has arrived. Stay calm and do not let the fire go out!"
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "minh",
+    "name": {
+     "vi": "Minh",
+     "en": "Minh"
+    },
+    "text": {
+     "vi": "Lửa vẫn còn đỏ! Cố thêm chút nữa!",
+     "en": "The fire is still glowing! A little longer!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Mưa tạnh rồi, than vẫn hồng. Cảm ơn em!",
+     "en": "The rain has stopped and the embers still glow. Thank you!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Trận mưa đã qua, bếp lửa vẫn còn than hồng.",
+    "en": "The storm has passed and the embers of the fire still glow."
+   },
+   "codex": "c23b_lessons"
+  }
+ },
+ "codex": [
+  {
+   "id": "c23b_founding",
+   "kind": "true",
+   "title": {
+    "vi": "Hội nghị thành lập Đảng",
+    "en": "The founding conference"
+   },
+   "body": {
+    "vi": "Đầu năm 1930, tại Cửu Long, Hương Cảng (Hồng Kông), hội nghị hợp nhất các tổ chức cộng sản lập ra Đảng Cộng sản Việt Nam, thông qua Chính cương vắn tắt và Sách lược vắn tắt. Tháng 10/1930, Đảng đổi tên thành Đảng Cộng sản Đông Dương, Tổng Bí thư đầu tiên là Trần Phú.",
+    "en": "In early 1930, in Kowloon, Hong Kong, a conference united the communist organisations into the Communist Party of Viet Nam and adopted a Brief Political Platform and a Brief Strategy. In October 1930 the party was renamed the Indochinese Communist Party; its first General Secretary was Tran Phu."
+   },
+   "source": "Wikipedia tiếng Việt: Hội nghị thành lập Đảng Cộng sản Việt Nam; special.nhandan.vn (Bác Hồ với Hội nghị thành lập Đảng và các Đại hội của Đảng); tóm tắt SGK Lịch sử trên loigiaihay.com; Wikipedia: Indochinese Communist Party",
+   "vocab": [
+    {
+     "en": "to found",
+     "vi": "thành lập"
+    },
+    {
+     "en": "conference",
+     "vi": "hội nghị"
+    }
+   ]
+  },
+  {
+   "id": "c23b_date",
+   "kind": "legend",
+   "title": {
+    "vi": "Vì sao là ngày 3/2?",
+    "en": "Why 3 February?"
+   },
+   "body": {
+    "vi": "Hội nghị họp nhiều ngày. Tài liệu ghi các đại biểu họp từ 6/1 và về nước ngày 8/2/1930; có sách viết hội nghị kết thúc ngày 7/2. Năm 1960, Đại hội III của Đảng quyết định lấy ngày 3/2 làm ngày kỷ niệm. Ngôi nhà họp ở Cửu Long cũng chưa được xác định chắc chắn.",
+    "en": "The conference lasted many days. Documents say the delegates met from 6 January and went home on 8 February 1930; some books end the conference on 7 February. In 1960 the Party's Third Congress chose 3 February as the anniversary. The exact house in Kowloon is also not known for certain."
+   },
+   "source": "Wikipedia tiếng Việt: Hội nghị thành lập ĐCSVN (6/1 – 7/2); tóm tắt SGK Lịch sử trên loigiaihay.com (6/1 – 8/2; Đại hội III chọn ngày 3/2); moit.gov.vn (Hành trình xác định nơi thành lập Đảng); special.nhandan.vn",
+   "vocab": [
+    {
+     "en": "anniversary",
+     "vi": "ngày kỷ niệm"
+    },
+    {
+     "en": "delegate",
+     "vi": "đại biểu"
+    }
+   ]
+  },
+  {
+   "id": "c23b_nguyenaiquoc",
+   "kind": "true",
+   "title": {
+    "vi": "Nguyễn Ái Quốc ở hội nghị",
+    "en": "Nguyen Ai Quoc at the conference"
+   },
+   "body": {
+    "vi": "Nguyễn Ái Quốc là tên hoạt động của người thanh niên rời bến Nhà Rồng năm 1911, sau này là Chủ tịch Hồ Chí Minh. Ông chủ trì hội nghị với tư cách phái viên của Quốc tế Cộng sản. Dự họp có hai đại biểu Đông Dương Cộng sản Đảng và hai đại biểu An Nam Cộng sản Đảng. Đông Dương Cộng sản Liên đoàn gia nhập ngày 24/2/1930.",
+    "en": "Nguyen Ai Quoc was the name then used by the young man who left Nha Rong wharf in 1911, later President Ho Chi Minh. He chaired the conference as an envoy of the Communist International. Two delegates of the Communist Party of Indochina and two of the Communist Party of Annam attended. The third group, the Indochinese Communist League, joined on 24 February 1930."
+   },
+   "source": "Wikipedia tiếng Việt: Hội nghị thành lập Đảng Cộng sản Việt Nam; special.nhandan.vn (Bác Hồ với Hội nghị thành lập Đảng); tóm tắt SGK Lịch sử trên loigiaihay.com",
+   "vocab": [
+    {
+     "en": "to chair (a meeting)",
+     "vi": "chủ trì"
+    },
+    {
+     "en": "to unite",
+     "vi": "hợp nhất, thống nhất"
+    }
+   ]
+  },
+  {
+   "id": "c23b_nguyenthaihoc",
+   "kind": "true",
+   "title": {
+    "vi": "Nguyễn Thái Học và Việt Nam Quốc dân Đảng",
+    "en": "Nguyen Thai Hoc and the Vietnamese Nationalist Party"
+   },
+   "body": {
+    "vi": "Việt Nam Quốc dân Đảng thành lập ngày 25/12/1927 ở Hà Nội, do Nguyễn Thái Học (sinh năm 1902) đứng đầu, nhằm đánh đổ ách cai trị của thực dân Pháp. Sau khởi nghĩa Yên Bái, ông bị bắt. Ngày 17/6/1930, ông bị xử tử ở Yên Bái cùng 12 đồng chí.",
+    "en": "The Vietnamese Nationalist Party (Viet Nam Quoc Dan Dang) was founded on 25 December 1927 in Hanoi, led by Nguyen Thai Hoc (born 1902), with the aim of ending French colonial rule. After the Yen Bai uprising he was captured. On 17 June 1930 he was executed at Yen Bai with 12 comrades."
+   },
+   "source": "Wikipedia: Nguyễn Thái Học (tiếng Việt và tiếng Anh); Wikipedia tiếng Việt: Việt Nam Quốc dân Đảng; baolaocai.vn (95 năm khởi nghĩa Yên Bái)",
+   "vocab": [
+    {
+     "en": "leader",
+     "vi": "người lãnh đạo"
+    },
+    {
+     "en": "colonial rule",
+     "vi": "ách cai trị thực dân"
+    }
+   ]
+  },
+  {
+   "id": "c23b_yenbai",
+   "kind": "true",
+   "title": {
+    "vi": "Khởi nghĩa Yên Bái",
+    "en": "The Yen Bai uprising"
+   },
+   "body": {
+    "vi": "Đêm 9 rạng sáng 10/2/1930, binh lính người Việt trong quân đội Pháp cùng đảng viên Việt Nam Quốc dân Đảng nổi dậy ở Yên Bái. Một số nơi khác như Hưng Hóa, Lâm Thao, Vĩnh Bảo, Phụ Dực cũng nổi dậy. Lực lượng ít, thiếu vũ khí nên cuộc khởi nghĩa thất bại sau ít ngày.",
+    "en": "On the night of 9-10 February 1930, Vietnamese soldiers in the French colonial army and members of the Vietnamese Nationalist Party rose up at Yen Bai. Other places such as Hung Hoa, Lam Thao, Vinh Bao and Phu Duc also rose. With few people and few weapons, the uprising failed within days."
+   },
+   "source": "Wikipedia: Yên Bái mutiny; Wikipedia tiếng Việt: Khởi nghĩa Yên Bái; baolaocai.vn (95 năm khởi nghĩa Yên Bái)",
+   "vocab": [
+    {
+     "en": "uprising",
+     "vi": "cuộc khởi nghĩa"
+    },
+    {
+     "en": "soldier",
+     "vi": "người lính"
+    }
+   ]
+  },
+  {
+   "id": "c23b_saying",
+   "kind": "legend",
+   "title": {
+    "vi": "'Không thành công cũng thành nhân'",
+    "en": "A saying linked to Yen Bai"
+   },
+   "body": {
+    "vi": "Câu 'Không thành công cũng thành nhân' thường được gắn với Nguyễn Thái Học và khởi nghĩa Yên Bái, ý nói dù không thắng vẫn thành người xứng đáng. Sách báo chép lời hơi khác nhau ('thì' hoặc 'cũng') và không thống nhất câu được nói lúc nào. Vì vậy game không coi đây là lời nguyên văn của ông.",
+    "en": "The saying 'Khong thanh cong cung thanh nhan', roughly 'if we do not succeed, we still become worthy people', is often linked to Nguyen Thai Hoc and the Yen Bai uprising. Books and newspapers give slightly different wording and do not agree on when it was said. So the game does not treat it as his exact words."
+   },
+   "source": "baolaocai.vn (95 năm khởi nghĩa Yên Bái); Wikipedia: Yên Bái mutiny (dẫn Hoàng Văn Đào); baomoi.com / Tri thức & Cuộc sống. Chưa tìm được nguồn gốc trực tiếp.",
+   "vocab": [
+    {
+     "en": "saying",
+     "vi": "câu nói"
+    },
+    {
+     "en": "to succeed",
+     "vi": "thành công"
+    }
+   ]
+  },
+  {
+   "id": "c23b_nghetinh",
+   "kind": "true",
+   "title": {
+    "vi": "Phong trào Xô viết Nghệ Tĩnh",
+    "en": "The Nghe-Tinh Soviets movement"
+   },
+   "body": {
+    "vi": "Mở đầu là cuộc biểu tình ngày 1/5/1930 của công nhân, nông dân vùng Vinh – Bến Thủy. Phong trào lên cao nhất từ tháng 9/1930. Ngày 12/9/1930, nông dân Hưng Nguyên biểu tình và bị máy bay Pháp ném bom, rất nhiều người thiệt mạng. Ngày 12/9 nay là ngày kỷ niệm Xô viết Nghệ Tĩnh.",
+    "en": "It opened with the demonstration of workers and peasants around Vinh - Ben Thuy on 1 May 1930. The movement was at its height from September 1930. On 12 September 1930 peasants of Hung Nguyen demonstrated and were bombed by French aircraft; very many people died. 12 September is now the day of remembrance of the Nghe-Tinh Soviets."
+   },
+   "source": "Bảo tàng Lịch sử Quốc gia (Thông báo Khoa học 2015, Nguyễn Sỹ Nam); Wikipedia: Nghệ-Tĩnh Soviets; Wikipedia tiếng Việt: Xô viết Nghệ Tĩnh; baonghean.vn",
+   "vocab": [
+    {
+     "en": "demonstration",
+     "vi": "cuộc biểu tình"
+    },
+    {
+     "en": "peasant",
+     "vi": "nông dân"
+    }
+   ]
+  },
+  {
+   "id": "c23b_xoviet",
+   "kind": "true",
+   "title": {
+    "vi": "Chính quyền Xô viết ở làng xã",
+    "en": "The village soviets"
+   },
+   "body": {
+    "vi": "Từ tháng 9/1930, ở nhiều làng xã Nghệ An, Hà Tĩnh, bộ máy cai trị cũ tan rã, nông dân tự quản lý làng xã. Các Xô viết chia ruộng đất công cho người nghèo, bỏ một số thứ thuế, mở lớp dạy chữ Quốc ngữ và lập đội tự vệ giữ trật tự. Trong năm 1931, các Xô viết bị đàn áp và tan rã.",
+    "en": "From September 1930 the old local administration broke down in many villages of Nghe An and Ha Tinh, and peasants ran the villages themselves. The soviets (councils) shared communal land with the poor, ended some taxes, opened classes to teach the Vietnamese alphabet and formed self-defence teams to keep order. During 1931 the soviets were suppressed and broke up."
+   },
+   "source": "baonghean.vn (Các Xô viết ra đời ở Nghệ Tĩnh); tóm tắt kiến thức SGK trên hoanghamobile.com; Wikipedia: Nghệ-Tĩnh Soviets; Bảo tàng Lịch sử Quốc gia (Thông báo Khoa học 2015)",
+   "vocab": [
+    {
+     "en": "council",
+     "vi": "hội đồng"
+    },
+    {
+     "en": "tax",
+     "vi": "thuế"
+    }
+   ]
+  },
+  {
+   "id": "c23b_lessons",
+   "kind": "legend",
+   "title": {
+    "vi": "Con số và đánh giá khác nhau",
+    "en": "Different numbers and assessments"
+   },
+   "body": {
+    "vi": "Nhiều tài liệu Việt Nam ghi ngày 12/9/1930 có 217 người chết; tài liệu khác ghi khoảng 140 – 200. Số người biểu tình được chép từ hơn 8.000 đến hàng vạn. Sách sử Việt Nam coi phong trào là cuộc tập dượt đầu tiên cho Cách mạng tháng Tám; các nhà sử học còn bàn về việc phong trào được tổ chức đến đâu và tự phát đến đâu.",
+    "en": "Many Vietnamese sources say 217 people died on 12 September 1930; other sources say about 140 - 200. The number of marchers is given as anything from over 8,000 to tens of thousands. Vietnamese history books see the movement as the first rehearsal for the August Revolution; historians still discuss how far it was organised and how far it was spontaneous."
+   },
+   "source": "Bảo tàng Lịch sử Quốc gia (Thông báo Khoa học 2015); Wikipedia: Nghệ-Tĩnh Soviets; Wikipedia tiếng Việt: Xô viết Nghệ Tĩnh; baovanhoa.vn; hoanghamobile.com",
+   "vocab": [
+    {
+     "en": "lesson",
+     "vi": "bài học"
+    },
+    {
+     "en": "to suppress",
+     "vi": "đàn áp"
+    }
+   ]
+  },
+  {
+   "id": "c23b_beplua_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Bếp lửa sân đình",
+    "en": "The fire in the village yard"
+   },
+   "body": {
+    "vi": "Bếp lửa giữa sân đình, những đợt mưa và trận mưa giông trong màn chơi là do trò chơi tạo ra. Đó là phép ẩn dụ cho việc giữ gìn bài học của những năm 1930 – 1931, không phải một trận đánh có thật. Lời thoại của Minh cũng là hư cấu.",
+    "en": "The fire in the village yard, the bursts of rain and the rainstorm in the level are created by the game. They are a metaphor for keeping alive the lessons of 1930 - 1931, not a real battle. Minh's lines are fiction too."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "rainstorm",
+     "vi": "trận mưa giông"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q23b_01",
+   "topic": "ep23b_1930",
+   "q": {
+    "vi": "Hội nghị thành lập Đảng Cộng sản Việt Nam đầu năm 1930 họp ở đâu?",
+    "en": "Where did the founding conference of the Communist Party of Viet Nam meet in early 1930?"
+   },
+   "choices": [
+    {
+     "vi": "Hà Nội",
+     "en": "Hanoi"
+    },
+    {
+     "vi": "Cửu Long, Hương Cảng (Hồng Kông)",
+     "en": "Kowloon, Hong Kong"
+    },
+    {
+     "vi": "Huế",
+     "en": "Hue"
+    },
+    {
+     "vi": "Yên Bái",
+     "en": "Yen Bai"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Hội nghị họp bí mật ở Cửu Long, Hương Cảng.",
+    "en": "The conference met in secret in Kowloon, Hong Kong."
+   }
+  },
+  {
+   "id": "q23b_02",
+   "topic": "ep23b_1930",
+   "q": {
+    "vi": "Ai chủ trì hội nghị thành lập Đảng Cộng sản Việt Nam?",
+    "en": "Who chaired the founding conference of the Communist Party of Viet Nam?"
+   },
+   "choices": [
+    {
+     "vi": "Nguyễn Ái Quốc",
+     "en": "Nguyen Ai Quoc"
+    },
+    {
+     "vi": "Nguyễn Thái Học",
+     "en": "Nguyen Thai Hoc"
+    },
+    {
+     "vi": "Phan Bội Châu",
+     "en": "Phan Boi Chau"
+    },
+    {
+     "vi": "Phan Châu Trinh",
+     "en": "Phan Chau Trinh"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Nguyễn Ái Quốc sau này là Chủ tịch Hồ Chí Minh.",
+    "en": "Nguyen Ai Quoc later became President Ho Chi Minh."
+   }
+  },
+  {
+   "id": "q23b_03",
+   "topic": "ep23b_1930",
+   "q": {
+    "vi": "Ngày nào được chọn làm ngày kỷ niệm thành lập Đảng Cộng sản Việt Nam?",
+    "en": "Which date was chosen as the founding anniversary of the Communist Party of Viet Nam?"
+   },
+   "choices": [
+    {
+     "vi": "Ngày 2/9",
+     "en": "2 September"
+    },
+    {
+     "vi": "Ngày 12/9",
+     "en": "12 September"
+    },
+    {
+     "vi": "Ngày 3/2",
+     "en": "3 February"
+    },
+    {
+     "vi": "Ngày 17/6",
+     "en": "17 June"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Hội nghị họp nhiều ngày; năm 1960 Đại hội III của Đảng chọn ngày 3/2.",
+    "en": "The conference lasted many days; in 1960 the Party's Third Congress chose 3 February."
+   }
+  },
+  {
+   "id": "q23b_04",
+   "topic": "ep23b_1930",
+   "q": {
+    "vi": "Ai lãnh đạo Việt Nam Quốc dân Đảng trong khởi nghĩa Yên Bái?",
+    "en": "Who led the Vietnamese Nationalist Party in the Yen Bai uprising?"
+   },
+   "choices": [
+    {
+     "vi": "Trần Phú",
+     "en": "Tran Phu"
+    },
+    {
+     "vi": "Phan Đình Phùng",
+     "en": "Phan Dinh Phung"
+    },
+    {
+     "vi": "Vua Hàm Nghi",
+     "en": "Emperor Ham Nghi"
+    },
+    {
+     "vi": "Nguyễn Thái Học",
+     "en": "Nguyen Thai Hoc"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Việt Nam Quốc dân Đảng thành lập năm 1927, do Nguyễn Thái Học đứng đầu.",
+    "en": "The Vietnamese Nationalist Party was founded in 1927 and led by Nguyen Thai Hoc."
+   }
+  },
+  {
+   "id": "q23b_05",
+   "topic": "ep23b_1930",
+   "q": {
+    "vi": "Khởi nghĩa Yên Bái nổ ra vào lúc nào?",
+    "en": "When did the Yen Bai uprising break out?"
+   },
+   "choices": [
+    {
+     "vi": "Ngày 5/6/1911",
+     "en": "5 June 1911"
+    },
+    {
+     "vi": "Đêm 9 rạng sáng 10/2/1930",
+     "en": "The night of 9-10 February 1930"
+    },
+    {
+     "vi": "Ngày 12/9/1930",
+     "en": "12 September 1930"
+    },
+    {
+     "vi": "Ngày 19/8/1945",
+     "en": "19 August 1945"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Cuộc khởi nghĩa thất bại sau ít ngày vì lực lượng ít và thiếu vũ khí.",
+    "en": "The uprising failed within days because it had few people and few weapons."
+   }
+  },
+  {
+   "id": "q23b_06",
+   "topic": "ep23b_1930",
+   "q": {
+    "vi": "Phong trào Xô viết Nghệ Tĩnh diễn ra ở hai tỉnh nào?",
+    "en": "In which two provinces did the Nghe-Tinh Soviets movement take place?"
+   },
+   "choices": [
+    {
+     "vi": "Nghệ An và Hà Tĩnh",
+     "en": "Nghe An and Ha Tinh"
+    },
+    {
+     "vi": "Hà Nội và Hải Phòng",
+     "en": "Hanoi and Hai Phong"
+    },
+    {
+     "vi": "Yên Bái và Phú Thọ",
+     "en": "Yen Bai and Phu Tho"
+    },
+    {
+     "vi": "Quảng Nam và Quảng Ngãi",
+     "en": "Quang Nam and Quang Ngai"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Tên Nghệ Tĩnh ghép từ Nghệ An và Hà Tĩnh.",
+    "en": "The name Nghe-Tinh joins Nghe An and Ha Tinh."
+   }
+  },
+  {
+   "id": "q23b_07",
+   "topic": "ep23b_1930",
+   "q": {
+    "vi": "Các Xô viết ở làng xã Nghệ Tĩnh đã làm việc gì?",
+    "en": "What did the village soviets in Nghe-Tinh do?"
+   },
+   "choices": [
+    {
+     "vi": "Xây một kinh đô mới",
+     "en": "Built a new capital"
+    },
+    {
+     "vi": "Đưa thanh niên sang Nhật học",
+     "en": "Sent young people to study in Japan"
+    },
+    {
+     "vi": "Chia ruộng đất công cho người nghèo và mở lớp dạy chữ Quốc ngữ",
+     "en": "Shared communal land with the poor and opened classes to teach reading and writing"
+    },
+    {
+     "vi": "Đóng thuyền lớn để đi biển",
+     "en": "Built big ships to go to sea"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Các Xô viết còn bỏ một số thứ thuế. Đến năm 1931 thì bị đàn áp và tan rã.",
+    "en": "The soviets also ended some taxes. In 1931 they were suppressed and broke up."
+   }
+  },
+  {
+   "id": "q23b_08",
+   "topic": "ep23b_1930",
+   "q": {
+    "vi": "'To found' nghĩa là gì?",
+    "en": "What does 'to found' mean?"
+   },
+   "choices": [
+    {
+     "vi": "Tìm thấy một vật bị mất",
+     "en": "To find something that was lost"
+    },
+    {
+     "vi": "Đóng cửa",
+     "en": "To close a door"
+    },
+    {
+     "vi": "Bỏ chạy",
+     "en": "To run away"
+    },
+    {
+     "vi": "Thành lập, lập ra",
+     "en": "To start or set up something, such as a party or a school"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Việt Nam Quốc dân Đảng được founded (thành lập) năm 1927.",
+    "en": "The Vietnamese Nationalist Party was founded in 1927."
+   }
+  }
+ ]
+}

@@ -1,0 +1,751 @@
+{
+ "id": "ep19b_trinhnguyen",
+ "status": "draft",
+ "era": {
+  "vi": "Thời Nam – Bắc phân tranh",
+  "en": "The divided country"
+ },
+ "year": {
+  "vi": "1527–1672",
+  "en": "1527-1672"
+ },
+ "title": {
+  "vi": "Đất nước chia cắt: Trịnh – Nguyễn",
+  "en": "A Country Divided: Trinh and Nguyen"
+ },
+ "blurb": {
+  "vi": "Từ năm 1527, đất nước rơi vào nội chiến: trước là Nam – Bắc triều, sau là Trịnh – Nguyễn (1627–1672). Sông Gianh chia đôi Đàng Ngoài và Đàng Trong. Lưu ý: màn chơi không đứng về bên nào; em bảo vệ một ngôi làng hư cấu trước toán cướp hư cấu.",
+  "en": "From 1527 the country fell into civil war: first the Southern and Northern courts, then the Trinh and Nguyen lords (1627-1672). The Gianh River split the land into Dang Ngoai and Dang Trong. Note: the level takes no side; you protect a fictional village from fictional bandits."
+ },
+ "objective": {
+  "vi": "Bảo vệ dân làng trước toán cướp hư cấu thừa lúc loạn lạc. Em không đánh cho chúa nào cả!",
+  "en": "Protect the villagers from fictional bandits who strike during the wars. You do not fight for either lord!"
+ },
+ "art": {
+  "bg": "ep19b_trinhnguyen_bg",
+  "card": "ep19b_trinhnguyen_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "defend",
+  "modifier": "none",
+  "faction_color": "#5c5a4e",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 0,
+    "heavy": 0
+   },
+   {
+    "light": 3,
+    "archer": 2,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Tên đầu lĩnh toán cướp (hư cấu)",
+    "en": "The bandit chief (fictional)"
+   },
+   "hp": 500,
+   "escort": {
+    "light": 2
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep19b_trinhnguyen_b1",
+   "who": "ong_su",
+   "unlock": [
+    "c19b_mac"
+   ],
+   "text": {
+    "vi": "Đầu thế kỷ 16, triều Lê suy yếu, các phe phái tranh giành quyền lực. Năm 1527, Mạc Đăng Dung, một võ quan có thế lực, buộc vua Lê nhường ngôi và lập ra nhà Mạc, đóng đô ở Thăng Long.",
+    "en": "In the early 16th century the Le court grew weak and rival groups fought for power. In 1527 Mac Dang Dung, a powerful military official, forced the Le king to give up the throne and founded the Mac dynasty, with its capital at Thang Long."
+   }
+  },
+  {
+   "art": "ep19b_trinhnguyen_b2",
+   "who": "ong_su",
+   "unlock": [
+    "c19b_nambac"
+   ],
+   "text": {
+    "vi": "Nhiều quan lại cũ của nhà Lê không theo nhà Mạc. Năm 1533, Nguyễn Kim lập một người dòng dõi nhà Lê lên làm vua. Từ đó có hai triều đình: Nam triều của nhà Lê và Bắc triều của nhà Mạc. Hai bên đánh nhau gần 60 năm, đến năm 1592 Nam triều chiếm lại Thăng Long.",
+    "en": "Many former Le officials would not follow the Mac. In 1533 Nguyen Kim put a descendant of the Le on the throne. Now there were two courts: the Southern court of the Le and the Northern court of the Mac. They fought for almost 60 years, until the Southern court retook Thang Long in 1592."
+   }
+  },
+  {
+   "art": "ep19b_trinhnguyen_b3",
+   "who": "ong_su",
+   "unlock": [
+    "c19b_nguyenhoang",
+    "c19b_hoanhson"
+   ],
+   "text": {
+    "vi": "Nguyễn Kim mất năm 1545, quyền lực về tay con rể là Trịnh Kiểm. Năm 1558, con trai Nguyễn Kim là Nguyễn Hoàng xin vào trấn thủ Thuận Hóa ở phía nam. Tương truyền ông đã hỏi ý kiến Trạng Trình Nguyễn Bỉnh Khiêm, nhưng đó là chuyện kể lại, chưa chắc có thật.",
+    "en": "Nguyen Kim died in 1545 and power passed to his son-in-law Trinh Kiem. In 1558 Nguyen Kim's son Nguyen Hoang asked to go south and govern Thuan Hoa. Tradition says he first asked the scholar Nguyen Binh Khiem for advice, but that is a story handed down, not a sure fact."
+   }
+  },
+  {
+   "art": "ep19b_trinhnguyen_b4",
+   "who": "ong_su",
+   "unlock": [
+    "c19b_war"
+   ],
+   "text": {
+    "vi": "Họ Nguyễn ở phía nam mạnh dần và không còn nghe lệnh họ Trịnh. Năm 1627, chiến tranh Trịnh – Nguyễn nổ ra. Đến năm 1672, hai bên đánh nhau bảy lần lớn mà không bên nào thắng hẳn. Người khổ nhất là dân thường.",
+    "en": "The Nguyen family in the south grew stronger and stopped obeying the Trinh. In 1627 the Trinh-Nguyen war broke out. By 1672 the two sides had fought seven major campaigns and neither had clearly won. Ordinary people suffered the most."
+   }
+  },
+  {
+   "art": "ep19b_trinhnguyen_b5",
+   "who": "ong_su",
+   "unlock": [
+    "c19b_luythay"
+   ],
+   "text": {
+    "vi": "Để giữ đất, chúa Nguyễn Phúc Nguyên nghe theo kế của Đào Duy Từ, cho đắp những lũy đất dài ở Quảng Bình vào khoảng năm 1630–1631. Người đời gọi đó là Lũy Thầy. Suốt thế kỷ 17, quân Trịnh không phá nổi cả hệ thống lũy này.",
+    "en": "To hold his land, Lord Nguyen Phuc Nguyen followed the plan of Dao Duy Tu and built long earth ramparts in Quang Binh around 1630-1631. People call them Luy Thay, the Teacher's Wall. Throughout the 17th century the Trinh army could not break the whole system."
+   }
+  },
+  {
+   "art": "ep19b_trinhnguyen_b6",
+   "who": "ong_su",
+   "unlock": [
+    "c19b_village_fiction"
+   ],
+   "text": {
+    "vi": "Đây là cuộc chiến giữa người Việt với nhau, nên trong màn chơi này em không đứng về phe nào. Em sẽ bảo vệ một ngôi làng ven sông trước toán cướp thừa lúc loạn lạc. Ngôi làng, toán cướp và tên đầu lĩnh đều là hư cấu!",
+    "en": "This was a war of Vietnamese against Vietnamese, so in this level you do not take a side. You will protect a riverside village from bandits who strike while the country is in chaos. The village, the bandits and their chief are all fictional!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep19b_trinhnguyen_b7",
+   "who": "ong_su",
+   "text": {
+    "vi": "Năm 1672, hai bên ngừng đánh. Sông Gianh ở Quảng Bình trở thành ranh giới. Phía bắc là Đàng Ngoài, có vua Lê nhưng chúa Trịnh nắm quyền. Phía nam là Đàng Trong của các chúa Nguyễn. Đất nước bị chia cắt khoảng một trăm năm.",
+    "en": "In 1672 the fighting stopped. The Gianh River in Quang Binh became the border. To the north was Dang Ngoai, with a Le king but the Trinh lords in charge. To the south was Dang Trong, ruled by the Nguyen lords. The country stayed divided for about a hundred years."
+   }
+  },
+  {
+   "art": "ep19b_trinhnguyen_b8",
+   "who": "ong_su",
+   "unlock": [
+    "c19b_hoian"
+   ],
+   "text": {
+    "vi": "Dù bị chia cắt, buôn bán vẫn phát triển. Ở Đàng Ngoài có Thăng Long (Kẻ Chợ) và Phố Hiến. Ở Đàng Trong có Hội An, nơi thuyền buôn Nhật Bản, Trung Hoa và phương Tây ghé đến. Phố cổ Hội An nay là Di sản Thế giới.",
+    "en": "Even while divided, trade grew. Dang Ngoai had Thang Long (Ke Cho) and Pho Hien. Dang Trong had Hoi An, where merchant ships from Japan, China and the West came to trade. Hoi An Ancient Town is now a World Heritage Site."
+   }
+  },
+  {
+   "art": "ep19b_trinhnguyen_b9",
+   "who": "ong_su",
+   "unlock": [
+    "c19b_namtien"
+   ],
+   "text": {
+    "vi": "Ở Đàng Trong, nhiều người dân nghèo đi dần về phía nam để khai hoang, lập làng. Các chúa Nguyễn lập phủ Phú Yên (1611), dinh Thái Khang (1653) và phủ Gia Định (1698). Những vùng đất này vốn là nơi người Chăm và người Khmer đã sống từ lâu đời.",
+    "en": "In Dang Trong many poor people moved step by step to the south to clear land and build villages. The Nguyen lords set up Phu Yen (1611), Thai Khang (1653) and Gia Dinh (1698). These lands had long been home to the Cham and Khmer peoples."
+   }
+  },
+  {
+   "art": "ep19b_trinhnguyen_b10",
+   "who": "ong_su",
+   "unlock": [
+    "c19b_people"
+   ],
+   "text": {
+    "vi": "Sang thế kỷ 18, ở cả hai miền, thuế nặng, quan lại tham nhũng và mất mùa làm dân rất khổ. Ở Đàng Ngoài, nông dân nổi dậy nhiều nơi. Ở Đàng Trong, nỗi khổ cũng chất chồng. Từ vùng đất Tây Sơn, một phong trào lớn sắp nổi lên. Hẹn em ở bài sau!",
+    "en": "In the 18th century, in both regions, heavy taxes, corrupt officials and failed harvests made life very hard. In Dang Ngoai peasants rose up in many places. In Dang Trong the suffering also piled up. From the land of Tay Son a great movement was about to rise. See you in the next episode!"
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Năm 1527 Mạc Đăng Dung lập nhà Mạc. Từ 1533 đến 1592 là thời Nam – Bắc triều: nhà Lê (Nam triều) và nhà Mạc (Bắc triều) đánh nhau gần 60 năm.",
+   "en": "In 1527 Mac Dang Dung founded the Mac dynasty. From 1533 to 1592 was the time of the Southern and Northern courts: the Le (south) and the Mac (north) fought for almost 60 years."
+  },
+  {
+   "vi": "Năm 1558 Nguyễn Hoàng vào Thuận Hóa. Từ 1627 đến 1672, Trịnh và Nguyễn đánh nhau bảy lần lớn, không bên nào thắng hẳn; sông Gianh chia đôi Đàng Ngoài và Đàng Trong.",
+   "en": "In 1558 Nguyen Hoang went to Thuan Hoa. From 1627 to 1672 the Trinh and the Nguyen fought seven major campaigns with no clear winner; the Gianh River divided Dang Ngoai from Dang Trong."
+  },
+  {
+   "vi": "Ở Đàng Trong, người Việt mở đất dần về phía nam, nơi người Chăm và người Khmer đã sống từ lâu; Hội An thành phố cảng lớn. Chiến tranh, thuế nặng và mất mùa làm dân thường ở cả hai miền rất khổ.",
+   "en": "In Dang Trong the Vietnamese settled step by step to the south, where Cham and Khmer people had long lived; Hoi An became a big trading port. War, heavy taxes and failed harvests made life very hard for ordinary people in both regions."
+  },
+  {
+   "vi": "Ngôi làng, cô bé trong làng, toán cướp và tên đầu lĩnh là hư cấu. Trò chơi không đứng về phía chúa Trịnh hay chúa Nguyễn. Chuyện lời khuyên về dãy Hoành Sơn là truyền thuyết.",
+   "en": "The village, the village girl, the bandits and their chief are fiction. The game does not side with the Trinh or the Nguyen lords. The story of the advice about the Hoanh Son range is a legend."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Đây là màn phòng thủ. Hãy đứng gần giữa làng để bảo vệ và đừng đuổi theo quá xa.",
+   "en": "This is a defend level. Stay near the middle of the village to protect it and do not chase too far."
+  },
+  {
+   "vi": "Hạ cung thủ trước, vì chúng bắn từ xa và gây nhiều phiền toái.",
+   "en": "Take down the archers first, since they shoot from a distance and cause trouble."
+  },
+  {
+   "vi": "Dọn hết bọn đi theo rồi mới dốc sức đánh tên đầu lĩnh.",
+   "en": "Clear the escort before you focus on the bandit chief."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "be_lua",
+    "name": {
+     "vi": "Cô bé trong làng",
+     "en": "The village girl"
+    },
+    "text": {
+     "vi": "Bọn cướp lại kéo đến rồi! Giúp làng em giữ thóc với!",
+     "en": "The bandits are coming again! Please help our village keep its rice!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The historian"
+    },
+    "text": {
+     "vi": "Tên đầu lĩnh toán cướp hư cấu xuất hiện. Hãy bảo vệ dân làng!",
+     "en": "The fictional bandit chief appears. Protect the villagers!"
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The historian"
+    },
+    "text": {
+     "vi": "Hắn đã yếu đi. Giữ vững vòng bảo vệ và đánh dứt điểm!",
+     "en": "He is weakening. Hold the defense and finish him!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "be_lua",
+    "name": {
+     "vi": "Cô bé trong làng",
+     "en": "The village girl"
+    },
+    "text": {
+     "vi": "Làng em yên rồi! Ước gì đất nước cũng sớm hết chia cắt.",
+     "en": "Our village is safe! I wish the country could be whole again soon."
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Toán cướp hư cấu đã bị đẩy lui. Dân làng được yên ổn làm ăn.",
+    "en": "The fictional bandits have been driven off. The villagers can live and work in peace."
+   },
+   "codex": "c19b_village_fiction"
+  }
+ },
+ "codex": [
+  {
+   "id": "c19b_mac",
+   "kind": "true",
+   "title": {
+    "vi": "Nhà Mạc lên ngôi (1527)",
+    "en": "The Mac take the throne (1527)"
+   },
+   "body": {
+    "vi": "Năm 1527, Mạc Đăng Dung, một võ quan có thế lực, buộc vua Lê Cung Hoàng nhường ngôi và lập ra nhà Mạc ở Thăng Long. Nhà Mạc vẫn mở khoa thi đều đặn. Sử cũ gọi nhà Mạc là \"ngụy triều\"; ngày nay nhiều nhà sử học cho rằng cần đánh giá triều đại này công bằng hơn.",
+    "en": "In 1527 Mac Dang Dung, a powerful military official, forced King Le Cung Hoang to give up the throne and founded the Mac dynasty at Thang Long. The Mac kept holding exams regularly. Old histories called them an \"illegitimate dynasty\"; today many historians say they should be judged more fairly."
+   },
+   "source": "Wikipedia vi: Nhà Mạc; Wikipedia en: Mạc dynasty; SGK Lịch sử và Địa lí 8 (tóm tắt trên loigiaihay.com); Dân Việt 10/12/2023: hội thảo Vương triều Mạc",
+   "vocab": [
+    {
+     "en": "dynasty",
+     "vi": "triều đại"
+    },
+    {
+     "en": "throne",
+     "vi": "ngai vàng, ngôi vua"
+    }
+   ]
+  },
+  {
+   "id": "c19b_nambac",
+   "kind": "true",
+   "title": {
+    "vi": "Nam – Bắc triều (1533–1592)",
+    "en": "The Southern and Northern courts (1533-1592)"
+   },
+   "body": {
+    "vi": "Năm 1533, Nguyễn Kim lập Lê Trang Tông lên ngôi để khôi phục nhà Lê. Nhà Lê ở vùng Thanh Hóa (Nam triều) và nhà Mạc ở Thăng Long (Bắc triều) đánh nhau gần 60 năm. Năm 1592, Nam triều chiếm lại Thăng Long; họ Mạc rút lên Cao Bằng đến năm 1677. Từ đó vua Lê chỉ còn danh nghĩa, quyền thật thuộc về chúa Trịnh.",
+    "en": "In 1533 Nguyen Kim put Le Trang Tong on the throne to restore the Le. The Le in the Thanh Hoa area (Southern court) and the Mac at Thang Long (Northern court) fought for almost 60 years. In 1592 the Southern court retook Thang Long; the Mac held Cao Bang until 1677. After that the Le kings ruled in name only; real power lay with the Trinh lords."
+   },
+   "source": "Wikipedia vi: Nam–Bắc triều (Việt Nam); Wikipedia en: Mạc dynasty, Trịnh lords; SGK Lịch sử và Địa lí 8 (tóm tắt trên loigiaihay.com)",
+   "vocab": [
+    {
+     "en": "court",
+     "vi": "triều đình"
+    },
+    {
+     "en": "civil war",
+     "vi": "nội chiến"
+    }
+   ]
+  },
+  {
+   "id": "c19b_nguyenhoang",
+   "kind": "true",
+   "title": {
+    "vi": "Nguyễn Hoàng vào Thuận Hóa (1558)",
+    "en": "Nguyen Hoang goes to Thuan Hoa (1558)"
+   },
+   "body": {
+    "vi": "Nguyễn Hoàng (1525–1613) là con trai Nguyễn Kim. Sau khi cha mất năm 1545, quyền lực về tay anh rể ông là Trịnh Kiểm. Năm 1558, ông xin vào trấn thủ Thuận Hóa; khoảng năm 1570 coi thêm Quảng Nam. Ông chiêu mộ dân khai hoang, mở rộng buôn bán. Con cháu ông là các chúa Nguyễn ở Đàng Trong.",
+    "en": "Nguyen Hoang (1525-1613) was a son of Nguyen Kim. After his father died in 1545, power passed to his brother-in-law Trinh Kiem. In 1558 he asked to govern Thuan Hoa; around 1570 he was also given Quang Nam. He gathered settlers to clear land and encouraged trade. His descendants were the Nguyen lords of Dang Trong."
+   },
+   "source": "Wikipedia vi/en: Nguyễn Hoàng; Wikipedia en: Nguyễn lords; SGK Lịch sử và Địa lí 8 (tóm tắt trên loigiaihay.com)",
+   "vocab": [
+    {
+     "en": "governor",
+     "vi": "quan trấn thủ"
+    },
+    {
+     "en": "lord",
+     "vi": "chúa"
+    }
+   ]
+  },
+  {
+   "id": "c19b_hoanhson",
+   "kind": "legend",
+   "title": {
+    "vi": "Lời khuyên về dãy Hoành Sơn (truyền thuyết)",
+    "en": "The advice about the Hoanh Son range (legend)"
+   },
+   "body": {
+    "vi": "Tương truyền, trước khi vào Nam, Nguyễn Hoàng cho người hỏi ý kiến Nguyễn Bỉnh Khiêm và được khuyên rằng dải Hoành Sơn có thể là nơi nương thân lâu dài (\"Hoành Sơn nhất đái, vạn đại dung thân\"). Câu này có nhiều dị bản và chỉ được chép trong sách đời sau, nên là truyền thuyết, chưa chắc có thật.",
+    "en": "Tradition says that before going south Nguyen Hoang sent someone to ask the scholar Nguyen Binh Khiem, who advised that the Hoanh Son range could be a lasting refuge (\"Hoanh Son nhat dai, van dai dung than\"). The line has several versions and was only written down in later books, so it is a legend, not a sure fact."
+   },
+   "source": "Wikipedia vi: Nguyễn Bỉnh Khiêm (ghi \"tương truyền\", có dị bản), Nguyễn Hoàng (dẫn Đại Nam thực lục, sử nhà Nguyễn viết đời sau); Báo Đại biểu Nhân dân: Việt sử giai thoại",
+   "vocab": [
+    {
+     "en": "legend",
+     "vi": "truyền thuyết"
+    },
+    {
+     "en": "advice",
+     "vi": "lời khuyên"
+    }
+   ]
+  },
+  {
+   "id": "c19b_war",
+   "kind": "true",
+   "title": {
+    "vi": "Chiến tranh Trịnh – Nguyễn (1627–1672)",
+    "en": "The Trinh-Nguyen war (1627-1672)"
+   },
+   "body": {
+    "vi": "Từ năm 1627 đến 1672, quân Trịnh và quân Nguyễn đánh nhau bảy lần lớn mà không bên nào thắng hẳn. Năm 1672 hai bên ngừng chiến, lấy sông Gianh (Quảng Bình) làm ranh giới: phía bắc là Đàng Ngoài, phía nam là Đàng Trong. Một số sách nước ngoài ghi năm đình chiến là 1673.",
+    "en": "From 1627 to 1672 the Trinh and Nguyen armies fought seven major campaigns and neither side clearly won. In 1672 the fighting stopped and the Gianh River (Quang Binh) became the border: Dang Ngoai to the north, Dang Trong to the south. Some foreign books date the truce to 1673."
+   },
+   "source": "Wikipedia vi: Trịnh–Nguyễn phân tranh; Wikipedia en: Trịnh–Nguyễn War, Gianh River; SGK Lịch sử và Địa lí 8 (tóm tắt trên loigiaihay.com)",
+   "vocab": [
+    {
+     "en": "truce",
+     "vi": "đình chiến"
+    },
+    {
+     "en": "border",
+     "vi": "ranh giới, biên giới"
+    }
+   ]
+  },
+  {
+   "id": "c19b_luythay",
+   "kind": "true",
+   "title": {
+    "vi": "Đào Duy Từ và Lũy Thầy",
+    "en": "Dao Duy Tu and the Teacher's Wall"
+   },
+   "body": {
+    "vi": "Đào Duy Từ (1572–1634), quê Thanh Hóa, vào Đàng Trong giúp chúa Nguyễn Phúc Nguyên. Theo kế của ông, khoảng năm 1630–1631 chúa Nguyễn cho đắp hệ thống lũy đất ở Quảng Bình. Người đời kính trọng gọi ông là thầy, nên gọi là Lũy Thầy. Các sách ghi chiều dài của lũy khác nhau.",
+    "en": "Dao Duy Tu (1572-1634), from Thanh Hoa, went to Dang Trong and served Lord Nguyen Phuc Nguyen. Following his plan, around 1630-1631 the Nguyen built a system of earth ramparts in Quang Binh. People respectfully called him \"teacher\" (thay), so the walls are known as Luy Thay. Books give different lengths for them."
+   },
+   "source": "Wikipedia vi: Lũy Thầy, Đào Duy Từ; Wikipedia en: Đào Duy Từ; VietNamNet: bài về Lũy Thầy; SGK Lịch sử và Địa lí 8 Cánh diều (tóm tắt trên loigiaihay.com)",
+   "vocab": [
+    {
+     "en": "rampart",
+     "vi": "lũy, thành lũy"
+    },
+    {
+     "en": "adviser",
+     "vi": "quân sư, người cố vấn"
+    }
+   ]
+  },
+  {
+   "id": "c19b_namtien",
+   "kind": "true",
+   "title": {
+    "vi": "Mở đất về phương Nam",
+    "en": "Settling the south"
+   },
+   "body": {
+    "vi": "Thế kỷ 17–18, nhiều người Việt nghèo vào Nam khai hoang, lập làng. Các chúa Nguyễn lập phủ Phú Yên (1611), dinh Thái Khang (1653), phủ Gia Định (1698). Trước đó đây là đất của Champa và Chân Lạp, nơi người Chăm và người Khmer sống lâu đời. Việc mở đất diễn ra bằng cả khai hoang, ngoại giao và chiến tranh.",
+    "en": "In the 17th and 18th centuries many poor Vietnamese went south to clear land and build villages. The Nguyen lords set up Phu Yen (1611), Thai Khang (1653) and Gia Dinh (1698). Before that this was the land of Champa and Chan Lap (Cambodia), where Cham and Khmer people had long lived. The expansion came through settlement, diplomacy and war."
+   },
+   "source": "Wikipedia vi/en: Nam tiến; Wikipedia en: Nguyễn lords; SGK Lịch sử và Địa lí 8, bài Công cuộc khai phá vùng đất phía Nam (tóm tắt trên loigiaihay.com)",
+   "vocab": [
+    {
+     "en": "settler",
+     "vi": "người đi khai hoang, lưu dân"
+    },
+    {
+     "en": "to clear land",
+     "vi": "khai hoang"
+    }
+   ]
+  },
+  {
+   "id": "c19b_hoian",
+   "kind": "true",
+   "title": {
+    "vi": "Phố cảng Hội An",
+    "en": "The trading port of Hoi An"
+   },
+   "body": {
+    "vi": "Từ cuối thế kỷ 16, Hội An (Quảng Nam) là cảng buôn bán lớn của Đàng Trong. Đầu thế kỷ 17, thương nhân Nhật Bản và Trung Hoa lập phố riêng ở đây; thuyền buôn phương Tây cũng ghé đến. Tương truyền Chùa Cầu do người Nhật dựng, năm xây chưa rõ. Năm 1999, Phố cổ Hội An được UNESCO công nhận là Di sản Thế giới.",
+    "en": "From the late 16th century Hoi An (Quang Nam) was the great trading port of Dang Trong. In the early 17th century Japanese and Chinese merchants had their own quarters there; Western ships also came. Tradition says Japanese merchants built the Covered Bridge; the year is unknown. In 1999 UNESCO listed Hoi An Ancient Town as a World Heritage Site."
+   },
+   "source": "UNESCO World Heritage List no. 948: Hoi An Ancient Town; Wikipedia vi: Hội An; Wikipedia en: Hội An Ancient Town; Báo Pháp luật Việt Nam: Nhớ về thương cảng Hội An",
+   "vocab": [
+    {
+     "en": "merchant",
+     "vi": "thương nhân"
+    },
+    {
+     "en": "port",
+     "vi": "cảng, bến cảng"
+    }
+   ]
+  },
+  {
+   "id": "c19b_people",
+   "kind": "true",
+   "title": {
+    "vi": "Nỗi khổ của dân thường",
+    "en": "The hardship of ordinary people"
+   },
+   "body": {
+    "vi": "Chiến tranh làm hao người tốn của, tàn phá ruộng đồng, làng xóm, nhiều dân thường thiệt mạng. Sang thế kỷ 18, ở Đàng Ngoài, thuế nặng và mất mùa khiến nông dân nổi dậy nhiều nơi (khoảng 1739–1769). Ở Đàng Trong, sau năm 1765, thuế má và tham nhũng cũng làm dân khốn khổ. Đó là bối cảnh trước phong trào Tây Sơn.",
+    "en": "The wars cost lives and wealth, ruined fields and villages and killed many ordinary people. In the 18th century in Dang Ngoai, heavy taxes and failed harvests drove peasants to rise up in many places (about 1739-1769). In Dang Trong, after 1765, taxes and corruption also made people miserable. This was the background to the Tay Son movement."
+   },
+   "source": "SGK Lịch sử và Địa lí 8: bài Xung đột Nam – Bắc triều và Trịnh – Nguyễn, bài Khởi nghĩa nông dân ở Đàng Ngoài thế kỉ XVIII (tóm tắt trên loigiaihay.com); Wikipedia vi: Đàng Ngoài, Đàng Trong; Wikipedia en: Trịnh lords",
+   "vocab": [
+    {
+     "en": "hardship",
+     "vi": "nỗi khổ, gian khổ"
+    },
+    {
+     "en": "peasant",
+     "vi": "nông dân"
+    }
+   ]
+  },
+  {
+   "id": "c19b_village_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Ngôi làng và toán cướp (hư cấu)",
+    "en": "The village and the bandits (fiction)"
+   },
+   "body": {
+    "vi": "Ngôi làng ven sông, cô bé trong làng, toán cướp và tên đầu lĩnh đều là hư cấu của trò chơi, không có trong sử sách. Trò chơi không cho em đánh giúp chúa Trịnh hay chúa Nguyễn, vì đây là nội chiến giữa người Việt với nhau. Màn chơi chỉ nhắc rằng trong chiến tranh, dân thường luôn cần được bảo vệ.",
+    "en": "The riverside village, the village girl, the bandits and their chief are all invented by the game and are not in the history books. The game does not let you fight for the Trinh or the Nguyen lords, because this was a civil war among Vietnamese. The level is only a reminder that in war, ordinary people always need protecting."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "bandit",
+     "vi": "kẻ cướp"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q19b_01",
+   "topic": "ep19b_trinhnguyen",
+   "q": {
+    "vi": "Năm 1527, ai buộc vua Lê nhường ngôi và lập ra một triều đại mới?",
+    "en": "In 1527, who forced the Le king to give up the throne and founded a new dynasty?"
+   },
+   "choices": [
+    {
+     "vi": "Nguyễn Hoàng",
+     "en": "Nguyen Hoang"
+    },
+    {
+     "vi": "Đào Duy Từ",
+     "en": "Dao Duy Tu"
+    },
+    {
+     "vi": "Mạc Đăng Dung",
+     "en": "Mac Dang Dung"
+    },
+    {
+     "vi": "Lê Thánh Tông",
+     "en": "Le Thanh Tong"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Mạc Đăng Dung lập ra nhà Mạc, đóng đô ở Thăng Long.",
+    "en": "Mac Dang Dung founded the Mac dynasty, with its capital at Thang Long."
+   }
+  },
+  {
+   "id": "q19b_02",
+   "topic": "ep19b_trinhnguyen",
+   "q": {
+    "vi": "Trong thời Nam – Bắc triều (1533–1592), \"Bắc triều\" là triều đình của ai?",
+    "en": "In the time of the Southern and Northern courts (1533-1592), whose court was the \"Northern court\"?"
+   },
+   "choices": [
+    {
+     "vi": "Nhà Mạc ở Thăng Long",
+     "en": "The Mac at Thang Long"
+    },
+    {
+     "vi": "Nhà Lê ở Thanh Hóa",
+     "en": "The Le in Thanh Hoa"
+    },
+    {
+     "vi": "Các chúa Nguyễn ở Thuận Hóa",
+     "en": "The Nguyen lords in Thuan Hoa"
+    },
+    {
+     "vi": "Nhà Trần ở Thiên Trường",
+     "en": "The Tran at Thien Truong"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Nhà Mạc ở Thăng Long là Bắc triều; nhà Lê ở vùng Thanh Hóa trở vào là Nam triều.",
+    "en": "The Mac at Thang Long were the Northern court; the Le, from Thanh Hoa southward, were the Southern court."
+   }
+  },
+  {
+   "id": "q19b_03",
+   "topic": "ep19b_trinhnguyen",
+   "q": {
+    "vi": "Năm 1558, Nguyễn Hoàng xin vào trấn thủ vùng đất nào?",
+    "en": "In 1558, which region did Nguyen Hoang ask to go and govern?"
+   },
+   "choices": [
+    {
+     "vi": "Cao Bằng",
+     "en": "Cao Bang"
+    },
+    {
+     "vi": "Thăng Long",
+     "en": "Thang Long"
+    },
+    {
+     "vi": "Gia Định",
+     "en": "Gia Dinh"
+    },
+    {
+     "vi": "Thuận Hóa",
+     "en": "Thuan Hoa"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Ông vào Thuận Hóa năm 1558; khoảng năm 1570 coi thêm Quảng Nam.",
+    "en": "He went to Thuan Hoa in 1558; around 1570 he was also given Quang Nam."
+   }
+  },
+  {
+   "id": "q19b_04",
+   "topic": "ep19b_trinhnguyen",
+   "q": {
+    "vi": "Chuyện Nguyễn Bỉnh Khiêm khuyên Nguyễn Hoàng về dãy Hoành Sơn nên được hiểu thế nào?",
+    "en": "How should we treat the story that Nguyen Binh Khiem advised Nguyen Hoang about the Hoanh Son range?"
+   },
+   "choices": [
+    {
+     "vi": "Là sự thật đã được chứng minh chắc chắn",
+     "en": "As a firmly proven fact"
+    },
+    {
+     "vi": "Là truyền thuyết, chưa chắc có thật",
+     "en": "As a legend that may not be true"
+    },
+    {
+     "vi": "Là chuyện do trò chơi bịa ra",
+     "en": "As something the game made up"
+    },
+    {
+     "vi": "Là một điều luật của nhà Lê",
+     "en": "As a law of the Le dynasty"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Câu chuyện có nhiều dị bản và chỉ được chép trong sách đời sau, nên là truyền thuyết.",
+    "en": "The story has several versions and was only written down in later books, so it is a legend."
+   }
+  },
+  {
+   "id": "q19b_05",
+   "topic": "ep19b_trinhnguyen",
+   "q": {
+    "vi": "Sau chiến tranh Trịnh – Nguyễn (1627–1672), con sông nào là ranh giới giữa Đàng Ngoài và Đàng Trong?",
+    "en": "After the Trinh-Nguyen war (1627-1672), which river was the border between Dang Ngoai and Dang Trong?"
+   },
+   "choices": [
+    {
+     "vi": "Sông Hồng",
+     "en": "The Red River"
+    },
+    {
+     "vi": "Sông Bạch Đằng",
+     "en": "The Bach Dang River"
+    },
+    {
+     "vi": "Sông Gianh",
+     "en": "The Gianh River"
+    },
+    {
+     "vi": "Sông Tiền",
+     "en": "The Tien River"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Hai bên đánh nhau bảy lần lớn mà không bên nào thắng hẳn, rồi lấy sông Gianh ở Quảng Bình làm ranh giới.",
+    "en": "The two sides fought seven major campaigns with no clear winner, then took the Gianh River in Quang Binh as the border."
+   }
+  },
+  {
+   "id": "q19b_06",
+   "topic": "ep19b_trinhnguyen",
+   "q": {
+    "vi": "Lũy Thầy ở Quảng Bình được đắp theo kế của ai?",
+    "en": "Whose plan was followed to build Luy Thay, the Teacher's Wall, in Quang Binh?"
+   },
+   "choices": [
+    {
+     "vi": "Đào Duy Từ",
+     "en": "Dao Duy Tu"
+    },
+    {
+     "vi": "Mạc Đăng Dung",
+     "en": "Mac Dang Dung"
+    },
+    {
+     "vi": "Trịnh Kiểm",
+     "en": "Trinh Kiem"
+    },
+    {
+     "vi": "Ngô Sĩ Liên",
+     "en": "Ngo Si Lien"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Đào Duy Từ giúp chúa Nguyễn Phúc Nguyên; lũy được đắp khoảng năm 1630–1631.",
+    "en": "Dao Duy Tu served Lord Nguyen Phuc Nguyen; the walls were built around 1630-1631."
+   }
+  },
+  {
+   "id": "q19b_07",
+   "topic": "ep19b_trinhnguyen",
+   "q": {
+    "vi": "Phố cảng nào ở Đàng Trong được UNESCO công nhận là Di sản Thế giới năm 1999?",
+    "en": "Which trading port in Dang Trong was listed by UNESCO as a World Heritage Site in 1999?"
+   },
+   "choices": [
+    {
+     "vi": "Phố Hiến",
+     "en": "Pho Hien"
+    },
+    {
+     "vi": "Kẻ Chợ",
+     "en": "Ke Cho"
+    },
+    {
+     "vi": "Cao Bằng",
+     "en": "Cao Bang"
+    },
+    {
+     "vi": "Hội An",
+     "en": "Hoi An"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Thương nhân Nhật Bản, Trung Hoa và phương Tây từng đến Hội An buôn bán. Phố Hiến và Kẻ Chợ ở Đàng Ngoài.",
+    "en": "Japanese, Chinese and Western merchants once came to trade at Hoi An. Pho Hien and Ke Cho were in Dang Ngoai."
+   }
+  },
+  {
+   "id": "q19b_08",
+   "topic": "ep19b_trinhnguyen",
+   "q": {
+    "vi": "'Truce' trong tiếng Việt nghĩa là gì?",
+    "en": "What is a 'truce' in Vietnamese?"
+   },
+   "choices": [
+    {
+     "vi": "Thành lũy",
+     "en": "A defensive wall"
+    },
+    {
+     "vi": "Đình chiến",
+     "en": "An agreement to stop fighting"
+    },
+    {
+     "vi": "Thuế",
+     "en": "A tax"
+    },
+    {
+     "vi": "Thuyền buôn",
+     "en": "A merchant ship"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Năm 1672, quân Trịnh và quân Nguyễn đình chiến, lấy sông Gianh làm ranh giới.",
+    "en": "In 1672 the Trinh and Nguyen armies made a truce and took the Gianh River as the border."
+   }
+  }
+ ]
+}

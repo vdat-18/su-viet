@@ -7,11 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ED = ROOT / "src" / "data" / "episodes"
 DR = ED / "_drafts"
-ORDER = ["ep01_hongbang", "ep02_aduongvuong", "ep03_trieuda", "ep04_haibatrung", "ep05_batrieu", "ep06_lynamde",
-         "ep07_maithucloan_phunghung", "ep08_khuc", "ep11_bachdang938", "ep12_dinhbolinh", "ep13_lehoan981",
-         "ep14_lythaito1010", "ep15_lythuongkiet1077", "ep16_diephong_mongnguyen", "ep17_bachdang1288",
-         "ep18_lamson1418", "ep19_lethanhtong", "ep20_taysonraygam", "ep21_quangtrung1789", "ep22_phapxamluoc1858",
-         "ep23_yeunuoc_dautranh", "ep24_cachmang1945", "ep25_dienbienphu1954", "ep26_thongnhat1975", "ep27_doimoi1986"]
+ORDER = ["ep01_hongbang", "ep02_aduongvuong", "ep03_trieuda", "ep04_haibatrung", "ep05_batrieu", "ep06_lynamde", "ep07_maithucloan_phunghung", "ep08_khuc", "ep10_duongdinhnghe931", "ep11_bachdang938", "ep12_dinhbolinh", "ep13_lehoan981", "ep14_lythaito1010", "ep15_lythuongkiet1077", "ep16_diephong_mongnguyen", "ep17_bachdang1288", "ep17b_nhaho1400", "ep18_lamson1418", "ep19_lethanhtong", "ep19b_trinhnguyen", "ep20_taysonraygam", "ep21_quangtrung1789", "ep22_phapxamluoc1858", "ep23_yeunuoc_dautranh", "ep23b_1930", "ep24_cachmang1945", "ep25_dienbienphu1954", "ep25b_1954_1973", "ep26_thongnhat1975", "ep27_doimoi1986"]
 
 
 def bi(x, where, errs):

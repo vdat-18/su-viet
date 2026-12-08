@@ -722,5 +722,17 @@
  "btn_watch": {
   "vi": "Chỉ xem truyện",
   "en": "Story only"
+ },
+ "line_name": {
+  "vi": "Phòng tuyến",
+  "en": "Defence line"
+ },
+ "line_breach": {
+  "vi": "Lọt phòng tuyến!",
+  "en": "Line breached!"
+ },
+ "line_intro": {
+  "vi": "Giặc không đánh em mà tìm cách vượt sông! Chặn chúng trước khi chạm lũy tre ở bờ nam (phía dưới).",
+  "en": "The enemy is not after you: they want to cross the river! Stop them before they reach the bamboo rampart on the south bank (bottom)."
  }
 }

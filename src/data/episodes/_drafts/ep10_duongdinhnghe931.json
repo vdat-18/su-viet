@@ -1,0 +1,761 @@
+{
+ "id": "ep10_duongdinhnghe931",
+ "status": "draft",
+ "era": {
+  "vi": "Thời tự chủ",
+  "en": "The Autonomy Era"
+ },
+ "year": {
+  "vi": "931",
+  "en": "931"
+ },
+ "title": {
+  "vi": "Dương Đình Nghệ đuổi quân Nam Hán",
+  "en": "Duong Dinh Nghe Drives Out the Southern Han"
+ },
+ "blurb": {
+  "vi": "Năm 931, Dương Đình Nghệ kéo quân từ Ái Châu ra, giành lại thành Đại La từ tay quân Nam Hán và tự xưng tiết độ sứ. Năm 937, ông bị một tướng dưới quyền là Kiều Công Tiễn giết hại.",
+  "en": "In 931 Duong Dinh Nghe marched from Ai Chau, won the citadel of Dai La back from the Southern Han army and took the title of governor. In 937 he was killed by Kieu Cong Tien, one of his own generals."
+ },
+ "objective": {
+  "vi": "Giành lại thành Đại La và đánh bại viện binh Nam Hán của Trần Bảo!",
+  "en": "Win back the citadel of Dai La and defeat Tran Bao's Southern Han reinforcements!"
+ },
+ "art": {
+  "bg": "ep10_duongdinhnghe931_bg",
+  "card": "ep10_duongdinhnghe931_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "boss",
+  "modifier": "none",
+  "faction_color": "#8b2f3c",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 1,
+    "heavy": 0
+   },
+   {
+    "light": 4,
+    "archer": 2,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Trần Bảo (tướng Nam Hán)",
+    "en": "Tran Bao (Southern Han general)"
+   },
+   "hp": 550,
+   "escort": {
+    "light": 2,
+    "heavy": 1
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep10_duongdinhnghe931_b1",
+   "who": "ong_su",
+   "text": {
+    "vi": "Năm 930, quân Nam Hán, một nước ở phía nam Trung Hoa, bắt Khúc Thừa Mỹ và chiếm thành Đại La. Vua Nam Hán để tướng Lý Tiến ở lại giữ thành.",
+    "en": "In 930 the army of Southern Han, a state in southern China, captured Khuc Thua My and took the citadel of Dai La. The Southern Han king left his general Ly Tien to hold it."
+   },
+   "unlock": [
+    "c10_background"
+   ]
+  },
+  {
+   "art": "ep10_duongdinhnghe931_b2",
+   "who": "minh",
+   "text": {
+    "vi": "Vậy có ai đứng lên giành lại thành không hả ông?",
+    "en": "So did anyone stand up to win the citadel back, Grandfather?"
+   },
+   "unlock": [
+    "c10_fiction"
+   ]
+  },
+  {
+   "art": "ep10_duongdinhnghe931_b3",
+   "who": "ong_su",
+   "text": {
+    "vi": "Có chứ! Đó là Dương Đình Nghệ, người Ái Châu, nay thuộc Thanh Hóa. Ông vốn là tướng cũ của họ Khúc và muốn giành lại quyền tự chủ.",
+    "en": "Yes! He was Duong Dinh Nghe, a man of Ai Chau, now in Thanh Hoa. He was a former general of the Khuc family and wanted to win back self-rule."
+   },
+   "unlock": [
+    "c10_duong_dinh_nghe"
+   ]
+  },
+  {
+   "art": "ep10_duongdinhnghe931_b4",
+   "who": "ong_su",
+   "text": {
+    "vi": "Sử cũ chép ông nuôi ba nghìn 'con nuôi', tức những người lính thân tín được ông coi như con. Con số ấy khó kiểm chứng, nên em hãy xem thẻ truyền thuyết nhé!",
+    "en": "Old chronicles say he raised three thousand 'adopted sons', loyal fighters he treated like his own children. The number is hard to check, so look at the legend card!"
+   },
+   "unlock": [
+    "c10_con_nuoi"
+   ]
+  },
+  {
+   "art": "ep10_duongdinhnghe931_b5",
+   "who": "ong_su",
+   "text": {
+    "vi": "Năm 931, ông kéo quân từ Ái Châu ra vây thành Đại La. Vua Nam Hán sai Trần Bảo đem quân sang cứu, nhưng viện binh chưa đến thì thành đã bị hạ. Lý Tiến bỏ chạy về nước.",
+    "en": "In 931 he marched from Ai Chau and besieged the citadel of Dai La. The Southern Han king sent Tran Bao with troops to help, but the citadel fell before they arrived. Ly Tien fled home."
+   },
+   "unlock": [
+    "c10_931"
+   ]
+  },
+  {
+   "art": "ep10_duongdinhnghe931_b6",
+   "who": "ong_su",
+   "text": {
+    "vi": "Đến lượt em! Hãy giành lại thành Đại La, rồi đánh bại đạo viện binh của Trần Bảo đang kéo tới. Chúc em may mắn!",
+    "en": "Your turn! Win back the citadel of Dai La, then defeat Tran Bao's reinforcements as they arrive. Good luck!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep10_duongdinhnghe931_b7",
+   "who": "ong_su",
+   "text": {
+    "vi": "Trần Bảo đến nơi và cho quân vây thành. Dương Đình Nghệ đem quân ra đánh. Trần Bảo thua và chết trận. Quân Nam Hán bị đuổi khỏi Đại La.",
+    "en": "Tran Bao arrived and besieged the citadel. Duong Dinh Nghe led his troops out to fight. Tran Bao was defeated and died in battle. The Southern Han army was driven out of Dai La."
+   },
+   "unlock": [
+    "c10_tran_bao"
+   ]
+  },
+  {
+   "art": "ep10_duongdinhnghe931_b8",
+   "who": "ong_su",
+   "text": {
+    "vi": "Sau chiến thắng, Dương Đình Nghệ tự xưng tiết độ sứ và cai quản đất nước. Ông giao Ái Châu cho Ngô Quyền, tướng và cũng là con rể của ông. Đinh Công Trứ thì trông coi Hoan Châu.",
+    "en": "After the victory Duong Dinh Nghe took the title of tiet do su, or governor, and ran the land. He put Ai Chau in the hands of Ngo Quyen, his general and also his son-in-law. Dinh Cong Tru looked after Hoan Chau."
+   },
+   "unlock": [
+    "c10_tiet_do_su",
+    "c10_generals"
+   ]
+  },
+  {
+   "art": "ep10_duongdinhnghe931_b9",
+   "who": "ong_su",
+   "text": {
+    "vi": "Sử cũ chép rất ít về khoảng sáu năm ông cầm quyền. Mùa xuân năm 937, ông bị một tướng dưới quyền là Kiều Công Tiễn giết hại. Kiều Công Tiễn lên thay ông. Sử không chép rõ vì sao.",
+    "en": "Old chronicles say very little about his roughly six years in power. In the spring of 937 he was killed by Kieu Cong Tien, one of his own generals, who took his place. The chronicles do not say why."
+   },
+   "unlock": [
+    "c10_937",
+    "c10_disputes"
+   ]
+  },
+  {
+   "art": "ep10_duongdinhnghe931_b10",
+   "who": "ong_su",
+   "text": {
+    "vi": "Lúc ấy Ngô Quyền, con rể của Dương Đình Nghệ, đang trông coi Ái Châu. Ông ấy sẽ làm gì? Hãy lật sang trang sau nhé!",
+    "en": "At that time Ngo Quyen, Duong Dinh Nghe's son-in-law, was in charge of Ai Chau. What will he do? Turn the page!"
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Năm 930, quân Nam Hán chiếm Đại La và để Lý Tiến ở lại giữ thành.",
+   "en": "In 930 the Southern Han army took Dai La and left Ly Tien to hold it."
+  },
+  {
+   "vi": "Năm 931, Dương Đình Nghệ từ Ái Châu kéo ra, giành lại Đại La và đánh bại viện binh của Trần Bảo.",
+   "en": "In 931 Duong Dinh Nghe marched from Ai Chau, won back Dai La and defeated Tran Bao's reinforcements."
+  },
+  {
+   "vi": "Ông tự xưng tiết độ sứ, nối tiếp nền tự chủ. Năm 937 ông bị Kiều Công Tiễn giết hại.",
+   "en": "He took the title of governor and continued self-rule. In 937 he was killed by Kieu Cong Tien."
+  },
+  {
+   "vi": "Con số ba nghìn con nuôi khó kiểm chứng; Minh và diễn biến trận đánh trong game là hư cấu.",
+   "en": "The figure of three thousand adopted sons is hard to check; Minh and the way the battle plays out in the game are fiction."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Hạ lính nhẹ trước để mở đường tới cổng thành.",
+   "en": "Take out the light troops first to open the way to the gate."
+  },
+  {
+   "vi": "Cung thủ bắn từ xa. Hãy áp sát thật nhanh rồi lùi ra.",
+   "en": "Archers shoot from afar. Close in fast, then step back."
+  },
+  {
+   "vi": "Khi Trần Bảo xuất hiện, hạ lính hộ vệ trước rồi mới đánh tướng.",
+   "en": "When Tran Bao appears, defeat his escorts before you fight the general."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "Ong Su"
+    },
+    "text": {
+     "vi": "Quân Nam Hán giữ thành lại kéo ra. Giữ vững đội hình!",
+     "en": "The Southern Han garrison is coming out again. Hold your formation!"
+    }
+   },
+   {
+    "who": "minh",
+    "name": {
+     "vi": "Minh",
+     "en": "Minh"
+    },
+    "text": {
+     "vi": "Lại một toán quân nữa kìa ông ơi! Cẩn thận!",
+     "en": "Another band of soldiers, Grandfather! Watch out!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "Ong Su"
+    },
+    "text": {
+     "vi": "Viện binh Nam Hán do Trần Bảo chỉ huy đã tới. Trong sử, đạo quân này đã thua trận!",
+     "en": "The Southern Han reinforcements led by Tran Bao have arrived. In history, this army was defeated!"
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "minh",
+    "name": {
+     "vi": "Minh",
+     "en": "Minh"
+    },
+    "text": {
+     "vi": "Quân của hắn nao núng rồi! Cố lên!",
+     "en": "His troops are wavering! Keep going!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "Ong Su"
+    },
+    "text": {
+     "vi": "Thành Đại La đã trở về tay người Việt!",
+     "en": "The citadel of Dai La is back in Viet hands!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Trần Bảo đã thua trận. Theo sử cũ, ông ta chết trong trận đánh ở Đại La năm 931.",
+    "en": "Tran Bao is defeated. According to the old chronicles, he died in the fighting at Dai La in 931."
+   },
+   "codex": "c10_tran_bao"
+  }
+ },
+ "codex": [
+  {
+   "id": "c10_background",
+   "kind": "true",
+   "title": {
+    "vi": "Nam Hán chiếm Đại La",
+    "en": "Southern Han takes Dai La"
+   },
+   "body": {
+    "vi": "Năm 930, quân Nam Hán, một nước ở phía nam Trung Hoa, bắt Khúc Thừa Mỹ và chiếm thành Đại La. Vua Nam Hán để tướng Lý Tiến ở lại giữ thành. Toàn thư ghi việc này vào năm 923, nhưng nhiều nhà sử học theo năm 930.",
+    "en": "In 930 the army of Southern Han, a state in southern China, captured Khuc Thua My and took the citadel of Dai La. The Southern Han king left his general Ly Tien to hold it. The Toan thu dates this to 923, but many historians follow 930."
+   },
+   "source": "Tư trị thông giám, q.277 (Wikisource); Đại Việt sử ký toàn thư, Ngoại kỷ q.5 (Wikisource); Wikipedia en: Liu Yan (emperor); Wikipedia vi: Dương Đình Nghệ",
+   "vocab": [
+    {
+     "en": "to occupy",
+     "vi": "chiếm đóng"
+    },
+    {
+     "en": "garrison",
+     "vi": "quân giữ thành"
+    }
+   ]
+  },
+  {
+   "id": "c10_duong_dinh_nghe",
+   "kind": "true",
+   "title": {
+    "vi": "Dương Đình Nghệ",
+    "en": "Duong Dinh Nghe"
+   },
+   "body": {
+    "vi": "Dương Đình Nghệ là người Ái Châu, nay thuộc Thanh Hóa, và là tướng cũ của họ Khúc. Năm 931 ông đuổi quân Nam Hán khỏi Đại La. Có sách chép tên ông là Dương Diên Nghệ, vì hai chữ Hán 'Đình' và 'Diên' viết gần giống nhau.",
+    "en": "Duong Dinh Nghe came from Ai Chau, now in Thanh Hoa, and was a former general of the Khuc family. In 931 he drove the Southern Han army out of Dai La. Some books write his name as Duong Dien Nghe, because the two Chinese characters look alike."
+   },
+   "source": "Khâm định Việt sử thông giám cương mục, Tiền biên q.5; Đại Việt sử ký toàn thư, Ngoại kỷ q.5 (Wikisource); Wikipedia vi/en: Dương Đình Nghệ; báo Nhân Dân",
+   "vocab": [
+    {
+     "en": "general",
+     "vi": "vị tướng"
+    },
+    {
+     "en": "former",
+     "vi": "cũ, trước đây"
+    }
+   ]
+  },
+  {
+   "id": "c10_con_nuoi",
+   "kind": "legend",
+   "title": {
+    "vi": "Ba nghìn con nuôi",
+    "en": "Three thousand adopted sons"
+   },
+   "body": {
+    "vi": "Sử cũ chép Dương Đình Nghệ nuôi ba nghìn 'con nuôi' để mưu giành lại Giao Châu. Các nhà sử học hiểu đó là những người lính thân tín được ông coi như con. Con số 3.000 là số tròn, khó kiểm chứng. Chuyện ông mở lò vật để chiêu mộ người tài cũng chưa chắc chắn.",
+    "en": "Old chronicles say Duong Dinh Nghe raised three thousand 'adopted sons' in order to win back Giao Chau. Historians understand them as loyal fighters he treated like sons. The number 3,000 is a round figure and hard to check. The story that he opened a wrestling school to gather strong men is also uncertain."
+   },
+   "source": "Tư trị thông giám, q.277 (Wikisource); Đại Việt sử ký toàn thư, Ngoại kỷ q.5 (Wikisource); Khâm định Việt sử thông giám cương mục, Tiền biên q.5; Wikipedia vi: Dương Đình Nghệ (chuyện lò vật)",
+   "vocab": [
+    {
+     "en": "adopted son",
+     "vi": "con nuôi"
+    },
+    {
+     "en": "loyal",
+     "vi": "trung thành"
+    }
+   ]
+  },
+  {
+   "id": "c10_931",
+   "kind": "true",
+   "title": {
+    "vi": "Giành lại Đại La năm 931",
+    "en": "Winning back Dai La in 931"
+   },
+   "body": {
+    "vi": "Năm 931, Dương Đình Nghệ kéo quân từ Ái Châu ra vây thành Đại La. Vua Nam Hán sai Trần Bảo đem quân sang cứu, nhưng viện binh chưa đến thì thành đã bị hạ. Lý Tiến bỏ chạy về nước.",
+    "en": "In 931 Duong Dinh Nghe marched from Ai Chau and besieged the citadel of Dai La. The Southern Han king sent Tran Bao with troops to help, but the citadel fell before the reinforcements arrived. Ly Tien fled home."
+   },
+   "source": "Đại Việt sử ký toàn thư, Ngoại kỷ q.5 (Wikisource); Tư trị thông giám, q.277 (Wikisource); Khâm định Việt sử thông giám cương mục, Tiền biên q.5; báo Nhân Dân",
+   "vocab": [
+    {
+     "en": "to besiege",
+     "vi": "vây thành"
+    },
+    {
+     "en": "reinforcements",
+     "vi": "viện binh"
+    }
+   ]
+  },
+  {
+   "id": "c10_tran_bao",
+   "kind": "true",
+   "title": {
+    "vi": "Trần Bảo, tướng Nam Hán",
+    "en": "Tran Bao, the Southern Han general"
+   },
+   "body": {
+    "vi": "Trần Bảo được vua Nam Hán sai đem quân sang cứu Lý Tiến. Khi ông ta đến nơi thì thành đã mất, nên ông ta cho quân vây thành. Dương Đình Nghệ đem quân ra đánh, Trần Bảo thua và chết trận. Sử Trung Quốc chép tên ông ta là Trình Bảo.",
+    "en": "Tran Bao was sent by the Southern Han king with troops to save Ly Tien. When he arrived the citadel had already fallen, so he besieged it. Duong Dinh Nghe came out to fight; Tran Bao was defeated and died in battle. Chinese histories write his name as Trinh Bao (Cheng Bao)."
+   },
+   "source": "Đại Việt sử ký toàn thư, Ngoại kỷ q.5 (Wikisource); Tư trị thông giám, q.277 (Wikisource); Khâm định Việt sử thông giám cương mục, Tiền biên q.5; Wikipedia vi/en: Dương Đình Nghệ",
+   "vocab": [
+    {
+     "en": "to defeat",
+     "vi": "đánh bại"
+    },
+    {
+     "en": "commander",
+     "vi": "tướng chỉ huy"
+    }
+   ]
+  },
+  {
+   "id": "c10_tiet_do_su",
+   "kind": "true",
+   "title": {
+    "vi": "Tự xưng tiết độ sứ",
+    "en": "Taking the title of governor"
+   },
+   "body": {
+    "vi": "Sau chiến thắng, Dương Đình Nghệ tự xưng tiết độ sứ và cai quản đất nước, nối tiếp nền tự chủ của họ Khúc. Ông không xưng vua. Sử cũ chép rất ít về khoảng sáu năm ông cầm quyền, từ năm 931 đến năm 937.",
+    "en": "After the victory Duong Dinh Nghe took the title of tiet do su (governor) and ran the land, continuing the self-rule begun by the Khuc. He did not call himself king. Old chronicles say very little about his roughly six years in power, from 931 to 937."
+   },
+   "source": "Đại Việt sử ký toàn thư, Ngoại kỷ q.5 (Wikisource); Khâm định Việt sử thông giám cương mục, Tiền biên q.5; Wikipedia vi: Dương Đình Nghệ, Thời kỳ tự chủ Việt Nam; báo Nhân Dân",
+   "vocab": [
+    {
+     "en": "self-rule",
+     "vi": "tự chủ"
+    },
+    {
+     "en": "to govern",
+     "vi": "cai quản"
+    }
+   ]
+  },
+  {
+   "id": "c10_generals",
+   "kind": "true",
+   "title": {
+    "vi": "Ngô Quyền và Đinh Công Trứ",
+    "en": "Ngo Quyen and Dinh Cong Tru"
+   },
+   "body": {
+    "vi": "Sử cũ nhắc tên một số tướng dưới quyền Dương Đình Nghệ. Ngô Quyền là tướng và cũng là con rể của ông, được giao trông coi Ái Châu. Đinh Công Trứ, cha của Đinh Bộ Lĩnh, được giao trông coi Hoan Châu, nay thuộc Nghệ An.",
+    "en": "Old chronicles name some of the generals who served Duong Dinh Nghe. Ngo Quyen was his general and also his son-in-law, and was put in charge of Ai Chau. Dinh Cong Tru, father of Dinh Bo Linh, was put in charge of Hoan Chau, now in Nghe An."
+   },
+   "source": "Khâm định Việt sử thông giám cương mục, Tiền biên q.5; An Nam chí lược và Việt sử tiêu án (dẫn trong Wikipedia vi: Đinh Tiên Hoàng); Wikipedia vi: Ngô Quyền; báo Nhân Dân",
+   "vocab": [
+    {
+     "en": "son-in-law",
+     "vi": "con rể"
+    },
+    {
+     "en": "to put in charge",
+     "vi": "giao trông coi"
+    }
+   ]
+  },
+  {
+   "id": "c10_937",
+   "kind": "true",
+   "title": {
+    "vi": "Năm 937: Kiều Công Tiễn",
+    "en": "The year 937: Kieu Cong Tien"
+   },
+   "body": {
+    "vi": "Mùa xuân năm 937, Dương Đình Nghệ bị Kiều Công Tiễn, một tướng dưới quyền ông, giết hại. Kiều Công Tiễn là người Phong Châu và lên thay làm tiết độ sứ. Sử cũ chỉ chép ngắn gọn, không kể rõ việc xảy ra như thế nào và vì sao.",
+    "en": "In the spring of 937 Duong Dinh Nghe was killed by Kieu Cong Tien, one of his own generals. Kieu Cong Tien came from Phong Chau and took his place as governor. The old chronicles record this only briefly and do not say how or why it happened."
+   },
+   "source": "Đại Việt sử ký toàn thư, Ngoại kỷ q.5 (Wikisource); Khâm định Việt sử thông giám cương mục, Tiền biên q.5; Wikipedia vi/en: Kiều Công Tiễn; báo Nhân Dân",
+   "vocab": [
+    {
+     "en": "to betray",
+     "vi": "phản bội"
+    },
+    {
+     "en": "to seize power",
+     "vi": "cướp quyền"
+    }
+   ]
+  },
+  {
+   "id": "c10_disputes",
+   "kind": "legend",
+   "title": {
+    "vi": "Điều còn chưa rõ",
+    "en": "What is still unclear"
+   },
+   "body": {
+    "vi": "Toàn thư chép Lý Tiến vội báo tin cho vua Nam Hán. Sử Trung Quốc lại chép ông ta nhận của đút lót nên im lặng, sau bị vua Nam Hán giết. Có sách chép Kiều Công Tiễn là con nuôi của Dương Đình Nghệ, có sách chỉ gọi là tướng. Các sách chép khác nhau.",
+    "en": "The Toan thu says Ly Tien hurried to warn the Southern Han king. A Chinese history says instead that he took bribes and kept silent, and was later put to death by his king. Some books call Kieu Cong Tien an adopted son of Duong Dinh Nghe, others only his general. The books differ."
+   },
+   "source": "Đại Việt sử ký toàn thư, Ngoại kỷ q.5 (Wikisource); Tư trị thông giám, q.277 (Wikisource); Wikipedia en: Kiều Công Tiễn (dẫn Đại Việt sử lược); Wikipedia zh: 楊廷藝",
+   "vocab": [
+    {
+     "en": "bribe",
+     "vi": "của đút lót"
+    },
+    {
+     "en": "to differ",
+     "vi": "khác nhau"
+    }
+   ]
+  },
+  {
+   "id": "c10_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Minh và trận đánh trong game",
+    "en": "Minh and the battle in the game"
+   },
+   "body": {
+    "vi": "Minh là nhân vật do trò chơi tạo ra. Sử cũ chỉ chép vài dòng về trận Đại La năm 931, nên các đợt quân và cách đánh trong game là hư cấu. Lời thoại của Minh và Ông Sử cũng do trò chơi viết. Dương Đình Nghệ, Lý Tiến và Trần Bảo là người có thật.",
+    "en": "Minh is a character created by the game. Old chronicles give only a few lines about the fight for Dai La in 931, so the enemy waves and the way the battle plays out in the game are fiction. The lines spoken by Minh and Ong Su are also written by the game. Duong Dinh Nghe, Ly Tien and Tran Bao were real people."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "chronicle",
+     "vi": "sách sử cũ"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q10_01",
+   "topic": "ep10_duongdinhnghe931",
+   "q": {
+    "vi": "Ai đuổi quân Nam Hán khỏi thành Đại La năm 931?",
+    "en": "Who drove the Southern Han army out of Dai La citadel in 931?"
+   },
+   "choices": [
+    {
+     "vi": "Khúc Thừa Dụ",
+     "en": "Khuc Thua Du"
+    },
+    {
+     "vi": "Dương Đình Nghệ",
+     "en": "Duong Dinh Nghe"
+    },
+    {
+     "vi": "Đinh Bộ Lĩnh",
+     "en": "Dinh Bo Linh"
+    },
+    {
+     "vi": "Lý Công Uẩn",
+     "en": "Ly Cong Uan"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Dương Đình Nghệ là tướng cũ của họ Khúc.",
+    "en": "Duong Dinh Nghe was a former general of the Khuc family."
+   }
+  },
+  {
+   "id": "q10_02",
+   "topic": "ep10_duongdinhnghe931",
+   "q": {
+    "vi": "Dương Đình Nghệ là người vùng nào?",
+    "en": "Where was Duong Dinh Nghe from?"
+   },
+   "choices": [
+    {
+     "vi": "Ái Châu (nay thuộc Thanh Hóa)",
+     "en": "Ai Chau (now in Thanh Hoa)"
+    },
+    {
+     "vi": "Hồng Châu (nay thuộc Hải Dương)",
+     "en": "Hong Chau (now in Hai Duong)"
+    },
+    {
+     "vi": "Hoa Lư (nay thuộc Ninh Bình)",
+     "en": "Hoa Lu (now in Ninh Binh)"
+    },
+    {
+     "vi": "Phong Châu",
+     "en": "Phong Chau"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Năm 931 ông kéo quân từ Ái Châu ra Đại La.",
+    "en": "In 931 he marched from Ai Chau to Dai La."
+   }
+  },
+  {
+   "id": "q10_03",
+   "topic": "ep10_duongdinhnghe931",
+   "q": {
+    "vi": "Theo sử cũ, Dương Đình Nghệ nuôi bao nhiêu 'con nuôi'?",
+    "en": "According to old chronicles, how many 'adopted sons' did Duong Dinh Nghe raise?"
+   },
+   "choices": [
+    {
+     "vi": "Ba mươi",
+     "en": "Thirty"
+    },
+    {
+     "vi": "Ba trăm",
+     "en": "Three hundred"
+    },
+    {
+     "vi": "Ba nghìn",
+     "en": "Three thousand"
+    },
+    {
+     "vi": "Ba vạn",
+     "en": "Thirty thousand"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Đây là số tròn do sử cũ chép, khó kiểm chứng.",
+    "en": "This is a round figure from old chronicles and is hard to check."
+   }
+  },
+  {
+   "id": "q10_04",
+   "topic": "ep10_duongdinhnghe931",
+   "q": {
+    "vi": "Ai đem viện binh Nam Hán sang cứu thành Đại La và thua trận năm 931?",
+    "en": "Who led the Southern Han reinforcements to Dai La and was defeated in 931?"
+   },
+   "choices": [
+    {
+     "vi": "Tô Định",
+     "en": "To Dinh"
+    },
+    {
+     "vi": "Mã Viện",
+     "en": "Ma Vien"
+    },
+    {
+     "vi": "Lưu Hoằng Tháo",
+     "en": "Liu Hongcao"
+    },
+    {
+     "vi": "Trần Bảo",
+     "en": "Tran Bao"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Sử Trung Quốc chép tên ông ta là Trình Bảo.",
+    "en": "Chinese histories write his name as Trinh Bao (Cheng Bao)."
+   }
+  },
+  {
+   "id": "q10_05",
+   "topic": "ep10_duongdinhnghe931",
+   "q": {
+    "vi": "Sau chiến thắng năm 931, Dương Đình Nghệ tự xưng là gì?",
+    "en": "What title did Duong Dinh Nghe take after the victory of 931?"
+   },
+   "choices": [
+    {
+     "vi": "Hoàng đế",
+     "en": "Emperor"
+    },
+    {
+     "vi": "Tiết độ sứ",
+     "en": "Tiet do su (governor)"
+    },
+    {
+     "vi": "Vua",
+     "en": "King"
+    },
+    {
+     "vi": "Thái thú",
+     "en": "Prefect"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Giống như họ Khúc, ông không xưng vua.",
+    "en": "Like the Khuc family, he did not call himself king."
+   }
+  },
+  {
+   "id": "q10_06",
+   "topic": "ep10_duongdinhnghe931",
+   "q": {
+    "vi": "Dương Đình Nghệ giao Ái Châu cho ai trông coi?",
+    "en": "Whom did Duong Dinh Nghe put in charge of Ai Chau?"
+   },
+   "choices": [
+    {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    },
+    {
+     "vi": "Lý Tiến",
+     "en": "Ly Tien"
+    },
+    {
+     "vi": "Khúc Hạo",
+     "en": "Khuc Hao"
+    },
+    {
+     "vi": "Lê Hoàn",
+     "en": "Le Hoan"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Ngô Quyền là tướng và cũng là con rể của ông.",
+    "en": "Ngo Quyen was his general and also his son-in-law."
+   }
+  },
+  {
+   "id": "q10_07",
+   "topic": "ep10_duongdinhnghe931",
+   "q": {
+    "vi": "Năm 937, ai đã giết hại Dương Đình Nghệ?",
+    "en": "Who killed Duong Dinh Nghe in 937?"
+   },
+   "choices": [
+    {
+     "vi": "Trần Bảo",
+     "en": "Tran Bao"
+    },
+    {
+     "vi": "Đinh Công Trứ",
+     "en": "Dinh Cong Tru"
+    },
+    {
+     "vi": "Kiều Công Tiễn",
+     "en": "Kieu Cong Tien"
+    },
+    {
+     "vi": "Khúc Thừa Mỹ",
+     "en": "Khuc Thua My"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Kiều Công Tiễn là một tướng dưới quyền ông, người Phong Châu.",
+    "en": "Kieu Cong Tien was one of his own generals, from Phong Chau."
+   }
+  },
+  {
+   "id": "q10_08",
+   "topic": "ep10_duongdinhnghe931",
+   "q": {
+    "vi": "'Reinforcements' trong tiếng Việt nghĩa là gì?",
+    "en": "What is 'reinforcements' in Vietnamese?"
+   },
+   "choices": [
+    {
+     "vi": "Thành lũy",
+     "en": "A fortress"
+    },
+    {
+     "vi": "Con rể",
+     "en": "A son-in-law"
+    },
+    {
+     "vi": "Của đút lót",
+     "en": "A bribe"
+    },
+    {
+     "vi": "Viện binh",
+     "en": "Extra troops sent to help"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Trần Bảo đem viện binh sang cứu Lý Tiến.",
+    "en": "Tran Bao brought reinforcements to save Ly Tien."
+   }
+  }
+ ]
+}

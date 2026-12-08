@@ -1,0 +1,750 @@
+{
+ "id": "ep17b_nhaho1400",
+ "status": "draft",
+ "era": {
+  "vi": "Thời Hồ",
+  "en": "The Ho dynasty"
+ },
+ "year": {
+  "vi": "1400–1407",
+  "en": "1400–1407"
+ },
+ "title": {
+  "vi": "Nhà Hồ và thành Tây Đô",
+  "en": "The Ho Dynasty and the Stone Citadel"
+ },
+ "blurb": {
+  "vi": "Năm 1400, Hồ Quý Ly lên ngôi thay nhà Trần và đổi tên nước là Đại Ngu. Ông cải cách nhiều việc: tiền giấy, hạn điền, thi cử, dời đô về Tây Đô. Năm 1406–1407 quân Minh sang đánh. Nhà Hồ thất bại và đất nước rơi vào tay nhà Minh.",
+  "en": "In 1400 Ho Quy Ly took the throne from the Tran and renamed the country Dai Ngu. He made many reforms: paper money, land limits, examinations, a new capital at Tay Do. In 1406–1407 the Ming army invaded. The Ho dynasty was defeated and the country fell under Ming rule."
+ },
+ "objective": {
+  "vi": "Giữ cổng thành Đa Bang trước quân Minh của tướng Trương Phụ!",
+  "en": "Hold the gate of Da Bang fortress against Commander Zhang Fu's Ming army!"
+ },
+ "art": {
+  "bg": "ep17b_nhaho1400_bg",
+  "card": "ep17b_nhaho1400_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "defend",
+  "modifier": "none",
+  "faction_color": "#4f7d6a",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 1,
+    "heavy": 1
+   },
+   {
+    "light": 3,
+    "archer": 3,
+    "heavy": 2
+   },
+   {
+    "light": 4,
+    "archer": 4,
+    "heavy": 3
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Trương Phụ",
+    "en": "Zhang Fu"
+   },
+   "hp": 650,
+   "escort": {
+    "light": 2,
+    "heavy": 1
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep17b_nhaho1400_b1",
+   "who": "ong_su",
+   "unlock": [
+    "c17b_ho_quy_ly"
+   ],
+   "text": {
+    "vi": "Cuối thế kỷ 14, nhà Trần suy yếu. Quyền lực trong triều dần về tay Hồ Quý Ly, một vị quan lớn. Năm 1400, ông phế vua nhỏ Trần Thiếu Đế, cháu ngoại của mình, rồi lên ngôi và đổi tên nước thành Đại Ngu.",
+    "en": "In the late 14th century the Tran dynasty grew weak. Power at court passed to Ho Quy Ly, a great minister. In 1400 he removed the child king Tran Thieu De, his own grandson, took the throne and renamed the country Dai Ngu."
+   }
+  },
+  {
+   "art": "ep17b_nhaho1400_b2",
+   "who": "ong_su",
+   "unlock": [
+    "c17b_money_land"
+   ],
+   "text": {
+    "vi": "Từ khi còn làm quan nhà Trần, Hồ Quý Ly đã bắt đầu cải cách. Năm 1396 ông cho phát hành tiền giấy thay tiền đồng. Năm 1397 ông đặt phép hạn điền, giới hạn số ruộng mỗi người được giữ. Năm 1401 nhà Hồ đặt phép hạn nô.",
+    "en": "Ho Quy Ly began his reforms while he was still a Tran minister. In 1396 he issued paper money to replace copper coins. In 1397 he set a land limit on how many fields one person could keep. In 1401 the Ho court limited the number of bonded servants."
+   }
+  },
+  {
+   "art": "ep17b_nhaho1400_b3",
+   "who": "ong_su",
+   "unlock": [
+    "c17b_exams"
+   ],
+   "text": {
+    "vi": "Nhà Hồ cũng sửa lại việc học và thi. Năm 1404, kỳ thi có thêm phần viết chữ và làm toán. Chữ Nôm, chữ dùng để viết tiếng Việt thời đó, được coi trọng hơn.",
+    "en": "The Ho court also changed schooling and examinations. In 1404 the exams gained a new part on writing and arithmetic. Nom script, used to write Vietnamese at that time, was given more respect."
+   }
+  },
+  {
+   "art": "ep17b_nhaho1400_b4",
+   "who": "ong_su",
+   "unlock": [
+    "c17b_tay_do"
+   ],
+   "text": {
+    "vi": "Năm 1397, Hồ Quý Ly cho xây một tòa thành đá lớn ở Thanh Hóa, gọi là Tây Đô, rồi dời kinh đô về đó. Thăng Long được gọi là Đông Đô. Ngày nay tòa thành ấy có tên Thành nhà Hồ và là Di sản thế giới.",
+    "en": "In 1397 Ho Quy Ly had a great stone citadel built in Thanh Hoa, called Tay Do, and moved the capital there. Thang Long was renamed Dong Do. Today it is known as the Citadel of the Ho Dynasty and is a World Heritage site."
+   }
+  },
+  {
+   "art": "ep17b_nhaho1400_b5",
+   "who": "ong_su",
+   "unlock": [
+    "c17b_two_views",
+    "c17b_long_dan"
+   ],
+   "text": {
+    "vi": "Nhưng nhiều người vẫn nhớ nhà Trần và không quen với những thay đổi quá gấp. Sử chép rằng năm 1405, khi triều đình bàn việc chống nhà Minh, con cả của Hồ Quý Ly là Hồ Nguyên Trừng nói ông không sợ đánh, chỉ sợ lòng dân không theo.",
+    "en": "But many people still missed the Tran and were not used to such fast changes. The chronicles record that in 1405, when the court discussed resisting the Ming, Ho Quy Ly's eldest son Ho Nguyen Trung said he did not fear fighting; he only feared the people would not follow."
+   }
+  },
+  {
+   "art": "ep17b_nhaho1400_b6",
+   "who": "ong_su",
+   "unlock": [
+    "c17b_ming_invasion",
+    "c17b_fiction"
+   ],
+   "text": {
+    "vi": "Cuối năm 1406, nhà Minh nói là sang giúp nhà Trần và đưa đại quân vào nước ta. Tướng Trương Phụ và Mộc Thạnh chỉ huy. Nhà Hồ dựng phòng tuyến ở thành Đa Bang bên sông Hồng. Đến lượt em: hãy thử giữ cổng thành!",
+    "en": "In late 1406 the Ming said they were coming to help the Tran and sent a great army into our land. Generals Zhang Fu and Mu Sheng led it. The Ho built their defence line at Da Bang fortress on the Red River. Your turn: try to hold the gate!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep17b_nhaho1400_b7",
+   "who": "ong_su",
+   "unlock": [
+    "c17b_da_bang"
+   ],
+   "text": {
+    "vi": "Em giữ cổng thành rất giỏi! Nhưng lịch sử thật thì khác. Khoảng ngày 19–20 tháng 1 năm 1407, quân Minh chiếm được thành Đa Bang. Voi chiến nhà Hồ bị hỏa khí bắn, hoảng sợ quay đầu chạy. Ít ngày sau, Đông Đô và Tây Đô cũng mất.",
+    "en": "You held the gate very well! But real history was different. Around 19–20 January 1407 the Ming army took Da Bang fortress. The Ho war elephants were hit by firearms, panicked and turned back. A few days later Dong Do and Tay Do were lost too."
+   }
+  },
+  {
+   "art": "ep17b_nhaho1400_b8",
+   "who": "ong_su",
+   "text": {
+    "vi": "Mùa xuân năm 1407, quân nhà Hồ còn đánh ở Mộc Phàm Giang và Hàm Tử nhưng đều thua. Giữa tháng 6 năm 1407, Hồ Quý Ly và Hồ Hán Thương bị bắt ở vùng Hà Tĩnh ngày nay rồi bị đưa sang Trung Quốc. Nhà Hồ chỉ tồn tại bảy năm.",
+    "en": "In spring 1407 the Ho army fought again at Moc Pham Giang and Ham Tu but lost both times. In mid-June 1407 Ho Quy Ly and Ho Han Thuong were captured in today's Ha Tinh and taken to China. The Ho dynasty had lasted only seven years."
+   }
+  },
+  {
+   "art": "ep17b_nhaho1400_b9",
+   "who": "ong_su",
+   "unlock": [
+    "c17b_ming_rule"
+   ],
+   "text": {
+    "vi": "Nhà Minh không lập lại nhà Trần như đã nói. Họ biến nước ta thành một tỉnh của nhà Minh, gọi là Giao Chỉ, và đặt quan cai trị. Dân ta phải chịu thuế nặng. Thời kỳ này kéo dài khoảng hai mươi năm.",
+    "en": "The Ming did not restore the Tran as they had said. They turned our country into a Ming province called Jiaozhi and sent officials to rule it. Our people had to pay heavy taxes. This period lasted about twenty years."
+   }
+  },
+  {
+   "art": "ep17b_nhaho1400_b10",
+   "who": "ong_su",
+   "text": {
+    "vi": "Vì sao nhà Hồ thua? Các nhà sử học nêu nhiều lý do: quân Minh đông và mạnh, cải cách quá gấp, lòng dân chưa theo. Nhưng câu chuyện chưa hết. Ở vùng núi Lam Sơn, Thanh Hóa, một cuộc khởi nghĩa sắp bắt đầu. Hẹn em ở màn sau!",
+    "en": "Why did the Ho lose? Historians give several reasons: the Ming army was large and strong, the reforms were too fast, and the people did not yet follow. But the story is not over. In the hills of Lam Son in Thanh Hoa, an uprising is about to begin. See you in the next level!"
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Năm 1400, Hồ Quý Ly lên ngôi thay nhà Trần và đổi tên nước là Đại Ngu. Nhà Hồ tồn tại từ năm 1400 đến năm 1407.",
+   "en": "In 1400 Ho Quy Ly took the throne from the Tran and renamed the country Dai Ngu. The Ho dynasty lasted from 1400 to 1407."
+  },
+  {
+   "vi": "Các cải cách chính: tiền giấy (1396), hạn điền (1397), xây thành Tây Đô (1397), hạn nô (1401), thi thêm viết chữ và toán (1404). Có người khen ông táo bạo, có người chê ông cướp ngôi và làm quá gấp.",
+   "en": "Main reforms: paper money (1396), land limits (1397), Tay Do citadel (1397), limits on bonded servants (1401), writing and arithmetic in exams (1404). Some praise him as bold; others blame him for seizing the throne and moving too fast."
+  },
+  {
+   "vi": "Năm 1406–1407 quân Minh do Trương Phụ và Mộc Thạnh chỉ huy sang đánh. Thành Đa Bang mất tháng 1 năm 1407. Tháng 6 năm 1407 cha con Hồ Quý Ly bị bắt. Nước ta bị nhà Minh cai trị khoảng hai mươi năm.",
+   "en": "In 1406–1407 the Ming army under Zhang Fu and Mu Sheng invaded. Da Bang fortress fell in January 1407. In June 1407 Ho Quy Ly and his son were captured. Our country was ruled by the Ming for about twenty years."
+  },
+  {
+   "vi": "Trong game em giữ được cổng thành, nhưng trong lịch sử cuộc phòng thủ đã thất bại. Thắng màn chơi không có nghĩa là nhà Hồ thắng cuộc chiến. Cảnh giữ cổng và trận đấu với tướng Trương Phụ là hư cấu.",
+   "en": "In the game you held the gate, but in history the defence failed. Winning the level does not mean the Ho won the war. The gate scene and the fight with Zhang Fu are fiction."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Đây là màn phòng thủ. Hãy đứng gần cổng thành và đừng đuổi theo địch quá xa.",
+   "en": "This is a defend level. Stay near the gate and do not chase the enemy too far."
+  },
+  {
+   "vi": "Hạ cung thủ trước, vì chúng bắn từ xa. Lính giáp nặng đi chậm, để sau cũng được.",
+   "en": "Take out the archers first, because they shoot from far away. Heavy troops are slow, so they can wait."
+  },
+  {
+   "vi": "Tướng Trương Phụ có lính hộ vệ. Hãy dọn hộ vệ trước rồi mới đánh tướng.",
+   "en": "Commander Zhang Fu has an escort. Clear the escort first, then fight the commander."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Quân Minh đang tiến tới cổng thành. Giữ vững vị trí!",
+     "en": "The Ming army is coming to the gate. Hold your ground!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Trương Phụ, tướng chỉ huy quân Minh, đã tới trước cổng thành.",
+     "en": "Zhang Fu, commander of the Ming army, has reached the gate."
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Hộ vệ của tướng địch còn đông. Hãy dọn từng nhóm một!",
+     "en": "The enemy commander still has many guards. Clear them group by group!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Em đã giữ được cổng thành trong màn chơi. Giờ hãy nghe lịch sử thật đã diễn ra thế nào.",
+     "en": "You held the gate in the game. Now hear what really happened in history."
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Trong game, Trương Phụ đã bị đẩy lui. Trong lịch sử, quân của ông thắng trận và bắt cha con Hồ Quý Ly năm 1407.",
+    "en": "In the game Zhang Fu is driven back. In history his army won and captured Ho Quy Ly and his son in 1407."
+   },
+   "codex": "c17b_ming_invasion"
+  }
+ },
+ "codex": [
+  {
+   "id": "c17b_ho_quy_ly",
+   "kind": "true",
+   "title": {
+    "vi": "Hồ Quý Ly lên ngôi (1400)",
+    "en": "Ho Quy Ly takes the throne (1400)"
+   },
+   "body": {
+    "vi": "Hồ Quý Ly sinh khoảng năm 1336, là quan lớn và có họ hàng với nhà Trần. Năm 1400, ông phế vua nhỏ Trần Thiếu Đế, cháu ngoại của mình, rồi lên ngôi và đổi tên nước thành Đại Ngu. Chữ Ngu ở đây được giải thích là yên vui. Chưa đầy một năm sau, ông nhường ngôi cho con là Hồ Hán Thương nhưng vẫn nắm quyền.",
+    "en": "Ho Quy Ly was born around 1336. He was a great minister and related to the Tran family. In 1400 he removed the child king Tran Thieu De, his own grandson, took the throne and renamed the country Dai Ngu. The word Ngu here is explained as peace and joy. Less than a year later he passed the throne to his son Ho Han Thuong but kept the real power."
+   },
+   "source": "Wikipedia en/vi: Hồ Quý Ly, Trần Thiếu Đế, Hồ dynasty; Người Kể Sử: Hồ Quý Ly; Bảo tàng Lịch sử quốc gia: Ho Dynasty (1400–1407)",
+   "vocab": [
+    {
+     "en": "throne",
+     "vi": "ngôi vua, ngai vàng"
+    },
+    {
+     "en": "to remove a king (to depose)",
+     "vi": "phế vua, truất ngôi"
+    }
+   ]
+  },
+  {
+   "id": "c17b_money_land",
+   "kind": "true",
+   "title": {
+    "vi": "Tiền giấy, hạn điền, hạn nô",
+    "en": "Paper money and limits on land and servants"
+   },
+   "body": {
+    "vi": "Năm 1396, khi còn làm quan nhà Trần, Hồ Quý Ly cho phát hành tiền giấy Thông bảo hội sao thay tiền đồng. Năm 1397 có phép hạn điền: trừ đại vương và trưởng công chúa, mỗi người chỉ được giữ nhiều nhất 10 mẫu ruộng, phần thừa nộp cho nhà nước. Năm 1401 có phép hạn nô, giới hạn số nô tì. Tiền giấy dễ bị làm giả nên dân không tin dùng.",
+    "en": "In 1396, while still a Tran minister, Ho Quy Ly issued paper money called Thong bao hoi sao to replace copper coins. In 1397 came the land limit: except for the highest princes and princesses, each person could keep at most 10 mau of fields, and the rest went to the state. In 1401 a law limited the number of bonded servants. The paper money was easy to forge, so people did not trust it."
+   },
+   "source": "SGK Lịch sử 11, bài Cuộc cải cách của Hồ Quý Ly và triều Hồ (qua vietjack.com); Vietnam Law Magazine: The State and Law under the Ho Dynasty; vusta.vn: Hồ Quý Ly; Wikipedia vi: Nhà Hồ",
+   "vocab": [
+    {
+     "en": "paper money",
+     "vi": "tiền giấy"
+    },
+    {
+     "en": "land limit",
+     "vi": "hạn điền (giới hạn ruộng đất)"
+    }
+   ]
+  },
+  {
+   "id": "c17b_exams",
+   "kind": "true",
+   "title": {
+    "vi": "Thi cử có thêm môn toán",
+    "en": "Exams with arithmetic"
+   },
+   "body": {
+    "vi": "Nhà Hồ sửa lại việc học và thi. Năm 1404, kỳ thi có thêm phần viết chữ và làm toán. Nhà Hồ mở thêm trường ở các địa phương và coi trọng chữ Nôm, chữ dùng để viết tiếng Việt thời đó. Nhà Hồ còn lập Quảng Tế, nơi lo việc chữa bệnh cho dân.",
+    "en": "The Ho court changed schooling and examinations. In 1404 the exams gained a part on writing and arithmetic. The court opened more schools in the provinces and valued Nom script, used to write Vietnamese at that time. It also set up Quang Te, an office that cared for the sick."
+   },
+   "source": "SGK Lịch sử 11 (qua vietjack.com); Wikipedia vi: Nhà Hồ; kienthuc.net.vn (dẫn Khâm định Việt sử thông giám cương mục); Wikipedia en: Hồ dynasty",
+   "vocab": [
+    {
+     "en": "examination",
+     "vi": "kỳ thi"
+    },
+    {
+     "en": "arithmetic",
+     "vi": "phép tính, môn toán"
+    }
+   ]
+  },
+  {
+   "id": "c17b_tay_do",
+   "kind": "true",
+   "title": {
+    "vi": "Thành nhà Hồ (Tây Đô)",
+    "en": "The Citadel of the Ho Dynasty (Tay Do)"
+   },
+   "body": {
+    "vi": "Năm 1397, Hồ Quý Ly cho xây thành Tây Đô ở vùng Vĩnh Lộc, Thanh Hóa, rồi dời kinh đô về đó. Tường thành ghép bằng những khối đá lớn, nhiều khối nặng hơn 10 tấn. Mỗi cạnh thành dài khoảng 880 mét. Sử cũ chép phần thành đá được xây chỉ trong khoảng ba tháng. Năm 2011, UNESCO công nhận Thành nhà Hồ là Di sản văn hóa thế giới.",
+    "en": "In 1397 Ho Quy Ly had Tay Do citadel built in the Vinh Loc area of Thanh Hoa and moved the capital there. Its walls are made of huge stone blocks, many weighing over 10 tonnes. Each side is about 880 metres long. Old histories record that the stone walls were built in only about three months. In 2011 UNESCO listed the Citadel of the Ho Dynasty as a World Cultural Heritage site."
+   },
+   "source": "UNESCO World Heritage List no. 1358: Citadel of the Ho Dynasty; Wikipedia en: Citadel of the Hồ Dynasty; Wikipedia vi: Thành nhà Hồ; baochinhphu.vn",
+   "vocab": [
+    {
+     "en": "citadel",
+     "vi": "thành, thành trì"
+    },
+    {
+     "en": "World Heritage",
+     "vi": "Di sản thế giới"
+    }
+   ]
+  },
+  {
+   "id": "c17b_two_views",
+   "kind": "true",
+   "title": {
+    "vi": "Cướp ngôi hay cải cách? Hai cách nhìn",
+    "en": "Usurper or reformer? Two views"
+   },
+   "body": {
+    "vi": "Người xưa và người nay đánh giá Hồ Quý Ly khác nhau. Các sử gia thời Lê như Ngô Sĩ Liên chê ông rất nặng vì đã lấy ngôi nhà Trần và trừ bỏ người chống đối. Nhiều nhà sử học ngày nay coi ông là nhà cải cách táo bạo, nhưng cũng nhận xét ông làm quá gấp, chưa triệt để và để mất lòng dân. Em hãy đọc cả hai cách nhìn rồi tự suy nghĩ.",
+    "en": "People in the past and today judge Ho Quy Ly differently. Le-dynasty historians such as Ngo Si Lien blamed him harshly for taking the Tran throne and removing his opponents. Many historians today see him as a bold reformer, but also say he moved too fast, left things unfinished and lost the people's support. Read both views and think for yourself."
+   },
+   "source": "Người Kể Sử: Hồ Quý Ly (dẫn Ngô Sĩ Liên, Trần Trọng Kim, Viện Sử học); Wikipedia en: Hồ Quý Ly; SGK Lịch sử 11 (qua vietjack.com); Vietnam Law Magazine",
+   "vocab": [
+    {
+     "en": "reformer",
+     "vi": "nhà cải cách"
+    },
+    {
+     "en": "usurper",
+     "vi": "người cướp ngôi"
+    }
+   ]
+  },
+  {
+   "id": "c17b_long_dan",
+   "kind": "true",
+   "title": {
+    "vi": "Hồ Nguyên Trừng và lòng dân",
+    "en": "Ho Nguyen Trung and the people's support"
+   },
+   "body": {
+    "vi": "Hồ Nguyên Trừng là con cả của Hồ Quý Ly, giữ chức Tả tướng quốc. Đại Việt sử ký toàn thư chép rằng năm 1405, khi triều đình bàn nên đánh hay hòa với nhà Minh, ông nói: “Thần không sợ đánh, chỉ sợ lòng dân không theo.” Câu gốc viết bằng chữ Hán nên các bản dịch khác nhau đôi chút. Ông giỏi chế súng. Sau khi bị bắt, ông làm quan chế tạo súng cho nhà Minh.",
+    "en": "Ho Nguyen Trung was Ho Quy Ly's eldest son and Left Chancellor. The Dai Viet su ky toan thu records that in 1405, when the court discussed whether to fight or make peace with the Ming, he said: “I do not fear fighting; I only fear the people will not follow.” The original is in classical Chinese, so translations differ a little. He was skilled at making guns and, after his capture, made them for the Ming."
+   },
+   "source": "Đại Việt sử ký toàn thư (bản dịch 1993, tr. 303–305, dẫn qua Wikipedia vi và Wikiquote vi: Hồ Nguyên Trừng); danviet.vn; sknc.qdnd.vn",
+   "vocab": [
+    {
+     "en": "the people's support",
+     "vi": "lòng dân"
+    },
+    {
+     "en": "chancellor",
+     "vi": "tướng quốc, tể tướng"
+    }
+   ]
+  },
+  {
+   "id": "c17b_ming_invasion",
+   "kind": "true",
+   "title": {
+    "vi": "Quân Minh sang đánh (1406)",
+    "en": "The Ming invasion (1406)"
+   },
+   "body": {
+    "vi": "Năm 1406, nhà Minh đưa về nước một người tự nhận là con cháu vua Trần. Quân nhà Hồ chặn đánh ở biên giới và giết người này. Vua Minh lấy cớ đó cử đại quân sang. Chủ tướng Chu Năng chết bệnh dọc đường nên Trương Phụ lên thay, cùng Mộc Thạnh chỉ huy hai cánh quân. Các nhà sử học ngày nay ước khoảng 215.000 quân. Sử Việt xưa chép 80 vạn, con số có lẽ đã bị nói quá.",
+    "en": "In 1406 the Ming sent home a man who claimed to be a Tran prince. Ho troops ambushed the party at the border and killed him. The Ming emperor used this as a pretext to send a great army. Its chief general Zhu Neng died of illness on the way, so Zhang Fu took command and led the two wings together with Mu Sheng. Historians today estimate about 215,000 troops. Old Vietnamese chronicles say 800,000, a figure that is probably exaggerated."
+   },
+   "source": "Wikipedia en: Ming conquest of Đại Ngu, Zhang Fu, Hồ dynasty; Wikipedia vi: Chiến tranh Đại Ngu – Đại Minh; Người Kể Sử: Hồ Quý Ly",
+   "vocab": [
+    {
+     "en": "pretext",
+     "vi": "cái cớ"
+    },
+    {
+     "en": "commander",
+     "vi": "tướng chỉ huy"
+    }
+   ]
+  },
+  {
+   "id": "c17b_da_bang",
+   "kind": "true",
+   "title": {
+    "vi": "Đa Bang thất thủ, nhà Hồ sụp đổ (1407)",
+    "en": "Da Bang falls and the Ho dynasty ends (1407)"
+   },
+   "body": {
+    "vi": "Thành Đa Bang bên sông Hồng là phòng tuyến chính của nhà Hồ. Khoảng ngày 19–20 tháng 1 năm 1407, quân Minh chiếm được thành. Sử chép quân Minh trùm hình sư tử lên ngựa và dùng hỏa khí, làm voi chiến nhà Hồ hoảng sợ quay lại. Đông Đô và Tây Đô mất theo. Quân Hồ thua tiếp ở Mộc Phàm Giang và Hàm Tử. Giữa tháng 6 năm 1407, cha con Hồ Quý Ly bị bắt ở vùng Hà Tĩnh. Ngày các trận, các sách ghi lệch nhau.",
+    "en": "Da Bang fortress on the Red River was the Ho's main defence line. Around 19–20 January 1407 the Ming army took it. The records say the Ming covered their horses with lion pictures and used guns, so the Ho war elephants panicked and turned back. Dong Do and Tay Do fell next. The Ho lost again at Moc Pham Giang and Ham Tu. In mid-June 1407 Ho Quy Ly and his son were captured in the Ha Tinh area. Books differ on the battle dates."
+   },
+   "source": "Minh thực lục (bản dịch Geoff Wade, NUS: Yong-le năm 4, tháng 12, ngày 11); Wikipedia en: Ming conquest of Đại Ngu; Wikipedia vi: Chiến tranh Đại Ngu – Đại Minh; Người Kể Sử: Hồ Quý Ly",
+   "vocab": [
+    {
+     "en": "fortress",
+     "vi": "thành lũy, pháo đài"
+    },
+    {
+     "en": "war elephant",
+     "vi": "voi chiến"
+    }
+   ]
+  },
+  {
+   "id": "c17b_ming_rule",
+   "kind": "true",
+   "title": {
+    "vi": "Nước ta dưới ách nhà Minh",
+    "en": "Our land under Ming rule"
+   },
+   "body": {
+    "vi": "Nhà Minh nói sang để giúp nhà Trần. Nhưng sau khi thắng, năm 1407 họ đổi nước ta thành tỉnh Giao Chỉ và đặt quan cai trị trực tiếp. Dân phải chịu thuế nặng, nhiều thợ giỏi bị đưa sang Trung Quốc. Nhiều cuộc nổi dậy nổ ra nhưng bị dẹp. Ách cai trị kéo dài khoảng hai mươi năm, cho đến khi khởi nghĩa Lam Sơn thắng lợi.",
+    "en": "The Ming said they came to help the Tran. But after winning, in 1407 they turned our country into the province of Jiaozhi under direct Ming officials. People paid heavy taxes and many skilled craftsmen were taken to China. Many revolts broke out but were put down. Ming rule lasted about twenty years, until the Lam Son uprising won."
+   },
+   "source": "Wikipedia en: Jiaozhi (Ming province), Fourth Era of Northern Domination, Ming conquest of Đại Ngu; Wikipedia vi: Khởi nghĩa Lam Sơn",
+   "vocab": [
+    {
+     "en": "direct rule",
+     "vi": "cai trị trực tiếp"
+    },
+    {
+     "en": "revolt",
+     "vi": "cuộc nổi dậy"
+    }
+   ]
+  },
+  {
+   "id": "c17b_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Cảnh giữ cổng thành trong game (hư cấu)",
+    "en": "Holding the gate in the game (fiction)"
+   },
+   "body": {
+    "vi": "Màn giữ cổng thành là do trò chơi tạo ra. Trong lịch sử, phòng tuyến Đa Bang đã thất thủ vào tháng 1 năm 1407 và nhà Hồ thua cuộc chiến. Thắng màn chơi không có nghĩa là nhà Hồ thắng. Trận đấu với tướng Trương Phụ, số quân và hình dáng quân lính trong game đều là hư cấu.",
+    "en": "The gate defence level is made up by the game. In history the Da Bang line fell in January 1407 and the Ho lost the war. Winning the level does not mean the Ho won. The fight with Zhang Fu, the troop numbers and the soldiers' looks in the game are all fiction."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "gate",
+     "vi": "cổng thành"
+    },
+    {
+     "en": "defeat",
+     "vi": "thất bại"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q17b_01",
+   "topic": "ep17b_nhaho1400",
+   "q": {
+    "vi": "Hồ Quý Ly lên ngôi, lập ra nhà Hồ vào năm nào?",
+    "en": "In which year did Ho Quy Ly take the throne and found the Ho dynasty?"
+   },
+   "choices": [
+    {
+     "vi": "1288",
+     "en": "1288"
+    },
+    {
+     "vi": "1400",
+     "en": "1400"
+    },
+    {
+     "vi": "1418",
+     "en": "1418"
+    },
+    {
+     "vi": "1428",
+     "en": "1428"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Năm 1400 ông phế vua Trần Thiếu Đế rồi lên ngôi.",
+    "en": "In 1400 he removed King Tran Thieu De and took the throne."
+   }
+  },
+  {
+   "id": "q17b_02",
+   "topic": "ep17b_nhaho1400",
+   "q": {
+    "vi": "Nhà Hồ đổi tên nước thành gì?",
+    "en": "What did the Ho dynasty rename the country?"
+   },
+   "choices": [
+    {
+     "vi": "Đại Ngu",
+     "en": "Dai Ngu"
+    },
+    {
+     "vi": "Vạn Xuân",
+     "en": "Van Xuan"
+    },
+    {
+     "vi": "Đại Cồ Việt",
+     "en": "Dai Co Viet"
+    },
+    {
+     "vi": "Âu Lạc",
+     "en": "Au Lac"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Chữ Ngu trong Đại Ngu được giải thích là yên vui.",
+    "en": "The word Ngu in Dai Ngu is explained as peace and joy."
+   }
+  },
+  {
+   "id": "q17b_03",
+   "topic": "ep17b_nhaho1400",
+   "q": {
+    "vi": "Năm 1396, Hồ Quý Ly cho phát hành loại tiền mới nào?",
+    "en": "What new kind of money did Ho Quy Ly issue in 1396?"
+   },
+   "choices": [
+    {
+     "vi": "Tiền vàng",
+     "en": "Gold coins"
+    },
+    {
+     "vi": "Tiền vỏ sò",
+     "en": "Shell money"
+    },
+    {
+     "vi": "Tiền giấy",
+     "en": "Paper money"
+    },
+    {
+     "vi": "Tiền bạc",
+     "en": "Silver coins"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Đó là tiền giấy Thông bảo hội sao, dùng thay tiền đồng.",
+    "en": "It was the Thong bao hoi sao paper money, used in place of copper coins."
+   }
+  },
+  {
+   "id": "q17b_04",
+   "topic": "ep17b_nhaho1400",
+   "q": {
+    "vi": "Phép hạn điền năm 1397 quy định điều gì?",
+    "en": "What did the land limit of 1397 do?"
+   },
+   "choices": [
+    {
+     "vi": "Cấm trồng lúa",
+     "en": "It banned growing rice"
+    },
+    {
+     "vi": "Chia đều ruộng cho mọi người",
+     "en": "It shared all fields equally"
+    },
+    {
+     "vi": "Bán ruộng cho nhà Minh",
+     "en": "It sold fields to the Ming"
+    },
+    {
+     "vi": "Giới hạn số ruộng mỗi người được giữ",
+     "en": "It limited how many fields one person could keep"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Phần lớn mọi người chỉ được giữ nhiều nhất 10 mẫu, phần thừa nộp cho nhà nước.",
+    "en": "Most people could keep at most 10 mau; the rest went to the state."
+   }
+  },
+  {
+   "id": "q17b_05",
+   "topic": "ep17b_nhaho1400",
+   "q": {
+    "vi": "Thành nhà Hồ (Tây Đô) nằm ở tỉnh nào ngày nay?",
+    "en": "In which province is the Citadel of the Ho Dynasty (Tay Do) today?"
+   },
+   "choices": [
+    {
+     "vi": "Thanh Hóa",
+     "en": "Thanh Hoa"
+    },
+    {
+     "vi": "Quảng Ninh",
+     "en": "Quang Ninh"
+    },
+    {
+     "vi": "Hà Tĩnh",
+     "en": "Ha Tinh"
+    },
+    {
+     "vi": "Lạng Sơn",
+     "en": "Lang Son"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Thành xây năm 1397 và được UNESCO công nhận là Di sản thế giới năm 2011.",
+    "en": "It was built in 1397 and listed by UNESCO as World Heritage in 2011."
+   }
+  },
+  {
+   "id": "q17b_06",
+   "topic": "ep17b_nhaho1400",
+   "q": {
+    "vi": "Theo sử chép, Hồ Nguyên Trừng nói ông chỉ sợ điều gì?",
+    "en": "According to the chronicles, what was the one thing Ho Nguyen Trung said he feared?"
+   },
+   "choices": [
+    {
+     "vi": "Thiếu voi chiến",
+     "en": "Not having enough war elephants"
+    },
+    {
+     "vi": "Lòng dân không theo",
+     "en": "That the people would not follow"
+    },
+    {
+     "vi": "Mùa đông quá lạnh",
+     "en": "A very cold winter"
+    },
+    {
+     "vi": "Thành xây chưa xong",
+     "en": "That the citadel was not finished"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Đại Việt sử ký toàn thư chép lời ông: không sợ đánh, chỉ sợ lòng dân không theo.",
+    "en": "The Dai Viet su ky toan thu records his words: he did not fear fighting, only that the people would not follow."
+   }
+  },
+  {
+   "id": "q17b_07",
+   "topic": "ep17b_nhaho1400",
+   "q": {
+    "vi": "Cuộc chiến năm 1406–1407 giữa nhà Hồ và quân Minh kết thúc thế nào?",
+    "en": "How did the war of 1406–1407 between the Ho and the Ming end?"
+   },
+   "choices": [
+    {
+     "vi": "Nhà Hồ thắng lớn ở Đa Bang",
+     "en": "The Ho won a great victory at Da Bang"
+    },
+    {
+     "vi": "Hai bên giảng hòa, quân Minh rút về",
+     "en": "The two sides made peace and the Ming went home"
+    },
+    {
+     "vi": "Nhà Hồ thua, nước ta bị nhà Minh cai trị",
+     "en": "The Ho lost and our country came under Ming rule"
+    },
+    {
+     "vi": "Nhà Trần được lập lại",
+     "en": "The Tran dynasty was restored"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Đa Bang mất tháng 1 năm 1407, cha con Hồ Quý Ly bị bắt tháng 6 năm 1407.",
+    "en": "Da Bang fell in January 1407 and Ho Quy Ly and his son were captured in June 1407."
+   }
+  },
+  {
+   "id": "q17b_08",
+   "topic": "ep17b_nhaho1400",
+   "q": {
+    "vi": "'Citadel' trong tiếng Việt nghĩa là gì?",
+    "en": "What is 'citadel' in Vietnamese?"
+   },
+   "choices": [
+    {
+     "vi": "Tiền giấy",
+     "en": "Paper money"
+    },
+    {
+     "vi": "Kỳ thi",
+     "en": "Examination"
+    },
+    {
+     "vi": "Voi chiến",
+     "en": "War elephant"
+    },
+    {
+     "vi": "Thành, thành trì",
+     "en": "A fortress that protects a city"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Citadel là tòa thành, như Thành nhà Hồ ở Thanh Hóa.",
+    "en": "A citadel is a fortress, like the Citadel of the Ho Dynasty in Thanh Hoa."
+   }
+  }
+ ]
+}

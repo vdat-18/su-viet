@@ -27,6 +27,9 @@ var tide_mode := false
 var land := false
 var fog := false
 var defend := false
+var line_rule := false       # mode.rule == "line": enemies try to cross a rampart on the left (ep15 Nhu Nguyet)
+var line_hp := 10
+const LINE_Y := 500.0         # the south-bank rampart in the level art
 
 var state := "intro"
 var time_total := 0.0
@@ -154,6 +157,7 @@ func _ready() -> void:
 	land = mode.get("terrain", "water") == "land"
 	fog = mode.get("modifier", "") == "fog"
 	defend = mode.get("objective", "boss") == "defend"
+	line_rule = str(mode.get("rule", "")) == "line"
 	cycles = int(mode.get("cycles", mode.get("waves", []).size() if not tide_mode else 3))
 	if not tide_mode:
 		cycles = (mode.get("waves", []) as Array).size()
@@ -248,7 +252,7 @@ func _bot_move() -> Vector2:
 		return (tgt - player.position).normalized()
 	if not scrolls.is_empty() and enemies.size() <= 2:
 		return (scrolls[0]["p"] - player.position).normalized()
-	var home := Vector2(330.0, 360.0)
+	var home := Vector2(640.0, 430.0) if line_rule else Vector2(330.0, 360.0)
 	var v := (home - player.position) * 0.01
 	var n := _nearest_enemy(player.position)
 	if n and n.position.distance_to(player.position) < 260.0:
@@ -271,6 +275,8 @@ func _begin_cycle() -> void:
 	_update_cycle_label()
 	if tut < 0:
 		_drop_scroll(Vector2.ZERO)
+	if line_rule and cycle == 0:
+		Fx.main.toast(Loc.t("line_intro"), UI.GREEN)
 
 
 # ---------------------------------------------------------------- history scrolls (learn while moving)
@@ -504,6 +510,8 @@ func _check_end(_delta: float) -> void:
 	if player.hp <= 0.0:
 		_end_run(false)
 	elif target and target.hp <= 0.0:
+		_end_run(false)
+	elif line_rule and line_hp <= 0:
 		_end_run(false)
 
 
@@ -756,9 +764,11 @@ func _spawn(kind: String) -> void:
 			0: u.position = Vector2(W + 40, randf_range(80, H - 80))
 			1: u.position = Vector2(randf_range(500, W - 60), -40)
 			_: u.position = Vector2(randf_range(500, W - 60), H + 40)
+	elif line_rule:
+		u.position = Vector2(randf_range(180.0, W - 140.0), _bank_top() + 30.0)  # from the north bank
 	else:
 		u.position = Vector2(W + 90, randf_range(_bank_top() + 80, _bank_bot() - 80))
-	u.heading = PI
+	u.heading = PI * 0.5 if line_rule else PI
 	layer_units.add_child(u)
 	enemies.append(u)
 
@@ -825,6 +835,9 @@ func _update_enemies(delta: float) -> void:
 				"boss":
 					desired = dir * spd * (1.25 if e.hp < e.max_hp * 0.33 else 1.0)
 					_boss_ai(e, delta, goal)
+			if line_rule and (e.kind == "light" or e.kind == "heavy"):
+				# they are not after the player: they want to get across the river line
+				desired = Vector2(sin(e.ai_t * 2.2 + e.position.x * 0.01) * 0.3, 1.0).normalized() * spd * 0.55
 		if tide_mode and not land and phase == "ebb" and e.draft > 0.0 and tide < e.draft + 0.06 and not e.is_stuck():
 			if not e.retreating:
 				e.retreating = true
@@ -842,6 +855,9 @@ func _update_enemies(delta: float) -> void:
 		_clamp_to_water(e)
 		if e.retreating and e.position.x > W + 70.0:
 			_escape(e)
+			continue
+		if line_rule and not e.is_boss and e.position.y > LINE_Y:
+			_breach(e)
 			continue
 		# contact with player
 		if player.position.distance_to(e.position) < player.radius + e.radius * 0.8 and e.spawn_t <= 0.0:
@@ -1035,6 +1051,18 @@ func _escape(e: Unit) -> void:
 	_remove_enemy(e, false)
 
 
+func _breach(e: Unit) -> void:
+	line_hp -= 3 if e.kind == "heavy" else 1
+	combo = 0
+	Fx.shake(9.0)
+	Sfx.play("hurt")
+	hurt_flash = 0.6
+	_float_text(Vector2(e.position.x - 60.0, LINE_Y - 20.0), Loc.t("line_breach"), UI.RED)
+	_particle(e.position, Color(0.7, 0.5, 0.2, 0.9), 10)
+	_remove_enemy(e, false)
+	_update_cycle_label()
+
+
 func _remove_enemy(e: Unit, _killed: bool) -> void:
 	enemies.erase(e)
 	if is_instance_valid(e):
@@ -1138,6 +1166,10 @@ func _draw() -> void:
 		draw_texture_rect(bg, Rect2(0, 0, W, H), false)
 	else:
 		draw_rect(Rect2(0, 0, W, H), Color("6fa8b5"))
+	if line_rule:
+		# guide line along the south-bank rampart that is painted in the level art
+		var weak := line_hp <= 3
+		draw_line(Vector2(0, LINE_Y), Vector2(W, LINE_Y), Color(0.85, 0.15, 0.1, 0.5 + 0.4 * sin(time_total * 8.0)) if weak else Color(1, 1, 1, 0.35), 4.0)
 	if tide_mode and not land:
 		draw_rect(Rect2(0, 0, W, H), Color(0.08, 0.2, 0.45, 0.06 + tide * 0.30))
 		var top := _bank_top()
@@ -1408,7 +1440,9 @@ func _refresh_phase_label() -> void:
 
 
 func _update_cycle_label() -> void:
-	if not tide_mode:
+	if line_rule:
+		hud_cycle.text = "%s: %d" % [Loc.t("line_name"), maxi(line_hp, 0)]
+	elif not tide_mode:
 		hud_cycle.text = ""  # the top label already shows "Wave n/3"
 	elif boss_cycle:
 		hud_cycle.text = Loc.t("phase_boss")

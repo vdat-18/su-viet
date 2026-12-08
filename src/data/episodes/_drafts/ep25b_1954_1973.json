@@ -1,0 +1,741 @@
+{
+ "id": "ep25b_1954_1973",
+ "status": "draft",
+ "era": {
+  "vi": "Thời hiện đại",
+  "en": "The Modern Era"
+ },
+ "year": {
+  "vi": "1954 – 1973",
+  "en": "1954 - 1973"
+ },
+ "title": {
+  "vi": "Vĩ tuyến 17, Trường Sơn và Hiệp định Paris",
+  "en": "The 17th Parallel, Truong Son and the Paris Accords"
+ },
+ "blurb": {
+  "vi": "Từ Hiệp định Giơ-ne-vơ 1954 đến Hiệp định Paris 1973: đất nước tạm chia hai miền ở vĩ tuyến 17, đường Trường Sơn mở năm 1959, và 12 ngày đêm tháng 12/1972 trên bầu trời Hà Nội. Màn chơi là một cảnh tưởng tượng: bạn bảo vệ đoàn vận tải qua mưa lũ và đá lở, không phải một trận đánh có thật.",
+  "en": "From the 1954 Geneva Accords to the 1973 Paris Accords: the country is temporarily divided at the 17th parallel, the Truong Son road opens in 1959, and for 12 days and nights in December 1972 Hanoi defends its sky. The level is an imagined scene: you protect a supply convoy through floods and rockslides, it is not a real battle."
+ },
+ "objective": {
+  "vi": "Bảo vệ đoàn vận tải qua mưa lũ và đá lở!",
+  "en": "Protect the supply convoy through floods and rockslides!"
+ },
+ "art": {
+  "bg": "ep25b_1954_1973_bg",
+  "card": "ep25b_1954_1973_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "defend",
+  "modifier": "fog",
+  "faction_color": "#6b7a5a",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 1,
+    "heavy": 0
+   },
+   {
+    "light": 3,
+    "archer": 2,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Trận lũ rừng lớn",
+    "en": "The great forest flood"
+   },
+   "hp": 550,
+   "escort": {
+    "light": 2
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep25b_1954_1973_b1",
+   "who": "ong_su",
+   "unlock": [
+    "c25b_division"
+   ],
+   "text": {
+    "vi": "Tháng 7/1954, Hiệp định Giơ-ne-vơ lấy vĩ tuyến 17 làm giới tuyến quân sự tạm thời. Cuộc tổng tuyển cử dự kiến năm 1956 không diễn ra. Đất nước tạm chia hai miền, rồi chiến tranh lại lan rộng.",
+    "en": "In July 1954 the Geneva Accords made the 17th parallel a provisional military line. The elections planned for 1956 did not take place. The country stayed divided into two zones, and then war spread again."
+   }
+  },
+  {
+   "art": "ep25b_1954_1973_b2",
+   "who": "ong_su",
+   "unlock": [
+    "c25b_truongson"
+   ],
+   "text": {
+    "vi": "Ngày 19/5/1959, Đoàn 559 được thành lập để mở đường vận tải dọc dãy Trường Sơn, từ miền Bắc vào miền Nam. Con đường ấy còn được gọi là đường Hồ Chí Minh.",
+    "en": "On 19 May 1959 Group 559 was set up to open a supply road along the Truong Son mountains, from the North to the South. That road is also called the Ho Chi Minh Trail."
+   }
+  },
+  {
+   "art": "ep25b_1954_1973_b3",
+   "who": "ong_su",
+   "unlock": [
+    "c25b_trail_people"
+   ],
+   "text": {
+    "vi": "Lúc đầu, hàng được gùi trên lưng và thồ qua rừng. Về sau có đường cho xe ô tô. Bộ đội, thanh niên xung phong và dân công ngày đêm mở đường, sửa đường dưới bom đạn.",
+    "en": "At first, loads were carried on people's backs and pushed through the forest. Later there were roads for trucks. Soldiers, youth volunteers and civilian workers built and repaired the road day and night under bombing."
+   }
+  },
+  {
+   "art": "ep25b_1954_1973_b4",
+   "who": "hanh_dancong",
+   "unlock": [
+    "c25b_hanh_fiction"
+   ],
+   "text": {
+    "vi": "Em là Hạnh. Năm 1954 em gánh gạo lên Điện Biên Phủ. Nay em cùng đoàn gùi hàng vượt Trường Sơn. Mưa rừng to lắm, nhưng hàng nhất định phải tới nơi!",
+    "en": "I am Hanh. In 1954 I carried rice to Dien Bien Phu. Now I walk with a supply convoy across Truong Son. The forest rain is heavy, but the loads must get through!"
+   }
+  },
+  {
+   "art": "ep25b_1954_1973_b5",
+   "who": "ong_su",
+   "text": {
+    "vi": "Nhiệm vụ của em: bảo vệ đoàn vận tải qua mưa lũ và đá lở để con đường thông suốt. Cảnh này do trò chơi tưởng tượng, không phải một trận đánh có thật!",
+    "en": "Your mission: protect the supply convoy through floods and rockslides so the road stays open. This scene is imagined by the game, it is not a real battle!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep25b_1954_1973_b6",
+   "who": "ong_su",
+   "unlock": [
+    "c25b_12days",
+    "c25b_numbers"
+   ],
+   "text": {
+    "vi": "Từ 18 đến 29/12/1972, máy bay B-52 của Mỹ ném bom Hà Nội, Hải Phòng và một số nơi khác. Quân và dân miền Bắc chống trả suốt 12 ngày đêm. Ở Việt Nam, sự kiện này được gọi là 'Điện Biên Phủ trên không'.",
+    "en": "From 18 to 29 December 1972, American B-52 aircraft bombed Hanoi, Hai Phong and some other places. The army and people of the North fought back for 12 days and nights. In Viet Nam this event is called 'Dien Bien Phu in the air'."
+   }
+  },
+  {
+   "art": "ep25b_1954_1973_b7",
+   "who": "ong_su",
+   "unlock": [
+    "c25b_civilians"
+   ],
+   "text": {
+    "vi": "Trong những ngày ấy, nhiều người dân đã mất, như ở Bệnh viện Bạch Mai và phố Khâm Thiên. Ngày nay ở đó có đài tưởng niệm để mọi người tưởng nhớ và mong hòa bình.",
+    "en": "In those days many civilians lost their lives, for example at Bach Mai Hospital and on Kham Thien Street. Today there are memorials there, so that people remember and hope for peace."
+   }
+  },
+  {
+   "art": "ep25b_1954_1973_b8",
+   "who": "ong_su",
+   "unlock": [
+    "c25b_paris",
+    "c25b_terms"
+   ],
+   "text": {
+    "vi": "Ngày 27/1/1973, Hiệp định Paris được ký sau gần 5 năm đàm phán. Hoa Kỳ cam kết tôn trọng độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Việt Nam, và rút quân trong 60 ngày.",
+    "en": "On 27 January 1973 the Paris Accords were signed after nearly five years of talks. The United States promised to respect Viet Nam's independence, sovereignty, unity and territorial integrity, and to withdraw its troops within 60 days."
+   }
+  },
+  {
+   "art": "ep25b_1954_1973_b9",
+   "who": "ong_su",
+   "unlock": [
+    "c25b_views"
+   ],
+   "text": {
+    "vi": "Quân Mỹ rút về nước, nhưng đất nước vẫn tạm chia hai miền và chiến sự chưa dừng hẳn. Con đường đi tới thống nhất còn tiếp tục ở màn sau.",
+    "en": "American troops went home, but the country was still divided into two zones and the fighting had not fully stopped. The road to reunification continues in the next episode."
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Năm 1954, vĩ tuyến 17 là giới tuyến quân sự tạm thời; tổng tuyển cử năm 1956 không diễn ra và đất nước tạm chia hai miền.",
+   "en": "In 1954 the 17th parallel became a provisional military line; the 1956 elections did not take place and the country stayed divided into two zones."
+  },
+  {
+   "vi": "Ngày 19/5/1959, Đoàn 559 mở đường Trường Sơn, còn gọi là đường Hồ Chí Minh, để chuyển người và hàng từ Bắc vào Nam.",
+   "en": "On 19 May 1959 Group 559 opened the Truong Son road, also called the Ho Chi Minh Trail, to move people and supplies from North to South."
+  },
+  {
+   "vi": "Từ 18 đến 29/12/1972 là 12 ngày đêm 'Điện Biên Phủ trên không'. Số B-52 bị bắn rơi được ghi khác nhau: 34 chiếc theo phía Việt Nam, 15 chiếc theo phía Mỹ.",
+   "en": "18 to 29 December 1972 were the 12 days and nights of 'Dien Bien Phu in the air'. The number of B-52s shot down is recorded differently: 34 according to Viet Nam, 15 according to the United States."
+  },
+  {
+   "vi": "Hiệp định Paris được ký ngày 27/1/1973; đất nước vẫn tạm chia hai miền. Nhân vật Hạnh, đoàn vận tải, đá lở và trận lũ trong màn chơi là hư cấu, không phải một trận đánh có thật.",
+   "en": "The Paris Accords were signed on 27 January 1973; the country was still divided. The character Hanh, the convoy, the rockslides and the flood in the level are fiction, not a real battle."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Đoàn vận tải ở giữa, đừng để đá lở chạm tới.",
+   "en": "The convoy is in the middle, do not let the rockslides reach it."
+  },
+  {
+   "vi": "Mưa và sương mù che tầm nhìn, hãy ở gần đoàn vận tải.",
+   "en": "Rain and fog hide your view, stay close to the convoy."
+  },
+  {
+   "vi": "Dọn những mảng đá nhỏ trước khi trận lũ rừng lớn tràn về.",
+   "en": "Clear the small rockslides before the great forest flood arrives."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "hanh_dancong",
+    "name": {
+     "vi": "Hạnh",
+     "en": "Hanh"
+    },
+    "text": {
+     "vi": "Đá đang lở xuống đường, giữ đoàn giúp em nhé!",
+     "en": "Rocks are sliding onto the road, please protect the convoy!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Trận lũ rừng lớn đang về. Bình tĩnh và ở gần đoàn vận tải!",
+     "en": "The great forest flood is coming. Stay calm and stay close to the convoy!"
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "hanh_dancong",
+    "name": {
+     "vi": "Hạnh",
+     "en": "Hanh"
+    },
+    "text": {
+     "vi": "Nước sắp rút rồi! Cố thêm chút nữa!",
+     "en": "The water is about to go down! Just a bit more!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Đoàn vận tải đã qua an toàn. Em đã làm rất tốt!",
+     "en": "The convoy has passed safely. You did very well!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Trận lũ đã qua, con đường lại thông.",
+    "en": "The flood has passed and the road is open again."
+   },
+   "codex": "c25b_trail_people"
+  }
+ },
+ "codex": [
+  {
+   "id": "c25b_division",
+   "kind": "true",
+   "title": {
+    "vi": "Đất nước tạm chia hai miền",
+    "en": "A country temporarily divided"
+   },
+   "body": {
+    "vi": "Tháng 7/1954, Hiệp định Giơ-ne-vơ lập giới tuyến quân sự tạm thời ở vĩ tuyến 17, dọc sông Bến Hải. Cuộc tổng tuyển cử dự kiến vào tháng 7/1956 không diễn ra, đất nước tạm chia hai miền. Từ năm 1965, Mỹ đưa quân chiến đấu vào miền Nam và cho máy bay ném bom miền Bắc.",
+    "en": "In July 1954 the Geneva Accords set a provisional military line at the 17th parallel, along the Ben Hai River. The elections planned for July 1956 did not take place, and the country stayed divided into two zones. From 1965 the United States sent combat troops to the South and its aircraft bombed the North."
+   },
+   "source": "Wikipedia: 1954 Geneva Conference; chinhphu.vn (Hiệp định Giơ-ne-vơ); Britannica: Vietnam War; history.com (U.S. Marines land at Da Nang)",
+   "vocab": [
+    {
+     "en": "to divide",
+     "vi": "chia cắt"
+    },
+    {
+     "en": "temporary",
+     "vi": "tạm thời"
+    }
+   ]
+  },
+  {
+   "id": "c25b_truongson",
+   "kind": "true",
+   "title": {
+    "vi": "Đường Trường Sơn",
+    "en": "The Truong Son road"
+   },
+   "body": {
+    "vi": "Ngày 19/5/1959, Đoàn 559 được thành lập để mở tuyến vận tải dọc dãy Trường Sơn, đưa người và hàng từ miền Bắc vào miền Nam. Nhiều đoạn đi qua đất Lào và Cam-pu-chia. Ở Việt Nam, tuyến đường được gọi là đường Trường Sơn hay đường Hồ Chí Minh; tài liệu tiếng Anh gọi là Ho Chi Minh Trail.",
+    "en": "On 19 May 1959 Group 559 was set up to open a supply route along the Truong Son mountains, taking people and supplies from the North to the South. Many sections ran through Laos and Cambodia. In Viet Nam it is called the Truong Son road or Ho Chi Minh road; English sources call it the Ho Chi Minh Trail."
+   },
+   "source": "nhandan.vn (65 năm Bộ đội Trường Sơn); Wikipedia: Group 559; Wikipedia: Ho Chi Minh trail; Britannica: Ho Chi Minh Trail",
+   "vocab": [
+    {
+     "en": "trail",
+     "vi": "đường mòn"
+    },
+    {
+     "en": "mountain range",
+     "vi": "dãy núi"
+    }
+   ]
+  },
+  {
+   "id": "c25b_trail_people",
+   "kind": "true",
+   "title": {
+    "vi": "Những người mở đường, giữ đường",
+    "en": "The people who built and kept the road"
+   },
+   "body": {
+    "vi": "Lúc đầu hàng được gùi bộ và thồ; từ giữa những năm 1960 có đường cho xe ô tô. Theo các nguồn Việt Nam, mạng đường có 5 trục dọc, 21 trục ngang, dài khoảng 17.000–20.000 km tùy cách tính. Bộ đội, thanh niên xung phong và dân công mở đường, sửa đường dưới bom đạn; nhiều người đã hy sinh.",
+    "en": "At first loads were carried on foot and by pack; from the mid-1960s there were roads for trucks. According to Vietnamese sources the network had 5 north-south axes and 21 cross axes, about 17,000-20,000 km long depending on how it is counted. Soldiers, youth volunteers and civilian workers built and repaired the road under bombing; many of them died."
+   },
+   "source": "nhandan.vn (Tầm vóc lịch sử đường Trường Sơn); baophapluat.vn; Wikipedia: Ho Chi Minh trail; Britannica: Ho Chi Minh Trail",
+   "vocab": [
+    {
+     "en": "volunteer",
+     "vi": "người tình nguyện"
+    },
+    {
+     "en": "to repair",
+     "vi": "sửa chữa"
+    }
+   ]
+  },
+  {
+   "id": "c25b_12days",
+   "kind": "true",
+   "title": {
+    "vi": "12 ngày đêm tháng 12/1972",
+    "en": "Twelve days and nights, December 1972"
+   },
+   "body": {
+    "vi": "Từ 18 đến 29/12/1972, không quân Mỹ dùng khoảng 200 máy bay ném bom B-52 đánh vào Hà Nội, Hải Phòng và một số nơi khác ở miền Bắc. Phía Mỹ gọi đây là Chiến dịch Linebacker II. Bộ đội phòng không, không quân và dân quân chống trả suốt 12 ngày đêm; người dân xuống hầm trú ẩn.",
+    "en": "From 18 to 29 December 1972 the US Air Force used about 200 B-52 bombers against Hanoi, Hai Phong and some other places in the North. The US side called it Operation Linebacker II. Air defence troops, the air force and militia fought back for 12 days and nights; civilians went down into shelters."
+   },
+   "source": "Wikipedia: Operation Linebacker II; Wikipedia tiếng Việt: Chiến dịch Linebacker II; baochinhphu.vn (Dien Bien Phu in the air: major facts and figures); vov.vn",
+   "vocab": [
+    {
+     "en": "air defence",
+     "vi": "phòng không"
+    },
+    {
+     "en": "shelter",
+     "vi": "hầm trú ẩn"
+    }
+   ]
+  },
+  {
+   "id": "c25b_numbers",
+   "kind": "true",
+   "title": {
+    "vi": "Hai con số về máy bay B-52",
+    "en": "Two figures for the B-52s"
+   },
+   "body": {
+    "vi": "Số máy bay B-52 bị bắn rơi trong 12 ngày đêm được ghi khác nhau. Phía Việt Nam công bố bắn rơi 81 máy bay, trong đó có 34 chiếc B-52. Phía Mỹ ghi nhận mất 15 chiếc B-52 (có tài liệu ghi 16). Trò chơi nêu cả hai con số và không chọn bên nào.",
+    "en": "The number of B-52s shot down in the 12 days is recorded differently. The Vietnamese side announced 81 aircraft shot down, including 34 B-52s. The US side recorded 15 B-52s lost (some documents say 16). The game gives both figures and does not choose between them."
+   },
+   "source": "baochinhphu.vn; lsvn.vn; baolaocai.vn; US Air Force fact sheet (National Museum of the USAF: B-52s and Linebacker II); Wikipedia: Operation Linebacker II",
+   "vocab": [
+    {
+     "en": "figure",
+     "vi": "con số"
+    },
+    {
+     "en": "to claim",
+     "vi": "tuyên bố, cho rằng"
+    }
+   ]
+  },
+  {
+   "id": "c25b_civilians",
+   "kind": "true",
+   "title": {
+    "vi": "Bạch Mai và Khâm Thiên",
+    "en": "Bach Mai and Kham Thien"
+   },
+   "body": {
+    "vi": "Bệnh viện Bạch Mai bị trúng bom ngày 22/12/1972; các nguồn Việt Nam ghi 28 thầy thuốc và nhân viên thiệt mạng. Đêm 26/12, phố Khâm Thiên bị trúng bom; các nguồn ghi từ 278 đến 287 người dân thiệt mạng. Tổng số dân thường thiệt mạng được ghi khác nhau: 1.624 người (số liệu miền Bắc lúc đó, sách báo tiếng Anh hay dẫn) hoặc 2.368 người (một cuốn sách của Việt Nam). Hai nơi nay có đài tưởng niệm.",
+    "en": "Bach Mai Hospital was hit by bombs on 22 December 1972; Vietnamese sources record 28 doctors and staff killed. On the night of 26 December Kham Thien Street was hit; sources record between 278 and 287 civilians killed. The total number of civilians killed is recorded differently: 1,624 (North Vietnamese figures of the time, often quoted in English-language books) or 2,368 (a book published in Viet Nam). Both places have memorials today."
+   },
+   "source": "nhandan.vn (50 năm ký ức Khâm Thiên; lễ kỷ niệm tại Bệnh viện Bạch Mai); vov.vn; Wikipedia: Operation Linebacker II; Wikipedia: Bạch Mai Hospital",
+   "vocab": [
+    {
+     "en": "civilian",
+     "vi": "dân thường"
+    },
+    {
+     "en": "memorial",
+     "vi": "đài tưởng niệm"
+    }
+   ]
+  },
+  {
+   "id": "c25b_paris",
+   "kind": "true",
+   "title": {
+    "vi": "Hiệp định Paris 27/1/1973",
+    "en": "The Paris Accords, 27 January 1973"
+   },
+   "body": {
+    "vi": "Hội nghị Paris bắt đầu từ tháng 5/1968 và kéo dài gần 5 năm. Ngày 27/1/1973, Hiệp định về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam được ký tại Paris. Bốn bên ký là Việt Nam Dân chủ Cộng hòa, Chính phủ Cách mạng lâm thời Cộng hòa miền Nam Việt Nam, Hoa Kỳ và Việt Nam Cộng hòa.",
+    "en": "The Paris talks began in May 1968 and lasted nearly five years. On 27 January 1973 the Agreement on Ending the War and Restoring Peace in Viet Nam was signed in Paris. The four signing parties were the Democratic Republic of Viet Nam, the Provisional Revolutionary Government of the Republic of South Viet Nam, the United States and the Republic of Viet Nam."
+   },
+   "source": "Wikisource: Paris Peace Accords (văn bản hiệp định); Wikipedia: Paris Peace Accords; chinhphu.vn (Hội nghị Pa-ri về Việt Nam); nhandan.vn (Hiệp định Paris 1973)",
+   "vocab": [
+    {
+     "en": "negotiation",
+     "vi": "cuộc đàm phán"
+    },
+    {
+     "en": "to sign",
+     "vi": "ký"
+    }
+   ]
+  },
+  {
+   "id": "c25b_terms",
+   "kind": "true",
+   "title": {
+    "vi": "Hiệp định Paris nói gì?",
+    "en": "What did the Paris Accords say?"
+   },
+   "body": {
+    "vi": "Hoa Kỳ và các nước cam kết tôn trọng độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Việt Nam. Hiệp định quy định ngừng bắn và quân Mỹ rút khỏi miền Nam trong 60 ngày; những đơn vị cuối cùng rời đi ngày 29/3/1973. Hiệp định ghi việc thống nhất sẽ thực hiện từng bước bằng phương pháp hòa bình. Sau đó, đất nước vẫn tạm chia hai miền và chiến sự chưa dừng hẳn.",
+    "en": "The United States and other countries promised to respect Viet Nam's independence, sovereignty, unity and territorial integrity. The accords set a ceasefire and the withdrawal of US troops from the South within 60 days; the last units left on 29 March 1973. The accords said reunification would be carried out step by step by peaceful means. Afterwards the country was still divided into two zones and the fighting had not fully stopped."
+   },
+   "source": "Wikisource: Paris Peace Accords (Điều 1, 2, 5, 15); baoquocte.vn (Hiệp định Paris: những điều khoản ký kết và thực hiện); Britannica: Paris Peace Accords; history.com (U.S. withdraws from Vietnam)",
+   "vocab": [
+    {
+     "en": "ceasefire",
+     "vi": "ngừng bắn"
+    },
+    {
+     "en": "to withdraw",
+     "vi": "rút (quân)"
+    }
+   ]
+  },
+  {
+   "id": "c25b_views",
+   "kind": "legend",
+   "title": {
+    "vi": "Tên gọi và cách nhìn khác nhau",
+    "en": "Different names and views"
+   },
+   "body": {
+    "vi": "Ở Việt Nam, 12 ngày đêm tháng 12/1972 được gọi là chiến thắng 'Hà Nội – Điện Biên Phủ trên không'. Tài liệu Mỹ gọi là Chiến dịch Linebacker II, báo chí phương Tây hay gọi là 'Christmas bombing'. Các bên và các nhà sử học đánh giá khác nhau về ảnh hưởng của sự kiện này tới Hiệp định Paris, nên game chỉ nêu sự việc.",
+    "en": "In Viet Nam the 12 days and nights of December 1972 are called the 'Hanoi - Dien Bien Phu in the air' victory. US documents call them Operation Linebacker II, and Western newspapers often say the 'Christmas bombing'. The parties and historians judge differently how this event affected the Paris Accords, so the game only states the facts."
+   },
+   "source": "Wikipedia: Operation Linebacker II; vietnamplus.vn (Significance of 'Dien Bien Phu in the air' term); english.vov.vn; nhandan.vn",
+   "vocab": [
+    {
+     "en": "perspective",
+     "vi": "cách nhìn"
+    },
+    {
+     "en": "historian",
+     "vi": "nhà sử học"
+    }
+   ]
+  },
+  {
+   "id": "c25b_hanh_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Hạnh trên đường Trường Sơn",
+    "en": "Hanh on the Truong Son road"
+   },
+   "body": {
+    "vi": "Hạnh là nhân vật do trò chơi tạo ra, đã xuất hiện ở màn Điện Biên Phủ. Ở màn này, trò chơi tưởng tượng Hạnh vài năm sau đi cùng một đoàn vận tải trên đường Trường Sơn. Hạnh không có trong sử sách, các lời thoại của Hạnh là hư cấu. Đoàn vận tải, đá lở và trận lũ trong màn chơi là phép ẩn dụ, không phải một trận đánh có thật.",
+    "en": "Hanh is a character created by the game, first seen in the Dien Bien Phu episode. Here the game imagines her some years later walking with a supply convoy on the Truong Son road. She is not in the history books, and her lines are fiction. The convoy, the rockslides and the flood in the level are a metaphor, not a real battle."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "convoy",
+     "vi": "đoàn vận tải"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q25b_01",
+   "topic": "ep25b_1954_1973",
+   "q": {
+    "vi": "Theo Hiệp định Giơ-ne-vơ 1954, giới tuyến quân sự tạm thời nằm ở đâu?",
+    "en": "Under the 1954 Geneva Accords, where was the provisional military line?"
+   },
+   "choices": [
+    {
+     "vi": "Ở sông Bạch Đằng",
+     "en": "On the Bach Dang River"
+    },
+    {
+     "vi": "Ở vĩ tuyến 17, dọc sông Bến Hải",
+     "en": "At the 17th parallel, along the Ben Hai River"
+    },
+    {
+     "vi": "Ở thung lũng Điện Biên",
+     "en": "In the Dien Bien valley"
+    },
+    {
+     "vi": "Ở thành phố Paris",
+     "en": "In the city of Paris"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Đây là giới tuyến quân sự tạm thời, không phải biên giới chính trị.",
+    "en": "It was a provisional military line, not a political border."
+   }
+  },
+  {
+   "id": "q25b_02",
+   "topic": "ep25b_1954_1973",
+   "q": {
+    "vi": "Đoàn 559 được thành lập để mở đường Trường Sơn vào năm nào?",
+    "en": "In which year was Group 559 set up to open the Truong Son road?"
+   },
+   "choices": [
+    {
+     "vi": "Năm 1945",
+     "en": "1945"
+    },
+    {
+     "vi": "Năm 1954",
+     "en": "1954"
+    },
+    {
+     "vi": "Năm 1959",
+     "en": "1959"
+    },
+    {
+     "vi": "Năm 1976",
+     "en": "1976"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Đoàn 559 được thành lập ngày 19/5/1959.",
+    "en": "Group 559 was set up on 19 May 1959."
+   }
+  },
+  {
+   "id": "q25b_03",
+   "topic": "ep25b_1954_1973",
+   "q": {
+    "vi": "Đường Trường Sơn còn được gọi bằng tên nào?",
+    "en": "What is another name for the Truong Son road?"
+   },
+   "choices": [
+    {
+     "vi": "Đường Hồ Chí Minh",
+     "en": "The Ho Chi Minh Trail"
+    },
+    {
+     "vi": "Đường Tơ lụa",
+     "en": "The Silk Road"
+    },
+    {
+     "vi": "Đường Cái Quan",
+     "en": "The Mandarin Road"
+    },
+    {
+     "vi": "Đường Bến Hải",
+     "en": "The Ben Hai Road"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Tài liệu tiếng Anh gọi là Ho Chi Minh Trail.",
+    "en": "English sources call it the Ho Chi Minh Trail."
+   }
+  },
+  {
+   "id": "q25b_04",
+   "topic": "ep25b_1954_1973",
+   "q": {
+    "vi": "Những ai đã mở đường và sửa đường Trường Sơn?",
+    "en": "Who built and repaired the Truong Son road?"
+   },
+   "choices": [
+    {
+     "vi": "Các nhà buôn nước ngoài",
+     "en": "Foreign merchants"
+    },
+    {
+     "vi": "Các vua triều Nguyễn",
+     "en": "The Nguyen kings"
+    },
+    {
+     "vi": "Các nhà ngoại giao ở Paris",
+     "en": "The diplomats in Paris"
+    },
+    {
+     "vi": "Bộ đội, thanh niên xung phong và dân công",
+     "en": "Soldiers, youth volunteers and civilian workers"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Họ mở đường, sửa đường dưới bom đạn; nhiều người đã hy sinh.",
+    "en": "They built and repaired the road under bombing; many of them died."
+   }
+  },
+  {
+   "id": "q25b_05",
+   "topic": "ep25b_1954_1973",
+   "q": {
+    "vi": "Ở Việt Nam, 12 ngày đêm từ 18 đến 29/12/1972 được gọi là gì?",
+    "en": "In Viet Nam, what are the 12 days and nights from 18 to 29 December 1972 called?"
+   },
+   "choices": [
+    {
+     "vi": "'Điện Biên Phủ trên không'",
+     "en": "'Dien Bien Phu in the air'"
+    },
+    {
+     "vi": "'Bạch Đằng trên biển'",
+     "en": "'Bach Dang on the sea'"
+    },
+    {
+     "vi": "'Mùa xuân 1975'",
+     "en": "'Spring 1975'"
+    },
+    {
+     "vi": "'Cách mạng tháng Tám'",
+     "en": "'The August Revolution'"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Phía Mỹ gọi sự kiện này là Chiến dịch Linebacker II.",
+    "en": "The US side called this event Operation Linebacker II."
+   }
+  },
+  {
+   "id": "q25b_06",
+   "topic": "ep25b_1954_1973",
+   "q": {
+    "vi": "Vì sao thẻ tư liệu ghi hai con số về máy bay B-52 bị bắn rơi?",
+    "en": "Why does the codex card give two figures for the B-52s shot down?"
+   },
+   "choices": [
+    {
+     "vi": "Vì trò chơi viết nhầm",
+     "en": "Because the game made a mistake"
+    },
+    {
+     "vi": "Vì một con số là của năm 1954",
+     "en": "Because one figure is from 1954"
+    },
+    {
+     "vi": "Vì phía Việt Nam và phía Mỹ ghi số liệu khác nhau",
+     "en": "Because the Vietnamese side and the US side recorded different figures"
+    },
+    {
+     "vi": "Vì không ai đếm cả",
+     "en": "Because nobody counted"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Khi các nguồn khác nhau, ta nêu cả hai con số và nói rõ ai đưa ra.",
+    "en": "When sources differ, we give both figures and say who gives each one."
+   }
+  },
+  {
+   "id": "q25b_07",
+   "topic": "ep25b_1954_1973",
+   "q": {
+    "vi": "Hiệp định Paris được ký vào ngày nào?",
+    "en": "On what date were the Paris Accords signed?"
+   },
+   "choices": [
+    {
+     "vi": "7/5/1954",
+     "en": "7 May 1954"
+    },
+    {
+     "vi": "27/1/1973",
+     "en": "27 January 1973"
+    },
+    {
+     "vi": "30/4/1975",
+     "en": "30 April 1975"
+    },
+    {
+     "vi": "2/7/1976",
+     "en": "2 July 1976"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Sau hiệp định, quân Mỹ rút đi nhưng đất nước vẫn tạm chia hai miền.",
+    "en": "After the accords US troops left, but the country was still divided into two zones."
+   }
+  },
+  {
+   "id": "q25b_08",
+   "topic": "ep25b_1954_1973",
+   "q": {
+    "vi": "'Ceasefire' trong 'lệnh ngừng bắn của Hiệp định Paris' có nghĩa là gì?",
+    "en": "What does 'ceasefire' mean in 'the ceasefire of the Paris Accords'?"
+   },
+   "choices": [
+    {
+     "vi": "Một loại máy bay",
+     "en": "A type of aeroplane"
+    },
+    {
+     "vi": "Một con đường trên núi",
+     "en": "A mountain road"
+    },
+    {
+     "vi": "Một ngày lễ",
+     "en": "A holiday"
+    },
+    {
+     "vi": "Việc các bên đồng ý ngừng bắn, ngừng đánh nhau",
+     "en": "An agreement by all sides to stop shooting and fighting"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Cease nghĩa là ngừng, fire nghĩa là bắn.",
+    "en": "Cease means stop and fire means shoot."
+   }
+  }
+ ]
+}
