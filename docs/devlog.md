@@ -14,3 +14,4 @@
 - Gamepad/bàn phím: trống đồng nghe lại bằng R/Y; màn chào giữ nguyên ô đang chọn.
 - Bot chơi đủ 30 tập: thắng hết, 0 lỗi script.
 - Sửa bố cục tràn đáy ở đố bản đồ và tủ trang phục (quét mọi màn, 2 cỡ, vi/en).
+- Ngày lễ: đáp án xáo trộn, không phải cuộn mới thấy; đoạn trích tìm kiếm ngăn cách rõ.

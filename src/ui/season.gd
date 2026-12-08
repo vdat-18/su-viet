@@ -15,6 +15,7 @@ var _year := 0
 var _box: VBoxContainer
 var _choices: Array[Button] = []
 var _answered := false
+var _other: Label
 
 
 func _ready() -> void:
@@ -45,11 +46,12 @@ func _ready() -> void:
 		return
 	_add(UI.label(Loc.pick(_ev["title"]), 34, UI.RED))
 	_add(UI.label(Loc.pick(_ev["story"]), 23))
-	if Loc.bilingual:
-		_add(UI.label(Loc.pick(_ev["story"], Loc.other()), 19, Color(UI.INK, 0.7)))
 	if bool(_ev.get("draft", false)):
 		_add(UI.label(Loc.t("se_draft"), 16, Color(UI.INK, 0.6)))
 	_build_quiz()
+	if Loc.bilingual:  # last, so it never pushes the answers off the screen
+		_other = UI.label(Loc.pick(_ev["story"], Loc.other()), 19, Color(UI.INK, 0.7))
+		_add(_other)
 
 
 func _add(c: Control) -> void:
@@ -61,16 +63,16 @@ func _build_quiz() -> void:
 	var q: Dictionary = _ev["quiz"]
 	_add(UI.label(Loc.t("se_quiz_head"), 26, UI.INDIGO))
 	_add(UI.label(Loc.pick(q["q"]), 24))
-	var i := 0
-	for ch: Variant in q["choices"]:
-		var idx := i
-		var b := UI.button(Loc.pick(ch), func(): _answer(idx), Vector2(W, 60))
+	var order := range((q["choices"] as Array).size())
+	order.shuffle()  # the right answer must not sit in a predictable place
+	_choices.resize(order.size())  # kept by data index; shown in the shuffled order
+	for idx: int in order:
+		var b := UI.button(Loc.pick((q["choices"] as Array)[idx]), func(): _answer(idx), Vector2(W, 60))
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.add_theme_font_size_override("font_size", UI.fs(21))
 		_box.add_child(b)
-		_choices.append(b)
-		i += 1
+		_choices[idx] = b
 
 
 func _answer(idx: int) -> void:
@@ -93,3 +95,5 @@ func _answer(idx: int) -> void:
 	Seasons.award(str(_ev["id"]), _year)
 	_add(UI.label(Loc.t("se_finished"), 21, Color(UI.INK, 0.8)))
 	_box.add_child(UI.button(Loc.t("se_to_menu"), func(): Fx.goto(str(args.get("back", "menu"))), Vector2(W, 56)))
+	if _other:
+		_box.move_child(_other, -1)

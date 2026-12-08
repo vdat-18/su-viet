@@ -51,7 +51,7 @@ static func _join(parts: Array) -> Dictionary:
 		if q["vi"] != "":
 			vi.append(q["vi"])
 			en.append(q["en"])
-	return {"vi": " ".join(vi), "en": " ".join(en)}
+	return {"vi": " · ".join(vi), "en": " · ".join(en)}
 
 
 static func _add(kind: String, id: String, title: Dictionary, body: Dictionary, route: String, args: Dictionary) -> void:
