@@ -187,6 +187,30 @@
   "vi": "Con nước",
   "en": "Current"
  },
+ "heat_label": {
+  "vi": "Độ khó",
+  "en": "Difficulty"
+ },
+ "heat_tip": {
+  "vi": "Con nước càng xiết, địch càng mạnh nhưng công đức nhận được càng nhiều.",
+  "en": "The faster the current, the stronger the enemy, but the more merit you earn."
+ },
+ "heat_0": {
+  "vi": "Nước lặng",
+  "en": "Still water"
+ },
+ "heat_1": {
+  "vi": "Nước chảy",
+  "en": "Flowing"
+ },
+ "heat_2": {
+  "vi": "Nước xiết",
+  "en": "Swift"
+ },
+ "heat_3": {
+  "vi": "Nước dữ",
+  "en": "Raging"
+ },
  "heat_level": {
   "vi": "Cấp",
   "en": "Level"

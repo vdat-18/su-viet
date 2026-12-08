@@ -72,6 +72,12 @@ static func make_theme() -> Theme:
 	t.set_stylebox("focus", "LineEdit", box(Color.WHITE, RED, 8, 3, 10))
 	t.set_color("font_color", "LineEdit", INK)
 	t.set_color("font_color", "CheckButton", INK)
+	# Big switches: the knob side and the tick/cross say on/off, not colour alone.
+	t.set_icon("checked", "CheckButton", _toggle_icon(true))
+	t.set_icon("unchecked", "CheckButton", _toggle_icon(false))
+	t.set_icon("checked_disabled", "CheckButton", _toggle_icon(true))
+	t.set_icon("unchecked_disabled", "CheckButton", _toggle_icon(false))
+	t.set_constant("h_separation", "CheckButton", 14)
 	t.set_color("font_color", "OptionButton", INK)
 	t.set_stylebox("normal", "OptionButton", box(PAPER_DARK, INK, 10, 2, 10))
 	t.set_stylebox("hover", "OptionButton", box(Color("f0d890"), RED, 10, 2, 10))
@@ -183,6 +189,54 @@ static func _icon_parts(kind: String) -> Array:
 		"shield":
 			return [[PackedVector2Array([Vector2(0.1, 0.1), Vector2(0.9, 0.1), Vector2(0.9, 0.52), Vector2(0.5, 0.96), Vector2(0.1, 0.52)]), Color("5b8f6a"), true]]
 	return []
+
+
+## Thin rule that fills the free width beside a page title: red line, gold lozenge at each end,
+## a small cloud curl in the middle. Costs no height.
+static func ornament_rule() -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(60, 24)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.draw.connect(func():
+		var w := c.size.x
+		var y := c.size.y * 0.5
+		var line := Color(RED, 0.55)
+		c.draw_line(Vector2(14, y), Vector2(w - 14, y), line, 2.0)
+		c.draw_line(Vector2(14, y + 5), Vector2(w - 14, y + 5), Color(RED, 0.25), 1.0)
+		for x in [7.0, w - 7.0]:
+			var d := PackedVector2Array([Vector2(x, y - 7), Vector2(x + 7, y), Vector2(x, y + 7), Vector2(x - 7, y)])
+			c.draw_colored_polygon(d, GOLD)
+			c.draw_polyline(PackedVector2Array([d[0], d[1], d[2], d[3], d[0]]), INK, 1.5)
+		var m := w * 0.5
+		c.draw_circle(Vector2(m, y), 5.0, GOLD)
+		c.draw_arc(Vector2(m, y), 5.0, 0.0, TAU, 20, INK, 1.5)
+		c.draw_arc(Vector2(m - 14, y), 5.0, PI, TAU + PI * 0.5, 16, line, 2.0)
+		c.draw_arc(Vector2(m + 14, y), 5.0, -PI * 0.5, PI * 1.5 + PI * 0.5, 16, line, 2.0))
+	return c
+
+
+static var _toggle_cache := {}
+
+
+static func _toggle_icon(on: bool) -> Texture2D:
+	if _toggle_cache.has(on):
+		return _toggle_cache[on]
+	var svg: String
+	if on:
+		svg = "<svg xmlns='http://www.w3.org/2000/svg' width='68' height='36' viewBox='0 0 68 36'>" \
+			+ "<rect x='2' y='2' width='64' height='32' rx='16' fill='#3f6b3a' stroke='#2b1d14' stroke-width='3'/>" \
+			+ "<path d='M15 18 l5 5 l9 -10' fill='none' stroke='#f4e6c8' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/>" \
+			+ "<circle cx='50' cy='18' r='11' fill='#f4e6c8' stroke='#2b1d14' stroke-width='3'/></svg>"
+	else:
+		svg = "<svg xmlns='http://www.w3.org/2000/svg' width='68' height='36' viewBox='0 0 68 36'>" \
+			+ "<rect x='2' y='2' width='64' height='32' rx='16' fill='#8a7a64' stroke='#2b1d14' stroke-width='3'/>" \
+			+ "<path d='M44 12 l10 12 M54 12 l-10 12' fill='none' stroke='#f4e6c8' stroke-width='3.5' stroke-linecap='round'/>" \
+			+ "<circle cx='18' cy='18' r='11' fill='#f4e6c8' stroke='#2b1d14' stroke-width='3'/></svg>"
+	var img := Image.new()
+	img.load_svg_from_string(svg)
+	var tex := ImageTexture.create_from_image(img)
+	_toggle_cache[on] = tex
+	return tex
 
 
 ## Dark lacquer plate behind HUD text: every colour on it reads at 4.5:1 or better.
@@ -325,9 +379,12 @@ static func page(parent: Control, title: String, back: String = "timeline", back
 	hb.add_theme_constant_override("separation", 16)
 	vb.add_child(hb)
 	hb.add_child(button("< " + Loc.t("btn_back"), func(): Fx.goto(back, back_args), Vector2(150, 48)))
-	var t := label(title, 38, RED)
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var t := label(title, 38, RED, HORIZONTAL_ALIGNMENT_LEFT, false)
 	hb.add_child(t)
+	var rule := ornament_rule()
+	rule.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rule.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hb.add_child(rule)
 	var content := VBoxContainer.new()
 	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	content.add_theme_constant_override("separation", 12)
