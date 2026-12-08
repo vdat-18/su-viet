@@ -10,3 +10,4 @@
 - Tìm điểm khác chơi được bằng bàn phím / gamepad.
 - Sửa `run_tests.sh`: trước đây chỉ bộ test cuối quyết định đạt/hỏng; nay chạy mọi file trong `tests/`.
 - Sửa `build_web.sh` luôn báo lỗi do chép nhầm `web_shell.html` vào trang công khai.
+- "Chọn bài" ở menu mở màn Hành trình; danh sách cũ ở nút "Danh sách & tuỳ chọn".

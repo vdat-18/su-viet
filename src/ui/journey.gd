@@ -38,6 +38,8 @@ func _ready() -> void:
 	var content := UI.page(self, Loc.t("jr_title"), str(args.get("back", "menu")))
 	if Data.episodes.is_empty():
 		return
+	# the full list (weapon, difficulty, shop, skip the story) stays one tap away, in the title row
+	content.get_parent().get_child(0).add_child(UI.button(Loc.t("jr_list"), func(): Fx.goto("timeline"), Vector2(240, 56)))
 	var nx := Data.next_episode()
 	if not Save.episode_done(str(nx["id"])):
 		_next = Data.episodes.find(nx)

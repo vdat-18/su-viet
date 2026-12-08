@@ -68,6 +68,7 @@ func _cases() -> Array:
 	var c: Array = [
 		["menu", {}, ""],
 		["timeline", {}, ""],
+		["journey", {}, ""],
 		["story", {"episode": ep1, "beats": "intro", "then": "run"}, "intro"],
 		["story", {"beats": "prologue", "then": "timeline"}, "prologue"],
 		["run", {"episode": ep1}, "brief"],

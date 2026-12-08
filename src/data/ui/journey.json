@@ -1,4 +1,5 @@
 {
+ "jr_list": {"vi": "Danh sách & tuỳ chọn", "en": "List & options"},
  "jr_title": {"vi": "Hành trình", "en": "Journey"},
  "jr_lesson": {"vi": "Bài %d", "en": "Lesson %d"},
  "jr_done": {"vi": "Đã xong · %d sao", "en": "Done · stars: %d"},

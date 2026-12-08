@@ -71,7 +71,7 @@ func _ready() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	left.add_child(row)
-	for it in [[Loc.t("menu_pick"), func(): Fx.goto("timeline")], [Loc.t("hub_btn"), func(): Fx.goto("explore", {"back": "menu"})], [Loc.t("btn_settings"), func(): Fx.goto("settings", {"back": "menu"})]]:
+	for it in [[Loc.t("menu_pick"), func(): Fx.goto("journey", {"back": "menu"})], [Loc.t("hub_btn"), func(): Fx.goto("explore", {"back": "menu"})], [Loc.t("btn_settings"), func(): Fx.goto("settings", {"back": "menu"})]]:
 		var b := UI.button(it[0], it[1], Vector2(0, 60))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.add_theme_font_size_override("font_size", UI.fs(20))
