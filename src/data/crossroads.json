@@ -1,0 +1,1319 @@
+{
+ "note": "Each scenario cites its episode id. Every entry of \"sources\" is a verbatim sentence (or whole paragraph) copied from that episode JSON at the pointer \"where\". The actual option has no note (see did/why/after). Options with hypothetical=true are game design, not history. uncertain=true scenarios are skipped in play. \"review\" is for the content reviewer only.",
+ "scenarios": [
+  {
+   "id": "doi_do_1010",
+   "episode": "ep14_lythaito1010",
+   "year": {
+    "vi": "1010",
+    "en": "1010"
+   },
+   "title": {
+    "vi": "Kinh đô đặt ở đâu?",
+    "en": "Where should the capital be?"
+   },
+   "situation": {
+    "vi": "Cuối năm 1009, triều đình tôn Lý Công Uẩn lên làm vua, nhà Lý bắt đầu. Kinh đô lúc ấy ở Hoa Lư, vùng núi đá thuộc Ninh Bình, nơi nhà Đinh và nhà Tiền Lê đã chọn.",
+    "en": "In late 1009 the court raised Ly Cong Uan to the throne and the Ly dynasty began. The capital was then at Hoa Lu, a rocky mountain area in Ninh Binh, chosen by the Dinh and Early Le dynasties."
+   },
+   "question": {
+    "vi": "Nếu em là nhà vua, em sẽ đặt kinh đô ở đâu?",
+    "en": "If you were the king, where would you put the capital?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Ở lại Hoa Lư, nơi hai triều trước đã chọn.",
+      "en": "Stay at Hoa Lu, chosen by the two earlier dynasties."
+     },
+     "actual": false,
+     "hypothetical": true,
+     "note": {
+      "vi": "Hoa Lư đã là kinh đô của nhà Đinh và nhà Tiền Lê, nên giữ nguyên là cách làm quen thuộc, đỡ phải chuyển đi xa. Cân nhắc ấy dễ hiểu. Có điều, nhà vua nhìn Hoa Lư khác: ông thấy nơi này nhiều núi đá và quá chật hẹp.",
+      "en": "Hoa Lu had already been the capital of the Dinh and Early Le, so staying is the familiar way and saves a big move. That is easy to understand. But the king saw Hoa Lu differently: he found it rocky and too narrow."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Dời kinh đô ra thành Đại La, bên sông Hồng.",
+      "en": "Move the capital to the citadel of Dai La, beside the Red River."
+     },
+     "actual": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "vi": "Đưa kinh đô về Cổ Pháp, quê của nhà vua.",
+      "en": "Move the capital to Co Phap, the king's home region."
+     },
+     "actual": false,
+     "hypothetical": true,
+     "note": {
+      "vi": "Cổ Pháp (nay thuộc Bắc Ninh) là nơi nhà vua sinh ra, nên ông hiểu rõ vùng này. Cân nhắc ấy cũng có lý. Sử chỉ ghi rằng sau này Cổ Pháp được đổi thành phủ Thiên Đức, chứ không chọn làm kinh đô.",
+      "en": "Co Phap (now in Bac Ninh) is where the king was born, so he knew the area well. That is a reasonable thought too. The records only say that Co Phap was later renamed Thien Duc district; it was not made the capital."
+     }
+    }
+   ],
+   "did": {
+    "vi": "Nhà vua ban Chiếu dời đô. Theo Đại Việt sử ký toàn thư, tháng 7 năm Canh Tuất (1010), ông dời đô từ Hoa Lư ra thành Đại La, nơi nay là Hà Nội.",
+    "en": "The king issued the Edict on Moving the Capital. According to the Dai Viet su ky toan thu, in the seventh lunar month of Canh Tuat (1010) he moved the capital from Hoa Lu to the citadel of Dai La, where Ha Noi stands today."
+   },
+   "why": {
+    "vi": "Chiếu nói Đại La nằm giữa trời đất, đất rộng, bằng phẳng, cao ráo, không lo ngập lụt. Chiếu cũng nhận xét nhà Đinh và nhà Tiền Lê giữ yên một chỗ nên vận nước ngắn, và cuối chiếu nhà vua hỏi ý các quan.",
+    "en": "The edict says Dai La lies at the centre, broad, flat, high and dry, free of floods. It also remarks that the Dinh and Early Le stayed in one place and their rule was short, and at the end the king asks his officials' opinion."
+   },
+   "after": {
+    "vi": "Đại La được đổi tên thành Thăng Long. Hoa Lư được đổi thành phủ Tràng An và cả nước chia thành 24 lộ. Nhà Lý tồn tại đến năm 1225.",
+    "en": "Dai La was renamed Thang Long. Hoa Lu became Trang An district and the country was divided into 24 routes. The Ly dynasty lasted until 1225."
+   },
+   "sources": [
+    {
+     "episode": "ep14_lythaito1010",
+     "where": "/intro/0/text",
+     "vi": "Cuối năm 1009, vua Lê Long Đĩnh của nhà Tiền Lê qua đời. Triều đình tôn Lý Công Uẩn, một viên chỉ huy quân cấm vệ, lên làm vua. Nhà Lý bắt đầu từ đây.",
+     "en": "In late 1009 King Le Long Dinh of the Early Le dynasty died. The court raised Ly Cong Uan, a commander of the palace guard, to the throne. The Ly dynasty began."
+    },
+    {
+     "episode": "ep14_lythaito1010",
+     "where": "/intro/2/text",
+     "vi": "Vua mới thấy Hoa Lư quá chật hẹp để làm kinh đô của một đất nước thái bình.",
+     "en": "The new king judged Hoa Lu too narrow to be the capital of a peaceful country."
+    },
+    {
+     "episode": "ep14_lythaito1010",
+     "where": "/codex/3/body",
+     "vi": "Hoa Lư ở Ninh Bình là kinh đô của nhà Đinh và nhà Tiền Lê. Thời đó nước ta gọi là Đại Cồ Việt. Lý Công Uẩn cho rằng Hoa Lư chật hẹp, nhiều núi đá, không còn hợp làm kinh đô.",
+     "en": "Hoa Lu in Ninh Binh was the capital of the Dinh and Early Le dynasties. The country was then called Dai Co Viet. Ly Cong Uan felt Hoa Lu was narrow and rocky and no longer suited a capital."
+    },
+    {
+     "episode": "ep14_lythaito1010",
+     "where": "/codex/4/body",
+     "vi": "Chiếu nêu gương các triều đại xưa từng dời đô. Chiếu nhận xét nhà Đinh, nhà Tiền Lê giữ yên một chỗ nên vận nước ngắn. Đại La được khen là nơi trung tâm, rộng, bằng phẳng, cao ráo, không lo ngập lụt. Cuối chiếu, vua hỏi ý các quan.",
+     "en": "The edict cites older dynasties that moved their capitals. It says the Dinh and Early Le stayed in one place and their rule was short. Dai La is praised as central, broad, flat, high and dry, free of floods. At the end the king asks his officials' opinion."
+    },
+    {
+     "episode": "ep14_lythaito1010",
+     "where": "/codex/5/body",
+     "vi": "Theo Đại Việt sử ký toàn thư, nhà vua dời đô vào tháng 7 năm Canh Tuất (1010). Đại La nằm ở vị trí Hà Nội ngày nay, bên sông Hồng.",
+     "en": "According to the Dai Viet su ky toan thu, the king moved the capital in the seventh lunar month of Canh Tuat (1010). Dai La lies where Ha Noi stands today, beside the Red River."
+    },
+    {
+     "episode": "ep14_lythaito1010",
+     "where": "/codex/7/body",
+     "vi": "Hoa Lư được đổi thành phủ Tràng An, Cổ Pháp thành phủ Thiên Đức, cả nước chia thành 24 lộ. Lý Thái Tổ trị vì đến khi mất năm 1028.",
+     "en": "Hoa Lu became Trang An district, Co Phap became Thien Duc district, and the country was divided into 24 routes. Ly Thai To ruled until his death in 1028."
+    }
+   ],
+   "review": "Ngày soạn chiếu (1009 hay 1010) các nguồn ghi khác nhau; bản này chỉ dùng \"tháng 7 năm Canh Tuất (1010)\" cho việc dời đô. Phương án A và C là giả định của game. \"Nhà Lý tồn tại đến 1225\" lấy từ thẻ c14_after."
+  },
+  {
+   "id": "tien_phat_1075",
+   "episode": "ep15_lythuongkiet1077",
+   "year": {
+    "vi": "1075",
+    "en": "1075"
+   },
+   "title": {
+    "vi": "Chờ giặc hay ra tay trước?",
+    "en": "Wait for the enemy, or act first?"
+   },
+   "situation": {
+    "vi": "Giữa thế kỷ 11, nhà Lý trị vì ở Thăng Long. Thái úy Lý Thường Kiệt lo việc quân. Phía bắc, nhà Tống đang chuẩn bị đánh nước ta; các sách giáo khoa cho biết họ gom lương thảo và quân ở vùng biên.",
+    "en": "In the mid-11th century the Ly ruled from Thang Long. Grand marshal Ly Thuong Kiet ran the army. To the north the Song were preparing to attack us; textbooks say they gathered supplies and troops near the border."
+   },
+   "question": {
+    "vi": "Quân Tống đang tập trung ở biên giới. Nhà Lý nên làm gì?",
+    "en": "Song troops are gathering at the border. What should the Ly do?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Ở yên trong nước, chờ giặc đến rồi mới phòng thủ.",
+      "en": "Stay at home and defend only when the enemy arrives."
+     },
+     "actual": false,
+     "hypothetical": true,
+     "note": {
+      "vi": "Giữ sức và chờ ở nơi mình quen thuộc là một cách làm chắc chắn, và không ai muốn tự mình bắt đầu chiến sự. Cân nhắc ấy rất dễ hiểu. Lý Thường Kiệt thì nghĩ ngược lại: ông cho rằng chờ giặc đến không bằng đánh trước để chặn mũi nhọn của chúng.",
+      "en": "Saving your strength and waiting on familiar ground is a steady way, and nobody wants to start a war. That is easy to understand. Ly Thuong Kiet thought the other way round: he held that waiting for the enemy was worse than striking first to blunt its edge."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Đem quân đánh trước vào các châu của nhà Tống gần biên giới, rồi rút về nước.",
+      "en": "Strike first at the Song border districts, then withdraw home."
+     },
+     "actual": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "vi": "Gửi sứ sang xin nhà Tống đừng đem quân.",
+      "en": "Send envoys asking the Song not to march."
+     },
+     "actual": false,
+     "hypothetical": true,
+     "note": {
+      "vi": "Tránh chiến tranh bằng lời nói là điều ai cũng mong, và nếu thành công thì dân đỡ khổ. Cân nhắc ấy rất có lý. Các tư liệu của trò chơi không nhắc đến việc nhà Lý đã thử cách này hay chưa, nên đây chỉ là một ý để em suy nghĩ.",
+      "en": "Avoiding war with words is what everyone hopes for, and if it worked the people would suffer less. That is a very reasonable thought. The game's sources do not say whether the Ly tried this, so it is only an idea to think about."
+     }
+    }
+   ],
+   "did": {
+    "vi": "Lý Thường Kiệt chủ trương tiên phát chế nhân. Cuối năm 1075, quân ta tiến đánh các châu Khâm, Liêm và Ung Châu của nhà Tống. Ung Châu bị vây hơn bốn mươi ngày rồi thất thủ vào đầu năm 1076. Sau đó quân ta rút về nước chuẩn bị phòng thủ.",
+    "en": "Ly Thuong Kiet held to the principle of tien phat che nhan, striking first. In late 1075 our forces attacked the Song districts of Kham, Liem and Ung Chau. Ung Chau was besieged for over forty days and fell in early 1076. Our army then withdrew home to prepare its defence."
+   },
+   "why": {
+    "vi": "Ông cho rằng ngồi yên chờ giặc đến không bằng đánh trước để chặn mũi nhọn. Đó là một cách phòng thủ chủ động.",
+    "en": "He felt that sitting still and waiting for the enemy was worse than striking first to blunt its edge. It was an active kind of defence."
+   },
+   "after": {
+    "vi": "Đầu năm 1077, quân Tống do Quách Quỳ chỉ huy kéo đến bờ bắc sông Như Nguyệt, nay là sông Cầu. Lý Thường Kiệt đã dựng phòng tuyến dọc bờ nam với lũy đất và hàng rào tre.",
+    "en": "In early 1077 the Song army under Guo Kui reached the north bank of the Nhu Nguyet River, now the Cau River. Ly Thuong Kiet had built a line along the south bank with an earthen rampart and bamboo fences."
+   },
+   "sources": [
+    {
+     "episode": "ep15_lythuongkiet1077",
+     "where": "/intro/0/text",
+     "vi": "Giữa thế kỷ 11, nhà Lý trị vì ở Thăng Long. Vua Lý Nhân Tông lên ngôi từ năm 1072 khi còn nhỏ. Thái úy Lý Thường Kiệt là vị tướng lớn lo việc quân. Phía bắc, nhà Tống đang chuẩn bị đánh nước ta.",
+     "en": "In the mid-11th century the Ly dynasty ruled from Thang Long. King Ly Nhan Tong took the throne in 1072 while still young. Grand Marshal Ly Thuong Kiet was the great general in charge of the army. To the north, the Song state was preparing to attack us."
+    },
+    {
+     "episode": "ep15_lythuongkiet1077",
+     "where": "/codex/1/body",
+     "vi": "Các sách giáo khoa và sử học Việt Nam cho rằng nhà Tống chuẩn bị đánh nước ta, gom lương thảo và quân ở vùng biên. Nhà Lý quyết định ra tay trước để tự vệ.",
+     "en": "Vietnamese textbooks and histories say the Song prepared to attack us, gathering supplies and troops near the border. The Ly decided to act first in self-defence."
+    },
+    {
+     "episode": "ep15_lythuongkiet1077",
+     "where": "/intro/1/text",
+     "vi": "Lý Thường Kiệt chủ trương tiên phát chế nhân: chờ giặc đến thì không bằng đánh trước để chặn mũi nhọn của chúng. Đây là cách phòng thủ chủ động.",
+     "en": "Ly Thuong Kiet held to the idea of tien phat che nhan: waiting for the enemy to arrive is worse than striking first to blunt its edge. It was a way of defending actively."
+    },
+    {
+     "episode": "ep15_lythuongkiet1077",
+     "where": "/intro/2/text",
+     "vi": "Cuối năm 1075, quân ta tiến đánh các châu Khâm, Liêm và Ung Châu của nhà Tống. Ung Châu bị vây hơn bốn mươi ngày rồi thất thủ vào đầu năm 1076. Sau đó quân ta rút về nước chuẩn bị phòng thủ.",
+     "en": "In late 1075 our forces attacked the Song prefectures of Kham, Liem and Ung. Ung Chau was besieged for over forty days and fell in early 1076. Our army then withdrew home to prepare its defence."
+    },
+    {
+     "episode": "ep15_lythuongkiet1077",
+     "where": "/codex/2/body",
+     "vi": "Lý Thường Kiệt cho rằng ngồi yên chờ giặc đến không bằng đánh trước để chặn mũi nhọn. Đó là một cách phòng thủ chủ động.",
+     "en": "Ly Thuong Kiet felt that sitting still and waiting for the enemy was worse than striking first to blunt its edge. It was an active kind of defence."
+    },
+    {
+     "episode": "ep15_lythuongkiet1077",
+     "where": "/intro/4/text",
+     "vi": "Đầu năm 1077, quân Tống do Quách Quỳ chỉ huy kéo đến bờ bắc sông Như Nguyệt, nay là sông Cầu. Lý Thường Kiệt đã dựng phòng tuyến dọc bờ nam với lũy đất và hàng rào tre.",
+     "en": "In early 1077 the Song army under Guo Kui reached the north bank of the Nhu Nguyet River, today's Cau River. Ly Thuong Kiet had built a defence line along the south bank with an earthen rampart and bamboo fences."
+    }
+   ],
+   "review": "Số ngày vây Ung Châu (\"hơn bốn mươi ngày\", thường nói 42) và lũy đất tre là điểm nguồn yếu theo review-checklist. Phương án A và C là giả định của game; C cố ý nói rõ tư liệu không nhắc đến."
+  },
+  {
+   "id": "giang_hoa_1077",
+   "episode": "ep15_lythuongkiet1077",
+   "year": {
+    "vi": "1077",
+    "en": "1077"
+   },
+   "title": {
+    "vi": "Giảng hòa hay đánh tiếp?",
+    "en": "Make peace, or keep fighting?"
+   },
+   "situation": {
+    "vi": "Quân Tống nhiều lần tìm cách vượt sông Như Nguyệt nhưng đều bị chặn lại. Thuyền chiến của họ bị cản trên đường ra biển, bệnh tật cũng làm quân Tống hao hụt nhiều. Rồi quân ta bất ngờ vượt sông đánh vào doanh trại địch.",
+    "en": "The Song army tried several times to cross the Nhu Nguyet River but was blocked each time. Its warships were held up on the way to the sea, and disease thinned its ranks. Then our forces suddenly crossed the river and struck the enemy camps."
+   },
+   "question": {
+    "vi": "Quân Tống đang hao hụt. Lý Thường Kiệt nên làm gì tiếp theo?",
+    "en": "The Song army is wearing down. What should Ly Thuong Kiet do next?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Tiếp tục đánh để quân Tống không còn đường về.",
+      "en": "Keep fighting so the Song army has no way home."
+     },
+     "actual": false,
+     "hypothetical": true,
+     "note": {
+      "vi": "Lúc ấy quân Tống đang yếu đi, nên nghĩ đến chuyện dứt điểm là điều dễ hiểu. Cân nhắc ấy có lý. Có điều đánh tiếp cũng có nghĩa là thêm mất mát cho cả hai bên, và sử không cho biết việc đó sẽ ra sao, vì Lý Thường Kiệt đã chọn cách khác.",
+      "en": "The Song army was weakening, so thinking of finishing the job is understandable. That is a reasonable thought. But fighting on also means more losses on both sides, and the records cannot tell us how it would have gone, because Ly Thuong Kiet chose another way."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Đề nghị giảng hòa với quân Tống.",
+      "en": "Propose peace to the Song army."
+     },
+     "actual": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "vi": "Giữ nguyên phòng tuyến và chờ xem quân Tống làm gì.",
+      "en": "Hold the defence line and wait to see what the Song do."
+     },
+     "actual": false,
+     "hypothetical": true,
+     "note": {
+      "vi": "Giữ vững phòng tuyến đã dựng là cách làm cẩn thận, không phải mạo hiểm thêm. Cân nhắc ấy cũng có lý. Sử cho biết điều xảy ra tiếp theo là một lời đề nghị giảng hòa, nên cách chờ đợi này không được ghi lại.",
+      "en": "Holding the line you have built is careful and takes no new risks. That is a reasonable thought too. The records say that what came next was an offer of peace, so this waiting approach is not recorded."
+     }
+    }
+   ],
+   "did": {
+    "vi": "Lý Thường Kiệt đề nghị giảng hòa.",
+    "en": "Ly Thuong Kiet proposed peace."
+   },
+   "why": {
+    "vi": "Các tư liệu của trò chơi không nêu lý do riêng của ông. Có sách coi kết quả của trận là chưa phân thắng bại rõ rệt.",
+    "en": "The game's sources do not give his own reasons. Some books call the outcome of the battle inconclusive."
+   },
+   "after": {
+    "vi": "Quách Quỳ chấp nhận giảng hòa và rút quân. Đất nước được giữ yên.",
+    "en": "Guo Kui accepted the peace offer and withdrew. The country was kept safe."
+   },
+   "sources": [
+    {
+     "episode": "ep15_lythuongkiet1077",
+     "where": "/outro/0/text",
+     "vi": "Quân Tống nhiều lần tìm cách vượt sông nhưng đều bị chặn lại. Thuyền chiến của họ lại bị cản trên đường ra biển. Bệnh tật cũng làm quân Tống hao hụt nhiều.",
+     "en": "The Song army tried several times to cross the river but was turned back. Their warships were blocked on the way along the coast. Disease also thinned their ranks."
+    },
+    {
+     "episode": "ep15_lythuongkiet1077",
+     "where": "/outro/1/text",
+     "vi": "Rồi quân ta bất ngờ vượt sông đánh vào doanh trại địch. Sau đó Lý Thường Kiệt đề nghị giảng hòa, quân Tống đồng ý rồi rút về. Đất nước được giữ yên.",
+     "en": "Then our forces crossed the river by surprise and struck the enemy camps. Afterwards Ly Thuong Kiet proposed peace talks, the Song army agreed and withdrew. The country stayed safe."
+    },
+    {
+     "episode": "ep15_lythuongkiet1077",
+     "where": "/codex/6/body",
+     "vi": "Sau đó Lý Thường Kiệt đề nghị giảng hòa, Quách Quỳ chấp nhận và rút quân. Có sách coi kết quả của trận là chưa phân thắng bại rõ rệt.",
+     "en": "Ly Thuong Kiet then proposed peace, Guo Kui accepted and withdrew. Some books call the outcome inconclusive."
+    }
+   ],
+   "review": "Sử không nêu lý do giảng hòa; bản này chủ ý nói rõ điều đó. Cần xác nhận cách diễn đạt \"chưa phân thắng bại rõ rệt\" (một số sách). Phương án A và C là giả định của game."
+  },
+  {
+   "id": "dien_hong_1284",
+   "episode": "ep16_diephong_mongnguyen",
+   "year": {
+    "vi": "1284–1285",
+    "en": "1284–1285"
+   },
+   "title": {
+    "vi": "Hòa hay đánh?",
+    "en": "Peace, or fight?"
+   },
+   "situation": {
+    "vi": "Đầu năm 1258, quân Mông Cổ từ Vân Nam tiến vào Đại Việt và chiếm Thăng Long. Quân nhà Trần phản công ở bến Đông Bộ Đầu bên sông Hồng. Quân Mông Cổ thua và rút lui. Cuối năm 1284, nhà Nguyên chuẩn bị đánh nước ta lần nữa.",
+    "en": "In early 1258 a Mongol army from Yunnan entered Dai Viet and took Thang Long. The Tran army counterattacked at the Dong Bo Dau landing beside the Red River. The Mongols lost and withdrew. In late 1284 the Yuan were preparing to attack us again."
+   },
+   "question": {
+    "vi": "Thượng hoàng Trần Thánh Tông mời các bô lão cả nước họp ở thềm điện Diên Hồng để hỏi: nên hòa hay nên đánh? Nếu em là một bô lão, em sẽ nói gì?",
+    "en": "Retired king Tran Thanh Tong invited elders from across the country to the Dien Hong hall and asked: make peace, or fight? If you were an elder, what would you say?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Nên hòa, để tránh chiến tranh.",
+      "en": "Make peace, to avoid war."
+     },
+     "actual": false,
+     "hypothetical": true,
+     "note": {
+      "vi": "Chiến tranh làm dân mất người, mất nhà cửa, nên mong hòa bình là điều rất tự nhiên. Cân nhắc ấy có lý và đáng tôn trọng. Theo Toàn thư thì các bô lão lại đều đáp: đánh.",
+      "en": "War costs people their families and homes, so wishing for peace is only natural. That is reasonable and deserves respect. According to the Toan thu, though, the elders all answered: fight."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Nên đánh.",
+      "en": "Fight."
+     },
+     "actual": true
+    }
+   ],
+   "did": {
+    "vi": "Theo Toàn thư, các bô lão đều nói: đánh.",
+    "en": "According to the Toan thu, the elders all said: fight."
+   },
+   "why": {
+    "vi": "Sử chỉ ghi câu trả lời chung của các bô lão, không ghi lý lẽ của từng người, nên ở đây không có lời giải thích nào thêm.",
+    "en": "The records give only the elders' shared answer, not each person's reasons, so there is nothing more to add here."
+   },
+   "after": {
+    "vi": "Trần Quốc Tuấn (Hưng Đạo Vương) được giao chỉ huy quân đội và soạn Hịch tướng sĩ. Mùa hè 1285 quân Trần thắng ở Tây Kết, Hàm Tử và Chương Dương rồi tiến về Thăng Long.",
+    "en": "Tran Quoc Tuan (Hung Dao Vuong) was given command of the army and wrote the Proclamation to the Officers. In summer 1285 the Tran army won at Tay Ket, Ham Tu and Chuong Duong and advanced on Thang Long."
+   },
+   "sources": [
+    {
+     "episode": "ep16_diephong_mongnguyen",
+     "where": "/intro/0/text",
+     "vi": "Đầu năm 1258, quân Mông Cổ từ Vân Nam tiến vào Đại Việt và chiếm Thăng Long. Quân nhà Trần phản công ở bến Đông Bộ Đầu bên sông Hồng. Quân Mông Cổ thua và rút lui.",
+     "en": "In early 1258 a Mongol army came from Yunnan into Dai Viet and took Thang Long. The Tran army counterattacked at the Dong Bo Dau landing on the Red River. The Mongols lost and withdrew."
+    },
+    {
+     "episode": "ep16_diephong_mongnguyen",
+     "where": "/intro/2/text",
+     "vi": "Cuối năm 1284, nhà Nguyên chuẩn bị đánh nước ta lần nữa.",
+     "en": "In late 1284 the Yuan state prepared to invade again."
+    },
+    {
+     "episode": "ep16_diephong_mongnguyen",
+     "where": "/codex/2/body",
+     "vi": "Cuối năm 1284, Thượng hoàng Trần Thánh Tông mời các bô lão trong nước họp ở thềm điện Diên Hồng để hỏi nên hòa hay đánh. Theo Toàn thư, các bô lão đều nói: đánh. Một số sách ghi sự kiện vào đầu năm 1285.",
+     "en": "In late 1284 retired King Tran Thanh Tong invited elders from across the country to the Dien Hong hall to ask whether to make peace or fight. According to the Toan thu, the elders all said: fight. Some books place the event in early 1285."
+    },
+    {
+     "episode": "ep16_diephong_mongnguyen",
+     "where": "/intro/3/text",
+     "vi": "Trần Quốc Tuấn, tức Hưng Đạo Vương, được giao chỉ huy quân đội. Ông soạn Hịch tướng sĩ để khích lệ các tướng chăm luyện quân và quyết tâm giữ nước.",
+     "en": "Tran Quoc Tuan, known as Hung Dao Vuong, was entrusted with commanding the army. He wrote the Proclamation to the Officers to urge his commanders to train their troops and stay resolved to defend the land."
+    },
+    {
+     "episode": "ep16_diephong_mongnguyen",
+     "where": "/codex/5/body",
+     "vi": "Mùa hè 1285, quân Trần thắng ở Tây Kết, Hàm Tử và Chương Dương rồi tiến về Thăng Long.",
+     "en": "In summer 1285 the Tran army won at Tay Ket, Ham Tu and Chuong Duong and advanced on Thang Long."
+    }
+   ],
+   "review": "Cần đối chiếu Toàn thư bản in về việc \"các bô lão đều nói: đánh\". Một số sách ghi sự kiện vào đầu 1285 (đã ghi cả hai mốc ở tiêu đề năm). Phương án A là giả định của game."
+  },
+  {
+   "id": "bach_dang_1288",
+   "episode": "ep17_bachdang1288",
+   "year": {
+    "vi": "1288",
+    "en": "1288"
+   },
+   "title": {
+    "vi": "Chặn hạm đội trên sông",
+    "en": "Stopping a fleet on the river"
+   },
+   "situation": {
+    "vi": "Cuối năm 1287, quân Nguyên kéo vào Đại Việt lần thứ ba. Họ chiếm Thăng Long khi thành đã trống, nhưng nhanh chóng thiếu lương thực. Đầu năm 1288, tướng Trần Khánh Dư đánh tan đoàn thuyền chở lương của Trương Văn Hổ ở Vân Đồn. Quân Nguyên mất nguồn tiếp tế và quyết định rút về phía bắc; hạm đội của họ sẽ rút theo đường sông Bạch Đằng.",
+    "en": "In late 1287 the Yuan army entered Dai Viet for the third time. They took Thang Long while it stood empty, but soon ran short of food. In early 1288 General Tran Khanh Du broke up the supply fleet of Zhang Wenhu at Van Don. Cut off, the Yuan decided to retreat north; their fleet would withdraw along the Bach Dang River."
+   },
+   "question": {
+    "vi": "Trần Hưng Đạo là tổng chỉ huy. Làm sao chặn được hạm đội đang rút?",
+    "en": "Tran Hung Dao is commander-in-chief. How can he stop the retreating fleet?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Đem thuyền của ta đón đánh thẳng giữa dòng sông.",
+      "en": "Meet them head-on in mid-river with our own boats."
+     },
+     "actual": false,
+     "hypothetical": true,
+     "note": {
+      "vi": "Đánh thẳng có cái lợi là nhanh, và không để địch có thời gian đi xa. Cân nhắc ấy có lý. Có điều đánh thẳng nghĩa là kết quả phụ thuộc vào sức mạnh của hai hạm đội, còn nhà Trần chọn dùng chính con sông và nước triều.",
+      "en": "Fighting head-on is quick and gives the enemy no time to get away. That is a reasonable thought. But it means the result depends only on the strength of the two fleets, whereas the Tran chose to use the river itself and its tide."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Cắm cọc nhọn xuống lòng sông, nhử địch lúc triều lên, đánh khi triều rút.",
+      "en": "Plant sharp stakes in the riverbed, lure the enemy at high tide and strike as the tide falls."
+     },
+     "actual": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "vi": "Để hạm đội rút đi, không giao chiến thêm.",
+      "en": "Let the fleet leave without fighting again."
+     },
+     "actual": false,
+     "hypothetical": true,
+     "note": {
+      "vi": "Quân Nguyên đã thiếu lương và đang rút, nên nghĩ rằng không cần chiến đấu thêm để đỡ mất mát là điều dễ hiểu. Cân nhắc ấy có lý. Sử ghi nhà Trần đã chuẩn bị sẵn ở Bạch Đằng và chọn chặn hạm đội ở đó.",
+      "en": "The Yuan were short of food and already retreating, so thinking there was no need for more fighting, to save lives, is understandable. That is a reasonable thought. The records say the Tran had prepared at Bach Dang and chose to stop the fleet there."
+     }
+    }
+   ],
+   "did": {
+    "vi": "Theo Toàn thư, quân ta đóng cọc dưới sông, phủ cỏ che đi. Hôm ấy, nhân lúc triều lên, quân ta ra khiêu chiến rồi giả thua. Giặc đuổi theo. Khi nước triều xuống, thuyền giặc vướng cọc.",
+    "en": "The Toan thu records that our forces drove stakes into the river and covered them with grass. That day, at high tide, our forces offered battle and feigned defeat. The enemy chased. As the tide fell, the enemy ships snagged on the stakes."
+   },
+   "why": {
+    "vi": "Sử ghi ông biết hạm đội Nguyên rút theo đường sông Bạch Đằng, nơi Ngô Quyền từng thắng quân Nam Hán năm 938.",
+    "en": "The sources say he knew the Yuan fleet would withdraw along the Bach Dang River, where Ngo Quyen had beaten the Southern Han in 938."
+   },
+   "after": {
+    "vi": "Ngày 9 tháng 4 năm 1288, hạm đội Nguyên bị đánh tan và Ô Mã Nhi bị bắt. Quân Nguyên không chinh phục được Đại Việt, hai bên giữ quan hệ triều cống danh nghĩa.",
+    "en": "On 9 April 1288 the Yuan fleet was broken up and Omar was captured. The Yuan did not conquer Dai Viet, and the two sides kept a nominal tribute relationship."
+   },
+   "sources": [
+    {
+     "episode": "ep17_bachdang1288",
+     "where": "/intro/0/text",
+     "vi": "Cuối năm 1287, quân Nguyên kéo vào Đại Việt lần thứ ba. Họ chiếm Thăng Long khi thành đã trống, nhưng nhanh chóng thiếu lương thực.",
+     "en": "In late 1287 the Yuan army entered Dai Viet for the third time. They took Thang Long once the city had been emptied, but soon ran short of food."
+    },
+    {
+     "episode": "ep17_bachdang1288",
+     "where": "/intro/1/text",
+     "vi": "Đầu năm 1288, tướng Trần Khánh Dư đánh tan đoàn thuyền chở lương của Trương Văn Hổ ở Vân Đồn. Quân Nguyên mất nguồn tiếp tế và quyết định rút về phía bắc.",
+     "en": "In early 1288 the Tran commander Tran Khanh Du smashed the supply fleet of Zhang Wenhu at Van Don. The Yuan army lost its supplies and decided to withdraw north."
+    },
+    {
+     "episode": "ep17_bachdang1288",
+     "where": "/intro/2/text",
+     "vi": "Ông biết hạm đội Nguyên rút theo đường sông Bạch Đằng, nơi Ngô Quyền từng thắng quân Nam Hán năm 938.",
+     "en": "He knew the Yuan fleet would retreat by the Bach Dang River, where Ngo Quyen had beaten the Southern Han in 938."
+    },
+    {
+     "episode": "ep17_bachdang1288",
+     "where": "/codex/3/body",
+     "vi": "Toàn thư chép quân ta đóng cọc dưới sông, phủ cỏ che đi. Hôm ấy, nhân lúc triều lên, quân ta ra khiêu chiến rồi giả thua. Giặc đuổi theo. Khi nước triều xuống, thuyền giặc vướng cọc.",
+     "en": "The Toan thu records that our forces drove stakes into the river and covered them with grass. That day, at high tide, our forces offered battle and feigned defeat. The enemy chased. As the tide fell, the enemy ships snagged on the stakes."
+    },
+    {
+     "episode": "ep17_bachdang1288",
+     "where": "/outro/0/text",
+     "vi": "Ngày 9 tháng 4 năm 1288, hạm đội Nguyên rút xuống sông Bạch Đằng. Quân ta nhử họ lúc triều lên. Khi nước rút, thuyền địch vướng cọc và bị đánh tan.",
+     "en": "On 9 April 1288 the Yuan fleet retreated down the Bach Dang River. Our forces lured it at high tide. As the water fell, the enemy ships snagged on the stakes and were broken up."
+    },
+    {
+     "episode": "ep17_bachdang1288",
+     "where": "/outro/1/text",
+     "vi": "Ô Mã Nhi, chỉ huy thủy quân Nguyên, bị bắt sống.",
+     "en": "Omar, the Yuan naval commander, was taken prisoner."
+    },
+    {
+     "episode": "ep17_bachdang1288",
+     "where": "/outro/3/text",
+     "vi": "Quân Nguyên không chinh phục được Đại Việt và hai bên giữ quan hệ triều cống danh nghĩa.",
+     "en": "The Yuan did not conquer Dai Viet and the two sides kept a nominal tribute relationship."
+    }
+   ],
+   "review": "Giờ chính xác trong ngày các sách khác nhau (thẻ Codex đã nói). Số liệu C14 cọc Cao Quỳ cố ý không dùng. Phương án A và C là giả định của game."
+  },
+  {
+   "id": "lam_son_1418",
+   "episode": "ep18_lamson1418",
+   "year": {
+    "vi": "1418",
+    "en": "1418"
+   },
+   "title": {
+    "vi": "Nghĩa quân nhỏ trước đội quân mạnh",
+    "en": "A small rebel force against a strong army"
+   },
+   "situation": {
+    "vi": "Năm 1407, nhà Minh đánh bại nhà Hồ và đặt quyền cai trị trực tiếp lên Đại Việt. Nhiều cuộc nổi dậy nổ ra nhưng đều bị dẹp. Ngày 7 tháng 2 năm 1418, Lê Lợi xưng Bình Định vương và dựng cờ khởi nghĩa.",
+    "en": "In 1407 the Ming defeated the Ho and set up direct rule over Dai Viet. Many revolts broke out but all were put down. On 7 February 1418 Le Loi took the title Binh Dinh Vuong and raised the revolt."
+   },
+   "question": {
+    "vi": "Quân Minh rất mạnh. Lê Lợi nên cho nghĩa quân đánh theo cách nào?",
+    "en": "The Ming army is very strong. How should Le Loi have his rebels fight?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Tập trung tất cả quân, tấn công thẳng vào thành của quân Minh.",
+      "en": "Gather all troops and attack the Ming citadels head-on."
+     },
+     "actual": false,
+     "hypothetical": true,
+     "note": {
+      "vi": "Đánh mạnh ngay từ đầu là cách nhanh nhất để giành lại đất nước, và cho mọi người thấy quyết tâm. Cân nhắc ấy có lý. Có điều sử ghi quân Minh rất mạnh, và nhiều cuộc nổi dậy trước đó đã bị dẹp, nên nghĩa quân cần một cách khác.",
+      "en": "Hitting hard from the start is the quickest way to win the country back and shows everyone your resolve. That is a reasonable thought. But the records say the Ming were strong and many earlier revolts had been put down, so the rebels needed another way."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Đánh du kích; khi gặp bất lợi thì rút lên núi để giữ lực lượng.",
+      "en": "Fight as guerrillas, and when things go badly withdraw to the mountains to keep the force alive."
+     },
+     "actual": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "vi": "Giải tán nghĩa quân, chờ một thời cơ tốt hơn.",
+      "en": "Disband the force and wait for a better moment."
+     },
+     "actual": false,
+     "hypothetical": true,
+     "note": {
+      "vi": "Giữ gìn tính mạng và chờ thời cơ là cách của người cẩn thận. Cân nhắc ấy có lý. Nhưng sử ghi Lê Lợi đã cùng 18 người bạn thề đánh quân Minh từ năm 1416 và vẫn tiếp tục giữ cờ khởi nghĩa dù rất gian nan.",
+      "en": "Preserving lives and waiting for a chance is how a careful person thinks. That is a reasonable thought. But the records say Le Loi and 18 friends had sworn to fight the Ming in 1416 and he kept the banner flying despite great hardship."
+     }
+    }
+   ],
+   "did": {
+    "vi": "Những năm đầu rất gian nan: quân Minh mạnh, nghĩa quân phải đánh du kích và nhiều lần rút lên núi.",
+    "en": "The early years were very hard: the Ming were strong, so the rebels fought as guerrillas and withdrew to the mountains many times."
+   },
+   "why": {
+    "vi": "Sử ghi bối cảnh là quân Minh mạnh. Các tư liệu không ghi lời bàn bạc của Lê Lợi, nên ta chỉ biết cách nghĩa quân đã làm.",
+    "en": "The sources give the Ming strength as the setting. They do not record Le Loi's own discussions, so we only know what the rebels did."
+   },
+   "after": {
+    "vi": "Năm 1424, nghĩa quân tiến vào Nghệ An làm căn cứ mới. Tháng 11 năm 1426, ở Tốt Động – Chúc Động, nghĩa quân phục kích quân Minh và giành một chiến thắng lớn.",
+    "en": "In 1424 the rebels moved into Nghe An as a new base. In November 1426, at Tot Dong – Chuc Dong, they ambushed the Ming and won a great victory."
+   },
+   "sources": [
+    {
+     "episode": "ep18_lamson1418",
+     "where": "/intro/0/text",
+     "vi": "Năm 1407, nhà Minh đánh bại nhà Hồ và đặt quyền cai trị trực tiếp lên Đại Việt, gọi vùng này là tỉnh Giao Chỉ. Nhiều cuộc nổi dậy nổ ra nhưng đều bị dẹp.",
+     "en": "In 1407 the Ming dynasty defeated the Ho dynasty and took direct control of Dai Viet, calling the region the province of Jiaozhi. Many revolts broke out, but all were put down."
+    },
+    {
+     "episode": "ep18_lamson1418",
+     "where": "/intro/2/text",
+     "vi": "Ngày 7 tháng 2 năm 1418, Lê Lợi xưng Bình Định vương và dựng cờ khởi nghĩa. Những năm đầu rất gian nan: quân Minh mạnh, nghĩa quân phải đánh du kích và nhiều lần rút lên núi.",
+     "en": "On 7 February 1418 Le Loi took the title Binh Dinh Vuong (Prince of Pacification) and raised the banner of revolt. The early years were hard: the Ming were strong, so the rebels fought as guerrillas and often retreated into the mountains."
+    },
+    {
+     "episode": "ep18_lamson1418",
+     "where": "/intro/1/text",
+     "vi": "Năm 1416, ông cùng 18 người bạn thề đánh quân Minh tại Lũng Nhai.",
+     "en": "In 1416 he and 18 companions swore an oath at Lung Nhai to fight the Ming army."
+    },
+    {
+     "episode": "ep18_lamson1418",
+     "where": "/intro/3/text",
+     "vi": "Năm 1424, nghĩa quân tiến vào Nghệ An làm căn cứ mới.",
+     "en": "In 1424 the rebels marched into Nghe An to make it a new base."
+    },
+    {
+     "episode": "ep18_lamson1418",
+     "where": "/intro/4/text",
+     "vi": "Tháng 11 năm 1426, ở Tốt Động – Chúc Động, nghĩa quân phục kích quân Minh, một chiến thắng lớn.",
+     "en": "In November 1426, at Tot Dong and Chuc Dong, the rebels ambushed the Ming army in a great victory."
+    }
+   ],
+   "review": "Số quân ở Tốt Động (chưa kiểm chứng) cố ý không dùng. Phương án A và C là giả định của game; câu \"nghĩa quân cần một cách khác\" ở A là suy luận, không phải lời sử."
+  },
+  {
+   "id": "chi_lang_1427",
+   "episode": "ep18_lamson1418",
+   "year": {
+    "vi": "1427",
+    "en": "1427"
+   },
+   "title": {
+    "vi": "Đón viện binh ở đâu?",
+    "en": "Where to meet the relief army?"
+   },
+   "situation": {
+    "vi": "Tướng Vương Thông phải rút về thành Đông Quan, nay là Hà Nội, và bị nghĩa quân vây ở đó. Cuối năm 1427, viện binh nhà Minh do Liễu Thăng chỉ huy kéo qua đường Lạng Sơn để giải vây.",
+    "en": "The Ming general Wang Tong had withdrawn into the citadel of Dong Quan, now Ha Noi, and was besieged there by the rebels. In late 1427 a Ming relief army under Liu Sheng marched through Lang Son to lift the siege."
+   },
+   "question": {
+    "vi": "Viện binh sắp đến. Nghĩa quân nên đón họ thế nào?",
+    "en": "The relief army is coming. How should the rebels meet it?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Dàn quân chặn ngay ở biên giới, đánh thẳng.",
+      "en": "Line up at the border and fight them head-on."
+     },
+     "actual": false,
+     "hypothetical": true,
+     "note": {
+      "vi": "Chặn từ xa là cách để quân Minh không đến gần Đông Quan. Cân nhắc ấy có lý. Nhưng đánh thẳng nghĩa là phải đối đầu với đạo quân có kỵ binh, còn sử ghi nghĩa quân chọn một nơi khác để đón.",
+      "en": "Stopping them far away keeps the Ming from reaching Dong Quan. That is a reasonable thought. But fighting head-on means facing an army with cavalry, whereas the records say the rebels chose a different place to meet it."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Mai phục ở ải Chi Lăng, giả thua để nhử kỵ binh vào vùng đất lầy.",
+      "en": "Set an ambush at Chi Lang Pass, feigning retreat to draw the cavalry into marshes."
+     },
+     "actual": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "vi": "Bỏ vây Đông Quan, rút lui để khỏi bị kẹp giữa hai đạo quân.",
+      "en": "Lift the siege of Dong Quan and retreat so as not to be caught between two armies."
+     },
+     "actual": false,
+     "hypothetical": true,
+     "note": {
+      "vi": "Tránh bị kẹp giữa hai đạo quân là điều một người chỉ huy cẩn thận sẽ nghĩ đến. Cân nhắc ấy có lý. Sử ghi nghĩa quân vẫn giữ vòng vây Đông Quan và đón đánh viện binh ở Chi Lăng.",
+      "en": "Avoiding being caught between two armies is something a careful commander would think of. That is a reasonable thought. The records say the rebels kept the siege of Dong Quan and met the relief army at Chi Lang."
+     }
+    }
+   ],
+   "did": {
+    "vi": "Cuối năm 1427, viện binh nhà Minh bị phục kích ở ải Chi Lăng, Lạng Sơn. Quân ta giả thua nhử kỵ binh vào đầm lầy. Liễu Thăng bị giết.",
+    "en": "In late 1427 the Ming relief army was ambushed at Chi Lang Pass in Lang Son. Our forces feigned retreat and drew cavalry into marshes. Liu Sheng was killed."
+   },
+   "why": {
+    "vi": "Các sách chép cách đánh (giả thua, đầm lầy) chứ không ghi lời bàn của Lê Lợi, nên em hãy xem đây là điều sử cho biết về cách nghĩa quân đã làm.",
+    "en": "The books record the method (feigned retreat, marshes) but not Le Loi's own discussion, so treat this as what the sources tell us about what the rebels did."
+   },
+   "after": {
+    "vi": "Sau đó đoàn viện binh còn lại bị chặn đánh ở Xương Giang, Hoàng Phúc bị bắt, Mộc Thạnh rút lui. Hết hy vọng được cứu, Vương Thông xin hòa.",
+    "en": "The rest of the relief army was then blocked at Xuong Giang, Huang Fu was captured and Mu Sheng withdrew. With no hope of rescue, Wang Tong asked for peace."
+   },
+   "sources": [
+    {
+     "episode": "ep18_lamson1418",
+     "where": "/intro/4/text",
+     "vi": "Tướng Vương Thông phải rút về thành Đông Quan, nay là Hà Nội, và bị vây ở đó.",
+     "en": "General Wang Tong fell back to Dong Quan citadel, today's Hanoi, and was besieged there."
+    },
+    {
+     "episode": "ep18_lamson1418",
+     "where": "/intro/5/text",
+     "vi": "Cuối năm 1427, viện binh nhà Minh do Liễu Thăng chỉ huy kéo qua đường Lạng Sơn để giải vây.",
+     "en": "In late 1427 a Ming relief army led by Liu Sheng marched along the Lang Son road to rescue the besieged troops."
+    },
+    {
+     "episode": "ep18_lamson1418",
+     "where": "/codex/4/body",
+     "vi": "Cuối năm 1427, viện binh nhà Minh do Liễu Thăng chỉ huy bị phục kích ở ải Chi Lăng, Lạng Sơn. Quân ta giả thua nhử kỵ binh vào đầm lầy. Liễu Thăng bị giết.",
+     "en": "In late 1427 the Ming relief army led by Liu Sheng was ambushed at Chi Lang Pass in Lang Son. Our forces feigned retreat and drew cavalry into marshes. Liu Sheng was killed."
+    },
+    {
+     "episode": "ep18_lamson1418",
+     "where": "/outro/0/text",
+     "vi": "Sau đó đoàn viện binh còn lại bị chặn đánh ở Xương Giang, Hoàng Phúc bị bắt, Mộc Thạnh rút lui.",
+     "en": "The rest of the relief army was then stopped near Xuong Giang, Huang Fu was captured, and Mu Sheng retreated."
+    },
+    {
+     "episode": "ep18_lamson1418",
+     "where": "/outro/1/text",
+     "vi": "Hết hy vọng được cứu, Vương Thông xin hòa.",
+     "en": "With no hope of rescue, Wang Tong asked for peace."
+    }
+   ],
+   "review": "Ngày trận Chi Lăng các sách ghi từ tháng 9 đến tháng 10/1427 (bản này không nêu ngày). Tránh chi tiết sương mù vì thẻ Codex nói nguồn không xác nhận. Phương án A và C là giả định của game; \"đạo quân có kỵ binh\" ở A lấy từ thẻ c18_chi_lang."
+  },
+  {
+   "id": "dong_quan_1427",
+   "episode": "ep18_lamson1418",
+   "year": {
+    "vi": "Cuối 1427",
+    "en": "Late 1427"
+   },
+   "title": {
+    "vi": "Cho đội quân bại trận một lối về?",
+    "en": "A way home for a beaten army?"
+   },
+   "situation": {
+    "vi": "Quân Minh bị vây ở Đông Quan, viện binh đã bị đánh tan. Hết hy vọng được cứu, tướng Vương Thông xin hòa.",
+    "en": "The Ming army was besieged at Dong Quan and its relief force had been broken up. With no hope of rescue, General Wang Tong asked for peace."
+   },
+   "question": {
+    "vi": "Lê Lợi nên trả lời thế nào?",
+    "en": "How should Le Loi answer?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Từ chối, tiếp tục vây để quân Minh không còn đường về.",
+      "en": "Refuse, and keep the siege so the Ming have no way home."
+     },
+     "actual": false,
+     "hypothetical": true,
+     "note": {
+      "vi": "Quân Minh đã đặt quyền cai trị trực tiếp ở nước ta từ năm 1407, hơn hai mươi năm, nên nhiều người muốn dứt điểm là điều dễ hiểu. Cân nhắc ấy có lý. Sử ghi Lê Lợi chọn con đường thỏa thuận.",
+      "en": "The Ming had ruled directly over our country since 1407, for over twenty years, so many would want to finish it. That is a reasonable thought. The records say Le Loi chose a negotiated way."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Đồng ý làm lễ thề, cho quân Minh rút về nước an toàn.",
+      "en": "Agree to an oath ceremony and let the Ming army withdraw home safely."
+     },
+     "actual": true
+    }
+   ],
+   "did": {
+    "vi": "Vương Thông cùng Lê Lợi làm lễ thề ở Đông Quan. Quân Minh được rút về nước an toàn.",
+    "en": "Wang Tong and Le Loi held an oath ceremony at Dong Quan. The Ming troops were allowed to withdraw safely."
+   },
+   "why": {
+    "vi": "Sử chép kết quả của hội thề, không chép lời bàn bạc của Lê Lợi. Còn Bình Ngô đại cáo, do Nguyễn Trãi soạn theo lệnh Lê Lợi để công bố chiến thắng, mở đầu bằng câu: Việc nhân nghĩa cốt ở yên dân.",
+    "en": "The records give the outcome of the oath, not Le Loi's own deliberation. The Binh Ngo dai cao, written by Nguyen Trai on Le Loi's order to announce the victory, opens with the line: the work of humaneness is to bring peace to the people."
+   },
+   "after": {
+    "vi": "Nhiều sách ghi mốc kết thúc cuộc chiến là ngày 10/12/1427. Ngày 29/4/1428, Lê Lợi lên ngôi hoàng đế, lập nhà Hậu Lê; chính quyền Giao Chỉ của nhà Minh bị bãi bỏ và độc lập được khôi phục.",
+    "en": "Many books date the end of the war to 10 December 1427. On 29 April 1428 Le Loi took the throne and founded the Later Le dynasty; the Ming administration of Jiaozhi was abolished and independence restored."
+   },
+   "sources": [
+    {
+     "episode": "ep18_lamson1418",
+     "where": "/outro/1/text",
+     "vi": "Hết hy vọng được cứu, Vương Thông xin hòa.",
+     "en": "With no hope of rescue, Wang Tong asked for peace."
+    },
+    {
+     "episode": "ep18_lamson1418",
+     "where": "/codex/5/body",
+     "vi": "Bị vây và hết đường cứu viện, Vương Thông cùng Lê Lợi làm lễ thề ở Đông Quan. Quân Minh được rút về nước an toàn. Nhiều sách ghi mốc kết thúc cuộc chiến là ngày 10/12/1427.",
+     "en": "Besieged and without hope of rescue, Wang Tong and Le Loi held an oath ceremony at Dong Quan. The Ming troops were allowed to withdraw safely. Many books date the end of the war to 10 December 1427."
+    },
+    {
+     "episode": "ep18_lamson1418",
+     "where": "/codex/6/body",
+     "vi": "Nguyễn Trãi soạn Bình Ngô đại cáo theo lệnh Lê Lợi để công bố chiến thắng, khoảng đầu năm 1428. Bài mở đầu bằng câu nổi tiếng: Việc nhân nghĩa cốt ở yên dân.",
+     "en": "Nguyen Trai wrote the Binh Ngo dai cao on Le Loi's order to announce the victory, around early 1428. It opens with a famous line: the work of humaneness is to bring peace to the people."
+    },
+    {
+     "episode": "ep18_lamson1418",
+     "where": "/codex/7/body",
+     "vi": "Lê Lợi lên ngôi hoàng đế ngày 29/4/1428, niên hiệu Thuận Thiên, lập nhà Hậu Lê, hay Lê sơ. Chính quyền Giao Chỉ của nhà Minh bị bãi bỏ, độc lập được khôi phục.",
+     "en": "Le Loi took the throne on 29 April 1428 with the reign name Thuan Thien and founded the Later Le dynasty, or Early Le. The Ming administration of Jiaozhi was abolished and independence restored."
+    }
+   ],
+   "review": "Cẩn thận: bản này KHÔNG khẳng định câu \"Việc nhân nghĩa cốt ở yên dân\" là lý do Lê Lợi cho quân Minh rút; chỉ đặt cạnh nhau và nói rõ sử không ghi lời bàn bạc. Phương án A là giả định của game."
+  },
+  {
+   "id": "quang_trung_1788",
+   "episode": "ep21_quangtrung1789",
+   "year": {
+    "vi": "1788–1789",
+    "en": "1788–1789"
+   },
+   "title": {
+    "vi": "Hành quân ra Bắc",
+    "en": "The march north"
+   },
+   "situation": {
+    "vi": "Vua Lê Chiêu Thống bỏ sang Trung Quốc xin nhà Thanh giúp lấy lại ngai vàng. Cuối năm 1788, quân Thanh do Tôn Sĩ Nghị chỉ huy kéo vào nước ta và đến Thăng Long. Số quân Thanh được ghi rất khác nhau tùy nguồn, chưa ai biết chắc con số đúng. Nguyễn Huệ lên ngôi hoàng đế ở Phú Xuân, hiệu Quang Trung.",
+    "en": "King Le Chieu Thong left for China to ask the Qing to help him regain the throne. In late 1788 a Qing army under Sun Shiyi entered our country and reached Thang Long. Sources give very different numbers for the Qing army and nobody knows the true figure. Nguyen Hue proclaimed himself emperor at Phu Xuan, with the reign name Quang Trung."
+   },
+   "question": {
+    "vi": "Quang Trung phải đưa quân ra Bắc. Nên hành quân thế nào?",
+    "en": "Quang Trung must lead his army north. How should he march?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Đi thẳng một mạch ra Bắc, không dừng nghỉ.",
+      "en": "March straight north without stopping."
+     },
+     "actual": false,
+     "hypothetical": true,
+     "note": {
+      "vi": "Đi nhanh có thể làm địch không kịp chuẩn bị, nên nghĩ như vậy là có lý. Điều sử ghi lại khác một chút: quân Tây Sơn dừng nghỉ hơn mười ngày ở Nghệ An, và chỉ chặng cuối mới là cuộc hành quân thần tốc.",
+      "en": "Moving fast might leave the enemy no time to prepare, so this is a reasonable thought. What the records say is a little different: the Tay Son stopped for over ten days at Nghe An, and only the last stretch was the lightning march."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Dừng lại ở Nghệ An hơn mười ngày để tuyển thêm quân, rồi mới tiếp tục ra Bắc.",
+      "en": "Stop at Nghe An for over ten days to recruit more troops, then continue north."
+     },
+     "actual": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "vi": "Ở lại phía nam, củng cố và chờ quân Thanh tiến vào sâu.",
+      "en": "Stay in the south, strengthen the army and wait for the Qing to come deeper."
+     },
+     "actual": false,
+     "hypothetical": true,
+     "note": {
+      "vi": "Chờ địch đến xa và giữ sức ở nơi mình quen thuộc là cách nhiều người nghĩ tới. Cân nhắc ấy có lý. Nhưng sử ghi rằng Quang Trung cho quân xuất phát ra Bắc ngay sau khi lên ngôi.",
+      "en": "Waiting for the enemy to come far and keeping your strength on familiar ground is something many would think of. That is a reasonable thought. But the records say Quang Trung set his army moving north right after taking the throne."
+     }
+    }
+   ],
+   "did": {
+    "vi": "Ngày 25 tháng 11 âm lịch (khoảng 22/12/1788) Quang Trung lên ngôi và cho quân xuất phát ra Bắc. Đến Nghệ An, quân Tây Sơn nghỉ hơn mười ngày để tuyển thêm quân. Ngày 15/1/1789 ông đến Tam Điệp; đêm 30 Tết quân xuất phát từ đây. Chặng cuối kéo dài khoảng năm ngày, và đó mới là cuộc hành quân thần tốc nổi tiếng.",
+    "en": "On the 25th of the 11th lunar month (about 22 December 1788) Quang Trung took the throne and set his army moving north. At Nghe An the Tay Son rested over ten days to recruit more troops. On 15 January 1789 he reached Tam Diep; on the night of 30 Tet the army set out from there. The last stretch took about five days, and that was the famous lightning march."
+   },
+   "why": {
+    "vi": "Sách chép việc nghỉ ở Nghệ An là để tuyển thêm quân. Số quân và số voi các sách ghi còn tranh luận nên ở đây không nêu.",
+    "en": "The books say the rest at Nghe An was to recruit more troops. Figures for soldiers and elephants are still debated, so they are not given here."
+   },
+   "after": {
+    "vi": "Mùng 3 Tết quân Tây Sơn đến Hà Hồi; đêm mùng 4 một cánh quân tập kích đồn Khương Thượng ở Đống Đa; mùng 5 Tết (30/1/1789) quân đưa voi chiến phá đồn Ngọc Hồi. Tôn Sĩ Nghị bỏ chạy và chiều hôm đó Quang Trung vào Thăng Long. Sau đó nhà Thanh công nhận Quang Trung cai quản nước ta.",
+    "en": "On the 3rd of Tet the Tay Son reached Ha Hoi; on the night of the 4th a column raided the Khuong Thuong fort at Dong Da; on the 5th of Tet (30 January 1789) they sent war elephants to break the Ngoc Hoi fort. Sun Shiyi fled and that afternoon Quang Trung entered Thang Long. The Qing then recognised Quang Trung as ruler of our country."
+   },
+   "sources": [
+    {
+     "episode": "ep21_quangtrung1789",
+     "where": "/intro/0/text",
+     "vi": "Vua Lê Chiêu Thống, nhà Hậu Lê, bỏ sang Trung Quốc xin nhà Thanh giúp lấy lại ngai vàng. Cuối năm 1788, quân Thanh do Tôn Sĩ Nghị chỉ huy kéo vào nước ta và đến Thăng Long.",
+     "en": "King Le Chieu Thong of the Later Le fled to China and asked the Qing dynasty to help him regain the throne. In late 1788 a Qing army led by Sun Shiyi entered our country and reached Thang Long."
+    },
+    {
+     "episode": "ep21_quangtrung1789",
+     "where": "/intro/1/text",
+     "vi": "Số quân Thanh được ghi rất khác nhau tùy nguồn, từ vài chục nghìn quân chính quy đến vài trăm nghìn kể cả dân binh và phu dịch. Chưa ai biết chắc con số đúng.",
+     "en": "The size of the Qing army is recorded very differently depending on the source, from a few tens of thousands of regular troops to several hundred thousand including militia and laborers. Nobody knows the true figure for sure."
+    },
+    {
+     "episode": "ep21_quangtrung1789",
+     "where": "/intro/2/text",
+     "vi": "Ngày 25 tháng 11 âm lịch, tức khoảng 22 tháng 12 năm 1788, Nguyễn Huệ lên ngôi hoàng đế ở Phú Xuân, hiệu Quang Trung, và cho quân xuất phát ra Bắc.",
+     "en": "On the 25th day of the 11th lunar month, around 22 December 1788, Nguyen Hue proclaimed himself emperor at Phu Xuan with the reign name Quang Trung, and set his army marching north."
+    },
+    {
+     "episode": "ep21_quangtrung1789",
+     "where": "/intro/3/text",
+     "vi": "Đến Nghệ An ngày 29 tháng 11 âm lịch, quân Tây Sơn nghỉ hơn mười ngày để tuyển thêm quân.",
+     "en": "Reaching Nghe An on the 29th of the 11th lunar month, the Tay Son army rested more than ten days to recruit more men."
+    },
+    {
+     "episode": "ep21_quangtrung1789",
+     "where": "/intro/4/text",
+     "vi": "Ngày 20 tháng 12 âm lịch, tức 15 tháng 1 năm 1789, Quang Trung đến Tam Điệp. Đêm 30 Tết, quân Tây Sơn từ đây xuất phát. Chặng cuối này kéo dài khoảng năm ngày, và đó mới là cuộc hành quân thần tốc nổi tiếng.",
+     "en": "On the 20th of the 12th lunar month, 15 January 1789, Quang Trung reached Tam Diep. On the night of 30 Tet the Tay Son army set out from there. This last stretch took about five days, and that is the famous lightning march."
+    },
+    {
+     "episode": "ep21_quangtrung1789",
+     "where": "/outro/0/text",
+     "vi": "Mùng 3 Tết, quân Tây Sơn đến Hà Hồi, cách Thăng Long khoảng 20 km, và vây đồn.",
+     "en": "On the 3rd day of Tet, the Tay Son army reached Ha Hoi, about 20 km from Thang Long, and surrounded the fort."
+    },
+    {
+     "episode": "ep21_quangtrung1789",
+     "where": "/outro/1/text",
+     "vi": "Đêm mùng 4 Tết, một cánh quân Tây Sơn tập kích đồn Khương Thượng ở Đống Đa.",
+     "en": "On the night of the 4th day of Tet, a Tay Son column raided the Khuong Thuong fort at Dong Da."
+    },
+    {
+     "episode": "ep21_quangtrung1789",
+     "where": "/outro/2/text",
+     "vi": "Mùng 5 Tết, tức 30 tháng 1 năm 1789, quân Tây Sơn dùng ván ghép che đỡ, đưa voi chiến phá đồn Ngọc Hồi. Tôn Sĩ Nghị bỏ chạy. Chiều hôm đó, Quang Trung vào Thăng Long.",
+     "en": "On the 5th day of Tet, 30 January 1789, the Tay Son army used shield boards for cover and sent war elephants to break the Ngoc Hoi fort. Sun Shiyi fled. That afternoon Quang Trung entered Thang Long."
+    },
+    {
+     "episode": "ep21_quangtrung1789",
+     "where": "/outro/3/text",
+     "vi": "Lê Chiêu Thống chạy sang Trung Quốc. Sau đó nhà Thanh công nhận Quang Trung cai quản nước ta.",
+     "en": "Le Chieu Thong fled to China. Afterwards the Qing recognized Quang Trung as ruler of our country."
+    }
+   ],
+   "review": "QUAN TRỌNG: review-checklist ghi \"39 ngày\" và \"5 ngày\" là phép tính của tác tử từ mốc ngày, cần kiểm lại; scenario dùng \"khoảng năm ngày\" cho chặng cuối theo intro/4. Số quân/voi cố ý không nêu. Phương án A và C là giả định của game; câu \"xuất phát ngay sau khi lên ngôi\" ở C dựa vào intro/2."
+  },
+  {
+   "id": "rach_gam_1785",
+   "episode": "ep20_taysonraygam",
+   "year": {
+    "vi": "1785",
+    "en": "1785"
+   },
+   "title": {
+    "vi": "Đối phó với quân Xiêm",
+    "en": "Dealing with the Siamese army"
+   },
+   "situation": {
+    "vi": "Năm 1784, Nguyễn Ánh sang cầu viện nước Xiêm. Quân Xiêm cùng một số quân Chân Lạp tiến vào đồng bằng sông Cửu Long. Đầu năm 1785, Nguyễn Huệ đưa quân vào Mỹ Tho.",
+    "en": "In 1784 Nguyen Anh went to Siam to ask for help. Siamese forces and some Chenla troops advanced into the Mekong Delta. In early 1785 Nguyen Hue brought his army to My Tho."
+   },
+   "question": {
+    "vi": "Nguyễn Huệ nên đối phó với quân Xiêm thế nào?",
+    "en": "How should Nguyen Hue deal with the Siamese?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Tiến thẳng đánh vào căn cứ của địch.",
+      "en": "Advance and attack the enemy base directly."
+     },
+     "actual": false,
+     "hypothetical": true,
+     "note": {
+      "vi": "Tấn công thẳng vào căn cứ là cách rõ ràng nhất để kết thúc nhanh. Cân nhắc ấy có lý. Nhưng sử ghi Nguyễn Huệ tránh đánh thẳng vào căn cứ của địch.",
+      "en": "Attacking the base directly is the clearest way to finish quickly. That is a reasonable thought. But the records say Nguyen Hue avoided attacking the enemy base head-on."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Dùng những trận nhỏ và lời nghị hòa để địch chủ quan, rồi chọn một đoạn sông để phục kích.",
+      "en": "Use small clashes and talk of peace to make the enemy overconfident, then pick a stretch of river for an ambush."
+     },
+     "actual": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "vi": "Lui về xa, chờ quân Xiêm tự mệt rồi mới quay lại.",
+      "en": "Fall back far away and wait for the Siamese to tire before returning."
+     },
+     "actual": false,
+     "hypothetical": true,
+     "note": {
+      "vi": "Đợi địch mệt là cách làm kiên nhẫn, ít rủi ro. Cân nhắc ấy có lý. Sử không ghi Nguyễn Huệ làm như vậy; ông đóng quân ở Mỹ Tho và chủ động chọn nơi quyết chiến.",
+      "en": "Waiting for the enemy to tire is patient and low-risk. That is a reasonable thought. The records do not say Nguyen Hue did this; he based his army at My Tho and chose the place of the decisive battle himself."
+     }
+    }
+   ],
+   "did": {
+    "vi": "Ông không đánh thẳng căn cứ của địch, mà nhử chúng bằng những trận nhỏ và lời nghị hòa giả để địch chủ quan. Ông chọn đoạn sông Tiền dài khoảng 7 km từ Rạch Gầm đến Xoài Mút làm bãi phục kích.",
+    "en": "He did not attack the enemy base directly; instead he drew the enemy in with small clashes and feigned peace talks to make them overconfident. He chose a stretch of the Tien River about 7 km long, from Rach Gam to Xoai Mut, as the ambush ground."
+   },
+   "why": {
+    "vi": "Sách ghi đó là vùng sông rộng có nhiều nhánh và cù lao, thích hợp để giấu thủy binh và đặt pháo hai bên bờ.",
+    "en": "The books say it is a wide river area with branches and islets, good for hiding naval units and placing cannon on the banks."
+   },
+   "after": {
+    "vi": "Khoảng ngày 19–20 tháng 1 năm 1785, hạm đội Xiêm tiến vào đoạn sông phục kích và gần như bị tiêu diệt. Quân số và thương vong các nguồn ghi rất khác nhau, nhưng thắng lợi của Tây Sơn được ghi nhận rõ ràng.",
+    "en": "Around 19–20 January 1785 the Siamese fleet entered the ambush stretch and was nearly destroyed. Sources give very different figures for troops and losses, but the Tay Son victory is clearly recorded."
+   },
+   "sources": [
+    {
+     "episode": "ep20_taysonraygam",
+     "where": "/intro/3/text",
+     "vi": "Năm 1784, Nguyễn Ánh sang cầu viện nước Xiêm. Quân Xiêm cùng một số quân Chân Lạp tiến vào đồng bằng sông Cửu Long, lập căn cứ ở vùng Trà Tân.",
+     "en": "In 1784 Nguyen Anh asked the kingdom of Siam for help. Siamese troops, with some Cambodian forces, moved into the Mekong Delta and set up a base around Tra Tan."
+    },
+    {
+     "episode": "ep20_taysonraygam",
+     "where": "/intro/4/text",
+     "vi": "Đầu năm 1785, Nguyễn Huệ đưa quân vào Mỹ Tho. Ông không đánh thẳng căn cứ của địch, mà nhử chúng bằng những trận nhỏ và lời nghị hòa giả để địch chủ quan.",
+     "en": "In early 1785 Nguyen Hue brought his forces to My Tho. He did not attack the enemy base directly, but lured them with small raids and feigned peace talks so that they grew careless."
+    },
+    {
+     "episode": "ep20_taysonraygam",
+     "where": "/intro/5/text",
+     "vi": "Ông chọn đoạn sông Tiền dài khoảng 7 km từ Rạch Gầm đến Xoài Mút làm bãi phục kích.",
+     "en": "He chose a stretch of the Tien River about 7 km long, from Rach Gam to Xoai Mut, for the ambush."
+    },
+    {
+     "episode": "ep20_taysonraygam",
+     "where": "/codex/6/body",
+     "vi": "Đây là vùng sông rộng có nhiều nhánh và cù lao, thích hợp để giấu thủy binh và đặt pháo hai bên bờ.",
+     "en": "It is a wide river area with branches and islets, good for hiding naval units and placing cannon on the banks."
+    },
+    {
+     "episode": "ep20_taysonraygam",
+     "where": "/outro/0/text",
+     "vi": "Khoảng ngày 19–20 tháng 1 năm 1785, hạm đội Xiêm tiến vào đoạn sông phục kích. Hai cánh thủy binh Tây Sơn từ Rạch Gầm và Xoài Mút lao ra chặn đầu và đuôi, pháo hai bên bờ nổ vang.",
+     "en": "Around 19-20 January 1785 the Siamese fleet entered the ambush stretch. Two Tay Son naval wings rushed out from Rach Gam and Xoai Mut to block the head and tail, while cannon on both banks opened fire."
+    },
+    {
+     "episode": "ep20_taysonraygam",
+     "where": "/codex/8/body",
+     "vi": "Chỉ chắc chắn rằng hạm đội Xiêm gần như bị phá hủy và Tây Sơn thắng.",
+     "en": "What is certain is that the Siamese fleet was nearly destroyed and the Tay Son won."
+    }
+   ],
+   "review": "\"Lời nghị hòa giả\" lấy nguyên từ intro/4. Dòng trích intro/3 có tên \"Trà Tân\" (một nguồn) vì cần câu về việc quân Xiêm vào đồng bằng; tên này không được dùng trong lời của scenario. Phương án A và C là giả định của game."
+  },
+  {
+   "id": "dien_bien_phu_1954",
+   "episode": "ep25_dienbienphu1954",
+   "year": {
+    "vi": "1954",
+    "en": "1954"
+   },
+   "title": {
+    "vi": "Đánh nhanh hay đánh chắc?",
+    "en": "Fast attack or steady advance?"
+   },
+   "situation": {
+    "vi": "Năm 1954, cuộc kháng chiến chống thực dân Pháp bước vào giai đoạn quyết định. Quân Pháp lập tập đoàn cứ điểm ở thung lũng Điện Biên. Đại tướng Võ Nguyên Giáp chỉ huy chiến dịch phía Việt Nam.",
+    "en": "In 1954 the resistance to French colonial rule entered its decisive stage. The French set up a fortified base in the Dien Bien valley. General Vo Nguyen Giap commanded the campaign on the Vietnamese side."
+   },
+   "question": {
+    "vi": "Bộ chỉ huy phải chọn cách đánh. Theo em, nên chọn cách nào?",
+    "en": "The command must choose how to fight. Which would you choose?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Đánh nhanh thắng nhanh: tấn công thật nhanh để kết thúc sớm.",
+      "en": "Fast attack, fast win: strike quickly to finish early."
+     },
+     "actual": false,
+     "hypothetical": false,
+     "note": {
+      "vi": "Đánh nhanh giúp kết thúc sớm và bớt thời gian chịu khó khăn. Theo sử, đó là cách bộ chỉ huy chọn lúc đầu; sau đó họ quyết định đổi sang cách khác.",
+      "en": "A quick attack ends things sooner and shortens the hardship. According to the records, this was the first choice of the command; later they decided to change to another approach."
+     },
+     "lead": {
+      "vi": "Đây từng là phương châm ban đầu của bộ chỉ huy, và cân nhắc ấy cũng có lý:",
+      "en": "This was in fact the command's first approach, and it was a reasonable thought:"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Đánh chắc tiến chắc: đào hào bao vây và kéo pháo vào sườn núi rồi mới tấn công.",
+      "en": "Steady advance: dig encircling trenches and haul artillery onto the hillsides before attacking."
+     },
+     "actual": true
+    }
+   ],
+   "did": {
+    "vi": "Bộ chỉ huy quyết định đổi cách đánh, từ đánh nhanh thắng nhanh sang đánh chắc tiến chắc. Bộ đội đào hào bao vây và kéo pháo vào các sườn núi.",
+    "en": "The command decided to change its approach from fast attack to steady advance. Soldiers dug encircling trenches and hauled artillery onto the hillsides."
+   },
+   "why": {
+    "vi": "Nhiều nguồn coi đây là quyết định then chốt. Các tư liệu của trò chơi không nêu lý do chi tiết của bộ chỉ huy.",
+    "en": "Many sources see this as the key decision. The game's sources do not give the command's detailed reasons."
+   },
+   "after": {
+    "vi": "Phía sau mặt trận, hàng chục vạn dân công gánh gạo, đạn, thuốc qua núi rừng. Ngày 7/5/1954 các cứ điểm cuối cùng bị chiếm; chiến dịch kéo dài khoảng 56 ngày đêm. Cả hai bên đều chịu nhiều tổn thất.",
+    "en": "Behind the front, hundreds of thousands of porters carried rice, ammunition and medicine through the mountains. On 7 May 1954 the last strongpoints were taken; the campaign lasted about 56 days and nights. Both sides suffered heavy losses."
+   },
+   "sources": [
+    {
+     "episode": "ep25_dienbienphu1954",
+     "where": "/intro/0/text",
+     "vi": "Năm 1954, cuộc kháng chiến chống thực dân Pháp bước vào giai đoạn quyết định. Quân Pháp lập tập đoàn cứ điểm ở thung lũng Điện Biên. Đại tướng Võ Nguyên Giáp chỉ huy chiến dịch phía Việt Nam.",
+     "en": "In 1954 the resistance war against French colonial rule entered a decisive stage. French forces built a fortified base in the Dien Bien valley. General Vo Nguyen Giap commanded the campaign on the Vietnamese side."
+    },
+    {
+     "episode": "ep25_dienbienphu1954",
+     "where": "/intro/1/text",
+     "vi": "Bộ chỉ huy quyết định đổi cách đánh, từ đánh nhanh thắng nhanh sang đánh chắc tiến chắc. Bộ đội đào hào bao vây và kéo pháo vào các sườn núi.",
+     "en": "The command decided to change tactics, from fast attack to steady, sure advance. Soldiers dug trenches around the base and hauled artillery onto mountain slopes."
+    },
+    {
+     "episode": "ep25_dienbienphu1954",
+     "where": "/codex/2/body",
+     "vi": "Bộ chỉ huy chuyển từ phương châm đánh nhanh thắng nhanh sang đánh chắc tiến chắc. Bộ đội đào hào bao vây, kéo pháo vào núi. Nhiều nguồn coi đây là quyết định then chốt.",
+     "en": "The command moved from a fast-attack approach to a steady, sure advance. Soldiers dug encircling trenches and hauled artillery into the mountains. Many sources see this as the key decision."
+    },
+    {
+     "episode": "ep25_dienbienphu1954",
+     "where": "/intro/2/text",
+     "vi": "Phía sau mặt trận, hàng chục vạn dân công thuộc nhiều dân tộc gánh gạo, đạn, thuốc qua núi rừng.",
+     "en": "Behind the front, hundreds of thousands of civilian porters from many ethnic groups carried rice, ammunition and medicine through mountains and forest."
+    },
+    {
+     "episode": "ep25_dienbienphu1954",
+     "where": "/outro/0/text",
+     "vi": "Ngày 7/5/1954, các cứ điểm cuối cùng, trong đó có đồi A1, bị chiếm. Lúc 17 giờ 30, chỉ huy De Castries cùng bộ tham mưu bị bắt. Chiến dịch kéo dài khoảng 56 ngày đêm.",
+     "en": "On 7 May 1954 the last strongpoints, including Hill A1, were taken. At 5:30 pm commander De Castries and his staff were captured. The campaign lasted about 56 days and nights."
+    },
+    {
+     "episode": "ep25_dienbienphu1954",
+     "where": "/codex/5/body",
+     "vi": "Cả hai bên đều chịu nhiều tổn thất.",
+     "en": "Both sides suffered heavy losses."
+    }
+   ],
+   "review": "Phương án A KHÔNG phải giả định mà là phương châm ban đầu theo thẻ c25_strategy, nên game không gắn nhãn \"trò chơi nghĩ ra\" cho A. Lý do đổi cách đánh các tư liệu không nêu; đã nói rõ. Tên chức vụ Đại tướng/Tổng tư lệnh nằm trong danh sách điểm cần kiểm (ep25). Câu \"đánh nhanh giúp kết thúc sớm, bớt thời gian chịu khó khăn\" ở A là suy luận chung của game, không phải lời sử."
+  },
+  {
+   "id": "dinh_bo_linh_968",
+   "episode": "ep12_dinhbolinh",
+   "year": {
+    "vi": "khoảng 965–968",
+    "en": "about 965–968"
+   },
+   "title": {
+    "vi": "Thống nhất bằng cách nào?",
+    "en": "How to unite the land?"
+   },
+   "situation": {
+    "vi": "Năm 944 Ngô Quyền mất. Dương Tam Kha cướp ngôi, rồi triều đình nhà Ngô ngày càng yếu. Nhiều thủ lĩnh địa phương chiếm giữ từng vùng và gọi mình là sứ quân. Đinh Bộ Lĩnh quê ở vùng Đại Hoàng, Hoa Lư, nay thuộc Ninh Bình.",
+    "en": "In 944 Ngo Quyen died. Duong Tam Kha seized the throne and the Ngo court grew weaker. Many local leaders held their own regions and called themselves su quan. Dinh Bo Linh came from the Dai Hoang area of Hoa Lu, now in Ninh Binh."
+   },
+   "question": {
+    "vi": "Đinh Bộ Lĩnh muốn đất nước không còn chia rẽ. Ông nên đối xử với các sứ quân thế nào?",
+    "en": "Dinh Bo Linh wants the country no longer divided. How should he deal with the warlords?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Đánh từng sứ quân một cho đến khi hết, không thương lượng.",
+      "en": "Fight the warlords one by one until none is left, with no bargaining."
+     },
+     "actual": false,
+     "hypothetical": true,
+     "note": {
+      "vi": "Dùng sức mạnh cho thấy rõ ai là người đứng đầu, và nhanh gọn hơn việc thương lượng. Cân nhắc ấy có lý. Có điều sử ghi Đinh Bộ Lĩnh không chỉ dùng sức mạnh.",
+      "en": "Using force shows clearly who is in charge, and is faster than bargaining. That is a reasonable thought. But the records say Dinh Bo Linh did not rely on force alone."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Vừa đánh, vừa thuyết phục và liên minh với những người chịu theo.",
+      "en": "Fight, but also persuade and ally with those willing to follow."
+     },
+     "actual": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "vi": "Giữ yên Hoa Lư, mặc các vùng khác tự lo.",
+      "en": "Keep Hoa Lu quiet and leave the other regions to themselves."
+     },
+     "actual": false,
+     "hypothetical": true,
+     "note": {
+      "vi": "Giữ yên quê hương của mình là lựa chọn ít rủi ro, và tránh được chiến tranh. Cân nhắc ấy có lý. Nhưng sử ghi Đinh Bộ Lĩnh đã dẹp các sứ quân và thống nhất đất nước.",
+      "en": "Keeping your own home calm is low-risk and avoids war. That is a reasonable thought. But the records say Dinh Bo Linh defeated the warlords and united the country."
+     }
+    }
+   ],
+   "did": {
+    "vi": "Đinh Bộ Lĩnh vừa đánh vừa lôi kéo: Trần Lãm ở Bố Hải Khẩu liên kết với ông; Phạm Bạch Hổ và Ngô Xương Xí sau này theo ông.",
+    "en": "Dinh Bo Linh both fought and recruited: Tran Lam at Bo Hai Khau joined forces with him; Pham Bach Ho and Ngo Xuong Xi later followed him."
+   },
+   "why": {
+    "vi": "Sử ghi ông không chỉ dùng sức mạnh mà dùng cả thuyết phục và liên minh. Các tư liệu của trò chơi không nêu thêm lý do.",
+    "en": "The sources say he did not rely on force alone but used persuasion and alliances too. The game's sources give no further reasons."
+   },
+   "after": {
+    "vi": "Đến năm 968, các sứ quân đã bị đánh bại hoặc quy phục, nước nhà được thống nhất. Ông lên ngôi hoàng đế, sử gọi là Đinh Tiên Hoàng, đặt tên nước là Đại Cồ Việt và chọn Hoa Lư làm kinh đô.",
+    "en": "By 968 the warlords had been defeated or had submitted and the country was united. He became emperor, known in history as Dinh Tien Hoang, named the state Dai Co Viet and made Hoa Lu the capital."
+   },
+   "sources": [
+    {
+     "episode": "ep12_dinhbolinh",
+     "where": "/intro/0/text",
+     "vi": "Năm 944 Ngô Quyền mất. Dương Tam Kha cướp ngôi, rồi triều đình nhà Ngô ngày càng yếu. Nhiều thủ lĩnh địa phương chiếm giữ từng vùng và gọi mình là sứ quân.",
+     "en": "In 944 Ngo Quyen died. Duong Tam Kha seized the throne and the Ngo court grew ever weaker. Many local leaders took control of their regions and called themselves su quan."
+    },
+    {
+     "episode": "ep12_dinhbolinh",
+     "where": "/intro/1/text",
+     "vi": "Đinh Bộ Lĩnh quê ở vùng Đại Hoàng, Hoa Lư, nay thuộc Ninh Bình.",
+     "en": "Dinh Bo Linh came from the Dai Hoang area of Hoa Lu, now in Ninh Binh."
+    },
+    {
+     "episode": "ep12_dinhbolinh",
+     "where": "/intro/4/text",
+     "vi": "Đinh Bộ Lĩnh không chỉ dùng sức mạnh. Ông dùng cả thuyết phục và liên minh. Một số sứ quân như Trần Lãm, Phạm Bạch Hổ, Ngô Xương Xí đã theo ông.",
+     "en": "Dinh Bo Linh did not rely on force alone. He used persuasion and alliances too. Some warlords, such as Tran Lam, Pham Bach Ho and Ngo Xuong Xi, joined him."
+    },
+    {
+     "episode": "ep12_dinhbolinh",
+     "where": "/codex/3/body",
+     "vi": "Đinh Bộ Lĩnh vừa đánh vừa lôi kéo: Trần Lãm ở Bố Hải Khẩu liên kết với ông; Phạm Bạch Hổ và Ngô Xương Xí sau này theo ông.",
+     "en": "Dinh Bo Linh both fought and recruited: Tran Lam at Bo Hai Khau joined forces with him; Pham Bach Ho and Ngo Xuong Xi later followed him."
+    },
+    {
+     "episode": "ep12_dinhbolinh",
+     "where": "/outro/0/text",
+     "vi": "Đến năm 968, các sứ quân đã bị đánh bại hoặc quy phục, nước nhà được thống nhất.",
+     "en": "By 968 the warlords had been defeated or had submitted, and the country was united."
+    },
+    {
+     "episode": "ep12_dinhbolinh",
+     "where": "/outro/1/text",
+     "vi": "Cũng năm 968, ông lên ngôi hoàng đế, sử gọi là Đinh Tiên Hoàng. Ông đặt tên nước là Đại Cồ Việt và chọn Hoa Lư, nơi có nhiều núi đá, làm kinh đô.",
+     "en": "In the same year, 968, he became emperor, known as Dinh Tien Hoang. He named the state Dai Co Viet and chose Hoa Lu, a place with many rocky mountains, as the capital."
+    }
+   ],
+   "review": "Con số \"12 sứ quân\" là cách gọi chung (thẻ c12_su_quan), bản này không nêu số. Pháo đài Đỗ Cảnh Thạc (nguồn yếu) không dùng. Phương án A và C là giả định của game."
+  },
+  {
+   "id": "gia_hang_981",
+   "episode": "ep13_lehoan981",
+   "year": {
+    "vi": "981",
+    "en": "981"
+   },
+   "uncertain": true,
+   "title": {
+    "vi": "Giả vờ xin hàng?",
+    "en": "Pretend to surrender?"
+   },
+   "situation": {
+    "vi": "Đầu năm 981, quân Tống do Hầu Nhân Bảo chỉ huy tiến vào theo hai đường: bộ binh đi đường bộ, hạm đội đi theo đường thủy vào sông Bạch Đằng. Lúc đầu, quân ta gặp bất lợi trên sông Bạch Đằng và phải lui.",
+    "en": "In early 981 the Song army under Hou Renbao advanced by two routes: infantry by land and a fleet by water into the Bach Dang River. At first our forces were at a disadvantage on the Bach Dang and had to fall back."
+   },
+   "question": {
+    "vi": "Lê Hoàn nên làm gì để đổi thế trận?",
+    "en": "What should Le Hoan do to turn the situation?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Dồn toàn bộ quân đánh thẳng vào chủ lực địch.",
+      "en": "Throw all troops against the main enemy force."
+     },
+     "actual": false,
+     "hypothetical": true,
+     "note": {
+      "vi": "Giả định của game, bản nháp.",
+      "en": "Game hypothetical, draft."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Giả vờ xin hàng để quân Tống chủ quan.",
+      "en": "Pretend to surrender so the Song grow careless."
+     },
+     "actual": true
+    }
+   ],
+   "did": {
+    "vi": "Sử Tống chép rằng Lê Hoàn giả vờ xin hàng để quân Tống chủ quan.",
+    "en": "Song records say Le Hoan feigned surrender so that the Song grew careless."
+   },
+   "why": {
+    "vi": "Chưa có lý do nào được ghi trong tư liệu của game.",
+    "en": "No reason is given in the game's sources."
+   },
+   "after": {
+    "vi": "Quân Tống rút lui vào tháng 4 năm 981.",
+    "en": "The Song withdrew in April 981."
+   },
+   "sources": [
+    {
+     "episode": "ep13_lehoan981",
+     "where": "/intro/2/text",
+     "vi": "Đầu năm 981, quân Tống do Hầu Nhân Bảo chỉ huy tiến vào theo hai đường: bộ binh đi đường bộ, hạm đội đi theo đường thủy vào sông Bạch Đằng.",
+     "en": "In early 981 the Song army under Hou Renbao advanced along two routes: infantry by land, and a fleet by water up the Bach Dang River."
+    },
+    {
+     "episode": "ep13_lehoan981",
+     "where": "/intro/4/text",
+     "vi": "Lúc đầu, quân ta gặp bất lợi trên sông Bạch Đằng và phải lui.",
+     "en": "At first our forces were at a disadvantage on the Bach Dang River and fell back."
+    },
+    {
+     "episode": "ep13_lehoan981",
+     "where": "/outro/0/text",
+     "vi": "Sử Tống chép rằng Lê Hoàn giả vờ xin hàng để quân Tống chủ quan.",
+     "en": "Song records say Le Hoan pretended to surrender so that the Song grew careless."
+    },
+    {
+     "episode": "ep13_lehoan981",
+     "where": "/codex/6/body",
+     "vi": "Sử Tống chép Lê Hoàn giả vờ xin hàng để quân Tống chủ quan.",
+     "en": "Song records say Le Hoan feigned surrender so that the Song grew careless."
+    },
+    {
+     "episode": "ep13_lehoan981",
+     "where": "/codex/7/body",
+     "vi": "Quân Tống rút lui vào tháng 4 năm 981.",
+     "en": "The Song withdrew in April 981."
+    }
+   ],
+   "review": "ĐÁNH DẤU uncertain: chi tiết giả hàng chỉ theo sử Tống qua nguồn thứ cấp; địa điểm và ngày trận cuối còn tranh luận. Bị bỏ qua khi chơi; văn bản đang là bản nháp."
+  }
+ ]
+}

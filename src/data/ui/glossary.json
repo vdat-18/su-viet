@@ -1,0 +1,17 @@
+{
+ "gl_title": {"vi": "Từ điển Sử Việt", "en": "Viet History Dictionary"},
+ "gl_btn": {"vi": "Từ điển Sử Việt", "en": "Viet History Dictionary"},
+ "gl_search_ph": {"vi": "Gõ một từ để tìm...", "en": "Type a word to search..."},
+ "gl_clear": {"vi": "Xóa", "en": "Clear"},
+ "gl_all": {"vi": "Tất cả", "en": "All"},
+ "gl_count": {"vi": "%d từ", "en": "%d words"},
+ "gl_none": {"vi": "Không tìm thấy từ nào. Thử gõ ít chữ hơn nhé!", "en": "No word found. Try typing fewer letters!"},
+ "gl_pick": {"vi": "Chọn một từ ở bên trái để xem giải nghĩa.", "en": "Pick a word on the left to see what it means."},
+ "gl_where": {"vi": "Em gặp từ này ở", "en": "You meet this word in"},
+ "gl_more": {"vi": "và %d tập khác: %s", "en": "and %d more: %s"},
+ "gl_prev": {"vi": "Từ trước", "en": "Previous word"},
+ "gl_next": {"vi": "Từ sau", "en": "Next word"},
+ "gl_ask": {"vi": "Hỏi Ông Sử về từ này", "en": "Ask Ong Su about this word"},
+ "gl_draft": {"vi": "Phần giải nghĩa do AI soạn nháp, cần thầy cô kiểm tra lại.", "en": "This meaning is an AI draft and needs a teacher to check it."},
+ "gl_not_found": {"vi": "Từ này chưa có trong từ điển.", "en": "This word is not in the dictionary yet."}
+}

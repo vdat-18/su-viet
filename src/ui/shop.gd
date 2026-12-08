@@ -14,6 +14,7 @@ func _ready() -> void:
 	var content := UI.page(self, Loc.t("shop_title"), "timeline")
 	_merit_lbl = UI.label("", 28, UI.RED)
 	content.add_child(_merit_lbl)
+	content.add_child(UI.button(Loc.t("wardrobe_btn"), func(): Fx.goto("wardrobe", {"back": "shop"}), Vector2(0, 52)))
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	content.add_child(sc)

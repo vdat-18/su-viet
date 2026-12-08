@@ -1,0 +1,166 @@
+{
+ "wardrobe_title": {
+  "vi": "Trang phục của Minh",
+  "en": "Minh's Wardrobe"
+ },
+ "wardrobe_btn": {
+  "vi": "Trang phục",
+  "en": "Wardrobe"
+ },
+ "wardrobe_note": {
+  "vi": "Đồ trang trí cho vui, không phải tư liệu lịch sử. Không làm Minh mạnh hơn.",
+  "en": "Just for fun decoration, not historical evidence. It does not make Minh stronger."
+ },
+ "wardrobe_merit": {
+  "vi": "Công trạng",
+  "en": "Merit"
+ },
+ "wardrobe_preview_land": {
+  "vi": "Trên bộ",
+  "en": "On land"
+ },
+ "wardrobe_preview_boat": {
+  "vi": "Trên thuyền",
+  "en": "On the boat"
+ },
+ "wardrobe_reset": {
+  "vi": "Về mặc định",
+  "en": "Reset to default"
+ },
+ "wardrobe_on": {
+  "vi": "Đang dùng",
+  "en": "In use"
+ },
+ "wardrobe_use": {
+  "vi": "Dùng",
+  "en": "Use"
+ },
+ "wardrobe_buy": {
+  "vi": "Mở khóa (%d)",
+  "en": "Unlock (%d)"
+ },
+ "wardrobe_need_merit": {
+  "vi": "Cần %d công trạng",
+  "en": "Needs %d merit"
+ },
+ "wardrobe_free": {
+  "vi": "Có sẵn",
+  "en": "Included"
+ },
+ "wardrobe_earned": {
+  "vi": "Đã mở khóa",
+  "en": "Unlocked"
+ },
+ "wardrobe_need_done": {
+  "vi": "Hoàn thành %d tập",
+  "en": "Finish %d episodes"
+ },
+ "wardrobe_need_badge": {
+  "vi": "Huy hiệu: %s",
+  "en": "Badge: %s"
+ },
+ "wardrobe_or_buy": {
+  "vi": "hoặc %d công trạng",
+  "en": "or %d merit"
+ },
+ "slot_band": {
+  "vi": "Khăn đầu",
+  "en": "Headband"
+ },
+ "slot_sash": {
+  "vi": "Dây lưng",
+  "en": "Sash"
+ },
+ "slot_banner": {
+  "vi": "Cờ nhỏ",
+  "en": "Small banner"
+ },
+ "slot_style": {
+  "vi": "Kiểu đội đầu",
+  "en": "Head cover"
+ },
+ "cos_band_red": {
+  "vi": "Khăn đỏ (gốc)",
+  "en": "Red band (default)"
+ },
+ "cos_band_blue": {
+  "vi": "Khăn xanh dương",
+  "en": "Blue band"
+ },
+ "cos_band_green": {
+  "vi": "Khăn xanh lá",
+  "en": "Green band"
+ },
+ "cos_band_yellow": {
+  "vi": "Khăn vàng",
+  "en": "Yellow band"
+ },
+ "cos_band_white": {
+  "vi": "Khăn trắng",
+  "en": "White band"
+ },
+ "cos_band_purple": {
+  "vi": "Khăn tím",
+  "en": "Purple band"
+ },
+ "cos_sash_gold": {
+  "vi": "Lưng vàng (gốc)",
+  "en": "Gold sash (default)"
+ },
+ "cos_sash_red": {
+  "vi": "Lưng đỏ",
+  "en": "Red sash"
+ },
+ "cos_sash_blue": {
+  "vi": "Lưng xanh dương",
+  "en": "Blue sash"
+ },
+ "cos_sash_green": {
+  "vi": "Lưng xanh lá",
+  "en": "Green sash"
+ },
+ "cos_sash_black": {
+  "vi": "Lưng đen",
+  "en": "Black sash"
+ },
+ "cos_sash_white": {
+  "vi": "Lưng trắng",
+  "en": "White sash"
+ },
+ "cos_banner_none": {
+  "vi": "Không cờ",
+  "en": "No banner"
+ },
+ "cos_banner_ribbon": {
+  "vi": "Dải lụa",
+  "en": "Ribbon"
+ },
+ "cos_banner_pennant": {
+  "vi": "Cờ tam giác",
+  "en": "Pennant"
+ },
+ "cos_banner_flag": {
+  "vi": "Cờ vuông",
+  "en": "Square flag"
+ },
+ "cos_banner_swallow": {
+  "vi": "Cờ đuôi nheo",
+  "en": "Swallowtail flag"
+ },
+ "cos_style_plain": {
+  "vi": "Để trần (gốc)",
+  "en": "Bare (default)"
+ },
+ "cos_style_wrap": {
+  "vi": "Khăn vấn",
+  "en": "Wrapped cloth"
+ },
+ "cos_style_tail": {
+  "vi": "Khăn có đuôi",
+  "en": "Cloth with tail"
+ },
+ "cos_style_non": {
+  "vi": "Nón lá",
+  "en": "Conical hat"
+ }
+}

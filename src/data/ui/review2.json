@@ -1,0 +1,15 @@
+{
+ "rv2_pick_title": {"vi": "Ôn theo thời kỳ", "en": "Review by era"},
+ "rv2_pick_hint": {"vi": "Chọn một thời kỳ để ôn riêng, hoặc cứ ôn tất cả như thường lệ.", "en": "Pick one era to review on its own, or review everything as usual."},
+ "rv2_all": {"vi": "Tất cả", "en": "All"},
+ "rv2_start": {"vi": "Bắt đầu ôn", "en": "Start review"},
+ "rv2_scope": {"vi": "Đang ôn: %s", "en": "Reviewing: %s"},
+ "rv2_scope_many": {"vi": "%d tập đã chọn", "en": "%d chosen episodes"},
+ "rv2_empty_scope": {"vi": "Chưa có câu hỏi nào để ôn ở phần này. Chơi thêm một tập rồi quay lại nhé!", "en": "There are no questions to review here yet. Play another episode and come back!"},
+ "rv2_need_more": {"vi": "Những tập cần ôn thêm:", "en": "Episodes that need a little more practice:"},
+ "rv2_need_row": {"vi": "%s  (%d/%d)", "en": "%s  (%d/%d)"},
+ "rv2_all_solid": {"vi": "Tập nào con cũng nhớ khá vững. Giỏi lắm!", "en": "You remembered every episode well. Great work!"},
+ "rv2_retry": {"vi": "Ôn kỹ các tập này", "en": "Practise these episodes"},
+ "rv2_notebook": {"vi": "Về sổ học tập", "en": "Back to notebook"},
+ "rv2_encourage": {"vi": "Mỗi lần ôn là một bước tiến. Con làm tốt lắm!", "en": "Every review is a step forward. Well done!"}
+}

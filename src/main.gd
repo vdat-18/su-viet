@@ -28,6 +28,11 @@ const SCENES := {
 	"certificate": "res://src/ui/certificate.gd",
 	"transfer": "res://src/ui/transfer.gd",
 	"minigames2": "res://src/ui/minigames2.gd",
+	"crossroads": "res://src/ui/crossroads.gd",
+	"duel": "res://src/ui/duel.gd",
+	"wardrobe": "res://src/ui/wardrobe.gd",
+	"yearline": "res://src/ui/yearline.gd",
+	"glossary": "res://src/ui/glossary.gd",
 }
 const Playtime := preload("res://src/core/playtime.gd")
 

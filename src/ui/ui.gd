@@ -30,10 +30,23 @@ const FRAME_SVG := """<svg xmlns="http://www.w3.org/2000/svg" width="96" height=
 </g></svg>"""
 const FRAME_MARGIN := 20
 const HUD_BG := Color("1c1412")  # lacquer black
+const KEYNAV := preload("res://src/ui/keynav.gd")
+const HINT_LAYER := preload("res://src/ui/hint_layer.gd")
+const HOLD_SEC := 0.5  # press-and-hold on touch shows the button's usage hint
+const HOLD_SLOP := 12.0
+## Buttons whose label is not a Loc string: lower-cased label -> key of tip_<key> in src/data/ui/tips.json.
+const TIP_LITERALS := {"ii": "pause_btn", "ok": "ok_btn", "vi": "lang_btn", "en": "lang_btn"}
 
 static var _big_btn: Dictionary = {}
 static var _frame: StyleBoxTexture
 static var _title_font: FontVariation
+static var _tip_map: Dictionary = {}  # normalised label -> key, only for keys that have a tip_ entry
+static var _tip_patterns: Array = []  # [prefix, suffix, key] for labels with a %d / %s
+static var _any_map: Dictionary = {}  # same for every key (coverage audits)
+static var _tip_lang := ""
+static var _hint_hooked := false
+static var _hint_layer: Node
+static var _hold_serial := 0
 
 
 static func box(bg: Color, border: Color = INK, radius: int = 12, bw: int = 3, pad: int = 12) -> StyleBoxFlat:
@@ -82,6 +95,17 @@ static func make_theme() -> Theme:
 	t.set_stylebox("normal", "OptionButton", box(PAPER_DARK, INK, 10, 2, 10))
 	t.set_stylebox("hover", "OptionButton", box(Color("f0d890"), RED, 10, 2, 10))
 	t.set_stylebox("pressed", "OptionButton", box(PAPER_DARK, INK, 10, 2, 10))
+	# Native hover tooltip (usage hints): paper card, ink text.
+	var tip := box(PAPER, INK, 10, 2, 12)
+	tip.shadow_color = Color(INK, 0.35)
+	tip.shadow_size = 1
+	tip.shadow_offset = Vector2(0, 3)
+	t.set_stylebox("panel", "TooltipPanel", tip)
+	t.set_color("font_color", "TooltipLabel", INK)
+	t.set_font("font", "TooltipLabel", FONT_BODY)
+	t.set_font_size("font_size", "TooltipLabel", 20)
+	t.set_constant("outline_size", "TooltipLabel", 0)
+	install_hints()
 	return t
 
 
@@ -306,10 +330,225 @@ static func button(text: String, cb: Callable, min_size: Vector2 = Vector2(0, 52
 			b.add_theme_stylebox_override(k, _big_btn[k])
 	b.custom_minimum_size = min_size
 	_animate(b)
+	attach_hint(b)
 	b.pressed.connect(func():
 		Sfx.play("click")
 		cb.call())
 	return b
+
+
+# ---- usage hints: hover tooltip, touch press-and-hold bubble, keyboard-focus bubble -------------
+# Hints live in src/data/ui/tips.json as tip_<label key>. The label text is mapped back to its Loc
+# key at hover / hold time (the label may be set after creation). No hint -> nothing is shown.
+
+## Hook every Button that enters the tree (UI.button, CheckButton, plain Button.new()). Idempotent.
+static func install_hints() -> void:
+	if _hint_hooked:
+		return
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree == null:
+		return
+	_hint_hooked = true
+	tree.node_added.connect(_on_node_added)
+
+
+static func _on_node_added(n: Node) -> void:
+	if n is Button and not n is OptionButton:
+		attach_hint(n as Button)
+
+
+## Lower-case label without leading / trailing decoration ("< ", " >", icons, a trailing colon).
+static func _tip_norm(s: String) -> String:
+	s = s.get_slice("\n", 0).strip_edges().to_lower()
+	var a := 0
+	var z := s.length()
+	while a < z and not _is_word_char(s[a]):
+		a += 1
+	while z > a and not _is_word_char(s[z - 1]):
+		z -= 1
+	return s.substr(a, z - a)
+
+
+static func _is_word_char(c: String) -> bool:
+	return c.to_upper() != c.to_lower() or c.is_valid_int()
+
+
+static func _tip_build() -> void:
+	_tip_lang = Loc.lang
+	_tip_map = {}
+	_any_map = {}
+	_tip_patterns = []
+	if not Loc.language_changed.is_connected(_tip_reset):
+		Loc.language_changed.connect(_tip_reset)
+	var table: Dictionary = Loc._ui
+	for k: String in table:
+		if k.begins_with("tip_"):
+			continue
+		var txt := Loc.t(k)
+		var tipped := table.has("tip_" + k)
+		var pct := txt.find("%")
+		if pct >= 0:
+			var pre := _tip_norm(txt.substr(0, pct))
+			var rest := txt.substr(pct + 1)
+			var e := 0
+			while e < rest.length() and not rest[e] in "dsfi":
+				e += 1
+			var suf := rest.substr(e + 1)
+			if suf.find("%") >= 0:
+				suf = suf.substr(0, suf.find("%"))
+			if pre.length() >= 4 and tipped:
+				_tip_patterns.append([pre, _tip_norm(suf), k])
+			continue
+		var n := _tip_norm(txt)
+		if n == "":
+			continue
+		if not _any_map.has(n):
+			_any_map[n] = k
+		if tipped and (not _tip_map.has(n)):
+			_tip_map[n] = k
+
+
+static func _tip_reset() -> void:
+	_tip_lang = ""
+
+
+## Loc key behind a button label ("" if unknown). `any` also returns keys without a tip (audits).
+static func hint_key(text: String, any: bool = false) -> String:
+	if _tip_lang != Loc.lang or _tip_map.is_empty():
+		_tip_build()
+	var n := _tip_norm(text)
+	if n == "":
+		return ""
+	var cands := [n]
+	var k := 0
+	while k < n.length() and n[k].is_valid_int():
+		k += 1
+	if k > 0 and k < n.length():
+		cands.append(n.substr(k).strip_edges())  # "1  Name" from numbered lists
+	for c: String in cands:
+		if _tip_map.has(c):
+			return _tip_map[c]
+		if TIP_LITERALS.has(c) and Loc._ui.has("tip_" + str(TIP_LITERALS[c])):
+			return TIP_LITERALS[c]
+		for p: Array in _tip_patterns:
+			if c.begins_with(p[0]) and (p[1] == "" or c.ends_with(p[1])):
+				return p[2]
+		if any and _any_map.has(c):
+			return _any_map[c]
+	return ""
+
+
+## The usage hint for a button in the current language: a literal meta "tip" wins, else the tips file.
+static func hint_for(b: BaseButton) -> String:
+	if b.has_meta("tip"):
+		return str(b.get_meta("tip"))
+	if not b is Button:
+		return ""
+	var key := hint_key((b as Button).text)
+	if key == "":
+		return ""
+	return Loc.t("tip_" + key) if Loc._ui.has("tip_" + key) else ""
+
+
+## Hover tooltip + touch hold + keyboard focus for one button. Safe to call twice.
+static func attach_hint(b: Button) -> void:
+	if b.has_meta("hint_on"):
+		return
+	b.set_meta("hint_on", true)
+	b.mouse_entered.connect(_refresh_tip.bind(b))
+	b.gui_input.connect(_hint_input.bind(b))
+	b.focus_entered.connect(_hint_focus.bind(b))
+
+
+## Fill tooltip_text from the label (kept in step if the label changes); a tooltip set by a screen is left alone.
+static func _refresh_tip(b: Button) -> void:
+	var cur := b.tooltip_text
+	if cur != "" and cur != str(b.get_meta("auto_tip", "")):
+		return
+	var tip := hint_for(b)
+	b.set_meta("auto_tip", tip)
+	b.tooltip_text = _wrap_tip(tip, b)
+
+
+## Native tooltips do not wrap, so break lines at ~360 px ourselves.
+static func _wrap_tip(tip: String, b: Control) -> String:
+	if tip == "":
+		return ""
+	var f: Font = b.get_theme_font("font", "TooltipLabel")
+	var fsz := b.get_theme_font_size("font_size", "TooltipLabel")
+	if f == null:
+		return tip
+	var out: Array = []
+	for para in tip.split("\n"):
+		var line := ""
+		for w in para.split(" "):
+			var t := w if line == "" else line + " " + w
+			if line != "" and f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz).x > 360.0:
+				out.append(line)
+				line = w
+			else:
+				line = t
+		out.append(line)
+	return "\n".join(PackedStringArray(out))
+
+
+static func _layer(b: Node) -> Node:
+	if not is_instance_valid(_hint_layer):
+		_hint_layer = HINT_LAYER.new()
+		_hint_layer.name = "HintLayer"
+		b.get_tree().root.add_child(_hint_layer)
+	return _hint_layer
+
+
+## Keyboard / gamepad focus (not a mouse click) shows the hint for a moment.
+static func _hint_focus(b: Button) -> void:
+	if not b.is_inside_tree():
+		return
+	var tip := hint_for(b)
+	if tip == "":
+		return
+	var l := _layer(b)
+	if l.recent_nav():
+		l.show_for(b, tip, 2500)
+
+
+## Press-and-hold (touch only, finger still): show the hint, and cancel the press so the action does not run.
+static func _hint_input(e: InputEvent, b: Button) -> void:
+	if e is InputEventMouseButton and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+		var mb := e as InputEventMouseButton
+		if mb.pressed:
+			_hold_serial += 1
+			b.set_meta("hold_id", _hold_serial)
+			b.set_meta("hold_pos", mb.global_position)
+			b.set_meta("hold_fired", false)
+			if mb.device == InputEvent.DEVICE_ID_EMULATION and b.is_inside_tree():
+				b.get_tree().create_timer(HOLD_SEC, true, false, true).timeout.connect(_hold_fire.bind(b, _hold_serial))
+		else:
+			b.set_meta("hold_id", 0)
+			if b.get_meta("hold_fired", false):
+				b.set_meta("hold_fired", false)
+				if is_instance_valid(_hint_layer):
+					_hint_layer.release(1200)
+	elif e is InputEventMouseMotion and int(b.get_meta("hold_id", 0)) != 0:
+		var mm := e as InputEventMouseMotion
+		if mm.global_position.distance_to(b.get_meta("hold_pos", mm.global_position)) > HOLD_SLOP:
+			b.set_meta("hold_id", 0)  # a drag (scrolling) is not a hold
+
+
+static func _hold_fire(b: Button, id: int) -> void:
+	if not is_instance_valid(b) or not b.is_inside_tree() or int(b.get_meta("hold_id", 0)) != id:
+		return
+	var tip := hint_for(b)
+	if tip == "":
+		return  # nothing to say: leave the tap alone
+	b.set_meta("hold_fired", true)
+	# Drop the half-made press: BaseButton clears its press state when disabled, so the release is ignored.
+	if not b.disabled:
+		b.disabled = true
+		b.disabled = false
+	if b.offset_transform_enabled:
+		b.create_tween().tween_property(b, "offset_transform_scale", Vector2(HOVER_SCALE, HOVER_SCALE) if b.is_hovered() else Vector2.ONE, ANIM_TIME)
+	_layer(b).show_for(b, tip, 2500)
 
 
 static func label(text: String, size: int = 22, color: Color = INK, align: int = HORIZONTAL_ALIGNMENT_LEFT, wrap: bool = true) -> Label:
@@ -362,7 +601,7 @@ static func page(parent: Control, title: String, back: String = "timeline", back
 	full(bg)
 	parent.add_child(bg)
 	var tint := ColorRect.new()
-	tint.color = Color(PAPER, 0.35)
+	tint.color = Color(PAPER, 0.80)  # fade the illustrated paper so it never competes with text
 	full(tint)
 	parent.add_child(tint)
 	var m := MarginContainer.new()
@@ -389,10 +628,18 @@ static func page(parent: Control, title: String, back: String = "timeline", back
 	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	content.add_theme_constant_override("separation", 12)
 	vb.add_child(content)
+	add_keynav(parent)
 	if fs(BASE_FONT) != BASE_FONT:
 		m.minimum_size_changed.connect(_fit_page.bind(m))
 		_fit_page(m)
 	return content
+
+
+## First keyboard / gamepad focus, plus arrow-key stepping through scrolled lists (see keynav.gd).
+static func add_keynav(screen: Control) -> void:
+	var kn: Node = KEYNAV.new()
+	kn.set("page", screen)
+	screen.add_child(kn)
 
 
 ## Large text can make a tightly packed page need more room than the screen has (the timeline has

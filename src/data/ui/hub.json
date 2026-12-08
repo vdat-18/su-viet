@@ -1,6 +1,30 @@
 {
-  "hub_btn": {"vi": "Khám phá", "en": "Explore"},
-  "hub_title": {"vi": "Khám phá", "en": "Explore"},
-  "hub_album": {"vi": "Album Sử Ký", "en": "History album"},
-  "hub_endless": {"vi": "Trận vô tận", "en": "Endless battle"}
+  "hub_btn": {
+    "vi": "Khám phá",
+    "en": "Explore"
+  },
+  "hub_title": {
+    "vi": "Khám phá",
+    "en": "Explore"
+  },
+  "hub_album": {
+    "vi": "Album Sử Ký",
+    "en": "History album"
+  },
+  "hub_endless": {
+    "vi": "Trận vô tận",
+    "en": "Endless battle"
+  },
+  "hub_learn": {
+    "vi": "Học",
+    "en": "Learn"
+  },
+  "hub_play": {
+    "vi": "Chơi",
+    "en": "Play"
+  },
+  "hub_discover": {
+    "vi": "Khám phá",
+    "en": "Discover"
+  }
 }

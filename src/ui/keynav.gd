@@ -1,0 +1,97 @@
+extends Node
+## Keyboard / gamepad navigation helper, added to every UI.page().
+## 1. Gives the screen a first focus (first button that is not the back button) once it has been built.
+## 2. Godot's arrow-key focus search ignores controls scrolled out of view, so lists inside a
+##    ScrollContainer were reachable with Tab only. When an arrow press finds no neighbour, step to the
+##    next / previous focusable control of the same ScrollContainer and scroll it into view.
+
+var page: Control
+
+
+func _ready() -> void:
+	_setup.call_deferred()
+
+
+func _setup() -> void:
+	if not is_inside_tree() or page == null or not page.is_inside_tree():
+		return
+	for sc in _of_type(page, "ScrollContainer"):
+		(sc as ScrollContainer).follow_focus = true
+	var fo := get_viewport().gui_get_focus_owner()
+	if fo == null or not page.is_ancestor_of(fo):  # (a leaving screen may still hold focus this frame)
+		var list := focusables(page)
+		var pick: Control = null
+		for c in list:
+			if c is BaseButton and not (c as Button).text.begins_with("< "):
+				pick = c
+				break
+		if pick == null and not list.is_empty():
+			pick = list[0]
+		if pick:
+			pick.grab_focus()
+
+
+func _of_type(n: Node, cls: String) -> Array:
+	var out: Array = []
+	for c in n.get_children():
+		if c.is_class(cls):
+			out.append(c)
+		out.append_array(_of_type(c, cls))
+	return out
+
+
+## Visible, enabled, focusable controls under `n`, in tree order.
+static func focusables(n: Node) -> Array:
+	var out: Array = []
+	for c in n.get_children():
+		if c is Control:
+			var ctl := c as Control
+			if ctl.is_visible_in_tree() and ctl.focus_mode == Control.FOCUS_ALL \
+					and not (c is BaseButton and (c as BaseButton).disabled) and not (c is LineEdit and not (c as LineEdit).editable):
+				out.append(c)
+		out.append_array(focusables(c))
+	return out
+
+
+func _unhandled_input(e: InputEvent) -> void:
+	if not e.is_pressed():
+		return
+	var side := -1
+	if e.is_action_pressed("ui_down"):
+		side = SIDE_BOTTOM
+	elif e.is_action_pressed("ui_up"):
+		side = SIDE_TOP
+	elif e.is_action_pressed("ui_right"):
+		side = SIDE_RIGHT
+	elif e.is_action_pressed("ui_left"):
+		side = SIDE_LEFT
+	else:
+		return
+	var f := get_viewport().gui_get_focus_owner()
+	if f == null:
+		var list := focusables(page)
+		if not list.is_empty():
+			(list[0] as Control).grab_focus()
+			get_viewport().set_input_as_handled()
+		return
+	if f.find_valid_focus_neighbor(side) != null:
+		return
+	var sc: ScrollContainer = null
+	var p := f.get_parent()
+	while p and p != page:
+		if p is ScrollContainer:
+			sc = p
+			break
+		p = p.get_parent()
+	if sc == null:
+		return
+	var list := focusables(sc)
+	var i := list.find(f)
+	if i < 0:
+		return
+	var j := i + (1 if side == SIDE_BOTTOM or side == SIDE_RIGHT else -1)
+	if j < 0 or j >= list.size():
+		return
+	(list[j] as Control).grab_focus()
+	sc.ensure_control_visible(list[j])
+	get_viewport().set_input_as_handled()

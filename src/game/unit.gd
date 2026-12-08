@@ -2,6 +2,8 @@ class_name Unit
 extends Node2D
 ## A boat or soldier. Drawn from a sprite (top-down, pointing up) or a procedural fallback.
 
+const Cosmetic := preload("res://src/game/cosmetic.gd")
+
 var kind := "light"
 var team := 1                  # 0 = player side, 1 = enemy
 var hp := 30.0
@@ -70,6 +72,8 @@ func _draw() -> void:
 		var s := tex_h / float(tex.get_height())
 		var sz := Vector2(tex.get_width(), tex.get_height()) * s
 		draw_texture_rect(tex, Rect2(-sz * 0.5, sz), false, col)
+		if team == 0 and kind == "player":
+			Cosmetic.draw_on(self, tex, tex_h, land, a)  # cosmetic hero options (decoration only)
 	else:
 		draw_circle(Vector2.ZERO, radius, Color(tint, a))
 		draw_line(Vector2.ZERO, Vector2(0, -radius * 1.4), Color(0, 0, 0, a), 3.0)

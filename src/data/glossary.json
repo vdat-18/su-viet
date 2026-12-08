@@ -1,0 +1,1160 @@
+{
+ "note": "AI-drafted definitions for pupils aged 8-14. Every entry has check:true until a teacher or historian reviews it. Every vi term occurs in src/data/episodes/*.json.",
+ "cats": {
+  "title": {
+   "vi": "Chức vụ",
+   "en": "Titles"
+  },
+  "name": {
+   "vi": "Tên nước",
+   "en": "Countries"
+  },
+  "doc": {
+   "vi": "Văn bản",
+   "en": "Texts"
+  },
+  "history": {
+   "vi": "Học sử",
+   "en": "History"
+  },
+  "war": {
+   "vi": "Chiến tranh",
+   "en": "War"
+  },
+  "geo": {
+   "vi": "Sông, đất",
+   "en": "Land"
+  }
+ },
+ "terms": [
+  {
+   "id": "tiet_do_su",
+   "vi": "tiết độ sứ",
+   "en": "military governor",
+   "cat": "title",
+   "def": {
+    "vi": "Quan đứng đầu một vùng đất thời xưa, nắm cả việc quân lẫn việc cai trị. Họ Khúc và Dương Đình Nghệ giữ chức này khi giành lại quyền tự chủ.",
+    "en": "The ruler of a region in the old days, in charge of both the army and the government. The Khuc family and Duong Dinh Nghe held this title as they won back self-rule."
+   },
+   "check": true
+  },
+  {
+   "id": "thai_thu",
+   "vi": "thái thú",
+   "en": "governor of a commandery",
+   "cat": "title",
+   "def": {
+    "vi": "Quan đứng đầu một quận, do triều đình phương Bắc cử sang cai trị nước ta thời Bắc thuộc. Ví dụ: Tô Định.",
+    "en": "The governor of a commandery (a large district), sent by the northern empire to rule our land in the Northern Rule era. Example: To Dinh."
+   },
+   "check": true
+  },
+  {
+   "id": "thu_su",
+   "vi": "thứ sử",
+   "en": "provincial governor",
+   "cat": "title",
+   "def": {
+    "vi": "Quan đứng đầu một châu thời xưa. Viên thứ sử Tiêu Tư của nhà Lương đã bỏ chạy khi Lý Bí nổi dậy.",
+    "en": "The governor of a province (chau) in the old days. The Liang governor Tieu Tu fled when Ly Bi rose up."
+   },
+   "check": true
+  },
+  {
+   "id": "do_ho",
+   "vi": "đô hộ",
+   "en": "to rule by force (protectorate)",
+   "cat": "title",
+   "match": [
+    "quan đô hộ",
+    "đô hộ phủ",
+    "đô hộ"
+   ],
+   "def": {
+    "vi": "Cai trị đất nước khác bằng sức mạnh. Năm 679 nhà Đường đặt An Nam đô hộ phủ để cai trị đất của người Việt; quan đô hộ là viên quan đứng đầu nơi đó.",
+    "en": "To rule another people's land by force. In 679 the Tang dynasty set up the An Nam Protectorate (do ho phu) to rule the Viet land; the quan do ho was its chief official."
+   },
+   "check": true
+  },
+  {
+   "id": "su_quan",
+   "vi": "sứ quân",
+   "en": "warlord",
+   "cat": "title",
+   "def": {
+    "vi": "Thủ lĩnh chiếm giữ riêng một vùng đất và không chịu theo ai. Sau năm 944, đất nước chia rẽ giữa nhiều sứ quân, thường gọi là loạn 12 sứ quân; Đinh Bộ Lĩnh dẹp loạn và lên ngôi hoàng đế năm 968.",
+    "en": "A leader who held a region of his own and obeyed nobody. After 944 the country split among many warlords, often called the Twelve Warlords time; Dinh Bo Linh ended it and became emperor in 968."
+   },
+   "check": true
+  },
+  {
+   "id": "lac_tuong",
+   "vi": "Lạc tướng",
+   "en": "Lac chieftain",
+   "cat": "title",
+   "def": {
+    "vi": "Người đứng đầu một vùng đất của người Lạc Việt. Sau khi Triệu Đà sáp nhập Âu Lạc, các Lạc tướng vẫn cai quản dân; Trưng Trắc và Trưng Nhị là con gái một Lạc tướng ở Mê Linh.",
+    "en": "The chief of a district of the Lac Viet people. After Trieu Da annexed Au Lac, the Lac chieftains still ruled their people; Trung Trac and Trung Nhi were daughters of a Lac chieftain of Me Linh."
+   },
+   "check": true
+  },
+  {
+   "id": "hao_truong",
+   "vi": "hào trưởng",
+   "en": "local chieftain",
+   "cat": "title",
+   "def": {
+    "vi": "Người giàu có, có thế lực ở một vùng và có nhiều người theo. Khúc Thừa Dụ là hào trưởng ở Hồng Châu (nay thuộc Hải Dương).",
+    "en": "A rich, powerful local leader with many followers. Khuc Thua Du was a chieftain in Hong Chau (now part of Hai Duong)."
+   },
+   "check": true
+  },
+  {
+   "id": "thu_linh",
+   "vi": "thủ lĩnh",
+   "en": "leader, chief",
+   "cat": "title",
+   "def": {
+    "vi": "Người đứng đầu một nhóm người hay một vùng, chưa chắc đã là vua. Ví dụ: Thục Phán, thủ lĩnh người Âu Việt.",
+    "en": "The leader of a group or a region, not necessarily a king. Example: Thuc Phan, chief of the Au Viet people."
+   },
+   "check": true
+  },
+  {
+   "id": "thai_su",
+   "vi": "thái sư",
+   "en": "grand preceptor",
+   "cat": "title",
+   "def": {
+    "vi": "Chức quan rất cao thời xưa. Trần Thủ Độ là thái sư, người nắm triều chính nhà Trần thời đó.",
+    "en": "A very high office in the old days. Tran Thu Do was grand preceptor and held the Tran court's government at that time."
+   },
+   "check": true
+  },
+  {
+   "id": "thai_uy",
+   "vi": "thái úy",
+   "en": "grand marshal",
+   "cat": "title",
+   "def": {
+    "vi": "Chức quan võ rất cao thời xưa, lo việc quân. Lý Thường Kiệt giữ chức thái úy nhà Lý.",
+    "en": "A very high military office in the old days, in charge of the army. Ly Thuong Kiet held it under the Ly dynasty."
+   },
+   "check": true
+  },
+  {
+   "id": "te_tuong",
+   "vi": "tể tướng",
+   "en": "chancellor",
+   "cat": "title",
+   "def": {
+    "vi": "Quan lớn nhất giúp vua điều hành việc nước, hơi giống thủ tướng ngày nay. Vua Lê Thánh Tông bỏ các chức tể tướng cũ.",
+    "en": "The top official who helped the king run the country, a bit like a prime minister today. King Le Thanh Tong removed the old chancellor posts."
+   },
+   "check": true
+  },
+  {
+   "id": "thuong_hoang",
+   "vi": "thượng hoàng",
+   "en": "retired king",
+   "cat": "title",
+   "def": {
+    "vi": "Vua đã nhường ngôi cho con nhưng vẫn giúp lo việc nước. Thượng hoàng Trần Thánh Tông mời các bô lão họp ở Diên Hồng.",
+    "en": "A king who has handed the throne to his son but still helps with the country's business. Retired king Tran Thanh Tong invited the elders to meet at Dien Hong."
+   },
+   "check": true
+  },
+  {
+   "id": "thai_hau",
+   "vi": "thái hậu",
+   "en": "queen mother",
+   "cat": "title",
+   "def": {
+    "vi": "Mẹ của vua, hoặc vợ của vị vua đời trước. Năm 980, Thái hậu Dương Vân Nga cùng các tướng tôn Lê Hoàn lên ngôi.",
+    "en": "The mother of the king, or the widow of the king before. In 980 Queen Mother Duong Van Nga and the generals raised Le Hoan to the throne."
+   },
+   "check": true
+  },
+  {
+   "id": "phu_chinh",
+   "vi": "phụ chính",
+   "en": "regent",
+   "cat": "title",
+   "match": [
+    "phụ chính",
+    "nhiếp chính"
+   ],
+   "def": {
+    "vi": "Người thay một vị vua còn nhỏ tuổi điều hành việc nước. Khi Đinh Toàn còn nhỏ, Lê Hoàn làm phụ chính.",
+    "en": "A person who runs the country for a king who is still a child. When Dinh Toan was little, Le Hoan served as regent."
+   },
+   "check": true
+  },
+  {
+   "id": "hoang_de",
+   "vi": "hoàng đế",
+   "en": "emperor",
+   "cat": "title",
+   "def": {
+    "vi": "Vua của một nước hoặc triều đại, mang tước hiệu cao hơn vương. Đinh Bộ Lĩnh lên ngôi hoàng đế năm 968.",
+    "en": "The ruler of a state or dynasty, with a title higher than king (vuong). Dinh Bo Linh became emperor in 968."
+   },
+   "check": true
+  },
+  {
+   "id": "xung_de",
+   "vi": "xưng đế",
+   "en": "to proclaim oneself emperor",
+   "cat": "title",
+   "def": {
+    "vi": "Tự xưng là hoàng đế. Triệu Đà xưng đế; Lý Bí cũng xưng đế năm 544.",
+    "en": "To declare oneself emperor. Trieu Da did so, and so did Ly Bi in 544."
+   },
+   "check": true
+  },
+  {
+   "id": "xung_vuong",
+   "vi": "xưng vương",
+   "en": "to proclaim oneself king",
+   "cat": "title",
+   "def": {
+    "vi": "Tự xưng là vua (vương). Năm 939, Ngô Quyền xưng vương và đóng đô ở Cổ Loa.",
+    "en": "To declare oneself king (vuong). In 939 Ngo Quyen did so and set his capital at Co Loa."
+   },
+   "check": true
+  },
+  {
+   "id": "len_ngoi",
+   "vi": "lên ngôi",
+   "en": "to take the throne",
+   "cat": "title",
+   "def": {
+    "vi": "Bắt đầu làm vua.",
+    "en": "To become king or emperor."
+   },
+   "check": true
+  },
+  {
+   "id": "su_gia",
+   "vi": "sứ giả",
+   "en": "envoy",
+   "cat": "title",
+   "def": {
+    "vi": "Người được cử sang nước khác để chuyển lời hoặc thư của vua mình. Năm 196 TCN, sứ giả Lục Giả của nhà Hán đến gặp Triệu Đà.",
+    "en": "A person sent to another land to carry the king's words or letters. In 196 BCE the Han envoy Luc Gia came to meet Trieu Da."
+   },
+   "check": true
+  },
+  {
+   "id": "tien_si",
+   "vi": "tiến sĩ",
+   "en": "doctoral graduate (tien si)",
+   "cat": "title",
+   "def": {
+    "vi": "Người đỗ kỳ thi lớn nhất thời xưa. Từ năm 1484, tên những người đỗ tiến sĩ được khắc trên bia đá ở Văn Miếu.",
+    "en": "A scholar who passed the highest exams of the old days. From 1484 the names of tien si graduates were carved on stone steles at the Temple of Literature."
+   },
+   "check": true
+  },
+  {
+   "id": "van_mieu",
+   "vi": "Văn Miếu",
+   "en": "Temple of Literature",
+   "cat": "title",
+   "def": {
+    "vi": "Khu đền ở Hà Nội gắn với việc học hành thời xưa, nơi dựng các bia tiến sĩ.",
+    "en": "A temple complex in Hanoi linked to learning in the old days, where the doctoral steles stand."
+   },
+   "check": true
+  },
+  {
+   "id": "quoc_tu_giam",
+   "vi": "Quốc Tử Giám",
+   "en": "National Academy",
+   "cat": "title",
+   "def": {
+    "vi": "Trường đại học đầu tiên của nước ta, được lập năm 1076 ngay trong khuôn viên Văn Miếu.",
+    "en": "Our country's first university, founded in 1076 inside the Temple of Literature grounds."
+   },
+   "check": true
+  },
+  {
+   "id": "thi_cu",
+   "vi": "thi cử",
+   "en": "exams",
+   "cat": "title",
+   "match": [
+    "thi cử",
+    "khoa thi",
+    "thi hương",
+    "thi hội",
+    "thi đình"
+   ],
+   "def": {
+    "vi": "Các kỳ thi để chọn người ra làm quan. Thi cử có ba kỳ chính: thi Hương, thi Hội và thi Đình.",
+    "en": "The exams used to choose officials. There were three main rounds: the Huong, Hoi and Dinh exams."
+   },
+   "check": true
+  },
+  {
+   "id": "nha_su_hoc",
+   "vi": "sử gia",
+   "en": "historian",
+   "cat": "title",
+   "match": [
+    "sử gia",
+    "nhà sử học"
+   ],
+   "def": {
+    "vi": "Người nghiên cứu và viết về lịch sử. Các sử gia có thể chép cùng một chuyện theo cách khác nhau.",
+    "en": "A person who studies and writes about history. Historians may record the same event in different ways."
+   },
+   "check": true
+  },
+  {
+   "id": "van_lang",
+   "vi": "Văn Lang",
+   "en": "Van Lang",
+   "cat": "name",
+   "def": {
+    "vi": "Tên nước của các vua Hùng theo truyền thuyết, kinh đô ở Phong Châu.",
+    "en": "The name of the Hung Kings' country in legend, with its capital at Phong Chau."
+   },
+   "check": true
+  },
+  {
+   "id": "au_lac",
+   "vi": "Âu Lạc",
+   "en": "Au Lac",
+   "cat": "name",
+   "def": {
+    "vi": "Nước do Thục Phán (An Dương Vương) lập sau khi hợp hai vùng Âu Việt và Lạc Việt, kinh đô ở Cổ Loa.",
+    "en": "The country founded by Thuc Phan (An Duong Vuong) after joining the Au Viet and Lac Viet lands, with its capital at Co Loa."
+   },
+   "check": true
+  },
+  {
+   "id": "nam_viet",
+   "vi": "Nam Việt",
+   "en": "Nam Viet",
+   "cat": "name",
+   "exclude": [
+    "nam việt nam"
+   ],
+   "def": {
+    "vi": "Nước do Triệu Đà lập, về sau sáp nhập Âu Lạc (mốc 207 TCN hoặc khoảng 179 TCN, tùy sách). Nhà Hán diệt Nam Việt năm 111 TCN.",
+    "en": "The country ruled by Trieu Da, which later annexed Au Lac (dated 207 BCE or about 179 BCE, depending on the book). The Han dynasty destroyed Nam Viet in 111 BCE."
+   },
+   "check": true
+  },
+  {
+   "id": "giao_chi",
+   "vi": "Giao Chỉ",
+   "en": "Giao Chi",
+   "cat": "name",
+   "def": {
+    "vi": "Tên một quận và vùng đất ở miền Bắc nước ta thời xưa. Triệu Đà chia đất Âu Lạc thành hai quận Giao Chỉ và Cửu Chân; về sau người phương Bắc còn dùng tên này để gọi nước ta.",
+    "en": "The name of a commandery and region in our north in the old days. Trieu Da split Au Lac into two commanderies, Giao Chi and Cuu Chan; later, northern rulers kept using the name for our country."
+   },
+   "check": true
+  },
+  {
+   "id": "an_nam",
+   "vi": "An Nam",
+   "en": "An Nam",
+   "cat": "name",
+   "def": {
+    "vi": "Tên nhà Đường đặt cho đất của người Việt khi lập An Nam đô hộ phủ năm 679. Về sau tên này còn được dùng nhiều lần.",
+    "en": "The name the Tang dynasty gave to the Viet land when it set up the An Nam Protectorate in 679. The name was used many times afterwards."
+   },
+   "check": true
+  },
+  {
+   "id": "van_xuan",
+   "vi": "Vạn Xuân",
+   "en": "Van Xuan",
+   "cat": "name",
+   "def": {
+    "vi": "Tên nước do Lý Bí (Lý Nam Đế) đặt năm 544, nghĩa là muôn mùa xuân, với mong ước đất nước bền lâu.",
+    "en": "The country name chosen by Ly Bi (Ly Nam De) in 544. It means ten thousand springs, a wish for a lasting country."
+   },
+   "check": true
+  },
+  {
+   "id": "dai_co_viet",
+   "vi": "Đại Cồ Việt",
+   "en": "Dai Co Viet",
+   "cat": "name",
+   "def": {
+    "vi": "Tên nước do Đinh Bộ Lĩnh đặt năm 968, kinh đô ở Hoa Lư.",
+    "en": "The country name chosen by Dinh Bo Linh in 968, with its capital at Hoa Lu."
+   },
+   "check": true
+  },
+  {
+   "id": "dai_viet",
+   "vi": "Đại Việt",
+   "en": "Dai Viet",
+   "cat": "name",
+   "exclude": [
+    "đại việt sử ký"
+   ],
+   "def": {
+    "vi": "Tên nước ta qua nhiều thế kỷ, dùng dưới các triều Lý, Trần và Lê.",
+    "en": "The name of our country for many centuries, used under the Ly, Tran and Le dynasties."
+   },
+   "check": true
+  },
+  {
+   "id": "dai_ngu",
+   "vi": "Đại Ngu",
+   "en": "Dai Ngu",
+   "cat": "name",
+   "def": {
+    "vi": "Tên nước do Hồ Quý Ly đặt năm 1400 khi ông lên ngôi thay nhà Trần.",
+    "en": "The country name chosen by Ho Quy Ly in 1400 when he took the throne from the Tran."
+   },
+   "check": true
+  },
+  {
+   "id": "hich",
+   "vi": "hịch",
+   "en": "call-to-arms (hich)",
+   "cat": "doc",
+   "def": {
+    "vi": "Bài văn của tướng hay vua viết để kêu gọi mọi người cùng đánh giặc. Trần Quốc Tuấn soạn Hịch tướng sĩ để khích lệ các tướng giữ nước.",
+    "en": "A written call to fight, by a general or king, to rally everyone against the enemy. Tran Quoc Tuan wrote the Hich tuong si to encourage his officers to defend the country."
+   },
+   "check": true
+  },
+  {
+   "id": "chieu",
+   "vi": "chiếu",
+   "en": "royal edict (chieu)",
+   "cat": "doc",
+   "def": {
+    "vi": "Văn bản của vua ban xuống để báo một quyết định quan trọng. Ví dụ: Chiếu dời đô năm 1010, chiếu Cần Vương năm 1885.",
+    "en": "A document from the king announcing an important decision. Examples: the Edict on Moving the Capital (1010) and the Can Vuong edict (1885)."
+   },
+   "check": true
+  },
+  {
+   "id": "dai_cao",
+   "vi": "đại cáo",
+   "en": "great proclamation",
+   "cat": "doc",
+   "def": {
+    "vi": "Bài văn long trọng báo cho cả nước biết một việc lớn. Nguyễn Trãi soạn Bình Ngô đại cáo để công bố chiến thắng, khoảng đầu năm 1428.",
+    "en": "A solemn text telling the whole country about a great event. Nguyen Trai wrote the Binh Ngo dai cao to announce the victory, around early 1428."
+   },
+   "check": true
+  },
+  {
+   "id": "tuyen_ngon",
+   "vi": "tuyên ngôn",
+   "en": "declaration",
+   "cat": "doc",
+   "def": {
+    "vi": "Văn bản công bố cho mọi người biết một điều quan trọng. Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập ở Quảng trường Ba Đình.",
+    "en": "A text that tells everyone something important. On 2 September 1945 President Ho Chi Minh read the Declaration of Independence at Ba Dinh Square."
+   },
+   "check": true
+  },
+  {
+   "id": "hiep_uoc",
+   "vi": "hiệp ước",
+   "en": "treaty",
+   "cat": "doc",
+   "def": {
+    "vi": "Văn bản các bên cùng ký để thỏa thuận một việc. Hiệp ước Hác-măng (1883) và Pa-tơ-nốt (1884) đặt Bắc Kỳ và Trung Kỳ dưới sự bảo hộ của Pháp.",
+    "en": "A paper signed by both sides to agree on something. The Harmand (1883) and Patenotre (1884) treaties placed the north and centre under French protection."
+   },
+   "check": true
+  },
+  {
+   "id": "hiep_dinh",
+   "vi": "hiệp định",
+   "en": "agreement (accords)",
+   "cat": "doc",
+   "def": {
+    "vi": "Văn bản các bên ký để chấm dứt chiến tranh hoặc giải quyết một vấn đề lớn. Hiệp định Giơ-ne-vơ (7/1954) chấm dứt chiến sự.",
+    "en": "A paper signed by the sides to end a war or settle a big issue. The Geneva Accords (July 1954) ended the fighting."
+   },
+   "check": true
+  },
+  {
+   "id": "bia_tien_si",
+   "vi": "bia tiến sĩ",
+   "en": "doctoral stele",
+   "cat": "doc",
+   "def": {
+    "vi": "Tấm bia đá khắc tên những người đỗ tiến sĩ, được dựng ở Văn Miếu từ năm 1484, đặt trên lưng rùa đá.",
+    "en": "A stone tablet carved with the names of graduates, set up at the Temple of Literature from 1484 and placed on stone turtles."
+   },
+   "check": true
+  },
+  {
+   "id": "bo_luat",
+   "vi": "bộ luật",
+   "en": "law code",
+   "cat": "doc",
+   "def": {
+    "vi": "Tập hợp các điều luật của một nước. Bộ luật thời Hồng Đức (vua Lê Thánh Tông) cấm phá đê và giết trâu bò.",
+    "en": "A collection of a country's laws. The Hong Duc code (King Le Thanh Tong) banned breaking dikes and killing buffalo and cattle."
+   },
+   "check": true
+  },
+  {
+   "id": "nien_hieu",
+   "vi": "niên hiệu",
+   "en": "era name",
+   "cat": "doc",
+   "def": {
+    "vi": "Tên đặt cho những năm trị vì của một ông vua. Năm 970, Đinh Tiên Hoàng đặt niên hiệu Thái Bình.",
+    "en": "The name given to the years of a king's reign. In 970 Dinh Tien Hoang chose the era name Thai Binh."
+   },
+   "check": true
+  },
+  {
+   "id": "quoc_hieu",
+   "vi": "quốc hiệu",
+   "en": "official name of the country",
+   "cat": "doc",
+   "def": {
+    "vi": "Tên chính thức của một nước. Năm 1804, quốc hiệu Việt Nam được chính thức đặt.",
+    "en": "The official name of a country. In 1804 the name Viet Nam was officially adopted."
+   },
+   "check": true
+  },
+  {
+   "id": "quoc_ngu",
+   "vi": "chữ quốc ngữ",
+   "en": "quoc ngu script",
+   "cat": "doc",
+   "match": [
+    "chữ quốc ngữ",
+    "quốc ngữ"
+   ],
+   "def": {
+    "vi": "Chữ viết tiếng Việt bằng chữ cái La-tinh, như chữ chúng ta dùng ngày nay.",
+    "en": "The way of writing Vietnamese with the Latin alphabet, the script we use today."
+   },
+   "check": true
+  },
+  {
+   "id": "chu_nom",
+   "vi": "chữ Nôm",
+   "en": "Nom script",
+   "cat": "doc",
+   "match": [
+    "chữ nôm"
+   ],
+   "def": {
+    "vi": "Chữ dùng để viết tiếng Việt thời xưa, dựa trên chữ Hán.",
+    "en": "A script used to write Vietnamese in the old days, based on Chinese characters."
+   },
+   "check": true
+  },
+  {
+   "id": "chu_han",
+   "vi": "chữ Hán",
+   "en": "Chinese characters",
+   "cat": "doc",
+   "match": [
+    "chữ hán"
+   ],
+   "def": {
+    "vi": "Chữ viết của người Hán, từng được dùng để chép sách ở nước ta thời xưa.",
+    "en": "The writing of the Han people, once used to write books in our country."
+   },
+   "check": true
+  },
+  {
+   "id": "doi_do",
+   "vi": "dời đô",
+   "en": "to move the capital",
+   "cat": "doc",
+   "def": {
+    "vi": "Chuyển kinh đô sang nơi khác. Năm 1010 vua Lý Thái Tổ dời đô từ Hoa Lư ra Đại La và đặt tên là Thăng Long.",
+    "en": "To move the capital to another place. In 1010 King Ly Thai To moved it from Hoa Lu to Dai La and named it Thang Long."
+   },
+   "check": true
+  },
+  {
+   "id": "kinh_do",
+   "vi": "kinh đô",
+   "en": "capital city",
+   "cat": "doc",
+   "def": {
+    "vi": "Thành phố chính, nơi vua ở và triều đình làm việc.",
+    "en": "The main city, where the king lived and the court worked."
+   },
+   "check": true
+  },
+  {
+   "id": "truyen_thuyet",
+   "vi": "truyền thuyết",
+   "en": "legend",
+   "cat": "history",
+   "def": {
+    "vi": "Chuyện kể truyền miệng từ xưa, có thể có một phần sự thật nhưng pha nhiều điều tưởng tượng, nên không phải sử liệu chắc chắn.",
+    "en": "A tale passed down by word of mouth. It may hold some truth but mixes in a lot of imagination, so it is not solid historical evidence."
+   },
+   "check": true
+  },
+  {
+   "id": "su_lieu",
+   "vi": "sử liệu",
+   "en": "historical source",
+   "cat": "history",
+   "def": {
+    "vi": "Sách vở, tài liệu hoặc hiện vật giúp ta biết chuyện đã xảy ra trong lịch sử.",
+    "en": "Books, documents or objects that help us learn what happened in history."
+   },
+   "check": true
+  },
+  {
+   "id": "khao_co",
+   "vi": "khảo cổ",
+   "en": "archaeology",
+   "cat": "history",
+   "def": {
+    "vi": "Ngành tìm hiểu quá khứ qua những thứ tìm được dưới đất, như đồ đồng, mũi tên hay thành cũ.",
+    "en": "The study of the past through things found in the ground, such as bronze items, arrowheads or old citadels."
+   },
+   "check": true
+  },
+  {
+   "id": "dong_son",
+   "vi": "văn hóa Đông Sơn",
+   "en": "Dong Son culture",
+   "cat": "history",
+   "def": {
+    "vi": "Nền văn hóa thời đồ đồng xa xưa, nơi người ta trồng lúa nước, đúc đồng và làm ra những chiếc trống đồng.",
+    "en": "A culture of the ancient Bronze Age, whose people grew wet rice, cast bronze and made bronze drums."
+   },
+   "check": true
+  },
+  {
+   "id": "trong_dong",
+   "vi": "trống đồng",
+   "en": "bronze drum",
+   "cat": "history",
+   "def": {
+    "vi": "Chiếc trống đúc bằng đồng, mặt trống khắc hình thuyền và chim. Trống đồng là hiện vật của văn hóa Đông Sơn.",
+    "en": "A drum cast in bronze, its face carved with boats and birds. Bronze drums are objects of the Dong Son culture."
+   },
+   "check": true
+  },
+  {
+   "id": "di_san",
+   "vi": "di sản",
+   "en": "heritage",
+   "cat": "history",
+   "def": {
+    "vi": "Những gì tổ tiên để lại cho đời sau, như di tích, lễ hội hay tín ngưỡng.",
+    "en": "What our ancestors leave for later generations, such as monuments, festivals and beliefs."
+   },
+   "check": true
+  },
+  {
+   "id": "bac_thuoc",
+   "vi": "Bắc thuộc",
+   "en": "Northern Rule",
+   "cat": "history",
+   "def": {
+    "vi": "Thời kỳ nước ta nằm dưới sự cai trị của các triều đại phương Bắc. Sách chép mốc bắt đầu khác nhau (207 TCN hoặc 111 TCN); thời kỳ này kết thúc khi Ngô Quyền thắng ở Bạch Đằng năm 938.",
+    "en": "The long period when our land was ruled by dynasties from the north. Books give different start dates (207 BCE or 111 BCE); it ended when Ngo Quyen won at Bach Dang in 938."
+   },
+   "check": true
+  },
+  {
+   "id": "tu_chu",
+   "vi": "tự chủ",
+   "en": "self-rule",
+   "cat": "history",
+   "def": {
+    "vi": "Tự mình cai quản đất nước, không phụ thuộc vào ai. Họ Khúc đặt nền móng cho thời kỳ tự chủ.",
+    "en": "To govern the land on one's own, depending on nobody. The Khuc family laid the foundation of the self-rule period."
+   },
+   "check": true
+  },
+  {
+   "id": "doc_lap",
+   "vi": "độc lập",
+   "en": "independence",
+   "cat": "history",
+   "def": {
+    "vi": "Tự mình làm chủ đất nước, không bị nước khác cai trị.",
+    "en": "To be master of one's own country, not ruled by another."
+   },
+   "check": true
+  },
+  {
+   "id": "phong_tuyen",
+   "vi": "phòng tuyến",
+   "en": "defence line",
+   "cat": "war",
+   "def": {
+    "vi": "Hàng công sự và lực lượng bảo vệ dọc một tuyến để chặn địch. Lý Thường Kiệt dựng phòng tuyến trên sông Như Nguyệt năm 1077.",
+    "en": "A line of defences and troops placed along a route to stop the enemy. Ly Thuong Kiet built a defence line on the Nhu Nguyet river in 1077."
+   },
+   "check": true
+  },
+  {
+   "id": "thuy_trieu",
+   "vi": "thủy triều",
+   "en": "tide",
+   "cat": "war",
+   "def": {
+    "vi": "Nước sông và biển lên xuống theo từng ngày. Triều lên thì nước dâng cao, triều rút thì nước xuống thấp. Ngô Quyền dùng thủy triều để thắng ở Bạch Đằng.",
+    "en": "The rising and falling of river and sea water each day. At high tide the water is high, at ebb it drops. Ngo Quyen used the tide to win at Bach Dang."
+   },
+   "check": true
+  },
+  {
+   "id": "coc",
+   "vi": "cọc",
+   "en": "stake",
+   "cat": "war",
+   "def": {
+    "vi": "Cây gỗ vót nhọn cắm xuống lòng sông để chặn thuyền địch. Ở Bạch Đằng, cọc nhọn được giấu dưới nước lúc triều lên.",
+    "en": "A sharpened wooden post driven into the river bed to stop enemy boats. At Bach Dang the stakes were hidden under water at high tide."
+   },
+   "check": true
+  },
+  {
+   "id": "vien_binh",
+   "vi": "viện binh",
+   "en": "reinforcements",
+   "cat": "war",
+   "def": {
+    "vi": "Quân đến giúp sức cho một đạo quân đang bị vây hoặc đang đánh nhau.",
+    "en": "Troops that come to help an army that is besieged or fighting."
+   },
+   "check": true
+  },
+  {
+   "id": "phuc_kich",
+   "vi": "phục kích",
+   "en": "ambush",
+   "cat": "war",
+   "match": [
+    "phục kích",
+    "mai phục"
+   ],
+   "def": {
+    "vi": "Nấp kín để bất ngờ đánh khi địch đi qua.",
+    "en": "To hide and attack by surprise as the enemy passes by."
+   },
+   "check": true
+  },
+  {
+   "id": "nghi_binh",
+   "vi": "nghi binh",
+   "en": "decoy troops",
+   "cat": "war",
+   "def": {
+    "vi": "Đội quân hay việc làm giả để đánh lạc hướng địch.",
+    "en": "Troops or actions meant to fool the enemy and draw its eyes away."
+   },
+   "check": true
+  },
+  {
+   "id": "phan_cong",
+   "vi": "phản công",
+   "en": "counterattack",
+   "cat": "war",
+   "def": {
+    "vi": "Đang bị đánh thì quay lại tấn công trở lại.",
+    "en": "To turn around and attack back when you were being attacked."
+   },
+   "check": true
+  },
+  {
+   "id": "bao_vay",
+   "vi": "bao vây",
+   "en": "to besiege",
+   "cat": "war",
+   "def": {
+    "vi": "Quân bao quanh một thành hoặc một đạo quân, không cho ra vào.",
+    "en": "When troops surround a citadel or an army and let no one in or out."
+   },
+   "check": true
+  },
+  {
+   "id": "du_kich",
+   "vi": "du kích",
+   "en": "guerrilla fighting",
+   "cat": "war",
+   "def": {
+    "vi": "Lối đánh bằng những toán quân nhỏ, bất ngờ tấn công rồi rút nhanh, dựa vào địa hình quen thuộc.",
+    "en": "A way of fighting with small bands that strike by surprise and withdraw quickly, using familiar ground."
+   },
+   "check": true
+  },
+  {
+   "id": "nghia_quan",
+   "vi": "nghĩa quân",
+   "en": "uprising army",
+   "cat": "war",
+   "def": {
+    "vi": "Quân của một cuộc khởi nghĩa, gồm những người dân tự đứng lên đánh giặc.",
+    "en": "The army of an uprising, made up of ordinary people who rose up to fight."
+   },
+   "check": true
+  },
+  {
+   "id": "thuy_quan",
+   "vi": "thủy quân",
+   "en": "navy",
+   "cat": "war",
+   "match": [
+    "thủy quân",
+    "thủy binh"
+   ],
+   "def": {
+    "vi": "Quân đánh trận trên sông và biển bằng thuyền.",
+    "en": "Troops who fight on rivers and the sea in boats."
+   },
+   "check": true
+  },
+  {
+   "id": "bo_binh",
+   "vi": "bộ binh",
+   "en": "infantry",
+   "cat": "war",
+   "def": {
+    "vi": "Lính đi bộ, đánh trận trên đất liền.",
+    "en": "Foot soldiers who fight on land."
+   },
+   "check": true
+  },
+  {
+   "id": "ky_binh",
+   "vi": "kỵ binh",
+   "en": "cavalry",
+   "cat": "war",
+   "def": {
+    "vi": "Lính cưỡi ngựa khi đánh trận.",
+    "en": "Soldiers who fight on horseback."
+   },
+   "check": true
+  },
+  {
+   "id": "cu_diem",
+   "vi": "cứ điểm",
+   "en": "strongpoint",
+   "cat": "war",
+   "match": [
+    "tập đoàn cứ điểm",
+    "cứ điểm"
+   ],
+   "def": {
+    "vi": "Nơi đóng quân được xây chắc chắn để giữ. Quân Pháp lập tập đoàn cứ điểm ở thung lũng Điện Biên, gồm nhiều cứ điểm nối nhau.",
+    "en": "A well-built place for troops to hold. The French set up a fortified complex in the Dien Bien valley, made of many linked strongpoints."
+   },
+   "check": true
+  },
+  {
+   "id": "chien_dich",
+   "vi": "chiến dịch",
+   "en": "campaign",
+   "cat": "war",
+   "def": {
+    "vi": "Chuỗi trận đánh có kế hoạch, nhằm một mục tiêu lớn. Ví dụ: chiến dịch Điện Biên Phủ, chiến dịch Hồ Chí Minh năm 1975.",
+    "en": "A planned series of battles aiming at one big goal. Examples: the Dien Bien Phu campaign and the Ho Chi Minh campaign of 1975."
+   },
+   "check": true
+  },
+  {
+   "id": "dinh_chien",
+   "vi": "đình chiến",
+   "en": "truce",
+   "cat": "war",
+   "def": {
+    "vi": "Hai bên thỏa thuận ngừng đánh nhau.",
+    "en": "Both sides agree to stop fighting."
+   },
+   "check": true
+  },
+  {
+   "id": "dam_phan",
+   "vi": "đàm phán",
+   "en": "negotiation",
+   "cat": "war",
+   "def": {
+    "vi": "Hai bên ngồi lại bàn bạc để tìm cách giải quyết, nhất là để chấm dứt chiến tranh.",
+    "en": "Both sides sit down and talk to find a solution, above all to end a war."
+   },
+   "check": true
+  },
+  {
+   "id": "vi_tuyen",
+   "vi": "vĩ tuyến",
+   "en": "parallel (line of latitude)",
+   "cat": "war",
+   "def": {
+    "vi": "Đường tưởng tượng chạy vòng quanh Trái Đất theo hướng đông tây, dùng để xác định vị trí. Vĩ tuyến 17 được chọn làm giới tuyến năm 1954.",
+    "en": "An imaginary line running east to west around the Earth to mark position. The 17th parallel was chosen as the demarcation line in 1954."
+   },
+   "check": true
+  },
+  {
+   "id": "gioi_tuyen",
+   "vi": "giới tuyến",
+   "en": "demarcation line",
+   "cat": "war",
+   "def": {
+    "vi": "Đường chia đất thành hai bên. Giới tuyến quân sự tạm thời năm 1954 chạy dọc sông Bến Hải ở vĩ tuyến 17, không phải biên giới chính trị.",
+    "en": "A line dividing land into two sides. The temporary military line of 1954 ran along the Ben Hai river at the 17th parallel and was not a political border."
+   },
+   "check": true
+  },
+  {
+   "id": "tong_tuyen_cu",
+   "vi": "tổng tuyển cử",
+   "en": "general election",
+   "cat": "war",
+   "def": {
+    "vi": "Cuộc bầu cử chung cho cả nước. Ngày 25/4/1976, cả nước bầu Quốc hội chung.",
+    "en": "An election held across the whole country. On 25 April 1976 the whole country voted for one National Assembly."
+   },
+   "check": true
+  },
+  {
+   "id": "hiep_thuong",
+   "vi": "hiệp thương",
+   "en": "consultation conference",
+   "cat": "war",
+   "def": {
+    "vi": "Cuộc họp để các bên bàn bạc và thỏa thuận với nhau. Hội nghị hiệp thương chính trị năm 1975 ở Sài Gòn quyết định tổ chức tổng tuyển cử chung.",
+    "en": "A meeting where sides talk things over and agree. The political consultation conference of 1975 in Saigon decided to hold a nationwide election."
+   },
+   "check": true
+  },
+  {
+   "id": "vuon_khong_nha_trong",
+   "vi": "vườn không nhà trống",
+   "en": "scorched-earth defence",
+   "cat": "war",
+   "def": {
+    "vi": "Cách chống giặc: đưa hết người và lương thực đi nơi khác, không để lại gì cho địch dùng.",
+    "en": "A way to resist invaders: move people and food away so nothing is left for the enemy to use."
+   },
+   "check": true
+  },
+  {
+   "id": "luy",
+   "vi": "lũy",
+   "en": "rampart",
+   "cat": "war",
+   "def": {
+    "vi": "Bờ đất hay tường đắp cao quanh thành hoặc doanh trại để chống địch.",
+    "en": "A raised bank or wall built around a citadel or camp to keep the enemy out."
+   },
+   "check": true
+  },
+  {
+   "id": "ai",
+   "vi": "ải",
+   "en": "mountain pass",
+   "cat": "war",
+   "def": {
+    "vi": "Chỗ hẹp, hiểm trở trên đường đi qua núi, dễ giữ và khó vượt. Chi Lăng là ải ở vùng Lạng Sơn.",
+    "en": "A narrow, rough place on a mountain road, easy to defend and hard to cross. Chi Lang is a pass in the Lang Son area."
+   },
+   "check": true
+  },
+  {
+   "id": "tien_phong",
+   "vi": "tiên phong",
+   "en": "vanguard",
+   "cat": "war",
+   "def": {
+    "vi": "Đội đi đầu, mở đường cho cả đạo quân.",
+    "en": "The group that goes first and clears the way for the whole army."
+   },
+   "check": true
+  },
+  {
+   "id": "dau_hang",
+   "vi": "đầu hàng",
+   "en": "to surrender",
+   "cat": "war",
+   "def": {
+    "vi": "Chịu thua và thôi không chống lại nữa.",
+    "en": "To give up and stop resisting."
+   },
+   "check": true
+  },
+  {
+   "id": "no",
+   "vi": "nỏ",
+   "en": "crossbow",
+   "cat": "war",
+   "def": {
+    "vi": "Vũ khí để bắn mũi tên bằng lẫy (cò). Truyền thuyết kể về chiếc nỏ thần của Cao Lỗ.",
+    "en": "A weapon that shoots arrows with a trigger. The legend tells of Cao Lo's magic crossbow."
+   },
+   "check": true
+  },
+  {
+   "id": "khoi_nghia",
+   "vi": "khởi nghĩa",
+   "en": "uprising",
+   "cat": "war",
+   "def": {
+    "vi": "Nhân dân đứng lên cầm vũ khí chống lại kẻ cai trị. Ví dụ: khởi nghĩa Hai Bà Trưng năm 40.",
+    "en": "When people rise up with weapons against their rulers. Example: the uprising of the Trung Sisters in the year 40."
+   },
+   "check": true
+  },
+  {
+   "id": "tong_khoi_nghia",
+   "vi": "tổng khởi nghĩa",
+   "en": "general uprising",
+   "cat": "war",
+   "def": {
+    "vi": "Cuộc khởi nghĩa nổ ra trên khắp cả nước. Tổng khởi nghĩa tháng 8/1945 giành chính quyền trong cả nước.",
+    "en": "An uprising that breaks out across the whole country. The general uprising of August 1945 took power across the country."
+   },
+   "check": true
+  },
+  {
+   "id": "khang_chien",
+   "vi": "kháng chiến",
+   "en": "resistance war",
+   "cat": "war",
+   "def": {
+    "vi": "Cuộc chiến đấu lâu dài của dân tộc chống kẻ xâm lược.",
+    "en": "The long fight of a people against invaders."
+   },
+   "check": true
+  },
+  {
+   "id": "xam_luoc",
+   "vi": "xâm lược",
+   "en": "invasion",
+   "cat": "war",
+   "def": {
+    "vi": "Đem quân vào đánh chiếm đất nước khác.",
+    "en": "To send an army to attack and take another country."
+   },
+   "check": true
+  },
+  {
+   "id": "dong_hoa",
+   "vi": "đồng hóa",
+   "en": "assimilation (forced)",
+   "cat": "war",
+   "def": {
+    "vi": "Ép một dân tộc bỏ phong tục, cách sống của mình để theo phong tục của kẻ cai trị.",
+    "en": "To force a people to give up their own customs and way of life and follow the ruler's."
+   },
+   "check": true
+  },
+  {
+   "id": "bao_ho",
+   "vi": "bảo hộ",
+   "en": "protectorate",
+   "cat": "war",
+   "def": {
+    "vi": "Một nước mạnh nói là che chở nhưng thật ra nắm quyền quyết định thay cho nước yếu. Pháp đặt Bắc Kỳ và Trung Kỳ dưới sự bảo hộ.",
+    "en": "When a strong country says it protects a weaker one but really makes its decisions. France placed the north and centre of Viet Nam under its protection."
+   },
+   "check": true
+  },
+  {
+   "id": "thuc_dan",
+   "vi": "thực dân",
+   "en": "colonialist",
+   "cat": "war",
+   "def": {
+    "vi": "Người của một nước mạnh đến chiếm và cai trị đất nước khác để lấy của cải. Thực dân Pháp cai trị nước ta thời cận đại.",
+    "en": "People from a strong country who take and rule another country to gain its wealth. French colonialists ruled our country in modern times."
+   },
+   "check": true
+  },
+  {
+   "id": "can_vuong",
+   "vi": "Cần Vương",
+   "en": "Can Vuong (help the king)",
+   "cat": "war",
+   "def": {
+    "vi": "Phong trào bắt đầu từ năm 1885, khi vua Hàm Nghi ra chiếu kêu gọi giúp vua cứu nước. Phan Đình Phùng là một người lãnh đạo.",
+    "en": "A movement that began in 1885 when King Ham Nghi issued an edict calling on people to help the king save the country. Phan Dinh Phung was one of its leaders."
+   },
+   "check": true
+  },
+  {
+   "id": "thoai_vi",
+   "vi": "thoái vị",
+   "en": "to abdicate",
+   "cat": "war",
+   "def": {
+    "vi": "Vua tự rời bỏ ngôi. Ngày 30/8/1945, vua Bảo Đại làm lễ thoái vị ở Huế.",
+    "en": "When a king gives up the throne himself. On 30 August 1945 King Bao Dai held the abdication ceremony in Hue."
+   },
+   "check": true
+  },
+  {
+   "id": "cach_mang",
+   "vi": "cách mạng",
+   "en": "revolution",
+   "cat": "war",
+   "def": {
+    "vi": "Cuộc thay đổi lớn và nhanh về chính quyền hoặc xã hội.",
+    "en": "A big, fast change in the government or in society."
+   },
+   "check": true
+  },
+  {
+   "id": "thong_nhat",
+   "vi": "thống nhất",
+   "en": "to unify",
+   "cat": "war",
+   "def": {
+    "vi": "Nối các vùng đang bị chia rẽ lại thành một nước, một chính quyền.",
+    "en": "To join divided regions into one country with one government."
+   },
+   "check": true
+  },
+  {
+   "id": "doi_moi",
+   "vi": "Đổi Mới",
+   "en": "Doi Moi (Renewal)",
+   "cat": "war",
+   "match": [
+    "đổi mới"
+   ],
+   "def": {
+    "vi": "Công cuộc đổi mới kinh tế mở đầu từ Đại hội VI của Đảng (12/1986), gồm kinh tế nhiều thành phần, đầu tư nước ngoài và khoán hộ nông dân.",
+    "en": "The economic renewal that began at the Party's Sixth Congress (December 1986), with many kinds of businesses, foreign investment and contracts for farm households."
+   },
+   "check": true
+  },
+  {
+   "id": "de",
+   "vi": "đê",
+   "en": "dike",
+   "cat": "geo",
+   "def": {
+    "vi": "Bờ đất đắp cao dọc sông để ngăn nước lũ tràn vào làng và ruộng.",
+    "en": "A raised earth bank along a river to keep floodwater out of villages and fields."
+   },
+   "check": true
+  },
+  {
+   "id": "cua_song",
+   "vi": "cửa sông",
+   "en": "river mouth",
+   "cat": "geo",
+   "def": {
+    "vi": "Nơi một dòng sông đổ ra biển hoặc đổ vào sông lớn khác. Hai Bà Trưng dựng cờ khởi nghĩa ở cửa sông Hát.",
+    "en": "The place where a river flows into the sea or into a bigger river. The Trung Sisters raised their banner at the mouth of the Hat river."
+   },
+   "check": true
+  }
+ ]
+}

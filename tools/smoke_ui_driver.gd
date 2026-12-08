@@ -1,0 +1,406 @@
+extends SceneTree
+## Throwaway UI driver for tools/smoke_ui.sh. Opens every route in src/main.gd SCENES and audits it.
+## Run: godot [--headless] -s tools/smoke_ui_driver.gd -- --cfg=vi --out=DIR [--routes=a,b] [--shots=1]
+## cfg: vi | en | bi | big | lowfx  (language / bilingual / big_text / low_fx).
+## Output lines (stdout, parsed by smoke_ui.sh):  UIW|<kind>|<route>|<detail>
+##   kinds: OFFSCREEN CLIPPED RAWKEY BBCODE SMALLTARGET NOFOCUS UNREACHABLE NOKEYS MOUSEONLY BACK VIETTEXT OPENED
+## Nothing in src/ is edited: raw keys are found by scanning visible text, not by hooking _loc.
+
+const SMALL_TARGET := 56.0
+const KEY_RE := "^[a-z][a-z0-9]*(_[a-z0-9]+)+$"
+
+var cfg := "vi"
+var out_dir := "res://tools/.cache/smoke_ui"
+var only: PackedStringArray = []
+var shots := true
+var verbose := false
+var walk := false
+var back_test := true
+var main: Node
+var _save: Node
+var _loc: Node
+var _data: Node
+var _key_re := RegEx.new()
+var _viet_re := RegEx.new()
+
+
+func _initialize() -> void:
+	_save = root.get_node("Save")
+	_loc = root.get_node("Loc")
+	_data = root.get_node("Data")
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--cfg="): cfg = a.substr(6)
+		elif a.begins_with("--out="): out_dir = a.substr(6)
+		elif a.begins_with("--routes="): only = a.substr(9).split(",")
+		elif a == "--noshots": shots = false
+		elif a == "--noback": back_test = false
+		elif a == "--verbose": verbose = true
+		elif a == "--walk": walk = true
+	_key_re.compile(KEY_RE)
+	_viet_re.compile("[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]")
+	_run.call_deferred()
+
+
+func _wait(n: int) -> void:
+	for i in n:
+		await process_frame
+
+
+func _apply_cfg() -> void:
+	_save.set_v("big_text", cfg == "big")
+	_save.set_v("low_fx", cfg == "lowfx")
+	_save.set_v("lang", "en" if cfg == "en" else "vi")
+	_save.set_v("bilingual", cfg == "bi" or cfg == "big" or cfg == "lowfx")
+	_loc.lang = "en" if cfg == "en" else "vi"
+	_loc.bilingual = cfg == "bi" or cfg == "big" or cfg == "lowfx"
+	# keep the scratch save from changing between runs: music / voice off (headless-safe too)
+	_save.set_v("music", 0.0)
+	_save.set_v("sfx", 0.0)
+	_save.set_v("voice", false)
+
+
+## [route, args, tag]
+func _cases() -> Array:
+	var eps: Array = _data.episodes
+	var ep1: String = str(eps[0]["id"]) if eps.size() > 0 else "ep01_hongbang"
+	var ep2: String = str(eps[1]["id"]) if eps.size() > 1 else ep1
+	var b := {"back": "settings"}
+	var c: Array = [
+		["menu", {}, ""],
+		["timeline", {}, ""],
+		["story", {"episode": ep1, "beats": "intro", "then": "run"}, "intro"],
+		["story", {"beats": "prologue", "then": "timeline"}, "prologue"],
+		["run", {"episode": ep1}, "brief"],
+		["run", {"episode": ep2, "short": true, "back": "settings"}, "short"],
+		["results", {"episode": ep1, "win": true, "stars": 2, "kills": 12, "quiz_right": 3, "quiz_total": 4, "merit": 20, "time": 95}, "win"],
+		["results", {"episode": ep1, "win": false}, "lose"],
+		["codex", b.duplicate(), ""],
+		["tutor", b.duplicate(), ""],
+		["settings", {"back": "menu"}, ""],
+		["teacher", {}, "pin"],
+		["teacher", {"ok": true}, "ok"],
+		["shop", {}, ""],
+		["vocab", b.duplicate(), ""],
+		["review", b.duplicate(), ""],
+		["order", b.duplicate(), ""],
+		["classroom", {"mode": "join"}, "join"],
+		["classroom", {"mode": "class"}, "class"],
+		["classroom", {"mode": "mine"}, "mine"],
+		["explore", b.duplicate(), ""],
+		["daily", b.duplicate(), ""],
+		["album", b.duplicate(), ""],
+		["vnmap", b.duplicate(), ""],
+		["minigames", b.duplicate(), ""],
+		["minigames", {"back": "settings", "game": "who"}, "who"],
+		["minigames", {"back": "settings", "game": "place"}, "place"],
+		["minigames", {"back": "settings", "game": "tf"}, "tf"],
+		["people", b.duplicate(), ""],
+		["endless", b.duplicate(), ""],
+		["parent", {}, "pin"],
+		["parent", {"ok": true}, "ok"],
+		["notebook", b.duplicate(), ""],
+		["certificate", b.duplicate(), ""],
+		["transfer", b.duplicate(), ""],
+		["minigames2", b.duplicate(), ""],
+		["minigames2", {"back": "settings", "game": "cause"}, "cause"],
+		["minigames2", {"back": "settings", "game": "era"}, "era"],
+	]
+	# every SCENES route must be covered (catches routes added later)
+	var have := {}
+	for x in c:
+		have[x[0]] = true
+	for k in main.SCENES:
+		if not have.has(k):
+			c.append([k, b.duplicate(), "auto"])
+	return c
+
+
+func _run() -> void:
+	_apply_cfg()
+	main = load("res://src/main.tscn").instantiate()
+	root.add_child(main)
+	await _wait(5)
+	var vp := root.get_viewport()
+	print("UIW|INFO|-|cfg=%s window=%s content=%s" % [cfg, str(root.size), str(root.content_scale_size)])
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	for cs in _cases():
+		var route: String = cs[0]
+		var tag: String = cs[2]
+		var name := route if tag == "" else route + "_" + tag
+		if not only.is_empty() and not (only.has(route) or only.has(name)):
+			continue
+		_apply_cfg()
+		main._swap(route, (cs[1] as Dictionary).duplicate(true))
+		await _wait(30)
+		if not is_instance_valid(main.current):
+			print("UIW|OPENED|%s|current node missing" % name)
+			continue
+		print("UIW|OPENED|%s|%s" % [name, main.current.get_script().resource_path])
+		_audit(name, main.current)
+		if shots:
+			var img: Image = vp.get_texture().get_image()
+			if img:
+				img.save_png("%s/%s_%s.png" % [out_dir, cfg, name])
+		if shots:
+			# second shot with every ScrollContainer scrolled to its end (what is below the fold)
+			var scs: Array = []
+			_collect_scroll(main.current, scs)
+			var any := false
+			for sc: ScrollContainer in scs:
+				if sc.is_visible_in_tree() and sc.get_v_scroll_bar().max_value > sc.get_v_scroll_bar().page + 4:
+					sc.scroll_vertical = int(sc.get_v_scroll_bar().max_value)
+					any = true
+			if any:
+				await _wait(4)
+				var img2: Image = vp.get_texture().get_image()
+				if img2:
+					img2.save_png("%s/%s_%s__scrolled.png" % [out_dir, cfg, name])
+		if walk:
+			await _walk(name)
+		if back_test:
+			await _back_test(name, cs)
+	quit(0)
+
+
+# ----------------------------------------------------------------------------------------------
+
+func _collect_scroll(n: Node, acc: Array) -> void:
+	for c in n.get_children():
+		if c is ScrollContainer:
+			acc.append(c)
+		_collect_scroll(c, acc)
+
+
+func _all(n: Node, acc: Array) -> void:
+	for c in n.get_children():
+		acc.append(c)
+		_all(c, acc)
+
+
+func _text_of(c: Control) -> String:
+	if c is Label: return (c as Label).text
+	if c is BaseButton and c is Button: return (c as Button).text
+	if c is RichTextLabel: return (c as RichTextLabel).get_parsed_text()
+	if c is LineEdit: return (c as LineEdit).placeholder_text
+	return ""
+
+
+func _clip_ancestor(c: Control, stop: Node) -> Control:
+	var p := c.get_parent()
+	while p and p != stop:
+		if p is Control and ((p as Control).clip_contents or p is ScrollContainer):
+			return p
+		p = p.get_parent()
+	return null
+
+
+func _audit(name: String, scr: Node) -> void:
+	var nodes: Array = []
+	_all(scr, nodes)
+	var vsize := Vector2(root.content_scale_size)
+	if vsize == Vector2.ZERO:
+		vsize = Vector2(root.size)
+	var focusables: Array = []
+	var seen_off := 0
+	var seen_clip := 0
+	for n in nodes:
+		if not (n is Control):
+			continue
+		var c := n as Control
+		if not c.is_visible_in_tree():
+			continue
+		var rect := c.get_global_rect()
+		var txt := _text_of(c)
+		# --- raw keys / bbcode / format leftovers
+		if txt != "":
+			for line in txt.split("\n"):
+				var l := line.strip_edges()
+				if l.length() > 3 and _key_re.search(l):
+					print("UIW|RAWKEY|%s|%s  (%s)" % [name, l, c.name])
+			if c is Label and ("[i]" in txt or "[/" in txt or "[b]" in txt or "[color" in txt):
+				print("UIW|BBCODE|%s|Label shows literal tags: %s" % [name, txt.substr(0, 60).replace("\n", " / ")])
+			if "%s" in txt or "%d" in txt or "<null>" in txt or txt == "null":
+				print("UIW|RAWKEY|%s|format leftover: %s" % [name, txt.substr(0, 60).replace("\n", " / ")])
+			if cfg == "en" and not _loc.bilingual and _viet_re.search(txt.to_lower()) and (c is Label or c is Button):
+				print("UIW|VIETTEXT|%s|%s" % [name, txt.substr(0, 70).replace("\n", " / ")])
+		# --- off-screen (unless inside a scroll area)
+		var in_scroll := false
+		var p := c.get_parent()
+		while p and p != scr.get_parent():
+			if p is ScrollContainer:
+				in_scroll = true
+				break
+			p = p.get_parent()
+		if not in_scroll and (c is Label or c is BaseButton or c is RichTextLabel or c is LineEdit):
+			if rect.size.x > 0 and (rect.position.x < -2 or rect.position.y < -2 or rect.end.x > vsize.x + 2 or rect.end.y > vsize.y + 2):
+				if seen_off < 6:
+					print("UIW|OFFSCREEN|%s|%s '%s' rect=%s" % [name, c.name, txt.substr(0, 40).replace("\n", " / "), str(rect)])
+				seen_off += 1
+		# --- text clipped: label with fixed height smaller than its text, or button text wider than the button
+		if c is Label:
+			var lb := c as Label
+			if lb.clip_text or lb.text_overrun_behavior != TextServer.OVERRUN_NO_TRIMMING:
+				if lb.get_minimum_size().x > rect.size.x + 1 and lb.autowrap_mode == TextServer.AUTOWRAP_OFF:
+					pass
+			if lb.autowrap_mode != TextServer.AUTOWRAP_OFF and rect.size.x < 70 and txt.length() > 6 and lb.get_line_count() >= 3:
+				print("UIW|CLIPPED|%s|COLLAPSED label (%dpx wide, %d lines, wraps per character): %s" % [name, rect.size.x, lb.get_line_count(), txt.substr(0, 30)])
+			if lb.autowrap_mode != TextServer.AUTOWRAP_OFF and lb.get_line_count() > lb.get_visible_line_count() and lb.get_visible_line_count() > 0:
+				print("UIW|CLIPPED|%s|Label hides lines %d/%d: %s" % [name, lb.get_visible_line_count(), lb.get_line_count(), txt.substr(0, 40).replace("\n", " / ")])
+		if c is Button and txt != "":
+			var bt := c as Button
+			var f: Font = bt.get_theme_font("font")
+			var fsz := bt.get_theme_font_size("font_size")
+			var w := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz).x
+			var sb := bt.get_theme_stylebox("normal")
+			var avail := rect.size.x - sb.get_minimum_size().x
+			if bt.autowrap_mode == TextServer.AUTOWRAP_OFF and w > avail + 2 and not bt.clip_text and rect.size.x > 0:
+				print("UIW|CLIPPED|%s|Button text %dpx wider than %dpx: %s" % [name, w, avail, txt.substr(0, 40)])
+			elif bt.clip_text and w > avail + 2:
+				print("UIW|CLIPPED|%s|Button text clipped (%dpx>%dpx): %s" % [name, w, avail, txt.substr(0, 40)])
+		# clipped by ancestor with clip_contents that is not a scroll container
+		var ca := _clip_ancestor(c, scr.get_parent())
+		if ca and not (ca is ScrollContainer) and (c is Label or c is BaseButton or c is RichTextLabel):
+			var cr := ca.get_global_rect()
+			if rect.end.y > cr.end.y + 3 or rect.end.x > cr.end.x + 3:
+				if seen_clip < 4:
+					print("UIW|CLIPPED|%s|%s '%s' sticks out of clipping %s" % [name, c.name, txt.substr(0, 30), ca.name])
+				seen_clip += 1
+		# --- touch targets
+		if c is BaseButton and not (c as BaseButton).disabled:
+			var sc := c.get_global_transform().get_scale()
+			var h := rect.size.y
+			if h < SMALL_TARGET - 0.5 and h > 0:
+				print("UIW|SMALLTARGET|%s|%s '%s' %dx%d" % [name, c.name, txt.substr(0, 28).replace("\n", " "), rect.size.x, h])
+			if (c as BaseButton).focus_mode == Control.FOCUS_NONE:
+				print("UIW|NOKEYS|%s|%s '%s' cannot take focus" % [name, c.name, txt.substr(0, 28)])
+			else:
+				focusables.append(c)
+		elif c is LineEdit or c is TextEdit or c is Slider or c is SpinBox or c is OptionButton:
+			if c.focus_mode != Control.FOCUS_NONE:
+				focusables.append(c)
+		elif not (c is BaseButton) and c.mouse_filter == Control.MOUSE_FILTER_STOP and c.focus_mode == Control.FOCUS_NONE:
+			if c.get_signal_connection_list("gui_input").size() > 0 and not (c is ScrollContainer):
+				print("UIW|MOUSEONLY|%s|%s (%s) handles gui_input but is not focusable" % [name, c.name, c.get_class()])
+	# --- focus
+	var fo := root.gui_get_focus_owner()
+	if fo == null and not focusables.is_empty():
+		print("UIW|NOFOCUS|%s|no control focused on open (%d focusable)" % [name, focusables.size()])
+	if focusables.size() > 0:
+		# tab-chain reachability
+		var start: Control = fo if fo else focusables[0]
+		var chain := {}
+		var cur: Control = start
+		var guard := 0
+		while cur and not chain.has(cur) and guard < 600:
+			chain[cur] = true
+			cur = cur.find_next_valid_focus()
+			guard += 1
+		var missing := 0
+		var firstm := ""
+		for f in focusables:
+			if not chain.has(f):
+				missing += 1
+				if firstm == "":
+					firstm = "%s '%s'" % [f.name, _text_of(f).substr(0, 24)]
+		if missing > 0:
+			print("UIW|UNREACHABLE|%s|%d of %d focusables not in Tab chain, e.g. %s" % [name, missing, focusables.size(), firstm])
+		# arrow-key reachability (BFS over 4 directions)
+		var vis := {start: true}
+		var q: Array = [start]
+		while not q.is_empty():
+			var x: Control = q.pop_front()
+			for side in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
+				var nb: Control = x.find_valid_focus_neighbor(side)
+				if nb and not vis.has(nb):
+					vis[nb] = true
+					q.append(nb)
+		var amiss := 0
+		var afirst := ""
+		for f in focusables:
+			if not vis.has(f):
+				amiss += 1
+				if verbose:
+					print("UIW|DETAIL|%s|unreachable by arrows: %s '%s' %s vis=%s" % [name, f.name, _text_of(f).substr(0, 24), str(f.get_global_rect()), str(f.is_visible_in_tree())])
+				if afirst == "":
+					afirst = "%s '%s'" % [f.name, _text_of(f).substr(0, 24)]
+		if amiss > 0:
+			print("UIW|UNREACHABLE|%s|ARROWS: %d of %d focusables unreachable by arrow keys, e.g. %s" % [name, amiss, focusables.size(), afirst])
+
+
+func _find_back(scr: Node) -> Button:
+	var nodes: Array = []
+	_all(scr, nodes)
+	for n in nodes:
+		if n is Button and (n as Button).is_visible_in_tree() and (n as Button).text.begins_with("< "):
+			return n
+	return null
+
+
+func _back_test(name: String, cs: Array) -> void:
+	var route: String = cs[0]
+	if route in ["menu", "run", "story", "results"]:
+		return
+	var b := _find_back(main.current)
+	if b == null:
+		print("UIW|BACK|%s|no '< Back' button found" % name)
+		return
+	var before: String = main.current.get_script().resource_path
+	b.pressed.emit()
+	await _wait(50)
+	var after: String = main.current.get_script().resource_path if is_instance_valid(main.current) else "?"
+	var expect_arg: String = str((cs[1] as Dictionary).get("back", ""))
+	var reached := ""
+	for k in main.SCENES:
+		if main.SCENES[k] == after:
+			reached = k
+	print("UIW|BACKTO|%s|requested_back=%s reached=%s" % [name, expect_arg, reached])
+	if expect_arg != "" and reached != expect_arg:
+		print("UIW|BACK|%s|back arg '%s' ignored: went to '%s'" % [name, expect_arg, reached])
+	main._busy = false
+
+
+func _key(k: Key) -> void:
+	var e := InputEventKey.new()
+	e.keycode = k
+	e.physical_keycode = k
+	e.pressed = true
+	root.push_input(e)
+	var r := InputEventKey.new()
+	r.keycode = k
+	r.physical_keycode = k
+	r.pressed = false
+	root.push_input(r)
+
+
+## Real key presses: starting from the first focusable, walk with the arrow keys and with Tab; count distinct controls reached.
+func _walk(name: String) -> void:
+	var nodes: Array = []
+	_all(main.current, nodes)
+	var foc: Array = []
+	for n in nodes:
+		if n is Control and (n as Control).is_visible_in_tree() and (n as Control).focus_mode == Control.FOCUS_ALL:
+			if not (n is BaseButton and (n as BaseButton).disabled):
+				foc.append(n)
+	if foc.is_empty():
+		return
+	(foc[0] as Control).grab_focus()
+	await process_frame
+	for mode in ["tab", "arrows"]:
+		var seen := {}
+		(foc[0] as Control).grab_focus()
+		await process_frame
+		var phases: Array = [[KEY_TAB, 70]] if mode == "tab" else [[KEY_DOWN, 45], [KEY_RIGHT, 45], [KEY_DOWN, 45], [KEY_LEFT, 45], [KEY_DOWN, 45], [KEY_RIGHT, 45], [KEY_UP, 45], [KEY_LEFT, 45]]
+		for ph in phases:
+			for rep in int(ph[1]):
+				_key(ph[0])
+				await process_frame
+				var o := root.gui_get_focus_owner()
+				if o:
+					seen[o] = true
+		var miss := 0
+		for f in foc:
+			if not seen.has(f):
+				miss += 1
+				if verbose:
+					print("UIW|DETAIL|%s|%s never focused: %s '%s' %s" % [name, mode, f.name, _text_of(f).substr(0, 24), str(f.get_global_rect())])
+		print("UIW|WALK|%s|%s: reached %d of %d focusable controls" % [name, mode, seen.size(), foc.size()])

@@ -126,8 +126,12 @@ func _ready() -> void:
 	right.add_child(UI.button(Loc.t("nb_open_album"), func(): Fx.goto("album", {"back": "notebook"}), Vector2(0, 54)))
 
 
-func _go_review() -> void:
-	Fx.goto("review", {"back": "notebook"})
+## Whole review (episode empty) or only one episode's questions.
+func _go_review(episode: String = "") -> void:
+	var a := {"back": "notebook"}
+	if episode != "":
+		a["episode"] = episode
+	Fx.goto("review", a)
 
 
 func _episode_row(r: Dictionary) -> Control:
@@ -221,5 +225,5 @@ func _review_item(r: Dictionary) -> Control:
 	var ep: Dictionary = r["ep"]
 	v.add_child(UI.label(Loc.pick(ep.get("title", "")), 20, UI.RED))
 	v.add_child(UI.label(Loc.t("nb_review_row") % [r["right"], r["answered"]], 17, UI.INK))
-	v.add_child(UI.button(Loc.t("nb_review_go"), _go_review, Vector2(0, 52)))
+	v.add_child(UI.button(Loc.t("nb_review_go"), _go_review.bind(str(ep["id"])), Vector2(0, 52)))
 	return p

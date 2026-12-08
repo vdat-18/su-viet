@@ -50,7 +50,7 @@ func _ready() -> void:
 	vb.add_child(_check(Loc.t("set_ai"), "ai_enabled", func(_v): Tutor.check()))
 	var pr := HBoxContainer.new()
 	pr.add_theme_constant_override("separation", 10)
-	pr.add_child(UI.label(Loc.t("set_proxy"), 20))
+	pr.add_child(UI.label(Loc.t("set_proxy"), 20, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false))
 	var le := LineEdit.new()
 	le.text = str(Save.get_v("proxy_url"))
 	le.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -63,7 +63,7 @@ func _ready() -> void:
 	vb.add_child(pr)
 	var nr := HBoxContainer.new()
 	nr.add_theme_constant_override("separation", 10)
-	nr.add_child(UI.label(Loc.t("set_nick"), 20))
+	nr.add_child(UI.label(Loc.t("set_nick"), 20, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false))
 	var ne := LineEdit.new()
 	ne.text = str(Save.get_v("nickname"))
 	ne.placeholder_text = Loc.t("set_nick_hint")
@@ -71,7 +71,7 @@ func _ready() -> void:
 	ne.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ne.text_changed.connect(func(t): Save.set_v("nickname", t.strip_edges()))
 	nr.add_child(ne)
-	nr.add_child(UI.label(Loc.t("set_class"), 20))
+	nr.add_child(UI.label(Loc.t("set_class"), 20, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false))
 	var ce := LineEdit.new()
 	ce.text = str(Save.get_v("class_code"))
 	ce.placeholder_text = "A1-2026"
