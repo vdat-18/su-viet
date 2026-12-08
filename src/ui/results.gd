@@ -20,7 +20,7 @@ func _ready() -> void:
 	var counted: bool = args.has("quiz_total") and str(args.get("side", "")) != "(demo)" and Data.episode(str(args.get("episode", ""))).size() > 0
 	if counted:
 		counted = PT.record_run(str(args.get("episode", "")), bool(args.get("win", false)), int(args.get("time", 0)))
-	Sfx.music("story")
+	Music.play("win" if win else "lose")
 	var ep := Data.episode(str(args.get("episode", "")))
 	var content := UI.page(self, Loc.t("results_win") if win else Loc.t("results_lose"), "timeline")
 	var hb := HBoxContainer.new()
@@ -95,6 +95,8 @@ func _ready() -> void:
 		if Save.has_codex(c["id"]):
 			cards.append(c)
 	rv.add_child(UI.label("%s: %d/%d" % [Loc.t("codex_unlocked"), cards.size(), (ep.get("codex", []) as Array).size()], 22, UI.GREEN))
+	if args.has("quiz_total"):  # real runs only: one more verbatim card sentence to leave with
+		rv.add_child(preload("res://src/ui/tip_card.gd").make())
 	# classroom: one result code per finished battle of a lesson episode
 	var entry := CL.result_for_run(args) if args.has("quiz_total") else {}
 	if not entry.is_empty():

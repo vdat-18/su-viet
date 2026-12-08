@@ -63,6 +63,8 @@ func _ready() -> void:
 	Sfx.music("story")
 	var kind: String = str(args.get("beats", "intro"))
 	_ep_id = str(args.get("episode", ""))
+	if _ep_id != "":
+		Music.play(Music.mood_for_episode(_ep_id))
 	if kind == "prologue":
 		_beats = Data.guide.get("prologue", [])
 	else:

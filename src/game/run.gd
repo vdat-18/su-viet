@@ -2261,9 +2261,9 @@ func _end_run(win: bool) -> void:
 			stars += 1
 		Save.set_v("wins", int(Save.get_v("wins", 0)) + 1)
 		Save.mark_done(str(ep["id"]), stars)
-		Journal.touch("battle")
 	else:
 		Save.set_v("deaths", int(Save.get_v("deaths", 0)) + 1)
+	Journal.touch("battle")  # a lost battle is still a day of learning
 	Save.set_v("kills", int(Save.get_v("kills", 0)) + kills)
 	bonus = win and side != null and side.has_method("done") and bool(side.done())
 	if bonus:
