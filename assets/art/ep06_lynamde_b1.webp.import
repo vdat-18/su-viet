@@ -17,7 +17,7 @@ dest_files=["res://.godot/imported/ep06_lynamde_b1.webp-f3fe1d428f88527a87a2daae
 
 compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.6
+compress/lossy_quality=0.4
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

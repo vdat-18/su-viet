@@ -17,7 +17,7 @@ dest_files=["res://.godot/imported/ep04_haibatrung_b7.webp-76e8f5408c8d2c6df9c7e
 
 compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.6
+compress/lossy_quality=0.4
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

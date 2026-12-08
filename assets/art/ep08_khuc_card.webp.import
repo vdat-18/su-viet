@@ -17,7 +17,7 @@ dest_files=["res://.godot/imported/ep08_khuc_card.webp-5f7981bc3f4e4e2ce219fe7a4
 
 compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.6
+compress/lossy_quality=0.4
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

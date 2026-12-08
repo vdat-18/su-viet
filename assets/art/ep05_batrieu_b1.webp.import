@@ -17,7 +17,7 @@ dest_files=["res://.godot/imported/ep05_batrieu_b1.webp-d06f52646a04aa1f3c1e107b
 
 compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.6
+compress/lossy_quality=0.4
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
