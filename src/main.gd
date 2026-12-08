@@ -13,6 +13,7 @@ const SCENES := {
 	"teacher": "res://src/ui/teacher.gd",
 	"shop": "res://src/ui/shop.gd",
 	"vocab": "res://src/ui/vocab.gd",
+	"review": "res://src/ui/review.gd",
 }
 
 var ui: Control

@@ -606,5 +606,41 @@
  "set_auto_attack": {
   "vi": "Tự động tấn công (hợp cho bạn nhỏ và điện thoại)",
   "en": "Auto-attack (good for young players and phones)"
+ },
+ "btn_review": {
+  "vi": "Ôn tập (Thi Hương)",
+  "en": "Review quiz"
+ },
+ "review_title": {
+  "vi": "Thi Hương - ôn tập lịch sử",
+  "en": "Village exam - history review"
+ },
+ "review_empty": {
+  "vi": "Em hãy chơi ít nhất một tập trên Dòng thời gian, rồi quay lại đây ôn tập nhé!",
+  "en": "Play at least one episode on the Timeline first, then come back to review!"
+ },
+ "review_q": {
+  "vi": "Câu",
+  "en": "Question"
+ },
+ "review_done": {
+  "vi": "Em trả lời đúng %d/%d câu",
+  "en": "You got %d/%d right"
+ },
+ "review_great": {
+  "vi": "Xuất sắc! Em xứng danh đỗ đầu kỳ thi.",
+  "en": "Excellent! You came top of the exam."
+ },
+ "review_ok": {
+  "vi": "Khá lắm! Những câu sai sẽ được hỏi lại ở lần sau.",
+  "en": "Good! The ones you missed will come back next time."
+ },
+ "review_try": {
+  "vi": "Chưa sao! Em đọc lại Sử Ký rồi thi lại nhé. Câu sai sẽ được hỏi lại.",
+  "en": "No worries! Read the Codex and try again. Missed questions come back."
+ },
+ "review_again": {
+  "vi": "Thi lại",
+  "en": "Try again"
  }
 }

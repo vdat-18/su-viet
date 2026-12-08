@@ -42,9 +42,16 @@ func _ready() -> void:
 	left.add_child(UI.button(Loc.t("btn_timeline"), func(): Fx.goto("timeline")))
 	left.add_child(UI.button(Loc.t("btn_tutor"), func(): Fx.goto("tutor", {"back": "menu"})))
 	left.add_child(UI.button(Loc.t("btn_codex"), func(): Fx.goto("codex", {"back": "menu"})))
+	left.add_child(UI.button(Loc.t("btn_review"), func(): Fx.goto("review", {"back": "menu"})))
 	left.add_child(UI.button(Loc.t("btn_vocab"), func(): Fx.goto("vocab", {"back": "menu"})))
-	left.add_child(UI.button(Loc.t("btn_settings"), func(): Fx.goto("settings", {"back": "menu"})))
-	left.add_child(UI.button(Loc.t("btn_teacher"), func(): Fx.goto("teacher")))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	var bs := UI.button(Loc.t("btn_settings"), func(): Fx.goto("settings", {"back": "menu"}))
+	var bt := UI.button(Loc.t("btn_teacher"), func(): Fx.goto("teacher"))
+	for b in [bs, bt]:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(b)
+	left.add_child(row)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	root.add_child(spacer)
@@ -67,7 +74,7 @@ func _ready() -> void:
 	foot.add_theme_constant_override("outline_size", 6)
 	foot.custom_minimum_size = Vector2(300, 0)
 	right.add_child(foot)
-	var ver := UI.label("v0.1 - Godot 4.7", 14, UI.PAPER)
+	var ver := UI.label("v0.2 - Godot 4.7", 14, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
 	ver.position = Vector2(20, 690)
 	add_child(ver)
 
