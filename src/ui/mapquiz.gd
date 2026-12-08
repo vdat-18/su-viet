@@ -41,7 +41,7 @@ func _ready() -> void:
 	_content = UI.page(self, Loc.t("mq_title"), str(args.get("back", "menu")))
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 12)
+	_body.add_theme_constant_override("separation", 8)
 	_content.add_child(_body)
 	_seed = int(args.get("seed", Time.get_ticks_usec()))
 	_n = int(args.get("n", 10))
@@ -72,7 +72,7 @@ func show_picker() -> void:
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 12)
-	grid.add_theme_constant_override("v_separation", 12)
+	grid.add_theme_constant_override("v_separation", 8)
 	_body.add_child(grid)
 	var first := UI.button(Loc.t("mq_all_eras") % all, func(): start(""), Vector2(0, 56))
 	first.size_flags_horizontal = Control.SIZE_EXPAND_FILL
