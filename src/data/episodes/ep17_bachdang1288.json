@@ -22,11 +22,11 @@
   "en": "Lure the Yuan ships over the stakes and capture Admiral Omar!"
  },
  "art": {
-  "bg": "ep17_bachdang1288_bg",
+  "bg": "bg_arena",
   "card": "ep17_bachdang1288_card"
  },
  "mode": {
-  "type": "waves",
+  "type": "tide_stakes",
   "terrain": "water",
   "objective": "boss",
   "modifier": "none",
@@ -58,7 +58,8 @@
     "light": 2,
     "heavy": 1
    }
-  }
+  },
+  "cycles": 3
  },
  "intro": [
   {
@@ -194,16 +195,16 @@
  ],
  "tips": [
   {
+   "vi": "Cắm cọc lúc nước kiệt. Khi triều lên, nhử thuyền lớn đi qua bãi cọc rồi chờ nước rút.",
+   "en": "Plant stakes at low tide. At high tide lure the big ships over them, then wait for the ebb."
+  },
+  {
    "vi": "Dùng thuyền nhẹ nhử thuyền lớn đi qua bãi cọc, đừng đối đầu trực diện khi triều lên.",
    "en": "Use light boats to lure the big ships over the stakes; do not fight head-on at high tide."
   },
   {
    "vi": "Cung thủ địch bắn rát. Hãy hạ chúng trước khi tập trung vào thuyền lớn.",
    "en": "Enemy archers fire hard. Take them out before focusing on the big ships."
-  },
-  {
-   "vi": "Khi Ô Mã Nhi xuất hiện, hạ hộ vệ trước rồi mới vây thuyền của ông ta.",
-   "en": "When Omar appears, defeat his escort first and then surround his ship."
   }
  ],
  "barks": {
@@ -289,6 +290,18 @@
     "en": "Omar is taken prisoner. The chronicles say he was captured and presented to the retired king."
    },
    "codex": "c17_battle"
+  },
+  "first_stake": {
+   "tip": {
+    "vi": "Năm 1288, Hưng Đạo Vương cho cắm cọc từ trước và phủ cỏ che đi. Em cũng hãy cắm cọc lúc nước kiệt.",
+    "en": "In 1288 Prince Hung Dao had stakes planted beforehand and covered with grass. Plant yours at low tide too."
+   }
+  },
+  "first_stuck": {
+   "tip": {
+    "vi": "Nước rút, thuyền giặc mắc cọc! Đây là kế Ngô Quyền đã dùng trên chính dòng sông này 350 năm trước.",
+    "en": "The tide falls and the ships snag! Ngo Quyen used this trick on the same river 350 years earlier."
+   }
   }
  },
  "codex": [
