@@ -11,3 +11,4 @@
 - Sửa `run_tests.sh`: trước đây chỉ bộ test cuối quyết định đạt/hỏng; nay chạy mọi file trong `tests/`.
 - Sửa `build_web.sh` luôn báo lỗi do chép nhầm `web_shell.html` vào trang công khai.
 - "Chọn bài" ở menu mở màn Hành trình; danh sách cũ ở nút "Danh sách & tuỳ chọn".
+- Gamepad/bàn phím: trống đồng nghe lại bằng R/Y; màn chào giữ nguyên ô đang chọn.

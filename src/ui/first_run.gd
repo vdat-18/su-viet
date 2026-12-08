@@ -14,7 +14,9 @@ func _ready() -> void:
 
 
 func _build() -> void:
+	var held := -1  # which button had the focus, so a choice does not throw it back to the top
 	if _root:
+		held = _root.find_children("*", "Button", true, false).find(get_viewport().gui_get_focus_owner())
 		_root.queue_free()
 	_root = Control.new()
 	UI.full(_root)
@@ -68,6 +70,17 @@ func _build() -> void:
 	skip.custom_minimum_size.x = 160
 	foot.add_child(skip)
 	UI.add_keynav(_root)
+	if held >= 0:
+		_refocus.call_deferred(held)
+
+
+func _refocus(i: int) -> void:
+	await get_tree().process_frame  # after keynav has given its own first focus
+	if not is_inside_tree():
+		return
+	var all := _root.find_children("*", "Button", true, false)
+	if i < all.size():
+		(all[i] as Button).grab_focus()
 
 
 ## A heading plus a row of big choice buttons; the chosen one gets a tick and the vermilion face.

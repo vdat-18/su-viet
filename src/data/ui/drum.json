@@ -1,7 +1,7 @@
 {
  "dr_title": {"vi": "Trống đồng", "en": "Bronze drum"},
  "dr_intro": {"vi": "Nghe và nhìn nhịp trống, rồi gõ lại đúng thứ tự. Gõ sai thì được nghe lại, không bị thua.", "en": "Listen and watch the drum pattern, then tap it back in the same order. A wrong tap just plays it again: you cannot lose."},
- "dr_keys": {"vi": "Chạm vào mặt gõ, hoặc dùng phím 1-4 hay phím mũi tên.", "en": "Tap a pad, or use keys 1-4 or the arrow keys."},
+ "dr_keys": {"vi": "Chạm vào mặt gõ, hoặc dùng phím 1-4 hay phím mũi tên. Phím R (tay cầm: Y) để nghe lại.", "en": "Tap a pad, or use keys 1-4 or the arrow keys. Press R (gamepad Y) to hear it again."},
  "dr_note": {"vi": "Tiếng trống do máy tạo ra, không phải tiếng trống đồng thật.", "en": "The drum sounds are made by the computer. They are not recordings of real bronze drums."},
  "dr_start": {"vi": "Bắt đầu", "en": "Start"},
  "dr_restart": {"vi": "Chơi từ đầu", "en": "Start over"},

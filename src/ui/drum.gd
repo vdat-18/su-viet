@@ -343,6 +343,12 @@ func _input(event: InputEvent) -> void:
 		return
 	if not event.is_pressed():
 		return
+	# R / gamepad Y = hear it again (the arrows belong to the pads once a game is on)
+	var again: bool = (event is InputEventKey and event.keycode == KEY_R and not event.echo) 		or (event is InputEventJoypadButton and event.button_index == JOY_BUTTON_Y)
+	if again and not _replay_btn.disabled:
+		get_viewport().set_input_as_handled()
+		replay()
+		return
 	var pad := -1
 	if event is InputEventKey:
 		var code := (event as InputEventKey).keycode
