@@ -143,6 +143,9 @@ func open(run_node) -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_build()
 	_select(choice)
+	# build the battle music here, one loop per frame, while this still screen is up (each loop costs
+	# 80-100 ms to synthesise; doing it after "Start" made the first seconds of the battle stutter)
+	Music.prewarm([Music.mood_for_episode(str(run.ep.get("id", ""))), "boss", "win", "lose"])
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--brief="):
 			get_tree().create_timer(1.2).timeout.connect(_auto_pick.bind(a.substr(8)))
