@@ -26,6 +26,8 @@
  "people_art": {"vi": "Tranh minh họa của tập, không phải chân dung.", "en": "Episode illustration, not a portrait."},
  "mg_title": {"vi": "Trò chơi nhỏ", "en": "Mini games"},
  "mg_who": {"vi": "Ai là ai?", "en": "Who is who?"},
+ "mg_colour_help": {"vi": "Chạm vào tranh để tô màu.", "en": "Tap the picture to colour it."},
+ "mg_sticker_help": {"vi": "Chơi để nhận nhãn, rồi dán lên tranh.", "en": "Play to earn stickers, then place them."},
  "mg_who_help": {"vi": "Đọc việc làm, chọn đúng người.", "en": "Read the deed, pick the person."},
  "mg_place": {"vi": "Địa danh trên bản đồ", "en": "Places on the map"},
  "mg_place_help": {"vi": "Chạm đúng chỗ trên bản đồ.", "en": "Tap the right spot on the map."},

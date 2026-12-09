@@ -23,3 +23,4 @@
 - Đã đăng GitHub Pages. Thử trên trình duyệt thật, sửa: ký hiệu thành ô vuông (thêm phông dự phòng), giọng đọc không tải được (gzip).
 - Tính năng mới: "Chơi gì cũng được", Sổ nhãn dán, Tô màu (5 tranh).
 - Web công khai không còn gọi tới 127.0.0.1 (trợ lý AI cục bộ).
+- "Trò chơi nhỏ" nay có đủ 9 trò (thêm ghép tranh, tìm điểm khác, trống, lật thẻ, tô màu, nhãn dán).

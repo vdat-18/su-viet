@@ -5,6 +5,12 @@ extends Control
 
 const Map := preload("res://src/ui/vnmap.gd")
 const PEOPLE := "res://src/data/people.json"
+## Games on their own screens, offered next to the three here: [route, name key, help key].
+const MORE_GAMES := [
+	["jigsaw", "sp_n_jigsaw", "sp_d_jigsaw"], ["spotdiff", "sp_n_spotdiff", "sp_d_spotdiff"],
+	["drum", "sp_n_drum", "sp_d_drum"], ["memory", "sp_n_memory", "sp_d_memory"],
+	["colouring", "tm_title", "mg_colour_help"], ["stickers", "sk_title", "mg_sticker_help"],
+]
 const ROUNDS := {"who": 6, "place": 6, "tf": 8}
 const SWIPE := 120.0
 const PLACE_GAP := 2.0  # degrees between offered places, so their markers do not crowd
@@ -42,7 +48,7 @@ func _open(game: String) -> void:
 	_right = 0
 	_items = _make_items()
 	var top := HBoxContainer.new()
-	top.add_child(UI.button(Map.s("mg_other"), func(): _open(""), Vector2(220, 48)))
+	top.add_child(UI.button(Map.s("mg_other"), func(): _open(""), Vector2(220, 56)))
 	_content.add_child(top)
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -54,11 +60,33 @@ func _open(game: String) -> void:
 
 
 func _chooser() -> void:
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 16)
+	grid.add_theme_constant_override("v_separation", 12)
+	var scroll := ScrollContainer.new()  # small screens and large text
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(grid)
+	_content.add_child(scroll)
 	for g: String in ROUNDS:
-		var b := UI.button(Map.s("mg_" + g), func(): _open(g), Vector2(640, 96))
-		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		_content.add_child(b)
-		_content.add_child(UI.label(Map.s("mg_" + g + "_help"), 20, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
+		_tile(grid, Map.s("mg_" + g), Map.s("mg_" + g + "_help"), func(): _open(g))
+	for it: Array in MORE_GAMES:
+		var route: String = it[0]
+		_tile(grid, Loc.t(it[1]), Loc.t(it[2]), func(): Fx.goto(route, {"back": "minigames"}))
+
+
+func _tile(grid: GridContainer, title: String, help: String, go: Callable) -> void:
+	var box := VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var b := UI.button(title, go, Vector2(0, 96))
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(b)
+	box.add_child(UI.label(help, 18, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
+	grid.add_child(box)
 
 
 ## Entries from episodes the player has reached; all entries while there are too few of those.
