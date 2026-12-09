@@ -1,5 +1,5 @@
 extends Control
-## Hub for everything beyond "play". Six big cards first; the rest stays folded so a child is not
+## Hub for everything beyond "play". Eight big cards first; the rest stays folded so a child is not
 ## faced with a wall of buttons. Worksheets and printable tests live in the teacher area.
 
 var args: Dictionary = {}
@@ -8,12 +8,12 @@ var args: Dictionary = {}
 static var _open := false
 
 const MAIN := [
-	["btn_codex", "codex", "hub_d_codex"], ["btn_review", "review", "hub_d_review"], ["ls_title", "listen", "hub_d_listen"],
-	["explore_games_btn", "minigames", "hub_d_games"], ["hub_album", "album", "hub_d_album"], ["explore_map_btn", "vnmap", "hub_d_map"],
+	["btn_codex", "codex", "hub_d_codex"], ["btn_review", "review", "hub_d_review"], ["ls_title", "listen", "hub_d_listen"], ["ks_title", "kidstory", "hub_d_kidstory"],
+	["explore_games_btn", "minigames", "hub_d_games"], ["hub_album", "album", "hub_d_album"], ["explore_map_btn", "vnmap", "hub_d_map"], ["gr_title", "grade", "hub_d_grade"],
 ]
 const MORE := [
-	["hub_learn", [["gr_title", "grade"], ["btn_tutor", "tutor"], ["nb_btn", "notebook"], ["jn_btn", "journal"], ["qs_title", "quests"], ["btn_vocab", "vocab"], ["gl_title", "glossary"], ["dyn_title", "dynasties"], ["tc_title", "tactics_codex"], ["fl_title", "flashcards"]]],
-	["hub_play", [["ks_title", "kidstory"], ["daily_btn", "daily"], ["jg_title", "jigsaw"], ["sd_title", "spotdiff"], ["dr_title", "drum"], ["sk_title", "stickers"], ["tm_title", "colouring"], ["g2_title", "minigames2"], ["btn_order", "order"], ["pq_title", "picquiz"], ["fc_title", "factcheck"], ["so_title", "sorter"], ["cw_title", "crossword"], ["wh_title", "whoami"], ["mm_title", "memory"], ["bz_title", "blitz"], ["cr_title", "crossroads"], ["duel_title", "duel"], ["cq_title", "classquiz"], ["hub_endless", "endless"]]],
+	["hub_learn", [["btn_tutor", "tutor"], ["nb_btn", "notebook"], ["jn_btn", "journal"], ["qs_title", "quests"], ["btn_vocab", "vocab"], ["gl_title", "glossary"], ["dyn_title", "dynasties"], ["tc_title", "tactics_codex"], ["fl_title", "flashcards"]]],
+	["hub_play", [["daily_btn", "daily"], ["jg_title", "jigsaw"], ["sd_title", "spotdiff"], ["dr_title", "drum"], ["sk_title", "stickers"], ["tm_title", "colouring"], ["g2_title", "minigames2"], ["btn_order", "order"], ["pq_title", "picquiz"], ["fc_title", "factcheck"], ["so_title", "sorter"], ["cw_title", "crossword"], ["wh_title", "whoami"], ["mm_title", "memory"], ["bz_title", "blitz"], ["cr_title", "crossroads"], ["duel_title", "duel"], ["cq_title", "classquiz"], ["hub_endless", "endless"]]],
 	["hub_discover", [["sl_title", "storyline"], ["jr_title", "journey"], ["gallery_btn", "gallery"], ["explore_people_btn", "people"], ["yl_title", "yearline"], ["td_title", "today"], ["cmp_title", "compare"], ["st_title", "stats"], ["cert_title", "certificate"]]],
 	["hub_adults", [["cl_join_btn", "classroom"], ["btn_teacher", "teacher"]]],
 ]
@@ -31,13 +31,14 @@ func _ready() -> void:
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_theme_constant_override("separation", 18)
 	scroll.add_child(col)
-	var main := _grid(col, 3, 24, 22)
+	var main := _grid(col, 4, 18, 22)
 	for it in MAIN:
 		var cell := VBoxContainer.new()
 		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cell.add_theme_constant_override("separation", 8)
 		var b := _go(it[0], it[1], 128)
-		b.add_theme_font_size_override("font_size", UI.fs(27))
+		b.add_theme_font_size_override("font_size", UI.fs(25))
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		cell.add_child(b)
 		cell.add_child(UI.label(Loc.t(it[2]), 18, UI.INK))
 		main.add_child(cell)

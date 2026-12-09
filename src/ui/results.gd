@@ -59,6 +59,10 @@ func _ready() -> void:
 	var rp := PanelContainer.new()
 	rp.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	right.add_child(rp)
+	if win:  # under the scrolling recap, so the link to the next lesson is seen without scrolling
+		var teaser := UI.label(Loc.t("sl_next") + ": " + StoryBridge.next(str(ep.get("id", ""))), 20, UI.INDIGO)
+		teaser.custom_minimum_size = Vector2(640, 0)
+		right.add_child(UI.panel(teaser))
 	var sc := ScrollContainer.new()
 	rp.add_child(sc)
 	var rv := VBoxContainer.new()
@@ -86,11 +90,6 @@ func _ready() -> void:
 		var rt := UI.rich("• " + Loc.both(r), 21)
 		rt.custom_minimum_size = Vector2(640, 0)
 		rv.add_child(rt)
-	if win:
-		rv.add_child(UI.label(Loc.t("sl_next"), 24, UI.INDIGO))
-		var teaser := UI.label(StoryBridge.next(str(ep.get("id", ""))), 21)
-		teaser.custom_minimum_size = Vector2(640, 0)
-		rv.add_child(teaser)
 	if not win:
 		rv.add_child(UI.label(Loc.t("tips_title"), 24, UI.INDIGO))
 		for tip in ep.get("tips", []):

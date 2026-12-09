@@ -30,3 +30,4 @@
 - Chỉnh riêng mobile/web/app (core/platform.gd); build Windows được, Android còn thiếu SDK.
 - Mới: Học theo lớp, Truyện tranh cho bé, Nhiệm vụ tuần; web chơi được offline và nhắc xoay ngang.
 - Tối ưu vẽ trong trận (gộp bóng, chấm, mũi tên; HUD cập nhật thưa hơn). Chưa kiểm bằng mắt.
+- "Chuyện tiếp theo" hiện ngay ở màn thắng; Truyện tranh cho bé và Học theo lớp lên trang Khám phá.
