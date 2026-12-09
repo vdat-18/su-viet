@@ -1,6 +1,7 @@
 extends Control
 ## Title screen.
 
+const Features := preload("res://src/core/features.gd")
 const Platform := preload("res://src/core/platform.gd")
 const CL := preload("res://src/ui/classroom.gd")
 const Today := preload("res://src/core/today.gd")
@@ -96,7 +97,7 @@ func _ready() -> void:
 		lang_row.add_child(b)
 	lang_row.add_child(UI.button(Loc.t("sr_btn"), func(): Fx.goto("search", {"back": "menu"}), Vector2(110, 56)))
 	right.add_child(lang_row)
-	if Save.in_class():  # a pupil who joined a lesson still gets a way back to it
+	if Features.SCHOOL and Save.in_class():  # a pupil who joined a lesson still gets a way back to it
 		right.add_child(UI.button("%s: %s" % [Loc.t("cl_class_btn"), Save.get_v("class_lesson", "")], func(): Fx.goto("classroom", {"mode": "class"}), Vector2(330, 56)))
 	if DisplayServer.get_name() != "headless":
 		if Platform.can_fullscreen():

@@ -93,15 +93,34 @@ def link(href, label, cls=""):
     return '<a href="%s" data-in%s>%s</a>' % (href, c, label)
 
 
+# Teacher guide and worksheets are still built but not linked (see src/core/features.gd).
+SCHOOL = False
+
+SCHOOL_SECTION = """<section id="giao-vien">
+<h2>{th}</h2>
+<div class="box teacher-box">
+<p>{t1}</p>
+<ul>
+<li>{t2}</li>
+<li>{t3}</li>
+<li>{t4}</li>
+</ul>
+<p>{tlinks}</p>
+</div>
+</section>
+"""
+
+
 def page(title, body, depth=0, desc=""):
     """Full HTML page. depth = folder depth below the site root, for relative links."""
     up = "../" * depth
     nav = " ".join([
         link(up + "index.html", bi("Trang chủ", "Home")),
         link(up + "play/index.html", bi("Chơi", "Play")),
+    ] + ([
         link(up + "teacher.html", bi("Giáo viên", "Teachers")),
         link(up + "worksheets/index.html", bi("Phiếu bài tập", "Worksheets")),
-    ])
+    ] if SCHOOL else []))
     foot = " ".join([
         link(up + "privacy.html", bi("Quyền riêng tư", "Privacy")),
         link(up + "credits.html", bi("Ghi công và giấy phép", "Credits and licenses")),
@@ -316,7 +335,7 @@ def build_index(episodes):
                 '<li>%s<div class="t"><div class="y">%s</div><div class="n">%s</div>%s'
                 '<div class="ws">%s</div></div></li>' % (
                     img, bi_text(ep["year"]), bi_text(ep["title"]), draft,
-                    link("worksheets/%s.html" % ep["id"], bi("Phiếu bài tập", "Worksheet"))))
+                    link("worksheets/%s.html" % ep["id"], bi("Phiếu bài tập", "Worksheet")) if SCHOOL else ""))
         ep_html.append("</ul>")
 
     body = """
@@ -336,28 +355,16 @@ def build_index(episodes):
 <div class="box"><h3>{f3h}</h3><p>{f3}</p></div>
 </section>
 
-<section id="giao-vien">
-<h2>{th}</h2>
-<div class="box teacher-box">
-<p>{t1}</p>
-<ul>
-<li>{t2}</li>
-<li>{t3}</li>
-<li>{t4}</li>
-</ul>
-<p>{tlinks}</p>
-</div>
-<div class="box warn"><p>{ai}</p></div>
-</section>
-
+{school}
+<section><div class="box warn"><p>{ai}</p></div></section>
 <section id="cac-tap">
 <h2>{eh}</h2>
 {eps}
 </section>
 """.format(
-        tag=bi("Game hành động miễn phí về lịch sử Việt Nam, cho học sinh từ 8 đến 14 tuổi. "
+        tag=bi("Game hành động miễn phí về lịch sử Việt Nam, cho mọi người muốn tìm hiểu lịch sử nước nhà. "
                "Có tiếng Việt và tiếng Anh. Đi qua %d tập, từ thời Hùng Vương đến thời Đổi Mới." % n,
-               "A free action game about Vietnamese history for pupils aged 8 to 14, in Vietnamese and English. "
+               "A free action game about Vietnamese history for anyone curious about it, in Vietnamese and English. "
                "%d episodes, from the Hùng kings to Đổi Mới." % n),
         play=bi("▶ Chơi ngay", "▶ Play now"),
         play_note=bi("Chơi trên trình duyệt máy tính hoặc máy tính bảng. Không cần cài đặt, không cần tài khoản. "
@@ -373,25 +380,27 @@ def build_index(episodes):
         f3h=bi("Câu hỏi và từ vựng", "Quiz and vocabulary"),
         f3=bi("Trả lời câu hỏi giữa các đợt quân, ôn tập, xếp dòng thời gian và học từ vựng tiếng Anh.",
               "Answer questions between waves, review, put events in order and learn English words."),
-        th=bi("Dành cho giáo viên", "For teachers"),
-        t1=bi("Game được làm để dùng trong lớp học và hoàn toàn miễn phí. Chế độ lớp học không cần tài khoản.",
-              "The game is made for classrooms and is completely free. Classroom mode needs no accounts."),
-        t2=bi("<b>Mã bài và mã kết quả:</b> thầy cô chọn tập và tạo mã bài; học sinh vào lớp bằng biệt danh; "
-              "chơi xong, học sinh đưa mã kết quả để thầy cô xem tổng kết cả lớp. Không cần tài khoản.",
-              "<b>Lesson and result codes:</b> pick episodes and make a lesson code; pupils join with a nickname; "
-              "afterwards they hand in a result code and you see a class summary. No accounts."),
-        t3=bi("<b>Phiếu bài tập A4</b> cho từng tập, có đáp án ở trang riêng.",
-              "<b>Printable A4 worksheets</b> for every episode, with the answer key on a separate page."),
-        t4=bi("<b>Quyền riêng tư:</b> không tài khoản, dữ liệu không rời khỏi máy, chỉ dùng biệt danh.",
-              "<b>Privacy:</b> no accounts, no data leaves the device, nicknames only."),
-        tlinks=" · ".join([
-            link("teacher.html", bi("Hướng dẫn giáo viên", "Teacher guide"), "btn"),
-            link("worksheets/index.html", bi("Phiếu bài tập", "Worksheets"), "btn"),
-            link("privacy.html", bi("Quyền riêng tư", "Privacy"), "btn"),
-        ]),
+        school=SCHOOL_SECTION.format(
+            th=bi("Dành cho giáo viên", "For teachers"),
+            t1=bi("Game được làm để dùng trong lớp học và hoàn toàn miễn phí. Chế độ lớp học không cần tài khoản.",
+                  "The game is made for classrooms and is completely free. Classroom mode needs no accounts."),
+            t2=bi("<b>Mã bài và mã kết quả:</b> thầy cô chọn tập và tạo mã bài; học sinh vào lớp bằng biệt danh; "
+                  "chơi xong, học sinh đưa mã kết quả để thầy cô xem tổng kết cả lớp. Không cần tài khoản.",
+                  "<b>Lesson and result codes:</b> pick episodes and make a lesson code; pupils join with a nickname; "
+                  "afterwards they hand in a result code and you see a class summary. No accounts."),
+            t3=bi("<b>Phiếu bài tập A4</b> cho từng tập, có đáp án ở trang riêng.",
+                  "<b>Printable A4 worksheets</b> for every episode, with the answer key on a separate page."),
+            t4=bi("<b>Quyền riêng tư:</b> không tài khoản, dữ liệu không rời khỏi máy, chỉ dùng biệt danh.",
+                  "<b>Privacy:</b> no accounts, no data leaves the device, nicknames only."),
+            tlinks=" · ".join([
+                link("teacher.html", bi("Hướng dẫn giáo viên", "Teacher guide"), "btn"),
+                link("worksheets/index.html", bi("Phiếu bài tập", "Worksheets"), "btn"),
+                link("privacy.html", bi("Quyền riêng tư", "Privacy"), "btn"),
+            ]),
+        ) if SCHOOL else "",
         ai=bi("<b>Lưu ý:</b> truyện, thẻ Sử Ký và câu hỏi do AI soạn thảo từ các nguồn tra cứu và chưa được "
               "nhà sử học duyệt. Các tập ghi \"Bản nháp AI\" càng cần kiểm tra. Màn chơi là trò chơi đã đơn giản hóa. "
-              "Thầy cô hãy đối chiếu với sách giáo khoa trước khi dạy.",
+              "Hãy đối chiếu với sách giáo khoa và tài liệu tin cậy.",
               "<b>Note:</b> the stories, cards and quiz questions were drafted by AI from reference sources and have "
               "not yet been reviewed by a historian. Episodes tagged \"AI draft\" especially need checking. "
               "Battles are simplified game mechanics. Please check against your textbook before teaching."),

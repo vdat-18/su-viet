@@ -4,17 +4,20 @@ extends Control
 
 var args: Dictionary = {}
 
+const Features := preload("res://src/core/features.gd")
+const SCHOOL_ROUTES := ["grade", "classroom", "teacher", "classquiz"]
+
 ## Remembered while the game runs, so coming back from an extra activity keeps the list open.
 static var _open := false
 
 const MAIN := [
 	["btn_codex", "codex", "hub_d_codex"], ["btn_review", "review", "hub_d_review"], ["ls_title", "listen", "hub_d_listen"], ["ks_title", "kidstory", "hub_d_kidstory"],
-	["explore_games_btn", "minigames", "hub_d_games"], ["hub_album", "album", "hub_d_album"], ["explore_map_btn", "vnmap", "hub_d_map"], ["gr_title", "grade", "hub_d_grade"],
+	["explore_games_btn", "minigames", "hub_d_games"], ["hub_album", "album", "hub_d_album"], ["explore_map_btn", "vnmap", "hub_d_map"], ["sl_title", "storyline", "hub_d_story"],
 ]
 const MORE := [
 	["hub_learn", [["btn_tutor", "tutor"], ["nb_btn", "notebook"], ["jn_btn", "journal"], ["qs_title", "quests"], ["btn_vocab", "vocab"], ["gl_title", "glossary"], ["dyn_title", "dynasties"], ["tc_title", "tactics_codex"], ["fl_title", "flashcards"]]],
 	["hub_play", [["daily_btn", "daily"], ["jg_title", "jigsaw"], ["sd_title", "spotdiff"], ["dr_title", "drum"], ["sk_title", "stickers"], ["tm_title", "colouring"], ["g2_title", "minigames2"], ["btn_order", "order"], ["pq_title", "picquiz"], ["fc_title", "factcheck"], ["so_title", "sorter"], ["cw_title", "crossword"], ["wh_title", "whoami"], ["mm_title", "memory"], ["bz_title", "blitz"], ["cr_title", "crossroads"], ["duel_title", "duel"], ["cq_title", "classquiz"], ["hub_endless", "endless"]]],
-	["hub_discover", [["sl_title", "storyline"], ["jr_title", "journey"], ["gallery_btn", "gallery"], ["explore_people_btn", "people"], ["yl_title", "yearline"], ["td_title", "today"], ["cmp_title", "compare"], ["st_title", "stats"], ["cert_title", "certificate"]]],
+	["hub_discover", [["jr_title", "journey"], ["gallery_btn", "gallery"], ["explore_people_btn", "people"], ["yl_title", "yearline"], ["td_title", "today"], ["cmp_title", "compare"], ["st_title", "stats"], ["cert_title", "certificate"]]],
 	["hub_adults", [["cl_join_btn", "classroom"], ["btn_teacher", "teacher"]]],
 ]
 
@@ -45,9 +48,12 @@ func _ready() -> void:
 	var more := VBoxContainer.new()
 	more.add_theme_constant_override("separation", 8)
 	for sec in MORE:
+		var items: Array = sec[1].filter(func(it: Array) -> bool: return Features.SCHOOL or not SCHOOL_ROUTES.has(it[1]))
+		if items.is_empty():
+			continue
 		more.add_child(UI.label(Loc.t(sec[0]), 24, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false))
 		var grid := _grid(more, 4, 12, 10)
-		for it in sec[1]:
+		for it in items:
 			grid.add_child(_go(it[0], it[1], 60))
 	var toggle := UI.button("", func(): pass, Vector2(320, 60))
 	toggle.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
