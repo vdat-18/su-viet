@@ -1,0 +1,40 @@
+{
+ "_note": "AI draft, check: true. Game numbers (cells, ticks, stakes, points) are game numbers, not history. Facts match ep11_bachdang938.json and ep17_bachdang1288.json.",
+ "levels": [
+  {"id": "l1", "lanes": 3, "low": 45, "goal": 5, "limit": 3, "hand": 6, "refill": 3, "cap": 8, "ghost": true,
+   "name": {"vi": "Dòng sông Bạch Đằng", "en": "The Bach Dang River"},
+   "waves": [["n", "n"], ["n", "n"], ["n", "n"], ["n", "n"]],
+   "facts": [
+    {"vi": "Năm 938, Ngô Quyền đánh tan quân Nam Hán trên sông Bạch Đằng. Ông cho đóng cọc nhọn, bịt sắt, giấu dưới nước lúc triều dâng.", "en": "In 938 Ngo Quyen destroyed the Southern Han fleet on the Bach Dang River. He had sharp, iron-tipped stakes planted that hid under the water at high tide."},
+    {"vi": "Thuyền giặc đuổi theo thuyền nhẹ của ta vào cửa sông. Khi nước rút, cọc lộ ra và thuyền lớn bị mắc kẹt.", "en": "The enemy ships chased our light boats into the river mouth. As the water fell, the stakes showed and the big ships were trapped."}
+   ]},
+  {"id": "l2", "lanes": 3, "low": 40, "goal": 6, "limit": 2, "hand": 5, "refill": 3, "cap": 7, "ghost": true,
+   "name": {"vi": "Chờ thuyền chậm", "en": "Wait for the slow ones"},
+   "waves": [["n", "s"], ["n", "s"], ["n", "n", "s"], ["s", "n"], ["n", "s"]],
+   "facts": [
+    {"vi": "Nước triều trên sông Bạch Đằng lên xuống rất mạnh. Ngô Quyền dùng chính con nước làm vũ khí.", "en": "The tide on the Bach Dang River rises and falls with great force. Ngo Quyen used the tide itself as a weapon."},
+    {"vi": "Quân ta nhử thuyền giặc đi qua bãi cọc lúc triều lên, rồi đánh khi triều rút.", "en": "Our forces lured the enemy ships over the stakes at high tide, then struck when the tide fell."}
+   ]},
+  {"id": "l3", "lanes": 3, "low": 36, "goal": 7, "limit": 2, "hand": 6, "refill": 3, "cap": 8, "ghost": false,
+   "name": {"vi": "Thuyền lớn cần hai cọc", "en": "Big ships need two stakes"},
+   "waves": [["n", "N"], ["s", "N"], ["n", "s", "N"], ["n", "N"], ["s", "n", "N"]],
+   "facts": [
+    {"vi": "Chủ tướng Lưu Hoằng Tháo tử trận. Vua Nam Hán đang đóng quân ở Hải Môn nghe tin con chết liền thu quân về nước.", "en": "Commander Liu Hongcao died in the battle. The Southern Han king, waiting at Hai Mon, heard of his son's death and withdrew his army."},
+    {"vi": "Năm 939, Ngô Quyền xưng vương, đóng đô ở Cổ Loa. Đất nước bước vào thời kỳ độc lập, tự chủ.", "en": "In 939 Ngo Quyen proclaimed himself king and made Co Loa his capital. The country entered an age of independence and self-rule."}
+   ]},
+  {"id": "l4", "lanes": 4, "low": 32, "goal": 10, "limit": 2, "hand": 6, "refill": 3, "cap": 8, "ghost": false,
+   "name": {"vi": "Thuyền nhanh", "en": "Fast ships"},
+   "waves": [["n", "f", "s"], ["f", "n", "N"], ["f", "s", "N"], ["n", "f", "n"], ["f", "N", "s"], ["n", "f"]],
+   "facts": [
+    {"vi": "Đầu năm 1288, tướng Trần Khánh Dư đánh tan đoàn thuyền chở lương của quân Nguyên ở Vân Đồn. Quân Nguyên mất nguồn tiếp tế nên phải rút lui.", "en": "In early 1288 the commander Tran Khanh Du smashed the Yuan supply fleet at Van Don. The Yuan army lost its supplies and had to retreat."},
+    {"vi": "Trần Hưng Đạo biết hạm đội Nguyên sẽ rút theo sông Bạch Đằng, nơi Ngô Quyền từng thắng năm 938.", "en": "Tran Hung Dao knew the Yuan fleet would retreat by the Bach Dang River, where Ngo Quyen had won in 938."}
+   ]},
+  {"id": "l5", "lanes": 4, "low": 28, "goal": 14, "limit": 2, "hand": 7, "refill": 4, "cap": 8, "ghost": false,
+   "name": {"vi": "Đại chiến Bạch Đằng", "en": "The Battle of Bach Dang"},
+   "waves": [["n", "f", "N"], ["s", "f5", "N"], ["f", "n", "S", "N"], ["f5", "N", "n"], ["n", "f", "s"], ["f", "N", "n"], ["n", "f5", "S"]],
+   "facts": [
+    {"vi": "Ngày 9 tháng 4 năm 1288, thuyền Nguyên vướng cọc khi nước rút và bị đánh tan. Ô Mã Nhi bị bắt sống.", "en": "On 9 April 1288 the Yuan ships snagged on the stakes as the water fell and were broken up. Omar was taken prisoner."},
+    {"vi": "Hai trận cách nhau ba trăm năm mươi năm, cùng dùng thủy triều và cọc. Bãi cọc ngày nay được gắn với trận 1288, còn bằng chứng khảo cổ cho năm 938 chưa được xác nhận chắc chắn.", "en": "The two battles were 350 years apart and both used tide and stakes. The stake fields seen today are linked to the 1288 battle; archaeological proof for 938 has not been firmly confirmed."}
+   ]}
+ ]
+}

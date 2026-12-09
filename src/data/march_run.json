@@ -1,0 +1,162 @@
+{
+ "check": true,
+ "note": {"vi": "Bản nháp AI cần giáo viên duyệt. Các chặng đường, sự kiện và con số trong trò chơi là mô phỏng để chơi, không phải lộ trình hay số liệu từng ngày của lịch sử.", "en": "AI draft, needs a teacher's review. The stages, events and numbers in the game are a simulation for play, not the real day-by-day route or figures."},
+ "routes": [
+  {
+   "id": "lamson", "need_wins": 0, "hard": 0.0,
+   "name": {"vi": "Lam Sơn ra Đông Quan", "en": "Lam Son to Dong Quan"},
+   "years": {"vi": "khoảng 1418 - 1427", "en": "about 1418 - 1427"},
+   "blurb": {"vi": "Nghĩa quân Lam Sơn của Lê Lợi tiến ra đồng bằng để giải phóng thành Đông Quan (Thăng Long).", "en": "Le Loi's Lam Son army marches to the plains to free Dong Quan (Thang Long)."},
+   "foe": {"vi": "quân Minh", "en": "the Ming army"},
+   "boss": {"vi": "Vương Thông giữ thành Đông Quan", "en": "Vuong Thong holding Dong Quan"},
+   "nodes": [
+    {"vi": "Lam Sơn", "en": "Lam Son"},
+    {"vi": "Nghệ An", "en": "Nghe An"},
+    {"vi": "Thanh Hóa", "en": "Thanh Hoa"},
+    {"vi": "Đồng bằng sông Hồng", "en": "Red River plain"},
+    {"vi": "Vùng quanh Đông Quan", "en": "Around Dong Quan"},
+    {"vi": "Tốt Động", "en": "Tot Dong"},
+    {"vi": "Chúc Động", "en": "Chuc Dong"},
+    {"vi": "Chi Lăng", "en": "Chi Lang"},
+    {"vi": "Xương Giang", "en": "Xuong Giang"},
+    {"vi": "Đông Quan", "en": "Dong Quan"}
+   ],
+   "history": {"vi": "Khởi nghĩa Lam Sơn do Lê Lợi lãnh đạo bắt đầu năm 1418. Sau các trận Tốt Động - Chúc Động (1426) và Chi Lăng - Xương Giang (1427), quân Minh phải rút về nước; năm 1428 Lê Lợi lên ngôi vua.", "en": "The Lam Son uprising led by Le Loi began in 1418. After the battles of Tot Dong - Chuc Dong (1426) and Chi Lang - Xuong Giang (1427), the Ming army had to withdraw, and Le Loi became king in 1428."}
+  },
+  {
+   "id": "baidang", "need_wins": 1, "hard": 0.5,
+   "name": {"vi": "Từ Ái Châu đến sông Bạch Đằng", "en": "From Ai Chau to the Bach Dang River"},
+   "years": {"vi": "năm 938", "en": "the year 938"},
+   "blurb": {"vi": "Ngô Quyền đưa quân ra Bắc, chuẩn bị bãi cọc ngầm chờ thủy quân Nam Hán.", "en": "Ngo Quyen leads his army north and prepares hidden stakes to wait for the Southern Han fleet."},
+   "foe": {"vi": "quân Nam Hán", "en": "the Southern Han army"},
+   "boss": {"vi": "Hoằng Tháo cùng thủy quân Nam Hán", "en": "Hoang Thao and the Southern Han fleet"},
+   "nodes": [
+    {"vi": "Ái Châu (Thanh Hóa)", "en": "Ai Chau (Thanh Hoa)"},
+    {"vi": "Đường ra Bắc", "en": "The road north"},
+    {"vi": "Vùng Ninh Bình", "en": "Ninh Binh area"},
+    {"vi": "Đồng bằng sông Hồng", "en": "Red River plain"},
+    {"vi": "Đại La", "en": "Dai La"},
+    {"vi": "Rừng lấy gỗ làm cọc", "en": "Forest for stake timber"},
+    {"vi": "Cửa sông Bạch Đằng", "en": "Bach Dang river mouth"},
+    {"vi": "Bãi cọc ngầm", "en": "The hidden stakes"},
+    {"vi": "Chờ nước triều xuống", "en": "Waiting for the tide to ebb"},
+    {"vi": "Sông Bạch Đằng", "en": "Bach Dang River"}
+   ],
+   "history": {"vi": "Năm 938, Ngô Quyền cho cắm cọc nhọn dưới lòng sông Bạch Đằng, đợi nước triều xuống rồi đánh tan thủy quân Nam Hán. Chiến thắng này mở ra thời kỳ độc lập lâu dài sau hơn một nghìn năm Bắc thuộc.", "en": "In 938, Ngo Quyen had sharp stakes planted in the Bach Dang riverbed, waited for the tide to ebb, then crushed the Southern Han fleet. This victory opened a long era of independence after more than a thousand years of Chinese rule."}
+  },
+  {
+   "id": "quangtrung", "need_wins": 2, "hard": 1.0,
+   "name": {"vi": "Phú Xuân ra Thăng Long", "en": "Phu Xuan to Thang Long"},
+   "years": {"vi": "1788 - 1789", "en": "1788 - 1789"},
+   "blurb": {"vi": "Quang Trung - Nguyễn Huệ hành quân thần tốc từ Phú Xuân ra Bắc đánh quân Thanh.", "en": "Quang Trung - Nguyen Hue marches swiftly from Phu Xuan to the north against the Qing army."},
+   "foe": {"vi": "quân Thanh", "en": "the Qing army"},
+   "boss": {"vi": "Tôn Sĩ Nghị ở Thăng Long", "en": "Ton Si Nghi at Thang Long"},
+   "nodes": [
+    {"vi": "Phú Xuân (Huế)", "en": "Phu Xuan (Hue)"},
+    {"vi": "Quảng Bình", "en": "Quang Binh"},
+    {"vi": "Hà Tĩnh", "en": "Ha Tinh"},
+    {"vi": "Nghệ An", "en": "Nghe An"},
+    {"vi": "Thanh Hóa", "en": "Thanh Hoa"},
+    {"vi": "Tam Điệp (Ninh Bình)", "en": "Tam Diep (Ninh Binh)"},
+    {"vi": "Hà Hồi", "en": "Ha Hoi"},
+    {"vi": "Ngọc Hồi", "en": "Ngoc Hoi"},
+    {"vi": "Đống Đa", "en": "Dong Da"},
+    {"vi": "Thăng Long", "en": "Thang Long"}
+   ],
+   "history": {"vi": "Cuối năm 1788, Nguyễn Huệ lên ngôi hoàng đế, lấy hiệu Quang Trung, rồi đem quân ra Bắc. Mùa xuân năm Kỷ Dậu (1789), quân Tây Sơn đánh tan quân Thanh ở Hà Hồi, Ngọc Hồi, Đống Đa và tiến vào Thăng Long.", "en": "At the end of 1788, Nguyen Hue became emperor with the reign name Quang Trung and led his army north. In the spring of the Ky Dau year (1789), the Tay Son army defeated the Qing army at Ha Hoi, Ngoc Hoi and Dong Da, and entered Thang Long."}
+  }
+ ],
+ "relics": [
+  {"id": "drum", "cost": 4, "name": {"vi": "Trống đồng", "en": "Bronze drum"}, "desc": {"vi": "Thắng trận: tinh thần +4 thêm.", "en": "After a won battle: morale +4 extra."}, "fact": {"vi": "Trống đồng Đông Sơn là di vật nổi tiếng, có từ cách đây khoảng 2.500 năm; thường được cho là dùng trong lễ hội và nghi lễ.", "en": "Dong Son bronze drums are famous relics about 2,500 years old, usually thought to have been used at festivals and ceremonies."}},
+  {"id": "nothan", "cost": 4, "legend": true, "name": {"vi": "Nỏ thần", "en": "Magic crossbow"}, "desc": {"vi": "Phục kích: sức mạnh +2.", "en": "Ambush: power +2."}, "fact": {"vi": "Nỏ thần gắn với truyền thuyết An Dương Vương và thành Cổ Loa; đây là truyền thuyết, không phải sử liệu chắc chắn.", "en": "The magic crossbow belongs to the legend of King An Duong Vuong and Co Loa citadel; it is a legend, not firm history."}},
+  {"id": "flag", "cost": 4, "name": {"vi": "Cờ lệnh", "en": "Signal flag"}, "desc": {"vi": "Chọn đúng chiến thuật: thưởng thêm +2.", "en": "Right tactic: +2 more bonus."}, "fact": {"vi": "Quân đội xưa dùng cờ và trống để truyền lệnh trên chiến trường.", "en": "Old armies used flags and drums to pass orders on the battlefield."}},
+  {"id": "hich", "cost": 3, "name": {"vi": "Hịch tướng sĩ", "en": "Call to the officers"}, "desc": {"vi": "Nhận ngay tinh thần +12; thua trận chỉ mất nửa tinh thần.", "en": "Morale +12 at once; a lost battle costs half the morale."}, "fact": {"vi": "Hịch tướng sĩ là bài văn do Trần Hưng Đạo viết (thế kỷ 13) để khích lệ tướng sĩ chống quân Mông - Nguyên.", "en": "The Hich Tuong Si is a text written by Tran Hung Dao (13th century) to inspire his officers against the Mongol - Yuan army."}},
+  {"id": "boat", "cost": 3, "name": {"vi": "Thuyền độc mộc", "en": "Dugout canoe"}, "desc": {"vi": "Sự kiện: mỗi lần mất quân được bớt 4.", "en": "Events: each loss of troops is reduced by 4."}, "fact": {"vi": "Thuyền độc mộc làm từ một thân cây khoét rỗng, được dùng trên sông nước nước ta từ rất lâu.", "en": "A dugout canoe is made from one hollowed tree trunk and has been used on Vietnamese waters for a very long time."}},
+  {"id": "thedong", "cost": 3, "name": {"vi": "Thẻ đồng", "en": "Bronze tally"}, "desc": {"vi": "Ở chợ: mọi bảo vật rẻ hơn 1 lương.", "en": "At markets: every treasure is 1 food cheaper."}, "fact": {"vi": "Thẻ bằng đồng từng được dùng làm tín vật để chứng tỏ thân phận hoặc mệnh lệnh.", "en": "Bronze tallies were used as tokens to prove identity or an order."}},
+  {"id": "banh", "cost": 3, "legend": true, "name": {"vi": "Bánh chưng, bánh giày", "en": "Banh chung and banh giay"}, "desc": {"vi": "Nhận ngay 4 lương; mỗi trạm nghỉ thêm 2 lương.", "en": "4 food at once; each rest stop gives 2 more food."}, "fact": {"vi": "Bánh chưng, bánh giày gắn với truyền thuyết Lang Liêu thời Hùng Vương.", "en": "Banh chung and banh giay belong to the legend of Lang Lieu in the time of the Hung Kings."}},
+  {"id": "coc", "cost": 4, "name": {"vi": "Cọc gỗ nhọn", "en": "Sharp stakes"}, "desc": {"vi": "Giữ thế vững: sức mạnh +2.", "en": "Hold the line: power +2."}, "fact": {"vi": "Cọc gỗ nhọn được cắm dưới lòng sông Bạch Đằng trong các trận năm 938 và năm 1288.", "en": "Sharp wooden stakes were planted in the Bach Dang riverbed in the battles of 938 and 1288."}},
+  {"id": "voi", "cost": 5, "name": {"vi": "Voi chiến", "en": "War elephant"}, "desc": {"vi": "Trận cuối: sức mạnh +3.", "en": "Final battle: power +3."}, "fact": {"vi": "Nhiều triều đại Việt Nam có đội voi chiến.", "en": "Many Vietnamese dynasties kept war elephants."}},
+  {"id": "khien", "cost": 4, "name": {"vi": "Khiên mây", "en": "Rattan shield"}, "desc": {"vi": "Trong trận: mất quân ít hơn khoảng 30%.", "en": "In battle: about 30% fewer troops lost."}, "fact": {"vi": "Lính xưa dùng khiên làm bằng gỗ, mây hoặc da để che đỡ.", "en": "Old soldiers used shields of wood, rattan or hide for cover."}},
+  {"id": "thuocnam", "cost": 3, "name": {"vi": "Thuốc nam", "en": "Herbal medicine"}, "desc": {"vi": "Mỗi trạm nghỉ: quân +8 thêm.", "en": "Each rest stop: troops +8 extra."}, "fact": {"vi": "Thuốc nam là thuốc làm từ cây cỏ trong nước; Tuệ Tĩnh (thế kỷ 14) là thầy thuốc nổi tiếng về thuốc nam.", "en": "Thuoc nam is medicine made from local plants; Tue Tinh (14th century) was a famous healer of it."}},
+  {"id": "binhthu", "cost": 4, "name": {"vi": "Binh thư yếu lược", "en": "Military manual"}, "desc": {"vi": "Mọi trận: sức mạnh +1.", "en": "Every battle: power +1."}, "fact": {"vi": "Binh thư yếu lược là sách dạy việc quân, tương truyền do Trần Hưng Đạo biên soạn.", "en": "The Binh Thu Yeu Luoc is a military manual, traditionally said to be compiled by Tran Hung Dao."}}
+ ],
+ "events": [
+  {"id": "village", "title": {"vi": "Dân làng xin giúp", "en": "Villagers ask for help"},
+   "text": {"vi": "Một làng ven đường mất mùa. Dân xin quân giúp gặt lúa và sửa nhà.", "en": "A roadside village lost its harvest. The people ask the army to help with the rice and the houses."},
+   "options": [
+    {"vi": "Giúp dân vài ngày", "en": "Help for a few days", "fx": {"food": -2, "morale": 10, "troops": 4}},
+    {"vi": "Xin ít gạo làm lương", "en": "Ask for some rice", "fx": {"food": 4, "morale": -8}},
+    {"vi": "Chúc may mắn rồi đi tiếp", "en": "Wish them luck and move on", "fx": {}}
+   ]},
+  {"id": "scouts", "title": {"vi": "Thám báo", "en": "Scouts"},
+   "text": {"vi": "Thám báo về báo: có đường tắt qua rừng, nhưng chưa ai đi thử.", "en": "The scouts report a shortcut through the forest, but nobody has tried it."},
+   "options": [
+    {"vi": "Đi đường tắt", "en": "Take the shortcut", "risk": {"p": 60, "ok": {"food": 2, "edge": 2}, "bad": {"troops": -10, "morale": -5}}},
+    {"vi": "Đi đường lớn", "en": "Take the main road", "fx": {"food": -1}}
+   ]},
+  {"id": "flood", "title": {"vi": "Mưa lũ", "en": "Floods"},
+   "text": {"vi": "Mưa lớn nhiều ngày, sông dâng cao, cầu bị cuốn trôi.", "en": "Days of heavy rain; the river is high and the bridge is washed away."},
+   "options": [
+    {"vi": "Chờ nước rút", "en": "Wait for the water to drop", "fx": {"food": -3}},
+    {"vi": "Lội qua ngay", "en": "Wade across now", "risk": {"p": 50, "ok": {"morale": 4}, "bad": {"troops": -14, "morale": -6}}},
+    {"vi": "Đóng bè gỗ", "en": "Build timber rafts", "fx": {"food": -1, "troops": -2}}
+   ]},
+  {"id": "strategist", "title": {"vi": "Gặp mưu sĩ", "en": "A strategist"},
+   "text": {"vi": "Một mưu sĩ xin vào trướng để bàn kế đánh giặc.", "en": "A strategist asks to enter the tent and discuss a plan."},
+   "options": [
+    {"vi": "Nghe kế, chuẩn bị kỹ", "en": "Hear the plan and prepare", "fx": {"food": -1, "edge": 4}},
+    {"vi": "Mời ở lại cùng quân", "en": "Invite him to stay with us", "fx": {"food": -2, "morale": 8}},
+    {"vi": "Cảm ơn rồi từ chối", "en": "Thank him and decline", "fx": {}}
+   ]},
+  {"id": "deserters", "title": {"vi": "Lính muốn bỏ trốn", "en": "Soldiers want to run"},
+   "text": {"vi": "Vài người lính mỏi mệt định bỏ trốn về quê.", "en": "A few tired soldiers plan to run home."},
+   "options": [
+    {"vi": "Nghiêm khắc giữ kỷ luật", "en": "Be strict, keep discipline", "fx": {"troops": -3, "morale": -3}},
+    {"vi": "Nói chuyện, chia sẻ khó khăn", "en": "Talk and share the hardship", "risk": {"p": 60, "ok": {"morale": 8}, "bad": {"troops": -6}}},
+    {"vi": "Cho về quê", "en": "Let them go home", "fx": {"troops": -5, "morale": 2}}
+   ]},
+  {"id": "sick", "title": {"vi": "Quân ốm", "en": "Sick soldiers"},
+   "text": {"vi": "Trong quân có người ốm vì uống nước độc.", "en": "Some soldiers are sick from bad water."},
+   "options": [
+    {"vi": "Nghỉ chữa bệnh", "en": "Rest and heal them", "fx": {"food": -2, "troops": 6}},
+    {"vi": "Hành quân tiếp", "en": "March on", "fx": {"troops": -8}}
+   ]},
+  {"id": "depot", "title": {"vi": "Kho lương của địch", "en": "Enemy supply depot"},
+   "text": {"vi": "Thám báo thấy một kho lương của địch, lính canh không đông.", "en": "Scouts spot an enemy supply depot with few guards."},
+   "options": [
+    {"vi": "Đột kích kho lương", "en": "Raid the depot", "risk": {"p": 55, "ok": {"food": 6, "morale": 4}, "bad": {"troops": -10, "morale": -4}}},
+    {"vi": "Bỏ qua", "en": "Leave it", "fx": {}}
+   ]},
+  {"id": "feast", "title": {"vi": "Dân mừng quân", "en": "A welcome"},
+   "text": {"vi": "Dân trong vùng mừng quân đi qua, mời ăn cơm và hát.", "en": "Local people welcome the army with a meal and songs."},
+   "options": [
+    {"vi": "Dự tiệc cùng dân", "en": "Join the meal", "fx": {"food": -1, "morale": 12}},
+    {"vi": "Cảm ơn, đi nhanh", "en": "Thank them, hurry on", "fx": {"edge": 2}}
+   ]},
+  {"id": "fog", "title": {"vi": "Sương mù", "en": "Heavy fog"},
+   "text": {"vi": "Sương mù dày đặc suốt đêm, khó thấy đường.", "en": "Thick fog all night; the road is hard to see."},
+   "options": [
+    {"vi": "Tiến trong sương", "en": "Advance in the fog", "risk": {"p": 50, "ok": {"edge": 3, "morale": 3}, "bad": {"troops": -6, "morale": -4}}},
+    {"vi": "Đóng trại chờ", "en": "Camp and wait", "fx": {"food": -1, "morale": 2}}
+   ]},
+  {"id": "veteran", "title": {"vi": "Lão tướng tặng vật", "en": "An old general's gift"},
+   "text": {"vi": "Một lão tướng già đến chào và muốn trao cho quân một bảo vật gia truyền.", "en": "An old general greets the army and offers a family treasure."},
+   "options": [
+    {"vi": "Nhận bảo vật (đáp lễ 3 lương)", "en": "Accept the treasure (3 food in return)", "fx": {"relic": 1, "food": -3}},
+    {"vi": "Xin lời khuyên", "en": "Ask for advice", "fx": {"edge": 3, "morale": 4}}
+   ]},
+  {"id": "spy", "title": {"vi": "Bắt được gián điệp", "en": "A captured spy"},
+   "text": {"vi": "Quân bắt được một người do thám của địch.", "en": "The army catches an enemy spy."},
+   "options": [
+    {"vi": "Hỏi tin tức", "en": "Question him", "fx": {"edge": 3}},
+    {"vi": "Tha cho đi", "en": "Let him go", "fx": {"morale": 6}},
+    {"vi": "Đổi lấy lương", "en": "Trade him for food", "fx": {"food": 2, "morale": -3}}
+   ]},
+  {"id": "trader", "title": {"vi": "Lái buôn xin đi cùng", "en": "A trader asks to join"},
+   "text": {"vi": "Một lái buôn xin đi theo đoàn quân cho an toàn và hứa trả công bằng lương thực.", "en": "A trader asks to travel with the army for safety and promises to pay with food."},
+   "options": [
+    {"vi": "Cho đi cùng", "en": "Let him come", "risk": {"p": 70, "ok": {"food": 5}, "bad": {"food": -2, "morale": -5}}},
+    {"vi": "Từ chối", "en": "Refuse", "fx": {}}
+   ]}
+ ]
+}

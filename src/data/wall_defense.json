@@ -1,0 +1,60 @@
+{
+ "check": true,
+ "note": "AI draft from general knowledge of the standard textbook accounts; needs a historian or teacher to check. See the report for the doubtful points.",
+ "stages": [
+  {
+   "id": "coloa", "year": {"vi": "Thế kỷ 3 TCN", "en": "3rd century BC"},
+   "name": {"vi": "Thành Cổ Loa", "en": "Co Loa Citadel"},
+   "who": {"vi": "quân của Triệu Đà từ phương Bắc", "en": "the army of Zhao Tuo from the north"},
+   "brief": {"vi": "Cổ Loa là kinh đô nước Âu Lạc của An Dương Vương, có ba vòng thành đất. Sử cũ kể quân của Triệu Đà từ phương Bắc đánh xuống. Hãy giữ vững thành!", "en": "Co Loa was the capital of Au Lac under An Duong Vuong, with three rings of earth walls. Old chronicles tell of Zhao Tuo's army marching down from the north. Hold the wall!"},
+   "learn": {"vi": "Thành Cổ Loa có ba vòng thành, và người ta đã tìm thấy hàng nghìn mũi tên đồng ở đó. Chuyện nỏ thần là truyền thuyết; sử cũ chép Âu Lạc sau cùng bị Triệu Đà sáp nhập (khoảng năm 179 TCN).", "en": "Co Loa had three rings of walls, and thousands of bronze arrowheads have been found there. The magic crossbow is a legend; the old chronicles say Au Lac was finally taken over by Zhao Tuo (around 179 BC)."},
+   "learn_src": "Đại Việt sử ký toàn thư; khảo cổ Cổ Loa (bản nháp, cần duyệt)",
+   "waves": 6, "b0": 2.0, "grow": 1.2, "shield_from": 3, "units": ["stake", "spear", "archer", "crossbow"]
+  },
+  {
+   "id": "hoalu", "year": {"vi": "Năm 981", "en": "Year 981"},
+   "name": {"vi": "Kinh đô Hoa Lư", "en": "Hoa Lu Capital"},
+   "who": {"vi": "quân Tống", "en": "the Song army"},
+   "brief": {"vi": "Hoa Lư là kinh đô của nhà Đinh rồi nhà Tiền Lê, có núi đá bao quanh. Năm 981, quân Tống đánh sang, Lê Hoàn chỉ huy quân dân chống trả.", "en": "Hoa Lu was the capital of the Dinh and then the Early Le, ringed by limestone hills. In 981 the Song army attacked and Le Hoan led the defence."},
+   "learn": {"vi": "Năm 981, Lê Hoàn, vua đầu triều Tiền Lê, chỉ huy quân dân đánh bại quân Tống xâm lược. Lúc đó Hoa Lư là kinh đô, có núi đá hiểm trở che chở.", "en": "In 981 Le Hoan, the first king of the Early Le, led his people to defeat the invading Song army. Hoa Lu was then the capital, protected by steep limestone hills."},
+   "learn_src": "Đại Việt sử ký toàn thư (bản nháp, cần duyệt)",
+   "waves": 7, "b0": 3.0, "grow": 1.3, "shield_from": 2, "cav_from": 4, "units": ["stake", "spear", "archer", "crossbow"]
+  },
+  {
+   "id": "nhunguyet", "year": {"vi": "Năm 1077", "en": "Year 1077"},
+   "name": {"vi": "Sông Như Nguyệt", "en": "Nhu Nguyet River"},
+   "who": {"vi": "quân Tống", "en": "the Song army"},
+   "brief": {"vi": "Lý Thường Kiệt dựng phòng tuyến bên sông Như Nguyệt, nay là sông Cầu, để chặn quân Tống đang kéo tới kinh thành Thăng Long.", "en": "Ly Thuong Kiet built a defence line along the Nhu Nguyet River, today the Cau River, to stop the Song army marching on the capital Thang Long."},
+   "learn": {"vi": "Năm 1077, Lý Thường Kiệt chặn quân Tống ở phòng tuyến sông Như Nguyệt; quân Tống không vượt được sông và hai bên giảng hòa. Bài thơ \"Nam quốc sơn hà\" tương truyền vang lên ở đây.", "en": "In 1077 Ly Thuong Kiet held the Song army at the Nhu Nguyet line; they could not cross the river and the two sides made peace. The poem \"Nam quoc son ha\" is said to have been recited here."},
+   "learn_src": "Đại Việt sử ký toàn thư (bản nháp, cần duyệt)",
+   "waves": 8, "b0": 3.0, "grow": 1.5, "shield_from": 2, "cav_from": 3, "siege_from": 5, "boss": true, "units": ["stake", "spear", "archer", "crossbow", "elephant"]
+  },
+  {
+   "id": "dongbodau", "year": {"vi": "Năm 1258", "en": "Year 1258"},
+   "name": {"vi": "Đông Bộ Đầu", "en": "Dong Bo Dau"},
+   "who": {"vi": "quân Mông Cổ", "en": "the Mongol army"},
+   "brief": {"vi": "Đầu năm 1258, quân Mông Cổ vào Thăng Long. Vua Trần Thái Tông cùng quân dân phản công ở bến Đông Bộ Đầu bên sông Hồng.", "en": "In early 1258 the Mongol army entered Thang Long. King Tran Thai Tong and his people struck back at the Dong Bo Dau ferry on the Red River."},
+   "learn": {"vi": "Năm 1258, quân nhà Trần phản công ở Đông Bộ Đầu và quân Mông Cổ phải rút khỏi Thăng Long. Đó là lần kháng chiến đầu tiên trong ba lần Đại Việt chống quân Mông - Nguyên.", "en": "In 1258 the Tran army counter-attacked at Dong Bo Dau and the Mongols had to leave Thang Long. It was the first of three resistance wars against the Mongol-Yuan."},
+   "learn_src": "Đại Việt sử ký toàn thư (bản nháp, cần duyệt)",
+   "waves": 8, "b0": 4.0, "grow": 1.6, "shield_from": 2, "cav_from": 2, "siege_from": 5, "boss": true, "units": ["stake", "spear", "archer", "crossbow", "elephant"]
+  },
+  {
+   "id": "thanglong", "year": {"vi": "Năm 1285", "en": "Year 1285"},
+   "name": {"vi": "Thăng Long", "en": "Thang Long"},
+   "who": {"vi": "quân Nguyên", "en": "the Yuan army"},
+   "brief": {"vi": "Năm 1285, quân Nguyên chiếm Thăng Long. Quân nhà Trần thắng ở Hàm Tử và Chương Dương rồi giành lại kinh thành. Hãy giữ vững phòng tuyến!", "en": "In 1285 the Yuan army took Thang Long. The Tran army won at Ham Tu and Chuong Duong, then took back the capital. Hold the line!"},
+   "learn": {"vi": "Giữa năm 1285, quân nhà Trần thắng ở Hàm Tử và Chương Dương rồi lấy lại Thăng Long. Trần Hưng Đạo là vị tướng chỉ huy chung của cuộc kháng chiến.", "en": "In mid-1285 the Tran army won at Ham Tu and Chuong Duong and took back Thang Long. Tran Hung Dao was the overall commander of the resistance."},
+   "learn_src": "Đại Việt sử ký toàn thư (bản nháp, cần duyệt)",
+   "waves": 9, "b0": 4.0, "grow": 1.7, "shield_from": 2, "cav_from": 3, "siege_from": 4, "boss": true, "units": ["stake", "spear", "archer", "crossbow", "elephant"]
+  },
+  {
+   "id": "dongda", "year": {"vi": "Năm 1789", "en": "Year 1789"},
+   "name": {"vi": "Ngọc Hồi - Đống Đa", "en": "Ngoc Hoi - Dong Da"},
+   "who": {"vi": "quân Thanh", "en": "the Qing army"},
+   "brief": {"vi": "Tết Kỷ Dậu 1789, Quang Trung hành quân thần tốc ra Bắc. Quân Tây Sơn với voi chiến đánh tan quân Thanh ở Ngọc Hồi và Đống Đa.", "en": "At Tet 1789 Quang Trung marched north at great speed. The Tay Son army, with war elephants, broke the Qing army at Ngoc Hoi and Dong Da."},
+   "learn": {"vi": "Đầu năm 1789 (Tết Kỷ Dậu), Quang Trung đánh tan quân Thanh ở Ngọc Hồi, Đống Đa rồi tiến vào Thăng Long. Quân Tây Sơn dùng cả voi chiến trong trận này.", "en": "In early 1789 (Tet of the Ky Dau year) Quang Trung broke the Qing army at Ngoc Hoi and Dong Da and entered Thang Long. The Tay Son army used war elephants in these battles."},
+   "learn_src": "Sử học phổ thông về Tây Sơn (bản nháp, cần duyệt)",
+   "waves": 10, "b0": 5.0, "grow": 1.7, "shield_from": 2, "cav_from": 2, "siege_from": 4, "boss": true, "units": ["stake", "spear", "archer", "crossbow", "elephant"]
+  }
+ ]
+}

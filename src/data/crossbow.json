@@ -1,0 +1,54 @@
+{
+ "note": "AI draft, needs teacher/expert review. Facts come from the game's own episode ep02_aduongvuong (Co Loa) and its codex. The battle in the game is invented (inspired by a legend); the numbers in the game are game numbers, not historical figures.",
+ "facts": [
+  {
+   "id": "arrows",
+   "kind": "true",
+   "vi": "Ở Cổ Loa người ta tìm thấy hàng vạn mũi tên đồng ba cạnh, ví dụ một kho hơn mười nghìn mũi tên ở Cầu Vực năm 1959. Người xưa đúc đồng rất giỏi.",
+   "en": "Tens of thousands of three-edged bronze arrowheads have been found at Co Loa, for example a store of over ten thousand at Cau Vuc in 1959. The people of that time were very good at casting bronze.",
+   "source": "Episode ep02_aduongvuong, codex: Mũi tên đồng ba cạnh"
+  },
+  {
+   "id": "trigger",
+   "kind": "true",
+   "vi": "Khảo cổ cũng tìm thấy lẫy nỏ bằng đồng ở Cổ Loa. Vậy nỏ là vũ khí có thật.",
+   "en": "Archaeologists also found bronze crossbow triggers at Co Loa. So the crossbow was a real weapon.",
+   "source": "Episode ep02_aduongvuong, codex: Nỏ thần Liên Châu"
+  },
+  {
+   "id": "walls",
+   "kind": "true",
+   "vi": "Thành Cổ Loa gần Hà Nội có thật. Nó có ba vòng thành đất, vây quanh khu rộng khoảng 600 ha, có đoạn tường cao tới khoảng 12 m.",
+   "en": "Co Loa Citadel near Hanoi is real. It has three earth walls around an area of about 600 ha, and some stretches stand about 12 m high.",
+   "source": "Episode ep02_aduongvuong, codex: Thành Cổ Loa có thật"
+  },
+  {
+   "id": "older",
+   "kind": "true",
+   "vi": "Một đoạn thành trong ở Cổ Loa được định niên đại khoảng 400–350 TCN, nên một số phần có thể xưa hơn thời An Dương Vương trong truyền thuyết.",
+   "en": "A stretch of the inner wall at Co Loa is dated to about 400-350 BCE, so some parts may be older than the time of King An Duong Vuong in the legend.",
+   "source": "Episode ep02_aduongvuong, codex: Thành Cổ Loa có thật"
+  },
+  {
+   "id": "kimquy",
+   "kind": "legend",
+   "vi": "TRUYỀN THUYẾT kể Rùa Vàng (Kim Quy) tặng vua một chiếc móng làm lẫy nỏ, và Cao Lỗ chế ra nỏ thần bắn được rất nhiều mũi tên một lần. Phần phép màu là truyền thuyết, không phải bằng chứng lịch sử.",
+   "en": "A LEGEND says the Golden Turtle (Kim Quy) gave the king a claw to make a crossbow trigger, and Cao Lo built the magic crossbow that shot very many arrows at once. The magic part is legend, not historical evidence.",
+   "source": "Episode ep02_aduongvuong, codex: Nỏ thần Liên Châu"
+  },
+  {
+   "id": "mychau",
+   "kind": "legend",
+   "vi": "TRUYỀN THUYẾT kể Trọng Thủy, con trai Triệu Đà, kết hôn với Mỵ Châu rồi làm hỏng nỏ thần, nên thành thất thủ. Đây là truyện dân gian, các bản kể rất khác nhau.",
+   "en": "A LEGEND says Trong Thuy, son of Trieu Da, married My Chau and then spoiled the magic crossbow, so the citadel fell. It is a folk tale and the versions differ a lot.",
+   "source": "Episode ep02_aduongvuong, codex: Mỵ Châu và Trọng Thủy"
+  },
+  {
+   "id": "trieuda",
+   "kind": "disputed",
+   "vi": "Còn lịch sử thì Triệu Đà, vua nước Nam Việt, đã sáp nhập Âu Lạc. Sách cũ ghi năm 207 TCN, nhiều sách hiện đại dùng khoảng 179 TCN. Tư Mã Thiên không tả một trận đánh nào.",
+   "en": "In history, Trieu Da, king of Nam Viet, took over Au Lac. Old books give 207 BCE and many modern books use about 179 BCE. Sima Qian describes no battle.",
+   "source": "Episodes ep02_aduongvuong and ep03_trieuda, codex"
+  }
+ ]
+}

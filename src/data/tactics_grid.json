@@ -1,0 +1,2072 @@
+{
+ "check": true,
+ "note": "AI draft: needs a teacher's review. Unit numbers are game numbers, not historical figures.",
+ "levels": [
+  {
+   "id": "lamson",
+   "year": {
+    "vi": "1418–1427",
+    "en": "1418-1427"
+   },
+   "name": {
+    "vi": "Lam Sơn: đánh nhỏ lẻ",
+    "en": "Lam Son: small raids"
+   },
+   "intro": {
+    "vi": "Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn năm 1418. Quân ít hơn nhiều, nên nghĩa quân dựa vào rừng núi, đánh từng toán nhỏ của quân Minh. Hãy ẩn trong rừng, đợi địch tới gần rồi đánh.",
+    "en": "Le Loi raised his banner at Lam Son in 1418. The rebels were far fewer, so they used forests and hills to hit small enemy groups one at a time. Hide in the forest, let the enemy come close, then strike."
+   },
+   "tip": {
+    "vi": "Quân trong rừng chỉ bị đánh khi địch đứng sát cạnh. Cung trên đồi bắn xa hơn 1 ô.",
+    "en": "A unit in a forest can only be hit from the next cell. Archers on a hill shoot one cell further."
+   },
+   "objective": "kill_all",
+   "limit": 6,
+   "par": 4,
+   "seed": 11,
+   "map": [
+    "..F....",
+    ".FF..H.",
+    ".......",
+    ".F..F..",
+    "......."
+   ],
+   "units": [
+    {
+     "t": "G",
+     "team": 0,
+     "x": 0,
+     "y": 2
+    },
+    {
+     "t": "S",
+     "team": 0,
+     "x": 1,
+     "y": 1
+    },
+    {
+     "t": "A",
+     "team": 0,
+     "x": 1,
+     "y": 3
+    },
+    {
+     "t": "S",
+     "team": 0,
+     "x": 0,
+     "y": 3
+    },
+    {
+     "t": "S",
+     "team": 1,
+     "x": 5,
+     "y": 2,
+     "aggro": 5
+    },
+    {
+     "t": "S",
+     "team": 1,
+     "x": 6,
+     "y": 1,
+     "aggro": 4
+    },
+    {
+     "t": "A",
+     "team": 1,
+     "x": 6,
+     "y": 3,
+     "aggro": 4
+    }
+   ],
+   "fact": {
+    "label": "true",
+    "vi": "Năm 1418 Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn. Nhiều năm đầu nghĩa quân yếu hơn, thường dựa vào rừng núi và đánh những toán nhỏ của quân Minh, rồi mạnh dần lên.",
+    "en": "In 1418 Le Loi raised his banner at Lam Son. For the early years the rebels were weaker and relied on forests and hills to hit small Ming groups, growing stronger over time."
+   },
+   "sources": [
+    "Đại Việt sử ký toàn thư",
+    "Nguyễn Trãi, Bình Ngô đại cáo"
+   ],
+   "plan": {
+    "easy": [
+     [
+      2,
+      2,
+      2,
+      -1
+     ],
+     [
+      3,
+      1,
+      2,
+      -1
+     ],
+     [
+      0,
+      1,
+      3,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      0,
+      3,
+      3,
+      4
+     ],
+     [
+      1,
+      2,
+      1,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      0,
+      4,
+      3,
+      6
+     ],
+     [
+      2,
+      4,
+      2,
+      5
+     ],
+     [
+      1,
+      3,
+      1,
+      5
+     ]
+    ],
+    "norm": [
+     [
+      2,
+      2,
+      2,
+      -1
+     ],
+     [
+      3,
+      1,
+      2,
+      -1
+     ],
+     [
+      0,
+      1,
+      3,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      0,
+      3,
+      3,
+      4
+     ],
+     [
+      1,
+      2,
+      1,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      0,
+      4,
+      3,
+      6
+     ],
+     [
+      2,
+      4,
+      2,
+      5
+     ],
+     [
+      1,
+      3,
+      1,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "id": "chilang",
+   "year": {
+    "vi": "1427",
+    "en": "1427"
+   },
+   "name": {
+    "vi": "Chi Lăng: dụ kỵ binh vào đầm lầy",
+    "en": "Chi Lang: cavalry into the swamp"
+   },
+   "intro": {
+    "vi": "Cuối năm 1427, viện binh nhà Minh tiến theo đường Lạng Sơn, qua ải Chi Lăng. Nghĩa quân giả thua để nhử kỵ binh địch vào vùng đất lầy rồi đánh chặn. Tướng Liễu Thăng bị giết. Hãy nhử kỵ binh vào đầm lầy rồi hạ tướng địch.",
+    "en": "In late 1427 a Ming relief army marched along the Lang Son road through the Chi Lang pass. The rebels pretended to retreat, drawing the enemy cavalry into marshy ground, and struck. General Liu Sheng was killed. Lure the cavalry into the swamp, then defeat the enemy general."
+   },
+   "tip": {
+    "vi": "Ngựa vào đầm lầy sẽ bị sa lầy, mất lượt đi kế tiếp và chịu thêm 1 sát thương. Giáo đánh kỵ mạnh hơn.",
+    "en": "Horses in a swamp get stuck, lose their next move and take 1 extra damage. Spears hit mounted units harder."
+   },
+   "objective": "kill_gen",
+   "limit": 8,
+   "par": 6,
+   "seed": 22,
+   "map": [
+    "H......",
+    ".FSSS.F",
+    "..SSS..",
+    ".FSSS.F",
+    "H......"
+   ],
+   "units": [
+    {
+     "t": "G",
+     "team": 0,
+     "x": 0,
+     "y": 2
+    },
+    {
+     "t": "A",
+     "team": 0,
+     "x": 1,
+     "y": 1
+    },
+    {
+     "t": "A",
+     "team": 0,
+     "x": 1,
+     "y": 3
+    },
+    {
+     "t": "S",
+     "team": 0,
+     "x": 1,
+     "y": 2
+    },
+    {
+     "t": "C",
+     "team": 1,
+     "x": 5,
+     "y": 1,
+     "aggro": 6
+    },
+    {
+     "t": "C",
+     "team": 1,
+     "x": 5,
+     "y": 3,
+     "aggro": 6
+    },
+    {
+     "t": "G",
+     "team": 1,
+     "x": 6,
+     "y": 2,
+     "ai": 1
+    }
+   ],
+   "fact": {
+    "label": "true",
+    "vi": "Ở ải Chi Lăng cuối năm 1427, nghĩa quân Lam Sơn phục kích đoàn viện binh nhà Minh. Tướng Liễu Thăng bị giết. Các nguồn mô tả chi tiết trận đánh hơi khác nhau, nhưng đều nhắc việc nhử địch vào chỗ bất lợi.",
+    "en": "At the Chi Lang pass in late 1427 the Lam Son rebels ambushed the Ming relief column. General Liu Sheng was killed. Sources differ on details, but agree the enemy was drawn into unfavourable ground."
+   },
+   "sources": [
+    "Đại Việt sử ký toàn thư",
+    "Lam Sơn thực lục"
+   ],
+   "plan": {
+    "easy": [
+     [
+      3,
+      2,
+      2,
+      -1
+     ],
+     [
+      2,
+      2,
+      3,
+      -1
+     ],
+     [
+      0,
+      0,
+      4,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      2,
+      3,
+      3,
+      5
+     ],
+     [
+      3,
+      3,
+      2,
+      4
+     ],
+     [
+      1,
+      2,
+      0,
+      -1
+     ],
+     [
+      0,
+      2,
+      4,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      1,
+      4,
+      0,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      1,
+      5,
+      1,
+      6
+     ],
+     [
+      3,
+      4,
+      2,
+      -1
+     ],
+     [
+      2,
+      4,
+      3,
+      -1
+     ],
+     [
+      0,
+      4,
+      4,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      0,
+      5,
+      3,
+      6
+     ]
+    ],
+    "norm": [
+     [
+      3,
+      2,
+      2,
+      -1
+     ],
+     [
+      2,
+      2,
+      3,
+      -1
+     ],
+     [
+      0,
+      0,
+      4,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      2,
+      3,
+      3,
+      5
+     ],
+     [
+      3,
+      3,
+      2,
+      4
+     ],
+     [
+      1,
+      2,
+      0,
+      -1
+     ],
+     [
+      0,
+      2,
+      4,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      1,
+      4,
+      0,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      1,
+      5,
+      1,
+      6
+     ],
+     [
+      3,
+      4,
+      2,
+      -1
+     ],
+     [
+      2,
+      4,
+      3,
+      -1
+     ],
+     [
+      0,
+      4,
+      4,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      0,
+      5,
+      3,
+      6
+     ]
+    ]
+   }
+  },
+  {
+   "id": "nhunguyet",
+   "year": {
+    "vi": "1077",
+    "en": "1077"
+   },
+   "name": {
+    "vi": "Như Nguyệt: giữ phòng tuyến",
+    "en": "Nhu Nguyet: hold the line"
+   },
+   "intro": {
+    "vi": "Mùa xuân năm 1077, quân Tống do Quách Quỳ chỉ huy tiến đánh Đại Việt. Lý Thường Kiệt cho dựng phòng tuyến bên bờ nam sông Như Nguyệt (sông Cầu) và chặn đứng quân Tống ở đó. Hãy giữ bờ sông: đừng để địch tới được trại của ta.",
+    "en": "In spring 1077 a Song army under Guo Kui attacked Dai Viet. Ly Thuong Kiet had a defensive line built on the south bank of the Nhu Nguyet river (the Cau) and stopped the Song army there. Hold the river bank: do not let the enemy reach our camp."
+   },
+   "tip": {
+    "vi": "Bến cạn (nét đứt) là chỗ duy nhất qua sông, đi qua rất chậm. Đứng chờ ở bờ bên này và đánh khi địch đang lội qua.",
+    "en": "The ford (dashed cell) is the only crossing and it is slow. Wait on this bank and strike while they wade."
+   },
+   "objective": "hold",
+   "limit": 6,
+   "par": 6,
+   "seed": 33,
+   "map": [
+    "..HWF..",
+    "...D...",
+    "..FW...",
+    "...D...",
+    "..HWF.."
+   ],
+   "camp": [
+    [
+     0,
+     2
+    ]
+   ],
+   "units": [
+    {
+     "t": "G",
+     "team": 0,
+     "x": 1,
+     "y": 2
+    },
+    {
+     "t": "A",
+     "team": 0,
+     "x": 2,
+     "y": 0
+    },
+    {
+     "t": "A",
+     "team": 0,
+     "x": 2,
+     "y": 4
+    },
+    {
+     "t": "S",
+     "team": 0,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "t": "S",
+     "team": 0,
+     "x": 2,
+     "y": 3
+    },
+    {
+     "t": "S",
+     "team": 1,
+     "x": 5,
+     "y": 1,
+     "ai": 2,
+     "hp": 3
+    },
+    {
+     "t": "S",
+     "team": 1,
+     "x": 5,
+     "y": 3,
+     "ai": 2,
+     "hp": 3
+    },
+    {
+     "t": "C",
+     "team": 1,
+     "x": 6,
+     "y": 2,
+     "ai": 2,
+     "hp": 3
+    },
+    {
+     "t": "S",
+     "team": 1,
+     "x": 6,
+     "y": 1,
+     "ai": 2,
+     "hp": 3
+    },
+    {
+     "t": "A",
+     "team": 1,
+     "x": 6,
+     "y": 3,
+     "ai": 2
+    }
+   ],
+   "fact": {
+    "label": "true",
+    "vi": "Năm 1077, Lý Thường Kiệt chặn quân Tống ở phòng tuyến sông Như Nguyệt (nay là sông Cầu). Quân Tống không vượt được sông, sau đó hai bên giảng hòa và quân Tống rút về. Bài thơ “Nam quốc sơn hà” thường được gắn với trận này, nhưng tác giả vẫn chưa chắc chắn.",
+    "en": "In 1077 Ly Thuong Kiet stopped the Song army at the Nhu Nguyet river line (today's Cau river). The Song could not cross; the two sides then made peace and the Song withdrew. The poem “Nam quoc son ha” is often linked to this battle, but its author is not certain."
+   },
+   "sources": [
+    "Đại Việt sử ký toàn thư",
+    "Việt sử lược"
+   ],
+   "plan": {
+    "easy": [
+     [
+      2,
+      2,
+      4,
+      -1
+     ],
+     [
+      1,
+      1,
+      1,
+      -1
+     ],
+     [
+      3,
+      2,
+      2,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      4,
+      3,
+      3,
+      7
+     ],
+     [
+      1,
+      2,
+      1,
+      5
+     ],
+     [
+      2,
+      2,
+      4,
+      7
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      1,
+      2,
+      0,
+      9
+     ],
+     [
+      4,
+      3,
+      3,
+      5
+     ],
+     [
+      2,
+      2,
+      4,
+      5
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      3,
+      2,
+      1,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      3,
+      3,
+      1,
+      6
+     ],
+     [
+      1,
+      2,
+      1,
+      6
+     ],
+     [
+      0,
+      1,
+      0,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      1,
+      2,
+      1,
+      6
+     ],
+     [
+      3,
+      4,
+      1,
+      8
+     ],
+     [
+      4,
+      5,
+      3,
+      9
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      4,
+      5,
+      2,
+      8
+     ],
+     [
+      1,
+      3,
+      1,
+      8
+     ]
+    ],
+    "norm": [
+     [
+      2,
+      1,
+      4,
+      -1
+     ],
+     [
+      0,
+      1,
+      0,
+      -1
+     ],
+     [
+      3,
+      1,
+      2,
+      -1
+     ],
+     [
+      1,
+      2,
+      2,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      4,
+      3,
+      3,
+      7
+     ],
+     [
+      1,
+      2,
+      0,
+      8
+     ],
+     [
+      2,
+      2,
+      4,
+      7
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      2,
+      2,
+      3,
+      5
+     ],
+     [
+      1,
+      2,
+      0,
+      6
+     ],
+     [
+      4,
+      3,
+      3,
+      5
+     ],
+     [
+      3,
+      2,
+      2,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      0,
+      2,
+      1,
+      6
+     ],
+     [
+      2,
+      3,
+      3,
+      5
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      0,
+      3,
+      1,
+      9
+     ],
+     [
+      2,
+      4,
+      4,
+      8
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bachdang938",
+   "year": {
+    "vi": "938",
+    "en": "938"
+   },
+   "name": {
+    "vi": "Bạch Đằng 938: bãi cọc ngầm",
+    "en": "Bach Dang 938: hidden stakes"
+   },
+   "intro": {
+    "vi": "Năm 938, Ngô Quyền đánh quân Nam Hán trên sông Bạch Đằng. Ông cho đóng cọc nhọn dưới lòng sông, nhử thuyền địch vào lúc nước triều lên, rồi đánh khi nước rút khiến thuyền mắc cọc. Hãy nhử thuyền địch qua bãi cọc và hạ tướng Hoằng Tháo.",
+    "en": "In 938 Ngo Quyen fought the Southern Han on the Bach Dang river. He had sharp stakes planted in the riverbed, drew the enemy ships over them at high tide, and struck as the water fell and the ships were caught. Lure the ships over the stakes and defeat Commander Hongcao."
+   },
+   "tip": {
+    "vi": "Khi triều lên, cọc bị nước che nên địch dám đi qua. Khi triều rút, thuyền đang đứng trên cọc bị 2 sát thương.",
+    "en": "When the tide is high the stakes are hidden and the enemy dares to cross. When the tide falls, any boat standing on stakes takes 2 damage."
+   },
+   "objective": "kill_gen",
+   "limit": 6,
+   "par": 4,
+   "seed": 44,
+   "tide": "LHLHLHLH",
+   "map": [
+    "HF....H",
+    "WWWPWWW",
+    "WWWPWWW",
+    "WWWPWWW",
+    "..F...."
+   ],
+   "units": [
+    {
+     "t": "G",
+     "team": 0,
+     "x": 0,
+     "y": 4
+    },
+    {
+     "t": "A",
+     "team": 0,
+     "x": 2,
+     "y": 4
+    },
+    {
+     "t": "B",
+     "team": 0,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "t": "B",
+     "team": 0,
+     "x": 2,
+     "y": 3
+    },
+    {
+     "t": "B",
+     "team": 1,
+     "x": 6,
+     "y": 1,
+     "aggro": 8
+    },
+    {
+     "t": "B",
+     "team": 1,
+     "x": 6,
+     "y": 3,
+     "aggro": 8
+    },
+    {
+     "t": "B",
+     "team": 1,
+     "x": 6,
+     "y": 2,
+     "gen": 1,
+     "hp": 4,
+     "aggro": 8
+    }
+   ],
+   "fact": {
+    "label": "true",
+    "vi": "Năm 938 Ngô Quyền cho đóng cọc ở sông Bạch Đằng, đợi triều lên rồi nhử thuyền Nam Hán vào; khi triều rút, thuyền địch mắc cọc và bị đánh tan. Thái tử Hoằng Tháo của Nam Hán bị giết trong trận này.",
+    "en": "In 938 Ngo Quyen had stakes planted in the Bach Dang river, waited for high tide and drew the Southern Han ships in; as the tide fell, the ships were caught on the stakes and destroyed. The Southern Han prince Hongcao was killed in the battle."
+   },
+   "sources": [
+    "Đại Việt sử ký toàn thư",
+    "Việt sử lược"
+   ],
+   "plan": {
+    "easy": [
+     [
+      3,
+      5,
+      3,
+      5
+     ],
+     [
+      2,
+      5,
+      1,
+      4
+     ],
+     [
+      1,
+      4,
+      4,
+      -1
+     ],
+     [
+      0,
+      1,
+      4,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      1,
+      5,
+      4,
+      6
+     ],
+     [
+      2,
+      5,
+      1,
+      6
+     ],
+     [
+      3,
+      5,
+      3,
+      5
+     ],
+     [
+      0,
+      3,
+      4,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ]
+    ],
+    "norm": [
+     [
+      2,
+      1,
+      2,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      1,
+      3,
+      4,
+      6
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      1,
+      2,
+      4,
+      6
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rachgam",
+   "year": {
+    "vi": "1785",
+    "en": "1785"
+   },
+   "name": {
+    "vi": "Rạch Gầm – Xoài Mút: khúc sông hẹp",
+    "en": "Rach Gam - Xoai Mut: the narrow river"
+   },
+   "intro": {
+    "vi": "Năm 1785, Nguyễn Huệ đón đánh quân Xiêm trên sông Tiền, ở đoạn Rạch Gầm – Xoài Mút. Ông nhử thuyền địch vào khúc sông hẹp, đánh chặn đầu và đuôi, quân Xiêm thua nặng. Hãy nhử thuyền địch vào khúc sông hẹp và hạ hết thuyền.",
+    "en": "In 1785 Nguyen Hue ambushed a Siamese force on the Tien river, at the Rach Gam - Xoai Mut stretch. He drew their ships into a narrow reach and struck the head and tail; the Siamese were crushed. Lure the ships into the narrow river and sink them all."
+   },
+   "tip": {
+    "vi": "Thuyền địch chỉ đi được theo dòng sông hẹp, xếp hàng một. Cung nấp trong rừng bên bờ thì thuyền không bắn tới.",
+    "en": "Enemy boats can only follow the narrow river in single file. Archers hidden in forest on the bank cannot be hit from the water."
+   },
+   "objective": "kill_all",
+   "limit": 6,
+   "par": 4,
+   "seed": 55,
+   "map": [
+    "..F.F..",
+    ".HF.FH.",
+    "WWWWWWW",
+    ".HF.FH.",
+    "..F.F.."
+   ],
+   "units": [
+    {
+     "t": "G",
+     "team": 0,
+     "x": 0,
+     "y": 0
+    },
+    {
+     "t": "A",
+     "team": 0,
+     "x": 1,
+     "y": 1
+    },
+    {
+     "t": "A",
+     "team": 0,
+     "x": 1,
+     "y": 3
+    },
+    {
+     "t": "B",
+     "team": 0,
+     "x": 0,
+     "y": 2
+    },
+    {
+     "t": "B",
+     "team": 1,
+     "x": 5,
+     "y": 2,
+     "aggro": 8,
+     "hp": 3
+    },
+    {
+     "t": "B",
+     "team": 1,
+     "x": 6,
+     "y": 2,
+     "aggro": 8,
+     "hp": 3
+    },
+    {
+     "t": "B",
+     "team": 1,
+     "x": 4,
+     "y": 2,
+     "aggro": 8,
+     "hp": 3
+    }
+   ],
+   "fact": {
+    "label": "true",
+    "vi": "Năm 1785 Nguyễn Huệ chặn đánh quân Xiêm ở Rạch Gầm – Xoài Mút trên sông Tiền và giành thắng lợi lớn. Đây là trận thủy chiến nổi tiếng của quân Tây Sơn.",
+    "en": "In 1785 Nguyen Hue ambushed the Siamese force at Rach Gam - Xoai Mut on the Tien river and won a great victory. It is a famous naval battle of the Tay Son."
+   },
+   "sources": [
+    "Đại Nam thực lục",
+    "Sách giáo khoa Lịch sử"
+   ],
+   "plan": {
+    "easy": [
+     [
+      3,
+      3,
+      2,
+      6
+     ],
+     [
+      1,
+      3,
+      1,
+      6
+     ],
+     [
+      2,
+      3,
+      3,
+      6
+     ],
+     [
+      0,
+      1,
+      0,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      2,
+      4,
+      3,
+      5
+     ],
+     [
+      1,
+      4,
+      1,
+      4
+     ],
+     [
+      3,
+      3,
+      2,
+      4
+     ],
+     [
+      0,
+      3,
+      0,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      2,
+      4,
+      3,
+      5
+     ],
+     [
+      1,
+      4,
+      1,
+      5
+     ],
+     [
+      3,
+      3,
+      2,
+      4
+     ]
+    ],
+    "norm": [
+     [
+      3,
+      3,
+      2,
+      6
+     ],
+     [
+      1,
+      3,
+      1,
+      6
+     ],
+     [
+      2,
+      3,
+      3,
+      6
+     ],
+     [
+      0,
+      0,
+      1,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      2,
+      4,
+      3,
+      4
+     ],
+     [
+      1,
+      4,
+      1,
+      5
+     ],
+     [
+      3,
+      3,
+      2,
+      4
+     ],
+     [
+      0,
+      2,
+      1,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      2,
+      4,
+      3,
+      5
+     ],
+     [
+      1,
+      5,
+      1,
+      5
+     ],
+     [
+      0,
+      4,
+      1,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dongda",
+   "year": {
+    "vi": "1789",
+    "en": "1789"
+   },
+   "name": {
+    "vi": "Đống Đa: đánh bất ngờ",
+    "en": "Dong Da: surprise attack"
+   },
+   "intro": {
+    "vi": "Dịp Tết Kỷ Dậu 1789, quân Tây Sơn của Quang Trung tiến nhanh ra Bắc và đánh bất ngờ đồn quân Thanh ở Ngọc Hồi, Đống Đa. Hãy tiến nhanh khi địch còn ngủ và chiếm đồn ở ô cờ.",
+    "en": "At the Lunar New Year of 1789 Quang Trung's Tay Son army marched north fast and struck the Qing posts at Ngoc Hoi and Dong Da by surprise. Move quickly while the enemy sleeps and capture the fort at the flag cell."
+   },
+   "tip": {
+    "vi": "Quân đang ngủ (Zz) bị đánh thêm 1 sát thương và tỉnh dậy khi bị trúng đòn. Đến lượt 3 mọi người đều tỉnh.",
+    "en": "Sleeping units (Zz) take 1 extra damage and wake when hit. By turn 3 everyone is awake."
+   },
+   "objective": "reach",
+   "limit": 5,
+   "par": 4,
+   "seed": 66,
+   "wake": 3,
+   "goal": [
+    [
+     6,
+     2
+    ]
+   ],
+   "map": [
+    "..F....",
+    ".F...F.",
+    ".......",
+    ".F...F.",
+    "..F...."
+   ],
+   "units": [
+    {
+     "t": "G",
+     "team": 0,
+     "x": 0,
+     "y": 2
+    },
+    {
+     "t": "E",
+     "team": 0,
+     "x": 1,
+     "y": 1
+    },
+    {
+     "t": "E",
+     "team": 0,
+     "x": 1,
+     "y": 3
+    },
+    {
+     "t": "C",
+     "team": 0,
+     "x": 0,
+     "y": 1
+    },
+    {
+     "t": "S",
+     "team": 0,
+     "x": 0,
+     "y": 3
+    },
+    {
+     "t": "S",
+     "team": 1,
+     "x": 4,
+     "y": 2,
+     "sleep": 1
+    },
+    {
+     "t": "S",
+     "team": 1,
+     "x": 5,
+     "y": 1,
+     "sleep": 1
+    },
+    {
+     "t": "S",
+     "team": 1,
+     "x": 5,
+     "y": 3,
+     "sleep": 1
+    },
+    {
+     "t": "A",
+     "team": 1,
+     "x": 6,
+     "y": 2,
+     "sleep": 1
+    }
+   ],
+   "fact": {
+    "label": "true",
+    "vi": "Mùa xuân 1789 (Tết Kỷ Dậu), Quang Trung đánh tan quân Thanh ở Hà Hồi, Ngọc Hồi, Đống Đa, rồi vào Thăng Long. Việc hành quân thần tốc và đánh bất ngờ trong dịp Tết là điểm nổi bật của chiến dịch.",
+    "en": "In spring 1789 (Lunar New Year) Quang Trung defeated the Qing army at Ha Hoi, Ngoc Hoi and Dong Da and entered Thang Long. The fast march and the surprise attack during the New Year festival were the highlights of the campaign."
+   },
+   "sources": [
+    "Hoàng Lê nhất thống chí",
+    "Sách giáo khoa Lịch sử"
+   ],
+   "plan": {
+    "easy": [
+     [
+      1,
+      3,
+      1,
+      -1
+     ],
+     [
+      3,
+      0,
+      1,
+      -1
+     ],
+     [
+      2,
+      2,
+      3,
+      -1
+     ],
+     [
+      4,
+      1,
+      3,
+      -1
+     ],
+     [
+      0,
+      1,
+      2,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      0,
+      3,
+      2,
+      5
+     ],
+     [
+      1,
+      4,
+      1,
+      6
+     ],
+     [
+      2,
+      4,
+      3,
+      7
+     ],
+     [
+      4,
+      2,
+      2,
+      -1
+     ],
+     [
+      3,
+      0,
+      0,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      0,
+      5,
+      2,
+      8
+     ]
+    ],
+    "norm": [
+     [
+      1,
+      3,
+      1,
+      -1
+     ],
+     [
+      3,
+      0,
+      1,
+      -1
+     ],
+     [
+      2,
+      2,
+      3,
+      -1
+     ],
+     [
+      4,
+      1,
+      3,
+      -1
+     ],
+     [
+      0,
+      1,
+      2,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      0,
+      3,
+      2,
+      5
+     ],
+     [
+      1,
+      4,
+      1,
+      6
+     ],
+     [
+      2,
+      4,
+      3,
+      7
+     ],
+     [
+      4,
+      2,
+      2,
+      -1
+     ],
+     [
+      3,
+      0,
+      0,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      0,
+      5,
+      2,
+      8
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dongquan",
+   "year": {
+    "vi": "1427",
+    "en": "1427"
+   },
+   "name": {
+    "vi": "Vây thành Đông Quan",
+    "en": "Besieging Dong Quan"
+   },
+   "intro": {
+    "vi": "Cuối năm 1426, tướng Vương Thông của nhà Minh bị vây trong thành Đông Quan (nay là Hà Nội). Nghĩa quân không đánh liều vào thành mà vây chặt, chặn đường ra và đường cứu viện. Cuối năm 1427, hết hy vọng, Vương Thông xin hòa. Hãy chặn mọi lối ra của địch cho đến hết số lượt.",
+    "en": "In late 1426 the Ming general Wang Tong was besieged in Dong Quan citadel (today's Hanoi). The rebels did not storm it but held it tightly, blocking breakouts and relief. In late 1427, with no hope left, Wang Tong asked for peace. Block every enemy way out until the turns run out."
+   },
+   "tip": {
+    "vi": "Địch muốn chạy ra khỏi thành tới ô trại (lều). Hãy giữ hai cổng thành và đánh quân nào ló ra.",
+    "en": "The enemy wants to break out to the camp cells (tents). Hold the two gates and hit whoever steps out."
+   },
+   "objective": "hold",
+   "limit": 6,
+   "par": 6,
+   "seed": 77,
+   "camp": [
+    [
+     0,
+     2
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "map": [
+    "..XXX..",
+    "..X.X..",
+    ".......",
+    "..X.X..",
+    "..XXX.."
+   ],
+   "units": [
+    {
+     "t": "G",
+     "team": 0,
+     "x": 1,
+     "y": 1
+    },
+    {
+     "t": "S",
+     "team": 0,
+     "x": 1,
+     "y": 2
+    },
+    {
+     "t": "S",
+     "team": 0,
+     "x": 5,
+     "y": 2
+    },
+    {
+     "t": "A",
+     "team": 0,
+     "x": 1,
+     "y": 3
+    },
+    {
+     "t": "A",
+     "team": 0,
+     "x": 5,
+     "y": 3
+    },
+    {
+     "t": "S",
+     "team": 1,
+     "x": 3,
+     "y": 1,
+     "ai": 2,
+     "hp": 3
+    },
+    {
+     "t": "C",
+     "team": 1,
+     "x": 3,
+     "y": 2,
+     "ai": 2,
+     "hp": 4
+    },
+    {
+     "t": "A",
+     "team": 1,
+     "x": 3,
+     "y": 3,
+     "ai": 2,
+     "hp": 3
+    }
+   ],
+   "fact": {
+    "label": "true",
+    "vi": "Cuối năm 1426 quân Minh do Vương Thông chỉ huy rút về thành Đông Quan và bị nghĩa quân Lam Sơn vây. Cuối năm 1427, sau khi viện binh bị đánh tan, hai bên làm hội thề Đông Quan và quân Minh được rút về nước. Nguyễn Trãi nổi tiếng với kế “đánh vào lòng người”.",
+    "en": "In late 1426 the Ming army under Wang Tong fell back into Dong Quan citadel and was besieged by the Lam Son rebels. In late 1427, after the relief armies were beaten, the two sides made the Dong Quan oath and the Ming troops went home. Nguyen Trai is known for the idea of winning hearts."
+   },
+   "sources": [
+    "Đại Việt sử ký toàn thư",
+    "Quân trung từ mệnh tập"
+   ],
+   "plan": {
+    "easy": [
+     [
+      2,
+      4,
+      2,
+      6
+     ],
+     [
+      1,
+      0,
+      2,
+      -1
+     ],
+     [
+      0,
+      2,
+      2,
+      6
+     ],
+     [
+      4,
+      5,
+      3,
+      7
+     ],
+     [
+      3,
+      1,
+      3,
+      7
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      0,
+      2,
+      2,
+      5
+     ],
+     [
+      4,
+      5,
+      2,
+      5
+     ],
+     [
+      2,
+      3,
+      2,
+      7
+     ]
+    ],
+    "norm": [
+     [
+      2,
+      4,
+      2,
+      6
+     ],
+     [
+      1,
+      0,
+      2,
+      -1
+     ],
+     [
+      0,
+      2,
+      2,
+      6
+     ],
+     [
+      4,
+      5,
+      1,
+      5
+     ],
+     [
+      3,
+      1,
+      3,
+      7
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      0,
+      2,
+      2,
+      5
+     ],
+     [
+      2,
+      3,
+      2,
+      7
+     ],
+     [
+      3,
+      1,
+      3,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bachdang1288",
+   "year": {
+    "vi": "1288",
+    "en": "1288"
+   },
+   "name": {
+    "vi": "Bạch Đằng 1288: Trần Hưng Đạo",
+    "en": "Bach Dang 1288: Tran Hung Dao"
+   },
+   "intro": {
+    "vi": "Năm 1288, quân Nguyên thiếu lương phải rút lui theo đường sông Bạch Đằng. Trần Hưng Đạo dùng lại kế của Ngô Quyền gần ba trăm năm trước: đóng cọc, đợi triều lên rồi nhử thuyền địch vào. Hãy nhử thuyền Nguyên qua bãi cọc và bắt tướng Ô Mã Nhi.",
+    "en": "In 1288 the Yuan army ran short of food and retreated along the Bach Dang river. Tran Hung Dao reused Ngo Quyen's trick from almost three centuries earlier: planting stakes, waiting for high tide and drawing the ships in. Lure the Yuan ships over the stakes and capture Admiral Omar."
+   },
+   "tip": {
+    "vi": "Lần này có hai hàng cọc và thuyền địch đông hơn. Canh nhịp thủy triều: triều lên thì nhử, triều rút thì đánh.",
+    "en": "This time there are two rows of stakes and more enemy ships. Watch the tide: lure while it is high, strike as it falls."
+   },
+   "objective": "kill_gen",
+   "limit": 7,
+   "par": 5,
+   "seed": 88,
+   "tide": "LHLHLHLH",
+   "map": [
+    "HF....H",
+    "WWPWPWW",
+    "WWPWPWW",
+    "WWPWPWW",
+    "..F...H"
+   ],
+   "units": [
+    {
+     "t": "G",
+     "team": 0,
+     "x": 0,
+     "y": 4
+    },
+    {
+     "t": "A",
+     "team": 0,
+     "x": 1,
+     "y": 0
+    },
+    {
+     "t": "A",
+     "team": 0,
+     "x": 2,
+     "y": 4
+    },
+    {
+     "t": "B",
+     "team": 0,
+     "x": 1,
+     "y": 1
+    },
+    {
+     "t": "B",
+     "team": 0,
+     "x": 1,
+     "y": 3
+    },
+    {
+     "t": "B",
+     "team": 0,
+     "x": 1,
+     "y": 2
+    },
+    {
+     "t": "B",
+     "team": 1,
+     "x": 6,
+     "y": 1,
+     "aggro": 9,
+     "hp": 3
+    },
+    {
+     "t": "B",
+     "team": 1,
+     "x": 6,
+     "y": 3,
+     "aggro": 9,
+     "hp": 3
+    },
+    {
+     "t": "B",
+     "team": 1,
+     "x": 5,
+     "y": 2,
+     "aggro": 9,
+     "hp": 3
+    },
+    {
+     "t": "B",
+     "team": 1,
+     "x": 6,
+     "y": 2,
+     "gen": 1,
+     "hp": 5,
+     "aggro": 9
+    }
+   ],
+   "fact": {
+    "label": "true",
+    "vi": "Năm 1288 Trần Hưng Đạo đánh tan thủy quân Nguyên trên sông Bạch Đằng bằng cọc ngầm và thủy triều, giống cách Ngô Quyền đã làm năm 938. Ô Mã Nhi, tướng chỉ huy thủy quân Nguyên, bị bắt.",
+    "en": "In 1288 Tran Hung Dao destroyed the Yuan fleet on the Bach Dang river using hidden stakes and the tide, as Ngo Quyen had done in 938. Omar, the Yuan naval commander, was captured."
+   },
+   "sources": [
+    "Đại Việt sử ký toàn thư",
+    "An Nam chí lược"
+   ],
+   "plan": {
+    "easy": [
+     [
+      5,
+      4,
+      2,
+      8
+     ],
+     [
+      3,
+      3,
+      2,
+      -1
+     ],
+     [
+      1,
+      3,
+      0,
+      -1
+     ],
+     [
+      4,
+      3,
+      3,
+      -1
+     ],
+     [
+      2,
+      4,
+      4,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      2,
+      6,
+      4,
+      9
+     ],
+     [
+      1,
+      5,
+      0,
+      8
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      1,
+      4,
+      0,
+      9
+     ],
+     [
+      2,
+      4,
+      4,
+      9
+     ]
+    ],
+    "norm": [
+     [
+      5,
+      4,
+      2,
+      8
+     ],
+     [
+      3,
+      3,
+      2,
+      -1
+     ],
+     [
+      1,
+      3,
+      0,
+      -1
+     ],
+     [
+      4,
+      3,
+      3,
+      -1
+     ],
+     [
+      2,
+      4,
+      4,
+      -1
+     ],
+     [
+      0,
+      2,
+      4,
+      -1
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      2,
+      6,
+      4,
+      9
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1
+     ],
+     [
+      0,
+      4,
+      4,
+      9
+     ]
+    ]
+   }
+  }
+ ]
+}

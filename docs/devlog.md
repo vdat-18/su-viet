@@ -45,3 +45,4 @@
 - Giảm giật trên web/điện thoại: vẽ ở độ phân giải CSS thay vì 2-3 lần.
 - Tạm ẩn phần giáo viên/lớp học (công tắc core/features.gd SCHOOL, tools/make_site.py SCHOOL); game hướng tới mọi người.
 - Thêm 5 màn nhẹ: Tên nước và kinh đô, Tên đường quê em, Tiếng xưa (nhạc cụ), Đổi năm Can Chi, Em giống nhân vật nào (trong Khám phá).
+- 5 trò chơi mới: Canh nước Bạch Đằng, Hành quân, Nỏ thần Cổ Loa, Giữ thành, Bày binh (Khám phá > Xem thêm > Chơi).
