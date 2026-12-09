@@ -1,0 +1,290 @@
+{
+ "cou_title": {
+  "vi": "Giao liên",
+  "en": "The courier"
+ },
+ "cou_menu": {
+  "vi": "Giao liên: mang thư qua mà không bị thấy",
+  "en": "The courier: carry the message through unseen"
+ },
+ "cou_intro": {
+  "vi": "Bạn là một giao liên (nhân vật hư cấu) mang một bức thư qua vùng có lính canh. Đi từ chỗ xuất phát (S) tới cờ (G) mà đừng để ai nhìn thấy. Bị phát hiện thì chỉ cần thử lại.",
+  "en": "You are a courier (a fictional person) carrying a letter through guarded ground. Go from the start (S) to the flag (G) without being seen. If you are spotted, you simply try again."
+ },
+ "cou_fiction": {
+  "vi": "Nhân vật và bản đồ là hư cấu, vẽ sơ lược. Số liệu của trò chơi, không phải lịch sử. Bản nháp do AI viết, cần thầy cô kiểm tra.",
+  "en": "The people and maps are fiction, drawn schematically. Game numbers only, not history. An AI draft that needs a teacher's review."
+ },
+ "cou_easy": {
+  "vi": "Chế độ dễ (tầm nhìn hẹp hơn)",
+  "en": "Easy mode (narrower vision)"
+ },
+ "cou_easy_on": {
+  "vi": "Chế độ dễ: BẬT",
+  "en": "Easy mode: ON"
+ },
+ "cou_easy_off": {
+  "vi": "Chế độ dễ: tắt",
+  "en": "Easy mode: off"
+ },
+ "cou_howto": {
+  "vi": "Cách chơi",
+  "en": "How to play"
+ },
+ "cou_help_title": {
+  "vi": "Cách chơi",
+  "en": "How to play"
+ },
+ "cou_help_text": {
+  "vi": "Hình nón vàng là tầm nhìn của lính canh. Bị nón quét trúng thì thanh Bị nghi đầy lên; đầy là bị phát hiện. Ra khỏi tầm nhìn thì thanh tụt dần.\n\nNúp trong bụi cỏ, lau hoặc ruộng lúa: chỉ bị thấy khi lại rất gần. Cúi người thì đi chậm, không gây tiếng và khó bị thấy hơn. Chạy thì nhanh nhưng lính nghe thấy từ xa.\n\nNém sỏi (khi có) để kéo lính canh sang chỗ khác. Đi chậm rãi, canh nhịp tuần tra của họ.",
+  "en": "The yellow cone is what a guard can see. If it sweeps over you the Suspicion bar fills; when it is full you are spotted. Out of sight, the bar slowly drops.\n\nHide in tall grass, reeds or rice: you are only seen from very close. Crouching is slower, silent and harder to spot. Running is fast but guards hear it from far away.\n\nThrow a pebble (when you have one) to draw a guard away. Take your time and learn their patrol."
+ },
+ "cou_keys": {
+  "vi": "Phím: mũi tên hoặc WASD để đi, giữ Shift hoặc Space để chạy, C hoặc Ctrl để cúi người, E để ném sỏi, P hoặc Esc để dừng. Tay cầm: cần trái đi, A chạy, X cúi, B ném sỏi, Start dừng.",
+  "en": "Keys: arrows or WASD to move, hold Shift or Space to run, C or Ctrl to crouch, E to throw a pebble, P or Esc to pause. Gamepad: left stick moves, A runs, X crouches, B throws, Start pauses."
+ },
+ "cou_touch": {
+  "vi": "Cảm ứng: kéo cần điều khiển ở góc trái; đẩy nhẹ thì cúi, đẩy vừa thì đi, đẩy hết cỡ thì chạy. Chạm vào bản đồ để ném sỏi tới chỗ đó.",
+  "en": "Touch: drag the stick at the lower left; a light push crouches, a medium push walks, a full push runs. Tap the map to throw a pebble there."
+ },
+ "cou_help_ok": {
+  "vi": "Đã hiểu, chơi thôi",
+  "en": "Got it, let us play"
+ },
+ "cou_levels": {
+  "vi": "Chọn màn",
+  "en": "Choose a level"
+ },
+ "cou_level": {
+  "vi": "Màn %d: %s",
+  "en": "Level %d: %s"
+ },
+ "cou_best": {
+  "vi": "Tốt nhất: %d sao, %d giây",
+  "en": "Best: %d stars, %d s"
+ },
+ "cou_new": {
+  "vi": "Chưa chơi",
+  "en": "Not played yet"
+ },
+ "cou_stars_total": {
+  "vi": "Tổng số sao: %d / %d",
+  "en": "Stars in all: %d / %d"
+ },
+ "cou_time": {
+  "vi": "Giờ: %d / %d giây",
+  "en": "Time: %d / %d s"
+ },
+ "cou_pebbles": {
+  "vi": "Sỏi: %d",
+  "en": "Pebbles: %d"
+ },
+ "cou_susp": {
+  "vi": "Bị nghi",
+  "en": "Suspicion"
+ },
+ "cou_pause": {
+  "vi": "Dừng",
+  "en": "Pause"
+ },
+ "cou_crouch": {
+  "vi": "Cúi",
+  "en": "Crouch"
+ },
+ "cou_crouch_on": {
+  "vi": "Cúi: BẬT",
+  "en": "Crouch: ON"
+ },
+ "cou_throw": {
+  "vi": "Ném sỏi",
+  "en": "Pebble"
+ },
+ "cou_play": {
+  "vi": "Bắt đầu",
+  "en": "Start"
+ },
+ "cou_resume": {
+  "vi": "Chơi tiếp",
+  "en": "Resume"
+ },
+ "cou_retry": {
+  "vi": "Thử lại",
+  "en": "Try again"
+ },
+ "cou_next": {
+  "vi": "Màn tiếp theo",
+  "en": "Next level"
+ },
+ "cou_to_menu": {
+  "vi": "Về danh sách màn",
+  "en": "Back to the levels"
+ },
+ "cou_leave": {
+  "vi": "Thoát ra",
+  "en": "Leave the game"
+ },
+ "cou_paused": {
+  "vi": "Tạm dừng",
+  "en": "Paused"
+ },
+ "cou_paused_text": {
+  "vi": "Trò chơi đang dừng. Thời gian không chạy.",
+  "en": "The game is paused. The clock is stopped."
+ },
+ "cou_caught": {
+  "vi": "Bị phát hiện, thử lại",
+  "en": "Spotted, try again"
+ },
+ "cou_caught_text": {
+  "vi": "Lính canh đã thấy bạn. Lần sau hãy chờ họ quay đi, núp vào bụi, hoặc cúi người.",
+  "en": "A guard saw you. Next time wait until they look away, hide in cover, or crouch."
+ },
+ "cou_timeout": {
+  "vi": "Hết giờ, thử lại",
+  "en": "Out of time, try again"
+ },
+ "cou_timeout_text": {
+  "vi": "Bức thư đến muộn. Thử đi theo đường khác hoặc nhanh tay hơn.",
+  "en": "The letter was late. Try another route or move a bit faster."
+ },
+ "cou_won": {
+  "vi": "Thư đã đến nơi!",
+  "en": "The letter got through!"
+ },
+ "cou_won_text": {
+  "vi": "Bạn đã mang thư tới cờ. Thời gian: %d giây.",
+  "en": "You brought the letter to the flag. Time: %d s."
+ },
+ "cou_star1": {
+  "vi": "Đến nơi",
+  "en": "Reached the flag"
+ },
+ "cou_star2": {
+  "vi": "Gần như không bị để ý",
+  "en": "Almost unseen"
+ },
+ "cou_star3": {
+  "vi": "Đúng giờ (trong %d giây)",
+  "en": "On time (within %d s)"
+ },
+ "cou_unlocked": {
+  "vi": "Màn tiếp theo đã mở.",
+  "en": "The next level is open."
+ },
+ "cou_last": {
+  "vi": "Bạn đã qua cả 10 màn. Cảm ơn những giao liên thật đã thầm lặng nối liên lạc.",
+  "en": "You finished all 10 levels. Thanks to the real couriers who quietly kept people in touch."
+ },
+ "cou_hist_note": {
+  "vi": "Bối cảnh lịch sử (nguồn trong docs/research/courier.md)",
+  "en": "Historical background (sources in docs/research/courier.md)"
+ },
+ "cou_legend": {
+  "vi": "Chú giải: nón vàng = tầm nhìn; ! = đang nhìn thấy bạn; ? = đi xem tiếng động; xanh đậm = chỗ nấp.",
+  "en": "Key: yellow cone = vision; ! = sees you; ? = going to check a noise; dark green = cover."
+ },
+ "cou_s1_name": {
+  "vi": "Đêm bên sông, 1288",
+  "en": "Riverside night, 1288"
+ },
+ "cou_s1_text": {
+  "vi": "Năm 1288, Đại Việt thắng quân Nguyên - Mông trên sông Bạch Đằng. Trong chiến tranh, tin tức phải đi nhanh và kín. Chúng ta biết chắc từ thời Lý đã có các trạm trên đường để chuyển công văn (đi bộ hoặc đi thuyền), và đến thời Trần có thêm nhiều trạm. Nhưng sử sách ít ghi cách chuyển thư cụ thể năm 1288, nên các màn này là hư cấu, vẽ sơ lược.",
+  "en": "In 1288 Dai Viet defeated the Yuan-Mongol invaders on the Bach Dang River. In war, news has to travel fast and quietly. We know that from the Ly dynasty there were relay stations on the roads for carrying official papers (on foot or by boat), and more were added under the Tran. The records say little about exactly how letters moved in 1288, so these levels are fiction, drawn schematically."
+ },
+ "cou_s2_name": {
+  "vi": "Đường rừng, 1789",
+  "en": "Forest paths, 1789"
+ },
+ "cou_s2_text": {
+  "vi": "Cuối năm 1788, khi quân Thanh vào Thăng Long, Ngô Văn Sở lui về Tam Điệp và cho một viên đô đốc (tên là Tuyết) đi vào Phú Xuân cấp báo cho Nguyễn Huệ. Sau đó quân Tây Sơn tiến ra Bắc và thắng quân Thanh đầu năm 1789. Người đưa tin trong các màn này là nhân vật hư cấu; đường đi chỉ là sơ đồ.",
+  "en": "In late 1788, when the Qing army entered Thang Long, Ngo Van So fell back to Tam Diep and sent an admiral (called Tuyet) south to Phu Xuan to report to Nguyen Hue. The Tay Son army then marched north and beat the Qing in early 1789. The messenger in these levels is fictional, and the paths are only diagrams."
+ },
+ "cou_s3_name": {
+  "vi": "Làng và ruộng lúa, 1946-1954",
+  "en": "Village and rice fields, 1946-1954"
+ },
+ "cou_s3_text": {
+  "vi": "Trong kháng chiến chống Pháp, giao liên đưa thư và tài liệu qua vùng có đồn bốt. Một bưu tá kể rằng anh đi bộ, mỗi chuyến từ vài đến hơn 40 km, và luôn xem kỹ địa hình trước. Ở Mường Lầm (Sơn La) có cô gái giao liên cuộn tài liệu giấu trong ống tre rỗng, giả làm người đi chăn trâu hoặc hái rau. Nhân vật trong game là hư cấu.",
+  "en": "During the war of resistance against the French, couriers carried letters and papers past guarded posts. One postal courier recalled travelling on foot, from a few kilometres to over 40 km a trip, always studying the ground first. At Muong Lam (Son La) a young courier rolled documents inside a hollow bamboo tube and posed as a buffalo herder or a forager. The people in this game are fiction."
+ },
+ "cou_l1_name": {
+  "vi": "Bờ sông đêm",
+  "en": "Riverbank at night"
+ },
+ "cou_l1_hint": {
+  "vi": "Đi từ S tới cờ G. Chờ lính canh quay đi rồi mới qua, hoặc núp trong bụi lau.",
+  "en": "Go from S to the flag G. Wait until the guard looks away, or hide in the reeds."
+ },
+ "cou_l2_name": {
+  "vi": "Bãi lau",
+  "en": "The reed beds"
+ },
+ "cou_l2_hint": {
+  "vi": "Một lính đi tuần, một lính đứng quay đầu. Cúi người thì chậm nhưng khó bị thấy hơn.",
+  "en": "One guard patrols, one stands and scans. Crouching is slower but harder to spot."
+ },
+ "cou_l3_name": {
+  "vi": "Hai lính canh",
+  "en": "Two guards"
+ },
+ "cou_l3_hint": {
+  "vi": "Đi thẳng sẽ bị thấy. Hãy tìm chỗ nấp và canh nhịp tuần tra.",
+  "en": "Walking straight will be seen. Find cover and learn the patrol."
+ },
+ "cou_l4_name": {
+  "vi": "Đường mòn trong rừng",
+  "en": "The forest trail"
+ },
+ "cou_l4_hint": {
+  "vi": "Rừng rậm: bụi rậm che bạn, nhưng chạy thì gây tiếng động.",
+  "en": "Dense forest: bushes hide you, but running makes noise."
+ },
+ "cou_l5_name": {
+  "vi": "Ném sỏi",
+  "en": "A pebble to look at"
+ },
+ "cou_l5_hint": {
+  "vi": "Bạn có vài viên sỏi. Ném sỏi để lính canh đi xem tiếng động.",
+  "en": "You have some pebbles. Throw one so a guard goes to check the noise."
+ },
+ "cou_l6_name": {
+  "vi": "Ngã ba rừng",
+  "en": "Forest crossroads"
+ },
+ "cou_l6_hint": {
+  "vi": "Ba lính canh, nhiều ngã rẽ. Nhìn kỹ nón nhìn của từng người.",
+  "en": "Three guards, many turns. Watch each guard's cone."
+ },
+ "cou_l7_name": {
+  "vi": "Đường làng",
+  "en": "The village lane"
+ },
+ "cou_l7_hint": {
+  "vi": "Nhà và lũy tre che mắt lính, ruộng lúa là chỗ nấp.",
+  "en": "Houses block sight, rice fields are cover."
+ },
+ "cou_l8_name": {
+  "vi": "Giữa cánh đồng",
+  "en": "Across the fields"
+ },
+ "cou_l8_hint": {
+  "vi": "Cánh đồng rộng, ba lính canh. Cần kiên nhẫn và một viên sỏi đúng lúc.",
+  "en": "A wide field, three guards. Patience and a well timed pebble."
+ },
+ "cou_l9_name": {
+  "vi": "Qua chốt",
+  "en": "Past the post"
+ },
+ "cou_l9_hint": {
+  "vi": "Bốn lính canh quanh chốt. Hãy kéo họ đi chỗ khác.",
+  "en": "Four guards around the post. Draw them away."
+ },
+ "cou_l10_name": {
+  "vi": "Chặng cuối",
+  "en": "The last stretch"
+ },
+ "cou_l10_hint": {
+  "vi": "Chặng cuối cùng: dùng mọi điều đã học.",
+  "en": "The last stretch: use everything you learned."
+ }
+}

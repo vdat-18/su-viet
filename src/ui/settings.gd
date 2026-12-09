@@ -5,6 +5,7 @@ const Playtime := preload("res://src/core/playtime.gd")
 const Transfer := preload("res://src/core/transfer.gd")
 const Access := preload("res://src/core/access.gd")
 const Keymap := preload("res://src/core/keymap.gd")
+const Diff := preload("res://src/core/difficulty.gd")
 
 var args: Dictionary = {}
 
@@ -43,7 +44,7 @@ func _ready() -> void:
 	# read quiz questions aloud for children who do not read fast yet (text in src/data/ui/read_aloud.json)
 	vb.add_child(_check(QuizPanel.text("set_read_aloud"), "read_aloud"))
 	vb = _section(col, "set_sec_play")
-	vb.add_child(_check(Loc.t("set_assist"), "assist"))
+	_difficulty_row(vb)  # replaces the old "assist" tick: easy = assist (src/core/difficulty.gd)
 	vb.add_child(_check(Loc.t("set_auto_attack"), "auto_attack"))
 	vb.add_child(_check(Loc.t("set_touch"), "touch"))
 	vb.add_child(UI.button(Keymap.text("km_menu"), func(): Fx.goto("keymap", {"back": "settings"}), Vector2(260, 56)))
@@ -144,6 +145,32 @@ func _check(text: String, key: String, extra: Callable = Callable(), def: bool =
 		if extra.is_valid():
 			extra.call(v))
 	return c
+
+
+## The 4-way difficulty selector (easy / normal / hard / hero) with a one-line description of the picked one.
+func _difficulty_row(box: VBoxContainer) -> void:
+	box.add_child(UI.label(Diff.text("dfc_label"), 22, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false))
+	var row := HFlowContainer.new()
+	row.add_theme_constant_override("h_separation", 10)
+	row.add_theme_constant_override("v_separation", 10)
+	box.add_child(row)
+	var desc := UI.label("", 18, Color(UI.INK, 0.85))
+	var btns := {}
+	var refresh := func():
+		var cur := Diff.current()
+		for id in btns:
+			(btns[id] as Button).modulate = Color(1.0, 0.9, 0.55) if id == cur else Color.WHITE
+		desc.text = Diff.text("dfc_d_" + cur)
+	for id in Diff.IDS:
+		var did: String = id
+		var b := UI.button(Diff.text("dfc_" + did), func():
+			Diff.store(did)
+			refresh.call(), Vector2(150, 56))
+		btns[did] = b
+		row.add_child(b)
+	box.add_child(desc)
+	box.add_child(UI.label(Diff.text("dfc_merit_note"), 16, Color(UI.INK, 0.65)))
+	refresh.call()
 
 
 func _slider(text: String, key: String, extra: Callable) -> HBoxContainer:

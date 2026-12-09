@@ -1,0 +1,550 @@
+{
+ "cbt_title": {
+  "vi": "Binh thư bài",
+  "en": "Binh Thu Cards"
+ },
+ "cbt_intro": {
+  "vi": "Một trò chơi bài ngắn về chiến thuật trong lịch sử Việt Nam. Bạn xây bộ bài gồm Tướng, Quân, Kế và Địa thế, rồi đánh 6 trận mô phỏng các cuộc kháng chiến. Mỗi trận kéo dài khoảng 4-6 phút.",
+  "en": "A short card game about tactics in Vietnamese history. Build a deck of Generals, Troops, Stratagems and Terrain, then fight 6 battles modelled on real wars of resistance. Each battle takes about 4-6 minutes."
+ },
+ "cbt_progress": {
+  "vi": "Đã thắng %d/%d trận",
+  "en": "Battles won %d/%d"
+ },
+ "cbt_btn_campaign": {
+  "vi": "Chiến dịch (6 trận)",
+  "en": "Campaign (6 battles)"
+ },
+ "cbt_btn_deck": {
+  "vi": "Bộ bài của tôi",
+  "en": "My deck"
+ },
+ "cbt_btn_collection": {
+  "vi": "Bộ sưu tập thẻ",
+  "en": "Card collection"
+ },
+ "cbt_btn_help": {
+  "vi": "Cách chơi",
+  "en": "How to play"
+ },
+ "cbt_assist_on": {
+  "vi": "Chế độ hỗ trợ: BẬT (bấm để tắt)",
+  "en": "Assist mode: ON (press to turn off)"
+ },
+ "cbt_assist_off": {
+  "vi": "Chế độ hỗ trợ: TẮT (bấm để bật)",
+  "en": "Assist mode: OFF (press to turn on)"
+ },
+ "cbt_assist_note": {
+  "vi": "Chế độ hỗ trợ cho căn cứ của bạn thêm 8 máu, thêm 1 Lương mỗi lượt và thêm 3 lượt.",
+  "en": "Assist mode gives your base 8 more health, 1 extra Luong each turn and 3 extra turns."
+ },
+ "cbt_note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra lại. Số liệu của trò chơi (Lương, công, máu, sát thương) không phải lịch sử. Mỗi thẻ có ghi chú ngắn kèm nhãn: Có thật hoặc Còn tranh luận.",
+  "en": "Draft, needs a teacher's check. The numbers (Luong, attack, health, damage) are game numbers, not history. Each card has a short note with a label: True or Disputed."
+ },
+ "cbt_help_title": {
+  "vi": "Cách chơi",
+  "en": "How to play"
+ },
+ "cbt_help_1": {
+  "vi": "Mỗi trận có 3 luồng. Quân của bạn ở bên trái, quân địch ở bên phải, mỗi luồng đối đầu nhau. Mỗi bên có một căn cứ.",
+  "en": "Each battle has 3 lanes. Your units are on the left, the enemy's on the right, facing each other in each lane. Each side has a base."
+ },
+ "cbt_help_2": {
+  "vi": "Mỗi lượt bạn có Lương (lúc đầu 3, cứ 3 lượt thêm 1, tối đa 5) và rút 5 thẻ. Mỗi thẻ tốn một ít Lương. Thẻ thừa bị bỏ khi hết lượt.",
+  "en": "Each turn you get Luong (3 at first, +1 every 3 turns, up to 5) and draw 5 cards. Every card costs some Luong. Unused cards are discarded at the end of your turn."
+ },
+ "cbt_help_3": {
+  "vi": "Quân và Tướng đặt vào luồng trống của bạn. Quân mới đến chưa đánh được ngay, trừ quân có Xung phong. Tướng còn có một hiệu ứng khi vào trận. Số đầu là công, số sau là máu.",
+  "en": "Troops and Generals go into an empty lane of yours. A new unit cannot attack at once, unless it has Charge. A General also does an effect when it arrives. The first number is attack, the second is health."
+ },
+ "cbt_help_4": {
+  "vi": "Kế và Địa thế: chọn thẻ, rồi chọn luồng. Địa thế ở lại suốt trận. Thẻ không cần chọn luồng thì bấm hai lần để dùng.",
+  "en": "Stratagems and Terrain: pick the card, then pick a lane. Terrain stays for the whole battle. A card that needs no lane is played by tapping it twice."
+ },
+ "cbt_help_5": {
+  "vi": "Bấm Kết thúc lượt: quân của bạn đánh quân đối diện, hoặc đánh thẳng căn cứ địch nếu luồng trống. Hai bên cùng chịu đòn, trừ quân Bắn xa.",
+  "en": "Press End turn: your units hit the unit opposite, or the enemy base if the lane is empty. Both sides take damage, except Ranged units."
+ },
+ "cbt_help_6": {
+  "vi": "Rồi đến lượt địch. Địch luôn chơi theo cùng một cách và bạn thấy trước các thẻ địch đang cầm. Hãy tính trước!",
+  "en": "Then comes the enemy turn. The enemy always plays the same way and you can see the cards it holds. Plan ahead!"
+ },
+ "cbt_help_7": {
+  "vi": "Thắng khi căn cứ địch về 0 trước hết số lượt. Thua khi căn cứ của bạn về 0 hoặc hết lượt.",
+  "en": "You win when the enemy base reaches 0 before the turns run out. You lose when your base reaches 0 or the turns run out."
+ },
+ "cbt_help_8": {
+  "vi": "Số liệu trong trò chơi là của trò chơi, không phải lịch sử. Sau mỗi trận thắng có mục Điều có thật và bạn chọn 1 trong 3 thẻ mới. Nút Gợi ý chỉ cho bạn một nước đi.",
+  "en": "The numbers are game numbers, not history. After each win you read What really happened and choose 1 of 3 new cards. The Hint button shows one possible move."
+ },
+ "cbt_help_ok": {
+  "vi": "Đã hiểu, bắt đầu!",
+  "en": "Got it, let's start!"
+ },
+ "cbt_back_home": {
+  "vi": "Về màn hình chính",
+  "en": "Back to start"
+ },
+ "cbt_back_map": {
+  "vi": "Về bản đồ chiến dịch",
+  "en": "Back to the campaign map"
+ },
+ "cbt_back_brief": {
+  "vi": "Về màn chuẩn bị",
+  "en": "Back to the briefing"
+ },
+ "cbt_map_intro": {
+  "vi": "Chọn một trận. Thắng trận trước để mở trận sau. Có thể đánh lại bất cứ lúc nào.",
+  "en": "Choose a battle. Win one to open the next. You can replay any battle."
+ },
+ "cbt_map_won": {
+  "vi": "đã thắng %d lần",
+  "en": "won %d times"
+ },
+ "cbt_map_new": {
+  "vi": "mới",
+  "en": "new"
+ },
+ "cbt_map_locked": {
+  "vi": "%d. (khóa: thắng trận trước để mở)",
+  "en": "%d. (locked: win the previous battle)"
+ },
+ "cbt_brief_foe": {
+  "vi": "Đối thủ: %s. Cách đánh: %s",
+  "en": "Opponent: %s. How it plays: %s"
+ },
+ "cbt_brief_tip": {
+  "vi": "Gợi ý: %s",
+  "en": "Tip: %s"
+ },
+ "cbt_brief_limit": {
+  "vi": "Bạn phải thắng trong %d lượt.",
+  "en": "You must win within %d turns."
+ },
+ "cbt_brief_deck": {
+  "vi": "Bộ bài hiện có %d thẻ.",
+  "en": "Your deck has %d cards."
+ },
+ "cbt_brief_go": {
+  "vi": "Vào trận",
+  "en": "Start the battle"
+ },
+ "cbt_deck_illegal": {
+  "vi": "Bộ bài chưa hợp lệ (12-20 thẻ, tối đa 2 bản mỗi thẻ, Tướng chỉ 1 bản, chỉ dùng thẻ bạn có).",
+  "en": "The deck is not legal (12-20 cards, at most 2 copies each, only 1 of each General, only cards you own)."
+ },
+ "cbt_deck_fix": {
+  "vi": "Tự sửa bộ bài",
+  "en": "Fix the deck for me"
+ },
+ "cbt_deck_ok": {
+  "vi": "Bộ bài hợp lệ.",
+  "en": "The deck is legal."
+ },
+ "cbt_deck_reset": {
+  "vi": "Về bộ bài khởi đầu",
+  "en": "Back to the starter deck"
+ },
+ "cbt_deck_title": {
+  "vi": "Bộ bài: %d thẻ (cần %d-%d)",
+  "en": "Deck: %d cards (need %d-%d)"
+ },
+ "cbt_end_turn": {
+  "vi": "Kết thúc lượt (E)",
+  "en": "End turn (E)"
+ },
+ "cbt_hint": {
+  "vi": "Gợi ý (H)",
+  "en": "Hint (H)"
+ },
+ "cbt_quit": {
+  "vi": "Bỏ trận",
+  "en": "Leave"
+ },
+ "cbt_pick": {
+  "vi": "Chọn một thẻ trong tay. Bấm vào luồng để xem quân.",
+  "en": "Pick a card from your hand. Tap a lane to inspect its units."
+ },
+ "cbt_keys": {
+  "vi": "Phím: mũi tên chọn thẻ và luồng, Enter dùng, Esc bỏ chọn, 1-5 chọn thẻ.",
+  "en": "Keys: arrows pick card and lane, Enter plays, Esc cancels, 1-5 pick a card."
+ },
+ "cbt_turn": {
+  "vi": "Lượt %d/%d",
+  "en": "Turn %d/%d"
+ },
+ "cbt_lu": {
+  "vi": "Lương: %d",
+  "en": "Luong: %d"
+ },
+ "cbt_base_me": {
+  "vi": "Căn cứ ta: %d/%d",
+  "en": "Your base: %d/%d"
+ },
+ "cbt_base_foe": {
+  "vi": "Căn cứ địch: %d/%d",
+  "en": "Enemy base: %d/%d"
+ },
+ "cbt_foe_hand": {
+  "vi": "Địch đang cầm: %s",
+  "en": "The enemy holds: %s"
+ },
+ "cbt_choose_lane": {
+  "vi": "Bấm vào một luồng để dùng.",
+  "en": "Tap a lane to use it."
+ },
+ "cbt_tap_again": {
+  "vi": "Bấm lần nữa để dùng.",
+  "en": "Tap again to play it."
+ },
+ "cbt_played": {
+  "vi": "Đã dùng: %s.",
+  "en": "Played: %s."
+ },
+ "cbt_unit_mine": {
+  "vi": "Quân ta:",
+  "en": "Yours:"
+ },
+ "cbt_unit_foe": {
+  "vi": "Quân địch:",
+  "en": "Enemy:"
+ },
+ "cbt_hint_end": {
+  "vi": "Không còn nước đi hay. Hãy kết thúc lượt.",
+  "en": "No good move left. End your turn."
+ },
+ "cbt_hint_play": {
+  "vi": "Thử dùng: %s.",
+  "en": "Try playing: %s."
+ },
+ "cbt_hint_lane": {
+  "vi": "Ở luồng %d.",
+  "en": "In lane %d."
+ },
+ "cbt_err_over": {
+  "vi": "Trận đã kết thúc.",
+  "en": "The battle is over."
+ },
+ "cbt_err_turn": {
+  "vi": "Chưa đến lượt bạn.",
+  "en": "It is not your turn."
+ },
+ "cbt_err_hand": {
+  "vi": "Không có thẻ đó.",
+  "en": "No such card."
+ },
+ "cbt_err_lu": {
+  "vi": "Không đủ Lương.",
+  "en": "Not enough Luong."
+ },
+ "cbt_err_taken": {
+  "vi": "Luồng này đã có quân của bạn.",
+  "en": "You already have a unit in this lane."
+ },
+ "cbt_err_same": {
+  "vi": "Luồng này đã có địa thế đó.",
+  "en": "This lane already has that terrain."
+ },
+ "cbt_err_lane": {
+  "vi": "Hãy chọn một luồng.",
+  "en": "Pick a lane."
+ },
+ "cbt_err_no_mine": {
+  "vi": "Cần có quân của bạn ở luồng đó.",
+  "en": "You need one of your units in that lane."
+ },
+ "cbt_err_no_foe": {
+  "vi": "Cần có quân địch ở luồng đó.",
+  "en": "You need an enemy unit in that lane."
+ },
+ "cbt_ev_foe_play": {
+  "vi": "Địch đặt %s ở luồng %d.",
+  "en": "The enemy places %s in lane %d."
+ },
+ "cbt_ev_die_me": {
+  "vi": "%s của ta ngã xuống ở luồng %d.",
+  "en": "Your %s falls in lane %d."
+ },
+ "cbt_ev_die_foe": {
+  "vi": "%s của địch bị hạ ở luồng %d.",
+  "en": "The enemy %s is defeated in lane %d."
+ },
+ "cbt_ev_base_me": {
+  "vi": "Căn cứ ta mất %d máu.",
+  "en": "Your base loses %d."
+ },
+ "cbt_ev_base_foe": {
+  "vi": "Căn cứ địch mất %d máu.",
+  "en": "The enemy base loses %d."
+ },
+ "cbt_ev_trap": {
+  "vi": "Cọc ngầm ở luồng %d: quân địch chịu %d sát thương.",
+  "en": "Hidden stakes in lane %d: the enemy takes %d damage."
+ },
+ "cbt_ev_yield": {
+  "vi": "%s đầu hàng.",
+  "en": "%s surrenders."
+ },
+ "cbt_ev_truce": {
+  "vi": "Quân địch ngừng đánh lượt này.",
+  "en": "The enemy units hold their attack this turn."
+ },
+ "cbt_win": {
+  "vi": "Chiến thắng!",
+  "en": "Victory!"
+ },
+ "cbt_lose_base": {
+  "vi": "Căn cứ của bạn đã thất thủ.",
+  "en": "Your base has fallen."
+ },
+ "cbt_lose_time": {
+  "vi": "Hết số lượt mà chưa thắng.",
+  "en": "The turns ran out before you won."
+ },
+ "cbt_lose_hint": {
+  "vi": "Thử đổi bộ bài, dùng nút Gợi ý, hoặc bật chế độ hỗ trợ ở màn hình chính.",
+  "en": "Try changing your deck, use the Hint button, or turn on assist mode on the start screen."
+ },
+ "cbt_win_stats": {
+  "vi": "Xong sau %d lượt, căn cứ bạn còn %d máu.",
+  "en": "Done in %d turns, your base had %d health left."
+ },
+ "cbt_debrief": {
+  "vi": "Điều có thật",
+  "en": "What really happened"
+ },
+ "cbt_caveat": {
+  "vi": "Lưu ý:",
+  "en": "Careful:"
+ },
+ "cbt_sources": {
+  "vi": "Nguồn: %s",
+  "en": "Sources: %s"
+ },
+ "cbt_reward_title": {
+  "vi": "Chọn 1 thẻ mới cho bộ sưu tập:",
+  "en": "Choose 1 new card for your collection:"
+ },
+ "cbt_reward_none": {
+  "vi": "Bạn đã có đủ thẻ của trận này.",
+  "en": "You already own all the cards of this battle."
+ },
+ "cbt_retry": {
+  "vi": "Đánh lại",
+  "en": "Try again"
+ },
+ "cbt_coll_title": {
+  "vi": "Bộ sưu tập: %d/%d thẻ",
+  "en": "Collection: %d/%d cards"
+ },
+ "cbt_game_numbers": {
+  "vi": "Số liệu của trò chơi, không phải lịch sử: Lương, công, máu và sát thương chỉ là con số để chơi. Phần ghi chú mới nói về lịch sử.",
+  "en": "Game numbers, not history: Luong, attack, health and damage are only numbers for play. The note is the part that speaks about history."
+ },
+ "cbt_type_tuong": {
+  "vi": "Tướng",
+  "en": "General"
+ },
+ "cbt_types_tuong": {
+  "vi": "Tướng (chỉ 1 bản mỗi thẻ)",
+  "en": "Generals (1 copy each)"
+ },
+ "cbt_type_quan": {
+  "vi": "Quân",
+  "en": "Troop"
+ },
+ "cbt_types_quan": {
+  "vi": "Quân (bộ binh, cung thủ, voi, thuyền, kỵ binh)",
+  "en": "Troops (foot, archers, elephants, boats, cavalry)"
+ },
+ "cbt_type_ke": {
+  "vi": "Kế",
+  "en": "Stratagem"
+ },
+ "cbt_types_ke": {
+  "vi": "Kế (mưu kế có thật trong sử)",
+  "en": "Stratagems (real tactics from the histories)"
+ },
+ "cbt_type_dia": {
+  "vi": "Địa thế",
+  "en": "Terrain"
+ },
+ "cbt_types_dia": {
+  "vi": "Địa thế (ở lại suốt trận)",
+  "en": "Terrain (stays for the battle)"
+ },
+ "cbt_owned": {
+  "vi": "đang có %d",
+  "en": "owned %d"
+ },
+ "cbt_locked": {
+  "vi": "chưa có",
+  "en": "not yet"
+ },
+ "cbt_lu_short": {
+  "vi": "Lương",
+  "en": "Luong"
+ },
+ "cbt_label_true": {
+  "vi": "Có thật",
+  "en": "True"
+ },
+ "cbt_label_disputed": {
+  "vi": "Còn tranh luận",
+  "en": "Disputed"
+ },
+ "cbt_label_game": {
+  "vi": "Chỉ trong trò chơi",
+  "en": "Game only"
+ },
+ "cbt_lane": {
+  "vi": "Luồng %d",
+  "en": "Lane %d"
+ },
+ "cbt_trap": {
+  "vi": "Cọc %d",
+  "en": "Stakes %d"
+ },
+ "cbt_tag_new": {
+  "vi": "mới",
+  "en": "new"
+ },
+ "cbt_tag_dodge": {
+  "vi": "né",
+  "en": "dodge"
+ },
+ "cbt_terr_tide": {
+  "vi": "Triều",
+  "en": "Tide"
+ },
+ "cbt_terr_desc_tide": {
+  "vi": "Cuối lượt bạn, quân địch ở luồng này chịu 1 sát thương (thuyền chịu 3)",
+  "en": "At the end of your turn the enemy here takes 1 damage (boats 3)"
+ },
+ "cbt_terr_marsh": {
+  "vi": "Đầm lầy",
+  "en": "Marsh"
+ },
+ "cbt_terr_desc_marsh": {
+  "vi": "Quân nặng (kỵ binh, voi) của địch ở luồng này yếu đi 3 công, quân khác 1 công",
+  "en": "Enemy heavy troops (cavalry, elephants) here lose 3 attack, others 1"
+ },
+ "cbt_terr_line": {
+  "vi": "Phòng tuyến",
+  "en": "Line"
+ },
+ "cbt_terr_desc_line": {
+  "vi": "Mọi đòn đánh vào luồng này nhẹ đi 1",
+  "en": "Every hit on this lane is 1 weaker"
+ },
+ "cbt_terr_hill": {
+  "vi": "Đồi cao",
+  "en": "Hill"
+ },
+ "cbt_terr_desc_hill": {
+  "vi": "Quân bạn ở luồng này +1 công (cung nỏ +2)",
+  "en": "Your unit here gets +1 attack (ranged +2)"
+ },
+ "cbt_terr_pass": {
+  "vi": "Ải đèo",
+  "en": "Pass"
+ },
+ "cbt_terr_desc_pass": {
+  "vi": "Quân địch ở luồng này yếu đi 1 công và không xung phong được",
+  "en": "The enemy here loses 1 attack and cannot charge"
+ },
+ "cbt_terr_forest": {
+  "vi": "Rừng",
+  "en": "Forest"
+ },
+ "cbt_terr_desc_forest": {
+  "vi": "Quân bạn ở luồng này hồi 1 máu mỗi lượt",
+  "en": "Your unit here heals 1 each turn"
+ },
+ "cbt_terr_wall": {
+  "vi": "Thành",
+  "en": "Wall"
+ },
+ "cbt_terr_desc_wall": {
+  "vi": "Địch không đánh được vào căn cứ qua luồng này",
+  "en": "The enemy cannot hit your base through this lane"
+ },
+ "cbt_fx_dmg_unit": {
+  "vi": "Gây %d sát thương lên quân địch ở luồng",
+  "en": "Deals %d damage to the enemy unit in the lane"
+ },
+ "cbt_fx_dmg_base": {
+  "vi": "Gây %d sát thương lên căn cứ địch",
+  "en": "Deals %d damage to the enemy base"
+ },
+ "cbt_fx_heal_base": {
+  "vi": "Hồi %d máu cho căn cứ của bạn",
+  "en": "Heals your base by %d"
+ },
+ "cbt_fx_atk_all": {
+  "vi": "Mọi quân của bạn +%d công",
+  "en": "All your units get +%d attack"
+ },
+ "cbt_fx_hp_all": {
+  "vi": "Mọi quân của bạn +%d máu",
+  "en": "All your units get +%d health"
+ },
+ "cbt_fx_draw": {
+  "vi": "Rút thêm %d thẻ",
+  "en": "Draw %d more cards"
+ },
+ "cbt_fx_lu": {
+  "vi": "Thêm %d Lương",
+  "en": "Gain %d Luong"
+ },
+ "cbt_fx_starve": {
+  "vi": "Địch bị trừ %d Lương trong %d lượt tới",
+  "en": "The enemy loses %d Luong for the next %d turns"
+ },
+ "cbt_fx_weak_all": {
+  "vi": "Mọi quân địch yếu đi %d công đến hết lượt địch",
+  "en": "All enemy units lose %d attack until their turn ends"
+ },
+ "cbt_fx_stake": {
+  "vi": "Cắm cọc: quân địch đầu tiên đánh qua luồng này chịu %d sát thương",
+  "en": "Stakes: the first enemy attacking through this lane takes %d damage"
+ },
+ "cbt_fx_haste": {
+  "vi": "Mọi quân vừa đặt của bạn được đánh ngay",
+  "en": "All your new units may attack at once"
+ },
+ "cbt_fx_ambush": {
+  "vi": "Quân bạn ở luồng đánh ngay, gấp đôi sát thương, không bị phản đòn",
+  "en": "Your unit in the lane strikes now for double damage, with no counter-hit"
+ },
+ "cbt_fx_strike": {
+  "vi": "Quân bạn ở luồng đánh ngay",
+  "en": "Your unit in the lane attacks now"
+ },
+ "cbt_fx_feint": {
+  "vi": "Quân bạn né mọi đòn đến lượt sau; địch ở luồng chịu %d sát thương",
+  "en": "Your unit dodges all blows until your next turn; the enemy in the lane takes %d"
+ },
+ "cbt_fx_persuade": {
+  "vi": "Quân địch ở luồng có máu từ %d trở xuống sẽ đầu hàng",
+  "en": "The enemy unit in the lane with %d health or less surrenders"
+ },
+ "cbt_fx_truce": {
+  "vi": "Lượt tới quân địch không tấn công",
+  "en": "The enemy units do not attack on their next turn"
+ },
+ "cbt_fx_terrain": {
+  "vi": "Dựng địa thế ở luồng",
+  "en": "Builds terrain in the lane"
+ },
+ "cbt_tr_xung": {
+  "vi": "Xung phong: đánh ngay khi vào trận",
+  "en": "Charge: attacks as soon as it arrives"
+ },
+ "cbt_tr_xa": {
+  "vi": "Bắn xa: không bị phản đòn",
+  "en": "Ranged: takes no counter-hit"
+ }
+}

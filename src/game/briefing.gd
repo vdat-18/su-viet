@@ -12,6 +12,7 @@ extends Control
 signal done(choice: String)
 
 const StoryBridge := preload("res://src/core/story_bridge.gd")
+const Diff := preload("res://src/core/difficulty.gd")
 const CHOICES := ["follow", "line", "ambush"]
 ## must match army.gd: it looks for a hiding place in rings up to this far from the hero
 const AMBUSH_SEARCH := 720.0
@@ -183,6 +184,13 @@ func _build() -> void:
 	var yr := UI.label(Loc.pick(run.ep.get("year", "")), 20, Color(UI.INK, 0.75), HORIZONTAL_ALIGNMENT_LEFT, false)
 	yr.size_flags_vertical = Control.SIZE_SHRINK_END
 	head.add_child(yr)
+	var gap := Control.new()  # one-tap difficulty chip (key D), saved like the settings selector
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(gap)
+	_chip = UI.button("", func(): _cycle_difficulty(), Vector2(260, 56))
+	_chip.focus_mode = Control.FOCUS_NONE
+	head.add_child(_chip)
+	_refresh_chip()
 	root.add_child(head)
 	var before := UI.label(Loc.t("sl_previous") + ": " + StoryBridge.previous(str(run.ep.get("id", ""))), 18, UI.INDIGO)
 	before.custom_minimum_size = Vector2(1140, 0)
@@ -305,11 +313,28 @@ func _input(event: InputEvent) -> void:
 			_select(CHOICES[1])
 		KEY_3, KEY_KP_3:
 			_select(CHOICES[2])
+		KEY_D:
+			_cycle_difficulty()
 		KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
 			_finish()
 		_:
 			return
 	get_viewport().set_input_as_handled()
+
+
+var _chip: Button = null
+
+
+func _refresh_chip() -> void:
+	_chip.text = Diff.text("dfc_chip") % Diff.text("dfc_" + str(run.diff))
+	_chip.modulate = Color(1.0, 0.9, 0.55) if Diff.is_hard(str(run.diff)) else Color.WHITE
+
+
+func _cycle_difficulty() -> void:
+	var nxt: String = Diff.IDS[(Diff.IDS.find(str(run.diff)) + 1) % Diff.IDS.size()]
+	Diff.store(nxt)
+	run.set_difficulty(nxt)
+	_refresh_chip()
 
 
 func _finish() -> void:

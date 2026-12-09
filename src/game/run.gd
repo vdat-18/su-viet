@@ -27,6 +27,8 @@ const KINDS := {
 }
 
 const Access := preload("res://src/core/access.gd")
+const Diff := preload("res://src/core/difficulty.gd")
+const BossRush := preload("res://src/core/boss_rush_logic.gd")
 var args: Dictionary = {}
 var ep: Dictionary = {}
 var mode: Dictionary = {}
@@ -114,6 +116,9 @@ var swing_t := 0.0
 var swing_dir := Vector2.RIGHT
 var heat := 0
 var assist := false
+var diff := "normal"          # difficulty id (src/core/difficulty.gd); "easy" also sets assist
+var dm: Dictionary = {}       # the multipliers of that difficulty
+var boss_only := false        # boss duel (args.boss_only, "Đấu trường thủ lĩnh"): no waves, only the boss + a small squad
 var auto_attack := false  # kids / phones: swing automatically at the nearest enemy in range
 var touch: Control = null
 var _prev_phase := ""
@@ -241,19 +246,25 @@ func _ready() -> void:
 	bot =OS.get_cmdline_user_args().has("--bot")
 	bot_passive = OS.get_cmdline_user_args().has("--passive")
 	heat = int(Save.get_v("heat", 0))
-	assist = bool(Save.get_v("assist", false))
+	boss_only = bool(args.get("boss_only", false)) or OS.get_cmdline_user_args().has("--boss-only")  # --boss-only: test hook
+	if boss_only:
+		endless = false
+		short = false
+		defend = false
+		cycles = 0  # the boss cycle starts at once
+	set_difficulty(_start_difficulty(), false)
 	auto_attack = bool(Save.get_v("auto_attack", false))
 	weapon = str(Save.get_v("weapon", "cung"))
 	if not (Save.get_v("unlocks") as Array).has(weapon):
 		weapon = "cung"
 	stakes_left = _stake_cap()
-	if not short:
+	if not short and not boss_only:
 		Save.set_v("runs", int(Save.get_v("runs", 0)) + 1)
 	if not tide_mode and not line_rule:
 		WW = 2240.0
 		WH = 1260.0 if land else H
 	var rname := str(mode.get("rule", ""))
-	if rname != "" and rname != "line" and not endless and not short:  # episode rules count on a fixed number of waves
+	if rname != "" and rname != "line" and not endless and not short and not boss_only:  # episode rules count on a fixed number of waves
 		rule = _module("res://src/game/rules/%s.gd" % rname)
 		if rule:
 			rule.set("run", self)
@@ -283,19 +294,21 @@ func _ready() -> void:
 	overlay = ov
 	add_child(overlay)
 	_make_player()
-	if defend:
+	if boss_only and float(args.get("carry_hp", 0.0)) > 0.0:  # boss chain: the hero arrives with the health he had left
+		player.hp = maxf(player.max_hp * 0.25, player.max_hp * clampf(float(args["carry_hp"]), 0.0, 1.0))
+	if defend and not boss_only:
 		_make_target()
 	army = _module("res://src/game/army.gd") if not tide_mode else null  # the tide levels are tuned around a lone lure boat
 	if army:
 		army.set("run", self)
 		add_child(army)
-		army.setup(self, int(mode.get("army", 6 if land else 4)))
+		army.setup(self, mini(int(mode.get("army", 6 if land else 4)), 4) if boss_only else int(mode.get("army", 6 if land else 4)))
 	hero_ally = _attach("res://src/game/hero_ally.gd")
 	if rule:
 		add_child(rule)
 		if rule.has_method("setup"):
 			rule.setup(self)
-	side = _attach("res://src/game/objectives.gd") if not endless and not short else null
+	side = _attach("res://src/game/objectives.gd") if not endless and not short and not boss_only else null
 	coach = _attach("res://src/game/coach.gd") if not bot else null
 	for a in OS.get_cmdline_user_args():  # bot / QA: --mutators=fog,fast
 		if str(a).begins_with("--mutators="):
@@ -316,7 +329,7 @@ func _ready() -> void:
 	Music.prewarm(["boss", "win", "lose"])
 	state = "intro"
 	_adapt_setup()
-	var brief = _module("res://src/game/briefing.gd") if not bot and not endless and not short and not args.has("no_brief") else null
+	var brief = _module("res://src/game/briefing.gd") if not bot and not endless and not short and not boss_only and not args.has("no_brief") else null
 	if brief:
 		hud.add_child(brief)
 		brief.done.connect(func(choice: String):
@@ -399,14 +412,35 @@ func _refresh_cmd_buttons() -> void:
 		(b as Button).modulate = Color(1, 1, 1) if on else Color(0.72, 0.72, 0.72)
 
 
+## Difficulty (src/core/difficulty.gd): --difficulty=<id> (bot / QA) > args.difficulty > the saved choice.
+func _start_difficulty() -> String:
+	for a in OS.get_cmdline_user_args():
+		if str(a).begins_with("--difficulty="):
+			return Diff.clean(str(a).get_slice("=", 1))
+	if args.has("difficulty"):
+		return Diff.clean(args["difficulty"])
+	return Diff.current()
+
+
+## Switch difficulty (also from the briefing chip). Before the battle starts only; refills the hero's health.
+func set_difficulty(id: String, rebuild := true) -> void:
+	var old_k := float(dm["player_hp"]) if not dm.is_empty() else 1.0
+	diff = Diff.clean(id)
+	dm = Diff.mult(diff)
+	assist = diff == "easy"
+	if rebuild and player:  # scale (keeps mutator / upgrade effects on max hp), refill: nothing has happened yet
+		player.max_hp *= float(dm["player_hp"]) / old_k
+		player.hp = player.max_hp
+
+
 func _stake_cap() -> int:
 	return 8 + int(mods["stake_cap"]) + Save.perm_level("stakes") * 2
 
 
 func _max_hp() -> float:
 	var hp := 100.0 + Save.perm_level("hp") * 10.0 + float(mods["maxhp"])
-	if assist:
-		hp *= 1.4
+	if float(dm["player_hp"]) != 1.0:
+		hp *= float(dm["player_hp"])  # easy = the old assist option (x1.4)
 	elif Save.struggling():
 		hp *= 1.2  # adaptive: gentle help when recent quiz answers were mostly wrong
 	return hp
@@ -629,7 +663,9 @@ func _queue_wave() -> void:
 		var w2: Dictionary = waves[1] if waves.size() > 1 else waves[0]
 		for k in ["heavy", "archer", "light"]:
 			spec[k] = int(spec.get(k, 0)) + int(w2.get(k, 0))
-	var hm := 1.0 + 0.25 * heat
+	var hm := (1.0 + 0.25 * heat) * float(dm["count"])
+	if boss_only:
+		spec = {}  # boss duel: no waves
 	if endless and not waves.is_empty():
 		spec = waves[cycle % waves.size()]
 		hm *= minf(1.0 + 0.1 * cycle, 3.0)
@@ -638,13 +674,15 @@ func _queue_wave() -> void:
 			Fx.main.toast(Loc.t("endless_big"), UI.RED)
 	for k in ["heavy", "archer", "light"]:
 		var n := int(round(float(spec.get(k, 0)) * hm))
+		if int(spec.get(k, 0)) > 0:
+			n = maxi(n, 1)  # difficulty: never fewer than one of a kind that the wave has
 		for i in n:
 			wave_queue.append(k)
 	wave_queue.shuffle()
 	_announced = false
 	if boss_cycle and not boss_spawned:
 		wave_queue.push_front("boss")
-		var esc: Dictionary = mode.get("boss", {}).get("escort", {})
+		var esc: Dictionary = mode.get("boss", {}).get("escort", {}) if not boss_only else {}
 		for k in esc:
 			for i in int(esc[k]):
 				wave_queue.append(k)
@@ -1172,6 +1210,10 @@ func _spawn(kind: String, at: Vector2 = Vector2.INF) -> void:
 		u.max_hp *= 1.0 + 0.06 * cycle
 		u.hp = u.max_hp
 		u.contact_dmg *= minf(1.0 + 0.03 * cycle, 2.0)
+	if float(dm["hp"]) != 1.0:  # difficulty
+		u.max_hp *= float(dm["hp"])
+		if kind != "boss" or boss_hp_saved < 0.0:
+			u.hp = u.max_hp
 	if helper:  # Ông Sử's help: enemies a little weaker (hp -10%)
 		u.max_hp *= HELPER_HP
 		u.hp *= HELPER_HP
@@ -1251,7 +1293,7 @@ func _update_enemies(delta: float) -> void:
 			if e.charge_t > 0.0 and e.charge_t < 0.7:
 				desired = e.charge_dir * 560.0
 		else:
-			var spd: float = e.speed * (0.75 if assist else 1.0)
+			var spd: float = e.speed * float(dm["speed"])
 			match e.kind:
 				"light":
 					e.ai_t += delta
@@ -1335,7 +1377,7 @@ func _update_enemies(delta: float) -> void:
 			continue
 		# contact with player
 		if player.position.distance_to(e.position) < player.radius + e.radius * 0.8 and e.spawn_t <= 0.0:
-			_hurt_player(e.contact_dmg * (0.6 if assist else 1.0) * (HELPER_DMG if helper else 1.0), e)
+			_hurt_player(e.contact_dmg * float(dm["damage"]) * (HELPER_DMG if helper else 1.0), e)
 			if e.charge_t > 0.0:
 				e.charge_t = 0.0
 		if target and target.hp > 0.0 and target.position.distance_to(e.position) < target.radius + e.radius * 0.8 and e.spawn_t <= 0.0:
@@ -1389,7 +1431,7 @@ func _enemy_shot(e: Unit, at: Vector2, _n: int, off: float, dmg: float, spd: flo
 	p.team = 1
 	p.position = e.position
 	p.vel = (at - e.position).normalized().rotated(off) * spd
-	p.dmg = dmg * (0.6 if assist else 1.0) * (HELPER_DMG if helper else 1.0)
+	p.dmg = dmg * float(dm["damage"]) * (HELPER_DMG if helper else 1.0)
 	p.life = 2.4
 	p.radius = 9.0
 	p.color = Color("5a1d1d")
@@ -1485,7 +1527,7 @@ func _can_ambush() -> bool:
 func _damage_enemy(e: Unit, dmg: float, from_ally := false, amb := false) -> void:
 	if not is_instance_valid(e) or e.hp <= 0.0:
 		return
-	var d := dmg * (1.5 if e.is_stuck() else 1.0) * (1.35 if buff_t > 0.0 else 1.0)
+	var d := dmg * (1.5 if e.is_stuck() else 1.0) * (1.35 if buff_t > 0.0 else 1.0) * float(dm["ally"] if from_ally else dm["hero"])
 	if amb:
 		# struck from cover: the enemy did not see it coming
 		d *= 2.0
@@ -1519,7 +1561,7 @@ func _add_combo() -> void:
 
 func _kill(e: Unit, from_ally := false) -> void:
 	kills += 1
-	if e.kind == "heavy" and randf() < 0.35:
+	if e.kind == "heavy" and randf() < 0.35 * float(dm["drop"]):
 		_drop_scroll(e.position)
 	var m := int(round(float(e.merit) * float(mods["merit_mul"]) * (1.0 + 0.3 * heat)))
 	run_merit += m
@@ -2096,7 +2138,7 @@ func _update_cycle_label() -> void:
 	if line_rule:
 		hud_cycle.text = "%s: %d" % [Loc.t("line_name"), maxi(line_hp, 0)]
 	elif not tide_mode:
-		hud_cycle.text = ""  # the top label already shows "Wave n/3"
+		hud_cycle.text = _diff_badge()  # the top label already shows "Wave n/3"
 	elif endless:
 		hud_cycle.text = ""
 	elif boss_cycle:
@@ -2105,7 +2147,13 @@ func _update_cycle_label() -> void:
 		hud_cycle.text = "%s %d/%d" % [Loc.t("hud_cycle"), cycle + 1, cycles]
 
 
+func _diff_badge() -> String:
+	return Loc.t("dfc_badge_" + diff) if Diff.is_hard(diff) else ""
+
+
 func _show_banner(title: String, sub: String) -> void:
+	if _diff_badge() != "":
+		sub += "   [" + _diff_badge() + "]"
 	banner.text = title + "\n" + sub
 	banner.modulate.a = 0.0
 	banner.visible = true
@@ -2305,6 +2353,9 @@ func _end_run(win: bool) -> void:
 	if mut != null:  # mutator challenge: own score and results, the campaign (done, stars, merit) is left alone
 		mut.on_end(win)
 		return
+	if boss_only:  # boss duel / chain: own best times, the campaign is left alone
+		_end_boss_only(win)
+		return
 	if endless:
 		_end_endless()
 		return
@@ -2329,10 +2380,14 @@ func _end_run(win: bool) -> void:
 	if bonus:
 		run_merit += 15
 	var gain := int(round(float(run_merit) * (1.0 if win else 0.6)))
+	var dfc_bonus := Diff.merit_gain(gain, diff) - gain  # hard / hero: small extra merit, never a reduction
+	gain += dfc_bonus
 	Save.add_merit(gain)
 	Save.save()
 	Sfx.play("win" if win else "lose")
-	var res := {"episode": ep["id"], "win": win, "stars": stars, "merit": gain, "kills": kills, "stuck_kills": stuck_kills,
+	if dfc_bonus > 0 and not bot:
+		Fx.main.toast(Loc.t("dfc_bonus") % dfc_bonus, UI.GOLD)
+	var res := {"difficulty": diff, "episode": ep["id"], "win": win, "stars": stars, "merit": gain, "kills": kills, "stuck_kills": stuck_kills,
 		"quiz_right": quiz_right, "quiz_total": quiz_total, "time": int(time_total), "upgrades": taken, "scrolls": scrolls_read,
 		"helper": helper, "bonus": bonus, "side": (side.title() if side != null and side.has_method("title") else ""), "formation": briefing_choice}
 	if bot:
@@ -2342,6 +2397,28 @@ func _end_run(win: bool) -> void:
 			Fx.goto("story", {"episode": ep["id"], "beats": "outro", "then": "results", "results": res})
 		else:
 			Fx.goto("results", res))
+
+
+## Boss duel ("Đấu trường thủ lĩnh", src/ui/boss_rush.gd): args.boss_only, optional args.chain (episode ids),
+## args.chain_i (index), args.carry_hp (hero health fraction kept between bosses), args.chain_t (seconds so far).
+func _end_boss_only(win: bool) -> void:
+	var t := float(args.get("chain_t", 0.0)) + time_total
+	var chain: Array = args.get("chain", []) if args.get("chain", []) is Array else []
+	var ci := int(args.get("chain_i", 0))
+	if bot:
+		return
+	Save.set_v("kills", int(Save.get_v("kills", 0)) + kills)
+	get_tree().create_timer(1.6).timeout.connect(func():
+		if win and ci + 1 < chain.size():
+			var nxt := args.duplicate()
+			nxt["episode"] = chain[ci + 1]
+			nxt["chain_i"] = ci + 1
+			nxt["chain_t"] = t
+			nxt["carry_hp"] = clampf(player.hp / player.max_hp, 0.0, 1.0)
+			Fx.goto("run", nxt)
+		else:
+			var rec_id := "chain" if chain.size() > 0 else str(ep["id"])
+			Fx.goto("boss_rush", {"result": BossRush.finish(rec_id, win, t, diff), "back": str(args.get("br_back", "explore")), "episode": str(ep["id"])}))
 
 
 func _end_endless() -> void:
@@ -2424,7 +2501,7 @@ func _adapt_entry() -> Dictionary:
 
 
 func _adapt_setup() -> void:
-	if short or endless or assist:
+	if short or endless or assist or boss_only:
 		return
 	if bot:
 		if OS.get_cmdline_user_args().has("--helper"):  # test hook: play the bot with the help on

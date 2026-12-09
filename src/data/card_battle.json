@@ -1,0 +1,2176 @@
+{
+ "_about": "AI-drafted card battler 'Binh thu bai'. Card numbers (cost, attack, health, damage) are GAME-ONLY balance numbers, not history. Labels: true = recorded in the sources the game uses; disputed = sources disagree or evidence is incomplete; game = game mechanic / enemy-only card. Every card and debrief needs a teacher or historian review. Sources: docs/research/card_battle.md",
+ "cards": [
+  {
+   "id": "t_ngo_quyen",
+   "type": "tuong",
+   "cost": 3,
+   "name": {
+    "vi": "Ngô Quyền",
+    "en": "Ngo Quyen"
+   },
+   "note": {
+    "vi": "Năm 938 đánh tan hạm đội Nam Hán trên sông Bạch Đằng bằng thủy triều và cọc. Việc có bãi cọc năm 938 chưa được xác nhận chắc chắn.",
+    "en": "In 938 he beat the Southern Han fleet on the Bach Dang River using the tide and stakes. A stake field of 938 is not firmly confirmed."
+   },
+   "label": "disputed",
+   "src": [
+    "src/data/tactics_codex.json",
+    "src/data/people.json"
+   ],
+   "atk": 3,
+   "hp": 4,
+   "kind": "tuong",
+   "fx": [
+    [
+     "stake",
+     3
+    ]
+   ],
+   "person": "ngo_quyen",
+   "codex": "coc_ngam"
+  },
+  {
+   "id": "t_tran_hung_dao",
+   "type": "tuong",
+   "cost": 4,
+   "name": {
+    "vi": "Trần Hưng Đạo",
+    "en": "Tran Hung Dao"
+   },
+   "note": {
+    "vi": "Viết Hịch tướng sĩ để khích lệ quân và chỉ huy trận Bạch Đằng năm 1288.",
+    "en": "Wrote the Call to Officers to rouse the troops and commanded at Bach Dang in 1288."
+   },
+   "label": "true",
+   "src": [
+    "src/data/people.json",
+    "docs/research/ep16_diephong_mongnguyen.md",
+    "docs/research/ep17_bachdang1288.md"
+   ],
+   "atk": 4,
+   "hp": 5,
+   "kind": "tuong",
+   "fx": [
+    [
+     "atk_all",
+     1
+    ]
+   ],
+   "person": "tran_hung_dao"
+  },
+  {
+   "id": "t_le_hoan",
+   "type": "tuong",
+   "cost": 3,
+   "name": {
+    "vi": "Lê Hoàn",
+    "en": "Le Hoan"
+   },
+   "note": {
+    "vi": "Lên ngôi năm 980, thắng quân Tống năm 981. Sử Tống chép ông giả xin hàng để quân Tống chủ quan.",
+    "en": "Became king in 980 and beat the Song in 981. Song records say he pretended to ask to surrender so the Song grew careless."
+   },
+   "label": "true",
+   "src": [
+    "src/data/people.json",
+    "src/data/tactics_codex.json"
+   ],
+   "atk": 3,
+   "hp": 3,
+   "kind": "tuong",
+   "fx": [
+    [
+     "weak_all",
+     1
+    ]
+   ],
+   "person": "le_hoan",
+   "codex": "lam_chu_quan"
+  },
+  {
+   "id": "t_ly_thuong_kiet",
+   "type": "tuong",
+   "cost": 3,
+   "name": {
+    "vi": "Lý Thường Kiệt",
+    "en": "Ly Thuong Kiet"
+   },
+   "note": {
+    "vi": "Cuối năm 1075 chủ động đánh các châu Khâm, Liêm, Ung của nhà Tống, rồi dựng phòng tuyến sông Như Nguyệt.",
+    "en": "In late 1075 he attacked the Song prefectures of Kham, Liem and Ung on his own initiative, then built the Nhu Nguyet defence line."
+   },
+   "label": "true",
+   "src": [
+    "src/data/people.json",
+    "docs/research/ep15_lythuongkiet1077.md",
+    "src/data/tactics_codex.json"
+   ],
+   "atk": 3,
+   "hp": 4,
+   "kind": "tuong",
+   "tr": [
+    "xung"
+   ],
+   "person": "ly_thuong_kiet",
+   "codex": "tien_phat"
+  },
+  {
+   "id": "t_le_loi",
+   "type": "tuong",
+   "cost": 4,
+   "name": {
+    "vi": "Lê Lợi",
+    "en": "Le Loi"
+   },
+   "note": {
+    "vi": "Dựng cờ khởi nghĩa Lam Sơn năm 1418 và lên ngôi năm 1428.",
+    "en": "Raised the Lam Son uprising in 1418 and took the throne in 1428."
+   },
+   "label": "true",
+   "src": [
+    "src/data/people.json",
+    "docs/research/ep18_lamson1418.md"
+   ],
+   "atk": 4,
+   "hp": 4,
+   "kind": "tuong",
+   "fx": [
+    [
+     "draw",
+     2
+    ]
+   ],
+   "person": "le_loi"
+  },
+  {
+   "id": "t_nguyen_trai",
+   "type": "tuong",
+   "cost": 2,
+   "name": {
+    "vi": "Nguyễn Trãi",
+    "en": "Nguyen Trai"
+   },
+   "note": {
+    "vi": "Làm quân sư cho Lê Lợi, viết thư khuyên các tướng Minh đầu hàng và viết Bình Ngô đại cáo.",
+    "en": "Adviser to Le Loi. He wrote letters urging Ming generals to surrender and wrote the Great Proclamation on the Defeat of the Ngo."
+   },
+   "label": "true",
+   "src": [
+    "src/data/people.json",
+    "docs/research/ep18_lamson1418.md",
+    "src/data/tactics_codex.json"
+   ],
+   "atk": 1,
+   "hp": 3,
+   "kind": "tuong",
+   "fx": [
+    [
+     "persuade",
+     3
+    ]
+   ],
+   "person": "nguyen_trai",
+   "codex": "du_hang"
+  },
+  {
+   "id": "t_quang_trung",
+   "type": "tuong",
+   "cost": 5,
+   "name": {
+    "vi": "Quang Trung (Nguyễn Huệ)",
+    "en": "Quang Trung (Nguyen Hue)"
+   },
+   "note": {
+    "vi": "Hành quân thần tốc, chia nhiều đạo từ Tam Điệp, đại phá quân Thanh dịp Tết Kỷ Dậu 1789.",
+    "en": "Marched at lightning speed, split into columns from Tam Diep and crushed the Qing army at the Lunar New Year of 1789."
+   },
+   "label": "true",
+   "src": [
+    "src/data/people.json",
+    "docs/research/ep21_quangtrung1789.md",
+    "src/data/tactics_codex.json"
+   ],
+   "atk": 5,
+   "hp": 5,
+   "kind": "tuong",
+   "tr": [
+    "xung"
+   ],
+   "fx": [
+    [
+     "haste",
+     0
+    ]
+   ],
+   "person": "quang_trung",
+   "codex": "than_toc"
+  },
+  {
+   "id": "t_tran_thu_do",
+   "type": "tuong",
+   "cost": 2,
+   "name": {
+    "vi": "Trần Thủ Độ",
+    "en": "Tran Thu Do"
+   },
+   "note": {
+    "vi": "Năm 1258, theo Toàn thư, ông tâu vua đừng lo: đầu thần chưa rơi xuống đất thì xin bệ hạ đừng lo.",
+    "en": "In 1258, according to the Toan thu, he told the king not to worry: while his head was still on his shoulders there was no need."
+   },
+   "label": "true",
+   "src": [
+    "src/data/people.json",
+    "docs/research/ep16_diephong_mongnguyen.md"
+   ],
+   "atk": 2,
+   "hp": 3,
+   "kind": "tuong",
+   "fx": [
+    [
+     "heal_base",
+     4
+    ]
+   ],
+   "person": "tran_thu_do"
+  },
+  {
+   "id": "t_ba_trieu",
+   "type": "tuong",
+   "cost": 3,
+   "name": {
+    "vi": "Bà Triệu",
+    "en": "Lady Trieu"
+   },
+   "note": {
+    "vi": "Năm 248 nổi dậy ở Cửu Chân chống nhà Ngô. Chuyện cưỡi voi và các chi tiết khác bị tranh luận nên trò chơi không dùng.",
+    "en": "Rose in Cuu Chan in 248 against the Wu. The elephant story and other details are debated, so the game does not use them."
+   },
+   "label": "true",
+   "src": [
+    "src/data/people.json",
+    "docs/research/ep05_batrieu.md"
+   ],
+   "atk": 4,
+   "hp": 3,
+   "kind": "tuong",
+   "fx": [
+    [
+     "dmg_unit",
+     2
+    ]
+   ],
+   "person": "ba_trieu"
+  },
+  {
+   "id": "t_dao_duy_tu",
+   "type": "tuong",
+   "cost": 3,
+   "name": {
+    "vi": "Đào Duy Từ",
+    "en": "Dao Duy Tu"
+   },
+   "note": {
+    "vi": "Vạch kế hoạch xây lũy Thầy ở Quảng Bình, một tuyến thành lũy chắn đường quân từ phía bắc.",
+    "en": "Planned the Thay Ramparts in Quang Binh, a wall line blocking armies from the north."
+   },
+   "label": "true",
+   "src": [
+    "src/data/people.json"
+   ],
+   "atk": 2,
+   "hp": 4,
+   "kind": "tuong",
+   "fx": [
+    [
+     "terrain",
+     "line"
+    ]
+   ],
+   "person": "dao_duy_tu"
+  },
+  {
+   "id": "t_pham_ngu_lao",
+   "type": "tuong",
+   "cost": 3,
+   "name": {
+    "vi": "Phạm Ngũ Lão",
+    "en": "Pham Ngu Lao"
+   },
+   "note": {
+    "vi": "Tướng nhà Trần (1255-1320), phục vụ năm 1285 và 1288, nổi tiếng với bài thơ Thuật hoài ca ngợi khí thế quân Trần.",
+    "en": "Tran general (1255-1320) who served in 1285 and 1288, famous for the poem Thuat hoai praising the spirit of the Tran army."
+   },
+   "label": "true",
+   "src": [
+    "src/data/people.json",
+    "docs/research/ep16_diephong_mongnguyen.md"
+   ],
+   "atk": 3,
+   "hp": 4,
+   "kind": "tuong",
+   "fx": [
+    [
+     "hp_all",
+     1
+    ]
+   ],
+   "person": "pham_ngu_lao"
+  },
+  {
+   "id": "q_giao",
+   "type": "quan",
+   "cost": 1,
+   "name": {
+    "vi": "Lính giáo",
+    "en": "Spearman"
+   },
+   "note": {
+    "vi": "Giáo là vũ khí rất phổ biến của bộ binh nhiều thời kỳ.",
+    "en": "The spear was the common weapon of foot soldiers in many periods."
+   },
+   "label": "true",
+   "src": [
+    "src/data/army_types.json"
+   ],
+   "atk": 2,
+   "hp": 2,
+   "kind": "bo"
+  },
+  {
+   "id": "q_dan_binh",
+   "type": "quan",
+   "cost": 1,
+   "name": {
+    "vi": "Dân binh giữ làng",
+    "en": "Village militia"
+   },
+   "note": {
+    "vi": "Trong các cuộc kháng chiến, nhiều người dân thường cùng cầm vũ khí bảo vệ làng.",
+    "en": "In the wars of resistance many ordinary villagers took up arms to defend their villages."
+   },
+   "label": "true",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "atk": 1,
+   "hp": 3,
+   "kind": "bo"
+  },
+  {
+   "id": "q_cung",
+   "type": "quan",
+   "cost": 1,
+   "name": {
+    "vi": "Cung thủ",
+    "en": "Archer"
+   },
+   "note": {
+    "vi": "Cung tên bắn từ xa nên kẻ địch khó phản công ngay.",
+    "en": "Bows hit from a distance, so the enemy cannot hit back at once."
+   },
+   "label": "true",
+   "src": [
+    "src/data/army_types.json"
+   ],
+   "atk": 2,
+   "hp": 1,
+   "kind": "cung",
+   "tr": [
+    "xa"
+   ]
+  },
+  {
+   "id": "q_thuyen_nhe",
+   "type": "quan",
+   "cost": 1,
+   "name": {
+    "vi": "Thuyền nhẹ",
+    "en": "Light boat"
+   },
+   "note": {
+    "vi": "Thuyền nhỏ nhanh nhẹn, dùng để nhử và quấy địch trên sông.",
+    "en": "Small quick boats were used to lure and harass the enemy on rivers."
+   },
+   "label": "true",
+   "src": [
+    "docs/research/ep17_bachdang1288.md"
+   ],
+   "atk": 2,
+   "hp": 2,
+   "kind": "thuyen"
+  },
+  {
+   "id": "q_khien",
+   "type": "quan",
+   "cost": 2,
+   "name": {
+    "vi": "Lính thủ thành",
+    "en": "Garrison soldier"
+   },
+   "note": {
+    "vi": "Quân giữ thành, giữ lũy: chắc chắn hơn là hung hãn.",
+    "en": "Troops who hold a wall or rampart: sturdy rather than fierce."
+   },
+   "label": "true",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "atk": 2,
+   "hp": 4,
+   "kind": "bo"
+  },
+  {
+   "id": "q_nghia_quan",
+   "type": "quan",
+   "cost": 2,
+   "name": {
+    "vi": "Nghĩa quân Lam Sơn",
+    "en": "Lam Son rebels"
+   },
+   "note": {
+    "vi": "Khởi nghĩa Lam Sơn bắt đầu từ một nhóm nhỏ năm 1416 và lớn dần đến năm 1427.",
+    "en": "The Lam Son uprising grew from a small band in 1416 until 1427."
+   },
+   "label": "true",
+   "src": [
+    "docs/research/ep18_lamson1418.md"
+   ],
+   "atk": 3,
+   "hp": 3,
+   "kind": "bo"
+  },
+  {
+   "id": "q_ky_binh",
+   "type": "quan",
+   "cost": 2,
+   "name": {
+    "vi": "Kỵ binh",
+    "en": "Cavalry"
+   },
+   "note": {
+    "vi": "Kỵ binh lao nhanh vào trận. Quân Nguyên Mông nổi tiếng nhờ kỵ binh.",
+    "en": "Cavalry charge fast into battle. The Mongol-Yuan army was famous for its cavalry."
+   },
+   "label": "true",
+   "src": [
+    "docs/research/ep16_diephong_mongnguyen.md"
+   ],
+   "atk": 3,
+   "hp": 2,
+   "kind": "ky",
+   "tr": [
+    "xung"
+   ]
+  },
+  {
+   "id": "q_no",
+   "type": "quan",
+   "cost": 2,
+   "name": {
+    "vi": "Xạ thủ nỏ",
+    "en": "Crossbowman"
+   },
+   "note": {
+    "vi": "Hàng nghìn mũi tên đồng được tìm thấy ở Cổ Loa. Chuyện nỏ thần Kim Quy chỉ là truyền thuyết.",
+    "en": "Thousands of bronze arrowheads were found at Co Loa. The story of the magic crossbow of the Golden Turtle is a legend."
+   },
+   "label": "disputed",
+   "src": [
+    "src/data/people.json",
+    "docs/research/card_battle.md"
+   ],
+   "atk": 3,
+   "hp": 2,
+   "kind": "cung",
+   "tr": [
+    "xa"
+   ]
+  },
+  {
+   "id": "q_thuyen_chien",
+   "type": "quan",
+   "cost": 2,
+   "name": {
+    "vi": "Thuyền chiến",
+    "en": "War boat"
+   },
+   "note": {
+    "vi": "Thủy quân rất quan trọng trong các trận Bạch Đằng năm 938 và 1288.",
+    "en": "Naval forces mattered in the Bach Dang battles of 938 and 1288."
+   },
+   "label": "true",
+   "src": [
+    "src/data/tactics_codex.json",
+    "docs/research/ep17_bachdang1288.md"
+   ],
+   "atk": 3,
+   "hp": 4,
+   "kind": "thuyen"
+  },
+  {
+   "id": "q_cam_quan",
+   "type": "quan",
+   "cost": 3,
+   "name": {
+    "vi": "Cấm quân",
+    "en": "Palace guard"
+   },
+   "note": {
+    "vi": "Quân cấm vệ là đạo quân thường trực của triều đình thời Lý, Trần.",
+    "en": "The palace guard was the standing army of the court under the Ly and Tran."
+   },
+   "label": "true",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "atk": 3,
+   "hp": 5,
+   "kind": "bo"
+  },
+  {
+   "id": "q_voi_chien",
+   "type": "quan",
+   "cost": 3,
+   "name": {
+    "vi": "Voi chiến",
+    "en": "War elephant"
+   },
+   "note": {
+    "vi": "Voi được dùng trong chiến trận ở nhiều thời kỳ. Trò chơi không dùng chuyện Hai Bà Trưng hay Bà Triệu cưỡi voi.",
+    "en": "Elephants were used in battle in many periods. The game does not use the stories of the Trung Sisters or Lady Trieu riding elephants."
+   },
+   "label": "true",
+   "src": [
+    "docs/research/ep21_quangtrung1789.md",
+    "src/data/army_types.json"
+   ],
+   "atk": 4,
+   "hp": 5,
+   "kind": "voi"
+  },
+  {
+   "id": "q_ky_tay_son",
+   "type": "quan",
+   "cost": 3,
+   "name": {
+    "vi": "Kỵ binh Tây Sơn",
+    "en": "Tay Son cavalry"
+   },
+   "note": {
+    "vi": "Quân Tây Sơn có bộ binh, voi và kỵ binh; họ đánh nhanh trong chiến dịch 1789.",
+    "en": "The Tay Son army had infantry, elephants and cavalry; it struck fast in the 1789 campaign."
+   },
+   "label": "true",
+   "src": [
+    "docs/research/ep21_quangtrung1789.md"
+   ],
+   "atk": 4,
+   "hp": 3,
+   "kind": "ky",
+   "tr": [
+    "xung"
+   ]
+  },
+  {
+   "id": "q_tay_son",
+   "type": "quan",
+   "cost": 3,
+   "name": {
+    "vi": "Quân Tây Sơn",
+    "en": "Tay Son army"
+   },
+   "note": {
+    "vi": "Từ Phú Xuân ra Thăng Long chưa đầy bốn mươi ngày kể cả nghỉ tuyển quân (theo ngày tháng trong sử).",
+    "en": "From Phu Xuan to Thang Long in about forty days including a rest to recruit (computed from dates in the sources)."
+   },
+   "label": "true",
+   "src": [
+    "docs/research/ep21_quangtrung1789.md"
+   ],
+   "atk": 4,
+   "hp": 4,
+   "kind": "bo"
+  },
+  {
+   "id": "q_lau_thuyen",
+   "type": "quan",
+   "cost": 4,
+   "name": {
+    "vi": "Thuyền lớn",
+    "en": "Great ship"
+   },
+   "note": {
+    "vi": "Thuyền lớn mạnh nhưng nặng: khi nước triều rút dễ mắc cạn hoặc mắc cọc.",
+    "en": "Big ships are strong but heavy: when the tide falls they run aground or snag on stakes."
+   },
+   "label": "true",
+   "src": [
+    "docs/research/ep17_bachdang1288.md",
+    "src/data/tactics_codex.json"
+   ],
+   "atk": 5,
+   "hp": 6,
+   "kind": "thuyen"
+  },
+  {
+   "id": "q_voi_tay_son",
+   "type": "quan",
+   "cost": 4,
+   "name": {
+    "vi": "Tượng binh Tây Sơn",
+    "en": "Tay Son elephant corps"
+   },
+   "note": {
+    "vi": "Sử chép quân Tây Sơn có hơn một trăm voi, dùng ở Ngọc Hồi năm 1789.",
+    "en": "The chronicles say the Tay Son army had over a hundred elephants, used at Ngoc Hoi in 1789."
+   },
+   "label": "true",
+   "src": [
+    "docs/research/ep21_quangtrung1789.md"
+   ],
+   "atk": 5,
+   "hp": 6,
+   "kind": "voi"
+  },
+  {
+   "id": "k_do_tham",
+   "type": "ke",
+   "cost": 1,
+   "name": {
+    "vi": "Trinh sát",
+    "en": "Scouting"
+   },
+   "note": {
+    "vi": "Biết địch ở đâu, mạnh yếu ra sao là việc quân đội thời nào cũng làm. Hiệu ứng của thẻ là cơ chế trò chơi.",
+    "en": "Learning where the enemy is and how strong it is has always been done. The card effect is a game mechanic."
+   },
+   "label": "true",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "fx": [
+    [
+     "draw",
+     2
+    ]
+   ],
+   "tg": "none"
+  },
+  {
+   "id": "k_tien_phat",
+   "type": "ke",
+   "cost": 1,
+   "name": {
+    "vi": "Tiên phát chế nhân",
+    "en": "Strike first"
+   },
+   "note": {
+    "vi": "Ra tay trước để bẻ mũi nhọn của địch: lối phòng thủ chủ động của Lý Thường Kiệt năm 1075-1076.",
+    "en": "Act first to blunt the enemy spearhead: the active defence of Ly Thuong Kiet in 1075-1076."
+   },
+   "label": "true",
+   "src": [
+    "src/data/tactics_codex.json",
+    "docs/research/ep15_lythuongkiet1077.md"
+   ],
+   "fx": [
+    [
+     "strike",
+     0
+    ]
+   ],
+   "tg": "mine",
+   "codex": "tien_phat"
+  },
+  {
+   "id": "k_vuon_khong",
+   "type": "ke",
+   "cost": 1,
+   "name": {
+    "vi": "Vườn không nhà trống",
+    "en": "Empty gardens, empty houses"
+   },
+   "note": {
+    "vi": "Dời dân và lương thực đi để địch không còn gì dùng. Năm 1288 quân Nguyên chiếm Thăng Long trống rồi thiếu lương.",
+    "en": "Move people and food away so nothing is left to the enemy. In 1288 the Yuan took an empty Thang Long and ran short of food."
+   },
+   "label": "true",
+   "src": [
+    "src/data/tactics_codex.json",
+    "docs/research/ep17_bachdang1288.md"
+   ],
+   "fx": [
+    [
+     "starve",
+     1,
+     2
+    ]
+   ],
+   "tg": "none",
+   "codex": "vuon_khong"
+  },
+  {
+   "id": "k_gia_thua",
+   "type": "ke",
+   "cost": 1,
+   "name": {
+    "vi": "Giả thua",
+    "en": "Feigned defeat"
+   },
+   "note": {
+    "vi": "Giả vờ thua để địch đuổi theo vào nơi đã chuẩn bị: dùng ở Bạch Đằng 1288 và Chi Lăng 1427.",
+    "en": "Pretend to lose so the enemy chases into a prepared place: used at Bach Dang 1288 and Chi Lang 1427."
+   },
+   "label": "true",
+   "src": [
+    "src/data/tactics_codex.json",
+    "docs/research/ep17_bachdang1288.md",
+    "docs/research/ep18_lamson1418.md"
+   ],
+   "fx": [
+    [
+     "feint",
+     2
+    ]
+   ],
+   "tg": "mine",
+   "codex": "gia_thua"
+  },
+  {
+   "id": "k_coc_ngam",
+   "type": "ke",
+   "cost": 2,
+   "name": {
+    "vi": "Cọc ngầm",
+    "en": "Hidden stakes"
+   },
+   "note": {
+    "vi": "Đóng cọc nhọn dưới sông, giấu lúc triều lên, đợi triều rút thì thuyền mắc cọc. Có bãi cọc khai quật chứng minh cho năm 1288.",
+    "en": "Sharpened stakes hidden under the high tide; when the water falls ships snag on them. Excavated stake fields support 1288."
+   },
+   "label": "true",
+   "src": [
+    "src/data/tactics_codex.json",
+    "docs/research/ep17_bachdang1288.md"
+   ],
+   "fx": [
+    [
+     "stake",
+     4
+    ]
+   ],
+   "tg": "lane",
+   "codex": "coc_ngam"
+  },
+  {
+   "id": "k_phuc_kich",
+   "type": "ke",
+   "cost": 2,
+   "name": {
+    "vi": "Phục kích",
+    "en": "Ambush"
+   },
+   "note": {
+    "vi": "Giấu quân, đánh bất ngờ ở chỗ hiểm như đèo, đầm, khúc sông: Tốt Động, Chi Lăng, Rạch Gầm.",
+    "en": "Hide and strike by surprise on hard ground such as a pass, marsh or river bend: Tot Dong, Chi Lang, Rach Gam."
+   },
+   "label": "true",
+   "src": [
+    "src/data/tactics_codex.json",
+    "docs/research/ep18_lamson1418.md"
+   ],
+   "fx": [
+    [
+     "ambush",
+     0
+    ]
+   ],
+   "tg": "mine",
+   "codex": "phuc_kich"
+  },
+  {
+   "id": "k_lam_chu_quan",
+   "type": "ke",
+   "cost": 2,
+   "name": {
+    "vi": "Làm địch chủ quan",
+    "en": "Make the enemy careless"
+   },
+   "note": {
+    "vi": "Dùng đánh nhỏ và lời xin hòa để địch lơ là rồi chọn nơi quyết chiến: Nguyễn Huệ năm 1785, Lê Hoàn năm 981.",
+    "en": "Small fights and offers of peace make the enemy careless; then fight where you choose: Nguyen Hue 1785, Le Hoan 981."
+   },
+   "label": "true",
+   "src": [
+    "src/data/tactics_codex.json",
+    "docs/research/ep20_taysonraygam.md"
+   ],
+   "fx": [
+    [
+     "weak_all",
+     1
+    ],
+    [
+     "draw",
+     1
+    ]
+   ],
+   "tg": "none",
+   "codex": "lam_chu_quan"
+  },
+  {
+   "id": "k_than_toc",
+   "type": "ke",
+   "cost": 2,
+   "name": {
+    "vi": "Thần tốc",
+    "en": "Lightning march"
+   },
+   "note": {
+    "vi": "Hành quân cực nhanh, vừa đi vừa hạ đồn: Quang Trung chia nhiều đạo từ Tam Điệp năm 1789.",
+    "en": "March at great speed, taking forts on the way: Quang Trung split into columns from Tam Diep in 1789."
+   },
+   "label": "true",
+   "src": [
+    "src/data/tactics_codex.json",
+    "docs/research/ep21_quangtrung1789.md"
+   ],
+   "fx": [
+    [
+     "haste",
+     0
+    ]
+   ],
+   "tg": "none",
+   "codex": "than_toc"
+  },
+  {
+   "id": "k_cat_tiep_te",
+   "type": "ke",
+   "cost": 2,
+   "name": {
+    "vi": "Cắt đường tiếp tế",
+    "en": "Cut the supply line"
+   },
+   "note": {
+    "vi": "Đánh thuyền lương để quân địch ở xa thiếu thốn: Trần Khánh Dư phá đoàn thuyền lương ở Vân Đồn đầu năm 1288.",
+    "en": "Strike supply ships so a distant army runs short: Tran Khanh Du broke the supply fleet at Van Don in early 1288."
+   },
+   "label": "true",
+   "src": [
+    "src/data/tactics_codex.json",
+    "docs/research/ep17_bachdang1288.md"
+   ],
+   "fx": [
+    [
+     "dmg_unit",
+     3
+    ],
+    [
+     "starve",
+     1,
+     1
+    ]
+   ],
+   "tg": "foe",
+   "codex": "cat_tiep_te"
+  },
+  {
+   "id": "k_du_hang",
+   "type": "ke",
+   "cost": 2,
+   "name": {
+    "vi": "Thư dụ hàng",
+    "en": "Letter urging surrender"
+   },
+   "note": {
+    "vi": "Viết thư khuyên địch bỏ cuộc thay vì chỉ dùng sức: Nguyễn Trãi viết cho các tướng Minh.",
+    "en": "Letters urging the enemy to give up instead of using force alone: Nguyen Trai wrote to Ming generals."
+   },
+   "label": "true",
+   "src": [
+    "src/data/tactics_codex.json",
+    "docs/research/ep18_lamson1418.md"
+   ],
+   "fx": [
+    [
+     "persuade",
+     3
+    ]
+   ],
+   "tg": "foe",
+   "codex": "du_hang"
+  },
+  {
+   "id": "k_danh_chac",
+   "type": "ke",
+   "cost": 2,
+   "name": {
+    "vi": "Đánh chắc tiến chắc",
+    "en": "Steady attack, steady advance"
+   },
+   "note": {
+    "vi": "Không đánh nhanh liều lĩnh mà đào hào, tiến từng bước: đổi cách đánh ở Điện Biên Phủ năm 1954.",
+    "en": "No quick gamble: dig trenches and advance step by step, as the plan changed at Dien Bien Phu in 1954."
+   },
+   "label": "true",
+   "src": [
+    "src/data/tactics_codex.json"
+   ],
+   "fx": [
+    [
+     "hp_all",
+     2
+    ]
+   ],
+   "tg": "none",
+   "codex": "danh_chac"
+  },
+  {
+   "id": "k_hich",
+   "type": "ke",
+   "cost": 2,
+   "name": {
+    "vi": "Hịch tướng sĩ",
+    "en": "Call to Officers"
+   },
+   "note": {
+    "vi": "Trần Hưng Đạo viết khoảng cuối năm 1284 để khích lệ tướng sĩ chống Nguyên Mông. Trò chơi chỉ nói ý chính.",
+    "en": "Tran Hung Dao wrote it around the end of 1284 to rouse the officers against the Mongol-Yuan. The game gives only the gist."
+   },
+   "label": "true",
+   "src": [
+    "docs/research/ep16_diephong_mongnguyen.md"
+   ],
+   "fx": [
+    [
+     "atk_all",
+     1
+    ]
+   ],
+   "tg": "none"
+  },
+  {
+   "id": "k_dien_hong",
+   "type": "ke",
+   "cost": 2,
+   "name": {
+    "vi": "Hội nghị Diên Hồng",
+    "en": "Dien Hong Conference"
+   },
+   "note": {
+    "vi": "Vua Trần hỏi các bô lão nên hòa hay đánh; Toàn thư chép các bô lão đều nói: đánh. Năm tổ chức: cuối 1284 hoặc đầu 1285.",
+    "en": "The Tran king asked the elders whether to make peace or fight; the Toan thu says all answered: fight. Held in late 1284 or early 1285."
+   },
+   "label": "true",
+   "src": [
+    "docs/research/ep16_diephong_mongnguyen.md"
+   ],
+   "fx": [
+    [
+     "draw",
+     2
+    ],
+    [
+     "lu",
+     1
+    ]
+   ],
+   "tg": "none"
+  },
+  {
+   "id": "k_tam_hoa",
+   "type": "ke",
+   "cost": 3,
+   "name": {
+    "vi": "Tạm hòa để dưỡng sức",
+    "en": "Truce to rest"
+   },
+   "note": {
+    "vi": "Lê Lợi từng giảng hòa tạm thời với quân Minh (1423-1424) để nghỉ ngơi, củng cố lực lượng. Cần giáo viên kiểm tra.",
+    "en": "Le Loi made a temporary truce with the Ming (1423-1424) to rest and rebuild. Needs a teacher's check."
+   },
+   "label": "true",
+   "src": [
+    "docs/research/ep18_lamson1418.md",
+    "docs/research/card_battle.md"
+   ],
+   "fx": [
+    [
+     "truce",
+     0
+    ]
+   ],
+   "tg": "none"
+  },
+  {
+   "id": "k_vay_thanh",
+   "type": "ke",
+   "cost": 3,
+   "name": {
+    "vi": "Vây thành diệt viện",
+    "en": "Besiege the fort, destroy the relief"
+   },
+   "note": {
+    "vi": "Năm 1426-1427 nghĩa quân Lam Sơn vây Đông Quan và phục kích đạo quân cứu viện của Liễu Thăng ở Chi Lăng.",
+    "en": "In 1426-1427 the Lam Son forces besieged Dong Quan and ambushed the relief army of Liu Sheng at Chi Lang."
+   },
+   "label": "true",
+   "src": [
+    "docs/research/ep18_lamson1418.md"
+   ],
+   "fx": [
+    [
+     "dmg_unit",
+     3
+    ],
+    [
+     "dmg_base",
+     3
+    ]
+   ],
+   "tg": "foe"
+  },
+  {
+   "id": "d_song_trieu",
+   "type": "dia",
+   "cost": 1,
+   "name": {
+    "vi": "Sông và thủy triều",
+    "en": "River and tide"
+   },
+   "note": {
+    "vi": "Cuối lượt của bạn, quân địch ở luồng này chịu 1 sát thương (thuyền chịu 3): triều rút, thuyền nặng mắc cạn.",
+    "en": "At the end of your turn the enemy here takes 1 damage (boats take 3): the tide falls and heavy ships run aground."
+   },
+   "label": "true",
+   "src": [
+    "src/data/tactics_codex.json",
+    "docs/research/ep17_bachdang1288.md"
+   ],
+   "terr": "tide",
+   "codex": "coc_ngam"
+  },
+  {
+   "id": "d_dam_lay",
+   "type": "dia",
+   "cost": 1,
+   "name": {
+    "vi": "Đầm lầy Chi Lăng",
+    "en": "Chi Lang marsh"
+   },
+   "note": {
+    "vi": "Năm 1427 kỵ binh Minh bị dụ vào đầm lầy ở Chi Lăng. Quân nặng như kỵ binh, voi yếu đi nhiều trong đầm.",
+    "en": "In 1427 Ming cavalry was lured into a marsh at Chi Lang. Heavy troops such as cavalry and elephants are much weaker in a marsh."
+   },
+   "label": "true",
+   "src": [
+    "src/data/tactics_codex.json",
+    "docs/research/ep18_lamson1418.md"
+   ],
+   "terr": "marsh",
+   "codex": "gia_thua"
+  },
+  {
+   "id": "d_doi_cao",
+   "type": "dia",
+   "cost": 1,
+   "name": {
+    "vi": "Đồi cao",
+    "en": "High ground"
+   },
+   "note": {
+    "vi": "Đứng trên cao nhìn xa và bắn xa hơn. Quân của bạn ở luồng này được +1 công (cung nỏ được +2).",
+    "en": "High ground sees and shoots further. Your unit here gets +1 attack (archers +2)."
+   },
+   "label": "true",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "terr": "hill"
+  },
+  {
+   "id": "d_deo_hiem",
+   "type": "dia",
+   "cost": 1,
+   "name": {
+    "vi": "Ải đèo hiểm",
+    "en": "Mountain pass"
+   },
+   "note": {
+    "vi": "Ải Chi Lăng ở Lạng Sơn là cửa ngõ hiểm trở. Quân địch ở luồng này yếu đi 1 công và không xung phong được.",
+    "en": "The Chi Lang pass in Lang Son is a steep gateway. The enemy here loses 1 attack and cannot charge."
+   },
+   "label": "true",
+   "src": [
+    "docs/research/ep18_lamson1418.md"
+   ],
+   "terr": "pass"
+  },
+  {
+   "id": "d_rung_nui",
+   "type": "dia",
+   "cost": 1,
+   "name": {
+    "vi": "Rừng núi Lam Sơn",
+    "en": "Lam Son forest"
+   },
+   "note": {
+    "vi": "Nghĩa quân Lam Sơn dựa vào núi rừng Thanh Hóa để tồn tại và hồi sức. Quân bạn ở luồng này hồi 1 máu mỗi lượt.",
+    "en": "The Lam Son rebels used the mountains and forest of Thanh Hoa to survive and recover. Your unit here heals 1 each turn."
+   },
+   "label": "true",
+   "src": [
+    "docs/research/ep18_lamson1418.md"
+   ],
+   "terr": "forest"
+  },
+  {
+   "id": "d_phong_tuyen",
+   "type": "dia",
+   "cost": 2,
+   "name": {
+    "vi": "Phòng tuyến sông Như Nguyệt",
+    "en": "Nhu Nguyet river line"
+   },
+   "note": {
+    "vi": "Tuyến phòng thủ ở bờ nam sông Như Nguyệt (nay là sông Cầu) có lũy đất và hàng rào tre. Mỗi đòn đánh vào luồng này nhẹ đi 1.",
+    "en": "A defence line on the south bank of the Nhu Nguyet (today's Cau River) with an earth rampart and bamboo fence. Each hit on this lane is 1 weaker."
+   },
+   "label": "true",
+   "src": [
+    "src/data/tactics_codex.json",
+    "docs/research/ep15_lythuongkiet1077.md"
+   ],
+   "terr": "line",
+   "codex": "phong_tuyen"
+  },
+  {
+   "id": "d_co_loa",
+   "type": "dia",
+   "cost": 3,
+   "name": {
+    "vi": "Thành Cổ Loa",
+    "en": "Co Loa Citadel"
+   },
+   "note": {
+    "vi": "Thành đất nhiều vòng ở Cổ Loa, theo sử cũ là kinh đô của Âu Lạc. Địch không đánh được vào thành qua luồng này.",
+    "en": "The many-ringed earth citadel at Co Loa, the capital of Au Lac by the old histories. The enemy cannot hit your base through this lane."
+   },
+   "label": "true",
+   "src": [
+    "src/data/people.json"
+   ],
+   "terr": "wall"
+  },
+  {
+   "id": "f_han_bo",
+   "type": "quan",
+   "cost": 1,
+   "name": {
+    "vi": "Bộ binh Nam Hán",
+    "en": "Southern Han infantry"
+   },
+   "note": {
+    "vi": "Thẻ của phía địch, chỉ dùng trong trò chơi.",
+    "en": "A card of the enemy side, used only in the game."
+   },
+   "label": "game",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "atk": 2,
+   "hp": 2,
+   "kind": "bo",
+   "foe": true
+  },
+  {
+   "id": "f_han_thuyen",
+   "type": "quan",
+   "cost": 2,
+   "name": {
+    "vi": "Thuyền Nam Hán",
+    "en": "Southern Han boat"
+   },
+   "note": {
+    "vi": "Thẻ của phía địch, chỉ dùng trong trò chơi.",
+    "en": "A card of the enemy side, used only in the game."
+   },
+   "label": "game",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "atk": 3,
+   "hp": 3,
+   "kind": "thuyen",
+   "foe": true
+  },
+  {
+   "id": "f_han_thuyen_lon",
+   "type": "quan",
+   "cost": 3,
+   "name": {
+    "vi": "Thuyền lớn Nam Hán",
+    "en": "Southern Han great ship"
+   },
+   "note": {
+    "vi": "Thẻ của phía địch, chỉ dùng trong trò chơi.",
+    "en": "A card of the enemy side, used only in the game."
+   },
+   "label": "game",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "atk": 4,
+   "hp": 5,
+   "kind": "thuyen",
+   "foe": true
+  },
+  {
+   "id": "f_tong_bo",
+   "type": "quan",
+   "cost": 2,
+   "name": {
+    "vi": "Bộ binh Tống",
+    "en": "Song infantry"
+   },
+   "note": {
+    "vi": "Thẻ của phía địch, chỉ dùng trong trò chơi.",
+    "en": "A card of the enemy side, used only in the game."
+   },
+   "label": "game",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "atk": 3,
+   "hp": 3,
+   "kind": "bo",
+   "foe": true
+  },
+  {
+   "id": "f_tong_no",
+   "type": "quan",
+   "cost": 2,
+   "name": {
+    "vi": "Nỏ binh Tống",
+    "en": "Song crossbowmen"
+   },
+   "note": {
+    "vi": "Thẻ của phía địch, chỉ dùng trong trò chơi.",
+    "en": "A card of the enemy side, used only in the game."
+   },
+   "label": "game",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "atk": 3,
+   "hp": 2,
+   "kind": "cung",
+   "tr": [
+    "xa"
+   ],
+   "foe": true
+  },
+  {
+   "id": "f_tong_ky",
+   "type": "quan",
+   "cost": 3,
+   "name": {
+    "vi": "Kỵ binh Tống",
+    "en": "Song cavalry"
+   },
+   "note": {
+    "vi": "Thẻ của phía địch, chỉ dùng trong trò chơi.",
+    "en": "A card of the enemy side, used only in the game."
+   },
+   "label": "game",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "atk": 4,
+   "hp": 3,
+   "kind": "ky",
+   "tr": [
+    "xung"
+   ],
+   "foe": true
+  },
+  {
+   "id": "f_mong_ky",
+   "type": "quan",
+   "cost": 2,
+   "name": {
+    "vi": "Kỵ binh Mông Cổ",
+    "en": "Mongol cavalry"
+   },
+   "note": {
+    "vi": "Thẻ của phía địch, chỉ dùng trong trò chơi.",
+    "en": "A card of the enemy side, used only in the game."
+   },
+   "label": "game",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "atk": 3,
+   "hp": 2,
+   "kind": "ky",
+   "tr": [
+    "xung"
+   ],
+   "foe": true
+  },
+  {
+   "id": "f_mong_ky_nang",
+   "type": "quan",
+   "cost": 3,
+   "name": {
+    "vi": "Kỵ binh Mông Cổ tinh nhuệ",
+    "en": "Mongol elite cavalry"
+   },
+   "note": {
+    "vi": "Thẻ của phía địch, chỉ dùng trong trò chơi.",
+    "en": "A card of the enemy side, used only in the game."
+   },
+   "label": "game",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "atk": 4,
+   "hp": 3,
+   "kind": "ky",
+   "tr": [
+    "xung"
+   ],
+   "foe": true
+  },
+  {
+   "id": "f_nguyen_bo",
+   "type": "quan",
+   "cost": 2,
+   "name": {
+    "vi": "Bộ binh Nguyên",
+    "en": "Yuan infantry"
+   },
+   "note": {
+    "vi": "Thẻ của phía địch, chỉ dùng trong trò chơi.",
+    "en": "A card of the enemy side, used only in the game."
+   },
+   "label": "game",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "atk": 3,
+   "hp": 3,
+   "kind": "bo",
+   "foe": true
+  },
+  {
+   "id": "f_nguyen_thuyen",
+   "type": "quan",
+   "cost": 2,
+   "name": {
+    "vi": "Thuyền chiến Nguyên",
+    "en": "Yuan war boat"
+   },
+   "note": {
+    "vi": "Thẻ của phía địch, chỉ dùng trong trò chơi.",
+    "en": "A card of the enemy side, used only in the game."
+   },
+   "label": "game",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "atk": 3,
+   "hp": 4,
+   "kind": "thuyen",
+   "foe": true
+  },
+  {
+   "id": "f_nguyen_luong",
+   "type": "quan",
+   "cost": 1,
+   "name": {
+    "vi": "Thuyền lương Nguyên",
+    "en": "Yuan supply boat"
+   },
+   "note": {
+    "vi": "Thẻ của phía địch, chỉ dùng trong trò chơi.",
+    "en": "A card of the enemy side, used only in the game."
+   },
+   "label": "game",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "atk": 1,
+   "hp": 3,
+   "kind": "thuyen",
+   "foe": true
+  },
+  {
+   "id": "f_nguyen_lau",
+   "type": "quan",
+   "cost": 4,
+   "name": {
+    "vi": "Thuyền lớn Nguyên",
+    "en": "Yuan great ship"
+   },
+   "note": {
+    "vi": "Thẻ của phía địch, chỉ dùng trong trò chơi.",
+    "en": "A card of the enemy side, used only in the game."
+   },
+   "label": "game",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "atk": 5,
+   "hp": 6,
+   "kind": "thuyen",
+   "foe": true
+  },
+  {
+   "id": "f_minh_bo",
+   "type": "quan",
+   "cost": 2,
+   "name": {
+    "vi": "Bộ binh Minh",
+    "en": "Ming infantry"
+   },
+   "note": {
+    "vi": "Thẻ của phía địch, chỉ dùng trong trò chơi.",
+    "en": "A card of the enemy side, used only in the game."
+   },
+   "label": "game",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "atk": 3,
+   "hp": 3,
+   "kind": "bo",
+   "foe": true
+  },
+  {
+   "id": "f_minh_ky",
+   "type": "quan",
+   "cost": 2,
+   "name": {
+    "vi": "Kỵ binh Minh",
+    "en": "Ming cavalry"
+   },
+   "note": {
+    "vi": "Thẻ của phía địch, chỉ dùng trong trò chơi.",
+    "en": "A card of the enemy side, used only in the game."
+   },
+   "label": "game",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "atk": 3,
+   "hp": 2,
+   "kind": "ky",
+   "tr": [
+    "xung"
+   ],
+   "foe": true
+  },
+  {
+   "id": "f_minh_hoa",
+   "type": "quan",
+   "cost": 3,
+   "name": {
+    "vi": "Quân hỏa khí Minh",
+    "en": "Ming gunners"
+   },
+   "note": {
+    "vi": "Thẻ của phía địch, chỉ dùng trong trò chơi.",
+    "en": "A card of the enemy side, used only in the game."
+   },
+   "label": "game",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "atk": 4,
+   "hp": 2,
+   "kind": "cung",
+   "tr": [
+    "xa"
+   ],
+   "foe": true
+  },
+  {
+   "id": "f_lieu_thang",
+   "type": "quan",
+   "cost": 4,
+   "name": {
+    "vi": "Liễu Thăng",
+    "en": "Liu Sheng"
+   },
+   "note": {
+    "vi": "Thẻ của phía địch, chỉ dùng trong trò chơi.",
+    "en": "A card of the enemy side, used only in the game."
+   },
+   "label": "game",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "atk": 4,
+   "hp": 5,
+   "kind": "ky",
+   "tr": [
+    "xung"
+   ],
+   "foe": true
+  },
+  {
+   "id": "f_thanh_bo",
+   "type": "quan",
+   "cost": 2,
+   "name": {
+    "vi": "Bộ binh Thanh",
+    "en": "Qing infantry"
+   },
+   "note": {
+    "vi": "Thẻ của phía địch, chỉ dùng trong trò chơi.",
+    "en": "A card of the enemy side, used only in the game."
+   },
+   "label": "game",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "atk": 3,
+   "hp": 3,
+   "kind": "bo",
+   "foe": true
+  },
+  {
+   "id": "f_thanh_ky",
+   "type": "quan",
+   "cost": 3,
+   "name": {
+    "vi": "Kỵ binh Thanh",
+    "en": "Qing cavalry"
+   },
+   "note": {
+    "vi": "Thẻ của phía địch, chỉ dùng trong trò chơi.",
+    "en": "A card of the enemy side, used only in the game."
+   },
+   "label": "game",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "atk": 4,
+   "hp": 3,
+   "kind": "ky",
+   "tr": [
+    "xung"
+   ],
+   "foe": true
+  },
+  {
+   "id": "f_thanh_don",
+   "type": "quan",
+   "cost": 3,
+   "name": {
+    "vi": "Quân giữ đồn Ngọc Hồi",
+    "en": "Ngoc Hoi garrison"
+   },
+   "note": {
+    "vi": "Thẻ của phía địch, chỉ dùng trong trò chơi.",
+    "en": "A card of the enemy side, used only in the game."
+   },
+   "label": "game",
+   "src": [
+    "docs/research/card_battle.md"
+   ],
+   "atk": 3,
+   "hp": 5,
+   "kind": "bo",
+   "foe": true
+  }
+ ],
+ "start_owned": {
+  "q_giao": 2,
+  "q_dan_binh": 2,
+  "q_cung": 2,
+  "q_khien": 1,
+  "q_thuyen_nhe": 2,
+  "q_ky_binh": 1,
+  "k_do_tham": 1,
+  "k_tien_phat": 1,
+  "d_song_trieu": 1,
+  "d_dam_lay": 1,
+  "d_doi_cao": 1,
+  "t_tran_thu_do": 1
+ },
+ "starter_deck": [
+  "q_giao",
+  "q_giao",
+  "q_dan_binh",
+  "q_dan_binh",
+  "q_cung",
+  "q_cung",
+  "q_khien",
+  "q_thuyen_nhe",
+  "q_thuyen_nhe",
+  "q_ky_binh",
+  "k_do_tham",
+  "k_tien_phat",
+  "d_song_trieu",
+  "d_dam_lay",
+  "d_doi_cao",
+  "t_tran_thu_do"
+ ],
+ "battles": [
+  {
+   "id": "b938",
+   "year": "938",
+   "name": {
+    "vi": "Bạch Đằng 938",
+    "en": "Bach Dang 938"
+   },
+   "intro": {
+    "vi": "Hạm đội Nam Hán tiến vào sông Bạch Đằng. Ngô Quyền chờ thủy triều. Hãy dùng sông và thủy triều ở luồng giữa, chặn thuyền địch rồi đánh thẳng vào đại bản doanh của chúng.",
+    "en": "The Southern Han fleet sails into the Bach Dang River. Ngo Quyen waits for the tide. Use river and tide in the middle lane, stop the boats, then strike the enemy camp."
+   },
+   "tip": {
+    "vi": "Thẻ Sông và thủy triều làm thuyền địch ở luồng đó mất 3 máu mỗi lượt.",
+    "en": "River and tide costs enemy boats 3 health each turn in that lane."
+   },
+   "foe_tip": {
+    "vi": "Địch ra quân đều đặn, cứ thấy quân bạn là đặt quân đối diện.",
+    "en": "The enemy sends units steadily and answers each of yours with one opposite it."
+   },
+   "limit": 12,
+   "me_hp": 20,
+   "foe": {
+    "name": {
+     "vi": "Hạm đội Nam Hán",
+     "en": "Southern Han fleet"
+    },
+    "hp": 14,
+    "lu": 3,
+    "draw": 2,
+    "queue": [
+     "f_han_bo",
+     "f_han_thuyen",
+     "f_han_thuyen",
+     "f_han_bo",
+     "f_han_thuyen_lon",
+     "f_han_thuyen"
+    ],
+    "ai": [
+     "block",
+     "fill"
+    ]
+   },
+   "start_foe": [],
+   "terr_me": [],
+   "terr_foe": [],
+   "pool": [
+    "t_ngo_quyen",
+    "k_coc_ngam",
+    "q_thuyen_chien",
+    "q_nghia_quan",
+    "d_deo_hiem",
+    "k_danh_chac"
+   ],
+   "plan_deck": [
+    "q_giao",
+    "q_giao",
+    "q_dan_binh",
+    "q_dan_binh",
+    "q_cung",
+    "q_cung",
+    "q_khien",
+    "q_thuyen_nhe",
+    "q_thuyen_nhe",
+    "q_ky_binh",
+    "k_do_tham",
+    "k_tien_phat",
+    "d_song_trieu",
+    "d_dam_lay",
+    "d_doi_cao",
+    "t_tran_thu_do"
+   ],
+   "debrief": {
+    "label": "disputed",
+    "vi": "Năm 938, Ngô Quyền đánh bại hạm đội Nam Hán trên sông Bạch Đằng, mở đường cho nền độc lập lâu dài. Sử sách chép ông dùng thủy triều và cọc nhọn để nhử thuyền địch.",
+    "en": "In 938 Ngo Quyen beat the Southern Han fleet on the Bach Dang River, opening the way to lasting independence. The histories say he used the tide and sharp stakes to trap the ships.",
+    "caveat": {
+     "vi": "Bãi cọc của năm 938 hiện chưa được xác nhận chắc chắn; bằng chứng khai quật chắc chắn là của năm 1288.",
+     "en": "A stake field of 938 is not firmly confirmed; the firm excavated evidence is from 1288."
+    },
+    "sources": [
+     "src/data/tactics_codex.json (coc_ngam)",
+     "src/data/people.json (ngo_quyen)"
+    ]
+   }
+  },
+  {
+   "id": "b1077",
+   "year": "1077",
+   "name": {
+    "vi": "Sông Như Nguyệt 1077",
+    "en": "Nhu Nguyet River 1077"
+   },
+   "intro": {
+    "vi": "Quân Tống kéo sang, đóng bên kia sông Như Nguyệt. Lý Thường Kiệt đã chủ động đánh trước ở Ung Châu, nay giữ vững phòng tuyến. Hãy giữ lũy, đừng để địch vượt sông.",
+    "en": "The Song army camps across the Nhu Nguyet River. Ly Thuong Kiet had already struck first at Ung Chau and now holds the line. Hold the rampart; do not let the enemy cross."
+   },
+   "tip": {
+    "vi": "Phòng tuyến làm mỗi đòn đánh nhẹ đi 1; Tiên phát chế nhân giúp bạn ra tay trước.",
+    "en": "The river line makes every hit 1 weaker; Strike first lets you hit before them."
+   },
+   "foe_tip": {
+    "vi": "Địch đặt quân đối diện quân bạn, rồi lấp các luồng trống.",
+    "en": "The enemy places units opposite yours, then fills empty lanes."
+   },
+   "limit": 12,
+   "me_hp": 20,
+   "foe": {
+    "name": {
+     "vi": "Quân Tống",
+     "en": "Song army"
+    },
+    "hp": 20,
+    "lu": 4,
+    "draw": 3,
+    "queue": [
+     "f_tong_bo",
+     "f_tong_no",
+     "f_tong_bo",
+     "f_tong_ky",
+     "f_tong_no",
+     "f_tong_bo"
+    ],
+    "ai": [
+     "block",
+     "fill"
+    ]
+   },
+   "start_foe": [],
+   "terr_me": [],
+   "terr_foe": [],
+   "pool": [
+    "t_ly_thuong_kiet",
+    "d_phong_tuyen",
+    "k_lam_chu_quan",
+    "t_le_hoan",
+    "q_cam_quan",
+    "q_no"
+   ],
+   "plan_deck": [
+    "q_giao",
+    "q_giao",
+    "q_dan_binh",
+    "q_dan_binh",
+    "q_cung",
+    "q_cung",
+    "q_khien",
+    "q_thuyen_nhe",
+    "q_thuyen_nhe",
+    "q_ky_binh",
+    "k_do_tham",
+    "k_tien_phat",
+    "d_song_trieu",
+    "d_dam_lay",
+    "d_doi_cao",
+    "t_tran_thu_do",
+    "t_ngo_quyen"
+   ],
+   "debrief": {
+    "label": "true",
+    "vi": "Cuối năm 1075 Lý Thường Kiệt chủ động đánh các châu Khâm, Liêm, Ung của nhà Tống để chặn mũi nhọn của địch. Năm 1077 quân Tống kéo sang nhưng bị chặn ở phòng tuyến sông Như Nguyệt (nay là một đoạn sông Cầu) và phải rút về.",
+    "en": "In late 1075 Ly Thuong Kiet attacked the Song prefectures of Kham, Liem and Ung to blunt the enemy spearhead. In 1077 the Song army came but was held at the Nhu Nguyet line (today part of the Cau River) and had to withdraw.",
+    "caveat": {
+     "vi": "Bài thơ Nam quốc sơn hà, tương truyền vang lên ở phòng tuyến này, chưa rõ ai là tác giả.",
+     "en": "The poem Nam quoc son ha, said to have rung out at this line, has an unknown author."
+    },
+    "sources": [
+     "docs/research/ep15_lythuongkiet1077.md",
+     "src/data/tactics_codex.json (tien_phat, phong_tuyen)"
+    ]
+   }
+  },
+  {
+   "id": "b1285",
+   "year": "1285-1288",
+   "name": {
+    "vi": "Vườn không nhà trống",
+    "en": "Empty gardens, empty houses"
+   },
+   "intro": {
+    "vi": "Kỵ binh Nguyên Mông ào xuống Đại Việt, đánh nhanh vào các luồng bỏ trống. Nhà Trần không đánh liều: giữ chắc, cắt lương địch và chờ lúc địch yếu đi.",
+    "en": "Mongol-Yuan cavalry rushes into Dai Viet and charges into any empty lane. The Tran do not gamble: they hold firm, cut the enemy supply and wait until it weakens."
+   },
+   "tip": {
+    "vi": "Kỵ binh địch tấn công thẳng vào căn cứ nếu luồng trống. Luôn có quân ở cả 3 luồng, và dùng Vườn không nhà trống để địch thiếu lương.",
+    "en": "Enemy cavalry hits your base straight through an empty lane. Keep a unit in all 3 lanes and use Empty gardens to starve the enemy."
+   },
+   "foe_tip": {
+    "vi": "Kỵ binh địch ưu tiên chạy vào luồng trống để đánh thẳng căn cứ.",
+    "en": "Enemy cavalry runs into empty lanes first to hit your base."
+   },
+   "limit": 12,
+   "me_hp": 20,
+   "foe": {
+    "name": {
+     "vi": "Quân Nguyên Mông",
+     "en": "Mongol-Yuan army"
+    },
+    "hp": 22,
+    "lu": 4,
+    "draw": 3,
+    "queue": [
+     "f_mong_ky",
+     "f_mong_ky",
+     "f_nguyen_bo",
+     "f_mong_ky_nang",
+     "f_mong_ky",
+     "f_nguyen_bo"
+    ],
+    "ai": [
+     "rush",
+     "block",
+     "fill"
+    ]
+   },
+   "start_foe": [],
+   "terr_me": [],
+   "terr_foe": [],
+   "pool": [
+    "k_vuon_khong",
+    "k_hich",
+    "t_pham_ngu_lao",
+    "k_dien_hong",
+    "q_voi_chien",
+    "d_co_loa"
+   ],
+   "plan_deck": [
+    "q_giao",
+    "q_giao",
+    "q_dan_binh",
+    "q_dan_binh",
+    "q_cung",
+    "q_cung",
+    "q_khien",
+    "q_thuyen_nhe",
+    "q_thuyen_nhe",
+    "q_ky_binh",
+    "k_do_tham",
+    "k_tien_phat",
+    "d_song_trieu",
+    "d_dam_lay",
+    "d_doi_cao",
+    "t_tran_thu_do",
+    "t_ngo_quyen",
+    "t_ly_thuong_kiet"
+   ],
+   "debrief": {
+    "label": "true",
+    "vi": "Nhà Trần ba lần chống quân Nguyên Mông (1258, 1285, 1288). Năm 1285 và 1288 quân Nguyên chiếm Thăng Long nhưng thiếu lương, còn quân Trần phản công ở Tây Kết, Hàm Tử, Chương Dương. Hội nghị Diên Hồng và Hịch tướng sĩ là những dấu mốc nổi tiếng.",
+    "en": "The Tran dynasty fought the Mongol-Yuan three times (1258, 1285, 1288). In 1285 and 1288 the Yuan took Thang Long but ran short of food, and the Tran counterattacked at Tay Ket, Ham Tu and Chuong Duong. The Dien Hong Conference and the Call to Officers are famous landmarks.",
+    "caveat": {
+     "vi": "Năm Diên Hồng (cuối 1284 hay đầu 1285) và người chỉ huy từng trận cụ thể được sử sách ghi không thống nhất.",
+     "en": "Sources disagree on the year of Dien Hong (late 1284 or early 1285) and on who commanded each battle."
+    },
+    "sources": [
+     "docs/research/ep16_diephong_mongnguyen.md",
+     "docs/research/ep17_bachdang1288.md"
+    ]
+   }
+  },
+  {
+   "id": "b1288",
+   "year": "1288",
+   "name": {
+    "vi": "Bạch Đằng 1288",
+    "en": "Bach Dang 1288"
+   },
+   "intro": {
+    "vi": "Hạm đội Nguyên đông và nặng, thuyền lương đã bị đánh ở Vân Đồn. Hưng Đạo Vương cho đóng cọc ngầm, nhử địch lúc triều lên, đợi triều rút. Hãy lặp lại thế trận ngày 9 tháng 4 năm 1288.",
+    "en": "The Yuan fleet is big and heavy, and its supply ships were hit at Van Don. Hung Dao Vuong had stakes hidden and baited the enemy at high tide, then waited for the ebb. Repeat the trap of 9 April 1288."
+   },
+   "tip": {
+    "vi": "Cọc ngầm cộng thủy triều ở cùng một luồng sẽ hạ cả thuyền lớn.",
+    "en": "Hidden stakes plus the tide in the same lane will bring down even a great ship."
+   },
+   "foe_tip": {
+    "vi": "Thuyền địch đặt đối diện quân bạn; thuyền lớn đã sẵn ở luồng giữa.",
+    "en": "Enemy boats are placed opposite yours; a great ship already waits in the middle lane."
+   },
+   "limit": 12,
+   "me_hp": 20,
+   "foe": {
+    "name": {
+     "vi": "Hạm đội Nguyên",
+     "en": "Yuan fleet"
+    },
+    "hp": 16,
+    "lu": 3,
+    "draw": 3,
+    "queue": [
+     "f_nguyen_thuyen",
+     "f_nguyen_luong",
+     "f_nguyen_thuyen",
+     "f_nguyen_bo",
+     "f_nguyen_thuyen",
+     "f_nguyen_bo"
+    ],
+    "ai": [
+     "block",
+     "fill"
+    ]
+   },
+   "start_foe": [
+    [
+     1,
+     "f_nguyen_lau"
+    ]
+   ],
+   "terr_me": [],
+   "terr_foe": [],
+   "pool": [
+    "t_tran_hung_dao",
+    "k_cat_tiep_te",
+    "q_lau_thuyen",
+    "k_gia_thua",
+    "d_rung_nui",
+    "k_tam_hoa"
+   ],
+   "plan_deck": [
+    "q_giao",
+    "q_giao",
+    "q_dan_binh",
+    "q_dan_binh",
+    "q_cung",
+    "q_cung",
+    "q_khien",
+    "q_thuyen_nhe",
+    "q_thuyen_nhe",
+    "q_ky_binh",
+    "k_do_tham",
+    "k_tien_phat",
+    "d_song_trieu",
+    "d_dam_lay",
+    "d_doi_cao",
+    "t_tran_thu_do",
+    "t_ngo_quyen",
+    "t_ly_thuong_kiet",
+    "k_vuon_khong"
+   ],
+   "debrief": {
+    "label": "true",
+    "vi": "Ngày 9 tháng 4 năm 1288, quân Trần đã đóng sẵn cọc dưới sông Bạch Đằng, nhử thuyền Nguyên vào lúc triều lên rồi đánh khi triều rút; thuyền địch mắc cọc. Trước đó Trần Khánh Dư đánh đoàn thuyền lương ở Vân Đồn. Hơn 400 thuyền bị bắt (con số các nguồn khác nhau), Ô Mã Nhi bị bắt.",
+    "en": "On 9 April 1288 the Tran had stakes ready in the Bach Dang River, baited the Yuan ships at high tide and attacked as the tide fell; the ships snagged. Earlier Tran Khanh Du hit the supply fleet at Van Don. Over 400 ships were captured (sources differ on figures) and Omar was captured.",
+    "caveat": {
+     "vi": "Bãi cọc khai quật ở Yên Giang, Vạn Muối, Má Ngựa là bằng chứng cho năm 1288. Số quân và số thuyền khác nhau tùy nguồn.",
+     "en": "Excavated stake fields at Yen Giang, Van Muoi and Ma Ngua support 1288. Troop and ship figures differ between sources."
+    },
+    "sources": [
+     "docs/research/ep17_bachdang1288.md",
+     "src/data/tactics_codex.json (coc_ngam, cat_tiep_te, same_idea)"
+    ]
+   }
+  },
+  {
+   "id": "b1427",
+   "year": "1426-1427",
+   "name": {
+    "vi": "Chi Lăng 1427",
+    "en": "Chi Lang 1427"
+   },
+   "intro": {
+    "vi": "Đạo quân cứu viện nhà Minh do Liễu Thăng chỉ huy kéo tới. Nghĩa quân Lam Sơn giả thua, nhử kỵ binh vào đầm lầy rồi phục kích. Hãy dùng địa thế và kế sách thay vì đánh trực diện.",
+    "en": "The Ming relief army under Liu Sheng arrives. The Lam Son forces feign defeat, lure the cavalry into a marsh and ambush it. Use terrain and stratagems rather than a head-on fight."
+   },
+   "tip": {
+    "vi": "Đầm lầy làm kỵ binh yếu đi 3 công. Phục kích và Giả thua cho đòn bất ngờ.",
+    "en": "A marsh takes 3 attack from cavalry. Ambush and Feigned defeat give surprise strikes."
+   },
+   "foe_tip": {
+    "vi": "Kỵ binh địch xông vào luồng trống trước; tướng Liễu Thăng đến cuối.",
+    "en": "Enemy cavalry rushes empty lanes first; the general Liu Sheng arrives late."
+   },
+   "limit": 12,
+   "me_hp": 20,
+   "foe": {
+    "name": {
+     "vi": "Quân Minh",
+     "en": "Ming army"
+    },
+    "hp": 18,
+    "lu": 4,
+    "draw": 3,
+    "queue": [
+     "f_minh_ky",
+     "f_minh_bo",
+     "f_minh_ky",
+     "f_minh_hoa",
+     "f_lieu_thang",
+     "f_minh_bo"
+    ],
+    "ai": [
+     "rush",
+     "block",
+     "fill"
+    ]
+   },
+   "start_foe": [
+    [
+     0,
+     "f_minh_bo"
+    ]
+   ],
+   "terr_me": [],
+   "terr_foe": [],
+   "pool": [
+    "t_le_loi",
+    "t_nguyen_trai",
+    "k_phuc_kich",
+    "k_du_hang",
+    "k_vay_thanh",
+    "t_dao_duy_tu"
+   ],
+   "plan_deck": [
+    "q_giao",
+    "q_giao",
+    "q_dan_binh",
+    "q_dan_binh",
+    "q_cung",
+    "q_cung",
+    "q_khien",
+    "q_thuyen_nhe",
+    "q_thuyen_nhe",
+    "q_ky_binh",
+    "k_do_tham",
+    "k_tien_phat",
+    "d_song_trieu",
+    "d_dam_lay",
+    "d_doi_cao",
+    "t_tran_thu_do",
+    "t_ngo_quyen",
+    "t_ly_thuong_kiet",
+    "k_vuon_khong",
+    "t_tran_hung_dao"
+   ],
+   "debrief": {
+    "label": "true",
+    "vi": "Cuối năm 1426 nghĩa quân Lam Sơn phục kích ở Tốt Động - Chúc Động. Tháng 10 năm 1427, đạo quân cứu viện của Liễu Thăng bị phục kích ở Chi Lăng: quân ta giả thua, nhử kỵ binh vào đầm lầy, Liễu Thăng bị giết. Nguyễn Trãi viết thư khuyên các tướng Minh đầu hàng. Cuối năm 1427 Vương Thông rút khỏi Đông Quan.",
+    "en": "In late 1426 the Lam Son forces ambushed at Tot Dong - Chuc Dong. In October 1427 the relief army of Liu Sheng was ambushed at Chi Lang: the Vietnamese feigned defeat, drew the cavalry into marshes, and Liu Sheng was killed. Nguyen Trai wrote letters urging Ming generals to surrender. In late 1427 Wang Tong withdrew from Dong Quan.",
+    "caveat": {
+     "vi": "Ngày tháng chính xác từng trận được các nguồn ghi hơi khác nhau.",
+     "en": "Exact dates of each battle differ slightly between sources."
+    },
+    "sources": [
+     "docs/research/ep18_lamson1418.md",
+     "src/data/tactics_codex.json (phuc_kich, gia_thua, du_hang)"
+    ]
+   }
+  },
+  {
+   "id": "b1789",
+   "year": "1789",
+   "name": {
+    "vi": "Ngọc Hồi - Đống Đa 1789",
+    "en": "Ngoc Hoi - Dong Da 1789"
+   },
+   "intro": {
+    "vi": "Quân Thanh đóng đồn kiên cố quanh Thăng Long. Quang Trung hành quân thần tốc, chia nhiều đạo, đánh vào dịp Tết. Hãy đột phá các đồn lũy bằng sức mạnh và tốc độ.",
+    "en": "The Qing army holds fortified camps around Thang Long. Quang Trung marches at lightning speed in several columns and strikes at the New Year. Break the forts with strength and speed."
+   },
+   "tip": {
+    "vi": "Đồn địch làm đòn đánh nhẹ đi 1. Thần tốc và xung phong giúp đánh vào căn cứ trước khi địch kịp củng cố.",
+    "en": "Enemy forts make your hits 1 weaker. Lightning march and charging units hit the base before they settle."
+   },
+   "foe_tip": {
+    "vi": "Kỵ binh địch xông vào luồng trống; quân giữ đồn đứng đối diện quân bạn.",
+    "en": "Enemy cavalry rushes empty lanes; garrison troops stand opposite yours."
+   },
+   "limit": 12,
+   "me_hp": 20,
+   "foe": {
+    "name": {
+     "vi": "Quân Thanh",
+     "en": "Qing army"
+    },
+    "hp": 18,
+    "lu": 4,
+    "draw": 3,
+    "queue": [
+     "f_thanh_bo",
+     "f_thanh_ky",
+     "f_thanh_don",
+     "f_thanh_bo",
+     "f_thanh_ky",
+     "f_thanh_don"
+    ],
+    "ai": [
+     "rush",
+     "block",
+     "fill"
+    ]
+   },
+   "start_foe": [
+    [
+     1,
+     "f_thanh_don"
+    ]
+   ],
+   "terr_me": [],
+   "terr_foe": [
+    [
+     1,
+     "line"
+    ],
+    [
+     2,
+     "line"
+    ]
+   ],
+   "pool": [
+    "t_quang_trung",
+    "k_than_toc",
+    "q_tay_son",
+    "q_voi_tay_son",
+    "q_ky_tay_son",
+    "t_ba_trieu"
+   ],
+   "plan_deck": [
+    "q_giao",
+    "q_giao",
+    "q_dan_binh",
+    "q_cung",
+    "q_cung",
+    "q_khien",
+    "q_thuyen_nhe",
+    "q_thuyen_nhe",
+    "q_ky_binh",
+    "k_do_tham",
+    "k_tien_phat",
+    "d_song_trieu",
+    "d_dam_lay",
+    "d_doi_cao",
+    "t_tran_thu_do",
+    "t_ngo_quyen",
+    "t_ly_thuong_kiet",
+    "k_vuon_khong",
+    "t_tran_hung_dao",
+    "k_phuc_kich"
+   ],
+   "debrief": {
+    "label": "true",
+    "vi": "Quang Trung xuất quân từ Phú Xuân cuối năm 1788, đến Tam Điệp rồi chia quân năm đạo. Đêm giao thừa quân ta rời Tam Điệp, hạ đồn Gián Khẩu, Hà Hồi, đánh đồn Ngọc Hồi và Đống Đa. Ngày mùng 5 Tết Kỷ Dậu (30 tháng 1 năm 1789) quân ta vào Thăng Long; Tôn Sĩ Nghị bỏ chạy.",
+    "en": "Quang Trung set out from Phu Xuan in late 1788, reached Tam Diep and split into five columns. On New Year's Eve the army left Tam Diep, took the forts of Gian Khau and Ha Hoi, and attacked Ngoc Hoi and Dong Da. On the fifth day of the Year of the Rooster (30 January 1789) the army entered Thang Long; Sun Shiyi fled.",
+    "caveat": {
+     "vi": "Quân số hai bên khác nhau rất xa giữa các nguồn nên trò chơi không dùng.",
+     "en": "Troop numbers on both sides differ hugely between sources, so the game does not use them."
+    },
+    "sources": [
+     "docs/research/ep21_quangtrung1789.md",
+     "src/data/tactics_codex.json (than_toc)"
+    ]
+   }
+  }
+ ]
+}

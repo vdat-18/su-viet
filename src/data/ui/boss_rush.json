@@ -1,0 +1,19 @@
+{
+ "br_title": {"vi": "Đấu trường thủ lĩnh", "en": "Boss Arena"},
+ "br_intro": {"vi": "Đối đầu một mình với thủ lĩnh của bất kỳ trận nào bạn đã mở, kèm một nhóm nhỏ quân ta. Không có đợt quân thường. Chỉ ghi thời gian riêng; chiến dịch, sao và tiến trình không đổi.", "en": "Face the boss of any battle you have unlocked, with a small squad of allies and no regular waves. Only separate best times are kept; the campaign, stars and progress do not change."},
+ "br_chain": {"vi": "Chuỗi %d thủ lĩnh ngẫu nhiên", "en": "Chain of %d random bosses"},
+ "br_chain_note": {"vi": "Đánh liên tiếp %d thủ lĩnh khác nhau. Máu của bạn được giữ lại sau mỗi trận (hồi tối thiểu về 25%%).", "en": "Beat %d different bosses in a row. Your health carries over between fights (at least 25%% is restored)."},
+ "br_best_chain": {"vi": "Chuỗi nhanh nhất: %s", "en": "Fastest chain: %s"},
+ "br_need_more": {"vi": "Cần mở ít nhất 2 trận để chơi chuỗi.", "en": "Unlock at least 2 battles to play the chain."},
+ "br_list": {"vi": "Các thủ lĩnh", "en": "The bosses"},
+ "br_hp": {"vi": "máu %d", "en": "HP %d"},
+ "br_best": {"vi": "tốt nhất %s", "en": "best %s"},
+ "br_fight": {"vi": "Thách đấu", "en": "Fight"},
+ "br_locked": {"vi": "Chưa mở", "en": "Locked"},
+ "br_win": {"vi": "Thắng!", "en": "Victory!"},
+ "br_lose": {"vi": "Thua rồi, thử lại nhé.", "en": "Defeated. Try again."},
+ "br_time": {"vi": "Thời gian: %s", "en": "Time: %s"},
+ "br_new_best": {"vi": "Kỷ lục mới!", "en": "New best time!"},
+ "br_again": {"vi": "Chơi lại", "en": "Play again"},
+ "br_note": {"vi": "Số liệu của trò chơi, không phải lịch sử. Tên có ghi (hư cấu) là nhân vật bịa ra cho trò chơi. Nội dung là bản nháp AI, cần giáo viên duyệt.", "en": "Game numbers, not history. Names marked (fiction) are made up for the game. AI draft content, needs teacher review."}
+}

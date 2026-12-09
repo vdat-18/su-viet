@@ -1,0 +1,17 @@
+{
+ "dfc_title": {"vi": "Độ khó", "en": "Difficulty"},
+ "dfc_label": {"vi": "Độ khó trận đánh", "en": "Battle difficulty"},
+ "dfc_chip": {"vi": "Độ khó: %s", "en": "Difficulty: %s"},
+ "dfc_easy": {"vi": "Dễ", "en": "Easy"},
+ "dfc_normal": {"vi": "Thường", "en": "Normal"},
+ "dfc_hard": {"vi": "Khó", "en": "Hard"},
+ "dfc_hero": {"vi": "Anh hùng", "en": "Hero"},
+ "dfc_d_easy": {"vi": "Địch chậm và yếu hơn, bạn nhiều máu hơn 40%. Dành cho bạn nhỏ hoặc mới chơi.", "en": "Enemies slower and weaker, and you have 40% more health. For young or new players."},
+ "dfc_d_normal": {"vi": "Cách chơi gốc của trò chơi.", "en": "The game as designed."},
+ "dfc_d_hard": {"vi": "Địch nhanh hơn, đông hơn, trâu hơn. Thưởng công trạng +10%.", "en": "Enemies faster, more numerous and tougher. Merit +10%."},
+ "dfc_d_hero": {"vi": "Thử thách cho người chơi giỏi: địch rất đông và mạnh, quân ta yếu hơn. Thưởng công trạng +25%.", "en": "A challenge for skilled players: many strong enemies, weaker allies. Merit +25%."},
+ "dfc_badge_hard": {"vi": "KHÓ", "en": "HARD"},
+ "dfc_badge_hero": {"vi": "ANH HÙNG", "en": "HERO"},
+ "dfc_merit_note": {"vi": "Độ khó chỉ đổi cách chơi và công trạng thưởng thêm; sao và tiến trình không bao giờ bị giảm.", "en": "Difficulty only changes how the battle plays and gives bonus merit; stars and progress are never reduced."},
+ "dfc_bonus": {"vi": "Thưởng độ khó: +%d công trạng", "en": "Difficulty bonus: +%d merit"}
+}

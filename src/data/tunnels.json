@@ -1,0 +1,465 @@
+{
+ "note": "AI draft, needs expert/teacher review. Game numbers are not historical figures.",
+ "levels": [
+  {
+   "id": "t01",
+   "sector": 0,
+   "air": 8,
+   "oil": 60,
+   "oil_max": 60,
+   "lantern": 2,
+   "rows": [
+    "###########",
+    "#S..#.....#",
+    "#.#.#.###.#",
+    "#.#...#w#.#",
+    "#.#####.#.#",
+    "#........G#",
+    "###########"
+   ],
+   "name": {
+    "vi": "Cửa hầm đầu tiên",
+    "en": "The first entrance"
+   },
+   "hint": {
+    "vi": "Đèn chỉ soi được vài ô quanh bạn. Nhặt can nước rồi mang về phòng chung (ô vàng G). Mỗi bước là một lượt.",
+    "en": "The lantern lights only a few cells around you. Pick up the water and bring it to the common room (gold G). One step is one turn."
+   },
+   "fact": {
+    "id": "f_t01",
+    "label": "true",
+    "vi": "Ở Củ Chi, phía tây bắc Thành phố Hồ Chí Minh, người dân địa phương và bộ đội đào một mạng lưới hầm từ cuối những năm 1940 (một số nguồn nói năm 1948), rồi mở rộng dần trong những năm chiến tranh sau đó. Hầm vừa là chỗ trú ẩn, vừa là nơi sinh hoạt và đường chuyển thư từ, lương thực. Nhiều đoạn được đào bằng tay, từng đoạn ngắn một.",
+    "en": "At Củ Chi, northwest of Hồ Chí Minh City, local people and soldiers dug a network of tunnels from the late 1940s (one account says 1948) and kept extending it through the later war years. The tunnels served as shelter, living space and a route for messages and supplies. Much of it was dug by hand, a short stretch at a time.",
+    "sources": [
+     "Wikipedia: Củ Chi tunnels",
+     "History.com: Cu Chi Tunnels"
+    ]
+   },
+   "par": 16,
+   "solution": "DDDDRRRRRRUUDDRR"
+  },
+  {
+   "id": "t02",
+   "sector": 0,
+   "air": 8,
+   "oil": 40,
+   "oil_max": 40,
+   "lantern": 2,
+   "rows": [
+    "###########",
+    "#S..#w...##",
+    "#.#.#.##.##",
+    "#.#...#..G#",
+    "#.#####.###",
+    "#...f...###",
+    "###########"
+   ],
+   "name": {
+    "vi": "Hầm bếp",
+    "en": "The kitchen tunnel"
+   },
+   "hint": {
+    "vi": "Lần này có cả lương thực và nước. Bạn phải lấy đủ hai thứ trước khi về phòng chung.",
+    "en": "This time there is food and water. Collect both before you return to the common room."
+   },
+   "fact": {
+    "id": "f_t02",
+    "label": "true",
+    "vi": "Bếp kiểu Hoàng Cầm dẫn khói qua nhiều ống và buồng ngầm rồi mới thoát lên mặt đất, ở xa chỗ nấu, để khói không làm lộ vị trí hầm. Đây là một cách nấu ăn khi phải sống nhiều ngày dưới đất.",
+    "en": "Hoàng Cầm style kitchens led the smoke through many ducts and underground chambers before it reached the surface, far from the cooking place, so that the smoke would not give the tunnels away. It was a way to cook when people had to live underground for days.",
+    "sources": [
+     "kampatour.com: The Cu Chi Tunnels (travel page)",
+     "saigonadventure.com: History of the Cu Chi Tunnels (travel page)",
+     "src/data/heritage.json (project card, AI draft)"
+    ]
+   },
+   "par": 24,
+   "solution": "DDDDRRRRRRUURUULLLRRRDDR"
+  },
+  {
+   "id": "t03",
+   "sector": 0,
+   "air": 4,
+   "oil": 30,
+   "oil_max": 30,
+   "lantern": 2,
+   "rows": [
+    "###########",
+    "#S..o....G#",
+    "####.######",
+    "####,######",
+    "####,######",
+    "####V######",
+    "####,######",
+    "####W######",
+    "###########"
+   ],
+   "name": {
+    "vi": "Giếng thông hơi",
+    "en": "The air shaft"
+   },
+   "hint": {
+    "vi": "Ô nâu là hầm bí hơi: mỗi bước vào đó mất 1 không khí. Ô V là giếng thông hơi, đứng vào đó là nạp đầy lại không khí.",
+    "en": "Brown cells are stale tunnel: every step into one costs 1 air. A V cell is an air shaft: standing on it refills your air."
+   },
+   "fact": {
+    "id": "f_t03",
+    "label": "true",
+    "vi": "Nhiều ống thông hơi nối hầm Củ Chi lên mặt đất để thoát khói và giữ không khí lưu thông. Một số nguồn cho biết miệng ống được ngụy trang, chẳng hạn giống tổ mối. Chi tiết tổ mối chủ yếu đến từ các trang du lịch, cần nguồn bảo tàng để kiểm chứng.",
+    "en": "Many ventilation shafts joined the Củ Chi tunnels to the surface to let smoke out and keep the air moving. Some sources say the openings were disguised, for example as termite mounds. The termite detail comes mostly from travel pages and needs a museum source to confirm.",
+    "sources": [
+     "Wikipedia: Củ Chi tunnels",
+     "kampatour.com: The Cu Chi Tunnels (travel page)",
+     "saigonadventure.com: History of the Cu Chi Tunnels (travel page)"
+    ]
+   },
+   "par": 20,
+   "solution": "RRRDDDDDDUUUUUURRRRR"
+  },
+  {
+   "id": "t04",
+   "sector": 0,
+   "air": 5,
+   "oil": 26,
+   "oil_max": 34,
+   "lantern": 2,
+   "rows": [
+    "#############",
+    "#S...#.....n#",
+    "#.##.#.####.#",
+    "#.#..o.#...##",
+    "#.#.####.#.##",
+    "#.#.....V#..#",
+    "#.######,##.#",
+    "#.#,,,,,M..G#",
+    "#############"
+   ],
+   "name": {
+    "vi": "Trạm cứu thương",
+    "en": "The first-aid post"
+   },
+   "hint": {
+    "vi": "Thuốc và thư là hai thứ nhỏ nhưng quan trọng. Hũ dầu o thêm dầu cho đèn: đèn tắt thì bạn đi chậm và hao không khí gấp đôi.",
+    "en": "Medicine and a message are small but important. An oil jar o adds lamp oil: when the lamp is out you grope slowly and lose air twice as fast."
+   },
+   "fact": {
+    "id": "f_t04",
+    "label": "true",
+    "vi": "Ở những vùng bị ném bom nặng, hầm Củ Chi mở rộng thành những 'làng ngầm' có nơi ở, bếp và cả bệnh xá. Danh sách dự kiến di sản của UNESCO cũng kể trạm y tế trong các công trình ngầm của Củ Chi.",
+    "en": "In heavily bombed areas the Củ Chi tunnels grew into 'underground villages' with living quarters, kitchens and infirmaries. UNESCO's tentative list for Củ Chi also names infirmaries among its underground structures.",
+    "sources": [
+     "History.com: Cu Chi Tunnels",
+     "UNESCO World Heritage Centre, Tentative List 7038: Cu Chi Tunnels"
+    ]
+   },
+   "par": 36,
+   "solution": "RRRDDRRUURRRRRLLLLLDDLLLDDRRRRRDDRRR"
+  },
+  {
+   "id": "t05",
+   "sector": 1,
+   "air": 7,
+   "oil": 14,
+   "oil_max": 14,
+   "lantern": 2,
+   "rows": [
+    "#############",
+    "#S..X..w...G#",
+    "#.####.####.#",
+    "#.####f####.#",
+    "#.#########.#",
+    "#...........#",
+    "#############"
+   ],
+   "name": {
+    "vi": "Đất sụt",
+    "en": "The collapse"
+   },
+   "hint": {
+    "vi": "Ô X là đoạn hầm bị sụt. Đi vào đó là đào: mất 3 lượt, bạn đứng yên. Có thể không còn đường vòng nào.",
+    "en": "An X cell is a collapsed stretch. Walking into it means digging: it costs 3 turns and you stay put. There may be no way around."
+   },
+   "fact": {
+    "id": "f_t05",
+    "label": "disputed",
+    "vi": "Chiều dài mạng hầm Củ Chi thường được nêu từ khoảng 120 km đến khoảng 250 km, tùy nguồn và tùy cách tính (phần còn lại hay toàn bộ lúc cao nhất). Có lời kể rằng hầm nối tới tận biên giới Campuchia. Con số chính xác khó kiểm chứng vì nhiều đoạn đã sập hoặc bị phá.",
+    "en": "The length of the Củ Chi network is usually given as roughly 120 km to roughly 250 km, depending on the source and on what is counted (what survives, or the peak). A common story says it reached the Cambodian border. The exact figure is hard to check because many stretches collapsed or were destroyed.",
+    "sources": [
+     "Wikipedia: Củ Chi tunnels",
+     "History.com: Cu Chi Tunnels"
+    ]
+   },
+   "par": 17,
+   "solution": "RRRRRRDDUURRRRR"
+  },
+  {
+   "id": "t06",
+   "sector": 1,
+   "air": 8,
+   "oil": 20,
+   "oil_max": 20,
+   "lantern": 2,
+   "rows": [
+    "#############",
+    "#S.....~..mG#",
+    "#.###########",
+    "#...b.w.....#",
+    "#############"
+   ],
+   "name": {
+    "vi": "Đoạn hầm ngập",
+    "en": "The flooded section"
+   },
+   "hint": {
+    "vi": "Ô sóng ~ là đoạn hầm ngập nước. Cần một cái xô b để tát: mỗi lần tát mất 2 lượt và dùng hết một xô.",
+    "en": "A wave cell ~ is a flooded stretch. You need a bucket b to bail it out: each bailing costs 2 turns and uses up one bucket."
+   },
+   "fact": {
+    "id": "f_t06",
+    "label": "true",
+    "vi": "Ở một số nơi, người ta đào giếng ngầm để lấy nước dùng. Danh sách dự kiến di sản của UNESCO liệt kê giếng trong các công trình ngầm của Củ Chi. Nước sạch là điều cần thiết khi ở lâu dưới lòng đất.",
+    "en": "In some places wells were dug underground to supply water. UNESCO's tentative list for Củ Chi lists wells among the underground structures. Clean water is essential when people stay underground for long.",
+    "sources": [
+     "UNESCO World Heritage Centre, Tentative List 7038: Cu Chi Tunnels",
+     "oxalisadventure.com: Cu Chi Tunnels (travel page)"
+    ]
+   },
+   "par": 26,
+   "solution": "DDRRRRRLLLLLUURRRRRRRRRRR"
+  },
+  {
+   "id": "t07",
+   "sector": 1,
+   "air": 8,
+   "oil": 26,
+   "oil_max": 26,
+   "lantern": 2,
+   "rows": [
+    "#############",
+    "#S....D..n.G#",
+    "#.###########",
+    "#...f...L####",
+    "#############"
+   ],
+   "name": {
+    "vi": "Nắp hầm bí mật",
+    "en": "The hidden trapdoor"
+   },
+   "hint": {
+    "vi": "Ô D là nắp hầm đang đóng. Hãy tìm cái gạt L: kéo nó là mở mọi nắp hầm trong tầng này.",
+    "en": "A D cell is a closed trapdoor. Find the lever L: pulling it opens every trapdoor on this level."
+   },
+   "fact": {
+    "id": "f_t07",
+    "label": "true",
+    "vi": "Lối xuống hầm thường là những nắp nhỏ được che giấu trên nền rừng, và hầm rất hẹp. Trong trò chơi, một cái gạt mở mọi nắp cùng lúc: đó chỉ là luật của trò chơi, không phải điều có thật.",
+    "en": "The ways down were often small hatches hidden on the forest floor, and the tunnels were very narrow. In the game one lever opens every trapdoor at once: that is only a game rule, not something real.",
+    "sources": [
+     "Wikipedia: Củ Chi tunnels",
+     "History.com: Cu Chi Tunnels"
+    ]
+   },
+   "par": 28,
+   "solution": "DDRRRRRRRLLLLLLLUURRRRRRRRRR"
+  },
+  {
+   "id": "t08",
+   "sector": 1,
+   "air": 7,
+   "oil": 24,
+   "oil_max": 32,
+   "lantern": 2,
+   "rows": [
+    "#############",
+    "#S.V.o....wG#",
+    "#.###########",
+    "#.,,X,V,,M###",
+    "#############"
+   ],
+   "name": {
+    "vi": "Hầm sâu",
+    "en": "Down deep"
+   },
+   "hint": {
+    "vi": "Đào trong hầm bí hơi rất tốn không khí. Hãy đi ngang giếng thông hơi V trước và tính xem còn bao nhiêu không khí.",
+    "en": "Digging in stale tunnel eats a lot of air. Visit an air shaft V first and count how much air you have left."
+   },
+   "fact": {
+    "id": "f_t08",
+    "label": "disputed",
+    "vi": "Nhiều nguồn mô tả hầm Củ Chi có tới ba tầng, tầng sâu nhất chừng 8 đến 12 mét (nguồn khác nêu 8 đến 10 mét, còn tài liệu của UNESCO nêu số nhỏ hơn). Độ sâu vì thế còn chưa chắc chắn.",
+    "en": "Several sources describe up to three levels in the Củ Chi tunnels, the lowest about 8 to 12 metres deep (others say 8 to 10, and the UNESCO text gives smaller figures). The depth is therefore uncertain.",
+    "sources": [
+     "oxalisadventure.com: Cu Chi Tunnels (travel page)",
+     "UNESCO World Heritage Centre, Tentative List 7038: Cu Chi Tunnels"
+    ]
+   },
+   "par": 33,
+   "solution": "DDRRRRRRRRRLLLLLLLLUURRRRRRRRRR"
+  },
+  {
+   "id": "t09",
+   "sector": 2,
+   "air": 6,
+   "oil": 24,
+   "oil_max": 32,
+   "lantern": 2,
+   "rows": [
+    "###############",
+    "#S.oV...X...G##",
+    "#.####.####.###",
+    "#.w###.###f.###",
+    "#.####V####.###",
+    "#.,,M,,,~,,,.##",
+    "#.b############",
+    "###############"
+   ],
+   "name": {
+    "vi": "Làng Vịnh Mốc",
+    "en": "Vịnh Mốc village"
+   },
+   "hint": {
+    "vi": "Sang một hệ hầm khác: làng Vịnh Mốc. Đường chính có thể bị sụt hoặc ngập, bạn tự chọn lối nào ngắn hơn.",
+    "en": "A different tunnel system: Vịnh Mốc village. The main way can be blocked or flooded, so you choose the shorter route."
+   },
+   "fact": {
+    "id": "f_t09",
+    "label": "true",
+    "vi": "Vịnh Mốc ở Quảng Trị, sát biển, gần sông Bến Hải (khu vực giới tuyến cũ). Trong những năm bị ném bom nặng, dân làng đào hầm từ khoảng 1965 đến 1966 và sống dưới đất đến khoảng năm 1972. Các nguồn khác nhau về năm hoàn thành (1966 hay 1967).",
+    "en": "Vịnh Mốc is in Quảng Trị, right by the sea near the Bến Hải river (the old demarcation zone). During years of heavy bombing the villagers dug tunnels from about 1965 to 1966 and lived underground until about 1972. Sources differ on the completion year (1966 or 1967).",
+    "sources": [
+     "Wikipedia: Vịnh Mốc tunnels",
+     "Dân trí (dtinews.dantri.com.vn), 2025: Life underground in Vinh Moc Tunnels"
+    ]
+   },
+   "par": 34,
+   "solution": "RRLLDDRLDDRRRRRUUUURRRRRRDDLRUUR"
+  },
+  {
+   "id": "t10",
+   "sector": 2,
+   "air": 6,
+   "oil": 28,
+   "oil_max": 36,
+   "lantern": 2,
+   "rows": [
+    "###############",
+    "#S.o.V..~..n.G#",
+    "#.####.####.###",
+    "#b####.####.###",
+    "#.####V####.###",
+    "#.,,W,,,,X,,M.#",
+    "###############"
+   ],
+   "name": {
+    "vi": "Ba tầng hầm",
+    "en": "Three levels"
+   },
+   "hint": {
+    "vi": "Hầm sâu nhiều tầng, đoạn ngập và đoạn sụt cùng xuất hiện. Hãy nhặt xô, tính dầu và không khí.",
+    "en": "A tunnel of several levels, with a flood and a collapse together. Fetch the bucket and watch your oil and air."
+   },
+   "fact": {
+    "id": "f_t10",
+    "label": "true",
+    "vi": "Hầm Vịnh Mốc có ba tầng, sâu khoảng 8 đến 30 mét tùy nguồn (nhiều nguồn nêu 12, 15 và 23 mét). Tổng chiều dài các nguồn ghi từ hơn 1 km đến khoảng 2,8 km, nên chỉ nên xem là khoảng.",
+    "en": "The Vịnh Mốc tunnels have three levels, about 8 to 30 metres deep depending on the source (several give 12, 15 and 23 metres). Sources give a total length from over 1 km to about 2.8 km, so treat it as a range.",
+    "sources": [
+     "Wikipedia: Vịnh Mốc tunnels",
+     "Dân trí (dtinews.dantri.com.vn), 2025: Life underground in Vinh Moc Tunnels",
+     "VietnamNet: Discovering Vinh Moc"
+    ]
+   },
+   "par": 36,
+   "solution": "RRLLDDDDRRRRRUUUURRRRRRDDDDRLUUUURR"
+  },
+  {
+   "id": "t11",
+   "sector": 2,
+   "air": 7,
+   "oil": 24,
+   "oil_max": 32,
+   "lantern": 2,
+   "rows": [
+    "###############",
+    "#S.o.V.D...mG.#",
+    "#.####.#.######",
+    "#.####.#f######",
+    "#.####V########",
+    "#.,W,,XL,,#####",
+    "###############"
+   ],
+   "name": {
+    "vi": "Phòng họp",
+    "en": "The meeting room"
+   },
+   "hint": {
+    "vi": "Một nắp hầm chắn đường tới phòng chung. Cái gạt nằm sâu trong hầm bí hơi, sau chỗ sụt.",
+    "en": "A trapdoor blocks the way to the common room. The lever lies deep in stale tunnel, past a collapse."
+   },
+   "fact": {
+    "id": "f_t11",
+    "label": "true",
+    "vi": "Dưới hầm Vịnh Mốc có giếng nước ngọt (một nguồn nêu ba giếng), phòng họp chừng 50 chỗ, phòng y tế và nhà hộ sinh. Số gian ở và số người sống trong hầm khác nhau giữa các nguồn, từ khoảng 60 gia đình đến hơn một nghìn người vào lúc đông nhất.",
+    "en": "Under Vịnh Mốc there were fresh-water wells (one source says three), a meeting hall for about 50 people, a medical room and a maternity room. Counts of homes and residents differ between sources, from about 60 families to over a thousand people at the busiest time.",
+    "sources": [
+     "Wikipedia: Vịnh Mốc tunnels",
+     "Dân trí (dtinews.dantri.com.vn), 2025: Life underground in Vinh Moc Tunnels"
+    ]
+   },
+   "par": 34,
+   "solution": "RRRRRDDDDDRLLLLRRRUUUURRDDUURRRR"
+  },
+  {
+   "id": "t12",
+   "sector": 2,
+   "air": 7,
+   "oil": 32,
+   "oil_max": 40,
+   "lantern": 2,
+   "rows": [
+    "###############",
+    "#S.n.V.D..o..G#",
+    "#.####.##.#####",
+    "#.b###.##~#####",
+    "#.####V##f#####",
+    "#.,W,X,M,L#####",
+    "###############"
+   ],
+   "name": {
+    "vi": "Về phòng chung",
+    "en": "Home to the common room"
+   },
+   "hint": {
+    "vi": "Màn cuối: nắp hầm, chỗ sụt, đoạn ngập, hầm bí hơi và dầu đèn đều có mặt. Lập kế hoạch rồi đi.",
+    "en": "The last level: a trapdoor, a collapse, a flood, stale tunnel and lamp oil all together. Make a plan, then go."
+   },
+   "fact": {
+    "id": "f_t12",
+    "label": "true",
+    "vi": "Theo các nguồn, có 17 em bé chào đời trong hầm Vịnh Mốc. Hầm có nhiều cửa, trong đó 7 cửa mở ra phía biển. Ngày nay nơi đây là di tích để mọi người đến tham quan và hiểu cách người dân giữ gìn sự sống thời bom đạn.",
+    "en": "According to the sources, 17 babies were born in the Vịnh Mốc tunnels. There were many entrances, 7 of them facing the sea. Today it is a historic site that people visit to understand how villagers kept life going through the bombing years.",
+    "sources": [
+     "Wikipedia: Vịnh Mốc tunnels",
+     "Dân trí (dtinews.dantri.com.vn), 2025: Life underground in Vinh Moc Tunnels"
+    ]
+   },
+   "par": 36,
+   "solution": "DDRLDDRRLLUUUURRRRRDDDDRRRUUUUURRRR"
+  }
+ ],
+ "sectors": [
+  {
+   "vi": "Củ Chi: những đường hầm đầu tiên",
+   "en": "Củ Chi: the first tunnels"
+  },
+  {
+   "vi": "Củ Chi: đi sâu hơn",
+   "en": "Củ Chi: going deeper"
+  },
+  {
+   "vi": "Vịnh Mốc: ngôi làng dưới lòng đất",
+   "en": "Vịnh Mốc: the village underground"
+  }
+ ]
+}

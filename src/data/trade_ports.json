@@ -1,0 +1,213 @@
+{
+ "note": "AI draft, needs a historian's check. Every price, fee, capacity, percentage and month count is a GAME number, not history. Labels: true = documented, disputed = sources differ, game = invented for the game. See docs/research/trade_ports.md.",
+ "goods": {
+  "beads": {"vi": "Hạt cườm (thủy tinh, mã não)", "en": "Beads (glass, agate)"},
+  "gold": {"vi": "Đồ trang sức vàng", "en": "Gold ornaments"},
+  "ivory": {"vi": "Ngà voi", "en": "Ivory"},
+  "aromatic": {"vi": "Gỗ và hương liệu thơm", "en": "Aromatic woods and spices"},
+  "rice": {"vi": "Gạo", "en": "Rice"},
+  "pearls": {"vi": "Ngọc trai", "en": "Pearls"},
+  "ceramics": {"vi": "Gốm sứ", "en": "Ceramics"},
+  "rhino": {"vi": "Sừng tê giác", "en": "Rhinoceros horn"},
+  "copper": {"vi": "Đồng", "en": "Copper"},
+  "silk": {"vi": "Tơ lụa", "en": "Silk"},
+  "cinnamon": {"vi": "Quế", "en": "Cinnamon"},
+  "agarwood": {"vi": "Trầm hương", "en": "Agarwood"},
+  "sugar": {"vi": "Đường", "en": "Sugar"},
+  "silver": {"vi": "Bạc", "en": "Silver"},
+  "coins": {"vi": "Tiền đồng Nhật", "en": "Japanese copper coins"},
+  "pepper": {"vi": "Hồ tiêu", "en": "Pepper"},
+  "coal": {"vi": "Than đá", "en": "Coal"},
+  "salt": {"vi": "Muối", "en": "Salt"}
+ },
+ "eras": [
+  {
+   "id": "oceo", "seed": 101, "start_month": 11, "turns": 12, "gold": 500, "cap": 16, "upkeep": 6, "target": 250,
+   "ins_rate": 8, "storm_months": [7, 8, 9, 10, 11], "steam": false,
+   "name": {"vi": "Óc Eo - Phù Nam", "en": "Oc Eo - Funan"},
+   "years": {"vi": "khoảng thế kỷ 1 - 6", "en": "about 1st - 6th century"},
+   "intro": {"vi": "Vùng đồng bằng sông Cửu Long thời Phù Nam có cảng Óc Eo, nối kênh đào với nội địa và nối đường biển với Ấn Độ Dương. Khảo cổ tìm thấy hạt cườm, đồ vàng và vật dụng từ nhiều nơi. Bạn là thương nhân buôn theo gió mùa: có tuyến chỉ đi được khi gió thuận.", "en": "In the Funan period the Mekong delta had the port of Oc Eo, linked by canal to the interior and by sea to the Indian Ocean. Archaeologists found beads, gold and objects from many places. You are a merchant who must follow the monsoon: some routes open only when the wind is fair."},
+   "story": {"label": "true", "vi": "Óc Eo là cảng của vương quốc Phù Nam; các cuộc khai quật tìm thấy đồ trang sức vàng, hạt cườm và đồ vật có nguồn gốc Ấn Độ và cả La Mã.", "en": "Oc Eo was a port of the Funan kingdom; excavations found gold jewellery, beads and objects with Indian and even Roman connections.", "sources": ["Wikipedia: Oc Eo", "Wikipedia: Funan", "Springer, J. Archaeological Method and Theory (2021): bead study, Angkor Borei and Oc Eo"]},
+   "ports": [
+    {"id": "oc_eo", "x": 55, "y": 68, "fee": 5, "tax": 3, "name": {"vi": "Óc Eo", "en": "Oc Eo"},
+     "card": {"label": "true", "vi": "Cảng lớn của Phù Nam ở đồng bằng sông Cửu Long. Khai quật thấy trang sức vàng mô phỏng đồng tiền La Mã thời Antonine và huy chương vàng thời Antoninus Pius. Một số nhà nghiên cứu cho đây có thể là cảng Kattigara mà Ptolemy nhắc tới, nhưng việc này còn tranh luận.", "en": "A major port of Funan in the Mekong delta. Excavations found gold jewellery imitating Antonine-period Roman coins and Roman gold medallions from the reign of Antoninus Pius. Some scholars think it may be the Kattigara mentioned by Ptolemy, but this is debated.", "sources": ["Wikipedia: Oc Eo", "Wikipedia: Cattigara"]}},
+    {"id": "angkor_borei", "x": 66, "y": 48, "fee": 4, "tax": 3, "name": {"vi": "Angkor Borei", "en": "Angkor Borei"},
+     "card": {"label": "true", "vi": "Trung tâm nội địa của Phù Nam (nay thuộc Campuchia), nối với Óc Eo bằng một kênh dài khoảng 68 km. Nghiên cứu năm 2021 thấy hạt thủy tinh, mã não và carnelian ở đây có liên hệ với nghề làm hạt cườm của Ấn Độ và Sri Lanka.", "en": "The inland centre of Funan (now in Cambodia), joined to Oc Eo by a canal about 68 km long. A 2021 study found glass, agate and carnelian beads here related to the bead industry of India and Sri Lanka.", "sources": ["Wikipedia: Oc Eo (canals)", "Springer, J. Archaeological Method and Theory (2021)"]}},
+    {"id": "coast_west", "x": 14, "y": 70, "fee": 6, "tax": 4, "name": {"vi": "Bờ biển Mã Lai (cảng đại diện)", "en": "Malay coast (stand-in port)"},
+     "card": {"label": "game", "vi": "Cảng đại diện cho đường biển sang Ấn Độ Dương, không phải một địa điểm cụ thể. Có bằng chứng về hạt cườm và đồ vật Ấn Độ tới Phù Nam, nhưng trò chơi không khẳng định tuyến đường chính xác.", "en": "A stand-in for the sea route to the Indian Ocean, not one specific place. There is evidence of Indian beads and objects reaching Funan, but the game does not claim the exact route.", "sources": ["Springer, J. Archaeological Method and Theory (2021)"]}},
+    {"id": "giao_chi", "x": 62, "y": 10, "fee": 7, "tax": 5, "name": {"vi": "Giao Chỉ (cảng phía bắc)", "en": "Giao Chi (northern port)"},
+     "card": {"label": "true", "vi": "Các thư tịch cổ tả vùng Giao Chỉ gần biển, nhiều tê giác, ngà voi, đồi mồi, ngọc trai và đá quý, nên người phương Bắc đến buôn bán. Cảng cụ thể trong trò chơi là minh họa.", "en": "Old texts describe the Giao Chi region as close to the sea with plenty of rhinoceros horn, ivory, tortoise-shell, pearls and gems, which drew traders from the north. The exact port in the game is a stand-in.", "sources": ["Wikipedia: Van Don district (quoting old texts)"]}}
+   ],
+   "routes": [
+    {"a": "oc_eo", "b": "angkor_borei", "months": 1, "sea": false, "pirates": 0, "storm": 2, "escort_fee": 6},
+    {"a": "oc_eo", "b": "coast_west", "months": 2, "sea": true, "pirates": 10, "storm": 8, "escort_fee": 16},
+    {"a": "oc_eo", "b": "giao_chi", "months": 2, "sea": true, "pirates": 12, "storm": 10, "escort_fee": 18}
+   ],
+   "goods": [
+    {"id": "beads", "support": 2, "base": [22, 20, 14, 30], "cheap": [3, 4], "dear": [9, 10]},
+    {"id": "gold", "support": 2, "base": [60, 55, 70, 80], "cheap": [], "dear": []},
+    {"id": "ivory", "support": 1, "base": [40, 34, 55, 70], "cheap": [1, 2], "dear": [7, 8]},
+    {"id": "aromatic", "support": 1, "base": [28, 24, 36, 48], "cheap": [4, 5], "dear": [11, 12]},
+    {"id": "rice", "support": 1, "base": [6, 5, 9, 8], "cheap": [11, 12, 1], "dear": [5, 6, 7]},
+    {"id": "pearls", "support": 1, "base": [65, 70, 60, 45], "cheap": [], "dear": [3, 4]}
+   ],
+   "events": [
+    {"turn": 3, "dur": 3, "port": "oc_eo", "good": "beads", "pct": 75, "label": "game",
+     "vi": "Thuyền từ phương Tây cập bến, hạt cườm ở Óc Eo xuống giá.", "en": "Ships from the west dock; beads fall in price at Oc Eo.",
+     "context": {"vi": "Bối cảnh có thật: hạt cườm kiểu Ấn Độ có mặt ở Óc Eo và Angkor Borei. Thời điểm và mức giá là của trò chơi.", "en": "Real background: Indian-type beads are found at Oc Eo and Angkor Borei. The timing and price change are game-only."},
+     "sources": ["Springer, J. Archaeological Method and Theory (2021)"]},
+    {"turn": 7, "dur": 2, "port": "giao_chi", "good": "ivory", "pct": 125, "label": "game",
+     "vi": "Thương nhân phương Bắc đổ về mua ngà voi.", "en": "Northern traders flock in to buy ivory.",
+     "context": {"vi": "Chỉ là sự kiện của trò chơi, dựa trên việc thư tịch nói người phương Bắc đến mua hàng quý ở vùng này.", "en": "A game-only event, inspired by texts saying northern traders came for valuable goods here."},
+     "sources": ["Wikipedia: Van Don district (quoting old texts)"]}
+   ]
+  },
+  {
+   "id": "vandon", "seed": 202, "start_month": 3, "turns": 12, "gold": 600, "cap": 18, "upkeep": 8, "target": 900,
+   "ins_rate": 8, "storm_months": [7, 8, 9, 10, 11], "steam": false,
+   "name": {"vi": "Vân Đồn - Lý Trần", "en": "Van Don - Ly and Tran"},
+   "years": {"vi": "thế kỷ 12 - 14", "en": "12th - 14th century"},
+   "intro": {"vi": "Vân Đồn trên vịnh Hạ Long là thương cảng quốc tế của Đại Việt. Gốm Trung Quốc từ nhiều lò được tìm thấy ở đây, cùng gốm Lý Trần của người Việt. Hàng lâm thổ sản như ngà voi, sừng tê, ngọc trai được đưa ra cảng.", "en": "Van Don in Ha Long Bay was an international trading port of Dai Viet. Chinese ceramics from many kilns were found there, alongside Vietnamese Ly-Tran ceramics. Forest and sea products such as ivory, rhino horn and pearls went out through the port."},
+   "story": {"label": "true", "vi": "Theo các nghiên cứu, chính quyền đảo Vân Đồn được lập năm 1149 dưới thời Lý Anh Tông và có người nước ngoài sinh sống từ giữa thế kỷ 12. Cảng quan trọng hơn dưới thời Trần.", "en": "According to scholars the Van Don island authority was set up in 1149 under Ly Anh Tong, and foreign merchants lived there from the mid-12th century. The port grew more important under the Tran.", "sources": ["Wikipedia: Van Don district", "Yamamoto, Memoirs of the Toyo Bunko 39", "Kikuchi (ed.), Springer 2021"]},
+   "ports": [
+    {"id": "van_don", "x": 78, "y": 22, "fee": 6, "tax": 3, "name": {"vi": "Vân Đồn", "en": "Van Don"},
+     "card": {"label": "true", "vi": "Chính quyền đảo Vân Đồn lập năm 1149 (Lý Anh Tông); thương nhân nước ngoài lập khu cư trú từ giữa thế kỷ 12. Trên đảo còn dấu tích ít nhất bốn chùa và một tháp cuối thế kỷ 13 - đầu thế kỷ 14. Một ghi chú học thuật khác nói bộ máy đồn trú và thủy quân Bình Hải mới lập năm 1349 (nguồn chưa đối chiếu).", "en": "The Van Don island authority was formed in 1149 (Ly Anh Tong); foreign merchants had a settlement there from the mid-12th century. The island has remains of at least four pagodas and a tower from the late 13th - early 14th century. Another scholarly note says the garrison and the Binh Hai navy were only set up in 1349 (not cross-checked).", "sources": ["Wikipedia: Van Don district", "Yamamoto, Memoirs of the Toyo Bunko 39", "VietnamNet: 700 year old pagodas in Van Don"]}},
+    {"id": "thang_long", "x": 58, "y": 30, "fee": 4, "tax": 4, "name": {"vi": "Thăng Long (thị trường kinh đô)", "en": "Thang Long (capital market)"},
+     "card": {"label": "game", "vi": "Thị trường kinh đô, đại diện cho nhu cầu hàng hóa trong nước. Các giá trị ở đây là của trò chơi.", "en": "The capital's market, standing for domestic demand. The values here are game values.", "sources": []}},
+    {"id": "chu_dau", "x": 66, "y": 41, "fee": 4, "tax": 3, "name": {"vi": "Chu Đậu (vùng lò gốm)", "en": "Chu Dau (kiln area)"},
+     "card": {"label": "disputed", "vi": "Vùng gốm lớn ở đồng bằng sông Hồng. Một nghiên cứu cho rằng sản xuất gốm quy mô lớn ở Chu Đậu suy giảm gắn với việc bỏ cảng Vân Đồn, nhưng cũng nhấn mạnh yếu tố môi trường, nên nguyên nhân còn tranh luận.", "en": "A major ceramic area of the Red River delta. One study links the decline of large-scale ceramic production at Chu Dau to the abandonment of Van Don, but also stresses environmental causes, so the cause is debated.", "sources": ["Cambridge, J. of Southeast Asian Studies: environmental history of the eastern Red River delta"]}},
+    {"id": "fujian", "x": 93, "y": 6, "fee": 7, "tax": 5, "name": {"vi": "Bờ biển Phúc Kiến - Quảng Đông (cảng đại diện)", "en": "Fujian - Guangdong coast (stand-in)"},
+     "card": {"label": "true", "vi": "Ở Vân Đồn tìm thấy nhiều gốm từ các lò nổi tiếng của Trung Quốc như Long Tuyền, Phúc Kiến, Giang Tây, Hà Bắc, cho thấy cảng nằm trong mạng lưới buôn bán quốc tế. Cảng cụ thể phía Trung Quốc ở đây là minh họa.", "en": "Much ceramic ware from famous Chinese kilns such as Longquan, Fujian, Jiangxi and Hebei was found at Van Don, showing the port was part of an international network. The specific Chinese port here is a stand-in.", "sources": ["Le Thi Lien, quoted in Vietnamnet/Vietnam press", "Wikipedia: Vietnamese ceramics"]}},
+    {"id": "champa", "x": 40, "y": 88, "fee": 6, "tax": 4, "name": {"vi": "Bờ biển Chăm-pa (cảng đại diện)", "en": "Champa coast (stand-in)"},
+     "card": {"label": "true", "vi": "Theo Yamamoto, tầm quan trọng của Vân Đồn tăng lên cùng với sự suy giảm của các cảng biển ven bờ đông miền Trung Việt Nam thời Trần. Đây là một nguồn, cần đối chiếu thêm.", "en": "According to Yamamoto, Van Don grew in importance as the seaports of the eastern coast of central Vietnam declined during the Tran period. This is one source and needs cross-checking.", "sources": ["Yamamoto, Memoirs of the Toyo Bunko 39"]}}
+   ],
+   "routes": [
+    {"a": "thang_long", "b": "chu_dau", "months": 1, "sea": false, "pirates": 0, "storm": 2, "escort_fee": 6},
+    {"a": "chu_dau", "b": "van_don", "months": 1, "sea": false, "pirates": 4, "storm": 6, "escort_fee": 8},
+    {"a": "thang_long", "b": "van_don", "months": 2, "sea": false, "pirates": 4, "storm": 5, "escort_fee": 8},
+    {"a": "van_don", "b": "fujian", "months": 2, "sea": true, "pirates": 10, "storm": 8, "escort_fee": 18},
+    {"a": "van_don", "b": "champa", "months": 3, "sea": true, "pirates": 12, "storm": 10, "escort_fee": 22}
+   ],
+   "goods": [
+    {"id": "ceramics", "support": 2, "base": [30, 38, 20, 22, 44], "cheap": [], "dear": [10, 11]},
+    {"id": "ivory", "support": 2, "base": [50, 55, 60, 70, 36], "cheap": [1, 2], "dear": [7, 8]},
+    {"id": "rhino", "support": 2, "base": [90, 100, 110, 130, 70], "cheap": [], "dear": []},
+    {"id": "pearls", "support": 2, "base": [70, 78, 82, 60, 66], "cheap": [], "dear": [3, 4]},
+    {"id": "aromatic", "support": 1, "base": [30, 34, 36, 52, 22], "cheap": [4, 5], "dear": [11, 12]},
+    {"id": "copper", "support": 1, "base": [24, 26, 28, 18, 34], "cheap": [], "dear": []},
+    {"id": "gold", "support": 1, "base": [80, 86, 90, 96, 70], "cheap": [], "dear": []}
+   ],
+   "events": [
+    {"turn": 4, "dur": 3, "port": "van_don", "good": "ceramics", "pct": 80, "label": "game",
+     "vi": "Một đoàn thuyền chở gốm cập Vân Đồn, gốm xuống giá.", "en": "A fleet with ceramics docks at Van Don; ceramics get cheaper.",
+     "context": {"vi": "Bối cảnh có thật: nhiều gốm Trung Quốc được tìm thấy ở Vân Đồn. Thời điểm và giá là của trò chơi.", "en": "Real background: much Chinese ceramic ware was found at Van Don. Timing and price are game-only."},
+     "sources": ["Wikipedia: Vietnamese ceramics", "Le Thi Lien, quoted in Vietnamnet"]},
+    {"turn": 8, "dur": 3, "port": "van_don", "good": "pearls", "pct": 115, "label": "game",
+     "vi": "Thủy quân tuần tra, thương nhân yên tâm hơn nên nhu cầu ngọc trai tăng.", "en": "Navy patrols make merchants feel safer; demand for pearls rises.",
+     "context": {"vi": "Một ghi chú học thuật nói thủy quân Bình Hải được lập năm 1349 (một nguồn, chưa đối chiếu). Tác động lên giá là của trò chơi.", "en": "One scholarly note says the Binh Hai navy was set up in 1349 (single source, not cross-checked). The price effect is game-only."},
+     "sources": ["Wikipedia / scholarly note on Van Don (1349)"]}
+   ]
+  },
+  {
+   "id": "hoian", "seed": 303, "start_month": 1, "turns": 12, "gold": 700, "cap": 20, "upkeep": 10, "target": 850,
+   "ins_rate": 9, "storm_months": [7, 8, 9, 10, 11], "steam": false,
+   "name": {"vi": "Phố Hiến - Hội An", "en": "Pho Hien - Hoi An"},
+   "years": {"vi": "thế kỷ 16 - 17", "en": "16th - 17th century"},
+   "intro": {"vi": "Thế kỷ 17 là thời của tơ lụa và bạc. Thương nhân Nhật, Hoa, Hà Lan, Bồ Đào Nha đến Hội An (Đàng Trong) và Phố Hiến (Đàng Ngoài). Tơ lụa là mặt hàng trung tâm, trả bằng bạc và đồng. Gió mùa vẫn quyết định ngày tàu đến và đi.", "en": "The 17th century was the age of silk and silver. Japanese, Chinese, Dutch and Portuguese merchants came to Hoi An (Dang Trong) and Pho Hien (Dang Ngoai). Silk was the central good, paid for in silver and copper. The monsoon still decided when ships came and went."},
+   "story": {"label": "true", "vi": "Thương nhân Nhật mang bạc, đồng đổi lấy tơ sống ở Việt Nam. Năm 1635 Nhật cấm tàu đi nước ngoài, năm 1637 người Hà Lan lập thương điếm ở Phố Hiến theo lời mời của chúa Trịnh. (Trò chơi nén nhiều năm vào 12 tháng.)", "en": "Japanese merchants exchanged silver and copper for raw silk in Vietnam. In 1635 Japan banned overseas voyages; in 1637 the Dutch set up a factory at Pho Hien at the Trinh lords' invitation. (The game squeezes many years into 12 months.)", "sources": ["Leiden Univ. dissertation on Dutch-Vietnamese relations", "Flinders Univ. thesis (Looram): Living and Trading in Hoi An", "National Archives of Japan: Exchange in the Early Modern Era"]},
+   "ports": [
+    {"id": "pho_hien", "x": 62, "y": 28, "fee": 7, "tax": 4, "name": {"vi": "Phố Hiến", "en": "Pho Hien"},
+     "card": {"label": "true", "vi": "Cảng ở Đàng Ngoài (nay là Hưng Yên), cách Hà Nội khoảng 50 km về phía đông nam, bên bờ sông Hồng. Chúa Trịnh mời người Hà Lan lập thương điếm năm 1637; người Anh buôn với Đàng Ngoài từ 1672. Tơ lụa Đàng Ngoài là mặt hàng chính, mua phần lớn bằng bạc.", "en": "A port of Dang Ngoai (now Hung Yen), about 50 km south-east of Hanoi on the Red River. The Trinh lords invited the Dutch to open a factory in 1637; the English traded with Tonkin from 1672. Tonkin silk was the main good, bought largely with silver.", "sources": ["Leiden Univ. dissertation (Dutch-Vietnamese relations)", "Samurai Archives: Pho Hien", "Chulalongkorn/Thai journal on British sources"]}},
+    {"id": "thang_long", "x": 50, "y": 20, "fee": 5, "tax": 4, "name": {"vi": "Thăng Long - Kẻ Chợ", "en": "Thang Long - Ke Cho"},
+     "card": {"label": "true", "vi": "Kinh đô Đàng Ngoài và vùng sản xuất tơ lụa. Người Hà Lan xuất tơ Việt Nam sang Nhật cùng tơ Trung Quốc, và từ nửa sau thế kỷ 17 sang Hà Lan; số lượng không đều và không lớn.", "en": "The capital of Dang Ngoai and a silk-producing area. The Dutch exported Vietnamese silk to Japan alongside Chinese silk, and to the Netherlands in the second half of the 17th century; the quantities were neither regular nor large.", "sources": ["Leiden Univ. dissertation (Dutch-Vietnamese relations)"]}},
+    {"id": "hoi_an", "x": 60, "y": 58, "fee": 8, "tax": 5, "name": {"vi": "Hội An", "en": "Hoi An"},
+     "card": {"label": "true", "vi": "Cảng ngoại thương của chúa Nguyễn ở Đàng Trong, đón thương nhân Hoa, Nhật, Hà Lan, Bồ Đào Nha. Người Nhật đem bạc, đồng, lưu huỳnh đổi lấy tơ sống. Lê Quý Đôn ghi đường biển từ đây tới Phúc Kiến, Quảng Đông chỉ 3 - 4 ngày. Phố Nhật tồn tại tới vài chục năm sau lệnh cấm 1635.", "en": "The Nguyen lords' foreign-trade port in Dang Trong, receiving Chinese, Japanese, Dutch and Portuguese merchants. Japanese traders exchanged silver, copper and sulphur for raw silk. Le Quy Don wrote that the sea route from here to Fujian and Guangdong took only 3-4 days. The Japanese town lasted for decades after the 1635 ban.", "sources": ["Flinders Univ. thesis (Looram)", "National Archives of Japan: Exchange in the Early Modern Era", "Hoi An heritage site (Danang): research articles"]}},
+    {"id": "nagasaki", "x": 95, "y": 10, "fee": 9, "tax": 5, "name": {"vi": "Nagasaki (Nhật Bản)", "en": "Nagasaki (Japan)"},
+     "card": {"label": "true", "vi": "Tàu Châu Ấn của Nhật đến Việt Nam buôn bạc, đồng lấy tơ lụa cho đến khi lệnh năm 1635 chấm dứt các chuyến đi. Tiền đồng Nagasaki đúc từ năm 1659 lưu hành rộng ở Việt Nam, nên mặt hàng này trong trò chơi là bản nén của nhiều thập kỷ.", "en": "Japanese Red Seal ships came to Vietnam trading silver and copper for silk until the 1635 order ended the voyages. Nagasaki trade coins, cast from 1659, circulated widely in Vietnam, so that good in the game is a compression of several decades.", "sources": ["National Archives of Japan: Exchange in the Early Modern Era", "Wikipedia: Nagasaki trade coins"]}},
+    {"id": "thu_bon", "x": 44, "y": 64, "fee": 4, "tax": 3, "name": {"vi": "Chợ thượng nguồn Thu Bồn", "en": "Thu Bon upland market"},
+     "card": {"label": "true", "vi": "Vùng núi Quảng Nam cho trầm hương, quế, mật ong và dược liệu. Hàng gom ở các chợ trung gian rồi chở thuyền xuôi sông Thu Bồn về Hội An. Thời Đàng Trong, mỗi năm Hội An bán tới khoảng 2.000 tấn quế cho thương nhân nước ngoài (theo một nghiên cứu di sản).", "en": "The Quang Nam uplands produced agarwood, cinnamon, honey and medicinal materials. Goods were gathered at middle markets and carried by boat down the Thu Bon River to Hoi An. In the Dang Trong period Hoi An sold up to about 2,000 tonnes of cinnamon a year to foreign traders (per a heritage study).", "sources": ["Hoi An heritage (Danang): Trade routes of forest and mountain products"]}}
+   ],
+   "routes": [
+    {"a": "pho_hien", "b": "thang_long", "months": 1, "sea": false, "pirates": 0, "storm": 2, "escort_fee": 6},
+    {"a": "pho_hien", "b": "hoi_an", "months": 2, "sea": true, "pirates": 8, "storm": 8, "escort_fee": 18},
+    {"a": "hoi_an", "b": "thu_bon", "months": 1, "sea": false, "pirates": 0, "storm": 2, "escort_fee": 6},
+    {"a": "hoi_an", "b": "nagasaki", "months": 2, "sea": true, "pirates": 10, "storm": 10, "escort_fee": 22},
+    {"a": "pho_hien", "b": "nagasaki", "months": 2, "sea": true, "pirates": 10, "storm": 10, "escort_fee": 22}
+   ],
+   "goods": [
+    {"id": "silk", "support": 2, "base": [60, 48, 52, 90, 70], "cheap": [5, 6], "dear": [11, 12]},
+    {"id": "ceramics", "support": 2, "base": [30, 32, 24, 44, 40], "cheap": [], "dear": []},
+    {"id": "cinnamon", "support": 2, "base": [48, 50, 30, 70, 18], "cheap": [], "dear": []},
+    {"id": "agarwood", "support": 2, "base": [60, 64, 40, 80, 24], "cheap": [], "dear": []},
+    {"id": "sugar", "support": 2, "base": [20, 22, 14, 30, 26], "cheap": [3, 4], "dear": [9, 10]},
+    {"id": "silver", "support": 2, "base": [90, 95, 80, 60, 100], "cheap": [], "dear": []},
+    {"id": "coins", "support": 2, "base": [32, 34, 28, 18, 36], "cheap": [], "dear": []},
+    {"id": "pepper", "support": 1, "base": [40, 44, 34, 56, 36], "cheap": [], "dear": []}
+   ],
+   "events": [
+    {"turn": 3, "dur": 2, "port": "hoi_an", "good": "silk", "pct": 125, "label": "true",
+     "vi": "Tàu Nhật đến Hội An mua tơ, giá tơ tăng.", "en": "Japanese ships arrive at Hoi An to buy silk; silk prices rise.",
+     "context": {"vi": "Có thật về mô hình: tàu Nhật đến hằng năm làm giá tơ ở Hội An biến động mạnh. Tháng và mức tăng là của trò chơi.", "en": "True as a pattern: the yearly arrival of Japanese ships swung silk prices at Hoi An. The month and size of the rise are game-only."},
+     "sources": ["Flinders Univ. thesis (Looram)"]},
+    {"turn": 6, "dur": 4, "port": "hoi_an", "good": "silver", "pct": 125, "label": "true",
+     "vi": "1635: Nhật cấm tàu đi nước ngoài, bạc Nhật về Hội An ít hơn nên bạc đắt lên.", "en": "1635: Japan bans overseas voyages; less Japanese silver reaches Hoi An so silver gets dearer.",
+     "context": {"vi": "Có thật: lệnh năm 1635 chấm dứt các chuyến tàu Châu Ấn. Tác động lên giá là của trò chơi.", "en": "True: the 1635 order ended the Red Seal voyages. The price effect is game-only."},
+     "sources": ["Flinders Univ. thesis (Looram)", "National Archives of Japan"]},
+    {"turn": 8, "dur": 4, "port": "pho_hien", "good": "silk", "pct": 120, "label": "true",
+     "vi": "1637: người Hà Lan lập thương điếm ở Phố Hiến, nhu cầu mua tơ tăng.", "en": "1637: the Dutch open a factory at Pho Hien; demand for silk rises.",
+     "context": {"vi": "Có thật: chúa Trịnh mời Công ty Đông Ấn Hà Lan lập thương điếm năm 1637. Mức giá là của trò chơi.", "en": "True: the Trinh lords invited the Dutch East India Company in 1637. The price level is game-only."},
+     "sources": ["Leiden Univ. dissertation (Dutch-Vietnamese relations)"]}
+   ]
+  },
+  {
+   "id": "saigon", "seed": 404, "start_month": 1, "turns": 12, "gold": 800, "cap": 26, "upkeep": 14, "target": 700,
+   "ins_rate": 10, "storm_months": [6, 7, 8, 9, 10, 11], "steam": true,
+   "name": {"vi": "Sài Gòn - Hải Phòng", "en": "Saigon - Hai Phong"},
+   "years": {"vi": "thế kỷ 19", "en": "19th century"},
+   "intro": {"vi": "Thế kỷ 19, tàu hơi nước ít lệ thuộc gió mùa hơn (trò chơi đơn giản hóa: tàu hơi nước bỏ qua gió nhưng tốn than). Gạo từ Sài Gòn - Chợ Lớn đi Hồng Kông và Singapore, Hải Phòng thành cảng lớn ở miền Bắc. Lợi nhuận mỏng hơn, chi phí cao hơn.", "en": "In the 19th century steamships depended less on the monsoon (a game simplification: steamers ignore the wind but burn coal). Rice from Saigon-Cho Lon went to Hong Kong and Singapore, and Hai Phong became the great northern port. Margins are thinner, costs higher."},
+   "story": {"label": "true", "vi": "Cuối thế kỷ 19, Đông Dương là một trong những nước xuất khẩu gạo lớn nhất thế giới nhờ trung tâm Sài Gòn - Chợ Lớn. Sau hiệp ước 1874, Hải Phòng và Quy Nhơn mở cửa cho thương mại quốc tế.", "en": "By the late 19th century Indochina was among the world's largest rice exporters, built on the Saigon-Cho Lon hub. After the 1874 treaty, Hai Phong and Quy Nhon were opened to world trade.", "sources": ["Cambridge: Chinese rice commerce in Sai Gon-Cho Lon (NLB BiblioAsia 2020)", "Hong Kong rice merchants and Saigon's rice exports (ANU)", "Wikipedia: Economy of the Nguyen dynasty until 1884"]},
+   "ports": [
+    {"id": "sai_gon", "x": 45, "y": 82, "fee": 14, "tax": 4, "name": {"vi": "Sài Gòn - Chợ Lớn", "en": "Saigon - Cho Lon"},
+     "card": {"label": "true", "vi": "Trung tâm thương mại gạo do thương nhân Hoa điều hành; thành phố lớn lên nhờ buôn gạo và thành cảng quốc tế. Một báo cáo thương mại cho biết năm 1888 xuất khẩu gạo rất lớn (con số trong trò chơi không dùng số thật).", "en": "A rice-trade hub run largely by Chinese merchants; the city grew on the rice trade into an international entrepot. A trade report records very large rice exports in 1888 (the game does not use real quantities).", "sources": ["NLB BiblioAsia: Chinese rice commerce and Sai Gon-Cho Lon", "ANU: Hong Kong rice merchants and Saigon's rice exports", "Wikipedia: Saigon Port"]}},
+    {"id": "hai_phong", "x": 68, "y": 14, "fee": 14, "tax": 4, "name": {"vi": "Hải Phòng", "en": "Hai Phong"},
+     "card": {"label": "true", "vi": "Mở cho thương mại quốc tế sau hiệp ước 1874 (một nguồn). Sắc lệnh 19/7/1888 thành lập hội đồng thành phố Hà Nội và Hải Phòng. Thương nhân Hoa buôn gạo giữa Hải Phòng và Hồng Kông. Thực dân Pháp phát hiện bể than Quảng Yên những năm 1880.", "en": "Opened to world trade after the 1874 treaty (one source). A decree of 19 July 1888 set up the city councils of Hanoi and Hai Phong. Chinese merchants shipped rice between Hai Phong and Hong Kong. The French identified the Quang Yen coal basin in the 1880s.", "sources": ["Hong Kong texts (hkintexts) on the 1874 treaty", "ANU: Chinese rice trade and shipping from Hai Phong", "Study on French mining rights in Quang Yen"]}},
+    {"id": "quy_nhon", "x": 58, "y": 52, "fee": 11, "tax": 4, "name": {"vi": "Quy Nhơn", "en": "Quy Nhon"},
+     "card": {"label": "true", "vi": "Cùng Hải Phòng, được mở cho thương mại quốc tế sau hiệp ước 1874 (theo một nguồn, cần đối chiếu thêm).", "en": "Opened to world trade alongside Hai Phong after the 1874 treaty (one source, needs cross-checking).", "sources": ["Hong Kong texts (hkintexts) on the 1874 treaty"]}},
+    {"id": "hong_kong", "x": 90, "y": 6, "fee": 16, "tax": 5, "name": {"vi": "Hồng Kông", "en": "Hong Kong"},
+     "card": {"label": "true", "vi": "Các thương nhân gạo Hồng Kông gắn chặt với xuất khẩu gạo của Sài Gòn từ thập niên 1870 và với Hải Phòng.", "en": "Hong Kong rice merchants were closely tied to Saigon's rice exports from the 1870s and to Hai Phong.", "sources": ["ANU: Hong Kong rice merchants and Saigon's rice exports, 1870s-1920s"]}},
+    {"id": "singapore", "x": 20, "y": 96, "fee": 16, "tax": 5, "name": {"vi": "Singapore", "en": "Singapore"},
+     "card": {"label": "true", "vi": "Xuất khẩu gạo của Việt Nam sang Singapore tăng mạnh trong khoảng 1821 - 1865.", "en": "Vietnamese rice exports to Singapore rose sharply between 1821 and 1865.", "sources": ["Wikipedia: Economy of the Nguyen dynasty until 1884"]}}
+   ],
+   "routes": [
+    {"a": "sai_gon", "b": "quy_nhon", "months": 2, "sea": true, "pirates": 4, "storm": 6, "escort_fee": 14, "fuel": 14},
+    {"a": "quy_nhon", "b": "hai_phong", "months": 2, "sea": true, "pirates": 5, "storm": 6, "escort_fee": 14, "fuel": 14},
+    {"a": "sai_gon", "b": "singapore", "months": 1, "sea": true, "pirates": 6, "storm": 5, "escort_fee": 14, "fuel": 12},
+    {"a": "hai_phong", "b": "hong_kong", "months": 1, "sea": true, "pirates": 6, "storm": 7, "escort_fee": 14, "fuel": 12},
+    {"a": "sai_gon", "b": "hong_kong", "months": 3, "sea": true, "pirates": 7, "storm": 8, "escort_fee": 20, "fuel": 22},
+    {"a": "quy_nhon", "b": "hong_kong", "months": 2, "sea": true, "pirates": 6, "storm": 8, "escort_fee": 16, "fuel": 16}
+   ],
+   "goods": [
+    {"id": "rice", "support": 2, "base": [10, 14, 13, 20, 18], "cheap": [1, 2, 3], "dear": [8, 9]},
+    {"id": "coal", "support": 1, "base": [30, 16, 28, 26, 40], "cheap": [], "dear": []},
+    {"id": "salt", "support": 1, "base": [8, 12, 6, 16, 14], "cheap": [], "dear": []},
+    {"id": "sugar", "support": 1, "base": [20, 24, 16, 34, 30], "cheap": [3, 4], "dear": [10, 11]},
+    {"id": "silk", "support": 1, "base": [60, 48, 54, 80, 90], "cheap": [], "dear": []},
+    {"id": "cinnamon", "support": 1, "base": [40, 44, 34, 60, 64], "cheap": [], "dear": []}
+   ],
+   "events": [
+    {"turn": 3, "dur": 3, "port": "hai_phong", "good": "rice", "pct": 120, "label": "true",
+     "vi": "Hải Phòng được mở cho thương mại, thương nhân Hoa đổ về mua gạo.", "en": "Hai Phong is opened to trade; Chinese merchants come to buy rice.",
+     "context": {"vi": "Bối cảnh có thật (hiệp ước 1874, một nguồn); mức tăng giá là của trò chơi.", "en": "Real background (1874 treaty, one source); the price rise is game-only."},
+     "sources": ["Hong Kong texts (hkintexts)", "ANU: Chinese rice trade and shipping from Hai Phong"]},
+    {"turn": 6, "dur": 5, "port": "hai_phong", "good": "coal", "pct": 80, "label": "true",
+     "vi": "Mỏ than Quảng Yên được khai thác, than ở Hải Phòng xuống giá.", "en": "The Quang Yen coal field is worked; coal at Hai Phong gets cheaper.",
+     "context": {"vi": "Bối cảnh có thật (Pháp khai thác bể than Quảng Yên những năm 1880, một nguồn); thời điểm và giá là của trò chơi.", "en": "Real background (the French worked the Quang Yen basin in the 1880s, one source); timing and price are game-only."},
+     "sources": ["Study on French mining rights in Quang Yen"]},
+    {"turn": 9, "dur": 3, "port": "sai_gon", "good": "rice", "pct": 118, "label": "game",
+     "vi": "Mùa mua gạo cao điểm ở Chợ Lớn.", "en": "Peak rice-buying season in Cho Lon.",
+     "context": {"vi": "Sự kiện của trò chơi, gợi từ việc gạo là mặt hàng xuất khẩu chính của Sài Gòn.", "en": "A game-only event, inspired by rice being Saigon's main export."},
+     "sources": ["NLB BiblioAsia: Chinese rice commerce and Sai Gon-Cho Lon"]}
+   ]
+  }
+ ]
+}
