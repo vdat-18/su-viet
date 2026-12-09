@@ -30,6 +30,7 @@ const SPEC := {
 	"daily_total": ["int", 0, 100000], "daily_last": ["int", -100, 1000000], "endless_best": ["ints", 0, 100000],
 	"seasons_done": ["ids", 0, 0], "jigsaw_best": ["ints", 0, 100000], "drum_best": ["int", 0, 1000],
 	"stickers_got": ["ids", 0, 0], "stickers_placed": ["ids", 0, 0],
+	"village": ["ids", 0, 0], "village_merit_peak": ["int", 0, 1000000], "river_best": ["int", 0, 100000],
 }
 
 static var _strings: Dictionary = {}

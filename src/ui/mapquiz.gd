@@ -7,6 +7,7 @@ extends Control
 ## Args: back (scene, default "menu"), era (era id = Vietnamese era name; "" = all, skips the picker),
 ##       seed (int, for tests), n (rounds, default 10).
 
+const Platform := preload("res://src/core/platform.gd")
 const MG := preload("res://src/core/mapquiz_gen.gd")
 const SRS := preload("res://src/core/srs.gd")
 const VN := preload("res://src/ui/vnmap.gd")
@@ -66,7 +67,8 @@ func show_picker() -> void:
 	_clear()
 	finished = false
 	_body.add_child(_wrap(Loc.t("mq_intro"), 22))
-	_body.add_child(_wrap(Loc.t("mq_keys"), 18, Color(UI.INK, 0.75)))
+	if Platform.show_keys():
+		_body.add_child(_wrap(Loc.t("mq_keys"), 18, Color(UI.INK, 0.75)))
 	_body.add_child(UI.label(Loc.t("mq_pick_era"), 24, UI.INDIGO))
 	var all := MG.pool().size()
 	var grid := GridContainer.new()
@@ -165,6 +167,7 @@ func _show_round() -> void:
 	_confirm.disabled = true
 	_side.add_child(_confirm)
 	var keys := UI.label(Loc.t("mq_keys"), 16, Color(UI.INK, 0.65))
+	keys.visible = Platform.show_keys()
 	keys.custom_minimum_size = Vector2(340, 0)
 	_side.add_child(keys)
 	_focus.call_deferred(_layer)

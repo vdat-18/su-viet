@@ -26,3 +26,6 @@ Dành cho người đưa game lên mạng. Lệnh dựng trang: `bash tools/buil
 
 ## Quyền riêng tư
 Game không thu thập dữ liệu; tiến trình lưu cục bộ trong trình duyệt. Xem `docs/privacy.md` (trang `privacy.html` trên site).
+
+## Khác biệt theo thiết bị (`src/core/platform.gd`)
+Khử răng cưa 2D đã tắt (GLES3 chưa hỗ trợ); màn hình tĩnh chỉ vẽ lại khi có thay đổi, để yên 20 giây thì giảm còn 30 khung/giây, mất tiêu điểm còn 15. Trình duyệt điện thoại được coi là bản điện thoại (xem `release-mobile.md`).

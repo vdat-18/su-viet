@@ -1,0 +1,23 @@
+{
+ "rv_title": {"vi": "Chèo thuyền qua dòng sử", "en": "River of history"},
+ "rv_help": {"vi": "Tránh đá, lái vào làn có câu trả lời đúng.", "en": "Dodge rocks and row into the right answer."},
+ "rv_intro": {"vi": "Chạm vào một làn hoặc vuốt lên xuống để lái thuyền. Tránh đá. Gặp cổng, hãy chèo vào làn có câu trả lời đúng.", "en": "Tap a lane or swipe up and down to steer. Avoid the rocks. At a gate, row into the lane with the right answer."},
+ "rv_keys": {"vi": "Bàn phím: mũi tên lên, xuống; P để tạm dừng.", "en": "Keyboard: up and down arrows; P to pause."},
+ "rv_go": {"vi": "Thuyền đã sẵn sàng!", "en": "Your boat is ready!"},
+ "rv_start": {"vi": "Bắt đầu chèo", "en": "Start rowing"},
+ "rv_rocks": {"vi": "Cẩn thận đá phía trước!", "en": "Rocks ahead!"},
+ "rv_right": {"vi": "Đúng rồi: %s", "en": "That's right: %s"},
+ "rv_wrong": {"vi": "Đáp án là: %s", "en": "The answer is: %s"},
+ "rv_pause": {"vi": "Tạm dừng", "en": "Pause"},
+ "rv_paused": {"vi": "Đang tạm dừng", "en": "Paused"},
+ "rv_paused_text": {"vi": "Thuyền đang chờ bạn.", "en": "Your boat is waiting for you."},
+ "rv_resume": {"vi": "Chèo tiếp", "en": "Row on"},
+ "rv_score": {"vi": "Điểm: %d", "en": "Score: %d"},
+ "rv_left": {"vi": "Còn %d giây", "en": "%d seconds left"},
+ "rv_last": {"vi": "Sắp tới bến", "en": "Almost there"},
+ "rv_done": {"vi": "Thuyền đã cập bến!", "en": "You reached the shore!"},
+ "rv_gates": {"vi": "Qua cổng đúng: %d / %d", "en": "Right gates: %d / %d"},
+ "rv_best": {"vi": "Điểm cao nhất: %d", "en": "Best score: %d"},
+ "rv_new_best": {"vi": "Đây là điểm cao nhất của bạn!", "en": "That is your best score!"},
+ "rv_again": {"vi": "Chèo lần nữa", "en": "Row again"}
+}

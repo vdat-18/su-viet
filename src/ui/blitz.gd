@@ -7,6 +7,7 @@ extends Control
 ## no SRS, no quiz log, no merit.
 ## Args: back (scene to return to, default "explore").
 
+const Platform := preload("res://src/core/platform.gd")
 const SRS := preload("res://src/core/srs.gd")
 const STRINGS := "res://src/data/ui/blitz.json"
 const ROUND_TIME := 60.0
@@ -114,7 +115,8 @@ func _text(vb: VBoxContainer, text: String, size: int, color: Color = UI.INK) ->
 func _intro(n_done: int) -> void:
 	var vb := _clear()
 	_text(vb, Loc.t("bz_intro"), 26, UI.RED)
-	_text(vb, Loc.t("bz_keys"), 20)
+	if Platform.show_keys():
+		_text(vb, Loc.t("bz_keys"), 20)
 	if _pool.is_empty():
 		_text(vb, Loc.t("bz_empty"), 22, UI.INDIGO)
 		return

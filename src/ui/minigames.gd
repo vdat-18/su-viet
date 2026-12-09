@@ -9,7 +9,7 @@ const PEOPLE := "res://src/data/people.json"
 const MORE_GAMES := [
 	["jigsaw", "sp_n_jigsaw", "sp_d_jigsaw"], ["spotdiff", "sp_n_spotdiff", "sp_d_spotdiff"],
 	["drum", "sp_n_drum", "sp_d_drum"], ["memory", "sp_n_memory", "sp_d_memory"],
-	["colouring", "tm_title", "mg_colour_help"], ["stickers", "sk_title", "mg_sticker_help"],
+	["colouring", "tm_title", "mg_colour_help"], ["stickers", "sk_title", "mg_sticker_help"], ["village", "vl_title", "vl_help_menu"], ["river", "rv_title", "rv_help"],
 ]
 const ROUNDS := {"who": 6, "place": 6, "tf": 8}
 const SWIPE := 120.0

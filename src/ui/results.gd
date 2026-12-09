@@ -2,6 +2,7 @@ extends Control
 ## End-of-run summary with a short "what you just played, in history" recap.
 ## In classroom mode it also shows the result code the student gives to the teacher.
 
+const StoryBridge := preload("res://src/core/story_bridge.gd")
 const CL := preload("res://src/ui/classroom.gd")
 const Badges := preload("res://src/core/badges.gd")
 const PT := preload("res://src/core/playtest.gd")
@@ -85,6 +86,11 @@ func _ready() -> void:
 		var rt := UI.rich("• " + Loc.both(r), 21)
 		rt.custom_minimum_size = Vector2(640, 0)
 		rv.add_child(rt)
+	if win:
+		rv.add_child(UI.label(Loc.t("sl_next"), 24, UI.INDIGO))
+		var teaser := UI.label(StoryBridge.next(str(ep.get("id", ""))), 21)
+		teaser.custom_minimum_size = Vector2(640, 0)
+		rv.add_child(teaser)
 	if not win:
 		rv.add_child(UI.label(Loc.t("tips_title"), 24, UI.INDIGO))
 		for tip in ep.get("tips", []):

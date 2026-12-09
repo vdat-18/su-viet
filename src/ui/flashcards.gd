@@ -3,6 +3,7 @@ extends Control
 ## practise them on screen by flipping. Generation lives in src/core/flashcard_gen.gd.
 ## Args: back (scene to return to, default "explore").
 
+const Platform := preload("res://src/core/platform.gd")
 const FG := preload("res://src/core/flashcard_gen.gd")
 const WG := preload("res://src/core/worksheet_gen.gd")
 
@@ -147,6 +148,7 @@ func _build_practice() -> Control:
 	nav.add_child(UI.button(Loc.t("fl_shuffle"), _shuffle, Vector2(170, 58)))
 	nav.add_child(UI.button(Loc.t("fl_back_setup"), _end_practice, Vector2(220, 58)))
 	var hint := UI.label(Loc.t("fl_keys"), 16, UI.INK, HORIZONTAL_ALIGNMENT_CENTER)
+	hint.visible = Platform.show_keys()
 	hint.custom_minimum_size = Vector2(400, 0)
 	vb.add_child(hint)
 	return vb

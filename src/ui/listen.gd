@@ -8,6 +8,7 @@ extends Control
 ## Playback speed is deliberately absent: AudioStreamPlayer.pitch_scale would change the voice's pitch.
 ## Listening never marks an episode done and never unlocks anything.
 
+const Platform := preload("res://src/core/platform.gd")
 const ST := preload("res://src/ui/story.gd")
 const VO_DIR := "res://assets/audio/vo/"
 const GAP := 0.7            # silence after a narrated part
@@ -328,6 +329,7 @@ func _build_player() -> void:
 	_auto_b = _nofocus(UI.button("", toggle_auto, Vector2(330, 46)))
 	opt.add_child(_auto_b)
 	var keys := UI.label(Loc.t("ls_keys"), 15, Color(UI.PAPER, 0.9), HORIZONTAL_ALIGNMENT_CENTER)
+	keys.visible = Platform.show_keys()
 	keys.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.7))
 	bot.add_child(keys)
 	_refresh_opts()

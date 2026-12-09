@@ -1,0 +1,108 @@
+extends SceneTree
+## Headless tests for src/core/platform.gd and the per-platform project settings (the save is not touched).
+## Run:  bash tools/godot.sh --headless --path . -s res://tests/platform_tests.gd --quit-after 3000
+
+var P: GDScript = null
+var _pass := 0
+var _fail := 0
+
+
+func _initialize() -> void:
+	await process_frame
+	P = load("res://src/core/platform.gd")
+	var tests: Array[Callable] = [t_kind, t_defaults, t_pace, t_idle_routes, t_install, t_hints, t_settings]
+	for t in tests:
+		var errs: Array = t.call()
+		for m in errs:
+			_fail += 1
+			print("FAIL  %s: %s" % [t.get_method(), m])
+		if errs.is_empty():
+			_pass += 1
+			print("PASS  %s" % t.get_method())
+	print("---- %d passed, %d failed" % [_pass, _fail])
+	quit(0 if _fail == 0 else 1)
+
+
+func t_kind() -> Array:
+	var e: Array = []
+	for c: Array in [[["android", "mobile"], true, "mobile"], [["ios", "mobile"], true, "mobile"],
+			[["web", "web_android"], true, "mobile"], [["web", "web_ios"], true, "mobile"],
+			[["web", "web_macos"], true, "mobile"], [["web", "web_macos"], false, "web"],
+			[["web"], false, "web"], [["web"], true, "web"], [[], false, "app"], [[], true, "app"]]:
+		if P.classify(c[0], c[1]) != c[2]:
+			e.append("%s touch=%s -> %s" % [str(c[0]), c[1], P.classify(c[0], c[1])])
+	if not ["mobile", "web", "app"].has(P.kind()):
+		e.append("kind() = " + P.kind())
+	return e
+
+
+func t_defaults() -> Array:
+	var fresh := {"touch": false, "seen": [], "done": {}, "runs": 0}
+	if P.defaults_for(fresh, "mobile", true) != {"touch": true, "low_fx": true}:
+		return ["new weak phone"]
+	if P.defaults_for(fresh, "mobile", false) != {"touch": true}:
+		return ["new fast phone"]
+	for k in ["web", "app"]:
+		if not P.defaults_for(fresh, k, true).is_empty():
+			return ["%s must keep the defaults" % k]
+	var chose := {"touch": false, "low_fx": false, "seen": ["first_run"], "done": {}, "runs": 0}
+	if not P.defaults_for(chose, "mobile", true).is_empty():
+		return ["overrode a choice"]
+	var old := {"touch": false, "seen": [], "done": {"ep01": true}, "runs": 3}
+	if P.defaults_for(old, "mobile", false) != {}:
+		return ["changed touch for a returning player"]
+	if not P.is_weak(4, 0.0) or not P.is_weak(8, 2.0) or P.is_weak(8, 4.0) or P.is_weak(0, 0.0):
+		return ["is_weak wrong"]
+	return []
+
+
+func t_pace() -> Array:
+	var e: Array = []
+	for s in ["run", "story", "drum", "blitz", "certificate", "listen", ""]:
+		var p: Dictionary = P.pace(s, 999.0, true)
+		if p != {"low": false, "fps": 60, "awake": true}:
+			e.append("%s must run at full rate: %s" % [s, str(p)])
+	if P.pace("menu", 1.0, true) != {"low": true, "fps": 60, "awake": false}:
+		e.append("menu in use")
+	if P.pace("menu", 25.0, true)["fps"] != 30:
+		e.append("resting menu")
+	if P.pace("run", 0.0, false)["fps"] != 15:
+		e.append("background")
+	return e
+
+
+func t_idle_routes() -> Array:
+	var src := FileAccess.get_file_as_string("res://src/main.gd")
+	var e: Array = []
+	for s: String in P.IDLE_SCREENS:
+		if not src.contains("res://src/ui/%s.gd" % s):
+			e.append("unknown screen " + s)
+	return e
+
+
+func t_install() -> Array:
+	if P.install_choice(false, false, true, true) != "" or P.install_choice(true, true, true, true) != "":
+		return ["offered off the web or when installed"]
+	if P.install_choice(true, false, true, false) != "prompt" or P.install_choice(true, false, false, true) != "manual":
+		return ["prompt / manual"]
+	return [] if P.install_choice(true, false, false, false) == "" else ["nothing to offer"]
+
+
+func t_hints() -> Array:
+	if P.hint_for("mobile", 0, false) != "touch" or P.hint_for("mobile", 1, true) != "gamepad":
+		return ["mobile"]
+	if P.hint_for("app", 0, false) != "keyboard" or P.hint_for("web", 0, true) != "touch":
+		return ["desktop"]
+	return []
+
+
+func t_settings() -> Array:
+	var e: Array = []
+	var cfg := FileAccess.get_file_as_string("res://project.godot")
+	for line in ["anti_aliasing/quality/msaa_2d=0",
+			"config/quit_on_go_back=false", "PlatformSetup=\"*res://src/core/platform.gd\""]:
+		if not cfg.contains(line):
+			e.append("project.godot lacks " + line)
+	if not root.has_node("PlatformSetup"):
+		e.append("autoload not loaded")
+	return e

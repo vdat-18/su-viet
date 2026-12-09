@@ -11,6 +11,7 @@ extends Control
 
 signal done(choice: String)
 
+const StoryBridge := preload("res://src/core/story_bridge.gd")
 const CHOICES := ["follow", "line", "ambush"]
 ## must match army.gd: it looks for a hiding place in rings up to this far from the hero
 const AMBUSH_SEARCH := 720.0
@@ -180,6 +181,9 @@ func _build() -> void:
 	yr.size_flags_vertical = Control.SIZE_SHRINK_END
 	head.add_child(yr)
 	root.add_child(head)
+	var before := UI.label(Loc.t("sl_previous") + ": " + StoryBridge.previous(str(run.ep.get("id", ""))), 18, UI.INDIGO)
+	before.custom_minimum_size = Vector2(1140, 0)
+	root.add_child(before)
 
 	var mid := HBoxContainer.new()
 	mid.add_theme_constant_override("separation", 20)

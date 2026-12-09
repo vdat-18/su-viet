@@ -25,3 +25,6 @@
 - Web công khai không còn gọi tới 127.0.0.1 (trợ lý AI cục bộ).
 - "Trò chơi nhỏ" nay có đủ 9 trò (thêm ghép tranh, tìm điểm khác, trống, lật thẻ, tô màu, nhãn dán).
 - Lag trận ep01: lau sậy vẽ gộp, lệnh vẽ 865 -> 194 mỗi khung hình.
+- Soát cốt truyện 30 bài (câu cần thu lại: docs/thu-am-lai.md).
+- Mới: Dòng chảy lịch sử + chuyện trước/sau mỗi bài, Xây làng Việt, Chèo thuyền qua dòng sử.
+- Chỉnh riêng mobile/web/app (core/platform.gd); build Windows được, Android còn thiếu SDK.

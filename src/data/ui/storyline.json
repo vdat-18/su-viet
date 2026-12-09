@@ -1,0 +1,11 @@
+{
+ "sl_title": {"vi": "Dòng chảy lịch sử", "en": "The flow of history"},
+ "sl_progress": {"vi": "Em đã đi qua %d / %d trang sử", "en": "You have finished %d of %d pages"},
+ "sl_previous": {"vi": "Chuyện trước đó", "en": "Previously"},
+ "sl_next": {"vi": "Chuyện tiếp theo", "en": "Next time"},
+ "sl_done": {"vi": "Đã xong", "en": "Finished"},
+ "sl_here": {"vi": "Em đang ở đây", "en": "You are here"},
+ "sl_open": {"vi": "Đã mở", "en": "Open"},
+ "sl_locked": {"vi": "Chưa mở: hãy xong trang trước", "en": "Locked: finish the page before it"},
+ "sl_read": {"vi": "Đọc truyện và chơi", "en": "Read and play"}
+}

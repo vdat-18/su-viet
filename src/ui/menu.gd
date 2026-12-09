@@ -1,6 +1,7 @@
 extends Control
 ## Title screen.
 
+const Platform := preload("res://src/core/platform.gd")
 const CL := preload("res://src/ui/classroom.gd")
 const Today := preload("res://src/core/today.gd")
 const Suggest := preload("res://src/core/suggest.gd")
@@ -97,11 +98,17 @@ func _ready() -> void:
 	right.add_child(lang_row)
 	if Save.in_class():  # a pupil who joined a lesson still gets a way back to it
 		right.add_child(UI.button("%s: %s" % [Loc.t("cl_class_btn"), Save.get_v("class_lesson", "")], func(): Fx.goto("classroom", {"mode": "class"}), Vector2(330, 56)))
-	if DisplayServer.get_name() != "headless" and OS.has_feature("web"):  # fullscreen is the single biggest help on a small browser tab
-		right.add_child(UI.button(Loc.t("menu_full"), _fullscreen, Vector2(330, 56)))
-		right.add_child(UI.button(Loc.t("menu_install"), func():
-			if not WebShare.install():
-				Fx.main.toast(Loc.t("menu_install_na")), Vector2(330, 56)))
+	if DisplayServer.get_name() != "headless":
+		if Platform.can_fullscreen():
+			right.add_child(UI.button(Loc.t("menu_full"), _fullscreen, Vector2(330, 56)))
+		if Platform.install_mode() != "":
+			right.add_child(UI.button(Loc.t("menu_install"), func():
+				if not WebShare.install():
+					Fx.main.toast(Loc.t("menu_install_na")), Vector2(330, 56)))
+		if Platform.can_quit():
+			right.add_child(UI.button(Loc.pick({"vi": "Thoát game", "en": "Quit game"}), func():
+				Save.save()
+				get_tree().quit(), Vector2(330, 56)))
 	right.add_child(UI.button(Loc.t("sp_title"), func(): Fx.goto("surprise", {"back": "menu"}), Vector2(330, 64)))
 	_home_cards(right)
 

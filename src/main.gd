@@ -67,6 +67,9 @@ const SCENES := {
 	"surprise": "res://src/ui/surprise.gd",
 	"stickers": "res://src/ui/stickers.gd",
 	"colouring": "res://src/ui/colouring.gd",
+	"storyline": "res://src/ui/storyline.gd",
+	"village": "res://src/ui/village.gd",
+	"river": "res://src/ui/river.gd",
 }
 const Playtime := preload("res://src/core/playtime.gd")
 

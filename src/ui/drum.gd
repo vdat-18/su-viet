@@ -4,6 +4,7 @@ extends Control
 ## and the drum, so it is fully playable muted. Drum sounds are synthesised in code (AudioStreamWAV).
 ## Args: back (scene to return to, default "minigames"). Writes Save "drum_best" (highest level cleared).
 
+const Platform := preload("res://src/core/platform.gd")
 const Logic = preload("res://src/core/drum_logic.gd")
 const Access = preload("res://src/core/access.gd")
 const Haptics = preload("res://src/core/haptics.gd")
@@ -102,6 +103,8 @@ func _ready() -> void:
 	_replay_btn.disabled = true
 	row.add_child(_replay_btn)
 	for key: String in ["dr_intro", "dr_keys", "dr_note"]:
+		if key == "dr_keys" and not Platform.show_keys():
+			continue
 		var l := UI.label(Loc.t(key), 18)
 		l.custom_minimum_size = Vector2(300, 0)
 		vb.add_child(l)
