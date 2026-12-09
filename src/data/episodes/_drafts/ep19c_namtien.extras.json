@@ -1,0 +1,18 @@
+{
+ "bridge": {
+  "prev": {
+   "vi": "Đất nước bị chia đôi ở sông Gianh. Ở Đàng Trong, nhiều người dân nghèo đã dần đi về phía nam để khai hoang, lập làng.",
+   "en": "The country was split at the Gianh River. In Dang Trong many poor people moved step by step to the south to clear land and build villages."
+  },
+  "next": {
+   "vi": "Đến năm 1771, ở vùng đất Tây Sơn, anh em Nguyễn Nhạc, Nguyễn Lữ, Nguyễn Huệ khởi nghĩa, mở đầu một phong trào lớn.",
+   "en": "In 1771, in the land of Tay Son, the brothers Nguyen Nhac, Nguyen Lu and Nguyen Hue rose up, beginning a great movement."
+  }
+ },
+ "grades": [
+  4,
+  5,
+  8
+ ],
+ "note": "Cần người duyệt: (1) Năm 1620 hôn lễ công chúa Ngọc Vạn: các sách ghi khác nhau, bài ghi 'khoảng năm 1620'. (2) Dương Ngạn Địch, Trần Thượng Xuyên 1679: 'Mỹ Tho và Biên Hòa' đúng theo sử cũ. (3) Phú Yên 1611: hai huyện Đồng Xuân, Tuy Hòa; dinh Thái Khang 1653 (đúng theo ep19b). (4) Mạc Cửu 1708 'xin thuộc về' và 'tổng binh'; truyền thuyết 'thấy tiên' chỉ là tương truyền dân gian, nên kiểm tra nguồn. (5) 'Khoảng 1757': các mốc 1750–1757 (Nặc Nhuận / Mạc Thiên Tứ dâng đất, các đạo Đông Khẩu, Tân Châu, Châu Đốc); Long Xuyên, Kiên Giang thuộc Hà Tiên; nên đối chiếu SGK. (6) Hoàng Sa: ghi theo Phủ biên tạp lục; câu về đội Bắc Hải và Trường Sa được viết thận trọng ('một số nhà nghiên cứu'); không ghi năm lập đội, số suất; nên duyệt kỹ vì là vấn đề nhạy cảm. (7) Phần Chăm/Khmer: câu 'sử Việt, sử Campuchia nhìn nhận không giống nhau' viết trung lập. (8) Champa sáp nhập hẳn 'đầu thế kỷ 19' (khoảng 1832). (9) Mode dùng rule 'none' (không có rule riêng; rule luy_thay thuộc ep19b), nên gameplay là trận phòng thủ chung. (10) Nhân vật Hà dùng who 'ha' như ep11; cần chân dung p_ha hoặc đã có trong npcs. (11) Đáp án quiz xen kẽ vị trí như các bài khác (không luôn đứng đầu)."
+}

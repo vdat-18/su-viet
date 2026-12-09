@@ -1,0 +1,935 @@
+{
+ "id": "ep00_tiensu_dongson",
+ "status": "draft",
+ "era": {
+  "vi": "Thời tiền sử",
+  "en": "Prehistory"
+ },
+ "year": {
+  "vi": "Từ hàng trăm nghìn năm trước đến đầu Công nguyên",
+  "en": "From hundreds of thousands of years ago to the early centuries CE"
+ },
+ "title": {
+  "vi": "Từ Núi Đọ đến Đông Sơn",
+  "en": "From Nui Do to Dong Son"
+ },
+ "blurb": {
+  "vi": "Trước khi có chữ viết, người xưa đã sống trên đất Việt từ rất lâu. Nhờ các nhà khảo cổ, ta biết về Núi Đọ, Hòa Bình, Bắc Sơn, Phùng Nguyên và đỉnh cao Đông Sơn với trống đồng, lúa nước, nghề đúc đồng.",
+  "en": "Long before writing, people lived on Viet land. Thanks to archaeologists we know about Nui Do, Hoa Binh, Bac Son, Phung Nguyen and the peak of Dong Son, with its bronze drums, wet rice and bronze casting."
+ },
+ "objective": {
+  "vi": "Cùng dân làng giữ mùa gặt trước bầy thú dữ kéo về ruộng (cảnh trong game)!",
+  "en": "Help the villagers guard the harvest from wild beasts raiding the fields (a scene in the game)!"
+ },
+ "art": {
+  "bg": "ep01_hongbang_bg",
+  "card": "ep00_tiensu_dongson_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "defend",
+  "modifier": "none",
+  "rule": "none",
+  "faction_color": "#6b4a2a",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 0,
+    "heavy": 0
+   },
+   {
+    "light": 4,
+    "archer": 0,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 0,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Hổ dữ (trò chơi)",
+    "en": "Fierce tiger (game)"
+   },
+   "hp": 400,
+   "escort": {
+    "light": 2
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep00_tiensu_dongson_b1",
+   "who": "ong_su",
+   "unlock": [
+    "c00_prehistory"
+   ],
+   "text": {
+    "vi": "Chào em! Ta là Ông Sử, người giữ Cuốn Sách Sử. Trước khi có chữ viết, người xưa đã sống trên đất Việt từ rất lâu. Ta biết điều đó nhờ các nhà khảo cổ tìm ra đồ vật dưới lòng đất.",
+    "en": "Hello! I am Ong Su, keeper of the Chronicle Book. Long before writing, people had lived on Viet land. I know this because archaeologists find objects under the ground."
+   }
+  },
+  {
+   "art": "ep00_tiensu_dongson_b2",
+   "who": "minh",
+   "unlock": [
+    "c00_fiction"
+   ],
+   "text": {
+    "vi": "Cháu là Minh. Cháu chỉ định xem thử cuốn sách thôi! Ông ơi, người đầu tiên ở nước mình sống cách đây bao lâu ạ?",
+    "en": "I am Minh. I only meant to peek at the book! Grandfather, how long ago did the first people live in our country?"
+   }
+  },
+  {
+   "art": "ep00_tiensu_dongson_b3",
+   "who": "ong_su",
+   "unlock": [
+    "c00_nui_do"
+   ],
+   "text": {
+    "vi": "Rất lâu, Minh ạ. Ở Núi Đọ, Thanh Hóa, người ta tìm thấy những công cụ đá do người tối cổ ghè đẽo, có thể từ khoảng 300.000 đến 400.000 năm trước. Ở hang Thẩm Khuyên, Thẩm Hai (Lạng Sơn), còn có răng hóa thạch của người tối cổ.",
+    "en": "A very long time, Minh. At Nui Do in Thanh Hoa, people found stone tools chipped by early humans, perhaps from about 300,000 to 400,000 years ago. In the Tham Khuyen and Tham Hai caves (Lang Son), fossil teeth of early humans were also found."
+   }
+  },
+  {
+   "art": "ep00_tiensu_dongson_b4",
+   "who": "ong_su",
+   "unlock": [
+    "c00_hoa_binh",
+    "c00_bac_son"
+   ],
+   "text": {
+    "vi": "Về sau, người văn hóa Hòa Bình sống trong hang động, săn bắt và hái lượm. Rồi người Bắc Sơn biết mài lưỡi rìu đá cho sắc và làm đồ gốm. Những người này sống cách đây hơn 8.000 năm.",
+    "en": "Later, the Hoa Binh people lived in caves, hunting and gathering. Then the Bac Son people learned to grind their stone axes sharp and to make pottery. These people lived more than 8,000 years ago."
+   }
+  },
+  {
+   "art": "ep00_tiensu_dongson_b5",
+   "who": "ong_su",
+   "unlock": [
+    "c00_phung_nguyen"
+   ],
+   "text": {
+    "vi": "Cách đây khoảng 4.000 năm, ở vùng Phú Thọ có người Phùng Nguyên làm gốm đẹp và đá mài bóng. Tiếp theo là Đồng Đậu, rồi Gò Mun, nơi đồ đồng ngày càng nhiều.",
+    "en": "About 4,000 years ago, the Phung Nguyen people of the Phu Tho area made fine pottery and polished stone tools. Next came Dong Dau, then Go Mun, where bronze objects became more common."
+   }
+  },
+  {
+   "art": "ep00_tiensu_dongson_b6",
+   "who": "ong_su",
+   "unlock": [
+    "c00_dong_son"
+   ],
+   "text": {
+    "vi": "Đỉnh cao là văn hóa Đông Sơn, đặt tên theo làng Đông Sơn bên sông Mã ở Thanh Hóa. Người Đông Sơn trồng lúa nước, đúc đồng rất giỏi và làm ra những chiếc trống đồng nổi tiếng.",
+    "en": "The peak was the Dong Son culture, named after Dong Son village on the Ma River in Thanh Hoa. Dong Son people grew wet rice, were skilled at casting bronze, and made the famous bronze drums."
+   }
+  },
+  {
+   "art": "ep00_tiensu_dongson_b7",
+   "who": "ong_su",
+   "text": {
+    "vi": "Giờ đến lượt em! Lúa đã chín, nhưng bầy thú dữ kéo về ruộng. Hãy cùng dân làng giữ mùa gặt. Trận này do trò chơi nghĩ ra, không phải một sự kiện có thật.",
+    "en": "Now it is your turn! The rice is ripe, but wild beasts are raiding the fields. Help the villagers guard the harvest. This fight was made up by the game, not a real event."
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep00_tiensu_dongson_b8",
+   "who": "ong_su",
+   "unlock": [
+    "c00_lua_nuoc"
+   ],
+   "text": {
+    "vi": "Mùa gặt được giữ yên! Lúa nước là nguồn sống của người Đông Sơn. Họ dùng lưỡi cày và lưỡi liềm bằng đồng.",
+    "en": "The harvest is safe! Wet rice was the lifeblood of the Dong Son people. They used bronze ploughshares and sickles."
+   }
+  },
+  {
+   "art": "ep00_tiensu_dongson_b9",
+   "who": "ong_su",
+   "unlock": [
+    "c00_duc_dong",
+    "c00_trong_dong"
+   ],
+   "text": {
+    "vi": "Người Đông Sơn đúc đồng thau trong khuôn để làm rìu, giáo, mũi tên, lưỡi cày và cả trống đồng. Trống Ngọc Lũ khắc hình sao, thuyền, chim và người nhảy múa.",
+    "en": "Dong Son people cast bronze in moulds to make axes, spears, arrowheads, ploughshares and also bronze drums. The Ngoc Lu drum is carved with a star, boats, birds and dancing people."
+   }
+  },
+  {
+   "art": "ep00_tiensu_dongson_b10",
+   "who": "ong_su",
+   "unlock": [
+    "c00_sa_huynh"
+   ],
+   "text": {
+    "vi": "Cùng thời, ở miền Trung có văn hóa Sa Huỳnh, nơi người xưa chôn người mất trong chum gốm lớn. Đất Việt xưa có nhiều nền văn hóa khác nhau, không chỉ Đông Sơn.",
+    "en": "At about the same time, in central Vietnam, there was the Sa Huynh culture, where people buried their dead in large pottery jars. Ancient Viet land had many cultures, not only Dong Son."
+   }
+  },
+  {
+   "art": "ep00_tiensu_dongson_b11",
+   "who": "minh",
+   "text": {
+    "vi": "Vậy các vua Hùng trong truyện cổ tích có phải là người Đông Sơn không ạ?",
+    "en": "So were the Hung Kings of the old stories people of Dong Son?"
+   }
+  },
+  {
+   "art": "ep00_tiensu_dongson_b12",
+   "who": "ong_su",
+   "unlock": [
+    "c00_arch_vs_legend",
+    "c00_legend_hung"
+   ],
+   "text": {
+    "vi": "Nhiều nhà nghiên cứu cho rằng văn hóa Đông Sơn có liên hệ với thời Hùng Vương, nhưng chưa được chứng minh chắc chắn. Khảo cổ cho ta đồ vật thật; truyền thuyết cho ta chuyện kể truyền miệng. Hai điều này khác nhau. Lật sang trang truyền thuyết nào!",
+    "en": "Many researchers think the Dong Son culture is linked to the Hung Kings' age, but this is not firmly proven. Archaeology gives us real objects; legend gives us stories told by word of mouth. The two are different. Let us turn to the page of legends!"
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Người tối cổ đã sống ở Núi Đọ (Thanh Hóa) từ hàng trăm nghìn năm trước, rồi đến văn hóa Hòa Bình và Bắc Sơn.",
+   "en": "Early humans lived at Nui Do (Thanh Hoa) hundreds of thousands of years ago, followed by the Hoa Binh and Bac Son cultures."
+  },
+  {
+   "vi": "Chuỗi văn hóa Phùng Nguyên, Đồng Đậu, Gò Mun dẫn tới đỉnh cao Đông Sơn: lúa nước, đúc đồng, trống đồng.",
+   "en": "The sequence Phung Nguyen, Dong Dau, Go Mun led to the Dong Son peak: wet rice, bronze casting, bronze drums."
+  },
+  {
+   "vi": "Khảo cổ học dựa trên đồ vật tìm thấy, khác với truyền thuyết về các vua Hùng ở bài sau.",
+   "en": "Archaeology rests on objects that are found, which differs from the legend of the Hung Kings in the next episode."
+  },
+  {
+   "vi": "Ông Sử, Minh và trận giữ mùa gặt trong game là hư cấu.",
+   "en": "Ong Su, Minh and the harvest-guarding fight in the game are fiction."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Đứng gần ruộng và làng để thú dữ không phá được mùa gặt.",
+   "en": "Stay near the fields and village so the beasts cannot ruin the harvest."
+  },
+  {
+   "vi": "Đợt cuối có hổ dữ cùng bầy theo. Hãy giữ sức cho đợt đó.",
+   "en": "The last wave brings a fierce tiger and its pack. Save your strength for it."
+  },
+  {
+   "vi": "Đừng để bầy thú vây em. Hãy lùi về phía đồng đội khi bị đông.",
+   "en": "Do not let the pack surround you. Fall back towards your friends when outnumbered."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "minh",
+    "name": {
+     "vi": "Minh",
+     "en": "Minh"
+    },
+    "text": {
+     "vi": "Có tiếng gầm ngoài ruộng! Chuẩn bị nào!",
+     "en": "I hear roaring out in the fields! Get ready!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "Ong Su"
+    },
+    "text": {
+     "vi": "Con hổ dữ trong trò chơi đã xuất hiện! Giữ lấy mùa lúa nhé.",
+     "en": "The fierce tiger of the game has appeared! Protect the rice."
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "minh",
+    "name": {
+     "vi": "Minh",
+     "en": "Minh"
+    },
+    "text": {
+     "vi": "Nó yếu đi rồi! Cố thêm chút nữa!",
+     "en": "It is getting weak! A little more!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "minh",
+    "name": {
+     "vi": "Minh",
+     "en": "Minh"
+    },
+    "text": {
+     "vi": "Mùa gặt được giữ rồi! Người xưa chắc đã vất vả lắm.",
+     "en": "The harvest is safe! Life must have been hard for the people long ago."
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Bầy thú đã bị đẩy lui (cảnh trong game). Người xưa sống nhờ ruộng lúa và nghề đồng.",
+    "en": "The beasts are driven off (a scene in the game). People of old lived by their rice fields and bronze work."
+   },
+   "codex": "c00_dong_son"
+  }
+ },
+ "codex": [
+  {
+   "id": "c00_prehistory",
+   "kind": "true",
+   "title": {
+    "vi": "Thời tiền sử là gì?",
+    "en": "What is prehistory?"
+   },
+   "body": {
+    "vi": "Tiền sử là thời chưa có chữ viết ghi lại. Muốn biết chuyện xưa, các nhà khảo cổ khai quật công cụ, đồ gốm, xương, mộ và nhà cửa dưới lòng đất. Niên đại thường chỉ là ước tính và có thể đổi khi có nghiên cứu mới.",
+    "en": "Prehistory is the time before writing recorded events. To learn about it, archaeologists dig up tools, pottery, bones, graves and house remains. Dates are usually estimates and can change with new research."
+   },
+   "source": "Sách giáo khoa Lịch sử 6 (phần Xã hội nguyên thủy); Wikipedia vi: Thời tiền sử",
+   "vocab": [
+    {
+     "en": "prehistory",
+     "vi": "thời tiền sử"
+    },
+    {
+     "en": "archaeologist",
+     "vi": "nhà khảo cổ"
+    }
+   ]
+  },
+  {
+   "id": "c00_nui_do",
+   "kind": "true",
+   "title": {
+    "vi": "Người tối cổ ở Núi Đọ",
+    "en": "Early humans at Nui Do"
+   },
+   "body": {
+    "vi": "Ở Núi Đọ, bên sông Chu (Thanh Hóa), người ta tìm thấy nhiều công cụ đá ghè đẽo thô, như rìu tay, có thể từ khoảng 300.000 đến 400.000 năm trước, theo nhiều sách. Ở hang Thẩm Khuyên, Thẩm Hai (Lạng Sơn) có răng hóa thạch của người tối cổ. Người tối cổ sống thành bầy, săn bắt và hái lượm. Con số niên đại vẫn còn được nghiên cứu.",
+    "en": "At Nui Do, beside the Chu River (Thanh Hoa), many roughly chipped stone tools such as hand axes were found, perhaps from about 300,000 to 400,000 years ago according to many books. In the Tham Khuyen and Tham Hai caves (Lang Son) fossil teeth of early humans were found. Early humans lived in groups, hunting and gathering. The dates are still being studied."
+   },
+   "source": "Wikipedia vi: Văn hóa Núi Đọ; Sách giáo khoa Lịch sử 6 (Việt Nam thời nguyên thủy); Viện Khảo cổ học Việt Nam (qua nguồn thứ cấp)",
+   "vocab": [
+    {
+     "en": "early human",
+     "vi": "người tối cổ"
+    },
+    {
+     "en": "hand axe",
+     "vi": "rìu tay bằng đá"
+    }
+   ]
+  },
+  {
+   "id": "c00_hoa_binh",
+   "kind": "true",
+   "title": {
+    "vi": "Văn hóa Hòa Bình",
+    "en": "The Hoa Binh culture"
+   },
+   "body": {
+    "vi": "Văn hóa Hòa Bình được đặt tên theo nơi tìm thấy ở tỉnh Hòa Bình và được nhà khảo cổ Pháp Madeleine Colani nghiên cứu từ những năm 1920. Người xưa sống trong hang động, dùng công cụ đá cuội ghè, săn bắt và hái lượm. Một số nhà nghiên cứu cho rằng họ đã bắt đầu trồng một vài loại cây, nhưng điều này còn được bàn luận. Văn hóa này khoảng 12.000 đến 10.000 năm trước, có nơi kéo dài lâu hơn.",
+    "en": "The Hoa Binh culture is named after Hoa Binh province, where it was found, and was studied by the French archaeologist Madeleine Colani from the 1920s. People lived in caves, used chipped pebble tools, and hunted and gathered. Some researchers think they began to grow a few plants, but this is still debated. The culture dates to about 12,000 to 10,000 years ago, and lasted longer in some places."
+   },
+   "source": "Wikipedia vi: Văn hóa Hòa Bình; Wikipedia en: Hoabinhian; Sách giáo khoa Lịch sử 6",
+   "vocab": [
+    {
+     "en": "cave",
+     "vi": "hang động"
+    },
+    {
+     "en": "pebble",
+     "vi": "đá cuội"
+    }
+   ]
+  },
+  {
+   "id": "c00_bac_son",
+   "kind": "true",
+   "title": {
+    "vi": "Văn hóa Bắc Sơn",
+    "en": "The Bac Son culture"
+   },
+   "body": {
+    "vi": "Văn hóa Bắc Sơn có ở vùng núi Bắc Sơn, Lạng Sơn, khoảng 10.000 đến 8.000 năm trước. Người Bắc Sơn biết mài lưỡi rìu đá cho sắc hơn và làm đồ gốm. Họ vẫn sống nhờ săn bắt, hái lượm và có thể trồng trọt sơ khai.",
+    "en": "The Bac Son culture is found in the Bac Son mountains of Lang Son, about 10,000 to 8,000 years ago. Bac Son people ground the edges of their stone axes sharper and made pottery. They still lived mainly by hunting and gathering, and may have farmed in a simple way."
+   },
+   "source": "Wikipedia vi: Văn hóa Bắc Sơn; Sách giáo khoa Lịch sử 6",
+   "vocab": [
+    {
+     "en": "to grind",
+     "vi": "mài"
+    },
+    {
+     "en": "pottery",
+     "vi": "đồ gốm"
+    }
+   ]
+  },
+  {
+   "id": "c00_phung_nguyen",
+   "kind": "true",
+   "title": {
+    "vi": "Phùng Nguyên, Đồng Đậu, Gò Mun",
+    "en": "Phung Nguyen, Dong Dau, Go Mun"
+   },
+   "body": {
+    "vi": "Đây là ba nền văn hóa nối nhau ở trung du và đồng bằng Bắc Bộ, trước Đông Sơn. Phùng Nguyên (Phú Thọ) khoảng 4.000 đến 3.500 năm trước, nổi tiếng với gốm khắc hoa văn và đá mài. Rồi đến Đồng Đậu và Gò Mun, nơi đồ đồng ngày càng nhiều. Các mốc năm là ước tính của sách.",
+    "en": "These are three cultures that followed one another in the northern midlands and delta, before Dong Son. Phung Nguyen (Phu Tho), about 4,000 to 3,500 years ago, is known for pottery with carved patterns and polished stone. Then came Dong Dau and Go Mun, where bronze objects became more common. The dates are estimates from the books."
+   },
+   "source": "Wikipedia vi: Văn hóa Phùng Nguyên; Sách giáo khoa Lịch sử 6; Wikipedia en: Phung Nguyen culture",
+   "vocab": [
+    {
+     "en": "polished stone",
+     "vi": "đá mài nhẵn"
+    },
+    {
+     "en": "midlands",
+     "vi": "trung du"
+    }
+   ]
+  },
+  {
+   "id": "c00_dong_son",
+   "kind": "true",
+   "title": {
+    "vi": "Văn hóa Đông Sơn",
+    "en": "The Dong Son culture"
+   },
+   "body": {
+    "vi": "Năm 1924, người ta phát hiện hiện vật đồng ở làng Đông Sơn, bên sông Mã, Thanh Hóa, nên văn hóa này mang tên đó. Văn hóa Đông Sơn phát triển ở lưu vực sông Hồng, sông Mã, sông Cả, khoảng 2.700 đến 2.000 năm trước (có sách tính sớm hơn). Đây là thời kỳ đồ đồng rực rỡ, nối tiếp Phùng Nguyên, Đồng Đậu, Gò Mun.",
+    "en": "In 1924 bronze objects were found at Dong Son village beside the Ma River in Thanh Hoa, which gave the culture its name. The Dong Son culture developed in the Red, Ma and Ca river basins, about 2,700 to 2,000 years ago (some books date it earlier). It was a brilliant Bronze Age, following Phung Nguyen, Dong Dau and Go Mun."
+   },
+   "source": "Wikipedia vi: Văn hóa Đông Sơn; Wikipedia en: Dong Son culture; Bảo tàng Lịch sử quốc gia (qua nguồn thứ cấp)",
+   "vocab": [
+    {
+     "en": "Bronze Age",
+     "vi": "thời đại đồ đồng"
+    },
+    {
+     "en": "river basin",
+     "vi": "lưu vực sông"
+    }
+   ]
+  },
+  {
+   "id": "c00_lua_nuoc",
+   "kind": "true",
+   "title": {
+    "vi": "Nghề trồng lúa nước",
+    "en": "Wet-rice farming"
+   },
+   "body": {
+    "vi": "Người Đông Sơn sống chủ yếu nhờ trồng lúa nước. Các nhà khảo cổ tìm thấy lưỡi cày, lưỡi cuốc, lưỡi liềm bằng đồng, cùng dấu vết thóc gạo; một số trống đồng có hình người giã gạo. Họ còn chăn nuôi trâu, bò, lợn, gà, đánh cá và săn bắt.",
+    "en": "Dong Son people lived mainly by growing wet rice. Archaeologists found bronze ploughshares, hoes and sickles, and traces of rice grain; some bronze drums show people pounding rice. They also raised buffalo, cattle, pigs and chickens, and fished and hunted."
+   },
+   "source": "Wikipedia vi: Văn hóa Đông Sơn; Sách giáo khoa Lịch sử 6 (phần Văn Lang, Âu Lạc)",
+   "vocab": [
+    {
+     "en": "ploughshare",
+     "vi": "lưỡi cày"
+    },
+    {
+     "en": "sickle",
+     "vi": "lưỡi liềm"
+    }
+   ]
+  },
+  {
+   "id": "c00_duc_dong",
+   "kind": "true",
+   "title": {
+    "vi": "Nghề đúc đồng",
+    "en": "Bronze casting"
+   },
+   "body": {
+    "vi": "Đồng thau là hợp kim của đồng với thiếc, thường có thêm chì. Người Đông Sơn nấu chảy kim loại rồi rót vào khuôn để đúc rìu, giáo, mũi tên, lưỡi cày, thạp, chuông và trống. Các nhà khảo cổ đã tìm thấy cả khuôn đúc. Đây là một trình độ kỹ thuật rất cao thời đó.",
+    "en": "Bronze is an alloy of copper with tin, often with some lead. Dong Son people melted the metal and poured it into moulds to cast axes, spears, arrowheads, ploughshares, jars, bells and drums. Archaeologists have even found moulds. It was a very high level of skill for that time."
+   },
+   "source": "Wikipedia vi: Văn hóa Đông Sơn; Wikipedia en: Dong Son culture",
+   "vocab": [
+    {
+     "en": "alloy",
+     "vi": "hợp kim"
+    },
+    {
+     "en": "mould",
+     "vi": "khuôn đúc"
+    }
+   ]
+  },
+  {
+   "id": "c00_trong_dong",
+   "kind": "true",
+   "title": {
+    "vi": "Trống đồng Đông Sơn",
+    "en": "Dong Son bronze drums"
+   },
+   "body": {
+    "vi": "Trống đồng là hiện vật nổi tiếng nhất của văn hóa Đông Sơn. Trống Ngọc Lũ, tìm thấy ở Hà Nam, có ngôi sao nhiều tia ở giữa mặt trống, quanh đó là hình chim, thuyền và người hóa trang nhảy múa. Các nhà nghiên cứu cho rằng trống dùng trong lễ hội, nghi lễ và là dấu hiệu của người có quyền thế. Trống Ngọc Lũ là Bảo vật quốc gia.",
+    "en": "Bronze drums are the most famous objects of the Dong Son culture. The Ngoc Lu drum, found in Ha Nam, has a many-rayed star at the centre of its face, surrounded by birds, boats and costumed dancers. Researchers think drums were used in festivals and rituals and marked people of power. The Ngoc Lu drum is a National Treasure."
+   },
+   "source": "Wikipedia vi: Trống đồng Ngọc Lũ; Wikipedia en: Bronze drum; Bảo tàng Lịch sử quốc gia (qua nguồn thứ cấp)",
+   "vocab": [
+    {
+     "en": "ritual",
+     "vi": "nghi lễ"
+    },
+    {
+     "en": "National Treasure",
+     "vi": "Bảo vật quốc gia"
+    }
+   ]
+  },
+  {
+   "id": "c00_sa_huynh",
+   "kind": "true",
+   "title": {
+    "vi": "Văn hóa Sa Huỳnh",
+    "en": "The Sa Huynh culture"
+   },
+   "body": {
+    "vi": "Sa Huỳnh là văn hóa thời đồ sắt sớm ở miền Trung, đặt theo địa danh ở Quảng Ngãi. Người Sa Huỳnh chôn người mất trong chum gốm lớn, ven biển và các thung lũng. Văn hóa này tồn tại khoảng 3.000 đến 2.000 năm trước. Lịch sử đất Việt có nhiều dòng văn hóa, không chỉ một dòng.",
+    "en": "Sa Huynh was an early Iron Age culture of central Vietnam, named after a place in Quang Ngai. Sa Huynh people buried their dead in large pottery jars, along the coast and in valleys. The culture lasted about 3,000 to 2,000 years ago. The history of Viet land has many streams of culture, not only one."
+   },
+   "source": "Wikipedia vi: Văn hóa Sa Huỳnh; Wikipedia en: Sa Huỳnh culture",
+   "vocab": [
+    {
+     "en": "burial jar",
+     "vi": "chum mai táng"
+    },
+    {
+     "en": "Iron Age",
+     "vi": "thời đại đồ sắt"
+    }
+   ]
+  },
+  {
+   "id": "c00_arch_vs_legend",
+   "kind": "true",
+   "title": {
+    "vi": "Khảo cổ khác truyền thuyết",
+    "en": "Archaeology is not legend"
+   },
+   "body": {
+    "vi": "Khảo cổ học dựa trên đồ vật thật tìm được và có thể kiểm tra. Truyền thuyết là chuyện kể truyền miệng, ghi lại muộn và có thể thay đổi. Khảo cổ cho thấy từng có xã hội Đông Sơn thật ở đồng bằng sông Hồng, sông Mã. Nhưng tên các vua Hùng, số 18 đời vua và các niên đại trong sách cổ thì chưa được khảo cổ xác nhận.",
+    "en": "Archaeology rests on real objects that can be checked. Legend is a story told by word of mouth, written down later and able to change. Archaeology shows that a real Dong Son society once existed in the Red River and Ma River plains. But the Hung Kings' names, the number of 18 reigns and the dates in old books have not been confirmed by archaeology."
+   },
+   "source": "Wikipedia vi và en: Hồng Bàng; Sách giáo khoa Lịch sử 6",
+   "vocab": [
+    {
+     "en": "evidence",
+     "vi": "bằng chứng"
+    },
+    {
+     "en": "to confirm",
+     "vi": "xác nhận"
+    }
+   ]
+  },
+  {
+   "id": "c00_legend_hung",
+   "kind": "legend",
+   "title": {
+    "vi": "Truyền thuyết Hồng Bàng",
+    "en": "The Hong Bang legend"
+   },
+   "body": {
+    "vi": "Truyền thuyết kể Lạc Long Quân và Âu Cơ sinh ra một bọc trăm trứng, rồi người con trưởng làm vua Hùng, lập nước Văn Lang. Người Việt vẫn tưởng nhớ các vua Hùng, nhưng đây là truyền thuyết chứ chưa phải sử liệu chắc chắn. Câu chuyện đầy đủ sẽ được kể ở bài kế tiếp.",
+    "en": "Legend says Lac Long Quan and Au Co had a sac of one hundred eggs, and the eldest child became the Hung King and founded Van Lang. The Viet people still honour the Hung Kings, but this is legend, not firm history. The full tale is told in the next episode."
+   },
+   "source": "Lĩnh Nam chích quái; Đại Việt sử ký toàn thư; Wikipedia vi và en: Hồng Bàng",
+   "vocab": [
+    {
+     "en": "legend",
+     "vi": "truyền thuyết"
+    },
+    {
+     "en": "to honour",
+     "vi": "tưởng nhớ, tôn kính"
+    }
+   ]
+  },
+  {
+   "id": "c00_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Minh và trận giữ mùa gặt",
+    "en": "Minh and the harvest fight"
+   },
+   "body": {
+    "vi": "Ông Sử và bé Minh là nhân vật do trò chơi tạo ra. Cảnh bầy thú dữ kéo về ruộng chỉ là trò chơi đơn giản hóa; không có tài liệu nào kể một trận như thế. Thời tiền sử cũng không có chiến tranh lớn mà ta biết chắc. Các nền văn hóa, địa danh và hiện vật trong bài là có thật.",
+    "en": "Ong Su and little Minh are characters created by the game. The scene of wild beasts raiding the fields is a simplified game idea; no source describes such a fight. We also know of no big wars in prehistory. The cultures, places and objects in this episode are real."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "simplified",
+     "vi": "đơn giản hóa"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q00_01",
+   "topic": "ep00_tiensu_dongson",
+   "q": {
+    "vi": "Các công cụ đá của người tối cổ được tìm thấy ở Núi Đọ thuộc tỉnh nào?",
+    "en": "In which province are the stone tools of early humans found at Nui Do?"
+   },
+   "choices": [
+    {
+     "vi": "Thanh Hóa",
+     "en": "Thanh Hoa"
+    },
+    {
+     "vi": "Quảng Ninh",
+     "en": "Quang Ninh"
+    },
+    {
+     "vi": "Cà Mau",
+     "en": "Ca Mau"
+    },
+    {
+     "vi": "Đà Nẵng",
+     "en": "Da Nang"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Núi Đọ nằm bên sông Chu, Thanh Hóa.",
+    "en": "Nui Do lies beside the Chu River in Thanh Hoa."
+   }
+  },
+  {
+   "id": "q00_02",
+   "topic": "ep00_tiensu_dongson",
+   "q": {
+    "vi": "Người văn hóa Hòa Bình sống ở đâu và kiếm sống thế nào?",
+    "en": "Where did the Hoa Binh people live and how did they live?"
+   },
+   "choices": [
+    {
+     "vi": "Trong thành đá, buôn bán bằng tiền đồng",
+     "en": "In stone citadels, trading with bronze coins"
+    },
+    {
+     "vi": "Trên tàu lớn, đi biển xa",
+     "en": "On big ships, sailing far away"
+    },
+    {
+     "vi": "Trong hang động, săn bắt và hái lượm",
+     "en": "In caves, by hunting and gathering"
+    },
+    {
+     "vi": "Trong cung điện, thu thuế",
+     "en": "In palaces, collecting taxes"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Họ dùng công cụ đá cuội ghè và sống nhờ thiên nhiên.",
+    "en": "They used chipped pebble tools and lived off nature."
+   }
+  },
+  {
+   "id": "q00_03",
+   "topic": "ep00_tiensu_dongson",
+   "q": {
+    "vi": "Người Bắc Sơn có tiến bộ nào so với trước?",
+    "en": "What advance did the Bac Son people make?"
+   },
+   "choices": [
+    {
+     "vi": "Đúc trống đồng",
+     "en": "Casting bronze drums"
+    },
+    {
+     "vi": "Mài lưỡi rìu đá cho sắc",
+     "en": "Grinding their stone axes sharp"
+    },
+    {
+     "vi": "Xây thành Cổ Loa",
+     "en": "Building Co Loa Citadel"
+    },
+    {
+     "vi": "Viết sách bằng chữ Hán",
+     "en": "Writing books in Chinese characters"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Trống đồng thuộc thời Đông Sơn, về sau rất lâu.",
+    "en": "Bronze drums belong to the Dong Son age, much later."
+   }
+  },
+  {
+   "id": "q00_04",
+   "topic": "ep00_tiensu_dongson",
+   "q": {
+    "vi": "Thứ tự các nền văn hóa nào dẫn tới Đông Sơn là đúng?",
+    "en": "Which order of cultures leading to Dong Son is correct?"
+   },
+   "choices": [
+    {
+     "vi": "Đông Sơn, Gò Mun, Đồng Đậu, Phùng Nguyên",
+     "en": "Dong Son, Go Mun, Dong Dau, Phung Nguyen"
+    },
+    {
+     "vi": "Gò Mun, Phùng Nguyên, Đông Sơn, Đồng Đậu",
+     "en": "Go Mun, Phung Nguyen, Dong Son, Dong Dau"
+    },
+    {
+     "vi": "Đồng Đậu, Đông Sơn, Phùng Nguyên, Gò Mun",
+     "en": "Dong Dau, Dong Son, Phung Nguyen, Go Mun"
+    },
+    {
+     "vi": "Phùng Nguyên, Đồng Đậu, Gò Mun, Đông Sơn",
+     "en": "Phung Nguyen, Dong Dau, Go Mun, Dong Son"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Các nền văn hóa này nối tiếp nhau, đồ đồng ngày càng nhiều.",
+    "en": "These cultures followed one another, with ever more bronze."
+   }
+  },
+  {
+   "id": "q00_05",
+   "topic": "ep00_tiensu_dongson",
+   "q": {
+    "vi": "Làng Đông Sơn, nơi đặt tên cho văn hóa Đông Sơn, nằm bên con sông nào?",
+    "en": "Beside which river is Dong Son village, which gave its name to the Dong Son culture?"
+   },
+   "choices": [
+    {
+     "vi": "Sông Mã",
+     "en": "The Ma River"
+    },
+    {
+     "vi": "Sông Cửu Long",
+     "en": "The Mekong"
+    },
+    {
+     "vi": "Sông Hương",
+     "en": "The Perfume River"
+    },
+    {
+     "vi": "Sông Đà Rằng",
+     "en": "The Da Rang River"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Làng Đông Sơn ở Thanh Hóa, bên bờ sông Mã.",
+    "en": "Dong Son village is in Thanh Hoa, on the Ma River."
+   }
+  },
+  {
+   "id": "q00_06",
+   "topic": "ep00_tiensu_dongson",
+   "q": {
+    "vi": "Hiện vật nổi tiếng nhất của văn hóa Đông Sơn là gì?",
+    "en": "What is the most famous object of the Dong Son culture?"
+   },
+   "choices": [
+    {
+     "vi": "Tiền Thái Bình hưng bảo",
+     "en": "Thai Binh hung bao coins"
+    },
+    {
+     "vi": "Thuyền chiến lớn",
+     "en": "A large warship"
+    },
+    {
+     "vi": "Cái vạc dầu",
+     "en": "An oil cauldron"
+    },
+    {
+     "vi": "Trống đồng",
+     "en": "The bronze drum"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Trống Ngọc Lũ là một ví dụ nổi tiếng.",
+    "en": "The Ngoc Lu drum is a famous example."
+   }
+  },
+  {
+   "id": "q00_07",
+   "topic": "ep00_tiensu_dongson",
+   "q": {
+    "vi": "Người Đông Sơn giỏi hai nghề nào?",
+    "en": "Which two skills were Dong Son people good at?"
+   },
+   "choices": [
+    {
+     "vi": "Làm giấy và in sách",
+     "en": "Making paper and printing books"
+    },
+    {
+     "vi": "Trồng lúa nước và đúc đồng",
+     "en": "Growing wet rice and casting bronze"
+    },
+    {
+     "vi": "Làm đồng hồ và đóng tàu hơi nước",
+     "en": "Making clocks and building steamships"
+    },
+    {
+     "vi": "Khai thác dầu và làm thủy tinh",
+     "en": "Drilling oil and making glass"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Hai nghề này là nền tảng của đời sống Đông Sơn.",
+    "en": "These two crafts were the base of Dong Son life."
+   }
+  },
+  {
+   "id": "q00_08",
+   "topic": "ep00_tiensu_dongson",
+   "q": {
+    "vi": "Đồng thau là hợp kim của đồng với kim loại nào?",
+    "en": "Bronze is an alloy of copper with which metal?"
+   },
+   "choices": [
+    {
+     "vi": "Vàng",
+     "en": "Gold"
+    },
+    {
+     "vi": "Nhôm",
+     "en": "Aluminium"
+    },
+    {
+     "vi": "Thiếc",
+     "en": "Tin"
+    },
+    {
+     "vi": "Bạc",
+     "en": "Silver"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Thường còn thêm một ít chì.",
+    "en": "Often some lead is added too."
+   }
+  },
+  {
+   "id": "q00_09",
+   "topic": "ep00_tiensu_dongson",
+   "q": {
+    "vi": "Điều nào đúng khi so khảo cổ với truyền thuyết Hùng Vương?",
+    "en": "Which is true when comparing archaeology with the Hung Kings legend?"
+   },
+   "choices": [
+    {
+     "vi": "Khảo cổ đã chứng minh đủ 18 đời vua Hùng",
+     "en": "Archaeology has proven all 18 Hung Kings"
+    },
+    {
+     "vi": "Khảo cổ tìm thấy xã hội Đông Sơn thật, nhưng chưa xác nhận danh sách vua Hùng",
+     "en": "Archaeology found a real Dong Son society but has not confirmed the king list"
+    },
+    {
+     "vi": "Khảo cổ chứng minh không có ai sống ở đây",
+     "en": "Archaeology proves nobody lived here"
+    },
+    {
+     "vi": "Truyền thuyết và khảo cổ là một",
+     "en": "Legend and archaeology are the same thing"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Đồ vật tìm được là thật; danh sách vua trong sách cổ thì chưa được xác nhận.",
+    "en": "The objects are real; the king list in old books is not confirmed."
+   }
+  },
+  {
+   "id": "q00_10",
+   "topic": "ep00_tiensu_dongson",
+   "q": {
+    "vi": "'Tiền sử' là thời kỳ nào?",
+    "en": "What is 'prehistory'?"
+   },
+   "choices": [
+    {
+     "vi": "Thời có nhiều nhà máy",
+     "en": "The time of many factories"
+    },
+    {
+     "vi": "Thời có sách in",
+     "en": "The time of printed books"
+    },
+    {
+     "vi": "Thời có vua và triều đình",
+     "en": "The time of kings and courts"
+    },
+    {
+     "vi": "Thời chưa có chữ viết ghi lại",
+     "en": "The time before writing recorded events"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Vì vậy ta phải dựa vào đồ vật khảo cổ.",
+    "en": "So we must rely on archaeological objects."
+   }
+  },
+  {
+   "id": "q00_11",
+   "topic": "ep00_tiensu_dongson",
+   "q": {
+    "vi": "Điều nào dưới đây do trò chơi bịa ra, không phải sự thật lịch sử?",
+    "en": "Which of these was invented by the game, not a historical fact?"
+   },
+   "choices": [
+    {
+     "vi": "Trận giữ mùa gặt chống hổ dữ cùng bé Minh",
+     "en": "The harvest fight against a fierce tiger with little Minh"
+    },
+    {
+     "vi": "Trống đồng Ngọc Lũ",
+     "en": "The Ngoc Lu bronze drum"
+    },
+    {
+     "vi": "Công cụ đá ở Núi Đọ",
+     "en": "The stone tools at Nui Do"
+    },
+    {
+     "vi": "Văn hóa Sa Huỳnh với mộ chum",
+     "en": "The Sa Huynh culture with jar burials"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Ba điều còn lại đều có hiện vật khảo cổ.",
+    "en": "The other three all have archaeological finds."
+   }
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "bridge": {
+  "prev": {
+   "vi": "Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập. Nước non còn nhiều khó khăn, và quân Pháp muốn quay lại.",
+   "en": "On 2 September 1945 President Ho Chi Minh read the Declaration of Independence. The young country still faced hardship, and the French wanted to return."
+  },
+  "next": {
+   "vi": "Sau những năm kháng chiến, ta mở đường tiến tới trận quyết định ở Điện Biên Phủ năm 1954.",
+   "en": "After years of resistance, the way opens to the deciding battle at Dien Bien Phu in 1954."
+  }
+ },
+ "side_objective": {
+  "type": "keep_allies",
+  "n": 3,
+  "alt": {
+   "type": "officers",
+   "n": 2
+  }
+ },
+ "army_types": {
+  "pattern": [
+   "soldier",
+   "rifleman",
+   "rifleman"
+  ],
+  "note": "Optional: simple soldiers as in ep25; no uniform details claimed."
+ },
+ "grades": [
+  5,
+  9
+ ],
+ "note": "Cần người duyệt: (1) Ngày Lời kêu gọi: sách giáo khoa ghi 19/12/1946; bản viết 20/12 và phát đài sáng 20/12 (bài ghi 'đề ngày 19/12, phát sáng 20/12'). (2) Giờ nổ súng 19/12: 'khoảng 20 giờ' (nguồn ghi 20h hoặc 20h03). (3) Đêm 17/2/1947 Trung đoàn Thủ đô rút: nguồn ghi 17/2 hoặc rạng 18/2; 'khoảng 60 ngày đêm'. (4) 'hơn một triệu người chết đói' là ước tính (1-2 triệu). (5) Tạm ước 14/9/1946 'nhượng thêm quyền lợi kinh tế, văn hóa': diễn đạt tóm tắt. (6) Hiệp định Sơ bộ: 'quân Pháp vào thay quân Trung Hoa Dân quốc', cố ý bỏ chi tiết 15.000 quân và 5 năm. (7) Chiến dịch Việt Bắc: 7/10 - cuối 12/1947 (nguồn ghi kết thúc 19/12/1947); không nêu số liệu. (8) Biên giới: 16/9-14/10/1950; Đông Khê chiếm sáng 18/9; 'Pháp bỏ Cao Bằng và Thất Khê' (lệnh rút ngày 3/10); không nêu 750 km. (9) Chức danh 'Tổng tư lệnh Võ Nguyên Giáp, chỉ huy chiến dịch' (theo ep25, nằm trong danh sách điểm cần kiểm). (10) Nhân vật Bình, who 'binh_giaolien' chưa có ảnh p_binh_giaolien (WARN; có thể dùng p_hanh_dancong hoặc tạo ảnh). (11) Quiz: đáp án đúng xếp vị trí khác nhau như các bài mẫu, không luôn đứng đầu. (12) Chưa có map trong maps.json; army_types và side_objective chỉ là đề xuất."
+}

@@ -1,0 +1,937 @@
+{
+ "id": "ep24b_khangchien1946",
+ "status": "draft",
+ "era": {
+  "vi": "Thời hiện đại",
+  "en": "The Modern Era"
+ },
+ "year": {
+  "vi": "1946 – 1950",
+  "en": "1946 - 1950"
+ },
+ "title": {
+  "vi": "Toàn quốc kháng chiến 1946 – 1950",
+  "en": "The War of Resistance, 1946 - 1950"
+ },
+ "blurb": {
+  "vi": "Sau ngày 2/9/1945, nước ta vừa chống đói, chống dốt, vừa tránh chiến tranh bằng đàm phán với Pháp. Ngày 19/12/1946, cả nước bước vào kháng chiến. Chiến dịch Việt Bắc 1947 và chiến dịch Biên giới 1950 mở đường cho Điện Biên Phủ. Trận chơi là bản đơn giản hóa, không phải trận đánh thật.",
+  "en": "After 2 September 1945 the country fought hunger and illiteracy while trying to avoid war through talks with France. On 19 December 1946 the whole country entered the resistance. The Viet Bac campaign of 1947 and the Border Campaign of 1950 opened the way to Dien Bien Phu. The level is a simplified game, not a real battle."
+ },
+ "objective": {
+  "vi": "Giúp bộ đội chiếm cứ điểm Đông Khê trên đường số 4!",
+  "en": "Help the troops take the Dong Khe strongpoint on Route 4!"
+ },
+ "art": {
+  "bg": "ep04_haibatrung_bg",
+  "card": "ep24b_khangchien1946_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "boss",
+  "modifier": "none",
+  "faction_color": "#4f5d3a",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 1,
+    "heavy": 0
+   },
+   {
+    "light": 4,
+    "archer": 2,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Cứ điểm Đông Khê (trong game)",
+    "en": "Dong Khe strongpoint (in the game)"
+   },
+   "hp": 600,
+   "escort": {
+    "light": 2,
+    "heavy": 1
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep24b_khangchien1946_b1",
+   "who": "ong_su",
+   "text": {
+    "vi": "Ngày 2/9/1945, nước Việt Nam Dân chủ Cộng hòa ra đời. Nhưng nước non còn rất nhiều khó khăn. Người ta gọi đó là ba thứ giặc: giặc đói, giặc dốt và giặc ngoại xâm.",
+    "en": "On 2 September 1945 the Democratic Republic of Viet Nam was born. But the young country faced great hardship, often called the three enemies: hunger, illiteracy and foreign invasion."
+   },
+   "unlock": [
+    "c24b_background"
+   ]
+  },
+  {
+   "art": "ep24b_khangchien1946_b2",
+   "who": "ong_su",
+   "text": {
+    "vi": "Chính phủ kêu gọi dân tăng gia sản xuất, tiết kiệm lương thực. Ngày 8/9/1945 có sắc lệnh lập Nha Bình dân học vụ để dạy chữ cho mọi người. Ngày 6/1/1946, dân cả nước đi bỏ phiếu bầu Quốc hội đầu tiên.",
+    "en": "The government urged people to grow more food and save it. On 8 September 1945 a decree set up the Department of Popular Education to teach everyone to read. On 6 January 1946 people across the country voted for the first National Assembly."
+   },
+   "unlock": [
+    "c24b_binhdan",
+    "c24b_tuyencu"
+   ]
+  },
+  {
+   "art": "ep24b_khangchien1946_b3",
+   "who": "ong_su",
+   "text": {
+    "vi": "Về phía ngoại xâm, quân Pháp muốn quay lại cai trị. Ngày 6/3/1946, ở Hà Nội, Chủ tịch Hồ Chí Minh ký với đại diện Pháp bản Hiệp định Sơ bộ để tránh chiến tranh. Pháp công nhận Việt Nam là một quốc gia tự do.",
+    "en": "On the foreign front, the French wanted to return and rule. On 6 March 1946, in Hanoi, President Ho Chi Minh signed the Preliminary Agreement with a French representative to avoid war. France recognised Viet Nam as a free state."
+   },
+   "unlock": [
+    "c24b_sobo"
+   ]
+  },
+  {
+   "art": "ep24b_khangchien1946_b4",
+   "who": "ong_su",
+   "text": {
+    "vi": "Cuộc đàm phán sau đó ở Fontainebleau, nước Pháp, họp từ tháng 7/1946, không đạt kết quả. Ngày 14/9/1946, Chủ tịch Hồ Chí Minh còn ký thêm bản Tạm ước ở Pa-ri, nhượng thêm một số quyền lợi để giữ hòa bình.",
+    "en": "The talks that followed at Fontainebleau, France, began in July 1946 and got nowhere. On 14 September 1946 President Ho Chi Minh also signed the Modus Vivendi in Paris, giving up some more interests to keep the peace."
+   },
+   "unlock": [
+    "c24b_fontaine"
+   ]
+  },
+  {
+   "art": "ep24b_khangchien1946_b5",
+   "who": "ong_su",
+   "text": {
+    "vi": "Hòa bình không giữ được. Cuối năm 1946, quân Pháp gây xung đột ở Hải Phòng, Lạng Sơn rồi gửi tối hậu thư ở Hà Nội. Khoảng 20 giờ tối 19/12/1946, tiếng súng báo hiệu kháng chiến vang lên khắp Thủ đô.",
+    "en": "Peace could not be kept. In late 1946 French forces provoked clashes in Hai Phong and Lang Son, then sent an ultimatum in Hanoi. At about 8 pm on 19 December 1946 a signal for the resistance sounded across the capital."
+   },
+   "unlock": [
+    "c24b_loikeugoi"
+   ]
+  },
+  {
+   "art": "ep24b_khangchien1946_b6",
+   "who": "ong_su",
+   "text": {
+    "vi": "Lời kêu gọi Toàn quốc kháng chiến của Chủ tịch Hồ Chí Minh nói rằng: ai có súng dùng súng, ai có gươm dùng gươm, không có gươm thì dùng cuốc, thuổng, gậy gộc. Cả dân tộc cùng kháng chiến.",
+    "en": "President Ho Chi Minh's Call for National Resistance said that those with guns should use guns, those with swords should use swords, and those without should use hoes, spades and sticks. The whole nation joined the resistance."
+   }
+  },
+  {
+   "art": "ep24b_khangchien1946_b7",
+   "who": "ong_su",
+   "text": {
+    "vi": "Ở Hà Nội, bộ đội và nhân dân dựng chướng ngại vật, giữ từng khu phố khoảng 60 ngày đêm. Nhờ vậy cơ quan của Chính phủ kịp rút lên căn cứ Việt Bắc. Đêm 17/2/1947, Trung đoàn Thủ đô rời thành phố.",
+    "en": "In Hanoi, soldiers and citizens raised barricades and held the streets for about 60 days and nights. This gave the government offices time to move to the Viet Bac base. On the night of 17 February 1947 the Capital Regiment left the city."
+   },
+   "unlock": [
+    "c24b_hanoi60"
+   ]
+  },
+  {
+   "art": "ep24b_khangchien1946_b8",
+   "who": "ong_su",
+   "text": {
+    "vi": "Tháng 10/1947, quân Pháp mở cuộc tấn công lên Việt Bắc, có cả quân nhảy dù, mong bắt các cơ quan đầu não. Quân và dân ta chống trả, và đến cuối tháng 12/1947 Pháp phải rút đi.",
+    "en": "In October 1947 French forces attacked Viet Bac, including paratroopers, hoping to seize the leadership. Our soldiers and people resisted, and by the end of December 1947 the French had to pull back."
+   },
+   "unlock": [
+    "c24b_vietbac"
+   ]
+  },
+  {
+   "art": "ep24b_khangchien1946_b9",
+   "who": "binh_giaolien",
+   "name": {
+    "vi": "Bình",
+    "en": "Binh"
+   },
+   "text": {
+    "vi": "Cháu là Bình, làm giao liên chuyển thư trên đường số 4. Cháu thuộc từng lối mòn trong rừng. Cháu xin dẫn đường để bộ đội tới Đông Khê!",
+    "en": "I am Binh, a young messenger on Route 4. I know every forest path. Let me guide the troops to Dong Khe!"
+   },
+   "unlock": [
+    "c24b_binh_fiction"
+   ]
+  },
+  {
+   "art": "ep24b_khangchien1946_b10",
+   "who": "ong_su",
+   "text": {
+    "vi": "Năm 1950, ta mở chiến dịch Biên giới, bắt đầu từ cứ điểm Đông Khê trên đường số 4. Nhiệm vụ của em: giúp bộ đội chiếm cứ điểm Đông Khê. Trận đánh trong game đã được đơn giản hóa.",
+    "en": "In 1950 we opened the Border Campaign, beginning with the Dong Khe strongpoint on Route 4. Your mission: help the troops take the Dong Khe strongpoint. The battle in the game is simplified."
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep24b_khangchien1946_b11",
+   "who": "ong_su",
+   "text": {
+    "vi": "Chiến dịch Biên giới bắt đầu từ ngày 16/9/1950. Sáng 18/9/1950, bộ đội ta chiếm được cứ điểm Đông Khê, cắt đứt đoạn giữa của đường số 4.",
+    "en": "The Border Campaign began on 16 September 1950. On the morning of 18 September 1950 our troops took the Dong Khe strongpoint, cutting the middle of Route 4."
+   },
+   "unlock": [
+    "c24b_dongkhe"
+   ]
+  },
+  {
+   "art": "ep24b_khangchien1946_b12",
+   "who": "ong_su",
+   "text": {
+    "vi": "Sau đó, quân Pháp phải bỏ Cao Bằng rút theo đường số 4 và bị chặn đánh, nên phải bỏ nhiều vị trí khác. Chiến dịch kết thúc ngày 14/10/1950, giải phóng một dải biên giới dài từ Cao Bằng đến Đình Lập.",
+    "en": "After that the French had to leave Cao Bang and retreat along Route 4, where they were blocked, and they gave up many other posts. The campaign ended on 14 October 1950, freeing a long stretch of border from Cao Bang to Dinh Lap."
+   },
+   "unlock": [
+    "c24b_biengioi"
+   ]
+  },
+  {
+   "art": "ep24b_khangchien1946_b13",
+   "who": "ong_su",
+   "text": {
+    "vi": "Từ đây, đường biên giới được nối thông, ta nhận thêm viện trợ và giành thế chủ động trên chiến trường. Đó là bước chuẩn bị để bốn năm sau, ta tiến tới chiến dịch Điện Biên Phủ.",
+    "en": "From then on the border was open, we received more aid and took the initiative on the battlefield. This prepared the way for the Dien Bien Phu campaign four years later."
+   },
+   "unlock": [
+    "c24b_dbp"
+   ]
+  },
+  {
+   "art": "ep24b_khangchien1946_b14",
+   "who": "binh_giaolien",
+   "name": {
+    "vi": "Bình",
+    "en": "Binh"
+   },
+   "text": {
+    "vi": "Kháng chiến còn dài, nhưng cháu tin ai cũng góp sức được. Hẹn gặp ở Điện Biên Phủ nhé!",
+    "en": "The resistance will be long, but I believe everyone can help. See you at Dien Bien Phu!"
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Sau 2/9/1945: giặc đói, giặc dốt, giặc ngoại xâm; Bình dân học vụ 8/9/1945; Tổng tuyển cử 6/1/1946.",
+   "en": "After 2 September 1945: hunger, illiteracy, foreign invasion; Popular Education 8 September 1945; the general election of 6 January 1946."
+  },
+  {
+   "vi": "Hiệp định Sơ bộ 6/3/1946; Fontainebleau từ 6/7/1946; Tạm ước 14/9/1946; Lời kêu gọi Toàn quốc kháng chiến đề ngày 19/12/1946.",
+   "en": "Preliminary Agreement 6 March 1946; Fontainebleau from 6 July 1946; Modus Vivendi 14 September 1946; Call for National Resistance dated 19 December 1946."
+  },
+  {
+   "vi": "Hà Nội khoảng 60 ngày đêm; Việt Bắc thu – đông 1947 (7/10 – cuối 12); Biên giới thu – đông 1950 (16/9 – 14/10), mở đường tới Điện Biên Phủ.",
+   "en": "Hanoi about 60 days and nights; Viet Bac autumn-winter 1947 (7 October to late December); Border Campaign autumn-winter 1950 (16 September to 14 October), opening the way to Dien Bien Phu."
+  },
+  {
+   "vi": "Bình và trận chiếm cứ điểm trong game là hư cấu, lấy cảm hứng từ chiến dịch Biên giới.",
+   "en": "Binh and the strongpoint fight in the game are fiction, inspired by the Border Campaign."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Cung thủ trên cứ điểm bắn rất đau. Hạ chúng trước.",
+   "en": "Archers on the strongpoint hurt a lot. Take them out first."
+  },
+  {
+   "vi": "Đội hình gần nhau sẽ an toàn hơn khi tiến lên.",
+   "en": "A close formation is safer when advancing."
+  },
+  {
+   "vi": "Lính nặng chậm nhưng chắc. Đừng để chúng bao vây em.",
+   "en": "Heavy troops are slow but tough. Do not let them surround you."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "binh_giaolien",
+    "name": {
+     "vi": "Bình",
+     "en": "Binh"
+    },
+    "text": {
+     "vi": "Bên kia đèo có động tĩnh! Chuẩn bị nào!",
+     "en": "Something is stirring beyond the pass! Get ready!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "Ong Su"
+    },
+    "text": {
+     "vi": "Cứ điểm Đông Khê hiện ra phía trước. Bình tĩnh nhé!",
+     "en": "The Dong Khe strongpoint appears ahead. Stay calm!"
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "binh_giaolien",
+    "name": {
+     "vi": "Bình",
+     "en": "Binh"
+    },
+    "text": {
+     "vi": "Cứ điểm lung lay rồi! Đừng dừng lại!",
+     "en": "The strongpoint is wavering! Do not stop!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "Ong Su"
+    },
+    "text": {
+     "vi": "Đông Khê đã được chiếm! Đường số 4 đã mở một bước!",
+     "en": "Dong Khe is taken! Route 4 is open one step further!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Cứ điểm trong game đã bị chiếm.",
+    "en": "The strongpoint in the game has been taken."
+   },
+   "codex": "c24b_dongkhe"
+  }
+ },
+ "codex": [
+  {
+   "id": "c24b_background",
+   "kind": "true",
+   "title": {
+    "vi": "Ba thứ giặc",
+    "en": "The three enemies"
+   },
+   "body": {
+    "vi": "Sau 2/9/1945, nước ta gặp ba khó khăn lớn, thường gọi là giặc đói, giặc dốt và giặc ngoại xâm. Nạn đói cuối năm 1944 – đầu năm 1945 làm rất nhiều người chết, theo nhiều nguồn là hơn một triệu người. Phần lớn người dân chưa biết chữ.",
+    "en": "After 2 September 1945 the country faced three great troubles, often called the enemies of hunger, illiteracy and foreign invasion. The famine of late 1944 and early 1945 killed very many people, over a million by many accounts. Most people could not yet read."
+   },
+   "source": "Wikipedia vi: Việt Nam Dân chủ Cộng hòa (1945–1976); Wikipedia en: Vietnamese famine of 1945; Đề cương tuyên truyền 80 năm CMT8 & Quốc khánh",
+   "vocab": [
+    {
+     "en": "famine",
+     "vi": "nạn đói"
+    },
+    {
+     "en": "illiteracy",
+     "vi": "nạn mù chữ"
+    }
+   ]
+  },
+  {
+   "id": "c24b_binhdan",
+   "kind": "true",
+   "title": {
+    "vi": "Bình dân học vụ",
+    "en": "Popular education"
+   },
+   "body": {
+    "vi": "Ngày 8/9/1945, Chủ tịch Hồ Chí Minh ký sắc lệnh lập Nha Bình dân học vụ để xóa nạn mù chữ. Lớp học mở ở đình, chùa, sân nhà; người đã biết chữ dạy người chưa biết.",
+    "en": "On 8 September 1945 President Ho Chi Minh signed a decree creating the Department of Popular Education to end illiteracy. Classes opened in communal houses, pagodas and yards; those who could read taught those who could not."
+   },
+   "source": "Wikipedia vi: Bình dân học vụ; vanban.chinhphu.vn",
+   "vocab": [
+    {
+     "en": "to teach",
+     "vi": "dạy"
+    },
+    {
+     "en": "literate",
+     "vi": "biết chữ"
+    }
+   ]
+  },
+  {
+   "id": "c24b_tuyencu",
+   "kind": "true",
+   "title": {
+    "vi": "Tổng tuyển cử 6/1/1946",
+    "en": "The general election of 6 January 1946"
+   },
+   "body": {
+    "vi": "Ngày 6/1/1946, cử tri cả nước đi bỏ phiếu bầu Quốc hội đầu tiên của nước Việt Nam Dân chủ Cộng hòa. Đây là lần đầu người dân, cả nam và nữ, được tự mình chọn người đại diện.",
+    "en": "On 6 January 1946 voters across the country elected the first National Assembly of the Democratic Republic of Viet Nam. It was the first time that people, men and women, chose their own representatives."
+   },
+   "source": "Wikipedia vi: Tổng tuyển cử năm 1946; Wikipedia en: 1946 Vietnamese parliamentary election",
+   "vocab": [
+    {
+     "en": "election",
+     "vi": "cuộc bầu cử"
+    },
+    {
+     "en": "assembly",
+     "vi": "quốc hội"
+    }
+   ]
+  },
+  {
+   "id": "c24b_sobo",
+   "kind": "true",
+   "title": {
+    "vi": "Hiệp định Sơ bộ 6/3/1946",
+    "en": "The Preliminary Agreement, 6 March 1946"
+   },
+   "body": {
+    "vi": "Ngày 6/3/1946 ở Hà Nội, Chủ tịch Hồ Chí Minh ký Hiệp định Sơ bộ với đại diện Pháp là Sainteny. Pháp công nhận Việt Nam là một quốc gia tự do, có chính phủ, nghị viện, quân đội và tài chính riêng, nằm trong Liên bang Đông Dương và Liên hiệp Pháp. Quân Pháp được vào miền Bắc thay quân Trung Hoa Dân quốc.",
+    "en": "On 6 March 1946 in Hanoi President Ho Chi Minh signed the Preliminary Agreement with the French representative Sainteny. France recognised Viet Nam as a free state with its own government, parliament, army and finances, within the Indochinese Federation and the French Union. French troops could enter the North to replace Republic of China troops."
+   },
+   "source": "Wikipedia vi: Hiệp định Sơ bộ 6 tháng 3; Wikipedia en: Ho–Sainteny agreement",
+   "vocab": [
+    {
+     "en": "agreement",
+     "vi": "hiệp định"
+    },
+    {
+     "en": "preliminary",
+     "vi": "sơ bộ"
+    }
+   ]
+  },
+  {
+   "id": "c24b_fontaine",
+   "kind": "true",
+   "title": {
+    "vi": "Fontainebleau và Tạm ước",
+    "en": "Fontainebleau and the Modus Vivendi"
+   },
+   "body": {
+    "vi": "Hội nghị Fontainebleau ở Pháp khai mạc ngày 6/7/1946, đoàn Việt Nam do Phạm Văn Đồng dẫn đầu; hội nghị không đạt kết quả. Ngày 14/9/1946, Chủ tịch Hồ Chí Minh, đang ở Pháp, ký Tạm ước với Bộ trưởng Pháp Marius Moutet, nhượng thêm một số quyền lợi kinh tế và văn hóa cho Pháp để giữ hòa bình.",
+    "en": "The Fontainebleau Conference in France opened on 6 July 1946, with the Vietnamese delegation led by Pham Van Dong; it reached no result. On 14 September 1946 President Ho Chi Minh, then in France, signed the Modus Vivendi with the French minister Marius Moutet, granting France some more economic and cultural interests to keep the peace."
+   },
+   "source": "Wikipedia vi: Hội nghị Fontainebleau; Wikipedia en: Fontainebleau Conference (1946)",
+   "vocab": [
+    {
+     "en": "conference",
+     "vi": "hội nghị"
+    },
+    {
+     "en": "delegation",
+     "vi": "đoàn đại biểu"
+    }
+   ]
+  },
+  {
+   "id": "c24b_loikeugoi",
+   "kind": "true",
+   "title": {
+    "vi": "Lời kêu gọi Toàn quốc kháng chiến",
+    "en": "The Call for National Resistance"
+   },
+   "body": {
+    "vi": "Khoảng 20 giờ ngày 19/12/1946, kháng chiến bùng nổ ở Hà Nội. Lời kêu gọi Toàn quốc kháng chiến của Chủ tịch Hồ Chí Minh đề ngày 19/12/1946 và được phát trên đài sáng 20/12. Lời kêu gọi nói: ai có súng dùng súng, ai có gươm dùng gươm, không có gươm thì dùng cuốc, thuổng, gậy gộc. Ngày 22/12/1946, Đảng ra chỉ thị Toàn dân kháng chiến: kháng chiến toàn dân, toàn diện, lâu dài.",
+    "en": "At about 8 pm on 19 December 1946 the resistance broke out in Hanoi. President Ho Chi Minh's Call for National Resistance is dated 19 December 1946 and was broadcast on the morning of 20 December. It says: those with guns use guns, those with swords use swords, and those without use hoes, spades and sticks. On 22 December 1946 the Party issued the directive Resistance of the Whole People: a resistance by all people, in all fields, for the long term."
+   },
+   "source": "Wikipedia vi: Toàn quốc kháng chiến; Wikipedia en: First Indochina War; vanban.chinhphu.vn",
+   "vocab": [
+    {
+     "en": "resistance",
+     "vi": "kháng chiến"
+    },
+    {
+     "en": "national",
+     "vi": "toàn quốc"
+    }
+   ]
+  },
+  {
+   "id": "c24b_hanoi60",
+   "kind": "true",
+   "title": {
+    "vi": "Hà Nội 60 ngày đêm",
+    "en": "Sixty days and nights in Hanoi"
+   },
+   "body": {
+    "vi": "Từ 19/12/1946, bộ đội, tự vệ và nhân dân Hà Nội giữ các khu phố, dựng chướng ngại vật trên đường. Cuộc chiến kéo dài khoảng 60 ngày đêm, giúp cơ quan Chính phủ và nhiều cơ sở rút an toàn lên căn cứ. Đêm 17/2/1947, Trung đoàn Thủ đô rút khỏi Hà Nội.",
+    "en": "From 19 December 1946 soldiers, militia and the people of Hanoi held the city blocks and raised barricades across streets. The fighting lasted about 60 days and nights, helping government offices and many workshops move safely to the base area. On the night of 17 February 1947 the Capital Regiment withdrew from Hanoi."
+   },
+   "source": "Wikipedia vi: Toàn quốc kháng chiến; Wikipedia vi: Trung đoàn Thủ đô; Báo Nhân Dân",
+   "vocab": [
+    {
+     "en": "barricade",
+     "vi": "chướng ngại vật"
+    },
+    {
+     "en": "capital",
+     "vi": "Thủ đô"
+    }
+   ]
+  },
+  {
+   "id": "c24b_vietbac",
+   "kind": "true",
+   "title": {
+    "vi": "Chiến dịch Việt Bắc thu – đông 1947",
+    "en": "The Viet Bac Campaign, autumn-winter 1947"
+   },
+   "body": {
+    "vi": "Ngày 7/10/1947, quân Pháp mở cuộc tấn công lên Việt Bắc, có quân nhảy dù xuống Bắc Kạn, nhằm bắt các cơ quan đầu não và tiêu diệt bộ đội chủ lực của ta. Quân và dân ta chống trả nhiều hướng; đến cuối tháng 12/1947, Pháp thất bại và phải rút khỏi Việt Bắc. Việt Bắc trở thành căn cứ địa vững chắc của cuộc kháng chiến.",
+    "en": "On 7 October 1947 French forces attacked Viet Bac, with paratroopers dropped at Bac Kan, aiming to seize the leadership and destroy our main forces. Our soldiers and people resisted in many directions; by the end of December 1947 the French failed and had to withdraw from Viet Bac. Viet Bac became a firm base area for the resistance."
+   },
+   "source": "Wikipedia vi: Chiến dịch Việt Bắc 1947; Wikipedia en: Operation Léa",
+   "vocab": [
+    {
+     "en": "paratrooper",
+     "vi": "lính nhảy dù"
+    },
+    {
+     "en": "base area",
+     "vi": "căn cứ địa"
+    }
+   ]
+  },
+  {
+   "id": "c24b_biengioi",
+   "kind": "true",
+   "title": {
+    "vi": "Chiến dịch Biên giới thu – đông 1950",
+    "en": "The Border Campaign, autumn-winter 1950"
+   },
+   "body": {
+    "vi": "Chiến dịch Biên giới diễn ra từ 16/9 đến 14/10/1950, do Tổng tư lệnh Võ Nguyên Giáp chỉ huy. Sau khi Đông Khê thất thủ, quân Pháp bỏ Cao Bằng và Thất Khê, rút theo đường số 4 và bị chặn đánh. Ta giải phóng một dải biên giới từ Cao Bằng đến Đình Lập, mở thông đường sang các nước bạn.",
+    "en": "The Border Campaign ran from 16 September to 14 October 1950, commanded by Commander-in-Chief Vo Nguyen Giap. After Dong Khe fell, French troops left Cao Bang and That Khe, retreated along Route 4 and were blocked. We freed a stretch of border from Cao Bang to Dinh Lap, opening the way to friendly countries."
+   },
+   "source": "Wikipedia vi: Chiến dịch Biên giới; Wikipedia en: Battle of Route Coloniale 4",
+   "vocab": [
+    {
+     "en": "border",
+     "vi": "biên giới"
+    },
+    {
+     "en": "campaign",
+     "vi": "chiến dịch"
+    }
+   ]
+  },
+  {
+   "id": "c24b_dongkhe",
+   "kind": "true",
+   "title": {
+    "vi": "Đông Khê và đường số 4",
+    "en": "Dong Khe and Route 4"
+   },
+   "body": {
+    "vi": "Đường số 4 nối Cao Bằng với Lạng Sơn và là tuyến đường quan trọng của quân Pháp ở vùng biên giới. Đông Khê là cứ điểm nằm giữa Cao Bằng và Thất Khê trên đường này. Bộ đội ta bắt đầu đánh Đông Khê đêm 16/9/1950 và chiếm được sáng 18/9/1950.",
+    "en": "Route 4 links Cao Bang with Lang Son and was an important road for the French in the border region. Dong Khe was a strongpoint on this road between Cao Bang and That Khe. Our troops began the attack on Dong Khe on the night of 16 September 1950 and took it on the morning of 18 September 1950."
+   },
+   "source": "Wikipedia vi: Chiến dịch Biên giới; Wikipedia vi: Trận Đông Khê",
+   "vocab": [
+    {
+     "en": "strongpoint",
+     "vi": "cứ điểm"
+    },
+    {
+     "en": "route",
+     "vi": "tuyến đường"
+    }
+   ]
+  },
+  {
+   "id": "c24b_dbp",
+   "kind": "true",
+   "title": {
+    "vi": "Mở đường tới Điện Biên Phủ",
+    "en": "The road to Dien Bien Phu"
+   },
+   "body": {
+    "vi": "Sau chiến dịch Biên giới 1950, ta giành quyền chủ động trên chiến trường Bắc Bộ và nối thông biên giới. Nhiều nhà nghiên cứu coi đây là bước quan trọng chuẩn bị cho chiến thắng Điện Biên Phủ năm 1954.",
+    "en": "After the 1950 Border Campaign we gained the initiative on the northern battlefield and opened the border. Many historians see this as an important step preparing for the Dien Bien Phu victory in 1954."
+   },
+   "source": "Wikipedia vi: Chiến dịch Biên giới; Wikipedia vi: Chiến dịch Điện Biên Phủ",
+   "vocab": [
+    {
+     "en": "initiative",
+     "vi": "thế chủ động"
+    },
+    {
+     "en": "victory",
+     "vi": "chiến thắng"
+    }
+   ]
+  },
+  {
+   "id": "c24b_binh_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Bình, em bé giao liên",
+    "en": "Binh, the young messenger"
+   },
+   "body": {
+    "vi": "Bình là nhân vật do trò chơi tạo ra, không có trong sử sách; lời thoại của Bình là hư cấu. Trận chiếm cứ điểm trong game chỉ lấy cảm hứng từ chiến dịch Biên giới, không phải mô tả đúng từng diễn biến. Tên người, ngày tháng và địa danh trong bài là có thật.",
+    "en": "Binh is a character created by the game, not in the history books; Binh's lines are fiction. The strongpoint fight in the game is only inspired by the Border Campaign and is not an exact account of events. The names, dates and places in the lesson are real."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "messenger",
+     "vi": "giao liên"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q24b_01",
+   "topic": "ep24b_khangchien1946",
+   "q": {
+    "vi": "Ba thứ giặc mà nước ta phải đối phó sau 2/9/1945 là gì?",
+    "en": "What were the three enemies the country faced after 2 September 1945?"
+   },
+   "choices": [
+    {
+     "vi": "Giặc đói, giặc dốt, giặc ngoại xâm",
+     "en": "Hunger, illiteracy, foreign invasion"
+    },
+    {
+     "vi": "Giặc bão, giặc lụt, giặc cháy",
+     "en": "Storms, floods, fires"
+    },
+    {
+     "vi": "Giặc thuế, giặc phu, giặc lính",
+     "en": "Taxes, forced labour, conscription"
+    },
+    {
+     "vi": "Giặc biển, giặc rừng, giặc núi",
+     "en": "Sea, forest, mountains"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Đó là cách nói quen thuộc về những khó khăn thời kỳ đầu.",
+    "en": "This is the familiar way of describing the early hardships."
+   }
+  },
+  {
+   "id": "q24b_02",
+   "topic": "ep24b_khangchien1946",
+   "q": {
+    "vi": "Bình dân học vụ nhằm mục đích gì?",
+    "en": "What was the aim of Popular Education (Binh dan hoc vu)?"
+   },
+   "choices": [
+    {
+     "vi": "Xây thêm thành lũy",
+     "en": "To build more citadels"
+    },
+    {
+     "vi": "Dạy chữ cho người dân",
+     "en": "To teach people to read"
+    },
+    {
+     "vi": "Đóng thêm thuyền",
+     "en": "To build more boats"
+    },
+    {
+     "vi": "Làm đường sắt",
+     "en": "To lay railways"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Người biết chữ dạy người chưa biết chữ.",
+    "en": "Those who could read taught those who could not."
+   }
+  },
+  {
+   "id": "q24b_03",
+   "topic": "ep24b_khangchien1946",
+   "q": {
+    "vi": "Cuộc Tổng tuyển cử bầu Quốc hội đầu tiên diễn ra ngày nào?",
+    "en": "On which date was the first National Assembly elected?"
+   },
+   "choices": [
+    {
+     "vi": "2/9/1945",
+     "en": "2 September 1945"
+    },
+    {
+     "vi": "19/12/1946",
+     "en": "19 December 1946"
+    },
+    {
+     "vi": "6/1/1946",
+     "en": "6 January 1946"
+    },
+    {
+     "vi": "7/5/1954",
+     "en": "7 May 1954"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Ngày 2/9/1945 là ngày đọc Tuyên ngôn Độc lập.",
+    "en": "2 September 1945 is the day of the Declaration of Independence."
+   }
+  },
+  {
+   "id": "q24b_04",
+   "topic": "ep24b_khangchien1946",
+   "q": {
+    "vi": "Hiệp định Sơ bộ được ký ngày nào?",
+    "en": "On which date was the Preliminary Agreement signed?"
+   },
+   "choices": [
+    {
+     "vi": "1/5/1945",
+     "en": "1 May 1945"
+    },
+    {
+     "vi": "20/7/1954",
+     "en": "20 July 1954"
+    },
+    {
+     "vi": "30/4/1975",
+     "en": "30 April 1975"
+    },
+    {
+     "vi": "6/3/1946",
+     "en": "6 March 1946"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Hiệp định ký ở Hà Nội, nhằm tránh chiến tranh với Pháp.",
+    "en": "It was signed in Hanoi to avoid war with France."
+   }
+  },
+  {
+   "id": "q24b_05",
+   "topic": "ep24b_khangchien1946",
+   "q": {
+    "vi": "Tạm ước 14/9/1946 được ký ở đâu?",
+    "en": "Where was the Modus Vivendi of 14 September 1946 signed?"
+   },
+   "choices": [
+    {
+     "vi": "Ở Pa-ri, nước Pháp",
+     "en": "In Paris, France"
+    },
+    {
+     "vi": "Ở Huế",
+     "en": "In Hue"
+    },
+    {
+     "vi": "Ở Cao Bằng",
+     "en": "In Cao Bang"
+    },
+    {
+     "vi": "Ở Điện Biên",
+     "en": "In Dien Bien"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Lúc đó Chủ tịch Hồ Chí Minh đang ở Pháp.",
+    "en": "President Ho Chi Minh was in France at that time."
+   }
+  },
+  {
+   "id": "q24b_06",
+   "topic": "ep24b_khangchien1946",
+   "q": {
+    "vi": "Lời kêu gọi Toàn quốc kháng chiến của Chủ tịch Hồ Chí Minh đề ngày nào?",
+    "en": "On what date is President Ho Chi Minh's Call for National Resistance dated?"
+   },
+   "choices": [
+    {
+     "vi": "19/12/1946",
+     "en": "19 December 1946"
+    },
+    {
+     "vi": "2/9/1945",
+     "en": "2 September 1945"
+    },
+    {
+     "vi": "14/10/1950",
+     "en": "14 October 1950"
+    },
+    {
+     "vi": "7/10/1947",
+     "en": "7 October 1947"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Lời kêu gọi được phát trên đài sáng 20/12/1946.",
+    "en": "It was broadcast on the morning of 20 December 1946."
+   }
+  },
+  {
+   "id": "q24b_07",
+   "topic": "ep24b_khangchien1946",
+   "q": {
+    "vi": "Cuộc chiến ở Hà Nội cuối năm 1946 – đầu năm 1947 kéo dài khoảng bao lâu?",
+    "en": "About how long did the fighting in Hanoi last in late 1946 and early 1947?"
+   },
+   "choices": [
+    {
+     "vi": "Khoảng 6 giờ",
+     "en": "About 6 hours"
+    },
+    {
+     "vi": "Khoảng 60 ngày đêm",
+     "en": "About 60 days and nights"
+    },
+    {
+     "vi": "Khoảng 6 năm",
+     "en": "About 6 years"
+    },
+    {
+     "vi": "Khoảng 600 ngày",
+     "en": "About 600 days"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Nhờ vậy cơ quan Chính phủ kịp rút lên Việt Bắc.",
+    "en": "This gave the government offices time to move to Viet Bac."
+   }
+  },
+  {
+   "id": "q24b_08",
+   "topic": "ep24b_khangchien1946",
+   "q": {
+    "vi": "Chiến dịch Việt Bắc bắt đầu bằng cuộc tấn công của quân Pháp vào tháng nào?",
+    "en": "In which month did French forces launch the attack that began the Viet Bac Campaign?"
+   },
+   "choices": [
+    {
+     "vi": "Tháng 3/1946",
+     "en": "March 1946"
+    },
+    {
+     "vi": "Tháng 7/1954",
+     "en": "July 1954"
+    },
+    {
+     "vi": "Tháng 10/1947",
+     "en": "October 1947"
+    },
+    {
+     "vi": "Tháng 4/1975",
+     "en": "April 1975"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Cuộc tấn công bắt đầu ngày 7/10/1947.",
+    "en": "The attack began on 7 October 1947."
+   }
+  },
+  {
+   "id": "q24b_09",
+   "topic": "ep24b_khangchien1946",
+   "q": {
+    "vi": "Đông Khê, nơi mở màn chiến dịch Biên giới 1950, nằm trên đường số mấy?",
+    "en": "On which road was Dong Khe, where the 1950 Border Campaign opened?"
+   },
+   "choices": [
+    {
+     "vi": "Đường số 1",
+     "en": "Route 1"
+    },
+    {
+     "vi": "Đường số 7",
+     "en": "Route 7"
+    },
+    {
+     "vi": "Đường số 9",
+     "en": "Route 9"
+    },
+    {
+     "vi": "Đường số 4",
+     "en": "Route 4"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Đường số 4 nối Cao Bằng với Lạng Sơn.",
+    "en": "Route 4 links Cao Bang with Lang Son."
+   }
+  },
+  {
+   "id": "q24b_10",
+   "topic": "ep24b_khangchien1946",
+   "q": {
+    "vi": "Chiến dịch Biên giới 1950 giúp ta điều gì?",
+    "en": "What did the 1950 Border Campaign help us achieve?"
+   },
+   "choices": [
+    {
+     "vi": "Giành thế chủ động và mở thông biên giới",
+     "en": "Gain the initiative and open the border"
+    },
+    {
+     "vi": "Chấm dứt mọi cuộc chiến",
+     "en": "End all fighting"
+    },
+    {
+     "vi": "Xây dựng kinh đô mới",
+     "en": "Build a new capital"
+    },
+    {
+     "vi": "Đúc tiền mới",
+     "en": "Mint new coins"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Đây là bước chuẩn bị cho Điện Biên Phủ năm 1954.",
+    "en": "It prepared the way for Dien Bien Phu in 1954."
+   }
+  },
+  {
+   "id": "q24b_11",
+   "topic": "ep24b_khangchien1946",
+   "q": {
+    "vi": "'Resistance' trong 'war of resistance' gần nghĩa nhất với từ nào?",
+    "en": "Which Vietnamese word is closest to 'resistance' in 'war of resistance'?"
+   },
+   "choices": [
+    {
+     "vi": "Nghỉ ngơi",
+     "en": "Rest"
+    },
+    {
+     "vi": "Buôn bán",
+     "en": "Trade"
+    },
+    {
+     "vi": "Kháng chiến",
+     "en": "Khang chien, fighting back against an invader"
+    },
+    {
+     "vi": "Du lịch",
+     "en": "Travel"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Kháng chiến là đứng lên chống lại kẻ xâm lược.",
+    "en": "Khang chien means standing up against an invader."
+   }
+  }
+ ]
+}

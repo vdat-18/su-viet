@@ -1,0 +1,41 @@
+{
+ "bridge": {
+  "prev": {
+   "vi": "Cuốn Sách Sử mở từ rất xa: từ những công cụ đá ở Núi Đọ, qua văn hóa Hòa Bình, Bắc Sơn, Phùng Nguyên, đến đỉnh cao Đông Sơn với lúa nước và trống đồng.",
+   "en": "The Chronicle Book opens far back in time: from the stone tools at Nui Do, through the Hoa Binh, Bac Son and Phung Nguyen cultures, to the Dong Son peak with its wet rice and bronze drums."
+  },
+  "next": {
+   "vi": "Khảo cổ cho ta đồ vật thật, còn truyền thuyết kể về Lạc Long Quân, Âu Cơ và các vua Hùng. Hai điều đó khác nhau.",
+   "en": "Archaeology gives us real objects, while legend tells of Lac Long Quan, Au Co and the Hung Kings. The two are different."
+  }
+ },
+ "side_objective": {
+  "type": "rescue",
+  "n": 3,
+  "alt": {
+   "type": "no_hurt_target",
+   "pct": 50
+  }
+ },
+ "upgrade_era_group": "founding",
+ "grades": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "note": [
+  "Mode: waves / land / defend (mục tiêu là làng), rule \"none\" (không có rules/none.gd; run.gd _module() trả null khi thiếu file nên an toàn; check_data coi none là trung tính). Không sửa code.",
+  "Thiếu ảnh bg/card là ERROR (không chỉ WARN) trong check_data.py: cần ep00_tiensu_dongson_bg và _card trước khi ship. Ảnh beat b1..b12 thiếu chỉ là WARN. Bản sao kiểm tra dùng file rỗng giả cho bg/card: 0 ERROR cho ep00.",
+  "XUNG ĐỘT VỚI ep01: ep01 b1/b2 vẫn giới thiệu 'Ta là Ông Sử' và 'Cháu là Minh' như lần đầu xuất hiện, và nói 'trang đầu tiên'. Ep00 giờ giới thiệu hai nhân vật trước; điều phối viên nên chỉnh ep01 (b1/b2 và bridge prev của ep01) cho khớp.",
+  "Quiz: đáp án đúng ở nhiều vị trí (answer 0..3) theo khuôn ep12.",
+  "Niên đại cần người duyệt: Núi Đọ 300.000-400.000 năm; Hòa Bình 12.000-10.000; Bắc Sơn 10.000-8.000; Phùng Nguyên 4.000-3.500; Đông Sơn 2.700-2.000 (có sách tính sớm hơn, nhiều sách cho kéo đến đầu Công nguyên); Sa Huỳnh 3.000-2.000.",
+  "Chi tiết cần đối chiếu: răng người tối cổ ở hang Thẩm Khuyên, Thẩm Hai (Lạng Sơn, không ghi niên đại); Madeleine Colani nghiên cứu Hòa Bình từ những năm 1920; Đông Sơn phát hiện năm 1924; trống Ngọc Lũ có ngôi sao nhiều tia (không nêu số tia) và tìm thấy ở Hà Nam (theo ep01); một số trống có hình người giã gạo; Bắc Sơn có đồ gốm; các mục Đồng Đậu, Gò Mun 'nhiều đồ đồng hơn' là cách nói chung.",
+  "Địa danh theo cấp tỉnh cũ (Thanh Hóa, Phú Thọ, Lạng Sơn, Hà Nam, Quảng Ngãi) có thể đổi theo sáp nhập hành chính 2025; cần thống nhất với các bài khác.",
+  "Lớp học: chỉ chắc lớp 6 (Lịch sử 6: Xã hội nguyên thủy, Văn Lang - Âu Lạc); lớp 1-5 là gợi ý theo ep01.",
+  "Có thể thêm places (Núi Đọ, Đông Sơn) và kid_stories nếu muốn; chưa thêm vì chưa chắc tọa độ. maps.json và army_types không cần (terrain.gd có preset tự sinh).",
+  "Ông Sử và Minh là hư cấu; trận giữ mùa gặt (boss 'Hổ dữ (trò chơi)') là hư cấu, vì thời tiền sử không có tài liệu về chiến tranh lớn."
+ ]
+}

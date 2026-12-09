@@ -1,0 +1,888 @@
+{
+ "id": "ep04b_champa",
+ "status": "draft",
+ "era": {
+  "vi": "Vương quốc Champa",
+  "en": "The Kingdom of Champa"
+ },
+ "year": {
+  "vi": "Từ năm 192 đến 1471",
+  "en": "From 192 to 1471"
+ },
+ "title": {
+  "vi": "Champa và người Chăm",
+  "en": "Champa and the Cham People"
+ },
+ "blurb": {
+  "vi": "Từ năm 192, người Chăm lập vương quốc ở miền Trung, xây tháp Mỹ Sơn, Po Nagar và buôn bán đường biển. Champa lúc chiến, lúc hòa với Đại Việt. Người Chăm ngày nay là một phần của các dân tộc Việt Nam.",
+  "en": "From 192 the Cham built a kingdom in central Vietnam, raising towers at My Son and Po Nagar and trading by sea. Champa sometimes fought and sometimes made peace with Dai Viet. Today the Cham are one of Vietnam's peoples."
+ },
+ "objective": {
+  "vi": "Giữ bến cảng buôn bán khỏi toán cướp biển và đánh bại thủ lĩnh chúng!",
+  "en": "Guard the trading harbour from the pirate gang and defeat their leader!"
+ },
+ "art": {
+  "bg": "ep13_lehoan981_bg",
+  "card": "ep04b_champa_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "boss",
+  "modifier": "none",
+  "faction_color": "#2e6f8e",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 1,
+    "heavy": 0
+   },
+   {
+    "light": 4,
+    "archer": 2,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Thủ lĩnh cướp biển (hư cấu)",
+    "en": "Pirate leader (fictional)"
+   },
+   "hp": 500,
+   "escort": {
+    "light": 2,
+    "heavy": 1
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep04b_champa_b1",
+   "who": "ong_su",
+   "text": {
+    "vi": "Năm 40 Hai Bà Trưng đứng lên. Hơn 150 năm sau, ở xa hơn về phía nam, một vương quốc khác ra đời. Đó là Champa, nơi người Chăm sinh sống.",
+    "en": "In 40 the Trung Sisters rose up. More than 150 years later, further south, another kingdom appeared. It was Champa, home of the Cham people."
+   },
+   "unlock": [
+    "c04b_192"
+   ]
+  },
+  {
+   "art": "ep04b_champa_b2",
+   "who": "minh",
+   "text": {
+    "vi": "Người Chăm ở đâu hả ông? Có phải họ ở miền Trung mình không?",
+    "en": "Where do the Cham live, Grandfather? Is it in central Vietnam?"
+   }
+  },
+  {
+   "art": "ep04b_champa_b3",
+   "who": "ong_su",
+   "text": {
+    "vi": "Đúng rồi! Năm 192, Khu Liên lập nước ở vùng Tượng Lâm, sử Trung Hoa gọi là Lâm Ấp. Nhiều người xem đó là khởi đầu của Champa, trải dài dọc dải đất miền Trung.",
+    "en": "Yes! In 192 Khu Lien founded a state in the Tuong Lam area, which Chinese records call Lam Ap. Many see this as the start of Champa, stretching along the central coast."
+   },
+   "unlock": [
+    "c04b_mandala"
+   ]
+  },
+  {
+   "art": "ep04b_champa_b4",
+   "who": "ong_su",
+   "text": {
+    "vi": "Champa gồm nhiều vùng. Có Indrapura và Amaravati ở Quảng Nam, Vijaya ở Bình Định, Kauthara ở Nha Trang, Panduranga ở Phan Rang. Mỗi nơi từng giữ vai trò quan trọng vào những thời khác nhau.",
+    "en": "Champa had several regions: Indrapura and Amaravati in Quang Nam, Vijaya in Binh Dinh, Kauthara at Nha Trang, Panduranga at Phan Rang. Each held an important role in different times."
+   }
+  },
+  {
+   "art": "ep04b_champa_b5",
+   "who": "ong_su",
+   "text": {
+    "vi": "Người Chăm xây những tháp gạch rất đẹp. Mỹ Sơn ở Quảng Nam là một thánh địa nổi tiếng, và tháp Bà Po Nagar ở Nha Trang vẫn còn người đến cúng bái.",
+    "en": "The Cham built beautiful brick towers. My Son in Quang Nam is a famous sanctuary, and the Po Nagar towers at Nha Trang still receive worshippers."
+   },
+   "unlock": [
+    "c04b_myson",
+    "c04b_ponagar",
+    "c04b_culture"
+   ]
+  },
+  {
+   "art": "ep04b_champa_b6",
+   "who": "ong_su",
+   "text": {
+    "vi": "Người ta còn kể bà Po Nagar là nữ thần dạy dân trồng lúa, dệt vải. Đó là truyền thuyết, em hãy xem thẻ truyền thuyết để phân biệt với chuyện có thật.",
+    "en": "People also tell that Po Nagar was a goddess who taught people to farm and weave. That is a legend, so check the legend card to tell it from real history."
+   },
+   "unlock": [
+    "c04b_legend_ponagar"
+   ]
+  },
+  {
+   "art": "ep04b_champa_b7",
+   "who": "dara",
+   "name": {
+    "vi": "Dara",
+    "en": "Dara"
+   },
+   "text": {
+    "vi": "Cháu là Dara, nhà cháu làm nghề buôn ở một bến cảng Chăm. Tàu từ xa chở đến lụa, gốm, còn nhà cháu bán trầm hương và ngà voi.",
+    "en": "I am Dara, and my family are traders at a Cham harbour. Ships come from far away with silk and pottery, and my family sells agarwood and ivory."
+   },
+   "unlock": [
+    "c04b_trade",
+    "c04b_fiction"
+   ]
+  },
+  {
+   "art": "ep04b_champa_b8",
+   "who": "ong_su",
+   "text": {
+    "vi": "Trong trò chơi có toán cướp biển hư cấu đang đe dọa bến cảng. Em hãy giúp Dara giữ bến và đánh bại thủ lĩnh chúng!",
+    "en": "In the game a fictional gang of pirates threatens the harbour. Help Dara guard the harbour and defeat their leader!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep04b_champa_b9",
+   "who": "ong_su",
+   "text": {
+    "vi": "Bến cảng đã yên! Nhờ buôn bán đường biển, Champa giàu có và gặp gỡ nhiều nền văn hóa.",
+    "en": "The harbour is safe! Thanks to trade by sea, Champa grew rich and met many cultures."
+   }
+  },
+  {
+   "art": "ep04b_champa_b10",
+   "who": "ong_su",
+   "text": {
+    "vi": "Đại Việt và Champa lúc đánh nhau, lúc hòa hảo. Năm 1069 vua Lý Thánh Tông đánh Chế Củ. Năm 1306 công chúa Huyền Trân về làm vợ vua Chế Mân.",
+    "en": "Dai Viet and Champa sometimes fought and sometimes made peace. In 1069 King Ly Thanh Tong attacked Che Cu. In 1306 Princess Huyen Tran married King Che Man."
+   },
+   "unlock": [
+    "c04b_1069",
+    "c04b_1306"
+   ]
+  },
+  {
+   "art": "ep04b_champa_b11",
+   "who": "ong_su",
+   "text": {
+    "vi": "Năm 1471 vua Lê Thánh Tông chiếm Vijaya. Từ đó nhiều người Chăm sống chung với người Việt, và phần đất phía nam của Champa còn tồn tại thêm nhiều thế kỷ.",
+    "en": "In 1471 King Le Thanh Tong took Vijaya. After that many Cham lived alongside the Viet, and Champa's southern lands lasted for centuries more."
+   },
+   "unlock": [
+    "c04b_1471"
+   ]
+  },
+  {
+   "art": "ep04b_champa_b12",
+   "who": "ong_su",
+   "text": {
+    "vi": "Người Chăm là một phần của đại gia đình các dân tộc Việt Nam. Họ vẫn giữ lễ hội, nghề gốm, nghề dệt và tháp cổ của tổ tiên.",
+    "en": "The Cham are part of Vietnam's family of peoples. They still keep their festivals, pottery, weaving and the old towers of their ancestors."
+   },
+   "unlock": [
+    "c04b_today"
+   ]
+  },
+  {
+   "art": "ep04b_champa_b13",
+   "who": "ong_su",
+   "text": {
+    "vi": "Câu chuyện Champa còn tiếp suốt nhiều thế kỷ, ta sẽ gặp lại. Giờ ta lùi về đồng bằng sông Cửu Long để gặp vương quốc Phù Nam và nền văn hóa Óc Eo.",
+    "en": "The story of Champa goes on for many centuries, and we will meet it again. Now let us step back to the Mekong Delta to meet the kingdom of Funan and the Oc Eo culture."
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Năm 192 Khu Liên lập nước Lâm Ấp, thường được xem là khởi đầu của Champa.",
+   "en": "In 192 Khu Lien founded Lam Ap, usually seen as the start of Champa."
+  },
+  {
+   "vi": "Champa gồm nhiều vùng như Indrapura, Vijaya, Kauthara, Panduranga; nổi tiếng với tháp Chăm và buôn bán đường biển.",
+   "en": "Champa had many regions such as Indrapura, Vijaya, Kauthara and Panduranga, and was known for Cham towers and sea trade."
+  },
+  {
+   "vi": "Champa và Đại Việt khi chiến khi hòa: 1069, 1306, 1471.",
+   "en": "Champa and Dai Viet fought and made peace by turns: 1069, 1306, 1471."
+  },
+  {
+   "vi": "Dara và cướp biển là hư cấu; bà Po Nagar là truyền thuyết. Người Chăm ngày nay là một dân tộc của Việt Nam.",
+   "en": "Dara and the pirates are fiction; Po Nagar is a legend. The Cham today are one of Vietnam's peoples."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Giữ đội hình gần nhau để bảo vệ bến cảng.",
+   "en": "Keep your formation close to protect the harbour."
+  },
+  {
+   "vi": "Cung thủ địch bắn từ xa, hãy hạ chúng trước.",
+   "en": "Enemy archers shoot from afar, so take them down first."
+  },
+  {
+   "vi": "Lính nặng chậm nhưng khỏe, đừng để chúng bao vây.",
+   "en": "Heavy troops are slow but strong; do not let them surround you."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "dara",
+    "name": {
+     "vi": "Dara",
+     "en": "Dara"
+    },
+    "text": {
+     "vi": "Có thuyền lạ cập bến! Chuẩn bị nào!",
+     "en": "Strange boats are landing! Get ready!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "Ong Su"
+    },
+    "text": {
+     "vi": "Thủ lĩnh toán cướp biển hư cấu bước lên bến.",
+     "en": "The leader of the fictional pirate gang steps onto the quay."
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "dara",
+    "name": {
+     "vi": "Dara",
+     "en": "Dara"
+    },
+    "text": {
+     "vi": "Hắn yếu rồi! Cố lên!",
+     "en": "He is weakening! Keep going!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "Ong Su"
+    },
+    "text": {
+     "vi": "Bến cảng đã an toàn! Buôn bán lại tấp nập.",
+     "en": "The harbour is safe! Trade bustles again."
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Thủ lĩnh cướp biển đã bị đánh bại (trong game).",
+    "en": "The pirate leader has been defeated (in the game)."
+   },
+   "codex": "c04b_trade"
+  }
+ },
+ "codex": [
+  {
+   "id": "c04b_192",
+   "kind": "true",
+   "title": {
+    "vi": "Năm 192: Lâm Ấp",
+    "en": "The year 192: Lam Ap"
+   },
+   "body": {
+    "vi": "Năm 192, ở vùng Tượng Lâm thuộc quận Nhật Nam của nhà Hán, một người tên Khu Liên nổi dậy và lập nước riêng. Sử Trung Hoa gọi nước ấy là Lâm Ấp. Đây thường được xem là khởi đầu của vương quốc Champa.",
+    "en": "In 192, in the Tuong Lam area of the Han commandery of Nhat Nam, a man named Khu Lien rose up and founded a state of his own. Chinese records call it Lam Ap. This is usually seen as the beginning of the Champa kingdom."
+   },
+   "source": "Wikipedia vi: Chăm Pa; Wikipedia en: Champa; Đại Việt sử ký toàn thư (qua nguồn thứ cấp)",
+   "vocab": [
+    {
+     "en": "to rise up",
+     "vi": "nổi dậy"
+    },
+    {
+     "en": "commandery",
+     "vi": "quận (thời Hán)"
+    }
+   ]
+  },
+  {
+   "id": "c04b_mandala",
+   "kind": "true",
+   "title": {
+    "vi": "Các trung tâm của Champa",
+    "en": "The centres of Champa"
+   },
+   "body": {
+    "vi": "Champa không phải một khối thống nhất chặt chẽ mà gồm nhiều vùng, mỗi vùng có trung tâm riêng: Indrapura và Amaravati ở Quảng Nam, Vijaya ở Bình Định, Kauthara quanh Nha Trang, Panduranga quanh Phan Rang. Vị thế của từng vùng thay đổi theo thời gian.",
+    "en": "Champa was not one tightly joined block but several regions, each with its own centre: Indrapura and Amaravati in Quang Nam, Vijaya in Binh Dinh, Kauthara around Nha Trang, Panduranga around Phan Rang. The standing of each region changed over time."
+   },
+   "source": "Wikipedia vi: Chăm Pa; Wikipedia en: Champa",
+   "vocab": [
+    {
+     "en": "region",
+     "vi": "vùng"
+    },
+    {
+     "en": "centre",
+     "vi": "trung tâm"
+    }
+   ]
+  },
+  {
+   "id": "c04b_myson",
+   "kind": "true",
+   "title": {
+    "vi": "Thánh địa Mỹ Sơn",
+    "en": "My Son Sanctuary"
+   },
+   "body": {
+    "vi": "Mỹ Sơn ở Quảng Nam là quần thể đền tháp Chăm, thờ các vị thần Hindu giáo và các vua được tôn kính. Các công trình được xây qua nhiều thế kỷ, khoảng từ thế kỷ 4 đến thế kỷ 13. UNESCO công nhận Mỹ Sơn là Di sản thế giới năm 1999.",
+    "en": "My Son in Quang Nam is a group of Cham temple towers, serving Hindu gods and honoured kings. The buildings rose over many centuries, roughly from the 4th to the 13th century. UNESCO named My Son a World Heritage Site in 1999."
+   },
+   "source": "UNESCO: My Son Sanctuary; Wikipedia vi: Thánh địa Mỹ Sơn",
+   "vocab": [
+    {
+     "en": "sanctuary",
+     "vi": "thánh địa"
+    },
+    {
+     "en": "World Heritage",
+     "vi": "Di sản thế giới"
+    }
+   ]
+  },
+  {
+   "id": "c04b_ponagar",
+   "kind": "true",
+   "title": {
+    "vi": "Tháp Bà Po Nagar",
+    "en": "The Po Nagar towers"
+   },
+   "body": {
+    "vi": "Po Nagar ở Nha Trang là cụm tháp gạch Chăm thờ nữ thần Yan Po Nagar, mẹ xứ sở. Các tháp được xây qua nhiều thời kỳ, khoảng từ thế kỷ 8 trở đi. Cho đến nay người Chăm và cả người Việt vẫn đến cúng bái ở đây.",
+    "en": "Po Nagar in Nha Trang is a group of Cham brick towers for the goddess Yan Po Nagar, mother of the land. The towers were built over many periods, from about the 8th century onward. Today both Cham and Viet people still come to worship there."
+   },
+   "source": "Wikipedia vi: Tháp Bà Ponagar; Wikipedia en: Po Nagar",
+   "vocab": [
+    {
+     "en": "goddess",
+     "vi": "nữ thần"
+    },
+    {
+     "en": "brick",
+     "vi": "gạch"
+    }
+   ]
+  },
+  {
+   "id": "c04b_culture",
+   "kind": "true",
+   "title": {
+    "vi": "Văn hóa Chăm",
+    "en": "Cham culture"
+   },
+   "body": {
+    "vi": "Người Chăm nói một ngôn ngữ thuộc nhóm Nam Đảo, từng khắc bia ký bằng chữ Phạn và chữ Chăm cổ. Họ nổi tiếng với tháp gạch, tượng đá sa thạch, múa và nhạc, gốm và dệt. Tôn giáo lúc đầu chịu ảnh hưởng Ấn Độ giáo và Phật giáo, về sau nhiều người Chăm theo Hồi giáo.",
+    "en": "The Cham speak a language of the Austronesian family and carved inscriptions in Sanskrit and Old Cham. They are known for brick towers, sandstone sculpture, dance and music, pottery and weaving. Their religion was first shaped by Hinduism and Buddhism; later many Cham followed Islam."
+   },
+   "source": "Wikipedia vi: Chăm Pa; Wikipedia en: Champa",
+   "vocab": [
+    {
+     "en": "inscription",
+     "vi": "bia ký"
+    },
+    {
+     "en": "sandstone",
+     "vi": "đá sa thạch"
+    }
+   ]
+  },
+  {
+   "id": "c04b_trade",
+   "kind": "true",
+   "title": {
+    "vi": "Thương mại đường biển",
+    "en": "Trade by sea"
+   },
+   "body": {
+    "vi": "Bờ biển Champa nằm trên đường buôn bán giữa Trung Hoa, Đông Nam Á và Ấn Độ. Các cảng của người Chăm đón tàu buôn và bán các sản vật như trầm hương, ngà voi, gỗ quý. Buôn bán giúp Champa giàu có và tiếp xúc với nhiều nền văn hóa.",
+    "en": "The Champa coast lay on the trade route between China, Southeast Asia and India. Cham ports welcomed merchant ships and sold goods such as agarwood, ivory and fine timber. Trade made Champa wealthy and brought it into contact with many cultures."
+   },
+   "source": "Wikipedia vi: Chăm Pa; Wikipedia en: Champa",
+   "vocab": [
+    {
+     "en": "agarwood",
+     "vi": "trầm hương"
+    },
+    {
+     "en": "port",
+     "vi": "cảng"
+    }
+   ]
+  },
+  {
+   "id": "c04b_1069",
+   "kind": "true",
+   "title": {
+    "vi": "Năm 1069",
+    "en": "The year 1069"
+   },
+   "body": {
+    "vi": "Đại Việt và Champa có lúc đánh nhau, có lúc giao hảo. Năm 1069 vua Lý Thánh Tông đem quân đánh Champa và bắt được vua Chăm là Chế Củ. Sau đó Chế Củ dâng ba châu Địa Lý, Ma Linh, Bố Chính ở vùng Quảng Bình, Quảng Trị ngày nay.",
+    "en": "Dai Viet and Champa sometimes fought and sometimes kept friendly ties. In 1069 King Ly Thanh Tong led an army against Champa and captured the Cham king Che Cu. Che Cu then gave up three districts, Dia Ly, Ma Linh and Bo Chinh, in today's Quang Binh and Quang Tri area."
+   },
+   "source": "Đại Việt sử ký toàn thư (qua nguồn thứ cấp); Wikipedia vi: Lý Thánh Tông",
+   "vocab": [
+    {
+     "en": "district",
+     "vi": "châu"
+    },
+    {
+     "en": "to capture",
+     "vi": "bắt giữ"
+    }
+   ]
+  },
+  {
+   "id": "c04b_1306",
+   "kind": "true",
+   "title": {
+    "vi": "Năm 1306: Huyền Trân công chúa",
+    "en": "The year 1306: Princess Huyen Tran"
+   },
+   "body": {
+    "vi": "Năm 1306, công chúa Huyền Trân của nhà Trần được gả cho vua Chăm là Chế Mân. Chế Mân dâng hai châu Ô và Lý làm sính lễ. Về sau vùng này được đổi tên và nay thuộc Huế và Quảng Trị. Đây là một ví dụ về hòa hiếu giữa hai nước.",
+    "en": "In 1306 Princess Huyen Tran of the Tran family was married to the Cham king Che Man. Che Man gave the districts of O and Ly as a wedding gift. The area was later renamed and now lies in Hue and Quang Tri. It is an example of friendship between the two countries."
+   },
+   "source": "Wikipedia vi: Huyền Trân; Đại Việt sử ký toàn thư (qua nguồn thứ cấp)",
+   "vocab": [
+    {
+     "en": "princess",
+     "vi": "công chúa"
+    },
+    {
+     "en": "marriage",
+     "vi": "hôn nhân"
+    }
+   ]
+  },
+  {
+   "id": "c04b_1471",
+   "kind": "true",
+   "title": {
+    "vi": "Năm 1471: Vijaya",
+    "en": "The year 1471: Vijaya"
+   },
+   "body": {
+    "vi": "Năm 1471 vua Lê Thánh Tông đem quân chiếm Vijaya, kinh đô Champa lúc đó ở Bình Định, và bắt vua Chăm là Trà Toàn. Vùng đất này được đặt thành đạo thừa tuyên Quảng Nam. Phần đất phía nam của người Chăm còn tồn tại thêm một thời gian dài nữa.",
+    "en": "In 1471 King Le Thanh Tong led an army that took Vijaya, then the Cham capital in Binh Dinh, and captured the Cham king Tra Toan. The area was made the province of Quang Nam. The Cham lands further south lasted for a long time after that."
+   },
+   "source": "Wikipedia vi: Lê Thánh Tông; Wikipedia en: Champa; Đại Việt sử ký toàn thư (qua nguồn thứ cấp)",
+   "vocab": [
+    {
+     "en": "capital",
+     "vi": "kinh đô"
+    },
+    {
+     "en": "province",
+     "vi": "tỉnh, đạo"
+    }
+   ]
+  },
+  {
+   "id": "c04b_today",
+   "kind": "true",
+   "title": {
+    "vi": "Người Chăm ngày nay",
+    "en": "The Cham today"
+   },
+   "body": {
+    "vi": "Người Chăm là một trong 54 dân tộc của Việt Nam, hiện có hơn 170 nghìn người, sống nhiều ở Ninh Thuận, Bình Thuận, An Giang và Thành phố Hồ Chí Minh. Họ giữ gìn lễ hội Ka-tê, nghề gốm Bàu Trúc, nghề dệt và các đền tháp của tổ tiên.",
+    "en": "The Cham are one of Vietnam's 54 ethnic groups, with over 170 thousand people today, living mostly in Ninh Thuan, Binh Thuan, An Giang and Ho Chi Minh City. They keep the Kate festival, Bau Truc pottery, weaving and the temple towers of their ancestors."
+   },
+   "source": "Tổng cục Thống kê: Tổng điều tra dân số 2019; Wikipedia vi: Người Chăm",
+   "vocab": [
+    {
+     "en": "ethnic group",
+     "vi": "dân tộc"
+    },
+    {
+     "en": "ancestor",
+     "vi": "tổ tiên"
+    }
+   ]
+  },
+  {
+   "id": "c04b_legend_ponagar",
+   "kind": "legend",
+   "title": {
+    "vi": "Truyền thuyết bà Po Nagar",
+    "en": "The legend of Po Nagar"
+   },
+   "body": {
+    "vi": "Truyền thuyết kể rằng Po Nagar là nữ thần xuất hiện từ biển hoặc từ mây, dạy dân trồng lúa và dệt vải. Người Việt gọi bà là Thiên Y A Na. Đây là truyền thuyết và tín ngưỡng, không phải sự kiện lịch sử có ngày tháng.",
+    "en": "Legend says Po Nagar was a goddess who appeared from the sea or the clouds and taught people to grow rice and weave cloth. The Viet call her Thien Y A Na. It is a legend and a belief, not a historical event with a date."
+   },
+   "source": "Wikipedia vi: Tháp Bà Ponagar; truyền thuyết dân gian qua nguồn thứ cấp",
+   "vocab": [
+    {
+     "en": "legend",
+     "vi": "truyền thuyết"
+    },
+    {
+     "en": "belief",
+     "vi": "tín ngưỡng"
+    }
+   ]
+  },
+  {
+   "id": "c04b_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Dara và cuộc giữ bến",
+    "en": "Dara and the harbour fight"
+   },
+   "body": {
+    "vi": "Dara là nhân vật do trò chơi tạo ra. Toán cướp biển và trận giữ bến cũng là hư cấu, không phải kẻ thù có thật nào và càng không phải một dân tộc nào. Các vua, năm tháng và địa danh trong bài là thật.",
+    "en": "Dara is a character created by the game. The pirates and the harbour fight are fiction as well, not any real enemy and certainly not any people. The kings, years and places in this episode are real."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "harbour",
+     "vi": "bến cảng"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q04b_01",
+   "topic": "ep04b_champa",
+   "q": {
+    "vi": "Năm 192 ai lập nước Lâm Ấp, thường xem là khởi đầu của Champa?",
+    "en": "Who founded Lam Ap in 192, usually seen as the start of Champa?"
+   },
+   "choices": [
+    {
+     "vi": "Khu Liên",
+     "en": "Khu Lien"
+    },
+    {
+     "vi": "Lý Bí",
+     "en": "Ly Bi"
+    },
+    {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    },
+    {
+     "vi": "Trần Hưng Đạo",
+     "en": "Tran Hung Dao"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Khu Liên nổi dậy ở vùng Tượng Lâm.",
+    "en": "Khu Lien rose up in the Tuong Lam area."
+   }
+  },
+  {
+   "id": "q04b_02",
+   "topic": "ep04b_champa",
+   "q": {
+    "vi": "Người Chăm sống chủ yếu ở vùng nào của nước ta thời xưa?",
+    "en": "Where did the Cham mainly live in ancient times?"
+   },
+   "choices": [
+    {
+     "vi": "Dọc miền Trung",
+     "en": "Along the central coast"
+    },
+    {
+     "vi": "Vùng núi phía Bắc",
+     "en": "The northern mountains"
+    },
+    {
+     "vi": "Châu thổ sông Hồng",
+     "en": "The Red River delta"
+    },
+    {
+     "vi": "Đảo Phú Quốc",
+     "en": "Phu Quoc Island"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Các trung tâm Champa nằm dọc bờ biển miền Trung.",
+    "en": "Champa's centres lay along the central coast."
+   }
+  },
+  {
+   "id": "q04b_03",
+   "topic": "ep04b_champa",
+   "q": {
+    "vi": "Thánh địa Mỹ Sơn thuộc tỉnh nào ngày nay?",
+    "en": "Which province is the My Son Sanctuary in today?"
+   },
+   "choices": [
+    {
+     "vi": "Quảng Nam",
+     "en": "Quang Nam"
+    },
+    {
+     "vi": "Ninh Bình",
+     "en": "Ninh Binh"
+    },
+    {
+     "vi": "Cà Mau",
+     "en": "Ca Mau"
+    },
+    {
+     "vi": "Lạng Sơn",
+     "en": "Lang Son"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Mỹ Sơn là Di sản thế giới từ năm 1999.",
+    "en": "My Son has been a World Heritage Site since 1999."
+   }
+  },
+  {
+   "id": "q04b_04",
+   "topic": "ep04b_champa",
+   "q": {
+    "vi": "Tháp Bà Po Nagar ở thành phố nào?",
+    "en": "In which city are the Po Nagar towers?"
+   },
+   "choices": [
+    {
+     "vi": "Nha Trang",
+     "en": "Nha Trang"
+    },
+    {
+     "vi": "Hải Phòng",
+     "en": "Hai Phong"
+    },
+    {
+     "vi": "Cần Thơ",
+     "en": "Can Tho"
+    },
+    {
+     "vi": "Đà Lạt",
+     "en": "Da Lat"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Tháp thờ nữ thần Yan Po Nagar.",
+    "en": "The towers honour the goddess Yan Po Nagar."
+   }
+  },
+  {
+   "id": "q04b_05",
+   "topic": "ep04b_champa",
+   "q": {
+    "vi": "Champa giàu có nhờ điều gì?",
+    "en": "What made Champa rich?"
+   },
+   "choices": [
+    {
+     "vi": "Buôn bán đường biển",
+     "en": "Trade by sea"
+    },
+    {
+     "vi": "Khai mỏ vàng ở Bắc Cực",
+     "en": "Mining gold at the North Pole"
+    },
+    {
+     "vi": "Chỉ trồng lúa mì",
+     "en": "Growing only wheat"
+    },
+    {
+     "vi": "Bán đồ điện tử",
+     "en": "Selling electronics"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Cảng Chăm nằm trên tuyến buôn bán lớn.",
+    "en": "Cham ports lay on a major trade route."
+   }
+  },
+  {
+   "id": "q04b_06",
+   "topic": "ep04b_champa",
+   "q": {
+    "vi": "Năm 1306, ai được gả cho vua Chế Mân của Champa?",
+    "en": "In 1306, who was married to Che Man, king of Champa?"
+   },
+   "choices": [
+    {
+     "vi": "Công chúa Huyền Trân",
+     "en": "Princess Huyen Tran"
+    },
+    {
+     "vi": "Bà Triệu",
+     "en": "Lady Trieu"
+    },
+    {
+     "vi": "Hai Bà Trưng",
+     "en": "The Trung Sisters"
+    },
+    {
+     "vi": "Công chúa Quỳnh Nga",
+     "en": "Princess Quynh Nga"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Chế Mân dâng hai châu Ô và Lý làm sính lễ.",
+    "en": "Che Man gave the districts of O and Ly as a wedding gift."
+   }
+  },
+  {
+   "id": "q04b_07",
+   "topic": "ep04b_champa",
+   "q": {
+    "vi": "Năm 1471, vua Lê Thánh Tông chiếm kinh đô nào của Champa?",
+    "en": "In 1471, which Champa capital did King Le Thanh Tong take?"
+   },
+   "choices": [
+    {
+     "vi": "Vijaya",
+     "en": "Vijaya"
+    },
+    {
+     "vi": "Hoa Lư",
+     "en": "Hoa Lu"
+    },
+    {
+     "vi": "Cổ Loa",
+     "en": "Co Loa"
+    },
+    {
+     "vi": "Thăng Long",
+     "en": "Thang Long"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Vijaya khi đó ở Bình Định.",
+    "en": "Vijaya was then in Binh Dinh."
+   }
+  },
+  {
+   "id": "q04b_08",
+   "topic": "ep04b_champa",
+   "q": {
+    "vi": "Câu chuyện nào dưới đây là truyền thuyết?",
+    "en": "Which story below is a legend?"
+   },
+   "choices": [
+    {
+     "vi": "Bà Po Nagar từ biển đến, dạy dân trồng lúa",
+     "en": "Po Nagar came from the sea and taught people to farm"
+    },
+    {
+     "vi": "Năm 1069 vua Lý Thánh Tông đánh Champa",
+     "en": "In 1069 King Ly Thanh Tong attacked Champa"
+    },
+    {
+     "vi": "Năm 1306 công chúa Huyền Trân gả cho Chế Mân",
+     "en": "In 1306 Princess Huyen Tran married Che Man"
+    },
+    {
+     "vi": "Năm 1471 Vijaya bị chiếm",
+     "en": "In 1471 Vijaya was taken"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Ba chuyện còn lại có ghi trong sử sách.",
+    "en": "The other three are recorded in the chronicles."
+   }
+  },
+  {
+   "id": "q04b_09",
+   "topic": "ep04b_champa",
+   "q": {
+    "vi": "Người Chăm ngày nay là gì đối với Việt Nam?",
+    "en": "What are the Cham today within Vietnam?"
+   },
+   "choices": [
+    {
+     "vi": "Một trong 54 dân tộc",
+     "en": "One of the 54 ethnic groups"
+    },
+    {
+     "vi": "Người nước ngoài mới đến",
+     "en": "Newly arrived foreigners"
+    },
+    {
+     "vi": "Không còn ai",
+     "en": "None remain"
+    },
+    {
+     "vi": "Chỉ có trong truyện cổ",
+     "en": "Only found in old tales"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Người Chăm sống nhiều ở Ninh Thuận, Bình Thuận, An Giang.",
+    "en": "Many Cham live in Ninh Thuan, Binh Thuan and An Giang."
+   }
+  },
+  {
+   "id": "q04b_10",
+   "topic": "ep04b_champa",
+   "q": {
+    "vi": "Lễ hội nào là của người Chăm?",
+    "en": "Which festival belongs to the Cham?"
+   },
+   "choices": [
+    {
+     "vi": "Ka-tê",
+     "en": "Kate"
+    },
+    {
+     "vi": "Hội Gióng",
+     "en": "Giong Festival"
+    },
+    {
+     "vi": "Hội Lim",
+     "en": "Lim Festival"
+    },
+    {
+     "vi": "Tết Trung thu",
+     "en": "Mid-Autumn Festival"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Ka-tê tổ chức ở các đền tháp Chăm.",
+    "en": "Kate is held at Cham temple towers."
+   }
+  }
+ ]
+}

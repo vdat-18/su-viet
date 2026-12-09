@@ -1,0 +1,787 @@
+{
+ "id": "ep23a_yenthe",
+ "status": "draft",
+ "era": {
+  "vi": "Thời Nguyễn và Pháp thuộc",
+  "en": "The Nguyen Dynasty and French Rule"
+ },
+ "year": {
+  "vi": "Khoảng 1884 – 1913",
+  "en": "c. 1884 - 1913"
+ },
+ "title": {
+  "vi": "Khởi nghĩa Yên Thế",
+  "en": "The Yen The Uprising"
+ },
+ "blurb": {
+  "vi": "Nông dân vùng trung du Bắc Giang đứng lên chống Pháp, do Đề Nắm rồi Đề Thám (Hoàng Hoa Thám) lãnh đạo. Cuộc khởi nghĩa kéo dài khoảng 30 năm, với lối đánh du kích trên đồi rừng.",
+  "en": "Farmers of the Bac Giang midlands rose against the French, led first by De Nam and then by De Tham (Hoang Hoa Tham). The uprising lasted about 30 years, fought as guerrilla war in hills and woods."
+ },
+ "objective": {
+  "vi": "Giữ căn cứ trên đồi và đánh lui toán lính càn quét!",
+  "en": "Hold the hill base and beat back the sweeping troops!"
+ },
+ "art": {
+  "bg": "ep05_batrieu_bg",
+  "card": "ep23a_yenthe_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "boss",
+  "modifier": "none",
+  "faction_color": "#3f5a7a",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 1,
+    "heavy": 0
+   },
+   {
+    "light": 4,
+    "archer": 2,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Chỉ huy toán càn quét (trong game)",
+    "en": "Commander of the sweep (in the game)"
+   },
+   "hp": 600,
+   "escort": {
+    "light": 2,
+    "heavy": 1
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep23a_yenthe_b1",
+   "who": "ong_su",
+   "text": {
+    "vi": "Yên Thế là vùng đồi rừng ở trung du Bắc Giang. Nhiều nông dân nghèo từ các nơi đến đây khai hoang, làm ruộng. Khi quân Pháp chiếm đất, cướp ruộng và đánh thuế nặng, họ đứng lên tự vệ.",
+    "en": "Yen The is a hilly, wooded land in the Bac Giang midlands. Many poor farmers came from other places to clear land and grow crops. When the French seized land, took fields and taxed heavily, the farmers rose up to defend themselves."
+   },
+   "unlock": [
+    "c23a_background"
+   ]
+  },
+  {
+   "art": "ep23a_yenthe_b2",
+   "who": "ong_su",
+   "text": {
+    "vi": "Khoảng năm 1884, cuộc khởi nghĩa bắt đầu. Giai đoạn đầu có nhiều toán nghĩa quân, trong đó nổi lên Đề Nắm. Ông bị kẻ gian giết hại năm 1892.",
+    "en": "Around 1884 the uprising began. At first there were several bands, and De Nam became prominent among their leaders. He was killed by traitors in 1892."
+   },
+   "unlock": [
+    "c23a_denam"
+   ]
+  },
+  {
+   "art": "ep23a_yenthe_b3",
+   "who": "ong_su",
+   "text": {
+    "vi": "Sau đó Hoàng Hoa Thám, thường gọi là Đề Thám, trở thành thủ lĩnh nổi tiếng nhất. Nghĩa quân lấy đồi rừng làm nơi ẩn náu và chống trả.",
+    "en": "After that Hoang Hoa Tham, usually called De Tham, became the best-known leader. The fighters used the hills and woods to hide and to resist."
+   },
+   "unlock": [
+    "c23a_detham"
+   ]
+  },
+  {
+   "art": "ep23a_yenthe_b4",
+   "who": "man_nongdan",
+   "name": {
+    "vi": "Mận",
+    "en": "Man"
+   },
+   "text": {
+    "vi": "Cháu là Mận, con nhà nông ở Yên Thế. Cháu biết lối tắt qua đồi và rừng. Cháu xin dẫn em đi!",
+    "en": "I am Man, a farmer's child from Yen The. I know the shortcuts through the hills and woods. Let me guide you!"
+   },
+   "unlock": [
+    "c23a_fiction"
+   ]
+  },
+  {
+   "art": "ep23a_yenthe_b5",
+   "who": "ong_su",
+   "text": {
+    "vi": "Nghĩa quân không đánh dàn trận lớn. Họ đánh du kích: lúc ẩn lúc hiện, bám đồi rừng, đắp công sự, đào hào. Nhờ vậy lực lượng nhỏ cầm cự được rất lâu.",
+    "en": "The fighters did not fight big set battles. They used guerrilla tactics: appearing and vanishing, holding hills and woods, building defences and digging ditches. This let a small force hold out for a very long time."
+   },
+   "unlock": [
+    "c23a_dacdiem"
+   ]
+  },
+  {
+   "art": "ep23a_yenthe_b6",
+   "who": "ong_su",
+   "text": {
+    "vi": "Đến lượt em! Hãy giữ căn cứ trên đồi và đánh lui toán lính càn quét. Trận này là trò chơi đơn giản hóa, không phải một trận có thật.",
+    "en": "Your turn! Hold the hill base and beat back the sweeping troops. This battle is a simplified game, not a real battle."
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep23a_yenthe_b7",
+   "who": "ong_su",
+   "text": {
+    "vi": "Năm 1894, hai bên giảng hòa tạm thời. Sau đó đánh lại, và đến năm 1897 hòa hoãn lần hai. Từ đó đến 1908, Đề Thám giữ vùng đất của mình, khai hoang, trồng trọt, lập đồn điền và căn cứ như Phồn Xương, nhưng vẫn lo giữ lực lượng.",
+    "en": "In 1894 the two sides made a temporary peace. Fighting resumed, and in 1897 came a second truce. Until 1908 De Tham held his own land, cleared fields, farmed and set up estates and bases such as Phon Xuong, while still keeping his force ready."
+   },
+   "unlock": [
+    "c23a_hoahoan",
+    "c23a_phonxuong"
+   ]
+  },
+  {
+   "art": "ep23a_yenthe_b8",
+   "who": "ong_su",
+   "text": {
+    "vi": "Theo nhiều sách, năm 1906 nhà yêu nước Phan Bội Châu lên Yên Thế gặp Đề Thám. Hai bên trao đổi, tìm cách giúp nhau.",
+    "en": "Many books say that in 1906 the patriot Phan Boi Chau visited De Tham in Yen The. They talked and looked for ways to help each other."
+   }
+  },
+  {
+   "art": "ep23a_yenthe_b9",
+   "who": "ong_su",
+   "text": {
+    "vi": "Tháng 6 năm 1908, binh lính Pháp ở Hà Nội bị đầu độc. Pháp nghi có liên quan đến Yên Thế và lấy đó làm cớ mở những chiến dịch càn quét lớn.",
+    "en": "In June 1908 French soldiers in Hanoi were poisoned. The French suspected a link to Yen The and used it as a reason to launch large sweeping campaigns."
+   },
+   "unlock": [
+    "c23a_1908"
+   ]
+  },
+  {
+   "art": "ep23a_yenthe_b10",
+   "who": "ong_su",
+   "text": {
+    "vi": "Nghĩa quân bị bao vây, lực lượng yếu dần. Tháng 2 năm 1913, Đề Thám bị kẻ phản bội giết hại. Khởi nghĩa Yên Thế kết thúc.",
+    "en": "The fighters were encircled and grew weaker. In February 1913 De Tham was killed by traitors. The Yen The uprising came to an end."
+   },
+   "unlock": [
+    "c23a_1913"
+   ]
+  },
+  {
+   "art": "ep23a_yenthe_b11",
+   "who": "ong_su",
+   "text": {
+    "vi": "Đây là cuộc khởi nghĩa nông dân dài nhất thời đó. Nhưng chỉ dựa vào một vùng nhỏ và lực lượng nông dân nên khó thắng. Em hãy xem thẻ ý nghĩa nhé!",
+    "en": "It was the longest peasant uprising of its time. But resting on one small region and on farmers alone, it could hardly win. Check the card on its meaning!"
+   },
+   "unlock": [
+    "c23a_significance",
+    "c23a_legend_giaithoai"
+   ]
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Khởi nghĩa Yên Thế (khoảng 1884 – 1913) là cuộc đấu tranh của nông dân vùng trung du Bắc Giang chống Pháp.",
+   "en": "The Yen The uprising (c. 1884 - 1913) was a struggle by farmers of the Bac Giang midlands against the French."
+  },
+  {
+   "vi": "Đề Nắm lãnh đạo giai đoạn đầu; Đề Thám (Hoàng Hoa Thám) trở thành thủ lĩnh nổi tiếng nhất.",
+   "en": "De Nam led the early period; De Tham (Hoang Hoa Tham) became the best-known leader."
+  },
+  {
+   "vi": "Nghĩa quân đánh du kích, có hai lần hòa hoãn (1894, 1897); năm 1908 Pháp mở càn lớn sau vụ đầu độc ở Hà Nội.",
+   "en": "The fighters used guerrilla war, with two truces (1894, 1897); in 1908 the French launched big sweeps after the poisoning in Hanoi."
+  },
+  {
+   "vi": "Đề Thám bị giết hại năm 1913. Nhân vật Mận và trận đánh trong game là hư cấu hoặc đơn giản hóa.",
+   "en": "De Tham was killed in 1913. The character Man and the battle in the game are fiction or simplified."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Giữ đội hình gần căn cứ, đừng đuổi theo địch quá xa.",
+   "en": "Stay near the base and do not chase enemies too far."
+  },
+  {
+   "vi": "Cung thủ địch bắn đau. Hạ chúng trước.",
+   "en": "Enemy archers hurt a lot. Take them out first."
+  },
+  {
+   "vi": "Lính nặng chậm nhưng chắc. Đừng để chúng vây em.",
+   "en": "Heavy troops are slow but tough. Do not let them surround you."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "man_nongdan",
+    "name": {
+     "vi": "Mận",
+     "en": "Man"
+    },
+    "text": {
+     "vi": "Có tiếng chân ngoài đồi! Chuẩn bị nào!",
+     "en": "Footsteps on the hill! Get ready!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Historian"
+    },
+    "text": {
+     "vi": "Chỉ huy toán càn quét tiến lên chặn đường.",
+     "en": "The commander of the sweeping troops steps forward."
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "man_nongdan",
+    "name": {
+     "vi": "Mận",
+     "en": "Man"
+    },
+    "text": {
+     "vi": "Hắn núng rồi! Đừng dừng lại!",
+     "en": "He is wavering! Do not stop!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Historian"
+    },
+    "text": {
+     "vi": "Căn cứ vẫn giữ được! Nhưng ngoài đời thật, cuộc đấu tranh còn dài và khó hơn nhiều.",
+     "en": "The base holds! But in real life the struggle was much longer and harder."
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Toán càn quét đã bị đánh lui (trong game).",
+    "en": "The sweeping troops have been beaten back (in the game)."
+   },
+   "codex": "c23a_dacdiem"
+  }
+ },
+ "codex": [
+  {
+   "id": "c23a_background",
+   "kind": "true",
+   "title": {
+    "vi": "Vùng Yên Thế",
+    "en": "The Yen The region"
+   },
+   "body": {
+    "vi": "Yên Thế thuộc trung du Bắc Giang, có nhiều đồi rừng. Nhiều nông dân nghèo đến đây khai hoang. Khi Pháp chiếm đất và đánh thuế nặng, họ đứng lên đấu tranh. Cuộc khởi nghĩa thường được tính từ khoảng năm 1884 đến 1913.",
+    "en": "Yen The lies in the Bac Giang midlands, with many wooded hills. Many poor farmers came to clear land there. When the French took land and taxed heavily, they rose up. The uprising is usually dated from about 1884 to 1913."
+   },
+   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; SGK Lịch sử lớp 8 (bài về phong trào chống Pháp cuối thế kỷ XIX)",
+   "vocab": [
+    {
+     "en": "to clear land",
+     "vi": "khai hoang"
+    },
+    {
+     "en": "farmer",
+     "vi": "nông dân"
+    }
+   ]
+  },
+  {
+   "id": "c23a_denam",
+   "kind": "true",
+   "title": {
+    "vi": "Đề Nắm",
+    "en": "De Nam"
+   },
+   "body": {
+    "vi": "Đề Nắm (Lương Văn Nắm) là một thủ lĩnh nổi tiếng của giai đoạn đầu cuộc khởi nghĩa. Ông bị kẻ gian giết hại năm 1892. Sau đó Đề Thám trở thành người đứng đầu.",
+    "en": "De Nam (Luong Van Nam) was a famous leader of the early period. He was killed by traitors in 1892. After that De Tham became the main leader."
+   },
+   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; SGK Lịch sử lớp 8 (bài về phong trào chống Pháp cuối thế kỷ XIX)",
+   "vocab": [
+    {
+     "en": "leader",
+     "vi": "thủ lĩnh"
+    },
+    {
+     "en": "period",
+     "vi": "giai đoạn"
+    }
+   ]
+  },
+  {
+   "id": "c23a_detham",
+   "kind": "true",
+   "title": {
+    "vi": "Đề Thám (Hoàng Hoa Thám)",
+    "en": "De Tham (Hoang Hoa Tham)"
+   },
+   "body": {
+    "vi": "Hoàng Hoa Thám, thường gọi là Đề Thám, là thủ lĩnh nổi tiếng nhất của Yên Thế. Dân gian gọi ông là Hùm thiêng Yên Thế. Ông bị giết hại năm 1913. Năm sinh của ông được các sách chép hơi khác nhau nên game không nêu.",
+    "en": "Hoang Hoa Tham, usually called De Tham, was the best-known leader of Yen The. Folk memory calls him the Sacred Tiger of Yen The. He was killed in 1913. Books give his birth year slightly differently, so the game leaves it out."
+   },
+   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; SGK Lịch sử lớp 8 (bài về phong trào chống Pháp cuối thế kỷ XIX)",
+   "vocab": [
+    {
+     "en": "leader",
+     "vi": "thủ lĩnh"
+    },
+    {
+     "en": "nickname",
+     "vi": "biệt hiệu"
+    }
+   ]
+  },
+  {
+   "id": "c23a_hoahoan",
+   "kind": "true",
+   "title": {
+    "vi": "Hai lần hòa hoãn",
+    "en": "Two truces"
+   },
+   "body": {
+    "vi": "Năm 1894 hai bên giảng hòa tạm thời. Sau đó chiến sự lại nổ ra, và đến năm 1897 có lần hòa hoãn thứ hai, kéo dài đến khoảng 1908. Thời gian này nghĩa quân giữ vùng đất của mình và chuẩn bị lực lượng. Các sách chép ngày tháng chi tiết hơi khác nhau.",
+    "en": "In 1894 the two sides made a temporary peace. Fighting broke out again, and in 1897 came a second truce lasting until about 1908. In this time the fighters held their land and prepared their forces. Books give the exact dates slightly differently."
+   },
+   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; SGK Lịch sử lớp 8 (bài về phong trào chống Pháp cuối thế kỷ XIX)",
+   "vocab": [
+    {
+     "en": "truce",
+     "vi": "hòa hoãn"
+    },
+    {
+     "en": "to make peace",
+     "vi": "giảng hòa"
+    }
+   ]
+  },
+  {
+   "id": "c23a_phonxuong",
+   "kind": "true",
+   "title": {
+    "vi": "Căn cứ Phồn Xương",
+    "en": "The Phon Xuong base"
+   },
+   "body": {
+    "vi": "Phồn Xương là căn cứ lớn của Đề Thám ở Yên Thế, có đồn điền, đồi rừng và công sự. Người dân vùng này vừa làm ruộng, vừa tham gia bảo vệ căn cứ.",
+    "en": "Phon Xuong was De Tham's main base in Yen The, with farm estates, wooded hills and defences. People of the area farmed their fields and also helped defend the base."
+   },
+   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; SGK Lịch sử lớp 8 (bài về phong trào chống Pháp cuối thế kỷ XIX)",
+   "vocab": [
+    {
+     "en": "base",
+     "vi": "căn cứ"
+    },
+    {
+     "en": "estate",
+     "vi": "đồn điền"
+    }
+   ]
+  },
+  {
+   "id": "c23a_dacdiem",
+   "kind": "true",
+   "title": {
+    "vi": "Lối đánh du kích",
+    "en": "Guerrilla fighting"
+   },
+   "body": {
+    "vi": "Nghĩa quân dựa vào đồi rừng, đắp công sự, đào hào và đánh bất ngờ rồi rút đi. Nhờ vậy lực lượng nhỏ chống Pháp được khoảng 30 năm, lâu hơn nhiều cuộc khởi nghĩa cùng thời.",
+    "en": "The fighters relied on wooded hills, built defences, dug ditches and struck by surprise before pulling back. This let a small force resist the French for about 30 years, longer than many uprisings of the time."
+   },
+   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; SGK Lịch sử lớp 8 (bài về phong trào chống Pháp cuối thế kỷ XIX)",
+   "vocab": [
+    {
+     "en": "guerrilla",
+     "vi": "du kích"
+    },
+    {
+     "en": "defences",
+     "vi": "công sự"
+    }
+   ]
+  },
+  {
+   "id": "c23a_1908",
+   "kind": "true",
+   "title": {
+    "vi": "Vụ đầu độc năm 1908",
+    "en": "The 1908 poisoning"
+   },
+   "body": {
+    "vi": "Tháng 6 năm 1908, một số binh lính Pháp ở Hà Nội bị đầu độc. Pháp cho rằng có liên quan đến Yên Thế và dùng đó làm cớ để mở các chiến dịch càn quét lớn. Mức độ liên quan thực sự còn được bàn luận.",
+    "en": "In June 1908 some French soldiers in Hanoi were poisoned. The French believed Yen The was involved and used this as a reason for large sweeping campaigns. How far Yen The was really involved is still discussed."
+   },
+   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; SGK Lịch sử lớp 8 (bài về phong trào chống Pháp cuối thế kỷ XIX)",
+   "vocab": [
+    {
+     "en": "to poison",
+     "vi": "đầu độc"
+    },
+    {
+     "en": "to sweep",
+     "vi": "càn quét"
+    }
+   ]
+  },
+  {
+   "id": "c23a_1913",
+   "kind": "true",
+   "title": {
+    "vi": "Năm 1913",
+    "en": "The year 1913"
+   },
+   "body": {
+    "vi": "Từ cuối năm 1908 đến đầu 1909, Pháp mở nhiều chiến dịch lớn, nghĩa quân bị bao vây và yếu dần. Tháng 2 năm 1913 Đề Thám bị kẻ phản bội giết hại, cuộc khởi nghĩa chấm dứt.",
+    "en": "From late 1908 to early 1909 the French launched large campaigns and the fighters were encircled and weakened. In February 1913 De Tham was killed by traitors and the uprising ended."
+   },
+   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; SGK Lịch sử lớp 8 (bài về phong trào chống Pháp cuối thế kỷ XIX)",
+   "vocab": [
+    {
+     "en": "to betray",
+     "vi": "phản bội"
+    },
+    {
+     "en": "to surround",
+     "vi": "bao vây"
+    }
+   ]
+  },
+  {
+   "id": "c23a_significance",
+   "kind": "true",
+   "title": {
+    "vi": "Ý nghĩa và hạn chế",
+    "en": "Meaning and limits"
+   },
+   "body": {
+    "vi": "Ý nghĩa: đây là cuộc khởi nghĩa nông dân tiêu biểu, kéo dài nhất, cho thấy tinh thần yêu nước và sức kiên trì của nông dân. Hạn chế: chỉ ở một vùng nhỏ, thiếu đường lối rõ ràng, ít liên kết với các phong trào khác nên cuối cùng thất bại.",
+    "en": "Meaning: it was a typical peasant uprising and the longest of its time, showing the patriotism and stamina of farmers. Limits: it stayed in one small region, lacked a clear programme and had few links with other movements, so it finally failed."
+   },
+   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; SGK Lịch sử lớp 8 (bài về phong trào chống Pháp cuối thế kỷ XIX)",
+   "vocab": [
+    {
+     "en": "meaning",
+     "vi": "ý nghĩa"
+    },
+    {
+     "en": "limitation",
+     "vi": "hạn chế"
+    }
+   ]
+  },
+  {
+   "id": "c23a_legend_giaithoai",
+   "kind": "legend",
+   "title": {
+    "vi": "Giai thoại về Đề Thám",
+    "en": "Folk tales about De Tham"
+   },
+   "body": {
+    "vi": "Dân gian kể rất nhiều chuyện về tài mưu trí và sức khỏe của Đề Thám. Nhiều chuyện chưa có tài liệu kiểm chứng nên xếp vào truyền thuyết, em chỉ nên xem như chuyện kể.",
+    "en": "Folk tradition tells many stories about De Tham's cleverness and strength. Many have no checked records, so they are listed as legend: treat them as tales."
+   },
+   "source": "Truyền miệng dân gian vùng Yên Thế qua nguồn thứ cấp; Wikipedia vi: Hoàng Hoa Thám",
+   "vocab": [
+    {
+     "en": "anecdote",
+     "vi": "giai thoại"
+    },
+    {
+     "en": "legend",
+     "vi": "truyền thuyết"
+    }
+   ]
+  },
+  {
+   "id": "c23a_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Mận và trận giữ căn cứ",
+    "en": "Man and the base defence"
+   },
+   "body": {
+    "vi": "Mận là nhân vật do trò chơi tạo ra. Trận giữ căn cứ trong game chỉ lấy cảm hứng từ cuộc khởi nghĩa, không phải một trận cụ thể. Tên các thủ lĩnh và địa danh là có thật.",
+    "en": "Man is a character created by the game. The base defence in the game is only inspired by the uprising, not one specific battle. The names of the leaders and places are real."
+   },
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "inspired by",
+     "vi": "lấy cảm hứng từ"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q23a_01",
+   "topic": "ep23a_yenthe",
+   "q": {
+    "vi": "Khởi nghĩa Yên Thế diễn ra ở vùng nào?",
+    "en": "Where did the Yen The uprising take place?"
+   },
+   "choices": [
+    {
+     "vi": "Trung du Bắc Giang",
+     "en": "The Bac Giang midlands"
+    },
+    {
+     "vi": "Đồng bằng sông Cửu Long",
+     "en": "The Mekong Delta"
+    },
+    {
+     "vi": "Tây Nguyên",
+     "en": "The Central Highlands"
+    },
+    {
+     "vi": "Vùng biển Quảng Ninh",
+     "en": "The Quang Ninh coast"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Yên Thế là vùng đồi rừng ở Bắc Giang.",
+    "en": "Yen The is a hilly, wooded region in Bac Giang."
+   }
+  },
+  {
+   "id": "q23a_02",
+   "topic": "ep23a_yenthe",
+   "q": {
+    "vi": "Ai là thủ lĩnh nổi tiếng nhất của khởi nghĩa Yên Thế?",
+    "en": "Who was the best-known leader of the Yen The uprising?"
+   },
+   "choices": [
+    {
+     "vi": "Phan Đình Phùng",
+     "en": "Phan Dinh Phung"
+    },
+    {
+     "vi": "Hoàng Hoa Thám (Đề Thám)",
+     "en": "Hoang Hoa Tham (De Tham)"
+    },
+    {
+     "vi": "Nguyễn Huệ",
+     "en": "Nguyen Hue"
+    },
+    {
+     "vi": "Lê Lợi",
+     "en": "Le Loi"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Đề Thám kế tục Đề Nắm lãnh đạo nghĩa quân.",
+    "en": "De Tham followed De Nam as leader of the fighters."
+   }
+  },
+  {
+   "id": "q23a_03",
+   "topic": "ep23a_yenthe",
+   "q": {
+    "vi": "Những người đứng lên ở Yên Thế chủ yếu là ai?",
+    "en": "Who were the people mainly rising up in Yen The?"
+   },
+   "choices": [
+    {
+     "vi": "Quan lại triều đình",
+     "en": "Court officials"
+    },
+    {
+     "vi": "Lính đánh thuê nước ngoài",
+     "en": "Foreign mercenaries"
+    },
+    {
+     "vi": "Nông dân",
+     "en": "Farmers"
+    },
+    {
+     "vi": "Thương nhân giàu",
+     "en": "Rich merchants"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Đây là một cuộc khởi nghĩa nông dân.",
+    "en": "It was a peasant uprising."
+   }
+  },
+  {
+   "id": "q23a_04",
+   "topic": "ep23a_yenthe",
+   "q": {
+    "vi": "Cuộc khởi nghĩa Yên Thế kéo dài khoảng bao lâu?",
+    "en": "About how long did the Yen The uprising last?"
+   },
+   "choices": [
+    {
+     "vi": "Khoảng 3 năm",
+     "en": "About 3 years"
+    },
+    {
+     "vi": "Khoảng 10 năm",
+     "en": "About 10 years"
+    },
+    {
+     "vi": "Khoảng 100 năm",
+     "en": "About 100 years"
+    },
+    {
+     "vi": "Khoảng 30 năm",
+     "en": "About 30 years"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Từ khoảng 1884 đến 1913.",
+    "en": "From about 1884 to 1913."
+   }
+  },
+  {
+   "id": "q23a_05",
+   "topic": "ep23a_yenthe",
+   "q": {
+    "vi": "Nghĩa quân Yên Thế chủ yếu đánh theo cách nào?",
+    "en": "How did the Yen The fighters mainly fight?"
+   },
+   "choices": [
+    {
+     "vi": "Đánh du kích dựa vào đồi rừng",
+     "en": "Guerrilla war using wooded hills"
+    },
+    {
+     "vi": "Đánh hải chiến trên sông lớn",
+     "en": "Naval battles on big rivers"
+    },
+    {
+     "vi": "Dùng voi chiến dàn trận",
+     "en": "Lining up war elephants"
+    },
+    {
+     "vi": "Chỉ đóng cửa thành chờ địch",
+     "en": "Only shutting the citadel gates"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Họ ẩn hiện trong đồi rừng, đắp công sự, đào hào.",
+    "en": "They appeared and vanished in the hills, building defences and ditches."
+   }
+  },
+  {
+   "id": "q23a_06",
+   "topic": "ep23a_yenthe",
+   "q": {
+    "vi": "Đề Thám bị giết hại vào năm nào?",
+    "en": "In which year was De Tham killed?"
+   },
+   "choices": [
+    {
+     "vi": "1884",
+     "en": "1884"
+    },
+    {
+     "vi": "1913",
+     "en": "1913"
+    },
+    {
+     "vi": "1930",
+     "en": "1930"
+    },
+    {
+     "vi": "1945",
+     "en": "1945"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Năm 1913 cuộc khởi nghĩa kết thúc.",
+    "en": "In 1913 the uprising ended."
+   }
+  },
+  {
+   "id": "q23a_07",
+   "topic": "ep23a_yenthe",
+   "q": {
+    "vi": "Sự việc nào ở Hà Nội năm 1908 khiến Pháp mở các chiến dịch càn quét lớn ở Yên Thế?",
+    "en": "What event in Hanoi in 1908 led the French to launch big sweeps in Yen The?"
+   },
+   "choices": [
+    {
+     "vi": "Một trận bão lớn",
+     "en": "A big storm"
+    },
+    {
+     "vi": "Vụ cháy chợ",
+     "en": "A market fire"
+    },
+    {
+     "vi": "Vụ đầu độc binh lính Pháp",
+     "en": "The poisoning of French soldiers"
+    },
+    {
+     "vi": "Lễ khai trường",
+     "en": "A school opening"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Pháp nghi có liên quan đến Yên Thế và lấy làm cớ.",
+    "en": "The French suspected a link to Yen The and used it as a pretext."
+   }
+  },
+  {
+   "id": "q23a_08",
+   "topic": "ep23a_yenthe",
+   "q": {
+    "vi": "Điều nào là hạn chế của khởi nghĩa Yên Thế?",
+    "en": "Which was a limitation of the Yen The uprising?"
+   },
+   "choices": [
+    {
+     "vi": "Có quá nhiều viện binh nước ngoài",
+     "en": "Too many foreign reinforcements"
+    },
+    {
+     "vi": "Chỉ ở một vùng nhỏ, ít liên kết với các phong trào khác",
+     "en": "Confined to a small region with few links to other movements"
+    },
+    {
+     "vi": "Không ai là nông dân",
+     "en": "No farmers took part"
+    },
+    {
+     "vi": "Chỉ kéo dài một tuần",
+     "en": "It lasted only one week"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Vì vậy cuối cùng cuộc khởi nghĩa thất bại.",
+    "en": "So in the end the uprising failed."
+   }
+  }
+ ]
+}

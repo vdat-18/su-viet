@@ -1,0 +1,20 @@
+{
+ "bridge": {
+  "prev": {
+   "vi": "Năm 40–43, Hai Bà Trưng đứng lên chống ách cai trị của nhà Hán ở phía bắc. Cùng thời gian dài ấy, ở miền Trung, một vương quốc khác dần hình thành.",
+   "en": "In 40-43 the Trung Sisters rose against Han rule in the north. During the same long stretch of time, another kingdom took shape in the centre."
+  },
+  "next": {
+   "vi": "Câu chuyện Champa còn tiếp suốt nhiều thế kỷ, ta sẽ gặp lại. Giờ ta lùi về đồng bằng sông Cửu Long, nơi vương quốc Phù Nam và nền văn hóa Óc Eo từng nở rộ.",
+   "en": "The story of Champa goes on for many centuries, and we will meet it again. Now we step back to the Mekong Delta, where the kingdom of Funan and the Oc Eo culture once flourished."
+  }
+ },
+ "grades": [
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "note": "Cần người duyệt: (1) 'Khu Liên giết huyện lệnh năm 192 ở Tượng Lâm' theo sử Trung Hoa; (2) thời điểm xây tháp Po Nagar và Mỹ Sơn chỉ ghi mơ hồ theo thế kỷ; (3) Chế Củ dâng ba châu 1069, Chế Mân dâng hai châu Ô-Lý 1306: tên vua Chăm theo phiên âm sử Việt; (4) số người Chăm 'hơn 170 nghìn' theo Tổng điều tra 2019; (5) Champa phía nam còn đến đầu thế kỷ 19 (đã bỏ khỏi bài, chỉ nói 'nhiều thế kỷ'); (6) nhân vật Dara hư cấu, tên Chăm do game đặt, cần người am hiểu Chăm kiểm tra; (7) mode không dùng rule riêng, không cần mục side_objectives/maps/places/upgrades; (8) cần ảnh ep04b_champa_bg/card/b1..b13."
+}

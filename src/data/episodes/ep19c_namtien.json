@@ -1,0 +1,936 @@
+{
+ "id": "ep19c_namtien",
+ "status": "draft",
+ "era": {
+  "vi": "Thời Nam – Bắc phân tranh",
+  "en": "The divided country"
+ },
+ "year": {
+  "vi": "1558 – 1757",
+  "en": "1558-1757"
+ },
+ "title": {
+  "vi": "Mở đất phương Nam",
+  "en": "Opening the South"
+ },
+ "blurb": {
+  "vi": "Từ năm 1558, các chúa Nguyễn và dân cư Đàng Trong mở đất dần về phía nam: Phú Yên (1611), Khánh Hòa (1653), phủ Gia Định (1698), Hà Tiên (1708), đến khoảng năm 1757 là vùng Tây Nam Bộ. Người Việt, người Hoa, người Chăm, người Khmer cùng khai khẩn. Trong màn chơi, em bảo vệ một đoàn khẩn hoang hư cấu trước toán cướp rừng và thú dữ hư cấu.",
+  "en": "From 1558 the Nguyen lords and the people of Dang Trong opened land step by step to the south: Phu Yen (1611), Khanh Hoa (1653), Gia Dinh prefecture (1698), Ha Tien (1708), and by about 1757 the Southwest. Vietnamese, Chinese, Cham and Khmer people cleared land together. In the level you defend a fictional band of settlers from fictional forest bandits and wild beasts."
+ },
+ "objective": {
+  "vi": "Bảo vệ đoàn khẩn hoang hư cấu trước toán cướp rừng và thú dữ hư cấu!",
+  "en": "Defend a fictional band of settlers from fictional forest bandits and wild beasts!"
+ },
+ "art": {
+  "bg": "ep13_lehoan981_bg",
+  "card": "ep19c_namtien_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "defend",
+  "modifier": "none",
+  "rule": "none",
+  "faction_color": "#4f6b35",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 0,
+    "heavy": 0
+   },
+   {
+    "light": 3,
+    "archer": 1,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 2,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Con hổ dữ của rừng (hư cấu)",
+    "en": "The fierce tiger of the forest (fictional)"
+   },
+   "hp": 500,
+   "escort": {
+    "light": 2
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep19c_namtien_b1",
+   "who": "ong_su",
+   "unlock": [
+    "c19c_luudan"
+   ],
+   "text": {
+    "vi": "Ở bài trước, đất nước bị chia đôi: Đàng Ngoài của chúa Trịnh, Đàng Trong của các chúa Nguyễn. Đàng Trong bắt đầu từ năm 1558, khi Nguyễn Hoàng vào trấn thủ Thuận Hóa, vùng đất ở cực nam của đất nước lúc bấy giờ. Từ đó, người Việt dần đi về phương Nam để lập làng.",
+    "en": "In the last episode the country was split: Dang Ngoai of the Trinh lords and Dang Trong of the Nguyen lords. Dang Trong began in 1558, when Nguyen Hoang went to govern Thuan Hoa, the southernmost part of the country at that time. From then on, Vietnamese people moved step by step to the south to build villages."
+   }
+  },
+  {
+   "art": "ep19c_namtien_b2",
+   "who": "ong_su",
+   "unlock": [
+    "c19c_dattruoc"
+   ],
+   "text": {
+    "vi": "Vùng đất phía nam không phải là đất trống. Dải đất miền Trung phía nam từ lâu là của Champa, nơi người Chăm sống. Vùng sông Cửu Long từng có Phù Nam, rồi thuộc Chân Lạp của người Khmer. Ở đó cũng có nhiều dân tộc bản địa khác.",
+    "en": "The land to the south was not empty. The southern part of central Vietnam had long belonged to Champa, home of the Cham people. The Mekong region once had Funan and later belonged to Chan Lap, the land of the Khmer. Many other native peoples lived there too."
+   }
+  },
+  {
+   "art": "ep19c_namtien_b3",
+   "who": "ong_su",
+   "unlock": [
+    "c19c_phuyen",
+    "c19c_khanhhoa"
+   ],
+   "text": {
+    "vi": "Năm 1611, quân chúa Nguyễn lấy vùng đất nam đèo Cù Mông và lập phủ Phú Yên. Năm 1653, vùng Khánh Hòa ngày nay được lập thành dinh Thái Khang. Việc mở đất lúc này có cả khai hoang lẫn chiến tranh với Champa.",
+    "en": "In 1611 the Nguyen lord's troops took the land south of the Cu Mong Pass and set up Phu Yen prefecture. In 1653 the Khanh Hoa area of today became the Thai Khang district. At this stage, opening new land meant both clearing land and war with Champa."
+   }
+  },
+  {
+   "art": "ep19c_namtien_b4",
+   "who": "ong_su",
+   "unlock": [
+    "c19c_chanlap",
+    "c19c_sulieu"
+   ],
+   "text": {
+    "vi": "Còn ở vùng đất Nam Bộ, người Việt đến theo nhiều đường. Theo nhiều sách, khoảng năm 1620, một công chúa nhà Nguyễn là Ngọc Vạn kết hôn với vua Chân Lạp. Từ đó, người Việt được phép đến sống ở các vùng như Mô Xoài và Sài Gòn. Chi tiết năm tháng còn được các nhà sử học bàn.",
+    "en": "In the Nam Bo region, Vietnamese people came by many routes. According to many books, around 1620 a Nguyen princess named Ngoc Van married the king of Chan Lap. After that, Vietnamese settlers were allowed to live in places such as Mo Xoai and Saigon. Historians still discuss the exact dates."
+   }
+  },
+  {
+   "art": "ep19c_namtien_b5",
+   "who": "ong_su",
+   "unlock": [
+    "c19c_hoa"
+   ],
+   "text": {
+    "vi": "Năm 1679, nhóm người Hoa do Dương Ngạn Địch và Trần Thượng Xuyên đứng đầu xin vào Đàng Trong. Chúa Nguyễn cho họ vào đất Mỹ Tho và Biên Hòa. Họ cùng người Việt, người Khmer khai phá, mở chợ búa, buôn bán.",
+    "en": "In 1679 groups of Chinese led by Duong Ngan Dich and Tran Thuong Xuyen asked to enter Dang Trong. The Nguyen lord let them settle at My Tho and Bien Hoa. Together with Vietnamese and Khmer neighbours they cleared land and opened markets and trade."
+   }
+  },
+  {
+   "art": "ep19c_namtien_b6",
+   "who": "ha",
+   "name": {
+    "vi": "Hà (hư cấu)",
+    "en": "Ha (fictional)"
+   },
+   "unlock": [
+    "c19c_fiction"
+   ],
+   "text": {
+    "vi": "Cháu là Hà, theo cha mẹ đi ghe vào Nam. Cha cháu nói: \"Đi tìm đất sống, con ạ.\" Vùng này nhiều rừng, nhiều sông, và nhiều thú dữ. Cháu xin dẫn đường cho đoàn khẩn hoang!",
+    "en": "I am Ha. I came south by boat with my parents. Dad says, \"We are looking for land to live on, child.\" There are many forests and rivers here, and many wild beasts. Let me guide the settlers!"
+   }
+  },
+  {
+   "art": "ep19c_namtien_b7",
+   "who": "ong_su",
+   "unlock": [
+    "c19c_fiction"
+   ],
+   "text": {
+    "vi": "Hà và đoàn khẩn hoang đều là hư cấu. Em sẽ giúp họ giữ vững nơi dựng làng trước lũ cướp rừng và thú dữ, những kẻ thù cũng hư cấu. Khai hoang thật sự rất gian khổ: phải đẵn cây, đào kênh, chống thú dữ, bệnh tật và cả những cuộc cướp phá.",
+    "en": "Ha and the settlers are all fictional. You will help them hold their new village against forest bandits and wild beasts, who are fictional too. Real land-clearing was very hard: people had to fell trees, dig canals, and face wild animals, illness and raids."
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep19c_namtien_b8",
+   "who": "ong_su",
+   "unlock": [
+    "c19c_giadinh"
+   ],
+   "text": {
+    "vi": "Năm 1698, chúa Nguyễn Phúc Chu cử Nguyễn Hữu Cảnh vào vùng đất phía nam. Ông đặt phủ Gia Định, lập các dinh Trấn Biên và Phiên Trấn, và tổ chức việc quản lý dân cư. Gia Định là nền móng của Sài Gòn – Thành phố Hồ Chí Minh ngày nay.",
+    "en": "In 1698 Lord Nguyen Phuc Chu sent Nguyen Huu Canh to the southern lands. He set up Gia Dinh prefecture, founded the Tran Bien and Phien Tran districts and organized the settlements. Gia Dinh is the foundation of Saigon, today Ho Chi Minh City."
+   }
+  },
+  {
+   "art": "ep19c_namtien_b9",
+   "who": "ong_su",
+   "unlock": [
+    "c19c_hatien",
+    "c19c_hatien_legend"
+   ],
+   "text": {
+    "vi": "Ở vùng ven biển phía tây, Mạc Cửu là người Hoa gốc Lôi Châu, đã lập vùng đất buôn bán ở Hà Tiên. Năm 1708, ông xin thuộc về chúa Nguyễn và được phong làm tổng binh. Con ông là Mạc Thiên Tứ tiếp tục mở mang Hà Tiên.",
+    "en": "On the west coast, Mac Cuu, a man of Chinese origin from Loi Chau, had built a trading land at Ha Tien. In 1708 he asked to come under the Nguyen lord and was named a military governor. His son Mac Thien Tu kept developing Ha Tien."
+   }
+  },
+  {
+   "art": "ep19c_namtien_b10",
+   "who": "ong_su",
+   "unlock": [
+    "c19c_taynambo",
+    "c19c_champa"
+   ],
+   "text": {
+    "vi": "Vào khoảng năm 1757, các chúa Nguyễn đã đặt thêm đạo và đồn ở vùng Đồng bằng sông Cửu Long, như Đông Khẩu, Tân Châu, Châu Đốc. Từ đó, phần đất Tây Nam Bộ cơ bản thuộc Đàng Trong. Đây là công sức của người Việt, người Hoa, người Chăm, người Khmer và các dân tộc khác cùng khai khẩn.",
+    "en": "Around 1757 the Nguyen lords added more districts and posts in the Mekong Delta, such as Dong Khau, Tan Chau and Chau Doc. From then the Southwest region basically belonged to Dang Trong. It was the work of Vietnamese, Chinese, Cham, Khmer and other peoples clearing land together."
+   }
+  },
+  {
+   "art": "ep19c_namtien_b11",
+   "who": "ong_su",
+   "unlock": [
+    "c19c_hoangsa",
+    "c19c_sulieu"
+   ],
+   "text": {
+    "vi": "Cùng lúc ấy, ở biển Đông, theo sách xưa, các chúa Nguyễn lập đội Hoàng Sa gồm dân binh ở Quảng Ngãi, ra quần đảo Hoàng Sa nhặt hải vật. Đội Bắc Hải làm việc ở vùng đảo xa khác. Một số chi tiết, như năm lập đội, vẫn còn được các nhà nghiên cứu bàn.",
+    "en": "At the same time, on the East Sea, old books say the Nguyen lords set up the Hoang Sa team of militia from Quang Ngai, who sailed to the Hoang Sa islands to gather sea goods. The Bac Hai team worked in other far islands. Some details, such as the year it began, are still discussed by researchers."
+   }
+  },
+  {
+   "art": "ep19c_namtien_b12",
+   "who": "ong_su",
+   "text": {
+    "vi": "Đến giữa thế kỷ 18, Đàng Trong rộng lớn đã tới tận mũi Cà Mau. Nhưng ở nhiều nơi thuế nặng và tham quan làm dân khổ. Năm 1771, từ vùng Tây Sơn ở Bình Định, một phong trào lớn sẽ nổi lên. Hẹn em ở bài sau!",
+    "en": "By the mid-18th century Dang Trong stretched all the way to Ca Mau. But in many places heavy taxes and corrupt officials made life hard. In 1771, from the Tay Son land in Binh Dinh, a great movement was about to rise. See you in the next episode!"
+   }
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Năm 1558 Nguyễn Hoàng vào Thuận Hóa. Các chúa Nguyễn mở đất dần về phía nam: Phú Yên (1611), Khánh Hòa (1653), phủ Gia Định (1698), Hà Tiên (1708), và đến khoảng năm 1757 là phần lớn vùng Tây Nam Bộ.",
+   "en": "In 1558 Nguyen Hoang went to Thuan Hoa. The Nguyen lords opened new land step by step to the south: Phu Yen (1611), Khanh Hoa (1653), Gia Dinh prefecture (1698), Ha Tien (1708), and by about 1757 most of the Southwest."
+  },
+  {
+   "vi": "Đất phía nam không trống: đó là nơi người Chăm và người Khmer cùng nhiều dân tộc khác đã sống. Việc mở đất có khai hoang, hôn nhân và ngoại giao, nhưng cũng có chiến tranh.",
+   "en": "The south was not empty: Cham and Khmer people and many others already lived there. The expansion included land-clearing, marriage and diplomacy, but also war."
+  },
+  {
+   "vi": "Người Việt, người Hoa, người Chăm, người Khmer cùng khai khẩn. Mạc Cửu, Dương Ngạn Địch, Trần Thượng Xuyên và Nguyễn Hữu Cảnh là những người nổi tiếng trong công cuộc này.",
+   "en": "Vietnamese, Chinese, Cham and Khmer people cleared land together. Mac Cuu, Duong Ngan Dich, Tran Thuong Xuyen and Nguyen Huu Canh are well-known figures of this story."
+  },
+  {
+   "vi": "Theo sách xưa, đội Hoàng Sa thời chúa Nguyễn ra biển thu nhặt hải vật. Năm lập đội và nhiều chi tiết vẫn còn được bàn. Hà, đoàn khẩn hoang, toán cướp và thú dữ trong màn chơi đều là hư cấu.",
+   "en": "According to old books, the Hoang Sa team of the Nguyen lords sailed out to gather sea goods. The year it began and many details are still discussed. Ha, the settlers, the bandits and the beasts in the level are fiction."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Đây là màn phòng thủ. Hãy đứng gần giữa khu làng mới để bảo vệ đoàn khẩn hoang và đừng đuổi theo quá xa.",
+   "en": "This is a defend level. Stay near the middle of the new village to protect the settlers and do not chase too far."
+  },
+  {
+   "vi": "Hạ cung thủ trước, vì chúng bắn từ xa và gây nhiều phiền toái.",
+   "en": "Take down the archers first, since they shoot from a distance and cause trouble."
+  },
+  {
+   "vi": "Dọn hết bọn đi theo rồi mới dốc sức đánh con hổ dữ hư cấu.",
+   "en": "Clear the escort before you focus on the fictional tiger."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "ha",
+    "name": {
+     "vi": "Hà (hư cấu)",
+     "en": "Ha (fictional)"
+    },
+    "text": {
+     "vi": "Có tiếng động trong rừng! Bảo vệ làng mới của chúng ta với!",
+     "en": "Something is moving in the forest! Please protect our new village!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The historian"
+    },
+    "text": {
+     "vi": "Một con hổ dữ hư cấu xuất hiện giữa rừng. Hãy bảo vệ đoàn khẩn hoang!",
+     "en": "A fictional fierce tiger appears from the forest. Protect the settlers!"
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The historian"
+    },
+    "text": {
+     "vi": "Nó đã yếu đi. Giữ vững vòng bảo vệ và đánh dứt điểm!",
+     "en": "It is weakening. Hold the defense and finish the fight!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ha",
+    "name": {
+     "vi": "Hà (hư cấu)",
+     "en": "Ha (fictional)"
+    },
+    "text": {
+     "vi": "Làng mới yên rồi! Mai mình ra bờ sông trồng lúa nhé.",
+     "en": "The new village is safe! Tomorrow we can go plant rice by the river."
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Con hổ dữ hư cấu đã bị đẩy lui. Đoàn khẩn hoang có thể yên tâm dựng làng.",
+    "en": "The fictional tiger has been driven off. The settlers can build their village in peace."
+   },
+   "codex": "c19c_fiction"
+  }
+ },
+ "codex": [
+  {
+   "id": "c19c_luudan",
+   "kind": "true",
+   "title": {
+    "vi": "Lưu dân khai hoang",
+    "en": "Settlers who cleared land"
+   },
+   "body": {
+    "vi": "Nhiều người Việt nghèo, đói, trốn thuế hay tránh chiến tranh đã vào Nam, gọi là lưu dân. Họ dựng làng, khai hoang, đào kênh, trồng lúa. Công cuộc này kéo dài hàng trăm năm, do dân cư làm là chính, rồi mới có chính quyền chúa Nguyễn đặt các đơn vị hành chính.",
+    "en": "Many poor Vietnamese, hungry, fleeing taxes or war, went south; they are called luu dan (wandering settlers). They built villages, cleared land, dug canals and grew rice. The work lasted hundreds of years, done mostly by ordinary people, and then the Nguyen lords' government set up administrative units."
+   },
+   "source": "SGK Lịch sử và Địa lí 8 (Cánh diều, Kết nối tri thức): bài Công cuộc khai phá vùng đất phía Nam; Wikipedia vi: Nam tiến; Wikipedia en: Nam tiến",
+   "vocab": [
+    {
+     "en": "settler",
+     "vi": "lưu dân, người đi khai hoang"
+    },
+    {
+     "en": "canal",
+     "vi": "kênh, kênh đào"
+    }
+   ]
+  },
+  {
+   "id": "c19c_dattruoc",
+   "kind": "true",
+   "title": {
+    "vi": "Ai đã sống ở phương Nam?",
+    "en": "Who already lived in the south?"
+   },
+   "body": {
+    "vi": "Từ Quảng Nam trở vào đến Bình Thuận là đất của Champa, người Chăm sống ở đó từ hơn một nghìn năm. Đồng bằng sông Cửu Long từng là nơi có Phù Nam và văn hóa Óc Eo (khoảng thế kỷ 1 đến thế kỷ 6), sau thuộc Chân Lạp của người Khmer. Còn có nhiều dân tộc khác như Stiêng, Mạ, Chơ Ro, và người Hoa. Cuộc mở đất của người Việt diễn ra giữa những cộng đồng đó.",
+    "en": "From Quang Nam down to Binh Thuan was Champa, where the Cham had lived for more than a thousand years. The Mekong Delta was once home to Funan and the Oc Eo culture (about the 1st to the 6th century), and later belonged to Chan Lap of the Khmer. Other peoples such as the Stieng, Ma, Cho Ro and the Chinese also lived there. The Vietnamese settlement took place among these communities."
+   },
+   "source": "Wikipedia vi/en: Champa, Phù Nam, Óc Eo, Chân Lạp; SGK Lịch sử và Địa lí 8: bài Vương quốc Champa và Phù Nam; Wikipedia vi: Nam tiến",
+   "vocab": [
+    {
+     "en": "Champa",
+     "vi": "Chăm-pa"
+    },
+    {
+     "en": "native people",
+     "vi": "dân bản địa"
+    }
+   ]
+  },
+  {
+   "id": "c19c_phuyen",
+   "kind": "true",
+   "title": {
+    "vi": "Phú Yên (1611)",
+    "en": "Phu Yen (1611)"
+   },
+   "body": {
+    "vi": "Năm 1611, chúa Nguyễn Hoàng sai quân đánh Chiêm Thành, lấy vùng đất phía nam đèo Cù Mông và lập phủ Phú Yên, gồm hai huyện Đồng Xuân và Tuy Hòa. Đây là bước tiến đầu tiên xa về phía nam trong thời các chúa Nguyễn. Nhiều lưu dân từ Quảng Nam, Quảng Ngãi vào đây khai khẩn.",
+    "en": "In 1611 Lord Nguyen Hoang sent troops against Champa, took the land south of the Cu Mong Pass and set up Phu Yen prefecture with two districts, Dong Xuan and Tuy Hoa. It was the first big step south under the Nguyen lords. Many settlers from Quang Nam and Quang Ngai came to clear land."
+   },
+   "source": "Wikipedia vi: Phú Yên, Nguyễn Hoàng; Đại Nam thực lục (tiền biên, qua Wikipedia); SGK Lịch sử và Địa lí 8 (tóm tắt trên loigiaihay.com)",
+   "vocab": [
+    {
+     "en": "prefecture",
+     "vi": "phủ"
+    },
+    {
+     "en": "pass",
+     "vi": "đèo"
+    }
+   ]
+  },
+  {
+   "id": "c19c_khanhhoa",
+   "kind": "true",
+   "title": {
+    "vi": "Dinh Thái Khang, Khánh Hòa (1653)",
+    "en": "Thai Khang district, Khanh Hoa (1653)"
+   },
+   "body": {
+    "vi": "Năm 1653, quân chúa Nguyễn Phúc Tần đánh Champa, tiến đến vùng Khánh Hòa ngày nay và lập dinh Thái Khang. Phần đất Champa còn lại nhỏ hẹp dần qua các thập kỷ sau và cuối cùng bị sáp nhập hẳn vào Đại Việt vào đầu thế kỷ 19. Tháp Chàm Po Nagar ở Nha Trang và các cộng đồng người Chăm ở Ninh Thuận, Bình Thuận vẫn còn đến nay.",
+    "en": "In 1653 the army of Lord Nguyen Phuc Tan fought Champa, advanced into what is now Khanh Hoa and set up Thai Khang district. The remaining Champa lands shrank over the following decades and were finally joined to Dai Viet in the early 19th century. The Po Nagar Cham towers in Nha Trang and the Cham communities in Ninh Thuan and Binh Thuan still exist today."
+   },
+   "source": "Wikipedia vi: Khánh Hòa, Lịch sử Champa; Wikipedia en: Champa, Nguyễn lords; SGK Lịch sử và Địa lí 8 (tóm tắt trên loigiaihay.com)",
+   "vocab": [
+    {
+     "en": "district",
+     "vi": "dinh (đơn vị hành chính)"
+    },
+    {
+     "en": "tower",
+     "vi": "tháp"
+    }
+   ]
+  },
+  {
+   "id": "c19c_champa",
+   "kind": "true",
+   "title": {
+    "vi": "Người Chăm sau cuộc mở đất",
+    "en": "The Cham after the expansion"
+   },
+   "body": {
+    "vi": "Champa mất dần đất, nhưng người Chăm không biến mất. Họ vẫn sống ở miền Trung, ở Nam Bộ và nhiều người sang Campuchia; ngày nay người Chăm là một trong 54 dân tộc của Việt Nam. Văn hóa Chăm với tháp, đền, đàn Ginăng, múa quạt và lễ Kate là một phần di sản chung. Cuộc mở đất cũng là lúc nhiều người Chăm mất quê hương.",
+    "en": "Champa lost its land, but the Cham did not disappear. They still live in central Vietnam and in the south, and many went to Cambodia; today the Cham are one of Viet Nam's 54 ethnic groups. Cham culture, with its towers, temples, the Ginang drum, fan dances and the Kate festival, is part of the shared heritage. The expansion was also a time when many Cham lost their homeland."
+   },
+   "source": "Wikipedia vi: Người Chăm, Champa; Wikipedia en: Cham people; Ủy ban Dân tộc: Danh mục 54 dân tộc; UNESCO: Di tích Mỹ Sơn",
+   "vocab": [
+    {
+     "en": "heritage",
+     "vi": "di sản"
+    },
+    {
+     "en": "ethnic group",
+     "vi": "dân tộc"
+    }
+   ]
+  },
+  {
+   "id": "c19c_chanlap",
+   "kind": "true",
+   "title": {
+    "vi": "Chân Lạp và công chúa Ngọc Vạn",
+    "en": "Chan Lap and Princess Ngoc Van"
+   },
+   "body": {
+    "vi": "Vùng Nam Bộ khi đó chủ yếu thuộc Chân Lạp, nay là Campuchia. Theo nhiều sách, khoảng năm 1620 công chúa Nguyễn Phúc Ngọc Vạn kết hôn với vua Chey Chettha II. Sau đó người Việt được phép đến sống ở các vùng như Prei Nokor (nay là Sài Gòn) và Mô Xoài (Bà Rịa). Về sau, Chân Lạp suy yếu, và chúa Nguyễn nhiều lần can thiệp vào chuyện trong nước họ. Người Khmer vẫn sống rất nhiều ở đồng bằng sông Cửu Long ngày nay. Sử Việt Nam và sử Campuchia nhìn nhận giai đoạn này không hoàn toàn giống nhau.",
+    "en": "The Nam Bo region was then mostly part of Chan Lap, today's Cambodia. According to many books, around 1620 Princess Nguyen Phuc Ngoc Van married King Chey Chettha II. After that Vietnamese settlers were allowed to live in places such as Prei Nokor (today Saigon) and Mo Xoai (Ba Ria). Later Chan Lap grew weak and the Nguyen lords repeatedly interfered in its affairs. Many Khmer people still live in the Mekong Delta today. Vietnamese and Cambodian histories do not see this period in exactly the same way."
+   },
+   "source": "Wikipedia vi/en: Nguyễn Phúc Ngọc Vạn, Chey Chettha II, Chân Lạp; SGK Lịch sử và Địa lí 8: bài Công cuộc khai phá vùng đất phía Nam; Wikipedia en: History of Cambodia",
+   "vocab": [
+    {
+     "en": "princess",
+     "vi": "công chúa"
+    },
+    {
+     "en": "Khmer",
+     "vi": "người Khmer"
+    }
+   ]
+  },
+  {
+   "id": "c19c_hoa",
+   "kind": "true",
+   "title": {
+    "vi": "Người Hoa vào Nam (1679)",
+    "en": "The Chinese settlers (1679)"
+   },
+   "body": {
+    "vi": "Năm 1679, nhóm người Hoa do Dương Ngạn Địch và Trần Thượng Xuyên đứng đầu rời Trung Quốc vì nhà Minh sụp đổ, xin vào Đàng Trong. Chúa Nguyễn Phúc Tần cho họ vào Mỹ Tho và Biên Hòa. Họ cùng người Việt, người Khmer khai phá và buôn bán; Cù lao Phố ở Biên Hòa và Mỹ Tho trở thành nơi buôn bán sầm uất. Người Hoa và người Việt gốc Hoa ở Nam Bộ ngày nay vẫn có đóng góp lớn cho kinh tế và văn hóa.",
+    "en": "In 1679 groups of Chinese led by Duong Ngan Dich and Tran Thuong Xuyen left China after the fall of the Ming dynasty and asked to enter Dang Trong. Lord Nguyen Phuc Tan let them settle at My Tho and Bien Hoa. With Vietnamese and Khmer neighbours they cleared land and traded; Cu Lao Pho in Bien Hoa and My Tho became busy trading places. The Hoa people of the south still contribute greatly to the economy and culture today."
+   },
+   "source": "Wikipedia vi: Dương Ngạn Địch, Trần Thượng Xuyên, Cù lao Phố, Người Hoa (Việt Nam); Wikipedia en: Chinese Vietnamese; SGK Lịch sử và Địa lí 8 (tóm tắt trên loigiaihay.com)",
+   "vocab": [
+    {
+     "en": "trading place",
+     "vi": "nơi buôn bán"
+    },
+    {
+     "en": "Ming dynasty",
+     "vi": "nhà Minh"
+    }
+   ]
+  },
+  {
+   "id": "c19c_giadinh",
+   "kind": "true",
+   "title": {
+    "vi": "Nguyễn Hữu Cảnh và phủ Gia Định (1698)",
+    "en": "Nguyen Huu Canh and Gia Dinh prefecture (1698)"
+   },
+   "body": {
+    "vi": "Năm 1698, chúa Nguyễn Phúc Chu cử Nguyễn Hữu Cảnh vào kinh lược vùng đất phía nam. Ông đặt phủ Gia Định, với dinh Trấn Biên (Biên Hòa) và dinh Phiên Trấn (Sài Gòn), lập sổ sách dân cư và khuyến khích dân vào làm ăn. Ông mất năm 1700 sau chuyến đi dẹp loạn ở vùng giáp Chân Lạp. Gia Định là tên gọi cũ của vùng Sài Gòn.",
+    "en": "In 1698 Lord Nguyen Phuc Chu sent Nguyen Huu Canh to survey and organize the southern lands. He set up Gia Dinh prefecture, with Tran Bien (Bien Hoa) and Phien Tran (Saigon) districts, made records of the population and encouraged settlers. He died in 1700 after a campaign near the Chan Lap border. Gia Dinh is the old name of the Saigon region."
+   },
+   "source": "Wikipedia vi/en: Nguyễn Hữu Cảnh, Gia Định; Đại Nam thực lục (tiền biên, qua Wikipedia); SGK Lịch sử và Địa lí 8 (tóm tắt trên loigiaihay.com)",
+   "vocab": [
+    {
+     "en": "prefecture",
+     "vi": "phủ"
+    },
+    {
+     "en": "population",
+     "vi": "dân cư"
+    }
+   ]
+  },
+  {
+   "id": "c19c_hatien",
+   "kind": "true",
+   "title": {
+    "vi": "Mạc Cửu và Hà Tiên (1708)",
+    "en": "Mac Cuu and Ha Tien (1708)"
+   },
+   "body": {
+    "vi": "Mạc Cửu là người Hoa từ Lôi Châu (Quảng Đông). Ông sang Chân Lạp, rồi mở mang vùng Hà Tiên thành nơi buôn bán đông đúc, thu hút người Việt, người Hoa, người Khmer và người Chăm. Năm 1708, ông xin thuộc về chúa Nguyễn Phúc Chu và được phong tổng binh Hà Tiên. Con ông là Mạc Thiên Tứ (Mạc Thiên Tích) tiếp tục phát triển Hà Tiên và lập Chiêu Anh Các để tập hợp văn nhân. Về sau Hà Tiên là một phần của Việt Nam.",
+    "en": "Mac Cuu was a man of Chinese origin from Loi Chau (Guangdong). He went to Chan Lap and built the Ha Tien area into a busy trading place that drew Vietnamese, Chinese, Khmer and Cham people. In 1708 he asked to come under Lord Nguyen Phuc Chu and was made military governor of Ha Tien. His son Mac Thien Tu (Mac Thien Tich) kept developing Ha Tien and founded the Chieu Anh Cac literary pavilion. Ha Tien later became part of Viet Nam."
+   },
+   "source": "Wikipedia vi/en: Mạc Cửu, Mạc Thiên Tứ, Hà Tiên; Gia Định thành thông chí (Trịnh Hoài Đức, qua Wikipedia); SGK Lịch sử và Địa lí 8 (tóm tắt trên loigiaihay.com)",
+   "vocab": [
+    {
+     "en": "military governor",
+     "vi": "tổng binh"
+    },
+    {
+     "en": "pavilion",
+     "vi": "gác, lầu"
+    }
+   ]
+  },
+  {
+   "id": "c19c_hatien_legend",
+   "kind": "legend",
+   "title": {
+    "vi": "Tên Hà Tiên (truyền thuyết)",
+    "en": "The name Ha Tien (legend)"
+   },
+   "body": {
+    "vi": "Có chuyện kể rằng Mạc Cửu thường thấy tiên hiện trên sông, nên đặt tên vùng đất là Hà Tiên, nghĩa là \"sông tiên\". Chuyện này chỉ lưu truyền trong dân gian, có nhiều cách kể, nên là truyền thuyết, chưa chắc có thật.",
+    "en": "A story says that Mac Cuu often saw fairies appear on the river, so he named the land Ha Tien, meaning \"the fairy river\". The tale was only passed down by word of mouth in several versions, so it is a legend, not a sure fact."
+   },
+   "source": "Wikipedia vi: Hà Tiên (ghi dị bản về tên gọi); truyện kể dân gian vùng Hà Tiên",
+   "vocab": [
+    {
+     "en": "fairy",
+     "vi": "tiên"
+    },
+    {
+     "en": "legend",
+     "vi": "truyền thuyết"
+    }
+   ]
+  },
+  {
+   "id": "c19c_taynambo",
+   "kind": "true",
+   "title": {
+    "vi": "Hoàn tất Tây Nam Bộ (khoảng 1757)",
+    "en": "The Southwest completed (about 1757)"
+   },
+   "body": {
+    "vi": "Trong khoảng 1750 đến 1757, Chân Lạp và Mạc Thiên Tứ lần lượt dâng đất cho chúa Nguyễn, chúa Nguyễn Phúc Khoát đặt thêm các đạo như Đông Khẩu, Tân Châu, Châu Đốc, và cho Long Xuyên, Kiên Giang thuộc Hà Tiên. Từ đó phần lớn vùng đồng bằng sông Cửu Long, tới Cà Mau, thuộc Đàng Trong. Các mốc cụ thể mỗi sách ghi hơi khác nhau, vì vậy người ta nói chung là \"khoảng năm 1757\".",
+    "en": "Between about 1750 and 1757, Chan Lap and Mac Thien Tu offered lands to the Nguyen lord, and Lord Nguyen Phuc Khoat set up additional districts such as Dong Khau, Tan Chau and Chau Doc, and attached Long Xuyen and Kien Giang to Ha Tien. From then, most of the Mekong Delta down to Ca Mau belonged to Dang Trong. Books give slightly different dates, so people usually say \"about 1757\"."
+   },
+   "source": "Wikipedia vi: Nam tiến, Nguyễn Phúc Khoát, Châu Đốc, Đồng bằng sông Cửu Long; SGK Lịch sử và Địa lí 8: bài Công cuộc khai phá vùng đất phía Nam; Wikipedia en: Nguyễn lords",
+   "vocab": [
+    {
+     "en": "delta",
+     "vi": "đồng bằng châu thổ"
+    },
+    {
+     "en": "district",
+     "vi": "đạo, đơn vị hành chính"
+    }
+   ]
+  },
+  {
+   "id": "c19c_hoangsa",
+   "kind": "true",
+   "title": {
+    "vi": "Đội Hoàng Sa thời chúa Nguyễn",
+    "en": "The Hoang Sa team of the Nguyen lords"
+   },
+   "body": {
+    "vi": "Theo Phủ biên tạp lục (Lê Quý Đôn, 1776) và các sách khác, chúa Nguyễn lập đội Hoàng Sa gồm dân binh ở Quảng Ngãi, mỗi năm ra khơi vào mùa biển lặng, nhặt hải vật và đồ của tàu đắm trên các đảo Hoàng Sa. Đội Bắc Hải cũng hoạt động ở những vùng đảo xa khác; một số nhà nghiên cứu cho rằng đội này cũng ra vùng Trường Sa. Năm lập đội và nhiều chi tiết còn được các nhà sử học bàn. Chủ quyền ngày nay là chuyện luật pháp và ngoại giao; thẻ này chỉ kể tư liệu lịch sử.",
+    "en": "According to Phu bien tap luc (Le Quy Don, 1776) and other books, the Nguyen lords set up the Hoang Sa team of militia from Quang Ngai, who sailed out each year in the calm season to gather sea goods and shipwreck cargo on the Hoang Sa islands. The Bac Hai team also worked in other far islands; some researchers say it also went to the Truong Sa area. The year the team began and many details are still discussed by historians. Present-day sovereignty is a matter of law and diplomacy; this card only tells the historical records."
+   },
+   "source": "Lê Quý Đôn, Phủ biên tạp lục (1776, qua Wikipedia vi: Đội Hoàng Sa); Wikipedia vi: Hoàng Sa, Trường Sa, Đội Bắc Hải; Đại Nam thực lục; Wikipedia en: Paracel Islands, Spratly Islands",
+   "vocab": [
+    {
+     "en": "islands",
+     "vi": "quần đảo"
+    },
+    {
+     "en": "militia",
+     "vi": "dân binh"
+    }
+   ]
+  },
+  {
+   "id": "c19c_sulieu",
+   "kind": "true",
+   "title": {
+    "vi": "Những chỗ sử liệu còn bàn",
+    "en": "Where the sources are still discussed"
+   },
+   "body": {
+    "vi": "Nhiều chi tiết trong bài này còn được các nhà sử học bàn: năm cưới của công chúa Ngọc Vạn, năm đúng của một số việc lập dinh, phủ, năm lập đội Hoàng Sa và phạm vi hoạt động của nó. Từ \"Nam tiến\" cũng được các nhà nghiên cứu dùng với nhiều cách hiểu khác nhau; nhiều người thích nói \"mở đất\" hoặc \"khai phá\" vì đó là công sức của nhiều dân tộc. Sử Việt Nam, sử Campuchia và sử Chăm có nhiều cách nhìn khác nhau về giai đoạn này.",
+    "en": "Many details in this episode are still discussed by historians: the year Princess Ngoc Van married, the exact years of some districts and prefectures, the year the Hoang Sa team began, and how far it went. The term \"Nam tien\" (the southward march) is also used in different ways; many scholars prefer \"opening land\" or \"settling\" because it was the work of many peoples. Vietnamese, Cambodian and Cham histories see this period in different ways."
+   },
+   "source": "Wikipedia vi/en: Nam tiến; Wikipedia en: History of Cambodia, Nguyễn lords; SGK Lịch sử và Địa lí 8 (tóm tắt trên loigiaihay.com); các tài liệu nghiên cứu Hoàng Sa của nhiều nhà sử học",
+   "vocab": [
+    {
+     "en": "scholar",
+     "vi": "học giả"
+    },
+    {
+     "en": "sources",
+     "vi": "sử liệu, nguồn"
+    }
+   ]
+  },
+  {
+   "id": "c19c_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Hà, đoàn khẩn hoang và con hổ (hư cấu)",
+    "en": "Ha, the settlers and the tiger (fiction)"
+   },
+   "body": {
+    "vi": "Cô bé Hà, đoàn khẩn hoang, toán cướp rừng và con hổ dữ đều do trò chơi tưởng tượng, không có trong sử sách. Trận đánh chỉ là cách nhắc rằng khai hoang là việc gian khổ, nhiều nguy hiểm. Sử thật là công sức của rất nhiều người dân, nhiều dân tộc, phần lớn không để lại tên.",
+    "en": "The girl Ha, the settlers, the forest bandits and the fierce tiger are all invented by the game and are not in the history books. The battle only reminds us that clearing land was hard and dangerous. The true story is the work of very many ordinary people of many peoples, most of whom left no name."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "tiger",
+     "vi": "hổ, cọp"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q19c_01",
+   "topic": "ep19c_namtien",
+   "q": {
+    "vi": "Năm 1558, ai xin vào trấn thủ Thuận Hóa, mở đầu thời các chúa Nguyễn ở Đàng Trong?",
+    "en": "In 1558, who asked to go and govern Thuan Hoa, starting the Nguyen lords' rule in Dang Trong?"
+   },
+   "choices": [
+    {
+     "vi": "Nguyễn Hoàng",
+     "en": "Nguyen Hoang"
+    },
+    {
+     "vi": "Mạc Cửu",
+     "en": "Mac Cuu"
+    },
+    {
+     "vi": "Đào Duy Từ",
+     "en": "Dao Duy Tu"
+    },
+    {
+     "vi": "Nguyễn Hữu Cảnh",
+     "en": "Nguyen Huu Canh"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Nguyễn Hoàng vào Thuận Hóa năm 1558; con cháu ông là các chúa Nguyễn.",
+    "en": "Nguyen Hoang went to Thuan Hoa in 1558; his descendants were the Nguyen lords."
+   }
+  },
+  {
+   "id": "q19c_02",
+   "topic": "ep19c_namtien",
+   "q": {
+    "vi": "Năm 1611, chúa Nguyễn lập phủ nào ở phía nam đèo Cù Mông?",
+    "en": "In 1611 the Nguyen lord set up which prefecture south of the Cu Mong Pass?"
+   },
+   "choices": [
+    {
+     "vi": "Gia Định",
+     "en": "Gia Dinh"
+    },
+    {
+     "vi": "Phú Yên",
+     "en": "Phu Yen"
+    },
+    {
+     "vi": "Hà Tiên",
+     "en": "Ha Tien"
+    },
+    {
+     "vi": "Thuận Hóa",
+     "en": "Thuan Hoa"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Phủ Phú Yên được lập năm 1611, gồm hai huyện Đồng Xuân và Tuy Hòa.",
+    "en": "Phu Yen prefecture was set up in 1611, with the two districts Dong Xuan and Tuy Hoa."
+   }
+  },
+  {
+   "id": "q19c_03",
+   "topic": "ep19c_namtien",
+   "q": {
+    "vi": "Trước khi người Việt vào, dải đất miền Trung phía nam vốn là của vương quốc nào?",
+    "en": "Before the Vietnamese arrived, which kingdom held the southern part of central Vietnam?"
+   },
+   "choices": [
+    {
+     "vi": "Phù Nam",
+     "en": "Funan"
+    },
+    {
+     "vi": "Chân Lạp",
+     "en": "Chan Lap"
+    },
+    {
+     "vi": "Champa",
+     "en": "Champa"
+    },
+    {
+     "vi": "Đại Cồ Việt",
+     "en": "Dai Co Viet"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Champa là vương quốc của người Chăm. Phù Nam và Chân Lạp ở vùng sông Cửu Long.",
+    "en": "Champa was the kingdom of the Cham people. Funan and Chan Lap were in the Mekong region."
+   }
+  },
+  {
+   "id": "q19c_04",
+   "topic": "ep19c_namtien",
+   "q": {
+    "vi": "Năm 1698, Nguyễn Hữu Cảnh được cử vào Nam và đặt ra phủ nào?",
+    "en": "In 1698, Nguyen Huu Canh was sent south and set up which prefecture?"
+   },
+   "choices": [
+    {
+     "vi": "Phủ Gia Định",
+     "en": "Gia Dinh prefecture"
+    },
+    {
+     "vi": "Phủ Phú Yên",
+     "en": "Phu Yen prefecture"
+    },
+    {
+     "vi": "Phủ Thuận Hóa",
+     "en": "Thuan Hoa prefecture"
+    },
+    {
+     "vi": "Phủ Hoài Đức",
+     "en": "Hoai Duc prefecture"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Phủ Gia Định gồm dinh Trấn Biên và dinh Phiên Trấn, là nền móng của vùng Sài Gòn.",
+    "en": "Gia Dinh prefecture included Tran Bien and Phien Tran and was the foundation of the Saigon region."
+   }
+  },
+  {
+   "id": "q19c_05",
+   "topic": "ep19c_namtien",
+   "q": {
+    "vi": "Năm 1708, Mạc Cửu xin thuộc về chúa Nguyễn. Ông là người thế nào?",
+    "en": "In 1708 Mac Cuu asked to come under the Nguyen lord. Who was he?"
+   },
+   "choices": [
+    {
+     "vi": "Một vị vua Khmer",
+     "en": "A Khmer king"
+    },
+    {
+     "vi": "Người Hoa mở mang vùng Hà Tiên",
+     "en": "A Chinese man who developed the Ha Tien area"
+    },
+    {
+     "vi": "Một vị tướng nhà Mạc ở Cao Bằng",
+     "en": "A general of the Mac in Cao Bang"
+    },
+    {
+     "vi": "Một thương nhân Nhật Bản",
+     "en": "A Japanese merchant"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Mạc Cửu là người Hoa gốc Lôi Châu, mở mang Hà Tiên và được phong tổng binh.",
+    "en": "Mac Cuu was of Chinese origin from Loi Chau; he developed Ha Tien and was made military governor."
+   }
+  },
+  {
+   "id": "q19c_06",
+   "topic": "ep19c_namtien",
+   "q": {
+    "vi": "Ai đã cùng khai khẩn vùng đất phương Nam?",
+    "en": "Who cleared land together in the south?"
+   },
+   "choices": [
+    {
+     "vi": "Chỉ có người Việt",
+     "en": "Only the Vietnamese"
+    },
+    {
+     "vi": "Người Việt, người Hoa, người Chăm, người Khmer và các dân tộc khác",
+     "en": "Vietnamese, Chinese, Cham, Khmer and other peoples"
+    },
+    {
+     "vi": "Chỉ có quân đội của chúa Nguyễn",
+     "en": "Only the Nguyen lords' army"
+    },
+    {
+     "vi": "Chỉ có người nước ngoài",
+     "en": "Only foreigners"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Công cuộc mở đất là công sức của nhiều dân tộc, trong đó có cả những người đã sống ở đó từ trước.",
+    "en": "Opening the land was the work of many peoples, including those who had already lived there."
+   }
+  },
+  {
+   "id": "q19c_07",
+   "topic": "ep19c_namtien",
+   "q": {
+    "vi": "Hoàng Sa gắn với đội nào của các chúa Nguyễn theo sách xưa?",
+    "en": "According to old books, the Nguyen lords' team linked to the Hoang Sa islands was which one?"
+   },
+   "choices": [
+    {
+     "vi": "Đội quân Tây Sơn",
+     "en": "The Tay Son army"
+    },
+    {
+     "vi": "Đội Thanh Hóa",
+     "en": "The Thanh Hoa team"
+    },
+    {
+     "vi": "Đội Hoàng Sa",
+     "en": "The Hoang Sa team"
+    },
+    {
+     "vi": "Đội Hà Tiên",
+     "en": "The Ha Tien team"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Đội Hoàng Sa gồm dân binh ở Quảng Ngãi, ra đảo nhặt hải vật. Năm lập đội còn được bàn.",
+    "en": "The Hoang Sa team was made of militia from Quang Ngai who went to the islands to gather sea goods. The year it began is still discussed."
+   }
+  },
+  {
+   "id": "q19c_08",
+   "topic": "ep19c_namtien",
+   "q": {
+    "vi": "Chuyện Mạc Cửu thấy tiên trên sông nên đặt tên Hà Tiên nên được hiểu thế nào?",
+    "en": "How should we treat the story that Mac Cuu saw fairies on the river and named the place Ha Tien?"
+   },
+   "choices": [
+    {
+     "vi": "Là sự thật chắc chắn",
+     "en": "A sure fact"
+    },
+    {
+     "vi": "Là một điều luật",
+     "en": "A law"
+    },
+    {
+     "vi": "Là truyền thuyết dân gian, chưa chắc có thật",
+     "en": "A folk legend that may not be true"
+    },
+    {
+     "vi": "Là chuyện của trò chơi bịa ra",
+     "en": "Something the game made up"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Chuyện chỉ được kể trong dân gian với nhiều cách kể nên là truyền thuyết.",
+    "en": "The story was only told by word of mouth in several versions, so it is a legend."
+   }
+  },
+  {
+   "id": "q19c_09",
+   "topic": "ep19c_namtien",
+   "q": {
+    "vi": "Gia Định là tên cũ của vùng đất nào ngày nay?",
+    "en": "Gia Dinh was the old name of which region today?"
+   },
+   "choices": [
+    {
+     "vi": "Hà Nội",
+     "en": "Hanoi"
+    },
+    {
+     "vi": "Huế",
+     "en": "Hue"
+    },
+    {
+     "vi": "Vùng Sài Gòn – Thành phố Hồ Chí Minh",
+     "en": "The Saigon region, Ho Chi Minh City"
+    },
+    {
+     "vi": "Hội An",
+     "en": "Hoi An"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Gia Định là tên cũ của vùng Sài Gòn, nay là Thành phố Hồ Chí Minh.",
+    "en": "Gia Dinh was the old name of the Saigon region, today Ho Chi Minh City."
+   }
+  },
+  {
+   "id": "q19c_10",
+   "topic": "ep19c_namtien",
+   "q": {
+    "vi": "'Settler' trong tiếng Việt nghĩa là gì?",
+    "en": "What is a 'settler' in Vietnamese?"
+   },
+   "choices": [
+    {
+     "vi": "Người đi khai hoang, lập làng",
+     "en": "Someone who clears land and builds villages"
+    },
+    {
+     "vi": "Quan trấn thủ",
+     "en": "A governor"
+    },
+    {
+     "vi": "Thuyền buôn",
+     "en": "A merchant ship"
+    },
+    {
+     "vi": "Đồn lũy",
+     "en": "A rampart"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Lưu dân là những người đi khai hoang, lập làng ở vùng đất mới.",
+    "en": "Luu dan were people who cleared land and built villages in new places."
+   }
+  }
+ ]
+}

@@ -1,0 +1,967 @@
+{
+ "id": "ep26b_1976_1989",
+ "status": "draft",
+ "era": {
+  "vi": "Thống nhất và xây dựng đất nước",
+  "en": "Reunification and rebuilding"
+ },
+ "year": {
+  "vi": "1976 – 1989",
+  "en": "1976 - 1989"
+ },
+ "title": {
+  "vi": "Những năm khó khăn sau thống nhất",
+  "en": "The hard years after reunification"
+ },
+ "blurb": {
+  "vi": "Sau khi thống nhất, đất nước vừa xây dựng lại vừa chịu thiếu thốn, cấm vận và xung đột ở biên giới. Nhưng người dân bền bỉ và sáng tạo, như khoán hộ, đã chuẩn bị nền cho Đổi Mới. Màn chơi là phép ẩn dụ: bạn bảo vệ ruộng lúa khỏi bão và sâu bệnh, không phải một trận đánh có thật.",
+  "en": "After reunification the country rebuilt while facing shortages, an embargo and border conflicts. Yet patient, inventive people, as with household farming contracts, helped lay the ground for Doi Moi. The level is a metaphor: you protect a rice field from storms and pests, it is not a real battle."
+ },
+ "objective": {
+  "vi": "Bảo vệ ruộng lúa của làng khỏi bão, sâu bệnh và đợt sâu hại lớn!",
+  "en": "Protect the village rice field from storms, pests and the great pest swarm!"
+ },
+ "art": {
+  "bg": "ep06_lynamde_bg",
+  "card": "ep26b_1976_1989_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "defend",
+  "modifier": "none",
+  "rule": "none",
+  "faction_color": "#9a7b2e",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 0,
+    "heavy": 0
+   },
+   {
+    "light": 3,
+    "archer": 2,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 3,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Đàn sâu hại lớn",
+    "en": "The great pest swarm"
+   },
+   "hp": 500,
+   "escort": {
+    "light": 2
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep26b_1976_1989_b1",
+   "who": "ong_su",
+   "text": {
+    "vi": "Ngày 2/7/1976, nước ta có tên là Cộng hòa xã hội chủ nghĩa Việt Nam. Đất nước đã thống nhất, nhưng chiến tranh để lại nhiều hậu quả: cầu đường, nhà máy, ruộng đồng bị hư hại, nhiều nơi còn bom mìn.",
+    "en": "On 2 July 1976 the country took the name Socialist Republic of Viet Nam. The land was united, but the war had left deep damage: roads, bridges, factories and fields were ruined, and many places still had unexploded bombs and mines."
+   },
+   "unlock": [
+    "c26b_background"
+   ]
+  },
+  {
+   "art": "ep26b_1976_1989_b2",
+   "who": "ong_su",
+   "text": {
+    "vi": "Những năm đó gọi là thời bao cấp. Nhà nước phân phối gạo, vải, đường, thịt theo tem phiếu và sổ gạo. Hàng hóa thiếu, nhiều gia đình phải ăn độn thêm khoai, sắn.",
+    "en": "Those years are called the subsidy period. The state shared out rice, cloth, sugar and meat through coupons and rice books. Goods were scarce, and many families stretched their rice with sweet potato and cassava."
+   },
+   "unlock": [
+    "c26b_baocap"
+   ]
+  },
+  {
+   "art": "ep26b_1976_1989_b3",
+   "who": "ha_nongdan",
+   "name": {
+    "vi": "Hà",
+    "en": "Ha"
+   },
+   "text": {
+    "vi": "Cháu là Hà, nhà cháu làm ruộng ở một làng quê. Mẹ cháu cất kỹ sổ gạo và tem phiếu. Cháu muốn giữ cho ruộng lúa của làng được mùa!",
+    "en": "I am Ha, and my family farms in a village. My mother keeps our rice book and coupons safe. I want to protect our village's rice field so we get a good harvest!"
+   },
+   "unlock": [
+    "c26b_fiction"
+   ]
+  },
+  {
+   "art": "ep26b_1976_1989_b4",
+   "who": "ong_su",
+   "text": {
+    "vi": "Sau năm 1975, Mỹ vẫn duy trì lệnh cấm vận với Việt Nam. Việc buôn bán và nhận giúp đỡ từ nhiều nước vì thế rất khó khăn. Mãi đến năm 1994 lệnh này mới được bãi bỏ.",
+    "en": "After 1975 the United States kept a trade embargo on Viet Nam, so trade and getting help from many countries was very hard. The embargo was only lifted in 1994."
+   },
+   "unlock": [
+    "c26b_embargo"
+   ]
+  },
+  {
+   "art": "ep26b_1976_1989_b5",
+   "who": "ong_su",
+   "text": {
+    "vi": "Hòa bình chưa trọn vẹn. Từ năm 1977, các làng biên giới Tây Nam nhiều lần bị tấn công từ phía chính quyền Khmer Đỏ ở Campuchia. Chính quyền này đã gây ra tội ác diệt chủng với chính người dân Campuchia.",
+    "en": "Peace was not yet complete. From 1977 villages on the southwest border were attacked several times by the Khmer Rouge government of Cambodia. That government had committed genocide against its own people."
+   },
+   "unlock": [
+    "c26b_campuchia"
+   ]
+  },
+  {
+   "art": "ep26b_1976_1989_b6",
+   "who": "ong_su",
+   "text": {
+    "vi": "Cuối năm 1978 đầu năm 1979, lực lượng Campuchia cùng quân tình nguyện Việt Nam đưa chế độ Khmer Đỏ ra khỏi quyền lực, giúp người dân Campuchia thoát họa diệt chủng. Nhiều nước lúc đó đánh giá sự việc này rất khác nhau.",
+    "en": "In late 1978 and early 1979, Cambodian forces and Vietnamese volunteer troops ended Khmer Rouge rule, freeing the Cambodian people from genocide. Many countries judged these events very differently at the time."
+   }
+  },
+  {
+   "art": "ep26b_1976_1989_b7",
+   "who": "ong_su",
+   "text": {
+    "vi": "Ngày 17/2/1979, xung đột nổ ra ở biên giới phía Bắc. Cuộc chiến kéo dài khoảng một tháng, nhưng căng thẳng ở biên giới còn nhiều năm. Hai nước có cách gọi và đánh giá khác nhau; ở đây ta chỉ nhớ hậu quả đau thương cho người dân biên giới và mong hòa bình.",
+    "en": "On 17 February 1979 fighting broke out on the northern border. The war lasted about a month, but tension on the border continued for years. The two countries call and judge it differently; here we remember the suffering of border families and hope for peace."
+   },
+   "unlock": [
+    "c26b_north"
+   ]
+  },
+  {
+   "art": "ep26b_1976_1989_b8",
+   "who": "ong_su",
+   "text": {
+    "vi": "Trong lúc khó khăn, nhiều người rời quê hương bằng thuyền nhỏ ra biển để tìm cuộc sống mới. Biển rất nguy hiểm, và nhiều gia đình đã chịu mất mát. Mỗi người ra đi có hoàn cảnh riêng.",
+    "en": "In these hard times many people left their homeland in small boats to seek a new life. The sea was very dangerous, and many families suffered losses. Each person who left had their own reasons."
+   },
+   "unlock": [
+    "c26b_boat"
+   ]
+  },
+  {
+   "art": "ep26b_1976_1989_b9",
+   "who": "ong_su",
+   "text": {
+    "vi": "Đến lượt em! Màn chơi là phép ẩn dụ về mùa gặt: hãy giúp Hà bảo vệ ruộng lúa của làng khỏi bão và sâu bệnh. Đây không phải trận đánh thật!",
+    "en": "Your turn! The level is a metaphor for harvest time: help Ha protect the village rice field from storms and pests. It is not a real battle!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep26b_1976_1989_b10",
+   "who": "ong_su",
+   "text": {
+    "vi": "Người dân và các địa phương không đứng yên. Tháng 8/1979, Hội nghị Trung ương 6 chủ trương cho sản xuất \"bung ra\". Một số nơi như Hải Phòng, Long An và Thành phố Hồ Chí Minh đã thử những cách làm mới.",
+    "en": "People and local governments did not stand still. In August 1979 the Sixth Central Committee meeting allowed production to \"spread out\". Some places, such as Hai Phong, Long An and Ho Chi Minh City, tried new ways of working."
+   },
+   "unlock": [
+    "c26b_early"
+   ]
+  },
+  {
+   "art": "ep26b_1976_1989_b11",
+   "who": "ha_nongdan",
+   "name": {
+    "vi": "Hà",
+    "en": "Ha"
+   },
+   "text": {
+    "vi": "Ngày 13/1/1981, Chỉ thị 100 (khoán 100) giao sản phẩm cho nhóm và người lao động. Cháu thấy bố mẹ chăm ruộng hăng hơn, vì làm nhiều thì được hưởng nhiều!",
+    "en": "On 13 January 1981 Directive 100 (khoan 100) tied farm output to groups and workers. I see my parents tend the field with more energy, because the more they grow, the more they receive!"
+   },
+   "unlock": [
+    "c26b_khoan100"
+   ]
+  },
+  {
+   "art": "ep26b_1976_1989_b12",
+   "who": "ong_su",
+   "text": {
+    "vi": "Tháng 12/1986, Đại hội VI của Đảng Cộng sản Việt Nam quyết định đổi mới. Ngày 5/4/1988, Nghị quyết 10 (khoán 10) cho hộ nông dân tự chủ hơn trên ruộng nhận khoán.",
+    "en": "In December 1986 the Sixth Congress of the Communist Party of Viet Nam decided on renewal (Doi Moi). On 5 April 1988 Resolution 10 (khoan 10) gave farm households more freedom on the land they were assigned."
+   },
+   "unlock": [
+    "c26b_dh6",
+    "c26b_khoan10"
+   ]
+  },
+  {
+   "art": "ep26b_1976_1989_b13",
+   "who": "ong_su",
+   "text": {
+    "vi": "Năm 1989, nước ta xuất khẩu hơn một triệu tấn gạo. Cũng trong năm đó, quân tình nguyện Việt Nam hoàn thành việc rút khỏi Campuchia.",
+    "en": "In 1989 Viet Nam exported more than a million tonnes of rice. In the same year Vietnamese volunteer troops completed their withdrawal from Cambodia."
+   },
+   "unlock": [
+    "c26b_withdraw"
+   ]
+  },
+  {
+   "art": "ep26b_1976_1989_b14",
+   "who": "ong_su",
+   "text": {
+    "vi": "Những năm 1976 – 1989 rất gian khó. Nhưng người dân đã bền bỉ, sáng tạo, như \"khoán hộ\" ở ruộng đồng, và chính những thử nghiệm ấy đã chuẩn bị nền cho công cuộc Đổi Mới.",
+    "en": "The years 1976 to 1989 were very hard. Yet people were patient and inventive, as with household farming contracts in the fields, and those experiments helped lay the ground for Doi Moi."
+   },
+   "unlock": [
+    "c26b_perspectives"
+   ]
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Ngày 2/7/1976, nước ta lấy tên Cộng hòa xã hội chủ nghĩa Việt Nam. Thời bao cấp thiếu thốn, hàng hóa phân phối theo tem phiếu.",
+   "en": "On 2 July 1976 the country took the name Socialist Republic of Viet Nam. The subsidy period was a time of shortage, with goods shared by coupons."
+  },
+  {
+   "vi": "Nước ta chịu cấm vận, và có xung đột ở biên giới Tây Nam (1977–1979) và biên giới phía Bắc (1979).",
+   "en": "The country faced an embargo and fighting on the southwest border (1977-1979) and the northern border (1979)."
+  },
+  {
+   "vi": "Quân tình nguyện Việt Nam giúp nhân dân Campuchia thoát họa diệt chủng và rút hết quân năm 1989.",
+   "en": "Vietnamese volunteer troops helped the Cambodian people escape genocide and had withdrawn completely by 1989."
+  },
+  {
+   "vi": "Khoán 100 (1981), khoán 10 (1988) và nhiều thử nghiệm của người dân đã chuẩn bị cho Đổi Mới (12/1986).",
+   "en": "Khoan 100 (1981), khoan 10 (1988) and many experiments by ordinary people helped prepare Doi Moi (December 1986)."
+  },
+  {
+   "vi": "Hà và màn bảo vệ ruộng lúa là hư cấu, chỉ là phép ẩn dụ cho mùa gặt khó khăn.",
+   "en": "Ha and the rice-field level are fiction, only a metaphor for a hard harvest."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Ruộng lúa nằm ở giữa, hãy đứng gần để che chắn.",
+   "en": "The rice field is in the middle; stay close to shield it."
+  },
+  {
+   "vi": "Dọn các đợt nhỏ trước khi đợt sâu bệnh lớn kéo đến.",
+   "en": "Clear the small waves before the big pest swarm arrives."
+  },
+  {
+   "vi": "Đừng đi quá xa, hãy luôn quay lại giữ ruộng.",
+   "en": "Do not wander far; keep coming back to guard the field."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "ha_nongdan",
+    "name": {
+     "vi": "Hà",
+     "en": "Ha"
+    },
+    "text": {
+     "vi": "Mây đen kéo tới rồi! Giữ ruộng lúa nhé!",
+     "en": "Dark clouds are coming! Protect the rice field!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Historian"
+    },
+    "text": {
+     "vi": "Một đàn sâu hại lớn kéo đến. Bình tĩnh và giữ vững cánh đồng!",
+     "en": "A great swarm of pests is coming. Stay calm and hold the field!"
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "ha_nongdan",
+    "name": {
+     "vi": "Hà",
+     "en": "Ha"
+    },
+    "text": {
+     "vi": "Lúa vẫn còn xanh! Cố thêm chút nữa!",
+     "en": "The rice is still green! A little more!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Historian"
+    },
+    "text": {
+     "vi": "Ruộng lúa đã an toàn, mùa gặt sẽ có hạt thóc vàng. Giỏi lắm!",
+     "en": "The field is safe and the harvest will bring golden grain. Well done!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Đàn sâu hại lớn đã tan, ruộng lúa an toàn (trong game).",
+    "en": "The great pest swarm is gone and the rice field is safe (in the game)."
+   },
+   "codex": "c26b_khoan100"
+  }
+ },
+ "codex": [
+  {
+   "id": "c26b_background",
+   "kind": "true",
+   "title": {
+    "vi": "Đất nước sau thống nhất",
+    "en": "The country after reunification"
+   },
+   "body": {
+    "vi": "Ngày 2/7/1976, Quốc hội đặt tên nước là Cộng hòa xã hội chủ nghĩa Việt Nam. Tháng 12/1976, Đại hội IV đề ra kế hoạch 5 năm 1976–1980. Chiến tranh đã làm hư hại nhiều cầu đường, nhà máy, ruộng đồng và để lại bom mìn, nên việc xây dựng lại rất khó khăn.",
+    "en": "On 2 July 1976 the National Assembly named the country the Socialist Republic of Viet Nam. In December 1976 the Fourth Congress set a five-year plan for 1976-1980. The war had damaged many roads, bridges, factories and fields and left unexploded ordnance, so rebuilding was hard."
+   },
+   "source": "Wikipedia vi: Việt Nam; Wikipedia en: Socialist Republic of Vietnam; Wikipedia en: History of Vietnam (1976-present)",
+   "vocab": [
+    {
+     "en": "to rebuild",
+     "vi": "xây dựng lại"
+    },
+    {
+     "en": "damage",
+     "vi": "sự hư hại"
+    }
+   ]
+  },
+  {
+   "id": "c26b_baocap",
+   "kind": "true",
+   "title": {
+    "vi": "Thời bao cấp",
+    "en": "The subsidy period"
+   },
+   "body": {
+    "vi": "Trong thời bao cấp, nhà nước quản lý và phân phối nhiều hàng hóa như gạo, vải, đường, thịt theo định lượng, bằng tem phiếu và sổ gạo. Hàng thiếu, giá chợ cao, nhiều gia đình ăn độn khoai, sắn. Cách làm này đã có ở miền Bắc từ trước và được mở rộng cả nước sau 1975.",
+    "en": "In the subsidy period the state ran and shared out many goods such as rice, cloth, sugar and meat in fixed amounts, using coupons and rice books. Goods were short, market prices were high, and many families stretched rice with sweet potato and cassava. This system existed in the North earlier and was extended nationwide after 1975."
+   },
+   "source": "Wikipedia vi: Bao cấp; Wikipedia en: Bao cap; nvsk.vnanet.vn (Đổi mới 1986-1995)",
+   "vocab": [
+    {
+     "en": "coupon",
+     "vi": "tem phiếu"
+    },
+    {
+     "en": "shortage",
+     "vi": "sự thiếu thốn"
+    }
+   ]
+  },
+  {
+   "id": "c26b_embargo",
+   "kind": "true",
+   "title": {
+    "vi": "Cấm vận",
+    "en": "The embargo"
+   },
+   "body": {
+    "vi": "Sau năm 1975, Mỹ duy trì lệnh cấm vận thương mại với Việt Nam. Lệnh này được bãi bỏ ngày 3/2/1994 và hai nước thiết lập quan hệ ngoại giao năm 1995. Cấm vận làm việc buôn bán và vay vốn của nước ta thêm khó khăn.",
+    "en": "After 1975 the United States kept a trade embargo on Viet Nam. It was lifted on 3 February 1994, and the two countries established diplomatic relations in 1995. The embargo made trade and borrowing harder for Viet Nam."
+   },
+   "source": "Wikipedia en: United States embargo against Vietnam; Wikipedia vi: Cấm vận Việt Nam",
+   "vocab": [
+    {
+     "en": "embargo",
+     "vi": "lệnh cấm vận"
+    },
+    {
+     "en": "trade",
+     "vi": "buôn bán"
+    }
+   ]
+  },
+  {
+   "id": "c26b_campuchia",
+   "kind": "true",
+   "title": {
+    "vi": "Biên giới Tây Nam và Campuchia",
+    "en": "The southwest border and Cambodia"
+   },
+   "body": {
+    "vi": "Từ 1977, quân Khmer Đỏ (chính quyền Pol Pot) nhiều lần tấn công các làng biên giới Tây Nam của Việt Nam. Chế độ này cũng bị cho là gây tội ác diệt chủng với chính người dân Campuchia, ước tính hàng triệu người đã chết. Ngày 7/1/1979, lực lượng Campuchia cùng quân tình nguyện Việt Nam vào Phnom Penh, chấm dứt chế độ đó. Nhiều nước lúc ấy đánh giá sự kiện này khác nhau.",
+    "en": "From 1977 the Khmer Rouge (the Pol Pot government) attacked Vietnamese border villages in the southwest several times. That regime also committed genocide against its own Cambodian people, with estimates of millions of deaths. On 7 January 1979 Cambodian forces and Vietnamese volunteer troops entered Phnom Penh and ended that regime. Many countries judged these events differently at the time."
+   },
+   "source": "Wikipedia vi: Chiến tranh biên giới Tây Nam; Wikipedia en: Cambodian-Vietnamese War; Wikipedia en: Cambodian genocide",
+   "vocab": [
+    {
+     "en": "genocide",
+     "vi": "diệt chủng"
+    },
+    {
+     "en": "border",
+     "vi": "biên giới"
+    }
+   ]
+  },
+  {
+   "id": "c26b_north",
+   "kind": "true",
+   "title": {
+    "vi": "Biên giới phía Bắc 1979",
+    "en": "The northern border, 1979"
+   },
+   "body": {
+    "vi": "Ngày 17/2/1979, quân Trung Quốc tiến vào các tỉnh biên giới phía Bắc của Việt Nam. Cuộc chiến kéo dài đến giữa tháng 3/1979. Sau đó, căng thẳng ở biên giới còn nhiều năm. Quan hệ hai nước được bình thường hóa năm 1991. Hai bên có cách gọi và đánh giá khác nhau về cuộc chiến này.",
+    "en": "On 17 February 1979 Chinese forces entered Viet Nam's northern border provinces. The fighting lasted until mid-March 1979. Tension along the border continued for years afterwards. Relations between the two countries were normalised in 1991. The two sides call and judge this war differently."
+   },
+   "source": "Wikipedia vi: Chiến tranh biên giới Việt–Trung 1979; Wikipedia en: Sino-Vietnamese War",
+   "vocab": [
+    {
+     "en": "border province",
+     "vi": "tỉnh biên giới"
+    },
+    {
+     "en": "to normalise",
+     "vi": "bình thường hóa"
+    }
+   ]
+  },
+  {
+   "id": "c26b_boat",
+   "kind": "true",
+   "title": {
+    "vi": "Người ra khơi",
+    "en": "People who left by sea"
+   },
+   "body": {
+    "vi": "Từ cuối thập niên 1970, hàng trăm nghìn người rời Việt Nam bằng thuyền nhỏ, thường gọi là \"thuyền nhân\". Họ ra đi vì nhiều lý do, như đời sống khó khăn, hậu quả chiến tranh và thay đổi xã hội. Hành trình trên biển rất nguy hiểm. Năm 1989 một hội nghị quốc tế ở Geneva đưa ra Kế hoạch hành động toàn diện để giải quyết vấn đề này.",
+    "en": "From the late 1970s hundreds of thousands of people left Viet Nam in small boats, often called boat people. They left for many reasons, such as hard living conditions, the effects of war and social change. The sea voyage was very dangerous. In 1989 an international conference in Geneva adopted the Comprehensive Plan of Action to deal with the issue."
+   },
+   "source": "Wikipedia en: Vietnamese boat people; Wikipedia vi: Thuyền nhân Việt Nam; UNHCR",
+   "vocab": [
+    {
+     "en": "boat people",
+     "vi": "thuyền nhân"
+    },
+    {
+     "en": "refugee",
+     "vi": "người tị nạn"
+    }
+   ]
+  },
+  {
+   "id": "c26b_early",
+   "kind": "true",
+   "title": {
+    "vi": "Những thử nghiệm sớm",
+    "en": "Early experiments"
+   },
+   "body": {
+    "vi": "Tháng 8/1979, Hội nghị Trung ương 6 chủ trương cho sản xuất \"bung ra\", tức nới lỏng một số ràng buộc. Một số địa phương như Hải Phòng, Long An và Thành phố Hồ Chí Minh đã thử cách làm mới trong nông nghiệp, sản xuất và lưu thông hàng hóa, đôi khi vượt khuôn khổ cũ, thường gọi là \"xé rào\".",
+    "en": "In August 1979 the Sixth Central Committee meeting allowed production to \"spread out\", meaning some restrictions were loosened. Some localities, such as Hai Phong, Long An and Ho Chi Minh City, tried new ways in farming, production and trade, sometimes going beyond the old rules, which was nicknamed \"breaking the fence\"."
+   },
+   "source": "nvsk.vnanet.vn (Đổi mới 1986-1995); Wikipedia vi: Đổi Mới; Wikipedia en: Đổi Mới",
+   "vocab": [
+    {
+     "en": "experiment",
+     "vi": "thử nghiệm"
+    },
+    {
+     "en": "to loosen",
+     "vi": "nới lỏng"
+    }
+   ]
+  },
+  {
+   "id": "c26b_khoan100",
+   "kind": "true",
+   "title": {
+    "vi": "Khoán 100 (1981)",
+    "en": "Khoan 100 (1981)"
+   },
+   "body": {
+    "vi": "Ngày 13/1/1981, Ban Bí thư ra Chỉ thị 100, gọi là khoán 100, thực hiện khoán sản phẩm đến nhóm và người lao động trong hợp tác xã nông nghiệp. Nông dân được hưởng phần vượt khoán nên chăm sóc ruộng hăng hơn, và sản lượng lương thực tăng lên trong những năm đầu. Trước đó một số nơi, như Vĩnh Phúc và Hải Phòng, đã tự làm thử cách khoán.",
+    "en": "On 13 January 1981 the Party Secretariat issued Directive 100, called khoan 100, which tied farm output to groups and workers within farming cooperatives. Farmers kept the extra beyond their quota, so they tended fields harder, and food output rose in the first years. Before that, some places, such as Vinh Phuc and Hai Phong, had tried contracting on their own."
+   },
+   "source": "Wikipedia vi: Khoán 100; nvsk.vnanet.vn (Đổi mới 1986-1995); Wikipedia vi: Kim Ngọc",
+   "vocab": [
+    {
+     "en": "cooperative",
+     "vi": "hợp tác xã"
+    },
+    {
+     "en": "quota",
+     "vi": "mức khoán"
+    }
+   ]
+  },
+  {
+   "id": "c26b_dh6",
+   "kind": "true",
+   "title": {
+    "vi": "Đại hội VI",
+    "en": "The Sixth Congress"
+   },
+   "body": {
+    "vi": "Tháng 12/1986, Đại hội VI của Đảng Cộng sản Việt Nam khẳng định cần đổi mới toàn diện, nhìn thẳng vào khó khăn của đất nước. Đây là mốc mở đầu công cuộc Đổi Mới, sẽ được kể ở bài sau.",
+    "en": "In December 1986 the Sixth Congress of the Communist Party of Viet Nam declared that full renewal was needed and faced the country's difficulties openly. It marked the start of Doi Moi, told in the next episode."
+   },
+   "source": "Wikipedia vi: Đại hội đại biểu toàn quốc lần thứ VI của Đảng Cộng sản Việt Nam; Wikipedia en: Đổi Mới",
+   "vocab": [
+    {
+     "en": "congress",
+     "vi": "đại hội"
+    },
+    {
+     "en": "renewal",
+     "vi": "đổi mới"
+    }
+   ]
+  },
+  {
+   "id": "c26b_khoan10",
+   "kind": "true",
+   "title": {
+    "vi": "Khoán 10 (1988)",
+    "en": "Khoan 10 (1988)"
+   },
+   "body": {
+    "vi": "Ngày 5/4/1988, Bộ Chính trị ra Nghị quyết 10, gọi là khoán 10. Hộ nông dân được coi là đơn vị sản xuất tự chủ và được nhận ruộng để canh tác ổn định. Nhờ vậy năng suất tăng, và năm 1989 nước ta xuất khẩu hơn một triệu tấn gạo.",
+    "en": "On 5 April 1988 the Politburo issued Resolution 10, called khoan 10. The farm household was treated as an independent unit of production and received land to farm steadily. Productivity rose, and in 1989 Viet Nam exported more than a million tonnes of rice."
+   },
+   "source": "Wikipedia vi: Khoán 10; Wikipedia en: Đổi Mới; nvsk.vnanet.vn (Đổi mới 1986-1995)",
+   "vocab": [
+    {
+     "en": "household",
+     "vi": "hộ gia đình"
+    },
+    {
+     "en": "productivity",
+     "vi": "năng suất"
+    }
+   ]
+  },
+  {
+   "id": "c26b_withdraw",
+   "kind": "true",
+   "title": {
+    "vi": "Rút quân khỏi Campuchia",
+    "en": "Withdrawal from Cambodia"
+   },
+   "body": {
+    "vi": "Quân tình nguyện Việt Nam ở lại Campuchia đến năm 1989. Việt Nam tuyên bố hoàn thành việc rút quân vào tháng 9/1989. Năm 1991, Hiệp định Paris về Campuchia được ký, mở đường cho hòa bình ở nước láng giềng.",
+    "en": "Vietnamese volunteer troops stayed in Cambodia until 1989. Viet Nam announced the completion of its withdrawal in September 1989. In 1991 the Paris Agreements on Cambodia were signed, opening the way to peace in the neighbouring country."
+   },
+   "source": "Wikipedia en: Vietnamese occupation of Cambodia; Wikipedia en: Paris Peace Agreements (1991)",
+   "vocab": [
+    {
+     "en": "withdrawal",
+     "vi": "sự rút quân"
+    },
+    {
+     "en": "neighbour",
+     "vi": "nước láng giềng"
+    }
+   ]
+  },
+  {
+   "id": "c26b_perspectives",
+   "kind": "true",
+   "title": {
+    "vi": "Những cách nhìn khác nhau",
+    "en": "Different points of view"
+   },
+   "body": {
+    "vi": "Giai đoạn 1976–1989 được nhớ theo nhiều cách. Nhiều người nhớ sự thiếu thốn, mất mát và chia ly. Nhiều người nhớ tinh thần chịu khó và sáng tạo. Các nhà nghiên cứu và các nước cũng đánh giá khác nhau về những sự kiện biên giới. Điều chung là ai cũng mong hòa bình và cuộc sống tốt hơn.",
+    "en": "The years 1976-1989 are remembered in many ways. Many recall shortage, loss and separation. Many recall hard work and creativity. Researchers and countries also judge the border events differently. What all share is a hope for peace and a better life."
+   },
+   "source": "Wikipedia en: History of Vietnam; nvsk.vnanet.vn (Đổi mới 1986-1995)",
+   "vocab": [
+    {
+     "en": "point of view",
+     "vi": "cách nhìn"
+    },
+    {
+     "en": "creativity",
+     "vi": "sự sáng tạo"
+    }
+   ]
+  },
+  {
+   "id": "c26b_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Hà và ruộng lúa của làng",
+    "en": "Ha and the village rice field"
+   },
+   "body": {
+    "vi": "Hà là nhân vật do trò chơi tạo ra, không có trong sử sách. Màn bảo vệ ruộng lúa khỏi bão và sâu bệnh chỉ là phép ẩn dụ cho những mùa gặt khó khăn, không phải một trận đánh có thật.",
+    "en": "Ha is a character created by the game and is not in the history books. The level of protecting a rice field from storms and pests is only a metaphor for hard harvests, not a real battle."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "metaphor",
+     "vi": "phép ẩn dụ"
+    },
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q26b_01",
+   "topic": "ep26b_1976_1989",
+   "q": {
+    "vi": "Ngày 2/7/1976, nước ta có tên chính thức là gì?",
+    "en": "What official name did the country take on 2 July 1976?"
+   },
+   "choices": [
+    {
+     "vi": "Cộng hòa xã hội chủ nghĩa Việt Nam",
+     "en": "Socialist Republic of Viet Nam"
+    },
+    {
+     "vi": "Đại Cồ Việt",
+     "en": "Dai Co Viet"
+    },
+    {
+     "vi": "Đại Nam",
+     "en": "Dai Nam"
+    },
+    {
+     "vi": "Vạn Xuân",
+     "en": "Van Xuan"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Quốc hội thống nhất đặt tên này, thủ đô là Hà Nội.",
+    "en": "The unified National Assembly chose this name, with Hanoi as capital."
+   }
+  },
+  {
+   "id": "q26b_02",
+   "topic": "ep26b_1976_1989",
+   "q": {
+    "vi": "Thời bao cấp, nhiều hàng hóa được phân phối theo cách nào?",
+    "en": "In the subsidy period, how were many goods shared out?"
+   },
+   "choices": [
+    {
+     "vi": "Theo tem phiếu và sổ gạo",
+     "en": "By coupons and rice books"
+    },
+    {
+     "vi": "Ai mua cũng được, không giới hạn",
+     "en": "Anyone could buy any amount"
+    },
+    {
+     "vi": "Chỉ bán qua mạng",
+     "en": "Only sold online"
+    },
+    {
+     "vi": "Do từng làng tự in tiền",
+     "en": "Each village printed its own money"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Hàng hóa thiếu nên nhà nước chia theo định lượng.",
+    "en": "Goods were scarce, so the state shared them in fixed amounts."
+   }
+  },
+  {
+   "id": "q26b_03",
+   "topic": "ep26b_1976_1989",
+   "q": {
+    "vi": "Lệnh cấm vận của Mỹ với Việt Nam được bãi bỏ vào năm nào?",
+    "en": "In which year was the US embargo on Viet Nam lifted?"
+   },
+   "choices": [
+    {
+     "vi": "1994",
+     "en": "1994"
+    },
+    {
+     "vi": "1976",
+     "en": "1976"
+    },
+    {
+     "vi": "1981",
+     "en": "1981"
+    },
+    {
+     "vi": "1954",
+     "en": "1954"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Hai nước lập quan hệ ngoại giao năm 1995.",
+    "en": "The two countries set up diplomatic relations in 1995."
+   }
+  },
+  {
+   "id": "q26b_04",
+   "topic": "ep26b_1976_1989",
+   "q": {
+    "vi": "Chiến tranh biên giới phía Bắc bắt đầu từ năm nào?",
+    "en": "In which year did the northern border war begin?"
+   },
+   "choices": [
+    {
+     "vi": "1979",
+     "en": "1979"
+    },
+    {
+     "vi": "1954",
+     "en": "1954"
+    },
+    {
+     "vi": "1986",
+     "en": "1986"
+    },
+    {
+     "vi": "2000",
+     "en": "2000"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Cuộc chiến bắt đầu ngày 17/2/1979 và kéo dài khoảng một tháng.",
+    "en": "It began on 17 February 1979 and lasted about a month."
+   }
+  },
+  {
+   "id": "q26b_05",
+   "topic": "ep26b_1976_1989",
+   "q": {
+    "vi": "Theo bài học, quân tình nguyện Việt Nam đã làm gì ở Campuchia?",
+    "en": "According to the lesson, what did Vietnamese volunteer troops do in Cambodia?"
+   },
+   "choices": [
+    {
+     "vi": "Cùng lực lượng Campuchia chấm dứt chế độ diệt chủng Khmer Đỏ",
+     "en": "Joined Cambodian forces in ending the genocidal Khmer Rouge regime"
+    },
+    {
+     "vi": "Xây thành Hoa Lư",
+     "en": "Built the Hoa Lu citadel"
+    },
+    {
+     "vi": "Mở trường đại học đầu tiên",
+     "en": "Opened the first university"
+    },
+    {
+     "vi": "Đi tìm đường sang Ấn Độ",
+     "en": "Searched for a route to India"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Nhiều nước lúc đó đánh giá sự việc này khác nhau.",
+    "en": "Many countries judged these events differently at the time."
+   }
+  },
+  {
+   "id": "q26b_06",
+   "topic": "ep26b_1976_1989",
+   "q": {
+    "vi": "Quân tình nguyện Việt Nam hoàn thành rút khỏi Campuchia vào năm nào?",
+    "en": "In which year did Vietnamese volunteer troops finish withdrawing from Cambodia?"
+   },
+   "choices": [
+    {
+     "vi": "1989",
+     "en": "1989"
+    },
+    {
+     "vi": "1979",
+     "en": "1979"
+    },
+    {
+     "vi": "1975",
+     "en": "1975"
+    },
+    {
+     "vi": "1945",
+     "en": "1945"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Việt Nam tuyên bố hoàn thành rút quân vào tháng 9/1989.",
+    "en": "Viet Nam announced completion of the withdrawal in September 1989."
+   }
+  },
+  {
+   "id": "q26b_07",
+   "topic": "ep26b_1976_1989",
+   "q": {
+    "vi": "Chỉ thị 100 (khoán 100) ra đời vào năm nào?",
+    "en": "In which year was Directive 100 (khoan 100) issued?"
+   },
+   "choices": [
+    {
+     "vi": "1981",
+     "en": "1981"
+    },
+    {
+     "vi": "1945",
+     "en": "1945"
+    },
+    {
+     "vi": "1993",
+     "en": "1993"
+    },
+    {
+     "vi": "1930",
+     "en": "1930"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Chỉ thị ra ngày 13/1/1981.",
+    "en": "The directive was issued on 13 January 1981."
+   }
+  },
+  {
+   "id": "q26b_08",
+   "topic": "ep26b_1976_1989",
+   "q": {
+    "vi": "Khoán 100 giúp nông dân điều gì?",
+    "en": "What did khoan 100 help farmers with?"
+   },
+   "choices": [
+    {
+     "vi": "Làm nhiều thì được hưởng nhiều nên chăm ruộng hăng hơn",
+     "en": "The more they grew the more they kept, so they worked harder"
+    },
+    {
+     "vi": "Không phải trồng lúa nữa",
+     "en": "They no longer had to grow rice"
+    },
+    {
+     "vi": "Chỉ được trồng một cây",
+     "en": "They could grow only one plant"
+    },
+    {
+     "vi": "Phải nộp hết thóc cho thuyền buôn",
+     "en": "They had to give all rice to merchant ships"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Phần vượt khoán thuộc về người nông dân.",
+    "en": "Output beyond the quota stayed with the farmers."
+   }
+  },
+  {
+   "id": "q26b_09",
+   "topic": "ep26b_1976_1989",
+   "q": {
+    "vi": "Đại hội VI của Đảng Cộng sản Việt Nam, mở đầu Đổi Mới, họp vào thời gian nào?",
+    "en": "When did the Sixth Congress of the Communist Party of Viet Nam, which launched Doi Moi, meet?"
+   },
+   "choices": [
+    {
+     "vi": "Tháng 12/1986",
+     "en": "December 1986"
+    },
+    {
+     "vi": "Tháng 9/1945",
+     "en": "September 1945"
+    },
+    {
+     "vi": "Tháng 5/1954",
+     "en": "May 1954"
+    },
+    {
+     "vi": "Tháng 4/1930",
+     "en": "April 1930"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Bài kế tiếp sẽ kể về Đổi Mới.",
+    "en": "The next episode tells of Doi Moi."
+   }
+  },
+  {
+   "id": "q26b_10",
+   "topic": "ep26b_1976_1989",
+   "q": {
+    "vi": "Khoán 10 (1988) cho hộ nông dân điều gì?",
+    "en": "What did khoan 10 (1988) give farm households?"
+   },
+   "choices": [
+    {
+     "vi": "Tự chủ hơn trên ruộng được nhận để canh tác",
+     "en": "More freedom on the land they were assigned to farm"
+    },
+    {
+     "vi": "Được bỏ ruộng hoang",
+     "en": "Permission to leave fields empty"
+    },
+    {
+     "vi": "Được in tem phiếu",
+     "en": "The right to print coupons"
+    },
+    {
+     "vi": "Được xây thành lũy",
+     "en": "The right to build fortresses"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Năm 1989 nước ta xuất khẩu hơn một triệu tấn gạo.",
+    "en": "In 1989 Viet Nam exported more than a million tonnes of rice."
+   }
+  },
+  {
+   "id": "q26b_11",
+   "topic": "ep26b_1976_1989",
+   "q": {
+    "vi": "Trong bài này, nhân vật nào là hư cấu?",
+    "en": "In this episode, which character is fictional?"
+   },
+   "choices": [
+    {
+     "vi": "Hà, cô bé làng quê",
+     "en": "Ha, a village child"
+    },
+    {
+     "vi": "Ông Hồ Chí Minh",
+     "en": "Ho Chi Minh"
+    },
+    {
+     "vi": "Đinh Tiên Hoàng",
+     "en": "Dinh Tien Hoang"
+    },
+    {
+     "vi": "Trần Hưng Đạo",
+     "en": "Tran Hung Dao"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Hà do trò chơi tạo ra để kể chuyện mùa gặt.",
+    "en": "Ha was created by the game to tell a harvest story."
+   }
+  }
+ ]
+}

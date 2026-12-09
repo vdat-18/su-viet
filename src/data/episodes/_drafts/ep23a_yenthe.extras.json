@@ -1,0 +1,37 @@
+{
+ "bridge": {
+  "prev": {
+   "vi": "Từ năm 1885, người yêu nước đứng lên, mỗi người chọn một con đường: Cần Vương, Đông Du, Duy Tân, rồi chuyến ra đi năm 1911 của Nguyễn Tất Thành.",
+   "en": "From 1885, patriots stood up, each choosing a path: Can Vuong, Dong Du, Duy Tan, and then Nguyen Tat Thanh's departure in 1911."
+  },
+  "next": {
+   "vi": "Ở một vùng đồi rừng Bắc Giang, nông dân Yên Thế cũng đã đứng lên suốt khoảng 30 năm. Gần 20 năm sau 1911, phong trào đấu tranh bùng lên mạnh mẽ năm 1930.",
+   "en": "In a wooded corner of Bac Giang, the farmers of Yen The also rose up for about 30 years. Almost 20 years after 1911, the struggle flared up in 1930."
+  }
+ },
+ "grades": [
+  8,
+  9
+ ],
+ "note": [
+  "Năm tháng chi tiết (1894 hòa hoãn lần 1; 1897 hòa hoãn lần 2 đến ~1908; Đề Nắm bị ám hại 1892; Đề Thám bị giết tháng 2/1913) lấy theo cách ghi phổ biến, cần người duyệt đối chiếu SGK.",
+  "Câu 'Phan Bội Châu gặp Đề Thám năm 1906' (intro/outro b8) theo nhiều sách, nên duyệt.",
+  "Biệt hiệu 'Hùm thiêng Yên Thế' là cách gọi dân gian; năm sinh Đề Thám bỏ ngỏ.",
+  "Năm 'Khoảng 1884 – 1913' nhỏ hơn 1885 của ep23, check_data sẽ WARN timeline (có chủ ý theo yêu cầu).",
+  "Nhân vật hư cấu Mận (who: man_nongdan) chưa có chân dung p_man_nongdan; nguồn trong guide/npcs không cần vì beat đã có name.",
+  "Không cần mục side_objectives/maps/army_types/places/upgrades: game chạy với mặc định. Có thể thêm side_objective tùy chọn, ví dụ {\"type\":\"keep_allies\",\"n\":3,\"alt\":{\"type\":\"no_hurt_target\",\"pct\":50}} và thêm vào era_group nguyen_hien_dai trong upgrades.json.",
+  "Ảnh cần: ep23a_yenthe_bg, _card, _b1.._b11. Mode không dùng rule riêng (ep23a_yenthe không cần file .gd)."
+ ],
+ "side_objective": {
+  "type": "keep_allies",
+  "n": 3,
+  "alt": {
+   "type": "no_hurt_target",
+   "pct": 50
+  }
+ },
+ "upgrades": {
+  "era_group": "nguyen_hien_dai",
+  "add_episode": "ep23a_yenthe"
+ }
+}

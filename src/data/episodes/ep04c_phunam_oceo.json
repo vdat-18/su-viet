@@ -1,0 +1,847 @@
+{
+ "id": "ep04c_phunam_oceo",
+ "status": "draft",
+ "era": {
+  "vi": "Thời Bắc thuộc",
+  "en": "The Northern Domination"
+ },
+ "year": {
+  "vi": "Khoảng thế kỷ I – VII",
+  "en": "c. 1st–7th centuries"
+ },
+ "title": {
+  "vi": "Phù Nam và văn hóa Óc Eo",
+  "en": "Funan and the Oc Eo Culture"
+ },
+ "blurb": {
+  "vi": "Ở miền Nam nước ta đã có một vương quốc cổ là Phù Nam, nổi tiếng với thương cảng Óc Eo ở An Giang. Các di vật khảo cổ cho thấy một nền văn minh biển phát triển, buôn bán với Ấn Độ và nhiều nơi khác.",
+  "en": "In southern Vietnam there once lay an ancient kingdom, Funan, famous for the port of Oc Eo in An Giang. Archaeological finds show a developed sea civilisation trading with India and many other places."
+ },
+ "objective": {
+  "vi": "Giữ vững thương cảng và đánh bại thủ lĩnh cướp biển!",
+  "en": "Hold the trading port and defeat the pirate chief!"
+ },
+ "art": {
+  "bg": "ep06_lynamde_bg",
+  "card": "ep04c_phunam_oceo_card"
+ },
+ "mode": {
+  "type": "waves",
+  "terrain": "land",
+  "objective": "defend",
+  "modifier": "none",
+  "faction_color": "#2a5a6a",
+  "waves": [
+   {
+    "light": 3,
+    "archer": 0,
+    "heavy": 0
+   },
+   {
+    "light": 3,
+    "archer": 2,
+    "heavy": 1
+   },
+   {
+    "light": 4,
+    "archer": 2,
+    "heavy": 2
+   }
+  ],
+  "boss": {
+   "name": {
+    "vi": "Thủ lĩnh cướp biển (hư cấu)",
+    "en": "Pirate chief (fictional)"
+   },
+   "hp": 500,
+   "escort": {
+    "light": 2
+   }
+  }
+ },
+ "intro": [
+  {
+   "art": "ep04c_phunam_oceo_b1",
+   "who": "ong_su",
+   "text": {
+    "vi": "Khoảng hai nghìn năm trước, ở miền Nam nước ta ngày nay đã có một vương quốc cổ. Sử sách Trung Hoa gọi là Phù Nam. Vương quốc này tồn tại khoảng từ thế kỷ I đến thế kỷ VII, quanh vùng Đồng bằng sông Cửu Long.",
+    "en": "About two thousand years ago an ancient kingdom already existed in what is now southern Vietnam. Chinese records call it Funan. It lasted from about the 1st to the 7th century, around the Mekong Delta."
+   },
+   "unlock": [
+    "c04c_background"
+   ]
+  },
+  {
+   "art": "ep04c_phunam_oceo_b2",
+   "who": "minh",
+   "text": {
+    "vi": "Ông ơi, làm sao người ta biết về một vương quốc cổ như vậy ạ?",
+    "en": "Grandfather, how do people know about such an ancient kingdom?"
+   }
+  },
+  {
+   "art": "ep04c_phunam_oceo_b3",
+   "who": "ong_su",
+   "text": {
+    "vi": "Nhờ hai nguồn: chữ ghi chép của người Trung Hoa, và các nhà khảo cổ đào được di vật dưới đất. Năm 1944, nhà khảo cổ người Pháp Louis Malleret khai quật khu Óc Eo ở An Giang và tìm ra rất nhiều vật quý.",
+    "en": "Thanks to two sources: Chinese written records, and objects dug up by archaeologists. In 1944 the French archaeologist Louis Malleret excavated the Oc Eo area in An Giang and found many precious things."
+   },
+   "unlock": [
+    "c04c_records",
+    "c04c_oceo",
+    "c04c_malleret"
+   ]
+  },
+  {
+   "art": "ep04c_phunam_oceo_b4",
+   "who": "ong_su",
+   "text": {
+    "vi": "Óc Eo là một thương cảng. Tàu thuyền từ nhiều nơi cập bến để trao đổi hàng hóa. Người ta tìm thấy tiền, hạt chuỗi, đồ trang sức, con dấu, và cả một huy chương vàng của La Mã.",
+    "en": "Oc Eo was a trading port. Ships from many places docked to exchange goods. People have found coins, beads, jewellery, seals, and even a Roman gold medal."
+   },
+   "unlock": [
+    "c04c_trade"
+   ]
+  },
+  {
+   "art": "ep04c_phunam_oceo_b5",
+   "who": "ong_su",
+   "text": {
+    "vi": "Người Phù Nam sống ở vùng đất thấp nhiều nước. Họ ở nhà sàn và đào nhiều kênh để đi lại, dẫn nước và buôn bán. Dấu vết các kênh này còn thấy được trên ảnh chụp từ trên cao.",
+    "en": "The people of Funan lived in a low, watery land. They lived in stilt houses and dug many canals for travel, drainage and trade. Traces of these canals can still be seen in aerial photographs."
+   },
+   "unlock": [
+    "c04c_canals",
+    "c04c_stilt"
+   ]
+  },
+  {
+   "art": "ep04c_phunam_oceo_b6",
+   "who": "ha",
+   "name": {
+    "vi": "Hà",
+    "en": "Ha"
+   },
+   "text": {
+    "vi": "Cháu là Hà, con nhà buôn ở cảng Óc Eo. Cướp biển hay đến quấy phá lắm. Chú giúp cháu giữ cảng với!",
+    "en": "I am Ha, a trader's child at the port of Oc Eo. Pirates often come to cause trouble. Please help me defend the port!"
+   },
+   "unlock": [
+    "c04c_fiction"
+   ]
+  },
+  {
+   "art": "ep04c_phunam_oceo_b7",
+   "who": "ong_su",
+   "text": {
+    "vi": "Đến lượt em! Hãy giữ vững thương cảng và đánh bại thủ lĩnh cướp biển. Chúc em may mắn!",
+    "en": "Your turn! Hold the trading port and defeat the pirate chief. Good luck!"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "art": "ep04c_phunam_oceo_b8",
+   "who": "ong_su",
+   "text": {
+    "vi": "Cảng được giữ vững, thuyền buôn lại ra khơi. Đây chỉ là trò chơi, nhưng nó cho em thấy một thương cảng cần được bảo vệ để việc buôn bán diễn ra yên ổn.",
+    "en": "The port is safe and the trading boats sail out again. This is only a game, but it shows that a port needs protecting so trade can go on safely."
+   }
+  },
+  {
+   "art": "ep04c_phunam_oceo_b9",
+   "who": "ong_su",
+   "text": {
+    "vi": "Ở Óc Eo, người ta tìm thấy cả tượng thần Visnu của Ấn Độ giáo lẫn tượng Phật. Điều đó cho thấy văn hóa Ấn Độ ảnh hưởng mạnh đến Phù Nam qua đường biển.",
+    "en": "At Oc Eo people have found both statues of the Hindu god Vishnu and statues of the Buddha. This shows that Indian culture strongly influenced Funan across the sea."
+   },
+   "unlock": [
+    "c04c_religion"
+   ]
+  },
+  {
+   "art": "ep04c_phunam_oceo_b10",
+   "who": "ong_su",
+   "text": {
+    "vi": "Sử Trung Hoa còn chép một chuyện xưa về người lập nước là Hỗn Điền và Liễu Diệp. Đó là truyền thuyết ghi trong sử Trung Hoa, em đừng tin như sự thật chắc chắn nhé!",
+    "en": "Chinese histories also record an old tale of the founders Hun Tian and Liu Ye. It is a legend recorded in Chinese texts, so do not treat it as certain fact!"
+   },
+   "unlock": [
+    "c04c_legend_hondien"
+   ]
+  },
+  {
+   "art": "ep04c_phunam_oceo_b11",
+   "who": "ong_su",
+   "text": {
+    "vi": "Về sau Phù Nam yếu dần. Đến khoảng thế kỷ VII, Chân Lạp, một nước láng giềng, chiếm lấy phần lớn đất Phù Nam. Nhưng những di vật ở Óc Eo vẫn còn, kể lại một nền văn minh cổ ở phương Nam.",
+    "en": "Later Funan grew weaker. By about the 7th century Chenla, a neighbouring state, took most of Funan's land. But the objects at Oc Eo remain, telling of an ancient civilisation in the south."
+   },
+   "unlock": [
+    "c04c_fall"
+   ]
+  }
+ ],
+ "recap": [
+  {
+   "vi": "Phù Nam là một vương quốc cổ ở vùng Đồng bằng sông Cửu Long, tồn tại khoảng từ thế kỷ I đến thế kỷ VII.",
+   "en": "Funan was an ancient kingdom in the Mekong Delta, lasting from about the 1st to the 7th century."
+  },
+  {
+   "vi": "Óc Eo ở An Giang là một thương cảng lớn; năm 1944 Louis Malleret khai quật và tìm thấy nhiều di vật.",
+   "en": "Oc Eo in An Giang was a great trading port; in 1944 Louis Malleret excavated it and found many objects."
+  },
+  {
+   "vi": "Người Phù Nam buôn bán đường biển, ở nhà sàn, đào kênh và chịu ảnh hưởng văn hóa Ấn Độ.",
+   "en": "The people of Funan traded by sea, lived in stilt houses, dug canals and were influenced by Indian culture."
+  },
+  {
+   "vi": "Phù Nam suy yếu và bị Chân Lạp chiếm vào khoảng thế kỷ VII. Hà và trận giữ cảng là hư cấu; chuyện Hỗn Điền – Liễu Diệp là truyền thuyết.",
+   "en": "Funan weakened and was taken by Chenla by about the 7th century. Ha and the port fight are fiction; the Hun Tian and Liu Ye tale is a legend."
+  }
+ ],
+ "tips": [
+  {
+   "vi": "Hãy đứng gần cảng. Kẻ địch tấn công cảng thì em phải ra đỡ.",
+   "en": "Stay near the port. When enemies attack it, you must step in."
+  },
+  {
+   "vi": "Cung thủ bắn từ xa rất đau. Hạ chúng trước.",
+   "en": "Archers shooting from afar hurt a lot. Take them out first."
+  },
+  {
+   "vi": "Lính nặng chậm nhưng chắc. Đừng để chúng bao vây em.",
+   "en": "Heavy troops are slow but tough. Do not let them surround you."
+  }
+ ],
+ "barks": {
+  "rise": [
+   {
+    "who": "ha",
+    "name": {
+     "vi": "Hà",
+     "en": "Ha"
+    },
+    "text": {
+     "vi": "Có thuyền lạ ngoài khơi! Chuẩn bị nào!",
+     "en": "Strange boats offshore! Get ready!"
+    }
+   }
+  ],
+  "boss": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The Historian"
+    },
+    "text": {
+     "vi": "Thủ lĩnh cướp biển xông lên bến cảng.",
+     "en": "The pirate chief rushes onto the quay."
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "ha",
+    "name": {
+     "vi": "Hà",
+     "en": "Ha"
+    },
+    "text": {
+     "vi": "Hắn yếu đi rồi! Đừng dừng lại!",
+     "en": "He is weakening! Do not stop!"
+    }
+   }
+  ],
+  "win": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông sử",
+     "en": "The Historian"
+    },
+    "text": {
+     "vi": "Cảng đã yên! Thuyền buôn lại ra khơi!",
+     "en": "The port is safe! The trading boats sail out again!"
+    }
+   }
+  ]
+ },
+ "events": {
+  "boss_down": {
+   "tip": {
+    "vi": "Thủ lĩnh cướp biển đã bị đánh bại (trong game).",
+    "en": "The pirate chief has been defeated (in the game)."
+   },
+   "codex": "c04c_trade"
+  }
+ },
+ "codex": [
+  {
+   "id": "c04c_background",
+   "kind": "true",
+   "title": {
+    "vi": "Vương quốc Phù Nam",
+    "en": "The Kingdom of Funan"
+   },
+   "body": {
+    "vi": "Phù Nam là tên do sử Trung Hoa đặt. Vương quốc này nằm ở vùng Đồng bằng sông Cửu Long và các vùng lân cận, tồn tại khoảng từ thế kỷ I đến thế kỷ VII. Tên mà người Phù Nam tự gọi mình thì chưa được biết chắc.",
+    "en": "Funan is a name given by Chinese records. The kingdom lay in the Mekong Delta and nearby lands and lasted from about the 1st to the 7th century. What its people called themselves is not known for certain."
+   },
+   "source": "Wikipedia vi: Phù Nam; Wikipedia en: Funan",
+   "vocab": [
+    {
+     "en": "kingdom",
+     "vi": "vương quốc"
+    },
+    {
+     "en": "ancient",
+     "vi": "cổ xưa"
+    }
+   ]
+  },
+  {
+   "id": "c04c_records",
+   "kind": "true",
+   "title": {
+    "vi": "Sử Trung Hoa ghi về Phù Nam",
+    "en": "Chinese records of Funan"
+   },
+   "body": {
+    "vi": "Các sách sử Trung Hoa có chép về Phù Nam. Một đoàn sứ của nước Ngô là Khang Thái và Chu Ứng được ghi là đã đến đó vào khoảng giữa thế kỷ III. Những ghi chép này quý, nhưng do người ngoài viết nên cần so với khảo cổ.",
+    "en": "Chinese histories describe Funan. An envoy mission of the state of Wu, led by Kang Tai and Zhu Ying, is recorded as visiting around the middle of the 3rd century. These records are valuable, but outsiders wrote them, so they need checking against archaeology."
+   },
+   "source": "Wikipedia vi: Phù Nam; Wikipedia en: Funan",
+   "vocab": [
+    {
+     "en": "record",
+     "vi": "ghi chép"
+    },
+    {
+     "en": "envoy",
+     "vi": "sứ giả"
+    }
+   ]
+  },
+  {
+   "id": "c04c_oceo",
+   "kind": "true",
+   "title": {
+    "vi": "Di chỉ Óc Eo",
+    "en": "The Oc Eo site"
+   },
+   "body": {
+    "vi": "Óc Eo nay thuộc huyện Thoại Sơn, tỉnh An Giang, gần núi Ba Thê. Đây là một khu cư trú và thương cảng cổ, nơi tìm thấy nhiều di vật của nền văn hóa Óc Eo. Nhiều nhà nghiên cứu cho rằng nền văn hóa này gắn với Phù Nam.",
+    "en": "Oc Eo is now in Thoai Son district, An Giang province, near Ba The mountain. It was an ancient settlement and trading port where many objects of the Oc Eo culture were found. Many researchers link this culture with Funan."
+   },
+   "source": "Wikipedia vi: Văn hóa Óc Eo; Wikipedia en: Oc Eo",
+   "vocab": [
+    {
+     "en": "site",
+     "vi": "di chỉ"
+    },
+    {
+     "en": "settlement",
+     "vi": "nơi cư trú"
+    }
+   ]
+  },
+  {
+   "id": "c04c_malleret",
+   "kind": "true",
+   "title": {
+    "vi": "Louis Malleret năm 1944",
+    "en": "Louis Malleret in 1944"
+   },
+   "body": {
+    "vi": "Louis Malleret là nhà khảo cổ người Pháp. Năm 1944 ông cho khai quật ở Óc Eo, sau đó viết nhiều công trình về nơi này. Việc làm của ông giúp thế giới biết đến nền văn hóa Óc Eo.",
+    "en": "Louis Malleret was a French archaeologist. In 1944 he led excavations at Oc Eo and later wrote many works about it. His work helped the world learn about the Oc Eo culture."
+   },
+   "source": "Wikipedia vi: Văn hóa Óc Eo; Wikipedia en: Oc Eo",
+   "vocab": [
+    {
+     "en": "archaeologist",
+     "vi": "nhà khảo cổ"
+    },
+    {
+     "en": "excavation",
+     "vi": "cuộc khai quật"
+    }
+   ]
+  },
+  {
+   "id": "c04c_trade",
+   "kind": "true",
+   "title": {
+    "vi": "Thương cảng nối biển",
+    "en": "A port linking the seas"
+   },
+   "body": {
+    "vi": "Ở Óc Eo người ta tìm thấy tiền, hạt chuỗi, đồ trang sức, con dấu và một huy chương vàng La Mã. Những vật này cho thấy Phù Nam có quan hệ buôn bán rộng với Ấn Độ và nhiều nơi khác, trong đó có Trung Hoa, tuy đường đi chính xác của từng món hàng còn được bàn thêm.",
+    "en": "At Oc Eo people found coins, beads, jewellery, seals and a Roman gold medal. These show that Funan had wide trade links with India and many other places, including China, though the exact route of each item is still debated."
+   },
+   "source": "Wikipedia vi: Văn hóa Óc Eo; Wikipedia en: Oc Eo; Funan",
+   "vocab": [
+    {
+     "en": "trade",
+     "vi": "buôn bán"
+    },
+    {
+     "en": "jewellery",
+     "vi": "đồ trang sức"
+    }
+   ]
+  },
+  {
+   "id": "c04c_canals",
+   "kind": "true",
+   "title": {
+    "vi": "Kênh đào cổ",
+    "en": "Ancient canals"
+   },
+   "body": {
+    "vi": "Ảnh chụp từ trên cao cho thấy dấu vết nhiều kênh cổ trong vùng Óc Eo. Các kênh này nối các khu cư trú và giúp đi lại, dẫn nước và thoát nước. Nhờ chúng người dân sống được ở vùng đất thấp.",
+    "en": "Aerial photographs show traces of many ancient canals around Oc Eo. They joined the settlements and helped with travel and with bringing in and draining water. They let people live in the low land."
+   },
+   "source": "Wikipedia vi: Văn hóa Óc Eo; Wikipedia en: Oc Eo",
+   "vocab": [
+    {
+     "en": "canal",
+     "vi": "kênh đào"
+    },
+    {
+     "en": "aerial photograph",
+     "vi": "ảnh chụp từ trên cao"
+    }
+   ]
+  },
+  {
+   "id": "c04c_stilt",
+   "kind": "true",
+   "title": {
+    "vi": "Nhà sàn",
+    "en": "Stilt houses"
+   },
+   "body": {
+    "vi": "Nhà của cư dân Óc Eo thường là nhà sàn dựng trên cột gỗ, hợp với vùng đất thấp ngập nước. Các cột gỗ cổ còn được tìm thấy khi khai quật.",
+    "en": "Homes at Oc Eo were often stilt houses on wooden posts, which suit low, flooded land. Ancient wooden posts have been found in excavations."
+   },
+   "source": "Wikipedia vi: Văn hóa Óc Eo; Wikipedia en: Oc Eo",
+   "vocab": [
+    {
+     "en": "stilt house",
+     "vi": "nhà sàn"
+    },
+    {
+     "en": "post",
+     "vi": "cột"
+    }
+   ]
+  },
+  {
+   "id": "c04c_religion",
+   "kind": "true",
+   "title": {
+    "vi": "Tượng Phật và thần Visnu",
+    "en": "Buddha and Vishnu statues"
+   },
+   "body": {
+    "vi": "Ở các di chỉ thuộc văn hóa Óc Eo đã tìm thấy tượng thần Visnu của Ấn Độ giáo và tượng Phật. Điều này cho thấy tôn giáo và nghệ thuật Ấn Độ ảnh hưởng đến Phù Nam, trong khi người dân vẫn có nét văn hóa riêng của vùng.",
+    "en": "At sites of the Oc Eo culture, statues of the Hindu god Vishnu and statues of the Buddha have been found. This shows that Indian religion and art influenced Funan, while the people kept their own local culture too."
+   },
+   "source": "Wikipedia vi: Văn hóa Óc Eo; Wikipedia en: Funan",
+   "vocab": [
+    {
+     "en": "statue",
+     "vi": "bức tượng"
+    },
+    {
+     "en": "influence",
+     "vi": "ảnh hưởng"
+    }
+   ]
+  },
+  {
+   "id": "c04c_fall",
+   "kind": "true",
+   "title": {
+    "vi": "Phù Nam suy yếu",
+    "en": "The decline of Funan"
+   },
+   "body": {
+    "vi": "Từ khoảng thế kỷ VI, Phù Nam yếu dần và bị Chân Lạp, một nước láng giềng, chiếm lấy phần lớn đất đai vào khoảng thế kỷ VII. Các sử gia còn bàn về thời điểm và nguyên nhân chính xác.",
+    "en": "From about the 6th century Funan grew weaker, and by about the 7th century Chenla, a neighbouring state, took most of its land. Historians still discuss the exact timing and causes."
+   },
+   "source": "Wikipedia vi: Phù Nam; Wikipedia en: Funan",
+   "vocab": [
+    {
+     "en": "decline",
+     "vi": "sự suy yếu"
+    },
+    {
+     "en": "neighbouring",
+     "vi": "láng giềng"
+    }
+   ]
+  },
+  {
+   "id": "c04c_legend_hondien",
+   "kind": "legend",
+   "title": {
+    "vi": "Hỗn Điền và Liễu Diệp",
+    "en": "Hun Tian and Liu Ye"
+   },
+   "body": {
+    "vi": "Sử Trung Hoa như Lương thư và Tấn thư kể rằng người lập nước là Hỗn Điền, một người từ nơi khác đến, lấy nữ chúa Liễu Diệp. Đây là truyền thuyết do sử Trung Hoa ghi lại, không phải sử liệu chắc chắn, và nhiều chi tiết còn tranh cãi.",
+    "en": "Chinese histories such as the Book of Liang and the Book of Jin say the founder was Hun Tian, a man from elsewhere, who married the queen Liu Ye. This is a legend recorded in Chinese texts, not firm history, and many details are disputed."
+   },
+   "source": "Wikipedia vi: Phù Nam; Wikipedia en: Funan (truyền thuyết trong sử Trung Hoa)",
+   "vocab": [
+    {
+     "en": "legend",
+     "vi": "truyền thuyết"
+    },
+    {
+     "en": "founder",
+     "vi": "người lập nước"
+    }
+   ]
+  },
+  {
+   "id": "c04c_fiction",
+   "kind": "fiction",
+   "title": {
+    "vi": "Hà và trận giữ cảng",
+    "en": "Ha and the port fight"
+   },
+   "body": {
+    "vi": "Hà là nhân vật do trò chơi tạo ra. Trận giữ cảng chống cướp biển và thủ lĩnh cướp biển là hư cấu, chỉ để minh họa việc buôn bán đường biển cần được bảo vệ. Trò chơi không dựa vào một trận đánh có thật.",
+    "en": "Ha is a character created by the game. The fight to defend the port against pirates, and the pirate chief, are fiction, made only to show that sea trade needs protecting. It is not based on a real battle."
+   },
+   "source": "Game",
+   "vocab": [
+    {
+     "en": "fiction",
+     "vi": "hư cấu"
+    },
+    {
+     "en": "pirate",
+     "vi": "cướp biển"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q04c_01",
+   "topic": "ep04c_phunam_oceo",
+   "q": {
+    "vi": "Vương quốc cổ nào từng tồn tại ở vùng Đồng bằng sông Cửu Long khoảng thế kỷ I – VII?",
+    "en": "Which ancient kingdom existed in the Mekong Delta from about the 1st to the 7th century?"
+   },
+   "choices": [
+    {
+     "vi": "Phù Nam",
+     "en": "Funan"
+    },
+    {
+     "vi": "Âu Lạc",
+     "en": "Au Lac"
+    },
+    {
+     "vi": "Đại Cồ Việt",
+     "en": "Dai Co Viet"
+    },
+    {
+     "vi": "Vạn Xuân",
+     "en": "Van Xuan"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Phù Nam là tên do sử Trung Hoa đặt.",
+    "en": "Funan is a name given by Chinese records."
+   }
+  },
+  {
+   "id": "q04c_02",
+   "topic": "ep04c_phunam_oceo",
+   "q": {
+    "vi": "Di chỉ Óc Eo nay thuộc tỉnh nào?",
+    "en": "In which province is the Oc Eo site today?"
+   },
+   "choices": [
+    {
+     "vi": "Hà Nội",
+     "en": "Hanoi"
+    },
+    {
+     "vi": "An Giang",
+     "en": "An Giang"
+    },
+    {
+     "vi": "Quảng Ninh",
+     "en": "Quang Ninh"
+    },
+    {
+     "vi": "Thanh Hóa",
+     "en": "Thanh Hoa"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Óc Eo ở huyện Thoại Sơn, tỉnh An Giang.",
+    "en": "Oc Eo is in Thoai Son district, An Giang province."
+   }
+  },
+  {
+   "id": "q04c_03",
+   "topic": "ep04c_phunam_oceo",
+   "q": {
+    "vi": "Ai khai quật Óc Eo năm 1944?",
+    "en": "Who excavated Oc Eo in 1944?"
+   },
+   "choices": [
+    {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    },
+    {
+     "vi": "Ông Hùng Vương",
+     "en": "King Hung"
+    },
+    {
+     "vi": "Louis Malleret",
+     "en": "Louis Malleret"
+    },
+    {
+     "vi": "Lý Công Uẩn",
+     "en": "Ly Cong Uan"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Louis Malleret là nhà khảo cổ người Pháp.",
+    "en": "Louis Malleret was a French archaeologist."
+   }
+  },
+  {
+   "id": "q04c_04",
+   "topic": "ep04c_phunam_oceo",
+   "q": {
+    "vi": "Óc Eo nổi tiếng là nơi nào?",
+    "en": "What was Oc Eo famous as?"
+   },
+   "choices": [
+    {
+     "vi": "Một ngọn núi lửa",
+     "en": "A volcano"
+    },
+    {
+     "vi": "Một sa mạc",
+     "en": "A desert"
+    },
+    {
+     "vi": "Một nhà tù",
+     "en": "A prison"
+    },
+    {
+     "vi": "Một thương cảng cổ",
+     "en": "An ancient trading port"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "vi": "Tàu thuyền từ nhiều nơi đến trao đổi hàng hóa.",
+    "en": "Ships from many places came to exchange goods."
+   }
+  },
+  {
+   "id": "q04c_05",
+   "topic": "ep04c_phunam_oceo",
+   "q": {
+    "vi": "Vật nào dưới đây từng được tìm thấy ở Óc Eo?",
+    "en": "Which object below has been found at Oc Eo?"
+   },
+   "choices": [
+    {
+     "vi": "Điện thoại",
+     "en": "A telephone"
+    },
+    {
+     "vi": "Một huy chương vàng La Mã",
+     "en": "A Roman gold medal"
+    },
+    {
+     "vi": "Xe lửa",
+     "en": "A train"
+    },
+    {
+     "vi": "Súng trường",
+     "en": "A rifle"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Nó gợi ý Phù Nam có quan hệ buôn bán rộng.",
+    "en": "It hints at Funan's wide trade links."
+   }
+  },
+  {
+   "id": "q04c_06",
+   "topic": "ep04c_phunam_oceo",
+   "q": {
+    "vi": "Người Phù Nam đào kênh để làm gì?",
+    "en": "Why did the people of Funan dig canals?"
+   },
+   "choices": [
+    {
+     "vi": "Đi lại, dẫn nước và buôn bán",
+     "en": "For travel, drainage and trade"
+    },
+    {
+     "vi": "Chỉ để trang trí",
+     "en": "Only for decoration"
+    },
+    {
+     "vi": "Để trồng núi",
+     "en": "To grow mountains"
+    },
+    {
+     "vi": "Để chặn sông Hồng",
+     "en": "To block the Red River"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "vi": "Kênh giúp người dân sống ở vùng đất thấp nhiều nước.",
+    "en": "Canals let people live in the low, watery land."
+   }
+  },
+  {
+   "id": "q04c_07",
+   "topic": "ep04c_phunam_oceo",
+   "q": {
+    "vi": "Những tượng nào cho thấy ảnh hưởng của văn hóa Ấn Độ ở Óc Eo?",
+    "en": "Which statues show Indian influence at Oc Eo?"
+   },
+   "choices": [
+    {
+     "vi": "Tượng Trần Hưng Đạo",
+     "en": "Statues of Tran Hung Dao"
+    },
+    {
+     "vi": "Tượng Hai Bà Trưng",
+     "en": "Statues of the Trung Sisters"
+    },
+    {
+     "vi": "Tượng Phật và thần Visnu",
+     "en": "Statues of the Buddha and Vishnu"
+    },
+    {
+     "vi": "Tượng Lê Lợi",
+     "en": "Statues of Le Loi"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Cả hai đều được tìm thấy ở các di chỉ Óc Eo.",
+    "en": "Both were found at Oc Eo sites."
+   }
+  },
+  {
+   "id": "q04c_08",
+   "topic": "ep04c_phunam_oceo",
+   "q": {
+    "vi": "Nước láng giềng nào đã chiếm phần lớn đất Phù Nam vào khoảng thế kỷ VII?",
+    "en": "Which neighbouring state took most of Funan's land by about the 7th century?"
+   },
+   "choices": [
+    {
+     "vi": "Nam Hán",
+     "en": "Southern Han"
+    },
+    {
+     "vi": "Chân Lạp",
+     "en": "Chenla"
+    },
+    {
+     "vi": "Nhà Nguyên",
+     "en": "The Yuan"
+    },
+    {
+     "vi": "Nhà Minh",
+     "en": "The Ming"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Các sử gia còn bàn về thời điểm chính xác.",
+    "en": "Historians still discuss the exact timing."
+   }
+  },
+  {
+   "id": "q04c_09",
+   "topic": "ep04c_phunam_oceo",
+   "q": {
+    "vi": "Chuyện Hỗn Điền và Liễu Diệp thuộc loại nào?",
+    "en": "What kind of story is Hun Tian and Liu Ye?"
+   },
+   "choices": [
+    {
+     "vi": "Tin tức hôm nay",
+     "en": "Today's news"
+    },
+    {
+     "vi": "Hư cấu của trò chơi",
+     "en": "Fiction made by the game"
+    },
+    {
+     "vi": "Truyền thuyết do sử Trung Hoa ghi lại",
+     "en": "A legend recorded in Chinese texts"
+    },
+    {
+     "vi": "Kết quả khai quật chắc chắn",
+     "en": "A certain excavation result"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "vi": "Đây là truyền thuyết, không phải sử liệu chắc chắn.",
+    "en": "It is a legend, not firm history."
+   }
+  },
+  {
+   "id": "q04c_10",
+   "topic": "ep04c_phunam_oceo",
+   "q": {
+    "vi": "'Stilt house' trong tiếng Việt là gì?",
+    "en": "Which Vietnamese word means 'stilt house'?"
+   },
+   "choices": [
+    {
+     "vi": "Cung điện",
+     "en": "Cung dien (a palace)"
+    },
+    {
+     "vi": "Nhà sàn",
+     "en": "Nha san (a house on posts)"
+    },
+    {
+     "vi": "Thuyền",
+     "en": "Thuyen (a boat)"
+    },
+    {
+     "vi": "Lều",
+     "en": "Leu (a tent)"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "vi": "Nhà sàn dựng trên cột gỗ, hợp vùng đất thấp.",
+    "en": "Stilt houses stand on wooden posts, suiting low land."
+   }
+  }
+ ]
+}

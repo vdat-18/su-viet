@@ -1,0 +1,20 @@
+{
+ "bridge": {
+  "prev": {
+   "vi": "Quang Trung đại phá quân Thanh mùa xuân 1789. Sau đó nhà Tây Sơn suy yếu, và năm 1802 Nguyễn Ánh đánh bại họ để lên ngôi.",
+   "en": "Quang Trung crushed the Qing army in the spring of 1789. The Tay Son later weakened, and in 1802 Nguyen Anh defeated them and took the throne."
+  },
+  "next": {
+   "vi": "Năm 1858, tàu chiến Pháp và Tây Ban Nha nổ súng tấn công cửa biển Đà Nẵng, mở đầu cuộc xâm lược của thực dân Pháp.",
+   "en": "In 1858, French and Spanish warships opened fire on the port of Da Nang, beginning the French colonial invasion."
+  }
+ },
+ "side_objective": {
+  "type": "keep_allies",
+  "n": 3,
+  "alt": {"type": "officers", "n": 2}
+ },
+ "grades": [4, 5, 8],
+ "note": "Can nguoi duyet: (1) Hoang Viet luat le ban hanh 1815 (mot so nguon ghi soan xong ~1811-1812, khac in 1815); (2) Hoang Sa: moc 1816 (Gia Long) va 'nhung nam 1830' (Minh Mang, den/bia thuong ghi 1835) chua neu nam cu the; ten/nam ban do Dai Nam nhat thong toan do chua neu; (3) 'khoang 30 tinh' (so tinh thay doi 29/30/31 tuy cach tinh, gom phu Thua Thien); (4) chi dụ cam dao 1825 (Minh Mang), gat hon sau do; (5) Da Nang thang 4/1847 (tau Phap ban tau thuyen trieu dinh); (6) duong thien ly: khong neu nam mo duong; (7) tinh nhan xet 'cam dao + han che buon ban lam cham doi moi' ghi la 'nhieu nha su hoc cho rang', van de dang tranh luan. Chua dung rule dac biet (rule 'none': run.gd bo qua vi khong co src/game/rules/none.gd). Khong co muc maps.json/places.json (game dung preset terrain khi thieu). Thieu anh: ep21b_nhanguyen1802_bg, _card, _b1.._b14 (check_data bao ERROR cho _bg va _card khi thieu; b1..b14 chi WARN). Dap an dung trong quiz duoc rai deu vi tri (answer 0..3) nhu cac bai khac. who dung: ong_su, minh, ha (co p_*.webp). Neu diem dieu phoi muon dung 'ep21b' trong grades/ people.json thi tu noi them.",
+ "place_note": "Neu muon them: Hue (Phu Xuan) va Hoang Sa trong places.json (tu chon)."
+}

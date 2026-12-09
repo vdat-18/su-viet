@@ -12,6 +12,14 @@ EPS = ROOT / "src" / "data" / "episodes"
 ART = ROOT / "assets" / "art"
 # borrowed arenas, chosen by looking at each picture (nature scenes for modern episodes)
 BG = {
+    "ep00_tiensu_dongson": "ep01_hongbang_bg",
+    "ep04b_champa": "ep13_lehoan981_bg",                # coast with jetties
+    "ep04c_phunam_oceo": "ep06_lynamde_bg",             # river and marsh delta
+    "ep19c_namtien": "ep13_lehoan981_bg",               # coast and frontier
+    "ep21b_nhanguyen1802": "ep14_lythaito1010_bg",      # citadel by the river
+    "ep23a_yenthe": "ep05_batrieu_bg",                  # hills and forest
+    "ep24b_khangchien1946": "ep04_haibatrung_bg",       # village ground
+    "ep26b_1976_1989": "ep06_lynamde_bg",               # fields and river
     "ep10_duongdinhnghe931": "ep08_khuc_bg",            # walled citadel (Dai La)
     "ep16_diephong_mongnguyen": "ep03_trieuda_bg",      # mountains and stream
     "ep17b_nhaho1400": "ep08_khuc_bg",                  # walled citadel

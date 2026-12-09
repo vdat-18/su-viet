@@ -1,0 +1,46 @@
+{
+ "bridge": {
+  "prev": {
+   "vi": "Năm 1975 chiến tranh kết thúc, và ngày 2/7/1976 đất nước thống nhất mang tên Cộng hòa xã hội chủ nghĩa Việt Nam.",
+   "en": "In 1975 the war ended, and on 2 July 1976 the united country took the name Socialist Republic of Viet Nam."
+  },
+  "next": {
+   "vi": "Cuối năm 1986, Đại hội VI mở đầu công cuộc Đổi Mới, đưa kinh tế và đời sống đi lên.",
+   "en": "At the end of 1986 the Sixth Congress launched Doi Moi, lifting the economy and daily life."
+  }
+ },
+ "side_objective": {
+  "type": "rescue",
+  "n": 3,
+  "alt": {
+   "type": "no_hurt_target",
+   "pct": 60
+  }
+ },
+ "grades": [
+  5,
+  9
+ ],
+ "people": {
+  "ha_nongdan": {
+   "name": {
+    "vi": "Hà",
+    "en": "Ha"
+   },
+   "note": "Nhân vật hư cấu; chân dung nên đặt assets/art/p_ha_nongdan (nếu chưa có npcs.json entry, game chỉ WARN)."
+  }
+ },
+ "army_types": {
+  "pattern": [
+   "villager",
+   "villager",
+   "sandbag"
+  ],
+  "note": "Tùy chọn: như ep26, dân làng ném bao cát thay vì cung tên; game chạy được khi thiếu mục này."
+ },
+ "art_prompts": {
+  "bg": "Top-down arena terrain: village rice paddies with earth dykes, a small communal threshing yard in the centre, no people, no text, soft folk-art colours",
+  "card": "Wide scene: a Vietnamese village in the 1980s with golden rice fields, farmers with conical hats carrying sheaves, a buffalo, a rainbow after the rain, hopeful mood, no text, child-friendly"
+ },
+ "note": "Cần người duyệt: (1) mức độ trung lập khi nói về Khmer Đỏ, quân tình nguyện Việt Nam (1978-1979) và chiến tranh biên giới phía Bắc 17/2/1979 (không nêu số thương vong; chưa nêu ngày kết thúc cụ thể, chỉ 'giữa tháng 3/1979'); (2) 'ước tính hàng triệu người chết' dưới chế độ Khmer Đỏ chỉ ghi chung; (3) các địa phương thử nghiệm sớm (Vĩnh Phúc, Hải Phòng, Long An, TP.HCM) nên đối chiếu thêm nguồn sách giáo khoa; (4) 'hơn một triệu tấn gạo năm 1989' lấy theo nhiều nguồn (khoảng 1,4 triệu tấn); (5) khoán 10: không nêu thời hạn giao đất để tránh sai; (6) lệnh cấm vận: gỡ ngày 3/2/1994 theo Wikipedia; (7) mục thuyền nhân chỉ nêu 'hàng trăm nghìn' và hội nghị Geneva 6/1989; (8) art.bg/card chưa có ảnh (check_data báo ERROR art-missing cho bg/card ở bản gốc cho tới khi có ảnh hoặc dùng ảnh tạm); (9) who 'ha_nongdan' chưa có chân dung (WARN)."
+}

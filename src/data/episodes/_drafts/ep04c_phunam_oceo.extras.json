@@ -1,0 +1,19 @@
+{
+ "bridge": {
+  "prev": {
+   "vi": "Ở miền Trung, người Chăm dựng nên vương quốc Chăm Pa. Cùng thời ấy, xa hơn về phía nam, một vương quốc cổ khác là Phù Nam cũng lớn lên bên những dòng sông.",
+   "en": "In central Vietnam the Cham built the kingdom of Champa. Around the same time, farther south, another ancient kingdom, Funan, grew up beside the rivers."
+  },
+  "next": {
+   "vi": "Quay lại phía bắc, năm 248: ở Cửu Chân, Bà Triệu nổi dậy chống ách đô hộ của nhà Ngô.",
+   "en": "Back in the north, in 248: in Cuu Chan, Lady Trieu rises against the rule of the Wu."
+  }
+ },
+ "grades": [
+  4,
+  5,
+  6,
+  7
+ ],
+ "note": "Không có side_objective/places/people/maps/upgrades bắt buộc (game bỏ qua nếu thiếu). Cần người duyệt: (1) era dùng 'Thời Bắc thuộc' như ep03-05 (Phù Nam không thuộc Bắc thuộc, chỉ cùng thời; có thể đổi nhãn riêng); (2) Khang Thái/Chu Ứng 'khoảng giữa thế kỷ III'; (3) huy chương vàng La Mã ở Óc Eo (Malleret) đã viết thận trọng; (4) mốc Chân Lạp 'khoảng thế kỷ VII' (nguồn khác nhau); (5) liên hệ Óc Eo – Phù Nam là quan điểm chủ đạo, không tuyệt đối; (6) bridge.prev viết tổng quát vì chưa đọc ep04b_champa; (7) cần ảnh: bg, card, b1..b11, chân dung ha nếu muốn; (8) quiz q10 là câu từ vựng."
+}
