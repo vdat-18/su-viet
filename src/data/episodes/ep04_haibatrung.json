@@ -281,7 +281,7 @@
    "title": {"vi": "Số phận của Hai Bà: hai cách chép", "en": "The sisters' fate: two accounts"},
    "body": {
     "vi": "Hậu Hán thư của Trung Quốc chép Mã Viện bắt và chém hai bà. Sử Việt và dân gian kể hai bà nhảy xuống sông Hát để không đầu hàng. Các sử gia chưa thống nhất, nên game kể cả hai cách.",
-    "en": "China's Hou Hanshu says Ma Yuan captured and executed the sisters. Vietnamese histories and folk tradition say they leapt into the Hat River rather than surrender. Historians have not settled this, so the game tells both accounts."
+    "en": "China's Hou Hanshu says Ma Vien captured and executed the sisters. Vietnamese histories and folk tradition say they leapt into the Hat River rather than surrender. Historians have not settled this, so the game tells both accounts."
    },
    "source": "Wikipedia en: Trưng sisters' rebellion; Wikipedia vi: Khởi nghĩa Hai Bà Trưng; Hậu Hán thư (qua nguồn thứ cấp)",
    "vocab": [
@@ -406,10 +406,10 @@
     {"vi": "Mã Viện", "en": "Ma Vien"},
     {"vi": "Lục Dận", "en": "Luc Dan"},
     {"vi": "Triệu Đà", "en": "Trieu Da"},
-    {"vi": "Lưu Hoằng Tháo", "en": "Luu Hoang Thao"}
+    {"vi": "Lưu Hoằng Tháo", "en": "Liu Hongcao"}
    ],
    "answer": 0,
-   "explain": {"vi": "Lục Dận là tướng nhà Ngô, thời Bà Triệu. Lưu Hoằng Tháo thuộc Nam Hán.", "en": "Luc Dan was a general of Wu, in Lady Trieu's time. Luu Hoang Thao was Southern Han."}
+   "explain": {"vi": "Lục Dận là tướng nhà Ngô, thời Bà Triệu. Lưu Hoằng Tháo thuộc Nam Hán.", "en": "Luc Dan was a general of Wu, in Lady Trieu's time. Liu Hongcao was Southern Han."}
   },
   {
    "id": "q04_07",

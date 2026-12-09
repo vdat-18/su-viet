@@ -98,6 +98,7 @@
   {
    "art": "ep06_lynamde_b4",
    "who": "say",
+   "name": {"vi": "Sậy", "en": "Say"},
    "text": {
     "vi": "Cháu là Sậy, ở ven đầm Dạ Trạch. Cháu thuộc từng lạch nước trong sương mù. Cháu xin dẫn đường!",
     "en": "I am Say, I live by the Da Trach marsh. I know every channel in the mist. Let me be your guide!"
@@ -220,7 +221,7 @@
    {
     "who": "ong_su",
     "name": {
-     "vi": "Ông sử",
+     "vi": "Ông Sử",
      "en": "The Historian"
     },
     "text": {
@@ -246,7 +247,7 @@
    {
     "who": "ong_su",
     "name": {
-     "vi": "Ông sử",
+     "vi": "Ông Sử",
      "en": "The Historian"
     },
     "text": {
@@ -644,7 +645,7 @@
     },
     {
      "vi": "Mã Viện",
-     "en": "Ma Yuan"
+     "en": "Ma Vien"
     },
     {
      "vi": "Dương Sàn",
@@ -654,7 +655,7 @@
    "answer": 3,
    "explain": {
     "vi": "Hầu Nhân Bảo là tướng nhà Tống, Mã Viện là tướng nhà Hán, thuộc thời kỳ khác.",
-    "en": "Hou Renbao was a Song general and Ma Yuan a Han general, from other periods."
+    "en": "Hou Renbao was a Song general and Ma Vien a Han general, from other periods."
    }
   },
   {

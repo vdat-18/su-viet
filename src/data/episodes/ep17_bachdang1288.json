@@ -98,6 +98,10 @@
   {
    "art": "ep17_bachdang1288_b4",
    "who": "be_say",
+   "name": {
+    "vi": "Sậy",
+    "en": "Say"
+   },
    "unlock": [
     "c17_fiction"
    ],

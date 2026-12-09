@@ -109,6 +109,10 @@
   {
    "art": "ep14_lythaito1010_b5",
    "who": "be_ti",
+   "name": {
+    "vi": "Tí",
+    "en": "Ti"
+   },
    "unlock": [
     "c14_fiction_ti"
    ],
@@ -687,7 +691,7 @@
    "topic": "ep14_lythaito1010",
    "q": {
     "vi": "'Kinh đô' trong tiếng Anh là gì?",
-    "en": "What is 'kinh do' in English?"
+    "en": "What is 'kinh đô' in English?"
    },
    "choices": [
     {

@@ -99,6 +99,10 @@
   {
    "art": "ep12_dinhbolinh_b4",
    "who": "lau",
+   "name": {
+    "vi": "Lau",
+    "en": "Lau"
+   },
    "text": {
     "vi": "Cháu là Lau, con nhà làm ruộng ở Hoa Lư. Cháu biết đường mòn qua núi đá. Cháu xin dẫn đường!",
     "en": "I am Lau, a farmer's child from Hoa Lu. I know the mountain paths through the rocks. Let me guide you!"

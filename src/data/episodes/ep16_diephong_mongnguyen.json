@@ -18,7 +18,7 @@
   "en": "The Tran dynasty resisted the Mongol-Yuan armies three times. From Dong Bo Dau in 1258, the Dien Hong Conference and the Proclamation to the Officers, to the battles of Tay Ket, Ham Tu and Chuong Duong in 1285."
  },
  "objective": {
-  "vi": "Chở lương khỏi các kho trước khi giặc tới, giữ vững Thăng Long và hạ tướng Toa Đô!",
+  "vi": "Chở lương khỏi các kho trước khi giặc tới, giữ vững vùng quanh Thăng Long và hạ tướng Toa Đô!",
   "en": "Carry the rice out of the granaries before the enemy comes, hold the capital region and defeat Commander Sogetu!"
  },
  "art": {
@@ -110,6 +110,10 @@
   {
    "art": "ep16_diephong_mongnguyen_b5",
    "who": "be_lua",
+   "name": {
+    "vi": "Lúa",
+    "en": "Lua"
+   },
    "unlock": [
     "c16_fiction"
    ],
@@ -269,8 +273,8 @@
      "en": "The Storyteller"
     },
     "text": {
-     "vi": "Thăng Long đã giữ vững. Hào khí Đông A vang vọng!",
-     "en": "Thang Long holds. The spirit of the Tran echoes!"
+     "vi": "Thăng Long sắp được giành lại. Hào khí Đông A vang vọng!",
+     "en": "Thang Long will soon be ours again. The spirit of the Tran echoes!"
     }
    },
    {
@@ -373,8 +377,8 @@
     "en": "The Proclamation to the Officers"
    },
    "body": {
-    "vi": "Trần Quốc Tuấn, Hưng Đạo Vương, soạn bài hịch này khoảng cuối năm 1284 trước cuộc chiến lần hai. Ông nhắc các tướng đừng lơ là, hãy luyện binh, học binh thư và sẵn sàng bảo vệ đất nước. Bản chữ Hán gốc do sử sách lưu lại còn cần đối chiếu.",
-    "en": "Tran Quoc Tuan, Hung Dao Vuong, wrote this proclamation around late 1284 before the second war. He told his commanders not to be careless, to train troops, study military books and be ready to defend the land. The original classical Chinese text and its transmission still need checking."
+    "vi": "Trần Quốc Tuấn, Hưng Đạo Vương, soạn bài hịch này khoảng cuối năm 1284 trước cuộc chiến lần hai. Ông nhắc các tướng đừng lơ là, hãy luyện binh, học binh thư và sẵn sàng bảo vệ đất nước.",
+    "en": "Tran Quoc Tuan, Hung Dao Vuong, wrote this proclamation around late 1284 before the second war. He told his commanders not to be careless, to train troops, study military books and be ready to defend the land."
    },
    "source": "Người Kể Sử; baophapluat.vn; vanvn.net",
    "vocab": [

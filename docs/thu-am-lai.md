@@ -1,0 +1,30 @@
+# Lời thoại đã thu âm cần sửa
+
+Phát hiện khi soát cốt truyện. Chữ trong game **chưa đổi** để khớp với giọng đọc; sửa chữ thì phải thu lại file `assets/audio/vo/<bài>_<câu>.mp3`.
+
+## Sai thật, nên sửa
+
+| Câu | Hiện tại | Đề xuất |
+|---|---|---|
+| ep05 intro0 | Gần hai trăm năm sau Hai Bà Trưng | Hơn hai trăm năm sau Hai Bà Trưng |
+| ep08 intro1 | nay thuộc Hải Dương | nay thuộc Hải Phòng |
+| ep15 outro0 | thủy quân Tống bị cản trên đường ra biển | thủy quân Tống bị chặn ngoài biển, không vào tiếp ứng được |
+| ep16 outro3 | trái với intro5 (Thăng Long đã mất) | "...cùng quân dân nhà Trần giành lại Thăng Long!" |
+| ep27 intro0 | Cuối thập niên 1980 | Giữa thập niên 1980 |
+| ep13 outro3 | lệch với thẻ đã sửa về cọc năm 981 | "Sử cũ có chép Lê Hoàn cho cắm cọc ngăn sông... nhưng chép rất ngắn" |
+| ep02 intro4 (tiếng Anh) | thousands of arrowheads | tens of thousands |
+
+## Nên cân nhắc
+
+- ep02 intro2: câu tiếng Việt lủng củng ("phần trong còn có đoạn có từ...").
+- ep13 outro0: "Sử Tống chép" -> "Sử cũ chép".
+- ep15 intro0: "Giữa thế kỷ 11" -> "Nửa sau thế kỷ 11".
+- ep21 intro5: nói trận đấu với Tôn Sĩ Nghị như thật (ông đóng ở Thăng Long).
+- ep27 outro0: "lần đầu tiên" xuất khẩu gạo -> "lần đầu tiên sau nhiều năm".
+
+## Chưa chắc, cần người duyệt đối chiếu sách giáo khoa
+
+- Ngày Tổng khởi nghĩa 1945: 13 hay 14-28/8 (ep24).
+- Trưng Nhị được phong "Phó Vương" (ep04).
+- Chuyện vạc dầu, chuồng cọp thời Đinh: truyền thuyết hay sử chép (ep12).
+- Địa danh cấp huyện sau sáp nhập 2025 (ep04: "Phúc Thọ").

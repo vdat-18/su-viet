@@ -184,8 +184,8 @@
    "en": "The treaties of 1862, 1874, 1883 and 1884 made the country lose its independence in stages."
   },
   {
-   "vi": "Nhân vật Sơn và các lời thoại của Sơn là hư cấu. Các nhà sử học đánh giá khác nhau về chính sách của triều đình.",
-   "en": "The character Son and his lines are fiction. Historians judge the court's policy in different ways."
+   "vi": "Nhân vật Sơn, các lời thoại của Sơn và việc hạ soái hạm trong màn chơi là hư cấu. Các nhà sử học đánh giá khác nhau về chính sách của triều đình.",
+   "en": "The character Son, his lines and the defeat of the flagship in the level are fiction. Historians judge the court's policy in different ways."
   }
  ],
  "tips": [
@@ -281,8 +281,8 @@
  "events": {
   "boss_down": {
    "tip": {
-    "vi": "Soái hạm đã bị đánh bại. Trận Đà Nẵng khiến quân xâm lược không tiến nhanh như họ mong đợi.",
-    "en": "The flagship is defeated. The Da Nang battle stopped the invaders from advancing as fast as they had hoped."
+    "vi": "Việc hạ soái hạm là do trò chơi tạo ra. Ngoài đời thật, sự chống cự ở Đà Nẵng khiến quân xâm lược không tiến nhanh như họ mong đợi.",
+    "en": "Defeating the flagship is the game's invention. In real history the resistance at Da Nang stopped the invaders from advancing as fast as they had hoped."
    },
    "codex": "c22_danang"
   }

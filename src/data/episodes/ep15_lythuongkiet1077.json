@@ -98,6 +98,10 @@
   {
    "art": "ep15_lythuongkiet1077_b4",
    "who": "be_mo",
+   "name": {
+    "vi": "Mơ",
+    "en": "Mo"
+   },
    "unlock": [
     "c15_fiction"
    ],

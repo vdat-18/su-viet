@@ -96,6 +96,7 @@
   {
    "art": "ep08_khuc_b4",
    "who": "mit",
+   "name": {"vi": "Mít", "en": "Mit"},
    "text": {
     "vi": "Cháu là Mít, con nhà thợ gốm gần thành Đại La. Cháu giúp mang nước và báo tin cho lính gác. Cháu xin góp sức!",
     "en": "I am Mit, a potter's child from near Dai La. I carry water and bring news to the guards. Let me help!"
@@ -218,7 +219,7 @@
    {
     "who": "ong_su",
     "name": {
-     "vi": "Ông sử",
+     "vi": "Ông Sử",
      "en": "The Historian"
     },
     "text": {
@@ -244,7 +245,7 @@
    {
     "who": "ong_su",
     "name": {
-     "vi": "Ông sử",
+     "vi": "Ông Sử",
      "en": "The Historian"
     },
     "text": {
@@ -295,8 +296,8 @@
     "en": "Khuc Thua Du"
    },
    "body": {
-    "vi": "Khúc Thừa Dụ là hào trưởng ở Hồng Châu, nay thuộc Hải Dương. Năm 905, sau khi quan Đường bị loại bỏ, ông vào thành Đại La với sự ủng hộ của dân và tự xưng tiết độ sứ. Ông mất năm 907.",
-    "en": "Khuc Thua Du was a local chieftain of Hong Chau, now in Hai Duong. In 905, after the Tang governor was removed, he entered the citadel of Dai La with popular support and took the title tiet do su. He died in 907."
+    "vi": "Khúc Thừa Dụ là hào trưởng ở Hồng Châu, vùng Hải Dương cũ, nay thuộc Hải Phòng. Năm 905, sau khi quan Đường bị loại bỏ, ông vào thành Đại La với sự ủng hộ của dân và tự xưng tiết độ sứ. Ông mất năm 907.",
+    "en": "Khuc Thua Du was a local chieftain of Hong Chau, in the old Hai Duong area, now part of Hai Phong. In 905, after the Tang governor was removed, he entered the citadel of Dai La with popular support and took the title tiet do su. He died in 907."
    },
    "source": "Wikipedia vi: Họ Khúc; Wikipedia en: Khúc Thừa Dụ; Dân Việt",
    "vocab": [
@@ -556,8 +557,8 @@
      "en": "Duong Lam"
     },
     {
-     "vi": "Hồng Châu (nay thuộc Hải Dương)",
-     "en": "Hong Chau (now in Hai Duong)"
+     "vi": "Hồng Châu (nay thuộc Hải Phòng)",
+     "en": "Hong Chau (now in Hai Phong)"
     },
     {
      "vi": "Ái Châu",
@@ -566,8 +567,8 @@
    ],
    "answer": 2,
    "explain": {
-    "vi": "Hồng Châu còn gọi là Chu Diên, nay thuộc Hải Dương.",
-    "en": "Hong Chau, also called Chu Dien, is now in Hai Duong."
+    "vi": "Hồng Châu là vùng Hải Dương cũ, nay thuộc Hải Phòng.",
+    "en": "Hong Chau was in the old Hai Duong area, now part of Hai Phong."
    }
   },
   {

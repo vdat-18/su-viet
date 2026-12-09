@@ -99,6 +99,10 @@
   {
    "art": "ep13_lehoan981_b4",
    "who": "tep",
+   "name": {
+    "vi": "Tép",
+    "en": "Tep"
+   },
    "text": {
     "vi": "Cháu là Tép, con nhà chài ở cửa sông. Cháu thuộc từng ngách sông. Cháu xin dẫn thuyền nhẹ nhử giặc!",
     "en": "I am Tep, a fisher's child at the river mouth. I know every channel. Let me lead the light boats to lure the enemy!"
@@ -415,8 +419,8 @@
     "en": "Hou Renbao"
    },
    "body": {
-    "vi": "Hầu Nhân Bảo là chủ tướng quân Tống và bị giết trong cuộc kháng chiến này. Các sách chép nơi ông chết khác nhau: Chi Lăng theo sử cũ, Bạch Đằng theo nhiều nghiên cứu mới. Sử Tống chép Lê Hoàn giả vờ xin hàng để quân Tống chủ quan.",
-    "en": "Hou Renbao was the Song chief commander and was killed in this war. Books differ on where he died: Chi Lang in older histories, Bach Dang in many newer studies. Song records say Le Hoan feigned surrender so that the Song grew careless."
+    "vi": "Hầu Nhân Bảo là chủ tướng quân Tống và bị giết trong cuộc kháng chiến này. Các sách chép nơi ông chết khác nhau: Chi Lăng theo sử cũ, Bạch Đằng theo nhiều nghiên cứu mới. Sử cũ chép Lê Hoàn cho người giả vờ xin hàng để lừa quân Tống.",
+    "en": "Hou Renbao was the Song chief commander and was killed in this war. Books differ on where he died: Chi Lang in older histories, Bach Dang in many newer studies. Old histories record that Le Hoan had men feign surrender to trick the Song."
    },
    "source": "Wikipedia en: Song–Đại Cồ Việt war; Khoa Lịch sử ĐH KHXH&NV; Wikipedia vi: Chiến tranh Tống–Đại Cồ Việt",
    "vocab": [
@@ -455,16 +459,16 @@
   },
   {
    "id": "c13_stakes_disputed",
-   "kind": "legend",
+   "kind": "true",
    "title": {
     "vi": "Cọc ngầm năm 981?",
     "en": "Hidden stakes in 981?"
    },
    "body": {
-    "vi": "Một số bài viết cho rằng Lê Hoàn dùng lại cọc ngầm của Ngô Quyền trên sông Bạch Đằng. Các sử cũ không chép rõ, và các nhà nghiên cứu vẫn tranh luận, nên không thể khẳng định là chuyện chắc chắn.",
-    "en": "Some writers say Le Hoan reused Ngo Quyen's hidden stakes on the Bach Dang River. Older chronicles do not record it clearly and researchers still debate it, so it cannot be called certain."
+    "vi": "Nhiều sách cho rằng Lê Hoàn dùng lại kế cọc ngầm của Ngô Quyền trên sông Bạch Đằng. Sử cũ như Đại Việt sử lược và Đại Việt sử ký toàn thư có chép việc cắm cọc ngăn sông, nhưng chép rất ngắn. Các nhà nghiên cứu vẫn bàn về vị trí và tác dụng của bãi cọc này.",
+    "en": "Many books say Le Hoan reused Ngo Quyen's hidden-stake plan on the Bach Dang River. Old chronicles such as the Dai Viet su luoc and the Dai Viet su ky toan thu do record stakes blocking the river, but only briefly. Researchers still discuss where they were and what they achieved."
    },
-   "source": "Báo Dân Việt; Người Kể Sử; Wikipedia vi: Chiến tranh Tống–Đại Cồ Việt",
+   "source": "Đại Việt sử lược; Đại Việt sử ký toàn thư (qua Wikipedia vi: Trận Bạch Đằng, 981); Báo Dân Việt; Người Kể Sử; Wikipedia vi: Chiến tranh Tống–Đại Cồ Việt",
    "vocab": [
     {
      "en": "stakes",

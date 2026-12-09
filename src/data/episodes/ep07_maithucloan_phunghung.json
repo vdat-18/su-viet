@@ -110,6 +110,7 @@
   {
    "art": "ep07_maithucloan_phunghung_b5",
    "who": "bong",
+   "name": {"vi": "Bống", "en": "Bong"},
    "text": {
     "vi": "Cháu là Bống, người làng Đường Lâm. Cháu lo cơm nước và tin tức cho nghĩa quân, xin được giúp sức!",
     "en": "I am Bong from Duong Lam village. I carry food and news for the rebels. Let me help!"
@@ -220,7 +221,7 @@
    {
     "who": "ong_su",
     "name": {
-     "vi": "Ông sử",
+     "vi": "Ông Sử",
      "en": "The Historian"
     },
     "text": {
@@ -246,7 +247,7 @@
    {
     "who": "ong_su",
     "name": {
-     "vi": "Ông sử",
+     "vi": "Ông Sử",
      "en": "The Historian"
     },
     "text": {
@@ -435,8 +436,8 @@
     "en": "The years of Phung Hung"
    },
    "body": {
-    "vi": "Sách giáo khoa ghi khởi nghĩa khoảng 776–791. Một số nguồn ghi 766–791 hoặc 782; về năm mất, Đại Việt sử ký toàn thư ghi 802 trong khi nhiều nhà nghiên cứu ghi 791. Phùng An quy phục năm 791 hoặc 803. Các sách chưa thống nhất.",
-    "en": "Textbooks give about 776 to 791. Some sources say 766 to 791 or 782; for his death, the Dai Viet su ky toan thu says 802 while many researchers say 791. Phung An submitted in 791 or 803. Books do not agree."
+    "vi": "Sách giáo khoa ghi khởi nghĩa khoảng 776–791. Một số nguồn ghi 766–791 hoặc 782; Đại Việt sử ký toàn thư chép cả việc vây phủ và việc Phùng An quy phục vào năm 791; về năm mất, có sách ghi 802. Phùng An quy phục năm 791 hoặc 803. Các sách chưa thống nhất.",
+    "en": "Textbooks give about 776 to 791. Some sources say 766 to 791 or 782; the Dai Viet su ky toan thu puts both the siege and Phung An's surrender in 791; for his death, some books say 802. Phung An submitted in 791 or 803. Books do not agree."
    },
    "source": "SGK Lịch sử 6; Wikipedia en: Phùng Hưng; Người Kể Sử; Cambridge JRAS",
    "vocab": [
@@ -555,17 +556,17 @@
     },
     {
      "vi": "Mã Viện",
-     "en": "Ma Yuan"
+     "en": "Ma Vien"
     },
     {
      "vi": "Triệu Xương",
-     "en": "Zhao Chang"
+     "en": "Trieu Xuong"
     }
    ],
    "answer": 1,
    "explain": {
     "vi": "Triệu Xương là quan nhà Đường đối phó với Phùng An, không phải với Mai Thúc Loan.",
-    "en": "Zhao Chang was the Tang official who dealt with Phung An, not with Mai Thuc Loan."
+    "en": "Trieu Xuong was the Tang official who dealt with Phung An, not with Mai Thuc Loan."
    }
   },
   {

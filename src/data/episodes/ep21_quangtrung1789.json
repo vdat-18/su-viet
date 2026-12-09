@@ -177,8 +177,8 @@
    "en": "On the 25th day of the 11th lunar month (around 22 December 1788) Nguyen Hue became emperor as Quang Trung and marched north."
   },
   {
-   "vi": "Cuộc hành quân thần tốc thực ra là chặng cuối: khoảng năm ngày từ Tam Điệp đến Thăng Long, sau gần một tháng chuẩn bị và tuyển quân.",
-   "en": "The lightning march was really the last stretch: about five days from Tam Diep to Thang Long, after nearly a month of marching and recruiting."
+   "vi": "Cuộc hành quân thần tốc thực ra là chặng cuối: khoảng năm ngày từ Tam Điệp đến Thăng Long, sau hơn một tháng hành quân và tuyển quân.",
+   "en": "The lightning march was really the last stretch: about five days from Tam Diep to Thang Long, after more than a month of marching and recruiting."
   },
   {
    "vi": "Quân Tây Sơn hạ Hà Hồi (mùng 3 Tết), tập kích Khương Thượng (đêm mùng 4) và phá Ngọc Hồi (mùng 5 Tết, 30/1/1789), rồi vào Thăng Long.",
@@ -225,8 +225,8 @@
      "en": "The historian"
     },
     "text": {
-     "vi": "Tổng đốc Tôn Sĩ Nghị đang ở trong đồn. Hãy phá vòng bảo vệ!",
-     "en": "Governor-General Sun Shiyi is inside the fort. Break through the defenses!"
+     "vi": "Trong màn chơi, Tổng đốc Tôn Sĩ Nghị đã ra trận. Hãy phá vòng bảo vệ!",
+     "en": "In this level, Governor-General Sun Shiyi has come out to fight. Break through the defenses!"
     }
    }
   ],
@@ -260,8 +260,8 @@
  "events": {
   "boss_down": {
    "tip": {
-    "vi": "Đồn Ngọc Hồi đã bị phá. Ngoài đời thật, Tôn Sĩ Nghị bỏ chạy về biên giới.",
-    "en": "The Ngoc Hoi fort is broken. In real history Sun Shiyi fled toward the border."
+    "vi": "Đồn Ngọc Hồi đã bị phá. Ngoài đời thật, Tôn Sĩ Nghị không ở đồn này mà đóng ở Thăng Long, rồi bỏ chạy về biên giới.",
+    "en": "The Ngoc Hoi fort is broken. In real history Sun Shiyi was not in this fort; he was based at Thang Long and then fled toward the border."
    },
    "codex": "c21_ngoc_hoi"
   }
@@ -275,8 +275,8 @@
     "en": "Why the Qing army came"
    },
    "body": {
-    "vi": "Lê Chiêu Thống, vua Hậu Lê, chạy sang Long Châu, Trung Quốc, cầu viện nhà Thanh. Cuối năm 1788, hai đạo quân Thanh do Tôn Sĩ Nghị và Hứa Thế Hanh dẫn đầu kéo vào nước ta.",
-    "en": "Le Chieu Thong, king of the Later Le, fled to Longzhou in China and asked the Qing for help. In late 1788 two Qing armies led by Sun Shiyi and Xu Shiheng entered our country."
+    "vi": "Lê Chiêu Thống, vua Hậu Lê, chạy sang Long Châu, Trung Quốc, cầu viện nhà Thanh. Cuối năm 1788, quân Thanh do Tôn Sĩ Nghị làm tổng chỉ huy, Hứa Thế Hanh làm phó, kéo vào nước ta; còn có một đạo quân từ Vân Nam.",
+    "en": "Le Chieu Thong, king of the Later Le, fled to Longzhou in China and asked the Qing for help. In late 1788 the Qing army entered our country under Sun Shiyi, with Xu Shiheng as his deputy; another column came from Yunnan."
    },
    "source": "Wikipedia en: Battle of Ngọc Hồi–Đống Đa; Người Kể Sử: Trận Ngọc Hồi – Đống Đa",
    "vocab": [
@@ -482,8 +482,8 @@
     "en": "The elephant keeper and the level (fiction)"
    },
    "body": {
-    "vi": "Cậu bé dắt voi là nhân vật do trò chơi tạo ra, không có trong sử sách. Số lính, đường đi và các chi tiết trong màn chơi chỉ là mô phỏng, không phải tái hiện chính xác.",
-    "en": "The young elephant keeper is a character created by the game and is not in the history books. The soldier numbers, routes and details in the level are only a simulation, not an exact reconstruction."
+    "vi": "Cậu bé dắt voi là nhân vật do trò chơi tạo ra, không có trong sử sách. Số lính, đường đi và các chi tiết trong màn chơi chỉ là mô phỏng, không phải tái hiện chính xác; việc đấu với Tôn Sĩ Nghị ở đồn Ngọc Hồi cũng do trò chơi tạo ra.",
+    "en": "The young elephant keeper is a character created by the game and is not in the history books. The soldier numbers, routes and details in the level are only a simulation, not an exact reconstruction; the fight with Sun Shiyi at Ngoc Hoi is also invented by the game."
    },
    "source": "Game",
    "vocab": [

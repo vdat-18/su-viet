@@ -256,8 +256,8 @@
  "events": {
   "boss_down": {
    "tip": {
-    "vi": "Cứ điểm cuối cùng đã bị chiếm, chiến dịch kết thúc.",
-    "en": "The last strongpoint is taken and the campaign is over."
+    "vi": "Đồi A1 đã bị chiếm. Ngoài đời thật, chiến dịch kết thúc chiều ngày 7/5/1954.",
+    "en": "Hill A1 is taken. In real history the campaign ended on the afternoon of 7 May 1954."
    },
    "codex": "c25_victory"
   }
@@ -363,8 +363,8 @@
     "en": "Cargo bicycles"
    },
    "body": {
-    "vi": "Hơn 20 nghìn xe đạp thồ được dùng để chở hàng. Xe được gia cố bằng tre và gỗ, một chiếc có thể chở hàng trăm ki-lô-gam, nhiều nhất khoảng 200 kg theo một số nguồn.",
-    "en": "More than 20,000 cargo bicycles were used. They were reinforced with bamboo and wood, and one could carry hundreds of kilograms, up to about 200 kg according to some sources."
+    "vi": "Hơn 20 nghìn xe đạp thồ được dùng để chở hàng. Xe được gia cố bằng tre và gỗ, một chiếc thường chở được khoảng 200 kg, có chuyến hơn 300 kg.",
+    "en": "More than 20,000 cargo bicycles were used. They were reinforced with bamboo and wood, and one could usually carry about 200 kg, and some trips took more than 300 kg."
    },
    "source": "vov.vn; hanoionline.vn; vietnamnet.vn; Wikipedia: Battle of Dien Bien Phu",
    "vocab": [
