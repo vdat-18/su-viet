@@ -101,8 +101,8 @@
       "title": {"vi": "2 tháng 9: Quốc khánh", "en": "2 September: National Day"},
       "rule": {"type": "solar", "from": [9, 2], "to": [9, 2]},
       "story": {
-        "vi": "Ngày 2 tháng 9 năm 1945, tại Quảng trường Ba Đình ở Hà Nội, Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập. Bản tuyên ngôn khai sinh nước Việt Nam Dân chủ Cộng hòa, nhà nước dân chủ đầu tiên ở Đông Nam Á. Hàng chục vạn người dân đã đến dự buổi lễ hôm đó. Từ đó, ngày 2 tháng 9 được kỷ niệm hằng năm là Quốc khánh của Việt Nam.",
-        "en": "On 2 September 1945, at Ba Đình Square in Hà Nội, President Hồ Chí Minh read the Declaration of Independence. The declaration announced the birth of the Democratic Republic of Vietnam. Many thousands of people came to the ceremony that day. Since then 2 September has been celebrated every year as Vietnam's National Day."
+        "vi": "Ngày 2 tháng 9 năm 1945, tại Quảng trường Ba Đình ở Hà Nội, Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập. Bản tuyên ngôn khai sinh nước Việt Nam Dân chủ Cộng hòa. Rất đông người dân đã đến dự buổi lễ hôm đó. Từ đó, ngày 2 tháng 9 được kỷ niệm hằng năm là Quốc khánh của Việt Nam.",
+        "en": "On 2 September 1945, at Ba Đình Square in Hà Nội, President Hồ Chí Minh read the Declaration of Independence. The declaration announced the birth of the Democratic Republic of Vietnam. A very large crowd came to the ceremony that day. Since then 2 September has been celebrated every year as Vietnam's National Day."
       },
       "quiz": {
         "q": {"vi": "Bản Tuyên ngôn Độc lập được đọc ở đâu?", "en": "Where was the Declaration of Independence read?"},
@@ -139,8 +139,8 @@
       "title": {"vi": "20 tháng 11: Ngày Nhà giáo Việt Nam", "en": "20 November: Vietnamese Teachers' Day"},
       "rule": {"type": "solar", "from": [11, 20], "to": [11, 20]},
       "story": {
-        "vi": "Ngày 20 tháng 11 là ngày học sinh, sinh viên bày tỏ lòng biết ơn thầy cô giáo. Ngày này được chọn gắn với việc một tổ chức quốc tế của các nhà giáo thông qua bản Hiến chương các nhà giáo vào năm 1957. Ở Việt Nam, Ngày Nhà giáo được tổ chức từ năm 1982. Học sinh thường tặng hoa, viết thiệp và hát tặng thầy cô. Truyền thống này gắn với lời dạy xưa \"tôn sư trọng đạo\", nghĩa là kính trọng thầy và coi trọng điều thầy dạy.",
-        "en": "20 November is the day when students show their gratitude to their teachers. The date is linked to a charter for teachers that an international organization of teachers adopted in 1957. In Vietnam Teachers' Day has been celebrated since 1982. Students usually give flowers, write cards and sing for their teachers. The custom connects to the old saying \"tôn sư trọng đạo\", which means respecting teachers and valuing what they teach."
+        "vi": "Ngày 20 tháng 11 là ngày học sinh, sinh viên bày tỏ lòng biết ơn thầy cô giáo. Ngày này gắn với bản Hiến chương các nhà giáo mà một tổ chức quốc tế của các nhà giáo soạn năm 1949; năm 1957, tổ chức này chọn ngày 20 tháng 11 làm ngày kỷ niệm bản Hiến chương. Ở Việt Nam, Ngày Nhà giáo được tổ chức từ năm 1982. Học sinh thường tặng hoa, viết thiệp và hát tặng thầy cô. Truyền thống này gắn với lời dạy xưa \"tôn sư trọng đạo\", nghĩa là kính trọng thầy và coi trọng điều thầy dạy.",
+        "en": "20 November is the day when students show their gratitude to their teachers. The date is linked to a charter for teachers that an international organization of teachers drew up in 1949; in 1957 the organization chose 20 November as the day to mark that charter. In Vietnam Teachers' Day has been celebrated since 1982. Students usually give flowers, write cards and sing for their teachers. The custom connects to the old saying \"tôn sư trọng đạo\", which means respecting teachers and valuing what they teach."
       },
       "quiz": {
         "q": {"vi": "\"Tôn sư trọng đạo\" có nghĩa gần nhất là gì?", "en": "What does \"tôn sư trọng đạo\" mean most closely?"},
