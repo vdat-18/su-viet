@@ -1,14 +1,140 @@
 {
  "_note": "Game episodes matched to the history topics of the 2018 curriculum (Circular 32/2018, amended by Circular 17/2025). Matched by topic from secondary copies, not an official lesson list. kind: intro = game suggestion (no history subject in grades 1-3), topics = grades 4-5, period = grades 6-9.",
  "grades": {
-  "1": {"kind": "intro", "episodes": ["ep01_hongbang", "ep04_haibatrung"]},
-  "2": {"kind": "intro", "episodes": ["ep01_hongbang", "ep02_aduongvuong", "ep04_haibatrung", "ep11_bachdang938"]},
-  "3": {"kind": "intro", "episodes": ["ep01_hongbang", "ep02_aduongvuong", "ep04_haibatrung", "ep05_batrieu", "ep11_bachdang938", "ep14_lythaito1010"]},
-  "4": {"kind": "topics", "episodes": ["ep01_hongbang", "ep14_lythaito1010", "ep19_lethanhtong"]},
-  "5": {"kind": "topics", "episodes": ["ep01_hongbang", "ep02_aduongvuong", "ep04_haibatrung", "ep05_batrieu", "ep06_lynamde", "ep07_maithucloan_phunghung", "ep11_bachdang938", "ep14_lythaito1010", "ep15_lythuongkiet1077", "ep16_diephong_mongnguyen", "ep17_bachdang1288", "ep18_lamson1418", "ep19_lethanhtong", "ep22_phapxamluoc1858", "ep24_cachmang1945", "ep25_dienbienphu1954", "ep26_thongnhat1975", "ep27_doimoi1986"]},
-  "6": {"kind": "period", "episodes": ["ep01_hongbang", "ep02_aduongvuong", "ep03_trieuda", "ep04_haibatrung", "ep05_batrieu", "ep06_lynamde", "ep07_maithucloan_phunghung", "ep08_khuc", "ep10_duongdinhnghe931", "ep11_bachdang938"]},
-  "7": {"kind": "period", "episodes": ["ep12_dinhbolinh", "ep13_lehoan981", "ep14_lythaito1010", "ep15_lythuongkiet1077", "ep16_diephong_mongnguyen", "ep17_bachdang1288", "ep17b_nhaho1400", "ep18_lamson1418", "ep19_lethanhtong"]},
-  "8": {"kind": "period", "episodes": ["ep19b_trinhnguyen", "ep20_taysonraygam", "ep21_quangtrung1789", "ep22_phapxamluoc1858", "ep23_yeunuoc_dautranh"]},
-  "9": {"kind": "period", "episodes": ["ep23b_1930", "ep24_cachmang1945", "ep25_dienbienphu1954", "ep25b_1954_1973", "ep26_thongnhat1975", "ep27_doimoi1986"]}
+  "1": {
+   "kind": "intro",
+   "episodes": [
+    "ep00_tiensu_dongson",
+    "ep01_hongbang",
+    "ep04_haibatrung"
+   ]
+  },
+  "2": {
+   "kind": "intro",
+   "episodes": [
+    "ep00_tiensu_dongson",
+    "ep01_hongbang",
+    "ep02_aduongvuong",
+    "ep04_haibatrung",
+    "ep11_bachdang938"
+   ]
+  },
+  "3": {
+   "kind": "intro",
+   "episodes": [
+    "ep00_tiensu_dongson",
+    "ep01_hongbang",
+    "ep02_aduongvuong",
+    "ep04_haibatrung",
+    "ep05_batrieu",
+    "ep11_bachdang938",
+    "ep14_lythaito1010"
+   ]
+  },
+  "4": {
+   "kind": "topics",
+   "episodes": [
+    "ep00_tiensu_dongson",
+    "ep01_hongbang",
+    "ep04b_champa",
+    "ep04c_phunam_oceo",
+    "ep14_lythaito1010",
+    "ep19_lethanhtong",
+    "ep19c_namtien",
+    "ep21b_nhanguyen1802"
+   ]
+  },
+  "5": {
+   "kind": "topics",
+   "episodes": [
+    "ep00_tiensu_dongson",
+    "ep01_hongbang",
+    "ep02_aduongvuong",
+    "ep04_haibatrung",
+    "ep04b_champa",
+    "ep04c_phunam_oceo",
+    "ep05_batrieu",
+    "ep06_lynamde",
+    "ep07_maithucloan_phunghung",
+    "ep11_bachdang938",
+    "ep14_lythaito1010",
+    "ep15_lythuongkiet1077",
+    "ep16_diephong_mongnguyen",
+    "ep17_bachdang1288",
+    "ep18_lamson1418",
+    "ep19_lethanhtong",
+    "ep19c_namtien",
+    "ep21b_nhanguyen1802",
+    "ep22_phapxamluoc1858",
+    "ep24_cachmang1945",
+    "ep24b_khangchien1946",
+    "ep25_dienbienphu1954",
+    "ep26_thongnhat1975",
+    "ep26b_1976_1989",
+    "ep27_doimoi1986"
+   ]
+  },
+  "6": {
+   "kind": "period",
+   "episodes": [
+    "ep00_tiensu_dongson",
+    "ep01_hongbang",
+    "ep02_aduongvuong",
+    "ep03_trieuda",
+    "ep04_haibatrung",
+    "ep04b_champa",
+    "ep04c_phunam_oceo",
+    "ep05_batrieu",
+    "ep06_lynamde",
+    "ep07_maithucloan_phunghung",
+    "ep08_khuc",
+    "ep10_duongdinhnghe931",
+    "ep11_bachdang938"
+   ]
+  },
+  "7": {
+   "kind": "period",
+   "episodes": [
+    "ep04b_champa",
+    "ep04c_phunam_oceo",
+    "ep12_dinhbolinh",
+    "ep13_lehoan981",
+    "ep14_lythaito1010",
+    "ep15_lythuongkiet1077",
+    "ep16_diephong_mongnguyen",
+    "ep17_bachdang1288",
+    "ep17b_nhaho1400",
+    "ep18_lamson1418",
+    "ep19_lethanhtong"
+   ]
+  },
+  "8": {
+   "kind": "period",
+   "episodes": [
+    "ep04b_champa",
+    "ep19b_trinhnguyen",
+    "ep19c_namtien",
+    "ep20_taysonraygam",
+    "ep21_quangtrung1789",
+    "ep21b_nhanguyen1802",
+    "ep22_phapxamluoc1858",
+    "ep23a_yenthe",
+    "ep23_yeunuoc_dautranh"
+   ]
+  },
+  "9": {
+   "kind": "period",
+   "episodes": [
+    "ep23a_yenthe",
+    "ep23b_1930",
+    "ep24_cachmang1945",
+    "ep24b_khangchien1946",
+    "ep25_dienbienphu1954",
+    "ep25b_1954_1973",
+    "ep26_thongnhat1975",
+    "ep26b_1976_1989",
+    "ep27_doimoi1986"
+   ]
+  }
  }
 }

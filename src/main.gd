@@ -83,6 +83,7 @@ const SCENES := {
 	"kidstory": "res://src/ui/kidstory.gd",
 }
 const Playtime := preload("res://src/core/playtime.gd")
+const Keymap := preload("res://src/core/keymap.gd")
 
 var ui: Control
 var holder: Control
@@ -96,6 +97,7 @@ var _frame := 0
 
 func _ready() -> void:
 	Fx.main = self
+	Keymap.apply_saved()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	ui = Control.new()
 	ui.theme = UI.make_theme()

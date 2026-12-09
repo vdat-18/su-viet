@@ -15,9 +15,9 @@ const MAIN := [
 	["explore_games_btn", "minigames", "hub_d_games"], ["hub_album", "album", "hub_d_album"], ["explore_map_btn", "vnmap", "hub_d_map"], ["sl_title", "storyline", "hub_d_story"],
 ]
 const MORE := [
-	["hub_learn", [["btn_tutor", "tutor"], ["nb_btn", "notebook"], ["jn_btn", "journal"], ["qs_title", "quests"], ["btn_vocab", "vocab"], ["gl_title", "glossary"], ["dyn_title", "dynasties"], ["tc_title", "tactics_codex"], ["fl_title", "flashcards"]]],
-	["hub_play", [["daily_btn", "daily"], ["jg_title", "jigsaw"], ["sd_title", "spotdiff"], ["dr_title", "drum"], ["sk_title", "stickers"], ["tm_title", "colouring"], ["g2_title", "minigames2"], ["btn_order", "order"], ["pq_title", "picquiz"], ["fc_title", "factcheck"], ["so_title", "sorter"], ["cw_title", "crossword"], ["wh_title", "whoami"], ["mm_title", "memory"], ["bz_title", "blitz"], ["cr_title", "crossroads"], ["duel_title", "duel"], ["cq_title", "classquiz"], ["hub_endless", "endless"]]],
-	["hub_discover", [["jr_title", "journey"], ["gallery_btn", "gallery"], ["explore_people_btn", "people"], ["yl_title", "yearline"], ["td_title", "today"], ["cmp_title", "compare"], ["st_title", "stats"], ["cert_title", "certificate"]]],
+	["hub_learn", [["btn_tutor", "tutor"], ["nb_btn", "notebook"], ["jn_btn", "journal"], ["qs_title", "quests"], ["btn_vocab", "vocab"], ["gl_title", "glossary"], ["dyn_title", "dynasties"], ["tc_title", "tactics_codex"], ["fl_title", "flashcards", ["pm_btn", "poems"], ["ce_title", "cause_effect"], ["dlife_btn", "daily_life"]]]],
+	["hub_play", [["daily_btn", "daily"], ["jg_title", "jigsaw"], ["sd_title", "spotdiff"], ["dr_title", "drum"], ["sk_title", "stickers"], ["tm_title", "colouring"], ["g2_title", "minigames2"], ["btn_order", "order"], ["pq_title", "picquiz"], ["fc_title", "factcheck"], ["so_title", "sorter"], ["cw_title", "crossword"], ["wh_title", "whoami"], ["mm_title", "memory"], ["bz_title", "blitz"], ["cr_title", "crossroads"], ["duel_title", "duel"], ["cq_title", "classquiz"], ["hub_endless", "endless", ["bpz_title", "battle_puzzle"], ["py_title", "party"], ["gy_title", "guess_year"]]]],
+	["hub_discover", [["jr_title", "journey"], ["gallery_btn", "gallery"], ["explore_people_btn", "people"], ["yl_title", "yearline"], ["td_title", "today"], ["cmp_title", "compare"], ["st_title", "stats"], ["cert_title", "certificate", ["hr_menu", "heritage"]]]],
 	["hub_adults", [["cl_join_btn", "classroom"], ["btn_teacher", "teacher"]]],
 ]
 

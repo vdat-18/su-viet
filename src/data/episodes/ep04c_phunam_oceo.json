@@ -18,8 +18,8 @@
   "en": "In southern Vietnam there once lay an ancient kingdom, Funan, famous for the port of Oc Eo in An Giang. Archaeological finds show a developed sea civilisation trading with India and many other places."
  },
  "objective": {
-  "vi": "Giữ vững thương cảng và đánh bại thủ lĩnh cướp biển!",
-  "en": "Hold the trading port and defeat the pirate chief!"
+  "vi": "Giữ thương cảng khi nước dâng: ẩn trong sân nhà sàn và đánh bại thủ lĩnh cướp biển hư cấu!",
+  "en": "Hold the trading port in the flood season: shelter in stilt-house yards and defeat the fictional pirate chief!"
  },
  "art": {
   "bg": "ep06_lynamde_bg",
@@ -33,19 +33,19 @@
   "faction_color": "#2a5a6a",
   "waves": [
    {
-    "light": 3,
-    "archer": 0,
+    "light": 4,
+    "archer": 1,
     "heavy": 0
    },
    {
-    "light": 3,
-    "archer": 2,
-    "heavy": 1
+    "light": 4,
+    "archer": 3,
+    "heavy": 2
    },
    {
-    "light": 4,
-    "archer": 2,
-    "heavy": 2
+    "light": 5,
+    "archer": 4,
+    "heavy": 3
    }
   ],
   "boss": {
@@ -53,19 +53,20 @@
     "vi": "Thủ lĩnh cướp biển (hư cấu)",
     "en": "Pirate chief (fictional)"
    },
-   "hp": 500,
+   "hp": 600,
    "escort": {
-    "light": 2
+    "light": 3
    }
-  }
+  },
+  "rule": "nuoc_oceo"
  },
  "intro": [
   {
    "art": "ep04c_phunam_oceo_b1",
    "who": "ong_su",
    "text": {
-    "vi": "Khoảng hai nghìn năm trước, ở miền Nam nước ta ngày nay đã có một vương quốc cổ. Sử sách Trung Hoa gọi là Phù Nam. Vương quốc này tồn tại khoảng từ thế kỷ I đến thế kỷ VII, quanh vùng Đồng bằng sông Cửu Long.",
-    "en": "About two thousand years ago an ancient kingdom already existed in what is now southern Vietnam. Chinese records call it Funan. It lasted from about the 1st to the 7th century, around the Mekong Delta."
+    "vi": "Khoảng hai nghìn năm trước, ở miền Nam nước ta ngày nay đã có một vương quốc cổ. Sử sách Trung Hoa gọi là Phù Nam. Vương quốc này tồn tại từ khoảng thế kỷ I đến khoảng thế kỷ VI–VII, quanh vùng Đồng bằng sông Cửu Long và hạ lưu sông Mê Kông (nay có phần ở Việt Nam, phần ở Campuchia).",
+    "en": "About two thousand years ago an ancient kingdom already existed in what is now southern Vietnam. Chinese records call it Funan. It lasted from about the 1st to about the 6th-7th century, around the Mekong Delta and lower Mekong (today partly in Vietnam, partly in Cambodia)."
    },
    "unlock": [
     "c04c_background"
@@ -107,8 +108,8 @@
    "art": "ep04c_phunam_oceo_b5",
    "who": "ong_su",
    "text": {
-    "vi": "Người Phù Nam sống ở vùng đất thấp nhiều nước. Họ ở nhà sàn và đào nhiều kênh để đi lại, dẫn nước và buôn bán. Dấu vết các kênh này còn thấy được trên ảnh chụp từ trên cao.",
-    "en": "The people of Funan lived in a low, watery land. They lived in stilt houses and dug many canals for travel, drainage and trade. Traces of these canals can still be seen in aerial photographs."
+    "vi": "Cư dân Óc Eo sống ở vùng đất thấp nhiều nước. Họ ở nhà sàn và đào nhiều kênh để đi lại, dẫn nước và buôn bán. Dấu vết các kênh này còn thấy được trên ảnh chụp từ trên cao.",
+    "en": "The people of Oc Eo lived in a low, watery land. They lived in stilt houses and dug many canals for travel, drainage and trade. Traces of these canals can still be seen in aerial photographs."
    },
    "unlock": [
     "c04c_canals",
@@ -174,8 +175,8 @@
    "art": "ep04c_phunam_oceo_b11",
    "who": "ong_su",
    "text": {
-    "vi": "Về sau Phù Nam yếu dần. Đến khoảng thế kỷ VII, Chân Lạp, một nước láng giềng, chiếm lấy phần lớn đất Phù Nam. Nhưng những di vật ở Óc Eo vẫn còn, kể lại một nền văn minh cổ ở phương Nam.",
-    "en": "Later Funan grew weaker. By about the 7th century Chenla, a neighbouring state, took most of Funan's land. But the objects at Oc Eo remain, telling of an ancient civilisation in the south."
+    "vi": "Về sau Phù Nam yếu dần. Khoảng thế kỷ VI–VII, Chân Lạp, một nước láng giềng, thôn tính phần lớn đất Phù Nam. Nhưng những di vật ở Óc Eo vẫn còn, kể lại một nền văn minh cổ ở phương Nam.",
+    "en": "Later Funan grew weaker. Around the 6th-7th century Chenla, a neighbouring state, took over most of Funan's land. But the objects at Oc Eo remain, telling of an ancient civilisation in the south."
    },
    "unlock": [
     "c04c_fall"
@@ -184,8 +185,8 @@
  ],
  "recap": [
   {
-   "vi": "Phù Nam là một vương quốc cổ ở vùng Đồng bằng sông Cửu Long, tồn tại khoảng từ thế kỷ I đến thế kỷ VII.",
-   "en": "Funan was an ancient kingdom in the Mekong Delta, lasting from about the 1st to the 7th century."
+   "vi": "Phù Nam là một vương quốc cổ ở vùng Đồng bằng sông Cửu Long, tồn tại từ khoảng thế kỷ I đến khoảng thế kỷ VI–VII.",
+   "en": "Funan was an ancient kingdom in the Mekong Delta, lasting from about the 1st to about the 6th-7th century."
   },
   {
    "vi": "Óc Eo ở An Giang là một thương cảng lớn; năm 1944 Louis Malleret khai quật và tìm thấy nhiều di vật.",
@@ -196,14 +197,14 @@
    "en": "The people of Funan traded by sea, lived in stilt houses, dug canals and were influenced by Indian culture."
   },
   {
-   "vi": "Phù Nam suy yếu và bị Chân Lạp chiếm vào khoảng thế kỷ VII. Hà và trận giữ cảng là hư cấu; chuyện Hỗn Điền – Liễu Diệp là truyền thuyết.",
-   "en": "Funan weakened and was taken by Chenla by about the 7th century. Ha and the port fight are fiction; the Hun Tian and Liu Ye tale is a legend."
+   "vi": "Phù Nam suy yếu và bị Chân Lạp thôn tính vào khoảng thế kỷ VI–VII. Hà và trận giữ cảng là hư cấu; chuyện Hỗn Điền – Liễu Diệp là truyền thuyết.",
+   "en": "Funan weakened and was taken over by Chenla around the 6th-7th century. Ha and the port fight are fiction; the Hun Tian and Liu Ye tale is a legend."
   }
  ],
  "tips": [
   {
-   "vi": "Hãy đứng gần cảng. Kẻ địch tấn công cảng thì em phải ra đỡ.",
-   "en": "Stay near the port. When enemies attack it, you must step in."
+   "vi": "Khi nước dâng, kẻ địch lội chậm; đứng trong sân nhà sàn em được che chắn và hồi sức.",
+   "en": "When the water rises raiders wade slowly; in a stilt-house yard you are sheltered and recover."
   },
   {
    "vi": "Cung thủ bắn từ xa rất đau. Hạ chúng trước.",
@@ -232,8 +233,8 @@
    {
     "who": "ong_su",
     "name": {
-     "vi": "Ông sử",
-     "en": "The Historian"
+     "vi": "Ông Sử",
+     "en": "Ong Su"
     },
     "text": {
      "vi": "Thủ lĩnh cướp biển xông lên bến cảng.",
@@ -258,8 +259,8 @@
    {
     "who": "ong_su",
     "name": {
-     "vi": "Ông sử",
-     "en": "The Historian"
+     "vi": "Ông Sử",
+     "en": "Ong Su"
     },
     "text": {
      "vi": "Cảng đã yên! Thuyền buôn lại ra khơi!",
@@ -286,10 +287,10 @@
     "en": "The Kingdom of Funan"
    },
    "body": {
-    "vi": "Phù Nam là tên do sử Trung Hoa đặt. Vương quốc này nằm ở vùng Đồng bằng sông Cửu Long và các vùng lân cận, tồn tại khoảng từ thế kỷ I đến thế kỷ VII. Tên mà người Phù Nam tự gọi mình thì chưa được biết chắc.",
-    "en": "Funan is a name given by Chinese records. The kingdom lay in the Mekong Delta and nearby lands and lasted from about the 1st to the 7th century. What its people called themselves is not known for certain."
+    "vi": "Phù Nam là tên do sử Trung Hoa đặt. Đây là một vương quốc riêng, không thuộc sự cai trị của các triều đại Trung Hoa. Vùng trung tâm gồm Đồng bằng sông Cửu Long và hạ lưu sông Mê Kông, nay thuộc cả Việt Nam và Campuchia. Vương quốc tồn tại từ khoảng thế kỷ I đến khoảng thế kỷ VI–VII; các nhà nghiên cứu còn bàn về mốc đầu, mốc cuối, vị trí kinh đô (có người nghĩ gần Angkor Borei ở Campuchia) và việc đó là một nước thống nhất hay nhiều trung tâm. Tên mà người Phù Nam tự gọi mình chưa được biết chắc.",
+    "en": "Funan is a name given by Chinese records. It was a kingdom of its own, not ruled by Chinese dynasties. Its heartland was the Mekong Delta and lower Mekong, today in both Vietnam and Cambodia. It lasted from about the 1st to about the 6th-7th century; researchers still discuss its start and end, where its capital lay (some think near Angkor Borei in Cambodia), and whether it was one united state or several centres. What its people called themselves is not known for certain."
    },
-   "source": "Wikipedia vi: Phù Nam; Wikipedia en: Funan",
+   "source": "Wikipedia vi: Phù Nam; Wikipedia en: Funan (đã đối chiếu, mục Capital và Scholarly debates)",
    "vocab": [
     {
      "en": "kingdom",
@@ -378,8 +379,8 @@
     "en": "A port linking the seas"
    },
    "body": {
-    "vi": "Ở Óc Eo người ta tìm thấy tiền, hạt chuỗi, đồ trang sức, con dấu và một huy chương vàng La Mã. Những vật này cho thấy Phù Nam có quan hệ buôn bán rộng với Ấn Độ và nhiều nơi khác, trong đó có Trung Hoa, tuy đường đi chính xác của từng món hàng còn được bàn thêm.",
-    "en": "At Oc Eo people found coins, beads, jewellery, seals and a Roman gold medal. These show that Funan had wide trade links with India and many other places, including China, though the exact route of each item is still debated."
+    "vi": "Ở Óc Eo người ta tìm thấy tiền, hạt chuỗi, đồ trang sức, con dấu và một huy chương vàng La Mã (mang hình hoàng đế Antoninus Pius, thế kỷ 2). Những vật này cho thấy Phù Nam có quan hệ buôn bán rộng với Ấn Độ và nhiều nơi khác, trong đó có Trung Hoa, tuy đường đi chính xác của từng món hàng còn được bàn thêm.",
+    "en": "At Oc Eo people found coins, beads, jewellery, seals and a Roman gold medal (with the emperor Antoninus Pius, 2nd century). These show that Funan had wide trade links with India and many other places, including China, though the exact route of each item is still debated."
    },
    "source": "Wikipedia vi: Văn hóa Óc Eo; Wikipedia en: Oc Eo; Funan",
    "vocab": [
@@ -470,8 +471,8 @@
     "en": "The decline of Funan"
    },
    "body": {
-    "vi": "Từ khoảng thế kỷ VI, Phù Nam yếu dần và bị Chân Lạp, một nước láng giềng, chiếm lấy phần lớn đất đai vào khoảng thế kỷ VII. Các sử gia còn bàn về thời điểm và nguyên nhân chính xác.",
-    "en": "From about the 6th century Funan grew weaker, and by about the 7th century Chenla, a neighbouring state, took most of its land. Historians still discuss the exact timing and causes."
+    "vi": "Từ khoảng thế kỷ VI, Phù Nam yếu dần, còn Chân Lạp, một nước của người Khmer, mạnh lên. Sử Trung Hoa chép Chân Lạp thôn tính Phù Nam, vào khoảng thế kỷ VI–VII. Các sử gia còn bàn về thời điểm và nguyên nhân, và nhiều nhà nghiên cứu thấy văn hóa Phù Nam tiếp nối trong thời Khmer sau này.",
+    "en": "From about the 6th century Funan weakened while Chenla, a Khmer state, grew strong. Chinese records say Chenla took over Funan, around the 6th-7th century. Historians still discuss the timing and causes, and many researchers see Funan culture continuing in the later Khmer age."
    },
    "source": "Wikipedia vi: Phù Nam; Wikipedia en: Funan",
    "vocab": [

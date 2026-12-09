@@ -14,6 +14,7 @@ var _atk_id := -1
 
 const Haptics := preload("res://src/core/haptics.gd")
 const SafeArea := preload("res://src/core/safe_area.gd")
+const Keymap := preload("res://src/core/keymap.gd")
 const MIN_PX := 96.0  # smallest button diameter on the real screen, whatever the window size
 const MAX_R := 100.0
 
@@ -45,7 +46,7 @@ func _inset() -> Vector4:
 
 ## Radius in canvas units: the design size, grown so the button is at least MIN_PX across on screen.
 func _r(base: float) -> float:
-	return clampf(maxf(base, MIN_PX * 0.5 / _k()), base, maxf(base, MAX_R))
+	return clampf(maxf(base, MIN_PX * 0.5 / _k()), base, maxf(base, MAX_R)) * Keymap.touch_scale()
 
 
 ## Vector3(centre x, centre y, radius). Right-hand cluster clears the notch / home bar.
@@ -57,17 +58,22 @@ func _btn(name: String) -> Vector3:
 	var rs := _r(66.0)
 	var ax := s.x - m.z - ra - 40.0
 	var ay := s.y - m.w - ra - 40.0
+	var v := Vector3.ZERO
 	match name:
-		"attack": return Vector3(ax, ay, ra)
-		"dash": return Vector3(ax - ra - rd - 24.0, s.y - m.w - rd - maxf(0.0, 24.0 - (rd - 66.0)), rd)
-		"stake": return Vector3(s.x - m.z - rs - 34.0, ay - ra - rs - 24.0, rs)
-	return Vector3.ZERO
+		"attack": v = Vector3(ax, ay, ra)
+		"dash": v = Vector3(ax - ra - rd - 24.0, s.y - m.w - rd - maxf(0.0, 24.0 - (rd - 66.0)), rd)
+		"stake": v = Vector3(s.x - m.z - rs - 34.0, ay - ra - rs - 24.0, rs)
+	if v != Vector3.ZERO and Keymap.touch_left_handed():
+		v.x = s.x - v.x
+	return v
 
 
 ## Centre of the idle stick ring.
 func _stick_home() -> Vector2:
 	var s := _size_v()
 	var m := _inset()
+	if Keymap.touch_left_handed():
+		return Vector2(s.x - m.z - 150.0, s.y - m.w - 150.0)
 	return Vector2(m.x + 150.0, s.y - m.w - 150.0)
 
 
@@ -90,7 +96,7 @@ func _input(event: InputEvent) -> void:
 			elif show_stake and _hit("stake", p):
 				Haptics.tap()
 				stake_pressed = true
-			elif p.x < _size_v().x * 0.5 and _stick_id == -1:
+			elif (p.x < _size_v().x * 0.5) != Keymap.touch_left_handed() and _stick_id == -1:
 				_stick_id = event.index
 				_stick_origin = p
 				_stick_pos = p

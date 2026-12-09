@@ -101,7 +101,7 @@ func test_counts() -> Array:
 func test_shortage() -> Array:
 	var e: Array = []
 	# one episode with no year in its title: at most 1 year question; the quota moves to other types
-	var ids: Array = [str(_data.episodes[1]["id"])]
+	var ids: Array = ["ep02_aduongvuong"]
 	var ex := _gen(10, 5, "A", ids, ["year", "mc"])
 	_chk(e, (ex["qs"] as Array).size() == 9, "shortage filled by mc, 8 mc + 1 year = 9 (got %d)" % (ex["qs"] as Array).size())
 	var ex2 := _gen(10, 5, "A", ids, ["year"])

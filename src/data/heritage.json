@@ -1,0 +1,1488 @@
+{
+ "version": 1,
+ "note": "Draft: needs teacher review. Coordinates approximate.",
+ "eras": [
+  {
+   "id": "founding",
+   "name": {
+    "vi": "Dựng nước – Bắc thuộc",
+    "en": "Founding and Northern rule"
+   }
+  },
+  {
+   "id": "autonomy",
+   "name": {
+    "vi": "Tự chủ – Lý – Trần – Hồ",
+    "en": "Autonomy, Ly, Tran, Ho"
+   }
+  },
+  {
+   "id": "later",
+   "name": {
+    "vi": "Lê – Tây Sơn – Nguyễn",
+    "en": "Le, Tay Son, Nguyen"
+   }
+  },
+  {
+   "id": "french",
+   "name": {
+    "vi": "Thời Pháp thuộc",
+    "en": "French rule"
+   }
+  },
+  {
+   "id": "modern",
+   "name": {
+    "vi": "Hiện đại",
+    "en": "Modern times"
+   }
+  }
+ ],
+ "sites": [
+  {
+   "id": "nui_do",
+   "name": {
+    "vi": "Núi Đọ",
+    "en": "Nui Do"
+   },
+   "lat": 19.85,
+   "lon": 105.8,
+   "where": {
+    "vi": "Thanh Hóa, Bắc Trung Bộ",
+    "en": "Thanh Hoa, North Central Vietnam"
+   },
+   "region": "central",
+   "era": "founding",
+   "era_text": {
+    "vi": "Thời tiền sử",
+    "en": "Prehistory"
+   },
+   "label": "true",
+   "eps": [
+    "ep00_tiensu_dongson"
+   ],
+   "what": {
+    "vi": "Ở núi Đọ, các nhà khảo cổ tìm thấy nhiều công cụ đá được ghè đẽo thô sơ của người xưa thời đồ đá cũ. Đây là một trong những địa điểm cổ nhất cho thấy con người đã sống trên đất Việt Nam từ rất lâu, nhưng tuổi chính xác của các công cụ vẫn còn được các nhà khoa học bàn luận.",
+    "en": "At Nui Do, archaeologists found roughly chipped stone tools made by people of the Old Stone Age. It is one of the oldest sites showing that people lived in Vietnam very long ago, though scientists still debate the exact age of the tools."
+   },
+   "fun": {
+    "vi": "Công cụ ở đây được làm bằng cách ghè đá cho sắc cạnh, chưa có rìu mài nhẵn như thời sau.",
+    "en": "The tools here were made by chipping stone to a sharp edge; the polished axes of later times did not exist yet."
+   },
+   "clue": {
+    "vi": "Nơi tìm thấy công cụ đá cũ ở xứ Thanh",
+    "en": "Old Stone Age tool site in Thanh Hoa"
+   },
+   "source": "https://vi.wikipedia.org/wiki/N%C3%BAi_%C4%90%E1%BB%8D"
+  },
+  {
+   "id": "den_hung",
+   "name": {
+    "vi": "Đền Hùng",
+    "en": "Hung Kings' Temple"
+   },
+   "lat": 21.3685,
+   "lon": 105.3242,
+   "where": {
+    "vi": "Phú Thọ, vùng trung du Bắc Bộ",
+    "en": "Phu Tho, northern midlands"
+   },
+   "region": "north",
+   "era": "founding",
+   "era_text": {
+    "vi": "Thời Hùng Vương (truyền thuyết)",
+    "en": "Hung Kings' age (legend)"
+   },
+   "label": "legend",
+   "eps": [
+    "ep01_hongbang"
+   ],
+   "what": {
+    "vi": "Đây là nơi người Việt thờ các vua Hùng, những vị vua đầu tiên của nước Văn Lang trong truyền thuyết dựng nước. Các vua Hùng là truyền thuyết, nhưng việc thờ cúng Hùng Vương là một tín ngưỡng có thật, lâu đời, và hằng năm có Giỗ Tổ vào ngày mùng 10 tháng 3 âm lịch.",
+    "en": "People come here to honour the Hung Kings, the first kings of Van Lang in the founding legend. The kings themselves belong to legend, but the worship of the Hung Kings is a real, very old custom, and the Hung Kings' Commemoration is held every year on the 10th day of the 3rd lunar month."
+   },
+   "fun": {
+    "vi": "Tín ngưỡng thờ cúng Hùng Vương ở Phú Thọ được UNESCO ghi danh là di sản văn hóa phi vật thể năm 2012.",
+    "en": "UNESCO listed the worship of the Hung Kings in Phu Tho as intangible cultural heritage in 2012."
+   },
+   "clue": {
+    "vi": "Nơi thờ các vua Hùng, Giỗ Tổ mùng 10 tháng 3",
+    "en": "Where the Hung Kings are honoured; Commemoration on the 10th of the 3rd lunar month"
+   },
+   "source": "https://en.wikipedia.org/wiki/H%C3%B9ng_Temple"
+  },
+  {
+   "id": "co_loa",
+   "name": {
+    "vi": "Cổ Loa",
+    "en": "Co Loa Citadel"
+   },
+   "lat": 21.1134,
+   "lon": 105.8732,
+   "where": {
+    "vi": "Đông Anh, Hà Nội",
+    "en": "Dong Anh, Hanoi"
+   },
+   "region": "north",
+   "era": "founding",
+   "era_text": {
+    "vi": "Khoảng thế kỷ III TCN",
+    "en": "About the 3rd century BCE"
+   },
+   "label": "legend",
+   "eps": [
+    "ep02_aduongvuong"
+   ],
+   "what": {
+    "vi": "Cổ Loa là một thành cổ có nhiều vòng thành đất xoắn ốc, theo truyền thống là kinh đô của An Dương Vương. Di tích là có thật và khảo cổ tìm thấy ở đây nhiều mũi tên đồng và trống đồng. Còn câu chuyện nỏ thần Kim Quy và Mị Châu – Trọng Thủy là truyền thuyết, không phải sử liệu chắc chắn.",
+    "en": "Co Loa is an old citadel with several spiral earth ramparts, traditionally the capital of An Duong Vuong. The site is real and archaeologists found many bronze arrowheads and bronze drums there. The magic crossbow of the Golden Turtle and the story of My Chau and Trong Thuy are legend, not firm history."
+   },
+   "fun": {
+    "vi": "Thành Cổ Loa có ba vòng thành; dân gian còn gọi là thành Ốc.",
+    "en": "Co Loa has three ramparts; people also call it the Snail Citadel."
+   },
+   "clue": {
+    "vi": "Thành cổ xoắn ốc gắn với nỏ thần",
+    "en": "Spiral citadel linked to the magic crossbow"
+   },
+   "source": "https://en.wikipedia.org/wiki/C%E1%BB%95_Loa_Citadel"
+  },
+  {
+   "id": "me_linh",
+   "name": {
+    "vi": "Mê Linh",
+    "en": "Me Linh"
+   },
+   "lat": 21.1846,
+   "lon": 105.7191,
+   "where": {
+    "vi": "Mê Linh, Hà Nội",
+    "en": "Me Linh, Hanoi"
+   },
+   "region": "north",
+   "era": "founding",
+   "era_text": {
+    "vi": "Năm 40",
+    "en": "40 CE"
+   },
+   "label": "true",
+   "eps": [
+    "ep04_haibatrung"
+   ],
+   "what": {
+    "vi": "Mê Linh là quê hương và căn cứ của Trưng Trắc và Trưng Nhị. Năm 40, hai bà khởi nghĩa chống ách đô hộ của nhà Hán và giành lại được nhiều thành trì. Sử cũ chép Trưng Trắc xưng vương, đóng đô ở Mê Linh.",
+    "en": "Me Linh was the home and base of the Trung sisters, Trung Trac and Trung Nhi. In 40 CE they rose against Han rule and won back many citadels. Old chronicles say Trung Trac became queen and set her seat at Me Linh."
+   },
+   "fun": {
+    "vi": "Cuộc khởi nghĩa kéo dài đến năm 43, khi quân Hán do Mã Viện chỉ huy đàn áp.",
+    "en": "The uprising lasted until 43 CE, when a Han army led by Ma Yuan put it down."
+   },
+   "clue": {
+    "vi": "Quê hương của Hai Bà Trưng",
+    "en": "Home of the Trung sisters"
+   },
+   "source": "https://en.wikipedia.org/wiki/M%C3%AA_Linh_District"
+  },
+  {
+   "id": "hat_mon",
+   "name": {
+    "vi": "Hát Môn",
+    "en": "Hat Mon"
+   },
+   "lat": 21.12,
+   "lon": 105.57,
+   "where": {
+    "vi": "Phúc Thọ, Hà Nội",
+    "en": "Phuc Tho, Hanoi"
+   },
+   "region": "north",
+   "era": "founding",
+   "era_text": {
+    "vi": "Năm 40 – 43",
+    "en": "40 to 43 CE"
+   },
+   "label": "disputed",
+   "eps": [
+    "ep04_haibatrung"
+   ],
+   "what": {
+    "vi": "Ở Hát Môn có đền thờ Hai Bà Trưng. Theo truyền thuyết, hai bà làm lễ tế cờ và khởi binh ở vùng Hát Môn – Hát Giang. Các sách xưa ghi chép khác nhau về nơi diễn ra những sự kiện này, nên vị trí chính xác còn được bàn luận.",
+    "en": "Hat Mon has a temple to the Trung sisters. According to tradition they held their flag ceremony and began the revolt around Hat Mon and the Hat River. Old books disagree on where these events happened, so the exact places are still discussed."
+   },
+   "fun": {
+    "vi": "Nhiều nơi ở Hà Nội và các tỉnh khác cũng có đền thờ Hai Bà Trưng.",
+    "en": "Many places in Hanoi and other provinces also have temples to the Trung sisters."
+   },
+   "clue": {
+    "vi": "Đền thờ Hai Bà Trưng gần sông Hồng",
+    "en": "Temple of the Trung sisters near the Red River"
+   },
+   "source": "https://en.wikipedia.org/wiki/Trung_sisters"
+  },
+  {
+   "id": "nui_nua",
+   "name": {
+    "vi": "Núi Nưa",
+    "en": "Nua Mountain"
+   },
+   "lat": 19.78,
+   "lon": 105.62,
+   "where": {
+    "vi": "Triệu Sơn, Thanh Hóa",
+    "en": "Trieu Son, Thanh Hoa"
+   },
+   "region": "central",
+   "era": "founding",
+   "era_text": {
+    "vi": "Năm 248",
+    "en": "248 CE"
+   },
+   "label": "disputed",
+   "eps": [
+    "ep05_batrieu"
+   ],
+   "what": {
+    "vi": "Núi Nưa gắn với Bà Triệu, người phụ nữ lãnh đạo cuộc khởi nghĩa chống nhà Ngô năm 248. Sử Trung Quốc và Việt Nam đều chép về cuộc khởi nghĩa này. Nhiều chi tiết như cưỡi voi ra trận là lời kể dân gian, và việc bà lập căn cứ ở đây được truyền lại bằng truyền thuyết.",
+    "en": "Nua Mountain is linked to Lady Trieu, the woman who led a revolt against the Wu in 248 CE. Chinese and Vietnamese records both mention the uprising. Details such as riding a war elephant come from folk tales, and her base here is handed down by tradition."
+   },
+   "fun": {
+    "vi": "Nhiều thành phố ở Việt Nam có đường mang tên Bà Triệu.",
+    "en": "Many Vietnamese cities have a street named after Lady Trieu."
+   },
+   "clue": {
+    "vi": "Núi gắn với nữ anh hùng năm 248",
+    "en": "Mountain linked to the heroine of 248"
+   },
+   "source": "https://en.wikipedia.org/wiki/Lady_Tri%E1%BB%87u"
+  },
+  {
+   "id": "my_son",
+   "name": {
+    "vi": "Mỹ Sơn",
+    "en": "My Son Sanctuary"
+   },
+   "lat": 15.7667,
+   "lon": 108.1167,
+   "where": {
+    "vi": "Duy Xuyên, Quảng Nam (miền Trung)",
+    "en": "Duy Xuyen, Quang Nam area (central Vietnam)"
+   },
+   "region": "central",
+   "era": "founding",
+   "era_text": {
+    "vi": "Thế kỷ IV – XIII",
+    "en": "4th to 13th centuries"
+   },
+   "label": "true",
+   "eps": [
+    "ep04b_champa"
+   ],
+   "what": {
+    "vi": "Mỹ Sơn là quần thể đền tháp của người Chăm, xây dần trong nhiều thế kỷ để thờ các vị thần Hindu như thần Shiva. Đây từng là nơi các vua Chăm làm lễ cúng tế quan trọng. Nhiều công trình bị hư hại nặng trong chiến tranh thế kỷ XX.",
+    "en": "My Son is a group of Cham temple towers built over many centuries to honour Hindu gods such as Shiva. It was an important place for royal ceremonies of the Cham kings. Many buildings were badly damaged in wars of the 20th century."
+   },
+   "fun": {
+    "vi": "Mỹ Sơn được UNESCO công nhận là Di sản thế giới năm 1999.",
+    "en": "My Son became a UNESCO World Heritage Site in 1999."
+   },
+   "clue": {
+    "vi": "Quần thể tháp Chăm trong thung lũng",
+    "en": "Cham towers in a valley"
+   },
+   "source": "https://en.wikipedia.org/wiki/M%E1%BB%B9_S%C6%A1n"
+  },
+  {
+   "id": "po_nagar",
+   "name": {
+    "vi": "Tháp Bà Ponagar",
+    "en": "Po Nagar Towers"
+   },
+   "lat": 12.265,
+   "lon": 109.195,
+   "where": {
+    "vi": "Nha Trang, Khánh Hòa",
+    "en": "Nha Trang, Khanh Hoa"
+   },
+   "region": "central",
+   "era": "founding",
+   "era_text": {
+    "vi": "Thế kỷ VIII – XIII",
+    "en": "8th to 13th centuries"
+   },
+   "label": "true",
+   "eps": [
+    "ep04b_champa"
+   ],
+   "what": {
+    "vi": "Các tháp Chăm này dựng trên một ngọn đồi gần cửa sông Cái ở Nha Trang để thờ nữ thần Po Nagar. Một tấm bia đá ở đây cho biết nơi này đã được dâng cúng từ thế kỷ VIII. Đến nay người Chăm và người Việt vẫn đến cúng bái.",
+    "en": "These Cham towers stand on a hill by the Cai River mouth in Nha Trang and honour the goddess Po Nagar. A stone stele found here shows the site was in use for worship by the 8th century. Cham and Vietnamese people still come to pray here today."
+   },
+   "fun": {
+    "vi": "Người Việt gọi vị nữ thần này là Thiên Y A Na.",
+    "en": "Vietnamese people call this goddess Thien Y A Na."
+   },
+   "clue": {
+    "vi": "Tháp Chăm bên bờ biển Nha Trang",
+    "en": "Cham towers by the sea in Nha Trang"
+   },
+   "source": "https://en.wikipedia.org/wiki/Po_Nagar"
+  },
+  {
+   "id": "oc_eo",
+   "name": {
+    "vi": "Óc Eo",
+    "en": "Oc Eo"
+   },
+   "lat": 10.2328,
+   "lon": 105.1517,
+   "where": {
+    "vi": "Thoại Sơn, An Giang",
+    "en": "Thoai Son, An Giang"
+   },
+   "region": "south",
+   "era": "founding",
+   "era_text": {
+    "vi": "Thế kỷ I – VII",
+    "en": "1st to 7th centuries"
+   },
+   "label": "true",
+   "eps": [
+    "ep04c_phunam_oceo"
+   ],
+   "what": {
+    "vi": "Óc Eo là di chỉ khảo cổ của một thương cảng lớn thuộc vương quốc Phù Nam ở đồng bằng sông Cửu Long. Khảo cổ tìm thấy ở đây đồ trang sức, tượng và hàng hóa từ nhiều nơi xa. Điều đó cho thấy Phù Nam buôn bán với Ấn Độ và nhiều vùng khác.",
+    "en": "Oc Eo is the archaeological site of a large trading port of the Kingdom of Funan in the Mekong Delta. Archaeologists found jewellery, statues and goods from faraway lands. This shows that Funan traded with India and other places."
+   },
+   "fun": {
+    "vi": "Người ta tìm thấy ở đây cả một đồng tiền vàng của La Mã.",
+    "en": "Even a Roman gold medal was found here."
+   },
+   "clue": {
+    "vi": "Thương cảng cổ ở đồng bằng sông Cửu Long",
+    "en": "Ancient trading port in the Mekong Delta"
+   },
+   "source": "https://en.wikipedia.org/wiki/%C3%93c_Eo"
+  },
+  {
+   "id": "duong_lam",
+   "name": {
+    "vi": "Đường Lâm",
+    "en": "Duong Lam"
+   },
+   "lat": 21.15,
+   "lon": 105.48,
+   "where": {
+    "vi": "Sơn Tây, Hà Nội",
+    "en": "Son Tay, Hanoi"
+   },
+   "region": "north",
+   "era": "autonomy",
+   "era_text": {
+    "vi": "Thế kỷ VIII – X",
+    "en": "8th to 10th centuries"
+   },
+   "label": "true",
+   "eps": [
+    "ep07_maithucloan_phunghung",
+    "ep11_bachdang938"
+   ],
+   "what": {
+    "vi": "Đường Lâm là làng cổ nổi tiếng, được nhớ đến là quê của Phùng Hưng và Ngô Quyền. Phùng Hưng nổi dậy cuối thế kỷ VIII và được dân tôn là Bố Cái Đại Vương. Ngô Quyền sau này đánh thắng quân Nam Hán trên sông Bạch Đằng năm 938.",
+    "en": "Duong Lam is a famous old village remembered as the home of Phung Hung and Ngo Quyen. Phung Hung rose up in the late 8th century and people later honoured him as Bo Cai Dai Vuong. Ngo Quyen later beat the Southern Han army on the Bach Dang River in 938."
+   },
+   "fun": {
+    "vi": "Làng còn nhiều nhà cổ xây bằng đá ong.",
+    "en": "The village still has old houses built of laterite stone."
+   },
+   "clue": {
+    "vi": "Làng cổ là quê hai vị anh hùng",
+    "en": "Old village, home of two heroes"
+   },
+   "source": "https://vi.wikipedia.org/wiki/%C4%90%C6%B0%E1%BB%9Dng_L%C3%A2m"
+  },
+  {
+   "id": "hoa_lu",
+   "name": {
+    "vi": "Cố đô Hoa Lư",
+    "en": "Hoa Lu Ancient Capital"
+   },
+   "lat": 20.2806,
+   "lon": 105.9086,
+   "where": {
+    "vi": "Ninh Bình",
+    "en": "Ninh Binh"
+   },
+   "region": "north",
+   "era": "autonomy",
+   "era_text": {
+    "vi": "Thế kỷ X – đầu thế kỷ XI",
+    "en": "10th to early 11th century"
+   },
+   "label": "true",
+   "eps": [
+    "ep12_dinhbolinh",
+    "ep13_lehoan981",
+    "ep14_lythaito1010"
+   ],
+   "what": {
+    "vi": "Hoa Lư là kinh đô của nhà Đinh và nhà Tiền Lê, một vùng có núi đá vôi bao quanh làm thành lũy tự nhiên. Năm 1010, vua Lý Thái Tổ dời đô từ Hoa Lư ra Thăng Long.",
+    "en": "Hoa Lu was the capital of the Dinh and Early Le dynasties, with limestone mountains around it acting as natural walls. In 1010 King Ly Thai To moved the capital from Hoa Lu to Thang Long."
+   },
+   "fun": {
+    "vi": "Đền vua Đinh và đền vua Lê vẫn còn ở Hoa Lư.",
+    "en": "The temples of King Dinh and King Le still stand at Hoa Lu."
+   },
+   "clue": {
+    "vi": "Kinh đô của nhà Đinh và Tiền Lê",
+    "en": "Capital of the Dinh and Early Le dynasties"
+   },
+   "source": "https://en.wikipedia.org/wiki/Hoa_L%C6%B0"
+  },
+  {
+   "id": "thang_long",
+   "name": {
+    "vi": "Hoàng thành Thăng Long",
+    "en": "Imperial Citadel of Thang Long"
+   },
+   "lat": 21.0394,
+   "lon": 105.8374,
+   "where": {
+    "vi": "Ba Đình, Hà Nội",
+    "en": "Ba Dinh, Hanoi"
+   },
+   "region": "north",
+   "era": "autonomy",
+   "era_text": {
+    "vi": "Từ năm 1010",
+    "en": "From 1010"
+   },
+   "label": "true",
+   "eps": [
+    "ep14_lythaito1010"
+   ],
+   "what": {
+    "vi": "Năm 1010, vua Lý Thái Tổ dời đô ra Thăng Long và bắt đầu xây dựng kinh thành. Qua nhiều triều đại sau, nơi đây vẫn là trung tâm quyền lực. Khai quật khảo cổ đã tìm thấy nhiều lớp di tích từ thế kỷ VII đến thế kỷ XIX.",
+    "en": "In 1010 King Ly Thai To moved the capital to Thang Long and began building the royal city. Through later dynasties it stayed a centre of power. Archaeological digs found many layers of remains from the 7th to the 19th century."
+   },
+   "fun": {
+    "vi": "UNESCO công nhận khu di tích này là Di sản thế giới năm 2010.",
+    "en": "UNESCO made this site a World Heritage Site in 2010."
+   },
+   "clue": {
+    "vi": "Trung tâm kinh thành từ năm 1010",
+    "en": "Centre of the capital since 1010"
+   },
+   "source": "https://en.wikipedia.org/wiki/Imperial_Citadel_of_Th%C4%83ng_Long"
+  },
+  {
+   "id": "van_mieu",
+   "name": {
+    "vi": "Văn Miếu – Quốc Tử Giám",
+    "en": "Temple of Literature"
+   },
+   "lat": 21.0286,
+   "lon": 105.8356,
+   "where": {
+    "vi": "Đống Đa, Hà Nội",
+    "en": "Dong Da, Hanoi"
+   },
+   "region": "north",
+   "era": "autonomy",
+   "era_text": {
+    "vi": "Từ năm 1070",
+    "en": "From 1070"
+   },
+   "label": "true",
+   "eps": [
+    "ep14_lythaito1010",
+    "ep19_lethanhtong"
+   ],
+   "what": {
+    "vi": "Văn Miếu được xây năm 1070 đời vua Lý Thánh Tông để thờ Khổng Tử. Năm 1076 trường Quốc Tử Giám được lập ở đây. Về sau, các bia đá khắc tên người đỗ tiến sĩ được dựng ở đây, nhiều bia thuộc thời Lê.",
+    "en": "The Temple of Literature was built in 1070 under King Ly Thanh Tong to honour Confucius. In 1076 the Quoc Tu Giam school was founded here. Later, stone steles with the names of those who passed the highest exams were set up here, many in the Le dynasty."
+   },
+   "fun": {
+    "vi": "82 bia tiến sĩ ở đây được UNESCO đưa vào Ký ức Thế giới năm 2011.",
+    "en": "The 82 doctors' steles here were added to UNESCO's Memory of the World in 2011."
+   },
+   "clue": {
+    "vi": "Ngôi trường đại học đầu tiên của Thăng Long",
+    "en": "Thang Long's first university"
+   },
+   "source": "https://en.wikipedia.org/wiki/Temple_of_Literature,_Hanoi"
+  },
+  {
+   "id": "nhu_nguyet",
+   "name": {
+    "vi": "Sông Như Nguyệt",
+    "en": "Nhu Nguyet River"
+   },
+   "lat": 21.23,
+   "lon": 105.99,
+   "where": {
+    "vi": "vùng sông Cầu, Bắc Bộ",
+    "en": "the Cau River area, northern Vietnam"
+   },
+   "region": "north",
+   "era": "autonomy",
+   "era_text": {
+    "vi": "Năm 1077",
+    "en": "1077"
+   },
+   "label": "disputed",
+   "eps": [
+    "ep15_lythuongkiet1077"
+   ],
+   "what": {
+    "vi": "Cuối năm 1076 – đầu năm 1077, Lý Thường Kiệt lập phòng tuyến trên sông Như Nguyệt (đoạn sông Cầu) chặn quân Tống. Theo truyền thuyết, bài thơ \"Nam quốc sơn hà\" được ngâm vang ở đây. Vị trí chính xác của phòng tuyến chỉ được biết gần đúng.",
+    "en": "In late 1076 and early 1077, Ly Thuong Kiet built a defence line on the Nhu Nguyet River (part of the Cau River) to stop the Song army. Tradition says the poem \"Nam quoc son ha\" was chanted here. The exact line is known only roughly."
+   },
+   "fun": {
+    "vi": "Bài thơ \"Nam quốc sơn hà\" thường được gọi là bản tuyên ngôn độc lập đầu tiên.",
+    "en": "The poem \"Nam quoc son ha\" is often called the first declaration of independence."
+   },
+   "clue": {
+    "vi": "Phòng tuyến chặn quân Tống trên sông Cầu",
+    "en": "Defence line against the Song on the Cau River"
+   },
+   "source": "https://en.wikipedia.org/wiki/Ly_Thuong_Kiet"
+  },
+  {
+   "id": "bach_dang",
+   "name": {
+    "vi": "Sông Bạch Đằng",
+    "en": "Bach Dang River"
+   },
+   "lat": 20.8442,
+   "lon": 106.6317,
+   "where": {
+    "vi": "Hải Phòng – Quảng Ninh, vùng ven biển Bắc Bộ",
+    "en": "Hai Phong and Quang Ninh, northern coast"
+   },
+   "region": "north",
+   "era": "autonomy",
+   "era_text": {
+    "vi": "Năm 938 và 1288",
+    "en": "938 and 1288"
+   },
+   "label": "true",
+   "eps": [
+    "ep11_bachdang938",
+    "ep17_bachdang1288"
+   ],
+   "what": {
+    "vi": "Trên sông Bạch Đằng, quân của Ngô Quyền đánh bại quân Nam Hán năm 938; sử cũ chép ông dùng cọc nhọn cắm dưới lòng sông chờ nước triều rút. Năm 1288, quân nhà Trần do Trần Hưng Đạo chỉ huy lại thắng quân Mông – Nguyên ở đây. Các bãi cọc gỗ khai quật được thuộc về trận 1288, không phải trận 938.",
+    "en": "On the Bach Dang River, Ngo Quyen's army beat the Southern Han in 938; old chronicles say he planted sharp stakes under the water to wait for the tide to fall. In 1288 the Tran army under Tran Hung Dao won here again against the Mongol-Yuan. The excavated stake fields belong to the 1288 battle, not the 938 one."
+   },
+   "fun": {
+    "vi": "Các bãi cọc gỗ đã được khai quật ở Yên Giang và Đồng Vông.",
+    "en": "Stake fields of hardwood were dug up at Yen Giang and Dong Vong."
+   },
+   "clue": {
+    "vi": "Dòng sông của hai trận thủy chiến lớn",
+    "en": "River of two great naval battles"
+   },
+   "source": "https://en.wikipedia.org/wiki/B%E1%BA%A1ch_%C4%90%E1%BA%B1ng_River"
+  },
+  {
+   "id": "van_don",
+   "name": {
+    "vi": "Vân Đồn",
+    "en": "Van Don"
+   },
+   "lat": 21.0719,
+   "lon": 107.4242,
+   "where": {
+    "vi": "Quảng Ninh",
+    "en": "Quang Ninh"
+   },
+   "region": "north",
+   "era": "autonomy",
+   "era_text": {
+    "vi": "Năm 1149 và 1288",
+    "en": "1149 and 1288"
+   },
+   "label": "true",
+   "eps": [
+    "ep17_bachdang1288"
+   ],
+   "what": {
+    "vi": "Vân Đồn là vùng đảo ở vịnh Bắc Bộ, từ năm 1149 trở thành thương cảng đón thuyền buôn nước ngoài. Đầu năm 1288, Trần Khánh Dư đánh đoàn thuyền chở lương của quân Mông – Nguyên ở vùng biển này, làm giặc thiếu lương.",
+    "en": "Van Don is a group of islands in the Gulf of Tonkin and became a trading port for foreign ships from 1149. In early 1288 Tran Khanh Du attacked the Mongol-Yuan supply fleet in these waters, leaving the invaders short of food."
+   },
+   "fun": {
+    "vi": "Vân Đồn nay là tên một huyện đảo.",
+    "en": "Van Don is now the name of an island district."
+   },
+   "clue": {
+    "vi": "Cảng buôn và trận đánh thuyền lương",
+    "en": "Trading port and supply-fleet battle"
+   },
+   "source": "https://en.wikipedia.org/wiki/V%C3%A2n_%C4%90%E1%BB%93n"
+  },
+  {
+   "id": "chi_lang",
+   "name": {
+    "vi": "Ải Chi Lăng",
+    "en": "Chi Lang Pass"
+   },
+   "lat": 21.62,
+   "lon": 106.57,
+   "where": {
+    "vi": "Lạng Sơn",
+    "en": "Lang Son"
+   },
+   "region": "north",
+   "era": "later",
+   "era_text": {
+    "vi": "Năm 1427",
+    "en": "1427"
+   },
+   "label": "true",
+   "eps": [
+    "ep18_lamson1418"
+   ],
+   "what": {
+    "vi": "Chi Lăng là một thung lũng hẹp giữa núi, nằm trên đường từ biên giới về Thăng Long. Cuối năm 1427, nghĩa quân Lam Sơn phục kích ở vùng này, giết tướng Liễu Thăng của quân Minh. Sau đó họ thắng tiếp ở Xương Giang, buộc quân Minh rút về nước.",
+    "en": "Chi Lang is a narrow valley between hills on the road from the border to Thang Long. In late 1427 the Lam Son army ambushed the Ming here and killed the Ming general Liu Sheng. They then won at Xuong Giang, and the Ming army withdrew."
+   },
+   "fun": {
+    "vi": "Chi Lăng là nơi nhiều cuộc chống quân phương Bắc diễn ra qua các thời.",
+    "en": "Chi Lang saw several fights against northern armies in different ages."
+   },
+   "clue": {
+    "vi": "Thung lũng hẹp nơi phục kích Liễu Thăng",
+    "en": "Narrow valley where Liu Sheng was ambushed"
+   },
+   "source": "https://en.wikipedia.org/wiki/Chi_L%C4%83ng_district"
+  },
+  {
+   "id": "tay_do",
+   "name": {
+    "vi": "Thành nhà Hồ",
+    "en": "Citadel of the Ho Dynasty"
+   },
+   "lat": 20.0781,
+   "lon": 105.6047,
+   "where": {
+    "vi": "Vĩnh Lộc, Thanh Hóa",
+    "en": "Vinh Loc, Thanh Hoa"
+   },
+   "region": "central",
+   "era": "autonomy",
+   "era_text": {
+    "vi": "Từ năm 1397",
+    "en": "From 1397"
+   },
+   "label": "true",
+   "eps": [
+    "ep17b_nhaho1400"
+   ],
+   "what": {
+    "vi": "Hồ Quý Ly cho xây thành Tây Đô ở Thanh Hóa năm 1397 rồi dời đô về đây; nhà Hồ cầm quyền từ năm 1400 đến 1407. Tường thành xây bằng những khối đá lớn ghép khít nhau.",
+    "en": "Ho Quy Ly had the Tay Do citadel built in Thanh Hoa in 1397 and moved the capital there; the Ho dynasty ruled from 1400 to 1407. Its walls are built of huge stone blocks fitted tightly together."
+   },
+   "fun": {
+    "vi": "Thành nhà Hồ được UNESCO công nhận là Di sản thế giới năm 2011.",
+    "en": "The Ho Citadel became a UNESCO World Heritage Site in 2011."
+   },
+   "clue": {
+    "vi": "Thành đá lớn của nhà Hồ",
+    "en": "The Ho family's great stone citadel"
+   },
+   "source": "https://en.wikipedia.org/wiki/Citadel_of_the_H%E1%BB%93_Dynasty"
+  },
+  {
+   "id": "lam_kinh",
+   "name": {
+    "vi": "Lam Kinh",
+    "en": "Lam Kinh"
+   },
+   "lat": 19.92,
+   "lon": 105.38,
+   "where": {
+    "vi": "Thọ Xuân, Thanh Hóa",
+    "en": "Tho Xuan, Thanh Hoa"
+   },
+   "region": "central",
+   "era": "later",
+   "era_text": {
+    "vi": "Từ năm 1418",
+    "en": "From 1418"
+   },
+   "label": "true",
+   "eps": [
+    "ep18_lamson1418"
+   ],
+   "what": {
+    "vi": "Lam Sơn là quê hương Lê Lợi, nơi ông dấy nghĩa năm 1418 chống quân Minh. Sau khi lên ngôi, vùng đất này được xây thành khu Lam Kinh, nơi có lăng mộ các vua đầu nhà Lê.",
+    "en": "Lam Son was the home of Le Loi, where he started his uprising against the Ming in 1418. After he became king, the area grew into the Lam Kinh complex with the tombs of the first Le kings."
+   },
+   "fun": {
+    "vi": "Lam Kinh còn được gọi là Tây Kinh.",
+    "en": "Lam Kinh was also called the Western Capital."
+   },
+   "clue": {
+    "vi": "Quê hương và lăng mộ vua Lê Lợi",
+    "en": "Le Loi's home area and royal tombs"
+   },
+   "source": "https://vi.wikipedia.org/wiki/Khu_di_t%C3%ADch_Lam_Kinh"
+  },
+  {
+   "id": "hoi_an",
+   "name": {
+    "vi": "Phố cổ Hội An",
+    "en": "Hoi An Ancient Town"
+   },
+   "lat": 15.88,
+   "lon": 108.33,
+   "where": {
+    "vi": "Quảng Nam – Đà Nẵng (miền Trung)",
+    "en": "Quang Nam and Da Nang area (central Vietnam)"
+   },
+   "region": "central",
+   "era": "later",
+   "era_text": {
+    "vi": "Thế kỷ XVI – XVII",
+    "en": "16th to 17th centuries"
+   },
+   "label": "true",
+   "eps": [
+    "ep19b_trinhnguyen"
+   ],
+   "what": {
+    "vi": "Hội An là thương cảng quan trọng ở miền Trung thời các chúa Nguyễn, nơi thuyền buôn từ Nhật Bản, Trung Quốc và phương Tây đến mua bán. Phố cổ ngày nay còn giữ nhiều nhà gỗ và hội quán nhiều trăm năm tuổi.",
+    "en": "Hoi An was an important trading port in central Vietnam in the time of the Nguyen lords, visited by Japanese, Chinese and Western merchants. The old town still keeps many wooden houses and assembly halls several hundred years old."
+   },
+   "fun": {
+    "vi": "Chùa Cầu là biểu tượng của phố cổ Hội An.",
+    "en": "The Japanese Covered Bridge is a symbol of the old town."
+   },
+   "clue": {
+    "vi": "Thương cảng cổ miền Trung",
+    "en": "Old trading port of central Vietnam"
+   },
+   "source": "https://en.wikipedia.org/wiki/H%E1%BB%99i_An"
+  },
+  {
+   "id": "ha_tien",
+   "name": {
+    "vi": "Hà Tiên",
+    "en": "Ha Tien"
+   },
+   "lat": 10.38,
+   "lon": 104.49,
+   "where": {
+    "vi": "vùng Hà Tiên, Nam Bộ",
+    "en": "Ha Tien area, southwest coast"
+   },
+   "region": "south",
+   "era": "later",
+   "era_text": {
+    "vi": "Đầu thế kỷ XVIII",
+    "en": "Early 18th century"
+   },
+   "label": "true",
+   "eps": [
+    "ep19c_namtien"
+   ],
+   "what": {
+    "vi": "Hà Tiên do Mạc Cửu gây dựng thành một vùng buôn bán ở cực tây nam. Năm 1708, ông dâng vùng đất này cho chúa Nguyễn, giúp chúa Nguyễn mở rộng ảnh hưởng ở phương Nam.",
+    "en": "Ha Tien was built up as a trading area in the far southwest by Mac Cuu. In 1708 he offered the land to the Nguyen lord, which helped the Nguyen extend their reach to the south."
+   },
+   "fun": {
+    "vi": "Con ông là Mạc Thiên Tứ tiếp tục cai quản và xây dựng vùng này.",
+    "en": "His son Mac Thien Tu carried on running and building the area."
+   },
+   "clue": {
+    "vi": "Vùng đất ở cực tây nam của Tổ quốc",
+    "en": "Land at the far southwest of the country"
+   },
+   "source": "https://en.wikipedia.org/wiki/H%C3%A0_Ti%C3%AAn"
+  },
+  {
+   "id": "tay_son",
+   "name": {
+    "vi": "Tây Sơn",
+    "en": "Tay Son"
+   },
+   "lat": 13.93,
+   "lon": 108.9,
+   "where": {
+    "vi": "Tây Sơn, Bình Định (miền Trung)",
+    "en": "Tay Son, Binh Dinh area (central Vietnam)"
+   },
+   "region": "central",
+   "era": "later",
+   "era_text": {
+    "vi": "Từ năm 1771",
+    "en": "From 1771"
+   },
+   "label": "true",
+   "eps": [
+    "ep20_taysonraygam"
+   ],
+   "what": {
+    "vi": "Năm 1771, ba anh em Nguyễn Nhạc, Nguyễn Huệ và Nguyễn Lữ dấy binh ở vùng Tây Sơn. Phong trào Tây Sơn từ đây lớn mạnh, lật đổ chính quyền chúa Nguyễn và về sau đánh bại cả quân Xiêm và quân Thanh. Nơi đây ngày nay có bảo tàng Quang Trung.",
+    "en": "In 1771 the three brothers Nguyen Nhac, Nguyen Hue and Nguyen Lu began their revolt around Tay Son. The movement grew, overthrew the Nguyen lords and later beat both a Siamese and a Qing army. Today there is a Quang Trung Museum here."
+   },
+   "fun": {
+    "vi": "Nguyễn Huệ về sau lên ngôi lấy hiệu Quang Trung.",
+    "en": "Nguyen Hue later became emperor under the name Quang Trung."
+   },
+   "clue": {
+    "vi": "Quê hương ba anh em Tây Sơn",
+    "en": "Home of the three Tay Son brothers"
+   },
+   "source": "https://en.wikipedia.org/wiki/T%C3%A2y_S%C6%A1n_dynasty"
+  },
+  {
+   "id": "rach_gam",
+   "name": {
+    "vi": "Rạch Gầm – Xoài Mút",
+    "en": "Rach Gam - Xoai Mut"
+   },
+   "lat": 10.33,
+   "lon": 106.25,
+   "where": {
+    "vi": "vùng sông Tiền, Nam Bộ",
+    "en": "Tien River area, Mekong Delta"
+   },
+   "region": "south",
+   "era": "later",
+   "era_text": {
+    "vi": "Năm 1785",
+    "en": "1785"
+   },
+   "label": "true",
+   "eps": [
+    "ep20_taysonraygam"
+   ],
+   "what": {
+    "vi": "Đầu năm 1785, Nguyễn Huệ chỉ huy quân Tây Sơn phục kích và đánh tan quân Xiêm trên sông Tiền, ở đoạn Rạch Gầm – Xoài Mút. Quân Xiêm sang giúp Nguyễn Ánh và gần như bị tiêu diệt.",
+    "en": "In early 1785 Nguyen Hue led the Tay Son army in an ambush that crushed the Siamese army on the Tien River at Rach Gam and Xoai Mut. The Siamese had come to help Nguyen Anh and were almost wiped out."
+   },
+   "fun": {
+    "vi": "Trận thắng này nhờ hiểu rõ sông nước miền Tây.",
+    "en": "The win came from knowing the rivers and creeks of the Mekong Delta well."
+   },
+   "clue": {
+    "vi": "Trận thủy chiến trên sông Tiền",
+    "en": "River battle on the Tien River"
+   },
+   "source": "https://vi.wikipedia.org/wiki/Tr%E1%BA%ADn_R%E1%BA%A1ch_G%E1%BA%A7m_%E2%80%93_Xo%C3%A0i_M%C3%BAt"
+  },
+  {
+   "id": "ngoc_hoi",
+   "name": {
+    "vi": "Ngọc Hồi",
+    "en": "Ngoc Hoi"
+   },
+   "lat": 20.92,
+   "lon": 105.85,
+   "where": {
+    "vi": "Thanh Trì, Hà Nội",
+    "en": "Thanh Tri, Hanoi"
+   },
+   "region": "north",
+   "era": "later",
+   "era_text": {
+    "vi": "Năm 1789",
+    "en": "1789"
+   },
+   "label": "true",
+   "eps": [
+    "ep21_quangtrung1789"
+   ],
+   "what": {
+    "vi": "Đầu năm 1789 (Tết Kỷ Dậu), quân Tây Sơn của Quang Trung tiến ra Bắc đánh quân Thanh. Đồn Ngọc Hồi là một đồn lớn phía nam Thăng Long. Quân Tây Sơn đã chiếm được đồn này, mở đường tiến vào kinh thành.",
+    "en": "At the start of 1789 (the Lunar New Year of Ky Dau) Quang Trung's Tay Son army marched north against the Qing. Ngoc Hoi was a large fort south of Thang Long. The Tay Son took it, opening the way to the capital."
+   },
+   "fun": {
+    "vi": "Cùng dịp đó, quân Tây Sơn còn đánh ở Đống Đa.",
+    "en": "At the same time the Tay Son also fought at Dong Da."
+   },
+   "clue": {
+    "vi": "Đồn lớn phía nam Thăng Long",
+    "en": "Big fort south of Thang Long"
+   },
+   "source": "https://en.wikipedia.org/wiki/Battle_of_Ng%E1%BB%8Dc_H%E1%BB%93i-%C4%90%E1%BB%91ng_%C4%90a"
+  },
+  {
+   "id": "dong_da",
+   "name": {
+    "vi": "Gò Đống Đa",
+    "en": "Dong Da Mound"
+   },
+   "lat": 21.012,
+   "lon": 105.8245,
+   "where": {
+    "vi": "Đống Đa, Hà Nội",
+    "en": "Dong Da, Hanoi"
+   },
+   "region": "north",
+   "era": "later",
+   "era_text": {
+    "vi": "Năm 1789",
+    "en": "1789"
+   },
+   "label": "true",
+   "eps": [
+    "ep21_quangtrung1789"
+   ],
+   "what": {
+    "vi": "Gò Đống Đa nhắc đến chiến thắng của quân Tây Sơn trước quân Thanh vào đầu năm 1789 (mồng 5 Tết Kỷ Dậu). Quân Thanh thua và rút chạy về nước. Hiện nay ở đây có tượng đài Quang Trung và một gò đất tưởng niệm.",
+    "en": "Dong Da Mound recalls the Tay Son victory over the Qing army in early 1789 (the 5th day of the Lunar New Year of Ky Dau). The Qing lost and fled home. Today there is a statue of Quang Trung and a memorial mound."
+   },
+   "fun": {
+    "vi": "Hằng năm có lễ hội Gò Đống Đa vào mồng 5 Tết.",
+    "en": "A festival is held at Dong Da on the 5th day of Tet each year."
+   },
+   "clue": {
+    "vi": "Chiến thắng mồng 5 Tết",
+    "en": "The victory of the 5th day of Tet"
+   },
+   "source": "https://en.wikipedia.org/wiki/Battle_of_Ng%E1%BB%8Dc_H%E1%BB%93i-%C4%90%E1%BB%91ng_%C4%90a"
+  },
+  {
+   "id": "hue",
+   "name": {
+    "vi": "Kinh thành Huế",
+    "en": "Hue Imperial City"
+   },
+   "lat": 16.47,
+   "lon": 107.58,
+   "where": {
+    "vi": "Huế",
+    "en": "Hue"
+   },
+   "region": "central",
+   "era": "later",
+   "era_text": {
+    "vi": "Từ năm 1802",
+    "en": "From 1802"
+   },
+   "label": "true",
+   "eps": [
+    "ep21b_nhanguyen1802"
+   ],
+   "what": {
+    "vi": "Năm 1802 Nguyễn Ánh lên ngôi, lấy hiệu Gia Long và đặt kinh đô ở Phú Xuân (Huế). Việc xây kinh thành bắt đầu từ năm 1805. Huế là kinh đô của nhà Nguyễn trong hơn một thế kỷ.",
+    "en": "In 1802 Nguyen Anh became emperor as Gia Long and set his capital at Phu Xuan (Hue). Building the citadel began in 1805. Hue stayed the capital of the Nguyen dynasty for more than a century."
+   },
+   "fun": {
+    "vi": "Quần thể di tích Huế được UNESCO công nhận là Di sản thế giới năm 1993.",
+    "en": "The Complex of Hue Monuments became a UNESCO World Heritage Site in 1993."
+   },
+   "clue": {
+    "vi": "Kinh đô của nhà Nguyễn",
+    "en": "Capital of the Nguyen dynasty"
+   },
+   "source": "https://en.wikipedia.org/wiki/Complex_of_Hu%E1%BA%BF_Monuments"
+  },
+  {
+   "id": "da_nang",
+   "name": {
+    "vi": "Đà Nẵng 1858 (Sơn Trà)",
+    "en": "Da Nang 1858 (Son Tra)"
+   },
+   "lat": 16.12,
+   "lon": 108.25,
+   "where": {
+    "vi": "Đà Nẵng",
+    "en": "Da Nang"
+   },
+   "region": "central",
+   "era": "french",
+   "era_text": {
+    "vi": "Năm 1858",
+    "en": "1858"
+   },
+   "label": "true",
+   "eps": [
+    "ep22_phapxamluoc1858"
+   ],
+   "what": {
+    "vi": "Ngày 1 tháng 9 năm 1858, hạm đội Pháp và Tây Ban Nha tấn công cảng Đà Nẵng, mở đầu cuộc xâm lược Việt Nam của Pháp. Quân triều Nguyễn và nhân dân chống cự nên quân Pháp không tiến sâu được. Sau đó họ chuyển vào đánh Gia Định.",
+    "en": "On 1 September 1858 a French and Spanish fleet attacked Da Nang harbour, starting the French invasion of Vietnam. Nguyen troops and local people resisted, so the French could not advance far inland. They then moved south to attack Gia Dinh."
+   },
+   "fun": {
+    "vi": "Vịnh Đà Nẵng nằm cạnh bán đảo Sơn Trà.",
+    "en": "Da Nang Bay lies beside the Son Tra peninsula."
+   },
+   "clue": {
+    "vi": "Nơi Pháp nổ súng xâm lược năm 1858",
+    "en": "Where French guns opened fire in 1858"
+   },
+   "source": "https://en.wikipedia.org/wiki/Siege_of_Tourane"
+  },
+  {
+   "id": "yen_the",
+   "name": {
+    "vi": "Yên Thế",
+    "en": "Yen The"
+   },
+   "lat": 21.4572,
+   "lon": 106.1236,
+   "where": {
+    "vi": "Yên Thế, Bắc Giang (vùng trung du Bắc Bộ)",
+    "en": "Yen The, Bac Giang area (northern midlands)"
+   },
+   "region": "north",
+   "era": "french",
+   "era_text": {
+    "vi": "Khoảng 1884 – 1913",
+    "en": "c. 1884 to 1913"
+   },
+   "label": "true",
+   "eps": [
+    "ep23a_yenthe"
+   ],
+   "what": {
+    "vi": "Yên Thế là vùng đồi núi nơi nông dân nổi dậy chống Pháp trong nhiều năm, nổi tiếng nhất dưới sự chỉ huy của Hoàng Hoa Thám (Đề Thám). Cuộc khởi nghĩa kéo dài đến năm 1913, khi Đề Thám bị sát hại.",
+    "en": "Yen The is a hilly area where peasants rose against the French for many years, best known under the leadership of Hoang Hoa Tham (De Tham). The uprising lasted until 1913, when De Tham was killed."
+   },
+   "fun": {
+    "vi": "Nghĩa quân vừa làm ruộng vừa chiến đấu.",
+    "en": "The fighters farmed and fought at the same time."
+   },
+   "clue": {
+    "vi": "Vùng đồi của khởi nghĩa Đề Thám",
+    "en": "Hill country of De Tham's uprising"
+   },
+   "source": "https://vi.wikipedia.org/wiki/Kh%E1%BB%9Fi_ngh%C4%A9a_Y%C3%AAn_Th%E1%BA%BF"
+  },
+  {
+   "id": "yen_bai",
+   "name": {
+    "vi": "Yên Bái",
+    "en": "Yen Bai"
+   },
+   "lat": 21.72,
+   "lon": 104.9,
+   "where": {
+    "vi": "Yên Bái, vùng Tây Bắc",
+    "en": "Yen Bai, northwest Vietnam"
+   },
+   "region": "north",
+   "era": "french",
+   "era_text": {
+    "vi": "Năm 1930",
+    "en": "1930"
+   },
+   "label": "true",
+   "eps": [
+    "ep23b_1930"
+   ],
+   "what": {
+    "vi": "Đêm 9 rạng ngày 10 tháng 2 năm 1930, Việt Nam Quốc dân Đảng phát động khởi nghĩa ở Yên Bái và vài nơi khác. Cuộc khởi nghĩa nhanh chóng bị Pháp đàn áp. Nguyễn Thái Học và nhiều đồng chí bị xử tử.",
+    "en": "On the night of 9 to 10 February 1930 the Viet Nam Quoc Dan Dang started an uprising at Yen Bai and a few other places. The French quickly crushed it. Nguyen Thai Hoc and many comrades were executed."
+   },
+   "fun": {
+    "vi": "Cuộc khởi nghĩa này thường được gọi tắt là khởi nghĩa Yên Bái.",
+    "en": "This revolt is usually just called the Yen Bai uprising."
+   },
+   "clue": {
+    "vi": "Khởi nghĩa đêm 9 tháng 2 năm 1930",
+    "en": "The night uprising of 9 February 1930"
+   },
+   "source": "https://en.wikipedia.org/wiki/Yen_Bai_mutiny"
+  },
+  {
+   "id": "xo_viet",
+   "name": {
+    "vi": "Xô viết Nghệ – Tĩnh",
+    "en": "Nghe-Tinh Soviets"
+   },
+   "lat": 18.7,
+   "lon": 105.66,
+   "where": {
+    "vi": "Hưng Nguyên, Nghệ An",
+    "en": "Hung Nguyen, Nghe An"
+   },
+   "region": "central",
+   "era": "french",
+   "era_text": {
+    "vi": "Năm 1930 – 1931",
+    "en": "1930 to 1931"
+   },
+   "label": "true",
+   "eps": [
+    "ep23b_1930"
+   ],
+   "what": {
+    "vi": "Năm 1930 – 1931, nông dân và công nhân ở Nghệ An và Hà Tĩnh biểu tình đòi giảm thuế, chống áp bức, nhiều nơi do các tổ chức nông dân tự quản lý. Chính quyền thực dân đàn áp mạnh tay. Phong trào được gọi là Xô viết Nghệ – Tĩnh.",
+    "en": "In 1930 and 1931, peasants and workers in Nghe An and Ha Tinh marched to demand lower taxes and an end to oppression, and in many places peasant groups ran local affairs. The colonial authorities cracked down hard. The movement is called the Nghe-Tinh Soviets."
+   },
+   "fun": {
+    "vi": "Ngày 12 tháng 9 năm 1930 có cuộc biểu tình lớn ở Hưng Nguyên.",
+    "en": "12 September 1930 saw a very big march in Hung Nguyen."
+   },
+   "clue": {
+    "vi": "Phong trào nông dân 1930 – 1931 ở xứ Nghệ",
+    "en": "Peasant movement of 1930-31 in Nghe An"
+   },
+   "source": "https://vi.wikipedia.org/wiki/X%C3%B4_vi%E1%BA%BFt_Ngh%E1%BB%87_T%C4%A9nh"
+  },
+  {
+   "id": "pac_bo",
+   "name": {
+    "vi": "Hang Cốc Bó, Pác Bó",
+    "en": "Coc Bo Cave, Pac Bo"
+   },
+   "lat": 22.9789,
+   "lon": 106.0517,
+   "where": {
+    "vi": "Hà Quảng, Cao Bằng",
+    "en": "Ha Quang, Cao Bang"
+   },
+   "region": "north",
+   "era": "modern",
+   "era_text": {
+    "vi": "Năm 1941",
+    "en": "1941"
+   },
+   "label": "true",
+   "eps": [
+    "ep24_cachmang1945"
+   ],
+   "what": {
+    "vi": "Tháng 1 – 2 năm 1941, Nguyễn Ái Quốc (Hồ Chí Minh) về nước qua biên giới, sống và làm việc ở vùng Pác Bó, gần hang Cốc Bó. Tháng 5 năm 1941, Hội nghị Trung ương họp ở đây quyết định thành lập Mặt trận Việt Minh.",
+    "en": "In early 1941 Nguyen Ai Quoc (Ho Chi Minh) came home across the border and lived and worked around Pac Bo, near Coc Bo Cave. In May 1941 the Central Committee met here and decided to set up the Viet Minh Front."
+   },
+   "fun": {
+    "vi": "Con suối ở đây được đặt tên là suối Lê-nin, núi là núi Các Mác.",
+    "en": "The stream here was named the Lenin stream and the mountain the Karl Marx mountain."
+   },
+   "clue": {
+    "vi": "Hang núi sát biên giới phía bắc",
+    "en": "Mountain cave close to the northern border"
+   },
+   "source": "https://en.wikipedia.org/wiki/P%C3%A1c_B%C3%B3"
+  },
+  {
+   "id": "tan_trao",
+   "name": {
+    "vi": "Tân Trào",
+    "en": "Tan Trao"
+   },
+   "lat": 21.75,
+   "lon": 105.4,
+   "where": {
+    "vi": "Sơn Dương, vùng Việt Bắc",
+    "en": "Son Duong, Viet Bac region"
+   },
+   "region": "north",
+   "era": "modern",
+   "era_text": {
+    "vi": "Tháng 8 năm 1945",
+    "en": "August 1945"
+   },
+   "label": "true",
+   "eps": [
+    "ep24_cachmang1945"
+   ],
+   "what": {
+    "vi": "Tân Trào là căn cứ của Việt Minh. Tháng 8 năm 1945, Quốc dân Đại hội họp ở đây, ra lệnh tổng khởi nghĩa và bầu Ủy ban Dân tộc giải phóng do Hồ Chí Minh làm chủ tịch. Địa điểm họp là đình Tân Trào.",
+    "en": "Tan Trao was a Viet Minh base. In August 1945 the National Congress met here, called a general uprising and chose a National Liberation Committee with Ho Chi Minh as chairman. The meeting took place in the Tan Trao communal house."
+   },
+   "fun": {
+    "vi": "Cây đa Tân Trào gắn với lễ xuất quân của quân giải phóng.",
+    "en": "The Tan Trao banyan tree is linked to a departure ceremony of the liberation troops."
+   },
+   "clue": {
+    "vi": "Căn cứ Việt Minh trước Cách mạng Tháng Tám",
+    "en": "Viet Minh base before the August Revolution"
+   },
+   "source": "https://vi.wikipedia.org/wiki/T%C3%A2n_Tr%C3%A0o"
+  },
+  {
+   "id": "ba_dinh",
+   "name": {
+    "vi": "Quảng trường Ba Đình",
+    "en": "Ba Dinh Square"
+   },
+   "lat": 21.0367,
+   "lon": 105.8345,
+   "where": {
+    "vi": "Ba Đình, Hà Nội",
+    "en": "Ba Dinh, Hanoi"
+   },
+   "region": "north",
+   "era": "modern",
+   "era_text": {
+    "vi": "Ngày 2 tháng 9 năm 1945",
+    "en": "2 September 1945"
+   },
+   "label": "true",
+   "eps": [
+    "ep24_cachmang1945"
+   ],
+   "what": {
+    "vi": "Ngày 2 tháng 9 năm 1945, tại quảng trường Ba Đình, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập, tuyên bố sự ra đời của nước Việt Nam Dân chủ Cộng hòa. Rất đông người đã tập trung nghe.",
+    "en": "On 2 September 1945, in Ba Dinh Square, Ho Chi Minh read the Declaration of Independence, announcing the birth of the Democratic Republic of Vietnam. Huge crowds gathered to listen."
+   },
+   "fun": {
+    "vi": "Quảng trường này nay nằm gần Lăng Chủ tịch Hồ Chí Minh.",
+    "en": "The square now lies close to the Ho Chi Minh Mausoleum."
+   },
+   "clue": {
+    "vi": "Quảng trường đọc Tuyên ngôn Độc lập",
+    "en": "Square of the Declaration of Independence"
+   },
+   "source": "https://en.wikipedia.org/wiki/Ba_%C4%90%C3%ACnh_Square"
+  },
+  {
+   "id": "dien_bien",
+   "name": {
+    "vi": "Điện Biên Phủ",
+    "en": "Dien Bien Phu"
+   },
+   "lat": 21.39,
+   "lon": 103.02,
+   "where": {
+    "vi": "Điện Biên",
+    "en": "Dien Bien"
+   },
+   "region": "north",
+   "era": "modern",
+   "era_text": {
+    "vi": "13/3 – 7/5/1954",
+    "en": "13 March to 7 May 1954"
+   },
+   "label": "true",
+   "eps": [
+    "ep25_dienbienphu1954"
+   ],
+   "what": {
+    "vi": "Điện Biên Phủ là thung lũng lớn ở Tây Bắc, nơi Pháp lập một cứ điểm quân sự. Từ 13 tháng 3 đến 7 tháng 5 năm 1954, quân đội Việt Nam bao vây và tấn công. Quân Pháp thua, tạo điều kiện cho Hiệp định Giơ-ne-vơ năm 1954.",
+    "en": "Dien Bien Phu is a large valley in the northwest where the French set up a military base. From 13 March to 7 May 1954 the Vietnamese army surrounded and attacked it. The French lost, which helped lead to the 1954 Geneva Agreement."
+   },
+   "fun": {
+    "vi": "Trận đánh kéo dài 56 ngày.",
+    "en": "The battle lasted 56 days."
+   },
+   "clue": {
+    "vi": "Thung lũng ở Tây Bắc, chiến thắng 1954",
+    "en": "Valley in the northwest, victory of 1954"
+   },
+   "source": "https://en.wikipedia.org/wiki/Battle_of_%C4%90i%E1%BB%87n_Bi%C3%AAn_Ph%E1%BB%A7"
+  },
+  {
+   "id": "hien_luong",
+   "name": {
+    "vi": "Cầu Hiền Lương – sông Bến Hải",
+    "en": "Hien Luong Bridge and Ben Hai River"
+   },
+   "lat": 17.0,
+   "lon": 107.08,
+   "where": {
+    "vi": "Vĩnh Linh, Quảng Trị",
+    "en": "Vinh Linh, Quang Tri"
+   },
+   "region": "central",
+   "era": "modern",
+   "era_text": {
+    "vi": "Từ năm 1954",
+    "en": "From 1954"
+   },
+   "label": "true",
+   "eps": [
+    "ep25b_1954_1973"
+   ],
+   "what": {
+    "vi": "Hiệp định Giơ-ne-vơ năm 1954 chia Việt Nam tạm thời ở vĩ tuyến 17, lấy sông Bến Hải làm ranh giới quân sự. Cầu Hiền Lương bắc qua sông trở thành biểu tượng của sự chia cắt hai miền đến năm 1975.",
+    "en": "The 1954 Geneva Agreement temporarily divided Vietnam at the 17th parallel, with the Ben Hai River as the military line. The Hien Luong Bridge over it became a symbol of the division of the country until 1975."
+   },
+   "fun": {
+    "vi": "Cầu từng được sơn hai màu khác nhau ở hai nửa.",
+    "en": "The bridge once had its two halves painted in different colours."
+   },
+   "clue": {
+    "vi": "Sông chia hai miền ở vĩ tuyến 17",
+    "en": "River dividing two halves at the 17th parallel"
+   },
+   "source": "https://en.wikipedia.org/wiki/Hi%E1%BB%81n_L%C6%B0%C6%A1ng_Bridge"
+  },
+  {
+   "id": "vinh_moc",
+   "name": {
+    "vi": "Địa đạo Vịnh Mốc",
+    "en": "Vinh Moc Tunnels"
+   },
+   "lat": 17.13,
+   "lon": 107.16,
+   "where": {
+    "vi": "Vĩnh Linh, Quảng Trị",
+    "en": "Vinh Linh, Quang Tri"
+   },
+   "region": "central",
+   "era": "modern",
+   "era_text": {
+    "vi": "Khoảng 1965 – 1972",
+    "en": "c. 1965 to 1972"
+   },
+   "label": "true",
+   "eps": [
+    "ep25b_1954_1973"
+   ],
+   "what": {
+    "vi": "Trong những năm bị bom Mỹ đánh dữ dội, dân làng Vịnh Mốc, sát biển, đào hầm sâu dưới lòng đất để ở và tránh bom. Hệ thống địa đạo gồm nhiều tầng, có giếng nước, nơi ở và chỗ họp.",
+    "en": "During years of heavy American bombing, the villagers of Vinh Moc, right by the sea, dug deep tunnels to live in and shelter from the bombs. The tunnel system has several levels, with wells, living spaces and meeting rooms."
+   },
+   "fun": {
+    "vi": "Có em bé được sinh ra trong lòng địa đạo.",
+    "en": "Some babies were born inside the tunnels."
+   },
+   "clue": {
+    "vi": "Làng ngầm sát biển",
+    "en": "Underground village by the sea"
+   },
+   "source": "https://en.wikipedia.org/wiki/V%E1%BB%8Bnh_M%E1%BB%91c_tunnels"
+  },
+  {
+   "id": "quang_tri",
+   "name": {
+    "vi": "Thành cổ Quảng Trị",
+    "en": "Quang Tri Citadel"
+   },
+   "lat": 16.75,
+   "lon": 107.2,
+   "where": {
+    "vi": "Quảng Trị",
+    "en": "Quang Tri"
+   },
+   "region": "central",
+   "era": "modern",
+   "era_text": {
+    "vi": "Mùa hè năm 1972",
+    "en": "Summer 1972"
+   },
+   "label": "true",
+   "eps": [
+    "ep25b_1954_1973"
+   ],
+   "what": {
+    "vi": "Thành cổ Quảng Trị là nơi diễn ra những trận đánh ác liệt trong mùa hè năm 1972. Cuộc chiến giành thành kéo dài 81 ngày đêm, từ cuối tháng 6 đến giữa tháng 9. Rất nhiều chiến sĩ đã hy sinh ở đây.",
+    "en": "The Quang Tri Citadel saw fierce fighting in the summer of 1972. The fight for it lasted 81 days and nights, from late June to mid September. Very many soldiers died here."
+   },
+   "fun": {
+    "vi": "Nhiều người đến thả hoa tưởng niệm trên sông Thạch Hãn bên thành.",
+    "en": "Many people float flowers on the Thach Han River beside the citadel in remembrance."
+   },
+   "clue": {
+    "vi": "Tòa thành cũ nơi trận chiến 81 ngày",
+    "en": "Old citadel of the 81-day battle"
+   },
+   "source": "https://vi.wikipedia.org/wiki/Th%C3%A0nh_c%E1%BB%95_Qu%E1%BA%A3ng_Tr%E1%BB%8B"
+  },
+  {
+   "id": "cu_chi",
+   "name": {
+    "vi": "Địa đạo Củ Chi",
+    "en": "Cu Chi Tunnels"
+   },
+   "lat": 11.0608,
+   "lon": 106.5286,
+   "where": {
+    "vi": "Củ Chi, Thành phố Hồ Chí Minh",
+    "en": "Cu Chi, Ho Chi Minh City"
+   },
+   "region": "south",
+   "era": "modern",
+   "era_text": {
+    "vi": "Khoảng 1940 – 1975",
+    "en": "c. 1940s to 1975"
+   },
+   "label": "true",
+   "eps": [
+    "ep25b_1954_1973"
+   ],
+   "what": {
+    "vi": "Địa đạo Củ Chi là hệ thống đường hầm dài hàng trăm ki-lô-mét dưới lòng đất ở phía bắc Sài Gòn. Hệ thống được đào từ thời kháng chiến chống Pháp và mở rộng nhiều trong cuộc chiến sau này. Người dân và bộ đội dùng để ở, cất giấu và di chuyển.",
+    "en": "The Cu Chi Tunnels are a system of underground passages many kilometres long north of Saigon. Digging began in the war against the French and the network was greatly extended in the later war. Villagers and soldiers used it to live, hide and move."
+   },
+   "fun": {
+    "vi": "Trong hầm có bếp Hoàng Cầm, được làm để khói không lộ ra ngoài.",
+    "en": "The tunnels include the Hoang Cam kitchen, made so that its smoke would not give the place away."
+   },
+   "clue": {
+    "vi": "Mạng đường hầm phía bắc Sài Gòn",
+    "en": "Tunnel network north of Saigon"
+   },
+   "source": "https://en.wikipedia.org/wiki/C%E1%BB%A7_Chi_tunnels"
+  },
+  {
+   "id": "buon_ma_thuot",
+   "name": {
+    "vi": "Buôn Ma Thuột",
+    "en": "Buon Ma Thuot"
+   },
+   "lat": 12.67,
+   "lon": 108.04,
+   "where": {
+    "vi": "Đắk Lắk, Tây Nguyên",
+    "en": "Dak Lak, Central Highlands"
+   },
+   "region": "central",
+   "era": "modern",
+   "era_text": {
+    "vi": "Tháng 3 năm 1975",
+    "en": "March 1975"
+   },
+   "label": "true",
+   "eps": [
+    "ep26_thongnhat1975"
+   ],
+   "what": {
+    "vi": "Ngày 10 tháng 3 năm 1975, quân giải phóng tấn công Buôn Ma Thuột, mở đầu chiến dịch Tây Nguyên. Thị xã nhanh chóng bị chiếm, và sau đó tình hình ở miền Nam thay đổi rất nhanh.",
+    "en": "On 10 March 1975 liberation forces attacked Buon Ma Thuot, opening the Central Highlands campaign. The town fell quickly, and after that things changed very fast in the South."
+   },
+   "fun": {
+    "vi": "Buôn Ma Thuột nổi tiếng là thủ phủ cà phê của Việt Nam.",
+    "en": "Buon Ma Thuot is known as Vietnam's coffee capital."
+   },
+   "clue": {
+    "vi": "Thị xã Tây Nguyên, mở màn tháng 3 năm 1975",
+    "en": "Highlands town, opening of March 1975"
+   },
+   "source": "https://en.wikipedia.org/wiki/Buon_Ma_Thuot"
+  },
+  {
+   "id": "doc_lap",
+   "name": {
+    "vi": "Dinh Độc Lập",
+    "en": "Independence Palace"
+   },
+   "lat": 10.7769,
+   "lon": 106.6953,
+   "where": {
+    "vi": "Thành phố Hồ Chí Minh",
+    "en": "Ho Chi Minh City"
+   },
+   "region": "south",
+   "era": "modern",
+   "era_text": {
+    "vi": "Ngày 30 tháng 4 năm 1975",
+    "en": "30 April 1975"
+   },
+   "label": "true",
+   "eps": [
+    "ep26_thongnhat1975"
+   ],
+   "what": {
+    "vi": "Sáng 30 tháng 4 năm 1975, xe tăng quân giải phóng húc đổ cổng Dinh Độc Lập. Tổng thống Dương Văn Minh tuyên bố đầu hàng, kết thúc chiến tranh ở miền Nam. Đất nước sau đó được thống nhất.",
+    "en": "On the morning of 30 April 1975 liberation tanks crashed through the gates of the Independence Palace. President Duong Van Minh announced surrender, ending the war in the South. The country was soon reunified."
+   },
+   "fun": {
+    "vi": "Dinh nay là Hội trường Thống Nhất, mở cửa cho khách tham quan.",
+    "en": "The palace is now called Reunification Hall and is open to visitors."
+   },
+   "clue": {
+    "vi": "Dinh nơi kết thúc chiến tranh",
+    "en": "Palace where the war ended"
+   },
+   "source": "https://en.wikipedia.org/wiki/Independence_Palace"
+  }
+ ]
+}

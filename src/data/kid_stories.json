@@ -1,173 +1,794 @@
 {
+ "ep00_tiensu_dongson": [
+  {
+   "beat": "intro2",
+   "vi": "Người xưa ở Núi Đọ đã biết ghè đá làm công cụ.",
+   "en": "People long ago at Nui Do chipped stones into tools."
+  },
+  {
+   "beat": "intro5",
+   "vi": "Người Đông Sơn trồng lúa nước bên sông Mã.",
+   "en": "The Dong Son people grew rice beside the Ma River."
+  },
+  {
+   "beat": "outro1",
+   "vi": "Người Đông Sơn đúc trống đồng bằng đồng thau.",
+   "en": "The Dong Son people cast bronze drums."
+  }
+ ],
  "ep01_hongbang": [
-  {"beat": "intro2", "vi": "Truyền thuyết kể: Âu Cơ sinh ra bọc trăm trứng.", "en": "Legend says Au Co bore a sac of a hundred eggs.", "legend": true},
-  {"beat": "intro3", "vi": "Truyền thuyết kể: người con cả làm vua, gọi là Hùng Vương.", "en": "Legend says the eldest son became King Hung.", "legend": true},
-  {"beat": "intro4", "vi": "Truyền thuyết kể: Sơn Tinh và Thủy Tinh cùng cầu hôn Mị Nương.", "en": "Legend says Son Tinh and Thuy Tinh both wished to marry Mi Nuong.", "legend": true},
-  {"beat": "outro1", "vi": "Người xưa trồng lúa nước và đúc trống đồng.", "en": "People long ago grew rice and cast bronze drums."}
+  {
+   "beat": "intro2",
+   "vi": "Truyền thuyết kể: Âu Cơ sinh ra bọc trăm trứng.",
+   "en": "Legend says Au Co bore a sac of a hundred eggs.",
+   "legend": true
+  },
+  {
+   "beat": "intro3",
+   "vi": "Truyền thuyết kể: người con cả làm vua, gọi là Hùng Vương.",
+   "en": "Legend says the eldest son became King Hung.",
+   "legend": true
+  },
+  {
+   "beat": "intro4",
+   "vi": "Truyền thuyết kể: Sơn Tinh và Thủy Tinh cùng cầu hôn Mị Nương.",
+   "en": "Legend says Son Tinh and Thuy Tinh both wished to marry Mi Nuong.",
+   "legend": true
+  },
+  {
+   "beat": "outro1",
+   "vi": "Người xưa trồng lúa nước và đúc trống đồng.",
+   "en": "People long ago grew rice and cast bronze drums."
+  }
  ],
  "ep02_aduongvuong": [
-  {"beat": "intro2", "vi": "Thành Cổ Loa có thật, ở gần Hà Nội.", "en": "Co Loa citadel is real. It is near Hanoi."},
-  {"beat": "intro3", "vi": "Truyền thuyết kể: Rùa Vàng giúp vua xây thành.", "en": "Legend says the Golden Turtle helped the king build it.", "legend": true},
-  {"beat": "intro4", "vi": "Truyền thuyết kể về nỏ thần. Còn mũi tên đồng là có thật.", "en": "The magic crossbow is a legend. The bronze arrowheads are real.", "legend": true},
-  {"beat": "outro1", "vi": "Về sau, Triệu Đà sáp nhập nước Âu Lạc.", "en": "Later, Trieu Da took over the land of Au Lac."}
+  {
+   "beat": "intro2",
+   "vi": "Thành Cổ Loa có thật, ở gần Hà Nội.",
+   "en": "Co Loa citadel is real. It is near Hanoi."
+  },
+  {
+   "beat": "intro3",
+   "vi": "Truyền thuyết kể: Rùa Vàng giúp vua xây thành.",
+   "en": "Legend says the Golden Turtle helped the king build it.",
+   "legend": true
+  },
+  {
+   "beat": "intro4",
+   "vi": "Truyền thuyết kể về nỏ thần. Còn mũi tên đồng là có thật.",
+   "en": "The magic crossbow is a legend. The bronze arrowheads are real.",
+   "legend": true
+  },
+  {
+   "beat": "outro1",
+   "vi": "Về sau, Triệu Đà sáp nhập nước Âu Lạc.",
+   "en": "Later, Trieu Da took over the land of Au Lac."
+  }
  ],
  "ep03_trieuda": [
-  {"beat": "intro0", "vi": "Triệu Đà lập ra nước Nam Việt.", "en": "Trieu Da founded the country of Nam Viet."},
-  {"beat": "intro3", "vi": "Triệu Đà sáp nhập Âu Lạc vào Nam Việt.", "en": "Trieu Da joined Au Lac to Nam Viet."},
-  {"beat": "outro0", "vi": "Các Lạc tướng người Việt vẫn cai quản dân.", "en": "Viet lords still looked after their people."}
+  {
+   "beat": "intro0",
+   "vi": "Triệu Đà lập ra nước Nam Việt.",
+   "en": "Trieu Da founded the country of Nam Viet."
+  },
+  {
+   "beat": "intro3",
+   "vi": "Triệu Đà sáp nhập Âu Lạc vào Nam Việt.",
+   "en": "Trieu Da joined Au Lac to Nam Viet."
+  },
+  {
+   "beat": "outro0",
+   "vi": "Các Lạc tướng người Việt vẫn cai quản dân.",
+   "en": "Viet lords still looked after their people."
+  }
  ],
  "ep04_haibatrung": [
-  {"beat": "intro0", "vi": "Quan nhà Hán là Tô Định cai trị rất tàn bạo.", "en": "To Dinh, a Han official, ruled very cruelly."},
-  {"beat": "intro3", "vi": "Mùa xuân năm 40, Hai Bà Trưng khởi nghĩa.", "en": "In spring of the year 40, the Trung Sisters rose up."},
-  {"beat": "outro0", "vi": "Tô Định bỏ chạy. Bà Trưng Trắc lên làm vua.", "en": "To Dinh fled. Trung Trac became queen."},
-  {"beat": "outro3", "vi": "Ngày nay, nhiều người vẫn đến đền thờ Hai Bà.", "en": "People still visit the temples of the Trung Sisters."}
+  {
+   "beat": "intro0",
+   "vi": "Quan nhà Hán là Tô Định cai trị rất tàn bạo.",
+   "en": "To Dinh, a Han official, ruled very cruelly."
+  },
+  {
+   "beat": "intro3",
+   "vi": "Mùa xuân năm 40, Hai Bà Trưng khởi nghĩa.",
+   "en": "In spring of the year 40, the Trung Sisters rose up."
+  },
+  {
+   "beat": "outro0",
+   "vi": "Tô Định bỏ chạy. Bà Trưng Trắc lên làm vua.",
+   "en": "To Dinh fled. Trung Trac became queen."
+  },
+  {
+   "beat": "outro3",
+   "vi": "Ngày nay, nhiều người vẫn đến đền thờ Hai Bà.",
+   "en": "People still visit the temples of the Trung Sisters."
+  }
+ ],
+ "ep04b_champa": [
+  {
+   "beat": "intro2",
+   "vi": "Năm 192, người Chăm lập nước Champa ở miền Trung.",
+   "en": "In 192, the Cham founded Champa in central Viet Nam."
+  },
+  {
+   "beat": "intro4",
+   "vi": "Người Chăm xây những tháp gạch rất đẹp.",
+   "en": "The Cham built beautiful brick towers."
+  },
+  {
+   "beat": "intro5",
+   "vi": "Truyền thuyết kể bà Po Nagar dạy dân trồng lúa.",
+   "en": "A legend says Po Nagar taught people to grow rice.",
+   "legend": true
+  },
+  {
+   "beat": "outro3",
+   "vi": "Người Chăm là một trong các dân tộc Việt Nam.",
+   "en": "The Cham are one of the peoples of Viet Nam."
+  }
+ ],
+ "ep04c_phunam_oceo": [
+  {
+   "beat": "intro3",
+   "vi": "Óc Eo là một thương cảng cổ ở miền Nam.",
+   "en": "Oc Eo was an ancient trading port in the south."
+  },
+  {
+   "beat": "intro4",
+   "vi": "Người xưa ở nhà sàn và đào kênh để đi lại.",
+   "en": "People lived in stilt houses and dug canals to travel."
+  },
+  {
+   "beat": "outro1",
+   "vi": "Ở Óc Eo có cả tượng thần Ấn Độ giáo lẫn tượng Phật.",
+   "en": "Oc Eo has both Hindu statues and Buddha statues."
+  }
  ],
  "ep05_batrieu": [
-  {"beat": "intro3", "vi": "Năm 248, Bà Triệu khởi nghĩa chống quân Ngô.", "en": "In 248, Lady Trieu rose up against the Wu rulers."},
-  {"beat": "outro0", "vi": "Nhà Ngô đem quân sang. Cuộc khởi nghĩa bị dẹp.", "en": "The Wu sent soldiers. The uprising was put down."},
-  {"beat": "outro2", "vi": "Chuyện Bà Triệu cưỡi voi là truyền thuyết.", "en": "Lady Trieu riding an elephant is a legend.", "legend": true},
-  {"beat": "outro3", "vi": "Người Việt tôn vinh Bà là nữ anh hùng.", "en": "Vietnamese people honour her as a heroine."}
+  {
+   "beat": "intro3",
+   "vi": "Năm 248, Bà Triệu khởi nghĩa chống quân Ngô.",
+   "en": "In 248, Lady Trieu rose up against the Wu rulers."
+  },
+  {
+   "beat": "outro0",
+   "vi": "Nhà Ngô đem quân sang. Cuộc khởi nghĩa bị dẹp.",
+   "en": "The Wu sent soldiers. The uprising was put down."
+  },
+  {
+   "beat": "outro2",
+   "vi": "Chuyện Bà Triệu cưỡi voi là truyền thuyết.",
+   "en": "Lady Trieu riding an elephant is a legend.",
+   "legend": true
+  },
+  {
+   "beat": "outro3",
+   "vi": "Người Việt tôn vinh Bà là nữ anh hùng.",
+   "en": "Vietnamese people honour her as a heroine."
+  }
  ],
  "ep06_lynamde": [
-  {"beat": "intro1", "vi": "Năm 544, Lý Bí đặt tên nước là Vạn Xuân.", "en": "In 544, Ly Bi named the country Van Xuan."},
-  {"beat": "intro4", "vi": "Triệu Quang Phục đóng quân trong đầm Dạ Trạch.", "en": "Trieu Quang Phuc made his camp in Da Trach marsh."},
-  {"beat": "outro0", "vi": "Ông phản công và giành lại thành Long Biên.", "en": "He struck back and won back Long Bien citadel."},
-  {"beat": "outro2", "vi": "Truyền thuyết kể ông có chiếc vuốt rồng thần.", "en": "Legend says he had a magic dragon claw.", "legend": true}
+  {
+   "beat": "intro1",
+   "vi": "Năm 544, Lý Bí đặt tên nước là Vạn Xuân.",
+   "en": "In 544, Ly Bi named the country Van Xuan."
+  },
+  {
+   "beat": "intro4",
+   "vi": "Triệu Quang Phục đóng quân trong đầm Dạ Trạch.",
+   "en": "Trieu Quang Phuc made his camp in Da Trach marsh."
+  },
+  {
+   "beat": "outro0",
+   "vi": "Ông phản công và giành lại thành Long Biên.",
+   "en": "He struck back and won back Long Bien citadel."
+  },
+  {
+   "beat": "outro2",
+   "vi": "Truyền thuyết kể ông có chiếc vuốt rồng thần.",
+   "en": "Legend says he had a magic dragon claw.",
+   "legend": true
+  }
  ],
  "ep07_maithucloan_phunghung": [
-  {"beat": "intro1", "vi": "Mai Thúc Loan nổi dậy và xưng là Mai Hắc Đế.", "en": "Mai Thuc Loan rose up and called himself the Black Emperor."},
-  {"beat": "intro3", "vi": "Về sau, Phùng Hưng đem quân vây phủ đô hộ.", "en": "Later, Phung Hung's army surrounded the governor's seat."},
-  {"beat": "outro1", "vi": "Phùng Hưng được tôn là Bố Cái Đại Vương.", "en": "Phung Hung was honoured as the Great King Bo Cai."}
+  {
+   "beat": "intro1",
+   "vi": "Mai Thúc Loan nổi dậy và xưng là Mai Hắc Đế.",
+   "en": "Mai Thuc Loan rose up and called himself the Black Emperor."
+  },
+  {
+   "beat": "intro3",
+   "vi": "Về sau, Phùng Hưng đem quân vây phủ đô hộ.",
+   "en": "Later, Phung Hung's army surrounded the governor's seat."
+  },
+  {
+   "beat": "outro1",
+   "vi": "Phùng Hưng được tôn là Bố Cái Đại Vương.",
+   "en": "Phung Hung was honoured as the Great King Bo Cai."
+  }
  ],
  "ep08_khuc": [
-  {"beat": "intro0", "vi": "Ngày ấy, nhà Đường đã suy yếu.", "en": "In those days the Tang dynasty had grown weak."},
-  {"beat": "intro2", "vi": "Thời họ Khúc, người Việt tự cai quản đất nước.", "en": "Under the Khuc family, the Viet ran their own land."},
-  {"beat": "outro0", "vi": "Khúc Hạo định lại thuế cho công bằng.", "en": "Khuc Hao made the taxes fairer."}
+  {
+   "beat": "intro0",
+   "vi": "Ngày ấy, nhà Đường đã suy yếu.",
+   "en": "In those days the Tang dynasty had grown weak."
+  },
+  {
+   "beat": "intro2",
+   "vi": "Thời họ Khúc, người Việt tự cai quản đất nước.",
+   "en": "Under the Khuc family, the Viet ran their own land."
+  },
+  {
+   "beat": "outro0",
+   "vi": "Khúc Hạo định lại thuế cho công bằng.",
+   "en": "Khuc Hao made the taxes fairer."
+  }
  ],
  "ep10_duongdinhnghe931": [
-  {"beat": "intro0", "vi": "Quân Nam Hán chiếm thành Đại La.", "en": "The Southern Han army took Dai La citadel."},
-  {"beat": "intro4", "vi": "Năm 931, Dương Đình Nghệ đem quân vây thành.", "en": "In 931, Duong Dinh Nghe surrounded the citadel."},
-  {"beat": "outro0", "vi": "Quân Nam Hán thua và bị đuổi đi.", "en": "The Southern Han lost and were driven out."},
-  {"beat": "outro1", "vi": "Dương Đình Nghệ cai quản đất nước.", "en": "Duong Dinh Nghe then governed the country."}
+  {
+   "beat": "intro0",
+   "vi": "Quân Nam Hán chiếm thành Đại La.",
+   "en": "The Southern Han army took Dai La citadel."
+  },
+  {
+   "beat": "intro4",
+   "vi": "Năm 931, Dương Đình Nghệ đem quân vây thành.",
+   "en": "In 931, Duong Dinh Nghe surrounded the citadel."
+  },
+  {
+   "beat": "outro0",
+   "vi": "Quân Nam Hán thua và bị đuổi đi.",
+   "en": "The Southern Han lost and were driven out."
+  },
+  {
+   "beat": "outro1",
+   "vi": "Dương Đình Nghệ cai quản đất nước.",
+   "en": "Duong Dinh Nghe then governed the country."
+  }
  ],
  "ep11_bachdang938": [
-  {"beat": "intro0", "vi": "Kiều Công Tiễn giết Dương Đình Nghệ để cướp quyền.", "en": "Kieu Cong Tien killed Duong Dinh Nghe to seize power."},
-  {"beat": "intro4", "vi": "Ngô Quyền cho đóng cọc nhọn dưới sông Bạch Đằng.", "en": "Ngo Quyen had sharp stakes planted in the Bach Dang river."},
-  {"beat": "outro0", "vi": "Nước rút, thuyền giặc mắc vào cọc.", "en": "The tide fell and the enemy ships were stuck."},
-  {"beat": "outro2", "vi": "Ngô Quyền xưng vương. Đất nước được tự chủ.", "en": "Ngo Quyen became king. The country ruled itself."}
+  {
+   "beat": "intro0",
+   "vi": "Kiều Công Tiễn giết Dương Đình Nghệ để cướp quyền.",
+   "en": "Kieu Cong Tien killed Duong Dinh Nghe to seize power."
+  },
+  {
+   "beat": "intro4",
+   "vi": "Ngô Quyền cho đóng cọc nhọn dưới sông Bạch Đằng.",
+   "en": "Ngo Quyen had sharp stakes planted in the Bach Dang river."
+  },
+  {
+   "beat": "outro0",
+   "vi": "Nước rút, thuyền giặc mắc vào cọc.",
+   "en": "The tide fell and the enemy ships were stuck."
+  },
+  {
+   "beat": "outro2",
+   "vi": "Ngô Quyền xưng vương. Đất nước được tự chủ.",
+   "en": "Ngo Quyen became king. The country ruled itself."
+  }
  ],
  "ep12_dinhbolinh": [
-  {"beat": "intro0", "vi": "Nhiều sứ quân chia nhau giữ đất nước.", "en": "Many warlords split the country between them."},
-  {"beat": "intro2", "vi": "Truyền thuyết kể: hồi nhỏ ông lấy bông lau làm cờ.", "en": "Legend says that as a boy he used reed flowers as flags.", "legend": true},
-  {"beat": "outro0", "vi": "Đinh Bộ Lĩnh dẹp loạn, đất nước thống nhất.", "en": "Dinh Bo Linh ended the fighting and united the country."},
-  {"beat": "outro1", "vi": "Ông làm hoàng đế, đặt tên nước là Đại Cồ Việt.", "en": "He became emperor and named the country Dai Co Viet."}
+  {
+   "beat": "intro0",
+   "vi": "Nhiều sứ quân chia nhau giữ đất nước.",
+   "en": "Many warlords split the country between them."
+  },
+  {
+   "beat": "intro2",
+   "vi": "Truyền thuyết kể: hồi nhỏ ông lấy bông lau làm cờ.",
+   "en": "Legend says that as a boy he used reed flowers as flags.",
+   "legend": true
+  },
+  {
+   "beat": "outro0",
+   "vi": "Đinh Bộ Lĩnh dẹp loạn, đất nước thống nhất.",
+   "en": "Dinh Bo Linh ended the fighting and united the country."
+  },
+  {
+   "beat": "outro1",
+   "vi": "Ông làm hoàng đế, đặt tên nước là Đại Cồ Việt.",
+   "en": "He became emperor and named the country Dai Co Viet."
+  }
  ],
  "ep13_lehoan981": [
-  {"beat": "intro1", "vi": "Lê Hoàn được tôn lên làm vua.", "en": "Le Hoan was chosen to be king."},
-  {"beat": "intro2", "vi": "Quân Tống kéo sang bằng đường bộ và đường thủy.", "en": "The Song army came by land and by water."},
-  {"beat": "outro0", "vi": "Năm 981, quân Tống thua trận.", "en": "In 981, the Song army was defeated."},
-  {"beat": "outro2", "vi": "Quân Tống rút về. Hai nước nối lại quan hệ.", "en": "The Song went home. The two countries made peace again."}
+  {
+   "beat": "intro1",
+   "vi": "Lê Hoàn được tôn lên làm vua.",
+   "en": "Le Hoan was chosen to be king."
+  },
+  {
+   "beat": "intro2",
+   "vi": "Quân Tống kéo sang bằng đường bộ và đường thủy.",
+   "en": "The Song army came by land and by water."
+  },
+  {
+   "beat": "outro0",
+   "vi": "Năm 981, quân Tống thua trận.",
+   "en": "In 981, the Song army was defeated."
+  },
+  {
+   "beat": "outro2",
+   "vi": "Quân Tống rút về. Hai nước nối lại quan hệ.",
+   "en": "The Song went home. The two countries made peace again."
+  }
  ],
  "ep14_lythaito1010": [
-  {"beat": "intro0", "vi": "Lý Công Uẩn lên làm vua, mở đầu nhà Lý.", "en": "Ly Cong Uan became king and began the Ly dynasty."},
-  {"beat": "intro3", "vi": "Vua ban Chiếu dời đô.", "en": "The king issued an Edict on moving the capital."},
-  {"beat": "outro0", "vi": "Năm 1010, vua dời đô ra thành Đại La.", "en": "In 1010, the king moved the capital to Dai La."},
-  {"beat": "outro1", "vi": "Truyền thuyết kể: rồng vàng bay lên, vua đặt tên Thăng Long.", "en": "Legend says a golden dragon rose, so he named it Thang Long.", "legend": true}
+  {
+   "beat": "intro0",
+   "vi": "Lý Công Uẩn lên làm vua, mở đầu nhà Lý.",
+   "en": "Ly Cong Uan became king and began the Ly dynasty."
+  },
+  {
+   "beat": "intro3",
+   "vi": "Vua ban Chiếu dời đô.",
+   "en": "The king issued an Edict on moving the capital."
+  },
+  {
+   "beat": "outro0",
+   "vi": "Năm 1010, vua dời đô ra thành Đại La.",
+   "en": "In 1010, the king moved the capital to Dai La."
+  },
+  {
+   "beat": "outro1",
+   "vi": "Truyền thuyết kể: rồng vàng bay lên, vua đặt tên Thăng Long.",
+   "en": "Legend says a golden dragon rose, so he named it Thang Long.",
+   "legend": true
+  }
  ],
  "ep15_lythuongkiet1077": [
-  {"beat": "intro1", "vi": "Lý Thường Kiệt đem quân đánh trước để chặn giặc.", "en": "Ly Thuong Kiet struck first to stop the enemy."},
-  {"beat": "intro4", "vi": "Ông dựng phòng tuyến bên sông Như Nguyệt.", "en": "He built a line of defence along the Nhu Nguyet river."},
-  {"beat": "intro5", "vi": "Truyền thuyết kể: đêm khuya, bài thơ thần vang trên sông.", "en": "Legend says a sacred poem rang over the river at night.", "legend": true},
-  {"beat": "outro1", "vi": "Quân Tống rút về. Đất nước được giữ yên.", "en": "The Song army went home. The country was safe."}
+  {
+   "beat": "intro1",
+   "vi": "Lý Thường Kiệt đem quân đánh trước để chặn giặc.",
+   "en": "Ly Thuong Kiet struck first to stop the enemy."
+  },
+  {
+   "beat": "intro4",
+   "vi": "Ông dựng phòng tuyến bên sông Như Nguyệt.",
+   "en": "He built a line of defence along the Nhu Nguyet river."
+  },
+  {
+   "beat": "intro5",
+   "vi": "Truyền thuyết kể: đêm khuya, bài thơ thần vang trên sông.",
+   "en": "Legend says a sacred poem rang over the river at night.",
+   "legend": true
+  },
+  {
+   "beat": "outro1",
+   "vi": "Quân Tống rút về. Đất nước được giữ yên.",
+   "en": "The Song army went home. The country was safe."
+  }
  ],
  "ep16_diephong_mongnguyen": [
-  {"beat": "intro2", "vi": "Các bô lão ở Diên Hồng đều đáp: đánh!", "en": "At Dien Hong the elders all said: fight!"},
-  {"beat": "intro3", "vi": "Trần Hưng Đạo được giao chỉ huy quân đội.", "en": "Tran Hung Dao was put in command of the army."},
-  {"beat": "outro0", "vi": "Quân Trần thắng lớn và tiến về Thăng Long.", "en": "The Tran army won and marched to Thang Long."},
-  {"beat": "outro1", "vi": "Quân Nguyên phải rút về phía bắc.", "en": "The Yuan army had to go back north."}
+  {
+   "beat": "intro2",
+   "vi": "Các bô lão ở Diên Hồng đều đáp: đánh!",
+   "en": "At Dien Hong the elders all said: fight!"
+  },
+  {
+   "beat": "intro3",
+   "vi": "Trần Hưng Đạo được giao chỉ huy quân đội.",
+   "en": "Tran Hung Dao was put in command of the army."
+  },
+  {
+   "beat": "outro0",
+   "vi": "Quân Trần thắng lớn và tiến về Thăng Long.",
+   "en": "The Tran army won and marched to Thang Long."
+  },
+  {
+   "beat": "outro1",
+   "vi": "Quân Nguyên phải rút về phía bắc.",
+   "en": "The Yuan army had to go back north."
+  }
  ],
  "ep17_bachdang1288": [
-  {"beat": "intro1", "vi": "Quân ta đánh tan đoàn thuyền lương của giặc.", "en": "Our side destroyed the enemy's food ships."},
-  {"beat": "intro4", "vi": "Quân ta cắm cọc nhọn xuống lòng sông.", "en": "Our side planted sharp stakes in the river."},
-  {"beat": "outro0", "vi": "Năm 1288, thuyền giặc vướng cọc và bị đánh tan.", "en": "In 1288, the enemy ships hit the stakes and were beaten."},
-  {"beat": "outro1", "vi": "Tướng giặc Ô Mã Nhi bị bắt sống.", "en": "The enemy commander O Ma Nhi was captured."}
+  {
+   "beat": "intro1",
+   "vi": "Quân ta đánh tan đoàn thuyền lương của giặc.",
+   "en": "Our side destroyed the enemy's food ships."
+  },
+  {
+   "beat": "intro4",
+   "vi": "Quân ta cắm cọc nhọn xuống lòng sông.",
+   "en": "Our side planted sharp stakes in the river."
+  },
+  {
+   "beat": "outro0",
+   "vi": "Năm 1288, thuyền giặc vướng cọc và bị đánh tan.",
+   "en": "In 1288, the enemy ships hit the stakes and were beaten."
+  },
+  {
+   "beat": "outro1",
+   "vi": "Tướng giặc Ô Mã Nhi bị bắt sống.",
+   "en": "The enemy commander O Ma Nhi was captured."
+  }
  ],
  "ep17b_nhaho1400": [
-  {"beat": "intro0", "vi": "Năm 1400, Hồ Quý Ly lên làm vua.", "en": "In 1400, Ho Quy Ly became king."},
-  {"beat": "intro3", "vi": "Ông cho xây một tòa thành đá lớn ở Thanh Hóa.", "en": "He had a great stone citadel built in Thanh Hoa."},
-  {"beat": "intro5", "vi": "Quân nhà Minh kéo sang nước ta.", "en": "The Ming army marched into our country."},
-  {"beat": "outro1", "vi": "Nhà Hồ thua trận.", "en": "The Ho dynasty lost the war."}
+  {
+   "beat": "intro0",
+   "vi": "Năm 1400, Hồ Quý Ly lên làm vua.",
+   "en": "In 1400, Ho Quy Ly became king."
+  },
+  {
+   "beat": "intro3",
+   "vi": "Ông cho xây một tòa thành đá lớn ở Thanh Hóa.",
+   "en": "He had a great stone citadel built in Thanh Hoa."
+  },
+  {
+   "beat": "intro5",
+   "vi": "Quân nhà Minh kéo sang nước ta.",
+   "en": "The Ming army marched into our country."
+  },
+  {
+   "beat": "outro1",
+   "vi": "Nhà Hồ thua trận.",
+   "en": "The Ho dynasty lost the war."
+  }
  ],
  "ep18_lamson1418": [
-  {"beat": "intro2", "vi": "Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn.", "en": "Le Loi raised the flag of revolt at Lam Son."},
-  {"beat": "intro3", "vi": "Nguyễn Trãi đến làm quân sư giúp Lê Lợi.", "en": "Nguyen Trai came to advise Le Loi."},
-  {"beat": "outro0", "vi": "Quân ta phục kích giặc ở ải Chi Lăng.", "en": "Our side ambushed the enemy at Chi Lang pass."},
-  {"beat": "outro3", "vi": "Năm 1428, Lê Lợi lên làm vua.", "en": "In 1428, Le Loi became king."}
+  {
+   "beat": "intro2",
+   "vi": "Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn.",
+   "en": "Le Loi raised the flag of revolt at Lam Son."
+  },
+  {
+   "beat": "intro3",
+   "vi": "Nguyễn Trãi đến làm quân sư giúp Lê Lợi.",
+   "en": "Nguyen Trai came to advise Le Loi."
+  },
+  {
+   "beat": "outro0",
+   "vi": "Quân ta phục kích giặc ở ải Chi Lăng.",
+   "en": "Our side ambushed the enemy at Chi Lang pass."
+  },
+  {
+   "beat": "outro3",
+   "vi": "Năm 1428, Lê Lợi lên làm vua.",
+   "en": "In 1428, Le Loi became king."
+  }
  ],
  "ep19_lethanhtong": [
-  {"beat": "intro2", "vi": "Thời vua Lê Thánh Tông, muốn làm quan phải đi thi.", "en": "Under King Le Thanh Tong, officials had to pass exams."},
-  {"beat": "intro3", "vi": "Thời ấy có bộ luật Hồng Đức nổi tiếng.", "en": "That time had the famous Hong Duc law code."},
-  {"beat": "intro4", "vi": "Bia ghi tên người đỗ đạt đặt trên lưng rùa đá.", "en": "Stone turtles carry tablets with the names of scholars."}
+  {
+   "beat": "intro2",
+   "vi": "Thời vua Lê Thánh Tông, muốn làm quan phải đi thi.",
+   "en": "Under King Le Thanh Tong, officials had to pass exams."
+  },
+  {
+   "beat": "intro3",
+   "vi": "Thời ấy có bộ luật Hồng Đức nổi tiếng.",
+   "en": "That time had the famous Hong Duc law code."
+  },
+  {
+   "beat": "intro4",
+   "vi": "Bia ghi tên người đỗ đạt đặt trên lưng rùa đá.",
+   "en": "Stone turtles carry tablets with the names of scholars."
+  }
  ],
  "ep19b_trinhnguyen": [
-  {"beat": "intro3", "vi": "Họ Trịnh và họ Nguyễn đánh nhau. Dân rất khổ.", "en": "The Trinh and Nguyen families fought. People suffered."},
-  {"beat": "outro0", "vi": "Sông Gianh chia đất nước thành hai miền.", "en": "The Gianh river split the country in two."},
-  {"beat": "outro1", "vi": "Ở Hội An, thuyền buôn nhiều nước ghé đến.", "en": "Trading ships from many lands came to Hoi An."}
+  {
+   "beat": "intro3",
+   "vi": "Họ Trịnh và họ Nguyễn đánh nhau. Dân rất khổ.",
+   "en": "The Trinh and Nguyen families fought. People suffered."
+  },
+  {
+   "beat": "outro0",
+   "vi": "Sông Gianh chia đất nước thành hai miền.",
+   "en": "The Gianh river split the country in two."
+  },
+  {
+   "beat": "outro1",
+   "vi": "Ở Hội An, thuyền buôn nhiều nước ghé đến.",
+   "en": "Trading ships from many lands came to Hoi An."
+  }
+ ],
+ "ep19c_namtien": [
+  {
+   "beat": "intro1",
+   "vi": "Vùng đất miền Trung phía nam từng thuộc Champa.",
+   "en": "Southern central Viet Nam once belonged to Champa."
+  },
+  {
+   "beat": "intro2",
+   "vi": "Năm 1611, chúa Nguyễn lập phủ Phú Yên.",
+   "en": "In 1611, the Nguyen lords set up Phu Yen prefecture."
+  },
+  {
+   "beat": "outro0",
+   "vi": "Năm 1698, Nguyễn Hữu Cảnh đặt phủ Gia Định.",
+   "en": "In 1698, Nguyen Huu Canh set up Gia Dinh prefecture."
+  },
+  {
+   "beat": "outro4",
+   "vi": "Đàng Trong ngày càng rộng, tới tận mũi Cà Mau.",
+   "en": "Dang Trong grew wider, all the way to Ca Mau."
+  }
  ],
  "ep20_taysonraygam": [
-  {"beat": "intro1", "vi": "Ba anh em Tây Sơn nổi dậy.", "en": "Three Tay Son brothers rose up."},
-  {"beat": "intro5", "vi": "Nguyễn Huệ chọn một đoạn sông để mai phục.", "en": "Nguyen Hue chose a stretch of river for an ambush."},
-  {"beat": "outro0", "vi": "Thuyền Tây Sơn lao ra, chặn đầu và đuôi giặc.", "en": "Tay Son boats rushed out and blocked both ends."},
-  {"beat": "outro1", "vi": "Hạm đội Xiêm gần như bị tiêu diệt.", "en": "The Siamese fleet was almost destroyed."}
+  {
+   "beat": "intro1",
+   "vi": "Ba anh em Tây Sơn nổi dậy.",
+   "en": "Three Tay Son brothers rose up."
+  },
+  {
+   "beat": "intro5",
+   "vi": "Nguyễn Huệ chọn một đoạn sông để mai phục.",
+   "en": "Nguyen Hue chose a stretch of river for an ambush."
+  },
+  {
+   "beat": "outro0",
+   "vi": "Thuyền Tây Sơn lao ra, chặn đầu và đuôi giặc.",
+   "en": "Tay Son boats rushed out and blocked both ends."
+  },
+  {
+   "beat": "outro1",
+   "vi": "Hạm đội Xiêm gần như bị tiêu diệt.",
+   "en": "The Siamese fleet was almost destroyed."
+  }
  ],
  "ep21_quangtrung1789": [
-  {"beat": "intro0", "vi": "Quân Thanh kéo vào Thăng Long.", "en": "The Qing army marched into Thang Long."},
-  {"beat": "intro2", "vi": "Nguyễn Huệ làm hoàng đế, hiệu là Quang Trung.", "en": "Nguyen Hue became Emperor Quang Trung."},
-  {"beat": "outro2", "vi": "Mùng 5 Tết, voi chiến phá đồn Ngọc Hồi.", "en": "On day 5 of Tet, war elephants broke into Ngoc Hoi fort."},
-  {"beat": "outro3", "vi": "Quang Trung đã đánh thắng quân Thanh.", "en": "Quang Trung had beaten the Qing army."}
+  {
+   "beat": "intro0",
+   "vi": "Quân Thanh kéo vào Thăng Long.",
+   "en": "The Qing army marched into Thang Long."
+  },
+  {
+   "beat": "intro2",
+   "vi": "Nguyễn Huệ làm hoàng đế, hiệu là Quang Trung.",
+   "en": "Nguyen Hue became Emperor Quang Trung."
+  },
+  {
+   "beat": "outro2",
+   "vi": "Mùng 5 Tết, voi chiến phá đồn Ngọc Hồi.",
+   "en": "On day 5 of Tet, war elephants broke into Ngoc Hoi fort."
+  },
+  {
+   "beat": "outro3",
+   "vi": "Quang Trung đã đánh thắng quân Thanh.",
+   "en": "Quang Trung had beaten the Qing army."
+  }
+ ],
+ "ep21b_nhanguyen1802": [
+  {
+   "beat": "intro0",
+   "vi": "Năm 1802, Nguyễn Ánh lên ngôi, niên hiệu Gia Long.",
+   "en": "In 1802, Nguyen Anh became emperor, named Gia Long."
+  },
+  {
+   "beat": "intro2",
+   "vi": "Năm 1804, tên nước Việt Nam được đặt.",
+   "en": "In 1804, the name Viet Nam was set."
+  },
+  {
+   "beat": "intro3",
+   "vi": "Kinh đô đặt ở Phú Xuân, nay là Huế.",
+   "en": "The capital was Phu Xuan, now Hue."
+  },
+  {
+   "beat": "outro0",
+   "vi": "Năm 1838, vua Minh Mạng đổi tên nước là Đại Nam.",
+   "en": "In 1838, King Minh Mang renamed the country Dai Nam."
+  }
  ],
  "ep22_phapxamluoc1858": [
-  {"beat": "intro1", "vi": "Năm 1858, quân Pháp và Tây Ban Nha đánh Đà Nẵng.", "en": "In 1858, French and Spanish forces attacked Da Nang."},
-  {"beat": "intro3", "vi": "Quân và dân ta cùng chống trả.", "en": "Soldiers and people fought back together."},
-  {"beat": "outro2", "vi": "Về sau, nước ta dần mất độc lập.", "en": "Later, our country slowly lost its independence."},
-  {"beat": "outro3", "vi": "Người Việt vẫn tiếp tục đấu tranh.", "en": "Vietnamese people kept on struggling."}
+  {
+   "beat": "intro1",
+   "vi": "Năm 1858, quân Pháp và Tây Ban Nha đánh Đà Nẵng.",
+   "en": "In 1858, French and Spanish forces attacked Da Nang."
+  },
+  {
+   "beat": "intro3",
+   "vi": "Quân và dân ta cùng chống trả.",
+   "en": "Soldiers and people fought back together."
+  },
+  {
+   "beat": "outro2",
+   "vi": "Về sau, nước ta dần mất độc lập.",
+   "en": "Later, our country slowly lost its independence."
+  },
+  {
+   "beat": "outro3",
+   "vi": "Người Việt vẫn tiếp tục đấu tranh.",
+   "en": "Vietnamese people kept on struggling."
+  }
+ ],
+ "ep23a_yenthe": [
+  {
+   "beat": "intro0",
+   "vi": "Yên Thế là vùng đồi rừng ở Bắc Giang.",
+   "en": "Yen The is a hilly forest area in Bac Giang."
+  },
+  {
+   "beat": "intro2",
+   "vi": "Đề Thám trở thành thủ lĩnh nổi tiếng nhất.",
+   "en": "De Tham became the most famous leader."
+  },
+  {
+   "beat": "intro4",
+   "vi": "Nghĩa quân đánh du kích, bám đồi và rừng.",
+   "en": "The fighters used guerrilla tactics in the hills and forests."
+  },
+  {
+   "beat": "outro3",
+   "vi": "Năm 1913, Đề Thám bị sát hại.",
+   "en": "In 1913, De Tham was killed."
+  }
  ],
  "ep23_yeunuoc_dautranh": [
-  {"beat": "intro2", "vi": "Phan Bội Châu đưa thanh niên sang Nhật học.", "en": "Phan Boi Chau sent young people to study in Japan."},
-  {"beat": "intro3", "vi": "Phan Châu Trinh muốn mở mang hiểu biết cho dân.", "en": "Phan Chau Trinh wanted people to learn more."},
-  {"beat": "outro2", "vi": "Năm 1911, Nguyễn Tất Thành lên tàu đi tìm đường cứu nước.", "en": "In 1911, Nguyen Tat Thanh sailed to find a way to save the country."}
+  {
+   "beat": "intro2",
+   "vi": "Phan Bội Châu đưa thanh niên sang Nhật học.",
+   "en": "Phan Boi Chau sent young people to study in Japan."
+  },
+  {
+   "beat": "intro3",
+   "vi": "Phan Châu Trinh muốn mở mang hiểu biết cho dân.",
+   "en": "Phan Chau Trinh wanted people to learn more."
+  },
+  {
+   "beat": "outro2",
+   "vi": "Năm 1911, Nguyễn Tất Thành lên tàu đi tìm đường cứu nước.",
+   "en": "In 1911, Nguyen Tat Thanh sailed to find a way to save the country."
+  }
  ],
  "ep23b_1930": [
-  {"beat": "intro1", "vi": "Năm 1930, Đảng Cộng sản Việt Nam được thành lập.", "en": "In 1930, the Communist Party of Vietnam was founded."},
-  {"beat": "intro4", "vi": "Cũng năm 1930, ở Yên Bái có cuộc khởi nghĩa.", "en": "Also in 1930, there was an uprising at Yen Bai."},
-  {"beat": "intro6", "vi": "Công nhân và nông dân Nghệ An, Hà Tĩnh cùng đấu tranh.", "en": "Workers and farmers of Nghe An and Ha Tinh struggled together."},
-  {"beat": "outro0", "vi": "Nhiều làng mở lớp dạy chữ cho người dân.", "en": "Many villages opened classes to teach people to read."}
+  {
+   "beat": "intro1",
+   "vi": "Năm 1930, Đảng Cộng sản Việt Nam được thành lập.",
+   "en": "In 1930, the Communist Party of Vietnam was founded."
+  },
+  {
+   "beat": "intro4",
+   "vi": "Cũng năm 1930, ở Yên Bái có cuộc khởi nghĩa.",
+   "en": "Also in 1930, there was an uprising at Yen Bai."
+  },
+  {
+   "beat": "intro6",
+   "vi": "Công nhân và nông dân Nghệ An, Hà Tĩnh cùng đấu tranh.",
+   "en": "Workers and farmers of Nghe An and Ha Tinh struggled together."
+  },
+  {
+   "beat": "outro0",
+   "vi": "Nhiều làng mở lớp dạy chữ cho người dân.",
+   "en": "Many villages opened classes to teach people to read."
+  }
  ],
  "ep24_cachmang1945": [
-  {"beat": "intro1", "vi": "Tháng Tám 1945, cả nước tràn ngập cờ đỏ.", "en": "In August 1945, red flags filled the country."},
-  {"beat": "outro0", "vi": "Ngày 2 tháng 9, Bác Hồ đọc Tuyên ngôn Độc lập.", "en": "On 2 September, Ho Chi Minh read the Declaration of Independence."},
-  {"beat": "outro3", "vi": "Ngày 2 tháng 9 là Quốc khánh nước ta.", "en": "2 September is our National Day."}
+  {
+   "beat": "intro1",
+   "vi": "Tháng Tám 1945, cả nước tràn ngập cờ đỏ.",
+   "en": "In August 1945, red flags filled the country."
+  },
+  {
+   "beat": "outro0",
+   "vi": "Ngày 2 tháng 9, Bác Hồ đọc Tuyên ngôn Độc lập.",
+   "en": "On 2 September, Ho Chi Minh read the Declaration of Independence."
+  },
+  {
+   "beat": "outro3",
+   "vi": "Ngày 2 tháng 9 là Quốc khánh nước ta.",
+   "en": "2 September is our National Day."
+  }
+ ],
+ "ep24b_khangchien1946": [
+  {
+   "beat": "intro0",
+   "vi": "Năm 1945, nước Việt Nam Dân chủ Cộng hòa ra đời.",
+   "en": "In 1945, the Democratic Republic of Viet Nam was born."
+  },
+  {
+   "beat": "intro5",
+   "vi": "Cuối năm 1946, Bác Hồ kêu gọi toàn quốc kháng chiến.",
+   "en": "In late 1946, Uncle Ho called on the whole nation to resist."
+  },
+  {
+   "beat": "intro6",
+   "vi": "Ở Hà Nội, dân và bộ đội giữ từng khu phố.",
+   "en": "In Hanoi, people and soldiers held each neighbourhood."
+  },
+  {
+   "beat": "outro0",
+   "vi": "Năm 1950, ta mở chiến dịch Biên giới ở Đông Khê.",
+   "en": "In 1950, the Border Campaign opened at Dong Khe."
+  }
  ],
  "ep25_dienbienphu1954": [
-  {"beat": "intro1", "vi": "Bộ đội đào hào và kéo pháo lên núi.", "en": "Soldiers dug trenches and hauled guns up the mountains."},
-  {"beat": "intro2", "vi": "Dân công gánh gạo và thồ hàng bằng xe đạp.", "en": "Porters carried rice and pushed loads on bicycles."},
-  {"beat": "outro0", "vi": "Ngày 7 tháng 5 năm 1954, chiến dịch toàn thắng.", "en": "On 7 May 1954, the campaign was won."}
+  {
+   "beat": "intro1",
+   "vi": "Bộ đội đào hào và kéo pháo lên núi.",
+   "en": "Soldiers dug trenches and hauled guns up the mountains."
+  },
+  {
+   "beat": "intro2",
+   "vi": "Dân công gánh gạo và thồ hàng bằng xe đạp.",
+   "en": "Porters carried rice and pushed loads on bicycles."
+  },
+  {
+   "beat": "outro0",
+   "vi": "Ngày 7 tháng 5 năm 1954, chiến dịch toàn thắng.",
+   "en": "On 7 May 1954, the campaign was won."
+  }
  ],
  "ep25b_1954_1973": [
-  {"beat": "intro0", "vi": "Đất nước tạm chia làm hai miền.", "en": "The country was divided in two for a time."},
-  {"beat": "intro2", "vi": "Nhiều người ngày đêm mở đường Trường Sơn.", "en": "Many people built the Truong Son road day and night."},
-  {"beat": "outro1", "vi": "Bom làm nhiều người dân mất. Ai cũng mong hòa bình.", "en": "Bombs killed many people. Everyone hoped for peace."},
-  {"beat": "outro2", "vi": "Năm 1973, Hiệp định Paris được ký.", "en": "In 1973, the Paris Agreement was signed."}
+  {
+   "beat": "intro0",
+   "vi": "Đất nước tạm chia làm hai miền.",
+   "en": "The country was divided in two for a time."
+  },
+  {
+   "beat": "intro2",
+   "vi": "Nhiều người ngày đêm mở đường Trường Sơn.",
+   "en": "Many people built the Truong Son road day and night."
+  },
+  {
+   "beat": "outro1",
+   "vi": "Bom làm nhiều người dân mất. Ai cũng mong hòa bình.",
+   "en": "Bombs killed many people. Everyone hoped for peace."
+  },
+  {
+   "beat": "outro2",
+   "vi": "Năm 1973, Hiệp định Paris được ký.",
+   "en": "In 1973, the Paris Agreement was signed."
+  }
  ],
  "ep26_thongnhat1975": [
-  {"beat": "intro2", "vi": "Ngày 30 tháng 4 năm 1975, chiến tranh kết thúc.", "en": "On 30 April 1975, the war ended."},
-  {"beat": "outro1", "vi": "Năm 1976, cả nước cùng bầu một Quốc hội.", "en": "In 1976, the whole country elected one National Assembly."},
-  {"beat": "outro2", "vi": "Nước ta mang tên Cộng hòa xã hội chủ nghĩa Việt Nam.", "en": "Our country took the name Socialist Republic of Vietnam."}
+  {
+   "beat": "intro2",
+   "vi": "Ngày 30 tháng 4 năm 1975, chiến tranh kết thúc.",
+   "en": "On 30 April 1975, the war ended."
+  },
+  {
+   "beat": "outro1",
+   "vi": "Năm 1976, cả nước cùng bầu một Quốc hội.",
+   "en": "In 1976, the whole country elected one National Assembly."
+  },
+  {
+   "beat": "outro2",
+   "vi": "Nước ta mang tên Cộng hòa xã hội chủ nghĩa Việt Nam.",
+   "en": "Our country took the name Socialist Republic of Vietnam."
+  }
+ ],
+ "ep26b_1976_1989": [
+  {
+   "beat": "intro0",
+   "vi": "Năm 1976, đất nước thống nhất mang tên mới.",
+   "en": "In 1976, the united country took a new name."
+  },
+  {
+   "beat": "intro1",
+   "vi": "Người dân mua gạo, vải bằng tem phiếu.",
+   "en": "People bought rice and cloth with ration coupons."
+  },
+  {
+   "beat": "outro1",
+   "vi": "Năm 1981, khoán 100 giao sản phẩm cho người lao động.",
+   "en": "In 1981, Contract 100 gave farmers a share of the product."
+  },
+  {
+   "beat": "outro2",
+   "vi": "Năm 1986, Đại hội VI quyết định đổi mới.",
+   "en": "In 1986, the Sixth Congress decided on Doi Moi."
+  }
  ],
  "ep27_doimoi1986": [
-  {"beat": "intro1", "vi": "Năm 1986, công cuộc Đổi Mới bắt đầu.", "en": "In 1986, the Doi Moi reforms began."},
-  {"beat": "intro2", "vi": "Nhà nông được nhận đất lâu dài để làm ruộng.", "en": "Farm families received land to work for a long time."},
-  {"beat": "outro0", "vi": "Việt Nam đủ gạo ăn và còn bán ra nước ngoài.", "en": "Vietnam had enough rice and sold some abroad."},
-  {"beat": "outro1", "vi": "Việt Nam kết bạn thêm với nhiều nước.", "en": "Vietnam made friends with more countries."}
+  {
+   "beat": "intro1",
+   "vi": "Năm 1986, công cuộc Đổi Mới bắt đầu.",
+   "en": "In 1986, the Doi Moi reforms began."
+  },
+  {
+   "beat": "intro2",
+   "vi": "Nhà nông được nhận đất lâu dài để làm ruộng.",
+   "en": "Farm families received land to work for a long time."
+  },
+  {
+   "beat": "outro0",
+   "vi": "Việt Nam đủ gạo ăn và còn bán ra nước ngoài.",
+   "en": "Vietnam had enough rice and sold some abroad."
+  },
+  {
+   "beat": "outro1",
+   "vi": "Việt Nam kết bạn thêm với nhiều nước.",
+   "en": "Vietnam made friends with more countries."
+  }
  ]
 }

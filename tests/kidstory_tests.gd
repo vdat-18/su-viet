@@ -36,7 +36,7 @@ func _report(test_name: String, errs: Array) -> void:
 
 func t_coverage() -> Array:
 	var e: Array = []
-	if _data.episodes.size() != 30 or _stories.size() != 30:
+	if _data.episodes.size() != 38 or _stories.size() != 38:
 		e.append("%d episodes, %d stories" % [_data.episodes.size(), _stories.size()])
 	for ep: Dictionary in _data.episodes:
 		var n: int = (_stories.get(ep["id"], []) as Array).size()

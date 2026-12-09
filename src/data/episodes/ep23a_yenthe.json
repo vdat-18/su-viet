@@ -58,7 +58,8 @@
     "light": 2,
     "heavy": 1
    }
-  }
+  },
+  "rule": "yen_the"
  },
  "intro": [
   {
@@ -76,8 +77,8 @@
    "art": "ep23a_yenthe_b2",
    "who": "ong_su",
    "text": {
-    "vi": "Khoảng năm 1884, cuộc khởi nghĩa bắt đầu. Giai đoạn đầu có nhiều toán nghĩa quân, trong đó nổi lên Đề Nắm. Ông bị kẻ gian giết hại năm 1892.",
-    "en": "Around 1884 the uprising began. At first there were several bands, and De Nam became prominent among their leaders. He was killed by traitors in 1892."
+    "vi": "Khoảng năm 1884, cuộc khởi nghĩa bắt đầu. Giai đoạn đầu có nhiều toán nghĩa quân, trong đó nổi lên Đề Nắm. Tháng 4 năm 1892, ông bị chính người dưới quyền giết hại.",
+    "en": "Around 1884 the uprising began. At first there were several bands, and De Nam became prominent among their leaders. In April 1892 he was killed by one of his own men."
    },
    "unlock": [
     "c23a_denam"
@@ -134,8 +135,8 @@
    "art": "ep23a_yenthe_b7",
    "who": "ong_su",
    "text": {
-    "vi": "Năm 1894, hai bên giảng hòa tạm thời. Sau đó đánh lại, và đến năm 1897 hòa hoãn lần hai. Từ đó đến 1908, Đề Thám giữ vùng đất của mình, khai hoang, trồng trọt, lập đồn điền và căn cứ như Phồn Xương, nhưng vẫn lo giữ lực lượng.",
-    "en": "In 1894 the two sides made a temporary peace. Fighting resumed, and in 1897 came a second truce. Until 1908 De Tham held his own land, cleared fields, farmed and set up estates and bases such as Phon Xuong, while still keeping his force ready."
+    "vi": "Tháng 10 năm 1894, hai bên giảng hòa tạm thời. Sau đó chiến sự nổ ra lại, và tháng 12 năm 1897 có lần hòa hoãn thứ hai, kéo dài đến đầu năm 1909. Trong thời gian này, Đề Thám khai hoang, trồng trọt, lập đồn điền và củng cố căn cứ như Phồn Xương, nhưng vẫn lo giữ lực lượng.",
+    "en": "In October 1894 the two sides made a temporary peace. Fighting broke out again, and in December 1897 came a second truce, lasting until early 1909. In this time De Tham cleared fields, farmed, set up estates and strengthened bases such as Phon Xuong, while still keeping his force ready."
    },
    "unlock": [
     "c23a_hoahoan",
@@ -154,8 +155,8 @@
    "art": "ep23a_yenthe_b9",
    "who": "ong_su",
    "text": {
-    "vi": "Tháng 6 năm 1908, binh lính Pháp ở Hà Nội bị đầu độc. Pháp nghi có liên quan đến Yên Thế và lấy đó làm cớ mở những chiến dịch càn quét lớn.",
-    "en": "In June 1908 French soldiers in Hanoi were poisoned. The French suspected a link to Yen The and used it as a reason to launch large sweeping campaigns."
+    "vi": "Tháng 6 năm 1908, một số binh lính Pháp ở Hà Nội bị đầu độc. Pháp cho rằng Yên Thế có liên quan và lấy đó làm cớ mở những chiến dịch càn quét lớn. Nhiều sách nói Đề Thám có ủng hộ kế hoạch này, nhưng mức độ thật sự còn được bàn.",
+    "en": "In June 1908 some French soldiers in Hanoi were poisoned. The French believed Yen The was involved and used it as a reason to launch large sweeping campaigns. Many books say De Tham backed the plan, but how far he was really involved is still discussed."
    },
    "unlock": [
     "c23a_1908"
@@ -165,8 +166,8 @@
    "art": "ep23a_yenthe_b10",
    "who": "ong_su",
    "text": {
-    "vi": "Nghĩa quân bị bao vây, lực lượng yếu dần. Tháng 2 năm 1913, Đề Thám bị kẻ phản bội giết hại. Khởi nghĩa Yên Thế kết thúc.",
-    "en": "The fighters were encircled and grew weaker. In February 1913 De Tham was killed by traitors. The Yen The uprising came to an end."
+    "vi": "Nghĩa quân bị bao vây, lực lượng yếu dần. Ngày 10 tháng 2 năm 1913, Đề Thám bị những kẻ do Pháp mua chuộc giết hại. Khởi nghĩa Yên Thế kết thúc.",
+    "en": "The fighters were encircled and grew weaker. On 10 February 1913 De Tham was killed by men bribed by the French. The Yen The uprising came to an end."
    },
    "unlock": [
     "c23a_1913"
@@ -176,8 +177,8 @@
    "art": "ep23a_yenthe_b11",
    "who": "ong_su",
    "text": {
-    "vi": "Đây là cuộc khởi nghĩa nông dân dài nhất thời đó. Nhưng chỉ dựa vào một vùng nhỏ và lực lượng nông dân nên khó thắng. Em hãy xem thẻ ý nghĩa nhé!",
-    "en": "It was the longest peasant uprising of its time. But resting on one small region and on farmers alone, it could hardly win. Check the card on its meaning!"
+    "vi": "Đây thường được coi là cuộc khởi nghĩa nông dân dài nhất thời đó. Nhưng nhiều nhà nghiên cứu cho rằng chỉ dựa vào một vùng nhỏ và lực lượng nông dân nên khó thắng. Em hãy xem thẻ ý nghĩa nhé!",
+    "en": "It is often called the longest peasant uprising of its time. But many researchers say that, resting on one small region and on farmers alone, it could hardly win. Check the card on its meaning!"
    },
    "unlock": [
     "c23a_significance",
@@ -195,8 +196,8 @@
    "en": "De Nam led the early period; De Tham (Hoang Hoa Tham) became the best-known leader."
   },
   {
-   "vi": "Nghĩa quân đánh du kích, có hai lần hòa hoãn (1894, 1897); năm 1908 Pháp mở càn lớn sau vụ đầu độc ở Hà Nội.",
-   "en": "The fighters used guerrilla war, with two truces (1894, 1897); in 1908 the French launched big sweeps after the poisoning in Hanoi."
+   "vi": "Nghĩa quân đánh du kích, có hai lần hòa hoãn (10/1894 và 12/1897); năm 1908 Pháp mở càn lớn sau vụ đầu độc ở Hà Nội.",
+   "en": "The fighters used guerrilla tactics, with two truces (October 1894 and December 1897); in 1908 the French launched big sweeps after the poisoning in Hanoi."
   },
   {
    "vi": "Đề Thám bị giết hại năm 1913. Nhân vật Mận và trận đánh trong game là hư cấu hoặc đơn giản hóa.",
@@ -292,7 +293,7 @@
     "vi": "Yên Thế thuộc trung du Bắc Giang, có nhiều đồi rừng. Nhiều nông dân nghèo đến đây khai hoang. Khi Pháp chiếm đất và đánh thuế nặng, họ đứng lên đấu tranh. Cuộc khởi nghĩa thường được tính từ khoảng năm 1884 đến 1913.",
     "en": "Yen The lies in the Bac Giang midlands, with many wooded hills. Many poor farmers came to clear land there. When the French took land and taxed heavily, they rose up. The uprising is usually dated from about 1884 to 1913."
    },
-   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; SGK Lịch sử lớp 8 (bài về phong trào chống Pháp cuối thế kỷ XIX)",
+   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; Wikipedia en: Yên Thế Insurrection; Britannica: De Tham",
    "vocab": [
     {
      "en": "to clear land",
@@ -312,10 +313,10 @@
     "en": "De Nam"
    },
    "body": {
-    "vi": "Đề Nắm (Lương Văn Nắm) là một thủ lĩnh nổi tiếng của giai đoạn đầu cuộc khởi nghĩa. Ông bị kẻ gian giết hại năm 1892. Sau đó Đề Thám trở thành người đứng đầu.",
-    "en": "De Nam (Luong Van Nam) was a famous leader of the early period. He was killed by traitors in 1892. After that De Tham became the main leader."
+    "vi": "Đề Nắm (Lương Văn Nắm) là một thủ lĩnh nổi tiếng của giai đoạn đầu cuộc khởi nghĩa. Tháng 4 năm 1892, ông bị một thuộc hạ giết hại. Sau đó Đề Thám trở thành người đứng đầu.",
+    "en": "De Nam (Luong Van Nam) was a famous leader of the early period. In April 1892 he was killed by one of his own men. After that De Tham became the main leader."
    },
-   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; SGK Lịch sử lớp 8 (bài về phong trào chống Pháp cuối thế kỷ XIX)",
+   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; Wikipedia en: Yên Thế Insurrection; Britannica: De Tham",
    "vocab": [
     {
      "en": "leader",
@@ -335,10 +336,10 @@
     "en": "De Tham (Hoang Hoa Tham)"
    },
    "body": {
-    "vi": "Hoàng Hoa Thám, thường gọi là Đề Thám, là thủ lĩnh nổi tiếng nhất của Yên Thế. Dân gian gọi ông là Hùm thiêng Yên Thế. Ông bị giết hại năm 1913. Năm sinh của ông được các sách chép hơi khác nhau nên game không nêu.",
-    "en": "Hoang Hoa Tham, usually called De Tham, was the best-known leader of Yen The. Folk memory calls him the Sacred Tiger of Yen The. He was killed in 1913. Books give his birth year slightly differently, so the game leaves it out."
+    "vi": "Hoàng Hoa Thám, thường gọi là Đề Thám, là thủ lĩnh nổi tiếng nhất của Yên Thế. Dân gian gọi ông là Hùm thiêng Yên Thế. Ông bị giết hại năm 1913. Năm sinh của ông được các sách chép rất khác nhau (1858 là con số hay gặp nhất, nhưng có thuyết nói 1836 hoặc khác) nên game không nêu.",
+    "en": "Hoang Hoa Tham, usually called De Tham, was the best-known leader of Yen The. Folk memory calls him the Sacred Tiger of Yen The. He was killed in 1913. Books give his birth year very differently (1858 is the most common figure, but some say 1836 or other years), so the game leaves it out."
    },
-   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; SGK Lịch sử lớp 8 (bài về phong trào chống Pháp cuối thế kỷ XIX)",
+   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; Wikipedia en: Yên Thế Insurrection; Britannica: De Tham",
    "vocab": [
     {
      "en": "leader",
@@ -358,10 +359,10 @@
     "en": "Two truces"
    },
    "body": {
-    "vi": "Năm 1894 hai bên giảng hòa tạm thời. Sau đó chiến sự lại nổ ra, và đến năm 1897 có lần hòa hoãn thứ hai, kéo dài đến khoảng 1908. Thời gian này nghĩa quân giữ vùng đất của mình và chuẩn bị lực lượng. Các sách chép ngày tháng chi tiết hơi khác nhau.",
-    "en": "In 1894 the two sides made a temporary peace. Fighting broke out again, and in 1897 came a second truce lasting until about 1908. In this time the fighters held their land and prepared their forces. Books give the exact dates slightly differently."
+    "vi": "Tháng 10 năm 1894 hai bên giảng hòa tạm thời; theo một số sách, Pháp để Đề Thám cai quản bốn tổng quanh Yên Thế một thời gian. Năm 1895 chiến sự lại nổ ra, và tháng 12 năm 1897 có lần hòa hoãn thứ hai, kéo dài đến đầu năm 1909. Trong thời gian này nghĩa quân giữ vùng đất của mình và chuẩn bị lực lượng. Các sách chép chi tiết thỏa thuận và ngày tháng hơi khác nhau.",
+    "en": "In October 1894 the two sides made a temporary peace; according to some books, the French let De Tham govern four cantons around Yen The for a while. Fighting broke out again in 1895, and in December 1897 came a second truce, lasting until early 1909. In this time the fighters held their land and prepared their forces. Books give the terms and exact dates slightly differently."
    },
-   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; SGK Lịch sử lớp 8 (bài về phong trào chống Pháp cuối thế kỷ XIX)",
+   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; Wikipedia en: Yên Thế Insurrection; Britannica: De Tham",
    "vocab": [
     {
      "en": "truce",
@@ -384,7 +385,7 @@
     "vi": "Phồn Xương là căn cứ lớn của Đề Thám ở Yên Thế, có đồn điền, đồi rừng và công sự. Người dân vùng này vừa làm ruộng, vừa tham gia bảo vệ căn cứ.",
     "en": "Phon Xuong was De Tham's main base in Yen The, with farm estates, wooded hills and defences. People of the area farmed their fields and also helped defend the base."
    },
-   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; SGK Lịch sử lớp 8 (bài về phong trào chống Pháp cuối thế kỷ XIX)",
+   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; Wikipedia en: Yên Thế Insurrection; Britannica: De Tham",
    "vocab": [
     {
      "en": "base",
@@ -407,7 +408,7 @@
     "vi": "Nghĩa quân dựa vào đồi rừng, đắp công sự, đào hào và đánh bất ngờ rồi rút đi. Nhờ vậy lực lượng nhỏ chống Pháp được khoảng 30 năm, lâu hơn nhiều cuộc khởi nghĩa cùng thời.",
     "en": "The fighters relied on wooded hills, built defences, dug ditches and struck by surprise before pulling back. This let a small force resist the French for about 30 years, longer than many uprisings of the time."
    },
-   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; SGK Lịch sử lớp 8 (bài về phong trào chống Pháp cuối thế kỷ XIX)",
+   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; Wikipedia en: Yên Thế Insurrection; Britannica: De Tham",
    "vocab": [
     {
      "en": "guerrilla",
@@ -427,10 +428,10 @@
     "en": "The 1908 poisoning"
    },
    "body": {
-    "vi": "Tháng 6 năm 1908, một số binh lính Pháp ở Hà Nội bị đầu độc. Pháp cho rằng có liên quan đến Yên Thế và dùng đó làm cớ để mở các chiến dịch càn quét lớn. Mức độ liên quan thực sự còn được bàn luận.",
-    "en": "In June 1908 some French soldiers in Hanoi were poisoned. The French believed Yen The was involved and used this as a reason for large sweeping campaigns. How far Yen The was really involved is still discussed."
+    "vi": "Tháng 6 năm 1908, một số binh lính Pháp ở Hà Nội bị đầu độc (vụ Hà Thành đầu độc). Pháp cho rằng có liên quan đến Yên Thế và dùng đó làm cớ để mở các chiến dịch càn quét lớn. Nhiều sách nói Đề Thám có ủng hộ kế hoạch, nhưng mức độ liên quan thực sự còn được bàn luận.",
+    "en": "In June 1908 some French soldiers in Hanoi were poisoned (the Hanoi poisoning plot). The French believed Yen The was involved and used this as a reason for large sweeping campaigns. Many books say De Tham backed the plan, but how far he was really involved is still discussed."
    },
-   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; SGK Lịch sử lớp 8 (bài về phong trào chống Pháp cuối thế kỷ XIX)",
+   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; Wikipedia en: Yên Thế Insurrection; Britannica: De Tham",
    "vocab": [
     {
      "en": "to poison",
@@ -450,10 +451,10 @@
     "en": "The year 1913"
    },
    "body": {
-    "vi": "Từ cuối năm 1908 đến đầu 1909, Pháp mở nhiều chiến dịch lớn, nghĩa quân bị bao vây và yếu dần. Tháng 2 năm 1913 Đề Thám bị kẻ phản bội giết hại, cuộc khởi nghĩa chấm dứt.",
-    "en": "From late 1908 to early 1909 the French launched large campaigns and the fighters were encircled and weakened. In February 1913 De Tham was killed by traitors and the uprising ended."
+    "vi": "Từ tháng 1 năm 1909 Pháp mở nhiều chiến dịch lớn với lực lượng đông hơn nhiều, nghĩa quân bị bao vây và yếu dần. Ngày 10 tháng 2 năm 1913, Đề Thám bị thuộc hạ của cha con Lương Tam Kỳ, được Pháp sắp đặt, giết hại; cuộc khởi nghĩa chấm dứt. Nơi chôn ông chưa xác định được, và có thuyết khác kể ông thoát đi rồi chết vì bệnh.",
+    "en": "From January 1909 the French launched many large campaigns with far more troops, and the fighters were encircled and weakened. On 10 February 1913 De Tham was killed by men under Luong Tam Ky and his son, arranged by the French, and the uprising ended. His burial place is not known, and another account says he escaped and later died of illness."
    },
-   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; SGK Lịch sử lớp 8 (bài về phong trào chống Pháp cuối thế kỷ XIX)",
+   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; Wikipedia en: Yên Thế Insurrection; Britannica: De Tham",
    "vocab": [
     {
      "en": "to betray",
@@ -473,10 +474,10 @@
     "en": "Meaning and limits"
    },
    "body": {
-    "vi": "Ý nghĩa: đây là cuộc khởi nghĩa nông dân tiêu biểu, kéo dài nhất, cho thấy tinh thần yêu nước và sức kiên trì của nông dân. Hạn chế: chỉ ở một vùng nhỏ, thiếu đường lối rõ ràng, ít liên kết với các phong trào khác nên cuối cùng thất bại.",
-    "en": "Meaning: it was a typical peasant uprising and the longest of its time, showing the patriotism and stamina of farmers. Limits: it stayed in one small region, lacked a clear programme and had few links with other movements, so it finally failed."
+    "vi": "Ý nghĩa: đây là cuộc khởi nghĩa nông dân tiêu biểu, thường được coi là kéo dài nhất, cho thấy tinh thần yêu nước và sức kiên trì của nông dân. Hạn chế theo nhiều nhà nghiên cứu: chỉ ở một vùng nhỏ, thiếu đường lối rõ ràng và liên kết với các phong trào khác, nên cuối cùng thất bại. Các nhà sử học vẫn bàn về cách đánh giá.",
+    "en": "Meaning: it was a typical peasant uprising, often called the longest, showing the patriotism and stamina of farmers. Limits according to many researchers: it stayed in one small region and lacked a clear programme and links with other movements, so it finally failed. Historians still discuss how to judge it."
    },
-   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; SGK Lịch sử lớp 8 (bài về phong trào chống Pháp cuối thế kỷ XIX)",
+   "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; Wikipedia en: Yên Thế Insurrection; Britannica: De Tham",
    "vocab": [
     {
      "en": "meaning",
@@ -531,7 +532,8 @@
      "en": "inspired by",
      "vi": "lấy cảm hứng từ"
     }
-   ]
+   ],
+   "source": "Game"
   }
  ],
  "quiz": [

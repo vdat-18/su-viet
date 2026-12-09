@@ -1,5 +1,10 @@
 # Nhật ký phát triển (ngắn)
 
+## 2026-12-09 (đợt 9)
+- 8 tập mới được đăng ký và soát sử (tiền sử Đông Sơn, Champa, Phù Nam - Óc Eo, Nam tiến, Nguyễn 1802, Yên Thế, 1946, 1976-1989): ghi chú nguồn ở `docs/research/`, mỗi tập một luật chơi riêng. Vẫn là bản nháp AI, cần giáo viên và người am hiểu (người Chăm, Khmer) duyệt.
+- Tính năng mới: Bày binh bố trận (7 thế trận), Thơ văn xưa (7 văn bản), Nhân - Quả (34 chuỗi), Di tích Việt Nam (40 di tích), Đời sống xưa (60 thẻ), Đố vui nhiều người, Đoán năm (144 sự kiện), Điều khiển (đổi phím, bố cục cảm ứng thuận tay trái).
+- Chưa chơi tay, chưa xem bằng mắt các màn mới.
+
 ## 2026-12-09
 - Mới: màn chào lần đầu, tìm kiếm, sự kiện ngày lễ (nội dung nháp, cần duyệt), phòng tranh, ghép tranh, hành trình, tìm điểm khác, trống đồng.
 - Web: tự tạm dừng khi ẩn tab, gợi ý chế độ nhẹ, nút tắt tiếng, lưu ảnh kết quả.

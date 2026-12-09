@@ -1,0 +1,26 @@
+{
+ "kr_intro": {
+  "vi": "Cạnh ruộng lúa của làng có ba mảnh ruộng của từng nhà. Em đứng ở một mảnh một lúc để chăm: mảnh được chăm sẽ giúp ruộng lúa khỏe hơn. Sau khoán 100 và khoán 10, nhiều gia đình chăm ruộng hăng hơn. (Số liệu là luật chơi, không phải lịch sử; đây chỉ là phép ẩn dụ.)",
+  "en": "Beside the village rice field lie three family plots. Stand on one for a moment to tend it: a tended plot helps the rice field stay strong. After khoan 100 and khoan 10 many families tended their fields harder. (The numbers are game rules, not history; this is only a metaphor.)"
+ },
+ "kr_lesson": {
+  "vi": "Mảnh ruộng đã được chăm. Khoán gắn kết quả với từng nhà, nên nhiều nơi nông dân làm hăng hơn. Các yếu tố khác cũng góp phần.",
+  "en": "The plot is tended. Contract farming tied the result to each family, so in many places farmers worked harder. Other factors also played a part."
+ },
+ "kr_dry": {
+  "vi": "Một mảnh ruộng lại khô. Hãy chăm lại.",
+  "en": "A plot has dried out again. Tend it again."
+ },
+ "kr_boss": {
+  "vi": "Một đàn sâu hại lớn kéo đến. Đây chỉ là phép ẩn dụ về mùa gặt khó khăn, không phải trận đánh thật.",
+  "en": "A great swarm of pests is coming. This is only a metaphor for a hard harvest, not a real battle."
+ },
+ "kr_name": {
+  "vi": "Ruộng nhà",
+  "en": "Family plot"
+ },
+ "kr_hud": {
+  "vi": "Ruộng đang được chăm: %d/%d (đứng trên ruộng để chăm)",
+  "en": "Plots being tended: %d/%d (stand on a plot to tend it)"
+ }
+}

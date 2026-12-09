@@ -30,7 +30,7 @@
   "terrain": "land",
   "objective": "boss",
   "modifier": "none",
-  "rule": "none",
+  "rule": "tram_dich",
   "faction_color": "#6b4a2b",
   "waves": [
    {
@@ -160,8 +160,8 @@
    "art": "ep21b_nhanguyen1802_b9",
    "who": "ong_su",
    "text": {
-    "vi": "Năm 1838, vua Minh Mạng đổi tên nước là Đại Nam. Đất nước rộng lớn, kéo dài từ Bắc vào Nam, với kinh đô ở Huế.",
-    "en": "In 1838 Emperor Minh Mang renamed the country Dai Nam. It was a large land stretching from north to south, with its capital at Hue."
+    "vi": "Năm 1838, vua Minh Mạng đổi tên nước là Đại Nam (một số sách ghi là đầu năm 1839). Đất nước rộng lớn, kéo dài từ Bắc vào Nam, với kinh đô ở Huế.",
+    "en": "In 1838 Emperor Minh Mang renamed the country Dai Nam (some books say early 1839). It was a large land stretching from north to south, with its capital at Hue."
    },
    "unlock": [
     "c21b_dainam"
@@ -171,8 +171,8 @@
    "art": "ep21b_nhanguyen1802_b10",
    "who": "ong_su",
    "text": {
-    "vi": "Triều Nguyễn cũng quan tâm đến biển đảo. Năm 1816 vua Gia Long sai thủy quân ra Hoàng Sa khảo sát đường biển. Những năm 1830, vua Minh Mạng cho thuyền ra đo đạc, vẽ bản đồ, dựng đền và bia ở đó.",
-    "en": "The Nguyen court also cared about the sea and islands. In 1816 Emperor Gia Long sent naval men to survey the sea routes at Hoang Sa. In the 1830s Emperor Minh Mang sent boats to measure and map it, and to build a shrine and a stele there."
+    "vi": "Triều Nguyễn cũng quan tâm đến biển đảo. Theo sử triều Nguyễn, năm 1816 vua Gia Long sai thủy quân ra Hoàng Sa khảo sát đường biển. Những năm 1830, vua Minh Mạng cho thuyền ra đo đạc, vẽ bản đồ, dựng đền và bia. Ngày nay quần đảo này còn có tranh chấp giữa các nước, nên em xem kỹ thẻ nhé.",
+    "en": "The Nguyen court also cared about the sea and islands. According to the Nguyen records, in 1816 Emperor Gia Long sent naval men to survey the sea routes at Hoang Sa. In the 1830s Emperor Minh Mang sent boats to measure and map it, and to build a shrine and a stele. Today the islands are disputed between countries, so read the card carefully."
    },
    "unlock": [
     "c21b_hoangsa"
@@ -193,8 +193,8 @@
    "art": "ep21b_nhanguyen1802_b12",
    "who": "ong_su",
    "text": {
-    "vi": "Triều đình lo ngại ảnh hưởng của các giáo sĩ phương Tây nên cấm đạo Thiên Chúa từ năm 1825 và cấm ngặt hơn về sau. Triều đình cũng hạn chế buôn bán với tàu phương Tây.",
-    "en": "The court worried about the influence of Western missionaries, so it banned Christianity from 1825 and more strictly later. It also limited trade with Western ships."
+    "vi": "Triều đình lo ngại ảnh hưởng của các giáo sĩ phương Tây. Năm 1825 vua Minh Mạng cấm giáo sĩ nước ngoài vào nước; từ năm 1833 có chỉ dụ cấm đạo Thiên Chúa, về sau còn gắt hơn. Triều đình cũng hạn chế buôn bán với tàu phương Tây.",
+    "en": "The court worried about the influence of Western missionaries. In 1825 Emperor Minh Mang barred foreign missionaries from entering; from 1833 there were edicts banning Christianity, harsher later. The court also limited trade with Western ships."
    },
    "unlock": [
     "c21b_cam_dao"
@@ -204,8 +204,8 @@
    "art": "ep21b_nhanguyen1802_b13",
    "who": "ong_su",
    "text": {
-    "vi": "Tháng 4 năm 1847, thời vua Thiệu Trị, tàu chiến Pháp bắn vào tàu của triều đình ở cửa biển Đà Nẵng. Các nước phương Tây ngày càng muốn mở cửa nước ta bằng sức mạnh.",
-    "en": "In April 1847, under Emperor Thieu Tri, French warships fired on court ships at the port of Da Nang. Western powers increasingly wanted to open our country by force."
+    "vi": "Tháng 4 năm 1847, thời vua Thiệu Trị, tàu chiến Pháp, đến để đòi thả một giáo sĩ bị bắt, đã bắn chìm tàu của triều đình ở cửa biển Đà Nẵng. Các nước phương Tây ngày càng muốn mở cửa nước ta bằng sức mạnh.",
+    "en": "In April 1847, under Emperor Thieu Tri, French warships, which had come to press for the release of an imprisoned missionary, sank court ships at the port of Da Nang. Western powers increasingly wanted to open our country by force."
    },
    "unlock": [
     "c21b_danang1847"
@@ -215,9 +215,12 @@
    "art": "ep21b_nhanguyen1802_b14",
    "who": "ong_su",
    "text": {
-    "vi": "Dưới thời vua Tự Đức, nước ta vẫn giữ chính sách hạn chế đó khi năm 1858 Pháp tấn công Đà Nẵng. Câu chuyện đó ở màn kế tiếp. Em đã hoàn thành màn đường thiên lý!",
-    "en": "Under Emperor Tu Duc the country still kept those limits when in 1858 France attacked Da Nang. That story is in the next level. You have finished the Thien Ly road level!"
-   }
+    "vi": "Dưới thời vua Tự Đức, nước ta vẫn giữ chính sách hạn chế đó khi năm 1858 Pháp tấn công Đà Nẵng. Câu chuyện đó ở màn kế tiếp. Trước khi đi tiếp, em hãy xem thẻ nhìn lại triều Nguyễn: có cả điểm được khen lẫn điểm bị phê phán. Em đã hoàn thành màn đường thiên lý!",
+    "en": "Under Emperor Tu Duc the country still kept those limits when in 1858 France attacked Da Nang. That story is in the next level. Before moving on, read the card that looks back at the Nguyen: it has points that are praised and points that are criticised. You have finished the Thien Ly road level!"
+   },
+   "unlock": [
+    "c21b_danhgia"
+   ]
   }
  ],
  "recap": [
@@ -230,8 +233,8 @@
    "en": "The Nguyen had the north-south Thien Ly road, the Hoang Viet luat le code, and under Minh Mang divided the land into about 30 provinces (1831-1832) and renamed it Dai Nam (1838)."
   },
   {
-   "vi": "Triều đình quan tâm Hoàng Sa, nhưng cũng có nhiều cuộc nổi dậy của nông dân, cấm đạo và hạn chế buôn bán với phương Tây.",
-   "en": "The court cared for Hoang Sa, but there were also many peasant uprisings, the ban on Christianity and limits on trade with the West."
+   "vi": "Triều đình quan tâm Hoàng Sa, nhưng cũng có nhiều cuộc nổi dậy của nông dân, cấm giáo sĩ và cấm đạo, hạn chế buôn bán với phương Tây. Sử gia vừa khen (thống nhất, luật, kinh thành) vừa phê phán (đóng cửa, thuế nặng).",
+   "en": "The court cared for Hoang Sa, but there were also many peasant uprisings, bans on missionaries and Christianity and limits on trade with the West. Historians both praise (unity, laws, the citadel) and criticise (closed doors, heavy taxes)."
   },
   {
    "vi": "Hà và trận bảo vệ đoàn đo đạc là hư cấu; câu chuyện phong thủy kinh thành là truyền thuyết.",
@@ -327,7 +330,7 @@
     "vi": "Năm 1802 Nguyễn Ánh đánh bại nhà Tây Sơn, lên ngôi hoàng đế, niên hiệu Gia Long, lập triều Nguyễn. Đây là triều đại cuối cùng của chế độ quân chủ Việt Nam, kéo dài đến năm 1945.",
     "en": "In 1802 Nguyen Anh defeated the Tay Son and became emperor with the reign name Gia Long, founding the Nguyen dynasty. It was the last dynasty of Vietnam's monarchy, lasting until 1945."
    },
-   "source": "Britannica: Gia Long; Wikipedia: Nguyễn dynasty; Wikipedia vi: Gia Long",
+   "source": "Britannica: Gia Long; Wikipedia en: Gia Long; Wikipedia en: Nguyễn dynasty",
    "vocab": [
     {
      "en": "dynasty",
@@ -347,8 +350,8 @@
     "en": "The name Viet Nam (1804)"
    },
    "body": {
-    "vi": "Năm 1804 quốc hiệu Việt Nam được chính thức đặt. Sách sử chép khác nhau về tên nước trong vài năm đầu nên game chỉ nêu mốc 1804.",
-    "en": "In 1804 the name Viet Nam was officially adopted. The books differ on the country's name in the first few years, so the game gives only the 1804 date."
+    "vi": "Năm 1804 Gia Long xin nhà Thanh phong vương với tên nước là Nam Việt; vua Gia Khánh nhà Thanh không đồng ý và chọn Việt Nam. Từ đó quốc hiệu Việt Nam được chính thức đặt. Sách sử chép khác nhau về tên nước trong vài năm đầu nên game chỉ nêu mốc 1804.",
+    "en": "In 1804 Gia Long asked the Qing court to recognise the name Nam Viet; the Qing Jiaqing Emperor refused and chose Viet Nam instead. From then the name Viet Nam was officially adopted. The books differ on the country's name in the first few years, so the game gives only the 1804 date."
    },
    "source": "Wikipedia: Gia Long; vjol.info.vn (Khoa học xã hội Việt Nam)",
    "vocab": [
@@ -462,8 +465,8 @@
     "en": "The name Dai Nam (1838)"
    },
    "body": {
-    "vi": "Năm 1838 vua Minh Mạng đổi quốc hiệu thành Đại Nam. Tên này được dùng cho đến cuối thời Nguyễn, trong đó có bộ sách địa lý Đại Nam nhất thống chí.",
-    "en": "In 1838 Emperor Minh Mang changed the country's name to Dai Nam. The name was used until the end of the Nguyen era, including in the geography book Dai Nam nhat thong chi."
+    "vi": "Vua Minh Mạng đổi quốc hiệu thành Đại Nam; sách Việt thường ghi năm 1838, một số sách ghi đầu năm 1839. Tên này được dùng cho đến cuối thời Nguyễn, trong đó có bộ sách địa lý Đại Nam nhất thống chí.",
+    "en": "Emperor Minh Mang changed the country's name to Dai Nam; Vietnamese books usually say 1838, and some say early 1839. The name was used until the end of the Nguyen era, including in the geography book Dai Nam nhat thong chi."
    },
    "source": "Wikipedia vi: Minh Mạng; Wikipedia vi: Đại Nam nhất thống chí",
    "vocab": [
@@ -485,10 +488,10 @@
     "en": "Hoang Sa in the Nguyen era"
    },
    "body": {
-    "vi": "Sử triều Nguyễn ghi năm 1816 vua Gia Long sai thủy quân ra Hoàng Sa khảo sát đường biển. Thời Minh Mạng có nhiều lần cử thuyền ra đo đạc, vẽ bản đồ, dựng đền và bia. Các bản đồ Đại Nam thời đó, như Đại Nam nhất thống toàn đồ, vẽ Hoàng Sa trong lãnh thổ.",
-    "en": "The Nguyen records say that in 1816 Emperor Gia Long sent naval men to survey the sea routes at Hoang Sa. Under Minh Mang boats were sent several times to measure, map and build a shrine and stele. Dai Nam maps of the time, such as Dai Nam nhat thong toan do, show Hoang Sa as part of the realm."
+    "vi": "Sử triều Nguyễn (Đại Nam thực lục) ghi năm 1816 vua Gia Long sai thủy quân ra Hoàng Sa khảo sát đường biển. Thời Minh Mạng, sử cũng ghi nhiều lần cử thuyền ra đo đạc, vẽ bản đồ, dựng đền và bia. Các bản đồ Đại Nam thời đó vẽ Hoàng Sa trong biển của nước ta. Trung Quốc cũng tuyên bố chủ quyền quần đảo này (Trung Quốc gọi là Tây Sa) và hai bên hiểu các tài liệu cũ khác nhau. Thẻ này chỉ kể những gì sử triều Nguyễn ghi.",
+    "en": "The Nguyen records (Dai Nam thuc luc) say that in 1816 Emperor Gia Long sent naval men to survey the sea routes at Hoang Sa. Under Minh Mang the records also say boats were sent several times to measure, map and build a shrine and stele. Dai Nam maps of the time draw Hoang Sa within the realm's waters. China also claims the islands (it calls them Xisha) and the two sides read the old documents differently. This card only reports what the Nguyen records say."
    },
-   "source": "Wikipedia vi: Hoàng Sa; Đại Nam thực lục; Bộ Ngoại giao Việt Nam",
+   "source": "Wikipedia vi: Hoàng Sa; Đại Nam thực lục (qua Bộ Ngoại giao Việt Nam, nguồn của một bên); Wikipedia en: Paracel Islands (cho quan điểm của các bên)",
    "vocab": [
     {
      "en": "sovereignty",
@@ -531,10 +534,10 @@
     "en": "Banning Christianity and limiting trade"
    },
    "body": {
-    "vi": "Từ năm 1825 vua Minh Mạng ra chỉ dụ cấm đạo Thiên Chúa; các vua sau tiếp tục, có lúc rất gắt. Triều đình lo giáo sĩ phương Tây gắn với ảnh hưởng chính trị. Triều đình cũng hạn chế tàu buôn phương Tây, chỉ cho vào một số cửa biển như Đà Nẵng. Nhiều nhà sử học cho rằng các chính sách này làm nước ta ít giao lưu và chậm đổi mới, nhưng đây là điều còn được bàn.",
-    "en": "From 1825 Emperor Minh Mang issued edicts banning Christianity, and later emperors continued, sometimes very harshly. The court feared that Western missionaries went with political influence. It also limited Western trading ships to a few ports such as Da Nang. Many historians say these policies left the country less connected and slower to change, though this is still discussed."
+    "vi": "Gia Long còn khoan dung với giáo sĩ Công giáo vì từng được người Pháp giúp. Đến năm 1825 vua Minh Mạng cấm giáo sĩ nước ngoài vào nước; từ năm 1833 có chỉ dụ cấm đạo Thiên Chúa, và nhiều giáo sĩ cùng giáo dân bị xử tử trong những năm sau; các vua sau tiếp tục, có lúc rất gắt. Triều đình lo giáo sĩ phương Tây gắn với ảnh hưởng chính trị. Triều đình cũng hạn chế tàu buôn phương Tây, chỉ cho vào một số cửa biển như Đà Nẵng. Nhiều nhà sử học cho rằng các chính sách này làm nước ta ít giao lưu và chậm đổi mới, nhưng đây là điều còn được bàn.",
+    "en": "Gia Long was tolerant of Catholic missionaries because the French had helped him. In 1825 Emperor Minh Mang barred foreign missionaries from entering; from 1833 there were edicts banning Christianity, and in the following years many missionaries and Vietnamese Christians were executed; later emperors continued, sometimes very harshly. The court feared that Western missionaries went with political influence. It also limited Western trading ships to a few ports such as Da Nang. Many historians say these policies left the country less connected and slower to change, though this is still discussed."
    },
-   "source": "Wikipedia vi: Minh Mạng; Wikipedia vi: Tự Đức; Wikipedia en: Nguyễn dynasty",
+   "source": "Wikipedia en: Gia Long; Wikipedia en: Minh Mạng; Wikipedia vi: Tự Đức; Wikipedia en: Nguyễn dynasty",
    "vocab": [
     {
      "en": "missionary",
@@ -554,10 +557,10 @@
     "en": "Da Nang, April 1847"
    },
    "body": {
-    "vi": "Tháng 4 năm 1847, thời vua Thiệu Trị (1841–1847), tàu chiến Pháp bắn vào các tàu của triều đình ở cửa biển Đà Nẵng. Sự kiện này cho thấy nguy cơ từ phương Tây đã đến gần, mười một năm trước trận Đà Nẵng 1858.",
-    "en": "In April 1847, under Emperor Thieu Tri (1841-1847), French warships fired on court ships at the port of Da Nang. It showed the danger from the West was close, eleven years before the Da Nang battle of 1858."
+    "vi": "Ngày 15 tháng 4 năm 1847, thời vua Thiệu Trị (1841–1847), hai tàu chiến Pháp đến Đà Nẵng để đòi thả một giáo sĩ bị bắt. Họ bắn vào các tàu của triều đình và đánh chìm một số chiếc; các sách ghi số tàu khác nhau. Sự kiện này cho thấy nguy cơ từ phương Tây đã đến gần, mười một năm trước trận Đà Nẵng 1858.",
+    "en": "On 15 April 1847, under Emperor Thieu Tri (1841-1847), two French warships came to Da Nang to press for the release of an imprisoned missionary. They fired on the court's ships and sank some of them; books give different numbers of ships. It showed the danger from the West was close, eleven years before the Da Nang battle of 1858."
    },
-   "source": "Wikipedia vi: Thiệu Trị; Wikipedia vi: Pháp xâm lược Việt Nam",
+   "source": "Wikipedia en: Bombardment of Tourane (1847); Wikipedia vi: Thiệu Trị; Wikipedia vi: Pháp xâm lược Việt Nam",
    "vocab": [
     {
      "en": "warship",
@@ -566,6 +569,29 @@
     {
      "en": "seaport",
      "vi": "cửa biển"
+    }
+   ]
+  },
+  {
+   "id": "c21b_danhgia",
+   "kind": "legend",
+   "title": {
+    "vi": "Nhìn lại triều Nguyễn: khen và chê",
+    "en": "Looking back at the Nguyen: praise and criticism"
+   },
+   "body": {
+    "vi": "Các nhà sử học đánh giá triều Nguyễn khác nhau. Điểm thường được nêu là: thống nhất đất nước với lãnh thổ rộng nhất từ trước đến lúc đó, tổ chức bộ máy hành chính tập trung, có luật lệ, đường sá và kinh thành Huế (nay là di sản thế giới). Điểm bị phê phán là: tư tưởng Nho giáo bảo thủ, chính sách đóng cửa, thuế và lao dịch nặng, nhiều cuộc nổi dậy (một số sách kể khoảng 200 vụ thời Minh Mạng) và chậm canh tân. Em nên xem cả hai mặt và nhớ rằng cách đánh giá còn được bàn.",
+    "en": "Historians judge the Nguyen differently. Points often praised: unifying the land over its largest territory until then, a centralised administration, laws, roads and the Hue citadel (now a World Heritage site). Points criticised: conservative Confucian thinking, closed-door policies, heavy taxes and labour service, many uprisings (some books count about 200 under Minh Mang) and slow modernisation. Look at both sides and remember the judgement is still debated."
+   },
+   "source": "Wikipedia en: Gia Long; Wikipedia en: Minh Mạng; Wikipedia en: Nguyễn dynasty; UNESCO: Complex of Hué Monuments",
+   "vocab": [
+    {
+     "en": "to criticise",
+     "vi": "phê phán"
+    },
+    {
+     "en": "conservative",
+     "vi": "bảo thủ"
     }
    ]
   },
@@ -807,8 +833,8 @@
    "id": "q21b_07",
    "topic": "ep21b_nhanguyen1802",
    "q": {
-    "vi": "Năm 1838, vua Minh Mạng đổi tên nước thành gì?",
-    "en": "In 1838 Emperor Minh Mang renamed the country what?"
+    "vi": "Vua Minh Mạng đổi tên nước thành gì vào cuối thập niên 1830?",
+    "en": "What did Emperor Minh Mang rename the country in the late 1830s?"
    },
    "choices": [
     {
@@ -954,8 +980,8 @@
    ],
    "answer": 2,
    "explain": {
-    "vi": "Mười một năm sau, năm 1858, Pháp tấn công Đà Nẵng.",
-    "en": "Eleven years later, in 1858, France attacked Da Nang."
+    "vi": "Hai tàu chiến Pháp đến đòi thả một giáo sĩ bị bắt. Mười một năm sau, năm 1858, Pháp tấn công Đà Nẵng.",
+    "en": "Two French warships came to press for the release of an imprisoned missionary. Eleven years later, in 1858, France attacked Da Nang."
    }
   },
   {
@@ -979,8 +1005,8 @@
      "en": "Ha and the bandit chief in the game"
     },
     {
-     "vi": "Từ năm 1825 có chỉ dụ cấm đạo",
-     "en": "From 1825 edicts banned Christianity"
+     "vi": "Từ năm 1825 có lệnh cấm giáo sĩ nước ngoài vào nước",
+     "en": "From 1825 foreign missionaries were barred from entering"
     }
    ],
    "answer": 2,

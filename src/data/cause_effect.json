@@ -1,0 +1,1508 @@
+{
+ "note": "AI draft, needs teacher review. Every chain cites episode ids in `sources`; all facts come from src/data/episodes/*.json and docs/research/*.md. label: true | disputed.",
+ "chains": [
+  {
+   "id": "dongson",
+   "sources": [
+    "ep00_tiensu_dongson"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Văn hóa Phùng Nguyên",
+     "en": "The Phung Nguyen culture"
+    },
+    {
+     "vi": "Văn hóa Đồng Đậu",
+     "en": "The Dong Dau culture"
+    },
+    {
+     "vi": "Văn hóa Gò Mun",
+     "en": "The Go Mun culture"
+    },
+    {
+     "vi": "Đỉnh cao Đông Sơn: lúa nước, đúc đồng, trống đồng",
+     "en": "The peak: Dong Son, with rice farming, bronze casting and bronze drums"
+    }
+   ],
+   "why": {
+    "vi": "Các văn hóa nối tiếp nhau và dẫn tới Đông Sơn. Khảo cổ học dựa trên đồ vật tìm thấy, khác với truyền thuyết.",
+    "en": "These cultures followed one another and led to Dong Son. Archaeology rests on objects that were found, which is different from legend."
+   }
+  },
+  {
+   "id": "hongbang_flood",
+   "sources": [
+    "ep01_hongbang"
+   ],
+   "label": "disputed",
+   "events": [
+    {
+     "vi": "Mỗi năm nước sông ở miền Bắc dâng cao, gây lũ lụt",
+     "en": "Every year the rivers of the North rose and caused floods"
+    },
+    {
+     "vi": "Người xưa kể truyện Sơn Tinh – Thủy Tinh",
+     "en": "People told the story of Son Tinh and Thuy Tinh"
+    },
+    {
+     "vi": "Truyện giải thích lũ lụt và ca ngợi sức người chống thiên tai",
+     "en": "The story explains the floods and praises people's strength against disaster"
+    },
+    {
+     "vi": "Ngày nay ta xem đây là truyền thuyết, không phải sự kiện lịch sử",
+     "en": "Today we treat it as a legend, not a historical event"
+    }
+   ],
+   "why": {
+    "vi": "Đây là truyền thuyết. Khảo cổ chứng minh có một xã hội đồ đồng thật, nhưng chưa xác nhận danh sách vua Hùng.",
+    "en": "This is a legend. Archaeology shows a real bronze-age society, but it has not confirmed the list of Hung kings."
+   }
+  },
+  {
+   "id": "aulac_namviet",
+   "sources": [
+    "ep02_aduongvuong",
+    "ep03_trieuda"
+   ],
+   "label": "disputed",
+   "events": [
+    {
+     "vi": "Thục Phán lập nước Âu Lạc, đóng đô ở Cổ Loa (theo truyền thuyết)",
+     "en": "Thuc Phan founded Au Lac and made Co Loa his capital (by legend)"
+    },
+    {
+     "vi": "Thành Cổ Loa rất lớn; khảo cổ tìm thấy hàng vạn mũi tên đồng",
+     "en": "Co Loa citadel was huge; archaeologists found tens of thousands of bronze arrowheads"
+    },
+    {
+     "vi": "Triệu Đà sáp nhập Âu Lạc vào Nam Việt",
+     "en": "Trieu Da added Au Lac to Nam Viet"
+    },
+    {
+     "vi": "Vùng đất được chia thành Giao Chỉ và Cửu Chân",
+     "en": "The land was split into Giao Chi and Cuu Chan"
+    },
+    {
+     "vi": "Các Lạc tướng người Việt vẫn cai quản dân",
+     "en": "Viet Lac generals still ruled the people"
+    }
+   ],
+   "why": {
+    "vi": "Thành Cổ Loa có thật, nhưng nỏ thần và Mỵ Châu là truyền thuyết. Năm sáp nhập còn tranh luận: 207 hoặc khoảng 179 TCN. Các nhà sử học còn bàn.",
+    "en": "Co Loa is real, but the magic crossbow and My Chau are legend. The year of the merger is debated: 207 or about 179 BCE. Historians still debate it."
+   }
+  },
+  {
+   "id": "trung",
+   "sources": [
+    "ep04_haibatrung"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Thái thú Tô Định cai trị tàn bạo, đánh thuế nặng",
+     "en": "Governor To Dinh ruled harshly with heavy taxes"
+    },
+    {
+     "vi": "Năm 40, Hai Bà Trưng dựng cờ khởi nghĩa ở cửa sông Hát",
+     "en": "In 40 CE the Trung sisters raised their banner at the Hat River mouth"
+    },
+    {
+     "vi": "Tô Định bị đẩy lui, Trưng Trắc lên ngôi vua, đóng đô ở Mê Linh",
+     "en": "To Dinh was driven out; Trung Trac became queen and ruled from Me Linh"
+    },
+    {
+     "vi": "Nhà Hán sai tướng Mã Viện sang đàn áp",
+     "en": "The Han sent General Ma Vien to crush the revolt"
+    },
+    {
+     "vi": "Năm 43, cuộc khởi nghĩa thất bại",
+     "en": "In 43 CE the uprising failed"
+    }
+   ],
+   "why": {
+    "vi": "Khởi nghĩa nổ ra vì bị cai trị nặng nề, và nhà Hán không bỏ cuộc. Cách chép về số phận Hai Bà khác nhau.",
+    "en": "The revolt began because of harsh rule, and the Han did not give up. Books record the sisters' fate in different ways."
+   }
+  },
+  {
+   "id": "batrieu",
+   "sources": [
+    "ep05_batrieu"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Năm 248, một cuộc nổi dậy nổ ra ở Cửu Chân chống nhà Đông Ngô",
+     "en": "In 248 an uprising began in Cuu Chan against the Eastern Wu"
+    },
+    {
+     "vi": "Cuộc nổi dậy lan sang Giao Chỉ",
+     "en": "The uprising spread to Giao Chi"
+    },
+    {
+     "vi": "Nhà Ngô sai Lục Dận sang dẹp",
+     "en": "Wu sent Luc Dan to put it down"
+    },
+    {
+     "vi": "Lục Dận vừa đánh vừa chiêu dụ các thủ lĩnh bằng của cải và lời hứa",
+     "en": "Luc Dan fought and also won over the leaders with wealth and promises"
+    },
+    {
+     "vi": "Sau vài tháng, cuộc nổi dậy bị dẹp",
+     "en": "After a few months the uprising was crushed"
+    }
+   ],
+   "why": {
+    "vi": "Theo sử liệu Trung Quốc, Lục Dận dùng cả quân đội lẫn chiêu dụ. Số phận Bà Triệu được chép khác nhau.",
+    "en": "Chinese sources say Luc Dan used both force and persuasion. Books record Lady Trieu's fate differently."
+   }
+  },
+  {
+   "id": "vanxuan",
+   "sources": [
+    "ep06_lynamde"
+   ],
+   "label": "disputed",
+   "events": [
+    {
+     "vi": "Năm 544, Lý Bí xưng đế, đặt tên nước là Vạn Xuân",
+     "en": "In 544 Ly Bi took the title of emperor and named the country Van Xuan"
+    },
+    {
+     "vi": "Triệu Quang Phục lập căn cứ ở đầm Dạ Trạch, đánh du kích quân Lương",
+     "en": "Trieu Quang Phuc held the Da Trach marsh and fought the Liang by guerrilla war"
+    },
+    {
+     "vi": "Nhà Lương rối loạn vì loạn Hầu Cảnh",
+     "en": "The Liang court fell into chaos in the Hau Canh rebellion"
+    },
+    {
+     "vi": "Khoảng năm 550, ông giết tướng Dương Sàn, giành lại Long Biên",
+     "en": "Around 550 he killed General Duong San and took back Long Bien"
+    },
+    {
+     "vi": "Ông lên làm vua, gọi là Triệu Việt Vương",
+     "en": "He became king, known as Trieu Viet Vuong"
+    }
+   ],
+   "why": {
+    "vi": "Các mốc năm khác nhau tùy sách. Khi đối thủ yếu đi, Triệu Quang Phục nhân cơ hội phản công.",
+    "en": "Dates differ between books. When his enemy weakened, Trieu Quang Phuc used the chance to strike back."
+   }
+  },
+  {
+   "id": "phunghung",
+   "sources": [
+    "ep07_maithucloan_phunghung"
+   ],
+   "label": "disputed",
+   "events": [
+    {
+     "vi": "Mai Thúc Loan xưng Mai Hắc Đế, lập thành Vạn An",
+     "en": "Mai Thuc Loan took the title Mai Hac De and built Van An citadel"
+    },
+    {
+     "vi": "Quân Đường do Dương Tư Húc đàn áp",
+     "en": "The Tang army under Duong Tu Huc crushed it"
+    },
+    {
+     "vi": "Phùng Hưng ở Đường Lâm vây Tống Bình",
+     "en": "Phung Hung of Duong Lam besieged Tong Binh"
+    },
+    {
+     "vi": "Cao Chính Bình ốm nặng và chết",
+     "en": "Cao Chinh Binh fell ill and died"
+    },
+    {
+     "vi": "Phùng An nối nghiệp cha, tôn cha là Bố Cái Đại Vương, rồi quy phục nhà Đường",
+     "en": "Phung An took over, honoured his father as Bo Cai Dai Vuong, and then submitted to the Tang"
+    }
+   ],
+   "why": {
+    "vi": "Hai cuộc khởi nghĩa cách nhau nhiều năm. Các mốc năm còn khác nhau giữa các sách.",
+    "en": "The two uprisings were years apart. The dates still differ between books."
+   }
+  },
+  {
+   "id": "khuc",
+   "sources": [
+    "ep08_khuc",
+    "ep10_duongdinhnghe931"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Năm 905, Khúc Thừa Dụ vào Đại La, tự xưng tiết độ sứ",
+     "en": "In 905 Khuc Thua Du entered Dai La and called himself governor"
+    },
+    {
+     "vi": "Khúc Hạo định thuế công bằng, bỏ lao dịch nặng, lập sổ hộ khẩu",
+     "en": "Khuc Hao set fair taxes, ended heavy labour duty and made household registers"
+    },
+    {
+     "vi": "Năm 930, Nam Hán bắt Khúc Thừa Mỹ, chấm dứt thời họ Khúc",
+     "en": "In 930 Southern Han captured Khuc Thua My, ending the Khuc era"
+    },
+    {
+     "vi": "Năm 931, Dương Đình Nghệ từ Ái Châu kéo ra đánh Nam Hán",
+     "en": "In 931 Duong Dinh Nghe marched from Ai Chau against Southern Han"
+    },
+    {
+     "vi": "Ông giành lại Đại La và nối tiếp nền tự chủ",
+     "en": "He retook Dai La and carried on the self-rule"
+    }
+   ],
+   "why": {
+    "vi": "Nền tự chủ không mất hẳn: sau họ Khúc, Dương Đình Nghệ lại giành quyền. Năm 923 và 930 còn được chép khác nhau.",
+    "en": "Self-rule did not die out: after the Khuc, Duong Dinh Nghe won it back. The years 923 and 930 are recorded differently."
+   }
+  },
+  {
+   "id": "bachdang938",
+   "sources": [
+    "ep10_duongdinhnghe931",
+    "ep11_bachdang938"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Kiều Công Tiễn giết Dương Đình Nghệ rồi cầu cứu Nam Hán",
+     "en": "Kieu Cong Tien killed Duong Dinh Nghe and asked Southern Han for help"
+    },
+    {
+     "vi": "Hạm đội Nam Hán tiến vào sông Bạch Đằng",
+     "en": "The Southern Han fleet sailed into the Bach Dang River"
+    },
+    {
+     "vi": "Cọc nhọn bịt sắt giấu dưới nước; triều rút, thuyền mắc cọc",
+     "en": "Iron-tipped stakes lay hidden; the tide fell and ships were caught"
+    },
+    {
+     "vi": "Lưu Hoằng Tháo tử trận, vua Nam Hán rút quân",
+     "en": "Liu Hongcao died and the Southern Han king pulled back"
+    },
+    {
+     "vi": "Năm 939, Ngô Quyền xưng vương, đóng đô ở Cổ Loa",
+     "en": "In 939 Ngo Quyen became king and ruled from Co Loa"
+    }
+   ],
+   "why": {
+    "vi": "Chìa khóa là thủy triều và cọc ngầm. Chi tiết thuyền và lời thoại trong game là của trò chơi.",
+    "en": "The key was the tide and the hidden stakes. Ship details and lines in the game belong to the game."
+   }
+  },
+  {
+   "id": "sustuan",
+   "sources": [
+    "ep12_dinhbolinh"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Sau năm 944, đất nước chia rẽ giữa nhiều sứ quân",
+     "en": "After 944 the land was split among many warlords"
+    },
+    {
+     "vi": "Đinh Bộ Lĩnh vừa đánh vừa thuyết phục các sứ quân",
+     "en": "Dinh Bo Linh fought some warlords and persuaded others"
+    },
+    {
+     "vi": "Năm 968, các sứ quân bị đánh bại hoặc quy phục, đất nước thống nhất",
+     "en": "By 968 the warlords were beaten or had submitted; the land was united"
+    },
+    {
+     "vi": "Ông lên ngôi, đặt tên nước là Đại Cồ Việt, đóng đô ở Hoa Lư",
+     "en": "He became emperor, named the country Dai Co Viet and ruled from Hoa Lu"
+    }
+   ],
+   "why": {
+    "vi": "Thống nhất bằng cả sức mạnh lẫn thuyết phục. Cờ lau và vạc dầu là truyền thuyết hoặc chuyện chưa chắc.",
+    "en": "Unity came from both force and persuasion. The reed flags and cauldron story are legend or uncertain."
+   }
+  },
+  {
+   "id": "lehoan",
+   "sources": [
+    "ep13_lehoan981"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Năm 979, Đinh Tiên Hoàng mất",
+     "en": "In 979 Dinh Tien Hoang died"
+    },
+    {
+     "vi": "Năm 980, Lê Hoàn được tôn lên ngôi, lập nhà Tiền Lê",
+     "en": "In 980 Le Hoan was raised to the throne and founded the Early Le"
+    },
+    {
+     "vi": "Năm 981, quân Tống do Hầu Nhân Bảo chỉ huy tiến vào bằng đường thủy và đường bộ",
+     "en": "In 981 the Song army under Hau Nhan Bao came by river and by land"
+    },
+    {
+     "vi": "Quân Tống bại trận, Hầu Nhân Bảo bị giết",
+     "en": "The Song army lost and Hau Nhan Bao was killed"
+    },
+    {
+     "vi": "Quân Tống rút lui",
+     "en": "The Song army withdrew"
+    }
+   ],
+   "why": {
+    "vi": "Chiến thắng giữ vững nền độc lập. Nơi mất của Hầu Nhân Bảo và địa điểm Chi Lăng còn tranh luận.",
+    "en": "The victory kept the country independent. Where Hau Nhan Bao died, and the place called Chi Lang, are still debated."
+   }
+  },
+  {
+   "id": "thanglong",
+   "sources": [
+    "ep14_lythaito1010"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Lý Công Uẩn từng chỉ huy quân cấm vệ dưới triều Tiền Lê",
+     "en": "Ly Cong Uan once led the palace guard under the Early Le"
+    },
+    {
+     "vi": "Năm 1009, ông lên ngôi, lập nhà Lý",
+     "en": "In 1009 he took the throne and founded the Ly dynasty"
+    },
+    {
+     "vi": "Chiếu dời đô: Đại La ở trung tâm, đất rộng, cao ráo, tránh ngập lụt",
+     "en": "The Edict: Dai La is central, wide, high and safe from floods"
+    },
+    {
+     "vi": "Năm 1010, vua dời đô từ Hoa Lư ra Đại La, đặt tên là Thăng Long",
+     "en": "In 1010 the king moved the capital from Hoa Lu to Dai La and named it Thang Long"
+    }
+   ],
+   "why": {
+    "vi": "Lý do dời đô được nêu trong Chiếu dời đô. Chuyện rồng vàng chỉ là truyền thuyết.",
+    "en": "The reasons for moving are in the Edict. The golden dragon is only a legend."
+   }
+  },
+  {
+   "id": "nhunguyet",
+   "sources": [
+    "ep15_lythuongkiet1077"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Cuối 1075, Lý Thường Kiệt chủ động đánh các châu Khâm, Liêm, Ung của nhà Tống",
+     "en": "In late 1075 Ly Thuong Kiet struck first at the Song prefectures Kham, Liem and Ung"
+    },
+    {
+     "vi": "Đầu năm 1077, quân Tống tiến đến sông Như Nguyệt",
+     "en": "In early 1077 the Song army reached the Nhu Nguyet River"
+    },
+    {
+     "vi": "Quân Tống nhiều lần vượt sông nhưng bị chặn lại, lại hao quân vì bệnh",
+     "en": "The Song tried to cross again and again but were blocked, and disease thinned them"
+    },
+    {
+     "vi": "Hai bên giảng hòa, quân Tống rút về",
+     "en": "Both sides made peace and the Song went home"
+    }
+   ],
+   "why": {
+    "vi": "Đánh trước để chặn mũi nhọn giặc, rồi giữ phòng tuyến sông. Tác giả bài thơ Nam quốc sơn hà còn tranh luận.",
+    "en": "He struck first to blunt the enemy, then held the river line. Who wrote the poem Nam quoc son ha is still debated."
+   }
+  },
+  {
+   "id": "dienhong",
+   "sources": [
+    "ep16_diephong_mongnguyen"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Cuối 1284, Hội nghị Diên Hồng hỏi ý các bô lão; họ đều chọn đánh",
+     "en": "In late 1284 the Dien Hong Conference asked the elders; all chose to fight"
+    },
+    {
+     "vi": "Trần Quốc Tuấn soạn Hịch tướng sĩ",
+     "en": "Tran Quoc Tuan wrote the Call to the Officers"
+    },
+    {
+     "vi": "Năm 1285, quân Trần thắng ở Tây Kết, Hàm Tử, Chương Dương",
+     "en": "In 1285 Tran forces won at Tay Ket, Ham Tu and Chuong Duong"
+    },
+    {
+     "vi": "Toa Đô bị tiêu diệt, quân Nguyên rút lui",
+     "en": "Toa Do was destroyed and the Yuan withdrew"
+    }
+   ],
+   "why": {
+    "vi": "Cả triều đình và dân chúng cùng quyết tâm đánh. Số quân hai bên còn khác nhau giữa các nguồn.",
+    "en": "The court and the people were united in the will to fight. The troop numbers differ between sources."
+   }
+  },
+  {
+   "id": "bachdang1288",
+   "sources": [
+    "ep17_bachdang1288"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Đầu năm 1288, quân Nguyên thiếu lương",
+     "en": "In early 1288 the Yuan army ran short of food"
+    },
+    {
+     "vi": "Đoàn thuyền lương bị đánh ở Vân Đồn, quân Nguyên phải rút",
+     "en": "Their supply ships were hit at Van Don and the Yuan had to retreat"
+    },
+    {
+     "vi": "Ngày 9/4/1288, hạm đội Nguyên rút xuống sông Bạch Đằng",
+     "en": "On 9 April 1288 the Yuan fleet withdrew down the Bach Dang River"
+    },
+    {
+     "vi": "Quân ta nhử địch lúc triều lên, đánh khi triều rút",
+     "en": "Our side lured them in at high tide and struck at low tide"
+    },
+    {
+     "vi": "Thuyền địch vướng cọc, Ô Mã Nhi bị bắt",
+     "en": "Enemy ships hit the stakes and O Ma Nhi was captured"
+    }
+   ],
+   "why": {
+    "vi": "Cùng một sông, cùng một kế, cách nhau 350 năm. Bãi cọc đã khai quật chủ yếu liên hệ với năm 1288.",
+    "en": "Same river, same trick, 350 years apart. The excavated stakes mostly belong to 1288."
+   }
+  },
+  {
+   "id": "nhaho",
+   "sources": [
+    "ep17b_nhaho1400"
+   ],
+   "label": "disputed",
+   "events": [
+    {
+     "vi": "Hồ Quý Ly làm cải cách: tiền giấy 1396, hạn điền 1397, thành Tây Đô 1397",
+     "en": "Ho Quy Ly made reforms: paper money 1396, land limits 1397, Tay Do citadel 1397"
+    },
+    {
+     "vi": "Năm 1400, ông lên ngôi thay nhà Trần, đổi tên nước là Đại Ngu",
+     "en": "In 1400 he replaced the Tran and renamed the country Dai Ngu"
+    },
+    {
+     "vi": "Năm 1406–1407, quân Minh do Trương Phụ và Mộc Thạnh sang đánh",
+     "en": "In 1406-1407 the Ming army under Truong Phu and Moc Thanh invaded"
+    },
+    {
+     "vi": "Tháng 1/1407, thành Đa Bang mất; voi chiến hoảng sợ vì hỏa khí",
+     "en": "In January 1407 Da Bang fell; war elephants panicked at the gunfire"
+    },
+    {
+     "vi": "Tháng 6/1407, cha con Hồ Quý Ly bị bắt; nhà Minh cai trị khoảng hai mươi năm",
+     "en": "In June 1407 Ho Quy Ly and his son were captured; the Ming ruled for about twenty years"
+    }
+   ],
+   "why": {
+    "vi": "Các nhà sử học còn bàn: có người khen ông táo bạo, có người chê ông cướp ngôi và làm quá gấp.",
+    "en": "Historians debate him: some praise his boldness, others blame him for seizing the throne and moving too fast."
+   }
+  },
+  {
+   "id": "lamson",
+   "sources": [
+    "ep18_lamson1418"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Nhà Minh cai trị nước ta",
+     "en": "The Ming ruled our land"
+    },
+    {
+     "vi": "Năm 1418, Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn; Nguyễn Trãi làm quân sư",
+     "en": "In 1418 Le Loi raised his banner at Lam Son; Nguyen Trai was his strategist"
+    },
+    {
+     "vi": "Năm 1426, thắng ở Tốt Động – Chúc Động",
+     "en": "In 1426 they won at Tot Dong and Chuc Dong"
+    },
+    {
+     "vi": "Năm 1427, phục kích ở Chi Lăng, Liễu Thăng bị giết; thắng ở Xương Giang",
+     "en": "In 1427 an ambush at Chi Lang killed Lieu Thang, and they won at Xuong Giang"
+    },
+    {
+     "vi": "Hội thề Đông Quan cho quân Minh rút; năm 1428 Lê Lợi lên ngôi",
+     "en": "The Dong Quan oath let the Ming withdraw; in 1428 Le Loi became king"
+    }
+   ],
+   "why": {
+    "vi": "Khởi nghĩa kéo dài mười năm và thắng nhờ các trận phục kích then chốt. Gươm thần là truyền thuyết.",
+    "en": "The uprising lasted ten years and won through key ambushes. The magic sword is a legend."
+   }
+  },
+  {
+   "id": "lethanhtong",
+   "sources": [
+    "ep19_lethanhtong"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Năm 1460, Lê Thánh Tông lên ngôi và cải cách bộ máy nhà nước",
+     "en": "In 1460 Le Thanh Tong took the throne and reformed the state"
+    },
+    {
+     "vi": "Thi cử ba kỳ (Hương, Hội, Đình) trở thành cách chính để chọn quan",
+     "en": "Three-stage exams became the main way to pick officials"
+    },
+    {
+     "vi": "Năm 1471, quân ta chiếm Vijaya của Champa",
+     "en": "In 1471 our army took Vijaya of Champa"
+    },
+    {
+     "vi": "Quảng Nam được lập thành thừa tuyên thứ 13",
+     "en": "Quang Nam became the 13th province"
+    }
+   ],
+   "why": {
+    "vi": "Triều Lê Thánh Tông chú trọng cả thi cử, luật pháp và mở rộng lãnh thổ.",
+    "en": "Le Thanh Tong's reign stressed exams, law and a larger territory."
+   }
+  },
+  {
+   "id": "champa",
+   "sources": [
+    "ep04b_champa"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Năm 192, Khu Liên lập nước Lâm Ấp, thường xem là khởi đầu của Champa",
+     "en": "In 192 Khu Lien founded Lam Ap, often seen as the start of Champa"
+    },
+    {
+     "vi": "Nhờ buôn bán đường biển, Champa giàu có",
+     "en": "Sea trade made Champa rich"
+    },
+    {
+     "vi": "Năm 1069, vua Lý Thánh Tông đánh Chế Củ",
+     "en": "In 1069 King Ly Thanh Tong attacked Che Cu"
+    },
+    {
+     "vi": "Năm 1471, Đại Việt chiếm Vijaya",
+     "en": "In 1471 Dai Viet took Vijaya"
+    }
+   ],
+   "why": {
+    "vi": "Champa và Đại Việt khi chiến khi hòa. Người Chăm ngày nay là một dân tộc của Việt Nam.",
+    "en": "Champa and Dai Viet sometimes fought and sometimes made peace. The Cham today are an ethnic group of Viet Nam."
+   }
+  },
+  {
+   "id": "phunam",
+   "sources": [
+    "ep04c_phunam_oceo"
+   ],
+   "label": "disputed",
+   "events": [
+    {
+     "vi": "Khoảng thế kỷ I, Phù Nam hình thành ở Đồng bằng sông Cửu Long",
+     "en": "Around the 1st century, Funan arose in the Mekong Delta"
+    },
+    {
+     "vi": "Óc Eo là thương cảng lớn; người Phù Nam buôn bán đường biển",
+     "en": "Oc Eo was a big trading port; the Funan people traded by sea"
+    },
+    {
+     "vi": "Phù Nam suy yếu, bị Chân Lạp chiếm vào khoảng thế kỷ VII",
+     "en": "Funan weakened and Chenla took it around the 7th century"
+    },
+    {
+     "vi": "Năm 1944, Louis Malleret khai quật Óc Eo, tìm thấy nhiều di vật",
+     "en": "In 1944 Louis Malleret dug at Oc Eo and found many objects"
+    }
+   ],
+   "why": {
+    "vi": "Ta biết về Phù Nam chủ yếu qua khảo cổ. Chuyện Hỗn Điền – Liễu Diệp là truyền thuyết.",
+    "en": "We know Funan mostly through archaeology. The Hon Dien and Lieu Diep story is a legend."
+   }
+  },
+  {
+   "id": "trinhnguyen",
+   "sources": [
+    "ep19b_trinhnguyen"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Năm 1527, Mạc Đăng Dung lập nhà Mạc",
+     "en": "In 1527 Mac Dang Dung founded the Mac dynasty"
+    },
+    {
+     "vi": "Từ 1533 đến 1592, Nam triều và Bắc triều đánh nhau gần 60 năm",
+     "en": "From 1533 to 1592 the Southern and Northern courts fought for nearly 60 years"
+    },
+    {
+     "vi": "Năm 1558, Nguyễn Hoàng vào Thuận Hóa",
+     "en": "In 1558 Nguyen Hoang went to Thuan Hoa"
+    },
+    {
+     "vi": "Từ 1627 đến 1672, Trịnh và Nguyễn đánh nhau bảy lần lớn, không bên nào thắng hẳn",
+     "en": "From 1627 to 1672 the Trinh and Nguyen fought seven big wars, and neither won"
+    },
+    {
+     "vi": "Năm 1672, sông Gianh thành ranh giới Đàng Ngoài – Đàng Trong",
+     "en": "In 1672 the Gianh River became the border between Dang Ngoai and Dang Trong"
+    }
+   ],
+   "why": {
+    "vi": "Chiến tranh kéo dài làm dân thường ở cả hai miền rất khổ. Trò chơi không đứng về phía chúa Trịnh hay chúa Nguyễn.",
+    "en": "Long wars made ordinary people suffer in both regions. The game takes no side between the Trinh and Nguyen lords."
+   }
+  },
+  {
+   "id": "namtien",
+   "sources": [
+    "ep19c_namtien"
+   ],
+   "label": "disputed",
+   "events": [
+    {
+     "vi": "Năm 1558, Nguyễn Hoàng vào Thuận Hóa",
+     "en": "In 1558 Nguyen Hoang went to Thuan Hoa"
+    },
+    {
+     "vi": "Phú Yên (1611) và Khánh Hòa (1653) được lập",
+     "en": "Phu Yen (1611) and Khanh Hoa (1653) were set up"
+    },
+    {
+     "vi": "Năm 1698, Nguyễn Hữu Cảnh đặt phủ Gia Định",
+     "en": "In 1698 Nguyen Huu Canh set up Gia Dinh prefecture"
+    },
+    {
+     "vi": "Hà Tiên (1708), nơi Mạc Cửu, người Hoa, lập vùng buôn bán",
+     "en": "Ha Tien (1708), where Mac Cuu, a Chinese-born trader, built a trading land"
+    },
+    {
+     "vi": "Khoảng 1757, phần lớn vùng Tây Nam Bộ được mở",
+     "en": "By about 1757 most of the Southwest was opened"
+    }
+   ],
+   "why": {
+    "vi": "Đất phía nam không trống: người Chăm, Khmer và nhiều dân tộc đã sống ở đó. Việc mở đất có khai hoang, hôn nhân, ngoại giao, nhưng cũng có chiến tranh.",
+    "en": "The south was not empty: Cham, Khmer and other peoples lived there. The opening-up included settling, marriage and diplomacy, but also war."
+   }
+  },
+  {
+   "id": "taysonxiem",
+   "sources": [
+    "ep20_taysonraygam"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Năm 1771, ba anh em Nguyễn Nhạc, Nguyễn Huệ, Nguyễn Lữ khởi nghĩa ở Tây Sơn",
+     "en": "In 1771 the brothers Nguyen Nhac, Nguyen Hue and Nguyen Lu rose at Tay Son"
+    },
+    {
+     "vi": "Năm 1784, Nguyễn Ánh cầu viện Xiêm",
+     "en": "In 1784 Nguyen Anh asked Siam for help"
+    },
+    {
+     "vi": "Nguyễn Huệ nhử địch bằng trận nhỏ và lời nghị hòa giả",
+     "en": "Nguyen Hue lured the enemy with small fights and a false peace offer"
+    },
+    {
+     "vi": "Đầu năm 1785, thủy binh và pháo chặn đầu và đuôi đoàn thuyền Xiêm ở Rạch Gầm – Xoài Mút",
+     "en": "In early 1785 river troops and cannon blocked the front and rear of the Siamese fleet at Rach Gam and Xoai Mut"
+    }
+   ],
+   "why": {
+    "vi": "Nguyễn Huệ thắng nhờ phục kích khéo trên sông. Số quân và thương vong khác nhau giữa các nguồn.",
+    "en": "Nguyen Hue won by a clever river ambush. Troop and loss numbers differ between sources."
+   }
+  },
+  {
+   "id": "quangtrung",
+   "sources": [
+    "ep21_quangtrung1789"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Cuối 1788, Nguyễn Huệ lên ngôi hoàng đế, hiệu Quang Trung, và xuất quân ra Bắc",
+     "en": "In late 1788 Nguyen Hue became emperor Quang Trung and marched north"
+    },
+    {
+     "vi": "Hành quân thần tốc: khoảng năm ngày từ Tam Điệp đến Thăng Long",
+     "en": "A lightning march: about five days from Tam Diep to Thang Long"
+    },
+    {
+     "vi": "Mùng 3 Tết, hạ Hà Hồi; đêm mùng 4, tập kích Khương Thượng",
+     "en": "On the 3rd day of Tet they took Ha Hoi; that night they raided Khuong Thuong"
+    },
+    {
+     "vi": "Mùng 5 Tết (30/1/1789), phá Ngọc Hồi rồi vào Thăng Long",
+     "en": "On the 5th day of Tet (30 Jan 1789) they broke Ngoc Hoi and entered Thang Long"
+    }
+   ],
+   "why": {
+    "vi": "Cuộc hành quân nhanh thực ra là chặng cuối, sau hơn một tháng hành quân và tuyển quân.",
+    "en": "The fast march was really the last leg, after more than a month of marching and recruiting."
+   }
+  },
+  {
+   "id": "phap",
+   "sources": [
+    "ep21b_nhanguyen1802",
+    "ep22_phapxamluoc1858"
+   ],
+   "label": "disputed",
+   "events": [
+    {
+     "vi": "Năm 1802, Nguyễn Ánh lên ngôi (Gia Long), mở đầu triều Nguyễn",
+     "en": "In 1802 Nguyen Anh became king (Gia Long), starting the Nguyen dynasty"
+    },
+    {
+     "vi": "Ngày 1/9/1858, liên quân Pháp – Tây Ban Nha tấn công Đà Nẵng",
+     "en": "On 1 September 1858 French and Spanish forces attacked Da Nang"
+    },
+    {
+     "vi": "Năm 1862, Hiệp ước Nhâm Tuất nhượng ba tỉnh miền Đông Nam Kỳ",
+     "en": "In 1862 the Treaty of Nham Tuat gave up three eastern provinces of the South"
+    },
+    {
+     "vi": "Năm 1874, Hiệp ước Giáp Tuất",
+     "en": "In 1874 the Giap Tuat treaty"
+    },
+    {
+     "vi": "Các hiệp ước 1883 và 1884 khiến nước ta dần mất độc lập",
+     "en": "The treaties of 1883 and 1884 slowly cost us our independence"
+    }
+   ],
+   "why": {
+    "vi": "Cuộc kháng cự kéo dài nhưng nước ta dần mất độc lập. Các nhà sử học đánh giá khác nhau về chính sách của triều đình.",
+    "en": "Resistance lasted long but the country slowly lost its independence. Historians judge the court's policies in different ways."
+   }
+  },
+  {
+   "id": "cuuquoc",
+   "sources": [
+    "ep23_yeunuoc_dautranh"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Từ 1885, vua Hàm Nghi phát động phong trào Cần Vương",
+     "en": "From 1885 King Ham Nghi launched the Can Vuong movement"
+    },
+    {
+     "vi": "Phan Đình Phùng lãnh đạo khởi nghĩa Hương Khê, mất cuối năm 1895",
+     "en": "Phan Dinh Phung led the Huong Khe uprising and died in late 1895"
+    },
+    {
+     "vi": "Phan Bội Châu lập Duy Tân hội (1904), tổ chức Đông Du (từ 1905)",
+     "en": "Phan Boi Chau founded the Duy Tan Society (1904) and began Dong Du (from 1905)"
+    },
+    {
+     "vi": "Phan Châu Trinh chủ trương Duy Tân: khai dân trí, chấn dân khí, hậu dân sinh",
+     "en": "Phan Chau Trinh urged reform: raise learning, courage and living standards"
+    },
+    {
+     "vi": "Ngày 5/6/1911, Nguyễn Tất Thành rời bến Nhà Rồng đi tìm đường cứu nước",
+     "en": "On 5 June 1911 Nguyen Tat Thanh left Nha Rong wharf to seek a way to save the country"
+    }
+   ],
+   "why": {
+    "vi": "Mỗi người chọn một con đường khác nhau để cứu nước. Nhân vật Tâm trong game là hư cấu.",
+    "en": "Each person chose a different path to save the country. The character Tam in the game is fiction."
+   }
+  },
+  {
+   "id": "yenthe",
+   "sources": [
+    "ep23a_yenthe"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Khoảng 1884, nông dân vùng Yên Thế (Bắc Giang) đấu tranh chống Pháp",
+     "en": "Around 1884 farmers of Yen The (Bac Giang) began to resist the French"
+    },
+    {
+     "vi": "Đề Nắm lãnh đạo giai đoạn đầu; sau đó Đề Thám trở thành thủ lĩnh",
+     "en": "De Nam led the early years; then De Tham became the leader"
+    },
+    {
+     "vi": "Nghĩa quân đánh du kích, hòa hoãn hai lần (1894, 1897)",
+     "en": "The fighters used guerrilla war and made two truces (1894, 1897)"
+    },
+    {
+     "vi": "Năm 1908, Pháp mở càn lớn sau vụ đầu độc ở Hà Nội",
+     "en": "In 1908 the French launched a big sweep after the Hanoi poisoning"
+    },
+    {
+     "vi": "Năm 1913, Đề Thám bị giết hại",
+     "en": "In 1913 De Tham was killed"
+    }
+   ],
+   "why": {
+    "vi": "Yên Thế là cuộc đấu tranh của nông dân kéo dài khoảng 30 năm. Trận đánh trong game được đơn giản hóa.",
+    "en": "Yen The was a farmers' struggle lasting about 30 years. The battle in the game is simplified."
+   }
+  },
+  {
+   "id": "n1930",
+   "sources": [
+    "ep23b_1930"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Đầu năm 1930, các tổ chức cộng sản hợp nhất thành Đảng Cộng sản Việt Nam",
+     "en": "In early 1930 the communist groups united as the Communist Party of Viet Nam"
+    },
+    {
+     "vi": "Đêm 9 rạng 10/2/1930, khởi nghĩa Yên Bái nổ ra rồi thất bại",
+     "en": "On the night of 9-10 Feb 1930 the Yen Bai uprising began and failed"
+    },
+    {
+     "vi": "Ngày 17/6/1930, Nguyễn Thái Học và 12 đồng chí bị xử tử",
+     "en": "On 17 June 1930 Nguyen Thai Hoc and 12 comrades were executed"
+    },
+    {
+     "vi": "Từ tháng 9/1930, phong trào Xô viết Nghệ Tĩnh lên cao",
+     "en": "From September 1930 the Nghe Tinh Soviet movement rose"
+    },
+    {
+     "vi": "Năm 1931, phong trào bị đàn áp nhưng để lại bài học",
+     "en": "In 1931 it was crushed but left lessons behind"
+    }
+   ],
+   "why": {
+    "vi": "Năm 1930 có nhiều sự kiện khác nhau cùng lúc. Mỗi người có cách nhìn riêng về các phong trào này.",
+    "en": "Many different events happened in 1930. People view these movements in different ways."
+   }
+  },
+  {
+   "id": "thangtam",
+   "sources": [
+    "ep24_cachmang1945"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Ngày 19/8/1945, khởi nghĩa giành chính quyền ở Hà Nội",
+     "en": "On 19 August 1945 the uprising took power in Hanoi"
+    },
+    {
+     "vi": "Ngày 23/8, ở Huế; ngày 25/8, ở Sài Gòn",
+     "en": "On 23 August in Hue; on 25 August in Saigon"
+    },
+    {
+     "vi": "Ngày 30/8, vua Bảo Đại thoái vị ở Huế",
+     "en": "On 30 August King Bao Dai gave up the throne in Hue"
+    },
+    {
+     "vi": "Ngày 2/9/1945, Hồ Chí Minh đọc Tuyên ngôn Độc lập ở Ba Đình",
+     "en": "On 2 September 1945 Ho Chi Minh read the Declaration of Independence at Ba Dinh"
+    }
+   ],
+   "why": {
+    "vi": "Tổng khởi nghĩa lan nhanh khắp nước, rồi nước Việt Nam Dân chủ Cộng hòa ra đời.",
+    "en": "The general uprising spread across the country, and then the Democratic Republic of Viet Nam was born."
+   }
+  },
+  {
+   "id": "khangchien1946",
+   "sources": [
+    "ep24b_khangchien1946"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Sau 2/9/1945, nước nhà đối mặt giặc đói, giặc dốt, giặc ngoại xâm",
+     "en": "After 2 Sept 1945 the country faced hunger, illiteracy and foreign threat"
+    },
+    {
+     "vi": "Ngày 8/9/1945, mở phong trào Bình dân học vụ",
+     "en": "On 8 Sept 1945 the literacy drive began"
+    },
+    {
+     "vi": "Ngày 6/1/1946, Tổng tuyển cử; ngày 6/3/1946, Hiệp định Sơ bộ",
+     "en": "On 6 Jan 1946 the general election; on 6 March 1946 the Preliminary Accord"
+    },
+    {
+     "vi": "Ngày 19/12/1946, Lời kêu gọi Toàn quốc kháng chiến",
+     "en": "On 19 Dec 1946 the Call for National Resistance"
+    },
+    {
+     "vi": "Hà Nội chiến đấu khoảng 60 ngày đêm",
+     "en": "Hanoi fought for about 60 days and nights"
+    }
+   ],
+   "why": {
+    "vi": "Hai bên cố giữ hòa bình bằng đàm phán nhưng cuối cùng chiến tranh vẫn nổ ra.",
+    "en": "Both sides tried to keep peace through talks, but war still broke out."
+   }
+  },
+  {
+   "id": "dienbienphu",
+   "sources": [
+    "ep24b_khangchien1946",
+    "ep25_dienbienphu1954"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Chiến dịch Biên giới 1950 mở đường tới Điện Biên Phủ",
+     "en": "The 1950 Border Campaign opened the road to Dien Bien Phu"
+    },
+    {
+     "vi": "Quyết định đổi cách đánh: đánh chắc, tiến chắc",
+     "en": "The decision to change tactics: strike surely, advance surely"
+    },
+    {
+     "vi": "Dân công và xe đạp thồ chuyển lương thực, đạn dược ra mặt trận",
+     "en": "Porters and bicycle carriers brought food and ammunition to the front"
+    },
+    {
+     "vi": "Ngày 7/5/1954, De Castries bị bắt",
+     "en": "On 7 May 1954 De Castries was captured"
+    },
+    {
+     "vi": "Tháng 7/1954, Hiệp định Giơ-ne-vơ lập giới tuyến tạm thời ở vĩ tuyến 17",
+     "en": "In July 1954 the Geneva Accords set a temporary line at the 17th parallel"
+    }
+   ],
+   "why": {
+    "vi": "Chiến dịch kéo dài khoảng 56 ngày đêm, từ 13/3 đến 7/5/1954. Đổi cách đánh là then chốt của chiến thắng.",
+    "en": "The campaign lasted about 56 days, from 13 March to 7 May 1954. Changing the tactic was the key to victory."
+   }
+  },
+  {
+   "id": "paris1973",
+   "sources": [
+    "ep25b_1954_1973"
+   ],
+   "label": "disputed",
+   "events": [
+    {
+     "vi": "Năm 1954, vĩ tuyến 17 là giới tuyến quân sự tạm thời",
+     "en": "In 1954 the 17th parallel was a temporary military line"
+    },
+    {
+     "vi": "Năm 1956, tổng tuyển cử không diễn ra; đất nước tạm chia hai miền",
+     "en": "In 1956 the general election did not happen; the country stayed divided"
+    },
+    {
+     "vi": "Ngày 19/5/1959, Đoàn 559 mở đường Trường Sơn",
+     "en": "On 19 May 1959 Group 559 opened the Truong Son road"
+    },
+    {
+     "vi": "Từ 18 đến 29/12/1972, 12 ngày đêm 'Điện Biên Phủ trên không'",
+     "en": "From 18 to 29 Dec 1972, the 12 days and nights called 'Dien Bien Phu in the air'"
+    },
+    {
+     "vi": "Ngày 27/1/1973, ký Hiệp định Paris",
+     "en": "On 27 January 1973 the Paris Agreement was signed"
+    }
+   ],
+   "why": {
+    "vi": "Số máy bay B-52 bị bắn rơi được ghi khác nhau: 34 theo phía Việt Nam, 15 theo phía Mỹ. Các nguồn còn khác nhau.",
+    "en": "The number of B-52s shot down is recorded differently: 34 by the Vietnamese side, 15 by the US side. Sources still differ."
+   }
+  },
+  {
+   "id": "n1975",
+   "sources": [
+    "ep26_thongnhat1975"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Ngày 10/3/1975, trận Buôn Ma Thuột mở màn ở Tây Nguyên",
+     "en": "On 10 March 1975 the Buon Ma Thuot battle opened in the Central Highlands"
+    },
+    {
+     "vi": "Ngày 26/4/1975, Chiến dịch Hồ Chí Minh bắt đầu",
+     "en": "On 26 April 1975 the Ho Chi Minh Campaign began"
+    },
+    {
+     "vi": "Trưa 30/4/1975, chiến tranh kết thúc",
+     "en": "At noon on 30 April 1975 the war ended"
+    },
+    {
+     "vi": "Ngày 25/4/1976, cả nước bầu Quốc hội chung",
+     "en": "On 25 April 1976 the whole country elected one National Assembly"
+    },
+    {
+     "vi": "Ngày 2/7/1976, nước lấy tên Cộng hòa xã hội chủ nghĩa Việt Nam",
+     "en": "On 2 July 1976 the country took the name Socialist Republic of Viet Nam"
+    }
+   ],
+   "why": {
+    "vi": "Từ chiến tranh đến thống nhất cần hơn một năm. Mỗi người có cách nhìn khác nhau về ngày 30/4.",
+    "en": "It took more than a year from the end of the war to unification. People see 30 April in different ways."
+   }
+  },
+  {
+   "id": "doimoi",
+   "sources": [
+    "ep26b_1976_1989",
+    "ep27_doimoi1986"
+   ],
+   "label": "true",
+   "events": [
+    {
+     "vi": "Thời bao cấp thiếu thốn, hàng hóa phân phối theo tem phiếu",
+     "en": "In the subsidy years goods were scarce and shared by coupons"
+    },
+    {
+     "vi": "Từ 1979 đến 1981, dân và địa phương thử cách làm mới: sản xuất 'bung ra', khoán 100",
+     "en": "From 1979 to 1981 people and places tried new ways: looser production and Contract 100"
+    },
+    {
+     "vi": "Tháng 12/1986, Đại hội VI mở đầu Đổi Mới",
+     "en": "In December 1986 the 6th Congress began Doi Moi"
+    },
+    {
+     "vi": "Ngày 5/4/1988, Nghị quyết 10 mở đường cho nông nghiệp phát triển",
+     "en": "On 5 April 1988 Resolution 10 opened the way for farming"
+    },
+    {
+     "vi": "Năm 1989, Việt Nam xuất khẩu hơn một triệu tấn gạo",
+     "en": "In 1989 Viet Nam exported more than a million tonnes of rice"
+    }
+   ],
+   "why": {
+    "vi": "Đổi Mới được chuẩn bị bởi nhiều thử nghiệm của người dân trước năm 1986. Các nguồn ghi 1,2 hoặc 1,4 triệu tấn gạo.",
+    "en": "Doi Moi was prepared by many experiments by ordinary people before 1986. Sources give 1.2 or 1.4 million tonnes of rice."
+   }
+  }
+ ],
+ "reasons": [
+  {
+   "id": "w_bachdang938",
+   "sources": [
+    "ep11_bachdang938"
+   ],
+   "label": "true",
+   "outcome": "success",
+   "event": {
+    "vi": "Vì sao Ngô Quyền thắng ở Bạch Đằng năm 938?",
+    "en": "Why did Ngo Quyen win at Bach Dang in 938?"
+   },
+   "right": {
+    "vi": "Ông dùng thủy triều và cọc nhọn bịt sắt giấu dưới nước.",
+    "en": "He used the tide and iron-tipped stakes hidden under the water."
+   },
+   "wrong": [
+    {
+     "vi": "Ông có nhiều voi chiến hơn Nam Hán.",
+     "en": "He had more war elephants than Southern Han."
+    },
+    {
+     "vi": "Hạm đội Nam Hán bị bão đánh chìm trước khi giao chiến.",
+     "en": "A storm sank the Southern Han fleet before the fight."
+    }
+   ],
+   "why": {
+    "vi": "Thuyền lớn mắc cọc khi nước rút. Đó là chìa khóa của chiến thắng.",
+    "en": "The big ships were caught on stakes when the water fell. That was the key to victory."
+   }
+  },
+  {
+   "id": "w_trung43",
+   "sources": [
+    "ep04_haibatrung"
+   ],
+   "label": "true",
+   "outcome": "fail",
+   "event": {
+    "vi": "Vì sao khởi nghĩa Hai Bà Trưng thất bại năm 43?",
+    "en": "Why did the Trung sisters' uprising fail in 43?"
+   },
+   "right": {
+    "vi": "Nhà Hán không bỏ cuộc và sai Mã Viện đem quân sang.",
+    "en": "The Han did not give up and sent Ma Vien with an army."
+   },
+   "wrong": [
+    {
+     "vi": "Nhân dân không ủng hộ cuộc khởi nghĩa.",
+     "en": "The people did not support the uprising."
+    },
+    {
+     "vi": "Hai Bà tự xin hàng ngay sau khi lên ngôi.",
+     "en": "The sisters surrendered right after taking the throne."
+    }
+   ],
+   "why": {
+    "vi": "Sử sách ghi nhà Hán sai Mã Viện sang đàn áp. Cách chép về số phận Hai Bà khác nhau.",
+    "en": "Records say the Han sent Ma Vien to crush it. Books differ on the sisters' fate."
+   }
+  },
+  {
+   "id": "w_batrieu",
+   "sources": [
+    "ep05_batrieu"
+   ],
+   "label": "disputed",
+   "outcome": "fail",
+   "event": {
+    "vi": "Vì sao cuộc nổi dậy của Bà Triệu bị dẹp?",
+    "en": "Why was Lady Trieu's uprising put down?"
+   },
+   "right": {
+    "vi": "Theo sử liệu Trung Quốc, Lục Dận vừa đánh vừa chiêu dụ các thủ lĩnh bằng của cải và lời hứa.",
+    "en": "Chinese sources say Luc Dan fought and also won over the leaders with wealth and promises."
+   },
+   "wrong": [
+    {
+     "vi": "Quân Ngô rút về vì bệnh dịch.",
+     "en": "The Wu army went home because of plague."
+    },
+    {
+     "vi": "Bà Triệu không có ai theo.",
+     "en": "Lady Trieu had no followers."
+    }
+   ],
+   "why": {
+    "vi": "Đây là cách chép của sử liệu Trung Quốc, nên ta nói 'theo sử liệu'. Số phận bà còn được chép khác nhau.",
+    "en": "This is how Chinese sources tell it, so we say 'according to'. Her fate is recorded in different ways."
+   }
+  },
+  {
+   "id": "w_trieuquangphuc",
+   "sources": [
+    "ep06_lynamde"
+   ],
+   "label": "true",
+   "outcome": "success",
+   "event": {
+    "vi": "Vì sao Triệu Quang Phục giành lại Long Biên?",
+    "en": "Why could Trieu Quang Phuc take back Long Bien?"
+   },
+   "right": {
+    "vi": "Ông đánh du kích ở đầm Dạ Trạch, và nhà Lương đang rối loạn vì loạn Hầu Cảnh.",
+    "en": "He fought a guerrilla war in the Da Trach marsh, and the Liang were in chaos from the Hau Canh rebellion."
+   },
+   "wrong": [
+    {
+     "vi": "Nhà Lương tự trao thành cho ông.",
+     "en": "The Liang handed him the citadel."
+    },
+    {
+     "vi": "Ông có hạm đội lớn nhất vùng.",
+     "en": "He had the biggest fleet in the region."
+    }
+   ],
+   "why": {
+    "vi": "Ông biết chờ thời cơ và dùng địa hình. Các mốc năm khác nhau tùy sách.",
+    "en": "He waited for the moment and used the land. Dates differ between books."
+   }
+  },
+  {
+   "id": "w_dai_la931",
+   "sources": [
+    "ep10_duongdinhnghe931"
+   ],
+   "label": "true",
+   "outcome": "success",
+   "event": {
+    "vi": "Vì sao Dương Đình Nghệ lấy lại được Đại La năm 931?",
+    "en": "Why did Duong Dinh Nghe retake Dai La in 931?"
+   },
+   "right": {
+    "vi": "Ông kéo quân từ Ái Châu ra, giành lại thành và đánh bại viện binh của Trần Bảo.",
+    "en": "He marched from Ai Chau, retook the citadel and beat the relief force of Tran Bao."
+   },
+   "wrong": [
+    {
+     "vi": "Nam Hán tự nguyện trả lại thành.",
+     "en": "Southern Han gave the citadel back."
+    },
+    {
+     "vi": "Nhà Đường sai quân sang giúp ông.",
+     "en": "The Tang sent troops to help him."
+    }
+   ],
+   "why": {
+    "vi": "Sau chiến thắng, ông tự xưng tiết độ sứ và nối tiếp nền tự chủ.",
+    "en": "After the victory he called himself governor and carried on the self-rule."
+   }
+  },
+  {
+   "id": "w_lehoan981",
+   "sources": [
+    "ep13_lehoan981"
+   ],
+   "label": "disputed",
+   "outcome": "fail",
+   "event": {
+    "vi": "Vì sao quân Tống thua năm 981?",
+    "en": "Why did the Song army lose in 981?"
+   },
+   "right": {
+    "vi": "Theo Sử Tống, Lê Hoàn giả vờ xin hàng để quân Tống chủ quan, rồi đánh bại họ.",
+    "en": "According to the Song history, Le Hoan pretended to surrender so the Song grew careless, then beat them."
+   },
+   "wrong": [
+    {
+     "vi": "Quân Tống không có thuyền nên không vào được.",
+     "en": "The Song had no boats and could not enter."
+    },
+    {
+     "vi": "Nhà Tống bỏ cuộc vì đổi vua ngay lúc đó.",
+     "en": "The Song gave up because the throne changed hands at that moment."
+    }
+   ],
+   "why": {
+    "vi": "Sử Tống chép như vậy. Nơi Hầu Nhân Bảo mất còn tranh luận, nên cách giải thích còn được bàn.",
+    "en": "The Song history says so. Where Hau Nhan Bao died is debated, so the explanation is still discussed."
+   }
+  },
+  {
+   "id": "w_nhunguyet",
+   "sources": [
+    "ep15_lythuongkiet1077"
+   ],
+   "label": "true",
+   "outcome": "fail",
+   "event": {
+    "vi": "Vì sao quân Tống không vượt được sông Như Nguyệt?",
+    "en": "Why could the Song not cross the Nhu Nguyet River?"
+   },
+   "right": {
+    "vi": "Phòng tuyến sông chặn họ, thuyền chiến bị cản, và bệnh tật làm quân hao.",
+    "en": "The river line blocked them, their warships were held up, and disease thinned the troops."
+   },
+   "wrong": [
+    {
+     "vi": "Quân Tống không muốn đánh nên ở lại.",
+     "en": "The Song did not want to fight, so they stayed."
+    },
+    {
+     "vi": "Sông cạn nước vào mùa hè.",
+     "en": "The river dried up in summer."
+    }
+   ],
+   "why": {
+    "vi": "Cuối cùng hai bên giảng hòa. Trận cuối trong sử kết thúc bằng giảng hòa, không phải một cú đánh quyết định.",
+    "en": "In the end both sides made peace. In the records the last stage ended with peace, not one decisive blow."
+   }
+  },
+  {
+   "id": "w_bachdang1288",
+   "sources": [
+    "ep17_bachdang1288"
+   ],
+   "label": "true",
+   "outcome": "fail",
+   "event": {
+    "vi": "Vì sao quân Nguyên thua ở Bạch Đằng năm 1288?",
+    "en": "Why did the Yuan lose at Bach Dang in 1288?"
+   },
+   "right": {
+    "vi": "Họ thiếu lương, phải rút, rồi bị nhử vào bãi cọc lúc triều lên.",
+    "en": "They ran short of food, had to retreat, and were lured onto the stakes at high tide."
+   },
+   "wrong": [
+    {
+     "vi": "Họ rút vì mùa đông đến sớm.",
+     "en": "They left because winter came early."
+    },
+    {
+     "vi": "Họ bị đánh bằng kỵ binh trên bãi cát.",
+     "en": "They were hit by cavalry on the sand."
+    }
+   ],
+   "why": {
+    "vi": "Cùng một kế như năm 938: dùng thủy triều và cọc ngầm.",
+    "en": "The same trick as in 938: the tide and hidden stakes."
+   }
+  },
+  {
+   "id": "w_nhaho1407",
+   "sources": [
+    "ep17b_nhaho1400"
+   ],
+   "label": "disputed",
+   "outcome": "fail",
+   "event": {
+    "vi": "Vì sao nhà Hồ thua quân Minh năm 1407?",
+    "en": "Why did the Ho lose to the Ming in 1407?"
+   },
+   "right": {
+    "vi": "Voi chiến bị hỏa khí bắn, hoảng sợ chạy, và thành Đa Bang mất. Sử gia còn bàn thêm nhiều lý do.",
+    "en": "War elephants were hit by gunfire and fled, and Da Bang fell. Historians debate more reasons."
+   },
+   "wrong": [
+    {
+     "vi": "Nhà Hồ chưa xây thành nào.",
+     "en": "The Ho had built no citadel."
+    },
+    {
+     "vi": "Quân Minh chỉ đến bằng thuyền buồm nhỏ.",
+     "en": "The Ming came only in small sailboats."
+    }
+   ],
+   "why": {
+    "vi": "Đây là một trận cụ thể; còn lý do sâu xa vì sao nhà Hồ thất bại thì các nhà sử học còn tranh luận.",
+    "en": "This is one battle; the deeper reasons the Ho failed are still debated by historians."
+   }
+  },
+  {
+   "id": "w_lamson",
+   "sources": [
+    "ep18_lamson1418"
+   ],
+   "label": "true",
+   "outcome": "success",
+   "event": {
+    "vi": "Vì sao quân Lam Sơn thắng ở Chi Lăng năm 1427?",
+    "en": "Why did the Lam Son army win at Chi Lang in 1427?"
+   },
+   "right": {
+    "vi": "Họ giả thua để nhử kỵ binh Minh vào vùng đất lầy rồi phục kích.",
+    "en": "They pretended to lose to lure Ming cavalry into marshy ground, then ambushed them."
+   },
+   "wrong": [
+    {
+     "vi": "Quân Minh bị lạc đường và tự chết đói.",
+     "en": "The Ming got lost and starved."
+    },
+    {
+     "vi": "Lê Lợi mua chuộc được tướng Liễu Thăng.",
+     "en": "Le Loi bribed General Lieu Thang."
+    }
+   ],
+   "why": {
+    "vi": "Liễu Thăng bị giết ở Chi Lăng, rồi viện binh bị chặn ở Xương Giang.",
+    "en": "Lieu Thang was killed at Chi Lang, then the rest were stopped at Xuong Giang."
+   }
+  },
+  {
+   "id": "w_rachgam",
+   "sources": [
+    "ep20_taysonraygam"
+   ],
+   "label": "true",
+   "outcome": "success",
+   "event": {
+    "vi": "Vì sao Nguyễn Huệ thắng hạm đội Xiêm năm 1785?",
+    "en": "Why did Nguyen Hue beat the Siamese fleet in 1785?"
+   },
+   "right": {
+    "vi": "Ông nhử địch rồi dùng thủy binh và pháo chặn cả đầu lẫn đuôi đoàn thuyền.",
+    "en": "He lured them in, then used river troops and cannon to block both front and rear."
+   },
+   "wrong": [
+    {
+     "vi": "Ông dùng voi chiến đánh trên sông.",
+     "en": "He fought on the river with war elephants."
+    },
+    {
+     "vi": "Nguyễn Ánh đã rút lui trước khi trận bắt đầu.",
+     "en": "Nguyen Anh had pulled out before the battle."
+    }
+   ],
+   "why": {
+    "vi": "Số quân và thương vong còn khác nhau giữa các nguồn.",
+    "en": "Troop and loss numbers differ between sources."
+   }
+  },
+  {
+   "id": "w_dongda",
+   "sources": [
+    "ep21_quangtrung1789"
+   ],
+   "label": "true",
+   "outcome": "success",
+   "event": {
+    "vi": "Vì sao quân Tây Sơn thắng nhanh ở Ngọc Hồi – Đống Đa năm 1789?",
+    "en": "Why did the Tay Son win so fast in 1789?"
+   },
+   "right": {
+    "vi": "Họ hành quân thần tốc rồi đánh liên tiếp từ mùng 3 đến mùng 5 Tết.",
+    "en": "They marched very fast and then struck again and again from the 3rd to the 5th day of Tet."
+   },
+   "wrong": [
+    {
+     "vi": "Họ chờ quân Thanh tự rút lui.",
+     "en": "They waited for the Qing to withdraw."
+    },
+    {
+     "vi": "Họ đi thuyền theo sông Hồng suốt đường.",
+     "en": "They went by boat on the Red River the whole way."
+    }
+   ],
+   "why": {
+    "vi": "Cuộc hành quân nhanh là chặng cuối, sau hơn một tháng chuẩn bị.",
+    "en": "The fast march was the last leg, after more than a month of preparation."
+   }
+  },
+  {
+   "id": "w_dbp",
+   "sources": [
+    "ep25_dienbienphu1954"
+   ],
+   "label": "true",
+   "outcome": "success",
+   "event": {
+    "vi": "Vì sao ta thắng ở Điện Biên Phủ năm 1954?",
+    "en": "Why did we win at Dien Bien Phu in 1954?"
+   },
+   "right": {
+    "vi": "Ta đổi sang đánh chắc, tiến chắc, và dân công chuyển lương thực, đạn dược ra mặt trận.",
+    "en": "We changed to strike surely and advance surely, and porters carried food and ammunition to the front."
+   },
+   "wrong": [
+    {
+     "vi": "Ta giữ nguyên kế đánh nhanh thắng nhanh.",
+     "en": "We kept the plan to win fast and quick."
+    },
+    {
+     "vi": "Quân Pháp tự rút khỏi cứ điểm.",
+     "en": "The French left their strongholds by themselves."
+    }
+   ],
+   "why": {
+    "vi": "Quyết định đổi cách đánh là then chốt của chiến thắng.",
+    "en": "Changing the way of fighting was the key to victory."
+   }
+  },
+  {
+   "id": "w_doimoi",
+   "sources": [
+    "ep26b_1976_1989",
+    "ep27_doimoi1986"
+   ],
+   "label": "true",
+   "outcome": "success",
+   "event": {
+    "vi": "Vì sao Việt Nam có đủ gạo và xuất khẩu năm 1989?",
+    "en": "Why could Viet Nam export rice in 1989?"
+   },
+   "right": {
+    "vi": "Đổi Mới cho kinh tế nhiều thành phần, và Nghị quyết 10 mở đường cho nông nghiệp.",
+    "en": "Doi Moi allowed many kinds of businesses, and Resolution 10 opened the way for farming."
+   },
+   "wrong": [
+    {
+     "vi": "Trở lại phân phối bằng tem phiếu cho mọi người.",
+     "en": "A return to coupons for everyone."
+    },
+    {
+     "vi": "Ngừng buôn bán với mọi nước khác.",
+     "en": "Stopping trade with every other country."
+    }
+   ],
+   "why": {
+    "vi": "Trước đó, nhiều thử nghiệm của người dân như khoán 100 đã chuẩn bị cho Đổi Mới.",
+    "en": "Before that, many local experiments such as Contract 100 had prepared for Doi Moi."
+   }
+  }
+ ]
+}

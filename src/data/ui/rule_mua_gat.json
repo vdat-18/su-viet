@@ -1,0 +1,26 @@
+{
+ "muagat_intro": {
+  "vi": "Ba thửa lúa chín bên làng. Thú dữ giẫm vào thửa nào, lúa ở đó hao dần. Em đứng trong thửa ruộng để đuổi thú và giữ mùa gặt. (Cuộc tấn công này là trò chơi, không phải lịch sử.)",
+  "en": "Three ripe rice plots lie beside the village. Where beasts trample a plot, its rice slowly dwindles. Stand in a plot to drive them off and save the harvest. (This raid is a game idea, not history.)"
+ },
+ "muagat_fact0": {
+  "vi": "Sử thật: người Đông Sơn sống chủ yếu nhờ trồng lúa nước, dùng cả lưỡi cày, lưỡi liềm bằng đồng.",
+  "en": "History: Dong Son people lived mainly by wet-rice farming, using bronze ploughshares and sickles."
+ },
+ "muagat_fact1": {
+  "vi": "Sử thật: họ còn nuôi trâu, bò, lợn, gà và đánh cá. Nhiều trống đồng có hình người giã gạo.",
+  "en": "History: they also kept buffalo, cattle, pigs and chickens, and fished. Some bronze drums show people pounding rice."
+ },
+ "muagat_fact2": {
+  "vi": "Sử thật: nghề đúc đồng và nghề lúa nước là nền tảng của đời sống Đông Sơn.",
+  "en": "History: bronze casting and rice farming were the base of Dong Son life."
+ },
+ "muagat_lost": {
+  "vi": "Một thửa lúa đã bị phá hết! Giữ các thửa còn lại.",
+  "en": "A rice plot is ruined! Protect the others."
+ },
+ "muagat_hud": {
+  "vi": "Lúa: %s",
+  "en": "Rice: %s"
+ }
+}

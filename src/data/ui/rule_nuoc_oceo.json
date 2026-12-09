@@ -1,0 +1,34 @@
+{
+ "nuocoe_intro": {
+  "vi": "Óc Eo nằm ở vùng đất thấp nhiều nước. Khi nước dâng, kẻ địch lội chậm; đứng trong sân nhà sàn em được che chắn và hồi sức. (Mùa nước nổi trong màn chơi là luật chơi, không phải lịch sử.)",
+  "en": "Oc Eo lay in low, watery land. When the water rises, raiders wade slowly; standing in a stilt-house yard you are sheltered and recover. (The flood cycle in the level is a game rule, not history.)"
+ },
+ "nuocoe_fact0": {
+  "vi": "Nước dâng! Sử thật: người Óc Eo ở nhà sàn dựng trên cột gỗ, hợp với vùng đất thấp ngập nước.",
+  "en": "The water rises! History: people at Oc Eo lived in stilt houses on wooden posts, which suit low flooded land."
+ },
+ "nuocoe_fact1": {
+  "vi": "Nước dâng! Sử thật: ảnh chụp từ trên cao cho thấy dấu vết nhiều kênh cổ quanh Óc Eo, dùng để đi lại và dẫn, thoát nước.",
+  "en": "The water rises! History: aerial photographs show traces of many ancient canals around Oc Eo, used for travel and for bringing in and draining water."
+ },
+ "nuocoe_fact2": {
+  "vi": "Nước dâng! Sử thật: nhờ nhà sàn và kênh, người xưa sống được ở vùng đất thấp.",
+  "en": "The water rises! History: thanks to stilt houses and canals, people could live on the low land."
+ },
+ "nuocoe_flood": {
+  "vi": "Nước lại dâng! Về sân nhà sàn.",
+  "en": "The water rises again! Head for a stilt-house yard."
+ },
+ "nuocoe_dry": {
+  "vi": "Nước rút, mọi người đi lại bình thường.",
+  "en": "The water falls and everyone moves normally."
+ },
+ "nuocoe_hud_flood": {
+  "vi": "Nước dâng: địch lội chậm (%d s)",
+  "en": "Flood: raiders wade slowly (%d s)"
+ },
+ "nuocoe_hud_dry": {
+  "vi": "Mùa khô: nước dâng sau %d s",
+  "en": "Dry spell: water rises in %d s"
+ }
+}

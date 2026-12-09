@@ -1,0 +1,46 @@
+{
+ "d4_intro": {
+  "vi": "Đường số 4 nối Cao Bằng với Lạng Sơn. Năm 1950, các cột quân Pháp đi trên đường này đã bị chặn lại nhiều chỗ. Em hãy đứng ở chốt một lúc để chặn đường: địch gần chốt sẽ đi chậm và bị thương. (Số chốt và số liệu là luật chơi, không phải bản đồ thật.)",
+  "en": "Route 4 linked Cao Bang with Lang Son. In 1950 French columns moving along this road were stopped in several places. Stand at a post for a moment to block the road: enemies near the post move slowly and are wounded. (The number of posts and the numbers are game rules, not a real map.)"
+ },
+ "d4_block": {
+  "vi": "Chốt chặn đã dựng. Chặn đường ở hai nơi cùng lúc sẽ làm địch khó đi hơn.",
+  "en": "The roadblock is up. Blocking the road in two places at once makes it harder for the enemy to advance."
+ },
+ "d4_expired": {
+  "vi": "Chốt chặn hết tác dụng. Hãy dựng lại.",
+  "en": "The roadblock has worn off. Set it up again."
+ },
+ "d4_boss": {
+  "vi": "Cứ điểm Đông Khê hiện ra. Trận này là bản đơn giản hóa, không phải trận đánh thật.",
+  "en": "The Dong Khe strongpoint appears. This battle is a simplified version, not the real battle."
+ },
+ "d4_name_w": {
+  "vi": "Chốt phía Cao Bằng",
+  "en": "Post toward Cao Bang"
+ },
+ "d4_name_e": {
+  "vi": "Chốt phía Thất Khê",
+  "en": "Post toward That Khe"
+ },
+ "d4_hud_title": {
+  "vi": "Chặn đường số 4 (đứng ở chốt để dựng)",
+  "en": "Block Route 4 (stand at a post to set it up)"
+ },
+ "d4_hud_post": {
+  "vi": "%s: %s",
+  "en": "%s: %s"
+ },
+ "d4_state_idle": {
+  "vi": "chưa chặn",
+  "en": "not blocked"
+ },
+ "d4_state_on": {
+  "vi": "đang chặn, còn %d giây",
+  "en": "blocked, %d s left"
+ },
+ "d4_cap": {
+  "vi": "đang dựng...",
+  "en": "setting up..."
+ }
+}

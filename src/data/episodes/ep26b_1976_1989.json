@@ -30,7 +30,7 @@
   "terrain": "land",
   "objective": "defend",
   "modifier": "none",
-  "rule": "none",
+  "rule": "khoan_ruong",
   "faction_color": "#9a7b2e",
   "waves": [
    {
@@ -113,8 +113,8 @@
    "art": "ep26b_1976_1989_b5",
    "who": "ong_su",
    "text": {
-    "vi": "Hòa bình chưa trọn vẹn. Từ năm 1977, các làng biên giới Tây Nam nhiều lần bị tấn công từ phía chính quyền Khmer Đỏ ở Campuchia. Chính quyền này đã gây ra tội ác diệt chủng với chính người dân Campuchia.",
-    "en": "Peace was not yet complete. From 1977 villages on the southwest border were attacked several times by the Khmer Rouge government of Cambodia. That government had committed genocide against its own people."
+    "vi": "Hòa bình chưa trọn vẹn. Từ năm 1977, các làng biên giới Tây Nam nhiều lần bị tấn công từ phía quân của chính quyền Khmer Đỏ ở Campuchia. Chính quyền này đã gây ra tội ác diệt chủng với chính người dân Campuchia.",
+    "en": "Peace was not yet complete. From 1977 villages on the southwest border were attacked several times by forces of the Khmer Rouge government of Cambodia. That government had committed genocide against its own people."
    },
    "unlock": [
     "c26b_campuchia"
@@ -124,16 +124,16 @@
    "art": "ep26b_1976_1989_b6",
    "who": "ong_su",
    "text": {
-    "vi": "Cuối năm 1978 đầu năm 1979, lực lượng Campuchia cùng quân tình nguyện Việt Nam đưa chế độ Khmer Đỏ ra khỏi quyền lực, giúp người dân Campuchia thoát họa diệt chủng. Nhiều nước lúc đó đánh giá sự việc này rất khác nhau.",
-    "en": "In late 1978 and early 1979, Cambodian forces and Vietnamese volunteer troops ended Khmer Rouge rule, freeing the Cambodian people from genocide. Many countries judged these events very differently at the time."
+    "vi": "Cuối năm 1978, quân Việt Nam cùng lực lượng Campuchia chống Khmer Đỏ tiến vào Campuchia, và ngày 7/1/1979 họ vào Phnom Penh, chấm dứt chế độ này. Quân Việt Nam ở lại đến năm 1989. Việt Nam gọi đó là giúp nhân dân Campuchia; nhiều nước khác gọi là xâm lược, và các nước đánh giá rất khác nhau.",
+    "en": "In late 1978 Vietnamese troops, together with Cambodian forces opposed to the Khmer Rouge, advanced into Cambodia, and on 7 January 1979 they entered Phnom Penh and ended that regime. Vietnamese troops stayed until 1989. Viet Nam called it helping the Cambodian people; many other countries called it an invasion, and countries judged it very differently."
    }
   },
   {
    "art": "ep26b_1976_1989_b7",
    "who": "ong_su",
    "text": {
-    "vi": "Ngày 17/2/1979, xung đột nổ ra ở biên giới phía Bắc. Cuộc chiến kéo dài khoảng một tháng, nhưng căng thẳng ở biên giới còn nhiều năm. Hai nước có cách gọi và đánh giá khác nhau; ở đây ta chỉ nhớ hậu quả đau thương cho người dân biên giới và mong hòa bình.",
-    "en": "On 17 February 1979 fighting broke out on the northern border. The war lasted about a month, but tension on the border continued for years. The two countries call and judge it differently; here we remember the suffering of border families and hope for peace."
+    "vi": "Ngày 17/2/1979, Trung Quốc đưa quân vào biên giới phía Bắc của Việt Nam. Cuộc chiến kéo dài khoảng một tháng, nhưng căng thẳng ở biên giới còn nhiều năm. Hai nước có cách gọi và đánh giá khác nhau; ở đây ta chỉ nhớ hậu quả đau thương cho người dân biên giới và mong hòa bình.",
+    "en": "On 17 February 1979 China sent troops across Viet Nam's northern border. The war lasted about a month, but tension on the border continued for years. The two countries call and judge it differently; here we remember the suffering of border families and hope for peace."
    },
    "unlock": [
     "c26b_north"
@@ -143,8 +143,8 @@
    "art": "ep26b_1976_1989_b8",
    "who": "ong_su",
    "text": {
-    "vi": "Trong lúc khó khăn, nhiều người rời quê hương bằng thuyền nhỏ ra biển để tìm cuộc sống mới. Biển rất nguy hiểm, và nhiều gia đình đã chịu mất mát. Mỗi người ra đi có hoàn cảnh riêng.",
-    "en": "In these hard times many people left their homeland in small boats to seek a new life. The sea was very dangerous, and many families suffered losses. Each person who left had their own reasons."
+    "vi": "Trong lúc khó khăn, nhiều người rời quê hương bằng thuyền nhỏ ra biển để tìm cuộc sống mới. Biển rất nguy hiểm, và nhiều gia đình đã chịu mất mát. Mỗi người ra đi có hoàn cảnh riêng: đời sống khó khăn, chiến tranh, hoặc lo sợ vì thay đổi chính trị sau 1975.",
+    "en": "In these hard times many people left their homeland in small boats to seek a new life. The sea was very dangerous, and many families suffered losses. Each person who left had their own reasons: hard living conditions, war, or fear because of the political changes after 1975."
    },
    "unlock": [
     "c26b_boat"
@@ -202,8 +202,8 @@
    "art": "ep26b_1976_1989_b13",
    "who": "ong_su",
    "text": {
-    "vi": "Năm 1989, nước ta xuất khẩu hơn một triệu tấn gạo. Cũng trong năm đó, quân tình nguyện Việt Nam hoàn thành việc rút khỏi Campuchia.",
-    "en": "In 1989 Viet Nam exported more than a million tonnes of rice. In the same year Vietnamese volunteer troops completed their withdrawal from Cambodia."
+    "vi": "Năm 1989, nhiều nguồn ghi nước ta xuất khẩu hơn một triệu tấn gạo. Cũng trong năm đó, Việt Nam tuyên bố hoàn thành việc rút quân khỏi Campuchia.",
+    "en": "In 1989 many sources record that Viet Nam exported more than a million tonnes of rice. In the same year Viet Nam announced it had completed the withdrawal of its troops from Cambodia."
    },
    "unlock": [
     "c26b_withdraw"
@@ -227,12 +227,12 @@
    "en": "On 2 July 1976 the country took the name Socialist Republic of Viet Nam. The subsidy period was a time of shortage, with goods shared by coupons."
   },
   {
-   "vi": "Nước ta chịu cấm vận, và có xung đột ở biên giới Tây Nam (1977–1979) và biên giới phía Bắc (1979).",
-   "en": "The country faced an embargo and fighting on the southwest border (1977-1979) and the northern border (1979)."
+   "vi": "Nước ta chịu cấm vận, và có xung đột ở biên giới Tây Nam (1977–1979) và biên giới phía Bắc với Trung Quốc (1979).",
+   "en": "Viet Nam faced an embargo, and there was conflict on the southwest border (1977-1979) and on the northern border with China (1979)."
   },
   {
-   "vi": "Quân tình nguyện Việt Nam giúp nhân dân Campuchia thoát họa diệt chủng và rút hết quân năm 1989.",
-   "en": "Vietnamese volunteer troops helped the Cambodian people escape genocide and had withdrawn completely by 1989."
+   "vi": "Quân Việt Nam vào Campuchia cuối 1978 và chấm dứt chế độ Khmer Đỏ (7/1/1979); các nước đánh giá khác nhau. Việt Nam rút hết quân năm 1989.",
+   "en": "Vietnamese troops entered Cambodia in late 1978 and ended the Khmer Rouge regime (7 January 1979); countries judged it differently. Viet Nam completed its withdrawal in 1989."
   },
   {
    "vi": "Khoán 100 (1981), khoán 10 (1988) và nhiều thử nghiệm của người dân đã chuẩn bị cho Đổi Mới (12/1986).",
@@ -352,10 +352,10 @@
     "en": "The subsidy period"
    },
    "body": {
-    "vi": "Trong thời bao cấp, nhà nước quản lý và phân phối nhiều hàng hóa như gạo, vải, đường, thịt theo định lượng, bằng tem phiếu và sổ gạo. Hàng thiếu, giá chợ cao, nhiều gia đình ăn độn khoai, sắn. Cách làm này đã có ở miền Bắc từ trước và được mở rộng cả nước sau 1975.",
-    "en": "In the subsidy period the state ran and shared out many goods such as rice, cloth, sugar and meat in fixed amounts, using coupons and rice books. Goods were short, market prices were high, and many families stretched rice with sweet potato and cassava. This system existed in the North earlier and was extended nationwide after 1975."
+    "vi": "Trong thời bao cấp, nhà nước quản lý và phân phối nhiều hàng hóa như gạo, vải, đường, thịt theo định lượng, bằng tem phiếu và sổ gạo. Hàng thiếu, giá chợ cao, nhiều gia đình ăn độn khoai, sắn. Giữa thập niên 1980 giá cả tăng rất nhanh (vài trăm phần trăm một năm theo nhiều ước tính) và cải cách giá – lương – tiền năm 1985 không kiềm chế được. Cách làm bao cấp đã có ở miền Bắc từ trước và được mở rộng cả nước sau 1975.",
+    "en": "In the subsidy period the state ran and shared out many goods such as rice, cloth, sugar and meat in fixed amounts, using coupons and rice books. Goods were short, market prices were high, and many families stretched rice with sweet potato and cassava. In the mid-1980s prices rose very fast (several hundred percent a year by many estimates) and the 1985 price-wage-money reform failed to bring them under control. The subsidy system existed in the North earlier and was extended nationwide after 1975."
    },
-   "source": "Wikipedia vi: Bao cấp; Wikipedia en: Bao cap; nvsk.vnanet.vn (Đổi mới 1986-1995)",
+   "source": "Wikipedia vi: Bao cấp; Wikipedia en: Bao cap; nvsk.vnanet.vn (Đổi mới 1986-1995); ERIA: Transition to Social Oriented Market Economy; Wikipedia en: Đổi Mới",
    "vocab": [
     {
      "en": "coupon",
@@ -398,8 +398,8 @@
     "en": "The southwest border and Cambodia"
    },
    "body": {
-    "vi": "Từ 1977, quân Khmer Đỏ (chính quyền Pol Pot) nhiều lần tấn công các làng biên giới Tây Nam của Việt Nam. Chế độ này cũng bị cho là gây tội ác diệt chủng với chính người dân Campuchia, ước tính hàng triệu người đã chết. Ngày 7/1/1979, lực lượng Campuchia cùng quân tình nguyện Việt Nam vào Phnom Penh, chấm dứt chế độ đó. Nhiều nước lúc ấy đánh giá sự kiện này khác nhau.",
-    "en": "From 1977 the Khmer Rouge (the Pol Pot government) attacked Vietnamese border villages in the southwest several times. That regime also committed genocide against its own Cambodian people, with estimates of millions of deaths. On 7 January 1979 Cambodian forces and Vietnamese volunteer troops entered Phnom Penh and ended that regime. Many countries judged these events differently at the time."
+    "vi": "Từ 1977, quân Khmer Đỏ (chính quyền Pol Pot) nhiều lần tấn công các làng biên giới Tây Nam của Việt Nam. Chế độ này cũng gây ra tội ác diệt chủng với chính người dân Campuchia, ước tính hàng triệu người đã chết. Cuối tháng 12/1978, quân Việt Nam cùng lực lượng Campuchia chống Pol Pot tiến vào Campuchia, và ngày 7/1/1979 họ vào Phnom Penh, chấm dứt chế độ đó; sau đó quân Việt Nam còn ở lại 10 năm. Việt Nam nói đó là giúp nhân dân Campuchia thoát họa diệt chủng. Nhiều nước, trong đó có Trung Quốc, Hoa Kỳ và các nước ASEAN, phản đối và gọi đó là cuộc xâm lược. Hai cách nhìn này còn tồn tại đến nay.",
+    "en": "From 1977 Khmer Rouge forces (the Pol Pot government) attacked Vietnamese border villages in the southwest several times. That regime also committed genocide against its own Cambodian people, with estimates of millions of deaths. In late December 1978 Vietnamese troops, together with Cambodian forces opposed to Pol Pot, advanced into Cambodia, and on 7 January 1979 they entered Phnom Penh and ended that regime; Vietnamese troops then stayed for ten years. Viet Nam said it was helping the Cambodian people escape genocide. Many countries, including China, the United States and the ASEAN states, objected and called it an invasion. Both views still exist today."
    },
    "source": "Wikipedia vi: Chiến tranh biên giới Tây Nam; Wikipedia en: Cambodian-Vietnamese War; Wikipedia en: Cambodian genocide",
    "vocab": [
@@ -421,8 +421,8 @@
     "en": "The northern border, 1979"
    },
    "body": {
-    "vi": "Ngày 17/2/1979, quân Trung Quốc tiến vào các tỉnh biên giới phía Bắc của Việt Nam. Cuộc chiến kéo dài đến giữa tháng 3/1979. Sau đó, căng thẳng ở biên giới còn nhiều năm. Quan hệ hai nước được bình thường hóa năm 1991. Hai bên có cách gọi và đánh giá khác nhau về cuộc chiến này.",
-    "en": "On 17 February 1979 Chinese forces entered Viet Nam's northern border provinces. The fighting lasted until mid-March 1979. Tension along the border continued for years afterwards. Relations between the two countries were normalised in 1991. The two sides call and judge this war differently."
+    "vi": "Ngày 17/2/1979, quân Trung Quốc tiến vào các tỉnh biên giới phía Bắc của Việt Nam. Cuộc chiến kéo dài đến giữa tháng 3/1979, khi Trung Quốc rút quân. Sau đó, căng thẳng và các cuộc đụng độ ở biên giới còn nhiều năm. Quan hệ hai nước được bình thường hóa năm 1991. Hai bên có cách gọi và đánh giá khác nhau về cuộc chiến này, và cả hai phía đều có thương vong lớn.",
+    "en": "On 17 February 1979 Chinese forces entered Viet Nam's northern border provinces. The fighting lasted until mid-March 1979, when China withdrew its troops. Tension and clashes along the border continued for years afterwards. Relations between the two countries were normalised in 1991. The two sides call and judge this war differently, and both suffered heavy losses."
    },
    "source": "Wikipedia vi: Chiến tranh biên giới Việt–Trung 1979; Wikipedia en: Sino-Vietnamese War",
    "vocab": [
@@ -444,10 +444,10 @@
     "en": "People who left by sea"
    },
    "body": {
-    "vi": "Từ cuối thập niên 1970, hàng trăm nghìn người rời Việt Nam bằng thuyền nhỏ, thường gọi là \"thuyền nhân\". Họ ra đi vì nhiều lý do, như đời sống khó khăn, hậu quả chiến tranh và thay đổi xã hội. Hành trình trên biển rất nguy hiểm. Năm 1989 một hội nghị quốc tế ở Geneva đưa ra Kế hoạch hành động toàn diện để giải quyết vấn đề này.",
-    "en": "From the late 1970s hundreds of thousands of people left Viet Nam in small boats, often called boat people. They left for many reasons, such as hard living conditions, the effects of war and social change. The sea voyage was very dangerous. In 1989 an international conference in Geneva adopted the Comprehensive Plan of Action to deal with the issue."
+    "vi": "Từ cuối thập niên 1970, hàng trăm nghìn người (nhiều ước tính nói hơn 800.000) rời Việt Nam bằng thuyền nhỏ, thường gọi là thuyền nhân. Họ ra đi vì nhiều lý do, như đời sống khó khăn, hậu quả chiến tranh, và thay đổi chính trị sau 1975: nhiều người từng làm việc cho chính quyền cũ ở miền Nam phải đi học tập cải tạo, và nhiều người Việt gốc Hoa bị mất tài sản hoặc lo sợ. Hành trình trên biển rất nguy hiểm. Năm 1989 một hội nghị quốc tế ở Geneva đưa ra Kế hoạch hành động toàn diện để giải quyết vấn đề này.",
+    "en": "From the late 1970s hundreds of thousands of people (many estimates say over 800,000) left Viet Nam in small boats, often called boat people. They left for many reasons, such as hard living conditions, the effects of war and political change after 1975: many who had worked for the former government in the South were sent to re-education, and many Vietnamese of Chinese origin lost property or feared for their safety. The sea voyage was very dangerous. In 1989 an international conference in Geneva adopted the Comprehensive Plan of Action to deal with the issue."
    },
-   "source": "Wikipedia en: Vietnamese boat people; Wikipedia vi: Thuyền nhân Việt Nam; UNHCR",
+   "source": "Wikipedia en: Vietnamese boat people; Wikipedia vi: Thuyền nhân Việt Nam; UNHCR; Wikipedia en: Comprehensive Plan of Action",
    "vocab": [
     {
      "en": "boat people",
@@ -536,8 +536,8 @@
     "en": "Khoan 10 (1988)"
    },
    "body": {
-    "vi": "Ngày 5/4/1988, Bộ Chính trị ra Nghị quyết 10, gọi là khoán 10. Hộ nông dân được coi là đơn vị sản xuất tự chủ và được nhận ruộng để canh tác ổn định. Nhờ vậy năng suất tăng, và năm 1989 nước ta xuất khẩu hơn một triệu tấn gạo.",
-    "en": "On 5 April 1988 the Politburo issued Resolution 10, called khoan 10. The farm household was treated as an independent unit of production and received land to farm steadily. Productivity rose, and in 1989 Viet Nam exported more than a million tonnes of rice."
+    "vi": "Ngày 5/4/1988, Bộ Chính trị ra Nghị quyết 10, gọi là khoán 10. Hộ nông dân được coi là đơn vị sản xuất tự chủ và được nhận ruộng để canh tác ổn định. Nhờ vậy, cùng với các thay đổi khác, năng suất tăng, và nhiều nguồn ghi năm 1989 nước ta xuất khẩu hơn một triệu tấn gạo.",
+    "en": "On 5 April 1988 the Politburo issued Resolution 10, called khoan 10. The farm household was treated as an independent unit of production and received land to farm steadily. Together with other changes this raised productivity, and many sources record that in 1989 Viet Nam exported more than a million tonnes of rice."
    },
    "source": "Wikipedia vi: Khoán 10; Wikipedia en: Đổi Mới; nvsk.vnanet.vn (Đổi mới 1986-1995)",
    "vocab": [
@@ -631,12 +631,12 @@
    },
    "choices": [
     {
-     "vi": "Cộng hòa xã hội chủ nghĩa Việt Nam",
-     "en": "Socialist Republic of Viet Nam"
-    },
-    {
      "vi": "Đại Cồ Việt",
      "en": "Dai Co Viet"
+    },
+    {
+     "vi": "Cộng hòa xã hội chủ nghĩa Việt Nam",
+     "en": "Socialist Republic of Viet Nam"
     },
     {
      "vi": "Đại Nam",
@@ -647,7 +647,7 @@
      "en": "Van Xuan"
     }
    ],
-   "answer": 0,
+   "answer": 1,
    "explain": {
     "vi": "Quốc hội thống nhất đặt tên này, thủ đô là Hà Nội.",
     "en": "The unified National Assembly chose this name, with Hanoi as capital."
@@ -693,10 +693,6 @@
    },
    "choices": [
     {
-     "vi": "1994",
-     "en": "1994"
-    },
-    {
      "vi": "1976",
      "en": "1976"
     },
@@ -707,9 +703,13 @@
     {
      "vi": "1954",
      "en": "1954"
+    },
+    {
+     "vi": "1994",
+     "en": "1994"
     }
    ],
-   "answer": 0,
+   "answer": 3,
    "explain": {
     "vi": "Hai nước lập quan hệ ngoại giao năm 1995.",
     "en": "The two countries set up diplomatic relations in 1995."
@@ -724,10 +724,6 @@
    },
    "choices": [
     {
-     "vi": "1979",
-     "en": "1979"
-    },
-    {
      "vi": "1954",
      "en": "1954"
     },
@@ -736,11 +732,15 @@
      "en": "1986"
     },
     {
+     "vi": "1979",
+     "en": "1979"
+    },
+    {
      "vi": "2000",
      "en": "2000"
     }
    ],
-   "answer": 0,
+   "answer": 2,
    "explain": {
     "vi": "Cuộc chiến bắt đầu ngày 17/2/1979 và kéo dài khoảng một tháng.",
     "en": "It began on 17 February 1979 and lasted about a month."
@@ -750,17 +750,17 @@
    "id": "q26b_05",
    "topic": "ep26b_1976_1989",
    "q": {
-    "vi": "Theo bài học, quân tình nguyện Việt Nam đã làm gì ở Campuchia?",
-    "en": "According to the lesson, what did Vietnamese volunteer troops do in Cambodia?"
+    "vi": "Năm 1979, điều gì xảy ra ở Campuchia với sự tham gia của quân Việt Nam?",
+    "en": "What happened in Cambodia in 1979 with the involvement of Vietnamese troops?"
    },
    "choices": [
     {
-     "vi": "Cùng lực lượng Campuchia chấm dứt chế độ diệt chủng Khmer Đỏ",
-     "en": "Joined Cambodian forces in ending the genocidal Khmer Rouge regime"
-    },
-    {
      "vi": "Xây thành Hoa Lư",
      "en": "Built the Hoa Lu citadel"
+    },
+    {
+     "vi": "Chế độ Khmer Đỏ bị chấm dứt",
+     "en": "The Khmer Rouge regime was ended"
     },
     {
      "vi": "Mở trường đại học đầu tiên",
@@ -771,10 +771,10 @@
      "en": "Searched for a route to India"
     }
    ],
-   "answer": 0,
+   "answer": 1,
    "explain": {
-    "vi": "Nhiều nước lúc đó đánh giá sự việc này khác nhau.",
-    "en": "Many countries judged these events differently at the time."
+    "vi": "Quân Việt Nam ở lại đến năm 1989. Nhiều nước đánh giá sự kiện này khác nhau.",
+    "en": "Vietnamese troops stayed until 1989. Countries judged these events differently."
    }
   },
   {
@@ -817,10 +817,6 @@
    },
    "choices": [
     {
-     "vi": "1981",
-     "en": "1981"
-    },
-    {
      "vi": "1945",
      "en": "1945"
     },
@@ -831,9 +827,13 @@
     {
      "vi": "1930",
      "en": "1930"
+    },
+    {
+     "vi": "1981",
+     "en": "1981"
     }
    ],
-   "answer": 0,
+   "answer": 3,
    "explain": {
     "vi": "Chỉ thị ra ngày 13/1/1981.",
     "en": "The directive was issued on 13 January 1981."
@@ -848,10 +848,6 @@
    },
    "choices": [
     {
-     "vi": "Làm nhiều thì được hưởng nhiều nên chăm ruộng hăng hơn",
-     "en": "The more they grew the more they kept, so they worked harder"
-    },
-    {
      "vi": "Không phải trồng lúa nữa",
      "en": "They no longer had to grow rice"
     },
@@ -860,11 +856,15 @@
      "en": "They could grow only one plant"
     },
     {
+     "vi": "Làm nhiều thì được hưởng nhiều nên chăm ruộng hăng hơn",
+     "en": "The more they grew the more they kept, so they worked harder"
+    },
+    {
      "vi": "Phải nộp hết thóc cho thuyền buôn",
      "en": "They had to give all rice to merchant ships"
     }
    ],
-   "answer": 0,
+   "answer": 2,
    "explain": {
     "vi": "Phần vượt khoán thuộc về người nông dân.",
     "en": "Output beyond the quota stayed with the farmers."
@@ -879,12 +879,12 @@
    },
    "choices": [
     {
-     "vi": "Tháng 12/1986",
-     "en": "December 1986"
-    },
-    {
      "vi": "Tháng 9/1945",
      "en": "September 1945"
+    },
+    {
+     "vi": "Tháng 12/1986",
+     "en": "December 1986"
     },
     {
      "vi": "Tháng 5/1954",
@@ -895,7 +895,7 @@
      "en": "April 1930"
     }
    ],
-   "answer": 0,
+   "answer": 1,
    "explain": {
     "vi": "Bài kế tiếp sẽ kể về Đổi Mới.",
     "en": "The next episode tells of Doi Moi."
@@ -941,10 +941,6 @@
    },
    "choices": [
     {
-     "vi": "Hà, cô bé làng quê",
-     "en": "Ha, a village child"
-    },
-    {
      "vi": "Ông Hồ Chí Minh",
      "en": "Ho Chi Minh"
     },
@@ -955,9 +951,13 @@
     {
      "vi": "Trần Hưng Đạo",
      "en": "Tran Hung Dao"
+    },
+    {
+     "vi": "Hà, cô bé làng quê",
+     "en": "Ha, a village child"
     }
    ],
-   "answer": 0,
+   "answer": 3,
    "explain": {
     "vi": "Hà do trò chơi tạo ra để kể chuyện mùa gặt.",
     "en": "Ha was created by the game to tell a harvest story."

@@ -4,6 +4,7 @@ const QuizPanel := preload("res://src/ui/quiz_panel.gd")
 const Playtime := preload("res://src/core/playtime.gd")
 const Transfer := preload("res://src/core/transfer.gd")
 const Access := preload("res://src/core/access.gd")
+const Keymap := preload("res://src/core/keymap.gd")
 
 var args: Dictionary = {}
 
@@ -45,6 +46,7 @@ func _ready() -> void:
 	vb.add_child(_check(Loc.t("set_assist"), "assist"))
 	vb.add_child(_check(Loc.t("set_auto_attack"), "auto_attack"))
 	vb.add_child(_check(Loc.t("set_touch"), "touch"))
+	vb.add_child(UI.button(Keymap.text("km_menu"), func(): Fx.goto("keymap", {"back": "settings"}), Vector2(260, 56)))
 	vb = _section(col, "set_sec_fx")
 	vb.add_child(_check(Loc.t("set_shake"), "shake"))
 	# low-effects mode: fewer particles, no shake, no ambience (files read it: see docs; strings in transfer.json)

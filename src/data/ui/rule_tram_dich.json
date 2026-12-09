@@ -1,0 +1,26 @@
+{
+ "tdi_intro": {
+  "vi": "Dọc đường quan lộ Bắc – Nam có các trạm dịch chuyển công văn bằng ngựa hoặc người chạy. Em hãy đứng ở trạm một lúc để mở trạm: trạm mở sẽ gọi thêm người giúp và hồi sức cho em. (Số trạm và vị trí là luật chơi, không phải lịch sử.)",
+  "en": "Along the north-south official road there were post stations that carried state papers by horse or by runner. Stand at a station for a moment to open it: an open station sends a helper and restores your strength. (The number and place of stations are game rules, not history.)"
+ },
+ "tdi_lesson": {
+  "vi": "Trạm dịch đã mở. Công văn được chuyển từ trạm này sang trạm khác, như một chuỗi tiếp sức.",
+  "en": "The post station is open. Papers passed from one station to the next, like a relay."
+ },
+ "tdi_all": {
+  "vi": "Cả ba trạm đã thông. Một chuỗi trạm dịch giúp công văn đi từ Bắc vào Nam nhanh hơn.",
+  "en": "All three stations are open. A chain of post stations helped papers travel from north to south faster."
+ },
+ "tdi_boss": {
+  "vi": "Tên đầu lĩnh cướp đường (nhân vật hư cấu) xuất hiện. Hạ hắn để thông đường!",
+  "en": "The bandit chief (a fictional character) appears. Beat him to clear the road!"
+ },
+ "tdi_name": {
+  "vi": "Trạm dịch",
+  "en": "Post station"
+ },
+ "tdi_hud": {
+  "vi": "Trạm dịch đã mở: %d/%d (đứng ở trạm để mở)",
+  "en": "Post stations open: %d/%d (stand at one to open it)"
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "cangbuon_intro": {
+  "vi": "Bờ biển Champa nằm trên đường buôn bán đường biển. Khi có thuyền buôn cập bến, hãy đứng ở bến cho tới khi vòng đầy để nhận hàng: em được hồi sức và thêm một lính giữ cảng. (Số thuyền và thời gian là luật chơi, không phải lịch sử.)",
+  "en": "The Champa coast lay on the sea trade route. When a merchant ship docks, stand at the quay until the ring fills to receive its cargo: you recover strength and gain a harbour guard. (The ships and timings are game rules, not history.)"
+ },
+ "cangbuon_ship": {
+  "vi": "Có thuyền buôn cập bến! Ra bến nhận hàng.",
+  "en": "A merchant ship has docked! Go to the quay for its cargo."
+ },
+ "cangbuon_left": {
+  "vi": "Thuyền buôn đã rời bến vì chờ quá lâu.",
+  "en": "A merchant ship sailed off after waiting too long."
+ },
+ "cangbuon_g0": {
+  "vi": "Trầm hương!",
+  "en": "Agarwood!"
+ },
+ "cangbuon_g1": {
+  "vi": "Ngà voi!",
+  "en": "Ivory!"
+ },
+ "cangbuon_g2": {
+  "vi": "Gỗ quý!",
+  "en": "Fine timber!"
+ },
+ "cangbuon_fact1": {
+  "vi": "Sử thật: các cảng Chăm bán trầm hương, ngà voi, gỗ quý cho tàu buôn từ xa.",
+  "en": "History: Cham ports sold agarwood, ivory and fine timber to merchant ships from afar."
+ },
+ "cangbuon_fact2": {
+  "vi": "Sử thật: buôn bán đường biển giúp Champa giàu có và tiếp xúc với nhiều nền văn hóa.",
+  "en": "History: sea trade made Champa wealthy and brought it into contact with many cultures."
+ },
+ "cangbuon_fact3": {
+  "vi": "Sử thật: bờ biển Champa nằm trên tuyến đường giữa Trung Hoa, Đông Nam Á và Ấn Độ.",
+  "en": "History: the Champa coast lay on the route between China, Southeast Asia and India."
+ },
+ "cangbuon_hud": {
+  "vi": "Thuyền buôn đã nhận hàng: %d",
+  "en": "Cargoes received: %d"
+ },
+ "cangbuon_hud_wait": {
+  "vi": "Có thuyền đang chờ (%d s)",
+  "en": "A ship is waiting (%d s)"
+ }
+}

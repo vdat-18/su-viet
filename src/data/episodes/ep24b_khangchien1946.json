@@ -58,7 +58,8 @@
     "light": 2,
     "heavy": 1
    }
-  }
+  },
+  "rule": "duong_so_4"
  },
  "intro": [
   {
@@ -99,8 +100,8 @@
    "art": "ep24b_khangchien1946_b4",
    "who": "ong_su",
    "text": {
-    "vi": "Cuộc đàm phán sau đó ở Fontainebleau, nước Pháp, họp từ tháng 7/1946, không đạt kết quả. Ngày 14/9/1946, Chủ tịch Hồ Chí Minh còn ký thêm bản Tạm ước ở Pa-ri, nhượng thêm một số quyền lợi để giữ hòa bình.",
-    "en": "The talks that followed at Fontainebleau, France, began in July 1946 and got nowhere. On 14 September 1946 President Ho Chi Minh also signed the Modus Vivendi in Paris, giving up some more interests to keep the peace."
+    "vi": "Cuộc đàm phán sau đó ở Fontainebleau, nước Pháp, họp từ tháng 7/1946, không đạt kết quả. Ngày 14/9/1946, Chủ tịch Hồ Chí Minh còn ký thêm bản Tạm ước ở Pa-ri, đồng ý thêm một số quyền lợi kinh tế và văn hóa cho Pháp để giữ hòa bình.",
+    "en": "The talks that followed at Fontainebleau, France, began in July 1946 and got nowhere. On 14 September 1946 President Ho Chi Minh also signed the Modus Vivendi in Paris, agreeing to some more economic and cultural interests for France to keep the peace."
    },
    "unlock": [
     "c24b_fontaine"
@@ -110,11 +111,12 @@
    "art": "ep24b_khangchien1946_b5",
    "who": "ong_su",
    "text": {
-    "vi": "Hòa bình không giữ được. Cuối năm 1946, quân Pháp gây xung đột ở Hải Phòng, Lạng Sơn rồi gửi tối hậu thư ở Hà Nội. Khoảng 20 giờ tối 19/12/1946, tiếng súng báo hiệu kháng chiến vang lên khắp Thủ đô.",
-    "en": "Peace could not be kept. In late 1946 French forces provoked clashes in Hai Phong and Lang Son, then sent an ultimatum in Hanoi. At about 8 pm on 19 December 1946 a signal for the resistance sounded across the capital."
+    "vi": "Hòa bình không giữ được. Tháng 11/1946 có xung đột ở Hải Phòng (pháo hạm Pháp bắn vào thành phố ngày 23/11), rồi ở Lạng Sơn. Giữa tháng 12 căng thẳng dồn về Hà Nội, quân Pháp gửi tối hậu thư ngày 18/12. Khoảng 20 giờ tối 19/12/1946, tiếng súng báo hiệu kháng chiến vang lên khắp Thủ đô.",
+    "en": "Peace could not be kept. In November 1946 there was fighting in Hai Phong (French naval guns shelled the city on 23 November), then in Lang Son. In mid-December tension moved to Hanoi, and French forces sent an ultimatum on 18 December. At about 8 pm on 19 December 1946 a signal for the resistance sounded across the capital."
    },
    "unlock": [
-    "c24b_loikeugoi"
+    "c24b_loikeugoi",
+    "c24b_trachnhiem"
    ]
   },
   {
@@ -140,8 +142,8 @@
    "art": "ep24b_khangchien1946_b8",
    "who": "ong_su",
    "text": {
-    "vi": "Tháng 10/1947, quân Pháp mở cuộc tấn công lên Việt Bắc, có cả quân nhảy dù, mong bắt các cơ quan đầu não. Quân và dân ta chống trả, và đến cuối tháng 12/1947 Pháp phải rút đi.",
-    "en": "In October 1947 French forces attacked Viet Bac, including paratroopers, hoping to seize the leadership. Our soldiers and people resisted, and by the end of December 1947 the French had to pull back."
+    "vi": "Tháng 10/1947, quân Pháp mở cuộc tấn công lên Việt Bắc, có cả quân nhảy dù, mong bắt các cơ quan đầu não. Cuộc tấn công không đạt mục tiêu, và vào cuối tháng 12/1947 quân Pháp rút đi.",
+    "en": "In October 1947 French forces attacked Viet Bac, including paratroopers, hoping to seize the leadership. The attack did not reach its goals, and by the end of December 1947 the French pulled back."
    },
    "unlock": [
     "c24b_vietbac"
@@ -176,8 +178,8 @@
    "art": "ep24b_khangchien1946_b11",
    "who": "ong_su",
    "text": {
-    "vi": "Chiến dịch Biên giới bắt đầu từ ngày 16/9/1950. Sáng 18/9/1950, bộ đội ta chiếm được cứ điểm Đông Khê, cắt đứt đoạn giữa của đường số 4.",
-    "en": "The Border Campaign began on 16 September 1950. On the morning of 18 September 1950 our troops took the Dong Khe strongpoint, cutting the middle of Route 4."
+    "vi": "Chiến dịch Biên giới bắt đầu từ ngày 16/9/1950. Sáng 16/9 bộ đội ta mở màn đánh Đông Khê, và đến ngày 18/9/1950 chiếm được cứ điểm này, cắt đứt đoạn giữa của đường số 4.",
+    "en": "The Border Campaign began on 16 September 1950. On the morning of 16 September our troops opened the attack on Dong Khe, and on 18 September 1950 they took the strongpoint, cutting the middle of Route 4."
    },
    "unlock": [
     "c24b_dongkhe"
@@ -187,8 +189,8 @@
    "art": "ep24b_khangchien1946_b12",
    "who": "ong_su",
    "text": {
-    "vi": "Sau đó, quân Pháp phải bỏ Cao Bằng rút theo đường số 4 và bị chặn đánh, nên phải bỏ nhiều vị trí khác. Chiến dịch kết thúc ngày 14/10/1950, giải phóng một dải biên giới dài từ Cao Bằng đến Đình Lập.",
-    "en": "After that the French had to leave Cao Bang and retreat along Route 4, where they were blocked, and they gave up many other posts. The campaign ended on 14 October 1950, freeing a long stretch of border from Cao Bang to Dinh Lap."
+    "vi": "Sau đó, quân Pháp quyết định bỏ Cao Bằng, rút theo đường số 4 và bị chặn đánh, nên phải bỏ nhiều vị trí khác. Chiến dịch kết thúc ngày 14/10/1950, giải phóng một dải biên giới dài từ Cao Bằng đến Đình Lập.",
+    "en": "After that the French decided to leave Cao Bang and retreated along Route 4, where they were blocked, and they gave up many other posts. The campaign ended on 14 October 1950, freeing a long stretch of border from Cao Bang to Dinh Lap."
    },
    "unlock": [
     "c24b_biengioi"
@@ -198,8 +200,8 @@
    "art": "ep24b_khangchien1946_b13",
    "who": "ong_su",
    "text": {
-    "vi": "Từ đây, đường biên giới được nối thông, ta nhận thêm viện trợ và giành thế chủ động trên chiến trường. Đó là bước chuẩn bị để bốn năm sau, ta tiến tới chiến dịch Điện Biên Phủ.",
-    "en": "From then on the border was open, we received more aid and took the initiative on the battlefield. This prepared the way for the Dien Bien Phu campaign four years later."
+    "vi": "Từ đây, đường biên giới với Trung Quốc được nối thông, ta nhận thêm viện trợ và giành thế chủ động trên chiến trường. Đó là bước chuẩn bị để bốn năm sau, ta tiến tới chiến dịch Điện Biên Phủ.",
+    "en": "From then on the border with China was open, we received more aid and took the initiative on the battlefield. This prepared the way for the Dien Bien Phu campaign four years later."
    },
    "unlock": [
     "c24b_dbp"
@@ -322,8 +324,8 @@
     "en": "The three enemies"
    },
    "body": {
-    "vi": "Sau 2/9/1945, nước ta gặp ba khó khăn lớn, thường gọi là giặc đói, giặc dốt và giặc ngoại xâm. Nạn đói cuối năm 1944 – đầu năm 1945 làm rất nhiều người chết, theo nhiều nguồn là hơn một triệu người. Phần lớn người dân chưa biết chữ.",
-    "en": "After 2 September 1945 the country faced three great troubles, often called the enemies of hunger, illiteracy and foreign invasion. The famine of late 1944 and early 1945 killed very many people, over a million by many accounts. Most people could not yet read."
+    "vi": "Sau 2/9/1945, nước ta gặp ba khó khăn lớn, thường gọi là giặc đói, giặc dốt và giặc ngoại xâm. Nạn đói cuối năm 1944 – giữa năm 1945 ở miền Bắc làm rất nhiều người chết; các ước tính khác nhau, từ khoảng 400.000 đến 2 triệu người. Phần lớn người dân chưa biết chữ.",
+    "en": "After 2 September 1945 the country faced three great troubles, often called the enemies of hunger, illiteracy and foreign invasion. The famine of late 1944 to mid-1945 in the North killed very many people; estimates differ, from about 400,000 to 2 million. Most people could not yet read."
    },
    "source": "Wikipedia vi: Việt Nam Dân chủ Cộng hòa (1945–1976); Wikipedia en: Vietnamese famine of 1945; Đề cương tuyên truyền 80 năm CMT8 & Quốc khánh",
    "vocab": [
@@ -368,8 +370,8 @@
     "en": "The general election of 6 January 1946"
    },
    "body": {
-    "vi": "Ngày 6/1/1946, cử tri cả nước đi bỏ phiếu bầu Quốc hội đầu tiên của nước Việt Nam Dân chủ Cộng hòa. Đây là lần đầu người dân, cả nam và nữ, được tự mình chọn người đại diện.",
-    "en": "On 6 January 1946 voters across the country elected the first National Assembly of the Democratic Republic of Viet Nam. It was the first time that people, men and women, chose their own representatives."
+    "vi": "Ngày 6/1/1946, cử tri trong cả nước đi bỏ phiếu bầu Quốc hội đầu tiên của nước Việt Nam Dân chủ Cộng hòa (ở một số nơi miền Nam, việc bầu cử bị chiến sự cản trở). Đây là lần đầu người dân, cả nam và nữ, được tự mình chọn người đại diện.",
+    "en": "On 6 January 1946 voters across the country elected the first National Assembly of the Democratic Republic of Viet Nam (in some places in the South the fighting disrupted the vote). It was the first time that people, men and women, chose their own representatives."
    },
    "source": "Wikipedia vi: Tổng tuyển cử năm 1946; Wikipedia en: 1946 Vietnamese parliamentary election",
    "vocab": [
@@ -453,6 +455,29 @@
    ]
   },
   {
+   "id": "c24b_trachnhiem",
+   "kind": "legend",
+   "title": {
+    "vi": "Vì sao chiến tranh nổ ra? Các cách nhìn",
+    "en": "Why did war break out? Different views"
+   },
+   "body": {
+    "vi": "Cuối năm 1946, cả hai bên đều có người muốn tránh chiến tranh và có người cho rằng không thể tránh. Ngày 20–23/11, ở Hải Phòng, xung đột về thuế quan dẫn tới việc tàu Pháp bắn vào các khu phố của người Việt; số người chết được các nguồn ước tính rất khác nhau, từ vài trăm đến vài nghìn. Ngày 17–18/12 xảy ra xung đột ở Hà Nội và Pháp gửi tối hậu thư. Chính phủ Việt Nam quyết định kháng chiến ngày 19/12. Các nhà sử học vẫn bàn về trách nhiệm: nhiều sách Việt Nam nhấn mạnh việc Pháp chủ động gây xung đột; một số nhà nghiên cứu nước ngoài cho rằng chiến tranh vẫn có thể tránh được và cả hai phía đều có phần trách nhiệm. Game chỉ kể các sự kiện có ngày tháng rõ.",
+    "en": "In late 1946 both sides had people who wanted to avoid war and people who thought it could not be avoided. On 20-23 November in Hai Phong a dispute over customs led to French ships firing on Vietnamese districts of the city; sources estimate the number killed very differently, from a few hundred to several thousand. On 17-18 December there was fighting in Hanoi and the French sent an ultimatum. The Vietnamese government decided to resist on 19 December. Historians still debate responsibility: many Vietnamese books stress that France deliberately provoked the clashes; some foreign researchers say the war could still have been avoided and that both sides share part of the responsibility. The game only tells the events with clear dates."
+   },
+   "source": "Wikipedia en: Haiphong incident; Wikipedia vi: Toàn quốc kháng chiến; Tønnesson, Vietnam 1946: How the War Began (University of California Press, 2010), qua mô tả của PRIO và các bài điểm sách",
+   "vocab": [
+    {
+     "en": "ultimatum",
+     "vi": "tối hậu thư"
+    },
+    {
+     "en": "responsibility",
+     "vi": "trách nhiệm"
+    }
+   ]
+  },
+  {
    "id": "c24b_hanoi60",
    "kind": "true",
    "title": {
@@ -483,8 +508,8 @@
     "en": "The Viet Bac Campaign, autumn-winter 1947"
    },
    "body": {
-    "vi": "Ngày 7/10/1947, quân Pháp mở cuộc tấn công lên Việt Bắc, có quân nhảy dù xuống Bắc Kạn, nhằm bắt các cơ quan đầu não và tiêu diệt bộ đội chủ lực của ta. Quân và dân ta chống trả nhiều hướng; đến cuối tháng 12/1947, Pháp thất bại và phải rút khỏi Việt Bắc. Việt Bắc trở thành căn cứ địa vững chắc của cuộc kháng chiến.",
-    "en": "On 7 October 1947 French forces attacked Viet Bac, with paratroopers dropped at Bac Kan, aiming to seize the leadership and destroy our main forces. Our soldiers and people resisted in many directions; by the end of December 1947 the French failed and had to withdraw from Viet Bac. Viet Bac became a firm base area for the resistance."
+    "vi": "Ngày 7/10/1947, quân Pháp mở cuộc tấn công lên Việt Bắc, có quân nhảy dù xuống Bắc Kạn, nhằm bắt các cơ quan đầu não và tiêu diệt bộ đội chủ lực của ta. Quân và dân ta chống trả nhiều hướng; cuộc tấn công không đạt mục tiêu và đến khoảng 20–22/12/1947, Pháp phải rút khỏi Việt Bắc. Việt Bắc trở thành căn cứ địa vững chắc của cuộc kháng chiến.",
+    "en": "On 7 October 1947 French forces attacked Viet Bac, with paratroopers dropped at Bac Kan, aiming to seize the leadership and destroy our main forces. Our soldiers and people resisted in many directions; the attack did not reach its goals and around 20-22 December 1947 the French withdrew from Viet Bac. Viet Bac became a firm base area for the resistance."
    },
    "source": "Wikipedia vi: Chiến dịch Việt Bắc 1947; Wikipedia en: Operation Léa",
    "vocab": [
@@ -506,8 +531,8 @@
     "en": "The Border Campaign, autumn-winter 1950"
    },
    "body": {
-    "vi": "Chiến dịch Biên giới diễn ra từ 16/9 đến 14/10/1950, do Tổng tư lệnh Võ Nguyên Giáp chỉ huy. Sau khi Đông Khê thất thủ, quân Pháp bỏ Cao Bằng và Thất Khê, rút theo đường số 4 và bị chặn đánh. Ta giải phóng một dải biên giới từ Cao Bằng đến Đình Lập, mở thông đường sang các nước bạn.",
-    "en": "The Border Campaign ran from 16 September to 14 October 1950, commanded by Commander-in-Chief Vo Nguyen Giap. After Dong Khe fell, French troops left Cao Bang and That Khe, retreated along Route 4 and were blocked. We freed a stretch of border from Cao Bang to Dinh Lap, opening the way to friendly countries."
+    "vi": "Chiến dịch Biên giới diễn ra từ 16/9 đến 14/10/1950, do Tổng tư lệnh Võ Nguyên Giáp chỉ huy. Sau khi Đông Khê thất thủ, quân Pháp quyết định bỏ Cao Bằng; ngày 3/10 cột quân từ Cao Bằng rút theo đường số 4 và bị chặn đánh, cùng cột quân lên đón. Pháp bỏ cả Thất Khê. Ta giải phóng một dải biên giới từ Cao Bằng đến Đình Lập, nối thông biên giới với Trung Quốc. Hai bên đều có thương vong lớn; các nguồn nêu số liệu khác nhau nên game không nêu số.",
+    "en": "The Border Campaign ran from 16 September to 14 October 1950, commanded by Commander-in-Chief Vo Nguyen Giap. After Dong Khe fell, the French decided to leave Cao Bang; on 3 October the column from Cao Bang retreated along Route 4 and was blocked, together with the column sent to meet it. The French also left That Khe. We freed a stretch of border from Cao Bang to Dinh Lap, opening the border with China. Both sides suffered heavy losses; sources give different figures, so the game gives no numbers."
    },
    "source": "Wikipedia vi: Chiến dịch Biên giới; Wikipedia en: Battle of Route Coloniale 4",
    "vocab": [
@@ -529,8 +554,8 @@
     "en": "Dong Khe and Route 4"
    },
    "body": {
-    "vi": "Đường số 4 nối Cao Bằng với Lạng Sơn và là tuyến đường quan trọng của quân Pháp ở vùng biên giới. Đông Khê là cứ điểm nằm giữa Cao Bằng và Thất Khê trên đường này. Bộ đội ta bắt đầu đánh Đông Khê đêm 16/9/1950 và chiếm được sáng 18/9/1950.",
-    "en": "Route 4 links Cao Bang with Lang Son and was an important road for the French in the border region. Dong Khe was a strongpoint on this road between Cao Bang and That Khe. Our troops began the attack on Dong Khe on the night of 16 September 1950 and took it on the morning of 18 September 1950."
+    "vi": "Đường số 4 nối Cao Bằng với Lạng Sơn và là tuyến đường quan trọng của quân Pháp ở vùng biên giới. Đông Khê là cứ điểm nằm giữa Cao Bằng và Thất Khê trên đường này. Bộ đội ta bắt đầu đánh Đông Khê vào sáng 16/9/1950 và chiếm được ngày 18/9/1950, sau khoảng 54 giờ chiến đấu.",
+    "en": "Route 4 links Cao Bang with Lang Son and was an important road for the French in the border region. Dong Khe was a strongpoint on this road between Cao Bang and That Khe. Our troops began the attack on Dong Khe on the morning of 16 September 1950 and took it on 18 September 1950, after about 54 hours of fighting."
    },
    "source": "Wikipedia vi: Chiến dịch Biên giới; Wikipedia vi: Trận Đông Khê",
    "vocab": [

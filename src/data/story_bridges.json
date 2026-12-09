@@ -1,92 +1,382 @@
 {
+ "ep00_tiensu_dongson": {
+  "prev": {
+   "vi": "Cuốn Sách Sử mở từ rất xa: từ những công cụ đá ở Núi Đọ, qua văn hóa Hòa Bình, Bắc Sơn, Phùng Nguyên, đến đỉnh cao Đông Sơn với lúa nước và trống đồng.",
+   "en": "The Chronicle Book opens far back in time: from the stone tools at Nui Do, through the Hoa Binh, Bac Son and Phung Nguyen cultures, to the Dong Son peak with its wet rice and bronze drums."
+  },
+  "next": {
+   "vi": "Khảo cổ cho ta đồ vật thật, còn truyền thuyết kể về Lạc Long Quân, Âu Cơ và các vua Hùng.",
+   "en": "Archaeology gives us real objects, while legend tells of Lac Long Quan, Au Co and the Hung Kings."
+  }
+ },
  "ep01_hongbang": {
-  "prev": {"vi": "Đây là trang đầu tiên của Cuốn Sách Sử, nơi truyền thuyết và khảo cổ cùng kể về thuở dựng nước.", "en": "This is the first page of the Chronicle Book, where legend and archaeology both tell of the earliest days."},
-  "next": {"vi": "Truyền thuyết kể về vua An Dương Vương và tòa thành Cổ Loa với những vòng lũy lớn.", "en": "Legend tells of King An Duong Vuong and Co Loa Citadel with its great earth walls."}},
+  "prev": {
+   "vi": "Đây là trang đầu tiên của Cuốn Sách Sử, nơi truyền thuyết và khảo cổ cùng kể về thuở dựng nước.",
+   "en": "This is the first page of the Chronicle Book, where legend and archaeology both tell of the earliest days."
+  },
+  "next": {
+   "vi": "Truyền thuyết kể về vua An Dương Vương và tòa thành Cổ Loa với những vòng lũy lớn.",
+   "en": "Legend tells of King An Duong Vuong and Co Loa Citadel with its great earth walls."
+  }
+ },
  "ep02_aduongvuong": {
-  "prev": {"vi": "Truyền thuyết kể rằng sau thời các vua Hùng, Thục Phán lập nước Âu Lạc, xưng là An Dương Vương. Chuyện xưa chưa có ngày tháng chắc chắn.", "en": "Legend says that after the Hung Kings, Thuc Phan founded Au Lac and called himself An Duong Vuong. These old tales have no certain dates."},
-  "next": {"vi": "Triệu Đà, vua nước Nam Việt, đưa vùng đất Âu Lạc vào nước của mình.", "en": "Trieu Da, king of Nam Viet, brings the land of Au Lac into his own realm."}},
+  "prev": {
+   "vi": "Truyền thuyết kể rằng sau thời các vua Hùng, Thục Phán lập nước Âu Lạc, xưng là An Dương Vương. Chuyện xưa chưa có ngày tháng chắc chắn.",
+   "en": "Legend says that after the Hung Kings, Thuc Phan founded Au Lac and called himself An Duong Vuong. These old tales have no certain dates."
+  },
+  "next": {
+   "vi": "Triệu Đà, vua nước Nam Việt, đưa vùng đất Âu Lạc vào nước của mình.",
+   "en": "Trieu Da, king of Nam Viet, brings the land of Au Lac into his own realm."
+  }
+ },
  "ep03_trieuda": {
-  "prev": {"vi": "Câu chuyện nối tiếp ngay trang trước: Triệu Đà, người lập nước Nam Việt, sáp nhập Âu Lạc của An Dương Vương. Sách cũ ghi năm 207 TCN, nhiều sách nay ghi khoảng 179 TCN.", "en": "This follows straight on: Trieu Da, founder of Nam Viet, takes over An Duong Vuong's Au Lac. Old books say 207 BCE, while many books today say about 179 BCE."},
-  "next": {"vi": "Hơn 200 năm sau: hai chị em Trưng Trắc và Trưng Nhị dựng cờ khởi nghĩa.", "en": "More than 200 years later: the sisters Trung Trac and Trung Nhi raise the flag of revolt."}},
+  "prev": {
+   "vi": "Câu chuyện nối tiếp ngay trang trước: Triệu Đà, người lập nước Nam Việt, sáp nhập Âu Lạc của An Dương Vương. Sách cũ ghi năm 207 TCN, nhiều sách nay ghi khoảng 179 TCN.",
+   "en": "This follows straight on: Trieu Da, founder of Nam Viet, takes over An Duong Vuong's Au Lac. Old books say 207 BCE, while many books today say about 179 BCE."
+  },
+  "next": {
+   "vi": "Hơn 200 năm sau: hai chị em Trưng Trắc và Trưng Nhị dựng cờ khởi nghĩa.",
+   "en": "More than 200 years later: the sisters Trung Trac and Trung Nhi raise the flag of revolt."
+  }
+ },
  "ep04_haibatrung": {
-  "prev": {"vi": "Hơn 200 năm sau khi Âu Lạc bị sáp nhập, đất này đã thuộc nhà Hán, nước diệt Nam Việt năm 111 TCN. Năm 40, Hai Bà Trưng đứng lên chống ách cai trị ấy.", "en": "More than 200 years after Au Lac was taken over, the land belonged to the Han, who had destroyed Nam Viet in 111 BCE. In the year 40, the Trung Sisters rose against that rule."},
-  "next": {"vi": "Hơn 200 năm sau: một người phụ nữ nữa, Bà Triệu, lại đứng lên.", "en": "More than 200 years later: another woman, Lady Trieu, rises up."}},
+  "prev": {
+   "vi": "Hơn 200 năm sau khi Âu Lạc bị sáp nhập, đất này đã thuộc nhà Hán, nước diệt Nam Việt năm 111 TCN. Năm 40, Hai Bà Trưng đứng lên chống ách cai trị ấy.",
+   "en": "More than 200 years after Au Lac was taken over, the land belonged to the Han, who had destroyed Nam Viet in 111 BCE. In the year 40, the Trung Sisters rose against that rule."
+  },
+  "next": {
+   "vi": "Hơn 200 năm sau: một người phụ nữ nữa, Bà Triệu, lại đứng lên.",
+   "en": "More than 200 years later: another woman, Lady Trieu, rises up."
+  }
+ },
+ "ep04b_champa": {
+  "prev": {
+   "vi": "Năm 40-43, Hai Bà Trưng đứng lên chống ách cai trị của nhà Hán ở phía bắc. Cùng thời gian dài ấy, ở miền Trung, một vương quốc khác dần hình thành.",
+   "en": "In 40-43 the Trung Sisters rose against Han rule in the north. During the same long stretch of time, another kingdom took shape in the centre."
+  },
+  "next": {
+   "vi": "Câu chuyện Champa còn tiếp suốt nhiều thế kỷ, ta sẽ gặp lại.",
+   "en": "The story of Champa goes on for many centuries, and we will meet it again."
+  }
+ },
+ "ep04c_phunam_oceo": {
+  "prev": {
+   "vi": "Ở miền Trung, người Chăm dựng nên vương quốc Chăm Pa. Cùng thời ấy, xa hơn về phía nam, một vương quốc cổ khác là Phù Nam cũng lớn lên bên những dòng sông.",
+   "en": "In central Vietnam the Cham built the kingdom of Champa. Around the same time, farther south, another ancient kingdom, Funan, grew up beside the rivers."
+  },
+  "next": {
+   "vi": "Quay lại phía bắc, năm 248: ở Cửu Chân, Bà Triệu nổi dậy chống ách đô hộ của nhà Ngô.",
+   "en": "Back in the north, in 248: in Cuu Chan, Lady Trieu rises against the rule of the Wu."
+  }
+ },
  "ep05_batrieu": {
-  "prev": {"vi": "Hơn 200 năm sau Hai Bà Trưng, nhà Hán đã sụp đổ nhưng đất Việt vẫn bị phương Bắc cai trị, lúc này là nhà Ngô. Năm 248, Bà Triệu nổi dậy ở Cửu Chân.", "en": "More than 200 years after the Trung Sisters, the Han had fallen but the Viet land was still ruled from the north, now by the Wu. In 248, Lady Trieu rose up in Cuu Chan."},
-  "next": {"vi": "Gần 300 năm sau: Lý Bí đặt tên nước mới là Vạn Xuân, nghĩa là muôn mùa xuân.", "en": "Almost 300 years later: Ly Bi names a new country Van Xuan, meaning ten thousand springs."}},
+  "prev": {
+   "vi": "Hơn 200 năm sau Hai Bà Trưng, nhà Hán đã sụp đổ nhưng đất Việt vẫn bị phương Bắc cai trị, lúc này là nhà Ngô. Năm 248, Bà Triệu nổi dậy ở Cửu Chân.",
+   "en": "More than 200 years after the Trung Sisters, the Han had fallen but the Viet land was still ruled from the north, now by the Wu. In 248, Lady Trieu rose up in Cuu Chan."
+  },
+  "next": {
+   "vi": "Gần 300 năm sau: Lý Bí đặt tên nước mới là Vạn Xuân, nghĩa là muôn mùa xuân.",
+   "en": "Almost 300 years later: Ly Bi names a new country Van Xuan, meaning ten thousand springs."
+  }
+ },
  "ep06_lynamde": {
-  "prev": {"vi": "Gần 300 năm sau Bà Triệu, vùng đất Việt nằm dưới quyền nhà Lương. Năm 542, Lý Bí nổi dậy, rồi năm 544 lập nước Vạn Xuân.", "en": "Almost 300 years after Lady Trieu, the Viet land was ruled by the Liang. Ly Bi rose up in 542 and founded the country of Van Xuan in 544."},
-  "next": {"vi": "Hơn 100 năm sau khi Vạn Xuân mất: Mai Hắc Đế và Phùng Hưng đứng lên chống nhà Đường.", "en": "More than 100 years after Van Xuan fell: the Black Emperor and Phung Hung stand up to the Tang."}},
+  "prev": {
+   "vi": "Gần 300 năm sau Bà Triệu, vùng đất Việt nằm dưới quyền nhà Lương. Năm 542, Lý Bí nổi dậy, rồi năm 544 lập nước Vạn Xuân.",
+   "en": "Almost 300 years after Lady Trieu, the Viet land was ruled by the Liang. Ly Bi rose up in 542 and founded the country of Van Xuan in 544."
+  },
+  "next": {
+   "vi": "Hơn 100 năm sau khi Vạn Xuân mất: Mai Hắc Đế và Phùng Hưng đứng lên chống nhà Đường.",
+   "en": "More than 100 years after Van Xuan fell: the Black Emperor and Phung Hung stand up to the Tang."
+  }
+ },
  "ep07_maithucloan_phunghung": {
-  "prev": {"vi": "Năm 602 nước Vạn Xuân mất, đất Việt lại bị phương Bắc cai trị, về sau là nhà Đường. Hơn 100 năm sau đó, Mai Thúc Loan rồi Phùng Hưng lần lượt nổi dậy.", "en": "Van Xuan fell in 602 and the Viet land came under northern rule again, later by the Tang. More than 100 years after that, Mai Thuc Loan and then Phung Hung rose up."},
-  "next": {"vi": "Hơn 100 năm sau: nhà Đường suy yếu và họ Khúc nắm lấy cơ hội tự cai quản đất nước.", "en": "More than 100 years later: the Tang grow weak and the Khuc family take the chance to run the country themselves."}},
+  "prev": {
+   "vi": "Năm 602 nước Vạn Xuân mất, đất Việt lại bị phương Bắc cai trị, về sau là nhà Đường. Hơn 100 năm sau đó, Mai Thúc Loan rồi Phùng Hưng lần lượt nổi dậy.",
+   "en": "Van Xuan fell in 602 and the Viet land came under northern rule again, later by the Tang. More than 100 years after that, Mai Thuc Loan and then Phung Hung rose up."
+  },
+  "next": {
+   "vi": "Hơn 100 năm sau: nhà Đường suy yếu và họ Khúc nắm lấy cơ hội tự cai quản đất nước.",
+   "en": "More than 100 years later: the Tang grow weak and the Khuc family take the chance to run the country themselves."
+  }
+ },
  "ep08_khuc": {
-  "prev": {"vi": "Hơn 100 năm sau Phùng Hưng, nhà Đường đã rất yếu. Năm 905, Khúc Thừa Dụ vào thành Đại La và người Việt bắt đầu tự cai quản.", "en": "More than 100 years after Phung Hung, the Tang had become very weak. In 905, Khuc Thua Du entered Dai La citadel and the Viet began to govern themselves."},
-  "next": {"vi": "Quân Nam Hán chiếm thành Đại La, và Dương Đình Nghệ tìm cách giành lại.", "en": "The Southern Han seize Dai La, and Duong Dinh Nghe sets out to win it back."}},
+  "prev": {
+   "vi": "Hơn 100 năm sau Phùng Hưng, nhà Đường đã rất yếu. Năm 905, Khúc Thừa Dụ vào thành Đại La và người Việt bắt đầu tự cai quản.",
+   "en": "More than 100 years after Phung Hung, the Tang had become very weak. In 905, Khuc Thua Du entered Dai La citadel and the Viet began to govern themselves."
+  },
+  "next": {
+   "vi": "Quân Nam Hán chiếm thành Đại La, và Dương Đình Nghệ tìm cách giành lại.",
+   "en": "The Southern Han seize Dai La, and Duong Dinh Nghe sets out to win it back."
+  }
+ },
  "ep10_duongdinhnghe931": {
-  "prev": {"vi": "Năm 930, quân Nam Hán bắt người đứng đầu họ Khúc và chiếm thành Đại La. Chỉ một năm sau, Dương Đình Nghệ, tướng cũ của họ Khúc, kéo quân ra giành lại.", "en": "In 930, the Southern Han captured the Khuc leader and took Dai La. Just one year later, Duong Dinh Nghe, an old Khuc officer, marched out to win it back."},
-  "next": {"vi": "Dương Đình Nghệ bị phản bội, và con rể ông là Ngô Quyền chờ quân giặc trên sông Bạch Đằng.", "en": "Duong Dinh Nghe is betrayed, and his son-in-law Ngo Quyen waits for the invaders on the Bach Dang River."}},
+  "prev": {
+   "vi": "Năm 930, quân Nam Hán bắt người đứng đầu họ Khúc và chiếm thành Đại La. Chỉ một năm sau, Dương Đình Nghệ, tướng cũ của họ Khúc, kéo quân ra giành lại.",
+   "en": "In 930, the Southern Han captured the Khuc leader and took Dai La. Just one year later, Duong Dinh Nghe, an old Khuc officer, marched out to win it back."
+  },
+  "next": {
+   "vi": "Dương Đình Nghệ bị phản bội, và con rể ông là Ngô Quyền chờ quân giặc trên sông Bạch Đằng.",
+   "en": "Duong Dinh Nghe is betrayed, and his son-in-law Ngo Quyen waits for the invaders on the Bach Dang River."
+  }
+ },
  "ep11_bachdang938": {
-  "prev": {"vi": "Sáu năm sau chiến thắng ở Đại La, năm 937, Dương Đình Nghệ bị Kiều Công Tiễn giết, rồi Công Tiễn cầu cứu Nam Hán. Ngô Quyền kéo quân ra trừng trị và đón đánh giặc.", "en": "Six years after the victory at Dai La, in 937, Duong Dinh Nghe was killed by Kieu Cong Tien, who then asked the Southern Han for help. Ngo Quyen marched out to punish him and meet the invaders."},
-  "next": {"vi": "Hơn 20 năm sau: đất nước chia rẽ thành nhiều vùng, và Đinh Bộ Lĩnh đứng ra thống nhất.", "en": "More than 20 years later: the country splits into many parts, and Dinh Bo Linh sets out to unite it."}},
+  "prev": {
+   "vi": "Sáu năm sau chiến thắng ở Đại La, năm 937, Dương Đình Nghệ bị Kiều Công Tiễn giết, rồi Công Tiễn cầu cứu Nam Hán. Ngô Quyền kéo quân ra trừng trị và đón đánh giặc.",
+   "en": "Six years after the victory at Dai La, in 937, Duong Dinh Nghe was killed by Kieu Cong Tien, who then asked the Southern Han for help. Ngo Quyen marched out to punish him and meet the invaders."
+  },
+  "next": {
+   "vi": "Hơn 20 năm sau: đất nước chia rẽ thành nhiều vùng, và Đinh Bộ Lĩnh đứng ra thống nhất.",
+   "en": "More than 20 years later: the country splits into many parts, and Dinh Bo Linh sets out to unite it."
+  }
+ },
  "ep12_dinhbolinh": {
-  "prev": {"vi": "Ngô Quyền thắng trận Bạch Đằng rồi xưng vương, nhưng ông mất năm 944 và triều đình yếu dần. Hơn 20 năm sau trận ấy, nhiều sứ quân chia nhau đất nước và Đinh Bộ Lĩnh đi dẹp loạn.", "en": "Ngo Quyen won at Bach Dang and became king, but he died in 944 and the court grew weak. More than 20 years after that battle, warlords had divided the country and Dinh Bo Linh set out to end the chaos."},
-  "next": {"vi": "Vua Đinh mất, quân Tống kéo sang, và Lê Hoàn lên cầm quân.", "en": "The Dinh king dies, the Song army comes, and Le Hoan takes command."}},
+  "prev": {
+   "vi": "Ngô Quyền thắng trận Bạch Đằng rồi xưng vương, nhưng ông mất năm 944 và triều đình yếu dần. Hơn 20 năm sau trận ấy, nhiều sứ quân chia nhau đất nước và Đinh Bộ Lĩnh đi dẹp loạn.",
+   "en": "Ngo Quyen won at Bach Dang and became king, but he died in 944 and the court grew weak. More than 20 years after that battle, warlords had divided the country and Dinh Bo Linh set out to end the chaos."
+  },
+  "next": {
+   "vi": "Vua Đinh mất, quân Tống kéo sang, và Lê Hoàn lên cầm quân.",
+   "en": "The Dinh king dies, the Song army comes, and Le Hoan takes command."
+  }
+ },
  "ep13_lehoan981": {
-  "prev": {"vi": "Đinh Bộ Lĩnh thống nhất đất nước năm 968, nhưng ông mất năm 979, khi con nối ngôi còn rất nhỏ. Lê Hoàn được tôn lên làm vua để chống quân Tống đang kéo đến.", "en": "Dinh Bo Linh united the country in 968, but he died in 979, leaving a very young heir. Le Hoan was made king to face the coming Song army."},
-  "next": {"vi": "Gần 30 năm sau: một vị vua mới của nhà Lý quyết định dời kinh đô.", "en": "Almost 30 years later: a new king of the Ly family decides to move the capital."}},
+  "prev": {
+   "vi": "Đinh Bộ Lĩnh thống nhất đất nước năm 968, nhưng ông mất năm 979, khi con nối ngôi còn rất nhỏ. Lê Hoàn được tôn lên làm vua để chống quân Tống đang kéo đến.",
+   "en": "Dinh Bo Linh united the country in 968, but he died in 979, leaving a very young heir. Le Hoan was made king to face the coming Song army."
+  },
+  "next": {
+   "vi": "Gần 30 năm sau: một vị vua mới của nhà Lý quyết định dời kinh đô.",
+   "en": "Almost 30 years later: a new king of the Ly family decides to move the capital."
+  }
+ },
  "ep14_lythaito1010": {
-  "prev": {"vi": "Gần 30 năm sau chiến thắng của Lê Hoàn, nhà Tiền Lê kết thúc và năm 1009 Lý Công Uẩn lên ngôi. Vua mới thấy Hoa Lư chật hẹp nên tính chuyện dời đô.", "en": "Almost 30 years after Le Hoan's victory, his dynasty ended and Ly Cong Uan became king in 1009. The new king found Hoa Lu too cramped and planned to move the capital."},
-  "next": {"vi": "Hơn 60 năm sau: Lý Thường Kiệt giữ phòng tuyến sông Như Nguyệt trước quân Tống.", "en": "More than 60 years later: Ly Thuong Kiet holds the line on the Nhu Nguyet River against the Song."}},
+  "prev": {
+   "vi": "Gần 30 năm sau chiến thắng của Lê Hoàn, nhà Tiền Lê kết thúc và năm 1009 Lý Công Uẩn lên ngôi. Vua mới thấy Hoa Lư chật hẹp nên tính chuyện dời đô.",
+   "en": "Almost 30 years after Le Hoan's victory, his dynasty ended and Ly Cong Uan became king in 1009. The new king found Hoa Lu too cramped and planned to move the capital."
+  },
+  "next": {
+   "vi": "Hơn 60 năm sau: Lý Thường Kiệt giữ phòng tuyến sông Như Nguyệt trước quân Tống.",
+   "en": "More than 60 years later: Ly Thuong Kiet holds the line on the Nhu Nguyet River against the Song."
+  }
+ },
  "ep15_lythuongkiet1077": {
-  "prev": {"vi": "Hơn 60 năm sau khi dời đô về Thăng Long, nhà Lý vẫn trị vì nhưng nhà Tống chuẩn bị đánh sang. Năm 1075, Lý Thường Kiệt quyết định ra tay trước.", "en": "More than 60 years after the move to Thang Long, the Ly still ruled, but the Song were preparing to attack. In 1075, Ly Thuong Kiet decided to strike first."},
-  "next": {"vi": "Gần 200 năm sau: nhà Trần đã thay nhà Lý và phải đối mặt với quân Mông Cổ hùng mạnh.", "en": "Almost 200 years later: the Tran have replaced the Ly and must face the mighty Mongol army."}},
+  "prev": {
+   "vi": "Hơn 60 năm sau khi dời đô về Thăng Long, nhà Lý vẫn trị vì nhưng nhà Tống chuẩn bị đánh sang. Năm 1075, Lý Thường Kiệt quyết định ra tay trước.",
+   "en": "More than 60 years after the move to Thang Long, the Ly still ruled, but the Song were preparing to attack. In 1075, Ly Thuong Kiet decided to strike first."
+  },
+  "next": {
+   "vi": "Gần 200 năm sau: nhà Trần đã thay nhà Lý và phải đối mặt với quân Mông Cổ hùng mạnh.",
+   "en": "Almost 200 years later: the Tran have replaced the Ly and must face the mighty Mongol army."
+  }
+ },
  "ep16_diephong_mongnguyen": {
-  "prev": {"vi": "Gần 200 năm sau trận sông Như Nguyệt, nhà Trần đã thay nhà Lý. Từ năm 1258, quân Mông Cổ rồi quân nhà Nguyên nhiều lần tràn sang.", "en": "Almost 200 years after the battle on the Nhu Nguyet, the Tran had replaced the Ly. From 1258, Mongol and then Yuan armies invaded again and again."},
-  "next": {"vi": "Quân Nguyên trở lại lần thứ ba, và sông Bạch Đằng lại có bãi cọc.", "en": "The Yuan return a third time, and the Bach Dang River gets its stakes once more."}},
+  "prev": {
+   "vi": "Gần 200 năm sau trận sông Như Nguyệt, nhà Trần đã thay nhà Lý. Từ năm 1258, quân Mông Cổ rồi quân nhà Nguyên nhiều lần tràn sang.",
+   "en": "Almost 200 years after the battle on the Nhu Nguyet, the Tran had replaced the Ly. From 1258, Mongol and then Yuan armies invaded again and again."
+  },
+  "next": {
+   "vi": "Quân Nguyên trở lại lần thứ ba, và sông Bạch Đằng lại có bãi cọc.",
+   "en": "The Yuan return a third time, and the Bach Dang River gets its stakes once more."
+  }
+ },
  "ep17_bachdang1288": {
-  "prev": {"vi": "Chưa đầy ba năm sau khi bị đẩy lui, cuối năm 1287 quân Nguyên lại kéo sang. Trần Hưng Đạo dùng lại cách đánh theo con nước mà Ngô Quyền đã dùng 350 năm trước.", "en": "Less than three years after being driven back, the Yuan came again late in 1287. Tran Hung Dao used the tide trick that Ngo Quyen had used 350 years before."},
-  "next": {"vi": "Hơn 100 năm sau: Hồ Quý Ly thay nhà Trần và cho xây một tòa thành đá lớn.", "en": "More than 100 years later: Ho Quy Ly replaces the Tran and builds a great stone citadel."}},
+  "prev": {
+   "vi": "Chưa đầy ba năm sau khi bị đẩy lui, cuối năm 1287 quân Nguyên lại kéo sang. Trần Hưng Đạo dùng lại cách đánh theo con nước mà Ngô Quyền đã dùng 350 năm trước.",
+   "en": "Less than three years after being driven back, the Yuan came again late in 1287. Tran Hung Dao used the tide trick that Ngo Quyen had used 350 years before."
+  },
+  "next": {
+   "vi": "Hơn 100 năm sau: Hồ Quý Ly thay nhà Trần và cho xây một tòa thành đá lớn.",
+   "en": "More than 100 years later: Ho Quy Ly replaces the Tran and builds a great stone citadel."
+  }
+ },
  "ep17b_nhaho1400": {
-  "prev": {"vi": "Hơn 100 năm sau chiến thắng Bạch Đằng, nhà Trần đã suy yếu. Năm 1400, Hồ Quý Ly lên ngôi, đổi mới nhiều việc, rồi phải đối mặt với quân Minh.", "en": "More than 100 years after the Bach Dang victory, the Tran had grown weak. In 1400, Ho Quy Ly took the throne, changed many things, and then had to face the Ming army."},
-  "next": {"vi": "Sau khi nhà Hồ thất bại, Lê Lợi dựng cờ khởi nghĩa ở núi rừng Lam Sơn.", "en": "After the Ho are defeated, Le Loi raises his flag in the hills of Lam Son."}},
+  "prev": {
+   "vi": "Hơn 100 năm sau chiến thắng Bạch Đằng, nhà Trần đã suy yếu. Năm 1400, Hồ Quý Ly lên ngôi, đổi mới nhiều việc, rồi phải đối mặt với quân Minh.",
+   "en": "More than 100 years after the Bach Dang victory, the Tran had grown weak. In 1400, Ho Quy Ly took the throne, changed many things, and then had to face the Ming army."
+  },
+  "next": {
+   "vi": "Sau khi nhà Hồ thất bại, Lê Lợi dựng cờ khởi nghĩa ở núi rừng Lam Sơn.",
+   "en": "After the Ho are defeated, Le Loi raises his flag in the hills of Lam Son."
+  }
+ },
  "ep18_lamson1418": {
-  "prev": {"vi": "Năm 1407 nhà Hồ thua và đất nước bị nhà Minh cai trị. Hơn 10 năm sau, năm 1418, Lê Lợi khởi nghĩa ở Lam Sơn.", "en": "The Ho were defeated in 1407 and the country came under Ming rule. About ten years later, in 1418, Le Loi rose up at Lam Son."},
-  "next": {"vi": "Hơn 30 năm sau: đất nước yên bình, vua Lê Thánh Tông lo việc luật pháp và học hành.", "en": "More than 30 years later: in peacetime, King Le Thanh Tong turns to laws and learning."}},
+  "prev": {
+   "vi": "Năm 1407 nhà Hồ thua và đất nước bị nhà Minh cai trị. Hơn 10 năm sau, năm 1418, Lê Lợi khởi nghĩa ở Lam Sơn.",
+   "en": "The Ho were defeated in 1407 and the country came under Ming rule. About ten years later, in 1418, Le Loi rose up at Lam Son."
+  },
+  "next": {
+   "vi": "Hơn 30 năm sau: đất nước yên bình, vua Lê Thánh Tông lo việc luật pháp và học hành.",
+   "en": "More than 30 years later: in peacetime, King Le Thanh Tong turns to laws and learning."
+  }
+ },
  "ep19_lethanhtong": {
-  "prev": {"vi": "Lê Lợi lên ngôi năm 1428, lập nhà Hậu Lê. Hơn 30 năm sau, cháu ông là Lê Thánh Tông lên làm vua và đưa đất nước vào thời thịnh trị.", "en": "Le Loi became king in 1428 and founded the Later Le dynasty. More than 30 years later, his grandson Le Thanh Tong took the throne and led a prosperous age."},
-  "next": {"vi": "30 năm sau khi vua mất: triều đình rối ren và đất nước dần bị chia đôi.", "en": "30 years after the king's death: the court falls into turmoil and the country is slowly split in two."}},
+  "prev": {
+   "vi": "Lê Lợi lên ngôi năm 1428, lập nhà Hậu Lê. Hơn 30 năm sau, cháu ông là Lê Thánh Tông lên làm vua và đưa đất nước vào thời thịnh trị.",
+   "en": "Le Loi became king in 1428 and founded the Later Le dynasty. More than 30 years later, his grandson Le Thanh Tong took the throne and led a prosperous age."
+  },
+  "next": {
+   "vi": "30 năm sau khi vua mất: triều đình rối ren và đất nước dần bị chia đôi.",
+   "en": "30 years after the king's death: the court falls into turmoil and the country is slowly split in two."
+  }
+ },
  "ep19b_trinhnguyen": {
-  "prev": {"vi": "30 năm sau khi Lê Thánh Tông mất, nhà Lê đã suy yếu và năm 1527 nhà Mạc giành ngôi. Từ đó các phe đánh nhau lâu dài, rồi họ Trịnh và họ Nguyễn chia đôi đất nước.", "en": "30 years after Le Thanh Tong died, the Le had grown weak and the Mac took the throne in 1527. Long wars followed, and then the Trinh and Nguyen families split the country."},
-  "next": {"vi": "Gần 100 năm sau khi hai bên ngừng đánh: ba anh em ở Tây Sơn nổi dậy.", "en": "Almost 100 years after the two sides stopped fighting: three brothers from Tay Son rise up."}},
+  "prev": {
+   "vi": "30 năm sau khi Lê Thánh Tông mất, nhà Lê đã suy yếu và năm 1527 nhà Mạc giành ngôi. Từ đó các phe đánh nhau lâu dài, rồi họ Trịnh và họ Nguyễn chia đôi đất nước.",
+   "en": "30 years after Le Thanh Tong died, the Le had grown weak and the Mac took the throne in 1527. Long wars followed, and then the Trinh and Nguyen families split the country."
+  },
+  "next": {
+   "vi": "Gần 100 năm sau khi hai bên ngừng đánh: ba anh em ở Tây Sơn nổi dậy.",
+   "en": "Almost 100 years after the two sides stopped fighting: three brothers from Tay Son rise up."
+  }
+ },
+ "ep19c_namtien": {
+  "prev": {
+   "vi": "Đất nước bị chia đôi ở sông Gianh. Ở Đàng Trong, nhiều người dân nghèo đã dần đi về phía nam để khai hoang, lập làng.",
+   "en": "The country was split at the Gianh River. In Dang Trong many poor people moved step by step to the south to clear land and build villages."
+  },
+  "next": {
+   "vi": "Đến năm 1771, ở vùng đất Tây Sơn, anh em Nguyễn Nhạc, Nguyễn Lữ, Nguyễn Huệ khởi nghĩa, mở đầu một phong trào lớn.",
+   "en": "In 1771, in the land of Tay Son, the brothers Nguyen Nhac, Nguyen Lu and Nguyen Hue rose up, beginning a great movement."
+  }
+ },
  "ep20_taysonraygam": {
-  "prev": {"vi": "Gần 100 năm sau khi Trịnh và Nguyễn ngừng đánh, đất nước vẫn chia đôi và dân rất khổ. Năm 1771, ba anh em Tây Sơn nổi dậy.", "en": "Almost 100 years after the Trinh and Nguyen stopped fighting, the country was still divided and people suffered. In 1771, the three Tay Son brothers rose up."},
-  "next": {"vi": "Nguyễn Huệ lên ngôi, hiệu Quang Trung, và hành quân thần tốc ra Bắc đánh quân Thanh.", "en": "Nguyen Hue becomes Emperor Quang Trung and races north to fight the Qing army."}},
+  "prev": {
+   "vi": "Gần 100 năm sau khi Trịnh và Nguyễn ngừng đánh, đất nước vẫn chia đôi và dân rất khổ. Năm 1771, ba anh em Tây Sơn nổi dậy.",
+   "en": "Almost 100 years after the Trinh and Nguyen stopped fighting, the country was still divided and people suffered. In 1771, the three Tay Son brothers rose up."
+  },
+  "next": {
+   "vi": "Nguyễn Huệ lên ngôi, hiệu Quang Trung, và hành quân thần tốc ra Bắc đánh quân Thanh.",
+   "en": "Nguyen Hue becomes Emperor Quang Trung and races north to fight the Qing army."
+  }
+ },
  "ep21_quangtrung1789": {
-  "prev": {"vi": "Gần bốn năm sau trận Rạch Gầm - Xoài Mút, vua Lê cầu cứu nhà Thanh và quân Thanh vào Thăng Long. Cuối năm 1788, Nguyễn Huệ lên ngôi rồi kéo quân ra Bắc.", "en": "Almost four years after Rach Gam - Xoai Mut, the Le king asked the Qing for help and their army entered Thang Long. Late in 1788, Nguyen Hue took the throne and marched north."},
-  "next": {"vi": "Nhà Tây Sơn kết thúc, nhà Nguyễn lên thay, rồi tàu chiến phương Tây đến Đà Nẵng.", "en": "The Tay Son fall, the Nguyen dynasty takes over, and later Western warships arrive at Da Nang."}},
+  "prev": {
+   "vi": "Gần bốn năm sau trận Rạch Gầm - Xoài Mút, vua Lê cầu cứu nhà Thanh và quân Thanh vào Thăng Long. Cuối năm 1788, Nguyễn Huệ lên ngôi rồi kéo quân ra Bắc.",
+   "en": "Almost four years after Rach Gam - Xoai Mut, the Le king asked the Qing for help and their army entered Thang Long. Late in 1788, Nguyen Hue took the throne and marched north."
+  },
+  "next": {
+   "vi": "Nhà Tây Sơn kết thúc, nhà Nguyễn lên thay, rồi tàu chiến phương Tây đến Đà Nẵng.",
+   "en": "The Tay Son fall, the Nguyen dynasty takes over, and later Western warships arrive at Da Nang."
+  }
+ },
+ "ep21b_nhanguyen1802": {
+  "prev": {
+   "vi": "Quang Trung đại phá quân Thanh mùa xuân 1789. Sau đó nhà Tây Sơn suy yếu, và năm 1802 Nguyễn Ánh đánh bại họ để lên ngôi.",
+   "en": "Quang Trung crushed the Qing army in the spring of 1789. The Tay Son later weakened, and in 1802 Nguyen Anh defeated them and took the throne."
+  },
+  "next": {
+   "vi": "Năm 1858, tàu chiến Pháp và Tây Ban Nha nổ súng tấn công cửa biển Đà Nẵng, mở đầu cuộc xâm lược của thực dân Pháp.",
+   "en": "In 1858, French and Spanish warships opened fire on the port of Da Nang, beginning the French colonial invasion."
+  }
+ },
  "ep22_phapxamluoc1858": {
-  "prev": {"vi": "Quang Trung mất năm 1792, và đến năm 1802 Nguyễn Ánh đánh bại Tây Sơn, lập nhà Nguyễn. Năm 1858, gần 70 năm sau trận Đống Đa, liên quân Pháp và Tây Ban Nha tấn công Đà Nẵng.", "en": "Quang Trung died in 1792, and by 1802 Nguyen Anh had defeated the Tay Son and founded the Nguyen dynasty. In 1858, almost 70 years after Dong Da, French and Spanish forces attacked Da Nang."},
-  "next": {"vi": "Nước mất dần độc lập, nhiều người yêu nước đi tìm những con đường cứu nước.", "en": "As the country loses its independence, patriots search for ways to save it."}},
+  "prev": {
+   "vi": "Quang Trung mất năm 1792, và đến năm 1802 Nguyễn Ánh đánh bại Tây Sơn, lập nhà Nguyễn. Năm 1858, gần 70 năm sau trận Đống Đa, liên quân Pháp và Tây Ban Nha tấn công Đà Nẵng.",
+   "en": "Quang Trung died in 1792, and by 1802 Nguyen Anh had defeated the Tay Son and founded the Nguyen dynasty. In 1858, almost 70 years after Dong Da, French and Spanish forces attacked Da Nang."
+  },
+  "next": {
+   "vi": "Nước mất dần độc lập, nhiều người yêu nước đi tìm những con đường cứu nước.",
+   "en": "As the country loses its independence, patriots search for ways to save it."
+  }
+ },
+ "ep23a_yenthe": {
+  "prev": {
+   "vi": "Từ năm 1885, người yêu nước đứng lên, mỗi người chọn một con đường: Cần Vương, Đông Du, Duy Tân, rồi chuyến ra đi năm 1911 của Nguyễn Tất Thành.",
+   "en": "From 1885, patriots stood up, each choosing a path: Can Vuong, Dong Du, Duy Tan, and then Nguyen Tat Thanh's departure in 1911."
+  },
+  "next": {
+   "vi": "Ở một vùng đồi rừng Bắc Giang, nông dân Yên Thế cũng đã đứng lên suốt khoảng 30 năm.",
+   "en": "In a wooded corner of Bac Giang, the farmers of Yen The also rose up for about 30 years."
+  }
+ },
  "ep23_yeunuoc_dautranh": {
-  "prev": {"vi": "Đến năm 1884, nước ta đã bị đặt dưới ách thống trị của Pháp qua nhiều hiệp ước. Từ năm 1885, người yêu nước đứng lên, mỗi người chọn một con đường.", "en": "By 1884, a series of treaties had put the country under French rule. From 1885, patriots stood up, each choosing a different path."},
-  "next": {"vi": "Gần 20 năm sau ngày Nguyễn Tất Thành ra đi: năm 1930 phong trào đấu tranh bùng lên mạnh mẽ.", "en": "Almost 20 years after Nguyen Tat Thanh sailed away: in 1930 the struggle flares up strongly."}},
+  "prev": {
+   "vi": "Đến năm 1884, nước ta đã bị đặt dưới ách thống trị của Pháp qua nhiều hiệp ước. Từ năm 1885, người yêu nước đứng lên, mỗi người chọn một con đường.",
+   "en": "By 1884, a series of treaties had put the country under French rule. From 1885, patriots stood up, each choosing a different path."
+  },
+  "next": {
+   "vi": "Gần 20 năm sau ngày Nguyễn Tất Thành ra đi: năm 1930 phong trào đấu tranh bùng lên mạnh mẽ.",
+   "en": "Almost 20 years after Nguyen Tat Thanh sailed away: in 1930 the struggle flares up strongly."
+  }
+ },
  "ep23b_1930": {
-  "prev": {"vi": "Năm 1911, Nguyễn Tất Thành ra nước ngoài tìm đường cứu nước, sau này ông lấy tên Nguyễn Ái Quốc. Gần 20 năm sau, năm 1930, ông chủ trì hội nghị lập Đảng Cộng sản Việt Nam.", "en": "In 1911, Nguyen Tat Thanh went abroad to find a way to save the country, and he later took the name Nguyen Ai Quoc. Almost 20 years later, in 1930, he led the meeting that founded the Communist Party of Vietnam."},
-  "next": {"vi": "Hơn 10 năm sau: Tổng khởi nghĩa tháng Tám và ngày Độc lập ở Ba Đình.", "en": "More than 10 years later: the August uprising and Independence Day at Ba Dinh."}},
+  "prev": {
+   "vi": "Năm 1911, Nguyễn Tất Thành ra nước ngoài tìm đường cứu nước, sau này ông lấy tên Nguyễn Ái Quốc. Gần 20 năm sau, năm 1930, ông chủ trì hội nghị lập Đảng Cộng sản Việt Nam.",
+   "en": "In 1911, Nguyen Tat Thanh went abroad to find a way to save the country, and he later took the name Nguyen Ai Quoc. Almost 20 years later, in 1930, he led the meeting that founded the Communist Party of Vietnam."
+  },
+  "next": {
+   "vi": "Hơn 10 năm sau: Tổng khởi nghĩa tháng Tám và ngày Độc lập ở Ba Đình.",
+   "en": "More than 10 years later: the August uprising and Independence Day at Ba Dinh."
+  }
+ },
  "ep24_cachmang1945": {
-  "prev": {"vi": "Phong trào 1930 - 1931 bị đàn áp, nhưng cuộc đấu tranh không dừng lại. 14 năm sau, tháng 8 năm 1945, khi Nhật đầu hàng Đồng minh, Việt Minh lãnh đạo Tổng khởi nghĩa.", "en": "The movement of 1930 - 1931 was crushed, but the struggle did not stop. 14 years later, in August 1945, as Japan surrendered to the Allies, the Viet Minh led a general uprising."},
-  "next": {"vi": "Gần 9 năm sau: cuộc kháng chiến chống Pháp đi đến trận quyết định ở Điện Biên Phủ.", "en": "Almost 9 years later: the war against the French reaches its deciding battle at Dien Bien Phu."}},
+  "prev": {
+   "vi": "Phong trào 1930 - 1931 bị đàn áp, nhưng cuộc đấu tranh không dừng lại. 14 năm sau, tháng 8 năm 1945, khi Nhật đầu hàng Đồng minh, Việt Minh lãnh đạo Tổng khởi nghĩa.",
+   "en": "The movement of 1930 - 1931 was crushed, but the struggle did not stop. 14 years later, in August 1945, as Japan surrendered to the Allies, the Viet Minh led a general uprising."
+  },
+  "next": {
+   "vi": "Gần 9 năm sau: cuộc kháng chiến chống Pháp đi đến trận quyết định ở Điện Biên Phủ.",
+   "en": "Almost 9 years later: the war against the French reaches its deciding battle at Dien Bien Phu."
+  }
+ },
+ "ep24b_khangchien1946": {
+  "prev": {
+   "vi": "Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập. Nước non còn nhiều khó khăn, và quân Pháp muốn quay lại.",
+   "en": "On 2 September 1945 President Ho Chi Minh read the Declaration of Independence. The young country still faced hardship, and the French wanted to return."
+  },
+  "next": {
+   "vi": "Sau những năm kháng chiến, ta mở đường tiến tới trận quyết định ở Điện Biên Phủ năm 1954.",
+   "en": "After years of resistance, the way opens to the deciding battle at Dien Bien Phu in 1954."
+  }
+ },
  "ep25_dienbienphu1954": {
-  "prev": {"vi": "Độc lập vừa giành được thì quân Pháp quay lại, và từ cuối năm 1946 cả nước bước vào kháng chiến. Năm 1954, trận lớn nhất diễn ra ở Điện Biên Phủ.", "en": "Soon after independence was won, the French came back, and from late 1946 the whole country was at war. In 1954, the biggest battle took place at Dien Bien Phu."},
-  "next": {"vi": "Đất nước tạm chia hai miền, và một con đường được mở dọc dãy Trường Sơn.", "en": "The country is divided for a time, and a road is opened along the Truong Son mountains."}},
+  "prev": {
+   "vi": "Độc lập vừa giành được thì quân Pháp quay lại, và từ cuối năm 1946 cả nước bước vào kháng chiến. Năm 1954, trận lớn nhất diễn ra ở Điện Biên Phủ.",
+   "en": "Soon after independence was won, the French came back, and from late 1946 the whole country was at war. In 1954, the biggest battle took place at Dien Bien Phu."
+  },
+  "next": {
+   "vi": "Đất nước tạm chia hai miền, và một con đường được mở dọc dãy Trường Sơn.",
+   "en": "The country is divided for a time, and a road is opened along the Truong Son mountains."
+  }
+ },
  "ep25b_1954_1973": {
-  "prev": {"vi": "Sau chiến thắng Điện Biên Phủ, Hiệp định Giơ-ne-vơ năm 1954 tạm chia đất nước ở vĩ tuyến 17. Tổng tuyển cử không diễn ra, rồi chiến tranh lan rộng và Mỹ tham chiến.", "en": "After Dien Bien Phu, the 1954 Geneva Agreements divided the country for a time at the 17th parallel. The planned election never happened, then war spread and the United States joined it."},
-  "next": {"vi": "Hai năm sau Hiệp định Paris: mùa xuân 1975 và ngày đất nước thống nhất.", "en": "Two years after the Paris Accords: spring 1975 and the road to reunification."}},
+  "prev": {
+   "vi": "Sau chiến thắng Điện Biên Phủ, Hiệp định Giơ-ne-vơ năm 1954 tạm chia đất nước ở vĩ tuyến 17. Tổng tuyển cử không diễn ra, rồi chiến tranh lan rộng và Mỹ tham chiến.",
+   "en": "After Dien Bien Phu, the 1954 Geneva Agreements divided the country for a time at the 17th parallel. The planned election never happened, then war spread and the United States joined it."
+  },
+  "next": {
+   "vi": "Hai năm sau Hiệp định Paris: mùa xuân 1975 và ngày đất nước thống nhất.",
+   "en": "Two years after the Paris Accords: spring 1975 and the road to reunification."
+  }
+ },
  "ep26_thongnhat1975": {
-  "prev": {"vi": "Hiệp định Paris năm 1973 đưa quân Mỹ rút về, nhưng chiến sự ở miền Nam chưa dừng. Hai năm sau, mùa xuân 1975, chiến tranh kết thúc.", "en": "The 1973 Paris Accords sent American troops home, but fighting in the South did not stop. Two years later, in spring 1975, the war ended."},
-  "next": {"vi": "10 năm sau khi thống nhất: đất nước còn nhiều khó khăn và bắt đầu công cuộc Đổi Mới.", "en": "10 years after reunification: facing hard times, the country begins the Doi Moi reforms."}},
+  "prev": {
+   "vi": "Hiệp định Paris năm 1973 đưa quân Mỹ rút về, nhưng chiến sự ở miền Nam chưa dừng. Hai năm sau, mùa xuân 1975, chiến tranh kết thúc.",
+   "en": "The 1973 Paris Accords sent American troops home, but fighting in the South did not stop. Two years later, in spring 1975, the war ended."
+  },
+  "next": {
+   "vi": "10 năm sau khi thống nhất: đất nước còn nhiều khó khăn và bắt đầu công cuộc Đổi Mới.",
+   "en": "10 years after reunification: facing hard times, the country begins the Doi Moi reforms."
+  }
+ },
+ "ep26b_1976_1989": {
+  "prev": {
+   "vi": "Năm 1975 chiến tranh kết thúc, và ngày 2/7/1976 đất nước thống nhất mang tên Cộng hòa xã hội chủ nghĩa Việt Nam.",
+   "en": "In 1975 the war ended, and on 2 July 1976 the united country took the name Socialist Republic of Viet Nam."
+  },
+  "next": {
+   "vi": "Cuối năm 1986, Đại hội VI mở đầu công cuộc Đổi Mới, đưa kinh tế và đời sống đi lên.",
+   "en": "At the end of 1986 the Sixth Congress launched Doi Moi, lifting the economy and daily life."
+  }
+ },
  "ep27_doimoi1986": {
-  "prev": {"vi": "Đất nước thống nhất năm 1976 nhưng đời sống còn rất khó khăn. 10 năm sau, năm 1986, công cuộc Đổi Mới bắt đầu.", "en": "The country was reunited in 1976, but life was still very hard. 10 years later, in 1986, the Doi Moi reforms began."},
-  "next": {"vi": "Đây là trang cuối của Cuốn Sách Sử lúc này, còn câu chuyện tiếp theo do chính các em viết nên.", "en": "This is the last page of the Chronicle Book for now, and the next part of the story is yours to write."}}
+  "prev": {
+   "vi": "Đất nước thống nhất năm 1976 nhưng đời sống còn rất khó khăn. 10 năm sau, năm 1986, công cuộc Đổi Mới bắt đầu.",
+   "en": "The country was reunited in 1976, but life was still very hard. 10 years later, in 1986, the Doi Moi reforms began."
+  },
+  "next": {
+   "vi": "Đây là trang cuối của Cuốn Sách Sử lúc này, còn câu chuyện tiếp theo do chính các em viết nên.",
+   "en": "This is the last page of the Chronicle Book for now, and the next part of the story is yours to write."
+  }
+ }
 }

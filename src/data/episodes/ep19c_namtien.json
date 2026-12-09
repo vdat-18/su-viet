@@ -18,8 +18,8 @@
   "en": "From 1558 the Nguyen lords and the people of Dang Trong opened land step by step to the south: Phu Yen (1611), Khanh Hoa (1653), Gia Dinh prefecture (1698), Ha Tien (1708), and by about 1757 the Southwest. Vietnamese, Chinese, Cham and Khmer people cleared land together. In the level you defend a fictional band of settlers from fictional forest bandits and wild beasts."
  },
  "objective": {
-  "vi": "Bảo vệ đoàn khẩn hoang hư cấu trước toán cướp rừng và thú dữ hư cấu!",
-  "en": "Defend a fictional band of settlers from fictional forest bandits and wild beasts!"
+  "vi": "Dọn bốn mảnh rừng hoang thành ruộng và bảo vệ đoàn khẩn hoang hư cấu trước toán cướp rừng và thú dữ hư cấu!",
+  "en": "Clear four patches of wild forest for fields and defend a fictional band of settlers from fictional forest bandits and wild beasts!"
  },
  "art": {
   "bg": "ep13_lehoan981_bg",
@@ -30,23 +30,23 @@
   "terrain": "land",
   "objective": "defend",
   "modifier": "none",
-  "rule": "none",
+  "rule": "khai_hoang",
   "faction_color": "#4f6b35",
   "waves": [
    {
-    "light": 3,
-    "archer": 0,
-    "heavy": 0
-   },
-   {
-    "light": 3,
+    "light": 4,
     "archer": 1,
-    "heavy": 1
+    "heavy": 0
    },
    {
     "light": 4,
     "archer": 2,
     "heavy": 2
+   },
+   {
+    "light": 5,
+    "archer": 3,
+    "heavy": 3
    }
   ],
   "boss": {
@@ -54,9 +54,9 @@
     "vi": "Con hổ dữ của rừng (hư cấu)",
     "en": "The fierce tiger of the forest (fictional)"
    },
-   "hp": 500,
+   "hp": 600,
    "escort": {
-    "light": 2
+    "light": 3
    }
   }
  },
@@ -68,8 +68,8 @@
     "c19c_luudan"
    ],
    "text": {
-    "vi": "Ở bài trước, đất nước bị chia đôi: Đàng Ngoài của chúa Trịnh, Đàng Trong của các chúa Nguyễn. Đàng Trong bắt đầu từ năm 1558, khi Nguyễn Hoàng vào trấn thủ Thuận Hóa, vùng đất ở cực nam của đất nước lúc bấy giờ. Từ đó, người Việt dần đi về phương Nam để lập làng.",
-    "en": "In the last episode the country was split: Dang Ngoai of the Trinh lords and Dang Trong of the Nguyen lords. Dang Trong began in 1558, when Nguyen Hoang went to govern Thuan Hoa, the southernmost part of the country at that time. From then on, Vietnamese people moved step by step to the south to build villages."
+    "vi": "Ở bài trước, đất nước bị chia đôi: Đàng Ngoài của chúa Trịnh, Đàng Trong của các chúa Nguyễn. Đàng Trong thường được tính từ năm 1558, khi Nguyễn Hoàng vào trấn thủ Thuận Hóa, vùng đất phía nam xa kinh đô Thăng Long. Người ta thường tính Đàng Trong từ thời điểm này. Từ đó, người Việt dần đi về phương Nam để lập làng.",
+    "en": "In the last episode the country was split: Dang Ngoai of the Trinh lords and Dang Trong of the Nguyen lords. Dang Trong is usually counted from 1558, when Nguyen Hoang went to govern Thuan Hoa, a southern land far from the capital Thang Long. Dang Trong is usually counted from this moment. From then on, Vietnamese people moved step by step to the south to build villages."
    }
   },
   {
@@ -91,8 +91,8 @@
     "c19c_khanhhoa"
    ],
    "text": {
-    "vi": "Năm 1611, quân chúa Nguyễn lấy vùng đất nam đèo Cù Mông và lập phủ Phú Yên. Năm 1653, vùng Khánh Hòa ngày nay được lập thành dinh Thái Khang. Việc mở đất lúc này có cả khai hoang lẫn chiến tranh với Champa.",
-    "en": "In 1611 the Nguyen lord's troops took the land south of the Cu Mong Pass and set up Phu Yen prefecture. In 1653 the Khanh Hoa area of today became the Thai Khang district. At this stage, opening new land meant both clearing land and war with Champa."
+    "vi": "Năm 1611, quân chúa Nguyễn lấy vùng đất nam đèo Cù Mông và lập phủ Phú Yên. Năm 1653, vùng Khánh Hòa ngày nay được lập thành dinh Thái Khang. Việc mở đất lúc này có cả khai hoang lẫn chiến tranh với Champa, một vương quốc đã sống ở đó hơn một nghìn năm.",
+    "en": "In 1611 the Nguyen lord's troops took the land south of the Cu Mong Pass and set up Phu Yen prefecture. In 1653 the Khanh Hoa area of today became the Thai Khang district. At this stage, opening new land meant both clearing land and war with Champa, a kingdom that had lived there for over a thousand years."
    }
   },
   {
@@ -222,8 +222,8 @@
  ],
  "tips": [
   {
-   "vi": "Đây là màn phòng thủ. Hãy đứng gần giữa khu làng mới để bảo vệ đoàn khẩn hoang và đừng đuổi theo quá xa.",
-   "en": "This is a defend level. Stay near the middle of the new village to protect the settlers and do not chase too far."
+   "vi": "Đứng trong mảnh rừng hoang (không có địch gần) cho tới khi vòng đầy để dọn đất: mỗi mảnh xong, em được hồi sức và thêm một người giúp.",
+   "en": "Stand in a patch of wild forest (with no enemy near) until the ring fills to clear it: each cleared patch heals you and brings a helper."
   },
   {
    "vi": "Hạ cung thủ trước, vì chúng bắn từ xa và gây nhiều phiền toái.",
@@ -252,8 +252,8 @@
    {
     "who": "ong_su",
     "name": {
-     "vi": "Ông sử",
-     "en": "The historian"
+     "vi": "Ông Sử",
+     "en": "Ong Su"
     },
     "text": {
      "vi": "Một con hổ dữ hư cấu xuất hiện giữa rừng. Hãy bảo vệ đoàn khẩn hoang!",
@@ -265,8 +265,8 @@
    {
     "who": "ong_su",
     "name": {
-     "vi": "Ông sử",
-     "en": "The historian"
+     "vi": "Ông Sử",
+     "en": "Ong Su"
     },
     "text": {
      "vi": "Nó đã yếu đi. Giữ vững vòng bảo vệ và đánh dứt điểm!",
@@ -329,8 +329,8 @@
     "en": "Who already lived in the south?"
    },
    "body": {
-    "vi": "Từ Quảng Nam trở vào đến Bình Thuận là đất của Champa, người Chăm sống ở đó từ hơn một nghìn năm. Đồng bằng sông Cửu Long từng là nơi có Phù Nam và văn hóa Óc Eo (khoảng thế kỷ 1 đến thế kỷ 6), sau thuộc Chân Lạp của người Khmer. Còn có nhiều dân tộc khác như Stiêng, Mạ, Chơ Ro, và người Hoa. Cuộc mở đất của người Việt diễn ra giữa những cộng đồng đó.",
-    "en": "From Quang Nam down to Binh Thuan was Champa, where the Cham had lived for more than a thousand years. The Mekong Delta was once home to Funan and the Oc Eo culture (about the 1st to the 6th century), and later belonged to Chan Lap of the Khmer. Other peoples such as the Stieng, Ma, Cho Ro and the Chinese also lived there. The Vietnamese settlement took place among these communities."
+    "vi": "Từ Quảng Nam trở vào đến Bình Thuận là đất của Champa, người Chăm sống ở đó từ hơn một nghìn năm. Đồng bằng sông Cửu Long từng là nơi có Phù Nam và văn hóa Óc Eo (khoảng thế kỷ 1 đến thế kỷ 6–7), sau thuộc Chân Lạp của người Khmer. Còn có nhiều dân tộc khác như Stiêng, Mạ, Chơ Ro, và người Hoa. Cuộc mở đất của người Việt diễn ra giữa những cộng đồng đó.",
+    "en": "From Quang Nam down to Binh Thuan was Champa, where the Cham had lived for more than a thousand years. The Mekong Delta was once home to Funan and the Oc Eo culture (about the 1st to the 6th-7th century), and later belonged to Chan Lap of the Khmer. Other peoples such as the Stieng, Ma, Cho Ro and the Chinese also lived there. The Vietnamese settlement took place among these communities."
    },
    "source": "Wikipedia vi/en: Champa, Phù Nam, Óc Eo, Chân Lạp; SGK Lịch sử và Địa lí 8: bài Vương quốc Champa và Phù Nam; Wikipedia vi: Nam tiến",
    "vocab": [
@@ -375,8 +375,8 @@
     "en": "Thai Khang district, Khanh Hoa (1653)"
    },
    "body": {
-    "vi": "Năm 1653, quân chúa Nguyễn Phúc Tần đánh Champa, tiến đến vùng Khánh Hòa ngày nay và lập dinh Thái Khang. Phần đất Champa còn lại nhỏ hẹp dần qua các thập kỷ sau và cuối cùng bị sáp nhập hẳn vào Đại Việt vào đầu thế kỷ 19. Tháp Chàm Po Nagar ở Nha Trang và các cộng đồng người Chăm ở Ninh Thuận, Bình Thuận vẫn còn đến nay.",
-    "en": "In 1653 the army of Lord Nguyen Phuc Tan fought Champa, advanced into what is now Khanh Hoa and set up Thai Khang district. The remaining Champa lands shrank over the following decades and were finally joined to Dai Viet in the early 19th century. The Po Nagar Cham towers in Nha Trang and the Cham communities in Ninh Thuan and Binh Thuan still exist today."
+    "vi": "Năm 1653, theo sử Việt, quân Champa đánh vào Phú Yên; quân chúa Nguyễn Phúc Tần đáp trả, tiến đến vùng Khánh Hòa ngày nay và lập dinh Thái Khang, lấy sông Phan Rang làm ranh giới (đất phía tây vẫn thuộc Champa). Phần đất Champa còn lại nhỏ hẹp dần qua các thập kỷ sau và cuối cùng bị sáp nhập hẳn vào Việt Nam vào năm 1832, đầu thế kỷ 19. Tháp Chàm Po Nagar ở Nha Trang và các cộng đồng người Chăm ở Ninh Thuận, Bình Thuận vẫn còn đến nay.",
+    "en": "In 1653, according to Viet records, Cham troops attacked Phu Yen; the army of Lord Nguyen Phuc Tan answered, advanced into what is now Khanh Hoa and set up Thai Khang district, with the Phan Rang River as the border (land to the west stayed Cham). The remaining Champa lands shrank over the following decades and were finally joined to Vietnam in 1832, in the early 19th century. The Po Nagar Cham towers in Nha Trang and the Cham communities in Ninh Thuan and Binh Thuan still exist today."
    },
    "source": "Wikipedia vi: Khánh Hòa, Lịch sử Champa; Wikipedia en: Champa, Nguyễn lords; SGK Lịch sử và Địa lí 8 (tóm tắt trên loigiaihay.com)",
    "vocab": [
@@ -536,8 +536,8 @@
     "en": "The Southwest completed (about 1757)"
    },
    "body": {
-    "vi": "Trong khoảng 1750 đến 1757, Chân Lạp và Mạc Thiên Tứ lần lượt dâng đất cho chúa Nguyễn, chúa Nguyễn Phúc Khoát đặt thêm các đạo như Đông Khẩu, Tân Châu, Châu Đốc, và cho Long Xuyên, Kiên Giang thuộc Hà Tiên. Từ đó phần lớn vùng đồng bằng sông Cửu Long, tới Cà Mau, thuộc Đàng Trong. Các mốc cụ thể mỗi sách ghi hơi khác nhau, vì vậy người ta nói chung là \"khoảng năm 1757\".",
-    "en": "Between about 1750 and 1757, Chan Lap and Mac Thien Tu offered lands to the Nguyen lord, and Lord Nguyen Phuc Khoat set up additional districts such as Dong Khau, Tan Chau and Chau Doc, and attached Long Xuyen and Kien Giang to Ha Tien. From then, most of the Mekong Delta down to Ca Mau belonged to Dang Trong. Books give slightly different dates, so people usually say \"about 1757\"."
+    "vi": "Trong khoảng 1750 đến 1757, Chân Lạp và Mạc Thiên Tứ lần lượt dâng đất cho chúa Nguyễn, chúa Nguyễn Phúc Khoát đặt thêm các đạo như Đông Khẩu, Tân Châu, Châu Đốc, và cho Long Xuyên, Kiên Giang thuộc Hà Tiên. Từ đó phần lớn vùng đồng bằng sông Cửu Long, tới Cà Mau, thuộc Đàng Trong. Khi đó Chân Lạp suy yếu vì tranh chấp nội bộ và sức ép bên ngoài, và sử Campuchia nhìn việc này như một sự mất đất của họ. Các mốc cụ thể mỗi sách ghi hơi khác nhau, vì vậy người ta nói chung là \"khoảng năm 1757\".",
+    "en": "Between about 1750 and 1757, Chan Lap and Mac Thien Tu offered lands to the Nguyen lord, and Lord Nguyen Phuc Khoat set up additional districts such as Dong Khau, Tan Chau and Chau Doc, and attached Long Xuyen and Kien Giang to Ha Tien. From then, most of the Mekong Delta down to Ca Mau belonged to Dang Trong. Chan Lap was then weak from internal disputes and outside pressure, and Cambodian history sees this as a loss of its land. Books give slightly different dates, so people usually say \"about 1757\"."
    },
    "source": "Wikipedia vi: Nam tiến, Nguyễn Phúc Khoát, Châu Đốc, Đồng bằng sông Cửu Long; SGK Lịch sử và Địa lí 8: bài Công cuộc khai phá vùng đất phía Nam; Wikipedia en: Nguyễn lords",
    "vocab": [

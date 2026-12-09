@@ -18,8 +18,8 @@
   "en": "From 192 the Cham built a kingdom in central Vietnam, raising towers at My Son and Po Nagar and trading by sea. Champa sometimes fought and sometimes made peace with Dai Viet. Today the Cham are one of Vietnam's peoples."
  },
  "objective": {
-  "vi": "Giữ bến cảng buôn bán khỏi toán cướp biển và đánh bại thủ lĩnh chúng!",
-  "en": "Guard the trading harbour from the pirate gang and defeat their leader!"
+  "vi": "Giữ bến cảng buôn bán: nhận hàng từ thuyền buôn và đánh bại thủ lĩnh toán cướp biển hư cấu!",
+  "en": "Guard the trading harbour: receive cargo from merchant ships and defeat the leader of the fictional pirate gang!"
  },
  "art": {
   "bg": "ep13_lehoan981_bg",
@@ -34,18 +34,18 @@
   "waves": [
    {
     "light": 3,
-    "archer": 1,
-    "heavy": 0
-   },
-   {
-    "light": 4,
     "archer": 2,
-    "heavy": 1
+    "heavy": 0
    },
    {
     "light": 4,
     "archer": 3,
     "heavy": 2
+   },
+   {
+    "light": 5,
+    "archer": 4,
+    "heavy": 3
    }
   ],
   "boss": {
@@ -53,12 +53,13 @@
     "vi": "Thủ lĩnh cướp biển (hư cấu)",
     "en": "Pirate leader (fictional)"
    },
-   "hp": 500,
+   "hp": 600,
    "escort": {
     "light": 2,
-    "heavy": 1
+    "heavy": 2
    }
-  }
+  },
+  "rule": "cang_buon"
  },
  "intro": [
   {
@@ -161,12 +162,13 @@
    "art": "ep04b_champa_b10",
    "who": "ong_su",
    "text": {
-    "vi": "Đại Việt và Champa lúc đánh nhau, lúc hòa hảo. Năm 1069 vua Lý Thánh Tông đánh Chế Củ. Năm 1306 công chúa Huyền Trân về làm vợ vua Chế Mân.",
-    "en": "Dai Viet and Champa sometimes fought and sometimes made peace. In 1069 King Ly Thanh Tong attacked Che Cu. In 1306 Princess Huyen Tran married King Che Man."
+    "vi": "Đại Việt và Champa lúc đánh nhau, lúc hòa hảo, và bên nào cũng có lúc thắng. Năm 1069 vua Lý Thánh Tông đánh Chế Củ. Năm 1306 công chúa Huyền Trân về làm vợ vua Chế Mân. Năm 1377 quân của vua Chế Bồng Nga thắng quân Trần.",
+    "en": "Dai Viet and Champa sometimes fought and sometimes made peace, and each side won at times. In 1069 King Ly Thanh Tong attacked Che Cu. In 1306 Princess Huyen Tran married King Che Man. In 1377 the army of King Che Bong Nga defeated the Tran army."
    },
    "unlock": [
     "c04b_1069",
-    "c04b_1306"
+    "c04b_1306",
+    "c04b_1377"
    ]
   },
   {
@@ -210,8 +212,8 @@
    "en": "Champa had many regions such as Indrapura, Vijaya, Kauthara and Panduranga, and was known for Cham towers and sea trade."
   },
   {
-   "vi": "Champa và Đại Việt khi chiến khi hòa: 1069, 1306, 1471.",
-   "en": "Champa and Dai Viet fought and made peace by turns: 1069, 1306, 1471."
+   "vi": "Champa và Đại Việt khi chiến khi hòa: 1069, 1306, 1377, 1471; bên nào cũng có lúc thắng.",
+   "en": "Champa and Dai Viet fought and made peace by turns: 1069, 1306, 1377, 1471; each side won at times."
   },
   {
    "vi": "Dara và cướp biển là hư cấu; bà Po Nagar là truyền thuyết. Người Chăm ngày nay là một dân tộc của Việt Nam.",
@@ -220,8 +222,8 @@
  ],
  "tips": [
   {
-   "vi": "Giữ đội hình gần nhau để bảo vệ bến cảng.",
-   "en": "Keep your formation close to protect the harbour."
+   "vi": "Khi có thuyền buôn cập bến, đứng ở bến cho tới khi vòng đầy: em được hồi sức và thêm lính giữ cảng.",
+   "en": "When a merchant ship docks, stand at the quay until the ring fills: you recover strength and gain a harbour guard."
   },
   {
    "vi": "Cung thủ địch bắn từ xa, hãy hạ chúng trước.",
@@ -304,8 +306,8 @@
     "en": "The year 192: Lam Ap"
    },
    "body": {
-    "vi": "Năm 192, ở vùng Tượng Lâm thuộc quận Nhật Nam của nhà Hán, một người tên Khu Liên nổi dậy và lập nước riêng. Sử Trung Hoa gọi nước ấy là Lâm Ấp. Đây thường được xem là khởi đầu của vương quốc Champa.",
-    "en": "In 192, in the Tuong Lam area of the Han commandery of Nhat Nam, a man named Khu Lien rose up and founded a state of his own. Chinese records call it Lam Ap. This is usually seen as the beginning of the Champa kingdom."
+    "vi": "Năm 192, ở vùng Tượng Lâm thuộc quận Nhật Nam của nhà Hán, một người tên Khu Liên nổi dậy và lập nước riêng. Sử Trung Hoa gọi nước ấy là Lâm Ấp. Đây thường được xem là khởi đầu của vương quốc Champa. Các nhà nghiên cứu còn bàn về mối liên hệ giữa Lâm Ấp và Champa về sau; nhiều người cho rằng văn hóa Sa Huỳnh là nền tảng bản địa của người Chăm.",
+    "en": "In 192, in the Tuong Lam area of the Han commandery of Nhat Nam, a man named Khu Lien rose up and founded a state of his own. Chinese records call it Lam Ap. This is usually seen as the beginning of the Champa kingdom. Researchers still discuss how Lam Ap relates to the later Champa; many think the Sa Huynh culture was a local base of the Cham."
    },
    "source": "Wikipedia vi: Chăm Pa; Wikipedia en: Champa; Đại Việt sử ký toàn thư (qua nguồn thứ cấp)",
    "vocab": [
@@ -396,8 +398,8 @@
     "en": "Cham culture"
    },
    "body": {
-    "vi": "Người Chăm nói một ngôn ngữ thuộc nhóm Nam Đảo, từng khắc bia ký bằng chữ Phạn và chữ Chăm cổ. Họ nổi tiếng với tháp gạch, tượng đá sa thạch, múa và nhạc, gốm và dệt. Tôn giáo lúc đầu chịu ảnh hưởng Ấn Độ giáo và Phật giáo, về sau nhiều người Chăm theo Hồi giáo.",
-    "en": "The Cham speak a language of the Austronesian family and carved inscriptions in Sanskrit and Old Cham. They are known for brick towers, sandstone sculpture, dance and music, pottery and weaving. Their religion was first shaped by Hinduism and Buddhism; later many Cham followed Islam."
+    "vi": "Người Chăm nói một ngôn ngữ thuộc nhóm Nam Đảo, từng khắc bia ký bằng chữ Phạn và chữ Chăm cổ. Họ nổi tiếng với tháp gạch, tượng đá sa thạch, múa và nhạc, gốm và dệt. Tôn giáo lúc đầu chịu ảnh hưởng Ấn Độ giáo và Phật giáo, về sau nhiều người Chăm theo Hồi giáo, còn một số vẫn giữ đạo Bà La Môn.",
+    "en": "The Cham speak a language of the Austronesian family and carved inscriptions in Sanskrit and Old Cham. They are known for brick towers, sandstone sculpture, dance and music, pottery and weaving. Their religion was first shaped by Hinduism and Buddhism; later many Cham followed Islam, while some kept the Brahmanic faith."
    },
    "source": "Wikipedia vi: Chăm Pa; Wikipedia en: Champa",
    "vocab": [
@@ -442,8 +444,8 @@
     "en": "The year 1069"
    },
    "body": {
-    "vi": "Đại Việt và Champa có lúc đánh nhau, có lúc giao hảo. Năm 1069 vua Lý Thánh Tông đem quân đánh Champa và bắt được vua Chăm là Chế Củ. Sau đó Chế Củ dâng ba châu Địa Lý, Ma Linh, Bố Chính ở vùng Quảng Bình, Quảng Trị ngày nay.",
-    "en": "Dai Viet and Champa sometimes fought and sometimes kept friendly ties. In 1069 King Ly Thanh Tong led an army against Champa and captured the Cham king Che Cu. Che Cu then gave up three districts, Dia Ly, Ma Linh and Bo Chinh, in today's Quang Binh and Quang Tri area."
+    "vi": "Đại Việt và Champa có lúc đánh nhau, có lúc giao hảo. Theo sử Đại Việt, năm 1069 vua Lý Thánh Tông đem quân đánh Champa vì vua Chăm không còn giữ lễ triều cống, và bắt được vua Chăm là Chế Củ. Sau đó Chế Củ dâng ba châu Địa Lý, Ma Linh, Bố Chính ở vùng Quảng Bình, Quảng Trị ngày nay.",
+    "en": "Dai Viet and Champa sometimes fought and sometimes kept friendly ties. According to Dai Viet records, in 1069 King Ly Thanh Tong led an army against Champa because the Cham king no longer paid tribute, and captured the Cham king Che Cu. Che Cu then gave up three districts, Dia Ly, Ma Linh and Bo Chinh, in today's Quang Binh and Quang Tri area."
    },
    "source": "Đại Việt sử ký toàn thư (qua nguồn thứ cấp); Wikipedia vi: Lý Thánh Tông",
    "vocab": [
@@ -458,6 +460,29 @@
    ]
   },
   {
+   "id": "c04b_1377",
+   "kind": "true",
+   "title": {
+    "vi": "Năm 1377: vua Chế Bồng Nga",
+    "en": "The year 1377: King Che Bong Nga"
+   },
+   "body": {
+    "vi": "Quan hệ Champa và Đại Việt không chỉ có phía Đại Việt thắng. Năm 1377 vua Trần Duệ Tông đem quân đánh Champa nhưng bị quân của vua Chế Bồng Nga phục kích gần Đồ Bàn (Vijaya) và tử trận. Trong những năm sau, quân Chăm nhiều lần tiến đánh vùng Thăng Long (các sách ghi năm hơi khác nhau, như 1371, 1378, 1383). Đây là thời Champa mạnh.",
+    "en": "Relations between Champa and Dai Viet were not only Dai Viet victories. In 1377 King Tran Due Tong led an army against Champa but was ambushed by the army of King Che Bong Nga near Do Ban (Vijaya) and died in battle. In the following years Cham armies several times attacked the Thang Long area (books give slightly different years, such as 1371, 1378 and 1383). It was a time of Cham strength."
+   },
+   "source": "Wikipedia en: Champa–Đại Việt War (1367–1390), Trần Duệ Tông; Wikipedia vi: Chế Bồng Nga; Đại Việt sử ký toàn thư (qua nguồn thứ cấp)",
+   "vocab": [
+    {
+     "vi": "phục kích",
+     "en": "ambush"
+    },
+    {
+     "vi": "tử trận",
+     "en": "to die in battle"
+    }
+   ]
+  },
+  {
    "id": "c04b_1306",
    "kind": "true",
    "title": {
@@ -465,8 +490,8 @@
     "en": "The year 1306: Princess Huyen Tran"
    },
    "body": {
-    "vi": "Năm 1306, công chúa Huyền Trân của nhà Trần được gả cho vua Chăm là Chế Mân. Chế Mân dâng hai châu Ô và Lý làm sính lễ. Về sau vùng này được đổi tên và nay thuộc Huế và Quảng Trị. Đây là một ví dụ về hòa hiếu giữa hai nước.",
-    "en": "In 1306 Princess Huyen Tran of the Tran family was married to the Cham king Che Man. Che Man gave the districts of O and Ly as a wedding gift. The area was later renamed and now lies in Hue and Quang Tri. It is an example of friendship between the two countries."
+    "vi": "Năm 1306, công chúa Huyền Trân của nhà Trần được gả cho vua Chăm là Chế Mân. Chế Mân dâng hai châu Ô và Lý làm sính lễ. Về sau vùng này được đổi tên và nay thuộc Huế và Quảng Trị. Đây là một ví dụ về hòa hiếu giữa hai nước. Chế Mân mất năm 1307 và quan hệ hai nước về sau lại có lúc căng thẳng.",
+    "en": "In 1306 Princess Huyen Tran of the Tran family was married to the Cham king Che Man. Che Man gave the districts of O and Ly as a wedding gift. The area was later renamed and now lies in Hue and Quang Tri. It is an example of friendship between the two countries. Che Man died in 1307, and relations later became tense again at times."
    },
    "source": "Wikipedia vi: Huyền Trân; Đại Việt sử ký toàn thư (qua nguồn thứ cấp)",
    "vocab": [
@@ -488,8 +513,8 @@
     "en": "The year 1471: Vijaya"
    },
    "body": {
-    "vi": "Năm 1471 vua Lê Thánh Tông đem quân chiếm Vijaya, kinh đô Champa lúc đó ở Bình Định, và bắt vua Chăm là Trà Toàn. Vùng đất này được đặt thành đạo thừa tuyên Quảng Nam. Phần đất phía nam của người Chăm còn tồn tại thêm một thời gian dài nữa.",
-    "en": "In 1471 King Le Thanh Tong led an army that took Vijaya, then the Cham capital in Binh Dinh, and captured the Cham king Tra Toan. The area was made the province of Quang Nam. The Cham lands further south lasted for a long time after that."
+    "vi": "Năm 1471 vua Lê Thánh Tông đem quân chiếm Vijaya, kinh đô Champa lúc đó ở Bình Định, và bắt vua Chăm là Trà Toàn. Vùng đất này được đặt thành đạo thừa tuyên Quảng Nam, một đơn vị hành chính mới. Cuộc chiến gây nhiều thương vong và là một mất mát lớn của người Chăm. Phần đất phía nam của Champa còn tồn tại thêm nhiều thế kỷ, đến năm 1832 mới bị triều Nguyễn sáp nhập.",
+    "en": "In 1471 King Le Thanh Tong led an army that took Vijaya, then the Cham capital in Binh Dinh, and captured the Cham king Tra Toan. The area was made the Quang Nam circuit (a new province-level unit). The war caused many casualties and was a great loss for the Cham. The southern part of Champa lasted for centuries more, until the Nguyen dynasty joined it to Vietnam in 1832."
    },
    "source": "Wikipedia vi: Lê Thánh Tông; Wikipedia en: Champa; Đại Việt sử ký toàn thư (qua nguồn thứ cấp)",
    "vocab": [

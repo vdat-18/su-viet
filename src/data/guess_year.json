@@ -1,0 +1,1676 @@
+{
+ "note": "Event bank for Doan nam (guess the year). Every entry comes from a dated sentence of the codex card 'cx' of episode 'ep' (src/data/episodes). label: true | disputed (disputed entries are scored leniently and show a range). year_to = end of the range when sources differ.",
+ "events": [
+  {
+   "id": "hongbang_start",
+   "year": -2879,
+   "label": "disputed",
+   "ep": "ep01_hongbang",
+   "cx": "c01_legend_status",
+   "text": {
+    "vi": "Sách cổ như Đại Việt sử ký toàn thư chép thời Hồng Bàng (các vua Hùng) bắt đầu từ năm nào?",
+    "en": "Which year do old books such as the Dai Viet su ky toan thu give for the start of the Hong Bang period (the Hung Kings)?"
+   },
+   "why": {
+    "vi": "Đây chỉ là niên đại theo truyền thống, chưa được chứng minh bằng bằng chứng khảo cổ; thời Hồng Bàng được xem là truyền thuyết.",
+    "en": "This is only the traditional date, not proven by archaeology; the Hong Bang period is regarded as legend."
+   }
+  },
+  {
+   "id": "hongbang_end",
+   "year": -258,
+   "label": "disputed",
+   "ep": "ep02_aduongvuong",
+   "cx": "c02_au_lac",
+   "text": {
+    "vi": "Theo sử cũ, Thục Phán đánh bại vua Hùng cuối cùng và lập nước Âu Lạc vào khoảng năm nào?",
+    "en": "According to the old histories, around which year did Thuc Phan defeat the last Hung King and found Au Lac?"
+   },
+   "year_to": -257,
+   "why": {
+    "vi": "Sử cũ chép khoảng 258 đến 257 TCN. Đây là niên đại theo sử cũ, còn tranh luận.",
+    "en": "The old histories give about 258 to 257 BCE. It is the old chronology and is debated."
+   }
+  },
+  {
+   "id": "annex_zhao",
+   "year": -207,
+   "label": "disputed",
+   "ep": "ep03_trieuda",
+   "cx": "c03_179",
+   "text": {
+    "vi": "Triệu Đà sáp nhập Âu Lạc vào Nam Việt vào năm nào? (các sách ghi khác nhau)",
+    "en": "In which year did Zhao Tuo annex Au Lac into Nam Viet? (books differ)"
+   },
+   "year_to": -179,
+   "why": {
+    "vi": "Sử cũ ghi 207 TCN; nhiều sách hiện đại dùng khoảng 179 TCN. Vì vậy mốc này là một khoảng.",
+    "en": "The old histories say 207 BCE; many modern books use about 179 BCE. So this date is a range."
+   }
+  },
+  {
+   "id": "namviet_found",
+   "year": -204,
+   "label": "disputed",
+   "ep": "ep03_trieuda",
+   "cx": "c03_nam_viet",
+   "text": {
+    "vi": "Triệu Đà lập nước Nam Việt, đóng đô ở Phiên Ngung và xưng Vũ Vương khoảng năm nào?",
+    "en": "Around which year did Zhao Tuo found Nam Viet, with its capital at Panyu, and take the title Vu Vuong?"
+   },
+   "why": {
+    "vi": "Sách ghi là khoảng năm 204 TCN, nên đây là mốc gần đúng.",
+    "en": "Books give about 204 BCE, so this is an approximate date."
+   }
+  },
+  {
+   "id": "lugia_envoy",
+   "year": -196,
+   "label": "true",
+   "ep": "ep03_trieuda",
+   "cx": "c03_han_relations",
+   "text": {
+    "vi": "Sứ giả Lục Giả của nhà Hán thuyết phục Triệu Đà thần phục trên danh nghĩa vào năm nào?",
+    "en": "In which year did the Han envoy Lu Jia persuade Zhao Tuo to submit in name?"
+   }
+  },
+  {
+   "id": "zhao_submit",
+   "year": -179,
+   "label": "true",
+   "ep": "ep03_trieuda",
+   "cx": "c03_han_relations",
+   "text": {
+    "vi": "Dưới thời Hán Văn Đế, Triệu Đà lại thần phục và bỏ danh hiệu đế vào năm nào?",
+    "en": "Under Emperor Wen of Han, in which year did Zhao Tuo submit again and give up the title of emperor?"
+   }
+  },
+  {
+   "id": "lugia_kills",
+   "year": -112,
+   "label": "true",
+   "ep": "ep03_trieuda",
+   "cx": "c03_han_111",
+   "text": {
+    "vi": "Thừa tướng Lữ Gia giết vua Triệu Hưng và mẹ ông vào năm nào?",
+    "en": "In which year did the Nam Viet chancellor Lu Jia kill King Zhao Xing and his mother?"
+   }
+  },
+  {
+   "id": "han_destroys",
+   "year": -111,
+   "label": "true",
+   "ep": "ep03_trieuda",
+   "cx": "c03_han_111",
+   "text": {
+    "vi": "Hán Vũ Đế đem quân diệt Nam Việt và chia đất thành các quận vào năm nào?",
+    "en": "In which year did Emperor Wu of Han destroy Nam Viet and divide the land into commanderies?"
+   }
+  },
+  {
+   "id": "hat_mon",
+   "year": 40,
+   "label": "true",
+   "ep": "ep04_haibatrung",
+   "cx": "c04_hat_mon",
+   "text": {
+    "vi": "Hai Bà Trưng dựng cờ khởi nghĩa ở cửa sông Hát vào mùa xuân năm nào?",
+    "en": "In which year did the Trung Sisters raise the banner of revolt at the mouth of the Hat River, in spring?"
+   },
+   "why": {
+    "vi": "Theo sách sử, khởi nghĩa nổ ra mùa xuân năm 40.",
+    "en": "According to the history books, the uprising broke out in the spring of 40."
+   }
+  },
+  {
+   "id": "ma_yuan_sent",
+   "year": 41,
+   "label": "true",
+   "ep": "ep04_haibatrung",
+   "cx": "c04_ma_yuan",
+   "text": {
+    "vi": "Vua Hán Quang Vũ giao cho Mã Viện đem quân đánh Giao Chỉ vào năm nào?",
+    "en": "In which year did Emperor Guangwu of Han send Ma Yuan with an army against Giao Chi?"
+   }
+  },
+  {
+   "id": "lang_bac",
+   "year": 42,
+   "label": "true",
+   "ep": "ep04_haibatrung",
+   "cx": "c04_ma_yuan",
+   "text": {
+    "vi": "Quân khởi nghĩa thua ở vùng Lãng Bạc vào mùa xuân năm nào?",
+    "en": "In which year did the rebel army lose at Lang Bac, in spring?"
+   }
+  },
+  {
+   "id": "khulien",
+   "year": 192,
+   "label": "true",
+   "ep": "ep04b_champa",
+   "cx": "c04b_192",
+   "text": {
+    "vi": "Khu Liên nổi dậy ở Tượng Lâm và lập nước riêng, mở đầu cho Lâm Ấp, vào năm nào?",
+    "en": "In which year did Khu Lien rise at Tuong Lam and found his own kingdom, the start of Lam Ap?"
+   }
+  },
+  {
+   "id": "chemo_1069",
+   "year": 1069,
+   "label": "true",
+   "ep": "ep04b_champa",
+   "cx": "c04b_1069",
+   "text": {
+    "vi": "Vua Lý Thánh Tông đánh Champa và bắt được vua Chăm Chế Củ vào năm nào?",
+    "en": "In which year did King Ly Thanh Tong attack Champa and capture the Cham king Che Cu?"
+   }
+  },
+  {
+   "id": "huyentran",
+   "year": 1306,
+   "label": "true",
+   "ep": "ep04b_champa",
+   "cx": "c04b_1306",
+   "text": {
+    "vi": "Công chúa Huyền Trân của nhà Trần được gả cho vua Chăm Chế Mân vào năm nào?",
+    "en": "In which year was Princess Huyen Tran of the Tran married to the Cham king Che Man?"
+   }
+  },
+  {
+   "id": "vijaya",
+   "year": 1471,
+   "label": "true",
+   "ep": "ep19_lethanhtong",
+   "cx": "c19_champa",
+   "text": {
+    "vi": "Lê Thánh Tông thân chinh đánh Champa và chiếm kinh đô Vijaya vào năm nào?",
+    "en": "In which year did Le Thanh Tong lead the campaign against Champa and take the capital Vijaya?"
+   }
+  },
+  {
+   "id": "myson_unesco",
+   "year": 1999,
+   "label": "true",
+   "ep": "ep04b_champa",
+   "cx": "c04b_myson",
+   "text": {
+    "vi": "UNESCO công nhận thánh địa Mỹ Sơn là Di sản Thế giới vào năm nào?",
+    "en": "In which year did UNESCO recognise the My Son sanctuary as a World Heritage Site?"
+   }
+  },
+  {
+   "id": "malleret",
+   "year": 1944,
+   "label": "true",
+   "ep": "ep04c_phunam_oceo",
+   "cx": "c04c_malleret",
+   "text": {
+    "vi": "Nhà khảo cổ Louis Malleret cho khai quật ở Óc Eo vào năm nào?",
+    "en": "In which year did the archaeologist Louis Malleret excavate at Oc Eo?"
+   }
+  },
+  {
+   "id": "dongson_found",
+   "year": 1924,
+   "label": "true",
+   "ep": "ep00_tiensu_dongson",
+   "cx": "c00_dong_son",
+   "text": {
+    "vi": "Hiện vật đồng được phát hiện ở làng Đông Sơn (Thanh Hóa), đặt tên cho một nền văn hóa, vào năm nào?",
+    "en": "In which year were bronze objects found at Dong Son village (Thanh Hoa), giving a culture its name?"
+   }
+  },
+  {
+   "id": "bachieu248",
+   "year": 248,
+   "label": "true",
+   "ep": "ep05_batrieu",
+   "cx": "c05_uprising_248",
+   "text": {
+    "vi": "Người dân Cửu Chân nổi dậy chống nhà Đông Ngô, mở đầu khởi nghĩa Bà Triệu, vào năm nào?",
+    "en": "In which year did the people of Cuu Chan rise against the Eastern Wu, the start of Lady Trieu's uprising?"
+   }
+  },
+  {
+   "id": "lyby_rise",
+   "year": 541,
+   "label": "disputed",
+   "ep": "ep06_lynamde",
+   "cx": "c06_ly_bi",
+   "text": {
+    "vi": "Lý Bí nổi dậy chống nhà Lương vào năm nào? (các sách chép khác nhau)",
+    "en": "In which year did Ly Bi rise against the Liang? (books differ)"
+   },
+   "year_to": 543,
+   "why": {
+    "vi": "Sách giáo khoa ghi 542, một số sách khác ghi 541 hoặc 543.",
+    "en": "Textbooks give 542; some other books give 541 or 543."
+   }
+  },
+  {
+   "id": "vanxuan",
+   "year": 544,
+   "label": "true",
+   "ep": "ep06_lynamde",
+   "cx": "c06_van_xuan",
+   "text": {
+    "vi": "Lý Bí xưng đế (Lý Nam Đế) và đặt tên nước là Vạn Xuân vào năm nào?",
+    "en": "In which year did Ly Bi proclaim himself emperor and name the country Van Xuan?"
+   }
+  },
+  {
+   "id": "liang_return",
+   "year": 545,
+   "label": "true",
+   "ep": "ep06_lynamde",
+   "cx": "c06_liang",
+   "text": {
+    "vi": "Nhà Lương sai quân sang đánh Vạn Xuân, có Dương Phiêu và Trần Bá Tiên, vào năm nào?",
+    "en": "In which year did the Liang send an army against Van Xuan, with Duong Phieu and Tran Ba Tien?"
+   }
+  },
+  {
+   "id": "gianing",
+   "year": 546,
+   "label": "true",
+   "ep": "ep06_lynamde",
+   "cx": "c06_liang",
+   "text": {
+    "vi": "Thành Gia Ninh của Vạn Xuân thất thủ vào năm nào?",
+    "en": "In which year did Gia Ninh fortress of Van Xuan fall?"
+   }
+  },
+  {
+   "id": "lynamde_death",
+   "year": 547,
+   "label": "disputed",
+   "ep": "ep06_lynamde",
+   "cx": "c06_khuat_lao",
+   "text": {
+    "vi": "Lý Nam Đế mất ở hang Khuất Lão vào khoảng năm nào?",
+    "en": "Around which year did Ly Nam De die at Khuat Lao cave?"
+   },
+   "year_to": 548,
+   "why": {
+    "vi": "Một số sách chép năm 547, một số chép 548; vì vậy đây là mốc gần đúng.",
+    "en": "Some books say 547, others 548, so this is approximate."
+   }
+  },
+  {
+   "id": "hauly",
+   "year": 571,
+   "label": "true",
+   "ep": "ep06_lynamde",
+   "cx": "c06_after",
+   "text": {
+    "vi": "Lý Phật Tử đánh Triệu Việt Vương rồi lên ngôi, gọi là Hậu Lý Nam Đế, vào năm nào?",
+    "en": "In which year did Ly Phat Tu defeat Trieu Viet Vuong and take the throne as Hau Ly Nam De?"
+   }
+  },
+  {
+   "id": "suitang602",
+   "year": 602,
+   "label": "disputed",
+   "ep": "ep06_lynamde",
+   "cx": "c06_after",
+   "text": {
+    "vi": "Quân nhà Tùy kéo sang và nước Vạn Xuân kết thúc vào năm nào?",
+    "en": "In which year did the Sui army come and the Van Xuan state end?"
+   },
+   "year_to": 603,
+   "why": {
+    "vi": "Phần lớn sách ghi 602, một vài sách ghi 603.",
+    "en": "Most books say 602, a few say 603."
+   }
+  },
+  {
+   "id": "anam_dohophu",
+   "year": 679,
+   "label": "true",
+   "ep": "ep07_maithucloan_phunghung",
+   "cx": "c07_bac_thuoc",
+   "text": {
+    "vi": "Nhà Đường lập An Nam đô hộ phủ để cai trị vùng đất của người Việt vào năm nào?",
+    "en": "In which year did the Tang set up the Protectorate of An Nam to rule the Viet lands?"
+   }
+  },
+  {
+   "id": "mai_thuc_loan",
+   "year": 713,
+   "label": "disputed",
+   "ep": "ep07_maithucloan_phunghung",
+   "cx": "c07_mai_dates",
+   "text": {
+    "vi": "Mai Thúc Loan khởi nghĩa vào năm nào? (các nguồn ghi khác nhau)",
+    "en": "In which year did Mai Thuc Loan rise? (sources differ)"
+   },
+   "year_to": 722,
+   "why": {
+    "vi": "Sử đời Đường ghi 722; một số sách Việt và sách giáo khoa ghi 713.",
+    "en": "Tang histories say 722; some Vietnamese books and textbooks say 713."
+   }
+  },
+  {
+   "id": "phung_an",
+   "year": 791,
+   "label": "disputed",
+   "ep": "ep07_maithucloan_phunghung",
+   "cx": "c07_phung_dates",
+   "text": {
+    "vi": "Phùng An quy phục nhà Đường vào năm nào? (các nguồn ghi khác nhau)",
+    "en": "In which year did Phung An submit to the Tang? (sources differ)"
+   },
+   "year_to": 803,
+   "why": {
+    "vi": "Có nguồn ghi 791, có nguồn ghi 803.",
+    "en": "Some sources say 791, others 803."
+   }
+  },
+  {
+   "id": "khuc_start",
+   "year": 905,
+   "label": "true",
+   "ep": "ep08_khuc",
+   "cx": "c08_khuc_thua_du",
+   "text": {
+    "vi": "Khúc Thừa Dụ vào thành Đại La và tự xưng tiết độ sứ vào năm nào?",
+    "en": "In which year did Khuc Thua Du enter Dai La and call himself tiet do su?"
+   }
+  },
+  {
+   "id": "khuc_hao",
+   "year": 907,
+   "label": "true",
+   "ep": "ep08_khuc",
+   "cx": "c08_khuc_hao",
+   "text": {
+    "vi": "Khúc Hạo nối chức cha làm tiết độ sứ vào năm nào?",
+    "en": "In which year did Khuc Hao succeed his father as tiet do su?"
+   }
+  },
+  {
+   "id": "khuc_my",
+   "year": 917,
+   "label": "true",
+   "ep": "ep08_khuc",
+   "cx": "c08_khuc_thua_my",
+   "text": {
+    "vi": "Khúc Thừa Mỹ nối quyền cha và xin Hậu Lương công nhận vào năm nào?",
+    "en": "In which year did Khuc Thua My take over from his father and ask the Later Liang to recognise him?"
+   }
+  },
+  {
+   "id": "khuc_end",
+   "year": 923,
+   "label": "disputed",
+   "ep": "ep08_khuc",
+   "cx": "c08_dates",
+   "text": {
+    "vi": "Thời họ Khúc kết thúc (Nam Hán chiếm Đại La) vào năm nào? (các sử ghi khác nhau)",
+    "en": "In which year did the Khuc era end (Southern Han seized Dai La)? (histories differ)"
+   },
+   "year_to": 930,
+   "why": {
+    "vi": "Toàn thư và Cương mục ghi 923, các sử Trung Quốc cũ ghi 930; nhiều nhà sử học nghiêng về 930.",
+    "en": "The Toan thu and Cuong muc say 923, old Chinese histories say 930; many historians favour 930."
+   }
+  },
+  {
+   "id": "duongdinhnghe",
+   "year": 931,
+   "label": "true",
+   "ep": "ep10_duongdinhnghe931",
+   "cx": "c10_931",
+   "text": {
+    "vi": "Dương Đình Nghệ đuổi quân Nam Hán khỏi Đại La vào năm nào?",
+    "en": "In which year did Duong Dinh Nghe drive the Southern Han army out of Dai La?"
+   }
+  },
+  {
+   "id": "kieu_kills",
+   "year": 937,
+   "label": "true",
+   "ep": "ep10_duongdinhnghe931",
+   "cx": "c10_937",
+   "text": {
+    "vi": "Dương Đình Nghệ bị Kiều Công Tiễn giết hại vào mùa xuân năm nào?",
+    "en": "In which year, in spring, was Duong Dinh Nghe killed by Kieu Cong Tien?"
+   }
+  },
+  {
+   "id": "bachdang938",
+   "year": 938,
+   "label": "true",
+   "ep": "ep11_bachdang938",
+   "cx": "c938_ngo_quyen",
+   "text": {
+    "vi": "Ngô Quyền đại phá quân Nam Hán trên sông Bạch Đằng vào năm nào?",
+    "en": "In which year did Ngo Quyen crush the Southern Han fleet on the Bach Dang River?"
+   }
+  },
+  {
+   "id": "ngo_king",
+   "year": 939,
+   "label": "true",
+   "ep": "ep11_bachdang938",
+   "cx": "c938_after",
+   "text": {
+    "vi": "Ngô Quyền xưng vương và đóng đô ở Cổ Loa vào năm nào?",
+    "en": "In which year did Ngo Quyen proclaim himself king and make Co Loa his capital?"
+   }
+  },
+  {
+   "id": "ngo_death",
+   "year": 944,
+   "label": "true",
+   "ep": "ep11_bachdang938",
+   "cx": "c938_after",
+   "text": {
+    "vi": "Ngô Quyền mất vào năm nào?",
+    "en": "In which year did Ngo Quyen die?"
+   }
+  },
+  {
+   "id": "dinh968",
+   "year": 968,
+   "label": "true",
+   "ep": "ep12_dinhbolinh",
+   "cx": "c12_968",
+   "text": {
+    "vi": "Loạn 12 sứ quân chấm dứt, Đinh Bộ Lĩnh được tôn là Vạn Thắng Vương vào năm nào?",
+    "en": "In which year did the Rebellion of the 12 Warlords end and Dinh Bo Linh become Van Thang Vuong?"
+   }
+  },
+  {
+   "id": "thaibinh970",
+   "year": 970,
+   "label": "true",
+   "ep": "ep12_dinhbolinh",
+   "cx": "c12_thai_binh",
+   "text": {
+    "vi": "Đinh Tiên Hoàng đặt niên hiệu Thái Bình và cho đúc tiền Thái Bình hưng bảo vào năm nào?",
+    "en": "In which year did Dinh Tien Hoang set the era name Thai Binh and cast Thai Binh hung bao coins?"
+   }
+  },
+  {
+   "id": "dinh_killed",
+   "year": 979,
+   "label": "true",
+   "ep": "ep13_lehoan981",
+   "cx": "c13_background",
+   "text": {
+    "vi": "Đinh Tiên Hoàng và con là Đinh Liễn bị giết trong cung vào tháng 10 năm nào?",
+    "en": "In which year, in October, were Dinh Tien Hoang and his son Dinh Lien killed in the palace?"
+   }
+  },
+  {
+   "id": "lehoan_throne",
+   "year": 980,
+   "label": "true",
+   "ep": "ep13_lehoan981",
+   "cx": "c13_throne",
+   "text": {
+    "vi": "Thái hậu Dương Vân Nga và các tướng tôn Lê Hoàn lên ngôi vua vào năm nào?",
+    "en": "In which year did Queen Mother Duong Van Nga and the generals raise Le Hoan to the throne?"
+   }
+  },
+  {
+   "id": "song_withdraw",
+   "year": 981,
+   "label": "true",
+   "ep": "ep13_lehoan981",
+   "cx": "c13_aftermath",
+   "text": {
+    "vi": "Quân Tống bị đánh bại và rút lui vào tháng 4 năm nào?",
+    "en": "In which year, in April, did the defeated Song army withdraw?"
+   }
+  },
+  {
+   "id": "le_end",
+   "year": 1009,
+   "label": "true",
+   "ep": "ep14_lythaito1010",
+   "cx": "c14_le_end",
+   "text": {
+    "vi": "Vua Lê Long Đĩnh của nhà Tiền Lê mất vào tháng 11 năm nào?",
+    "en": "In which year, in November, did King Le Long Dinh of the Early Le die?"
+   }
+  },
+  {
+   "id": "dodo1010",
+   "year": 1010,
+   "label": "true",
+   "ep": "ep14_lythaito1010",
+   "cx": "c14_move_1010",
+   "text": {
+    "vi": "Lý Thái Tổ dời đô từ Hoa Lư về Thăng Long (Đại La) vào năm nào?",
+    "en": "In which year did Ly Thai To move the capital from Hoa Lu to Thang Long (Dai La)?"
+   },
+   "why": {
+    "vi": "Theo Toàn thư, vua dời đô vào tháng 7 năm Canh Tuất (1010).",
+    "en": "According to the Toan thu, the king moved the capital in the seventh month of the year Canh Tuat (1010)."
+   }
+  },
+  {
+   "id": "ly_taito_death",
+   "year": 1028,
+   "label": "true",
+   "ep": "ep14_lythaito1010",
+   "cx": "c14_after",
+   "text": {
+    "vi": "Lý Thái Tổ, vị vua đầu nhà Lý, mất vào năm nào?",
+    "en": "In which year did Ly Thai To, the first Ly king, die?"
+   }
+  },
+  {
+   "id": "vanmieu1070",
+   "year": 1070,
+   "label": "true",
+   "ep": "ep19_lethanhtong",
+   "cx": "c19_temple",
+   "text": {
+    "vi": "Vua Lý Thánh Tông cho xây Văn Miếu để thờ Khổng Tử vào năm nào?",
+    "en": "In which year did King Ly Thanh Tong have the Temple of Literature built to honour Confucius?"
+   }
+  },
+  {
+   "id": "quoctugiam",
+   "year": 1076,
+   "label": "true",
+   "ep": "ep19_lethanhtong",
+   "cx": "c19_temple",
+   "text": {
+    "vi": "Quốc Tử Giám, trường đại học đầu tiên của nước ta, được lập trong khuôn viên Văn Miếu vào năm nào?",
+    "en": "In which year was the Quoc Tu Giam, our first university, set up inside the Temple of Literature?"
+   }
+  },
+  {
+   "id": "ungchau",
+   "year": 1076,
+   "label": "true",
+   "ep": "ep15_lythuongkiet1077",
+   "cx": "c15_ung_chau",
+   "text": {
+    "vi": "Thành Ung Châu bị vây hơn bốn mươi ngày rồi thất thủ vào đầu năm nào?",
+    "en": "In which year, early on, did Ung Chau fall after a siege of more than forty days?"
+   }
+  },
+  {
+   "id": "nhunguyet",
+   "year": 1077,
+   "label": "true",
+   "ep": "ep15_lythuongkiet1077",
+   "cx": "c15_counter",
+   "text": {
+    "vi": "Quân ta vượt sông đánh vào các doanh trại Tống, mở đầu trận Như Nguyệt, vào đầu năm nào?",
+    "en": "In which year, early on, did our army cross the river and strike the Song camps, the start of the Nhu Nguyet battle?"
+   }
+  },
+  {
+   "id": "ly_end",
+   "year": 1225,
+   "label": "true",
+   "ep": "ep14_lythaito1010",
+   "cx": "c14_after",
+   "text": {
+    "vi": "Nhà Lý tồn tại đến năm nào?",
+    "en": "Until which year did the Ly dynasty last?"
+   }
+  },
+  {
+   "id": "dongbodau",
+   "year": 1258,
+   "label": "true",
+   "ep": "ep16_diephong_mongnguyen",
+   "cx": "c16_1258",
+   "text": {
+    "vi": "Quân Mông Cổ từ Vân Nam vào Đại Việt, chiếm Thăng Long; trận Đông Bộ Đầu diễn ra vào năm nào?",
+    "en": "In which year did the Mongols enter Dai Viet from Yunnan and take Thang Long, before the Dong Bo Dau battle?"
+   }
+  },
+  {
+   "id": "dienhong",
+   "year": 1284,
+   "label": "disputed",
+   "ep": "ep16_diephong_mongnguyen",
+   "cx": "c16_dien_hong",
+   "text": {
+    "vi": "Hội nghị Diên Hồng họp vào năm nào? (các sách ghi khác nhau)",
+    "en": "In which year was the Dien Hong conference held? (books differ)"
+   },
+   "year_to": 1285,
+   "why": {
+    "vi": "Cuối năm 1284 theo nhiều sách; một số sách ghi đầu năm 1285.",
+    "en": "Late 1284 according to many books; some give early 1285."
+   }
+  },
+  {
+   "id": "chuongduong",
+   "year": 1285,
+   "label": "true",
+   "ep": "ep16_diephong_mongnguyen",
+   "cx": "c16_chuong_duong",
+   "text": {
+    "vi": "Quân Trần thắng ở Tây Kết, Hàm Tử và Chương Dương, rồi tiến về Thăng Long vào mùa hè năm nào?",
+    "en": "In which year, in summer, did the Tran win at Tay Ket, Ham Tu and Chuong Duong and advance on Thang Long?"
+   }
+  },
+  {
+   "id": "yuan3",
+   "year": 1287,
+   "label": "true",
+   "ep": "ep16_diephong_mongnguyen",
+   "cx": "c16_after",
+   "text": {
+    "vi": "Quân Nguyên quay lại xâm lược Đại Việt lần thứ ba vào năm nào?",
+    "en": "In which year did the Yuan return to invade Dai Viet for the third time?"
+   }
+  },
+  {
+   "id": "bachdang1288",
+   "year": 1288,
+   "label": "true",
+   "ep": "ep17_bachdang1288",
+   "cx": "c17_battle",
+   "text": {
+    "vi": "Trận Bạch Đằng, nơi hạm đội Nguyên bị đánh tan, diễn ra ngày 9 tháng 4 năm nào?",
+    "en": "In which year, on 9 April, was the Bach Dang battle in which the Yuan fleet was destroyed?"
+   }
+  },
+  {
+   "id": "banknote1396",
+   "year": 1396,
+   "label": "true",
+   "ep": "ep17b_nhaho1400",
+   "cx": "c17b_money_land",
+   "text": {
+    "vi": "Hồ Quý Ly cho phát hành tiền giấy Thông bảo hội sao thay tiền đồng vào năm nào?",
+    "en": "In which year did Ho Quy Ly issue the paper money Thong bao hoi sao in place of copper coins?"
+   }
+  },
+  {
+   "id": "tay_do",
+   "year": 1397,
+   "label": "true",
+   "ep": "ep17b_nhaho1400",
+   "cx": "c17b_tay_do",
+   "text": {
+    "vi": "Hồ Quý Ly cho xây thành Tây Đô ở Vĩnh Lộc, Thanh Hóa, rồi dời kinh đô về đó vào năm nào?",
+    "en": "In which year did Ho Quy Ly build the Tay Do citadel at Vinh Loc, Thanh Hoa, and move the capital there?"
+   }
+  },
+  {
+   "id": "han_dien",
+   "year": 1397,
+   "label": "true",
+   "ep": "ep17b_nhaho1400",
+   "cx": "c17b_money_land",
+   "text": {
+    "vi": "Phép hạn điền, giới hạn ruộng đất mỗi người được giữ, ban hành vào năm nào?",
+    "en": "In which year was the land-limit law (han dien) issued, capping how much land one person could hold?"
+   }
+  },
+  {
+   "id": "ho_throne",
+   "year": 1400,
+   "label": "true",
+   "ep": "ep17b_nhaho1400",
+   "cx": "c17b_ho_quy_ly",
+   "text": {
+    "vi": "Hồ Quý Ly phế vua Trần Thiếu Đế, lên ngôi và đổi tên nước thành Đại Ngu vào năm nào?",
+    "en": "In which year did Ho Quy Ly depose Tran Thieu De, take the throne and rename the country Dai Ngu?"
+   }
+  },
+  {
+   "id": "han_no",
+   "year": 1401,
+   "label": "true",
+   "ep": "ep17b_nhaho1400",
+   "cx": "c17b_money_land",
+   "text": {
+    "vi": "Phép hạn nô, giới hạn số nô tì, được đặt ra vào năm nào?",
+    "en": "In which year was the slave-limit law (han no) introduced?"
+   }
+  },
+  {
+   "id": "exam1404",
+   "year": 1404,
+   "label": "true",
+   "ep": "ep17b_nhaho1400",
+   "cx": "c17b_exams",
+   "text": {
+    "vi": "Kỳ thi có thêm phần viết chữ và làm toán vào năm nào?",
+    "en": "In which year did the examination add writing and mathematics?"
+   }
+  },
+  {
+   "id": "ming1406",
+   "year": 1406,
+   "label": "true",
+   "ep": "ep17b_nhaho1400",
+   "cx": "c17b_ming_invasion",
+   "text": {
+    "vi": "Nhà Minh đưa về nước một người tự nhận là con cháu vua Trần, rồi đem quân sang đánh vào năm nào?",
+    "en": "In which year did the Ming bring a claimed Tran descendant to the border and send an army?"
+   }
+  },
+  {
+   "id": "da_bang",
+   "year": 1407,
+   "label": "true",
+   "ep": "ep17b_nhaho1400",
+   "cx": "c17b_da_bang",
+   "text": {
+    "vi": "Đa Bang thất thủ, nhà Hồ sụp đổ, nước ta thành tỉnh Giao Chỉ của nhà Minh vào năm nào?",
+    "en": "In which year did Da Bang fall, the Ho collapse, and our country become the Ming province of Giao Chi?"
+   }
+  },
+  {
+   "id": "hoithe",
+   "year": 1416,
+   "label": "true",
+   "ep": "ep18_lamson1418",
+   "cx": "c18_le_loi",
+   "text": {
+    "vi": "Lê Lợi cùng 18 người thề đánh quân Minh ở Lũng Nhai vào đầu năm nào?",
+    "en": "In which year, early on, did Le Loi and 18 companions swear at Lung Nhai to fight the Ming?"
+   }
+  },
+  {
+   "id": "lamson1418",
+   "year": 1418,
+   "label": "true",
+   "ep": "ep18_lamson1418",
+   "cx": "c18_le_loi",
+   "text": {
+    "vi": "Lê Lợi xưng Bình Định vương, dựng cờ khởi nghĩa Lam Sơn ngày 7/2 năm nào?",
+    "en": "In which year, on 7 February, did Le Loi take the title Binh Dinh Vuong and raise the Lam Son banner?"
+   }
+  },
+  {
+   "id": "totdong",
+   "year": 1426,
+   "label": "true",
+   "ep": "ep18_lamson1418",
+   "cx": "c18_tot_dong",
+   "text": {
+    "vi": "Trận Tốt Động – Chúc Động diễn ra vào tháng 11 năm nào?",
+    "en": "In which year, in November, were the battles of Tot Dong and Chuc Dong fought?"
+   }
+  },
+  {
+   "id": "chilang",
+   "year": 1427,
+   "label": "true",
+   "ep": "ep18_lamson1418",
+   "cx": "c18_chi_lang",
+   "text": {
+    "vi": "Viện binh nhà Minh do Liễu Thăng chỉ huy bị phục kích ở ải Chi Lăng vào cuối năm nào?",
+    "en": "In which year, late on, was the Ming relief army under Liu Sheng ambushed at Chi Lang pass?"
+   }
+  },
+  {
+   "id": "lele",
+   "year": 1428,
+   "label": "true",
+   "ep": "ep18_lamson1418",
+   "cx": "c18_dynasty",
+   "text": {
+    "vi": "Lê Lợi lên ngôi hoàng đế ngày 29/4, lập nhà Hậu Lê, vào năm nào?",
+    "en": "In which year, on 29 April, did Le Loi become emperor and found the Later Le dynasty?"
+   }
+  },
+  {
+   "id": "le_loi_death",
+   "year": 1433,
+   "label": "true",
+   "ep": "ep18_lamson1418",
+   "cx": "c18_dynasty",
+   "text": {
+    "vi": "Lê Lợi mất vào năm nào?",
+    "en": "In which year did Le Loi die?"
+   }
+  },
+  {
+   "id": "thanhtong",
+   "year": 1460,
+   "label": "true",
+   "ep": "ep19_lethanhtong",
+   "cx": "c19_reign",
+   "text": {
+    "vi": "Lê Thánh Tông lên ngôi vào tháng 6 năm nào?",
+    "en": "In which year, in June, did Le Thanh Tong take the throne?"
+   }
+  },
+  {
+   "id": "hongduc",
+   "year": 1470,
+   "label": "true",
+   "ep": "ep19_lethanhtong",
+   "cx": "c19_reign",
+   "text": {
+    "vi": "Niên hiệu Hồng Đức của Lê Thánh Tông bắt đầu vào năm nào?",
+    "en": "In which year did Le Thanh Tong's Hong Duc era name begin?"
+   }
+  },
+  {
+   "id": "toanthu",
+   "year": 1479,
+   "label": "true",
+   "ep": "ep19_lethanhtong",
+   "cx": "c19_history",
+   "text": {
+    "vi": "Bộ Đại Việt sử ký toàn thư hoàn thành vào năm nào?",
+    "en": "In which year was the Dai Viet su ky toan thu completed?"
+   }
+  },
+  {
+   "id": "hongduc_law",
+   "year": 1483,
+   "label": "disputed",
+   "ep": "ep19_lethanhtong",
+   "cx": "c19_law",
+   "text": {
+    "vi": "Bộ luật Hồng Đức thường được cho là ban hành vào năm nào?",
+    "en": "In which year is the Hong Duc legal code usually said to have been issued?"
+   },
+   "why": {
+    "vi": "Năm ban hành chưa thống nhất giữa các nguồn; 1483 là năm thường được nêu.",
+    "en": "Sources do not agree on the year; 1483 is the one most often given."
+   }
+  },
+  {
+   "id": "stelae",
+   "year": 1484,
+   "label": "true",
+   "ep": "ep19_lethanhtong",
+   "cx": "c19_stelae",
+   "text": {
+    "vi": "Từ năm nào các bia đá khắc tên người đỗ tiến sĩ bắt đầu được dựng ở Văn Miếu?",
+    "en": "From which year were stone stelae with the names of doctoral graduates first set up at the Temple of Literature?"
+   }
+  },
+  {
+   "id": "mac1527",
+   "year": 1527,
+   "label": "true",
+   "ep": "ep19b_trinhnguyen",
+   "cx": "c19b_mac",
+   "text": {
+    "vi": "Mạc Đăng Dung buộc vua Lê Cung Hoàng nhường ngôi và lập nhà Mạc vào năm nào?",
+    "en": "In which year did Mac Dang Dung force King Le Cung Hoang to abdicate and found the Mac dynasty?"
+   }
+  },
+  {
+   "id": "nambac1533",
+   "year": 1533,
+   "label": "true",
+   "ep": "ep19b_trinhnguyen",
+   "cx": "c19b_nambac",
+   "text": {
+    "vi": "Nguyễn Kim lập Lê Trang Tông lên ngôi để khôi phục nhà Lê vào năm nào?",
+    "en": "In which year did Nguyen Kim enthrone Le Trang Tong to restore the Le dynasty?"
+   }
+  },
+  {
+   "id": "nguyenhoang",
+   "year": 1558,
+   "label": "true",
+   "ep": "ep19b_trinhnguyen",
+   "cx": "c19b_nguyenhoang",
+   "text": {
+    "vi": "Nguyễn Hoàng xin vào trấn thủ Thuận Hóa vào năm nào?",
+    "en": "In which year did Nguyen Hoang ask to go and govern Thuan Hoa?"
+   }
+  },
+  {
+   "id": "thang_long_1592",
+   "year": 1592,
+   "label": "true",
+   "ep": "ep19b_trinhnguyen",
+   "cx": "c19b_nambac",
+   "text": {
+    "vi": "Nam triều chiếm lại Thăng Long, họ Mạc rút lên Cao Bằng vào năm nào?",
+    "en": "In which year did the Southern court retake Thang Long, with the Mac retreating to Cao Bang?"
+   }
+  },
+  {
+   "id": "phuyen",
+   "year": 1611,
+   "label": "true",
+   "ep": "ep19c_namtien",
+   "cx": "c19c_phuyen",
+   "text": {
+    "vi": "Chúa Nguyễn Hoàng lập phủ Phú Yên vào năm nào?",
+    "en": "In which year did Lord Nguyen Hoang set up Phu Yen prefecture?"
+   }
+  },
+  {
+   "id": "ngocvan",
+   "year": 1620,
+   "label": "disputed",
+   "ep": "ep19c_namtien",
+   "cx": "c19c_chanlap",
+   "text": {
+    "vi": "Theo nhiều sách, công chúa Nguyễn Phúc Ngọc Vạn kết hôn với vua Chân Lạp Chey Chettha II vào khoảng năm nào?",
+    "en": "According to many books, around which year did Princess Nguyen Phuc Ngoc Van marry King Chey Chettha II of Cambodia?"
+   },
+   "why": {
+    "vi": "Sách chỉ ghi \"khoảng năm 1620\", nên đây là mốc gần đúng.",
+    "en": "Books only say \"about 1620\", so this is approximate."
+   }
+  },
+  {
+   "id": "trinh_nguyen_war",
+   "year": 1627,
+   "label": "true",
+   "ep": "ep19b_trinhnguyen",
+   "cx": "c19b_war",
+   "text": {
+    "vi": "Cuộc chiến tranh Trịnh – Nguyễn bắt đầu từ năm nào?",
+    "en": "In which year did the Trinh-Nguyen war begin?"
+   }
+  },
+  {
+   "id": "khanhhoa",
+   "year": 1653,
+   "label": "true",
+   "ep": "ep19c_namtien",
+   "cx": "c19c_khanhhoa",
+   "text": {
+    "vi": "Quân chúa Nguyễn Phúc Tần tiến đến vùng Khánh Hòa và lập dinh Thái Khang vào năm nào?",
+    "en": "In which year did Lord Nguyen Phuc Tan's army reach the Khanh Hoa area and found Thai Khang camp?"
+   }
+  },
+  {
+   "id": "gianh1672",
+   "year": 1672,
+   "label": "disputed",
+   "ep": "ep19b_trinhnguyen",
+   "cx": "c19b_war",
+   "text": {
+    "vi": "Hai bên Trịnh – Nguyễn ngừng chiến, lấy sông Gianh làm ranh giới, vào năm nào?",
+    "en": "In which year did Trinh and Nguyen stop fighting, taking the Gianh River as the border?"
+   },
+   "year_to": 1673,
+   "why": {
+    "vi": "Phần lớn sách ghi 1672; một số sách nước ngoài ghi 1673.",
+    "en": "Most books say 1672; some foreign books say 1673."
+   }
+  },
+  {
+   "id": "hoa1679",
+   "year": 1679,
+   "label": "true",
+   "ep": "ep19c_namtien",
+   "cx": "c19c_hoa",
+   "text": {
+    "vi": "Nhóm người Hoa do Dương Ngạn Địch và Trần Thượng Xuyên đứng đầu xin vào Đàng Trong vào năm nào?",
+    "en": "In which year did the Chinese group led by Duong Ngan Dich and Tran Thuong Xuyen ask to settle in Dang Trong?"
+   }
+  },
+  {
+   "id": "giadinh1698",
+   "year": 1698,
+   "label": "true",
+   "ep": "ep19c_namtien",
+   "cx": "c19c_giadinh",
+   "text": {
+    "vi": "Nguyễn Hữu Cảnh vào kinh lược vùng đất phía nam, lập phủ Gia Định, vào năm nào?",
+    "en": "In which year did Nguyen Huu Canh go south and establish Gia Dinh prefecture?"
+   }
+  },
+  {
+   "id": "hatien",
+   "year": 1708,
+   "label": "true",
+   "ep": "ep19c_namtien",
+   "cx": "c19c_hatien",
+   "text": {
+    "vi": "Mạc Cửu xin thuộc về chúa Nguyễn và được phong tổng binh Hà Tiên vào năm nào?",
+    "en": "In which year did Mac Cuu submit to the Nguyen lord and become commander of Ha Tien?"
+   }
+  },
+  {
+   "id": "taysonrise",
+   "year": 1771,
+   "label": "true",
+   "ep": "ep20_taysonraygam",
+   "cx": "c20_brothers",
+   "text": {
+    "vi": "Ba anh em Nguyễn Nhạc, Nguyễn Huệ, Nguyễn Lữ khởi nghĩa ở Tây Sơn, Bình Định, vào năm nào?",
+    "en": "In which year did the three Nguyen brothers rise at Tay Son, Binh Dinh?"
+   }
+  },
+  {
+   "id": "quynhon1773",
+   "year": 1773,
+   "label": "true",
+   "ep": "ep20_taysonraygam",
+   "cx": "c20_rise",
+   "text": {
+    "vi": "Tây Sơn chiếm Quy Nhơn vào năm nào?",
+    "en": "In which year did the Tay Son take Quy Nhon?"
+   }
+  },
+  {
+   "id": "thai_duc",
+   "year": 1778,
+   "label": "true",
+   "ep": "ep20_taysonraygam",
+   "cx": "c20_rise",
+   "text": {
+    "vi": "Nguyễn Nhạc xưng hoàng đế, niên hiệu Thái Đức, đóng đô ở Quy Nhơn vào năm nào?",
+    "en": "In which year did Nguyen Nhac proclaim himself emperor, era name Thai Duc, with his capital at Quy Nhon?"
+   }
+  },
+  {
+   "id": "raygam",
+   "year": 1785,
+   "label": "true",
+   "ep": "ep20_taysonraygam",
+   "cx": "c20_nguyen_hue",
+   "text": {
+    "vi": "Nguyễn Huệ dẫn quân vào Nam, phục kích ở Rạch Gầm – Xoài Mút, vào đầu năm nào?",
+    "en": "In which year, early on, did Nguyen Hue lead his army south and ambush the Siamese at Rach Gam - Xoai Mut?"
+   }
+  },
+  {
+   "id": "quangtrung_throne",
+   "year": 1788,
+   "label": "true",
+   "ep": "ep21_quangtrung1789",
+   "cx": "c21_proclaim",
+   "text": {
+    "vi": "Nguyễn Huệ lên ngôi hoàng đế, hiệu Quang Trung, khoảng 22/12 năm nào?",
+    "en": "In which year, around 22 December, did Nguyen Hue become emperor with the reign name Quang Trung?"
+   }
+  },
+  {
+   "id": "ngochoi1789",
+   "year": 1789,
+   "label": "true",
+   "ep": "ep21_quangtrung1789",
+   "cx": "c21_ngoc_hoi",
+   "text": {
+    "vi": "Quân Tây Sơn thắng trận Ngọc Hồi, Đống Đa vào dịp Tết năm nào (ngày 30/1)?",
+    "en": "In which year, at the Lunar New Year (30 January), did the Tay Son win at Ngoc Hoi and Dong Da?"
+   }
+  },
+  {
+   "id": "gialong",
+   "year": 1802,
+   "label": "true",
+   "ep": "ep21b_nhanguyen1802",
+   "cx": "c21b_gialong",
+   "text": {
+    "vi": "Nguyễn Ánh lên ngôi hoàng đế, niên hiệu Gia Long, lập triều Nguyễn vào năm nào?",
+    "en": "In which year did Nguyen Anh become emperor, era name Gia Long, founding the Nguyen dynasty?"
+   }
+  },
+  {
+   "id": "vietnam1804",
+   "year": 1804,
+   "label": "true",
+   "ep": "ep21b_nhanguyen1802",
+   "cx": "c21b_vietnam",
+   "text": {
+    "vi": "Quốc hiệu Việt Nam được chính thức đặt vào năm nào?",
+    "en": "In which year was the name Viet Nam officially adopted?"
+   }
+  },
+  {
+   "id": "hue1805",
+   "year": 1805,
+   "label": "true",
+   "ep": "ep21b_nhanguyen1802",
+   "cx": "c21b_hue",
+   "text": {
+    "vi": "Triều đình bắt đầu xây kinh thành Huế bên sông Hương từ năm nào?",
+    "en": "From which year did the court begin to build the Hue citadel beside the Perfume River?"
+   }
+  },
+  {
+   "id": "luat1815",
+   "year": 1815,
+   "label": "true",
+   "ep": "ep21b_nhanguyen1802",
+   "cx": "c21b_luat",
+   "text": {
+    "vi": "Bộ luật Hoàng Việt luật lệ (luật Gia Long) được ban hành vào năm nào?",
+    "en": "In which year was the Hoang Viet code (the Gia Long code) issued?"
+   }
+  },
+  {
+   "id": "hoangsa1816",
+   "year": 1816,
+   "label": "true",
+   "ep": "ep21b_nhanguyen1802",
+   "cx": "c21b_hoangsa",
+   "text": {
+    "vi": "Sử triều Nguyễn ghi vua Gia Long sai thủy quân ra Hoàng Sa khảo sát đường biển vào năm nào?",
+    "en": "In which year do the Nguyen court histories say Emperor Gia Long sent his navy to survey the sea routes at Hoang Sa?"
+   }
+  },
+  {
+   "id": "camdao1825",
+   "year": 1825,
+   "label": "true",
+   "ep": "ep21b_nhanguyen1802",
+   "cx": "c21b_cam_dao",
+   "text": {
+    "vi": "Vua Minh Mạng ra chỉ dụ cấm đạo Thiên Chúa từ năm nào?",
+    "en": "From which year did Emperor Minh Mang issue edicts banning Christianity?"
+   }
+  },
+  {
+   "id": "tinh1831",
+   "year": 1831,
+   "label": "disputed",
+   "ep": "ep21b_nhanguyen1802",
+   "cx": "c21b_tinh",
+   "text": {
+    "vi": "Cả nước được chia lại thành khoảng 30 tỉnh dưới thời Minh Mạng vào năm nào?",
+    "en": "In which year was the country re-divided into about 30 provinces under Minh Mang?"
+   },
+   "year_to": 1832,
+   "why": {
+    "vi": "Việc chia tỉnh diễn ra trong hai năm 1831 – 1832.",
+    "en": "The re-division took place over the two years 1831 – 1832."
+   }
+  },
+  {
+   "id": "dainam1838",
+   "year": 1838,
+   "label": "true",
+   "ep": "ep21b_nhanguyen1802",
+   "cx": "c21b_dainam",
+   "text": {
+    "vi": "Vua Minh Mạng đổi quốc hiệu thành Đại Nam vào năm nào?",
+    "en": "In which year did Emperor Minh Mang rename the country Dai Nam?"
+   }
+  },
+  {
+   "id": "danang1847",
+   "year": 1847,
+   "label": "true",
+   "ep": "ep21b_nhanguyen1802",
+   "cx": "c21b_danang1847",
+   "text": {
+    "vi": "Tàu chiến Pháp bắn vào các tàu của triều đình ở cửa biển Đà Nẵng vào tháng 4 năm nào?",
+    "en": "In which year, in April, did French warships fire on the court's ships at Da Nang?"
+   }
+  },
+  {
+   "id": "danang1858",
+   "year": 1858,
+   "label": "true",
+   "ep": "ep22_phapxamluoc1858",
+   "cx": "c22_danang",
+   "text": {
+    "vi": "Liên quân Pháp và Tây Ban Nha tấn công cửa biển Đà Nẵng ngày 1/9 năm nào?",
+    "en": "In which year, on 1 September, did the French and Spanish attack Da Nang?"
+   }
+  },
+  {
+   "id": "nham_tuat",
+   "year": 1862,
+   "label": "true",
+   "ep": "ep22_phapxamluoc1858",
+   "cx": "c22_1862",
+   "text": {
+    "vi": "Hiệp ước Nhâm Tuất, nhượng ba tỉnh Gia Định, Định Tường, Biên Hòa cho Pháp, được ký vào năm nào?",
+    "en": "In which year was the Treaty of Nham Tuat signed, ceding Gia Dinh, Dinh Tuong and Bien Hoa to France?"
+   }
+  },
+  {
+   "id": "giap_tuat",
+   "year": 1874,
+   "label": "true",
+   "ep": "ep22_phapxamluoc1858",
+   "cx": "c22_1874",
+   "text": {
+    "vi": "Hiệp ước Giáp Tuất, thừa nhận quyền của Pháp ở toàn bộ Nam Kỳ, được ký vào năm nào?",
+    "en": "In which year was the Treaty of Giap Tuat signed, recognising French rights over all of Nam Ky?"
+   }
+  },
+  {
+   "id": "harmand",
+   "year": 1883,
+   "label": "true",
+   "ep": "ep22_phapxamluoc1858",
+   "cx": "c22_1883",
+   "text": {
+    "vi": "Hiệp ước Hác-măng (Harmand), công nhận nền bảo hộ của Pháp ở Bắc Kỳ và Trung Kỳ, ký vào năm nào?",
+    "en": "In which year was the Harmand Treaty signed, recognising the French protectorate over Bac Ky and Trung Ky?"
+   }
+  },
+  {
+   "id": "patenotre",
+   "year": 1884,
+   "label": "true",
+   "ep": "ep22_phapxamluoc1858",
+   "cx": "c22_1884",
+   "text": {
+    "vi": "Hiệp ước Pa-tơ-nốt chính thức xác nhận nền bảo hộ của Pháp vào ngày 6/6 năm nào?",
+    "en": "In which year, on 6 June, did the Patenotre Treaty formally confirm the French protectorate?"
+   }
+  },
+  {
+   "id": "canvuong",
+   "year": 1885,
+   "label": "true",
+   "ep": "ep23_yeunuoc_dautranh",
+   "cx": "c23_canvuong",
+   "text": {
+    "vi": "Vua Hàm Nghi ra chiếu Cần Vương kêu gọi giúp vua chống Pháp vào năm nào?",
+    "en": "In which year did King Ham Nghi issue the Can Vuong edict calling on the people to help the king fight France?"
+   }
+  },
+  {
+   "id": "yenthe_denam",
+   "year": 1892,
+   "label": "true",
+   "ep": "ep23a_yenthe",
+   "cx": "c23a_denam",
+   "text": {
+    "vi": "Thủ lĩnh Yên Thế Đề Nắm bị kẻ gian giết hại vào năm nào?",
+    "en": "In which year was the Yen The leader De Nam killed by a traitor?"
+   }
+  },
+  {
+   "id": "duytanhoi",
+   "year": 1904,
+   "label": "disputed",
+   "ep": "ep23_yeunuoc_dautranh",
+   "cx": "c23_phanboichau",
+   "text": {
+    "vi": "Phan Bội Châu và các đồng chí lập Duy Tân hội vào năm nào?",
+    "en": "In which year did Phan Boi Chau and his comrades found the Duy Tan Hoi?"
+   },
+   "why": {
+    "vi": "Sách ghi năm 1904; ngày thành lập hội được chép hơi khác nhau giữa các nguồn.",
+    "en": "Books give 1904; the founding date is recorded slightly differently between sources."
+   }
+  },
+  {
+   "id": "dongdu",
+   "year": 1905,
+   "label": "disputed",
+   "ep": "ep23_yeunuoc_dautranh",
+   "cx": "c23_dongdu",
+   "text": {
+    "vi": "Từ năm nào thanh niên Việt Nam được đưa sang Nhật Bản học tập (phong trào Đông Du)?",
+    "en": "From which year were young Vietnamese sent to study in Japan (the Dong Du movement)?"
+   },
+   "why": {
+    "vi": "Thường ghi là năm 1905; các nguồn chép hơi khác nhau.",
+    "en": "Usually given as 1905; sources differ slightly."
+   }
+  },
+  {
+   "id": "dkns1907",
+   "year": 1907,
+   "label": "true",
+   "ep": "ep23_yeunuoc_dautranh",
+   "cx": "c23_duytan",
+   "text": {
+    "vi": "Trường Đông Kinh Nghĩa Thục mở ở Hà Nội vào năm nào?",
+    "en": "In which year did the Dong Kinh Nghia Thuc school open in Hanoi?"
+   }
+  },
+  {
+   "id": "nhalong1911",
+   "year": 1911,
+   "label": "true",
+   "ep": "ep23_yeunuoc_dautranh",
+   "cx": "c23_nguyentatthanh",
+   "text": {
+    "vi": "Nguyễn Tất Thành rời bến Nhà Rồng ngày 5/6 trên tàu Amiral Latouche-Tréville vào năm nào?",
+    "en": "In which year, on 5 June, did Nguyen Tat Thanh leave Nha Rong harbour on the Amiral Latouche-Treville?"
+   }
+  },
+  {
+   "id": "detham1913",
+   "year": 1913,
+   "label": "true",
+   "ep": "ep23a_yenthe",
+   "cx": "c23a_1913",
+   "text": {
+    "vi": "Đề Thám bị kẻ phản bội giết hại vào tháng 2, khởi nghĩa Yên Thế chấm dứt, vào năm nào?",
+    "en": "In which year, in February, was De Tham killed by a traitor, ending the Yen The uprising?"
+   }
+  },
+  {
+   "id": "vnqdd",
+   "year": 1927,
+   "label": "true",
+   "ep": "ep23b_1930",
+   "cx": "c23b_nguyenthaihoc",
+   "text": {
+    "vi": "Việt Nam Quốc dân Đảng thành lập ngày 25/12 ở Hà Nội vào năm nào?",
+    "en": "In which year, on 25 December, was the Viet Nam Quoc Dan Dang founded in Hanoi?"
+   }
+  },
+  {
+   "id": "yenbai",
+   "year": 1930,
+   "label": "true",
+   "ep": "ep23b_1930",
+   "cx": "c23b_yenbai",
+   "text": {
+    "vi": "Khởi nghĩa Yên Bái nổ ra đêm 9 rạng sáng 10/2 năm nào?",
+    "en": "In which year, on the night of 9 to 10 February, did the Yen Bai uprising break out?"
+   }
+  },
+  {
+   "id": "dang1930",
+   "year": 1930,
+   "label": "true",
+   "ep": "ep23b_1930",
+   "cx": "c23b_founding",
+   "text": {
+    "vi": "Hội nghị hợp nhất các tổ chức cộng sản, lập ra Đảng Cộng sản Việt Nam, họp ở Hương Cảng vào năm nào?",
+    "en": "In which year did the conference in Hong Kong merge the communist groups and found the Communist Party of Viet Nam?"
+   }
+  },
+  {
+   "id": "august45",
+   "year": 1945,
+   "label": "true",
+   "ep": "ep24_cachmang1945",
+   "cx": "c24_august",
+   "text": {
+    "vi": "Tổng khởi nghĩa Cách mạng tháng Tám diễn ra từ 13 đến 28/8 năm nào?",
+    "en": "In which year did the August Revolution (general uprising) take place, from 13 to 28 August?"
+   }
+  },
+  {
+   "id": "baodai",
+   "year": 1945,
+   "label": "true",
+   "ep": "ep24_cachmang1945",
+   "cx": "c24_baodai",
+   "text": {
+    "vi": "Vua Bảo Đại thoái vị ngày 30/8 ở Ngọ Môn, Huế, vào năm nào?",
+    "en": "In which year, on 30 August, did Emperor Bao Dai abdicate at Ngo Mon, Hue?"
+   }
+  },
+  {
+   "id": "declaration",
+   "year": 1945,
+   "label": "true",
+   "ep": "ep24_cachmang1945",
+   "cx": "c24_ceremony",
+   "text": {
+    "vi": "Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập ở Quảng trường Ba Đình ngày 2/9 năm nào?",
+    "en": "In which year, on 2 September, did President Ho Chi Minh read the Declaration of Independence at Ba Dinh Square?"
+   }
+  },
+  {
+   "id": "election46",
+   "year": 1946,
+   "label": "true",
+   "ep": "ep24b_khangchien1946",
+   "cx": "c24b_tuyencu",
+   "text": {
+    "vi": "Cử tri cả nước đi bỏ phiếu bầu Quốc hội đầu tiên ngày 6/1 năm nào?",
+    "en": "In which year, on 6 January, did voters across the country elect the first National Assembly?"
+   }
+  },
+  {
+   "id": "sobo",
+   "year": 1946,
+   "label": "true",
+   "ep": "ep24b_khangchien1946",
+   "cx": "c24b_sobo",
+   "text": {
+    "vi": "Hiệp định Sơ bộ với đại diện Pháp là Sainteny được ký ngày 6/3 năm nào?",
+    "en": "In which year, on 6 March, was the Preliminary Agreement signed with the French representative Sainteny?"
+   }
+  },
+  {
+   "id": "toanquoc1946",
+   "year": 1946,
+   "label": "true",
+   "ep": "ep24b_khangchien1946",
+   "cx": "c24b_loikeugoi",
+   "text": {
+    "vi": "Lời kêu gọi Toàn quốc kháng chiến của Chủ tịch Hồ Chí Minh đề ngày 19/12 năm nào?",
+    "en": "In which year was President Ho Chi Minh's Call for National Resistance dated 19 December?"
+   }
+  },
+  {
+   "id": "vietbac1947",
+   "year": 1947,
+   "label": "true",
+   "ep": "ep24b_khangchien1946",
+   "cx": "c24b_vietbac",
+   "text": {
+    "vi": "Pháp mở cuộc tấn công lên Việt Bắc ngày 7/10 năm nào?",
+    "en": "In which year, on 7 October, did France launch its attack on Viet Bac?"
+   }
+  },
+  {
+   "id": "bien_gioi",
+   "year": 1950,
+   "label": "true",
+   "ep": "ep24b_khangchien1946",
+   "cx": "c24b_biengioi",
+   "text": {
+    "vi": "Chiến dịch Biên giới thu – đông diễn ra từ 16/9 đến 14/10 năm nào?",
+    "en": "In which year did the autumn-winter Border Campaign take place, from 16 September to 14 October?"
+   }
+  },
+  {
+   "id": "dbp",
+   "year": 1954,
+   "label": "true",
+   "ep": "ep25_dienbienphu1954",
+   "cx": "c25_victory",
+   "text": {
+    "vi": "Các cứ điểm cuối cùng ở Điện Biên Phủ bị chiếm ngày 7/5 năm nào?",
+    "en": "In which year, on 7 May, were the last strongpoints at Dien Bien Phu taken?"
+   }
+  },
+  {
+   "id": "geneva",
+   "year": 1954,
+   "label": "true",
+   "ep": "ep25_dienbienphu1954",
+   "cx": "c25_geneva",
+   "text": {
+    "vi": "Hội nghị Giơ-ne-vơ họp từ 26/4 đến 21/7 năm nào?",
+    "en": "In which year did the Geneva Conference meet, from 26 April to 21 July?"
+   }
+  },
+  {
+   "id": "doan559",
+   "year": 1959,
+   "label": "true",
+   "ep": "ep25b_1954_1973",
+   "cx": "c25b_truongson",
+   "text": {
+    "vi": "Đoàn 559 được thành lập ngày 19/5 để mở đường Trường Sơn vào năm nào?",
+    "en": "In which year, on 19 May, was Group 559 formed to open the Truong Son route?"
+   }
+  },
+  {
+   "id": "b52_1972",
+   "year": 1972,
+   "label": "true",
+   "ep": "ep25b_1954_1973",
+   "cx": "c25b_12days",
+   "text": {
+    "vi": "Cuộc ném bom 12 ngày đêm của B-52 vào Hà Nội, Hải Phòng diễn ra từ 18 đến 29/12 năm nào?",
+    "en": "In which year did the 12-day B-52 bombing of Hanoi and Hai Phong take place, from 18 to 29 December?"
+   }
+  },
+  {
+   "id": "paris1973",
+   "year": 1973,
+   "label": "true",
+   "ep": "ep25b_1954_1973",
+   "cx": "c25b_paris",
+   "text": {
+    "vi": "Hiệp định Paris về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam được ký ngày 27/1 năm nào?",
+    "en": "In which year, on 27 January, was the Paris Agreement on ending the war and restoring peace in Viet Nam signed?"
+   }
+  },
+  {
+   "id": "tay_nguyen75",
+   "year": 1975,
+   "label": "true",
+   "ep": "ep26_thongnhat1975",
+   "cx": "c26_tay_nguyen",
+   "text": {
+    "vi": "Chiến dịch Tây Nguyên diễn ra từ 4 đến 24/3 năm nào?",
+    "en": "In which year was the Central Highlands Campaign fought, from 4 to 24 March?"
+   }
+  },
+  {
+   "id": "apr30",
+   "year": 1975,
+   "label": "true",
+   "ep": "ep26_thongnhat1975",
+   "cx": "c26_apr30",
+   "text": {
+    "vi": "Tổng thống Dương Văn Minh tuyên bố đầu hàng vô điều kiện vào trưa 30/4 năm nào?",
+    "en": "In which year, at noon on 30 April, did President Duong Van Minh announce unconditional surrender?"
+   }
+  },
+  {
+   "id": "election76",
+   "year": 1976,
+   "label": "true",
+   "ep": "ep26_thongnhat1975",
+   "cx": "c26_election76",
+   "text": {
+    "vi": "Cả nước tổ chức tổng tuyển cử ngày 25/4 năm nào?",
+    "en": "In which year, on 25 April, did the whole country hold a general election?"
+   }
+  },
+  {
+   "id": "reunify",
+   "year": 1976,
+   "label": "true",
+   "ep": "ep26_thongnhat1975",
+   "cx": "c26_reunify",
+   "text": {
+    "vi": "Quốc hội đặt tên nước là Cộng hòa xã hội chủ nghĩa Việt Nam ngày 2/7 năm nào?",
+    "en": "In which year, on 2 July, did the National Assembly name the country the Socialist Republic of Viet Nam?"
+   }
+  },
+  {
+   "id": "phnompenh",
+   "year": 1979,
+   "label": "true",
+   "ep": "ep26b_1976_1989",
+   "cx": "c26b_campuchia",
+   "text": {
+    "vi": "Lực lượng Campuchia cùng quân tình nguyện Việt Nam vào Phnom Penh ngày 7/1 năm nào?",
+    "en": "In which year, on 7 January, did Cambodian forces and Vietnamese volunteers enter Phnom Penh?"
+   }
+  },
+  {
+   "id": "border79",
+   "year": 1979,
+   "label": "true",
+   "ep": "ep26b_1976_1989",
+   "cx": "c26b_north",
+   "text": {
+    "vi": "Quân Trung Quốc tiến vào các tỉnh biên giới phía Bắc của Việt Nam ngày 17/2 năm nào?",
+    "en": "In which year, on 17 February, did Chinese troops enter Viet Nam's northern border provinces?"
+   }
+  },
+  {
+   "id": "khoan100",
+   "year": 1981,
+   "label": "true",
+   "ep": "ep26b_1976_1989",
+   "cx": "c26b_khoan100",
+   "text": {
+    "vi": "Chỉ thị 100 (khoán 100) về khoán sản phẩm trong hợp tác xã nông nghiệp được ban hành ngày 13/1 năm nào?",
+    "en": "In which year, on 13 January, was Directive 100 (khoan 100) on product contracts in farming co-operatives issued?"
+   }
+  },
+  {
+   "id": "dh6",
+   "year": 1986,
+   "label": "true",
+   "ep": "ep27_doimoi1986",
+   "cx": "c27_congress",
+   "text": {
+    "vi": "Đại hội VI của Đảng Cộng sản Việt Nam, khởi đầu công cuộc Đổi Mới, họp vào tháng 12 năm nào?",
+    "en": "In which year, in December, did the 6th Congress of the Communist Party, the start of Doi Moi, meet?"
+   }
+  },
+  {
+   "id": "fdi1987",
+   "year": 1987,
+   "label": "true",
+   "ep": "ep27_doimoi1986",
+   "cx": "c27_fdi",
+   "text": {
+    "vi": "Quốc hội thông qua Luật Đầu tư nước ngoài ngày 29/12 năm nào?",
+    "en": "In which year, on 29 December, did the National Assembly pass the Foreign Investment Law?"
+   }
+  },
+  {
+   "id": "khoan10",
+   "year": 1988,
+   "label": "true",
+   "ep": "ep27_doimoi1986",
+   "cx": "c27_khoan10",
+   "text": {
+    "vi": "Bộ Chính trị ra Nghị quyết 10 (khoán 10) ngày 5/4 năm nào?",
+    "en": "In which year, on 5 April, did the Politburo issue Resolution 10 (khoan 10)?"
+   }
+  },
+  {
+   "id": "rice89",
+   "year": 1989,
+   "label": "true",
+   "ep": "ep27_doimoi1986",
+   "cx": "c27_rice",
+   "text": {
+    "vi": "Việt Nam lần đầu vừa đủ lương thực trong nước vừa xuất khẩu hơn một triệu tấn gạo vào năm nào?",
+    "en": "In which year did Viet Nam for the first time have enough food at home and also export over a million tonnes of rice?"
+   }
+  },
+  {
+   "id": "embargo94",
+   "year": 1994,
+   "label": "true",
+   "ep": "ep26b_1976_1989",
+   "cx": "c26b_embargo",
+   "text": {
+    "vi": "Lệnh cấm vận thương mại của Mỹ đối với Việt Nam được bãi bỏ ngày 3/2 năm nào?",
+    "en": "In which year, on 3 February, was the US trade embargo on Viet Nam lifted?"
+   }
+  },
+  {
+   "id": "asean95",
+   "year": 1995,
+   "label": "true",
+   "ep": "ep27_doimoi1986",
+   "cx": "c27_1995",
+   "text": {
+    "vi": "Việt Nam trở thành thành viên thứ bảy của ASEAN ngày 28/7 năm nào?",
+    "en": "In which year, on 28 July, did Viet Nam become the seventh member of ASEAN?"
+   }
+  },
+  {
+   "id": "wto2007",
+   "year": 2007,
+   "label": "true",
+   "ep": "ep27_doimoi1986",
+   "cx": "c27_wto",
+   "text": {
+    "vi": "Việt Nam trở thành thành viên thứ 150 của Tổ chức Thương mại Thế giới (WTO) ngày 11/1 năm nào?",
+    "en": "In which year, on 11 January, did Viet Nam become the 150th member of the World Trade Organization?"
+   }
+  }
+ ]
+}

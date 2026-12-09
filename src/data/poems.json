@@ -1,0 +1,206 @@
+{
+ "texts": [
+  {
+   "id": "nam_quoc",
+   "title": {"vi": "Nam quốc sơn hà", "en": "Nam quoc son ha (Mountains and Rivers of the South)"},
+   "author": {"vi": "Tương truyền của Lý Thường Kiệt", "en": "Traditionally credited to Ly Thuong Kiet"},
+   "year": {"vi": "1077", "en": "1077"},
+   "kind": "legend",
+   "form": {"vi": "Nguyên văn phiên âm Hán-Việt", "en": "Original text, Sino-Vietnamese reading"},
+   "source": "https://vi.wikisource.org/wiki/Nam_quốc_sơn_hà",
+   "lines": [
+    "Nam quốc sơn hà Nam đế cư,",
+    "Tiệt nhiên định phận tại thiên thư.",
+    "Như hà nghịch lỗ lai xâm phạm,",
+    "Nhữ đẳng hành khan thủ bại hư."
+   ],
+   "modern": {"vi": "Sông núi nước Nam, vua Nam ở. Ranh giới đã được định rõ ràng trong sách trời. Cớ sao quân giặc dám sang xâm phạm? Chúng bay rồi sẽ thấy mình thất bại thảm hại.", "en": ""},
+   "translation": {"vi": "", "en": "The rivers and mountains of the South are where the Southern emperor lives. This is clearly written in the Book of Heaven. Why do you invaders come to attack us? You will soon see yourselves defeated."},
+   "about": {"vi": "Bài thơ gắn với cuộc kháng chiến chống quân Tống năm 1077 trên sông Như Nguyệt. Theo truyền thống, người ta cho là của Lý Thường Kiệt, nhưng tác giả thật sự không được ghi chắc chắn (có chỗ ghi khuyết danh); chuyện bài thơ được ngâm vang trong đêm bên sông là truyền thuyết. Cuộc kháng chiến năm 1077 là có thật.", "en": "The poem goes with the 1077 war against the Song army at the Nhu Nguyet river. Tradition credits it to Ly Thuong Kiet, but the real author is not certain (some sources list it as anonymous), and the story of it being chanted aloud by night beside the river is a legend. The 1077 war itself is real."},
+   "terms": [
+    {"w": "sơn hà", "vi": "Sông núi, tức đất nước.", "en": "Rivers and mountains: the country."},
+    {"w": "Nam đế", "vi": "Vua nước Nam (đế là vua ngang hàng với vua phương Bắc).", "en": "The Southern emperor (an emperor equal to the one in the North)."},
+    {"w": "Tiệt nhiên", "vi": "Rõ ràng, dứt khoát.", "en": "Clearly, once and for all."},
+    {"w": "thiên thư", "vi": "Sách trời: ý nói điều do trời định.", "en": "Book of Heaven: what Heaven has decided."},
+    {"w": "nghịch lỗ", "vi": "Lũ giặc làm điều trái đạo lý.", "en": "Rebellious enemies, who act against what is right."},
+    {"w": "bại hư", "vi": "Thua và tan tác.", "en": "Defeat and ruin."}
+   ],
+   "blanks": [
+    {"line": 0, "word": "sơn hà", "wrong": ["giang sơn", "thiên hạ"]},
+    {"line": 1, "word": "thiên thư", "wrong": ["địa đồ", "thánh thư"]},
+    {"line": 2, "word": "xâm phạm", "wrong": ["cầu hòa", "giảng hòa"]}
+   ]
+  },
+  {
+   "id": "binh_ngo",
+   "title": {"vi": "Bình Ngô đại cáo (mở đầu)", "en": "Binh Ngo dai cao: The Great Proclamation (opening)"},
+   "author": {"vi": "Nguyễn Trãi (bản dịch của Ngô Tất Tố)", "en": "Nguyen Trai (Vietnamese translation by Ngo Tat To)"},
+   "year": {"vi": "1428", "en": "1428"},
+   "kind": "true",
+   "form": {"vi": "Bản dịch tiếng Việt", "en": "Vietnamese translation"},
+   "source": "https://vi.wikisource.org/wiki/Bình_Ngô_đại_cáo_(Ngô_Tất_Tố_dịch)",
+   "lines": [
+    "Việc nhân nghĩa cốt ở yên dân,",
+    "Quân điếu phạt trước lo trừ bạo.",
+    "Như nước Đại Việt ta từ trước,",
+    "Vốn xưng nền văn hiến đã lâu."
+   ],
+   "modern": {"vi": "Điều nhân nghĩa quan trọng nhất là làm cho dân được yên ổn. Quân đội đi trừng phạt kẻ có tội thì phải lo diệt trừ kẻ tàn bạo trước hết. Nước Đại Việt ta từ xưa đã có một nền văn hiến lâu đời.", "en": ""},
+   "translation": {"vi": "", "en": "Being kind and just means, above all, giving the people peace. An army that punishes wrongdoers must first stop the cruel. Our country Dai Viet has long been known as a land of culture and learning."},
+   "about": {"vi": "Nguyễn Trãi viết bài cáo thay lời Lê Lợi để tuyên bố đánh thắng quân Minh và giành lại độc lập, sau mười năm kháng chiến Lam Sơn. Đây là một văn kiện lịch sử có thật. Bản chữ Hán gốc do Nguyễn Trãi viết; đoạn trích ở đây là bản dịch tiếng Việt.", "en": "Nguyen Trai wrote this proclamation in the name of Le Loi to announce the defeat of the Ming army and the regained independence, after the ten-year Lam Son war. It is a real historical document. Nguyen Trai wrote the original in classical Chinese; the lines here are a Vietnamese translation."},
+   "terms": [
+    {"w": "nhân nghĩa", "vi": "Lòng thương người và sống ngay thẳng, đúng đạo lý.", "en": "Kindness to people and acting rightly."},
+    {"w": "điếu phạt", "vi": "Thương dân mà đánh kẻ có tội.", "en": "To punish the guilty out of care for the people."},
+    {"w": "trừ bạo", "vi": "Diệt trừ kẻ tàn bạo.", "en": "To get rid of the cruel."},
+    {"w": "văn hiến", "vi": "Truyền thống văn hóa và học hành lâu đời.", "en": "A long tradition of culture and learning."}
+   ],
+   "blanks": [
+    {"line": 0, "word": "yên dân", "wrong": ["làm giàu", "mở đất"]},
+    {"line": 1, "word": "trừ bạo", "wrong": ["chiếm thành", "thu thuế"]},
+    {"line": 3, "word": "văn hiến", "wrong": ["thịnh trị", "hòa bình"]}
+   ]
+  },
+  {
+   "id": "hich",
+   "title": {"vi": "Hịch tướng sĩ (trích)", "en": "Hich tuong si: Appeal to the Officers (excerpt)"},
+   "author": {"vi": "Trần Hưng Đạo (bản dịch của Trần Trọng Kim)", "en": "Tran Hung Dao (Vietnamese translation by Tran Trong Kim)"},
+   "year": {"vi": "Cuối thế kỷ XIII", "en": "Late 13th century"},
+   "kind": "true",
+   "form": {"vi": "Bản dịch tiếng Việt", "en": "Vietnamese translation"},
+   "source": "https://vi.wikisource.org/wiki/Hịch_tướng_sĩ_(Trần_Trọng_Kim_dịch)",
+   "lines": [
+    "Ta đây, ngày thì quên ăn, đêm thì quên ngủ, ruột đau như cắt, nước mắt đầm đìa,",
+    "chỉ căm-tức rằng chưa được sả thịt lột da của quân giặc,",
+    "dẫu thân này phơi ngoài nội cỏ, xác này gói trong da ngựa, thì cũng đành lòng."
+   ],
+   "modern": {"vi": "Ta ngày không muốn ăn, đêm không ngủ được, đau lòng như bị cắt ruột, nước mắt tuôn rơi. Ta chỉ tức giận vì chưa thể trả thù quân giặc. Dù phải chết nơi chiến trường, ta cũng cam lòng.", "en": ""},
+   "translation": {"vi": "", "en": "Day after day I cannot eat, night after night I cannot sleep; my heart aches as if cut, and tears pour down. I am only angry that I have not yet been able to punish the invaders. Even if my body must lie on the open field, wrapped in a horse hide, I will accept it."},
+   "about": {"vi": "Hịch là bài văn kêu gọi, thúc giục. Theo truyền thống, Trần Hưng Đạo (Trần Quốc Tuấn) viết bài này cuối thế kỷ XIII để khích lệ tướng sĩ trước cuộc kháng chiến chống Mông–Nguyên. Bản gốc bằng chữ Hán; đoạn trích là bản dịch tiếng Việt.", "en": "A hich is a call to arms. Tradition says Tran Hung Dao (Tran Quoc Tuan) wrote it in the late 13th century to inspire his officers before the war against the Mongol-Yuan army. The original is in classical Chinese; the excerpt is a Vietnamese translation."},
+   "terms": [
+    {"w": "đầm đìa", "vi": "Chảy ra thật nhiều.", "en": "Flowing freely."},
+    {"w": "căm-tức", "vi": "Giận và ghét rất sâu.", "en": "Deep anger and hatred."},
+    {"w": "sả thịt lột da", "vi": "Cách nói rất mạnh về lòng căm giận kẻ thù.", "en": "A very strong way to say how much one hates the enemy."},
+    {"w": "nội cỏ", "vi": "Cánh đồng cỏ ngoài trận địa.", "en": "The grassy field of battle."},
+    {"w": "da ngựa", "vi": "Ngày xưa người chiến sĩ chết trận được cho là được bọc xác bằng da ngựa: hình ảnh của sự hy sinh.", "en": "Fallen warriors were said to be wrapped in horse hide: a picture of sacrifice."}
+   ],
+   "blanks": [
+    {"line": 0, "word": "quên ăn", "wrong": ["thèm ăn", "bỏ nhà"]},
+    {"line": 1, "word": "căm-tức", "wrong": ["vui mừng", "lo sợ"]},
+    {"line": 2, "word": "da ngựa", "wrong": ["áo giáp", "lá cờ"]}
+   ]
+  },
+  {
+   "id": "chieu_doi_do",
+   "title": {"vi": "Chiếu dời đô (trích)", "en": "Chieu doi do: Edict on Moving the Capital (excerpt)"},
+   "author": {"vi": "Lý Thái Tổ (Lý Công Uẩn)", "en": "Ly Thai To (Ly Cong Uan)"},
+   "year": {"vi": "1010", "en": "1010"},
+   "kind": "true",
+   "form": {"vi": "Nguyên văn phiên âm Hán-Việt", "en": "Original text, Sino-Vietnamese reading"},
+   "source": "https://vi.wikisource.org/wiki/Chiếu_dời_đô",
+   "lines": [
+    "Huống Cao Vương cố đô Đại La thành, trạch thiên địa khu vực chi trung; đắc long bàn hổ cứ chi thế.",
+    "Trẫm dục nhân thử địa lợi dĩ định quyết cư, khanh đẳng như hà?"
+   ],
+   "modern": {"vi": "Huống chi thành Đại La là kinh đô cũ của Cao Vương, nằm giữa vùng trời đất, có thế rồng cuộn hổ ngồi. Trẫm muốn nhân chỗ đất lợi này mà định nơi ở lâu dài. Các khanh nghĩ thế nào?", "en": ""},
+   "translation": {"vi": "", "en": "Moreover, Dai La, the old capital of Lord Cao, lies in the middle of the land and has the shape of a coiled dragon and a crouching tiger. I wish to use this good ground for a lasting capital. What do you, my officials, think?"},
+   "about": {"vi": "Năm 1010 vua Lý Thái Tổ quyết định dời kinh đô từ Hoa Lư ra thành Đại La và sau đó đổi tên là Thăng Long (Hà Nội ngày nay). Đây là văn kiện có thật. Chiếu gốc bằng chữ Hán; phần diễn giải tiếng Việt hiện đại bên dưới chỉ là bản giải nghĩa đơn giản, không phải nguyên văn.", "en": "In 1010 King Ly Thai To decided to move the capital from Hoa Lu to the citadel of Dai La, later renamed Thang Long (today's Hanoi). This is a real document. The original is in classical Chinese; the modern-Vietnamese and English lines are only simple paraphrases, not the original text."},
+   "terms": [
+    {"w": "Cao Vương", "vi": "Cao Biền, viên quan nhà Đường từng đóng ở Đại La.", "en": "Cao Bien, a Tang official who had a base at Dai La."},
+    {"w": "Đại La", "vi": "Thành cũ trên đất Hà Nội ngày nay.", "en": "An old citadel on the site of today's Hanoi."},
+    {"w": "long bàn hổ cứ", "vi": "Rồng cuộn, hổ ngồi: thế đất đẹp và vững.", "en": "Coiled dragon, crouching tiger: a fine and strong site."},
+    {"w": "Trẫm", "vi": "Cách vua ngày xưa tự xưng.", "en": "The word a king used for himself."},
+    {"w": "khanh đẳng", "vi": "Các khanh: các quan của vua.", "en": "You officials."}
+   ],
+   "blanks": [
+    {"line": 0, "word": "Đại La", "wrong": ["Hoa Lư", "Cổ Loa"]},
+    {"line": 1, "word": "Trẫm", "wrong": ["Thần", "Dân"]},
+    {"line": 1, "word": "khanh đẳng", "wrong": ["bách tính", "tướng sĩ"]}
+   ]
+  },
+  {
+   "id": "tuyen_ngon",
+   "title": {"vi": "Tuyên ngôn Độc lập (trích)", "en": "Declaration of Independence (excerpt)"},
+   "author": {"vi": "Hồ Chí Minh", "en": "Ho Chi Minh"},
+   "year": {"vi": "2/9/1945", "en": "2 Sept 1945"},
+   "kind": "true",
+   "form": {"vi": "Nguyên văn", "en": "Original text"},
+   "source": "https://nhandan.vn/post-713397.html",
+   "lines": [
+    "Tạo hóa cho họ những quyền không ai có thể xâm phạm được;",
+    "trong những quyền ấy, có quyền được sống, quyền tự do và quyền mưu cầu hạnh phúc."
+   ],
+   "modern": {"vi": "Ông trời cho mọi người những quyền mà không ai được lấy đi: quyền được sống, quyền được tự do, và quyền tìm kiếm hạnh phúc.", "en": ""},
+   "translation": {"vi": "", "en": "The Creator gives everyone rights that no one may take away; among them are the right to live, the right to be free, and the right to seek happiness."},
+   "about": {"vi": "Ngày 2 tháng 9 năm 1945, tại Quảng trường Ba Đình (Hà Nội), Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập, khai sinh nước Việt Nam Dân chủ Cộng hòa. Phần mở đầu nhắc lại những tư tưởng trong bản Tuyên ngôn Độc lập của Mỹ năm 1776. Đây là văn kiện có thật; các bản in có thể khác nhau đôi chữ.", "en": "On 2 September 1945, in Ba Dinh Square (Hanoi), Ho Chi Minh read the Declaration of Independence, founding the Democratic Republic of Vietnam. Its opening recalls ideas from the 1776 American Declaration of Independence. This is a real document; printed editions differ slightly in a few words."},
+   "terms": [
+    {"w": "Tạo hóa", "vi": "Đấng tạo ra muôn vật, tức ông trời.", "en": "The Creator of all things."},
+    {"w": "xâm phạm", "vi": "Lấn vào, làm hại thứ không phải của mình.", "en": "To violate or encroach upon."},
+    {"w": "mưu cầu", "vi": "Cố gắng tìm kiếm.", "en": "To strive to find."}
+   ],
+   "blanks": [
+    {"line": 0, "word": "Tạo hóa", "wrong": ["Nhà vua", "Pháp luật"]},
+    {"line": 1, "word": "tự do", "wrong": ["tài sản", "danh vọng"]}
+   ]
+  },
+  {
+   "id": "thuat_hoai",
+   "title": {"vi": "Thuật hoài", "en": "Thuat hoai (Expressing My Feelings)"},
+   "author": {"vi": "Phạm Ngũ Lão", "en": "Pham Ngu Lao"},
+   "year": {"vi": "Thời Trần", "en": "Tran dynasty"},
+   "kind": "true",
+   "form": {"vi": "Nguyên văn phiên âm Hán-Việt", "en": "Original text, Sino-Vietnamese reading"},
+   "source": "https://vi.wikisource.org/wiki/Thuật_hoài_(Phạm_Ngũ_Lão)",
+   "lines": [
+    "Hoành sóc giang sơn cáp kỷ thu,",
+    "Tam quân tỳ hổ khí thôn Ngưu.",
+    "Nam nhi vị liễu công danh trái,",
+    "Tu thính nhân gian thuyết Vũ hầu."
+   ],
+   "modern": {"vi": "Cầm ngang ngọn giáo giữ gìn non sông đã mấy mùa thu. Ba quân dũng mãnh như hổ, khí thế ngất trời. Làm trai mà chưa trả xong món nợ công danh, thì thật thẹn khi nghe người đời kể chuyện Vũ Hầu.", "en": ""},
+   "translation": {"vi": "", "en": "Spear in hand, I have guarded the land for many autumns. The three armies are fierce as tigers, with a spirit that reaches the sky. A man who has not paid his debt of honour should feel shame hearing people tell of Lord Vu."},
+   "about": {"vi": "Phạm Ngũ Lão là danh tướng thời Trần, từng theo Trần Hưng Đạo đánh quân Mông–Nguyên. Bài thơ nói chí khí của người làm trai: phải lập công để giúp nước. Vũ Hầu là Gia Cát Lượng, mưu thần nổi tiếng của Trung Quốc. Phần dịch nghĩa là diễn giải đơn giản.", "en": "Pham Ngu Lao was a famous Tran general who served under Tran Hung Dao against the Mongol-Yuan army. The poem speaks of a man's duty to win merit and serve the country. Lord Vu is Zhuge Liang, a famous Chinese strategist. The translations are simple paraphrases."},
+   "terms": [
+    {"w": "Hoành sóc", "vi": "Cầm ngang ngọn giáo.", "en": "Holding a spear crosswise."},
+    {"w": "Tam quân", "vi": "Ba đạo quân; chỉ cả quân đội.", "en": "The three armies: the whole army."},
+    {"w": "tỳ hổ", "vi": "Dũng mãnh như hổ.", "en": "Brave as tigers."},
+    {"w": "công danh trái", "vi": "Món nợ phải trả bằng công lao và tiếng tốt cho đất nước.", "en": "A debt to be paid with service and honour."},
+    {"w": "Vũ hầu", "vi": "Gia Cát Lượng, mưu thần nổi tiếng ở Trung Quốc.", "en": "Zhuge Liang, a famous strategist in China."}
+   ],
+   "blanks": [
+    {"line": 0, "word": "giang sơn", "wrong": ["sơn hà", "thiên hạ"]},
+    {"line": 1, "word": "Tam quân", "wrong": ["Tứ quân", "Thủy quân"]},
+    {"line": 2, "word": "công danh", "wrong": ["tiền tài", "ruộng đất"]}
+   ]
+  },
+  {
+   "id": "tung_gia",
+   "title": {"vi": "Tụng giá hoàn kinh sư", "en": "Tung gia hoan kinh su (Escorting the King Home)"},
+   "author": {"vi": "Trần Quang Khải", "en": "Tran Quang Khai"},
+   "year": {"vi": "1285", "en": "1285"},
+   "kind": "true",
+   "form": {"vi": "Nguyên văn phiên âm Hán-Việt", "en": "Original text, Sino-Vietnamese reading"},
+   "source": "https://vi.wikisource.org/wiki/Tụng_giá_hoàn_kinh_sư",
+   "lines": [
+    "Đoạt sáo Chương Dương độ,",
+    "Cầm Hồ Hàm Tử quan.",
+    "Thái bình tu trí lực,",
+    "Vạn cổ thử giang san."
+   ],
+   "modern": {"vi": "Cướp giáo giặc ở bến Chương Dương, bắt sống quân Hồ ở cửa Hàm Tử. Thời bình hãy dốc sức dốc trí để xây dựng; non sông này sẽ vững bền muôn đời.", "en": ""},
+   "translation": {"vi": "", "en": "We seized the enemy's spears at the Chuong Duong ford and captured the invaders at Ham Tu pass. In peacetime let us use our wisdom and strength; this land will last for ten thousand ages."},
+   "about": {"vi": "Năm 1285, sau các chiến thắng Chương Dương và Hàm Tử trước quân Mông–Nguyên, Trần Quang Khải đưa hai vua về kinh thành Thăng Long và làm bài thơ này. Một số bản chép câu 3 là \"tu nỗ lực\" thay vì \"tu trí lực\"; ở đây theo bản trên Wikisource.", "en": "In 1285, after the victories at Chuong Duong and Ham Tu over the Mongol-Yuan army, Tran Quang Khai escorted the two kings back to Thang Long and wrote this poem. Some copies give line 3 as \"tu no luc\" instead of \"tu tri luc\"; this reader follows the Wikisource text."},
+   "terms": [
+    {"w": "Đoạt sáo", "vi": "Cướp lấy ngọn giáo của giặc.", "en": "To seize the enemy's spears."},
+    {"w": "Chương Dương", "vi": "Bến sông Hồng, nơi quân Trần thắng lớn năm 1285.", "en": "A ford on the Red River where the Tran won a great victory in 1285."},
+    {"w": "Cầm Hồ", "vi": "Bắt quân Hồ: chỉ giặc phương Bắc (quân Mông–Nguyên).", "en": "Capturing the \"Ho\": the northern invaders (the Mongol-Yuan army)."},
+    {"w": "Hàm Tử", "vi": "Cửa ải trên sông, nơi quân Trần thắng trận năm 1285.", "en": "A river pass where the Tran won a battle in 1285."},
+    {"w": "Vạn cổ", "vi": "Muôn đời.", "en": "For ten thousand ages."}
+   ],
+   "blanks": [
+    {"line": 0, "word": "Chương Dương", "wrong": ["Bạch Đằng", "Chi Lăng"]},
+    {"line": 1, "word": "Hàm Tử", "wrong": ["Vạn Kiếp", "Đông Bộ Đầu"]},
+    {"line": 3, "word": "Vạn cổ", "wrong": ["Nhất thời", "Trăm năm"]}
+   ]
+  }
+ ]
+}

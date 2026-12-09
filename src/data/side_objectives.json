@@ -202,14 +202,6 @@
  },
  "ep24_cachmang1945": {
   "type": "no_hurt_target",
-  "pct": 50,
-  "alt": {
-   "type": "scrolls",
-   "n": 2
-  }
- },
- "ep24_cachmang1945": {
-  "type": "no_hurt_target",
   "pct": 60,
   "alt": {
    "type": "scrolls",
@@ -246,6 +238,46 @@
   "alt": {
    "type": "no_hurt_target",
    "pct": 50
+  }
+ },
+ "ep00_tiensu_dongson": {
+  "type": "rescue",
+  "n": 3,
+  "alt": {
+   "type": "no_hurt_target",
+   "pct": 50
+  }
+ },
+ "ep21b_nhanguyen1802": {
+  "type": "keep_allies",
+  "n": 3,
+  "alt": {
+   "type": "officers",
+   "n": 2
+  }
+ },
+ "ep23a_yenthe": {
+  "type": "keep_allies",
+  "n": 3,
+  "alt": {
+   "type": "no_hurt_target",
+   "pct": 50
+  }
+ },
+ "ep24b_khangchien1946": {
+  "type": "keep_allies",
+  "n": 3,
+  "alt": {
+   "type": "officers",
+   "n": 2
+  }
+ },
+ "ep26b_1976_1989": {
+  "type": "rescue",
+  "n": 3,
+  "alt": {
+   "type": "no_hurt_target",
+   "pct": 60
   }
  }
 }

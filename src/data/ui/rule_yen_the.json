@@ -1,0 +1,42 @@
+{
+ "yt_intro": {
+  "vi": "Nghĩa quân Yên Thế dựa vào đồi rừng, đắp công sự, đào hào và đánh bất ngờ. Trong rừng cây em bị đau ít hơn và địch đi chậm hơn. Đứng ở căn cứ một lúc để đào hào cản địch. (Số liệu là luật chơi, không phải lịch sử.)",
+  "en": "The Yen The fighters relied on wooded hills, built defences, dug ditches and struck by surprise. Among the trees you take less damage and enemies move slower. Stand at the base for a moment to dig a ditch that slows the enemy. (The numbers are game rules, not history.)"
+ },
+ "yt_wood": {
+  "vi": "Trong rừng, em khó bị đánh trúng hơn. Du kích là lúc ẩn lúc hiện.",
+  "en": "In the woods you are harder to hit. Guerrilla fighting means hiding and striking."
+ },
+ "yt_ditch": {
+  "vi": "Hào đã đào xong quanh căn cứ. Địch qua hào sẽ chậm lại một lúc.",
+  "en": "The ditch around the base is dug. Enemies crossing it slow down for a while."
+ },
+ "yt_worn": {
+  "vi": "Hào đã hết tác dụng. Hãy đào lại ở căn cứ.",
+  "en": "The ditch has worn off. Dig it again at the base."
+ },
+ "yt_boss": {
+  "vi": "Chỉ huy toán càn quét tiến lên. Trận này là đơn giản hóa, không phải một trận có thật.",
+  "en": "The commander of the sweeping troops steps forward. This battle is simplified, not a real battle."
+ },
+ "yt_base": {
+  "vi": "Căn cứ",
+  "en": "Base"
+ },
+ "yt_hud": {
+  "vi": "Hào quanh căn cứ: %s",
+  "en": "Ditch around the base: %s"
+ },
+ "yt_state_none": {
+  "vi": "chưa có (đứng ở căn cứ để đào)",
+  "en": "none (stand at the base to dig)"
+ },
+ "yt_state_dig": {
+  "vi": "đang đào...",
+  "en": "digging..."
+ },
+ "yt_state_on": {
+  "vi": "còn %d giây",
+  "en": "%d s left"
+ }
+}

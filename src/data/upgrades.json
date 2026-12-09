@@ -1,67 +1,992 @@
 {
   "era_groups": {
-    "founding": ["ep01_hongbang", "ep02_aduongvuong"],
-    "bac_thuoc": ["ep03_trieuda", "ep04_haibatrung", "ep05_batrieu", "ep06_lynamde", "ep07_maithucloan_phunghung"],
-    "tu_chu": ["ep08_khuc", "ep10_duongdinhnghe931", "ep11_bachdang938", "ep12_dinhbolinh", "ep13_lehoan981"],
-    "dai_viet": ["ep14_lythaito1010", "ep15_lythuongkiet1077", "ep16_diephong_mongnguyen", "ep17_bachdang1288", "ep17b_nhaho1400", "ep18_lamson1418", "ep19_lethanhtong"],
-    "phan_tranh": ["ep19b_trinhnguyen", "ep20_taysonraygam", "ep21_quangtrung1789"],
-    "nguyen_hien_dai": ["ep22_phapxamluoc1858", "ep23_yeunuoc_dautranh", "ep23b_1930", "ep24_cachmang1945", "ep25_dienbienphu1954", "ep25b_1954_1973", "ep26_thongnhat1975", "ep27_doimoi1986"]
+    "founding": [
+      "ep00_tiensu_dongson",
+      "ep01_hongbang",
+      "ep02_aduongvuong"
+    ],
+    "bac_thuoc": [
+      "ep03_trieuda",
+      "ep04_haibatrung",
+      "ep04b_champa",
+      "ep04c_phunam_oceo",
+      "ep05_batrieu",
+      "ep06_lynamde",
+      "ep07_maithucloan_phunghung"
+    ],
+    "tu_chu": [
+      "ep08_khuc",
+      "ep10_duongdinhnghe931",
+      "ep11_bachdang938",
+      "ep12_dinhbolinh",
+      "ep13_lehoan981"
+    ],
+    "dai_viet": [
+      "ep14_lythaito1010",
+      "ep15_lythuongkiet1077",
+      "ep16_diephong_mongnguyen",
+      "ep17_bachdang1288",
+      "ep17b_nhaho1400",
+      "ep18_lamson1418",
+      "ep19_lethanhtong"
+    ],
+    "phan_tranh": [
+      "ep19b_trinhnguyen",
+      "ep19c_namtien",
+      "ep20_taysonraygam",
+      "ep21_quangtrung1789",
+      "ep21b_nhanguyen1802"
+    ],
+    "nguyen_hien_dai": [
+      "ep22_phapxamluoc1858",
+      "ep23a_yenthe",
+      "ep23_yeunuoc_dautranh",
+      "ep23b_1930",
+      "ep24_cachmang1945",
+      "ep24b_khangchien1946",
+      "ep25_dienbienphu1954",
+      "ep25b_1954_1973",
+      "ep26_thongnhat1975",
+      "ep26b_1976_1989",
+      "ep27_doimoi1986"
+    ]
   },
   "upgrades": [
-    {"id": "up_fire_arrow", "name": {"vi": "Tên tẩm dầu", "en": "Oiled arrows"}, "desc": {"vi": "Sát thương +25%.", "en": "Damage +25%."}, "mul": {"dmg": 1.25}, "eras": ["founding", "bac_thuoc", "tu_chu", "dai_viet", "phan_tranh"]},
-    {"id": "up_iron_stake", "name": {"vi": "Cọc bịt sắt", "en": "Iron-tipped stakes"}, "desc": {"vi": "Cọc gây sát thương +60%. Đúng như Ngô Quyền năm 938!", "en": "Stakes deal +60% damage. Just like Ngo Quyen in 938!"}, "mul": {"stake_dmg": 1.6}, "rarity": "rare", "codex": "c938_iron_tips", "need": ["stakes"]},
-    {"id": "up_strong_oar", "name": {"vi": "Chèo khỏe", "en": "Strong rowing"}, "desc": {"vi": "Tốc độ +12%.", "en": "Speed +12%."}, "mul": {"speed": 1.12}, "need": ["water"]},
-    {"id": "up_quick_dash", "name": {"vi": "Lướt nhanh", "en": "Quick dash"}, "desc": {"vi": "Hồi chiêu lướt giảm 25%.", "en": "Dash cooldown -25%."}, "mul": {"dash_cd": 0.75}},
-    {"id": "up_tide_reader", "name": {"vi": "Thầy xem nước", "en": "Tide reader"}, "desc": {"vi": "Thêm 6 giây chuẩn bị lúc nước kiệt.", "en": "6 extra seconds of preparation at low tide."}, "add": {"prep_bonus": 6.0}, "need": ["stakes"]},
-    {"id": "up_more_stakes", "name": {"vi": "Thêm vật liệu", "en": "More timber"}, "desc": {"vi": "+4 cọc tối đa và nhận ngay 4 cọc.", "en": "+4 max stakes and 4 stakes now."}, "add": {"stake_cap": 4}, "stakes": 4, "need": ["stakes"]},
-    {"id": "up_vest", "name": {"vi": "Áo giáp mây", "en": "Rattan armor"}, "desc": {"vi": "Máu tối đa +25 và hồi 25.", "en": "Max health +25 and heal 25."}, "add": {"maxhp": 25}, "heal": 25, "eras": ["founding", "bac_thuoc", "tu_chu", "dai_viet", "phan_tranh"]},
-    {"id": "up_supply", "name": {"vi": "Dân làng tiếp tế", "en": "Village supplies"}, "desc": {"vi": "Hồi 40 máu.", "en": "Heal 40 health."}, "heal": 40, "repeat": true},
-    {"id": "up_double", "name": {"vi": "Bắn hai mũi", "en": "Double shot"}, "desc": {"vi": "Bắn thêm 1 mũi mỗi lần (cung, giáo).", "en": "Fire 1 extra projectile (bow, spear)."}, "add": {"multishot": 1}, "rarity": "rare", "need": ["ranged"], "eras": ["founding", "bac_thuoc", "tu_chu", "dai_viet", "phan_tranh"]},
-    {"id": "up_pierce", "name": {"vi": "Mũi xuyên", "en": "Piercing tips"}, "desc": {"vi": "Đạn xuyên thêm 1 kẻ địch.", "en": "Projectiles pierce 1 more enemy."}, "add": {"pierce": 1}, "need": ["ranged"], "eras": ["founding", "bac_thuoc", "tu_chu", "dai_viet", "phan_tranh"]},
-    {"id": "up_wide_oar", "name": {"vi": "Chèo quét rộng", "en": "Wide sweep"}, "desc": {"vi": "Tầm quét của chèo +30%.", "en": "Oar sweep range +30%."}, "mul": {"melee_r": 1.3}, "need": ["water", "melee"]},
-    {"id": "up_fire_stake", "name": {"vi": "Cọc lửa", "en": "Fire stakes"}, "desc": {"vi": "Khi địch mắc cọc, lửa lan sang thuyền gần đó.", "en": "When an enemy is caught, fire spreads to nearby ships."}, "set": {"fire_stake": true}, "rarity": "rare", "need": ["stakes"]},
-    {"id": "up_calm_water", "name": {"vi": "Dòng nước êm", "en": "Calm water"}, "desc": {"vi": "Địch mắc cọc bị kẹt lâu hơn 40%.", "en": "Caught enemies stay stuck 40% longer."}, "mul": {"stuck_bonus": 1.4}, "need": ["stakes"]},
-    {"id": "up_regen", "name": {"vi": "Nghĩa dân đồng lòng", "en": "United villagers"}, "desc": {"vi": "Hồi 1.5 máu mỗi giây.", "en": "Regenerate 1.5 health per second."}, "add": {"regen": 1.5}, "rarity": "rare"},
-    {"id": "up_merit", "name": {"vi": "Công lao ghi sử", "en": "Deeds recorded"}, "desc": {"vi": "Nhận công +40%.", "en": "Merit +40%."}, "mul": {"merit_mul": 1.4}},
-    {"id": "up_wide_sweep", "name": {"vi": "Vung rộng tay", "en": "Wide swing"}, "desc": {"vi": "Tầm quét cận chiến +30%.", "en": "Melee sweep range +30%."}, "mul": {"melee_r": 1.3}, "need": ["land", "melee"]},
-    {"id": "up_f_bronze", "name": {"vi": "Mũi đồng", "en": "Bronze tips"}, "desc": {"vi": "Sát thương +20%.", "en": "Damage +20%."}, "eras": ["founding"], "mul": {"dmg": 1.2}},
-    {"id": "up_f_drum", "name": {"vi": "Nhịp trống đồng", "en": "Bronze drum beat"}, "desc": {"vi": "Tốc độ +10%.", "en": "Speed +10%."}, "eras": ["founding"], "mul": {"speed": 1.1}},
-    {"id": "up_f_wall", "name": {"vi": "Lũy đất đắp cao", "en": "Raised earth bank"}, "desc": {"vi": "Máu tối đa +30 và hồi 30.", "en": "Max health +30 and heal 30."}, "eras": ["founding"], "add": {"maxhp": 30}, "heal": 30},
-    {"id": "up_f_harvest", "name": {"vi": "Cơm lúa mới", "en": "New rice"}, "desc": {"vi": "Hồi 1 máu mỗi giây.", "en": "Regenerate 1 health per second."}, "eras": ["founding"], "add": {"regen": 1.0}},
-    {"id": "up_f_stories", "name": {"vi": "Chuyện kể bên bếp lửa", "en": "Fireside stories"}, "desc": {"vi": "Nhận công +30%.", "en": "Merit +30%."}, "eras": ["founding"], "mul": {"merit_mul": 1.3}},
-    {"id": "up_b_will", "name": {"vi": "Chí giành lại nước", "en": "Will to win back the land"}, "desc": {"vi": "Sát thương +20%.", "en": "Damage +20%."}, "eras": ["bac_thuoc"], "mul": {"dmg": 1.2}},
-    {"id": "up_b_paths", "name": {"vi": "Thuộc đường rừng", "en": "Knowing the forest paths"}, "desc": {"vi": "Hồi chiêu lướt giảm 20%.", "en": "Dash cooldown -20%."}, "eras": ["bac_thuoc"], "mul": {"dash_cd": 0.8}},
-    {"id": "up_b_night", "name": {"vi": "Đi nhẹ trong đêm", "en": "Soft steps at night"}, "desc": {"vi": "Tốc độ +10%.", "en": "Speed +10%."}, "eras": ["bac_thuoc"], "mul": {"speed": 1.1}},
-    {"id": "up_b_rice", "name": {"vi": "Làng góp lương", "en": "The village shares food"}, "desc": {"vi": "Máu tối đa +20 và hồi 35.", "en": "Max health +20 and heal 35."}, "eras": ["bac_thuoc"], "add": {"maxhp": 20}, "heal": 35},
-    {"id": "up_b_volley", "name": {"vi": "Cùng giương nỏ", "en": "Crossbows together"}, "desc": {"vi": "Đạn xuyên thêm 1 kẻ địch.", "en": "Projectiles pierce 1 more enemy."}, "eras": ["bac_thuoc"], "add": {"pierce": 1}, "need": ["ranged"]},
-    {"id": "up_b_banner", "name": {"vi": "Cờ nghĩa", "en": "Banner of the rising"}, "desc": {"vi": "Nhận công +35%.", "en": "Merit +35%."}, "eras": ["bac_thuoc"], "mul": {"merit_mul": 1.35}},
-    {"id": "up_t_drill", "name": {"vi": "Quân luyện kỹ", "en": "Well-drilled troops"}, "desc": {"vi": "Sát thương +25%.", "en": "Damage +25%."}, "eras": ["tu_chu"], "mul": {"dmg": 1.25}, "rarity": "rare"},
-    {"id": "up_t_home", "name": {"vi": "Giữ đất quê nhà", "en": "Holding home ground"}, "desc": {"vi": "Máu tối đa +25 và hồi 25.", "en": "Max health +25 and heal 25."}, "eras": ["tu_chu"], "add": {"maxhp": 25}, "heal": 25},
-    {"id": "up_t_scout", "name": {"vi": "Trinh sát đi trước", "en": "Scouts ahead"}, "desc": {"vi": "Tốc độ +8% và hồi chiêu lướt giảm 10%.", "en": "Speed +8% and dash cooldown -10%."}, "eras": ["tu_chu"], "mul": {"speed": 1.08, "dash_cd": 0.9}},
-    {"id": "up_t_order", "name": {"vi": "Sổ sách ngay ngắn", "en": "Tidy records"}, "desc": {"vi": "Nhận công +30%.", "en": "Merit +30%."}, "eras": ["tu_chu"], "mul": {"merit_mul": 1.3}},
-    {"id": "up_t_village", "name": {"vi": "Xóm làng che chở", "en": "Sheltered by the villages"}, "desc": {"vi": "Hồi 1.2 máu mỗi giây.", "en": "Regenerate 1.2 health per second."}, "eras": ["tu_chu"], "add": {"regen": 1.2}},
-    {"id": "up_d_hich", "name": {"vi": "Lời hịch vang", "en": "A rousing call"}, "desc": {"vi": "Sát thương +30%.", "en": "Damage +30%."}, "eras": ["dai_viet"], "mul": {"dmg": 1.3}, "rarity": "rare"},
-    {"id": "up_d_lines", "name": {"vi": "Đội hình chặt chẽ", "en": "Tight formation"}, "desc": {"vi": "Máu tối đa +30 và hồi 15.", "en": "Max health +30 and heal 15."}, "eras": ["dai_viet"], "add": {"maxhp": 30}, "heal": 15},
-    {"id": "up_d_arrows", "name": {"vi": "Túi tên đầy", "en": "Full quivers"}, "desc": {"vi": "Bắn thêm 1 mũi mỗi lần.", "en": "Fire 1 extra projectile."}, "eras": ["dai_viet"], "add": {"multishot": 1}, "need": ["ranged"], "rarity": "rare"},
-    {"id": "up_d_march", "name": {"vi": "Hành quân gọn", "en": "Light marching"}, "desc": {"vi": "Tốc độ +12%.", "en": "Speed +12%."}, "eras": ["dai_viet"], "mul": {"speed": 1.12}},
-    {"id": "up_d_blade", "name": {"vi": "Đường gươm dài", "en": "Long blade"}, "desc": {"vi": "Tầm quét cận chiến +25%.", "en": "Melee sweep range +25%."}, "eras": ["dai_viet"], "mul": {"melee_r": 1.25}, "need": ["melee"]},
-    {"id": "up_d_unity", "name": {"vi": "Trên dưới một lòng", "en": "One heart"}, "desc": {"vi": "Hồi 1.5 máu mỗi giây.", "en": "Regenerate 1.5 health per second."}, "eras": ["dai_viet"], "add": {"regen": 1.5}, "rarity": "rare"},
-    {"id": "up_p_surprise", "name": {"vi": "Đánh bất ngờ", "en": "Surprise attack"}, "desc": {"vi": "Sát thương +25%.", "en": "Damage +25%."}, "eras": ["phan_tranh"], "mul": {"dmg": 1.25}},
-    {"id": "up_p_swift", "name": {"vi": "Thần tốc", "en": "Lightning speed"}, "desc": {"vi": "Tốc độ +10% và hồi chiêu lướt giảm 15%.", "en": "Speed +10% and dash cooldown -15%."}, "eras": ["phan_tranh"], "mul": {"speed": 1.1, "dash_cd": 0.85}, "rarity": "rare"},
-    {"id": "up_p_boards", "name": {"vi": "Ván che đỡ", "en": "Shield boards"}, "desc": {"vi": "Máu tối đa +35 và hồi 20.", "en": "Max health +35 and heal 20."}, "eras": ["phan_tranh"], "add": {"maxhp": 35}, "heal": 20},
-    {"id": "up_p_meal", "name": {"vi": "Nắm cơm đi đường", "en": "Rice for the road"}, "desc": {"vi": "Hồi 45 máu.", "en": "Heal 45 health."}, "eras": ["phan_tranh"], "heal": 45, "repeat": true},
-    {"id": "up_p_pierce", "name": {"vi": "Phá hàng ngũ", "en": "Breaking the ranks"}, "desc": {"vi": "Đạn xuyên thêm 1 kẻ địch.", "en": "Projectiles pierce 1 more enemy."}, "eras": ["phan_tranh"], "add": {"pierce": 1}, "need": ["ranged"]},
-    {"id": "up_m_steady", "name": {"vi": "Vững tay", "en": "Steady hands"}, "desc": {"vi": "Sát thương +20%.", "en": "Damage +20%."}, "eras": ["nguyen_hien_dai"], "mul": {"dmg": 1.2}},
-    {"id": "up_m_sandals", "name": {"vi": "Đôi dép bền", "en": "Sturdy sandals"}, "desc": {"vi": "Tốc độ +12%.", "en": "Speed +12%."}, "eras": ["nguyen_hien_dai"], "mul": {"speed": 1.12}},
-    {"id": "up_m_hat", "name": {"vi": "Nón che mưa nắng", "en": "A hat for sun and rain"}, "desc": {"vi": "Máu tối đa +25 và hồi 25.", "en": "Max health +25 and heal 25."}, "eras": ["nguyen_hien_dai"], "add": {"maxhp": 25}, "heal": 25},
-    {"id": "up_m_together", "name": {"vi": "Chung sức", "en": "All together"}, "desc": {"vi": "Mỗi lần ra tay thêm 1 phát.", "en": "Each attack fires 1 extra shot."}, "eras": ["nguyen_hien_dai"], "add": {"multishot": 1}, "need": ["ranged"], "rarity": "rare"},
-    {"id": "up_m_lamp", "name": {"vi": "Đèn không tắt", "en": "The lamp stays lit"}, "desc": {"vi": "Hồi 1.5 máu mỗi giây.", "en": "Regenerate 1.5 health per second."}, "eras": ["nguyen_hien_dai"], "add": {"regen": 1.5}, "rarity": "rare"},
-    {"id": "up_m_quick", "name": {"vi": "Nhanh chân", "en": "Quick feet"}, "desc": {"vi": "Hồi chiêu lướt giảm 20%.", "en": "Dash cooldown -20%."}, "eras": ["nguyen_hien_dai"], "mul": {"dash_cd": 0.8}}
+    {
+      "id": "up_fire_arrow",
+      "name": {
+        "vi": "Tên tẩm dầu",
+        "en": "Oiled arrows"
+      },
+      "desc": {
+        "vi": "Sát thương +25%.",
+        "en": "Damage +25%."
+      },
+      "mul": {
+        "dmg": 1.25
+      },
+      "eras": [
+        "founding",
+        "bac_thuoc",
+        "tu_chu",
+        "dai_viet",
+        "phan_tranh"
+      ]
+    },
+    {
+      "id": "up_iron_stake",
+      "name": {
+        "vi": "Cọc bịt sắt",
+        "en": "Iron-tipped stakes"
+      },
+      "desc": {
+        "vi": "Cọc gây sát thương +60%. Đúng như Ngô Quyền năm 938!",
+        "en": "Stakes deal +60% damage. Just like Ngo Quyen in 938!"
+      },
+      "mul": {
+        "stake_dmg": 1.6
+      },
+      "rarity": "rare",
+      "codex": "c938_iron_tips",
+      "need": [
+        "stakes"
+      ]
+    },
+    {
+      "id": "up_strong_oar",
+      "name": {
+        "vi": "Chèo khỏe",
+        "en": "Strong rowing"
+      },
+      "desc": {
+        "vi": "Tốc độ +12%.",
+        "en": "Speed +12%."
+      },
+      "mul": {
+        "speed": 1.12
+      },
+      "need": [
+        "water"
+      ]
+    },
+    {
+      "id": "up_quick_dash",
+      "name": {
+        "vi": "Lướt nhanh",
+        "en": "Quick dash"
+      },
+      "desc": {
+        "vi": "Hồi chiêu lướt giảm 25%.",
+        "en": "Dash cooldown -25%."
+      },
+      "mul": {
+        "dash_cd": 0.75
+      }
+    },
+    {
+      "id": "up_tide_reader",
+      "name": {
+        "vi": "Thầy xem nước",
+        "en": "Tide reader"
+      },
+      "desc": {
+        "vi": "Thêm 6 giây chuẩn bị lúc nước kiệt.",
+        "en": "6 extra seconds of preparation at low tide."
+      },
+      "add": {
+        "prep_bonus": 6.0
+      },
+      "need": [
+        "stakes"
+      ]
+    },
+    {
+      "id": "up_more_stakes",
+      "name": {
+        "vi": "Thêm vật liệu",
+        "en": "More timber"
+      },
+      "desc": {
+        "vi": "+4 cọc tối đa và nhận ngay 4 cọc.",
+        "en": "+4 max stakes and 4 stakes now."
+      },
+      "add": {
+        "stake_cap": 4
+      },
+      "stakes": 4,
+      "need": [
+        "stakes"
+      ]
+    },
+    {
+      "id": "up_vest",
+      "name": {
+        "vi": "Áo giáp mây",
+        "en": "Rattan armor"
+      },
+      "desc": {
+        "vi": "Máu tối đa +25 và hồi 25.",
+        "en": "Max health +25 and heal 25."
+      },
+      "add": {
+        "maxhp": 25
+      },
+      "heal": 25,
+      "eras": [
+        "founding",
+        "bac_thuoc",
+        "tu_chu",
+        "dai_viet",
+        "phan_tranh"
+      ]
+    },
+    {
+      "id": "up_supply",
+      "name": {
+        "vi": "Dân làng tiếp tế",
+        "en": "Village supplies"
+      },
+      "desc": {
+        "vi": "Hồi 40 máu.",
+        "en": "Heal 40 health."
+      },
+      "heal": 40,
+      "repeat": true
+    },
+    {
+      "id": "up_double",
+      "name": {
+        "vi": "Bắn hai mũi",
+        "en": "Double shot"
+      },
+      "desc": {
+        "vi": "Bắn thêm 1 mũi mỗi lần (cung, giáo).",
+        "en": "Fire 1 extra projectile (bow, spear)."
+      },
+      "add": {
+        "multishot": 1
+      },
+      "rarity": "rare",
+      "need": [
+        "ranged"
+      ],
+      "eras": [
+        "founding",
+        "bac_thuoc",
+        "tu_chu",
+        "dai_viet",
+        "phan_tranh"
+      ]
+    },
+    {
+      "id": "up_pierce",
+      "name": {
+        "vi": "Mũi xuyên",
+        "en": "Piercing tips"
+      },
+      "desc": {
+        "vi": "Đạn xuyên thêm 1 kẻ địch.",
+        "en": "Projectiles pierce 1 more enemy."
+      },
+      "add": {
+        "pierce": 1
+      },
+      "need": [
+        "ranged"
+      ],
+      "eras": [
+        "founding",
+        "bac_thuoc",
+        "tu_chu",
+        "dai_viet",
+        "phan_tranh"
+      ]
+    },
+    {
+      "id": "up_wide_oar",
+      "name": {
+        "vi": "Chèo quét rộng",
+        "en": "Wide sweep"
+      },
+      "desc": {
+        "vi": "Tầm quét của chèo +30%.",
+        "en": "Oar sweep range +30%."
+      },
+      "mul": {
+        "melee_r": 1.3
+      },
+      "need": [
+        "water",
+        "melee"
+      ]
+    },
+    {
+      "id": "up_fire_stake",
+      "name": {
+        "vi": "Cọc lửa",
+        "en": "Fire stakes"
+      },
+      "desc": {
+        "vi": "Khi địch mắc cọc, lửa lan sang thuyền gần đó.",
+        "en": "When an enemy is caught, fire spreads to nearby ships."
+      },
+      "set": {
+        "fire_stake": true
+      },
+      "rarity": "rare",
+      "need": [
+        "stakes"
+      ]
+    },
+    {
+      "id": "up_calm_water",
+      "name": {
+        "vi": "Dòng nước êm",
+        "en": "Calm water"
+      },
+      "desc": {
+        "vi": "Địch mắc cọc bị kẹt lâu hơn 40%.",
+        "en": "Caught enemies stay stuck 40% longer."
+      },
+      "mul": {
+        "stuck_bonus": 1.4
+      },
+      "need": [
+        "stakes"
+      ]
+    },
+    {
+      "id": "up_regen",
+      "name": {
+        "vi": "Nghĩa dân đồng lòng",
+        "en": "United villagers"
+      },
+      "desc": {
+        "vi": "Hồi 1.5 máu mỗi giây.",
+        "en": "Regenerate 1.5 health per second."
+      },
+      "add": {
+        "regen": 1.5
+      },
+      "rarity": "rare"
+    },
+    {
+      "id": "up_merit",
+      "name": {
+        "vi": "Công lao ghi sử",
+        "en": "Deeds recorded"
+      },
+      "desc": {
+        "vi": "Nhận công +40%.",
+        "en": "Merit +40%."
+      },
+      "mul": {
+        "merit_mul": 1.4
+      }
+    },
+    {
+      "id": "up_wide_sweep",
+      "name": {
+        "vi": "Vung rộng tay",
+        "en": "Wide swing"
+      },
+      "desc": {
+        "vi": "Tầm quét cận chiến +30%.",
+        "en": "Melee sweep range +30%."
+      },
+      "mul": {
+        "melee_r": 1.3
+      },
+      "need": [
+        "land",
+        "melee"
+      ]
+    },
+    {
+      "id": "up_f_bronze",
+      "name": {
+        "vi": "Mũi đồng",
+        "en": "Bronze tips"
+      },
+      "desc": {
+        "vi": "Sát thương +20%.",
+        "en": "Damage +20%."
+      },
+      "eras": [
+        "founding"
+      ],
+      "mul": {
+        "dmg": 1.2
+      }
+    },
+    {
+      "id": "up_f_drum",
+      "name": {
+        "vi": "Nhịp trống đồng",
+        "en": "Bronze drum beat"
+      },
+      "desc": {
+        "vi": "Tốc độ +10%.",
+        "en": "Speed +10%."
+      },
+      "eras": [
+        "founding"
+      ],
+      "mul": {
+        "speed": 1.1
+      }
+    },
+    {
+      "id": "up_f_wall",
+      "name": {
+        "vi": "Lũy đất đắp cao",
+        "en": "Raised earth bank"
+      },
+      "desc": {
+        "vi": "Máu tối đa +30 và hồi 30.",
+        "en": "Max health +30 and heal 30."
+      },
+      "eras": [
+        "founding"
+      ],
+      "add": {
+        "maxhp": 30
+      },
+      "heal": 30
+    },
+    {
+      "id": "up_f_harvest",
+      "name": {
+        "vi": "Cơm lúa mới",
+        "en": "New rice"
+      },
+      "desc": {
+        "vi": "Hồi 1 máu mỗi giây.",
+        "en": "Regenerate 1 health per second."
+      },
+      "eras": [
+        "founding"
+      ],
+      "add": {
+        "regen": 1.0
+      }
+    },
+    {
+      "id": "up_f_stories",
+      "name": {
+        "vi": "Chuyện kể bên bếp lửa",
+        "en": "Fireside stories"
+      },
+      "desc": {
+        "vi": "Nhận công +30%.",
+        "en": "Merit +30%."
+      },
+      "eras": [
+        "founding"
+      ],
+      "mul": {
+        "merit_mul": 1.3
+      }
+    },
+    {
+      "id": "up_b_will",
+      "name": {
+        "vi": "Chí giành lại nước",
+        "en": "Will to win back the land"
+      },
+      "desc": {
+        "vi": "Sát thương +20%.",
+        "en": "Damage +20%."
+      },
+      "eras": [
+        "bac_thuoc"
+      ],
+      "mul": {
+        "dmg": 1.2
+      }
+    },
+    {
+      "id": "up_b_paths",
+      "name": {
+        "vi": "Thuộc đường rừng",
+        "en": "Knowing the forest paths"
+      },
+      "desc": {
+        "vi": "Hồi chiêu lướt giảm 20%.",
+        "en": "Dash cooldown -20%."
+      },
+      "eras": [
+        "bac_thuoc"
+      ],
+      "mul": {
+        "dash_cd": 0.8
+      }
+    },
+    {
+      "id": "up_b_night",
+      "name": {
+        "vi": "Đi nhẹ trong đêm",
+        "en": "Soft steps at night"
+      },
+      "desc": {
+        "vi": "Tốc độ +10%.",
+        "en": "Speed +10%."
+      },
+      "eras": [
+        "bac_thuoc"
+      ],
+      "mul": {
+        "speed": 1.1
+      }
+    },
+    {
+      "id": "up_b_rice",
+      "name": {
+        "vi": "Làng góp lương",
+        "en": "The village shares food"
+      },
+      "desc": {
+        "vi": "Máu tối đa +20 và hồi 35.",
+        "en": "Max health +20 and heal 35."
+      },
+      "eras": [
+        "bac_thuoc"
+      ],
+      "add": {
+        "maxhp": 20
+      },
+      "heal": 35
+    },
+    {
+      "id": "up_b_volley",
+      "name": {
+        "vi": "Cùng giương nỏ",
+        "en": "Crossbows together"
+      },
+      "desc": {
+        "vi": "Đạn xuyên thêm 1 kẻ địch.",
+        "en": "Projectiles pierce 1 more enemy."
+      },
+      "eras": [
+        "bac_thuoc"
+      ],
+      "add": {
+        "pierce": 1
+      },
+      "need": [
+        "ranged"
+      ]
+    },
+    {
+      "id": "up_b_banner",
+      "name": {
+        "vi": "Cờ nghĩa",
+        "en": "Banner of the rising"
+      },
+      "desc": {
+        "vi": "Nhận công +35%.",
+        "en": "Merit +35%."
+      },
+      "eras": [
+        "bac_thuoc"
+      ],
+      "mul": {
+        "merit_mul": 1.35
+      }
+    },
+    {
+      "id": "up_t_drill",
+      "name": {
+        "vi": "Quân luyện kỹ",
+        "en": "Well-drilled troops"
+      },
+      "desc": {
+        "vi": "Sát thương +25%.",
+        "en": "Damage +25%."
+      },
+      "eras": [
+        "tu_chu"
+      ],
+      "mul": {
+        "dmg": 1.25
+      },
+      "rarity": "rare"
+    },
+    {
+      "id": "up_t_home",
+      "name": {
+        "vi": "Giữ đất quê nhà",
+        "en": "Holding home ground"
+      },
+      "desc": {
+        "vi": "Máu tối đa +25 và hồi 25.",
+        "en": "Max health +25 and heal 25."
+      },
+      "eras": [
+        "tu_chu"
+      ],
+      "add": {
+        "maxhp": 25
+      },
+      "heal": 25
+    },
+    {
+      "id": "up_t_scout",
+      "name": {
+        "vi": "Trinh sát đi trước",
+        "en": "Scouts ahead"
+      },
+      "desc": {
+        "vi": "Tốc độ +8% và hồi chiêu lướt giảm 10%.",
+        "en": "Speed +8% and dash cooldown -10%."
+      },
+      "eras": [
+        "tu_chu"
+      ],
+      "mul": {
+        "speed": 1.08,
+        "dash_cd": 0.9
+      }
+    },
+    {
+      "id": "up_t_order",
+      "name": {
+        "vi": "Sổ sách ngay ngắn",
+        "en": "Tidy records"
+      },
+      "desc": {
+        "vi": "Nhận công +30%.",
+        "en": "Merit +30%."
+      },
+      "eras": [
+        "tu_chu"
+      ],
+      "mul": {
+        "merit_mul": 1.3
+      }
+    },
+    {
+      "id": "up_t_village",
+      "name": {
+        "vi": "Xóm làng che chở",
+        "en": "Sheltered by the villages"
+      },
+      "desc": {
+        "vi": "Hồi 1.2 máu mỗi giây.",
+        "en": "Regenerate 1.2 health per second."
+      },
+      "eras": [
+        "tu_chu"
+      ],
+      "add": {
+        "regen": 1.2
+      }
+    },
+    {
+      "id": "up_d_hich",
+      "name": {
+        "vi": "Lời hịch vang",
+        "en": "A rousing call"
+      },
+      "desc": {
+        "vi": "Sát thương +30%.",
+        "en": "Damage +30%."
+      },
+      "eras": [
+        "dai_viet"
+      ],
+      "mul": {
+        "dmg": 1.3
+      },
+      "rarity": "rare"
+    },
+    {
+      "id": "up_d_lines",
+      "name": {
+        "vi": "Đội hình chặt chẽ",
+        "en": "Tight formation"
+      },
+      "desc": {
+        "vi": "Máu tối đa +30 và hồi 15.",
+        "en": "Max health +30 and heal 15."
+      },
+      "eras": [
+        "dai_viet"
+      ],
+      "add": {
+        "maxhp": 30
+      },
+      "heal": 15
+    },
+    {
+      "id": "up_d_arrows",
+      "name": {
+        "vi": "Túi tên đầy",
+        "en": "Full quivers"
+      },
+      "desc": {
+        "vi": "Bắn thêm 1 mũi mỗi lần.",
+        "en": "Fire 1 extra projectile."
+      },
+      "eras": [
+        "dai_viet"
+      ],
+      "add": {
+        "multishot": 1
+      },
+      "need": [
+        "ranged"
+      ],
+      "rarity": "rare"
+    },
+    {
+      "id": "up_d_march",
+      "name": {
+        "vi": "Hành quân gọn",
+        "en": "Light marching"
+      },
+      "desc": {
+        "vi": "Tốc độ +12%.",
+        "en": "Speed +12%."
+      },
+      "eras": [
+        "dai_viet"
+      ],
+      "mul": {
+        "speed": 1.12
+      }
+    },
+    {
+      "id": "up_d_blade",
+      "name": {
+        "vi": "Đường gươm dài",
+        "en": "Long blade"
+      },
+      "desc": {
+        "vi": "Tầm quét cận chiến +25%.",
+        "en": "Melee sweep range +25%."
+      },
+      "eras": [
+        "dai_viet"
+      ],
+      "mul": {
+        "melee_r": 1.25
+      },
+      "need": [
+        "melee"
+      ]
+    },
+    {
+      "id": "up_d_unity",
+      "name": {
+        "vi": "Trên dưới một lòng",
+        "en": "One heart"
+      },
+      "desc": {
+        "vi": "Hồi 1.5 máu mỗi giây.",
+        "en": "Regenerate 1.5 health per second."
+      },
+      "eras": [
+        "dai_viet"
+      ],
+      "add": {
+        "regen": 1.5
+      },
+      "rarity": "rare"
+    },
+    {
+      "id": "up_p_surprise",
+      "name": {
+        "vi": "Đánh bất ngờ",
+        "en": "Surprise attack"
+      },
+      "desc": {
+        "vi": "Sát thương +25%.",
+        "en": "Damage +25%."
+      },
+      "eras": [
+        "phan_tranh"
+      ],
+      "mul": {
+        "dmg": 1.25
+      }
+    },
+    {
+      "id": "up_p_swift",
+      "name": {
+        "vi": "Thần tốc",
+        "en": "Lightning speed"
+      },
+      "desc": {
+        "vi": "Tốc độ +10% và hồi chiêu lướt giảm 15%.",
+        "en": "Speed +10% and dash cooldown -15%."
+      },
+      "eras": [
+        "phan_tranh"
+      ],
+      "mul": {
+        "speed": 1.1,
+        "dash_cd": 0.85
+      },
+      "rarity": "rare"
+    },
+    {
+      "id": "up_p_boards",
+      "name": {
+        "vi": "Ván che đỡ",
+        "en": "Shield boards"
+      },
+      "desc": {
+        "vi": "Máu tối đa +35 và hồi 20.",
+        "en": "Max health +35 and heal 20."
+      },
+      "eras": [
+        "phan_tranh"
+      ],
+      "add": {
+        "maxhp": 35
+      },
+      "heal": 20
+    },
+    {
+      "id": "up_p_meal",
+      "name": {
+        "vi": "Nắm cơm đi đường",
+        "en": "Rice for the road"
+      },
+      "desc": {
+        "vi": "Hồi 45 máu.",
+        "en": "Heal 45 health."
+      },
+      "eras": [
+        "phan_tranh"
+      ],
+      "heal": 45,
+      "repeat": true
+    },
+    {
+      "id": "up_p_pierce",
+      "name": {
+        "vi": "Phá hàng ngũ",
+        "en": "Breaking the ranks"
+      },
+      "desc": {
+        "vi": "Đạn xuyên thêm 1 kẻ địch.",
+        "en": "Projectiles pierce 1 more enemy."
+      },
+      "eras": [
+        "phan_tranh"
+      ],
+      "add": {
+        "pierce": 1
+      },
+      "need": [
+        "ranged"
+      ]
+    },
+    {
+      "id": "up_m_steady",
+      "name": {
+        "vi": "Vững tay",
+        "en": "Steady hands"
+      },
+      "desc": {
+        "vi": "Sát thương +20%.",
+        "en": "Damage +20%."
+      },
+      "eras": [
+        "nguyen_hien_dai"
+      ],
+      "mul": {
+        "dmg": 1.2
+      }
+    },
+    {
+      "id": "up_m_sandals",
+      "name": {
+        "vi": "Đôi dép bền",
+        "en": "Sturdy sandals"
+      },
+      "desc": {
+        "vi": "Tốc độ +12%.",
+        "en": "Speed +12%."
+      },
+      "eras": [
+        "nguyen_hien_dai"
+      ],
+      "mul": {
+        "speed": 1.12
+      }
+    },
+    {
+      "id": "up_m_hat",
+      "name": {
+        "vi": "Nón che mưa nắng",
+        "en": "A hat for sun and rain"
+      },
+      "desc": {
+        "vi": "Máu tối đa +25 và hồi 25.",
+        "en": "Max health +25 and heal 25."
+      },
+      "eras": [
+        "nguyen_hien_dai"
+      ],
+      "add": {
+        "maxhp": 25
+      },
+      "heal": 25
+    },
+    {
+      "id": "up_m_together",
+      "name": {
+        "vi": "Chung sức",
+        "en": "All together"
+      },
+      "desc": {
+        "vi": "Mỗi lần ra tay thêm 1 phát.",
+        "en": "Each attack fires 1 extra shot."
+      },
+      "eras": [
+        "nguyen_hien_dai"
+      ],
+      "add": {
+        "multishot": 1
+      },
+      "need": [
+        "ranged"
+      ],
+      "rarity": "rare"
+    },
+    {
+      "id": "up_m_lamp",
+      "name": {
+        "vi": "Đèn không tắt",
+        "en": "The lamp stays lit"
+      },
+      "desc": {
+        "vi": "Hồi 1.5 máu mỗi giây.",
+        "en": "Regenerate 1.5 health per second."
+      },
+      "eras": [
+        "nguyen_hien_dai"
+      ],
+      "add": {
+        "regen": 1.5
+      },
+      "rarity": "rare"
+    },
+    {
+      "id": "up_m_quick",
+      "name": {
+        "vi": "Nhanh chân",
+        "en": "Quick feet"
+      },
+      "desc": {
+        "vi": "Hồi chiêu lướt giảm 20%.",
+        "en": "Dash cooldown -20%."
+      },
+      "eras": [
+        "nguyen_hien_dai"
+      ],
+      "mul": {
+        "dash_cd": 0.8
+      }
+    }
   ],
   "perms": [
-    {"id": "hp", "name": {"vi": "Cơ thể rắn rỏi", "en": "Sturdy body"}, "desc": {"vi": "Máu khởi đầu +10 mỗi cấp.", "en": "Starting health +10 per level."}, "cost": 20, "max": 5},
-    {"id": "stakes", "name": {"vi": "Kho gỗ lớn", "en": "Big timber store"}, "desc": {"vi": "Số cọc khởi đầu +2 mỗi cấp.", "en": "Starting stakes +2 per level."}, "cost": 25, "max": 3},
-    {"id": "w_giao", "weapon": "giao", "name": {"vi": "Giáo xuyên", "en": "Spear"}, "desc": {"vi": "Mở khóa vũ khí Giáo: chậm, xuyên nhiều địch.", "en": "Unlock the Spear: slow, pierces many enemies."}, "cost": 40, "max": 1},
-    {"id": "w_cheo", "weapon": "cheo", "name": {"vi": "Chèo chiến", "en": "War oar"}, "desc": {"vi": "Mở khóa Chèo: đánh quét gần, hất địch lên bãi cọc.", "en": "Unlock the Oar: close sweep that knocks enemies onto stakes."}, "cost": 50, "max": 1}
+    {
+      "id": "hp",
+      "name": {
+        "vi": "Cơ thể rắn rỏi",
+        "en": "Sturdy body"
+      },
+      "desc": {
+        "vi": "Máu khởi đầu +10 mỗi cấp.",
+        "en": "Starting health +10 per level."
+      },
+      "cost": 20,
+      "max": 5
+    },
+    {
+      "id": "stakes",
+      "name": {
+        "vi": "Kho gỗ lớn",
+        "en": "Big timber store"
+      },
+      "desc": {
+        "vi": "Số cọc khởi đầu +2 mỗi cấp.",
+        "en": "Starting stakes +2 per level."
+      },
+      "cost": 25,
+      "max": 3
+    },
+    {
+      "id": "w_giao",
+      "weapon": "giao",
+      "name": {
+        "vi": "Giáo xuyên",
+        "en": "Spear"
+      },
+      "desc": {
+        "vi": "Mở khóa vũ khí Giáo: chậm, xuyên nhiều địch.",
+        "en": "Unlock the Spear: slow, pierces many enemies."
+      },
+      "cost": 40,
+      "max": 1
+    },
+    {
+      "id": "w_cheo",
+      "weapon": "cheo",
+      "name": {
+        "vi": "Chèo chiến",
+        "en": "War oar"
+      },
+      "desc": {
+        "vi": "Mở khóa Chèo: đánh quét gần, hất địch lên bãi cọc.",
+        "en": "Unlock the Oar: close sweep that knocks enemies onto stakes."
+      },
+      "cost": 50,
+      "max": 1
+    }
   ]
 }

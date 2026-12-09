@@ -1,0 +1,198 @@
+{
+ "km_title": {
+  "vi": "Điều khiển",
+  "en": "Controls"
+ },
+ "km_menu": {
+  "vi": "Điều khiển",
+  "en": "Controls"
+ },
+ "km_sec_preset": {
+  "vi": "Kiểu phím",
+  "en": "Key layout"
+ },
+ "km_preset_wasd": {
+  "vi": "WASD",
+  "en": "WASD"
+ },
+ "km_preset_arrows": {
+  "vi": "Phím mũi tên",
+  "en": "Arrow keys"
+ },
+ "km_preset_lefty": {
+  "vi": "Tay trái (IJKL)",
+  "en": "Left-handed (IJKL)"
+ },
+ "km_preset_custom": {
+  "vi": "Tự chỉnh",
+  "en": "Custom"
+ },
+ "km_current": {
+  "vi": "Đang dùng: {0}",
+  "en": "Current: {0}"
+ },
+ "km_reset": {
+  "vi": "Về mặc định",
+  "en": "Reset to defaults"
+ },
+ "km_reset_done": {
+  "vi": "Đã trả điều khiển về mặc định.",
+  "en": "Controls reset to defaults."
+ },
+ "km_sec_keys": {
+  "vi": "Bàn phím và tay cầm",
+  "en": "Keyboard and gamepad"
+ },
+ "km_hint": {
+  "vi": "Chọn một ô rồi bấm phím hoặc nút mới. Esc để hủy. Delete để xóa ô.",
+  "en": "Pick a box, then press the new key or button. Esc cancels. Delete clears the box."
+ },
+ "km_col_action": {
+  "vi": "Hành động",
+  "en": "Action"
+ },
+ "km_col_key1": {
+  "vi": "Phím 1",
+  "en": "Key 1"
+ },
+ "km_col_key2": {
+  "vi": "Phím 2",
+  "en": "Key 2"
+ },
+ "km_col_pad": {
+  "vi": "Tay cầm",
+  "en": "Gamepad"
+ },
+ "km_act_move_up": {
+  "vi": "Đi lên",
+  "en": "Move up"
+ },
+ "km_act_move_down": {
+  "vi": "Đi xuống",
+  "en": "Move down"
+ },
+ "km_act_move_left": {
+  "vi": "Đi trái",
+  "en": "Move left"
+ },
+ "km_act_move_right": {
+  "vi": "Đi phải",
+  "en": "Move right"
+ },
+ "km_act_attack": {
+  "vi": "Đánh",
+  "en": "Attack"
+ },
+ "km_act_dash": {
+  "vi": "Lướt",
+  "en": "Dash"
+ },
+ "km_act_stake": {
+  "vi": "Cắm cọc / kỹ năng",
+  "en": "Stake / skill"
+ },
+ "km_act_cmd_follow": {
+  "vi": "Lệnh 1: theo ta",
+  "en": "Command 1: follow"
+ },
+ "km_act_cmd_hold": {
+  "vi": "Lệnh 2: giữ chỗ",
+  "en": "Command 2: hold"
+ },
+ "km_act_cmd_charge": {
+  "vi": "Lệnh 3: xung phong",
+  "en": "Command 3: charge"
+ },
+ "km_act_pause": {
+  "vi": "Tạm dừng",
+  "en": "Pause"
+ },
+ "km_locked": {
+  "vi": "Esc luôn là tạm dừng / quay lại, không đổi được.",
+  "en": "Esc is always pause / back and cannot be changed."
+ },
+ "km_listen_key": {
+  "vi": "Bấm phím mới cho \"{0}\" (Esc hoặc nút B tay cầm để hủy, Delete để xóa)",
+  "en": "Press a new key for \"{0}\" (Esc or gamepad B to cancel, Delete to clear)"
+ },
+ "km_listen_pad": {
+  "vi": "Bấm nút tay cầm mới cho \"{0}\" (Esc để hủy, tự hủy sau {1} giây)",
+  "en": "Press a new gamepad button for \"{0}\" (Esc cancels, auto-cancels in {1} s)"
+ },
+ "km_cancel": {
+  "vi": "Hủy",
+  "en": "Cancel"
+ },
+ "km_conflict": {
+  "vi": "{0} đang dùng cho \"{1}\". Đổi chỗ hai hành động, hay hủy?",
+  "en": "{0} is already used for \"{1}\". Swap the two actions, or cancel?"
+ },
+ "km_swap": {
+  "vi": "Đổi chỗ",
+  "en": "Swap"
+ },
+ "km_bound": {
+  "vi": "Đã gán {0} cho \"{1}\".",
+  "en": "Bound {0} to \"{1}\"."
+ },
+ "km_cleared": {
+  "vi": "Đã xóa ô.",
+  "en": "Box cleared."
+ },
+ "km_blocked": {
+  "vi": "Phím này không dùng được.",
+  "en": "That key cannot be used."
+ },
+ "km_last": {
+  "vi": "Phải còn ít nhất một phím hoặc nút cho hành động này.",
+  "en": "Each action needs at least one key or button."
+ },
+ "km_locked_toast": {
+  "vi": "Ô này cố định.",
+  "en": "This box is fixed."
+ },
+ "km_sec_pad": {
+  "vi": "Bố cục tay cầm hiện tại",
+  "en": "Current gamepad layout"
+ },
+ "km_pad_stick": {
+  "vi": "Cần trái: đi",
+  "en": "Left stick: move"
+ },
+ "km_sec_touch": {
+  "vi": "Điều khiển cảm ứng",
+  "en": "Touch controls"
+ },
+ "km_touch_size": {
+  "vi": "Cỡ nút ảo",
+  "en": "Virtual button size"
+ },
+ "km_size_s": {
+  "vi": "Nhỏ",
+  "en": "Small"
+ },
+ "km_size_m": {
+  "vi": "Vừa",
+  "en": "Medium"
+ },
+ "km_size_l": {
+  "vi": "Lớn",
+  "en": "Large"
+ },
+ "km_touch_hand": {
+  "vi": "Tay thuận",
+  "en": "Handedness"
+ },
+ "km_hand_right": {
+  "vi": "Tay phải: cần bên trái, nút bên phải",
+  "en": "Right-handed: stick left, buttons right"
+ },
+ "km_hand_left": {
+  "vi": "Tay trái: cần bên phải, nút bên trái",
+  "en": "Left-handed: stick right, buttons left"
+ },
+ "km_touch_note": {
+  "vi": "Có hiệu lực từ trận sau.",
+  "en": "Applies from the next battle."
+ }
+}

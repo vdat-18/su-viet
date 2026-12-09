@@ -1,0 +1,202 @@
+{
+ "hr_title": {
+  "vi": "Di tích Việt Nam",
+  "en": "Heritage Sites of Vietnam"
+ },
+ "hr_menu": {
+  "vi": "Di tích Việt Nam",
+  "en": "Heritage Sites"
+ },
+ "hr_count": {
+  "vi": "Đã mở %d/%d nơi",
+  "en": "Unlocked %d of %d sites"
+ },
+ "hr_hint": {
+  "vi": "Bấm một đinh ghim hoặc một tên trong danh sách. Hoàn thành bài học để mở thêm di tích.",
+  "en": "Tap a pin or a name in the list. Finish lessons to unlock more sites."
+ },
+ "hr_legend": {
+  "vi": "Đinh ghim xanh: đã mở. Đinh ghim nhạt: chưa mở.",
+  "en": "Green pin: unlocked. Pale pin: not unlocked yet."
+ },
+ "hr_view_all": {
+  "vi": "Cả nước",
+  "en": "Whole country"
+ },
+ "hr_view_north": {
+  "vi": "Bắc",
+  "en": "North"
+ },
+ "hr_view_delta": {
+  "vi": "Hà Nội",
+  "en": "Hanoi area"
+ },
+ "hr_view_central": {
+  "vi": "Trung",
+  "en": "Centre"
+ },
+ "hr_view_south": {
+  "vi": "Nam",
+  "en": "South"
+ },
+ "hr_era_all": {
+  "vi": "Mọi thời kỳ",
+  "en": "All eras"
+ },
+ "hr_only_open": {
+  "vi": "Chỉ nơi đã mở",
+  "en": "Unlocked only"
+ },
+ "hr_quiz_btn": {
+  "vi": "Đố vui: Nó ở đâu?",
+  "en": "Quiz: Where is it?"
+ },
+ "hr_back_list": {
+  "vi": "Danh sách",
+  "en": "List"
+ },
+ "hr_where": {
+  "vi": "Ở: %s",
+  "en": "Where: %s"
+ },
+ "hr_era_line": {
+  "vi": "Thời kỳ: %s",
+  "en": "Era: %s"
+ },
+ "hr_label_true": {
+  "vi": "Có căn cứ lịch sử",
+  "en": "Backed by history"
+ },
+ "hr_label_legend": {
+  "vi": "Truyền thuyết",
+  "en": "Legend"
+ },
+ "hr_label_disputed": {
+  "vi": "Còn tranh luận",
+  "en": "Still debated"
+ },
+ "hr_what": {
+  "vi": "Chuyện ở đây",
+  "en": "What happened here"
+ },
+ "hr_fun": {
+  "vi": "Em có biết?",
+  "en": "Fun fact"
+ },
+ "hr_locked_note": {
+  "vi": "Nơi này chưa mở. Hoàn thành bài \"%s\" để đọc câu chuyện và điều thú vị.",
+  "en": "This site is locked. Finish the lesson \"%s\" to read its story and fun fact."
+ },
+ "hr_source": {
+  "vi": "Nguồn: %s",
+  "en": "Source: %s"
+ },
+ "hr_draft": {
+  "vi": "Bản nháp: nội dung đang chờ giáo viên kiểm tra. Vị trí trên bản đồ chỉ gần đúng.",
+  "en": "Draft: the text is waiting for a teacher to check it. Map positions are approximate."
+ },
+ "hr_tag_locked": {
+  "vi": "(chưa mở)",
+  "en": "(locked)"
+ },
+ "hr_empty": {
+  "vi": "Không có nơi nào khớp bộ lọc.",
+  "en": "No site matches the filter."
+ },
+ "hr_q_round": {
+  "vi": "Câu %d/%d",
+  "en": "Question %d/%d"
+ },
+ "hr_q_score": {
+  "vi": "Điểm: %d",
+  "en": "Score: %d"
+ },
+ "hr_q_find": {
+  "vi": "Nó ở đâu? %s",
+  "en": "Where is it? %s"
+ },
+ "hr_q_clue": {
+  "vi": "Gợi ý: %s",
+  "en": "Clue: %s"
+ },
+ "hr_q_tap": {
+  "vi": "Bấm vào bản đồ để đặt đinh ghim.",
+  "en": "Tap the map to drop the pin."
+ },
+ "hr_q_placed": {
+  "vi": "Đã đặt đinh ghim. Bấm Chốt, hoặc dời lại nếu muốn.",
+  "en": "Pin placed. Press Confirm, or move it again."
+ },
+ "hr_q_keys": {
+  "vi": "Bàn phím: phím mũi tên dời đinh ghim (giữ Shift để dời nhanh), Enter để chốt.",
+  "en": "Keyboard: arrow keys move the pin (hold Shift to move faster), Enter to confirm."
+ },
+ "hr_q_confirm": {
+  "vi": "Chốt (Enter)",
+  "en": "Confirm (Enter)"
+ },
+ "hr_q_next": {
+  "vi": "Tiếp (Enter)",
+  "en": "Next (Enter)"
+ },
+ "hr_q_finish": {
+  "vi": "Xem kết quả (Enter)",
+  "en": "See results (Enter)"
+ },
+ "hr_q_great": {
+  "vi": "Rất chuẩn! Cách khoảng %d km.",
+  "en": "Spot on! About %d km away."
+ },
+ "hr_q_good": {
+  "vi": "Gần lắm! Cách khoảng %d km.",
+  "en": "Very close! About %d km away."
+ },
+ "hr_q_ok": {
+  "vi": "Tạm được. Cách khoảng %d km.",
+  "en": "Not bad. About %d km away."
+ },
+ "hr_q_miss": {
+  "vi": "Còn xa. Cách khoảng %d km. Chấm đỏ là vị trí đúng.",
+  "en": "Far off. About %d km away. The red dot is the right spot."
+ },
+ "hr_q_where": {
+  "vi": "Đó là %s (%s).",
+  "en": "That is %s (%s)."
+ },
+ "hr_q_uncertain": {
+  "vi": "Vị trí chính xác chỉ biết gần đúng, nên em được tính rộng hơn.",
+  "en": "The exact spot is only roughly known, so the scoring is more generous."
+ },
+ "hr_q_done": {
+  "vi": "Xong rồi!",
+  "en": "All done!"
+ },
+ "hr_q_total": {
+  "vi": "Em được %d/%d điểm. Có %d/%d câu gần đúng.",
+  "en": "You scored %d of %d points. %d of %d answers were close."
+ },
+ "hr_q_best": {
+  "vi": "Điểm cao nhất của em: %d",
+  "en": "Your best score: %d"
+ },
+ "hr_q_new_best": {
+  "vi": "Kỷ lục mới!",
+  "en": "New best!"
+ },
+ "hr_q_again": {
+  "vi": "Chơi lại",
+  "en": "Play again"
+ },
+ "hr_q_to_map": {
+  "vi": "Về bản đồ",
+  "en": "Back to the map"
+ },
+ "hr_q_quit": {
+  "vi": "Thoát đố vui",
+  "en": "Leave the quiz"
+ },
+ "hr_q_intro": {
+  "vi": "Em được 6 nơi. Bản đồ không ghi tên: hãy bấm vào nơi em nghĩ di tích nằm. Chỉ cần gần đúng là được điểm!",
+  "en": "You get 6 sites. The map has no names: tap where you think the site is. Close is good enough to score!"
+ }
+}
