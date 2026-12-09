@@ -1,5 +1,10 @@
 # Nhật ký phát triển (ngắn)
 
+## 2026-12-09 (đợt 11, phần chơi)
+- Game mới: Trò chơi dân gian (Ô ăn quan, 3 mức máy + 2 người), Thương cảng (4 thời kỳ, gió mùa), Binh thư bài (48 thẻ, 6 trận), Đúc trống đồng (5 công đoạn), Địa đạo (12 màn), Giao liên (lẻn qua trạm gác, 10 màn).
+- Độ khó 4 mức (Dễ / Thường / Khó / Anh hùng); Thường giữ y như cũ. Đấu trường thủ lĩnh: đấu riêng thủ lĩnh từng tập, hoặc chuỗi 3 thủ lĩnh.
+- Chưa xem bằng mắt, chưa chơi tay; bot chỉ đại diện cho người chơi. Nội dung sử là bản nháp AI (xem docs/research/).
+
 ## 2026-12-09 (đợt 10)
 - Sửa menu Khám phá: các mục đợt 9 bị lồng nhầm nên không hiện.
 - Tính năng mới: Tìm điểm sai thời đại, Hai góc nhìn (đọc sử liệu), Thế giới cùng thời, Tên xưa tên nay (theo 34 tỉnh thành từ 1/7/2025), Mạng lưới nhân vật, Thử thách đột biến (8 đột biến, không ảnh hưởng tiến độ chính), Chiến dịch trên bản đồ, Đắp đê giữ làng (12 màn), Thư từ quá khứ (24 thư hư cấu), Soạn đố (chia sẻ bằng mã).
