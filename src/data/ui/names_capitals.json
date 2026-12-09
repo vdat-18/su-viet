@@ -1,0 +1,142 @@
+{
+ "ncap_title": {
+  "vi": "Tên nước và kinh đô",
+  "en": "Names and capitals of the country"
+ },
+ "ncap_btn": {
+  "vi": "Tên nước và kinh đô",
+  "en": "Names and capitals"
+ },
+ "ncap_desc": {
+  "vi": "Quốc hiệu và kinh đô qua các thời, kèm đố nhanh.",
+  "en": "Country names and capitals through the ages, with a quick quiz."
+ },
+ "ncap_tab_name": {
+  "vi": "Quốc hiệu",
+  "en": "Country names"
+ },
+ "ncap_tab_capital": {
+  "vi": "Kinh đô",
+  "en": "Capitals"
+ },
+ "ncap_quiz_btn": {
+  "vi": "Đố nhanh",
+  "en": "Quick quiz"
+ },
+ "ncap_hint": {
+  "vi": "Chạm vào một thẻ để xem chi tiết.",
+  "en": "Tap a card to see the details."
+ },
+ "ncap_seen": {
+  "vi": "Em đã xem %d / %d thẻ",
+  "en": "You have opened %d of %d cards"
+ },
+ "ncap_kind_true": {
+  "vi": "Sử thật",
+  "en": "History"
+ },
+ "ncap_kind_disputed": {
+  "vi": "Còn tranh luận",
+  "en": "Debated"
+ },
+ "ncap_kind_legend": {
+  "vi": "Truyền thuyết",
+  "en": "Legend"
+ },
+ "ncap_year": {
+  "vi": "Năm",
+  "en": "Year"
+ },
+ "ncap_who": {
+  "vi": "Ai đặt / gắn với",
+  "en": "Who set it / linked to"
+ },
+ "ncap_meaning": {
+  "vi": "Ý nghĩa của tên",
+  "en": "Meaning of the name"
+ },
+ "ncap_note": {
+  "vi": "Lưu ý",
+  "en": "Note"
+ },
+ "ncap_lessons": {
+  "vi": "Bài học liên quan",
+  "en": "Related lessons"
+ },
+ "ncap_to_list": {
+  "vi": "< Danh sách",
+  "en": "< List"
+ },
+ "ncap_prev": {
+  "vi": "Thẻ trước",
+  "en": "Previous"
+ },
+ "ncap_next": {
+  "vi": "Thẻ sau",
+  "en": "Next"
+ },
+ "ncap_draft": {
+  "vi": "Bản nháp do AI soạn từ nguồn công khai, cần giáo viên hoặc nhà sử học duyệt lại. Truyền thuyết được ghi rõ là truyền thuyết.",
+  "en": "A draft written by AI from public sources; a teacher or historian needs to review it. Legends are marked as legends."
+ },
+ "ncap_empty": {
+  "vi": "Chưa có dữ liệu.",
+  "en": "No data yet."
+ },
+ "ncap_q_head": {
+  "vi": "Câu %d / %d",
+  "en": "Question %d of %d"
+ },
+ "ncap_q_meaning": {
+  "vi": "\"%s\" có nghĩa là gì?",
+  "en": "What does \"%s\" mean?"
+ },
+ "ncap_q_who_name": {
+  "vi": "Ai đặt quốc hiệu \"%s\"?",
+  "en": "Who set the national name \"%s\"?"
+ },
+ "ncap_q_who_capital": {
+  "vi": "Ai gắn với kinh đô \"%s\"?",
+  "en": "Who is linked to the capital \"%s\"?"
+ },
+ "ncap_q_year": {
+  "vi": "Mốc năm nào gắn với \"%s\"?",
+  "en": "Which year is linked to \"%s\"?"
+ },
+ "ncap_right": {
+  "vi": "Đúng rồi!",
+  "en": "Correct!"
+ },
+ "ncap_wrong": {
+  "vi": "Chưa đúng. Đáp án: %s",
+  "en": "Not quite. Answer: %s"
+ },
+ "ncap_q_next": {
+  "vi": "Câu tiếp",
+  "en": "Next question"
+ },
+ "ncap_q_finish": {
+  "vi": "Xem kết quả",
+  "en": "See result"
+ },
+ "ncap_result": {
+  "vi": "Em trả lời đúng %d / %d câu",
+  "en": "You got %d of %d right"
+ },
+ "ncap_new_best": {
+  "vi": "Kỷ lục mới!",
+  "en": "New best!"
+ },
+ "ncap_best": {
+  "vi": "Điểm cao nhất: %d / %d",
+  "en": "Best score: %d / %d"
+ },
+ "ncap_again": {
+  "vi": "Đố lại",
+  "en": "Play again"
+ },
+ "ncap_to_cards": {
+  "vi": "Về các thẻ",
+  "en": "Back to the cards"
+ }
+}

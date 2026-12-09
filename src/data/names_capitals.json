@@ -1,0 +1,858 @@
+{
+ "check": true,
+ "note": "AI draft from public sources; needs a historian's review. See the report of this feature.",
+ "items": [
+  {
+   "id": "xichquy",
+   "tab": "name",
+   "label": "legend",
+   "year": {
+    "vi": "Truyền thuyết",
+    "en": "Legend"
+   },
+   "title": {
+    "vi": "Xích Quỷ",
+    "en": "Xich Quy"
+   },
+   "who": {
+    "vi": "Kinh Dương Vương (nhân vật truyền thuyết)",
+    "en": "King Kinh Duong (a legendary figure)"
+   },
+   "what": {
+    "vi": "Theo truyền thuyết chép trong sách đời sau, đây là tên nước thời Kinh Dương Vương, vị vua đầu tiên.",
+    "en": "Later books say this was the name of the land under Kinh Duong, the first legendary king."
+   },
+   "eps": [
+    "ep01_hongbang"
+   ],
+   "note": {
+    "vi": "Đây là truyền thuyết, chưa có tư liệu khảo cổ hay văn bản đương thời xác nhận. Ý nghĩa của tên còn nhiều cách giải thích.",
+    "en": "This is a legend with no archaeological or contemporary written proof. The meaning of the name is explained in several ways."
+   }
+  },
+  {
+   "id": "vanlang",
+   "tab": "name",
+   "label": "legend",
+   "year": {
+    "vi": "Truyền thuyết",
+    "en": "Legend"
+   },
+   "title": {
+    "vi": "Văn Lang",
+    "en": "Van Lang"
+   },
+   "who": {
+    "vi": "Các vua Hùng (truyền thuyết)",
+    "en": "The Hung Kings (legend)"
+   },
+   "what": {
+    "vi": "Nước của các vua Hùng, đóng đô ở Phong Châu. Sách xưa chép có 18 đời vua Hùng.",
+    "en": "The land of the Hung Kings, with its capital at Phong Chau. Old books list 18 reigns of Hung kings."
+   },
+   "eps": [
+    "ep01_hongbang",
+    "ep00_tiensu_dongson"
+   ],
+   "note": {
+    "vi": "Tên Văn Lang có trong sử cũ; các nhà nghiên cứu còn bàn về nghĩa của tên và về tổ chức nhà nước lúc đó. Văn hóa Đông Sơn là bằng chứng khảo cổ của thời kỳ này.",
+    "en": "The name appears in old chronicles; scholars still discuss what it meant and how the state was organised. Dong Son culture is the archaeological evidence of this age."
+   }
+  },
+  {
+   "id": "aulac",
+   "tab": "name",
+   "label": "disputed",
+   "year": {
+    "vi": "Khoảng 257 TCN",
+    "en": "About 257 BC"
+   },
+   "title": {
+    "vi": "Âu Lạc",
+    "en": "Au Lac"
+   },
+   "who": {
+    "vi": "An Dương Vương (Thục Phán)",
+    "en": "An Duong Vuong (Thuc Phan)"
+   },
+   "what": {
+    "vi": "Thục Phán hợp nhất người Âu Việt và Lạc Việt, lập nước Âu Lạc, đóng đô ở Cổ Loa.",
+    "en": "Thuc Phan joined the Au Viet and Lac Viet peoples into the state of Au Lac, with its capital at Co Loa."
+   },
+   "eps": [
+    "ep02_aduongvuong"
+   ],
+   "meaning": {
+    "vi": "Ghép từ tên hai nhóm người: Âu Việt và Lạc Việt.",
+    "en": "Made from the names of two peoples: the Au Viet and the Lac Viet."
+   },
+   "note": {
+    "vi": "Mốc năm chỉ là truyền thống (sách chép khác nhau vài năm). Nước Âu Lạc mất khi Triệu Đà thôn tính, khoảng 179 TCN.",
+    "en": "The year is traditional (books differ by a few years). Au Lac fell to Trieu Da, about 179 BC."
+   },
+   "gloss": {
+    "vi": "ghép tên Âu Việt và Lạc Việt",
+    "en": "joins the names Au Viet and Lac Viet"
+   },
+   "q_who": {
+    "vi": "An Dương Vương (Thục Phán)",
+    "en": "An Duong Vuong (Thuc Phan)"
+   }
+  },
+  {
+   "id": "namviet",
+   "tab": "name",
+   "label": "true",
+   "year": {
+    "vi": "207 TCN - 111 TCN",
+    "en": "207 BC - 111 BC"
+   },
+   "title": {
+    "vi": "Nam Việt",
+    "en": "Nam Viet"
+   },
+   "who": {
+    "vi": "Triệu Đà",
+    "en": "Trieu Da"
+   },
+   "what": {
+    "vi": "Triệu Đà lập nước Nam Việt ở vùng Quảng Đông - Quảng Tây ngày nay, rồi sáp nhập Âu Lạc. Kinh đô Phiên Ngung (nay thuộc Quảng Châu, Trung Quốc).",
+    "en": "Trieu Da founded Nam Viet in today's Guangdong and Guangxi, then took in Au Lac. Its capital was Phien Ngung (now in Guangzhou, China)."
+   },
+   "eps": [
+    "ep03_trieuda"
+   ],
+   "meaning": {
+    "vi": "\"Nam\" là phương Nam; \"Việt\" là các tộc người Việt.",
+    "en": "\"Nam\" is south; \"Viet\" is the Viet peoples."
+   },
+   "note": {
+    "vi": "Sử cũ của Việt Nam coi nhà Triệu là một triều đại của mình, nhưng nhiều nhà sử học ngày nay còn tranh luận về cách đánh giá này. Nước Nam Việt bị nhà Hán diệt năm 111 TCN.",
+    "en": "Old Vietnamese histories counted the Trieu as one of their own dynasties, but many historians now debate that. Han China ended Nam Viet in 111 BC."
+   },
+   "q_year": {
+    "vi": "207 TCN",
+    "en": "207 BC"
+   },
+   "q_who": {
+    "vi": "Triệu Đà",
+    "en": "Trieu Da"
+   }
+  },
+  {
+   "id": "giaochau",
+   "tab": "name",
+   "label": "true",
+   "year": {
+    "vi": "111 TCN - 938",
+    "en": "111 BC - 938"
+   },
+   "title": {
+    "vi": "Giao Chỉ - Giao Châu - An Nam",
+    "en": "Giao Chi - Giao Chau - An Nam"
+   },
+   "who": {
+    "vi": "Các triều đại phương Bắc (Hán, Đường...)",
+    "en": "Northern dynasties (Han, Tang...)"
+   },
+   "what": {
+    "vi": "Thời Bắc thuộc, người phương Bắc đặt nhiều tên cho vùng đất này: quận Giao Chỉ (111 TCN), châu Giao (thế kỷ 3), An Nam đô hộ phủ (năm 679).",
+    "en": "During Chinese rule, northern courts used several names for this land: Giao Chi (111 BC), Giao Chau (3rd century), An Nam Protectorate (679)."
+   },
+   "eps": [
+    "ep04_haibatrung",
+    "ep05_batrieu",
+    "ep07_maithucloan_phunghung"
+   ],
+   "meaning": {
+    "vi": "\"An Nam\" có nghĩa thường được hiểu là \"miền Nam yên ổn\" theo cách nhìn của triều đình phương Bắc.",
+    "en": "\"An Nam\" is usually read as \"the pacified south\", from the northern court's point of view."
+   },
+   "note": {
+    "vi": "Đây là tên do chính quyền đô hộ đặt, không phải quốc hiệu của người Việt. Người Việt nhiều lần nổi dậy trong thời gian này.",
+    "en": "These names were set by the ruling power, not chosen by the Viet. The Viet rose up many times in this age."
+   }
+  },
+  {
+   "id": "vanxuan",
+   "tab": "name",
+   "label": "true",
+   "year": {
+    "vi": "544",
+    "en": "544"
+   },
+   "title": {
+    "vi": "Vạn Xuân",
+    "en": "Van Xuan"
+   },
+   "who": {
+    "vi": "Lý Nam Đế (Lý Bí)",
+    "en": "Ly Nam De (Ly Bi)"
+   },
+   "what": {
+    "vi": "Năm 544, Lý Bí lên ngôi hoàng đế, đặt tên nước là Vạn Xuân, mong đất nước bền vững lâu dài.",
+    "en": "In 544 Ly Bi became emperor and named the country Van Xuan, hoping it would last."
+   },
+   "eps": [
+    "ep06_lynamde"
+   ],
+   "meaning": {
+    "vi": "\"Vạn Xuân\" nghĩa là muôn mùa xuân.",
+    "en": "\"Van Xuan\" means ten thousand springs."
+   },
+   "note": {
+    "vi": "Nước Vạn Xuân tồn tại đến khoảng năm 602, khi nhà Tùy chiếm lại. Chỗ đóng đô còn được bàn, sử cũ chép gần cửa sông Tô Lịch.",
+    "en": "Van Xuan lasted until about 602, when the Sui took the land back. The exact capital site is debated; old books place it near the To Lich river mouth."
+   },
+   "gloss": {
+    "vi": "muôn mùa xuân",
+    "en": "ten thousand springs"
+   },
+   "q_year": {
+    "vi": "544",
+    "en": "544"
+   },
+   "q_who": {
+    "vi": "Lý Nam Đế (Lý Bí)",
+    "en": "Ly Nam De (Ly Bi)"
+   }
+  },
+  {
+   "id": "daicoviet",
+   "tab": "name",
+   "label": "true",
+   "year": {
+    "vi": "968",
+    "en": "968"
+   },
+   "title": {
+    "vi": "Đại Cồ Việt",
+    "en": "Dai Co Viet"
+   },
+   "who": {
+    "vi": "Đinh Tiên Hoàng (Đinh Bộ Lĩnh)",
+    "en": "Dinh Tien Hoang (Dinh Bo Linh)"
+   },
+   "what": {
+    "vi": "Năm 968, Đinh Bộ Lĩnh dẹp loạn 12 sứ quân, lên ngôi hoàng đế, đặt tên nước là Đại Cồ Việt, đóng đô ở Hoa Lư.",
+    "en": "In 968 Dinh Bo Linh ended the war of the 12 warlords, became emperor and named the country Dai Co Viet, with its capital at Hoa Lu."
+   },
+   "eps": [
+    "ep12_dinhbolinh",
+    "ep13_lehoan981"
+   ],
+   "meaning": {
+    "vi": "Thường hiểu là \"nước Việt lớn\" (\"Đại\" và \"Cồ\" đều có nghĩa là lớn).",
+    "en": "Usually read as \"the great Viet land\" (both \"Dai\" and \"Co\" mean big)."
+   },
+   "note": {
+    "vi": "Nghĩa chính xác của chữ \"Cồ\" còn được các nhà nghiên cứu bàn thêm. Tên này dùng đến năm 1054.",
+    "en": "Scholars still discuss exactly what \"Co\" means. The name was used until 1054."
+   },
+   "q_year": {
+    "vi": "968",
+    "en": "968"
+   },
+   "q_who": {
+    "vi": "Đinh Tiên Hoàng (Đinh Bộ Lĩnh)",
+    "en": "Dinh Tien Hoang (Dinh Bo Linh)"
+   }
+  },
+  {
+   "id": "daiviet",
+   "tab": "name",
+   "label": "true",
+   "year": {
+    "vi": "1054",
+    "en": "1054"
+   },
+   "title": {
+    "vi": "Đại Việt",
+    "en": "Dai Viet"
+   },
+   "who": {
+    "vi": "Lý Thánh Tông",
+    "en": "Ly Thanh Tong"
+   },
+   "what": {
+    "vi": "Năm 1054, vua Lý Thánh Tông đổi tên nước từ Đại Cồ Việt thành Đại Việt. Tên này được dùng qua nhiều triều đại, kể cả thời Trần và Lê sơ.",
+    "en": "In 1054 King Ly Thanh Tong changed the name from Dai Co Viet to Dai Viet. It stayed in use through many dynasties, including the Tran and Early Le."
+   },
+   "eps": [
+    "ep14_lythaito1010",
+    "ep15_lythuongkiet1077",
+    "ep18_lamson1418"
+   ],
+   "meaning": {
+    "vi": "Nghĩa là \"nước Việt lớn\".",
+    "en": "Means \"the great Viet land\"."
+   },
+   "note": {
+    "vi": "Năm 1407 nhà Minh chiếm nước ta; đến năm 1428 Lê Lợi khôi phục tên Đại Việt.",
+    "en": "In 1407 the Ming took the country; in 1428 Le Loi restored the name Dai Viet."
+   },
+   "gloss": {
+    "vi": "nước Việt lớn",
+    "en": "the great Viet land"
+   },
+   "q_year": {
+    "vi": "1054",
+    "en": "1054"
+   },
+   "q_who": {
+    "vi": "Lý Thánh Tông",
+    "en": "Ly Thanh Tong"
+   }
+  },
+  {
+   "id": "daingu",
+   "tab": "name",
+   "label": "true",
+   "year": {
+    "vi": "1400",
+    "en": "1400"
+   },
+   "title": {
+    "vi": "Đại Ngu",
+    "en": "Dai Ngu"
+   },
+   "who": {
+    "vi": "Hồ Quý Ly",
+    "en": "Ho Quy Ly"
+   },
+   "what": {
+    "vi": "Năm 1400, Hồ Quý Ly lập nhà Hồ, đổi tên nước thành Đại Ngu, đóng đô ở Tây Đô (Thanh Hóa).",
+    "en": "In 1400 Ho Quy Ly founded the Ho dynasty and renamed the country Dai Ngu, with its capital at Tay Do (Thanh Hoa)."
+   },
+   "eps": [
+    "ep17b_nhaho1400"
+   ],
+   "meaning": {
+    "vi": "\"Ngu\" thường được giải thích là sự yên vui; nhà Hồ cũng nhận mình là dòng dõi vua Thuấn (họ Ngu) của Trung Hoa cổ.",
+    "en": "\"Ngu\" is usually explained as peace and joy; the Ho also claimed descent from the ancient Chinese ruler Shun (of the Ngu clan)."
+   },
+   "note": {
+    "vi": "Nhà Hồ tồn tại ngắn, đến năm 1407 thì bị quân Minh đánh bại.",
+    "en": "The Ho dynasty was short; the Ming defeated it in 1407."
+   },
+   "q_year": {
+    "vi": "1400",
+    "en": "1400"
+   },
+   "q_who": {
+    "vi": "Hồ Quý Ly",
+    "en": "Ho Quy Ly"
+   }
+  },
+  {
+   "id": "vietnam1804",
+   "tab": "name",
+   "label": "true",
+   "year": {
+    "vi": "1804",
+    "en": "1804"
+   },
+   "title": {
+    "vi": "Việt Nam",
+    "en": "Viet Nam"
+   },
+   "who": {
+    "vi": "Vua Gia Long",
+    "en": "Emperor Gia Long"
+   },
+   "what": {
+    "vi": "Năm 1804, vua Gia Long đặt quốc hiệu là Việt Nam, sau khi nhà Thanh đồng ý với tên gọi này.",
+    "en": "In 1804 Emperor Gia Long set the national name Viet Nam, after the Qing court agreed to it."
+   },
+   "eps": [
+    "ep21b_nhanguyen1802"
+   ],
+   "meaning": {
+    "vi": "\"Việt\" là người Việt, \"Nam\" là phương Nam.",
+    "en": "\"Viet\" is the Viet people, \"Nam\" is south."
+   },
+   "note": {
+    "vi": "Hai chữ \"Việt Nam\" đã thấy trong một số văn bản từ trước đó; năm 1804 là lần đầu được dùng làm quốc hiệu chính thức. Nguồn sử còn chép khác nhau về các chi tiết của việc đặt tên.",
+    "en": "The words \"Viet Nam\" appear in some earlier writings; 1804 is when it was first used as the official name. Sources differ on some details of how it was set."
+   },
+   "q_year": {
+    "vi": "1804",
+    "en": "1804"
+   },
+   "q_who": {
+    "vi": "Vua Gia Long",
+    "en": "Emperor Gia Long"
+   }
+  },
+  {
+   "id": "dainam",
+   "tab": "name",
+   "label": "true",
+   "year": {
+    "vi": "1838",
+    "en": "1838"
+   },
+   "title": {
+    "vi": "Đại Nam",
+    "en": "Dai Nam"
+   },
+   "who": {
+    "vi": "Vua Minh Mạng",
+    "en": "Emperor Minh Mang"
+   },
+   "what": {
+    "vi": "Năm 1838, vua Minh Mạng đổi quốc hiệu thành Đại Nam.",
+    "en": "In 1838 Emperor Minh Mang changed the national name to Dai Nam."
+   },
+   "eps": [
+    "ep21b_nhanguyen1802",
+    "ep22_phapxamluoc1858"
+   ],
+   "meaning": {
+    "vi": "Nghĩa là \"nước Nam lớn\".",
+    "en": "Means \"the great southern land\"."
+   },
+   "note": {
+    "vi": "Tên Đại Nam dùng cho đến khi triều Nguyễn mất quyền thực tế dưới sự đô hộ của Pháp và kết thúc năm 1945.",
+    "en": "Dai Nam was used until the Nguyen court lost real power under French rule and ended in 1945."
+   },
+   "gloss": {
+    "vi": "nước Nam lớn",
+    "en": "the great southern land"
+   },
+   "q_year": {
+    "vi": "1838",
+    "en": "1838"
+   },
+   "q_who": {
+    "vi": "Vua Minh Mạng",
+    "en": "Emperor Minh Mang"
+   }
+  },
+  {
+   "id": "vndcch",
+   "tab": "name",
+   "label": "true",
+   "year": {
+    "vi": "2/9/1945",
+    "en": "2 Sep 1945"
+   },
+   "title": {
+    "vi": "Việt Nam Dân chủ Cộng hòa",
+    "en": "Democratic Republic of Viet Nam"
+   },
+   "who": {
+    "vi": "Chủ tịch Hồ Chí Minh",
+    "en": "President Ho Chi Minh"
+   },
+   "what": {
+    "vi": "Ngày 2/9/1945, tại Ba Đình (Hà Nội), Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập, khai sinh nước Việt Nam Dân chủ Cộng hòa.",
+    "en": "On 2 September 1945 in Ba Dinh (Ha Noi), President Ho Chi Minh read the Declaration of Independence, founding the Democratic Republic of Viet Nam."
+   },
+   "eps": [
+    "ep24_cachmang1945",
+    "ep24b_khangchien1946"
+   ],
+   "meaning": {
+    "vi": "Đây là nhà nước dân chủ, do dân làm chủ, thay cho chế độ vua.",
+    "en": "A democratic state, run in the people's name, in place of kings."
+   },
+   "q_year": {
+    "vi": "1945",
+    "en": "1945"
+   },
+   "q_who": {
+    "vi": "Chủ tịch Hồ Chí Minh",
+    "en": "President Ho Chi Minh"
+   }
+  },
+  {
+   "id": "chxhcn",
+   "tab": "name",
+   "label": "true",
+   "year": {
+    "vi": "2/7/1976",
+    "en": "2 Jul 1976"
+   },
+   "title": {
+    "vi": "Cộng hòa Xã hội Chủ nghĩa Việt Nam",
+    "en": "Socialist Republic of Viet Nam"
+   },
+   "who": {
+    "vi": "Quốc hội khóa VI",
+    "en": "The 6th National Assembly"
+   },
+   "what": {
+    "vi": "Sau khi đất nước thống nhất, Quốc hội khóa VI họp và quyết định đặt tên nước là Cộng hòa Xã hội Chủ nghĩa Việt Nam, thủ đô là Hà Nội.",
+    "en": "After reunification, the 6th National Assembly met and named the country the Socialist Republic of Viet Nam, with Ha Noi as its capital."
+   },
+   "eps": [
+    "ep26_thongnhat1975",
+    "ep26b_1976_1989"
+   ],
+   "q_year": {
+    "vi": "1976",
+    "en": "1976"
+   },
+   "q_who": {
+    "vi": "Quốc hội khóa VI",
+    "en": "The 6th National Assembly"
+   }
+  },
+  {
+   "id": "phongchau",
+   "tab": "capital",
+   "label": "legend",
+   "year": {
+    "vi": "Truyền thuyết",
+    "en": "Legend"
+   },
+   "title": {
+    "vi": "Phong Châu",
+    "en": "Phong Chau"
+   },
+   "who": {
+    "vi": "Các vua Hùng (truyền thuyết)",
+    "en": "The Hung Kings (legend)"
+   },
+   "what": {
+    "vi": "Theo truyền thuyết, đây là kinh đô nước Văn Lang. Vùng này thuộc Phú Thọ ngày nay, quanh Việt Trì, nơi có Đền Hùng.",
+    "en": "By legend, the capital of Van Lang. It lies in today's Phu Tho, around Viet Tri, where the Hung Kings' Temple stands."
+   },
+   "eps": [
+    "ep01_hongbang"
+   ],
+   "note": {
+    "vi": "Vị trí chính xác của kinh đô thời Hùng Vương chưa được xác định chắc chắn.",
+    "en": "The exact place of the Hung Kings' capital has not been settled."
+   }
+  },
+  {
+   "id": "coloa",
+   "tab": "capital",
+   "label": "true",
+   "year": {
+    "vi": "Khoảng 257 TCN; 939",
+    "en": "About 257 BC; 939"
+   },
+   "title": {
+    "vi": "Cổ Loa",
+    "en": "Co Loa"
+   },
+   "who": {
+    "vi": "An Dương Vương; sau đó là Ngô Quyền",
+    "en": "An Duong Vuong; later Ngo Quyen"
+   },
+   "what": {
+    "vi": "Kinh đô nước Âu Lạc, thành xây nhiều vòng như hình xoáy ốc. Năm 939, Ngô Quyền xưng vương và cũng đóng đô ở đây.",
+    "en": "The capital of Au Lac, a citadel with several rings like a spiral shell. In 939 Ngo Quyen took the title of king and also ruled from here."
+   },
+   "eps": [
+    "ep02_aduongvuong",
+    "ep11_bachdang938"
+   ],
+   "meaning": {
+    "vi": "Theo cách giải thích quen thuộc, \"Cổ Loa\" là \"ốc cũ\", nói về hình thành xoắn ốc.",
+    "en": "By the usual explanation, \"Co Loa\" is \"the old snail shell\", after its spiral shape."
+   },
+   "note": {
+    "vi": "Nay thuộc huyện Đông Anh, Hà Nội. Cách giải thích tên chỉ là một cách hiểu phổ biến.",
+    "en": "Now in Dong Anh, Ha Noi. This reading of the name is only a popular one."
+   },
+   "q_who": {
+    "vi": "An Dương Vương",
+    "en": "An Duong Vuong"
+   }
+  },
+  {
+   "id": "melinh",
+   "tab": "capital",
+   "label": "true",
+   "year": {
+    "vi": "40 - 43",
+    "en": "40 - 43"
+   },
+   "title": {
+    "vi": "Mê Linh",
+    "en": "Me Linh"
+   },
+   "who": {
+    "vi": "Hai Bà Trưng",
+    "en": "The Trung Sisters"
+   },
+   "what": {
+    "vi": "Năm 40, Hai Bà Trưng khởi nghĩa đánh đuổi quan quân nhà Hán, Trưng Trắc xưng vương và đóng đô ở Mê Linh.",
+    "en": "In 40 the Trung Sisters rose up and drove out Han officials; Trung Trac took the title of queen and ruled from Me Linh."
+   },
+   "eps": [
+    "ep04_haibatrung"
+   ],
+   "note": {
+    "vi": "Mê Linh nay thuộc Hà Nội. Cuộc khởi nghĩa bị quân Hán dẹp năm 43.",
+    "en": "Me Linh is now in Ha Noi. Han forces put the uprising down in 43."
+   },
+   "q_year": {
+    "vi": "40",
+    "en": "40"
+   },
+   "q_who": {
+    "vi": "Hai Bà Trưng",
+    "en": "The Trung Sisters"
+   }
+  },
+  {
+   "id": "daila",
+   "tab": "capital",
+   "label": "true",
+   "year": {
+    "vi": "Thế kỷ 1 - 10",
+    "en": "1st - 10th c."
+   },
+   "title": {
+    "vi": "Long Biên - Tống Bình - Đại La",
+    "en": "Long Bien - Tong Binh - Dai La"
+   },
+   "who": {
+    "vi": "Chính quyền đô hộ; Cao Biền xây thành Đại La (năm 866)",
+    "en": "The ruling authorities; Cao Bien built Dai La citadel (866)"
+   },
+   "what": {
+    "vi": "Đây là trị sở (nơi đặt cơ quan cai trị) thời Bắc thuộc, không phải kinh đô của nước Việt. Trị sở nằm ở Long Biên, sau đó là Tống Bình, rồi thành Đại La do Cao Biền xây.",
+    "en": "These were the seats of the ruling government in the age of Chinese rule, not capitals of a Viet state. The seat moved from Long Bien to Tong Binh, then to Dai La, built by Cao Bien."
+   },
+   "eps": [
+    "ep07_maithucloan_phunghung",
+    "ep08_khuc"
+   ],
+   "meaning": {
+    "vi": "Chữ \"Đại\" là lớn; nghĩa cả tên Đại La còn được giải thích nhiều cách.",
+    "en": "\"Dai\" means big; the full meaning of Dai La is explained in several ways."
+   },
+   "note": {
+    "vi": "Năm 1010, vua Lý Thái Tổ đến Đại La và đổi tên là Thăng Long.",
+    "en": "In 1010 King Ly Thai To came to Dai La and renamed it Thang Long."
+   },
+   "q_who": {
+    "vi": "Cao Biền",
+    "en": "Cao Bien"
+   }
+  },
+  {
+   "id": "hoalu",
+   "tab": "capital",
+   "label": "true",
+   "year": {
+    "vi": "968 - 1009",
+    "en": "968 - 1009"
+   },
+   "title": {
+    "vi": "Hoa Lư",
+    "en": "Hoa Lu"
+   },
+   "who": {
+    "vi": "Đinh Tiên Hoàng",
+    "en": "Dinh Tien Hoang"
+   },
+   "what": {
+    "vi": "Kinh đô của nhà Đinh và nhà Tiền Lê, ở vùng núi đá hiểm trở nên dễ phòng thủ. Nay thuộc Ninh Bình.",
+    "en": "The capital of the Dinh and Early Le dynasties, set among steep limestone hills that were easy to defend. Now in Ninh Binh."
+   },
+   "eps": [
+    "ep12_dinhbolinh",
+    "ep13_lehoan981"
+   ],
+   "note": {
+    "vi": "Năm 1010, Lý Thái Tổ dời đô ra Thăng Long.",
+    "en": "In 1010 Ly Thai To moved the capital to Thang Long."
+   },
+   "q_who": {
+    "vi": "Đinh Tiên Hoàng",
+    "en": "Dinh Tien Hoang"
+   }
+  },
+  {
+   "id": "thanglong",
+   "tab": "capital",
+   "label": "true",
+   "year": {
+    "vi": "1010",
+    "en": "1010"
+   },
+   "title": {
+    "vi": "Thăng Long",
+    "en": "Thang Long"
+   },
+   "who": {
+    "vi": "Lý Thái Tổ",
+    "en": "Ly Thai To"
+   },
+   "what": {
+    "vi": "Năm 1010, Lý Thái Tổ ban Chiếu dời đô, chuyển kinh đô từ Hoa Lư ra thành Đại La và đổi tên là Thăng Long.",
+    "en": "In 1010 Ly Thai To issued the Edict on Moving the Capital, shifting from Hoa Lu to Dai La and renaming it Thang Long."
+   },
+   "eps": [
+    "ep14_lythaito1010"
+   ],
+   "meaning": {
+    "vi": "\"Thăng Long\" nghĩa là rồng bay lên.",
+    "en": "\"Thang Long\" means the rising dragon."
+   },
+   "note": {
+    "vi": "Truyền thuyết kể có rồng vàng bay lên khi nhà vua tới; đây là truyền thuyết. Thăng Long là kinh đô nhiều triều đại; năm 1831 tên Hà Nội xuất hiện.",
+    "en": "A legend says a golden dragon rose as the king arrived; that part is legend. Thang Long was the capital of many dynasties; the name Ha Noi appeared in 1831."
+   },
+   "gloss": {
+    "vi": "rồng bay lên",
+    "en": "the rising dragon"
+   },
+   "q_year": {
+    "vi": "1010",
+    "en": "1010"
+   },
+   "q_who": {
+    "vi": "Lý Thái Tổ",
+    "en": "Ly Thai To"
+   }
+  },
+  {
+   "id": "taydo",
+   "tab": "capital",
+   "label": "true",
+   "year": {
+    "vi": "1397 - 1407",
+    "en": "1397 - 1407"
+   },
+   "title": {
+    "vi": "Tây Đô",
+    "en": "Tay Do"
+   },
+   "who": {
+    "vi": "Hồ Quý Ly",
+    "en": "Ho Quy Ly"
+   },
+   "what": {
+    "vi": "Năm 1397, Hồ Quý Ly cho xây thành ở Thanh Hóa và đưa kinh đô về đó; năm 1400 ông lập nhà Hồ. Thăng Long lúc này gọi là Đông Đô.",
+    "en": "In 1397 Ho Quy Ly had a citadel built in Thanh Hoa and moved the capital there; in 1400 he founded the Ho dynasty. Thang Long was then called Dong Do."
+   },
+   "eps": [
+    "ep17b_nhaho1400"
+   ],
+   "meaning": {
+    "vi": "\"Tây Đô\" nghĩa là kinh đô phía Tây.",
+    "en": "\"Tay Do\" means the western capital."
+   },
+   "note": {
+    "vi": "Thành nhà Hồ còn lại đến nay và được UNESCO công nhận là Di sản thế giới năm 2011.",
+    "en": "The Ho Citadel still stands and was made a UNESCO World Heritage Site in 2011."
+   },
+   "gloss": {
+    "vi": "kinh đô phía Tây",
+    "en": "the western capital"
+   },
+   "q_who": {
+    "vi": "Hồ Quý Ly",
+    "en": "Ho Quy Ly"
+   }
+  },
+  {
+   "id": "dongkinh",
+   "tab": "capital",
+   "label": "true",
+   "year": {
+    "vi": "Đầu thế kỷ 15",
+    "en": "Early 15th c."
+   },
+   "title": {
+    "vi": "Đông Kinh",
+    "en": "Dong Kinh"
+   },
+   "who": {
+    "vi": "Lê Lợi (Lê Thái Tổ) và các vua Lê",
+    "en": "Le Loi (Le Thai To) and the Le kings"
+   },
+   "what": {
+    "vi": "Sau khi đánh thắng quân Minh, nhà Lê đóng đô ở Thăng Long và gọi là Đông Kinh. Tên này còn dùng dưới thời Lê trung hưng.",
+    "en": "After beating the Ming, the Le court kept its capital at Thang Long and called it Dong Kinh. The name was still used under the restored Le."
+   },
+   "eps": [
+    "ep18_lamson1418",
+    "ep19_lethanhtong"
+   ],
+   "meaning": {
+    "vi": "\"Đông Kinh\" nghĩa là kinh đô phía Đông.",
+    "en": "\"Dong Kinh\" means the eastern capital."
+   },
+   "note": {
+    "vi": "Sử chép năm đổi tên khác nhau (khoảng 1428 - 1430). Người nước ngoài sau này đọc thành \"Tonkin\".",
+    "en": "Sources give different years for the renaming (about 1428 - 1430). Later foreigners turned it into \"Tonkin\"."
+   },
+   "gloss": {
+    "vi": "kinh đô phía Đông",
+    "en": "the eastern capital"
+   }
+  },
+  {
+   "id": "phuxuan",
+   "tab": "capital",
+   "label": "true",
+   "year": {
+    "vi": "1788; 1802 - 1945",
+    "en": "1788; 1802 - 1945"
+   },
+   "title": {
+    "vi": "Phú Xuân - Huế",
+    "en": "Phu Xuan - Hue"
+   },
+   "who": {
+    "vi": "Quang Trung; Gia Long",
+    "en": "Quang Trung; Gia Long"
+   },
+   "what": {
+    "vi": "Phú Xuân (Huế) là kinh đô của vua Quang Trung (từ 1788) và của nhà Nguyễn từ khi vua Gia Long lên ngôi năm 1802 đến khi vua Bảo Đại thoái vị năm 1945.",
+    "en": "Phu Xuan (Hue) was the capital of Emperor Quang Trung (from 1788) and of the Nguyen dynasty from Gia Long's enthronement in 1802 until Emperor Bao Dai abdicated in 1945."
+   },
+   "eps": [
+    "ep20_taysonraygam",
+    "ep21_quangtrung1789",
+    "ep21b_nhanguyen1802"
+   ],
+   "note": {
+    "vi": "Tên \"Huế\" thường được cho là do cách đọc của chữ \"Hóa\" (Thuận Hóa); đây chỉ là một giả thuyết.",
+    "en": "The name \"Hue\" is often said to come from how \"Hoa\" (Thuan Hoa) was said; this is only a theory."
+   }
+  },
+  {
+   "id": "hanoi",
+   "tab": "capital",
+   "label": "true",
+   "year": {
+    "vi": "1945",
+    "en": "1945"
+   },
+   "title": {
+    "vi": "Hà Nội",
+    "en": "Ha Noi"
+   },
+   "who": {
+    "vi": "Vua Minh Mạng đặt tên (1831); Hồ Chí Minh chọn làm thủ đô (1945)",
+    "en": "Emperor Minh Mang gave the name (1831); Ho Chi Minh made it the capital (1945)"
+   },
+   "what": {
+    "vi": "Năm 1831 vua Minh Mạng đặt tên tỉnh Hà Nội. Ngày 2/9/1945, Hà Nội là thủ đô của nước Việt Nam Dân chủ Cộng hòa; từ năm 1976 là thủ đô của cả nước.",
+    "en": "In 1831 Emperor Minh Mang named the province Ha Noi. On 2 Sep 1945 Ha Noi became the capital of the Democratic Republic of Viet Nam; since 1976 it has been the capital of the whole country."
+   },
+   "eps": [
+    "ep24_cachmang1945",
+    "ep26_thongnhat1975"
+   ],
+   "meaning": {
+    "vi": "\"Hà Nội\" nghĩa là \"trong sông\", vì nằm giữa các con sông.",
+    "en": "\"Ha Noi\" means \"inside the rivers\", as it lies among rivers."
+   },
+   "gloss": {
+    "vi": "trong sông",
+    "en": "inside the rivers"
+   }
+  }
+ ]
+}

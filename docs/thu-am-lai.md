@@ -32,3 +32,7 @@ Phát hiện khi soát cốt truyện. Chữ trong game **chưa đổi** để k
 - ep00 giờ giới thiệu Ông Sử và Minh; ep01 (intro0, intro1) vẫn nói "Ta là Ông Sử", "Cháu là Minh" như lần đầu. Cần sửa lời và thu âm lại hai câu này.
 - Cần người duyệt: mốc 1069/1306/1471 (Champa); Hoàng Sa - Trường Sa (ep19c); ngày tháng 1946-1950 (ep24b); trung lập khi nói Campuchia và biên giới 1979 (ep26b); niên đại tiền sử (ep00).
 - Ảnh ba bài này chưa có bản vẽ riêng ở một số cảnh nếu thấy trùng; kiểm lại khi duyệt.
+
+## Năm màn mới (names_capitals, street_names, instruments, can_chi, hero_match)
+- Tất cả là bản nháp AI, cần duyệt: mốc quốc hiệu/kinh đô (Âu Lạc 257 TCN, Vạn Xuân, 1804); năm sinh-mất vài danh nhân (Trần Bình Trọng, Mạc Đĩnh Chi, Trần Quang Khải, Nguyễn Trung Trực); niên hiệu vua; cồng chiêng/UNESCO 2005, trống Ngọc Lũ; câu sự thật về Chu Văn An, Trần Quốc Toản, Võ Thị Sáu.
+- Âm nhạc cụ tổng hợp bằng code, cần nghe thử bằng tai.

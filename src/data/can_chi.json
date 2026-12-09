@@ -1,0 +1,40 @@
+{
+ "check": true,
+ "note": "AI draft: the sexagenary (Can Chi) cycle is pure arithmetic; the reign table is hand-written and limited to reigns whose era names and years are well established. Years are solar years; the Can Chi year really changes at Tet, and a reign year counts from the lunar new year, so a date in Jan-Feb may belong to the previous one.",
+ "max_year": 2100,
+ "can": [
+  {"vi": "Giáp", "en": "Giap"}, {"vi": "Ất", "en": "At"}, {"vi": "Bính", "en": "Binh"}, {"vi": "Đinh", "en": "Dinh"}, {"vi": "Mậu", "en": "Mau"},
+  {"vi": "Kỷ", "en": "Ky"}, {"vi": "Canh", "en": "Canh"}, {"vi": "Tân", "en": "Tan"}, {"vi": "Nhâm", "en": "Nham"}, {"vi": "Quý", "en": "Quy"}
+ ],
+ "chi": [
+  {"name": {"vi": "Tý", "en": "Ty"}, "animal": {"vi": "Chuột", "en": "Rat"}},
+  {"name": {"vi": "Sửu", "en": "Suu"}, "animal": {"vi": "Trâu", "en": "Buffalo"}},
+  {"name": {"vi": "Dần", "en": "Dan"}, "animal": {"vi": "Hổ", "en": "Tiger"}},
+  {"name": {"vi": "Mão", "en": "Mao"}, "animal": {"vi": "Mèo", "en": "Cat"}},
+  {"name": {"vi": "Thìn", "en": "Thin"}, "animal": {"vi": "Rồng", "en": "Dragon"}},
+  {"name": {"vi": "Tỵ", "en": "Ty"}, "animal": {"vi": "Rắn", "en": "Snake"}},
+  {"name": {"vi": "Ngọ", "en": "Ngo"}, "animal": {"vi": "Ngựa", "en": "Horse"}},
+  {"name": {"vi": "Mùi", "en": "Mui"}, "animal": {"vi": "Dê", "en": "Goat"}},
+  {"name": {"vi": "Thân", "en": "Than"}, "animal": {"vi": "Khỉ", "en": "Monkey"}},
+  {"name": {"vi": "Dậu", "en": "Dau"}, "animal": {"vi": "Gà", "en": "Rooster"}},
+  {"name": {"vi": "Tuất", "en": "Tuat"}, "animal": {"vi": "Chó", "en": "Dog"}},
+  {"name": {"vi": "Hợi", "en": "Hoi"}, "animal": {"vi": "Lợn", "en": "Pig"}}
+ ],
+ "elements": [
+  {"vi": "Mộc (cây)", "en": "Wood"}, {"vi": "Hỏa (lửa)", "en": "Fire"}, {"vi": "Thổ (đất)", "en": "Earth"},
+  {"vi": "Kim (kim loại)", "en": "Metal"}, {"vi": "Thủy (nước)", "en": "Water"}
+ ],
+ "reigns": [
+  {"id": "dinh", "king": {"vi": "Đinh Tiên Hoàng", "en": "Dinh Tien Hoang"}, "era": {"vi": "Thái Bình", "en": "Thai Binh"}, "from": 970, "to": 979},
+  {"id": "le_dai_hanh", "king": {"vi": "Lê Đại Hành (Lê Hoàn)", "en": "Le Dai Hanh (Le Hoan)"}, "era": {"vi": "Thiên Phúc", "en": "Thien Phuc"}, "from": 980, "to": 988},
+  {"id": "ly_thai_to", "king": {"vi": "Lý Thái Tổ", "en": "Ly Thai To"}, "era": {"vi": "Thuận Thiên", "en": "Thuan Thien"}, "from": 1010, "to": 1028},
+  {"id": "tran_nhan_tong_1", "king": {"vi": "Trần Nhân Tông", "en": "Tran Nhan Tong"}, "era": {"vi": "Thiệu Bảo", "en": "Thieu Bao"}, "from": 1279, "to": 1284},
+  {"id": "tran_nhan_tong_2", "king": {"vi": "Trần Nhân Tông", "en": "Tran Nhan Tong"}, "era": {"vi": "Trùng Hưng", "en": "Trung Hung"}, "from": 1285, "to": 1292},
+  {"id": "le_thai_to", "king": {"vi": "Lê Thái Tổ (Lê Lợi)", "en": "Le Thai To (Le Loi)"}, "era": {"vi": "Thuận Thiên", "en": "Thuan Thien"}, "from": 1428, "to": 1433},
+  {"id": "le_thanh_tong_1", "king": {"vi": "Lê Thánh Tông", "en": "Le Thanh Tong"}, "era": {"vi": "Quang Thuận", "en": "Quang Thuan"}, "from": 1460, "to": 1469},
+  {"id": "le_thanh_tong_2", "king": {"vi": "Lê Thánh Tông", "en": "Le Thanh Tong"}, "era": {"vi": "Hồng Đức", "en": "Hong Duc"}, "from": 1470, "to": 1497},
+  {"id": "quang_trung", "king": {"vi": "Quang Trung (Nguyễn Huệ)", "en": "Quang Trung (Nguyen Hue)"}, "era": {"vi": "Quang Trung", "en": "Quang Trung"}, "from": 1788, "to": 1792},
+  {"id": "gia_long", "king": {"vi": "Gia Long", "en": "Gia Long"}, "era": {"vi": "Gia Long", "en": "Gia Long"}, "from": 1802, "to": 1819},
+  {"id": "minh_mang", "king": {"vi": "Minh Mạng", "en": "Minh Mang"}, "era": {"vi": "Minh Mạng", "en": "Minh Mang"}, "from": 1820, "to": 1840}
+ ]
+}

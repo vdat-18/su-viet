@@ -1,0 +1,239 @@
+{
+ "check": true,
+ "note": "AI draft: a fun quiz, not a personality test. The 'facts' lines only repeat widely recorded history; a teacher should review them (see the report).",
+ "traits": [
+  {"id": "c", "vi": "dũng cảm", "en": "brave"},
+  {"id": "w", "vi": "mưu trí", "en": "clever"},
+  {"id": "k", "vi": "nhân hậu", "en": "kind"},
+  {"id": "g", "vi": "kiên trì", "en": "determined"},
+  {"id": "s", "vi": "ham học", "en": "eager to learn"},
+  {"id": "u", "vi": "biết đoàn kết", "en": "good at teamwork"}
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "vi": "Cả lớp đang tranh cãi ầm ĩ, em làm gì?",
+   "en": "The whole class is arguing loudly. What do you do?",
+   "answers": [
+    {"vi": "Rủ các bạn ngồi lại, mỗi người nói một ý rồi cùng chọn.", "en": "Get everyone to sit down, share one idea each and choose together.", "pts": {"u": 2, "k": 1}},
+    {"vi": "Nghĩ ra một cách vui để ai cũng thấy hợp lý.", "en": "Think of a fun idea that feels fair to everyone.", "pts": {"w": 2, "u": 1}},
+    {"vi": "Dám đứng lên nói thẳng điều em cho là đúng.", "en": "Stand up and say bravely what you think is right.", "pts": {"c": 2, "g": 1}},
+    {"vi": "Hỏi thầy cô hoặc tra sách xem ai đúng.", "en": "Ask the teacher or check a book to see who is right.", "pts": {"s": 2, "w": 1}}
+   ]
+  },
+  {
+   "id": "q2",
+   "vi": "Em gặp một bài toán khó, mãi chưa giải ra. Em sẽ...",
+   "en": "You meet a hard maths problem and cannot solve it. You...",
+   "answers": [
+    {"vi": "Làm đi làm lại cho tới khi ra mới thôi.", "en": "Try again and again until it works.", "pts": {"g": 2, "s": 1}},
+    {"vi": "Tìm một mẹo hay, một cách giải khác.", "en": "Look for a clever trick or another way.", "pts": {"w": 2, "s": 1}},
+    {"vi": "Rủ bạn cùng ngồi giải.", "en": "Ask a friend to solve it with you.", "pts": {"u": 2, "k": 1}},
+    {"vi": "Đọc thêm để hiểu tận gốc vấn đề.", "en": "Read more to understand it from the root.", "pts": {"s": 2, "g": 1}}
+   ]
+  },
+  {
+   "id": "q3",
+   "vi": "Lớp có bạn mới chuyển đến, bạn ngồi một mình. Em...",
+   "en": "A new classmate sits alone. You...",
+   "answers": [
+    {"vi": "Đến làm quen ngay và mời bạn vào nhóm.", "en": "Go and say hello, then invite them to your group.", "pts": {"k": 2, "c": 1}},
+    {"vi": "Rủ cả nhóm cùng chơi một trò chung.", "en": "Get the whole group to play one game together.", "pts": {"u": 2, "k": 1}},
+    {"vi": "Nghĩ ra một trò chơi để bạn dễ hòa nhập.", "en": "Invent a game that makes it easy to join in.", "pts": {"w": 2, "k": 1}},
+    {"vi": "Hỏi bạn đang đọc gì, rồi trò chuyện về sách.", "en": "Ask what they are reading and chat about books.", "pts": {"s": 2, "k": 1}}
+   ]
+  },
+  {
+   "id": "q4",
+   "vi": "Đội em đang thua trong trận kéo co. Em làm gì?",
+   "en": "Your team is losing the tug of war. What do you do?",
+   "answers": [
+    {"vi": "Xông lên đầu hàng, không sợ gì cả.", "en": "Rush to the front of the rope and fear nothing.", "pts": {"c": 2, "g": 1}},
+    {"vi": "Đổi cách kéo bất ngờ để đối thủ không kịp trở tay.", "en": "Change the way you pull so the other team is caught off guard.", "pts": {"w": 2, "c": 1}},
+    {"vi": "Hô to cổ vũ, giữ cho cả đội cùng một nhịp.", "en": "Cheer loudly and keep the whole team in one rhythm.", "pts": {"u": 2, "g": 1}},
+    {"vi": "Không bỏ cuộc, cố đến phút cuối cùng.", "en": "Never give up and keep trying to the very end.", "pts": {"g": 2, "c": 1}}
+   ]
+  },
+  {
+   "id": "q5",
+   "vi": "Em thấy một bạn bị trêu chọc, bắt nạt. Em...",
+   "en": "You see a classmate being teased or bullied. You...",
+   "answers": [
+    {"vi": "Bước ra đứng cạnh bạn và bảo họ dừng lại.", "en": "Step up next to them and tell the others to stop.", "pts": {"c": 2, "k": 1}},
+    {"vi": "Nhanh trí gọi thầy cô đến giúp.", "en": "Quickly call a teacher to help.", "pts": {"w": 2, "k": 1}},
+    {"vi": "Ân cần hỏi han, an ủi và rủ bạn đi cùng.", "en": "Comfort the classmate kindly and invite them along.", "pts": {"k": 2, "u": 1}},
+    {"vi": "Rủ nhiều bạn khác cùng lên tiếng.", "en": "Get many other classmates to speak up together.", "pts": {"u": 2, "c": 1}}
+   ]
+  },
+  {
+   "id": "q6",
+   "vi": "Nhóm em được giao làm một dự án. Em thích nhận việc nào?",
+   "en": "Your group has a project. Which job do you pick?",
+   "answers": [
+    {"vi": "Lập kế hoạch và chia việc cho mọi người.", "en": "Make the plan and share the jobs.", "pts": {"w": 2, "u": 1}},
+    {"vi": "Tìm tài liệu và đọc thật nhiều.", "en": "Find sources and read a lot.", "pts": {"s": 2, "g": 1}},
+    {"vi": "Nhận phần khó nhất và làm đến cùng.", "en": "Take the hardest part and finish it.", "pts": {"g": 2, "c": 1}},
+    {"vi": "Động viên và giúp bạn nào đang gặp khó.", "en": "Encourage and help whoever is stuck.", "pts": {"k": 2, "u": 1}}
+   ]
+  },
+  {
+   "id": "q7",
+   "vi": "Cuối tuần được nghỉ, em thích làm gì nhất?",
+   "en": "It is the weekend. What do you like doing most?",
+   "answers": [
+    {"vi": "Đọc sách, viết hoặc vẽ một mình.", "en": "Read, write or draw quietly.", "pts": {"s": 2, "k": 1}},
+    {"vi": "Chơi cờ, giải câu đố, nghĩ mưu mẹo.", "en": "Play board games, solve riddles, think up tricks.", "pts": {"w": 2, "s": 1}},
+    {"vi": "Giúp ông bà, bố mẹ việc nhà.", "en": "Help grandparents or parents at home.", "pts": {"k": 2, "g": 1}},
+    {"vi": "Cùng bạn bè đi khám phá, thử thách mới.", "en": "Explore and try new challenges with friends.", "pts": {"c": 2, "u": 1}}
+   ]
+  },
+  {
+   "id": "q8",
+   "vi": "Em lỡ mắc lỗi hoặc bị điểm kém. Em sẽ...",
+   "en": "You make a mistake or get a low mark. You...",
+   "answers": [
+    {"vi": "Nhận lỗi ngay, không né tránh.", "en": "Own up at once and not hide.", "pts": {"c": 2, "k": 1}},
+    {"vi": "Tìm cách sửa và cố gắng hơn lần sau.", "en": "Find a way to fix it and try harder next time.", "pts": {"g": 2, "s": 1}},
+    {"vi": "Xin lỗi chân thành và hỏi cách làm tốt hơn.", "en": "Say sorry sincerely and ask how to do better.", "pts": {"k": 2, "s": 1}},
+    {"vi": "Ngồi nghĩ kỹ để lần sau không lặp lại.", "en": "Think it over so it does not happen again.", "pts": {"w": 2, "g": 1}}
+   ]
+  }
+ ],
+ "heroes": [
+  {
+   "id": "trung_sisters",
+   "vi": "Hai Bà Trưng",
+   "en": "The Trung Sisters",
+   "w": {"c": 3, "u": 3, "k": 1},
+   "facts_vi": "Năm 40, hai chị em Trưng Trắc và Trưng Nhị dấy binh chống ách đô hộ của nhà Hán. Sử cũ chép rằng Trưng Trắc xưng vương và đóng đô ở Mê Linh.",
+   "facts_en": "In the year 40, the sisters Trung Trac and Trung Nhi raised an army against Han rule. Old histories record that Trung Trac took the title of queen and set her capital at Me Linh.",
+   "person": "trung_sisters"
+  },
+  {
+   "id": "tran_hung_dao",
+   "vi": "Trần Hưng Đạo",
+   "en": "Tran Hung Dao",
+   "w": {"u": 3, "w": 2, "s": 1},
+   "facts_vi": "Trần Hưng Đạo (Trần Quốc Tuấn) được vua Trần giao chỉ huy quân đội chống quân Mông - Nguyên. Năm 1288, quân nhà Trần giành chiến thắng lớn trên sông Bạch Đằng.",
+   "facts_en": "Tran Hung Dao (Tran Quoc Tuan) was given command of the Tran army against the Mongol-Yuan invaders. In 1288 the Tran army won a great victory on the Bach Dang River.",
+   "person": "tran_hung_dao"
+  },
+  {
+   "id": "nguyen_trai",
+   "vi": "Nguyễn Trãi",
+   "en": "Nguyen Trai",
+   "w": {"k": 3, "s": 2, "w": 1},
+   "facts_vi": "Nguyễn Trãi là người giúp Lê Lợi trong cuộc khởi nghĩa Lam Sơn. Năm 1428, ông soạn Bình Ngô đại cáo, mở đầu bằng ý: việc nhân nghĩa cốt ở yên dân.",
+   "facts_en": "Nguyen Trai helped Le Loi in the Lam Son uprising. In 1428 he wrote the Binh Ngo Dai Cao, which begins with the idea that humane rule means giving the people peace.",
+   "person": "nguyen_trai"
+  },
+  {
+   "id": "le_loi",
+   "vi": "Lê Lợi",
+   "en": "Le Loi",
+   "w": {"g": 3, "u": 2, "k": 1},
+   "facts_vi": "Năm 1418, Lê Lợi dựng cờ khởi nghĩa Lam Sơn chống quân Minh. Sau nhiều năm kháng chiến gian khổ, ông giành thắng lợi và lên ngôi vua năm 1428.",
+   "facts_en": "In 1418 Le Loi raised the flag of the Lam Son uprising against the Ming army. After many hard years of fighting he won, and became king in 1428.",
+   "person": "le_loi"
+  },
+  {
+   "id": "quang_trung",
+   "vi": "Quang Trung - Nguyễn Huệ",
+   "en": "Quang Trung - Nguyen Hue",
+   "w": {"c": 3, "w": 3},
+   "facts_vi": "Nguyễn Huệ lên ngôi hoàng đế Quang Trung năm 1788. Dịp Tết Kỷ Dậu 1789, ông chỉ huy quân Tây Sơn đánh bại quân Thanh ở vùng Thăng Long.",
+   "facts_en": "Nguyen Hue became Emperor Quang Trung in 1788. At Tet 1789 he led the Tay Son army to defeat the Qing army near Thang Long.",
+   "person": "quang_trung"
+  },
+  {
+   "id": "ly_thuong_kiet",
+   "vi": "Lý Thường Kiệt",
+   "en": "Ly Thuong Kiet",
+   "w": {"w": 3, "c": 2, "g": 1},
+   "facts_vi": "Lý Thường Kiệt là danh tướng nhà Lý. Ông chỉ huy phòng tuyến trên sông Như Nguyệt và cùng quân dân đánh lui quân Tống năm 1077.",
+   "facts_en": "Ly Thuong Kiet was a famous general of the Ly dynasty. He commanded the defence line on the Nhu Nguyet River and, with his troops and people, drove back the Song army in 1077.",
+   "person": "ly_thuong_kiet"
+  },
+  {
+   "id": "ngo_quyen",
+   "vi": "Ngô Quyền",
+   "en": "Ngo Quyen",
+   "w": {"w": 3, "g": 2},
+   "facts_vi": "Năm 938, Ngô Quyền cho cắm cọc nhọn dưới lòng sông Bạch Đằng. Ông đợi nước triều rút rồi đánh tan thuyền quân Nam Hán.",
+   "facts_en": "In 938 Ngo Quyen had sharp stakes planted in the bed of the Bach Dang River. He waited for the tide to fall, then destroyed the Southern Han fleet.",
+   "person": "ngo_quyen"
+  },
+  {
+   "id": "ly_cong_uan",
+   "vi": "Lý Công Uẩn",
+   "en": "Ly Cong Uan",
+   "w": {"u": 2, "w": 2, "k": 2},
+   "facts_vi": "Lý Công Uẩn lên ngôi năm 1009, mở đầu nhà Lý. Năm 1010, ông dời đô từ Hoa Lư ra Đại La và đổi tên thành Thăng Long.",
+   "facts_en": "Ly Cong Uan became king in 1009 and began the Ly dynasty. In 1010 he moved the capital from Hoa Lu to Dai La and renamed it Thang Long.",
+   "person": "ly_cong_uan"
+  },
+  {
+   "id": "chu_van_an",
+   "vi": "Chu Văn An",
+   "en": "Chu Van An",
+   "w": {"s": 3, "c": 2, "k": 1},
+   "facts_vi": "Chu Văn An là thầy giáo nổi tiếng đời Trần, từng dạy học ở Quốc Tử Giám. Sử cũ chép rằng ông dâng sớ xin xử bọn nịnh thần, vua không nghe, ông từ quan về quê.",
+   "facts_en": "Chu Van An was a famous teacher of the Tran era who taught at the Imperial Academy. Old histories say he asked the king to punish corrupt officials; the king did not listen, so he resigned and went home.",
+   "person": ""
+  },
+  {
+   "id": "tran_quoc_toan",
+   "vi": "Trần Quốc Toản",
+   "en": "Tran Quoc Toan",
+   "w": {"c": 3, "g": 2},
+   "facts_vi": "Năm 1282, vua nhà Trần họp bàn chống quân Mông - Nguyên ở Bình Than. Sử chép Trần Quốc Toản còn nhỏ tuổi nên không được dự, sau đó ông tự tập hợp quân sĩ ra trận.",
+   "facts_en": "In 1282 the Tran king held a council at Binh Than to plan against the Mongol-Yuan. Histories record that Tran Quoc Toan was too young to attend, and he later gathered his own troops and went to fight.",
+   "person": ""
+  },
+  {
+   "id": "ho_chi_minh",
+   "vi": "Chủ tịch Hồ Chí Minh",
+   "en": "President Ho Chi Minh",
+   "w": {"k": 2, "g": 2, "s": 2, "u": 1},
+   "facts_vi": "Năm 1911, Nguyễn Tất Thành (sau này là Hồ Chí Minh) rời bến Nhà Rồng ra nước ngoài để tìm đường cứu nước. Ngày 2/9/1945, Người đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình, Hà Nội.",
+   "facts_en": "In 1911 Nguyen Tat Thanh (later Ho Chi Minh) left Nha Rong wharf for abroad to look for a way to save the country. On 2 September 1945 he read the Declaration of Independence at Ba Dinh Square in Hanoi.",
+   "person": "ho_chi_minh"
+  },
+  {
+   "id": "vo_nguyen_giap",
+   "vi": "Đại tướng Võ Nguyên Giáp",
+   "en": "General Vo Nguyen Giap",
+   "w": {"s": 2, "w": 3, "g": 1},
+   "facts_vi": "Trước khi làm tướng, Võ Nguyên Giáp từng là thầy giáo dạy sử. Ông là Tổng tư lệnh Quân đội nhân dân Việt Nam trong chiến dịch Điện Biên Phủ năm 1954.",
+   "facts_en": "Before he became a general, Vo Nguyen Giap was a history teacher. He was commander-in-chief of the Vietnam People's Army in the Dien Bien Phu campaign of 1954.",
+   "person": "vo_nguyen_giap"
+  },
+  {
+   "id": "le_quy_don",
+   "vi": "Lê Quý Đôn",
+   "en": "Le Quy Don",
+   "w": {"s": 3, "g": 2},
+   "facts_vi": "Lê Quý Đôn (1726-1784) là nhà bác học nổi tiếng thời Lê. Ông viết nhiều sách như Đại Việt thông sử, Phủ biên tạp lục và Vân đài loại ngữ.",
+   "facts_en": "Le Quy Don (1726-1784) was a famous scholar of the Le era. He wrote many books, including Dai Viet Thong Su, Phu Bien Tap Luc and Van Dai Loai Ngu.",
+   "person": ""
+  },
+  {
+   "id": "nguyen_du",
+   "vi": "Nguyễn Du",
+   "en": "Nguyen Du",
+   "w": {"k": 3, "s": 2, "u": 1},
+   "facts_vi": "Nguyễn Du (1765-1820) là đại thi hào của dân tộc. Truyện Kiều của ông viết bằng chữ Nôm, theo thể thơ lục bát, đến nay vẫn được nhiều người đọc.",
+   "facts_en": "Nguyen Du (1765-1820) is one of Vietnam's greatest poets. His Tale of Kieu is written in Nom script in luc bat verse and is still read by many people today.",
+   "person": ""
+  },
+  {
+   "id": "vo_thi_sau",
+   "vi": "Chị Võ Thị Sáu",
+   "en": "Vo Thi Sau",
+   "w": {"c": 3, "g": 2, "k": 1},
+   "facts_vi": "Võ Thị Sáu sinh năm 1933 ở vùng Bà Rịa, khi còn rất trẻ đã tham gia hoạt động kháng chiến chống Pháp. Chị hy sinh ngày 23/1/1952 tại Côn Đảo.",
+   "facts_en": "Vo Thi Sau was born in 1933 in the Ba Ria area and joined the resistance against the French while still very young. She died on 23 January 1952 on Con Dao island.",
+   "person": ""
+  }
+ ]
+}

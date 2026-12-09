@@ -44,3 +44,4 @@
 - "Chuyện tiếp theo" hiện ngay ở màn thắng; Truyện tranh cho bé và Học theo lớp lên trang Khám phá.
 - Giảm giật trên web/điện thoại: vẽ ở độ phân giải CSS thay vì 2-3 lần.
 - Tạm ẩn phần giáo viên/lớp học (công tắc core/features.gd SCHOOL, tools/make_site.py SCHOOL); game hướng tới mọi người.
+- Thêm 5 màn nhẹ: Tên nước và kinh đô, Tên đường quê em, Tiếng xưa (nhạc cụ), Đổi năm Can Chi, Em giống nhân vật nào (trong Khám phá).
