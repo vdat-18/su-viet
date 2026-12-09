@@ -27,8 +27,24 @@ func check() -> void:
 	if not bool(Save.get_v("ai_enabled", true)):
 		online = false
 		return
+	if OS.has_feature("web") and not may_reach(str(Save.get_v("proxy_url")),
+			str(JavaScriptBridge.eval("window.location.hostname", true))):
+		online = false
+		return
 	if _ping.get_http_client_status() == HTTPClient.STATUS_DISCONNECTED:
 		_ping.request(str(Save.get_v("proxy_url")) + "/health")
+
+
+## A public web page must not call the visitor's own machine: browsers block it or show a
+## "access your local network" prompt. Only a page that is itself served locally may.
+static func may_reach(url: String, page_host: String) -> bool:
+	var local := ["127.0.0.1", "localhost", "[::1]"]
+	var host := url.get_slice("://", 1).get_slice("/", 0)
+	if not host.begins_with("["):
+		host = host.get_slice(":", 0)
+	else:
+		host = host.get_slice("]", 0) + "]"
+	return not local.has(host) or local.has(page_host)
 
 
 func _on_ping(_r: int, code: int, _h: PackedStringArray, _b: PackedByteArray) -> void:

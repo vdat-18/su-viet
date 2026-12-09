@@ -22,3 +22,4 @@
 - Phòng tranh: đọc to bằng R / nút Y; cập nhật khi giọng đọc web tải xong.
 - Đã đăng GitHub Pages. Thử trên trình duyệt thật, sửa: ký hiệu thành ô vuông (thêm phông dự phòng), giọng đọc không tải được (gzip).
 - Tính năng mới: "Chơi gì cũng được", Sổ nhãn dán, Tô màu (5 tranh).
+- Web công khai không còn gọi tới 127.0.0.1 (trợ lý AI cục bộ).

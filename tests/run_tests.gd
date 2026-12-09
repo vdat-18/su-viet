@@ -40,7 +40,7 @@ func _initialize() -> void:
 	var tests: Array[Callable] = [
 		test_srs_day_number, test_srs_miss_schedule, test_srs_correct_advances, test_srs_early_not_skipped,
 		test_srs_clock_back, test_srs_first_build,
-		test_symbols_in_fonts, test_sound_miss_not_cached, test_transfer_roundtrip, test_transfer_rejects, test_transfer_ignores_unknown_and_secrets,
+		test_symbols_in_fonts, test_no_localhost_from_public_page, test_sound_miss_not_cached, test_transfer_roundtrip, test_transfer_rejects, test_transfer_ignores_unknown_and_secrets,
 		test_classroom_lesson, test_classroom_lesson_tamper, test_classroom_result, test_classroom_result_tamper,
 		test_classroom_junk,
 		test_glossary_search, test_loc_fold, test_loc_keys_bilingual,
@@ -155,6 +155,18 @@ func test_symbols_in_fonts() -> Array:
 	for ch in "✓✔✘✕★▶▼▲◀●○◆◇■□☐△➜✎▾▴▬◉→←↑↓":
 		for f: Font in [ui.FONT_BODY, ui.FONT_STRONG, ui.FONT_TITLE]:
 			_chk(e, f.has_char(ch.unicode_at(0)), "missing " + ch)
+	return e
+
+
+# ------------------------------------------------------------------ tutor
+
+func test_no_localhost_from_public_page() -> Array:
+	var e: Array = []
+	var t: GDScript = load("res://src/core/tutor.gd")
+	_chk(e, not t.may_reach("http://127.0.0.1:8787", "vdat-18.github.io"), "public page called localhost")
+	_chk(e, not t.may_reach("http://[::1]:8787", "example.com"), "public page called ::1")
+	_chk(e, t.may_reach("http://127.0.0.1:8787", "localhost"), "local page may")
+	_chk(e, t.may_reach("https://tutor.example.com", "vdat-18.github.io"), "remote proxy may")
 	return e
 
 
