@@ -1,0 +1,1480 @@
+{
+"check": true,
+"note": "AI draft; every date and sentence needs a teacher's review (docs/research/street_names.md)",
+"kinds": [
+"person",
+"event",
+"place",
+"legend"
+],
+"items": [
+{
+"id": "hung_vuong",
+"k": "legend",
+"vi": "Hùng Vương",
+"en": "Hung Kings",
+"alias": [
+"vua hùng",
+"giỗ tổ"
+],
+"yv": "thời Văn Lang (truyền thuyết)",
+"ye": "Van Lang era (legend)",
+"tv": "Các vua đầu tiên của nước Văn Lang",
+"te": "The first kings of Van Lang",
+"dv": "Theo truyền thuyết và sử cũ, các vua Hùng dựng nước Văn Lang, đóng đô ở vùng Phong Châu. Người Việt kính nhớ vua Hùng vào ngày Giỗ Tổ mùng 10 tháng 3 âm lịch.",
+"de": "By legend and old chronicles, the Hung Kings founded the state of Van Lang, with its capital around Phong Chau. Vietnamese people honor them on the Hung Kings' Commemoration Day, the 10th of the third lunar month.",
+"ep": "ep00_tiensu_dongson"
+},
+{
+"id": "lac_long_quan_au_co",
+"k": "legend",
+"vi": "Lạc Long Quân - Âu Cơ",
+"en": "Lac Long Quan and Au Co",
+"alias": [
+"lạc long quân",
+"âu cơ",
+"au co"
+],
+"yv": "truyền thuyết",
+"ye": "legend",
+"tv": "Đôi cha mẹ trong truyền thuyết trăm trứng",
+"te": "The legendary parents of the hundred eggs",
+"dv": "Đây là truyền thuyết, không phải sử liệu chắc chắn. Chuyện kể Âu Cơ sinh trăm trứng, năm mươi con theo cha xuống biển, năm mươi con theo mẹ lên núi, nên người Việt gọi nhau là đồng bào.",
+"de": "This is a legend, not firm history. The tale says Au Co bore a hundred eggs; fifty children followed their father to the sea and fifty their mother to the mountains, which is why Vietnamese call each other 'compatriots'.",
+"ep": ""
+},
+{
+"id": "thanh_giong",
+"k": "legend",
+"vi": "Thánh Gióng (Phù Đổng)",
+"en": "Thanh Giong (Phu Dong)",
+"alias": [
+"thanh giong",
+"phu dong",
+"phù đổng thiên vương",
+"gióng"
+],
+"yv": "truyền thuyết",
+"ye": "legend",
+"tv": "Cậu bé làng Gióng đánh giặc Ân",
+"te": "The boy hero who fought the An invaders",
+"dv": "Đây là truyền thuyết. Chuyện kể cậu bé làng Phù Đổng lớn nhanh như thổi, nhổ tre làm vũ khí đánh giặc Ân rồi bay về trời.",
+"de": "This is a legend. The tale says a boy from Phu Dong village grew up almost overnight, pulled up bamboo as a weapon to fight the An invaders, then rose to the sky.",
+"ep": ""
+},
+{
+"id": "an_duong_vuong",
+"k": "person",
+"vi": "An Dương Vương",
+"en": "An Duong Vuong",
+"alias": [
+"thục phán",
+"co loa",
+"cổ loa"
+],
+"yv": "khoảng thế kỷ 3 TCN",
+"ye": "about the 3rd century BCE",
+"tv": "Vua nước Âu Lạc, đóng đô ở Cổ Loa",
+"te": "King of Au Lac, capital at Co Loa",
+"dv": "Theo sử cũ, Thục Phán hợp hai vùng Âu Việt và Lạc Việt thành nước Âu Lạc rồi đắp thành Cổ Loa. Nhiều chi tiết về ông (như nỏ thần) là truyền thuyết, sử liệu còn ít.",
+"de": "Old histories say Thuc Phan joined the Au Viet and Lac Viet lands into Au Lac and built Co Loa citadel. Many details about him (such as the magic crossbow) are legend, and written evidence is thin.",
+"ep": "ep02_aduongvuong"
+},
+{
+"id": "trieu_da",
+"k": "person",
+"vi": "Triệu Đà",
+"en": "Trieu Da",
+"alias": [
+"trieu da",
+"nam việt",
+"nam viet"
+],
+"yv": "mất khoảng 137 TCN",
+"ye": "died about 137 BCE",
+"tv": "Vua Nam Việt, người thôn tính Âu Lạc",
+"te": "King of Nam Viet who took over Au Lac",
+"dv": "Triệu Đà là tướng nhà Tần ở phương Nam, sau lập nước Nam Việt và xưng vương. Theo sử cũ, ông đưa Âu Lạc vào Nam Việt vào khoảng năm 179 TCN.",
+"de": "Trieu Da was a Qin general in the south who later founded the kingdom of Nam Viet and took the title of king. Old histories say he brought Au Lac into Nam Viet around 179 BCE.",
+"ep": "ep03_trieuda"
+},
+{
+"id": "hai_ba_trung",
+"k": "person",
+"vi": "Hai Bà Trưng",
+"en": "The Trung Sisters",
+"alias": [
+"trung trac",
+"trung nhi",
+"trưng trắc",
+"trưng nhị",
+"hai ba trung"
+],
+"yv": "khởi nghĩa năm 40, mất năm 43",
+"ye": "uprising in 40 CE, died in 43 CE",
+"tv": "Hai chị em dẫn đầu khởi nghĩa chống nhà Hán",
+"te": "Sisters who led the revolt against the Han",
+"dv": "Trưng Trắc và Trưng Nhị khởi nghĩa năm 40 chống ách đô hộ của nhà Hán và làm chủ nhiều vùng đất. Năm 43 quân Hán đàn áp, hai bà hy sinh; nhân dân lập đền thờ.",
+"de": "Trung Trac and Trung Nhi rose up in 40 CE against Han rule and held many lands. In 43 CE the Han army crushed the revolt and the sisters died; people built temples in their memory.",
+"ep": "ep04_haibatrung"
+},
+{
+"id": "ba_trieu",
+"k": "person",
+"vi": "Bà Triệu",
+"en": "Lady Trieu",
+"alias": [
+"triệu thị trinh",
+"trieu thi trinh",
+"ba trieu"
+],
+"yv": "khoảng 226 - 248",
+"ye": "about 226 - 248",
+"tv": "Nữ anh hùng khởi nghĩa chống nhà Ngô năm 248",
+"te": "Heroine who rose against the Wu in 248",
+"dv": "Triệu Thị Trinh khởi nghĩa ở vùng Cửu Chân năm 248 chống quân Ngô. Cuộc khởi nghĩa bị dẹp, bà mất khi còn rất trẻ.",
+"de": "Trieu Thi Trinh rose up in the Cuu Chan area in 248 against the Wu. The revolt was put down and she died very young.",
+"ep": "ep05_batrieu"
+},
+{
+"id": "ly_nam_de",
+"k": "person",
+"vi": "Lý Nam Đế (Lý Bí)",
+"en": "Ly Nam De (Ly Bi)",
+"alias": [
+"lý bí",
+"ly bi",
+"vạn xuân",
+"van xuan"
+],
+"yv": "mất khoảng 548",
+"ye": "died about 548",
+"tv": "Người lập nước Vạn Xuân năm 544",
+"te": "Founder of the state of Van Xuan in 544",
+"dv": "Lý Bí khởi nghĩa chống nhà Lương, lên ngôi năm 544 và đặt tên nước là Vạn Xuân. Nước Vạn Xuân tồn tại không lâu trước khi bị nhà Lương đánh bại.",
+"de": "Ly Bi rose against the Liang, took the throne in 544 and named the country Van Xuan. Van Xuan did not last long before the Liang defeated it.",
+"ep": "ep06_lynamde"
+},
+{
+"id": "trieu_quang_phuc",
+"k": "person",
+"vi": "Triệu Quang Phục",
+"en": "Trieu Quang Phuc",
+"alias": [
+"triệu việt vương",
+"trieu viet vuong"
+],
+"yv": "mất năm 571",
+"ye": "died 571",
+"tv": "Người giữ nước Vạn Xuân ở đầm Dạ Trạch",
+"te": "Held Van Xuan from the Da Trach marsh",
+"dv": "Sau khi Lý Nam Đế mất, Triệu Quang Phục lui về đầm Dạ Trạch, dùng lối đánh du kích đánh lui quân nhà Lương. Ông xưng là Triệu Việt Vương.",
+"de": "After Ly Nam De died, Trieu Quang Phuc withdrew to the Da Trach marsh and used guerrilla tactics to drive back the Liang army. He took the title Trieu Viet Vuong.",
+"ep": "ep06_lynamde"
+},
+{
+"id": "mai_hac_de",
+"k": "person",
+"vi": "Mai Thúc Loan (Mai Hắc Đế)",
+"en": "Mai Thuc Loan (Mai Hac De)",
+"alias": [
+"mai hắc đế",
+"mai hac de",
+"mai thuc loan"
+],
+"yv": "khởi nghĩa năm 722",
+"ye": "uprising in 722",
+"tv": "Lãnh tụ khởi nghĩa chống nhà Đường năm 722",
+"te": "Led the 722 uprising against the Tang",
+"dv": "Mai Thúc Loan người Hoan Châu (nay thuộc Nghệ An) khởi nghĩa năm 722, xưng là Mai Hắc Đế. Nghĩa quân chiếm được thành Tống Bình trước khi bị nhà Đường dẹp.",
+"de": "Mai Thuc Loan, from Hoan Chau (today's Nghe An), rose up in 722 and took the title Mai Hac De. His forces took the Tong Binh citadel before the Tang put the revolt down.",
+"ep": "ep07_maithucloan_phunghung"
+},
+{
+"id": "phung_hung",
+"k": "person",
+"vi": "Phùng Hưng (Bố Cái Đại Vương)",
+"en": "Phung Hung (Bo Cai Dai Vuong)",
+"alias": [
+"bố cái đại vương",
+"bo cai",
+"phung hung"
+],
+"yv": "khởi nghĩa khoảng năm 791",
+"ye": "uprising about 791",
+"tv": "Lãnh tụ khởi nghĩa chiếm phủ thành Tống Bình",
+"te": "Led the revolt that took the Tong Binh seat of rule",
+"dv": "Phùng Hưng khởi nghĩa ở Đường Lâm, chiếm được phủ thành Tống Bình khoảng năm 791. Sau khi ông mất, nhân dân tôn ông là Bố Cái Đại Vương.",
+"de": "Phung Hung rose up at Duong Lam and took the Tong Binh seat of rule around 791. After his death people honored him as Bo Cai Dai Vuong.",
+"ep": "ep07_maithucloan_phunghung"
+},
+{
+"id": "khuc_thua_du",
+"k": "person",
+"vi": "Khúc Thừa Dụ",
+"en": "Khuc Thua Du",
+"alias": [
+"khuc thua du",
+"tự chủ"
+],
+"yv": "mất năm 907",
+"ye": "died 907",
+"tv": "Người mở đầu thời kỳ tự chủ họ Khúc",
+"te": "Began the Khuc period of self-rule",
+"dv": "Năm 905 Khúc Thừa Dụ giành quyền cai quản vùng đất của người Việt, được triều đình nhà Đường công nhận chức tiết độ sứ. Đó là bước đầu của thời kỳ tự chủ.",
+"de": "In 905 Khuc Thua Du took control of the Viet lands and the Tang court recognized him as military governor. This was the first step toward self-rule.",
+"ep": "ep08_khuc"
+},
+{
+"id": "duong_dinh_nghe",
+"k": "person",
+"vi": "Dương Đình Nghệ",
+"en": "Duong Dinh Nghe",
+"alias": [
+"duong dinh nghe"
+],
+"yv": "mất năm 937",
+"ye": "died 937",
+"tv": "Đánh đuổi quân Nam Hán, giữ quyền tự chủ",
+"te": "Drove out the Southern Han, kept self-rule",
+"dv": "Năm 931 Dương Đình Nghệ đánh đuổi quân Nam Hán ra khỏi thành Tống Bình và nắm quyền tự chủ. Năm 937 ông bị Kiều Công Tiễn giết.",
+"de": "In 931 Duong Dinh Nghe drove the Southern Han out of Tong Binh and took self-rule. He was killed in 937 by Kieu Cong Tien.",
+"ep": "ep10_duongdinhnghe931"
+},
+{
+"id": "ngo_quyen",
+"k": "person",
+"vi": "Ngô Quyền",
+"en": "Ngo Quyen",
+"alias": [
+"ngo quyen",
+"bạch đằng 938"
+],
+"yv": "898 - 944",
+"ye": "898 - 944",
+"tv": "Người thắng trận Bạch Đằng năm 938",
+"te": "Victor of the Bach Dang battle of 938",
+"dv": "Năm 938 Ngô Quyền cho cắm cọc nhọn dưới lòng sông Bạch Đằng và đánh tan quân Nam Hán. Năm 939 ông xưng vương, đóng đô ở Cổ Loa, mở ra thời kỳ độc lập lâu dài.",
+"de": "In 938 Ngo Quyen had sharp stakes planted in the Bach Dang riverbed and crushed the Southern Han fleet. In 939 he became king with his capital at Co Loa, opening a long era of independence.",
+"ep": "ep11_bachdang938"
+},
+{
+"id": "dinh_tien_hoang",
+"k": "person",
+"vi": "Đinh Tiên Hoàng (Đinh Bộ Lĩnh)",
+"en": "Dinh Tien Hoang (Dinh Bo Linh)",
+"alias": [
+"đinh bộ lĩnh",
+"dinh bo linh",
+"dinh tien hoang",
+"đại cồ việt"
+],
+"yv": "924 - 979",
+"ye": "924 - 979",
+"tv": "Vua đầu nhà Đinh, đặt tên nước Đại Cồ Việt",
+"te": "First Dinh king, named the country Dai Co Viet",
+"dv": "Đinh Bộ Lĩnh dẹp loạn 12 sứ quân, lên ngôi năm 968, đặt tên nước là Đại Cồ Việt và đóng đô ở Hoa Lư. Ông mất năm 979 trong một vụ ám hại.",
+"de": "Dinh Bo Linh ended the chaos of the 12 warlords, took the throne in 968, named the country Dai Co Viet and set the capital at Hoa Lu. He was killed in 979.",
+"ep": "ep12_dinhbolinh"
+},
+{
+"id": "le_dai_hanh",
+"k": "person",
+"vi": "Lê Đại Hành (Lê Hoàn)",
+"en": "Le Dai Hanh (Le Hoan)",
+"alias": [
+"lê hoàn",
+"le hoan",
+"tiền lê"
+],
+"yv": "941 - 1005",
+"ye": "941 - 1005",
+"tv": "Vua đầu nhà Tiền Lê, đánh thắng quân Tống năm 981",
+"te": "First Early Le king, beat the Song in 981",
+"dv": "Lê Hoàn lên ngôi năm 980 và chỉ huy cuộc kháng chiến chống quân Tống năm 981, giữ vững nền độc lập. Ông cũng là vị vua đầu tiên cày ruộng tịch điền theo sử sách.",
+"de": "Le Hoan took the throne in 980 and led the 981 resistance against the Song, keeping the country independent. Chronicles also say he was the first king to plough the ceremonial field.",
+"ep": "ep13_lehoan981"
+},
+{
+"id": "ly_thai_to",
+"k": "person",
+"vi": "Lý Thái Tổ (Lý Công Uẩn)",
+"en": "Ly Thai To (Ly Cong Uan)",
+"alias": [
+"lý công uẩn",
+"ly cong uan",
+"dời đô",
+"thăng long"
+],
+"yv": "974 - 1028",
+"ye": "974 - 1028",
+"tv": "Vua dời đô về Thăng Long năm 1010",
+"te": "The king who moved the capital to Thang Long in 1010",
+"dv": "Lý Công Uẩn lập ra nhà Lý năm 1009. Năm 1010 ông ban Chiếu dời đô từ Hoa Lư về Đại La và đổi tên thành Thăng Long, nay là Hà Nội.",
+"de": "Ly Cong Uan founded the Ly dynasty in 1009. In 1010 he issued the Edict on Moving the Capital from Hoa Lu to Dai La and renamed it Thang Long, today's Hanoi.",
+"ep": "ep14_lythaito1010"
+},
+{
+"id": "ly_thai_tong",
+"k": "person",
+"vi": "Lý Thái Tông",
+"en": "Ly Thai Tong",
+"alias": [
+"ly thai tong",
+"lý phật mã"
+],
+"yv": "1000 - 1054",
+"ye": "1000 - 1054",
+"tv": "Vua thứ hai nhà Lý, cho dựng chùa Một Cột",
+"te": "Second Ly king, built the One Pillar Pagoda",
+"dv": "Lý Thái Tông (Lý Phật Mã) lên ngôi năm 1028 và giữ yên bờ cõi. Theo sử cũ, năm 1049 ông cho dựng chùa Một Cột.",
+"de": "Ly Thai Tong (Ly Phat Ma) took the throne in 1028 and kept the borders safe. Old histories say he had the One Pillar Pagoda built in 1049.",
+"ep": ""
+},
+{
+"id": "ly_thuong_kiet",
+"k": "person",
+"vi": "Lý Thường Kiệt",
+"en": "Ly Thuong Kiet",
+"alias": [
+"ly thuong kiet",
+"như nguyệt",
+"nhu nguyet"
+],
+"yv": "1019 - 1105",
+"ye": "1019 - 1105",
+"tv": "Danh tướng đánh thắng quân Tống năm 1075-1077",
+"te": "Great general who beat the Song in 1075-1077",
+"dv": "Lý Thường Kiệt chủ động đánh sang đất Tống năm 1075 để phá nơi chuẩn bị quân, rồi lập phòng tuyến sông Như Nguyệt chặn giặc năm 1077. Bài thơ Nam quốc sơn hà gắn với trận này.",
+"de": "In 1075 Ly Thuong Kiet struck first into Song land to wreck its army bases, then held the Nhu Nguyet river line against the invaders in 1077. The poem Nam quoc son ha is linked to this battle.",
+"ep": "ep15_lythuongkiet1077"
+},
+{
+"id": "to_hien_thanh",
+"k": "person",
+"vi": "Tô Hiến Thành",
+"en": "To Hien Thanh",
+"alias": [
+"to hien thanh"
+],
+"yv": "mất năm 1179",
+"ye": "died 1179",
+"tv": "Quan đại thần nhà Lý nổi tiếng ngay thẳng",
+"te": "A Ly minister famed for honesty",
+"dv": "Tô Hiến Thành làm quan lớn thời vua Lý Anh Tông và Lý Cao Tông. Sử sách ca ngợi ông là người trung thực, một lòng giúp vua trẻ.",
+"de": "To Hien Thanh served as a senior minister under Kings Ly Anh Tong and Ly Cao Tong. Chronicles praise him as honest and loyal to the young king.",
+"ep": ""
+},
+{
+"id": "tran_thu_do",
+"k": "person",
+"vi": "Trần Thủ Độ",
+"en": "Tran Thu Do",
+"alias": [
+"tran thu do"
+],
+"yv": "1194 - 1264",
+"ye": "1194 - 1264",
+"tv": "Người đứng đầu việc dựng nhà Trần",
+"te": "Key figure in founding the Tran dynasty",
+"dv": "Trần Thủ Độ giúp họ Trần lên ngôi năm 1225, thay nhà Lý. Ông làm quan đầu triều và có công lớn trong cuộc kháng chiến chống Mông Cổ lần thứ nhất.",
+"de": "Tran Thu Do helped the Tran family take the throne in 1225, replacing the Ly. He led the court and played a big part in the first resistance against the Mongols.",
+"ep": "ep16_diephong_mongnguyen"
+},
+{
+"id": "tran_hung_dao",
+"k": "person",
+"vi": "Trần Hưng Đạo (Trần Quốc Tuấn)",
+"en": "Tran Hung Dao (Tran Quoc Tuan)",
+"alias": [
+"tran quoc tuan",
+"trần quốc tuấn",
+"hịch tướng sĩ",
+"hich tuong si",
+"bạch đằng 1288"
+],
+"yv": "mất năm 1300",
+"ye": "died 1300",
+"tv": "Quốc công tiết chế, chỉ huy ba lần đánh Mông - Nguyên",
+"te": "Supreme commander against the Mongol-Yuan three times",
+"dv": "Trần Quốc Tuấn được vua Trần giao chỉ huy quân đội trong cả ba lần kháng chiến chống Mông - Nguyên (1258, 1285, 1288). Ông viết Hịch tướng sĩ và chỉ huy trận Bạch Đằng năm 1288.",
+"de": "Tran Quoc Tuan was given command of the army in all three resistances against the Mongol-Yuan (1258, 1285, 1288). He wrote the Proclamation to the Officers and led the 1288 Bach Dang battle.",
+"ep": "ep17_bachdang1288"
+},
+{
+"id": "tran_quang_khai",
+"k": "person",
+"vi": "Trần Quang Khải",
+"en": "Tran Quang Khai",
+"alias": [
+"tran quang khai",
+"chương dương"
+],
+"yv": "1241 - 1294",
+"ye": "1241 - 1294",
+"tv": "Danh tướng thắng trận Chương Dương năm 1285",
+"te": "General of the 1285 Chuong Duong victory",
+"dv": "Trần Quang Khải là con vua Trần Thái Tông, giữ chức tướng quốc. Ông cùng quân dân giành thắng lợi ở Chương Dương năm 1285.",
+"de": "Tran Quang Khai was a son of King Tran Thai Tong and held the post of chief minister. He shared in the 1285 victory at Chuong Duong.",
+"ep": ""
+},
+{
+"id": "tran_binh_trong",
+"k": "person",
+"vi": "Trần Bình Trọng",
+"en": "Tran Binh Trong",
+"alias": [
+"tran binh trong",
+"đa mạc"
+],
+"yv": "1259 - 1285",
+"ye": "1259 - 1285",
+"tv": "Tướng trẻ nhà Trần nói \"thà làm quỷ nước Nam\"",
+"te": "Young Tran general: \"better a ghost of the South\"",
+"dv": "Năm 1285 Trần Bình Trọng bị quân Nguyên bắt ở Đa Mạc. Sử sách ghi ông từ chối đầu hàng và bị giết.",
+"de": "In 1285 Tran Binh Trong was captured by the Yuan army at Da Mac. Chronicles record that he refused to surrender and was executed.",
+"ep": ""
+},
+{
+"id": "pham_ngu_lao",
+"k": "person",
+"vi": "Phạm Ngũ Lão",
+"en": "Pham Ngu Lao",
+"alias": [
+"pham ngu lao"
+],
+"yv": "1255 - 1320",
+"ye": "1255 - 1320",
+"tv": "Danh tướng nhà Trần, có công đánh Nguyên",
+"te": "Tran general who fought the Yuan",
+"dv": "Phạm Ngũ Lão xuất thân bình dân, được Trần Hưng Đạo tin dùng và trở thành danh tướng. Ông có công trong cuộc kháng chiến chống quân Nguyên.",
+"de": "Pham Ngu Lao came from a humble family, won the trust of Tran Hung Dao and became a famed general. He served with merit in the resistance against the Yuan.",
+"ep": "ep16_diephong_mongnguyen"
+},
+{
+"id": "tran_nhan_tong",
+"k": "person",
+"vi": "Trần Nhân Tông",
+"en": "Tran Nhan Tong",
+"alias": [
+"tran nhan tong",
+"trúc lâm",
+"truc lam"
+],
+"yv": "1258 - 1308",
+"ye": "1258 - 1308",
+"tv": "Vua Trần hai lần kháng chiến, sau đi tu",
+"te": "Tran king in two resistances, later a monk",
+"dv": "Trần Nhân Tông lên ngôi năm 1278 và lãnh đạo cuộc kháng chiến lần hai và lần ba chống Mông - Nguyên. Sau khi nhường ngôi, ông tu hành và lập dòng thiền Trúc Lâm.",
+"de": "Tran Nhan Tong took the throne in 1278 and led the second and third resistances against the Mongol-Yuan. After handing over the throne he became a monk and founded the Truc Lam Zen school.",
+"ep": ""
+},
+{
+"id": "chu_van_an",
+"k": "person",
+"vi": "Chu Văn An",
+"en": "Chu Van An",
+"alias": [
+"chu van an"
+],
+"yv": "1292 - 1370",
+"ye": "1292 - 1370",
+"tv": "Thầy giáo nổi tiếng thời Trần",
+"te": "Famous teacher of the Tran era",
+"dv": "Chu Văn An là thầy giáo giỏi, làm Tư nghiệp Quốc Tử Giám thời Trần. Ông nổi tiếng chính trực, nhiều học trò sau này trở thành quan lớn.",
+"de": "Chu Van An was a great teacher and headed the National Academy under the Tran. He was known for his integrity and many pupils became senior officials.",
+"ep": ""
+},
+{
+"id": "mac_dinh_chi",
+"k": "person",
+"vi": "Mạc Đĩnh Chi",
+"en": "Mac Dinh Chi",
+"alias": [
+"mac dinh chi",
+"lưỡng quốc trạng nguyên"
+],
+"yv": "1272 - 1346",
+"ye": "1272 - 1346",
+"tv": "Trạng nguyên nổi tiếng, đi sứ nhà Nguyên",
+"te": "Famous top scholar and envoy to the Yuan",
+"dv": "Mạc Đĩnh Chi đỗ trạng nguyên năm 1304, thời vua Trần Anh Tông. Ông đi sứ sang nhà Nguyên và nổi tiếng thông minh, ứng đối giỏi.",
+"de": "Mac Dinh Chi won first place in the court exam in 1304 under King Tran Anh Tong. He went as envoy to the Yuan and was famed for wit and skill in debate.",
+"ep": ""
+},
+{
+"id": "ho_quy_ly",
+"k": "person",
+"vi": "Hồ Quý Ly",
+"en": "Ho Quy Ly",
+"alias": [
+"ho quy ly",
+"nhà hồ",
+"thành nhà hồ"
+],
+"yv": "sinh khoảng 1336",
+"ye": "born about 1336",
+"tv": "Người lập nhà Hồ năm 1400, cải cách nhiều mặt",
+"te": "Founder of the Ho dynasty in 1400, many reforms",
+"dv": "Hồ Quý Ly lên ngôi năm 1400, đổi tên nước là Đại Ngu và ban hành nhiều cải cách về tiền giấy, ruộng đất, giáo dục. Nhà Hồ bị nhà Minh đánh bại năm 1407; Thành nhà Hồ ở Thanh Hóa còn đến nay.",
+"de": "Ho Quy Ly took the throne in 1400, renamed the country Dai Ngu and made reforms in paper money, land and education. The Ming defeated the Ho in 1407; the Ho Citadel in Thanh Hoa still stands.",
+"ep": "ep17b_nhaho1400"
+},
+{
+"id": "le_loi",
+"k": "person",
+"vi": "Lê Lợi (Lê Thái Tổ)",
+"en": "Le Loi (Le Thai To)",
+"alias": [
+"le loi",
+"lê thái tổ",
+"lam sơn",
+"lam son"
+],
+"yv": "1385 - 1433",
+"ye": "1385 - 1433",
+"tv": "Lãnh tụ khởi nghĩa Lam Sơn, vua đầu nhà Hậu Lê",
+"te": "Led the Lam Son uprising, first Later Le king",
+"dv": "Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn năm 1418 và đánh đuổi quân Minh sau mười năm. Năm 1428 ông lên ngôi, lập ra nhà Hậu Lê.",
+"de": "Le Loi raised the banner at Lam Son in 1418 and drove out the Ming army after ten years. In 1428 he took the throne and founded the Later Le dynasty.",
+"ep": "ep18_lamson1418"
+},
+{
+"id": "nguyen_trai",
+"k": "person",
+"vi": "Nguyễn Trãi",
+"en": "Nguyen Trai",
+"alias": [
+"nguyen trai",
+"bình ngô đại cáo",
+"binh ngo dai cao"
+],
+"yv": "1380 - 1442",
+"ye": "1380 - 1442",
+"tv": "Quân sư Lam Sơn, tác giả Bình Ngô đại cáo",
+"te": "Lam Son strategist, author of the Binh Ngo Dai Cao",
+"dv": "Nguyễn Trãi giúp Lê Lợi bàn mưu tính kế trong cuộc khởi nghĩa Lam Sơn và viết Bình Ngô đại cáo năm 1428. Ông còn là nhà thơ lớn; năm 1442 ông chết oan trong vụ án Lệ Chi Viên.",
+"de": "Nguyen Trai advised Le Loi during the Lam Son uprising and wrote the Binh Ngo Dai Cao in 1428. He was also a great poet; in 1442 he died unjustly in the Le Chi Vien case.",
+"ep": "ep18_lamson1418"
+},
+{
+"id": "chi_lang",
+"k": "event",
+"vi": "Chi Lăng",
+"en": "Chi Lang",
+"alias": [
+"chi lang",
+"1427"
+],
+"yv": "1427",
+"ye": "1427",
+"tv": "Trận thắng lớn của nghĩa quân Lam Sơn",
+"te": "Big victory of the Lam Son army",
+"dv": "Cuối năm 1427, nghĩa quân Lam Sơn phục kích ở ải Chi Lăng và đánh tan đạo quân cứu viện của nhà Minh. Sau trận này quân Minh phải rút về nước.",
+"de": "In late 1427 the Lam Son army ambushed at the Chi Lang pass and destroyed the Ming relief force. After this battle the Ming army had to withdraw.",
+"ep": "ep18_lamson1418"
+},
+{
+"id": "le_thanh_tong",
+"k": "person",
+"vi": "Lê Thánh Tông",
+"en": "Le Thanh Tong",
+"alias": [
+"le thanh tong",
+"hồng đức",
+"hong duc"
+],
+"yv": "1442 - 1497",
+"ye": "1442 - 1497",
+"tv": "Vua thời Hồng Đức, cải cách và mở rộng nước",
+"te": "King of the Hong Duc era, reformer",
+"dv": "Lê Thánh Tông cầm quyền từ năm 1460, cải cách bộ máy nhà nước và cho ban hành bộ luật Hồng Đức. Ông chú trọng thi cử, giáo dục và đánh thắng Chiêm Thành năm 1471.",
+"de": "Le Thanh Tong ruled from 1460, reformed the state and issued the Hong Duc legal code. He stressed exams and schooling and defeated Champa in 1471.",
+"ep": "ep19_lethanhtong"
+},
+{
+"id": "nguyen_binh_khiem",
+"k": "person",
+"vi": "Nguyễn Bỉnh Khiêm",
+"en": "Nguyen Binh Khiem",
+"alias": [
+"nguyen binh khiem",
+"trạng trình",
+"trang trinh"
+],
+"yv": "1491 - 1585",
+"ye": "1491 - 1585",
+"tv": "Trạng Trình, nhà thơ và nhà hiền triết",
+"te": "Trang Trinh, poet and sage",
+"dv": "Nguyễn Bỉnh Khiêm đỗ trạng nguyên năm 1535 thời nhà Mạc, sau về dạy học ở quê. Học trò gọi ông là Trạng Trình, ông để lại nhiều thơ văn.",
+"de": "Nguyen Binh Khiem won first place in the exam in 1535 under the Mac, then went home to teach. People called him Trang Trinh, and he left many poems.",
+"ep": ""
+},
+{
+"id": "nguyen_hoang",
+"k": "person",
+"vi": "Nguyễn Hoàng",
+"en": "Nguyen Hoang",
+"alias": [
+"nguyen hoang",
+"chúa tiên",
+"đàng trong"
+],
+"yv": "1525 - 1613",
+"ye": "1525 - 1613",
+"tv": "Chúa Nguyễn đầu tiên, mở đầu Đàng Trong",
+"te": "First Nguyen lord, began Dang Trong",
+"dv": "Năm 1558 Nguyễn Hoàng xin vào trấn thủ Thuận Hóa, mở đầu cho cơ nghiệp các chúa Nguyễn ở Đàng Trong. Ông chăm lo khai khẩn đất đai và buôn bán.",
+"de": "In 1558 Nguyen Hoang asked to govern Thuan Hoa, starting the rule of the Nguyen lords in Dang Trong. He encouraged land clearing and trade.",
+"ep": "ep19b_trinhnguyen"
+},
+{
+"id": "le_quy_don",
+"k": "person",
+"vi": "Lê Quý Đôn",
+"en": "Le Quy Don",
+"alias": [
+"le quy don"
+],
+"yv": "1726 - 1784",
+"ye": "1726 - 1784",
+"tv": "Nhà bác học thế kỷ 18",
+"te": "Great scholar of the 18th century",
+"dv": "Lê Quý Đôn là học giả uyên bác thời Lê - Trịnh, viết nhiều sách về lịch sử, địa lý, văn học. Tác phẩm Phủ biên tạp lục ghi chép về xứ Thuận Hóa và Quảng Nam.",
+"de": "Le Quy Don was a learned scholar in the Le-Trinh era who wrote on history, geography and literature. His Phu bien tap luc records the lands of Thuan Hoa and Quang Nam.",
+"ep": ""
+},
+{
+"id": "tay_son",
+"k": "event",
+"vi": "Tây Sơn",
+"en": "Tay Son",
+"alias": [
+"tay son",
+"anh em tây sơn",
+"khởi nghĩa tây sơn"
+],
+"yv": "khởi nghĩa từ 1771",
+"ye": "uprising from 1771",
+"tv": "Phong trào nông dân do ba anh em họ Nguyễn dẫn đầu",
+"te": "Peasant movement led by the three Nguyen brothers",
+"dv": "Năm 1771 ba anh em Nguyễn Nhạc, Nguyễn Lữ, Nguyễn Huệ khởi nghĩa ở ấp Tây Sơn (Bình Định). Phong trào lật đổ chúa Nguyễn, chúa Trịnh và đánh đuổi quân xâm lược.",
+"de": "In 1771 the brothers Nguyen Nhac, Nguyen Lu and Nguyen Hue rose up at Tay Son hamlet (Binh Dinh). The movement toppled the Nguyen and Trinh lords and repelled foreign invaders.",
+"ep": "ep20_taysonraygam"
+},
+{
+"id": "quang_trung",
+"k": "person",
+"vi": "Quang Trung (Nguyễn Huệ)",
+"en": "Quang Trung (Nguyen Hue)",
+"alias": [
+"nguyen hue",
+"nguyễn huệ",
+"đống đa",
+"dong da",
+"rạch gầm"
+],
+"yv": "1753 - 1792",
+"ye": "1753 - 1792",
+"tv": "Hoàng đế Tây Sơn, thắng Xiêm và Thanh",
+"te": "Tay Son emperor who beat the Siamese and Qing",
+"dv": "Nguyễn Huệ đánh thắng quân Xiêm ở Rạch Gầm - Xoài Mút năm 1785. Lên ngôi hoàng đế năm 1788, mùa xuân năm 1789 ông đại phá quân Thanh ở Ngọc Hồi - Đống Đa.",
+"de": "Nguyen Hue beat the Siamese army at Rach Gam - Xoai Mut in 1785. He became emperor in 1788 and in spring 1789 crushed the Qing army at Ngoc Hoi - Dong Da.",
+"ep": "ep21_quangtrung1789"
+},
+{
+"id": "dong_da",
+"k": "event",
+"vi": "Ngọc Hồi - Đống Đa",
+"en": "Ngoc Hoi - Dong Da",
+"alias": [
+"ngoc hoi",
+"dong da",
+"đống đa",
+"1789"
+],
+"yv": "mùng 5 Tết năm 1789",
+"ye": "5th day of Tet, 1789",
+"tv": "Chiến thắng của vua Quang Trung trước quân Thanh",
+"te": "Quang Trung's victory over the Qing army",
+"dv": "Đầu năm 1789 vua Quang Trung cho quân tiến nhanh ra Bắc, đánh tan quân Thanh ở Ngọc Hồi, Đống Đa. Tương truyền ngày mùng 5 Tết ông vào Thăng Long.",
+"de": "In early 1789 Emperor Quang Trung moved fast to the North and crushed the Qing at Ngoc Hoi and Dong Da. Tradition says he entered Thang Long on the 5th day of Tet.",
+"ep": "ep21_quangtrung1789"
+},
+{
+"id": "gia_long",
+"k": "person",
+"vi": "Gia Long (Nguyễn Ánh)",
+"en": "Gia Long (Nguyen Anh)",
+"alias": [
+"nguyen anh",
+"nguyễn ánh",
+"gia long",
+"nhà nguyễn"
+],
+"yv": "1762 - 1820",
+"ye": "1762 - 1820",
+"tv": "Vua đầu nhà Nguyễn, lên ngôi năm 1802",
+"te": "First Nguyen emperor, crowned in 1802",
+"dv": "Nguyễn Ánh đánh bại nhà Tây Sơn, lên ngôi năm 1802, lấy niên hiệu Gia Long và đóng đô ở Phú Xuân (Huế). Năm 1804 nước ta được đặt tên là Việt Nam.",
+"de": "Nguyen Anh defeated the Tay Son, took the throne in 1802 with the reign name Gia Long and set the capital at Phu Xuan (Hue). In 1804 the country was given the name Viet Nam.",
+"ep": "ep21b_nhanguyen1802"
+},
+{
+"id": "minh_mang",
+"k": "person",
+"vi": "Minh Mạng",
+"en": "Minh Mang",
+"alias": [
+"minh mang"
+],
+"yv": "1791 - 1841",
+"ye": "1791 - 1841",
+"tv": "Vua thứ hai nhà Nguyễn, cải cách hành chính",
+"te": "Second Nguyen emperor, administrative reforms",
+"dv": "Minh Mạng lên ngôi năm 1820 và cải cách mạnh bộ máy hành chính, chia cả nước thành các tỉnh. Ông củng cố quyền lực của triều đình ở trung ương.",
+"de": "Minh Mang took the throne in 1820 and reformed the administration, dividing the country into provinces. He strengthened the central court's power.",
+"ep": "ep21b_nhanguyen1802"
+},
+{
+"id": "le_van_duyet",
+"k": "person",
+"vi": "Lê Văn Duyệt",
+"en": "Le Van Duyet",
+"alias": [
+"le van duyet"
+],
+"yv": "1763 - 1832",
+"ye": "1763 - 1832",
+"tv": "Tổng trấn Gia Định thành thời Nguyễn",
+"te": "Governor of Gia Dinh under the Nguyen",
+"dv": "Lê Văn Duyệt là danh tướng giúp Nguyễn Ánh, sau làm Tổng trấn Gia Định thành. Ông có công ổn định và mở mang vùng đất Nam Bộ.",
+"de": "Le Van Duyet was a general who aided Nguyen Anh and later governed Gia Dinh. He helped stabilize and develop the southern lands.",
+"ep": ""
+},
+{
+"id": "nguyen_du",
+"k": "person",
+"vi": "Nguyễn Du",
+"en": "Nguyen Du",
+"alias": [
+"nguyen du",
+"truyện kiều",
+"truyen kieu"
+],
+"yv": "1766 - 1820",
+"ye": "1766 - 1820",
+"tv": "Đại thi hào, tác giả Truyện Kiều",
+"te": "Great poet, author of The Tale of Kieu",
+"dv": "Nguyễn Du sinh ở Hà Tĩnh, làm quan dưới triều Nguyễn. Ông viết Truyện Kiều, một kiệt tác bằng chữ Nôm của văn học Việt Nam.",
+"de": "Nguyen Du was born in Ha Tinh and served as an official under the Nguyen. He wrote The Tale of Kieu, a masterpiece in Nom script of Vietnamese literature.",
+"ep": ""
+},
+{
+"id": "nguyen_cong_tru",
+"k": "person",
+"vi": "Nguyễn Công Trứ",
+"en": "Nguyen Cong Tru",
+"alias": [
+"nguyen cong tru"
+],
+"yv": "1778 - 1858",
+"ye": "1778 - 1858",
+"tv": "Quan thời Nguyễn, giỏi khai hoang lấn biển",
+"te": "Nguyen official who reclaimed coastal land",
+"dv": "Nguyễn Công Trứ làm quan nhiều nơi và có công tổ chức khai hoang, lập làng mới ở vùng ven biển Bắc Bộ. Ông cũng làm thơ ca trù nổi tiếng.",
+"de": "Nguyen Cong Tru served in many places and organized land reclamation and new villages on the northern coast. He also wrote well-known ca tru poems.",
+"ep": ""
+},
+{
+"id": "nguyen_tri_phuong",
+"k": "person",
+"vi": "Nguyễn Tri Phương",
+"en": "Nguyen Tri Phuong",
+"alias": [
+"nguyen tri phuong"
+],
+"yv": "1800 - 1873",
+"ye": "1800 - 1873",
+"tv": "Danh tướng giữ thành Hà Nội năm 1873",
+"te": "General who defended Hanoi citadel in 1873",
+"dv": "Nguyễn Tri Phương chỉ huy việc chống Pháp ở Đà Nẵng và Gia Định, rồi giữ thành Hà Nội năm 1873. Ông bị thương, bị bắt và nhịn ăn đến chết.",
+"de": "Nguyen Tri Phuong led resistance to the French at Da Nang and Gia Dinh, then defended the Hanoi citadel in 1873. He was wounded, captured and refused food until he died.",
+"ep": "ep22_phapxamluoc1858"
+},
+{
+"id": "truong_dinh",
+"k": "person",
+"vi": "Trương Định",
+"en": "Truong Dinh",
+"alias": [
+"truong dinh",
+"bình tây đại nguyên soái"
+],
+"yv": "1820 - 1864",
+"ye": "1820 - 1864",
+"tv": "Lãnh tụ nghĩa quân chống Pháp ở Nam Kỳ",
+"te": "Led anti-French fighters in the South",
+"dv": "Sau khi triều đình ký hòa ước 1862 nhường ba tỉnh miền Đông, Trương Định ở lại cùng nhân dân tiếp tục kháng chiến. Ông hy sinh năm 1864.",
+"de": "After the court signed the 1862 treaty giving up three eastern provinces, Truong Dinh stayed with the people and kept resisting. He died in 1864.",
+"ep": "ep22_phapxamluoc1858"
+},
+{
+"id": "nguyen_trung_truc",
+"k": "person",
+"vi": "Nguyễn Trung Trực",
+"en": "Nguyen Trung Truc",
+"alias": [
+"nguyen trung truc",
+"nhật tảo",
+"hòn chông"
+],
+"yv": "1838 - 1868",
+"ye": "1838 - 1868",
+"tv": "Người đốt tàu Pháp trên sông Nhật Tảo năm 1861",
+"te": "Burned a French ship on the Nhat Tao river in 1861",
+"dv": "Năm 1861 Nguyễn Trung Trực chỉ huy nghĩa quân đốt cháy tàu Ét-pê-răng của Pháp trên sông Nhật Tảo. Ông bị bắt và bị xử tử năm 1868.",
+"de": "In 1861 Nguyen Trung Truc led fighters who burned the French ship Esperance on the Nhat Tao river. He was captured and executed in 1868.",
+"ep": "ep22_phapxamluoc1858"
+},
+{
+"id": "nguyen_dinh_chieu",
+"k": "person",
+"vi": "Nguyễn Đình Chiểu",
+"en": "Nguyen Dinh Chieu",
+"alias": [
+"nguyen dinh chieu",
+"lục vân tiên",
+"luc van tien"
+],
+"yv": "1822 - 1888",
+"ye": "1822 - 1888",
+"tv": "Nhà thơ mù yêu nước, tác giả Lục Vân Tiên",
+"te": "Blind patriotic poet, author of Luc Van Tien",
+"dv": "Nguyễn Đình Chiểu bị mù nhưng vẫn dạy học, chữa bệnh và làm thơ. Ông viết Lục Vân Tiên và Văn tế nghĩa sĩ Cần Giuộc để ca ngợi người dân chống Pháp.",
+"de": "Nguyen Dinh Chieu lost his sight yet kept teaching, healing and writing. He wrote Luc Van Tien and the Can Giuoc Funeral Oration praising ordinary people who fought the French.",
+"ep": ""
+},
+{
+"id": "hoang_dieu",
+"k": "person",
+"vi": "Hoàng Diệu",
+"en": "Hoang Dieu",
+"alias": [
+"hoang dieu"
+],
+"yv": "1829 - 1882",
+"ye": "1829 - 1882",
+"tv": "Tổng đốc giữ thành Hà Nội năm 1882",
+"te": "Governor who defended Hanoi in 1882",
+"dv": "Hoàng Diệu làm Tổng đốc Hà Nội - Ninh Bình. Ngày 25 tháng 4 năm 1882 quân Pháp đánh thành, ông chiến đấu đến cùng rồi tuẫn tiết.",
+"de": "Hoang Dieu was governor of Hanoi and Ninh Binh. On 25 April 1882 the French attacked the citadel; he fought to the end and then took his own life.",
+"ep": "ep22_phapxamluoc1858"
+},
+{
+"id": "ton_that_thuyet",
+"k": "person",
+"vi": "Tôn Thất Thuyết",
+"en": "Ton That Thuyet",
+"alias": [
+"ton that thuyet",
+"cần vương",
+"can vuong"
+],
+"yv": "1835 - 1913",
+"ye": "1835 - 1913",
+"tv": "Phụ chính, người đưa vua Hàm Nghi xuất bôn",
+"te": "Regent who took King Ham Nghi out of the capital",
+"dv": "Năm 1885 Tôn Thất Thuyết tấn công quân Pháp ở Huế nhưng không thành, rồi đưa vua Hàm Nghi ra khỏi kinh thành và kêu gọi Cần Vương. Ông sang Trung Quốc và mất ở đó.",
+"de": "In 1885 Ton That Thuyet attacked the French in Hue without success, then took King Ham Nghi out of the capital and called for the Can Vuong movement. He went to China and died there.",
+"ep": "ep23_yeunuoc_dautranh"
+},
+{
+"id": "ham_nghi",
+"k": "person",
+"vi": "Vua Hàm Nghi",
+"en": "King Ham Nghi",
+"alias": [
+"ham nghi",
+"chiếu cần vương"
+],
+"yv": "1871 - 1944",
+"ye": "1871 - 1944",
+"tv": "Vị vua trẻ phát động phong trào Cần Vương",
+"te": "The young king who launched the Can Vuong movement",
+"dv": "Năm 1885 vua Hàm Nghi ra chiếu Cần Vương kêu gọi nhân dân giúp vua cứu nước. Ông bị Pháp bắt năm 1888 và đưa đi đày ở Algérie.",
+"de": "In 1885 King Ham Nghi issued the Can Vuong edict calling the people to help the king save the country. The French captured him in 1888 and exiled him to Algeria.",
+"ep": "ep23_yeunuoc_dautranh"
+},
+{
+"id": "phan_dinh_phung",
+"k": "person",
+"vi": "Phan Đình Phùng",
+"en": "Phan Dinh Phung",
+"alias": [
+"phan dinh phung",
+"hương khê",
+"huong khe"
+],
+"yv": "1847 - 1895",
+"ye": "1847 - 1895",
+"tv": "Thủ lĩnh khởi nghĩa Hương Khê",
+"te": "Leader of the Huong Khe uprising",
+"dv": "Phan Đình Phùng đứng đầu khởi nghĩa Hương Khê (Hà Tĩnh), một cuộc khởi nghĩa lớn của phong trào Cần Vương. Ông mất vì bệnh cuối năm 1895 (có tài liệu ghi 1896).",
+"de": "Phan Dinh Phung led the Huong Khe uprising in Ha Tinh, a major revolt of the Can Vuong movement. He died of illness in late 1895 (some sources say 1896).",
+"ep": "ep23_yeunuoc_dautranh"
+},
+{
+"id": "hoang_hoa_tham",
+"k": "person",
+"vi": "Hoàng Hoa Thám (Đề Thám)",
+"en": "Hoang Hoa Tham (De Tham)",
+"alias": [
+"đề thám",
+"de tham",
+"hoang hoa tham",
+"yên thế",
+"yen the"
+],
+"yv": "khoảng 1858 - 1913",
+"ye": "about 1858 - 1913",
+"tv": "Thủ lĩnh nghĩa quân Yên Thế",
+"te": "Leader of the Yen The fighters",
+"dv": "Hoàng Hoa Thám lãnh đạo nghĩa quân Yên Thế (Bắc Giang) chống Pháp trong nhiều năm. Năm 1913 ông bị sát hại.",
+"de": "Hoang Hoa Tham led the Yen The fighters (Bac Giang) against the French for many years. He was killed in 1913.",
+"ep": "ep23_yeunuoc_dautranh"
+},
+{
+"id": "phan_boi_chau",
+"k": "person",
+"vi": "Phan Bội Châu",
+"en": "Phan Boi Chau",
+"alias": [
+"phan boi chau",
+"đông du",
+"dong du"
+],
+"yv": "1867 - 1940",
+"ye": "1867 - 1940",
+"tv": "Nhà yêu nước, người lập phong trào Đông Du",
+"te": "Patriot who launched the Dong Du movement",
+"dv": "Phan Bội Châu đưa thanh niên sang Nhật học để tìm đường cứu nước (phong trào Đông Du, từ 1905). Năm 1925 Pháp bắt ông ở Trung Quốc và quản thúc ở Huế đến khi mất.",
+"de": "Phan Boi Chau sent young people to study in Japan to find a way to save the country (Dong Du, from 1905). In 1925 the French seized him in China and kept him under house arrest in Hue until his death.",
+"ep": "ep23_yeunuoc_dautranh"
+},
+{
+"id": "phan_chau_trinh",
+"k": "person",
+"vi": "Phan Châu Trinh",
+"en": "Phan Chau Trinh",
+"alias": [
+"phan chau trinh",
+"duy tân",
+"duy tan"
+],
+"yv": "1872 - 1926",
+"ye": "1872 - 1926",
+"tv": "Chủ trương mở mang dân trí, dân quyền",
+"te": "Pushed for public learning and civil rights",
+"dv": "Phan Châu Trinh chủ trương dùng cải cách, mở trường, bỏ hủ tục để nâng cao dân trí, dân quyền. Ông mất năm 1926 ở Sài Gòn; đám tang của ông gây xúc động lớn trong cả nước.",
+"de": "Phan Chau Trinh urged reform, new schools and an end to outdated customs to raise public learning and rights. He died in Saigon in 1926 and his funeral moved the whole country.",
+"ep": "ep23_yeunuoc_dautranh"
+},
+{
+"id": "yersin",
+"k": "person",
+"vi": "Yersin",
+"en": "Yersin",
+"alias": [
+"alexandre yersin",
+"a. yersin",
+"đà lạt"
+],
+"yv": "1863 - 1943",
+"ye": "1863 - 1943",
+"tv": "Nhà bác học người Pháp, gắn bó với Nha Trang, Đà Lạt",
+"te": "French scientist tied to Nha Trang and Da Lat",
+"dv": "Alexandre Yersin phát hiện ra vi khuẩn dịch hạch năm 1894. Ông sống nhiều năm ở Việt Nam, lập Viện Pasteur Nha Trang và khám phá cao nguyên Lâm Viên, nơi sau này có Đà Lạt.",
+"de": "Alexandre Yersin discovered the plague bacillus in 1894. He lived many years in Vietnam, founded the Pasteur Institute in Nha Trang and explored the Lam Vien plateau where Da Lat later grew.",
+"ep": ""
+},
+{
+"id": "nguyen_thai_hoc",
+"k": "person",
+"vi": "Nguyễn Thái Học",
+"en": "Nguyen Thai Hoc",
+"alias": [
+"nguyen thai hoc",
+"yên bái",
+"yen bai",
+"việt nam quốc dân đảng"
+],
+"yv": "1902 - 1930",
+"ye": "1902 - 1930",
+"tv": "Lãnh tụ khởi nghĩa Yên Bái năm 1930",
+"te": "Leader of the 1930 Yen Bai uprising",
+"dv": "Nguyễn Thái Học là người đứng đầu Việt Nam Quốc dân Đảng. Cuộc khởi nghĩa Yên Bái tháng 2 năm 1930 thất bại, ông bị Pháp xử tử vào tháng 6 cùng năm.",
+"de": "Nguyen Thai Hoc headed the Viet Nam Quoc Dan Dang. The Yen Bai uprising of February 1930 failed and the French executed him in June that year.",
+"ep": "ep23b_1930"
+},
+{
+"id": "ho_chi_minh",
+"k": "person",
+"vi": "Hồ Chí Minh",
+"en": "Ho Chi Minh",
+"alias": [
+"nguyễn ái quốc",
+"nguyen ai quoc",
+"bác hồ",
+"bac ho",
+"chủ tịch hồ chí minh"
+],
+"yv": "1890 - 1969",
+"ye": "1890 - 1969",
+"tv": "Lãnh tụ cách mạng, Chủ tịch nước đầu tiên",
+"te": "Revolutionary leader, first President",
+"dv": "Nguyễn Tất Thành ra đi tìm đường cứu nước năm 1911 và về sau lấy tên Hồ Chí Minh. Ngày 2 tháng 9 năm 1945 Người đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình.",
+"de": "Nguyen Tat Thanh left in 1911 to find a way to save the country and later used the name Ho Chi Minh. On 2 September 1945 he read the Declaration of Independence at Ba Dinh Square.",
+"ep": "ep24_cachmang1945"
+},
+{
+"id": "ton_duc_thang",
+"k": "person",
+"vi": "Tôn Đức Thắng",
+"en": "Ton Duc Thang",
+"alias": [
+"ton duc thang"
+],
+"yv": "1888 - 1980",
+"ye": "1888 - 1980",
+"tv": "Chủ tịch nước thứ hai, người công nhân Ba Son",
+"te": "Second President, a Ba Son shipyard worker",
+"dv": "Tôn Đức Thắng là công nhân xưởng Ba Son, hoạt động cách mạng từ sớm và bị Pháp giam ở Côn Đảo. Ông làm Chủ tịch nước từ năm 1969 đến khi mất.",
+"de": "Ton Duc Thang was a Ba Son shipyard worker, active in the revolution early and jailed by the French on Con Dao. He was President from 1969 until his death.",
+"ep": ""
+},
+{
+"id": "tran_phu",
+"k": "person",
+"vi": "Trần Phú",
+"en": "Tran Phu",
+"alias": [
+"tran phu",
+"luận cương chính trị"
+],
+"yv": "1904 - 1931",
+"ye": "1904 - 1931",
+"tv": "Tổng Bí thư đầu tiên của Đảng",
+"te": "First General Secretary of the Party",
+"dv": "Trần Phú được bầu làm Tổng Bí thư đầu tiên của Đảng Cộng sản Đông Dương tháng 10 năm 1930. Ông bị Pháp bắt và mất năm 1931.",
+"de": "Tran Phu was elected the first General Secretary of the Indochinese Communist Party in October 1930. He was arrested by the French and died in 1931.",
+"ep": "ep23b_1930"
+},
+{
+"id": "le_hong_phong",
+"k": "person",
+"vi": "Lê Hồng Phong",
+"en": "Le Hong Phong",
+"alias": [
+"le hong phong"
+],
+"yv": "1902 - 1942",
+"ye": "1902 - 1942",
+"tv": "Nhà hoạt động cách mạng, Tổng Bí thư của Đảng",
+"te": "Revolutionary and Party General Secretary",
+"dv": "Lê Hồng Phong hoạt động cách mạng từ trẻ, được bầu làm Tổng Bí thư năm 1935. Ông bị Pháp bắt và mất ở Côn Đảo năm 1942.",
+"de": "Le Hong Phong was active in the revolution from youth and became General Secretary in 1935. He was arrested by the French and died on Con Dao in 1942.",
+"ep": "ep23b_1930"
+},
+{
+"id": "ly_tu_trong",
+"k": "person",
+"vi": "Lý Tự Trọng",
+"en": "Ly Tu Trong",
+"alias": [
+"ly tu trong"
+],
+"yv": "1914 - 1931",
+"ye": "1914 - 1931",
+"tv": "Chiến sĩ cách mạng trẻ tuổi",
+"te": "Very young revolutionary",
+"dv": "Lý Tự Trọng tham gia hoạt động cách mạng từ khi còn nhỏ và làm liên lạc cho Đảng. Ông bị Pháp xử tử năm 1931 khi mới 17 tuổi.",
+"de": "Ly Tu Trong joined revolutionary work as a boy and acted as a messenger for the Party. The French executed him in 1931 when he was only 17.",
+"ep": "ep23b_1930"
+},
+{
+"id": "nguyen_thi_minh_khai",
+"k": "person",
+"vi": "Nguyễn Thị Minh Khai",
+"en": "Nguyen Thi Minh Khai",
+"alias": [
+"nguyen thi minh khai"
+],
+"yv": "1910 - 1941",
+"ye": "1910 - 1941",
+"tv": "Nữ chiến sĩ cách mạng",
+"te": "Woman revolutionary",
+"dv": "Nguyễn Thị Minh Khai là nhà hoạt động cách mạng nổi tiếng, từng hoạt động ở nhiều nơi trong nước và ở nước ngoài. Bà bị Pháp xử tử năm 1941.",
+"de": "Nguyen Thi Minh Khai was a well-known revolutionary who worked in many places at home and abroad. The French executed her in 1941.",
+"ep": ""
+},
+{
+"id": "vo_thi_sau",
+"k": "person",
+"vi": "Võ Thị Sáu",
+"en": "Vo Thi Sau",
+"alias": [
+"vo thi sau",
+"côn đảo",
+"con dao"
+],
+"yv": "1933 - 1952",
+"ye": "1933 - 1952",
+"tv": "Nữ anh hùng trẻ tuổi trong kháng chiến chống Pháp",
+"te": "Young heroine of the resistance against the French",
+"dv": "Võ Thị Sáu tham gia kháng chiến chống Pháp khi mới mười mấy tuổi. Chị bị bắt và bị xử tử ở Côn Đảo năm 1952, lúc 19 tuổi.",
+"de": "Vo Thi Sau joined the resistance against the French when she was in her teens. She was captured and executed on Con Dao in 1952 at the age of 19.",
+"ep": ""
+},
+{
+"id": "nam_ky_khoi_nghia",
+"k": "event",
+"vi": "Nam Kỳ Khởi Nghĩa",
+"en": "Southern Uprising (Nam Ky Khoi Nghia)",
+"alias": [
+"nam ky khoi nghia",
+"1940",
+"khởi nghĩa nam kỳ"
+],
+"yv": "tháng 11 năm 1940",
+"ye": "November 1940",
+"tv": "Cuộc khởi nghĩa của nhân dân Nam Kỳ chống Pháp",
+"te": "Southern uprising against the French",
+"dv": "Cuối tháng 11 năm 1940, nhân dân nhiều tỉnh Nam Kỳ nổi dậy chống thực dân Pháp, do Đảng bộ Nam Kỳ lãnh đạo. Khởi nghĩa bị đàn áp mạnh, nhưng lá cờ đỏ sao vàng xuất hiện lần đầu trong cuộc nổi dậy này.",
+"de": "In late November 1940, people in many Southern provinces rose against French rule, led by the Party's Southern committee. The uprising was harshly put down, but the red flag with a yellow star first appeared in it.",
+"ep": ""
+},
+{
+"id": "vo_van_tan",
+"k": "person",
+"vi": "Võ Văn Tần",
+"en": "Vo Van Tan",
+"alias": [
+"vo van tan"
+],
+"yv": "1891 - 1941",
+"ye": "1891 - 1941",
+"tv": "Nhà hoạt động của Nam Kỳ khởi nghĩa",
+"te": "Activist of the Southern uprising",
+"dv": "Võ Văn Tần là người hoạt động cách mạng ở Nam Kỳ và tham gia chuẩn bị khởi nghĩa năm 1940. Ông bị Pháp xử tử năm 1941.",
+"de": "Vo Van Tan was a revolutionary in the South who helped prepare the 1940 uprising. The French executed him in 1941.",
+"ep": ""
+},
+{
+"id": "xo_viet_nghe_tinh",
+"k": "event",
+"vi": "Xô Viết Nghệ - Tĩnh",
+"en": "Nghe-Tinh Soviets",
+"alias": [
+"xo viet nghe tinh",
+"1930",
+"nghệ an",
+"hà tĩnh"
+],
+"yv": "1930 - 1931",
+"ye": "1930 - 1931",
+"tv": "Phong trào nông dân đấu tranh ở Nghệ An, Hà Tĩnh",
+"te": "Peasant struggle in Nghe An and Ha Tinh",
+"dv": "Năm 1930 - 1931, công nhân và nông dân Nghệ An, Hà Tĩnh biểu tình đòi giảm thuế và chống áp bức dưới sự lãnh đạo của Đảng. Ở nhiều nơi, chính quyền địa phương kiểu mới được lập ra trong một thời gian ngắn.",
+"de": "In 1930 - 1931, workers and peasants in Nghe An and Ha Tinh marched for lower taxes and against oppression under the Party's lead. In many places a new kind of local rule was set up for a short time.",
+"ep": "ep23b_1930"
+},
+{
+"id": "cach_mang_thang_tam",
+"k": "event",
+"vi": "Cách Mạng Tháng Tám",
+"en": "August Revolution",
+"alias": [
+"cach mang thang tam",
+"1945",
+"19 tháng 8",
+"19/8"
+],
+"yv": "tháng 8 năm 1945",
+"ye": "August 1945",
+"tv": "Cuộc khởi nghĩa giành chính quyền cả nước",
+"te": "Uprising that took power across the country",
+"dv": "Tháng 8 năm 1945 nhân dân cả nước nổi dậy giành chính quyền; Hà Nội khởi nghĩa thành công ngày 19 tháng 8. Cuộc cách mạng dẫn đến việc lập ra nước Việt Nam Dân chủ Cộng hòa.",
+"de": "In August 1945 people across the country rose to take power; Hanoi's uprising succeeded on 19 August. The revolution led to the founding of the Democratic Republic of Viet Nam.",
+"ep": "ep24_cachmang1945"
+},
+{
+"id": "hai_thang_chin",
+"k": "event",
+"vi": "2 Tháng 9",
+"en": "2 September",
+"alias": [
+"2/9",
+"hai thang chin",
+"2 thang 9",
+"ngày quốc khánh",
+"quoc khanh"
+],
+"yv": "ngày 2 tháng 9 năm 1945",
+"ye": "2 September 1945",
+"tv": "Ngày đọc Tuyên ngôn Độc lập, Quốc khánh",
+"te": "Independence Declaration day, National Day",
+"dv": "Ngày 2 tháng 9 năm 1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình, Hà Nội, khai sinh nước Việt Nam Dân chủ Cộng hòa. Đây là ngày Quốc khánh của Việt Nam.",
+"de": "On 2 September 1945 President Ho Chi Minh read the Declaration of Independence at Ba Dinh Square in Hanoi, founding the Democratic Republic of Viet Nam. It is Viet Nam's National Day.",
+"ep": "ep24_cachmang1945"
+},
+{
+"id": "ba_dinh",
+"k": "place",
+"vi": "Ba Đình",
+"en": "Ba Dinh",
+"alias": [
+"ba dinh",
+"quảng trường ba đình"
+],
+"yv": "1945",
+"ye": "1945",
+"tv": "Quảng trường nơi đọc Tuyên ngôn Độc lập",
+"te": "Square where Independence was declared",
+"dv": "Quảng trường Ba Đình ở Hà Nội là nơi Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập ngày 2 tháng 9 năm 1945. Tên Ba Đình còn gợi cuộc khởi nghĩa Ba Đình chống Pháp (1886 - 1887) ở Thanh Hóa.",
+"de": "Ba Dinh Square in Hanoi is where President Ho Chi Minh read the Declaration of Independence on 2 September 1945. The name Ba Dinh also recalls the Ba Dinh uprising against the French (1886 - 1887) in Thanh Hoa.",
+"ep": "ep24_cachmang1945"
+},
+{
+"id": "toan_quoc_khang_chien",
+"k": "event",
+"vi": "Toàn Quốc Kháng Chiến (19 Tháng 12)",
+"en": "National Resistance (19 December)",
+"alias": [
+"19 thang 12",
+"19/12",
+"toan quoc khang chien",
+"1946"
+],
+"yv": "ngày 19 tháng 12 năm 1946",
+"ye": "19 December 1946",
+"tv": "Ngày Chủ tịch Hồ Chí Minh kêu gọi toàn quốc kháng chiến",
+"te": "Day of the call for national resistance",
+"dv": "Tối ngày 19 tháng 12 năm 1946, cuộc chiến đấu ở Hà Nội bắt đầu. Chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến chống thực dân Pháp.",
+"de": "On the evening of 19 December 1946 fighting began in Hanoi. President Ho Chi Minh issued the call for national resistance against French colonial rule.",
+"ep": "ep24b_khangchien1946"
+},
+{
+"id": "dien_bien_phu",
+"k": "event",
+"vi": "Điện Biên Phủ",
+"en": "Dien Bien Phu",
+"alias": [
+"dien bien phu",
+"1954",
+"7 tháng 5",
+"7/5"
+],
+"yv": "13 tháng 3 - 7 tháng 5 năm 1954",
+"ye": "13 March - 7 May 1954",
+"tv": "Chiến thắng lớn kết thúc kháng chiến chống Pháp",
+"te": "Big victory ending the war against the French",
+"dv": "Quân đội ta mở chiến dịch Điện Biên Phủ từ 13 tháng 3 và kết thúc thắng lợi ngày 7 tháng 5 năm 1954 sau 56 ngày đêm. Thắng lợi này dẫn đến Hiệp định Giơ-ne-vơ về chấm dứt chiến tranh ở Đông Dương.",
+"de": "Our army began the Dien Bien Phu campaign on 13 March and won it on 7 May 1954 after 56 days and nights. The victory led to the Geneva Agreement ending the war in Indochina.",
+"ep": "ep25_dienbienphu1954"
+},
+{
+"id": "vo_nguyen_giap",
+"k": "person",
+"vi": "Võ Nguyên Giáp",
+"en": "Vo Nguyen Giap",
+"alias": [
+"vo nguyen giap",
+"đại tướng"
+],
+"yv": "1911 - 2013",
+"ye": "1911 - 2013",
+"tv": "Đại tướng, chỉ huy chiến dịch Điện Biên Phủ",
+"te": "General who commanded the Dien Bien Phu campaign",
+"dv": "Võ Nguyên Giáp là Đại tướng đầu tiên của Quân đội nhân dân Việt Nam. Ông chỉ huy chiến dịch Điện Biên Phủ năm 1954.",
+"de": "Vo Nguyen Giap was the first full General of the Vietnam People's Army. He commanded the Dien Bien Phu campaign in 1954.",
+"ep": "ep25_dienbienphu1954"
+},
+{
+"id": "dong_khoi",
+"k": "event",
+"vi": "Đồng Khởi",
+"en": "Dong Khoi (Concerted Uprising)",
+"alias": [
+"dong khoi",
+"1960",
+"bến tre",
+"ben tre"
+],
+"yv": "năm 1960",
+"ye": "1960",
+"tv": "Phong trào nổi dậy ở miền Nam, mở đầu ở Bến Tre",
+"te": "Southern uprising movement that began in Ben Tre",
+"dv": "Cuối năm 1959 đến năm 1960, nhân dân miền Nam, mở đầu ở Bến Tre, nổi dậy phá thế kìm kẹp của chính quyền Sài Gòn. Phong trào lan ra nhiều tỉnh.",
+"de": "From late 1959 into 1960, people in the South, starting in Ben Tre, rose up to break the hold of the Saigon government. The movement spread to many provinces.",
+"ep": "ep25b_1954_1973"
+},
+{
+"id": "nguyen_van_troi",
+"k": "person",
+"vi": "Nguyễn Văn Trỗi",
+"en": "Nguyen Van Troi",
+"alias": [
+"nguyen van troi"
+],
+"yv": "1940 - 1964",
+"ye": "1940 - 1964",
+"tv": "Anh hùng bị xử bắn ở Sài Gòn năm 1964",
+"te": "Hero executed in Saigon in 1964",
+"dv": "Nguyễn Văn Trỗi là một thanh niên yêu nước ở Sài Gòn. Anh bị bắt và bị chính quyền Sài Gòn xử bắn tháng 10 năm 1964.",
+"de": "Nguyen Van Troi was a patriotic young man in Saigon. He was captured and shot by the Saigon authorities in October 1964.",
+"ep": ""
+},
+{
+"id": "ba_muoi_thang_tu",
+"k": "event",
+"vi": "30 Tháng 4",
+"en": "30 April",
+"alias": [
+"30/4",
+"30 thang 4",
+"1975",
+"giải phóng",
+"giai phong"
+],
+"yv": "ngày 30 tháng 4 năm 1975",
+"ye": "30 April 1975",
+"tv": "Ngày giải phóng miền Nam, thống nhất đất nước",
+"te": "Day the South was liberated, country reunified",
+"dv": "Ngày 30 tháng 4 năm 1975, quân giải phóng tiến vào Sài Gòn, chiến dịch Hồ Chí Minh kết thúc thắng lợi. Đất nước chấm dứt chiến tranh và đến năm 1976 được thống nhất về mặt nhà nước.",
+"de": "On 30 April 1975 liberation forces entered Saigon and the Ho Chi Minh Campaign ended in victory. The war ended and in 1976 the country was reunified as one state.",
+"ep": "ep26_thongnhat1975"
+},
+{
+"id": "le_duan",
+"k": "person",
+"vi": "Lê Duẩn",
+"en": "Le Duan",
+"alias": [
+"le duan"
+],
+"yv": "1907 - 1986",
+"ye": "1907 - 1986",
+"tv": "Tổng Bí thư của Đảng từ năm 1960 đến năm 1986",
+"te": "Party General Secretary from 1960 to 1986",
+"dv": "Lê Duẩn hoạt động cách mạng từ sớm và bị Pháp giam ở Côn Đảo. Ông giữ chức Tổng Bí thư trong thời kỳ kháng chiến chống Mỹ và những năm đầu sau thống nhất.",
+"de": "Le Duan was in the revolution from early on and was jailed by the French on Con Dao. He was General Secretary through the war against the US and the first years after reunification.",
+"ep": ""
+},
+{
+"id": "pham_van_dong",
+"k": "person",
+"vi": "Phạm Văn Đồng",
+"en": "Pham Van Dong",
+"alias": [
+"pham van dong"
+],
+"yv": "1906 - 2000",
+"ye": "1906 - 2000",
+"tv": "Thủ tướng trong nhiều năm",
+"te": "Prime Minister for many years",
+"dv": "Phạm Văn Đồng là cộng sự gần gũi của Chủ tịch Hồ Chí Minh. Ông làm Thủ tướng từ năm 1955 đến năm 1987.",
+"de": "Pham Van Dong was a close colleague of President Ho Chi Minh. He served as Prime Minister from 1955 to 1987.",
+"ep": ""
+},
+{
+"id": "thang_long",
+"k": "place",
+"vi": "Thăng Long",
+"en": "Thang Long",
+"alias": [
+"thang long",
+"hà nội",
+"ha noi",
+"1010"
+],
+"yv": "từ năm 1010",
+"ye": "from 1010",
+"tv": "Kinh đô của nhiều triều đại, nay là Hà Nội",
+"te": "Capital of many dynasties, today's Hanoi",
+"dv": "Năm 1010 vua Lý Thái Tổ dời đô về Đại La và đổi tên là Thăng Long, nghĩa là rồng bay lên. Đây là kinh đô của nhiều triều đại, nay là Hà Nội.",
+"de": "In 1010 King Ly Thai To moved the capital to Dai La and renamed it Thang Long, meaning 'rising dragon'. It was the capital of many dynasties and is today's Hanoi.",
+"ep": "ep14_lythaito1010"
+},
+{
+"id": "hoa_lu",
+"k": "place",
+"vi": "Hoa Lư",
+"en": "Hoa Lu",
+"alias": [
+"hoa lu",
+"ninh bình"
+],
+"yv": "thế kỷ 10",
+"ye": "10th century",
+"tv": "Kinh đô thời Đinh và Tiền Lê",
+"te": "Capital under the Dinh and Early Le",
+"dv": "Hoa Lư (Ninh Bình) là kinh đô của nhà Đinh và nhà Tiền Lê, với địa thế núi non che chở. Năm 1010 vua Lý dời đô ra Thăng Long.",
+"de": "Hoa Lu (Ninh Binh) was the capital of the Dinh and Early Le, sheltered by mountains. In 1010 the Ly king moved the capital to Thang Long.",
+"ep": "ep12_dinhbolinh"
+},
+{
+"id": "co_loa",
+"k": "place",
+"vi": "Cổ Loa",
+"en": "Co Loa",
+"alias": [
+"co loa"
+],
+"yv": "thế kỷ 3 TCN và 939",
+"ye": "3rd century BCE and 939",
+"tv": "Thành cổ xoáy ốc gắn với An Dương Vương",
+"te": "Spiral ancient citadel linked to An Duong Vuong",
+"dv": "Cổ Loa (nay thuộc Hà Nội) là thành cổ có nhiều vòng thành, gắn với An Dương Vương và nước Âu Lạc. Năm 939 Ngô Quyền cũng đóng đô ở đây.",
+"de": "Co Loa (now in Hanoi) is an ancient citadel with several ramparts, linked to An Duong Vuong and Au Lac. Ngo Quyen also set his capital here in 939.",
+"ep": "ep02_aduongvuong"
+},
+{
+"id": "bach_dang",
+"k": "event",
+"vi": "Bạch Đằng",
+"en": "Bach Dang",
+"alias": [
+"bach dang",
+"938",
+"1288",
+"981"
+],
+"yv": "938 và 1288",
+"ye": "938 and 1288",
+"tv": "Con sông của hai trận thủy chiến lớn",
+"te": "River of two great naval battles",
+"dv": "Sông Bạch Đằng là nơi Ngô Quyền đánh thắng quân Nam Hán năm 938 và nơi quân nhà Trần đánh tan thuyền chiến quân Nguyên năm 1288. Cả hai lần, quân ta đều dùng cọc ngầm và thủy triều.",
+"de": "The Bach Dang river is where Ngo Quyen beat the Southern Han in 938 and where the Tran army destroyed the Yuan fleet in 1288. Both times our side used hidden stakes and the tide.",
+"ep": "ep11_bachdang938"
+},
+{
+"id": "van_mieu",
+"k": "place",
+"vi": "Văn Miếu - Quốc Tử Giám",
+"en": "Temple of Literature - National Academy",
+"alias": [
+"van mieu",
+"quoc tu giam",
+"quốc tử giám"
+],
+"yv": "lập năm 1070 và 1076",
+"ye": "founded 1070 and 1076",
+"tv": "Trường đại học đầu tiên của nước ta",
+"te": "Our country's first university",
+"dv": "Văn Miếu được lập năm 1070 để thờ Khổng Tử, và Quốc Tử Giám lập năm 1076 để dạy học. Về sau nơi đây là trường học cho con em quan lại và người giỏi.",
+"de": "The Temple of Literature was founded in 1070 to honor Confucius, and the National Academy in 1076 for teaching. Later it became a school for the sons of officials and talented students.",
+"ep": ""
+}
+]
+}

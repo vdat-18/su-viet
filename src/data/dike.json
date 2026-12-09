@@ -1,0 +1,1281 @@
+{
+ "note": "AI draft, needs expert/teacher review. Game numbers are not historical figures.",
+ "levels": [
+  {
+   "id": "l01",
+   "name": {
+    "vi": "Bờ sông đầu tiên",
+    "en": "The first bank"
+   },
+   "kind": [
+    "~.FVFF",
+    "~.FFFF",
+    "~.FVFF",
+    "~.FFFF"
+   ],
+   "elev": [
+    "011111",
+    "011111",
+    "011111",
+    "011111"
+   ],
+   "flood": [
+    1,
+    2,
+    2
+   ],
+   "labour": 2,
+   "mat": 2,
+   "stock0": 0,
+   "canal_ok": false,
+   "spill_ok": false,
+   "evac_ok": false,
+   "stars": [
+    8,
+    14,
+    20
+   ],
+   "hint": {
+    "vi": "Chạm vào ô đất sát sông để đắp đê cao thêm một thước. Nước dâng 2 thước sẽ tràn qua đất cao 1 thước. Hãy đắp kín hàng đất sát sông trước khi nước lên. Số trên ô là độ cao.",
+    "en": "Tap a cell beside the river to raise its dike by one thuoc. A flood of 2 thuoc overtops ground 1 thuoc high. Close the row beside the river before the water rises. The number on a cell is its height."
+   },
+   "plan": [
+    [
+     [
+      "dike",
+      1,
+      0
+     ],
+     [
+      "dike",
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      "dike",
+      1,
+      2
+     ],
+     [
+      "dike",
+      1,
+      3
+     ]
+    ],
+    []
+   ]
+  },
+  {
+   "id": "l02",
+   "name": {
+    "vi": "Làng sát bờ sông",
+    "en": "A village on the bank"
+   },
+   "kind": [
+    "~..FFVF",
+    "~..FFFF",
+    "~V.FFFF",
+    "~..FFVF",
+    "~..FFFF"
+   ],
+   "elev": [
+    "0122222",
+    "0122222",
+    "0122222",
+    "0122222",
+    "0122222"
+   ],
+   "flood": [
+    1,
+    2,
+    3,
+    3
+   ],
+   "labour": 2,
+   "mat": 2,
+   "stock0": 1,
+   "canal_ok": false,
+   "spill_ok": false,
+   "evac_ok": true,
+   "stars": [
+    11,
+    19,
+    25
+   ],
+   "hint": {
+    "vi": "Làng sát bờ sông thấp quá, không đắp đê quanh được. Hãy sơ tán dân làng (1 dân phu) trước khi nước lên 2 thước, rồi đắp tường đê ở hàng đất phía sau.",
+    "en": "The village on the bank is too low to wall in. Evacuate its people (1 labourer) before the water reaches 2 thuoc, then build a wall on the row of land behind it."
+   },
+   "plan": [
+    [
+     [
+      "evac",
+      1,
+      2
+     ],
+     [
+      "dike",
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      "dike",
+      2,
+      1
+     ],
+     [
+      "dike",
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      "dike",
+      2,
+      3
+     ],
+     [
+      "dike",
+      2,
+      4
+     ]
+    ],
+    []
+   ]
+  },
+  {
+   "id": "l03",
+   "name": {
+    "vi": "Thiếu đất đắp",
+    "en": "Short of earth"
+   },
+   "kind": [
+    "~.VFFFF",
+    "~..FFFF",
+    "~.VFFFF",
+    "~..FFFF",
+    "~.VFFFF"
+   ],
+   "elev": [
+    "0123333",
+    "0123333",
+    "0123333",
+    "0123333",
+    "0123333"
+   ],
+   "flood": [
+    2,
+    2,
+    3,
+    3
+   ],
+   "labour": 3,
+   "mat": 1,
+   "stock0": 1,
+   "canal_ok": false,
+   "spill_ok": false,
+   "evac_ok": true,
+   "stars": [
+    12,
+    23,
+    25
+   ],
+   "hint": {
+    "vi": "Đất đắp đê rất ít, không bảo vệ nổi cả ba làng. Hãy bao đê quanh một làng và cho hai làng kia sơ tán.",
+    "en": "Earth for dikes is scarce: you cannot save all three villages. Ring one village with dikes and evacuate the other two."
+   },
+   "plan": [
+    [
+     [
+      "dike",
+      1,
+      0
+     ],
+     [
+      "dike",
+      1,
+      0
+     ],
+     [
+      "evac",
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      "dike",
+      2,
+      1
+     ],
+     [
+      "evac",
+      2,
+      4
+     ]
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "l04",
+   "name": {
+    "vi": "Khơi kênh tiêu nước",
+    "en": "Dig a drainage canal"
+   },
+   "kind": [
+    "~.FFFFFF",
+    "~.FFVFFF",
+    "~.FFFFFF",
+    "~.FFFFVF"
+   ],
+   "elev": [
+    "01222222",
+    "01222222",
+    "01222222",
+    "01222222"
+   ],
+   "flood": [
+    1,
+    2,
+    3,
+    3,
+    3
+   ],
+   "labour": 4,
+   "mat": 0,
+   "stock0": 0,
+   "canal_ok": true,
+   "spill_ok": false,
+   "evac_ok": true,
+   "stars": [
+    11,
+    20,
+    28
+   ],
+   "hint": {
+    "vi": "Hết vật liệu đắp đê, nhưng còn sức người. Kênh tiêu (2 dân phu) hút nước tràn vào và chặn không cho nước lan xa hơn. Khơi một hàng kênh sát sông.",
+    "en": "No earth left for dikes, but you have labour. A drainage canal (2 labourers) swallows the water that enters it and stops it spreading. Dig a row of canals beside the river."
+   },
+   "plan": [
+    [
+     [
+      "canal",
+      1,
+      0
+     ],
+     [
+      "canal",
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      "canal",
+      1,
+      2
+     ],
+     [
+      "canal",
+      1,
+      3
+     ]
+    ],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "l05",
+   "name": {
+    "vi": "Kênh và đê cùng làm",
+    "en": "Canal and dike together"
+   },
+   "kind": [
+    "~..FFFFF",
+    "~..FVFFF",
+    "~..FFFVF",
+    "~..FVFFF",
+    "~..FFFFF"
+   ],
+   "elev": [
+    "03222222",
+    "01222222",
+    "03222232",
+    "01222222",
+    "03222222"
+   ],
+   "flood": [
+    1,
+    2,
+    3,
+    4,
+    4
+   ],
+   "labour": 2,
+   "mat": 1,
+   "stock0": 1,
+   "canal_ok": true,
+   "spill_ok": false,
+   "evac_ok": true,
+   "stars": [
+    12,
+    22,
+    31
+   ],
+   "hint": {
+    "vi": "Dùng cả hai: chỗ đất thấp thì khơi kênh, chỗ đất đã cao thì đắp thêm cho đủ nước dâng 4 thước. Đê cao 3 mà nước dâng 4 vẫn tràn.",
+    "en": "Use both: dig canals on low ground, raise dikes where the ground is already high. A dike of height 3 still overtops at a flood of 4."
+   },
+   "plan": [
+    [
+     [
+      "canal",
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      "canal",
+      1,
+      3
+     ]
+    ],
+    [
+     [
+      "dike",
+      1,
+      0
+     ],
+     [
+      "dike",
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      "dike",
+      1,
+      4
+     ]
+    ],
+    []
+   ]
+  },
+  {
+   "id": "l06",
+   "name": {
+    "vi": "Cửa xả lũ",
+    "en": "The spillway"
+   },
+   "kind": [
+    "~..FFFFF",
+    "~.VFFFFF",
+    "~..FFVFF",
+    "~.VFFFFF",
+    "~..FFFFF"
+   ],
+   "elev": [
+    "02233333",
+    "02233333",
+    "02233333",
+    "02233333",
+    "02233333"
+   ],
+   "flood": [
+    3,
+    3,
+    3,
+    4
+   ],
+   "labour": 4,
+   "mat": 1,
+   "stock0": 2,
+   "canal_ok": true,
+   "spill_ok": true,
+   "evac_ok": true,
+   "stars": [
+    13,
+    23,
+    33
+   ],
+   "hint": {
+    "vi": "Ngay lượt đầu nước đã dâng 3 thước, cao hơn bờ. Cửa xả lũ (3 dân phu, 2 vật liệu, mỗi màn một lần) đặt trên đất sát sông: nó giảm mọi đợt nước đi 1 thước và hút nước như kênh. Hãy xây nó trước tiên.",
+    "en": "In the very first turn the water is 3 thuoc, higher than the bank. The spillway (3 labourers, 2 material, once per level) goes on land beside the river: it lowers every flood by 1 thuoc and swallows water like a canal. Build it first."
+   },
+   "plan": [
+    [
+     [
+      "spill",
+      1,
+      0
+     ],
+     [
+      "dike",
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      "dike",
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      "dike",
+      1,
+      3
+     ]
+    ],
+    [
+     [
+      "dike",
+      1,
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "l07",
+   "name": {
+    "vi": "Khúc sông uốn",
+    "en": "The river bend"
+   },
+   "kind": [
+    "~~~~.FFF",
+    "~...FVFF",
+    "~.FFFFFF",
+    "~.FVFFFF",
+    "~.FFFFVF",
+    "~.FFFFFF"
+   ],
+   "elev": [
+    "00002222",
+    "02223322",
+    "02222222",
+    "02223222",
+    "02222232",
+    "02222222"
+   ],
+   "flood": [
+    2,
+    2,
+    3,
+    3,
+    4
+   ],
+   "labour": 4,
+   "mat": 2,
+   "stock0": 2,
+   "canal_ok": true,
+   "spill_ok": true,
+   "evac_ok": true,
+   "stars": [
+    15,
+    26,
+    37
+   ],
+   "hint": {
+    "vi": "Sông ôm lấy đồng từ hai phía, tường đê phải rẽ góc. Kênh không cần vật liệu, đê thì cần.",
+    "en": "The river wraps round the fields from two sides, so the wall must turn a corner. Canals need no material, dikes do."
+   },
+   "plan": [
+    [
+     [
+      "canal",
+      4,
+      0
+     ],
+     [
+      "canal",
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      "canal",
+      2,
+      1
+     ],
+     [
+      "canal",
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      "dike",
+      1,
+      2
+     ],
+     [
+      "dike",
+      1,
+      3
+     ],
+     [
+      "dike",
+      1,
+      4
+     ],
+     [
+      "dike",
+      1,
+      5
+     ]
+    ],
+    [
+     [
+      "dike",
+      1,
+      2
+     ],
+     [
+      "dike",
+      1,
+      3
+     ],
+     [
+      "dike",
+      1,
+      4
+     ],
+     [
+      "dike",
+      1,
+      5
+     ]
+    ],
+    []
+   ]
+  },
+  {
+   "id": "l08",
+   "name": {
+    "vi": "Hai làng sát sông",
+    "en": "Two villages on the bank"
+   },
+   "kind": [
+    "~..FFFFF",
+    "~..FFVFF",
+    "~V.FFFFF",
+    "~..FFFVF",
+    "~V.FFFFF",
+    "~..FFFVF"
+   ],
+   "elev": [
+    "01222222",
+    "01222322",
+    "01222222",
+    "01222232",
+    "01222222",
+    "01222232"
+   ],
+   "flood": [
+    2,
+    3,
+    3,
+    4
+   ],
+   "labour": 6,
+   "mat": 2,
+   "stock0": 2,
+   "canal_ok": true,
+   "spill_ok": true,
+   "evac_ok": true,
+   "stars": [
+    17,
+    29,
+    38
+   ],
+   "hint": {
+    "vi": "Hai làng sát sông không giữ nổi: sơ tán sớm, lượt đầu nước đã dâng 2 thước. Rồi lo tường đê phía sau, nơi nước sẽ dâng tới 4 thước.",
+    "en": "Two villages on the bank cannot be held: evacuate early, the water is already 2 thuoc in the first turn. Then build the wall behind them, where the water will reach 4 thuoc."
+   },
+   "plan": [
+    [
+     [
+      "evac",
+      1,
+      2
+     ],
+     [
+      "evac",
+      1,
+      4
+     ],
+     [
+      "canal",
+      2,
+      0
+     ],
+     [
+      "canal",
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      "canal",
+      2,
+      4
+     ],
+     [
+      "dike",
+      2,
+      1
+     ],
+     [
+      "dike",
+      2,
+      3
+     ],
+     [
+      "dike",
+      2,
+      5
+     ],
+     [
+      "dike",
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      "dike",
+      2,
+      3
+     ],
+     [
+      "dike",
+      2,
+      5
+     ]
+    ],
+    []
+   ]
+  },
+  {
+   "id": "l09",
+   "name": {
+    "vi": "Lũ lớn cuối mùa",
+    "en": "The big late flood"
+   },
+   "kind": [
+    "~..FFFFF",
+    "~..VFFFF",
+    "~..FFFFF",
+    "~..FFFVF",
+    "~..FFFFF",
+    "~..VFFFF",
+    "~..FFFVF"
+   ],
+   "elev": [
+    "01222222",
+    "01222222",
+    "01222222",
+    "01222232",
+    "01222222",
+    "01222222",
+    "01222232"
+   ],
+   "flood": [
+    2,
+    2,
+    2,
+    3,
+    5
+   ],
+   "labour": 4,
+   "mat": 0,
+   "stock0": 0,
+   "canal_ok": true,
+   "spill_ok": false,
+   "evac_ok": true,
+   "stars": [
+    17,
+    30,
+    43
+   ],
+   "hint": {
+    "vi": "Dự báo cho thấy đợt lũ cuối rất lớn, đến 5 thước. Không có vật liệu, chỉ có kênh: hãy tính sao cho khơi đủ kênh trước lượt nước lên 3 thước.",
+    "en": "The forecast shows a very big last flood, 5 thuoc. There is no material, only canals: work out how to dig enough before the turn when the water reaches 3 thuoc."
+   },
+   "plan": [
+    [
+     [
+      "canal",
+      1,
+      0
+     ],
+     [
+      "canal",
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      "canal",
+      1,
+      2
+     ],
+     [
+      "canal",
+      1,
+      3
+     ]
+    ],
+    [
+     [
+      "canal",
+      1,
+      4
+     ],
+     [
+      "canal",
+      1,
+      5
+     ]
+    ],
+    [
+     [
+      "canal",
+      1,
+      6
+     ]
+    ],
+    []
+   ]
+  },
+  {
+   "id": "l10",
+   "name": {
+    "vi": "Lũ đến sớm",
+    "en": "The early flood"
+   },
+   "kind": [
+    "~...FFFFF",
+    "~...VFFFF",
+    "~...FFFVF",
+    "~...FFFFF",
+    "~...VFFFF",
+    "~...FFVFF"
+   ],
+   "elev": [
+    "022333333",
+    "022333333",
+    "022333333",
+    "022333333",
+    "022333333",
+    "022333333"
+   ],
+   "flood": [
+    3,
+    3,
+    4,
+    4,
+    5,
+    5
+   ],
+   "labour": 4,
+   "mat": 2,
+   "stock0": 3,
+   "canal_ok": true,
+   "spill_ok": true,
+   "evac_ok": true,
+   "stars": [
+    15,
+    27,
+    38
+   ],
+   "hint": {
+    "vi": "Lượt đầu nước đã dâng 3 thước, cao hơn bờ sông. Chỉ có cửa xả lũ mới kịp giảm nước ngay: hãy xây nó trước tiên.",
+    "en": "In the first turn the water is already 3 thuoc, higher than the bank. Only the spillway can lower it in time: build it first."
+   },
+   "plan": [
+    [
+     [
+      "spill",
+      1,
+      0
+     ],
+     [
+      "dike",
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      "dike",
+      1,
+      2
+     ],
+     [
+      "dike",
+      1,
+      3
+     ],
+     [
+      "dike",
+      1,
+      4
+     ],
+     [
+      "dike",
+      1,
+      5
+     ]
+    ],
+    [
+     [
+      "dike",
+      1,
+      1
+     ],
+     [
+      "dike",
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      "dike",
+      1,
+      3
+     ],
+     [
+      "dike",
+      1,
+      4
+     ]
+    ],
+    [
+     [
+      "dike",
+      1,
+      5
+     ]
+    ],
+    []
+   ]
+  },
+  {
+   "id": "l11",
+   "name": {
+    "vi": "Nước dâng từng đợt",
+    "en": "Waves of rising water"
+   },
+   "kind": [
+    "~...FFFFF",
+    "~...VFFFF",
+    "~V..FFFFF",
+    "~...FFFVF",
+    "~...FVFFF",
+    "~V..FFFFF",
+    "~...FFVFF"
+   ],
+   "elev": [
+    "012333333",
+    "012333333",
+    "012333333",
+    "012333333",
+    "012333333",
+    "012333333",
+    "012333333"
+   ],
+   "flood": [
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5
+   ],
+   "labour": 4,
+   "mat": 2,
+   "stock0": 2,
+   "canal_ok": true,
+   "spill_ok": true,
+   "evac_ok": true,
+   "stars": [
+    20,
+    34,
+    45
+   ],
+   "hint": {
+    "vi": "Hai làng sát sông, nước lên từng đợt. Hãy dùng đủ cách: sơ tán, cửa xả lũ, kênh và đê.",
+    "en": "Two villages on the bank and the water rising in waves. Use every tool: evacuation, spillway, canals and dikes."
+   },
+   "plan": [
+    [
+     [
+      "spill",
+      1,
+      0
+     ],
+     [
+      "evac",
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      "evac",
+      1,
+      5
+     ],
+     [
+      "canal",
+      2,
+      0
+     ],
+     [
+      "dike",
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      "canal",
+      2,
+      3
+     ],
+     [
+      "canal",
+      2,
+      6
+     ]
+    ],
+    [
+     [
+      "dike",
+      2,
+      2
+     ],
+     [
+      "dike",
+      2,
+      4
+     ],
+     [
+      "dike",
+      2,
+      5
+     ],
+     [
+      "dike",
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      "dike",
+      2,
+      2
+     ],
+     [
+      "dike",
+      2,
+      4
+     ],
+     [
+      "dike",
+      2,
+      5
+     ]
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "l12",
+   "name": {
+    "vi": "Mùa lũ lớn nhất",
+    "en": "The greatest flood season"
+   },
+   "kind": [
+    "~~~~.FFFF",
+    "~...FFVFF",
+    "~.FFFFFFF",
+    "~.FFVFFFF",
+    "~.FFFFFFV",
+    "~.FVFFFFF",
+    "~.FFFFFFF"
+   ],
+   "elev": [
+    "000022333",
+    "022233333",
+    "022233333",
+    "022233333",
+    "022233333",
+    "022333333",
+    "022233333"
+   ],
+   "flood": [
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6
+   ],
+   "labour": 5,
+   "mat": 2,
+   "stock0": 4,
+   "canal_ok": true,
+   "spill_ok": true,
+   "evac_ok": true,
+   "stars": [
+    21,
+    36,
+    52
+   ],
+   "hint": {
+    "vi": "Thử thách cuối: bảy lượt, nước dâng tới 6 thước. Dùng mọi điều bạn đã học.",
+    "en": "The final test: seven turns, water up to 6 thuoc. Use everything you have learned."
+   },
+   "plan": [
+    [
+     [
+      "spill",
+      1,
+      4
+     ],
+     [
+      "canal",
+      4,
+      0
+     ]
+    ],
+    [
+     [
+      "canal",
+      3,
+      1
+     ],
+     [
+      "canal",
+      2,
+      1
+     ],
+     [
+      "dike",
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      "canal",
+      1,
+      1
+     ],
+     [
+      "dike",
+      1,
+      3
+     ],
+     [
+      "dike",
+      1,
+      5
+     ],
+     [
+      "dike",
+      1,
+      6
+     ]
+    ],
+    [
+     [
+      "dike",
+      1,
+      2
+     ],
+     [
+      "dike",
+      1,
+      3
+     ],
+     [
+      "dike",
+      1,
+      5
+     ],
+     [
+      "dike",
+      1,
+      6
+     ],
+     [
+      "dike",
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      "dike",
+      1,
+      3
+     ],
+     [
+      "dike",
+      1,
+      5
+     ],
+     [
+      "dike",
+      1,
+      6
+     ]
+    ],
+    [],
+    []
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "f01",
+   "label": "legend",
+   "vi": "Truyền thuyết Sơn Tinh – Thủy Tinh kể về cuộc đua giữa thần núi và thần nước, mỗi năm nước lại dâng cao. Người xưa kể chuyện này để nói về nỗi lo lũ lụt và ước muốn chế ngự nước. Đây là truyền thuyết, không phải sử liệu có năm tháng.",
+   "en": "The legend of Son Tinh and Thuy Tinh tells of a contest between the mountain spirit and the water spirit, with the water rising every year. People told it to express their fear of floods and their wish to master the water. It is a legend, not a dated historical record.",
+   "sources": [
+    "baophapluat.vn - Lich su 2000 nam he thong de tri thuy song Hong"
+   ]
+  },
+  {
+   "id": "f02",
+   "label": "true",
+   "vi": "Châu thổ sông Hồng là vùng trồng lúa nước đông dân. Mùa lũ nước sông dâng cao hơn ruộng và làng, nên đê là công trình sống còn để giữ ruộng, giữ nhà.",
+   "en": "The Red River delta is a crowded rice-growing region. In the flood season the river rises above the fields and villages, so dikes are vital to protect fields and homes.",
+   "sources": [
+    "baophapluat.vn - Lich su 2000 nam he thong de tri thuy song Hong",
+    "znews.vn - Kinh nghiem phong chong bao lut hang nghin nam cua cha ong ta"
+   ]
+  },
+  {
+   "id": "f03",
+   "label": "true",
+   "vi": "Sử cũ ghi năm Mậu Tý (1108), thời vua Lý Nhân Tông, triều đình cho đắp đê Cơ Xá để bảo vệ kinh thành Thăng Long khỏi lụt. Nhiều tài liệu coi đây là lần đắp đê đầu tiên được ghi chép, nhưng có nguồn cho rằng trước đó đã có đê (xem thẻ sau).",
+   "en": "The old chronicles record that in the year Mau Ty (1108), under King Ly Nhan Tong, the court had the Co Xa dike built to protect the capital Thang Long from flooding. Many sources call it the first dike building on record, but some say dikes already existed earlier (see a later card).",
+   "sources": [
+    "baophapluat.vn - Lich su 2000 nam he thong de tri thuy song Hong",
+    "znews.vn - Kinh nghiem phong chong bao lut hang nghin nam cua cha ong ta (cites Dai Viet su ky tien bien)"
+   ]
+  },
+  {
+   "id": "f04",
+   "label": "true",
+   "vi": "Năm Mậu Thân (1248), thời vua Trần Thái Tông, triều đình sai quan các lộ đắp đê hai bên bờ sông Hồng từ đầu nguồn ra tới biển. Đây gọi là đê Quai Vạc.",
+   "en": "In the year Mau Than (1248), under King Tran Thai Tong, the court ordered officials of the provinces to build dikes along both banks of the Red River from the upper reaches to the sea. This is called the Quai Vac dike.",
+   "sources": [
+    "baophapluat.vn - Lich su 2000 nam he thong de tri thuy song Hong",
+    "znews.vn - Kinh nghiem phong chong bao lut hang nghin nam cua cha ong ta"
+   ]
+  },
+  {
+   "id": "f05",
+   "label": "disputed",
+   "vi": "Nhà Trần đặt hai quan chuyên lo đê điều, gọi là Hà đê chánh sứ và Hà đê phó sứ. Một nguồn gắn việc này với năm 1248 cùng đê Quai Vạc, nguồn khác chỉ ghi chung là thời Trần Thái Tông, nên năm chính xác còn cần kiểm tra.",
+   "en": "The Tran court appointed two officials in charge of dikes, the chief and the deputy Ha de su. One source ties this to 1248 together with the Quai Vac dike, another only says it was under Tran Thai Tong, so the exact year still needs checking.",
+   "sources": [
+    "baophapluat.vn - Lich su 2000 nam he thong de tri thuy song Hong",
+    "znews.vn - Kinh nghiem phong chong bao lut hang nghin nam cua cha ong ta"
+   ]
+  },
+  {
+   "id": "f06",
+   "label": "game",
+   "vi": "Đắp đê cần rất nhiều sức người. Trong trò chơi, mỗi lượt bạn chỉ có một số dân phu nhất định, nên phải chọn việc nào làm trước. Con số dân phu và vật liệu trong trò chơi là con số của trò chơi, không phải số liệu lịch sử.",
+   "en": "Building dikes took a great deal of human labour. In the game you have a limited number of labourers each turn, so you must choose what to do first. The numbers of labourers and material in the game are game numbers, not historical figures.",
+   "sources": [
+    "Game design note"
+   ]
+  },
+  {
+   "id": "f07",
+   "label": "true",
+   "vi": "Thời Lê sơ (1428-1527), nhà nước cho đắp những con đê lớn hơn và gia cố nhiều đoạn đê cũ trên sông Hồng bằng đá.",
+   "en": "In the early Le period (1428-1527) the state built larger dikes and reinforced many old dikes on the Red River with stone.",
+   "sources": [
+    "baophapluat.vn - Lich su 2000 nam he thong de tri thuy song Hong",
+    "znews.vn - Kinh nghiem phong chong bao lut hang nghin nam cua cha ong ta"
+   ]
+  },
+  {
+   "id": "f08",
+   "label": "disputed",
+   "vi": "Triều Lê lại đặt chức quan Hà đê để lo đê điều, song song với quan lo nông nghiệp (khuyến nông). Các nguồn không thống nhất vua nào đặt: có nguồn nói Lê Thánh Tông (1460-1497), có nguồn nói Lê Nhân Tông (năm 1449).",
+   "en": "The Le court again created a Ha de post to look after dikes, alongside an official for agriculture. Sources disagree on which king did so: some say Le Thanh Tong (1460-1497), some say Le Nhan Tong (in 1449).",
+   "sources": [
+    "baophapluat.vn - Lich su 2000 nam he thong de tri thuy song Hong",
+    "znews.vn - Kinh nghiem phong chong bao lut hang nghin nam cua cha ong ta"
+   ]
+  },
+  {
+   "id": "f09",
+   "label": "game",
+   "vi": "Kênh tiêu và cửa xả lũ trong trò chơi là mô hình đơn giản hoá cho ý tưởng chia bớt nước. Chúng không mô phỏng chính xác công trình thật nào.",
+   "en": "The drainage canals and the spillway in the game are simplified models of the idea of diverting water. They do not simulate any real structure exactly.",
+   "sources": [
+    "Game design note"
+   ]
+  },
+  {
+   "id": "f10",
+   "label": "disputed",
+   "vi": "Có tài liệu cho rằng đê Cơ Xá năm 1108 không phải con đê đầu tiên, vì trước đó đã có đê. Các nguồn chưa thống nhất, nên cách nói \"đê đầu tiên\" cần dùng thận trọng.",
+   "en": "Some sources say the Co Xa dike of 1108 was not the very first, because dikes already existed before it. Sources do not agree, so the phrase \"the first dike\" should be used carefully.",
+   "sources": [
+    "Search result summary comparing Vietnamese popular articles; primary text not checked"
+   ]
+  },
+  {
+   "id": "f11",
+   "label": "game",
+   "vi": "Trong trò chơi, bạn biết trước mực nước mỗi lượt. Ngoài đời, người xưa không có dự báo chính xác như vậy; trò chơi chỉ làm thế để bạn tập lập kế hoạch.",
+   "en": "In the game you know each turn's water level in advance. In real life people of the past had no such exact forecast; the game does this only so you can practise planning.",
+   "sources": [
+    "Game design note"
+   ]
+  },
+  {
+   "id": "f12",
+   "label": "game",
+   "vi": "Bạn đã giữ làng qua mười hai mùa lũ. Mọi thẻ sử liệu ở đây là bản nháp do AI soạn, cần giáo viên và chuyên gia kiểm tra lại với sử sách gốc.",
+   "en": "You protected the villages through twelve flood seasons. Every history card here is an AI draft and needs a teacher or expert to check it against the original chronicles.",
+   "sources": [
+    "docs/research/dike.md"
+   ]
+  }
+ ]
+}

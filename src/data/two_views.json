@@ -1,0 +1,615 @@
+{
+ "note": "AI draft, needs teacher / historian review. Every account is a short paraphrase (no modern copyrighted text). year = approximate year the text was written (negative = BC, 0 = cannot be dated); event = year of the event the account describes. label: true | disputed | legend. See docs/research/two_views.md for sources and what could not be verified.",
+ "primer": {
+  "cards": [
+   {
+    "title": {"vi": "Nguồn gốc và nguồn thứ cấp", "en": "Primary and secondary sources"},
+    "body": {"vi": "Nguồn gốc (sơ cấp) do người trong cuộc hoặc người sống cùng thời tạo ra: thư từ, chiếu chỉ, bia đá, đồ vật khảo cổ. Nguồn thứ cấp được viết về sau, dựa vào sách và lời kể khác, ví dụ sử sách đời sau hay sách giáo khoa.", "en": "A primary source was made by someone involved or living at the time: a letter, an edict, a stone stele, an object dug up by archaeologists. A secondary source is written later, from other books and stories, such as a later chronicle or a textbook."}
+   },
+   {
+    "title": {"vi": "Cùng thời hay muộn hơn?", "en": "Close in time, or much later?"},
+    "body": {"vi": "Sách viết càng gần sự kiện thì thường càng có cơ sở, nhưng chưa chắc đúng. Sách viết rất muộn có thể đã mất tài liệu cũ, hoặc thêm truyền thuyết cho câu chuyện thêm hay. Hãy hỏi: tác giả viết cách sự kiện bao nhiêu năm?", "en": "A book written closer to the event usually has a better base, but it is not automatically right. A book written much later may have lost the old records, or added legends to make a better story. Ask: how many years after the event did the author write?"}
+   },
+   {
+    "title": {"vi": "Ai viết, và viết cho ai?", "en": "Who wrote it, and for whom?"},
+    "body": {"vi": "Không tác giả nào hoàn toàn trung lập. Sử quan của một triều đình thường ca ngợi triều đình mình. Sử Trung Hoa viết từ góc nhìn của triều đình Trung Hoa, sử Việt viết từ góc nhìn của triều đình Việt. Đọc cả hai bên giúp ta thấy đủ hơn.", "en": "No author is completely neutral. A court historian tends to praise his own court. Chinese histories were written from the view of the Chinese court, Vietnamese chronicles from the view of the Vietnamese court. Reading both sides helps us see more."}
+   },
+   {
+    "title": {"vi": "Bằng chứng cho phép kết luận đến đâu?", "en": "How far does the evidence go?"},
+    "body": {"vi": "Hai cuốn sách nói giống nhau nhưng cuốn sau chép cuốn trước thì chỉ tính là một chứng cứ. Một đồ vật khảo cổ cho biết nó có thật, chứ chưa chắc cho biết tên người đã dùng nó. Khi chưa chắc, nhà sử học nói rõ: chưa kết luận được.", "en": "Two books that say the same thing, where the second copied the first, count as only one witness. An object from the ground shows that it existed, but not always the name of the person who used it. When unsure, a historian says plainly: we cannot conclude yet."}
+   }
+  ],
+  "quiz": [
+   {
+    "q": {"vi": "Một bức thư do một vị tướng viết ngay trong lúc đang đánh trận là loại nguồn nào?", "en": "A letter written by a general during the battle itself is what kind of source?"},
+    "right": {"vi": "Nguồn gốc (sơ cấp)", "en": "A primary source"},
+    "wrong": [{"vi": "Nguồn thứ cấp", "en": "A secondary source"}, {"vi": "Truyền thuyết", "en": "A legend"}],
+    "why": {"vi": "Người trong cuộc viết ngay lúc đó nên là nguồn gốc. Nó vẫn có thể thiên vị, nhưng nó rất quý.", "en": "The writer was involved and wrote at the time, so it is primary. It can still be biased, but it is very valuable."}
+   },
+   {
+    "q": {"vi": "Một bộ sử viết 500 năm sau sự kiện, chủ yếu chép lại sách cũ, thường là loại nguồn nào?", "en": "A history written 500 years after an event, mostly copying older books, is usually what kind of source?"},
+    "right": {"vi": "Nguồn thứ cấp", "en": "A secondary source"},
+    "wrong": [{"vi": "Nguồn gốc (sơ cấp)", "en": "A primary source"}, {"vi": "Nguồn cùng thời", "en": "A contemporary source"}],
+    "why": {"vi": "Tác giả không chứng kiến, chỉ dựa vào tài liệu của người khác, nên đây là nguồn thứ cấp.", "en": "The author did not witness it and relied on other people's material, so it is secondary."}
+   },
+   {
+    "q": {"vi": "Hai cuốn sách kể giống hệt nhau, nhưng cuốn thứ hai chép từ cuốn thứ nhất. Ta có mấy chứng cứ độc lập?", "en": "Two books tell exactly the same story, but the second copied the first. How many independent witnesses do we have?"},
+    "right": {"vi": "Một", "en": "One"},
+    "wrong": [{"vi": "Hai", "en": "Two"}, {"vi": "Không có cái nào", "en": "None"}],
+    "why": {"vi": "Chép lại không thêm chứng cứ mới. Muốn có hai chứng cứ, hai tác giả phải biết chuyện độc lập với nhau.", "en": "Copying adds no new evidence. To have two witnesses, two authors must have learned of it independently."}
+   },
+   {
+    "q": {"vi": "Một bộ sử của triều đình viết về chiến thắng của chính vua mình. Câu hỏi nào nên đặt ra?", "en": "A court chronicle tells of its own king's victory. Which question should you ask?"},
+    "right": {"vi": "Tác giả muốn người đọc tin điều gì?", "en": "What does the author want readers to believe?"},
+    "wrong": [{"vi": "Sách chính thức thì luôn trung lập, không cần hỏi gì.", "en": "Official books are always neutral, so no question is needed."}, {"vi": "Chữ viết trong sách có đẹp không?", "en": "Is the handwriting in the book beautiful?"}],
+    "why": {"vi": "Hỏi mục đích của tác giả giúp ta nhận ra chỗ có thể thiên vị.", "en": "Asking about the author's purpose helps us spot where bias may be."}
+   }
+  ]
+ },
+ "topics": [
+  {
+   "id": "hbt_death",
+   "label": "disputed",
+   "era": {"vi": "Năm 43, Hai Bà Trưng", "en": "AD 43, the Trung sisters"},
+   "title": {"vi": "Hai Bà Trưng mất như thế nào?", "en": "How did the Trung sisters die?"},
+   "question": {"vi": "Cuộc khởi nghĩa Hai Bà Trưng bị quân Hán của Mã Viện đàn áp vào năm 43. Các nguồn kể về số phận của hai chị em không giống nhau.", "en": "The Trung sisters' revolt was crushed by the Han army of Ma Yuan in AD 43. The accounts of the sisters' fate do not match."},
+   "event": 43,
+   "accounts": [
+    {
+     "id": "a", "kind": "chronicle", "year": 445, "event": 43,
+     "source": {"vi": "Hậu Hán thư", "en": "Book of the Later Han (Hou Han shu)"},
+     "author": {"vi": "Phạm Việp (Fan Ye), sử gia Trung Hoa", "en": "Fan Ye, a Chinese historian"},
+     "says": {"vi": "Quân của Mã Viện bắt được Trưng Trắc và Trưng Nhị, chém đầu và đưa đầu về kinh đô Lạc Dương.", "en": "Ma Yuan's army captured Trung Trac and Trung Nhi, beheaded them, and sent their heads to the capital Luoyang."}
+    },
+    {
+     "id": "b", "kind": "legend", "year": 0, "event": 43,
+     "source": {"vi": "Truyền thống dân gian và đền thờ", "en": "Folk tradition and temple stories"},
+     "author": {"vi": "Nhiều người kể, không rõ tác giả", "en": "Many tellers, no known author"},
+     "says": {"vi": "Hai Bà thua trận nhưng không chịu để địch bắt, nên nhảy xuống sông Hát để giữ lòng trung với đất nước.", "en": "The sisters lost the battle but refused capture, and jumped into the Hat River to stay faithful to their country."}
+    }
+   ],
+   "earliest": "a",
+   "earliest_why": {"vi": "Hậu Hán thư là văn bản viết ra khoảng thế kỷ V. Câu chuyện nhảy sông Hát thì không có tác giả và ngày viết rõ ràng, nên không xác định được nó cũ đến đâu.", "en": "The Book of the Later Han is a written text from about the 5th century. The Hat River story has no clear author or writing date, so we cannot tell how old it is."},
+   "explain": {
+    "right": {"vi": "Hai nguồn có mục đích khác nhau: sử của triều Hán ghi kết quả của quân mình, còn người Việt giữ ký ức về hai nữ anh hùng không đầu hàng.", "en": "The two sources have different purposes: the Han history records the result for its own army, while the Vietnamese kept a memory of two heroines who would not surrender."},
+    "wrong": [
+     {"vi": "Một trong hai cuốn sách chắc chắn nói dối nên có thể vứt đi.", "en": "One of the two must be a plain lie, so we can throw it away."},
+     {"vi": "Cả hai được cùng một người viết trong cùng một ngày.", "en": "Both were written by the same person on the same day."}
+    ],
+    "why": {"vi": "Khác biệt thường đến từ người kể và mục đích kể. Ta không vứt nguồn nào đi, mà hỏi vì sao họ kể như vậy.", "en": "Differences usually come from who tells the story and why. We do not throw a source away; we ask why they told it that way."}
+   },
+   "limit": {
+    "right": {"vi": "Chắc chắn Hai Bà đã nhảy xuống sông Hát tự vẫn.", "en": "It is certain that the sisters drowned themselves in the Hat River."},
+    "wrong": [
+     {"vi": "Văn bản sớm nhất mà ta biết là của người Trung Hoa và chép rằng hai bà bị chém đầu.", "en": "The earliest written text we know is Chinese and says they were beheaded."},
+     {"vi": "Người Việt nhớ Hai Bà như hai nữ anh hùng không đầu hàng.", "en": "Vietnamese tradition remembers the sisters as heroines who did not surrender."}
+    ],
+    "why": {"vi": "Điều chắc chắn: cuộc khởi nghĩa thất bại năm 43 và ký ức về hai bà còn rất mạnh. Cách hai bà mất thì các nguồn khác nhau, nên ta không thể nói chắc.", "en": "What is solid: the revolt failed in AD 43 and the memory of the sisters is very strong. How they died differs by source, so we cannot say for sure."}
+   },
+   "game": {"vi": "Trò chơi ghi nhãn 'còn tranh luận' ở chi tiết này, nêu cả hai cách kể và không chọn thay bạn.", "en": "The game labels this detail 'disputed', shows both versions, and does not choose for you."},
+   "sources": ["Hậu Hán thư (Phạm Việp)", "Đại Việt sử ký toàn thư (Ngô Sĩ Liên)"],
+   "review": {"vi": "Cần chuyên gia xác nhận câu chữ của Hậu Hán thư và nguồn gốc truyền thuyết sông Hát.", "en": "An expert should confirm the wording of the Hou Han shu and the origin of the Hat River tradition."}
+  },
+  {
+   "id": "hbt_thisach",
+   "label": "disputed",
+   "era": {"vi": "Năm 40, Hai Bà Trưng", "en": "AD 40, the Trung sisters"},
+   "title": {"vi": "Thi Sách bị giết trước hay cùng khởi nghĩa?", "en": "Was Thi Sach killed first, or did he join the revolt?"},
+   "question": {"vi": "Nhiều người học rằng Tô Định giết chồng Trưng Trắc là Thi Sách nên bà nổi dậy trả thù. Các nguồn cổ có kể như vậy không?", "en": "Many people learn that the governor To Dinh killed Trung Trac's husband Thi Sach, so she rose to take revenge. Do the old sources tell it that way?"},
+   "event": 40,
+   "accounts": [
+    {
+     "id": "a", "kind": "chronicle", "year": 350, "event": 40,
+     "source": {"vi": "Giao Châu ngoại vực ký (qua Thủy kinh chú)", "en": "Record of the Outer Lands of Jiaozhou (quoted in the Commentary on the Water Classic)"},
+     "author": {"vi": "Không rõ tác giả; sách chỉ còn qua các đoạn trích của Lịch Đạo Nguyên", "en": "Author unknown; the book survives only in quotations by Li Daoyuan"},
+     "says": {"vi": "Chồng của Trưng Trắc (chỉ gọi là Thi) xuất hiện như người cùng tham gia cuộc nổi dậy, chứ không phải nạn nhân bị giết từ trước.", "en": "Trung Trac's husband (called only 'Thi') appears as a partner in the uprising, not as a victim killed beforehand."}
+    },
+    {
+     "id": "b", "kind": "chronicle", "year": 445, "event": 40,
+     "source": {"vi": "Hậu Hán thư", "en": "Book of the Later Han (Hou Han shu)"},
+     "author": {"vi": "Phạm Việp, sử gia Trung Hoa", "en": "Fan Ye, a Chinese historian"},
+     "says": {"vi": "Ghi việc Trưng Trắc và Trưng Nhị nổi dậy năm 40 và chiếm 65 thành. Trong đoạn mà ta đọc, không có chuyện chồng bà bị quan thái thú xử tử.", "en": "Records that Trung Trac and Trung Nhi rose in AD 40 and took 65 citadels. In the passage we read, there is no story of her husband being executed by the governor."}
+    },
+    {
+     "id": "c", "kind": "chronicle", "year": 1479, "event": 40,
+     "source": {"vi": "Đại Việt sử ký toàn thư", "en": "Complete Annals of Dai Viet (Dai Viet su ky toan thu)"},
+     "author": {"vi": "Ngô Sĩ Liên, sử quan nhà Lê", "en": "Ngo Si Lien, a court historian of the Le"},
+     "says": {"vi": "Kể rằng Tô Định giết Thi Sách, và Trưng Trắc nổi dậy để trả thù cho chồng.", "en": "Tells that To Dinh killed Thi Sach, and Trung Trac rose to avenge her husband."}
+    }
+   ],
+   "earliest": "a",
+   "earliest_why": {"vi": "Giao Châu ngoại vực ký được cho là viết khoảng thế kỷ IV, sớm nhất trong ba nguồn, nhưng ta chỉ biết nó qua trích dẫn của sách khác. Vì vậy cũng cần thận trọng.", "en": "The Record of the Outer Lands is thought to date from about the 4th century, the earliest of the three, but we know it only through quotations in another book. So we must still be careful."},
+   "explain": {
+    "right": {"vi": "Các tác giả chọn nhấn mạnh khác nhau, và truyện kể về sau thường thêm động cơ cá nhân (trả thù) cho dễ hiểu và kịch tính.", "en": "The authors chose different points to stress, and later retellings often add a personal motive (revenge) to make the story clearer and more dramatic."},
+    "wrong": [
+     {"vi": "Vì Thi Sách chết hai lần.", "en": "Because Thi Sach died twice."},
+     {"vi": "Vì sách cổ không bao giờ nhắc đến chuyện gia đình.", "en": "Because old books never mention family matters."}
+    ],
+    "why": {"vi": "Sách viết muộn hơn có thể chuẩn hóa chuyện kể. Điều đó không chứng minh nó sai, nhưng cần so với nguồn sớm hơn.", "en": "A later book may smooth the story. That does not prove it wrong, but it must be compared with earlier sources."}
+   },
+   "limit": {
+    "right": {"vi": "Chắc chắn Tô Định đã giết Thi Sách trước cuộc khởi nghĩa.", "en": "It is certain that To Dinh killed Thi Sach before the revolt."},
+    "wrong": [
+     {"vi": "Toàn thư, viết vào thế kỷ XV, là cuốn kể Tô Định giết Thi Sách.", "en": "The Toan thu, written in the 15th century, is the book that tells of To Dinh killing Thi Sach."},
+     {"vi": "Có nguồn cổ hơn Toàn thư đặt chồng bà trong cuộc nổi dậy.", "en": "There is an older source than the Toan thu that places her husband inside the uprising."}
+    ],
+    "why": {"vi": "Các nguồn không thống nhất, nên không thể khẳng định. Các nhà sử học cho rằng nguyên nhân sâu xa của cuộc khởi nghĩa là sự cai trị và đồng hóa của nhà Hán, không chỉ chuyện riêng của một người.", "en": "The sources disagree, so we cannot be certain. Historians see the deeper cause of the revolt in Han rule and pressure to assimilate, not only one person's private story."}
+   },
+   "game": {"vi": "Trò chơi không dùng chuyện trả thù làm sự thật duy nhất; câu chuyện được ghi 'còn tranh luận' và nhấn mạnh nguyên nhân chung là ách cai trị.", "en": "The game does not treat the revenge story as the only truth; it is marked 'disputed' and stresses the wider cause, foreign rule."},
+   "sources": ["Hậu Hán thư (Phạm Việp)", "Thủy kinh chú (Lịch Đạo Nguyên) trích Giao Châu ngoại vực ký", "Đại Việt sử ký toàn thư (Ngô Sĩ Liên)"],
+   "review": {"vi": "Cần chuyên gia đối chiếu nguyên văn Hậu Hán thư và Thủy kinh chú về chồng của Trưng Trắc.", "en": "An expert should check the original Hou Han shu and Shuijing zhu text about Trung Trac's husband."}
+  },
+  {
+   "id": "bd938_end",
+   "label": "true",
+   "era": {"vi": "Năm 938, Bạch Đằng", "en": "AD 938, Bach Dang"},
+   "title": {"vi": "Trận Bạch Đằng 938: sách nào kể gì?", "en": "Bach Dang 938: which book tells what?"},
+   "question": {"vi": "Ngô Quyền đánh bại thủy quân Nam Hán năm 938. Một sử Trung Hoa và một sử Việt cùng kể chuyện này nhưng ghi những chi tiết khác nhau.", "en": "Ngo Quyen defeated the Southern Han fleet in AD 938. A Chinese chronicle and a Vietnamese chronicle both tell of it but record different details."},
+   "event": 938,
+   "accounts": [
+    {
+     "id": "a", "kind": "chronicle", "year": 1084, "event": 938,
+     "source": {"vi": "Tư trị thông giám", "en": "Comprehensive Mirror to Aid in Government (Zizhi tongjian)"},
+     "author": {"vi": "Tư Mã Quang, sử gia nhà Tống", "en": "Sima Guang, a Song-dynasty historian"},
+     "says": {"vi": "Ghi rằng khi nghe tin thất bại, vua Nam Hán là Lưu Cung (Lưu Yểm) khóc thương và rút quân của mình về.", "en": "Records that on hearing of the defeat, the Southern Han ruler Liu Gong (Liu Yan) wept and pulled his own fleet back."}
+    },
+    {
+     "id": "b", "kind": "chronicle", "year": 1479, "event": 938,
+     "source": {"vi": "Đại Việt sử ký toàn thư", "en": "Complete Annals of Dai Viet (Dai Viet su ky toan thu)"},
+     "author": {"vi": "Ngô Sĩ Liên, sử quan nhà Lê", "en": "Ngo Si Lien, a court historian of the Le"},
+     "says": {"vi": "Kể kỹ cách đánh: cắm cọc nhọn bịt sắt ngầm dưới lòng sông, nhử thuyền địch vào khi nước lên, đánh khi nước rút. Lưu Hoằng Tháo tử trận cùng hơn nửa quân.", "en": "Tells the tactic in detail: iron-tipped stakes hidden in the riverbed, the enemy lured in at high tide, attacked when the water fell. Liu Hongcao died in the battle together with over half his men."}
+    }
+   ],
+   "earliest": "a",
+   "earliest_why": {"vi": "Tư trị thông giám viết khoảng năm 1084, tức khoảng 146 năm sau trận đánh. Toàn thư viết khoảng 541 năm sau.", "en": "The Zizhi tongjian was written about AD 1084, roughly 146 years after the battle. The Toan thu came about 541 years after."},
+   "explain": {
+    "right": {"vi": "Mỗi sách kể phần mình quan tâm: sử Trung Hoa chép việc của vua Nam Hán, còn sử Việt kể kỹ cách thắng trận của người mình.", "en": "Each book tells the part it cares about: the Chinese chronicle records what its own ruler did, the Vietnamese one tells in detail how its side won."},
+    "wrong": [
+     {"vi": "Người Trung Hoa không hề biết có trận đánh này.", "en": "The Chinese had never heard of this battle."},
+     {"vi": "Vì sử Trung Hoa không nhắc cọc nên cọc chắc chắn là bịa.", "en": "Because the Chinese chronicle does not mention stakes, the stakes must be made up."}
+    ],
+    "why": {"vi": "Không nhắc đến không có nghĩa là không có. Mỗi nguồn chỉ chọn một phần của câu chuyện.", "en": "Not mentioning something is not proof it did not happen. Each source picks only part of the story."}
+   },
+   "limit": {
+    "right": {"vi": "Cả hai sách đã cho ta biết chắc ngày và tháng chính xác của trận đánh.", "en": "Both books give us the exact day and month of the battle with certainty."},
+    "wrong": [
+     {"vi": "Một đoàn thuyền Nam Hán đã bị Ngô Quyền đánh bại năm 938.", "en": "A Southern Han fleet was beaten by Ngo Quyen in 938."},
+     {"vi": "Vua Nam Hán đã rút quân khi nghe tin thua.", "en": "The Southern Han ruler withdrew when he heard of the defeat."}
+    ],
+    "why": {"vi": "Cốt lõi (năm 938, thắng lợi của Ngô Quyền, Nam Hán rút) được cả hai phía ghi. Ngày tháng chính xác và chi tiết cọc thì ta không nên khẳng định quá mức.", "en": "The core (the year 938, Ngo Quyen's victory, the Southern Han withdrawal) is recorded by both sides. We should not overstate the exact date or the stake detail."}
+   },
+   "game": {"vi": "Trò chơi kể chiến thắng Bạch Đằng 938 là sự kiện có thật, nhưng chỉ nói 'cuối năm 938' và nêu cọc là chi tiết do sử Việt ghi.", "en": "The game tells the Bach Dang victory of 938 as a real event, but says only 'late 938' and names the stakes as a detail recorded by Vietnamese chronicles."},
+   "sources": ["Tư trị thông giám (Tư Mã Quang)", "Đại Việt sử ký toàn thư (Ngô Sĩ Liên)"],
+   "review": {"vi": "Cần chuyên gia xác nhận tháng chính xác và việc sử Trung Hoa có nhắc cọc hay không.", "en": "An expert should confirm the exact month and whether the Chinese record mentions stakes."}
+  },
+  {
+   "id": "bd938_judge",
+   "label": "disputed",
+   "era": {"vi": "Năm 938, Bạch Đằng", "en": "AD 938, Bach Dang"},
+   "title": {"vi": "Chiến thắng nhờ mưu giỏi hay nhờ may?", "en": "Won by skill, or by luck?"},
+   "question": {"vi": "Cùng một chiến thắng, nhưng các sử gia đánh giá lý do thắng không giống nhau. Đánh giá khác với sự kiện.", "en": "The same victory, but historians judge the reason for it differently. A judgement is not the same as a fact."},
+   "event": 938,
+   "accounts": [
+    {
+     "id": "a", "kind": "chronicle", "year": 1479, "event": 938,
+     "source": {"vi": "Đại Việt sử ký toàn thư (lời bình)", "en": "Complete Annals of Dai Viet (commentary)"},
+     "author": {"vi": "Sử quan nhà Lê", "en": "Court historians of the Le"},
+     "says": {"vi": "Khen Ngô Quyền là người giỏi mưu tính và cũng giỏi đánh trận.", "en": "Praises Ngo Quyen as skilled both in planning and in fighting."}
+    },
+    {
+     "id": "b", "kind": "chronicle", "year": 1859, "event": 938,
+     "source": {"vi": "Khâm định Việt sử thông giám cương mục (lời phê của vua Tự Đức)", "en": "Imperially Ordered Mirror and Commentary on the History of Viet (comment by Emperor Tu Duc)"},
+     "author": {"vi": "Sử quan nhà Nguyễn, kèm lời phê của vua Tự Đức", "en": "Court historians of the Nguyen, with comments by Emperor Tu Duc"},
+     "says": {"vi": "Nhận xét rằng chiến thắng một phần nhờ may, vì quân Nam Hán yếu và Lưu Hoằng Tháo kém cỏi.", "en": "Remarks that the victory was partly luck, since the Southern Han force was weak and Liu Hongcao was incompetent."}
+    }
+   ],
+   "earliest": "a",
+   "earliest_why": {"vi": "Toàn thư xuất hiện năm 1479, Cương mục khoảng năm 1859. Cả hai đều viết rất lâu sau trận đánh, nên đây là hai ý kiến đời sau, không phải lời chứng.", "en": "The Toan thu dates from 1479, the Cuong muc from about 1859. Both were written long after the battle, so these are later opinions, not eyewitness words."},
+   "explain": {
+    "right": {"vi": "Đây là lời đánh giá, không phải ghi chép sự kiện. Mỗi người đánh giá theo quan điểm và mục đích của mình.", "en": "This is a judgement, not a record of events. Each writer judges according to his own view and purpose."},
+    "wrong": [
+     {"vi": "Có một cuốn sách ghi sai ngày tháng nên hai cuốn khen chê khác nhau.", "en": "One book got the date wrong, so the two praise or blame differently."},
+     {"vi": "Chỉ một trong hai tác giả từng đọc về trận Bạch Đằng.", "en": "Only one of the two authors had ever read about Bach Dang."}
+    ],
+    "why": {"vi": "Khi các tác giả bất đồng về nguyên nhân thắng thua, thường đó là chuyện đánh giá, nên ta xem lý lẽ họ đưa ra.", "en": "When authors disagree about why something was won, it is usually a matter of judgement, so we look at the reasons they give."}
+   },
+   "limit": {
+    "right": {"vi": "Các nhà sử học đã chứng minh chiến thắng chỉ là do may mắn.", "en": "Historians have proved that the victory was only luck."},
+    "wrong": [
+     {"vi": "Người viết đời sau có thể không đồng ý với người viết trước về lý do thắng.", "en": "A later writer can disagree with an earlier one about why it was won."},
+     {"vi": "Cả hai cuốn sách đều thừa nhận quân Nam Hán đã thua.", "en": "Both books accept that the Southern Han force lost."}
+    ],
+    "why": {"vi": "Một lời nhận xét, dù do một vị vua viết, vẫn là ý kiến, không phải bằng chứng.", "en": "A remark, even by an emperor, is still an opinion, not evidence."}
+   },
+   "game": {"vi": "Trò chơi nói rõ đâu là sự kiện (Ngô Quyền thắng) và đâu là đánh giá (mưu giỏi hay may), và không coi lời khen hay chê là bằng chứng.", "en": "The game separates what happened (Ngo Quyen won) from judgement (skill or luck), and does not treat praise or blame as evidence."},
+   "sources": ["Đại Việt sử ký toàn thư (Ngô Sĩ Liên)", "Khâm định Việt sử thông giám cương mục"],
+   "review": {"vi": "Cần chuyên gia xác nhận nguyên văn lời phê của vua Tự Đức và năm biên soạn Cương mục.", "en": "An expert should confirm the original wording of Tu Duc's comment and the compilation date of the Cuong muc."}
+  },
+  {
+   "id": "stakes",
+   "label": "disputed",
+   "era": {"vi": "Năm 938 và năm 1288, Bạch Đằng", "en": "AD 938 and 1288, Bach Dang"},
+   "title": {"vi": "Cọc Bạch Đằng: năm 938 hay năm 1288?", "en": "The Bach Dang stakes: 938 or 1288?"},
+   "question": {"vi": "Hai chiến thắng trên cùng một dòng sông, cùng nhắc đến cọc ngầm. Nhiều người hay nhầm lẫn giữa hai trận.", "en": "Two victories on the same river, both mentioning hidden stakes. Many people mix the two battles up."},
+   "event": 1288,
+   "accounts": [
+    {
+     "id": "a", "kind": "chronicle", "year": 1479, "event": 938,
+     "source": {"vi": "Đại Việt sử ký toàn thư (năm 938)", "en": "Complete Annals of Dai Viet (for AD 938)"},
+     "author": {"vi": "Ngô Sĩ Liên, sử quan nhà Lê", "en": "Ngo Si Lien, a court historian of the Le"},
+     "says": {"vi": "Ngô Quyền cho đóng cọc nhọn bịt sắt ngầm ở cửa sông, đợi nước rút để đánh thuyền Nam Hán.", "en": "Ngo Quyen had iron-tipped stakes planted hidden at the river mouth and waited for the tide to fall to strike the Southern Han ships."}
+    },
+    {
+     "id": "b", "kind": "chronicle", "year": 1479, "event": 1288,
+     "source": {"vi": "Đại Việt sử ký toàn thư (năm 1288)", "en": "Complete Annals of Dai Viet (for AD 1288)"},
+     "author": {"vi": "Ngô Sĩ Liên, sử quan nhà Lê", "en": "Ngo Si Lien, a court historian of the Le"},
+     "says": {"vi": "Trần Hưng Đạo cho cắm cọc trên sông Bạch Đằng và đánh thuyền quân Nguyên khi nước rút.", "en": "Tran Hung Dao had stakes planted in the Bach Dang river and struck the Yuan ships when the water fell."}
+    },
+    {
+     "id": "c", "kind": "archaeology", "year": 0, "event": 1288,
+     "source": {"vi": "Các bãi cọc khảo cổ (Yên Giang và nơi khác)", "en": "Archaeological stake fields (Yen Giang and elsewhere)"},
+     "author": {"vi": "Các nhà khảo cổ học, thế kỷ XX và XXI", "en": "Archaeologists, 20th and 21st centuries"},
+     "says": {"vi": "Nhiều cọc gỗ được tìm thấy dọc dòng sông cổ. Phân tích cacbon phóng xạ ở một số bãi cho niên đại thế kỷ XIII, hợp với năm 1288. Với một vài bãi khác, các nhà khoa học còn tranh luận về niên đại.", "en": "Many wooden stakes have been found along the old river channel. Radiocarbon tests at several fields give 13th-century dates, which fits 1288. For a few other fields, scientists still debate the date."}
+    }
+   ],
+   "earliest": "b",
+   "earliest_why": {"vi": "Toàn thư kể trận 1288 sau chừng 190 năm, còn kể trận 938 sau hơn 500 năm. Vậy ghi chép về 1288 gần sự kiện hơn.", "en": "The Toan thu describes the 1288 battle about 190 years later, but the 938 battle over 500 years later. So its record of 1288 is closer to its event."},
+   "explain": {
+    "right": {"vi": "Hai trận cùng một con sông, cùng dùng thủy triều và cọc ngầm, nên câu chuyện nổi tiếng hơn (1288) dễ bị lẫn vào trận trước.", "en": "Both battles were on the same river and used the tide and hidden stakes, so the better-known story (1288) is easily mixed with the earlier one."},
+    "wrong": [
+     {"vi": "Vì hai trận diễn ra trong cùng một năm.", "en": "Because both battles happened in the same year."},
+     {"vi": "Vì cả hai trận đều do Ngô Quyền chỉ huy.", "en": "Because Ngo Quyen led both battles."}
+    ],
+    "why": {"vi": "Nhầm lẫn thường đến từ chỗ hai câu chuyện giống nhau. Phải xem sách nào ghi về năm nào.", "en": "Mix-ups come from two stories being alike. We must check which book writes about which year."}
+   },
+   "limit": {
+    "right": {"vi": "Các cọc đào được ở sông Bạch Đằng chứng minh cọc của Ngô Quyền năm 938.", "en": "The stakes dug up at the Bach Dang river prove Ngo Quyen's stakes of 938."},
+    "wrong": [
+     {"vi": "Cacbon phóng xạ ở nhiều bãi cọc cho niên đại thế kỷ XIII.", "en": "Radiocarbon at several stake fields gives 13th-century dates."},
+     {"vi": "Toàn thư nhắc đến cọc cho cả hai trận, năm 938 và năm 1288.", "en": "The Toan thu mentions stakes for both battles, 938 and 1288."}
+    ],
+    "why": {"vi": "Niên đại của các bãi cọc được kiểm tra nghiêng về thế kỷ XIII. Điều đó không tự động chứng minh hay bác bỏ cọc của năm 938.", "en": "The dated stake fields lean to the 13th century. That does not automatically prove or disprove the stakes of 938."}
+   },
+   "game": {"vi": "Trò chơi tách riêng hai trận, ghi cọc 1288 có dấu vết khảo cổ, còn cọc 938 chủ yếu dựa vào sử sách.", "en": "The game keeps the two battles apart, noting that the stakes of 1288 have archaeological traces while those of 938 rest mainly on the chronicles."},
+   "sources": ["Đại Việt sử ký toàn thư (Ngô Sĩ Liên)", "Báo cáo và bài báo về các bãi cọc Bạch Đằng (Yên Giang, Cao Quỳ)"],
+   "review": {"vi": "Cần chuyên gia khảo cổ xác nhận niên đại từng bãi cọc.", "en": "An archaeologist should confirm the dating of each stake field."}
+  },
+  {
+   "id": "thucphan",
+   "label": "disputed",
+   "era": {"vi": "Khoảng thế kỷ III trước Công nguyên", "en": "About the 3rd century BC"},
+   "title": {"vi": "Thục Phán, An Dương Vương và Âu Lạc", "en": "Thuc Phan, An Duong Vuong and Au Lac"},
+   "question": {"vi": "Truyền thống Việt kể Thục Phán lập nước Âu Lạc năm 257 trước Công nguyên. Sử Trung Hoa cổ và khảo cổ học nói được những gì?", "en": "Vietnamese tradition tells that Thuc Phan founded Au Lac in 257 BC. What can the old Chinese history and archaeology say?"},
+   "event": -257,
+   "accounts": [
+    {
+     "id": "a", "kind": "chronicle", "year": -91, "event": -179,
+     "source": {"vi": "Sử ký", "en": "Records of the Grand Historian (Shiji)"},
+     "author": {"vi": "Tư Mã Thiên, sử gia nhà Hán", "en": "Sima Qian, a Han historian"},
+     "says": {"vi": "Nói rằng Triệu Đà dùng uy lực quân sự và của cải để khiến Mân Việt và vùng Tây Âu Lạc phục tùng. Không nhắc tên Thục Phán hay An Dương Vương.", "en": "Says Zhao Tuo used military pressure and gifts to bring Minyue and the western Au Lac region under him. It names neither Thuc Phan nor An Duong Vuong."}
+    },
+    {
+     "id": "b", "kind": "chronicle", "year": 1479, "event": -257,
+     "source": {"vi": "Đại Việt sử ký toàn thư", "en": "Complete Annals of Dai Viet (Dai Viet su ky toan thu)"},
+     "author": {"vi": "Ngô Sĩ Liên, sử quan nhà Lê", "en": "Ngo Si Lien, a court historian of the Le"},
+     "says": {"vi": "Kể Thục Phán đánh bại vua Hùng cuối cùng năm 257 trước Công nguyên, xưng An Dương Vương, đặt tên nước Âu Lạc và đóng đô ở Phong Khê (Cổ Loa).", "en": "Tells that Thuc Phan defeated the last Hung king in 257 BC, took the title An Duong Vuong, named the state Au Lac, and set his capital at Phong Khe (Co Loa)."}
+    },
+    {
+     "id": "c", "kind": "archaeology", "year": 0, "event": -257,
+     "source": {"vi": "Khai quật thành Cổ Loa", "en": "Excavations at Co Loa citadel"},
+     "author": {"vi": "Các nhà khảo cổ học, thế kỷ XX và XXI", "en": "Archaeologists, 20th and 21st centuries"},
+     "says": {"vi": "Cổ Loa là một thành đất lớn với ba vòng thành, có niên đại khoảng thế kỷ III trước Công nguyên trở đi. Tìm thấy hàng vạn mũi tên đồng và nhiều đồ Đông Sơn.", "en": "Co Loa is a large earth citadel with three rings, dated from about the 3rd century BC onward. Tens of thousands of bronze arrowheads and many Dong Son objects were found."}
+    }
+   ],
+   "earliest": "a",
+   "earliest_why": {"vi": "Sử ký viết khoảng 91 trước Công nguyên, chừng 90 năm sau sự kiện nó nói tới (khoảng năm 179 trước Công nguyên), gần hơn rất nhiều so với Toàn thư ở sau gần 1.700 năm.", "en": "The Shiji was written about 91 BC, roughly 90 years after the event it describes (about 179 BC), far closer than the Toan thu, which came nearly 1,700 years later."},
+   "explain": {
+    "right": {"vi": "Sử ký nhìn từ phía nhà Hán và chỉ quan tâm vùng đất phương Nam, không ghi tên người cai trị địa phương. Toàn thư thì được biên soạn rất muộn từ sử sách và truyền thuyết.", "en": "The Shiji looks from the Han side and cares only about the southern region, without naming local rulers. The Toan thu was compiled much later from histories and legends."},
+    "wrong": [
+     {"vi": "Tư Mã Thiên quên không ghi chép về An Dương Vương.", "en": "Sima Qian simply forgot to write about An Duong Vuong."},
+     {"vi": "Ngô Sĩ Liên chắc chắn đã chép lại từ Sử ký.", "en": "Ngo Si Lien certainly copied it from the Shiji."}
+    ],
+    "why": {"vi": "Sự im lặng của một nguồn không chứng minh gì, nhưng cũng cho thấy tên và ngày tháng của Toàn thư không được xác nhận bởi nguồn cổ.", "en": "The silence of one source proves nothing, but it shows the names and dates in the Toan thu are not confirmed by an old source."}
+   },
+   "limit": {
+    "right": {"vi": "Khảo cổ học chứng minh một vị vua tên An Dương Vương đã xây Cổ Loa năm 257 trước Công nguyên.", "en": "Archaeology proves that a king named An Duong Vuong built Co Loa in 257 BC."},
+    "wrong": [
+     {"vi": "Có một thành lớn ở Cổ Loa vào khoảng thế kỷ III trước Công nguyên theo khảo cổ học.", "en": "According to archaeology, a large citadel stood at Co Loa about the 3rd century BC."},
+     {"vi": "Sử ký nhắc đến vùng Tây Âu Lạc nhưng không nêu tên An Dương Vương.", "en": "The Shiji mentions the western Au Lac region but does not name An Duong Vuong."}
+    ],
+    "why": {"vi": "Đồ vật và thành lũy cho biết có một xã hội tổ chức mạnh, nhưng không ghi tên vua hay năm chính xác.", "en": "Objects and walls show a well organised society, but they do not give a king's name or an exact year."}
+   },
+   "game": {"vi": "Trò chơi ghi An Dương Vương và Cổ Loa là truyền thống kết hợp với khảo cổ, và không khẳng định năm 257 trước Công nguyên là chắc chắn.", "en": "The game presents An Duong Vuong and Co Loa as tradition combined with archaeology, and does not claim that 257 BC is certain."},
+   "sources": ["Sử ký (Tư Mã Thiên)", "Đại Việt sử ký toàn thư (Ngô Sĩ Liên)", "Các báo cáo khai quật Cổ Loa"],
+   "review": {"vi": "Cần chuyên gia xác nhận câu chữ Sử ký về Tây Âu Lạc và niên đại các vòng thành Cổ Loa.", "en": "An expert should confirm the Shiji wording about western Au Lac and the dates of the Co Loa rings."}
+  },
+  {
+   "id": "coloa_fall",
+   "label": "legend",
+   "era": {"vi": "Khoảng năm 179 trước Công nguyên", "en": "About 179 BC"},
+   "title": {"vi": "Âu Lạc mất nước vì đâu?", "en": "How did Au Lac fall?"},
+   "question": {"vi": "Truyện nỏ thần, Mỵ Châu và Trọng Thủy rất nổi tiếng. Nhưng sách sớm nhất kể việc Triệu Đà thắng Âu Lạc như thế nào?", "en": "The tale of the magic crossbow, My Chau and Trong Thuy is famous. But how does the earliest book describe Zhao Tuo's victory over Au Lac?"},
+   "event": -179,
+   "accounts": [
+    {
+     "id": "a", "kind": "chronicle", "year": -91, "event": -179,
+     "source": {"vi": "Sử ký", "en": "Records of the Grand Historian (Shiji)"},
+     "author": {"vi": "Tư Mã Thiên, sử gia nhà Hán", "en": "Sima Qian, a Han historian"},
+     "says": {"vi": "Triệu Đà dùng uy lực quân sự và của cải để bắt vùng Tây Âu Lạc phục tùng. Không có chuyện nỏ thần.", "en": "Zhao Tuo used military pressure and gifts to make the western Au Lac region submit. There is no magic crossbow."}
+    },
+    {
+     "id": "b", "kind": "legend", "year": 1390, "event": -179,
+     "source": {"vi": "Lĩnh Nam chích quái", "en": "Linh Nam chich quai (Strange Tales of Linh Nam)"},
+     "author": {"vi": "Trần Thế Pháp biên soạn, sau có người sửa chép lại", "en": "Compiled by Tran The Phap, later revised by others"},
+     "says": {"vi": "Kể truyện Rùa Vàng giúp xây thành, chiếc nỏ thần, và việc Trọng Thủy lấy cắp lẫy nỏ nhờ vợ là Mỵ Châu, khiến An Dương Vương thua.", "en": "Tells of the Golden Turtle helping build the citadel, the magic crossbow, and Trong Thuy stealing the trigger through his wife My Chau, so that An Duong Vuong loses."}
+    },
+    {
+     "id": "c", "kind": "chronicle", "year": 1479, "event": -179,
+     "source": {"vi": "Đại Việt sử ký toàn thư", "en": "Complete Annals of Dai Viet (Dai Viet su ky toan thu)"},
+     "author": {"vi": "Ngô Sĩ Liên, sử quan nhà Lê", "en": "Ngo Si Lien, a court historian of the Le"},
+     "says": {"vi": "Đưa câu chuyện Triệu Đà đánh Âu Lạc, nỏ thần và Mỵ Châu vào lịch sử chính thức, kèm năm 179 trước Công nguyên.", "en": "Brings the story of Zhao Tuo's attack on Au Lac, the magic crossbow and My Chau into the official history, with the year 179 BC."}
+    }
+   ],
+   "earliest": "a",
+   "earliest_why": {"vi": "Sử ký viết khoảng 91 trước Công nguyên, chỉ vài chục năm sau những sự việc nó ghi. Hai bản kia ra đời cách đó hơn một nghìn năm.", "en": "The Shiji was written about 91 BC, only decades after the events. The other two come more than a thousand years later."},
+   "explain": {
+    "right": {"vi": "Truyện nỏ thần là truyền thuyết được kể lại nhiều thế kỷ, giải thích một thất bại bằng câu chuyện về lòng tin và sự phản bội. Sử ký là sử của triều đình Hán, chỉ ghi kết quả.", "en": "The crossbow tale is a legend retold for centuries, explaining a defeat with a story of trust and betrayal. The Shiji is a Han court history that records only the outcome."},
+    "wrong": [
+     {"vi": "Tư Mã Thiên chắc chắn đã đọc Lĩnh Nam chích quái.", "en": "Sima Qian surely read the Linh Nam chich quai."},
+     {"vi": "Truyền thuyết luôn do người phương Bắc bịa ra.", "en": "Legends are always made up by people from the north."}
+    ],
+    "why": {"vi": "Truyền thuyết có giá trị riêng (giá trị văn hóa), nhưng không phải là bằng chứng về điều gì thực sự xảy ra.", "en": "A legend has its own value (cultural value), but it is not evidence of what really happened."}
+   },
+   "limit": {
+    "right": {"vi": "Việc Mỵ Châu rắc lông ngỗng là nguyên nhân đã được chứng minh của sự sụp đổ của Âu Lạc.", "en": "My Chau's trail of goose feathers is the proven cause of Au Lac's fall."},
+    "wrong": [
+     {"vi": "Nguồn sớm nhất ta biết nói Triệu Đà thắng bằng sức ép quân sự và của cải.", "en": "The earliest source we know says Zhao Tuo won with military pressure and gifts."},
+     {"vi": "Cổ Loa có rất nhiều mũi tên đồng, cho thấy nơi này từng được phòng thủ.", "en": "Co Loa holds a great many bronze arrowheads, showing the place was defended."}
+    ],
+    "why": {"vi": "Ta có thể tin rằng Âu Lạc bị Triệu Đà khuất phục. Nhưng chi tiết nỏ thần và lông ngỗng thuộc truyền thuyết.", "en": "We can accept that Au Lac was brought under Zhao Tuo. But the crossbow and feather details belong to legend."}
+   },
+   "game": {"vi": "Trò chơi kể truyện nỏ thần như truyền thuyết (nhãn 'truyền thuyết'), tách khỏi điều sử sách cổ ghi.", "en": "The game tells the crossbow story as a legend (label 'legend'), kept apart from what the old histories record."},
+   "sources": ["Sử ký (Tư Mã Thiên)", "Lĩnh Nam chích quái", "Đại Việt sử ký toàn thư (Ngô Sĩ Liên)"],
+   "review": {"vi": "Cần chuyên gia xác nhận câu chữ Sử ký và niên đại biên soạn Lĩnh Nam chích quái.", "en": "An expert should confirm the Shiji wording and the compilation date of the Linh Nam chich quai."}
+  },
+  {
+   "id": "trieuda",
+   "label": "disputed",
+   "era": {"vi": "Thế kỷ III đến II trước Công nguyên", "en": "3rd to 2nd century BC"},
+   "title": {"vi": "Triệu Đà: vua Việt hay người ngoại bang?", "en": "Zhao Tuo: a Vietnamese king or a foreigner?"},
+   "question": {"vi": "Nhà Triệu (Nam Việt) có được tính là một triều đại của người Việt hay không? Các nhà sử học trả lời khác nhau qua các thời kỳ.", "en": "Does the Zhao (Nam Viet) house count as a Vietnamese dynasty? Historians have answered differently over the centuries."},
+   "event": -204,
+   "accounts": [
+    {
+     "id": "a", "kind": "chronicle", "year": -91, "event": -204,
+     "source": {"vi": "Sử ký", "en": "Records of the Grand Historian (Shiji)"},
+     "author": {"vi": "Tư Mã Thiên, sử gia nhà Hán", "en": "Sima Qian, a Han historian"},
+     "says": {"vi": "Triệu Đà là người huyện Chân Định ở phương Bắc (nay thuộc Hà Bắc), làm quan nhà Tần ở Nam Hải rồi lập nước Nam Việt, đặt kinh đô ở Phiên Ngung.", "en": "Zhao Tuo was from Zhending in the north (now Hebei), served the Qin in Nanhai, then founded the state of Nanyue with its capital at Panyu."}
+    },
+    {
+     "id": "b", "kind": "chronicle", "year": 1479, "event": -204,
+     "source": {"vi": "Đại Việt sử ký toàn thư (và các sử Việt xưa)", "en": "Complete Annals of Dai Viet (and old Vietnamese histories)"},
+     "author": {"vi": "Ngô Sĩ Liên, tiếp nối Lê Văn Hưu", "en": "Ngo Si Lien, following Le Van Huu"},
+     "says": {"vi": "Coi nhà Triệu là một triều đại chính thống nối tiếp các vua Hùng và An Dương Vương.", "en": "Counts the Zhao house as a legitimate dynasty following the Hung kings and An Duong Vuong."}
+    },
+    {
+     "id": "c", "kind": "modern", "year": 1950, "event": -204,
+     "source": {"vi": "Đào Duy Anh và một số sử gia hiện đại", "en": "Dao Duy Anh and some modern historians"},
+     "author": {"vi": "Sử gia Việt Nam, thế kỷ XX", "en": "Vietnamese historian, 20th century"},
+     "says": {"vi": "Cho rằng Triệu Đà là một quan nhà Tần chiếm Âu Lạc, nên nhà Triệu là chính quyền ngoại bang, mở đầu thời Bắc thuộc.", "en": "Argues that Zhao Tuo was a Qin official who took Au Lac, so the Zhao house was a foreign regime that began the era of northern rule."}
+    }
+   ],
+   "earliest": "a",
+   "earliest_why": {"vi": "Sử ký viết khoảng 91 trước Công nguyên, chừng 110 năm sau thời Triệu Đà dựng nước. Hai ý kiến kia ra đời sau đó rất lâu.", "en": "The Shiji was written about 91 BC, roughly 110 years after Zhao Tuo founded his state. The other two views came much later."},
+   "explain": {
+    "right": {"vi": "Họ trả lời một câu hỏi về định nghĩa: dựa vào nguồn gốc người cai trị, hay vào vùng đất và dân mà ông cai trị? Mỗi thời có quan niệm riêng về 'nước' của mình.", "en": "They answer a question about definition: judge by the ruler's origin, or by the land and people he ruled? Each era has its own idea of 'our country'."},
+    "wrong": [
+     {"vi": "Vì một cuốn sách đã ghi sai tên Triệu Đà.", "en": "Because one book spelled Zhao Tuo's name wrongly."},
+     {"vi": "Vì các sử gia chưa từng đọc Sử ký.", "en": "Because the historians never read the Shiji."}
+    ],
+    "why": {"vi": "Tranh luận này không phải do thiếu một dữ kiện, mà do cách định nghĩa 'triều đại Việt Nam'.", "en": "This debate is not caused by a missing fact but by how 'a Vietnamese dynasty' is defined."}
+   },
+   "limit": {
+    "right": {"vi": "Có một câu trả lời duy nhất đúng đã được chứng minh bằng một cuốn sách cổ.", "en": "There is one single correct answer, proved by an old book."},
+    "wrong": [
+     {"vi": "Sử ký cho biết Triệu Đà đến từ phương Bắc.", "en": "The Shiji says Zhao Tuo came from the north."},
+     {"vi": "Các sử gia Việt khác nhau qua các thời kỳ về việc có tính nhà Triệu là triều đại Việt hay không.", "en": "Vietnamese historians have differed over the centuries on whether to count the Zhao house as Vietnamese."}
+    ],
+    "why": {"vi": "Dữ kiện (Triệu Đà từ đâu đến, ông đặt đô ở đâu) khá rõ, còn câu hỏi 'có phải triều đại Việt' là câu hỏi đánh giá, vẫn mở.", "en": "The facts (where Zhao Tuo came from, where his capital was) are fairly clear, while 'is it a Vietnamese dynasty' is a question of judgement and remains open."}
+   },
+   "game": {"vi": "Trò chơi nêu cả hai cách nhìn, nhắc rằng các sách xưa và nay không thống nhất, và khuyên không vội kết luận.", "en": "The game shows both views, notes that old and new books do not agree, and advises not to rush to a verdict."},
+   "sources": ["Sử ký (Tư Mã Thiên)", "Đại Việt sử ký toàn thư (Ngô Sĩ Liên)", "Các nghiên cứu hiện đại (Đào Duy Anh)"],
+   "review": {"vi": "Cần chuyên gia xác nhận quan điểm của từng nhà sử học và năm công bố.", "en": "An expert should confirm each historian's position and publication year."}
+  },
+  {
+   "id": "hungvuong",
+   "label": "disputed",
+   "era": {"vi": "Thời các vua Hùng (truyền thuyết)", "en": "The Hung kings (traditional)"},
+   "title": {"vi": "Có đúng 18 đời vua Hùng không?", "en": "Were there exactly 18 Hung kings?"},
+   "question": {"vi": "Sách xưa nói về 18 đời vua Hùng. Nhưng các sách cổ nhất ghi gì, và ta tính được gì từ con số đó?", "en": "Old books speak of 18 Hung kings. But what do the oldest books record, and what does the arithmetic show?"},
+   "event": null,
+   "accounts": [
+    {
+     "id": "a", "kind": "chronicle", "year": 350,
+     "source": {"vi": "Giao Châu ngoại vực ký (qua Thủy kinh chú)", "en": "Record of the Outer Lands of Jiaozhou (quoted in the Commentary on the Water Classic)"},
+     "author": {"vi": "Không rõ tác giả; sách chỉ còn qua trích dẫn", "en": "Author unknown; known only through quotations"},
+     "says": {"vi": "Nhắc đến vua, hầu và tướng của người Lạc ở vùng này trước khi nhà Hán đặt quận huyện. Dùng chữ 'Lạc', không nêu số đời vua.", "en": "Mentions kings, lords and generals of the Lac people here before the Han set up commanderies. Uses the word 'Lac' and gives no count of kings."}
+    },
+    {
+     "id": "b", "kind": "chronicle", "year": 1350,
+     "source": {"vi": "Việt sử lược", "en": "Abridged History of Viet (Viet su luoc)"},
+     "author": {"vi": "Khuyết danh, đời Trần", "en": "Anonymous, Tran dynasty"},
+     "says": {"vi": "Nói dòng họ truyền được 18 đời và đều dùng hiệu Hùng Vương.", "en": "Says the line passed through 18 generations, all using the title Hung Vuong."}
+    },
+    {
+     "id": "c", "kind": "chronicle", "year": 1479,
+     "source": {"vi": "Đại Việt sử ký toàn thư", "en": "Complete Annals of Dai Viet (Dai Viet su ky toan thu)"},
+     "author": {"vi": "Ngô Sĩ Liên, sử quan nhà Lê", "en": "Ngo Si Lien, a court historian of the Le"},
+     "says": {"vi": "Đưa thời Hồng Bàng vào niên biểu chính thức, bắt đầu từ năm 2879 và kết thúc năm 258 trước Công nguyên. Chia cho 18 đời, mỗi vua trị vì khoảng 145 năm. Ngô Thì Sĩ (1775) từng nêu điều bất hợp lý này.", "en": "Puts the Hong Bang era into the official timeline, from 2879 to 258 BC. Divided among 18 kings, each reigned about 145 years. Ngo Thi Si (1775) pointed out this implausibility."}
+    }
+   ],
+   "earliest": "a",
+   "earliest_why": {"vi": "Giao Châu ngoại vực ký được cho là có từ khoảng thế kỷ IV, sớm hơn Việt sử lược và Toàn thư khoảng một nghìn năm.", "en": "The Record of the Outer Lands is thought to date from about the 4th century, around a thousand years before the Viet su luoc and the Toan thu."},
+   "explain": {
+    "right": {"vi": "Các sách muộn hơn đưa truyền thuyết vào niên biểu với các con số chính xác. Sách cổ chỉ nói có các thủ lĩnh người Lạc.", "en": "The later books turned legend into a timeline with exact numbers. The early texts only say that Lac chiefs existed."},
+    "wrong": [
+     {"vi": "Các sách cổ của Trung Hoa chắc chắn đã viết sai về người Lạc.", "en": "The old Chinese books must have been wrong about the Lac."},
+     {"vi": "Các vua Hùng được ghi trong Sử ký của Tư Mã Thiên.", "en": "The Hung kings are listed in Sima Qian's Shiji."}
+    ],
+    "why": {"vi": "Con số 18 đời và các mốc năm hiện nay thuộc truyền thống kể lại, không phải ghi chép cùng thời.", "en": "The count of 18 and the dates belong to retold tradition, not to a record from the time."}
+   },
+   "limit": {
+    "right": {"vi": "Đúng 18 vị vua Hùng đã trị vì khoảng 2.600 năm.", "en": "Exactly 18 Hung kings ruled for about 2,600 years."},
+    "wrong": [
+     {"vi": "Sách cổ Trung Hoa nhắc đến các thủ lĩnh người Lạc.", "en": "Old Chinese books mention Lac chiefs."},
+     {"vi": "Văn hóa Đông Sơn thời đồng thau có mặt ở vùng sông Hồng.", "en": "The bronze-age Dong Son culture was present in the Red River region."}
+    ],
+    "why": {"vi": "Có các thủ lĩnh và một nền văn hóa đồng thau rực rỡ, nhưng con số 18 và các mốc năm cụ thể thì chưa có bằng chứng đáng tin.", "en": "There were chiefs and a brilliant bronze culture, but there is no solid evidence for the count of 18 or the exact dates."}
+   },
+   "game": {"vi": "Trò chơi gọi đây là truyền thuyết kết hợp khảo cổ: có thể kể truyện, nhưng không khẳng định 18 đời hay các mốc năm.", "en": "The game calls this tradition combined with archaeology: the stories can be told, but the 18 reigns and the dates are not asserted."},
+   "sources": ["Thủy kinh chú trích Giao Châu ngoại vực ký", "Việt sử lược", "Đại Việt sử ký toàn thư", "Ngô Thì Sĩ (1775)"],
+   "review": {"vi": "Cần chuyên gia xác nhận niên đại các sách và câu chữ nói về người Lạc.", "en": "An expert should confirm the dates of these books and the wording about the Lac."}
+  },
+  {
+   "id": "batrieu",
+   "label": "disputed",
+   "era": {"vi": "Năm 248, Bà Triệu", "en": "AD 248, Lady Trieu"},
+   "title": {"vi": "Bà Triệu: tên, năm và cái chết", "en": "Lady Trieu: her name, the year and her death"},
+   "question": {"vi": "Bà Triệu nổi dậy chống nhà Ngô. Nhưng nhiều chi tiết ta quen thuộc xuất hiện rất muộn trong sách.", "en": "Lady Trieu rose against the Wu. But many details we know appear in books only much later."},
+   "event": 248,
+   "accounts": [
+    {
+     "id": "a", "kind": "chronicle", "year": 420, "event": 248,
+     "source": {"vi": "Giao Châu ký (qua Thái Bình ngự lãm)", "en": "Record of Jiaozhou (quoted in the Taiping yulan)"},
+     "author": {"vi": "Không rõ tác giả; qua sách trích dẫn đời sau", "en": "Author unknown; known through quotation in a later book"},
+     "says": {"vi": "Nhắc một người phụ nữ họ Triệu, gọi là 'Triệu Ẩu', cầm đầu nổi dậy. Tướng Lục Dận của nhà Ngô dẹp yên.", "en": "Mentions a woman of the Trieu family, called 'Trieu Au', who led an uprising. The Wu general Luc Dan put it down."}
+    },
+    {
+     "id": "b", "kind": "chronicle", "year": 1350, "event": 248,
+     "source": {"vi": "Việt sử lược", "en": "Abridged History of Viet (Viet su luoc)"},
+     "author": {"vi": "Khuyết danh, đời Trần", "en": "Anonymous, Tran dynasty"},
+     "says": {"vi": "Ghi năm Mậu Thìn (248), và kể rằng bà tự tận ở núi Tùng.", "en": "Gives the year Mau Thin (248) and says she took her own life on Mount Tung."}
+    },
+    {
+     "id": "c", "kind": "legend", "year": 0, "event": 248,
+     "source": {"vi": "Thần tích và truyền thuyết địa phương", "en": "Local spirit records and legends"},
+     "author": {"vi": "Nhiều người kể, không rõ tác giả", "en": "Many tellers, no known author"},
+     "says": {"vi": "Kể rằng bà nhảy xuống sông Âu ở dưới chân núi Tùng. Tên 'Triệu Thị Trinh' thường chỉ thấy trong các sách gần đây.", "en": "Tell that she threw herself into the Au river below Mount Tung. The name 'Trieu Thi Trinh' is mostly found only in recent books."}
+    }
+   ],
+   "earliest": "a",
+   "earliest_why": {"vi": "Giao Châu ký có từ khoảng thế kỷ IV đến V, sớm hơn Việt sử lược khoảng 900 năm. Nhưng nó cũng được viết sau sự kiện nhiều thế kỷ.", "en": "The Record of Jiaozhou dates from about the 4th to 5th century, some 900 years before the Viet su luoc. But it too was written centuries after the event."},
+   "explain": {
+    "right": {"vi": "Các chi tiết (tên riêng, năm, cách mất) được thêm dần qua nhiều lần kể lại, nên sách càng muộn càng nhiều chi tiết, chưa chắc có thêm tài liệu mới.", "en": "Details (a given name, a year, the manner of death) were added step by step across retellings, so later books have more details, not necessarily new documents."},
+    "wrong": [
+     {"vi": "Các sách muộn chắc chắn có tư liệu chính xác hơn vì đến sau.", "en": "Later books must have more accurate material simply because they came later."},
+     {"vi": "Sách cổ luôn ghi đầy đủ mọi chi tiết, nên các sách sau thì bịa ra hết.", "en": "Old books always record every detail, so later books invented everything."}
+    ],
+    "why": {"vi": "Viết muộn hơn không có nghĩa là chính xác hơn. Cũng không nên nói mọi chi tiết đời sau đều là bịa; ta chỉ nói chưa kiểm chứng được.", "en": "Later does not mean more accurate. Nor should we say every later detail is invented; we just say it cannot be checked."}
+   },
+   "limit": {
+    "right": {"vi": "Tên riêng của bà là Triệu Thị Trinh, đã được chứng minh bởi nguồn sớm nhất.", "en": "Her given name was Trieu Thi Trinh, proved by the earliest source."},
+    "wrong": [
+     {"vi": "Nguồn sớm nhất mà ta biết gọi bà là 'Triệu Ẩu'.", "en": "The earliest source we know calls her 'Trieu Au'."},
+     {"vi": "Các ghi chép cổ nói tướng Lục Dận của nhà Ngô đã dẹp cuộc nổi dậy.", "en": "The old records say the Wu general Luc Dan put down the uprising."}
+    ],
+    "why": {"vi": "Tên 'Thị Trinh' xuất hiện muộn, nên không thể nói nó là tên thật được các nguồn cổ xác nhận.", "en": "The name 'Thi Trinh' appears late, so we cannot say it is confirmed by old sources."}
+   },
+   "game": {"vi": "Trò chơi kể Bà Triệu như một nhân vật lịch sử có thật, nhưng ghi các chi tiết riêng (tên, cách mất) là kể lại về sau.", "en": "The game tells Lady Trieu as a real historical figure, but marks the particular details (her name, manner of death) as later retellings."},
+   "sources": ["Giao Châu ký (trích trong Thái Bình ngự lãm)", "Việt sử lược", "Thần tích địa phương"],
+   "review": {"vi": "Cần chuyên gia xác nhận nội dung trích dẫn Giao Châu ký và niên đại các nguồn.", "en": "An expert should confirm the quoted Record of Jiaozhou text and the source dates."}
+  },
+  {
+   "id": "nqsh",
+   "label": "disputed",
+   "era": {"vi": "Năm 981 hoặc năm 1077", "en": "AD 981 or 1077"},
+   "title": {"vi": "Ai viết 'Nam quốc sơn hà'?", "en": "Who wrote 'Nam quoc son ha'?"},
+   "question": {"vi": "Bài thơ nổi tiếng được nhiều người gắn với Lý Thường Kiệt. Nhưng các sách cổ nói gì về tác giả và hoàn cảnh ra đời?", "en": "The famous poem is often linked to Ly Thuong Kiet. But what do the old books say about its author and when it appeared?"},
+   "event": null,
+   "accounts": [
+    {
+     "id": "a", "kind": "legend", "year": 1329, "event": 1077,
+     "source": {"vi": "Việt điện u linh tập", "en": "Viet dien u linh tap (Spirits of the Viet Realm)"},
+     "author": {"vi": "Lý Tế Xuyên", "en": "Ly Te Xuyen"},
+     "says": {"vi": "Chép bài thơ như tiếng vang lên từ đền thần trong một cuộc chiến với quân Tống. Không nêu tên người làm thơ.", "en": "Records the poem as a voice from a spirit temple during a war with the Song. Names no human poet."}
+    },
+    {
+     "id": "b", "kind": "legend", "year": 1390, "event": 981,
+     "source": {"vi": "Lĩnh Nam chích quái", "en": "Linh Nam chich quai (Strange Tales of Linh Nam)"},
+     "author": {"vi": "Trần Thế Pháp biên soạn, sau có người sửa chép lại", "en": "Compiled by Tran The Phap, later revised by others"},
+     "says": {"vi": "Gắn bài thơ với cuộc chiến của Lê Hoàn năm 981, do hai thần Trương Hống và Trương Hát đọc. Không có tác giả là người.", "en": "Ties the poem to Le Hoan's war of 981, recited by the spirits Truong Hong and Truong Hat. No human author."}
+    },
+    {
+     "id": "c", "kind": "chronicle", "year": 1479, "event": 1077,
+     "source": {"vi": "Đại Việt sử ký toàn thư", "en": "Complete Annals of Dai Viet (Dai Viet su ky toan thu)"},
+     "author": {"vi": "Ngô Sĩ Liên, sử quan nhà Lê", "en": "Ngo Si Lien, a court historian of the Le"},
+     "says": {"vi": "Đặt bài thơ vào cuộc chiến 1076-1077 bên sông Như Nguyệt, như một giọng đọc từ đền thờ. Không nêu tên tác giả.", "en": "Places the poem in the war of 1076-1077 by the Nhu Nguyet river, as a voice from a temple. Names no author."}
+    }
+   ],
+   "earliest": "a",
+   "earliest_why": {"vi": "Việt điện u linh tập (khoảng năm 1329) là văn bản sớm nhất trong ba cuốn mà ta xem xét, nhưng cũng viết sau các cuộc chiến ấy hơn hai thế kỷ.", "en": "The Viet dien u linh tap (about 1329) is the earliest of the three books we look at, but it too was written more than two centuries after those wars."},
+   "explain": {
+    "right": {"vi": "Bài thơ được dùng và kể lại qua nhiều thế kỷ; mỗi sách gắn nó với một cuộc chiến và một hoàn cảnh khác. Nhiều nhà nghiên cứu nghĩ nó có thể đã có từ năm 981 rồi được dùng lại năm 1077.", "en": "The poem was used and retold over centuries; each book ties it to a different war and setting. Many researchers think it may have existed by 981 and been used again in 1077."},
+    "wrong": [
+     {"vi": "Vì mỗi sách ghi đúng một lần bài thơ được viết.", "en": "Because each book correctly records one separate writing of the poem."},
+     {"vi": "Vì các sách này đều do chính Lý Thường Kiệt viết.", "en": "Because Ly Thuong Kiet wrote all these books himself."}
+    ],
+    "why": {"vi": "Khi các nguồn xếp bài thơ vào các thời điểm khác nhau, ta kết luận thận trọng về xuất xứ, thay vì chọn một mốc chắc chắn.", "en": "When sources place the poem at different times, we conclude cautiously about its origin instead of picking one certain date."}
+   },
+   "limit": {
+    "right": {"vi": "Các sách cổ khẳng định Lý Thường Kiệt là tác giả bài thơ.", "en": "The old books state that Ly Thuong Kiet is the author of the poem."},
+    "wrong": [
+     {"vi": "Không có văn bản cổ nào trong ba sách này nêu tên một tác giả là người.", "en": "None of these three old books names a human author."},
+     {"vi": "Bài thơ được gắn với hai cuộc chiến khác nhau trong các sách khác nhau.", "en": "The poem is tied to two different wars in different books."}
+    ],
+    "why": {"vi": "Việc gắn tên Lý Thường Kiệt là suy luận và truyền thống về sau, chứ không phải điều sách cổ ghi.", "en": "Linking Ly Thuong Kiet's name is inference and later tradition, not what the old books record."}
+   },
+   "game": {"vi": "Trò chơi nói bài thơ gắn với cuộc kháng chiến của Lý Thường Kiệt nhưng tác giả chưa rõ, và nhắc có sách gắn nó với năm 981.", "en": "The game says the poem is tied to Ly Thuong Kiet's resistance but its author is unclear, and notes that one book ties it to 981."},
+   "sources": ["Việt điện u linh tập (Lý Tế Xuyên)", "Lĩnh Nam chích quái", "Đại Việt sử ký toàn thư (Ngô Sĩ Liên)", "Phan Huy Lê và các nhà nghiên cứu hiện đại"],
+   "review": {"vi": "Cần chuyên gia xác nhận Việt điện u linh tập gắn bài thơ với cuộc chiến nào và niên đại các sách.", "en": "An expert should confirm which war the Viet dien u linh tap links the poem with, and the dates of the books."}
+  },
+  {
+   "id": "ungchau",
+   "label": "disputed",
+   "era": {"vi": "Năm 1075-1076, Lý Thường Kiệt", "en": "AD 1075-1076, Ly Thuong Kiet"},
+   "title": {"vi": "Tiến đánh Ung Châu: đòn phủ đầu hay cuộc xâm lược?", "en": "The attack on Ung Chau: a pre-emptive strike or an invasion?"},
+   "question": {"vi": "Cuối năm 1075, quân Đại Việt do Lý Thường Kiệt chỉ huy đánh sang đất nhà Tống và hạ thành Ung Châu năm 1076. Mỗi bên gọi việc này khác nhau.", "en": "In late 1075, Dai Viet forces led by Ly Thuong Kiet attacked Song land and took the city of Ung Chau in 1076. Each side names this differently."},
+   "event": 1076,
+   "accounts": [
+    {
+     "id": "a", "kind": "chronicle", "year": 1345, "event": 1076,
+     "source": {"vi": "Tống sử", "en": "History of the Song (Song shi)"},
+     "author": {"vi": "Các sử quan nhà Nguyên (Thoát Thoát và đồng sự)", "en": "Yuan-dynasty court historians (Toqto'a and colleagues)"},
+     "says": {"vi": "Ghi đây là cuộc tấn công của Giao Chỉ vào các châu biên giới, với số người chết rất lớn ở Ung Châu. Quan giữ thành là Tô Giám tử tiết.", "en": "Records it as an attack by Jiaozhi on the border prefectures, with very heavy deaths at Ung Chau. The city's commander, Su Jian, died defending it."}
+    },
+    {
+     "id": "b", "kind": "modern", "year": 1999, "event": 1076,
+     "source": {"vi": "Công trình sử học quân sự Việt Nam hiện đại", "en": "Modern Vietnamese military-history scholarship"},
+     "author": {"vi": "Viện Lịch sử Quân sự Việt Nam và các tác giả khác", "en": "Vietnam Institute of Military History and other authors"},
+     "says": {"vi": "Mô tả đây là một đòn đánh phủ đầu, nhằm phá các kho và nơi tập kết của quân Tống đang chuẩn bị đánh Đại Việt.", "en": "Describes it as a pre-emptive strike, meant to destroy Song depots and assembly points while the Song prepared to attack Dai Viet."}
+    }
+   ],
+   "earliest": "a",
+   "earliest_why": {"vi": "Tống sử hoàn thành khoảng năm 1345, khoảng 270 năm sau sự kiện. Công trình hiện đại cách hơn 900 năm.", "en": "The Song shi was completed about 1345, roughly 270 years after the event. The modern work is over 900 years later."},
+   "explain": {
+    "right": {"vi": "Mỗi bên nhìn từ góc độ an ninh của mình: bên bị đánh gọi là tấn công, còn bên đánh nói đây là phòng vệ chủ động. Nhãn 'phủ đầu' hay 'xâm lược' cũng là cách giải thích mục đích.", "en": "Each side looks from its own security view: the side that was hit calls it an attack, while the side that struck calls it active defence. 'Pre-emptive' or 'invasion' is also a way of explaining intent."},
+    "wrong": [
+     {"vi": "Vì hai bên đang nói về hai thành phố khác nhau.", "en": "Because the two sides are talking about different cities."},
+     {"vi": "Vì sử Trung Hoa chưa từng nhắc đến Ung Châu.", "en": "Because Chinese history never mentions Ung Chau."}
+    ],
+    "why": {"vi": "Sự kiện (thành bị hạ, quân đánh vào đầu năm 1076) hai bên đều nhận. Khác nhau ở chỗ đặt tên và giải thích động cơ.", "en": "Both sides accept the event (the city fell, the fighting in early 1076). They differ in naming it and explaining the motive."}
+   },
+   "limit": {
+    "right": {"vi": "Ta biết chính xác có bao nhiêu người chết ở Ung Châu.", "en": "We know exactly how many people died at Ung Chau."},
+    "wrong": [
+     {"vi": "Cả hai phía đều ghi Ung Châu bị hạ vào đầu năm 1076.", "en": "Both sides record that Ung Chau fell in early 1076."},
+     {"vi": "Sử Tống ghi nhận số người chết ở Ung Châu rất lớn.", "en": "The Song history records heavy loss of life at Ung Chau."}
+    ],
+    "why": {"vi": "Con số thương vong trong sử cổ thường là ước lượng hoặc phóng đại, và các nguồn không thống nhất.", "en": "Casualty counts in old histories are often estimates or exaggerations, and the sources do not agree."}
+   },
+   "game": {"vi": "Trò chơi nêu rằng người Việt gọi là đánh phủ đầu còn sử Tống gọi là tấn công, và không đưa một con số thương vong chắc chắn.", "en": "The game says the Vietnamese call it a pre-emptive strike while Song sources call it an attack, and gives no certain casualty figure."},
+   "sources": ["Tống sử (Thoát Thoát)", "Việt Nam sử lược và các công trình sử học quân sự hiện đại"],
+   "review": {"vi": "Cần chuyên gia xác nhận cách Tống sử và Toàn thư gọi cuộc tấn công, cùng số liệu thương vong.", "en": "An expert should confirm how the Song shi and Toan thu describe the attack, and the casualty figures."}
+  }
+ ]
+}

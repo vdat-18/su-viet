@@ -1,0 +1,226 @@
+{
+ "on_title": {
+  "vi": "Tên xưa, tên nay",
+  "en": "Old Names, New Names"
+ },
+ "on_intro": {
+  "vi": "Nước ta và các nơi trong nước từng có nhiều tên. Hãy tìm xem tên xưa nay là nơi nào, và ai đã đặt tên.",
+  "en": "Our country and its places have had many names. Find where an old name is today, and who gave it."
+ },
+ "on_asof": {
+  "vi": "\"Ngày nay\" theo cách chia tỉnh, thành từ ngày 1/7/2025 (34 đơn vị). Ranh giới có thể thay đổi nữa.",
+  "en": "\"Today\" follows the provinces and cities in force since 1 July 2025 (34 units). Borders may change again."
+ },
+ "on_note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra lại. Nơi các sử gia còn bàn, ta ghi rõ.",
+  "en": "Draft, needs a teacher's check. Where historians still debate, we say so."
+ },
+ "on_progress": {
+  "vi": "Đã trả lời đúng ngay lần đầu: %d/%d tên",
+  "en": "Answered right first time: %d/%d names"
+ },
+ "on_btn_browse": {
+  "vi": "Xem danh sách các tên (%d)",
+  "en": "Browse the names (%d)"
+ },
+ "on_btn_quiz": {
+  "vi": "Đố: nơi nào ngày nay? (8 câu)",
+  "en": "Quiz: where is it today? (8 questions)"
+ },
+ "on_btn_match": {
+  "vi": "Nối tên xưa với nơi ngày nay",
+  "en": "Match old names to today's places"
+ },
+ "on_btn_pin": {
+  "vi": "Chấm tên xưa lên bản đồ (%d nơi)",
+  "en": "Pin old names on the map (%d spots)"
+ },
+ "on_empty": {
+  "vi": "Chưa có tên nào để chơi.",
+  "en": "No names to play yet."
+ },
+ "on_era_all": {
+  "vi": "Tất cả các thời",
+  "en": "All eras"
+ },
+ "on_era_pick": {
+  "vi": "Chọn thời kỳ:",
+  "en": "Choose an era:"
+ },
+ "on_count": {
+  "vi": "%d tên",
+  "en": "%d names"
+ },
+ "on_back_home": {
+  "vi": "Về trang đầu",
+  "en": "Back to start"
+ },
+ "on_what": {
+  "vi": "Là gì:",
+  "en": "What it was:"
+ },
+ "on_when": {
+  "vi": "Dùng khi nào:",
+  "en": "When used:"
+ },
+ "on_who": {
+  "vi": "Ai đặt tên:",
+  "en": "Who named it:"
+ },
+ "on_now": {
+  "vi": "Ngày nay:",
+  "en": "Today:"
+ },
+ "on_was": {
+  "vi": "Trước 7/2025: %s",
+  "en": "Before July 2025: %s"
+ },
+ "on_exposed": {
+  "vi": "Lưu ý: cách chia tỉnh đã đổi năm 2025, tên tỉnh cũ vẫn còn được dùng nhiều.",
+  "en": "Note: provinces were merged in 2025; the old province name is still widely used."
+ },
+ "on_nation": {
+  "vi": "Tên của cả nước",
+  "en": "A name of the whole country"
+ },
+ "on_label_legend": {
+  "vi": "Truyền thuyết hoặc còn tranh luận",
+  "en": "Legend or still debated"
+ },
+ "on_round": {
+  "vi": "Câu %d/%d",
+  "en": "Question %d/%d"
+ },
+ "on_mistakes": {
+  "vi": "Nhầm: %d",
+  "en": "Mistakes: %d"
+ },
+ "on_q": {
+  "vi": "Tên xưa này là nơi nào ngày nay?",
+  "en": "Where is this old name today?"
+ },
+ "on_q_era": {
+  "vi": "Thời kỳ: %s",
+  "en": "Era: %s"
+ },
+ "on_right": {
+  "vi": "Đúng rồi!",
+  "en": "Correct!"
+ },
+ "on_wrong": {
+  "vi": "Chưa đúng",
+  "en": "Not quite"
+ },
+ "on_answer": {
+  "vi": "Ngày nay: %s",
+  "en": "Today: %s"
+ },
+ "on_next": {
+  "vi": "Câu tiếp",
+  "en": "Next"
+ },
+ "on_finish": {
+  "vi": "Xem kết quả",
+  "en": "See results"
+ },
+ "on_done": {
+  "vi": "Đúng ngay lần đầu: %d/%d",
+  "en": "Right first time: %d/%d"
+ },
+ "on_all_clean": {
+  "vi": "Giỏi lắm, em nhớ hết rồi!",
+  "en": "Well done, you remembered them all!"
+ },
+ "on_some_missed": {
+  "vi": "Hãy xem lại các tên nhầm trong danh sách.",
+  "en": "Look again at the missed names in the list."
+ },
+ "on_again": {
+  "vi": "Chơi lại",
+  "en": "Play again"
+ },
+ "on_match_help": {
+  "vi": "Chạm một tên xưa, rồi chạm nơi ngày nay của nó (hoặc ngược lại).",
+  "en": "Tap an old name, then the place it is today (or the other way round)."
+ },
+ "on_match_left": {
+  "vi": "Tên xưa",
+  "en": "Old name"
+ },
+ "on_match_right": {
+  "vi": "Ngày nay",
+  "en": "Today"
+ },
+ "on_match_ok": {
+  "vi": "Đúng cặp!",
+  "en": "A pair!"
+ },
+ "on_match_no": {
+  "vi": "Chưa phải cặp, thử lại.",
+  "en": "Not a pair, try again."
+ },
+ "on_match_pick": {
+  "vi": "Chọn một ô ở cột bên kia.",
+  "en": "Pick one on the other side."
+ },
+ "on_match_done": {
+  "vi": "Nối xong! Nhầm %d lần.",
+  "en": "All matched! %d mistakes."
+ },
+ "on_pin_round": {
+  "vi": "Nơi %d/%d",
+  "en": "Spot %d/%d"
+ },
+ "on_pin_score": {
+  "vi": "Điểm: %d",
+  "en": "Score: %d"
+ },
+ "on_pin_find": {
+  "vi": "Tìm: %s",
+  "en": "Find: %s"
+ },
+ "on_pin_clue": {
+  "vi": "Ngày nay là: %s",
+  "en": "Today it is: %s"
+ },
+ "on_pin_tap": {
+  "vi": "Chạm lên bản đồ, hoặc dùng phím mũi tên (Shift = nhanh) rồi Enter.",
+  "en": "Tap the map, or use the arrow keys (Shift = faster) and press Enter."
+ },
+ "on_pin_placed": {
+  "vi": "Kéo để chỉnh, rồi bấm Chốt.",
+  "en": "Drag to adjust, then press Confirm."
+ },
+ "on_pin_confirm": {
+  "vi": "Chốt",
+  "en": "Confirm"
+ },
+ "on_pin_great": {
+  "vi": "Rất gần! Lệch khoảng %d km.",
+  "en": "Very close! About %d km off."
+ },
+ "on_pin_good": {
+  "vi": "Khá gần, lệch khoảng %d km.",
+  "en": "Quite close, about %d km off."
+ },
+ "on_pin_ok": {
+  "vi": "Tạm được, lệch khoảng %d km.",
+  "en": "Fair, about %d km off."
+ },
+ "on_pin_miss": {
+  "vi": "Còn xa, lệch khoảng %d km.",
+  "en": "Far off, about %d km."
+ },
+ "on_pin_next": {
+  "vi": "Nơi tiếp",
+  "en": "Next spot"
+ },
+ "on_pin_total": {
+  "vi": "Tổng điểm %d/%d. Gần đúng: %d/%d nơi.",
+  "en": "Total %d/%d. Close: %d/%d spots."
+ },
+ "on_pin_none": {
+  "vi": "Chưa có nơi nào để chấm lên bản đồ.",
+  "en": "No spots to pin yet."
+ }
+}

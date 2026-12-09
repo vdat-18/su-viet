@@ -1,0 +1,1625 @@
+{
+ "note": "AI draft, needs teacher review. Vietnamese events use the game's episode ids; world events are widely attested dates (see docs/research/world_time.md). approx=true means 'khoang / c.'. label: true | legend.",
+ "events": [
+  {
+   "id": "dongson",
+   "year": -500,
+   "approx": true,
+   "episode": "ep00_tiensu_dongson",
+   "label": "true",
+   "vi": "Văn hóa Đông Sơn: lúa nước, đúc đồng, trống đồng",
+   "en": "The Dong Son culture: rice farming, bronze casting, bronze drums",
+   "why": {
+    "vi": "Nhiều nơi trên thế giới cùng bước vào thời đại kim loại và xây dựng các nền văn hóa lớn; mỗi nơi phát triển riêng, không có bằng chứng về ảnh hưởng trực tiếp giữa chúng.",
+    "en": "Many places entered the age of metals and built great cultures; each developed on its own, with no evidence of direct influence between them."
+   },
+   "world": [
+    {
+     "id": "persia550",
+     "year": -550,
+     "approx": false,
+     "region": "wa",
+     "vi": "Cyrus Đại đế lập đế quốc Ba Tư Achaemenid",
+     "en": "Cyrus the Great founds the Achaemenid Persian Empire"
+    },
+    {
+     "id": "nok500",
+     "year": -500,
+     "approx": true,
+     "region": "af",
+     "vi": "Văn hóa Nok ở Tây Phi (Nigeria) có tượng đất nung và luyện sắt",
+     "en": "The Nok culture of West Africa (Nigeria) makes terracotta figures and smelts iron"
+    }
+   ]
+  },
+  {
+   "id": "adv",
+   "year": -257,
+   "approx": true,
+   "episode": "ep02_aduongvuong",
+   "label": "legend",
+   "vi": "An Dương Vương lập nước Âu Lạc, xây thành Cổ Loa (năm theo truyền thống)",
+   "en": "An Duong Vuong founds Au Lac and builds Co Loa citadel (traditional date)",
+   "why": {
+    "vi": "Thế kỷ 3 TCN là thời các nhà nước lớn hình thành ở châu Á; Âu Lạc nhỏ hơn nhiều so với Tần hay Maurya, nhưng cùng thuộc làn sóng xây dựng nhà nước và thành lũy.",
+    "en": "The 3rd century BCE saw large states form across Asia; Au Lac was much smaller than Qin or Maurya, but belongs to the same wave of state and fortress building."
+   },
+   "world": [
+    {
+     "id": "asoka268",
+     "year": -268,
+     "approx": true,
+     "region": "in",
+     "vi": "Vua Asoka trị vì đế quốc Maurya (khoảng 268-232 TCN)",
+     "en": "King Ashoka rules the Mauryan Empire (c. 268-232 BCE)"
+    },
+    {
+     "id": "qin221",
+     "year": -221,
+     "approx": false,
+     "region": "cn",
+     "vi": "Tần Thủy Hoàng thống nhất Trung Hoa",
+     "en": "Qin Shi Huang unifies China"
+    }
+   ]
+  },
+  {
+   "id": "triuda",
+   "year": -179,
+   "approx": false,
+   "episode": "ep03_trieuda",
+   "label": "legend",
+   "vi": "Triệu Đà sáp nhập Âu Lạc vào Nam Việt (năm theo sử cũ)",
+   "en": "Trieu Da joins Au Lac to Nam Viet (date from the old chronicles)",
+   "why": {
+    "vi": "Triệu Đà là tướng cũ của nhà Tần; Nam Việt ra đời từ sự tan rã của Tần và đứng cạnh nhà Hán mới lập. Đây là cùng một bối cảnh Đông Á, nhưng ngày tháng của Nam Việt chủ yếu theo sử Việt và sử Trung Hoa.",
+    "en": "Trieu Da was a former Qin officer; Nam Viet arose from Qin's collapse beside the newly founded Han. Same East Asian setting, though its dates rest mainly on Vietnamese and Chinese chronicles."
+   },
+   "world": [
+    {
+     "id": "han202",
+     "year": -202,
+     "approx": false,
+     "region": "cn",
+     "vi": "Lưu Bang lập nhà Hán",
+     "en": "Liu Bang founds the Han dynasty"
+    },
+    {
+     "id": "carthage146",
+     "year": -146,
+     "approx": false,
+     "region": "eu",
+     "vi": "La Mã phá hủy thành Carthage",
+     "en": "Rome destroys Carthage"
+    }
+   ]
+  },
+  {
+   "id": "han111",
+   "year": -111,
+   "approx": false,
+   "episode": "ep03_trieuda",
+   "label": "true",
+   "vi": "Nhà Hán chiếm Nam Việt, bắt đầu thời Bắc thuộc lần thứ nhất",
+   "en": "The Han conquer Nam Viet, starting the first period of Chinese rule",
+   "why": {
+    "vi": "Cùng một đế quốc Hán mở rộng ở nhiều hướng: xuống phương Nam, sang phía Đông (Triều Tiên) và phía Tây.",
+    "en": "One Han empire expanding in several directions: south, east (Korea) and west."
+   },
+   "world": [
+    {
+     "id": "zhangqian138",
+     "year": -138,
+     "approx": false,
+     "region": "cn",
+     "vi": "Trương Khiên được Hán Vũ Đế phái tây sứ, mở đường cho Con đường Tơ lụa",
+     "en": "Zhang Qian is sent west by Emperor Wu of Han, opening the way for the Silk Road"
+    },
+    {
+     "id": "gojoseon108",
+     "year": -108,
+     "approx": false,
+     "region": "ea",
+     "vi": "Nhà Hán diệt Cổ Triều Tiên (Gojoseon)",
+     "en": "The Han conquer Gojoseon in Korea"
+    }
+   ]
+  },
+  {
+   "id": "hbt",
+   "year": 40,
+   "approx": false,
+   "episode": "ep04_haibatrung",
+   "label": "true",
+   "vi": "Hai Bà Trưng khởi nghĩa chống nhà Hán",
+   "en": "The Trung sisters rise against Han rule",
+   "why": {
+    "vi": "Khởi nghĩa nổ ra chỉ 15 năm sau khi nhà Đông Hán được dựng lại, và bị Mã Viện của chính nhà Hán đàn áp (năm 43). Cùng lúc La Mã bắt đầu chiếm đảo Britannia.",
+    "en": "The revolt began 15 years after the Eastern Han was restored and was put down by Han general Ma Yuan (43). In the same years Rome began conquering Britain."
+   },
+   "world": [
+    {
+     "id": "guangwu25",
+     "year": 25,
+     "approx": false,
+     "region": "cn",
+     "vi": "Quang Vũ Đế lập lại nhà Hán (Đông Hán)",
+     "en": "Emperor Guangwu restores the Han (Eastern Han)"
+    },
+    {
+     "id": "britain43",
+     "year": 43,
+     "approx": false,
+     "region": "eu",
+     "vi": "La Mã bắt đầu chinh phục đảo Britannia",
+     "en": "Rome begins its conquest of Britain"
+    }
+   ]
+  },
+  {
+   "id": "khulien",
+   "year": 192,
+   "approx": true,
+   "episode": "ep04b_champa",
+   "label": "true",
+   "vi": "Khu Liên lập nước Lâm Ấp, tiền thân của Chăm Pa (khoảng 192)",
+   "en": "Khu Lien founds Lam Ap, forerunner of Champa (c. 192)",
+   "why": {
+    "vi": "Nhà Hán suy yếu cuối thế kỷ 2 nên nhiều vùng biên cương tách ra; Lâm Ấp xuất hiện đúng lúc đó theo sử Trung Hoa.",
+    "en": "As the Han weakened in the late 2nd century, frontier regions broke away; Chinese records place Lam Ap's birth at that time."
+   },
+   "world": [
+    {
+     "id": "turban184",
+     "year": 184,
+     "approx": false,
+     "region": "cn",
+     "vi": "Khởi nghĩa Khăn Vàng chấn động nhà Hán",
+     "en": "The Yellow Turban Rebellion shakes the Han"
+    },
+    {
+     "id": "guandu200",
+     "year": 200,
+     "approx": false,
+     "region": "cn",
+     "vi": "Trận Quan Độ: Tào Tháo thắng Viên Thiệu, mở đường thống nhất miền Bắc Trung Hoa",
+     "en": "Battle of Guandu: Cao Cao defeats Yuan Shao, paving the way to controlling northern China"
+    }
+   ]
+  },
+  {
+   "id": "funan",
+   "year": 245,
+   "approx": true,
+   "episode": "ep04c_phunam_oceo",
+   "label": "true",
+   "vi": "Sứ đoàn Trung Hoa (Khang Thái, Chu Ứng) tới Phù Nam, khoảng năm 245",
+   "en": "Chinese envoys (Kang Tai, Zhu Ying) visit Funan, about 245",
+   "why": {
+    "vi": "Chuyến đi của sứ giả nhà Ngô để lại ghi chép sớm nhất về Phù Nam. Đông Á đang chia ba nước nhưng các tuyến buôn bán đường biển vẫn nối Đông Nam Á với Trung Hoa và Ấn Độ.",
+    "en": "The Wu envoys' trip left the earliest written account of Funan. East Asia was split in three, yet sea trade still linked Southeast Asia with China and India."
+   },
+   "world": [
+    {
+     "id": "hanend220b",
+     "year": 220,
+     "approx": false,
+     "region": "cn",
+     "vi": "Nhà Hán chấm dứt, Trung Hoa vào thời Tam Quốc",
+     "en": "The Han ends; China enters the Three Kingdoms"
+    },
+    {
+     "id": "sasanian224",
+     "year": 224,
+     "approx": false,
+     "region": "wa",
+     "vi": "Ardashir lập triều đại Sasanian ở Ba Tư",
+     "en": "Ardashir founds the Sasanian dynasty in Persia"
+    }
+   ]
+  },
+  {
+   "id": "batrieu",
+   "year": 248,
+   "approx": false,
+   "episode": "ep05_batrieu",
+   "label": "true",
+   "vi": "Bà Triệu khởi nghĩa chống nhà Ngô",
+   "en": "Lady Trieu rises against the Wu",
+   "why": {
+    "vi": "Trung Hoa đang chia thành Tam Quốc; Giao Châu thuộc nước Ngô. Ở phương Tây, La Mã bước vào cuộc khủng hoảng kéo dài sau năm 235.",
+    "en": "China was split into Three Kingdoms and Giao Chau belonged to Wu. In the west, Rome entered a long crisis after 235."
+   },
+   "world": [
+    {
+     "id": "crisis235",
+     "year": 235,
+     "approx": false,
+     "region": "eu",
+     "vi": "Khủng hoảng thế kỷ 3 của La Mã bắt đầu (từ năm 235)",
+     "en": "Rome's Third-Century Crisis begins (from 235)"
+    },
+    {
+     "id": "valerian260",
+     "year": 260,
+     "approx": false,
+     "region": "wa",
+     "vi": "Shapur I của Ba Tư bắt hoàng đế La Mã Valerian",
+     "en": "Shapur I of Persia captures the Roman emperor Valerian"
+    }
+   ]
+  },
+  {
+   "id": "lyby",
+   "year": 544,
+   "approx": false,
+   "episode": "ep06_lynamde",
+   "label": "true",
+   "vi": "Lý Bí xưng Nam Việt Đế, lập nước Vạn Xuân",
+   "en": "Ly Bi proclaims himself emperor and founds Van Xuan",
+   "why": {
+    "vi": "Những năm 530-540 là lúc Đông La Mã dưới Justinian đúc bộ luật và xây Hagia Sophia, trong khi Giao Châu lập nhà nước riêng. Hai việc độc lập nhau.",
+    "en": "In the 530s-540s the Eastern Roman Empire under Justinian codified law and built Hagia Sophia while Giao Chau set up its own state. The two were independent."
+   },
+   "world": [
+    {
+     "id": "justinian529",
+     "year": 529,
+     "approx": false,
+     "region": "eu",
+     "vi": "Đông La Mã ban hành bộ luật Justinian",
+     "en": "The Eastern Roman Empire issues the Code of Justinian"
+    },
+    {
+     "id": "sophia537",
+     "year": 537,
+     "approx": false,
+     "region": "eu",
+     "vi": "Hoàn thành nhà thờ Hagia Sophia ở Constantinople",
+     "en": "Hagia Sophia is completed in Constantinople"
+    }
+   ]
+  },
+  {
+   "id": "anam679",
+   "year": 679,
+   "approx": false,
+   "episode": "ep07_maithucloan_phunghung",
+   "label": "true",
+   "vi": "Nhà Đường lập An Nam đô hộ phủ",
+   "en": "The Tang set up the Protectorate of Annam",
+   "why": {
+    "vi": "Thế kỷ 7 là thời nhà Đường hùng mạnh ở Đông Á, Hồi giáo mở rộng ở Tây Á, và Srivijaya nổi lên ở quần đảo Đông Nam Á.",
+    "en": "The 7th century saw a strong Tang in East Asia, expanding Islamic rule in West Asia, and Srivijaya rising in maritime Southeast Asia."
+   },
+   "world": [
+    {
+     "id": "umayyad661",
+     "year": 661,
+     "approx": false,
+     "region": "wa",
+     "vi": "Triều Umayyad lập ra, Damascus làm thủ đô",
+     "en": "The Umayyad caliphate begins, with Damascus as capital"
+    },
+    {
+     "id": "srivijaya683",
+     "year": 683,
+     "approx": false,
+     "region": "sea",
+     "vi": "Bia Kedukan Bukit (683) ghi việc lập vương quốc Srivijaya",
+     "en": "The Kedukan Bukit inscription (683) records the founding of Srivijaya"
+    }
+   ]
+  },
+  {
+   "id": "mtl722",
+   "year": 722,
+   "approx": false,
+   "episode": "ep07_maithucloan_phunghung",
+   "label": "true",
+   "vi": "Mai Thúc Loan (Mai Hắc Đế) khởi nghĩa",
+   "en": "Mai Thuc Loan (the Black Emperor) rises",
+   "why": {
+    "vi": "Đầu thế kỷ 8 ở nhiều nơi có các triều đình lớn: Nara ở Nhật, Umayyad mở rộng sang Iberia.",
+    "en": "The early 8th century saw major courts elsewhere: Nara in Japan, and the Umayyads expanding into Iberia."
+   },
+   "world": [
+    {
+     "id": "iberia711",
+     "year": 711,
+     "approx": false,
+     "region": "eu",
+     "vi": "Quân Hồi giáo bắt đầu chinh phục bán đảo Iberia",
+     "en": "Muslim armies begin the conquest of the Iberian Peninsula"
+    },
+    {
+     "id": "nara710",
+     "year": 710,
+     "approx": false,
+     "region": "ea",
+     "vi": "Nhật Bản dời đô về Heijo-kyo (Nara)",
+     "en": "Japan moves its capital to Heijo-kyo (Nara)"
+    }
+   ]
+  },
+  {
+   "id": "phunghung",
+   "year": 791,
+   "approx": true,
+   "episode": "ep07_maithucloan_phunghung",
+   "label": "true",
+   "vi": "Phùng Hưng nổi dậy, được tôn là Bố Cái Đại Vương (khoảng 791)",
+   "en": "Phung Hung rises and is called Bo Cai Dai Vuong (c. 791)",
+   "why": {
+    "vi": "Cuối thế kỷ 8 đầu thế kỷ 9 là lúc Charlemagne được tôn làm hoàng đế ở châu Âu và Nhật Bản dời đô sang Heian-kyo.",
+    "en": "The late 8th and early 9th centuries saw Charlemagne crowned emperor in Europe and Japan move its capital to Heian-kyo."
+   },
+   "world": [
+    {
+     "id": "heian794",
+     "year": 794,
+     "approx": false,
+     "region": "ea",
+     "vi": "Nhật Bản dời đô đến Heian-kyo (Kyoto)",
+     "en": "Japan moves its capital to Heian-kyo (Kyoto)"
+    },
+    {
+     "id": "charlemagne800",
+     "year": 800,
+     "approx": false,
+     "region": "eu",
+     "vi": "Charlemagne được tôn làm hoàng đế ở Roma",
+     "en": "Charlemagne is crowned emperor in Rome"
+    }
+   ]
+  },
+  {
+   "id": "khuc905",
+   "year": 905,
+   "approx": false,
+   "episode": "ep08_khuc",
+   "label": "true",
+   "vi": "Khúc Thừa Dụ giành quyền tự chủ ở Giao Châu",
+   "en": "Khuc Thua Du takes self-rule in Giao Chau",
+   "why": {
+    "vi": "Cùng lúc nhà Đường suy tàn và sụp đổ (907) nên các vùng xa trung tâm có cơ hội tự chủ; ở Bắc Phi triều Fatimid xuất hiện.",
+    "en": "The Tang was collapsing (907), giving distant regions room for self-rule; in North Africa the Fatimid caliphate emerged."
+   },
+   "world": [
+    {
+     "id": "tangend907",
+     "year": 907,
+     "approx": false,
+     "region": "cn",
+     "vi": "Nhà Đường sụp đổ, bắt đầu thời Ngũ đại thập quốc",
+     "en": "The Tang falls, starting the Five Dynasties and Ten Kingdoms"
+    },
+    {
+     "id": "fatimid909",
+     "year": 909,
+     "approx": false,
+     "region": "af",
+     "vi": "Triều Fatimid được lập ở Ifriqiya (Bắc Phi)",
+     "en": "The Fatimid caliphate is established in Ifriqiya (North Africa)"
+    }
+   ]
+  },
+  {
+   "id": "bachdang938",
+   "year": 938,
+   "approx": false,
+   "episode": "ep11_bachdang938",
+   "label": "true",
+   "vi": "Ngô Quyền thắng quân Nam Hán trên sông Bạch Đằng",
+   "en": "Ngo Quyen defeats the Southern Han on the Bach Dang River",
+   "why": {
+    "vi": "Thập niên 930 có nhiều nhà nước kết thúc thời phân tán: Goryeo thống nhất Triều Tiên, Otto I lên ngôi ở Đức.",
+    "en": "The 930s saw several states end an age of fragmentation: Goryeo unified Korea and Otto I took the throne in Germany."
+   },
+   "world": [
+    {
+     "id": "goryeo936",
+     "year": 936,
+     "approx": false,
+     "region": "ea",
+     "vi": "Goryeo thống nhất bán đảo Triều Tiên",
+     "en": "Goryeo unifies the Korean peninsula"
+    },
+    {
+     "id": "otto936",
+     "year": 936,
+     "approx": false,
+     "region": "eu",
+     "vi": "Otto I lên ngôi vua nước Đông Frank (Đức)",
+     "en": "Otto I becomes king of East Francia (Germany)"
+    }
+   ]
+  },
+  {
+   "id": "dinh968",
+   "year": 968,
+   "approx": false,
+   "episode": "ep12_dinhbolinh",
+   "label": "true",
+   "vi": "Đinh Bộ Lĩnh lên ngôi, đặt tên nước Đại Cồ Việt",
+   "en": "Dinh Bo Linh takes the throne and names the state Dai Co Viet",
+   "why": {
+    "vi": "Cuối thập niên 960 nhà Tống thống nhất Trung Hoa còn Fatimid chiếm Ai Cập và lập Cairo; đó là các triều đại mới ở nhiều nơi.",
+    "en": "In the 960s the Song reunified China, and the Fatimids took Egypt and founded Cairo; new dynasties appeared in many places."
+   },
+   "world": [
+    {
+     "id": "song960",
+     "year": 960,
+     "approx": false,
+     "region": "cn",
+     "vi": "Triệu Khuông Dận lập nhà Tống",
+     "en": "Zhao Kuangyin founds the Song dynasty"
+    },
+    {
+     "id": "cairo969",
+     "year": 969,
+     "approx": false,
+     "region": "af",
+     "vi": "Triều Fatimid chiếm Ai Cập và lập thành Cairo",
+     "en": "The Fatimids conquer Egypt and found Cairo"
+    }
+   ]
+  },
+  {
+   "id": "lehoan981",
+   "year": 981,
+   "approx": false,
+   "episode": "ep13_lehoan981",
+   "label": "true",
+   "vi": "Lê Hoàn đánh bại quân Tống xâm lược",
+   "en": "Le Hoan defeats the invading Song army",
+   "why": {
+    "vi": "Cuối thế kỷ 10 là lúc nhiều quốc gia châu Âu thành hình: Pháp (Capet) và Rus Kyiv theo Kitô giáo.",
+    "en": "The late 10th century is when several European states took shape: France under the Capetians, and Kievan Rus adopting Christianity."
+   },
+   "world": [
+    {
+     "id": "capet987",
+     "year": 987,
+     "approx": false,
+     "region": "eu",
+     "vi": "Hugh Capet lên làm vua nước Pháp",
+     "en": "Hugh Capet becomes king of France"
+    },
+    {
+     "id": "rus988",
+     "year": 988,
+     "approx": false,
+     "region": "eu",
+     "vi": "Công quốc Kyiv (Rus) theo Kitô giáo (theo truyền thống năm 988)",
+     "en": "Kievan Rus adopts Christianity (traditionally 988)"
+    }
+   ]
+  },
+  {
+   "id": "thanglong1010",
+   "year": 1010,
+   "approx": false,
+   "episode": "ep14_lythaito1010",
+   "label": "true",
+   "vi": "Lý Thái Tổ dời đô về Thăng Long",
+   "en": "Ly Thai To moves the capital to Thang Long",
+   "why": {
+    "vi": "Đầu thế kỷ 11 các triều đình lớn đồng thời xây công trình lớn: đền Brihadisvara của Chola ở Ấn Độ và văn học cung đình Heian ở Nhật.",
+    "en": "In the early 11th century great courts built on a grand scale: the Chola temple of Brihadisvara in India, and Heian court literature in Japan."
+   },
+   "world": [
+    {
+     "id": "brihad1010",
+     "year": 1010,
+     "approx": false,
+     "region": "in",
+     "vi": "Vua Rajaraja I của Chola hoàn thành đền Brihadisvara ở Thanjavur",
+     "en": "Chola king Rajaraja I completes the Brihadisvara temple at Thanjavur"
+    },
+    {
+     "id": "genji1008",
+     "year": 1008,
+     "approx": true,
+     "region": "ea",
+     "vi": "Murasaki Shikibu viết Truyện Genji (khoảng 1008)",
+     "en": "Murasaki Shikibu writes The Tale of Genji (c. 1008)"
+    }
+   ]
+  },
+  {
+   "id": "vanmieu1070",
+   "year": 1070,
+   "approx": false,
+   "episode": "ep15_lythuongkiet1077",
+   "label": "true",
+   "vi": "Lý Thánh Tông cho dựng Văn Miếu ở Thăng Long",
+   "en": "Ly Thanh Tong builds the Temple of Literature in Thang Long",
+   "why": {
+    "vi": "Cùng thời kỳ, ở nhiều nơi quyền lực và biên giới thay đổi lớn: người Norman chiếm Anh, người Seljuk thắng Byzantine.",
+    "en": "In the same years power and borders shifted greatly elsewhere: the Normans took England and the Seljuks beat the Byzantines."
+   },
+   "world": [
+    {
+     "id": "hastings1066",
+     "year": 1066,
+     "approx": false,
+     "region": "eu",
+     "vi": "Trận Hastings: người Norman chiếm nước Anh",
+     "en": "Battle of Hastings: the Normans conquer England"
+    },
+    {
+     "id": "manzikert1071",
+     "year": 1071,
+     "approx": false,
+     "region": "wa",
+     "vi": "Trận Manzikert: người Seljuk thắng quân Byzantine",
+     "en": "Battle of Manzikert: the Seljuks defeat the Byzantines"
+    }
+   ]
+  },
+  {
+   "id": "nhunguyet1077",
+   "year": 1077,
+   "approx": false,
+   "episode": "ep15_lythuongkiet1077",
+   "label": "true",
+   "vi": "Lý Thường Kiệt đánh Tống, phòng tuyến sông Như Nguyệt",
+   "en": "Ly Thuong Kiet fights the Song at the Nhu Nguyet River line",
+   "why": {
+    "vi": "Cuối thế kỷ 11 là thời cao điểm của cuộc đấu tranh giữa giáo hoàng và hoàng đế ở châu Âu, rồi Thập tự chinh. Hai khu vực không liên quan trực tiếp.",
+    "en": "The late 11th century saw Europe's struggle between pope and emperor, then the Crusades. The two regions were not directly linked."
+   },
+   "world": [
+    {
+     "id": "canossa1077",
+     "year": 1077,
+     "approx": false,
+     "region": "eu",
+     "vi": "Hoàng đế Heinrich IV đến Canossa gặp Giáo hoàng Gregory VII",
+     "en": "Emperor Henry IV goes to Canossa to meet Pope Gregory VII"
+    },
+    {
+     "id": "crusade1096",
+     "year": 1096,
+     "approx": false,
+     "region": "eu",
+     "vi": "Cuộc Thập tự chinh thứ nhất bắt đầu",
+     "en": "The First Crusade begins"
+    }
+   ]
+  },
+  {
+   "id": "tran1226",
+   "year": 1226,
+   "approx": false,
+   "episode": "ep16_diephong_mongnguyen",
+   "label": "true",
+   "vi": "Trần Cảnh lên ngôi, nhà Trần thay nhà Lý",
+   "en": "Tran Canh takes the throne; the Tran replace the Ly",
+   "why": {
+    "vi": "Đầu thế kỷ 13 đế quốc Mông Cổ vươn lên và chẳng bao lâu sẽ chạm tới Đại Việt; cùng lúc Mali hình thành ở Tây Phi.",
+    "en": "In the early 13th century the Mongol empire rose and would soon reach Dai Viet; at the same time Mali took shape in West Africa."
+   },
+   "world": [
+    {
+     "id": "genghis1206",
+     "year": 1206,
+     "approx": false,
+     "region": "ea",
+     "vi": "Thiết Mộc Chân được tôn là Thành Cát Tư Hãn",
+     "en": "Temujin is proclaimed Genghis Khan"
+    },
+    {
+     "id": "magna1215",
+     "year": 1215,
+     "approx": false,
+     "region": "eu",
+     "vi": "Vua John của Anh ký Magna Carta",
+     "en": "King John of England seals Magna Carta"
+    },
+    {
+     "id": "mali1235",
+     "year": 1235,
+     "approx": true,
+     "region": "af",
+     "vi": "Sundiata thắng trận Kirina, lập đế quốc Mali (khoảng 1235)",
+     "en": "Sundiata wins at Kirina, founding the Mali Empire (c. 1235)"
+    }
+   ]
+  },
+  {
+   "id": "mongol1258",
+   "year": 1258,
+   "approx": false,
+   "episode": "ep16_diephong_mongnguyen",
+   "label": "true",
+   "vi": "Quân Mông Cổ đánh Đại Việt lần thứ nhất; Trần Thái Tông kháng chiến",
+   "en": "The Mongols attack Dai Viet for the first time",
+   "why": {
+    "vi": "Đây là cùng một làn sóng Mông Cổ: năm 1258 họ vừa đánh Đại Việt vừa chiếm Baghdad. Hai sự kiện cùng thuộc một cuộc mở rộng của đế quốc Mông Cổ.",
+    "en": "The same Mongol wave: in 1258 they attacked Dai Viet and took Baghdad. Both belong to one phase of Mongol expansion."
+   },
+   "world": [
+    {
+     "id": "baghdad1258",
+     "year": 1258,
+     "approx": false,
+     "region": "wa",
+     "vi": "Mông Cổ chiếm Baghdad, kết thúc Caliphate Abbasid ở đó",
+     "en": "The Mongols sack Baghdad, ending the Abbasid caliphate there"
+    },
+    {
+     "id": "ainjalut1260",
+     "year": 1260,
+     "approx": false,
+     "region": "af",
+     "vi": "Trận Ain Jalut: quân Mamluk của Ai Cập chặn Mông Cổ",
+     "en": "Battle of Ain Jalut: Egypt's Mamluks halt the Mongols"
+    }
+   ]
+  },
+  {
+   "id": "bachdang1288",
+   "year": 1288,
+   "approx": false,
+   "episode": "ep17_bachdang1288",
+   "label": "true",
+   "vi": "Trần Hưng Đạo thắng quân Nguyên trên sông Bạch Đằng",
+   "en": "Tran Hung Dao defeats the Yuan on the Bach Dang River",
+   "why": {
+    "vi": "Nhà Nguyên của Mông Cổ cùng lúc tấn công nhiều nước: Nam Tống (1279), Nhật Bản (1274 và 1281), Đại Việt (1258, 1285, 1288).",
+    "en": "The Mongol Yuan attacked many states in the same decades: Southern Song (1279), Japan (1274 and 1281), Dai Viet (1258, 1285, 1288)."
+   },
+   "world": [
+    {
+     "id": "yamen1279",
+     "year": 1279,
+     "approx": false,
+     "region": "cn",
+     "vi": "Nhà Nam Tống bị nhà Nguyên tiêu diệt",
+     "en": "The Southern Song is destroyed by the Yuan"
+    },
+    {
+     "id": "japan1281",
+     "year": 1281,
+     "approx": false,
+     "region": "ea",
+     "vi": "Mông Cổ đưa hạm đội xâm lược Nhật Bản lần thứ hai",
+     "en": "The Mongols send a second invasion fleet against Japan"
+    }
+   ]
+  },
+  {
+   "id": "ho1400",
+   "year": 1400,
+   "approx": false,
+   "episode": "ep17b_nhaho1400",
+   "label": "true",
+   "vi": "Hồ Quý Ly lập nhà Hồ, đặt quốc hiệu Đại Ngu",
+   "en": "Ho Quy Ly founds the Ho dynasty and names the state Dai Ngu",
+   "why": {
+    "vi": "Nhà Minh vừa lập (1368) và sắp phát động những chuyến hải hành lớn của Trịnh Hòa.",
+    "en": "The Ming had just been founded (1368) and would soon launch Zheng He's great voyages."
+   },
+   "world": [
+    {
+     "id": "ming1368",
+     "year": 1368,
+     "approx": false,
+     "region": "cn",
+     "vi": "Chu Nguyên Chương lập nhà Minh",
+     "en": "Zhu Yuanzhang founds the Ming dynasty"
+    },
+    {
+     "id": "zhenghe1405",
+     "year": 1405,
+     "approx": false,
+     "region": "cn",
+     "vi": "Trịnh Hòa bắt đầu chuyến hải hành đầu tiên",
+     "en": "Zheng He begins his first great voyage"
+    }
+   ]
+  },
+  {
+   "id": "minh1407",
+   "year": 1407,
+   "approx": false,
+   "episode": "ep17b_nhaho1400",
+   "label": "true",
+   "vi": "Nhà Minh chiếm Đại Ngu, bắt đầu thời thuộc Minh",
+   "en": "The Ming conquer Dai Ngu, starting Ming rule",
+   "why": {
+    "vi": "Cùng triều Minh: năm 1405 hạm đội Trịnh Hòa xuất phát, đi qua Đông Nam Á tới Ấn Độ. Cũng năm đó Timur, người lập đế quốc ở Trung Á, qua đời.",
+    "en": "The same Ming dynasty: in 1405 Zheng He's fleet set out through Southeast Asia to India. That year Timur, who built an empire in Central Asia, also died."
+   },
+   "world": [
+    {
+     "id": "zhenghe1405b",
+     "year": 1405,
+     "approx": false,
+     "region": "sea",
+     "vi": "Hạm đội Trịnh Hòa tới các cảng Đông Nam Á và Ấn Độ",
+     "en": "Zheng He's fleet reaches ports in Southeast Asia and India"
+    },
+    {
+     "id": "timur1405",
+     "year": 1405,
+     "approx": false,
+     "region": "wa",
+     "vi": "Timur qua đời khi đang chuẩn bị đánh nhà Minh",
+     "en": "Timur dies while preparing a campaign against the Ming"
+    }
+   ]
+  },
+  {
+   "id": "laison1428",
+   "year": 1428,
+   "approx": false,
+   "episode": "ep18_lamson1418",
+   "label": "true",
+   "vi": "Lê Lợi đánh thắng quân Minh, lên ngôi, lập nhà Hậu Lê",
+   "en": "Le Loi defeats the Ming, takes the throne and founds the Later Le",
+   "why": {
+    "vi": "Thập niên 1420 là lúc Liên minh Ba bên Aztec lập ra ở Mexico, còn ở Pháp Jeanne d'Arc giải vây Orléans.",
+    "en": "The 1420s saw the Aztec Triple Alliance form in Mexico, while in France Joan of Arc lifted the siege of Orleans."
+   },
+   "world": [
+    {
+     "id": "aztec1428",
+     "year": 1428,
+     "approx": true,
+     "region": "am",
+     "vi": "Liên minh Ba bên Aztec hình thành ở Mexico (khoảng 1428)",
+     "en": "The Aztec Triple Alliance forms in Mexico (c. 1428)"
+    },
+    {
+     "id": "orleans1429",
+     "year": 1429,
+     "approx": false,
+     "region": "eu",
+     "vi": "Jeanne d'Arc giải vây Orléans",
+     "en": "Joan of Arc lifts the siege of Orleans"
+    }
+   ]
+  },
+  {
+   "id": "champa1471",
+   "year": 1471,
+   "approx": false,
+   "episode": "ep19_lethanhtong",
+   "label": "true",
+   "vi": "Lê Thánh Tông đánh Chiêm Thành, chiếm kinh đô Vijaya",
+   "en": "Le Thanh Tong attacks Champa and takes its capital Vijaya",
+   "why": {
+    "vi": "Giữa thế kỷ 15 nhiều trung tâm quyền lực đổi thay: Constantinople rơi vào tay Ottoman (1453), Songhai tiến lên ở Tây Phi.",
+    "en": "In the mid-15th century power centres shifted: Constantinople fell to the Ottomans (1453) and Songhai rose in West Africa."
+   },
+   "world": [
+    {
+     "id": "constant1453",
+     "year": 1453,
+     "approx": false,
+     "region": "eu",
+     "vi": "Ottoman chiếm Constantinople",
+     "en": "The Ottomans take Constantinople"
+    },
+    {
+     "id": "timbuktu1468",
+     "year": 1468,
+     "approx": false,
+     "region": "af",
+     "vi": "Sunni Ali của Songhai chiếm Timbuktu",
+     "en": "Sunni Ali of Songhai captures Timbuktu"
+    }
+   ]
+  },
+  {
+   "id": "lethanhtong1497",
+   "year": 1497,
+   "approx": false,
+   "episode": "ep19_lethanhtong",
+   "label": "true",
+   "vi": "Lê Thánh Tông qua đời (1497), cuối thời Hồng Đức",
+   "en": "Le Thanh Tong dies (1497), the end of the Hong Duc era",
+   "why": {
+    "vi": "Cuối thế kỷ 15 các hải trình lớn của châu Âu bắt đầu: Columbus tới châu Mỹ, Vasco da Gama tới Ấn Độ.",
+    "en": "At the end of the 15th century Europe's great sea voyages began: Columbus reached the Americas, Vasco da Gama reached India."
+   },
+   "world": [
+    {
+     "id": "columbus1492",
+     "year": 1492,
+     "approx": false,
+     "region": "am",
+     "vi": "Columbus đến vùng Caribe, mở ra tiếp xúc lâu dài giữa châu Âu và châu Mỹ",
+     "en": "Columbus reaches the Caribbean, opening lasting contact between Europe and the Americas"
+    },
+    {
+     "id": "gama1498",
+     "year": 1498,
+     "approx": false,
+     "region": "in",
+     "vi": "Vasco da Gama đến Calicut ở Ấn Độ bằng đường biển",
+     "en": "Vasco da Gama reaches Calicut in India by sea"
+    }
+   ]
+  },
+  {
+   "id": "mac1527",
+   "year": 1527,
+   "approx": false,
+   "episode": "ep19b_trinhnguyen",
+   "label": "true",
+   "vi": "Mạc Đăng Dung phế nhà Lê, lập nhà Mạc",
+   "en": "Mac Dang Dung deposes the Le and founds the Mac dynasty",
+   "why": {
+    "vi": "Thập niên 1520 nhiều đế quốc mới ra đời hoặc sụp đổ: Mughal ở Ấn Độ, Tenochtitlan của Aztec thất thủ.",
+    "en": "The 1520s saw empires rise and fall: the Mughals in India, and the fall of Aztec Tenochtitlan."
+   },
+   "world": [
+    {
+     "id": "tenochtitlan1521",
+     "year": 1521,
+     "approx": false,
+     "region": "am",
+     "vi": "Tenochtitlan, kinh đô Aztec, thất thủ trước quân Tây Ban Nha và đồng minh bản địa",
+     "en": "Aztec Tenochtitlan falls to Spanish forces and their Indigenous allies"
+    },
+    {
+     "id": "panipat1526",
+     "year": 1526,
+     "approx": false,
+     "region": "in",
+     "vi": "Babur thắng trận Panipat, lập đế quốc Mughal",
+     "en": "Babur wins at Panipat, founding the Mughal Empire"
+    }
+   ]
+  },
+  {
+   "id": "lehung1533",
+   "year": 1533,
+   "approx": false,
+   "episode": "ep19b_trinhnguyen",
+   "label": "true",
+   "vi": "Nguyễn Kim lập con cháu nhà Lê, mở thời Lê Trung Hưng (1533)",
+   "en": "Nguyen Kim sets up a Le prince, beginning the Restored Le (1533)",
+   "why": {
+    "vi": "Đây là thời đế quốc Inca bị Tây Ban Nha chinh phục và cũng là lúc Copernicus công bố thuyết nhật tâm.",
+    "en": "This is when the Inca Empire fell to Spain and when Copernicus published the Sun-centred model."
+   },
+   "world": [
+    {
+     "id": "pizarro1532",
+     "year": 1532,
+     "approx": false,
+     "region": "am",
+     "vi": "Pizarro bắt Atahualpa ở Cajamarca; đế quốc Inca sụp đổ trong những năm sau",
+     "en": "Pizarro captures Atahualpa at Cajamarca; the Inca state collapses in the following years"
+    },
+    {
+     "id": "copernicus1543",
+     "year": 1543,
+     "approx": false,
+     "region": "eu",
+     "vi": "Copernicus công bố De revolutionibus",
+     "en": "Copernicus publishes De revolutionibus"
+    }
+   ]
+  },
+  {
+   "id": "nguyenhoang1558",
+   "year": 1558,
+   "approx": false,
+   "episode": "ep19c_namtien",
+   "label": "true",
+   "vi": "Nguyễn Hoàng vào trấn thủ Thuận Hóa",
+   "en": "Nguyen Hoang goes south to govern Thuan Hoa",
+   "why": {
+    "vi": "Nửa sau thế kỷ 16: Akbar mở rộng đế quốc Mughal ở Ấn Độ, Tây Ban Nha lập Manila ở Philippines.",
+    "en": "The later 16th century: Akbar expanded the Mughal Empire in India, and Spain founded Manila in the Philippines."
+   },
+   "world": [
+    {
+     "id": "akbar1556",
+     "year": 1556,
+     "approx": false,
+     "region": "in",
+     "vi": "Akbar lên ngôi hoàng đế Mughal",
+     "en": "Akbar becomes Mughal emperor"
+    },
+    {
+     "id": "manila1571",
+     "year": 1571,
+     "approx": false,
+     "region": "sea",
+     "vi": "Tây Ban Nha lập thành Manila",
+     "en": "Spain founds the city of Manila"
+    }
+   ]
+  },
+  {
+   "id": "tn1627",
+   "year": 1627,
+   "approx": false,
+   "episode": "ep19b_trinhnguyen",
+   "label": "true",
+   "vi": "Chiến tranh Trịnh - Nguyễn bắt đầu (1627)",
+   "en": "The Trinh-Nguyen wars begin (1627)",
+   "why": {
+    "vi": "Những năm 1610 là lúc thương mại châu Á bị tác động bởi công ty Đông Ấn Hà Lan: Batavia (1619) trở thành căn cứ ở Java.",
+    "en": "In the 1610s Asian trade was reshaped by the Dutch East India Company: Batavia (1619) became its base on Java."
+   },
+   "world": [
+    {
+     "id": "thirty1618",
+     "year": 1618,
+     "approx": false,
+     "region": "eu",
+     "vi": "Chiến tranh Ba mươi năm bắt đầu ở châu Âu",
+     "en": "The Thirty Years' War begins in Europe"
+    },
+    {
+     "id": "batavia1619",
+     "year": 1619,
+     "approx": false,
+     "region": "sea",
+     "vi": "Hà Lan lập Batavia ở Java",
+     "en": "The Dutch found Batavia on Java"
+    }
+   ]
+  },
+  {
+   "id": "rhodes1651",
+   "year": 1651,
+   "approx": false,
+   "episode": "ep19b_trinhnguyen",
+   "label": "true",
+   "vi": "Alexandre de Rhodes in từ điển Việt - Bồ - La (1651), chữ Quốc ngữ được ghi chép",
+   "en": "Alexandre de Rhodes prints his Vietnamese-Portuguese-Latin dictionary (1651), recording Quoc ngu",
+   "why": {
+    "vi": "Giữa thế kỷ 17 là thời đổi triều lớn ở Trung Hoa và các hòa ước ở châu Âu.",
+    "en": "The mid-17th century saw a change of dynasty in China and peace treaties in Europe."
+   },
+   "world": [
+    {
+     "id": "qing1644",
+     "year": 1644,
+     "approx": false,
+     "region": "cn",
+     "vi": "Quân Thanh vào Bắc Kinh, nhà Minh kết thúc",
+     "en": "The Qing enter Beijing; the Ming ends"
+    },
+    {
+     "id": "westphalia1648",
+     "year": 1648,
+     "approx": false,
+     "region": "eu",
+     "vi": "Hòa ước Westphalia kết thúc Chiến tranh Ba mươi năm",
+     "en": "The Peace of Westphalia ends the Thirty Years' War"
+    }
+   ]
+  },
+  {
+   "id": "taysonstart1771",
+   "year": 1771,
+   "approx": false,
+   "episode": "ep20_taysonraygam",
+   "label": "true",
+   "vi": "Anh em Tây Sơn khởi nghĩa ở Tây Sơn (1771)",
+   "en": "The Tay Son brothers start their uprising (1771)",
+   "why": {
+    "vi": "Thập niên 1770-1780 nhiều phong trào chống chính quyền nổ ra ở các châu lục, mỗi nơi vì lý do riêng.",
+    "en": "In the 1770s-1780s uprisings against rulers broke out on several continents, each for its own reasons."
+   },
+   "world": [
+    {
+     "id": "usdecl1776",
+     "year": 1776,
+     "approx": false,
+     "region": "am",
+     "vi": "Mười ba thuộc địa Mỹ công bố Tuyên ngôn Độc lập",
+     "en": "The Thirteen Colonies issue the Declaration of Independence"
+    },
+    {
+     "id": "tupac1780",
+     "year": 1780,
+     "approx": false,
+     "region": "am",
+     "vi": "Túpac Amaru II lãnh đạo khởi nghĩa ở Peru",
+     "en": "Tupac Amaru II leads a revolt in Peru"
+    }
+   ]
+  },
+  {
+   "id": "quangtrung1789",
+   "year": 1789,
+   "approx": false,
+   "episode": "ep21_quangtrung1789",
+   "label": "true",
+   "vi": "Quang Trung đại phá quân Thanh ở Ngọc Hồi - Đống Đa",
+   "en": "Quang Trung routs the Qing at Ngoc Hoi and Dong Da",
+   "why": {
+    "vi": "Năm 1789 cũng là năm Cách mạng Pháp bùng nổ; hai năm sau là cuộc cách mạng ở Haiti. Các biến cố lớn xảy ra ở nhiều nơi trong cùng thập niên.",
+    "en": "1789 was also the year the French Revolution began, and two years later came the revolution in Haiti. Great upheavals took place in many places in the same decade."
+   },
+   "world": [
+    {
+     "id": "french1789",
+     "year": 1789,
+     "approx": false,
+     "region": "eu",
+     "vi": "Cách mạng Pháp bắt đầu",
+     "en": "The French Revolution begins"
+    },
+    {
+     "id": "haiti1791",
+     "year": 1791,
+     "approx": false,
+     "region": "am",
+     "vi": "Cách mạng Haiti: người nô lệ nổi dậy ở Saint-Domingue",
+     "en": "The Haitian Revolution: enslaved people rise in Saint-Domingue"
+    }
+   ]
+  },
+  {
+   "id": "giaLong1802",
+   "year": 1802,
+   "approx": false,
+   "episode": "ep21b_nhanguyen1802",
+   "label": "true",
+   "vi": "Nguyễn Ánh lên ngôi Gia Long, lập nhà Nguyễn",
+   "en": "Nguyen Anh becomes Gia Long and founds the Nguyen dynasty",
+   "why": {
+    "vi": "Đầu thế kỷ 19 một số quốc gia mới ra đời ở nhiều châu lục: Haiti độc lập, các nhà nước Hồi giáo mới ở Tây Phi.",
+    "en": "In the early 19th century new states appeared on several continents: independent Haiti and new Islamic states in West Africa."
+   },
+   "world": [
+    {
+     "id": "haiti1804",
+     "year": 1804,
+     "approx": false,
+     "region": "am",
+     "vi": "Haiti tuyên bố độc lập, nước cộng hòa do người từng bị nô lệ lập ra",
+     "en": "Haiti declares independence, a republic founded by formerly enslaved people"
+    },
+    {
+     "id": "sokoto1804",
+     "year": 1804,
+     "approx": false,
+     "region": "af",
+     "vi": "Usman dan Fodio bắt đầu cuộc thánh chiến, dẫn tới Caliphate Sokoto",
+     "en": "Usman dan Fodio begins the jihad that leads to the Sokoto Caliphate"
+    }
+   ]
+  },
+  {
+   "id": "danang1858",
+   "year": 1858,
+   "approx": false,
+   "episode": "ep22_phapxamluoc1858",
+   "label": "true",
+   "vi": "Pháp tấn công Đà Nẵng, mở đầu cuộc xâm lược",
+   "en": "France attacks Da Nang, starting the invasion",
+   "why": {
+    "vi": "Giữa thế kỷ 19 nhiều nước châu Á bị buộc mở cửa trước sức ép của các cường quốc: Nhật Bản (1854), Trung Quốc, Ấn Độ.",
+    "en": "In the mid-19th century many Asian states were pressed to open up by great powers: Japan (1854), China, India."
+   },
+   "world": [
+    {
+     "id": "kanagawa1854",
+     "year": 1854,
+     "approx": false,
+     "region": "ea",
+     "vi": "Nhật Bản ký Hiệp ước Kanagawa với Mỹ, mở cảng",
+     "en": "Japan signs the Treaty of Kanagawa with the US and opens ports"
+    },
+    {
+     "id": "india1857",
+     "year": 1857,
+     "approx": false,
+     "region": "in",
+     "vi": "Khởi nghĩa Ấn Độ năm 1857 chống Công ty Đông Ấn",
+     "en": "The Indian Rebellion of 1857 against the East India Company"
+    }
+   ]
+  },
+  {
+   "id": "nhamtuat1862",
+   "year": 1862,
+   "approx": false,
+   "episode": "ep22_phapxamluoc1858",
+   "label": "true",
+   "vi": "Hiệp ước Nhâm Tuất: triều Nguyễn nhượng ba tỉnh miền Đông Nam Kỳ",
+   "en": "The Treaty of Saigon: the Nguyen cede three eastern provinces of Cochinchina",
+   "why": {
+    "vi": "Pháp cũng mở rộng ở khu vực lân cận: Campuchia thành xứ bảo hộ (1863). Cùng năm đó Mỹ ban Tuyên bố Giải phóng nô lệ.",
+    "en": "France was also expanding nearby: Cambodia became a protectorate (1863). The same year the US issued the Emancipation Proclamation."
+   },
+   "world": [
+    {
+     "id": "cambodia1863",
+     "year": 1863,
+     "approx": false,
+     "region": "sea",
+     "vi": "Campuchia thành xứ bảo hộ của Pháp",
+     "en": "Cambodia becomes a French protectorate"
+    },
+    {
+     "id": "emancip1863",
+     "year": 1863,
+     "approx": false,
+     "region": "am",
+     "vi": "Tổng thống Lincoln ban Tuyên bố Giải phóng nô lệ",
+     "en": "President Lincoln issues the Emancipation Proclamation"
+    }
+   ]
+  },
+  {
+   "id": "patenotre1884",
+   "year": 1884,
+   "approx": false,
+   "episode": "ep23_yeunuoc_dautranh",
+   "label": "true",
+   "vi": "Hiệp ước Patenôtre (1884): Pháp bảo hộ Bắc Kỳ và Trung Kỳ",
+   "en": "The Patenotre Treaty (1884): French protection of Tonkin and Annam",
+   "why": {
+    "vi": "Năm 1884-1885 Pháp giao chiến với nhà Thanh ở Việt Nam và Trung Quốc; đồng thời các cường quốc châu Âu họp ở Berlin bàn việc chia châu Phi.",
+    "en": "In 1884-85 France fought the Qing in Vietnam and China; at the same time European powers met in Berlin to divide up Africa."
+   },
+   "world": [
+    {
+     "id": "berlin1884",
+     "year": 1884,
+     "approx": false,
+     "region": "af",
+     "vi": "Hội nghị Berlin (1884-85) đặt luật chia nhau châu Phi giữa các cường quốc châu Âu",
+     "en": "The Berlin Conference (1884-85) sets rules for European partition of Africa"
+    },
+    {
+     "id": "sinofrench1884",
+     "year": 1884,
+     "approx": false,
+     "region": "cn",
+     "vi": "Chiến tranh Pháp - Thanh (1884-1885)",
+     "en": "The Sino-French War (1884-85)"
+    }
+   ]
+  },
+  {
+   "id": "canvuong1885",
+   "year": 1885,
+   "approx": false,
+   "episode": "ep23_yeunuoc_dautranh",
+   "label": "true",
+   "vi": "Vua Hàm Nghi ra chiếu Cần Vương (1885)",
+   "en": "Emperor Ham Nghi issues the Can Vuong edict (1885)",
+   "why": {
+    "vi": "Năm 1885 ở Ấn Độ ra đời Quốc đại, và ở Miến Điện triều Konbaung bị Anh xóa bỏ: nhiều nơi ở châu Á cùng đối mặt thực dân.",
+    "en": "In 1885 India's National Congress was founded and Burma's Konbaung dynasty was ended by Britain: many parts of Asia faced colonial rule at once."
+   },
+   "world": [
+    {
+     "id": "congress1885",
+     "year": 1885,
+     "approx": false,
+     "region": "in",
+     "vi": "Đảng Quốc đại Ấn Độ được thành lập",
+     "en": "The Indian National Congress is founded"
+    },
+    {
+     "id": "burma1885",
+     "year": 1885,
+     "approx": false,
+     "region": "sea",
+     "vi": "Anh chiếm Thượng Miến Điện, triều Konbaung chấm dứt",
+     "en": "Britain takes Upper Burma and the Konbaung dynasty ends"
+    }
+   ]
+  },
+  {
+   "id": "dongdu1905",
+   "year": 1905,
+   "approx": false,
+   "episode": "ep23_yeunuoc_dautranh",
+   "label": "true",
+   "vi": "Phan Bội Châu sang Nhật, khởi đầu phong trào Đông Du (1905)",
+   "en": "Phan Boi Chau goes to Japan, starting the Dong Du movement (1905)",
+   "why": {
+    "vi": "Việc Nhật Bản thắng Nga năm 1905 làm nhiều người châu Á chú ý và là bối cảnh quen thuộc của phong trào này.",
+    "en": "Japan's victory over Russia in 1905 drew wide attention in Asia and is a familiar backdrop to this movement."
+   },
+   "world": [
+    {
+     "id": "japanrussia1905",
+     "year": 1905,
+     "approx": false,
+     "region": "ea",
+     "vi": "Nhật Bản thắng Nga trong chiến tranh Nga - Nhật (1904-05)",
+     "en": "Japan defeats Russia in the Russo-Japanese War (1904-05)"
+    },
+    {
+     "id": "xinhai1911",
+     "year": 1911,
+     "approx": false,
+     "region": "cn",
+     "vi": "Cách mạng Tân Hợi lật đổ nhà Thanh",
+     "en": "The Xinhai Revolution overthrows the Qing"
+    }
+   ]
+  },
+  {
+   "id": "dcsvn1930",
+   "year": 1930,
+   "approx": false,
+   "episode": "ep23b_1930",
+   "label": "true",
+   "vi": "Đảng Cộng sản Việt Nam thành lập (đầu năm 1930)",
+   "en": "The Communist Party of Vietnam is founded (early 1930)",
+   "why": {
+    "vi": "Đầu thập niên 1930 là thời Đại suy thoái toàn cầu và các phong trào đòi tự chủ ở thuộc địa, như cuộc Hành trình Muối của Gandhi.",
+    "en": "The early 1930s were the global Great Depression and colonial movements for self-rule, like Gandhi's Salt March."
+   },
+   "world": [
+    {
+     "id": "depression1929",
+     "year": 1929,
+     "approx": false,
+     "region": "am",
+     "vi": "Sụp đổ thị trường chứng khoán Mỹ mở đầu Đại suy thoái",
+     "en": "The US stock market crash opens the Great Depression"
+    },
+    {
+     "id": "salt1930",
+     "year": 1930,
+     "approx": false,
+     "region": "in",
+     "vi": "Gandhi dẫn cuộc Hành trình Muối ở Ấn Độ",
+     "en": "Gandhi leads the Salt March in India"
+    }
+   ]
+  },
+  {
+   "id": "nhat1940",
+   "year": 1940,
+   "approx": false,
+   "episode": "ep24_cachmang1945",
+   "label": "true",
+   "vi": "Nhật vào Đông Dương, Pháp vẫn giữ bộ máy cai trị (1940)",
+   "en": "Japan enters Indochina while France keeps its administration (1940)",
+   "why": {
+    "vi": "Chiến tranh thế giới thứ hai kéo cả châu Âu và châu Á vào: Pháp thua Đức (6/1940), và cuối năm 1941 Nhật tấn công Mã Lai, Philippines và Trân Châu Cảng.",
+    "en": "World War II drew in Europe and Asia: France fell to Germany (June 1940) and in late 1941 Japan attacked Malaya, the Philippines and Pearl Harbor."
+   },
+   "world": [
+    {
+     "id": "france1940",
+     "year": 1940,
+     "approx": false,
+     "region": "eu",
+     "vi": "Pháp đầu hàng Đức",
+     "en": "France surrenders to Germany"
+    },
+    {
+     "id": "pearl1941",
+     "year": 1941,
+     "approx": false,
+     "region": "am",
+     "vi": "Nhật tấn công Trân Châu Cảng, đồng thời đổ bộ Mã Lai và Philippines",
+     "en": "Japan attacks Pearl Harbor and lands in Malaya and the Philippines"
+    }
+   ]
+  },
+  {
+   "id": "quockhanh1945",
+   "year": 1945,
+   "approx": false,
+   "episode": "ep24_cachmang1945",
+   "label": "true",
+   "vi": "Cách mạng tháng Tám; Tuyên ngôn Độc lập 2/9/1945",
+   "en": "August Revolution; Declaration of Independence on 2 September 1945",
+   "why": {
+    "vi": "Cuối chiến tranh thế giới thứ hai nhiều dân tộc ở châu Á tuyên bố độc lập; Liên Hợp Quốc được thành lập.",
+    "en": "At the end of World War II several Asian peoples declared independence; the United Nations was founded."
+   },
+   "world": [
+    {
+     "id": "indonesia1945",
+     "year": 1945,
+     "approx": false,
+     "region": "sea",
+     "vi": "Indonesia tuyên bố độc lập (17/8/1945)",
+     "en": "Indonesia declares independence (17 August 1945)"
+    },
+    {
+     "id": "un1945",
+     "year": 1945,
+     "approx": false,
+     "region": "am",
+     "vi": "Liên Hợp Quốc chính thức ra đời (24/10/1945)",
+     "en": "The United Nations officially comes into being (24 October 1945)"
+    }
+   ]
+  },
+  {
+   "id": "toanquoc1946",
+   "year": 1946,
+   "approx": false,
+   "episode": "ep24b_khangchien1946",
+   "label": "true",
+   "vi": "Toàn quốc kháng chiến bùng nổ (19/12/1946)",
+   "en": "The nationwide resistance war begins (19 December 1946)",
+   "why": {
+    "vi": "Giai đoạn 1946-1947 nhiều nước châu Á giành độc lập: Philippines (1946), Ấn Độ và Pakistan (1947).",
+    "en": "In 1946-47 several Asian countries gained independence: the Philippines (1946), India and Pakistan (1947)."
+   },
+   "world": [
+    {
+     "id": "philippines1946",
+     "year": 1946,
+     "approx": false,
+     "region": "sea",
+     "vi": "Philippines độc lập (4/7/1946)",
+     "en": "The Philippines becomes independent (4 July 1946)"
+    },
+    {
+     "id": "india1947",
+     "year": 1947,
+     "approx": false,
+     "region": "in",
+     "vi": "Ấn Độ và Pakistan độc lập (8/1947)",
+     "en": "India and Pakistan become independent (August 1947)"
+    }
+   ]
+  },
+  {
+   "id": "dienbienphu1954",
+   "year": 1954,
+   "approx": false,
+   "episode": "ep25_dienbienphu1954",
+   "label": "true",
+   "vi": "Chiến thắng Điện Biên Phủ; Hiệp định Genève (1954)",
+   "en": "Victory at Dien Bien Phu; Geneva Accords (1954)",
+   "why": {
+    "vi": "Giữa thập niên 1950 là thời phong trào giải phóng dân tộc ở Á - Phi: chiến tranh Algérie bắt đầu, Hội nghị Bandung họp.",
+    "en": "The mid-1950s saw national liberation movements across Asia and Africa: the Algerian War began and the Bandung Conference met."
+   },
+   "world": [
+    {
+     "id": "algeria1954",
+     "year": 1954,
+     "approx": false,
+     "region": "af",
+     "vi": "Chiến tranh giành độc lập Algérie bắt đầu (11/1954)",
+     "en": "The Algerian War of Independence begins (November 1954)"
+    },
+    {
+     "id": "bandung1955",
+     "year": 1955,
+     "approx": false,
+     "region": "sea",
+     "vi": "Hội nghị Á - Phi họp ở Bandung, Indonesia",
+     "en": "The Asian-African Conference meets in Bandung, Indonesia"
+    }
+   ]
+  },
+  {
+   "id": "mttq1960",
+   "year": 1960,
+   "approx": false,
+   "episode": "ep25b_1954_1973",
+   "label": "true",
+   "vi": "Mặt trận Dân tộc Giải phóng miền Nam Việt Nam thành lập (12/1960)",
+   "en": "The National Liberation Front of South Vietnam is founded (December 1960)",
+   "why": {
+    "vi": "Năm 1960 gọi là Năm châu Phi: 17 nước châu Phi độc lập. Năm 1961 Gagarin bay vào vũ trụ.",
+    "en": "1960 is called the Year of Africa: 17 African countries became independent. In 1961 Gagarin flew into space."
+   },
+   "world": [
+    {
+     "id": "africa1960",
+     "year": 1960,
+     "approx": false,
+     "region": "af",
+     "vi": "Năm châu Phi: 17 nước giành độc lập",
+     "en": "Year of Africa: 17 countries gain independence"
+    },
+    {
+     "id": "gagarin1961",
+     "year": 1961,
+     "approx": false,
+     "region": "eu",
+     "vi": "Yuri Gagarin là người đầu tiên bay vào vũ trụ",
+     "en": "Yuri Gagarin becomes the first human in space"
+    }
+   ]
+  },
+  {
+   "id": "tet1968",
+   "year": 1968,
+   "approx": false,
+   "episode": "ep25b_1954_1973",
+   "label": "true",
+   "vi": "Tổng tiến công và nổi dậy Tết Mậu Thân (1968)",
+   "en": "The Tet Offensive (1968)",
+   "why": {
+    "vi": "Năm 1968 có nhiều biến động lớn ở nhiều nước; năm 1969 con người đặt chân lên Mặt Trăng lần đầu.",
+    "en": "1968 was a year of upheaval in many countries; in 1969 humans first set foot on the Moon."
+   },
+   "world": [
+    {
+     "id": "prague1968",
+     "year": 1968,
+     "approx": false,
+     "region": "eu",
+     "vi": "Mùa xuân Praha, rồi Liên Xô và đồng minh đưa quân vào Tiệp Khắc (8/1968)",
+     "en": "The Prague Spring, then Soviet-led forces enter Czechoslovakia (August 1968)"
+    },
+    {
+     "id": "apollo1969",
+     "year": 1969,
+     "approx": false,
+     "region": "am",
+     "vi": "Apollo 11 đưa người đầu tiên lên Mặt Trăng",
+     "en": "Apollo 11 puts the first humans on the Moon"
+    }
+   ]
+  },
+  {
+   "id": "paris1973",
+   "year": 1973,
+   "approx": false,
+   "episode": "ep25b_1954_1973",
+   "label": "true",
+   "vi": "Hiệp định Paris về Việt Nam (27/1/1973)",
+   "en": "The Paris Agreement on Vietnam (27 January 1973)",
+   "why": {
+    "vi": "Năm 1973 cũng có cuộc khủng hoảng dầu mỏ toàn cầu và đảo chính ở Chile.",
+    "en": "1973 also saw a global oil crisis and a coup in Chile."
+   },
+   "world": [
+    {
+     "id": "oil1973",
+     "year": 1973,
+     "approx": false,
+     "region": "wa",
+     "vi": "Khủng hoảng dầu mỏ 1973 sau cuộc chiến tranh tháng Mười",
+     "en": "The 1973 oil crisis follows the October War"
+    },
+    {
+     "id": "chile1973",
+     "year": 1973,
+     "approx": false,
+     "region": "am",
+     "vi": "Đảo chính ở Chile (11/9/1973)",
+     "en": "Military coup in Chile (11 September 1973)"
+    }
+   ]
+  },
+  {
+   "id": "thongnhat1975",
+   "year": 1975,
+   "approx": false,
+   "episode": "ep26_thongnhat1975",
+   "label": "true",
+   "vi": "Chiến dịch Hồ Chí Minh; thống nhất đất nước (30/4/1975)",
+   "en": "The Ho Chi Minh Campaign; national reunification (30 April 1975)",
+   "why": {
+    "vi": "Năm 1975 cũng là năm Mozambique và Angola giành độc lập khỏi Bồ Đào Nha, một làn sóng chấm dứt thực dân ở châu Phi.",
+    "en": "1975 also saw Mozambique and Angola gain independence from Portugal, part of the end of colonial rule in Africa."
+   },
+   "world": [
+    {
+     "id": "mozambique1975",
+     "year": 1975,
+     "approx": false,
+     "region": "af",
+     "vi": "Mozambique độc lập (25/6/1975)",
+     "en": "Mozambique becomes independent (25 June 1975)"
+    },
+    {
+     "id": "angola1975",
+     "year": 1975,
+     "approx": false,
+     "region": "af",
+     "vi": "Angola độc lập (11/11/1975)",
+     "en": "Angola becomes independent (11 November 1975)"
+    }
+   ]
+  },
+  {
+   "id": "quochieu1976",
+   "year": 1976,
+   "approx": false,
+   "episode": "ep26b_1976_1989",
+   "label": "true",
+   "vi": "Nước Cộng hòa Xã hội Chủ nghĩa Việt Nam ra đời (7/1976)",
+   "en": "The Socialist Republic of Vietnam is formed (July 1976)",
+   "why": {
+    "vi": "Năm 1976 Mao Trạch Đông qua đời ở Trung Quốc và vụ Soweto nổ ra ở Nam Phi; hai sự kiện không liên quan nhau.",
+    "en": "In 1976 Mao Zedong died in China and the Soweto uprising broke out in South Africa; the two events were unrelated."
+   },
+   "world": [
+    {
+     "id": "mao1976",
+     "year": 1976,
+     "approx": false,
+     "region": "cn",
+     "vi": "Mao Trạch Đông qua đời (9/1976)",
+     "en": "Mao Zedong dies (September 1976)"
+    },
+    {
+     "id": "soweto1976",
+     "year": 1976,
+     "approx": false,
+     "region": "af",
+     "vi": "Cuộc nổi dậy học sinh Soweto ở Nam Phi (6/1976)",
+     "en": "The Soweto student uprising in South Africa (June 1976)"
+    }
+   ]
+  },
+  {
+   "id": "doimoi1986",
+   "year": 1986,
+   "approx": false,
+   "episode": "ep27_doimoi1986",
+   "label": "true",
+   "vi": "Đại hội VI mở đầu công cuộc Đổi mới (12/1986)",
+   "en": "The 6th Party Congress launches Doi Moi renewal (December 1986)",
+   "why": {
+    "vi": "Năm 1986 cũng có cuộc Cách mạng Quyền lực Nhân dân ở Philippines và thảm họa Chernobyl.",
+    "en": "1986 also saw the People Power Revolution in the Philippines and the Chernobyl disaster."
+   },
+   "world": [
+    {
+     "id": "people1986",
+     "year": 1986,
+     "approx": false,
+     "region": "sea",
+     "vi": "Cách mạng Quyền lực Nhân dân ở Philippines (2/1986)",
+     "en": "The People Power Revolution in the Philippines (February 1986)"
+    },
+    {
+     "id": "chernobyl1986",
+     "year": 1986,
+     "approx": false,
+     "region": "eu",
+     "vi": "Thảm họa nhà máy điện Chernobyl (26/4/1986)",
+     "en": "The Chernobyl nuclear disaster (26 April 1986)"
+    }
+   ]
+  },
+  {
+   "id": "asean1995",
+   "year": 1995,
+   "approx": false,
+   "episode": "ep27_doimoi1986",
+   "label": "true",
+   "vi": "Việt Nam gia nhập ASEAN (7/1995) và bình thường hóa quan hệ với Mỹ",
+   "en": "Vietnam joins ASEAN (July 1995) and normalises relations with the US",
+   "why": {
+    "vi": "Giữa thập niên 1990: Nam Phi tổ chức bầu cử đa chủng tộc đầu tiên (1994) và Tổ chức Thương mại Thế giới ra đời (1995).",
+    "en": "In the mid-1990s South Africa held its first multiracial election (1994) and the World Trade Organization was founded (1995)."
+   },
+   "world": [
+    {
+     "id": "sa1994",
+     "year": 1994,
+     "approx": false,
+     "region": "af",
+     "vi": "Nam Phi bầu cử đa chủng tộc đầu tiên, Nelson Mandela làm tổng thống",
+     "en": "South Africa holds its first multiracial election; Nelson Mandela becomes president"
+    },
+    {
+     "id": "wto1995",
+     "year": 1995,
+     "approx": false,
+     "region": "eu",
+     "vi": "Tổ chức Thương mại Thế giới (WTO) thành lập ở Geneva",
+     "en": "The World Trade Organization is founded in Geneva"
+    }
+   ]
+  }
+ ]
+}

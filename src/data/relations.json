@@ -1,0 +1,1984 @@
+{
+ "note": "AI draft, needs teacher review. Each link is backed by at least two sources (docs/research/relations.md). label: true | disputed.",
+ "eras": [
+  {
+   "id": "co",
+   "vi": "Trước và thời Bắc thuộc",
+   "en": "Early states and Chinese rule"
+  },
+  {
+   "id": "tc",
+   "vi": "Khúc, Ngô, Đinh, Tiền Lê",
+   "en": "Khuc, Ngo, Dinh, Early Le"
+  },
+  {
+   "id": "ly",
+   "vi": "Nhà Lý",
+   "en": "Ly dynasty"
+  },
+  {
+   "id": "tr",
+   "vi": "Nhà Trần và nhà Hồ",
+   "en": "Tran and Ho dynasties"
+  },
+  {
+   "id": "le",
+   "vi": "Nhà Hậu Lê",
+   "en": "Later Le dynasty"
+  },
+  {
+   "id": "ts",
+   "vi": "Trịnh, Nguyễn phân tranh",
+   "en": "Trinh and Nguyen lords"
+  },
+  {
+   "id": "hd",
+   "vi": "Tây Sơn đến hiện đại",
+   "en": "Tay Son to modern times"
+  }
+ ],
+ "people": [
+  {
+   "id": "an_duong_vuong",
+   "era": "co",
+   "name": {
+    "vi": "An Dương Vương (Thục Phán)",
+    "en": "An Duong Vuong (Thuc Phan)"
+   },
+   "role": {
+    "vi": "vua nước Âu Lạc",
+    "en": "king of Au Lac"
+   },
+   "pid": "an_duong_vuong"
+  },
+  {
+   "id": "trieu_da",
+   "era": "co",
+   "name": {
+    "vi": "Triệu Đà",
+    "en": "Trieu Da (Zhao Tuo)"
+   },
+   "role": {
+    "vi": "vua Nam Việt, thôn tính Âu Lạc",
+    "en": "king of Nam Viet, conquered Au Lac"
+   },
+   "pid": "trieu_da"
+  },
+  {
+   "id": "trung_sisters",
+   "era": "co",
+   "name": {
+    "vi": "Hai Bà Trưng",
+    "en": "The Trung Sisters"
+   },
+   "role": {
+    "vi": "nữ lãnh tụ khởi nghĩa năm 40",
+    "en": "leaders of the uprising of 40 CE"
+   },
+   "pid": "trung_sisters"
+  },
+  {
+   "id": "thi_sach",
+   "era": "co",
+   "name": {
+    "vi": "Thi Sách",
+    "en": "Thi Sach"
+   },
+   "role": {
+    "vi": "chồng bà Trưng Trắc",
+    "en": "husband of Trung Trac"
+   }
+  },
+  {
+   "id": "ma_vien",
+   "era": "co",
+   "name": {
+    "vi": "Mã Viện",
+    "en": "Ma Vien"
+   },
+   "role": {
+    "vi": "tướng nhà Hán, đàn áp khởi nghĩa 42-43",
+    "en": "Han general who crushed the revolt of 42-43"
+   }
+  },
+  {
+   "id": "ly_bi",
+   "era": "co",
+   "name": {
+    "vi": "Lý Bí (Lý Nam Đế)",
+    "en": "Ly Bi (Ly Nam De)"
+   },
+   "role": {
+    "vi": "lập nước Vạn Xuân năm 544",
+    "en": "founded Van Xuan in 544"
+   },
+   "pid": "ly_bi"
+  },
+  {
+   "id": "trieu_quang_phuc",
+   "era": "co",
+   "name": {
+    "vi": "Triệu Quang Phục",
+    "en": "Trieu Quang Phuc"
+   },
+   "role": {
+    "vi": "tướng của Lý Bí, sau xưng Triệu Việt Vương",
+    "en": "Ly Bi's commander, later Trieu Viet Vuong"
+   },
+   "pid": "trieu_quang_phuc"
+  },
+  {
+   "id": "ly_phat_tu",
+   "era": "co",
+   "name": {
+    "vi": "Lý Phật Tử",
+    "en": "Ly Phat Tu"
+   },
+   "role": {
+    "vi": "họ Lý, lập Hậu Lý Nam Đế",
+    "en": "of the Ly clan, set up the Later Ly"
+   }
+  },
+  {
+   "id": "phung_hung",
+   "era": "co",
+   "name": {
+    "vi": "Phùng Hưng",
+    "en": "Phung Hung"
+   },
+   "role": {
+    "vi": "Bố Cái Đại Vương, khởi nghĩa cuối thế kỉ VIII",
+    "en": "Bo Cai Dai Vuong, rose up in the late 8th century"
+   },
+   "pid": "phung_hung"
+  },
+  {
+   "id": "phung_an",
+   "era": "co",
+   "name": {
+    "vi": "Phùng An",
+    "en": "Phung An"
+   },
+   "role": {
+    "vi": "con Phùng Hưng, nối nghiệp cha",
+    "en": "Phung Hung's son and successor"
+   }
+  },
+  {
+   "id": "khuc_thua_du",
+   "era": "tc",
+   "name": {
+    "vi": "Khúc Thừa Dụ",
+    "en": "Khuc Thua Du"
+   },
+   "role": {
+    "vi": "tự xưng Tiết độ sứ năm 905",
+    "en": "took the title Tiet do su in 905"
+   },
+   "pid": "khuc_thua_du"
+  },
+  {
+   "id": "khuc_hao",
+   "era": "tc",
+   "name": {
+    "vi": "Khúc Hạo",
+    "en": "Khuc Hao"
+   },
+   "role": {
+    "vi": "con Khúc Thừa Dụ, cải cách hành chính",
+    "en": "Khuc Thua Du's son, reformed the administration"
+   },
+   "pid": "khuc_hao"
+  },
+  {
+   "id": "khuc_thua_my",
+   "era": "tc",
+   "name": {
+    "vi": "Khúc Thừa Mỹ",
+    "en": "Khuc Thua My"
+   },
+   "role": {
+    "vi": "con Khúc Hạo, bị Nam Hán bắt năm 930",
+    "en": "Khuc Hao's son, taken by Southern Han in 930"
+   }
+  },
+  {
+   "id": "duong_dinh_nghe",
+   "era": "tc",
+   "name": {
+    "vi": "Dương Đình Nghệ",
+    "en": "Duong Dinh Nghe"
+   },
+   "role": {
+    "vi": "đánh đuổi quân Nam Hán năm 931",
+    "en": "drove out the Southern Han in 931"
+   },
+   "pid": "duong_dinh_nghe"
+  },
+  {
+   "id": "kieu_cong_tien",
+   "era": "tc",
+   "name": {
+    "vi": "Kiều Công Tiễn",
+    "en": "Kieu Cong Tien"
+   },
+   "role": {
+    "vi": "giết Dương Đình Nghệ năm 937",
+    "en": "killed Duong Dinh Nghe in 937"
+   }
+  },
+  {
+   "id": "ngo_quyen",
+   "era": "tc",
+   "name": {
+    "vi": "Ngô Quyền",
+    "en": "Ngo Quyen"
+   },
+   "role": {
+    "vi": "thắng Bạch Đằng năm 938",
+    "en": "won at Bach Dang in 938"
+   },
+   "pid": "ngo_quyen"
+  },
+  {
+   "id": "duong_tam_kha",
+   "era": "tc",
+   "name": {
+    "vi": "Dương Tam Kha",
+    "en": "Duong Tam Kha"
+   },
+   "role": {
+    "vi": "cướp ngôi sau khi Ngô Quyền mất (944)",
+    "en": "seized the throne after Ngo Quyen died (944)"
+   }
+  },
+  {
+   "id": "ngo_xuong_ngap",
+   "era": "tc",
+   "name": {
+    "vi": "Ngô Xương Ngập",
+    "en": "Ngo Xuong Ngap"
+   },
+   "role": {
+    "vi": "con trưởng của Ngô Quyền",
+    "en": "Ngo Quyen's elder son"
+   }
+  },
+  {
+   "id": "ngo_xuong_van",
+   "era": "tc",
+   "name": {
+    "vi": "Ngô Xương Văn",
+    "en": "Ngo Xuong Van"
+   },
+   "role": {
+    "vi": "con Ngô Quyền, lật đổ Dương Tam Kha (950)",
+    "en": "Ngo Quyen's son, overthrew Duong Tam Kha (950)"
+   }
+  },
+  {
+   "id": "dinh_bo_linh",
+   "era": "tc",
+   "name": {
+    "vi": "Đinh Bộ Lĩnh",
+    "en": "Dinh Bo Linh"
+   },
+   "role": {
+    "vi": "dẹp loạn 12 sứ quân, lên ngôi 968",
+    "en": "ended the 12 warlords, emperor in 968"
+   },
+   "pid": "dinh_bo_linh"
+  },
+  {
+   "id": "dinh_lien",
+   "era": "tc",
+   "name": {
+    "vi": "Đinh Liễn",
+    "en": "Dinh Lien"
+   },
+   "role": {
+    "vi": "con trai cả của Đinh Bộ Lĩnh",
+    "en": "Dinh Bo Linh's eldest son"
+   }
+  },
+  {
+   "id": "dinh_toan",
+   "era": "tc",
+   "name": {
+    "vi": "Đinh Toàn",
+    "en": "Dinh Toan"
+   },
+   "role": {
+    "vi": "vua nhỏ tuổi cuối nhà Đinh",
+    "en": "the child king, last of the Dinh"
+   }
+  },
+  {
+   "id": "duong_van_nga",
+   "era": "tc",
+   "name": {
+    "vi": "Dương Vân Nga",
+    "en": "Duong Van Nga"
+   },
+   "role": {
+    "vi": "hoàng hậu nhà Đinh, sau là vợ Lê Hoàn",
+    "en": "Dinh queen, later Le Hoan's wife"
+   }
+  },
+  {
+   "id": "nguyen_bac",
+   "era": "tc",
+   "name": {
+    "vi": "Nguyễn Bặc",
+    "en": "Nguyen Bac"
+   },
+   "role": {
+    "vi": "bạn đồng hành của Đinh Bộ Lĩnh",
+    "en": "companion of Dinh Bo Linh"
+   }
+  },
+  {
+   "id": "le_hoan",
+   "era": "tc",
+   "name": {
+    "vi": "Lê Hoàn",
+    "en": "Le Hoan"
+   },
+   "role": {
+    "vi": "vua Tiền Lê, thắng quân Tống 981",
+    "en": "first Early Le king, beat the Song in 981"
+   },
+   "pid": "le_hoan"
+  },
+  {
+   "id": "ly_cong_uan",
+   "era": "ly",
+   "name": {
+    "vi": "Lý Công Uẩn",
+    "en": "Ly Cong Uan"
+   },
+   "role": {
+    "vi": "vua Lý Thái Tổ, dời đô 1010",
+    "en": "King Ly Thai To, moved the capital in 1010"
+   },
+   "pid": "ly_cong_uan"
+  },
+  {
+   "id": "van_hanh",
+   "era": "ly",
+   "name": {
+    "vi": "Sư Vạn Hạnh",
+    "en": "Monk Van Hanh"
+   },
+   "role": {
+    "vi": "nhà sư, thầy của Lý Công Uẩn",
+    "en": "monk, teacher of Ly Cong Uan"
+   }
+  },
+  {
+   "id": "ly_thai_tong",
+   "era": "ly",
+   "name": {
+    "vi": "Lý Thái Tông",
+    "en": "Ly Thai Tong"
+   },
+   "role": {
+    "vi": "con Lý Công Uẩn, vua thứ hai nhà Lý",
+    "en": "Ly Cong Uan's son, second Ly king"
+   }
+  },
+  {
+   "id": "ly_thanh_tong",
+   "era": "ly",
+   "name": {
+    "vi": "Lý Thánh Tông",
+    "en": "Ly Thanh Tong"
+   },
+   "role": {
+    "vi": "con Lý Thái Tông, vua thứ ba nhà Lý",
+    "en": "Ly Thai Tong's son, third Ly king"
+   }
+  },
+  {
+   "id": "y_lan",
+   "era": "ly",
+   "name": {
+    "vi": "Ỷ Lan",
+    "en": "Y Lan"
+   },
+   "role": {
+    "vi": "phi của Lý Thánh Tông, mẹ vua Lý Nhân Tông",
+    "en": "consort of Ly Thanh Tong, mother of Ly Nhan Tong"
+   }
+  },
+  {
+   "id": "ly_nhan_tong",
+   "era": "ly",
+   "name": {
+    "vi": "Lý Nhân Tông",
+    "en": "Ly Nhan Tong"
+   },
+   "role": {
+    "vi": "vua nhà Lý thời kháng Tống 1075-77",
+    "en": "Ly king in the 1075-77 war against the Song"
+   }
+  },
+  {
+   "id": "ly_thuong_kiet",
+   "era": "ly",
+   "name": {
+    "vi": "Lý Thường Kiệt",
+    "en": "Ly Thuong Kiet"
+   },
+   "role": {
+    "vi": "danh tướng, chỉ huy kháng Tống",
+    "en": "great general of the war against the Song"
+   },
+   "pid": "ly_thuong_kiet"
+  },
+  {
+   "id": "ly_hue_tong",
+   "era": "ly",
+   "name": {
+    "vi": "Lý Huệ Tông",
+    "en": "Ly Hue Tong"
+   },
+   "role": {
+    "vi": "vua cuối thứ hai của nhà Lý",
+    "en": "next-to-last Ly king"
+   }
+  },
+  {
+   "id": "ly_chieu_hoang",
+   "era": "ly",
+   "name": {
+    "vi": "Lý Chiêu Hoàng",
+    "en": "Ly Chieu Hoang"
+   },
+   "role": {
+    "vi": "nữ hoàng cuối cùng của nhà Lý",
+    "en": "last ruler of the Ly, a young queen"
+   }
+  },
+  {
+   "id": "tran_thai_tong",
+   "era": "tr",
+   "name": {
+    "vi": "Trần Thái Tông",
+    "en": "Tran Thai Tong"
+   },
+   "role": {
+    "vi": "vua đầu tiên nhà Trần (1225)",
+    "en": "first Tran king (1225)"
+   }
+  },
+  {
+   "id": "tran_thu_do",
+   "era": "tr",
+   "name": {
+    "vi": "Trần Thủ Độ",
+    "en": "Tran Thu Do"
+   },
+   "role": {
+    "vi": "thái sư, người dựng nhà Trần",
+    "en": "chancellor who built the Tran state"
+   },
+   "pid": "tran_thu_do"
+  },
+  {
+   "id": "tran_lieu",
+   "era": "tr",
+   "name": {
+    "vi": "Trần Liễu",
+    "en": "Tran Lieu"
+   },
+   "role": {
+    "vi": "anh Trần Thái Tông, cha của Trần Hưng Đạo",
+    "en": "Tran Thai Tong's elder brother, father of Tran Hung Dao"
+   }
+  },
+  {
+   "id": "tran_hung_dao",
+   "era": "tr",
+   "name": {
+    "vi": "Trần Hưng Đạo",
+    "en": "Tran Hung Dao"
+   },
+   "role": {
+    "vi": "tổng chỉ huy kháng Nguyên",
+    "en": "commander-in-chief against the Mongol-Yuan"
+   },
+   "pid": "tran_hung_dao"
+  },
+  {
+   "id": "tran_thanh_tong",
+   "era": "tr",
+   "name": {
+    "vi": "Trần Thánh Tông",
+    "en": "Tran Thanh Tong"
+   },
+   "role": {
+    "vi": "con Trần Thái Tông",
+    "en": "Tran Thai Tong's son"
+   }
+  },
+  {
+   "id": "tran_nhan_tong",
+   "era": "tr",
+   "name": {
+    "vi": "Trần Nhân Tông",
+    "en": "Tran Nhan Tong"
+   },
+   "role": {
+    "vi": "vua thời hai lần kháng Nguyên 1285, 1288",
+    "en": "king in the 1285 and 1288 wars"
+   }
+  },
+  {
+   "id": "tran_quoc_toan",
+   "era": "tr",
+   "name": {
+    "vi": "Trần Quốc Toản",
+    "en": "Tran Quoc Toan"
+   },
+   "role": {
+    "vi": "tướng trẻ tuổi, bóp nát quả cam (giai thoại)",
+    "en": "young commander of the clenched orange tale"
+   }
+  },
+  {
+   "id": "pham_ngu_lao",
+   "era": "tr",
+   "name": {
+    "vi": "Phạm Ngũ Lão",
+    "en": "Pham Ngu Lao"
+   },
+   "role": {
+    "vi": "tướng dưới quyền Trần Hưng Đạo",
+    "en": "general under Tran Hung Dao"
+   },
+   "pid": "pham_ngu_lao"
+  },
+  {
+   "id": "tran_anh_tong",
+   "era": "tr",
+   "name": {
+    "vi": "Trần Anh Tông",
+    "en": "Tran Anh Tong"
+   },
+   "role": {
+    "vi": "con Trần Nhân Tông",
+    "en": "Tran Nhan Tong's son"
+   }
+  },
+  {
+   "id": "tran_minh_tong",
+   "era": "tr",
+   "name": {
+    "vi": "Trần Minh Tông",
+    "en": "Tran Minh Tong"
+   },
+   "role": {
+    "vi": "con Trần Anh Tông",
+    "en": "Tran Anh Tong's son"
+   }
+  },
+  {
+   "id": "tran_nghe_tong",
+   "era": "tr",
+   "name": {
+    "vi": "Trần Nghệ Tông",
+    "en": "Tran Nghe Tong"
+   },
+   "role": {
+    "vi": "con Trần Minh Tông",
+    "en": "Tran Minh Tong's son"
+   }
+  },
+  {
+   "id": "tran_thuan_tong",
+   "era": "tr",
+   "name": {
+    "vi": "Trần Thuận Tông",
+    "en": "Tran Thuan Tong"
+   },
+   "role": {
+    "vi": "con Trần Nghệ Tông, rể Hồ Quý Ly",
+    "en": "Tran Nghe Tong's son, Ho Quy Ly's son-in-law"
+   }
+  },
+  {
+   "id": "ho_quy_ly",
+   "era": "tr",
+   "name": {
+    "vi": "Hồ Quý Ly",
+    "en": "Ho Quy Ly"
+   },
+   "role": {
+    "vi": "lập nhà Hồ năm 1400",
+    "en": "founded the Ho dynasty in 1400"
+   },
+   "pid": "ho_quy_ly"
+  },
+  {
+   "id": "ho_han_thuong",
+   "era": "tr",
+   "name": {
+    "vi": "Hồ Hán Thương",
+    "en": "Ho Han Thuong"
+   },
+   "role": {
+    "vi": "con Hồ Quý Ly, vua nhà Hồ",
+    "en": "Ho Quy Ly's son, Ho king"
+   }
+  },
+  {
+   "id": "nguyen_phi_khanh",
+   "era": "le",
+   "name": {
+    "vi": "Nguyễn Phi Khanh",
+    "en": "Nguyen Phi Khanh"
+   },
+   "role": {
+    "vi": "quan học giả, cha Nguyễn Trãi",
+    "en": "scholar-official, father of Nguyen Trai"
+   }
+  },
+  {
+   "id": "nguyen_trai",
+   "era": "le",
+   "name": {
+    "vi": "Nguyễn Trãi",
+    "en": "Nguyen Trai"
+   },
+   "role": {
+    "vi": "quân sư của Lê Lợi, tác giả Bình Ngô đại cáo",
+    "en": "Le Loi's strategist, author of Binh Ngo dai cao"
+   },
+   "pid": "nguyen_trai"
+  },
+  {
+   "id": "le_loi",
+   "era": "le",
+   "name": {
+    "vi": "Lê Lợi",
+    "en": "Le Loi"
+   },
+   "role": {
+    "vi": "lãnh tụ Lam Sơn, vua Lê Thái Tổ",
+    "en": "leader of Lam Son, King Le Thai To"
+   },
+   "pid": "le_loi"
+  },
+  {
+   "id": "le_thai_tong",
+   "era": "le",
+   "name": {
+    "vi": "Lê Thái Tông",
+    "en": "Le Thai Tong"
+   },
+   "role": {
+    "vi": "con Lê Lợi, vua thứ hai nhà Hậu Lê",
+    "en": "Le Loi's son, second Later Le king"
+   }
+  },
+  {
+   "id": "le_thanh_tong",
+   "era": "le",
+   "name": {
+    "vi": "Lê Thánh Tông",
+    "en": "Le Thanh Tong"
+   },
+   "role": {
+    "vi": "con Lê Thái Tông, vua cải cách",
+    "en": "Le Thai Tong's son, reforming king"
+   },
+   "pid": "le_thanh_tong"
+  },
+  {
+   "id": "nguyen_kim",
+   "era": "ts",
+   "name": {
+    "vi": "Nguyễn Kim",
+    "en": "Nguyen Kim"
+   },
+   "role": {
+    "vi": "tướng phù Lê, cha Nguyễn Hoàng",
+    "en": "general backing the Le, father of Nguyen Hoang"
+   }
+  },
+  {
+   "id": "trinh_kiem",
+   "era": "ts",
+   "name": {
+    "vi": "Trịnh Kiểm",
+    "en": "Trinh Kiem"
+   },
+   "role": {
+    "vi": "rể Nguyễn Kim, người mở đầu họ Trịnh",
+    "en": "Nguyen Kim's son-in-law, founder of the Trinh line"
+   }
+  },
+  {
+   "id": "nguyen_hoang",
+   "era": "ts",
+   "name": {
+    "vi": "Nguyễn Hoàng",
+    "en": "Nguyen Hoang"
+   },
+   "role": {
+    "vi": "vào Thuận Hóa 1558, mở đầu chúa Nguyễn",
+    "en": "went south in 1558, first Nguyen lord"
+   },
+   "pid": "nguyen_hoang"
+  },
+  {
+   "id": "nguyen_phuc_nguyen",
+   "era": "ts",
+   "name": {
+    "vi": "Nguyễn Phúc Nguyên",
+    "en": "Nguyen Phuc Nguyen"
+   },
+   "role": {
+    "vi": "chúa Nguyễn, con Nguyễn Hoàng",
+    "en": "Nguyen lord, son of Nguyen Hoang"
+   }
+  },
+  {
+   "id": "dao_duy_tu",
+   "era": "ts",
+   "name": {
+    "vi": "Đào Duy Từ",
+    "en": "Dao Duy Tu"
+   },
+   "role": {
+    "vi": "mưu thần, xây lũy Thầy",
+    "en": "adviser who planned the Thay rampart"
+   },
+   "pid": "dao_duy_tu"
+  },
+  {
+   "id": "nguyen_nhac",
+   "era": "hd",
+   "name": {
+    "vi": "Nguyễn Nhạc",
+    "en": "Nguyen Nhac"
+   },
+   "role": {
+    "vi": "anh cả Tây Sơn, xưng Thái Đức",
+    "en": "eldest Tay Son brother, Thai Duc emperor"
+   }
+  },
+  {
+   "id": "quang_trung",
+   "era": "hd",
+   "name": {
+    "vi": "Nguyễn Huệ (Quang Trung)",
+    "en": "Nguyen Hue (Quang Trung)"
+   },
+   "role": {
+    "vi": "thắng Thanh 1789, vua Quang Trung",
+    "en": "beat the Qing in 1789, Emperor Quang Trung"
+   },
+   "pid": "quang_trung"
+  },
+  {
+   "id": "nguyen_lu",
+   "era": "hd",
+   "name": {
+    "vi": "Nguyễn Lữ",
+    "en": "Nguyen Lu"
+   },
+   "role": {
+    "vi": "em Nguyễn Nhạc và Nguyễn Huệ",
+    "en": "younger brother of Nguyen Nhac and Nguyen Hue"
+   }
+  },
+  {
+   "id": "nguyen_quang_toan",
+   "era": "hd",
+   "name": {
+    "vi": "Nguyễn Quang Toản",
+    "en": "Nguyen Quang Toan"
+   },
+   "role": {
+    "vi": "con Quang Trung, vua cuối Tây Sơn",
+    "en": "Quang Trung's son, last Tay Son ruler"
+   }
+  },
+  {
+   "id": "ngo_thi_nham",
+   "era": "hd",
+   "name": {
+    "vi": "Ngô Thì Nhậm",
+    "en": "Ngo Thi Nham"
+   },
+   "role": {
+    "vi": "mưu sĩ triều Tây Sơn",
+    "en": "adviser at the Tay Son court"
+   }
+  },
+  {
+   "id": "ton_si_nghi",
+   "era": "hd",
+   "name": {
+    "vi": "Tôn Sĩ Nghị",
+    "en": "Ton Si Nghi"
+   },
+   "role": {
+    "vi": "tướng nhà Thanh, thua năm 1789",
+    "en": "Qing commander defeated in 1789"
+   }
+  },
+  {
+   "id": "gia_long",
+   "era": "hd",
+   "name": {
+    "vi": "Nguyễn Ánh (Gia Long)",
+    "en": "Nguyen Anh (Gia Long)"
+   },
+   "role": {
+    "vi": "lập nhà Nguyễn năm 1802",
+    "en": "founded the Nguyen dynasty in 1802"
+   },
+   "pid": "gia_long"
+  },
+  {
+   "id": "ba_da_loc",
+   "era": "hd",
+   "name": {
+    "vi": "Bá Đa Lộc",
+    "en": "Pigneau de Behaine"
+   },
+   "role": {
+    "vi": "giám mục Pháp, giúp Nguyễn Ánh",
+    "en": "French bishop who helped Nguyen Anh"
+   }
+  },
+  {
+   "id": "minh_mang",
+   "era": "hd",
+   "name": {
+    "vi": "Minh Mạng",
+    "en": "Minh Mang"
+   },
+   "role": {
+    "vi": "con Gia Long, vua thứ hai nhà Nguyễn",
+    "en": "Gia Long's son, second Nguyen emperor"
+   }
+  },
+  {
+   "id": "thieu_tri",
+   "era": "hd",
+   "name": {
+    "vi": "Thiệu Trị",
+    "en": "Thieu Tri"
+   },
+   "role": {
+    "vi": "con Minh Mạng",
+    "en": "Minh Mang's son"
+   }
+  },
+  {
+   "id": "tu_duc",
+   "era": "hd",
+   "name": {
+    "vi": "Tự Đức",
+    "en": "Tu Duc"
+   },
+   "role": {
+    "vi": "con Thiệu Trị, vua thời Pháp xâm lược",
+    "en": "Thieu Tri's son, emperor when the French invaded"
+   }
+  },
+  {
+   "id": "nguyen_tri_phuong",
+   "era": "hd",
+   "name": {
+    "vi": "Nguyễn Tri Phương",
+    "en": "Nguyen Tri Phuong"
+   },
+   "role": {
+    "vi": "danh tướng chống Pháp",
+    "en": "general who fought the French"
+   },
+   "pid": "nguyen_tri_phuong"
+  },
+  {
+   "id": "ham_nghi",
+   "era": "hd",
+   "name": {
+    "vi": "Vua Hàm Nghi",
+    "en": "Emperor Ham Nghi"
+   },
+   "role": {
+    "vi": "vua xuống chiếu Cần vương 1885",
+    "en": "issued the Can Vuong edict in 1885"
+   },
+   "pid": "ham_nghi"
+  },
+  {
+   "id": "ton_that_thuyet",
+   "era": "hd",
+   "name": {
+    "vi": "Tôn Thất Thuyết",
+    "en": "Ton That Thuyet"
+   },
+   "role": {
+    "vi": "phụ chính, đưa Hàm Nghi ra khỏi kinh thành",
+    "en": "regent who took Ham Nghi out of Hue"
+   }
+  },
+  {
+   "id": "phan_dinh_phung",
+   "era": "hd",
+   "name": {
+    "vi": "Phan Đình Phùng",
+    "en": "Phan Dinh Phung"
+   },
+   "role": {
+    "vi": "thủ lĩnh khởi nghĩa Hương Khê",
+    "en": "leader of the Huong Khe uprising"
+   },
+   "pid": "phan_dinh_phung"
+  },
+  {
+   "id": "hoang_cao_khai",
+   "era": "hd",
+   "name": {
+    "vi": "Hoàng Cao Khải",
+    "en": "Hoang Cao Khai"
+   },
+   "role": {
+    "vi": "quan đứng về phía Pháp, đồng hương Phan Đình Phùng",
+    "en": "official on the French side, a fellow native of Ha Tinh"
+   }
+  },
+  {
+   "id": "phan_boi_chau",
+   "era": "hd",
+   "name": {
+    "vi": "Phan Bội Châu",
+    "en": "Phan Boi Chau"
+   },
+   "role": {
+    "vi": "khởi xướng phong trào Đông Du",
+    "en": "started the Dong Du movement"
+   },
+   "pid": "phan_boi_chau"
+  },
+  {
+   "id": "phan_chau_trinh",
+   "era": "hd",
+   "name": {
+    "vi": "Phan Châu Trinh",
+    "en": "Phan Chau Trinh"
+   },
+   "role": {
+    "vi": "chủ trương dân chủ, khai dân trí",
+    "en": "for democracy and raising the people's knowledge"
+   },
+   "pid": "phan_chau_trinh"
+  },
+  {
+   "id": "cuong_de",
+   "era": "hd",
+   "name": {
+    "vi": "Cường Để",
+    "en": "Cuong De"
+   },
+   "role": {
+    "vi": "hoàng tử, được Duy Tân hội tôn làm hội chủ",
+    "en": "prince, named head of the Duy Tan Hoi"
+   }
+  },
+  {
+   "id": "nguyen_sinh_sac",
+   "era": "hd",
+   "name": {
+    "vi": "Nguyễn Sinh Sắc",
+    "en": "Nguyen Sinh Sac"
+   },
+   "role": {
+    "vi": "cha của Hồ Chí Minh, nhà nho",
+    "en": "father of Ho Chi Minh, a scholar"
+   }
+  },
+  {
+   "id": "ho_chi_minh",
+   "era": "hd",
+   "name": {
+    "vi": "Hồ Chí Minh",
+    "en": "Ho Chi Minh"
+   },
+   "role": {
+    "vi": "Chủ tịch nước, đọc Tuyên ngôn 2-9-1945",
+    "en": "President, read the Declaration on 2 Sept 1945"
+   },
+   "pid": "ho_chi_minh"
+  },
+  {
+   "id": "bao_dai",
+   "era": "hd",
+   "name": {
+    "vi": "Bảo Đại",
+    "en": "Bao Dai"
+   },
+   "role": {
+    "vi": "vua cuối cùng, thoái vị 8-1945",
+    "en": "last emperor, abdicated in Aug 1945"
+   }
+  },
+  {
+   "id": "vo_nguyen_giap",
+   "era": "hd",
+   "name": {
+    "vi": "Võ Nguyên Giáp",
+    "en": "Vo Nguyen Giap"
+   },
+   "role": {
+    "vi": "Đại tướng, chỉ huy Điện Biên Phủ",
+    "en": "General, commander at Dien Bien Phu"
+   },
+   "pid": "vo_nguyen_giap"
+  },
+  {
+   "id": "navarre",
+   "era": "hd",
+   "name": {
+    "vi": "Henri Navarre",
+    "en": "Henri Navarre"
+   },
+   "role": {
+    "vi": "Tổng tư lệnh Pháp ở Đông Dương 1953-54",
+    "en": "French commander in Indochina 1953-54"
+   }
+  }
+ ],
+ "links": [
+  {
+   "a": "trieu_da",
+   "b": "an_duong_vuong",
+   "type": "rival",
+   "label": "true",
+   "text": {
+    "vi": "Triệu Đà đem quân đánh Âu Lạc, chấm dứt nước của An Dương Vương (chuyện nỏ thần, Mỵ Châu là truyền thuyết).",
+    "en": "Trieu Da attacked Au Lac and ended An Duong Vuong's state (the magic crossbow and My Chau tale is legend)."
+   },
+   "quiz": true
+  },
+  {
+   "a": "thi_sach",
+   "b": "trung_sisters",
+   "type": "spouse",
+   "label": "true",
+   "text": {
+    "vi": "Thi Sách là chồng bà Trưng Trắc.",
+    "en": "Thi Sach was the husband of Trung Trac."
+   },
+   "quiz": true
+  },
+  {
+   "a": "ma_vien",
+   "b": "trung_sisters",
+   "type": "rival",
+   "label": "true",
+   "text": {
+    "vi": "Mã Viện, tướng nhà Hán, đem quân đàn áp cuộc khởi nghĩa của Hai Bà Trưng (42-43).",
+    "en": "The Han general Ma Vien led the army that crushed the Trung Sisters' revolt (42-43)."
+   },
+   "quiz": true
+  },
+  {
+   "a": "ly_bi",
+   "b": "trieu_quang_phuc",
+   "type": "mentor",
+   "label": "true",
+   "text": {
+    "vi": "Triệu Quang Phục là tướng của Lý Bí; sau khi Lý Bí mất ông giữ quân kháng chiến và xưng Triệu Việt Vương.",
+    "en": "Trieu Quang Phuc was Ly Bi's commander; after Ly Bi's fall he led the resistance and took the title Trieu Viet Vuong."
+   },
+   "quiz": false
+  },
+  {
+   "a": "trieu_quang_phuc",
+   "b": "ly_phat_tu",
+   "type": "rival",
+   "label": "true",
+   "text": {
+    "vi": "Lý Phật Tử đánh bại Triệu Việt Vương (năm 571) và lập Hậu Lý Nam Đế.",
+    "en": "Ly Phat Tu defeated Trieu Viet Vuong (571) and set up the Later Ly."
+   },
+   "quiz": true
+  },
+  {
+   "a": "phung_hung",
+   "b": "phung_an",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Phùng An là con Phùng Hưng, nối ngôi cha sau khi ông mất.",
+    "en": "Phung An was Phung Hung's son and took over after his death."
+   },
+   "quiz": true
+  },
+  {
+   "a": "khuc_thua_du",
+   "b": "khuc_hao",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Khúc Hạo là con Khúc Thừa Dụ, nối nghiệp cha năm 907.",
+    "en": "Khuc Hao was Khuc Thua Du's son and took over in 907."
+   },
+   "quiz": true
+  },
+  {
+   "a": "khuc_hao",
+   "b": "khuc_thua_my",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Khúc Thừa Mỹ là con Khúc Hạo, nối quyền năm 917.",
+    "en": "Khuc Thua My was Khuc Hao's son and took over in 917."
+   },
+   "quiz": true
+  },
+  {
+   "a": "khuc_hao",
+   "b": "duong_dinh_nghe",
+   "type": "mentor",
+   "label": "true",
+   "text": {
+    "vi": "Dương Đình Nghệ vốn là tướng của họ Khúc, sau đánh đuổi quân Nam Hán (931).",
+    "en": "Duong Dinh Nghe had been a general of the Khuc clan and later drove out the Southern Han (931)."
+   },
+   "quiz": false
+  },
+  {
+   "a": "duong_dinh_nghe",
+   "b": "ngo_quyen",
+   "type": "kin",
+   "label": "true",
+   "text": {
+    "vi": "Ngô Quyền là tướng và rể (con rể) của Dương Đình Nghệ.",
+    "en": "Ngo Quyen was both a general and the son-in-law of Duong Dinh Nghe."
+   },
+   "quiz": true
+  },
+  {
+   "a": "kieu_cong_tien",
+   "b": "duong_dinh_nghe",
+   "type": "rival",
+   "label": "true",
+   "text": {
+    "vi": "Kiều Công Tiễn giết Dương Đình Nghệ năm 937 để cướp quyền.",
+    "en": "Kieu Cong Tien killed Duong Dinh Nghe in 937 to seize power."
+   },
+   "quiz": true
+  },
+  {
+   "a": "ngo_quyen",
+   "b": "kieu_cong_tien",
+   "type": "rival",
+   "label": "true",
+   "text": {
+    "vi": "Ngô Quyền đem quân đánh Kiều Công Tiễn để báo thù cho cha vợ (938), khi Tiễn cầu cứu Nam Hán.",
+    "en": "Ngo Quyen marched on Kieu Cong Tien to avenge his father-in-law (938) after Tien asked Southern Han for help."
+   },
+   "quiz": true
+  },
+  {
+   "a": "ngo_quyen",
+   "b": "duong_tam_kha",
+   "type": "kin",
+   "label": "true",
+   "text": {
+    "vi": "Dương Tam Kha là anh vợ Ngô Quyền; sau khi Ngô Quyền mất (944) ông cướp ngôi.",
+    "en": "Duong Tam Kha was Ngo Quyen's brother-in-law; after Ngo Quyen died (944) he seized the throne."
+   },
+   "quiz": false
+  },
+  {
+   "a": "ngo_quyen",
+   "b": "ngo_xuong_ngap",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Ngô Xương Ngập là con Ngô Quyền.",
+    "en": "Ngo Xuong Ngap was a son of Ngo Quyen."
+   },
+   "quiz": true
+  },
+  {
+   "a": "ngo_quyen",
+   "b": "ngo_xuong_van",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Ngô Xương Văn là con Ngô Quyền.",
+    "en": "Ngo Xuong Van was a son of Ngo Quyen."
+   },
+   "quiz": true
+  },
+  {
+   "a": "ngo_xuong_ngap",
+   "b": "ngo_xuong_van",
+   "type": "sibling",
+   "label": "true",
+   "text": {
+    "vi": "Hai anh em cùng xưng vương, gọi là Hậu Ngô Vương.",
+    "en": "The two brothers ruled together as the Later Ngo kings."
+   },
+   "quiz": true
+  },
+  {
+   "a": "ngo_xuong_van",
+   "b": "duong_tam_kha",
+   "type": "rival",
+   "label": "true",
+   "text": {
+    "vi": "Ngô Xương Văn lật đổ Dương Tam Kha năm 950.",
+    "en": "Ngo Xuong Van overthrew Duong Tam Kha in 950."
+   },
+   "quiz": true
+  },
+  {
+   "a": "dinh_bo_linh",
+   "b": "dinh_lien",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Đinh Liễn là con trai cả của Đinh Bộ Lĩnh; hai cha con cùng bị hại cuối năm 979.",
+    "en": "Dinh Lien was Dinh Bo Linh's eldest son; father and son were both killed in late 979."
+   },
+   "quiz": true
+  },
+  {
+   "a": "dinh_bo_linh",
+   "b": "dinh_toan",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Đinh Toàn là con út của Đinh Bộ Lĩnh, lên ngôi lúc còn nhỏ (979).",
+    "en": "Dinh Toan was Dinh Bo Linh's youngest son and became king as a small child (979)."
+   },
+   "quiz": true
+  },
+  {
+   "a": "dinh_bo_linh",
+   "b": "duong_van_nga",
+   "type": "spouse",
+   "label": "true",
+   "text": {
+    "vi": "Dương Vân Nga là hoàng hậu của Đinh Tiên Hoàng, mẹ vua Đinh Toàn.",
+    "en": "Duong Van Nga was Dinh Tien Hoang's empress and mother of King Dinh Toan."
+   },
+   "quiz": true
+  },
+  {
+   "a": "duong_van_nga",
+   "b": "le_hoan",
+   "type": "spouse",
+   "label": "true",
+   "text": {
+    "vi": "Sau khi Lê Hoàn lên ngôi, Dương Vân Nga trở thành vợ ông.",
+    "en": "After Le Hoan took the throne, Duong Van Nga became his wife."
+   },
+   "quiz": true
+  },
+  {
+   "a": "dinh_toan",
+   "b": "le_hoan",
+   "type": "succession",
+   "label": "true",
+   "text": {
+    "vi": "Lê Hoàn nhiếp chính rồi thay Đinh Toàn lên ngôi (980).",
+    "en": "Le Hoan was regent, then took the throne from Dinh Toan (980)."
+   },
+   "quiz": false
+  },
+  {
+   "a": "dinh_bo_linh",
+   "b": "le_hoan",
+   "type": "ally",
+   "label": "true",
+   "text": {
+    "vi": "Lê Hoàn là đại tướng chỉ huy quân dưới triều Đinh.",
+    "en": "Le Hoan was a senior army commander under the Dinh."
+   },
+   "quiz": true
+  },
+  {
+   "a": "dinh_bo_linh",
+   "b": "nguyen_bac",
+   "type": "ally",
+   "label": "true",
+   "text": {
+    "vi": "Nguyễn Bặc là bạn đồng hành, công thần của Đinh Bộ Lĩnh.",
+    "en": "Nguyen Bac was Dinh Bo Linh's companion and a leading aide."
+   },
+   "quiz": true
+  },
+  {
+   "a": "nguyen_bac",
+   "b": "le_hoan",
+   "type": "rival",
+   "label": "true",
+   "text": {
+    "vi": "Nguyễn Bặc (cùng Đinh Điền) chống Lê Hoàn năm 979 và bị giết.",
+    "en": "Nguyen Bac (with Dinh Dien) opposed Le Hoan in 979 and was killed."
+   },
+   "quiz": false
+  },
+  {
+   "a": "van_hanh",
+   "b": "ly_cong_uan",
+   "type": "mentor",
+   "label": "true",
+   "text": {
+    "vi": "Sư Vạn Hạnh nuôi dạy, giúp đỡ Lý Công Uẩn thuở nhỏ và lúc lên ngôi.",
+    "en": "Monk Van Hanh taught and supported Ly Cong Uan in his youth and when he took the throne."
+   },
+   "quiz": true
+  },
+  {
+   "a": "ly_cong_uan",
+   "b": "ly_thai_tong",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Lý Thái Tông (Lý Phật Mã) là con trưởng của Lý Công Uẩn.",
+    "en": "Ly Thai Tong (Ly Phat Ma) was Ly Cong Uan's eldest son."
+   },
+   "quiz": true
+  },
+  {
+   "a": "ly_thai_tong",
+   "b": "ly_thanh_tong",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Lý Thánh Tông là con Lý Thái Tông.",
+    "en": "Ly Thanh Tong was Ly Thai Tong's son."
+   },
+   "quiz": true
+  },
+  {
+   "a": "ly_thanh_tong",
+   "b": "y_lan",
+   "type": "spouse",
+   "label": "true",
+   "text": {
+    "vi": "Ỷ Lan là phi của Lý Thánh Tông.",
+    "en": "Y Lan was a consort of Ly Thanh Tong."
+   },
+   "quiz": true
+  },
+  {
+   "a": "ly_thanh_tong",
+   "b": "ly_nhan_tong",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Lý Nhân Tông là con Lý Thánh Tông và Ỷ Lan.",
+    "en": "Ly Nhan Tong was the son of Ly Thanh Tong and Y Lan."
+   },
+   "quiz": true
+  },
+  {
+   "a": "y_lan",
+   "b": "ly_nhan_tong",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Ỷ Lan là mẹ vua Lý Nhân Tông và từng nhiếp chính khi con còn nhỏ.",
+    "en": "Y Lan was King Ly Nhan Tong's mother and acted as regent while he was a child."
+   },
+   "quiz": true
+  },
+  {
+   "a": "ly_nhan_tong",
+   "b": "ly_thuong_kiet",
+   "type": "ally",
+   "label": "true",
+   "text": {
+    "vi": "Lý Thường Kiệt chỉ huy cuộc kháng chiến chống Tống 1075-1077 dưới triều Lý Nhân Tông.",
+    "en": "Ly Thuong Kiet led the 1075-1077 war against the Song under King Ly Nhan Tong."
+   },
+   "quiz": true
+  },
+  {
+   "a": "ly_hue_tong",
+   "b": "ly_chieu_hoang",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Lý Chiêu Hoàng là con gái Lý Huệ Tông, được nhường ngôi.",
+    "en": "Ly Chieu Hoang was Ly Hue Tong's daughter and received the throne from him."
+   },
+   "quiz": true
+  },
+  {
+   "a": "ly_chieu_hoang",
+   "b": "tran_thai_tong",
+   "type": "spouse",
+   "label": "true",
+   "text": {
+    "vi": "Lý Chiêu Hoàng kết hôn với Trần Cảnh (Trần Thái Tông) rồi nhường ngôi cho ông (1225).",
+    "en": "Ly Chieu Hoang married Tran Canh (Tran Thai Tong) and handed him the throne (1225)."
+   },
+   "quiz": true
+  },
+  {
+   "a": "tran_thu_do",
+   "b": "tran_thai_tong",
+   "type": "kin",
+   "label": "disputed",
+   "text": {
+    "vi": "Cùng họ Trần, Thủ Độ lớn hơn trong họ và sắp xếp để Trần Cảnh lấy Chiêu Hoàng rồi lên ngôi (1225). Cách gọi chính xác (chú hay anh họ) các nguồn ghi không giống nhau.",
+    "en": "Same Tran clan; Thu Do, the senior figure, arranged Tran Canh's marriage to Chieu Hoang and his enthronement (1225). Sources differ on the exact kinship (uncle or cousin)."
+   },
+   "quiz": false
+  },
+  {
+   "a": "tran_thai_tong",
+   "b": "tran_lieu",
+   "type": "sibling",
+   "label": "true",
+   "text": {
+    "vi": "Trần Liễu là anh ruột Trần Thái Tông; về sau nổi giận vì vợ bị đưa vào cung (1237), từng nổi loạn rồi hàng.",
+    "en": "Tran Lieu was Tran Thai Tong's elder brother; later angry that his wife was taken into the palace (1237), he rebelled and then submitted."
+   },
+   "quiz": false
+  },
+  {
+   "a": "tran_lieu",
+   "b": "tran_hung_dao",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Trần Hưng Đạo là con Trần Liễu.",
+    "en": "Tran Hung Dao was the son of Tran Lieu."
+   },
+   "quiz": true
+  },
+  {
+   "a": "tran_thai_tong",
+   "b": "tran_thanh_tong",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Trần Thánh Tông là con Trần Thái Tông.",
+    "en": "Tran Thanh Tong was Tran Thai Tong's son."
+   },
+   "quiz": true
+  },
+  {
+   "a": "tran_thanh_tong",
+   "b": "tran_nhan_tong",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Trần Nhân Tông là con Trần Thánh Tông.",
+    "en": "Tran Nhan Tong was Tran Thanh Tong's son."
+   },
+   "quiz": true
+  },
+  {
+   "a": "tran_nhan_tong",
+   "b": "tran_hung_dao",
+   "type": "ally",
+   "label": "true",
+   "text": {
+    "vi": "Trần Hưng Đạo là Quốc công Tiết chế, chỉ huy quân đội dưới triều Trần Nhân Tông trong hai lần kháng Nguyên 1285, 1287-88.",
+    "en": "Tran Hung Dao commanded the armies under King Tran Nhan Tong in the 1285 and 1287-88 wars against the Mongol-Yuan."
+   },
+   "quiz": true
+  },
+  {
+   "a": "tran_nhan_tong",
+   "b": "tran_quoc_toan",
+   "type": "ally",
+   "label": "true",
+   "text": {
+    "vi": "Năm 1282 Trần Quốc Toản bị coi là còn quá trẻ nên không được dự hội nghị Bình Than; ông tự mộ quân đánh giặc.",
+    "en": "In 1282 Tran Quoc Toan was thought too young to attend the Binh Than conference; he raised his own troops to fight."
+   },
+   "quiz": false
+  },
+  {
+   "a": "tran_hung_dao",
+   "b": "pham_ngu_lao",
+   "type": "mentor",
+   "label": "true",
+   "text": {
+    "vi": "Phạm Ngũ Lão là tướng dưới quyền Trần Hưng Đạo, được ông phát hiện và trọng dụng.",
+    "en": "Pham Ngu Lao served under Tran Hung Dao, who noticed his talent and trusted him."
+   },
+   "quiz": false
+  },
+  {
+   "a": "tran_nhan_tong",
+   "b": "tran_anh_tong",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Trần Anh Tông là con Trần Nhân Tông.",
+    "en": "Tran Anh Tong was Tran Nhan Tong's son."
+   },
+   "quiz": true
+  },
+  {
+   "a": "tran_anh_tong",
+   "b": "tran_minh_tong",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Trần Minh Tông là con Trần Anh Tông.",
+    "en": "Tran Minh Tong was Tran Anh Tong's son."
+   },
+   "quiz": true
+  },
+  {
+   "a": "tran_minh_tong",
+   "b": "tran_nghe_tong",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Trần Nghệ Tông là con Trần Minh Tông.",
+    "en": "Tran Nghe Tong was Tran Minh Tong's son."
+   },
+   "quiz": true
+  },
+  {
+   "a": "tran_nghe_tong",
+   "b": "tran_thuan_tong",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Trần Thuận Tông là con Trần Nghệ Tông.",
+    "en": "Tran Thuan Tong was Tran Nghe Tong's son."
+   },
+   "quiz": true
+  },
+  {
+   "a": "ho_quy_ly",
+   "b": "tran_thuan_tong",
+   "type": "kin",
+   "label": "true",
+   "text": {
+    "vi": "Trần Thuận Tông là con rể Hồ Quý Ly; Quý Ly bắt ông nhường ngôi (1398).",
+    "en": "Tran Thuan Tong was Ho Quy Ly's son-in-law; Quy Ly made him give up the throne (1398)."
+   },
+   "quiz": false
+  },
+  {
+   "a": "ho_quy_ly",
+   "b": "ho_han_thuong",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Hồ Hán Thương là con Hồ Quý Ly, được cha nhường ngôi (1401).",
+    "en": "Ho Han Thuong was Ho Quy Ly's son and received the throne from him (1401)."
+   },
+   "quiz": true
+  },
+  {
+   "a": "ho_quy_ly",
+   "b": "nguyen_phi_khanh",
+   "type": "ally",
+   "label": "true",
+   "text": {
+    "vi": "Nguyễn Phi Khanh làm quan học sĩ dưới triều Hồ sau khi Hồ Quý Ly lên ngôi.",
+    "en": "Nguyen Phi Khanh served as a scholar-official under the Ho after Ho Quy Ly took the throne."
+   },
+   "quiz": false
+  },
+  {
+   "a": "nguyen_phi_khanh",
+   "b": "nguyen_trai",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Nguyễn Trãi là con Nguyễn Phi Khanh.",
+    "en": "Nguyen Trai was the son of Nguyen Phi Khanh."
+   },
+   "quiz": true
+  },
+  {
+   "a": "le_loi",
+   "b": "nguyen_trai",
+   "type": "ally",
+   "label": "true",
+   "text": {
+    "vi": "Nguyễn Trãi là quân sư của Lê Lợi trong khởi nghĩa Lam Sơn và soạn Bình Ngô đại cáo.",
+    "en": "Nguyen Trai was Le Loi's strategist in the Lam Son uprising and wrote the Binh Ngo dai cao."
+   },
+   "quiz": true
+  },
+  {
+   "a": "le_loi",
+   "b": "le_thai_tong",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Lê Thái Tông là con Lê Lợi.",
+    "en": "Le Thai Tong was Le Loi's son."
+   },
+   "quiz": true
+  },
+  {
+   "a": "le_thai_tong",
+   "b": "le_thanh_tong",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Lê Thánh Tông là con Lê Thái Tông (và cháu nội Lê Lợi).",
+    "en": "Le Thanh Tong was Le Thai Tong's son (and Le Loi's grandson)."
+   },
+   "quiz": true
+  },
+  {
+   "a": "nguyen_trai",
+   "b": "le_thai_tong",
+   "type": "other",
+   "label": "disputed",
+   "text": {
+    "vi": "Năm 1442 vua Lê Thái Tông chết đột ngột sau khi ghé Lệ Chi Viên; Nguyễn Trãi và gia đình bị khép tội, nguyên nhân còn được bàn.",
+    "en": "In 1442 King Le Thai Tong died suddenly after visiting Le Chi Vien; Nguyen Trai and his family were condemned, and the cause is still debated."
+   },
+   "quiz": false
+  },
+  {
+   "a": "le_thanh_tong",
+   "b": "nguyen_trai",
+   "type": "other",
+   "label": "true",
+   "text": {
+    "vi": "Năm 1464 Lê Thánh Tông giải oan cho Nguyễn Trãi và phong tặng ông.",
+    "en": "In 1464 Le Thanh Tong cleared Nguyen Trai's name and honoured him."
+   },
+   "quiz": false
+  },
+  {
+   "a": "nguyen_kim",
+   "b": "trinh_kiem",
+   "type": "kin",
+   "label": "true",
+   "text": {
+    "vi": "Trịnh Kiểm là con rể Nguyễn Kim, nắm quyền sau khi Nguyễn Kim mất (1545).",
+    "en": "Trinh Kiem was Nguyen Kim's son-in-law and took power after Nguyen Kim died (1545)."
+   },
+   "quiz": false
+  },
+  {
+   "a": "nguyen_kim",
+   "b": "nguyen_hoang",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Nguyễn Hoàng là con Nguyễn Kim.",
+    "en": "Nguyen Hoang was the son of Nguyen Kim."
+   },
+   "quiz": true
+  },
+  {
+   "a": "trinh_kiem",
+   "b": "nguyen_hoang",
+   "type": "kin",
+   "label": "true",
+   "text": {
+    "vi": "Trịnh Kiểm là anh rể Nguyễn Hoàng; Nguyễn Hoàng xin vào trấn Thuận Hóa (1558) để tránh bị nghi kỵ.",
+    "en": "Trinh Kiem was Nguyen Hoang's brother-in-law; Nguyen Hoang asked to govern Thuan Hoa (1558), keeping away from suspicion."
+   },
+   "quiz": false
+  },
+  {
+   "a": "nguyen_hoang",
+   "b": "nguyen_phuc_nguyen",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Nguyễn Phúc Nguyên là con Nguyễn Hoàng, nối ngôi chúa.",
+    "en": "Nguyen Phuc Nguyen was Nguyen Hoang's son and the next lord."
+   },
+   "quiz": true
+  },
+  {
+   "a": "nguyen_phuc_nguyen",
+   "b": "dao_duy_tu",
+   "type": "mentor",
+   "label": "true",
+   "text": {
+    "vi": "Đào Duy Từ làm quân sư cho chúa Nguyễn Phúc Nguyên, bày kế xây lũy Thầy.",
+    "en": "Dao Duy Tu served Lord Nguyen Phuc Nguyen as adviser and planned the Thay rampart."
+   },
+   "quiz": false
+  },
+  {
+   "a": "nguyen_hoang",
+   "b": "gia_long",
+   "type": "kin",
+   "label": "true",
+   "text": {
+    "vi": "Nguyễn Ánh là hậu duệ nhiều đời của chúa Nguyễn Hoàng.",
+    "en": "Nguyen Anh was a many-generations descendant of Lord Nguyen Hoang."
+   },
+   "quiz": false
+  },
+  {
+   "a": "nguyen_nhac",
+   "b": "quang_trung",
+   "type": "sibling",
+   "label": "true",
+   "text": {
+    "vi": "Nguyễn Nhạc là anh cả, Nguyễn Huệ là em; cùng lãnh đạo khởi nghĩa Tây Sơn.",
+    "en": "Nguyen Nhac was the eldest and Nguyen Hue his younger brother; together they led the Tay Son uprising."
+   },
+   "quiz": true
+  },
+  {
+   "a": "nguyen_nhac",
+   "b": "nguyen_lu",
+   "type": "sibling",
+   "label": "true",
+   "text": {
+    "vi": "Nguyễn Lữ là em của Nguyễn Nhạc, một trong ba anh em Tây Sơn.",
+    "en": "Nguyen Lu was Nguyen Nhac's younger brother, one of the three Tay Son brothers."
+   },
+   "quiz": true
+  },
+  {
+   "a": "quang_trung",
+   "b": "nguyen_lu",
+   "type": "sibling",
+   "label": "true",
+   "text": {
+    "vi": "Nguyễn Huệ và Nguyễn Lữ là anh em ruột.",
+    "en": "Nguyen Hue and Nguyen Lu were brothers."
+   },
+   "quiz": true
+  },
+  {
+   "a": "quang_trung",
+   "b": "nguyen_quang_toan",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Nguyễn Quang Toản là con Quang Trung, nối ngôi năm 1792.",
+    "en": "Nguyen Quang Toan was Quang Trung's son and took the throne in 1792."
+   },
+   "quiz": true
+  },
+  {
+   "a": "quang_trung",
+   "b": "ngo_thi_nham",
+   "type": "ally",
+   "label": "true",
+   "text": {
+    "vi": "Ngô Thì Nhậm là mưu sĩ của Nguyễn Huệ, giúp việc triều chính và ngoại giao.",
+    "en": "Ngo Thi Nham was an adviser to Nguyen Hue in court and diplomacy."
+   },
+   "quiz": true
+  },
+  {
+   "a": "quang_trung",
+   "b": "ton_si_nghi",
+   "type": "rival",
+   "label": "true",
+   "text": {
+    "vi": "Quang Trung đại phá quân Thanh do Tôn Sĩ Nghị chỉ huy (1789).",
+    "en": "Quang Trung crushed the Qing army led by Ton Si Nghi (1789)."
+   },
+   "quiz": true
+  },
+  {
+   "a": "quang_trung",
+   "b": "gia_long",
+   "type": "rival",
+   "label": "true",
+   "text": {
+    "vi": "Nguyễn Huệ và Nguyễn Ánh là hai thế lực đối địch.",
+    "en": "Nguyen Hue and Nguyen Anh led rival forces."
+   },
+   "quiz": true
+  },
+  {
+   "a": "nguyen_quang_toan",
+   "b": "gia_long",
+   "type": "rival",
+   "label": "true",
+   "text": {
+    "vi": "Nguyễn Ánh đánh bại Nguyễn Quang Toản và lập nhà Nguyễn năm 1802.",
+    "en": "Nguyen Anh defeated Nguyen Quang Toan and founded the Nguyen dynasty in 1802."
+   },
+   "quiz": true
+  },
+  {
+   "a": "ba_da_loc",
+   "b": "gia_long",
+   "type": "ally",
+   "label": "true",
+   "text": {
+    "vi": "Giám mục Bá Đa Lộc giúp Nguyễn Ánh cầu viện nước Pháp.",
+    "en": "Bishop Pigneau de Behaine helped Nguyen Anh seek French help."
+   },
+   "quiz": true
+  },
+  {
+   "a": "gia_long",
+   "b": "minh_mang",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Minh Mạng là con Gia Long, nối ngôi năm 1820.",
+    "en": "Minh Mang was Gia Long's son and took the throne in 1820."
+   },
+   "quiz": true
+  },
+  {
+   "a": "minh_mang",
+   "b": "thieu_tri",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Thiệu Trị là con Minh Mạng.",
+    "en": "Thieu Tri was Minh Mang's son."
+   },
+   "quiz": true
+  },
+  {
+   "a": "thieu_tri",
+   "b": "tu_duc",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Tự Đức là con Thiệu Trị.",
+    "en": "Tu Duc was Thieu Tri's son."
+   },
+   "quiz": true
+  },
+  {
+   "a": "tu_duc",
+   "b": "nguyen_tri_phuong",
+   "type": "ally",
+   "label": "true",
+   "text": {
+    "vi": "Nguyễn Tri Phương là đại thần, tướng của vua Tự Đức, chỉ huy chống Pháp.",
+    "en": "Nguyen Tri Phuong was a senior official and general of Emperor Tu Duc against the French."
+   },
+   "quiz": true
+  },
+  {
+   "a": "ham_nghi",
+   "b": "ton_that_thuyet",
+   "type": "ally",
+   "label": "true",
+   "text": {
+    "vi": "Tôn Thất Thuyết đưa vua Hàm Nghi ra khỏi kinh thành năm 1885 và phát động Cần vương.",
+    "en": "Ton That Thuyet took Ham Nghi out of the capital in 1885 and launched the Can Vuong movement."
+   },
+   "quiz": true
+  },
+  {
+   "a": "ham_nghi",
+   "b": "phan_dinh_phung",
+   "type": "ally",
+   "label": "true",
+   "text": {
+    "vi": "Phan Đình Phùng hưởng ứng chiếu Cần vương, lãnh đạo khởi nghĩa Hương Khê.",
+    "en": "Phan Dinh Phung answered the Can Vuong edict and led the Huong Khe uprising."
+   },
+   "quiz": true
+  },
+  {
+   "a": "phan_dinh_phung",
+   "b": "hoang_cao_khai",
+   "type": "rival",
+   "label": "true",
+   "text": {
+    "vi": "Hoàng Cao Khải viết thư dụ hàng, Phan Đình Phùng từ chối.",
+    "en": "Hoang Cao Khai wrote to persuade him to surrender; Phan Dinh Phung refused."
+   },
+   "quiz": true
+  },
+  {
+   "a": "phan_boi_chau",
+   "b": "phan_chau_trinh",
+   "type": "ally",
+   "label": "true",
+   "text": {
+    "vi": "Hai người cùng chí cứu nước nhưng khác con đường: Phan Bội Châu chủ trương bạo động, Phan Châu Trinh chủ trương dân chủ, khai dân trí.",
+    "en": "Both wanted to save the country but chose different paths: Phan Boi Chau favoured armed struggle, Phan Chau Trinh democracy and public education."
+   },
+   "quiz": false
+  },
+  {
+   "a": "phan_boi_chau",
+   "b": "cuong_de",
+   "type": "ally",
+   "label": "true",
+   "text": {
+    "vi": "Duy Tân hội (1904) tôn Cường Để làm hội chủ.",
+    "en": "The Duy Tan Hoi (1904) named Cuong De as its head."
+   },
+   "quiz": true
+  },
+  {
+   "a": "nguyen_sinh_sac",
+   "b": "ho_chi_minh",
+   "type": "parent",
+   "label": "true",
+   "text": {
+    "vi": "Nguyễn Sinh Sắc là cha của Nguyễn Tất Thành (Hồ Chí Minh).",
+    "en": "Nguyen Sinh Sac was the father of Nguyen Tat Thanh (Ho Chi Minh)."
+   },
+   "quiz": true
+  },
+  {
+   "a": "phan_chau_trinh",
+   "b": "ho_chi_minh",
+   "type": "ally",
+   "label": "true",
+   "text": {
+    "vi": "Ở Pháp, Phan Châu Trinh cùng nhóm những người Việt yêu nước với Nguyễn Tất Thành, cùng ký tên Nguyễn Ái Quốc.",
+    "en": "In France, Phan Chau Trinh worked in a group of Vietnamese patriots with Nguyen Tat Thanh, who wrote under the name Nguyen Ai Quoc."
+   },
+   "quiz": false
+  },
+  {
+   "a": "bao_dai",
+   "b": "ho_chi_minh",
+   "type": "succession",
+   "label": "true",
+   "text": {
+    "vi": "Bảo Đại thoái vị cuối tháng 8 năm 1945, chính quyền cách mạng thay chế độ quân chủ.",
+    "en": "Bao Dai abdicated in late August 1945 and the revolutionary government replaced the monarchy."
+   },
+   "quiz": false
+  },
+  {
+   "a": "ho_chi_minh",
+   "b": "vo_nguyen_giap",
+   "type": "mentor",
+   "label": "true",
+   "text": {
+    "vi": "Võ Nguyên Giáp là học trò, cộng sự lâu năm của Hồ Chí Minh và là Tổng chỉ huy quân đội.",
+    "en": "Vo Nguyen Giap was Ho Chi Minh's long-time associate and commander-in-chief of the army."
+   },
+   "quiz": false
+  },
+  {
+   "a": "vo_nguyen_giap",
+   "b": "navarre",
+   "type": "rival",
+   "label": "true",
+   "text": {
+    "vi": "Giáp chỉ huy quân Việt Nam đánh bại kế hoạch của tướng Pháp Navarre tại Điện Biên Phủ (1954).",
+    "en": "Giap led the Vietnamese forces that defeated General Navarre's plan at Dien Bien Phu (1954)."
+   },
+   "quiz": true
+  }
+ ]
+}

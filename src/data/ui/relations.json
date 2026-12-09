@@ -1,0 +1,162 @@
+{
+ "rl_title": {
+  "vi": "Mạng lưới nhân vật",
+  "en": "Web of Historical Figures"
+ },
+ "rl_intro": {
+  "vi": "Ai là cha, là thầy, là đồng minh hay đối thủ của ai? Chạm vào một nhân vật trên sơ đồ để xem các mối quan hệ của họ. Chỉ có các quan hệ đã được kiểm chứng.",
+  "en": "Who was whose parent, teacher, ally or rival? Tap a person on the map to see their links. Only verified links are shown."
+ },
+ "rl_keys": {
+  "vi": "Bàn phím: phím [ và ] hoặc PageUp/PageDown để chuyển nhân vật; tay cầm: nút vai.",
+  "en": "Keyboard: [ and ] or PageUp/PageDown to switch person; gamepad: shoulder buttons."
+ },
+ "rl_note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra lại. Nét đứt là chỗ sử gia còn bàn.",
+  "en": "Draft, needs a teacher's check. A dashed line means historians still debate it."
+ },
+ "rl_seen": {
+  "vi": "Đã xem %d/%d nhân vật",
+  "en": "People viewed: %d/%d"
+ },
+ "rl_era_all": {
+  "vi": "Mọi thời kì",
+  "en": "All eras"
+ },
+ "rl_graph": {
+  "vi": "Sơ đồ",
+  "en": "Map"
+ },
+ "rl_quiz_rel": {
+  "vi": "Quan hệ gì?",
+  "en": "What relation?"
+ },
+ "rl_quiz_path": {
+  "vi": "Ai nối hai người?",
+  "en": "Who links them?"
+ },
+ "rl_prev": {
+  "vi": "Người trước",
+  "en": "Previous"
+ },
+ "rl_next_person": {
+  "vi": "Người sau",
+  "en": "Next"
+ },
+ "rl_no_links": {
+  "vi": "Chưa có quan hệ nào được kiểm chứng.",
+  "en": "No verified links yet."
+ },
+ "rl_links_title": {
+  "vi": "Các mối quan hệ (%d)",
+  "en": "Links (%d)"
+ },
+ "rl_label_disputed": {
+  "vi": "sử gia còn bàn",
+  "en": "historians debate"
+ },
+ "rl_type_parent": {
+  "vi": "Cha mẹ - con",
+  "en": "Parent - child"
+ },
+ "rl_type_spouse": {
+  "vi": "Vợ chồng",
+  "en": "Spouses"
+ },
+ "rl_type_sibling": {
+  "vi": "Anh em",
+  "en": "Siblings"
+ },
+ "rl_type_kin": {
+  "vi": "Họ hàng, thông gia",
+  "en": "Kin or in-laws"
+ },
+ "rl_type_mentor": {
+  "vi": "Thầy trò, người dìu dắt",
+  "en": "Teacher and pupil"
+ },
+ "rl_type_ally": {
+  "vi": "Đồng minh, cộng sự",
+  "en": "Allies"
+ },
+ "rl_type_rival": {
+  "vi": "Đối đầu",
+  "en": "Rivals"
+ },
+ "rl_type_succession": {
+  "vi": "Kế vị, thay thế",
+  "en": "Succession"
+ },
+ "rl_type_other": {
+  "vi": "Liên quan khác",
+  "en": "Other link"
+ },
+ "rl_empty": {
+  "vi": "Chưa có câu hỏi nào.",
+  "en": "No questions yet."
+ },
+ "rl_round": {
+  "vi": "Câu %d/%d",
+  "en": "Question %d/%d"
+ },
+ "rl_mistakes": {
+  "vi": "Nhầm: %d",
+  "en": "Mistakes: %d"
+ },
+ "rl_rel_q": {
+  "vi": "%s và %s có quan hệ gì?",
+  "en": "What was the relation between %s and %s?"
+ },
+ "rl_rel_help": {
+  "vi": "Chọn một đáp án (phím 1-4).",
+  "en": "Pick one answer (keys 1-4)."
+ },
+ "rl_path_q": {
+  "vi": "Ai là người nối giữa %s và %s?",
+  "en": "Who links %s and %s?"
+ },
+ "rl_path_help": {
+  "vi": "Người cần tìm có quan hệ trực tiếp với cả hai (phím 1-4).",
+  "en": "The person you need is directly linked to both (keys 1-4)."
+ },
+ "rl_right": {
+  "vi": "Đúng rồi!",
+  "en": "Right!"
+ },
+ "rl_wrong": {
+  "vi": "Chưa đúng",
+  "en": "Not quite"
+ },
+ "rl_answer": {
+  "vi": "Đáp án: %s",
+  "en": "Answer: %s"
+ },
+ "rl_next": {
+  "vi": "Tiếp",
+  "en": "Next"
+ },
+ "rl_finish": {
+  "vi": "Xem kết quả",
+  "en": "See result"
+ },
+ "rl_result": {
+  "vi": "Đúng không nhầm: %d/%d",
+  "en": "Right without a mistake: %d/%d"
+ },
+ "rl_all_clean": {
+  "vi": "Tuyệt vời, bạn nhớ rõ các mối quan hệ!",
+  "en": "Great, you know these links well!"
+ },
+ "rl_some_missed": {
+  "vi": "Hãy xem lại sơ đồ rồi thử lại nhé.",
+  "en": "Look at the map again and try once more."
+ },
+ "rl_again": {
+  "vi": "Chơi lại",
+  "en": "Play again"
+ },
+ "rl_home": {
+  "vi": "Về sơ đồ",
+  "en": "Back to the map"
+ }
+}

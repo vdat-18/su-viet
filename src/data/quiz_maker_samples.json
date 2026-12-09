@@ -1,0 +1,25 @@
+{
+ "note": "EXAMPLES ONLY, written to show how a player-made question looks. Not part of the official quiz or exam banks.",
+ "items": [
+  {
+   "vi": {"q": "Ai chỉ huy trận Bạch Đằng năm 938 đánh bại quân Nam Hán?", "a": ["Ngô Quyền", "Lê Hoàn", "Trần Hưng Đạo", "Lý Thường Kiệt"], "c": 0, "e": "Ngô Quyền cho cắm cọc nhọn dưới lòng sông Bạch Đằng."},
+   "en": {"q": "Who led the Bach Dang battle of 938 that defeated the Southern Han army?", "a": ["Ngo Quyen", "Le Hoan", "Tran Hung Dao", "Ly Thuong Kiet"], "c": 0, "e": "Ngo Quyen had sharpened stakes planted in the Bach Dang riverbed."}
+  },
+  {
+   "vi": {"q": "Năm 1010, vua Lý Thái Tổ dời đô về đâu?", "a": ["Thăng Long", "Hoa Lư", "Huế", "Cổ Loa"], "c": 0, "e": "Kinh đô được dời từ Hoa Lư ra Thăng Long (nay là Hà Nội)."},
+   "en": {"q": "In 1010, where did King Ly Thai To move the capital?", "a": ["Thang Long", "Hoa Lu", "Hue", "Co Loa"], "c": 0, "e": "The capital moved from Hoa Lu to Thang Long (today's Hanoi)."}
+  },
+  {
+   "vi": {"q": "Chiến thắng Điện Biên Phủ diễn ra vào năm nào?", "a": ["1954", "1945", "1975", "1930"], "c": 0, "e": ""},
+   "en": {"q": "In which year was the Dien Bien Phu victory?", "a": ["1954", "1945", "1975", "1930"], "c": 0, "e": ""}
+  },
+  {
+   "vi": {"q": "Vua Quang Trung đại phá quân Thanh vào mùa xuân năm nào?", "a": ["1789", "1288", "1427", "1946"], "c": 0, "e": "Đó là năm Kỷ Dậu, trận Ngọc Hồi - Đống Đa."},
+   "en": {"q": "In which spring did King Quang Trung crush the Qing army?", "a": ["1789", "1288", "1427", "1946"], "c": 0, "e": "It was the year Ky Dau, the Ngoc Hoi - Dong Da battle."}
+  },
+  {
+   "vi": {"q": "Ai đọc Tuyên ngôn Độc lập tại quảng trường Ba Đình ngày 2 tháng 9 năm 1945?", "a": ["Chủ tịch Hồ Chí Minh", "Vua Bảo Đại", "Tướng Võ Nguyên Giáp", "Phan Bội Châu"], "c": 0, "e": ""},
+   "en": {"q": "Who read the Declaration of Independence at Ba Dinh Square on 2 September 1945?", "a": ["President Ho Chi Minh", "Emperor Bao Dai", "General Vo Nguyen Giap", "Phan Boi Chau"], "c": 0, "e": ""}
+  }
+ ]
+}

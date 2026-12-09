@@ -1,0 +1,1944 @@
+{
+ "eras": [
+  {
+   "id": "dongson",
+   "name": {
+    "vi": "Đông Sơn - thời Hùng Vương",
+    "en": "Dong Son - Hung Vuong age"
+   }
+  },
+  {
+   "id": "bacthuoc",
+   "name": {
+    "vi": "Thời Bắc thuộc (111 TCN - 938)",
+    "en": "Chinese rule (111 BCE - 938)"
+   }
+  },
+  {
+   "id": "dinhle",
+   "name": {
+    "vi": "Ngô - Đinh - Tiền Lê (939 - 1009)",
+    "en": "Ngo - Dinh - Early Le (939 - 1009)"
+   }
+  },
+  {
+   "id": "ly",
+   "name": {
+    "vi": "Nhà Lý (1009 - 1225)",
+    "en": "Ly dynasty (1009 - 1225)"
+   }
+  },
+  {
+   "id": "tran",
+   "name": {
+    "vi": "Nhà Trần (1225 - 1400)",
+    "en": "Tran dynasty (1225 - 1400)"
+   }
+  },
+  {
+   "id": "leso",
+   "name": {
+    "vi": "Nhà Lê sơ (1428 - 1527)",
+    "en": "Early Le dynasty (1428 - 1527)"
+   }
+  },
+  {
+   "id": "trinhnguyen",
+   "name": {
+    "vi": "Thế kỷ XVII - XVIII (Trịnh - Nguyễn)",
+    "en": "17th - 18th century (Trinh - Nguyen lords)"
+   }
+  },
+  {
+   "id": "tayson",
+   "name": {
+    "vi": "Tây Sơn (1771 - 1802)",
+    "en": "Tay Son (1771 - 1802)"
+   }
+  },
+  {
+   "id": "nguyen",
+   "name": {
+    "vi": "Nhà Nguyễn đầu thế kỷ XIX",
+    "en": "Early Nguyen dynasty (19th century)"
+   }
+  },
+  {
+   "id": "phapthuoc",
+   "name": {
+    "vi": "Đầu thế kỷ XX (thuộc địa Pháp)",
+    "en": "Early 20th century (French rule)"
+   }
+  },
+  {
+   "id": "1945",
+   "name": {
+    "vi": "Mùa thu 1945",
+    "en": "Autumn 1945"
+   }
+  },
+  {
+   "id": "khangchien",
+   "name": {
+    "vi": "Kháng chiến chống Pháp (1946 - 1954)",
+    "en": "Resistance against France (1946 - 1954)"
+   }
+  },
+  {
+   "id": "1954_75",
+   "name": {
+    "vi": "Giai đoạn 1954 - 1975",
+    "en": "1954 - 1975"
+   }
+  },
+  {
+   "id": "baocap",
+   "name": {
+    "vi": "Thời bao cấp (1975 - 1986)",
+    "en": "Subsidy period (1975 - 1986)"
+   }
+  },
+  {
+   "id": "doimoi",
+   "name": {
+    "vi": "Đổi mới - cuối thập niên 1990",
+    "en": "Doi Moi - late 1990s"
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "id": "dongson",
+   "era": "dongson",
+   "kind": "legend",
+   "title": {
+    "vi": "Làng ven sông thời Đông Sơn",
+    "en": "A riverside village of the Dong Son age"
+   },
+   "desc": {
+    "vi": "Một làng ven sông ở đồng bằng Bắc Bộ thời Đông Sơn (thiên niên kỷ I trước Công nguyên), thường được gắn với thời các vua Hùng. Chi tiết về các vua Hùng là truyền thuyết; các hiện vật Đông Sơn là khảo cổ có thật.",
+    "en": "A riverside village in the Red River plain in the Dong Son age (1st millennium BCE), traditionally linked to the Hung kings. Details of the Hung kings are legend; Dong Son objects are real archaeology."
+   },
+   "items": [
+    {
+     "id": "dongson_0",
+     "text": {
+      "vi": "Trống đồng",
+      "en": "A bronze drum"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Trống đồng là hiện vật tiêu biểu của văn hóa Đông Sơn.",
+      "en": "Bronze drums are the best-known objects of Dong Son culture."
+     }
+    },
+    {
+     "id": "dongson_1",
+     "text": {
+      "vi": "Rìu đồng",
+      "en": "A bronze axe"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Đông Sơn là nền văn hóa đồ đồng; rìu, giáo đồng rất phổ biến.",
+      "en": "Dong Son is a bronze-working culture; bronze axes and spearheads are common."
+     }
+    },
+    {
+     "id": "dongson_2",
+     "text": {
+      "vi": "Trồng lúa nước",
+      "en": "Wet-rice farming"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Lúa nước là nghề chính của cư dân Đông Sơn.",
+      "en": "Wet rice was the main livelihood of the Dong Son people."
+     }
+    },
+    {
+     "id": "dongson_3",
+     "text": {
+      "vi": "Thuyền độc mộc",
+      "en": "A dugout canoe"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Hình thuyền được khắc trên trống đồng; sông nước là đường đi chính.",
+      "en": "Boats are carved on the drums; rivers were the main roads."
+     }
+    },
+    {
+     "id": "dongson_4",
+     "text": {
+      "vi": "Mũ lông chim",
+      "en": "A feather headdress"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Những người đội mũ lông chim được khắc trên trống đồng.",
+      "en": "Figures in feather headdresses are carved on the drums."
+     }
+    },
+    {
+     "id": "dongson_5",
+     "text": {
+      "vi": "Mũi giáo đồng",
+      "en": "A bronze spearhead"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Giáo đồng là vũ khí có thật của thời Đông Sơn.",
+      "en": "Bronze spearheads are real Dong Son weapons."
+     }
+    },
+    {
+     "id": "dongson_6",
+     "text": {
+      "vi": "Bắp ngô luộc",
+      "en": "Boiled maize cobs"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Ngô có nguồn gốc châu Mỹ, chỉ lan sang châu Á sau năm 1492, hơn 1500 năm sau thời Đông Sơn.",
+      "en": "Maize comes from the Americas and reached Asia only after 1492, over 1500 years after the Dong Son age."
+     }
+    },
+    {
+     "id": "dongson_7",
+     "text": {
+      "vi": "Súng hỏa mai",
+      "en": "A matchlock gun"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Thuốc súng do người Trung Hoa chế ra khoảng thế kỷ IX; súng ống đến sau thời Đông Sơn rất lâu.",
+      "en": "Gunpowder was invented in China around the 9th century; guns came very long after the Dong Son age."
+     }
+    }
+   ]
+  },
+  {
+   "id": "bacthuoc",
+   "era": "bacthuoc",
+   "kind": "true",
+   "title": {
+    "vi": "Thành Luy Lâu thời Bắc thuộc",
+    "en": "Luy Lau under Chinese rule"
+   },
+   "desc": {
+    "vi": "Thành Luy Lâu (vùng Bắc Ninh ngày nay), trung tâm của quận Giao Chỉ, thời các triều đại phương Bắc cai trị.",
+    "en": "Luy Lau citadel (in today's Bac Ninh area), centre of Giao Chi commandery, while northern dynasties ruled."
+   },
+   "items": [
+    {
+     "id": "bacthuoc_0",
+     "text": {
+      "vi": "Chữ Hán trên công văn",
+      "en": "Chinese characters on official papers"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Chữ Hán vào nước ta cùng chính quyền phương Bắc từ năm 111 TCN.",
+      "en": "Chinese characters came with northern rule from 111 BCE."
+     }
+    },
+    {
+     "id": "bacthuoc_1",
+     "text": {
+      "vi": "Nhà sư và chùa Phật",
+      "en": "A monk and a Buddhist temple"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Luy Lâu là trung tâm Phật giáo sớm, từ khoảng thế kỷ II.",
+      "en": "Luy Lau was an early Buddhist centre, from about the 2nd century."
+     }
+    },
+    {
+     "id": "bacthuoc_2",
+     "text": {
+      "vi": "Trống đồng",
+      "en": "A bronze drum"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Trống đồng vẫn tồn tại trong đời sống người Việt cổ.",
+      "en": "Bronze drums remained part of old Viet life."
+     }
+    },
+    {
+     "id": "bacthuoc_3",
+     "text": {
+      "vi": "Lưỡi cày sắt",
+      "en": "An iron ploughshare"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Đồ sắt đã có từ cuối thời Đông Sơn và được phổ biến thêm dưới thời Hán.",
+      "en": "Ironwork existed by late Dong Son times and spread further under the Han."
+     }
+    },
+    {
+     "id": "bacthuoc_4",
+     "text": {
+      "vi": "Ruộng lúa nước",
+      "en": "A paddy field"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Lúa nước vẫn là cây lương thực chính.",
+      "en": "Wet rice stayed the main food crop."
+     }
+    },
+    {
+     "id": "bacthuoc_5",
+     "text": {
+      "vi": "Cọc nhọn bịt sắt cắm đáy sông",
+      "en": "Iron-tipped stakes in a river bed"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Ngô Quyền dùng kế này ở sông Bạch Đằng năm 938, kết thúc thời Bắc thuộc.",
+      "en": "Ngo Quyen used this trick on the Bach Dang River in 938, ending Chinese rule."
+     }
+    },
+    {
+     "id": "bacthuoc_6",
+     "text": {
+      "vi": "Điếu thuốc lá",
+      "en": "A cigarette"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Cây thuốc lá có nguồn gốc châu Mỹ, chỉ đến châu Á sau năm 1492; ở Việt Nam nó phổ biến từ khoảng thế kỷ XVI - XVII.",
+      "en": "Tobacco comes from the Americas and reached Asia only after 1492; it spread in Vietnam from about the 16th - 17th century."
+     }
+    },
+    {
+     "id": "bacthuoc_7",
+     "text": {
+      "vi": "Khoa thi chọn quan do triều đình Việt tổ chức",
+      "en": "An exam held by a Viet court to pick officials"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Khoa thi đầu tiên của nhà nước Đại Việt mở năm 1075, thời Lý.",
+      "en": "The first exam of the Dai Viet state was held in 1075, under the Ly."
+     }
+    },
+    {
+     "id": "bacthuoc_8",
+     "text": {
+      "vi": "Chiếc xe đạp",
+      "en": "A bicycle"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Xe đạp ra đời ở châu Âu trong thế kỷ XIX và đến Việt Nam vào khoảng cuối thế kỷ đó, thời Pháp thuộc.",
+      "en": "The bicycle was invented in 19th-century Europe and came to Vietnam about the end of that century, under French rule."
+     }
+    }
+   ]
+  },
+  {
+   "id": "dinhle",
+   "era": "dinhle",
+   "kind": "true",
+   "title": {
+    "vi": "Kinh đô Hoa Lư",
+    "en": "The capital Hoa Lu"
+   },
+   "desc": {
+    "vi": "Kinh đô Hoa Lư (Ninh Bình) dưới triều Đinh và Tiền Lê, thế kỷ X.",
+    "en": "The capital Hoa Lu (Ninh Binh) under the Dinh and Early Le, 10th century."
+   },
+   "items": [
+    {
+     "id": "dinhle_0",
+     "text": {
+      "vi": "Đồng tiền Thái Bình hưng bảo",
+      "en": "A Thai Binh hung bao coin"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Đồng tiền đúc dưới thời Đinh Tiên Hoàng (968 - 979).",
+      "en": "A coin cast under Dinh Tien Hoang (968 - 979)."
+     }
+    },
+    {
+     "id": "dinhle_1",
+     "text": {
+      "vi": "Lễ cày tịch điền của nhà vua",
+      "en": "The king's ritual ploughing"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Lê Đại Hành làm lễ cày tịch điền năm 987 ở Đọi Sơn.",
+      "en": "Le Dai Hanh held a ritual ploughing in 987 at Doi mountain."
+     }
+    },
+    {
+     "id": "dinhle_2",
+     "text": {
+      "vi": "Sư Pháp Thuận giúp vua",
+      "en": "Monk Phap Thuan advising the king"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Các nhà sư giúp vua Lê Đại Hành việc văn thư và ngoại giao.",
+      "en": "Monks helped King Le Dai Hanh with writing and diplomacy."
+     }
+    },
+    {
+     "id": "dinhle_3",
+     "text": {
+      "vi": "Sắc chỉ viết bằng chữ Hán",
+      "en": "An edict in Chinese characters"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Chữ Hán là chữ viết của triều đình thời đó.",
+      "en": "Chinese characters were the court script then."
+     }
+    },
+    {
+     "id": "dinhle_4",
+     "text": {
+      "vi": "Thuyền chiến trên sông",
+      "en": "A war boat on the river"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Thủy quân và thuyền chiến có thật, nhất là khi chống quân Tống năm 981.",
+      "en": "Navies and war boats were real, especially against the Song in 981."
+     }
+    },
+    {
+     "id": "dinhle_5",
+     "text": {
+      "vi": "Hạt gạo",
+      "en": "Rice grains"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Gạo là lương thực chính.",
+      "en": "Rice was the staple food."
+     }
+    },
+    {
+     "id": "dinhle_6",
+     "text": {
+      "vi": "Tờ tiền giấy",
+      "en": "A paper banknote"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Tiền giấy đầu tiên ở nước ta do Hồ Quý Ly phát hành năm 1396, hơn 400 năm sau.",
+      "en": "The first Vietnamese paper money was issued by Ho Quy Ly in 1396, over 400 years later."
+     }
+    },
+    {
+     "id": "dinhle_7",
+     "text": {
+      "vi": "Văn Miếu - Quốc Tử Giám",
+      "en": "The Temple of Literature"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Văn Miếu xây năm 1070, Quốc Tử Giám lập năm 1076 thời Lý, sau thời Hoa Lư.",
+      "en": "The Temple of Literature was built in 1070 (Imperial Academy 1076) under the Ly, after the Hoa Lu era."
+     }
+    },
+    {
+     "id": "dinhle_8",
+     "text": {
+      "vi": "Sách chữ quốc ngữ",
+      "en": "A book in quoc ngu"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Chữ quốc ngữ hình thành ở thế kỷ XVII (từ điển của Alexandre de Rhodes in năm 1651) và chỉ trở thành chữ viết phổ thông ở thế kỷ XX.",
+      "en": "Quoc ngu took shape in the 17th century (Alexandre de Rhodes' dictionary was printed in 1651) and became the common script only in the 20th century."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ly",
+   "era": "ly",
+   "kind": "true",
+   "title": {
+    "vi": "Kinh thành Thăng Long thời Lý",
+    "en": "Thang Long under the Ly"
+   },
+   "desc": {
+    "vi": "Kinh thành Thăng Long dưới nhà Lý, thế kỷ XI - XII.",
+    "en": "The capital Thang Long under the Ly dynasty, 11th - 12th century."
+   },
+   "items": [
+    {
+     "id": "ly_0",
+     "text": {
+      "vi": "Văn Miếu",
+      "en": "The Temple of Literature"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Xây năm 1070 thời Lý Thánh Tông.",
+      "en": "Built in 1070 under Ly Thanh Tong."
+     }
+    },
+    {
+     "id": "ly_1",
+     "text": {
+      "vi": "Khoa thi Nho học",
+      "en": "A Confucian exam"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Khoa thi đầu tiên được mở năm 1075.",
+      "en": "The first exam was held in 1075."
+     }
+    },
+    {
+     "id": "ly_2",
+     "text": {
+      "vi": "Chùa Một Cột",
+      "en": "One Pillar Pagoda"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Chùa được dựng năm 1049 thời Lý Thái Tông.",
+      "en": "The pagoda was built in 1049 under Ly Thai Tong."
+     }
+    },
+    {
+     "id": "ly_3",
+     "text": {
+      "vi": "Múa rối nước",
+      "en": "Water puppetry"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Múa rối nước có từ thời Lý - Trần.",
+      "en": "Water puppetry dates from the Ly - Tran times."
+     }
+    },
+    {
+     "id": "ly_4",
+     "text": {
+      "vi": "Đắp đê ven sông",
+      "en": "Building river dykes"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Nhà Lý chú trọng đắp đê chống lụt.",
+      "en": "The Ly cared about dykes against floods."
+     }
+    },
+    {
+     "id": "ly_5",
+     "text": {
+      "vi": "Tượng Phật trong chùa tháp",
+      "en": "Buddha statues in pagodas"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Phật giáo rất thịnh dưới thời Lý.",
+      "en": "Buddhism flourished under the Ly."
+     }
+    },
+    {
+     "id": "ly_6",
+     "text": {
+      "vi": "Tẩu hút thuốc lá",
+      "en": "A tobacco pipe"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Cây thuốc lá có nguồn gốc châu Mỹ, chỉ đến châu Á sau năm 1492; ở Việt Nam nó phổ biến từ khoảng thế kỷ XVI - XVII.",
+      "en": "Tobacco comes from the Americas and reached Asia only after 1492; it spread in Vietnam from about the 16th - 17th century."
+     }
+    },
+    {
+     "id": "ly_7",
+     "text": {
+      "vi": "Súng hỏa mai châu Âu",
+      "en": "A European musket"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Súng hỏa mai kiểu châu Âu đến Việt Nam cùng thương nhân phương Tây từ khoảng thế kỷ XVI.",
+      "en": "European-style muskets came to Vietnam with Western traders from about the 16th century."
+     }
+    },
+    {
+     "id": "ly_8",
+     "text": {
+      "vi": "Bóng đèn điện",
+      "en": "An electric light bulb"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Đèn điện chỉ xuất hiện ở Hà Nội từ thập niên 1890 (nhà máy điện Bờ Hồ chạy từ năm 1895).",
+      "en": "Electric lights reached Hanoi only in the 1890s (the Bo Ho power plant started in 1895)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "tran",
+   "era": "tran",
+   "kind": "true",
+   "title": {
+    "vi": "Chuẩn bị chống quân Nguyên Mông",
+    "en": "Preparing against the Mongol-Yuan"
+   },
+   "desc": {
+    "vi": "Quân dân nhà Trần chuẩn bị chống quân Nguyên Mông, thế kỷ XIII.",
+    "en": "The Tran army and people prepare against the Mongol-Yuan, 13th century."
+   },
+   "items": [
+    {
+     "id": "tran_0",
+     "text": {
+      "vi": "Hịch tướng sĩ",
+      "en": "The Proclamation to the Officers"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Trần Hưng Đạo viết khoảng năm 1285 để khích lệ tướng sĩ.",
+      "en": "Tran Hung Dao wrote it around 1285 to rouse his officers."
+     }
+    },
+    {
+     "id": "tran_1",
+     "text": {
+      "vi": "Cọc gỗ bịt sắt ở sông Bạch Đằng",
+      "en": "Iron-tipped stakes at Bach Dang"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Quân Trần dùng lại kế cọc năm 1288.",
+      "en": "The Tran used the stakes trick again in 1288."
+     }
+    },
+    {
+     "id": "tran_2",
+     "text": {
+      "vi": "Thuyền chiến lớn",
+      "en": "A large war boat"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Thủy quân nhà Trần mạnh, có thuyền lớn nhiều mái chèo.",
+      "en": "The Tran navy was strong, with big boats with many oars."
+     }
+    },
+    {
+     "id": "tran_3",
+     "text": {
+      "vi": "Hội nghị Diên Hồng",
+      "en": "The Dien Hong council"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Năm 1284, vua mời các bô lão hỏi nên hòa hay đánh.",
+      "en": "In 1284 the king asked the elders whether to make peace or fight."
+     }
+    },
+    {
+     "id": "tran_4",
+     "text": {
+      "vi": "Đắp đê ven sông Hồng",
+      "en": "Dyke building on the Red River"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Nhà Trần đắp đê từ năm 1244.",
+      "en": "The Tran built dykes from 1244."
+     }
+    },
+    {
+     "id": "tran_5",
+     "text": {
+      "vi": "Thiền phái Trúc Lâm",
+      "en": "The Truc Lam Zen school"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Do Trần Nhân Tông lập ở cuối thế kỷ XIII.",
+      "en": "Founded by Tran Nhan Tong in the late 13th century."
+     }
+    },
+    {
+     "id": "tran_6",
+     "text": {
+      "vi": "Sách chữ quốc ngữ",
+      "en": "A quoc ngu book"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Chữ quốc ngữ hình thành ở thế kỷ XVII (từ điển của Alexandre de Rhodes in năm 1651) và chỉ trở thành chữ viết phổ thông ở thế kỷ XX.",
+      "en": "Quoc ngu took shape in the 17th century (Alexandre de Rhodes' dictionary was printed in 1651) and became the common script only in the 20th century."
+     }
+    },
+    {
+     "id": "tran_7",
+     "text": {
+      "vi": "Tàu hỏa chạy hơi nước",
+      "en": "A steam train"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Tuyến đường sắt đầu tiên của Việt Nam (Sài Gòn - Mỹ Tho) bắt đầu chạy năm 1885.",
+      "en": "Vietnam's first railway (Saigon - My Tho) began running in 1885."
+     }
+    },
+    {
+     "id": "tran_8",
+     "text": {
+      "vi": "Điếu xì gà",
+      "en": "A cigar"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Cây thuốc lá có nguồn gốc châu Mỹ, chỉ đến châu Á sau năm 1492; ở Việt Nam nó phổ biến từ khoảng thế kỷ XVI - XVII.",
+      "en": "Tobacco comes from the Americas and reached Asia only after 1492; it spread in Vietnam from about the 16th - 17th century."
+     }
+    }
+   ]
+  },
+  {
+   "id": "leso",
+   "era": "leso",
+   "kind": "true",
+   "title": {
+    "vi": "Triều đình Lê Thánh Tông",
+    "en": "The court of Le Thanh Tong"
+   },
+   "desc": {
+    "vi": "Kinh thành Thăng Long dưới triều Lê sơ, thế kỷ XV.",
+    "en": "The capital Thang Long under the Early Le, 15th century."
+   },
+   "items": [
+    {
+     "id": "leso_0",
+     "text": {
+      "vi": "Bình Ngô đại cáo",
+      "en": "The Great Proclamation on defeating the Ngo"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Nguyễn Trãi viết năm 1428 sau khi đánh thắng quân Minh.",
+      "en": "Nguyen Trai wrote it in 1428 after beating the Ming."
+     }
+    },
+    {
+     "id": "leso_1",
+     "text": {
+      "vi": "Bộ luật Hồng Đức",
+      "en": "The Hong Duc legal code"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Quốc triều hình luật ra đời thời Lê Thánh Tông (cuối thế kỷ XV).",
+      "en": "The national penal code appeared under Le Thanh Tong (late 15th century)."
+     }
+    },
+    {
+     "id": "leso_2",
+     "text": {
+      "vi": "Bia tiến sĩ ở Văn Miếu",
+      "en": "Doctors' stelae at the Temple of Literature"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Dựng bia tiến sĩ ở Văn Miếu bắt đầu từ thế kỷ XV (bia đầu tiên năm 1484).",
+      "en": "Stelae of doctors began in the 15th century (first one in 1484)."
+     }
+    },
+    {
+     "id": "leso_3",
+     "text": {
+      "vi": "Thi Hội, thi Đình",
+      "en": "The metropolitan and palace exams"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Khoa cử Nho học rất thịnh thời Lê Thánh Tông.",
+      "en": "Confucian exams flourished under Le Thanh Tong."
+     }
+    },
+    {
+     "id": "leso_4",
+     "text": {
+      "vi": "Thơ chữ Nôm của Nguyễn Trãi",
+      "en": "Nguyen Trai's poems in Nom script"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Quốc âm thi tập là tác phẩm chữ Nôm thế kỷ XV.",
+      "en": "Quoc am thi tap is a 15th-century Nom-script work."
+     }
+    },
+    {
+     "id": "leso_5",
+     "text": {
+      "vi": "Bút lông và nghiên mực",
+      "en": "A brush and an ink stone"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Dụng cụ viết của nhà nho thời đó.",
+      "en": "The writing tools of scholars then."
+     }
+    },
+    {
+     "id": "leso_6",
+     "text": {
+      "vi": "Xe đạp",
+      "en": "A bicycle"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Xe đạp ra đời ở châu Âu trong thế kỷ XIX và đến Việt Nam vào khoảng cuối thế kỷ đó, thời Pháp thuộc.",
+      "en": "The bicycle was invented in 19th-century Europe and came to Vietnam about the end of that century, under French rule."
+     }
+    },
+    {
+     "id": "leso_7",
+     "text": {
+      "vi": "Bút máy",
+      "en": "A fountain pen"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Bút máy hiện đại ra đời ở cuối thế kỷ XIX ở phương Tây.",
+      "en": "The modern fountain pen was made in the late 19th century in the West."
+     }
+    },
+    {
+     "id": "leso_8",
+     "text": {
+      "vi": "Báo viết bằng chữ quốc ngữ",
+      "en": "A newspaper in quoc ngu"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Chữ quốc ngữ hình thành ở thế kỷ XVII (từ điển của Alexandre de Rhodes in năm 1651) và chỉ trở thành chữ viết phổ thông ở thế kỷ XX.",
+      "en": "Quoc ngu took shape in the 17th century (Alexandre de Rhodes' dictionary was printed in 1651) and became the common script only in the 20th century."
+     }
+    }
+   ]
+  },
+  {
+   "id": "trinhnguyen",
+   "era": "trinhnguyen",
+   "kind": "true",
+   "title": {
+    "vi": "Cảng Hội An thế kỷ XVII",
+    "en": "Hoi An port in the 17th century"
+   },
+   "desc": {
+    "vi": "Thương cảng Hội An ở Đàng Trong, thế kỷ XVII - XVIII.",
+    "en": "The trading port of Hoi An in Dang Trong, 17th - 18th century."
+   },
+   "items": [
+    {
+     "id": "trinhnguyen_0",
+     "text": {
+      "vi": "Thuyền buôn Nhật và Hà Lan",
+      "en": "Japanese and Dutch trading ships"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Hội An đón thương nhân nhiều nước ở thế kỷ XVII.",
+      "en": "Hoi An hosted traders from many lands in the 17th century."
+     }
+    },
+    {
+     "id": "trinhnguyen_1",
+     "text": {
+      "vi": "Từ điển Việt - Bồ - La",
+      "en": "The Viet - Portuguese - Latin dictionary"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Alexandre de Rhodes in ở Rôma năm 1651.",
+      "en": "Alexandre de Rhodes printed it in Rome in 1651."
+     }
+    },
+    {
+     "id": "trinhnguyen_2",
+     "text": {
+      "vi": "Áo dài ngũ thân",
+      "en": "A five-panel ao dai"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Chúa Nguyễn Phúc Khoát quy định cách ăn mặc ở Đàng Trong năm 1744.",
+      "en": "Lord Nguyen Phuc Khoat set dress rules in Dang Trong in 1744."
+     }
+    },
+    {
+     "id": "trinhnguyen_3",
+     "text": {
+      "vi": "Đình làng",
+      "en": "A village communal house"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Nhiều ngôi đình làng được dựng ở thế kỷ XVII.",
+      "en": "Many communal houses were built in the 17th century."
+     }
+    },
+    {
+     "id": "trinhnguyen_4",
+     "text": {
+      "vi": "Hàng tơ lụa chở đi bán",
+      "en": "Silk goods for sale"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Tơ lụa là mặt hàng xuất khẩu quan trọng.",
+      "en": "Silk was an important export."
+     }
+    },
+    {
+     "id": "trinhnguyen_5",
+     "text": {
+      "vi": "Thuyền buồm",
+      "en": "A sailing ship"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Thương mại đường biển dùng thuyền buồm.",
+      "en": "Sea trade used sailing ships."
+     }
+    },
+    {
+     "id": "trinhnguyen_6",
+     "text": {
+      "vi": "Đèn điện",
+      "en": "An electric lamp"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Đèn điện chỉ xuất hiện ở Hà Nội từ thập niên 1890 (nhà máy điện Bờ Hồ chạy từ năm 1895).",
+      "en": "Electric lights reached Hanoi only in the 1890s (the Bo Ho power plant started in 1895)."
+     }
+    },
+    {
+     "id": "trinhnguyen_7",
+     "text": {
+      "vi": "Tàu hỏa",
+      "en": "A railway train"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Tuyến đường sắt đầu tiên của Việt Nam (Sài Gòn - Mỹ Tho) bắt đầu chạy năm 1885.",
+      "en": "Vietnam's first railway (Saigon - My Tho) began running in 1885."
+     }
+    },
+    {
+     "id": "trinhnguyen_8",
+     "text": {
+      "vi": "Máy ảnh chụp chân dung",
+      "en": "A portrait camera"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Nhiếp ảnh ra đời ở Pháp năm 1839, sau thời này nhiều thế kỷ.",
+      "en": "Photography was invented in France in 1839, well after this time."
+     }
+    }
+   ]
+  },
+  {
+   "id": "tayson",
+   "era": "tayson",
+   "kind": "true",
+   "title": {
+    "vi": "Hành quân của Quang Trung",
+    "en": "Quang Trung on the march"
+   },
+   "desc": {
+    "vi": "Quân Tây Sơn hành quân ra Bắc dịp Tết Kỷ Dậu (đầu năm 1789).",
+    "en": "The Tay Son army marches north around the Ky Dau New Year (early 1789)."
+   },
+   "items": [
+    {
+     "id": "tayson_0",
+     "text": {
+      "vi": "Voi chiến",
+      "en": "A war elephant"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Quân Tây Sơn dùng voi chiến trong trận Ngọc Hồi - Đống Đa.",
+      "en": "The Tay Son used war elephants at Ngoc Hoi - Dong Da."
+     }
+    },
+    {
+     "id": "tayson_1",
+     "text": {
+      "vi": "Thần công trên xe kéo",
+      "en": "A cannon on a cart"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Quân đội thời Tây Sơn dùng đại bác.",
+      "en": "Armies in the Tay Son time used cannon."
+     }
+    },
+    {
+     "id": "tayson_2",
+     "text": {
+      "vi": "Chiếu bằng chữ Nôm",
+      "en": "An edict in Nom script"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Quang Trung cho dùng chữ Nôm trong văn bản chính thức.",
+      "en": "Quang Trung had Nom script used in official documents."
+     }
+    },
+    {
+     "id": "tayson_3",
+     "text": {
+      "vi": "Thuyền chiến Tây Sơn",
+      "en": "A Tay Son war boat"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Thủy quân là sức mạnh lớn của Tây Sơn.",
+      "en": "The navy was a major strength of the Tay Son."
+     }
+    },
+    {
+     "id": "tayson_4",
+     "text": {
+      "vi": "Cờ hiệu và trống trận",
+      "en": "Banners and war drums"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Quân đội dùng cờ, trống để truyền lệnh.",
+      "en": "Armies used banners and drums to pass orders."
+     }
+    },
+    {
+     "id": "tayson_5",
+     "text": {
+      "vi": "Nón lá và áo nâu của nông dân",
+      "en": "A conical hat and brown clothes of a farmer"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Trang phục phổ biến của người dân.",
+      "en": "Common clothing of ordinary people."
+     }
+    },
+    {
+     "id": "tayson_6",
+     "text": {
+      "vi": "Tàu hỏa hơi nước",
+      "en": "A steam locomotive"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Tuyến đường sắt đầu tiên của Việt Nam (Sài Gòn - Mỹ Tho) bắt đầu chạy năm 1885.",
+      "en": "Vietnam's first railway (Saigon - My Tho) began running in 1885."
+     }
+    },
+    {
+     "id": "tayson_7",
+     "text": {
+      "vi": "Cầu Long Biên",
+      "en": "Long Bien Bridge"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Cầu Long Biên xây xong năm 1902, hơn 100 năm sau.",
+      "en": "Long Bien Bridge was finished in 1902, over 100 years later."
+     }
+    },
+    {
+     "id": "tayson_8",
+     "text": {
+      "vi": "Xe đạp",
+      "en": "A bicycle"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Xe đạp ra đời ở châu Âu trong thế kỷ XIX và đến Việt Nam vào khoảng cuối thế kỷ đó, thời Pháp thuộc.",
+      "en": "The bicycle was invented in 19th-century Europe and came to Vietnam about the end of that century, under French rule."
+     }
+    }
+   ]
+  },
+  {
+   "id": "nguyen",
+   "era": "nguyen",
+   "kind": "true",
+   "title": {
+    "vi": "Kinh thành Huế đầu triều Nguyễn",
+    "en": "Hue citadel in the early Nguyen"
+   },
+   "desc": {
+    "vi": "Kinh thành Huế dưới thời vua Gia Long và Minh Mạng, nửa đầu thế kỷ XIX.",
+    "en": "Hue citadel under Emperors Gia Long and Minh Mang, first half of the 19th century."
+   },
+   "items": [
+    {
+     "id": "nguyen_0",
+     "text": {
+      "vi": "Kinh thành Huế",
+      "en": "Hue citadel"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Bắt đầu xây từ năm 1805 thời Gia Long.",
+      "en": "Construction began in 1805 under Gia Long."
+     }
+    },
+    {
+     "id": "nguyen_1",
+     "text": {
+      "vi": "Nhã nhạc cung đình",
+      "en": "Court music"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Nhã nhạc phục vụ các nghi lễ của triều Nguyễn.",
+      "en": "Court music served the rituals of the Nguyen court."
+     }
+    },
+    {
+     "id": "nguyen_2",
+     "text": {
+      "vi": "Khoa thi Hương chữ Hán",
+      "en": "A regional exam in Chinese characters"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Thi cử bằng chữ Hán còn tồn tại đến đầu thế kỷ XX.",
+      "en": "Exams in Chinese characters lasted until the early 20th century."
+     }
+    },
+    {
+     "id": "nguyen_3",
+     "text": {
+      "vi": "Bộ luật Gia Long",
+      "en": "The Gia Long code"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Hoàng Việt luật lệ ban hành năm 1812.",
+      "en": "The Hoang Viet code was promulgated in 1812."
+     }
+    },
+    {
+     "id": "nguyen_4",
+     "text": {
+      "vi": "Áo dài ngũ thân",
+      "en": "A five-panel ao dai"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Trang phục phổ biến từ thế kỷ XVIII.",
+      "en": "Common dress since the 18th century."
+     }
+    },
+    {
+     "id": "nguyen_5",
+     "text": {
+      "vi": "Thuyền buồm trên sông Hương",
+      "en": "A sailing boat on the Perfume River"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Sông nước là đường đi chính.",
+      "en": "Rivers were main routes."
+     }
+    },
+    {
+     "id": "nguyen_6",
+     "text": {
+      "vi": "Đoàn tàu hỏa",
+      "en": "A railway train"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Tuyến đường sắt đầu tiên của Việt Nam (Sài Gòn - Mỹ Tho) bắt đầu chạy năm 1885.",
+      "en": "Vietnam's first railway (Saigon - My Tho) began running in 1885."
+     }
+    },
+    {
+     "id": "nguyen_7",
+     "text": {
+      "vi": "Tờ báo Gia Định báo bằng chữ quốc ngữ",
+      "en": "The Gia Dinh newspaper in quoc ngu"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Gia Định báo ra đời năm 1865, sau thời Gia Long - Minh Mạng.",
+      "en": "Gia Dinh bao appeared in 1865, after the Gia Long - Minh Mang era."
+     }
+    },
+    {
+     "id": "nguyen_8",
+     "text": {
+      "vi": "Đèn điện thắp sáng cung điện",
+      "en": "Electric lights in the palace"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Đèn điện chỉ xuất hiện ở Hà Nội từ thập niên 1890 (nhà máy điện Bờ Hồ chạy từ năm 1895).",
+      "en": "Electric lights reached Hanoi only in the 1890s (the Bo Ho power plant started in 1895)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "phapthuoc",
+   "era": "phapthuoc",
+   "kind": "true",
+   "title": {
+    "vi": "Phố Hà Nội đầu thế kỷ XX",
+    "en": "A Hanoi street in the early 20th century"
+   },
+   "desc": {
+    "vi": "Một phố ở Hà Nội khoảng năm 1905, thời thuộc địa Pháp.",
+    "en": "A street in Hanoi around 1905, under French colonial rule."
+   },
+   "items": [
+    {
+     "id": "phapthuoc_0",
+     "text": {
+      "vi": "Cầu Long Biên",
+      "en": "Long Bien Bridge"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Khánh thành năm 1902.",
+      "en": "Opened in 1902."
+     }
+    },
+    {
+     "id": "phapthuoc_1",
+     "text": {
+      "vi": "Tàu điện chạy trên đường phố",
+      "en": "An electric tram"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Tàu điện Hà Nội chạy từ khoảng 1900 - 1901.",
+      "en": "Hanoi's electric trams ran from about 1900 - 1901."
+     }
+    },
+    {
+     "id": "phapthuoc_2",
+     "text": {
+      "vi": "Đèn điện đường",
+      "en": "A street electric lamp"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Hà Nội có đèn điện từ thập niên 1890.",
+      "en": "Hanoi had electric lights from the 1890s."
+     }
+    },
+    {
+     "id": "phapthuoc_3",
+     "text": {
+      "vi": "Tờ báo chữ quốc ngữ",
+      "en": "A quoc ngu newspaper"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Báo quốc ngữ đã có từ cuối thế kỷ XIX.",
+      "en": "Quoc ngu newspapers existed from the late 19th century."
+     }
+    },
+    {
+     "id": "phapthuoc_4",
+     "text": {
+      "vi": "Lớp Đông Kinh Nghĩa Thục",
+      "en": "A class of the Dong Kinh Free School"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Trường mở năm 1907 ở Hà Nội.",
+      "en": "The school opened in 1907 in Hanoi."
+     }
+    },
+    {
+     "id": "phapthuoc_5",
+     "text": {
+      "vi": "Chiếc xe đạp",
+      "en": "A bicycle"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Xe đạp đã đến Việt Nam từ cuối thế kỷ XIX.",
+      "en": "Bicycles had reached Vietnam by the late 19th century."
+     }
+    },
+    {
+     "id": "phapthuoc_6",
+     "text": {
+      "vi": "Chiếc ti vi",
+      "en": "A television set"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Truyền hình ở Việt Nam bắt đầu từ năm 1966 (Sài Gòn) và 1970 (Hà Nội, phát thử ngày 7/9/1970).",
+      "en": "Television in Vietnam began in 1966 (Saigon) and 1970 (Hanoi, test broadcast on 7 Sept 1970)."
+     }
+    },
+    {
+     "id": "phapthuoc_7",
+     "text": {
+      "vi": "Điện thoại di động",
+      "en": "A mobile phone"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Mạng điện thoại di động đầu tiên của Việt Nam (MobiFone) ra đời năm 1993.",
+      "en": "Vietnam's first mobile network (MobiFone) was launched in 1993."
+     }
+    },
+    {
+     "id": "phapthuoc_8",
+     "text": {
+      "vi": "Máy tính nối Internet",
+      "en": "A computer on the Internet"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Việt Nam chính thức kết nối Internet ngày 19/11/1997.",
+      "en": "Vietnam was officially connected to the Internet on 19 November 1997."
+     }
+    }
+   ]
+  },
+  {
+   "id": "1945",
+   "era": "1945",
+   "kind": "true",
+   "title": {
+    "vi": "Hà Nội, tháng 9 năm 1945",
+    "en": "Hanoi, September 1945"
+   },
+   "desc": {
+    "vi": "Những ngày đầu của nước Việt Nam Dân chủ Cộng hòa.",
+    "en": "The first days of the Democratic Republic of Vietnam."
+   },
+   "items": [
+    {
+     "id": "1945_0",
+     "text": {
+      "vi": "Cờ đỏ sao vàng",
+      "en": "A red flag with a gold star"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Là quốc kỳ của nước Việt Nam Dân chủ Cộng hòa.",
+      "en": "The national flag of the Democratic Republic of Vietnam."
+     }
+    },
+    {
+     "id": "1945_1",
+     "text": {
+      "vi": "Tuyên ngôn Độc lập",
+      "en": "The Declaration of Independence"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Chủ tịch Hồ Chí Minh đọc ngày 2/9/1945 ở Ba Đình.",
+      "en": "President Ho Chi Minh read it on 2 Sept 1945 at Ba Dinh."
+     }
+    },
+    {
+     "id": "1945_2",
+     "text": {
+      "vi": "Đài Tiếng nói Việt Nam",
+      "en": "The Voice of Vietnam radio"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Phát chương trình đầu tiên ngày 7/9/1945.",
+      "en": "Aired its first programme on 7 Sept 1945."
+     }
+    },
+    {
+     "id": "1945_3",
+     "text": {
+      "vi": "Lớp Bình dân học vụ",
+      "en": "A Binh dan hoc vu literacy class"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Phong trào xóa mù chữ bắt đầu ngày 8/9/1945.",
+      "en": "The literacy campaign began on 8 Sept 1945."
+     }
+    },
+    {
+     "id": "1945_4",
+     "text": {
+      "vi": "Sách chữ quốc ngữ",
+      "en": "A book in quoc ngu"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Dùng để dạy xóa mù chữ.",
+      "en": "Used to teach literacy."
+     }
+    },
+    {
+     "id": "1945_5",
+     "text": {
+      "vi": "Chiếc xe đạp",
+      "en": "A bicycle"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Phương tiện phổ biến ở thành phố.",
+      "en": "A common city vehicle."
+     }
+    },
+    {
+     "id": "1945_6",
+     "text": {
+      "vi": "Ti vi",
+      "en": "A television set"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Truyền hình ở Việt Nam bắt đầu từ năm 1966 (Sài Gòn) và 1970 (Hà Nội, phát thử ngày 7/9/1970).",
+      "en": "Television in Vietnam began in 1966 (Saigon) and 1970 (Hanoi, test broadcast on 7 Sept 1970)."
+     }
+    },
+    {
+     "id": "1945_7",
+     "text": {
+      "vi": "Mạng Internet",
+      "en": "The Internet"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Việt Nam chính thức kết nối Internet ngày 19/11/1997.",
+      "en": "Vietnam was officially connected to the Internet on 19 November 1997."
+     }
+    },
+    {
+     "id": "1945_8",
+     "text": {
+      "vi": "Điện thoại di động",
+      "en": "A mobile phone"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Mạng điện thoại di động đầu tiên của Việt Nam (MobiFone) ra đời năm 1993.",
+      "en": "Vietnam's first mobile network (MobiFone) was launched in 1993."
+     }
+    }
+   ]
+  },
+  {
+   "id": "khangchien",
+   "era": "khangchien",
+   "kind": "true",
+   "title": {
+    "vi": "Chiến dịch Điện Biên Phủ năm 1954",
+    "en": "The Dien Bien Phu campaign, 1954"
+   },
+   "desc": {
+    "vi": "Hậu cần và chiến trường Điện Biên Phủ, từ cuối 1953 đến tháng 5/1954.",
+    "en": "Supply lines and battlefield at Dien Bien Phu, late 1953 to May 1954."
+   },
+   "items": [
+    {
+     "id": "khangchien_0",
+     "text": {
+      "vi": "Xe đạp thồ chở lương thực",
+      "en": "A packed bicycle carrying food"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Hàng vạn xe đạp thồ phục vụ chiến dịch.",
+      "en": "Tens of thousands of packed bicycles served the campaign."
+     }
+    },
+    {
+     "id": "khangchien_1",
+     "text": {
+      "vi": "Dân công gánh gạo",
+      "en": "A porter carrying rice"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Hàng trăm nghìn dân công tham gia.",
+      "en": "Hundreds of thousands of civilian porters took part."
+     }
+    },
+    {
+     "id": "khangchien_2",
+     "text": {
+      "vi": "Kéo pháo bằng sức người",
+      "en": "Hauling a cannon by hand"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Pháo được kéo vào trận địa bằng sức người.",
+      "en": "Guns were hauled by hand into position."
+     }
+    },
+    {
+     "id": "khangchien_3",
+     "text": {
+      "vi": "Hầm hào bao vây",
+      "en": "Siege trenches"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Quân ta đào hào vây ép cứ điểm.",
+      "en": "Our troops dug trenches around the strongholds."
+     }
+    },
+    {
+     "id": "khangchien_4",
+     "text": {
+      "vi": "Hàng tiếp tế Pháp thả dù",
+      "en": "French supplies by parachute"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Pháp tiếp tế bằng đường không.",
+      "en": "France supplied by air."
+     }
+    },
+    {
+     "id": "khangchien_5",
+     "text": {
+      "vi": "Bản đồ vẽ tay",
+      "en": "A hand-drawn map"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Bản đồ thời đó vẽ tay hoặc in.",
+      "en": "Maps then were drawn by hand or printed."
+     }
+    },
+    {
+     "id": "khangchien_6",
+     "text": {
+      "vi": "Máy bay B-52 ném bom",
+      "en": "A B-52 bomber"
+     },
+     "bad": true,
+     "why": {
+      "vi": "B-52 chỉ bắt đầu ném bom ở Việt Nam từ năm 1965.",
+      "en": "B-52s began bombing in Vietnam only in 1965."
+     }
+    },
+    {
+     "id": "khangchien_7",
+     "text": {
+      "vi": "Điện thoại di động",
+      "en": "A mobile phone"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Mạng điện thoại di động đầu tiên của Việt Nam (MobiFone) ra đời năm 1993.",
+      "en": "Vietnam's first mobile network (MobiFone) was launched in 1993."
+     }
+    },
+    {
+     "id": "khangchien_8",
+     "text": {
+      "vi": "Điện thoại thông minh",
+      "en": "A smartphone"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Điện thoại thông minh kiểu iPhone ra đời năm 2007, nhiều năm sau đó.",
+      "en": "The iPhone-style smartphone appeared in 2007, many years later."
+     }
+    }
+   ]
+  },
+  {
+   "id": "1954_75",
+   "era": "1954_75",
+   "kind": "true",
+   "title": {
+    "vi": "Trên đường Trường Sơn",
+    "en": "On the Truong Son trail"
+   },
+   "desc": {
+    "vi": "Đường Trường Sơn (đường Hồ Chí Minh) trong những năm chiến tranh chống Mỹ.",
+    "en": "The Truong Son (Ho Chi Minh) trail in the years of the war against America."
+   },
+   "items": [
+    {
+     "id": "1954_75_0",
+     "text": {
+      "vi": "Võng và ba lô",
+      "en": "A hammock and a rucksack"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Đồ dùng quen thuộc của bộ đội hành quân.",
+      "en": "Everyday gear of marching soldiers."
+     }
+    },
+    {
+     "id": "1954_75_1",
+     "text": {
+      "vi": "Xe đạp thồ",
+      "en": "A packed bicycle"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Xe thồ cũng được dùng để vận chuyển.",
+      "en": "Packed bicycles were also used for transport."
+     }
+    },
+    {
+     "id": "1954_75_2",
+     "text": {
+      "vi": "Đài bán dẫn nghe tin",
+      "en": "A transistor radio"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Đài phát thanh là phương tiện thông tin chính.",
+      "en": "Radio was the main way to follow news."
+     }
+    },
+    {
+     "id": "1954_75_3",
+     "text": {
+      "vi": "Hầm trú ẩn",
+      "en": "An air-raid shelter"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Dùng khi máy bay Mỹ ném bom.",
+      "en": "Used when American planes bombed."
+     }
+    },
+    {
+     "id": "1954_75_4",
+     "text": {
+      "vi": "Máy bay B-52",
+      "en": "A B-52 bomber"
+     },
+     "bad": false,
+     "why": {
+      "vi": "B-52 ném bom Việt Nam từ năm 1965.",
+      "en": "B-52s bombed Vietnam from 1965."
+     }
+    },
+    {
+     "id": "1954_75_5",
+     "text": {
+      "vi": "Dép cao su",
+      "en": "Rubber sandals"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Loại dép bộ đội đi phổ biến.",
+      "en": "A common type of soldiers' sandal."
+     }
+    },
+    {
+     "id": "1954_75_6",
+     "text": {
+      "vi": "Điện thoại thông minh",
+      "en": "A smartphone"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Điện thoại thông minh kiểu iPhone ra đời năm 2007, nhiều năm sau đó.",
+      "en": "The iPhone-style smartphone appeared in 2007, many years later."
+     }
+    },
+    {
+     "id": "1954_75_7",
+     "text": {
+      "vi": "Tìm tin trên mạng Internet",
+      "en": "Searching the Internet"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Việt Nam chính thức kết nối Internet ngày 19/11/1997.",
+      "en": "Vietnam was officially connected to the Internet on 19 November 1997."
+     }
+    },
+    {
+     "id": "1954_75_8",
+     "text": {
+      "vi": "Mạng xã hội Facebook",
+      "en": "Facebook"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Facebook ra đời năm 2004.",
+      "en": "Facebook was launched in 2004."
+     }
+    }
+   ]
+  },
+  {
+   "id": "baocap",
+   "era": "baocap",
+   "kind": "true",
+   "title": {
+    "vi": "Một gia đình thời bao cấp",
+    "en": "A family in the subsidy period"
+   },
+   "desc": {
+    "vi": "Một gia đình ở thành phố giữa thập niên 1980.",
+    "en": "A city family in the mid-1980s."
+   },
+   "items": [
+    {
+     "id": "baocap_0",
+     "text": {
+      "vi": "Tem phiếu mua gạo",
+      "en": "A ration coupon for rice"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Hàng hóa được phân phối theo tem phiếu.",
+      "en": "Goods were rationed by coupons."
+     }
+    },
+    {
+     "id": "baocap_1",
+     "text": {
+      "vi": "Sổ gạo",
+      "en": "A rice ration book"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Mỗi gia đình có sổ để mua lương thực.",
+      "en": "Each family had a book to buy food."
+     }
+    },
+    {
+     "id": "baocap_2",
+     "text": {
+      "vi": "Xe đạp",
+      "en": "A bicycle"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Phương tiện đi lại chính.",
+      "en": "The main way to get around."
+     }
+    },
+    {
+     "id": "baocap_3",
+     "text": {
+      "vi": "Đài phát thanh",
+      "en": "A radio"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Nghe tin tức và ca nhạc.",
+      "en": "For news and music."
+     }
+    },
+    {
+     "id": "baocap_4",
+     "text": {
+      "vi": "Xếp hàng mua hàng",
+      "en": "Queuing to buy goods"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Cảnh quen thuộc thời bao cấp.",
+      "en": "A familiar sight in the subsidy period."
+     }
+    },
+    {
+     "id": "baocap_5",
+     "text": {
+      "vi": "Tàu Thống Nhất",
+      "en": "The Reunification Express"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Chạy từ năm 1976 nối hai miền.",
+      "en": "Running since 1976, linking the two halves."
+     }
+    },
+    {
+     "id": "baocap_6",
+     "text": {
+      "vi": "Điện thoại di động",
+      "en": "A mobile phone"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Mạng điện thoại di động đầu tiên của Việt Nam (MobiFone) ra đời năm 1993.",
+      "en": "Vietnam's first mobile network (MobiFone) was launched in 1993."
+     }
+    },
+    {
+     "id": "baocap_7",
+     "text": {
+      "vi": "Truy cập Internet",
+      "en": "Going online"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Việt Nam chính thức kết nối Internet ngày 19/11/1997.",
+      "en": "Vietnam was officially connected to the Internet on 19 November 1997."
+     }
+    },
+    {
+     "id": "baocap_8",
+     "text": {
+      "vi": "Mạng xã hội Facebook",
+      "en": "Facebook"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Facebook ra đời năm 2004.",
+      "en": "Facebook was launched in 2004."
+     }
+    }
+   ]
+  },
+  {
+   "id": "doimoi",
+   "era": "doimoi",
+   "kind": "true",
+   "title": {
+    "vi": "Phố phường năm 1998",
+    "en": "A street in 1998"
+   },
+   "desc": {
+    "vi": "Một phố ở Hà Nội cuối thập niên 1990, sau Đổi mới (1986).",
+    "en": "A Hanoi street in the late 1990s, after Doi Moi (1986)."
+   },
+   "items": [
+    {
+     "id": "doimoi_0",
+     "text": {
+      "vi": "Xe máy",
+      "en": "A motorbike"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Xe máy ngày càng phổ biến.",
+      "en": "Motorbikes were more and more common."
+     }
+    },
+    {
+     "id": "doimoi_1",
+     "text": {
+      "vi": "Điện thoại di động",
+      "en": "A mobile phone"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Mạng di động có từ 1993.",
+      "en": "Mobile networks existed from 1993."
+     }
+    },
+    {
+     "id": "doimoi_2",
+     "text": {
+      "vi": "Quán Internet",
+      "en": "An Internet cafe"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Internet vào Việt Nam năm 1997.",
+      "en": "The Internet came to Vietnam in 1997."
+     }
+    },
+    {
+     "id": "doimoi_3",
+     "text": {
+      "vi": "Ti vi",
+      "en": "A television"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Gia đình nhiều nơi đã có ti vi.",
+      "en": "Many families had television."
+     }
+    },
+    {
+     "id": "doimoi_4",
+     "text": {
+      "vi": "Tàu Thống Nhất",
+      "en": "The Reunification Express"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Vẫn chạy từ năm 1976.",
+      "en": "Still running since 1976."
+     }
+    },
+    {
+     "id": "doimoi_5",
+     "text": {
+      "vi": "Chợ tư nhân",
+      "en": "A private market stall"
+     },
+     "bad": false,
+     "why": {
+      "vi": "Đổi mới cho phép kinh tế nhiều thành phần.",
+      "en": "Doi Moi allowed a mixed economy."
+     }
+    },
+    {
+     "id": "doimoi_6",
+     "text": {
+      "vi": "Điện thoại thông minh",
+      "en": "A smartphone"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Điện thoại thông minh kiểu iPhone ra đời năm 2007, nhiều năm sau đó.",
+      "en": "The iPhone-style smartphone appeared in 2007, many years later."
+     }
+    },
+    {
+     "id": "doimoi_7",
+     "text": {
+      "vi": "Mạng xã hội Facebook",
+      "en": "Facebook"
+     },
+     "bad": true,
+     "why": {
+      "vi": "Facebook ra đời năm 2004.",
+      "en": "Facebook was launched in 2004."
+     }
+    },
+    {
+     "id": "doimoi_8",
+     "text": {
+      "vi": "Video YouTube",
+      "en": "A YouTube video"
+     },
+     "bad": true,
+     "why": {
+      "vi": "YouTube ra đời năm 2005.",
+      "en": "YouTube was launched in 2005."
+     }
+    }
+   ]
+  }
+ ]
+}

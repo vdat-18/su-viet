@@ -1,0 +1,1778 @@
+{
+ "_doc": "AI draft, needs teacher / historian review (docs/research/old_names.md). where+prov = place today under the structure in force since 1 July 2025 (34 provincial units). Update 'provinces' if the map changes again. kind: country|region|capital|city|citadel; era: ancient|north|dynastic|colonial|modern; label: true|legend; was = pre-2025 province note.",
+ "asof": "2025-07-01",
+ "eras": [
+  {
+   "id": "ancient",
+   "vi": "Thời dựng nước (trước 179 TCN)",
+   "en": "Founding age (before 179 BC)"
+  },
+  {
+   "id": "north",
+   "vi": "Bắc thuộc (179 TCN - 938)",
+   "en": "Chinese rule (179 BC - 938)"
+  },
+  {
+   "id": "dynastic",
+   "vi": "Các triều đại (939 - 1857)",
+   "en": "The dynasties (939 - 1857)"
+  },
+  {
+   "id": "colonial",
+   "vi": "Pháp thuộc (1858 - 1945)",
+   "en": "French rule (1858 - 1945)"
+  },
+  {
+   "id": "modern",
+   "vi": "Từ năm 1945",
+   "en": "Since 1945"
+  }
+ ],
+ "provinces": {
+  "hanoi": {
+   "name": {
+    "vi": "Hà Nội",
+    "en": "Hanoi"
+   },
+   "merged": false,
+   "area": false
+  },
+  "haiphong": {
+   "name": {
+    "vi": "Hải Phòng",
+    "en": "Hai Phong"
+   },
+   "merged": true,
+   "area": false,
+   "before": {
+    "vi": "Hải Phòng và Hải Dương (hợp nhất)",
+    "en": "Hai Phong and Hai Duong (merged)"
+   }
+  },
+  "phutho": {
+   "name": {
+    "vi": "Phú Thọ",
+    "en": "Phu Tho"
+   },
+   "merged": true,
+   "area": false,
+   "before": {
+    "vi": "Phú Thọ, Vĩnh Phúc, Hòa Bình (hợp nhất)",
+    "en": "Phu Tho, Vinh Phuc, Hoa Binh (merged)"
+   }
+  },
+  "bacninh": {
+   "name": {
+    "vi": "Bắc Ninh",
+    "en": "Bac Ninh"
+   },
+   "merged": true,
+   "area": false,
+   "before": {
+    "vi": "Bắc Ninh và Bắc Giang (hợp nhất)",
+    "en": "Bac Ninh and Bac Giang (merged)"
+   }
+  },
+  "ninhbinh": {
+   "name": {
+    "vi": "Ninh Bình",
+    "en": "Ninh Binh"
+   },
+   "merged": true,
+   "area": false,
+   "before": {
+    "vi": "Ninh Bình, Hà Nam, Nam Định (hợp nhất)",
+    "en": "Ninh Binh, Ha Nam, Nam Dinh (merged)"
+   }
+  },
+  "thanhhoa": {
+   "name": {
+    "vi": "Thanh Hóa",
+    "en": "Thanh Hoa"
+   },
+   "merged": false,
+   "area": false
+  },
+  "hue": {
+   "name": {
+    "vi": "Huế",
+    "en": "Hue"
+   },
+   "merged": true,
+   "area": false,
+   "before": {
+    "vi": "tỉnh Thừa Thiên Huế, nay là thành phố Huế",
+    "en": "Thua Thien Hue province, now Hue city"
+   }
+  },
+  "danang": {
+   "name": {
+    "vi": "Đà Nẵng",
+    "en": "Da Nang"
+   },
+   "merged": true,
+   "area": false,
+   "before": {
+    "vi": "Đà Nẵng và Quảng Nam (hợp nhất)",
+    "en": "Da Nang and Quang Nam (merged)"
+   }
+  },
+  "gialai": {
+   "name": {
+    "vi": "Gia Lai",
+    "en": "Gia Lai"
+   },
+   "merged": true,
+   "area": false,
+   "before": {
+    "vi": "Gia Lai và Bình Định (hợp nhất)",
+    "en": "Gia Lai and Binh Dinh (merged)"
+   }
+  },
+  "khanhhoa": {
+   "name": {
+    "vi": "Khánh Hòa",
+    "en": "Khanh Hoa"
+   },
+   "merged": true,
+   "area": false,
+   "before": {
+    "vi": "Khánh Hòa và Ninh Thuận (hợp nhất)",
+    "en": "Khanh Hoa and Ninh Thuan (merged)"
+   }
+  },
+  "hcm": {
+   "name": {
+    "vi": "TP. Hồ Chí Minh",
+    "en": "Ho Chi Minh City"
+   },
+   "merged": true,
+   "area": false,
+   "before": {
+    "vi": "TP. Hồ Chí Minh, Bình Dương, Bà Rịa - Vũng Tàu (hợp nhất)",
+    "en": "Ho Chi Minh City, Binh Duong, Ba Ria - Vung Tau (merged)"
+   }
+  },
+  "_vn": {
+   "name": {
+    "vi": "Cả nước Việt Nam",
+    "en": "All of Vietnam"
+   },
+   "merged": false,
+   "area": true
+  },
+  "_bac": {
+   "name": {
+    "vi": "Miền Bắc (đồng bằng sông Hồng và vùng phụ cận)",
+    "en": "Northern Vietnam (Red River delta and around)"
+   },
+   "merged": false,
+   "area": true
+  },
+  "_thanhnghe": {
+   "name": {
+    "vi": "Thanh Hóa và vùng phụ cận phía nam",
+    "en": "Thanh Hoa and the lands just south of it"
+   },
+   "merged": false,
+   "area": true
+  },
+  "_nhatnam": {
+   "name": {
+    "vi": "Miền Trung, từ Quảng Trị đến Đà Nẵng - Quảng Nam",
+    "en": "Central Vietnam, from Quang Tri to Da Nang - Quang Nam"
+   },
+   "merged": false,
+   "area": true
+  },
+  "_dngoai": {
+   "name": {
+    "vi": "Từ sông Gianh trở ra Bắc",
+    "en": "North of the Gianh River"
+   },
+   "merged": false,
+   "area": true
+  },
+  "_dtrong": {
+   "name": {
+    "vi": "Từ sông Gianh trở vào Nam",
+    "en": "South of the Gianh River"
+   },
+   "merged": false,
+   "area": true
+  },
+  "_bky": {
+   "name": {
+    "vi": "Miền Bắc (Bắc Bộ)",
+    "en": "The north (Bac Bo)"
+   },
+   "merged": false,
+   "area": true
+  },
+  "_tky": {
+   "name": {
+    "vi": "Miền Trung (Trung Bộ)",
+    "en": "The centre (Trung Bo)"
+   },
+   "merged": false,
+   "area": true
+  },
+  "_nky": {
+   "name": {
+    "vi": "Miền Nam (Nam Bộ)",
+    "en": "The south (Nam Bo)"
+   },
+   "merged": false,
+   "area": true
+  }
+ },
+ "items": [
+  {
+   "id": "xich_quy",
+   "kind": "country",
+   "era": "ancient",
+   "old": {
+    "vi": "Xích Quỷ",
+    "en": "Xich Quy"
+   },
+   "prov": "_vn",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Tên nước đầu tiên theo sử cũ (Đại Việt sử ký toàn thư), thời Kinh Dương Vương.",
+    "en": "The first name of the country in the old chronicles (Dai Viet su ky toan thu), under Kinh Duong Vuong."
+   },
+   "when": {
+    "vi": "Thời truyền thuyết, không có năm chắc chắn.",
+    "en": "Legendary age, no reliable date."
+   },
+   "who": {
+    "vi": "Do sử cũ chép lại từ truyền thuyết họ Hồng Bàng.",
+    "en": "Recorded by old chroniclers from the Hong Bang legend."
+   },
+   "label": "legend",
+   "quiz": false
+  },
+  {
+   "id": "van_lang",
+   "kind": "country",
+   "era": "ancient",
+   "old": {
+    "vi": "Văn Lang",
+    "en": "Van Lang"
+   },
+   "prov": "_bac",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Tên nước thời các vua Hùng, kinh đô theo truyền thuyết là Phong Châu.",
+    "en": "The name of the land under the Hung Kings, with the capital at Phong Chau according to tradition."
+   },
+   "when": {
+    "vi": "Thời dựng nước; các sách chép mốc khác nhau, nhiều sách ghi kết thúc năm 258 TCN.",
+    "en": "The founding age; sources give different dates, many end it in 258 BC."
+   },
+   "who": {
+    "vi": "Sử cũ chép tên này; các sử gia vẫn bàn về quy mô và thời điểm của nhà nước Văn Lang.",
+    "en": "Named in the old chronicles; historians still debate the size and date of the Van Lang state."
+   },
+   "label": "legend",
+   "quiz": false
+  },
+  {
+   "id": "au_lac",
+   "kind": "country",
+   "era": "ancient",
+   "old": {
+    "vi": "Âu Lạc",
+    "en": "Au Lac"
+   },
+   "prov": "_bac",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Nước của An Dương Vương (Thục Phán), hợp Âu Việt và Lạc Việt, đóng đô ở Cổ Loa.",
+    "en": "The state of An Duong Vuong (Thuc Phan), joining the Au Viet and Lac Viet, with its capital at Co Loa."
+   },
+   "when": {
+    "vi": "Sử cũ ghi năm 257 TCN; năm chính xác còn tranh luận. Bị Triệu Đà thôn tính khoảng cuối thế kỷ III - đầu thế kỷ II TCN.",
+    "en": "Old chronicles say 257 BC; the exact year is debated. Conquered by Trieu Da around 200 BC."
+   },
+   "who": {
+    "vi": "An Dương Vương (Thục Phán).",
+    "en": "An Duong Vuong (Thuc Phan)."
+   },
+   "label": "legend",
+   "quiz": false
+  },
+  {
+   "id": "nam_viet",
+   "kind": "country",
+   "era": "ancient",
+   "old": {
+    "vi": "Nam Việt",
+    "en": "Nam Viet"
+   },
+   "prov": "_bac",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Nước do Triệu Đà lập, gồm vùng nay là miền Bắc Việt Nam và Quảng Đông, Quảng Tây (Trung Quốc).",
+    "en": "The kingdom founded by Trieu Da, covering today's northern Vietnam plus Guangdong and Guangxi (China)."
+   },
+   "when": {
+    "vi": "Khoảng 204 TCN đến 111 TCN, khi nhà Hán chiếm.",
+    "en": "About 204 BC to 111 BC, when the Han took it."
+   },
+   "who": {
+    "vi": "Triệu Đà (Triệu Vũ Vương).",
+    "en": "Trieu Da (King Wu of Trieu)."
+   },
+   "label": "true",
+   "quiz": false
+  },
+  {
+   "id": "phong_chau",
+   "kind": "capital",
+   "era": "ancient",
+   "old": {
+    "vi": "Phong Châu",
+    "en": "Phong Chau"
+   },
+   "prov": "phutho",
+   "where": {
+    "vi": "Việt Trì",
+    "en": "Viet Tri"
+   },
+   "what": {
+    "vi": "Kinh đô nước Văn Lang theo truyền thuyết các vua Hùng.",
+    "en": "Capital of Van Lang in the legend of the Hung Kings."
+   },
+   "when": {
+    "vi": "Thời Hùng Vương (truyền thuyết).",
+    "en": "Hung King age (legend)."
+   },
+   "who": {
+    "vi": "Theo truyền thuyết và sử cũ; vị trí chính xác còn bàn.",
+    "en": "From legend and old chronicles; the exact site is debated."
+   },
+   "label": "legend",
+   "quiz": true,
+   "was": {
+    "vi": "trước 7/2025 vẫn là tỉnh Phú Thọ, nay gộp thêm Vĩnh Phúc và Hòa Bình",
+    "en": "before July 2025 it was already Phu Tho province, now enlarged by Vinh Phuc and Hoa Binh"
+   }
+  },
+  {
+   "id": "co_loa",
+   "kind": "capital",
+   "era": "ancient",
+   "old": {
+    "vi": "Cổ Loa",
+    "en": "Co Loa"
+   },
+   "prov": "hanoi",
+   "where": {
+    "vi": "Đông Anh",
+    "en": "Dong Anh"
+   },
+   "what": {
+    "vi": "Thành ba vòng, kinh đô của Âu Lạc; về sau Ngô Quyền cũng đóng đô ở đây (939). Còn gọi là Loa Thành.",
+    "en": "The three-ring citadel, capital of Au Lac; Ngo Quyen later made it his capital too (939). Also called Loa Thanh."
+   },
+   "when": {
+    "vi": "Thế kỷ III TCN (theo sử cũ) và năm 939.",
+    "en": "3rd century BC (per old chronicles) and 939."
+   },
+   "who": {
+    "vi": "An Dương Vương xây thành theo truyền thuyết; di tích khảo cổ ở Cổ Loa là có thật.",
+    "en": "An Duong Vuong built it by legend; the archaeological site at Co Loa is real."
+   },
+   "label": "true",
+   "quiz": true,
+   "place": "co_loa"
+  },
+  {
+   "id": "giao_chi",
+   "kind": "region",
+   "era": "north",
+   "old": {
+    "vi": "Giao Chỉ",
+    "en": "Giao Chi"
+   },
+   "prov": "_bac",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Tên quận (và vùng) của nhà Hán ở đồng bằng sông Hồng, đứng đầu ba quận trong đất Việt Nam ngày nay.",
+    "en": "The Han commandery (and region) around the Red River delta, the first of the three commanderies in today's Vietnam."
+   },
+   "when": {
+    "vi": "Từ năm 111 TCN, khi nhà Hán diệt Nam Việt.",
+    "en": "From 111 BC, after the Han destroyed Nam Viet."
+   },
+   "who": {
+    "vi": "Nhà Hán (Hán Vũ Đế).",
+    "en": "The Han dynasty (Emperor Wu)."
+   },
+   "label": "true",
+   "quiz": true
+  },
+  {
+   "id": "cuu_chan",
+   "kind": "region",
+   "era": "north",
+   "old": {
+    "vi": "Cửu Chân",
+    "en": "Cuu Chan"
+   },
+   "prov": "thanhhoa",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Quận phía nam Giao Chỉ của nhà Hán, trung tâm ở vùng Thanh Hóa, lan tới Nghệ An - Hà Tĩnh.",
+    "en": "The Han commandery south of Giao Chi, centred on Thanh Hoa and reaching into Nghe An - Ha Tinh."
+   },
+   "when": {
+    "vi": "Từ năm 111 TCN.",
+    "en": "From 111 BC."
+   },
+   "who": {
+    "vi": "Nhà Hán.",
+    "en": "The Han dynasty."
+   },
+   "label": "true",
+   "quiz": true,
+   "note": {
+    "vi": "Ranh giới các quận thay đổi theo thời; đây là vùng chính.",
+    "en": "Commandery borders shifted; this is the main area."
+   }
+  },
+  {
+   "id": "nhat_nam",
+   "kind": "region",
+   "era": "north",
+   "old": {
+    "vi": "Nhật Nam",
+    "en": "Nhat Nam"
+   },
+   "prov": "_nhatnam",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Quận cực nam của nhà Hán trong đất Việt Nam ngày nay. Năm 192 người Chăm lập nước Lâm Ấp từ vùng Tượng Lâm của quận này.",
+    "en": "The Han commandery furthest south in today's Vietnam. In 192 the Cham founded Lam Ap from Tuong Lam in this commandery."
+   },
+   "when": {
+    "vi": "Từ năm 111 TCN.",
+    "en": "From 111 BC."
+   },
+   "who": {
+    "vi": "Nhà Hán.",
+    "en": "The Han dynasty."
+   },
+   "label": "true",
+   "quiz": true,
+   "note": {
+    "vi": "Ranh giới các quận thay đổi theo thời; đây là vùng chính.",
+    "en": "Commandery borders shifted; this is the main area."
+   }
+  },
+  {
+   "id": "giao_chau",
+   "kind": "region",
+   "era": "north",
+   "old": {
+    "vi": "Giao Châu",
+    "en": "Giao Chau"
+   },
+   "prov": "_bac",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Tên châu bao trùm vùng Giao Chỉ, Cửu Chân, Nhật Nam dưới thời Hán - Ngô - Tấn.",
+    "en": "The province covering Giao Chi, Cuu Chan and Nhat Nam under the Han, Wu and Jin."
+   },
+   "when": {
+    "vi": "Từ năm 203 (cuối nhà Đông Hán) đến thời Đường.",
+    "en": "From 203 (late Eastern Han) until the Tang."
+   },
+   "who": {
+    "vi": "Triều đình nhà Hán, theo đề nghị của quan lại như Trương Tân và Sĩ Nhiếp.",
+    "en": "The Han court, on the advice of officials such as Truong Tan and Si Nhiep."
+   },
+   "label": "true",
+   "quiz": true,
+   "note": {
+    "vi": "Mốc 203 là cách ghi phổ biến; một số sách chép hơi khác.",
+    "en": "203 is the common date; some books differ slightly."
+   }
+  },
+  {
+   "id": "long_bien",
+   "kind": "city",
+   "era": "north",
+   "old": {
+    "vi": "Long Biên",
+    "en": "Long Bien"
+   },
+   "prov": "hanoi",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Một thành quan trọng của quận Giao Chỉ thời Bắc thuộc. Vị trí chính xác còn tranh luận (vùng Hà Nội hay Bắc Ninh).",
+    "en": "An important city of Giao Chi commandery under Chinese rule. The exact site is debated (Hanoi area or Bac Ninh)."
+   },
+   "when": {
+    "vi": "Thời Hán (từ thế kỷ I TCN).",
+    "en": "Han period (from the 1st century BC)."
+   },
+   "who": {
+    "vi": "Nhà Hán.",
+    "en": "The Han dynasty."
+   },
+   "label": "legend",
+   "quiz": false
+  },
+  {
+   "id": "luy_lau",
+   "kind": "city",
+   "era": "north",
+   "old": {
+    "vi": "Luy Lâu",
+    "en": "Luy Lau"
+   },
+   "prov": "bacninh",
+   "where": {
+    "vi": "Thuận Thành",
+    "en": "Thuan Thanh"
+   },
+   "what": {
+    "vi": "Trị sở quận Giao Chỉ thời Đông Hán, một trung tâm Phật giáo sớm.",
+    "en": "Seat of Giao Chi commandery under the Eastern Han, an early Buddhist centre."
+   },
+   "when": {
+    "vi": "Khoảng thế kỷ I - III.",
+    "en": "About the 1st to 3rd centuries."
+   },
+   "who": {
+    "vi": "Chính quyền nhà Hán.",
+    "en": "Han administration."
+   },
+   "label": "true",
+   "quiz": true,
+   "was": {
+    "vi": "trước 7/2025 vẫn là tỉnh Bắc Ninh, nay gộp thêm Bắc Giang",
+    "en": "before July 2025 it was already Bac Ninh province, now enlarged by Bac Giang"
+   }
+  },
+  {
+   "id": "tong_binh",
+   "kind": "city",
+   "era": "north",
+   "old": {
+    "vi": "Tống Bình",
+    "en": "Tong Binh"
+   },
+   "prov": "hanoi",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Tên vùng và thành ở khu vực Hà Nội thời Bắc thuộc; thời Đường là một trị sở quan trọng.",
+    "en": "A name for the Hanoi area and its fort in the age of Chinese rule; a key seat under the Tang."
+   },
+   "when": {
+    "vi": "Từ khoảng thế kỷ V đến thế kỷ IX.",
+    "en": "About the 5th to the 9th century."
+   },
+   "who": {
+    "vi": "Chính quyền phương Bắc.",
+    "en": "Northern (Chinese) rulers."
+   },
+   "label": "true",
+   "quiz": true,
+   "place": "thang_long",
+   "note": {
+    "vi": "Nguồn gốc cái tên chưa được chúng tôi kiểm chứng; chỉ ghi vị trí và thời kỳ chung.",
+    "en": "We did not verify where the name comes from; only place and general period are given."
+   }
+  },
+  {
+   "id": "dai_la",
+   "kind": "city",
+   "era": "north",
+   "old": {
+    "vi": "Đại La",
+    "en": "Dai La"
+   },
+   "prov": "hanoi",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Thành do Cao Biền, quan đô hộ nhà Đường, đắp. Năm 1010 Lý Công Uẩn dời đô về đây.",
+    "en": "The citadel built by Cao Bien, a Tang governor. In 1010 Ly Cong Uan moved his capital here."
+   },
+   "when": {
+    "vi": "Năm 866 (đắp thành); năm 1010 (dời đô).",
+    "en": "866 (built); 1010 (capital moved here)."
+   },
+   "who": {
+    "vi": "Cao Biền (nhà Đường).",
+    "en": "Cao Bien (Tang dynasty)."
+   },
+   "label": "true",
+   "quiz": true,
+   "place": "thang_long"
+  },
+  {
+   "id": "an_nam",
+   "kind": "region",
+   "era": "north",
+   "old": {
+    "vi": "An Nam",
+    "en": "An Nam"
+   },
+   "prov": "_bac",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Tên mà nhà Đường đặt: An Nam đô hộ phủ. Người phương Tây và Pháp sau này dùng 'Annam' cho cả nước, rồi cho miền Trung.",
+    "en": "The name the Tang gave: the Protectorate of An Nam ('pacified south'). Later Westerners and the French used 'Annam' for the whole country, then for the centre."
+   },
+   "when": {
+    "vi": "Từ năm 679.",
+    "en": "From 679."
+   },
+   "who": {
+    "vi": "Nhà Đường.",
+    "en": "The Tang dynasty."
+   },
+   "label": "true",
+   "quiz": true
+  },
+  {
+   "id": "van_xuan",
+   "kind": "country",
+   "era": "north",
+   "old": {
+    "vi": "Vạn Xuân",
+    "en": "Van Xuan"
+   },
+   "prov": "_bac",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Quốc hiệu nước ta thời Lý Nam Đế, giữa hai thời Bắc thuộc.",
+    "en": "The country's name under Ly Nam De, between two periods of Chinese rule."
+   },
+   "when": {
+    "vi": "Từ năm 544 đến năm 602 (nhà Tùy chiếm lại).",
+    "en": "From 544 to 602 (the Sui retook it)."
+   },
+   "who": {
+    "vi": "Lý Nam Đế (Lý Bí).",
+    "en": "Ly Nam De (Ly Bi)."
+   },
+   "label": "true",
+   "quiz": false
+  },
+  {
+   "id": "dong_duong",
+   "kind": "citadel",
+   "era": "north",
+   "old": {
+    "vi": "Indrapura (Đồng Dương)",
+    "en": "Indrapura (Dong Duong)"
+   },
+   "prov": "danang",
+   "where": {
+    "vi": "Đồng Dương",
+    "en": "Dong Duong"
+   },
+   "what": {
+    "vi": "Kinh đô của Champa, gắn với di tích Phật giáo Đồng Dương.",
+    "en": "A capital of Champa, tied to the Dong Duong Buddhist ruins."
+   },
+   "when": {
+    "vi": "Từ năm 875 đến khoảng cuối thế kỷ X.",
+    "en": "From 875 to about the end of the 10th century."
+   },
+   "who": {
+    "vi": "Vua Chăm Indravarman II.",
+    "en": "The Cham king Indravarman II."
+   },
+   "label": "true",
+   "quiz": true,
+   "was": {
+    "vi": "trước 7/2025 thuộc tỉnh Quảng Nam",
+    "en": "before July 2025 it belonged to Quang Nam province"
+   }
+  },
+  {
+   "id": "amaravati",
+   "kind": "region",
+   "era": "north",
+   "old": {
+    "vi": "Amaravati",
+    "en": "Amaravati"
+   },
+   "prov": "danang",
+   "where": {
+    "vi": "vùng Quảng Nam (cũ)",
+    "en": "the former Quang Nam area"
+   },
+   "what": {
+    "vi": "Một vùng (tiểu quốc) của Champa quanh Quảng Nam, có Mỹ Sơn và Trà Kiệu gần đó.",
+    "en": "A region (principality) of Champa around Quang Nam, with My Son and Tra Kieu nearby."
+   },
+   "when": {
+    "vi": "Các thế kỷ đầu sau Công nguyên đến khoảng thế kỷ X.",
+    "en": "From the early centuries AD to about the 10th century."
+   },
+   "who": {
+    "vi": "Người Chăm.",
+    "en": "The Cham people."
+   },
+   "label": "true",
+   "quiz": true,
+   "was": {
+    "vi": "trước 7/2025 là tỉnh Quảng Nam",
+    "en": "before July 2025 this was Quang Nam province"
+   }
+  },
+  {
+   "id": "dai_co_viet",
+   "kind": "country",
+   "era": "dynastic",
+   "old": {
+    "vi": "Đại Cồ Việt",
+    "en": "Dai Co Viet"
+   },
+   "prov": "_bac",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Quốc hiệu thời Đinh và Tiền Lê, kinh đô Hoa Lư. 'Cồ' thường được hiểu là 'lớn'.",
+    "en": "The country's name under the Dinh and Early Le, capital Hoa Lu. 'Co' is usually read as 'big'."
+   },
+   "when": {
+    "vi": "Từ năm 968 đến 1054.",
+    "en": "From 968 to 1054."
+   },
+   "who": {
+    "vi": "Đinh Bộ Lĩnh (Đinh Tiên Hoàng).",
+    "en": "Dinh Bo Linh (Dinh Tien Hoang)."
+   },
+   "label": "true",
+   "quiz": false
+  },
+  {
+   "id": "dai_viet",
+   "kind": "country",
+   "era": "dynastic",
+   "old": {
+    "vi": "Đại Việt",
+    "en": "Dai Viet"
+   },
+   "prov": "_vn",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Quốc hiệu dài nhất lịch sử nước ta, dùng qua các triều Lý, Trần, Lê, Mạc, Tây Sơn.",
+    "en": "The country's longest-used name, through the Ly, Tran, Le, Mac and Tay Son."
+   },
+   "when": {
+    "vi": "Từ năm 1054 đến 1804, trừ thời Hồ (Đại Ngu) và thời thuộc Minh.",
+    "en": "From 1054 to 1804, except the Ho era (Dai Ngu) and Ming rule."
+   },
+   "who": {
+    "vi": "Lý Thánh Tông.",
+    "en": "Ly Thanh Tong."
+   },
+   "label": "true",
+   "quiz": false
+  },
+  {
+   "id": "dai_ngu",
+   "kind": "country",
+   "era": "dynastic",
+   "old": {
+    "vi": "Đại Ngu",
+    "en": "Dai Ngu"
+   },
+   "prov": "_vn",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Quốc hiệu dưới thời nhà Hồ. 'Ngu' liên quan đến vua Thuấn trong sách xưa, Hồ Quý Ly nhận mình thuộc dòng dõi này.",
+    "en": "The country's name under the Ho dynasty. 'Ngu' refers to the ancient emperor Shun; Ho Quy Ly claimed descent from that line."
+   },
+   "when": {
+    "vi": "Từ năm 1400 đến 1407; năm 1428 Lê Lợi lấy lại tên Đại Việt.",
+    "en": "From 1400 to 1407; in 1428 Le Loi restored the name Dai Viet."
+   },
+   "who": {
+    "vi": "Hồ Quý Ly.",
+    "en": "Ho Quy Ly."
+   },
+   "label": "true",
+   "quiz": false
+  },
+  {
+   "id": "viet_nam",
+   "kind": "country",
+   "era": "dynastic",
+   "old": {
+    "vi": "Việt Nam",
+    "en": "Viet Nam"
+   },
+   "prov": "_vn",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Tên nước do vua Gia Long đặt sau khi xin nhà Thanh công nhận. Tên Việt Nam trở lại làm quốc hiệu chính thức sau năm 1945.",
+    "en": "The name set by Emperor Gia Long after asking the Qing to approve it. Viet Nam became the official name again after 1945."
+   },
+   "when": {
+    "vi": "Năm 1804.",
+    "en": "1804."
+   },
+   "who": {
+    "vi": "Vua Gia Long, nhà Thanh chấp thuận.",
+    "en": "Emperor Gia Long, approved by the Qing."
+   },
+   "label": "true",
+   "quiz": false
+  },
+  {
+   "id": "dai_nam",
+   "kind": "country",
+   "era": "dynastic",
+   "old": {
+    "vi": "Đại Nam",
+    "en": "Dai Nam"
+   },
+   "prov": "_vn",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Quốc hiệu thời nhà Nguyễn từ năm 1838. Chữ 'Việt Nam' vẫn được dùng nhiều trong dân gian và văn chương.",
+    "en": "The country's name under the Nguyen from 1838. 'Viet Nam' stayed in wide everyday and literary use."
+   },
+   "when": {
+    "vi": "Từ năm 1838.",
+    "en": "From 1838."
+   },
+   "who": {
+    "vi": "Vua Minh Mạng.",
+    "en": "Emperor Minh Mang."
+   },
+   "label": "true",
+   "quiz": false
+  },
+  {
+   "id": "dong_quan",
+   "kind": "city",
+   "era": "dynastic",
+   "old": {
+    "vi": "Đông Quan",
+    "en": "Dong Quan"
+   },
+   "prov": "hanoi",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Tên nhà Minh dùng cho thành Thăng Long thời chúng cai trị; nghĩa quân Lam Sơn từng vây thành này.",
+    "en": "The name the Ming used for Thang Long while they ruled; the Lam Son army besieged this city."
+   },
+   "when": {
+    "vi": "Từ năm 1407 đến 1428.",
+    "en": "From 1407 to 1428."
+   },
+   "who": {
+    "vi": "Nhà Minh.",
+    "en": "The Ming dynasty."
+   },
+   "label": "true",
+   "quiz": true,
+   "place": "thang_long"
+  },
+  {
+   "id": "thang_long",
+   "kind": "capital",
+   "era": "dynastic",
+   "old": {
+    "vi": "Thăng Long",
+    "en": "Thang Long"
+   },
+   "prov": "hanoi",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Kinh đô của các triều Lý, Trần và Lê. Theo truyền thuyết, Lý Công Uẩn thấy rồng vàng bay lên khi tới đây nên đặt tên 'rồng bay lên'. Tên Hà Nội có từ năm 1831.",
+    "en": "Capital of the Ly, Tran and Le. By legend, Ly Cong Uan saw a golden dragon rise here and named it 'rising dragon'. The name Ha Noi dates from 1831."
+   },
+   "when": {
+    "vi": "Từ năm 1010 (Chiếu dời đô).",
+    "en": "From 1010 (the Edict on Moving the Capital)."
+   },
+   "who": {
+    "vi": "Lý Thái Tổ (Lý Công Uẩn).",
+    "en": "Ly Thai To (Ly Cong Uan)."
+   },
+   "label": "true",
+   "quiz": true,
+   "place": "thang_long",
+   "note": {
+    "vi": "Chuyện rồng vàng là truyền thuyết; việc dời đô năm 1010 là có thật.",
+    "en": "The golden-dragon story is legend; the 1010 move of the capital is real."
+   }
+  },
+  {
+   "id": "dong_do",
+   "kind": "capital",
+   "era": "dynastic",
+   "old": {
+    "vi": "Đông Đô",
+    "en": "Dong Do"
+   },
+   "prov": "hanoi",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Tên Thăng Long khi nhà Hồ dời kinh đô vào Tây Đô (Thanh Hóa).",
+    "en": "The name of Thang Long when the Ho moved the capital to Tay Do (Thanh Hoa)."
+   },
+   "when": {
+    "vi": "Từ năm 1397.",
+    "en": "From 1397."
+   },
+   "who": {
+    "vi": "Hồ Quý Ly.",
+    "en": "Ho Quy Ly."
+   },
+   "label": "true",
+   "quiz": true,
+   "place": "thang_long"
+  },
+  {
+   "id": "dong_kinh",
+   "kind": "capital",
+   "era": "dynastic",
+   "old": {
+    "vi": "Đông Kinh",
+    "en": "Dong Kinh"
+   },
+   "prov": "hanoi",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Tên kinh đô Thăng Long thời Lê. Từ tên này người châu Âu gọi miền Bắc là 'Tonkin'.",
+    "en": "The name of the capital Thang Long under the Le. From it Europeans called the north 'Tonkin'."
+   },
+   "when": {
+    "vi": "Từ đầu thời Lê (khoảng 1430).",
+    "en": "From the early Le (about 1430)."
+   },
+   "who": {
+    "vi": "Triều Lê (Lê Thái Tổ).",
+    "en": "The Le dynasty (Le Thai To)."
+   },
+   "label": "true",
+   "quiz": true,
+   "place": "thang_long"
+  },
+  {
+   "id": "ke_cho",
+   "kind": "capital",
+   "era": "dynastic",
+   "old": {
+    "vi": "Kẻ Chợ",
+    "en": "Ke Cho"
+   },
+   "prov": "hanoi",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Tên dân gian của kinh thành Thăng Long - Đông Kinh. Người phương Tây ghi thành 'Cachao'.",
+    "en": "The everyday name of the capital Thang Long - Dong Kinh ('the market place'). Westerners wrote it 'Cachao'."
+   },
+   "when": {
+    "vi": "Thế kỷ XVII - XVIII.",
+    "en": "17th - 18th centuries."
+   },
+   "who": {
+    "vi": "Người dân.",
+    "en": "The common people."
+   },
+   "label": "true",
+   "quiz": true,
+   "place": "thang_long"
+  },
+  {
+   "id": "hoa_lu",
+   "kind": "capital",
+   "era": "dynastic",
+   "old": {
+    "vi": "Hoa Lư",
+    "en": "Hoa Lu"
+   },
+   "prov": "ninhbinh",
+   "where": {
+    "vi": "Hoa Lư",
+    "en": "Hoa Lu"
+   },
+   "what": {
+    "vi": "Kinh đô của nhà Đinh và Tiền Lê, thành xây giữa núi đá vôi.",
+    "en": "Capital of the Dinh and Early Le, a citadel built among limestone hills."
+   },
+   "when": {
+    "vi": "Từ năm 968 đến 1009.",
+    "en": "From 968 to 1009."
+   },
+   "who": {
+    "vi": "Đinh Bộ Lĩnh.",
+    "en": "Dinh Bo Linh."
+   },
+   "label": "true",
+   "quiz": true,
+   "place": "hoa_lu",
+   "was": {
+    "vi": "trước 7/2025 vẫn là tỉnh Ninh Bình, nay gộp thêm Hà Nam và Nam Định",
+    "en": "before July 2025 it was already Ninh Binh province, now enlarged by Ha Nam and Nam Dinh"
+   }
+  },
+  {
+   "id": "tay_do",
+   "kind": "capital",
+   "era": "dynastic",
+   "old": {
+    "vi": "Tây Đô",
+    "en": "Tay Do"
+   },
+   "prov": "thanhhoa",
+   "where": {
+    "vi": "vùng Vĩnh Lộc",
+    "en": "the Vinh Loc area"
+   },
+   "what": {
+    "vi": "Kinh đô nhà Hồ, nay là Thành nhà Hồ (di sản thế giới).",
+    "en": "The Ho dynasty's capital, now the Citadel of the Ho Dynasty (a World Heritage site)."
+   },
+   "when": {
+    "vi": "Xây năm 1397, dời đô 1398.",
+    "en": "Built in 1397, capital moved in 1398."
+   },
+   "who": {
+    "vi": "Hồ Quý Ly.",
+    "en": "Ho Quy Ly."
+   },
+   "label": "true",
+   "quiz": true,
+   "place": "tay_do"
+  },
+  {
+   "id": "thuan_hoa",
+   "kind": "region",
+   "era": "dynastic",
+   "old": {
+    "vi": "Thuận Hóa",
+    "en": "Thuan Hoa"
+   },
+   "prov": "hue",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Vùng đất Huế và quanh đó, gồm cả Quảng Trị. Có từ khi hai châu Ô, Lý của Chăm được đổi tên Thuận, Hóa.",
+    "en": "The Hue area and its surroundings, including Quang Tri. It began when the Cham lands of Chau O and Chau Ly were renamed Thuan and Hoa."
+   },
+   "when": {
+    "vi": "Từ năm 1306 - 1307.",
+    "en": "From 1306 - 1307."
+   },
+   "who": {
+    "vi": "Nhà Trần (sau cuộc hôn nhân Huyền Trân - Chế Mân).",
+    "en": "The Tran dynasty (after the Huyen Tran - Che Man marriage)."
+   },
+   "label": "true",
+   "quiz": true,
+   "was": {
+    "vi": "trước 7/2025 là tỉnh Thừa Thiên Huế",
+    "en": "before July 2025 this was Thua Thien Hue province"
+   }
+  },
+  {
+   "id": "phu_xuan",
+   "kind": "capital",
+   "era": "dynastic",
+   "old": {
+    "vi": "Phú Xuân",
+    "en": "Phu Xuan"
+   },
+   "prov": "hue",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Phủ chúa Nguyễn, rồi kinh đô của Quang Trung (Tây Sơn), rồi của nhà Nguyễn tại Huế.",
+    "en": "The seat of the Nguyen lords, then Quang Trung's (Tay Son) capital, then the Nguyen dynasty capital at Hue."
+   },
+   "when": {
+    "vi": "Chúa Nguyễn dời về năm 1687; Quang Trung 1788; nhà Nguyễn từ 1802.",
+    "en": "The Nguyen lords moved there in 1687; Quang Trung in 1788; the Nguyen dynasty from 1802."
+   },
+   "who": {
+    "vi": "Chúa Nguyễn Phúc Thái; sau đó Quang Trung và Gia Long.",
+    "en": "Lord Nguyen Phuc Thai; then Quang Trung and Gia Long."
+   },
+   "label": "true",
+   "quiz": true,
+   "place": "hue",
+   "was": {
+    "vi": "trước 7/2025 là tỉnh Thừa Thiên Huế",
+    "en": "before July 2025 this was Thua Thien Hue province"
+   }
+  },
+  {
+   "id": "dang_ngoai",
+   "kind": "region",
+   "era": "dynastic",
+   "old": {
+    "vi": "Đàng Ngoài",
+    "en": "Dang Ngoai"
+   },
+   "prov": "_dngoai",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Vùng do chúa Trịnh cai quản (vua Lê chỉ có hư vị), còn gọi là xứ Bắc.",
+    "en": "The land held by the Trinh lords (the Le emperors were figureheads)."
+   },
+   "when": {
+    "vi": "Khoảng thế kỷ XVII - XVIII (chia cắt với Đàng Trong).",
+    "en": "About the 17th - 18th century (split from Dang Trong)."
+   },
+   "who": {
+    "vi": "Cách gọi của người đương thời.",
+    "en": "Everyday term of the time."
+   },
+   "label": "true",
+   "quiz": true
+  },
+  {
+   "id": "dang_trong",
+   "kind": "region",
+   "era": "dynastic",
+   "old": {
+    "vi": "Đàng Trong",
+    "en": "Dang Trong"
+   },
+   "prov": "_dtrong",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Vùng do chúa Nguyễn cai quản, ngày càng mở rộng về phía nam tới Nam Bộ.",
+    "en": "The land held by the Nguyen lords, expanding steadily south to the Mekong delta."
+   },
+   "when": {
+    "vi": "Khoảng thế kỷ XVII - XVIII.",
+    "en": "About the 17th - 18th century."
+   },
+   "who": {
+    "vi": "Cách gọi của người đương thời.",
+    "en": "Everyday term of the time."
+   },
+   "label": "true",
+   "quiz": true
+  },
+  {
+   "id": "vijaya",
+   "kind": "capital",
+   "era": "dynastic",
+   "old": {
+    "vi": "Vijaya",
+    "en": "Vijaya"
+   },
+   "prov": "gialai",
+   "where": {
+    "vi": "thành Đồ Bàn",
+    "en": "the Do Ban citadel"
+   },
+   "what": {
+    "vi": "Kinh đô của Champa, nay thuộc vùng Bình Định cũ. Người Việt gọi là Đồ Bàn.",
+    "en": "A capital of Champa, in today's former Binh Dinh. The Viet called it Do Ban."
+   },
+   "when": {
+    "vi": "Từ khoảng thế kỷ XI - XII đến năm 1471, khi Lê Thánh Tông chiếm thành.",
+    "en": "From about the 11th - 12th century until 1471, when Le Thanh Tong took the city."
+   },
+   "who": {
+    "vi": "Các vua Chăm.",
+    "en": "The Cham kings."
+   },
+   "label": "true",
+   "quiz": true,
+   "was": {
+    "vi": "trước 7/2025 thuộc tỉnh Bình Định",
+    "en": "before July 2025 it belonged to Binh Dinh province"
+   },
+   "note": {
+    "vi": "Sách ghi năm bắt đầu làm kinh đô khác nhau.",
+    "en": "Books give different start dates."
+   }
+  },
+  {
+   "id": "panduranga",
+   "kind": "region",
+   "era": "dynastic",
+   "old": {
+    "vi": "Panduranga",
+    "en": "Panduranga"
+   },
+   "prov": "khanhhoa",
+   "where": {
+    "vi": "Phan Rang",
+    "en": "Phan Rang"
+   },
+   "what": {
+    "vi": "Vùng đất Chăm quanh Phan Rang; sau 1471 là phần Champa còn lại cuối cùng.",
+    "en": "The Cham land around Phan Rang; after 1471 the last remaining part of Champa."
+   },
+   "when": {
+    "vi": "Có từ thời Champa; tồn tại đến năm 1832, khi vua Minh Mạng sáp nhập.",
+    "en": "Existed in Champa times; lasted until 1832, when Emperor Minh Mang annexed it."
+   },
+   "who": {
+    "vi": "Người Chăm.",
+    "en": "The Cham people."
+   },
+   "label": "true",
+   "quiz": true,
+   "was": {
+    "vi": "trước 7/2025 thuộc tỉnh Ninh Thuận",
+    "en": "before July 2025 it belonged to Ninh Thuan province"
+   }
+  },
+  {
+   "id": "kauthara",
+   "kind": "region",
+   "era": "dynastic",
+   "old": {
+    "vi": "Kauthara",
+    "en": "Kauthara"
+   },
+   "prov": "khanhhoa",
+   "where": {
+    "vi": "Nha Trang",
+    "en": "Nha Trang"
+   },
+   "what": {
+    "vi": "Vùng đất Chăm quanh Nha Trang, có tháp Pô Nagar.",
+    "en": "The Cham land around Nha Trang, home of the Po Nagar towers."
+   },
+   "when": {
+    "vi": "Chúa Nguyễn sáp nhập năm 1653.",
+    "en": "Annexed by the Nguyen lords in 1653."
+   },
+   "who": {
+    "vi": "Người Chăm.",
+    "en": "The Cham people."
+   },
+   "label": "true",
+   "quiz": true
+  },
+  {
+   "id": "prey_nokor",
+   "kind": "city",
+   "era": "dynastic",
+   "old": {
+    "vi": "Prey Nokor",
+    "en": "Prey Nokor"
+   },
+   "prov": "hcm",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Tên Khmer của vùng Sài Gòn trước khi người Việt đến đông. Một số sách cho rằng tên Sài Gòn bắt nguồn từ đây, nhưng chưa chắc.",
+    "en": "The Khmer name of the Saigon area before many Viet arrived. Some books say Saigon's name comes from it, but that is unsure."
+   },
+   "when": {
+    "vi": "Trước và trong thế kỷ XVII.",
+    "en": "Before and during the 17th century."
+   },
+   "who": {
+    "vi": "Người Khmer.",
+    "en": "The Khmer people."
+   },
+   "label": "legend",
+   "quiz": true,
+   "place": "sai_gon",
+   "was": {
+    "vi": "trước 7/2025 vẫn là TP. Hồ Chí Minh, nay gộp thêm Bình Dương và Bà Rịa - Vũng Tàu",
+    "en": "before July 2025 it was already Ho Chi Minh City, now enlarged by Binh Duong and Ba Ria - Vung Tau"
+   }
+  },
+  {
+   "id": "gia_dinh",
+   "kind": "region",
+   "era": "dynastic",
+   "old": {
+    "vi": "Gia Định",
+    "en": "Gia Dinh"
+   },
+   "prov": "hcm",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Tên vùng đất Sài Gòn và Nam Bộ thời chúa Nguyễn và nhà Nguyễn.",
+    "en": "The name for the Saigon area and the south under the Nguyen lords and dynasty."
+   },
+   "when": {
+    "vi": "Phủ Gia Định lập năm 1698.",
+    "en": "The Gia Dinh prefecture was set up in 1698."
+   },
+   "who": {
+    "vi": "Nguyễn Hữu Cảnh, theo lệnh chúa Nguyễn.",
+    "en": "Nguyen Huu Canh, on the Nguyen lord's order."
+   },
+   "label": "true",
+   "quiz": true,
+   "place": "sai_gon",
+   "was": {
+    "vi": "trước 7/2025 vẫn là TP. Hồ Chí Minh, nay gộp thêm Bình Dương và Bà Rịa - Vũng Tàu",
+    "en": "before July 2025 it was already Ho Chi Minh City, now enlarged by Binh Duong and Ba Ria - Vung Tau"
+   }
+  },
+  {
+   "id": "phien_an",
+   "kind": "region",
+   "era": "dynastic",
+   "old": {
+    "vi": "Phiên An",
+    "en": "Phien An"
+   },
+   "prov": "hcm",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Tên trấn rồi tỉnh quanh Sài Gòn; sau đó đổi thành tỉnh Gia Định.",
+    "en": "The name of the district, then province, around Saigon; later renamed Gia Dinh province."
+   },
+   "when": {
+    "vi": "Trấn năm 1808; tỉnh từ năm 1832.",
+    "en": "A district in 1808; a province from 1832."
+   },
+   "who": {
+    "vi": "Vua Gia Long, sau đó vua Minh Mạng.",
+    "en": "Emperor Gia Long, then Emperor Minh Mang."
+   },
+   "label": "true",
+   "quiz": true,
+   "place": "sai_gon",
+   "was": {
+    "vi": "trước 7/2025 vẫn là TP. Hồ Chí Minh, nay gộp thêm Bình Dương và Bà Rịa - Vũng Tàu",
+    "en": "before July 2025 it was already Ho Chi Minh City, now enlarged by Binh Duong and Ba Ria - Vung Tau"
+   }
+  },
+  {
+   "id": "cua_han",
+   "kind": "city",
+   "era": "dynastic",
+   "old": {
+    "vi": "Cửa Hàn",
+    "en": "Cua Han"
+   },
+   "prov": "danang",
+   "where": {
+    "vi": "vùng sông Hàn",
+    "en": "the Han River area"
+   },
+   "what": {
+    "vi": "Tên dân gian của cảng Đà Nẵng. Năm 1835 vua Minh Mạng quy định tàu phương Tây chỉ được cập ở đây.",
+    "en": "The everyday name of the port of Da Nang. In 1835 Emperor Minh Mang ruled that Western ships could only dock here."
+   },
+   "when": {
+    "vi": "Thế kỷ XIX và trước đó.",
+    "en": "The 19th century and earlier."
+   },
+   "who": {
+    "vi": "Người dân; sử nhà Nguyễn ghi lại.",
+    "en": "The local people; the Nguyen chronicles record it."
+   },
+   "label": "true",
+   "quiz": true,
+   "place": "da_nang",
+   "was": {
+    "vi": "trước 7/2025 cũng là thành phố Đà Nẵng, nay gộp thêm Quảng Nam",
+    "en": "before July 2025 it was already Da Nang city, now enlarged by Quang Nam"
+   }
+  },
+  {
+   "id": "faifo",
+   "kind": "city",
+   "era": "dynastic",
+   "old": {
+    "vi": "Faifo",
+    "en": "Faifo"
+   },
+   "prov": "danang",
+   "where": {
+    "vi": "Hội An",
+    "en": "Hoi An"
+   },
+   "what": {
+    "vi": "Tên người châu Âu gọi phố cảng Hội An. Nguồn gốc cái tên còn tranh luận: có thể từ 'Hội An phố' hay từ 'Hoài Phố'.",
+    "en": "The name Europeans gave to the port town of Hoi An. Its origin is debated: perhaps from 'Hoi An pho' or 'Hoai Pho'."
+   },
+   "when": {
+    "vi": "Thế kỷ XVII - XIX.",
+    "en": "17th - 19th centuries."
+   },
+   "who": {
+    "vi": "Người châu Âu ghi lại.",
+    "en": "Recorded by Europeans."
+   },
+   "label": "legend",
+   "quiz": true,
+   "place": "hoi_an",
+   "was": {
+    "vi": "trước 7/2025 thuộc tỉnh Quảng Nam",
+    "en": "before July 2025 it belonged to Quang Nam province"
+   }
+  },
+  {
+   "id": "tourane",
+   "kind": "city",
+   "era": "colonial",
+   "old": {
+    "vi": "Tourane",
+    "en": "Tourane"
+   },
+   "prov": "danang",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Tên người Pháp dùng cho Đà Nẵng; người dân vẫn gọi là Đà Nẵng hay Cửa Hàn. Năm 1888 Pháp được nhượng làm nhượng địa.",
+    "en": "The French name for Da Nang; local people still said Da Nang or Cua Han. In 1888 it became a French concession."
+   },
+   "when": {
+    "vi": "Từ thế kỷ XIX đến hết thời Pháp thuộc.",
+    "en": "From the 19th century to the end of French rule."
+   },
+   "who": {
+    "vi": "Người Pháp.",
+    "en": "The French."
+   },
+   "label": "true",
+   "quiz": true,
+   "place": "da_nang",
+   "was": {
+    "vi": "trước 7/2025 cũng là thành phố Đà Nẵng, nay gộp thêm Quảng Nam",
+    "en": "before July 2025 it was already Da Nang city, now enlarged by Quang Nam"
+   },
+   "note": {
+    "vi": "Chưa kiểm chứng năm đổi lại tên Đà Nẵng; không ghi.",
+    "en": "The year the name Da Nang was restored is unverified; not stated."
+   }
+  },
+  {
+   "id": "bac_ky",
+   "kind": "region",
+   "era": "colonial",
+   "old": {
+    "vi": "Bắc Kỳ (Tonkin)",
+    "en": "Bac Ky (Tonkin)"
+   },
+   "prov": "_bky",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Một trong ba 'kỳ' dưới thời Pháp; 'Tonkin' lấy từ chữ Đông Kinh.",
+    "en": "One of three 'ky' under the French; 'Tonkin' comes from Dong Kinh."
+   },
+   "when": {
+    "vi": "Từ khoảng 1884 đến 1945.",
+    "en": "About 1884 to 1945."
+   },
+   "who": {
+    "vi": "Chính quyền Pháp.",
+    "en": "The French administration."
+   },
+   "label": "true",
+   "quiz": true
+  },
+  {
+   "id": "trung_ky",
+   "kind": "region",
+   "era": "colonial",
+   "old": {
+    "vi": "Trung Kỳ (Annam)",
+    "en": "Trung Ky (Annam)"
+   },
+   "prov": "_tky",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Miền Trung dưới thời Pháp, vua Nguyễn vẫn đóng ở Huế, Pháp gọi là 'Annam'.",
+    "en": "The centre under the French; the Nguyen emperors stayed in Hue, the French called it 'Annam'."
+   },
+   "when": {
+    "vi": "Từ khoảng 1884 đến 1945.",
+    "en": "About 1884 to 1945."
+   },
+   "who": {
+    "vi": "Chính quyền Pháp.",
+    "en": "The French administration."
+   },
+   "label": "true",
+   "quiz": true
+  },
+  {
+   "id": "nam_ky",
+   "kind": "region",
+   "era": "colonial",
+   "old": {
+    "vi": "Nam Kỳ (Cochinchine)",
+    "en": "Nam Ky (Cochinchina)"
+   },
+   "prov": "_nky",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Miền Nam dưới thời Pháp, là thuộc địa trực tiếp; thủ phủ là Sài Gòn.",
+    "en": "The south under the French, a direct colony; the capital was Saigon."
+   },
+   "when": {
+    "vi": "Từ năm 1862 (ba tỉnh miền Đông), mở rộng 1867, đến 1945.",
+    "en": "From 1862 (three eastern provinces), widened in 1867, to 1945."
+   },
+   "who": {
+    "vi": "Chính quyền Pháp.",
+    "en": "The French administration."
+   },
+   "label": "true",
+   "quiz": true
+  },
+  {
+   "id": "sai_gon",
+   "kind": "city",
+   "era": "colonial",
+   "old": {
+    "vi": "Sài Gòn",
+    "en": "Saigon"
+   },
+   "prov": "hcm",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Thành phố lớn nhất miền Nam. Tháng 7 năm 1976 đổi tên chính thức thành TP. Hồ Chí Minh. Nguồn gốc tên 'Sài Gòn' còn tranh luận.",
+    "en": "The south's biggest city. In July 1976 it was officially renamed Ho Chi Minh City. The origin of the name 'Sai Gon' is debated."
+   },
+   "when": {
+    "vi": "Dùng từ nhiều thế kỷ trước, thủ phủ Nam Kỳ từ 1862, đổi tên tháng 7 năm 1976.",
+    "en": "Used for centuries, capital of Cochinchina from 1862, renamed in July 1976."
+   },
+   "who": {
+    "vi": "Dân gian; tên TP. Hồ Chí Minh do Quốc hội quyết định năm 1976.",
+    "en": "Popular usage; the name Ho Chi Minh City was decided by the National Assembly in 1976."
+   },
+   "label": "legend",
+   "quiz": true,
+   "place": "sai_gon",
+   "was": {
+    "vi": "trước 7/2025 vẫn là TP. Hồ Chí Minh, nay gộp thêm Bình Dương và Bà Rịa - Vũng Tàu",
+    "en": "before July 2025 it was already Ho Chi Minh City, now enlarged by Binh Duong and Ba Ria - Vung Tau"
+   }
+  },
+  {
+   "id": "cho_lon",
+   "kind": "city",
+   "era": "colonial",
+   "old": {
+    "vi": "Chợ Lớn",
+    "en": "Cho Lon"
+   },
+   "prov": "hcm",
+   "where": {
+    "vi": "khu Chợ Lớn (các quận 5, 6 trước đây)",
+    "en": "the Cho Lon area (formerly districts 5 and 6)"
+   },
+   "what": {
+    "vi": "Khu chợ và phố của người Hoa kề Sài Gòn; khu Sài Gòn - Chợ Lớn sau nhập chung thành một thành phố.",
+    "en": "The Chinese-Vietnamese market town next to Saigon; Saigon and Cho Lon were later joined as one city."
+   },
+   "when": {
+    "vi": "Phát triển từ cuối thế kỷ XVIII; nhập chung với Sài Gòn từ thời Pháp.",
+    "en": "Grew from the late 18th century; joined with Saigon under the French."
+   },
+   "who": {
+    "vi": "Người dân gọi theo chợ lớn; do người Hoa gây dựng là chính.",
+    "en": "Named by the people for its big market; built up mainly by Chinese traders."
+   },
+   "label": "true",
+   "quiz": true,
+   "place": "sai_gon",
+   "was": {
+    "vi": "trước 7/2025 vẫn là TP. Hồ Chí Minh, nay gộp thêm Bình Dương và Bà Rịa - Vũng Tàu",
+    "en": "before July 2025 it was already Ho Chi Minh City, now enlarged by Binh Duong and Ba Ria - Vung Tau"
+   }
+  },
+  {
+   "id": "kien_an",
+   "kind": "city",
+   "era": "colonial",
+   "old": {
+    "vi": "Kiến An",
+    "en": "Kien An"
+   },
+   "prov": "haiphong",
+   "where": {
+    "vi": "Kiến An",
+    "en": "Kien An"
+   },
+   "what": {
+    "vi": "Tỉnh tách từ Hải Phòng thời Pháp, về sau nhập lại vào Hải Phòng.",
+    "en": "A province split from Hai Phong under the French, later merged back into Hai Phong."
+   },
+   "when": {
+    "vi": "Từ năm 1888.",
+    "en": "From 1888."
+   },
+   "who": {
+    "vi": "Chính quyền Pháp.",
+    "en": "The French administration."
+   },
+   "label": "true",
+   "quiz": true,
+   "note": {
+    "vi": "Chưa kiểm chứng năm sáp nhập lại; không ghi.",
+    "en": "The year it was merged back is unverified; not stated."
+   }
+  },
+  {
+   "id": "vndchc",
+   "kind": "country",
+   "era": "modern",
+   "old": {
+    "vi": "Việt Nam Dân chủ Cộng hòa",
+    "en": "Democratic Republic of Viet Nam"
+   },
+   "prov": "_vn",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Tên nước do Chủ tịch Hồ Chí Minh đọc trong Tuyên ngôn Độc lập.",
+    "en": "The country's name announced by President Ho Chi Minh in the Declaration of Independence."
+   },
+   "when": {
+    "vi": "Từ ngày 2 tháng 9 năm 1945 đến 1976.",
+    "en": "From 2 September 1945 to 1976."
+   },
+   "who": {
+    "vi": "Hồ Chí Minh và Chính phủ lâm thời.",
+    "en": "Ho Chi Minh and the provisional government."
+   },
+   "label": "true",
+   "quiz": false
+  },
+  {
+   "id": "chxhcn",
+   "kind": "country",
+   "era": "modern",
+   "old": {
+    "vi": "Cộng hòa Xã hội Chủ nghĩa Việt Nam",
+    "en": "Socialist Republic of Viet Nam"
+   },
+   "prov": "_vn",
+   "where": {
+    "vi": "",
+    "en": ""
+   },
+   "what": {
+    "vi": "Tên nước hiện nay, sau khi cả nước thống nhất.",
+    "en": "The country's present name, after reunification."
+   },
+   "when": {
+    "vi": "Từ ngày 2 tháng 7 năm 1976.",
+    "en": "From 2 July 1976."
+   },
+   "who": {
+    "vi": "Quốc hội khóa VI.",
+    "en": "The 6th National Assembly."
+   },
+   "label": "true",
+   "quiz": false
+  }
+ ]
+}

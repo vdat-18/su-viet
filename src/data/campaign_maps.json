@@ -1,0 +1,366 @@
+{
+ "note": "AI draft, needs teacher / historian review. Schematic maps, not to scale. Coordinates are on a 1000 x 560 canvas, north is up. Sources: docs/research/campaign_maps.md",
+ "campaigns": [
+  {
+   "id": "bachdang938", "label": "true",
+   "title": {"vi": "Bạch Đằng, năm 938", "en": "Bach Dang, 938"},
+   "year": {"vi": "938", "en": "938"},
+   "label_note": {"vi": "Diễn biến chính được nhiều nguồn ghi giống nhau. Con số quân và ngày tháng chính xác không được nêu.", "en": "The main events agree across sources. Exact troop numbers and the day are not given."},
+   "seas": [[[700, 0], [1000, 0], [1000, 560], [780, 560], [730, 330]]],
+   "rivers": [{"pts": [[300, 210], [440, 280], [560, 350], [700, 410], [760, 440]], "name": {"vi": "Sông Bạch Đằng", "en": "Bach Dang River"}, "lx": 360, "ly": 250}],
+   "places": [
+    {"x": 110, "y": 80, "kind": "city", "name": {"vi": "Quảng Châu (Nam Hán)", "en": "Guangzhou (Southern Han)"}},
+    {"x": 200, "y": 470, "kind": "city", "name": {"vi": "Cổ Loa", "en": "Co Loa"}}
+   ],
+   "units": [
+    {"id": "han", "side": "foe", "x": 900, "y": 110, "name": {"vi": "Thuyền Nam Hán", "en": "Southern Han fleet"}},
+    {"id": "main", "side": "viet", "x": 400, "y": 230, "name": {"vi": "Quân Ngô Quyền", "en": "Ngo Quyen's army"}},
+    {"id": "bait", "side": "viet", "x": 690, "y": 400, "name": {"vi": "Thuyền nhử", "en": "Bait boats"}}
+   ],
+   "steps": [
+    {"date": {"vi": "Cuối năm 938", "en": "Late 938"}, "caption": {"vi": "Nước Nam Hán đưa thuyền chiến từ Quảng Châu vượt biển, tiến vào cửa sông Bạch Đằng.", "en": "The Southern Han send a war fleet by sea from Guangzhou toward the mouth of the Bach Dang."},
+     "show": ["han"], "moves": {"han": [780, 340]}},
+    {"date": {"vi": "Chuẩn bị", "en": "Preparation"}, "caption": {"vi": "Ngô Quyền cho đóng cọc nhọn bịt sắt xuống lòng sông và chờ sẵn trên bờ.", "en": "Ngo Quyen has iron-tipped stakes planted in the riverbed and waits ashore."},
+     "show": ["main"], "moves": {"main": [450, 300]}, "marks": [{"x": 560, "y": 350, "kind": "stake"}, {"x": 610, "y": 375, "kind": "stake"}, {"x": 660, "y": 395, "kind": "stake"}]},
+    {"date": {"vi": "Nước lên", "en": "High tide"}, "caption": {"vi": "Thuyền nhỏ nhử địch tiến sâu vào sông khi nước lên che kín bãi cọc.", "en": "Small boats lure the enemy upstream while the rising tide hides the stakes."},
+     "show": ["bait"], "moves": {"han": [620, 370], "bait": [520, 330]}, "marks": [{"x": 560, "y": 350, "kind": "stake"}, {"x": 610, "y": 375, "kind": "stake"}, {"x": 660, "y": 395, "kind": "stake"}]},
+    {"date": {"vi": "Nước rút", "en": "Falling tide"}, "caption": {"vi": "Nước rút, bãi cọc lộ ra, thuyền địch bị mắc kẹt. Quân Việt đổ ra đánh.", "en": "The tide falls, the stakes show, and the enemy ships are trapped. The Viet forces attack."},
+     "moves": {"main": [560, 340], "bait": [600, 370]}, "marks": [{"x": 610, "y": 375, "kind": "clash"}]},
+    {"date": {"vi": "Kết quả", "en": "Result"}, "caption": {"vi": "Hạm đội Nam Hán bị đánh tan, chủ tướng Hoằng Tháo (Lưu Hoằng Tháo) bị giết.", "en": "The Southern Han fleet is destroyed and its commander Hoang Thao (Liu Hongcao) is killed."},
+     "hide": ["han", "bait"], "marks": [{"x": 610, "y": 375, "kind": "clash"}]},
+    {"date": {"vi": "Mùa xuân 939", "en": "Spring 939"}, "caption": {"vi": "Ngô Quyền xưng vương và đóng đô ở Cổ Loa.", "en": "Ngo Quyen proclaims himself king and makes Co Loa his capital."},
+     "moves": {"main": [210, 450]}, "marks": [{"x": 200, "y": 470, "kind": "flag"}]}
+   ],
+   "quiz": [
+    {"q": {"vi": "Ngô Quyền dùng gì để chặn thuyền địch dưới lòng sông Bạch Đằng?", "en": "What did Ngo Quyen use to trap the enemy ships in the Bach Dang riverbed?"},
+     "opts": [{"vi": "Cọc nhọn bịt sắt", "en": "Iron-tipped stakes"}, {"vi": "Xích sắt giăng ngang sông", "en": "Iron chains across the river"}, {"vi": "Đập chắn nước", "en": "A dam"}], "ans": 0,
+     "why": {"vi": "Cọc nhọn bị nước lên che khuất, nước rút thì lộ ra.", "en": "The stakes were hidden by the high tide and showed when it fell."}},
+    {"q": {"vi": "Điều gì của thiên nhiên được tận dụng trong trận này?", "en": "Which force of nature was used in this battle?"},
+     "opts": [{"vi": "Bão lớn", "en": "A big storm"}, {"vi": "Thủy triều lên xuống", "en": "The rising and falling tide"}, {"vi": "Sương mù dày", "en": "Thick fog"}], "ans": 1,
+     "why": {"vi": "Nước rút làm thuyền địch mắc cọc.", "en": "The falling tide left the enemy ships stuck on the stakes."}},
+    {"q": {"vi": "Sau chiến thắng, Ngô Quyền đóng đô ở đâu?", "en": "After the victory, where did Ngo Quyen set his capital?"},
+     "opts": [{"vi": "Hoa Lư", "en": "Hoa Lu"}, {"vi": "Cổ Loa", "en": "Co Loa"}, {"vi": "Huế", "en": "Hue"}], "ans": 1,
+     "why": {"vi": "Năm 939 ông xưng vương, đóng đô ở Cổ Loa.", "en": "In 939 he became king and based himself at Co Loa."}}
+   ]
+  },
+  {
+   "id": "nhunguyet1077", "label": "disputed",
+   "title": {"vi": "Chiến tranh Lý - Tống và Như Nguyệt, 1075 - 1077", "en": "The Ly-Song war and Nhu Nguyet, 1075-1077"},
+   "year": {"vi": "1075 - 1077", "en": "1075-1077"},
+   "label_note": {"vi": "Sử Việt nhấn mạnh thắng lợi của nhà Lý; một số sách tiếng Anh coi kết quả là chưa phân thắng bại, và hai bên giảng hòa. Số quân khác nhau nhiều giữa các nguồn nên không nêu.", "en": "Vietnamese histories stress a Ly victory; some English-language works call the result inconclusive, and the two sides made peace. Troop numbers differ greatly between sources, so none are given."},
+   "seas": [[[700, 0], [1000, 0], [1000, 190], [720, 190]]],
+   "borders": [{"pts": [[0, 200], [1000, 200]], "name": {"vi": "Biên giới (sơ đồ)", "en": "Border (schematic)"}, "lx": 40, "ly": 215}],
+   "rivers": [{"pts": [[120, 345], [320, 360], [520, 345], [760, 335], [900, 345]], "name": {"vi": "Sông Như Nguyệt (sông Cầu)", "en": "Nhu Nguyet River (Cau River)"}, "lx": 540, "ly": 365}],
+   "places": [
+    {"x": 180, "y": 90, "kind": "city", "name": {"vi": "Ung Châu", "en": "Ung Chau (Yongzhou)"}},
+    {"x": 560, "y": 110, "kind": "city", "name": {"vi": "Khâm, Liêm Châu", "en": "Kham and Liem"}},
+    {"x": 520, "y": 480, "kind": "city", "name": {"vi": "Thăng Long", "en": "Thang Long"}}
+   ],
+   "units": [
+    {"id": "ly", "side": "viet", "x": 430, "y": 270, "name": {"vi": "Quân nhà Lý", "en": "Ly army"}},
+    {"id": "song", "side": "foe", "x": 330, "y": 40, "name": {"vi": "Quân Tống", "en": "Song army"}}
+   ],
+   "steps": [
+    {"date": {"vi": "1075", "en": "1075"}, "caption": {"vi": "Lý Thường Kiệt chủ động đem quân sang đánh các châu Khâm và Liêm của nhà Tống.", "en": "Ly Thuong Kiet strikes first, sending troops against the Song prefectures of Kham and Liem."},
+     "show": ["ly"], "moves": {"ly": [560, 130]}, "marks": [{"x": 560, "y": 110, "kind": "clash"}]},
+    {"date": {"vi": "Đầu 1076", "en": "Early 1076"}, "caption": {"vi": "Quân Lý vây thành Ung Châu và hạ được thành sau 42 ngày (1 tháng 3 năm 1076).", "en": "Ly troops besiege Ung Chau and take it after 42 days (1 March 1076)."},
+     "moves": {"ly": [200, 110]}, "marks": [{"x": 180, "y": 90, "kind": "clash"}]},
+    {"date": {"vi": "Cuối 1076", "en": "Late 1076"}, "caption": {"vi": "Quân Lý rút về. Nhà Tống đưa đại quân do Quách Quỳ chỉ huy tiến vào Đại Việt.", "en": "The Ly forces withdraw. A large Song army led by Quach Quy marches into Dai Viet."},
+     "show": ["song"], "moves": {"ly": [480, 400], "song": [440, 300]}},
+    {"date": {"vi": "Đầu 1077", "en": "Early 1077"}, "caption": {"vi": "Lý Thường Kiệt dựng phòng tuyến trên bờ nam sông Như Nguyệt. Quân Tống bị chặn ở bờ bắc, không vượt được sông.", "en": "Ly Thuong Kiet holds a line on the south bank of the Nhu Nguyet. The Song army is stopped on the north bank."},
+     "moves": {"ly": [450, 390]}, "marks": [{"x": 440, "y": 350, "kind": "clash"}]},
+    {"date": {"vi": "1077", "en": "1077"}, "caption": {"vi": "Theo sử Việt, quân Lý còn vượt sông đánh vào các trại Tống ở bờ bắc.", "en": "Vietnamese histories add that Ly troops cross the river to attack Song camps on the north bank."},
+     "moves": {"ly": [450, 320]}, "marks": [{"x": 440, "y": 300, "kind": "clash"}]},
+    {"date": {"vi": "1077", "en": "1077"}, "caption": {"vi": "Lý Thường Kiệt đề nghị giảng hòa. Quách Quỳ đồng ý và rút quân về.", "en": "Ly Thuong Kiet proposes peace. Quach Quy agrees and withdraws."},
+     "moves": {"song": [330, 50], "ly": [480, 400]}, "marks": [{"x": 520, "y": 480, "kind": "flag"}]}
+   ],
+   "quiz": [
+    {"q": {"vi": "Năm 1075, Lý Thường Kiệt làm gì trước khi quân Tống kéo sang?", "en": "In 1075, what did Ly Thuong Kiet do before the Song army came?"},
+     "opts": [{"vi": "Đem quân sang đánh trước vào đất Tống", "en": "Struck first into Song territory"}, {"vi": "Dời đô ra xa", "en": "Moved the capital away"}, {"vi": "Xin hòa ngay", "en": "Asked for peace at once"}], "ans": 0,
+     "why": {"vi": "Ông tấn công Khâm, Liêm rồi Ung Châu để chặn trước cuộc xâm lược.", "en": "He attacked Kham, Liem and then Ung Chau to get ahead of the invasion."}},
+    {"q": {"vi": "Quân Tống bị chặn lại ở dòng sông nào?", "en": "At which river was the Song army stopped?"},
+     "opts": [{"vi": "Sông Bạch Đằng", "en": "Bach Dang River"}, {"vi": "Sông Như Nguyệt (sông Cầu)", "en": "Nhu Nguyet (Cau) River"}, {"vi": "Sông Hồng", "en": "Red River"}], "ans": 1,
+     "why": {"vi": "Phòng tuyến Như Nguyệt nằm trên sông Cầu, trên đường tới Thăng Long.", "en": "The Nhu Nguyet line on the Cau River lay on the road to Thang Long."}},
+    {"q": {"vi": "Cuộc chiến năm 1077 kết thúc thế nào?", "en": "How did the 1077 fighting end?"},
+     "opts": [{"vi": "Hai bên giảng hòa, quân Tống rút", "en": "The two sides made peace and the Song withdrew"}, {"vi": "Quân Tống chiếm Thăng Long", "en": "The Song took Thang Long"}, {"vi": "Nhà Lý bị diệt", "en": "The Ly dynasty fell"}], "ans": 0,
+     "why": {"vi": "Quân Tống rút khỏi Đại Việt; biên giới được bàn lại sau đó.", "en": "The Song left Dai Viet; the border was settled in later talks."}}
+   ]
+  },
+  {
+   "id": "bachdang1288", "label": "true",
+   "title": {"vi": "Bạch Đằng, năm 1288", "en": "Bach Dang, 1288"},
+   "year": {"vi": "1288", "en": "1288"},
+   "label_note": {"vi": "Ngày 9 tháng 4 năm 1288 được nhiều nguồn ghi. Các con số về quân và thuyền khác nhau nên không nêu.", "en": "9 April 1288 is given by many sources. Figures for troops and ships differ, so none are given."},
+   "seas": [[[760, 0], [1000, 0], [1000, 560], [820, 560], [800, 260]]],
+   "rivers": [{"pts": [[470, 330], [580, 300], [680, 280], [790, 250]], "name": {"vi": "Sông Bạch Đằng", "en": "Bach Dang River"}, "lx": 480, "ly": 355}],
+   "places": [
+    {"x": 300, "y": 60, "kind": "city", "name": {"vi": "Biên giới phía bắc", "en": "Northern border"}},
+    {"x": 220, "y": 420, "kind": "city", "name": {"vi": "Thăng Long", "en": "Thang Long"}},
+    {"x": 880, "y": 130, "kind": "fort", "name": {"vi": "Vân Đồn", "en": "Van Don"}}
+   ],
+   "units": [
+    {"id": "supply", "side": "foe", "x": 985, "y": 30, "name": {"vi": "Thuyền lương Nguyên", "en": "Yuan supply ships"}},
+    {"id": "kd", "side": "viet", "x": 850, "y": 190, "name": {"vi": "Trần Khánh Dư", "en": "Tran Khanh Du"}},
+    {"id": "yland", "side": "foe", "x": 220, "y": 420, "name": {"vi": "Quân bộ Nguyên", "en": "Yuan land army"}},
+    {"id": "yfleet", "side": "foe", "x": 470, "y": 330, "name": {"vi": "Thuyền Nguyên (Ô Mã Nhi)", "en": "Yuan fleet (Omar)"}},
+    {"id": "tdd", "side": "viet", "x": 640, "y": 220, "name": {"vi": "Quân Trần Hưng Đạo", "en": "Tran Hung Dao's army"}},
+    {"id": "bait", "side": "viet", "x": 790, "y": 250, "name": {"vi": "Thuyền nhử", "en": "Bait boats"}}
+   ],
+   "steps": [
+    {"date": {"vi": "Đầu 1288", "en": "Early 1288"}, "caption": {"vi": "Đoàn thuyền chở lương của quân Nguyên bị Trần Khánh Dư phục kích và đánh chìm ở Vân Đồn.", "en": "Tran Khanh Du ambushes the Yuan supply ships at Van Don and sinks them."},
+     "show": ["supply", "kd"], "moves": {"supply": [890, 150], "kd": [860, 160]}, "marks": [{"x": 880, "y": 130, "kind": "clash"}]},
+    {"date": {"vi": "Tháng 3 1288", "en": "March 1288"}, "caption": {"vi": "Quân Nguyên chiếm Thăng Long vắng vẻ, thiếu lương thực nên phải tính chuyện rút.", "en": "The Yuan hold an emptied Thang Long, short of food, and must think of withdrawing."},
+     "hide": ["supply", "kd"], "show": ["yland"]},
+    {"date": {"vi": "Rút quân", "en": "Withdrawal"}, "caption": {"vi": "Quân bộ rút theo đường bộ về phía bắc. Thuyền chiến của Ô Mã Nhi rút theo sông Bạch Đằng.", "en": "The land army retreats north by road. Omar's war fleet retreats along the Bach Dang."},
+     "show": ["yfleet"], "moves": {"yland": [300, 80], "yfleet": [600, 295]}},
+    {"date": {"vi": "Chuẩn bị", "en": "Preparation"}, "caption": {"vi": "Trần Hưng Đạo cho cắm cọc bịt sắt dưới lòng sông, như Ngô Quyền năm 938, và đặt quân mai phục.", "en": "Tran Hung Dao has iron-tipped stakes planted in the riverbed, as Ngo Quyen did in 938, and places ambush troops."},
+     "show": ["tdd"], "moves": {"yfleet": [560, 310]}, "marks": [{"x": 650, "y": 290, "kind": "stake"}, {"x": 710, "y": 275, "kind": "stake"}, {"x": 760, "y": 262, "kind": "stake"}]},
+    {"date": {"vi": "9 tháng 4 1288", "en": "9 April 1288"}, "caption": {"vi": "Thuyền nhẹ của ta nhử địch ra cửa sông lúc nước lên. Thuyền Nguyên đuổi theo, đi qua bãi cọc.", "en": "Light Viet boats lure the Yuan fleet toward the river mouth at high tide. The Yuan chase them over the stakes."},
+     "show": ["bait"], "moves": {"bait": [840, 235], "yfleet": [740, 270]}, "marks": [{"x": 650, "y": 290, "kind": "stake"}, {"x": 710, "y": 275, "kind": "stake"}, {"x": 760, "y": 262, "kind": "stake"}]},
+    {"date": {"vi": "Nước rút", "en": "Falling tide"}, "caption": {"vi": "Nước rút, cọc lộ ra, thuyền Nguyên mắc kẹt. Hạm đội bị tiêu diệt, Ô Mã Nhi bị bắt sống.", "en": "The tide falls, stakes appear, the Yuan ships are stuck. The fleet is destroyed and Omar is captured."},
+     "moves": {"tdd": [720, 250]}, "hide": ["yfleet", "bait"], "marks": [{"x": 740, "y": 270, "kind": "clash"}]}
+   ],
+   "quiz": [
+    {"q": {"vi": "Trận Bạch Đằng nổi tiếng nhất năm 1288 diễn ra vào tháng nào?", "en": "In which month did the famous Bach Dang battle of 1288 take place?"},
+     "opts": [{"vi": "Tháng 4", "en": "April"}, {"vi": "Tháng 11", "en": "November"}, {"vi": "Tháng 8", "en": "August"}], "ans": 0,
+     "why": {"vi": "Nhiều nguồn ghi ngày 9 tháng 4 năm 1288.", "en": "Many sources give 9 April 1288."}},
+    {"q": {"vi": "Vì sao quân Nguyên phải rút khỏi Thăng Long?", "en": "Why did the Yuan have to leave Thang Long?"},
+     "opts": [{"vi": "Thiếu lương thực", "en": "They ran short of food"}, {"vi": "Có lệnh nghỉ lễ", "en": "A holiday order"}, {"vi": "Dịch bệnh ở Trung Quốc", "en": "Illness in China"}], "ans": 0,
+     "why": {"vi": "Thuyền lương bị đánh chìm ở Vân Đồn nên họ đói và bị động.", "en": "Their supply ships were sunk at Van Don, leaving them hungry and weak."}},
+    {"q": {"vi": "Trần Hưng Đạo lặp lại cách đánh của vị vua nào ở sông Bạch Đằng?", "en": "Whose tactic did Tran Hung Dao repeat on the Bach Dang?"},
+     "opts": [{"vi": "Lê Lợi", "en": "Le Loi"}, {"vi": "Ngô Quyền", "en": "Ngo Quyen"}, {"vi": "Quang Trung", "en": "Quang Trung"}], "ans": 1,
+     "why": {"vi": "Cọc nhọn và thủy triều: cách đánh của Ngô Quyền năm 938.", "en": "Stakes and the tide: Ngo Quyen's method from 938."}}
+   ]
+  },
+  {
+   "id": "lamson1427", "label": "disputed",
+   "title": {"vi": "Từ Tốt Động đến Chi Lăng - Xương Giang, 1426 - 1427", "en": "From Tot Dong to Chi Lang - Xuong Giang, 1426-1427"},
+   "year": {"vi": "1426 - 1427", "en": "1426-1427"},
+   "label_note": {"vi": "Ngày chính xác trận Chi Lăng và Xương Giang khác nhau tùy nguồn và cách đổi lịch, nên ta chỉ ghi mùa thu 1427. Số quân, số tử trận cũng khác nhau và không được nêu.", "en": "The exact dates of Chi Lang and Xuong Giang vary by source and calendar conversion, so we only say autumn 1427. Troop and casualty numbers also differ and are not given."},
+   "borders": [{"pts": [[0, 40], [1000, 40]], "name": {"vi": "Biên giới phía bắc (sơ đồ)", "en": "Northern border (schematic)"}, "lx": 30, "ly": 55}],
+   "places": [
+    {"x": 200, "y": 510, "kind": "city", "name": {"vi": "Lam Sơn", "en": "Lam Son"}},
+    {"x": 420, "y": 320, "kind": "city", "name": {"vi": "Đông Quan (Hà Nội)", "en": "Dong Quan (Hanoi)"}},
+    {"x": 300, "y": 410, "kind": "fort", "name": {"vi": "Tốt Động - Chúc Động", "en": "Tot Dong - Chuc Dong"}},
+    {"x": 690, "y": 130, "kind": "fort", "name": {"vi": "Chi Lăng", "en": "Chi Lang"}},
+    {"x": 620, "y": 230, "kind": "fort", "name": {"vi": "Xương Giang", "en": "Xuong Giang"}}
+   ],
+   "units": [
+    {"id": "ls", "side": "viet", "x": 200, "y": 510, "name": {"vi": "Nghĩa quân Lam Sơn", "en": "Lam Son army"}},
+    {"id": "wt", "side": "foe", "x": 420, "y": 320, "name": {"vi": "Quân Minh (Vương Thông)", "en": "Ming army (Wang Tong)"}},
+    {"id": "relief", "side": "foe", "x": 800, "y": 30, "name": {"vi": "Viện binh Minh (Liễu Thăng)", "en": "Ming relief (Liu Sheng)"}},
+    {"id": "east", "side": "viet", "x": 600, "y": 180, "name": {"vi": "Quân phục kích", "en": "Ambush force"}}
+   ],
+   "steps": [
+    {"date": {"vi": "7 tháng 11 1426", "en": "7 November 1426"}, "caption": {"vi": "Nghĩa quân Lam Sơn phục kích và đánh tan quân Minh của Vương Thông ở Tốt Động - Chúc Động, gần Hà Nội.", "en": "The Lam Son army ambushes and routs Wang Tong's Ming army at Tot Dong - Chuc Dong near Hanoi."},
+     "show": ["ls", "wt"], "moves": {"ls": [310, 400], "wt": [330, 390]}, "marks": [{"x": 300, "y": 410, "kind": "clash"}]},
+    {"date": {"vi": "Cuối 1426", "en": "Late 1426"}, "caption": {"vi": "Vương Thông rút vào thành Đông Quan. Quân Lam Sơn vây thành.", "en": "Wang Tong retreats into Dong Quan. The Lam Son army besieges the city."},
+     "moves": {"wt": [420, 320], "ls": [380, 350]}},
+    {"date": {"vi": "Mùa thu 1427", "en": "Autumn 1427"}, "caption": {"vi": "Nhà Minh đưa quân cứu viện sang, một cánh do Liễu Thăng chỉ huy tiến vào theo đường Lạng Sơn.", "en": "The Ming send relief troops; one army under Liu Sheng enters through Lang Son."},
+     "show": ["relief"], "moves": {"relief": [740, 90]}},
+    {"date": {"vi": "Chi Lăng", "en": "Chi Lang"}, "caption": {"vi": "Ở ải Chi Lăng quân ta phục kích. Liễu Thăng bị giết.", "en": "At the Chi Lang pass the Vietnamese ambush the column. Liu Sheng is killed."},
+     "show": ["east"], "moves": {"relief": [690, 130], "east": [670, 150]}, "marks": [{"x": 690, "y": 130, "kind": "clash"}]},
+    {"date": {"vi": "Xương Giang", "en": "Xuong Giang"}, "caption": {"vi": "Số quân viện còn lại bị chặn đánh và tiêu diệt gần thành Xương Giang.", "en": "The rest of the relief army is blocked and destroyed near Xuong Giang citadel."},
+     "moves": {"relief": [630, 225], "east": [620, 210]}, "marks": [{"x": 620, "y": 230, "kind": "clash"}]},
+    {"date": {"vi": "10 tháng 12 1427", "en": "10 December 1427"}, "caption": {"vi": "Hết hy vọng, Vương Thông dự hội thề Đông Quan và đem quân về nước.", "en": "With no hope left, Wang Tong takes the Dong Quan oath and leads his army home."},
+     "hide": ["relief"], "moves": {"wt": [700, 60]}, "marks": [{"x": 420, "y": 320, "kind": "flag"}]}
+   ],
+   "quiz": [
+    {"q": {"vi": "Trận Tốt Động - Chúc Động diễn ra gần thành phố nào ngày nay?", "en": "Near which present-day city was the Tot Dong - Chuc Dong battle?"},
+     "opts": [{"vi": "Huế", "en": "Hue"}, {"vi": "Hà Nội", "en": "Hanoi"}, {"vi": "Cần Thơ", "en": "Can Tho"}], "ans": 1,
+     "why": {"vi": "Trận đánh ở vùng Chương Mỹ, phía nam Hà Nội ngày nay, ngày 7 tháng 11 năm 1426.", "en": "It was fought in the Chuong My area near Hanoi on 7 November 1426."}},
+    {"q": {"vi": "Tướng nào của nhà Minh bị giết ở Chi Lăng?", "en": "Which Ming general was killed at Chi Lang?"},
+     "opts": [{"vi": "Vương Thông", "en": "Wang Tong"}, {"vi": "Liễu Thăng", "en": "Liu Sheng"}, {"vi": "Trương Phụ", "en": "Zhang Fu"}], "ans": 1,
+     "why": {"vi": "Liễu Thăng chỉ huy đạo quân cứu viện và bị giết ở Chi Lăng.", "en": "Liu Sheng led the relief army and was killed at Chi Lang."}},
+    {"q": {"vi": "Cuộc kháng chiến kết thúc khi Vương Thông làm gì?", "en": "The war ended when Wang Tong did what?"},
+     "opts": [{"vi": "Dự hội thề Đông Quan và rút quân về nước", "en": "Took the Dong Quan oath and withdrew"}, {"vi": "Chiếm Lam Sơn", "en": "Captured Lam Son"}, {"vi": "Bắt Lê Lợi", "en": "Captured Le Loi"}], "ans": 0,
+     "why": {"vi": "Hội thề Đông Quan diễn ra tháng 12 năm 1427.", "en": "The Dong Quan oath took place in December 1427."}}
+   ]
+  },
+  {
+   "id": "rachgam1785", "label": "true",
+   "title": {"vi": "Rạch Gầm - Xoài Mút, năm 1785", "en": "Rach Gam - Xoai Mut, 1785"},
+   "year": {"vi": "1785", "en": "1785"},
+   "label_note": {"vi": "Ngày 20 tháng 1 năm 1785 được nhiều nguồn ghi. Số thuyền và số quân Xiêm được ghi khác nhau nên không nêu.", "en": "20 January 1785 is given by many sources. Figures for the Siamese ships and troops differ, so none are given."},
+   "seas": [[[760, 560], [1000, 300], [1000, 560]]],
+   "rivers": [{"pts": [[130, 190], [300, 250], [450, 305], [620, 345], [780, 420], [880, 480]], "name": {"vi": "Sông Tiền", "en": "Tien River"}, "lx": 560, "ly": 380}],
+   "places": [
+    {"x": 70, "y": 140, "kind": "city", "name": {"vi": "Xiêm (Thái Lan)", "en": "Siam"}},
+    {"x": 520, "y": 90, "kind": "city", "name": {"vi": "Gia Định (Sài Gòn)", "en": "Gia Dinh (Saigon)"}},
+    {"x": 640, "y": 330, "kind": "city", "name": {"vi": "Mỹ Tho", "en": "My Tho"}},
+    {"x": 330, "y": 440, "kind": "city", "name": {"vi": "Cần Thơ", "en": "Can Tho"}},
+    {"x": 200, "y": 510, "kind": "city", "name": {"vi": "Hà Tiên", "en": "Ha Tien"}}
+   ],
+   "units": [
+    {"id": "siam", "side": "foe", "x": 90, "y": 200, "name": {"vi": "Quân thuyền Xiêm", "en": "Siamese fleet"}},
+    {"id": "ts", "side": "viet", "x": 520, "y": 110, "name": {"vi": "Quân Tây Sơn (Nguyễn Huệ)", "en": "Tay Son (Nguyen Hue)"}},
+    {"id": "anh", "side": "other", "x": 460, "y": 290, "name": {"vi": "Nguyễn Ánh", "en": "Nguyen Anh"}}
+   ],
+   "steps": [
+    {"date": {"vi": "1784", "en": "1784"}, "caption": {"vi": "Nguyễn Ánh, đang thua quân Tây Sơn, cầu viện nước Xiêm. Quân Xiêm kéo vào vùng đồng bằng sông Cửu Long.", "en": "Nguyen Anh, losing to the Tay Son, asks Siam for help. Siamese forces enter the Mekong delta."},
+     "show": ["siam"], "moves": {"siam": [330, 260]}},
+    {"date": {"vi": "Cuối 1784", "en": "Late 1784"}, "caption": {"vi": "Nguyễn Huệ đem quân Tây Sơn từ Gia Định xuống Mỹ Tho để đón đánh quân Xiêm.", "en": "Nguyen Hue brings Tay Son troops from Gia Dinh down to My Tho to meet the Siamese."},
+     "show": ["ts"], "moves": {"ts": [640, 345], "siam": [400, 285]}},
+    {"date": {"vi": "Chuẩn bị", "en": "The trap"}, "caption": {"vi": "Nguyễn Huệ bố trí mai phục ở khúc sông Rạch Gầm - Xoài Mút, trên đường quân Xiêm tiến tới Mỹ Tho.", "en": "Nguyen Hue sets an ambush on the Rach Gam - Xoai Mut stretch of the river, on the Siamese route to My Tho."},
+     "show": ["anh"], "moves": {"ts": [520, 330], "siam": [470, 305]}},
+    {"date": {"vi": "20 tháng 1 1785", "en": "20 January 1785"}, "caption": {"vi": "Quân Tây Sơn đánh bất ngờ vào đoàn thuyền Xiêm đang dồn lại trên sông.", "en": "The Tay Son strike by surprise at the Siamese ships crowded on the river."},
+     "moves": {"ts": [490, 315]}, "marks": [{"x": 480, "y": 310, "kind": "clash"}]},
+    {"date": {"vi": "Kết quả", "en": "Result"}, "caption": {"vi": "Hạm đội Xiêm gần như bị tiêu diệt. Nguyễn Ánh chạy về Cần Thơ, rồi Hà Tiên.", "en": "The Siamese fleet is almost wiped out. Nguyen Anh flees to Can Tho and then Ha Tien."},
+     "hide": ["siam"], "moves": {"anh": [210, 500]}, "marks": [{"x": 480, "y": 310, "kind": "clash"}]},
+    {"date": {"vi": "Sau đó", "en": "Afterwards"}, "caption": {"vi": "Nguyễn Ánh phải sang Xiêm lánh nạn. Tây Sơn làm chủ vùng đất phía nam.", "en": "Nguyen Anh has to take refuge in Siam. The Tay Son hold the southern lands."},
+     "moves": {"anh": [80, 160], "ts": [560, 340]}, "marks": [{"x": 640, "y": 330, "kind": "flag"}]}
+   ],
+   "quiz": [
+    {"q": {"vi": "Ai chỉ huy quân Tây Sơn ở trận Rạch Gầm - Xoài Mút?", "en": "Who commanded the Tay Son at Rach Gam - Xoai Mut?"},
+     "opts": [{"vi": "Nguyễn Huệ", "en": "Nguyen Hue"}, {"vi": "Nguyễn Ánh", "en": "Nguyen Anh"}, {"vi": "Trần Hưng Đạo", "en": "Tran Hung Dao"}], "ans": 0,
+     "why": {"vi": "Nguyễn Huệ bày thế trận mai phục ở khúc sông này.", "en": "Nguyen Hue set the ambush on this stretch of river."}},
+    {"q": {"vi": "Quân nào bị đánh bại ở đó?", "en": "Whose army was defeated there?"},
+     "opts": [{"vi": "Quân Mông - Nguyên", "en": "The Mongol-Yuan"}, {"vi": "Quân Thanh", "en": "The Qing"}, {"vi": "Quân Xiêm", "en": "The Siamese"}], "ans": 2,
+     "why": {"vi": "Quân Xiêm đến giúp Nguyễn Ánh và bị thua nặng.", "en": "Siamese troops came to help Nguyen Anh and were badly beaten."}},
+    {"q": {"vi": "Trận đánh nằm ở vùng nào?", "en": "In which region was the battle?"},
+     "opts": [{"vi": "Đồng bằng sông Cửu Long, gần Mỹ Tho", "en": "The Mekong delta near My Tho"}, {"vi": "Đồng bằng sông Hồng", "en": "The Red River delta"}, {"vi": "Cao nguyên miền Trung", "en": "The central highlands"}], "ans": 0,
+     "why": {"vi": "Trận diễn ra trên sông ở vùng Mỹ Tho.", "en": "It was fought on the river near My Tho."}}
+   ]
+  },
+  {
+   "id": "dongda1789", "label": "true",
+   "title": {"vi": "Ngọc Hồi - Đống Đa, năm 1789", "en": "Ngoc Hoi - Dong Da, 1789"},
+   "year": {"vi": "1788 - 1789", "en": "1788-1789"},
+   "label_note": {"vi": "Diễn biến chính được nhiều nguồn ghi giống nhau. Ngày chính xác của từng đồn và số quân hai bên được ghi khác nhau nên không nêu.", "en": "The main events agree across sources. Exact days for each fort and troop numbers differ, so they are not given."},
+   "rivers": [{"pts": [[740, 40], [650, 130], [610, 260], [600, 400]], "name": {"vi": "Sông Hồng", "en": "Red River"}, "lx": 650, "ly": 300}],
+   "places": [
+    {"x": 800, "y": 40, "kind": "city", "name": {"vi": "Biên giới phía bắc", "en": "Northern border"}},
+    {"x": 500, "y": 140, "kind": "city", "name": {"vi": "Thăng Long (Đống Đa)", "en": "Thang Long (Dong Da)"}},
+    {"x": 500, "y": 235, "kind": "fort", "name": {"vi": "Ngọc Hồi", "en": "Ngoc Hoi"}},
+    {"x": 480, "y": 320, "kind": "fort", "name": {"vi": "Hà Hồi", "en": "Ha Hoi"}},
+    {"x": 420, "y": 460, "kind": "city", "name": {"vi": "Tam Điệp", "en": "Tam Diep"}},
+    {"x": 330, "y": 530, "kind": "city", "name": {"vi": "Phú Xuân (Huế)", "en": "Phu Xuan (Hue)"}}
+   ],
+   "units": [
+    {"id": "qing", "side": "foe", "x": 800, "y": 50, "name": {"vi": "Quân Thanh (Tôn Sĩ Nghị)", "en": "Qing army (Sun Shiyi)"}},
+    {"id": "ts", "side": "viet", "x": 330, "y": 530, "name": {"vi": "Quân Tây Sơn (Quang Trung)", "en": "Tay Son (Quang Trung)"}}
+   ],
+   "steps": [
+    {"date": {"vi": "Cuối 1788", "en": "Late 1788"}, "caption": {"vi": "Quân Thanh vào Thăng Long để đưa vua Lê Chiêu Thống trở lại ngôi.", "en": "A Qing army enters Thang Long to put the Le ruler Le Chieu Thong back on the throne."},
+     "show": ["qing"], "moves": {"qing": [520, 160]}},
+    {"date": {"vi": "Tháng 12 1788", "en": "December 1788"}, "caption": {"vi": "Nguyễn Huệ lên ngôi hoàng đế, lấy hiệu Quang Trung, rồi dẫn quân ra Bắc.", "en": "Nguyen Hue proclaims himself emperor as Quang Trung and marches north."},
+     "show": ["ts"], "moves": {"ts": [430, 470]}, "marks": [{"x": 330, "y": 530, "kind": "flag"}]},
+    {"date": {"vi": "Tết Kỷ Dậu, đầu 1789", "en": "Tet of 1789"}, "caption": {"vi": "Đúng dịp Tết, quân Tây Sơn tiến nhanh theo nhiều mũi và hạ đồn Hà Hồi.", "en": "During the New Year holiday, the Tay Son advance fast in several columns and overrun Ha Hoi fort."},
+     "moves": {"ts": [480, 330]}, "marks": [{"x": 480, "y": 320, "kind": "clash"}]},
+    {"date": {"vi": "Rạng sáng", "en": "At dawn"}, "caption": {"vi": "Quân Tây Sơn, có voi và kỵ binh, đánh đồn Ngọc Hồi và phá được đồn.", "en": "The Tay Son, with elephants and cavalry, attack Ngoc Hoi fort and break it."},
+     "moves": {"ts": [500, 245]}, "marks": [{"x": 500, "y": 235, "kind": "clash"}]},
+    {"date": {"vi": "Đống Đa", "en": "Dong Da"}, "caption": {"vi": "Một mũi khác đánh Đống Đa, tướng Thanh là Sầm Nghi Đống chết ở đây. Quân Thanh vỡ trận.", "en": "Another column hits Dong Da, where the Qing general Sam Nghi Dong dies. The Qing lines break."},
+     "moves": {"ts": [505, 160]}, "marks": [{"x": 500, "y": 140, "kind": "clash"}]},
+    {"date": {"vi": "Kết quả", "en": "Result"}, "caption": {"vi": "Tôn Sĩ Nghị bỏ chạy qua sông Hồng, mất cả ấn. Quân Tây Sơn lấy lại Thăng Long.", "en": "Sun Shiyi flees over the Red River and loses his seal. The Tay Son retake Thang Long."},
+     "moves": {"qing": [790, 50]}, "marks": [{"x": 500, "y": 140, "kind": "flag"}]}
+   ],
+   "quiz": [
+    {"q": {"vi": "Vì sao quân Thanh vào Thăng Long?", "en": "Why did the Qing army enter Thang Long?"},
+     "opts": [{"vi": "Để giúp vua Lê Chiêu Thống", "en": "To help the Le ruler Le Chieu Thong"}, {"vi": "Để giúp Nguyễn Ánh", "en": "To help Nguyen Anh"}, {"vi": "Để buôn bán", "en": "To trade"}], "ans": 0,
+     "why": {"vi": "Lê Chiêu Thống chạy sang Trung Quốc cầu cứu.", "en": "Le Chieu Thong fled to China and asked for help."}},
+    {"q": {"vi": "Quân Tây Sơn tấn công vào dịp nào?", "en": "On what occasion did the Tay Son attack?"},
+     "opts": [{"vi": "Tết Nguyên đán Kỷ Dậu", "en": "The New Year holiday of 1789"}, {"vi": "Rằm tháng Tám", "en": "The Mid-Autumn festival"}, {"vi": "Mùa mưa", "en": "The rainy season"}], "ans": 0,
+     "why": {"vi": "Quân Thanh đang ăn Tết nên chủ quan.", "en": "The Qing were celebrating the New Year and off their guard."}},
+    {"q": {"vi": "Sau trận Đống Đa, Tây Sơn lấy lại thành nào?", "en": "After Dong Da, which city did the Tay Son retake?"},
+     "opts": [{"vi": "Thăng Long", "en": "Thang Long"}, {"vi": "Gia Định", "en": "Gia Dinh"}, {"vi": "Hội An", "en": "Hoi An"}], "ans": 0,
+     "why": {"vi": "Thăng Long được lấy lại, quân Thanh rút chạy.", "en": "Thang Long was retaken and the Qing fled."}}
+   ]
+  },
+  {
+   "id": "dienbienphu1954", "label": "true",
+   "title": {"vi": "Điện Biên Phủ, 1953 - 1954", "en": "Dien Bien Phu, 1953-1954"},
+   "year": {"vi": "1953 - 1954", "en": "1953-1954"},
+   "label_note": {"vi": "Ngày 13 tháng 3 và 7 tháng 5 năm 1954 được nhiều nguồn ghi giống nhau. Số quân hai bên không nêu vì các nguồn khác nhau.", "en": "13 March and 7 May 1954 agree across sources. Troop numbers are not given because sources differ."},
+   "hills": [[[250, 200], [330, 90], [560, 50], [740, 90], [840, 220], [850, 380], [740, 500], [260, 430], [190, 320]]],
+   "rivers": [{"pts": [[440, 120], [500, 230], [530, 330], [560, 470]], "name": {"vi": "Sông Nặm Rốm", "en": "Nam Yum River"}, "lx": 565, "ly": 440}],
+   "places": [
+    {"x": 70, "y": 70, "kind": "city", "name": {"vi": "Hà Nội", "en": "Hanoi"}},
+    {"x": 500, "y": 340, "kind": "fort", "name": {"vi": "Sở chỉ huy Pháp", "en": "French HQ"}},
+    {"x": 520, "y": 160, "kind": "fort", "name": {"vi": "Gabrielle", "en": "Gabrielle"}},
+    {"x": 680, "y": 200, "kind": "fort", "name": {"vi": "Béatrice", "en": "Beatrice"}},
+    {"x": 360, "y": 190, "kind": "fort", "name": {"vi": "Anne-Marie", "en": "Anne-Marie"}},
+    {"x": 620, "y": 300, "kind": "fort", "name": {"vi": "Éliane, Dominique", "en": "Eliane, Dominique"}},
+    {"x": 480, "y": 520, "kind": "fort", "name": {"vi": "Isabelle", "en": "Isabelle"}}
+   ],
+   "units": [
+    {"id": "fr", "side": "foe", "x": 80, "y": 90, "name": {"vi": "Quân Pháp", "en": "French forces"}},
+    {"id": "vn", "side": "viet", "x": 560, "y": 70, "name": {"vi": "Quân Việt Nam (hướng bắc)", "en": "Viet Minh (north)"}},
+    {"id": "ve", "side": "viet", "x": 810, "y": 330, "name": {"vi": "Quân Việt Nam (hướng đông)", "en": "Viet Minh (east)"}},
+    {"id": "vw", "side": "viet", "x": 230, "y": 340, "name": {"vi": "Quân Việt Nam (hướng tây)", "en": "Viet Minh (west)"}}
+   ],
+   "steps": [
+    {"date": {"vi": "Cuối 1953", "en": "Late 1953"}, "caption": {"vi": "Tướng Navarre cho đưa quân Pháp bằng máy bay xuống thung lũng Điện Biên Phủ, dựng một tập đoàn cứ điểm.", "en": "General Navarre has French troops flown into the Dien Bien Phu valley to build a fortified camp."},
+     "show": ["fr"], "moves": {"fr": [500, 340]}},
+    {"date": {"vi": "Cuối 1953", "en": "Late 1953"}, "caption": {"vi": "Quân đội Nhân dân Việt Nam, do tướng Võ Nguyên Giáp chỉ huy, vây thung lũng và kéo pháo lên các sườn đồi quanh đó.", "en": "The Viet Minh under General Vo Nguyen Giap surround the valley and haul guns up the hills around it."},
+     "show": ["vn", "ve", "vw"], "moves": {"vn": [560, 90], "ve": [800, 320], "vw": [250, 330]}},
+    {"date": {"vi": "Đầu 1954", "en": "Early 1954"}, "caption": {"vi": "Tướng Giáp thấy đánh nhanh khó thắng nên đổi sang đánh chắc, tiến chắc, chuẩn bị kỹ hơn.", "en": "Giap judges a quick assault too risky and switches to a slower, steadier siege plan."},
+     "moves": {"vn": [560, 100], "ve": [790, 320], "vw": [270, 330]}},
+    {"date": {"vi": "13 tháng 3 1954", "en": "13 March 1954"}, "caption": {"vi": "Cuộc tấn công bắt đầu từ các cứ điểm phía bắc.", "en": "The attack opens against the strongpoints in the north."},
+     "moves": {"vn": [530, 175], "ve": [690, 215], "vw": [370, 200]}, "marks": [{"x": 680, "y": 200, "kind": "clash"}, {"x": 520, "y": 160, "kind": "clash"}, {"x": 360, "y": 190, "kind": "clash"}]},
+    {"date": {"vi": "Tháng 3 1954", "en": "March 1954"}, "caption": {"vi": "Ba cứ điểm Béatrice, Gabrielle và Anne-Marie lần lượt bị chiếm.", "en": "The three strongpoints Beatrice, Gabrielle and Anne-Marie fall in turn."},
+     "moves": {"vn": [520, 190], "ve": [680, 230], "vw": [380, 215]}, "marks": [{"x": 680, "y": 200, "kind": "flag"}, {"x": 520, "y": 160, "kind": "flag"}, {"x": 360, "y": 190, "kind": "flag"}]},
+    {"date": {"vi": "Tháng 4 1954", "en": "April 1954"}, "caption": {"vi": "Chiến hào được đào gần sát. Sân bay bị khống chế, quân Pháp không còn được tiếp tế dễ dàng.", "en": "Trenches creep closer. The airstrip is lost and the French can no longer be supplied easily."},
+     "moves": {"vn": [540, 270], "ve": [660, 300], "vw": [420, 310]}, "marks": [{"x": 620, "y": 300, "kind": "clash"}]},
+    {"date": {"vi": "7 tháng 5 1954", "en": "7 May 1954"}, "caption": {"vi": "Chỉ huy Pháp là đại tá de Castries cùng quân đồn trú đầu hàng. Hơn mười nghìn lính bị bắt.", "en": "The French commander Colonel de Castries and his garrison surrender. More than ten thousand soldiers are captured."},
+     "hide": ["fr"], "moves": {"vn": [510, 330], "ve": [580, 330], "vw": [450, 335]}, "marks": [{"x": 500, "y": 340, "kind": "flag"}]},
+    {"date": {"vi": "8 tháng 5 1954", "en": "8 May 1954"}, "caption": {"vi": "Hội nghị Genève bàn về Đông Dương. Hiệp định chia Việt Nam tạm thời ở vĩ tuyến 17 và Pháp rút quân.", "en": "The Geneva conference turns to Indochina. The accords divide Vietnam at the 17th parallel and France withdraws."},
+     "hide": ["vn", "ve", "vw"]}
+   ],
+   "quiz": [
+    {"q": {"vi": "Ai chỉ huy Quân đội Nhân dân Việt Nam ở Điện Biên Phủ?", "en": "Who commanded the Viet Minh at Dien Bien Phu?"},
+     "opts": [{"vi": "Võ Nguyên Giáp", "en": "Vo Nguyen Giap"}, {"vi": "Trần Hưng Đạo", "en": "Tran Hung Dao"}, {"vi": "Lý Thường Kiệt", "en": "Ly Thuong Kiet"}], "ans": 0,
+     "why": {"vi": "Đại tướng Võ Nguyên Giáp chỉ huy chiến dịch.", "en": "General Vo Nguyen Giap led the campaign."}},
+    {"q": {"vi": "Quân Việt Nam đặt pháo ở đâu để đánh thung lũng?", "en": "Where did the Vietnamese place their guns to strike the valley?"},
+     "opts": [{"vi": "Trên các sườn đồi quanh thung lũng", "en": "On the hillsides around the valley"}, {"vi": "Trên tàu chiến", "en": "On warships"}, {"vi": "Dưới lòng sông", "en": "In the riverbed"}], "ans": 0,
+     "why": {"vi": "Pháo được kéo lên cao và đặt trong hầm.", "en": "The guns were hauled high and set in dug-in positions."}},
+    {"q": {"vi": "Chiến dịch kết thúc ngày nào?", "en": "On what date did the battle end?"},
+     "opts": [{"vi": "7 tháng 5 năm 1954", "en": "7 May 1954"}, {"vi": "2 tháng 9 năm 1945", "en": "2 September 1945"}, {"vi": "30 tháng 4 năm 1975", "en": "30 April 1975"}], "ans": 0,
+     "why": {"vi": "Quân Pháp đầu hàng ngày 7 tháng 5, một ngày trước Hội nghị Genève bàn về Đông Dương.", "en": "The French surrendered on 7 May, a day before the Geneva talks on Indochina."}}
+   ]
+  },
+  {
+   "id": "hcm1975", "label": "true",
+   "title": {"vi": "Chiến dịch Hồ Chí Minh, mùa xuân 1975", "en": "The Ho Chi Minh Campaign, spring 1975"},
+   "year": {"vi": "1975", "en": "1975"},
+   "label_note": {"vi": "Các mốc ngày chính được nhiều nguồn ghi giống nhau. Giờ cụ thể của ngày 30 tháng 4 được ghi hơi khác nhau nên không nêu giờ.", "en": "The main dates agree across sources. The exact hours on 30 April are reported a little differently, so no hours are given."},
+   "seas": [[[560, 0], [1000, 0], [1000, 560], [520, 560], [610, 440], [620, 300], [580, 150]]],
+   "places": [
+    {"x": 520, "y": 90, "kind": "city", "name": {"vi": "Huế", "en": "Hue"}},
+    {"x": 520, "y": 170, "kind": "city", "name": {"vi": "Đà Nẵng", "en": "Da Nang"}},
+    {"x": 420, "y": 300, "kind": "city", "name": {"vi": "Buôn Ma Thuột", "en": "Buon Ma Thuot"}},
+    {"x": 480, "y": 430, "kind": "fort", "name": {"vi": "Xuân Lộc", "en": "Xuan Loc"}},
+    {"x": 420, "y": 510, "kind": "city", "name": {"vi": "Sài Gòn", "en": "Saigon"}}
+   ],
+   "units": [
+    {"id": "main", "side": "viet", "x": 300, "y": 300, "name": {"vi": "Quân Giải phóng (hướng Tây Nguyên)", "en": "PAVN (Highlands)"}},
+    {"id": "north", "side": "viet", "x": 330, "y": 40, "name": {"vi": "Quân Giải phóng (hướng bắc)", "en": "PAVN (north)"}},
+    {"id": "west", "side": "viet", "x": 250, "y": 440, "name": {"vi": "Quân Giải phóng (hướng tây)", "en": "PAVN (west)"}}
+   ],
+   "steps": [
+    {"date": {"vi": "10 tháng 3 1975", "en": "10 March 1975"}, "caption": {"vi": "Chiến dịch Tây Nguyên mở màn bằng cuộc tấn công vào Buôn Ma Thuột.", "en": "The Central Highlands campaign opens with the attack on Buon Ma Thuot."},
+     "show": ["main"], "moves": {"main": [415, 300]}, "marks": [{"x": 420, "y": 300, "kind": "clash"}]},
+    {"date": {"vi": "Cuối tháng 3 1975", "en": "Late March 1975"}, "caption": {"vi": "Quân Giải phóng tiến ra vùng ven biển, chiếm Huế rồi Đà Nẵng.", "en": "PAVN forces advance to the coast and take Hue and then Da Nang."},
+     "show": ["north"], "moves": {"north": [510, 130], "main": [440, 330]}, "marks": [{"x": 520, "y": 90, "kind": "flag"}, {"x": 520, "y": 170, "kind": "flag"}]},
+    {"date": {"vi": "Tháng 4 1975", "en": "April 1975"}, "caption": {"vi": "Xuân Lộc, cửa ngõ phía đông của Sài Gòn, bị tấn công. Quân đội Sài Gòn chống cự mạnh ở đây trước khi lui.", "en": "Xuan Loc, the eastern gateway to Saigon, is attacked. The Saigon army puts up strong resistance before falling back."},
+     "moves": {"main": [470, 425], "north": [460, 300]}, "marks": [{"x": 480, "y": 430, "kind": "clash"}]},
+    {"date": {"vi": "26 tháng 4 1975", "en": "26 April 1975"}, "caption": {"vi": "Chiến dịch Hồ Chí Minh bắt đầu. Bốn quân đoàn và một lực lượng khác vây Sài Gòn.", "en": "The Ho Chi Minh Campaign begins. Four corps and another force encircle Saigon."},
+     "show": ["west"], "moves": {"main": [490, 480], "north": [400, 440], "west": [330, 500]}},
+    {"date": {"vi": "27 - 29 tháng 4", "en": "27-29 April"}, "caption": {"vi": "Năm mũi tiến công đánh vào nội đô, nhằm các mục tiêu then chốt như Dinh Độc Lập.", "en": "Five spearheads strike into the city, aiming at key targets such as the Independence Palace."},
+     "moves": {"main": [440, 505], "north": [415, 490], "west": [395, 510]}, "marks": [{"x": 420, "y": 510, "kind": "clash"}]},
+    {"date": {"vi": "30 tháng 4 1975", "en": "30 April 1975"}, "caption": {"vi": "Xe tăng vào Dinh Độc Lập. Tổng thống Dương Văn Minh tuyên bố đầu hàng, chiến tranh kết thúc.", "en": "Tanks enter the Independence Palace. President Duong Van Minh announces surrender and the war ends."},
+     "moves": {"main": [425, 510], "north": [418, 505], "west": [412, 512]}, "marks": [{"x": 420, "y": 510, "kind": "flag"}]}
+   ],
+   "quiz": [
+    {"q": {"vi": "Chiến dịch Tây Nguyên mở màn ở đâu?", "en": "Where did the Central Highlands campaign open?"},
+     "opts": [{"vi": "Buôn Ma Thuột", "en": "Buon Ma Thuot"}, {"vi": "Huế", "en": "Hue"}, {"vi": "Hà Nội", "en": "Hanoi"}], "ans": 0,
+     "why": {"vi": "Trận Buôn Ma Thuột bắt đầu ngày 10 tháng 3 năm 1975.", "en": "The battle of Buon Ma Thuot began on 10 March 1975."}},
+    {"q": {"vi": "Thành phố nào được chiếm vào cuối tháng 3, cùng với Huế?", "en": "Which city was taken at the end of March, along with Hue?"},
+     "opts": [{"vi": "Đà Nẵng", "en": "Da Nang"}, {"vi": "Cần Thơ", "en": "Can Tho"}, {"vi": "Hải Phòng", "en": "Hai Phong"}], "ans": 0,
+     "why": {"vi": "Huế và Đà Nẵng được chiếm vào cuối tháng 3 năm 1975.", "en": "Hue and Da Nang were taken by the end of March 1975."}},
+    {"q": {"vi": "Chiến dịch Hồ Chí Minh kết thúc ngày nào?", "en": "When did the Ho Chi Minh Campaign end?"},
+     "opts": [{"vi": "30 tháng 4 năm 1975", "en": "30 April 1975"}, {"vi": "7 tháng 5 năm 1954", "en": "7 May 1954"}, {"vi": "2 tháng 9 năm 1945", "en": "2 September 1945"}], "ans": 0,
+     "why": {"vi": "Ngày 30 tháng 4 năm 1975, chính quyền Sài Gòn đầu hàng.", "en": "On 30 April 1975 the Saigon government surrendered."}}
+   ]
+  }
+ ]
+}

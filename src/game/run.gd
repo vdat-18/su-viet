@@ -45,6 +45,7 @@ var squads = null             # squads.gd: enemy squads, officers, morale and ro
 var rule = null               # src/game/rules/<mode.rule>.gd: the episode's own rule (see docs/modules.md)
 var side = null               # objectives.gd: optional side objective that earns a bonus
 var coach = null              # coach.gd: one-time tactical tips during battle
+var mut = null                # mutators.gd: only when args has "mutators" (challenge mode, see docs/modules.md)
 var briefing_choice := ""     # formation picked on the briefing screen before battle
 var bonus := false            # side objective completed
 var endless := false          # survival mode: waves without end, no boss, record the best wave
@@ -296,6 +297,10 @@ func _ready() -> void:
 			rule.setup(self)
 	side = _attach("res://src/game/objectives.gd") if not endless and not short else null
 	coach = _attach("res://src/game/coach.gd") if not bot else null
+	for a in OS.get_cmdline_user_args():  # bot / QA: --mutators=fog,fast
+		if str(a).begins_with("--mutators="):
+			args["mutators"] = str(a).get_slice("=", 1).split(",")
+	mut = _attach("res://src/game/mutators.gd") if args.has("mutators") and not endless and not short else null
 	cam = Camera2D.new()
 	cam.limit_left = 0
 	cam.limit_top = 0
@@ -350,7 +355,7 @@ func _attach(path: String):
 
 ## Call an optional hook on the episode rule, the side objective and the coach.
 func _hook(name: String, a: Array = []) -> void:
-	for m in [rule, side, coach]:
+	for m in [rule, side, coach, mut]:
 		if m != null and m.has_method(name):
 			m.callv(name, a)
 
@@ -2297,6 +2302,9 @@ func _end_run(win: bool) -> void:
 			get_tree().create_timer(1.0, true, false, true).timeout.connect(get_tree().quit)  # bound to the tree: survives this node
 	state = "end"
 	Engine.time_scale = Fx.base_ts
+	if mut != null:  # mutator challenge: own score and results, the campaign (done, stars, merit) is left alone
+		mut.on_end(win)
+		return
 	if endless:
 		_end_endless()
 		return

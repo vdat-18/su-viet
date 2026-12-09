@@ -52,3 +52,23 @@ No episode JSON was changed. After the bot fix, no episode lost 2 or more of 3 r
 - Hand playtest the hardest ones: ep11, ep15, ep17, ep22.
 - A bot that wins 100% may still be too hard for a 7-year-old or too easy for a teenager; only humans can tell.
 - Re-measure ep02, ep06, ep10, ep13, ep20 once their new rules are finished: `bash tools/botstat.sh 3 out.txt <ids>`.
+
+## Round 10 (difficulty check of the 8 round-9 episodes; no numbers changed)
+Question: are ep00, ep04b, ep04c, ep19c, ep21b, ep23a, ep24b, ep26b easier than older episodes? Method: `tools/botstat.sh` (bot, `--ts=8`, Normal). 13 runs on each new episode (5, then 8 more) and 5 runs on references ep02, ep05, ep10, ep15.
+
+| Episode | Wins | Lowest end hp | Avg time (s) |
+|---|---|---|---|
+| ep00 | 13/13 | 90 | ~100 |
+| ep04b | 13/13 | 100 | ~133 |
+| ep04c | 13/13 | 84 | ~135 |
+| ep19c | 12/13 | 74 | ~103 |
+| ep21b | 13/13 | 85 | ~85 |
+| ep23a | 13/13 | 78 | ~88 |
+| ep24b | 13/13 | 48 | ~66 |
+| ep26b | 13/13 | 84 | ~100 |
+| refs ep02, ep05, ep10, ep15 | 20/20 | 93 | 45-230 |
+
+Findings: the bot also wins every reference run, so it cannot separate "new" from "old"; it saturates at about 100%. The static numbers do not show the new episodes as easier either: total enemies per run (waves plus boss escort) are 21-26 for the new ones against 20-26 for ep02/05/10/15, and boss hp is 500-600 against 550-650. ep04b, ep04c and ep19c are above the typical enemy count; ep26b matches ep24 and ep26 exactly; ep00 has no archers but 14 light plus 5 heavy. Lowest end hp is no higher than on the references (ep24b 48, ep19c 74, ep19c lost 1 run). Difficulty settings are untouched (Easy is the existing `assist` flag in run.gd: enemy speed x0.75, damage x0.6).
+
+Decision: no episode JSON or rule file was changed. Lowering the numbers would only make the episodes easier, and raising them without a human signal would risk being unfair for ages 8+. Nothing is unwinnable.
+Uncertain: the bot has perfect aim, so the true human difficulty is unknown. Hand playtest first ep24b (fast, lowest hp margin) and ep19c, ep04b (most enemies); ep00 and ep26b if players find them dull.

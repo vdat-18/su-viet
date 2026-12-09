@@ -1,0 +1,413 @@
+{
+ "note": "AI draft, needs teacher review. Every letter is FICTION (invented writer, plain period-plausible details). Each cites an episode id in `ep` and 2-3 facts with a label (true | disputed) and source names. Research: docs/research/letters.md.",
+ "letters": [
+  {
+   "id": "l00_dongson", "ep": "ep00_tiensu_dongson",
+   "writer": {"vi": "Một thợ đúc đồng học việc (hư cấu)", "en": "An apprentice bronze caster (invented)"},
+   "to": {"vi": "Gửi em họ ở làng bên sông", "en": "To my cousin in the village by the river"},
+   "when": {"vi": "Khoảng 2.500 năm trước (tưởng tượng)", "en": "About 2,500 years ago (imagined)"},
+   "body": {
+    "vi": "Em họ thân mến, mùa lúa này nhà anh gặt được nhiều. Anh đã vào xưởng đúc của thầy. Thầy nấu đồng với thiếc cho chảy ra, rồi rót vào khuôn đất. Hôm nay anh thấy một chiếc trống mới ra khuôn. Mặt trống có ngôi sao nhiều tia, quanh đó là chim và thuyền. Khi làng mở hội, người ta sẽ đánh trống này. Anh chưa biết viết chữ, nên anh kể cho em bằng lời nhờ người đi chợ nhắn lại. Hẹn gặp em vào mùa hội.",
+    "en": "Dear cousin, our family brought in a big rice harvest this season. I have started work in my master's casting shed. He melts copper with tin, then pours it into clay moulds. Today I watched a new drum come out of its mould. Its face has a star with many rays, with birds and boats around it. When the village holds its festival, people will beat this drum. I cannot write, so a trader will carry my words to you by mouth. See you at the festival."
+   },
+   "facts": [
+    {"label": "true", "vi": "Người Đông Sơn trồng lúa nước và đúc đồng thau; các nhà khảo cổ đã tìm thấy cả khuôn đúc.", "en": "The Dong Son people grew wet rice and cast bronze; archaeologists have found casting moulds.", "src": "Lịch sử 6; Bảo tàng Lịch sử Quốc gia / National Museum of Vietnamese History"},
+    {"label": "true", "vi": "Trống Ngọc Lũ (tìm thấy ở Hà Nam năm 1893) có ngôi sao nhiều tia ở giữa, quanh là chim, thuyền và người nhảy múa.", "en": "The Ngoc Lu drum (found in Ha Nam in 1893) has a many-rayed star in the middle, ringed by birds, boats and dancers.", "src": "Bảo tàng Lịch sử Quốc gia; Wikipedia: Dong Son drum"},
+    {"label": "true", "vi": "Văn hóa Đông Sơn chưa để lại chữ viết, nên bức thư này chỉ là tưởng tượng.", "en": "The Dong Son culture left no writing, so this letter is only imagined.", "src": "Lịch sử 6; Wikipedia: Dong Son culture"}
+   ],
+   "q": {"vi": "Vì sao các nhà khảo cổ biết về người Đông Sơn dù họ không để lại chữ viết?", "en": "How do archaeologists know about the Dong Son people even though they left no writing?"},
+   "a": {"vi": "Nhờ các hiện vật thật tìm được dưới đất, như trống đồng, khuôn đúc, lưỡi cày.", "en": "From real objects dug up, such as bronze drums, moulds and ploughshares."}
+  },
+  {
+   "id": "l04b_champa", "ep": "ep04b_champa",
+   "writer": {"vi": "Một người buôn Chăm ven biển (hư cấu)", "en": "A Cham trader on the coast (invented)"},
+   "to": {"vi": "Gửi anh trai ở vùng núi", "en": "To my brother in the hills"},
+   "when": {"vi": "Khoảng thế kỷ 10 (ước chừng, tưởng tượng)", "en": "About the 10th century (rough guess, imagined)"},
+   "body": {
+    "vi": "Anh trai kính mến, thuyền buôn lớn vừa cập bến chỗ em. Em đổi trầm hương và ngà voi lấy vải và đồ sứ. Nhờ buôn bán, nhà ta không đói. Hôm qua em đi lễ ở khu đền tháp gạch trong thung lũng, nơi người ta vẫn xây thêm tháp mới. Nhớ nhé, xứ Chăm của ta có nhiều vùng, mỗi vùng một trung tâm, nhưng chúng ta chung tiếng nói và chung đức tin. Anh nhớ giữ gìn sức khỏe. Em sẽ gửi cho anh ít vải.",
+    "en": "Dear brother, a big trading ship has just docked at my port. I swap aloeswood and ivory for cloth and porcelain. Trade keeps our family fed. Yesterday I went to pray at the brick temple towers in the valley, where people are still adding new towers. Remember, our Cham land has many regions, each with its own centre, but we share a language and faith. Take care of your health. I will send you some cloth."
+   },
+   "facts": [
+    {"label": "true", "vi": "Bờ biển Champa nằm trên đường buôn bán giữa Trung Hoa, Đông Nam Á và Ấn Độ; các cảng bán trầm hương, ngà voi, gỗ quý.", "en": "The Champa coast lay on trade routes between China, Southeast Asia and India; its ports sold aloeswood, ivory and fine timber.", "src": "Wikipedia: Champa; Lịch sử 11 (sách giáo khoa)"},
+    {"label": "true", "vi": "Mỹ Sơn (Quảng Nam) là quần thể đền tháp Chăm xây qua nhiều thế kỷ, từ khoảng thế kỷ 4 đến 13; UNESCO công nhận năm 1999.", "en": "My Son (Quang Nam) is a group of Cham temple towers built over centuries, about the 4th to 13th; UNESCO listed it in 1999.", "src": "UNESCO: My Son Sanctuary; Wikipedia: My Son"},
+    {"label": "true", "vi": "Champa gồm nhiều vùng với các trung tâm riêng như Indrapura, Vijaya, Kauthara, Panduranga.", "en": "Champa was made of several regions with their own centres such as Indrapura, Vijaya, Kauthara and Panduranga.", "src": "Wikipedia: Champa; Michael Vickery / Southworth (nghiên cứu Champa)"}
+   ],
+   "q": {"vi": "Vì sao buôn bán giúp Champa giàu có?", "en": "Why did trade make Champa rich?"},
+   "a": {"vi": "Vì bờ biển Champa nằm trên đường biển nối Trung Hoa, Đông Nam Á và Ấn Độ, tàu buôn ghé các cảng Chăm mua bán sản vật.", "en": "Its coast lay on the sea route linking China, Southeast Asia and India, so merchant ships called at Cham ports to trade goods."}
+  },
+  {
+   "id": "l11_bachdang938", "ep": "ep11_bachdang938",
+   "writer": {"vi": "Một người chèo thuyền ở cửa sông Bạch Đằng (hư cấu)", "en": "A boatman at the mouth of the Bach Dang river (invented)"},
+   "to": {"vi": "Gửi mẹ ở quê", "en": "To my mother back home"},
+   "when": {"vi": "Cuối năm 938 (tưởng tượng)", "en": "Late 938 (imagined)"},
+   "body": {
+    "vi": "Mẹ kính mến, con còn sống và khỏe. Mấy ngày trước, quan trên bảo con chèo thuyền nhẹ ra giữa sông để nhử thuyền giặc đuổi theo. Lúc đó nước triều đang lên. Thuyền giặc to nặng lao theo con, vượt qua chỗ cọc gỗ giấu dưới nước. Khi triều rút, cọc nhọn lộ ra, thuyền giặc mắc kẹt và vỡ. Con chỉ là người chèo thuyền, nhưng con thấy mình đã giúp quê hương. Mẹ đừng lo. Con sẽ về khi xong việc.",
+    "en": "Dear mother, I am alive and well. A few days ago my officer told me to row a light boat out to the middle of the river to lure the enemy ships after us. The tide was rising. The big, heavy enemy ships chased me over the place where wooden stakes were hidden under the water. When the tide fell, the sharp stakes showed, and the ships were stuck and broke up. I am only a boatman, but I feel I helped our homeland. Do not worry. I will come home when the work is done."
+   },
+   "facts": [
+    {"label": "true", "vi": "Năm 938, Ngô Quyền đánh bại quân Nam Hán trên sông Bạch Đằng, lợi dụng thủy triều lên xuống.", "en": "In 938 Ngo Quyen beat the Southern Han fleet on the Bach Dang river, using the rise and fall of the tide.", "src": "Đại Việt sử ký toàn thư; Wikipedia: Battle of Bach Dang (938)"},
+    {"label": "disputed", "vi": "Sử sách chép Ngô Quyền cắm cọc nhọn bịt sắt dưới sông; nhưng bãi cọc năm 938 chưa được khảo cổ xác nhận chắc chắn (bãi cọc đã khai quật là của năm 1288).", "en": "The chronicles say Ngo Quyen planted iron-tipped stakes in the river; but a 938 stake field is not firmly confirmed by archaeology (the excavated stakes belong to 1288).", "src": "Đại Việt sử ký toàn thư; Wikipedia: Battle of Bach Dang (938)"},
+    {"label": "true", "vi": "Hoàng tử Nam Hán Lưu Hoằng Tháo chết trong trận; năm 939 Ngô Quyền xưng vương, đóng đô ở Cổ Loa.", "en": "The Southern Han prince Liu Hongcao died in the battle; in 939 Ngo Quyen proclaimed himself king, with his capital at Co Loa.", "src": "Đại Việt sử ký toàn thư; Wikipedia: Ngo Quyen"}
+   ],
+   "q": {"vi": "Chiếc thuyền nhẹ có vai trò gì trong kế hoạch của Ngô Quyền?", "en": "What was the light boat's job in Ngo Quyen's plan?"},
+   "a": {"vi": "Nhử thuyền giặc đuổi theo lúc triều lên, để chúng đi qua bãi cọc; khi triều rút thì thuyền giặc mắc cọc.", "en": "To lure the enemy ships to chase it at high tide, over the stakes; when the tide fell the enemy ships were caught."}
+  },
+  {
+   "id": "l14_thanglong", "ep": "ep14_lythaito1010",
+   "writer": {"vi": "Một người hầu trong cung ở Hoa Lư (hư cấu)", "en": "A palace servant at Hoa Lu (invented)"},
+   "to": {"vi": "Gửi chị gái ở Cổ Pháp", "en": "To my sister at Co Phap"},
+   "when": {"vi": "Mùa thu năm 1010 (tưởng tượng)", "en": "Autumn 1010 (imagined)"},
+   "body": {
+    "vi": "Chị thân mến, cả triều đình đang chuyển đi! Hôm trước quan đọc Chiếu dời đô cho chúng em nghe. Chiếu nói Hoa Lư chật hẹp, còn vùng Đại La thì ở giữa, rộng, bằng phẳng, cao ráo và không bị ngập lụt. Nhà vua mới là Lý Công Uẩn, người cùng quê với chị đó. Người ta đồn có rồng vàng bay lên ở Đại La, nhưng em không biết thật hay chỉ là chuyện kể. Nơi ấy sắp có tên mới là Thăng Long. Em sẽ viết thư kể thêm cho chị.",
+    "en": "Dear sister, the whole court is on the move! The other day an official read us the Edict on Moving the Capital. It says Hoa Lu is cramped, while the Dai La area is central, wide, flat, high and dry, and free of floods. The new king is Ly Cong Uan, from your own home district. People say a golden dragon rose over Dai La, but I do not know if that is true or just a tale. The place will soon be called Thang Long. I will write more soon."
+   },
+   "facts": [
+    {"label": "true", "vi": "Lý Công Uẩn lên ngôi cuối năm 1009; mùa thu 1010 triều đình dời đô từ Hoa Lư ra Đại La và đổi tên là Thăng Long (nay là Hà Nội).", "en": "Ly Cong Uan took the throne in late 1009; in 1010 the court moved from Hoa Lu to Dai La, renamed Thang Long (today's Ha Noi).", "src": "Đại Việt sử ký toàn thư; Wikipedia: Ly Thai To"},
+    {"label": "true", "vi": "Chiếu dời đô nói Hoa Lư chật hẹp; Đại La ở giữa trời đất, rộng, bằng phẳng, cao ráo, tránh lụt.", "en": "The edict calls Hoa Lu cramped; Dai La is central, wide, flat, high and dry, away from floods.", "src": "Chiếu dời đô (qua Đại Việt sử ký toàn thư)"},
+    {"label": "disputed", "vi": "Chuyện rồng vàng bay lên ở Đại La là truyền thuyết, chính sử cũng chép nhưng không phải bằng chứng.", "en": "The golden dragon at Dai La is a legend; the chronicles record it but it is not evidence.", "src": "Đại Việt sử ký toàn thư"}
+   ],
+   "q": {"vi": "Chiếu dời đô nêu những lý do nào để chọn Đại La?", "en": "What reasons does the edict give for choosing Dai La?"},
+   "a": {"vi": "Ở vị trí trung tâm, đất rộng, bằng phẳng, cao ráo, không bị ngập lụt.", "en": "A central position, wide, flat, high and dry land with no flooding."}
+  },
+  {
+   "id": "l15_nhunguyet", "ep": "ep15_lythuongkiet1077",
+   "writer": {"vi": "Một lính giữ phòng tuyến sông Như Nguyệt (hư cấu)", "en": "A soldier on the Nhu Nguyet river line (invented)"},
+   "to": {"vi": "Gửi vợ ở làng", "en": "To my wife in the village"},
+   "when": {"vi": "Đầu năm 1077 (tưởng tượng)", "en": "Early 1077 (imagined)"},
+   "body": {
+    "vi": "Vợ yêu, anh đang đóng quân bên bờ nam sông Như Nguyệt. Bọn anh đắp luỹ đất và dựng hàng rào tre dọc bờ sông. Quân Tống đóng bên bờ bắc, nhìn sang thấy cả lửa trại. Đêm kia có tiếng ngâm thơ vang lên từ ngôi đền trên bờ sông: núi sông nước Nam là của vua Nam, đã ghi ở sách trời. Cả doanh trại đều nghe. Anh thấy ấm lòng hẳn. Em giữ gìn con và nhà cửa. Anh sẽ về khi giặc rút.",
+    "en": "Dear wife, I am camped on the south bank of the Nhu Nguyet river. We have built an earth rampart and a bamboo fence along the bank. The Song army is camped on the north bank, and we can see their campfires. The other night a voice chanted a poem from the temple on the riverbank: the mountains and rivers of the south belong to the southern emperor, written in the book of heaven. The whole camp heard it. My heart felt warm. Look after our child and our home. I will return when the enemy withdraws."
+   },
+   "facts": [
+    {"label": "true", "vi": "Quân Lý đắp luỹ đất và hàng rào tre ở bờ nam sông Như Nguyệt (một đoạn sông Cầu, Bắc Ninh) chặn quân Tống ở bờ bắc.", "en": "The Ly army built an earth rampart and bamboo fence on the south bank of the Nhu Nguyet (part of the Cau river, Bac Ninh) to stop the Song on the north bank.", "src": "Lịch sử 7; Wikipedia: Song-Dai Viet war (1075-77)"},
+    {"label": "disputed", "vi": "Bài thơ Nam quốc sơn hà: sách cũ chép là thần ngâm trong đền; ai là tác giả thì chưa chắc chắn, các sử gia vẫn bàn luận.", "en": "The poem Nam quoc son ha: old books say a spirit chanted it in a temple; who wrote it is not certain and historians still debate.", "src": "Việt điện u linh (1329); Đại Việt sử ký toàn thư; Wikipedia: Nam quoc son ha"},
+    {"label": "true", "vi": "Trước đó Lý Thường Kiệt chủ động đánh sang Ung Châu (1075–1076) rồi rút về, theo ý \"tiến đánh trước để chặn mũi nhọn của giặc\".", "en": "Earlier Ly Thuong Kiet struck first at Ung Chau (1075-1076) and then withdrew, following the idea of attacking first to blunt the enemy's edge.", "src": "Lịch sử 7; Wikipedia: Ly Thuong Kiet"}
+   ],
+   "q": {"vi": "Vì sao có người nói bài thơ Nam quốc sơn hà chỉ là truyền thuyết về tác giả?", "en": "Why do some say the authorship of Nam quoc son ha is only a legend?"},
+   "a": {"vi": "Vì sách xưa chép là thần ngâm trong đền, và không có bằng chứng chắc chắn ai viết ra.", "en": "Because old books say a spirit chanted it in a temple, and there is no firm proof of who wrote it."}
+  },
+  {
+   "id": "l16_satthat", "ep": "ep16_diephong_mongnguyen",
+   "writer": {"vi": "Một lính nhà Trần (hư cấu)", "en": "A Tran-era soldier (invented)"},
+   "to": {"vi": "Gửi cha mẹ ở quê", "en": "To my parents back home"},
+   "when": {"vi": "Mùa hè năm 1285 (tưởng tượng)", "en": "Summer 1285 (imagined)"},
+   "body": {
+    "vi": "Cha mẹ kính mến, con vẫn bình an. Con nhớ lời các bô lão ở điện Diên Hồng: ai cũng nói \"đánh\". Trên cánh tay con, người ta thích hai chữ \"Sát Thát\", nghĩa là giết giặc Mông Cổ. Có hơi đau nhưng con tự hào. Tháng này bọn con đánh ở Chương Dương và Hàm Tử. Lương thực của giặc đã cạn, chúng phải rút về phía bắc. Cha mẹ giữ gìn sức khỏe, đừng lo cho con.",
+    "en": "Dear parents, I am safe. I remember what the village elders said at the Dien Hong hall: everyone said \"fight\". On my arm they tattooed two words, \"Sat That\", meaning \"kill the Mongol invaders\". It hurt a little, but I am proud. This month we fought at Chuong Duong and Ham Tu. The enemy is running short of food and has to pull back north. Look after your health and do not worry about me."
+   },
+   "facts": [
+    {"label": "true", "vi": "Hội nghị Diên Hồng: vua Trần hỏi các bô lão nên hòa hay đánh; theo Toàn thư, các bô lão đều nói \"đánh\" (năm 1284, một số sách ghi đầu 1285).", "en": "At the Dien Hong conference the Tran king asked the elders whether to make peace or fight; the Toan thu says the elders all said \"fight\" (1284, some books say early 1285).", "src": "Đại Việt sử ký toàn thư; Wikipedia: Mongol invasions of Vietnam"},
+    {"label": "true", "vi": "Tháng 5–6 năm 1285, quân Trần thắng ở Tây Kết, Hàm Tử, Chương Dương; quân Nguyên thiếu lương và phải rút.", "en": "In May-June 1285 the Tran won at Tay Ket, Ham Tu and Chuong Duong; the Yuan army ran short of supplies and retreated.", "src": "Đại Việt sử ký toàn thư; Wikipedia: Mongol invasions of Vietnam"},
+    {"label": "disputed", "vi": "Chuyện lính Trần thích chữ \"Sát Thát\" lên tay được nhiều sách phổ thông nhắc tới, nhưng trò chơi chưa tìm được nguồn gốc rõ ràng; em chỉ nên xem như chuyện kể.", "en": "Many popular books say Tran soldiers tattooed \"Sat That\" on their arms, but the game team has not found a clear original source; treat it as a story.", "src": "Trần Trọng Kim, Việt Nam sử lược (sách phổ thông); chưa xác minh được nguyên bản"}
+   ],
+   "q": {"vi": "Vì sao quân Nguyên phải rút lui năm 1285?", "en": "Why did the Yuan army have to retreat in 1285?"},
+   "a": {"vi": "Vì thiếu lương thực và bị quân Trần phản công thắng ở Tây Kết, Hàm Tử, Chương Dương.", "en": "Because they ran short of food and the Tran counter-attacked and won at Tay Ket, Ham Tu and Chuong Duong."}
+  },
+  {
+   "id": "l17_bachdang1288", "ep": "ep17_bachdang1288",
+   "writer": {"vi": "Một người dân vùng Quảng Yên cắm cọc cho quân (hư cấu)", "en": "A villager near Quang Yen who planted stakes for the army (invented)"},
+   "to": {"vi": "Gửi em gái", "en": "To my younger sister"},
+   "when": {"vi": "Tháng 4 năm 1288 (tưởng tượng)", "en": "April 1288 (imagined)"},
+   "body": {
+    "vi": "Em gái thân mến, mấy tuần qua anh vác gỗ lim và gỗ táu cắm xuống lòng sông Bạch Đằng, rồi phủ kín lại. Hôm nay mới biết để làm gì. Thủy triều lên, quân ta ra đánh rồi giả vờ chạy. Thuyền giặc đuổi theo. Khi nước rút, thuyền giặc đâm vào cọc, mắc kẹt, nhiều chiếc bị chặn lại. Người ta bảo tướng giặc Ô Mã Nhi đã bị bắt. Anh mệt lắm nhưng vui. Anh cũng nghe người già kể rằng sông này từng có trận thắng như thế từ rất lâu rồi.",
+    "en": "Dear sister, for weeks I have carried ironwood logs and planted them in the bed of the Bach Dang river, then covered them over. Today I learned why. The tide rose, our boats went out to fight and pretended to flee. The enemy ships chased them. When the water fell, the enemy ships hit the stakes and got stuck, and many were trapped. They say the enemy commander Omar has been captured. I am very tired but happy. The old people also say this river saw such a victory long ago."
+   },
+   "facts": [
+    {"label": "true", "vi": "Trận Bạch Đằng ngày 9/4/1288: quân Trần dùng bãi cọc và thủy triều đánh tan đoàn thuyền Nguyên; Ô Mã Nhi bị bắt, hơn 400 thuyền bị thu (các số liệu chênh nhau).", "en": "At Bach Dang on 9 April 1288 the Tran used a stake field and the tide to beat the Yuan fleet; Omar was captured and over 400 ships taken (figures differ).", "src": "Đại Việt sử ký toàn thư; Yuan Shi (Nguyên sử); Wikipedia: Battle of Bach Dang (1288)"},
+    {"label": "true", "vi": "Các bãi cọc năm 1288 đã được khai quật ở Yên Giang, Đồng Vạn Muối, Đồng Má Ngựa; cọc phần nhiều là gỗ lim, táu, dài khoảng 1,5–3 m.", "en": "Stake fields of 1288 have been excavated at Yen Giang, Dong Van Muoi and Dong Ma Ngua; the stakes are mostly ironwood, about 1.5-3 m long.", "src": "Bảo tàng Lịch sử Quốc gia; Wikipedia tiếng Việt: Khu di tích lịch sử Bạch Đằng"},
+    {"label": "true", "vi": "Cùng một sông, cùng một kế dùng thủy triều và cọc, cách nhau khoảng 350 năm (938 và 1288).", "en": "Same river, same trick of tide and stakes, about 350 years apart (938 and 1288).", "src": "Đại Việt sử ký toàn thư; Wikipedia: Battle of Bach Dang (1288)"}
+   ],
+   "q": {"vi": "Em có bằng chứng thật nào cho biết trận 1288 dùng cọc?", "en": "What real evidence shows the 1288 battle used stakes?"},
+   "a": {"vi": "Các bãi cọc gỗ đã được khai quật dưới lòng sông, cùng ghi chép trong sử cũ.", "en": "Wooden stake fields have been dug up from the river bed, plus the old chronicles."}
+  },
+  {
+   "id": "l17b_tay_do", "ep": "ep17b_nhaho1400",
+   "writer": {"vi": "Một thợ đá làm việc ở thành Tây Đô (hư cấu)", "en": "A stonemason working at the Tay Do citadel (invented)"},
+   "to": {"vi": "Gửi bạn cùng làng", "en": "To a friend from my village"},
+   "when": {"vi": "Năm 1397 (tưởng tượng)", "en": "1397 (imagined)"},
+   "body": {
+    "vi": "Bạn thân mến, tôi đang làm việc ở Thanh Hóa, nơi người ta xây một tòa thành mới cho vua. Đá ở đây là những tảng đá vôi rất lớn, mỗi tảng nặng lắm. Nhiều người phải cùng kéo từng tảng lên. Tôi mài đá đến đau tay, nhưng nghe nói thành sẽ vững bền hàng trăm năm. Ông Hồ Quý Ly muốn dời đô về đây. Cái tên cũ Thăng Long sẽ gọi là Đông Đô. Nếu bạn có dịp, hãy ghé xem tường thành lớn thế nào.",
+    "en": "Dear friend, I am working in Thanh Hoa, where they are building a new citadel for the king. The stone here is huge blocks of limestone, each one very heavy. Many men must haul each block into place. I smooth stone until my hands hurt, but they say the wall will last for hundreds of years. Ho Quy Ly wants to move the capital here. The old Thang Long will be called Dong Do. If you ever get the chance, come and see how big the walls are."
+   },
+   "facts": [
+    {"label": "true", "vi": "Thành nhà Hồ (Tây Đô) xây năm 1397 ở Vĩnh Lộc, Thanh Hóa, bằng những khối đá vôi lớn; mỗi cạnh dài khoảng 870–880 m.", "en": "The Ho Citadel (Tay Do) was built in 1397 at Vinh Loc, Thanh Hoa, from big limestone blocks; each side is about 870-880 m.", "src": "UNESCO: Citadel of the Ho Dynasty; Wikipedia: Citadel of the Ho Dynasty"},
+    {"label": "true", "vi": "Khi dời đô về Tây Đô, Thăng Long được gọi là Đông Đô.", "en": "When the capital moved to Tay Do, Thang Long was called Dong Do.", "src": "Wikipedia: Ho Quy Ly; Đại Việt sử ký toàn thư"},
+    {"label": "true", "vi": "UNESCO công nhận Thành nhà Hồ là Di sản thế giới ngày 27/6/2011.", "en": "UNESCO inscribed the Ho Citadel as a World Heritage Site on 27 June 2011.", "src": "UNESCO: Citadel of the Ho Dynasty (no. 1358)"}
+   ],
+   "q": {"vi": "Em thấy gì đặc biệt ở vật liệu xây Thành nhà Hồ?", "en": "What is special about the material of the Ho Citadel?"},
+   "a": {"vi": "Tường thành xây bằng những khối đá vôi rất lớn, xếp rất khít.", "en": "The walls are built of very large limestone blocks fitted closely together."}
+  },
+  {
+   "id": "l18_lamson", "ep": "ep18_lamson1418",
+   "writer": {"vi": "Một dân phu gánh lương cho nghĩa quân Lam Sơn (hư cấu)", "en": "A porter carrying supplies for the Lam Son rebels (invented)"},
+   "to": {"vi": "Gửi con trai nhỏ", "en": "To my young son"},
+   "when": {"vi": "Tháng 11 năm 1426 (tưởng tượng)", "en": "November 1426 (imagined)"},
+   "body": {
+    "vi": "Con trai yêu, cha vẫn đi theo đoàn gánh lương của nghĩa quân. Quân của Bình Định vương đã nổi dậy từ năm 1418, nay đã gần chín năm rồi. Nghe nói nghĩa quân vừa phục kích ở Tốt Động, Chúc Động và thắng lớn. Ông Nguyễn Trãi còn viết thư khuyên tướng giặc đầu hàng. Đường dài, gạo nặng, chân cha đau, nhưng cha tin ngày thắng giặc sẽ đến. Ở nhà con hãy nghe lời mẹ và chăm học nhé.",
+    "en": "Dear son, I am still with the supply train for the rebel army. The army of the Prince of Binh Dinh rose up in 1418, nearly nine years ago now. They say our troops have just ambushed the enemy at Tot Dong and Chuc Dong and won a great victory. Master Nguyen Trai has even written letters urging the enemy generals to surrender. The road is long, the rice is heavy and my feet ache, but I believe the day of victory will come. At home, obey your mother and study well."
+   },
+   "facts": [
+    {"label": "true", "vi": "Ngày 7/2/1418 Lê Lợi nổi dậy ở Lam Sơn và xưng Bình Định vương; lúc đó nước ta bị nhà Minh đô hộ.", "en": "On 7 Feb 1418 Le Loi rose up at Lam Son as Prince of Binh Dinh; the country was then ruled by the Ming.", "src": "Wikipedia: Lam Son uprising; Lịch sử 7"},
+    {"label": "true", "vi": "Đầu tháng 11/1426, nghĩa quân phục kích thắng ở Tốt Động – Chúc Động; tướng Minh Trần Hiệp bị giết.", "en": "In early Nov 1426 the rebels won an ambush at Tot Dong - Chuc Dong; the Ming general Chen Qia was killed.", "src": "Wikipedia: Lam Son uprising; Đại Việt sử ký toàn thư"},
+    {"label": "true", "vi": "Nguyễn Trãi là quân sư, viết thư cho tướng Minh và sau đó viết Bình Ngô đại cáo; chiến tranh kết thúc tháng 12/1427.", "en": "Nguyen Trai was the adviser who wrote letters to Ming commanders and later the Binh Ngo dai cao; the war ended in December 1427.", "src": "Wikipedia: Nguyen Trai; Wikipedia: Lam Son uprising"}
+   ],
+   "q": {"vi": "Nghĩa quân Lam Sơn mất khoảng bao nhiêu năm để chiến thắng?", "en": "About how many years did the Lam Son rebels need to win?"},
+   "a": {"vi": "Khoảng 10 năm, từ 1418 đến 1427.", "en": "About ten years, from 1418 to 1427."}
+  },
+  {
+   "id": "l19_hongduc", "ep": "ep19_lethanhtong",
+   "writer": {"vi": "Một thí sinh trẻ đi thi hội (hư cấu)", "en": "A young candidate going to the metropolitan exam (invented)"},
+   "to": {"vi": "Gửi thầy dạy học cũ", "en": "To my old teacher"},
+   "when": {"vi": "Năm 1484 (tưởng tượng)", "en": "1484 (imagined)"},
+   "body": {
+    "vi": "Kính thưa thầy, con đã đến kinh thành Thăng Long để thi. Cứ ba năm có kỳ thi: thi hương ở quê, thi hội, rồi thi đình trước nhà vua. Hôm nay con đến Văn Miếu. Người ta đang khắc tên các tiến sĩ lên bia đá đặt trên lưng rùa. Con mong một ngày tên mình cũng được khắc ở đó. Con nhớ lời thầy dạy: cứ chăm chỉ học, thành bại là chuyện sau. Kính chúc thầy mạnh khỏe.",
+    "en": "Respected teacher, I have come to the capital Thang Long to sit the exams. Every three years there are exams: the regional exam at home, then the metropolitan exam, then the palace exam before the king. Today I visited the Temple of Literature. They are carving the names of the doctors onto stone stelae set on stone turtles. I hope one day my name will be carved there too. I remember your advice: keep studying hard, and leave success or failure for later. I wish you good health."
+   },
+   "facts": [
+    {"label": "true", "vi": "Dưới thời Lê Thánh Tông có thi hương, thi hội, thi đình ba năm một lần; cả triều có khoảng 12 kỳ thi hội và hơn 500 tiến sĩ.", "en": "Under Le Thanh Tong the regional, metropolitan and palace exams were held every three years; about 12 metropolitan exams and over 500 doctors in his reign.", "src": "Wikipedia: Le Thanh Tong; Wikipedia tiếng Việt: Lê Thánh Tông"},
+    {"label": "true", "vi": "Từ năm 1484, bia tiến sĩ được dựng ở Văn Miếu, đặt trên lưng rùa đá; UNESCO ghi nhận là Di sản tư liệu thế giới năm 2011.", "en": "From 1484 doctoral stelae were set up at the Temple of Literature on stone turtles; UNESCO listed them as Memory of the World in 2011.", "src": "Wikipedia: Temple of Literature, Hanoi; UNESCO Memory of the World"},
+    {"label": "true", "vi": "Bộ luật Hồng Đức bảo vệ việc làm ruộng và cho con gái được thừa kế tài sản.", "en": "The Hong Duc Code protected farming and let daughters inherit property.", "src": "Wikipedia: Le Thanh Tong; Hồng Đức thiện chính thư / Quốc triều hình luật"}
+   ],
+   "q": {"vi": "Vì sao các bia tiến sĩ được xem là tài liệu lịch sử quý?", "en": "Why are the doctoral stelae precious historical records?"},
+   "a": {"vi": "Vì chúng ghi tên người đỗ đạt qua nhiều khoa thi và còn lại đến ngày nay.", "en": "They record the names of successful candidates over many exams and still survive today."}
+  },
+  {
+   "id": "l19c_namtien", "ep": "ep19c_namtien",
+   "writer": {"vi": "Một nông dân từ Quảng Nam vào khai hoang miền Nam (hư cấu)", "en": "A farmer from Quang Nam clearing land in the south (invented)"},
+   "to": {"vi": "Gửi anh em ở quê cũ", "en": "To my brothers back in the old home"},
+   "when": {"vi": "Khoảng cuối thế kỷ 17 (tưởng tượng)", "en": "About the late 17th century (imagined)"},
+   "body": {
+    "vi": "Anh em thân mến, nhà em đã vào Nam. Quê cũ đói kém và thuế nặng nên bọn em đi tìm đất mới. Ở đây đất rộng, rừng rậm, nhiều muỗi. Em và vợ khai hoang, đào kênh, trồng lúa. Hàng xóm có người Khmer, người Hoa và người Chăm. Mỗi người một tiếng nói, nhưng chúng em giúp nhau gặt lúa. Không ai ghi tên bọn em vào sách đâu. Mong anh em khỏe, và nếu có thể, hãy vào đây với bọn em.",
+    "en": "Dear brothers, my family has moved south. Back home there was hunger and heavy tax, so we went looking for new land. Here the land is wide, the forest is thick and the mosquitoes are many. My wife and I clear fields, dig canals and plant rice. Our neighbours include Khmer, Chinese and Cham people. Each speaks differently, but we help each other at harvest. No one will write our names in a book. I hope you are well, and if you can, come and join us."
+   },
+   "facts": [
+    {"label": "true", "vi": "Nhiều người Việt nghèo, đói hoặc tránh thuế và chiến tranh đã vào Nam khai hoang, đào kênh, trồng lúa; việc này kéo dài hàng trăm năm.", "en": "Many poor or hungry Viet people, or those avoiding tax and war, went south to clear land, dig canals and grow rice; this lasted hundreds of years.", "src": "Lịch sử 8 (sách giáo khoa); Wikipedia: Nam tien"},
+    {"label": "true", "vi": "Miền đất ấy là nơi người Chăm, người Khmer, người Hoa và nhiều dân tộc khác đã sống; đây là công sức của nhiều dân tộc.", "en": "That land was already home to Cham, Khmer, Chinese and other peoples; the opening of the land was the work of many peoples.", "src": "Wikipedia: Nam tien; Wikipedia: Champa; nghiên cứu về Nam Bộ"},
+    {"label": "disputed", "vi": "Từ \"Nam tiến\" được hiểu nhiều cách; nhiều nhà nghiên cứu thích nói \"mở đất\". Sử Việt, sử Chăm và sử Khmer nhìn giai đoạn này khác nhau.", "en": "The word \"Nam tien\" (march south) is used in different ways; many scholars prefer \"opening the land\". Vietnamese, Cham and Khmer histories see this period differently.", "src": "Nhiều nhà sử học; Wikipedia: Nam tien"}
+   ],
+   "q": {"vi": "Vì sao nhiều nhà nghiên cứu thích nói \"mở đất\" hơn \"Nam tiến\"?", "en": "Why do many researchers prefer \"opening the land\" to \"march south\"?"},
+   "a": {"vi": "Vì đó là công sức của nhiều dân tộc và dân thường, không chỉ là chuyện của quân đội hay một tộc người.", "en": "Because it was the work of many peoples and ordinary farmers, not just armies or one ethnic group."}
+  },
+  {
+   "id": "l20_taysonraygam", "ep": "ep20_taysonraygam",
+   "writer": {"vi": "Một người đánh trống trên thuyền quân Tây Sơn (hư cấu)", "en": "A drummer on a Tay Son war boat (invented)"},
+   "to": {"vi": "Gửi bạn ở Bình Định", "en": "To a friend in Binh Dinh"},
+   "when": {"vi": "Tháng 1 năm 1785 (tưởng tượng)", "en": "January 1785 (imagined)"},
+   "body": {
+    "vi": "Bạn thân mến, tôi đang ở miền sông nước Mỹ Tho. Ông Nguyễn Huệ ra lệnh cho tôi đánh trống khi có hiệu. Mấy hôm trước, quân ta chỉ đánh nhỏ, rồi cho người sang xin hòa để giặc Xiêm chủ quan. Rồi đêm ấy trống nổi lên, thuyền ta từ hai nhánh sông Rạch Gầm và Xoài Mút lao ra chặn đầu và đuôi đoàn thuyền giặc. Tôi đánh trống đến rát tay. Giặc gần như bị diệt sạch. Tôi mừng lắm.",
+    "en": "Dear friend, I am in the river country around My Tho. Commander Nguyen Hue told me to beat the drum when the signal came. For days we only made small raids, then sent men to ask for peace so the Siamese would grow careless. That night the drums sounded and our boats rushed out of two side channels, Rach Gam and Xoai Mut, blocking the front and back of the enemy fleet. I beat the drum until my hands burned. The enemy was almost wiped out. I am very glad."
+   },
+   "facts": [
+    {"label": "true", "vi": "Năm 1784 Nguyễn Ánh cầu viện Xiêm; tháng 1/1785 Nguyễn Huệ phục kích đánh tan quân Xiêm ở khúc sông Rạch Gầm – Xoài Mút.", "en": "In 1784 Nguyen Anh asked Siam for help; in January 1785 Nguyen Hue ambushed and crushed the Siamese on the Rach Gam - Xoai Mut stretch of river.", "src": "Wikipedia: Battle of Rach Gam-Xoai Mut; giaoduc.net.vn"},
+    {"label": "true", "vi": "Hai cánh thủy quân nấp trong hai nhánh sông chặn đầu và đuôi; pháo và quân bộ ở hai bờ.", "en": "Two naval units hid in two side channels to block the head and tail, with cannon and infantry on the banks.", "src": "giaoduc.net.vn; Wikipedia: Battle of Rach Gam-Xoai Mut"},
+    {"label": "disputed", "vi": "Ngày đúng của trận (18–20/1/1785) và số quân hai bên được các sách chép khác nhau.", "en": "The exact date (18-20 Jan 1785) and troop numbers differ between sources.", "src": "giaoduc.net.vn; Wikipedia: Battle of Rach Gam-Xoai Mut"}
+   ],
+   "q": {"vi": "Vì sao Nguyễn Huệ chọn đánh ở khúc sông Rạch Gầm – Xoài Mút?", "en": "Why did Nguyen Hue choose the Rach Gam - Xoai Mut stretch of river?"},
+   "a": {"vi": "Vì chỗ sông hẹp, có nhánh để giấu quân, nên chặn được đầu và đuôi đoàn thuyền địch.", "en": "The river was narrow with side channels to hide in, so he could block both ends of the enemy fleet."}
+  },
+  {
+   "id": "l21_quangtrung", "ep": "ep21_quangtrung1789",
+   "writer": {"vi": "Một lính bộ binh của Quang Trung (hư cấu)", "en": "A foot soldier of Quang Trung (invented)"},
+   "to": {"vi": "Gửi chị ở Phú Xuân", "en": "To my sister in Phu Xuan"},
+   "when": {"vi": "Mùng 6 Tết năm 1789 (tưởng tượng)", "en": "Sixth day of Tet, 1789 (imagined)"},
+   "body": {
+    "vi": "Chị thân mến, em vẫn sống. Từ khi hoàng đế Quang Trung lên ngôi ở Phú Xuân cuối năm ngoái, bọn em hành quân rất nhanh ra Bắc. Đêm ba mươi Tết, quân ta rời Tam Điệp. Mùng năm Tết, bọn em phá đồn Ngọc Hồi, voi chiến xông lên đi đầu. Quân Thanh bỏ chạy tán loạn. Em không được ăn Tết ở nhà, nhưng em được ăn Tết trên đất kinh thành. Chị nhớ thắp hương cho cha. Em sẽ viết thư lần sau.",
+    "en": "Dear sister, I am alive. Ever since Emperor Quang Trung took the throne at Phu Xuan late last year, we have marched north very fast. On the last night of the old year we left Tam Diep. On the fifth day of Tet we broke the Ngoc Hoi fort, with war elephants charging in front. The Qing army fled in confusion. I could not have Tet at home, but I had it on the soil of the capital. Remember to light incense for father. I will write next time."
+   },
+   "facts": [
+    {"label": "true", "vi": "Quang Trung lên ngôi ở Phú Xuân khoảng 22/12/1788 rồi kéo quân ra Bắc; đến Tam Điệp giữa tháng 1/1789.", "en": "Quang Trung was proclaimed at Phu Xuan around 22 Dec 1788 and marched north; he reached Tam Diep in mid-January 1789.", "src": "Wikipedia: Quang Trung; Wikipedia tiếng Việt: Quang Trung"},
+    {"label": "true", "vi": "Mùng 5 Tết (30/1/1789) quân Tây Sơn phá đồn Ngọc Hồi và đánh tan quân Thanh ở Đống Đa; có dùng voi chiến.", "en": "On the fifth day of Tet (30 Jan 1789) the Tay Son broke Ngoc Hoi fort and crushed the Qing at Dong Da, using war elephants.", "src": "Wikipedia: Battle of Ngoc Hoi-Dong Da; Đại Nam chính biên liệt truyện"},
+    {"label": "disputed", "vi": "Số quân Thanh được ghi từ vài vạn đến vài chục vạn tùy sách, nên em đừng tin vào một con số.", "en": "The size of the Qing army is given as tens of thousands up to hundreds of thousands, so do not trust any single figure.", "src": "Wikipedia: Battle of Ngoc Hoi-Dong Da"}
+   ],
+   "q": {"vi": "Vì sao cuộc hành quân của Quang Trung được gọi là \"thần tốc\"?", "en": "Why is Quang Trung's march called \"lightning fast\"?"},
+   "a": {"vi": "Vì quân đi từ Phú Xuân ra Thăng Long chỉ trong khoảng 40 ngày, kể cả thời gian nghỉ tuyển quân ở Nghệ An.", "en": "The army went from Phu Xuan to Thang Long in about 40 days, including a rest to recruit in Nghe An."}
+  },
+  {
+   "id": "l21b_hue", "ep": "ep21b_nhanguyen1802",
+   "writer": {"vi": "Một thư lại trẻ ở triều đình Huế (hư cấu)", "en": "A young clerk at the court in Hue (invented)"},
+   "to": {"vi": "Gửi anh trai ở Nghệ An", "en": "To my elder brother in Nghe An"},
+   "when": {"vi": "Năm 1838 (tưởng tượng)", "en": "1838 (imagined)"},
+   "body": {
+    "vi": "Anh trai kính mến, em đang làm thư lại ở Huế, chép công văn bằng chữ Hán cả ngày. Tòa kinh thành bên sông Hương đã được xây từ nhiều năm rồi. Năm nay nhà vua Minh Mạng đổi tên nước thành Đại Nam. Mấy năm trước, cả nước được chia lại thành khoảng ba mươi tỉnh, và chữ \"tỉnh\" từ đó mà ra. Việc nhiều, tay em mỏi, nhưng em được thấy nhiều công văn từ khắp nơi gửi về. Em gửi anh ít chè Huế.",
+    "en": "Dear elder brother, I work as a clerk in Hue, copying official papers in Chinese characters all day. The citadel by the Perfume River has been under construction for many years. This year the king, Minh Mang, changed the country's name to Dai Nam. A few years ago the whole land was redivided into about thirty provinces, and the word \"tinh\" for province comes from that. The work is heavy and my hand is tired, but I see reports sent from all over the country. I am sending you some Hue tea."
+   },
+   "facts": [
+    {"label": "true", "vi": "Từ năm 1805 triều Nguyễn xây kinh thành Huế bên sông Hương; xây dựng kéo dài nhiều năm.", "en": "From 1805 the Nguyen court built the Hue citadel beside the Perfume River; building took many years.", "src": "Đại Nam thực lục; Wikipedia: Imperial City, Hue"},
+    {"label": "true", "vi": "Năm 1831–1832 vua Minh Mạng chia cả nước thành khoảng 30 tỉnh; chữ \"tỉnh\" còn dùng đến nay.", "en": "In 1831-1832 King Minh Mang divided the country into about 30 provinces; the word \"tinh\" is still used today.", "src": "Wikipedia: Minh Mang; Lịch sử 8"},
+    {"label": "disputed", "vi": "Quốc hiệu Đại Nam: sách Việt thường ghi năm 1838, một số sách ghi đầu năm 1839.", "en": "The name Dai Nam: Vietnamese books usually say 1838, some say early 1839.", "src": "Wikipedia: Minh Mang; Đại Nam thực lục"}
+   ],
+   "q": {"vi": "Triều Nguyễn bắt đầu xây kinh thành Huế từ năm nào?", "en": "In what year did the Nguyen court start building the Hue citadel?"},
+   "a": {"vi": "Từ năm 1805, và việc xây kéo dài nhiều năm.", "en": "From 1805, and the building took many years."}
+  },
+  {
+   "id": "l22_danang1858", "ep": "ep22_phapxamluoc1858",
+   "writer": {"vi": "Một nông dân ở Đà Nẵng đi phụ quân (hư cấu)", "en": "A farmer near Da Nang helping the troops (invented)"},
+   "to": {"vi": "Gửi chú ở Quảng Nam", "en": "To my uncle in Quang Nam"},
+   "when": {"vi": "Cuối năm 1858 (tưởng tượng)", "en": "Late 1858 (imagined)"},
+   "body": {
+    "vi": "Chú kính mến, tàu chiến của người Pháp và Tây Ban Nha đã đến cửa biển Đà Nẵng hôm đầu tháng chín. Họ bắn đại bác vào đồn. Quan Nguyễn Tri Phương lo việc đắp lũy chống giữ, bọn cháu ở làng đi gánh đất, đưa nước cho lính. Họ chưa đi sâu được vào đất liền. Cháu nghe nói họ sẽ chuyển vào Nam. Bọn cháu rất lo nhưng không sợ. Chú giữ gìn nhà cửa.",
+    "en": "Dear uncle, French and Spanish warships came to Da Nang harbour at the start of September. They fired cannon at the forts. Commander Nguyen Tri Phuong organised the earth ramparts, and we villagers carried soil and water for the soldiers. They have not managed to push far inland. I hear they will move south. We are very worried but not afraid. Look after your house."
+   },
+   "facts": [
+    {"label": "true", "vi": "Ngày 1/9/1858 liên quân Pháp – Tây Ban Nha tấn công Đà Nẵng; Nguyễn Tri Phương chỉ huy chống giữ.", "en": "On 1 Sept 1858 a French-Spanish force attacked Da Nang; Nguyen Tri Phuong led the defence.", "src": "Wikipedia: Siege of Tourane; Lịch sử 8"},
+    {"label": "true", "vi": "Sau khoảng 5 tháng, quân Pháp chỉ giữ được bán đảo Sơn Trà rồi chuyển vào Gia Định (Sài Gòn) đầu năm 1859.", "en": "After about five months the French held only the Son Tra peninsula, then moved to Gia Dinh (Saigon) in early 1859.", "src": "Wikipedia: Siege of Tourane; Lịch sử 8"},
+    {"label": "true", "vi": "Pháp từng đưa tàu chiến đến Đà Nẵng từ năm 1847, mười một năm trước.", "en": "French warships had already come to Da Nang in 1847, eleven years earlier.", "src": "Đại Nam thực lục; Wikipedia: Siege of Tourane"}
+   ],
+   "q": {"vi": "Sau Đà Nẵng, quân Pháp chuyển đi đâu?", "en": "After Da Nang, where did the French go?"},
+   "a": {"vi": "Vào Gia Định (Sài Gòn) ở miền Nam đầu năm 1859.", "en": "South to Gia Dinh (Saigon) in early 1859."}
+  },
+  {
+   "id": "l23_dongkinh", "ep": "ep23_yeunuoc_dautranh",
+   "writer": {"vi": "Một học viên lớp học ở Hà Nội (hư cấu)", "en": "A pupil in a Hanoi school (invented)"},
+   "to": {"vi": "Gửi cha ở quê", "en": "To my father in the countryside"},
+   "when": {"vi": "Năm 1907 (tưởng tượng)", "en": "1907 (imagined)"},
+   "body": {
+    "vi": "Cha kính mến, con đã vào học ở trường Đông Kinh Nghĩa Thục ở Hà Nội. Các thầy dạy cả chữ quốc ngữ, địa lý và lịch sử nước nhà. Học không mất tiền. Các thầy hay nói phải mở mang dân trí, nâng cao dân khí, lo đời sống cho dân. Có lúc con nghe nói người Pháp không ưa trường này. Cha đừng lo, con sẽ học chăm. Con gửi cha chữ quốc ngữ con tập viết.",
+    "en": "Dear father, I have joined the Dong Kinh Nghia Thuc school in Hanoi. The teachers teach quoc ngu script, geography and our country's history. It costs nothing to study. The teachers often say we must widen people's knowledge, raise their spirit and care for their livelihood. Sometimes I hear that the French do not like this school. Do not worry, I will study hard. I am sending you my quoc ngu writing practice."
+   },
+   "facts": [
+    {"label": "true", "vi": "Đông Kinh Nghĩa Thục mở ở Hà Nội năm 1907, dạy chữ quốc ngữ miễn phí; Lương Văn Can là hiệu trưởng.", "en": "The Tonkin Free School (Dong Kinh Nghia Thuc) opened in Hanoi in 1907, teaching quoc ngu for free; Luong Van Can was its principal.", "src": "Wikipedia: Tonkin Free School; Nhân Dân: Hỏi các nhà sử học"},
+    {"label": "true", "vi": "Khẩu hiệu Duy Tân của Phan Châu Trinh: \"Khai dân trí, chấn dân khí, hậu dân sinh\"; ông cũng tham gia Đông Kinh Nghĩa Thục.", "en": "Phan Chau Trinh's Duy Tan slogan: \"Raise knowledge, lift spirit, improve livelihood\"; he also took part in the school.", "src": "Wikipedia: Phan Chau Trinh; Lịch sử 8"},
+    {"label": "disputed", "vi": "Pháp đóng cửa trường vào cuối năm 1907 hoặc 1908 tùy nguồn; tháng đóng cửa chưa thống nhất.", "en": "The French closed the school in late 1907 or 1908 depending on the source; the month is not agreed.", "src": "VietnamPlus; Tuổi Trẻ; Wikipedia: Luong Van Can"}
+   ],
+   "q": {"vi": "Vì sao chữ quốc ngữ lại hợp với phong trào Duy Tân?", "en": "Why did the quoc ngu script suit the reform movement?"},
+   "a": {"vi": "Vì chữ quốc ngữ dễ học hơn chữ Hán, giúp nhiều người biết chữ nhanh hơn.", "en": "It is easier to learn than Chinese characters, so more people could learn to read quickly."}
+  },
+  {
+   "id": "l23a_yenthe", "ep": "ep23a_yenthe",
+   "writer": {"vi": "Một nông dân ở vùng Yên Thế (hư cấu)", "en": "A farmer in the Yen The area (invented)"},
+   "to": {"vi": "Gửi người anh họ ở Hà Nội", "en": "To my cousin in Hanoi"},
+   "when": {"vi": "Khoảng năm 1900 (tưởng tượng)", "en": "About 1900 (imagined)"},
+   "body": {
+    "vi": "Anh họ thân mến, em vẫn sống ở trung du Bắc Giang, chỗ nhiều đồi rừng. Mấy năm nay đang có hòa hoãn, nên em có thể cày cấy trong đồn điền của ông Đề Thám ở Phồn Xương. Dân quanh đây vừa làm ruộng vừa giữ căn cứ. Nghĩa quân đắp công sự, đào hào trên đồi. Em không dám nói nhiều trong thư. Tình hình có thể đổi bất cứ lúc nào, nên anh đừng gửi thư cho em nữa. Chúc anh bình an.",
+    "en": "Dear cousin, I still live in the midland hills of Bac Giang, where there are many wooded slopes. For some years there has been a truce, so I can farm in Commander De Tham's plantation at Phon Xuong. People here farm and also guard the base. The fighters build earthworks and dig trenches on the hills. I dare not say much in a letter. Things may change at any moment, so please do not write to me. I wish you peace."
+   },
+   "facts": [
+    {"label": "true", "vi": "Khởi nghĩa Yên Thế thường được tính từ khoảng 1884 đến 1913; Phồn Xương là căn cứ lớn của Đề Thám.", "en": "The Yen The uprising is usually dated about 1884 to 1913; Phon Xuong was De Tham's main base.", "src": "Wikipedia: Yen The uprising; Lịch sử 8"},
+    {"label": "true", "vi": "Có hai thời kỳ giảng hòa với Pháp (1894–1895 và từ tháng 12/1897 đến đầu 1909); chi tiết các điều khoản chép khác nhau.", "en": "There were two truces with the French (1894-1895 and Dec 1897 to early 1909); the terms are recorded differently.", "src": "Wikipedia: Yen The uprising; Lịch sử 8"},
+    {"label": "true", "vi": "Ngày 10/2/1913 Đề Thám bị thuộc hạ do Pháp sắp đặt giết hại và cuộc khởi nghĩa chấm dứt.", "en": "On 10 Feb 1913 De Tham was killed by men planted by the French and the uprising ended.", "src": "Wikipedia: Hoang Hoa Tham; Lịch sử 8"}
+   ],
+   "q": {"vi": "Nghĩa quân Yên Thế dựa vào đâu để cầm cự được khoảng 30 năm?", "en": "What helped the Yen The fighters hold out for about 30 years?"},
+   "a": {"vi": "Vào đồi rừng, công sự, hào và cách đánh bất ngờ rồi rút.", "en": "Hills and forest, earthworks, trenches and surprise attacks followed by withdrawal."}
+  },
+  {
+   "id": "l23b_1930", "ep": "ep23b_1930",
+   "writer": {"vi": "Một giáo viên trẻ ở thị xã Yên Bái (hư cấu)", "en": "A young teacher in Yen Bai town (invented)"},
+   "to": {"vi": "Gửi mẹ ở Hà Nội", "en": "To my mother in Hanoi"},
+   "when": {"vi": "Giữa tháng 2 năm 1930 (tưởng tượng)", "en": "Mid-February 1930 (imagined)"},
+   "body": {
+    "vi": "Mẹ kính mến, con vẫn khỏe nhưng đêm qua thị xã rất sợ. Nửa đêm có tiếng súng nổ ở trại lính. Sáng ra, hàng xóm nói một số lính người Việt trong quân đội Pháp đã nổi dậy cùng những người của Việt Nam Quốc dân Đảng. Mẹ đừng lên đây. Mọi người đóng cửa ở trong nhà. Con không biết rồi mọi chuyện sẽ ra sao. Thời thế đang đổi, mẹ ạ.",
+    "en": "Dear mother, I am well but last night the town was frightening. At midnight there was gunfire at the barracks. In the morning the neighbours said some Vietnamese soldiers in the French army had risen up together with members of the Viet Nam Quoc Dan Dang party. Please do not come up here. Everyone is staying indoors. I do not know how this will end. Times are changing, mother."
+   },
+   "facts": [
+    {"label": "true", "vi": "Đêm 9 rạng 10/2/1930, lính người Việt trong quân đội Pháp cùng đảng viên Việt Nam Quốc dân Đảng nổi dậy ở Yên Bái; cuộc nổi dậy thất bại.", "en": "On the night of 9-10 Feb 1930 Vietnamese soldiers of the French army and Viet Nam Quoc Dan Dang members rose up at Yen Bai; the uprising failed.", "src": "Wikipedia: Yen Bai mutiny; Wikipedia tiếng Việt: Nguyễn Thái Học"},
+    {"label": "true", "vi": "Nguyễn Thái Học và 12 đồng chí bị xử tử ở Yên Bái ngày 17/6/1930.", "en": "Nguyen Thai Hoc and 12 comrades were executed at Yen Bai on 17 June 1930.", "src": "Wikipedia: Nguyen Thai Hoc; Wikipedia: Yen Bai mutiny"},
+    {"label": "true", "vi": "Cùng năm đó, đầu năm 1930, hội nghị hợp nhất các tổ chức cộng sản họp ở Hương Cảng (Hồng Kông), do Nguyễn Ái Quốc chủ trì; tháng 10/1930 đảng đổi tên thành Đảng Cộng sản Đông Dương, Trần Phú là Tổng Bí thư đầu tiên.", "en": "In the same year, early 1930, a conference to unite the communist groups met in Hong Kong, chaired by Nguyen Ai Quoc; in October 1930 the party was renamed the Indochinese Communist Party, with Tran Phu as first General Secretary.", "src": "Nhân Dân (special.nhandan.vn); Wikipedia: Indochinese Communist Party"}
+   ],
+   "q": {"vi": "Ai đã nổi dậy ở Yên Bái đêm 9 rạng 10/2/1930?", "en": "Who rose up at Yen Bai on the night of 9-10 Feb 1930?"},
+   "a": {"vi": "Lính người Việt trong quân đội Pháp cùng đảng viên Việt Nam Quốc dân Đảng.", "en": "Vietnamese soldiers in the French army together with members of the Viet Nam Quoc Dan Dang."}
+  },
+  {
+   "id": "l24_thang8", "ep": "ep24_cachmang1945",
+   "writer": {"vi": "Một cậu bé đi cùng cha đến Quảng trường Ba Đình (hư cấu)", "en": "A boy who went with his father to Ba Dinh Square (invented)"},
+   "to": {"vi": "Gửi bà ở quê", "en": "To my grandmother in the countryside"},
+   "when": {"vi": "Ngày 2 tháng 9 năm 1945 (tưởng tượng)", "en": "2 September 1945 (imagined)"},
+   "body": {
+    "vi": "Bà kính mến, hôm nay cháu đi với cha đến Quảng trường Ba Đình. Người đông lắm, nhiều lá cờ đỏ sao vàng. Hai giờ chiều, Bác Hồ đọc Tuyên ngôn Độc lập. Cháu nhớ câu đầu: tất cả mọi người đều sinh ra có quyền bình đẳng. Rồi người ta kéo cờ và hát Tiến quân ca. Ai cũng xúc động. Cha nói đây là ngày nước mình tuyên bố độc lập. Cháu sẽ nhớ mãi. Bà giữ sức khỏe nhé.",
+    "en": "Dear grandmother, today I went with father to Ba Dinh Square. There were huge crowds and many red flags with a yellow star. At two o'clock in the afternoon, Uncle Ho read the Declaration of Independence. I remember the first line: all people are born with equal rights. Then the flag was raised and the song Tien quan ca was sung. Everyone was moved. Father said this is the day our country declared its independence. I will remember it forever. Take care of your health."
+   },
+   "facts": [
+    {"label": "true", "vi": "Ngày 2/9/1945, lúc 14 giờ, tại Quảng trường Ba Đình (Hà Nội) Hồ Chí Minh đọc Tuyên ngôn Độc lập, lập nước Việt Nam Dân chủ Cộng hòa.", "en": "On 2 Sept 1945 at 14:00 in Ba Dinh Square (Ha Noi) Ho Chi Minh read the Declaration of Independence, founding the Democratic Republic of Viet Nam.", "src": "Nhân Dân: Tuyên ngôn Độc lập; Wikipedia: National Day (Vietnam)"},
+    {"label": "true", "vi": "Tổng khởi nghĩa tháng Tám: Hà Nội 19/8, Huế 23/8, Sài Gòn 25/8; Bảo Đại thoái vị ngày 30/8 ở Ngọ Môn, Huế.", "en": "The August uprising: Hanoi on 19 Aug, Hue on 23 Aug, Saigon on 25 Aug; Bao Dai abdicated on 30 Aug at Ngo Mon, Hue.", "src": "chinhphu.vn; Nhân Dân: Nhật ký Cách mạng Tháng Tám"},
+    {"label": "disputed", "vi": "Số người dự lễ ở Ba Đình được ghi từ \"hàng nghìn\" đến \"hàng chục vạn\"; em không nên tin một con số.", "en": "The crowd at Ba Dinh is given from \"thousands\" to \"hundreds of thousands\"; do not trust one figure.", "src": "Nhiều nguồn báo chí và sách sử"}
+   ],
+   "q": {"vi": "Ngày 2/9 ngày nay được gọi là ngày gì?", "en": "What is 2 September called today?"},
+   "a": {"vi": "Quốc khánh nước Việt Nam.", "en": "Viet Nam's National Day."}
+  },
+  {
+   "id": "l24b_tancu", "ep": "ep24b_khangchien1946",
+   "writer": {"vi": "Một cô giáo dạy bình dân học vụ rời Hà Nội (hư cấu)", "en": "A teacher of the adult literacy classes leaving Hanoi (invented)"},
+   "to": {"vi": "Gửi em gái ở Hải Dương", "en": "To my younger sister in Hai Duong"},
+   "when": {"vi": "Ngày 21 tháng 12 năm 1946 (tưởng tượng)", "en": "21 December 1946 (imagined)"},
+   "body": {
+    "vi": "Em gái thân mến, chị đã rời Hà Nội cùng nhiều người tản cư. Tối hôm kia, khoảng tám giờ, súng nổ khắp nơi. Sáng hôm qua trên đài, chị nghe lời kêu gọi của Bác Hồ: ai có súng dùng súng, ai có gươm dùng gươm, không có thì dùng cuốc, thuổng, gậy gộc. Chị từng dạy các lớp xóa mù chữ, nay phải đóng lớp. Chị đang ở nhờ một làng ngoại thành. Chị sẽ tiếp tục dạy chữ, ở nơi nào có thể.",
+    "en": "Dear sister, I have left Hanoi with many others who are leaving the city. The night before last, about eight o'clock, guns sounded everywhere. Yesterday morning on the radio I heard Uncle Ho's call: whoever has a gun should use a gun, whoever has a sword should use a sword, and if you have none, use a hoe, a spade or a stick. I used to teach the classes against illiteracy, and now I must close them. I am staying in a village outside the city. I will keep teaching letters wherever I can."
+   },
+   "facts": [
+    {"label": "true", "vi": "Khoảng 20 giờ ngày 19/12/1946 kháng chiến bùng nổ ở Hà Nội; Lời kêu gọi Toàn quốc kháng chiến đề ngày 19/12 và phát trên đài sáng 20/12.", "en": "About 20:00 on 19 Dec 1946 fighting broke out in Hanoi; the Call for National Resistance is dated 19 Dec and was broadcast on the morning of 20 Dec.", "src": "Lịch sử 9; Wikipedia: First Indochina War"},
+    {"label": "true", "vi": "Bình dân học vụ được lập ngày 8/9/1945 để xóa nạn mù chữ; người biết chữ dạy người chưa biết.", "en": "The Popular Education Office was set up on 8 Sept 1945 to end illiteracy; those who could read taught those who could not.", "src": "Lịch sử 9; Wikipedia: Binh dan hoc vu"},
+    {"label": "true", "vi": "Trung đoàn Thủ đô giữ Hà Nội khoảng 60 ngày đêm rồi rút đêm 17/2/1947.", "en": "The Capital Regiment held Hanoi for about 60 days and nights and withdrew on the night of 17 Feb 1947.", "src": "Lịch sử 9; Wikipedia: Battle of Hanoi (1946-47)"}
+   ],
+   "q": {"vi": "Vì sao người ta mở các lớp bình dân học vụ?", "en": "Why were the adult literacy classes opened?"},
+   "a": {"vi": "Vì phần lớn người dân chưa biết chữ; người biết chữ dạy người chưa biết, ở đình, chùa, sân nhà.", "en": "Most people could not read; those who could taught others, in temples, halls and yards."}
+  },
+  {
+   "id": "l25_dienbien", "ep": "ep25_dienbienphu1954",
+   "writer": {"vi": "Một dân công thồ hàng bằng xe đạp (hư cấu)", "en": "A civilian porter pushing a loaded bicycle (invented)"},
+   "to": {"vi": "Gửi vợ ở quê", "en": "To my wife back home"},
+   "when": {"vi": "Tháng 4 năm 1954 (tưởng tượng)", "en": "April 1954 (imagined)"},
+   "body": {
+    "vi": "Vợ yêu, anh vẫn đi cùng đoàn dân công. Anh dắt chiếc xe đạp thồ đã được buộc thêm tre. Đường núi dốc, đêm đi ngày nghỉ để tránh máy bay. Gạo, đạn, thuốc đều nằm trên xe. Nghe nói hàng chục vạn người cùng làm việc này. Anh mệt mà vui. Em và con ở nhà giữ sức khỏe. Thắng giặc rồi anh về.",
+    "en": "Dear wife, I am still with the porter column. I push a cargo bicycle that has been strengthened with extra bamboo. The mountain path is steep; we travel at night and rest by day to avoid aircraft. Rice, ammunition and medicine all sit on the bicycle. They say hundreds of thousands of people are doing this same work. I am tired but happy. Stay well, you and our child. When we have won, I will return."
+   },
+   "facts": [
+    {"label": "true", "vi": "Chiến dịch Điện Biên Phủ diễn ra từ 13/3 đến 7/5/1954; Võ Nguyên Giáp đổi từ \"đánh nhanh thắng nhanh\" sang \"đánh chắc tiến chắc\".", "en": "The Dien Bien Phu campaign ran from 13 March to 7 May 1954; Vo Nguyen Giap switched from \"strike fast, win fast\" to \"strike surely, advance surely\".", "src": "Wikipedia: Battle of Dien Bien Phu; Lịch sử 9"},
+    {"label": "true", "vi": "Hàng chục vạn dân công tải hàng bằng gánh, xe đạp thồ, thuyền; có khoảng 21.000 xe đạp thồ theo một số nguồn.", "en": "Hundreds of thousands of civilian porters carried goods on poles, cargo bicycles and boats; about 21,000 bicycles according to some sources.", "src": "Wikipedia tiếng Việt: Chiến dịch Điện Biên Phủ; baonghean.vn"},
+    {"label": "disputed", "vi": "Sức tải của một xe đạp thồ (có nguồn ghi tới khoảng 200 kg) và số dân công (một nguồn ghi 261.451 người) được ghi khác nhau.", "en": "The load of a cargo bicycle (one source says up to about 200 kg) and the number of porters (one count says 261,451) differ between sources.", "src": "Wikipedia tiếng Việt: Chiến dịch Điện Biên Phủ; nguồn tiếng Anh"}
+   ],
+   "q": {"vi": "Vì sao dân công quan trọng với chiến dịch Điện Biên Phủ?", "en": "Why were the porters important to the Dien Bien Phu campaign?"},
+   "a": {"vi": "Vì họ chuyển lương thực, đạn dược qua núi rừng để quân đánh lâu dài.", "en": "They carried food and ammunition across mountains so the army could fight a long campaign."}
+  },
+  {
+   "id": "l26_1975", "ep": "ep26_thongnhat1975",
+   "writer": {"vi": "Một chủ tiệm tạp hóa ở Sài Gòn (hư cấu)", "en": "A grocer in Saigon (invented)"},
+   "to": {"vi": "Gửi chị gái ở Huế", "en": "To my elder sister in Hue"},
+   "when": {"vi": "Ngày 1 tháng 5 năm 1975 (tưởng tượng)", "en": "1 May 1975 (imagined)"},
+   "body": {
+    "vi": "Chị thân mến, em còn khỏe. Trưa hôm qua, trên đài, ông Dương Văn Minh tuyên bố đầu hàng. Chiến tranh đã chấm dứt. Phố xá đang rất yên, ai cũng ở trong nhà. Nhiều người vui mừng vì hết tiếng súng, nhiều người lo lắng cho tương lai. Em thì vừa mừng vừa lo. Em mong sẽ sớm nối lại được liên lạc với chị. Chị chăm sóc mẹ cho em nhé.",
+    "en": "Dear sister, I am well. Yesterday at midday, on the radio, Mr Duong Van Minh announced surrender. The war has ended. The streets are very quiet and everyone is indoors. Many people are glad the guns are silent, and many are worried about the future. I am both glad and worried. I hope we can get in touch again soon. Please look after mother for me."
+   },
+   "facts": [
+    {"label": "true", "vi": "Chiến dịch Hồ Chí Minh bắt đầu 26/4/1975; trưa 30/4/1975 Tổng thống Dương Văn Minh tuyên bố đầu hàng, chiến tranh kết thúc.", "en": "The Ho Chi Minh Campaign began on 26 April 1975; on 30 April, at midday, President Duong Van Minh announced surrender and the war ended.", "src": "Bảo tàng Lịch sử Quốc gia; Wikipedia: Fall of Saigon; Britannica"},
+    {"label": "true", "vi": "Ngày 2/7/1976 Quốc hội đặt tên nước là Cộng hòa xã hội chủ nghĩa Việt Nam, thủ đô Hà Nội.", "en": "On 2 July 1976 the National Assembly named the country the Socialist Republic of Viet Nam, with Ha Noi as capital.", "src": "chinhphu.vn; Wikipedia: Vietnam"},
+    {"label": "disputed", "vi": "Mọi người nhớ ngày 30/4 theo cách khác nhau: trong nước gọi là ngày giải phóng / thống nhất, nhiều người ở nước ngoài gọi là \"Sài Gòn thất thủ\"; nhiều người trải qua cảm xúc lẫn lộn.", "en": "People remember 30 April differently: in Viet Nam it is Liberation / Reunification Day, many abroad call it the Fall of Saigon; many people felt mixed emotions.", "src": "Wikipedia: Fall of Saigon; Wikipedia: Reunification Day"}
+   ],
+   "q": {"vi": "Vì sao một ngày lịch sử có thể được nhớ theo nhiều cách?", "en": "Why can one historical day be remembered in different ways?"},
+   "a": {"vi": "Vì mỗi người, mỗi gia đình đã trải qua những điều khác nhau.", "en": "Because each person and family lived through different things."}
+  },
+  {
+   "id": "l26b_khoan100", "ep": "ep26b_1976_1989",
+   "writer": {"vi": "Một nông dân trồng lúa ở hợp tác xã (hư cấu)", "en": "A rice farmer in a farming cooperative (invented)"},
+   "to": {"vi": "Gửi con gái học xa nhà", "en": "To my daughter studying far away"},
+   "when": {"vi": "Cuối năm 1981 (tưởng tượng)", "en": "Late 1981 (imagined)"},
+   "body": {
+    "vi": "Con gái thân mến, nhà ta vẫn mua gạo và vải bằng tem phiếu, nên bữa ăn thường độn khoai sắn. Nhưng năm nay có thay đổi. Hợp tác xã giao khoán sản phẩm cho từng nhóm và người làm. Nếu làm được nhiều hơn mức khoán thì được hưởng phần vượt. Cha mẹ chăm ruộng hăng hơn, lúa tốt hơn. Cha gửi con ít gạo. Con nhớ học thật tốt nhé.",
+    "en": "Dear daughter, we still buy rice and cloth with ration coupons, so our meals are often stretched with sweet potato and cassava. But this year something has changed. The cooperative assigns output targets to each team and worker. If we produce more than the target, we keep the extra. Your mother and I work the field with more energy, and the rice is better. I am sending you some rice. Study very hard."
+   },
+   "facts": [
+    {"label": "true", "vi": "Thời bao cấp, nhà nước phân phối gạo, vải, đường, thịt theo tem phiếu và sổ gạo; nhiều gia đình ăn độn khoai, sắn.", "en": "In the subsidy period the state rationed rice, cloth, sugar and meat with coupons and a rice book; many families ate sweet potato and cassava.", "src": "Wikipedia: Bao cap; Lịch sử 12"},
+    {"label": "true", "vi": "Ngày 13/1/1981 Ban Bí thư ra Chỉ thị 100 (khoán 100): khoán sản phẩm đến nhóm và người lao động; phần vượt khoán được hưởng.", "en": "On 13 Jan 1981 the Secretariat issued Directive 100 (khoan 100): output contracts for teams and workers, who keep what exceeds the target.", "src": "Wikipedia: Doi Moi; nvsk.vnanet.vn"},
+    {"label": "disputed", "vi": "Khoán 100 có phải là nguyên nhân chính làm sản lượng lúa tăng hay không: các nhà nghiên cứu cho rằng cùng với nhiều thay đổi khác.", "en": "Whether khoan 100 alone raised rice output: researchers say it worked together with other changes.", "src": "Wikipedia: Doi Moi; nghiên cứu kinh tế Việt Nam"}
+   ],
+   "q": {"vi": "Vì sao nông dân làm việc hăng hơn khi có khoán 100?", "en": "Why did farmers work harder under khoan 100?"},
+   "a": {"vi": "Vì họ được giữ phần thu hoạch vượt mức khoán.", "en": "Because they kept the harvest above the target."}
+  },
+  {
+   "id": "l27_doimoi", "ep": "ep27_doimoi1986",
+   "writer": {"vi": "Một nông dân ở đồng bằng (hư cấu)", "en": "A farmer in the delta (invented)"},
+   "to": {"vi": "Gửi người bạn học cũ ở thành phố", "en": "To an old school friend in the city"},
+   "when": {"vi": "Tháng 1 năm 1990 (tưởng tượng)", "en": "January 1990 (imagined)"},
+   "body": {
+    "vi": "Bạn thân mến, nhà mình vui lắm. Từ khi Nhà nước giao ruộng ổn định cho hộ gia đình, vợ chồng mình lo ruộng như lo nhà. Mùa vừa rồi có đủ gạo ăn, còn dư để bán. Nghe nói năm ngoái nước mình bán gạo ra nước ngoài hơn một triệu tấn. Mình tự hào vì đã góp một phần nhỏ. Đời sống vẫn còn khó, nhưng mình tin sẽ khá hơn. Bạn đến chơi nhé.",
+    "en": "Dear friend, we are very happy. Since the state gave households stable use of their fields, my wife and I care for the land like our own home. This last season we had enough rice to eat and some left to sell. They say that last year our country sold over a million tonnes of rice abroad. I am proud to have played a small part. Life is still hard, but I believe it will get better. Please come and visit."
+   },
+   "facts": [
+    {"label": "true", "vi": "Tháng 12/1986 Đại hội VI của Đảng mở đầu công cuộc Đổi Mới.", "en": "The Party's Sixth Congress in December 1986 began Doi Moi (Renewal).", "src": "nvsk.vnanet.vn; Wikipedia: Doi Moi"},
+    {"label": "true", "vi": "Ngày 5/4/1988 Nghị quyết 10 (khoán 10) coi hộ nông dân là đơn vị sản xuất tự chủ, nhận ruộng ổn định lâu dài.", "en": "On 5 April 1988 Resolution 10 (khoan 10) treated the farm household as an independent unit with long-term land use.", "src": "nvsk.vnanet.vn; Wikipedia: Doi Moi"},
+    {"label": "true", "vi": "Năm 1989 Việt Nam xuất khẩu hơn một triệu tấn gạo (các nguồn ghi 1,2 hoặc 1,4 triệu tấn).", "en": "In 1989 Viet Nam exported over a million tonnes of rice (sources say 1.2 or 1.4 million).", "src": "nvsk.vnanet.vn; Wikipedia: Economy of Vietnam"}
+   ],
+   "q": {"vi": "Khoán 10 khác gì so với trước đó?", "en": "How was khoan 10 different from before?"},
+   "a": {"vi": "Nó coi hộ gia đình là đơn vị làm ruộng chính và cho họ ruộng ổn định lâu dài.", "en": "It treated the household as the main farming unit and gave it land for a long time."}
+  }
+ ]
+}

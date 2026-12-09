@@ -7,6 +7,7 @@
 | Episode rule | `src/game/rules/<mode.rule>.gd` | episode JSON has `mode.rule` (any value except `"line"`, which is built into run.gd for ep15) |
 | Side objective | `src/game/objectives.gd` | always (it decides itself whether the episode has one, from `src/data/side_objectives.json`) |
 | Coach (tactical tips) | `src/game/coach.gd` | always, except in bot runs |
+| Mutators (challenge) | `src/game/mutators.gd` | only when `args` has `mutators` (an Array of ids) or the bot gets `--mutators=a,b`; never in endless or short battles |
 | Briefing screen | `src/game/briefing.gd` | before battle, except in bot runs; must be a `Control` with `signal done(choice: String)` and `func open(run)` |
 
 Modules should `extends Node2D` (rule, side, coach) and can draw through the hooks below. Use typed GDScript, no `class_name` (to avoid global name clashes).
@@ -32,6 +33,14 @@ Modules should `extends Node2D` (rule, side, coach) and can draw through the hoo
 | `bot_goal() -> Vector2` | rule only, test bot (`--bot`) only | where the bot walks when no enemy is within 200 px; `Vector2.INF` = no special goal |
 | `hurt_mul(dmg, src) -> float` | rule only | multiplies damage to the hero; `0` blocks it |
 | `done() -> bool`, `title() -> String` | side only, at the end | a won battle with `done()` true gives `bonus` and +15 merit |
+
+## Mutator challenge ("Thử thách đột biến", route `mutators`, strings `mu_*`)
+
+Logic and scoring (pure, tested) are in `src/core/mutator_logic.gd`; the screen is `src/ui/mutators.gd`, which starts `Fx.goto("run", {"episode", "mutators": [...], "back": "mutators", "mu_back"})`. The module is stored in `run.mut` and is called through `_hook` (so it gets `update`, `on_spawn`, `on_wave_start`). It has no `on_*` rule hooks of its own beyond those, plus `on_end(win)`.
+
+The only edits in run.gd: the `mut` variable, `mut` added to the `_hook` list, the lines that attach it (and read `--mutators=` for the bot) after the coach, and in `_end_run` right after `Engine.time_scale = Fx.base_ts`: `if mut != null: mut.on_end(win); return`. That early return is what keeps the campaign untouched (no `mark_done`, stars, merit, wins/deaths, adaptive help). With no `mutators` arg `mut` is null and nothing changes. The module records `mu_best`, `mu_stars`, `mu_runs`, `mu_wins`, `mu_sel` only.
+
+Mutators: `fog` (sets `run.fog`), `fast` (enemy `speed` x1.3 in `on_spawn`), `brittle` (hero damage x1.5, measured as hp drops in `update`), `onelife` (hero max hp x0.4), `fewallies` (half the allies, `army._start_count` lowered so no refill), `horde` (+50% enemies appended to `run.wave_queue` in `on_wave_start`), `timer` (game-time limit, loses at 0), `nosupply` (any hp gain is undone in `update`). Score multiplier = 1 + sum of the bonuses (max 3 picked).
 
 ## Useful run.gd state
 
