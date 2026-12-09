@@ -13,6 +13,7 @@ Usage: python tools/make_site.py
 Env:   SITE_BASE  absolute path the site is served from (default "/su-viet/"), used only by 404.html,
                   because GitHub Pages serves 404.html for missing URLs at any depth.
 """
+import hashlib
 import html
 import json
 import os
@@ -553,6 +554,7 @@ def build_play():
     dst = OUT / "play"
     if (WEB / "index.html").exists():
         shutil.copytree(WEB, dst)
+        write_pwa(dst)
         check_pwa(dst)
         print("  play/ <- build/web (%d files)" % sum(1 for _ in dst.rglob("*") if _.is_file()))
         return
@@ -563,9 +565,35 @@ def build_play():
     print("  play/: build/web/ not found, wrote a notice page (run tools/build_web.sh for the real game)")
 
 
+def write_pwa(play):
+    """Replace Godot's service worker with ours (tools/sw_template.js) and complete the manifest.
+    Godot's worker is only registered after the game has started, so it misses wasm/pck on the first visit, and it
+    never stores voice.pck. The cache name is a hash of the files, so every new build gets a new cache."""
+    mf = play / "index.manifest.json"
+    manifest = json.loads(mf.read_text(encoding="utf-8"))
+    manifest.update({"id": "./index.html", "scope": "./", "short_name": "Sử Việt", "lang": "vi",
+                     "theme_color": "#2a1a0f", "description": "Game lịch sử Việt Nam cho học sinh"})
+    mf.write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+
+    files = {}
+    for f in sorted(play.iterdir()):
+        if f.is_file() and f.name != "index.service.worker.js":
+            files[f.name] = hashlib.sha256(f.read_bytes()).hexdigest()[:16]
+    big = [n for n in files if n.endswith((".wasm", ".pck"))]
+    sw = (ROOT / "tools" / "sw_template.js").read_text(encoding="utf-8")
+    version = hashlib.sha256((sw + json.dumps(files, sort_keys=True)).encode("utf-8")).hexdigest()[:16]
+    for mark, value in (("/*FILES*/{}", json.dumps(files)), ("/*BIG*/[]", json.dumps(big)),
+                        ("/*VERSION*/'dev'", "'%s'" % version)):
+        if mark not in sw:
+            sys.exit("ERROR: %s not found in tools/sw_template.js" % mark)
+        sw = sw.replace(mark, value)
+    (play / "index.service.worker.js").write_text(sw, encoding="utf-8", newline="\n")
+    print("  offline cache suviet-%s: %d files" % (version, len(files)))
+
+
 def check_pwa(play):
     """The game must stay installable and work offline: manifest, service worker, offline page and icons.
-    Links point at play/index.html because that, not "play/", is what Godot's service worker caches."""
+    Links point at play/index.html, the manifest's start page."""
     missing = [n for n in ("index.manifest.json", "index.service.worker.js", "index.offline.html")
                if not (play / n).exists()]
     if not missing:

@@ -1,0 +1,16 @@
+{
+  "qs_title": {"vi": "Nhiệm vụ tuần", "en": "Weekly quests"},
+  "qs_intro": {"vi": "Ba việc nhỏ để thử trong tuần này. Bạn cứ làm thong thả.", "en": "Three small things to try this week. Take your time."},
+  "qs_q_quiz": {"vi": "Trả lời %d câu hỏi", "en": "Answer %d questions"},
+  "qs_q_daily": {"vi": "Làm Thử thách hôm nay trong %d ngày", "en": "Do Today's challenge on %d days"},
+  "qs_q_battle": {"vi": "Chơi %d trận, thắng hay thua đều được", "en": "Play %d battles, win or lose"},
+  "qs_q_battle3": {"vi": "Chơi %d trận, thắng hay thua đều được", "en": "Play %d battles, win or lose"},
+  "qs_q_cards": {"vi": "Mở %d thẻ kiến thức mới", "en": "Unlock %d new knowledge cards"},
+  "qs_q_stickers": {"vi": "Dán thêm %d nhãn dán vào tranh", "en": "Add %d stickers to your picture"},
+  "qs_go": {"vi": "Làm ngay", "en": "Do it now"},
+  "qs_done": {"vi": "Xong rồi", "en": "Done"},
+  "qs_later": {"vi": "Làm tiếp vào ngày khác", "en": "Continue another day"},
+  "qs_stamps": {"vi": "Con dấu tuần của bạn: %d", "en": "Your weekly stamps: %d"},
+  "qs_stamps_none": {"vi": "Xong cả ba việc, bạn được một con dấu tuần.", "en": "Finish all three to get a weekly stamp."},
+  "qs_note": {"vi": "Tuần nào chưa xong cũng không sao. Con dấu đã có thì còn mãi.", "en": "An unfinished week is fine. Stamps you have are yours to keep."}
+}

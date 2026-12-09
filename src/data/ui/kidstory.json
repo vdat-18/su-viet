@@ -1,0 +1,13 @@
+{
+ "ks_title": {"vi": "Truyện tranh cho bé", "en": "Picture stories"},
+ "ks_pick": {"vi": "Chạm vào một bức tranh", "en": "Tap a picture"},
+ "ks_back": {"vi": "Về", "en": "Back"},
+ "ks_listen": {"vi": "Nghe đọc", "en": "Read to me"},
+ "ks_teller": {"vi": "Nghe Ông Sử kể", "en": "Hear Grandpa Su (Vietnamese)"},
+ "ks_legend": {"vi": "Truyền thuyết", "en": "Legend"},
+ "ks_question": {"vi": "Tranh nào ở trong truyện này?", "en": "Which picture is from this story?"},
+ "ks_again": {"vi": "Chưa phải. Bé thử tranh khác nhé!", "en": "Not that one. Try another picture!"},
+ "ks_yes": {"vi": "Đúng rồi! Giỏi lắm!", "en": "Yes! Well done!"},
+ "ks_replay": {"vi": "Đọc lại", "en": "Read again"},
+ "ks_more": {"vi": "Truyện khác", "en": "More stories"}
+}

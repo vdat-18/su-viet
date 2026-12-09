@@ -28,3 +28,4 @@
 - Soát cốt truyện 30 bài (câu cần thu lại: docs/thu-am-lai.md).
 - Mới: Dòng chảy lịch sử + chuyện trước/sau mỗi bài, Xây làng Việt, Chèo thuyền qua dòng sử.
 - Chỉnh riêng mobile/web/app (core/platform.gd); build Windows được, Android còn thiếu SDK.
+- Mới: Học theo lớp, Truyện tranh cho bé, Nhiệm vụ tuần; web chơi được offline và nhắc xoay ngang.

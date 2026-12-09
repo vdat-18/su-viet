@@ -1,0 +1,18 @@
+{
+ "gr_title": {"vi": "Học theo lớp", "en": "Learn by grade"},
+ "gr_ask": {"vi": "Em đang học lớp mấy?", "en": "Which grade are you in?"},
+ "gr_grade": {"vi": "Lớp %s", "en": "Grade %s"},
+ "gr_all": {"vi": "Em thích xem hết", "en": "I want to see everything"},
+ "gr_all_head": {"vi": "Tất cả các bài", "en": "All lessons"},
+ "gr_change": {"vi": "Đổi lớp", "en": "Change grade"},
+ "gr_progress": {"vi": "Đã học %d / %d bài", "en": "%d of %d lessons done"},
+ "gr_next": {"vi": "Học tiếp", "en": "Next lesson"},
+ "gr_finished": {"vi": "Em đã học hết các bài ở đây. Chạm vào một bài để học lại.", "en": "You have finished every lesson here. Tap one to play it again."},
+ "gr_done": {"vi": "Đã học", "en": "Done"},
+ "gr_now": {"vi": "Bài tiếp theo", "en": "Up next"},
+ "gr_todo": {"vi": "Chưa học", "en": "Not yet"},
+ "gr_note_intro": {"vi": "Trò chơi gợi ý vài câu chuyện để em làm quen. Đây không phải bài học trên lớp.", "en": "A few stories the game suggests for a first look. These are not school lessons."},
+ "gr_note_topics": {"vi": "Những bài trong trò chơi có liên quan đến chủ đề lịch sử của lớp này. Sách ở lớp có thể sắp xếp khác.", "en": "Game lessons related to this grade's history topics. Your school book may order them differently."},
+ "gr_note_period": {"vi": "Những bài trong trò chơi thuộc giai đoạn lịch sử Việt Nam của lớp này. Sách ở lớp còn có nội dung khác.", "en": "Game lessons from the period of Vietnamese history for this grade. Your school book covers more."},
+ "gr_note_all": {"vi": "Tất cả các bài, theo thứ tự thời gian.", "en": "Every lesson, in time order."}
+}

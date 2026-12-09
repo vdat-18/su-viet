@@ -70,6 +70,9 @@ const SCENES := {
 	"storyline": "res://src/ui/storyline.gd",
 	"village": "res://src/ui/village.gd",
 	"river": "res://src/ui/river.gd",
+	"quests": "res://src/ui/quests.gd",
+	"grade": "res://src/ui/grade.gd",
+	"kidstory": "res://src/ui/kidstory.gd",
 }
 const Playtime := preload("res://src/core/playtime.gd")
 
