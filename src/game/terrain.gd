@@ -315,10 +315,12 @@ func path_dir(from: Vector2, to: Vector2) -> Vector2:
 		return direct
 	var now := Time.get_ticks_msec()
 	# reuse a field whose goal is close enough: the player moves, the field need not follow every step
+	var gc := _nav_cell(to)
 	var f: Variant = null
 	for k in flows:
 		var fl: Dictionary = flows[k]
-		if now - int(fl["t"]) < 1500 and (fl["g"] as Vector2).distance_to(to) < 110.0:
+		# the walls are fixed (a rebuild clears `flows`), so an old field for the same cell is still exact
+		if (now - int(fl["t"]) < 1500 or fl["c"] == gc) and (fl["g"] as Vector2).distance_to(to) < 110.0:
 			f = fl
 			break
 	if f == null:
@@ -328,8 +330,7 @@ func path_dir(from: Vector2, to: Vector2) -> Vector2:
 				if int(flows[k]["t"]) < int(flows[oldest]["t"]):
 					oldest = k
 			flows.erase(oldest)
-		var gc := _nav_cell(to)
-		f = {"t": now, "g": to, "d": _bfs(nav_block, nav_w, nav_h, gc.y * nav_w + gc.x, true)}
+		f = {"t": now, "c": gc, "g": to, "d": _bfs(nav_block, nav_w, nav_h, gc.y * nav_w + gc.x, true)}
 		flows[now * 1000 + gc.y * nav_w + gc.x] = f
 	var dist: PackedInt32Array = f["d"]
 	var fc := _nav_cell(from)

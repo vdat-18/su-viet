@@ -3,6 +3,7 @@ extends Node2D
 ## A boat or soldier. Drawn from a sprite (top-down, pointing up) or a procedural fallback.
 
 const Cosmetic := preload("res://src/game/cosmetic.gd")
+const DrawKit := preload("res://src/game/draw_kit.gd")
 
 var kind := "light"
 var team := 1                  # 0 = player side, 1 = enemy
@@ -47,6 +48,16 @@ func is_stuck() -> bool:
 	return stuck_t > 0.0
 
 
+## Soft ground shadow so a standing character does not float. Drawn by DrawKit.Shadows.
+func draw_shadow(ci: CanvasItem) -> void:
+	if land and tex:
+		_shadow_oval(ci, tex_h * 0.3)
+
+
+func _shadow_oval(ci: CanvasItem, r: float) -> void:
+	DrawKit.oval(ci, position + Vector2(0, tex_h * 0.46), r, r * 0.32, Color(0.1, 0.06, 0.02, 0.28 * fog_alpha * modulate.a))
+
+
 func _draw() -> void:
 	var a := fog_alpha
 	var rot := heading + PI * 0.5
@@ -58,9 +69,6 @@ func _draw() -> void:
 	if is_stuck():
 		tilt = sin(Time.get_ticks_msec() * 0.03) * 0.06
 	if land and tex:
-		# soft ground shadow so the character does not float
-		draw_set_transform(Vector2(0, tex_h * 0.46), 0.0, Vector2(1.0, 0.32))
-		draw_circle(Vector2.ZERO, tex_h * 0.3, Color(0.1, 0.06, 0.02, 0.28 * a))
 		# standing character art: keep it upright, face left/right, and bob while walking
 		if absf(cos(heading)) > 0.15:
 			face = -1.0 if cos(heading) < 0.0 else 1.0

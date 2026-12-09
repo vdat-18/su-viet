@@ -4,6 +4,7 @@ extends Node2D
 ##   type "waves": survive waves then defeat a boss. Optional "fog" modifier and "defend" objective.
 
 const Eras := preload("res://src/game/eras.gd")
+const DrawKit := preload("res://src/game/draw_kit.gd")
 const Journal := preload("res://src/core/journal.gd")
 const Haptics := preload("res://src/core/haptics.gd")
 const W := 1280.0
@@ -115,6 +116,7 @@ var assist := false
 var auto_attack := false  # kids / phones: swing automatically at the nearest enemy in range
 var touch: Control = null
 var _prev_phase := ""
+var _hud_text_ms := -1000  # last rebuild of the composed HUD strings
 var _first := {}
 var bot := false
 var bot_stake := false
@@ -180,9 +182,13 @@ class Stake extends Node2D:
 class Minimap extends Control:
 	## small map of the whole battlefield (only when the world is bigger than the screen)
 	var run: Node2D
+	var _acc := 1.0
 
-	func _process(_d: float) -> void:
-		queue_redraw()
+	func _process(d: float) -> void:
+		_acc += d / maxf(Engine.time_scale, 0.01)
+		if _acc >= 0.05:  # 20 Hz is plenty for a 224 px map
+			_acc = 0.0
+			queue_redraw()
 
 	func _draw() -> void:
 		var sz := size
@@ -195,15 +201,15 @@ class Minimap extends Control:
 		if run.target and run.target.hp > 0.0:
 			draw_rect(Rect2(run.target.position * k - Vector2(5, 5), Vector2(10, 10)), Color(0.2, 0.35, 0.8))
 		for sc in run.scrolls:
-			draw_circle(sc["p"] * k, 3.5, Color(0.95, 0.7, 0.1))
+			DrawKit.disc(self, sc["p"] * k, 3.5, Color(0.95, 0.7, 0.1))
 		if run.army:
 			for a in run.army.allies:
 				if is_instance_valid(a):
-					draw_circle(a.position * k, 2.5, Color(0.15, 0.6, 0.2))
+					DrawKit.disc(self, a.position * k, 2.5, Color(0.15, 0.6, 0.2))
 		for e in run.enemies:
 			if is_instance_valid(e) and not (run.fog and e.fog_alpha < 0.5):
-				draw_circle(e.position * k, 6.0 if e.is_boss else 3.0, Color(0.8, 0.1, 0.08))
-		draw_circle(run.player.position * k, 4.5, Color(0.95, 0.75, 0.1))
+				DrawKit.disc(self, e.position * k, 6.0 if e.is_boss else 3.0, Color(0.8, 0.1, 0.08))
+		DrawKit.disc(self, run.player.position * k, 4.5, Color(0.95, 0.75, 0.1))
 		draw_arc(run.player.position * k, 4.5, 0.0, TAU, 12, Color(0.2, 0.1, 0.05), 1.5)
 
 
@@ -263,6 +269,7 @@ func _ready() -> void:
 	add_child(layer_stakes)
 	layer_units = Node2D.new()
 	add_child(layer_units)
+	layer_units.add_child(DrawKit.Shadows.new())  # must stay the first child
 	layer_proj = Node2D.new()
 	add_child(layer_proj)
 	squads = _module("res://src/game/squads.gd")
@@ -1780,7 +1787,7 @@ func draw_overlay(o: Node2D) -> void:
 	for p in parts:
 		var c: Color = p["c"]
 		c.a *= 1.0 - float(p["age"]) / float(p["life"])
-		o.draw_circle(p["p"], float(p["s"]), c)
+		DrawKit.disc(o, p["p"], float(p["s"]), c)
 	var f: Font = ThemeDB.fallback_font
 	for t in texts:
 		var c: Color = t["c"]
@@ -1819,7 +1826,7 @@ func draw_overlay(o: Node2D) -> void:
 			var dirn := d.normalized()
 			var col := Color(0.9, 0.15, 0.1, 0.85) if not e.is_boss else Color(1.0, 0.8, 0.2, 0.95)
 			var sz := 16.0 if not e.is_boss else 24.0
-			o.draw_colored_polygon(PackedVector2Array([ap + dirn * sz, ap - dirn * sz * 0.6 + dirn.orthogonal() * sz * 0.7, ap - dirn * sz * 0.6 - dirn.orthogonal() * sz * 0.7]), col)
+			DrawKit.tri(o, ap + dirn * sz, ap - dirn * sz * 0.6 + dirn.orthogonal() * sz * 0.7, ap - dirn * sz * 0.6 - dirn.orthogonal() * sz * 0.7, col)
 	if hero_ally:
 		hero_ally.draw_tag(o)
 	_hook("draw_overlay", [o])
@@ -2019,7 +2026,11 @@ func _build_hud() -> void:
 
 
 func _update_hud() -> void:
-	if hud_rule:
+	var now := Time.get_ticks_msec()
+	var texts_due := now - _hud_text_ms >= 100  # joining and formatting strings 10 times a second is enough
+	if texts_due:
+		_hud_text_ms = now
+	if hud_rule and texts_due:
 		var parts_t: Array = []
 		for m in [rule, side]:
 			if m != null and m.has_method("hud_text"):
@@ -2034,7 +2045,7 @@ func _update_hud() -> void:
 	hud_hp.value = player.hp
 	hud_hp_text.text = "%d" % ceili(player.hp)
 	hud_merit.text = str(run_merit)
-	if hud_allies:
+	if hud_allies and texts_due:
 		var t := "%d" % army.alive_count()
 		if squads and not tide_mode and not enemies.is_empty():
 			t += "   %s: %d%%" % [Loc.t("hud_morale"), int(round(squads.morale() * 100.0))]

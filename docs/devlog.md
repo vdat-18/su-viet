@@ -29,3 +29,4 @@
 - Mới: Dòng chảy lịch sử + chuyện trước/sau mỗi bài, Xây làng Việt, Chèo thuyền qua dòng sử.
 - Chỉnh riêng mobile/web/app (core/platform.gd); build Windows được, Android còn thiếu SDK.
 - Mới: Học theo lớp, Truyện tranh cho bé, Nhiệm vụ tuần; web chơi được offline và nhắc xoay ngang.
+- Tối ưu vẽ trong trận (gộp bóng, chấm, mũi tên; HUD cập nhật thưa hơn). Chưa kiểm bằng mắt.

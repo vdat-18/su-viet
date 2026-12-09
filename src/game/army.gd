@@ -81,6 +81,12 @@ class Ally extends Unit:
 	var swing_t := 0.0
 	var swing_dir := Vector2.RIGHT
 
+	func draw_shadow(ci: CanvasItem) -> void:
+		if look == "sprite" or not land:
+			super(ci)
+			return
+		_shadow_oval(ci, tex_h * (0.42 if look == "elephant" else 0.3))
+
 	func _draw() -> void:
 		# sprite looks (and every boat) use the normal Unit drawing
 		if look == "sprite" or not land:
@@ -92,10 +98,6 @@ class Ally extends Unit:
 		var moving := vel.length() > 25.0
 		var bob := absf(sin(Time.get_ticks_msec() * 0.014)) * 3.0 if moving else 0.0
 		var step := sin(Time.get_ticks_msec() * 0.014) if moving else 0.0
-		var feet := tex_h * 0.46
-		# ground shadow
-		draw_set_transform(Vector2(0, feet), 0.0, Vector2(1.0, 0.32))
-		draw_circle(Vector2.ZERO, tex_h * (0.42 if look == "elephant" else 0.3), Color(0.1, 0.06, 0.02, 0.28 * a))
 		# shapes are drawn at a base height and scaled to tex_h (so the JSON sets the size)
 		var k := tex_h / (96.0 if look == "elephant" else (84.0 if look == "horse" else 56.0))
 		draw_set_transform(Vector2(0, -bob), 0.0, Vector2(face * k, k))
@@ -184,11 +186,11 @@ class Ally extends Unit:
 		draw_rect(Rect2(-9, -10, 18, 21), _c(shirt, a))
 		draw_line(Vector2(2, -6), Vector2(11, 3), _c(shirt.darkened(0.15), a), 5.0)
 		# head
-		draw_circle(Vector2(0, -17), 7.5, _c(skin, a))
-		draw_circle(Vector2(3, -18), 1.3, ink)
+		DrawKit.disc(self, Vector2(0, -17), 7.5, _c(skin, a))
+		DrawKit.disc(self, Vector2(3, -18), 1.3, ink)
 		match hat:
 			"non_la":
-				draw_colored_polygon(PackedVector2Array([Vector2(-16, -18), Vector2(16, -18), Vector2(0, -32)]), _c(Color("e8d9a8"), a))
+				DrawKit.tri(self, Vector2(-16, -18), Vector2(16, -18), Vector2(0, -32), _c(Color("e8d9a8"), a))
 				draw_polyline(PackedVector2Array([Vector2(-16, -18), Vector2(0, -32), Vector2(16, -18), Vector2(-16, -18)]), _c(Color("a08a55"), a), 1.5)
 			"helmet":
 				var dome := PackedVector2Array()
@@ -224,12 +226,12 @@ class Shot extends Proj:
 		match style:
 			"bullet":
 				draw_line(Vector2(-12, 0), Vector2(3, 0), Color(1.0, 0.9, 0.55, 0.45), 3.0)
-				draw_circle(Vector2(4, 0), 3.0, Color(1.0, 0.95, 0.7))
+				DrawKit.disc(self, Vector2(4, 0), 3.0, Color(1.0, 0.95, 0.7))
 			"light":
-				draw_circle(Vector2.ZERO, 11.0, Color(1.0, 0.88, 0.4, 0.3))
-				draw_circle(Vector2.ZERO, 5.5, Color(1.0, 0.97, 0.75))
+				DrawKit.disc(self, Vector2.ZERO, 11.0, Color(1.0, 0.88, 0.4, 0.3))
+				DrawKit.disc(self, Vector2.ZERO, 5.5, Color(1.0, 0.97, 0.75))
 			"sack":
-				draw_circle(Vector2.ZERO, 8.0, Color("b08a55"))
+				DrawKit.disc(self, Vector2.ZERO, 8.0, Color("b08a55"))
 				draw_line(Vector2(-4, -7), Vector2(4, -7), Color("6b4a26"), 3.0)
 			_:
 				super()
