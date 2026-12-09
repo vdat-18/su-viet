@@ -1,0 +1,1385 @@
+{
+ "levels": [
+  {
+   "id": "nui_do",
+   "name": {
+    "vi": "Núi Đọ (Thanh Hóa)",
+    "en": "Nui Do (Thanh Hoa)"
+   },
+   "period": {
+    "vi": "Đá cũ, khoảng vài trăm nghìn năm trước (ước tính)",
+    "en": "Old Stone Age, some hundreds of thousands of years ago (estimate)"
+   },
+   "hint": {
+    "vi": "Bắt đầu ở ô đã mở. Con số là số hiện vật nằm trong 8 ô xung quanh.",
+    "en": "Start from the open square. A number counts the finds in the 8 squares around it."
+   },
+   "concept": {
+    "vi": "Địa tầng: lớp đất sâu hơn thường cổ hơn, vì đất phủ lên dần theo năm tháng. Chỉ là 'thường', vì đất có thể bị xáo trộn, nên nhà khảo cổ phải ghi lại từng lớp.",
+    "en": "Stratigraphy: deeper layers are normally older, because soil piles up over time. Only 'normally', because soil can be disturbed, so archaeologists record every layer."
+   },
+   "story": {
+    "vi": "Núi Đọ là một di tích Đá cũ nổi tiếng ở Thanh Hóa, được phát hiện năm 1960. Con người ở đây ghè đá bazan thành công cụ. Tuổi của các công cụ còn là ước tính và còn được bàn luận.",
+    "en": "Nui Do in Thanh Hoa is a well-known Old Stone Age site, found in 1960. People here chipped basalt into tools. The age of the tools is still an estimate and is still discussed."
+   },
+   "sources": [
+    "Bảo tàng Lịch sử Quốc gia: rìu tay Núi Đọ (hand-axe, 400.000-300.000 BP, phát hiện 1960)",
+    "Báo Văn hóa: Núi Đọ xếp hạng 1962"
+   ],
+   "label": "disputed",
+   "layers": 2,
+   "rows": [
+    "......",
+    ".d..c.",
+    "..e...",
+    "......",
+    "....a.",
+    "b....."
+   ],
+   "start": [
+    [
+     2,
+     5
+    ]
+   ],
+   "time": 24,
+   "sieve": 3,
+   "finds": [
+    {
+     "id": "nui_do_a",
+     "name": {
+      "vi": "Rìu tay đá bazan",
+      "en": "Basalt hand-axe"
+     },
+     "fragile": false,
+     "layer": 2,
+     "date": {
+      "vi": "Bảo tàng ghi khoảng 400.000-300.000 năm trước (ước tính)",
+      "en": "Museum gives about 400,000-300,000 years ago (estimate)"
+     },
+     "story": {
+      "vi": "Ghè hai mặt khá thô, cân đối. Dùng để chặt, cắt khi kiếm ăn.",
+      "en": "Roughly chipped on both faces, well balanced. Used to chop and cut when finding food."
+     },
+     "label": "disputed"
+    },
+    {
+     "id": "nui_do_b",
+     "name": {
+      "vi": "Mảnh tước",
+      "en": "Stone flake"
+     },
+     "fragile": false,
+     "layer": 2,
+     "date": {
+      "vi": "cùng thời với công cụ",
+      "en": "same time as the tools"
+     },
+     "story": {
+      "vi": "Mảnh đá văng ra khi ghè. Nhiều mảnh tước cho thấy người xưa từng làm công cụ ngay tại chỗ.",
+      "en": "A chip knocked off while knapping. Many flakes show people once made tools on the spot."
+     },
+     "label": "illus"
+    },
+    {
+     "id": "nui_do_c",
+     "name": {
+      "vi": "Hòn ghè",
+      "en": "Hammerstone"
+     },
+     "fragile": false,
+     "layer": 1,
+     "date": {
+      "vi": "cùng thời với công cụ",
+      "en": "same time as the tools"
+     },
+     "story": {
+      "vi": "Hòn đá cứng dùng để đập tạo hình công cụ khác. Hiện vật minh họa cho kỹ thuật ghè đẽo.",
+      "en": "A hard stone used to strike other tools into shape. An illustration of the knapping technique."
+     },
+     "label": "illus"
+    },
+    {
+     "id": "nui_do_d",
+     "name": {
+      "vi": "Công cụ chặt thô",
+      "en": "Rough chopper"
+     },
+     "fragile": false,
+     "layer": 1,
+     "date": {
+      "vi": "cùng thời với công cụ",
+      "en": "same time as the tools"
+     },
+     "story": {
+      "vi": "Cuội ghè một cạnh thành lưỡi chặt. Loại công cụ rất phổ biến thời Đá cũ.",
+      "en": "A pebble chipped on one edge into a chopping blade. A very common Old Stone Age tool type."
+     },
+     "label": "illus"
+    },
+    {
+     "id": "nui_do_e",
+     "name": {
+      "vi": "Mảnh tước nhỏ",
+      "en": "Small flake"
+     },
+     "fragile": false,
+     "layer": 1,
+     "date": {
+      "vi": "cùng thời với công cụ",
+      "en": "same time as the tools"
+     },
+     "story": {
+      "vi": "Mảnh nhỏ nhưng sắc, có thể cắt thịt hay da.",
+      "en": "Small but sharp; it could cut meat or hide."
+     },
+     "label": "illus"
+    }
+   ],
+   "stars": [
+    30,
+    60,
+    62
+   ]
+  },
+  {
+   "id": "bau_tro",
+   "name": {
+    "vi": "Bàu Tró (Quảng Bình)",
+    "en": "Bau Tro (Quang Binh)"
+   },
+   "period": {
+    "vi": "Đá mới (muộn), khoảng 5.000 năm trước (một nguồn, ước tính)",
+    "en": "Late Neolithic, about 5,000 years ago (one source, estimate)"
+   },
+   "hint": {
+    "vi": "Gốm rất dễ vỡ. Khi ô số có dấu cảnh báo màu cam, hãy dùng chổi quét.",
+    "en": "Pottery breaks easily. When a number has an orange warning mark, use the brush."
+   },
+   "concept": {
+    "vi": "Dụng cụ đúng cho từng việc: bay đào nhanh nhưng làm vỡ đồ mỏng; chổi chậm hơn nhưng giữ nguyên hiện vật.",
+    "en": "The right tool for the job: a trowel is fast but breaks thin objects; a brush is slower but keeps the find whole."
+   },
+   "story": {
+    "vi": "Bàu Tró ở Đồng Hới được các nhà khảo cổ Pháp tìm thấy hiện vật từ thời Pháp thuộc. Người Đá mới biết mài đá làm rìu và nặn gốm. Niên đại cụ thể còn cần kiểm chứng thêm.",
+    "en": "Bau Tro in Dong Hoi gave finds to French archaeologists in the colonial period. Neolithic people ground stone into axes and made pottery. The exact date still needs checking."
+   },
+   "sources": [
+    "Wikipedia: Bàu Tró (5.000 năm, một nguồn, có yêu cầu dẫn nguồn)",
+    "Nghiên cứu gốm Thạch Lạc (Hà Tĩnh): giai đoạn Bàu Tró muộn hơn Quỳnh Văn, C14 chuỗi Thạch Lạc khoảng 3100-2200 TCN: dùng để cảnh báo niên đại chưa chắc"
+   ],
+   "label": "disputed",
+   "layers": 2,
+   "rows": [
+    "ed....",
+    "....c.",
+    "......",
+    "..b...",
+    "...a.."
+   ],
+   "start": [
+    [
+     5,
+     3
+    ]
+   ],
+   "time": 21,
+   "sieve": 3,
+   "finds": [
+    {
+     "id": "bau_tro_a",
+     "name": {
+      "vi": "Rìu đá mài",
+      "en": "Ground stone axe"
+     },
+     "fragile": false,
+     "layer": 2,
+     "date": {
+      "vi": "Đá mới",
+      "en": "Neolithic"
+     },
+     "story": {
+      "vi": "Lưỡi rìu được mài nhẵn, khác với đá ghè thô thời Đá cũ.",
+      "en": "The blade is ground smooth, unlike the rough chipped stone of the Old Stone Age."
+     },
+     "label": "illus"
+    },
+    {
+     "id": "bau_tro_b",
+     "name": {
+      "vi": "Mảnh gốm cổ",
+      "en": "Ancient potsherd"
+     },
+     "fragile": true,
+     "layer": 2,
+     "date": {
+      "vi": "Đá mới",
+      "en": "Neolithic"
+     },
+     "story": {
+      "vi": "Gốm là phát minh lớn: đựng và nấu thức ăn. Mảnh gốm mỏng, rất dễ vỡ.",
+      "en": "Pottery was a big invention: holding and cooking food. The sherd is thin and breaks easily."
+     },
+     "label": "illus"
+    },
+    {
+     "id": "bau_tro_c",
+     "name": {
+      "vi": "Nồi gốm đã vỡ",
+      "en": "Broken cooking pot"
+     },
+     "fragile": true,
+     "layer": 1,
+     "date": {
+      "vi": "Đá mới",
+      "en": "Neolithic"
+     },
+     "story": {
+      "vi": "Gốm vỡ vẫn cho biết hình dáng, hoa văn và cách nung.",
+      "en": "Even broken pottery shows shape, decoration and firing."
+     },
+     "label": "illus"
+    },
+    {
+     "id": "bau_tro_d",
+     "name": {
+      "vi": "Đá mài",
+      "en": "Whetstone"
+     },
+     "fragile": false,
+     "layer": 1,
+     "date": {
+      "vi": "Đá mới",
+      "en": "Neolithic"
+     },
+     "story": {
+      "vi": "Phiến đá để mài lưỡi rìu.",
+      "en": "A slab used to grind axe blades."
+     },
+     "label": "illus"
+    },
+    {
+     "id": "bau_tro_e",
+     "name": {
+      "vi": "Hòn nghiền",
+      "en": "Grinding stone"
+     },
+     "fragile": false,
+     "layer": 1,
+     "date": {
+      "vi": "Đá mới",
+      "en": "Neolithic"
+     },
+     "story": {
+      "vi": "Dùng nghiền hạt và thức ăn.",
+      "en": "Used to grind seeds and food."
+     },
+     "label": "illus"
+    }
+   ],
+   "stars": [
+    30,
+    60,
+    61
+   ]
+  },
+  {
+   "id": "co_loa",
+   "name": {
+    "vi": "Cổ Loa (Hà Nội)",
+    "en": "Co Loa (Hanoi)"
+   },
+   "period": {
+    "vi": "Văn hóa Đông Sơn, khoảng thế kỷ VII TCN đến thế kỷ II (một nguồn)",
+    "en": "Dong Son culture, about 7th century BCE to 2nd century CE (one source)"
+   },
+   "hint": {
+    "vi": "Đồng bị ăn mòn rất mỏng và giòn. Chú ý ô số màu cam.",
+    "en": "Corroded bronze is thin and brittle. Watch the orange numbers."
+   },
+   "concept": {
+    "vi": "Bối cảnh quan trọng hơn món đồ: mũi tên nằm cạnh khuôn đúc và lò cho biết chúng được làm ngay ở đây. Đào trộm làm mất bối cảnh nên mất cả kiến thức.",
+    "en": "Context matters more than the object: arrowheads next to moulds and furnaces show they were made right here. Looting destroys the context, so the knowledge is lost."
+   },
+   "story": {
+    "vi": "Ở Cổ Loa, các nhà khảo cổ tìm thấy hàng nghìn mũi tên đồng ba cạnh, khuôn đúc đá và vết lò đúc (khai quật ở Đền Thượng 2004-2007), cho thấy một xưởng sản xuất lớn thời Đông Sơn muộn. Gắn xưởng này với An Dương Vương là cách diễn giải, chưa phải kết quả đo tuổi tuyệt đối.",
+    "en": "At Co Loa archaeologists found thousands of three-sided bronze arrowheads, stone moulds and furnace traces (dug at Den Thuong, 2004-2007): a large late Dong Son workshop. Linking it to King An Duong Vuong is an interpretation, not an absolute-dating result."
+   },
+   "sources": [
+    "VnExpress: Mũi tên ba cạnh của nỏ thần Liên Châu",
+    "Nhân Dân: Mũi tên đồng Cổ Loa: từ huyền thoại đến lịch sử (kho Cầu Vực 1959: 93 kg; khai quật Đền Thượng 2004-2007)",
+    "Wikipedia: Cổ Loa Citadel"
+   ],
+   "label": "true",
+   "layers": 2,
+   "rows": [
+    ".......",
+    "..d...f",
+    ".....e.",
+    "b......",
+    "...c...",
+    ".a....."
+   ],
+   "start": [
+    [
+     4,
+     0
+    ]
+   ],
+   "time": 30,
+   "sieve": 2,
+   "finds": [
+    {
+     "id": "co_loa_a",
+     "name": {
+      "vi": "Khuôn đúc mũi tên bằng đá",
+      "en": "Stone arrowhead mould"
+     },
+     "fragile": false,
+     "layer": 2,
+     "date": {
+      "vi": "Đông Sơn muộn",
+      "en": "late Dong Son"
+     },
+     "story": {
+      "vi": "Khuôn đá khắc hình mũi tên ba cạnh: bằng chứng đúc ngay tại chỗ.",
+      "en": "A stone mould carved with the three-sided arrowhead: proof of casting on the spot."
+     },
+     "label": "true"
+    },
+    {
+     "id": "co_loa_b",
+     "name": {
+      "vi": "Mũi tên đồng ba cạnh",
+      "en": "Three-sided bronze arrowhead"
+     },
+     "fragile": false,
+     "layer": 2,
+     "date": {
+      "vi": "Đông Sơn muộn",
+      "en": "late Dong Son"
+     },
+     "story": {
+      "vi": "Một kho ở Cầu Vực (1959) có khoảng 93 kg mũi tên, gần một vạn chiếc.",
+      "en": "A hoard at Cau Vuc (1959) held about 93 kg of arrowheads, nearly ten thousand."
+     },
+     "label": "true"
+    },
+    {
+     "id": "co_loa_c",
+     "name": {
+      "vi": "Lẫy nỏ bằng đồng",
+      "en": "Bronze crossbow trigger"
+     },
+     "fragile": false,
+     "layer": 2,
+     "date": {
+      "vi": "Đông Sơn muộn",
+      "en": "late Dong Son"
+     },
+     "story": {
+      "vi": "Bộ phận cò của nỏ. Cho biết có đội quân dùng nỏ.",
+      "en": "The trigger part of a crossbow. Suggests troops who used crossbows."
+     },
+     "label": "true"
+    },
+    {
+     "id": "co_loa_d",
+     "name": {
+      "vi": "Vết lò đúc",
+      "en": "Furnace traces"
+     },
+     "fragile": false,
+     "layer": 1,
+     "date": {
+      "vi": "Đông Sơn muộn",
+      "en": "late Dong Son"
+     },
+     "story": {
+      "vi": "Đất nung đỏ, xỉ đồng. Lò là bối cảnh của việc đúc.",
+      "en": "Reddened earth and bronze slag. The furnace is the context of the casting."
+     },
+     "label": "true"
+    },
+    {
+     "id": "co_loa_e",
+     "name": {
+      "vi": "Trống đồng Mả Tre",
+      "en": "Ma Tre bronze drum"
+     },
+     "fragile": true,
+     "layer": 1,
+     "date": {
+      "vi": "Đông Sơn",
+      "en": "Dong Son"
+     },
+     "story": {
+      "vi": "Một trống đồng nguyên vẹn được tìm thấy ở Mả Tre (theo báo Nhân Dân).",
+      "en": "An intact bronze drum was found at Ma Tre (according to Nhan Dan)."
+     },
+     "label": "true"
+    },
+    {
+     "id": "co_loa_f",
+     "name": {
+      "vi": "Mảnh khuôn đất sét",
+      "en": "Clay mould fragment"
+     },
+     "fragile": true,
+     "layer": 1,
+     "date": {
+      "vi": "Đông Sơn",
+      "en": "Dong Son"
+     },
+     "story": {
+      "vi": "Mảnh khuôn đất nung mỏng, rất dễ vỡ. Hiện vật minh họa.",
+      "en": "A thin baked-clay mould piece, very fragile. An illustration."
+     },
+     "label": "illus"
+    }
+   ],
+   "stars": [
+    30,
+    70,
+    72
+   ]
+  },
+  {
+   "id": "oc_eo",
+   "name": {
+    "vi": "Óc Eo (An Giang)",
+    "en": "Oc Eo (An Giang)"
+   },
+   "period": {
+    "vi": "Văn hóa Óc Eo / Phù Nam, khoảng thế kỷ 1 đến thế kỷ 7 (các nguồn chênh lệch)",
+    "en": "Oc Eo culture / Funan, about 1st to 7th century CE (sources differ)"
+   },
+   "hint": {
+    "vi": "Gỗ ngập nước và bạc ăn mòn rất mong manh. Dùng chổi khi thấy dấu cam.",
+    "en": "Waterlogged wood and corroded silver are fragile. Use the brush at an orange mark."
+   },
+   "concept": {
+    "vi": "Vì sao đào trộm hại: lấy một món vàng đi mà không ghi nó nằm đâu, cùng lớp nào, với đồ gì, là xóa đi câu chuyện mà nó kể.",
+    "en": "Why looting harms: taking a gold piece without recording where, in which layer and with what is erasing the story it tells."
+   },
+   "story": {
+    "vi": "Óc Eo được người Pháp phát hiện qua ảnh chụp từ máy bay, rồi khai quật từ năm 1942 do Louis Malleret chủ trì. Đây là cảng của Phù Nam, có kênh đào, nhà sàn, đồ trang sức vàng, và cả huy chương vàng thời hoàng đế La Mã Antoninus Pius: dấu vết buôn bán xa.",
+    "en": "Oc Eo was spotted by the French from aerial photographs and dug from 1942, led by Louis Malleret. It was a port of Funan with canals, pile houses, gold jewellery and even a gold medallion of the Roman emperor Antoninus Pius: signs of long-distance trade."
+   },
+   "sources": [
+    "Wikipedia: Oc Eo (khai quật 1942, huy chương vàng Antoninus Pius, kênh, nhà sàn, tượng Vishnu thế kỷ 6-7, đồng xu bạc hamsa)",
+    "Wikipedia: Funan",
+    "Springer (2021) nghiên cứu hạt cườm Angkor Borei và Óc Eo"
+   ],
+   "label": "true",
+   "layers": 3,
+   "rows": [
+    ".....g.",
+    "..f....",
+    ".......",
+    "..d....",
+    "e....c.",
+    "..a...b",
+    "......."
+   ],
+   "start": [
+    [
+     0,
+     0
+    ]
+   ],
+   "time": 36,
+   "sieve": 2,
+   "finds": [
+    {
+     "id": "oc_eo_a",
+     "name": {
+      "vi": "Huy chương vàng La Mã",
+      "en": "Roman gold medallion"
+     },
+     "fragile": false,
+     "layer": 3,
+     "date": {
+      "vi": "thời Antoninus Pius (giữa thế kỷ 2)",
+      "en": "reign of Antoninus Pius (mid 2nd century)"
+     },
+     "story": {
+      "vi": "Đồ nhập từ rất xa. Nó chỉ cho biết Óc Eo có nối với mạng buôn bán biển lớn.",
+      "en": "A far-travelled import. It shows Oc Eo was linked to the great sea trade network."
+     },
+     "label": "true"
+    },
+    {
+     "id": "oc_eo_b",
+     "name": {
+      "vi": "Trang sức vàng mô phỏng tiền La Mã",
+      "en": "Gold jewellery imitating Roman coins"
+     },
+     "fragile": true,
+     "layer": 3,
+     "date": {
+      "vi": "thế kỷ 2 trở đi",
+      "en": "from the 2nd century"
+     },
+     "story": {
+      "vi": "Lá vàng mỏng, rất dễ biến dạng.",
+      "en": "Thin gold foil, easily bent."
+     },
+     "label": "true"
+    },
+    {
+     "id": "oc_eo_c",
+     "name": {
+      "vi": "Hạt cườm",
+      "en": "Beads"
+     },
+     "fragile": false,
+     "layer": 2,
+     "date": {
+      "vi": "nhiều thời",
+      "en": "several periods"
+     },
+     "story": {
+      "vi": "Hạt cườm thủy tinh và đá là hàng buôn phổ biến.",
+      "en": "Glass and stone beads were a common trade good."
+     },
+     "label": "true"
+    },
+    {
+     "id": "oc_eo_d",
+     "name": {
+      "vi": "Cột nhà sàn bằng gỗ",
+      "en": "Wooden house pile"
+     },
+     "fragile": true,
+     "layer": 2,
+     "date": {
+      "vi": "nhiều thời",
+      "en": "several periods"
+     },
+     "story": {
+      "vi": "Các kênh ngang có thể liên quan đến nhà sàn. Gỗ ngập nước giữ được nhưng giòn khi khô.",
+      "en": "Cross canals may relate to pile houses. Waterlogged wood survives but is brittle when dry."
+     },
+     "label": "true"
+    },
+    {
+     "id": "oc_eo_e",
+     "name": {
+      "vi": "Khuôn đúc trang sức",
+      "en": "Jewellery mould"
+     },
+     "fragile": false,
+     "layer": 2,
+     "date": {
+      "vi": "nhiều thời",
+      "en": "several periods"
+     },
+     "story": {
+      "vi": "Có khuôn đúc nghĩa là đồ trang sức cũng được làm tại chỗ.",
+      "en": "Moulds mean jewellery was also made on the spot."
+     },
+     "label": "true"
+    },
+    {
+     "id": "oc_eo_f",
+     "name": {
+      "vi": "Đồng xu bạc hình hamsa",
+      "en": "Silver coin with a hamsa goose"
+     },
+     "fragile": true,
+     "layer": 1,
+     "date": {
+      "vi": "khoảng thời Phù Nam",
+      "en": "roughly Funan times"
+     },
+     "story": {
+      "vi": "Tám đồng xu bạc hình ngỗng hamsa được ghi nhận. Bạc ăn mòn giòn mỏng.",
+      "en": "Eight silver coins with the hamsa image are recorded. Corroded silver is brittle."
+     },
+     "label": "true"
+    },
+    {
+     "id": "oc_eo_g",
+     "name": {
+      "vi": "Tượng thần Vishnu bằng đá",
+      "en": "Stone statue of Vishnu"
+     },
+     "fragile": false,
+     "layer": 1,
+     "date": {
+      "vi": "thế kỷ 6 hoặc 7",
+      "en": "6th or 7th century"
+     },
+     "story": {
+      "vi": "Tượng cho thấy ảnh hưởng tôn giáo Ấn Độ ở vùng đồng bằng sông Cửu Long.",
+      "en": "The statue shows Indian religious influence in the Mekong delta."
+     },
+     "label": "true"
+    }
+   ],
+   "stars": [
+    40,
+    80,
+    82
+   ]
+  },
+  {
+   "id": "my_son",
+   "name": {
+    "vi": "Trà Kiệu và Mỹ Sơn (Quảng Nam)",
+    "en": "Tra Kieu and My Son (Quang Nam)"
+   },
+   "period": {
+    "vi": "Chăm Pa, đền xây qua nhiều thế kỷ (khoảng thế kỷ 4 đến 13; niên đại từng món còn tranh luận)",
+    "en": "Champa, temples built over many centuries (about 4th to 13th; the date of single pieces is debated)"
+   },
+   "hint": {
+    "vi": "Chữ khắc trên đá và đất nung mỏng đều dễ hỏng. Quan sát màu cam.",
+    "en": "Inscribed stone and thin terracotta both break. Watch the orange."
+   },
+   "concept": {
+    "vi": "Chứng cứ viết và chứng cứ đất: bia ký cho tên và năm, hiện vật cho đời sống. Hai thứ kiểm tra lẫn nhau. Niên đại theo phong cách có thể lệch 3-4 thế kỷ.",
+    "en": "Written and ground evidence: inscriptions give names and years, finds give daily life. They check each other. Dating by style can be off by 3-4 centuries."
+   },
+   "story": {
+    "vi": "Trường Viễn Đông Bác Cổ Pháp khai quật Trà Kiệu năm 1927-1928, tìm thấy điêu khắc, nền đền và dấu vết tường thành. Nhiều nhà nghiên cứu cho Trà Kiệu là kinh đô Simhapura. Ở Mỹ Sơn, bảo tồn nhóm tháp G (2003-2013) cũng phát lộ hàng trăm hiện vật đất nung.",
+    "en": "The French School of the Far East dug Tra Kieu in 1927-1928 and found sculpture, temple foundations and city-wall traces. Many scholars take Tra Kieu to be the capital Simhapura. At My Son, conservation of tower group G (2003-2013) also uncovered hundreds of terracotta pieces."
+   },
+   "sources": [
+    "Bảo tàng Điêu khắc Chăm Đà Nẵng: Phòng trưng bày Trà Kiệu (khai quật EFEO 1927-28, niên đại hiện vật chênh 3-4 thế kỷ)",
+    "Vietnam.vn: tháp C7 có bia khoảng năm 617 (một nguồn); nhóm tháp G 2003-2013",
+    "Wikipedia: Trà Kiệu, My Son"
+   ],
+   "label": "disputed",
+   "layers": 3,
+   "rows": [
+    "........",
+    "...gf...",
+    "........",
+    ".e.c..d.",
+    "........",
+    "b.....a."
+   ],
+   "start": [
+    [
+     1,
+     1
+    ]
+   ],
+   "time": 34,
+   "sieve": 2,
+   "finds": [
+    {
+     "id": "my_son_a",
+     "name": {
+      "vi": "Nền móng đền gạch",
+      "en": "Brick temple foundation"
+     },
+     "fragile": false,
+     "layer": 3,
+     "date": {
+      "vi": "Chăm Pa",
+      "en": "Champa"
+     },
+     "story": {
+      "vi": "Nền móng dưới đất cho biết vị trí và quy mô của đền.",
+      "en": "A buried foundation shows where the temple stood and how large it was."
+     },
+     "label": "true"
+    },
+    {
+     "id": "my_son_b",
+     "name": {
+      "vi": "Bia ký khắc chữ cổ",
+      "en": "Inscribed stele"
+     },
+     "fragile": true,
+     "layer": 3,
+     "date": {
+      "vi": "có bia khoảng năm 617 ở tháp C7 (một nguồn)",
+      "en": "a stele of about 617 at tower C7 (one source)"
+     },
+     "story": {
+      "vi": "Bia ghi tên vua và việc cúng dường. Đá phong hóa dễ bong.",
+      "en": "A stele names kings and offerings. Weathered stone flakes easily."
+     },
+     "label": "disputed"
+    },
+    {
+     "id": "my_son_c",
+     "name": {
+      "vi": "Điêu khắc đá sa thạch",
+      "en": "Sandstone sculpture"
+     },
+     "fragile": false,
+     "layer": 2,
+     "date": {
+      "vi": "chủ yếu thế kỷ 10-11, một số thế kỷ 5-6 (ý kiến khác nhau)",
+      "en": "mostly 10th-11th, some 5th-6th (opinions differ)"
+     },
+     "story": {
+      "vi": "Phần lớn hiện vật Trà Kiệu được xếp thế kỷ 10-11.",
+      "en": "Most Tra Kieu finds are placed in the 10th-11th centuries."
+     },
+     "label": "true"
+    },
+    {
+     "id": "my_son_d",
+     "name": {
+      "vi": "Gạch đền Chăm",
+      "en": "Cham temple brick"
+     },
+     "fragile": false,
+     "layer": 2,
+     "date": {
+      "vi": "Chăm Pa",
+      "en": "Champa"
+     },
+     "story": {
+      "vi": "Gạch nung dựng các tháp. Cách xây còn là bí ẩn kỹ thuật.",
+      "en": "Fired bricks built the towers. How they were laid is still a technical puzzle."
+     },
+     "label": "illus"
+    },
+    {
+     "id": "my_son_e",
+     "name": {
+      "vi": "Đồ đất nung trang trí",
+      "en": "Decorative terracotta"
+     },
+     "fragile": true,
+     "layer": 2,
+     "date": {
+      "vi": "Chăm Pa",
+      "en": "Champa"
+     },
+     "story": {
+      "vi": "Hàng trăm hiện vật đất nung được phát lộ ở nhóm tháp G. Rất giòn.",
+      "en": "Hundreds of terracotta pieces came out at group G. Very brittle."
+     },
+     "label": "true"
+    },
+    {
+     "id": "my_son_f",
+     "name": {
+      "vi": "Gốm thường dùng",
+      "en": "Everyday pottery"
+     },
+     "fragile": true,
+     "layer": 1,
+     "date": {
+      "vi": "Chăm Pa",
+      "en": "Champa"
+     },
+     "story": {
+      "vi": "Đồ dùng hằng ngày. Hiện vật minh họa.",
+      "en": "Everyday ware. An illustration."
+     },
+     "label": "illus"
+    },
+    {
+     "id": "my_son_g",
+     "name": {
+      "vi": "Bệ thờ đá",
+      "en": "Stone altar base"
+     },
+     "fragile": false,
+     "layer": 1,
+     "date": {
+      "vi": "Chăm Pa",
+      "en": "Champa"
+     },
+     "story": {
+      "vi": "Đền Mỹ Sơn dành cho thần Hindu. Bệ đá đặt ở trung tâm. Hiện vật minh họa.",
+      "en": "The My Son temples served Hindu gods. A stone base stood at the centre. An illustration."
+     },
+     "label": "illus"
+    }
+   ],
+   "stars": [
+    40,
+    80,
+    82
+   ]
+  },
+  {
+   "id": "thang_long",
+   "name": {
+    "vi": "Hoàng thành Thăng Long (18 Hoàng Diệu, Hà Nội)",
+    "en": "Thang Long Imperial Citadel (18 Hoang Dieu, Hanoi)"
+   },
+   "period": {
+    "vi": "Đại La, Lý-Trần, Lê, Nguyễn: hơn một nghìn năm chồng lên nhau",
+    "en": "Dai La, Ly-Tran, Le, Nguyen: over a thousand years stacked up"
+   },
+   "hint": {
+    "vi": "Bốn lớp: Nguyễn ở trên cùng, Đại La ở sâu nhất. Lớp sâu là lớp cổ.",
+    "en": "Four layers: Nguyen on top, Dai La deepest. The deep layer is the old one."
+   },
+   "concept": {
+    "vi": "Địa tầng thật: mỗi triều đại xây đè lên triều trước. Đọc từ dưới lên là đọc lịch sử từ cũ đến mới. Phương pháp định tuổi nói chung: so sánh lớp, đối chiếu chữ trên gạch, và carbon phóng xạ cho vật hữu cơ.",
+    "en": "Real stratigraphy: each dynasty built over the one before. Reading from the bottom up reads history from old to new. Dating methods in general: comparing layers, reading words stamped on bricks, and radiocarbon for organic material."
+   },
+   "story": {
+    "vi": "Khu 18 Hoàng Diệu được khai quật từ cuối năm 2002 khi chuẩn bị xây Nhà Quốc hội. Các lớp từ dưới lên: thành Đại La thời Đường, rồi Lý-Trần (thế kỷ 11-14), rồi Lê, rồi thành Hà Nội thời Nguyễn. Khu vực được UNESCO ghi danh năm 2010.",
+    "en": "The 18 Hoang Dieu area was dug from late 2002 while a National Assembly building was being planned. The layers from the bottom up: Dai La of Tang times, then Ly-Tran (11th-14th century), then Le, then the Nguyen-era Hanoi citadel. UNESCO listed the area in 2010."
+   },
+   "sources": [
+    "Cổng thông tin Hoàng thành Thăng Long: Lớp văn hóa Lý-Trần ở khu khảo cổ 18 Hoàng Diệu",
+    "Wikipedia: Imperial Citadel of Thăng Long (UNESCO 2010; ngói gạch hoa cúc 11-12)",
+    "special.nhandan.vn: Di tích khảo cổ 18 Hoàng Diệu"
+   ],
+   "label": "true",
+   "layers": 4,
+   "rows": [
+    ".....h..",
+    "..g.....",
+    ".....f..",
+    "........",
+    "d.e.....",
+    "....c...",
+    "b.....a."
+   ],
+   "start": [
+    [
+     0,
+     2
+    ]
+   ],
+   "time": 37,
+   "sieve": 2,
+   "finds": [
+    {
+     "id": "thang_long_a",
+     "name": {
+      "vi": "Gạch 'Giang Tây quân'",
+      "en": "'Giang Tay quan' brick"
+     },
+     "fragile": false,
+     "layer": 4,
+     "date": {
+      "vi": "thời Đại La (nhà Đường)",
+      "en": "Dai La period (Tang)"
+     },
+     "story": {
+      "vi": "Gạch có chữ cho biết do quân đội nhà Đường làm.",
+      "en": "Brick stamped with words naming a Tang army unit."
+     },
+     "label": "true"
+    },
+    {
+     "id": "thang_long_b",
+     "name": {
+      "vi": "Móng cột gỗ",
+      "en": "Timber post base"
+     },
+     "fragile": false,
+     "layer": 4,
+     "date": {
+      "vi": "thời Đại La",
+      "en": "Dai La period"
+     },
+     "story": {
+      "vi": "Móng cột gỗ ở lớp sâu nhất.",
+      "en": "Timber post bases in the deepest layer."
+     },
+     "label": "true"
+    },
+    {
+     "id": "thang_long_c",
+     "name": {
+      "vi": "Gạch 'Đại Việt quốc quân thành chuyên'",
+      "en": "Brick 'Dai Viet quoc quan thanh chuyen'"
+     },
+     "fragile": false,
+     "layer": 3,
+     "date": {
+      "vi": "thời Lý",
+      "en": "Ly period"
+     },
+     "story": {
+      "vi": "Dòng chữ trên gạch cho biết nơi và nước làm ra nó.",
+      "en": "The words stamped on the brick say who and where it was made for."
+     },
+     "label": "disputed"
+    },
+    {
+     "id": "thang_long_d",
+     "name": {
+      "vi": "Ngói trang trí hoa cúc",
+      "en": "Chrysanthemum roof tile"
+     },
+     "fragile": true,
+     "layer": 3,
+     "date": {
+      "vi": "thế kỷ 11-12 (Lý)",
+      "en": "11th-12th century (Ly)"
+     },
+     "story": {
+      "vi": "Hoa cúc là họa tiết cung đình. Đất nung giòn.",
+      "en": "A chrysanthemum is a palace motif. Baked clay is brittle."
+     },
+     "label": "true"
+    },
+    {
+     "id": "thang_long_e",
+     "name": {
+      "vi": "Giếng xương cá thời Trần",
+      "en": "Tran herringbone well"
+     },
+     "fragile": false,
+     "layer": 3,
+     "date": {
+      "vi": "Trần",
+      "en": "Tran"
+     },
+     "story": {
+      "vi": "Giếng gạch xây theo kiểu xương cá, còn khá nguyên vẹn.",
+      "en": "A brick well laid in a herringbone pattern, fairly intact."
+     },
+     "label": "true"
+    },
+    {
+     "id": "thang_long_f",
+     "name": {
+      "vi": "Nền cung điện thời Lê",
+      "en": "Le-era palace base"
+     },
+     "fragile": false,
+     "layer": 2,
+     "date": {
+      "vi": "Lê",
+      "en": "Le"
+     },
+     "story": {
+      "vi": "Nền cung điện chồng lên lớp Lý-Trần.",
+      "en": "A palace base set over the Ly-Tran layer."
+     },
+     "label": "true"
+    },
+    {
+     "id": "thang_long_g",
+     "name": {
+      "vi": "Đồ gốm nhiều thời",
+      "en": "Ceramics of many periods"
+     },
+     "fragile": true,
+     "layer": 1,
+     "date": {
+      "vi": "nhiều thời",
+      "en": "many periods"
+     },
+     "story": {
+      "vi": "Rất nhiều đồ gốm hằng ngày giúp nghiên cứu gốm Thăng Long.",
+      "en": "Many everyday ceramics help the study of Thang Long pottery."
+     },
+     "label": "true"
+    },
+    {
+     "id": "thang_long_h",
+     "name": {
+      "vi": "Dấu tích thành Hà Nội thời Nguyễn",
+      "en": "Nguyen-era citadel remains"
+     },
+     "fragile": false,
+     "layer": 1,
+     "date": {
+      "vi": "thế kỷ 19",
+      "en": "19th century"
+     },
+     "story": {
+      "vi": "Lớp trên cùng, gần nhất với ngày nay.",
+      "en": "The top layer, closest to today."
+     },
+     "label": "true"
+    }
+   ],
+   "stars": [
+    40,
+    90,
+    92
+   ]
+  },
+  {
+   "id": "bach_dang",
+   "name": {
+    "vi": "Bãi cọc Bạch Đằng (Yên Giang, Quảng Yên)",
+    "en": "Bach Dang stake field (Yen Giang, Quang Yen)"
+   },
+   "period": {
+    "vi": "Gắn với trận năm 1288 (một số nhà nghiên cứu); tuổi gỗ còn tranh luận",
+    "en": "Linked by many scholars to the 1288 battle; the wood's age is still debated"
+   },
+   "hint": {
+    "vi": "Gỗ cọc ngâm bùn rất dễ vỡ. Chỉ một cọc có đầu bọc sắt.",
+    "en": "Stake wood from the mud breaks easily. Only one stake has an iron cap."
+   },
+   "concept": {
+    "vi": "Định tuổi thận trọng: carbon phóng xạ cho một khoảng năm, không phải một năm; cọc cũng có thể bị dùng lại. Đếm vòng gỗ (dendrochronology) cần chuỗi vòng chuẩn của vùng. Đừng lẫn 938 (Ngô Quyền) với 1288 (nhà Trần).",
+    "en": "Careful dating: radiocarbon gives a range of years, not one year; stakes may be reused. Counting tree rings (dendrochronology) needs a local reference ring series. Do not mix up 938 (Ngo Quyen) with 1288 (the Tran)."
+   },
+   "story": {
+    "vi": "Các bãi cọc ở Yên Giang (Quảng Yên) được phát hiện và nghiên cứu từ những năm 1950. Cọc gỗ lim, táu dài khoảng 1,5-3 m. Nhiều nhà nghiên cứu gắn chúng với trận 1288. Kết quả carbon phóng xạ công bố cho một số cọc (khoảng 1270-1430) bị chính các nhà khoa học xem là chưa đủ để kết luận. Năm 938 có trong sử sách, nhưng bãi cọc 938 chưa được khẳng định bằng khảo cổ.",
+    "en": "The stake fields at Yen Giang (Quang Yen) were found and studied from the 1950s. The stakes are ironwood (lim, tau), about 1.5-3 m long. Many scholars link them to the 1288 battle. Radiocarbon results published for some stakes (about 1270-1430) were judged by scientists as not enough to conclude. The year 938 is in the chronicles, but a 938 stake field is not firmly confirmed by archaeology."
+   },
+   "sources": [
+    "docs/research/ep17_bachdang1288.md (Bảo tàng Lịch sử Quốc gia; Wikipedia)",
+    "Znews/Dân Việt: tranh luận niên đại bãi cọc Cao Quỳ, C14 khoảng 1270-1430, ý kiến PGS.TS Nguyễn Quang Miên, TS Nguyễn Hồng Kiên",
+    "Báo Nghệ An/VnExpress: bãi cọc Yên Giang (phát hiện 1953-1958)"
+   ],
+   "label": "disputed",
+   "layers": 1,
+   "rows": [
+    "........",
+    ".....a.f",
+    "........",
+    "........",
+    "..c..e..",
+    "........",
+    ".....b..",
+    "...d...."
+   ],
+   "start": [
+    [
+     0,
+     2
+    ]
+   ],
+   "time": 27,
+   "sieve": 1,
+   "finds": [
+    {
+     "id": "bach_dang_a",
+     "name": {
+      "vi": "Cọc gỗ lim",
+      "en": "Ironwood stake"
+     },
+     "fragile": true,
+     "layer": 1,
+     "date": {
+      "vi": "gắn với 1288 (nhiều học giả)",
+      "en": "linked to 1288 (many scholars)"
+     },
+     "story": {
+      "vi": "Cọc dài khoảng 1,5-3 m, dày 20-30 cm. Gỗ ngập bùn nên còn giữ được.",
+      "en": "About 1.5-3 m long, 20-30 cm across. The wood survived in the mud."
+     },
+     "label": "true"
+    },
+    {
+     "id": "bach_dang_b",
+     "name": {
+      "vi": "Cọc gỗ táu",
+      "en": "Tau wood stake"
+     },
+     "fragile": true,
+     "layer": 1,
+     "date": {
+      "vi": "gắn với 1288",
+      "en": "linked to 1288"
+     },
+     "story": {
+      "vi": "Táu là gỗ rất cứng.",
+      "en": "Tau is a very hard wood."
+     },
+     "label": "true"
+    },
+    {
+     "id": "bach_dang_c",
+     "name": {
+      "vi": "Cọc gỗ nghiêng",
+      "en": "Slanted stake"
+     },
+     "fragile": true,
+     "layer": 1,
+     "date": {
+      "vi": "gắn với 1288",
+      "en": "linked to 1288"
+     },
+     "story": {
+      "vi": "Cọc nghiêng cắm về phía nước: hướng cắm là một manh mối.",
+      "en": "Stakes set slanting toward the water: the angle is a clue."
+     },
+     "label": "illus"
+    },
+    {
+     "id": "bach_dang_d",
+     "name": {
+      "vi": "Cọc ở hàng ngoài",
+      "en": "Outer-row stake"
+     },
+     "fragile": true,
+     "layer": 1,
+     "date": {
+      "vi": "gắn với 1288",
+      "en": "linked to 1288"
+     },
+     "story": {
+      "vi": "Vị trí trong bãi cọc quan trọng không kém bản thân cây cọc.",
+      "en": "Position in the field matters as much as the stake."
+     },
+     "label": "illus"
+    },
+    {
+     "id": "bach_dang_e",
+     "name": {
+      "vi": "Đầu cọc bọc sắt",
+      "en": "Iron-capped stake tip"
+     },
+     "fragile": false,
+     "layer": 1,
+     "date": {
+      "vi": "một số nguồn nói có",
+      "en": "some sources say so"
+     },
+     "story": {
+      "vi": "Một số nguồn nói đầu cọc bọc sắt; nhiều đầu đã mục nên chưa chắc.",
+      "en": "Some sources say tips were iron-capped; many have rotted so it is not certain."
+     },
+     "label": "disputed"
+    },
+    {
+     "id": "bach_dang_f",
+     "name": {
+      "vi": "Mẫu gỗ để đo carbon",
+      "en": "Wood sample for radiocarbon"
+     },
+     "fragile": true,
+     "layer": 1,
+     "date": {
+      "vi": "kết quả công bố khoảng 1270-1430, còn tranh luận",
+      "en": "published result about 1270-1430, still debated"
+     },
+     "story": {
+      "vi": "Lấy mẫu sai cách làm sai kết quả. Nhà khoa học phải lấy mẫu có ghi vị trí.",
+      "en": "Careless sampling spoils the result. Scientists take samples with recorded positions."
+     },
+     "label": "disputed"
+    }
+   ],
+   "stars": [
+    30,
+    70,
+    71
+   ]
+  },
+  {
+   "id": "hoi_an",
+   "name": {
+    "vi": "Hội An (Quảng Nam)",
+    "en": "Hoi An (Quang Nam)"
+   },
+   "period": {
+    "vi": "Sa Huỳnh (khoảng 2.500-3.000 năm), Chăm Pa (khoảng thế kỷ 8-10), cảng quốc tế (khoảng thế kỷ 16-19)",
+    "en": "Sa Huynh (about 2,500-3,000 years), Champa (about 8th-10th century), international port (about 16th-19th century)"
+   },
+   "hint": {
+    "vi": "Ba lớp: cảng buôn ở trên, Chăm Pa ở giữa, Sa Huỳnh sâu nhất.",
+    "en": "Three layers: the trading port on top, Champa in the middle, Sa Huynh deepest."
+   },
+   "concept": {
+    "vi": "Một nơi, nhiều thời: Hội An cho thấy cư dân đổi thay qua địa tầng. Nhà khảo cổ ghép đồ gốm, mộ chum và gạch thành một câu chuyện, và ghi chú mọi nơi còn chưa chắc.",
+    "en": "One place, many ages: Hoi An shows changing people through its layers. Archaeologists join pots, jar burials and bricks into one story, and note what is still uncertain."
+   },
+   "story": {
+    "vi": "Ở Hội An, các nhà khảo cổ tìm thấy mộ chum văn hóa Sa Huỳnh (một đợt khai quật ở Thanh Chiêm năm 2019 ghi khoảng 2.500-3.000 năm), dấu tích Chăm Pa, rồi gốm sứ của thương nhân nhiều nước, trong đó có gốm Hizen của Nhật Bản. Phố cổ Hội An là di sản thế giới.",
+    "en": "In Hoi An archaeologists found Sa Huynh jar burials (a 2019 dig at Thanh Chiem gave about 2,500-3,000 years), traces of Champa, then ceramics of merchants from many countries, among them Japanese Hizen ware. Hoi An Ancient Town is a World Heritage Site."
+   },
+   "sources": [
+    "Trung tâm Bảo tồn Di sản Hội An: 35 năm nghiên cứu khảo cổ (Sa Huỳnh, Chăm Pa, thương cảng; gốm Chu Đậu từ tàu đắm Cù Lao Chàm; gốm Hizen)",
+    "Báo Văn hóa: 6 mộ chum Sa Huỳnh tại Thanh Chiếm (2019)",
+    "Wikipedia: Hội An wreck (gốm Việt giữa-cuối thế kỷ 15)"
+   ],
+   "label": "true",
+   "layers": 3,
+   "rows": [
+    "i........",
+    "...h.....",
+    ".g.......",
+    ".......e.",
+    "....f...d",
+    ".........",
+    "......ca.",
+    "...b....."
+   ],
+   "start": [
+    [
+     2,
+     5
+    ]
+   ],
+   "time": 37,
+   "sieve": 1,
+   "finds": [
+    {
+     "id": "hoi_an_a",
+     "name": {
+      "vi": "Công cụ sắt trong mộ chum",
+      "en": "Iron tool in a jar burial"
+     },
+     "fragile": false,
+     "layer": 3,
+     "date": {
+      "vi": "Sa Huỳnh, khoảng 2.500-3.000 năm trước",
+      "en": "Sa Huynh, about 2,500-3,000 years ago"
+     },
+     "story": {
+      "vi": "Mộ chum Sa Huỳnh có đồ gốm, công cụ sắt và đồ trang sức.",
+      "en": "Sa Huynh jar burials hold pottery, iron tools and jewellery."
+     },
+     "label": "true"
+    },
+    {
+     "id": "hoi_an_b",
+     "name": {
+      "vi": "Chum mộ Sa Huỳnh",
+      "en": "Sa Huynh burial jar"
+     },
+     "fragile": true,
+     "layer": 3,
+     "date": {
+      "vi": "Sa Huỳnh",
+      "en": "Sa Huynh"
+     },
+     "story": {
+      "vi": "Người chết được đặt trong chum gốm lớn. Chum rất dễ vỡ khi đào.",
+      "en": "The dead were placed in large pottery jars. A jar breaks easily when dug."
+     },
+     "label": "true"
+    },
+    {
+     "id": "hoi_an_c",
+     "name": {
+      "vi": "Đồ trang sức thủy tinh và đá",
+      "en": "Glass and stone jewellery"
+     },
+     "fragile": false,
+     "layer": 3,
+     "date": {
+      "vi": "Sa Huỳnh",
+      "en": "Sa Huynh"
+     },
+     "story": {
+      "vi": "Đồ chôn theo cho biết cách người xưa trang sức và trao đổi.",
+      "en": "Grave goods show how people adorned themselves and traded."
+     },
+     "label": "true"
+    },
+    {
+     "id": "hoi_an_d",
+     "name": {
+      "vi": "Mảnh kiến trúc Chăm",
+      "en": "Cham architecture piece"
+     },
+     "fragile": false,
+     "layer": 2,
+     "date": {
+      "vi": "Chăm Pa, khoảng thế kỷ 8-10 (Bãi Làng)",
+      "en": "Champa, about 8th-10th century (Bai Lang)"
+     },
+     "story": {
+      "vi": "Kiến trúc tháp Chăm và điêu khắc Chăm được ghi nhận ở Hội An.",
+      "en": "Cham tower architecture and sculpture are recorded in Hoi An."
+     },
+     "label": "true"
+    },
+    {
+     "id": "hoi_an_e",
+     "name": {
+      "vi": "Gốm Chăm",
+      "en": "Cham pottery"
+     },
+     "fragile": true,
+     "layer": 2,
+     "date": {
+      "vi": "Chăm Pa",
+      "en": "Champa"
+     },
+     "story": {
+      "vi": "Đồ dùng hằng ngày. Hiện vật minh họa.",
+      "en": "Daily ware. An illustration."
+     },
+     "label": "illus"
+    },
+    {
+     "id": "hoi_an_f",
+     "name": {
+      "vi": "Gạch tháp Chăm",
+      "en": "Cham tower brick"
+     },
+     "fragile": false,
+     "layer": 2,
+     "date": {
+      "vi": "Chăm Pa",
+      "en": "Champa"
+     },
+     "story": {
+      "vi": "Gạch nung dùng xây tháp.",
+      "en": "Fired brick used to build towers."
+     },
+     "label": "true"
+    },
+    {
+     "id": "hoi_an_g",
+     "name": {
+      "vi": "Gốm Hizen Nhật Bản",
+      "en": "Japanese Hizen ceramic"
+     },
+     "fragile": true,
+     "layer": 1,
+     "date": {
+      "vi": "khoảng thế kỷ 17",
+      "en": "about the 17th century"
+     },
+     "story": {
+      "vi": "Gốm Nhật tìm thấy ở Hội An cho biết thương nhân Nhật từng đến đây.",
+      "en": "Japanese ceramics found in Hoi An show Japanese merchants came here."
+     },
+     "label": "true"
+    },
+    {
+     "id": "hoi_an_h",
+     "name": {
+      "vi": "Gốm Chu Đậu từ tàu đắm",
+      "en": "Chu Dau ceramic from a shipwreck"
+     },
+     "fragile": false,
+     "layer": 1,
+     "date": {
+      "vi": "thế kỷ 15 (tàu đắm ngoài khơi)",
+      "en": "15th century (offshore shipwreck)"
+     },
+     "story": {
+      "vi": "Gốm Chu Đậu của Việt Nam được tìm thấy trong con tàu đắm ngoài khơi, không phải trong phố cổ.",
+      "en": "Vietnamese Chu Dau ware was found in an offshore shipwreck, not in the old town."
+     },
+     "label": "true"
+    },
+    {
+     "id": "hoi_an_i",
+     "name": {
+      "vi": "Gốm Trung Hoa",
+      "en": "Chinese ceramic"
+     },
+     "fragile": false,
+     "layer": 1,
+     "date": {
+      "vi": "nhiều thời",
+      "en": "several periods"
+     },
+     "story": {
+      "vi": "Thương nhân Trung Hoa cũng để lại gốm ở Hội An.",
+      "en": "Chinese merchants also left ceramics in Hoi An."
+     },
+     "label": "true"
+    }
+   ],
+   "stars": [
+    50,
+    100,
+    101
+   ]
+  }
+ ]
+}

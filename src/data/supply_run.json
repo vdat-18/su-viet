@@ -1,0 +1,2770 @@
+{
+ "note": "AI draft, needs expert/teacher review. Game numbers are game-only, not historical figures.",
+ "levels": [
+  {
+   "id": "hc01",
+   "name": {
+    "vi": "Gạo lên Chí Linh",
+    "en": "Rice for Chi Linh"
+   },
+   "limit": 22,
+   "seed": 11,
+   "rain_pct": 0,
+   "brief": {
+    "vi": "1418: nghĩa quân Lam Sơn bị vây trên núi Chí Linh và thiếu lương. Hãy cho dân công gánh gạo từ làng lên núi. Chạm vào một dân công, rồi chạm nơi cần đến.",
+    "en": "1418: the Lam Son rebels are besieged on Chi Linh mountain and short of food. Send porters up with rice from the village. Tap a porter, then tap where to go."
+   },
+   "hint": {
+    "vi": "Dân công mang được 2 phần, đi mỏi thì nghỉ ở trạm nghỉ chân (nghỉ nhanh gấp đôi). Bấm Nhận để lấy gạo ở kho, rồi chạm trại.",
+    "en": "A porter carries 2 loads and tires on the trail; a rest stop restores stamina twice as fast. Press Load at the store, then tap the camp."
+   },
+   "nodes": [
+    {
+     "id": "v",
+     "vi": "Làng lúa",
+     "en": "Rice village",
+     "x": 12,
+     "y": 30,
+     "kind": "depot",
+     "stock": {
+      "rice": 12
+     }
+    },
+    {
+     "id": "r",
+     "vi": "Trạm nghỉ chân",
+     "en": "Rest stop",
+     "x": 50,
+     "y": 30,
+     "kind": "junction",
+     "rest": true
+    },
+    {
+     "id": "c",
+     "vi": "Trại Chí Linh",
+     "en": "Chi Linh camp",
+     "x": 88,
+     "y": 30,
+     "kind": "camp",
+     "rest": true
+    }
+   ],
+   "edges": [
+    {
+     "a": "v",
+     "b": "r",
+     "kind": "trail",
+     "days": 2,
+     "cap": 3
+    },
+    {
+     "a": "r",
+     "b": "c",
+     "kind": "trail",
+     "days": 2,
+     "cap": 3
+    }
+   ],
+   "units": [
+    {
+     "type": "porter",
+     "at": "v"
+    },
+    {
+     "type": "porter",
+     "at": "v"
+    },
+    {
+     "type": "porter",
+     "at": "v"
+    }
+   ],
+   "demands": [
+    {
+     "node": "c",
+     "good": "rice",
+     "n": 8,
+     "by": 20
+    }
+   ],
+   "fact": 0,
+   "plan": [
+    [
+     0,
+     0,
+     "load",
+     "rice",
+     2
+    ],
+    [
+     0,
+     0,
+     "go",
+     "c",
+     0
+    ],
+    [
+     0,
+     1,
+     "load",
+     "rice",
+     2
+    ],
+    [
+     0,
+     1,
+     "go",
+     "c",
+     0
+    ],
+    [
+     0,
+     2,
+     "load",
+     "rice",
+     2
+    ],
+    [
+     0,
+     2,
+     "go",
+     "c",
+     0
+    ],
+    [
+     4,
+     0,
+     "go",
+     "v",
+     0
+    ],
+    [
+     4,
+     1,
+     "go",
+     "v",
+     0
+    ],
+    [
+     4,
+     2,
+     "go",
+     "v",
+     0
+    ],
+    [
+     10,
+     0,
+     "load",
+     "rice",
+     2
+    ],
+    [
+     10,
+     0,
+     "go",
+     "c",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "hc02",
+   "name": {
+    "vi": "Hậu phương Nghệ An",
+    "en": "The Nghe An rear base"
+   },
+   "limit": 26,
+   "seed": 21,
+   "rain_pct": 20,
+   "brief": {
+    "vi": "1424-25: Nghệ An đông dân, được chọn làm hậu phương. Gạo đi theo sông bằng thuyền, muối đi đường mòn. Hai trại cần cả gạo lẫn muối.",
+    "en": "1424-25: Nghe An, large and populous, becomes the rear base. Rice goes by boat on the river, salt by the trail. Two camps need rice and salt."
+   },
+   "hint": {
+    "vi": "Thuyền chỉ đi sông, nhanh nhất nhưng chỉ ở đường thủy. Voi và dân công đi đường mòn. Trời mưa làm đường bộ chậm lại.",
+    "en": "Boats use rivers only but are fastest there. Elephants and porters use trails. Rain slows trails and roads."
+   },
+   "nodes": [
+    {
+     "id": "ra",
+     "vi": "Làng lúa",
+     "en": "Rice village",
+     "x": 10,
+     "y": 32,
+     "kind": "depot",
+     "stock": {
+      "rice": 14
+     }
+    },
+    {
+     "id": "sa",
+     "vi": "Kho muối",
+     "en": "Salt store",
+     "x": 14,
+     "y": 8,
+     "kind": "depot",
+     "stock": {
+      "salt": 6
+     }
+    },
+    {
+     "id": "bn",
+     "vi": "Bến sông",
+     "en": "River landing",
+     "x": 42,
+     "y": 28,
+     "kind": "junction",
+     "rest": true
+    },
+    {
+     "id": "dg",
+     "vi": "Trại Đỗ Gia",
+     "en": "Do Gia camp",
+     "x": 84,
+     "y": 12,
+     "kind": "camp",
+     "rest": true
+    },
+    {
+     "id": "tr",
+     "vi": "Trại trên núi",
+     "en": "Mountain camp",
+     "x": 78,
+     "y": 50,
+     "kind": "camp"
+    }
+   ],
+   "edges": [
+    {
+     "a": "ra",
+     "b": "bn",
+     "kind": "river",
+     "days": 2,
+     "cap": 3
+    },
+    {
+     "a": "ra",
+     "b": "bn",
+     "kind": "trail",
+     "days": 3,
+     "cap": 2
+    },
+    {
+     "a": "sa",
+     "b": "bn",
+     "kind": "river",
+     "days": 2,
+     "cap": 2
+    },
+    {
+     "a": "sa",
+     "b": "bn",
+     "kind": "trail",
+     "days": 2,
+     "cap": 2
+    },
+    {
+     "a": "bn",
+     "b": "dg",
+     "kind": "river",
+     "days": 3,
+     "cap": 3
+    },
+    {
+     "a": "bn",
+     "b": "tr",
+     "kind": "trail",
+     "days": 3,
+     "cap": 2
+    },
+    {
+     "a": "dg",
+     "b": "tr",
+     "kind": "trail",
+     "days": 4,
+     "cap": 2
+    }
+   ],
+   "units": [
+    {
+     "type": "boat",
+     "at": "ra"
+    },
+    {
+     "type": "porter",
+     "at": "ra"
+    },
+    {
+     "type": "porter",
+     "at": "ra"
+    },
+    {
+     "type": "elephant",
+     "at": "sa"
+    }
+   ],
+   "demands": [
+    {
+     "node": "dg",
+     "good": "rice",
+     "n": 6,
+     "by": 19
+    },
+    {
+     "node": "dg",
+     "good": "salt",
+     "n": 3,
+     "by": 21
+    },
+    {
+     "node": "tr",
+     "good": "rice",
+     "n": 4,
+     "by": 25
+    }
+   ],
+   "fact": 1,
+   "plan": [
+    [
+     0,
+     0,
+     "load",
+     "rice",
+     4
+    ],
+    [
+     0,
+     0,
+     "go",
+     "dg",
+     0
+    ],
+    [
+     0,
+     1,
+     "load",
+     "rice",
+     2
+    ],
+    [
+     0,
+     1,
+     "go",
+     "dg",
+     0
+    ],
+    [
+     0,
+     2,
+     "load",
+     "rice",
+     2
+    ],
+    [
+     0,
+     2,
+     "go",
+     "dg",
+     0
+    ],
+    [
+     0,
+     3,
+     "load",
+     "salt",
+     3
+    ],
+    [
+     0,
+     3,
+     "go",
+     "dg",
+     0
+    ],
+    [
+     4,
+     0,
+     "go",
+     "ra",
+     0
+    ],
+    [
+     10,
+     0,
+     "load",
+     "rice",
+     2
+    ],
+    [
+     10,
+     0,
+     "go",
+     "dg",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "hc03",
+   "name": {
+    "vi": "Vườn không nhà trống (1285)",
+    "en": "Empty fields (1285)"
+   },
+   "limit": 20,
+   "seed": 31,
+   "rain_pct": 0,
+   "brief": {
+    "vi": "1285: quân Nguyên tiến vào. Thóc ở các làng sẽ bị chiếm vào ngày ghi trên bản đồ. Hãy chuyển thóc đi trước, đến kho giấu trong rừng, đừng để địch có lương.",
+    "en": "1285: the Yuan army advances. Grain in the villages will be seized on the day shown on the map. Move it to the forest stores first so the invader finds none."
+   },
+   "hint": {
+    "vi": "Làng có hạn chót (ngày bị chiếm). Thóc còn ở làng hoặc trên người dân công đứng đó vào ngày ấy sẽ mất. Cứu làng sớm nhất trước.",
+    "en": "Each village has a seizure day. Grain left there, or carried by a unit standing there that day, is lost. Save the earliest village first."
+   },
+   "nodes": [
+    {
+     "id": "a",
+     "vi": "Làng ven đường A",
+     "en": "Roadside village A",
+     "x": 12,
+     "y": 10,
+     "kind": "village",
+     "stock": {
+      "rice": 6
+     },
+     "seize": 8
+    },
+    {
+     "id": "b",
+     "vi": "Làng B",
+     "en": "Village B",
+     "x": 40,
+     "y": 30,
+     "kind": "village",
+     "stock": {
+      "rice": 6
+     },
+     "seize": 11
+    },
+    {
+     "id": "c",
+     "vi": "Làng C",
+     "en": "Village C",
+     "x": 14,
+     "y": 50,
+     "kind": "village",
+     "stock": {
+      "rice": 6
+     },
+     "seize": 14
+    },
+    {
+     "id": "j",
+     "vi": "Bến sông",
+     "en": "River landing",
+     "x": 55,
+     "y": 12,
+     "kind": "junction",
+     "rest": true
+    },
+    {
+     "id": "h1",
+     "vi": "Kho trong rừng",
+     "en": "Forest store",
+     "x": 88,
+     "y": 14,
+     "kind": "camp"
+    },
+    {
+     "id": "h2",
+     "vi": "Kho trên núi",
+     "en": "Mountain store",
+     "x": 84,
+     "y": 50,
+     "kind": "camp"
+    }
+   ],
+   "edges": [
+    {
+     "a": "a",
+     "b": "j",
+     "kind": "river",
+     "days": 2,
+     "cap": 3
+    },
+    {
+     "a": "b",
+     "b": "j",
+     "kind": "river",
+     "days": 2,
+     "cap": 3
+    },
+    {
+     "a": "j",
+     "b": "h1",
+     "kind": "river",
+     "days": 2,
+     "cap": 3
+    },
+    {
+     "a": "b",
+     "b": "h2",
+     "kind": "trail",
+     "days": 3,
+     "cap": 2
+    },
+    {
+     "a": "c",
+     "b": "b",
+     "kind": "trail",
+     "days": 2,
+     "cap": 2
+    },
+    {
+     "a": "c",
+     "b": "h2",
+     "kind": "trail",
+     "days": 4,
+     "cap": 2
+    },
+    {
+     "a": "a",
+     "b": "b",
+     "kind": "trail",
+     "days": 3,
+     "cap": 2
+    }
+   ],
+   "units": [
+    {
+     "type": "boat",
+     "at": "j"
+    },
+    {
+     "type": "boat",
+     "at": "j"
+    },
+    {
+     "type": "porter",
+     "at": "a"
+    },
+    {
+     "type": "porter",
+     "at": "b"
+    },
+    {
+     "type": "porter",
+     "at": "c"
+    }
+   ],
+   "demands": [
+    {
+     "node": "h1",
+     "good": "rice",
+     "n": 9,
+     "by": 16
+    },
+    {
+     "node": "h2",
+     "good": "rice",
+     "n": 6,
+     "by": 19
+    }
+   ],
+   "fact": 2,
+   "plan": [
+    [
+     0,
+     0,
+     "go",
+     "b",
+     1
+    ],
+    [
+     0,
+     1,
+     "go",
+     "b",
+     1
+    ],
+    [
+     0,
+     4,
+     "load",
+     "rice",
+     2
+    ],
+    [
+     0,
+     4,
+     "go",
+     "h2",
+     1
+    ],
+    [
+     1,
+     3,
+     "load",
+     "rice",
+     2
+    ],
+    [
+     1,
+     3,
+     "go",
+     "h2",
+     1
+    ],
+    [
+     2,
+     0,
+     "load",
+     "rice",
+     4
+    ],
+    [
+     2,
+     0,
+     "go",
+     "h1",
+     1
+    ],
+    [
+     2,
+     2,
+     "go",
+     "c",
+     1
+    ],
+    [
+     3,
+     1,
+     "go",
+     "a",
+     1
+    ],
+    [
+     4,
+     3,
+     "go",
+     "c",
+     1
+    ],
+    [
+     4,
+     4,
+     "go",
+     "c",
+     1
+    ],
+    [
+     6,
+     0,
+     "go",
+     "a",
+     0
+    ],
+    [
+     7,
+     1,
+     "load",
+     "rice",
+     4
+    ],
+    [
+     7,
+     1,
+     "go",
+     "h1",
+     0
+    ],
+    [
+     11,
+     2,
+     "load",
+     "rice",
+     2
+    ],
+    [
+     11,
+     2,
+     "go",
+     "h2",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "hc04",
+   "name": {
+    "vi": "Chuyển thóc, chặn lương địch (1287-88)",
+    "en": "Moving grain, starving the invader (1287-88)"
+   },
+   "limit": 28,
+   "seed": 41,
+   "rain_pct": 25,
+   "brief": {
+    "vi": "1287-88: quân Nguyên thiếu lương, đoàn thuyền lương của chúng bị đánh tan. Ở đây bạn làm phần việc của dân: chở thóc các làng vào kho giấu trước khi địch tới. Có đoạn đường bị địch tuần tra.",
+    "en": "1287-88: the Yuan army runs short of food and its supply fleet is destroyed. Here you do the people's part: carry the grain of the villages to hidden stores before the enemy arrives. Some roads are patrolled."
+   },
+   "hint": {
+    "vi": "Đoạn đường có dấu chấm than là nơi địch tuần tra, hàng có thể bị tịch thu một nửa. Đi đường vòng có che chắn hoặc đợi dự báo.",
+    "en": "A road marked with ! is patrolled: half the cargo may be confiscated. Take a covered detour or wait for the forecast."
+   },
+   "nodes": [
+    {
+     "id": "v1",
+     "vi": "Làng 1",
+     "en": "Village 1",
+     "x": 10,
+     "y": 8,
+     "kind": "village",
+     "stock": {
+      "rice": 5
+     },
+     "seize": 7
+    },
+    {
+     "id": "v2",
+     "vi": "Làng 2",
+     "en": "Village 2",
+     "x": 28,
+     "y": 32,
+     "kind": "village",
+     "stock": {
+      "rice": 5
+     },
+     "seize": 9
+    },
+    {
+     "id": "v3",
+     "vi": "Làng 3",
+     "en": "Village 3",
+     "x": 10,
+     "y": 52,
+     "kind": "village",
+     "stock": {
+      "rice": 5
+     },
+     "seize": 12
+    },
+    {
+     "id": "v4",
+     "vi": "Làng 4",
+     "en": "Village 4",
+     "x": 46,
+     "y": 6,
+     "kind": "village",
+     "stock": {
+      "rice": 5
+     },
+     "seize": 13
+    },
+    {
+     "id": "j",
+     "vi": "Ngã ba sông",
+     "en": "River fork",
+     "x": 48,
+     "y": 32,
+     "kind": "junction",
+     "rest": true
+    },
+    {
+     "id": "h1",
+     "vi": "Kho giấu 1",
+     "en": "Hidden store 1",
+     "x": 90,
+     "y": 12,
+     "kind": "camp"
+    },
+    {
+     "id": "h2",
+     "vi": "Kho giấu 2",
+     "en": "Hidden store 2",
+     "x": 88,
+     "y": 52,
+     "kind": "camp",
+     "rest": true
+    }
+   ],
+   "edges": [
+    {
+     "a": "v1",
+     "b": "v4",
+     "kind": "trail",
+     "days": 2,
+     "cap": 2
+    },
+    {
+     "a": "v4",
+     "b": "j",
+     "kind": "river",
+     "days": 3,
+     "cap": 3,
+     "risk": 1
+    },
+    {
+     "a": "v2",
+     "b": "j",
+     "kind": "trail",
+     "days": 2,
+     "cap": 2,
+     "risk": 1
+    },
+    {
+     "a": "v3",
+     "b": "j",
+     "kind": "trail",
+     "days": 3,
+     "cap": 2
+    },
+    {
+     "a": "v3",
+     "b": "h2",
+     "kind": "trail",
+     "days": 4,
+     "cap": 2,
+     "cover": true
+    },
+    {
+     "a": "j",
+     "b": "h1",
+     "kind": "river",
+     "days": 3,
+     "cap": 3,
+     "risk": 1
+    },
+    {
+     "a": "j",
+     "b": "h2",
+     "kind": "trail",
+     "days": 3,
+     "cap": 2
+    },
+    {
+     "a": "v4",
+     "b": "h1",
+     "kind": "trail",
+     "days": 4,
+     "cap": 2,
+     "risk": 1
+    },
+    {
+     "a": "v1",
+     "b": "v2",
+     "kind": "trail",
+     "days": 3,
+     "cap": 2
+    }
+   ],
+   "units": [
+    {
+     "type": "boat",
+     "at": "j"
+    },
+    {
+     "type": "boat",
+     "at": "j"
+    },
+    {
+     "type": "porter",
+     "at": "v1"
+    },
+    {
+     "type": "porter",
+     "at": "v2"
+    },
+    {
+     "type": "porter",
+     "at": "v3"
+    },
+    {
+     "type": "elephant",
+     "at": "j"
+    }
+   ],
+   "demands": [
+    {
+     "node": "h1",
+     "good": "rice",
+     "n": 6,
+     "by": 20
+    },
+    {
+     "node": "h2",
+     "good": "rice",
+     "n": 5,
+     "by": 26
+    }
+   ],
+   "fact": 3,
+   "star_pct": [
+    75,
+    78,
+    80
+   ],
+   "plan": [
+    [
+     0,
+     0,
+     "go",
+     "v4",
+     1
+    ],
+    [
+     0,
+     1,
+     "go",
+     "v4",
+     1
+    ],
+    [
+     0,
+     2,
+     "load",
+     "rice",
+     2
+    ],
+    [
+     0,
+     2,
+     "go",
+     "h1",
+     1
+    ],
+    [
+     0,
+     3,
+     "load",
+     "rice",
+     2
+    ],
+    [
+     0,
+     3,
+     "go",
+     "h1",
+     1
+    ],
+    [
+     0,
+     4,
+     "load",
+     "rice",
+     2
+    ],
+    [
+     0,
+     4,
+     "go",
+     "h2",
+     0
+    ],
+    [
+     0,
+     5,
+     "go",
+     "v2",
+     1
+    ],
+    [
+     4,
+     5,
+     "load",
+     "rice",
+     4
+    ],
+    [
+     4,
+     5,
+     "go",
+     "h2",
+     0
+    ],
+    [
+     5,
+     4,
+     "go",
+     "v3",
+     1
+    ],
+    [
+     9,
+     1,
+     "load",
+     "rice",
+     1
+    ],
+    [
+     9,
+     1,
+     "go",
+     "h1",
+     1
+    ],
+    [
+     11,
+     2,
+     "go",
+     "v4",
+     1
+    ],
+    [
+     12,
+     0,
+     "load",
+     "rice",
+     3
+    ],
+    [
+     12,
+     0,
+     "go",
+     "h1",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "hc05",
+   "name": {
+    "vi": "Quang Trung hành quân (1788-89)",
+    "en": "Quang Trung's march (1788-89)"
+   },
+   "limit": 30,
+   "seed": 51,
+   "rain_pct": 20,
+   "brief": {
+    "vi": "Cuối 1788: Nguyễn Huệ lên ngôi, tuyển thêm quân ở Nghệ An rồi hành quân ra Bắc. Kho hậu cần phải đưa gạo và vũ khí lên các chặng trước khi quân tới. Cách tổ chức lương thực thật sự không được ghi rõ: đây chỉ là trò chơi.",
+    "en": "Late 1788: Nguyen Hue takes the throne, recruits in Nghe An and marches north. Stores must send rice and arms ahead to each stage before the army arrives. How the army was really fed is not well recorded: this is only a game."
+   },
+   "hint": {
+    "vi": "Xe bò chỉ đi đường cái. Voi khỏe, chở 4 phần. Chặng sau có hạn chót muộn hơn: giao chặng đầu trước.",
+    "en": "Ox carts use roads only. Elephants carry 4 loads. Later stages have later deadlines: serve the first stage first."
+   },
+   "nodes": [
+    {
+     "id": "na",
+     "vi": "Kho Nghệ An",
+     "en": "Nghe An store",
+     "x": 10,
+     "y": 50,
+     "kind": "depot",
+     "rest": true,
+     "stock": {
+      "rice": 14,
+      "arrows": 6
+     }
+    },
+    {
+     "id": "th",
+     "vi": "Kho Thanh Hóa",
+     "en": "Thanh Hoa store",
+     "x": 40,
+     "y": 48,
+     "kind": "depot",
+     "rest": true,
+     "stock": {
+      "rice": 8
+     }
+    },
+    {
+     "id": "tha",
+     "vi": "Chặng Thọ Hạc",
+     "en": "Tho Hac stage",
+     "x": 52,
+     "y": 32,
+     "kind": "camp",
+     "rest": true
+    },
+    {
+     "id": "tm",
+     "vi": "Chặng Tam Điệp",
+     "en": "Tam Diep stage",
+     "x": 76,
+     "y": 22,
+     "kind": "camp",
+     "rest": true
+    },
+    {
+     "id": "hn",
+     "vi": "Chặng cuối",
+     "en": "Final stage",
+     "x": 92,
+     "y": 6,
+     "kind": "camp"
+    },
+    {
+     "id": "mid",
+     "vi": "Ngã ba đường",
+     "en": "Crossroads",
+     "x": 30,
+     "y": 28,
+     "kind": "junction"
+    }
+   ],
+   "edges": [
+    {
+     "a": "na",
+     "b": "th",
+     "kind": "road",
+     "days": 3,
+     "cap": 3
+    },
+    {
+     "a": "th",
+     "b": "tha",
+     "kind": "road",
+     "days": 2,
+     "cap": 3
+    },
+    {
+     "a": "tha",
+     "b": "tm",
+     "kind": "road",
+     "days": 3,
+     "cap": 3
+    },
+    {
+     "a": "tm",
+     "b": "hn",
+     "kind": "trail",
+     "days": 3,
+     "cap": 2
+    },
+    {
+     "a": "na",
+     "b": "mid",
+     "kind": "trail",
+     "days": 3,
+     "cap": 2
+    },
+    {
+     "a": "mid",
+     "b": "tha",
+     "kind": "trail",
+     "days": 3,
+     "cap": 2
+    },
+    {
+     "a": "th",
+     "b": "tm",
+     "kind": "trail",
+     "days": 4,
+     "cap": 2,
+     "risk": 1,
+     "cover": true
+    }
+   ],
+   "units": [
+    {
+     "type": "elephant",
+     "at": "na"
+    },
+    {
+     "type": "elephant",
+     "at": "na"
+    },
+    {
+     "type": "cart",
+     "at": "na"
+    },
+    {
+     "type": "cart",
+     "at": "th"
+    },
+    {
+     "type": "porter",
+     "at": "na"
+    },
+    {
+     "type": "porter",
+     "at": "th"
+    }
+   ],
+   "demands": [
+    {
+     "node": "tha",
+     "good": "rice",
+     "n": 6,
+     "by": 12
+    },
+    {
+     "node": "tha",
+     "good": "arrows",
+     "n": 3,
+     "by": 14
+    },
+    {
+     "node": "tm",
+     "good": "rice",
+     "n": 8,
+     "by": 20
+    },
+    {
+     "node": "tm",
+     "good": "arrows",
+     "n": 3,
+     "by": 22
+    },
+    {
+     "node": "hn",
+     "good": "rice",
+     "n": 5,
+     "by": 27
+    }
+   ],
+   "fact": 4,
+   "star_pct": [
+    75,
+    78,
+    80
+   ],
+   "plan": [
+    [
+     0,
+     0,
+     "load",
+     "rice",
+     4
+    ],
+    [
+     0,
+     0,
+     "go",
+     "tha",
+     1
+    ],
+    [
+     0,
+     1,
+     "load",
+     "rice",
+     4
+    ],
+    [
+     0,
+     1,
+     "go",
+     "tha",
+     0
+    ],
+    [
+     0,
+     4,
+     "load",
+     "rice",
+     2
+    ],
+    [
+     0,
+     4,
+     "go",
+     "tha",
+     1
+    ],
+    [
+     0,
+     5,
+     "load",
+     "rice",
+     2
+    ],
+    [
+     0,
+     5,
+     "go",
+     "tm",
+     1
+    ],
+    [
+     1,
+     2,
+     "load",
+     "arrows",
+     3
+    ],
+    [
+     1,
+     2,
+     "go",
+     "tha",
+     1
+    ],
+    [
+     1,
+     3,
+     "load",
+     "rice",
+     2
+    ],
+    [
+     1,
+     3,
+     "go",
+     "tha",
+     1
+    ],
+    [
+     4,
+     3,
+     "go",
+     "th",
+     0
+    ],
+    [
+     5,
+     5,
+     "go",
+     "th",
+     1
+    ],
+    [
+     6,
+     0,
+     "go",
+     "th",
+     1
+    ],
+    [
+     6,
+     1,
+     "go",
+     "tm",
+     0
+    ],
+    [
+     6,
+     3,
+     "go",
+     "na",
+     0
+    ],
+    [
+     9,
+     4,
+     "go",
+     "tm",
+     1
+    ],
+    [
+     10,
+     0,
+     "load",
+     "rice",
+     4
+    ],
+    [
+     10,
+     0,
+     "go",
+     "tm",
+     0
+    ],
+    [
+     11,
+     2,
+     "go",
+     "na",
+     1
+    ],
+    [
+     12,
+     1,
+     "go",
+     "na",
+     0
+    ],
+    [
+     12,
+     3,
+     "load",
+     "arrows",
+     3
+    ],
+    [
+     12,
+     3,
+     "go",
+     "tm",
+     1
+    ],
+    [
+     13,
+     5,
+     "go",
+     "na",
+     0
+    ],
+    [
+     14,
+     4,
+     "go",
+     "na",
+     0
+    ],
+    [
+     17,
+     5,
+     "load",
+     "rice",
+     1
+    ],
+    [
+     17,
+     5,
+     "go",
+     "hn",
+     0
+    ],
+    [
+     19,
+     0,
+     "go",
+     "hn",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "hc06",
+   "name": {
+    "vi": "Dân công hỏa tuyến (1954)",
+    "en": "Front-line porters (1954)"
+   },
+   "limit": 32,
+   "seed": 61,
+   "rain_pct": 30,
+   "brief": {
+    "vi": "Điện Biên Phủ 1954: gạo, đạn, thuốc phải đi qua núi tới mặt trận. Xe đạp thồ và dân công là đôi chân của chiến dịch. Có đoạn đường bị máy bay địch đánh phá.",
+    "en": "Dien Bien Phu 1954: rice, ammunition and medicine must cross the mountains to the front. Pack bicycles and porters carry the campaign. Some road sections are attacked from the air."
+   },
+   "hint": {
+    "vi": "Xe đạp thồ nhanh trên đường cái và đi được cả đường mòn. Đường có che chắn (cây rừng) ít bị đánh hơn. Gửi thuốc trước: hạn chót sớm.",
+    "en": "Pack bicycles are quick on roads and can take trails. Covered roads (forest) are attacked less. Send medicine first: its deadline is early."
+   },
+   "nodes": [
+    {
+     "id": "kh",
+     "vi": "Kho hậu phương",
+     "en": "Rear store",
+     "x": 8,
+     "y": 46,
+     "kind": "depot",
+     "rest": true,
+     "stock": {
+      "rice": 14,
+      "arrows": 10,
+      "medicine": 4
+     }
+    },
+    {
+     "id": "tg",
+     "vi": "Trạm Tuần Giáo",
+     "en": "Tuan Giao station",
+     "x": 38,
+     "y": 40,
+     "kind": "junction",
+     "rest": true
+    },
+    {
+     "id": "mp",
+     "vi": "Trạm Mường Phăng",
+     "en": "Muong Phang station",
+     "x": 64,
+     "y": 26,
+     "kind": "junction",
+     "rest": true
+    },
+    {
+     "id": "pd",
+     "vi": "Trận địa pháo",
+     "en": "Artillery position",
+     "x": 92,
+     "y": 10,
+     "kind": "camp"
+    },
+    {
+     "id": "bx",
+     "vi": "Bệnh xá dã chiến",
+     "en": "Field hospital",
+     "x": 86,
+     "y": 38,
+     "kind": "camp"
+    },
+    {
+     "id": "ct",
+     "vi": "Chốt tiền tiêu",
+     "en": "Forward post",
+     "x": 68,
+     "y": 6,
+     "kind": "camp"
+    }
+   ],
+   "edges": [
+    {
+     "a": "kh",
+     "b": "tg",
+     "kind": "road",
+     "days": 3,
+     "cap": 3,
+     "risk": 1
+    },
+    {
+     "a": "tg",
+     "b": "mp",
+     "kind": "road",
+     "days": 3,
+     "cap": 3,
+     "risk": 2
+    },
+    {
+     "a": "tg",
+     "b": "mp",
+     "kind": "trail",
+     "days": 4,
+     "cap": 2,
+     "risk": 1,
+     "cover": true
+    },
+    {
+     "a": "mp",
+     "b": "pd",
+     "kind": "trail",
+     "days": 3,
+     "cap": 2,
+     "risk": 2,
+     "cover": true
+    },
+    {
+     "a": "mp",
+     "b": "bx",
+     "kind": "trail",
+     "days": 2,
+     "cap": 2,
+     "risk": 1
+    },
+    {
+     "a": "mp",
+     "b": "ct",
+     "kind": "trail",
+     "days": 3,
+     "cap": 2,
+     "cover": true
+    },
+    {
+     "a": "pd",
+     "b": "ct",
+     "kind": "trail",
+     "days": 3,
+     "cap": 2
+    }
+   ],
+   "units": [
+    {
+     "type": "bicycle",
+     "at": "kh"
+    },
+    {
+     "type": "bicycle",
+     "at": "kh"
+    },
+    {
+     "type": "bicycle",
+     "at": "kh"
+    },
+    {
+     "type": "bicycle",
+     "at": "kh"
+    },
+    {
+     "type": "porter",
+     "at": "kh"
+    },
+    {
+     "type": "porter",
+     "at": "tg"
+    },
+    {
+     "type": "porter",
+     "at": "mp"
+    }
+   ],
+   "demands": [
+    {
+     "node": "bx",
+     "good": "medicine",
+     "n": 4,
+     "by": 20
+    },
+    {
+     "node": "pd",
+     "good": "arrows",
+     "n": 8,
+     "by": 26
+    },
+    {
+     "node": "ct",
+     "good": "rice",
+     "n": 6,
+     "by": 30
+    },
+    {
+     "node": "bx",
+     "good": "rice",
+     "n": 2,
+     "by": 30
+    }
+   ],
+   "fact": 5,
+   "star_pct": [
+    80,
+    85,
+    90
+   ],
+   "plan": [
+    [
+     0,
+     0,
+     "load",
+     "rice",
+     3
+    ],
+    [
+     0,
+     0,
+     "go",
+     "bx",
+     0
+    ],
+    [
+     0,
+     1,
+     "load",
+     "arrows",
+     3
+    ],
+    [
+     0,
+     1,
+     "go",
+     "pd",
+     1
+    ],
+    [
+     0,
+     3,
+     "load",
+     "rice",
+     3
+    ],
+    [
+     0,
+     3,
+     "go",
+     "bx",
+     1
+    ],
+    [
+     0,
+     4,
+     "load",
+     "arrows",
+     2
+    ],
+    [
+     0,
+     4,
+     "go",
+     "pd",
+     0
+    ],
+    [
+     0,
+     5,
+     "go",
+     "kh",
+     1
+    ],
+    [
+     0,
+     6,
+     "go",
+     "kh",
+     1
+    ],
+    [
+     1,
+     2,
+     "load",
+     "medicine",
+     3
+    ],
+    [
+     1,
+     2,
+     "go",
+     "bx",
+     1
+    ],
+    [
+     7,
+     5,
+     "load",
+     "arrows",
+     2
+    ],
+    [
+     8,
+     5,
+     "go",
+     "pd",
+     1
+    ],
+    [
+     10,
+     0,
+     "go",
+     "ct",
+     0
+    ],
+    [
+     10,
+     3,
+     "go",
+     "ct",
+     1
+    ],
+    [
+     13,
+     1,
+     "go",
+     "kh",
+     0
+    ],
+    [
+     13,
+     2,
+     "go",
+     "kh",
+     0
+    ],
+    [
+     13,
+     6,
+     "load",
+     "rice",
+     2
+    ],
+    [
+     13,
+     6,
+     "go",
+     "ct",
+     1
+    ],
+    [
+     18,
+     4,
+     "go",
+     "kh",
+     1
+    ],
+    [
+     20,
+     0,
+     "go",
+     "kh",
+     0
+    ],
+    [
+     23,
+     3,
+     "go",
+     "kh",
+     1
+    ],
+    [
+     25,
+     1,
+     "load",
+     "medicine",
+     1
+    ],
+    [
+     25,
+     1,
+     "unload"
+    ],
+    [
+     25,
+     5,
+     "go",
+     "kh",
+     1
+    ],
+    [
+     26,
+     1,
+     "load",
+     "medicine",
+     1
+    ],
+    [
+     26,
+     1,
+     "unload"
+    ],
+    [
+     30,
+     1,
+     "load",
+     "medicine",
+     1
+    ],
+    [
+     30,
+     1,
+     "unload"
+    ]
+   ]
+  },
+  {
+   "id": "hc07",
+   "name": {
+    "vi": "Đường mòn những năm đầu (1959-64)",
+    "en": "The early trail (1959-64)"
+   },
+   "limit": 36,
+   "seed": 71,
+   "rain_pct": 35,
+   "brief": {
+    "vi": "Từ 1959, Đoàn 559 mở đường vận chuyển qua Trường Sơn. Những năm đầu hàng đi bằng sức người, xe đạp và xe bò. Mùa mưa làm đường chậm, đất sạt lở. Hãy tính các trạm nghỉ.",
+    "en": "From 1959 Group 559 opens a transport route across the Truong Son range. In the early years goods move by human labour, bicycles and ox carts. The rainy season slows the track and landslides cut it. Plan your rest stations."
+   },
+   "hint": {
+    "vi": "Sạt lở (dấu chấm than) làm mất hàng. Xem dự báo của ngày mai. Đường dài 4 ngày cần dân công nghỉ đầy sức trước khi đi.",
+    "en": "Landslides (!) cost cargo. Read tomorrow's forecast. A 4-day section needs a porter to rest to full stamina first."
+   },
+   "nodes": [
+    {
+     "id": "n",
+     "vi": "Kho miền Bắc",
+     "en": "Northern store",
+     "x": 8,
+     "y": 10,
+     "kind": "depot",
+     "rest": true,
+     "stock": {
+      "rice": 12,
+      "salt": 6,
+      "medicine": 4
+     }
+    },
+    {
+     "id": "s1",
+     "vi": "Trạm 1",
+     "en": "Station 1",
+     "x": 30,
+     "y": 20,
+     "kind": "junction",
+     "rest": true
+    },
+    {
+     "id": "s2",
+     "vi": "Trạm 2",
+     "en": "Station 2",
+     "x": 52,
+     "y": 30,
+     "kind": "junction",
+     "rest": true
+    },
+    {
+     "id": "s3",
+     "vi": "Trạm 3",
+     "en": "Station 3",
+     "x": 70,
+     "y": 24,
+     "kind": "junction",
+     "rest": true
+    },
+    {
+     "id": "c1",
+     "vi": "Đơn vị phía Nam 1",
+     "en": "Southern unit 1",
+     "x": 92,
+     "y": 12,
+     "kind": "camp"
+    },
+    {
+     "id": "c2",
+     "vi": "Đơn vị phía Nam 2",
+     "en": "Southern unit 2",
+     "x": 90,
+     "y": 50,
+     "kind": "camp",
+     "rest": true
+    }
+   ],
+   "edges": [
+    {
+     "a": "n",
+     "b": "s1",
+     "kind": "road",
+     "days": 3,
+     "cap": 3
+    },
+    {
+     "a": "s1",
+     "b": "s2",
+     "kind": "trail",
+     "days": 3,
+     "cap": 2
+    },
+    {
+     "a": "s1",
+     "b": "s2",
+     "kind": "road",
+     "days": 4,
+     "cap": 2,
+     "risk": 2
+    },
+    {
+     "a": "s2",
+     "b": "s3",
+     "kind": "trail",
+     "days": 3,
+     "cap": 2,
+     "risk": 1,
+     "cover": true
+    },
+    {
+     "a": "s3",
+     "b": "c1",
+     "kind": "trail",
+     "days": 3,
+     "cap": 2,
+     "risk": 1
+    },
+    {
+     "a": "s2",
+     "b": "c2",
+     "kind": "trail",
+     "days": 4,
+     "cap": 2,
+     "risk": 1,
+     "cover": true
+    },
+    {
+     "a": "s3",
+     "b": "c2",
+     "kind": "trail",
+     "days": 4,
+     "cap": 2,
+     "risk": 1
+    }
+   ],
+   "units": [
+    {
+     "type": "porter",
+     "at": "n"
+    },
+    {
+     "type": "porter",
+     "at": "n"
+    },
+    {
+     "type": "porter",
+     "at": "n"
+    },
+    {
+     "type": "bicycle",
+     "at": "n"
+    },
+    {
+     "type": "bicycle",
+     "at": "n"
+    },
+    {
+     "type": "cart",
+     "at": "n"
+    },
+    {
+     "type": "cart",
+     "at": "n"
+    }
+   ],
+   "demands": [
+    {
+     "node": "c1",
+     "good": "rice",
+     "n": 4,
+     "by": 28
+    },
+    {
+     "node": "c1",
+     "good": "medicine",
+     "n": 2,
+     "by": 34
+    },
+    {
+     "node": "c2",
+     "good": "salt",
+     "n": 2,
+     "by": 30
+    },
+    {
+     "node": "c2",
+     "good": "rice",
+     "n": 3,
+     "by": 34
+    }
+   ],
+   "fact": 6,
+   "star_pct": [
+    55,
+    70,
+    80
+   ],
+   "plan": [
+    [
+     0,
+     1,
+     "load",
+     "rice",
+     2
+    ],
+    [
+     0,
+     1,
+     "go",
+     "c1",
+     1
+    ],
+    [
+     0,
+     2,
+     "load",
+     "rice",
+     2
+    ],
+    [
+     0,
+     2,
+     "go",
+     "c1",
+     1
+    ],
+    [
+     0,
+     3,
+     "load",
+     "rice",
+     3
+    ],
+    [
+     0,
+     3,
+     "go",
+     "c2",
+     0
+    ],
+    [
+     0,
+     4,
+     "load",
+     "salt",
+     2
+    ],
+    [
+     0,
+     4,
+     "go",
+     "c2",
+     0
+    ],
+    [
+     1,
+     0,
+     "load",
+     "medicine",
+     2
+    ],
+    [
+     1,
+     0,
+     "go",
+     "c1",
+     1
+    ],
+    [
+     19,
+     3,
+     "go",
+     "n",
+     0
+    ],
+    [
+     20,
+     1,
+     "go",
+     "n",
+     0
+    ],
+    [
+     21,
+     2,
+     "go",
+     "n",
+     1
+    ],
+    [
+     21,
+     4,
+     "go",
+     "n",
+     0
+    ],
+    [
+     25,
+     0,
+     "go",
+     "n",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "hc08",
+   "name": {
+    "vi": "Mạng đường Trường Sơn (thập niên 1970)",
+    "en": "The Truong Son network (1970s)"
+   },
+   "limit": 32,
+   "seed": 81,
+   "rain_pct": 35,
+   "brief": {
+    "vi": "Những năm 1970 mạng đường dày lên, có xe tải, trạm nghỉ và nhiều đường tránh. Bạn điều phối cả xe tải, xe đạp và dân công cho ba điểm cần hàng, với hạn chót khác nhau.",
+    "en": "By the 1970s the network is dense, with trucks, rest stations and many bypasses. You coordinate trucks, bicycles and porters for three points that need goods, each with its own deadline."
+   },
+   "hint": {
+    "vi": "Xe tải chở 6 phần nhưng chỉ chạy đường cái, và đường cái hay bị hư. Dùng đường mòn có che chắn làm đường tránh. Dùng kho trung chuyển.",
+    "en": "Trucks carry 6 loads but only use roads, and roads get damaged. Use covered trails as bypasses. Use relay stores."
+   },
+   "nodes": [
+    {
+     "id": "d1",
+     "vi": "Kho gạo và đạn",
+     "en": "Rice and arms store",
+     "x": 6,
+     "y": 30,
+     "kind": "depot",
+     "rest": true,
+     "stock": {
+      "rice": 20,
+      "arrows": 10
+     }
+    },
+    {
+     "id": "d2",
+     "vi": "Kho thuốc và muối",
+     "en": "Medicine and salt store",
+     "x": 8,
+     "y": 54,
+     "kind": "depot",
+     "rest": true,
+     "stock": {
+      "medicine": 5,
+      "salt": 6
+     }
+    },
+    {
+     "id": "a",
+     "vi": "Trạm A",
+     "en": "Station A",
+     "x": 30,
+     "y": 34,
+     "kind": "junction",
+     "rest": true
+    },
+    {
+     "id": "b",
+     "vi": "Trạm B",
+     "en": "Station B",
+     "x": 50,
+     "y": 20,
+     "kind": "junction",
+     "rest": true
+    },
+    {
+     "id": "c",
+     "vi": "Trạm C",
+     "en": "Station C",
+     "x": 52,
+     "y": 46,
+     "kind": "junction",
+     "rest": true
+    },
+    {
+     "id": "e",
+     "vi": "Trạm D",
+     "en": "Station D",
+     "x": 72,
+     "y": 34,
+     "kind": "junction",
+     "rest": true
+    },
+    {
+     "id": "t1",
+     "vi": "Đơn vị 1",
+     "en": "Unit 1",
+     "x": 92,
+     "y": 8,
+     "kind": "camp"
+    },
+    {
+     "id": "t2",
+     "vi": "Đơn vị 2",
+     "en": "Unit 2",
+     "x": 94,
+     "y": 30,
+     "kind": "camp"
+    },
+    {
+     "id": "t3",
+     "vi": "Đơn vị 3",
+     "en": "Unit 3",
+     "x": 90,
+     "y": 54,
+     "kind": "camp"
+    }
+   ],
+   "edges": [
+    {
+     "a": "d1",
+     "b": "a",
+     "kind": "road",
+     "days": 2,
+     "cap": 4,
+     "risk": 1
+    },
+    {
+     "a": "d2",
+     "b": "a",
+     "kind": "road",
+     "days": 3,
+     "cap": 3,
+     "risk": 1
+    },
+    {
+     "a": "a",
+     "b": "b",
+     "kind": "road",
+     "days": 2,
+     "cap": 4,
+     "risk": 2
+    },
+    {
+     "a": "a",
+     "b": "c",
+     "kind": "road",
+     "days": 2,
+     "cap": 4,
+     "risk": 2
+    },
+    {
+     "a": "a",
+     "b": "b",
+     "kind": "trail",
+     "days": 3,
+     "cap": 2,
+     "risk": 1,
+     "cover": true
+    },
+    {
+     "a": "a",
+     "b": "c",
+     "kind": "trail",
+     "days": 3,
+     "cap": 2,
+     "risk": 1,
+     "cover": true
+    },
+    {
+     "a": "b",
+     "b": "e",
+     "kind": "road",
+     "days": 2,
+     "cap": 4,
+     "risk": 2
+    },
+    {
+     "a": "c",
+     "b": "e",
+     "kind": "road",
+     "days": 2,
+     "cap": 4,
+     "risk": 2
+    },
+    {
+     "a": "b",
+     "b": "t1",
+     "kind": "road",
+     "days": 3,
+     "cap": 3,
+     "risk": 2
+    },
+    {
+     "a": "e",
+     "b": "t2",
+     "kind": "road",
+     "days": 2,
+     "cap": 3,
+     "risk": 2
+    },
+    {
+     "a": "c",
+     "b": "t3",
+     "kind": "road",
+     "days": 3,
+     "cap": 3,
+     "risk": 2
+    },
+    {
+     "a": "e",
+     "b": "t1",
+     "kind": "trail",
+     "days": 3,
+     "cap": 2,
+     "risk": 1,
+     "cover": true
+    },
+    {
+     "a": "e",
+     "b": "t3",
+     "kind": "trail",
+     "days": 3,
+     "cap": 2,
+     "risk": 1,
+     "cover": true
+    },
+    {
+     "a": "b",
+     "b": "e",
+     "kind": "trail",
+     "days": 3,
+     "cap": 2,
+     "cover": true
+    }
+   ],
+   "units": [
+    {
+     "type": "truck",
+     "at": "d1"
+    },
+    {
+     "type": "truck",
+     "at": "d1"
+    },
+    {
+     "type": "truck",
+     "at": "d2"
+    },
+    {
+     "type": "bicycle",
+     "at": "d1"
+    },
+    {
+     "type": "bicycle",
+     "at": "a"
+    },
+    {
+     "type": "porter",
+     "at": "d2"
+    },
+    {
+     "type": "porter",
+     "at": "a"
+    },
+    {
+     "type": "porter",
+     "at": "c"
+    }
+   ],
+   "demands": [
+    {
+     "node": "t1",
+     "good": "rice",
+     "n": 8,
+     "by": 22
+    },
+    {
+     "node": "t1",
+     "good": "arrows",
+     "n": 4,
+     "by": 26
+    },
+    {
+     "node": "t2",
+     "good": "medicine",
+     "n": 4,
+     "by": 20
+    },
+    {
+     "node": "t2",
+     "good": "rice",
+     "n": 6,
+     "by": 28
+    },
+    {
+     "node": "t3",
+     "good": "salt",
+     "n": 4,
+     "by": 24
+    },
+    {
+     "node": "t3",
+     "good": "arrows",
+     "n": 6,
+     "by": 30
+    },
+    {
+     "node": "t3",
+     "good": "rice",
+     "n": 6,
+     "by": 32
+    }
+   ],
+   "fact": 7,
+   "star_pct": [
+    75,
+    85,
+    90
+   ],
+   "plan": [
+    [
+     0,
+     0,
+     "load",
+     "rice",
+     6
+    ],
+    [
+     0,
+     0,
+     "go",
+     "t1",
+     1
+    ],
+    [
+     0,
+     1,
+     "load",
+     "rice",
+     6
+    ],
+    [
+     0,
+     1,
+     "go",
+     "t2",
+     1
+    ],
+    [
+     0,
+     2,
+     "load",
+     "salt",
+     4
+    ],
+    [
+     0,
+     2,
+     "go",
+     "t3",
+     1
+    ],
+    [
+     0,
+     3,
+     "load",
+     "arrows",
+     3
+    ],
+    [
+     0,
+     3,
+     "go",
+     "t1",
+     1
+    ],
+    [
+     0,
+     4,
+     "go",
+     "d2",
+     1
+    ],
+    [
+     0,
+     5,
+     "load",
+     "medicine",
+     2
+    ],
+    [
+     0,
+     5,
+     "go",
+     "t2",
+     1
+    ],
+    [
+     0,
+     6,
+     "go",
+     "d2",
+     1
+    ],
+    [
+     0,
+     7,
+     "go",
+     "d2",
+     1
+    ],
+    [
+     3,
+     4,
+     "load",
+     "medicine",
+     2
+    ],
+    [
+     3,
+     4,
+     "go",
+     "t2",
+     1
+    ],
+    [
+     6,
+     0,
+     "go",
+     "d1",
+     1
+    ],
+    [
+     6,
+     1,
+     "go",
+     "d1",
+     1
+    ],
+    [
+     6,
+     2,
+     "go",
+     "d1",
+     1
+    ],
+    [
+     6,
+     6,
+     "go",
+     "d1",
+     1
+    ],
+    [
+     8,
+     7,
+     "go",
+     "d1",
+     1
+    ],
+    [
+     9,
+     3,
+     "go",
+     "d1",
+     1
+    ],
+    [
+     11,
+     0,
+     "load",
+     "rice",
+     6
+    ],
+    [
+     11,
+     0,
+     "go",
+     "t1",
+     1
+    ],
+    [
+     11,
+     1,
+     "load",
+     "arrows",
+     6
+    ],
+    [
+     11,
+     1,
+     "go",
+     "t1",
+     1
+    ],
+    [
+     11,
+     2,
+     "load",
+     "rice",
+     2
+    ],
+    [
+     11,
+     2,
+     "go",
+     "t3",
+     1
+    ],
+    [
+     15,
+     6,
+     "load",
+     "arrows",
+     1
+    ],
+    [
+     15,
+     6,
+     "go",
+     "t3",
+     1
+    ],
+    [
+     18,
+     0,
+     "go",
+     "t3",
+     1
+    ],
+    [
+     18,
+     1,
+     "go",
+     "t3",
+     1
+    ],
+    [
+     18,
+     2,
+     "go",
+     "d2",
+     1
+    ],
+    [
+     18,
+     5,
+     "go",
+     "d2",
+     1
+    ],
+    [
+     18,
+     7,
+     "go",
+     "d2",
+     1
+    ],
+    [
+     20,
+     4,
+     "go",
+     "d2",
+     1
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "f01",
+   "label": "true",
+   "vi": "Năm 1418 nghĩa quân Lê Lợi bị quân Minh vây trên núi Chí Linh và thiếu lương thực. Theo các tổng hợp lịch sử, đến năm 1423 nghĩa quân sống bằng măng và rau rừng, và Lê Lợi cho giết voi, ngựa chiến để nuôi quân. Tháng 2 năm 1418, ông cũng cử sứ sang Lan Xang xin lương thực, vũ khí và voi. Con số trong trò chơi chỉ là số liệu của trò chơi, không phải lịch sử.",
+   "en": "In 1418 Le Loi's force was besieged by Ming troops on Chi Linh mountain and short of food. Historical summaries say that by 1423 the army lived on bamboo shoots and vegetables and Le Loi had elephants and war horses killed to feed the troops. In February 1418 he also sent envoys to Lan Xang to ask for food, weapons and elephants. The numbers in the game are game numbers, not history.",
+   "sources": [
+    "Wikipedia, Lam Son uprising (summarising Dai Viet su ky toan thu and Lam Son thuc luc)"
+   ]
+  },
+  {
+   "id": "f02",
+   "label": "true",
+   "vi": "Cuối năm 1424 Nguyễn Chích khuyên nên vào Nghệ An: vùng rộng, đông dân, là hậu phương lý tưởng. Năm 1425 Đinh Liệt đóng giữ Đỗ Gia để giữ đường tiếp tế và chặn viện binh, và tháng 6 năm 1425 Đinh Lễ phục kích đoàn tàu thuyền chở lương của quân Minh ở Động Đình. Một mạng lưới 'trạm gạo' cụ thể thì tôi chưa tìm được nguồn, nên trò chơi chỉ minh họa.",
+   "en": "In late 1424 Nguyen Chich advised moving into Nghe An: a large, populous region that made an ideal rear base. In 1425 Dinh Liet garrisoned Do Gia to hold the supply route and block reinforcements, and in June 1425 Dinh Le ambushed Ming supply convoys at Dong Dinh. I found no source for a specific network of rice stations, so the game only illustrates the idea.",
+   "sources": [
+    "Wikipedia, Lam Son uprising"
+   ]
+  },
+  {
+   "id": "f03",
+   "label": "true",
+   "vi": "Năm 1285 mạng lưới tiếp tế của quân Nguyên bị kéo dài quá sức. Khi chiếm Thăng Long, chúng thấy thóc trong thành đã được chuyển đi, không còn lương để dùng, và phải rút khỏi thành ngày 9 tháng 6 năm 1285. Cách làm này về sau thường gọi là 'vườn không nhà trống'. Làng và ngày bị chiếm trong trò chơi là hư cấu.",
+   "en": "In 1285 the Yuan supply network was stretched too far. When they took Thang Long they found the city's grain had been removed, so they had no supplies there, and they left the city on 9 June 1285. This approach is often later called 'empty gardens, empty houses' (vuon khong nha trong). The villages and seizure days in the game are invented.",
+   "sources": [
+    "Wikipedia, Mongol invasions of Vietnam"
+   ]
+  },
+  {
+   "id": "f04",
+   "label": "disputed",
+   "vi": "Tháng 1 năm 1288 thủy quân Trần dưới quyền Trần Khánh Dư đánh đoàn thuyền lương của Trương Văn Hổ trước khi nó tới được quân Thoát Hoan. Các nguồn khác nhau về chi tiết: bị đánh tan hay bị bắt. Ngày 5 tháng 3 năm 1288 vì thiếu lương, quân Nguyên phải lui về Vạn Kiếp, rồi rút về nước từ 30 tháng 3. Những làng giấu thóc trong màn chơi là hư cấu.",
+   "en": "In January 1288 the Tran navy under Tran Khanh Du attacked Zhang Wenhu's supply fleet before it reached Toghon's army. Sources differ on the detail: destroyed or captured. On 5 March 1288 lack of food forced the Yuan army back to Van Kiep, and it began the retreat to China on 30 March. The villages hiding grain in this level are invented.",
+   "sources": [
+    "Wikipedia, Mongol invasions of Vietnam"
+   ]
+  },
+  {
+   "id": "f05",
+   "label": "true",
+   "vi": "Ngày 22 tháng 12 năm 1788 Nguyễn Huệ lên ngôi hoàng đế, lấy hiệu Quang Trung. Ông tuyển thêm quân ở Nghệ An rồi hành quân ra Bắc. Các tài liệu nêu khoảng 60.000 quân khi xuất phát và khoảng 100.000 sau khi tuyển (con số chưa chắc chắn). Ngày 15 tháng 1 năm 1789 ông tới Tam Điệp và chia quân thành năm đạo, rồi đánh trận Ngọc Hồi - Đống Đa dịp Tết. Việc nuôi quân cụ thể trên đường hành quân không được ghi rõ trong các nguồn tôi đọc.",
+   "en": "On 22 December 1788 Nguyen Hue proclaimed himself emperor as Quang Trung. He recruited more men in Nghe An and marched north. Sources give about 60,000 troops at the start and about 100,000 after recruiting (the figures are uncertain). On 15 January 1789 he reached Tam Diep and divided his army into five columns, then fought the Ngoc Hoi - Dong Da battle over Tet. How the army was fed on the march is not clearly recorded in the sources I read.",
+   "sources": [
+    "Wikipedia, Nguyen Hue / Quang Trung (Tay Son dynasty)"
+   ]
+  },
+  {
+   "id": "f06",
+   "label": "true",
+   "vi": "Ở Điện Biên Phủ (1954) hàng nghìn người khuân vác và dân công vận chuyển lương thực, vũ khí, đạn dược cho quân bao vây, và pháo hạng nặng được kéo qua địa hình núi hiểm trở. Xe đạp thồ chở được hàng nặng gấp nhiều lần một người gánh; các nguồn nêu mức tải khác nhau nên ở đây không ghi con số.",
+   "en": "At Dien Bien Phu (1954) thousands of porters and civilian labourers carried food, weapons and ammunition for the besieging army, and heavy artillery was moved through difficult mountain terrain. Pack bicycles carried several times what a person with a carrying pole could; sources give different loads, so no figure is stated here.",
+   "sources": [
+    "Wikipedia, Battle of Dien Bien Phu",
+    "VOV World, Pack-bikes: a symbol of will in the Dien Bien Phu victory",
+    "HistoryNet, Pedal power: bicycles in wartime Vietnam"
+   ]
+  },
+  {
+   "id": "f07",
+   "label": "true",
+   "vi": "Tháng 9 năm 1959 Việt Nam thành lập Đoàn vận tải 559 để mở và giữ tuyến vận chuyển qua dãy Trường Sơn. Những năm đầu hàng được chuyển bằng sức người, xe đạp thồ và xe bò, rồi dần thay bằng xe tải. Khẩu hiệu của đoàn: 'Mở đường mà đi, vừa đi vừa đánh.' Năm 1964 công suất vận chuyển ước chỉ 20-30 tấn mỗi ngày.",
+   "en": "In September 1959 North Vietnam set up Transportation Group 559 to build and keep up a transport route through the Truong Son range. In the early years goods moved by human labour, pack bicycles and ox carts, and these were gradually replaced by trucks. The group's motto: 'Build roads to advance, fight the enemy to travel.' In 1964 capacity is estimated at only 20 to 30 tonnes a day.",
+   "sources": [
+    "Wikipedia, Ho Chi Minh trail (citing Pribbenow and Morrocco)"
+   ]
+  },
+  {
+   "id": "f08",
+   "label": "true",
+   "vi": "Đến cuối năm 1967 mạng đường có thể cho xe chạy đã dài tới 2.959 km theo Bộ Tham mưu liên quân Mỹ. Năm 1970 Đoàn 559 vận chuyển khoảng 40.000 tấn hàng với tỷ lệ hao hụt được ghi là 3,4%. Có tới 43.000 người làm việc để vận hành, sửa và mở rộng hệ thống. Con số trong trò chơi là số liệu của trò chơi, không phải lịch sử.",
+   "en": "By the end of 1967 the vehicle-capable road network had reached 2,959 km according to the US Joint Chiefs of Staff. In 1970 Group 559 moved about 40,000 tonnes of supplies with a reported loss rate of 3.4%. Up to 43,000 people worked on operating, repairing and extending the system. Numbers in the game are game numbers, not history.",
+   "sources": [
+    "Wikipedia, Ho Chi Minh trail (citing JCS, Pribbenow and Nalty)"
+   ]
+  }
+ ]
+}

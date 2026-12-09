@@ -29,6 +29,7 @@ const KINDS := {
 const Access := preload("res://src/core/access.gd")
 const Diff := preload("res://src/core/difficulty.gd")
 const BossRush := preload("res://src/core/boss_rush_logic.gd")
+const CoopLogic := preload("res://src/core/coop_logic.gd")
 var args: Dictionary = {}
 var ep: Dictionary = {}
 var mode: Dictionary = {}
@@ -55,6 +56,8 @@ var short := false            # "trận ngắn": one wave, no boss / rule / brie
 var helper := false           # "Ông Sử cho thêm gợi ý": optional gentle help after 2 losses in a row (strings: battle2.json)
 var helper_avail := false     # the offer is open to this pupil on this episode (shows the toggle in the pause menu)
 var hero_ally = null          # hero_ally.gd: a historical ally with one skill
+var coop = null               # coop.gd: the second, player-controlled hero (two-player battle); null = single player
+var coop_on := false          # two-player battle wanted for this run (Save "coop", args.coop, --coop; docs/modules.md)
 var slow_t := 0.0             # hero skills: enemies slowed / damage up / hero faster
 var buff_t := 0.0
 var haste_t := 0.0
@@ -252,6 +255,7 @@ func _ready() -> void:
 		short = false
 		defend = false
 		cycles = 0  # the boss cycle starts at once
+	coop_on = _coop_wanted()
 	set_difficulty(_start_difficulty(), false)
 	auto_attack = bool(Save.get_v("auto_attack", false))
 	weapon = str(Save.get_v("weapon", "cung"))
@@ -325,6 +329,9 @@ func _ready() -> void:
 	add_child(cam)
 	cam.make_current()
 	_build_hud()
+	if coop_on:
+		coop = _attach("res://src/game/coop.gd")
+		coop_on = coop != null
 	Music.play(Music.mood_for_episode(str(ep.get("id", ""))))
 	Music.prewarm(["boss", "win", "lose"])
 	state = "intro"
@@ -427,10 +434,33 @@ func set_difficulty(id: String, rebuild := true) -> void:
 	var old_k := float(dm["player_hp"]) if not dm.is_empty() else 1.0
 	diff = Diff.clean(id)
 	dm = Diff.mult(diff)
+	if coop_on:
+		dm = CoopLogic.scaled(dm)  # two heroes: enemies x1.4 in number and hp
 	assist = diff == "easy"
 	if rebuild and player:  # scale (keeps mutator / upgrade effects on max hp), refill: nothing has happened yet
 		player.max_hp *= float(dm["player_hp"]) / old_k
 		player.hp = player.max_hp
+
+
+## Two-player battle (src/game/coop.gd): only in an ordinary campaign battle, never on a touch-only device.
+func _coop_wanted() -> bool:
+	if endless or short or boss_only or args.has("mutators") or CoopLogic.here_touch_only():
+		return false
+	return bool(args.get("coop", Save.get_v("coop", false))) or OS.get_cmdline_user_args().has("--coop")
+
+
+## Switch two-player mode before the battle starts (briefing chip, key P). Enemy strength is rescaled, nothing has happened yet.
+func set_coop(on: bool) -> void:
+	if on == (coop != null) or (on and (endless or short or boss_only)):
+		return
+	coop_on = on
+	set_difficulty(diff)
+	if on:
+		coop = _attach("res://src/game/coop.gd")
+		coop_on = coop != null
+	else:
+		coop.remove()
+		coop = null
 
 
 func _stake_cap() -> int:
@@ -591,7 +621,8 @@ func _drop_scroll(at: Vector2) -> void:
 func _update_scrolls(delta: float) -> void:
 	for sc in scrolls.duplicate():
 		sc["t"] = float(sc["t"]) + delta
-		if player.position.distance_to(sc["p"]) < player.radius + 30.0:
+		var picker: Vector2 = coop.picker_pos(sc["p"]) if coop else player.position  # two players: whoever is nearer
+		if picker.distance_to(sc["p"]) < player.radius + 30.0:
 			scrolls.erase(sc)
 			_read_scroll(str(sc["id"]))
 
@@ -780,11 +811,16 @@ func _process(delta: float) -> void:
 		army.update(delta)
 	if hero_ally:
 		hero_ally.update(delta)
+	if coop:
+		coop.update(delta)
 	if squads:
 		squads.update(delta)
 	_hook("update", [delta])
 	if cam:
-		cam.position = player.position
+		if coop:
+			coop.camera(delta)  # frames both heroes
+		else:
+			cam.position = player.position
 	_update_scrolls(delta)
 	_update_enemies(delta)
 	_update_projs(delta)
@@ -882,7 +918,7 @@ func _update_phase(delta: float) -> void:
 
 
 func _check_end(_delta: float) -> void:
-	if player.hp <= 0.0:
+	if player.hp <= 0.0 and (coop == null or coop.both_down()):  # two players: lost only when both heroes are down
 		_end_run(false)
 	elif target and target.hp <= 0.0:
 		_end_run(false)
@@ -950,6 +986,10 @@ func _update_player(delta: float) -> void:
 	combo_t = maxf(0.0, combo_t - delta)
 	if combo_t <= 0.0:
 		combo = 0
+	if coop and player.hp <= 0.0:  # downed in a two-player battle: lie still until the other hero revives
+		player.vel = Vector2.ZERO
+		dash_t = 0.0
+		return
 	if float(mods["regen"]) > 0.0:
 		player.hp = minf(player.max_hp, player.hp + float(mods["regen"]) * delta)
 	ambush_cd = maxf(0.0, ambush_cd - delta)
@@ -1259,6 +1299,8 @@ func _goal_for(e: Unit) -> Node2D:
 		var a = army.nearest_ally(e.position, minf(dp * 0.8, 320.0))
 		if a:
 			return a
+	if coop:
+		return coop.pick_goal(e)  # the nearer standing hero
 	return player
 
 
@@ -1380,6 +1422,8 @@ func _update_enemies(delta: float) -> void:
 			_hurt_player(e.contact_dmg * float(dm["damage"]) * (HELPER_DMG if helper else 1.0), e)
 			if e.charge_t > 0.0:
 				e.charge_t = 0.0
+		if coop:
+			coop.contact(e)  # the second hero
 		if target and target.hp > 0.0 and target.position.distance_to(e.position) < target.radius + e.radius * 0.8 and e.spawn_t <= 0.0:
 			if e.hurt_cd <= 0.0:
 				e.hurt_cd = 0.8
@@ -1440,6 +1484,8 @@ func _enemy_shot(e: Unit, at: Vector2, _n: int, off: float, dmg: float, spd: flo
 
 
 func _hurt_player(dmg: float, _src: Node2D = null) -> void:
+	if coop and player.hp <= 0.0:
+		return  # downed in a two-player battle: waiting for a revive
 	if dash_t > 0.0 and not dodged:
 		_perfect_dodge()
 		return
@@ -1505,6 +1551,8 @@ func _update_projs(delta: float) -> void:
 			if p.position.distance_to(player.position) < player.radius + p.radius:
 				var cv: float = terrain.cover(player.position) if terrain else 0.0
 				_hurt_player(p.dmg * (1.0 - cv))
+				p.life = 0.0
+			elif coop and coop.hit_by_shot(p):
 				p.life = 0.0
 			elif army and army.hit_by_enemy_shot(p.position, p.radius, p.dmg):
 				p.life = 0.0
@@ -1876,6 +1924,8 @@ func draw_overlay(o: Node2D) -> void:
 			DrawKit.tri(o, ap + dirn * sz, ap - dirn * sz * 0.6 + dirn.orthogonal() * sz * 0.7, ap - dirn * sz * 0.6 - dirn.orthogonal() * sz * 0.7, col)
 	if hero_ally:
 		hero_ally.draw_tag(o)
+	if coop:
+		coop.draw_tag(o)
 	_hook("draw_overlay", [o])
 
 

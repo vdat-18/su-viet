@@ -6,6 +6,7 @@ const Transfer := preload("res://src/core/transfer.gd")
 const Access := preload("res://src/core/access.gd")
 const Keymap := preload("res://src/core/keymap.gd")
 const Diff := preload("res://src/core/difficulty.gd")
+const CoopLogic := preload("res://src/core/coop_logic.gd")
 
 var args: Dictionary = {}
 
@@ -48,6 +49,12 @@ func _ready() -> void:
 	vb.add_child(_check(Loc.t("set_auto_attack"), "auto_attack"))
 	vb.add_child(_check(Loc.t("set_touch"), "touch"))
 	vb.add_child(UI.button(Keymap.text("km_menu"), func(): Fx.goto("keymap", {"back": "settings"}), Vector2(260, 56)))
+	# two-player battle (src/game/coop.gd): needs a keyboard or gamepads, so phones and tablets only get the reason
+	if CoopLogic.here_touch_only():
+		vb.add_child(UI.label(Loc.t("cp_touch_note"), 18, Color(UI.INK, 0.75)))
+	else:
+		vb.add_child(_check(Loc.t("cp_set_label"), "coop"))
+		vb.add_child(UI.label(Loc.t("cp_set_desc"), 16, Color(UI.INK, 0.7)))
 	vb = _section(col, "set_sec_fx")
 	vb.add_child(_check(Loc.t("set_shake"), "shake"))
 	# low-effects mode: fewer particles, no shake, no ambience (files read it: see docs; strings in transfer.json)

@@ -1,0 +1,91 @@
+{
+ "note": "AI draft: the culture cards are summaries of the sources in docs/research/festival.md and need a teacher or cultural expert to check. Game numbers are game-only.",
+ "games": {
+  "keo_co": {
+   "name": {"vi": "Kéo co", "en": "Tug of war"},
+   "blurb": {"vi": "Kéo đúng nhịp trống để kéo dây về phía mình.", "en": "Pull on the drum beat to drag the rope your way."},
+   "howto": {"vi": "Nhịp trống vang đều. Bấm KÉO khi vòng tròn chạm vạch: kéo đúng nhịp thì dây dịch về phía bạn. Bấm lệch nhịp thì trượt chân, mất sức và phải chờ. Đừng bấm liên tục! Dây qua vạch cuối hoặc hết giờ thì bên đang dẫn thắng.", "en": "A drum beats steadily. Press PULL when the ring meets the line: a pull on the beat drags the rope toward you. A pull off the beat makes you slip and wait. Do not mash the button! The rope crossing the end line, or the leader when time is up, wins."},
+   "tip": {"vi": "Chỉ cần một cú kéo mỗi nhịp. Nhìn vòng tròn thu nhỏ, đừng nhìn dây.", "en": "One pull per beat is enough. Watch the shrinking ring, not the rope."},
+   "culture": {
+    "title": {"vi": "Kéo co trong hội làng", "en": "Tug of war in village festivals"},
+    "body": {"vi": "Kéo co là trò chơi và nghi lễ ở nhiều làng Việt Nam. Năm 2015, \"Nghi lễ và trò chơi kéo co\" của bốn nước (Cam-pu-chia, Hàn Quốc, Phi-líp-pin và Việt Nam) được UNESCO ghi vào Danh sách Di sản văn hóa phi vật thể đại diện của nhân loại. Ở Việt Nam, các cộng đồng được nêu tên gồm làng Hữu Chấp (Bắc Ninh), Xuân Lai (Sóc Sơn, Hà Nội) và Thạch Bàn (Long Biên, Hà Nội), cùng một số cộng đồng người Kinh, Tày và Giáy. Trò kéo co thường diễn ra trước đình hoặc miếu của làng, sau lễ cúng thần bảo hộ, và gắn với mong ước mùa màng, đoàn kết. Có nguồn nói người Tày và Giáy ở một số nơi cho đội nữ thắng vào năm chẵn để cầu sinh sôi: chi tiết này cần người địa phương kiểm tra. Trò chơi trên màn hình chỉ là bản luyện nhịp đơn giản, không phải nghi lễ.", "en": "Tug of war is both a game and a ritual in many Vietnamese villages. In 2015 \"Tugging rituals and games\", shared by four countries (Cambodia, the Republic of Korea, the Philippines and Viet Nam), was inscribed by UNESCO on the Representative List of the Intangible Cultural Heritage of Humanity. The Vietnamese communities named include Hữu Chấp village (Bắc Ninh), Xuân Lai (Sóc Sơn, Hà Nội) and Thạch Bàn (Long Biên, Hà Nội), along with some Kinh, Tày and Giáy communities. It is often held in front of the village communal house or shrine after rites for the protective deities, and is linked to hopes for the harvest and to togetherness. One source says that in some Tày and Giáy places the women's team is made to win in even-numbered years for fertility: this detail needs checking by local people. The on-screen game is only a simple rhythm version, not the ritual."},
+    "region": {"vi": "Nhiều nơi ở Việt Nam, nhất là đồng bằng Bắc Bộ; cũng có ở người Tày, Giáy", "en": "Many parts of Viet Nam, notably the Red River delta; also Tày and Giáy communities"},
+    "note": {"vi": "Chưa có năm bắt đầu: không rõ nguồn gốc cụ thể.", "en": "No start date is given: the exact origin is not known."},
+    "kind": "tradition",
+    "sources": [
+     {"name": "UNESCO, Tugging rituals and games (2015)", "url": "https://ich.unesco.org/en/RL/tugging-rituals-and-games-01080"},
+     {"name": "Vietnam Tourism: Tugging rituals and games, Intangible Cultural Heritage of Humanity", "url": "https://vietnamtourism.vn/en/index.php/news/items/12211"}
+    ]
+   }
+  },
+  "dap_nieu": {
+   "name": {"vi": "Đập niêu", "en": "Pot smashing"},
+   "blurb": {"vi": "Bịt mắt, nghe mọi người chỉ dẫn, rồi đập trúng niêu.", "en": "Blindfolded, follow the crowd's shouts and smash the pot."},
+   "howto": {"vi": "Bạn bị bịt mắt, không thấy niêu đâu cả! Mọi người la chỉ đường: TRÁI, PHẢI, XA HƠN, GẦN HƠN, ĐÚNG RỒI. Đi theo lời chỉ, khi nghe ĐÚNG RỒI thì bấm ĐẬP. Đập hụt thì choáng một lúc và mất điểm, hụt 3 lần là hết lượt. Ai đập trúng sớm hơn được điểm cao hơn.", "en": "You are blindfolded and cannot see the pot! The crowd shouts directions: LEFT, RIGHT, FARTHER, CLOSER, RIGHT HERE. Follow them and press SMASH when you hear RIGHT HERE. A miss makes you dizzy for a moment and costs points; three misses and your turn is over. The earlier hit scores higher."},
+   "tip": {"vi": "Lời chỉ đường chậm hơn một chút so với bạn đi: đi từng đoạn ngắn rồi dừng nghe.", "en": "The shouts lag a little behind you: walk in short steps and stop to listen."},
+   "culture": {
+    "title": {"vi": "Đập niêu ngày hội", "en": "Pot smashing at festivals"},
+    "body": {"vi": "Đập niêu là trò chơi dân gian thường thấy trong hội làng và dịp Tết ở nhiều vùng. Người chơi bị bịt mắt, cầm một chiếc gậy dài khoảng 50 cm, đứng sau vạch và phải đoán hướng, đoán khoảng cách để đập vỡ niêu đất treo trên dây giữa hai cột; trong niêu thường có phần thưởng. Mỗi nơi luật một khác: khoảng cách, số lần thử, cách tính điểm, có nơi còn có phiên bản bịt mắt cõng người. Các nguồn tôi đọc không nói trò này có từ khi nào. Trong trò chơi này lời chỉ đường là chữ trên màn hình, không phải tiếng người thật.", "en": "Pot smashing is a folk game often seen at village festivals and at Tết in many regions. A blindfolded player holds a stick about 50 cm long, stands behind a line and has to guess direction and distance to break an earthen pot hung on a rope between two posts; a prize is often inside. Rules differ from place to place: the distance, the number of tries, the scoring, and some places have a version where the blindfolded player is carried piggyback. The sources read do not say when the game began. In this game the shouted directions are words on the screen, not real voices."},
+    "region": {"vi": "Nhiều hội làng, nhất là miền Bắc; cũng chơi dịp Tết ở nhiều nơi", "en": "Many village festivals, notably in the north; also played at Tết in many places"},
+    "note": {"vi": "Luật thay đổi theo từng nơi. Chưa rõ nguồn gốc.", "en": "Rules vary by place. The origin is not known."},
+    "kind": "tradition",
+    "sources": [
+     {"name": "Luật Minh Khuê: Thuyết minh về quy tắc, luật lệ trò chơi đập niêu đất", "url": "https://luatminhkhue.vn/thuyet-minh-ve-quy-tac-luat-le-trong-tro-choi-dap-nieu.aspx"},
+     {"name": "Báo Đại Đoàn Kết: hội làng có đập niêu, bắt vịt, cướp cầu, kéo co", "url": "https://daidoanket.vn/am-vang-cua-dat-10194713.html"}
+    ]
+   }
+  },
+  "dua_ghe": {
+   "name": {"vi": "Đua ghe ngo", "en": "Ngo boat race"},
+   "blurb": {"vi": "Chèo trái, phải đúng nhịp để ghe lao về đích.", "en": "Paddle left and right in time to send the boat to the line."},
+   "howto": {"vi": "Nhịp trống gọi chèo. Bấm TRÁI và PHẢI luân phiên, mỗi nhịp một mái chèo. Chèo đúng nhịp ghe tăng tốc mạnh nhất. Chèo cùng một bên liên tục thì ghe chệch hướng và chậm lại. Bấm quá nhanh chỉ làm nước bắn tung toé. Ghe nào chạm đích trước thì thắng.", "en": "The drum calls the stroke. Press LEFT and RIGHT in turn, one stroke per beat. Strokes on the beat speed the boat most. Paddling the same side again and again makes the boat veer and slow down. Pressing too fast only splashes water. The first boat to the line wins."},
+   "tip": {"vi": "Đừng vội: một mái chèo mỗi tiếng trống, luân phiên trái - phải.", "en": "Do not rush: one stroke per drum beat, left then right."},
+   "culture": {
+    "title": {"vi": "Ghe ngo của người Khmer Nam Bộ", "en": "The Ngo boats of the Khmer of the Mekong delta"},
+    "body": {"vi": "Ghe ngo là loại ghe dài của người Khmer ở Nam Bộ, được chạm hình rồng, hổ, voi hay chim thần Krud; theo một nguồn, ghe dài khoảng 30 mét và cần cả đội chèo nhịp nhàng. Cuộc đua ghe ngo là một phần của lễ Ok Om Bok (lễ cúng trăng), thường vào khoảng rằm tháng 10 âm lịch, khi mùa mưa kết thúc, để tạ ơn thiên nhiên và cầu mùa màng tốt tươi. Giải lớn thường tổ chức ở Sóc Trăng, và nay còn có ở Trà Vinh, Cần Thơ, Hậu Giang... Nguồn gốc của lễ hội chưa được xác định chắc chắn; dân gian có nhiều truyền thuyết. Trong trò chơi này, mỗi người điều khiển một chiếc ghe, không phải cả đội chèo như thật. Trò này là của người Khmer, không phải của mọi cộng đồng Việt Nam.", "en": "The Ngo boat is a long boat of the Khmer people of southern Viet Nam, carved with a dragon, tiger, elephant or the Krud bird; one source gives its length as about 30 metres and says it needs the whole crew to paddle in time. Ngo boat racing is part of the Ok Om Bok festival (worship of the moon), usually around the full moon of the 10th lunar month when the rainy season ends, to thank nature and pray for a good harvest. The biggest race is usually in Sóc Trăng, and races are now also held in Trà Vinh, Cần Thơ, Hậu Giang and elsewhere. The origin of the festival is not settled; folk tales give several. In this game each player steers one boat, not a whole crew as in real life. This is a Khmer tradition, not one shared by every Vietnamese community."},
+    "region": {"vi": "Người Khmer, đồng bằng sông Cửu Long (Nam Bộ)", "en": "Khmer people, Mekong delta (southern Viet Nam)"},
+    "note": {"vi": "Nguồn gốc chưa được xác định chắc chắn. Chưa xét đua thuyền của các cộng đồng khác.", "en": "The origin is not settled. Boat racing of other communities was not covered."},
+    "kind": "tradition",
+    "sources": [
+     {"name": "Vietnam Tourism: Ngo boat race", "url": "https://vietnam.travel/vi/node/213"},
+     {"name": "Nhân Dân: Về Sóc Trăng xem đua ghe Ngo, vui hội Ok Om Bok", "url": "https://special.nhandan.vn/Ve-Soc-Trang-xem-dua-ghe-Ngo-vui-hoi-Ooc-om-boc/index.html"}
+    ]
+   }
+  },
+  "tha_dieu": {
+   "name": {"vi": "Thả diều", "en": "Kite flying"},
+   "blurb": {"vi": "Giữ diều trong vùng gió tốt đang trôi lên xuống.", "en": "Keep your kite inside the drifting band of good wind."},
+   "howto": {"vi": "Có một vùng gió tốt (dải màu) trôi lên xuống trên bầu trời. Giữ THẢ DÂY để diều bay lên, giữ THU DÂY để diều hạ xuống. Diều ở trong vùng gió thì bạn ghi điểm từng chút một. Diều rơi chạm đất thì phải thả lại, mất vài giây. Hết giờ, bên giữ diều trong gió lâu hơn thắng.", "en": "A band of good wind (the coloured strip) drifts up and down the sky. Hold LET OUT to climb and REEL IN to come down. While your kite is inside the band you score a little at a time. A kite that hits the ground must be relaunched, which takes a few seconds. When time is up, whoever spent longer in the wind wins."},
+   "tip": {"vi": "Đừng đuổi theo từng chút: nhìn trước dải gió một chút và bấm nhẹ.", "en": "Do not chase every wiggle: look a little ahead of the wind band and tap gently."},
+   "culture": {
+    "title": {"vi": "Diều sáo và hội thả diều", "en": "Flute kites and kite festivals"},
+    "body": {"vi": "Thả diều là thú chơi của nhiều làng quê, nổi tiếng nhất là diều sáo, gắn cây sáo vào diều để gió thổi thành tiếng. Hội thi thả diều ở làng Bá Dương Nội (Hà Nội) được tổ chức vào rằm tháng 3 âm lịch, gắn với truyền thuyết thờ thần Châu Thổ, người chơi mang diều đến đền làm lễ trước khi thi. Ở làng Song An (Thái Bình) tục thi diều diễn ra từ 22 đến 28 tháng 3 âm lịch trong hội làng Sáo Đền. Các báo còn viết về những con diều \"lâu đời nhất\" hay \"nghìn năm tuổi\", nhưng trò chơi này không dùng các con số đó vì chưa kiểm chứng được. Trong trò chơi này kiểu gió và cách điều khiển được đơn giản hóa.", "en": "Kite flying is a pastime in many villages, most famously with flute kites (diều sáo), which carry a small flute so the wind makes a sound. The kite contest of Bá Dương Nội village (Hà Nội) is held on the 15th of the 3rd lunar month and is tied to a legend of worshipping the deity Châu Thổ; owners bring their kites to the temple for a rite before the contest. In Song An village (Thái Bình) the kite contest runs from the 22nd to the 28th of the 3rd lunar month as part of the Sáo Đền village festival. Newspapers also write of the \"oldest\" or \"thousand-year-old\" kites, but this game does not use those figures because they could not be checked. In this game the wind and the controls are simplified."},
+    "region": {"vi": "Làng quê đồng bằng Bắc Bộ (Hà Nội, Thái Bình); cũng chơi nhiều nơi khác", "en": "Red River delta villages (Hà Nội, Thái Bình); also played in many other places"},
+    "note": {"vi": "Các con số tuổi thọ của diều chưa kiểm chứng nên không dùng.", "en": "Claims about how old the kites are were not verified and are not used."},
+    "kind": "tradition",
+    "sources": [
+     {"name": "Nhân Dân: Chơi diều sáo ở Song An", "url": "https://nhandan.vn/choi-dieu-sao-o-song-an-post864509.html"},
+     {"name": "Đại Đoàn Kết: Đưa cánh diều Bá Dương Nội bay cao", "url": "https://daidoanket.vn/dua-canh-dieu-ba-duong-noi-bay-cao-10250315.html"}
+    ]
+   }
+  },
+  "nem_con": {
+   "name": {"vi": "Ném còn", "en": "Con throwing"},
+   "blurb": {"vi": "Chọn đúng lực và góc để quả còn lọt qua vòng trên cột.", "en": "Pick the right power and angle to send the con ball through the ring on the pole."},
+   "howto": {"vi": "Có hai thanh chạy qua lại: LỰC và GÓC. Bấm NÉM lần một để chốt lực, lần hai để chốt góc, mỗi lần khi con trỏ nằm trong vùng sáng. Cả hai trúng vùng giữa: quả còn lọt vòng (10 điểm). Gần trúng thì chạm vành vòng (4 điểm). Mỗi người ném 6 lần, hết giờ mà chưa chốt thì tính hụt.", "en": "Two bars sweep back and forth: POWER and ANGLE. Press THROW once to lock the power and again to lock the angle, each time while the pointer is inside the lit zone. Both in the centre zone: the ball goes through the ring (10 points). Close: it taps the rim (4 points). Each player throws 6 times; running out of time before locking counts as a miss."},
+   "tip": {"vi": "Bấm sớm một chút: tay bạn luôn chậm hơn mắt.", "en": "Press a touch early: your finger is always a little slower than your eye."},
+   "culture": {
+    "title": {"vi": "Ném còn của người Tày, Thái, Mường và Mông", "en": "Còn throwing of the Tày, Thái, Mường and Hmong peoples"},
+    "body": {"vi": "Ném còn là trò chơi mùa xuân của các dân tộc miền núi phía Bắc, trong đó có người Tày, Thái, Mường và Mông (một bài báo nói người Thái, Mường và Tày chơi với luật tương tự nhau, còn người Mông chơi theo cách riêng); ở người Tày thường gắn với hội Lồng Tồng (tiếng Tày nghĩa là \"xuống đồng\"), cầu mưa thuận gió hòa, mùa màng bội thu. Người ta dựng một cây cột tre rất cao, trên đỉnh có một vòng tròn; hai bên đứng đối diện nhau, ném quả còn lọt qua vòng để thắng. Các nguồn không thống nhất về độ cao của cột (từ khoảng 9 mét đến hơn 20 mét) nên trò chơi không nêu con số. Một nguồn kể quả còn được nhồi thóc, vừng, hạt cải, hạt bông, tượng trưng cho sinh sôi và no ấm; vòng thường được dán giấy đỏ vàng. Với người Tày, trò này mang ý nghĩa cầu mùa. Trò chơi trên màn hình chỉ là bản canh nhịp đơn giản, không phải cách ném thật. Ý nghĩa chi tiết khác nhau giữa các dân tộc và các vùng, nên cần người trong cộng đồng xem lại.", "en": "Còn throwing is a spring game of the northern highland peoples, among them the Tày, Thái, Mường and Hmong (Mông) (one article says the Thái, Mường and Tày play by similar rules while the Hmong have their own way); among the Tày it is linked to the Lồng Tồng festival (Tày for \"going down to the field\"), which asks for fair weather and a good harvest. A very tall bamboo pole is raised with a ring at its top; players stand on opposite sides and win by throwing the còn ball through the ring. Sources disagree on the height of the pole (from about 9 metres to over 20 metres), so the game gives no figure. One source says the ball is stuffed with rice, sesame, mustard seed and cotton seed, standing for fertility and plenty, and that the ring is often covered in red and yellow paper. For the Tày it carries the meaning of praying for a harvest. The on-screen game is only a simple timing version, not real throwing. The detailed meanings differ between peoples and regions, so people from these communities should review them."},
+    "region": {"vi": "Người Tày, Thái, Mường, Mông ở vùng núi phía Bắc và Tây Bắc", "en": "Tày, Thái, Mường and Hmong peoples of the northern and north-western highlands"},
+    "note": {"vi": "Chiều cao cột và màu giấy khác nhau giữa các nguồn. Luật của người Mông khác.", "en": "Pole height and paper colours differ between sources. The Hmong rules differ."},
+    "kind": "tradition",
+    "sources": [
+     {"name": "Luật Minh Khuê: Thuyết minh về quy tắc, luật lệ trong trò chơi ném còn", "url": "https://luatminhkhue.vn/thuyet-minh-ve-quy-tac-luat-le-trong-tro-choi-nem-con.aspx"},
+     {"name": "VnExpress: Hội Lồng Tồng quê tôi", "url": "https://vnexpress.net/hoi-long-tong-que-toi-2950133.html"},
+     {"name": "VnExpress: Lên Tây Bắc xem hội ném còn", "url": "https://vnexpress.net/len-tay-bac-xem-hoi-nem-con-2936515.html"}
+    ]
+   }
+  }
+ }
+}

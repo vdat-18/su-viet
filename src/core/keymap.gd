@@ -21,6 +21,11 @@ const TOUCH_SCALE := {"s": 0.85, "m": 1.0, "l": 1.2}
 ## Every rebindable action, in the order the screen lists them.
 const ACTIONS := ["move_up", "move_down", "move_left", "move_right", "attack", "dash", "stake",
 	"cmd_follow", "cmd_hold", "cmd_charge", "pause"]
+## Player 2 (local co-op, src/game/coop.gd). Keyboard only here; player 2's gamepad (device 1) is fixed: left stick, X attack, A dash.
+## Stored in the same "keys" dictionary as the actions above (old saves without them get the defaults) and conflict-checked
+## only against each other (P1 and P2 may both have the arrow keys saved; apply(data, true) drops them from P1 during co-op).
+## Shift / Ctrl codes bound to a P2 action mean the RIGHT key (apply sets the key location), and P1 gets the LEFT one.
+const ACTIONS_P2 := ["p2_up", "p2_down", "p2_left", "p2_right", "p2_attack", "p2_dash"]
 ## Actions with a rebindable gamepad button (movement stays on the left stick).
 const PAD_ACTIONS := ["attack", "dash", "stake", "cmd_follow", "cmd_hold", "cmd_charge", "pause"]
 ## Keys that can never be bound to anything (Esc is pause + back, F11 is full screen, Delete / Backspace clear a slot).
@@ -35,10 +40,26 @@ static func text(key: String) -> String:
 		var p: Variant = JSON.parse_string(FileAccess.get_file_as_string(STRINGS))
 		if p is Dictionary:
 			_strings = p
+	if not _strings.has(key) and key.begins_with("cp_"):
+		return Loc.t(key)  # player 2 strings live in src/data/ui/coop.json
 	return Loc.pick(_strings.get(key, key))
 
 
 # ---- defaults and presets
+
+static func p2_defaults() -> Dictionary:
+	return {"p2_up": [KEY_UP, 0], "p2_down": [KEY_DOWN, 0], "p2_left": [KEY_LEFT, 0], "p2_right": [KEY_RIGHT, 0],
+		"p2_attack": [KEY_ENTER, KEY_CTRL], "p2_dash": [KEY_SHIFT, KEY_KP_0]}
+
+
+static func is_p2(action: String) -> bool:
+	return action in ACTIONS_P2
+
+
+## Label of an action in the keymap screen (P1 strings: keymap.json, P2: coop.json).
+static func act_label(action: String) -> String:
+	return Loc.t("cp_act_" + action) if is_p2(action) else text("km_act_" + action)
+
 
 static func default_pad() -> Dictionary:
 	return {"attack": JOY_BUTTON_X, "dash": JOY_BUTTON_A, "stake": JOY_BUTTON_B, "pause": JOY_BUTTON_START,
@@ -62,6 +83,7 @@ static func preset_data(preset: String) -> Dictionary:
 	k["cmd_hold"] = [KEY_2, 0]
 	k["cmd_charge"] = [KEY_3, 0]
 	k["pause"] = [ESC, KEY_P]
+	k.merge(p2_defaults())
 	return {"keys": k, "pad": default_pad()}
 
 
@@ -127,7 +149,7 @@ static func key_allowed(code: int) -> bool:
 
 ## The other action that already uses this key ("" when free). `skip_action`/`skip_slot` is the slot being edited.
 static func key_conflict(data: Dictionary, action: String, slot: int, code: int) -> String:
-	for a in ACTIONS:
+	for a in (ACTIONS_P2 if is_p2(action) else ACTIONS):
 		var s := _slots(data, a)
 		for i in 2:
 			if a == action and i == slot:
@@ -222,7 +244,9 @@ static func sanitize(data: Dictionary) -> Dictionary:
 	if not (data.get("pad") is Dictionary):
 		data["pad"] = {}
 	var seen: Dictionary = {}
-	for a in ACTIONS:
+	for a in ACTIONS + ACTIONS_P2:
+		if a == ACTIONS_P2[0]:
+			seen = {}  # player 2 keys are only checked against each other
 		var s := _slots(data, a)
 		var d := _slots(def, a)
 		for i in 2:
@@ -269,7 +293,7 @@ static func from_dict(raw: Variant) -> Dictionary:
 	var rk: Variant = (raw as Dictionary).get("keys")
 	var rp: Variant = (raw as Dictionary).get("pad")
 	if rk is Dictionary:
-		for a in ACTIONS:
+		for a in ACTIONS + ACTIONS_P2:
 			var v: Variant = (rk as Dictionary).get(a)
 			if v is Array and (v as Array).size() >= 2 and (v[0] is float or v[0] is int) and (v[1] is float or v[1] is int):
 				(out["keys"] as Dictionary)[a] = [int(v[0]), int(v[1])]
@@ -288,23 +312,43 @@ static func _ensure(action: String) -> void:
 		InputMap.add_action(action, 0.3)
 
 
+const MODIFIERS := [KEY_SHIFT, KEY_CTRL, KEY_ALT, KEY_META]
+
+
 ## Rewrite the keyboard and gamepad-button events of every action. Mouse and stick events are kept.
-static func apply(data: Dictionary) -> void:
+## coop = true (a two-player battle): player 1 loses every key player 2 uses (a modifier key becomes the LEFT one) and
+## listens to gamepad device 0 only; call apply_saved() when the battle ends to go back to the normal layout.
+static func apply(data: Dictionary, coop: bool = false) -> void:
 	sanitize(data)
-	for a in ACTIONS:
+	var p2_codes: Array = []
+	if coop:
+		for a in ACTIONS_P2:
+			p2_codes.append_array(_slots(data, a))
+	for a in ACTIONS + ACTIONS_P2:
 		_ensure(a)
 		for e in InputMap.action_get_events(a):
 			if e is InputEventKey or e is InputEventJoypadButton:
 				InputMap.action_erase_event(a, e)
 		for c in _slots(data, a):
-			if c != 0:
-				var ev := InputEventKey.new()
-				ev.physical_keycode = c as Key
-				InputMap.action_add_event(a, ev)
+			if c == 0:
+				continue
+			if coop and not is_p2(a) and c in p2_codes and not (c in MODIFIERS):
+				continue
+			var ev := InputEventKey.new()
+			ev.physical_keycode = c as Key
+			if c in MODIFIERS and (is_p2(a) or (coop and c in p2_codes)):
+				ev.location = KEY_LOCATION_RIGHT if is_p2(a) else KEY_LOCATION_LEFT
+			InputMap.action_add_event(a, ev)
 		if a in PAD_ACTIONS and pad_of(data, a) >= 0:
 			var jb := InputEventJoypadButton.new()
 			jb.button_index = pad_of(data, a) as JoyButton
+			if coop:
+				jb.device = 0
 			InputMap.action_add_event(a, jb)
+		if coop and not is_p2(a):
+			for e in InputMap.action_get_events(a):
+				if e is InputEventJoypadMotion:
+					(e as InputEventJoypadMotion).device = 0
 
 
 # ---- save
@@ -318,6 +362,11 @@ static func save_data(data: Dictionary) -> void:
 	Save.set_v("km_keys", d["keys"])
 	Save.set_v("km_pad", d["pad"])
 	Save.set_v("km_preset", detect_preset(data))
+
+
+## Co-op battle: apply the saved layout in two-player form (see apply). Leave with apply_saved().
+static func apply_coop() -> void:
+	apply(load_saved(), true)
 
 
 ## Call once at startup (and nothing else is needed): applies the saved layout. Does nothing harmful when

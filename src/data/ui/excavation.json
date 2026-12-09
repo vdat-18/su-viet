@@ -1,0 +1,250 @@
+{
+ "kq_title": {
+  "vi": "Khai quật",
+  "en": "Dig Site"
+ },
+ "kq_intro": {
+  "vi": "Bạn là nhà khảo cổ. Mỗi ô đất có thể giấu một hiện vật. Đào một ô trống sẽ hiện số hiện vật trong 8 ô quanh nó. Hãy suy luận để tìm đủ hiện vật mà không làm vỡ cái nào, rồi ghép chúng thành câu chuyện của di chỉ.",
+  "en": "You are an archaeologist. Each square may hide a find. Digging an empty square shows how many finds lie in the 8 squares around it. Reason your way to every find without breaking any, then piece them into the story of the site."
+ },
+ "kq_note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra lại. Số liệu của trò chơi, không phải lịch sử. Vị trí và số lượng hiện vật chỉ là minh họa; những hiện vật gắn nhãn 'minh họa' là hiện vật tiêu biểu, không phải phát hiện cụ thể.",
+  "en": "Draft, needs a teacher's check. Game numbers, not history. Positions and counts of finds are illustrations; finds tagged 'illustration' are typical objects, not specific discoveries."
+ },
+ "kq_progress": {
+  "vi": "Đã qua %d/%d di chỉ · %d sao",
+  "en": "Sites cleared %d/%d · %d stars"
+ },
+ "kq_all_done": {
+  "vi": "Bạn đã khai quật đủ cả tám di chỉ!",
+  "en": "You have dug all eight sites!"
+ },
+ "kq_assist": {
+  "vi": "Trợ giúp: thêm 50% thời gian và thêm một lần sàng",
+  "en": "Assist: 50% more time and one extra sieve"
+ },
+ "kq_level_btn": {
+  "vi": "Di chỉ %d: %s",
+  "en": "Site %d: %s"
+ },
+ "kq_level_stars": {
+  "vi": "%d/3 sao",
+  "en": "%d/3 stars"
+ },
+ "kq_level_new": {
+  "vi": "chưa chơi",
+  "en": "not played"
+ },
+ "kq_level_locked": {
+  "vi": "Di chỉ %d: khóa (qua di chỉ trước để mở)",
+  "en": "Site %d: locked (clear the previous one)"
+ },
+ "kq_notebook": {
+  "vi": "Sổ ghi chép",
+  "en": "Field notebook"
+ },
+ "kq_notebook_intro": {
+  "vi": "Mỗi hiện vật tìm được nguyên vẹn được ghi vào sổ, kèm niên đại.",
+  "en": "Every find recovered whole is written here with its date."
+ },
+ "kq_notebook_count": {
+  "vi": "Đã ghi %d/%d hiện vật",
+  "en": "Recorded %d/%d finds"
+ },
+ "kq_levels": {
+  "vi": "Danh sách di chỉ",
+  "en": "Site list"
+ },
+ "kq_help_btn": {
+  "vi": "Hướng dẫn",
+  "en": "Help"
+ },
+ "kq_help_title": {
+  "vi": "Cách chơi (20 giây)",
+  "en": "How to play (20 seconds)"
+ },
+ "kq_help_1": {
+  "vi": "1. Chọn dụng cụ rồi chạm vào ô (hoặc dùng phím mũi tên và Enter). Số trên ô đã đào là số hiện vật nằm trong 8 ô xung quanh.",
+  "en": "1. Pick a tool, then tap a square (or use the arrow keys and Enter). A number on a dug square counts the finds in the 8 squares around it."
+ },
+ "kq_help_2": {
+  "vi": "2. Số màu cam có dấu '!' nghĩa là có hiện vật dễ vỡ ở gần. Bay (1 thời gian) làm vỡ đồ dễ vỡ; chổi (2 thời gian) thì không bao giờ làm vỡ.",
+  "en": "2. An orange number with '!' means a fragile find is close. The trowel (1 time) breaks fragile finds; the brush (2 time) never does."
+ },
+ "kq_help_3": {
+  "vi": "3. Sàng (1 thời gian, số lần có hạn) cho biết một ô kín có hiện vật hay không mà không đào nó. Cờ chỉ để đánh dấu, không tốn thời gian.",
+  "en": "3. The sieve (1 time, limited uses) tells you if a covered square holds a find without digging it. The flag is only a marker and costs no time."
+ },
+ "kq_help_4": {
+  "vi": "4. Các dải L1, L2... là lớp đất: L1 ở trên cùng (mới nhất), số càng lớn càng sâu và càng cổ. Hiện vật vỡ là mất mãi mãi, câu chuyện của nó thành chỗ trống.",
+  "en": "4. The bands L1, L2... are soil layers: L1 is the top (newest); the bigger the number, the deeper and older. A broken find is lost for ever and its story becomes a gap."
+ },
+ "kq_help_5": {
+  "vi": "5. Hết thời gian hoặc tìm đủ hiện vật là xong. Sau đó các hiện vật ghép thành thẻ câu chuyện của di chỉ.",
+  "en": "5. You finish when time runs out or all finds are out. Then the finds are assembled into the story card of the site."
+ },
+ "kq_help_ok": {
+  "vi": "Đã hiểu, bắt đầu",
+  "en": "Got it, start"
+ },
+ "kq_tool_trowel": {
+  "vi": "Bay (1)",
+  "en": "Trowel (1)"
+ },
+ "kq_tool_brush": {
+  "vi": "Chổi (2)",
+  "en": "Brush (2)"
+ },
+ "kq_tool_sieve": {
+  "vi": "Sàng (1)",
+  "en": "Sieve (1)"
+ },
+ "kq_tool_mark": {
+  "vi": "Cờ (0)",
+  "en": "Flag (0)"
+ },
+ "kq_finish": {
+  "vi": "Kết thúc khai quật",
+  "en": "End the dig"
+ },
+ "kq_left": {
+  "vi": "Thời gian còn %d · Còn %d hiện vật · Sàng còn %d",
+  "en": "Time left %d · %d finds left · Sieves left %d"
+ },
+ "kq_score_now": {
+  "vi": "Điểm %d (1 sao %d, 2 sao %d, 3 sao %d)",
+  "en": "Score %d (1 star %d, 2 stars %d, 3 stars %d)"
+ },
+ "kq_legend": {
+  "vi": "Số xanh: hiện vật quanh ô. Số cam và '!': có hiện vật dễ vỡ gần đó. Vòng vàng: hiện vật tìm được. Dấu X đỏ: bị vỡ.",
+  "en": "Blue number: finds around. Orange number and '!': a fragile find is near. Gold disc: recovered find. Red X: broken."
+ },
+ "kq_keys": {
+  "vi": "Phím: mũi tên di chuyển, Enter dùng dụng cụ, 1-4 chọn dụng cụ, F kết thúc, H hướng dẫn. Tay cầm: LB/RB đổi dụng cụ.",
+  "en": "Keys: arrows move, Enter uses the tool, 1-4 pick a tool, F ends, H help. Gamepad: LB/RB change tool."
+ },
+ "kq_err_done": {
+  "vi": "Cuộc khai quật đã xong.",
+  "en": "The dig is over."
+ },
+ "kq_err_cell": {
+  "vi": "Không phải ô hợp lệ.",
+  "en": "Not a valid square."
+ },
+ "kq_err_type": {
+  "vi": "Dụng cụ không hợp lệ.",
+  "en": "Not a valid tool."
+ },
+ "kq_err_opened": {
+  "vi": "Ô này đã được đào.",
+  "en": "This square is already dug."
+ },
+ "kq_err_marked": {
+  "vi": "Ô này đang cắm cờ. Gỡ cờ trước khi đào.",
+  "en": "This square is flagged. Remove the flag before digging."
+ },
+ "kq_err_time": {
+  "vi": "Không đủ thời gian cho dụng cụ này.",
+  "en": "Not enough time for this tool."
+ },
+ "kq_err_nosieve": {
+  "vi": "Hết lượt sàng.",
+  "en": "No sieve uses left."
+ },
+ "kq_err_sieved": {
+  "vi": "Ô này đã sàng rồi.",
+  "en": "This square was already sieved."
+ },
+ "kq_ok_found": {
+  "vi": "Tìm được nguyên vẹn: %s. Đã ghi vào sổ.",
+  "en": "Recovered whole: %s. Written in the notebook."
+ },
+ "kq_ok_broken": {
+  "vi": "Vỡ mất: %s. Bài học: đồ dễ vỡ cần dùng chổi.",
+  "en": "Broken: %s. Lesson: fragile things need the brush."
+ },
+ "kq_ok_empty": {
+  "vi": "Ô trống. Xung quanh có %d hiện vật (%d dễ vỡ).",
+  "en": "Empty square. %d finds around (%d fragile)."
+ },
+ "kq_ok_sieve_find": {
+  "vi": "Sàng thấy: có hiện vật ở ô này!",
+  "en": "The sieve shows: a find is in this square!"
+ },
+ "kq_ok_sieve_clear": {
+  "vi": "Sàng thấy: ô này không có hiện vật.",
+  "en": "The sieve shows: no find in this square."
+ },
+ "kq_ok_marked": {
+  "vi": "Đã cắm cờ.",
+  "en": "Flag placed."
+ },
+ "kq_ok_unmarked": {
+  "vi": "Đã gỡ cờ.",
+  "en": "Flag removed."
+ },
+ "kq_result_win": {
+  "vi": "Khai quật hoàn tất!",
+  "en": "Dig complete!"
+ },
+ "kq_result_lose": {
+  "vi": "Chưa đủ hiện vật để kể chuyện.",
+  "en": "Not enough finds to tell the story."
+ },
+ "kq_result_stars": {
+  "vi": "%d/3 sao",
+  "en": "%d/3 stars"
+ },
+ "kq_result_score": {
+  "vi": "Điểm %d. Mốc sao: %d / %d / %d",
+  "en": "Score %d. Star marks: %d / %d / %d"
+ },
+ "kq_result_counts": {
+  "vi": "Nguyên vẹn %d · Vỡ %d · Chưa tìm %d · Ghi mới vào sổ %d",
+  "en": "Whole %d · Broken %d · Not found %d · New notebook entries %d"
+ },
+ "kq_card_title": {
+  "vi": "Thẻ câu chuyện: %s",
+  "en": "Story card: %s"
+ },
+ "kq_card_order": {
+  "vi": "Từ lớp sâu (cổ) lên lớp trên (mới):",
+  "en": "From the deep (old) layer up to the top (new):"
+ },
+ "kq_gap_broken": {
+  "vi": "Chỗ trống: %s đã vỡ, nên không biết thêm gì về nó.",
+  "en": "A gap: %s broke, so we cannot learn more from it."
+ },
+ "kq_gap_missing": {
+  "vi": "Chỗ trống: một hiện vật chưa được tìm thấy, câu chuyện thiếu một mảnh.",
+  "en": "A gap: a find was never found, the story misses a piece."
+ },
+ "kq_lesson_title": {
+  "vi": "Bài học khảo cổ",
+  "en": "Archaeology lesson"
+ },
+ "kq_sources": {
+  "vi": "Nguồn: %s",
+  "en": "Sources: %s"
+ },
+ "kq_label_true": {
+  "vi": "Ghi nhận trong nguồn",
+  "en": "Recorded in sources"
+ },
+ "kq_label_disputed": {
+  "vi": "Niên đại hoặc chi tiết còn tranh luận",
+  "en": "Date or detail still debated"
+ },
+ "kq_label_illus": {
+  "vi": "Minh họa",
+  "en": "Illustration"
+ },
+ "kq_next": {
+  "vi": "Di chỉ tiếp theo",
+  "en": "Next site"
+ },
+ "kq_retry": {
+  "vi": "Đào lại",
+  "en": "Dig again"
+ }
+}

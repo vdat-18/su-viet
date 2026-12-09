@@ -1,0 +1,2153 @@
+{
+ "scenarios": [
+  {
+   "id": "nhu_nguyet_1077",
+   "name": {
+    "vi": "Bên sông Như Nguyệt, 1077",
+    "en": "By the Nhu Nguyet River, 1077"
+   },
+   "year": "1077",
+   "label": "true",
+   "face0": 7,
+   "setting": {
+    "vi": "Quân Tống bị chặn bên bờ bắc sông Như Nguyệt. Lý Thường Kiệt cử sứ sang doanh trại Tống để bàn hòa.",
+    "en": "The Song army is held on the north bank of the Nhu Nguyet. Ly Thuong Kiet sends an envoy to the Song camp to talk peace."
+   },
+   "instruction": {
+    "vi": "Chỉ dụ của triều đình: xin hòa để quân Tống rút lui, lời lẽ lễ độ, nhưng không nhận lỗi và không nhượng đất.",
+    "en": "Orders from the court: ask for peace so the Song army can withdraw; speak politely, but admit no fault and give up no land."
+   },
+   "mood": {
+    "vi": "Không khí doanh trại Tống: căng thẳng, mệt mỏi, các tướng không muốn bị coi là thua.",
+    "en": "Mood in the Song camp: tense and tired; the officers do not want to look beaten."
+   },
+   "gather": {
+    "prompt": {
+     "vi": "Bạn chỉ kịp hỏi một nguồn tin trước khi lên đường. Hỏi ai?",
+     "en": "You have time to ask only one source before leaving. Whom?"
+    },
+    "options": [
+     {
+      "text": {
+       "vi": "Kiểm kho lương của ta",
+       "en": "Check our own granaries"
+      },
+      "note": {
+       "vi": "Kho của ta còn đủ dùng vài tuần. Tin này không nói gì về phía Tống.",
+       "en": "Our stores last some weeks. Nothing about the Song side."
+      },
+      "key": false
+     },
+     {
+      "text": {
+       "vi": "Hỏi trinh sát về doanh trại Tống",
+       "en": "Ask the scouts about the Song camp"
+      },
+      "note": {
+       "vi": "Quân Tống đã đóng lâu ngày, thiếu lương, nhiều người ốm; họ không muốn kéo dài trận.",
+       "en": "The Song troops have camped long, are short of food and many are ill; they do not want a long fight."
+      },
+      "key": true
+     },
+     {
+      "text": {
+       "vi": "Xem lại đường thủy",
+       "en": "Review the waterways"
+      },
+      "note": {
+       "vi": "Thuyền của ta sẵn sàng ở sông. Tin này không nói gì về ý định của Tống.",
+       "en": "Our boats are ready on the river. Nothing about Song intentions."
+      },
+      "key": false
+     }
+    ]
+   },
+   "rounds": [
+    {
+     "kind": "protocol",
+     "need": "instruction",
+     "challenge": {
+      "vi": "Sĩ quan gác cổng doanh trại hỏi: 'Các ông đến đây với tư cách gì, và muốn gì?'",
+      "en": "The gate officer asks: 'In what capacity do you come, and what do you want?'"
+     },
+     "why": {
+      "vi": "Chỉ dụ dặn lời lẽ lễ độ và nói rõ mục đích hòa hiếu ngay từ đầu.",
+      "en": "The orders say be polite and state the peaceful purpose from the start."
+     },
+     "replies": [
+      {
+       "tone": "humble",
+       "grade": "B",
+       "text": {
+        "vi": "Chúng tôi mang thư của triều đình, xin được trình bày việc hòa hiếu với tướng quân.",
+        "en": "We carry a letter from our court and ask to present a peaceful proposal to the general."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "P",
+       "text": {
+        "vi": "Quân các ông phải lui khỏi bờ sông trước, rồi chúng tôi mới nói chuyện.",
+        "en": "Your army must leave the bank first; only then will we talk."
+       },
+       "trad": false
+      },
+      {
+       "tone": "sharp",
+       "grade": "F",
+       "text": {
+        "vi": "Chúng tôi đến để hỏi xem vì sao đánh nhau lâu mà chưa ai được gì.",
+        "en": "We come to ask why such a long fight has gained neither side anything."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "provocation",
+     "need": "clue",
+     "challenge": {
+      "vi": "Một tướng Tống nói: 'Quân ta đông gấp bội. Các ông lấy gì mà nói chuyện hòa?'",
+      "en": "A Song officer says: 'Our army is far larger. On what ground do you talk of peace?'"
+     },
+     "why": {
+      "vi": "Tin trinh sát: quân Tống mệt, thiếu lương. Câu đáp đúng nêu lợi ích chung của việc dừng chiến mà không nói thẳng điểm yếu của họ.",
+      "en": "Scout news: Song troops are tired and short of supplies. The right reply names the shared benefit of stopping without pointing at their weakness."
+     },
+     "replies": [
+      {
+       "tone": "sharp",
+       "grade": "B",
+       "text": {
+        "vi": "Đánh lâu thì cả hai bên đều hao binh, hao lương. Hòa là để mỗi bên giữ được quân và thể diện.",
+        "en": "A long fight costs both sides men and grain. Peace lets each side keep its army and its dignity."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "F",
+       "text": {
+        "vi": "Chúng tôi chỉ dám xin tướng quân rộng lượng, mong được thương xót.",
+        "en": "We only dare beg the general's mercy and pity."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "P",
+       "text": {
+        "vi": "Quân đông thì sao? Chúng tôi đã chặn các ông ở đây, các ông không qua được đâu.",
+        "en": "So what if you are many? We have stopped you here and you will not cross."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "protocol",
+     "need": "instruction",
+     "challenge": {
+      "vi": "Viên quan hỏi: 'Thư xin hòa phải có lời nhận lỗi và xin dâng đất. Các ông đồng ý chứ?'",
+      "en": "The official asks: 'A letter seeking peace must admit fault and offer land. Do you agree?'"
+     },
+     "why": {
+      "vi": "Chỉ dụ: không nhận lỗi, không nhượng đất, nhưng giữ lễ.",
+      "en": "Orders: admit no fault, cede no land, but stay courteous."
+     },
+     "replies": [
+      {
+       "tone": "humble",
+       "grade": "P",
+       "text": {
+        "vi": "Chúng tôi xin nhận lỗi và dâng đất để được hòa ngay.",
+        "en": "We admit fault and offer land so that peace can come at once."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "B",
+       "text": {
+        "vi": "Thư sẽ viết rất lễ độ, nhưng việc nhận lỗi và nhượng đất thì chúng tôi không thể thay mặt triều đình.",
+        "en": "The letter will be most courteous, but we cannot speak for our court on admitting fault or ceding land."
+       },
+       "trad": false
+      },
+      {
+       "tone": "sharp",
+       "grade": "F",
+       "text": {
+        "vi": "Lời nhận lỗi thì nên dành cho bên nào gây ra lỗi. Xin bàn việc khác.",
+        "en": "Admissions of fault belong to whoever made the fault. Let us talk of something else."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "provocation",
+     "need": "mood",
+     "challenge": {
+      "vi": "Viên tướng ngập ngừng: 'Nếu rút quân, vua Tống sẽ hỏi ta điều gì?'",
+      "en": "The officer hesitates: 'If I withdraw, what will the Song emperor ask of me?'"
+     },
+     "why": {
+      "vi": "Tướng Tống lo mất thể diện. Hãy cho ông một lối rút lui có danh dự.",
+      "en": "The Song officer fears losing face. Give him an honourable way to withdraw."
+     },
+     "replies": [
+      {
+       "tone": "sharp",
+       "grade": "F",
+       "text": {
+        "vi": "Ông có thể nói là quân mệt vì đường xa, chuyện ấy ai cũng hiểu.",
+        "en": "You may say the troops were tired from the long road; everyone would understand."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "P",
+       "text": {
+        "vi": "Đó là việc của ông. Chúng tôi sẽ không giúp ông giải thích.",
+        "en": "That is your affair. We will not help you explain."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "B",
+       "text": {
+        "vi": "Xin nói rằng hai bên đã nghị hòa, nước Nam xin giữ lễ thông hiếu, và quân lui là theo thỏa thuận chứ không bị ép.",
+        "en": "Say that both sides agreed to peace, that our land will keep up courteous relations, and that the army withdraws by agreement, not under pressure."
+       },
+       "trad": false
+      }
+     ]
+    }
+   ],
+   "debrief": {
+    "real": {
+     "vi": "Cuối xuân 1077, quân Tống do Quách Quỳ chỉ huy bị chặn ở sông Như Nguyệt; sử cũ ghi Lý Thường Kiệt đề nghị hòa và quân Tống rút. Bài thơ 'Nam quốc sơn hà' gắn với trận này là truyền thống, tác giả không chắc chắn.",
+     "en": "In spring 1077 the Song army under Quach Quy was held at the Nhu Nguyet; the old chronicles record that Ly Thuong Kiet proposed peace and the Song withdrew. The poem 'Nam quoc son ha' linked to this battle is traditional; its author is uncertain."
+    },
+    "trad": {
+     "vi": "Lời thoại trong trò chơi do chúng tôi soạn để minh họa; sử không ghi biên bản cuộc gặp.",
+     "en": "The dialogue is our own illustration; no transcript of the meeting survives."
+    },
+    "sources": [
+     "Dai Viet su ky toan thu (Ly, Nhan Tong)",
+     "Viet su luoc / Tran Trong Kim",
+     "Wikipedia: Song-Dai Viet war (overview)"
+    ]
+   }
+  },
+  {
+   "id": "ly_1078",
+   "name": {
+    "vi": "Sứ đoàn sang Tống sau chiến tranh, 1078",
+    "en": "A mission to the Song after the war, 1078"
+   },
+   "year": "1078",
+   "label": "true",
+   "face0": 7,
+   "setting": {
+    "vi": "Sau chiến tranh, triều Lý cử sứ đoàn mang lễ vật sang Tống để khôi phục bang giao và xin lại một số châu động ở biên giới.",
+    "en": "After the war the Ly court sends a mission with gifts to the Song to restore relations and ask for border districts back."
+   },
+   "instruction": {
+    "vi": "Chỉ dụ: không nhắc lại chuyện đánh nhau; nói chuyện hòa hiếu và dẫn chứng biên giới để xin lại châu động.",
+    "en": "Orders: do not reopen the fighting; speak of friendship and use border records to ask for the districts."
+   },
+   "mood": {
+    "vi": "Triều Tống muốn yên biên giới, nhưng không muốn bị coi là đã nhượng bộ.",
+    "en": "The Song court wants a quiet border but does not want to look as if it gave way."
+   },
+   "gather": {
+    "prompt": {
+     "vi": "Trước buổi chầu, bạn tra cứu một thứ. Chọn gì?",
+     "en": "Before the audience you consult one thing. Which?"
+    },
+    "options": [
+     {
+      "text": {
+       "vi": "Danh sách lễ vật",
+       "en": "The gift list"
+      },
+      "note": {
+       "vi": "Lễ vật có voi thuần và đồ quý của nước ta. Không giúp việc đòi đất.",
+       "en": "The gifts include tame elephants and fine local goods. No help on the land question."
+      },
+      "key": false
+     },
+     {
+      "text": {
+       "vi": "Sổ sách và lời kể của quan biên giới",
+       "en": "Records and reports from border officials"
+      },
+      "note": {
+       "vi": "Sổ ghi rõ các châu động ấy lâu nay do thủ lĩnh địa phương thuộc nước ta quản lý và nộp cống.",
+       "en": "The records show that these districts have long been run by local chiefs belonging to our side and paying tribute."
+      },
+      "key": true
+     },
+     {
+      "text": {
+       "vi": "Hỏi về sở thích của vua Tống",
+       "en": "Ask about the Song emperor's tastes"
+      },
+      "note": {
+       "vi": "Vua Tống thích thơ phú. Nhưng việc này không giúp ích cho vấn đề biên giới.",
+       "en": "The Song emperor likes poetry. It does not help with the border."
+      },
+      "key": false
+     }
+    ]
+   },
+   "rounds": [
+    {
+     "kind": "provocation",
+     "need": "instruction",
+     "challenge": {
+      "vi": "Quan tiếp sứ nói: 'Năm trước quân các ông vào đất Tống. Nay lại đến xin?'",
+      "en": "The reception official says: 'Last year your troops entered Song land. Now you come to ask?'"
+     },
+     "why": {
+      "vi": "Chỉ dụ dặn không nhắc lại chuyện đánh nhau.",
+      "en": "The orders say do not reopen the fighting."
+     },
+     "replies": [
+      {
+       "tone": "firm",
+       "grade": "P",
+       "text": {
+        "vi": "Chuyện ấy là do các ông trước tiên gây ra, các ông phải nhận phần của mình.",
+        "en": "You began it first, and you must own your part."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "B",
+       "text": {
+        "vi": "Việc đã qua xin gác lại. Hôm nay triều tôi chỉ muốn nối lại tình thông hiếu như xưa.",
+        "en": "Let past events rest. Today my court only wishes to renew relations as before."
+       },
+       "trad": false
+      },
+      {
+       "tone": "sharp",
+       "grade": "F",
+       "text": {
+        "vi": "Năm trước là vì lý do của năm trước. Hôm nay chúng tôi xin nói về cái lợi của hai nước.",
+        "en": "Last year had its own reasons. Today we speak of the benefit to both lands."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "riddle",
+     "need": "clue",
+     "challenge": {
+      "vi": "Quan hỏi: 'Các châu động các ông nói đó, dựa vào đâu mà bảo là của nước các ông?'",
+      "en": "The official asks: 'On what basis do you say those districts are yours?'"
+     },
+     "why": {
+      "vi": "Dẫn chứng đúng là sổ sách biên giới và việc thủ lĩnh địa phương nộp cống.",
+      "en": "The right evidence is the border records and the local chiefs' tribute."
+     },
+     "replies": [
+      {
+       "tone": "sharp",
+       "grade": "B",
+       "text": {
+        "vi": "Sổ sách biên giới ghi rõ các thủ lĩnh ở đó nộp cống cho nước chúng tôi từ lâu. Xin quý quan cho đối chiếu.",
+        "en": "The border records show that the chiefs there have long paid tribute to us. We ask that the records be compared."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "P",
+       "text": {
+        "vi": "Chúng tôi không dám nói chắc. Xin triều Tống cứ định đoạt.",
+        "en": "We dare not say. Let the Song court decide as it likes."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "F",
+       "text": {
+        "vi": "Đó là đất của chúng tôi từ xưa. Không có gì để bàn.",
+        "en": "It has been our land from of old. There is nothing to discuss."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "provocation",
+     "need": "mood",
+     "challenge": {
+      "vi": "Một quan nói: 'Lễ vật của các ông cũng không nhiều.'",
+      "en": "An official remarks: 'Your gifts are not many.'"
+     },
+     "why": {
+      "vi": "Triều Tống muốn giữ thể diện. Đừng tranh cãi trước mặt họ.",
+      "en": "The Song court wants to keep face. Do not argue in front of them."
+     },
+     "replies": [
+      {
+       "tone": "sharp",
+       "grade": "F",
+       "text": {
+        "vi": "Giá trị của lễ vật không đo bằng số lượng, thưa quý quan.",
+        "en": "The value of a gift is not measured by number, honoured sirs."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "P",
+       "text": {
+        "vi": "Lễ vật đủ cho lễ nghi, ai cần thêm thì tự hiểu.",
+        "en": "The gifts suffice for protocol; those who want more can think about why."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "B",
+       "text": {
+        "vi": "Lễ nhỏ nhưng lòng thành. Voi thuần đã theo sứ đi xa như một tấm lòng của nước tôi.",
+        "en": "The gift is small, but the heart is sincere. The tame elephants have traveled far as a token of my land."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "protocol",
+     "need": "instruction",
+     "challenge": {
+      "vi": "Quan nói: 'Việc lớn cần thời gian. Sứ thần nên về trước.'",
+      "en": "The official says: 'Great matters take time. The envoy should go home first.'"
+     },
+     "why": {
+      "vi": "Sứ mệnh là xin lại châu động; về tay không là thất bại.",
+      "en": "The mission is to ask for the districts; going home empty-handed is failure."
+     },
+     "replies": [
+      {
+       "tone": "sharp",
+       "grade": "F",
+       "text": {
+        "vi": "Về trước thì sẽ thành hai chuyến đi. Sao không dành thời gian ngay khi sứ đang ở đây?",
+        "en": "Going now makes two journeys. Why not use the time while the envoy is here?"
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "B",
+       "text": {
+        "vi": "Sứ xin được ở lại chờ chiếu chỉ. Nhiệm vụ chưa xong thì chúng tôi chưa thể về.",
+        "en": "The envoy asks to stay for the answer. The task is unfinished, so we cannot go back yet."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "F",
+       "text": {
+        "vi": "Xin vâng. Chúng tôi sẽ về và chờ tin tốt.",
+        "en": "As you wish. We will go back and await good news."
+       },
+       "trad": false
+      }
+     ]
+    }
+   ],
+   "debrief": {
+    "real": {
+     "vi": "Sau 1077 hai nước nối lại quan hệ: sử cũ ghi triều Lý nhiều lần cử sứ sang Tống, và đến năm 1079 nhà Tống trả lại một số châu động biên giới. Chi tiết từng chuyến sứ cần giáo viên kiểm tra.",
+     "en": "After 1077 the two courts resumed relations: the old chronicles record several Ly missions to the Song, and by 1079 the Song returned some border districts. Details of each mission need a teacher's check."
+    },
+    "trad": {
+     "vi": "Cuộc đối thoại do trò chơi soạn. Số voi và chi tiết lễ vật là minh họa.",
+     "en": "The conversation is made up for the game. The number of elephants and gift details are illustrative."
+    },
+    "sources": [
+     "Dai Viet su ky toan thu (Ly Nhan Tong)",
+     "Wikipedia: Song-Dai Viet war",
+     "Vietnam Law Magazine: diplomatic struggle for land restoration under the Ly"
+    ]
+   }
+  },
+  {
+   "id": "tran_yuan",
+   "name": {
+    "vi": "Sứ nhà Trần ở triều Nguyên, sau 1288",
+    "en": "A Tran envoy at the Yuan court, after 1288"
+   },
+   "year": "1289-1290",
+   "label": "true",
+   "face0": 6,
+   "setting": {
+    "vi": "Sau ba lần chống quân Nguyên, triều Trần vẫn phải giữ bang giao. Sứ nhà Trần mang biểu văn và lễ vật tới triều Nguyên.",
+    "en": "After three wars against the Yuan, the Tran court still had to keep diplomatic ties. The Tran envoy carries a memorial and gifts to the Yuan court."
+   },
+   "instruction": {
+    "vi": "Chỉ dụ: lời lẽ cung kính; nhà vua không thể thân hành sang chầu, nên dâng lễ vật thay mặt; không nhắc chiến thắng.",
+    "en": "Orders: speak respectfully; the king cannot come in person, so gifts stand in for him; do not boast of the victory."
+   },
+   "mood": {
+    "vi": "Triều Nguyên muốn nhà vua đích thân đến chầu và đang bực vì các trận thua.",
+    "en": "The Yuan court wants the king to come in person and is displeased about the lost wars."
+   },
+   "gather": {
+    "prompt": {
+     "vi": "Bạn có thể đọc một tài liệu chuẩn bị. Chọn?",
+     "en": "You can read one briefing paper. Which?"
+    },
+    "options": [
+     {
+      "text": {
+       "vi": "Bản đồ đường đi sứ",
+       "en": "A map of the envoy route"
+      },
+      "note": {
+       "vi": "Đường đi dài và mất nhiều tháng. Không nói gì về lời lẽ.",
+       "en": "A long route of many months. Nothing about the words to use."
+      },
+      "key": false
+     },
+     {
+      "text": {
+       "vi": "Ghi chép về lễ nghi của các chuyến sứ trước",
+       "en": "Notes on protocol from earlier missions"
+      },
+      "note": {
+       "vi": "Các sứ trước dâng biểu văn kèm lễ vật và lời tạ; triều đình nước lớn thường nhận lời tạ có đủ lễ.",
+       "en": "Earlier envoys presented a memorial with gifts and an apology of courtesy; the larger court usually accepted a respectful apology."
+      },
+      "key": true
+     },
+     {
+      "text": {
+       "vi": "Danh sách quan triều Nguyên",
+       "en": "A list of Yuan officials"
+      },
+      "note": {
+       "vi": "Danh sách tên và chức. Không giúp biết nên đáp thế nào.",
+       "en": "Names and ranks. Does not tell what to say."
+      },
+      "key": false
+     }
+    ]
+   },
+   "rounds": [
+    {
+     "kind": "protocol",
+     "need": "instruction",
+     "challenge": {
+      "vi": "Quan tiếp sứ hỏi: 'Quốc vương các ông sao không tự đến?'",
+      "en": "The reception official asks: 'Why does your king not come himself?'"
+     },
+     "why": {
+      "vi": "Chỉ dụ: kính cẩn, giải thích, dâng lễ thay.",
+      "en": "Orders: be respectful, explain, and offer gifts in his place."
+     },
+     "replies": [
+      {
+       "tone": "firm",
+       "grade": "P",
+       "text": {
+        "vi": "Nhà vua là chủ một nước, không cần phải đến.",
+        "en": "The king is master of a country and need not come."
+       },
+       "trad": false
+      },
+      {
+       "tone": "sharp",
+       "grade": "F",
+       "text": {
+        "vi": "Đường xa, việc nước nhiều, nhưng lòng thành vẫn gửi theo lễ vật.",
+        "en": "The road is far and affairs of state many, yet his sincerity travels with the gifts."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "B",
+       "text": {
+        "vi": "Vì việc nước chưa yên và đường xa, nhà vua xin dâng lễ vật và biểu tạ thay mặt, mong thiên triều thông cảm.",
+        "en": "With affairs of state not yet settled and the road long, the king offers gifts and a memorial in his place and hopes for understanding."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "provocation",
+     "need": "clue",
+     "challenge": {
+      "vi": "Quan nói: 'Quân ta chịu nhiều tổn thất ở đất các ông. Ai chịu trách nhiệm?'",
+      "en": "The official says: 'Our army suffered heavy losses in your land. Who is responsible?'"
+     },
+     "why": {
+      "vi": "Không khoe chiến thắng, không đổ lỗi; nói về việc tạ lễ và thông hiếu như các sứ trước đã làm.",
+      "en": "Do not boast or blame; speak of courteous apology and friendship, as earlier envoys did."
+     },
+     "replies": [
+      {
+       "tone": "sharp",
+       "grade": "B",
+       "text": {
+        "vi": "Chiến tranh làm hai bên đều tổn thất, nhà vua tôi xin tạ và mong mở lại thông hiếu.",
+        "en": "War cost both sides dearly; my king offers his apology and hopes to reopen friendly relations."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "P",
+       "text": {
+        "vi": "Đó đều là lỗi của chúng tôi, xin thiên triều trừng phạt.",
+        "en": "It was all our fault; we beg the court to punish us."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "F",
+       "text": {
+        "vi": "Quân quý quốc xâm phạm bờ cõi trước, đó là câu trả lời.",
+        "en": "Your army entered our borders first; that is the answer."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "protocol",
+     "need": "instruction",
+     "challenge": {
+      "vi": "Quan kiểm đếm lễ vật rồi hỏi: 'Có đủ cho việc chuộc lỗi?'",
+      "en": "The official checks the gifts: 'Are these enough to make amends?'"
+     },
+     "why": {
+      "vi": "Đây là lễ vật thay mặt nhà vua; nói rõ đó là biểu lộ tấm lòng, không phải nhượng bộ chủ quyền.",
+      "en": "These gifts stand for the king; say they show sincerity, not a surrender of sovereignty."
+     },
+     "replies": [
+      {
+       "tone": "humble",
+       "grade": "P",
+       "text": {
+        "vi": "Nếu chưa đủ chúng tôi xin dâng thêm bất cứ thứ gì quan muốn.",
+        "en": "If not, we will offer anything the court wishes."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "B",
+       "text": {
+        "vi": "Lễ vật là tấm lòng của nhà vua; về việc nước thì xin vẫn như lệ cũ giữa hai nước.",
+        "en": "The gifts are the king's goodwill; as for the state, relations stay as the old custom between our courts."
+       },
+       "trad": false
+      },
+      {
+       "tone": "sharp",
+       "grade": "F",
+       "text": {
+        "vi": "Chúng tôi tin rằng thiên triều đo lòng thành chứ không chỉ đếm lễ.",
+        "en": "We believe the court weighs sincerity, not only counts gifts."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "provocation",
+     "need": "mood",
+     "challenge": {
+      "vi": "Quan thúc giục: 'Lần sau nhà vua phải đích thân đến. Sứ thần có hứa được không?'",
+      "en": "The official presses: 'Next time the king must come himself. Can the envoy promise it?'"
+     },
+     "why": {
+      "vi": "Sứ thần không có quyền hứa thay vua; cũng đừng từ chối thẳng làm triều Nguyên mất mặt.",
+      "en": "The envoy cannot promise for the king; but do not refuse flatly and shame the court."
+     },
+     "replies": [
+      {
+       "tone": "sharp",
+       "grade": "P",
+       "text": {
+        "vi": "Hứa luôn cho xong, rồi triều đình sẽ lo.",
+        "en": "Promise now; the court will see to it later."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "B",
+       "text": {
+        "vi": "Sứ chỉ xin ghi nhận ý của thiên triều và tâu lên nhà vua; việc quyết định thuộc về ngài.",
+        "en": "The envoy will record the court's wish and report it to the king; the decision is his."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "F",
+       "text": {
+        "vi": "Sứ không được phép hứa. Xin hỏi chính nhà vua.",
+        "en": "The envoy may not promise. Ask the king himself."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "riddle",
+     "need": "mood",
+     "challenge": {
+      "vi": "Quan hỏi vui: 'Các ông kết thúc chuyến sứ này bằng điều gì?'",
+      "en": "The official asks lightly: 'How will you end this mission?'"
+     },
+     "why": {
+      "vi": "Kết thúc bằng lời cảm ơn lễ độ và hứa chuyển lời; không nhận thêm điều kiện.",
+      "en": "End with a courteous thanks and a promise to relay the words; accept no new conditions."
+     },
+     "replies": [
+      {
+       "tone": "humble",
+       "grade": "F",
+       "text": {
+        "vi": "Chúng tôi xin cảm ơn và xin ở lại đợi mọi sự sắp xếp.",
+        "en": "We give thanks and wait to be arranged however you please."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "F",
+       "text": {
+        "vi": "Sứ xin về, việc đã xong.",
+        "en": "The envoy asks to leave; the matter is done."
+       },
+       "trad": false
+      },
+      {
+       "tone": "sharp",
+       "grade": "B",
+       "text": {
+        "vi": "Bằng lời cảm ơn thiên triều đã nghe, và lời hứa chuyển nguyên ý quý quan về cho vua chúng tôi.",
+        "en": "With thanks that the court listened, and a promise to carry its words faithfully to my king."
+       },
+       "trad": false
+      }
+     ]
+    }
+   ],
+   "debrief": {
+    "real": {
+     "vi": "Sau chiến thắng 1288, triều Trần vẫn cử sứ sang triều Nguyên để giữ quan hệ; sử cũ ghi việc dâng lễ vật thay cho việc nhà vua thân hành. Nội dung từng lời đối đáp không được ghi lại.",
+     "en": "After the victory of 1288 the Tran court still sent envoys to the Yuan court to keep ties; the old chronicles record gifts offered in place of the king attending in person. The exact words exchanged are not recorded."
+    },
+    "trad": {
+     "vi": "Mọi lời thoại là do trò chơi soạn. Chi tiết năm tháng cần giáo viên kiểm tra.",
+     "en": "All dialogue is the game's own. The exact dates need a teacher's check."
+    },
+    "sources": [
+     "Dai Viet su ky toan thu (Tran Nhan Tong)",
+     "Wikipedia: Mongol invasions of Vietnam",
+     "Le Quy Don, Dai Viet thong su"
+    ]
+   }
+  },
+  {
+   "id": "mac_dinh_chi",
+   "name": {
+    "vi": "Mạc Đĩnh Chi và vế đối (giai thoại)",
+    "en": "Mac Dinh Chi and the couplet (anecdote)"
+   },
+   "year": "c.1308",
+   "label": "anecdote",
+   "face0": 6,
+   "setting": {
+    "vi": "Mạc Đĩnh Chi, trạng nguyên năm 1304, đi sứ sang triều Nguyên khoảng 1308. Các giai thoại kể rằng ông nổi tiếng nhờ tài đối đáp. Đây là giai thoại, không phải biên bản.",
+    "en": "Mac Dinh Chi, top scholar of 1304, went as envoy to the Yuan around 1308. Traditional anecdotes say he was famed for his wit. This is an anecdote, not a transcript."
+   },
+   "instruction": {
+    "vi": "Chỉ dụ: bình tĩnh, đáp bằng văn chương chứ không bằng lời gay gắt. Nhớ quy tắc: câu đối phải đối chữ (loại từ tương ứng: mặt trời với mặt trăng, ban ngày với ban đêm) và đối ý.",
+    "en": "Orders: stay calm, answer with literature rather than harsh words. Remember the rule: a couplet must match word for word (sun with moon, day with night) and match in meaning."
+   },
+   "mood": {
+    "vi": "Các quan tò mò và muốn thử tài sứ thần.",
+    "en": "The officials are curious and want to test the envoy's learning."
+   },
+   "gather": {
+    "prompt": {
+     "vi": "Bạn ôn lại một điều trước khi vào chầu. Chọn?",
+     "en": "You review one thing before the audience. Which?"
+    },
+    "options": [
+     {
+      "text": {
+       "vi": "Quy tắc đối chữ, đối ý",
+       "en": "The rules of matching words and meaning"
+      },
+      "note": {
+       "vi": "Đối chữ: danh từ đối danh từ, động từ đối động từ. Đối ý: hai vế cân nhau về nghĩa, thường theo cặp trái nghĩa như sáng đối tối.",
+       "en": "Match words: noun with noun, verb with verb. Match meaning: the two lines balance, often in opposites such as light and dark."
+      },
+      "key": true
+     },
+     {
+      "text": {
+       "vi": "Tên các quan sẽ gặp",
+       "en": "The names of the officials"
+      },
+      "note": {
+       "vi": "Một danh sách tên. Không giúp làm câu đối.",
+       "en": "A list of names. Does not help with a couplet."
+      },
+      "key": false
+     },
+     {
+      "text": {
+       "vi": "Lịch yến tiệc",
+       "en": "The banquet schedule"
+      },
+      "note": {
+       "vi": "Giờ giấc các buổi tiệc. Không giúp trả lời.",
+       "en": "Times of the banquets. Does not help."
+      },
+      "key": false
+     }
+    ]
+   },
+   "rounds": [
+    {
+     "kind": "provocation",
+     "need": "mood",
+     "challenge": {
+      "vi": "Có quan trêu: 'Sứ nước Nam dáng người nhỏ bé mà dám đến đây?'",
+      "en": "An official teases: 'The envoy of the southern land is small, yet dares to come here?'"
+     },
+     "why": {
+      "vi": "Họ chỉ thử tài; đáp nhẹ nhàng, có ý nhị, không giận dữ.",
+      "en": "They are only testing; answer lightly and with wit, not with anger."
+     },
+     "replies": [
+      {
+       "tone": "firm",
+       "grade": "P",
+       "text": {
+        "vi": "Người nhỏ nhưng đủ để giữ thể diện nước tôi. Ông chớ cười.",
+        "en": "I may be small, but enough to guard my land's dignity. Do not laugh."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "B",
+       "text": {
+        "vi": "Cây nhỏ cũng có lúc đỡ được cả mái nhà; xin quan đừng đo tài bằng dáng người.",
+        "en": "A small beam can still hold up a whole roof; please do not measure talent by height."
+       },
+       "trad": false
+      },
+      {
+       "tone": "sharp",
+       "grade": "F",
+       "text": {
+        "vi": "Tôi đến để dự lễ, không phải để thi chiều cao.",
+        "en": "I came for the ceremony, not a height contest."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "couplet",
+     "need": "clue",
+     "challenge": {
+      "vi": "Một vế đối được đưa ra, theo giai thoại: 'Nhật hỏa, vân yên, bạch đán thiêu tàn ngọc thố.' (Mặt trời là lửa, mây là khói, sáng sớm đốt tàn thỏ ngọc, tức mặt trăng.)",
+      "en": "A line is posed, according to the anecdote: 'Sun as fire, cloud as smoke, at dawn they burn away the jade rabbit' (the moon)."
+     },
+     "why": {
+      "vi": "Vế đối phải có ngày thì đối đêm, mặt trời đối mặt trăng và sao: trăng là cung, sao là đạn, hoàng hôn (chiều tối) bắn rơi quạ vàng (mặt trời). Đây là câu đối theo giai thoại, nội dung chính xác cần kiểm tra.",
+      "en": "The answer should pair day with night and sun with moon and stars: moon as bow, stars as pellets, at dusk they shoot down the golden crow (the sun). This is the traditional line; its exact wording needs checking."
+     },
+     "replies": [
+      {
+       "tone": "sharp",
+       "grade": "P",
+       "text": {
+        "vi": "Hôm nay trời đẹp, mời quý quan dùng trà.",
+        "en": "The weather is fine today; please enjoy tea."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "F",
+       "text": {
+        "vi": "Vế đối này vô nghĩa, tôi từ chối đối.",
+        "en": "This line is nonsense; I refuse to answer it."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "B",
+       "text": {
+        "vi": "Nguyệt cung, tinh đạn, hoàng hôn xạ lạc kim ô. (Theo giai thoại: trăng là cung, sao là đạn, chiều tối bắn rơi quạ vàng.)",
+        "en": "Nguyet cung, tinh dan, hoang hon xa lac kim o. (According to the anecdote: moon as bow, stars as pellets, at dusk they shoot down the golden crow.)"
+       },
+       "trad": true
+      }
+     ]
+    },
+    {
+     "kind": "protocol",
+     "need": "instruction",
+     "challenge": {
+      "vi": "Quan hỏi: 'Sứ thần có bằng lòng làm thêm một bài thơ chúc mừng?'",
+      "en": "The official asks: 'Will the envoy compose one more poem of greeting?'"
+     },
+     "why": {
+      "vi": "Chỉ dụ: đáp bằng văn chương và lễ độ. Nhận lời là hợp lý.",
+      "en": "Orders: answer with literature and courtesy. Accepting is the fitting reply."
+     },
+     "replies": [
+      {
+       "tone": "firm",
+       "grade": "F",
+       "text": {
+        "vi": "Tôi chỉ đến để dâng thư, không làm thơ.",
+        "en": "I am here to present the letter, not to write verse."
+       },
+       "trad": false
+      },
+      {
+       "tone": "sharp",
+       "grade": "B",
+       "text": {
+        "vi": "Xin vâng. Thơ chúc là món quà nhẹ nhất mà sứ thần mang theo mình.",
+        "en": "Gladly. A greeting poem is the lightest gift an envoy carries."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "F",
+       "text": {
+        "vi": "Tôi tài kém, e làm không hay, xin quan miễn cho.",
+        "en": "My talent is poor and I would do badly; please excuse me."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "provocation",
+     "need": "mood",
+     "challenge": {
+      "vi": "Một quan thử lần nữa: 'Nước các ông có biết văn chương như nước ta?'",
+      "en": "An official tests again: 'Does your land know letters as ours does?'"
+     },
+     "why": {
+      "vi": "Đừng so sánh hơn thua; nói về sự học chung của hai nước.",
+      "en": "Do not compare to win; speak of learning shared by both lands."
+     },
+     "replies": [
+      {
+       "tone": "firm",
+       "grade": "B",
+       "text": {
+        "vi": "Hai nước cùng đọc sách thánh hiền; nước tôi trọng sự học và không thua kém ai về lòng ham học.",
+        "en": "Both lands read the same classics; mine honours learning and yields to none in its zeal for it."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "F",
+       "text": {
+        "vi": "Nước tôi nhỏ, chỉ dám học theo thiên triều.",
+        "en": "My land is small and only follows the example of the great court."
+       },
+       "trad": false
+      },
+      {
+       "tone": "sharp",
+       "grade": "F",
+       "text": {
+        "vi": "Chúng tôi cũng biết văn chương, và thi cử còn nghiêm hơn.",
+        "en": "We know letters too, and our exams are stricter."
+       },
+       "trad": false
+      }
+     ]
+    }
+   ],
+   "debrief": {
+    "real": {
+     "vi": "Mạc Đĩnh Chi đỗ trạng nguyên năm 1304 (đời Trần Anh Tông) và đi sứ sang triều Nguyên; sử cũ ghi ông là sứ thần nổi tiếng. Các câu chuyện đối đáp, trong đó có vế đối mặt trời và mặt trăng, là giai thoại truyền miệng, không có trong sử biên niên.",
+     "en": "Mac Dinh Chi won first place in 1304 (Tran Anh Tong) and went as envoy to the Yuan; the old records call him a famous envoy. The exchanges, including the sun-and-moon couplet, are oral anecdotes, not in the annals."
+    },
+    "trad": {
+     "vi": "Vế đối mặt trời - mặt trăng là giai thoại; lời chính xác khác nhau tùy sách. Mọi lời khác trong trò chơi do chúng tôi soạn.",
+     "en": "The sun-and-moon couplet is an anecdote; its wording varies by book. All other lines in this game are our own."
+    },
+    "sources": [
+     "Dai Viet su ky toan thu (Tran Anh Tong): Mac Dinh Chi",
+     "Street-names dataset of this game (src/data/street_names.json)",
+     "Folk collections of giai thoai (wording varies)"
+    ]
+   }
+  },
+  {
+   "id": "nguyen_trai",
+   "name": {
+    "vi": "Thư gửi tướng Minh, Lam Sơn 1426-1427",
+    "en": "Letters to the Ming commanders, Lam Son 1426-1427"
+   },
+   "year": "1426-1427",
+   "label": "true",
+   "face0": 6,
+   "setting": {
+    "vi": "Nguyễn Trãi viết thư thay Lê Lợi gửi các tướng nhà Minh đang giữ thành Đông Quan. Thư được chép trong 'Quân trung từ mệnh tập'. Bạn soạn lời cho từng lá thư.",
+    "en": "Nguyen Trai writes letters in Le Loi's name to the Ming commanders holding Dong Quan. The letters survive in 'Quan trung tu menh tap'. You choose the words of each letter."
+   },
+   "instruction": {
+    "vi": "Chỉ dụ: viết theo nghĩa, vì dân; không lăng mạ; cho đối phương một lối rút lui có danh dự; nói rõ sự thật về viện binh.",
+    "en": "Orders: write on principle, for the people's sake; no abuse; give the other side an honourable way out; state the truth about reinforcements."
+   },
+   "mood": {
+    "vi": "Quân Minh trong thành lo lắng, chờ viện binh, vẫn chưa muốn nhận mình đã yếu.",
+    "en": "The Ming garrison is anxious and awaiting reinforcements, and does not want to admit weakness."
+   },
+   "gather": {
+    "prompt": {
+     "vi": "Trước khi viết, bạn xem một nguồn tin. Chọn?",
+     "en": "Before writing you consult one source. Which?"
+    },
+    "options": [
+     {
+      "text": {
+       "vi": "Báo cáo về lương thực trong thành",
+       "en": "A report on food in the city"
+      },
+      "note": {
+       "vi": "Trong thành lương còn ít, nhưng tin này không nói về viện binh.",
+       "en": "Food is running low in the city, but nothing about reinforcements."
+      },
+      "key": false
+     },
+     {
+      "text": {
+       "vi": "Danh sách tù binh",
+       "en": "The prisoner list"
+      },
+      "note": {
+       "vi": "Số tù binh được nuôi ăn cẩn thận. Không giúp bàn việc viện binh.",
+       "en": "Prisoners are fed with care. Does not help on reinforcements."
+      },
+      "key": false
+     },
+     {
+      "text": {
+       "vi": "Tin trinh sát về hai đạo viện binh",
+       "en": "Scout news on two relief columns"
+      },
+      "note": {
+       "vi": "Hai đạo viện binh sắp tiến vào từ biên giới. Nếu họ bị chặn, quân trong thành sẽ mất hy vọng.",
+       "en": "Two relief columns are about to enter from the border. If they are stopped, the garrison loses hope."
+      },
+      "key": true
+     }
+    ]
+   },
+   "rounds": [
+    {
+     "kind": "protocol",
+     "need": "instruction",
+     "challenge": {
+      "vi": "Lá thư đầu gửi tướng Vương Thông. Mở đầu thế nào?",
+      "en": "The first letter goes to commander Wang Tong. How to open?"
+     },
+     "why": {
+      "vi": "Mở đầu bằng nghĩa chung: vì dân hai nước, không thù hằn cá nhân.",
+      "en": "Open with a shared principle: for the people of both lands, no personal hatred."
+     },
+     "replies": [
+      {
+       "tone": "sharp",
+       "grade": "F",
+       "text": {
+        "vi": "Xin hỏi: đánh mãi thế này, ai là người được lợi?",
+        "en": "May I ask: with so much fighting, who gains?"
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "B",
+       "text": {
+        "vi": "Chúng tôi viết vì nghĩ đến dân hai nước; chiến tranh kéo dài chỉ làm dân thêm khổ.",
+        "en": "We write out of concern for the people of both lands; a long war only increases their suffering."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "P",
+       "text": {
+        "vi": "Các ông đã xâm lược, phải rút quân ngay, không còn gì để nói.",
+        "en": "You are invaders and must leave at once; there is nothing more to say."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "provocation",
+     "need": "clue",
+     "challenge": {
+      "vi": "Tướng trong thành trả lời: 'Viện binh của triều đình sắp đến. Các ông nên hàng.'",
+      "en": "The commander replies: 'Relief from our court is coming. You should surrender.'"
+     },
+     "why": {
+      "vi": "Tin trinh sát: viện binh có thể bị chặn. Hãy nói sự thật bằng giọng chắc chắn mà không đe dọa.",
+      "en": "Scout news: the relief may be stopped. State the truth firmly without threats."
+     },
+     "replies": [
+      {
+       "tone": "firm",
+       "grade": "P",
+       "text": {
+        "vi": "Viện binh sẽ bị tiêu diệt hết, các ông sẽ không ai sống sót.",
+        "en": "The relief will be wiped out and none of you will survive."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "F",
+       "text": {
+        "vi": "Nếu viện binh đến, chúng tôi xin chịu.",
+        "en": "If relief arrives, we will accept it."
+       },
+       "trad": false
+      },
+      {
+       "tone": "sharp",
+       "grade": "B",
+       "text": {
+        "vi": "Viện binh có thể đến, nhưng đường dài hiểm trở; xin cân nhắc điều gì sẽ xảy ra nếu họ không tới được.",
+        "en": "Relief may come, but the road is long and hard. Please consider what happens if it does not arrive."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "protocol",
+     "need": "instruction",
+     "challenge": {
+      "vi": "Tướng hỏi: 'Nếu rút, quân ta đi bằng cách nào để không mất thể diện?'",
+      "en": "The commander asks: 'If we withdraw, how can we leave without losing face?'"
+     },
+     "why": {
+      "vi": "Chỉ dụ: cho họ lối rút lui có danh dự, ví dụ cung cấp thuyền và lương cho đường về.",
+      "en": "Orders: give them an honourable way out, for example boats and food for the journey home."
+     },
+     "replies": [
+      {
+       "tone": "humble",
+       "grade": "B",
+       "text": {
+        "vi": "Chúng tôi sẵn sàng giúp thuyền và lương cho đường về, để quân các ông ra đi an toàn và đàng hoàng.",
+        "en": "We are ready to provide boats and food for the road home so your men can leave safely and with dignity."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "F",
+       "text": {
+        "vi": "Các ông rút thì cứ rút, chúng tôi không có lương để cho.",
+        "en": "Withdraw if you will; we have no food to spare."
+       },
+       "trad": false
+      },
+      {
+       "tone": "sharp",
+       "grade": "P",
+       "text": {
+        "vi": "Các ông sẽ phải bỏ khí giới ngoài cổng trước đã.",
+        "en": "You must first lay your weapons outside the gate."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "provocation",
+     "need": "mood",
+     "challenge": {
+      "vi": "Tướng giận dữ: 'Nước các ông xưa nay vốn quy phục, sao nay dám chống?'",
+      "en": "The commander says angrily: 'Your land has long deferred to ours; why resist now?'"
+     },
+     "why": {
+      "vi": "Không tranh cãi lịch sử; nêu lý do ngắn gọn rằng nhân dân chịu khổ và chỉ muốn tự chủ.",
+      "en": "Do not argue history; state briefly that the people suffered and want to govern themselves."
+     },
+     "replies": [
+      {
+       "tone": "humble",
+       "grade": "P",
+       "text": {
+        "vi": "Chúng tôi xin lỗi vì đã làm phiền quân quý quốc.",
+        "en": "We apologise for troubling your forces."
+       },
+       "trad": false
+      },
+      {
+       "tone": "sharp",
+       "grade": "F",
+       "text": {
+        "vi": "Các sách sử của chúng tôi ghi lại nhiều điều khác, nếu quý tướng muốn tranh luận.",
+        "en": "Our own histories record many other things, if the general wishes to debate."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "B",
+       "text": {
+        "vi": "Nhân dân chúng tôi đã chịu nhiều khổ, nay chỉ xin được tự lo việc nước; đó là lẽ phải, không phải thù hằn.",
+        "en": "Our people have suffered much and now ask only to manage their own country; that is simple justice, not hatred."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "protocol",
+     "need": "instruction",
+     "challenge": {
+      "vi": "Hai bên bàn việc hội thề để chấm dứt giao tranh. Điều khoản chính là gì?",
+      "en": "Both sides discuss a pledge ceremony to end the fighting. What is the key term?"
+     },
+     "why": {
+      "vi": "Nguyên tắc: rút quân an toàn và ngừng chiến, không có sự sỉ nhục nào cho bên nào.",
+      "en": "Principle: safe withdrawal and an end to fighting with no humiliation for either side."
+     },
+     "replies": [
+      {
+       "tone": "humble",
+       "grade": "P",
+       "text": {
+        "vi": "Điều khoản do các ông đề ra, chúng tôi sẽ chấp nhận hết.",
+        "en": "You set the terms; we accept them all."
+       },
+       "trad": false
+      },
+      {
+       "tone": "sharp",
+       "grade": "B",
+       "text": {
+        "vi": "Ngừng chiến, quân các ông rút về đường bộ và thủy có bảo đảm, mỗi bên giữ lời thề trước thần linh và trước dân.",
+        "en": "A ceasefire, with your forces withdrawing by land and water under guarantee, each side keeping its oath before the spirits and the people."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "F",
+       "text": {
+        "vi": "Điều khoản là các ông phải đầu hàng vô điều kiện.",
+        "en": "The term is unconditional surrender."
+       },
+       "trad": false
+      }
+     ]
+    }
+   ],
+   "debrief": {
+    "real": {
+     "vi": "Nguyễn Trãi soạn nhiều thư gửi tướng Minh, tập hợp trong 'Quân trung từ mệnh tập'. Sau khi viện binh nhà Minh bị đánh bại cuối năm 1427 (Liễu Thăng chết ở Chi Lăng), hai bên làm hội thề Đông Quan và quân Minh rút về nước. Các thư thật có lời lẽ nhã nhặn và giàu lý lẽ; lời trong trò chơi là bản soạn lại.",
+     "en": "Nguyen Trai drafted many letters to Ming commanders, collected in 'Quan trung tu menh tap'. After the Ming relief columns were defeated in late 1427 (Liu Sheng died at Chi Lang), the two sides held the Dong Quan oath and the Ming forces withdrew. The real letters are courteous and full of argument; the lines here are the game's rewriting."
+    },
+    "trad": {
+     "vi": "Lời thoại trong các vòng là minh họa, không phải bản thư gốc. Các chi tiết cụ thể (thuyền, lương cho đường về) cần giáo viên kiểm tra.",
+     "en": "The lines in each round are illustrative, not the original letters. Details such as boats and food for the journey need a teacher's check."
+    },
+    "sources": [
+     "Nguyen Trai, Quan trung tu menh tap (letters)",
+     "Dai Viet su ky toan thu (Le So)",
+     "Wikipedia: Le Loi / Lam Son uprising"
+    ]
+   }
+  },
+  {
+   "id": "giang_van_minh",
+   "name": {
+    "vi": "Giang Văn Minh ở triều Minh (giai thoại)",
+    "en": "Giang Van Minh at the Ming court (anecdote)"
+   },
+   "year": "c.1637",
+   "label": "anecdote",
+   "face0": 5,
+   "setting": {
+    "vi": "Giang Văn Minh đi sứ sang triều Minh, khoảng năm 1637 (một số nguồn ghi năm khác, cần kiểm tra). Giai thoại kể về một vế đối trong buổi tiếp kiến. Đây là giai thoại, lời chính xác chưa được xác minh.",
+    "en": "Giang Van Minh went as envoy to the Ming court around 1637 (some sources give other dates; to be checked). The anecdote tells of a couplet at the audience. This is an anecdote; the exact words are unverified."
+   },
+   "instruction": {
+    "vi": "Chỉ dụ: giữ thể diện nước nhà bằng lời lẽ chắc chắn nhưng lễ độ. Quy tắc câu đối: đối chữ (địa danh đối địa danh, màu đối màu, thời gian đối thời gian) và đối ý.",
+    "en": "Orders: guard the land's dignity with firm but courteous words. Couplet rule: match words (place with place, colour with colour, time with time) and match meaning."
+   },
+   "mood": {
+    "vi": "Triều Minh đang có lúc cân nhắc nhiều việc; vua có ý thử sứ thần bằng một vế đối.",
+    "en": "The Ming court is weighing many matters; the emperor means to test the envoy with a couplet."
+   },
+   "gather": {
+    "prompt": {
+     "vi": "Bạn ôn lại một điều trước buổi tiếp kiến. Chọn?",
+     "en": "You review one thing before the audience. Which?"
+    },
+    "options": [
+     {
+      "text": {
+       "vi": "Lịch sử các chiến thắng trên sông Bạch Đằng",
+       "en": "The history of victories on the Bach Dang River"
+      },
+      "note": {
+       "vi": "Các trận Bạch Đằng năm 938, 981 (theo một số sử) và 1288; người Việt gắn sông này với những chiến thắng lớn.",
+       "en": "Battles on the Bach Dang in 938, 981 (per some accounts) and 1288; the river is tied to great Viet victories."
+      },
+      "key": true
+     },
+     {
+      "text": {
+       "vi": "Các lễ nghi phải quỳ lạy",
+       "en": "The kowtow ceremonies"
+      },
+      "note": {
+       "vi": "Chi tiết lễ nghi. Không giúp đối vế đối.",
+       "en": "Protocol details. Does not help with the couplet."
+      },
+      "key": false
+     },
+     {
+      "text": {
+       "vi": "Đường về nước",
+       "en": "The route home"
+      },
+      "note": {
+       "vi": "Thời gian đi đường. Không liên quan.",
+       "en": "Travel times. Not relevant."
+      },
+      "key": false
+     }
+    ]
+   },
+   "rounds": [
+    {
+     "kind": "protocol",
+     "need": "instruction",
+     "challenge": {
+      "vi": "Quan lễ tân dặn: 'Khi vào chầu, xin sứ thần giữ phép và đừng nói nhiều.'",
+      "en": "The master of ceremonies says: 'At the audience, observe protocol and do not say too much.'"
+     },
+     "why": {
+      "vi": "Giữ phép nhưng vẫn nhớ nhiệm vụ.",
+      "en": "Observe protocol but remember the mission."
+     },
+     "replies": [
+      {
+       "tone": "sharp",
+       "grade": "P",
+       "text": {
+        "vi": "Tôi sẽ nói những gì tôi thấy nên nói, quan đừng bận tâm.",
+        "en": "I shall say what I see fit; the master need not trouble."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "B",
+       "text": {
+        "vi": "Chúng tôi xin giữ đúng phép tắc của thiên triều.",
+        "en": "We will follow the court's protocol exactly."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "F",
+       "text": {
+        "vi": "Sứ thần có việc cần nói thì phải nói.",
+        "en": "An envoy must speak when there is business to speak of."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "couplet",
+     "need": "clue",
+     "challenge": {
+      "vi": "Theo giai thoại, vua ra vế đối: 'Đồng trụ chí kim đài dĩ lục.' (Cột đồng đến nay rêu đã xanh. Theo truyền thuyết, tướng Mã Viện từng dựng cột đồng ở biên giới phía nam.)",
+      "en": "According to the anecdote, the emperor poses: 'Dong tru chi kim dai di luc' (The bronze pillar's moss is now green; by legend the general Ma Yuan set bronze pillars on the southern border)."
+     },
+     "why": {
+      "vi": "Đối chữ: cột đồng đối với sông Đằng (Bạch Đằng), 'đến nay' đối 'từ xưa', 'rêu' đối 'máu', 'xanh' đối 'đỏ'. Đối ý: rêu xanh nghĩa là cũ kỹ, máu đỏ nghĩa là chiến thắng còn nguyên. Đây là câu đối theo giai thoại, chưa được xác minh qua sử liệu gốc.",
+      "en": "Matching words: bronze pillar with the Dang river (Bach Dang), 'until now' with 'since old', 'moss' with 'blood', 'green' with 'red'. Matching meaning: green moss means old and faded, red blood means the victory is still fresh. This is the traditional couplet, not verified in original records."
+     },
+     "replies": [
+      {
+       "tone": "sharp",
+       "grade": "B",
+       "text": {
+        "vi": "Đằng Giang tự cổ huyết do hồng. (Theo giai thoại: Sông Đằng từ xưa máu vẫn đỏ.)",
+        "en": "Dang Giang tu co huyet do hong. (According to the anecdote: Since old times the Dang river's blood is still red.)"
+       },
+       "trad": true
+      },
+      {
+       "tone": "humble",
+       "grade": "P",
+       "text": {
+        "vi": "Tôi tài hèn, không dám đối, xin hoàng thượng thứ lỗi.",
+        "en": "My talent is poor and I dare not answer; I ask the emperor's pardon."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "F",
+       "text": {
+        "vi": "Cột đồng chỉ là truyền thuyết, tôi không bàn.",
+        "en": "The bronze pillar is only a legend; I will not discuss it."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "provocation",
+     "need": "mood",
+     "challenge": {
+      "vi": "Có tiếng nói trong triều: 'Câu đối ấy có ý chê người sao?'",
+      "en": "A voice in the court asks: 'Does that line mean to criticise someone?'"
+     },
+     "why": {
+      "vi": "Không rút lại lời nhưng giải thích bằng văn chương, không thêm gay gắt.",
+      "en": "Do not withdraw the line, but explain it as literature without adding heat."
+     },
+     "replies": [
+      {
+       "tone": "firm",
+       "grade": "P",
+       "text": {
+        "vi": "Có ý gì thì cứ hiểu thế nào cũng được, tôi không giải thích.",
+        "en": "Understand it however you like; I explain nothing."
+       },
+       "trad": false
+      },
+      {
+       "tone": "sharp",
+       "grade": "B",
+       "text": {
+        "vi": "Đối là để đủ chữ và đủ ý; tôi chỉ nói chuyện sông và cột đồng của mỗi nước, không chê ai.",
+        "en": "A couplet must balance words and meaning; I only spoke of each land's river and pillar, not to insult anyone."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "F",
+       "text": {
+        "vi": "Xin hoàng thượng thứ cho. Tôi chỉ đối cho đủ vần, không có ý gì.",
+        "en": "Please forgive me; I only matched the line for rhyme, I meant nothing by it."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "protocol",
+     "need": "instruction",
+     "challenge": {
+      "vi": "Cuối buổi, quan hỏi: 'Sứ thần còn muốn tâu điều gì về việc bang giao?'",
+      "en": "At the end, the official asks: 'Does the envoy wish to add anything about relations?'"
+     },
+     "why": {
+      "vi": "Nhiệm vụ chính là giữ quan hệ bang giao: nhắc lại điều này một cách lễ độ.",
+      "en": "The main task is preserving relations: restate this courteously."
+     },
+     "replies": [
+      {
+       "tone": "firm",
+       "grade": "F",
+       "text": {
+        "vi": "Chỉ cần triều đình đối xử bình đẳng, mọi việc sẽ ổn.",
+        "en": "If the court treats us as equals, all will be well."
+       },
+       "trad": false
+      },
+      {
+       "tone": "sharp",
+       "grade": "F",
+       "text": {
+        "vi": "Bang giao là việc của lợi ích hai bên, nhưng lợi ích phải nhìn rõ.",
+        "en": "Relations rest on mutual benefit, but that benefit must be clearly seen."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "B",
+       "text": {
+        "vi": "Chỉ xin giữ tình thông hiếu hai nước như đã có, để dân hai bên yên ổn.",
+        "en": "We only ask that friendly ties between our courts remain as they have been, so the people of both lands may live in peace."
+       },
+       "trad": false
+      }
+     ]
+    }
+   ],
+   "debrief": {
+    "real": {
+     "vi": "Giang Văn Minh (1573-1638) là sứ thần thời Lê trung hưng; các nguồn ghi ông mất ở Bắc Kinh năm 1638 và được triều Lê truy tặng sau khi thi hài về nước, theo gia phả thế kỷ 19. Cặp câu đối 'Đồng trụ chí kim đài dĩ lục' / 'Đằng Giang tự cổ huyết do hồng' là giai thoại gắn với ông; nguồn chính là gia phả, không phải biên niên sử, và chi tiết (kể cả năm 1637) cần giáo viên kiểm tra. Truyền thuyết kể ông mất vì vế đối này; điều đó chưa được xác minh.",
+     "en": "Giang Van Minh (1573-1638) was an envoy of the restored Le era; sources say he died in Beijing in 1638 and was honoured by the Le court after his remains returned, per a 19th-century family genealogy. The couplet 'Dong tru chi kim dai di luc' / 'Dang Giang tu co huyet do hong' is an anecdote linked to him; the main source is the genealogy, not the annals, and details (including 1637) need a teacher's check. Legend says he died because of this couplet; that is unverified."
+    },
+    "trad": {
+     "vi": "Hai vế đối là giai thoại. Lời thoại của mọi lựa chọn khác do trò chơi soạn.",
+     "en": "The two couplet lines are an anecdote. The lines of all other choices are the game's own."
+    },
+    "sources": [
+     "Wikipedia (en): Giang Van Minh (cites the Giang family genealogy, 1849)",
+     "Dai Viet su ky toan thu (Le Than Tong) for the Le court context",
+     "Tu dien van hoc / folk collections for the couplet"
+    ]
+   }
+  },
+  {
+   "id": "ngo_thi_nham",
+   "name": {
+    "vi": "Thư xin hòa sau Đống Đa, 1789",
+    "en": "Letters seeking peace after Dong Da, 1789"
+   },
+   "year": "1789",
+   "label": "true",
+   "face0": 5,
+   "setting": {
+    "vi": "Sau chiến thắng đầu năm 1789 trước quân Thanh, triều Tây Sơn muốn tránh thêm chiến tranh. Ngô Thì Nhậm là một trong những người soạn thư ngoại giao. Bạn chọn lời cho các lá thư.",
+    "en": "After the early-1789 victory over the Qing army, the Tay Son court wanted to avoid more war. Ngo Thi Nham was among those drafting diplomatic letters. You choose the words for the letters."
+   },
+   "instruction": {
+    "vi": "Chỉ dụ: không khoe chiến thắng, không làm triều Thanh mất mặt; xin lại quan hệ thông hiếu; giữ thực lực biên giới trong lúc chờ.",
+    "en": "Orders: do not boast of victory or shame the Qing court; ask to restore friendly relations; keep strength at the border meanwhile."
+   },
+   "mood": {
+    "vi": "Triều Thanh vừa chịu thất bại, hoàng đế cần một lối ra giữ được thể diện.",
+    "en": "The Qing court has just suffered a defeat and the emperor needs a way out that saves face."
+   },
+   "gather": {
+    "prompt": {
+     "vi": "Bạn đọc một báo cáo trước khi viết. Chọn?",
+     "en": "You read one report before writing. Which?"
+    },
+    "options": [
+     {
+      "text": {
+       "vi": "Báo cáo về số quân còn lại",
+       "en": "A report on remaining troops"
+      },
+      "note": {
+       "vi": "Quân đã nghỉ ngơi. Không nói gì về ý định của triều Thanh.",
+       "en": "The troops are resting. Nothing about Qing intentions."
+      },
+      "key": false
+     },
+     {
+      "text": {
+       "vi": "Tin về phản ứng của triều Thanh",
+       "en": "News of the Qing court's reaction"
+      },
+      "note": {
+       "vi": "Triều Thanh đang cân nhắc giữa việc trả đũa và việc chấp nhận một giải pháp có danh dự; họ muốn tránh nói rằng mình thua.",
+       "en": "The Qing court weighs revenge against a face-saving settlement; it wants to avoid saying it lost."
+      },
+      "key": true
+     },
+     {
+      "text": {
+       "vi": "Bản đồ trận Ngọc Hồi - Đống Đa",
+       "en": "A map of the Ngoc Hoi - Dong Da battle"
+      },
+      "note": {
+       "vi": "Bản đồ trận đã đánh. Không giúp soạn thư.",
+       "en": "A map of the battle already fought. Does not help drafting."
+      },
+      "key": false
+     }
+    ]
+   },
+   "rounds": [
+    {
+     "kind": "protocol",
+     "need": "instruction",
+     "challenge": {
+      "vi": "Lá thư đầu gửi quan biên giới nhà Thanh. Nên nhắc thế nào đến trận vừa qua?",
+      "en": "The first letter goes to the Qing border officials. How should the recent battle be mentioned?"
+     },
+     "why": {
+      "vi": "Chỉ dụ: không khoe chiến thắng, không làm đối phương mất mặt.",
+      "en": "Orders: do not boast of victory or shame the other side."
+     },
+     "replies": [
+      {
+       "tone": "sharp",
+       "grade": "F",
+       "text": {
+        "vi": "Trận vừa rồi cho thấy ai thắng ai thua, xin quan suy ngẫm.",
+        "en": "The recent battle showed who won and who lost; please reflect on it."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "P",
+       "text": {
+        "vi": "Quân Thanh đã bị đánh bại, nay cần nhận ra thực tế.",
+        "en": "The Qing army was beaten and it should face reality."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "B",
+       "text": {
+        "vi": "Chiến sự vừa qua là điều đáng tiếc cho cả hai bên; chúng tôi mong nối lại tình thông hiếu.",
+        "en": "The recent fighting is regrettable for both sides; we hope to restore friendly ties."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "provocation",
+     "need": "clue",
+     "challenge": {
+      "vi": "Quan biên giới hỏi: 'Hoàng đế sẽ hỏi, vì sao nước các ông tự đánh quân thiên triều?'",
+      "en": "The border official asks: 'The emperor will ask why your side fought the court's army.'"
+     },
+     "why": {
+      "vi": "Tin tức: triều Thanh muốn có lối ra danh dự. Hãy cho họ một cách giải thích có thể báo lên vua.",
+      "en": "News: the Qing court wants an honourable way out. Give them an explanation they can report to the emperor."
+     },
+     "replies": [
+      {
+       "tone": "humble",
+       "grade": "P",
+       "text": {
+        "vi": "Đó là lỗi của chúng tôi, xin hoàng đế trừng phạt.",
+        "en": "It was our fault; we beg the emperor to punish us."
+       },
+       "trad": false
+      },
+      {
+       "tone": "sharp",
+       "grade": "B",
+       "text": {
+        "vi": "Đó là hiểu lầm lẫn lộn giữa quân hai bên; nay chúng tôi xin nói rõ và mong được phong hiệu theo lệ cũ.",
+        "en": "It arose from confusion between the two forces; we now wish to clarify and ask for investiture by the old custom."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "F",
+       "text": {
+        "vi": "Chúng tôi chỉ tự vệ; quân Thanh vào đất chúng tôi trước.",
+        "en": "We only defended ourselves; the Qing army entered our land first."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "protocol",
+     "need": "instruction",
+     "challenge": {
+      "vi": "Quan hỏi: 'Thư xin thông hiếu cần cử người cao cấp sang tạ. Các ông cử ai?'",
+      "en": "The official asks: 'A letter seeking friendship needs a senior envoy to give thanks. Whom do you send?'"
+     },
+     "why": {
+      "vi": "Chỉ dụ: lễ độ, nhưng giữ quyền quyết định. Hãy nói gửi sứ có đủ thẩm quyền theo lệ.",
+      "en": "Orders: courteous but keep the decision. Say you will send an envoy with proper authority by custom."
+     },
+     "replies": [
+      {
+       "tone": "firm",
+       "grade": "B",
+       "text": {
+        "vi": "Chúng tôi sẽ cử một sứ thần có đủ thẩm quyền, theo đúng lệ của hai nước.",
+        "en": "We shall send an envoy of full authority, in line with the custom of our two courts."
+       },
+       "trad": false
+      },
+      {
+       "tone": "sharp",
+       "grade": "F",
+       "text": {
+        "vi": "Chúng tôi sẽ cử người đủ tài, và sẽ báo trước.",
+        "en": "We will send someone capable and give notice."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "F",
+       "text": {
+        "vi": "Xin để quan chọn người sẽ đi.",
+        "en": "Let the official choose whom we send."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "provocation",
+     "need": "mood",
+     "challenge": {
+      "vi": "Có tin đồn: 'Quân Tây Sơn sắp đánh tiếp.' Quan hỏi lại: 'Có đúng không?'",
+      "en": "A rumour says: 'The Tay Son will attack again.' The official asks: 'Is it true?'"
+     },
+     "why": {
+      "vi": "Giữ lời hòa nhã, nhưng không để lộ yếu thế.",
+      "en": "Stay gentle in word, but do not show weakness."
+     },
+     "replies": [
+      {
+       "tone": "sharp",
+       "grade": "F",
+       "text": {
+        "vi": "Tin đồn thì nhiều, và chúng tôi biết cả những tin đồn về phía quý quốc.",
+        "en": "Rumours are many, and we hear some about your side too."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "P",
+       "text": {
+        "vi": "Nếu quân Thanh tiến thêm, chúng tôi sẽ đánh tiếp.",
+        "en": "If the Qing advance again we shall fight again."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "B",
+       "text": {
+        "vi": "Chúng tôi không muốn đánh nữa; quân chỉ đứng giữ biên giới để dân yên.",
+        "en": "We do not wish to fight again; the troops only hold the border so the people can be at ease."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "protocol",
+     "need": "instruction",
+     "challenge": {
+      "vi": "Quan nói: 'Hoàng đế có thể xem xét phong hiệu nếu thư viết đủ lễ.' Bạn kết thư thế nào?",
+      "en": "The official says: 'The emperor may consider investiture if the letter is properly courteous.' How do you close the letter?"
+     },
+     "why": {
+      "vi": "Kết thư bằng lời lễ nghi, không thêm điều kiện, và nêu rõ mong muốn nối lại quan hệ.",
+      "en": "Close with ceremonial words, add no conditions, and state the wish to restore relations."
+     },
+     "replies": [
+      {
+       "tone": "sharp",
+       "grade": "F",
+       "text": {
+        "vi": "Kết bằng một câu văn hay để hoàng đế nhớ lâu.",
+        "en": "Close with an elegant line the emperor will remember."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "B",
+       "text": {
+        "vi": "Kết bằng lời kính chúc, xin phong hiệu theo lệ, và hứa giữ lễ cống như hai nước đã có.",
+        "en": "Close with respectful good wishes, ask for investiture by custom, and promise tribute as between our courts before."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "F",
+       "text": {
+        "vi": "Kết bằng việc yêu cầu triều Thanh công nhận chủ quyền hoàn toàn.",
+        "en": "Close by demanding full recognition of sovereignty."
+       },
+       "trad": false
+      }
+     ]
+    }
+   ],
+   "debrief": {
+    "real": {
+     "vi": "Sau chiến thắng đầu năm 1789 trước quân Thanh, triều Tây Sơn theo đuổi hòa hảo; các nghiên cứu cho biết Ngô Thì Nhậm soạn phần lớn thư từ ngoại giao với triều Thanh, và hoàng đế Càn Long sau đó chấp nhận phong cho Nguyễn Quang Bình (Quang Trung) là An Nam quốc vương. Các thư và lời thoại trong trò chơi là minh họa.",
+     "en": "After the early-1789 victory over the Qing army, the Tay Son court pursued reconciliation; scholars say Ngo Thi Nham drafted much of the diplomatic correspondence with the Qing, and the Qianlong emperor then accepted investing Nguyen Quang Binh (Quang Trung) as King of An Nam. The letters and dialogue here are illustrative."
+    },
+    "trad": {
+     "vi": "Chi tiết lời thư và người cụ thể cần giáo viên kiểm tra. Vai trò chính xác của từng người chưa được trình bày chi tiết ở đây.",
+     "en": "Letter details and individual roles need a teacher's check. The exact role of each person is not set out here."
+    },
+    "sources": [
+     "Dai Viet thong su / Hoang Le nhat thong chi",
+     "Ngo Thi Nham, Han cac anh hoa (Vietnamese literature overview)",
+     "Nguyen Duy Chinh and other Qing-Vietnam studies (to verify)",
+     "Wikipedia: Ngo Thi Nham, Quang Trung"
+    ]
+   }
+  },
+  {
+   "id": "phan_huy_ich",
+   "name": {
+    "vi": "Sứ đoàn mừng thọ vua Càn Long, 1790",
+    "en": "The mission to the Qianlong emperor's birthday, 1790"
+   },
+   "year": "1790-1792",
+   "label": "disputed",
+   "face0": 5,
+   "setting": {
+    "vi": "Năm 1790, một sứ đoàn Tây Sơn sang triều Thanh dự lễ mừng thọ hoàng đế Càn Long. Phan Huy Ích có mặt trong đoàn sứ giai đoạn này và viết tập thơ 'Tinh sà kỷ hành'. Một số tư liệu cho rằng người dẫn đầu là người đại diện, không phải chính Quang Trung; điểm này còn tranh luận.",
+    "en": "In 1790 a Tay Son mission went to the Qing court for the Qianlong emperor's birthday. Phan Huy Ich took part in the missions of this period and wrote the poems 'Tinh sa ky hanh'. Some accounts say the leader was a stand-in, not Quang Trung himself; this point is disputed."
+   },
+   "instruction": {
+    "vi": "Chỉ dụ: giữ lễ nghi của buổi mừng thọ, kết thân với các sứ đoàn khác, nhưng không để mất quyền tự chủ; viết thơ ghi lại hành trình.",
+    "en": "Orders: follow the birthday protocol, build goodwill with other delegations, but do not lose autonomy; write poems to record the journey."
+   },
+   "mood": {
+    "vi": "Triều Thanh đang tổ chức một lễ lớn, mọi sứ đoàn đều quan tâm thứ bậc và danh dự.",
+    "en": "The Qing court is staging a great ceremony and every delegation cares about rank and honour."
+   },
+   "gather": {
+    "prompt": {
+     "vi": "Bạn có thể xem một thứ trước lễ. Chọn?",
+     "en": "You may check one thing before the ceremony. Which?"
+    },
+    "options": [
+     {
+      "text": {
+       "vi": "Bản chương trình và thứ tự các sứ đoàn",
+       "en": "The programme and order of delegations"
+      },
+      "note": {
+       "vi": "Chương trình ghi rõ thứ tự các sứ đoàn và nghi thức dâng lễ. Cần biết để ứng xử đúng.",
+       "en": "The programme lists the order of delegations and gift protocol. You need it to behave correctly."
+      },
+      "key": true
+     },
+     {
+      "text": {
+       "vi": "Món ăn trong tiệc",
+       "en": "The banquet menu"
+      },
+      "note": {
+       "vi": "Danh sách món ăn. Không giúp ứng xử.",
+       "en": "A menu. Does not help conduct."
+      },
+      "key": false
+     },
+     {
+      "text": {
+       "vi": "Quà dành cho sứ đoàn khác",
+       "en": "Gifts for other delegations"
+      },
+      "note": {
+       "vi": "Một danh sách quà nhỏ. Không giúp bạn biết thứ tự.",
+       "en": "A list of small gifts. Does not tell you the order."
+      },
+      "key": false
+     }
+    ]
+   },
+   "rounds": [
+    {
+     "kind": "protocol",
+     "need": "instruction",
+     "challenge": {
+      "vi": "Quan tiếp đón hỏi: 'Sứ đoàn đến từ đâu, và sẽ đứng ở vị trí nào?'",
+      "en": "The reception official asks: 'Where does the mission come from, and where will it stand?'"
+     },
+     "why": {
+      "vi": "Theo chương trình, vị trí đã được xếp; hãy giữ lễ và nhận chỗ đã định.",
+      "en": "The programme has set positions; observe protocol and accept the assigned place."
+     },
+     "replies": [
+      {
+       "tone": "humble",
+       "grade": "B",
+       "text": {
+        "vi": "Chúng tôi xin theo chương trình đã sắp, đứng đúng vị trí quý quan đã định.",
+        "en": "We follow the programme as arranged and stand where the officials have set us."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "P",
+       "text": {
+        "vi": "Chúng tôi sẽ đứng ở nơi đáng được trọng nhất.",
+        "en": "We will stand in the most honoured place."
+       },
+       "trad": false
+      },
+      {
+       "tone": "sharp",
+       "grade": "F",
+       "text": {
+        "vi": "Xin cho biết thứ tự đã định, chúng tôi sẽ theo.",
+        "en": "Please tell us the fixed order and we shall follow."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "provocation",
+     "need": "mood",
+     "challenge": {
+      "vi": "Một quan hỏi nhỏ: 'Các ông có thấy lễ mừng thọ này long trọng không?'",
+      "en": "An official asks quietly: 'Do you find this birthday ceremony grand?'"
+     },
+     "why": {
+      "vi": "Mọi sứ đoàn đều muốn được khen; trả lời bằng lời trân trọng, tránh so sánh.",
+      "en": "Every delegation wants praise; answer with appreciation and avoid comparisons."
+     },
+     "replies": [
+      {
+       "tone": "sharp",
+       "grade": "F",
+       "text": {
+        "vi": "Rất long trọng, nhưng cũng không khác các lễ lớn ở nơi khác.",
+        "en": "Very grand, though not unlike great ceremonies elsewhere."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "F",
+       "text": {
+        "vi": "Chúng tôi đến đây vì nhiệm vụ, không phải để xem lễ.",
+        "en": "We came here on duty, not to watch ceremonies."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "B",
+       "text": {
+        "vi": "Thật là một buổi lễ rất trọng thể; chúng tôi lấy làm vinh dự được dự.",
+        "en": "A most stately ceremony; we are honoured to attend."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "riddle",
+     "need": "clue",
+     "challenge": {
+      "vi": "Sứ đoàn Triều Tiên cùng dự lễ hỏi bằng bút đàm: 'Quý sứ đoàn đi đường mất bao lâu?'",
+      "en": "The Joseon delegation, writing by brush-talk, asks: 'How long was your journey?'"
+     },
+     "why": {
+      "vi": "Chương trình cho thấy nhiều sứ đoàn dự lễ; kết thân bằng sự thân thiện và cởi mở, không khoe khoang.",
+      "en": "The programme shows many delegations present; build goodwill with friendliness and openness, not boasting."
+     },
+     "replies": [
+      {
+       "tone": "sharp",
+       "grade": "P",
+       "text": {
+        "vi": "Nhanh hơn sứ đoàn quý quốc nhiều.",
+        "en": "Much faster than your own delegation."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "B",
+       "text": {
+        "vi": "Đường dài nhưng được nhiều bạn bè đón tiếp; xin cảm ơn quý sứ đã hỏi thăm.",
+        "en": "The road was long, but we were welcomed by many friends; thank you for asking."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "F",
+       "text": {
+        "vi": "Đó là việc nội bộ của chúng tôi, không tiện nói.",
+        "en": "That is an internal matter and not convenient to say."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "protocol",
+     "need": "instruction",
+     "challenge": {
+      "vi": "Quan nhắc: 'Theo lễ, sứ thần phải làm lễ ở một vị trí thấp hơn. Có chấp nhận không?'",
+      "en": "An official reminds: 'By ceremony the envoy must bow at a lower position. Do you accept?'"
+     },
+     "why": {
+      "vi": "Chỉ dụ: giữ lễ nhưng không để mất quyền tự chủ; đây là lễ chung cho mọi sứ đoàn.",
+      "en": "Orders: keep the ceremony but not lose autonomy; this is a rule for every delegation."
+     },
+     "replies": [
+      {
+       "tone": "firm",
+       "grade": "B",
+       "text": {
+        "vi": "Chúng tôi sẽ làm lễ như mọi sứ đoàn đã làm, và việc ấy không thay đổi quyền tự chủ của nước chúng tôi.",
+        "en": "We will perform the ceremony as every delegation does, and it does not change our land's autonomy."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "P",
+       "text": {
+        "vi": "Chúng tôi chấp nhận mọi điều, kể cả việc ra bất cứ điều kiện nào.",
+        "en": "We accept everything, including any condition."
+       },
+       "trad": false
+      },
+      {
+       "tone": "sharp",
+       "grade": "F",
+       "text": {
+        "vi": "Chúng tôi sẽ làm lễ, nhưng hy vọng quan nhớ điều đó trong việc phong hiệu.",
+        "en": "We will perform it, but hope you remember this when titles are discussed."
+       },
+       "trad": false
+      }
+     ]
+    },
+    {
+     "kind": "protocol",
+     "need": "instruction",
+     "challenge": {
+      "vi": "Cuối hành trình, quan hỏi: 'Sứ đoàn dùng gì để ghi lại chuyến đi?'",
+      "en": "At the end of the trip an official asks: 'How will the mission record the journey?'"
+     },
+     "why": {
+      "vi": "Chỉ dụ: viết thơ ghi lại hành trình; Phan Huy Ích đã viết 'Tinh sà kỷ hành'.",
+      "en": "Orders: write poems of the journey; Phan Huy Ich wrote 'Tinh sa ky hanh'."
+     },
+     "replies": [
+      {
+       "tone": "sharp",
+       "grade": "F",
+       "text": {
+        "vi": "Chúng tôi chỉ ghi các việc cần cho triều đình.",
+        "en": "We record only what the court needs."
+       },
+       "trad": false
+      },
+      {
+       "tone": "humble",
+       "grade": "F",
+       "text": {
+        "vi": "Chúng tôi sẽ nhớ trong lòng, không cần ghi lại.",
+        "en": "We will remember in our hearts and need not write it down."
+       },
+       "trad": false
+      },
+      {
+       "tone": "firm",
+       "grade": "B",
+       "text": {
+        "vi": "Chúng tôi sẽ ghi lại bằng thơ và nhật ký để triều đình và người đời sau biết mọi việc.",
+        "en": "We shall record it in poems and a diary so that our court and later generations know what happened."
+       },
+       "trad": false
+      }
+     ]
+    }
+   ],
+   "debrief": {
+    "real": {
+     "vi": "Có sứ đoàn Tây Sơn sang triều Thanh năm 1790 dự lễ mừng thọ Càn Long; Phan Huy Ích tham gia các sứ đoàn 1790-1792 và viết 'Tinh sà kỷ hành'. Người dẫn đầu chuyến 1790: truyền thống kể là một người đại diện thay Quang Trung (nhiều tác giả bàn cãi); nên coi đây là điểm còn tranh luận.",
+     "en": "A Tay Son mission went to the Qing court in 1790 for Qianlong's birthday; Phan Huy Ich took part in the missions of 1790-1792 and wrote 'Tinh sa ky hanh'. Who led the 1790 trip: tradition says a stand-in for Quang Trung (debated by many authors); treat it as a disputed point."
+    },
+    "trad": {
+     "vi": "Chuyện 'giả vương' là điểm còn tranh luận. Lời thoại trong trò chơi là minh họa.",
+     "en": "The 'stand-in king' story is disputed. The dialogue in the game is illustrative."
+    },
+    "sources": [
+     "Phan Huy Ich, Tinh sa ky hanh (poems)",
+     "Nguyen Duy Chinh and other Vietnamese-Qing studies on the 1790 mission (to verify)",
+     "Wikipedia: Phan Huy Ich"
+    ]
+   }
+  }
+ ],
+ "couplet": {
+  "title": {
+   "vi": "Học câu đối",
+   "en": "Learning couplets"
+  },
+  "steps": [
+   {
+    "vi": "Câu đối gồm hai vế có số chữ bằng nhau, ghép thành cặp.",
+    "en": "A couplet has two lines of the same length, paired."
+   },
+   {
+    "vi": "Đối chữ: từ loại đối từ loại, ví dụ danh từ đối danh từ, màu đối màu, địa danh đối địa danh.",
+    "en": "Match words: noun with noun, colour with colour, place with place."
+   },
+   {
+    "vi": "Đối ý: hai vế cân nhau về nghĩa, thường theo cặp: cũ với mới, xanh với đỏ, ngày với đêm.",
+    "en": "Match meaning: the lines balance in sense, often as opposites: old and new, green and red, day and night."
+   },
+   {
+    "vi": "Ví dụ theo giai thoại (Giang Văn Minh): 'Đồng trụ' đối 'Đằng Giang', 'chí kim' đối 'tự cổ', 'đài' (rêu) đối 'huyết' (máu), 'lục' (xanh) đối 'hồng' (đỏ).",
+    "en": "Example from the anecdote (Giang Van Minh): 'Dong tru' pairs with 'Dang Giang', 'chi kim' with 'tu co', 'dai' (moss) with 'huyet' (blood), 'luc' (green) with 'hong' (red)."
+   },
+   {
+    "vi": "Vần bằng - trắc (âm cao thấp) của câu đối chữ Hán không dạy ở đây vì cần kiểm tra cách đọc gốc.",
+    "en": "Tonal pattern (level and oblique tones) of Chinese-character couplets is not taught here because it needs checking against the original readings."
+   }
+  ],
+  "note": {
+   "vi": "Cặp câu đối là giai thoại, chưa xác minh qua sử liệu gốc.",
+   "en": "The couplet is an anecdote and not verified in original records."
+  }
+ }
+}

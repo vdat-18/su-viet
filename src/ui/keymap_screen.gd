@@ -54,6 +54,7 @@ func _ready() -> void:
 	_pad_label = UI.label("", 22)
 	pb.add_child(_pad_label)
 	_build_touch(_section(col, "km_sec_touch"))
+	_build_p2(_section(col, "cp_keys_title"))  # player 2 keys for co-op battles (src/game/coop.gd, strings coop.json)
 	_refresh()
 
 
@@ -129,6 +130,25 @@ func _build_keys(vb: VBoxContainer) -> void:
 	vb.add_child(UI.label(Keymap.text("km_locked"), 18, Color(UI.INK, 0.8)))
 
 
+## Player 2 (co-op): keys only, two slots per action; a short note explains the fixed gamepad and the right Shift / Ctrl.
+func _build_p2(vb: VBoxContainer) -> void:
+	vb.add_child(UI.label(Loc.t("cp_keys_note"), 18, Color(UI.INK, 0.85)))
+	var g := GridContainer.new()
+	g.columns = 3
+	g.add_theme_constant_override("h_separation", 12)
+	g.add_theme_constant_override("v_separation", 8)
+	vb.add_child(g)
+	for a in Keymap.ACTIONS_P2:
+		var l := UI.label(Keymap.act_label(a), 22, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		g.add_child(l)
+		for slot in 2:
+			var b := UI.button("", func(): _begin(a, slot), Vector2(170, 56))
+			_btns["%s:%d" % [a, slot]] = b
+			g.add_child(b)
+
+
 func _build_touch(vb: VBoxContainer) -> void:
 	vb.add_child(UI.label(Keymap.text("km_touch_size"), 22))
 	var fl := HBoxContainer.new()
@@ -164,6 +184,9 @@ func _refresh() -> void:
 			b.disabled = Keymap.is_locked(a, slot)
 		if a in Keymap.PAD_ACTIONS:
 			(_btns["%s:2" % a] as Button).text = Keymap.pad_name(Keymap.pad_of(data, a))
+	for a in Keymap.ACTIONS_P2:
+		for slot in 2:
+			(_btns["%s:%d" % [a, slot]] as Button).text = Keymap.key_name(Keymap.key_of(data, a, slot))
 	var cur := Keymap.detect_preset(data)
 	_cur_label.text = Keymap.text("km_current").replace("{0}", Keymap.text("km_preset_" + cur))
 	_pad_label.text = "\n".join(PackedStringArray(Keymap.pad_layout_lines(data)))
@@ -176,7 +199,11 @@ func _commit() -> void:
 
 
 func _use_preset(p: String) -> void:
+	var p2: Dictionary = {}
+	for a in Keymap.ACTIONS_P2:
+		p2[a] = (data["keys"] as Dictionary).get(a, Keymap.p2_defaults()[a])  # a preset is for player 1: keep player 2's keys
 	data = Keymap.preset_data(p)
+	(data["keys"] as Dictionary).merge(p2, true)
 	_commit()
 	Fx.main.toast(Keymap.text("km_preset_" + p))
 
@@ -205,7 +232,7 @@ func _begin(action: String, slot: int) -> void:
 func _update_prompt() -> void:
 	if _listen.is_empty():
 		return
-	var act_name := Keymap.text("km_act_" + str(_listen["action"]))
+	var act_name := Keymap.act_label(str(_listen["action"]))
 	if int(_listen["slot"]) < 2:
 		_listen_label.text = Keymap.text("km_listen_key").replace("{0}", act_name)
 	else:
@@ -310,7 +337,7 @@ func _result(r: String, action: String, code: int) -> void:
 				Fx.main.toast(Keymap.text("km_cleared"))
 			else:
 				var nm := Keymap.key_name(code) if slot < 2 else Keymap.pad_name(code)
-				Fx.main.toast(Keymap.text("km_bound").replace("{0}", nm).replace("{1}", Keymap.text("km_act_" + action)))
+				Fx.main.toast(Keymap.text("km_bound").replace("{0}", nm).replace("{1}", Keymap.act_label(action)))
 			_cancel_listen()
 		"same":
 			_cancel_listen()
@@ -327,7 +354,7 @@ func _result(r: String, action: String, code: int) -> void:
 func _ask(c: Dictionary, keyname: String) -> void:
 	_conflict = c
 	_listen_box.visible = false
-	_conf_label.text = Keymap.text("km_conflict").replace("{0}", keyname).replace("{1}", Keymap.text("km_act_" + str(c["other"])))
+	_conf_label.text = Keymap.text("km_conflict").replace("{0}", keyname).replace("{1}", Keymap.act_label(str(c["other"])))
 	_conf_box.visible = true
 	_listen = {}
 	_cancel_conf_btn.grab_focus()

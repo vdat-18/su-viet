@@ -13,6 +13,7 @@ signal done(choice: String)
 
 const StoryBridge := preload("res://src/core/story_bridge.gd")
 const Diff := preload("res://src/core/difficulty.gd")
+const CoopLogic := preload("res://src/core/coop_logic.gd")
 const CHOICES := ["follow", "line", "ambush"]
 ## must match army.gd: it looks for a hiding place in rings up to this far from the hero
 const AMBUSH_SEARCH := 720.0
@@ -191,6 +192,12 @@ func _build() -> void:
 	_chip.focus_mode = Control.FOCUS_NONE
 	head.add_child(_chip)
 	_refresh_chip()
+	if run.has_method("set_coop") and not run.endless and not CoopLogic.here_touch_only():
+		# two-player battle chip (key P); hidden on phones / tablets (src/game/coop.gd, strings coop.json)
+		_coop_chip = UI.button("", func(): _toggle_coop(), Vector2(240, 56))
+		_coop_chip.focus_mode = Control.FOCUS_NONE
+		head.add_child(_coop_chip)
+		_refresh_coop_chip()
 	root.add_child(head)
 	var before := UI.label(Loc.t("sl_previous") + ": " + StoryBridge.previous(str(run.ep.get("id", ""))), 18, UI.INDIGO)
 	before.custom_minimum_size = Vector2(1140, 0)
@@ -315,6 +322,10 @@ func _input(event: InputEvent) -> void:
 			_select(CHOICES[2])
 		KEY_D:
 			_cycle_difficulty()
+		KEY_P:
+			if _coop_chip == null:
+				return
+			_toggle_coop()
 		KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
 			_finish()
 		_:
@@ -328,6 +339,23 @@ var _chip: Button = null
 func _refresh_chip() -> void:
 	_chip.text = Diff.text("dfc_chip") % Diff.text("dfc_" + str(run.diff))
 	_chip.modulate = Color(1.0, 0.9, 0.55) if Diff.is_hard(str(run.diff)) else Color.WHITE
+
+
+var _coop_chip: Button = null
+
+
+func _refresh_coop_chip() -> void:
+	_coop_chip.text = Loc.t("cp_chip") % Loc.t("cp_on" if run.coop != null else "cp_off")
+	_coop_chip.modulate = Color(0.6, 0.85, 1.0) if run.coop != null else Color.WHITE
+
+
+func _toggle_coop() -> void:
+	var on: bool = run.coop == null
+	Save.set_v("coop", on)
+	run.set_coop(on)
+	_refresh_coop_chip()
+	if on:
+		Fx.main.toast(Loc.t("cp_briefing_note"), UI.GREEN)
 
 
 func _cycle_difficulty() -> void:

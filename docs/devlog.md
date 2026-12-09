@@ -1,5 +1,10 @@
 # Nhật ký phát triển (ngắn)
 
+## 2026-12-09 (đợt 12, phần chơi)
+- Game mới: Khai quật (8 di chỉ, suy luận trên lưới), Đối đáp sứ thần (8 tình huống), Hội làng (5 trò lễ hội, 1-2 người), Hậu cần (8 màn tiếp tế).
+- Chiến đấu hai người trên một máy (chip P ở màn briefing hoặc trong Cài đặt; người chơi 2 dùng phím mũi tên hoặc tay cầm thứ hai). Chưa thử với hai người thật.
+- Chưa xem bằng mắt; nội dung sử là bản nháp AI (xem docs/research/).
+
 ## 2026-12-09 (đợt 11, phần chơi)
 - Game mới: Trò chơi dân gian (Ô ăn quan, 3 mức máy + 2 người), Thương cảng (4 thời kỳ, gió mùa), Binh thư bài (48 thẻ, 6 trận), Đúc trống đồng (5 công đoạn), Địa đạo (12 màn), Giao liên (lẻn qua trạm gác, 10 màn).
 - Độ khó 4 mức (Dễ / Thường / Khó / Anh hùng); Thường giữ y như cũ. Đấu trường thủ lĩnh: đấu riêng thủ lĩnh từng tập, hoặc chuỗi 3 thủ lĩnh.
