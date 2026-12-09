@@ -29,6 +29,7 @@ const SPEC := {
 	"daily_srs": ["srs", 0, 0], "badges": ["ids", 0, 0], "daily_streak": ["int", 0, 100000],
 	"daily_total": ["int", 0, 100000], "daily_last": ["int", -100, 1000000], "endless_best": ["ints", 0, 100000],
 	"seasons_done": ["ids", 0, 0], "jigsaw_best": ["ints", 0, 100000], "drum_best": ["int", 0, 1000],
+	"stickers_got": ["ids", 0, 0], "stickers_placed": ["ids", 0, 0],
 }
 
 static var _strings: Dictionary = {}

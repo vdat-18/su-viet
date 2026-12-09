@@ -64,6 +64,9 @@ const SCENES := {
 	"journey": "res://src/ui/journey.gd",
 	"spotdiff": "res://src/ui/spotdiff.gd",
 	"drum": "res://src/ui/drum.gd",
+	"surprise": "res://src/ui/surprise.gd",
+	"stickers": "res://src/ui/stickers.gd",
+	"colouring": "res://src/ui/colouring.gd",
 }
 const Playtime := preload("res://src/core/playtime.gd")
 

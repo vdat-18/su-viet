@@ -102,6 +102,7 @@ func _ready() -> void:
 		right.add_child(UI.button(Loc.t("menu_install"), func():
 			if not WebShare.install():
 				Fx.main.toast(Loc.t("menu_install_na")), Vector2(330, 56)))
+	right.add_child(UI.button(Loc.t("sp_title"), func(): Fx.goto("surprise", {"back": "menu"}), Vector2(330, 64)))
 	_home_cards(right)
 
 
