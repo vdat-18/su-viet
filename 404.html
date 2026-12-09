@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Sử Việt — 404</title>
+<meta name="description" content="">
+<link rel="icon" href="/su-viet/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/su-viet/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/su-viet/index.html" data-in>Sử Việt</a>
+<nav><a href="/su-viet/index.html" data-in><span class="vi" lang="vi">Trang chủ</span><span class="en" lang="en">Home</span></a> <a href="/su-viet/play/index.html" data-in><span class="vi" lang="vi">Chơi</span><span class="en" lang="en">Play</span></a></nav>
+<button class="lang-btn" id="lang" type="button" aria-label="Language / Ngôn ngữ"><span class="vi">English</span><span class="en">Tiếng Việt</span></button>
+</div></header>
+<main class="wrap">
+<h1>404</h1>
+<p><span class="vi" lang="vi">Không tìm thấy trang này.</span><span class="en" lang="en">This page was not found.</span></p>
+<p><a class="btn" href="/su-viet/index.html"><span class="vi" lang="vi">Về trang chủ</span><span class="en" lang="en">Home</span></a> <a class="btn" href="/su-viet/play/index.html"><span class="vi" lang="vi">Chơi game</span><span class="en" lang="en">Play</span></a></p>
+</main>
+<footer class="wrap"><a href="/su-viet/privacy.html" data-in><span class="vi" lang="vi">Quyền riêng tư</span><span class="en" lang="en">Privacy</span></a> <a href="/su-viet/credits.html" data-in><span class="vi" lang="vi">Ghi công và giấy phép</span><span class="en" lang="en">Credits and licenses</span></a>
+<p class="small"><span class="vi" lang="vi">Mã nguồn: MIT. Nội dung gốc: CC BY 4.0. Miễn phí, không quảng cáo, không cookie.</span><span class="en" lang="en">Code: MIT. Original content: CC BY 4.0. Free, no ads, no cookies.</span></p>
+</footer>
+<script>
+// Language toggle without cookies or storage: the choice lives in the URL (#en) and is carried by internal links.
+(function () {
+  var root = document.documentElement;
+  function apply(en) {
+    root.classList.toggle('lang-en', en);
+    root.lang = en ? 'en' : 'vi';
+    var links = document.querySelectorAll('a[data-in]');
+    for (var i = 0; i < links.length; i++) {
+      var h = links[i].getAttribute('href').split('#')[0];
+      links[i].setAttribute('href', en ? h + '#en' : h);
+    }
+  }
+  apply(location.hash === '#en');
+  var b = document.getElementById('lang');
+  if (b) b.addEventListener('click', function () {
+    var en = !root.classList.contains('lang-en');
+    history.replaceState(null, '', en ? '#en' : location.pathname + location.search);
+    apply(en);
+  });
+})();
+</script>
+</body>
+</html>

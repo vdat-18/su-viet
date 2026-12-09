@@ -1,0 +1,140 @@
+/* Sử Việt website. Warm paper palette from src/ui/ui.gd. System fonts only (no downloads). */
+:root {
+	--paper: #f4e6c8;
+	--paper-dark: #e6d2a5;
+	--ink: #3b2416;
+	--red: #b8321f;
+	--indigo: #2b3a67;
+	--gold: #d9a12b;
+	--green: #3f6b3a;
+	--legend: #a8761a;
+	--line: #c9b083;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 17px; }
+
+body {
+	margin: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font-family: "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+	line-height: 1.55;
+}
+
+h1, h2, h3 { font-family: Georgia, "Times New Roman", "Noto Serif", serif; line-height: 1.25; }
+h1 { color: var(--red); font-size: 2.2rem; margin: 0.2em 0; }
+h2 { color: var(--indigo); font-size: 1.5rem; margin-top: 1.6em; border-bottom: 2px solid var(--line); padding-bottom: 0.2em; }
+h3 { color: var(--ink); font-size: 1.15rem; margin-top: 1.3em; }
+a { color: var(--indigo); }
+a:hover { color: var(--red); }
+code { background: var(--paper-dark); padding: 0 0.25em; border-radius: 3px; font-size: 0.92em; }
+blockquote { margin: 1em 0; padding: 0.6em 1em; border-left: 5px solid var(--gold); background: #f8eed8; }
+table { border-collapse: collapse; width: 100%; margin: 0.8em 0; }
+th, td { border: 1px solid var(--line); padding: 0.4em 0.6em; text-align: left; vertical-align: top; }
+th { background: var(--paper-dark); }
+hr { border: 0; border-top: 2px dashed var(--line); margin: 2em 0; }
+img { max-width: 100%; height: auto; }
+
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 18px; }
+
+/* top bar */
+.top { background: var(--ink); color: var(--paper); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding-top: 8px; padding-bottom: 8px; }
+.top a { color: var(--paper); text-decoration: none; }
+.top a:hover { color: var(--gold); }
+.top .brand { font-family: Georgia, serif; font-size: 1.25rem; font-weight: bold; margin-right: auto; }
+.top nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.lang-btn {
+	background: transparent; color: var(--paper); border: 1px solid var(--paper);
+	border-radius: 999px; padding: 3px 12px; font: inherit; cursor: pointer;
+}
+.lang-btn:hover { background: var(--paper); color: var(--ink); }
+
+main { padding-bottom: 2.5em; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 26px; align-items: center; padding: 28px 0 10px; }
+.hero img { border-radius: 10px; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--paper-dark); }
+.tagline { font-size: 1.15rem; }
+.play {
+	display: inline-block; background: var(--red); color: #fff8ea; text-decoration: none;
+	font-size: 1.4rem; font-weight: bold; padding: 0.55em 1.6em; border-radius: 12px;
+	border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); margin: 0.6em 0;
+}
+.play:hover { color: #fff; background: #9e2a19; }
+.small { font-size: 0.9rem; opacity: 0.85; }
+
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.box { background: #f9efd9; border: 2px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.box h3 { margin-top: 0.2em; }
+.teacher-box { border-color: var(--indigo); background: #eef0f6; }
+.warn { border-color: var(--gold); background: #fbf1d6; }
+
+/* episode list */
+.eps { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; padding: 0; list-style: none; }
+.eps li { background: #f9efd9; border: 2px solid var(--line); border-radius: 10px; overflow: hidden; }
+.eps img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--paper-dark); }
+.eps .t { padding: 6px 10px 10px; }
+.eps .y { font-size: 0.85rem; color: var(--red); font-weight: bold; }
+.eps .n { font-weight: bold; }
+.eps .ws { font-size: 0.88rem; }
+.era-title { margin-top: 1.2em; color: var(--ink); }
+
+/* trust labels */
+.kind { display: inline-block; font-size: 0.78rem; font-weight: bold; color: #fff; border-radius: 999px; padding: 1px 9px; vertical-align: middle; }
+.kind-true { background: var(--green); }
+.kind-legend { background: var(--legend); }
+.kind-fiction { background: var(--indigo); }
+.draft { display: inline-block; font-size: 0.78rem; font-weight: bold; color: var(--red); border: 1.5px solid var(--red); border-radius: 4px; padding: 0 6px; }
+
+/* language toggle: both texts are in the page, CSS shows one */
+html.lang-en .vi { display: none !important; }
+html:not(.lang-en) .en { display: none !important; }
+
+footer { border-top: 2px solid var(--line); padding: 1.2em 0 2em; font-size: 0.9rem; }
+footer a { margin-right: 14px; }
+
+/* worksheets */
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; }
+.btn {
+	background: var(--indigo); color: #fff; border: 0; border-radius: 8px; padding: 6px 14px;
+	font: inherit; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--red); color: #fff; }
+.sheet { background: #fffaf0; border: 1px solid var(--line); padding: 18px 26px; margin: 10px 0 24px; }
+.sheet h1 { font-size: 1.7rem; }
+.fill { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; margin: 10px 0 14px; }
+.fill span { border-bottom: 1px solid var(--ink); padding-top: 14px; }
+.card { border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 8px 0; break-inside: avoid; page-break-inside: avoid; }
+.card h3 { margin: 0.1em 0 0.3em; font-size: 1.05rem; }
+.card p { margin: 0.2em 0; }
+.src { font-size: 0.82rem; opacity: 0.85; }
+.q { margin: 10px 0 14px; break-inside: avoid; page-break-inside: avoid; }
+.q ol { list-style: upper-alpha; margin: 4px 0; }
+.q li { margin: 2px 0; }
+.lines { border-bottom: 1px solid #999; height: 1.9em; }
+.answers { break-before: page; page-break-before: always; }
+.answers li { margin: 6px 0; }
+
+@media (max-width: 720px) {
+	html { font-size: 16px; }
+	.hero { grid-template-columns: 1fr; }
+	.cards3 { grid-template-columns: 1fr; }
+	.fill { grid-template-columns: 1fr; }
+	.sheet { padding: 12px 12px; }
+	h1 { font-size: 1.8rem; }
+}
+
+@media print {
+	@page { size: A4; margin: 14mm 14mm 16mm; }
+	html { font-size: 11.5pt; }
+	body { background: #fff; color: #000; }
+	.top, .toolbar, footer, .no-print { display: none !important; }
+	.wrap { max-width: none; padding: 0; }
+	.sheet { border: 0; padding: 0; margin: 0; background: #fff; }
+	a { color: #000; text-decoration: none; }
+	h2 { break-after: avoid; page-break-after: avoid; }
+	.kind { color: #000; background: #fff !important; border: 1px solid #000; }
+}
