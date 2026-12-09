@@ -93,12 +93,12 @@ func _ready() -> void:
 		if Loc.lang == l:
 			b.disabled = true
 		lang_row.add_child(b)
-	lang_row.add_child(UI.button("🔍 " + Loc.t("sr_btn"), func(): Fx.goto("search", {"back": "menu"}), Vector2(110, 56)))
+	lang_row.add_child(UI.button(Loc.t("sr_btn"), func(): Fx.goto("search", {"back": "menu"}), Vector2(110, 56)))
 	right.add_child(lang_row)
 	if Save.in_class():  # a pupil who joined a lesson still gets a way back to it
 		right.add_child(UI.button("%s: %s" % [Loc.t("cl_class_btn"), Save.get_v("class_lesson", "")], func(): Fx.goto("classroom", {"mode": "class"}), Vector2(330, 56)))
 	if DisplayServer.get_name() != "headless" and OS.has_feature("web"):  # fullscreen is the single biggest help on a small browser tab
-		right.add_child(UI.button("⛶ " + Loc.t("menu_full"), _fullscreen, Vector2(330, 56)))
+		right.add_child(UI.button(Loc.t("menu_full"), _fullscreen, Vector2(330, 56)))
 		right.add_child(UI.button(Loc.t("menu_install"), func():
 			if not WebShare.install():
 				Fx.main.toast(Loc.t("menu_install_na")), Vector2(330, 56)))

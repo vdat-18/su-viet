@@ -17,6 +17,8 @@ const FONT_BODY := preload("res://assets/fonts/BeVietnamPro-Regular.ttf")
 const FONT_STRONG := preload("res://assets/fonts/BeVietnamPro-SemiBold.ttf")
 const FONT_ITALIC := preload("res://assets/fonts/BeVietnamPro-Italic.ttf")
 const FONT_TITLE := preload("res://assets/fonts/Phudu.ttf")
+## ✔ ✘ ★ ▶ ● and friends: the game fonts lack them and a browser has no system font to fall back on.
+const FONT_SYMBOL := preload("res://assets/fonts/DejaVuSans.ttf")
 const TITLE_WEIGHT := 700
 const PRESS_SCALE := 0.95
 const HOVER_SCALE := 1.03
@@ -64,6 +66,8 @@ static func box(bg: Color, border: Color = INK, radius: int = 12, bw: int = 3, p
 
 
 static func make_theme() -> Theme:
+	for f: Font in [FONT_BODY, FONT_STRONG, FONT_ITALIC, FONT_TITLE]:
+		f.fallbacks = [FONT_SYMBOL]
 	var t := Theme.new()
 	var body: Font = ACCESS.font(FONT_BODY, "body")
 	var strong: Font = ACCESS.font(FONT_STRONG, "strong")

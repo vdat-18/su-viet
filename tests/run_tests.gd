@@ -40,7 +40,7 @@ func _initialize() -> void:
 	var tests: Array[Callable] = [
 		test_srs_day_number, test_srs_miss_schedule, test_srs_correct_advances, test_srs_early_not_skipped,
 		test_srs_clock_back, test_srs_first_build,
-		test_sound_miss_not_cached, test_transfer_roundtrip, test_transfer_rejects, test_transfer_ignores_unknown_and_secrets,
+		test_symbols_in_fonts, test_sound_miss_not_cached, test_transfer_roundtrip, test_transfer_rejects, test_transfer_ignores_unknown_and_secrets,
 		test_classroom_lesson, test_classroom_lesson_tamper, test_classroom_result, test_classroom_result_tamper,
 		test_classroom_junk,
 		test_glossary_search, test_loc_fold, test_loc_keys_bilingual,
@@ -142,6 +142,19 @@ func test_srs_first_build() -> Array:
 	_save.set_v("qlog", [{"q": "a", "ok": false}, {"q": "a", "ok": true}, {"q": "b", "ok": false}])
 	var c: Dictionary = Srs.cards()
 	_chk(e, c.has("b") and not c.has("a"), "built from log: only last-miss questions (got %s)" % str(c.keys()))
+	return e
+
+
+# ------------------------------------------------------------------ fonts
+
+## The web build has no system fonts: every symbol the screens use must be in the bundled ones.
+func test_symbols_in_fonts() -> Array:
+	var e: Array = []
+	var ui: GDScript = load("res://src/ui/ui.gd")
+	ui.make_theme()
+	for ch in "✓✔✘✕★▶▼▲◀●○◆◇■□☐△➜✎▾▴▬◉→←↑↓":
+		for f: Font in [ui.FONT_BODY, ui.FONT_STRONG, ui.FONT_TITLE]:
+			_chk(e, f.has_char(ch.unicode_at(0)), "missing " + ch)
 	return e
 
 

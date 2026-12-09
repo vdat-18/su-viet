@@ -14,6 +14,7 @@ func _ready() -> void:
 		return
 	var http := HTTPRequest.new()
 	http.download_file = TARGET
+	http.accept_gzip = false  # the browser has already unpacked the response; a second pass fails
 	add_child(http)
 	http.request_completed.connect(func(result: int, code: int, _headers: PackedStringArray, _body: PackedByteArray):
 		if result == HTTPRequest.RESULT_SUCCESS and code == 200:

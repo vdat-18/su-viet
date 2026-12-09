@@ -7,4 +7,5 @@ Images from Wikimedia Commons (license verified at download time; cropped/resize
 ## Fonts
 
 - Be Vietnam Pro — Copyright 2021 The Be Vietnam Pro Project Authors — SIL Open Font License 1.1 — https://github.com/google/fonts/tree/main/ofl/bevietnampro
+- DejaVu Sans (ký hiệu dự phòng) — Bitstream Vera licence, changes public domain — `assets/fonts/LICENSE-DejaVu.txt`
 - Phudu — SIL Open Font License 1.1 — https://github.com/google/fonts/tree/main/ofl/phudu

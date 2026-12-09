@@ -3,6 +3,7 @@ extends Control
 ## Add to Main's `ui` layer:  ui.add_child(preload("res://src/ui/mute_button.gd").new())
 
 const SafeArea := preload("res://src/core/safe_area.gd")
+const QuizPanel := preload("res://src/ui/quiz_panel.gd")
 
 var _btn: Button
 
@@ -18,6 +19,7 @@ func _ready() -> void:
 	_btn.focus_mode = Control.FOCUS_NONE
 	_btn.modulate.a = 0.6
 	_btn.add_theme_font_size_override("font_size", 22)
+	_btn.icon = QuizPanel.speaker_icon(22)  # drawn in code: the web font has no emoji
 	_btn.pressed.connect(_toggle)
 	_btn.mouse_entered.connect(func(): _btn.modulate.a = 1.0)
 	_btn.mouse_exited.connect(func(): _btn.modulate.a = 0.6)
@@ -58,5 +60,5 @@ func _toggle() -> void:
 func _refresh() -> void:
 	var m := AudioServer.is_bus_mute(0)
 	# icon + word + tooltip: never colour alone
-	_btn.text = ("🔇 " + Loc.t("wg_mute_word_off")) if m else ("🔊 " + Loc.t("wg_mute_word_on"))
+	_btn.text = Loc.t("wg_mute_word_off") if m else Loc.t("wg_mute_word_on")
 	_btn.tooltip_text = Loc.t("wg_mute_off") if m else Loc.t("wg_mute_on")
