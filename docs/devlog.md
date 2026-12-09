@@ -24,3 +24,4 @@
 - Tính năng mới: "Chơi gì cũng được", Sổ nhãn dán, Tô màu (5 tranh).
 - Web công khai không còn gọi tới 127.0.0.1 (trợ lý AI cục bộ).
 - "Trò chơi nhỏ" nay có đủ 9 trò (thêm ghép tranh, tìm điểm khác, trống, lật thẻ, tô màu, nhãn dán).
+- Lag trận ep01: lau sậy vẽ gộp, lệnh vẽ 865 -> 194 mỗi khung hình.

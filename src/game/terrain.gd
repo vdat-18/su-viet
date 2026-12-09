@@ -1799,6 +1799,14 @@ func draw_clumps(ci: CanvasItem, t: float) -> void:
 		ci.draw_multiline(reed, REED, 2.2)
 	if not grass.is_empty():
 		ci.draw_multiline(grass, GRASS.lightened(0.1), 2.2)
-	for tp in tips:
-		ci.draw_circle(tp, 3.6, Color(INK, 0.6))
-		ci.draw_circle(tp, 2.6, PLUME)
+	# one batched call per colour: two draw_circle calls per tip meant hundreds of draw calls a frame
+	var dark := PackedVector2Array()
+	var light := PackedVector2Array()
+	for tp: Vector2 in tips:
+		dark.append(tp + Vector2(0, -3.0))
+		dark.append(tp + Vector2(0, 3.0))
+		light.append(tp + Vector2(0, -1.8))
+		light.append(tp + Vector2(0, 1.8))
+	if not tips.is_empty():
+		ci.draw_multiline(dark, Color(INK, 0.6), 7.2)
+		ci.draw_multiline(light, PLUME, 5.2)
