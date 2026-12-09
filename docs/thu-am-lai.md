@@ -28,3 +28,7 @@ Phát hiện khi soát cốt truyện. Chữ trong game **chưa đổi** để k
 - Trưng Nhị được phong "Phó Vương" (ep04).
 - Chuyện vạc dầu, chuồng cọp thời Đinh: truyền thuyết hay sử chép (ep12).
 - Địa danh cấp huyện sau sáp nhập 2025 (ep04: "Phúc Thọ").
+## Tám bài mới (ep00, 04b, 04c, 19c, 21b, 23a, 24b, 26b)
+- ep00 giờ giới thiệu Ông Sử và Minh; ep01 (intro0, intro1) vẫn nói "Ta là Ông Sử", "Cháu là Minh" như lần đầu. Cần sửa lời và thu âm lại hai câu này.
+- Cần người duyệt: mốc 1069/1306/1471 (Champa); Hoàng Sa - Trường Sa (ep19c); ngày tháng 1946-1950 (ep24b); trung lập khi nói Campuchia và biên giới 1979 (ep26b); niên đại tiền sử (ep00).
+- Ảnh ba bài này chưa có bản vẽ riêng ở một số cảnh nếu thấy trùng; kiểm lại khi duyệt.
