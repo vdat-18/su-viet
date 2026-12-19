@@ -13,12 +13,13 @@ static var _open := false
 const MAIN := [
 	["btn_codex", "codex", "hub_d_codex"], ["btn_review", "review", "hub_d_review"], ["ls_title", "listen", "hub_d_listen"], ["ks_title", "kidstory", "hub_d_kidstory"],
 	["explore_games_btn", "minigames", "hub_d_games"], ["hub_album", "album", "hub_d_album"], ["explore_map_btn", "vnmap", "hub_d_map"], ["sl_title", "storyline", "hub_d_story"],
+	["gp_btn", "game_picker", "gp_desc"], ["wgs_btn", "word_guess", "wgs_desc"], ["bt_btn", "bedtime", "bt_desc"], ["sc_btn", "share_card", "sc_desc"],
 ]
 const MORE := [
 	["hub_learn", [["btn_tutor", "tutor"], ["nb_btn", "notebook"], ["jn_btn", "journal"], ["qs_title", "quests"], ["btn_vocab", "vocab"], ["gl_title", "glossary"], ["dyn_title", "dynasties"], ["tc_title", "tactics_codex"], ["fl_title", "flashcards"], ["pm_btn", "poems"], ["ce_title", "cause_effect"], ["dlife_btn", "daily_life"], ["cc_btn", "can_chi"], ["ncap_btn", "names_capitals"], ["sn_btn", "street_names"], ["tv_title", "two_views"], ["wt_title", "world_time"], ["on_title", "old_names"]]],
 	["hub_play", [["daily_btn", "daily"], ["jg_title", "jigsaw"], ["sd_title", "spotdiff"], ["dr_title", "drum"], ["sk_title", "stickers"], ["tm_title", "colouring"], ["g2_title", "minigames2"], ["btn_order", "order"], ["pq_title", "picquiz"], ["fc_title", "factcheck"], ["so_title", "sorter"], ["cw_title", "crossword"], ["wh_title", "whoami"], ["mm_title", "memory"], ["bz_title", "blitz"], ["cr_title", "crossroads"], ["duel_title", "duel"], ["cq_title", "classquiz"], ["hub_endless", "endless"], ["bpz_title", "battle_puzzle"], ["py_title", "party"], ["gy_title", "guess_year"], ["an_title", "anachron"], ["mu_title", "mutators"], ["dk_menu_title", "dike"], ["qm_title", "quiz_maker"], ["hm_btn", "hero_match"], ["ins_btn", "instruments"], ["tide_btn", "tide_game"], ["mr_menu_title", "march_run"], ["cb_btn", "crossbow_game"], ["wd_btn", "wall_defense"], ["tg_menu_title", "tactics_grid"], ["oq_btn", "folk_games"], ["tp_title", "trade_ports"], ["cbt_title", "card_battle"], ["bc_title", "bronze_cast"], ["tun_title", "tunnels"], ["br_title", "boss_rush"], ["cou_menu", "courier"], ["kq_title", "excavation"], ["env_title", "envoy_duel"], ["hl_title", "festival"], ["hc_menu_title", "supply_run"], ["bchung_btn", "banh_chung"], ["det_btn", "detective"], ["rs_btn", "role_story"], ["erun_btn", "era_runner"]]],
 	["hub_discover", [["jr_title", "journey"], ["gallery_btn", "gallery"], ["explore_people_btn", "people"], ["yl_title", "yearline"], ["td_title", "today"], ["cmp_title", "compare"], ["st_title", "stats"], ["cert_title", "certificate"], ["hr_menu", "heritage"], ["rl_title", "relations"], ["cm_title", "campaign_maps"], ["ltr_title", "letters"]]],
-	["hub_adults", [["cl_join_btn", "classroom"], ["btn_teacher", "teacher"]]],
+	["hub_adults", [["cl_join_btn", "classroom"], ["btn_teacher", "teacher"], ["pv_btn", "privacy_page"]]],
 ]
 
 

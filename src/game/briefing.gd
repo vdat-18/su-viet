@@ -190,12 +190,14 @@ func _build() -> void:
 	head.add_child(gap)
 	_chip = UI.button("", func(): _cycle_difficulty(), Vector2(260, 56))
 	_chip.focus_mode = Control.FOCUS_NONE
+	_chip.add_theme_font_size_override("font_size", 18)
 	head.add_child(_chip)
 	_refresh_chip()
 	if run.has_method("set_coop") and not run.endless and not CoopLogic.here_touch_only():
 		# two-player battle chip (key P); hidden on phones / tablets (src/game/coop.gd, strings coop.json)
 		_coop_chip = UI.button("", func(): _toggle_coop(), Vector2(240, 56))
 		_coop_chip.focus_mode = Control.FOCUS_NONE
+		_coop_chip.add_theme_font_size_override("font_size", 18)
 		head.add_child(_coop_chip)
 		_refresh_coop_chip()
 	root.add_child(head)

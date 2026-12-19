@@ -1,0 +1,846 @@
+{
+ "_note": "AI draft: moods, ages and durations are rough guesses, need a teacher/reviewer check",
+ "check": true,
+ "items": [
+  {
+   "route": "codex",
+   "title_key": "btn_codex",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "review",
+   "title_key": "btn_review",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "listen",
+   "title_key": "ls_title",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "family",
+   "age": "kid",
+   "topic": "general",
+   "type": "story"
+  },
+  {
+   "route": "kidstory",
+   "title_key": "ks_title",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "family",
+   "age": "kid",
+   "topic": "general",
+   "type": "story"
+  },
+  {
+   "route": "minigames",
+   "title_key": "explore_games_btn",
+   "minutes": 2,
+   "mood": "action",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "album",
+   "title_key": "album_btn",
+   "minutes": 2,
+   "mood": "calm",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "vnmap",
+   "title_key": "explore_map_btn",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "storyline",
+   "title_key": "sl_title",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "story"
+  },
+  {
+   "route": "tutor",
+   "title_key": "btn_tutor",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "vocab",
+   "title_key": "btn_vocab",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "glossary",
+   "title_key": "gl_title",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "dynasties",
+   "title_key": "dyn_title",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "tactics_codex",
+   "title_key": "tc_title",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "flashcards",
+   "title_key": "fl_title",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "poems",
+   "title_key": "pm_btn",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "cause_effect",
+   "title_key": "ce_title",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "daily_life",
+   "title_key": "dlife_btn",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "can_chi",
+   "title_key": "cc_btn",
+   "minutes": 2,
+   "mood": "think",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "names_capitals",
+   "title_key": "ncap_btn",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "street_names",
+   "title_key": "sn_btn",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "two_views",
+   "title_key": "tv_title",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "adult",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "world_time",
+   "title_key": "wt_title",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "old_names",
+   "title_key": "on_title",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "daily",
+   "title_key": "daily_btn",
+   "minutes": 2,
+   "mood": "think",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "jigsaw",
+   "title_key": "jg_title",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "solo",
+   "age": "kid",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "spotdiff",
+   "title_key": "sd_title",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "solo",
+   "age": "kid",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "drum",
+   "title_key": "dr_title",
+   "minutes": 2,
+   "mood": "calm",
+   "players": "solo",
+   "age": "kid",
+   "topic": "bronze_age",
+   "type": "game"
+  },
+  {
+   "route": "stickers",
+   "title_key": "sk_title",
+   "minutes": 2,
+   "mood": "creative",
+   "players": "solo",
+   "age": "kid",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "colouring",
+   "title_key": "tm_title",
+   "minutes": 5,
+   "mood": "creative",
+   "players": "solo",
+   "age": "kid",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "minigames2",
+   "title_key": "g2_title",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "order",
+   "title_key": "btn_order",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "picquiz",
+   "title_key": "pq_title",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "kid",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "factcheck",
+   "title_key": "fc_title",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "sorter",
+   "title_key": "so_title",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "crossword",
+   "title_key": "cw_title",
+   "minutes": 15,
+   "mood": "think",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "whoami",
+   "title_key": "wh_title",
+   "minutes": 2,
+   "mood": "think",
+   "players": "family",
+   "age": "all",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "memory",
+   "title_key": "mm_title",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "family",
+   "age": "kid",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "blitz",
+   "title_key": "bz_title",
+   "minutes": 2,
+   "mood": "action",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "crossroads",
+   "title_key": "cr_title",
+   "minutes": 15,
+   "mood": "think",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "story"
+  },
+  {
+   "route": "duel",
+   "title_key": "duel_title",
+   "minutes": 5,
+   "mood": "action",
+   "players": "family",
+   "age": "all",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "battle_puzzle",
+   "title_key": "bpz_title",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "party",
+   "title_key": "py_title",
+   "minutes": 15,
+   "mood": "think",
+   "players": "family",
+   "age": "all",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "guess_year",
+   "title_key": "gy_title",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "anachron",
+   "title_key": "an_title",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "mutators",
+   "title_key": "mu_title",
+   "minutes": 15,
+   "mood": "action",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "dike",
+   "title_key": "dk_menu_title",
+   "minutes": 15,
+   "mood": "think",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "quiz_maker",
+   "title_key": "qm_title",
+   "minutes": 15,
+   "mood": "creative",
+   "players": "family",
+   "age": "teen",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "hero_match",
+   "title_key": "hm_btn",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "instruments",
+   "title_key": "ins_btn",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "tide_game",
+   "title_key": "tide_btn",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "all",
+   "topic": "bach_dang",
+   "type": "game"
+  },
+  {
+   "route": "march_run",
+   "title_key": "mr_menu_title",
+   "minutes": 5,
+   "mood": "action",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "crossbow_game",
+   "title_key": "cb_btn",
+   "minutes": 5,
+   "mood": "action",
+   "players": "solo",
+   "age": "all",
+   "topic": "co_loa",
+   "type": "game"
+  },
+  {
+   "route": "wall_defense",
+   "title_key": "wd_btn",
+   "minutes": 15,
+   "mood": "action",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "tactics_grid",
+   "title_key": "tg_menu_title",
+   "minutes": 15,
+   "mood": "think",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "folk_games",
+   "title_key": "oq_btn",
+   "minutes": 15,
+   "mood": "think",
+   "players": "family",
+   "age": "all",
+   "topic": "folk",
+   "type": "game"
+  },
+  {
+   "route": "trade_ports",
+   "title_key": "tp_title",
+   "minutes": 15,
+   "mood": "think",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "card_battle",
+   "title_key": "cbt_title",
+   "minutes": 15,
+   "mood": "think",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "bronze_cast",
+   "title_key": "bc_title",
+   "minutes": 5,
+   "mood": "creative",
+   "players": "solo",
+   "age": "all",
+   "topic": "bronze_age",
+   "type": "game"
+  },
+  {
+   "route": "tunnels",
+   "title_key": "tun_title",
+   "minutes": 15,
+   "mood": "think",
+   "players": "solo",
+   "age": "teen",
+   "topic": "resistance",
+   "type": "game"
+  },
+  {
+   "route": "boss_rush",
+   "title_key": "br_title",
+   "minutes": 15,
+   "mood": "action",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "courier",
+   "title_key": "cou_menu",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "teen",
+   "topic": "resistance",
+   "type": "game"
+  },
+  {
+   "route": "excavation",
+   "title_key": "kq_title",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "all",
+   "topic": "archaeology",
+   "type": "game"
+  },
+  {
+   "route": "envoy_duel",
+   "title_key": "env_title",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "festival",
+   "title_key": "hl_title",
+   "minutes": 5,
+   "mood": "action",
+   "players": "family",
+   "age": "all",
+   "topic": "folk",
+   "type": "game"
+  },
+  {
+   "route": "supply_run",
+   "title_key": "hc_menu_title",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "teen",
+   "topic": "resistance",
+   "type": "game"
+  },
+  {
+   "route": "banh_chung",
+   "title_key": "bchung_btn",
+   "minutes": 5,
+   "mood": "creative",
+   "players": "solo",
+   "age": "kid",
+   "topic": "folk",
+   "type": "game"
+  },
+  {
+   "route": "detective",
+   "title_key": "det_btn",
+   "minutes": 15,
+   "mood": "think",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "role_story",
+   "title_key": "rs_btn",
+   "minutes": 15,
+   "mood": "calm",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "story"
+  },
+  {
+   "route": "era_runner",
+   "title_key": "erun_btn",
+   "minutes": 5,
+   "mood": "action",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "journey",
+   "title_key": "jr_title",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "gallery",
+   "title_key": "gallery_btn",
+   "minutes": 2,
+   "mood": "calm",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "people",
+   "title_key": "explore_people_btn",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "yearline",
+   "title_key": "yl_title",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "today",
+   "title_key": "td_title",
+   "minutes": 2,
+   "mood": "calm",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "compare",
+   "title_key": "cmp_title",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "heritage",
+   "title_key": "hr_menu",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "relations",
+   "title_key": "rl_title",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "campaign_maps",
+   "title_key": "cm_title",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "learn"
+  },
+  {
+   "route": "letters",
+   "title_key": "ltr_title",
+   "minutes": 5,
+   "mood": "calm",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "story"
+  },
+  {
+   "route": "mapquiz",
+   "title_key": "mq_title",
+   "minutes": 5,
+   "mood": "think",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "village",
+   "title_key": "vl_title",
+   "minutes": 15,
+   "mood": "creative",
+   "players": "solo",
+   "age": "kid",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "river",
+   "title_key": "rv_title",
+   "minutes": 2,
+   "mood": "action",
+   "players": "solo",
+   "age": "kid",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "endless",
+   "title_key": "endless_title",
+   "minutes": 15,
+   "mood": "action",
+   "players": "solo",
+   "age": "teen",
+   "topic": "general",
+   "type": "game"
+  },
+  {
+   "route": "timeline",
+   "title_key": "btn_timeline",
+   "minutes": 15,
+   "mood": "action",
+   "players": "solo",
+   "age": "all",
+   "topic": "general",
+   "type": "game"
+  }
+ ]
+}

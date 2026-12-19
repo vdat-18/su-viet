@@ -60,6 +60,7 @@ func _ready() -> void:
 	# low-effects mode: fewer particles, no shake, no ambience (files read it: see docs; strings in transfer.json)
 	vb.add_child(_check(Transfer.text("set_low_fx"), "low_fx"))
 	vb.add_child(_check(Playtime.text("set_motion"), "motion", Callable(), true))
+	vb.add_child(UI.button(Loc.t("ds_btn"), func(): Fx.goto("data_saver", {"back": "settings"}), Vector2(260, 56)))
 	# backup first and always visible: losing progress is the one thing a player can't undo
 	var bk := _section(col, "set_sec_backup")
 	var br := HFlowContainer.new()
@@ -123,6 +124,7 @@ func _ready() -> void:
 	vb.add_child(UI.label(Loc.t("privacy_note"), 16, Color(UI.INK, 0.65)))
 	# deleting data lives behind the parent gate, so a child cannot wipe progress (or the time limit) by one tap
 	vb.add_child(UI.button(Playtime.text("set_parent"), func(): Fx.goto("parent"), Vector2(260, 56)))
+	vb.add_child(UI.button(Loc.t("pv_btn"), func(): Fx.goto("privacy_page", {"back": "settings"}), Vector2(260, 56)))
 	# about: version and the content notice, out of the way of the menu
 	var ab := _section(col, "set_sec_about")
 	ab.add_child(UI.label("Sử Việt  v0.2", 20, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false))

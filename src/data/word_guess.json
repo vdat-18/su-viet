@@ -1,0 +1,636 @@
+{
+ "note": "AI draft for the daily word game (src/core/word_guess_logic.gd). w = answer in a-z with no accents (4-7 letters); vi/en = display form; kind = person|place|state|culture|text|event|legend; era/hint/learn are {vi,en}. Needs a teacher's review.",
+ "check": true,
+ "words": [
+  {
+   "w": "coloa",
+   "vi": "Cổ Loa",
+   "en": "Co Loa",
+   "kind": "place",
+   "era": {
+    "vi": "Nước Âu Lạc (theo sử cũ)",
+    "en": "Au Lac (by old histories)"
+   },
+   "hint": {
+    "vi": "Thành đất nhiều vòng, nay thuộc ngoại thành Hà Nội.",
+    "en": "An earthen citadel with many rings, now on the edge of Hanoi."
+   },
+   "learn": {
+    "vi": "Cổ Loa là kinh đô của nước Âu Lạc theo sử cũ. Thành có nhiều vòng thành đất và nay thuộc Hà Nội.",
+    "en": "By old histories Co Loa was the capital of Au Lac. The citadel has many earthen rings and is now part of Hanoi."
+   }
+  },
+  {
+   "w": "aulac",
+   "vi": "Âu Lạc",
+   "en": "Au Lac",
+   "kind": "state",
+   "era": {
+    "vi": "Khoảng thế kỷ 3 TCN (theo sử cũ)",
+    "en": "About the 3rd century BCE (by old histories)"
+   },
+   "hint": {
+    "vi": "Tên nước do Thục Phán lập, đóng đô ở Cổ Loa.",
+    "en": "The state Thuc Phan founded, with its capital at Co Loa."
+   },
+   "learn": {
+    "vi": "Theo sử cũ, Thục Phán hợp người Âu Việt và Lạc Việt thành nước Âu Lạc, xưng An Dương Vương và đóng đô ở Cổ Loa.",
+    "en": "By old histories Thuc Phan joined the Au Viet and Lac Viet into the state of Au Lac, took the title An Duong Vuong and made Co Loa his capital."
+   }
+  },
+  {
+   "w": "vanlang",
+   "vi": "Văn Lang",
+   "en": "Van Lang",
+   "kind": "state",
+   "era": {
+    "vi": "Thời các vua Hùng (truyền thống, truyền thuyết)",
+    "en": "The Hung Kings (tradition and legend)"
+   },
+   "hint": {
+    "vi": "Tên nước gắn với các vua Hùng trong truyền thống.",
+    "en": "The name of the state linked to the Hung Kings in tradition."
+   },
+   "learn": {
+    "vi": "Văn Lang là tên nước gắn với các vua Hùng theo truyền thống và truyền thuyết. Nhiều chi tiết chưa được xác định chắc chắn.",
+    "en": "Van Lang is the state linked to the Hung Kings in tradition and legend. Many details are still not certain."
+   }
+  },
+  {
+   "w": "hung",
+   "vi": "Hùng",
+   "en": "Hung",
+   "kind": "legend",
+   "era": {
+    "vi": "Truyền thuyết và truyền thống",
+    "en": "Legend and tradition"
+   },
+   "hint": {
+    "vi": "Tên các vị vua đầu tiên trong truyền thuyết Việt.",
+    "en": "The name of the first kings in Vietnamese legend."
+   },
+   "learn": {
+    "vi": "Các vua Hùng là những vị vua đầu tiên theo truyền thuyết. Giỗ Tổ Hùng Vương được tổ chức vào mùng 10 tháng 3 âm lịch.",
+    "en": "The Hung Kings are the first kings in legend. The Hung Kings' Commemoration Day is held on the 10th day of the 3rd lunar month."
+   }
+  },
+  {
+   "w": "giong",
+   "vi": "Gióng",
+   "en": "Giong",
+   "kind": "legend",
+   "era": {
+    "vi": "Truyền thuyết thời Hùng Vương",
+    "en": "A legend of the Hung Kings' time"
+   },
+   "hint": {
+    "vi": "Cậu bé trong truyền thuyết lớn nhanh như thổi để đánh giặc.",
+    "en": "The boy of legend who grew up in a flash to fight invaders."
+   },
+   "learn": {
+    "vi": "Thánh Gióng là một truyền thuyết về cậu bé lớn nhanh để đánh giặc. Đây là truyện truyền thuyết, không phải sử liệu chính xác.",
+    "en": "Thanh Giong is a legend about a boy who grew quickly to fight invaders. It is a legend, not an exact historical record."
+   }
+  },
+  {
+   "w": "trung",
+   "vi": "Trưng",
+   "en": "Trung",
+   "kind": "person",
+   "era": {
+    "vi": "Năm 40",
+    "en": "The year 40"
+   },
+   "hint": {
+    "vi": "Hai chị em khởi nghĩa chống ách đô hộ nhà Hán.",
+    "en": "Two sisters who rose up against Han rule."
+   },
+   "learn": {
+    "vi": "Hai Bà Trưng (Trưng Trắc và Trưng Nhị) khởi nghĩa năm 40 chống ách đô hộ của nhà Hán, bắt đầu từ vùng Mê Linh.",
+    "en": "The Trung sisters (Trung Trac and Trung Nhi) rose up in the year 40 against Han rule, starting from the Me Linh area."
+   }
+  },
+  {
+   "w": "melinh",
+   "vi": "Mê Linh",
+   "en": "Me Linh",
+   "kind": "place",
+   "era": {
+    "vi": "Năm 40",
+    "en": "The year 40"
+   },
+   "hint": {
+    "vi": "Vùng đất nơi cuộc khởi nghĩa của hai chị em bùng lên.",
+    "en": "The area where the two sisters' uprising began."
+   },
+   "learn": {
+    "vi": "Mê Linh là vùng đất gắn với Hai Bà Trưng. Cuộc khởi nghĩa năm 40 bắt đầu từ đây.",
+    "en": "Me Linh is the area linked to the Trung sisters. The uprising of the year 40 began here."
+   }
+  },
+  {
+   "w": "namviet",
+   "vi": "Nam Việt",
+   "en": "Nam Viet",
+   "kind": "state",
+   "era": {
+    "vi": "Cuối thế kỷ 3 – năm 111 TCN",
+    "en": "Late 3rd century – 111 BCE"
+   },
+   "hint": {
+    "vi": "Nước do Triệu Đà lập, sau bị nhà Hán chiếm.",
+    "en": "The state Trieu Da founded, later taken by the Han."
+   },
+   "learn": {
+    "vi": "Triệu Đà lập nước Nam Việt vào cuối thế kỷ 3 TCN. Năm 111 TCN nhà Hán chiếm nước này.",
+    "en": "Trieu Da founded Nam Viet in the late 3rd century BCE. In 111 BCE the Han took it over."
+   }
+  },
+  {
+   "w": "vanxuan",
+   "vi": "Vạn Xuân",
+   "en": "Van Xuan",
+   "kind": "state",
+   "era": {
+    "vi": "Năm 544",
+    "en": "The year 544"
+   },
+   "hint": {
+    "vi": "Quốc hiệu do Lý Bí đặt sau khi lên ngôi.",
+    "en": "The state name Ly Bi chose after taking the throne."
+   },
+   "learn": {
+    "vi": "Năm 544 Lý Bí lên ngôi hoàng đế và đặt tên nước là Vạn Xuân.",
+    "en": "In 544 Ly Bi became emperor and named the state Van Xuan."
+   }
+  },
+  {
+   "w": "khuc",
+   "vi": "Khúc",
+   "en": "Khuc",
+   "kind": "person",
+   "era": {
+    "vi": "Đầu thế kỷ 10",
+    "en": "Early 10th century"
+   },
+   "hint": {
+    "vi": "Họ của những người giành quyền tự chủ năm 905.",
+    "en": "The family that took self-rule in 905."
+   },
+   "learn": {
+    "vi": "Năm 905 Khúc Thừa Dụ giữ chức tiết độ sứ, mở đầu thời kỳ người Việt tự chủ trước khi giành độc lập.",
+    "en": "In 905 Khuc Thua Du took the post of military governor, starting a period of Viet self-rule before full independence."
+   }
+  },
+  {
+   "w": "dinh",
+   "vi": "Đinh",
+   "en": "Dinh",
+   "kind": "state",
+   "era": {
+    "vi": "Năm 968",
+    "en": "The year 968"
+   },
+   "hint": {
+    "vi": "Triều đại đầu tiên đóng đô ở Hoa Lư.",
+    "en": "The first dynasty to rule from Hoa Lu."
+   },
+   "learn": {
+    "vi": "Đinh Bộ Lĩnh lên ngôi năm 968, đặt tên nước là Đại Cồ Việt và đóng đô ở Hoa Lư.",
+    "en": "Dinh Bo Linh took the throne in 968, named the country Dai Co Viet and made Hoa Lu his capital."
+   }
+  },
+  {
+   "w": "hoalu",
+   "vi": "Hoa Lư",
+   "en": "Hoa Lu",
+   "kind": "place",
+   "era": {
+    "vi": "Thời Đinh và Tiền Lê",
+    "en": "The Dinh and Early Le era"
+   },
+   "hint": {
+    "vi": "Kinh đô cũ ở vùng núi đá vôi Ninh Bình.",
+    "en": "An old capital among the limestone hills of Ninh Binh."
+   },
+   "learn": {
+    "vi": "Hoa Lư (Ninh Bình) là kinh đô thời nhà Đinh và nhà Tiền Lê.",
+    "en": "Hoa Lu (Ninh Binh) was the capital under the Dinh and the Early Le."
+   }
+  },
+  {
+   "w": "chieudo",
+   "vi": "Chiếu dời đô",
+   "en": "Edict on moving the capital",
+   "kind": "text",
+   "era": {
+    "vi": "Năm 1010",
+    "en": "The year 1010"
+   },
+   "hint": {
+    "vi": "Văn bản vua Lý ban ra để dời kinh đô.",
+    "en": "The text a Ly king issued to move the capital."
+   },
+   "learn": {
+    "vi": "Năm 1010 Lý Công Uẩn ban Chiếu dời đô, dời kinh đô từ Hoa Lư ra Thăng Long.",
+    "en": "In 1010 Ly Cong Uan issued the edict on moving the capital from Hoa Lu to Thang Long."
+   }
+  },
+  {
+   "w": "hanoi",
+   "vi": "Hà Nội",
+   "en": "Hanoi",
+   "kind": "place",
+   "era": {
+    "vi": "Từ năm 1010 đến nay",
+    "en": "From 1010 to today"
+   },
+   "hint": {
+    "vi": "Thủ đô ngày nay, tên xưa là Thăng Long.",
+    "en": "Today's capital, once called Thang Long."
+   },
+   "learn": {
+    "vi": "Năm 1010 vua Lý Thái Tổ dời đô ra Đại La và đổi tên là Thăng Long. Nơi đó nay là Hà Nội.",
+    "en": "In 1010 King Ly Thai To moved the capital to Dai La and renamed it Thang Long. It is now Hanoi."
+   }
+  },
+  {
+   "w": "vanmieu",
+   "vi": "Văn Miếu",
+   "en": "Temple of Literature",
+   "kind": "place",
+   "era": {
+    "vi": "Thời nhà Lý",
+    "en": "The Ly dynasty"
+   },
+   "hint": {
+    "vi": "Nơi thờ Khổng Tử và có trường học đầu tiên của kinh thành.",
+    "en": "A temple of Confucius with the capital's first national school."
+   },
+   "learn": {
+    "vi": "Văn Miếu ở Hà Nội được lập năm 1070 thời nhà Lý. Năm 1076 vua cho mở Quốc Tử Giám ở đây.",
+    "en": "The Temple of Literature in Hanoi was founded in 1070 under the Ly. In 1076 the Quoc Tu Giam school opened there."
+   }
+  },
+  {
+   "w": "tiensi",
+   "vi": "Tiến sĩ",
+   "en": "Doctor (tien si)",
+   "kind": "text",
+   "era": {
+    "vi": "Thời phong kiến",
+    "en": "The dynastic age"
+   },
+   "hint": {
+    "vi": "Danh hiệu của người thi đỗ bậc cao nhất thời xưa.",
+    "en": "The title of those who passed the highest exam in old times."
+   },
+   "learn": {
+    "vi": "Bia tiến sĩ ở Văn Miếu ghi tên những người đỗ tiến sĩ thời xưa. Bộ bia này được UNESCO ghi vào Di sản tư liệu thế giới.",
+    "en": "The doctors' steles at the Temple of Literature record those who passed the highest exam. UNESCO lists them as documentary heritage."
+   }
+  },
+  {
+   "w": "daiviet",
+   "vi": "Đại Việt",
+   "en": "Dai Viet",
+   "kind": "state",
+   "era": {
+    "vi": "Từ năm 1054",
+    "en": "From 1054"
+   },
+   "hint": {
+    "vi": "Quốc hiệu dùng suốt nhiều triều đại, bắt đầu từ thời Lý.",
+    "en": "A state name used for many dynasties, starting under the Ly."
+   },
+   "learn": {
+    "vi": "Năm 1054 vua Lý Thánh Tông đặt quốc hiệu là Đại Việt.",
+    "en": "In 1054 King Ly Thanh Tong named the country Dai Viet."
+   }
+  },
+  {
+   "w": "tran",
+   "vi": "Trần",
+   "en": "Tran",
+   "kind": "state",
+   "era": {
+    "vi": "Năm 1225 – 1400",
+    "en": "1225 - 1400"
+   },
+   "hint": {
+    "vi": "Triều đại ba lần đánh thắng quân Mông – Nguyên.",
+    "en": "The dynasty that beat the Mongol-Yuan three times."
+   },
+   "learn": {
+    "vi": "Nhà Trần ba lần đánh thắng quân Mông – Nguyên, vào các năm 1258, 1285 và 1288.",
+    "en": "The Tran dynasty beat the Mongol-Yuan three times, in 1258, 1285 and 1288."
+   }
+  },
+  {
+   "w": "hich",
+   "vi": "Hịch",
+   "en": "Hich (a call to arms)",
+   "kind": "text",
+   "era": {
+    "vi": "Thời nhà Trần",
+    "en": "The Tran dynasty"
+   },
+   "hint": {
+    "vi": "Thể văn kêu gọi mọi người cùng đứng lên.",
+    "en": "A kind of writing that calls people to act together."
+   },
+   "learn": {
+    "vi": "Hịch tướng sĩ, theo sử cũ do Trần Hưng Đạo viết, khích lệ tướng sĩ trước cuộc kháng chiến chống Mông – Nguyên.",
+    "en": "The Hich Tuong Si, written by Tran Hung Dao by old accounts, encouraged officers and soldiers before the war against the Mongol-Yuan."
+   }
+  },
+  {
+   "w": "lamson",
+   "vi": "Lam Sơn",
+   "en": "Lam Son",
+   "kind": "place",
+   "era": {
+    "vi": "Năm 1418 – 1427",
+    "en": "1418 - 1427"
+   },
+   "hint": {
+    "vi": "Vùng đất ở Thanh Hóa, nơi một cuộc khởi nghĩa nổ ra.",
+    "en": "An area in Thanh Hoa where an uprising began."
+   },
+   "learn": {
+    "vi": "Năm 1418 Lê Lợi dấy binh ở Lam Sơn (Thanh Hóa). Cuộc khởi nghĩa kéo dài đến năm 1427.",
+    "en": "In 1418 Le Loi raised an army at Lam Son (Thanh Hoa). The uprising lasted until 1427."
+   }
+  },
+  {
+   "w": "leloi",
+   "vi": "Lê Lợi",
+   "en": "Le Loi",
+   "kind": "person",
+   "era": {
+    "vi": "Thế kỷ 15",
+    "en": "The 15th century"
+   },
+   "hint": {
+    "vi": "Người lãnh đạo khởi nghĩa Lam Sơn.",
+    "en": "The leader of the Lam Son uprising."
+   },
+   "learn": {
+    "vi": "Lê Lợi lãnh đạo khởi nghĩa Lam Sơn, đánh đuổi quân Minh, lên ngôi năm 1428 và lập nhà Hậu Lê.",
+    "en": "Le Loi led the Lam Son uprising, drove out the Ming, took the throne in 1428 and founded the Later Le dynasty."
+   }
+  },
+  {
+   "w": "chilang",
+   "vi": "Chi Lăng",
+   "en": "Chi Lang",
+   "kind": "place",
+   "era": {
+    "vi": "Năm 1427",
+    "en": "The year 1427"
+   },
+   "hint": {
+    "vi": "Ải hiểm trở ở Lạng Sơn, nơi nghĩa quân thắng lớn.",
+    "en": "A narrow pass in Lang Son where the rebels won big."
+   },
+   "learn": {
+    "vi": "Cuối năm 1427 nghĩa quân Lam Sơn thắng lớn ở Chi Lăng – Xương Giang, buộc quân Minh phải rút về.",
+    "en": "In late 1427 the Lam Son army won big at Chi Lang - Xuong Giang and forced the Ming army to withdraw."
+   }
+  },
+  {
+   "w": "binhngo",
+   "vi": "Bình Ngô",
+   "en": "Binh Ngo",
+   "kind": "text",
+   "era": {
+    "vi": "Năm 1428",
+    "en": "The year 1428"
+   },
+   "hint": {
+    "vi": "Bài cáo nổi tiếng của Nguyễn Trãi, viết sau chiến thắng.",
+    "en": "Nguyen Trai's famous proclamation, written after the victory."
+   },
+   "learn": {
+    "vi": "Bình Ngô đại cáo do Nguyễn Trãi soạn năm 1428, tuyên bố đất nước đã giành lại độc lập.",
+    "en": "The Binh Ngo Dai Cao was written by Nguyen Trai in 1428 and declared that the country had won back its independence."
+   }
+  },
+  {
+   "w": "tayson",
+   "vi": "Tây Sơn",
+   "en": "Tay Son",
+   "kind": "state",
+   "era": {
+    "vi": "Từ năm 1771",
+    "en": "From 1771"
+   },
+   "hint": {
+    "vi": "Cuộc khởi nghĩa của ba anh em ở Bình Định.",
+    "en": "An uprising by three brothers in Binh Dinh."
+   },
+   "learn": {
+    "vi": "Khởi nghĩa Tây Sơn nổ ra năm 1771 ở Bình Định, do anh em Nguyễn Nhạc, Nguyễn Huệ và Nguyễn Lữ lãnh đạo.",
+    "en": "The Tay Son uprising began in 1771 in Binh Dinh, led by the brothers Nguyen Nhac, Nguyen Hue and Nguyen Lu."
+   }
+  },
+  {
+   "w": "dongda",
+   "vi": "Đống Đa",
+   "en": "Dong Da",
+   "kind": "place",
+   "era": {
+    "vi": "Đầu năm 1789",
+    "en": "Early 1789"
+   },
+   "hint": {
+    "vi": "Nơi vua Quang Trung đại phá quân Thanh.",
+    "en": "Where King Quang Trung routed the Qing army."
+   },
+   "learn": {
+    "vi": "Đầu năm 1789 vua Quang Trung đại phá quân Thanh. Trận Ngọc Hồi – Đống Đa là trận nổi tiếng nhất.",
+    "en": "In early 1789 King Quang Trung routed the Qing army. The battle of Ngoc Hoi - Dong Da is the best known."
+   }
+  },
+  {
+   "w": "nguyen",
+   "vi": "Nguyễn",
+   "en": "Nguyen",
+   "kind": "state",
+   "era": {
+    "vi": "Năm 1802 – 1945",
+    "en": "1802 - 1945"
+   },
+   "hint": {
+    "vi": "Triều đại cuối cùng, đóng đô ở Huế.",
+    "en": "The last dynasty, with its capital at Hue."
+   },
+   "learn": {
+    "vi": "Nhà Nguyễn (1802 – 1945) là triều đại phong kiến cuối cùng của Việt Nam, kinh đô ở Huế.",
+    "en": "The Nguyen dynasty (1802 - 1945) was Vietnam's last dynasty, with its capital at Hue."
+   }
+  },
+  {
+   "w": "dongson",
+   "vi": "Đông Sơn",
+   "en": "Dong Son",
+   "kind": "culture",
+   "era": {
+    "vi": "Thời đồ đồng và đồ sắt",
+    "en": "The Bronze and Iron Ages"
+   },
+   "hint": {
+    "vi": "Nền văn hóa nổi tiếng với trống đồng.",
+    "en": "A culture famous for its bronze drums."
+   },
+   "learn": {
+    "vi": "Văn hóa Đông Sơn nổi tiếng với trống đồng. Trống có hoa văn chim, thuyền và người rất đẹp.",
+    "en": "The Dong Son culture is famous for its bronze drums, which carry fine patterns of birds, boats and people."
+   }
+  },
+  {
+   "w": "hoabinh",
+   "vi": "Hòa Bình",
+   "en": "Hoa Binh",
+   "kind": "culture",
+   "era": {
+    "vi": "Thời đồ đá",
+    "en": "The Stone Age"
+   },
+   "hint": {
+    "vi": "Nền văn hóa khảo cổ rất xa xưa, gắn với công cụ bằng đá.",
+    "en": "A very old archaeological culture linked to stone tools."
+   },
+   "learn": {
+    "vi": "Văn hóa Hòa Bình thuộc thời đồ đá. Người xưa dùng công cụ bằng đá cuội và sống trong hang động.",
+    "en": "The Hoa Binh culture belongs to the Stone Age. People used pebble tools and lived in caves."
+   }
+  },
+  {
+   "w": "champa",
+   "vi": "Chăm Pa",
+   "en": "Champa",
+   "kind": "state",
+   "era": {
+    "vi": "Nhiều thế kỷ ở miền Trung",
+    "en": "Many centuries in central Vietnam"
+   },
+   "hint": {
+    "vi": "Vương quốc cổ với những tháp gạch đỏ ở miền Trung.",
+    "en": "An old kingdom with red-brick towers in central Vietnam."
+   },
+   "learn": {
+    "vi": "Chăm Pa là vương quốc của người Chăm ở miền Trung. Họ để lại nhiều đền tháp gạch nổi tiếng.",
+    "en": "Champa was the kingdom of the Cham people in central Vietnam. They left many famous brick temple towers."
+   }
+  },
+  {
+   "w": "myson",
+   "vi": "Mỹ Sơn",
+   "en": "My Son",
+   "kind": "place",
+   "era": {
+    "vi": "Thời Chăm Pa",
+    "en": "The Champa era"
+   },
+   "hint": {
+    "vi": "Khu đền tháp Chăm ở Quảng Nam.",
+    "en": "A group of Cham temple towers in Quang Nam."
+   },
+   "learn": {
+    "vi": "Mỹ Sơn (Quảng Nam) là quần thể đền tháp Chăm, được UNESCO công nhận Di sản thế giới năm 1999.",
+    "en": "My Son (Quang Nam) is a group of Cham temple towers, named a UNESCO World Heritage Site in 1999."
+   }
+  },
+  {
+   "w": "phunam",
+   "vi": "Phù Nam",
+   "en": "Phu Nam",
+   "kind": "state",
+   "era": {
+    "vi": "Những thế kỷ đầu Công nguyên",
+    "en": "The first centuries CE"
+   },
+   "hint": {
+    "vi": "Vương quốc cổ ở vùng đồng bằng sông Cửu Long, có cảng Óc Eo.",
+    "en": "An old kingdom in the Mekong Delta with the port of Oc Eo."
+   },
+   "learn": {
+    "vi": "Phù Nam là vương quốc cổ ở vùng đồng bằng sông Cửu Long. Di tích Óc Eo cho thấy nơi đây từng có buôn bán sầm uất.",
+    "en": "Phu Nam was an old kingdom in the Mekong Delta. The Oc Eo sites show that trade once thrived there."
+   }
+  },
+  {
+   "w": "hoian",
+   "vi": "Hội An",
+   "en": "Hoi An",
+   "kind": "place",
+   "era": {
+    "vi": "Thế kỷ 16 – 17",
+    "en": "The 16th - 17th centuries"
+   },
+   "hint": {
+    "vi": "Phố cổ ở Quảng Nam từng là thương cảng sầm uất.",
+    "en": "An old town in Quang Nam that was once a busy trading port."
+   },
+   "learn": {
+    "vi": "Hội An là thương cảng sầm uất vào các thế kỷ 16 – 17. Phố cổ được UNESCO công nhận Di sản thế giới năm 1999.",
+    "en": "Hoi An was a busy trading port in the 16th - 17th centuries. Its old town became a UNESCO World Heritage Site in 1999."
+   }
+  },
+  {
+   "w": "chunom",
+   "vi": "Chữ Nôm",
+   "en": "Chu Nom script",
+   "kind": "text",
+   "era": {
+    "vi": "Từ nhiều thế kỷ trước",
+    "en": "Over many centuries"
+   },
+   "hint": {
+    "vi": "Chữ viết ghi tiếng Việt, dựa trên chữ Hán.",
+    "en": "A script for writing Vietnamese, based on Chinese characters."
+   },
+   "learn": {
+    "vi": "Chữ Nôm ghi tiếng Việt dựa trên chữ Hán. Truyện Kiều của Nguyễn Du được viết bằng chữ Nôm.",
+    "en": "Chu Nom writes Vietnamese using Chinese characters as a base. Nguyen Du's Tale of Kieu was written in Chu Nom."
+   }
+  },
+  {
+   "w": "quocngu",
+   "vi": "Quốc ngữ",
+   "en": "Quoc ngu script",
+   "kind": "text",
+   "era": {
+    "vi": "Từ thế kỷ 17",
+    "en": "From the 17th century"
+   },
+   "hint": {
+    "vi": "Chữ viết dùng chữ cái La-tinh mà em đang đọc.",
+    "en": "The script with Latin letters that you are reading now."
+   },
+   "learn": {
+    "vi": "Chữ Quốc ngữ dùng chữ cái La-tinh ghi tiếng Việt. Chữ này hình thành từ thế kỷ 17 với sự góp sức của các giáo sĩ phương Tây.",
+    "en": "Quoc ngu writes Vietnamese with Latin letters. It took shape from the 17th century with the help of Western missionaries."
+   }
+  },
+  {
+   "w": "doimoi",
+   "vi": "Đổi mới",
+   "en": "Doi Moi",
+   "kind": "event",
+   "era": {
+    "vi": "Năm 1986",
+    "en": "The year 1986"
+   },
+   "hint": {
+    "vi": "Công cuộc cải cách kinh tế bắt đầu từ năm 1986.",
+    "en": "The economic reform that began in 1986."
+   },
+   "learn": {
+    "vi": "Năm 1986 Việt Nam bắt đầu công cuộc Đổi mới, chuyển sang phát triển nền kinh tế nhiều thành phần.",
+    "en": "In 1986 Vietnam began the Doi Moi reforms and moved to an economy with many sectors."
+   }
+  }
+ ]
+}

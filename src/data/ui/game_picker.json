@@ -1,0 +1,450 @@
+{
+ "gp_d_codex": {
+  "vi": "Đọc các thẻ lịch sử em đã mở.",
+  "en": "Read the history cards you have unlocked."
+ },
+ "gp_d_review": {
+  "vi": "Trả lời lại câu hỏi cũ để nhớ lâu.",
+  "en": "Answer old questions again to remember them."
+ },
+ "gp_d_listen": {
+  "vi": "Ngồi nghe kể chuyện và ngắm tranh.",
+  "en": "Sit back, listen to a story and look at the pictures."
+ },
+ "gp_d_kidstory": {
+  "vi": "Truyện tranh ngắn cho bé nhỏ.",
+  "en": "Short picture stories for little ones."
+ },
+ "gp_d_minigames": {
+  "vi": "Vài trò chơi nhanh: ai là ai, địa danh, đúng hay sai.",
+  "en": "Quick games: who is who, places, true or false."
+ },
+ "gp_d_album": {
+  "vi": "Xem bộ sưu tập thẻ của em.",
+  "en": "Look through your card collection."
+ },
+ "gp_d_vnmap": {
+  "vi": "Xem sự kiện xảy ra ở đâu trên bản đồ.",
+  "en": "See where events happened on the map."
+ },
+ "gp_d_storyline": {
+  "vi": "Xem các câu chuyện nối tiếp nhau ra sao.",
+  "en": "See how one story leads to the next."
+ },
+ "gp_d_tutor": {
+  "vi": "Hỏi Ông Sử điều em thắc mắc.",
+  "en": "Ask Ong Su what you wonder about."
+ },
+ "gp_d_vocab": {
+  "vi": "Học các từ lịch sử quan trọng.",
+  "en": "Learn important history words."
+ },
+ "gp_d_glossary": {
+  "vi": "Tra nghĩa từ và khái niệm lịch sử.",
+  "en": "Look up history words and ideas."
+ },
+ "gp_d_dynasties": {
+  "vi": "Xem các triều đại nối nhau thế nào.",
+  "en": "See how the dynasties followed each other."
+ },
+ "gp_d_tactics_codex": {
+  "vi": "Tìm hiểu kế sách giữ nước của người Việt.",
+  "en": "Explore how Vietnamese leaders defended the land."
+ },
+ "gp_d_flashcards": {
+  "vi": "Thẻ ôn tập để học hoặc in ra.",
+  "en": "Study cards to review or print."
+ },
+ "gp_d_poems": {
+  "vi": "Đọc thơ văn xưa và hiểu bối cảnh.",
+  "en": "Read old poems and learn their background."
+ },
+ "gp_d_cause_effect": {
+  "vi": "Nối nguyên nhân với kết quả.",
+  "en": "Match causes with results."
+ },
+ "gp_d_daily_life": {
+  "vi": "Người xưa ăn, ở, đi lại thế nào.",
+  "en": "How people long ago ate, lived and travelled."
+ },
+ "gp_d_can_chi": {
+  "vi": "Đổi năm dương lịch sang năm Can Chi.",
+  "en": "Turn a normal year into a Can Chi year."
+ },
+ "gp_d_names_capitals": {
+  "vi": "Tên nước và kinh đô qua các thời.",
+  "en": "Country names and capitals through time."
+ },
+ "gp_d_street_names": {
+  "vi": "Tìm hiểu người đứng sau tên đường quê em.",
+  "en": "Find who your street names remember."
+ },
+ "gp_d_two_views": {
+  "vi": "Xem một chuyện qua hai góc nhìn.",
+  "en": "See one event from two points of view."
+ },
+ "gp_d_world_time": {
+  "vi": "Cùng lúc đó, thế giới có gì?",
+  "en": "What was happening in the world at the same time?"
+ },
+ "gp_d_old_names": {
+  "vi": "Tên xưa và tên nay của các nơi.",
+  "en": "Old and modern names of places."
+ },
+ "gp_d_daily": {
+  "vi": "Một thử thách mới mỗi ngày.",
+  "en": "A new challenge every day."
+ },
+ "gp_d_jigsaw": {
+  "vi": "Ghép các mảnh thành tranh lịch sử.",
+  "en": "Put pieces together into a history picture."
+ },
+ "gp_d_spotdiff": {
+  "vi": "Tìm điểm khác nhau giữa hai tranh.",
+  "en": "Find the differences between two pictures."
+ },
+ "gp_d_drum": {
+  "vi": "Nghe nhịp trống đồng rồi gõ lại.",
+  "en": "Listen to the drum beat and tap it back."
+ },
+ "gp_d_stickers": {
+  "vi": "Sưu tầm và dán nhãn dán.",
+  "en": "Collect stickers and stick them in."
+ },
+ "gp_d_colouring": {
+  "vi": "Tô màu tranh lịch sử.",
+  "en": "Colour in history pictures."
+ },
+ "gp_d_minigames2": {
+  "vi": "Thêm trò chơi nhỏ: vì sao, rồi sao.",
+  "en": "More small games: why and what next."
+ },
+ "gp_d_order": {
+  "vi": "Xếp sự kiện theo đúng thứ tự thời gian.",
+  "en": "Put events in the right time order."
+ },
+ "gp_d_picquiz": {
+  "vi": "Nhìn tranh và đoán chuyện gì xảy ra.",
+  "en": "Look at a picture and guess the story."
+ },
+ "gp_d_factcheck": {
+  "vi": "Tìm chỗ sai trong một đoạn sử.",
+  "en": "Find the mistake in a short history text."
+ },
+ "gp_d_sorter": {
+  "vi": "Phân loại: sử thật, truyền thuyết hay hư cấu.",
+  "en": "Sort cards: real history, legend or fiction."
+ },
+ "gp_d_crossword": {
+  "vi": "Giải ô chữ lịch sử.",
+  "en": "Solve a history crossword."
+ },
+ "gp_d_whoami": {
+  "vi": "Đoán nhân vật qua các gợi ý.",
+  "en": "Guess the person from the clues."
+ },
+ "gp_d_memory": {
+  "vi": "Lật thẻ để tìm các cặp giống nhau.",
+  "en": "Flip cards to find matching pairs."
+ },
+ "gp_d_blitz": {
+  "vi": "Trả lời thật nhanh trong 60 giây.",
+  "en": "Answer as fast as you can in 60 seconds."
+ },
+ "gp_d_crossroads": {
+  "vi": "Chọn ngã rẽ rồi xem điều thật sự đã xảy ra.",
+  "en": "Choose a path, then see what really happened."
+ },
+ "gp_d_duel": {
+  "vi": "Hai người thay phiên đấu trí trên một máy.",
+  "en": "Two players take turns on one device."
+ },
+ "gp_d_battle_puzzle": {
+  "vi": "Bày quân vào trận địa nổi tiếng.",
+  "en": "Place your forces on a famous battlefield."
+ },
+ "gp_d_party": {
+  "vi": "Đố vui cho 2 đến 4 người trên một máy.",
+  "en": "A quiz for 2 to 4 players on one device."
+ },
+ "gp_d_guess_year": {
+  "vi": "Đoán sự kiện xảy ra vào năm nào.",
+  "en": "Guess which year an event happened."
+ },
+ "gp_d_anachron": {
+  "vi": "Tìm vật không thuộc về thời đại.",
+  "en": "Spot what does not belong to the era."
+ },
+ "gp_d_mutators": {
+  "vi": "Chơi lại trận cũ với luật khó hơn.",
+  "en": "Replay a battle with harder rules."
+ },
+ "gp_d_dike": {
+  "vi": "Xếp việc từng lượt để giữ làng khỏi lũ.",
+  "en": "Plan turn by turn to keep the village safe from floods."
+ },
+ "gp_d_quiz_maker": {
+  "vi": "Tự soạn câu đố rồi chia sẻ.",
+  "en": "Write your own quiz and share it."
+ },
+ "gp_d_hero_match": {
+  "vi": "Trả lời vui để xem em giống nhân vật nào.",
+  "en": "A fun quiz to see which figure you resemble."
+ },
+ "gp_d_instruments": {
+  "vi": "Nghe tiếng các nhạc cụ xưa.",
+  "en": "Listen to traditional instruments."
+ },
+ "gp_d_tide_game": {
+  "vi": "Canh con nước để cắm cọc ở sông Bạch Đằng.",
+  "en": "Time the tide to plant stakes in the Bach Dang river."
+ },
+ "gp_d_march_run": {
+  "vi": "Dẫn đoàn quân đi qua từng chặng.",
+  "en": "Lead the army through each stage."
+ },
+ "gp_d_crossbow_game": {
+  "vi": "Bắn nỏ thần bảo vệ thành Cổ Loa.",
+  "en": "Fire the crossbow to guard Co Loa."
+ },
+ "gp_d_wall_defense": {
+  "vi": "Giữ thành trước các đợt tiến công.",
+  "en": "Hold the wall against waves of attackers."
+ },
+ "gp_d_tactics_grid": {
+  "vi": "Bày quân trên lưới, từng lượt một.",
+  "en": "Deploy forces on a grid, one turn at a time."
+ },
+ "gp_d_folk_games": {
+  "vi": "Chơi ô ăn quan với máy hoặc với bạn.",
+  "en": "Play o an quan against the computer or a friend."
+ },
+ "gp_d_trade_ports": {
+  "vi": "Buôn bán qua các thương cảng xưa.",
+  "en": "Trade through old ports."
+ },
+ "gp_d_card_battle": {
+  "vi": "Đấu bài với các lá binh thư.",
+  "en": "A card battle with strategy cards."
+ },
+ "gp_d_bronze_cast": {
+  "vi": "Các bước đúc một chiếc trống đồng.",
+  "en": "The steps of casting a bronze drum."
+ },
+ "gp_d_tunnels": {
+  "vi": "Đi qua hầm trong bóng tối, từng lượt một.",
+  "en": "Find your way through tunnels in the dark, turn by turn."
+ },
+ "gp_d_boss_rush": {
+  "vi": "Đấu với các thủ lĩnh liên tiếp.",
+  "en": "Face leaders one after another."
+ },
+ "gp_d_courier": {
+  "vi": "Mang thư tới nơi mà không bị phát hiện.",
+  "en": "Carry a letter across without being seen."
+ },
+ "gp_d_excavation": {
+  "vi": "Khai quật di vật và tìm hiểu chúng.",
+  "en": "Dig up finds and learn about them."
+ },
+ "gp_d_envoy_duel": {
+  "vi": "Đối đáp khéo léo như một sứ thần.",
+  "en": "Answer cleverly like an envoy."
+ },
+ "gp_d_festival": {
+  "vi": "Năm trò nhanh của hội làng, chơi một hoặc hai người.",
+  "en": "Five quick village festival games for one or two players."
+ },
+ "gp_d_supply_run": {
+  "vi": "Đưa gạo, muối, thuốc đến nơi an toàn.",
+  "en": "Bring rice, salt and medicine safely."
+ },
+ "gp_d_banh_chung": {
+  "vi": "Gói bánh chưng từng bước.",
+  "en": "Wrap a banh chung step by step."
+ },
+ "gp_d_detective": {
+  "vi": "Đóng vai thám tử, tìm manh mối trong sử liệu.",
+  "en": "Be a detective and follow clues in the sources."
+ },
+ "gp_d_role_story": {
+  "vi": "Nhập vai và sống một ngày xưa.",
+  "en": "Step into a day long ago."
+ },
+ "gp_d_era_runner": {
+  "vi": "Chạy qua các thời đại.",
+  "en": "Run through the eras."
+ },
+ "gp_d_journey": {
+  "vi": "Đi dọc con đường nối các câu chuyện.",
+  "en": "Walk the road that links the stories."
+ },
+ "gp_d_gallery": {
+  "vi": "Ngắm các bức tranh trong game.",
+  "en": "Browse the pictures in the game."
+ },
+ "gp_d_people": {
+  "vi": "Đọc về các nhân vật lịch sử.",
+  "en": "Read about historical figures."
+ },
+ "gp_d_yearline": {
+  "vi": "Kéo thanh năm để đi qua thời gian.",
+  "en": "Slide through the years."
+ },
+ "gp_d_today": {
+  "vi": "Hôm nay trong lịch sử có gì?",
+  "en": "What happened on this day in history?"
+ },
+ "gp_d_compare": {
+  "vi": "Đặt hai sự kiện cạnh nhau để so sánh.",
+  "en": "Put two events side by side."
+ },
+ "gp_d_heritage": {
+  "vi": "Khám phá các di tích trên bản đồ.",
+  "en": "Explore historical sites on a map."
+ },
+ "gp_d_relations": {
+  "vi": "Xem các nhân vật liên quan với nhau thế nào.",
+  "en": "See how historical figures connect."
+ },
+ "gp_d_campaign_maps": {
+  "vi": "Xem từng bước của các chiến dịch trên bản đồ.",
+  "en": "Step through famous campaigns on a map."
+ },
+ "gp_d_letters": {
+  "vi": "Đọc thư hư cấu của người sống thời xưa.",
+  "en": "Read made-up letters from people of the past."
+ },
+ "gp_d_mapquiz": {
+  "vi": "Đặt địa danh lên bản đồ.",
+  "en": "Place names on the map."
+ },
+ "gp_d_village": {
+  "vi": "Xây dựng một ngôi làng Việt.",
+  "en": "Build your own Vietnamese village."
+ },
+ "gp_d_river": {
+  "vi": "Chèo thuyền tránh đá và chọn đáp án đúng.",
+  "en": "Steer a boat past rocks and pick the right answers."
+ },
+ "gp_d_endless": {
+  "vi": "Giữ thành càng lâu càng tốt.",
+  "en": "Hold the fort as long as you can."
+ },
+ "gp_d_timeline": {
+  "vi": "Chọn một câu chuyện lịch sử và chơi.",
+  "en": "Pick a history story and play."
+ },
+ "gp_title": {
+  "vi": "Chơi gì hôm nay?",
+  "en": "What to play today?"
+ },
+ "gp_btn": {
+  "vi": "Chơi gì hôm nay?",
+  "en": "What to play today?"
+ },
+ "gp_desc": {
+  "vi": "Trả lời 3 câu, nhận 3 gợi ý hợp với em.",
+  "en": "Answer 3 quick questions, get 3 picks for you."
+ },
+ "gp_q_time": {
+  "vi": "Em có bao lâu?",
+  "en": "How much time do you have?"
+ },
+ "gp_q_mood": {
+  "vi": "Em muốn chơi kiểu nào?",
+  "en": "What mood are you in?"
+ },
+ "gp_q_who": {
+  "vi": "Em chơi với ai?",
+  "en": "Who is playing?"
+ },
+ "gp_t2": {
+  "vi": "2 phút – chơi nhanh",
+  "en": "2 min – quick"
+ },
+ "gp_t5": {
+  "vi": "5 phút – vừa đủ",
+  "en": "5 min – a bit"
+ },
+ "gp_t15": {
+  "vi": "15 phút – thoải mái",
+  "en": "15 min – plenty"
+ },
+ "gp_m_calm": {
+  "vi": "Nhẹ nhàng, thư giãn",
+  "en": "Calm and relaxed"
+ },
+ "gp_m_action": {
+  "vi": "Sôi động, nhanh tay",
+  "en": "Fast and exciting"
+ },
+ "gp_m_think": {
+  "vi": "Động não, suy nghĩ",
+  "en": "Think it through"
+ },
+ "gp_m_creative": {
+  "vi": "Sáng tạo, tự tay làm",
+  "en": "Make something"
+ },
+ "gp_w_solo": {
+  "vi": "Một mình",
+  "en": "Just me"
+ },
+ "gp_w_family": {
+  "vi": "Với bạn hoặc gia đình",
+  "en": "With friends or family"
+ },
+ "gp_skip": {
+  "vi": "Gợi ý luôn",
+  "en": "Just suggest"
+ },
+ "gp_random": {
+  "vi": "Ngẫu nhiên",
+  "en": "Surprise me"
+ },
+ "gp_more": {
+  "vi": "Gợi ý khác",
+  "en": "Other picks"
+ },
+ "gp_play": {
+  "vi": "Chơi",
+  "en": "Play"
+ },
+ "gp_again": {
+  "vi": "Hỏi lại",
+  "en": "Start over"
+ },
+ "gp_result": {
+  "vi": "Gợi ý cho em hôm nay",
+  "en": "Picks for you today"
+ },
+ "gp_step": {
+  "vi": "Câu %d / 3",
+  "en": "Question %d of 3"
+ },
+ "gp_min": {
+  "vi": "%d phút",
+  "en": "%d min"
+ },
+ "gp_type_game": {
+  "vi": "Trò chơi",
+  "en": "Game"
+ },
+ "gp_type_learn": {
+  "vi": "Học",
+  "en": "Learn"
+ },
+ "gp_type_story": {
+  "vi": "Truyện",
+  "en": "Story"
+ },
+ "gp_players_family": {
+  "vi": "Chơi cùng nhau",
+  "en": "Play together"
+ },
+ "gp_note": {
+  "vi": "Gợi ý chỉ là ước chừng. Em chọn trò nào cũng được.",
+  "en": "These are only guesses. Pick whatever you like."
+ }
+}

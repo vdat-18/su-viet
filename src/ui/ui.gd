@@ -336,7 +336,7 @@ static func mark(kind: String, size: float = 28.0) -> Control:
 	return ACCESS.mark(kind, size)
 
 
-static func button(text: String, cb: Callable, min_size: Vector2 = Vector2(0, 52)) -> Button:
+static func button(text: String, cb: Callable, min_size: Vector2 = Vector2(0, 56)) -> Button:
 	var b := Button.new()
 	b.text = text
 	var big := fs(BASE_FONT)
@@ -350,6 +350,8 @@ static func button(text: String, cb: Callable, min_size: Vector2 = Vector2(0, 52
 		b.add_theme_font_size_override("font_size", big)
 		for k: String in _big_btn:
 			b.add_theme_stylebox_override(k, _big_btn[k])
+	if min_size.y >= 44.0 and min_size.y < 56.0:
+		min_size.y = 56.0  # touch targets: at least 56 px tall
 	b.custom_minimum_size = min_size
 	_animate(b)
 	attach_hint(b)

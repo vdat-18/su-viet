@@ -1,6 +1,6 @@
 {
  "cp_title": {"vi": "Chiến đấu hai người", "en": "Two-player battle"},
- "cp_chip": {"vi": "Hai người: %s (P)", "en": "Two players: %s (P)"},
+ "cp_chip": {"vi": "Hai người: %s (P)", "en": "2 players: %s (P)"},
  "cp_on": {"vi": "Bật", "en": "On"},
  "cp_off": {"vi": "Tắt", "en": "Off"},
  "cp_set_label": {"vi": "Chiến đấu hai người (chung một máy)", "en": "Two-player battle (one computer)"},

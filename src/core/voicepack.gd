@@ -12,6 +12,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if not OS.has_feature("web") or ResourceLoader.exists(SAMPLE):
 		return
+	if load("res://src/core/data_saver.gd").should_skip_voice_download():  # data-saver mode: skip the 39 MB voice pack
+		return
 	var http := HTTPRequest.new()
 	http.download_file = TARGET
 	http.accept_gzip = false  # the browser has already unpacked the response; a second pass fails

@@ -1,0 +1,126 @@
+{
+ "ds_title": {
+  "vi": "Máy yếu & tiết kiệm dữ liệu",
+  "en": "Slow phone & data saver"
+ },
+ "ds_btn": {
+  "vi": "Tiết kiệm dữ liệu",
+  "en": "Data saver"
+ },
+ "ds_desc": {
+  "vi": "Dành cho máy yếu hoặc mạng chậm: bớt hiệu ứng, không tải giọng đọc.",
+  "en": "For slow phones or networks: lighter effects, no narration download."
+ },
+ "ds_status": {
+  "vi": "Đang dùng: %s",
+  "en": "Now: %s"
+ },
+ "ds_m_auto": {
+  "vi": "Tự động",
+  "en": "Automatic"
+ },
+ "ds_m_on": {
+  "vi": "Bật",
+  "en": "On"
+ },
+ "ds_m_off": {
+  "vi": "Tắt",
+  "en": "Off"
+ },
+ "ds_mode_head": {
+  "vi": "Chế độ tiết kiệm",
+  "en": "Saver mode"
+ },
+ "ds_auto_desc": {
+  "vi": "Tự động: game tự bật tiết kiệm khi mạng chậm hoặc máy yếu.",
+  "en": "Automatic: the game saves data by itself on a slow network or a weak phone."
+ },
+ "ds_on_desc": {
+  "vi": "Bật: luôn tiết kiệm, không tự tải giọng đọc.",
+  "en": "On: always saving; narration is not downloaded."
+ },
+ "ds_off_desc": {
+  "vi": "Tắt: chơi đầy đủ, giọng đọc tải nếu em muốn.",
+  "en": "Off: full game; narration downloads if you want it."
+ },
+ "ds_voice_head": {
+  "vi": "Giọng đọc",
+  "en": "Narration"
+ },
+ "ds_voice_on": {
+  "vi": "Tải giọng đọc: Có (%d MB)",
+  "en": "Download narration: Yes (%d MB)"
+ },
+ "ds_voice_off": {
+  "vi": "Tải giọng đọc: Không (tiết kiệm %d MB)",
+  "en": "Download narration: No (saves %d MB)"
+ },
+ "ds_voice_here": {
+  "vi": "Giọng đọc đã có trong máy này.",
+  "en": "Narration is already on this device."
+ },
+ "ds_voice_left": {
+  "vi": "Còn khoảng %d MB sẽ tải.",
+  "en": "About %d MB still to download."
+ },
+ "ds_voice_none": {
+  "vi": "Không còn gì để tải.",
+  "en": "Nothing left to download."
+ },
+ "ds_voice_note": {
+  "vi": "Đang ở chế độ Bật nên giọng đọc sẽ không tự tải.",
+  "en": "Saver is On, so narration will not download by itself."
+ },
+ "ds_fx_head": {
+  "vi": "Chế độ nhẹ",
+  "en": "Light mode"
+ },
+ "ds_fx_on": {
+  "vi": "Chế độ nhẹ: Bật",
+  "en": "Light mode: On"
+ },
+ "ds_fx_off": {
+  "vi": "Chế độ nhẹ: Tắt",
+  "en": "Light mode: Off"
+ },
+ "ds_fx_desc": {
+  "vi": "Ít hiệu ứng hơn, máy yếu chạy mượt hơn.",
+  "en": "Fewer effects, so slow phones run smoother."
+ },
+ "ds_check_head": {
+  "vi": "Máy và mạng của em",
+  "en": "Your phone and network"
+ },
+ "ds_net_saver": {
+  "vi": "Trình duyệt đang bật Tiết kiệm dữ liệu.",
+  "en": "Your browser has Data Saver on."
+ },
+ "ds_net_slow": {
+  "vi": "Mạng chậm.",
+  "en": "Slow network."
+ },
+ "ds_dev_weak": {
+  "vi": "Máy cấu hình thấp.",
+  "en": "Low-spec device."
+ },
+ "ds_all_good": {
+  "vi": "Mạng và máy ổn. Không cần tiết kiệm.",
+  "en": "Network and phone look fine. No need to save."
+ },
+ "ds_tip_auto": {
+  "vi": "Gợi ý: chọn Tự động để game tự tiết kiệm.",
+  "en": "Tip: choose Automatic so the game saves by itself."
+ },
+ "ds_tip_lowfx": {
+  "vi": "Gợi ý: bật Chế độ nhẹ để game mượt hơn.",
+  "en": "Tip: turn on Light mode for smoother play."
+ },
+ "ds_size_note": {
+  "vi": "Lần đầu mở game cần khoảng %d MB.",
+  "en": "The first visit downloads about %d MB."
+ },
+ "ds_web_note": {
+  "vi": "Mạng và máy chỉ đo được khi chơi trên trình duyệt.",
+  "en": "Network and phone checks only work in a browser."
+ }
+}

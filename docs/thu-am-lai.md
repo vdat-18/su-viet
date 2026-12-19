@@ -42,3 +42,9 @@ Phát hiện khi soát cốt truyện. Chữ trong game **chưa đổi** để k
 - Gói bánh chưng: truyền thuyết Lang Liêu, vuông/tròn là quan niệm, bánh tét.
 - Thám tử sử: 6 vụ viết tay + đáp án sai tự đặt; vài thẻ nhãn legend nội dung khá thật.
 - Nhập vai: 4 truyện hư cấu, chi tiết đời thường cần soát; kết thúc e2 của port.
+
+## Vòng 14 (bản nháp AI cần duyệt)
+- game_catalog.json: nhãn mood/tuổi/phút là ước đoán.
+- word_guess.json: 35 từ + gợi ý (Văn Lang, Hùng, Gióng, Phù Nam, Chăm Pa soát kỹ).
+- privacy_page: các câu về dữ liệu/GitHub Pages cần người phụ trách đọc.
+- bedtime: gom tuyển tập (ep04b, ep04c chưa thuộc tuyển tập nào).

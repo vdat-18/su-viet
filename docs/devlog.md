@@ -57,3 +57,4 @@
 - Thêm 5 màn nhẹ: Tên nước và kinh đô, Tên đường quê em, Tiếng xưa (nhạc cụ), Đổi năm Can Chi, Em giống nhân vật nào (trong Khám phá).
 - 5 trò chơi mới: Canh nước Bạch Đằng, Hành quân, Nỏ thần Cổ Loa, Giữ thành, Bày binh (Khám phá > Xem thêm > Chơi).
 - 4 trò mới: Chạy qua các thời đại, Gói bánh chưng, Thám tử sử, Nhập vai một ngày xưa (Khám phá > Xem thêm > Chơi).
+- Vòng 14: Chơi gì hôm nay?, Đoán chữ Sử Việt, Thẻ khoe thành tích, Chuyện trước giờ ngủ, Tiết kiệm dữ liệu, trang riêng tư; nút cao tối thiểu 56 px.

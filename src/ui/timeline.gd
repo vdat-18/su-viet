@@ -145,14 +145,14 @@ func _select(ep: Dictionary) -> void:
 	hb.add_theme_constant_override("separation", 20)
 	_detail_box.add_child(hb)
 	var pic := UI.tex_rect(str(ep.get("art", {}).get("card", "title")))
-	pic.custom_minimum_size = Vector2(250, 140)
+	pic.custom_minimum_size = Vector2(200, 112)
 	hb.add_child(pic)
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 10)
 	hb.add_child(vb)
 	vb.add_child(UI.label("%s - %s" % [Loc.pick(ep.get("year", "")), Loc.pick(ep.get("title", ""))], 26, UI.RED))
-	vb.add_child(UI.rich(Loc.both(ep.get("blurb", "")), 20))
+	vb.add_child(UI.rich(Loc.both(ep.get("blurb", "")), 18))
 	if str(ep.get("status", "draft")) == "draft":
 		vb.add_child(UI.label(Loc.t("draft_notice"), 15, Color(UI.INK, 0.6)))
 	var btns := HBoxContainer.new()
