@@ -98,6 +98,7 @@ const SCENES := {
 	"bedtime": "res://src/ui/bedtime.gd",
 	"access_panel": "res://src/ui/access_panel.gd",
 	"citadel_walk": "res://src/ui/citadel_walk.gd",
+	"brush_write": "res://src/ui/brush_write.gd",
 	"game_picker": "res://src/ui/game_picker.gd",
 	"word_guess": "res://src/ui/word_guess.gd",
 	"share_card": "res://src/ui/share_card.gd",

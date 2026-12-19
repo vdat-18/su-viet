@@ -59,3 +59,4 @@
 - 4 trò mới: Chạy qua các thời đại, Gói bánh chưng, Thám tử sử, Nhập vai một ngày xưa (Khám phá > Xem thêm > Chơi).
 - Vòng 14: Chơi gì hôm nay?, Đoán chữ Sử Việt, Thẻ khoe thành tích, Chuyện trước giờ ngủ, Tiết kiệm dữ liệu, trang riêng tư; nút cao tối thiểu 56 px.
 - Vòng 14b: Dạo Hoàng thành; tools/layout_audit.gd (kiểm bố cục trong SubViewport).
+- Tập viết chữ xưa (10 chữ Hán đơn giản, xem nét / tập viết / đoán chữ).
