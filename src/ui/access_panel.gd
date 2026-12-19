@@ -114,12 +114,16 @@ func _preview() -> Control:
 	var r1 := HBoxContainer.new()
 	r1.add_theme_constant_override("separation", 10)
 	r1.add_child(Access.mark("ok", 32.0))
-	r1.add_child(UI.label(Loc.t("ac_pv_ok"), 22, ink, HORIZONTAL_ALIGNMENT_LEFT, true))
+	var l1 := UI.label(Loc.t("ac_pv_ok"), 22, ink, HORIZONTAL_ALIGNMENT_LEFT, true)
+	l1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	r1.add_child(l1)
 	vb.add_child(r1)
 	var r2 := HBoxContainer.new()
 	r2.add_theme_constant_override("separation", 10)
 	r2.add_child(Access.mark("bad", 32.0))
-	r2.add_child(UI.label(Loc.t("ac_pv_bad"), 22, ink, HORIZONTAL_ALIGNMENT_LEFT, true))
+	var l2 := UI.label(Loc.t("ac_pv_bad"), 22, ink, HORIZONTAL_ALIGNMENT_LEFT, true)
+	l2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	r2.add_child(l2)
 	vb.add_child(r2)
 	var br := HFlowContainer.new()
 	br.add_theme_constant_override("h_separation", 14)

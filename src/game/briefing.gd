@@ -169,7 +169,7 @@ func _build() -> void:
 	var root := VBoxContainer.new()
 	root.add_theme_constant_override("separation", 8)
 	var pan := UI.panel(root)
-	pan.custom_minimum_size = Vector2(1200, 0)
+	pan.custom_minimum_size = Vector2(1120, 0)
 	add_child(pan)
 	pan.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	pan.grow_horizontal = Control.GROW_DIRECTION_BOTH

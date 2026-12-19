@@ -1,0 +1,186 @@
+{
+ "cwk_title": {
+  "vi": "Dạo Hoàng thành",
+  "en": "Citadel Walk"
+ },
+ "cwk_btn": {
+  "vi": "Dạo Hoàng thành",
+  "en": "Citadel Walk"
+ },
+ "cwk_desc": {
+  "vi": "Đi dạo Hoàng thành Thăng Long, giúp 6 người dân và thu 6 mảnh sử.",
+  "en": "Stroll the Thang Long citadel, help 6 villagers and collect 6 history pieces."
+ },
+ "cwk_intro": {
+  "vi": "Chạm vào bản đồ để đi (hoặc dùng phím mũi tên, WASD, vuốt). Chạm vào người dân để nói chuyện. Mỗi người giao một việc nhỏ: tìm đồ vật hoặc trả lời một câu hỏi.",
+  "en": "Tap the map to walk (or use the arrow keys, WASD or swipe). Tap a villager to talk. Each one has a small task: find an object or answer a question."
+ },
+ "cwk_intro2": {
+  "vi": "Làm xong cả 6 việc, em sẽ có đủ 6 mảnh sử để mở Hồ sơ Thăng Long. Không có kẻ địch, em cứ đi thong thả.",
+  "en": "Finish all 6 tasks to collect 6 history pieces for the Thang Long file. There are no enemies, so take your time."
+ },
+ "cwk_mode": {
+  "vi": "Chế độ chơi",
+  "en": "Game mode"
+ },
+ "cwk_mode_easy": {
+  "vi": "Dễ: có dấu ! trên người dân và đường chấm gợi ý",
+  "en": "Easy: a ! over villagers and a dotted route hint"
+ },
+ "cwk_mode_normal": {
+  "vi": "Thường",
+  "en": "Normal"
+ },
+ "cwk_best_line": {
+  "vi": "Kỷ lục: %d sao, %d bước",
+  "en": "Best: %d stars, %d steps"
+ },
+ "cwk_progress": {
+  "vi": "Đã có %d/%d mảnh sử",
+  "en": "History pieces: %d/%d"
+ },
+ "cwk_continue": {
+  "vi": "Tiếp tục chuyến dạo",
+  "en": "Continue the walk"
+ },
+ "cwk_restart": {
+  "vi": "Làm lại từ đầu",
+  "en": "Start over"
+ },
+ "cwk_start": {
+  "vi": "Bắt đầu dạo",
+  "en": "Start walking"
+ },
+ "cwk_note_fiction": {
+  "vi": "Sáu người dân (lính gác, thợ gốm, quan văn, học trò, bà bán hàng, nhà sư) là nhân vật hư cấu của trò chơi.",
+  "en": "The six villagers (guard, potter, scholar, student, seller, monk) are fictional characters made for this game."
+ },
+ "cwk_note_map": {
+  "vi": "Bản đồ chỉ là minh họa gần đúng, không phải sơ đồ khảo cổ. Hoàng thành Thăng Long là Di sản thế giới UNESCO năm 2010.",
+  "en": "The map is only a rough illustration, not an archaeological plan. The Thang Long Imperial Citadel became a UNESCO World Heritage Site in 2010."
+ },
+ "cwk_draft": {
+  "vi": "Bản nháp AI, cần thầy cô duyệt.",
+  "en": "AI draft, needs a teacher's review."
+ },
+ "cwk_file": {
+  "vi": "Hồ sơ Thăng Long",
+  "en": "Thang Long file"
+ },
+ "cwk_hint": {
+  "vi": "Gợi ý",
+  "en": "Hint"
+ },
+ "cwk_exit": {
+  "vi": "Về màn đầu",
+  "en": "Back to start"
+ },
+ "cwk_say_start": {
+  "vi": "Chạm vào người dân để nói chuyện.",
+  "en": "Tap a villager to talk."
+ },
+ "cwk_hud": {
+  "vi": "Mảnh sử %d/%d · %d bước",
+  "en": "Pieces %d/%d · %d steps"
+ },
+ "cwk_hint_npc": {
+  "vi": "Hãy đến gặp: %s",
+  "en": "Go and meet: %s"
+ },
+ "cwk_hint_item": {
+  "vi": "Hãy tìm: %s",
+  "en": "Look for: %s"
+ },
+ "cwk_cant": {
+  "vi": "Không đi được tới đó.",
+  "en": "You can't walk there."
+ },
+ "cwk_picked": {
+  "vi": "Em nhặt được: %s",
+  "en": "You found: %s"
+ },
+ "cwk_fiction_tag": {
+  "vi": "(nhân vật hư cấu)",
+  "en": "(fictional)"
+ },
+ "cwk_ok": {
+  "vi": "Đã hiểu",
+  "en": "OK"
+ },
+ "cwk_look_for": {
+  "vi": "Cần tìm: %s",
+  "en": "To find: %s"
+ },
+ "cwk_still_need": {
+  "vi": "Còn thiếu: %s",
+  "en": "Still missing: %s"
+ },
+ "cwk_already": {
+  "vi": "Em đã giúp mình xong rồi, cảm ơn nhé!",
+  "en": "You already helped me, thank you!"
+ },
+ "cwk_leave": {
+  "vi": "Để sau",
+  "en": "Later"
+ },
+ "cwk_no_quiz": {
+  "vi": "Chưa có câu hỏi.",
+  "en": "No question yet."
+ },
+ "cwk_try_again": {
+  "vi": "Chưa đúng, em thử lại nhé!",
+  "en": "Not quite, try again!"
+ },
+ "cwk_new_piece": {
+  "vi": "Mảnh sử mới!",
+  "en": "New history piece!"
+ },
+ "cwk_kind_true": {
+  "vi": "Sử thật",
+  "en": "History"
+ },
+ "cwk_kind_legend": {
+  "vi": "Truyền thuyết",
+  "en": "Legend"
+ },
+ "cwk_file_title": {
+  "vi": "Hồ sơ Thăng Long",
+  "en": "Thang Long file"
+ },
+ "cwk_locked": {
+  "vi": "??? Hãy giúp: %s",
+  "en": "??? Help the: %s"
+ },
+ "cwk_back_map": {
+  "vi": "Về bản đồ",
+  "en": "Back to the map"
+ },
+ "cwk_win": {
+  "vi": "Hồ sơ Thăng Long đã đủ 6 mảnh!",
+  "en": "The Thang Long file has all 6 pieces!"
+ },
+ "cwk_stats": {
+  "vi": "%d bước · trả lời sai %d lần",
+  "en": "%d steps · %d wrong answers"
+ },
+ "cwk_learned": {
+  "vi": "Em vừa học",
+  "en": "You just learned"
+ },
+ "cwk_again": {
+  "vi": "Dạo lại",
+  "en": "Walk again"
+ },
+ "cwk_lm_hall": {
+  "vi": "Điện",
+  "en": "Hall"
+ },
+ "cwk_lm_gate": {
+  "vi": "Đoan Môn",
+  "en": "Doan Mon gate"
+ },
+ "cwk_lm_market": {
+  "vi": "Chợ",
+  "en": "Market"
+ }
+}

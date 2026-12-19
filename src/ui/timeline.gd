@@ -47,7 +47,7 @@ func _ready() -> void:
 	bar.add_child(mp)
 	# timeline scroller
 	var sc := ScrollContainer.new()
-	sc.custom_minimum_size = Vector2(0, 262)
+	sc.custom_minimum_size = Vector2(0, 236)
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	content.add_child(sc)
 	var row := HBoxContainer.new()

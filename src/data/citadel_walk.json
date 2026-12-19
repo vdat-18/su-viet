@@ -1,0 +1,62 @@
+{
+ "_note": "AI draft, check: true. Map is an approximate illustration, not an archaeological plan. The six villagers are fictional. Quiz questions are taken from the episode data (ids below); pieces match heritage.json, glossary.json and episodes ep14-ep17.",
+ "check": true,
+ "map": [
+  "###DDDDDDDD###",
+  "#gg.DDDDDD.gg#",
+  "#g~........~g#",
+  "#gg.b....b.gg#",
+  "#.TT......TT.#",
+  "#............#",
+  "#mm.DD..DD.mm#",
+  "#mm........mm#",
+  "######GG######"
+ ],
+ "start": [6, 7],
+ "par": 100,
+ "npcs": [
+  {"id": "guard", "x": 5, "y": 7, "color": "8e1f17", "type": "quiz", "quiz": "q14_03",
+   "role": {"vi": "Lính gác", "en": "Gate guard"},
+   "hello": {"vi": "Chào em! Ta gác Đoan Môn. Trả lời được câu hỏi của ta, ta sẽ cho em một mảnh sử.", "en": "Hello! I guard the Doan Mon gate. Answer my question and I will give you a history piece."},
+   "thanks": {"vi": "Đúng rồi! Em giỏi lắm.", "en": "Correct! Well done."},
+   "piece": {"kind": "true", "vi": "Năm 1010, vua Lý Thái Tổ dời đô từ Hoa Lư ra Đại La và đổi tên thành Thăng Long.", "en": "In 1010 King Ly Thai To moved the capital from Hoa Lu to Dai La and renamed it Thang Long."}},
+  {"id": "monk", "x": 11, "y": 1, "color": "c9792b", "type": "quiz", "quiz": "q14_05",
+   "role": {"vi": "Nhà sư", "en": "Monk"},
+   "hello": {"vi": "A di đà Phật. Nơi đây có một chuyện xưa về rồng. Em thử trả lời nhé.", "en": "Greetings. There is an old tale of a dragon here. Try answering my question."},
+   "thanks": {"vi": "Em nhớ đúng rồi.", "en": "You remembered well."},
+   "piece": {"kind": "legend", "vi": "Chuyện rồng vàng bay lên là truyền thuyết. Tên Thăng Long nghĩa là rồng bay lên.", "en": "The tale of the golden dragon rising is a legend. The name Thang Long means rising dragon."}},
+  {"id": "student", "x": 1, "y": 4, "color": "2a5b91", "type": "combine", "items": ["brush", "ink"],
+   "role": {"vi": "Học trò", "en": "Student"},
+   "hello": {"vi": "Ôi, mình làm rơi bút và nghiên mực rồi! Em tìm giúp mình cả hai nhé. Bút ở vườn phía bắc, nghiên mực ở khu chợ.", "en": "Oh, I dropped my brush and inkstone! Please find both. The brush is in the north garden, the inkstone near the market."},
+   "need": {"vi": "Em tìm được cả bút và nghiên mực chưa?", "en": "Have you found both the brush and the inkstone?"},
+   "thanks": {"vi": "Cảm ơn em! Giờ mình học bài được rồi.", "en": "Thank you! Now I can study."},
+   "piece": {"kind": "true", "vi": "Văn Miếu được xây năm 1070 đời vua Lý Thánh Tông để thờ Khổng Tử.", "en": "The Temple of Literature was built in 1070 under King Ly Thanh Tong to honour Confucius."}},
+  {"id": "scholar", "x": 7, "y": 3, "color": "5b3a8c", "type": "fetch", "items": ["scroll"],
+   "role": {"vi": "Quan văn", "en": "Court scholar"},
+   "hello": {"vi": "Ta làm mất một cuộn văn thư gần bên điện. Em tìm giúp ta nhé.", "en": "I lost a document scroll beside the hall. Could you find it for me?"},
+   "need": {"vi": "Cuộn văn thư chưa thấy à? Em thử tìm gần bên điện.", "en": "No scroll yet? Try looking beside the hall."},
+   "thanks": {"vi": "Đây rồi, cảm ơn em!", "en": "There it is, thank you!"},
+   "piece": {"kind": "true", "vi": "Năm 1076, trường Quốc Tử Giám được lập ở Văn Miếu, là trường đại học đầu tiên của nước ta.", "en": "In 1076 the National University (Quoc Tu Giam) was founded at the Temple of Literature, our first university."}},
+  {"id": "potter", "x": 11, "y": 6, "color": "a0522d", "type": "fetch", "items": ["clay"],
+   "role": {"vi": "Thợ gốm", "en": "Potter"},
+   "hello": {"vi": "Ta cần đất sét mịn để nặn gạch ngói. Có đất sét ở bờ ao phía đông bắc, em lấy giúp ta nhé.", "en": "I need fine clay to make bricks and tiles. There is clay by the north-east pond. Could you fetch it?"},
+   "need": {"vi": "Đất sét ở bờ ao phía đông bắc nhé.", "en": "The clay is by the north-east pond."},
+   "thanks": {"vi": "Đất tốt quá! Cảm ơn em.", "en": "Lovely clay! Thank you."},
+   "piece": {"kind": "true", "vi": "Khu di tích Hoàng thành Thăng Long được UNESCO công nhận là Di sản thế giới năm 2010.", "en": "The Thang Long Imperial Citadel was named a UNESCO World Heritage Site in 2010."}},
+  {"id": "seller", "x": 2, "y": 6, "color": "2f8f5b", "type": "quiz", "quiz": "q17_01",
+   "role": {"vi": "Bà bán hàng", "en": "Market seller"},
+   "hello": {"vi": "Mời em! Bà nghe kể về một trận thắng lớn trên sông Bạch Đằng. Em còn nhớ năm nào không?", "en": "Welcome! I heard of a great victory on the Bach Dang River. Do you remember the year?"},
+   "thanks": {"vi": "Đúng rồi, bà tặng em mảnh sử này.", "en": "Right, here is a history piece for you."},
+   "piece": {"kind": "true", "vi": "Năm 1288, quân nhà Trần thắng trận Bạch Đằng, quyết định cuộc kháng chiến lần thứ ba.", "en": "In 1288 the Tran army won the Bach Dang battle, deciding the third resistance."}}
+ ],
+ "items": [
+  {"id": "brush", "for": "student", "x": 1, "y": 2, "vi": "bút lông", "en": "brush"},
+  {"id": "ink", "for": "student", "x": 12, "y": 7, "vi": "nghiên mực", "en": "inkstone"},
+  {"id": "scroll", "for": "scholar", "x": 3, "y": 1, "vi": "cuộn văn thư", "en": "scroll"},
+  {"id": "clay", "for": "potter", "x": 12, "y": 2, "vi": "đất sét", "en": "clay"}
+ ],
+ "learned": [
+  {"vi": "Năm 1010 vua Lý Thái Tổ dời đô ra Thăng Long; Văn Miếu xây năm 1070, Quốc Tử Giám lập năm 1076.", "en": "In 1010 King Ly Thai To moved the capital to Thang Long; the Temple of Literature was built in 1070 and the National University founded in 1076."},
+  {"vi": "Hoàng thành Thăng Long là Di sản thế giới UNESCO từ năm 2010. Bản đồ trong trò chơi chỉ là minh họa gần đúng.", "en": "The Thang Long Imperial Citadel has been a UNESCO World Heritage Site since 2010. The map in this game is only a rough illustration."}
+ ]
+}
