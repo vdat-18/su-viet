@@ -1,0 +1,60 @@
+{
+ "_note": "AI draft, check: true. Positions, speeds, points and hearts are game numbers, not history. Quiz questions are read from src/data/episodes/*.json (Data.quiz), only read. The facts match ep00/ep01, ep04, ep14/ep17, ep18, ep21 and ep24/ep26.",
+ "eras": [
+  {"id": "dongson", "name": {"vi": "Hồng Bàng – Đông Sơn", "en": "Hong Bang and Dong Son"},
+   "year": {"vi": "Thời Hùng Vương (truyền thuyết) – văn hóa Đông Sơn", "en": "The Hung Kings (legend) and the Dong Son culture"},
+   "eps": ["ep00_tiensu_dongson", "ep01_hongbang"],
+   "sky": "e9d9a6", "far": "b9a56a", "ground": "7a5a2c", "deco": "drum",
+   "low": {"vi": "Cọc tre", "en": "Bamboo stakes"}, "high": {"vi": "Cành cây", "en": "Branch"}, "item": {"vi": "Trống đồng nhỏ", "en": "Little bronze drum"},
+   "hint": {"vi": "Nhảy qua cọc tre, cúi dưới cành cây, nhặt trống đồng!", "en": "Jump bamboo stakes, duck under branches, grab bronze drums!"},
+   "facts": [
+    {"vi": "Trống đồng Đông Sơn là di vật bằng đồng do người Việt cổ làm ra, các nhà khảo cổ tìm thấy ở nhiều nơi. Chuyện các vua Hùng là truyền thuyết.", "en": "Dong Son bronze drums were made by the ancient Viet and archaeologists have found them in many places. The tales of the Hung Kings are legend."}
+   ]},
+  {"id": "haibatrung", "name": {"vi": "Bắc thuộc – Hai Bà Trưng", "en": "Chinese rule and the Trung Sisters"},
+   "year": {"vi": "Năm 40", "en": "The year 40"},
+   "eps": ["ep03_trieuda", "ep04_haibatrung"],
+   "sky": "cfe0d8", "far": "7f9a8a", "ground": "5d6b3a", "deco": "mount",
+   "low": {"vi": "Rào gỗ", "en": "Wooden fence"}, "high": {"vi": "Cờ phướn", "en": "Banner"}, "item": {"vi": "Cuộn sử", "en": "History scroll"},
+   "hint": {"vi": "Nhảy qua rào gỗ, cúi dưới cờ phướn, nhặt cuộn sử!", "en": "Jump wooden fences, duck under banners, grab scrolls!"},
+   "facts": [
+    {"vi": "Năm 40, Hai Bà Trưng nổi dậy chống ách đô hộ của nhà Hán. Trưng Trắc lên làm vua, gọi là Trưng Vương.", "en": "In the year 40 the Trung Sisters rose against Han rule. Trung Trac became ruler, called Trung Vuong."}
+   ]},
+  {"id": "lytran", "name": {"vi": "Lý – Trần", "en": "The Ly and Tran dynasties"},
+   "year": {"vi": "Từ năm 1010 đến thế kỷ 14", "en": "From 1010 to the 14th century"},
+   "eps": ["ep14_lythaito1010", "ep15_lythuongkiet1077", "ep17_bachdang1288"],
+   "sky": "f1e4c3", "far": "c9a86a", "ground": "6b4a2a", "deco": "pagoda",
+   "low": {"vi": "Bậc đá", "en": "Stone step"}, "high": {"vi": "Cành liễu", "en": "Willow branch"}, "item": {"vi": "Cuộn sử", "en": "History scroll"},
+   "hint": {"vi": "Nhảy qua bậc đá, cúi dưới cành liễu, nhặt cuộn sử!", "en": "Jump stone steps, duck under willow branches, grab scrolls!"},
+   "facts": [
+    {"vi": "Năm 1010, Lý Thái Tổ dời đô từ Hoa Lư ra Thăng Long. Năm 1288, quân nhà Trần thắng trận Bạch Đằng.", "en": "In 1010 Ly Thai To moved the capital from Hoa Lu to Thang Long. In 1288 the Tran army won the Battle of Bach Dang."}
+   ]},
+  {"id": "le", "name": {"vi": "Nhà Lê", "en": "The Le dynasty"},
+   "year": {"vi": "Thế kỷ 15", "en": "The 15th century"},
+   "eps": ["ep18_lamson1418", "ep19_lethanhtong"],
+   "sky": "d9e2c4", "far": "88a070", "ground": "5a4a2a", "deco": "stele",
+   "low": {"vi": "Bia đá", "en": "Stone tablet"}, "high": {"vi": "Cành tre", "en": "Bamboo branch"}, "item": {"vi": "Cuộn sử", "en": "History scroll"},
+   "hint": {"vi": "Nhảy qua bia đá, cúi dưới cành tre, nhặt cuộn sử!", "en": "Jump stone tablets, duck under bamboo, grab scrolls!"},
+   "facts": [
+    {"vi": "Khởi nghĩa Lam Sơn (1418–1427) do Lê Lợi lãnh đạo. Năm 1428 ông lên ngôi, mở đầu nhà Lê.", "en": "The Lam Son uprising (1418–1427) was led by Le Loi. In 1428 he took the throne and began the Le dynasty."}
+   ]},
+  {"id": "tayson", "name": {"vi": "Tây Sơn", "en": "The Tay Son"},
+   "year": {"vi": "Thế kỷ 18", "en": "The 18th century"},
+   "eps": ["ep20_taysonraygam", "ep21_quangtrung1789"],
+   "sky": "f0d9b0", "far": "b08a5a", "ground": "6a3f22", "deco": "hut",
+   "low": {"vi": "Hàng rào tre", "en": "Bamboo fence"}, "high": {"vi": "Cành cây", "en": "Branch"}, "item": {"vi": "Cuộn sử", "en": "History scroll"},
+   "hint": {"vi": "Nhảy qua hàng rào, cúi dưới cành cây, nhặt cuộn sử!", "en": "Jump fences, duck under branches, grab scrolls!"},
+   "facts": [
+    {"vi": "Năm 1789, Nguyễn Huệ (vua Quang Trung) đánh tan quân Thanh ở Ngọc Hồi – Đống Đa.", "en": "In 1789 Nguyen Hue (King Quang Trung) defeated the Qing army at Ngoc Hoi and Dong Da."}
+   ]},
+  {"id": "modern", "name": {"vi": "Cận – hiện đại", "en": "Modern times"},
+   "year": {"vi": "Thế kỷ 20", "en": "The 20th century"},
+   "eps": ["ep24_cachmang1945", "ep25_dienbienphu1954", "ep26_thongnhat1975"],
+   "sky": "cfe3ee", "far": "8fa3b4", "ground": "4a4a52", "deco": "city",
+   "low": {"vi": "Thùng gỗ", "en": "Wooden crate"}, "high": {"vi": "Dây điện", "en": "Wire"}, "item": {"vi": "Cuộn sử", "en": "History scroll"},
+   "hint": {"vi": "Nhảy qua thùng gỗ, cúi dưới dây điện, nhặt cuộn sử!", "en": "Jump crates, duck under wires, grab scrolls!"},
+   "facts": [
+    {"vi": "Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập ở Quảng trường Ba Đình, Hà Nội.", "en": "On 2 September 1945 President Ho Chi Minh read the Declaration of Independence at Ba Dinh Square in Hanoi."},
+    {"vi": "Ngày 30/4/1975, miền Nam được giải phóng; năm 1976 đất nước thống nhất.", "en": "On 30 April 1975 the South was liberated; in 1976 the country was reunified."}
+   ]}
+ ]
+}

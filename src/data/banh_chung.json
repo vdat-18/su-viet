@@ -1,0 +1,50 @@
+{
+ "_note": "AI draft, check: true. Lang Lieu and the banh chung / banh giay story is a LEGEND (low historical evidence), recorded in later books. The 'square = earth, round = sky' meaning is an old belief. Meter positions, ticks, fire and points are game numbers, not history. Boiling takes about 10 hours in real life; the game shortens it.",
+ "items": [
+  {"id": "nep", "ok": true, "name": {"vi": "Gạo nếp", "en": "Sticky rice"}},
+  {"id": "dau", "ok": true, "name": {"vi": "Đậu xanh", "en": "Mung beans"}},
+  {"id": "thit", "ok": true, "name": {"vi": "Thịt lợn", "en": "Pork"}},
+  {"id": "la", "ok": true, "name": {"vi": "Lá dong", "en": "Dong leaves"}},
+  {"id": "lat", "ok": true, "name": {"vi": "Lạt tre", "en": "Bamboo strips"}},
+  {"id": "gao_te", "ok": false, "name": {"vi": "Gạo tẻ", "en": "Plain rice"}},
+  {"id": "ot", "ok": false, "name": {"vi": "Ớt", "en": "Chili"}},
+  {"id": "keo", "ok": false, "name": {"vi": "Kẹo", "en": "Candy"}},
+  {"id": "ca_rot", "ok": false, "name": {"vi": "Cà rốt", "en": "Carrot"}},
+  {"id": "bisc", "ok": false, "name": {"vi": "Bánh quy", "en": "Biscuits"}},
+  {"id": "bao", "ok": false, "name": {"vi": "Giấy báo", "en": "Newspaper"}},
+  {"id": "khoai", "ok": false, "name": {"vi": "Khoai tây", "en": "Potato"}},
+  {"id": "sua", "ok": false, "name": {"vi": "Sữa chua", "en": "Yoghurt"}}
+ ],
+ "customers": [
+  {"id": "c1", "ask": "more", "who": {"vi": "Bà ngoại", "en": "Grandma"}, "line": {"vi": "Cho bà bánh nhiều thịt nhé!", "en": "Lots of pork for me, please!"}},
+  {"id": "c2", "ask": "less", "who": {"vi": "Cô hàng xóm", "en": "The neighbour"}, "line": {"vi": "Cô ăn nhạt, cho ít thịt thôi.", "en": "I like it plain, just a little pork."}},
+  {"id": "c3", "ask": "mid", "who": {"vi": "Bạn Minh", "en": "Minh, a classmate"}, "line": {"vi": "Cho mình bánh vừa ăn, thịt vừa phải.", "en": "A normal one for me, a medium amount of pork."}}
+ ],
+ "levels": [
+  {"id": "l1", "mode": "single", "mhw": 2, "mspeed": 1, "whw": 10, "D": 400, "decay": 4, "gusts": 0, "lo": 350, "hi": 750, "wrong": 4,
+   "name": {"vi": "Bánh đầu tiên của Lang Liêu", "en": "Lang Lieu's first cake"},
+   "facts": [
+    {"vi": "Theo truyền thuyết, một vị vua Hùng muốn chọn người nối ngôi và đặt đề: ai dâng được món lễ vật ý nghĩa nhất ngày đầu xuân. Hoàng tử Lang Liêu nghèo nhất đã làm bánh chưng, bánh giầy. Đây là truyền thuyết, chưa phải sử liệu đã được chứng minh.", "en": "In the legend, a Hung king wanted to choose his heir and set a challenge: bring the most meaningful offering at the start of spring. The poorest prince, Lang Lieu, made banh chung and banh giay. This is a legend, not proven history."},
+    {"vi": "Theo quan niệm xưa, bánh giầy tròn tượng trưng cho trời, bánh chưng vuông tượng trưng cho đất.", "en": "In an old belief, the round banh giay stands for the sky and the square banh chung stands for the earth."}
+   ]},
+  {"id": "l2", "mode": "single", "mhw": 1, "mspeed": 1, "whw": 8, "D": 500, "decay": 4, "gusts": 1, "lo": 350, "hi": 750, "wrong": 6,
+   "name": {"vi": "Nếp, đậu, thịt, lá dong", "en": "Rice, beans, pork and leaves"},
+   "facts": [
+    {"vi": "Theo truyền thuyết, Lang Liêu làm bánh bằng những thứ lấy từ đồng ruộng: gạo nếp, đậu xanh, thịt, bọc lá. Vua thấy bánh giản dị mà ý nghĩa nên chọn ông nối ngôi.", "en": "In the legend, Lang Lieu made his cake from things of the fields: sticky rice, mung beans and pork, wrapped in leaves. The king found it simple yet meaningful and chose him as heir."},
+    {"vi": "Bánh chưng vuông tượng trưng cho đất (theo quan niệm xưa); bánh được luộc rất lâu, thường khoảng mười giờ, nên cả nhà thường thức canh lửa.", "en": "The square banh chung stands for the earth (an old belief). It is boiled for a very long time, often about ten hours, so families take turns watching the fire."}
+   ]},
+  {"id": "l3", "mode": "single", "mhw": 2, "mspeed": 2, "whw": 6, "D": 600, "decay": 5, "gusts": 2, "lo": 400, "hi": 700, "wrong": 7,
+   "name": {"vi": "Bánh vuông vắn ngày Tết", "en": "A neat square cake for Tet"},
+   "facts": [
+    {"vi": "Gói và luộc bánh chưng là một phong tục dịp Tết của nhiều gia đình người Việt. Cả nhà quây quần bên bếp lửa, kể chuyện cho nhau nghe.", "en": "Wrapping and boiling banh chung is a Tet custom in many Vietnamese families. Everyone gathers around the fire and shares stories."},
+    {"vi": "Ở nhiều nơi miền Nam và miền Trung, người ta hay gói bánh tét hình trụ. Theo truyền thuyết Lang Liêu, bánh chưng vuông gắn với đất.", "en": "In many places in the south and centre, people often make the cylinder-shaped banh tet. In the Lang Lieu legend, the square banh chung is linked with the earth."}
+   ]},
+  {"id": "l4", "mode": "many", "mhw": 2, "mspeed": 1, "whw": 10, "D": 160, "decay": 4, "gusts": 0, "lo": 350, "hi": 750, "wrong": 0, "limit": 2400,
+   "orders": ["c1", "c2", "c3"],
+   "name": {"vi": "Nhiều bánh cho khách", "en": "Many cakes for guests"},
+   "facts": [
+    {"vi": "Dịp Tết, bánh chưng còn được dâng lên bàn thờ tổ tiên và biếu ông bà, họ hàng, hàng xóm. Câu chuyện Lang Liêu là truyền thuyết kể lại nguồn gốc món bánh này.", "en": "At Tet, banh chung is also placed on the ancestors' altar and shared with grandparents, relatives and neighbours. The Lang Lieu story is a legend about where the cake came from."},
+    {"vi": "Theo quan niệm xưa, bánh vuông là đất, bánh giầy tròn là trời; hai thứ cùng dâng thể hiện lòng biết ơn trời đất và tổ tiên.", "en": "In the old belief, the square cake is earth and the round banh giay is sky; offering both shows thanks to heaven, earth and ancestors."}
+   ]}
+ ]
+}

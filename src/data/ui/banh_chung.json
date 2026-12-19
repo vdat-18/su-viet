@@ -1,0 +1,362 @@
+{
+ "bchung_title": {
+  "vi": "Gói bánh chưng",
+  "en": "Wrap a Banh Chung"
+ },
+ "bchung_btn": {
+  "vi": "Gói bánh chưng",
+  "en": "Wrap a Banh Chung"
+ },
+ "bchung_desc": {
+  "vi": "Chọn nguyên liệu, gói, canh lửa luộc bánh như Lang Liêu trong truyền thuyết.",
+  "en": "Pick the ingredients, wrap, and watch the fire like Lang Lieu in the legend."
+ },
+ "bchung_empty": {
+  "vi": "Chưa có dữ liệu màn chơi.",
+  "en": "No level data yet."
+ },
+ "bchung_intro": {
+  "vi": "Cùng gói bánh chưng ngày Tết! Chọn đúng nguyên liệu, xếp lá dong, đổ từng lớp, buộc lạt, canh lửa luộc bánh rồi ép bánh cho vuông vắn.",
+  "en": "Let's wrap a banh chung for Tet! Pick the right ingredients, lay the leaves, pour each layer, tie it, watch the fire and press the cake square."
+ },
+ "bchung_legend_note": {
+  "vi": "Chuyện hoàng tử Lang Liêu là truyền thuyết, chưa phải sử liệu đã được chứng minh. Ngoài đời bánh được luộc khoảng mười giờ; trong game thời gian được rút ngắn.",
+  "en": "The story of Prince Lang Lieu is a legend, not proven history. In real life the cake boils for about ten hours; the game shortens the time."
+ },
+ "bchung_mode": {
+  "vi": "Chế độ chơi",
+  "en": "Game mode"
+ },
+ "bchung_mode_easy": {
+  "vi": "Dễ: ít đồ gây nhầm, thanh đo chậm và rộng, lửa dễ giữ",
+  "en": "Easy: fewer wrong things, slow wide meters, an easy fire"
+ },
+ "bchung_mode_normal": {
+  "vi": "Thường",
+  "en": "Normal"
+ },
+ "bchung_progress": {
+  "vi": "Đã qua %d/%d màn · %d sao",
+  "en": "Levels cleared %d/%d · %d stars"
+ },
+ "bchung_level_btn": {
+  "vi": "Màn %d: %s",
+  "en": "Level %d: %s"
+ },
+ "bchung_level_goal": {
+  "vi": "Gói một chiếc bánh trọn vẹn: 6 bước",
+  "en": "Make one whole cake: 6 steps"
+ },
+ "bchung_level_goal_many": {
+  "vi": "Phục vụ 3 người khách trong thời gian quy định",
+  "en": "Serve 3 customers before the time runs out"
+ },
+ "bchung_level_stars": {
+  "vi": "%d/3 sao · kỷ lục %d",
+  "en": "%d/3 stars · best %d"
+ },
+ "bchung_level_new": {
+  "vi": "chưa chơi",
+  "en": "not played"
+ },
+ "bchung_level_locked": {
+  "vi": "Màn %d: khóa (thắng màn trước để mở)",
+  "en": "Level %d: locked (win the previous one)"
+ },
+ "bchung_draft": {
+  "vi": "Bản nháp do AI soạn, cần giáo viên duyệt lại. Số giờ, thanh đo, lửa và điểm là con số của trò chơi, không phải số liệu lịch sử.",
+  "en": "A draft written by AI; a teacher needs to review it. Hours, meters, fire and points are game numbers, not historical figures."
+ },
+ "bchung_step": {
+  "vi": "Bước %d/%d: %s",
+  "en": "Step %d/%d: %s"
+ },
+ "bchung_customer": {
+  "vi": "Khách %d/%d · %s: “%s”",
+  "en": "Customer %d/%d · %s: \"%s\""
+ },
+ "bchung_st_pick": {
+  "vi": "Chọn đúng nguyên liệu",
+  "en": "Pick the right ingredients"
+ },
+ "bchung_st_leaf": {
+  "vi": "Xếp lá dong theo số",
+  "en": "Lay the dong leaves in number order"
+ },
+ "bchung_st_fill": {
+  "vi": "Đổ từng lớp vào khuôn",
+  "en": "Fill the mould layer by layer"
+ },
+ "bchung_st_wrap": {
+  "vi": "Gói và buộc lạt",
+  "en": "Fold and tie with bamboo strips"
+ },
+ "bchung_st_fire": {
+  "vi": "Nhóm lửa và canh nồi bánh",
+  "en": "Light the fire and mind the pot"
+ },
+ "bchung_st_press": {
+  "vi": "Vớt bánh và ép cho vuông",
+  "en": "Lift out and press the cake square"
+ },
+ "bchung_leaf_next": {
+  "vi": "Chạm lá số %d",
+  "en": "Tap leaf number %d"
+ },
+ "bchung_fill_choose": {
+  "vi": "Lớp %d/%d: chọn %s",
+  "en": "Layer %d/%d: choose %s"
+ },
+ "bchung_fill_stop": {
+  "vi": "Bấm “Đổ!” khi vạch đỏ vào vùng xanh (%s)",
+  "en": "Press Pour when the red line is in the green zone (%s)"
+ },
+ "bchung_layers": {
+  "vi": "Lớp %d/%d",
+  "en": "Layer %d/%d"
+ },
+ "bchung_ask_more": {
+  "vi": "khách muốn nhiều thịt",
+  "en": "the customer wants a lot of pork"
+ },
+ "bchung_ask_less": {
+  "vi": "khách muốn ít thịt",
+  "en": "the customer wants a little pork"
+ },
+ "bchung_ask_mid": {
+  "vi": "khách muốn thịt vừa",
+  "en": "the customer wants a medium amount"
+ },
+ "bchung_less": {
+  "vi": "ít",
+  "en": "little"
+ },
+ "bchung_more": {
+  "vi": "nhiều",
+  "en": "a lot"
+ },
+ "bchung_soft": {
+  "vi": "nhẹ",
+  "en": "soft"
+ },
+ "bchung_hard": {
+  "vi": "mạnh",
+  "en": "hard"
+ },
+ "bchung_loose": {
+  "vi": "lỏng",
+  "en": "loose"
+ },
+ "bchung_tight": {
+  "vi": "chặt",
+  "en": "tight"
+ },
+ "bchung_just_right": {
+  "vi": "Vừa",
+  "en": "Just right"
+ },
+ "bchung_pour": {
+  "vi": "Đổ!",
+  "en": "Pour!"
+ },
+ "bchung_tie": {
+  "vi": "Buộc lạt",
+  "en": "Tie it"
+ },
+ "bchung_press": {
+  "vi": "Ép bánh!",
+  "en": "Press!"
+ },
+ "bchung_wood": {
+  "vi": "Thêm củi",
+  "en": "Add wood"
+ },
+ "bchung_water": {
+  "vi": "Thêm nước",
+  "en": "Add water"
+ },
+ "bchung_pause": {
+  "vi": "Tạm dừng (P)",
+  "en": "Pause (P)"
+ },
+ "bchung_resume": {
+  "vi": "Tiếp tục (P)",
+  "en": "Resume (P)"
+ },
+ "bchung_restart": {
+  "vi": "Chơi lại (R)",
+  "en": "Play again (R)"
+ },
+ "bchung_exit": {
+  "vi": "Thoát",
+  "en": "Quit"
+ },
+ "bchung_paused": {
+  "vi": "TẠM DỪNG",
+  "en": "PAUSED"
+ },
+ "bchung_wrap_count": {
+  "vi": "Lạt thứ %d/%d: kéo vạch đỏ vào vùng xanh",
+  "en": "Strip %d/%d: drag the red line into the green zone"
+ },
+ "bchung_wrap_hint": {
+  "vi": "Kéo vạch rồi bấm Buộc lạt (phím ← → và Enter)",
+  "en": "Drag the line, then press Tie it (arrow keys and Enter work too)"
+ },
+ "bchung_press_hint": {
+  "vi": "Bấm Ép bánh khi vạch đỏ vào vùng xanh",
+  "en": "Press when the red line is in the green zone"
+ },
+ "bchung_squash": {
+  "vi": "Ép bánh cho vuông vắn",
+  "en": "Press the cake square"
+ },
+ "bchung_gauge_fire": {
+  "vi": "Lửa",
+  "en": "Fire"
+ },
+ "bchung_gauge_water": {
+  "vi": "Nước trong nồi",
+  "en": "Water in the pot"
+ },
+ "bchung_clock": {
+  "vi": "Giờ thứ %d/%d",
+  "en": "Hour %d of %d"
+ },
+ "bchung_time": {
+  "vi": "Còn %d giây",
+  "en": "%d seconds left"
+ },
+ "bchung_fs_unlit": {
+  "vi": "Chưa lên lửa: thêm củi!",
+  "en": "Fire not lit: add wood!"
+ },
+ "bchung_fs_low": {
+  "vi": "Lửa yếu: thêm củi!",
+  "en": "Fire is low: add wood!"
+ },
+ "bchung_fs_ok": {
+  "vi": "Lửa vừa, tốt lắm",
+  "en": "The fire is just right"
+ },
+ "bchung_fs_high": {
+  "vi": "Lửa quá to: đợi nó dịu bớt",
+  "en": "Fire too big: wait for it to calm down"
+ },
+ "bchung_fs_dry": {
+  "vi": "Nước cạn: thêm nước!",
+  "en": "Water is low: add water!"
+ },
+ "bchung_ev_lit": {
+  "vi": "Lửa đã lên!",
+  "en": "The fire is lit!"
+ },
+ "bchung_ev_gust": {
+  "vi": "Gió thổi, lửa yếu đi!",
+  "en": "A gust of wind weakens the fire!"
+ },
+ "bchung_ok_pick": {
+  "vi": "Đúng rồi!",
+  "en": "Yes!"
+ },
+ "bchung_ok_leaf": {
+  "vi": "Lá đã đặt!",
+  "en": "Leaf laid!"
+ },
+ "bchung_ok_tie": {
+  "vi": "Đã buộc chặt!",
+  "en": "Tied!"
+ },
+ "bchung_err_wrong": {
+  "vi": "Cái này không có trong bánh chưng.",
+  "en": "This does not go in a banh chung."
+ },
+ "bchung_err_dup": {
+  "vi": "Em đã lấy cái này rồi.",
+  "en": "You already took this."
+ },
+ "bchung_err_leaf": {
+  "vi": "Chưa đúng thứ tự, chạm lá số %d.",
+  "en": "Wrong order, tap leaf number %d."
+ },
+ "bchung_err_layer": {
+  "vi": "Lớp này cần %s.",
+  "en": "This layer needs %s."
+ },
+ "bchung_err_loose": {
+  "vi": "Lạt còn lỏng, kéo thêm!",
+  "en": "Too loose, pull more!"
+ },
+ "bchung_err_tight": {
+  "vi": "Lạt quá chặt, nới ra!",
+  "en": "Too tight, ease off!"
+ },
+ "bchung_err_paused": {
+  "vi": "Đang tạm dừng.",
+  "en": "The game is paused."
+ },
+ "bchung_q_2": {
+  "vi": "Rất đúng!",
+  "en": "Spot on!"
+ },
+ "bchung_q_1": {
+  "vi": "Gần đúng",
+  "en": "Close"
+ },
+ "bchung_q_0": {
+  "vi": "Hơi lệch rồi",
+  "en": "A bit off"
+ },
+ "bchung_win": {
+  "vi": "Bánh chín rồi, thơm quá!",
+  "en": "The cake is ready and smells great!"
+ },
+ "bchung_lose": {
+  "vi": "Chưa được, thử lại nhé!",
+  "en": "Not yet, try again!"
+ },
+ "bchung_lose_poor": {
+  "vi": "Bánh chưa đạt: lửa chưa đều hoặc gói chưa kỹ.",
+  "en": "The cake is not good enough: uneven fire or a loose wrap."
+ },
+ "bchung_lose_time": {
+  "vi": "Hết giờ, khách phải chờ lâu quá!",
+  "en": "Time is up, the customers waited too long!"
+ },
+ "bchung_tip": {
+  "vi": "Mẹo: giữ vạch lửa trong vùng xanh, thêm củi khi lửa yếu và thêm nước trước khi cạn.",
+  "en": "Tip: keep the fire line in the green zone, add wood when it is low and add water before it runs dry."
+ },
+ "bchung_score": {
+  "vi": "Điểm: %d",
+  "en": "Score: %d"
+ },
+ "bchung_best_line": {
+  "vi": "Kỷ lục: %d",
+  "en": "Best: %d"
+ },
+ "bchung_new_best": {
+  "vi": "Kỷ lục mới!",
+  "en": "New best!"
+ },
+ "bchung_square": {
+  "vi": "Độ vuông vức: %d%%",
+  "en": "Squareness: %d%%"
+ },
+ "bchung_served": {
+  "vi": "Đã phục vụ %d/%d khách",
+  "en": "Customers served: %d of %d"
+ },
+ "bchung_parts": {
+  "vi": "Nguyên liệu %d/%d · Lá %d/%d · Đổ lớp %d/%d · Buộc %d/%d · Lửa %d/%d · Ép %d/%d",
+  "en": "Ingredients %d/%d · Leaves %d/%d · Layers %d/%d · Tying %d/%d · Fire %d/%d · Press %d/%d"
+ },
+ "bchung_learned": {
+  "vi": "Em vừa học",
+  "en": "You just learned"
+ },
+ "bchung_next": {
+  "vi": "Màn tiếp theo",
+  "en": "Next level"
+ }
+}

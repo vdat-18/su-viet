@@ -1,0 +1,173 @@
+{
+ "check": true,
+ "note": "AI draft, needs a teacher's review. Clues are codex entries (labels true/legend/fiction come from the codex); the questions, choices, hints and learn-lines are written for this game.",
+ "levels": [
+  {"id": "d01", "kind": "gen", "tier": 0, "name": {"vi": "Vụ ngẫu nhiên: dễ", "en": "Random case: easy"}},
+  {"id": "d02", "kind": "hand", "case": "trongdong", "name": {"vi": "Chiếc trống đồng", "en": "The bronze drum"}},
+  {"id": "d03", "kind": "hand", "case": "doido", "name": {"vi": "Vì sao dời đô?", "en": "Why move the capital?"}},
+  {"id": "d04", "kind": "gen", "tier": 0, "name": {"vi": "Vụ ngẫu nhiên: dễ", "en": "Random case: easy"}},
+  {"id": "d05", "kind": "hand", "case": "hich", "name": {"vi": "Ai viết Hịch tướng sĩ?", "en": "Who wrote the Call to Arms?"}},
+  {"id": "d06", "kind": "hand", "case": "coloa", "name": {"vi": "Bí ẩn thành Cổ Loa", "en": "The secret of Co Loa"}},
+  {"id": "d07", "kind": "gen", "tier": 1, "name": {"vi": "Vụ ngẫu nhiên: vừa", "en": "Random case: medium"}},
+  {"id": "d08", "kind": "hand", "case": "bachdang938", "name": {"vi": "Chỉ huy trận Bạch Đằng 938", "en": "Who led Bach Dang, 938?"}},
+  {"id": "d09", "kind": "gen", "tier": 2, "name": {"vi": "Vụ ngẫu nhiên: khó", "en": "Random case: hard"}},
+  {"id": "d10", "kind": "hand", "case": "quangtrung", "name": {"vi": "Tết Kỷ Dậu 1789", "en": "The Lunar New Year of 1789"}}
+ ],
+ "cases": [
+  {
+   "id": "trongdong",
+   "q": {"vi": "Chiếc trống đồng Ngọc Lũ (tìm thấy ở Hà Nam năm 1893) thuộc nền văn hóa nào?", "en": "Which culture does the Ngoc Lu bronze drum (found in Ha Nam in 1893) belong to?"},
+   "choices": [
+    {"vi": "Văn hóa Đông Sơn", "en": "The Dong Son culture"},
+    {"vi": "Văn hóa Hòa Bình", "en": "The Hoa Binh culture"},
+    {"vi": "Văn hóa Sa Huỳnh", "en": "The Sa Huynh culture"},
+    {"vi": "Văn hóa Bắc Sơn", "en": "The Bac Son culture"}
+   ],
+   "answer": 0,
+   "key": "Đông Sơn",
+   "open": 3,
+   "hint": {"vi": "Trống đồng là hiện vật nổi tiếng của một nền văn hóa thời đồ đồng ở sông Hồng, sông Mã.", "en": "Bronze drums are the best-known objects of a Bronze Age culture on the Red and Ma rivers."},
+   "clues": [
+    {"ref": "c00_trong_dong", "slot": "where"},
+    {"ref": "c00_dong_son", "slot": "when"},
+    {"ref": "c00_lua_nuoc", "slot": "who"},
+    {"ref": "c00_sa_huynh", "slot": ""},
+    {"ref": "c00_legend_hung", "slot": ""},
+    {"ref": "c00_fiction", "slot": ""}
+   ],
+   "learn": [
+    {"vi": "Trống đồng là hiện vật nổi tiếng nhất của văn hóa Đông Sơn, nền văn hóa thời đồ đồng ở lưu vực sông Hồng, sông Mã, sông Cả.", "en": "The bronze drum is the best-known object of the Dong Son culture, a Bronze Age culture of the Red, Ma and Ca river basins."},
+    {"vi": "Khảo cổ dựa trên đồ vật thật tìm được; truyền thuyết chỉ là chuyện kể, nên không dùng làm bằng chứng.", "en": "Archaeology rests on real objects that were found; a legend is only a story, so it is not evidence."}
+   ]
+  },
+  {
+   "id": "doido",
+   "q": {"vi": "Vì sao Lý Công Uẩn dời đô từ Hoa Lư ra Đại La?", "en": "Why did Ly Cong Uan move the capital from Hoa Lu to Dai La?"},
+   "choices": [
+    {"vi": "Hoa Lư chật hẹp, nhiều núi đá; Đại La rộng, bằng phẳng, ở vị trí trung tâm", "en": "Hoa Lu was cramped and rocky; Dai La was wide, flat and central"},
+    {"vi": "Vì rồng vàng hiện lên và bảo vua dời đô", "en": "Because a golden dragon appeared and told the king to move"},
+    {"vi": "Vì quân Tống chiếm Hoa Lư", "en": "Because the Song army occupied Hoa Lu"},
+    {"vi": "Vì vua nhà Đinh để lại lệnh dời đô", "en": "Because a king of the Dinh dynasty had left an order to move"}
+   ],
+   "answer": 0,
+   "key": "chật hẹp",
+   "open": 3,
+   "hint": {"vi": "Hãy đọc chiếu của nhà vua: ông tự nêu lý do vì sao Hoa Lư không còn hợp.", "en": "Read the king's own edict: he gives his reasons why Hoa Lu was no longer suitable."},
+   "clues": [
+    {"ref": "c14_hoa_lu", "slot": "where"},
+    {"ref": "c14_chieu", "slot": ""},
+    {"ref": "c14_move_1010", "slot": "when"},
+    {"ref": "c14_ly_cong_uan", "slot": "who"},
+    {"ref": "c14_dragon", "slot": ""},
+    {"ref": "c14_fiction_ti", "slot": ""}
+   ],
+   "learn": [
+    {"vi": "Năm 1010 vua Lý Thái Tổ dời đô từ Hoa Lư ra Đại La vì Hoa Lư chật hẹp; Đại La rộng, bằng phẳng, ở trung tâm. Sau đó Đại La đổi tên thành Thăng Long.", "en": "In 1010 King Ly Thai To moved the capital from Hoa Lu to Dai La because Hoa Lu was cramped; Dai La was wide, flat and central. Dai La was then renamed Thang Long."},
+    {"vi": "Chuyện rồng vàng chỉ là truyền thuyết để giải thích cái tên Thăng Long.", "en": "The golden dragon is only a legend that explains the name Thang Long."}
+   ]
+  },
+  {
+   "id": "hich",
+   "q": {"vi": "Ai là tác giả bài Hịch tướng sĩ?", "en": "Who wrote the Call to the Generals (Hich tuong si)?"},
+   "choices": [
+    {"vi": "Trần Hưng Đạo (Trần Quốc Tuấn)", "en": "Tran Hung Dao (Tran Quoc Tuan)"},
+    {"vi": "Trần Thủ Độ", "en": "Tran Thu Do"},
+    {"vi": "Phạm Ngũ Lão", "en": "Pham Ngu Lao"},
+    {"vi": "Ngô Quyền", "en": "Ngo Quyen"}
+   ],
+   "answer": 0,
+   "key": "Hưng Đạo",
+   "open": 3,
+   "hint": {"vi": "Tác giả là tổng chỉ huy quân nhà Trần; bài hịch ra đời trước cuộc kháng chiến lần hai.", "en": "The author was the supreme commander of the Tran army; the text was written before the second war."},
+   "clues": [
+    {"ref": "c16_hich", "slot": "who"},
+    {"ref": "c17_hung_dao", "slot": ""},
+    {"ref": "c16_dien_hong", "slot": "when"},
+    {"ref": "c16_pham_ngu_lao", "slot": ""},
+    {"ref": "c16_thu_do", "slot": ""},
+    {"ref": "c16_fiction", "slot": ""}
+   ],
+   "learn": [
+    {"vi": "Trần Quốc Tuấn (Hưng Đạo Vương) soạn Hịch tướng sĩ khoảng cuối năm 1284, trước cuộc kháng chiến chống Nguyên Mông lần hai, để nhắc các tướng luyện binh và sẵn sàng bảo vệ đất nước.", "en": "Tran Quoc Tuan (Hung Dao Vuong) wrote the Hich tuong si around the end of 1284, before the second war against the Mongol-Yuan, to remind his generals to train and be ready to defend the country."},
+    {"vi": "Nhiều nhân vật nhà Trần cùng nổi tiếng; muốn biết ai làm gì, hãy đọc kỹ từng sử liệu.", "en": "Many people of the Tran dynasty are famous; to know who did what, read each source carefully."}
+   ]
+  },
+  {
+   "id": "coloa",
+   "q": {"vi": "Ở thành Cổ Loa, điều nào được khảo cổ học tìm thấy là có thật?", "en": "At Co Loa citadel, which of these has archaeology really found?"},
+   "choices": [
+    {"vi": "Ba vòng thành đất và hàng vạn mũi tên đồng", "en": "Three earth walls and many thousands of bronze arrowheads"},
+    {"vi": "Chiếc móng Rùa Vàng dùng làm lẫy nỏ", "en": "The Golden Turtle's claw used as a crossbow trigger"},
+    {"vi": "Chính con Rùa Vàng giúp vua xây thành", "en": "The Golden Turtle itself that helped the king build the wall"}
+   ],
+   "answer": 0,
+   "key": "ba vòng thành",
+   "open": 2,
+   "hint": {"vi": "Chỉ những thứ có thể đào lên và kiểm tra được mới là bằng chứng khảo cổ.", "en": "Only things that can be dug up and checked count as archaeological evidence."},
+   "clues": [
+    {"ref": "c02_co_loa", "slot": "where"},
+    {"ref": "c02_arrowheads", "slot": ""},
+    {"ref": "c02_zhao_tuo", "slot": "when"},
+    {"ref": "c02_loa_snail", "slot": ""},
+    {"ref": "c02_my_chau", "slot": ""},
+    {"ref": "c02_fiction", "slot": ""}
+   ],
+   "learn": [
+    {"vi": "Cổ Loa có ba vòng thành đất (thành Ngoại, thành Trung, thành Nội) và đã tìm thấy hàng vạn mũi tên đồng ba cạnh cùng khuôn đúc.", "en": "Co Loa has three earth walls (outer, middle and inner) and thousands of three-sided bronze arrowheads and casting moulds have been found there."},
+    {"vi": "Rùa Vàng, nỏ thần và chuyện Mỵ Châu - Trọng Thủy là truyền thuyết, không phải bằng chứng lịch sử.", "en": "The Golden Turtle, the magic crossbow and the tale of My Chau and Trong Thuy are legends, not historical evidence."}
+   ]
+  },
+  {
+   "id": "bachdang938",
+   "q": {"vi": "Ai chỉ huy quân dân ta thắng quân Nam Hán trên sông Bạch Đằng năm 938?", "en": "Who led our people to defeat the Southern Han army on the Bach Dang River in 938?"},
+   "choices": [
+    {"vi": "Ngô Quyền", "en": "Ngo Quyen"},
+    {"vi": "Trần Hưng Đạo", "en": "Tran Hung Dao"},
+    {"vi": "Lê Lợi", "en": "Le Loi"},
+    {"vi": "Đinh Bộ Lĩnh", "en": "Dinh Bo Linh"}
+   ],
+   "answer": 0,
+   "key": "Ngô Quyền",
+   "open": 2,
+   "hint": {"vi": "Có hai trận Bạch Đằng nổi tiếng, cách nhau 350 năm. Hãy xem năm nào của ai.", "en": "There are two famous Bach Dang battles, 350 years apart. Check whose is whose."},
+   "clues": [
+    {"ref": "c938_ngo_quyen", "slot": "who"},
+    {"ref": "c938_tide", "slot": "where"},
+    {"ref": "c17_contrast", "slot": "when"},
+    {"ref": "c938_who_idea", "slot": ""},
+    {"ref": "c938_archaeology", "slot": ""},
+    {"ref": "c938_ha_fiction", "slot": ""}
+   ],
+   "learn": [
+    {"vi": "Năm 938 Ngô Quyền đánh bại hạm đội Nam Hán trên sông Bạch Đằng; năm 1288 Trần Hưng Đạo thắng hạm đội Nguyên ở cùng con sông.", "en": "In 938 Ngo Quyen defeated the Southern Han fleet on the Bach Dang River; in 1288 Tran Hung Dao beat the Yuan fleet on the same river."},
+    {"vi": "Bãi cọc đã khai quật chủ yếu thuộc trận năm 1288; bãi cọc năm 938 chưa được xác nhận chắc chắn.", "en": "The excavated stake fields mostly belong to the 1288 battle; stakes of 938 are not firmly confirmed."}
+   ]
+  },
+  {
+   "id": "quangtrung",
+   "q": {"vi": "Ai lên ngôi hoàng đế rồi đại phá quân Thanh vào Tết Kỷ Dậu 1789?", "en": "Who became emperor and crushed the Qing army at the Lunar New Year of 1789?"},
+   "choices": [
+    {"vi": "Quang Trung (Nguyễn Huệ)", "en": "Quang Trung (Nguyen Hue)"},
+    {"vi": "Lê Chiêu Thống", "en": "Le Chieu Thong"},
+    {"vi": "Tôn Sĩ Nghị", "en": "Ton Si Nghi"},
+    {"vi": "Ngô Quyền", "en": "Ngo Quyen"}
+   ],
+   "answer": 0,
+   "key": "Quang Trung",
+   "open": 2,
+   "hint": {"vi": "Hai người trong các lựa chọn đứng về phía quân Thanh. Một người sống từ thế kỷ 10.", "en": "Two of the choices stand on the Qing side. One lived in the 10th century."},
+   "clues": [
+    {"ref": "c21_proclaim", "slot": "who"},
+    {"ref": "c21_march", "slot": "when"},
+    {"ref": "c21_ngoc_hoi", "slot": "where"},
+    {"ref": "c21_coin_legend", "slot": ""},
+    {"ref": "c21_qing_army", "slot": ""},
+    {"ref": "c21_game_fiction", "slot": ""}
+   ],
+   "learn": [
+    {"vi": "Nguyễn Huệ lên ngôi hoàng đế hiệu Quang Trung khoảng cuối năm 1788 rồi ra Bắc; quân Tây Sơn đánh tan quân Thanh ở Ngọc Hồi, Đống Đa vào Tết Kỷ Dậu 1789.", "en": "Nguyen Hue became emperor with the reign name Quang Trung around the end of 1788 and marched north; the Tay Son army routed the Qing at Ngoc Hoi and Dong Da at the 1789 Lunar New Year."},
+    {"vi": "Giai thoại và số quân quá lớn trong sách là chuyện kể chưa chắc chắn, nên không dùng làm bằng chứng.", "en": "Anecdotes and the very large troop numbers in some books are uncertain stories, so they are not used as evidence."}
+   ]
+  }
+ ]
+}

@@ -348,7 +348,7 @@ func _show_home() -> void:
 	var mh := HBoxContainer.new()
 	mh.add_theme_constant_override("separation", 10)
 	vb.add_child(mh)
-	var ml := UI.label(Loc.t("tg_mode"), 22, UI.INK)
+	var ml := UI.label(Loc.t("tg_mode"), 22, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
 	ml.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	mh.add_child(ml)
 	var be := UI.button(Loc.t("tg_easy"), func(): _set_easy(true), Vector2(130, 56))

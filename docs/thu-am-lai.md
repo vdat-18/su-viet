@@ -36,3 +36,9 @@ Phát hiện khi soát cốt truyện. Chữ trong game **chưa đổi** để k
 ## Năm màn mới (names_capitals, street_names, instruments, can_chi, hero_match)
 - Tất cả là bản nháp AI, cần duyệt: mốc quốc hiệu/kinh đô (Âu Lạc 257 TCN, Vạn Xuân, 1804); năm sinh-mất vài danh nhân (Trần Bình Trọng, Mạc Đĩnh Chi, Trần Quang Khải, Nguyễn Trung Trực); niên hiệu vua; cồng chiêng/UNESCO 2005, trống Ngọc Lũ; câu sự thật về Chu Văn An, Trần Quốc Toản, Võ Thị Sáu.
 - Âm nhạc cụ tổng hợp bằng code, cần nghe thử bằng tai.
+
+## Vòng 13 (bản nháp AI cần duyệt)
+- Chạy qua các thời đại (era_runner.json): tên chướng ngại/vật phẩm chung chung, 7 câu "Em vừa học".
+- Gói bánh chưng: truyền thuyết Lang Liêu, vuông/tròn là quan niệm, bánh tét.
+- Thám tử sử: 6 vụ viết tay + đáp án sai tự đặt; vài thẻ nhãn legend nội dung khá thật.
+- Nhập vai: 4 truyện hư cấu, chi tiết đời thường cần soát; kết thúc e2 của port.

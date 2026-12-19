@@ -1,0 +1,2075 @@
+{
+ "check": true,
+ "note": "AI draft, check: true. All characters are invented. Historical facts match src/data/daily_life.json, episodes and letters; a teacher needs to review. Stats: food, know, friend, brave (0-5).",
+ "stats": [
+  "food",
+  "know",
+  "friend",
+  "brave"
+ ],
+ "stat_start": 2,
+ "stat_max": 5,
+ "stories": [
+  {
+   "id": "scholar",
+   "name": {
+    "vi": "Cậu học trò đi thi",
+    "en": "The Student Going to the Exam"
+   },
+   "who": {
+    "vi": "Nhân vật: Minh, một học trò làng ven sông (hư cấu). Thời Trần.",
+    "en": "Character: Minh, a village student by the river (invented). The Tran period."
+   },
+   "start": "a1",
+   "nodes": {
+    "a1": {
+     "text": {
+      "vi": "Minh là học trò làng ven sông. Thầy đồ dạy em chữ Hán, vì thi cử thời xưa viết bằng chữ Hán. Thầy báo: ba tháng nữa có kỳ thi lớn ở kinh thành Thăng Long.",
+      "en": "Minh is a village student by the river. The village teacher teaches him Chinese characters, because exams in those days were written in them. The teacher says a big exam will be held in the capital, Thang Long, in three months."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Học thuộc bài thật chăm",
+        "en": "Study hard and learn lessons by heart"
+       },
+       "next": "a2",
+       "effects": {
+        "know": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Giúp mẹ gặt lúa trước đã",
+        "en": "Help Mother with the rice harvest first"
+       },
+       "next": "a3",
+       "effects": {
+        "food": 1
+       }
+      }
+     ]
+    },
+    "a2": {
+     "text": {
+      "vi": "Đêm đêm Minh ngồi chiếu, học dưới ánh đèn dầu. Em mài mực, cầm bút lông chép bài lên giấy. Bạn Tâm chạy sang rủ đi thả diều.",
+      "en": "Every night Minh sits on a mat and studies by oil-lamp light. He grinds ink and copies lessons onto paper with a brush. His friend Tam runs over to ask him to fly kites."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Đi thả diều với Tâm",
+        "en": "Go and fly kites with Tam"
+       },
+       "next": "a4",
+       "effects": {
+        "friend": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Ở nhà học tiếp",
+        "en": "Stay home and keep studying"
+       },
+       "next": "a5",
+       "effects": {
+        "know": 1
+       }
+      }
+     ]
+    },
+    "a3": {
+     "text": {
+      "vi": "Lúa chín vàng. Minh cùng mẹ gặt và gánh lúa về sân. Mẹ gói cho em nắm cơm với muối vừng để ăn trưa ngoài đồng.",
+      "en": "The rice turns golden. Minh and Mother cut it and carry it to the yard. Mother wraps him a rice ball with sesame salt for lunch in the field."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Đi chợ làng bán bớt lúa",
+        "en": "Go to the village market to sell some rice"
+       },
+       "next": "a6",
+       "effects": {
+        "food": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Hỏi thầy đồ có bài nào mượn đọc",
+        "en": "Ask the teacher for something to read"
+       },
+       "next": "a7",
+       "effects": {
+        "know": 1
+       }
+      }
+     ]
+    },
+    "a4": {
+     "text": {
+      "vi": "Diều bay cao trên bãi sông. Tâm cười và cho Minh mượn một tập bài chép tay của anh họ. Hai bạn hẹn cùng học.",
+      "en": "The kites fly high over the riverbank. Tam laughs and lends Minh a hand-copied notebook from his older cousin. The two friends promise to study together."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Chép lại tập bài ngay tối nay",
+        "en": "Copy the notebook tonight"
+       },
+       "next": "a5",
+       "effects": {
+        "know": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Rủ Tâm cùng đi thi",
+        "en": "Ask Tam to go to the exam too"
+       },
+       "next": "a8",
+       "effects": {
+        "friend": 1
+       }
+      }
+     ]
+    },
+    "a5": {
+     "text": {
+      "vi": "Thầy ra một đề: viết hai câu đối, câu trên có chữ \"trời\" thì câu dưới phải có chữ \"đất\". Minh nghĩ mãi mới viết được.",
+      "en": "The teacher sets a task: write a pair of matching lines. If the first has \"sky\", the second must have \"earth\". Minh thinks a long time before he can write it."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Nhờ thầy chỉ lỗi và sửa lại",
+        "en": "Ask the teacher to point out mistakes and fix them"
+       },
+       "next": "a8",
+       "effects": {
+        "know": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Tự sửa, không hỏi ai",
+        "en": "Fix it alone without asking anyone"
+       },
+       "next": "a8",
+       "effects": {
+        "brave": 1
+       }
+      }
+     ]
+    },
+    "a6": {
+     "text": {
+      "vi": "Ở chợ làng, Minh bán lúa lấy tiền đồng. Có hàng giấy và mực bày cạnh hàng rau. Tiền không nhiều.",
+      "en": "At the village market Minh sells rice for copper coins. A stall of paper and ink stands next to the vegetables. He does not have much money."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Mua giấy và mực mới",
+        "en": "Buy new paper and ink"
+       },
+       "next": "a8",
+       "effects": {
+        "know": 1,
+        "food": -1
+       }
+      },
+      {
+       "text": {
+        "vi": "Để dành tiền mua gạo",
+        "en": "Save the money to buy rice"
+       },
+       "next": "a8",
+       "effects": {
+        "food": 1
+       }
+      }
+     ]
+    },
+    "a7": {
+     "text": {
+      "vi": "Thầy cho mượn một cuốn sách và dặn: \"Đọc là để hiểu, chứ không chỉ để thuộc.\" Minh mang sách ra gốc đa đọc.",
+      "en": "The teacher lends him a book and says: \"Read to understand, not only to memorise.\" Minh takes it to the banyan tree to read."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Đọc to cho các bạn nhỏ cùng nghe",
+        "en": "Read aloud so the little kids can listen too"
+       },
+       "next": "a8",
+       "effects": {
+        "friend": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Đọc một mình đến tối",
+        "en": "Read alone until evening"
+       },
+       "next": "a8",
+       "effects": {
+        "know": 1
+       }
+      }
+     ]
+    },
+    "a8": {
+     "text": {
+      "vi": "Sắp đến ngày lên đường. Mẹ gói đồ cho Minh: vài bộ áo nâu, nón lá, một túi gạo. Em chỉ mang được thêm một thứ.",
+      "en": "The day to leave is near. Mother packs Minh's things: a few brown shirts, a conical hat, a bag of rice. He can bring only one more thing."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Mang thêm gạo và muối vừng",
+        "en": "Bring more rice and sesame salt"
+       },
+       "next": "a9",
+       "effects": {
+        "food": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Mang thêm sách và giấy",
+        "en": "Bring more books and paper"
+       },
+       "next": "a9",
+       "effects": {
+        "know": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Mang quà quê tặng bạn mới",
+        "en": "Bring country gifts for new friends"
+       },
+       "next": "a9",
+       "effects": {
+        "friend": 1
+       }
+      }
+     ]
+    },
+    "a9": {
+     "text": {
+      "vi": "Minh đi thuyền ngược sông về Thăng Long. Có một cụ lái đò già đang loay hoay vì mái chèo bị kẹt.",
+      "en": "Minh travels by boat up the river to Thang Long. An old boatman is struggling because his oar is stuck."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Xắn tay giúp cụ gỡ mái chèo",
+        "en": "Roll up sleeves and help free the oar"
+       },
+       "next": "a10",
+       "effects": {
+        "friend": 1,
+        "brave": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Nghỉ một giấc cho khỏe",
+        "en": "Take a nap to be fresh"
+       },
+       "next": "a11",
+       "effects": {
+        "food": 1
+       }
+      }
+     ]
+    },
+    "a10": {
+     "text": {
+      "vi": "Cụ cười hiền và kể đường đến Văn Miếu, nơi thờ Khổng Tử và là nơi học trò đến cầu may. Cụ còn mời Minh bát cháo nóng.",
+      "en": "The old man smiles kindly and tells Minh the way to the Temple of Literature, where scholars go for good luck. He also offers Minh a hot bowl of porridge."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Cảm ơn và đi tiếp",
+        "en": "Say thanks and carry on"
+       },
+       "next": "a12",
+       "effects": {
+        "food": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Xin cụ kể thêm về kinh thành",
+        "en": "Ask him to tell more about the capital"
+       },
+       "next": "a12",
+       "effects": {
+        "know": 1
+       }
+      }
+     ]
+    },
+    "a11": {
+     "text": {
+      "vi": "Minh ngủ ngon rồi tỉnh dậy khi thuyền cập bến. Em hỏi đường người bán hàng ven bến, hơi lạc một chút nhưng cũng tới nơi.",
+      "en": "Minh sleeps well and wakes when the boat docks. He asks a stall-keeper the way, gets a little lost, but still arrives."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Đi tiếp vào kinh thành",
+        "en": "Go on into the capital"
+       },
+       "next": "a12"
+      },
+      {
+       "text": {
+        "vi": "Ghé hàng bánh ở bến mua mang theo",
+        "en": "Stop at a cake stall on the quay and buy some to take along"
+       },
+       "next": "a12",
+       "effects": {
+        "food": 1
+       }
+      }
+     ]
+    },
+    "a12": {
+     "text": {
+      "vi": "Thăng Long náo nhiệt: phố xá, chợ, tiếng rao hàng. Minh còn một buổi chiều trước ngày thi.",
+      "en": "Thang Long is lively with streets, markets and calls of sellers. Minh has one afternoon left before the exam."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Đến Văn Miếu xem nơi học trò đến học",
+        "en": "Visit the Temple of Literature, a place of study"
+       },
+       "next": "a13",
+       "effects": {
+        "know": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Ghé quán ăn bát bún nóng",
+        "en": "Stop for a hot bowl of noodles"
+       },
+       "next": "a14",
+       "effects": {
+        "food": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Tìm các bạn cùng đi thi để làm quen",
+        "en": "Look for other students to get to know"
+       },
+       "next": "a14",
+       "effects": {
+        "friend": 1
+       }
+      }
+     ]
+    },
+    "a13": {
+     "text": {
+      "vi": "Sân Văn Miếu yên tĩnh, cây cổ thụ rợp bóng. Minh thắp nén hương, thầm nhớ lời thầy. Em thấy lòng bình yên hơn.",
+      "en": "The courtyard of the Temple is quiet with shady old trees. Minh lights incense and silently recalls his teacher's words. He feels calmer."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Về nghỉ sớm",
+        "en": "Go back to rest early"
+       },
+       "next": "a15",
+       "effects": {
+        "brave": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Ngồi chép lại một bài học",
+        "en": "Sit and copy out a lesson"
+       },
+       "next": "a15",
+       "effects": {
+        "know": 1
+       }
+      }
+     ]
+    },
+    "a14": {
+     "text": {
+      "vi": "Minh trò chuyện với các bạn cùng đi thi. Ai cũng hồi hộp. Có bạn kể mình chưa dám ngủ vì sợ quên bài.",
+      "en": "Minh chats with other exam students. Everyone is nervous. One says he cannot sleep for fear of forgetting."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Động viên bạn và cùng ôn bài",
+        "en": "Cheer him up and revise together"
+       },
+       "next": "a15",
+       "effects": {
+        "friend": 1,
+        "know": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Rủ bạn đi nghỉ cho khỏe",
+        "en": "Suggest they both rest well"
+       },
+       "next": "a15",
+       "effects": {
+        "brave": 1
+       }
+      }
+     ]
+    },
+    "a15": {
+     "text": {
+      "vi": "Đêm trước kỳ thi, Minh nằm thao thức. Em nghe tiếng chuông xa và nhớ mẹ ở quê.",
+      "en": "On the night before the exam Minh lies awake. He hears a far-off bell and thinks of Mother at home."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Hít thở sâu, nhớ lời thầy",
+        "en": "Breathe deeply and remember the teacher's words"
+       },
+       "next": "a16",
+       "effects": {
+        "brave": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Ôn lại bài đến khuya",
+        "en": "Revise until late at night"
+       },
+       "next": "a16",
+       "effects": {
+        "know": 1,
+        "food": -1
+       }
+      }
+     ]
+    },
+    "a16": {
+     "route": [
+      {
+       "if": {
+        "know": 4,
+        "brave": 3
+       },
+       "next": "ea"
+      },
+      {
+       "if": {
+        "friend": 4
+       },
+       "next": "eb"
+      },
+      {
+       "if": {
+        "food": 4
+       },
+       "next": "ed"
+      },
+      {
+       "next": "ec"
+      }
+     ]
+    },
+    "ea": {
+     "text": {
+      "vi": "Ngày thi, Minh bình tĩnh viết bài. Ít lâu sau, tên em có trong bảng. Cả làng mở hội mừng, mẹ khóc vì vui.",
+      "en": "On exam day Minh writes calmly. Some time later his name is on the list. The whole village holds a feast and Mother cries for joy."
+     },
+     "end": {
+      "id": "e1",
+      "title": {
+       "vi": "Đỗ đạt",
+       "en": "Passed"
+      },
+      "fact": {
+       "vi": "Từ năm 1075 nhà Lý mở khoa thi đầu tiên, và thi cử Nho học dùng chữ Hán suốt nhiều thế kỷ. Văn Miếu được lập ở Thăng Long năm 1070.",
+       "en": "The Ly dynasty held its first exam in 1075, and exams based on Confucian learning used Chinese characters for centuries. The Temple of Literature was founded in Thang Long in 1070."
+      }
+     }
+    },
+    "eb": {
+     "text": {
+      "vi": "Minh chưa đỗ, nhưng nhờ có nhiều bạn nên em không buồn lâu. Em về làng mở lớp dạy chữ cho trẻ nhỏ cạnh gốc đa.",
+      "en": "Minh does not pass, but with so many friends he is not sad for long. He goes home and opens a small class under the banyan tree."
+     },
+     "end": {
+      "id": "e2",
+      "title": {
+       "vi": "Thầy đồ trẻ",
+       "en": "A Young Village Teacher"
+      },
+      "fact": {
+       "vi": "Ở làng quê xưa, thầy đồ dạy chữ Hán cho trẻ em; về sau ở nhiều nơi còn có người dạy chữ Nôm, chữ dùng để viết tiếng Việt.",
+       "en": "In old villages a teacher taught children Chinese characters; later many places also taught Nom, the script used to write Vietnamese."
+      }
+     }
+    },
+    "ed": {
+     "text": {
+      "vi": "Minh chưa đỗ, nhưng em còn khỏe và đủ lương thực. Em về quê, vừa làm ruộng vừa đọc sách, hẹn khoa sau.",
+      "en": "Minh does not pass, but he is strong and well fed. He goes home, farms and reads, and plans to try again."
+     },
+     "end": {
+      "id": "e4",
+      "title": {
+       "vi": "Vừa cày vừa học",
+       "en": "Farming and Studying"
+      },
+      "fact": {
+       "vi": "Phần lớn người Việt xưa làm ruộng; nhiều học trò vừa làm đồng vừa học, nhờ cha mẹ lo lương thực.",
+       "en": "Most Vietnamese in the past were farmers; many students studied while working in the fields, supported by their families."
+      }
+     }
+    },
+    "ec": {
+     "text": {
+      "vi": "Minh chưa đỗ nhưng không bỏ cuộc. Em xin ở lại học thêm với một thầy giỏi ở kinh thành, hẹn khoa thi sau.",
+      "en": "Minh does not pass but does not give up. He asks to stay and study with a good teacher in the capital for the next exam."
+     },
+     "end": {
+      "id": "e3",
+      "title": {
+       "vi": "Học thêm ba năm",
+       "en": "Three More Years of Study"
+      },
+      "fact": {
+       "vi": "Mạc Đĩnh Chi đỗ trạng nguyên năm 1304 thời Trần; nhiều người đỗ cao cũng phải học rất lâu.",
+       "en": "Mac Dinh Chi became a top graduate (trang nguyen) in 1304 under the Tran; many high scorers also studied for years."
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "port",
+   "name": {
+    "vi": "Chèo thuyền ra cảng Vân Đồn",
+    "en": "Rowing to the Port of Van Don"
+   },
+   "who": {
+    "vi": "Nhân vật: Lượng, một người dân chèo thuyền nhỏ ở vùng đảo (hư cấu). Thời Trần.",
+    "en": "Character: Luong, a villager rowing a small boat in the islands (invented). The Tran period."
+   },
+   "start": "b1",
+   "nodes": {
+    "b1": {
+     "text": {
+      "vi": "Trời vừa sáng. Lượng chèo thuyền nhỏ chở cá khô và hải sản ra cảng Vân Đồn. Xa xa có những cánh buồm lớn của thuyền buôn từ Quảng Đông và Phúc Kiến.",
+      "en": "Day is just breaking. Luong rows his small boat with dried fish and seafood to the port of Van Don. In the distance are the big sails of trading ships from Guangdong and Fujian."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Chèo thẳng vào bến cho kịp phiên",
+        "en": "Row straight in to reach the market in time"
+       },
+       "next": "b2"
+      },
+      {
+       "text": {
+        "vi": "Dừng giúp một thuyền nhỏ bị gãy mái chèo",
+        "en": "Stop to help a small boat with a broken oar"
+       },
+       "next": "b3",
+       "effects": {
+        "friend": 1
+       }
+      }
+     ]
+    },
+    "b2": {
+     "text": {
+      "vi": "Bến thật đông. Thương nhân nước ngoài ở khu cư trú ngay gần đó, nói tiếng khác mình. Một người chỉ vào giỏ cá khô và giơ ngón tay ra giá.",
+      "en": "The harbour is crowded. Foreign merchants live in a settlement close by and speak another language. One points at the basket of dried fish and holds up fingers to name a price."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Mặc cả đến cùng",
+        "en": "Bargain firmly"
+       },
+       "next": "b4",
+       "effects": {
+        "brave": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Bán nhanh cho xong",
+        "en": "Sell quickly and be done"
+       },
+       "next": "b5",
+       "effects": {
+        "food": 1
+       }
+      }
+     ]
+    },
+    "b3": {
+     "text": {
+      "vi": "Chủ thuyền kia cảm ơn rối rít, rồi chỉ cho Lượng một chỗ neo thuận gió, gần bến. Hai người cùng chèo vào.",
+      "en": "The other boat's owner thanks him warmly and shows Luong a good mooring near the quay. They row in together."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Cùng vào bến",
+        "en": "Go to the quay together"
+       },
+       "next": "b2",
+       "effects": {
+        "friend": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Nhận lời mời ăn sáng cùng họ",
+        "en": "Accept their invitation to share breakfast"
+       },
+       "next": "b2",
+       "effects": {
+        "food": 1
+       }
+      }
+     ]
+    },
+    "b4": {
+     "text": {
+      "vi": "Hai bên không hiểu lời nhau. Một người bán hàng quen biết ở bến giúp Lượng nhắn bằng vài từ đơn giản và cử chỉ.",
+      "en": "Neither side understands the other's words. A seller Luong knows at the quay helps him with a few simple words and gestures."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Học vài từ để lần sau tự nói",
+        "en": "Learn a few words to speak next time"
+       },
+       "next": "b6",
+       "effects": {
+        "know": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Nhờ người quen nói giúp",
+        "en": "Ask the friend to speak for him"
+       },
+       "next": "b7",
+       "effects": {
+        "friend": 1
+       }
+      }
+     ]
+    },
+    "b5": {
+     "text": {
+      "vi": "Thương nhân đưa tiền đồng đổi lấy cá khô. Lượng nhận ngay, tuy biết có thể được giá hơn một chút.",
+      "en": "The merchant gives copper coins for the dried fish. Luong accepts at once, though he knows he might have got a little more."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Đi dạo quanh các gian hàng",
+        "en": "Stroll round the stalls"
+       },
+       "next": "b7"
+      },
+      {
+       "text": {
+        "vi": "Ở lại hỏi giá ở vài gian khác",
+        "en": "Stay and ask prices at a few other stalls"
+       },
+       "next": "b7",
+       "effects": {
+        "know": 1
+       }
+      }
+     ]
+    },
+    "b6": {
+     "text": {
+      "vi": "Lượng nhẩm lại mấy từ mới: \"cá\", \"bao nhiêu\", \"cảm ơn\". Người bán cười khen em học nhanh và thêm cho em một ít quà.",
+      "en": "Luong repeats his new words: \"fish\", \"how much\", \"thank you\". The seller laughs, praises how quick he is, and adds a small gift."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Cảm ơn rồi đi xem hàng",
+        "en": "Say thanks and go look at the goods"
+       },
+       "next": "b7",
+       "effects": {
+        "friend": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Nhờ người bán dạy thêm vài từ",
+        "en": "Ask the seller to teach a few more words"
+       },
+       "next": "b7",
+       "effects": {
+        "know": 1
+       }
+      }
+     ]
+    },
+    "b7": {
+     "text": {
+      "vi": "Quanh bến bày đủ thứ: gốm, vải, lâm sản và hương liệu. Lượng có ít tiền trong tay.",
+      "en": "All sorts of goods are laid out round the quay: pottery, cloth, forest products and spices. Luong has a little money in hand."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Mua gạo mang về cho nhà",
+        "en": "Buy rice to take home"
+       },
+       "next": "b8",
+       "effects": {
+        "food": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Ngắm gốm và hỏi thợ cách làm",
+        "en": "Admire pottery and ask how it is made"
+       },
+       "next": "b9",
+       "effects": {
+        "know": 1
+       }
+      }
+     ]
+    },
+    "b8": {
+     "text": {
+      "vi": "Lượng khuân bao gạo xuống thuyền, buộc thật chặt. Em thấy mây đen phía chân trời.",
+      "en": "Luong carries the rice bag onto his boat and ties it tight. He sees dark clouds at the horizon."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Ngắm trời, tính đường về",
+        "en": "Watch the sky and plan the way home"
+       },
+       "next": "b10"
+      },
+      {
+       "text": {
+        "vi": "Mua thêm muối cho mẹ",
+        "en": "Buy some salt for Mother too"
+       },
+       "next": "b10",
+       "effects": {
+        "food": 1
+       }
+      }
+     ]
+    },
+    "b9": {
+     "text": {
+      "vi": "Người bán gốm cho Lượng cầm thử một chiếc bát men xanh. Em hỏi, ông chỉ vào chân bát và vẽ hình lò nung bằng ngón tay. Em thấy mây đen phía chân trời.",
+      "en": "The pottery seller lets Luong hold a green-glazed bowl. He asks, and the man points to the bowl's base and draws a kiln in the air. Luong sees dark clouds at the horizon."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Vội đi về",
+        "en": "Hurry to leave"
+       },
+       "next": "b10"
+      },
+      {
+       "text": {
+        "vi": "Hỏi xem người ta thích hàng gì nhất",
+        "en": "Ask what goods people want most"
+       },
+       "next": "b10",
+       "effects": {
+        "know": 1
+       }
+      }
+     ]
+    },
+    "b10": {
+     "text": {
+      "vi": "Gió nổi, sóng bắt đầu lăn tăn. Quanh vịnh có nhiều đảo nhỏ để trú. Nhà Lượng còn khá xa.",
+      "en": "The wind rises and the waves ripple. There are many small islands in the bay to shelter by. Luong's home is still far."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Chèo thẳng về, nhớ lời cha dạy",
+        "en": "Row straight home, remembering Father's lessons"
+       },
+       "next": "b11",
+       "effects": {
+        "brave": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Vào đảo gần trú cùng mọi người",
+        "en": "Shelter at a nearby island with others"
+       },
+       "next": "b12",
+       "effects": {
+        "friend": 1
+       }
+      }
+     ]
+    },
+    "b11": {
+     "text": {
+      "vi": "Lượng chèo đều tay, bám theo bờ đảo cho khuất gió. Sóng lắc nhưng em vững. Trời tối mới về đến bến làng.",
+      "en": "Luong rows steadily, hugging the island shore out of the wind. The boat rocks but he holds on. He reaches the village landing after dark."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Lên bờ, báo tin bình an",
+        "en": "Step ashore and tell everyone he is safe"
+       },
+       "next": "b13",
+       "effects": {
+        "food": -1
+       }
+      },
+      {
+       "text": {
+        "vi": "Nhờ hàng xóm cùng kéo thuyền lên bãi",
+        "en": "Ask the neighbours to help haul the boat onto the beach"
+       },
+       "next": "b13",
+       "effects": {
+        "friend": 1
+       }
+      }
+     ]
+    },
+    "b12": {
+     "text": {
+      "vi": "Dưới vách đá, vài thuyền nhỏ neo cạnh nhau. Mọi người chia nhau nắm cơm và ấm nước nóng. Tạnh gió, Lượng về làng lúc trời còn sáng.",
+      "en": "Under a rock face a few small boats moor side by side. People share rice balls and hot water. When the wind drops Luong gets home while it is still light."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Về nhà",
+        "en": "Head home"
+       },
+       "next": "b13",
+       "effects": {
+        "food": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Kể chuyện hôm nay cho các bạn nhỏ nghe",
+        "en": "Tell the little kids about his day"
+       },
+       "next": "b13",
+       "effects": {
+        "friend": 1
+       }
+      }
+     ]
+    },
+    "b13": {
+     "text": {
+      "vi": "Mẹ nấu cháo nóng cho Lượng. Hôm sau, thuyền buôn ghé làng hỏi người làm công ra cảng. Lượng có ba lựa chọn cho mùa tới.",
+      "en": "Mother makes hot porridge for Luong. The next day a trading boat stops at the village asking for helpers at the port. Luong has three choices for the season ahead."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Theo thuyền buôn làm công một chuyến",
+        "en": "Join the trading boat for one trip"
+       },
+       "next": "b14",
+       "effects": {
+        "brave": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Học thợ đóng thuyền ở bến",
+        "en": "Learn boat-building at the quay"
+       },
+       "next": "b15",
+       "effects": {
+        "know": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Ở lại làng, đánh cá cùng cha",
+        "en": "Stay and fish with Father"
+       },
+       "next": "b16",
+       "effects": {
+        "food": 1
+       }
+      }
+     ]
+    },
+    "b14": {
+     "text": {
+      "vi": "Chuyến ngắn thôi, chỉ ra đảo bên cạnh. Lượng khuân hàng, nghe người ta kể chuyện biển xa. Em chưa say sóng.",
+      "en": "It is only a short trip to a nearby island. Luong carries goods and listens to tales of far seas. He does not get seasick."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Xong chuyến, về làng",
+        "en": "Finish the trip and go home"
+       },
+       "next": "b17",
+       "effects": {
+        "friend": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Xin người trên thuyền dạy cách buộc dây",
+        "en": "Ask the crew to teach rope knots"
+       },
+       "next": "b17",
+       "effects": {
+        "know": 1
+       }
+      }
+     ]
+    },
+    "b15": {
+     "text": {
+      "vi": "Ông thợ cả chỉ cách ghép ván, trám khe và chọn gỗ. Lượng ghi nhớ từng bước, vì thợ xưa học bằng cách nhìn và làm theo.",
+      "en": "The master builder shows how to join planks, seal gaps and choose timber. Luong remembers every step, since craftsmen learned by watching and copying."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Học tiếp đến cuối mùa",
+        "en": "Keep learning to the end of the season"
+       },
+       "next": "b17",
+       "effects": {
+        "know": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Phụ thợ cả khuân gỗ",
+        "en": "Help the master carry timber"
+       },
+       "next": "b17",
+       "effects": {
+        "brave": 1
+       }
+      }
+     ]
+    },
+    "b16": {
+     "text": {
+      "vi": "Cùng cha thả lưới, phơi cá. Cuối mùa, nhà Lượng có nhiều cá khô để đem ra cảng bán.",
+      "en": "With Father he casts nets and dries fish. By the end of the season Luong's family has plenty of dried fish to sell at the port."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Chia bớt cho hàng xóm",
+        "en": "Share some with the neighbours"
+       },
+       "next": "b17",
+       "effects": {
+        "friend": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Giữ lại để bán được giá",
+        "en": "Keep it to sell at a good price"
+       },
+       "next": "b17",
+       "effects": {
+        "food": 1
+       }
+      }
+     ]
+    },
+    "b17": {
+     "route": [
+      {
+       "if": {
+        "know": 4
+       },
+       "next": "ba"
+      },
+      {
+       "if": {
+        "friend": 4
+       },
+       "next": "bb"
+      },
+      {
+       "if": {
+        "brave": 4
+       },
+       "next": "bc"
+      },
+      {
+       "next": "bd"
+      }
+     ]
+    },
+    "ba": {
+     "text": {
+      "vi": "Lượng thuộc nhiều từ lạ và biết cách đóng thuyền. Các chủ thuyền nhờ em đứng giữa nói giúp hai bên. Cảng ngày càng vui.",
+      "en": "Luong knows many foreign words and how boats are built. Boat owners ask him to stand between two sides and help them talk. The port grows ever livelier."
+     },
+     "end": {
+      "id": "e1",
+      "title": {
+       "vi": "Người nói giúp ở bến",
+       "en": "The Helper at the Quay"
+      },
+      "fact": {
+       "vi": "Vân Đồn là cảng đón thuyền buôn nước ngoài; thương nhân Quảng Đông, Phúc Kiến đến buôn bán và có khu cư trú riêng.",
+       "en": "Van Don was a port that welcomed foreign trading ships; merchants from Guangdong and Fujian traded there and had their own settlement."
+      }
+     }
+    },
+    "bb": {
+     "text": {
+      "vi": "Ai ở bến cũng quý Lượng. Mỗi khi có thuyền nhỏ gặp khó, người ta lại gọi Lượng. Em lập nhóm chèo giúp nhau.",
+      "en": "Everyone at the quay likes Luong. Whenever a small boat is in trouble, people call him. He forms a group of rowers who help each other."
+     },
+     "end": {
+      "id": "e2",
+      "title": {
+       "vi": "Bạn của cả bến",
+       "en": "Friend of the Whole Port"
+      },
+      "fact": {
+       "vi": "Vân Đồn là vùng đảo ở vịnh Bắc Bộ; từ năm 1149 nơi này trở thành thương cảng đón thuyền buôn nước ngoài.",
+       "en": "Van Don is a group of islands in the Gulf of Tonkin; from 1149 it became a trading port welcoming foreign ships."
+      }
+     }
+    },
+    "bc": {
+     "text": {
+      "vi": "Lượng không sợ sóng gió. Em theo thuyền buôn đi xa hơn, mang hàng đến nhiều bến. Mỗi lần về em kể chuyện cho cả làng nghe.",
+      "en": "Luong is not afraid of wind and waves. He sails further with the traders, carrying goods to many harbours. Each time he returns he tells the whole village his stories."
+     },
+     "end": {
+      "id": "e3",
+      "title": {
+       "vi": "Người đi biển can đảm",
+       "en": "A Brave Sailor"
+      },
+      "fact": {
+       "vi": "Năm 1288, Trần Khánh Dư đánh đoàn thuyền chở lương của quân Mông - Nguyên ở vùng biển Vân Đồn, làm quân Nguyên thiếu lương.",
+       "en": "In 1288 Tran Khanh Du attacked the Mongol-Yuan supply fleet near Van Don, leaving the Yuan army short of food."
+      }
+     }
+    },
+    "bd": {
+     "text": {
+      "vi": "Lượng vẫn chèo thuyền nhỏ chở hàng ra cảng mỗi sáng. Em đủ ăn, đủ mặc và thấy vui, vì biển và bến cảng là nhà của em.",
+      "en": "Luong keeps rowing his small boat to the port every morning. He has enough to eat and wear, and is happy, because the sea and the harbour are his home."
+     },
+     "end": {
+      "id": "e4",
+      "title": {
+       "vi": "Người chèo thuyền yên ả",
+       "en": "A Peaceful Boatman"
+      },
+      "fact": {
+       "vi": "Cảng Vân Đồn lập năm 1149 là nơi người dân vùng biển gặp thương nhân nước ngoài. Chuyện của Lượng là truyện của game, không phải ghi chép có thật.",
+       "en": "The port of Van Don, founded in 1149, was where coastal people met foreign merchants. Luong's story is invented for the game, not a real record."
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "courier",
+   "name": {
+    "vi": "Em bé giao liên",
+    "en": "The Young Courier"
+   },
+   "who": {
+    "vi": "Nhân vật: Tú, một cậu bé giao liên (hư cấu). Thời kháng chiến chống Pháp. Truyện nhẹ nhàng, không có cảnh bạo lực.",
+    "en": "Character: Tu, a boy courier (invented). The resistance against the French. A gentle story with no violence."
+   },
+   "start": "c1",
+   "nodes": {
+    "c1": {
+     "text": {
+      "vi": "Tú mười hai tuổi, làm giao liên trong làng. Sáng nay bác cán bộ trao cho em một phong thư gấp nhỏ: \"Cháu mang đến trạm kế tiếp trước chiều tối nhé.\"",
+      "en": "Tu is twelve and works as a courier for his village. This morning a cadre uncle hands him a small folded letter: \"Take it to the next station before evening.\""
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Đi lối mòn qua rừng",
+        "en": "Take the forest trail"
+       },
+       "next": "c2",
+       "effects": {
+        "brave": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Men theo bờ suối cho dễ đi",
+        "en": "Follow the stream bank, the easier way"
+       },
+       "next": "c3",
+       "effects": {
+        "food": 1
+       }
+      }
+     ]
+    },
+    "c2": {
+     "text": {
+      "vi": "Rừng râm mát, tiếng chim ríu rít. Tú biết từng lối mòn nhờ đã đi nhiều lần. Phía trước, một cụ già đang dắt trâu nghỉ dưới gốc cây.",
+      "en": "The forest is cool and full of birdsong. Tu knows every trail from many trips. Ahead an old man rests with his buffalo under a tree."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Chia nắm cơm cho cụ",
+        "en": "Share his rice ball with the old man"
+       },
+       "next": "c4",
+       "effects": {
+        "friend": 1,
+        "food": -1
+       }
+      },
+      {
+       "text": {
+        "vi": "Chào cụ rồi đi nhanh",
+        "en": "Greet him and hurry on"
+       },
+       "next": "c5",
+       "effects": {
+        "brave": 1
+       }
+      }
+     ]
+    },
+    "c3": {
+     "text": {
+      "vi": "Nước suối mát lạnh. Tú rửa mặt, rồi thấy một chiếc đò ngang nhỏ đợi ở bến. Bác lái đò nói: \"Qua sông gần hơn nhưng chờ khách đầy mới đi.\"",
+      "en": "The stream water is cool. Tu washes his face, then sees a little ferry waiting. The ferryman says, \"Crossing the river is shorter, but I wait until the boat is full.\""
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Chờ đò, nhờ bác chỉ đường",
+        "en": "Wait for the ferry and ask the way"
+       },
+       "next": "c6",
+       "effects": {
+        "know": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Lội qua chỗ cạn",
+        "en": "Wade across the shallows"
+       },
+       "next": "c5",
+       "effects": {
+        "brave": 1
+       }
+      }
+     ]
+    },
+    "c4": {
+     "text": {
+      "vi": "Cụ cười: \"Cháu ngoan lắm.\" Cụ bảo trên lối này sắp có mưa lớn, và chỉ cho Tú một đường tắt tới ngôi đình.",
+      "en": "The old man smiles: \"Good boy.\" He says heavy rain is coming and shows Tu a shortcut to the communal house."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Theo đường tắt tới đình",
+        "en": "Take the shortcut to the communal house"
+       },
+       "next": "c7",
+       "effects": {
+        "know": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Cảm ơn cụ, ngồi nghỉ thêm một chút",
+        "en": "Thank him and rest a little longer"
+       },
+       "next": "c7",
+       "effects": {
+        "food": 1
+       }
+      }
+     ]
+    },
+    "c5": {
+     "text": {
+      "vi": "Trời bắt đầu mưa. Tú ôm chặt phong thư trong áo. Em phải giấu thư thật kỹ để không ướt.",
+      "en": "Rain begins to fall. Tu holds the letter tight inside his shirt. He must hide it well so it stays dry."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Gấp thư nhỏ, nhét trong nón lá",
+        "en": "Fold it small and tuck it in his conical hat"
+       },
+       "next": "c8",
+       "effects": {
+        "know": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Chạy nhanh tới đình gần nhất",
+        "en": "Run to the nearest communal house"
+       },
+       "next": "c7",
+       "effects": {
+        "brave": 1
+       }
+      }
+     ]
+    },
+    "c6": {
+     "text": {
+      "vi": "Đò đầy, bác lái đò đẩy sào. Có một cô bé tên Lan ngồi cạnh. Lan cũng đi đưa tin, và cho Tú mượn tấm lá chuối che mưa.",
+      "en": "The ferry fills and the ferryman pushes off. A girl named Lan sits beside Tu. She is also running messages, and lends him a banana leaf against the rain."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Cảm ơn Lan, cùng đi một đoạn",
+        "en": "Thank Lan and walk together for a while"
+       },
+       "next": "c7",
+       "effects": {
+        "friend": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Hỏi Lan về đường tới trạm",
+        "en": "Ask Lan the way to the station"
+       },
+       "next": "c7",
+       "effects": {
+        "know": 1
+       }
+      }
+     ]
+    },
+    "c7": {
+     "text": {
+      "vi": "Ngôi đình đang có lớp học buổi tối. Người lớn và trẻ em ngồi chung, tập đọc chữ quốc ngữ theo từng nét. Trời mưa nên ai cũng ở lại.",
+      "en": "In the communal house an evening class is under way. Adults and children sit together learning quốc ngữ letter by letter. It is raining, so everyone stays."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Ngồi nghe cô giáo dạy",
+        "en": "Sit and listen to the teacher"
+       },
+       "next": "c9",
+       "effects": {
+        "know": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Xin chỗ ngủ và chờ trời tạnh",
+        "en": "Ask for a place to sleep and wait for the rain to stop"
+       },
+       "next": "c10",
+       "effects": {
+        "food": 1
+       }
+      }
+     ]
+    },
+    "c8": {
+     "text": {
+      "vi": "Nón lá che mưa, thư vẫn khô ráo. Phía trước là một làng có đồn của người lạ. Tú nhớ lời bác dặn: bình tĩnh, như đứa trẻ bình thường.",
+      "en": "The leaf hat keeps the rain off and the letter dry. Ahead lies a village with a post held by strangers. Tu remembers the advice: stay calm, like any ordinary child."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Giả vờ đi nhặt củi qua làng",
+        "en": "Pretend to gather firewood and walk through"
+       },
+       "next": "c11",
+       "effects": {
+        "brave": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Đi vòng ra sau đồi, xa hơn",
+        "en": "Take a longer way round the hill"
+       },
+       "next": "c12",
+       "effects": {
+        "food": -1,
+        "know": 1
+       }
+      }
+     ]
+    },
+    "c9": {
+     "text": {
+      "vi": "Cô giáo viết lên bảng những chữ đơn giản. Tú đọc theo và thấy mình đọc được tên mình. Cô khen: \"Biết chữ rồi, em đi xa được hơn.\"",
+      "en": "The teacher writes simple letters on the board. Tu reads along and finds he can read his own name. She says, \"Now you can read, you can go further.\""
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Chép lại chữ đầu tiên vào lòng bàn tay",
+        "en": "Copy his first letters onto his palm"
+       },
+       "next": "c10",
+       "effects": {
+        "know": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Tập đánh vần cùng một bạn nhỏ",
+        "en": "Practise spelling with a small friend"
+       },
+       "next": "c10",
+       "effects": {
+        "friend": 1
+       }
+      }
+     ]
+    },
+    "c10": {
+     "text": {
+      "vi": "Sáng ra mưa đã tạnh. Ai đó đưa cho Tú một nắm cơm muối vừng. Lan cũng ở đó, hẹn đi cùng đoạn đường cuối.",
+      "en": "By morning the rain has stopped. Someone gives Tu a rice ball with sesame salt. Lan is there too and offers to go together for the last stretch."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Đi cùng Lan",
+        "en": "Walk with Lan"
+       },
+       "next": "c13",
+       "effects": {
+        "friend": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Đi một mình cho nhanh",
+        "en": "Go alone, faster"
+       },
+       "next": "c13",
+       "effects": {
+        "brave": 1
+       }
+      }
+     ]
+    },
+    "c11": {
+     "text": {
+      "vi": "Tú vừa đi vừa nhặt cành khô, hát nho nhỏ. Người ở đồn nhìn rồi quay đi. Qua khỏi làng, tim em mới đập chậm lại.",
+      "en": "Tu walks along gathering dry sticks, humming softly. The people at the post glance and look away. Only past the village does his heart slow down."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Nghỉ một lát cho bớt run",
+        "en": "Rest a moment to calm down"
+       },
+       "next": "c13",
+       "effects": {
+        "brave": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Đi tiếp luôn",
+        "en": "Keep going"
+       },
+       "next": "c13",
+       "effects": {
+        "food": -1
+       }
+      }
+     ]
+    },
+    "c12": {
+     "text": {
+      "vi": "Đường vòng dài và dốc, bụng Tú đói cồn cào. May có ruộng khoai của một bà cụ. Bà luộc cho em hai củ khoai nóng.",
+      "en": "The detour is long and steep, and Tu's stomach rumbles. By luck there is an old lady's sweet potato field. She boils him two hot potatoes."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Cảm ơn bà, đi tiếp",
+        "en": "Thank her and go on"
+       },
+       "next": "c13",
+       "effects": {
+        "food": 1,
+        "friend": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Giúp bà đào khoai một lúc",
+        "en": "Help her dig potatoes for a while"
+       },
+       "next": "c13",
+       "effects": {
+        "friend": 1
+       }
+      }
+     ]
+    },
+    "c13": {
+     "text": {
+      "vi": "Sắp đến trạm kế tiếp. Trời đã gần chiều. Còn một đoạn đồi nữa, Tú nhìn thấy khói bếp từ xa.",
+      "en": "The next station is near. It is almost evening. One more hill to climb, and Tu sees cooking smoke in the distance."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Chạy hết sức",
+        "en": "Run as fast as he can"
+       },
+       "next": "c14",
+       "effects": {
+        "brave": 1,
+        "food": -1
+       }
+      },
+      {
+       "text": {
+        "vi": "Đi đều bước, giữ sức",
+        "en": "Walk at an even pace to save strength"
+       },
+       "next": "c14",
+       "effects": {
+        "food": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Hỏi đường người gánh củi",
+        "en": "Ask a woodcutter the way"
+       },
+       "next": "c14",
+       "effects": {
+        "know": 1
+       }
+      }
+     ]
+    },
+    "c14": {
+     "route": [
+      {
+       "if": {
+        "brave": 4
+       },
+       "next": "ca"
+      },
+      {
+       "if": {
+        "friend": 4
+       },
+       "next": "cb"
+      },
+      {
+       "if": {
+        "know": 4
+       },
+       "next": "cc"
+      },
+      {
+       "next": "cd"
+      }
+     ]
+    },
+    "ca": {
+     "text": {
+      "vi": "Tú đến trạm trước giờ hẹn, thư khô nguyên vẹn. Bác ở trạm xoa đầu em và cười thật tươi. Tú ngủ ngon đêm ấy.",
+      "en": "Tu reaches the station before the appointed time, the letter perfectly dry. The uncle at the station pats his head with a big smile. Tu sleeps well that night."
+     },
+     "end": {
+      "id": "e1",
+      "title": {
+       "vi": "Đến sớm",
+       "en": "Early Arrival"
+      },
+      "fact": {
+       "vi": "Trong kháng chiến chống Pháp, giao liên đưa thư và tài liệu qua những vùng có đồn bốt. Nhân vật Tú là hư cấu.",
+       "en": "During the resistance against the French, couriers carried letters and papers through areas with posts. Tu is an invented character."
+      }
+     }
+    },
+    "cb": {
+     "text": {
+      "vi": "Lan, bà cụ, cụ già dắt trâu và bác lái đò đều giúp Tú một chút. Nhờ vậy thư đến đúng giờ. Tú hiểu mình không đi một mình.",
+      "en": "Lan, the old lady, the old man with the buffalo and the ferryman each helped Tu a little. Thanks to them the letter arrives on time. Tu understands he never walks alone."
+     },
+     "end": {
+      "id": "e2",
+      "title": {
+       "vi": "Cả làng cùng giúp",
+       "en": "A Village Helps"
+      },
+      "fact": {
+       "vi": "Giao liên thường được người dân ven đường giúp đỡ bằng cơm nắm, chỗ nghỉ và chỉ đường.",
+       "en": "Couriers were often helped by villagers along the way with rice balls, rest and directions."
+      }
+     }
+    },
+    "cc": {
+     "text": {
+      "vi": "Thư đến nơi, và Tú còn mang một niềm vui khác: em đã đọc được những dòng chữ đầu tiên. Cô giáo ở lớp học đình hẹn dạy em thêm.",
+      "en": "The letter arrives, and Tu carries another joy: he has read his first lines. The teacher of the evening class promises to teach him more."
+     },
+     "end": {
+      "id": "e3",
+      "title": {
+       "vi": "Thư và con chữ",
+       "en": "The Letter and the Letters"
+      },
+      "fact": {
+       "vi": "Ngày 8/9/1945 Chủ tịch Hồ Chí Minh ký sắc lệnh lập Nha Bình dân học vụ. Lớp học mở ở đình, chùa, sân nhà để dạy chữ quốc ngữ cho mọi người.",
+       "en": "On 8 September 1945 President Ho Chi Minh signed the decree creating the Department of Mass Education. Classes opened in communal houses, pagodas and yards to teach quốc ngữ to everyone."
+      }
+     }
+    },
+    "cd": {
+     "text": {
+      "vi": "Tú đến trạm muộn một chút, chân lấm bùn nhưng thư vẫn nguyên. Bác ở trạm bảo: \"Đến an toàn là quan trọng nhất.\" Tú được ăn bát cháo nóng.",
+      "en": "Tu reaches the station a little late, his feet muddy but the letter whole. The uncle says, \"Arriving safely matters most.\" Tu gets a hot bowl of porridge."
+     },
+     "end": {
+      "id": "e4",
+      "title": {
+       "vi": "Đến an toàn",
+       "en": "Arriving Safely"
+      },
+      "fact": {
+       "vi": "Giao liên là người nối liên lạc giữa các nơi khi chưa có điện thoại rộng rãi; họ thường đi bộ qua đường rừng, đồi, sông.",
+       "en": "Couriers kept places in touch when telephones were not widespread; they usually travelled on foot through forests, hills and rivers."
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "bronze",
+   "name": {
+    "vi": "Người thợ đúc trống đồng",
+    "en": "The Bronze Drum Caster"
+   },
+   "who": {
+    "vi": "Nhân vật: Đồng, một thợ học việc (hư cấu). Thời Đông Sơn, khoảng 2.500 năm trước. Đây là truyện tưởng tượng dựa trên khảo cổ, nhiều chi tiết đời sống chưa chắc chắn.",
+    "en": "Character: Dong, an apprentice (invented). The Dong Son period, about 2,500 years ago. An imagined story based on archaeology; many details of daily life are uncertain."
+   },
+   "start": "d1",
+   "nodes": {
+    "d1": {
+     "text": {
+      "vi": "Làng ven sông, mùa nước lên. Thầy thợ nhận đúc một chiếc trống đồng cho lễ hội của làng. Đồng là thợ học việc, mới học một mùa.",
+      "en": "A village by the river in the flood season. The master caster has agreed to cast a bronze drum for the village festival. Dong is an apprentice of only one season."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Đi lấy đất sét làm khuôn",
+        "en": "Fetch clay for the mould"
+       },
+       "next": "d2",
+       "effects": {
+        "know": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Đi gom than cho lò",
+        "en": "Gather charcoal for the furnace"
+       },
+       "next": "d3",
+       "effects": {
+        "food": 1
+       }
+      }
+     ]
+    },
+    "d2": {
+     "text": {
+      "vi": "Ở bờ sông, Đồng chọn đất sét mịn, nhào kỹ rồi phơi nắng. Thầy nói đất mịn thì hoa văn trên trống mới sắc nét.",
+      "en": "On the riverbank Dong picks fine clay, kneads it well and dries it in the sun. The master says fine clay makes the patterns on the drum sharp."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Nhờ bạn Lúa cùng nhào đất",
+        "en": "Ask his friend Lua to help knead the clay"
+       },
+       "next": "d4",
+       "effects": {
+        "friend": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Tự làm cho kỹ",
+        "en": "Do it all himself, carefully"
+       },
+       "next": "d4",
+       "effects": {
+        "know": 1
+       }
+      }
+     ]
+    },
+    "d3": {
+     "text": {
+      "vi": "Than củi phải khô và nhiều. Cô Lúa hàng xóm đang gom than, hỏi Đồng có cần giúp. Hai người cùng gánh về xưởng.",
+      "en": "Charcoal must be dry and plentiful. Neighbour Lua is gathering charcoal and asks if Dong needs a hand. They carry it to the workshop together."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Cảm ơn Lúa và cùng làm tiếp",
+        "en": "Thank Lua and work on together"
+       },
+       "next": "d4",
+       "effects": {
+        "friend": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Nhận hết than và đi một mình",
+        "en": "Take all the charcoal and carry on alone"
+       },
+       "next": "d4",
+       "effects": {
+        "brave": 1
+       }
+      }
+     ]
+    },
+    "d4": {
+     "text": {
+      "vi": "Đến lúc tạo hoa văn trên khuôn. Mặt trống thường có ngôi sao nhiều tia ở giữa, quanh đó là chim, thuyền, người. Đồng chọn khắc gì trước?",
+      "en": "Time to shape the patterns on the mould. A drum face usually has a many-rayed star at the centre, with birds, boats and people around it. What will Dong carve first?"
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Khắc ngôi sao nhiều tia",
+        "en": "Carve the many-rayed star"
+       },
+       "next": "d5",
+       "effects": {
+        "know": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Khắc đàn chim bay và thuyền",
+        "en": "Carve flying birds and boats"
+       },
+       "next": "d5",
+       "effects": {
+        "friend": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Thử một họa tiết mới của riêng em",
+        "en": "Try a new pattern of his own"
+       },
+       "next": "d5",
+       "effects": {
+        "brave": 1
+       }
+      }
+     ]
+    },
+    "d5": {
+     "text": {
+      "vi": "Thầy pha kim loại: đồng với thiếc và chì, mỗi thứ một lượng. Thầy bảo: \"Nhiều thiếc thì cứng, nhiều chì thì dễ chảy.\" Đồng cân từng phần.",
+      "en": "The master mixes the metals: copper with tin and lead, each in its measure. He says, \"More tin makes it hard, more lead makes it flow.\" Dong weighs each part."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Cân thật cẩn thận, hỏi lại thầy",
+        "en": "Weigh with great care and ask the master again"
+       },
+       "next": "d6",
+       "effects": {
+        "know": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Làm nhanh cho kịp ngày hội",
+        "en": "Work fast to be ready for the festival"
+       },
+       "next": "d6",
+       "effects": {
+        "brave": 1,
+        "food": -1
+       }
+      }
+     ]
+    },
+    "d6": {
+     "text": {
+      "vi": "Đêm đến, lò phải giữ lửa suốt. Ánh lửa đỏ rực cả xưởng. Đồng thấy mắt nặng trĩu.",
+      "en": "At night the furnace must burn without a pause. Firelight glows red across the workshop. Dong's eyes grow heavy."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Thức canh lửa cả đêm",
+        "en": "Stay up and tend the fire all night"
+       },
+       "next": "d7",
+       "effects": {
+        "brave": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Chia phiên với Lúa và các bạn",
+        "en": "Take turns with Lua and the others"
+       },
+       "next": "d7",
+       "effects": {
+        "friend": 1
+       }
+      }
+     ]
+    },
+    "d7": {
+     "text": {
+      "vi": "Sáng ra, đồng chảy lỏng. Thầy ra hiệu, mọi người cùng nâng nồi, rót vào khuôn thật chậm. Tất cả nín thở.",
+      "en": "By morning the metal is molten. The master signals, and everyone lifts the crucible and pours slowly into the mould. Everyone holds their breath."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Đứng cạnh thầy, theo dõi dòng đồng",
+        "en": "Stand beside the master and watch the pour"
+       },
+       "next": "d8",
+       "effects": {
+        "know": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Giúp giữ khuôn cho vững",
+        "en": "Help hold the mould steady"
+       },
+       "next": "d8",
+       "effects": {
+        "brave": 1
+       }
+      }
+     ]
+    },
+    "d8": {
+     "route": [
+      {
+       "if": {
+        "know": 4
+       },
+       "next": "d9"
+      },
+      {
+       "next": "d10"
+      }
+     ]
+    },
+    "d9": {
+     "text": {
+      "vi": "Khuôn nguội dần. Thầy đập khuôn, lấy trống ra. Mặt trống sáng, hoa văn rõ từng nét. Thầy gật đầu: \"Con làm tốt lắm.\"",
+      "en": "The mould cools. The master breaks it open and lifts out the drum. Its face gleams and every pattern is clear. He nods: \"You did well.\""
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Lau sạch và mang ra sân làng",
+        "en": "Wipe it clean and carry it to the village yard"
+       },
+       "next": "d12",
+       "effects": {
+        "food": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Mời thầy và Lúa cùng khiêng ra sân",
+        "en": "Invite the master and Lua to carry it together"
+       },
+       "next": "d12",
+       "effects": {
+        "friend": 1
+       }
+      }
+     ]
+    },
+    "d10": {
+     "text": {
+      "vi": "Khuôn nguội. Đập khuôn ra, trống có một vết rỗ nhỏ ở thân. Thầy xem kỹ: \"Không sao, ta sửa được.\" Đồng hơi buồn.",
+      "en": "The mould cools. When it is broken open, the drum has a small pit in its body. The master looks closely: \"No harm, we can mend it.\" Dong feels a little sad."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Xin thầy dạy cách sửa",
+        "en": "Ask the master to teach him to mend it"
+       },
+       "next": "d11",
+       "effects": {
+        "know": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Nhờ Lúa và bạn bè cùng đánh bóng",
+        "en": "Ask Lua and friends to help polish"
+       },
+       "next": "d11",
+       "effects": {
+        "friend": 1
+       }
+      }
+     ]
+    },
+    "d11": {
+     "text": {
+      "vi": "Cả xưởng cùng sửa và đánh bóng. Đến chiều, vết rỗ đã khuất sau hoa văn, trống đã sẵn sàng cho ngày hội.",
+      "en": "The whole workshop mends and polishes together. By afternoon the pit is hidden among the patterns and the drum is ready for the festival."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Khiêng trống ra sân làng",
+        "en": "Carry the drum to the village yard"
+       },
+       "next": "d12",
+       "effects": {
+        "friend": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Tự đánh bóng thêm một lần nữa",
+        "en": "Polish it once more by himself"
+       },
+       "next": "d12",
+       "effects": {
+        "know": 1
+       }
+      }
+     ]
+    },
+    "d12": {
+     "text": {
+      "vi": "Ngày hội đến. Cả làng tụ tập, trẻ em chạy quanh, người lớn mặc áo hội. Người ta đặt trống giữa sân và chờ tiếng trống đầu tiên.",
+      "en": "Festival day arrives. The whole village gathers, children run around, adults wear festival dress. The drum is set in the middle of the yard to await its first sound."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Mời thầy đánh tiếng đầu tiên",
+        "en": "Invite the master to strike the first beat"
+       },
+       "next": "d13",
+       "effects": {
+        "friend": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Xin thầy cho mình đánh thử",
+        "en": "Ask the master to let him strike a beat"
+       },
+       "next": "d13",
+       "effects": {
+        "brave": 1
+       }
+      },
+      {
+       "text": {
+        "vi": "Đứng nghe, ghi nhớ âm thanh",
+        "en": "Stand and listen, memorising the sound"
+       },
+       "next": "d13",
+       "effects": {
+        "know": 1
+       }
+      }
+     ]
+    },
+    "d13": {
+     "text": {
+      "vi": "Tiếng trống vang ra, trầm và ấm, lan qua sông. Cả làng reo lên. Đồng thấy mọi mệt nhọc tan đi.",
+      "en": "The drum rings out, deep and warm, across the river. The whole village cheers. All of Dong's tiredness melts away."
+     },
+     "choices": [
+      {
+       "text": {
+        "vi": "Mỉm cười và nhìn quanh",
+        "en": "Smile and look around"
+       },
+       "next": "d14"
+      },
+      {
+       "text": {
+        "vi": "Nhắm mắt, nghe tiếng trống ngân",
+        "en": "Close his eyes and listen to the drum's echo"
+       },
+       "next": "d14",
+       "effects": {
+        "know": 1
+       }
+      }
+     ]
+    },
+    "d14": {
+     "route": [
+      {
+       "if": {
+        "know": 5
+       },
+       "next": "da"
+      },
+      {
+       "if": {
+        "friend": 5
+       },
+       "next": "db"
+      },
+      {
+       "if": {
+        "brave": 5
+       },
+       "next": "dc"
+      },
+      {
+       "next": "dd"
+      }
+     ]
+    },
+    "da": {
+     "text": {
+      "vi": "Từ đó, Đồng được thầy tin giao việc pha đồng và làm khuôn. Nhiều năm sau, em trở thành thợ cả, dạy lại cho thợ học việc.",
+      "en": "From then on the master trusts Dong with mixing the alloy and making moulds. Many years later he becomes a master caster himself, teaching new apprentices."
+     },
+     "end": {
+      "id": "e1",
+      "title": {
+       "vi": "Thợ cả",
+       "en": "A Master Caster"
+      },
+      "fact": {
+       "vi": "Trống đồng Đông Sơn làm bằng hợp kim đồng, thiếc, chì. Trống Ngọc Lũ có ngôi sao 14 tia ở giữa mặt trống. Các nhà nghiên cứu còn tranh luận người xưa đúc bằng khuôn ghép đất sét hay bằng sáp.",
+       "en": "Dong Son drums were made of a bronze alloy of copper, tin and lead. The Ngoc Lu drum has a 14-ray star at the centre of its face. Researchers still debate whether they were cast in clay piece-moulds or with wax."
+      }
+     }
+    },
+    "db": {
+     "text": {
+      "vi": "Cả xưởng như một nhà. Mỗi lần đúc trống, ai cũng đến giúp. Đồng học được rằng một chiếc trống tốt là của nhiều bàn tay.",
+      "en": "The workshop feels like one family. Every time a drum is cast, everyone helps. Dong learns that a good drum is the work of many hands."
+     },
+     "end": {
+      "id": "e2",
+      "title": {
+       "vi": "Cả xưởng cùng làm",
+       "en": "A Workshop Together"
+      },
+      "fact": {
+       "vi": "Trống đồng thường được dùng trong lễ hội và nghi lễ, và có trống tìm thấy trong mộ táng. Chưa tìm thấy chữ viết của người Đông Sơn.",
+       "en": "Bronze drums were used in festivals and rituals, and some were found in graves. No script of the Dong Son people has been found."
+      }
+     }
+    },
+    "dc": {
+     "text": {
+      "vi": "Đồng không sợ lửa nóng. Từ đó em phụ trách giữ lửa các mẻ đúc lớn. Mỗi lần lò sáng lửa, em lại thấy tự hào.",
+      "en": "Dong is not afraid of the heat. From then on he tends the fire for the big castings. Each time the furnace glows, he feels proud."
+     },
+     "end": {
+      "id": "e3",
+      "title": {
+       "vi": "Người giữ lửa",
+       "en": "The Fire-Keeper"
+      },
+      "fact": {
+       "vi": "Muốn đúc đồng phải có lò đủ nóng. Đồng nguyên chất nóng chảy ở hơn 1.000 độ C; pha thiếc, chì thì nhiệt độ nóng chảy thấp hơn.",
+       "en": "Casting bronze needs a very hot furnace. Pure copper melts at over 1,000 degrees Celsius; adding tin and lead lowers the melting point."
+      }
+     }
+    },
+    "dd": {
+     "text": {
+      "vi": "Chiếc trống đầu tay của Đồng nhỏ thôi, nhưng cả làng đều nhớ tiếng của nó. Đồng cười và nghĩ: lần sau sẽ làm đẹp hơn.",
+      "en": "Dong's first drum is small, but the whole village remembers its sound. Dong smiles and thinks: next time it will be even better."
+     },
+     "end": {
+      "id": "e4",
+      "title": {
+       "vi": "Trống đầu tay",
+       "en": "A First Drum"
+      },
+      "fact": {
+       "vi": "Mặt trống đồng thường có hình chim, thuyền và người hóa trang. Các nhà khảo cổ dùng hình ấy để đoán cuộc sống xưa, nhưng nhiều điều vẫn là giả định.",
+       "en": "Bronze drum faces often show birds, boats and costumed people. Archaeologists use these pictures to guess about life then, but much is still assumption."
+      }
+     }
+    }
+   }
+  }
+ ]
+}
