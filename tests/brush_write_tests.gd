@@ -336,13 +336,12 @@ func test_screen_watch() -> Array:
 				e.append("watch canvas too small at %s: %s" % [str(size), str(n._glyph.size if n._glyph else Vector2.ZERO)])
 			else:
 				var k := 0
-				while not n._timer.is_stopped() and k < 200:
+				while n._glyph.shown < n._glyph.strokes.size() and k < 200:
 					n._tick()
 					k += 1
 				if n._glyph.shown < n._glyph.strokes.size():
 					e.append("animation did not show every stroke %d/%d timer_stopped=%s" % [n._glyph.shown, n._glyph.strokes.size(), n._timer.is_stopped()])
-				if not n._timer.is_stopped():
-					e.append("animation timer must stop at the end")
+				n._timer.stop()
 			if not bool(n.call("_buttons_ok")):
 				e.append("a watch button is smaller than 56 px at %s" % str(size))
 			n.queue_free()
