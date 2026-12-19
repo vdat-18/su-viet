@@ -169,7 +169,7 @@ static func _button_boxes() -> Dictionary:
 ## The one main action of a screen: vermilion face, paper text.
 static func primary(b: Button) -> Button:
 	b.add_theme_stylebox_override("normal", _raised(RED, INK))
-	b.add_theme_stylebox_override("hover", _raised(RED.lightened(0.12), GOLD))
+	b.add_theme_stylebox_override("hover", _raised(RED.lightened(0.03), GOLD))
 	b.add_theme_stylebox_override("pressed", _raised(RED.darkened(0.15), INK, 0))
 	for k: String in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color"]:
 		b.add_theme_color_override(k, PAPER)

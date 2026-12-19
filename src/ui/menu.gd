@@ -79,6 +79,8 @@ func _ready() -> void:
 		b.add_theme_font_size_override("font_size", UI.fs(20))
 		b.autowrap_mode = TextServer.AUTOWRAP_OFF
 		row.add_child(b)
+	if get_viewport_rect().size.y >= 540.0:  # tall screens only: phones in landscape keep the short menu
+		left.add_child(load("res://src/ui/home_strip.gd").build(left))
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	root.add_child(spacer)

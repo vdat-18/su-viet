@@ -1,0 +1,106 @@
+{
+ "ac_title": {
+  "vi": "Dễ nhìn, dễ dùng",
+  "en": "Easy to See, Easy to Use"
+ },
+ "ac_btn": {
+  "vi": "Dễ nhìn, dễ dùng",
+  "en": "Easy to See, Easy to Use"
+ },
+ "ac_desc": {
+  "vi": "Chỉnh chữ to, màu rõ, bớt rung và bớt chuyển động, đọc to. Xem thử ngay.",
+  "en": "Bigger text, clearer colours, less shaking and motion, read aloud. See it live."
+ },
+ "ac_size": {
+  "vi": "Cỡ chữ",
+  "en": "Text size"
+ },
+ "ac_size_100": {
+  "vi": "Thường",
+  "en": "Normal"
+ },
+ "ac_size_115": {
+  "vi": "Lớn",
+  "en": "Large"
+ },
+ "ac_size_130": {
+  "vi": "Rất lớn",
+  "en": "Extra large"
+ },
+ "ac_contrast": {
+  "vi": "Màu rõ hơn (tương phản cao)",
+  "en": "Clearer colours (high contrast)"
+ },
+ "ac_motion": {
+  "vi": "Giảm chuyển động",
+  "en": "Reduce motion"
+ },
+ "ac_shake": {
+  "vi": "Rung màn hình khi đánh",
+  "en": "Screen shake in battle"
+ },
+ "ac_voice": {
+  "vi": "Đọc to bằng giọng nói (khi có)",
+  "en": "Read aloud with voice (when available)"
+ },
+ "ac_kid": {
+  "vi": "Chế độ dễ cho bé",
+  "en": "Easy mode for little ones"
+ },
+ "ac_kid_note": {
+  "vi": "Địch yếu hơn và tự đánh, bé chỉ cần di chuyển.",
+  "en": "Weaker enemies and auto attack; little ones only need to move."
+ },
+ "ac_labels": {
+  "vi": "Thêm chữ dưới các nút hình",
+  "en": "Show a word under picture buttons"
+ },
+ "ac_on": {
+  "vi": "Bật",
+  "en": "On"
+ },
+ "ac_off": {
+  "vi": "Tắt",
+  "en": "Off"
+ },
+ "ac_preview": {
+  "vi": "Xem trước",
+  "en": "Preview"
+ },
+ "ac_pv_title": {
+  "vi": "Thẻ mẫu: Chiến thắng Bạch Đằng",
+  "en": "Sample card: The Bach Dang victory"
+ },
+ "ac_pv_text": {
+  "vi": "Năm 938, Ngô Quyền cho cắm cọc dưới sông Bạch Đằng. Khi nước rút, thuyền giặc mắc cạn.",
+  "en": "In 938, Ngo Quyen had stakes planted in the Bach Dang river. When the tide fell, the enemy ships ran aground."
+ },
+ "ac_pv_btn": {
+  "vi": "Chơi tiếp",
+  "en": "Play on"
+ },
+ "ac_pv_ok": {
+  "vi": "Đúng: Ngô Quyền",
+  "en": "Right: Ngo Quyen"
+ },
+ "ac_pv_bad": {
+  "vi": "Sai: Lý Thường Kiệt",
+  "en": "Wrong: Ly Thuong Kiet"
+ },
+ "ac_pv_icon": {
+  "vi": "Nghe",
+  "en": "Listen"
+ },
+ "ac_reset": {
+  "vi": "Đặt lại mặc định",
+  "en": "Reset to defaults"
+ },
+ "ac_reset_done": {
+  "vi": "Đã đặt lại.",
+  "en": "Reset done."
+ },
+ "ac_saved": {
+  "vi": "Mọi thay đổi được lưu ngay.",
+  "en": "Every change is saved at once."
+ }
+}

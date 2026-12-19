@@ -76,6 +76,7 @@ func _ready() -> void:
 	apn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_child(apn)
 	Access.build_section(acc)
+	acc.add_child(UI.button(Loc.t("ac_btn"), func(): Fx.goto("access_panel", {"back": "settings"}), Vector2(260, 56)))
 	# everything below is for adults and tinkerers: folded away so a child sees a short page
 	var adv := VBoxContainer.new()
 	adv.add_theme_constant_override("separation", 16)

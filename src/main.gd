@@ -96,6 +96,7 @@ const SCENES := {
 	"era_runner": "res://src/ui/era_runner.gd",
 	"data_saver": "res://src/ui/data_saver.gd",
 	"bedtime": "res://src/ui/bedtime.gd",
+	"access_panel": "res://src/ui/access_panel.gd",
 	"game_picker": "res://src/ui/game_picker.gd",
 	"word_guess": "res://src/ui/word_guess.gd",
 	"share_card": "res://src/ui/share_card.gd",
@@ -226,6 +227,8 @@ func goto(scene: String, args: Dictionary = {}) -> void:
 
 
 func _swap(scene: String, args: Dictionary) -> void:
+	if scene != "menu" and scene != "settings" and scene != "explore" and scene != "results":  # opening a game counts for the daily streak
+		load("res://src/ui/home_strip.gd").record_play()
 	if current:
 		current.queue_free()
 		current = null
