@@ -23,6 +23,7 @@ var _next := -1  # index of the episode to do next, -1 when everything is finish
 var _selected := -1
 var _pulse: Control
 var _time := 0.0
+var _since_draw := 0.0
 
 
 func _ready() -> void:
@@ -177,7 +178,10 @@ func _add_marker() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
-	_pulse.queue_redraw()
+	_since_draw += delta
+	if _since_draw >= 0.05:  # 20 redraws a second is plenty for a slow ring
+		_since_draw = 0.0
+		_pulse.queue_redraw()
 
 
 func _add_node(i: int) -> void:

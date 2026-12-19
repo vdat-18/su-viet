@@ -21,6 +21,11 @@ func _ready() -> void:
 	_btn.add_theme_font_size_override("font_size", 22)
 	_btn.icon = QuizPanel.speaker_icon(22)  # drawn in code: the web font has no emoji
 	_btn.pressed.connect(_toggle)
+	var t := Timer.new()  # state check 3 times a second instead of every frame
+	t.wait_time = 0.33
+	t.autostart = true
+	t.timeout.connect(_poll)
+	add_child(t)
 	_btn.mouse_entered.connect(func(): _btn.modulate.a = 1.0)
 	_btn.mouse_exited.connect(func(): _btn.modulate.a = 0.6)
 	add_child(_btn)
@@ -41,7 +46,7 @@ func _place() -> void:
 
 
 ## Hidden during a battle (the touch stick lives there; the pause menu has its own sound sliders).
-func _process(_delta: float) -> void:
+func _poll() -> void:
 	var cur: Node = Fx.main.current if Fx.main else null
 	_btn.visible = not (cur != null and cur.has_method("_open_pause"))
 	var want := bool(Save.get_v("muted", false))  # another pupil profile may have been picked

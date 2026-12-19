@@ -1,0 +1,26 @@
+{
+ "check": true,
+ "note": "AI draft - needs a teacher's review. Questions come from the episode quizzes; friends are short invented quips (not quotes).",
+ "friends": [
+  {"id": "guide", "acc": 0.04,
+   "name": {"vi": "Ông Sử", "en": "Old Master Su"},
+   "role": {"vi": "người dẫn chuyện của trò chơi (nhân vật hư cấu)", "en": "the game's storyteller (a made-up character)"},
+   "sure": {"vi": "Ông nhớ rõ lắm! Chọn %s nhé.", "en": "I remember this well! Pick %s."},
+   "unsure": {"vi": "Hừm... Ông đoán là %s, nhưng chưa chắc đâu.", "en": "Hmm... I guess %s, but I'm not certain."}},
+  {"id": "chuvanan", "acc": 0.0,
+   "name": {"vi": "Thầy Chu Văn An", "en": "Teacher Chu Van An"},
+   "role": {"vi": "thầy giáo nổi tiếng thời Trần", "en": "a famous teacher of the Tran era"},
+   "sure": {"vi": "Bài này thầy từng giảng. Đáp án %s!", "en": "I once taught this lesson. It's %s!"},
+   "unsure": {"vi": "Thầy hơi lấn cấn, nghiêng về %s. Em cân nhắc nhé.", "en": "I'm a bit unsure, leaning to %s. Think it over."}},
+  {"id": "luongthevinh", "acc": -0.02,
+   "name": {"vi": "Trạng Lương Thế Vinh", "en": "Scholar Luong The Vinh"},
+   "role": {"vi": "Trạng nguyên năm 1463, giỏi toán", "en": "top scholar in 1463, good at maths"},
+   "sure": {"vi": "Tính đi tính lại, chắc chắn là %s.", "en": "I've checked it over and over: it's %s."},
+   "unsure": {"vi": "Ta tính ra %s, nhưng sai số vẫn còn.", "en": "I work out %s, but there may be an error."}},
+  {"id": "lequydon", "acc": 0.02,
+   "name": {"vi": "Nhà bác học Lê Quý Đôn", "en": "Scholar Le Quy Don"},
+   "role": {"vi": "học giả thế kỷ 18, hay chép sách", "en": "an 18th-century scholar who wrote many books"},
+   "sure": {"vi": "Trong sách ta có ghi: %s.", "en": "My books say so: %s."},
+   "unsure": {"vi": "Ta mang máng là %s, em kiểm tra thêm nhé.", "en": "I vaguely recall %s; please double-check."}}
+ ]
+}

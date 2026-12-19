@@ -16,6 +16,8 @@ const IDLE_SCREENS := ["menu", "settings", "explore", "journey", "timeline", "co
 	"search", "gallery", "wardrobe", "journal", "today", "season", "tactics_codex", "vocab", "first_run"]
 const ROOT_SCREENS := ["menu", "first_run"]  # Android back leaves the app from these
 
+const POLL_SEC := 0.25
+var _last_ms := 0
 var _screen := ""
 var _quiet := 0.0
 var _focused := true
@@ -153,14 +155,27 @@ static func apply() -> void:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	set_process(false)
 	if automated():
-		set_process(false)
 		set_process_input(false)
 		return
 	apply()
+	_last_ms = Time.get_ticks_msec()
+	var t := Timer.new()  # polling 4 times a second is enough: pace() only reacts to seconds-long idleness
+	t.wait_time = POLL_SEC
+	t.autostart = true
+	t.process_mode = Node.PROCESS_MODE_ALWAYS
+	t.timeout.connect(_poll)
+	add_child(t)
 
 
-func _process(delta: float) -> void:
+func _poll() -> void:
+	var now := Time.get_ticks_msec()
+	_tick(minf(float(now - _last_ms) / 1000.0, 5.0))  # real elapsed time: ticks stretch while the engine rests
+	_last_ms = now
+
+
+func _tick(delta: float) -> void:
 	var main: Node = Fx.main
 	var cur: Node = main.get("current") if main != null else null
 	var screen := ""

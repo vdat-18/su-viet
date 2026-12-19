@@ -36,6 +36,7 @@ var _moves := 0
 var _found := 0
 var _pairs := 0
 var _time := 0.0
+var _shown_sec := -1
 var _running := false
 var _finished := false
 
@@ -112,7 +113,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _running and not _finished:
 		_time += delta
-		_stats_time.text = Loc.t("mm_time") % _clock(_time)
+		var s := int(_time)
+		if s != _shown_sec:  # the label only changes once a second
+			_shown_sec = s
+			_stats_time.text = Loc.t("mm_time") % _clock(_time)
 
 
 static func _clock(t: float) -> String:
@@ -255,6 +259,7 @@ func new_game() -> void:
 	_moves = 0
 	_found = 0
 	_time = 0.0
+	_shown_sec = -1
 	_running = false
 	_finished = false
 	var pairs := build_pairs(_mode, _size, _rng)

@@ -1,0 +1,2406 @@
+{
+"note": "Word chain names. AI draft: the short notes need a teacher's review. Empty vi/en = no note.",
+"check": true,
+"names": [
+{
+"n": "Hùng Vương",
+"vi": "Các vua Hùng, theo truyền thuyết, dựng nước Văn Lang.",
+"en": "The Hung Kings, by legend, founded Van Lang."
+},
+{
+"n": "An Dương Vương",
+"vi": "Theo sử cũ, vua nước Âu Lạc, đóng đô ở Cổ Loa.",
+"en": "By old histories, king of Au Lac, with his capital at Co Loa."
+},
+{
+"n": "Thục Phán",
+"vi": "Tên của An Dương Vương theo sử cũ.",
+"en": "The name of An Duong Vuong in old histories."
+},
+{
+"n": "Triệu Đà",
+"vi": "Người lập nước Nam Việt, theo sử cũ đã sáp nhập Âu Lạc.",
+"en": "Founder of Nam Viet, who by old histories took over Au Lac."
+},
+{
+"n": "Hai Bà Trưng",
+"vi": "Trưng Trắc và Trưng Nhị, khởi nghĩa năm 40.",
+"en": "Trung Trac and Trung Nhi, who rose up in the year 40."
+},
+{
+"n": "Trưng Trắc",
+"vi": "Chị của Hai Bà Trưng, xưng vương sau khởi nghĩa năm 40.",
+"en": "The elder of the Trung sisters, who took the title of queen after the 40 uprising."
+},
+{
+"n": "Trưng Nhị",
+"vi": "Em của Trưng Trắc, cùng chị khởi nghĩa.",
+"en": "Trung Trac's younger sister, who rose up with her."
+},
+{
+"n": "Bà Triệu",
+"vi": "Triệu Thị Trinh, nữ lãnh đạo khởi nghĩa giữa thế kỷ 3.",
+"en": "Trieu Thi Trinh, a woman who led an uprising in the mid 3rd century."
+},
+{
+"n": "Triệu Thị Trinh",
+"vi": "Tên thật của Bà Triệu.",
+"en": "The given name of Ba Trieu."
+},
+{
+"n": "Lý Bí",
+"vi": "Lãnh đạo khởi nghĩa, lập nước Vạn Xuân năm 544.",
+"en": "Led an uprising and founded Van Xuan in 544."
+},
+{
+"n": "Lý Nam Đế",
+"vi": "Danh xưng của Lý Bí khi lên ngôi.",
+"en": "The title Ly Bi took when he became emperor."
+},
+{
+"n": "Triệu Quang Phục",
+"vi": "Người tiếp tục kháng chiến sau Lý Nam Đế.",
+"en": "Continued the resistance after Ly Nam De."
+},
+{
+"n": "Mai Thúc Loan",
+"vi": "Lãnh đạo khởi nghĩa đầu thế kỷ 8, được gọi là Mai Hắc Đế.",
+"en": "Led an uprising in the early 8th century, called Mai Hac De."
+},
+{
+"n": "Mai Hắc Đế",
+"vi": "Tên gọi khác của Mai Thúc Loan.",
+"en": "Another name of Mai Thuc Loan."
+},
+{
+"n": "Phùng Hưng",
+"vi": "Lãnh đạo khởi nghĩa cuối thế kỷ 8, về sau được tôn là Bố Cái Đại Vương.",
+"en": "Led an uprising in the late 8th century, later honoured as Bo Cai Dai Vuong."
+},
+{
+"n": "Bố Cái Đại Vương",
+"vi": "Danh hiệu người đời sau tôn Phùng Hưng.",
+"en": "The title later generations gave Phung Hung."
+},
+{
+"n": "Khúc Thừa Dụ",
+"vi": "Người giành quyền tự chủ cho đất nước năm 905.",
+"en": "Won self-rule for the country in 905."
+},
+{
+"n": "Khúc Hạo",
+"vi": "Con của Khúc Thừa Dụ, tiếp tục xây dựng nền tự chủ.",
+"en": "Son of Khuc Thua Du, who kept building self-rule."
+},
+{
+"n": "Dương Đình Nghệ",
+"vi": "Đánh đuổi quân Nam Hán, giữ quyền tự chủ đầu thế kỷ 10.",
+"en": "Drove out the Southern Han and kept self-rule in the early 10th century."
+},
+{
+"n": "Ngô Quyền",
+"vi": "Thắng quân Nam Hán trên sông Bạch Đằng năm 938, rồi xưng vương.",
+"en": "Beat the Southern Han on the Bach Dang in 938, then took the title of king."
+},
+{
+"n": "Đinh Bộ Lĩnh",
+"vi": "Dẹp loạn sứ quân, lên ngôi hoàng đế, đóng đô ở Hoa Lư.",
+"en": "Ended the warlord period, became emperor and set his capital at Hoa Lu."
+},
+{
+"n": "Đinh Tiên Hoàng",
+"vi": "Hoàng đế đầu tiên của nhà Đinh, đặt tên nước là Đại Cồ Việt.",
+"en": "First emperor of the Dinh dynasty, who named the country Dai Co Viet."
+},
+{
+"n": "Đinh Liễn",
+"vi": "Con trai của Đinh Tiên Hoàng.",
+"en": "A son of Dinh Tien Hoang."
+},
+{
+"n": "Dương Vân Nga",
+"vi": "Hoàng hậu thời Đinh và thời Tiền Lê.",
+"en": "An empress in the Dinh and Early Le periods."
+},
+{
+"n": "Lê Hoàn",
+"vi": "Lên ngôi năm 980, chỉ huy cuộc kháng chiến chống quân Tống.",
+"en": "Took the throne in 980 and led the resistance against the Song army."
+},
+{
+"n": "Lê Đại Hành",
+"vi": "Tên hiệu của vua Lê Hoàn.",
+"en": "The reign title of King Le Hoan."
+},
+{
+"n": "Lý Công Uẩn",
+"vi": "Lập nhà Lý, dời đô ra Thăng Long năm 1010.",
+"en": "Founded the Ly dynasty and moved the capital to Thang Long in 1010."
+},
+{
+"n": "Lý Thái Tổ",
+"vi": "Tên hiệu của vua Lý Công Uẩn.",
+"en": "The reign title of King Ly Cong Uan."
+},
+{
+"n": "Lý Thái Tông",
+"vi": "Vua nhà Lý, con của Lý Thái Tổ.",
+"en": "A Ly king, son of Ly Thai To."
+},
+{
+"n": "Lý Thánh Tông",
+"vi": "Vua nhà Lý, đặt quốc hiệu Đại Việt năm 1054.",
+"en": "A Ly king who named the country Dai Viet in 1054."
+},
+{
+"n": "Lý Nhân Tông",
+"vi": "Vua nhà Lý, trị vì thời Lý Thường Kiệt.",
+"en": "A Ly king who reigned in the time of Ly Thuong Kiet."
+},
+{
+"n": "Lý Thường Kiệt",
+"vi": "Danh tướng nhà Lý, chỉ huy kháng chiến chống Tống 1075–1077.",
+"en": "Great Ly general who led the resistance against the Song in 1075-1077."
+},
+{
+"n": "Ỷ Lan",
+"vi": "Nguyên phi của vua Lý Thánh Tông.",
+"en": "A consort of King Ly Thanh Tong."
+},
+{
+"n": "Trần Thái Tông",
+"vi": "Vua đầu tiên của nhà Trần.",
+"en": "The first king of the Tran dynasty."
+},
+{
+"n": "Trần Thủ Độ",
+"vi": "Quan lớn thời đầu nhà Trần.",
+"en": "A high official in the early Tran dynasty."
+},
+{
+"n": "Trần Hưng Đạo",
+"vi": "Trần Quốc Tuấn, người chỉ huy kháng chiến chống Mông–Nguyên.",
+"en": "Tran Quoc Tuan, commander of the resistance against the Mongol-Yuan."
+},
+{
+"n": "Trần Quốc Tuấn",
+"vi": "Tên thật của Trần Hưng Đạo.",
+"en": "The given name of Tran Hung Dao."
+},
+{
+"n": "Trần Nhân Tông",
+"vi": "Vua nhà Trần, sau xuất gia, lập Thiền phái Trúc Lâm.",
+"en": "A Tran king who later became a monk and founded the Truc Lam school."
+},
+{
+"n": "Trần Quang Khải",
+"vi": "Danh tướng nhà Trần thời chống Mông–Nguyên.",
+"en": "A famous Tran general in the wars against the Mongol-Yuan."
+},
+{
+"n": "Trần Bình Trọng",
+"vi": "Tướng nhà Trần, hy sinh khi chống quân Nguyên.",
+"en": "A Tran general who died fighting the Yuan army."
+},
+{
+"n": "Phạm Ngũ Lão",
+"vi": "Tướng nhà Trần.",
+"en": "A Tran general."
+},
+{
+"n": "Yết Kiêu",
+"vi": "Người thân cận của Trần Hưng Đạo, giỏi bơi lội.",
+"en": "A close follower of Tran Hung Dao, known as a strong swimmer."
+},
+{
+"n": "Dã Tượng",
+"vi": "Người thân cận của Trần Hưng Đạo.",
+"en": "A close follower of Tran Hung Dao."
+},
+{
+"n": "Trần Khánh Dư",
+"vi": "Tướng nhà Trần, thắng trận Vân Đồn năm 1288.",
+"en": "A Tran general who won at Van Don in 1288."
+},
+{
+"n": "Trương Hán Siêu",
+"vi": "Danh sĩ thời Trần.",
+"en": "A scholar of the Tran period."
+},
+{
+"n": "Chu Văn An",
+"vi": "Nhà giáo nổi tiếng thời Trần.",
+"en": "A famous teacher of the Tran period."
+},
+{
+"n": "Hồ Quý Ly",
+"vi": "Lập nhà Hồ năm 1400.",
+"en": "Founded the Ho dynasty in 1400."
+},
+{
+"n": "Hồ Hán Thương",
+"vi": "Vua nhà Hồ.",
+"en": "A king of the Ho dynasty."
+},
+{
+"n": "Lê Lợi",
+"vi": "Lãnh đạo khởi nghĩa Lam Sơn, lập nhà Hậu Lê năm 1428.",
+"en": "Led the Lam Son uprising and founded the Later Le dynasty in 1428."
+},
+{
+"n": "Lê Thái Tổ",
+"vi": "Tên hiệu của vua Lê Lợi.",
+"en": "The reign title of King Le Loi."
+},
+{
+"n": "Nguyễn Trãi",
+"vi": "Người giúp Lê Lợi, tác giả Bình Ngô đại cáo.",
+"en": "Adviser of Le Loi and author of the Binh Ngo Dai Cao."
+},
+{
+"n": "Lê Lai",
+"vi": "Tướng Lam Sơn, được nhớ vì đã giúp Lê Lợi thoát hiểm.",
+"en": "A Lam Son officer remembered for helping Le Loi escape danger."
+},
+{
+"n": "Lê Thánh Tông",
+"vi": "Vua nhà Lê, trị vì thời thịnh trị 1460–1497.",
+"en": "A Le king who reigned in a prosperous era, 1460-1497."
+},
+{
+"n": "Lê Quý Đôn",
+"vi": "Nhà bác học thế kỷ 18.",
+"en": "A great scholar of the 18th century."
+},
+{
+"n": "Lương Thế Vinh",
+"vi": "Nhà toán học và là trạng nguyên thời Lê.",
+"en": "A mathematician and top graduate of the Le period."
+},
+{
+"n": "Ngô Sĩ Liên",
+"vi": "Sử gia thời Lê, soạn bộ Đại Việt sử ký toàn thư.",
+"en": "A Le-era historian who compiled the Dai Viet su ky toan thu."
+},
+{
+"n": "Mạc Đăng Dung",
+"vi": "Lập nhà Mạc năm 1527.",
+"en": "Founded the Mac dynasty in 1527."
+},
+{
+"n": "Nguyễn Bỉnh Khiêm",
+"vi": "Nhà thơ, nhà giáo nổi tiếng thế kỷ 16.",
+"en": "A famous poet and teacher of the 16th century."
+},
+{
+"n": "Trịnh Kiểm",
+"vi": "Người đặt nền cho quyền lực của các chúa Trịnh.",
+"en": "Laid the base for the power of the Trinh lords."
+},
+{
+"n": "Nguyễn Hoàng",
+"vi": "Chúa Nguyễn đầu tiên, vào cai quản vùng đất phía Nam năm 1558.",
+"en": "The first Nguyen lord, who went to govern the south in 1558."
+},
+{
+"n": "Đào Duy Từ",
+"vi": "Mưu sĩ giúp các chúa Nguyễn ở Đàng Trong.",
+"en": "An adviser of the Nguyen lords in Dang Trong."
+},
+{
+"n": "Nguyễn Huệ",
+"vi": "Tức Quang Trung, người anh hùng Tây Sơn.",
+"en": "Also Quang Trung, the Tay Son hero."
+},
+{
+"n": "Quang Trung",
+"vi": "Hoàng đế nhà Tây Sơn, đại thắng quân Thanh năm 1789.",
+"en": "Emperor of the Tay Son, who won a great victory over the Qing army in 1789."
+},
+{
+"n": "Nguyễn Nhạc",
+"vi": "Anh cả của ba anh em Tây Sơn.",
+"en": "The eldest of the three Tay Son brothers."
+},
+{
+"n": "Nguyễn Lữ",
+"vi": "Một trong ba anh em Tây Sơn.",
+"en": "One of the three Tay Son brothers."
+},
+{
+"n": "Bùi Thị Xuân",
+"vi": "Nữ tướng thời Tây Sơn.",
+"en": "A woman general of the Tay Son era."
+},
+{
+"n": "Trần Quang Diệu",
+"vi": "Tướng thời Tây Sơn.",
+"en": "A general of the Tay Son era."
+},
+{
+"n": "Ngô Thì Nhậm",
+"vi": "Danh sĩ thời Tây Sơn.",
+"en": "A scholar of the Tay Son era."
+},
+{
+"n": "Nguyễn Ánh",
+"vi": "Người sau này lên ngôi, hiệu là Gia Long.",
+"en": "Later became king under the reign title Gia Long."
+},
+{
+"n": "Gia Long",
+"vi": "Vua đầu tiên của nhà Nguyễn, lên ngôi năm 1802.",
+"en": "First king of the Nguyen dynasty, crowned in 1802."
+},
+{
+"n": "Minh Mạng",
+"vi": "Vua nhà Nguyễn, đặt quốc hiệu Đại Nam.",
+"en": "A Nguyen king who named the country Dai Nam."
+},
+{
+"n": "Thiệu Trị",
+"vi": "Vua nhà Nguyễn, con của vua Minh Mạng.",
+"en": "A Nguyen king, son of King Minh Mang."
+},
+{
+"n": "Tự Đức",
+"vi": "Vua nhà Nguyễn, trị vì khi thực dân Pháp tấn công.",
+"en": "A Nguyen king who reigned as French colonial forces attacked."
+},
+{
+"n": "Nguyễn Tri Phương",
+"vi": "Danh tướng triều Nguyễn, chống Pháp.",
+"en": "A famous Nguyen general who resisted the French."
+},
+{
+"n": "Nguyễn Trường Tộ",
+"vi": "Người đề nghị canh tân đất nước thế kỷ 19.",
+"en": "Proposed reforms for the country in the 19th century."
+},
+{
+"n": "Hàm Nghi",
+"vi": "Vị vua yêu nước, ra chiếu Cần Vương năm 1885.",
+"en": "A patriotic king who issued the Can Vuong edict in 1885."
+},
+{
+"n": "Tôn Thất Thuyết",
+"vi": "Đại thần chủ chiến, phò vua Hàm Nghi.",
+"en": "A court minister who wanted to fight and supported King Ham Nghi."
+},
+{
+"n": "Trương Định",
+"vi": "Lãnh đạo nghĩa quân chống Pháp ở Nam Kỳ.",
+"en": "Led resistance fighters against the French in Nam Ky."
+},
+{
+"n": "Nguyễn Trung Trực",
+"vi": "Người chỉ huy đốt tàu Hy Vọng của Pháp năm 1861.",
+"en": "The commander who burned the French ship Esperance in 1861."
+},
+{
+"n": "Phan Đình Phùng",
+"vi": "Lãnh đạo khởi nghĩa Hương Khê trong phong trào Cần Vương.",
+"en": "Led the Huong Khe uprising in the Can Vuong movement."
+},
+{
+"n": "Hoàng Hoa Thám",
+"vi": "Lãnh đạo khởi nghĩa Yên Thế chống Pháp.",
+"en": "Led the Yen The uprising against the French."
+},
+{
+"n": "Phan Bội Châu",
+"vi": "Nhà yêu nước, người khởi xướng phong trào Đông Du.",
+"en": "A patriot who started the Dong Du movement."
+},
+{
+"n": "Phan Châu Trinh",
+"vi": "Nhà yêu nước chủ trương khai dân trí, chấn dân khí.",
+"en": "A patriot who urged raising people's knowledge and spirit."
+},
+{
+"n": "Nguyễn Thái Học",
+"vi": "Lãnh đạo khởi nghĩa Yên Bái năm 1930.",
+"en": "Led the Yen Bai uprising in 1930."
+},
+{
+"n": "Trần Phú",
+"vi": "Tổng Bí thư đầu tiên của Đảng Cộng sản Việt Nam.",
+"en": "The first General Secretary of the Communist Party of Vietnam."
+},
+{
+"n": "Hồ Chí Minh",
+"vi": "Đọc Tuyên ngôn Độc lập ngày 2 tháng 9 năm 1945.",
+"en": "Read the Declaration of Independence on 2 September 1945."
+},
+{
+"n": "Nguyễn Tất Thành",
+"vi": "Tên thời trẻ của Hồ Chí Minh.",
+"en": "The youthful name of Ho Chi Minh."
+},
+{
+"n": "Nguyễn Ái Quốc",
+"vi": "Tên Hồ Chí Minh dùng khi hoạt động ở nước ngoài.",
+"en": "A name Ho Chi Minh used in his activities abroad."
+},
+{
+"n": "Võ Nguyên Giáp",
+"vi": "Đại tướng, chỉ huy chiến dịch Điện Biên Phủ.",
+"en": "The general who commanded the Dien Bien Phu campaign."
+},
+{
+"n": "Kim Đồng",
+"vi": "Thiếu niên liên lạc nổi tiếng ở Cao Bằng.",
+"en": "A well-known young messenger in Cao Bang."
+},
+{
+"n": "Nguyễn Du",
+"vi": "Đại thi hào, tác giả Truyện Kiều.",
+"en": "A great poet, author of The Tale of Kieu."
+},
+{
+"n": "Hồ Xuân Hương",
+"vi": "Nữ thi sĩ nổi tiếng cuối thế kỷ 18, đầu thế kỷ 19.",
+"en": "A famous woman poet of the late 18th and early 19th century."
+},
+{
+"n": "Nguyễn Đình Chiểu",
+"vi": "Nhà thơ yêu nước, tác giả Lục Vân Tiên.",
+"en": "A patriotic poet, author of Luc Van Tien."
+},
+{
+"n": "Nguyễn Công Trứ",
+"vi": "Quan nhà Nguyễn, nổi tiếng với việc khai hoang lập ấp.",
+"en": "A Nguyen official known for reclaiming land and founding villages."
+},
+{
+"n": "Đoàn Thị Điểm",
+"vi": "Nữ sĩ nổi tiếng thế kỷ 18.",
+"en": "A famous woman writer of the 18th century."
+},
+{
+"n": "Lê Văn Hưu",
+"vi": "Sử gia thời Trần, soạn bộ Đại Việt sử ký.",
+"en": "A Tran historian who wrote the Dai Viet su ky."
+},
+{
+"n": "Lạc Long Quân",
+"vi": "Theo truyền thuyết, cha của các vua Hùng.",
+"en": "In legend, the father of the Hung Kings."
+},
+{
+"n": "Âu Cơ",
+"vi": "Theo truyền thuyết, mẹ của các vua Hùng.",
+"en": "In legend, the mother of the Hung Kings."
+},
+{
+"n": "Lang Liêu",
+"vi": "Hoàng tử trong truyền thuyết bánh chưng, bánh giầy.",
+"en": "The prince in the legend of banh chung and banh giay."
+},
+{
+"n": "Sơn Tinh",
+"vi": "Thần núi Tản Viên trong truyền thuyết.",
+"en": "The mountain spirit of Tan Vien in legend."
+},
+{
+"n": "Thủy Tinh",
+"vi": "Thần nước trong truyền thuyết Sơn Tinh, Thủy Tinh.",
+"en": "The water spirit in the legend of Son Tinh and Thuy Tinh."
+},
+{
+"n": "Thánh Gióng",
+"vi": "Cậu bé làng Phù Đổng đánh giặc trong truyền thuyết.",
+"en": "The boy of Phu Dong village who fought invaders in legend."
+},
+{
+"n": "Phù Đổng",
+"vi": "Làng quê của Thánh Gióng theo truyền thuyết.",
+"en": "Thanh Giong's home village in legend."
+},
+{
+"n": "Mỵ Châu",
+"vi": "Con gái An Dương Vương trong truyền thuyết nỏ thần.",
+"en": "An Duong Vuong's daughter in the legend of the magic crossbow."
+},
+{
+"n": "Trọng Thủy",
+"vi": "Nhân vật trong truyền thuyết Mỵ Châu, Trọng Thủy.",
+"en": "A character in the legend of My Chau and Trong Thuy."
+},
+{
+"n": "Nỏ Thần",
+"vi": "Chiếc nỏ kỳ diệu trong truyền thuyết An Dương Vương.",
+"en": "The magic crossbow in the legend of An Duong Vuong."
+},
+{
+"n": "Kim Quy",
+"vi": "Rùa vàng trong truyền thuyết An Dương Vương.",
+"en": "The Golden Turtle in the legend of An Duong Vuong."
+},
+{
+"n": "Chử Đồng Tử",
+"vi": "Nhân vật trong truyền thuyết dân gian.",
+"en": "A character of a folk legend."
+},
+{
+"n": "Mai An Tiêm",
+"vi": "Nhân vật trong truyền thuyết về quả dưa hấu.",
+"en": "A character in the legend of the watermelon."
+},
+{
+"n": "Hồ Gươm",
+"vi": "Hồ giữa Hà Nội, gắn với truyền thuyết trả gươm thần.",
+"en": "The lake in Hanoi tied to the legend of the returned magic sword."
+},
+{
+"n": "Bánh Chưng",
+"vi": "Bánh truyền thống gắn với truyền thuyết Lang Liêu.",
+"en": "A traditional cake tied to the legend of Lang Lieu."
+},
+{
+"n": "Bánh Giầy",
+"vi": "Bánh truyền thống gắn với truyền thuyết Lang Liêu.",
+"en": "A traditional cake tied to the legend of Lang Lieu."
+},
+{
+"n": "Giỗ Tổ",
+"vi": "Ngày tưởng nhớ các vua Hùng, mùng 10 tháng 3 âm lịch.",
+"en": "The day remembering the Hung Kings, on the 10th of the 3rd lunar month."
+},
+{
+"n": "Tản Viên",
+"vi": "Ngọn núi gắn với truyền thuyết Sơn Tinh.",
+"en": "The mountain tied to the legend of Son Tinh."
+},
+{
+"n": "Văn Lang",
+"vi": "Nhà nước của các vua Hùng theo truyền thuyết và sử cũ.",
+"en": "The state of the Hung Kings, by legend and old histories."
+},
+{
+"n": "Âu Lạc",
+"vi": "Nước của An Dương Vương, theo sử cũ.",
+"en": "The country of An Duong Vuong, by old histories."
+},
+{
+"n": "Nam Việt",
+"vi": "Nước do Triệu Đà lập, theo sử cũ.",
+"en": "The country founded by Trieu Da, by old histories."
+},
+{
+"n": "Giao Chỉ",
+"vi": "Tên một vùng đất thời Bắc thuộc.",
+"en": "The name of a region during Northern rule."
+},
+{
+"n": "An Nam",
+"vi": "Tên gọi vùng đất ta thời Bắc thuộc và về sau.",
+"en": "A name for our land in the time of Northern rule and after."
+},
+{
+"n": "Vạn Xuân",
+"vi": "Quốc hiệu do Lý Nam Đế đặt năm 544.",
+"en": "The country name set by Ly Nam De in 544."
+},
+{
+"n": "Đại Cồ Việt",
+"vi": "Quốc hiệu thời Đinh và Tiền Lê.",
+"en": "The country name in the Dinh and Early Le times."
+},
+{
+"n": "Đại Việt",
+"vi": "Quốc hiệu từ thời Lý, dùng nhiều thế kỷ.",
+"en": "The country name from the Ly period, used for centuries."
+},
+{
+"n": "Đại Ngu",
+"vi": "Quốc hiệu thời nhà Hồ.",
+"en": "The country name in the Ho dynasty."
+},
+{
+"n": "Đại Nam",
+"vi": "Quốc hiệu thời Nguyễn, từ thời Minh Mạng.",
+"en": "The country name in the Nguyen dynasty, from Minh Mang's reign."
+},
+{
+"n": "Việt Nam",
+"vi": "Tên nước ta ngày nay.",
+"en": "Our country's name today."
+},
+{
+"n": "Chăm Pa",
+"vi": "Vương quốc cổ của người Chăm ở miền Trung.",
+"en": "An old kingdom of the Cham people in central Vietnam."
+},
+{
+"n": "Phù Nam",
+"vi": "Vương quốc cổ ở Nam Bộ, gắn với văn hóa Óc Eo.",
+"en": "An old kingdom in the south, linked to the Oc Eo culture."
+},
+{
+"n": "Nam Hán",
+"vi": "Nước ở phương Bắc bị Ngô Quyền đánh bại năm 938.",
+"en": "The northern state beaten by Ngo Quyen in 938."
+},
+{
+"n": "Nhà Hán",
+"vi": "Triều đại phương Bắc từng cai trị nước ta.",
+"en": "A northern dynasty that once ruled our land."
+},
+{
+"n": "Nhà Tống",
+"vi": "Triều đại phương Bắc, bị Lê Hoàn và Lý Thường Kiệt đánh bại.",
+"en": "A northern dynasty beaten by Le Hoan and Ly Thuong Kiet."
+},
+{
+"n": "Nhà Nguyên",
+"vi": "Triều đại của người Mông Cổ, ba lần đánh Đại Việt.",
+"en": "The Mongol dynasty that attacked Dai Viet three times."
+},
+{
+"n": "Nhà Thanh",
+"vi": "Triều đại phương Bắc, bị Quang Trung đánh bại năm 1789.",
+"en": "A northern dynasty beaten by Quang Trung in 1789."
+},
+{
+"n": "Nhà Minh",
+"vi": "Triều đại phương Bắc, đô hộ nước ta đầu thế kỷ 15.",
+"en": "A northern dynasty that ruled our land in the early 15th century."
+},
+{
+"n": "Nhà Đinh",
+"vi": "Triều đại do Đinh Bộ Lĩnh lập năm 968.",
+"en": "The dynasty founded by Dinh Bo Linh in 968."
+},
+{
+"n": "Nhà Lý",
+"vi": "Triều đại bắt đầu năm 1009, dời đô ra Thăng Long.",
+"en": "The dynasty that began in 1009 and moved the capital to Thang Long."
+},
+{
+"n": "Nhà Trần",
+"vi": "Triều đại ba lần đánh thắng quân Mông–Nguyên.",
+"en": "The dynasty that beat the Mongol-Yuan army three times."
+},
+{
+"n": "Nhà Hồ",
+"vi": "Triều đại ngắn do Hồ Quý Ly lập năm 1400.",
+"en": "The short dynasty founded by Ho Quy Ly in 1400."
+},
+{
+"n": "Nhà Lê",
+"vi": "Triều đại sau chiến thắng của khởi nghĩa Lam Sơn.",
+"en": "The dynasty after the victory of the Lam Son uprising."
+},
+{
+"n": "Nhà Mạc",
+"vi": "Triều đại do Mạc Đăng Dung lập năm 1527.",
+"en": "The dynasty founded by Mac Dang Dung in 1527."
+},
+{
+"n": "Nhà Tây Sơn",
+"vi": "Triều đại của anh em Nguyễn Nhạc, Nguyễn Huệ.",
+"en": "The dynasty of the brothers Nguyen Nhac and Nguyen Hue."
+},
+{
+"n": "Tiền Lê",
+"vi": "Triều đại do Lê Hoàn lập, sau nhà Đinh.",
+"en": "The dynasty founded by Le Hoan after the Dinh."
+},
+{
+"n": "Hậu Lê",
+"vi": "Triều đại do Lê Lợi lập năm 1428.",
+"en": "The dynasty founded by Le Loi in 1428."
+},
+{
+"n": "Lê Sơ",
+"vi": "Giai đoạn đầu của nhà Hậu Lê.",
+"en": "The early period of the Later Le dynasty."
+},
+{
+"n": "Tây Sơn",
+"vi": "Vùng đất khởi nghĩa của ba anh em Nguyễn Nhạc.",
+"en": "The home area of the uprising of the Nguyen brothers."
+},
+{
+"n": "Bắc Thuộc",
+"vi": "Thời kỳ các triều đại phương Bắc cai trị nước ta.",
+"en": "The period when northern dynasties ruled our land."
+},
+{
+"n": "Đàng Trong",
+"vi": "Vùng đất phía Nam sông Gianh thời các chúa Nguyễn.",
+"en": "The land south of the Gianh River in the Nguyen lords' time."
+},
+{
+"n": "Đàng Ngoài",
+"vi": "Vùng đất phía Bắc sông Gianh thời các chúa Trịnh.",
+"en": "The land north of the Gianh River in the Trinh lords' time."
+},
+{
+"n": "Chúa Nguyễn",
+"vi": "Dòng họ cai quản Đàng Trong.",
+"en": "The family that governed Dang Trong."
+},
+{
+"n": "Chúa Trịnh",
+"vi": "Dòng họ nắm quyền ở Đàng Ngoài.",
+"en": "The family that held power in Dang Ngoai."
+},
+{
+"n": "Pháp Thuộc",
+"vi": "Thời kỳ thực dân Pháp cai trị nước ta.",
+"en": "The period of French colonial rule over our land."
+},
+{
+"n": "Cổ Loa",
+"vi": "Thành cổ, theo truyền thống là kinh đô của An Dương Vương.",
+"en": "An old citadel, traditionally the capital of An Duong Vuong."
+},
+{
+"n": "Thành Cổ Loa",
+"vi": "Thành cổ nhiều vòng đất ở phía bắc Hà Nội.",
+"en": "An old citadel with many earth ramparts north of Hanoi."
+},
+{
+"n": "Hoa Lư",
+"vi": "Kinh đô thời Đinh và Tiền Lê, nay ở Ninh Bình.",
+"en": "The capital in the Dinh and Early Le times, now in Ninh Binh."
+},
+{
+"n": "Cố Đô Hoa Lư",
+"vi": "Di tích kinh đô cổ ở Ninh Bình.",
+"en": "The old capital site in Ninh Binh."
+},
+{
+"n": "Thăng Long",
+"vi": "Kinh đô nhà Lý từ năm 1010, nay là Hà Nội.",
+"en": "The Ly capital from 1010, now Hanoi."
+},
+{
+"n": "Hoàng Thành Thăng Long",
+"vi": "Khu di tích kinh thành cổ ở trung tâm Hà Nội.",
+"en": "The old royal citadel site in central Hanoi."
+},
+{
+"n": "Hà Nội",
+"vi": "Thủ đô của nước ta.",
+"en": "The capital of our country."
+},
+{
+"n": "Đông Đô",
+"vi": "Tên gọi kinh đô Thăng Long thời nhà Hồ.",
+"en": "A name of the Thang Long capital under the Ho."
+},
+{
+"n": "Đông Kinh",
+"vi": "Tên gọi kinh đô Thăng Long thời Lê.",
+"en": "A name of the Thang Long capital under the Le."
+},
+{
+"n": "Tây Đô",
+"vi": "Kinh đô của nhà Hồ ở Thanh Hóa.",
+"en": "The Ho dynasty's capital in Thanh Hoa."
+},
+{
+"n": "Thành Nhà Hồ",
+"vi": "Thành đá của nhà Hồ ở Thanh Hóa, là di sản thế giới.",
+"en": "The stone citadel of the Ho in Thanh Hoa, a World Heritage Site."
+},
+{
+"n": "Lam Sơn",
+"vi": "Vùng căn cứ của cuộc khởi nghĩa do Lê Lợi lãnh đạo.",
+"en": "The home base of the uprising led by Le Loi."
+},
+{
+"n": "Lam Kinh",
+"vi": "Khu di tích của nhà Hậu Lê ở Thanh Hóa.",
+"en": "The Later Le dynasty's site in Thanh Hoa."
+},
+{
+"n": "Chi Lăng",
+"vi": "Vùng ải nơi quân Lam Sơn giành thắng lợi lớn.",
+"en": "The pass where the Lam Son army won a great victory."
+},
+{
+"n": "Ải Chi Lăng",
+"vi": "Ải hiểm yếu ở Lạng Sơn.",
+"en": "A strategic pass in Lang Son."
+},
+{
+"n": "Ngọc Hồi",
+"vi": "Nơi diễn ra trận đánh lớn của Quang Trung năm 1789.",
+"en": "Site of a major battle of Quang Trung in 1789."
+},
+{
+"n": "Đống Đa",
+"vi": "Gò nổi tiếng trong chiến thắng mùa xuân năm 1789.",
+"en": "The mound famous in the spring victory of 1789."
+},
+{
+"n": "Rạch Gầm",
+"vi": "Nơi Nguyễn Huệ đánh thắng quân Xiêm năm 1785.",
+"en": "Where Nguyen Hue beat the Siamese army in 1785."
+},
+{
+"n": "Xoài Mút",
+"vi": "Nơi cùng Rạch Gầm gắn với chiến thắng năm 1785.",
+"en": "A place tied with Rach Gam to the 1785 victory."
+},
+{
+"n": "Bạch Đằng",
+"vi": "Dòng sông của ba trận thủy chiến lớn.",
+"en": "The river of three great naval battles."
+},
+{
+"n": "Sông Bạch Đằng",
+"vi": "Nơi các chiến thắng năm 938 và năm 1288 diễn ra.",
+"en": "Where the victories of 938 and 1288 took place."
+},
+{
+"n": "Như Nguyệt",
+"vi": "Dòng sông có phòng tuyến chống quân Tống năm 1077.",
+"en": "The river with the defence line against the Song in 1077."
+},
+{
+"n": "Sông Như Nguyệt",
+"vi": "Phòng tuyến chống quân Tống thời Lý.",
+"en": "The defence line against the Song in the Ly period."
+},
+{
+"n": "Vạn Kiếp",
+"vi": "Vùng căn cứ của Trần Hưng Đạo.",
+"en": "The base area of Tran Hung Dao."
+},
+{
+"n": "Vân Đồn",
+"vi": "Cảng cổ và nơi diễn ra trận đánh năm 1288.",
+"en": "An old port and the site of a battle in 1288."
+},
+{
+"n": "Chương Dương",
+"vi": "Bến sông có chiến thắng năm 1285.",
+"en": "A river crossing with the victory of 1285."
+},
+{
+"n": "Hàm Tử",
+"vi": "Bến sông có chiến thắng năm 1285.",
+"en": "A river crossing with the victory of 1285."
+},
+{
+"n": "Diên Hồng",
+"vi": "Tên hội nghị các bô lão thời Trần.",
+"en": "The name of the council of elders in the Tran period."
+},
+{
+"n": "Hội Nghị Diên Hồng",
+"vi": "Hội nghị các bô lão bàn việc chống quân Nguyên năm 1284.",
+"en": "The council of elders discussing the fight against the Yuan in 1284."
+},
+{
+"n": "Đền Hùng",
+"vi": "Đền thờ các vua Hùng ở Phú Thọ.",
+"en": "The temple of the Hung Kings in Phu Tho."
+},
+{
+"n": "Văn Miếu",
+"vi": "Dựng năm 1070 ở Thăng Long để thờ Khổng Tử.",
+"en": "Built in 1070 in Thang Long to honour Confucius."
+},
+{
+"n": "Quốc Tử Giám",
+"vi": "Trường học đầu tiên của kinh đô, lập năm 1076.",
+"en": "The capital's first school, set up in 1076."
+},
+{
+"n": "Chùa Một Cột",
+"vi": "Ngôi chùa độc đáo ở Hà Nội.",
+"en": "A unique pagoda in Hanoi."
+},
+{
+"n": "Chùa Thiên Mụ",
+"vi": "Ngôi chùa cổ bên sông Hương ở Huế.",
+"en": "An old pagoda by the Perfume River in Hue."
+},
+{
+"n": "Phú Xuân",
+"vi": "Tên kinh đô của Tây Sơn và vua Nguyễn, nay là Huế.",
+"en": "The capital of the Tay Son and Nguyen kings, now Hue."
+},
+{
+"n": "Kinh Thành Huế",
+"vi": "Quần thể di tích của nhà Nguyễn, là di sản thế giới.",
+"en": "The Nguyen dynasty's monument complex, a World Heritage Site."
+},
+{
+"n": "Đại Nội",
+"vi": "Khu cung điện trong kinh thành Huế.",
+"en": "The palace area inside the Hue citadel."
+},
+{
+"n": "Hội An",
+"vi": "Phố cổ thương cảng, là di sản thế giới.",
+"en": "An old trading port town, a World Heritage Site."
+},
+{
+"n": "Phố Cổ Hội An",
+"vi": "Phố cổ ở Quảng Nam, di sản thế giới.",
+"en": "The old town in Quang Nam, a World Heritage Site."
+},
+{
+"n": "Mỹ Sơn",
+"vi": "Khu đền tháp của người Chăm.",
+"en": "A complex of Cham temple towers."
+},
+{
+"n": "Óc Eo",
+"vi": "Di chỉ văn hóa cổ ở Nam Bộ.",
+"en": "An old cultural site in the south."
+},
+{
+"n": "Tháp Chàm",
+"vi": "Công trình tháp gạch của người Chăm.",
+"en": "Brick tower buildings of the Cham people."
+},
+{
+"n": "Núi Đọ",
+"vi": "Di chỉ đồ đá cũ ở Thanh Hóa.",
+"en": "An Old Stone Age site in Thanh Hoa."
+},
+{
+"n": "Đông Sơn",
+"vi": "Tên nền văn hóa nổi tiếng với trống đồng.",
+"en": "The name of the culture famous for bronze drums."
+},
+{
+"n": "Văn Hóa Đông Sơn",
+"vi": "Nền văn hóa đồ đồng nổi tiếng, có trống đồng.",
+"en": "A famous bronze-age culture known for bronze drums."
+},
+{
+"n": "Trống Đồng",
+"vi": "Nhạc cụ bằng đồng của văn hóa Đông Sơn.",
+"en": "A bronze instrument of the Dong Son culture."
+},
+{
+"n": "Ngọc Lũ",
+"vi": "Nơi tìm thấy chiếc trống đồng nổi tiếng.",
+"en": "Where a famous bronze drum was found."
+},
+{
+"n": "Điện Biên Phủ",
+"vi": "Chiến thắng năm 1954 kết thúc cuộc kháng chiến chống Pháp.",
+"en": "The 1954 victory that ended the resistance against the French."
+},
+{
+"n": "Dinh Độc Lập",
+"vi": "Nơi diễn ra sự kiện ngày 30 tháng 4 năm 1975.",
+"en": "Where the events of 30 April 1975 took place."
+},
+{
+"n": "Địa Đạo Củ Chi",
+"vi": "Hệ thống đường hầm thời kháng chiến.",
+"en": "A tunnel system from the time of the resistance."
+},
+{
+"n": "Pác Bó",
+"vi": "Nơi Nguyễn Ái Quốc về nước năm 1941.",
+"en": "Where Nguyen Ai Quoc returned to the country in 1941."
+},
+{
+"n": "Tân Trào",
+"vi": "Nơi diễn ra Quốc dân Đại hội năm 1945.",
+"en": "Where the National Congress took place in 1945."
+},
+{
+"n": "Ba Đình",
+"vi": "Quảng trường nơi đọc Tuyên ngôn Độc lập năm 1945.",
+"en": "The square where the Declaration of Independence was read in 1945."
+},
+{
+"n": "Quảng Trường Ba Đình",
+"vi": "Nơi đọc Tuyên ngôn Độc lập ngày 2 tháng 9 năm 1945.",
+"en": "Where the Declaration of Independence was read on 2 September 1945."
+},
+{
+"n": "Yên Thế",
+"vi": "Vùng khởi nghĩa của Hoàng Hoa Thám.",
+"en": "The uprising area of Hoang Hoa Tham."
+},
+{
+"n": "Yên Bái",
+"vi": "Nơi diễn ra khởi nghĩa năm 1930.",
+"en": "Where the 1930 uprising took place."
+},
+{
+"n": "Hương Khê",
+"vi": "Vùng căn cứ khởi nghĩa của Phan Đình Phùng.",
+"en": "The base area of Phan Dinh Phung's uprising."
+},
+{
+"n": "Mê Linh",
+"vi": "Quê hương của Hai Bà Trưng, nơi khởi nghĩa năm 40.",
+"en": "The home of the Trung sisters, where the 40 uprising began."
+},
+{
+"n": "Hát Môn",
+"vi": "Nơi Hai Bà Trưng làm lễ khởi nghĩa.",
+"en": "Where the Trung sisters launched their uprising."
+},
+{
+"n": "Long Biên",
+"vi": "Thành cổ ở vùng Hà Nội thời Bắc thuộc.",
+"en": "An old citadel in the Hanoi area in the time of Northern rule."
+},
+{
+"n": "Đại La",
+"vi": "Tên thành cổ, nơi Lý Công Uẩn dời đô đến.",
+"en": "An old citadel, where Ly Cong Uan moved the capital."
+},
+{
+"n": "Thành Đại La",
+"vi": "Thành cổ nơi sau này là Thăng Long.",
+"en": "The old citadel that later became Thang Long."
+},
+{
+"n": "Đồ Bàn",
+"vi": "Kinh thành cổ của người Chăm ở Bình Định.",
+"en": "An old Cham capital in Binh Dinh."
+},
+{
+"n": "Hà Tiên",
+"vi": "Vùng đất ở cực Nam, gắn với họ Mạc.",
+"en": "A land in the far south, tied to the Mac family."
+},
+{
+"n": "Gia Định",
+"vi": "Tên cũ của vùng Sài Gòn.",
+"en": "An old name of the Saigon area."
+},
+{
+"n": "Nam Kỳ",
+"vi": "Tên gọi vùng Nam Bộ thời Nguyễn và Pháp thuộc.",
+"en": "A name for the south in the Nguyen and French periods."
+},
+{
+"n": "Bắc Kỳ",
+"vi": "Tên gọi vùng Bắc Bộ thời Nguyễn và Pháp thuộc.",
+"en": "A name for the north in the Nguyen and French periods."
+},
+{
+"n": "Trung Kỳ",
+"vi": "Tên gọi vùng Trung Bộ thời Nguyễn và Pháp thuộc.",
+"en": "A name for the centre in the Nguyen and French periods."
+},
+{
+"n": "Nam Bộ",
+"vi": "Vùng đất phía Nam của nước ta.",
+"en": "The southern region of our country."
+},
+{
+"n": "Bắc Bộ",
+"vi": "Vùng đất phía Bắc của nước ta.",
+"en": "The northern region of our country."
+},
+{
+"n": "Trung Bộ",
+"vi": "Vùng đất miền Trung của nước ta.",
+"en": "The central region of our country."
+},
+{
+"n": "Việt Bắc",
+"vi": "Căn cứ địa của cuộc kháng chiến chống Pháp.",
+"en": "The base area of the resistance against the French."
+},
+{
+"n": "Tây Nguyên",
+"vi": "Vùng cao nguyên với văn hóa cồng chiêng.",
+"en": "The highlands with the gong culture."
+},
+{
+"n": "Sài Gòn",
+"vi": "Tên cũ của thành phố Hồ Chí Minh.",
+"en": "The old name of Ho Chi Minh City."
+},
+{
+"n": "Hải Phòng",
+"vi": "Thành phố cảng ở miền Bắc.",
+"en": "A port city in the north."
+},
+{
+"n": "Đà Nẵng",
+"vi": "Thành phố cảng ở miền Trung.",
+"en": "A port city in the centre."
+},
+{
+"n": "Cần Thơ",
+"vi": "Thành phố ở đồng bằng sông Cửu Long.",
+"en": "A city in the Mekong Delta."
+},
+{
+"n": "Nghệ An",
+"vi": "Vùng đất có nhiều nhân vật lịch sử.",
+"en": "A province with many figures from history."
+},
+{
+"n": "Thanh Hóa",
+"vi": "Vùng đất có Lam Kinh và Thành nhà Hồ.",
+"en": "A land home to Lam Kinh and the Ho Citadel."
+},
+{
+"n": "Ninh Bình",
+"vi": "Vùng đất có cố đô Hoa Lư.",
+"en": "The province with the old capital of Hoa Lu."
+},
+{
+"n": "Bắc Ninh",
+"vi": "Vùng đất của dân ca quan họ.",
+"en": "The land of quan ho folk songs."
+},
+{
+"n": "Phú Thọ",
+"vi": "Vùng đất có Đền Hùng.",
+"en": "The land of the Hung Kings' Temple."
+},
+{
+"n": "Quảng Trị",
+"vi": "Vùng đất có thành cổ trong thời kháng chiến.",
+"en": "A land with an old citadel from the resistance years."
+},
+{
+"n": "Bình Định",
+"vi": "Vùng đất của Tây Sơn và Đồ Bàn.",
+"en": "The land of the Tay Son and Do Ban."
+},
+{
+"n": "Phố Hiến",
+"vi": "Thương cảng cổ ở Hưng Yên.",
+"en": "An old trading port in Hung Yen."
+},
+{
+"n": "Sông Hồng",
+"vi": "Dòng sông lớn của đồng bằng Bắc Bộ.",
+"en": "The great river of the northern delta."
+},
+{
+"n": "Sông Hương",
+"vi": "Dòng sông chảy qua Huế.",
+"en": "The river that flows through Hue."
+},
+{
+"n": "Sông Cửu Long",
+"vi": "Dòng sông lớn ở Nam Bộ.",
+"en": "The great river of the south."
+},
+{
+"n": "Sông Gianh",
+"vi": "Dòng sông từng chia Đàng Trong và Đàng Ngoài.",
+"en": "The river that once divided Dang Trong and Dang Ngoai."
+},
+{
+"n": "Sông Bến Hải",
+"vi": "Dòng sông ở vĩ tuyến 17, từng là giới tuyến tạm thời.",
+"en": "The river at the 17th parallel, once a temporary dividing line."
+},
+{
+"n": "Hải Vân",
+"vi": "Đèo nổi tiếng ở miền Trung.",
+"en": "A famous mountain pass in the centre."
+},
+{
+"n": "Hạ Long",
+"vi": "Vịnh nổi tiếng ở miền Bắc.",
+"en": "A famous bay in the north."
+},
+{
+"n": "Hồ Tây",
+"vi": "Hồ lớn ở Hà Nội.",
+"en": "A large lake in Hanoi."
+},
+{
+"n": "Tràng An",
+"vi": "Quần thể thắng cảnh gần cố đô Hoa Lư.",
+"en": "A scenic complex near the old capital Hoa Lu."
+},
+{
+"n": "Hà Nam",
+"vi": "",
+"en": ""
+},
+{
+"n": "Hải Dương",
+"vi": "",
+"en": ""
+},
+{
+"n": "Nam Định",
+"vi": "Vùng đất gắn với nhà Trần.",
+"en": "A land tied to the Tran dynasty."
+},
+{
+"n": "Thiên Trường",
+"vi": "Vùng đất của nhà Trần ở Nam Định.",
+"en": "A land of the Tran in Nam Dinh."
+},
+{
+"n": "Thái Bình",
+"vi": "",
+"en": ""
+},
+{
+"n": "Cao Bằng",
+"vi": "Vùng đất ở biên giới phía Bắc.",
+"en": "A land on the northern border."
+},
+{
+"n": "Lạng Sơn",
+"vi": "Vùng đất ở biên giới phía Bắc, có Ải Chi Lăng.",
+"en": "A land on the northern border, with the Chi Lang Pass."
+},
+{
+"n": "Quảng Ninh",
+"vi": "Vùng đất có Vân Đồn và vịnh Hạ Long.",
+"en": "A land with Van Don and Ha Long Bay."
+},
+{
+"n": "Quảng Nam",
+"vi": "Vùng đất có Hội An và Mỹ Sơn.",
+"en": "A land with Hoi An and My Son."
+},
+{
+"n": "Quảng Bình",
+"vi": "",
+"en": ""
+},
+{
+"n": "Khánh Hòa",
+"vi": "",
+"en": ""
+},
+{
+"n": "Tiền Giang",
+"vi": "",
+"en": ""
+},
+{
+"n": "Long An",
+"vi": "",
+"en": ""
+},
+{
+"n": "Hưng Yên",
+"vi": "",
+"en": ""
+},
+{
+"n": "Chiếu Dời Đô",
+"vi": "Văn bản Lý Công Uẩn viết năm 1010 khi dời đô.",
+"en": "The text Ly Cong Uan wrote in 1010 when moving the capital."
+},
+{
+"n": "Bình Ngô Đại Cáo",
+"vi": "Bản cáo do Nguyễn Trãi viết năm 1428 sau chiến thắng quân Minh.",
+"en": "The proclamation Nguyen Trai wrote in 1428 after beating the Ming."
+},
+{
+"n": "Nam Quốc Sơn Hà",
+"vi": "Bài thơ gắn với chiến thắng quân Tống thời Lý.",
+"en": "A poem tied to the victory over the Song in the Ly period."
+},
+{
+"n": "Hịch Tướng Sĩ",
+"vi": "Bài hịch của Trần Hưng Đạo kêu gọi tướng sĩ chống Nguyên.",
+"en": "Tran Hung Dao's call to his officers to fight the Yuan."
+},
+{
+"n": "Tuyên Ngôn Độc Lập",
+"vi": "Văn bản đọc ngày 2 tháng 9 năm 1945, khai sinh nước Việt Nam Dân chủ Cộng hòa.",
+"en": "Read on 2 September 1945, announcing the Democratic Republic of Vietnam."
+},
+{
+"n": "Truyện Kiều",
+"vi": "Tác phẩm nổi tiếng của Nguyễn Du.",
+"en": "The famous work of Nguyen Du."
+},
+{
+"n": "Lục Vân Tiên",
+"vi": "Truyện thơ của Nguyễn Đình Chiểu.",
+"en": "A verse tale by Nguyen Dinh Chieu."
+},
+{
+"n": "Hình Thư",
+"vi": "Bộ luật thời Lý, ban hành năm 1042.",
+"en": "The law code of the Ly period, issued in 1042."
+},
+{
+"n": "Luật Hồng Đức",
+"vi": "Bộ luật thời Lê sơ, thời vua Lê Thánh Tông.",
+"en": "The law code of the early Le, in King Le Thanh Tong's time."
+},
+{
+"n": "Hồng Đức",
+"vi": "Niên hiệu của vua Lê Thánh Tông.",
+"en": "The reign name of King Le Thanh Tong."
+},
+{
+"n": "Khởi Nghĩa Lam Sơn",
+"vi": "Cuộc khởi nghĩa của Lê Lợi từ năm 1418 đến 1427.",
+"en": "Le Loi's uprising from 1418 to 1427."
+},
+{
+"n": "Khởi Nghĩa Yên Thế",
+"vi": "Cuộc khởi nghĩa chống Pháp kéo dài ở Bắc Giang.",
+"en": "A long uprising against the French in Bac Giang."
+},
+{
+"n": "Khởi Nghĩa",
+"vi": "Cuộc nổi dậy của nhân dân chống lại ách thống trị.",
+"en": "A rising of the people against those who rule them."
+},
+{
+"n": "Cần Vương",
+"vi": "Phong trào giúp vua cứu nước cuối thế kỷ 19.",
+"en": "A late 19th-century movement to help the king save the country."
+},
+{
+"n": "Phong Trào Cần Vương",
+"vi": "Phong trào yêu nước bắt đầu từ năm 1885.",
+"en": "A patriotic movement that began in 1885."
+},
+{
+"n": "Phong Trào Đông Du",
+"vi": "Phong trào đưa thanh niên sang Nhật học đầu thế kỷ 20.",
+"en": "A movement sending young people to study in Japan in the early 20th century."
+},
+{
+"n": "Đông Du",
+"vi": "Phong trào đưa thanh niên sang Nhật học.",
+"en": "The movement sending young people to study in Japan."
+},
+{
+"n": "Đông Kinh Nghĩa Thục",
+"vi": "Trường học yêu nước mở ở Hà Nội năm 1907.",
+"en": "A patriotic school opened in Hanoi in 1907."
+},
+{
+"n": "Duy Tân",
+"vi": "Phong trào đổi mới đầu thế kỷ 20.",
+"en": "A reform movement of the early 20th century."
+},
+{
+"n": "Cách Mạng Tháng Tám",
+"vi": "Cuộc cách mạng thành công năm 1945.",
+"en": "The revolution that succeeded in 1945."
+},
+{
+"n": "Tổng Khởi Nghĩa",
+"vi": "Cuộc nổi dậy trên phạm vi cả nước.",
+"en": "A rising across the whole country."
+},
+{
+"n": "Việt Minh",
+"vi": "Mặt trận thành lập năm 1941 để đoàn kết chống Pháp, Nhật.",
+"en": "The front set up in 1941 to unite against the French and Japanese."
+},
+{
+"n": "Hiệp Định Paris",
+"vi": "Hiệp định ký năm 1973.",
+"en": "The agreement signed in 1973."
+},
+{
+"n": "Thống Nhất",
+"vi": "Sự kiện đất nước liền một dải năm 1975.",
+"en": "The event that joined the country as one in 1975."
+},
+{
+"n": "Đổi Mới",
+"vi": "Chính sách đổi mới được đề ra năm 1986.",
+"en": "The renewal policy launched in 1986."
+},
+{
+"n": "Nho Giáo",
+"vi": "Học thuyết thịnh hành thời phong kiến, có thờ Khổng Tử.",
+"en": "A teaching widely followed in feudal times."
+},
+{
+"n": "Phật Giáo",
+"vi": "Tôn giáo có chùa chiền khắp nơi, rất thịnh thời Lý, Trần.",
+"en": "A religion with pagodas everywhere, very strong in the Ly and Tran times."
+},
+{
+"n": "Đạo Phật",
+"vi": "Tên gọi khác của Phật giáo.",
+"en": "Another name for Buddhism."
+},
+{
+"n": "Đạo Giáo",
+"vi": "Một tôn giáo, có ảnh hưởng thời xưa.",
+"en": "A religion that had influence in the past."
+},
+{
+"n": "Đạo Mẫu",
+"vi": "Tín ngưỡng thờ Mẫu của người Việt.",
+"en": "The Mother Goddess faith of the Viet people."
+},
+{
+"n": "Thiền Trúc Lâm",
+"vi": "Thiền phái do Trần Nhân Tông sáng lập.",
+"en": "The Zen school founded by Tran Nhan Tong."
+},
+{
+"n": "Trúc Lâm",
+"vi": "Tên một thiền phái thời Trần.",
+"en": "The name of a Zen school of the Tran period."
+},
+{
+"n": "Tam Giáo",
+"vi": "Ba tôn giáo, tư tưởng lớn: Nho, Phật, Đạo.",
+"en": "Three great teachings: Confucian, Buddhist, Taoist."
+},
+{
+"n": "Chữ Nôm",
+"vi": "Chữ viết của người Việt dựa trên chữ Hán.",
+"en": "A Vietnamese script based on Chinese characters."
+},
+{
+"n": "Chữ Hán",
+"vi": "Chữ viết từ phương Bắc, từng được dùng lâu dài ở nước ta.",
+"en": "A script from the north, used for a long time in our land."
+},
+{
+"n": "Chữ Quốc Ngữ",
+"vi": "Chữ viết dùng chữ cái Latinh của tiếng Việt ngày nay.",
+"en": "The Latin-letter script used for Vietnamese today."
+},
+{
+"n": "Hán Việt",
+"vi": "Các từ gốc Hán được đọc theo âm Việt.",
+"en": "Words of Chinese origin read with Vietnamese sounds."
+},
+{
+"n": "Quốc Ngữ",
+"vi": "Chữ viết thông dụng của tiếng Việt ngày nay.",
+"en": "The common script of Vietnamese today."
+},
+{
+"n": "Quốc Hiệu",
+"vi": "Tên gọi chính thức của một nước.",
+"en": "The official name of a country."
+},
+{
+"n": "Niên Hiệu",
+"vi": "Tên gọi các năm trị vì của một vị vua.",
+"en": "The name given to the years of a king's reign."
+},
+{
+"n": "Thi Hương",
+"vi": "Kỳ thi đầu tiên trong khoa cử thời xưa.",
+"en": "The first exam in the old examination system."
+},
+{
+"n": "Thi Hội",
+"vi": "Kỳ thi cấp cao hơn thi Hương thời xưa.",
+"en": "An exam above the regional one in the old system."
+},
+{
+"n": "Thi Đình",
+"vi": "Kỳ thi cuối cùng, diễn ra ở sân đình của nhà vua.",
+"en": "The final exam, held at the king's court."
+},
+{
+"n": "Khoa Cử",
+"vi": "Chế độ thi để chọn người làm quan thời xưa.",
+"en": "The exam system used to pick officials in the past."
+},
+{
+"n": "Tiến Sĩ",
+"vi": "Người đỗ kỳ thi cao nhất thời xưa.",
+"en": "Someone who passed the top exam in the past."
+},
+{
+"n": "Trạng Nguyên",
+"vi": "Người đỗ đầu kỳ thi đình thời xưa.",
+"en": "The one ranked first in the court exam in the past."
+},
+{
+"n": "Bia Tiến Sĩ",
+"vi": "Bia đá ghi tên người đỗ tiến sĩ ở Văn Miếu.",
+"en": "Stone steles recording those who passed the top exam, at the Temple of Literature."
+},
+{
+"n": "Mộc Bản",
+"vi": "Ván khắc chữ để in sách, một di sản tư liệu.",
+"en": "Wood blocks carved to print books, a documentary heritage."
+},
+{
+"n": "Quan Họ",
+"vi": "Dân ca của vùng Bắc Ninh.",
+"en": "The folk songs of the Bac Ninh region."
+},
+{
+"n": "Ca Trù",
+"vi": "Loại hình nghệ thuật hát truyền thống.",
+"en": "A traditional art of sung poetry."
+},
+{
+"n": "Hát Xoan",
+"vi": "Dân ca của vùng đất Tổ Phú Thọ.",
+"en": "Folk singing from the ancestral land of Phu Tho."
+},
+{
+"n": "Hát Chèo",
+"vi": "Nghệ thuật sân khấu dân gian ở đồng bằng Bắc Bộ.",
+"en": "A folk stage art of the northern delta."
+},
+{
+"n": "Hát Tuồng",
+"vi": "Nghệ thuật sân khấu cổ truyền.",
+"en": "A traditional stage art."
+},
+{
+"n": "Múa Rối Nước",
+"vi": "Nghệ thuật dân gian biểu diễn trên mặt nước.",
+"en": "A folk art performed on the water."
+},
+{
+"n": "Nhã Nhạc",
+"vi": "Âm nhạc cung đình thời Nguyễn, là di sản thế giới.",
+"en": "Royal court music of the Nguyen, a heritage of humanity."
+},
+{
+"n": "Cồng Chiêng",
+"vi": "Nhạc cụ bằng đồng của các dân tộc Tây Nguyên.",
+"en": "Bronze instruments of the Central Highlands peoples."
+},
+{
+"n": "Đờn Ca Tài Tử",
+"vi": "Loại hình âm nhạc dân gian của Nam Bộ.",
+"en": "A folk music form of the south."
+},
+{
+"n": "Áo Dài",
+"vi": "Trang phục truyền thống của người Việt.",
+"en": "A traditional Vietnamese outfit."
+},
+{
+"n": "Tết Nguyên Đán",
+"vi": "Ngày Tết cổ truyền, đầu năm âm lịch.",
+"en": "The traditional New Year, at the start of the lunar year."
+},
+{
+"n": "Nguyên Đán",
+"vi": "Ngày đầu năm âm lịch.",
+"en": "The first day of the lunar year."
+},
+{
+"n": "Trung Thu",
+"vi": "Tết của thiếu nhi, rằm tháng tám âm lịch.",
+"en": "The children's festival on the 15th of the 8th lunar month."
+},
+{
+"n": "Hội Gióng",
+"vi": "Lễ hội tưởng nhớ Thánh Gióng.",
+"en": "A festival remembering Thanh Giong."
+},
+{
+"n": "Đền Thờ",
+"vi": "Nơi thờ cúng người có công với dân với nước.",
+"en": "A place of worship for those who served the country."
+},
+{
+"n": "Lăng Tự Đức",
+"vi": "Khu lăng mộ của vua Tự Đức ở Huế.",
+"en": "King Tu Duc's tomb complex in Hue."
+},
+{
+"n": "Lăng Minh Mạng",
+"vi": "Khu lăng mộ của vua Minh Mạng ở Huế.",
+"en": "King Minh Mang's tomb complex in Hue."
+},
+{
+"n": "Lăng Bác",
+"vi": "Nơi an nghỉ của Chủ tịch Hồ Chí Minh ở Hà Nội.",
+"en": "The resting place of President Ho Chi Minh in Hanoi."
+},
+{
+"n": "Bảo Tàng",
+"vi": "Nơi lưu giữ và trưng bày hiện vật lịch sử.",
+"en": "A place that keeps and shows historical objects."
+},
+{
+"n": "Bảo Tàng Lịch Sử",
+"vi": "Nơi trưng bày hiện vật lịch sử của đất nước.",
+"en": "A place showing historical objects of the country."
+},
+{
+"n": "Di Sản",
+"vi": "Những giá trị của quá khứ để lại cho đời sau.",
+"en": "The valued things from the past passed down to later generations."
+},
+{
+"n": "Di Tích",
+"vi": "Nơi còn dấu vết của quá khứ.",
+"en": "A place that keeps traces of the past."
+},
+{
+"n": "Di Chỉ",
+"vi": "Nơi các nhà khảo cổ tìm thấy dấu vết người xưa.",
+"en": "A place where archaeologists find traces of ancient people."
+},
+{
+"n": "Khảo Cổ",
+"vi": "Ngành tìm hiểu quá khứ qua hiện vật còn lại.",
+"en": "The study of the past through objects that remain."
+},
+{
+"n": "Hiện Vật",
+"vi": "Đồ vật thật của quá khứ được giữ lại.",
+"en": "A real object of the past that has been kept."
+},
+{
+"n": "Sử Gia",
+"vi": "Người nghiên cứu và viết sử.",
+"en": "A person who studies and writes history."
+},
+{
+"n": "Sử Liệu",
+"vi": "Tài liệu, hiện vật dùng để nghiên cứu lịch sử.",
+"en": "Records and objects used to study history."
+},
+{
+"n": "Sử Việt",
+"vi": "Lịch sử của đất nước ta.",
+"en": "The history of our country."
+},
+{
+"n": "Lịch Sử",
+"vi": "Những điều đã xảy ra trong quá khứ.",
+"en": "What happened in the past."
+},
+{
+"n": "Thời Lý",
+"vi": "Giai đoạn nhà Lý trị vì, từ năm 1009.",
+"en": "The time of the Ly dynasty, from 1009."
+},
+{
+"n": "Thời Trần",
+"vi": "Giai đoạn nhà Trần trị vì.",
+"en": "The time of the Tran dynasty."
+},
+{
+"n": "Thời Lê",
+"vi": "Giai đoạn nhà Lê trị vì.",
+"en": "The time of the Le dynasty."
+},
+{
+"n": "Thế Kỷ",
+"vi": "Khoảng thời gian một trăm năm.",
+"en": "A span of one hundred years."
+},
+{
+"n": "Âm Lịch",
+"vi": "Lịch tính theo chu kỳ của Mặt Trăng.",
+"en": "A calendar following the cycles of the Moon."
+},
+{
+"n": "Can Chi",
+"vi": "Cách gọi năm theo Giáp, Ất, Tý, Sửu...",
+"en": "A way of naming years as Giap, At, Ty, Suu..."
+},
+{
+"n": "Thủy Triều",
+"vi": "Mực nước biển lên xuống theo ngày.",
+"en": "The rise and fall of the sea each day."
+},
+{
+"n": "Cọc Ngầm",
+"vi": "Cọc cắm dưới lòng sông để chặn thuyền địch.",
+"en": "Stakes planted in the river bed to stop enemy ships."
+},
+{
+"n": "Thủy Quân",
+"vi": "Lực lượng đánh trên sông, biển.",
+"en": "Forces that fight on rivers and the sea."
+},
+{
+"n": "Thủy Chiến",
+"vi": "Trận đánh trên sông, biển.",
+"en": "A battle on rivers or the sea."
+},
+{
+"n": "Bộ Binh",
+"vi": "Lực lượng đánh trên bộ bằng chân.",
+"en": "Troops who fight on land on foot."
+},
+{
+"n": "Kỵ Binh",
+"vi": "Lực lượng đánh trận bằng ngựa.",
+"en": "Troops who fight on horseback."
+},
+{
+"n": "Voi Chiến",
+"vi": "Voi được dùng trong các trận đánh thời xưa.",
+"en": "Elephants used in battles in the past."
+},
+{
+"n": "Nghĩa Quân",
+"vi": "Quân của cuộc khởi nghĩa.",
+"en": "The fighters of an uprising."
+},
+{
+"n": "Du Kích",
+"vi": "Lực lượng đánh nhỏ lẻ, linh hoạt, gần dân.",
+"en": "Small flexible fighting forces close to the people."
+},
+{
+"n": "Kháng Chiến",
+"vi": "Cuộc chiến đấu chống xâm lược.",
+"en": "A fight against invasion."
+},
+{
+"n": "Phục Kích",
+"vi": "Cách đánh mai phục chờ địch tới.",
+"en": "A way of fighting by lying in wait for the enemy."
+},
+{
+"n": "Phản Công",
+"vi": "Chuyển sang đánh lại sau khi phòng thủ.",
+"en": "Switching to attack after defending."
+},
+{
+"n": "Phòng Tuyến",
+"vi": "Dải đất được bố trí để ngăn địch.",
+"en": "A line set up to hold back the enemy."
+},
+{
+"n": "Thành Lũy",
+"vi": "Công trình xây để phòng thủ.",
+"en": "A structure built for defence."
+},
+{
+"n": "Quân Thanh",
+"vi": "Quân đội nhà Thanh.",
+"en": "The army of the Qing dynasty."
+},
+{
+"n": "Quân Minh",
+"vi": "Quân đội nhà Minh.",
+"en": "The army of the Ming dynasty."
+},
+{
+"n": "Quân Nguyên",
+"vi": "Quân đội nhà Nguyên của người Mông Cổ.",
+"en": "The army of the Mongol Yuan dynasty."
+},
+{
+"n": "Quân Tống",
+"vi": "Quân đội nhà Tống.",
+"en": "The army of the Song dynasty."
+},
+{
+"n": "Mông Cổ",
+"vi": "Người lập nên nhà Nguyên, ba lần đánh Đại Việt.",
+"en": "The people who set up the Yuan dynasty, who attacked Dai Viet three times."
+},
+{
+"n": "Thực Dân",
+"vi": "Kẻ xâm chiếm đất đai của nước khác để cai trị.",
+"en": "One who takes over another country's land to rule it."
+},
+{
+"n": "Độc Lập",
+"vi": "Tự mình làm chủ đất nước.",
+"en": "Governing the country by itself."
+},
+{
+"n": "Tự Chủ",
+"vi": "Tự mình làm chủ, không phụ thuộc vào người khác.",
+"en": "Ruling for oneself without depending on others."
+},
+{
+"n": "Vua Hùng",
+"vi": "Các vua đầu tiên theo truyền thuyết và sử cũ.",
+"en": "The first kings in legend and old histories."
+},
+{
+"n": "Vua Lê",
+"vi": "Các vua nhà Lê.",
+"en": "The kings of the Le dynasty."
+},
+{
+"n": "Hoàng Đế",
+"vi": "Danh xưng của vua nhiều nước thời xưa.",
+"en": "The title of kings of many lands in the past."
+},
+{
+"n": "Hoàng Hậu",
+"vi": "Vợ chính của nhà vua.",
+"en": "The king's main wife."
+},
+{
+"n": "Thái Sư",
+"vi": "Chức quan lớn bên cạnh nhà vua.",
+"en": "A high office beside the king."
+},
+{
+"n": "Thái Úy",
+"vi": "Chức quan lớn coi việc quân sự.",
+"en": "A high office in charge of the army."
+},
+{
+"n": "Thái Tử",
+"vi": "Con trai được chọn nối ngôi vua.",
+"en": "The son chosen to follow the king."
+},
+{
+"n": "Thái Hậu",
+"vi": "Mẹ của nhà vua.",
+"en": "The king's mother."
+},
+{
+"n": "Thượng Hoàng",
+"vi": "Vua đã nhường ngôi nhưng vẫn giúp việc nước.",
+"en": "A king who gave up the throne but kept helping the country."
+},
+{
+"n": "Tể Tướng",
+"vi": "Chức quan đứng đầu triều đình thời xưa.",
+"en": "The chief official of the court in the past."
+},
+{
+"n": "Đại Thần",
+"vi": "Quan lớn trong triều đình.",
+"en": "A high official of the court."
+},
+{
+"n": "Đại Tướng",
+"vi": "Cấp bậc cao nhất của quân đội.",
+"en": "The highest military rank."
+},
+{
+"n": "Tướng Quân",
+"vi": "Người chỉ huy quân đội.",
+"en": "A commander of an army."
+},
+{
+"n": "Tướng Sĩ",
+"vi": "Các tướng và quân lính.",
+"en": "Generals and soldiers."
+},
+{
+"n": "Binh Sĩ",
+"vi": "Người lính trong quân đội.",
+"en": "A soldier of an army."
+},
+{
+"n": "Sứ Quân",
+"vi": "Người cát cứ một vùng thời loạn 12 sứ quân.",
+"en": "A local strongman holding a region in the time of the twelve warlords."
+},
+{
+"n": "Đô Hộ",
+"vi": "Cai trị nước khác bằng sức mạnh.",
+"en": "Ruling another country by force."
+},
+{
+"n": "Thái Thú",
+"vi": "Chức quan người phương Bắc cử sang cai trị.",
+"en": "An official sent from the north to govern."
+},
+{
+"n": "Tiết Độ Sứ",
+"vi": "Chức quan đứng đầu một vùng, nắm cả quân sự và hành chính.",
+"en": "The head of a region, in charge of both army and government."
+},
+{
+"n": "Lạc Hầu",
+"vi": "Chức quan thời Văn Lang.",
+"en": "An official rank in Van Lang times."
+},
+{
+"n": "Lạc Tướng",
+"vi": "Người đứng đầu một vùng thời Văn Lang.",
+"en": "A regional leader in Van Lang times."
+},
+{
+"n": "Lạc Việt",
+"vi": "Cư dân thời Văn Lang.",
+"en": "The people of the Van Lang times."
+},
+{
+"n": "Âu Việt",
+"vi": "Cư dân sống ở vùng núi phía bắc, thời Thục Phán.",
+"en": "The people of the northern mountains in Thuc Phan's time."
+},
+{
+"n": "Bách Việt",
+"vi": "Tên gọi chung nhiều nhóm người Việt cổ.",
+"en": "A general name for many groups of old Viet peoples."
+},
+{
+"n": "Giang Sơn",
+"vi": "Sông núi, chỉ đất nước.",
+"en": "Rivers and mountains, meaning the country."
+},
+{
+"n": "Sơn Hà",
+"vi": "Núi sông, chỉ đất nước.",
+"en": "Mountains and rivers, meaning the country."
+},
+{
+"n": "Non Sông",
+"vi": "Cách nói về đất nước.",
+"en": "A way to speak of the country."
+},
+{
+"n": "Đất Nước",
+"vi": "Nơi quê hương của cả dân tộc.",
+"en": "The homeland of a whole people."
+},
+{
+"n": "Tổ Quốc",
+"vi": "Đất nước của ta, nơi ta sinh ra.",
+"en": "Our country, where we were born."
+},
+{
+"n": "Quê Hương",
+"vi": "Nơi mình sinh ra và lớn lên.",
+"en": "The place where we were born and grew up."
+},
+{
+"n": "Dân Tộc",
+"vi": "Cộng đồng người cùng văn hóa, lịch sử.",
+"en": "A community sharing culture and history."
+},
+{
+"n": "Nhân Dân",
+"vi": "Những người dân trong một nước.",
+"en": "The people of a country."
+},
+{
+"n": "Nhân Tài",
+"vi": "Người giỏi, có tài năng.",
+"en": "A skilled, talented person."
+},
+{
+"n": "Hiền Tài",
+"vi": "Người có đức và có tài.",
+"en": "A person of virtue and talent."
+},
+{
+"n": "Anh Hùng",
+"vi": "Người có công lớn với đất nước.",
+"en": "A person with great service to the country."
+},
+{
+"n": "Anh Hùng Dân Tộc",
+"vi": "Danh hiệu dành cho người có công lớn với dân tộc.",
+"en": "A title for someone with great service to the nation."
+},
+{
+"n": "Danh Nhân",
+"vi": "Người nổi tiếng được nhiều người biết đến.",
+"en": "A well-known person known to many."
+},
+{
+"n": "Danh Tướng",
+"vi": "Vị tướng nổi tiếng.",
+"en": "A famous general."
+},
+{
+"n": "Danh Sĩ",
+"vi": "Người học giỏi, nổi tiếng thời xưa.",
+"en": "A learned and famous scholar of the past."
+},
+{
+"n": "Thắng Cảnh",
+"vi": "Cảnh đẹp nổi tiếng.",
+"en": "A famous beautiful scene."
+},
+{
+"n": "Thắng Lợi",
+"vi": "Kết quả tốt đẹp sau một cuộc chiến đấu.",
+"en": "A good outcome after a struggle."
+},
+{
+"n": "Hòa Bình",
+"vi": "Tình trạng không có chiến tranh.",
+"en": "A state without war."
+},
+{
+"n": "Bình Yên",
+"vi": "Cuộc sống không có biến động.",
+"en": "A life without disturbance."
+},
+{
+"n": "Dân Ca",
+"vi": "Bài hát truyền thống của nhân dân.",
+"en": "A traditional song of the people."
+},
+{
+"n": "Ca Dao",
+"vi": "Lời thơ dân gian truyền miệng.",
+"en": "Folk verses passed on by word of mouth."
+},
+{
+"n": "Vương Triều Nguyễn",
+"vi": "Triều đại của các vua họ Nguyễn.",
+"en": "The dynasty of the Nguyen kings."
+},
+{
+"n": "Vương Quốc Phù Nam",
+"vi": "Vương quốc cổ ở Nam Bộ.",
+"en": "An old kingdom in the south."
+},
+{
+"n": "Đức Thánh Trần",
+"vi": "Cách người dân gọi tôn kính Trần Hưng Đạo.",
+"en": "A respectful name people use for Tran Hung Dao."
+},
+{
+"n": "Đế Quốc Mông Cổ",
+"vi": "Đế quốc của người Mông Cổ, lập ra nhà Nguyên.",
+"en": "The empire of the Mongols, which set up the Yuan dynasty."
+},
+{
+"n": "Xuân Lộc",
+"vi": "Nơi có trận đánh lớn trước ngày 30 tháng 4 năm 1975.",
+"en": "Where a big battle took place before 30 April 1975."
+},
+{
+"n": "Chiến Thắng Quân Nguyên",
+"vi": "Các chiến thắng trước quân Nguyên thời Trần.",
+"en": "The victories over the Yuan army in the Tran period."
+},
+{
+"n": "Chiến Thắng Nam Hán",
+"vi": "Chiến thắng của Ngô Quyền năm 938.",
+"en": "Ngo Quyen's victory in 938."
+},
+{
+"n": "Lĩnh Nam",
+"vi": "Tên gọi vùng đất phía nam dãy Ngũ Lĩnh.",
+"en": "A name for the land south of the Five Ridges."
+},
+{
+"n": "Lĩnh Nam Chích Quái",
+"vi": "Tập truyện kể các truyền thuyết xa xưa của người Việt.",
+"en": "A book of ancient Viet legends."
+},
+{
+"n": "Châu Thổ Sông Hồng",
+"vi": "Vùng đồng bằng do sông Hồng bồi đắp.",
+"en": "The plain built up by the Red River."
+},
+{
+"n": "Hồng Bàng",
+"vi": "Tên gọi thời đại các vua Hùng trong truyền thuyết.",
+"en": "The name of the age of the Hung Kings in legend."
+},
+{
+"n": "Tinh Thần Yêu Nước",
+"vi": "Lòng yêu quê hương, đất nước.",
+"en": "Love for one's homeland and country."
+},
+{
+"n": "Thuộc Địa",
+"vi": "Vùng đất bị nước khác chiếm và cai trị.",
+"en": "Land taken and ruled by another country."
+},
+{
+"n": "Nội Các Triều Nguyễn",
+"vi": "Cơ quan giúp vua xử lý công việc, lập thời Minh Mạng.",
+"en": "A body that helped the king with state affairs, set up under Minh Mang."
+},
+{
+"n": "Đằng Giang",
+"vi": "Cách gọi khác của sông Bạch Đằng.",
+"en": "Another name for the Bach Dang River."
+},
+{
+"n": "La Thành",
+"vi": "Tên gọi khác của thành Đại La.",
+"en": "Another name for the Dai La citadel."
+},
+{
+"n": "Lâm Ấp",
+"vi": "Tên gọi cũ của một vương quốc người Chăm ở miền Trung.",
+"en": "An old name for a Cham kingdom in central Vietnam."
+},
+{
+"n": "Nước Đại Việt",
+"vi": "Tên nước ta qua nhiều thế kỷ.",
+"en": "Our country's name for many centuries."
+},
+{
+"n": "Nước Văn Lang",
+"vi": "Nhà nước đầu tiên của các vua Hùng.",
+"en": "The first state of the Hung Kings."
+},
+{
+"n": "Nước Âu Lạc",
+"vi": "Nhà nước của An Dương Vương.",
+"en": "The state of An Duong Vuong."
+},
+{
+"n": "Tài Liệu Lịch Sử",
+"vi": "Văn bản, hình ảnh giúp biết chuyện đã qua.",
+"en": "Texts and pictures that help us know what happened."
+},
+{
+"n": "Vật Chứng Lịch Sử",
+"vi": "Đồ vật cho ta biết về quá khứ.",
+"en": "Objects that tell us about the past."
+},
+{
+"n": "Sĩ Phu Yêu Nước",
+"vi": "Những người có học, yêu nước thời xưa.",
+"en": "Learned patriots of the past."
+},
+{
+"n": "Họ Nguyễn",
+"vi": "",
+"en": ""
+},
+{
+"n": "Họ Trần",
+"vi": "",
+"en": ""
+},
+{
+"n": "Họ Lý",
+"vi": "",
+"en": ""
+},
+{
+"n": "Họ Hồ",
+"vi": "",
+"en": ""
+},
+{
+"n": "Họ Mạc",
+"vi": "",
+"en": ""
+},
+{
+"n": "Họ Khúc",
+"vi": "Dòng họ giành quyền tự chủ đầu thế kỷ 10.",
+"en": "The family that won self-rule in the early 10th century."
+},
+{
+"n": "Họ Đinh",
+"vi": "",
+"en": ""
+},
+{
+"n": "Họ Ngô",
+"vi": "",
+"en": ""
+},
+{
+"n": "Họ Lê",
+"vi": "",
+"en": ""
+},
+{
+"n": "Họ Hồng Bàng",
+"vi": "Tên gọi dòng họ các vua Hùng trong truyền thuyết.",
+"en": "The name of the Hung Kings' line in legend."
+},
+{
+"n": "Hồ Hoàn Kiếm",
+"vi": "Tên gọi khác của Hồ Gươm.",
+"en": "Another name for Hoan Kiem Lake."
+},
+{
+"n": "Thần Kim Quy",
+"vi": "Rùa vàng trong truyền thuyết An Dương Vương.",
+"en": "The Golden Turtle in the legend of An Duong Vuong."
+},
+{
+"n": "Quy Nhơn",
+"vi": "Thành phố ở Bình Định.",
+"en": "A city in Binh Dinh."
+},
+{
+"n": "Thành Thăng Long",
+"vi": "Thành cổ của kinh đô xưa, nay ở Hà Nội.",
+"en": "The old citadel of the former capital, now in Hanoi."
+},
+{
+"n": "Quân Pháp",
+"vi": "Quân đội thực dân Pháp.",
+"en": "The army of French colonial rule."
+},
+{
+"n": "Pháp Luật",
+"vi": "Các quy định mọi người phải làm theo.",
+"en": "The rules everyone must follow."
+},
+{
+"n": "Luật Gia Long",
+"vi": "Bộ luật thời vua Gia Long.",
+"en": "The law code of King Gia Long's time."
+},
+{
+"n": "Hoàng Việt Luật Lệ",
+"vi": "Tên bộ luật thời Gia Long.",
+"en": "The name of the law code in Gia Long's time."
+},
+{
+"n": "Lê Chiêu Thống",
+"vi": "Vị vua cuối cùng của nhà Hậu Lê.",
+"en": "The last king of the Later Le dynasty."
+},
+{
+"n": "Thống Nhất Đất Nước",
+"vi": "Sự kiện đất nước liền một dải năm 1975.",
+"en": "The event that joined the country as one in 1975."
+},
+{
+"n": "Nước Việt Nam",
+"vi": "Tên nước ta ngày nay.",
+"en": "Our country's name today."
+},
+{
+"n": "Quang Phục",
+"vi": "Có nghĩa là lấy lại, giành lại.",
+"en": "It means taking back, winning back."
+},
+{
+"n": "Cách Mạng",
+"vi": "Sự thay đổi lớn về xã hội.",
+"en": "A big change in society."
+},
+{
+"n": "Đại Việt Sử Ký",
+"vi": "Bộ sử do Lê Văn Hưu soạn thời Trần.",
+"en": "The history book compiled by Le Van Huu in the Tran period."
+},
+{
+"n": "Quốc Gia",
+"vi": "Một nước có chủ quyền.",
+"en": "A country with its own authority."
+},
+{
+"n": "Đình Làng",
+"vi": "Nơi sinh hoạt chung của dân làng thời xưa.",
+"en": "The village communal house, a shared place for villagers."
+},
+{
+"n": "Làng Xã",
+"vi": "Đơn vị cư trú của người Việt thời xưa.",
+"en": "The old unit of Viet settlement."
+},
+{
+"n": "Xã Hội",
+"vi": "Cộng đồng người sống cùng nhau.",
+"en": "A community of people living together."
+},
+{
+"n": "Hội Làng",
+"vi": "Lễ hội của cả làng.",
+"en": "A festival of a whole village."
+},
+{
+"n": "Làng Nghề",
+"vi": "Làng có nghề thủ công truyền thống.",
+"en": "A village with a traditional craft."
+},
+{
+"n": "Nghề Gốm",
+"vi": "Nghề làm đồ đất nung truyền thống.",
+"en": "The traditional craft of making fired clay ware."
+},
+{
+"n": "Gốm Bát Tràng",
+"vi": "Đồ gốm nổi tiếng ở gần Hà Nội.",
+"en": "Famous pottery near Hanoi."
+},
+{
+"n": "Bát Tràng",
+"vi": "Làng gốm nổi tiếng gần Hà Nội.",
+"en": "A famous pottery village near Hanoi."
+},
+{
+"n": "Đúc Đồng",
+"vi": "Nghề đúc đồ bằng đồng.",
+"en": "The craft of casting bronze."
+},
+{
+"n": "Tiền Cổ",
+"vi": "Đồng tiền thời xưa.",
+"en": "Coins of the old days."
+},
+{
+"n": "Cổ Vật",
+"vi": "Đồ vật cổ có giá trị.",
+"en": "Valuable old objects."
+},
+{
+"n": "Cổ Đại",
+"vi": "Thời kỳ rất xa xưa.",
+"en": "A very ancient time."
+},
+{
+"n": "Lý Trần",
+"vi": "Hai triều đại nối nhau: nhà Lý rồi nhà Trần.",
+"en": "Two dynasties in turn: the Ly and then the Tran."
+},
+{
+"n": "Long Thành",
+"vi": "Tên gọi khác của Thăng Long.",
+"en": "Another name of Thang Long."
+},
+{
+"n": "Đô Thành",
+"vi": "Kinh đô, nơi vua ở.",
+"en": "The capital city, where the king lives."
+},
+{
+"n": "Lại Bộ",
+"vi": "Một cơ quan lớn của triều đình xưa, lo việc quan chức.",
+"en": "A major office of the old court, in charge of officials."
+},
+{
+"n": "Bộ Lễ",
+"vi": "Cơ quan lo việc nghi lễ và thi cử ở triều đình xưa.",
+"en": "An old court office in charge of rites and exams."
+},
+{
+"n": "Bộ Hình",
+"vi": "Cơ quan lo việc xét xử ở triều đình xưa.",
+"en": "An old court office in charge of justice."
+},
+{
+"n": "Bộ Công",
+"vi": "Cơ quan lo việc xây dựng ở triều đình xưa.",
+"en": "An old court office in charge of building works."
+},
+{
+"n": "Bộ Hộ",
+"vi": "Cơ quan lo việc tiền bạc, ruộng đất ở triều đình xưa.",
+"en": "An old court office in charge of money and land."
+},
+{
+"n": "Lục Bộ",
+"vi": "Sáu cơ quan lớn của triều đình xưa.",
+"en": "The six great offices of the old court."
+},
+{
+"n": "Bộ Luật",
+"vi": "Tập hợp các điều luật.",
+"en": "A collection of laws."
+},
+{
+"n": "Làng Sen",
+"vi": "Quê hương của Chủ tịch Hồ Chí Minh ở Nghệ An.",
+"en": "The home village of President Ho Chi Minh in Nghe An."
+},
+{
+"n": "Thị Nại",
+"vi": "Cửa biển ở Bình Định, nơi có trận thủy chiến thời Tây Sơn.",
+"en": "A sea mouth in Binh Dinh, where a naval battle took place in the Tay Son era."
+}
+]
+}

@@ -1,0 +1,301 @@
+{
+ "_note": "AI draft, check: true. Moves, goals and points are game numbers, not history. Facts follow the episodes in src/data/episodes; legends are marked as legends.",
+ "levels": [
+  {
+   "id": "l1",
+   "types": 4,
+   "moves": 25,
+   "card_every": 6,
+   "goals": [
+    {
+     "kind": "score",
+     "n": 2400
+    }
+   ],
+   "name": {
+    "vi": "Trống đồng Đông Sơn",
+    "en": "The Dong Son drum"
+   },
+   "facts": [
+    {
+     "vi": "Trống đồng Đông Sơn được đúc cách đây hơn 2000 năm, có hoa văn mặt trời, chim và người đang sinh hoạt.",
+     "en": "Dong Son bronze drums were cast more than 2000 years ago. They show a sun, birds and people at work and in festivals."
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "types": 4,
+   "moves": 22,
+   "card_every": 6,
+   "goals": [
+    {
+     "kind": "collect",
+     "t": 1,
+     "n": 40
+    }
+   ],
+   "name": {
+    "vi": "Thuyền trên sông",
+    "en": "Boats on the river"
+   },
+   "facts": [
+    {
+     "vi": "Người Việt xưa sống bên sông nước nên đi lại và đánh cá bằng thuyền. Thuyền cũng được vẽ trên trống đồng.",
+     "en": "Early Vietnamese lived by rivers and used boats to travel and fish. Boats are also shown on the bronze drums."
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "types": 5,
+   "moves": 22,
+   "card_every": 5,
+   "goals": [
+    {
+     "kind": "collect",
+     "t": 2,
+     "n": 28
+    }
+   ],
+   "name": {
+    "vi": "Nỏ và Cổ Loa",
+    "en": "The crossbow and Co Loa"
+   },
+   "facts": [
+    {
+     "vi": "Ở thành Cổ Loa, các nhà khảo cổ tìm thấy rất nhiều mũi tên đồng. Truyền thuyết kể về chiếc nỏ thần của An Dương Vương.",
+     "en": "At Co Loa Citadel archaeologists found many bronze arrowheads. A legend tells of An Duong Vuong's magic crossbow."
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "types": 5,
+   "moves": 22,
+   "card_every": 5,
+   "goals": [
+    {
+     "kind": "score",
+     "n": 2800
+    }
+   ],
+   "name": {
+    "vi": "Voi của Hai Bà Trưng",
+    "en": "The Trung Sisters' elephants"
+   },
+   "facts": [
+    {
+     "vi": "Năm 40, Hai Bà Trưng dấy binh chống ách đô hộ của nhà Hán. Theo truyền thống, hai Bà cưỡi voi ra trận.",
+     "en": "In the year 40 the Trung Sisters rose against Han rule. Tradition says they rode war elephants."
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "types": 5,
+   "moves": 22,
+   "card_every": 5,
+   "goals": [
+    {
+     "kind": "collect",
+     "t": 4,
+     "n": 32
+    }
+   ],
+   "name": {
+    "vi": "Cọc trên sông Bạch Đằng",
+    "en": "Stakes on the Bach Dang"
+   },
+   "facts": [
+    {
+     "vi": "Năm 938, Ngô Quyền cho đóng cọc nhọn dưới sông Bạch Đằng và đánh tan quân Nam Hán. Năm 1288, Trần Hưng Đạo lại dùng kế ấy.",
+     "en": "In 938 Ngo Quyen planted sharp stakes in the Bach Dang River and defeated the Southern Han. In 1288 Tran Hung Dao used the same plan."
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "types": 5,
+   "moves": 22,
+   "card_every": 5,
+   "goals": [
+    {
+     "kind": "collect",
+     "t": 0,
+     "n": 24
+    },
+    {
+     "kind": "collect",
+     "t": 3,
+     "n": 24
+    }
+   ],
+   "name": {
+    "vi": "Hai việc một lúc",
+    "en": "Two jobs at once"
+   },
+   "facts": [
+    {
+     "vi": "Nhà Lý dời đô về Thăng Long năm 1010. Từ đó Thăng Long, nay là Hà Nội, là kinh đô nhiều thế kỷ.",
+     "en": "The Ly dynasty moved the capital to Thang Long in 1010. Thang Long, today's Hanoi, was a capital for many centuries."
+    }
+   ]
+  },
+  {
+   "id": "l7",
+   "types": 6,
+   "moves": 20,
+   "card_every": 5,
+   "goals": [
+    {
+     "kind": "collect",
+     "t": 5,
+     "n": 20
+    }
+   ],
+   "name": {
+    "vi": "Văn Miếu và sách vở",
+    "en": "The Temple of Literature"
+   },
+   "facts": [
+    {
+     "vi": "Văn Miếu được xây năm 1070 ở Thăng Long. Năm 1076, nhà Lý lập Quốc Tử Giám, trường học đầu tiên của nước ta.",
+     "en": "The Temple of Literature was built in 1070 in Thang Long. In 1076 the Ly dynasty set up the Imperial Academy, an early national school."
+    }
+   ]
+  },
+  {
+   "id": "l8",
+   "types": 6,
+   "moves": 20,
+   "card_every": 5,
+   "goals": [
+    {
+     "kind": "score",
+     "n": 1800
+    }
+   ],
+   "name": {
+    "vi": "Hịch tướng sĩ",
+    "en": "Call to the Soldiers"
+   },
+   "facts": [
+    {
+     "vi": "Trần Hưng Đạo viết Hịch tướng sĩ để khích lệ quân sĩ chống quân Mông – Nguyên xâm lược vào thế kỷ 13.",
+     "en": "Tran Hung Dao wrote the Call to the Soldiers to encourage his army against the Mongol-Yuan invasions in the 13th century."
+    }
+   ]
+  },
+  {
+   "id": "l9",
+   "types": 6,
+   "moves": 20,
+   "card_every": 5,
+   "goals": [
+    {
+     "kind": "collect",
+     "t": 3,
+     "n": 20
+    },
+    {
+     "kind": "score",
+     "n": 1300
+    }
+   ],
+   "name": {
+    "vi": "Khởi nghĩa Lam Sơn",
+    "en": "The Lam Son uprising"
+   },
+   "facts": [
+    {
+     "vi": "Lê Lợi khởi nghĩa Lam Sơn năm 1418 và giành thắng lợi năm 1427. Nguyễn Trãi viết Bình Ngô đại cáo năm 1428.",
+     "en": "Le Loi began the Lam Son uprising in 1418 and won in 1427. Nguyen Trai wrote the Great Proclamation in 1428."
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "types": 6,
+   "moves": 20,
+   "card_every": 5,
+   "goals": [
+    {
+     "kind": "collect",
+     "t": 1,
+     "n": 16
+    },
+    {
+     "kind": "collect",
+     "t": 4,
+     "n": 16
+    }
+   ],
+   "name": {
+    "vi": "Thuyền và cọc",
+    "en": "Boats and stakes"
+   },
+   "facts": [
+    {
+     "vi": "Cha ông ta nhiều lần dùng sông nước để chống giặc: trận Bạch Đằng năm 938, 1288 và nhiều trận khác.",
+     "en": "Our ancestors often used rivers to defend the country: Bach Dang in 938 and 1288, and other battles."
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "types": 6,
+   "moves": 20,
+   "card_every": 5,
+   "goals": [
+    {
+     "kind": "score",
+     "n": 2000
+    }
+   ],
+   "name": {
+    "vi": "Quang Trung tiến quân",
+    "en": "Quang Trung marches"
+   },
+   "facts": [
+    {
+     "vi": "Tết Kỷ Dậu 1789, vua Quang Trung đánh tan quân Thanh ở Ngọc Hồi – Đống Đa, giải phóng Thăng Long.",
+     "en": "At Tet 1789 Emperor Quang Trung defeated the Qing army at Ngoc Hoi and Dong Da and freed Thang Long."
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "types": 6,
+   "moves": 20,
+   "card_every": 5,
+   "goals": [
+    {
+     "kind": "collect",
+     "t": 0,
+     "n": 15
+    },
+    {
+     "kind": "collect",
+     "t": 3,
+     "n": 15
+    },
+    {
+     "kind": "collect",
+     "t": 5,
+     "n": 15
+    }
+   ],
+   "name": {
+    "vi": "Ngày Độc lập",
+    "en": "Independence Day"
+   },
+   "facts": [
+    {
+     "vi": "Ngày 2 tháng 9 năm 1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại quảng trường Ba Đình, Hà Nội.",
+     "en": "On 2 September 1945 President Ho Chi Minh read the Declaration of Independence at Ba Dinh Square in Hanoi."
+    }
+   ]
+  }
+ ]
+}

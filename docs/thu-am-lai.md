@@ -48,3 +48,6 @@ Phát hiện khi soát cốt truyện. Chữ trong game **chưa đổi** để k
 - word_guess.json: 35 từ + gợi ý (Văn Lang, Hùng, Gióng, Phù Nam, Chăm Pa soát kỹ).
 - privacy_page: các câu về dữ liệu/GitHub Pages cần người phụ trách đọc.
 - bedtime: gom tuyển tập (ep04b, ep04c chưa thuộc tuyển tập nào).
+
+## Vòng 15-16 (bản nháp AI cần duyệt)
+- Mọi thẻ/ghi chú trong merge_eras, comic_maker (34 câu mẫu), word_chain (480 tên), millionaire (nhân vật gọi người thân), block_build (4 thẻ di tích), match_three, pottery (Bát Tràng/Chu Đậu/Thổ Hà), brush_write (thứ tự nét 10 chữ).

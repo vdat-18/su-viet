@@ -1,0 +1,54 @@
+{
+ "_note": "AI draft, check: true. Radii (0-100), fire heat and points are game numbers, not history. Facts are kept general on purpose; a teacher should review them.",
+ "check": true,
+ "templates": [
+  {"id": "t1", "pts": [44, 56, 66, 70, 68, 60, 46, 30, 22, 22, 30, 36], "glaze": "ngoc", "pattern": "lotus",
+   "name": {"vi": "Bình tỏi", "en": "Garlic-bulb vase"},
+   "wish": {"vi": "Khách muốn men xanh ngọc và hoa sen.", "en": "The customer wants jade-green glaze and a lotus."},
+   "facts": [
+    {"vi": "Bình tỏi có miệng phình như củ tỏi. Thợ gốm xoay bàn và vuốt đất bằng tay để thân bình tròn đều.", "en": "A garlic-bulb vase has a mouth that swells like a garlic bulb. The potter turns the wheel and shapes the clay by hand so the body is round and even."},
+    {"vi": "Đất sét nặn xong phải nung trong lò thì mới cứng lại, không tan khi gặp nước.", "en": "Shaped clay must be fired in a kiln to harden, so it does not fall apart in water."}
+   ]},
+  {"id": "t2", "pts": [38, 52, 62, 60, 48, 34, 28, 38, 50, 54, 46, 30], "glaze": "lam", "pattern": "wave",
+   "name": {"vi": "Bình hồ lô", "en": "Gourd vase"},
+   "wish": {"vi": "Khách muốn men lam và sóng nước.", "en": "The customer wants blue glaze and water waves."},
+   "facts": [
+    {"vi": "Bình hồ lô có dáng như quả bầu: hai phần phình ra và thắt lại ở giữa.", "en": "A gourd vase is shaped like a bottle gourd: two bulges with a narrow waist between them."},
+    {"vi": "Men phủ ngoài bình. Khi nung, men chảy ra và thành lớp bóng mỏng như thủy tinh.", "en": "Glaze coats the outside of the vase. In the kiln it melts into a thin, shiny, glass-like layer."}
+   ]},
+  {"id": "t3", "pts": [40, 56, 68, 74, 76, 74, 68, 58, 48, 44, 46, 50], "glaze": "nau", "pattern": "drum",
+   "name": {"vi": "Chum nhỏ", "en": "Small storage jar"},
+   "wish": {"vi": "Khách muốn men nâu và hoa văn trống đồng.", "en": "The customer wants brown glaze and a bronze-drum pattern."},
+   "facts": [
+    {"vi": "Chum, vại là đồ gốm bụng to, dùng để đựng nước hay lương thực trong nhà.", "en": "Jars and urns are big-bellied pots used to store water or food at home."},
+    {"vi": "Bát Tràng là làng gốm nổi tiếng ven sông Hồng, thuộc Hà Nội ngày nay.", "en": "Bat Trang is a famous pottery village beside the Red River, in present-day Hanoi."}
+   ]},
+  {"id": "t4", "pts": [40, 52, 60, 58, 46, 32, 24, 20, 20, 22, 28, 34], "glaze": "lam", "pattern": "chrys",
+   "name": {"vi": "Lọ cổ cao", "en": "Tall-necked vase"},
+   "wish": {"vi": "Khách muốn men lam và dây hoa cúc.", "en": "The customer wants blue glaze and a chrysanthemum chain."},
+   "facts": [
+    {"vi": "Gốm Chu Đậu nổi tiếng vào khoảng thế kỷ 15 đến 16, hay vẽ hoa văn màu lam trên nền men trắng.", "en": "Chu Dau pottery was famous around the 15th to 16th centuries, often with blue designs painted on white glaze."},
+    {"vi": "Đồ gốm Chu Đậu từng được đem bán sang nhiều nước.", "en": "Chu Dau pottery was once sold to many other countries."}
+   ]},
+  {"id": "t5", "pts": [46, 60, 68, 68, 62, 54, 44, 36, 30, 28, 28, 32], "glaze": "nau", "pattern": "dragon",
+   "name": {"vi": "Bình quả lê", "en": "Pear-shaped vase"},
+   "wish": {"vi": "Khách muốn men nâu và rồng cách điệu.", "en": "The customer wants brown glaze and a stylised dragon."},
+   "facts": [
+    {"vi": "Thổ Hà là làng gốm cổ ven sông Cầu, nổi tiếng với đồ gốm nung màu nâu đỏ.", "en": "Tho Ha is an old pottery village beside the Cau River, known for red-brown fired pottery."},
+    {"vi": "Mỗi vùng gốm có đất, men và hoa văn riêng, nên đồ gốm mỗi nơi một khác.", "en": "Each pottery region has its own clay, glaze and patterns, so pots from each place look different."}
+   ]}
+ ],
+ "glazes": [
+  {"id": "lam", "name": {"vi": "Men lam", "en": "Blue glaze"}, "body": "3b63a8", "ink": "f2efe4", "lo": 52, "hi": 76},
+  {"id": "ngoc", "name": {"vi": "Men ngọc", "en": "Jade-green glaze"}, "body": "86bda3", "ink": "2f5a48", "lo": 60, "hi": 84},
+  {"id": "nau", "name": {"vi": "Men nâu", "en": "Brown glaze"}, "body": "9a5a32", "ink": "ecd29a", "lo": 38, "hi": 62},
+  {"id": "trang", "name": {"vi": "Men trắng ngà", "en": "Ivory glaze"}, "body": "efe6d2", "ink": "2b3a67", "lo": 46, "hi": 70}
+ ],
+ "patterns": [
+  {"id": "wave", "name": {"vi": "Sóng nước", "en": "Water waves"}, "note": {"vi": "Sóng nước gợi nhớ sông nước, nơi nhiều làng gốm nằm ven sông.", "en": "Waves remind us of rivers, where many pottery villages stand."}},
+  {"id": "lotus", "name": {"vi": "Hoa sen", "en": "Lotus"}, "note": {"vi": "Hoa sen là hình ảnh quen thuộc trong mỹ thuật Việt Nam.", "en": "The lotus is a familiar image in Vietnamese art."}},
+  {"id": "dragon", "name": {"vi": "Rồng cách điệu", "en": "Stylised dragon"}, "note": {"vi": "Con rồng này là hình vẽ đơn giản của trò chơi.", "en": "This dragon is a simple drawing made for the game."}},
+  {"id": "drum", "name": {"vi": "Trống đồng", "en": "Bronze drum"}, "note": {"vi": "Giữa mặt trống đồng Đông Sơn thường có một ngôi sao nhiều cánh.", "en": "A Dong Son bronze drum usually has a many-pointed star in the middle of its face."}},
+  {"id": "chrys", "name": {"vi": "Dây hoa cúc", "en": "Chrysanthemum chain"}, "note": {"vi": "Dây hoa là kiểu hoa văn lặp lại thành dải quanh bình.", "en": "A flower chain is a repeating pattern that runs in a band around the vase."}}
+ ]
+}

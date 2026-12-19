@@ -1,0 +1,42 @@
+{
+ "_note": "AI draft, check: true. Facts are copied from heritage.json (sites co_loa, thang_long, tay_do, hue) and names_capitals.json (Ho Citadel, UNESCO 2011). Milestone scores are game numbers, not history.",
+ "check": true,
+ "cards": [
+  {
+   "id": "co_loa", "score": 80,
+   "name": {"vi": "Cổ Loa", "en": "Co Loa Citadel"},
+   "when": {"vi": "Khoảng thế kỷ III TCN", "en": "About the 3rd century BCE"},
+   "facts": [
+    {"vi": "Cổ Loa là một thành cổ có nhiều vòng thành đất xoắn ốc, theo truyền thống là kinh đô của An Dương Vương.", "en": "Co Loa is an old citadel with several spiral earth ramparts, traditionally the capital of An Duong Vuong."},
+    {"vi": "Khảo cổ tìm thấy ở đây nhiều mũi tên đồng và trống đồng. Chuyện nỏ thần Kim Quy là truyền thuyết.", "en": "Archaeologists found many bronze arrowheads and bronze drums there. The story of the magic crossbow is a legend."}
+   ]
+  },
+  {
+   "id": "thang_long", "score": 250,
+   "name": {"vi": "Hoàng thành Thăng Long", "en": "Imperial Citadel of Thang Long"},
+   "when": {"vi": "Từ năm 1010", "en": "From 1010"},
+   "facts": [
+    {"vi": "Năm 1010, vua Lý Thái Tổ dời đô ra Thăng Long và bắt đầu xây dựng kinh thành.", "en": "In 1010 King Ly Thai To moved the capital to Thang Long and began building the royal city."},
+    {"vi": "Khai quật khảo cổ đã tìm thấy nhiều lớp di tích từ thế kỷ VII đến thế kỷ XIX.", "en": "Archaeological digs found many layers of remains from the 7th to the 19th century."}
+   ]
+  },
+  {
+   "id": "tay_do", "score": 600,
+   "name": {"vi": "Thành nhà Hồ", "en": "Citadel of the Ho Dynasty"},
+   "when": {"vi": "Từ năm 1397", "en": "From 1397"},
+   "facts": [
+    {"vi": "Hồ Quý Ly cho xây thành Tây Đô ở Thanh Hóa năm 1397 rồi dời đô về đây.", "en": "Ho Quy Ly had the Tay Do citadel built in Thanh Hoa in 1397 and moved the capital there."},
+    {"vi": "Tường thành xây bằng những khối đá lớn ghép khít nhau. Thành được UNESCO công nhận là Di sản thế giới năm 2011.", "en": "Its walls are built of huge stone blocks fitted tightly together. UNESCO made it a World Heritage Site in 2011."}
+   ]
+  },
+  {
+   "id": "hue", "score": 1200,
+   "name": {"vi": "Kinh thành Huế", "en": "Hue Imperial City"},
+   "when": {"vi": "Từ năm 1802", "en": "From 1802"},
+   "facts": [
+    {"vi": "Năm 1802 Nguyễn Ánh lên ngôi, lấy hiệu Gia Long và đặt kinh đô ở Phú Xuân (Huế). Việc xây kinh thành bắt đầu từ năm 1805.", "en": "In 1802 Nguyen Anh became emperor as Gia Long and set his capital at Phu Xuan (Hue). Building the citadel began in 1805."},
+    {"vi": "Huế là kinh đô của nhà Nguyễn trong hơn một thế kỷ.", "en": "Hue stayed the capital of the Nguyen dynasty for more than a century."}
+   ]
+  }
+ ]
+}

@@ -1,69 +1,118 @@
 {
-  "hub_d_story": {"vi": "Xem lịch sử nối tiếp ra sao", "en": "How one age led to the next"},
-  "hub_d_kidstory": {"vi": "Xem tranh, nghe kể, cho bé nhỏ", "en": "Big pictures and short stories"},
-  "hub_d_grade": {"vi": "Chọn bài hợp với lớp của em", "en": "Lessons for your school grade"},
-  "hub_btn": {
-    "vi": "Khám phá",
-    "en": "Explore"
-  },
-  "hub_title": {
-    "vi": "Khám phá",
-    "en": "Explore"
-  },
-  "hub_album": {
-    "vi": "Album Sử Ký",
-    "en": "History album"
-  },
-  "hub_endless": {
-    "vi": "Trận vô tận",
-    "en": "Endless battle"
-  },
-  "hub_learn": {
-    "vi": "Học",
-    "en": "Learn"
-  },
-  "hub_play": {
-    "vi": "Chơi",
-    "en": "Play"
-  },
-  "hub_discover": {
-    "vi": "Khám phá",
-    "en": "Discover"
-  },
-  "hub_d_codex": {
-    "vi": "Đọc thẻ lịch sử đã mở",
-    "en": "Read the history cards you unlocked"
-  },
-  "hub_d_review": {
-    "vi": "Trả lời lại câu hỏi để nhớ lâu",
-    "en": "Answer questions again to remember"
-  },
-  "hub_d_listen": {
-    "vi": "Ngồi nghe kể và ngắm tranh",
-    "en": "Sit back, listen and look at the pictures"
-  },
-  "hub_d_games": {
-    "vi": "Chơi nhanh vài phút",
-    "en": "Quick games for a few minutes"
-  },
-  "hub_d_album": {
-    "vi": "Sưu tầm tem và huy hiệu",
-    "en": "Collect stamps and badges"
-  },
-  "hub_d_map": {
-    "vi": "Xem chuyện xảy ra ở đâu",
-    "en": "See where it all happened"
-  },
-  "hub_more": {
-    "vi": "Xem thêm ▼",
-    "en": "More ▼"
-  },
-  "hub_less": {
-    "vi": "Thu gọn ▲",
-    "en": "Less ▲"
-  },
-  "t_exam_short": {
-    "vi": "Đề kiểm tra",
-    "en": "Printable test"
-  }
+ "hub_d_story": {
+  "vi": "Xem lịch sử nối tiếp ra sao",
+  "en": "How one age led to the next"
+ },
+ "hub_d_kidstory": {
+  "vi": "Xem tranh, nghe kể, cho bé nhỏ",
+  "en": "Big pictures and short stories"
+ },
+ "hub_d_grade": {
+  "vi": "Chọn bài hợp với lớp của em",
+  "en": "Lessons for your school grade"
+ },
+ "hub_btn": {
+  "vi": "Khám phá",
+  "en": "Explore"
+ },
+ "hub_title": {
+  "vi": "Khám phá",
+  "en": "Explore"
+ },
+ "hub_album": {
+  "vi": "Album Sử Ký",
+  "en": "History album"
+ },
+ "hub_endless": {
+  "vi": "Trận vô tận",
+  "en": "Endless battle"
+ },
+ "hub_learn": {
+  "vi": "Học",
+  "en": "Learn"
+ },
+ "hub_play": {
+  "vi": "Chơi",
+  "en": "Play"
+ },
+ "hub_discover": {
+  "vi": "Khám phá",
+  "en": "Discover"
+ },
+ "hub_d_codex": {
+  "vi": "Đọc thẻ lịch sử đã mở",
+  "en": "Read the history cards you unlocked"
+ },
+ "hub_d_review": {
+  "vi": "Trả lời lại câu hỏi để nhớ lâu",
+  "en": "Answer questions again to remember"
+ },
+ "hub_d_listen": {
+  "vi": "Ngồi nghe kể và ngắm tranh",
+  "en": "Sit back, listen and look at the pictures"
+ },
+ "hub_d_games": {
+  "vi": "Chơi nhanh vài phút",
+  "en": "Quick games for a few minutes"
+ },
+ "hub_d_album": {
+  "vi": "Sưu tầm tem và huy hiệu",
+  "en": "Collect stamps and badges"
+ },
+ "hub_d_map": {
+  "vi": "Xem chuyện xảy ra ở đâu",
+  "en": "See where it all happened"
+ },
+ "hub_more": {
+  "vi": "Xem thêm ▼",
+  "en": "More ▼"
+ },
+ "hub_less": {
+  "vi": "Thu gọn ▲",
+  "en": "Less ▲"
+ },
+ "t_exam_short": {
+  "vi": "Đề kiểm tra",
+  "en": "Printable test"
+ },
+ "hub_g_quiz": {
+  "vi": "Đố vui & Trí nhớ",
+  "en": "Quizzes & Memory"
+ },
+ "hub_g_puzzle": {
+  "vi": "Giải đố & Ghép hình",
+  "en": "Puzzles & Matching"
+ },
+ "hub_g_action": {
+  "vi": "Hành động & Chiến thuật",
+  "en": "Action & Strategy"
+ },
+ "hub_g_creative": {
+  "vi": "Sáng tạo & Nghệ thuật",
+  "en": "Create & Art"
+ },
+ "hub_g_folk": {
+  "vi": "Dân gian & Lễ hội",
+  "en": "Folk & Festivals"
+ },
+ "hub_g_story": {
+  "vi": "Phiêu lưu & Kể chuyện",
+  "en": "Adventure & Stories"
+ },
+ "hub_g_lookup": {
+  "vi": "Tìm hiểu & Tra cứu",
+  "en": "Discover & Look up"
+ },
+ "hub_recent": {
+  "vi": "Gần đây",
+  "en": "Recent"
+ },
+ "hub_search_ph": {
+  "vi": "Tìm nhanh: gõ tên trò chơi…",
+  "en": "Quick find: type a name…"
+ },
+ "hub_no_result": {
+  "vi": "Không thấy gì. Thử gõ ngắn hơn nhé.",
+  "en": "Nothing found. Try fewer letters."
+ }
 }

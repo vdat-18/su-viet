@@ -1,0 +1,178 @@
+{
+ "bb_title": {
+  "vi": "Xếp khối xây thành",
+  "en": "Block Builder"
+ },
+ "bb_btn": {
+  "vi": "Xếp khối xây thành",
+  "en": "Block Builder"
+ },
+ "bb_desc": {
+  "vi": "Xếp khối gạch vào lưới 8x8, xóa hàng đầy để xây thành và mở thẻ di tích.",
+  "en": "Fit brick blocks into an 8x8 grid, clear full lines to build a citadel and open heritage cards."
+ },
+ "bb_empty": {
+  "vi": "Chưa có dữ liệu.",
+  "en": "No data yet."
+ },
+ "bb_intro": {
+  "vi": "Chạm một khối ở khay rồi chạm ô trên lưới để đặt, hoặc kéo khối thả vào lưới. Hàng hoặc cột đầy sẽ được xóa. Hết chỗ đặt là kết thúc.",
+  "en": "Tap a block in the tray, then tap a grid cell to place it, or drag the block onto the grid. A full row or column is cleared. The game ends when nothing fits."
+ },
+ "bb_intro2": {
+  "vi": "Điểm càng cao, thành càng lớn: mỗi mốc điểm mở một thẻ di tích có thật.",
+  "en": "The higher your score, the bigger the citadel: each milestone opens a card of a real heritage site."
+ },
+ "bb_mode": {
+  "vi": "Chế độ chơi",
+  "en": "Game mode"
+ },
+ "bb_mode_n": {
+  "vi": "Thường",
+  "en": "Normal"
+ },
+ "bb_mode_e": {
+  "vi": "Dễ: khối nhỏ, có 3 lần hoàn tác",
+  "en": "Easy: small blocks, 3 undos"
+ },
+ "bb_mode_d": {
+  "vi": "Thử thách ngày: ai cũng chơi cùng bộ khối",
+  "en": "Daily challenge: everyone gets the same blocks"
+ },
+ "bb_play": {
+  "vi": "Bắt đầu chơi",
+  "en": "Start playing"
+ },
+ "bb_best_line": {
+  "vi": "Kỷ lục: %d",
+  "en": "Best: %d"
+ },
+ "bb_best_daily": {
+  "vi": "Hôm nay: %d",
+  "en": "Today: %d"
+ },
+ "bb_cards_h": {
+  "vi": "Bộ sưu tập di tích: %d/%d",
+  "en": "Heritage collection: %d/%d"
+ },
+ "bb_card_locked": {
+  "vi": "Chưa mở: đạt %d điểm",
+  "en": "Locked: reach %d points"
+ },
+ "bb_card_open": {
+  "vi": "Đã mở",
+  "en": "Opened"
+ },
+ "bb_draft": {
+  "vi": "Bản nháp do AI soạn, cần giáo viên duyệt lại. Điểm số là con số của trò chơi, không phải số liệu lịch sử.",
+  "en": "A draft written by AI; a teacher needs to review it. Scores are game numbers, not historical figures."
+ },
+ "bb_undo": {
+  "vi": "Hoàn tác (%d)",
+  "en": "Undo (%d)"
+ },
+ "bb_restart": {
+  "vi": "Chơi lại",
+  "en": "Play again"
+ },
+ "bb_menu": {
+  "vi": "Về menu",
+  "en": "Menu"
+ },
+ "bb_next": {
+  "vi": "Chơi tiếp",
+  "en": "Play on"
+ },
+ "bb_score": {
+  "vi": "Điểm %d",
+  "en": "Score %d"
+ },
+ "bb_best_short": {
+  "vi": "Kỷ lục %d",
+  "en": "Best %d"
+ },
+ "bb_goal": {
+  "vi": "Mốc tới: %d",
+  "en": "Next: %d"
+ },
+ "bb_goal_done": {
+  "vi": "Đã mở đủ thẻ!",
+  "en": "All cards opened!"
+ },
+ "bb_stage_0": {
+  "vi": "Nền đất trống",
+  "en": "Empty ground"
+ },
+ "bb_hint_pick": {
+  "vi": "Chạm một khối ở khay",
+  "en": "Tap a block in the tray"
+ },
+ "bb_hint_place": {
+  "vi": "Chạm ô để đặt, hoặc kéo thả",
+  "en": "Tap a cell to place, or drag it"
+ },
+ "bb_combo": {
+  "vi": "Liên tiếp x%d",
+  "en": "Combo x%d"
+ },
+ "bb_clear": {
+  "vi": "Xóa %d hàng/cột! +%d",
+  "en": "Cleared %d line(s)! +%d"
+ },
+ "bb_card_new": {
+  "vi": "Mở thẻ: %s",
+  "en": "Card opened: %s"
+ },
+ "bb_err_blocked": {
+  "vi": "Không đặt được ở đây",
+  "en": "It does not fit here"
+ },
+ "bb_err_used": {
+  "vi": "Khối này đã đặt rồi",
+  "en": "That block is already placed"
+ },
+ "bb_err_over": {
+  "vi": "Ván đã kết thúc",
+  "en": "The game is over"
+ },
+ "bb_err_slot": {
+  "vi": "Chọn một khối trước",
+  "en": "Pick a block first"
+ },
+ "bb_tile_ok": {
+  "vi": "vừa",
+  "en": "fits"
+ },
+ "bb_over": {
+  "vi": "Hết chỗ đặt!",
+  "en": "No room left!"
+ },
+ "bb_score_line": {
+  "vi": "Điểm %d",
+  "en": "Score %d"
+ },
+ "bb_new_best": {
+  "vi": "Kỷ lục mới!",
+  "en": "New best!"
+ },
+ "bb_stats": {
+  "vi": "%d nước đi · %d hàng/cột đã xóa",
+  "en": "%d moves · %d lines cleared"
+ },
+ "bb_learned": {
+  "vi": "Em vừa học",
+  "en": "You just learned"
+ },
+ "bb_tip": {
+  "vi": "Mẹo: để trống một hàng hoặc cột rộng, rồi lấp bằng khối dài.",
+  "en": "Tip: keep a wide row or column open, then fill it with a long block."
+ },
+ "bb_keys": {
+  "vi": "Bàn phím: mũi tên di chuyển, 1-2-3 chọn khối, Enter đặt, Z hoàn tác.",
+  "en": "Keys: arrows move, 1-2-3 pick a block, Enter places, Z undoes."
+ },
+ "bb_daily_tag": {
+  "vi": "Thử thách ngày",
+  "en": "Daily challenge"
+ }
+}

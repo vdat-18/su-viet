@@ -60,3 +60,4 @@
 - Vòng 14: Chơi gì hôm nay?, Đoán chữ Sử Việt, Thẻ khoe thành tích, Chuyện trước giờ ngủ, Tiết kiệm dữ liệu, trang riêng tư; nút cao tối thiểu 56 px.
 - Vòng 14b: Dạo Hoàng thành; tools/layout_audit.gd (kiểm bố cục trong SubViewport).
 - Tập viết chữ xưa (10 chữ Hán đơn giản, xem nét / tập viết / đoán chữ).
+- Vòng 15-16: Ghép ba, Gộp qua thời kỳ, Nối chữ, Làm truyện tranh, Ai là triệu phú Sử, Xếp khối xây thành, Nặn gốm; Khám phá chia nhóm + tìm nhanh + gần đây; bớt vẽ lại mỗi khung hình.

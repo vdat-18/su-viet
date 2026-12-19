@@ -1,0 +1,326 @@
+{
+ "cmk_title": {
+  "vi": "Làm truyện tranh",
+  "en": "Make a Comic"
+ },
+ "cmk_btn": {
+  "vi": "Làm truyện tranh",
+  "en": "Comic Maker"
+ },
+ "cmk_desc": {
+  "vi": "Ghép cảnh, nhân vật và lời thoại thành truyện tranh lịch sử, rồi lưu ảnh để khoe với mọi người.",
+  "en": "Combine scenes, characters and speech bubbles into a history comic, then save the picture to show others."
+ },
+ "cmk_intro": {
+  "vi": "Em hãy làm một truyện tranh 1–4 khung: chọn cảnh, đặt 1–2 nhân vật, thêm lời thoại. Có sẵn nhiều câu mẫu chính xác để em chọn!",
+  "en": "Make a comic of 1–4 panels: pick a scene, place 1–2 characters, add speech bubbles. Plenty of accurate sample lines are ready to pick!"
+ },
+ "cmk_new": {
+  "vi": "Làm truyện mới",
+  "en": "Make a new comic"
+ },
+ "cmk_new_confirm": {
+  "vi": "Bản nháp cũ sẽ mất. Bấm lại để làm truyện mới.",
+  "en": "The old draft will be lost. Press again to start a new comic."
+ },
+ "cmk_continue": {
+  "vi": "Tiếp tục bản nháp: %s (%d khung)",
+  "en": "Continue the draft: %s (%d panels)"
+ },
+ "cmk_default_title": {
+  "vi": "Truyện tranh Sử Việt",
+  "en": "My Su Viet Comic"
+ },
+ "cmk_saved_head": {
+  "vi": "Truyện đã làm: %d/%d",
+  "en": "Finished comics: %d/%d"
+ },
+ "cmk_saved_none": {
+  "vi": "Chưa có truyện nào được lưu. Làm xong, bấm “Lưu truyện” nhé.",
+  "en": "No comic kept yet. When you finish, press “Keep comic”."
+ },
+ "cmk_saved_row": {
+  "vi": "Mở: %s (%d khung)",
+  "en": "Open: %s (%d panels)"
+ },
+ "cmk_delete": {
+  "vi": "Xóa",
+  "en": "Delete"
+ },
+ "cmk_delete_confirm": {
+  "vi": "Bấm “Xóa” lần nữa để xóa truyện này.",
+  "en": "Press “Delete” again to remove this comic."
+ },
+ "cmk_privacy": {
+  "vi": "Truyện chỉ lưu trên máy này. Em đừng viết tên thật, số điện thoại hay địa chỉ vào truyện nhé.",
+  "en": "Comics stay on this device. Please do not write real names, phone numbers or addresses in your comic."
+ },
+ "cmk_draft": {
+  "vi": "Bản nháp do AI soạn, cần người duyệt lại các câu mẫu và năm tháng. Ảnh nhân vật là tranh minh họa của trò chơi.",
+  "en": "A draft written by AI; a person needs to check the sample lines and dates. The characters are the game's illustrations."
+ },
+ "cmk_panel_of": {
+  "vi": "Khung %d/%d",
+  "en": "Panel %d/%d"
+ },
+ "cmk_tab_scene": {
+  "vi": "Cảnh",
+  "en": "Scene"
+ },
+ "cmk_tab_chars": {
+  "vi": "Nhân vật",
+  "en": "People"
+ },
+ "cmk_tab_words": {
+  "vi": "Lời",
+  "en": "Words"
+ },
+ "cmk_tab_panel": {
+  "vi": "Khung",
+  "en": "Panel"
+ },
+ "cmk_tab_preview": {
+  "vi": "Xem",
+  "en": "View"
+ },
+ "cmk_scene_help": {
+  "vi": "Chạm một ảnh để làm nền cho khung này.",
+  "en": "Tap a picture to use as this panel's background."
+ },
+ "cmk_scene_more": {
+  "vi": "Qua thêm bài học, em sẽ mở thêm cảnh mới.",
+  "en": "Finish more lessons to unlock more scenes."
+ },
+ "cmk_slot_0": {
+  "vi": "Xa trái",
+  "en": "Back left"
+ },
+ "cmk_slot_1": {
+  "vi": "Xa giữa",
+  "en": "Back middle"
+ },
+ "cmk_slot_2": {
+  "vi": "Xa phải",
+  "en": "Back right"
+ },
+ "cmk_slot_3": {
+  "vi": "Gần trái",
+  "en": "Front left"
+ },
+ "cmk_slot_4": {
+  "vi": "Gần giữa",
+  "en": "Front middle"
+ },
+ "cmk_slot_5": {
+  "vi": "Gần phải",
+  "en": "Front right"
+ },
+ "cmk_chars_help": {
+  "vi": "Chọn một vị trí (dấu >), rồi chạm nhân vật. Mỗi khung có tối đa 2 nhân vật.",
+  "en": "Pick a place (the > mark), then tap a character. Each panel holds up to 2 characters."
+ },
+ "cmk_chars_remove": {
+  "vi": "Bỏ nhân vật ở vị trí này",
+  "en": "Remove the character here"
+ },
+ "cmk_chars_note": {
+  "vi": "Các nhân vật là tranh minh họa của trò chơi, không phải ảnh thật.",
+  "en": "The characters are the game's drawings, not real photos."
+ },
+ "cmk_err_full": {
+  "vi": "Khung đã có 2 nhân vật. Hãy bỏ bớt một nhân vật hoặc chọn vị trí đang có người để thay.",
+  "en": "This panel already has 2 characters. Remove one, or pick an occupied place to swap."
+ },
+ "cmk_err_slot_empty": {
+  "vi": "Vị trí này đang trống.",
+  "en": "This place is empty."
+ },
+ "cmk_speaker": {
+  "vi": "Người nói: %s",
+  "en": "Speaker: %s"
+ },
+ "cmk_narrator": {
+  "vi": "người kể chuyện",
+  "en": "narrator"
+ },
+ "cmk_pick_other": {
+  "vi": "Đổi câu mẫu",
+  "en": "Change sample"
+ },
+ "cmk_type_own": {
+  "vi": "Tự gõ",
+  "en": "Type my own"
+ },
+ "cmk_type_here": {
+  "vi": "Gõ lời thoại ở đây",
+  "en": "Type the words here"
+ },
+ "cmk_type_limit": {
+  "vi": "Tối đa %d chữ. Không viết tên thật, số điện thoại hay địa chỉ.",
+  "en": "At most %d characters. No real names, phone numbers or addresses."
+ },
+ "cmk_pick_sample": {
+  "vi": "Chọn câu mẫu lịch sử",
+  "en": "Pick a history sample line"
+ },
+ "cmk_add_bubble": {
+  "vi": "+ Thêm bong bóng lời",
+  "en": "+ Add a speech bubble"
+ },
+ "cmk_words_help": {
+  "vi": "Mỗi khung có tối đa 2 bong bóng. Gõ lời thoại hoặc chọn câu mẫu.",
+  "en": "Up to 2 bubbles per panel. Type words or pick a sample line."
+ },
+ "cmk_err_unsafe": {
+  "vi": "Lời thoại không được có “@”, “http”, “www.” hoặc dãy từ 6 chữ số trở lên.",
+  "en": "Words cannot contain “@”, “http”, “www.” or a run of 6 or more digits."
+ },
+ "cmk_picker_back": {
+  "vi": "Quay lại",
+  "en": "Back"
+ },
+ "cmk_picker_head": {
+  "vi": "Chọn một câu mẫu:",
+  "en": "Pick a sample line:"
+ },
+ "cmk_picker_mine": {
+  "vi": "Hợp với nhân vật trong khung:",
+  "en": "Fits the characters in this panel:"
+ },
+ "cmk_kind_quote": {
+  "vi": "Lời trích",
+  "en": "Quotation"
+ },
+ "cmk_kind_fact": {
+  "vi": "Sự kiện",
+  "en": "Fact"
+ },
+ "cmk_kind_legend": {
+  "vi": "Truyền thuyết",
+  "en": "Legend"
+ },
+ "cmk_kind_fiction": {
+  "vi": "Trong trò chơi",
+  "en": "In the game"
+ },
+ "cmk_kind_fun": {
+  "vi": "Câu vui",
+  "en": "Fun line"
+ },
+ "cmk_title_label": {
+  "vi": "Tên truyện (tối đa 24 chữ):",
+  "en": "Comic title (up to 24 characters):"
+ },
+ "cmk_title_here": {
+  "vi": "Đặt tên cho truyện",
+  "en": "Name your comic"
+ },
+ "cmk_panel_add": {
+  "vi": "Thêm khung",
+  "en": "Add panel"
+ },
+ "cmk_panel_del": {
+  "vi": "Xóa khung này",
+  "en": "Delete this panel"
+ },
+ "cmk_panel_earlier": {
+  "vi": "Dời lên trước",
+  "en": "Move earlier"
+ },
+ "cmk_panel_later": {
+  "vi": "Dời ra sau",
+  "en": "Move later"
+ },
+ "cmk_panel_clear": {
+  "vi": "Làm trống khung này",
+  "en": "Empty this panel"
+ },
+ "cmk_panel_del_confirm": {
+  "vi": "Bấm lại để xóa khung này.",
+  "en": "Press again to delete this panel."
+ },
+ "cmk_panel_clear_confirm": {
+  "vi": "Bấm lại để bỏ hết nhân vật và lời trong khung.",
+  "en": "Press again to clear the characters and words in this panel."
+ },
+ "cmk_autosave": {
+  "vi": "Truyện tự lưu thành bản nháp mỗi khi em sửa.",
+  "en": "Your comic is saved as a draft every time you change it."
+ },
+ "cmk_err_max_panels": {
+  "vi": "Tối đa %d khung.",
+  "en": "At most %d panels."
+ },
+ "cmk_err_min_panels": {
+  "vi": "Truyện cần ít nhất 1 khung.",
+  "en": "A comic needs at least 1 panel."
+ },
+ "cmk_err_move": {
+  "vi": "Khung này không dời được nữa.",
+  "en": "This panel cannot move any further."
+ },
+ "cmk_back_edit": {
+  "vi": "Sửa tiếp",
+  "en": "Keep editing"
+ },
+ "cmk_save_pic": {
+  "vi": "Lưu ảnh",
+  "en": "Save picture"
+ },
+ "cmk_share": {
+  "vi": "Chia sẻ",
+  "en": "Share"
+ },
+ "cmk_keep": {
+  "vi": "Lưu truyện",
+  "en": "Keep comic"
+ },
+ "cmk_filter_note": {
+  "vi": "Chữ trong ảnh đã được lọc: không có “@”, địa chỉ web hay dãy số dài. Ảnh có dấu “Sử Việt” nhỏ.",
+  "en": "The words in the picture are filtered: no “@”, web addresses or long number runs. The picture has a small “Su Viet” mark."
+ },
+ "cmk_downloaded": {
+  "vi": "Đã tải ảnh về: %s",
+  "en": "Picture downloaded: %s"
+ },
+ "cmk_save_fail": {
+  "vi": "Không lưu được ảnh. Em thử lại nhé.",
+  "en": "Could not save the picture. Please try again."
+ },
+ "cmk_saved_to": {
+  "vi": "Đã lưu ảnh: %s",
+  "en": "Picture saved: %s"
+ },
+ "cmk_shared": {
+  "vi": "Đã mở bảng chia sẻ.",
+  "en": "The share sheet is open."
+ },
+ "cmk_share_fallback": {
+  "vi": "Đã tải ảnh về và chép liên kết. Em gửi cho người thân nhé!",
+  "en": "Picture downloaded and the link copied. Send them to your family!"
+ },
+ "cmk_share_saved": {
+  "vi": "Đã lưu ảnh: %s. Em gửi ảnh này cho người thân nhé!",
+  "en": "Picture saved: %s. Send it to your family!"
+ },
+ "cmk_kept": {
+  "vi": "Đã lưu truyện vào danh sách.",
+  "en": "The comic is kept in your list."
+ },
+ "cmk_err_full_saved": {
+  "vi": "Đã đủ %d truyện. Về màn đầu, xóa bớt một truyện rồi lưu lại nhé.",
+  "en": "You already keep %d comics. Go back, delete one, then keep this one."
+ },
+ "cmk_err_empty": {
+  "vi": "Truyện còn trống. Thêm nhân vật hoặc lời thoại rồi hãy lưu nhé.",
+  "en": "The comic is empty. Add a character or some words first."
+ },
+ "cmk_watermark": {
+  "vi": "Sử Việt",
+  "en": "Sử Việt"
+ },
+ "cmk_caption": {
+  "vi": "Truyện tranh lịch sử em làm trong game Sử Việt!",
+  "en": "A history comic I made in the game Su Viet!"
+ }
+}

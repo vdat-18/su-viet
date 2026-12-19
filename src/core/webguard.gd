@@ -5,6 +5,7 @@ extends Node
 const FPS_LIMIT := 25.0
 const FPS_WINDOW := 5.0
 const WARMUP := 1.0
+const POLL_SEC := 0.25
 
 var _active := true
 var _in_battle_t := 0.0
@@ -18,11 +19,16 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if DisplayServer.get_name() == "headless" or OS.get_cmdline_user_args().has("--bot"):
 		_active = false
-		set_process(false)
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--bot"):
 			_active = false
-			set_process(false)
+	set_process(false)
+	if _active:
+		var t := Timer.new()  # sampled 4 times a second instead of every frame
+		t.wait_time = POLL_SEC
+		t.autostart = true
+		t.timeout.connect(_poll)
+		add_child(t)
 
 
 func _run_node() -> Node:
@@ -47,7 +53,8 @@ func _notification(what: int) -> void:
 					r.call("_open_pause")
 
 
-func _process(delta: float) -> void:
+func _poll() -> void:
+	var delta := POLL_SEC
 	var r := _run_node()
 	if r == null and _card != null:
 		_close_card()  # the battle is gone: do not leave the hint over the next screen
