@@ -4,6 +4,8 @@
 # Fails when any suite exits non-zero, prints a script error, or ends without reporting (not only the last one).
 # tests expect Vietnamese; a fresh save picks its language from the OS locale (Linux reads LANG)
 export LANG=vi_VN.UTF-8
+# a leftover save in the test profile may hold lang=en (tests that switch language); tests expect Vietnamese
+if [ -n "$APPDATA" ]; then find "$APPDATA" -name save.json -exec sed -i 's/"lang": *"en"/"lang": "vi"/' {} + 2>/dev/null; fi
 cd "$(dirname "$0")/.."
 failed=()
 for t in tests/*.gd; do
