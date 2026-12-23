@@ -1,0 +1,158 @@
+{
+ "tt_title": {
+  "vi": "Đặt vào dòng thời gian",
+  "en": "Place it on the timeline"
+ },
+ "tt_btn": {
+  "vi": "Đặt vào dòng thời gian",
+  "en": "Place it on the timeline"
+ },
+ "tt_menu_title": {
+  "vi": "Đặt vào dòng thời gian",
+  "en": "Place it on the timeline"
+ },
+ "tt_blurb": {
+  "vi": "Trò chơi thẻ: đặt sự kiện vào đúng chỗ trên dòng thời gian, đấu với bạn máy hoặc hai người chơi chung một máy.",
+  "en": "A card game: place each event in the right spot on the timeline, against a friendly bot or two players on one device."
+ },
+ "tt_howto": {
+  "vi": "Mỗi lượt bạn nhận một sự kiện, chưa biết năm. Chạm vào một chỗ trống trên dòng thời gian để đặt thẻ. Đặt đúng thì thẻ ở lại dòng thời gian; đặt sai thì thẻ quay về bộ bài và bạn rút thẻ khác. Ai hết 5 thẻ trước thì thắng.",
+  "en": "Each turn you get an event whose year is hidden. Tap a gap on the timeline to place the card. A right guess stays on the timeline; a wrong one goes back to the deck and you draw another. The first to run out of their 5 cards wins."
+ },
+ "tt_note_draft": {
+  "vi": "Các sự kiện lấy từ màn hình Hôm nay trong lịch sử (bản nháp, cần giáo viên đối chiếu). Cùng một năm thì đặt thứ tự nào cũng đúng.",
+  "en": "Events come from the This day in history screen (draft, needs teacher review). Events from the same year may go in any order."
+ },
+ "tt_mode_solo": {
+  "vi": "Chơi với bạn máy",
+  "en": "Play the bot"
+ },
+ "tt_mode_duo": {
+  "vi": "Hai người một máy",
+  "en": "Two players, one device"
+ },
+ "tt_level_label": {
+  "vi": "Độ khó của bạn máy",
+  "en": "Bot level"
+ },
+ "tt_level_easy": {
+  "vi": "Dễ",
+  "en": "Easy"
+ },
+ "tt_level_normal": {
+  "vi": "Vừa",
+  "en": "Normal"
+ },
+ "tt_level_hard": {
+  "vi": "Khó",
+  "en": "Hard"
+ },
+ "tt_level_help_easy": {
+  "vi": "Bạn máy hay đặt lệch một hai chỗ.",
+  "en": "The bot often misses by a slot or two."
+ },
+ "tt_level_help_normal": {
+  "vi": "Bạn máy thỉnh thoảng đặt lệch một chỗ.",
+  "en": "The bot sometimes misses by one slot."
+ },
+ "tt_level_help_hard": {
+  "vi": "Bạn máy so sánh năm khá chính xác, chỉ sai số nhỏ.",
+  "en": "The bot compares years well, with a small error."
+ },
+ "tt_start": {
+  "vi": "Bắt đầu",
+  "en": "Start"
+ },
+ "tt_you": {
+  "vi": "Bạn",
+  "en": "You"
+ },
+ "tt_bot": {
+  "vi": "Bạn máy",
+  "en": "Bot"
+ },
+ "tt_p1": {
+  "vi": "Người chơi 1",
+  "en": "Player 1"
+ },
+ "tt_p2": {
+  "vi": "Người chơi 2",
+  "en": "Player 2"
+ },
+ "tt_turn": {
+  "vi": "Lượt của %s",
+  "en": "%s's turn"
+ },
+ "tt_counts": {
+  "vi": "%s: còn %d thẻ | %s: còn %d thẻ | Bộ bài: %d",
+  "en": "%s: %d cards left | %s: %d cards left | Deck: %d"
+ },
+ "tt_year_hidden": {
+  "vi": "Năm ?",
+  "en": "Year ?"
+ },
+ "tt_prompt": {
+  "vi": "Chạm vào một chỗ trống (+) để đặt thẻ này.",
+  "en": "Tap a gap (+) to place this card."
+ },
+ "tt_gap_here": {
+  "vi": "Đặt vào đây",
+  "en": "Place here"
+ },
+ "tt_right": {
+  "vi": "Đúng rồi!",
+  "en": "Right!"
+ },
+ "tt_wrong": {
+  "vi": "Chưa đúng.",
+  "en": "Not quite."
+ },
+ "tt_back_to_deck": {
+  "vi": "Thẻ quay về bộ bài, người chơi rút thẻ khác.",
+  "en": "The card goes back to the deck and a new one is drawn."
+ },
+ "tt_continue": {
+  "vi": "Tiếp tục",
+  "en": "Continue"
+ },
+ "tt_ce": {
+  "vi": "năm %s",
+  "en": "%s CE"
+ },
+ "tt_bce": {
+  "vi": "%s TCN",
+  "en": "%s BCE"
+ },
+ "tt_empty": {
+  "vi": "Chưa có đủ sự kiện để chơi.",
+  "en": "Not enough events to play."
+ },
+ "tt_win": {
+  "vi": "%s thắng!",
+  "en": "%s wins!"
+ },
+ "tt_win_you": {
+  "vi": "Bạn thắng! Giỏi lắm!",
+  "en": "You win! Well done!"
+ },
+ "tt_draw": {
+  "vi": "Hòa! Hết lượt mà hai bên còn số thẻ bằng nhau.",
+  "en": "A draw! Time is up with the same number of cards left."
+ },
+ "tt_summary_intro": {
+  "vi": "Các sự kiện đã lật trong ván này, xếp theo năm:",
+  "en": "The events revealed in this game, in order of year:"
+ },
+ "tt_why": {
+  "vi": "Vì sao quan trọng:",
+  "en": "Why it matters:"
+ },
+ "tt_again": {
+  "vi": "Chơi lại",
+  "en": "Play again"
+ },
+ "tt_menu": {
+  "vi": "Về trang trước",
+  "en": "Go back"
+ }
+}

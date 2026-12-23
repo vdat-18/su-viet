@@ -1,10 +1,11 @@
 extends RefCounted
 ## Accessibility pack. Preload this file; it has no class_name.
 ## Save keys: text_scale (100 / 115 / 130), dyslexia (bool), cb_marks (bool, default on),
-## reduce_motion (bool). The older "big_text" switch still works (read as 118% when text_scale is 100).
+## reduce_motion (bool), pal_mode ("default" / "deuteranopia" / "tritanopia", see palette.gd; marks use it). The older "big_text" switch still works (read as 118% when text_scale is 100).
 ## Other code asks:  Access.text_scale()  Access.reduce_motion()  Access.mark(kind)  Access.plain_panel(child)
 ## Settings mounts the controls with one line:  Access.build_section(vb)
 
+const Palette := preload("res://src/core/palette.gd")
 const STRINGS := "res://src/data/ui/access.json"
 const SCALES := [100, 115, 130]
 const LEGACY_BIG := 118
@@ -90,17 +91,17 @@ static func mark(kind: String, size: float = 28.0) -> Control:
 static func _draw_mark(c: Control, kind: String, size: float) -> void:
 	var ink := Color("2b1d14")
 	var w := maxf(2.0, size * 0.1)
-	var fill := OK_COL
+	var fill := Palette.color("ok")
 	var pts := PackedVector2Array()
 	match kind:
 		"ok":
 			for i in 28:
 				pts.append(Vector2(0.5, 0.5) * size + Vector2.from_angle(TAU * i / 28.0) * size * 0.46)
 		"bad":
-			fill = BAD_COL
+			fill = Palette.color("bad")
 			pts = _scaled([Vector2(0.06, 0.06), Vector2(0.94, 0.06), Vector2(0.94, 0.94), Vector2(0.06, 0.94)], size)
 		_:
-			fill = WARN_COL
+			fill = Palette.color("warn")
 			pts = _scaled([Vector2(0.5, 0.04), Vector2(0.97, 0.92), Vector2(0.03, 0.92)], size)
 	c.draw_colored_polygon(pts, fill)
 	var ring := pts.duplicate()

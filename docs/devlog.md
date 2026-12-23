@@ -73,3 +73,10 @@
 - Round 18: reforms_compare, vn_world, heritage_passport, what_if. Round 19: tour_mode, ho_chi_minh, listen first-play fix.
 - Web narration is now 39 per-episode voice packs (0.2-1.6 MiB each) fetched on demand; first visit fell from 108 to 70.9 MiB. Checked in a browser: manifest and the guide pack download on demand. Offline replay, the service worker and audio playback still need a test in normal Chrome.
 - Battle renders correctly on web; fps could not be judged (software WebGL in the in-app browser).
+
+## Round 20 (bug fixes, leaks, colour-blind palette, Timeline Twist)
+- Independent review of rounds 17-19 found 16 real bugs; all fixed (save recovery from empty file, playtime leaking between pupils, platform defaults after profile switch, CSV deletion, transfer type changes, narration pack restart loop, story first-beat voice, bedtime Space, gallery focus, data-saver size, manifest retry, briefing focus after click, passport stamp).
+- perf_check: battle HUD orphan node freed, picquiz open 2.8 s to 0.1 s; perf_check now 6 passes and tolerates bounded texture-cache growth.
+- Colour-blind palette option (pal_mode, default unchanged): marks and ally rings follow it; quiz feedback, HP bars and run/coop flashes still to adopt Palette.color.
+- Timeline Twist (tt_): place event cards into a year-sorted row against a bot or hot-seat; deck from today.json true events with exact years only. AI draft, needs teacher review.
+- Still needs a real-Chrome check (docs/chrome-check.md): smoothness, service worker, offline, audio.

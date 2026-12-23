@@ -1,0 +1,12 @@
+{
+ "pal_title": {"vi": "Bảng màu cho người khó phân biệt màu", "en": "Colour palette for colour-blind players"},
+ "pal_mode_default": {"vi": "Mặc định", "en": "Default"},
+ "pal_mode_deuteranopia": {"vi": "Đỏ - xanh lá", "en": "Red-green"},
+ "pal_mode_tritanopia": {"vi": "Xanh dương - vàng", "en": "Blue-yellow"},
+ "pal_note": {"vi": "Hiện chế độ này chỉ đổi màu các ký hiệu đúng, sai, cẩn thận và dải màu mẫu bên dưới. Màu phe ta, phe địch và thanh máu chưa đổi, sẽ được bổ sung sau.", "en": "For now this mode only changes the right, wrong and careful shape marks and the sample swatches below. Ally, enemy and health-bar colours do not change yet; that is planned."},
+ "pal_role_ok": {"vi": "Đúng", "en": "Right"},
+ "pal_role_bad": {"vi": "Sai", "en": "Wrong"},
+ "pal_role_warn": {"vi": "Cẩn thận", "en": "Careful"},
+ "pal_role_ally": {"vi": "Phe ta", "en": "Ally"},
+ "pal_role_enemy": {"vi": "Phe địch", "en": "Enemy"}
+}

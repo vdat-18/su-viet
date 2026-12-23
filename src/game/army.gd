@@ -8,6 +8,7 @@ extends Node2D
 ##   army.update(delta) every play frame, army.command("follow"|"hold"|"charge").
 ## Debug: pass --formation=ambush|line|follow after "--" to try a formation in bot runs.
 
+const PaletteSet := preload("res://src/core/palette.gd")
 const SPEAR := "spear"           # role: melee (also elephants, villagers, soldiers...)
 const ARCHER := "archer"         # role: ranged (also lantern bearers, riflemen...)
 const TYPES_PATH := "res://src/data/army_types.json"
@@ -1140,7 +1141,7 @@ func _draw() -> void:
 		draw_arc(_amb_spot, AMBUSH_TRIGGER, 0.0, TAU, 64, Color(1.0, 0.85, 0.3, pulse), 3.0)
 		if is_instance_valid(pl):
 			draw_dashed_line(pl.position, _amb_spot, Color(0.7, 1.0, 0.6, 0.3), 3.0, 14.0)
-	var ring := Color(0.3, 0.95, 0.35, 0.8)
+	var ring := Color(PaletteSet.color("ally"), 0.8)  # default = the old green; colour-blind modes change it
 	for a in allies:
 		if not is_instance_valid(a):
 			continue

@@ -5,10 +5,13 @@ extends Control
 ## Logic: src/core/access_logic.gd. Strings: src/data/ui/access_panel.json (ac_). Static screen: no _process.
 ## Save keys written: text_scale, big_text, high_contrast, reduce_motion (+ shake / motion mirror), shake, voice,
 ## difficulty + assist + auto_attack (easy mode), ac_labels (new: words under picture buttons, default true).
+## Colour-blind palette (pal_mode, src/core/palette.gd; strings pal_ in src/data/ui/palette.json): a three-way selector
+## plus a swatch strip; the shape marks and the preview rows follow the chosen palette at once.
 ## Args: back (scene to return to, default "settings").
 
 const AL := preload("res://src/core/access_logic.gd")
 const Access := preload("res://src/core/access.gd")
+const Palette := preload("res://src/core/palette.gd")
 const Diff := preload("res://src/core/difficulty.gd")
 const MIN_TARGET := 56
 
@@ -87,6 +90,8 @@ func _build() -> void:
 	box.add_child(_check(Loc.t("ac_labels"), bool(Save.get_v("ac_labels", true)), func(v):
 		Save.set_v("ac_labels", v)
 		_rebuild()))
+	# 8. colour-blind palette
+	_palette_rows(box)
 	# preview
 	col.add_child(UI.label(Loc.t("ac_preview"), 26, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false))
 	col.add_child(_preview())
@@ -94,6 +99,38 @@ func _build() -> void:
 		reset_defaults()
 		_retheme(), Vector2(260, MIN_TARGET))
 	col.add_child(rb)
+
+
+## Palette selector (default / red-green / blue-yellow) and a strip showing the five semantic colours.
+func _palette_rows(box: VBoxContainer) -> void:
+	box.add_child(UI.label(Loc.t("pal_title"), 22, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false))
+	var row := HFlowContainer.new()
+	row.name = "PaletteRow"
+	row.add_theme_constant_override("h_separation", 10)
+	row.add_theme_constant_override("v_separation", 8)
+	var cur := Palette.mode()
+	for m: String in Palette.MODES:
+		var b := UI.button(Loc.t("pal_mode_" + m), func():
+			Palette.set_mode(m)
+			_rebuild(), Vector2(200, MIN_TARGET))
+		b.disabled = cur == m
+		row.add_child(b)
+	box.add_child(row)
+	box.add_child(UI.label(Loc.t("pal_note"), 18, Color(UI.INK, 0.85)))
+	var sw := HFlowContainer.new()
+	sw.name = "PaletteSwatches"
+	sw.add_theme_constant_override("h_separation", 14)
+	sw.add_theme_constant_override("v_separation", 6)
+	for r: String in Palette.ROLES:
+		var item := HBoxContainer.new()
+		item.add_theme_constant_override("separation", 6)
+		var chip := ColorRect.new()
+		chip.color = Palette.color(r)
+		chip.custom_minimum_size = Vector2(28, 28)
+		item.add_child(chip)
+		item.add_child(UI.label(Loc.t("pal_role_" + r), 18, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false))
+		sw.add_child(item)
+	box.add_child(sw)
 
 
 ## Re-theme (font sizes, faded text) and redraw this page.
@@ -170,6 +207,7 @@ static func reset_defaults() -> void:
 	for k: String in AL.defaults():
 		Save.set_v(k, AL.DEFAULTS[k])
 	set_kid_mode(false)
+	Palette.set_mode(Palette.DEFAULT_MODE)
 
 
 ## True when every visible button is at least 56 px tall (checked by the tests).
