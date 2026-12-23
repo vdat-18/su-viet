@@ -42,6 +42,7 @@ func _ready() -> void:
 	vb.add_child(_slider(Loc.t("set_music"), "music", func(): Sfx.refresh_volume()))
 	vb.add_child(_slider(Loc.t("set_sfx"), "sfx", func(): pass))
 	vb.add_child(_check(Loc.t("set_voice"), "voice"))
+	vb.add_child(_check(Loc.t("cfw_set"), "cfw_on"))
 	# read quiz questions aloud for children who do not read fast yet (text in src/data/ui/read_aloud.json)
 	vb.add_child(_check(QuizPanel.text("set_read_aloud"), "read_aloud"))
 	vb = _section(col, "set_sec_play")

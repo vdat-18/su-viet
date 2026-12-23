@@ -51,6 +51,9 @@ func _make() -> void:
 	_code_box.text = code
 	var s := Transfer.summary()
 	_info.text = Transfer.text("tr_info") % [code.length(), s["done"], s["stars"], s["codex"]]
+	var warn := Transfer.warning_text()
+	if warn != "":
+		_info.text += "\n" + warn
 
 
 func _import_section(vb: VBoxContainer) -> void:
