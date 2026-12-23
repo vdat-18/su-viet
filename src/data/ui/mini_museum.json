@@ -1,0 +1,178 @@
+{
+ "mmu_title": {
+  "vi": "Bảo tàng của em",
+  "en": "My Little Museum"
+ },
+ "mmu_btn": {
+  "vi": "Bảo tàng của em",
+  "en": "My Little Museum"
+ },
+ "mmu_menu_title": {
+  "vi": "Bảo tàng của em",
+  "en": "My Little Museum"
+ },
+ "mmu_blurb": {
+  "vi": "Chọn 6 hiện vật, xếp vào 3 phòng theo thời kỳ và đặt tên cho bảo tàng của em.",
+  "en": "Pick 6 exhibits, place them in 3 era rooms and give your museum a name."
+ },
+ "mmu_note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Mỗi hiện vật là hình minh họa của một bài trong game.",
+  "en": "Draft, needs a teacher's review. Each exhibit is the illustration of one episode in the game."
+ },
+ "mmu_intro": {
+  "vi": "Em là người phụ trách bảo tàng nhỏ của mình. Chọn tên, chọn 6 hiện vật, rồi xếp mỗi hiện vật vào đúng phòng thời kỳ.",
+  "en": "You are the curator of your own little museum. Choose a name, pick 6 exhibits, then place each one in the right era room."
+ },
+ "mmu_btn_new": {
+  "vi": "Làm bảo tàng mới",
+  "en": "Build a new museum"
+ },
+ "mmu_btn_view": {
+  "vi": "Xem bảo tàng đã lưu",
+  "en": "Open my saved museum"
+ },
+ "mmu_saved_line": {
+  "vi": "Bảo tàng đã lưu: %s (%s)",
+  "en": "Saved museum: %s (%s)"
+ },
+ "mmu_theme_h": {
+  "vi": "Chọn tên cho bảo tàng",
+  "en": "Choose a name for your museum"
+ },
+ "mmu_theme_heroes": {
+  "vi": "Bảo tàng Những người anh hùng",
+  "en": "Museum of Heroes"
+ },
+ "mmu_theme_water": {
+  "vi": "Bảo tàng Sông nước và biển cả",
+  "en": "Museum of Rivers and Seas"
+ },
+ "mmu_theme_land": {
+  "vi": "Bảo tàng Đất nước ngàn năm",
+  "en": "Museum of a Thousand-Year Land"
+ },
+ "mmu_theme_everyday": {
+  "vi": "Bảo tàng Câu chuyện thời xưa",
+  "en": "Museum of Old Stories"
+ },
+ "mmu_theme_journey": {
+  "vi": "Bảo tàng Hành trình lịch sử",
+  "en": "Museum of the Historical Journey"
+ },
+ "mmu_pick_h": {
+  "vi": "Chọn hiện vật %d/%d",
+  "en": "Choose exhibits %d/%d"
+ },
+ "mmu_pick_count": {
+  "vi": "Đã chọn %d/%d hiện vật",
+  "en": "Picked %d of %d exhibits"
+ },
+ "mmu_pick_item": {
+  "vi": "Hiện vật %d/%d: %s",
+  "en": "Exhibit %d of %d: %s"
+ },
+ "mmu_btn_take": {
+  "vi": "Chọn hiện vật này",
+  "en": "Take this exhibit"
+ },
+ "mmu_btn_drop": {
+  "vi": "Bỏ chọn",
+  "en": "Remove from museum"
+ },
+ "mmu_taken": {
+  "vi": "Đã chọn",
+  "en": "Taken"
+ },
+ "mmu_btn_prev": {
+  "vi": "Trước",
+  "en": "Previous"
+ },
+ "mmu_btn_next": {
+  "vi": "Tiếp",
+  "en": "Next"
+ },
+ "mmu_btn_done_pick": {
+  "vi": "Xong, đi xếp phòng",
+  "en": "Done, place them in rooms"
+ },
+ "mmu_pick_need": {
+  "vi": "Chọn đủ 6 hiện vật để tiếp tục.",
+  "en": "Pick 6 exhibits to continue."
+ },
+ "mmu_when": {
+  "vi": "Thời gian: %s",
+  "en": "When: %s"
+ },
+ "mmu_place_h": {
+  "vi": "Xếp hiện vật vào phòng",
+  "en": "Place the exhibit in a room"
+ },
+ "mmu_place_prog": {
+  "vi": "Đã xếp %d/%d. Hiện vật này nên đặt ở phòng nào?",
+  "en": "Placed %d of %d. Which room does this exhibit belong in?"
+ },
+ "mmu_wrong": {
+  "vi": "Sai thời kỳ. Gợi ý: hiện vật này thuộc thời gian %s. Thử phòng khác nhé.",
+  "en": "Wrong era. Hint: this exhibit is from %s. Try another room."
+ },
+ "mmu_right": {
+  "vi": "Đúng rồi! Hiện vật đã vào %s.",
+  "en": "Correct! The exhibit is now in %s."
+ },
+ "mmu_room_0": {
+  "vi": "Phòng 1: Dựng nước và Bắc thuộc",
+  "en": "Room 1: Founding and Northern rule"
+ },
+ "mmu_room_1": {
+  "vi": "Phòng 2: Tự chủ, Lý, Trần, Lê",
+  "en": "Room 2: Self-rule, Ly, Tran, Le"
+ },
+ "mmu_room_2": {
+  "vi": "Phòng 3: Tây Sơn đến hiện đại",
+  "en": "Room 3: Tay Son to modern times"
+ },
+ "mmu_room_span_0": {
+  "vi": "đến đầu thế kỷ X",
+  "en": "to the early 10th century"
+ },
+ "mmu_room_span_1": {
+  "vi": "từ thế kỷ X đến giữa thế kỷ XVIII",
+  "en": "10th to mid 18th century"
+ },
+ "mmu_room_span_2": {
+  "vi": "từ cuối thế kỷ XVIII đến nay",
+  "en": "late 18th century to today"
+ },
+ "mmu_card_h": {
+  "vi": "Thẻ tổng kết bảo tàng",
+  "en": "Museum summary card"
+ },
+ "mmu_card_curator": {
+  "vi": "Người phụ trách: em",
+  "en": "Curator: you"
+ },
+ "mmu_card_stars": {
+  "vi": "Số sao: %d/3  (xếp sai %d lần)",
+  "en": "Stars: %d of 3  (%d wrong placements)"
+ },
+ "mmu_card_empty": {
+  "vi": "(phòng trống)",
+  "en": "(empty room)"
+ },
+ "mmu_btn_again": {
+  "vi": "Làm bảo tàng khác",
+  "en": "Build another museum"
+ },
+ "mmu_btn_home": {
+  "vi": "Về trang đầu",
+  "en": "Back to start"
+ },
+ "mmu_empty": {
+  "vi": "Chưa có dữ liệu bài học để làm bảo tàng.",
+  "en": "No episode data to build a museum from."
+ },
+ "mmu_no_art": {
+  "vi": "(chưa có hình)",
+  "en": "(no picture)"
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "fam_title": {
+  "vi": "Cả nhà cùng đoán",
+  "en": "Family Guess-Along"
+ },
+ "fam_btn": {
+  "vi": "Cả nhà cùng đoán",
+  "en": "Family Guess-Along"
+ },
+ "fam_blurb": {
+  "vi": "Đố vui chuyền tay: một bé và một người lớn (hoặc hai bạn nhỏ) thay phiên trả lời, cùng góp điểm cho cả nhà.",
+  "en": "Pass-and-play quiz: a child and an adult (or two kids) take turns and score together as a team."
+ },
+ "fam_intro": {
+  "vi": "Chuyền máy cho nhau: mỗi lượt một người trả lời một câu hỏi lấy từ các bài học. Người ngồi cạnh có thể đọc gợi ý nhỏ, nhưng dùng gợi ý thì câu đó chỉ được 1 điểm. Cả nhà cùng cộng điểm.",
+  "en": "Pass the device back and forth: each turn one player answers a question from the lessons. The partner can read a small hint, but a hinted answer is worth only 1 point. The whole family shares the score."
+ },
+ "fam_rules": {
+  "vi": "10 câu, đúng được 2 điểm, đúng nhờ gợi ý được 1 điểm, sai 0 điểm.",
+  "en": "10 questions: right = 2 points, right with a hint = 1 point, wrong = 0."
+ },
+ "fam_nodiff": {
+  "vi": "Ngân hàng câu hỏi chưa gắn độ khó, nên hai người chỉ thay phiên nhau, mỗi người 5 câu.",
+  "en": "The question bank has no difficulty tags, so the two players simply alternate, 5 questions each."
+ },
+ "fam_mode_h": {
+  "vi": "Ai chơi cùng nhau?",
+  "en": "Who is playing together?"
+ },
+ "fam_mode_adult": {
+  "vi": "Một bé và một người lớn",
+  "en": "A child and an adult"
+ },
+ "fam_mode_kids": {
+  "vi": "Hai bạn nhỏ",
+  "en": "Two kids"
+ },
+ "fam_name_child": {
+  "vi": "Bé",
+  "en": "The child"
+ },
+ "fam_name_adult": {
+  "vi": "Người lớn",
+  "en": "The adult"
+ },
+ "fam_name_k1": {
+  "vi": "Bạn thứ nhất",
+  "en": "Player one"
+ },
+ "fam_name_k2": {
+  "vi": "Bạn thứ hai",
+  "en": "Player two"
+ },
+ "fam_pass": {
+  "vi": "Đưa máy cho: %s",
+  "en": "Hand the device to: %s"
+ },
+ "fam_pass_sub": {
+  "vi": "Bấm nút bên dưới khi %s đã cầm máy. Người kia đừng nhìn màn hình nhé.",
+  "en": "Tap the button below when %s is holding the device. The other player should not peek."
+ },
+ "fam_ready": {
+  "vi": "Sẵn sàng",
+  "en": "Ready"
+ },
+ "fam_q_num": {
+  "vi": "Câu %d / %d",
+  "en": "Question %d / %d"
+ },
+ "fam_turn": {
+  "vi": "Lượt của %s",
+  "en": "%s's turn"
+ },
+ "fam_team": {
+  "vi": "Điểm cả nhà: %d",
+  "en": "Team score: %d"
+ },
+ "fam_hint_btn": {
+  "vi": "Gợi ý cho người ngồi cạnh (còn 1 điểm)",
+  "en": "Hint for the partner (worth 1 point)"
+ },
+ "fam_hint_head": {
+  "vi": "Gợi ý cho người ngồi cạnh: nói nhỏ, đừng đọc ra đáp án.",
+  "en": "Hint for the partner: say it softly, do not read out the answer."
+ },
+ "fam_ok": {
+  "vi": "Đúng rồi! +%d điểm",
+  "en": "Correct! +%d points"
+ },
+ "fam_no": {
+  "vi": "Chưa đúng. Đáp án: %s",
+  "en": "Not quite. The answer: %s"
+ },
+ "fam_next": {
+  "vi": "Câu tiếp theo",
+  "en": "Next question"
+ },
+ "fam_finish": {
+  "vi": "Xem kết quả",
+  "en": "See the results"
+ },
+ "fam_end_title": {
+  "vi": "Kết quả của cả nhà",
+  "en": "The family's results"
+ },
+ "fam_end_team": {
+  "vi": "Cả nhà được %d / %d điểm",
+  "en": "The team scored %d / %d points"
+ },
+ "fam_end_player": {
+  "vi": "%s: đúng %d / %d câu",
+  "en": "%s: %d / %d right"
+ },
+ "fam_end_best": {
+  "vi": "Kỷ lục của cả nhà: %d điểm",
+  "en": "Family best: %d points"
+ },
+ "fam_review_h": {
+  "vi": "Ai trả lời gì",
+  "en": "Who answered what"
+ },
+ "fam_row": {
+  "vi": "%d. %s chọn: %s (%s)",
+  "en": "%d. %s chose: %s (%s)"
+ },
+ "fam_row_ok": {
+  "vi": "đúng",
+  "en": "right"
+ },
+ "fam_row_bad": {
+  "vi": "sai",
+  "en": "wrong"
+ },
+ "fam_row_hint": {
+  "vi": "đúng, có gợi ý",
+  "en": "right, with a hint"
+ },
+ "fam_miss_h": {
+  "vi": "Những câu chưa đúng và lời giải",
+  "en": "Missed questions and explanations"
+ },
+ "fam_miss_none": {
+  "vi": "Cả nhà đúng hết! Giỏi quá.",
+  "en": "The whole family got everything right! Great job."
+ },
+ "fam_miss_line": {
+  "vi": "Đáp án: %s",
+  "en": "Answer: %s"
+ },
+ "fam_again": {
+  "vi": "Chơi lại",
+  "en": "Play again"
+ },
+ "fam_menu": {
+  "vi": "Về trang trước",
+  "en": "Back"
+ },
+ "fam_draft": {
+  "vi": "Gợi ý được tạo tự động từ lời giải của câu hỏi. Bản nháp, cần giáo viên kiểm tra.",
+  "en": "Hints are generated automatically from each question's explanation. Draft, needs a teacher's review."
+ },
+ "fam_empty": {
+  "vi": "Chưa có câu hỏi để chơi.",
+  "en": "There are no questions to play yet."
+ }
+}

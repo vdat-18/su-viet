@@ -91,3 +91,9 @@
 - Battle no longer redraws the ground/player/overlay every frame; army redraws on movement or at 20 Hz; per-frame polygon meshes replaced with batched quads (DrawKit.disc/ring/circle_line/tri). Native script cost was small, the win is in GL submission.
 - Re-measured on the rebuilt web export: 48-51 fps idle and moving (same machine, same episode). Service worker activates and the game boots offline from cache.
 - Ring textures are anti-aliased and built on first use; watch for a hitch.
+
+## Round 23 (family_quiz, mini_museum, chain_react)
+- family_quiz (fam_): cooperative pass-and-play quiz, adult hint worth 1 point; overlaps duel/party but is co-op; hints can still leak in about 7% of questions (reviewer note, labelled draft).
+- mini_museum (mmu_): curate 6 episode illustrations into 3 era rooms; spanning episodes (ep04b, ep04c) never offered.
+- chain_react (chr_): pick what came before and after a middle event in 8 sourced chains; every wrong option has a "wrong because".
+- All AI drafts needing teacher review.

@@ -1,0 +1,186 @@
+{
+ "chr_title": {
+  "vi": "Vì sao... rồi sao?",
+  "en": "Why... and then what?"
+ },
+ "chr_btn": {
+  "vi": "Vì sao... rồi sao?",
+  "en": "Why... and then what?"
+ },
+ "chr_menu_title": {
+  "vi": "Vì sao... rồi sao?",
+  "en": "Why... and then what?"
+ },
+ "chr_blurb": {
+  "vi": "Với mỗi sự kiện, chọn điều xảy ra trước và điều xảy ra sau. Học cách nói nhân quả cho đúng: dẫn tới, góp phần, hay chỉ là đến sau.",
+  "en": "For each event, pick what came before and what came after. Learn to word cause and effect carefully: led to, helped lead to, or only came after."
+ },
+ "chr_intro": {
+  "vi": "Mỗi chuỗi có một sự kiện ở giữa. Bước 1: chọn điều xảy ra TRƯỚC và liên quan tới nó. Bước 2: chọn điều xảy ra SAU. Mỗi lựa chọn sai đều có lời giải thích ngắn.",
+  "en": "Each chain has one event in the middle. Step 1: pick what came BEFORE and is linked to it. Step 2: pick what came AFTER. Every wrong choice comes with a short explanation."
+ },
+ "chr_progress": {
+  "vi": "Chuỗi đúng cả hai bước: %d / %d",
+  "en": "Chains with both steps right: %d / %d"
+ },
+ "chr_best": {
+  "vi": "Điểm cao nhất: %d",
+  "en": "Best score: %d"
+ },
+ "chr_btn_start": {
+  "vi": "Bắt đầu (%d chuỗi)",
+  "en": "Start (%d chains)"
+ },
+ "chr_btn_one": {
+  "vi": "Luyện một chuỗi: %s",
+  "en": "Practise one chain: %s"
+ },
+ "chr_practice_h": {
+  "vi": "Luyện từng chuỗi",
+  "en": "Practise one chain"
+ },
+ "chr_links_h": {
+  "vi": "Từ nối cho biết sách nói chắc đến đâu",
+  "en": "Linking words show how sure the books are"
+ },
+ "chr_link_dan_toi": {
+  "vi": "dẫn tới",
+  "en": "led to"
+ },
+ "chr_link_gop_phan": {
+  "vi": "góp phần dẫn tới",
+  "en": "helped lead to"
+ },
+ "chr_link_tiep_theo": {
+  "vi": "rồi sau đó là",
+  "en": "and then came"
+ },
+ "chr_link_dan_toi_note": {
+  "vi": "\"dẫn tới\": nguồn nói rõ chuyện này đưa đến chuyện kia.",
+  "en": "\"led to\": the sources say plainly that one led to the other."
+ },
+ "chr_link_gop_phan_note": {
+  "vi": "\"góp phần dẫn tới\": một trong nhiều lý do; còn lý do khác.",
+  "en": "\"helped lead to\": one reason among several; there were others."
+ },
+ "chr_link_tiep_theo_note": {
+  "vi": "\"rồi sau đó là\": nguồn chỉ cho biết thứ tự, không nói cái này gây ra cái kia.",
+  "en": "\"and then came\": the sources give the order only, not that one caused the other."
+ },
+ "chr_label_true": {
+  "vi": "Đã kiểm chứng",
+  "en": "Verified"
+ },
+ "chr_label_disputed": {
+  "vi": "Còn tranh luận",
+  "en": "Debated"
+ },
+ "chr_conf": {
+  "vi": "Độ tin cậy: %s",
+  "en": "Confidence: %s"
+ },
+ "chr_conf_high": {
+  "vi": "cao",
+  "en": "high"
+ },
+ "chr_conf_medium": {
+  "vi": "vừa",
+  "en": "medium"
+ },
+ "chr_round": {
+  "vi": "Chuỗi %d / %d",
+  "en": "Chain %d / %d"
+ },
+ "chr_step": {
+  "vi": "Bước %d / 2",
+  "en": "Step %d / 2"
+ },
+ "chr_score": {
+  "vi": "Điểm: %d",
+  "en": "Score: %d"
+ },
+ "chr_pivot_h": {
+  "vi": "Sự kiện ở giữa",
+  "en": "The middle event"
+ },
+ "chr_q_before": {
+  "vi": "Chọn điều xảy ra TRƯỚC sự kiện này và liên quan tới nó.",
+  "en": "Pick what came BEFORE this event and is linked to it."
+ },
+ "chr_q_after": {
+  "vi": "Chọn điều xảy ra SAU sự kiện này.",
+  "en": "Pick what came AFTER this event."
+ },
+ "chr_ok": {
+  "vi": "Đúng!",
+  "en": "Right!"
+ },
+ "chr_no": {
+  "vi": "Chưa đúng.",
+  "en": "Not quite."
+ },
+ "chr_you_picked": {
+  "vi": "Bạn chọn: %s",
+  "en": "You picked: %s"
+ },
+ "chr_wrong_because": {
+  "vi": "Sai vì: %s",
+  "en": "Wrong because: %s"
+ },
+ "chr_right_is": {
+  "vi": "Đáp án: %s",
+  "en": "Answer: %s"
+ },
+ "chr_mark_ok": {
+  "vi": "(đúng)",
+  "en": "(right)"
+ },
+ "chr_mark_bad": {
+  "vi": "(sai)",
+  "en": "(wrong)"
+ },
+ "chr_sentence_h": {
+  "vi": "Đọc cả chuỗi",
+  "en": "Read the whole chain"
+ },
+ "chr_why_h": {
+  "vi": "Giải thích",
+  "en": "Explanation"
+ },
+ "chr_sources": {
+  "vi": "Nguồn: %s",
+  "en": "Sources: %s"
+ },
+ "chr_next_step": {
+  "vi": "Tiếp: điều xảy ra sau",
+  "en": "Next: what came after"
+ },
+ "chr_next_round": {
+  "vi": "Chuỗi tiếp theo",
+  "en": "Next chain"
+ },
+ "chr_finish": {
+  "vi": "Xem kết quả",
+  "en": "See the result"
+ },
+ "chr_result": {
+  "vi": "Điểm: %d / %d. Chuỗi đúng cả hai bước: %d / %d.",
+  "en": "Score: %d / %d. Chains with both steps right: %d / %d."
+ },
+ "chr_again": {
+  "vi": "Chơi lại",
+  "en": "Play again"
+ },
+ "chr_to_home": {
+  "vi": "Về màn đầu",
+  "en": "Back to start"
+ },
+ "chr_empty": {
+  "vi": "Chưa có dữ liệu.",
+  "en": "No data yet."
+ },
+ "chr_note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Nội dung do AI soạn từ nguồn công khai.",
+  "en": "Draft, needs a teacher's review. Written by AI from public sources."
+ }
+}

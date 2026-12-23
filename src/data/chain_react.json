@@ -1,0 +1,652 @@
+{
+ "note": "AI draft, needs teacher review. Every chain: an event in the middle, one real earlier event that helped lead to it, one real later event, plus 2 wrong options per side. Wrong 'before' options happened LATER than the middle event; wrong 'after' options happened EARLIER, so no wrong option can also be correct. t = year as a decimal (1954.35 = early May 1954), approx=true when only 'before' is known. link: dan_toi (sources say it led to), gop_phan (sources show it contributed), tiep_theo (sources only give the order). Sources and confidence: docs/research/chain_react.md.",
+ "links": [
+  "dan_toi",
+  "gop_phan",
+  "tiep_theo"
+ ],
+ "chains": [
+  {
+   "id": "trung",
+   "label": "true",
+   "confidence": "high",
+   "sources": [
+    {
+     "doc": "ep04_haibatrung",
+     "ref": "https://vi.wikipedia.org/wiki/Khởi_nghĩa_Hai_Bà_Trưng"
+    },
+    {
+     "doc": "ep04_haibatrung",
+     "ref": "https://en.wikipedia.org/wiki/Trưng_sisters'_rebellion"
+    }
+   ],
+   "pivot": {
+    "vi": "Mùa xuân năm 40, Hai Bà Trưng dựng cờ khởi nghĩa ở cửa sông Hát",
+    "en": "In the spring of 40 CE the Trung sisters raised their banner at the mouth of the Hat River",
+    "t": 40.3
+   },
+   "before": {
+    "right": {
+     "vi": "Thái thú Tô Định bị sử sách ghi là cai trị tàn bạo",
+     "en": "Governor To Dinh is recorded in the histories as a harsh ruler",
+     "t": 39,
+     "link": "gop_phan",
+     "approx": true
+    },
+    "wrong": [
+     {
+      "vi": "Năm 41, nhà Hán cử Mã Viện đem quân sang đánh",
+      "en": "In 41 CE the Han court sent General Ma Yuan with an army",
+      "t": 41,
+      "why": {
+       "vi": "Chuyện này xảy ra SAU sự kiện ở giữa, nên không thể là nguyên nhân của nó. Nhà Hán cử Mã Viện sau khi khởi nghĩa nổ ra.",
+       "en": "This happened AFTER the middle event, so it cannot be a cause of it. The Han sent Ma Yuan after the uprising began."
+      }
+     },
+     {
+      "vi": "Năm 1288, quân Trần thắng trận Bạch Đằng",
+      "en": "In 1288 the Tran army won the battle of the Bach Dang",
+      "t": 1288,
+      "why": {
+       "vi": "Chuyện này xảy ra SAU sự kiện ở giữa, nên không thể là nguyên nhân của nó. Nó cách hơn một nghìn năm.",
+       "en": "This happened AFTER the middle event, so it cannot be a cause of it. It came more than a thousand years later."
+      }
+     }
+    ]
+   },
+   "after": {
+    "right": {
+     "vi": "Năm 41, nhà Hán cử Mã Viện đem quân sang đánh",
+     "en": "In 41 CE the Han court sent General Ma Yuan with an army",
+     "t": 41,
+     "link": "gop_phan"
+    },
+    "wrong": [
+     {
+      "vi": "Thái thú Tô Định bị sử sách ghi là cai trị tàn bạo",
+      "en": "Governor To Dinh is recorded in the histories as a harsh ruler",
+      "t": 39,
+      "why": {
+       "vi": "Chuyện này xảy ra TRƯỚC sự kiện ở giữa, nên không thể là kết quả của nó. Đó là điều xảy ra trước, góp phần làm khởi nghĩa nổ ra.",
+       "en": "This happened BEFORE the middle event, so it cannot be a result of it. That came first and helped the uprising begin."
+      }
+     },
+     {
+      "vi": "Triệu Đà sáp nhập Âu Lạc vào Nam Việt (khoảng năm 179 TCN; có sách ghi 207 TCN)",
+      "en": "Trieu Da joined Au Lac to Nam Viet (about 179 BCE; some books say 207 BCE)",
+      "t": -179,
+      "why": {
+       "vi": "Chuyện này xảy ra TRƯỚC sự kiện ở giữa, nên không thể là kết quả của nó. Nó xảy ra hơn hai trăm năm trước.",
+       "en": "This happened BEFORE the middle event, so it cannot be a result of it. It came more than two hundred years earlier."
+      }
+     }
+    ]
+   },
+   "explain": {
+    "vi": "Sử sách ghi sự cai trị nặng nề là một lý do khiến khởi nghĩa nổ ra, và nhà Hán sau đó cử quân sang. Đây là những nguyên nhân góp phần, không phải lời giải thích duy nhất.",
+    "en": "The histories record harsh rule as one reason the uprising began, and the Han later sent an army. These are contributing causes, not the only explanation."
+   }
+  },
+  {
+   "id": "lehoan",
+   "label": "true",
+   "confidence": "high",
+   "sources": [
+    {
+     "doc": "ep13_lehoan981",
+     "ref": "https://en.wikipedia.org/wiki/Song–Đại_Cồ_Việt_war"
+    },
+    {
+     "doc": "ep13_lehoan981",
+     "ref": "https://his.ussh.vnu.edu.vn/vi/news/bai-chuyen-duyet-thanh-vien-nhom-cong-tac-vien/le-dai-hanh-pha-tong-giu-vung-doc-lap-pgs-ts-tran-ba-chi-5770.html"
+    }
+   ],
+   "pivot": {
+    "vi": "Năm 980, Thái hậu Dương Vân Nga và các tướng tôn Lê Hoàn lên ngôi, mở đầu nhà Tiền Lê",
+    "en": "In 980 the Queen Mother Duong Van Nga and the generals raised Le Hoan to the throne, starting the Early Le dynasty",
+    "t": 980
+   },
+   "before": {
+    "right": {
+     "vi": "Tháng 10 năm 979, vua Đinh Tiên Hoàng mất; con là Đinh Toàn còn rất nhỏ nối ngôi",
+     "en": "In October 979 King Dinh Tien Hoang died; his son Dinh Toan, still a small child, succeeded him",
+     "t": 979.8,
+     "link": "gop_phan"
+    },
+    "wrong": [
+     {
+      "vi": "Năm 981, quân Tống do Hầu Nhân Bảo chỉ huy tiến vào nước ta",
+      "en": "In 981 the Song army under Hau Nhan Bao advanced into our land",
+      "t": 981,
+      "why": {
+       "vi": "Chuyện này xảy ra SAU sự kiện ở giữa, nên không thể là nguyên nhân của nó. Quân Tống tiến vào năm 981.",
+       "en": "This happened AFTER the middle event, so it cannot be a cause of it. The Song advance came in 981."
+      }
+     },
+     {
+      "vi": "Năm 1010, vua Lý Công Uẩn dời đô ra Thăng Long",
+      "en": "In 1010 King Ly Cong Uan moved the capital to Thang Long",
+      "t": 1010,
+      "why": {
+       "vi": "Chuyện này xảy ra SAU sự kiện ở giữa, nên không thể là nguyên nhân của nó. Nó cách gần ba mươi năm.",
+       "en": "This happened AFTER the middle event, so it cannot be a cause of it. It came about thirty years later."
+      }
+     }
+    ]
+   },
+   "after": {
+    "right": {
+     "vi": "Năm 981, quân Tống do Hầu Nhân Bảo chỉ huy tiến vào nước ta rồi bị đánh lui",
+     "en": "In 981 the Song army under Hau Nhan Bao advanced into our land and was driven back",
+     "t": 981,
+     "link": "tiep_theo"
+    },
+    "wrong": [
+     {
+      "vi": "Tháng 10 năm 979, vua Đinh Tiên Hoàng mất",
+      "en": "In October 979 King Dinh Tien Hoang died",
+      "t": 979.8,
+      "why": {
+       "vi": "Chuyện này xảy ra TRƯỚC sự kiện ở giữa, nên không thể là kết quả của nó. Đó là chuyện xảy ra trước khi Lê Hoàn lên ngôi.",
+       "en": "This happened BEFORE the middle event, so it cannot be a result of it. That came before Le Hoan took the throne."
+      }
+     },
+     {
+      "vi": "Năm 968, Đinh Bộ Lĩnh thống nhất đất nước, đặt tên nước là Đại Cồ Việt",
+      "en": "In 968 Dinh Bo Linh unified the country and named it Dai Co Viet",
+      "t": 968,
+      "why": {
+       "vi": "Chuyện này xảy ra TRƯỚC sự kiện ở giữa, nên không thể là kết quả của nó. Nó cách hơn mười năm trước.",
+       "en": "This happened BEFORE the middle event, so it cannot be a result of it. It came twelve years earlier."
+      }
+     }
+    ]
+   },
+   "explain": {
+    "vi": "Cái chết của Đinh Tiên Hoàng và việc con ông còn nhỏ là bối cảnh trước khi Lê Hoàn lên ngôi. Quân Tống tiến vào ngay sau đó; nguồn chỉ cho biết thứ tự, không nói việc lên ngôi là nguyên nhân của cuộc tiến quân.",
+    "en": "Dinh Tien Hoang's death and his son's young age set the scene before Le Hoan took the throne. The Song advance came soon after; the sources give the order, they do not say the enthronement caused the invasion."
+   }
+  },
+  {
+   "id": "lamson",
+   "label": "true",
+   "confidence": "high",
+   "sources": [
+    {
+     "doc": "ep18_lamson1418",
+     "ref": "https://en.wikipedia.org/wiki/Lam_Sơn_uprising"
+    },
+    {
+     "doc": "ep18_lamson1418",
+     "ref": "https://vi.wikipedia.org/wiki/Khởi_nghĩa_Lam_Sơn"
+    }
+   ],
+   "pivot": {
+    "vi": "Năm 1418, Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn",
+    "en": "In 1418 Le Loi raised the banner of revolt at Lam Son",
+    "t": 1418.1
+   },
+   "before": {
+    "right": {
+     "vi": "Từ năm 1407, nhà Minh cai trị trực tiếp nước ta",
+     "en": "From 1407 the Ming ruled our land directly",
+     "t": 1407,
+     "link": "gop_phan"
+    },
+    "wrong": [
+     {
+      "vi": "Năm 1428, Lê Lợi lên ngôi, mở đầu nhà Lê sơ",
+      "en": "In 1428 Le Loi took the throne, starting the Later Le dynasty",
+      "t": 1428.3,
+      "why": {
+       "vi": "Chuyện này xảy ra SAU sự kiện ở giữa, nên không thể là nguyên nhân của nó. Ông chỉ lên ngôi sau khi cuộc khởi nghĩa thắng lợi.",
+       "en": "This happened AFTER the middle event, so it cannot be a cause of it. He took the throne only after the uprising had won."
+      }
+     },
+     {
+      "vi": "Năm 1802, Nguyễn Ánh lên ngôi, hiệu Gia Long",
+      "en": "In 1802 Nguyen Anh took the throne as Gia Long",
+      "t": 1802,
+      "why": {
+       "vi": "Chuyện này xảy ra SAU sự kiện ở giữa, nên không thể là nguyên nhân của nó. Nó cách gần bốn trăm năm.",
+       "en": "This happened AFTER the middle event, so it cannot be a cause of it. It came almost four hundred years later."
+      }
+     }
+    ]
+   },
+   "after": {
+    "right": {
+     "vi": "Năm 1428, Lê Lợi lên ngôi, mở đầu nhà Lê sơ, sau khi quân Minh rút về nước",
+     "en": "In 1428 Le Loi took the throne, starting the Later Le dynasty, after the Ming troops withdrew",
+     "t": 1428.3,
+     "link": "dan_toi"
+    },
+    "wrong": [
+     {
+      "vi": "Từ năm 1407, nhà Minh cai trị trực tiếp nước ta",
+      "en": "From 1407 the Ming ruled our land directly",
+      "t": 1407,
+      "why": {
+       "vi": "Chuyện này xảy ra TRƯỚC sự kiện ở giữa, nên không thể là kết quả của nó. Đó là hoàn cảnh trước cuộc khởi nghĩa.",
+       "en": "This happened BEFORE the middle event, so it cannot be a result of it. That was the situation before the uprising."
+      }
+     },
+     {
+      "vi": "Năm 1288, quân Trần thắng trận Bạch Đằng, đánh bại quân Nguyên",
+      "en": "In 1288 the Tran army won the battle of the Bach Dang, defeating the Yuan",
+      "t": 1288,
+      "why": {
+       "vi": "Chuyện này xảy ra TRƯỚC sự kiện ở giữa, nên không thể là kết quả của nó. Nó cách hơn một trăm năm trước.",
+       "en": "This happened BEFORE the middle event, so it cannot be a result of it. It came well over a century earlier."
+      }
+     }
+    ]
+   },
+   "explain": {
+    "vi": "Sự cai trị của nhà Minh là hoàn cảnh góp phần làm khởi nghĩa nổ ra. Cuộc khởi nghĩa kéo dài mười năm và dẫn tới việc quân Minh rút về và Lê Lợi lên ngôi.",
+    "en": "Ming rule was a situation that helped the uprising begin. The ten-year uprising led to the Ming withdrawal and Le Loi taking the throne."
+   }
+  },
+  {
+   "id": "nhunguyet",
+   "label": "true",
+   "confidence": "high",
+   "sources": [
+    {
+     "doc": "ep15_lythuongkiet1077",
+     "ref": "https://en.wikipedia.org/wiki/Battle_of_Như_Nguyệt_River_(1077)"
+    },
+    {
+     "doc": "ep15_lythuongkiet1077",
+     "ref": "https://en.wikipedia.org/wiki/Song–Đại_Việt_war"
+    }
+   ],
+   "pivot": {
+    "vi": "Đầu năm 1077, quân Tống tiến đến sông Như Nguyệt",
+    "en": "In early 1077 the Song army reached the Nhu Nguyet River",
+    "t": 1077.1
+   },
+   "before": {
+    "right": {
+     "vi": "Cuối năm 1075, Lý Thường Kiệt chủ động đánh các châu Khâm, Liêm, Ung của nhà Tống",
+     "en": "In late 1075 Ly Thuong Kiet struck first at the Song prefectures of Kham, Liem and Ung",
+     "t": 1075.9,
+     "link": "gop_phan"
+    },
+    "wrong": [
+     {
+      "vi": "Hai bên giảng hòa, quân Tống rút về",
+      "en": "The two sides made peace and the Song army withdrew",
+      "t": 1077.2,
+      "why": {
+       "vi": "Chuyện này xảy ra SAU sự kiện ở giữa, nên không thể là nguyên nhân của nó. Hòa nghị diễn ra sau cuộc đối đầu ở sông Như Nguyệt.",
+       "en": "This happened AFTER the middle event, so it cannot be a cause of it. The peace talks came after the stand-off on the Nhu Nguyet."
+      }
+     },
+     {
+      "vi": "Năm 1471, Đại Việt chiếm Vijaya của Champa",
+      "en": "In 1471 Dai Viet took Vijaya from Champa",
+      "t": 1471,
+      "why": {
+       "vi": "Chuyện này xảy ra SAU sự kiện ở giữa, nên không thể là nguyên nhân của nó. Nó cách gần bốn trăm năm.",
+       "en": "This happened AFTER the middle event, so it cannot be a cause of it. It came almost four hundred years later."
+      }
+     }
+    ]
+   },
+   "after": {
+    "right": {
+     "vi": "Quân Tống bị chặn lại ở sông; hai bên giảng hòa và quân Tống rút về",
+     "en": "The Song army was held at the river; the two sides made peace and the Song withdrew",
+     "t": 1077.2,
+     "link": "tiep_theo"
+    },
+    "wrong": [
+     {
+      "vi": "Cuối năm 1075, Lý Thường Kiệt chủ động đánh các châu Khâm, Liêm, Ung của nhà Tống",
+      "en": "In late 1075 Ly Thuong Kiet struck first at the Song prefectures of Kham, Liem and Ung",
+      "t": 1075.9,
+      "why": {
+       "vi": "Chuyện này xảy ra TRƯỚC sự kiện ở giữa, nên không thể là kết quả của nó. Đó là chuyện xảy ra trước khi quân Tống đến sông.",
+       "en": "This happened BEFORE the middle event, so it cannot be a result of it. That came before the Song reached the river."
+      }
+     },
+     {
+      "vi": "Năm 1010, vua Lý Công Uẩn dời đô ra Thăng Long",
+      "en": "In 1010 King Ly Cong Uan moved the capital to Thang Long",
+      "t": 1010,
+      "why": {
+       "vi": "Chuyện này xảy ra TRƯỚC sự kiện ở giữa, nên không thể là kết quả của nó. Nó cách hơn sáu mươi năm trước.",
+       "en": "This happened BEFORE the middle event, so it cannot be a result of it. It came more than sixty years earlier."
+      }
+     }
+    ]
+   },
+   "explain": {
+    "vi": "Cuộc đánh trước năm 1075 và cuộc tiến quân của nhà Tống năm 1077 nằm trong cùng một cuộc chiến. Các sách ghi hòa nghị sau trận ở sông; cách đánh giá kết quả của các sử gia có khác nhau.",
+    "en": "The strike of 1075 and the Song advance of 1077 belong to the same war. The books record the peace after the fighting at the river; historians describe the result in different ways."
+   }
+  },
+  {
+   "id": "trinhnguyen",
+   "label": "true",
+   "confidence": "high",
+   "sources": [
+    {
+     "doc": "ep19b_trinhnguyen",
+     "ref": "https://vi.wikipedia.org/wiki/Nguyễn_Hoàng"
+    },
+    {
+     "doc": "ep19b_trinhnguyen",
+     "ref": "https://en.wikipedia.org/wiki/Trịnh–Nguyễn_War"
+    }
+   ],
+   "pivot": {
+    "vi": "Từ năm 1627, chúa Trịnh và chúa Nguyễn đánh nhau (bảy đợt lớn đến năm 1672)",
+    "en": "From 1627 the Trinh and Nguyen lords fought (seven major campaigns up to 1672)",
+    "t": 1627
+   },
+   "before": {
+    "right": {
+     "vi": "Năm 1558, Nguyễn Hoàng vào trấn thủ Thuận Hóa",
+     "en": "In 1558 Nguyen Hoang went to govern Thuan Hoa",
+     "t": 1558,
+     "link": "gop_phan"
+    },
+    "wrong": [
+     {
+      "vi": "Khoảng năm 1672, sông Gianh trở thành ranh giới Đàng Ngoài – Đàng Trong",
+      "en": "Around 1672 the Gianh River became the border between Dang Ngoai and Dang Trong",
+      "t": 1672,
+      "why": {
+       "vi": "Chuyện này xảy ra SAU sự kiện ở giữa, nên không thể là nguyên nhân của nó. Ranh giới hình thành khi cuộc chiến đã kết thúc.",
+       "en": "This happened AFTER the middle event, so it cannot be a cause of it. The border formed when the fighting had stopped."
+      }
+     },
+     {
+      "vi": "Năm 1771, ba anh em Nguyễn Nhạc, Nguyễn Huệ, Nguyễn Lữ khởi nghĩa ở Tây Sơn",
+      "en": "In 1771 the three Nguyen brothers rose up at Tay Son",
+      "t": 1771,
+      "why": {
+       "vi": "Chuyện này xảy ra SAU sự kiện ở giữa, nên không thể là nguyên nhân của nó. Nó cách hơn một trăm năm.",
+       "en": "This happened AFTER the middle event, so it cannot be a cause of it. It came well over a century later."
+      }
+     }
+    ]
+   },
+   "after": {
+    "right": {
+     "vi": "Khoảng năm 1672, sông Gianh trở thành ranh giới Đàng Ngoài – Đàng Trong",
+     "en": "Around 1672 the Gianh River became the border between Dang Ngoai and Dang Trong",
+     "t": 1672,
+     "link": "tiep_theo"
+    },
+    "wrong": [
+     {
+      "vi": "Năm 1558, Nguyễn Hoàng vào trấn thủ Thuận Hóa",
+      "en": "In 1558 Nguyen Hoang went to govern Thuan Hoa",
+      "t": 1558,
+      "why": {
+       "vi": "Chuyện này xảy ra TRƯỚC sự kiện ở giữa, nên không thể là kết quả của nó. Đó là chuyện xảy ra trước các cuộc chiến.",
+       "en": "This happened BEFORE the middle event, so it cannot be a result of it. That came before the wars."
+      }
+     },
+     {
+      "vi": "Năm 1527, Mạc Đăng Dung lập nhà Mạc",
+      "en": "In 1527 Mac Dang Dung founded the Mac dynasty",
+      "t": 1527,
+      "why": {
+       "vi": "Chuyện này xảy ra TRƯỚC sự kiện ở giữa, nên không thể là kết quả của nó. Nó xảy ra trước cuộc chiến Trịnh – Nguyễn.",
+       "en": "This happened BEFORE the middle event, so it cannot be a result of it. It came before the Trinh–Nguyen war."
+      }
+     }
+    ]
+   },
+   "explain": {
+    "vi": "Việc Nguyễn Hoàng vào Nam chỉ là một trong nhiều điều góp phần tạo ra hai vùng riêng. Cuộc chiến không bên nào thắng hẳn, và sông Gianh trở thành ranh giới; sách giáo khoa ghi năm 1672, một số sách nước ngoài ghi 1673.",
+    "en": "Nguyen Hoang going south was only one of several things that helped create two separate regions. The war had no clear winner, and the Gianh became the border; textbooks give 1672, some foreign books give 1673."
+   }
+  },
+  {
+   "id": "dienbienphu",
+   "label": "true",
+   "confidence": "high",
+   "sources": [
+    {
+     "doc": "ep25_dienbienphu1954",
+     "ref": "https://baonghean.vn/en/print/10059391.html"
+    },
+    {
+     "doc": "ep25_dienbienphu1954",
+     "ref": "https://en.wikipedia.org/wiki/1954_Geneva_Conference"
+    }
+   ],
+   "pivot": {
+    "vi": "Ngày 7/5/1954, quân ta thắng ở Điện Biên Phủ, tướng De Castries bị bắt",
+    "en": "On 7 May 1954 our forces won at Dien Bien Phu and General de Castries was captured",
+    "t": 1954.35
+   },
+   "before": {
+    "right": {
+     "vi": "Trước khi tấn công, bộ chỉ huy đổi cách đánh từ \"đánh nhanh, thắng nhanh\" sang \"đánh chắc, tiến chắc\"",
+     "en": "Before the attack the command changed its plan from \"strike fast, win fast\" to \"strike surely, advance surely\"",
+     "t": 1954.1,
+     "link": "gop_phan",
+     "approx": true
+    },
+    "wrong": [
+     {
+      "vi": "Tháng 7/1954, Hiệp định Giơ-ne-vơ lập giới tuyến quân sự tạm thời ở vĩ tuyến 17",
+      "en": "In July 1954 the Geneva Accords set a temporary military line at the 17th parallel",
+      "t": 1954.55,
+      "why": {
+       "vi": "Chuyện này xảy ra SAU sự kiện ở giữa, nên không thể là nguyên nhân của nó. Hiệp định được ký sau trận Điện Biên Phủ.",
+       "en": "This happened AFTER the middle event, so it cannot be a cause of it. The Accords were signed after the battle."
+      }
+     },
+     {
+      "vi": "Ngày 19/5/1959, Đoàn 559 mở đường Trường Sơn",
+      "en": "On 19 May 1959 Group 559 opened the Truong Son trail",
+      "t": 1959.4,
+      "why": {
+       "vi": "Chuyện này xảy ra SAU sự kiện ở giữa, nên không thể là nguyên nhân của nó. Nó cách năm năm.",
+       "en": "This happened AFTER the middle event, so it cannot be a cause of it. It came five years later."
+      }
+     }
+    ]
+   },
+   "after": {
+    "right": {
+     "vi": "Tháng 7/1954, Hiệp định Giơ-ne-vơ lập giới tuyến quân sự tạm thời ở vĩ tuyến 17",
+     "en": "In July 1954 the Geneva Accords set a temporary military line at the 17th parallel",
+     "t": 1954.55,
+     "link": "tiep_theo"
+    },
+    "wrong": [
+     {
+      "vi": "Trước khi tấn công, bộ chỉ huy đổi cách đánh sang \"đánh chắc, tiến chắc\"",
+      "en": "Before the attack the command changed its plan to \"strike surely, advance surely\"",
+      "t": 1954.1,
+      "why": {
+       "vi": "Chuyện này xảy ra TRƯỚC sự kiện ở giữa, nên không thể là kết quả của nó. Đó là chuyện xảy ra trước chiến thắng.",
+       "en": "This happened BEFORE the middle event, so it cannot be a result of it. That came before the victory."
+      }
+     },
+     {
+      "vi": "Ngày 6/3/1946, ký Hiệp định Sơ bộ",
+      "en": "On 6 March 1946 the Preliminary Agreement was signed",
+      "t": 1946.18,
+      "why": {
+       "vi": "Chuyện này xảy ra TRƯỚC sự kiện ở giữa, nên không thể là kết quả của nó. Nó cách tám năm trước.",
+       "en": "This happened BEFORE the middle event, so it cannot be a result of it. It came eight years earlier."
+      }
+     }
+    ]
+   },
+   "explain": {
+    "vi": "Đổi cách đánh được ghi là then chốt của chiến thắng. Hội nghị Giơ-ne-vơ đã khai mạc từ 26/4, trước khi chiến dịch kết thúc, nên ở đây ta chỉ nói Hiệp định đến sau, không nói trận đánh là nguyên nhân duy nhất.",
+    "en": "The change of plan is recorded as the key to the victory. The Geneva Conference had already opened on 26 April, before the campaign ended, so here we only say the Accords came after, not that the battle was their only cause."
+   }
+  },
+  {
+   "id": "doimoi",
+   "label": "true",
+   "confidence": "medium",
+   "sources": [
+    {
+     "doc": "ep27_doimoi1986",
+     "ref": "https://nvsk.vnanet.vn/doi-moi-nam-1986-buoc-chuyen-quan-trong-trong-xay-dung-chu-nghia-xa-hoi-1986-1995-1-181627.vna"
+    },
+    {
+     "doc": "ep27_doimoi1986",
+     "ref": "https://special.nhandan.vn/tong-bi-thu-nguyen-van-linh-su-nghiep-doi-moi/index.html"
+    }
+   ],
+   "pivot": {
+    "vi": "Tháng 12/1986, Đại hội VI của Đảng mở đầu công cuộc Đổi Mới",
+    "en": "In December 1986 the Sixth Party Congress began the Doi Moi reforms",
+    "t": 1986.95
+   },
+   "before": {
+    "right": {
+     "vi": "Từ năm 1979, nhiều nơi thử cách làm mới, cho sản xuất \"bung ra\"",
+     "en": "From 1979 many places tried new ways, letting production \"break out\" of old limits",
+     "t": 1979.6,
+     "link": "gop_phan"
+    },
+    "wrong": [
+     {
+      "vi": "Ngày 5/4/1988, Nghị quyết 10 giao đất lâu dài cho hộ nông dân",
+      "en": "On 5 April 1988 Resolution 10 gave farm households long-term land",
+      "t": 1988.3,
+      "why": {
+       "vi": "Chuyện này xảy ra SAU sự kiện ở giữa, nên không thể là nguyên nhân của nó. Nghị quyết này ra đời sau Đại hội VI.",
+       "en": "This happened AFTER the middle event, so it cannot be a cause of it. This resolution came after the Sixth Congress."
+      }
+     },
+     {
+      "vi": "Năm 1995, Việt Nam gia nhập ASEAN",
+      "en": "In 1995 Viet Nam joined ASEAN",
+      "t": 1995.6,
+      "why": {
+       "vi": "Chuyện này xảy ra SAU sự kiện ở giữa, nên không thể là nguyên nhân của nó. Nó cách gần mười năm.",
+       "en": "This happened AFTER the middle event, so it cannot be a cause of it. It came almost ten years later."
+      }
+     }
+    ]
+   },
+   "after": {
+    "right": {
+     "vi": "Ngày 5/4/1988, Nghị quyết 10 giao đất lâu dài cho hộ nông dân",
+     "en": "On 5 April 1988 Resolution 10 gave farm households long-term land",
+     "t": 1988.3,
+     "link": "tiep_theo"
+    },
+    "wrong": [
+     {
+      "vi": "Từ năm 1979, nhiều nơi thử cách làm mới, cho sản xuất \"bung ra\"",
+      "en": "From 1979 many places tried new ways, letting production \"break out\" of old limits",
+      "t": 1979.6,
+      "why": {
+       "vi": "Chuyện này xảy ra TRƯỚC sự kiện ở giữa, nên không thể là kết quả của nó. Đó là chuyện xảy ra trước Đại hội VI.",
+       "en": "This happened BEFORE the middle event, so it cannot be a result of it. That came before the Sixth Congress."
+      }
+     },
+     {
+      "vi": "Trưa 30/4/1975, chiến tranh kết thúc",
+      "en": "At noon on 30 April 1975 the war ended",
+      "t": 1975.33,
+      "why": {
+       "vi": "Chuyện này xảy ra TRƯỚC sự kiện ở giữa, nên không thể là kết quả của nó. Nó cách hơn mười năm trước.",
+       "en": "This happened BEFORE the middle event, so it cannot be a result of it. It came more than ten years earlier."
+      }
+     }
+    ]
+   },
+   "explain": {
+    "vi": "Những thử nghiệm của người dân và địa phương trước 1986 góp phần chuẩn bị cho Đổi Mới. Nghị quyết 10 năm 1988 là một bước tiếp theo trong thời kỳ đó. Thời điểm chính xác của các thử nghiệm đầu tiên có sách ghi khác nhau.",
+    "en": "Experiments by people and local areas before 1986 helped prepare Doi Moi. Resolution 10 of 1988 was a later step in the same period. Books give the exact timing of the first experiments differently."
+   }
+  },
+  {
+   "id": "thangtam",
+   "label": "true",
+   "confidence": "high",
+   "sources": [
+    {
+     "doc": "ep24_cachmang1945",
+     "ref": "https://nhandan.vn/special/tuyenngondoclap_ynghia/index.html"
+    },
+    {
+     "doc": "ep24b_khangchien1946",
+     "ref": "https://vi.wikipedia.org/wiki/Bình_dân_học_vụ"
+    }
+   ],
+   "pivot": {
+    "vi": "Ngày 2/9/1945, Hồ Chí Minh đọc Tuyên ngôn Độc lập ở Quảng trường Ba Đình",
+    "en": "On 2 September 1945 Ho Chi Minh read the Declaration of Independence in Ba Dinh Square",
+    "t": 1945.67
+   },
+   "before": {
+    "right": {
+     "vi": "Từ ngày 19/8/1945, tổng khởi nghĩa giành chính quyền lan ra Hà Nội, Huế, Sài Gòn",
+     "en": "From 19 August 1945 the general uprising spread through Ha Noi, Hue and Sai Gon",
+     "t": 1945.63,
+     "link": "gop_phan"
+    },
+    "wrong": [
+     {
+      "vi": "Ngày 8/9/1945, mở phong trào Bình dân học vụ",
+      "en": "On 8 September 1945 the Popular Education campaign began",
+      "t": 1945.69,
+      "why": {
+       "vi": "Chuyện này xảy ra SAU sự kiện ở giữa, nên không thể là nguyên nhân của nó. Nó bắt đầu sau ngày 2/9.",
+       "en": "This happened AFTER the middle event, so it cannot be a cause of it. It began after 2 September."
+      }
+     },
+     {
+      "vi": "Ngày 19/12/1946, Lời kêu gọi Toàn quốc kháng chiến",
+      "en": "On 19 December 1946 came the Call for National Resistance",
+      "t": 1946.97,
+      "why": {
+       "vi": "Chuyện này xảy ra SAU sự kiện ở giữa, nên không thể là nguyên nhân của nó. Nó cách hơn một năm.",
+       "en": "This happened AFTER the middle event, so it cannot be a cause of it. It came more than a year later."
+      }
+     }
+    ]
+   },
+   "after": {
+    "right": {
+     "vi": "Ngày 8/9/1945, mở phong trào Bình dân học vụ",
+     "en": "On 8 September 1945 the Popular Education campaign began",
+     "t": 1945.69,
+     "link": "tiep_theo"
+    },
+    "wrong": [
+     {
+      "vi": "Từ ngày 19/8/1945, tổng khởi nghĩa giành chính quyền lan ra Hà Nội, Huế, Sài Gòn",
+      "en": "From 19 August 1945 the general uprising spread through Ha Noi, Hue and Sai Gon",
+      "t": 1945.63,
+      "why": {
+       "vi": "Chuyện này xảy ra TRƯỚC sự kiện ở giữa, nên không thể là kết quả của nó. Nó xảy ra trước ngày 2/9.",
+       "en": "This happened BEFORE the middle event, so it cannot be a result of it. It came before 2 September."
+      }
+     },
+     {
+      "vi": "Đầu năm 1930, các tổ chức cộng sản hợp nhất thành Đảng Cộng sản Việt Nam",
+      "en": "In early 1930 the communist groups merged into the Communist Party of Viet Nam",
+      "t": 1930.1,
+      "why": {
+       "vi": "Chuyện này xảy ra TRƯỚC sự kiện ở giữa, nên không thể là kết quả của nó. Nó cách mười lăm năm trước.",
+       "en": "This happened BEFORE the middle event, so it cannot be a result of it. It came fifteen years earlier."
+      }
+     }
+    ]
+   },
+   "explain": {
+    "vi": "Cách mạng Tháng Tám góp phần dẫn tới ngày 2/9/1945. Bình dân học vụ là việc nước mới làm ngay sau đó để chống nạn mù chữ; nguồn cho biết thứ tự, không nói Tuyên ngôn là nguyên nhân riêng của nó.",
+    "en": "The August Revolution helped lead to 2 September 1945. The Popular Education campaign was something the new state did right after, against illiteracy; the sources give the order, not that the Declaration alone caused it."
+   }
+  }
+ ]
+}
