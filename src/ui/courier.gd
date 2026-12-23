@@ -685,3 +685,8 @@ func _draw_tile(pal: Dictionary, p: Vector2, ts: float, kind: int, seed_i: int, 
 			var wl: Color = Color(1, 1, 1, 0.22)
 			_canvas.draw_line(p + Vector2(ts * 0.15, ts * 0.35), p + Vector2(ts * 0.5, ts * 0.3), wl, 2.0)
 			_canvas.draw_line(p + Vector2(ts * 0.4, ts * 0.7), p + Vector2(ts * 0.85, ts * 0.65), wl, 2.0)
+
+
+## Platform pace hook: true while nothing animates, so the engine may redraw only on change (web: no busy loop).
+func platform_idle() -> bool:
+	return _scr != SCR_PLAY

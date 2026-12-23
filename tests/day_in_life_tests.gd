@@ -20,7 +20,7 @@ func _initialize() -> void:
 	_save.d = _save._defaults()
 	var tests: Array[Callable] = [
 		test_counts, test_data_valid, test_cards_exist, test_conf_rules, test_recon_marked,
-		test_order, test_summary, test_ui_keys, test_screen_walk, test_screen_direct_role,
+		test_order, test_summary, test_ui_keys, test_screen_walk, test_screen_direct_role, test_conf_text_contrast,
 	]
 	for t in tests:
 		var errs: Array = await t.call()
@@ -258,4 +258,20 @@ func test_screen_direct_role() -> Array:
 	if str(m._role) != "":
 		e.append("unknown role should fall back to home")
 	await _close(m)
+	return e
+
+
+func test_conf_text_contrast() -> Array:
+	var e: Array = []
+	var P: GDScript = load("res://src/core/palette.gd")
+	var n: Control = await _open({})
+	for m in ["deuteranopia", "tritanopia"]:
+		P.set_mode(m)
+		for c in ["true", "disputed"]:
+			var col: Color = n._conf_color(c)
+			var cr: float = P.contrast_ratio(col, P.PALE)
+			if cr < 4.5:
+				e.append("%s [%s] confidence label contrast %.2f on paper" % [m, c, cr])
+	P.set_mode("default")
+	await _close(n)
 	return e

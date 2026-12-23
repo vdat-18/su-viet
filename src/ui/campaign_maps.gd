@@ -399,6 +399,8 @@ func speed() -> float:
 func tick(dt: float) -> void:
 	if mode != "view" or _canvas == null:
 		return
+	if t >= 1.0 and not playing:
+		return  # nothing moves: _go/_refresh redraw on every change
 	if t < 1.0:
 		t = minf(1.0, t + dt * speed() / ANIM)
 	elif playing:
@@ -558,3 +560,8 @@ func _unhandled_key_input(e: InputEvent) -> void:
 	elif mode == "quiz" and answered and (k == KEY_ENTER or k == KEY_KP_ENTER or k == KEY_SPACE):
 		advance()
 		get_viewport().set_input_as_handled()
+
+
+## Platform pace hook: true while nothing animates, so the engine may redraw only on change (web: no busy loop).
+func platform_idle() -> bool:
+	return true

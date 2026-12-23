@@ -19,6 +19,8 @@ var _idx := 0               # position in the shortlist (pick screen)
 var _state: Dictionary = {}
 var _msg := ""
 var _msg_ok := true
+var _lock_until := 0        # ticks (ms): room taps right after the screen is rebuilt are ignored (double tap)
+const LOCK_SEC := 0.5
 
 
 func _ready() -> void:
@@ -140,6 +142,7 @@ func show_home() -> void:
 
 
 func start_new() -> void:
+	_seed += 1
 	_picked = []
 	_idx = 0
 	_state = {}
@@ -239,13 +242,27 @@ func show_place() -> void:
 	if _msg != "":
 		vb.add_child(UI.label(_msg, 21, Palette.color("ok") if _msg_ok else Palette.color("bad")))
 	var first: Button = null
+	var rooms: Array = []
 	for r in MM.ROOM_COUNT:
 		var room: int = r
-		var b := _btn("%s  (%s)" % [Loc.t("mmu_room_%d" % room), Loc.t("mmu_room_span_%d" % room)], func(): choose_room(id, room))
+		var b := _btn("%s  (%s)" % [Loc.t("mmu_room_%d" % room), Loc.t("mmu_room_span_%d" % room)], func(): _tap_room(id, room))
+		b.disabled = true
+		rooms.append(b)
 		vb.add_child(b)
 		if first == null:
 			first = b
+	_lock_until = Time.get_ticks_msec() + int(LOCK_SEC * 1000.0)
+	get_tree().create_timer(LOCK_SEC).timeout.connect(func() -> void:
+		for bt in rooms:
+			if is_instance_valid(bt):
+				bt.disabled = false)
 	_focus.call_deferred(first)
+
+
+func _tap_room(id: String, room: int) -> void:
+	if Time.get_ticks_msec() < _lock_until:
+		return
+	choose_room(id, room)
 
 
 func choose_room(id: String, room: int) -> void:

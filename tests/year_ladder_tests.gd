@@ -18,7 +18,7 @@ func _initialize() -> void:
 	_save.path = "user://_year_ladder_tests_save.json"
 	_save.d = _save._defaults()
 	var tests: Array[Callable] = [
-		test_sources, test_every_id_resolves, test_gap_tiers, test_ladder_rules, test_deterministic,
+		test_sources, test_every_id_resolves, test_gap_tiers, test_gap_no_year_zero, test_ladder_rules, test_deterministic,
 		test_no_repeats, test_difficulty_by_rung, test_ui_keys, test_screen_flow, test_screen_summit, test_strip_palette,
 	]
 	for t in tests:
@@ -87,7 +87,7 @@ func test_gap_tiers() -> Array:
 		var n := 0
 		for i in ev.size():
 			for j in range(i + 1, ev.size()):
-				var gap := absi(int(ev[i]["y"]) - int(ev[j]["y"]))
+				var gap: int = YL.gap_of(int(ev[i]["y"]), int(ev[j]["y"]))
 				if YL.miss(r, gap) == 0 and gap > 0:
 					n += 1
 		if n < 6:
@@ -289,4 +289,23 @@ func test_strip_palette() -> Array:
 	await process_frame
 	await _close(n)
 	_save.set_v("pal_mode", "default")
+	return e
+
+
+func test_gap_no_year_zero() -> Array:
+	var e: Array = []
+	if YL.gap_of(-111, 40) != 150 or YL.gap_of(40, -111) != 150:
+		e.append("-111 vs 40 must be 150, got %d" % YL.gap_of(-111, 40))
+	if YL.gap_of(-1, 1) != 1 or YL.gap_of(100, 40) != 60 or YL.gap_of(-200, -111) != 89:
+		e.append("same-era gaps must stay plain differences")
+	# 150 sits in rung 5's range [150,200] and the old 151 would not be in rung 6's [100,150]
+	if YL.miss(6, YL.gap_of(-111, 40)) != 0:
+		e.append("a 150-year BCE/CE gap belongs to rung 6")
+	for i in YL.events().size():
+		for j in range(i + 1, YL.events().size()):
+			var a: int = int(YL.events()[i]["y"])
+			var b: int = int(YL.events()[j]["y"])
+			if mini(a, b) < 0 and maxi(a, b) > 0 and YL.gap_of(a, b) != absi(a - b) - 1:
+				e.append("straddling pair %d / %d not corrected" % [a, b])
+				return e
 	return e

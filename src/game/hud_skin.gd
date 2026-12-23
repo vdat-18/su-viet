@@ -4,8 +4,9 @@ extends RefCounted
 ## baked piece here is a plain textured quad of the same texture, and the HUD pieces that follow each other
 ## in the tree merge into one draw. Pieces are rendered once from SVG (ThorVG), so no per-frame cost.
 
-const AW := 512
-const AH := 256
+const AW := 1024   # boxes and buttons are baked at 2x (see BAKE): 1024 x 512 x 4 = 2 MB
+const AH := 512
+const BAKE := 2.0  # texture px per destination px of boxes and buttons
 const PAD := 2     # transparent gap around every piece so linear filtering cannot pull in a neighbour
 
 static var _img: Image
@@ -77,13 +78,14 @@ static func box(bg: Color, border: Color, radius: int = 12, bw: int = 2, pad: in
 	if bw > 0:
 		svg += "<path fill-rule='evenodd' d='%s %s' fill='%s' fill-opacity='%f'/>" % [_rrect(0, 0, n, n, radius), _rrect(bw, bw, n - bw * 2, n - bw * 2, radius - bw), _hex(border), border.a]
 	svg += "</svg>"
-	var r := _bake(key, svg, n, n)
+	var r := _bake(key, svg, n, n, BAKE)
 	if r.size.x == 0:
 		var s := UI.box(bg, border, radius, bw, pad)
 		return s
 	var s := AtlasBox.new()
 	s.tex = _tex
 	s.region = Rect2(r)
+	s.ts = BAKE
 	s.ml = radius
 	s.mt = radius
 	s.mr = radius
@@ -150,7 +152,8 @@ static func stat(kind: String, color: Color = UI.PAPER, size: int = 22) -> HBoxC
 class AtlasBox extends StyleBox:
 	var tex: Texture2D
 	var region := Rect2()
-	var ml := 0.0   # texture margins (1 texture px = 1 screen px)
+	var ts := 1.0   # texture px per destination px (the pieces are baked at 2x, drawn to the destination rect)
+	var ml := 0.0   # margins in destination px (the source margin is this * ts)
 	var mt := 0.0
 	var mr := 0.0
 	var mb := 0.0
@@ -169,8 +172,8 @@ class AtlasBox extends StyleBox:
 		var sy := minf(1.0, r.size.y / maxf(mt + mb, 0.001))
 		var dx := [r.position.x, r.position.x + ml * sx, r.end.x - mr * sx, r.end.x]
 		var dy := [r.position.y, r.position.y + mt * sy, r.end.y - mb * sy, r.end.y]
-		var tx := [region.position.x, region.position.x + ml, region.end.x - mr, region.end.x]
-		var ty := [region.position.y, region.position.y + mt, region.end.y - mb, region.end.y]
+		var tx := [region.position.x, region.position.x + ml * ts, region.end.x - mr * ts, region.end.x]
+		var ty := [region.position.y, region.position.y + mt * ts, region.end.y - mb * ts, region.end.y]
 		for j in 3:
 			for i in 3:
 				var w: float = dx[i + 1] - dx[i]
@@ -233,12 +236,13 @@ static func _btn_style(state: String, bg: Color, border: Color, depth: int, vpad
 	svg += "<path d='%s' fill='%s' fill-opacity='%f'/>" % [_rrect(sh + bw, bw, n - bw * 2, n - bw * 2, radius - bw), _hex(bg), bg.a]
 	svg += "<path fill-rule='evenodd' d='%s %s' fill='%s' fill-opacity='%f'/>" % [_rrect(sh, 0, n, n, radius), _rrect(sh + bw, bw, n - bw * 2, n - bw * 2, radius - bw), _hex(border), border.a]
 	svg += "</svg>"
-	var r := _bake(key, svg, w, h)
+	var r := _bake(key, svg, w, h, BAKE)
 	if r.size.x == 0:
 		return null
 	var s := AtlasBox.new()
 	s.tex = _tex
 	s.region = Rect2(r)
+	s.ts = BAKE
 	s.ml = radius + sh
 	s.mr = radius + sh
 	s.mt = radius
@@ -251,6 +255,17 @@ static func _btn_style(state: String, bg: Color, border: Color, depth: int, vpad
 	s.content_margin_top = vpad
 	s.content_margin_bottom = vpad
 	return s
+
+
+## Which baked face a button shows right now.
+static func face_state(b: Button) -> String:
+	if b.disabled:
+		return "disabled"
+	if b.button_pressed or (b.is_hovered() and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)):
+		return "pressed"
+	if b.is_hovered():
+		return "hover"
+	return "normal"
 
 
 ## Gives a HUD Button the baked faces (same colours and shadow as the theme's). Falls back to the theme faces.
@@ -282,16 +297,17 @@ static func button(b: Button) -> Button:
 	face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	face.z_index = -1
 	face.draw.connect(func():
-		var key := "normal"
-		if b.disabled:
-			key = "disabled"
-		elif b.button_pressed or (b.is_hovered() and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)):
-			key = "pressed"
-		elif b.is_hovered():
-			key = "hover"
+		var key := face_state(b)
+		face.set_meta("state", key)
 		(d[key] as StyleBox).draw(face.get_canvas_item(), Rect2(Vector2.ZERO, face.size)))
 	for sig: Signal in [b.mouse_entered, b.mouse_exited, b.button_down, b.button_up, b.visibility_changed]:
 		sig.connect(face.queue_redraw)
+	b.toggled.connect(func(_on: bool): face.queue_redraw())
+	# 'disabled' and a script-set button_pressed have no signal, but the button itself queues a redraw of its own
+	# for both: its draw signal is the hook, and the face only redraws when its state really changed.
+	b.draw.connect(func():
+		if is_instance_valid(face) and face.get_meta("state", "") != face_state(b):
+			face.queue_redraw())
 	b.add_child(face)
 	b.z_index = 1
 	return b

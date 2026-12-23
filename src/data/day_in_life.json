@@ -589,8 +589,8 @@
      },
      "choices": [
       {
-       "vi": "Mơ thấy thuyền buôn nước ngoài ở Vân Đồn",
-       "en": "Dream of foreign merchant ships at Van Don",
+       "vi": "Nghe người đi xa kể về thuyền buôn nước ngoài ở Vân Đồn",
+       "en": "Hear the traveller tell of foreign merchant ships at Van Don",
        "why_vi": "Toàn thư chép năm 1149 (còn thời Lý) thuyền buôn từ Java, Lộ Lạc và Xiêm La xin đỗ ở Vân Đồn.",
        "why_en": "The Toan thu records that in 1149 (still the Ly era) merchant ships from Java, Lo Lac and Siam asked to anchor at Van Don.",
        "card": "tran_travel",
@@ -773,10 +773,10 @@
       {
        "vi": "Hỏi thầy các kỳ thi này kéo dài đến bao giờ",
        "en": "Ask your teacher how long these exams will last",
-       "why_vi": "Về sau, khoa thi chữ Hán cuối cùng diễn ra ở Huế năm 1919; người thời đó chưa biết điều này.",
-       "why_en": "Later, the last Han-script exam was held in Hue in 1919; people then could not know this.",
+       "why_vi": "Câu hỏi này là phỏng dựng. Về sau, khoa thi chữ Hán cuối cùng diễn ra ở Huế năm 1919; người thời đó chưa biết điều này.",
+       "why_en": "This question is a reconstruction. Later, the last Han-script exam was held in Hue in 1919; people then could not know this.",
        "card": "taysonnguyen_school",
-       "conf": "true"
+       "conf": "recon"
       }
      ]
     },

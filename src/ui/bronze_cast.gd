@@ -836,3 +836,8 @@ static func _motif(c: Control, id: String, pos: Vector2, ang: float, s: float) -
 			for x in [-0.55, 0.55]:
 				c.draw_arc(P.call(x, 0.0), s * 0.5, 0.0, TAU, 20, col, w, true)
 				c.draw_circle(P.call(x, 0.0), s * 0.11, col)
+
+
+## Platform pace hook: true while nothing animates, so the engine may redraw only on change (web: no busy loop).
+func platform_idle() -> bool:
+	return _stage == Stage.MENU or _stage == Stage.RESULT

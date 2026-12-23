@@ -871,3 +871,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		_field.hint_on = false
 		_field.queue_redraw()
 		get_viewport().set_input_as_handled()
+
+
+## Platform pace hook: true while nothing animates, so the engine may redraw only on change (web: no busy loop).
+func platform_idle() -> bool:
+	return _state != "play"

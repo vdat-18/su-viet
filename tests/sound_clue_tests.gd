@@ -24,7 +24,7 @@ func _initialize() -> void:
 	var tests: Array[Callable] = [
 		test_items, test_audio_exists, test_text_covers_all, test_quiz_shape, test_quiz_deterministic,
 		test_default_mode, test_ui_keys, test_facts_in_data, test_screen_audio, test_screen_text, test_screen_flow,
-		test_auto_channels, test_toggle_keeps_feedback, test_strings_wording,
+		test_auto_channels, test_muted_silent, test_toggle_keeps_feedback, test_strings_wording,
 	]
 	for t in tests:
 		var errs: Array = await t.call()
@@ -368,4 +368,32 @@ func test_strings_wording() -> Array:
 		var note := _t("snd_sound_note", l).to_lower()
 		if note.find("theo cách trò chơi dùng") != -1 or note.find("follow how the game uses") != -1:
 			e.append("sound note must not claim names follow game use (%s)" % l)
+	return e
+
+
+func test_muted_silent() -> Array:
+	var e: Array = []
+	for id in SC.ids():
+		var it: Dictionary = SC.find(id)
+		if not SC.item_silent(it, 0.8, 0.5, true):
+			e.append("%s: muted device must be silent" % id)
+		if SC.item_silent(it, 0.8, 0.5, false):
+			e.append("%s: audible at volume 0.8/0.5" % id)
+		if not SC.item_silent(it, 0.8, 0.5, false, true):
+			e.append("%s: locked web audio must be silent" % id)
+	# explicit audio choice on a muted device is kept, and the hint note is shown
+	_save.set_v("muted", true)
+	_save.set_v("snd_text", false)
+	_save.set_v("sfx", 0.8)
+	_save.set_v("music", 0.55)
+	var n: Control = await _open({"seed": 3})
+	if n._text != false:
+		e.append("explicit audio mode must be kept when muted")
+	n.start_quiz()
+	await process_frame
+	if _all_text(n._body).find(_loc.t("snd_auto_note")) == -1:
+		e.append("muted device in audio mode must show the hint note")
+	await _close(n)
+	_save.set_v("muted", false)
+	_save.set_v("snd_text", null)
 	return e

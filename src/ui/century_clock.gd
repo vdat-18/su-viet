@@ -25,6 +25,11 @@ var _now := CC.NOW
 var _fb: Label = null          ## feedback line of the answered question
 
 
+## A wrong device clock must not skew the "years ago" questions: clamp to [2025, 2100].
+static func sane_year(y: int) -> int:
+	return clampi(y, 2025, 2100)
+
+
 func _ready() -> void:
 	var content := UI.page(self, Loc.t("tky_title"), str(args.get("back", "menu")))
 	_body = VBoxContainer.new()
@@ -34,7 +39,7 @@ func _ready() -> void:
 	content.add_child(_body)
 	_seed = int(args.get("seed", int(Time.get_ticks_msec()) + randi()))
 	_legend = bool(args.get("legend", false))
-	_now = int(args.get("now", int(Time.get_date_dict_from_system()["year"])))
+	_now = int(args.get("now", sane_year(int(Time.get_date_dict_from_system()["year"]))))
 	if not CC.playable(false):
 		_body.add_child(UI.label(Loc.t("tky_empty"), 24, UI.RED))
 		return
@@ -150,7 +155,7 @@ func show_home() -> void:
 	vb.add_child(lg)
 	vb.add_child(UI.label(Loc.t("tky_legend_note"), 18, Color(UI.INK, 0.75)))
 	if not _legend:
-		vb.add_child(UI.label(Loc.t("tky_bce_limit") % CC.roman(int(CC.bar_sizes(false)["bce"])), 18, PAL.color("warn")))
+		vb.add_child(UI.label(Loc.t("tky_bce_limit") % CC.roman(int(CC.bar_sizes(false)["bce"])), 18, PAL.text_color("warn")))
 	vb.add_child(UI.label(Loc.t("tky_note"), 18, Color(UI.INK, 0.7)))
 	_focus.call_deferred(first)
 
@@ -201,12 +206,12 @@ func _event(vb: VBoxContainer, id: String, show_year: bool, head: String = "") -
 			yl = Loc.t("tky_year_range") % [yl, _ystr(int(ev["year_to"]))]
 		vb.add_child(UI.label(Loc.t("tky_year_line") % yl, 30, UI.RED))
 	if str(ev["src"]) == "today":
-		vb.add_child(UI.label(Loc.t("tky_label_draft"), 18, PAL.color("warn")))
+		vb.add_child(UI.label(Loc.t("tky_label_draft"), 18, PAL.text_color("warn")))
 	elif str(ev["label"]) == "true":
-		vb.add_child(UI.label(Loc.t("tky_label_true"), 18, PAL.color("ok")))
+		vb.add_child(UI.label(Loc.t("tky_label_true"), 18, PAL.text_color("ok")))
 	else:
-		vb.add_child(UI.label(Loc.t("tky_label_disputed"), 18, PAL.color("warn")))
-		vb.add_child(UI.label(Loc.t("tky_disputed_note"), 18, PAL.color("warn")))
+		vb.add_child(UI.label(Loc.t("tky_label_disputed"), 18, PAL.text_color("warn")))
+		vb.add_child(UI.label(Loc.t("tky_disputed_note"), 18, PAL.text_color("warn")))
 		if ev["why"] is Dictionary and not (ev["why"] as Dictionary).is_empty():
 			_bi(vb, ev["why"], 18, Color(UI.INK, 0.8))
 
@@ -257,9 +262,9 @@ func _bar(vb: VBoxContainer, pick: Callable, marks: Dictionary, locked: bool) ->
 
 func _feedback(vb: VBoxContainer, right: bool, answer_text: String) -> void:
 	if right:
-		_fb = UI.label(Loc.t("tky_ok"), 24, PAL.color("ok"))
+		_fb = UI.label(Loc.t("tky_ok"), 24, PAL.text_color("ok"))
 	else:
-		_fb = UI.label(Loc.t("tky_no") % answer_text, 24, PAL.color("bad"))
+		_fb = UI.label(Loc.t("tky_no") % answer_text, 24, PAL.text_color("bad"))
 	vb.add_child(_fb)
 
 
@@ -451,7 +456,7 @@ func _result() -> void:
 	_clear()
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("tky_h_" + _type), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("tky_result") % [_score, _round.size()], 28, PAL.color("ok"), HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("tky_result") % [_score, _round.size()], 28, PAL.text_color("ok"), HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.label(Loc.t("tky_best") % [best, _round.size()], 21, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
 	var again := UI.primary(_btn(Loc.t("tky_again"), func(): start(_type)))
 	vb.add_child(again)

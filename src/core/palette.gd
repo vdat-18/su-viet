@@ -159,3 +159,24 @@ static func pale(role: String, legacy: Color) -> Color:
 ## Symbol drawn on a role colour: tick / cross are pale, the warning bar is ink.
 static func symbol_color(role: String) -> Color:
 	return INK if role == "warn" else PALE
+
+
+## Minimum WCAG contrast of a role colour used as TEXT on the paper panel.
+const TEXT_CONTRAST := 4.5
+
+
+## Role colour for text on the light paper panel (PALE). The default mode returns the colour the game always
+## used; the colour-blind modes get the role colour darkened towards ink until it reads at TEXT_CONTRAST
+## (the bright Okabe-Ito yellow of "warn" is ~1.05:1 on paper otherwise).
+static func text_color(role: String) -> Color:
+	return text_color_for(mode(), role)
+
+
+static func text_color_for(m: String, role: String) -> Color:
+	var c := color_for(m, role)
+	if clean_mode(m) == DEFAULT_MODE:
+		return c
+	var t := 0.0
+	while contrast_ratio(c.lerp(INK, t), PALE) < TEXT_CONTRAST and t < 1.0:
+		t += 0.05
+	return c.lerp(INK, minf(t, 1.0))

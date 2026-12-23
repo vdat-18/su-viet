@@ -118,10 +118,46 @@ static func year_spans(text: String, lang: String) -> Array:
 	if lang == "vi":
 		rx = _re("(?<![\\d.,/])(?<!Đoàn )(?<!thứ )(?:(?:\\d{1,2}(?:[-–]\\d{1,2})?/){1,2})?\\d{3,4}(?![\\d.,]\\d)(?:[–-]\\d{3,4})?(?:\\s?TCN)?|thế kỷ [IVX]+")
 	else:
-		rx = _re("(?:(?:\\d{1,2}(?:-\\d{1,2})?\\s)?(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s(?:\\d{1,2},?\\s)?|(?<=\\b[Ii]n )|(?<=\\b[Ff]rom )|(?<=\\b[Uu]ntil )|(?<=\\b[Bb]y )|(?<=\\b[Yy]ear )|(?<=\\b[Ss]ince )|(?<=\\b[Bb]efore )|(?<=\\b[Aa]fter )|(?<=\\b[Aa]round )|(?<=\\b[Tt]o )|(?<=\\b[Aa]nd )|(?<=\\()|^)(?<![\\d.,/-])(?<!Group )(?<!th )\\d{3,4}(?![\\d.,]\\d)(?:-\\d{3,4})?(?:\\sBCE)?|\\d+(?:st|nd|rd|th) century")
+		rx = _re("(?:(?:\\d{1,2}(?:-\\d{1,2})?\\s)?(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s(?:\\d{1,2},?\\s)?|(?<=\\b[Ii]n )|(?<=\\b[Ff]rom )|(?<=\\b[Uu]ntil )|(?<=\\b[Bb]y )|(?<=\\b[Yy]ear )|(?<=\\b[Ss]ince )|(?<=\\b[Bb]efore )|(?<=\\b[Aa]fter )|(?<=\\b[Aa]round )|(?<=\\b[Tt]o )|(?<=\\b[Aa]nd )|(?<=\\b[Bb]orn )|(?<=\\b[Dd]ied )|(?<=\\b[Ee]arly )|(?<=\\b[Ll]ate )|(?<=\\()|^)(?<![\\d.,/-])(?<!Group )(?<!th )\\d{3,4}(?![\\d.,]\\d)(?:-\\d{3,4})?(?:\\sBCE)?|\\d+(?:st|nd|rd|th) century")
 	var out: Array = []
 	for m in rx.search_all(text):
-		out.append([m.get_start(), m.get_end()])
+		var sp := [m.get_start(), m.get_end()]
+		if _is_century(text.substr(sp[0], sp[1] - sp[0])) and _dates_author(text, sp[0]):
+			continue
+		out.append(sp)
+	return out
+
+
+static func _is_century(s: String) -> bool:
+	return s.begins_with("thế kỷ") or s.ends_with("century")
+
+
+## True when a century phrase at `pos` dates the AUTHOR of the passage (a historian or chronicler named just
+## before it, e.g. "Sử gia Lê Văn Hưu (thế kỷ XIII) ..."), not the event: the same clause holds a trigger word.
+static func _dates_author(text: String, pos: int) -> bool:
+	if pos <= 0:
+		return false
+	var from := 0
+	for d in [".", ";", ",", "!", "?"]:
+		from = maxi(from, text.rfind(d, pos - 1) + 1)
+	var seg := text.substr(from, pos - from)
+	return _re("(?i)(sử gia|nhà sử học|historian|chronicler|wrote)").search(seg) != null
+
+
+## Spans that lie inside a double-quoted stretch of `text` (a title or a proper name such as a battle's name).
+static func _in_quotes(text: String, sp: Array) -> bool:
+	for m in _re("\"[^\"]*\"|“[^”]*”").search_all(text):
+		if sp[0] >= m.get_start() and sp[1] <= m.get_end():
+			return true
+	return false
+
+
+## Place spans outside quoted names.
+static func where_spans(text: String, phrases: Array, lang: String) -> Array:
+	var out: Array = []
+	for sp in phrase_spans(text, phrases, lang):
+		if not _in_quotes(text, sp):
+			out.append(sp)
 	return out
 
 
@@ -152,8 +188,8 @@ static func analyse(card: Dictionary, lang: String = "vi") -> Dictionary:
 	var yv := year_spans(vi, "vi")
 	out["when"] = _q(not yv.is_empty(), year_spans(tx, lang), "text")
 	# where
-	var wv := phrase_spans(vi, ph.get("where", []), "vi")
-	out["where"] = _q(not wv.is_empty(), phrase_spans(tx, ph.get("where", []), lang), "text")
+	var wv := where_spans(vi, ph.get("where", []), "vi")
+	out["where"] = _q(not wv.is_empty(), where_spans(tx, ph.get("where", []), lang), "text")
 	# why: no cause phrase exists in the data, so a passage alone never answers it; a linked causes.json item is
 	# kept in "other" (it comes from another source card, not from this passage)
 	var why := linked_item(card, "why")

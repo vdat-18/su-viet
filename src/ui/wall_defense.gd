@@ -684,3 +684,8 @@ func _show_result(won: bool, fresh: bool) -> void:
 	lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	br.add_child(lb)
 	again.grab_focus()
+
+
+## Platform pace hook: true while nothing animates, so the engine may redraw only on change (web: no busy loop).
+func platform_idle() -> bool:
+	return _paused or not is_processing()

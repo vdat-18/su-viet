@@ -19,7 +19,7 @@ func _initialize() -> void:
 	_save.path = "user://_ask_the_source_tests_save.json"
 	_save.d = _save._defaults()
 	var tests: Array[Callable] = [
-		test_counts, test_data_valid, test_when_rule, test_why_rule, test_link_event_years, test_en_year_spans, test_hints_by_era, test_who_where_rules, test_sure_rule,
+		test_counts, test_data_valid, test_when_rule, test_why_rule, test_link_event_years, test_en_year_spans, test_author_century_and_quotes, test_hints_by_era, test_who_where_rules, test_sure_rule,
 		test_every_card_analysed, test_playable_and_deck, test_grade, test_marking, test_notebook_core,
 		test_ui_keys, test_screen_flow, test_screen_english_and_bad_save,
 	]
@@ -471,4 +471,41 @@ func test_screen_english_and_bad_save() -> Array:
 	await process_frame
 	await _close(n)
 	Loc_n.lang = old_lang
+	return e
+
+
+func test_author_century_and_quotes() -> Array:
+	var e: Array = []
+	# a century that dates the AUTHOR is not the 'when' of the event
+	if bool(AS.analyse(AS.find("p:trieu_da"))["when"]["ok"]):
+		e.append("trieu_da: (thế kỷ XIII) dates the historian, not the passage")
+	var vi := "Sử gia Lê Văn Hưu (thế kỷ XIII) chép nhà Triệu."
+	if not AS.year_spans(vi, "vi").is_empty():
+		e.append("vi author century counted")
+	if not AS.year_spans("Nhà sử học viết về thế kỷ XIII", "vi").is_empty():
+		e.append("vi 'nhà sử học ... thế kỷ' counted")
+	if not AS.year_spans("The historian Le Van Huu (13th century) counted the Trieu.", "en").is_empty():
+		e.append("en author century counted")
+	if not AS.year_spans("The chronicler wrote in the 15th century about it.", "en").is_empty():
+		e.append("en 'wrote ... century' counted")
+	if AS.year_spans("Vào thế kỷ XIII, quân Mông Cổ sang.", "vi").size() != 1:
+		e.append("an event century must still count")
+	if AS.year_spans("In the 13th century the Mongols came.", "en").size() != 1:
+		e.append("en event century must still count")
+	# a place inside a quoted battle name is not 'where'
+	var b52: Dictionary = AS.analyse(AS.find("t:b52_end_1972"))
+	if bool(b52["where"]["ok"]):
+		e.append("b52_end_1972: Hà Nội only sits inside the battle's name")
+	if AS.where_spans("Trận \"Hà Nội - Điện Biên Phủ trên không\".", [{"vi": "Hà Nội", "en": "Hanoi"}], "vi").size() != 0:
+		e.append("quoted place counted")
+	if AS.where_spans("Quân vào Hà Nội.", [{"vi": "Hà Nội", "en": "Hanoi"}], "vi").size() != 1:
+		e.append("plain place must count")
+	# english births and 'early' years
+	var s1 := "He was born 1902 in a village."
+	if AS.year_spans(s1, "en").size() != 1:
+		e.append("'born 1902' not recognised")
+	var s2 := "In early 1930 the party formed."
+	var r: Array = AS.year_spans(s2, "en")
+	if r.size() != 1 or s2.substr(r[0][0], r[0][1] - r[0][0]) != "1930":
+		e.append("'in early 1930' not recognised: %s" % [r])
 	return e

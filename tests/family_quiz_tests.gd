@@ -22,6 +22,7 @@ func _initialize() -> void:
 	var tests: Array[Callable] = [
 		test_round_shape, test_deterministic, test_alternation, test_topics_spread, test_difficulty_handicap,
 		test_hint, test_points_summary, test_ui_keys, test_screen_flow, test_screen_hint_and_misses,
+		test_hint_no_leak, test_double_tap_guard,
 	]
 	for t in tests:
 		var errs: Array = await t.call()
@@ -145,6 +146,76 @@ func test_hint() -> Array:
 			e.append("hint leaks answer for " + str(qq["id"]))
 			break
 	return e
+
+
+func test_hint_no_leak() -> Array:
+	var e: Array = []
+	# case differs between the explanation and the choice
+	var q := {"choices": [{"vi": "Bờ nam", "en": "South bank"}, {"vi": "b", "en": "b"}, {"vi": "c", "en": "c"}], "answer": 0,
+		"explain": {"vi": "Quân đóng ở bờ nam sông. Hai.", "en": "Troops sat on the south bank of the river. Two."}}
+	if FQ.hint_for(q, "vi") != "Quân đóng ở ___ sông.":
+		e.append("case-insensitive blank: " + FQ.hint_for(q, "vi"))
+	if FQ.hint_for(q, "en").to_lower().contains("south bank"):
+		e.append("en leak: " + FQ.hint_for(q, "en"))
+	# a short number is replaced as a whole number only
+	var n := {"choices": [{"vi": "5", "en": "5"}, {"vi": "b", "en": "b"}, {"vi": "c", "en": "c"}], "answer": 0,
+		"explain": {"vi": "Năm 1500 có 5 người.", "en": "In 1500 there were 5 men."}}
+	if FQ.hint_for(n, "vi") != "Năm 1500 có ___ người.":
+		e.append("number blank: " + FQ.hint_for(n, "vi"))
+	# a leak that blanking cannot remove falls back to a generic hint
+	var g := {"choices": [{"vi": "Trần Hưng Đạo", "en": "x"}, {"vi": "b", "en": "b"}, {"vi": "c", "en": "c"}], "answer": 0,
+		"explain": {"vi": "Ông là TRẦN hưng đạo vương.", "en": "x"}}
+	if FQ.hint_for(g, "vi").to_lower().contains("hưng"):
+		e.append("leak left: " + FQ.hint_for(g, "vi"))
+	# every question, both languages: no hint contains the answer (whole or any word >= 4 chars), ignoring case
+	for qq in _data.quiz:
+		for lang in ["vi", "en"]:
+			var hh: String = FQ.hint_for(qq, lang).to_lower()
+			var cd: Dictionary = qq["choices"][qq["answer"]]
+			var ans := str(cd.get(lang, cd["vi"])).replace("[i]", "").replace("[/i]", "").strip_edges().to_lower()
+			if hh == "":
+				e.append("empty hint %s %s" % [qq["id"], lang])
+			if ans.length() >= 2 and not ans.is_valid_int() and hh.contains(ans):
+				e.append("hint leaks answer %s %s" % [qq["id"], lang])
+			for w in ans.split(" ", false):
+				if w.length() >= 4 and not w.is_valid_int() and hh.contains(w):
+					e.append("hint leaks word '%s' %s %s" % [w, qq["id"], lang])
+	return e
+
+
+func test_double_tap_guard() -> Array:
+	var e: Array = []
+	var n: Control = await _open({"seed": 8, "mode": "adult"})
+	n._show_question("")
+	await process_frame
+	var btns: Array = []
+	_collect_answer_buttons(n, btns)
+	if btns.size() < 3:
+		e.append("answer buttons missing")
+		await _close(n)
+		return e
+	if not (btns[0] as Button).disabled:
+		e.append("answer buttons should be locked right after the screen is built")
+	(btns[0] as Button).emit_signal("pressed")   # simulated second tap of a double tap
+	if n._answered:
+		e.append("a double tap answered the question unseen")
+	await create_timer(0.7).timeout
+	var live: Array = []
+	_collect_answer_buttons(n, live)
+	if (live[0] as Button).disabled:
+		e.append("answer buttons should unlock after the guard time")
+	(live[0] as Button).emit_signal("pressed")
+	if not n._answered:
+		e.append("a tap after the guard time must answer")
+	await _close(n)
+	return e
+
+
+func _collect_answer_buttons(n: Node, out: Array) -> void:
+	for c in n.get_children():
+		if c is Button and str((c as Button).text).substr(0, 3) in ["A. ", "B. ", "C. ", "D. "]:
+			out.append(c)
+		_collect_answer_buttons(c, out)
 
 
 func test_points_summary() -> Array:

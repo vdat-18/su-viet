@@ -19,7 +19,7 @@ func _initialize() -> void:
 	_save.d = _save._defaults()
 	var tests: Array[Callable] = [
 		test_default_unchanged, test_setting, test_contrast, test_simulation, test_min_delta,
-		test_symbols, test_marks_follow, test_strings, test_screen, test_pick_helpers, test_quiz_colours,
+		test_symbols, test_marks_follow, test_strings, test_screen, test_pick_helpers, test_quiz_colours, test_text_color,
 	]
 	for t in tests:
 		var errs: Array = await t.call()
@@ -259,5 +259,26 @@ func test_quiz_colours() -> Array:
 				e.append("quiz border colours wrong in %s" % m)
 		qp.queue_free()
 		await process_frame
+	P.set_mode("default")
+	return e
+
+
+func test_text_color() -> Array:
+	var e: Array = []
+	for m in P.MODES:
+		for r in P.ROLES:
+			var c: Color = P.text_color_for(m, r)
+			var cr: float = P.contrast_ratio(c, P.PALE)
+			if m == "default":
+				if c != P.color_for(m, r):
+					e.append("default %s text colour must be the old colour" % r)
+				# warn / ally / enemy keep their old default colours (ally / enemy are never text)
+				if (r == "ok" or r == "bad") and cr < 4.5:
+					e.append("default %s text contrast %.2f" % [r, cr])
+			elif cr < 4.5:
+				e.append("%s %s text contrast %.2f on paper" % [m, r, cr])
+	P.set_mode("deuteranopia")
+	if P.contrast_ratio(P.text_color("warn"), P.PALE) < 4.5:
+		e.append("text_color() does not follow the saved mode")
 	P.set_mode("default")
 	return e

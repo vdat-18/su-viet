@@ -650,3 +650,8 @@ func _finish() -> void:
 		_body.add_child(UI.panel(vb))
 	_body.add_child(UI.label(s("py_disclaimer"), 15, UI.INDIGO))
 	_focus.call_deferred(again)
+
+
+## Platform pace hook: true while nothing animates, so the engine may redraw only on change (web: no busy loop).
+func platform_idle() -> bool:
+	return not _active

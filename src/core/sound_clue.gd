@@ -109,8 +109,9 @@ static func item_volume(it: Dictionary, sfx_volume: float, music_volume: float) 
 
 
 ## True when this item would be silent at the given volumes.
-static func item_silent(it: Dictionary, sfx_volume: float, music_volume: float) -> bool:
-	return item_volume(it, sfx_volume, music_volume) <= 0.0
+## A muted game (Save "muted") or a still-locked web audio context is silent for every item.
+static func item_silent(it: Dictionary, sfx_volume: float, music_volume: float, muted: bool = false, web_locked: bool = false) -> bool:
+	return muted or web_locked or item_volume(it, sfx_volume, music_volume) <= 0.0
 
 
 ## Text (description) mode is the default when the pupil cannot rely on hearing: the game is muted, web audio

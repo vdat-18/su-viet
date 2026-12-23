@@ -109,6 +109,14 @@ static func after(rung: int, ok: bool) -> int:
 	return maxi(1, r - 1)
 
 
+## Years between two years. There is no year 0, so a pair straddling BCE / CE loses one year (-111 vs 40 = 150).
+static func gap_of(y1: int, y2: int) -> int:
+	var g := absi(y1 - y2)
+	if mini(y1, y2) < 0 and maxi(y1, y2) > 0:
+		g -= 1
+	return g
+
+
 static func pair_key(a: Dictionary, b: Dictionary) -> String:
 	var x := str(a["id"])
 	var y := str(b["id"])
@@ -135,7 +143,7 @@ static func next_pair(seed: int, n: int, rung: int, used: Dictionary, avoid: Arr
 	var pool_fresh: Array = []
 	for i in ev.size():
 		for j in range(i + 1, ev.size()):
-			var gap: int = absi(int(ev[i]["y"]) - int(ev[j]["y"]))
+			var gap: int = gap_of(int(ev[i]["y"]), int(ev[j]["y"]))
 			if gap == 0 or used.has(pair_key(ev[i], ev[j])):
 				continue
 			var m := miss(rung, gap)
@@ -163,7 +171,7 @@ static func next_pair(seed: int, n: int, rung: int, used: Dictionary, avoid: Arr
 	return {
 		"a": a, "b": b,
 		"first": "a" if int(a["y"]) < int(b["y"]) else "b",
-		"gap": absi(int(a["y"]) - int(b["y"])),
+		"gap": gap_of(int(a["y"]), int(b["y"])),
 		"key": pair_key(a, b),
 	}
 

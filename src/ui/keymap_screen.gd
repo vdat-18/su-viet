@@ -374,3 +374,8 @@ func _do_swap() -> void:
 	elif r == "last":
 		Fx.main.toast(Keymap.text("km_last"))
 	_back_focus()
+
+
+## Platform pace hook: true while nothing animates, so the engine may redraw only on change (web: no busy loop).
+func platform_idle() -> bool:
+	return true

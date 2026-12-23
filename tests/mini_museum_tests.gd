@@ -21,7 +21,8 @@ func _initialize() -> void:
 	_save.d = _save._defaults()
 	var tests: Array[Callable] = [
 		test_rooms_follow_episode_order, test_candidates, test_place_rules, test_stars_sanitize,
-		test_ui_keys, test_screen_flow, test_screen_view_and_cache,
+		test_ui_keys, test_screen_flow, test_new_museum_reseeds, test_room_double_tap,
+		test_screen_view_and_cache,
 	]
 	for t in tests:
 		var errs: Array = await t.call()
@@ -236,6 +237,44 @@ func test_screen_flow() -> Array:
 	var saved: Dictionary = _save.get_v("mmu_museum", {})
 	if saved.is_empty() or (saved["rooms"] as Dictionary).size() != MM.PICK or int(saved["mistakes"]) != 1:
 		e.append("finished museum must be saved with its mistakes: %s" % str(saved))
+	await _close(n)
+	return e
+
+
+func test_new_museum_reseeds() -> Array:
+	var e: Array = []
+	var n: Control = await _open({"seed": 11})
+	var s0: int = n.get("_seed")
+	n.call("start_new")
+	var a: Array = (n.get("_short") as Array).duplicate()
+	if int(n.get("_seed")) != s0 + 1:
+		e.append("start_new must bump _seed")
+	n.call("start_new")
+	if a == n.get("_short") and (n.get("_ids") as Array).size() > MM.SHORTLIST_PER_ROOM * 3:
+		e.append("a second new museum showed the same shortlist")
+	await _close(n)
+	return e
+
+
+func test_room_double_tap() -> Array:
+	var e: Array = []
+	var n: Control = await _open({"seed": 3})
+	n.call("start_new")
+	n.call("choose_theme", "heroes")
+	var short: Array = n.get("_short")
+	for i in MM.PICK:
+		n.call("toggle_pick", short[i])
+	n.call("start_place")
+	await process_frame
+	var first: String = MM.next_unplaced(n.get("_state"))
+	var wrong: int = (MM.room_of(first) + 1) % 3
+	n.call("_tap_room", first, wrong)   # an immediate tap is ignored
+	if int((n.get("_state") as Dictionary)["mistakes"]) != 0:
+		e.append("a tap right after the screen was built must be ignored")
+	await create_timer(0.7).timeout
+	n.call("_tap_room", first, wrong)
+	if int((n.get("_state") as Dictionary)["mistakes"]) != 1:
+		e.append("a tap after the guard time must count")
 	await _close(n)
 	return e
 

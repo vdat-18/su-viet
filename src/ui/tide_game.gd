@@ -654,3 +654,8 @@ func _show_result(new_best: bool) -> void:
 	var ex := UI.button(Loc.t("tide_exit"), _show_home, Vector2(0, 56))
 	ex.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.add_child(ex)
+
+
+## Platform pace hook: true while nothing animates, so the engine may redraw only on change (web: no busy loop).
+func platform_idle() -> bool:
+	return _paused or _over or _timer == null or _timer.is_stopped()

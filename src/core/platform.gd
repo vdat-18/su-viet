@@ -136,8 +136,8 @@ static func show_keys() -> bool:
 
 # ---------------------------------------------------------------- running
 ## Pure: {low: redraw only on change, fps: frame cap, awake: keep the screen on}.
-static func pace(screen: String, quiet_seconds: float, focused: bool) -> Dictionary:
-	var idle := IDLE_SCREENS.has(screen)
+static func pace(screen: String, quiet_seconds: float, focused: bool, screen_idle: bool = false) -> Dictionary:
+	var idle := IDLE_SCREENS.has(screen) or screen_idle  # screen_idle: the screen itself says nothing animates right now
 	var fps := FPS_ACTIVE
 	if not focused:
 		fps = FPS_BACKGROUND
@@ -197,7 +197,10 @@ func _tick(delta: float) -> void:
 		_screen = screen
 		_quiet = 0.0
 	_quiet += delta
-	var p := pace(_screen, _quiet, _focused)
+	var screen_idle := false
+	if cur != null and is_instance_valid(cur) and cur.has_method("platform_idle"):
+		screen_idle = bool(cur.call("platform_idle"))
+	var p := pace(_screen, _quiet, _focused, screen_idle)
 	if OS.low_processor_usage_mode != p["low"]:
 		OS.low_processor_usage_mode = p["low"]
 		if kind() == "mobile":

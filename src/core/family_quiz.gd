@@ -15,6 +15,8 @@ const POINTS_OK := 2
 const POINTS_HINT := 1
 const HINT_MAX := 150
 const BLANK := "___"
+const WORD_MIN := 4  # answer words of at least this many letters are blanked and checked on their own
+const GENERIC_HINT := {"vi": "Hãy nhớ lại bài học của tập này.", "en": "Think back to what you learned in this episode."}
 
 
 static func _next(state: int) -> int:
@@ -129,6 +131,47 @@ static func _clean(s: String) -> String:
 	return s.replace("[i]", "").replace("[/i]", "").strip_edges()
 
 
+## Words of an answer worth hiding on their own (>= WORD_MIN chars, punctuation stripped, lower case).
+static func _answer_words(ans: String) -> Array:
+	var out: Array = []
+	for w in ans.split(" ", false):
+		var t := (w as String).strip_edges().trim_prefix("(").trim_suffix(")").trim_suffix(",").trim_suffix(".").to_lower()
+		if t.length() >= WORD_MIN and not t.is_valid_int() and not out.has(t):
+			out.append(t)
+	return out
+
+
+static func _num_rx(n: String) -> RegEx:
+	var rx := RegEx.new()
+	rx.compile("(?<![0-9])" + n + "(?![0-9])")
+	return rx
+
+
+## Blank the answer case-insensitively: the whole answer, then each longer word of it. A short number is only
+## replaced as a whole number (the answer "5" must not eat the 5 of "15").
+static func _blank_answer(s: String, ans: String) -> String:
+	if ans.length() < 2 and not ans.is_valid_int():
+		return s
+	if ans.is_valid_int():
+		return _num_rx(ans).sub(s, BLANK, true)
+	s = s.replacen(ans, BLANK)
+	for w in _answer_words(ans):
+		s = s.replacen(w, BLANK)
+	return s
+
+
+static func _leaks(s: String, ans: String) -> bool:
+	var low := s.to_lower()
+	if ans.is_valid_int():
+		return _num_rx(ans).search(low) != null
+	if ans.length() >= 2 and low.contains(ans.to_lower()):
+		return true
+	for w in _answer_words(ans):
+		if low.contains(w):
+			return true
+	return false
+
+
 ## One-line hint for the adult: the first sentence of the explanation, the right answer blanked out.
 ## The adult may turn it into a nudge. Cut at HINT_MAX characters on a word boundary.
 static func hint_for(q: Dictionary, lang: String = "vi") -> String:
@@ -144,8 +187,9 @@ static func hint_for(q: Dictionary, lang: String = "vi") -> String:
 		s = s.substr(0, cut + 1)
 	var cd: Dictionary = (q.get("choices", []) as Array)[int(q.get("answer", 0))]
 	var ans := _clean(str(cd.get(lang, cd.get("vi", ""))))
-	if ans.length() >= 2:
-		s = s.replace(ans, BLANK)
+	s = _blank_answer(s, ans)
+	if _leaks(s, ans):
+		s = str(GENERIC_HINT.get(lang, GENERIC_HINT["vi"]))
 	if s.length() > HINT_MAX:
 		var t := s.substr(0, HINT_MAX)
 		var sp := t.rfind(" ")

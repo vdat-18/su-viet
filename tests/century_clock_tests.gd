@@ -18,10 +18,10 @@ func _initialize() -> void:
 	_save.path = "user://_century_clock_tests_save.json"
 	_save.d = _save._defaults()
 	var tests: Array[Callable] = [
-		test_roman, test_century_of, test_distance, test_pool, test_century_rounds, test_ago_rounds,
+		test_roman, test_century_of, test_distance, test_pool, test_century_rounds, test_ago_rounds, test_ago_never_negative,
 		test_span_rounds, test_deterministic, test_ui_keys, test_screen_century, test_screen_ago,
 		test_screen_span, test_screen_home, test_exact_and_today, test_boundary_share, test_bar_sizes,
-		test_working_text, test_span_same_century, test_result_screen, test_empty_guard,
+		test_working_text, test_span_same_century, test_result_screen, test_empty_guard, test_sane_year,
 	]
 	for t in tests:
 		var errs: Array = await t.call()
@@ -555,4 +555,29 @@ func test_empty_guard() -> Array:
 	if n._round.is_empty():
 		e.append("start must produce a round from the real data")
 	await _close(n)
+	return e
+
+
+func test_sane_year() -> Array:
+	var e: Array = []
+	var U: GDScript = load("res://src/ui/century_clock.gd")
+	if U.sane_year(1970) != 2025 or U.sane_year(2000) != 2025:
+		e.append("a clock before 2025 must clamp up to 2025")
+	if U.sane_year(2026) != 2026 or U.sane_year(2100) != 2100:
+		e.append("a sane year must pass through")
+	if U.sane_year(99999) != 2100:
+		e.append("an absurd year must clamp to 2100")
+	return e
+
+
+func test_ago_never_negative() -> Array:
+	var e: Array = []
+	for y in range(-3000, 2026):
+		if y == 0:
+			continue
+		if CC.years_ago(y) < 0 or CC.years_ago(y, 2025) < 0:
+			e.append("years_ago(%d) is negative" % y)
+			break
+	if CC.years_ago(-111, 2025) != 2135:
+		e.append("years_ago(-111) must skip year 0: %d" % CC.years_ago(-111, 2025))
 	return e

@@ -18,6 +18,8 @@ var _results: Array = []
 var _hint_used := false
 var _answered := false
 var _score := 0
+var _lock_until := 0   # ticks (ms) before which answer taps are ignored: a double tap on "Ready" must not answer
+const LOCK_SEC := 0.5
 
 
 func _ready() -> void:
@@ -137,11 +139,14 @@ func _show_question(feedback: String) -> void:
 	if _answered:
 		picked = int(_results[_results.size() - 1]["picked"])
 	var first: Button = null
+	var lock := not _answered and not _hint_used
+	var btns: Array = []
 	for slot in (turn["order"] as Array).size():
 		var ci: int = turn["order"][slot]
-		var b := _btn("%s.  %s" % ["ABCDEFGH"[slot], _txt(q["choices"][ci])], func(): answer(slot), 60)
+		var b := _btn("%s.  %s" % ["ABCDEFGH"[slot], _txt(q["choices"][ci])], func(): _tap(slot), 60)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.disabled = _answered
+		b.disabled = _answered or lock
+		btns.append(b)
 		if _answered and slot == right:
 			b.add_theme_color_override("font_disabled_color", Pal.color("ok"))
 		elif _answered and slot == picked:
@@ -149,6 +154,12 @@ func _show_question(feedback: String) -> void:
 		vb.add_child(b)
 		if first == null:
 			first = b
+	if lock:
+		_lock_until = Time.get_ticks_msec() + int(LOCK_SEC * 1000.0)
+		get_tree().create_timer(LOCK_SEC).timeout.connect(func() -> void:
+			for bt in btns:
+				if is_instance_valid(bt) and not _answered:
+					bt.disabled = false)
 	if not _answered:
 		if _hint_used:
 			vb.add_child(UI.label(Loc.t("fam_hint_head"), 19, UI.INDIGO))
@@ -175,6 +186,13 @@ func show_hint() -> void:
 		return
 	_hint_used = true
 	_show_question("")
+
+
+## A tap on an answer button; ignored while the question screen is still locked.
+func _tap(slot: int) -> void:
+	if Time.get_ticks_msec() < _lock_until:
+		return
+	answer(slot)
 
 
 func answer(slot: int) -> void:

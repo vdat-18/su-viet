@@ -195,6 +195,27 @@ func test_hud_skin(errs: Array) -> void:
 	var btn: Button = HudSkin.button(Button.new())
 	if btn.z_index != 1 or btn.get_child_count() != 1:
 		errs.append("a HUD button sits on z 1 with its face as a child")
+	if not (b.ts == 2.0) or b.region.size.x != 56.0:
+		errs.append("boxes are baked at 2x (56 px for a radius-12 plate), got %s" % str(b.region.size))
+	# a button that becomes disabled / pressed repaints its baked face
+	var hb: Button = HudSkin.button(Button.new())
+	hb.toggle_mode = true
+	hb.text = "x"
+	root.add_child(hb)
+	await _frames(3)
+	var face: Control = hb.get_child(0)
+	if face.get_meta("state", "") != "normal":
+		errs.append("button face starts normal, got %s" % str(face.get_meta("state", "")))
+	hb.disabled = true
+	await _frames(3)
+	if face.get_meta("state", "") != "disabled":
+		errs.append("a disabled button kept its old face: %s" % str(face.get_meta("state", "")))
+	hb.disabled = false
+	hb.button_pressed = true
+	await _frames(3)
+	if face.get_meta("state", "") != "pressed":
+		errs.append("a toggled button kept its old face: %s" % str(face.get_meta("state", "")))
+	hb.queue_free()
 	btn.free()
 	if not HudSkin.map_ready():
 		errs.append("the minimap pieces must fit in the atlas")

@@ -404,3 +404,8 @@ func _update_stats() -> void:
 	_stats_moves.text = Loc.t("mm_moves") % _moves
 	_stats_found.text = Loc.t("mm_found") % [_found, _pairs]
 	_stats_time.text = Loc.t("mm_time") % _clock(_time)
+
+
+## Platform pace hook: true while nothing animates, so the engine may redraw only on change (web: no busy loop).
+func platform_idle() -> bool:
+	return true

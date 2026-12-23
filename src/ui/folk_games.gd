@@ -638,3 +638,8 @@ func _key(a: String) -> void:
 		at = clampi(at + (1 if a == "right" else -1), 0, vis.size() - 1)
 		_board.cursor = vis[at]
 		_board.queue_redraw()
+
+
+## Platform pace hook: true while nothing animates, so the engine may redraw only on change (web: no busy loop).
+func platform_idle() -> bool:
+	return not busy

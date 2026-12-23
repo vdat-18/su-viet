@@ -140,7 +140,7 @@ func _render_question(feedback: String) -> void:
 		vb.add_child(UI.label(Loc.t("snd_desc_h"), 20, UI.INDIGO))
 		vb.add_child(UI.label(Loc.t(SC.key(str(it["id"]), "desc")), 22, UI.INK))
 	else:
-		if SC.item_silent(it, float(Save.get_v("sfx", 0.8)), float(Save.get_v("music", 0.55))):
+		if SC.item_silent(it, float(Save.get_v("sfx", 0.8)), float(Save.get_v("music", 0.55)), bool(Save.get_v("muted", false))):
 			vb.add_child(UI.label(Loc.t("snd_auto_note"), 19, UI.INDIGO))
 		play = _btn(Loc.t("snd_replay") if _answered else Loc.t("snd_play"), func(): play_item(it), 72)
 		vb.add_child(play)

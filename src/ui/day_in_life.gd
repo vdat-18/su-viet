@@ -76,8 +76,8 @@ func _bi(vb: VBoxContainer, vi: String, en: String, size: int, col: Color) -> vo
 
 func _conf_color(c: String) -> Color:
 	match c:
-		"true": return Palette.color("ok")
-		"disputed": return Palette.color("warn")
+		"true": return Palette.text_color("ok")
+		"disputed": return Palette.text_color("warn")
 	return UI.INDIGO
 
 

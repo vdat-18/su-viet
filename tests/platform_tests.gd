@@ -77,6 +77,8 @@ func t_pace() -> Array:
 		e.append("resting menu")
 	if P.pace("run", 0.0, false)["fps"] != 15:
 		e.append("background")
+	if P.pace("keymap_x", 1.0, true, true)["low"] != true or P.pace("run", 1.0, true, false)["low"] != false:
+		e.append("a screen that reports platform_idle() may rest; others may not")
 	return e
 
 

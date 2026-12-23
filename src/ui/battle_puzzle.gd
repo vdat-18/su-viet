@@ -683,3 +683,8 @@ func _unhandled_key_input(e: InputEvent) -> void:
 	if n >= 0 and n < _tray.size():
 		_select(str(_tray.keys()[n]))
 		get_viewport().set_input_as_handled()
+
+
+## Platform pace hook: true while nothing animates, so the engine may redraw only on change (web: no busy loop).
+func platform_idle() -> bool:
+	return true
