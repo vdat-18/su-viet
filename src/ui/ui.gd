@@ -638,6 +638,33 @@ static func tex_rect(name: String, expand: int = TextureRect.EXPAND_IGNORE_SIZE,
 	return r
 
 
+## Canvas shape. Screens are laid out on a 1280x720 base. Wide windows (16:9 up to ~21:9) get a canvas that is wider
+## than 1280 (height stays 720) so phones use the whole screen; wider than MAX_ASPECT letterboxes at that cap,
+## narrower than 16:9 (4:3, portrait) keeps the old letterboxed 1280x720. Battle is hard-coded to 1280x720
+## (camera, bounds, HUD), so it always uses the letterboxed canvas: a wider view would show extra map.
+const MAX_ASPECT := 2.4
+static var _wide_ok := true
+
+
+static func fit_canvas(win: Window, battle: bool = false) -> void:
+	if win == null:
+		return
+	_wide_ok = not battle
+	var sz := Vector2(win.size)
+	var asp := sz.x / maxf(sz.y, 1.0)
+	var mode := Window.CONTENT_SCALE_ASPECT_KEEP
+	var base := Vector2i(1280, 720)
+	if _wide_ok and asp >= 1280.0 / 720.0 - 0.001:
+		if asp > MAX_ASPECT:
+			base = Vector2i(int(720.0 * MAX_ASPECT), 720)
+		else:
+			mode = Window.CONTENT_SCALE_ASPECT_EXPAND
+	if win.content_scale_size != base:
+		win.content_scale_size = base
+	if win.content_scale_aspect != mode:
+		win.content_scale_aspect = mode
+
+
 static func full(c: Control) -> void:
 	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 

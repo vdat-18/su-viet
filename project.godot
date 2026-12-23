@@ -26,7 +26,7 @@ PlatformSetup="*res://src/core/platform.gd"
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep"
+window/stretch/aspect="expand"
 window/handheld/orientation=0
 ; web: draw at CSS pixels, not the phone's 2-3x screen pixels (4-9x less to paint)
 window/dpi/allow_hidpi.web=false

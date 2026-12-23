@@ -217,6 +217,7 @@ func _ready() -> void:
 	# a brand-new visitor (no progress, never saw it) is asked once how they want to play
 	if not forced and not (Save.d["seen"] as Array).has("first_run") and (Save.get_v("done") as Dictionary).is_empty() and int(Save.get_v("runs", 0)) == 0:
 		start = "first_run"
+	get_window().size_changed.connect(func(): UI.fit_canvas(get_window(), not UI._wide_ok))
 	add_child(Playtime.new())
 	add_child(preload("res://src/core/webguard.gd").new())  # pause on tab switch, slow-device hint
 	add_child(preload("res://src/core/voicepack.gd").new())  # web: narration arrives after start
@@ -285,6 +286,7 @@ func _swap(scene: String, args: Dictionary) -> void:
 	Engine.time_scale = Fx.base_ts
 	get_tree().paused = false
 	_pad_menu_keys(scene != "run")
+	UI.fit_canvas(get_window(), scene == "run")
 	var path: String = SCENES.get(scene, SCENES["menu"])
 	var scr: GDScript = load(path)
 	var node: Node = scr.new()

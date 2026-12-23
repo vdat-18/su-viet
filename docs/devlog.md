@@ -117,3 +117,7 @@
 ## Round 27 (source_types_lab, script_story, in_tranh_dong_ho)
 - `source_types_lab` (puzzle): sort 12 sources into artefact / written / oral / pictorial, check what each can and cannot prove, rank sources by closeness in time. `script_story` (lookup): Han, Nom, quoc ngu rooms with tile puzzles; the Nom decompositions are labelled "unverified". `in_tranh_dong_ho` (folk): layered woodblock printing with ink coverage and registration; print order is a game rule, not a historical claim.
 - Scout -> build -> independent review -> fix: review found a mis-dated Toan thu claim (removed), answer leaks, score farming on replay, an inconsistent colour-order rule, colour-only feedback, 844x390 overflow, double-tap hazards. All fixed; reviews' unverifiable items are listed in each docs/research file. AI drafts, teacher review needed.
+
+## Round 28 (wide phones)
+- Real-pixel check at 844x390 showed the 1280x720 "keep" stretch letterboxed wide phones (bars of ~76 px each side, text at 0.54x). Stretch aspect is now "expand" via `UI.fit_canvas`: 16:9..2.4:1 fills the width, wider is capped at 1728x720, narrower/portrait keeps the old letterbox, battle (`run`) always stays 1280x720 so a wide view cannot show extra map. Menu status cards fit at 844x390. Menu has initial keyboard focus.
+- Headless Godot renders no pixels, so layout checks need the web build (Playwright). Not verified: notch insets, portrait, scenes with their own fixed canvas other than run.

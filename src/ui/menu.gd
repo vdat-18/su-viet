@@ -32,7 +32,8 @@ func _ready() -> void:
 	m.add_child(root)
 	var left := VBoxContainer.new()
 	left.add_theme_constant_override("separation", 12)
-	left.custom_minimum_size = Vector2(430, 0)
+	# wide enough for the three home cards side by side (3 x 232 + gaps) when the canvas has the room; else the strip scrolls
+	left.custom_minimum_size = Vector2(716 if get_viewport_rect().size.x >= 1200.0 else 430, 0)
 	root.add_child(left)
 	var title := UI.label(Loc.t("game_title"), 84, UI.PAPER)
 	title.add_theme_color_override("font_outline_color", UI.INK)
@@ -59,6 +60,7 @@ func _ready() -> void:
 	var play := UI.primary(UI.button(Loc.t("btn_continue") if has_progress else Loc.t("btn_play"), _play, Vector2(0, 84)))
 	play.add_theme_font_size_override("font_size", UI.fs(34))
 	left.add_child(play)
+	play.grab_focus.call_deferred()  # keyboard / gamepad start on the one obvious button
 	if has_progress:
 		var nx := Data.next_episode()
 		var nl := UI.label(Loc.t("menu_next") % Loc.pick(nx.get("title", "")), 20, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
