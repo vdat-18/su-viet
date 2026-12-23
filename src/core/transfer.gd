@@ -45,6 +45,12 @@ const NEVER := ["lang", "bilingual", "music", "sfx", "voice", "shake", "assist",
 	"pt_limit", "pt_day", "pt_seconds", "hub_open", "hub_recent", "big_text", "text_scale", "high_contrast", "low_fx",
 	"auto_attack"]
 
+## Per-game keys known to hold a {id: int} dictionary (a brand-new key may arrive as a dictionary only for these;
+## any other new key must be a plain int). Found by reading how the screens use them.
+const DICT_EXTRAS := ["br_best", "bc_stars", "shape_stars", "jigsaw_best", "endless_best", "crossbow_best", "crossbow_stars",
+	"dk_best", "env_best", "kq_best", "hc_best", "tch_best", "tp_best", "tun_best", "mu_stars", "tdn_best", "dk_stars",
+	"env_stars", "eth_best", "kq_stars", "hc_stars", "tun_stars", "pot_best", "m3_stars"]
+
 static var _strings: Dictionary = {}
 static var _re_extra: RegEx = null
 ## Filled by export_code(): {"extras": n, "dropped": [keys that did not fit or were invalid]}.
@@ -238,7 +244,14 @@ static func apply(data: Dictionary) -> void:
 			Save.d.erase(k)
 	if data.get("x") is Dictionary:  # per-game results: set the ones in the code, leave the rest alone
 		for k in (data["x"] as Dictionary):
-			Save.set_v(k, data["x"][k])
+			var nv: Variant = data["x"][k]
+			if Save.d.has(k):
+				var ov: Variant = Save.d[k]
+				if (ov is Dictionary) != (nv is Dictionary) or (ov is int or ov is float) != (nv is int or nv is float):
+					continue  # never change a key's type: a screen does int(Save.get_v(...)) on it
+			elif not (nv is int or (nv is Dictionary and DICT_EXTRAS.has(k))):
+				continue  # a new key: a plain int, or a dictionary only for keys known to hold one
+			Save.set_v(k, nv)
 	Save._repair(Save.d)
 	Save.save()
 

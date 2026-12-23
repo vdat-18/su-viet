@@ -189,14 +189,14 @@ func _build() -> void:
 	var gap := Control.new()  # one-tap difficulty chip (key D), saved like the settings selector
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(gap)
-	_chip = UI.button("", func(): _cycle_difficulty(), Vector2(260, 56))
+	_chip = UI.button("", func(): _cycle_difficulty(); _after_click(), Vector2(260, 56))
 	_chip.add_theme_font_size_override("font_size", 18)
 	head.add_child(_chip)
 	_refresh_chip()
 	if run.has_method("set_coop") and not run.endless and not run.boss_only and not run.args.has("mutators") \
 			and not CoopLogic.here_touch_only():
 		# two-player battle chip (key P); hidden on phones / tablets (src/game/coop.gd, strings coop.json)
-		_coop_chip = UI.button("", func(): _toggle_coop(), Vector2(240, 56))
+		_coop_chip = UI.button("", func(): _toggle_coop(); _after_click(), Vector2(240, 56))
 		_coop_chip.add_theme_font_size_override("font_size", 18)
 		head.add_child(_coop_chip)
 		_refresh_coop_chip()
@@ -243,7 +243,7 @@ func _build() -> void:
 		row.add_theme_constant_override("separation", 14)
 		for i in CHOICES.size():
 			var c: String = CHOICES[i]
-			var b := UI.button("%d  %s" % [i + 1, _t("brief_" + c)], func(): _select(c), Vector2(372, 62))
+			var b := UI.button("%d  %s" % [i + 1, _t("brief_" + c)], func(): _select(c); _after_click(), Vector2(372, 62))
 			if c == "ambush" and not can_ambush:
 				b.disabled = true
 			row.add_child(b)
@@ -311,7 +311,21 @@ func _select(c: String) -> void:
 	Sfx.play("click")
 
 
+## A mouse / touch click leaves focus on the clicked chip; hand it back to Start so Enter / Space starts
+## the battle. Keyboard (Tab + Enter) and gamepad activations keep their focus.
+var _last_pointer := false
+
+
+func _after_click() -> void:
+	if _last_pointer and not _closed and is_instance_valid(_go):
+		_go.grab_focus.call_deferred()
+
+
 func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton or event is InputEventScreenTouch:
+		_last_pointer = true
+	elif event is InputEventKey or event is InputEventJoypadButton:
+		_last_pointer = false
 	if _closed or not (event is InputEventKey) or not event.pressed or event.echo:
 		return
 	var k: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode

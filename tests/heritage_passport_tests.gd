@@ -314,6 +314,15 @@ func test_screen_stamps_and_notes() -> Array:
 		n._toggle_visit("hue", stamp, Label.new(), Button.new())
 		if n.is_visited("hue") or bool(stamp.on):
 			e.append("toggle removes the stamp")
+	# real button: pressing it updates its own text and the saved state
+	var vb: Button = n._visit_btn
+	var before := vb.text
+	vb.pressed.emit()
+	if not n.is_visited("hue") or vb.text == before or not bool(_save.get_v("hp_visited", {}).get("hue", false)):
+		e.append("pressing the real visit button must flip text and saved state (text=%s)" % vb.text)
+	vb.pressed.emit()
+	if n.is_visited("hue") or vb.text != before:
+		e.append("pressing again must restore the button text and remove the visit")
 	await _close(n)
 	var m: Control = await _open({})
 	if m.stamp_count() != 5 or m.note_of("co_loa") == "":

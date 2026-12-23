@@ -10,6 +10,7 @@ const BATTLE_GRACE := 600.0  # longest the reminder waits for a battle to end
 const SAVE_EVERY := 30.0  # hand counted time to Save this often; it only rides along with the next real write
 
 static var _strings: Dictionary = {}
+static var _live: Array = []  # running counters (normally one), so a profile delete can drop their pending seconds
 
 var _last_ms := 0
 var _pending := 0.0     # counted seconds not yet written to Save
@@ -30,6 +31,13 @@ static func text(key: String) -> String:
 	return Loc.pick(_strings.get(key, key))
 
 
+## Forget counted-but-unwritten seconds (the pupil they belong to is being deleted).
+static func reset_pending() -> void:
+	for n in _live:
+		if is_instance_valid(n):
+			n._pending = 0.0
+
+
 ## Seconds counted today (0 on a new day).
 static func today_seconds() -> float:
 	if str(Save.get_v("pt_day", "")) != Time.get_date_string_from_system():
@@ -40,8 +48,14 @@ static func today_seconds() -> float:
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_last_ms = Time.get_ticks_msec()
+	if not _live.has(self):
+		_live.append(self)
 	if not Save.flushing.is_connected(_flush):
 		Save.flushing.connect(_flush)  # pause, focus loss, close and page hide write the time first
+
+
+func _exit_tree() -> void:
+	_live.erase(self)
 
 
 func _notification(what: int) -> void:

@@ -31,7 +31,7 @@ func _initialize() -> void:
 	var tests: Array[Callable] = [
 		test_corrupt_files, test_backup_restore, test_wrong_types, test_huge_values, test_failed_write,
 		test_atomic_write, test_transfer_old_code, test_transfer_extras, test_transfer_bad_extras,
-		test_profiles_corrupt_index, test_profiles_delete, test_playtime_rate, test_run_tests_sh,
+		test_profiles_corrupt_index, test_profiles_delete, test_empty_save_recovers, test_profiles_playtime, test_transfer_type_guard, test_playtime_rate, test_run_tests_sh,
 	]
 	for t in tests:
 		_reset_dir()
@@ -368,6 +368,87 @@ func test_profiles_delete() -> Array:
 	var p: Variant = JSON.parse_string(_read("save.json"))
 	if not (p is Dictionary):
 		errs.append("Save left on an invalid file")
+	return errs
+
+
+func test_empty_save_recovers() -> Array:
+	var errs: Array = []
+	_save.load_profile(DIR + "save.json")
+	_save.set_v("merit", 7)
+	_save.save()
+	_save.set_v("merit", 9)
+	_save.save()  # .bak = merit 7
+	_write("save.json", "")  # power loss: zero-byte file
+	_save.load_profile(DIR + "save.json")
+	if _save.recovered != "restored" or int(_save.d["merit"]) != 7:
+		errs.append("empty file not restored from .bak: %s %s" % [_save.recovered, _save.d["merit"]])
+	if _has("save.json.bad"):
+		errs.append("a .bad copy was kept for an empty file")
+	_save.set_v("merit", 8)
+	_save.save()
+	_save.set_v("merit", 10)
+	_save.save()
+	if int(JSON.parse_string(_read("save.json.bak"))["merit"]) != 8:
+		errs.append(".bak not rotated from the restored good file")
+	# empty file and no .bak: fresh defaults, .bak never created from the empty file
+	DirAccess.remove_absolute(DIR + "save.json.bak")
+	_write("save.json", "")
+	_save.load_profile(DIR + "save.json")
+	_save.set_v("merit", 1)
+	_save.save()
+	if _has("save.json.bak") and _read("save.json.bak") == "":
+		errs.append("empty file rotated into .bak")
+	return errs
+
+
+func test_profiles_playtime() -> Array:
+	var errs: Array = []
+	_write("profiles.json", JSON.stringify({"active": 1, "list": [{"slot": 1, "name": "A"}, {"slot": 2, "name": "B"}]}))
+	_write("save.json", JSON.stringify({"nickname": "A", "merit": 1}))
+	_write("save_2.json", JSON.stringify({"nickname": "B", "merit": 2}))
+	_write("playtest.csv", "x")
+	_save.load_profile(DIR + "save.json")
+	var pt: Node = Playtime.new()
+	pt._ready()
+	pt.tick(10.0)
+	Profiles.switch_to(2)
+	var a: Variant = JSON.parse_string(_read("save.json"))
+	if not (a is Dictionary) or float(a.get("pt_seconds", 0.0)) < 9.9:
+		errs.append("pending seconds not written to the first pupil: %s" % [a])
+	if float(_save.d.get("pt_seconds", 0.0)) > 0.1:
+		errs.append("pupil 2 got pupil 1's seconds")
+	pt.tick(10.0)
+	Profiles.delete_active_data()  # pupil 2 deleted: pending seconds dropped
+	_save.flushing.emit()
+	if float(_save.d.get("pt_seconds", 0.0)) > 0.1:
+		errs.append("pending seconds survived delete_active_data")
+	if not _has("playtest.csv"):
+		errs.append("delete_active_data removed a shared csv")
+	pt.tick(7.0)
+	Profiles.remove(2)  # active slot removed: seconds must not land on pupil 1
+	_save.flushing.emit()
+	if float(_save.d.get("pt_seconds", 0.0)) > 10.5 or _save.path != DIR + "save.json":
+		errs.append("removed pupil's seconds leaked: %s %s" % [_save.path, _save.d.get("pt_seconds")])
+	_save.flushing.disconnect(pt._flush)
+	pt.free()
+	return errs
+
+
+func test_transfer_type_guard() -> Array:
+	var errs: Array = []
+	_save.load_profile(DIR + "save.json")
+	_save.set_v("a_best", 5)
+	_save.set_v("b_stars", {"l": 1})
+	_save.set_v("c_best", 3)
+	Transfer.apply({"x": {"a_best": {"z": 1}, "b_stars": 4, "c_best": 9, "new_best": {"q": 1}, "n_best": 2}})
+	if not (_save.d["a_best"] is int) or int(_save.d["a_best"]) != 5:
+		errs.append("int key became %s" % [_save.d["a_best"]])
+	if not (_save.d["b_stars"] is Dictionary):
+		errs.append("dict key became %s" % [_save.d["b_stars"]])
+	if int(_save.d["c_best"]) != 9 or int(_save.d.get("n_best", -1)) != 2:
+		errs.append("valid extras not applied")
+	if _save.d.has("new_best"):
+		errs.append("new dict key accepted")
 	return errs
 
 

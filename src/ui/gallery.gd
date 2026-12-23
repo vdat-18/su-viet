@@ -33,6 +33,7 @@ var _next: Button
 var _read: Button
 var _close: Button
 var _reading := false
+var _focus_pending := true
 var _press := Vector2.ZERO
 
 
@@ -190,8 +191,24 @@ func _process(_dt: float) -> void:
 		elif n < LOAD_PER_FRAME and rect.intersects(near):
 			_build_tile(t)
 			n += 1
+	if _focus_pending:
+		_focus_first_tile()
 	if n >= LOAD_PER_FRAME:
 		_dirty = maxi(_dirty, 1)  # more to do next frame
+
+
+## Tiles are built lazily, after the keyboard-navigation setup has already put the focus on Back: move it to the
+## first picture once one exists (unless the player has focused something else meanwhile).
+func _focus_first_tile() -> void:
+	var fo := get_viewport().gui_get_focus_owner()
+	if fo != null and not (fo is Button and (fo as Button).text.begins_with("<")):
+		_focus_pending = false
+		return
+	for t in _tiles:
+		if t["built"] and t["btn"] != null and t["item"]["unlocked"] and not (t["btn"] as Button).disabled:
+			(t["btn"] as Button).grab_focus()
+			_focus_pending = false
+			return
 
 
 # ---- viewer -------------------------------------------------------------------------------------
@@ -342,8 +359,12 @@ func _close_viewer() -> void:
 	if _overlay:
 		_overlay.visible = false
 	for t in _tiles:
-		if t["item"] == _items[_shown] and t["btn"] != null:
-			(t["btn"] as Button).grab_focus()
+		if t["item"] == _items[_shown]:
+			if t["btn"] == null:  # stepped to a picture whose tile is not built yet
+				_scroll.ensure_control_visible(t["ratio"])
+				_build_tile(t)
+			if t["btn"] != null:
+				(t["btn"] as Button).grab_focus()
 
 
 func _swipe(e: InputEvent) -> void:

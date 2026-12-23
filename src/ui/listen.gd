@@ -56,6 +56,7 @@ var _sleep_b: Button
 var _auto_b: Button
 var _end_box: Control
 var _sleep_shown := -1
+var _pick_sc: ScrollContainer
 
 
 func _ready() -> void:
@@ -77,11 +78,22 @@ func _ready() -> void:
 ## Web: voice.pck arrived while this screen was open (see core/voicepack.gd).
 func voice_ready() -> void:
 	var had := ""
-	if in_player and cur >= 0 and cur < seq.size() + 0 and bi < seq.size():
+	if in_player and bi < seq.size():
 		had = str(seq[bi].get("vo", ""))
+	var old_voiced := {}
+	for e: Dictionary in entries:
+		old_voiced[e["id"]] = int(e["voiced"])
 	_build_entries()
 	if not in_player:
-		_show_picker()
+		var changed := entries.size() != old_voiced.size()
+		for e: Dictionary in entries:
+			if int(old_voiced.get(e["id"], -1)) != int(e["voiced"]):
+				changed = true
+		if changed:
+			var keep := _pick_sc.scroll_vertical if _pick_sc != null and is_instance_valid(_pick_sc) else 0
+			_show_picker()
+			if keep > 0 and _pick_sc != null:
+				_pick_sc.set_deferred("scroll_vertical", keep)
 	elif cur >= 0 and cur < entries.size():
 		# narration of the open episode arrived while it plays: pick up the recordings for the beats
 		seq = entries[cur]["beats"]
@@ -150,6 +162,7 @@ func _clear() -> void:
 	for c in get_children():
 		remove_child(c)
 		c.queue_free()
+	_pick_sc = null
 	_art = null
 	_old = null
 	_weather = null
@@ -179,6 +192,7 @@ func _show_picker() -> void:
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	content.add_child(sc)
+	_pick_sc = sc
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL

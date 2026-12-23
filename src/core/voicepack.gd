@@ -59,29 +59,55 @@ func _url(name: String) -> String:
 	return str(JavaScriptBridge.eval("new URL('%s', window.location.href).href" % name, true))
 
 
-func _start_groups() -> void:
+const MANIFEST_TRIES := 3
+
+
+## What to do after a manifest request: "ok" | "retry" | "legacy" (a clean 404 only) | "give_up".
+static func manifest_action(result: int, code: int, attempt: int, parsed_ok: bool) -> String:
+	if result == HTTPRequest.RESULT_SUCCESS and code == 200:
+		return "ok" if parsed_ok else ("retry" if attempt + 1 < MANIFEST_TRIES else "give_up")
+	if result == HTTPRequest.RESULT_SUCCESS and code == 404:
+		return "legacy" if LEGACY_FALLBACK else "give_up"
+	return "retry" if attempt + 1 < MANIFEST_TRIES else "give_up"
+
+
+func _start_groups(attempt: int = 0) -> void:
 	var http := HTTPRequest.new()
 	http.accept_gzip = false
 	http.timeout = 20.0
 	add_child(http)
 	http.request_completed.connect(func(result: int, code: int, _headers: PackedStringArray, body: PackedByteArray):
 		http.queue_free()
-		var ok := result == HTTPRequest.RESULT_SUCCESS and code == 200
-		var l := Loader.new()
-		if ok and l.load_manifest(body.get_string_from_utf8()):
-			l.fetch = _fetch_pack
-			l.mount = mount
-			l.allowed = _voice_allowed
-			l.on_ready = func(g: String): get_tree().call_group(GROUP, "voice_ready")
-			_loader = l
-			var t := Timer.new()
-			t.wait_time = POLL_S
-			t.timeout.connect(_poll)
-			add_child(t)
-			t.start()
-		elif LEGACY_FALLBACK:
-			_start_legacy())
-	http.request(_url(MANIFEST))
+		_on_manifest(result, code, body, attempt))
+	if http.request(_url(MANIFEST)) != OK:
+		http.queue_free()
+		_on_manifest(HTTPRequest.RESULT_CANT_CONNECT, 0, PackedByteArray(), attempt)
+
+
+func _on_manifest(result: int, code: int, body: PackedByteArray, attempt: int) -> void:
+	var l := Loader.new()
+	var parsed := result == HTTPRequest.RESULT_SUCCESS and code == 200 and l.load_manifest(body.get_string_from_utf8())
+	var act := manifest_action(result, code, attempt, parsed)
+	if act == "ok":
+		l.fetch = _fetch_pack
+		l.mount = mount
+		l.allowed = _voice_allowed
+		l.on_ready = func(g: String): get_tree().call_group(GROUP, "voice_ready")
+		_loader = l
+		var t := Timer.new()
+		t.wait_time = POLL_S
+		t.timeout.connect(_poll)
+		add_child(t)
+		t.start()
+	elif act == "retry":
+		_retry_manifest(attempt + 1)
+	elif act == "legacy":
+		_start_legacy()
+
+
+func _retry_manifest(attempt: int) -> void:
+	await get_tree().create_timer(2.0 * pow(2.0, attempt - 1)).timeout  # 2 s, 4 s
+	_start_groups(attempt)
 
 
 func _voice_allowed() -> bool:

@@ -12,7 +12,7 @@ func _initialize() -> void:
 	await process_frame
 	VP = load("res://src/core/voicepack.gd")
 	var tests: Array[Callable] = [test_manifest, test_codes, test_episode_codes_match_files, test_loader, test_retry, test_skip,
-			test_scene_probe, test_not_web]
+			test_scene_probe, test_not_web, test_manifest_action]
 	for t in tests:
 		var errs: Array = t.call()
 		for m in errs:
@@ -199,4 +199,21 @@ func test_not_web() -> Array:
 	node.queue_free()
 	if VP.USE_GROUPS != true or VP.LEGACY_FALLBACK != true:
 		e.append("flags changed: update the tests and the build script together")
+	return e
+
+
+func test_manifest_action() -> Array:
+	var e: Array = []
+	var ok := HTTPRequest.RESULT_SUCCESS
+	var bad := HTTPRequest.RESULT_TIMEOUT
+	if VP.manifest_action(ok, 200, 0, true) != "ok":
+		e.append("good manifest must be accepted")
+	if VP.manifest_action(ok, 404, 0, false) != "legacy":
+		e.append("a clean 404 uses the legacy fallback")
+	if VP.manifest_action(bad, 0, 0, false) != "retry" or VP.manifest_action(ok, 503, 1, false) != "retry":
+		e.append("a timeout or 5xx must be retried")
+	if VP.manifest_action(bad, 0, 2, false) != "give_up" or VP.manifest_action(ok, 500, 2, false) != "give_up":
+		e.append("after the last try give up, never fall back to the 39 MB legacy pack")
+	if VP.manifest_action(ok, 200, 0, false) != "retry":
+		e.append("an unparsable 200 is retried")
 	return e

@@ -464,6 +464,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and not event.is_echo():
 		_show_home()  # Esc / gamepad B: back to the list (the page's own Esc handler is gone in the player)
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_SPACE:
+		if get_viewport().gui_get_focus_owner() is BaseButton:
+			return  # the focused button already reacts to Space (ui_accept); toggling here would undo it
 		toggle()
 	else:
 		return

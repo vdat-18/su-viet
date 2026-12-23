@@ -82,9 +82,9 @@ func _build() -> void:
 	if DataSaver.voice_loaded():
 		vrows.append(_note("ds_voice_here"))
 	else:
-		var left := DataSaver.remaining_mb(false, skip)
+		var left := DataSaver.mb_left()
 		vrows.append(_note("ds_voice_left", left) if left > 0 else _note("ds_voice_none"))
-		vrows.append(_note("ds_size_note", DataSaver.total_mb(skip)))
+		vrows.append(_note("ds_size_note", DataSaver.CORE_MB + (0 if skip else left)))
 	if mode == "on" and wants:
 		vrows.append(_note("ds_voice_note"))
 	_add_panel(Loc.t("ds_voice_head"), vrows)

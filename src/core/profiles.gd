@@ -89,6 +89,7 @@ static func wipe_slot_files(slot: int) -> void:
 
 ## The parent's "delete everything": every pupil, the index, all saves. Save is left on a valid new slot-1 file.
 static func delete_everything() -> void:
+	_drop_playtime()
 	var da := DirAccess.open(dir)
 	if da:
 		for f in da.get_files():
@@ -102,12 +103,8 @@ static func delete_everything() -> void:
 ## empty, and Save points at it. Other pupils are untouched.
 static func delete_active_data() -> void:
 	var slot := active_slot()
-	wipe_slot_files(slot)
-	var da := DirAccess.open(dir)
-	if da:
-		for f in da.get_files():
-			if f.get_extension() == "csv":  # exports and reports
-				da.remove(f)
+	wipe_slot_files(slot)  # shared exports (*.csv) are not this pupil's: only delete_everything removes them
+	_drop_playtime()
 	Save.load_profile(path_of(slot))
 	Save.reset_all()
 
@@ -213,7 +210,7 @@ static func switch_to(slot: int) -> bool:
 		return false
 	if slot == int(idx["active"]) and Save.path == path_of(slot):
 		return true
-	Save.save()
+	Save.flush()  # also hands the pending screen-time seconds to the pupil who played them
 	idx["active"] = slot
 	_write(idx)
 	var old_lang := Loc.lang
@@ -236,7 +233,7 @@ static func remove(slot: int) -> bool:
 	if keep.size() == list.size():
 		return false
 	if slot == int(idx["active"]):
-		Save.save()
+		_drop_playtime()  # the removed pupil's pending seconds must not land on the next pupil
 		idx["active"] = int((keep[0] as Dictionary)["slot"])
 		idx["list"] = keep
 		_write(idx)
@@ -259,6 +256,12 @@ static func _apply_settings(old_lang: String) -> void:
 	Sfx.refresh_volume()
 	Keymap.apply_saved()
 	Access.apply(false)
+	PlatformSetup.apply()  # a new pupil on a phone gets touch / low_fx defaults (never overrides a saved choice)
+
+
+## Throw away the screen-time seconds counted but not yet handed to Save (the pupil's data is being deleted).
+static func _drop_playtime() -> void:
+	(load("res://src/core/playtime.gd") as GDScript).call("reset_pending")
 
 
 ## A pupil's typed name also fills the save's nickname when that is still empty (certificate etc.).

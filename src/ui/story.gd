@@ -57,9 +57,11 @@ var _count: Label
 var _typing := 0.0
 var _full_chars := 0
 var _ep_id := ""
+var _vo_missing := -1
 
 
 func _ready() -> void:
+	add_to_group("voice_listeners")
 	Sfx.music("story")
 	var kind: String = str(args.get("beats", "intro"))
 	_ep_id = str(args.get("episode", ""))
@@ -240,11 +242,30 @@ func _show(i: int) -> void:
 	_text.visible_characters = 0
 	_typing = 0.0
 	_count.text = "%d / %d" % [i + 1, _beats.size()]
-	var vo := "res://assets/audio/vo/%s_%s%d.mp3" % [_ep_id if _ep_id != "" else "guide", str(args.get("beats", "intro")), i]
+	var vo := _vo_path(i)
+	_vo_missing = -1
 	if Loc.lang == "vi":
+		if Sfx._load(vo) == null:
+			_vo_missing = i  # web: the recording may still arrive (see voice_ready)
 		Sfx.speak(vo)
 	else:
 		Sfx.stop_voice()
+
+
+func _vo_path(i: int) -> String:
+	return "res://assets/audio/vo/%s_%s%d.mp3" % [_ep_id if _ep_id != "" else "guide", str(args.get("beats", "intro")), i]
+
+
+## Web: a narration pack was mounted. Speak the current beat if its recording just became available.
+func voice_ready() -> void:
+	if _vo_missing != _i or _i < 0 or _i >= _beats.size() or Loc.lang != "vi":
+		return
+	var v: AudioStreamPlayer = Sfx._voice
+	if v != null and v.playing:
+		return
+	if Sfx._load(_vo_path(_i)) != null:
+		_vo_missing = -1
+		Sfx.speak(_vo_path(_i))
 
 
 func _process(delta: float) -> void:

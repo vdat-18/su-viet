@@ -242,8 +242,10 @@ func show_site(id: String) -> void:
 	row.add_child(rc)
 	var status := UI.label(Loc.t("hp_status_yes") if is_visited(id) else Loc.t("hp_status_no"), 20, UI.GREEN if is_visited(id) else UI.INK)
 	rc.add_child(status)
-	var vbtn: Button
-	vbtn = _btn(Loc.t("hp_unvisit_btn") if is_visited(id) else Loc.t("hp_visit_btn"), func(): _toggle_visit(id, stamp, status, vbtn), 64)
+	var vref: Array = [null]  # the lambda captures the array, so it sees the button once it exists
+	var vbtn := _btn(Loc.t("hp_unvisit_btn") if is_visited(id) else Loc.t("hp_visit_btn"), func(): _toggle_visit(id, stamp, status, vref[0]), 64)
+	vref[0] = vbtn
+	_visit_btn = vbtn
 	if not is_visited(id):
 		UI.primary(vbtn)
 	rc.add_child(vbtn)
@@ -318,6 +320,9 @@ func _fill_answer(holder: VBoxContainer, i: int, q: Dictionary) -> void:
 			var o := Loc.pick(q.get("a", {}), Loc.other())
 			if o != "" and o != Loc.pick(q.get("a", {})):
 				holder.add_child(UI.label(o, 17, Color(UI.INK, 0.65)))
+
+
+var _visit_btn: Button = null
 
 
 func _toggle_visit(id: String, stamp: StampMark, status: Label, btn: Button) -> void:

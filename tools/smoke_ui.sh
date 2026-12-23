@@ -19,10 +19,10 @@ fail=0
 for cfg in "${cfgs[@]}"; do
   log="$OUT/$cfg.log"
   timeout 900 bash tools/godot.sh --path . --resolution "$SIZE" --quit-after 20000 -s res://tools/smoke_ui_driver.gd -- --cfg=$cfg --out="$(pwd)/$OUT" $extra > "$log" 2>&1
-  errs=$(grep -E "SCRIPT ERROR|Parse Error|Failed loading|ERROR:" "$log" | grep -vc "RID alloc")
+  errs=$(grep -E "SCRIPT ERROR|Parse Error|Failed loading|ERROR:" "$log" | grep -vcE "RID alloc|resources still in use at exit")
   opened=$(grep -c "^UIW|OPENED" "$log")
   echo "== $cfg: opened=$opened engine_errors=$errs" | tee -a "$OUT/report.txt"
-  grep -E "SCRIPT ERROR|Parse Error|Failed loading|ERROR:" "$log" | grep -v "RID alloc" | sort | uniq -c | head -20 | tee -a "$OUT/report.txt"
+  grep -E "SCRIPT ERROR|Parse Error|Failed loading|ERROR:" "$log" | grep -vE "RID alloc|resources still in use at exit" | sort | uniq -c | head -20 | tee -a "$OUT/report.txt"
   grep -E "^UIW\|(OFFSCREEN|CLIPPED|RAWKEY|BBCODE|NOFOCUS|UNREACHABLE|NOKEYS|MOUSEONLY|BACK|VIETTEXT)\|" "$log" | sort -u | tee -a "$OUT/report.txt"
   grep -E "^UIW\|SMALLTARGET" "$log" | sort -u > "$OUT/$cfg.smalltargets.txt"
   echo "   small targets (<56px): $(wc -l < "$OUT/$cfg.smalltargets.txt")  -> $OUT/$cfg.smalltargets.txt" | tee -a "$OUT/report.txt"

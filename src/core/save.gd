@@ -60,16 +60,15 @@ func load_profile(p_path: String) -> void:
 	var p: Variant = null
 	if FileAccess.file_exists(path):
 		p = _read_dict(path)
-		if p == null and _file_len(path) > 0:  # exists, not empty, but not a JSON object
+		if p == null:  # unreadable, not an object, or empty (power loss): never a good copy to rotate into .bak
 			_file_ok = false
-			_keep_bad_copy()
-			recovered = "corrupt"
+			if _file_len(path) > 0:  # only a file with bytes is worth keeping
+				_keep_bad_copy()
+				recovered = "corrupt"
 			if FileAccess.file_exists(path + ".bak"):
 				p = _read_dict(path + ".bak")
 				if p != null:
 					recovered = "restored"
-		elif p == null:
-			_file_ok = false  # an empty file: nothing to keep, but do not treat it as a good copy either
 	elif FileAccess.file_exists(path + ".bak"):  # the main file vanished mid-rename: use the last good copy
 		p = _read_dict(path + ".bak")
 		if p != null:
