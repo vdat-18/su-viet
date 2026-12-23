@@ -195,13 +195,13 @@ func _ready() -> void:
 		toast(Loc.t("new_card") + ": " + Loc.pick(c.get("title", id)), UI.GOLD))
 	Save.save_failed.connect(func(): toast(Loc.t("save_failed"), UI.RED))
 	Save.save_recovered.connect(func(kind: String): toast(Loc.t("ss_recovered_" + kind), UI.RED))
-	for a in OS.get_cmdline_user_args():
+	for a in _user_args():
 		if a.begins_with("--shots="):
 			for n in a.substr(8).split(","):
 				_shots.append(int(n))
 	var start: String = "menu"
 	var forced := false
-	for a in OS.get_cmdline_user_args():
+	for a in _user_args():
 		if a.begins_with("--scene="):
 			start = a.substr(8)
 			forced = true
@@ -226,9 +226,22 @@ func _process(_delta: float) -> void:
 		get_tree().quit()
 
 
+## Command-line user args. On the web they can also come from "?args=--scene=run,--ep=ep20_x" but only when the
+## page itself is served from localhost (a developer measuring speed); a public page ignores the query.
+func _user_args() -> PackedStringArray:
+	var out := OS.get_cmdline_user_args()
+	if OS.has_feature("web"):
+		var host := str(JavaScriptBridge.eval("window.location.hostname", true))
+		if host == "localhost" or host == "127.0.0.1":
+			var q := str(JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('args') || ''", true))
+			if q != "":
+				out.append_array(q.split(","))
+	return out
+
+
 func _args_from_cmdline() -> Dictionary:
 	var out := {}
-	for a in OS.get_cmdline_user_args():
+	for a in _user_args():
 		if a.begins_with("--ep="):
 			out["episode"] = a.substr(5)
 		elif a == "--nobrief":  # dev: skip the briefing screen
