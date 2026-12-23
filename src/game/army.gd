@@ -114,7 +114,7 @@ class Ally extends Unit:
 			var w := maxf(radius * 2.0, 40.0)
 			var y := -tex_h * 0.5 - 12.0
 			draw_rect(Rect2(-w * 0.5, y, w, 6.0), Color(0, 0, 0, 0.6))
-			draw_rect(Rect2(-w * 0.5, y, w * clampf(hp / max_hp, 0.0, 1.0), 6.0), Color(0.3, 0.7, 0.3))
+			draw_rect(Rect2(-w * 0.5, y, w * clampf(hp / max_hp, 0.0, 1.0), 6.0), PaletteSet.pick("ok", Color(0.3, 0.7, 0.3)))
 
 	func _c(col: Color, a: float) -> Color:
 		var o := col.lerp(Color.WHITE, flash) if flash > 0.0 else col
@@ -1166,7 +1166,7 @@ func _draw() -> void:
 		if a.swing_t > 0.0:
 			_draw_swing(a)
 		if mode == "charge" and _charge_t > 0.0 and int(_time * 8.0) % 2 == 0:
-			draw_arc(a.position, a.radius + 18.0, 0.0, TAU, 20, Color(1.0, 0.4, 0.2, 0.5), 3.0)
+			draw_arc(a.position, a.radius + 18.0, 0.0, TAU, 20, Color(PaletteSet.pick("enemy", Color(1.0, 0.4, 0.2)), 0.5), 3.0)
 
 
 ## Attack flash: a spear thrust for spearmen, a dust burst for animals, a short push for people.

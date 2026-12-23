@@ -4,6 +4,7 @@ extends Node2D
 
 const Cosmetic := preload("res://src/game/cosmetic.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Pal := preload("res://src/core/palette.gd")
 
 var kind := "light"
 var team := 1                  # 0 = player side, 1 = enemy
@@ -115,7 +116,7 @@ func _draw() -> void:
 		draw_line(Vector2.ZERO, Vector2(0, -radius * 1.4), Color(0, 0, 0, a), 3.0)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if is_stuck():
-		draw_arc(Vector2.ZERO, radius + 6.0, 0.0, TAU, 24, Color(0.85, 0.15, 0.1, 0.9 * a), 4.0)
+		draw_arc(Vector2.ZERO, radius + 6.0, 0.0, TAU, 24, Color(Pal.pick("bad", Color(0.85, 0.15, 0.1)), 0.9 * a), 4.0)
 		for i in 3:
 			var ph := Time.get_ticks_msec() * 0.004 + i * 2.0
 			draw_circle(Vector2(sin(ph) * 14.0, -radius - 8.0 - fmod(ph * 6.0, 18.0)), 4.0, Color(1, 1, 1, 0.5 * a))
@@ -123,4 +124,4 @@ func _draw() -> void:
 		var w := maxf(radius * 2.0, 40.0)
 		var y := -tex_h * 0.5 - 12.0
 		draw_rect(Rect2(-w * 0.5, y, w, 6.0), Color(0, 0, 0, 0.6))
-		draw_rect(Rect2(-w * 0.5, y, w * clampf(hp / max_hp, 0.0, 1.0), 6.0), Color(0.85, 0.2, 0.15) if team == 1 else Color(0.3, 0.7, 0.3))
+		draw_rect(Rect2(-w * 0.5, y, w * clampf(hp / max_hp, 0.0, 1.0), 6.0), Pal.pick("bad", Color(0.85, 0.2, 0.15)) if team == 1 else Pal.pick("ok", Color(0.3, 0.7, 0.3)))

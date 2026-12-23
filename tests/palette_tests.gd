@@ -19,7 +19,7 @@ func _initialize() -> void:
 	_save.d = _save._defaults()
 	var tests: Array[Callable] = [
 		test_default_unchanged, test_setting, test_contrast, test_simulation, test_min_delta,
-		test_symbols, test_marks_follow, test_strings, test_screen,
+		test_symbols, test_marks_follow, test_strings, test_screen, test_pick_helpers, test_quiz_colours,
 	]
 	for t in tests:
 		var errs: Array = await t.call()
@@ -212,4 +212,52 @@ func test_screen() -> Array:
 	n3.queue_free()
 	await process_frame
 	loc.set_language("vi")
+	return e
+
+
+func test_pick_helpers() -> Array:
+	var e: Array = []
+	var legacy := Color(0.3, 0.7, 0.3)
+	P.set_mode("default")
+	if P.pick("ok", legacy) != legacy or P.pale("ok", Color("bfe0a8")) != Color("bfe0a8"):
+		e.append("default mode must return the legacy literal")
+	P.set_mode("deuteranopia")
+	if P.pick("ok", legacy) != P.color_for("deuteranopia", "ok") or P.pick("enemy", legacy) != Color("d55e00"):
+		e.append("deuteranopia pick is not the palette colour")
+	P.set_mode("default")
+	return e
+
+
+func test_quiz_colours() -> Array:
+	var e: Array = []
+	var Q: GDScript = load("res://src/ui/quiz_panel.gd")
+	var UIs: GDScript = load("res://src/ui/ui.gd")
+	var q: Dictionary = root.get_node("Data").quiz[0]
+	var ans := int(q.get("answer", 0))
+	var wrong := 0 if ans != 0 else 1
+	for m in ["default", "deuteranopia"]:
+		P.set_mode(m)
+		var qp: Control = Q.new()
+		qp.set("question", q)
+		root.add_child(qp)
+		await process_frame
+		qp.call("_pick", wrong)
+		var good: StyleBoxFlat = null
+		var bad: StyleBoxFlat = null
+		for pair in qp.get("_buttons"):
+			var sb := (pair[1] as Button).get_theme_stylebox("disabled") as StyleBoxFlat
+			if pair[0] == ans:
+				good = sb
+			elif pair[0] == wrong:
+				bad = sb
+		if good == null or bad == null:
+			e.append("quiz boxes missing in %s" % m)
+		else:
+			var want_ok: Color = UIs.GREEN if m == "default" else P.color("ok")
+			var want_bad: Color = UIs.RED if m == "default" else P.color("bad")
+			if good.border_color != want_ok or bad.border_color != want_bad:
+				e.append("quiz border colours wrong in %s" % m)
+		qp.queue_free()
+		await process_frame
+	P.set_mode("default")
 	return e

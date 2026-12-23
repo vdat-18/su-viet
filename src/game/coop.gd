@@ -6,6 +6,7 @@ extends Node2D
 ## p1_down(), both_down(), draw_tag(o). Everything is skipped when `run.coop` is null (single player is unchanged).
 
 const Logic := preload("res://src/core/coop_logic.gd")
+const Pal := preload("res://src/core/palette.gd")
 const Keymap := preload("res://src/core/keymap.gd")
 const TINT := Color(0.55, 0.8, 1.0)
 const RING := Color(0.35, 0.7, 1.0)
@@ -138,8 +139,8 @@ func hurt(dmg: float) -> void:
 	unit.flash = 1.0
 	Fx.shake(4.0)
 	Sfx.play("hurt")
-	run._float_text(unit.position, "-%d" % int(dmg), UI.RED)
-	run._particle(unit.position, Color(0.9, 0.2, 0.1, 0.9), 6)
+	run._float_text(unit.position, "-%d" % int(dmg), Pal.pick("bad", UI.RED))
+	run._particle(unit.position, Color(Pal.pick("bad", Color(0.9, 0.2, 0.1)), 0.9), 6)
 	if unit.hp <= 0.0:
 		unit.hp = 0.0
 		unit.vel = Vector2.ZERO
@@ -197,8 +198,8 @@ func _revive(delta: float) -> void:
 func _revived_fx(at: Vector2) -> void:
 	if run.bot:
 		print("BOT coop revive t=%.0f" % run.time_total)
-	run._float_text(at, Loc.t("cp_revived"), UI.GREEN)
-	run._particle(at, Color(0.6, 1.0, 0.7, 0.9), 12)
+	run._float_text(at, Loc.t("cp_revived"), Pal.pick("ok", UI.GREEN))
+	run._particle(at, Color(Pal.pick("ok", Color(0.6, 1.0, 0.7)), 0.9), 12)
 	Sfx.play("upgrade", 0.7, 1.2)
 
 
@@ -365,6 +366,6 @@ func _tag(o: Node2D, f: Font, u: Unit, name: String, col: Color, down: bool, rev
 	o.draw_string_outline(f, at, name, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, 6, Color(0.1, 0.05, 0.02))
 	o.draw_string(f, at, name, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, col)
 	if down:
-		o.draw_arc(u.position, Logic.REVIVE_RANGE, 0.0, TAU, 40, Color(0.5, 1.0, 0.6, 0.5), 3.0)
+		o.draw_arc(u.position, Logic.REVIVE_RANGE, 0.0, TAU, 40, Color(Pal.pick("ok", Color(0.5, 1.0, 0.6)), 0.5), 3.0)
 		if rev > 0.0:
-			o.draw_arc(u.position, u.radius + 18.0, -PI * 0.5, -PI * 0.5 + TAU * clampf(rev / Logic.REVIVE_TIME, 0.0, 1.0), 32, Color(0.5, 1.0, 0.6), 7.0)
+			o.draw_arc(u.position, u.radius + 18.0, -PI * 0.5, -PI * 0.5 + TAU * clampf(rev / Logic.REVIVE_TIME, 0.0, 1.0), 32, Pal.pick("ok", Color(0.5, 1.0, 0.6)), 7.0)

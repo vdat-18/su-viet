@@ -4,6 +4,7 @@ extends Control
 ## Questions use the quiz data format. Answers are NOT recorded in SRS or the quiz log (like duel.gd);
 ## the class tally lives in memory only and is thrown away on leaving.
 
+const Pal := preload("res://src/core/palette.gd")
 const SRS := preload("res://src/core/srs.gd")  # only for is_vocab(): read-only helper
 const COUNT_CHOICES := [5, 10]
 const CS := preload("res://src/core/classquiz_score.gd")  # team scoring, in memory only
@@ -482,12 +483,12 @@ func _reveal() -> void:
 		var b: Button = pair[1]
 		b.disabled = true
 		if pair[0] == ans:
-			b.add_theme_stylebox_override("disabled", UI.box(Color("bfe0a8"), UI.GREEN, 14, 4, 16))
+			b.add_theme_stylebox_override("disabled", UI.box(Pal.pale("ok", Color("bfe0a8")), Pal.pick("ok", UI.GREEN), 14, 4, 16))
 			b.text = "✔ " + b.text
 		else:
 			b.modulate = Color(1, 1, 1, 0.55)
 	_fb.visible = true
-	_fb.text = "[b][color=#3f6b3a]" + (s("cq_answer_is") % _plain(q["choices"][ans])).replace("[", "[lb]") + "[/color][/b]\n" + Loc.both(q.get("explain", ""))
+	_fb.text = "[b][color=#" + Pal.pick("ok", Color("3f6b3a")).to_html(false) + "]" + (s("cq_answer_is") % _plain(q["choices"][ans])).replace("[", "[lb]") + "[/color][/b]\n" + Loc.both(q.get("explain", ""))
 	if _mark_row != null:
 		_mark_row.visible = true
 	if _teams():

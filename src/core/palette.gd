@@ -143,6 +143,19 @@ static func min_pair_delta(m: String) -> float:
 	return worst
 
 
+## The role colour in a colour-blind mode, or `legacy` (the literal the screen always used) in the default mode.
+## Screens whose old colour differs slightly from the table default call this so the default look never changes.
+static func pick(role: String, legacy: Color) -> Color:
+	var m := mode()
+	return legacy if m == DEFAULT_MODE else color_for(m, role)
+
+
+## Pale answer-box fill: `legacy` in the default mode, else the role colour washed towards white.
+static func pale(role: String, legacy: Color) -> Color:
+	var m := mode()
+	return legacy if m == DEFAULT_MODE else color_for(m, role).lerp(Color.WHITE, 0.78)
+
+
 ## Symbol drawn on a role colour: tick / cross are pale, the warning bar is ink.
 static func symbol_color(role: String) -> Color:
 	return INK if role == "warn" else PALE

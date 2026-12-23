@@ -10,6 +10,7 @@ const SRS := preload("res://src/core/srs.gd")
 const Journal := preload("res://src/core/journal.gd")
 const Haptics := preload("res://src/core/haptics.gd")
 const CL := preload("res://src/core/confidence_logic.gd")
+const Pal := preload("res://src/core/palette.gd")
 const VO_DIR := "res://assets/audio/vo/quiz/"
 const LETTERS := "ABCDEFGH"
 const OWN_UI := "res://src/data/ui/read_aloud.json"
@@ -311,13 +312,13 @@ func _pick(i: int) -> void:
 		var b: Button = pair[1]
 		b.disabled = true
 		if pair[0] == int(question.get("answer", 0)):
-			b.add_theme_stylebox_override("disabled", UI.box(Color("bfe0a8"), UI.GREEN, 14, 4, 16))
+			b.add_theme_stylebox_override("disabled", UI.box(Pal.pale("ok", Color("bfe0a8")), Pal.pick("ok", UI.GREEN), 14, 4, 16))
 			b.text = "✔ " + b.text  # mark by symbol too, not colour alone
 		elif pair[0] == i:
-			b.add_theme_stylebox_override("disabled", UI.box(Color("f0b4a8"), UI.RED, 14, 4, 16))
+			b.add_theme_stylebox_override("disabled", UI.box(Pal.pale("bad", Color("f0b4a8")), Pal.pick("bad", UI.RED), 14, 4, 16))
 			b.text = "✘ " + b.text
 	_fb.visible = true
-	var head := "[b][color=#3f6b3a]" + Loc.t("quiz_right") + "[/color][/b]" if ok else "[b][color=#b8321f]" + Loc.t("quiz_wrong") + "[/color][/b]"
+	var head := "[b][color=#" + Pal.pick("ok", Color("3f6b3a")).to_html(false) + "]" + Loc.t("quiz_right") + "[/color][/b]" if ok else "[b][color=#" + Pal.pick("bad", Color("b8321f")).to_html(false) + "]" + Loc.t("quiz_wrong") + "[/color][/b]"
 	_fb.text = head + "  " + Loc.both(question.get("explain", ""))
 	if _stars > 0:  # only with the confidence setting on and a rating given
 		if CL.is_surprise(ok, _stars):

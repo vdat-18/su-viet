@@ -5,6 +5,7 @@ extends Node2D
 
 const Eras := preload("res://src/game/eras.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Pal := preload("res://src/core/palette.gd")
 const Journal := preload("res://src/core/journal.gd")
 const Haptics := preload("res://src/core/haptics.gd")
 const W := 1280.0
@@ -1581,8 +1582,8 @@ func _hurt_player(dmg: float, _src: Node2D = null) -> void:
 	Fx.shake(7.0)
 	Fx.hitstop(0.05)
 	Sfx.play("hurt")
-	_float_text(player.position, "-%d" % int(dmg), UI.RED)
-	_particle(player.position, Color(0.9, 0.2, 0.1, 0.9), 6)
+	_float_text(player.position, "-%d" % int(dmg), Pal.pick("bad", UI.RED))
+	_particle(player.position, Color(Pal.pick("bad", Color(0.9, 0.2, 0.1)), 0.9), 6)
 
 
 func _perfect_dodge() -> void:
@@ -2036,7 +2037,7 @@ func draw_overlay(o: Node2D) -> void:
 	if cam:
 		view = Rect2(cam.get_screen_center_position() - Vector2(W, H) * 0.5, Vector2(W, H))
 	if hurt_flash > 0.0 and not Access.reduce_motion():
-		o.draw_rect(view.grow(20.0), Color(0.8, 0.1, 0.05, hurt_flash * 0.25))
+		o.draw_rect(view.grow(20.0), Color(Pal.pick("bad", Color(0.8, 0.1, 0.05)), hurt_flash * 0.25))
 	if WW > W or WH > H:
 		# arrows at the screen edge point to enemies you cannot see yet
 		var inner := view.grow(-34.0)
@@ -2081,7 +2082,7 @@ func _build_hud() -> void:
 	hud_hp = ProgressBar.new()
 	hud_hp.custom_minimum_size = Vector2(240, 24)
 	hud_hp.show_percentage = false
-	hud_hp.add_theme_stylebox_override("fill", UI.box(Color("d8402a"), UI.INK, 8, 2, 0))
+	hud_hp.add_theme_stylebox_override("fill", UI.box(Pal.pick("bad", Color("d8402a")), UI.INK, 8, 2, 0))
 	hud_hp.add_theme_stylebox_override("background", UI.box(Color(0, 0, 0, 0.55), UI.INK, 8, 2, 0))
 	hp_row.add_child(hud_hp)
 	hud_hp_text = UI.label("", 18, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
@@ -2157,7 +2158,7 @@ func _build_hud() -> void:
 	hud_boss.position = Vector2(W * 0.5 - 300, H - 64)
 	hud_boss.custom_minimum_size = Vector2(600, 24)
 	hud_boss.show_percentage = false
-	hud_boss.add_theme_stylebox_override("fill", UI.box(UI.RED, UI.INK, 8, 2, 0))
+	hud_boss.add_theme_stylebox_override("fill", UI.box(Pal.pick("bad", UI.RED), UI.INK, 8, 2, 0))
 	hud_boss.add_theme_stylebox_override("background", UI.box(Color(0, 0, 0, 0.55), UI.INK, 8, 2, 0))
 	hud_boss.visible = false
 	ui.add_child(hud_boss)
@@ -2474,7 +2475,7 @@ func _open_quiz() -> void:
 			quiz_right += 1
 			player.hp = minf(player.max_hp, player.hp + 25.0)
 			run_merit += 10
-			Fx.main.toast(Loc.t("quiz_bonus"), UI.GREEN)
+			Fx.main.toast(Loc.t("quiz_bonus"), Pal.pick("ok", UI.GREEN))
 		Save.record_quiz(str(ep["id"]), str(q["id"]), ok))
 	panel.connect("closed", func():
 		panel.queue_free()
