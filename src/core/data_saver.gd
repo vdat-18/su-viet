@@ -7,7 +7,7 @@ extends RefCounted
 
 const MODES := ["auto", "on", "off"]
 const VOICE_MB := 39    # voice.pck, fetched in the background on the web
-const CORE_MB := 40     # index.pck, always needed
+const CORE_MB := 35     # index.pck, always needed
 const VOICE_SAMPLE := "res://assets/audio/vo/ep01_hongbang_intro0.mp3"  # present once voice.pck is mounted
 const SLOW_TYPES := ["slow-2g", "2g", "3g"]
 

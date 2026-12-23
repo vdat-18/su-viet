@@ -59,7 +59,7 @@ func test_pure() -> Array:
 	# sizes
 	if DS.remaining_mb(false, false) != 39 or DS.remaining_mb(true, false) != 0 or DS.remaining_mb(false, true) != 0:
 		e.append("remaining_mb")
-	if DS.total_mb(true) != 40 or DS.total_mb(false) != 79:
+	if DS.total_mb(true) != 35 or DS.total_mb(false) != 74:
 		e.append("total_mb")
 	# hints always non-empty and use known keys
 	for sv in [false, true]:
