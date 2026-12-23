@@ -112,6 +112,24 @@ func _poll() -> void:
 	_loader.tick(Time.get_ticks_msec() / 1000.0)
 	for c in codes:
 		_loader.need(c)
+	if codes.is_empty() or _loader.active == "":
+		_prefetch_one()
+
+
+## When nothing else is loading, quietly fetch one pack of an episode the player has already finished, so the
+## gallery, bedtime playlists and general quiz modes (which cannot name an episode) find their narration.
+## One small pack (about 1 MB) at a time; skipped in data-saver mode or with narration off (Loader.allowed).
+func _prefetch_one() -> void:
+	if _loader.active != "" or not _loader.queue.is_empty():
+		return
+	var done: Variant = Save.get_v("done", {})
+	if not (done is Dictionary):
+		return
+	for id in (done as Dictionary):
+		var c := code_of(str(id))
+		if c != "" and _loader.state_of(c) == "idle" and _loader.groups.has(c):
+			_loader.need(c)
+			return
 
 
 ## Ask for an episode's pack now (a screen can call this when the player picks an episode). Safe anywhere.
