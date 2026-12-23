@@ -108,3 +108,8 @@
 ## Round 25 (century_clock, map_legend_reader, ask_the_source)
 - Scouted gaps against the 2018 history curriculum skills: century/BC-AD arithmetic, reading a map legend and directions, asking questions of one source.
 - century_clock (tky_, puzzle), map_legend_reader (ldo_, lookup), ask_the_source (hqs_, creative). All AI drafts needing teacher review; century convention only partly sourced.
+
+## Round 26 (independent bug hunt + automatic idle detector)
+- Bug hunt over rounds 20-25 and the battle/web perf work (find -> refute): 12 real bugs fixed. Highlights: family_quiz hint leaked the answer in 19 of 327 questions (case-sensitive blanking); Ready/answer double-tap; warn colour unreadable as text in colour-blind modes (new `Palette.text_color`); HUD plates baked at 1x looked soft at 1.5x/2x (now baked at 2x, atlas 1024x512); year gaps across BCE/CE off by one; sound_clue ignored mute; ask_the_source counted the author's century as the event's.
+- Web: static screens that were not on the hand-kept IDLE_SCREENS list burned 0.4-0.8 s/s of main-thread script time. `Platform` now scans the current screen tree (`scan`, `screen_busy`): `_process`, running tween/timer/particles/animation or TIME shaders keep it busy, otherwise it rests (low-processor mode). ALWAYS_ACTIVE: run, story, listen, certificate. Screens may also report `platform_idle()`. About 40 screens went from ~0.45 to ~0.1 s/s; real-time screens (drum, jigsaw, blitz, river) unchanged.
+- Not verified: audio, phones, 120/144 Hz, tween smoothness while playing era_runner/bedtime/brush_write/citadel_walk.
