@@ -79,3 +79,9 @@ Scripted events carry a label: `true` (documented, price effect still game-only)
 - https://openresearch-repository.anu.edu.au/items/0c20a05d-b130-4689-9d4e-206cb04f0ba1 ; https://digitalcollections.anu.edu.au/entities/publication/a53c2c28-08bf-423f-b3d6-1d4e67c6ca76/full
 - https://en.wikipedia.org/wiki/Economy_of_the_Nguy%E1%BB%85n_dynasty_until_1884
 - https://maritimeasia.ws/topic/malaysia.html (monsoon seasons)
+
+## Fact-check pass (history review)
+- REMOVED the 1349 Binh Hai navy / garrison date: several searches found no source (a 1345 raising of Van Don to a tran was seen once, unconfirmed). The related game event now says it has no verified date.
+- 1149 Van Don under Ly Anh Tong: confirmed by several sources.
+- Oc Eo - Angkor Borei canal: 68 km (Wikipedia) vs about 90-100 km elsewhere; text now gives the range.
+- Not re-verified in this pass: 1874 treaty opening Hai Phong and Quy Nhon (kept as 'one source'), monsoon months (game numbers).

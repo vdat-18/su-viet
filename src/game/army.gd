@@ -120,10 +120,18 @@ class Ally extends Unit:
 		o.a = a
 		return o
 
+	static var _circ := PackedVector2Array()   # 20-point unit circle, built once (the ellipses are drawn every frame)
+	static var _dome := PackedVector2Array()   # 11-point upper half circle of the helmet
+
 	func _ellipse(c: Vector2, rx: float, ry: float, col: Color) -> void:
+		if _circ.is_empty():
+			for i in 20:
+				_circ.append(Vector2(cos(TAU * i / 20.0), sin(TAU * i / 20.0)))
 		var pts := PackedVector2Array()
+		pts.resize(20)
 		for i in 20:
-			pts.append(c + Vector2(cos(TAU * i / 20.0) * rx, sin(TAU * i / 20.0) * ry))
+			var u := _circ[i]
+			pts[i] = Vector2(c.x + u.x * rx, c.y + u.y * ry)
 		draw_colored_polygon(pts, col)
 
 	## A rider on top of an animal: the usual ally sprite, smaller.
@@ -193,10 +201,10 @@ class Ally extends Unit:
 				DrawKit.tri(self, Vector2(-16, -18), Vector2(16, -18), Vector2(0, -32), _c(Color("e8d9a8"), a))
 				draw_polyline(PackedVector2Array([Vector2(-16, -18), Vector2(0, -32), Vector2(16, -18), Vector2(-16, -18)]), _c(Color("a08a55"), a), 1.5)
 			"helmet":
-				var dome := PackedVector2Array()
-				for i in 11:
-					dome.append(Vector2(0, -19) + Vector2.from_angle(PI + PI * i / 10.0) * 10.5)
-				draw_colored_polygon(dome, _c(Color("55663a"), a))
+				if _dome.is_empty():
+					for i in 11:
+						_dome.append(Vector2(0, -19) + Vector2.from_angle(PI + PI * i / 10.0) * 10.5)
+				draw_colored_polygon(_dome, _c(Color("55663a"), a))
 				draw_line(Vector2(-13, -19), Vector2(13, -19), _c(Color("3e4a2a"), a), 2.5)
 		# item held in front
 		match item:
@@ -905,9 +913,8 @@ func _pick_target(a: Ally, slot: Vector2):
 	var bc := 1e18
 	var share := 110.0 if a.role == SPEAR else 45.0
 	for e in run.enemies:
-		if not _valid_enemy(e) or not _in_world(e.position):
-			continue
-		if not _can_engage(a, e, slot):
+		# cheap pure geometry first, the meta/validity checks only for candidates that pass
+		if e == null or not is_instance_valid(e) or not _in_world(e.position) or not _can_engage(a, e, slot) or not _valid_enemy(e):
 			continue
 		var claims := int(_claims.get(e.get_instance_id(), 0))
 		if e == a.tgt:
@@ -1040,12 +1047,12 @@ func _contacts() -> void:
 		if not is_instance_valid(a) or a.hp <= 0.0:
 			continue
 		for e in run.enemies:
-			if not is_instance_valid(e) or e.hp <= 0.0 or bool(e.get_meta("routing", false)):
+			if not is_instance_valid(e):
 				continue
 			var dv: Vector2 = a.position - e.position
 			var m: float = a.radius + e.radius * 0.8
 			var d2 := dv.length_squared()
-			if d2 >= m * m:
+			if d2 >= m * m or e.hp <= 0.0 or bool(e.get_meta("routing", false)):
 				continue
 			var d := sqrt(d2)
 			if e.spawn_t <= 0.0 and a.hurt_cd <= 0.0:

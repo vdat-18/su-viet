@@ -514,8 +514,8 @@
     "en": "From 203 (late Eastern Han) until the Tang."
    },
    "who": {
-    "vi": "Triều đình nhà Hán, theo đề nghị của quan lại như Trương Tân và Sĩ Nhiếp.",
-    "en": "The Han court, on the advice of officials such as Truong Tan and Si Nhiep."
+    "vi": "Triều đình nhà Hán, theo đề nghị của Thứ sử Trương Tân và Thái thú Sĩ Nhiếp (theo sử Việt).",
+    "en": "The Han court, on the request of Inspector Truong Tan and Governor Si Nhiep (per Vietnamese histories)."
    },
    "label": "true",
    "quiz": true,
@@ -752,8 +752,8 @@
     "en": "A region (principality) of Champa around Quang Nam, with My Son and Tra Kieu nearby."
    },
    "when": {
-    "vi": "Các thế kỷ đầu sau Công nguyên đến khoảng thế kỷ X.",
-    "en": "From the early centuries AD to about the 10th century."
+    "vi": "Từ các thế kỷ đầu sau Công nguyên, kéo dài nhiều thế kỷ cho đến khi Champa suy yếu trước Đại Việt (khoảng thế kỷ XV).",
+    "en": "From the early centuries AD, for many centuries, until Champa declined before Dai Viet (about the 15th century)."
    },
    "who": {
     "vi": "Người Chăm.",
@@ -864,16 +864,16 @@
     "en": ""
    },
    "what": {
-    "vi": "Tên nước do vua Gia Long đặt sau khi xin nhà Thanh công nhận. Tên Việt Nam trở lại làm quốc hiệu chính thức sau năm 1945.",
-    "en": "The name set by Emperor Gia Long after asking the Qing to approve it. Viet Nam became the official name again after 1945."
+    "vi": "Quốc hiệu chính thức từ năm 1804. Vua Gia Long xin nhà Thanh công nhận tên 'Nam Việt'; nhà Thanh không đồng ý và chấp thuận tên 'Việt Nam'. Tên Việt Nam trở lại làm quốc hiệu chính thức sau năm 1945.",
+    "en": "The official name from 1804. Emperor Gia Long asked the Qing to approve 'Nam Viet'; the Qing declined and approved 'Viet Nam' instead. Viet Nam became the official name again after 1945."
    },
    "when": {
     "vi": "Năm 1804.",
     "en": "1804."
    },
    "who": {
-    "vi": "Vua Gia Long, nhà Thanh chấp thuận.",
-    "en": "Emperor Gia Long, approved by the Qing."
+    "vi": "Vua Gia Long đề nghị; nhà Thanh chọn tên Việt Nam.",
+    "en": "Emperor Gia Long asked; the Qing settled on the name Viet Nam."
    },
    "label": "true",
    "quiz": false
@@ -892,12 +892,12 @@
     "en": ""
    },
    "what": {
-    "vi": "Quốc hiệu thời nhà Nguyễn từ năm 1838. Chữ 'Việt Nam' vẫn được dùng nhiều trong dân gian và văn chương.",
-    "en": "The country's name under the Nguyen from 1838. 'Viet Nam' stayed in wide everyday and literary use."
+    "vi": "Quốc hiệu thời nhà Nguyễn từ năm 1838 (một số sách ghi 1839). Chữ 'Việt Nam' vẫn được dùng nhiều trong dân gian và văn chương.",
+    "en": "The country's name under the Nguyen from 1838 (some books say 1839). 'Viet Nam' stayed in wide everyday and literary use."
    },
    "when": {
-    "vi": "Từ năm 1838.",
-    "en": "From 1838."
+    "vi": "Từ năm 1838 (một số sách ghi 1839).",
+    "en": "From 1838 (some books say 1839)."
    },
    "who": {
     "vi": "Vua Minh Mạng.",
@@ -1167,12 +1167,12 @@
     "en": "The seat of the Nguyen lords, then Quang Trung's (Tay Son) capital, then the Nguyen dynasty capital at Hue."
    },
    "when": {
-    "vi": "Chúa Nguyễn dời về năm 1687; Quang Trung 1788; nhà Nguyễn từ 1802.",
-    "en": "The Nguyen lords moved there in 1687; Quang Trung in 1788; the Nguyen dynasty from 1802."
+    "vi": "Chúa Nguyễn đặt phủ ở Phú Xuân năm 1687, dời đi năm 1712 và trở lại năm 1738; Quang Trung 1788; nhà Nguyễn từ 1802.",
+    "en": "The Nguyen lords set their seat at Phu Xuan in 1687, left in 1712 and returned in 1738; Quang Trung in 1788; the Nguyen dynasty from 1802."
    },
    "who": {
-    "vi": "Chúa Nguyễn Phúc Thái; sau đó Quang Trung và Gia Long.",
-    "en": "Lord Nguyen Phuc Thai; then Quang Trung and Gia Long."
+    "vi": "Chúa Nguyễn Phúc Thái (theo sử liệu Việt; một số sách ghi người khác) lập phủ năm 1687; Nguyễn Phúc Khoát trở lại năm 1738; sau đó Quang Trung và Gia Long.",
+    "en": "Lord Nguyen Phuc Thai (per Vietnamese sources; some books name another lord) in 1687; Nguyen Phuc Khoat returned in 1738; then Quang Trung and Gia Long."
    },
    "label": "true",
    "quiz": true,
@@ -1324,8 +1324,8 @@
     "en": "The Cham land around Nha Trang, home of the Po Nagar towers."
    },
    "when": {
-    "vi": "Chúa Nguyễn sáp nhập năm 1653.",
-    "en": "Annexed by the Nguyen lords in 1653."
+    "vi": "Năm 1653 chúa Nguyễn đánh Champa và lấy vùng đất phía bắc sông Phan Rang, trong đó có Kauthara (các nguồn còn bàn về ranh giới chính xác).",
+    "en": "In 1653 the Nguyen lords defeated Champa and took the land north of the Phan Rang river, including Kauthara (sources still debate the exact border)."
    },
    "who": {
     "vi": "Người Chăm.",
@@ -1418,8 +1418,8 @@
     "en": "The name of the district, then province, around Saigon; later renamed Gia Dinh province."
    },
    "when": {
-    "vi": "Trấn năm 1808; tỉnh từ năm 1832.",
-    "en": "A district in 1808; a province from 1832."
+    "vi": "Trấn Phiên An năm 1808; tỉnh Phiên An từ năm 1832; sau đó đổi thành tỉnh Gia Định (phần nhiều tài liệu ghi 1836, một nguồn ghi 1833).",
+    "en": "Phien An garrison-province in 1808; Phien An province from 1832; later renamed Gia Dinh province (most sources say 1836, one says 1833)."
    },
    "who": {
     "vi": "Vua Gia Long, sau đó vua Minh Mạng.",
@@ -1700,12 +1700,12 @@
     "en": "Kien An"
    },
    "what": {
-    "vi": "Tỉnh tách từ Hải Phòng thời Pháp, về sau nhập lại vào Hải Phòng.",
-    "en": "A province split from Hai Phong under the French, later merged back into Hai Phong."
+    "vi": "Tỉnh riêng thời Pháp, tách khỏi vùng Hải Phòng; về sau nhập lại vào Hải Phòng. Nay là khu vực Kiến An của thành phố Hải Phòng.",
+    "en": "A separate province under the French, split from the Hai Phong area; later merged back into Hai Phong. Today it is the Kien An area of Hai Phong city."
    },
    "when": {
-    "vi": "Từ năm 1888.",
-    "en": "From 1888."
+    "vi": "Cuối thế kỷ XIX (các nguồn ghi 1888 hoặc 1898).",
+    "en": "Late 19th century (sources say 1888 or 1898)."
    },
    "who": {
     "vi": "Chính quyền Pháp.",
@@ -1714,8 +1714,8 @@
    "label": "true",
    "quiz": true,
    "note": {
-    "vi": "Chưa kiểm chứng năm sáp nhập lại; không ghi.",
-    "en": "The year it was merged back is unverified; not stated."
+    "vi": "Năm lập và tên gọi từng thời kỳ các nguồn không thống nhất; năm nhập lại Hải Phòng chưa kiểm chứng, không ghi.",
+    "en": "Sources disagree on the founding year and the names over time; the year it was merged back is unverified and not stated."
    }
   },
   {

@@ -113,10 +113,25 @@ static func favourites(n: int = 2) -> Array:
 ## The "today in history" event for the card: one of today's, else the nearest coming up, else {}.
 static func event_for_today() -> Dictionary:
 	var t := Today.today_date()
-	var list := Today.events_on(int(t["d"]), int(t["m"]))
+	return event_for_date(int(t["d"]), int(t["m"]), int(t["y"]))
+
+
+## Same for a given date (tests inject dates). Always {} or a full event with y/m/d/title/text.
+static func event_for_date(d: int, m: int, y: int) -> Dictionary:
+	var list := Today.events_on(d, m)
 	if list.is_empty():
-		list = Today.upcoming(int(t["d"]), int(t["m"]), int(t["y"]), 1)
-	return (list[0] as Dictionary) if not list.is_empty() else {}
+		# Today.upcoming returns day rows {days, d, m, events}, not events.
+		for row: Variant in Today.upcoming(d, m, y, 1):
+			if row is Dictionary and (row as Dictionary).get("events") is Array:
+				list = (row as Dictionary)["events"]
+				break
+	if list.is_empty() or not (list[0] is Dictionary):
+		return {}
+	var ev: Dictionary = list[0]
+	for k in ["y", "m", "d", "title", "text"]:
+		if not ev.has(k):
+			return {}
+	return ev
 
 
 ## Everything the card shows, read from the live Save. `hidden` forces the default name.
@@ -344,7 +359,7 @@ static func _style_journey(ops: Array, st: Dictionary) -> void:
 static func _style_today(ops: Array, st: Dictionary) -> void:
 	_fit_text(ops, Loc.t("sc_style_today"), W * 0.5, 290, 56, W - 220, INK, "strong")
 	var ev: Dictionary = st["event"]
-	if ev.is_empty():
+	if ev.is_empty() or not ev.has("y") or not ev.has("title") or not ev.has("text"):
 		_paragraph(ops, Loc.t("sc_today_none"), W * 0.5, 520, 44, W - 240, INK, 4)
 		return
 	var date := "%d/%d/%d" % [int(ev["d"]), int(ev["m"]), int(ev["y"])]

@@ -55,9 +55,15 @@ if [ "$1" != "--site-only" ]; then
 		echo "WARNING: index.pck is ${PCK_MB} MB. GitHub Pages rejects files over 100 MB."
 		echo "  Import art as lossy textures (compress/mode=1 in assets/art/*.import) and reimport."
 	elif [ "$PCK_MB" -ge 50 ]; then
-		echo "Note: index.pck is ${PCK_MB} MB (target is under ~50 MB for school networks and phones)."
+		echo "Note: index.pck is ${PCK_MB} MB (target is under ~45 MB, the size_report budget, for school networks and phones)."
 	fi
 fi
 
 "$PY" tools/make_site.py
+
+# Size report (size + gzip per file) and budgets; fails when over (wasm gzip 12 MiB, index.pck 45 MiB, shell 20 KiB).
+if [ -f build/site/play/index.pck ]; then
+	PYTHONIOENCODING=utf-8 "$PY" tools/size_report.py build/site/play --json build/size_report.json || {
+		echo "ERROR: web build is over a size budget (see tools/size_report.py)."; exit 1; }
+fi
 echo "Done. Test locally with:  $PY -m http.server 8000 --directory build/site   then open http://localhost:8000/"

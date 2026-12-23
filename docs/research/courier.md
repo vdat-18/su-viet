@@ -46,3 +46,7 @@ Being seen is shown only as "bị phát hiện, thử lại" (spotted, try again
 1. 1288 relay-station wording (Lý-era stations; Trần "more stations").
 2. Identity of "đô đốc Tuyết" with Nguyễn Văn Tuyết.
 3. Whether "Mường Lầm, Sơn La" is the right provincial label for the 1950-53 account.
+
+## Fact-check pass (history review)
+- Lo Thi Panh: only one source found again (cauchuyenlichsu.vn, which places her at Muong Lam, Song Ma district, Son La, French posts at Pom Sen and Pom Hong from the early 1950s; no second independent source). The in-game text now says 'according to one local-history account'.
+- 'Do doc Tuyet': Nguyen Van Tuyet identity still not independently confirmed; the game says only 'an admiral called Tuyet'.

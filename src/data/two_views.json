@@ -59,7 +59,7 @@
      "id": "a", "kind": "chronicle", "year": 445, "event": 43,
      "source": {"vi": "Hậu Hán thư", "en": "Book of the Later Han (Hou Han shu)"},
      "author": {"vi": "Phạm Việp (Fan Ye), sử gia Trung Hoa", "en": "Fan Ye, a Chinese historian"},
-     "says": {"vi": "Quân của Mã Viện bắt được Trưng Trắc và Trưng Nhị, chém đầu và đưa đầu về kinh đô Lạc Dương.", "en": "Ma Yuan's army captured Trung Trac and Trung Nhi, beheaded them, and sent their heads to the capital Luoyang."}
+     "says": {"vi": "Quân của Mã Viện đánh tan cuộc nổi dậy, chém Trưng Trắc và Trưng Nhị, rồi gửi đầu về kinh đô Lạc Dương (theo tiểu sử Mã Viện trong cùng bộ sách).", "en": "Ma Yuan's army broke the uprising, beheaded Trung Trac and Trung Nhi, and sent their heads to the capital Luoyang (according to Ma Yuan's biography in the same book)."}
     },
     {
      "id": "b", "kind": "legend", "year": 0, "event": 43,
@@ -108,7 +108,7 @@
      "id": "b", "kind": "chronicle", "year": 445, "event": 40,
      "source": {"vi": "Hậu Hán thư", "en": "Book of the Later Han (Hou Han shu)"},
      "author": {"vi": "Phạm Việp, sử gia Trung Hoa", "en": "Fan Ye, a Chinese historian"},
-     "says": {"vi": "Ghi việc Trưng Trắc và Trưng Nhị nổi dậy năm 40 và chiếm 65 thành. Trong đoạn mà ta đọc, không có chuyện chồng bà bị quan thái thú xử tử.", "en": "Records that Trung Trac and Trung Nhi rose in AD 40 and took 65 citadels. In the passage we read, there is no story of her husband being executed by the governor."}
+     "says": {"vi": "Nói Trưng Trắc là vợ Thi Sách (người Chu Diên), rất hùng dũng. Thái thú Tô Định dùng pháp luật ràng buộc bà, bà phẫn nộ nên nổi dậy, chiếm 65 thành. Trong đoạn này không có chuyện chồng bà bị Tô Định giết.", "en": "Says Trung Trac was the wife of Thi Sach (a man of Chu Dien) and very brave. Governor To Dinh bound her with the law, she was resentful and rose up, taking 65 citadels. This passage has no story of her husband being killed by To Dinh."}
     },
     {
      "id": "c", "kind": "chronicle", "year": 1479, "event": 40,
@@ -151,7 +151,7 @@
      "id": "a", "kind": "chronicle", "year": 1084, "event": 938,
      "source": {"vi": "Tư trị thông giám", "en": "Comprehensive Mirror to Aid in Government (Zizhi tongjian)"},
      "author": {"vi": "Tư Mã Quang, sử gia nhà Tống", "en": "Sima Guang, a Song-dynasty historian"},
-     "says": {"vi": "Ghi rằng khi nghe tin thất bại, vua Nam Hán là Lưu Cung (Lưu Yểm) khóc thương và rút quân của mình về.", "en": "Records that on hearing of the defeat, the Southern Han ruler Liu Gong (Liu Yan) wept and pulled his own fleet back."}
+     "says": {"vi": "Ghi rằng khi nghe tin thất bại, vua Nam Hán là Lưu Cung (tức Lưu Nghiễm) khóc thương và rút quân của mình về.", "en": "Records that on hearing of the defeat, the Southern Han ruler Liu Gong (Liu Yan, in Vietnamese Luu Nghiem) wept and pulled his own fleet back."}
     },
     {
      "id": "b", "kind": "chronicle", "year": 1479, "event": 938,
@@ -393,10 +393,10 @@
      "says": {"vi": "Coi nhà Triệu là một triều đại chính thống nối tiếp các vua Hùng và An Dương Vương.", "en": "Counts the Zhao house as a legitimate dynasty following the Hung kings and An Duong Vuong."}
     },
     {
-     "id": "c", "kind": "modern", "year": 1950, "event": -204,
-     "source": {"vi": "Đào Duy Anh và một số sử gia hiện đại", "en": "Dao Duy Anh and some modern historians"},
-     "author": {"vi": "Sử gia Việt Nam, thế kỷ XX", "en": "Vietnamese historian, 20th century"},
-     "says": {"vi": "Cho rằng Triệu Đà là một quan nhà Tần chiếm Âu Lạc, nên nhà Triệu là chính quyền ngoại bang, mở đầu thời Bắc thuộc.", "en": "Argues that Zhao Tuo was a Qin official who took Au Lac, so the Zhao house was a foreign regime that began the era of northern rule."}
+     "id": "c", "kind": "chronicle", "year": 1775, "event": -204,
+     "source": {"vi": "Việt sử tiêu án", "en": "Viet su tieu an (Critical Review of Viet History)"},
+     "author": {"vi": "Ngô Thì Sĩ, sử gia thế kỷ XVIII", "en": "Ngo Thi Si, an 18th-century historian"},
+     "says": {"vi": "Xem lại Triệu Đà và coi ông là kẻ ngoại bang đến xâm chiếm, chứ không phải vua của nước ta. Sách giáo khoa hiện nay cũng thường nhìn nhà Triệu theo hướng này.", "en": "Re-judges Zhao Tuo as a foreign invader, not a king of our own country. Modern textbooks too usually take this view of the Zhao house."}
     }
    ],
    "earliest": "a",
@@ -418,7 +418,7 @@
     "why": {"vi": "Dữ kiện (Triệu Đà từ đâu đến, ông đặt đô ở đâu) khá rõ, còn câu hỏi 'có phải triều đại Việt' là câu hỏi đánh giá, vẫn mở.", "en": "The facts (where Zhao Tuo came from, where his capital was) are fairly clear, while 'is it a Vietnamese dynasty' is a question of judgement and remains open."}
    },
    "game": {"vi": "Trò chơi nêu cả hai cách nhìn, nhắc rằng các sách xưa và nay không thống nhất, và khuyên không vội kết luận.", "en": "The game shows both views, notes that old and new books do not agree, and advises not to rush to a verdict."},
-   "sources": ["Sử ký (Tư Mã Thiên)", "Đại Việt sử ký toàn thư (Ngô Sĩ Liên)", "Các nghiên cứu hiện đại (Đào Duy Anh)"],
+   "sources": ["Sử ký (Tư Mã Thiên)", "Đại Việt sử ký toàn thư (Ngô Sĩ Liên)", "Việt sử tiêu án (Ngô Thì Sĩ)"],
    "review": {"vi": "Cần chuyên gia xác nhận quan điểm của từng nhà sử học và năm công bố.", "en": "An expert should confirm each historian's position and publication year."}
   },
   {
@@ -436,7 +436,7 @@
      "says": {"vi": "Nhắc đến vua, hầu và tướng của người Lạc ở vùng này trước khi nhà Hán đặt quận huyện. Dùng chữ 'Lạc', không nêu số đời vua.", "en": "Mentions kings, lords and generals of the Lac people here before the Han set up commanderies. Uses the word 'Lac' and gives no count of kings."}
     },
     {
-     "id": "b", "kind": "chronicle", "year": 1350,
+     "id": "b", "kind": "chronicle", "year": 1380,
      "source": {"vi": "Việt sử lược", "en": "Abridged History of Viet (Viet su luoc)"},
      "author": {"vi": "Khuyết danh, đời Trần", "en": "Anonymous, Tran dynasty"},
      "says": {"vi": "Nói dòng họ truyền được 18 đời và đều dùng hiệu Hùng Vương.", "en": "Says the line passed through 18 generations, all using the title Hung Vuong."}
@@ -445,7 +445,7 @@
      "id": "c", "kind": "chronicle", "year": 1479,
      "source": {"vi": "Đại Việt sử ký toàn thư", "en": "Complete Annals of Dai Viet (Dai Viet su ky toan thu)"},
      "author": {"vi": "Ngô Sĩ Liên, sử quan nhà Lê", "en": "Ngo Si Lien, a court historian of the Le"},
-     "says": {"vi": "Đưa thời Hồng Bàng vào niên biểu chính thức, bắt đầu từ năm 2879 và kết thúc năm 258 trước Công nguyên. Chia cho 18 đời, mỗi vua trị vì khoảng 145 năm. Ngô Thì Sĩ (1775) từng nêu điều bất hợp lý này.", "en": "Puts the Hong Bang era into the official timeline, from 2879 to 258 BC. Divided among 18 kings, each reigned about 145 years. Ngo Thi Si (1775) pointed out this implausibility."}
+     "says": {"vi": "Đưa thời Hồng Bàng vào niên biểu chính thức, bắt đầu từ năm 2879 và kết thúc năm 258 trước Công nguyên. Hơn 2.600 năm chia cho 18 đời vua Hùng thì mỗi vua phải trị vì hàng thế kỷ, điều nhiều sử gia thấy khó tin. Ngô Thì Sĩ (Việt sử tiêu án, 1775) đã phê phán phần Hồng Bàng của Toàn thư là thiếu căn cứ.", "en": "Puts the Hong Bang era into the official timeline, from 2879 to 258 BC. Spread over 18 Hung kings, over 2,600 years means each king reigned for centuries, which many historians find hard to believe. Ngo Thi Si (Viet su tieu an, 1775) criticised the Hong Bang section of the Toan thu as poorly grounded."}
     }
    ],
    "earliest": "a",
@@ -479,26 +479,26 @@
    "event": 248,
    "accounts": [
     {
-     "id": "a", "kind": "chronicle", "year": 420, "event": 248,
+     "id": "a", "kind": "chronicle", "year": 300, "event": 248,
      "source": {"vi": "Giao Châu ký (qua Thái Bình ngự lãm)", "en": "Record of Jiaozhou (quoted in the Taiping yulan)"},
-     "author": {"vi": "Không rõ tác giả; qua sách trích dẫn đời sau", "en": "Author unknown; known through quotation in a later book"},
+     "author": {"vi": "Lưu Hân Kỳ (thời Tây Tấn); ta chỉ biết sách qua đoạn trích đời sau", "en": "Liu Xinqi (Western Jin); we know the book only through later quotation"},
      "says": {"vi": "Nhắc một người phụ nữ họ Triệu, gọi là 'Triệu Ẩu', cầm đầu nổi dậy. Tướng Lục Dận của nhà Ngô dẹp yên.", "en": "Mentions a woman of the Trieu family, called 'Trieu Au', who led an uprising. The Wu general Luc Dan put it down."}
     },
     {
-     "id": "b", "kind": "chronicle", "year": 1350, "event": 248,
-     "source": {"vi": "Việt sử lược", "en": "Abridged History of Viet (Viet su luoc)"},
-     "author": {"vi": "Khuyết danh, đời Trần", "en": "Anonymous, Tran dynasty"},
-     "says": {"vi": "Ghi năm Mậu Thìn (248), và kể rằng bà tự tận ở núi Tùng.", "en": "Gives the year Mau Thin (248) and says she took her own life on Mount Tung."}
+     "id": "b", "kind": "chronicle", "year": 1479, "event": 248,
+     "source": {"vi": "Đại Việt sử ký toàn thư", "en": "Complete Annals of Dai Viet (Dai Viet su ky toan thu)"},
+     "author": {"vi": "Ngô Sĩ Liên, sử quan nhà Lê", "en": "Ngo Si Lien, a court historian of the Le"},
+     "says": {"vi": "Chép sự kiện năm Mậu Thìn (248), gọi bà là 'Triệu Ẩu' và nói Lục Dận dẹp yên. Sách không kể cách bà mất; chỉ có lời chú rằng sau khi mất bà được thờ như thần.", "en": "Records the events of the year Mau Thin (248), calls her 'Trieu Au' and says Luc Dan put it down. It does not say how she died; only a note that after her death she was honoured as a spirit."}
     },
     {
-     "id": "c", "kind": "legend", "year": 0, "event": 248,
-     "source": {"vi": "Thần tích và truyền thuyết địa phương", "en": "Local spirit records and legends"},
-     "author": {"vi": "Nhiều người kể, không rõ tác giả", "en": "Many tellers, no known author"},
-     "says": {"vi": "Kể rằng bà nhảy xuống sông Âu ở dưới chân núi Tùng. Tên 'Triệu Thị Trinh' thường chỉ thấy trong các sách gần đây.", "en": "Tell that she threw herself into the Au river below Mount Tung. The name 'Trieu Thi Trinh' is mostly found only in recent books."}
+     "id": "c", "kind": "modern", "year": 1920, "event": 248,
+     "source": {"vi": "Việt Nam sử lược", "en": "Outline History of Vietnam (Viet Nam su luoc)"},
+     "author": {"vi": "Trần Trọng Kim, sử gia thế kỷ XX", "en": "Tran Trong Kim, a 20th-century historian"},
+     "says": {"vi": "Gọi bà là 'Triệu Thị Trinh' (một số bản in ghi 'Thị Chinh') và kể rằng bà chạy đến xã Bồ Điền rồi tự tận. Đây là sách thế kỷ XX, cách sự kiện hơn 1.600 năm.", "en": "Calls her 'Trieu Thi Trinh' (some editions print 'Thi Chinh') and says she fled to Bo Dien commune and took her own life. This is a 20th-century book, over 1,600 years after the event."}
     }
    ],
    "earliest": "a",
-   "earliest_why": {"vi": "Giao Châu ký có từ khoảng thế kỷ IV đến V, sớm hơn Việt sử lược khoảng 900 năm. Nhưng nó cũng được viết sau sự kiện nhiều thế kỷ.", "en": "The Record of Jiaozhou dates from about the 4th to 5th century, some 900 years before the Viet su luoc. But it too was written centuries after the event."},
+   "earliest_why": {"vi": "Giao Châu ký có từ khoảng thế kỷ III đến IV, sớm hơn Toàn thư hơn 1.000 năm và sớm hơn Việt Nam sử lược hơn 1.600 năm. Nhưng nó cũng được viết sau sự kiện hàng chục đến cả trăm năm.", "en": "The Record of Jiaozhou dates from about the 3rd to 4th century, over 1,000 years before the Toan thu and over 1,600 years before the Viet Nam su luoc. But it too was written decades to a century after the event."},
    "explain": {
     "right": {"vi": "Các chi tiết (tên riêng, năm, cách mất) được thêm dần qua nhiều lần kể lại, nên sách càng muộn càng nhiều chi tiết, chưa chắc có thêm tài liệu mới.", "en": "Details (a given name, a year, the manner of death) were added step by step across retellings, so later books have more details, not necessarily new documents."},
     "wrong": [
@@ -516,7 +516,7 @@
     "why": {"vi": "Tên 'Thị Trinh' xuất hiện muộn, nên không thể nói nó là tên thật được các nguồn cổ xác nhận.", "en": "The name 'Thi Trinh' appears late, so we cannot say it is confirmed by old sources."}
    },
    "game": {"vi": "Trò chơi kể Bà Triệu như một nhân vật lịch sử có thật, nhưng ghi các chi tiết riêng (tên, cách mất) là kể lại về sau.", "en": "The game tells Lady Trieu as a real historical figure, but marks the particular details (her name, manner of death) as later retellings."},
-   "sources": ["Giao Châu ký (trích trong Thái Bình ngự lãm)", "Việt sử lược", "Thần tích địa phương"],
+   "sources": ["Giao Châu ký (trích trong Thái Bình ngự lãm)", "Đại Việt sử ký toàn thư (Ngô Sĩ Liên)", "Việt Nam sử lược (Trần Trọng Kim)"],
    "review": {"vi": "Cần chuyên gia xác nhận nội dung trích dẫn Giao Châu ký và niên đại các nguồn.", "en": "An expert should confirm the quoted Record of Jiaozhou text and the source dates."}
   },
   {
@@ -583,14 +583,14 @@
      "says": {"vi": "Ghi đây là cuộc tấn công của Giao Chỉ vào các châu biên giới, với số người chết rất lớn ở Ung Châu. Quan giữ thành là Tô Giám tử tiết.", "en": "Records it as an attack by Jiaozhi on the border prefectures, with very heavy deaths at Ung Chau. The city's commander, Su Jian, died defending it."}
     },
     {
-     "id": "b", "kind": "modern", "year": 1999, "event": 1076,
-     "source": {"vi": "Công trình sử học quân sự Việt Nam hiện đại", "en": "Modern Vietnamese military-history scholarship"},
-     "author": {"vi": "Viện Lịch sử Quân sự Việt Nam và các tác giả khác", "en": "Vietnam Institute of Military History and other authors"},
+     "id": "b", "kind": "modern", "year": 0, "event": 1076,
+     "source": {"vi": "Sử học Việt Nam hiện đại", "en": "Modern Vietnamese historical writing"},
+     "author": {"vi": "Nhiều tác giả Việt Nam (không dẫn một cuốn cụ thể)", "en": "Several Vietnamese authors (no single book cited)"},
      "says": {"vi": "Mô tả đây là một đòn đánh phủ đầu, nhằm phá các kho và nơi tập kết của quân Tống đang chuẩn bị đánh Đại Việt.", "en": "Describes it as a pre-emptive strike, meant to destroy Song depots and assembly points while the Song prepared to attack Dai Viet."}
     }
    ],
    "earliest": "a",
-   "earliest_why": {"vi": "Tống sử hoàn thành khoảng năm 1345, khoảng 270 năm sau sự kiện. Công trình hiện đại cách hơn 900 năm.", "en": "The Song shi was completed about 1345, roughly 270 years after the event. The modern work is over 900 years later."},
+   "earliest_why": {"vi": "Tống sử hoàn thành khoảng năm 1345, khoảng 270 năm sau sự kiện. Các sách hiện đại cách hơn 900 năm.", "en": "The Song shi was completed about 1345, roughly 270 years after the event. The modern books are over 900 years later."},
    "explain": {
     "right": {"vi": "Mỗi bên nhìn từ góc độ an ninh của mình: bên bị đánh gọi là tấn công, còn bên đánh nói đây là phòng vệ chủ động. Nhãn 'phủ đầu' hay 'xâm lược' cũng là cách giải thích mục đích.", "en": "Each side looks from its own security view: the side that was hit calls it an attack, while the side that struck calls it active defence. 'Pre-emptive' or 'invasion' is also a way of explaining intent."},
     "wrong": [

@@ -17,6 +17,8 @@ const LABELS: Array[String] = ["true", "disputed"]
 
 static var _cache: Dictionary = {}
 static var _adj: Dictionary = {}
+static var _by_id: Dictionary = {}
+static var _layouts: Dictionary = {}  # layout() results by input, so reopening the screen costs nothing
 
 
 static func data() -> Dictionary:
@@ -42,10 +44,12 @@ static func eras() -> Array:
 
 
 static func person(id: String) -> Dictionary:
-	for p in people():
-		if str(p["id"]) == id:
-			return p
-	return {}
+	var ps: Array = people()
+	if _by_id.size() != ps.size():  # built once (and rebuilt if the data was reloaded)
+		_by_id.clear()
+		for p in ps:
+			_by_id[str(p["id"])] = p
+	return _by_id.get(id, {})
 
 
 static func ids_of_era(era: String) -> Array:
@@ -143,6 +147,17 @@ static func validate() -> Array:
 ## leave `ids` are ignored). Start: a circle in the order given, so the same input gives the same output.
 ## Result: {id: Vector2} with every coordinate in 0.04..0.96.
 static func layout(ids: Array, edges: Array, iterations: int = 150) -> Dictionary:
+	var key := "%d|%d|%d" % [ids.hash(), edges.hash(), iterations]  # the layout is a pure function of these
+	if _layouts.has(key):
+		return (_layouts[key] as Dictionary).duplicate()
+	var res := _layout(ids, edges, iterations)
+	if _layouts.size() >= 24:
+		_layouts.clear()  # a handful of era filters in practice; never grows without limit
+	_layouts[key] = res.duplicate()
+	return res
+
+
+static func _layout(ids: Array, edges: Array, iterations: int) -> Dictionary:
 	var n := ids.size()
 	var out: Dictionary = {}
 	if n == 0:
@@ -151,42 +166,51 @@ static func layout(ids: Array, edges: Array, iterations: int = 150) -> Dictionar
 		out[ids[0]] = Vector2(0.5, 0.5)
 		return out
 	var index := {}
-	var pos: Array = []
+	var pos := PackedVector2Array()  # packed + typed locals: same arithmetic as before, about 2x faster
 	for i in n:
 		index[ids[i]] = i
 		var ang := TAU * float(i) / float(n)
 		pos.append(Vector2(0.5, 0.5) + Vector2(cos(ang), sin(ang)) * 0.35)
-	var es: Array = []
+	var es_a := PackedInt32Array()
+	var es_b := PackedInt32Array()
 	for e in edges:
 		if index.has(e[0]) and index.has(e[1]):
-			es.append([int(index[e[0]]), int(index[e[1]])])
+			es_a.append(int(index[e[0]]))
+			es_b.append(int(index[e[1]]))
 	var k := 0.8 / sqrt(float(n))
+	var kk := k * k
 	var temp := 0.12
+	var disp := PackedVector2Array()
+	disp.resize(n)
 	for it in iterations:
-		var disp: Array = []
-		disp.resize(n)
 		disp.fill(Vector2.ZERO)
 		for i in n:
+			var pi: Vector2 = pos[i]
+			var acc := disp[i]
 			for j in range(i + 1, n):
-				var d: Vector2 = pos[i] - pos[j]
+				var d: Vector2 = pi - pos[j]
 				var dist := maxf(d.length(), 0.001)
-				var f := k * k / dist
+				var f := kk / dist
 				var v := d / dist * f
-				disp[i] += v
+				acc += v
 				disp[j] -= v
-		for e in es:
-			var d2: Vector2 = pos[e[0]] - pos[e[1]]
+			disp[i] = acc
+		for m in es_a.size():
+			var ea := es_a[m]
+			var eb := es_b[m]
+			var d2: Vector2 = pos[ea] - pos[eb]
 			var dist2 := maxf(d2.length(), 0.001)
 			var f2 := dist2 * dist2 / k
 			var v2 := d2 / dist2 * f2
-			disp[e[0]] -= v2
-			disp[e[1]] -= v2 * -1.0
+			disp[ea] -= v2
+			disp[eb] -= v2 * -1.0
 		for i in n:
 			var c: Vector2 = Vector2(0.5, 0.5) - pos[i]
 			disp[i] += c * 0.15  # gentle pull to the middle keeps lone nodes on screen
-			var dl: float = (disp[i] as Vector2).length()
+			var dv: Vector2 = disp[i]
+			var dl: float = dv.length()
 			if dl > 0.0:
-				pos[i] += (disp[i] as Vector2) / dl * minf(dl, temp)
+				pos[i] += dv / dl * minf(dl, temp)
 		temp = maxf(0.002, temp * 0.96)
 	var lo := Vector2(INF, INF)
 	var hi := Vector2(-INF, -INF)

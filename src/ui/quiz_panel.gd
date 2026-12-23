@@ -9,6 +9,7 @@ signal closed
 const SRS := preload("res://src/core/srs.gd")
 const Journal := preload("res://src/core/journal.gd")
 const Haptics := preload("res://src/core/haptics.gd")
+const CL := preload("res://src/core/confidence_logic.gd")
 const VO_DIR := "res://assets/audio/vo/quiz/"
 const LETTERS := "ABCDEFGH"
 const OWN_UI := "res://src/data/ui/read_aloud.json"
@@ -22,6 +23,8 @@ var _order: Array = []
 var _fb: RichTextLabel
 var _next: Button
 var _speaker: Button
+var _conf_box: Control  # the optional "how sure are you?" pre-step (setting cfw_on); null when off / done
+var _stars := 0  # 1-3 chosen in the pre-step, 0 = not rated
 
 static var _own_ui: Dictionary = {}
 
@@ -158,6 +161,8 @@ func _ready() -> void:
 		_hint = UI.button(Loc.t("q_hint"), _use_hint, Vector2(160, 46))
 		_hint.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		vb.add_child(_hint)
+	if CL.enabled() and _buttons.size() > 0:
+		_build_confidence(vb, qrow)
 	_fb = UI.rich("", 21)
 	_fb.visible = false
 	vb.add_child(_fb)
@@ -176,6 +181,58 @@ func _ready() -> void:
 var _hint: Button
 
 
+## Opt-in pre-step: three star buttons, answers stay hidden until one is tapped or the step is skipped.
+func _build_confidence(vb: VBoxContainer, qrow: Control) -> void:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 8)
+	box.add_child(UI.label(text_cfw("cfw_ask"), 24, UI.INK))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	box.add_child(row)
+	var first: Button = null
+	for n in range(1, CL.MAX_STARS + 1):
+		var b := UI.button(text_cfw("cfw_star%d" % n), func(): _rate(n), Vector2(0, 56))
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		row.add_child(b)
+		if first == null:
+			first = b
+	var row2 := HBoxContainer.new()
+	row2.add_theme_constant_override("separation", 10)
+	box.add_child(row2)
+	row2.add_child(UI.button(text_cfw("cfw_skip"), func(): _rate(0), Vector2(160, 56)))
+	row2.add_child(UI.button(text_cfw("cfw_off"), func():
+		CL.set_enabled(false)
+		_rate(0), Vector2(200, 56)))
+	vb.add_child(box)
+	vb.move_child(box, qrow.get_index() + 1)
+	_conf_box = box
+	for p in _buttons:
+		(p[1] as Button).visible = false
+	if _hint:
+		_hint.visible = false
+	first.grab_focus.call_deferred()
+
+
+static func text_cfw(key: String) -> String:
+	return Loc.t(key)
+
+
+## End of the pre-step (0 = skipped): show the answers.
+func _rate(n: int) -> void:
+	if _conf_box == null:
+		return
+	_stars = n
+	_conf_box.queue_free()
+	_conf_box = null
+	for p in _buttons:
+		(p[1] as Button).visible = true
+	if _hint:
+		_hint.visible = true
+	if not _buttons.is_empty():
+		((_buttons[0] as Array)[1] as Button).grab_focus()
+
+
 func _use_hint() -> void:
 	if _done:
 		return
@@ -191,6 +248,14 @@ func _use_hint() -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
 	if k == null or not k.pressed or k.echo:
+		return
+	if _conf_box != null and not _done:  # pre-step: 1-3 stars, S skips
+		if k.keycode >= KEY_1 and k.keycode <= KEY_3:
+			get_viewport().set_input_as_handled()
+			_rate(k.keycode - KEY_1 + 1)
+		elif k.keycode == KEY_S:
+			get_viewport().set_input_as_handled()
+			_rate(0)
 		return
 	if _done:
 		if _next and _next.visible and (k.keycode == KEY_ENTER or k.keycode == KEY_KP_ENTER or k.keycode == KEY_SPACE):
@@ -233,6 +298,9 @@ func _pick(i: int) -> void:
 	if _done:
 		return
 	_done = true
+	if _conf_box != null:  # answered without the pre-step (bot, tests): not rated
+		_conf_box.queue_free()
+		_conf_box = null
 	if _hint:
 		_hint.visible = false
 	if _speaker:
@@ -251,10 +319,16 @@ func _pick(i: int) -> void:
 	_fb.visible = true
 	var head := "[b][color=#3f6b3a]" + Loc.t("quiz_right") + "[/color][/b]" if ok else "[b][color=#b8321f]" + Loc.t("quiz_wrong") + "[/color][/b]"
 	_fb.text = head + "  " + Loc.both(question.get("explain", ""))
+	if _stars > 0:  # only with the confidence setting on and a rating given
+		if CL.is_surprise(ok, _stars):
+			_fb.text = head + "  [b]" + Loc.t("cfw_surprise") + "[/b] " + Loc.both(question.get("explain", "")) + "\n" + Loc.t("cfw_review_later")
+		elif CL.bonus(ok, _stars) > 0:
+			_fb.text += "\n[color=#3f6b3a]" + Loc.t("cfw_bonus") + "[/color]"
+		CL.record(ok, _stars)
 	_next.visible = true
 	Sfx.play("good" if ok else "bad")
 	# every quiz (battle, review, daily) passes here, so the schedule needs no other hook
-	SRS.record(str(question.get("id", "")), ok)
+	SRS.record(str(question.get("id", "")), ok, -1, _stars)
 	Journal.touch("quiz")
 	if ok:
 		Haptics.good()

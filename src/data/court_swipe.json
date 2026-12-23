@@ -1,0 +1,5992 @@
+{
+"meters": [
+{
+"vi": "Dân",
+"en": "People"
+},
+{
+"vi": "Quân",
+"en": "Army"
+},
+{
+"vi": "Kho",
+"en": "Treasury"
+},
+{
+"vi": "Uy",
+"en": "Authority"
+}
+],
+"settings": [
+{
+"id": "dinh_le",
+"name": {
+"vi": "Ngô - Đinh - Tiền Lê",
+"en": "Ngo - Dinh - Early Le"
+},
+"period": "939-1009",
+"intro": {
+"vi": "Bạn là cố vấn của vua ở Cổ Loa, rồi Hoa Lư: nước mới dựng, giặc ngoài còn rình.",
+"en": "You advise the king at Co Loa and then Hoa Lu: the state is new and enemies lurk outside."
+},
+"end_real": {
+"vi": "Năm 1009 Lê Long Đĩnh mất, triều thần tôn Lý Công Uẩn lên ngôi: nhà Tiền Lê chấm dứt, nhà Lý bắt đầu.",
+"en": "In 1009 Le Long Dinh died and the court enthroned Ly Cong Uan: the Early Le ended and the Ly began."
+},
+"facts": [
+{
+"vi": "Năm 938 Ngô Quyền thắng quân Nam Hán ở Bạch Đằng, năm 939 xưng vương và đóng đô Cổ Loa.",
+"en": "In 938 Ngo Quyen beat the Southern Han at Bach Dang; in 939 he took the title king at Co Loa."
+},
+{
+"vi": "Năm 968 Đinh Bộ Lĩnh dẹp loạn 12 sứ quân, lập nước Đại Cồ Việt và đóng đô ở Hoa Lư.",
+"en": "In 968 Dinh Bo Linh ended the Twelve Warlords war, founded Dai Co Viet and made Hoa Lu the capital."
+},
+{
+"vi": "Năm 970 đặt niên hiệu Thái Bình và đúc tiền đồng Thái Bình.",
+"en": "In 970 the Thai Binh reign era began and Thai Binh copper coins were minted."
+},
+{
+"vi": "Năm 981 quân Đại Cồ Việt đánh bại quân Tống ở Bạch Đằng và Chi Lăng.",
+"en": "In 981 Dai Co Viet forces defeated the Song army at Bach Dang and Chi Lang."
+},
+{
+"vi": "Năm 987 vua Lê Đại Hành làm lễ tịch điền, nghi lễ cày ruộng đầu tiên được sử ghi.",
+"en": "In 987 Le Dai Hanh held the first recorded royal ploughing ceremony."
+}
+]
+},
+{
+"id": "ly",
+"name": {
+"vi": "Nhà Lý",
+"en": "The Ly dynasty"
+},
+"period": "1009-1225",
+"intro": {
+"vi": "Bạn phò vua ở kinh thành Thăng Long: xây chùa, mở khoa thi, giữ biên cương.",
+"en": "You serve the king in Thang Long: temples, exams and border defence."
+},
+"end_real": {
+"vi": "Năm 1225 Lý Chiêu Hoàng nhường ngôi cho chồng là Trần Cảnh, do Trần Thủ Độ sắp đặt: nhà Lý chấm dứt.",
+"en": "In 1225 Ly Chieu Hoang yielded the throne to her husband Tran Canh, arranged by Tran Thu Do: the Ly ended."
+},
+"facts": [
+{
+"vi": "Năm 1010 Lý Thái Tổ dời đô từ Hoa Lư ra Đại La và đổi tên là Thăng Long.",
+"en": "In 1010 Ly Thai To moved the capital from Hoa Lu to Dai La and renamed it Thang Long."
+},
+{
+"vi": "Năm 1042 nhà Lý ban Hình thư, bộ luật thành văn đầu tiên của nước ta.",
+"en": "In 1042 the Ly issued the Hinh Thu, Vietnam's first written law code."
+},
+{
+"vi": "Năm 1070 dựng Văn Miếu và năm 1076 lập Quốc Tử Giám ở Thăng Long.",
+"en": "The Temple of Literature (1070) and the Imperial Academy (1076) were founded at Thang Long."
+},
+{
+"vi": "Cuối 1075–1077 Lý Thường Kiệt đánh Ung Châu rồi giữ phòng tuyến sông Như Nguyệt.",
+"en": "In 1075-77 Ly Thuong Kiet struck Yong Prefecture, then held the Nhu Nguyet river line."
+},
+{
+"vi": "Năm 1108 đắp đê Cơ Xá, đê đầu tiên được sử sách ghi lại.",
+"en": "In 1108 the Co Xa dike was built, the first dike recorded in the chronicles."
+}
+]
+},
+{
+"id": "tran",
+"name": {
+"vi": "Nhà Trần",
+"en": "The Tran dynasty"
+},
+"period": "1225-1400",
+"intro": {
+"vi": "Bạn là cận thần của vua Trần: giặc Nguyên - Mông, đê điều, khoa cử và thuế khóa.",
+"en": "You are a Tran court minister: Mongol-Yuan invaders, dikes, exams and taxes."
+},
+"end_real": {
+"vi": "Năm 1400 Hồ Quý Ly phế vua Trần và lập nhà Hồ, sau nhiều năm nhà Trần suy yếu.",
+"en": "In 1400 Ho Quy Ly deposed the Tran king and founded the Ho dynasty after years of Tran decline."
+},
+"facts": [
+{
+"vi": "Quân dân nhà Trần ba lần đánh bại quân Nguyên-Mông (1258, 1285, 1288).",
+"en": "The Tran defeated the Mongol-Yuan in three invasions (1258, 1285, 1288)."
+},
+{
+"vi": "Năm 1288, cọc ngầm và thủy triều giúp thắng trận Bạch Đằng.",
+"en": "In 1288 hidden stakes and the tide won the Bach Dang battle."
+},
+{
+"vi": "Năm 1232 mở khoa thi Thái học sinh; 1247 đặt tam khôi.",
+"en": "The Thai hoc sinh exam began in 1232; the three top degrees in 1247."
+},
+{
+"vi": "Năm 1248 đắp đê quai vạc và đặt chức Hà đê sứ.",
+"en": "In 1248 dikes were raised and the Ha de su post created."
+},
+{
+"vi": "Năm 1396 Hồ Quý Ly phát hành tiền giấy Thông bảo hội sao.",
+"en": "In 1396 Ho Quy Ly issued the paper money Thong bao hoi sao."
+}
+]
+},
+{
+"id": "le_so",
+"name": {
+"vi": "Lê sơ (Lê Thánh Tông)",
+"en": "Early Le (Le Thanh Tong)"
+},
+"period": "1428-1527",
+"intro": {
+"vi": "Bạn là đại thần dưới vua Lê Thánh Tông: luật Hồng Đức, đạo thừa tuyên, khoa cử.",
+"en": "You are a minister under Le Thanh Tong: the Hong Duc code, provinces and exams."
+},
+"end_real": {
+"vi": "Năm 1527 Mạc Đăng Dung buộc Lê Cung Hoàng nhường ngôi, nhà Lê sơ chấm dứt.",
+"en": "In 1527 Mac Dang Dung forced Le Cung Hoang to yield the throne, ending the early Le."
+},
+"facts": [
+{
+"vi": "Luật Hồng Đức có 722 điều và cho phụ nữ quyền thừa kế tài sản nhất định.",
+"en": "The Hong Duc code had 722 articles and gave women certain inheritance rights."
+},
+{
+"vi": "Năm 1471 Lê Thánh Tông hoàn thành sáu bộ; đạo thừa tuyên có 12 đạo năm 1466, thêm Quảng Nam thành 13 đạo năm 1471.",
+"en": "In 1471 Thanh Tong completed six ministries; provinces were 12 in 1466 and 13 after Quang Nam was added in 1471."
+},
+{
+"vi": "Năm 1484 bia tiến sĩ đầu tiên được dựng ở Văn Miếu, bia đầu cho khoa thi 1442.",
+"en": "In 1484 the first doctor steles were raised at the Temple of Literature, first for the 1442 exam."
+},
+{
+"vi": "Năm 1471 quân Đại Việt chiếm Đồ Bàn, kinh đô Chiêm Thành, và lập đạo Quảng Nam.",
+"en": "In 1471 Dai Viet took the Cham capital Vijaya and created Quang Nam province."
+},
+{
+"vi": "Năm 1479 Lê Thánh Tông đánh Bồn Man và Lan Xang ở miền tây.",
+"en": "In 1479 Thanh Tong campaigned against the Bon Man and Lan Xang in the west."
+}
+]
+}
+],
+"endings": [
+{
+"id": "dinh_le_0",
+"set": "dinh_le",
+"meter": 0,
+"dir": "lo",
+"vi": "Dân oán thán, bỏ làng đi. Sử cũ ghi nước từng tan thành 12 sứ quân khi triều đình yếu.",
+"en": "The people grew bitter and left. Old chronicles record the realm splitting into twelve warlords when the court was weak."
+},
+{
+"id": "dinh_le_1",
+"set": "dinh_le",
+"meter": 0,
+"dir": "hi",
+"vi": "Dân quá được chiều, hào trưởng các vùng mạnh lên, lệnh vua ít người nghe.",
+"en": "The people were indulged too far; local chiefs grew strong and few obeyed the king."
+},
+{
+"id": "dinh_le_2",
+"set": "dinh_le",
+"meter": 1,
+"dir": "lo",
+"vi": "Quân yếu, biên giới hở. Nhà Tống từng đem quân đánh năm 981, quân ta phải đủ mạnh mới giữ được nước.",
+"en": "The army was weak and the border open. Song attacked in 981; only a strong army kept the country."
+},
+{
+"id": "dinh_le_3",
+"set": "dinh_le",
+"meter": 1,
+"dir": "hi",
+"vi": "Tướng lĩnh nắm hết binh quyền, vua chỉ còn là cái tên. Sau Ngô Quyền, loạn Dương Tam Kha cũng bắt đầu từ quyền thần.",
+"en": "The generals held all the troops and the king was a name. After Ngo Quyen, Duong Tam Kha also seized power from within."
+},
+{
+"id": "dinh_le_4",
+"set": "dinh_le",
+"meter": 2,
+"dir": "lo",
+"vi": "Kho trống, lương không đủ, lính và quan đều bỏ việc.",
+"en": "The treasury was empty; soldiers and officials left their posts."
+},
+{
+"id": "dinh_le_5",
+"set": "dinh_le",
+"meter": 2,
+"dir": "hi",
+"vi": "Kho chứa đầy nhưng dân nghèo đi vì thuế nặng, vua mải vui chơi.",
+"en": "The treasury overflowed while the people grew poor from heavy tax and the king amused himself."
+},
+{
+"id": "dinh_le_6",
+"set": "dinh_le",
+"meter": 3,
+"dir": "lo",
+"vi": "Vua mất uy, quan không nể, triều đình rối loạn.",
+"en": "The king lost authority; officials ignored him and the court fell into disorder."
+},
+{
+"id": "dinh_le_7",
+"set": "dinh_le",
+"meter": 3,
+"dir": "hi",
+"vi": "Vua quá độc đoán, ai cũng sợ mà không ai thật lòng. Sử cũ chép Lê Long Đĩnh tàn bạo, nhưng chuyện ấy còn bị bàn cãi.",
+"en": "The king grew harsh; all feared him and none were loyal. Old chronicles call Le Long Dinh cruel, though this is debated."
+},
+{
+"id": "ly_0",
+"set": "ly",
+"meter": 0,
+"dir": "lo",
+"vi": "Dân đói, ruộng bỏ hoang, nổi dậy khắp nơi. Cuối đời Lý quả có nhiều cuộc nổi loạn.",
+"en": "The people starved, fields lay empty and revolts spread. Late Ly really saw many rebellions."
+},
+{
+"id": "ly_1",
+"set": "ly",
+"meter": 0,
+"dir": "hi",
+"vi": "Dân được chiều quá, thuế thu không đủ, quan địa phương lấn quyền.",
+"en": "The people were indulged too much; taxes fell short and local officials took power."
+},
+{
+"id": "ly_2",
+"set": "ly",
+"meter": 1,
+"dir": "lo",
+"vi": "Quân yếu, giặc Tống và Chiêm Thành dòm ngó. Lý Thường Kiệt phải xây phòng tuyến Như Nguyệt mới giữ được bờ cõi.",
+"en": "The army was weak and Song and Champa circled. Ly Thuong Kiet needed the Nhu Nguyet line to hold the border."
+},
+{
+"id": "ly_3",
+"set": "ly",
+"meter": 1,
+"dir": "hi",
+"vi": "Tướng giữ quá nhiều binh quyền, vua thành bù nhìn. Cuối đời Lý, quyền thần cũng lấn át vua.",
+"en": "The generals held too much power and the king was a puppet. In late Ly, powerful ministers overshadowed the throne."
+},
+{
+"id": "ly_4",
+"set": "ly",
+"meter": 2,
+"dir": "lo",
+"vi": "Kho cạn, không đủ lương cho quan quân, không cứu được dân khi mất mùa.",
+"en": "The treasury ran dry, with no pay for officials and no relief in bad harvests."
+},
+{
+"id": "ly_5",
+"set": "ly",
+"meter": 2,
+"dir": "hi",
+"vi": "Kho đầy nhờ vơ vét, dân kiệt quệ vì phu thuế và xây dựng.",
+"en": "The treasury filled by squeezing the people, who were drained by corvee and building."
+},
+{
+"id": "ly_6",
+"set": "ly",
+"meter": 3,
+"dir": "lo",
+"vi": "Vua mất uy, chùa chiền và quan lại tự ý hành động, triều đình rã.",
+"en": "The king lost authority; temples and officials acted alone and the court fell apart."
+},
+{
+"id": "ly_7",
+"set": "ly",
+"meter": 3,
+"dir": "hi",
+"vi": "Vua quá độc đoán, bỏ ngoài tai lời can gián, triều đình chỉ còn người xu nịnh.",
+"en": "The king grew overbearing, ignored advice, and only flatterers stayed at court."
+},
+{
+"id": "tran_0",
+"set": "tran",
+"meter": 0,
+"dir": "lo",
+"vi": "Dân mất lòng tin, bỏ làng. Cuối đời Trần có khởi nghĩa Ngô Bệ kéo dài hàng chục năm.",
+"en": "The people lost faith and left. Late Tran saw the long Ngo Be uprising lasting years."
+},
+{
+"id": "tran_1",
+"set": "tran",
+"meter": 0,
+"dir": "hi",
+"vi": "Dân quá thoải mái, điền trang của vương hầu mở rộng, nhà nước thiếu người nộp thuế.",
+"en": "The people were so relaxed that princes' estates grew and the state lacked taxpayers."
+},
+{
+"id": "tran_2",
+"set": "tran",
+"meter": 1,
+"dir": "lo",
+"vi": "Quân yếu trước giặc Nguyên - Mông. Nhà Trần giữ được nước nhờ vua tôi đồng lòng và quân dân chung sức.",
+"en": "The army was too weak for Mongol-Yuan. The Tran held on through a united court and an army and people working together."
+},
+{
+"id": "tran_3",
+"set": "tran",
+"meter": 1,
+"dir": "hi",
+"vi": "Tướng nắm binh quyền quá lớn, vua thành bóng. Về sau Hồ Quý Ly cũng nắm quyền như thế rồi lập nhà Hồ.",
+"en": "The generals' power grew too big and the king a shadow. Later Ho Quy Ly seized power the same way and founded the Ho."
+},
+{
+"id": "tran_4",
+"set": "tran",
+"meter": 2,
+"dir": "lo",
+"vi": "Kho cạn kiệt, không có tiền chống ngoại xâm, cứu đói. Năm 1396 Hồ Quý Ly phát hành tiền giấy, việc này còn nhiều tranh luận.",
+"en": "The treasury ran out for defence and famine relief. In 1396 Ho Quy Ly issued paper money, a reform historians still debate."
+},
+{
+"id": "tran_5",
+"set": "tran",
+"meter": 2,
+"dir": "hi",
+"vi": "Kho đầy, nhưng thuế nặng làm dân oán. Vua quan tiêu xài xa hoa, nhà nước rỗng ruột.",
+"en": "The treasury filled, but heavy tax angered the people while court luxury hollowed out the state."
+},
+{
+"id": "tran_6",
+"set": "tran",
+"meter": 3,
+"dir": "lo",
+"vi": "Vua mất uy, quan lại bè phái, triều đình chia rẽ.",
+"en": "The king lost authority, officials formed factions and the court split."
+},
+{
+"id": "tran_7",
+"set": "tran",
+"meter": 3,
+"dir": "hi",
+"vi": "Vua độc đoán bỏ ngoài tai lời can gián, quan thanh liêm bỏ đi.",
+"en": "The king grew harsh, ignored advice, and honest officials left."
+},
+{
+"id": "le_so_0",
+"set": "le_so",
+"meter": 0,
+"dir": "lo",
+"vi": "Dân đói khổ, thuế nặng, nổi dậy khắp nơi. Đầu thế kỷ 16 có nhiều cuộc khởi nghĩa lớn, như của Trần Cảo (1516).",
+"en": "The people starved under heavy tax and revolted. Early 1500s saw big uprisings, such as Tran Cao's (1516)."
+},
+{
+"id": "le_so_1",
+"set": "le_so",
+"meter": 0,
+"dir": "hi",
+"vi": "Dân được chiều quá, ruộng công bị chiếm, nhà nước thiếu thu.",
+"en": "The people were indulged; public fields were seized and the state lacked revenue."
+},
+{
+"id": "le_so_2",
+"set": "le_so",
+"meter": 1,
+"dir": "lo",
+"vi": "Quân yếu, biên giới bất ổn, các vùng xa không giữ được.",
+"en": "The army was weak, the border unstable and distant regions lost."
+},
+{
+"id": "le_so_3",
+"set": "le_so",
+"meter": 1,
+"dir": "hi",
+"vi": "Tướng lĩnh nắm quá nhiều binh quyền, vua yếu thế. Năm 1527 võ tướng Mạc Đăng Dung buộc vua Lê nhường ngôi, lập nhà Mạc.",
+"en": "The generals held too much power and the king was weak. In 1527 the general Mac Dang Dung forced the Le king to yield and founded the Mac."
+},
+{
+"id": "le_so_4",
+"set": "le_so",
+"meter": 2,
+"dir": "lo",
+"vi": "Kho cạn, không trả được bổng lộc, quan tham nhũng để sống.",
+"en": "The treasury ran dry; officials were unpaid and turned to graft."
+},
+{
+"id": "le_so_5",
+"set": "le_so",
+"meter": 2,
+"dir": "hi",
+"vi": "Kho đầy mà dân kiệt vì thuế và phu dịch. Sử cũ chép vua Uy Mục và Tương Dực xa hoa, bạo ngược.",
+"en": "The treasury filled while the people were crushed by tax and corvee. Old chronicles call Uy Muc and Tuong Duc extravagant and cruel."
+},
+{
+"id": "le_so_6",
+"set": "le_so",
+"meter": 3,
+"dir": "lo",
+"vi": "Vua mất uy, quan lại bè phái giành quyền, triều đình suy.",
+"en": "The king lost authority; factions fought for power and the court declined."
+},
+{
+"id": "le_so_7",
+"set": "le_so",
+"meter": 3,
+"dir": "hi",
+"vi": "Vua độc đoán, giết hại đại thần, triều đình sợ hãi. Sử cũ chép vua Uy Mục (1505-1509) từng như vậy.",
+"en": "The king grew despotic and killed ministers, and the court feared him. Old chronicles say as much of Uy Muc (1505-1509)."
+}
+],
+"cards": [
+{
+"id": "dl_cologa_court",
+"set": "dinh_le",
+"tags": [
+"court",
+"palace"
+],
+"illus": false,
+"who": {
+"vi": "Quan văn",
+"en": "The court scribe"
+},
+"text": {
+"vi": "Vừa xưng vương ở Cổ Loa, quan xin đặt trăm quan, định mũ áo và lễ nghi cho triều đình.",
+"en": "Newly crowned at Co Loa, the court asks to set up officials, robes and ceremonies."
+},
+"L": {
+"t": {
+"vi": "Cứ giản dị",
+"en": "Keep it simple"
+},
+"fx": [
+1,
+0,
+0,
+-2
+]
+},
+"R": {
+"t": {
+"vi": "Định triều nghi",
+"en": "Set court rites"
+},
+"fx": [
+0,
+0,
+-1,
+2
+]
+},
+"fact": {
+"vi": "Năm 939 Ngô Quyền xưng vương, đóng đô Cổ Loa, đặt trăm quan, định triều nghi và phẩm phục.",
+"en": "In 939 Ngo Quyen took the title of king at Co Loa and set up officials, court rites and dress."
+},
+"src": "vi.wikipedia Ngô Quyền; en.wikipedia Ngô dynasty (Toàn thư)",
+"w": 1
+},
+{
+"id": "dl_lords_campaign",
+"set": "dinh_le",
+"tags": [
+"rebellion",
+"army"
+],
+"illus": false,
+"who": {
+"vi": "Tướng tiên phong",
+"en": "The vanguard general"
+},
+"text": {
+"vi": "Mười hai sứ quân chiếm giữ các vùng và đánh nhau liên miên. Xin cho đem quân đi dẹp loạn.",
+"en": "Twelve warlords hold the lands and fight each other. The general asks to march and end the chaos."
+},
+"L": {
+"t": {
+"vi": "Chờ thời cơ",
+"en": "Wait for a chance"
+},
+"fx": [
+-2,
+0,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Xuất quân dẹp loạn",
+"en": "March to end the war"
+},
+"fx": [
+1,
+1,
+-2,
+0
+],
+"flag": "dl_campaign"
+},
+"fact": {
+"vi": "Loạn 12 sứ quân bắt đầu khoảng 966; Đinh Bộ Lĩnh lần lượt đánh bại các sứ quân đến năm 968.",
+"en": "The Twelve Warlords era began about 966; Dinh Bo Linh defeated them one by one by 968."
+},
+"src": "vi.wikipedia Đinh Tiên Hoàng; en.wikipedia Đinh dynasty",
+"w": 2
+},
+{
+"id": "dl_lord_surrender",
+"set": "dinh_le",
+"tags": [
+"rebellion",
+"army"
+],
+"illus": true,
+"need": "dl_campaign",
+"who": {
+"vi": "Sứ quân bại trận",
+"en": "A defeated warlord"
+},
+"text": {
+"vi": "Một sứ quân thua trận, xin đem binh sĩ quy hàng. Nhận hàng binh hay xử trị nghiêm?",
+"en": "A beaten warlord begs to surrender with his men. Accept the troops or punish them hard?"
+},
+"L": {
+"t": {
+"vi": "Xử trị nghiêm",
+"en": "Punish severely"
+},
+"fx": [
+-1,
+-1,
+0,
+2
+]
+},
+"R": {
+"t": {
+"vi": "Thu nhận hàng binh",
+"en": "Accept the surrender"
+},
+"fx": [
+0,
+2,
+-1,
+1
+]
+},
+"fact": {
+"vi": "Minh họa: mô phỏng việc các sứ quân lần lượt bị đánh bại và chấm dứt cát cứ năm 967-968.",
+"en": "Illustration: modelled on the warlords being defeated one by one and ending their rule in 967-968."
+},
+"src": "vi.wikipedia Đinh Tiên Hoàng; en.wikipedia Đinh dynasty"
+},
+{
+"id": "dl_emperor_968",
+"set": "dinh_le",
+"tags": [
+"court"
+],
+"illus": false,
+"who": {
+"vi": "Các tướng lĩnh",
+"en": "The generals"
+},
+"text": {
+"vi": "Loạn đã yên. Các tướng xin nhà vua xưng hoàng đế, đặt quốc hiệu Đại Cồ Việt.",
+"en": "The war is over. The generals urge you to take the title of emperor and name the land Dai Co Viet."
+},
+"L": {
+"t": {
+"vi": "Xin khiêm nhường",
+"en": "Stay modest"
+},
+"fx": [
+1,
+0,
+0,
+-2
+]
+},
+"R": {
+"t": {
+"vi": "Lên ngôi hoàng đế",
+"en": "Become emperor"
+},
+"fx": [
+0,
+0,
+-1,
+3
+]
+},
+"fact": {
+"vi": "Năm 968 Đinh Bộ Lĩnh lên ngôi hoàng đế, đặt quốc hiệu Đại Cồ Việt, đóng đô Hoa Lư.",
+"en": "In 968 Dinh Bo Linh became emperor, named the realm Dai Co Viet and set the capital at Hoa Lu."
+},
+"src": "vi.wikipedia Đinh Tiên Hoàng; en.wikipedia Đinh dynasty",
+"w": 2
+},
+{
+"id": "dl_hoalu_capital",
+"set": "dinh_le",
+"tags": [
+"palace",
+"court"
+],
+"illus": false,
+"who": {
+"vi": "Quan nội thị",
+"en": "The palace steward"
+},
+"text": {
+"vi": "Hoa Lư núi non vây quanh, dễ giữ khó đánh. Xin dời kinh về đó và dựng cung điện.",
+"en": "Hoa Lu is ringed by mountains, easy to hold. The steward asks to move the capital and build a palace."
+},
+"L": {
+"t": {
+"vi": "Ở lại đất cũ",
+"en": "Stay where we are"
+},
+"fx": [
+1,
+-2,
+0,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Dời đô, dựng cung",
+"en": "Move and build"
+},
+"fx": [
+0,
+1,
+-2,
+1
+]
+},
+"fact": {
+"vi": "Năm 968 Đinh Tiên Hoàng đặt kinh đô ở Hoa Lư, địa thế núi đá hiểm trở, kéo dài đến 1010.",
+"en": "In 968 Dinh Tien Hoang made rocky Hoa Lu the capital; it served until 1010."
+},
+"src": "vi.wikipedia Đinh Tiên Hoàng; en.wikipedia Đinh dynasty"
+},
+{
+"id": "dl_thaibinh_coin",
+"set": "dinh_le",
+"tags": [
+"trade",
+"court"
+],
+"illus": false,
+"who": {
+"vi": "Quan coi kho",
+"en": "The treasurer"
+},
+"text": {
+"vi": "Nước ta chưa có đồng tiền riêng. Xin đúc tiền đồng, niên hiệu Thái Bình, để dùng trong nước.",
+"en": "The realm has no coin of its own yet. The treasurer asks to mint Thai Binh copper coins."
+},
+"L": {
+"t": {
+"vi": "Giữ như cũ",
+"en": "Keep things as is"
+},
+"fx": [
+-1,
+0,
+1,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Cho đúc tiền",
+"en": "Mint the coins"
+},
+"fx": [
+1,
+0,
+-2,
+2
+]
+},
+"fact": {
+"vi": "Năm 970 đặt niên hiệu Thái Bình và đúc tiền đồng Thái Bình.",
+"en": "In 970 the Thai Binh era was declared and Thai Binh copper coins were minted."
+},
+"src": "vi.wikipedia Đinh Tiên Hoàng (niên hiệu Thái Bình 970, đúc tiền đồng); en.wikipedia Đinh dynasty"
+},
+{
+"id": "dl_cauldron",
+"set": "dinh_le",
+"tags": [
+"law"
+],
+"illus": false,
+"who": {
+"vi": "Quan chấp pháp",
+"en": "The magistrate"
+},
+"text": {
+"vi": "Trộm cướp còn nhiều. Quan xin đặt vạc dầu, nuôi hổ trong cũi ở sân triều để răn kẻ phạm tội.",
+"en": "Theft is common. The magistrate wants a great cauldron and a caged tiger in the court yard as warnings."
+},
+"L": {
+"t": {
+"vi": "Dùng lời răn dạy",
+"en": "Teach, don't scare"
+},
+"fx": [
+1,
+0,
+0,
+-2
+]
+},
+"R": {
+"t": {
+"vi": "Đặt vạc, nuôi hổ",
+"en": "Set cauldron and tiger"
+},
+"fx": [
+-2,
+0,
+0,
+2
+],
+"flag": "dl_cauldron"
+},
+"fact": {
+"vi": "Đinh Tiên Hoàng đặt vạc dầu lớn và nuôi hổ trong cũi ở sân triều để trừng kẻ phạm pháp (Toàn thư).",
+"en": "Dinh Tien Hoang placed a large cauldron and a caged tiger in the court yard to punish lawbreakers."
+},
+"src": "vi.wikipedia Nhà Đinh (Toàn thư); Trần Trọng Kim Việt Nam sử lược"
+},
+{
+"id": "dl_convict_plea",
+"set": "dinh_le",
+"tags": [
+"law"
+],
+"illus": true,
+"need": "dl_cauldron",
+"who": {
+"vi": "Người nhà phạm nhân",
+"en": "A convict's family"
+},
+"text": {
+"vi": "Vạc dầu đã đặt. Một người trót phạm tội nhỏ, cả nhà quỳ ngoài sân xin ân xá.",
+"en": "The cauldron stands. A man made a small offence and his whole family kneels, begging mercy."
+},
+"L": {
+"t": {
+"vi": "Giữ nghiêm luật",
+"en": "Keep the law strict"
+},
+"fx": [
+-2,
+0,
+0,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Ân xá",
+"en": "Grant a pardon"
+},
+"fx": [
+2,
+0,
+0,
+-2
+]
+},
+"fact": {
+"vi": "Minh họa: mô phỏng chính sách hình phạt nghiêm của Đinh Tiên Hoàng (vạc dầu, cũi hổ) theo Toàn thư.",
+"en": "Illustration: modelled on Dinh Tien Hoang's harsh punishments (cauldron and tiger cage) per the Toan thu chronicle."
+},
+"src": "vi.wikipedia Nhà Đinh (Toàn thư); Trần Trọng Kim Việt Nam sử lược"
+},
+{
+"id": "dl_ten_circuits",
+"set": "dinh_le",
+"tags": [
+"army"
+],
+"illus": false,
+"who": {
+"vi": "Thập đạo tướng quân",
+"en": "The commander of ten circuits"
+},
+"text": {
+"vi": "Quân chia làm mười đạo, tốn nhiều lương thảo. Có người xin thêm quân, có người xin cho lính về cày.",
+"en": "The army is split in ten circuits and eats a lot. Some ask for more troops, some for soldiers back on farms."
+},
+"L": {
+"t": {
+"vi": "Cho quân về cày",
+"en": "Send troops to farm"
+},
+"fx": [
+2,
+-2,
+0,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Tăng thêm quân",
+"en": "Raise more troops"
+},
+"fx": [
+-1,
+2,
+-2,
+0
+]
+},
+"fact": {
+"vi": "Sử chép quân 10 đạo thời Đinh; con số cụ thể bị nghi ngờ, có giả thuyết binh sĩ làm ruộng lúc thái bình.",
+"en": "Chronicles record a ten-circuit army under the Dinh; the numbers are doubted, and soldiers may have farmed in peace."
+},
+"src": "vi.wikipedia Nhà Đinh; en.wikipedia Đinh dynasty"
+},
+{
+"id": "dl_khuong_viet",
+"set": "dinh_le",
+"tags": [
+"temple",
+"exam"
+],
+"illus": false,
+"who": {
+"vi": "Sư Ngô Chân Lưu",
+"en": "Monk Ngo Chan Luu"
+},
+"text": {
+"vi": "Nhà sư Ngô Chân Lưu học rộng, được dân kính trọng. Xin phong tăng thống và mời dự bàn việc nước.",
+"en": "The learned monk Ngo Chan Luu is respected by the people. Name him head of monks and invite him to court."
+},
+"L": {
+"t": {
+"vi": "Để sư lo việc chùa",
+"en": "Leave him to his temple"
+},
+"fx": [
+-1,
+0,
+1,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Phong tăng thống",
+"en": "Name him chief monk"
+},
+"fx": [
+1,
+0,
+-1,
+1
+]
+},
+"fact": {
+"vi": "Năm 971 Ngô Chân Lưu được phong Khuông Việt đại sư, giữ chức tăng thống, tham gia triều chính.",
+"en": "In 971 Ngo Chan Luu was given the title Khuong Viet and made chief of the monks, advising the court."
+},
+"src": "vi.wikipedia Nhà Đinh; en.wikipedia Đinh dynasty"
+},
+{
+"id": "dl_tribute_972",
+"set": "dinh_le",
+"tags": [
+"envoy",
+"border"
+],
+"illus": false,
+"who": {
+"vi": "Hoàng tử Đinh Liễn",
+"en": "Prince Dinh Lien"
+},
+"text": {
+"vi": "Con xin sang cống nhà Tống, mong được họ công nhận ngôi vua để biên giới yên ổn.",
+"en": "I ask to go and pay tribute to the Song, hoping they will recognise your rule and keep the border calm."
+},
+"L": {
+"t": {
+"vi": "Không sang cống",
+"en": "Send no tribute"
+},
+"fx": [
+1,
+0,
+1,
+-3
+]
+},
+"R": {
+"t": {
+"vi": "Sai sứ sang cống",
+"en": "Send the mission"
+},
+"fx": [
+0,
+0,
+-2,
+2
+]
+},
+"fact": {
+"vi": "Năm 972 (có sách ghi 973) Đinh Liễn sang cống Tống; việc Tống phong Giao Chỉ quận vương ghi vào 973-975 tùy nguồn.",
+"en": "In 972 (some say 973) Dinh Lien took tribute to the Song; the title Prince of Jiaozhi is dated 973-975."
+},
+"src": "vi.wikipedia Đinh Tiên Hoàng (phong năm 975; cống 972 hoặc 973); Toàn thư/Cương mục qua tài liệu trích (973); en.wikipedia Đinh Liễn"
+},
+{
+"id": "dl_stone_sutra",
+"set": "dinh_le",
+"tags": [
+"temple"
+],
+"illus": false,
+"who": {
+"vi": "Sư trụ trì",
+"en": "The abbot"
+},
+"text": {
+"vi": "Sư xin dựng cột đá khắc kinh Phật cho đời sau, nhưng cần nhiều đá và thợ giỏi.",
+"en": "The abbot asks to raise stone pillars carved with Buddhist sutras for future ages, at great cost."
+},
+"L": {
+"t": {
+"vi": "Hoãn lại",
+"en": "Postpone it"
+},
+"fx": [
+-1,
+0,
+1,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Cho dựng cột đá",
+"en": "Raise the pillars"
+},
+"fx": [
+1,
+0,
+-2,
+1
+]
+},
+"fact": {
+"vi": "Khoảng 973 Đinh Liễn dựng các cột đá khắc kinh Phật; nay còn chùa Nhất Trụ ở Hoa Lư.",
+"en": "About 973 Dinh Lien raised stone pillars carved with sutras; relics survive at Nhat Tru pagoda in Hoa Lu."
+},
+"src": "en.wikipedia Đinh dynasty; vi.wikipedia Nhà Đinh (Thạch kinh chùa Nhất Trụ)"
+},
+{
+"id": "dl_throne_980",
+"set": "dinh_le",
+"tags": [
+"court",
+"army",
+"border"
+],
+"illus": false,
+"who": {
+"vi": "Quân sĩ",
+"en": "The soldiers"
+},
+"text": {
+"vi": "Vua còn quá nhỏ, nhà Tống đang chuẩn bị đánh. Quân sĩ xin Thập đạo tướng quân lên ngôi.",
+"en": "The boy king is too young and the Song prepare to attack. The soldiers want their commander to take the throne."
+},
+"L": {
+"t": {
+"vi": "Chỉ làm nhiếp chính",
+"en": "Stay as regent"
+},
+"fx": [
+-2,
+-1,
+0,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Nhận ngôi vua",
+"en": "Accept the throne"
+},
+"fx": [
+0,
+2,
+-1,
+1
+]
+},
+"fact": {
+"vi": "Năm 980 Lê Hoàn được quân sĩ và Thái hậu tôn lên ngôi, mở nhà Tiền Lê khi Tống chuẩn bị xâm lược.",
+"en": "In 980 Le Hoan was raised to the throne as the Song prepared to invade, founding the Anterior Le dynasty."
+},
+"src": "vi.wikipedia Lê Đại Hành; en.wikipedia Early Lê dynasty",
+"w": 2
+},
+{
+"id": "dl_song_981",
+"set": "dinh_le",
+"tags": [
+"border",
+"army"
+],
+"illus": false,
+"who": {
+"vi": "Tướng canh biên",
+"en": "The frontier general"
+},
+"text": {
+"vi": "Quân Tống tiến theo cả đường thủy lẫn đường bộ. Xin chặn giặc ở Bạch Đằng và Chi Lăng.",
+"en": "Song armies advance by river and by land. The general asks to block them at Bach Dang and Chi Lang."
+},
+"L": {
+"t": {
+"vi": "Xin cầu hòa",
+"en": "Sue for peace"
+},
+"fx": [
+1,
+-1,
+0,
+-2
+]
+},
+"R": {
+"t": {
+"vi": "Quyết chiến chặn giặc",
+"en": "Fight to block them"
+},
+"fx": [
+0,
+2,
+-2,
+1
+],
+"flag": "dl_war_981"
+},
+"fact": {
+"vi": "Năm 981 quân Đại Cồ Việt đánh bại quân Tống ở Bạch Đằng và Chi Lăng; Tống rút quân.",
+"en": "In 981 Dai Co Viet forces beat the Song army at Bach Dang and Chi Lang, and the Song withdrew."
+},
+"src": "vi.wikipedia Lê Đại Hành; en.wikipedia Early Lê dynasty",
+"w": 2
+},
+{
+"id": "dl_prisoners_986",
+"set": "dinh_le",
+"tags": [
+"envoy",
+"border"
+],
+"need": "dl_war_981",
+"illus": false,
+"who": {
+"vi": "Sứ thần",
+"en": "The envoy"
+},
+"text": {
+"vi": "Sau chiến thắng, vẫn còn các tướng Tống bị bắt đang giam. Trả về để giữ hòa hiếu hay giữ lại?",
+"en": "After the victory some captured Song officers are still held. Return them for peace, or keep them?"
+},
+"L": {
+"t": {
+"vi": "Tiếp tục giam giữ",
+"en": "Keep holding them"
+},
+"fx": [
+0,
+1,
+0,
+-2
+]
+},
+"R": {
+"t": {
+"vi": "Trả về nhà Tống",
+"en": "Send them home"
+},
+"fx": [
+1,
+0,
+-1,
+2
+]
+},
+"fact": {
+"vi": "Năm 986 Lê Hoàn trả về nhà Tống các tướng bị bắt năm 981, giữ quan hệ hòa hảo.",
+"en": "In 986 Le Hoan returned the Song officers captured in 981 and kept peaceful relations."
+},
+"src": "vi.wikipedia Lê Đại Hành; vi.wikipedia Nhà Tiền Lê"
+},
+{
+"id": "dl_champa_982",
+"set": "dinh_le",
+"tags": [
+"border",
+"army"
+],
+"illus": false,
+"who": {
+"vi": "Quan ngoại giao",
+"en": "The foreign officer"
+},
+"text": {
+"vi": "Sứ ta sang Chiêm Thành bị bắt giữ. Quan xin đem quân hỏi tội.",
+"en": "Our envoys were seized in Champa. Officials ask to send the army to demand redress."
+},
+"L": {
+"t": {
+"vi": "Chỉ gửi thư trách",
+"en": "Send a stern letter"
+},
+"fx": [
+0,
+-1,
+1,
+-2
+]
+},
+"R": {
+"t": {
+"vi": "Đem quân đánh Chiêm",
+"en": "Send the army south"
+},
+"fx": [
+0,
+2,
+-2,
+1
+],
+"flag": "dl_champa"
+},
+"fact": {
+"vi": "Năm 982 Lê Hoàn tự cầm quân đánh Chiêm Thành sau khi sứ bị giữ; vua Chiêm bị giết trong trận.",
+"en": "In 982 Le Hoan led the army against Champa after his envoys were held; the Cham king was killed in the battle."
+},
+"src": "vi.wikipedia Lê Đại Hành (Toàn thư); en.wikipedia Early Lê dynasty"
+},
+{
+"id": "dl_champa_spoils",
+"set": "dinh_le",
+"tags": [
+"army",
+"court"
+],
+"illus": true,
+"need": "dl_champa",
+"who": {
+"vi": "Quan hậu cần",
+"en": "The quartermaster"
+},
+"text": {
+"vi": "Đoàn quân thắng Chiêm Thành về kinh, mang theo nhiều của cải. Quân xin chia thưởng.",
+"en": "The army returns from Champa with much plunder. The soldiers ask for a share as reward."
+},
+"L": {
+"t": {
+"vi": "Nhập kho nhà nước",
+"en": "Put it in the treasury"
+},
+"fx": [
+0,
+-2,
+2,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Chia thưởng cho quân",
+"en": "Reward the troops"
+},
+"fx": [
+0,
+2,
+-2,
+0
+]
+},
+"fact": {
+"vi": "Minh họa: mô phỏng việc thưởng quân sau chiến thắng Chiêm Thành năm 982-983.",
+"en": "Illustration: modelled on rewarding the troops after the Champa victory of 982-983."
+},
+"src": "vi.wikipedia Lê Đại Hành; en.wikipedia Early Lê dynasty"
+},
+{
+"id": "dl_ploughing_987",
+"set": "dinh_le",
+"tags": [
+"famine",
+"court"
+],
+"illus": false,
+"who": {
+"vi": "Quan nông",
+"en": "The farm officer"
+},
+"text": {
+"vi": "Đầu vụ cày cấy, nên làm lễ tịch điền: nhà vua xuống ruộng cày vài đường để khuyến khích dân.",
+"en": "At sowing time, hold the ploughing rite: the king ploughs a few furrows to encourage the farmers."
+},
+"L": {
+"t": {
+"vi": "Bỏ lễ, đỡ tốn kém",
+"en": "Skip it, save money"
+},
+"fx": [
+-1,
+0,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Vua xuống ruộng cày",
+"en": "The king ploughs"
+},
+"fx": [
+2,
+0,
+-1,
+0
+]
+},
+"fact": {
+"vi": "Năm 987 Lê Đại Hành làm lễ cày tịch điền, nghi lễ khuyến nông đầu tiên được sử ghi.",
+"en": "In 987 Le Dai Hanh held the first ploughing ceremony recorded in the chronicles."
+},
+"src": "vi.wikipedia Nhà Tiền Lê; vi.wikipedia Lê Đại Hành"
+},
+{
+"id": "dl_farewell_987",
+"set": "dinh_le",
+"tags": [
+"envoy",
+"exam"
+],
+"illus": false,
+"who": {
+"vi": "Sư Khuông Việt",
+"en": "Monk Khuong Viet"
+},
+"text": {
+"vi": "Sứ Tống sắp về nước. Sư xin soạn một khúc từ tiễn biệt, và nhà vua nên đáp lễ cho hậu.",
+"en": "The Song envoy is leaving. The monk offers a farewell poem, and a generous gift would be fitting."
+},
+"L": {
+"t": {
+"vi": "Tiễn đơn giản",
+"en": "A plain farewell"
+},
+"fx": [
+0,
+0,
+1,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Soạn từ, tặng lễ hậu",
+"en": "Poem and rich gifts"
+},
+"fx": [
+0,
+0,
+-2,
+2
+]
+},
+"fact": {
+"vi": "Năm 987 sư Khuông Việt làm từ khúc tiễn sứ Tống Lý Giác; Lý Giác cũng có thơ đáp.",
+"en": "In 987 the monk Khuong Viet wrote a farewell lyric for the Song envoy Ly Giac, who answered with a poem."
+},
+"src": "vi.wikipedia Nhà Tiền Lê; Đại Việt sử ký toàn thư (Bản kỷ)"
+},
+{
+"id": "dl_kneel_990",
+"set": "dinh_le",
+"tags": [
+"envoy",
+"court"
+],
+"illus": false,
+"who": {
+"vi": "Sứ Tống Tống Cảo",
+"en": "Song envoy Song Gao"
+},
+"text": {
+"vi": "Sứ Tống mang chế thư phong chức đến. Theo lệ, vua chư hầu phải quỳ lạy nhận chiếu.",
+"en": "The Song envoy brings an edict of title. By custom a vassal king should kneel to receive it."
+},
+"L": {
+"t": {
+"vi": "Không quỳ nhận chiếu",
+"en": "Refuse to kneel"
+},
+"fx": [
+-1,
+0,
+0,
+2
+]
+},
+"R": {
+"t": {
+"vi": "Quỳ nhận chiếu",
+"en": "Kneel and accept"
+},
+"fx": [
+1,
+0,
+0,
+-2
+]
+},
+"fact": {
+"vi": "Năm 990 Tống Cảo sang phong chức; sử chép Lê Hoàn nhận chế thư mà không lạy, viện cớ đau chân.",
+"en": "In 990 Song Gao came to confer a title; the chronicles say Le Hoan took the edict without bowing, pleading a hurt leg."
+},
+"src": "vi.wikipedia Lê Đại Hành (điện Minh Đức, không lạy); znews.vn \"Vua Lê Đại Hành và chuyện không quỳ lạy\"; giaoduc.net.vn"
+},
+{
+"id": "dl_tax_season",
+"set": "dinh_le",
+"tags": [
+"tax"
+],
+"illus": true,
+"who": {
+"vi": "Quan thu thuế",
+"en": "The tax officer"
+},
+"text": {
+"vi": "Mùa thu đến, quan hỏi nên thu thế nào: theo ruộng đất, hay thêm phu dịch và cống sản vật.",
+"en": "Autumn comes and the officer asks how to tax: by farmland alone, or with extra labour and local goods."
+},
+"L": {
+"t": {
+"vi": "Giữ thuế nhẹ",
+"en": "Keep taxes light"
+},
+"fx": [
+1,
+0,
+-2,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Thu thêm cho đầy kho",
+"en": "Raise more for stores"
+},
+"fx": [
+-2,
+0,
+2,
+0
+]
+},
+"fact": {
+"vi": "Minh họa: mô phỏng việc thu thuế ruộng và phu dịch của nhà nước sơ khai; chi tiết thời Đinh - Tiền Lê ít được ghi chép.",
+"en": "Illustration: modelled on early-state land tax and labour service; this era is thinly recorded."
+},
+"src": "Minh họa; không dựa trên con số cụ thể (đã bỏ \"10 ngày\" vì không kiểm chứng được)"
+},
+{
+"id": "dl_flood_relief",
+"set": "dinh_le",
+"tags": [
+"flood",
+"famine"
+],
+"illus": true,
+"who": {
+"vi": "Quan giữ kho lương",
+"en": "The granary keeper"
+},
+"text": {
+"vi": "Mưa lũ kéo dài, ruộng ngập, dân thiếu ăn. Có người xin mở kho cứu dân, có người xin giữ lương cho quân.",
+"en": "Floods drown the fields and people go hungry. Some say open the granary, others keep grain for the army."
+},
+"L": {
+"t": {
+"vi": "Giữ lương cho quân",
+"en": "Keep grain for the army"
+},
+"fx": [
+-2,
+1,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Mở kho cứu dân",
+"en": "Open the granary"
+},
+"fx": [
+3,
+0,
+-2,
+0
+]
+},
+"fact": {
+"vi": "Minh họa: mô phỏng việc triều đình xuất kho chẩn cấp lúc mất mùa, một tục lệ chung của chế độ quân chủ cổ.",
+"en": "Illustration: modelled on a court releasing grain in a bad harvest, a common practice of early monarchies."
+},
+"src": "Minh họa tổng quát; ngụ binh ư nông: vi.wikipedia Nhà Đinh"
+},
+{
+"id": "dl_canal_1003",
+"set": "dinh_le",
+"tags": [
+"trade",
+"flood"
+],
+"illus": false,
+"who": {
+"vi": "Quan coi sông ngòi",
+"en": "The river officer"
+},
+"text": {
+"vi": "Sông cạn, thuyền chở lúa đi chậm. Quan xin vét kênh Đa Cái và gọi dân đi phu.",
+"en": "The river is shallow and grain boats crawl. The officer asks to dredge the Da Cai canal with village labour."
+},
+"L": {
+"t": {
+"vi": "Hoãn, để dân yên",
+"en": "Delay, let people rest"
+},
+"fx": [
+1,
+0,
+-1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Gọi dân vét kênh",
+"en": "Call labour for the canal"
+},
+"fx": [
+-2,
+0,
+2,
+0
+],
+"flag": "dl_corvee"
+},
+"fact": {
+"vi": "Năm 1003 Lê Đại Hành cho vét kênh Đa Cái và mở đường để việc đi lại thuận tiện.",
+"en": "In 1003 Le Dai Hanh had the Da Cai canal dredged and roads improved for easier transport."
+},
+"src": "vi.wikipedia Lê Đại Hành; en.wikipedia Early Lê dynasty"
+},
+{
+"id": "dl_corvee_complaint",
+"set": "dinh_le",
+"tags": [
+"tax",
+"flood"
+],
+"illus": true,
+"need": "dl_corvee",
+"who": {
+"vi": "Trưởng làng",
+"en": "A village elder"
+},
+"text": {
+"vi": "Phu vét kênh làm quần quật, lúa ở nhà chưa kịp gặt. Dân xin cho nghỉ và trả công.",
+"en": "The canal workers toil on while their own rice waits unharvested. The villagers ask for rest and pay."
+},
+"L": {
+"t": {
+"vi": "Bắt làm tiếp",
+"en": "Make them continue"
+},
+"fx": [
+-2,
+0,
+1,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Cho nghỉ, trả công",
+"en": "Rest and pay them"
+},
+"fx": [
+2,
+0,
+-2,
+0
+]
+},
+"fact": {
+"vi": "Minh họa: mô phỏng việc dân đi phu cho nhà nước; con số ngày phu thời này không được kiểm chứng.",
+"en": "Illustration: modelled on labour service for the state; the number of days in this era could not be verified."
+},
+"src": "Minh họa; không dựa trên con số cụ thể"
+},
+{
+"id": "dl_cuju_1001",
+"set": "dinh_le",
+"tags": [
+"rebellion",
+"border"
+],
+"illus": false,
+"who": {
+"vi": "Tướng trấn biên",
+"en": "The frontier commander"
+},
+"text": {
+"vi": "Người Cử Long ở miền núi nổi dậy quấy phá. Tướng xin nhà vua thân chinh đi dẹp.",
+"en": "The Cu Long hill people rise and raid. The commander asks the king to lead the campaign himself."
+},
+"L": {
+"t": {
+"vi": "Cử tướng đi thay",
+"en": "Send a general instead"
+},
+"fx": [
+0,
+-1,
+1,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Thân chinh dẹp loạn",
+"en": "Lead the campaign"
+},
+"fx": [
+1,
+1,
+-2,
+0
+]
+},
+"fact": {
+"vi": "Năm 1001 Lê Đại Hành thân chinh đi dẹp loạn người Cử Long.",
+"en": "In 1001 Le Dai Hanh personally led a campaign against the Cu Long uprising."
+},
+"src": "vi.wikipedia Nhà Tiền Lê; vi.wikipedia Lê Đại Hành"
+},
+{
+"id": "dl_princes_vuong",
+"set": "dinh_le",
+"tags": [
+"court",
+"palace"
+],
+"illus": false,
+"who": {
+"vi": "Quan thị vệ",
+"en": "The chamberlain"
+},
+"text": {
+"vi": "Các hoàng tử đã lớn. Xin phong vương và cho trấn giữ các vùng để vững biên cương.",
+"en": "The princes are grown. The chamberlain asks to make them kings of regions to guard the frontiers."
+},
+"L": {
+"t": {
+"vi": "Giữ các con ở kinh",
+"en": "Keep sons at court"
+},
+"fx": [
+0,
+-1,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Phong vương trấn giữ",
+"en": "Grant them regions"
+},
+"fx": [
+0,
+1,
+-1,
+1
+],
+"flag": "dl_princes"
+},
+"fact": {
+"vi": "Khoảng 989-995 Lê Hoàn phong các con làm vương ở nhiều nơi; sau khi ông mất các con tranh ngôi.",
+"en": "About 989-995 Le Hoan made his sons kings of various regions; after his death they fought over the throne."
+},
+"src": "vi.wikipedia Lê Đại Hành; en.wikipedia Early Lê dynasty"
+},
+{
+"id": "dl_succession_1005",
+"set": "dinh_le",
+"tags": [
+"court",
+"rebellion"
+],
+"illus": true,
+"need": "dl_princes",
+"who": {
+"vi": "Quần thần",
+"en": "The ministers"
+},
+"text": {
+"vi": "Vua cha vừa mất. Các hoàng tử đều có đất và quân riêng, ai cũng muốn ngôi. Phải định người nối ngôi.",
+"en": "The old king has died. The princes hold land and troops and each wants the throne. An heir must be chosen."
+},
+"L": {
+"t": {
+"vi": "Để các vương tự tranh",
+"en": "Let the princes contest"
+},
+"fx": [
+-2,
+1,
+0,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Triều thần định ngôi",
+"en": "Ministers choose the heir"
+},
+"fx": [
+1,
+-1,
+0,
+1
+]
+},
+"fact": {
+"vi": "Minh họa: sau khi Lê Hoàn mất năm 1005, các con tranh ngôi; Long Việt lên ngôi rồi bị Long Đĩnh giết.",
+"en": "Illustration: after Le Hoan died in 1005 his sons fought; Long Viet took the throne and was killed by Long Dinh."
+},
+"src": "vi.wikipedia Nhà Tiền Lê; en.wikipedia Early Lê dynasty"
+},
+{
+"id": "dl_scripture_1008",
+"set": "dinh_le",
+"tags": [
+"temple",
+"envoy",
+"exam"
+],
+"illus": false,
+"who": {
+"vi": "Sứ giả",
+"en": "The messenger"
+},
+"text": {
+"vi": "Nghe nhà Tống có bộ kinh Phật lớn. Xin sai sứ sang xin về cho các chùa.",
+"en": "We hear the Song hold a great set of Buddhist scriptures. Send a mission to ask for copies for our temples."
+},
+"L": {
+"t": {
+"vi": "Chưa lo việc ấy",
+"en": "Not now"
+},
+"fx": [
+-1,
+0,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Sai sứ xin kinh",
+"en": "Send a mission for sutras"
+},
+"fx": [
+1,
+0,
+-2,
+1
+]
+},
+"fact": {
+"vi": "Năm 1007 hoặc 1008 (sử ghi khác nhau) Lê Long Đĩnh xin kinh; nhà Tống ban Cửu kinh và Đại tạng kinh.",
+"en": "In 1007 or 1008 (sources differ) Le Long Dinh asked for scriptures; the Song gave the Nine Classics and the Tripitaka."
+},
+"src": "vi.wikipedia Lê Long Đĩnh (Toàn thư 1007; Thích Mật Thể 1008); en.wikipedia Early Lê dynasty"
+},
+{
+"id": "dl_border_market_1009",
+"set": "dinh_le",
+"tags": [
+"trade",
+"border"
+],
+"illus": false,
+"who": {
+"vi": "Thương nhân biên giới",
+"en": "A border merchant"
+},
+"text": {
+"vi": "Lái buôn xin mở chợ buôn bán với nhà Tống ở biên giới để đổi vàng bạc lấy hàng.",
+"en": "Merchants ask to open a border market with the Song to swap gold and silver for goods."
+},
+"L": {
+"t": {
+"vi": "Cấm buôn qua biên",
+"en": "Ban border trade"
+},
+"fx": [
+-2,
+0,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Xin mở chợ biên giới",
+"en": "Ask for a border market"
+},
+"fx": [
+1,
+0,
+1,
+-2
+]
+},
+"fact": {
+"vi": "Năm 1009 Long Đĩnh xin mở chợ ở Ung Châu; nhà Tống chỉ cho buôn bán ở Liêm Châu và trấn Như Hồng.",
+"en": "In 1009 Long Dinh asked for a market at Yong Prefecture; the Song allowed trade only at Lian Prefecture and Ruhong."
+},
+"src": "vi.wikipedia Lê Long Đĩnh (An Nam chí lược); en.wikipedia Early Lê dynasty"
+},
+{
+"id": "dl_ngoa_trieu",
+"set": "dinh_le",
+"tags": [
+"court",
+"palace"
+],
+"illus": false,
+"who": {
+"vi": "Thái y",
+"en": "The royal physician"
+},
+"text": {
+"vi": "Bệ hạ đau yếu, ngồi lâu không nổi. Thái y xin cho nằm nghe chầu, các quan đứng quanh giường.",
+"en": "Your Majesty is too ill to sit long. The physician asks you to lie down in court while officials stand near."
+},
+"L": {
+"t": {
+"vi": "Gắng ngồi chầu",
+"en": "Try to sit upright"
+},
+"fx": [
+0,
+-1,
+0,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Cho nằm nghe chầu",
+"en": "Hold court lying down"
+},
+"fx": [
+0,
+0,
+1,
+-2
+]
+},
+"fact": {
+"vi": "Biệt hiệu Ngọa Triều: tương truyền do bệnh phải nằm thiết triều (còn tranh luận); chuyện tàn bạo cũng bị bàn cãi.",
+"en": "Ngoa Trieu is said to come from lying down at court through illness (disputed); cruelty tales are debated."
+},
+"src": "vi.wikipedia Lê Long Đĩnh (Toàn thư gọi là dã sử; Ngô Thì Sĩ nghi ngờ); en.wikipedia Early Lê dynasty"
+},
+{
+"id": "ly_move_capital",
+"set": "ly",
+"tags": [
+"court",
+"palace"
+],
+"illus": false,
+"who": {
+"vi": "Triều thần",
+"en": "The courtiers"
+},
+"text": {
+"vi": "Hoa Lư chật hẹp, núi non vây kín. Có nên dời đô ra thành Đại La bên sông Hồng không?",
+"en": "Hoa Lu is cramped and ringed by mountains. Shall the capital move to Dai La on the Red River?"
+},
+"L": {
+"t": {
+"vi": "Ở lại Hoa Lư",
+"en": "Stay in Hoa Lu"
+},
+"fx": [
+0,
+0,
+2,
+-2
+]
+},
+"R": {
+"t": {
+"vi": "Dời đô",
+"en": "Move the capital"
+},
+"fx": [
+1,
+0,
+-3,
+2
+],
+"flag": "ly_moved_capital"
+},
+"fact": {
+"vi": "Năm 1010 Lý Thái Tổ ban Chiếu dời đô từ Hoa Lư ra Đại La, đổi tên là Thăng Long.",
+"en": "In 1010 Ly Thai To issued the Edict on moving the capital from Hoa Lu to Dai La, renamed Thang Long."
+},
+"src": "vi.wikipedia Chiếu dời đô; Britannica Ly dynasty"
+},
+{
+"id": "ly_capital_walls",
+"set": "ly",
+"tags": [
+"palace",
+"court"
+],
+"illus": false,
+"who": {
+"vi": "Quan đốc công",
+"en": "The work overseer"
+},
+"text": {
+"vi": "Thăng Long mới dựng, cung điện còn dang dở. Đắp thành, xây điện tiếp thì rất tốn kém.",
+"en": "New Thang Long is half built. Walls and halls would be costly, but the capital needs them."
+},
+"L": {
+"t": {
+"vi": "Hoãn lại",
+"en": "Postpone"
+},
+"fx": [
+-1,
+0,
+1,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Xây tiếp",
+"en": "Keep building"
+},
+"fx": [
+0,
+1,
+-2,
+2
+]
+},
+"fact": {
+"vi": "Sau năm 1010 nhà Lý xây cung điện, thành và nhiều chùa quanh Thăng Long.",
+"en": "After 1010 the Ly built palaces, walls and many pagodas at Thang Long."
+},
+"src": "vi.wikipedia Thăng Long; Toàn thư Bản kỷ Lý Thái Tổ",
+"need": "ly_moved_capital"
+},
+{
+"id": "ly_hinh_thu",
+"set": "ly",
+"tags": [
+"law",
+"court"
+],
+"illus": false,
+"who": {
+"vi": "Quan tư pháp",
+"en": "The magistrate"
+},
+"text": {
+"vi": "Mỗi nơi xử án một kiểu, dân kêu oan. Có nên soạn một bộ luật chung cho cả nước?",
+"en": "Each place judges its own way and people cry injustice. Shall one law code be written for the realm?"
+},
+"L": {
+"t": {
+"vi": "Theo lệ cũ",
+"en": "Keep old custom"
+},
+"fx": [
+-2,
+0,
+1,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Ban bộ luật",
+"en": "Issue a code"
+},
+"fx": [
+2,
+0,
+-1,
+1
+]
+},
+"fact": {
+"vi": "Năm 1042 Lý Thái Tông ban Hình thư, bộ luật thành văn đầu tiên của nước ta.",
+"en": "In 1042 Ly Thai Tong issued the Hinh Thu, Vietnam's first written law code."
+},
+"src": "vi.wikipedia Hình thư; Toàn thư Bản kỷ Lý Thái Tông"
+},
+{
+"id": "ly_buffalo_ban",
+"set": "ly",
+"tags": [
+"law",
+"famine"
+],
+"illus": false,
+"who": {
+"vi": "Quan coi nông",
+"en": "The farm officer"
+},
+"text": {
+"vi": "Trâu bò bị giết ăn thịt nhiều, ruộng thiếu sức cày. Ra lệnh cấm, nhà giàu sẽ phàn nàn.",
+"en": "Too many buffalo are slaughtered and fields lack plough power. A ban will annoy the rich."
+},
+"L": {
+"t": {
+"vi": "Để tùy ý",
+"en": "Let it be"
+},
+"fx": [
+-2,
+0,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Ra lệnh cấm",
+"en": "Ban slaughter"
+},
+"fx": [
+2,
+0,
+0,
+-1
+]
+},
+"fact": {
+"vi": "Toàn thư chép lệnh cấm giết trâu năm 1117 thời Lý Nhân Tông, giữ sức kéo cho nhà nông.",
+"en": "The Toan thu records a 1117 Ly order banning buffalo slaughter, protecting farm draught power."
+},
+"src": "vi.wikipedia Nhà Lý (Nhân Tông cấm giết trâu); Toàn thư (1117) qua tài liệu trích"
+},
+{
+"id": "ly_one_pillar",
+"set": "ly",
+"tags": [
+"temple",
+"omen"
+],
+"illus": false,
+"who": {
+"vi": "Nhà sư",
+"en": "A monk"
+},
+"text": {
+"vi": "Tương truyền nhà vua mộng thấy Phật bà trên đài sen. Sư xin dựng chùa trên cột đá giữa hồ.",
+"en": "Legend says the king dreamed of Guanyin on a lotus. A monk asks for a pagoda on a stone pillar in a pond."
+},
+"L": {
+"t": {
+"vi": "Không xây",
+"en": "Do not build"
+},
+"fx": [
+-1,
+0,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Cho dựng chùa",
+"en": "Build it"
+},
+"fx": [
+1,
+0,
+-2,
+1
+]
+},
+"fact": {
+"vi": "Năm 1049 Lý Thái Tông cho dựng chùa Diên Hựu, nay gọi là chùa Một Cột.",
+"en": "In 1049 Ly Thai Tong had the Dien Huu pagoda built, now called the One Pillar Pagoda."
+},
+"src": "vi.wikipedia Chùa Một Cột; Toàn thư Bản kỷ Lý Thái Tông"
+},
+{
+"id": "ly_bell",
+"set": "ly",
+"tags": [
+"temple"
+],
+"illus": true,
+"who": {
+"vi": "Trụ trì chùa",
+"en": "The abbot"
+},
+"text": {
+"vi": "Chùa xin đúc một quả chuông đồng thật lớn. Phải góp nhiều đồng, dân sẽ đóng góp nhiều.",
+"en": "A temple wants a huge bronze bell. It needs lots of copper, and villagers must contribute."
+},
+"L": {
+"t": {
+"vi": "Từ chối",
+"en": "Decline"
+},
+"fx": [
+-1,
+0,
+1,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Cho đúc chuông",
+"en": "Cast the bell"
+},
+"fx": [
+2,
+0,
+-2,
+0
+]
+},
+"fact": {
+"vi": "Minh họa: nhà Lý sùng Phật, vua quan cúng tiền xây chùa, tháp, đúc chuông.",
+"en": "Illustration: the devout Ly court funded pagodas, towers and bells."
+},
+"src": "vi.wikipedia Nhà Lý; Britannica Ly dynasty"
+},
+{
+"id": "ly_bao_thien",
+"set": "ly",
+"tags": [
+"temple",
+"palace"
+],
+"illus": false,
+"who": {
+"vi": "Thợ cả",
+"en": "The master builder"
+},
+"text": {
+"vi": "Thợ xin dựng tháp Báo Thiên mười hai tầng giữa kinh thành. Tháp cao, nhưng tốn kém.",
+"en": "Builders want a twelve-storey Bao Thien tower in the capital. It will be grand and very costly."
+},
+"L": {
+"t": {
+"vi": "Bỏ ý định",
+"en": "Drop the plan"
+},
+"fx": [
+-1,
+0,
+1,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Dựng tháp",
+"en": "Raise the tower"
+},
+"fx": [
+0,
+0,
+-3,
+3
+]
+},
+"fact": {
+"vi": "Tháp Báo Thiên 12 tầng ở Thăng Long được Lý Thánh Tông cho xây năm 1057.",
+"en": "The 12-storey Bao Thien Tower at Thang Long was built under Ly Thanh Tong in 1057."
+},
+"src": "vi.wikipedia Tháp Báo Thiên; Toàn thư Bản kỷ Lý Thánh Tông"
+},
+{
+"id": "ly_van_mieu",
+"set": "ly",
+"tags": [
+"exam",
+"court"
+],
+"illus": false,
+"who": {
+"vi": "Quan thái phó",
+"en": "The grand mentor"
+},
+"text": {
+"vi": "Đạo Nho cần một nơi thờ tự và học hành. Có nên dựng Văn Miếu thờ Khổng Tử ở kinh thành?",
+"en": "Confucian learning needs a home. Shall a Temple of Literature honouring Confucius rise in the capital?"
+},
+"L": {
+"t": {
+"vi": "Để sau",
+"en": "Later"
+},
+"fx": [
+-1,
+0,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Dựng Văn Miếu",
+"en": "Build the temple"
+},
+"fx": [
+1,
+0,
+-2,
+1
+],
+"flag": "ly_temple_lit"
+},
+"fact": {
+"vi": "Năm 1070 Lý Thánh Tông cho lập Văn Miếu ở Thăng Long, thờ Khổng Tử và Chu Công.",
+"en": "In 1070 Ly Thanh Tong founded the Temple of Literature at Thang Long to honour Confucius."
+},
+"src": "vi.wikipedia Văn Miếu Hà Nội; Britannica Temple of Literature"
+},
+{
+"id": "ly_quoc_tu_giam",
+"set": "ly",
+"tags": [
+"exam",
+"court"
+],
+"illus": false,
+"who": {
+"vi": "Thầy giáo",
+"en": "The teacher"
+},
+"text": {
+"vi": "Văn Miếu đã xong. Mở trường Quốc Tử Giám chỉ cho con quan, hay cho nhiều người được học?",
+"en": "The temple is done. Shall the Imperial Academy teach only officials' sons, or admit more students?"
+},
+"L": {
+"t": {
+"vi": "Chỉ con quan",
+"en": "Officials only"
+},
+"fx": [
+-2,
+0,
+0,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Mở rộng người học",
+"en": "Admit more"
+},
+"fx": [
+2,
+0,
+-2,
+0
+]
+},
+"fact": {
+"vi": "Năm 1076 Lý Nhân Tông lập Quốc Tử Giám, trường đại học đầu tiên của nước ta.",
+"en": "In 1076 Ly Nhan Tong founded the Imperial Academy, Vietnam's first university."
+},
+"src": "vi.wikipedia Quốc Tử Giám; Toàn thư Bản kỷ Lý Nhân Tông",
+"need": "ly_temple_lit"
+},
+{
+"id": "ly_first_exam",
+"set": "ly",
+"tags": [
+"exam"
+],
+"illus": false,
+"who": {
+"vi": "Quan văn",
+"en": "A civil official"
+},
+"text": {
+"vi": "Triều đình thiếu người giỏi chữ nghĩa. Mở khoa thi Minh kinh bác học chọn người tài chăng?",
+"en": "The court lacks learned men. Shall an exam be held to choose talented scholars?"
+},
+"L": {
+"t": {
+"vi": "Tiến cử như cũ",
+"en": "Keep recommending"
+},
+"fx": [
+-1,
+0,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Mở khoa thi",
+"en": "Hold the exam"
+},
+"fx": [
+2,
+0,
+-2,
+1
+]
+},
+"fact": {
+"vi": "Năm 1075 Lý Nhân Tông mở khoa thi đầu tiên, Lê Văn Thịnh đỗ đầu.",
+"en": "In 1075 Ly Nhan Tong held the first exam; Le Van Thinh placed first."
+},
+"src": "vi.wikipedia Lê Văn Thịnh; Toàn thư Bản kỷ Lý Nhân Tông"
+},
+{
+"id": "ly_co_xa_dike",
+"set": "ly",
+"tags": [
+"flood"
+],
+"illus": false,
+"who": {
+"vi": "Quan coi đê",
+"en": "The dike officer"
+},
+"text": {
+"vi": "Sông Hồng dâng cao, nước tràn vào kinh thành. Dân xin đắp đê Cơ Xá, cần hàng vạn người.",
+"en": "The Red River floods the capital. People ask for the Co Xa dike, needing tens of thousands of workers."
+},
+"L": {
+"t": {
+"vi": "Hoãn đắp đê",
+"en": "Delay the dike"
+},
+"fx": [
+-2,
+0,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Đắp đê",
+"en": "Build the dike"
+},
+"fx": [
+2,
+-1,
+-1,
+0
+],
+"flag": "ly_dike_started"
+},
+"fact": {
+"vi": "Năm 1108 Lý Nhân Tông cho đắp đê Cơ Xá, đê đầu tiên được sử sách ghi lại.",
+"en": "In 1108 Ly Nhan Tong had the Co Xa dike built, the first dike recorded in the chronicles."
+},
+"src": "vi.wikipedia Đê Cơ Xá; Toàn thư Bản kỷ Lý Nhân Tông"
+},
+{
+"id": "ly_dike_reward",
+"set": "ly",
+"tags": [
+"flood",
+"tax"
+],
+"illus": true,
+"who": {
+"vi": "Trưởng làng",
+"en": "A village head"
+},
+"text": {
+"vi": "Đê Cơ Xá đã xong, nước lên không còn tràn vào. Dân xin thưởng thợ đê và miễn dao dịch năm nay.",
+"en": "The dike is finished and the flood is held back. Villagers ask rewards for builders and no labour dues."
+},
+"L": {
+"t": {
+"vi": "Không miễn",
+"en": "No relief"
+},
+"fx": [
+-2,
+0,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Thưởng và miễn",
+"en": "Reward and exempt"
+},
+"fx": [
+2,
+0,
+-2,
+0
+]
+},
+"fact": {
+"vi": "Minh họa: đê Cơ Xá đắp năm 1108; việc thưởng thợ và miễn dao dịch là dựng theo lệ ơn dân.",
+"en": "Illustration: the Co Xa dike was built in 1108; rewards are modelled on the Ly habit of relieving the people."
+},
+"src": "vi.wikipedia Đê Cơ Xá; vi.wikipedia Nhà Lý",
+"need": "ly_dike_started"
+},
+{
+"id": "ly_prison_cold",
+"set": "ly",
+"tags": [
+"law"
+],
+"illus": false,
+"who": {
+"vi": "Quan coi ngục",
+"en": "The jailer"
+},
+"text": {
+"vi": "Đêm đông rét thấu xương, tù nhân run lẩy bẩy trong ngục. Có nên phát chăn chiếu cho họ?",
+"en": "A bitter winter night; prisoners shiver in jail. Shall blankets and food be given to them?"
+},
+"L": {
+"t": {
+"vi": "Giữ nguyên",
+"en": "Do nothing"
+},
+"fx": [
+-1,
+0,
+1,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Phát chăn chiếu",
+"en": "Give blankets"
+},
+"fx": [
+2,
+0,
+-1,
+1
+]
+},
+"fact": {
+"vi": "Lý Thánh Tông từng thương tù nhân vì trời rét, sai phát chăn chiếu và cho ăn.",
+"en": "Ly Thanh Tong, pitying prisoners in the cold, ordered blankets and food given to them."
+},
+"src": "Toàn thư Bản kỷ Lý Thánh Tông; vi.wikipedia Lý Thánh Tông"
+},
+{
+"id": "ly_strike_first",
+"set": "ly",
+"tags": [
+"army",
+"border"
+],
+"illus": false,
+"who": {
+"vi": "Lý Thường Kiệt",
+"en": "Ly Thuong Kiet"
+},
+"text": {
+"vi": "Nhà Tống đang gom quân lương ở Ung Châu để đánh ta. Chờ giặc tới, hay đánh phủ đầu trước?",
+"en": "The Song mass troops and grain at Yong Prefecture. Wait for them, or strike first?"
+},
+"L": {
+"t": {
+"vi": "Phòng thủ chờ",
+"en": "Wait and defend"
+},
+"fx": [
+0,
+-2,
+1,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Đánh phủ đầu",
+"en": "Strike first"
+},
+"fx": [
+0,
+1,
+-2,
+2
+],
+"flag": "ly_struck_first"
+},
+"fact": {
+"vi": "Cuối 1075 Lý Thường Kiệt đánh Ung, Khâm, Liêm, phá kho lương của Tống.",
+"en": "In late 1075 Ly Thuong Kiet attacked Yong, Qin and Lian and destroyed Song supply bases."
+},
+"src": "vi.wikipedia Lý Thường Kiệt; vi.wikipedia Chiến tranh Tống - Việt 1075-1077"
+},
+{
+"id": "ly_nhu_nguyet",
+"set": "ly",
+"tags": [
+"army",
+"omen"
+],
+"illus": false,
+"who": {
+"vi": "Tướng giữ sông",
+"en": "The river general"
+},
+"text": {
+"vi": "Quách Quỳ đem đại quân Tống đến sông Như Nguyệt. Vượt sông đánh liều, hay giữ phòng tuyến?",
+"en": "Song general Guo Kui reaches the Nhu Nguyet river. Cross and attack, or hold the river line?"
+},
+"L": {
+"t": {
+"vi": "Vượt sông đánh",
+"en": "Cross and attack"
+},
+"fx": [
+0,
+-3,
+0,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Giữ phòng tuyến",
+"en": "Hold the line"
+},
+"fx": [
+1,
+0,
+-2,
+2
+]
+},
+"fact": {
+"vi": "Năm 1077 quân ta giữ phòng tuyến sông Như Nguyệt; bài thơ Nam quốc sơn hà vang lên.",
+"en": "In 1077 Vietnamese forces held the Nhu Nguyet line; the poem Nam quoc son ha rang out."
+},
+"src": "vi.wikipedia Trận Như Nguyệt; Britannica Ly Thuong Kiet",
+"need": "ly_struck_first"
+},
+{
+"id": "ly_peace_1077",
+"set": "ly",
+"tags": [
+"envoy",
+"army"
+],
+"illus": false,
+"who": {
+"vi": "Quan tiền quân",
+"en": "The vanguard officer"
+},
+"text": {
+"vi": "Quân Tống mỏi mệt, bệnh dịch lan. Thường Kiệt tính đường: truy kích hay giảng hòa?",
+"en": "Song troops are weary and sick. Thuong Kiet weighs it up: pursue them or make peace?"
+},
+"L": {
+"t": {
+"vi": "Truy kích",
+"en": "Pursue them"
+},
+"fx": [
+0,
+-2,
+-1,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Giảng hòa",
+"en": "Make peace"
+},
+"fx": [
+2,
+0,
+0,
+-1
+]
+},
+"fact": {
+"vi": "Năm 1077 Lý Thường Kiệt cho sứ sang giảng hòa, quân Tống rút về.",
+"en": "In 1077 Ly Thuong Kiet sent envoys for peace and the Song army withdrew."
+},
+"src": "vi.wikipedia Chiến tranh Tống - Việt 1075-1077; Britannica Ly Thuong Kiet",
+"need": "ly_struck_first"
+},
+{
+"id": "ly_chiem_attack",
+"set": "ly",
+"tags": [
+"army",
+"border"
+],
+"illus": false,
+"who": {
+"vi": "Thái úy",
+"en": "The grand marshal"
+},
+"text": {
+"vi": "Chiêm Thành quấy phá biên giới phía nam. Mang quân đi đánh, hay chỉ tăng đồn canh?",
+"en": "Champa raids the southern border. Send an army, or only add border posts?"
+},
+"L": {
+"t": {
+"vi": "Chỉ tăng đồn",
+"en": "Add posts only"
+},
+"fx": [
+0,
+-1,
+1,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Mang quân đánh",
+"en": "Send the army"
+},
+"fx": [
+0,
+2,
+-2,
+1
+],
+"flag": "ly_held_chiem"
+},
+"fact": {
+"vi": "Năm 1069 Lý Thánh Tông đem quân đánh Chiêm Thành và bắt được vua Chế Củ.",
+"en": "In 1069 Ly Thanh Tong led an army against Champa and captured King Che Cu."
+},
+"src": "vi.wikipedia Lý Thánh Tông; Toàn thư Bản kỷ Lý Thánh Tông"
+},
+{
+"id": "ly_che_cu",
+"set": "ly",
+"tags": [
+"border",
+"envoy"
+],
+"illus": false,
+"who": {
+"vi": "Quan tả hữu",
+"en": "A court attendant"
+},
+"text": {
+"vi": "Vua Chế Củ bị bắt, xin dâng ba châu Địa Lý, Ma Linh, Bố Chính để chuộc mình. Nhận không?",
+"en": "Captured King Che Cu offers three districts for his freedom. Accept and release him?"
+},
+"L": {
+"t": {
+"vi": "Giam giữ tiếp",
+"en": "Keep him"
+},
+"fx": [
+-2,
+0,
+1,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Nhận đất, tha vua",
+"en": "Take land, free him"
+},
+"fx": [
+2,
+0,
+1,
+-2
+]
+},
+"fact": {
+"vi": "Chế Củ dâng ba châu để chuộc mình, được Lý Thánh Tông tha về năm 1069.",
+"en": "Che Cu gave three districts as ransom and Ly Thanh Tong freed him in 1069."
+},
+"src": "vi.wikipedia Chế Củ; Toàn thư Bản kỷ Lý Thánh Tông",
+"need": "ly_held_chiem"
+},
+{
+"id": "ly_tax_flood",
+"set": "ly",
+"tags": [
+"tax",
+"flood"
+],
+"illus": false,
+"who": {
+"vi": "Quan coi thuế",
+"en": "The tax officer"
+},
+"text": {
+"vi": "Lũ lụt làm mất mùa ở nhiều nơi. Dân xin miễn thuế một năm, trong khi kho đã vơi.",
+"en": "Floods ruined harvests. People beg a year's tax exemption, though the granary is low."
+},
+"L": {
+"t": {
+"vi": "Vẫn thu thuế",
+"en": "Collect as usual"
+},
+"fx": [
+-3,
+0,
+2,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Miễn thuế",
+"en": "Waive the tax"
+},
+"fx": [
+3,
+0,
+-2,
+1
+]
+},
+"fact": {
+"vi": "Vua nhà Lý nhiều lần miễn, giảm thuế sau thiên tai, mất mùa.",
+"en": "Ly rulers repeatedly waived or cut taxes after disasters and bad harvests."
+},
+"src": "Toàn thư Bản kỷ nhà Lý; vi.wikipedia Nhà Lý"
+},
+{
+"id": "ly_drought",
+"set": "ly",
+"tags": [
+"famine",
+"omen"
+],
+"illus": true,
+"who": {
+"vi": "Quan thái sử",
+"en": "The court astrologer"
+},
+"text": {
+"vi": "Hạn hán kéo dài, đồng nứt nẻ. Lập đàn cầu mưa linh đình, hay mở kho thóc cứu đói?",
+"en": "A long drought cracks the fields. Hold a grand rain ritual, or open the granary to feed people?"
+},
+"L": {
+"t": {
+"vi": "Lập đàn cầu mưa",
+"en": "Rain ritual"
+},
+"fx": [
+-1,
+0,
+-1,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Phát thóc cứu đói",
+"en": "Open granary"
+},
+"fx": [
+2,
+0,
+-2,
+0
+]
+},
+"fact": {
+"vi": "Minh họa: vua nhà Lý có lệ cầu đảo khi hạn hán và phát chẩn khi mất mùa.",
+"en": "Illustration: Ly kings held rain prayers in drought and relieved famine."
+},
+"src": "Toàn thư Bản kỷ nhà Lý; vi.wikipedia Nhà Lý"
+},
+{
+"id": "ly_ngu_binh",
+"set": "ly",
+"tags": [
+"army",
+"famine"
+],
+"illus": false,
+"who": {
+"vi": "Tướng quân",
+"en": "The general"
+},
+"text": {
+"vi": "Quân lính đông, nuôi quân tốn lương, ruộng thiếu người. Cho lính luân phiên về cày cấy?",
+"en": "The army is large and costly, fields lack hands. Let soldiers rotate home to farm?"
+},
+"L": {
+"t": {
+"vi": "Giữ đủ quân",
+"en": "Keep full ranks"
+},
+"fx": [
+-1,
+2,
+-2,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Cho về cày cấy",
+"en": "Rotate to farms"
+},
+"fx": [
+2,
+-2,
+1,
+0
+]
+},
+"fact": {
+"vi": "Nhà Lý theo chính sách ngụ binh ư nông: lính luân phiên về làm ruộng.",
+"en": "The Ly used the policy of soldiers as farmers: troops rotated home to till."
+},
+"src": "vi.wikipedia Ngụ binh ư nông; vi.wikipedia Nhà Lý"
+},
+{
+"id": "ly_guard_pay",
+"set": "ly",
+"tags": [
+"army",
+"palace"
+],
+"illus": true,
+"who": {
+"vi": "Chỉ huy cấm quân",
+"en": "Guard commander"
+},
+"text": {
+"vi": "Cấm quân canh hoàng thành xin thêm lương thực và quần áo. Có nên tăng bổng cho họ?",
+"en": "The palace guards ask more rations and clothing. Raise their pay?"
+},
+"L": {
+"t": {
+"vi": "Từ chối",
+"en": "Refuse"
+},
+"fx": [
+0,
+-2,
+1,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Tăng bổng",
+"en": "Raise pay"
+},
+"fx": [
+0,
+2,
+-2,
+0
+]
+},
+"fact": {
+"vi": "Minh họa: nhà Lý có Cấm quân bảo vệ vua và kinh thành; việc tăng bổng là cảnh dựng.",
+"en": "Illustration: the Ly had a Palace Guard; the pay request is an invented scene."
+},
+"src": "vi.wikipedia Nhà Lý; Toàn thư Bản kỷ nhà Lý"
+},
+{
+"id": "ly_van_don",
+"set": "ly",
+"tags": [
+"trade"
+],
+"illus": false,
+"who": {
+"vi": "Thương nhân",
+"en": "A merchant"
+},
+"text": {
+"vi": "Thuyền buôn Java, Lộ Lạc, Xiêm La xin vào buôn bán ở vùng biển Hải Đông. Lập trang Vân Đồn chăng?",
+"en": "Ships from Java, Lo Lac and Siam ask to trade on the Hai Dong coast. Found Van Don?"
+},
+"L": {
+"t": {
+"vi": "Từ chối",
+"en": "Refuse"
+},
+"fx": [
+-1,
+0,
+1,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Lập trang Vân Đồn",
+"en": "Found Van Don"
+},
+"fx": [
+0,
+-1,
+2,
+0
+],
+"flag": "ly_open_port"
+},
+"fact": {
+"vi": "Năm 1149 Lý Anh Tông cho thuyền Java, Lộ Lạc, Xiêm La vào buôn, lập trang Vân Đồn.",
+"en": "In 1149 Ly Anh Tong let Java, Lo Lac and Siam ships trade and set up Van Don."
+},
+"src": "vi.wikipedia Vân Đồn; Toàn thư Bản kỷ Lý Anh Tông"
+},
+{
+"id": "ly_van_don_dispute",
+"set": "ly",
+"tags": [
+"trade",
+"law"
+],
+"illus": true,
+"who": {
+"vi": "Quan trấn Vân Đồn",
+"en": "Van Don governor"
+},
+"text": {
+"vi": "Thương nhân ngoại quốc cãi nhau với dân bản địa về tiền thuế hàng. Xử theo luật ta hay nể khách?",
+"en": "A foreign trader quarrels with locals over duties. Judge by our law, or favour the guest?"
+},
+"L": {
+"t": {
+"vi": "Xử theo luật ta",
+"en": "Our law"
+},
+"fx": [
+1,
+0,
+-1,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Nể khách",
+"en": "Favour guest"
+},
+"fx": [
+-1,
+0,
+2,
+-1
+]
+},
+"fact": {
+"vi": "Minh họa: Vân Đồn lập năm 1149 để thu hút thương thuyền; vụ cãi vã là cảnh dựng.",
+"en": "Illustration: Van Don was founded in 1149 to attract traders; the dispute is invented."
+},
+"src": "vi.wikipedia Vân Đồn; Britannica Van Don",
+"need": "ly_open_port"
+},
+{
+"id": "ly_border_market",
+"set": "ly",
+"tags": [
+"border",
+"trade"
+],
+"illus": false,
+"who": {
+"vi": "Quan trấn biên",
+"en": "Border governor"
+},
+"text": {
+"vi": "Dân hai bên biên giới muốn họp chợ ở Vĩnh Bình, đổi muối lấy vải. Có cho họp chợ không?",
+"en": "Border folk want a market at Vinh Binh, trading salt for cloth. Allow it?"
+},
+"L": {
+"t": {
+"vi": "Cấm họp chợ",
+"en": "Forbid it"
+},
+"fx": [
+-2,
+0,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Cho họp chợ",
+"en": "Allow it"
+},
+"fx": [
+1,
+0,
+1,
+-1
+]
+},
+"fact": {
+"vi": "Nhà Lý và nhà Tống có trao đổi hàng hóa ở Vĩnh Bình trại nơi biên giới.",
+"en": "The Ly and Song exchanged goods at the Vinh Binh border post."
+},
+"src": "vi.wikipedia Nhà Lý; Toàn thư Bản kỷ nhà Lý"
+},
+{
+"id": "ly_song_envoy",
+"set": "ly",
+"tags": [
+"envoy",
+"court"
+],
+"illus": true,
+"who": {
+"vi": "Sứ nhà Tống",
+"en": "The Song envoy"
+},
+"text": {
+"vi": "Sứ Tống đòi vua phải ra đón và quỳ lạy như chư hầu. Hay đưa lễ vật hậu hĩnh để êm chuyện?",
+"en": "The Song envoy demands the king kneel as a vassal. Or send rich gifts and smooth things over?"
+},
+"L": {
+"t": {
+"vi": "Không quỳ lạy",
+"en": "Refuse to kneel"
+},
+"fx": [
+0,
+1,
+1,
+-2
+]
+},
+"R": {
+"t": {
+"vi": "Tặng lễ hậu",
+"en": "Rich gifts"
+},
+"fx": [
+1,
+0,
+-2,
+0
+]
+},
+"fact": {
+"vi": "Minh họa: nhà Lý xưng đế trong nước nhưng vẫn giữ lệ cống sứ với Tống để giữ hòa.",
+"en": "Illustration: the Ly styled themselves emperors at home yet kept tribute ties with the Song."
+},
+"src": "vi.wikipedia Nhà Lý; Britannica Ly dynasty"
+},
+{
+"id": "ly_dai_viet",
+"set": "ly",
+"tags": [
+"court",
+"omen"
+],
+"illus": false,
+"who": {
+"vi": "Quan thái sư",
+"en": "The grand tutor"
+},
+"text": {
+"vi": "Nước ta đã lớn mạnh. Có nên đổi quốc hiệu thành Đại Việt và mở đại lễ không?",
+"en": "Our land has grown strong. Shall it be renamed Dai Viet with a great ceremony?"
+},
+"L": {
+"t": {
+"vi": "Giữ tên cũ",
+"en": "Keep the name"
+},
+"fx": [
+0,
+0,
+1,
+-2
+]
+},
+"R": {
+"t": {
+"vi": "Đổi quốc hiệu",
+"en": "Rename the realm"
+},
+"fx": [
+1,
+0,
+-2,
+3
+]
+},
+"fact": {
+"vi": "Năm 1054 Lý Thánh Tông đổi quốc hiệu từ Đại Cồ Việt thành Đại Việt.",
+"en": "In 1054 Ly Thanh Tong changed the realm's name from Dai Co Viet to Dai Viet."
+},
+"src": "vi.wikipedia Lý Thánh Tông; vi.wikipedia Đại Việt"
+},
+{
+"id": "ly_y_lan",
+"set": "ly",
+"tags": [
+"court",
+"palace"
+],
+"illus": false,
+"who": {
+"vi": "Thái hậu Ỷ Lan",
+"en": "Empress Dowager Y Lan"
+},
+"text": {
+"vi": "Vua còn nhỏ, các quan tranh quyền. Thái hậu tự điều hành, hay giao hẳn cho quan phụ chính?",
+"en": "The boy king is young and officials squabble. Rule personally, or hand all to the regents?"
+},
+"L": {
+"t": {
+"vi": "Giao quan phụ chính",
+"en": "Hand to regents"
+},
+"fx": [
+0,
+-1,
+1,
+-2
+]
+},
+"R": {
+"t": {
+"vi": "Tự nhiếp chính",
+"en": "Rule personally"
+},
+"fx": [
+1,
+0,
+-1,
+2
+]
+},
+"fact": {
+"vi": "Thái hậu Ỷ Lan nhiếp chính cho vua Lý Nhân Tông khi còn nhỏ.",
+"en": "Empress Dowager Y Lan acted as regent for the child king Ly Nhan Tong."
+},
+"src": "vi.wikipedia Ỷ Lan; Toàn thư Bản kỷ Lý Nhân Tông"
+},
+{
+"id": "ly_three_princes",
+"set": "ly",
+"tags": [
+"rebellion",
+"palace"
+],
+"illus": false,
+"who": {
+"vi": "Thái bảo",
+"en": "The grand guardian"
+},
+"text": {
+"vi": "Vua mới mất, ba vương Đông Chinh, Dực Thánh, Vũ Đức đem quân vây thành tranh ngôi. Xử sao?",
+"en": "The old king is dead; three princes surround the city for the throne. Crush or conciliate?"
+},
+"L": {
+"t": {
+"vi": "Dẹp ngay",
+"en": "Crush them"
+},
+"fx": [
+-1,
+1,
+-1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Khuyên hòa",
+"en": "Conciliate"
+},
+"fx": [
+1,
+-1,
+0,
+-2
+]
+},
+"fact": {
+"vi": "Năm 1028 loạn Tam vương nổ ra sau khi Lý Thái Tổ mất; Lý Thái Tông dẹp yên.",
+"en": "In 1028 the Three Princes revolt broke out after Ly Thai To died; Ly Thai Tong crushed it."
+},
+"src": "vi.wikipedia Loạn Tam vương; Toàn thư Bản kỷ Lý Thái Tông"
+},
+{
+"id": "ly_late_rebels",
+"set": "ly",
+"tags": [
+"rebellion",
+"army"
+],
+"illus": false,
+"who": {
+"vi": "Cận thần",
+"en": "A close aide"
+},
+"text": {
+"vi": "Cuối đời Lý, Đoàn Thượng, Nguyễn Nùng nổi quân khắp nơi. Dùng quân triều, hay nhờ họ Trần?",
+"en": "Late Ly: Doan Thuong and Nguyen Nung raise armies. Use court troops, or ask the Tran clan?"
+},
+"L": {
+"t": {
+"vi": "Dùng quân triều",
+"en": "Court troops"
+},
+"fx": [
+-1,
+-2,
+0,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Nhờ họ Trần",
+"en": "Ask the Tran clan"
+},
+"fx": [
+0,
+2,
+0,
+-3
+]
+},
+"fact": {
+"vi": "Cuối đời Lý nhiều thế lực nổi dậy; vua Cao Tông nhờ họ Trần ở Hải Ấp dẹp loạn.",
+"en": "Late Ly saw many revolts; King Cao Tong sought help from the Tran clan of Hai Ap."
+},
+"src": "vi.wikipedia Lý Cao Tông; vi.wikipedia Trần Thủ Độ"
+},
+{
+"id": "tr_ha_de_su",
+"set": "tran",
+"tags": [
+"flood",
+"law"
+],
+"illus": false,
+"who": {
+"vi": "Quan Hà đê sứ",
+"en": "The dike commissioner"
+},
+"text": {
+"vi": "Mùa lũ sắp đến. Xin đắp đê dọc sông lớn và đặt quan chuyên coi đê, bệ hạ chuẩn không?",
+"en": "Flood season nears. Shall we raise dikes along the great rivers and appoint officers to guard them?"
+},
+"L": {
+"t": {
+"vi": "Để năm sau",
+"en": "Wait a year"
+},
+"fx": [
+-2,
+0,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Chuẩn tấu, đắp đê",
+"en": "Approve the dikes"
+},
+"fx": [
+2,
+0,
+-2,
+0
+],
+"flag": "tr_built_dike"
+},
+"fact": {
+"vi": "Năm 1248 nhà Trần cho đắp đê quai vạc dọc các sông lớn và đặt chức Hà đê sứ để trông coi.",
+"en": "In 1248 the Tran had dikes built along the big rivers and created the post of Ha de su to oversee them."
+},
+"src": "Toàn thư; Wikipedia vi Nhà Trần"
+},
+{
+"id": "tr_dike_flood",
+"set": "tran",
+"tags": [
+"flood",
+"army"
+],
+"illus": true,
+"who": {
+"vi": "Hà đê sứ",
+"en": "The dike commissioner"
+},
+"text": {
+"vi": "Nước sông dâng cao, đê chỗ nọ chỗ kia rỉ nước. Xin gọi dân đinh hộ đê ngay!",
+"en": "The river is rising and the dike is seeping in places. Call the young men out to guard it now!"
+},
+"L": {
+"t": {
+"vi": "Đợi nước rút",
+"en": "Wait it out"
+},
+"fx": [
+-3,
+0,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Gọi dân đinh hộ đê",
+"en": "Call out the men"
+},
+"fx": [
+2,
+0,
+-1,
+1
+]
+},
+"fact": {
+"vi": "Minh họa: nhà Trần coi đê là việc lớn, có quan chuyên trách và huy động dân đắp, giữ đê khi nước lên.",
+"en": "Illustration: the Tran treated dikes as a major duty, with dedicated officials and labour levies for dike work."
+},
+"src": "Toàn thư; Wikipedia vi Hà đê sứ",
+"need": "tr_built_dike"
+},
+{
+"id": "tr_dien_hong",
+"set": "tran",
+"tags": [
+"army",
+"court"
+],
+"illus": false,
+"who": {
+"vi": "Thượng hoàng Nhân Tông",
+"en": "Retired emperor Nhan Tong"
+},
+"text": {
+"vi": "Giặc Nguyên sắp tràn sang. Hãy mời các bô lão về điện Diên Hồng hỏi: đánh hay hòa?",
+"en": "The Yuan are about to invade. Invite the village elders to Dien Hong hall and ask: fight or make peace?"
+},
+"L": {
+"t": {
+"vi": "Triều đình tự quyết",
+"en": "Decide at court"
+},
+"fx": [
+-2,
+0,
+0,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Mời bô lão họp",
+"en": "Gather the elders"
+},
+"fx": [
+2,
+1,
+-1,
+0
+]
+},
+"fact": {
+"vi": "Năm 1284 hội nghị Diên Hồng họp các bô lão; mọi người đồng thanh xin đánh.",
+"en": "In 1284 the Dien Hong conference gathered village elders, who answered as one: fight."
+},
+"src": "Toàn thư; Wikipedia vi Hội nghị Diên Hồng"
+},
+{
+"id": "tr_binh_than",
+"set": "tran",
+"tags": [
+"army",
+"court"
+],
+"illus": false,
+"who": {
+"vi": "Quan Thượng tướng",
+"en": "The senior general"
+},
+"text": {
+"vi": "Giặc ở biên giới. Xin họp vương hầu và tướng sĩ ở bến Bình Than bàn kế đánh giữ.",
+"en": "The enemy is at the border. Let us summon princes and generals at Binh Than to plan the defence."
+},
+"L": {
+"t": {
+"vi": "Bàn trong cung",
+"en": "Plan in the palace"
+},
+"fx": [
+0,
+-2,
+1,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Họp ở Bình Than",
+"en": "Meet at Binh Than"
+},
+"fx": [
+0,
+2,
+-1,
+0
+]
+},
+"fact": {
+"vi": "Năm 1282 vua Trần họp vương hầu, tướng lĩnh ở bến Bình Than bàn kế chống Nguyên.",
+"en": "In 1282 the Tran king met princes and commanders at Binh Than to plan resistance to the Yuan."
+},
+"src": "Toàn thư; Wikipedia vi Hội nghị Bình Than"
+},
+{
+"id": "tr_giang_vo",
+"set": "tran",
+"tags": [
+"army",
+"exam"
+],
+"illus": false,
+"who": {
+"vi": "Quan Tư mã",
+"en": "The military marshal"
+},
+"text": {
+"vi": "Tướng trẻ thiếu người dạy binh pháp. Xin lập Giảng võ đường ở kinh thành.",
+"en": "Young officers lack teachers of strategy. Let us found a military academy in the capital."
+},
+"L": {
+"t": {
+"vi": "Hoãn lại",
+"en": "Postpone"
+},
+"fx": [
+0,
+-2,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Lập Giảng võ đường",
+"en": "Open the academy"
+},
+"fx": [
+0,
+2,
+-2,
+0
+],
+"flag": "tr_war_school"
+},
+"fact": {
+"vi": "Năm 1253 nhà Trần lập Giảng võ đường để luyện tập và giảng dạy võ nghệ.",
+"en": "In 1253 the Tran founded the Giang vo Duong, a hall for military training and teaching."
+},
+"src": "Toàn thư; Wikipedia vi Nhà Trần"
+},
+{
+"id": "tr_hich_tuong_si",
+"set": "tran",
+"tags": [
+"army",
+"omen"
+],
+"illus": false,
+"who": {
+"vi": "Trần Hưng Đạo",
+"en": "Tran Hung Dao"
+},
+"text": {
+"vi": "Giặc Nguyên sắp sang. Tôi định viết bài hịch khích lệ tướng sĩ học binh pháp, bệ hạ cho đọc chứ?",
+"en": "The Yuan will soon invade. I mean to write an address urging officers to study strategy. May it be read?"
+},
+"L": {
+"t": {
+"vi": "Để tướng tự lo",
+"en": "Leave it to them"
+},
+"fx": [
+0,
+-2,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Cho đọc hịch",
+"en": "Read the address"
+},
+"fx": [
+0,
+3,
+-1,
+0
+]
+},
+"fact": {
+"vi": "Trần Hưng Đạo viết Hịch tướng sĩ trước cuộc kháng chiến chống Nguyên (năm viết còn tranh luận), khuyên học Binh thư.",
+"en": "Tran Hung Dao wrote the Hich tuong si before the war against the Yuan (its year is debated), urging study of strategy."
+},
+"src": "Wikipedia vi Hịch tướng sĩ; Toàn thư",
+"need": "tr_war_school"
+},
+{
+"id": "tr_sat_that",
+"set": "tran",
+"tags": [
+"army",
+"law"
+],
+"illus": false,
+"who": {
+"vi": "Quan Khu mật",
+"en": "The military councillor"
+},
+"text": {
+"vi": "Cần thêm quân. Xin tuyển lính theo hộ để chuẩn bị chống giặc Nguyên-Mông.",
+"en": "More troops are needed. Draft men by household to prepare against the Mongol-Yuan."
+},
+"L": {
+"t": {
+"vi": "Chỉ nhận người xin",
+"en": "Volunteers only"
+},
+"fx": [
+1,
+-2,
+0,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Tuyển theo hộ",
+"en": "Draft by household"
+},
+"fx": [
+-1,
+2,
+0,
+0
+]
+},
+"fact": {
+"vi": "Thời kháng Nguyên-Mông, nhà Trần huy động quân đội và cả quân dân các lộ; câu hỏi ở đây là tình huống minh họa.",
+"en": "In the wars against the Mongol-Yuan the Tran mobilised troops and local forces; this card is an illustrative situation."
+},
+"src": "Toàn thư (huy động quân đội); tình huống minh họa"
+},
+{
+"id": "tr_thuong_hoang",
+"set": "tran",
+"tags": [
+"court",
+"palace"
+],
+"illus": false,
+"who": {
+"vi": "Thái thượng hoàng",
+"en": "The retired emperor"
+},
+"text": {
+"vi": "Ta đã nhường ngôi nhưng vẫn muốn cùng vua xét việc lớn. Con có bằng lòng?",
+"en": "I have handed over the throne, yet I wish to share in weighty decisions. Do you agree?"
+},
+"L": {
+"t": {
+"vi": "Xin tự quyết",
+"en": "Ask to rule alone"
+},
+"fx": [
+0,
+-1,
+0,
+2
+]
+},
+"R": {
+"t": {
+"vi": "Bằng lòng",
+"en": "Agree"
+},
+"fx": [
+1,
+1,
+0,
+-2
+]
+},
+"fact": {
+"vi": "Các vua Trần thường nhường ngôi sớm, lên làm Thái thượng hoàng và vẫn cùng vua trị nước.",
+"en": "Tran kings often abdicated early and, as Thai thuong hoang, kept helping to govern."
+},
+"src": "Toàn thư; Britannica Tran dynasty"
+},
+{
+"id": "tr_khoa_thi",
+"set": "tran",
+"tags": [
+"exam",
+"court"
+],
+"illus": false,
+"who": {
+"vi": "Quan Hàn lâm",
+"en": "The court scholar"
+},
+"text": {
+"vi": "Muốn có quan giỏi, nên mở khoa thi chọn Thái học sinh bằng văn chương, không chỉ theo dòng dõi.",
+"en": "To find able officials, hold exams for Thai hoc sinh by merit of writing, not by birth alone."
+},
+"L": {
+"t": {
+"vi": "Dùng người cũ",
+"en": "Keep old ways"
+},
+"fx": [
+0,
+0,
+1,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Mở khoa thi",
+"en": "Hold the exam"
+},
+"fx": [
+1,
+0,
+-2,
+1
+],
+"flag": "tr_exam_open"
+},
+"fact": {
+"vi": "Năm 1232 nhà Trần mở khoa thi Thái học sinh đầu tiên.",
+"en": "In 1232 the Tran held the first Thai hoc sinh examination."
+},
+"src": "Toàn thư; Wikipedia vi Khoa cử Việt Nam"
+},
+{
+"id": "tr_trang_nguyen",
+"set": "tran",
+"tags": [
+"exam",
+"court"
+],
+"illus": false,
+"who": {
+"vi": "Quan Lễ bộ",
+"en": "The rites official"
+},
+"text": {
+"vi": "Khoa thi đã có tiếng. Xin đặt danh hiệu tam khôi: trạng nguyên, bảng nhãn, thám hoa cho người đỗ đầu.",
+"en": "The exam has won fame. Let us create top titles for the best: trang nguyen, bang nhan, tham hoa."
+},
+"L": {
+"t": {
+"vi": "Chưa cần",
+"en": "Not now"
+},
+"fx": [
+0,
+0,
+1,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Đặt tam khôi",
+"en": "Create the titles"
+},
+"fx": [
+1,
+0,
+-1,
+2
+]
+},
+"fact": {
+"vi": "Năm 1247 nhà Trần bắt đầu đặt tam khôi: trạng nguyên, bảng nhãn, thám hoa.",
+"en": "In 1247 the Tran began awarding the three top degrees: trang nguyen, bang nhan, tham hoa."
+},
+"src": "Toàn thư; Wikipedia vi Trạng nguyên",
+"need": "tr_exam_open"
+},
+{
+"id": "tr_han_thuyen_nom",
+"set": "tran",
+"tags": [
+"court",
+"exam"
+],
+"illus": false,
+"who": {
+"vi": "Hàn Thuyên",
+"en": "Han Thuyen"
+},
+"text": {
+"vi": "Thần làm thơ phú bằng chữ Nôm cho dân dễ hiểu. Xin bệ hạ khuyến khích.",
+"en": "I compose verse in the Nom script so common folk can follow it. I ask Your Majesty to encourage it."
+},
+"L": {
+"t": {
+"vi": "Chỉ dùng chữ Hán",
+"en": "Han script only"
+},
+"fx": [
+-1,
+0,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Khuyến khích chữ Nôm",
+"en": "Encourage Nom"
+},
+"fx": [
+1,
+0,
+-1,
+1
+],
+"flag": "tr_nom_ok"
+},
+"fact": {
+"vi": "Hàn Thuyên nổi tiếng làm thơ phú bằng chữ Nôm, nhất là bài văn tế cá sấu năm 1282.",
+"en": "Han Thuyen was noted for writing in Nom, notably a text about a crocodile in 1282."
+},
+"src": "Toàn thư; Wikipedia vi Hàn Thuyên"
+},
+{
+"id": "tr_nom_lan_rong",
+"set": "tran",
+"tags": [
+"court",
+"temple"
+],
+"illus": true,
+"who": {
+"vi": "Quan Nho học",
+"en": "A Confucian scholar"
+},
+"text": {
+"vi": "Thơ Nôm lan khắp chợ quê. Có người chê quê mùa, xin cấm. Bệ hạ nghĩ sao?",
+"en": "Nom verse spreads through village markets. Some call it crude and ask for a ban. What say you?"
+},
+"L": {
+"t": {
+"vi": "Cấm cho trang nhã",
+"en": "Ban it"
+},
+"fx": [
+-2,
+0,
+0,
+2
+]
+},
+"R": {
+"t": {
+"vi": "Cứ để dân làm",
+"en": "Let people write"
+},
+"fx": [
+2,
+0,
+0,
+-1
+]
+},
+"fact": {
+"vi": "Minh họa: thời Trần chữ Nôm phát triển, thơ văn Nôm xuất hiện song song với văn chữ Hán.",
+"en": "Illustration: under the Tran the Nom script grew and Nom writing appeared beside Han-script literature."
+},
+"src": "Wikipedia vi Chữ Nôm; Britannica Vietnamese literature",
+"need": "tr_nom_ok"
+},
+{
+"id": "tr_truc_lam",
+"set": "tran",
+"tags": [
+"temple",
+"court"
+],
+"illus": false,
+"who": {
+"vi": "Thượng hoàng Nhân Tông",
+"en": "Retired emperor Nhan Tong"
+},
+"text": {
+"vi": "Ta muốn lên núi Yên Tử tu hành, lập phái Thiền riêng. Triều đình có giúp dựng chùa không?",
+"en": "I wish to retreat to Yen Tu and found a Zen school. Will the court help build the temples?"
+},
+"L": {
+"t": {
+"vi": "Tự lo lấy",
+"en": "Fend for yourself"
+},
+"fx": [
+-1,
+0,
+1,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Giúp dựng chùa",
+"en": "Help build"
+},
+"fx": [
+1,
+0,
+-2,
+0
+]
+},
+"fact": {
+"vi": "Trần Nhân Tông xuất gia ở Yên Tử khoảng 1299 và lập Thiền phái Trúc Lâm.",
+"en": "Tran Nhan Tong became a monk at Yen Tu around 1299 and founded the Truc Lam Zen school."
+},
+"src": "Wikipedia vi Trần Nhân Tông; Britannica Tran Nhan Tong"
+},
+{
+"id": "tr_huyen_tran",
+"set": "tran",
+"tags": [
+"envoy",
+"border"
+],
+"illus": false,
+"who": {
+"vi": "Sứ giả Chiêm Thành",
+"en": "The Champa envoy"
+},
+"text": {
+"vi": "Vua Chế Mân xin cưới công chúa và dâng hai châu Ô, Lý làm sính lễ. Bệ hạ gả chăng?",
+"en": "King Che Man asks for a princess's hand and offers the two provinces of O and Ly. Will you agree?"
+},
+"L": {
+"t": {
+"vi": "Từ chối",
+"en": "Refuse"
+},
+"fx": [
+-1,
+0,
+0,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Gả công chúa",
+"en": "Grant the match"
+},
+"fx": [
+2,
+0,
+1,
+-2
+]
+},
+"fact": {
+"vi": "Năm 1306 công chúa Huyền Trân được gả cho vua Chế Mân; Chiêm Thành dâng châu Ô và châu Lý.",
+"en": "In 1306 Princess Huyen Tran married King Che Man and Champa gave up the provinces of O and Ly."
+},
+"src": "Toàn thư; Wikipedia vi Huyền Trân"
+},
+{
+"id": "tr_van_don",
+"set": "tran",
+"tags": [
+"trade",
+"border"
+],
+"illus": false,
+"who": {
+"vi": "Thương nhân ngoại quốc",
+"en": "A foreign merchant"
+},
+"text": {
+"vi": "Thuyền buôn chúng tôi muốn cập cảng Vân Đồn nhiều hơn. Xin cho mở rộng buôn bán.",
+"en": "Our merchant ships wish to call at Van Don more often. Please widen the trade."
+},
+"L": {
+"t": {
+"vi": "Giữ như cũ",
+"en": "Keep it as is"
+},
+"fx": [
+-1,
+0,
+0,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Mở rộng Vân Đồn",
+"en": "Widen the port"
+},
+"fx": [
+1,
+0,
+2,
+-1
+],
+"flag": "tr_van_don_open"
+},
+"fact": {
+"vi": "Vân Đồn là thương cảng ở vùng biển Đông Bắc, đón thuyền buôn nước ngoài từ thời Lý sang thời Trần.",
+"en": "Van Don, a harbour in the north-east, received foreign trading ships from the Ly into the Tran era."
+},
+"src": "Toàn thư; Wikipedia vi Vân Đồn"
+},
+{
+"id": "tr_hai_tac",
+"set": "tran",
+"tags": [
+"trade",
+"army"
+],
+"illus": true,
+"who": {
+"vi": "Quan trấn Vân Đồn",
+"en": "The Van Don commander"
+},
+"text": {
+"vi": "Thuyền buôn đông nên đã có buôn lậu và cướp biển quanh Vân Đồn. Xin thêm thủy quân tuần biển.",
+"en": "With so many ships, smuggling and piracy now plague Van Don. We need more naval patrols."
+},
+"L": {
+"t": {
+"vi": "Mặc kệ",
+"en": "Ignore it"
+},
+"fx": [
+-2,
+0,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Thêm thủy quân",
+"en": "More patrol boats"
+},
+"fx": [
+0,
+2,
+-2,
+0
+]
+},
+"fact": {
+"vi": "Minh họa: cảng buôn lớn như Vân Đồn thường có quân canh giữ vùng biển để bảo vệ thương mại.",
+"en": "Illustration: busy ports such as Van Don were guarded by troops to protect trade at sea."
+},
+"src": "Wikipedia vi Vân Đồn; Toàn thư",
+"need": "tr_van_don_open"
+},
+{
+"id": "tr_tien_giay",
+"set": "tran",
+"tags": [
+"trade",
+"law"
+],
+"illus": false,
+"who": {
+"vi": "Tể tướng Hồ Quý Ly",
+"en": "Chancellor Ho Quy Ly"
+},
+"text": {
+"vi": "Kho thiếu đồng. Xin phát hành tiền giấy Thông bảo hội sao và thu đồng về kho.",
+"en": "The mint lacks copper. Let us issue paper notes, Thong bao hoi sao, and call in coins."
+},
+"L": {
+"t": {
+"vi": "Phát hành tiền giấy",
+"en": "Issue paper notes"
+},
+"fx": [
+-2,
+0,
+3,
+0
+],
+"flag": "tr_paper_issued"
+},
+"R": {
+"t": {
+"vi": "Giữ tiền đồng",
+"en": "Keep copper"
+},
+"fx": [
+1,
+0,
+-1,
+0
+]
+},
+"fact": {
+"vi": "Năm 1396 Hồ Quý Ly cho phát hành tiền giấy Thông bảo hội sao, thu đồng của dân.",
+"en": "In 1396 Ho Quy Ly issued paper money, Thong bao hoi sao, and collected the people's copper coins."
+},
+"src": "Toàn thư; Wikipedia vi Hồ Quý Ly"
+},
+{
+"id": "tr_tien_gia",
+"set": "tran",
+"tags": [
+"trade",
+"law"
+],
+"illus": true,
+"who": {
+"vi": "Quan Tào vận",
+"en": "The finance clerk"
+},
+"text": {
+"vi": "Tiền giấy mới ra đã có kẻ làm giả. Bệ hạ xử thế nào?",
+"en": "Paper notes have only just appeared and forgers are at work. How will you answer?"
+},
+"L": {
+"t": {
+"vi": "Trị nặng kẻ làm giả",
+"en": "Punish forgers hard"
+},
+"fx": [
+-1,
+0,
+1,
+2
+]
+},
+"R": {
+"t": {
+"vi": "Răn nhẹ",
+"en": "Let them off lightly"
+},
+"fx": [
+1,
+0,
+-2,
+-1
+]
+},
+"fact": {
+"vi": "Minh họa: khi phát hành tiền giấy 1396, nhà nước cấm và trị nặng việc làm giả.",
+"en": "Illustration: with the 1396 paper money, the state banned forgery and punished it heavily."
+},
+"src": "Toàn thư; Wikipedia vi Thông bảo hội sao",
+"need": "tr_paper_issued"
+},
+{
+"id": "tr_thue_mat_mua",
+"set": "tran",
+"tags": [
+"tax",
+"famine"
+],
+"illus": true,
+"who": {
+"vi": "Quan lộ Thanh Hóa",
+"en": "The Thanh Hoa governor"
+},
+"text": {
+"vi": "Năm nay mất mùa. Dân xin giảm thuế ruộng và thuế đinh. Bệ hạ tính sao?",
+"en": "The harvest failed. People ask to ease the land tax and the head tax. What is your decision?"
+},
+"L": {
+"t": {
+"vi": "Vẫn thu đủ",
+"en": "Collect in full"
+},
+"fx": [
+-2,
+0,
+2,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Giảm thuế",
+"en": "Ease the taxes"
+},
+"fx": [
+2,
+0,
+-2,
+0
+]
+},
+"fact": {
+"vi": "Minh họa: nhà Trần thu thuế ruộng và thuế đinh (thân), và có khi miễn giảm khi mất mùa.",
+"en": "Illustration: the Tran levied land and head taxes, and at times waived or cut them after bad harvests."
+},
+"src": "Toàn thư; Wikipedia vi Nhà Trần"
+},
+{
+"id": "tr_dien_trang",
+"set": "tran",
+"tags": [
+"law",
+"court"
+],
+"illus": false,
+"who": {
+"vi": "Vương hầu họ Trần",
+"en": "A Tran prince"
+},
+"text": {
+"vi": "Xin cho thần chiêu dân nghèo khai hoang đất ven biển, lập điền trang riêng.",
+"en": "Allow me to gather landless folk to clear coastal land and set up my own estate."
+},
+"L": {
+"t": {
+"vi": "Không cho",
+"en": "Refuse"
+},
+"fx": [
+1,
+-2,
+0,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Cho lập điền trang",
+"en": "Grant the estates"
+},
+"fx": [
+-1,
+2,
+0,
+-1
+]
+},
+"fact": {
+"vi": "Nhà Trần cho vương hầu, công chúa chiêu dân nghèo khai hoang lập điền trang (từ năm 1266).",
+"en": "The Tran let princes and princesses gather poor people to clear land and found estates (from 1266)."
+},
+"src": "Toàn thư; Wikipedia vi Điền trang"
+},
+{
+"id": "tr_ngo_be",
+"set": "tran",
+"tags": [
+"rebellion",
+"famine"
+],
+"illus": false,
+"who": {
+"vi": "Quan Tri phủ",
+"en": "The prefect"
+},
+"text": {
+"vi": "Ngô Bệ tụ nông dân đói ở Hải Dương nổi dậy. Đánh dẹp hay chiêu dụ?",
+"en": "Ngo Be has rallied hungry peasants in Hai Duong. Crush the revolt or try to win them over?"
+},
+"L": {
+"t": {
+"vi": "Chiêu dụ, chẩn đói",
+"en": "Win them over"
+},
+"fx": [
+1,
+-1,
+0,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Đem quân đánh dẹp",
+"en": "Send troops"
+},
+"fx": [
+-1,
+2,
+-2,
+0
+]
+},
+"fact": {
+"vi": "Ngô Bệ nổi dậy ở vùng Hải Dương khoảng 1344-1360, cùng nông dân đói khổ cuối thời Trần.",
+"en": "Ngo Be led a peasant revolt in the Hai Duong area around 1344-1360 in the late Tran."
+},
+"src": "Toàn thư; Wikipedia vi Khởi nghĩa Ngô Bệ"
+},
+{
+"id": "tr_dai_thuy_tai",
+"set": "tran",
+"tags": [
+"flood",
+"famine"
+],
+"illus": true,
+"who": {
+"vi": "Quan Thường bình",
+"en": "The granary officer"
+},
+"text": {
+"vi": "Lụt lớn trôi nhà, dân đói. Kho thóc còn ít. Có mở kho phát chẩn?",
+"en": "A great flood swept away homes and people starve. The granary holds little. Open it for relief?"
+},
+"L": {
+"t": {
+"vi": "Giữ kho",
+"en": "Hold the stock"
+},
+"fx": [
+-3,
+0,
+2,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Mở kho phát chẩn",
+"en": "Open the granary"
+},
+"fx": [
+3,
+0,
+-2,
+0
+]
+},
+"fact": {
+"vi": "Minh họa: sử cũ ghi nhiều lần lụt, đói thời Trần và việc nhà nước phát thóc cứu dân.",
+"en": "Illustration: the chronicles record repeated floods and famines in the Tran era and grain relief."
+},
+"src": "Toàn thư; Wikipedia vi Nhà Trần"
+},
+{
+"id": "tr_chu_van_an",
+"set": "tran",
+"tags": [
+"court",
+"exam"
+],
+"illus": false,
+"who": {
+"vi": "Thầy Chu Văn An",
+"en": "Master Chu Van An"
+},
+"text": {
+"vi": "Bảy kẻ nịnh thần làm hại triều chính. Thần dâng sớ xin xử chém. Bệ hạ nghe không?",
+"en": "Seven flatterers harm the court. I submit a memorial asking for their execution. Will you heed it?"
+},
+"L": {
+"t": {
+"vi": "Gạt đi",
+"en": "Brush it aside"
+},
+"fx": [
+-2,
+0,
+1,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Nghe lời thầy",
+"en": "Heed the master"
+},
+"fx": [
+2,
+-1,
+0,
+0
+]
+},
+"fact": {
+"vi": "Chu Văn An dâng Thất trảm sớ không được vua nghe, bèn treo mũ từ quan về Chí Linh.",
+"en": "Chu Van An's memorial against seven officials went unheeded, so he resigned and retired to Chi Linh."
+},
+"src": "Wikipedia vi Chu Văn An; Britannica Chu Van An"
+},
+{
+"id": "tr_su_ky",
+"set": "tran",
+"tags": [
+"court",
+"exam"
+],
+"illus": false,
+"who": {
+"vi": "Lê Văn Hưu",
+"en": "Le Van Huu"
+},
+"text": {
+"vi": "Thần xin dâng bộ sử Đại Việt sử ký chép từ Triệu Vũ Vương đến nhà Lý. Xin bệ hạ xem xét.",
+"en": "I present the Dai Viet su ky, covering history from Trieu Vu Vuong to the Ly. May Your Majesty review it?"
+},
+"L": {
+"t": {
+"vi": "Cất vào kho sách",
+"en": "Shelve it"
+},
+"fx": [
+0,
+0,
+1,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Khen thưởng",
+"en": "Praise and reward"
+},
+"fx": [
+1,
+0,
+-2,
+1
+]
+},
+"fact": {
+"vi": "Năm 1272 Lê Văn Hưu dâng bộ Đại Việt sử ký (30 quyển), bộ quốc sử đầu tiên của nước ta.",
+"en": "In 1272 Le Van Huu presented the 30-volume Dai Viet su ky, the country's first national history."
+},
+"src": "Toàn thư; en.wikipedia Lê Văn Hưu / Đại Việt sử ký (dâng 1272, vua Thánh Tông khen); znews.vn"
+},
+{
+"id": "tr_bach_dang",
+"set": "tran",
+"tags": [
+"army",
+"border"
+],
+"illus": false,
+"who": {
+"vi": "Trần Hưng Đạo",
+"en": "Tran Hung Dao"
+},
+"text": {
+"vi": "Thuyền Nguyên sẽ rút theo sông Bạch Đằng. Xin đóng cọc nhọn bịt sắt, đợi nước triều rút.",
+"en": "Yuan boats will retreat down the Bach Dang. Plant iron-tipped stakes and wait for the tide to fall."
+},
+"L": {
+"t": {
+"vi": "Đánh giáp lá cà",
+"en": "Fight head-on"
+},
+"fx": [
+-1,
+-2,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Đóng cọc mai phục",
+"en": "Plant stakes, ambush"
+},
+"fx": [
+0,
+2,
+-2,
+0
+]
+},
+"fact": {
+"vi": "Năm 1288 Trần Hưng Đạo cho cắm cọc ở sông Bạch Đằng và dùng nước triều để đánh tan thuyền Nguyên.",
+"en": "In 1288 Tran Hung Dao planted stakes in the Bach Dang River and used the tide to destroy the Yuan fleet."
+},
+"src": "Toàn thư; Wikipedia vi Trận Bạch Đằng 1288"
+},
+{
+"id": "tr_khanh_du",
+"set": "tran",
+"tags": [
+"army",
+"trade"
+],
+"illus": false,
+"who": {
+"vi": "Trần Khánh Dư",
+"en": "Tran Khanh Du"
+},
+"text": {
+"vi": "Thần từng có tội, nay xin lập công chuộc lỗi. Cho thần đón đánh thuyền lương địch ở Vân Đồn.",
+"en": "I once fell into disgrace and ask to atone. Let me ambush the enemy supply ships at Van Don."
+},
+"L": {
+"t": {
+"vi": "Giữ phép nước",
+"en": "Keep the rules"
+},
+"fx": [
+0,
+-2,
+0,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Giao cho Khánh Dư",
+"en": "Give him the task"
+},
+"fx": [
+0,
+2,
+-1,
+0
+]
+},
+"fact": {
+"vi": "Năm 1288 Trần Khánh Dư đánh đắm thuyền lương của Trương Văn Hổ ở Vân Đồn.",
+"en": "In 1288 Tran Khanh Du sank the supply fleet of Truong Van Ho at Van Don."
+},
+"src": "Toàn thư; Wikipedia vi Trần Khánh Dư"
+},
+{
+"id": "tr_khoan_thu",
+"set": "tran",
+"tags": [
+"army",
+"law"
+],
+"illus": false,
+"who": {
+"vi": "Hưng Đạo Vương",
+"en": "Prince Hung Dao"
+},
+"text": {
+"vi": "Giặc đến thì đánh, nhưng muốn nước bền phải khoan thư sức dân. Bệ hạ lựa đường nào?",
+"en": "Fight when enemies come, but for a lasting state ease the people's burden. Which road will you take?"
+},
+"L": {
+"t": {
+"vi": "Tăng thêm quân",
+"en": "Raise more troops"
+},
+"fx": [
+-2,
+2,
+-1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Khoan thư sức dân",
+"en": "Ease the burden"
+},
+"fx": [
+2,
+-1,
+-2,
+0
+]
+},
+"fact": {
+"vi": "Theo sử, Hưng Đạo Vương khuyên vua khoan thư sức dân làm kế sâu rễ bền gốc giữ nước (khoảng 1300).",
+"en": "Hung Dao advised the king to ease the people's burden as the way to deep roots and a lasting state (around 1300)."
+},
+"src": "Toàn thư; Wikipedia vi Trần Hưng Đạo"
+},
+{
+"id": "tr_chieu_hoang",
+"set": "tran",
+"tags": [
+"palace",
+"court"
+],
+"illus": false,
+"who": {
+"vi": "Trần Thủ Độ",
+"en": "Tran Thu Do"
+},
+"text": {
+"vi": "Lý Chiêu Hoàng muốn nhường ngôi cho chồng là Trần Cảnh. Thần xin lo liệu. Bệ hạ thuận không?",
+"en": "Ly Chieu Hoang wishes to yield the throne to her husband Tran Canh. I will arrange it. Do you accept?"
+},
+"L": {
+"t": {
+"vi": "Giữ nhà Lý",
+"en": "Keep the Ly"
+},
+"fx": [
+1,
+-2,
+0,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Thuận",
+"en": "Accept"
+},
+"fx": [
+0,
+1,
+-1,
+2
+]
+},
+"fact": {
+"vi": "Năm 1225 Lý Chiêu Hoàng nhường ngôi cho Trần Cảnh (Trần Thái Tông), mở đầu nhà Trần.",
+"en": "In 1225 Ly Chieu Hoang yielded the throne to Tran Canh (Tran Thai Tong), starting the Tran dynasty."
+},
+"src": "Toàn thư; Wikipedia vi Trần Thái Tông"
+},
+{
+"id": "tr_han_dien",
+"set": "tran",
+"tags": [
+"law",
+"tax"
+],
+"illus": false,
+"who": {
+"vi": "Hồ Quý Ly",
+"en": "Ho Quy Ly"
+},
+"text": {
+"vi": "Quý tộc giữ quá nhiều ruộng và nô tì. Xin đặt hạn điền, hạn nô để nhà nước thu đủ dân và thuế.",
+"en": "Nobles hold too much land and too many bondservants. Cap holdings and servants so the state gains."
+},
+"L": {
+"t": {
+"vi": "Để yên",
+"en": "Leave it"
+},
+"fx": [
+-1,
+1,
+0,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Đặt hạn điền, hạn nô",
+"en": "Set the limits"
+},
+"fx": [
+2,
+0,
+1,
+-2
+]
+},
+"fact": {
+"vi": "Năm 1397 Hồ Quý Ly ban hạn điền; hạn chế nô tì (hạn nô) được ban sau đó, khoảng 1401.",
+"en": "In 1397 Ho Quy Ly set land limits; the limit on bondservants followed soon after, around 1401."
+},
+"src": "vietjack Lịch sử 11 Cánh diều bài 9 (hạn điền 1397, hạn nô 1401); vi.wikipedia Hồ Quý Ly"
+},
+{
+"id": "tr_nhat_thuc",
+"set": "tran",
+"tags": [
+"omen",
+"court"
+],
+"illus": true,
+"who": {
+"vi": "Quan Thái sử",
+"en": "The court astronomer"
+},
+"text": {
+"vi": "Sắp có nhật thực, dân đồn là điềm xấu. Xin hạ chiếu cầu lời nói thẳng và bớt lễ lạt.",
+"en": "An eclipse is coming and folk call it a bad omen. Issue a call for frank advice and trim the feasts."
+},
+"L": {
+"t": {
+"vi": "Cứ tổ chức lễ",
+"en": "Hold the feasts"
+},
+"fx": [
+-1,
+0,
+-1,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Hạ chiếu, bớt lễ",
+"en": "Call for advice"
+},
+"fx": [
+1,
+0,
+-1,
+1
+]
+},
+"fact": {
+"vi": "Minh họa: sử cũ chép nhiều lần nhật thực và sao lạ; vua thường xem là lời nhắc về chính sự.",
+"en": "Illustration: the chronicles log many eclipses and odd stars; kings often took them as a warning on governance."
+},
+"src": "Toàn thư; Wikipedia vi Nhà Trần"
+},
+{
+"id": "ls_hongduc_code",
+"set": "le_so",
+"tags": [
+"law"
+],
+"illus": false,
+"who": {
+"vi": "Quan Hình bộ",
+"en": "Minister of Justice"
+},
+"text": {
+"vi": "Bộ luật cũ còn thiếu sót. Có nên hoàn chỉnh thành một bộ luật đầy đủ ban khắp nước?",
+"en": "The old laws have gaps. Should we finish one full code of law and send it across the realm?"
+},
+"L": {
+"t": {
+"vi": "Giữ luật cũ",
+"en": "Keep old laws"
+},
+"fx": [
+-1,
+0,
+0,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Ban bộ luật mới",
+"en": "Issue new code"
+},
+"fx": [
+2,
+0,
+-1,
+0
+]
+},
+"fact": {
+"vi": "Quốc triều hình luật (Luật Hồng Đức) có 722 điều, hoàn thiện dưới thời Lê Thánh Tông.",
+"en": "The Hong Duc code, with 722 articles, was completed under Le Thanh Tong."
+},
+"src": "Wikipedia vi/en Lê Thánh Tông; luatminhkhue.vn (pháp luật thời Lê Thánh Tông)"
+},
+{
+"id": "ls_women_inherit",
+"set": "le_so",
+"tags": [
+"law"
+],
+"illus": false,
+"who": {
+"vi": "Bà góa họ Trần",
+"en": "Widow Tran"
+},
+"text": {
+"vi": "Chồng mất, họ hàng đòi lấy hết ruộng nhà. Xin bệ hạ cho người vợ và con gái được phần.",
+"en": "My husband died and his kin want all our land. Let the widow and daughters keep a share."
+},
+"L": {
+"t": {
+"vi": "Theo tục cũ",
+"en": "Follow old custom"
+},
+"fx": [
+-1,
+0,
+0,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Cho giữ phần",
+"en": "Grant a share"
+},
+"fx": [
+2,
+0,
+0,
+-1
+]
+},
+"fact": {
+"vi": "Luật Hồng Đức cho con gái và vợ có quyền thừa kế tài sản nhất định, hiếm thấy thời xưa.",
+"en": "The Hong Duc code gave wives and daughters inheritance rights, rare for the era."
+},
+"src": "Quốc triều hình luật (nghiên cứu pháp luật); Wikipedia Hồng Đức"
+},
+{
+"id": "ls_field_law",
+"set": "le_so",
+"tags": [
+"law",
+"tax"
+],
+"illus": false,
+"who": {
+"vi": "Quan Hộ bộ",
+"en": "Minister of Revenue"
+},
+"text": {
+"vi": "Nhà giàu chiếm nhiều ruộng công, dân nghèo thiếu đất. Có nên chia lại ruộng công theo định kỳ?",
+"en": "Rich men hold the common land while the poor lack fields. Reshare common land every few years?"
+},
+"L": {
+"t": {
+"vi": "Để nguyên",
+"en": "Leave as is"
+},
+"fx": [
+-2,
+0,
+1,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Chia lại ruộng",
+"en": "Reshare fields"
+},
+"fx": [
+3,
+0,
+-1,
+-1
+],
+"flag": "ls_field_law"
+},
+"fact": {
+"vi": "Phép quân điền thời Lê sơ chia lại ruộng công làng xã; năm 1477 Lê Thánh Tông ban chính sách quân điền.",
+"en": "The Early Le junyan rules reshared village land; in 1477 Thanh Tong issued a land-allotment policy."
+},
+"src": "Wikipedia vi Lê sơ/Quân điền; sách giáo khoa Lịch sử 11"
+},
+{
+"id": "ls_field_follow",
+"set": "le_so",
+"tags": [
+"law",
+"court"
+],
+"illus": false,
+"who": {
+"vi": "Ngự sử",
+"en": "Censor"
+},
+"text": {
+"vi": "Việc chia ruộng đã ban, nhưng nhiều quan địa phương giấu ruộng cho nhà quyền thế. Xử sao?",
+"en": "The field law is out, yet local officials hide land for the powerful. How do we respond?"
+},
+"L": {
+"t": {
+"vi": "Làm ngơ",
+"en": "Look away"
+},
+"fx": [
+-2,
+0,
+0,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Cử thanh tra",
+"en": "Send inspectors"
+},
+"fx": [
+1,
+0,
+-2,
+1
+]
+},
+"fact": {
+"vi": "Quân điền thường bị quan lại, hào cường lách luật nên triều đình phải kiểm tra, xử phạt.",
+"en": "Officials and magnates often dodged land sharing, so courts had to inspect and punish."
+},
+"src": "Wikipedia vi quân điền; luatminhkhue.vn",
+"need": "ls_field_law"
+},
+{
+"id": "ls_ban_sell",
+"set": "le_so",
+"tags": [
+"law",
+"trade"
+],
+"illus": true,
+"who": {
+"vi": "Tộc trưởng làng",
+"en": "Village elder"
+},
+"text": {
+"vi": "Làng nợ nặng, xin bán bớt ruộng công cho nhà giàu để trả nợ. Có cho không?",
+"en": "Our village is in heavy debt and asks to sell common land to a rich man. Allow it?"
+},
+"L": {
+"t": {
+"vi": "Cấm bán",
+"en": "Forbid sale"
+},
+"fx": [
+-1,
+0,
+1,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Cho bán",
+"en": "Allow sale"
+},
+"fx": [
+2,
+0,
+0,
+-2
+]
+},
+"fact": {
+"vi": "Minh họa: luật Lê sơ hạn chế mua bán ruộng công của làng xã để giữ ruộng cho dân.",
+"en": "Illustration: early Le law limited selling of village common land to protect farmers."
+},
+"src": "Quốc triều hình luật (điều về ruộng đất); Wikipedia Hồng Đức"
+},
+{
+"id": "ls_admin_1471",
+"set": "le_so",
+"tags": [
+"court"
+],
+"illus": false,
+"who": {
+"vi": "Quan Lại bộ",
+"en": "Minister of Personnel"
+},
+"text": {
+"vi": "Quan to nắm quyền quá lớn. Xin bãi chức cũ, đặt sáu bộ nghe lệnh thẳng bệ hạ.",
+"en": "Great officials hold too much power. Abolish old posts and set six ministries under you."
+},
+"L": {
+"t": {
+"vi": "Giữ nếp cũ",
+"en": "Keep the old way"
+},
+"fx": [
+0,
+0,
+0,
+-2
+]
+},
+"R": {
+"t": {
+"vi": "Lập sáu bộ",
+"en": "Set six ministries"
+},
+"fx": [
+0,
+0,
+-1,
+3
+]
+},
+"fact": {
+"vi": "Từ 1471 Lê Thánh Tông bỏ nhiều chức lớn, tổ chức sáu bộ trực thuộc vua.",
+"en": "From 1471 Thanh Tong cut high posts and ran six ministries under the king."
+},
+"src": "Wikipedia en/vi Lê Thánh Tông; baophapluat.vn bài học hành chính"
+},
+{
+"id": "ls_circuits",
+"set": "le_so",
+"tags": [
+"court",
+"border"
+],
+"illus": false,
+"who": {
+"vi": "Quan Lại bộ",
+"en": "Minister of Personnel"
+},
+"text": {
+"vi": "Đạo, trấn cũ rối rắm khó cai trị. Chia nước thành các đạo thừa tuyên, mỗi đạo ba ty?",
+"en": "Old regions are tangled. Divide the land into provinces with three offices each?"
+},
+"L": {
+"t": {
+"vi": "Hoãn lại",
+"en": "Delay"
+},
+"fx": [
+-1,
+0,
+1,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Chia mười ba đạo",
+"en": "Create provinces"
+},
+"fx": [
+1,
+1,
+-2,
+0
+]
+},
+"fact": {
+"vi": "Lê Thánh Tông lập đạo thừa tuyên (12 đạo năm 1466, thêm Quảng Nam thành 13 năm 1471), mỗi đạo có ba ty: Đô, Thừa, Hiến.",
+"en": "Thanh Tong set up provinces (12 in 1466, 13 with Quang Nam in 1471), each with military, civil and inspection offices."
+},
+"src": "lsvn.vn \"Bộ máy hành chính Hóa Châu thời Lê sơ\"; vietjack Lịch sử 11 Cánh diều bài 10",
+"w": 1
+},
+{
+"id": "ls_audit",
+"set": "le_so",
+"tags": [
+"court"
+],
+"illus": false,
+"who": {
+"vi": "Ngự sử đài",
+"en": "Censorate"
+},
+"text": {
+"vi": "Quan lại nhiều người lười biếng, ăn của dân. Xin khảo xét công trạng nghiêm ngặt định kỳ.",
+"en": "Many officials are lazy or squeeze the people. We ask for strict periodic reviews."
+},
+"L": {
+"t": {
+"vi": "Nể tình",
+"en": "Be lenient"
+},
+"fx": [
+-2,
+0,
+0,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Khảo xét nghiêm",
+"en": "Review strictly"
+},
+"fx": [
+1,
+0,
+-1,
+2
+],
+"flag": "ls_audit"
+},
+"fact": {
+"vi": "Lê Thánh Tông định chế độ khảo khóa quan lại định kỳ và tăng quyền giám sát.",
+"en": "Thanh Tong set regular reviews of officials and widened oversight."
+},
+"src": "baophapluat.vn; luatminhkhue.vn cải cách hành chính"
+},
+{
+"id": "ls_audit_follow",
+"set": "le_so",
+"tags": [
+"court",
+"palace"
+],
+"illus": false,
+"who": {
+"vi": "Ngự sử",
+"en": "Censor"
+},
+"text": {
+"vi": "Cuộc khảo xét phát hiện một quan có thế lực đã nhận hối lộ. Xử thế nào?",
+"en": "The review finds a well-connected official took bribes. What is your verdict?"
+},
+"L": {
+"t": {
+"vi": "Tha thứ",
+"en": "Pardon him"
+},
+"fx": [
+-2,
+0,
+0,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Xử đúng luật",
+"en": "Judge by law"
+},
+"fx": [
+2,
+0,
+0,
+-2
+]
+},
+"fact": {
+"vi": "Luật Hồng Đức có nhiều điều trừng phạt quan lại tham nhũng, nhận hối lộ.",
+"en": "The Hong Duc code had many articles punishing corrupt, bribe-taking officials."
+},
+"src": "Wikipedia Hồng Đức; luatminhkhue.vn pháp luật Lê Thánh Tông",
+"need": "ls_audit"
+},
+{
+"id": "ls_exam_hoi",
+"set": "le_so",
+"tags": [
+"exam"
+],
+"illus": false,
+"who": {
+"vi": "Quan Lễ bộ",
+"en": "Minister of Rites"
+},
+"text": {
+"vi": "Thi Hương, thi Hội, thi Đình cần thêm trường và giám khảo, nhưng tốn kém. Mở rộng thi cử?",
+"en": "The three exam levels need more halls and examiners, at a cost. Expand the exams?"
+},
+"L": {
+"t": {
+"vi": "Giữ như cũ",
+"en": "Keep as is"
+},
+"fx": [
+0,
+-1,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Mở rộng thi cử",
+"en": "Expand exams"
+},
+"fx": [
+1,
+0,
+-2,
+1
+]
+},
+"fact": {
+"vi": "Lê Thánh Tông đẩy mạnh thi Hương, thi Hội, thi Đình; lấy nhiều tiến sĩ hơn trước.",
+"en": "Thanh Tong boosted the provincial, metropolitan and palace exams, passing more scholars."
+},
+"src": "Wikipedia en Stone stele; Wikipedia vi Lê Thánh Tông"
+},
+{
+"id": "ls_stele",
+"set": "le_so",
+"tags": [
+"exam",
+"palace"
+],
+"illus": false,
+"who": {
+"vi": "Quan Lễ bộ",
+"en": "Minister of Rites"
+},
+"text": {
+"vi": "Xin dựng bia đá khắc tên tiến sĩ ở Văn Miếu để khuyến khích kẻ sĩ. Tốn công và của.",
+"en": "We ask to carve stone steles of new doctors at the Temple of Literature to inspire scholars."
+},
+"L": {
+"t": {
+"vi": "Không dựng",
+"en": "Do not build"
+},
+"fx": [
+0,
+0,
+1,
+-2
+]
+},
+"R": {
+"t": {
+"vi": "Dựng bia",
+"en": "Raise steles"
+},
+"fx": [
+0,
+0,
+-2,
+3
+],
+"flag": "ls_stele"
+},
+"fact": {
+"vi": "Năm 1484 vua Lê Thánh Tông cho dựng bia tiến sĩ ở Văn Miếu, bia đầu cho khoa 1442.",
+"en": "In 1484 Thanh Tong had doctor steles raised at the Temple of Literature, first for 1442."
+},
+"src": "nhandan.vn; Wikipedia en Stone stele records"
+},
+{
+"id": "ls_stele_follow",
+"set": "le_so",
+"tags": [
+"exam",
+"court"
+],
+"illus": true,
+"who": {
+"vi": "Thân Nhân Trung",
+"en": "Than Nhan Trung"
+},
+"text": {
+"vi": "Văn bia đã khắc: hiền tài là nguyên khí quốc gia. Nhiều sĩ tử xin cấp học bổng.",
+"en": "The stele says talent is the nation's vital spirit. Many students ask for stipends."
+},
+"L": {
+"t": {
+"vi": "Từ chối",
+"en": "Decline"
+},
+"fx": [
+-1,
+0,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Cấp học bổng",
+"en": "Grant stipends"
+},
+"fx": [
+2,
+0,
+-2,
+0
+]
+},
+"fact": {
+"vi": "Minh họa: văn bia 1484 của Thân Nhân Trung có câu \"Hiền tài là nguyên khí quốc gia\"; học bổng là dựng thêm.",
+"en": "Illustration: the 1484 stele text by Than Nhan Trung says talent is the state's vital force; the stipends are invented."
+},
+"src": "baophapluat.vn Hiền tài là nguyên khí; nhandan.vn",
+"need": "ls_stele"
+},
+{
+"id": "ls_champa_raid",
+"set": "le_so",
+"tags": [
+"army",
+"border"
+],
+"illus": false,
+"who": {
+"vi": "Đại tướng",
+"en": "General"
+},
+"text": {
+"vi": "Quân Chiêm Thành quấy phá biên giới phía nam, đòi hỏi vô lý. Xin xuất quân đánh.",
+"en": "Champa troops raid our southern border. The general asks leave to march south."
+},
+"L": {
+"t": {
+"vi": "Giữ biên",
+"en": "Hold the border"
+},
+"fx": [
+-1,
+-2,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Xuất quân",
+"en": "March south"
+},
+"fx": [
+0,
+2,
+-3,
+1
+],
+"flag": "ls_champa"
+},
+"fact": {
+"vi": "Năm 1471 Lê Thánh Tông đích thân đánh Chiêm Thành và chiếm kinh đô Đồ Bàn (Vijaya).",
+"en": "In 1471 Thanh Tong led the war on Champa and took the capital Vijaya (Do Ban)."
+},
+"src": "Wikipedia en Champa–Đại Việt War (1471); wikiwand; EBSCO Le Thanh Tong"
+},
+{
+"id": "ls_champa_follow",
+"set": "le_so",
+"tags": [
+"army",
+"border"
+],
+"illus": false,
+"who": {
+"vi": "Quan Binh bộ",
+"en": "Minister of War"
+},
+"text": {
+"vi": "Đồ Bàn đã mất, đất mới thành đạo Quảng Nam. Nên mộ dân vào khai khẩn hay chỉ đóng quân?",
+"en": "Vijaya has fallen and the new land is Quang Nam. Settle farmers there, or only garrison it?"
+},
+"L": {
+"t": {
+"vi": "Chỉ đóng quân",
+"en": "Garrison only"
+},
+"fx": [
+-1,
+1,
+0,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Đưa dân khai khẩn",
+"en": "Settle farmers"
+},
+"fx": [
+1,
+0,
+-2,
+2
+]
+},
+"fact": {
+"vi": "Sau 1471 Lê Thánh Tông lập đạo thừa tuyên Quảng Nam, đạo thứ 13, trên đất Chiêm mới chiếm.",
+"en": "After 1471 Thanh Tong made Quang Nam the 13th province on captured Cham land."
+},
+"src": "Wikipedia en Champa–Đại Việt War (1471); luatminhkhue.vn",
+"need": "ls_champa"
+},
+{
+"id": "ls_maps",
+"set": "le_so",
+"tags": [
+"court",
+"border"
+],
+"illus": false,
+"who": {
+"vi": "Quan Hộ bộ",
+"en": "Minister of Revenue"
+},
+"text": {
+"vi": "Triều đình chưa có bản đồ chính xác các đạo. Xin lệnh các nơi vẽ địa đồ, tốn người và giấy mực.",
+"en": "We lack accurate maps of the provinces. Order every region to draw its map, at some cost."
+},
+"L": {
+"t": {
+"vi": "Chưa cần",
+"en": "Not now"
+},
+"fx": [
+0,
+-1,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Lệnh vẽ bản đồ",
+"en": "Order the maps"
+},
+"fx": [
+0,
+0,
+-1,
+2
+],
+"flag": "ls_maps"
+},
+"fact": {
+"vi": "Khoảng 1469 Lê Thánh Tông cho vẽ bản đồ các đạo; Hồng Đức bản đồ hoàn thành khoảng 1490.",
+"en": "Around 1469 Thanh Tong ordered provincial maps; the Hong Duc map set was done near 1490."
+},
+"src": "Wikipedia vi Lê Thánh Tông; Wikipedia Hồng Đức bản đồ"
+},
+{
+"id": "ls_maps_follow",
+"set": "le_so",
+"tags": [
+"border",
+"army"
+],
+"illus": false,
+"who": {
+"vi": "Tuần ty biên giới",
+"en": "Border warden"
+},
+"text": {
+"vi": "Bản đồ cho thấy vùng núi phía tây thưa người, khó canh giữ. Làm sao?",
+"en": "The new maps show the western hills are thinly settled and hard to guard. Action?"
+},
+"L": {
+"t": {
+"vi": "Để yên",
+"en": "Leave it"
+},
+"fx": [
+-2,
+0,
+0,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Lập đồn biên",
+"en": "Build outposts"
+},
+"fx": [
+0,
+1,
+-2,
+1
+]
+},
+"fact": {
+"vi": "Bản đồ giúp triều đình nắm rõ đất đai, biên giới; vua rất chú ý miền núi phía tây (chiến dịch 1479).",
+"en": "Maps helped the court know its land and frontiers; Thanh Tong watched the western hills (1479 campaign)."
+},
+"src": "Wikipedia en Đại Việt–Lan Xang War; Wikipedia vi Lê Thánh Tông",
+"need": "ls_maps"
+},
+{
+"id": "ls_lao_1479",
+"set": "le_so",
+"tags": [
+"border",
+"rebellion"
+],
+"illus": false,
+"who": {
+"vi": "Trấn thủ Thanh Hóa",
+"en": "Governor of Thanh Hoa"
+},
+"text": {
+"vi": "Người Bồn Man ở miền tây nổi dậy, quân ta bị giết. Có nên đưa binh sang Ai Lao?",
+"en": "The Bon Man in the west rose and killed our men. Should we send an army into Ai Lao?"
+},
+"L": {
+"t": {
+"vi": "Chỉ phòng thủ",
+"en": "Only defend"
+},
+"fx": [
+-2,
+0,
+1,
+-1
+]
+},
+"R": {
+"t": {
+"vi": "Đem quân đánh",
+"en": "Send the army"
+},
+"fx": [
+1,
+1,
+-3,
+0
+],
+"flag": "ls_lao"
+},
+"fact": {
+"vi": "Năm 1479 Lê Thánh Tông đem quân lớn đánh Bồn Man và Lan Xang (Ai Lao).",
+"en": "In 1479 Thanh Tong marched big armies against the Bon Man and Lan Xang."
+},
+"src": "Wikipedia en Đại Việt–Lan Xang War; EBSCO Le Thanh Tong"
+},
+{
+"id": "ls_lao_follow",
+"set": "le_so",
+"tags": [
+"army"
+],
+"illus": true,
+"who": {
+"vi": "Tướng hậu quân",
+"en": "Rear commander"
+},
+"text": {
+"vi": "Quân từ Ai Lao trở về, mệt và thiếu lương. Có nên thưởng hậu để giữ lòng quân?",
+"en": "The army returns from Ai Lao, tired and short of rice. Give rich rewards to keep morale?"
+},
+"L": {
+"t": {
+"vi": "Thưởng nhẹ",
+"en": "Small rewards"
+},
+"fx": [
+0,
+-2,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Thưởng hậu",
+"en": "Rich rewards"
+},
+"fx": [
+0,
+2,
+-2,
+0
+]
+},
+"fact": {
+"vi": "Minh họa: dựng theo thực tế quân đội cần thưởng và lương thực sau một chiến dịch lớn như năm 1479.",
+"en": "Illustration: modelled on the need to reward and feed troops after a big campaign such as 1479."
+},
+"src": "Wikipedia en Đại Việt–Lan Xang War; sử liệu Toàn thư",
+"need": "ls_lao"
+},
+{
+"id": "ls_tao_dan",
+"set": "le_so",
+"tags": [
+"palace",
+"exam"
+],
+"illus": false,
+"who": {
+"vi": "Thân Nhân Trung",
+"en": "Than Nhan Trung"
+},
+"text": {
+"vi": "Bệ hạ yêu thơ, xin lập hội Tao Đàn gồm hai mươi tám văn thần cùng ngâm vịnh, xướng họa.",
+"en": "Your Majesty loves verse. Found the Tao Dan poets club of twenty-eight court writers."
+},
+"L": {
+"t": {
+"vi": "Bận việc nước",
+"en": "Too busy"
+},
+"fx": [
+0,
+0,
+1,
+-2
+]
+},
+"R": {
+"t": {
+"vi": "Lập Tao Đàn",
+"en": "Found the club"
+},
+"fx": [
+2,
+0,
+-1,
+0
+]
+},
+"fact": {
+"vi": "Lê Thánh Tông lập hội Tao Đàn quy tụ khoảng 28 văn thần, tự xưng Tao Đàn nguyên súy.",
+"en": "Thanh Tong founded Tao Dan with about 28 literati, calling himself its chief marshal."
+},
+"src": "Wikipedia vi/en Lê Thánh Tông; vietjack Lịch sử 11"
+},
+{
+"id": "ls_ming_envoy",
+"set": "le_so",
+"tags": [
+"envoy"
+],
+"illus": true,
+"who": {
+"vi": "Quan Lễ bộ",
+"en": "Minister of Rites"
+},
+"text": {
+"vi": "Sứ nhà Minh sang, thích được chiêu đãi lớn và có ý dò xét. Ta tiếp hậu hay đơn giản?",
+"en": "A Ming envoy arrives, wants a grand welcome and eyes our strength. Lavish or modest?"
+},
+"L": {
+"t": {
+"vi": "Tiếp giản dị",
+"en": "Modest welcome"
+},
+"fx": [
+0,
+0,
+1,
+-2
+]
+},
+"R": {
+"t": {
+"vi": "Tiếp hậu hĩnh",
+"en": "Lavish welcome"
+},
+"fx": [
+0,
+0,
+-2,
+2
+]
+},
+"fact": {
+"vi": "Minh họa: Đại Việt đời Lê giữ quan hệ triều cống với nhà Minh, vừa lễ phép vừa bảo vệ chủ quyền.",
+"en": "Illustration: Le Dai Viet kept tribute ties with Ming while guarding its independence."
+},
+"src": "Wikipedia en Lê dynasty; Wikipedia en Lê Thánh Tông"
+},
+{
+"id": "ls_nguyen_trai",
+"set": "le_so",
+"tags": [
+"court",
+"palace"
+],
+"illus": false,
+"who": {
+"vi": "Quan Nội các",
+"en": "Court secretary"
+},
+"text": {
+"vi": "Nhiều người tin Nguyễn Trãi bị oan ở vụ Lệ Chi Viên năm 1442. Xin xét lại, trả lại danh dự.",
+"en": "Many believe Nguyen Trai was wronged at Le Chi Vien in 1442. Reopen it and restore his name."
+},
+"L": {
+"t": {
+"vi": "Để yên chuyện cũ",
+"en": "Leave the past"
+},
+"fx": [
+-2,
+0,
+0,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Minh oan",
+"en": "Clear his name"
+},
+"fx": [
+2,
+0,
+-1,
+1
+]
+},
+"fact": {
+"vi": "Lê Thánh Tông minh oan cho Nguyễn Trãi (1464) và cho con cháu ông làm quan.",
+"en": "Thanh Tong cleared Nguyen Trai's name in 1464 and gave his descendants office."
+},
+"src": "Wikipedia vi Nguyễn Trãi; Wikipedia en Lê Thánh Tông"
+},
+{
+"id": "ls_famine_tax",
+"set": "le_so",
+"tags": [
+"famine",
+"tax"
+],
+"illus": false,
+"who": {
+"vi": "Quan Trấn Sơn Nam",
+"en": "Governor of Son Nam"
+},
+"text": {
+"vi": "Hạn hán, lúa chết, dân đói. Xin miễn thuế vụ này, nhưng kho sẽ vơi đi.",
+"en": "Drought has killed the rice and the people starve. Waive this season's tax, emptying stores."
+},
+"L": {
+"t": {
+"vi": "Thu như cũ",
+"en": "Collect as usual"
+},
+"fx": [
+-3,
+0,
+2,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Giảm thuế",
+"en": "Waive the tax"
+},
+"fx": [
+2,
+0,
+-2,
+0
+]
+},
+"fact": {
+"vi": "Các vua Lê thường giảm hoặc miễn thuế khi mất mùa, thiên tai, kể cả Lê Thánh Tông.",
+"en": "Le kings often cut or waived tax after bad harvests or disasters, including Thanh Tong."
+},
+"src": "Wikipedia vi Lê Thánh Tông; Đại Việt sử ký toàn thư",
+"w": 2
+},
+{
+"id": "ls_flood",
+"set": "le_so",
+"tags": [
+"flood",
+"omen"
+],
+"illus": true,
+"who": {
+"vi": "Quan Hà đê",
+"en": "Dike officer"
+},
+"text": {
+"vi": "Mưa lớn, nước sông Hồng lên cao, đê sắp vỡ. Xin huy động dân gia cố đê gấp.",
+"en": "Heavy rain lifts the Red River and the dike may break. Call villagers to reinforce it now."
+},
+"L": {
+"t": {
+"vi": "Chờ nước rút",
+"en": "Wait it out"
+},
+"fx": [
+-3,
+0,
+0,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Gia cố đê",
+"en": "Reinforce dike"
+},
+"fx": [
+1,
+0,
+-2,
+1
+],
+"flag": "ls_dike_work"
+},
+"fact": {
+"vi": "Minh họa: triều Lê có quan coi đê (Hà đê) và huy động dân hộ đê mùa lũ.",
+"en": "Illustration: the Le court had dike officials and called villagers to guard dikes in floods."
+},
+"src": "Wikipedia vi Lê sơ; tài liệu lịch sử đê điều Việt Nam"
+},
+{
+"id": "ls_dike_follow",
+"set": "le_so",
+"tags": [
+"flood",
+"tax"
+],
+"illus": false,
+"who": {
+"vi": "Trưởng làng ven sông",
+"en": "Riverside headman"
+},
+"text": {
+"vi": "Nhờ đê vững, nước lũ không tràn ruộng. Dân xin được đắp thêm đê ở các làng bên.",
+"en": "The dike held and fields stayed dry. Villagers ask to raise dikes in nearby villages too."
+},
+"L": {
+"t": {
+"vi": "Chưa thể",
+"en": "Not yet"
+},
+"fx": [
+-1,
+0,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Đắp thêm đê",
+"en": "Build more dikes"
+},
+"fx": [
+2,
+0,
+-1,
+0
+]
+},
+"fact": {
+"vi": "Chăm lo đê điều giúp giữ vụ mùa, là chính sách quan trọng của triều Lê.",
+"en": "Dike care protected harvests and was an important Le policy."
+},
+"src": "Wikipedia vi Lê sơ; tài liệu đê điều",
+"need": "ls_dike_work"
+},
+{
+"id": "ls_temple",
+"set": "le_so",
+"tags": [
+"temple"
+],
+"illus": true,
+"who": {
+"vi": "Sư trụ trì",
+"en": "Abbot"
+},
+"text": {
+"vi": "Chùa làng xin xây thêm điện lớn, dân quyên góp được ít, xin triều đình giúp thêm.",
+"en": "A village temple asks to build a large hall with court help, as villagers gave little."
+},
+"L": {
+"t": {
+"vi": "Cấm xây",
+"en": "Refuse"
+},
+"fx": [
+-1,
+0,
+1,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Giúp xây",
+"en": "Help build"
+},
+"fx": [
+1,
+0,
+-2,
+-1
+]
+},
+"fact": {
+"vi": "Minh họa: Lê Thánh Tông hạn chế dựng chùa mới, chuộng Nho giáo trong triều.",
+"en": "Illustration: Thanh Tong limited new temples and favoured Confucian values at court."
+},
+"src": "Wikipedia vi Lê Thánh Tông; Wikipedia en Lê dynasty"
+},
+{
+"id": "ls_army_rotation",
+"set": "le_so",
+"tags": [
+"army"
+],
+"illus": false,
+"who": {
+"vi": "Quan Binh bộ",
+"en": "Minister of War"
+},
+"text": {
+"vi": "Lính xin về làm ruộng luân phiên, giữ nếp ngụ binh ư nông. Giữ nhiều quân sẽ tốn lương.",
+"en": "Soldiers ask to farm in turns, as in the soldier-farmer scheme. A big army eats rice."
+},
+"L": {
+"t": {
+"vi": "Giữ đủ quân",
+"en": "Keep full ranks"
+},
+"fx": [
+-1,
+2,
+-2,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Cho về luân phiên",
+"en": "Rotate to farm"
+},
+"fx": [
+1,
+-2,
+0,
+0
+]
+},
+"fact": {
+"vi": "Từ Lê Thái Tổ, lính được luân phiên về làm ruộng (ngụ binh ư nông) để giảm gánh nặng cho dân.",
+"en": "From Le Thai To, soldiers rotated home to farm, easing the burden on the realm."
+},
+"src": "Wikipedia vi Lê sơ; vietjack Lịch sử 11"
+},
+{
+"id": "ls_corvee",
+"set": "le_so",
+"tags": [
+"court"
+],
+"illus": false,
+"who": {
+"vi": "Quan Công bộ",
+"en": "Minister of Works"
+},
+"text": {
+"vi": "Cần dân phu xây cung điện và đường sá, mùa gặt chưa xong. Huy động hay hoãn?",
+"en": "We need labor for palaces and roads, though the harvest is not in. Call it up or delay?"
+},
+"L": {
+"t": {
+"vi": "Hoãn việc",
+"en": "Delay works"
+},
+"fx": [
+1,
+0,
+0,
+-2
+]
+},
+"R": {
+"t": {
+"vi": "Huy động dân",
+"en": "Call the labor"
+},
+"fx": [
+-2,
+0,
+0,
+2
+]
+},
+"fact": {
+"vi": "Dân phải đi sưu dịch (phu) cho nhà nước; Lê Thánh Tông có định lệ về lao dịch.",
+"en": "Subjects owed corvee labor; Thanh Tong set rules for it."
+},
+"src": "Wikipedia vi Lê sơ; Hồng Đức code studies"
+},
+{
+"id": "ls_bad_magistrate",
+"set": "le_so",
+"tags": [
+"court",
+"law"
+],
+"illus": true,
+"who": {
+"vi": "Dân làng Đông Triều",
+"en": "Villager"
+},
+"text": {
+"vi": "Quan huyện thu thêm thuế để chi tiêu riêng. Dân kêu lên kinh. Xử thế nào?",
+"en": "The county chief adds extra taxes for himself. Villagers petition the capital. Your ruling?"
+},
+"L": {
+"t": {
+"vi": "Bỏ qua",
+"en": "Ignore it"
+},
+"fx": [
+-2,
+0,
+1,
+0
+]
+},
+"R": {
+"t": {
+"vi": "Cách chức",
+"en": "Dismiss him"
+},
+"fx": [
+1,
+0,
+0,
+-1
+]
+},
+"fact": {
+"vi": "Minh họa: luật Hồng Đức phạt quan lại nhũng nhiễu dân, thu quá mức.",
+"en": "Illustration: the Hong Duc code punished officials who extorted extra levies."
+},
+"src": "Wikipedia Hồng Đức; luatminhkhue.vn"
+},
+{
+"id": "ls_compile",
+"set": "le_so",
+"tags": [
+"court",
+"exam"
+],
+"illus": false,
+"who": {
+"vi": "Quan Hàn lâm",
+"en": "Academician"
+},
+"text": {
+"vi": "Xin cho biên soạn sách địa lý, điển lệ, nhưng phải trả bổng cho nhiều học giả.",
+"en": "Compile books on geography and rites, though many scholars must be paid."
+},
+"L": {
+"t": {
+"vi": "Từ chối",
+"en": "Decline"
+},
+"fx": [
+0,
+0,
+1,
+-2
+]
+},
+"R": {
+"t": {
+"vi": "Cho biên soạn",
+"en": "Authorise it"
+},
+"fx": [
+1,
+0,
+-1,
+1
+]
+},
+"fact": {
+"vi": "Thời Lê Thánh Tông có nhiều bộ sách lớn như Thiên Nam dư hạ tập và Đại Việt sử ký toàn thư (bản mở rộng).",
+"en": "Thanh Tong's era produced big works such as Thien Nam du ha tap and expanded histories."
+},
+"src": "Wikipedia vi Lê Thánh Tông; EBSCO Le Thanh Tong"
+},
+{
+"id": "ls_foreign_port",
+"set": "le_so",
+"tags": [
+"trade"
+],
+"illus": true,
+"who": {
+"vi": "Quan Vân Đồn",
+"en": "Van Don officer"
+},
+"text": {
+"vi": "Thuyền buôn nước ngoài xin vào cảng buôn bán tự do. Siết chặt hay nới lỏng?",
+"en": "Foreign merchant ships ask to trade freely in port. Tighten control or loosen it?"
+},
+"L": {
+"t": {
+"vi": "Siết quản lý",
+"en": "Tighten control"
+},
+"fx": [
+-1,
+0,
+0,
+1
+]
+},
+"R": {
+"t": {
+"vi": "Nới cho buôn",
+"en": "Loosen rules"
+},
+"fx": [
+1,
+0,
+2,
+-2
+]
+},
+"fact": {
+"vi": "Minh họa: thời Lê sơ nhà nước kiểm soát chặt ngoại thương, như ở Vân Đồn.",
+"en": "Illustration: early Le rulers strictly controlled foreign trade, e.g. at Van Don."
+},
+"src": "Wikipedia vi Vân Đồn; Wikipedia vi Lê sơ"
+}
+]
+}

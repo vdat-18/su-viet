@@ -1,6 +1,6 @@
 # "Đời sống xưa" (everyday life) - sources
 
-Data: `src/data/daily_life.json` (10 periods x 6 themes = 60 cards, `check: true` = AI draft, needs teacher review). Every card carries a `kind` (`true` / `disputed` / `fiction`; no card is fiction), a `src` note, and a "Now" sentence. Cards with `thin: true` (9) say plainly that evidence is thin; they are never used in the quiz.
+Data: `src/data/daily_life.json` (10 periods x 6 themes = 60 cards, `check: true` = AI draft, needs teacher review). Every card carries a `kind` (`true` / `disputed` / `fiction`; no card is fiction), a `src` note, and a "Now" sentence. Cards with `thin: true` (12 after the fact-check pass) say plainly that evidence is thin; they are never used in the quiz.
 
 Rule used: a sentence is written only if a source below (or the game's own episode data) states it. Where a source is thin, the card says "archaeology suggests" / "sources say little" and is labelled `disputed`. "Now" sentences are general present-day facts; those not taken from a fetched page are marked "general knowledge, not checked" in the card's `src`.
 
@@ -23,3 +23,10 @@ Rule used: a sentence is written only if a source below (or the game's own episo
 6. holeso_clothing (1474 edict, Ming dress orders): single source (Wikipedia clothing).
 7. Present-day "Now" lines marked "general knowledge, not checked" (e.g. Hue cooking, Hue World Heritage, ports, motorbikes, flight time, betel at weddings).
 8. Prefix note: strings use `dlife_` (the `dl_` prefix is already used by the Đại La battle rule).
+
+## Fact-check pass (December 2026)
+Checked by web search against Vietnamese press/encyclopedias, Wikipedia (en/vi), Toan thu translations on hawaii.edu, scholarly papers. Changes:
+- **Removed/softened (could not be confirmed in a second source):** bacthuoc_clothing (dress rules, silk vs hemp: now thin), tran_clothing (ao tu than Ly-Tran, tagged dubious: replaced by thin card with the Sat That tattoo), tran_travel (Guangdong/Fujian merchants removed; replaced by Toan thu 1149 foreign ships from Java, Lo Lac, Siam and the 1345 upgrade), ly_travel (canal years 1029/1051/1089/1192 removed, now thin), ly_work (the "Nhu Nguyet dyke 1077" was a defence line, removed), holeso_clothing (1474 edict removed, Ming dress order kept as disputed), trinhnguyen_school (Imperial Academy "ran until 1779" removed), bacthuoc_school (year 29 removed: sources give 25/29/39 CE; officials named by Toan thu are Tich Quang and Nham Dien).
+- **Corrected:** tran_work dyke year 1244 -> 1248 (Dinh Nhi / Quai Vac dyke, Toan thu); tran_school (Han Thuyen: Toan thu says a crocodile-repelling text in 1282; "first Nom poem" is later tradition); taysonnguyen_clothing (Minh Mang ordered trousers with a seam for women, not a general skirt ban; years 1822/1827/1828 differ); trinhnguyen_clothing (Le Quy Don only recorded the 1744 order; "precursor of ao dai" is modern view); hiendai_clothing (no decade claim for the ao dai revival).
+- **Kept but still disputed:** dongson_house (Ngoc Lu drum houses; popular sources only), dongson_clothing, phở origin (thuocdia_food), Sat That tattoo (one fetched source).
+- **Not re-verified (taken from earlier session reads):** ly_clothing 1040, ly_school 1070/1075/1076, holeso_work 1396/1397, Long Bien 1899-1902/1903 (sources conflict: 1902 vs 1903 opening), railway 1936 and trip times, today's Reunification Express time.

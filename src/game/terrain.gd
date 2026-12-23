@@ -307,11 +307,30 @@ func los(a: Vector2, b: Vector2) -> bool:
 	return true
 
 
+const LOS_REUSE_FRAMES := 10   # about 0.17 s; the steering lerp hides the lag
+var _los_memo: Dictionary = {}   # key -> [frame, clear]
+
+
+func _los_cached(key: int, a: Vector2, b: Vector2) -> bool:
+	if key == 0:
+		return los(a, b)
+	var fr := Engine.get_process_frames()
+	var m: Variant = _los_memo.get(key)
+	if m != null and fr - int(m[0]) < LOS_REUSE_FRAMES and fr >= int(m[0]):
+		return bool(m[1])
+	if _los_memo.size() > 300:
+		_los_memo.clear()
+	var ok := los(a, b)
+	_los_memo[key] = [fr, ok]
+	return ok
+
+
 ## Optional helper for enemy steering: unit direction from `from` toward `to` that goes
 ## around walls through their gates (cached flow field on a 40 px grid). Direct line when clear.
-func path_dir(from: Vector2, to: Vector2) -> Vector2:
+## `key` (optional, e.g. the enemy's instance id) lets the expensive line-of-sight test be reused for LOS_REUSE_FRAMES frames.
+func path_dir(from: Vector2, to: Vector2, key: int = 0) -> Vector2:
 	var direct := (to - from).normalized()
-	if solids.is_empty() or nav_block.is_empty() or los(from, to):
+	if solids.is_empty() or nav_block.is_empty() or _los_cached(key, from, to):
 		return direct
 	var now := Time.get_ticks_msec()
 	# reuse a field whose goal is close enough: the player moves, the field need not follow every step

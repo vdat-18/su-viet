@@ -34,3 +34,8 @@ Water levels ("thuoc"), labourers, material, scores and star thresholds are game
 
 ## Needs expert review
 f03 (first dike / month), f04 (exact wording "both banks from upstream to the sea"), f05 and f08 (years and which king), f07 (stone reinforcement), f10.
+
+## Fact-check pass (history review)
+- Co Xa 1108 (Ly Nhan Tong, Long Phu 8): confirmed (Dan Viet, Ha Noi Moi). Quai Vac / Dinh Nhi dike 1248: confirmed (Dan Viet).
+- Ha de chanh su and pho su: two sources (Ha Noi Moi, Dan Viet) date the creation to 1248; Dan Viet adds that posts were set up again in 1255. Card updated.
+- Le era: Ha Noi Moi says Le Thanh Tong created the Ha de post; the 1449 Le Nhan Tong claim could not be confirmed and is marked as such.

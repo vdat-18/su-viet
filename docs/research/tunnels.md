@@ -43,3 +43,6 @@ three levels 8 to 30 m and 1 to 2.8 km, wells / hall / medical and maternity roo
 Turn-based grid; lantern radius 2 (1 when out of oil); stale tunnel costs 1 air per turn; air shaft refills; oil jars; collapse
 costs 3 turns to dig; flooded cell needs a bucket (2 turns); one lever opens all trapdoors; bring every water / food / medicine /
 message to the common room. Par is the proven shortest solution (search in src/core/tunnels_logic.gd, tests/tunnels_tests.gd).
+
+## Fact-check pass (history review)
+No factual edits. All Cu Chi / Vinh Moc cards already state ranges (length 120-250 km, depth ranges, 1966 vs 1967, residents). I could not independently verify the 17-births and 7-sea-facing-entrances claims in this pass; they are attributed 'according to the sources'. Left as is, flagged unverified.

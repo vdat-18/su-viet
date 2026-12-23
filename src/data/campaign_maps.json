@@ -107,7 +107,7 @@
     {"id": "bait", "side": "viet", "x": 790, "y": 250, "name": {"vi": "Thuyền nhử", "en": "Bait boats"}}
    ],
    "steps": [
-    {"date": {"vi": "Đầu 1288", "en": "Early 1288"}, "caption": {"vi": "Đoàn thuyền chở lương của quân Nguyên bị Trần Khánh Dư phục kích và đánh chìm ở Vân Đồn.", "en": "Tran Khanh Du ambushes the Yuan supply ships at Van Don and sinks them."},
+    {"date": {"vi": "Đầu 1288", "en": "Early 1288"}, "caption": {"vi": "Đoàn thuyền chở lương của quân Nguyên bị Trần Khánh Dư phục kích và đánh tan ở Vân Đồn (các tài liệu ghi là bị đánh chìm hoặc bị bắt).", "en": "Tran Khanh Du ambushes the Yuan supply ships at Van Don and breaks the convoy (sources say sunk or captured)."},
      "show": ["supply", "kd"], "moves": {"supply": [890, 150], "kd": [860, 160]}, "marks": [{"x": 880, "y": 130, "kind": "clash"}]},
     {"date": {"vi": "Tháng 3 1288", "en": "March 1288"}, "caption": {"vi": "Quân Nguyên chiếm Thăng Long vắng vẻ, thiếu lương thực nên phải tính chuyện rút.", "en": "The Yuan hold an emptied Thang Long, short of food, and must think of withdrawing."},
      "hide": ["supply", "kd"], "show": ["yland"]},
@@ -126,7 +126,7 @@
      "why": {"vi": "Nhiều nguồn ghi ngày 9 tháng 4 năm 1288.", "en": "Many sources give 9 April 1288."}},
     {"q": {"vi": "Vì sao quân Nguyên phải rút khỏi Thăng Long?", "en": "Why did the Yuan have to leave Thang Long?"},
      "opts": [{"vi": "Thiếu lương thực", "en": "They ran short of food"}, {"vi": "Có lệnh nghỉ lễ", "en": "A holiday order"}, {"vi": "Dịch bệnh ở Trung Quốc", "en": "Illness in China"}], "ans": 0,
-     "why": {"vi": "Thuyền lương bị đánh chìm ở Vân Đồn nên họ đói và bị động.", "en": "Their supply ships were sunk at Van Don, leaving them hungry and weak."}},
+     "why": {"vi": "Thuyền lương bị đánh tan ở Vân Đồn nên họ đói và bị động.", "en": "Their supply fleet was broken at Van Don, leaving them hungry and weak."}},
     {"q": {"vi": "Trần Hưng Đạo lặp lại cách đánh của vị vua nào ở sông Bạch Đằng?", "en": "Whose tactic did Tran Hung Dao repeat on the Bach Dang?"},
      "opts": [{"vi": "Lê Lợi", "en": "Le Loi"}, {"vi": "Ngô Quyền", "en": "Ngo Quyen"}, {"vi": "Quang Trung", "en": "Quang Trung"}], "ans": 1,
      "why": {"vi": "Cọc nhọn và thủy triều: cách đánh của Ngô Quyền năm 938.", "en": "Stakes and the tide: Ngo Quyen's method from 938."}}
@@ -291,7 +291,7 @@
    "steps": [
     {"date": {"vi": "Cuối 1953", "en": "Late 1953"}, "caption": {"vi": "Tướng Navarre cho đưa quân Pháp bằng máy bay xuống thung lũng Điện Biên Phủ, dựng một tập đoàn cứ điểm.", "en": "General Navarre has French troops flown into the Dien Bien Phu valley to build a fortified camp."},
      "show": ["fr"], "moves": {"fr": [500, 340]}},
-    {"date": {"vi": "Cuối 1953", "en": "Late 1953"}, "caption": {"vi": "Quân đội Nhân dân Việt Nam, do tướng Võ Nguyên Giáp chỉ huy, vây thung lũng và kéo pháo lên các sườn đồi quanh đó.", "en": "The Viet Minh under General Vo Nguyen Giap surround the valley and haul guns up the hills around it."},
+    {"date": {"vi": "Cuối 1953 - đầu 1954", "en": "Late 1953 - early 1954"}, "caption": {"vi": "Quân đội Nhân dân Việt Nam, do tướng Võ Nguyên Giáp chỉ huy, vây thung lũng và kéo pháo lên các sườn đồi quanh đó.", "en": "The Viet Minh under General Vo Nguyen Giap surround the valley and haul guns up the hills around it."},
      "show": ["vn", "ve", "vw"], "moves": {"vn": [560, 90], "ve": [800, 320], "vw": [250, 330]}},
     {"date": {"vi": "Đầu 1954", "en": "Early 1954"}, "caption": {"vi": "Tướng Giáp thấy đánh nhanh khó thắng nên đổi sang đánh chắc, tiến chắc, chuẩn bị kỹ hơn.", "en": "Giap judges a quick assault too risky and switches to a slower, steadier siege plan."},
      "moves": {"vn": [560, 100], "ve": [790, 320], "vw": [270, 330]}},
@@ -299,7 +299,7 @@
      "moves": {"vn": [530, 175], "ve": [690, 215], "vw": [370, 200]}, "marks": [{"x": 680, "y": 200, "kind": "clash"}, {"x": 520, "y": 160, "kind": "clash"}, {"x": 360, "y": 190, "kind": "clash"}]},
     {"date": {"vi": "Tháng 3 1954", "en": "March 1954"}, "caption": {"vi": "Ba cứ điểm Béatrice, Gabrielle và Anne-Marie lần lượt bị chiếm.", "en": "The three strongpoints Beatrice, Gabrielle and Anne-Marie fall in turn."},
      "moves": {"vn": [520, 190], "ve": [680, 230], "vw": [380, 215]}, "marks": [{"x": 680, "y": 200, "kind": "flag"}, {"x": 520, "y": 160, "kind": "flag"}, {"x": 360, "y": 190, "kind": "flag"}]},
-    {"date": {"vi": "Tháng 4 1954", "en": "April 1954"}, "caption": {"vi": "Chiến hào được đào gần sát. Sân bay bị khống chế, quân Pháp không còn được tiếp tế dễ dàng.", "en": "Trenches creep closer. The airstrip is lost and the French can no longer be supplied easily."},
+    {"date": {"vi": "Cuối tháng 3 - tháng 4 1954", "en": "Late March - April 1954"}, "caption": {"vi": "Chiến hào được đào gần sát. Sân bay bị khống chế, quân Pháp không còn được tiếp tế dễ dàng.", "en": "Trenches creep closer. The airstrip is lost and the French can no longer be supplied easily."},
      "moves": {"vn": [540, 270], "ve": [660, 300], "vw": [420, 310]}, "marks": [{"x": 620, "y": 300, "kind": "clash"}]},
     {"date": {"vi": "7 tháng 5 1954", "en": "7 May 1954"}, "caption": {"vi": "Chỉ huy Pháp là đại tá de Castries cùng quân đồn trú đầu hàng. Hơn mười nghìn lính bị bắt.", "en": "The French commander Colonel de Castries and his garrison surrender. More than ten thousand soldiers are captured."},
      "hide": ["fr"], "moves": {"vn": [510, 330], "ve": [580, 330], "vw": [450, 335]}, "marks": [{"x": 500, "y": 340, "kind": "flag"}]},

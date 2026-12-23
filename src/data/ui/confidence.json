@@ -1,0 +1,16 @@
+{
+  "cfw_ask": {"vi": "Mình chắc chắn đến đâu?", "en": "How sure are you?"},
+  "cfw_star1": {"vi": "1 sao: đoán thử", "en": "1 star: a guess"},
+  "cfw_star2": {"vi": "2 sao: nghĩ là đúng", "en": "2 stars: I think so"},
+  "cfw_star3": {"vi": "3 sao: chắc chắn", "en": "3 stars: sure"},
+  "cfw_skip": {"vi": "Bỏ qua", "en": "Skip"},
+  "cfw_off": {"vi": "Không hỏi nữa", "en": "Stop asking"},
+  "cfw_surprise": {"vi": "Bất ngờ! Bạn đã rất chắc, nên đây là điều đáng nhớ:", "en": "Surprise! You were sure, so this one is worth remembering:"},
+  "cfw_bonus": {"vi": "Chắc chắn và đúng! Bạn nắm bài rất tốt.", "en": "Sure and right! You know this well."},
+  "cfw_review_later": {"vi": "Câu này sẽ được ôn lại sớm để bạn nhớ chắc hơn.", "en": "We will bring this one back soon so it sticks."},
+  "cfw_msg_few": {"vi": "Chơi thêm vài câu có chấm sao để xem bạn tự đánh giá chuẩn đến đâu.", "en": "Rate a few more answers to see how well you judge yourself."},
+  "cfw_msg_over": {"vi": "Đôi khi bạn rất chắc mà vẫn nhầm. Thử đọc kỹ lại một lần nữa nhé!", "en": "Sometimes you are very sure and still wrong. Try reading once more before you answer."},
+  "cfw_msg_under": {"vi": "Bạn thường đúng ngay cả khi chưa chắc. Hãy tin mình hơn một chút!", "en": "You are often right even when unsure. Trust yourself a little more!"},
+  "cfw_msg_good": {"vi": "Bạn tự đánh giá khá chuẩn: chắc thì đúng, chưa chắc thì còn học thêm.", "en": "Your sense of what you know is well tuned."},
+  "cfw_set": {"vi": "Hỏi \"Mình chắc chắn đến đâu?\" trước mỗi câu đố", "en": "Ask \"How sure are you?\" before each quiz answer"}
+}

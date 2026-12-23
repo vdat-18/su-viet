@@ -4,6 +4,11 @@
 //    downloads them (site/web_shell.html starts the game only once this worker is in control: no second download).
 //  - update: the new version is completed in the background, reusing unchanged files, then takes over at the
 //    next launch, so the files of two builds are never mixed on purpose.
+//  - robustness: every download is retried; a small file that cannot be fetched at install time is skipped (it is
+//    cached when the page asks for it) so one flaky request never blocks play; the shell and offline page are
+//    required. A changed big file that cannot be fetched keeps the old version running.
+//  - messages (reply on event.ports[0]): {type:'status'} -> what is stored; {type:'fetch-big'} -> download the big
+//    files that are missing, then reply with the new status; 'update' -> take over (single tab only).
 'use strict';
 const FILES = /*FILES*/{};
 const BIG = /*BIG*/[];
@@ -11,9 +16,26 @@ const PREFIX = 'suviet-';
 const CACHE = PREFIX + /*VERSION*/'dev';
 const HASHES = '__hashes.json';
 const OFFLINE = 'index.offline.html';
+const REQUIRED = ['index.html', OFFLINE];  // install fails (and is retried by the browser) without these
+const FAILED = '__failed.json';
 
 const abs = (name) => new URL(name, self.registration.scope).href;
 const fromNetwork = (name, mode) => fetch(abs(name), { cache: mode });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// fetch with up to 3 tries (1 s, then 3 s apart); returns an ok response or throws
+async function fetchRetry(name, mode) {
+	let err;
+	for (let i = 0; i < 3; i++) {
+		try {
+			const r = await fromNetwork(name, mode);
+			if (r.ok) { return r; }
+			err = new Error('precache ' + name + ': ' + r.status);
+		} catch (e) { err = e; }
+		if (i < 2) { await sleep(i === 0 ? 1000 : 3000); }
+	}
+	throw err;
+}
 
 async function previousCache() {
 	const keys = (await caches.keys()).filter((k) => k.startsWith(PREFIX) && k !== CACHE);
@@ -28,18 +50,46 @@ async function install() {
 		const r = await old.match(abs(HASHES));
 		if (r) { oldHashes = await r.json(); }
 	}
+	const failed = [];
 	for (const name of Object.keys(FILES)) {
 		const kept = old ? await old.match(abs(name)) : undefined;
 		if (kept && oldHashes[name] === FILES[name]) {
 			await cache.put(abs(name), kept);
 		} else if (!BIG.includes(name) || kept) {
 			// big files are only fetched here when this device already had them (an update)
-			const r = await fromNetwork(name, 'reload');
-			if (!r.ok) { throw new Error('precache ' + name + ': ' + r.status); }
-			await cache.put(abs(name), r);
+			try {
+				await cache.put(abs(name), await fetchRetry(name, 'reload'));
+			} catch (e) {
+				// required files and big files of an update abort the install (the old version stays in charge);
+				// anything else is skipped and cached later, on first use
+				if (REQUIRED.includes(name) || BIG.includes(name)) { throw e; }
+				failed.push(name);
+			}
 		}
 	}
+	await cache.put(abs(FAILED), new Response(JSON.stringify(failed)));
 	await cache.put(abs(HASHES), new Response(JSON.stringify(FILES)));
+}
+
+// What is stored for this version: ok = all big files are in; missing = big files not stored yet.
+async function status() {
+	const cache = await caches.open(CACHE);
+	const cached = [];
+	const missing = [];
+	for (const name of BIG) { ((await cache.match(abs(name))) ? cached : missing).push(name); }
+	let failed = [];
+	const f = await cache.match(abs(FAILED));
+	if (f) { try { failed = await f.json(); } catch (e) { failed = []; } }
+	return { type: 'status', version: CACHE, ok: missing.length === 0, big: BIG, cached, missing, failed };
+}
+
+async function fetchBig() {
+	const cache = await caches.open(CACHE);
+	for (const name of BIG) {
+		if (await cache.match(abs(name))) { continue; }
+		try { await cache.put(abs(name), await fetchRetry(name, 'no-cache')); } catch (e) { console.warn('not stored', name, e); }
+	}
+	return status();
 }
 
 self.addEventListener('install', (event) => event.waitUntil(install()));
@@ -85,6 +135,12 @@ self.addEventListener('fetch', (event) => {
 
 // "update": take over now, but never under a second tab that is still playing the old version.
 self.addEventListener('message', (event) => {
+	const type = event.data && event.data.type;
+	if (type === 'status' || type === 'fetch-big') {
+		const reply = (v) => { if (event.ports && event.ports[0]) { event.ports[0].postMessage(v); } };
+		event.waitUntil((type === 'status' ? status() : fetchBig()).then(reply, () => reply(null)));
+		return;
+	}
 	if (event.data !== 'update') { return; }
 	event.waitUntil(self.clients.matchAll({ type: 'window' }).then((all) => {
 		if (all.length <= 1) { return self.skipWaiting(); }

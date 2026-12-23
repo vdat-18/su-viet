@@ -1,0 +1,190 @@
+{
+ "tch_btn": {
+  "vi": "Dạy bạn Nhí",
+  "en": "Teach the little pupil"
+ },
+ "tch_title": {
+  "vi": "Dạy bạn Nhí",
+  "en": "Teach the Little Pupil"
+ },
+ "tch_empty": {
+  "vi": "Chưa có bài để dạy.",
+  "en": "No lessons to teach yet."
+ },
+ "tch_intro": {
+  "vi": "Bạn Nhí chưa biết gì về thời kỳ này. Hãy dạy bạn: chọn một nhân vật, rồi chạm các thẻ để nối nhân vật với việc đã làm, nơi chốn và thời gian. Sau đó bạn Nhí làm bài 5 câu, chỉ dựa vào những gì bạn đã dạy. Câu nào sai, bạn Nhí sẽ cho biết mình thiếu điều gì để bạn dạy lại.",
+  "en": "Your little pupil knows nothing about this period. Teach them: pick a person, then tap cards to link that person to what they did, a place and a time. Then the pupil takes a 5-question quiz using ONLY what you taught. For each wrong answer the pupil shows what was missing so you can teach it again."
+ },
+ "tch_progress": {
+  "vi": "Huy hiệu thời kỳ: %d/%d",
+  "en": "Era badges: %d/%d"
+ },
+ "tch_best_new": {
+  "vi": "chưa dạy",
+  "en": "not taught yet"
+ },
+ "tch_best_n": {
+  "vi": "Điểm cao nhất: %d/%d",
+  "en": "Best: %d/%d"
+ },
+ "tch_badge": {
+  "vi": "huy hiệu thầy giáo nhí",
+  "en": "little teacher badge"
+ },
+ "tch_badge_earned": {
+  "vi": "Huy hiệu \"thầy giáo nhí\" cho %s!",
+  "en": "Little teacher badge for %s!"
+ },
+ "tch_note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Mọi dữ kiện lấy từ dữ liệu có sẵn của trò chơi. Mục \"thời gian\" là mốc của cả giai đoạn của bài học, không phải năm sinh hay năm mất.",
+  "en": "Draft, needs teacher review. Every fact comes from the game's existing data. The \"time\" card is the period of that story, not a birth or death year."
+ },
+ "tch_teach_head": {
+  "vi": "Bạn Nhí đang học về: %s",
+  "en": "The pupil is learning about: %s"
+ },
+ "tch_pick_person": {
+  "vi": "1. Chọn nhân vật để dạy",
+  "en": "1. Choose a person to teach about"
+ },
+ "tch_pick_card": {
+  "vi": "2. Chạm thẻ để dạy bạn Nhí (chạm lại để rút lại). Có cả thẻ gây nhầm, hãy chọn cẩn thận!",
+  "en": "2. Tap cards to teach the pupil (tap again to take back). Some cards are decoys, so choose carefully!"
+ },
+ "tch_kind_event": {
+  "vi": "Việc đã làm",
+  "en": "What they did"
+ },
+ "tch_kind_place": {
+  "vi": "Nơi chốn",
+  "en": "Place"
+ },
+ "tch_kind_year": {
+  "vi": "Thời gian",
+  "en": "Time"
+ },
+ "tch_slot_event": {
+  "vi": "việc đã làm",
+  "en": "what they did"
+ },
+ "tch_slot_place": {
+  "vi": "nơi chốn",
+  "en": "place"
+ },
+ "tch_slot_year": {
+  "vi": "thời gian",
+  "en": "time"
+ },
+ "tch_disputed": {
+  "vi": "(còn tranh luận)",
+  "en": "(disputed)"
+ },
+ "tch_taught_mark": {
+  "vi": "[Đã dạy]",
+  "en": "[Taught]"
+ },
+ "tch_status_start": {
+  "vi": "Chọn một nhân vật, rồi chạm thẻ để dạy.",
+  "en": "Pick a person, then tap cards to teach."
+ },
+ "tch_status_pick": {
+  "vi": "Đang dạy về %s. Chạm thẻ bên dưới.",
+  "en": "Teaching about %s. Tap a card below."
+ },
+ "tch_taught": {
+  "vi": "Bạn Nhí đã ghi: %s - %s - %s",
+  "en": "The pupil noted: %s - %s - %s"
+ },
+ "tch_untaught": {
+  "vi": "Đã rút lại %s của %s.",
+  "en": "Took back the %s of %s."
+ },
+ "tch_err_person": {
+  "vi": "Hãy chọn một nhân vật trước.",
+  "en": "Choose a person first."
+ },
+ "tch_err_slot": {
+  "vi": "%s không có thẻ loại này để dạy.",
+  "en": "%s has no card of this kind to teach."
+ },
+ "tch_ask": {
+  "vi": "Cho bạn Nhí làm bài (5 câu)",
+  "en": "Let the pupil take the quiz (5 questions)"
+ },
+ "tch_other": {
+  "vi": "Chọn thời kỳ khác",
+  "en": "Choose another era"
+ },
+ "tch_q_event": {
+  "vi": "%s đã làm việc gì?",
+  "en": "What did %s do?"
+ },
+ "tch_q_place": {
+  "vi": "%s gắn với nơi nào?",
+  "en": "Which place goes with %s?"
+ },
+ "tch_q_year": {
+  "vi": "%s gắn với thời gian nào?",
+  "en": "Which time goes with %s?"
+ },
+ "tch_q_who": {
+  "vi": "Ai là người: %s?",
+  "en": "Who is this: %s?"
+ },
+ "tch_ans": {
+  "vi": "Bạn Nhí chọn: %s",
+  "en": "The pupil chose: %s"
+ },
+ "tch_ans_blank": {
+  "vi": "Bạn Nhí bỏ trống",
+  "en": "The pupil left it blank"
+ },
+ "tch_right": {
+  "vi": "đúng",
+  "en": "right"
+ },
+ "tch_wrong": {
+  "vi": "sai",
+  "en": "wrong"
+ },
+ "tch_trace_missing": {
+  "vi": "Bạn Nhí chưa biết vì chưa được dạy %s của %s.",
+  "en": "The pupil does not know because it was never taught the %s of %s."
+ },
+ "tch_trace_wrong": {
+  "vi": "Bạn Nhí sai vì được dạy nhầm %s của %s: \"%s\" (đúng là: \"%s\").",
+  "en": "The pupil is wrong because it was taught the wrong %s of %s: \"%s\" (correct: \"%s\")."
+ },
+ "tch_trace_cross": {
+  "vi": "Bạn Nhí bị nhầm vì thẻ \"%s\" cũng được dạy cho %s, không chỉ cho %s.",
+  "en": "The pupil got mixed up because the card \"%s\" was also taught to %s, not only to %s."
+ },
+ "tch_grade": {
+  "vi": "Bạn Nhí được %d/%d điểm",
+  "en": "The pupil scored %d/%d"
+ },
+ "tch_comment_full": {
+  "vi": "Bạn Nhí biết hết rồi. Thầy giáo nhí giỏi quá!",
+  "en": "The pupil knows it all. What a great little teacher!"
+ },
+ "tch_comment_good": {
+  "vi": "Bạn Nhí biết khá nhiều. Dạy thêm chỗ còn thiếu nhé.",
+  "en": "The pupil knows quite a lot. Teach the missing parts."
+ },
+ "tch_comment_low": {
+  "vi": "Bạn Nhí còn bối rối. Hãy dạy thêm, bạn làm được!",
+  "en": "The pupil is still puzzled. Teach a bit more, you can do it!"
+ },
+ "tch_new_best": {
+  "vi": "kỷ lục mới",
+  "en": "new best"
+ },
+ "tch_retry": {
+  "vi": "Dạy lại rồi cho bạn Nhí thi lại",
+  "en": "Teach more, then retake the quiz"
+ },
+ "tch_new_quiz": {
+  "vi": "Thi đề khác (giữ những gì đã dạy)",
+  "en": "Take a different quiz (keeps what was taught)"
+ }
+}

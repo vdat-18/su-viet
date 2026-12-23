@@ -27,8 +27,8 @@
      "year": -500,
      "approx": true,
      "region": "af",
-     "vi": "Văn hóa Nok ở Tây Phi (Nigeria) có tượng đất nung và luyện sắt",
-     "en": "The Nok culture of West Africa (Nigeria) makes terracotta figures and smelts iron"
+     "vi": "Văn hóa Nok ở Tây Phi (Nigeria): tượng đất nung và luyện sắt (khoảng 500 TCN - 200 SCN)",
+     "en": "The Nok culture of West Africa (Nigeria): terracotta figures and iron smelting (c. 500 BCE - 200 CE)"
     }
    ]
   },
@@ -162,11 +162,11 @@
    "approx": true,
    "episode": "ep04b_champa",
    "label": "true",
-   "vi": "Khu Liên lập nước Lâm Ấp, tiền thân của Chăm Pa (khoảng 192)",
-   "en": "Khu Lien founds Lam Ap, forerunner of Champa (c. 192)",
+   "vi": "Khu Liên lập nước Lâm Ấp, tiền thân của Chăm Pa (khoảng 192; niên đại còn tranh luận)",
+   "en": "Khu Lien founds Lam Ap, forerunner of Champa (c. 192; the date is debated)",
    "why": {
-    "vi": "Nhà Hán suy yếu cuối thế kỷ 2 nên nhiều vùng biên cương tách ra; Lâm Ấp xuất hiện đúng lúc đó theo sử Trung Hoa.",
-    "en": "As the Han weakened in the late 2nd century, frontier regions broke away; Chinese records place Lam Ap's birth at that time."
+    "vi": "Nhà Hán suy yếu cuối thế kỷ 2; sử Trung Hoa ghi Lâm Ấp xuất hiện vào khoảng thời gian đó (năm 192 là mốc thường dùng, một số học giả còn nghi ngờ). Hai việc diễn ra cùng thời.",
+    "en": "The Han weakened in the late 2nd century; Chinese records place Lam Ap's origin around then (192 is the usual date, though some scholars question it). The two developments were contemporary."
    },
    "world": [
     {
@@ -193,8 +193,8 @@
    "approx": true,
    "episode": "ep04c_phunam_oceo",
    "label": "true",
-   "vi": "Sứ đoàn Trung Hoa (Khang Thái, Chu Ứng) tới Phù Nam, khoảng năm 245",
-   "en": "Chinese envoys (Kang Tai, Zhu Ying) visit Funan, about 245",
+   "vi": "Sứ đoàn nhà Ngô (Khang Thái, Chu Ứng) tới Phù Nam, khoảng giữa thế kỷ 3 (thường ước khoảng 245)",
+   "en": "Envoys of Wu (Kang Tai, Zhu Ying) visit Funan, mid-3rd century (often estimated c. 245)",
    "why": {
     "vi": "Chuyến đi của sứ giả nhà Ngô để lại ghi chép sớm nhất về Phù Nam. Đông Á đang chia ba nước nhưng các tuyến buôn bán đường biển vẫn nối Đông Nam Á với Trung Hoa và Ấn Độ.",
     "en": "The Wu envoys' trip left the earliest written account of Funan. East Asia was split in three, yet sea trade still linked Southeast Asia with China and India."
@@ -304,10 +304,10 @@
     {
      "id": "srivijaya683",
      "year": 683,
-     "approx": false,
+     "approx": true,
      "region": "sea",
-     "vi": "Bia Kedukan Bukit (683) ghi việc lập vương quốc Srivijaya",
-     "en": "The Kedukan Bukit inscription (683) records the founding of Srivijaya"
+     "vi": "Bia Kedukan Bukit (khoảng 682-683) ghi việc lập vương quốc Srivijaya; các nguồn quy đổi lịch Saka khác nhau",
+     "en": "The Kedukan Bukit inscription (c. 682-683; sources convert the Saka date differently) records the founding of Srivijaya"
     }
    ]
   },
@@ -348,8 +348,8 @@
    "approx": true,
    "episode": "ep07_maithucloan_phunghung",
    "label": "true",
-   "vi": "Phùng Hưng nổi dậy, được tôn là Bố Cái Đại Vương (khoảng 791)",
-   "en": "Phung Hung rises and is called Bo Cai Dai Vuong (c. 791)",
+   "vi": "Phùng Hưng nổi dậy (từ khoảng 766), chiếm phủ Tống Bình khoảng 791; sau được tôn là Bố Cái Đại Vương",
+   "en": "Phung Hung rises (from c. 766) and takes the Tong Binh seat c. 791; later honoured as Bo Cai Dai Vuong",
    "why": {
     "vi": "Cuối thế kỷ 8 đầu thế kỷ 9 là lúc Charlemagne được tôn làm hoàng đế ở châu Âu và Nhật Bản dời đô sang Heian-kyo.",
     "en": "The late 8th and early 9th centuries saw Charlemagne crowned emperor in Europe and Japan move its capital to Heian-kyo."
@@ -523,8 +523,8 @@
      "year": 1008,
      "approx": true,
      "region": "ea",
-     "vi": "Murasaki Shikibu viết Truyện Genji (khoảng 1008)",
-     "en": "Murasaki Shikibu writes The Tale of Genji (c. 1008)"
+     "vi": "Murasaki Shikibu viết Truyện Genji (nhật ký của bà nhắc đến truyện năm 1008; năm hoàn thành chưa rõ)",
+     "en": "Murasaki Shikibu writes The Tale of Genji (her diary mentions it in 1008; the completion date is uncertain)"
     }
    ]
   },
@@ -731,8 +731,8 @@
    "vi": "Nhà Minh chiếm Đại Ngu, bắt đầu thời thuộc Minh",
    "en": "The Ming conquer Dai Ngu, starting Ming rule",
    "why": {
-    "vi": "Cùng triều Minh: năm 1405 hạm đội Trịnh Hòa xuất phát, đi qua Đông Nam Á tới Ấn Độ. Cũng năm đó Timur, người lập đế quốc ở Trung Á, qua đời.",
-    "en": "The same Ming dynasty: in 1405 Zheng He's fleet set out through Southeast Asia to India. That year Timur, who built an empire in Central Asia, also died."
+    "vi": "Cùng thời nhà Minh: năm 1405 hạm đội Trịnh Hòa xuất phát tới Đông Nam Á và Ấn Độ. Cũng năm đó Timur, người lập đế quốc ở Trung Á, qua đời. Nhà Minh đánh Đại Ngu từ 1406.",
+    "en": "Same Ming dynasty: in 1405 Zheng He's fleet set out for Southeast Asia and India. That year Timur, who built an empire in Central Asia, also died. The Ming invaded Dai Ngu in 1406."
    },
    "world": [
     {
@@ -740,8 +740,8 @@
      "year": 1405,
      "approx": false,
      "region": "sea",
-     "vi": "Hạm đội Trịnh Hòa tới các cảng Đông Nam Á và Ấn Độ",
-     "en": "Zheng He's fleet reaches ports in Southeast Asia and India"
+     "vi": "Hạm đội Trịnh Hòa xuất phát chuyến đầu tiên tới Đông Nam Á và Ấn Độ (1405-07)",
+     "en": "Zheng He's first fleet sails for Southeast Asia and India (1405-07)"
     },
     {
      "id": "timur1405",
@@ -771,8 +771,8 @@
      "year": 1428,
      "approx": true,
      "region": "am",
-     "vi": "Liên minh Ba bên Aztec hình thành ở Mexico (khoảng 1428)",
-     "en": "The Aztec Triple Alliance forms in Mexico (c. 1428)"
+     "vi": "Liên minh Ba bên Aztec hình thành ở Mexico sau chiến thắng 1428 (hiệp ước khoảng 1430)",
+     "en": "The Aztec Triple Alliance forms in Mexico after the 1428 victory (treaty c. 1430)"
     },
     {
      "id": "orleans1429",
@@ -886,8 +886,8 @@
    "vi": "Nguyễn Kim lập con cháu nhà Lê, mở thời Lê Trung Hưng (1533)",
    "en": "Nguyen Kim sets up a Le prince, beginning the Restored Le (1533)",
    "why": {
-    "vi": "Đây là thời đế quốc Inca bị Tây Ban Nha chinh phục và cũng là lúc Copernicus công bố thuyết nhật tâm.",
-    "en": "This is when the Inca Empire fell to Spain and when Copernicus published the Sun-centred model."
+    "vi": "Cùng thời, Tây Ban Nha bắt đầu chinh phục đế quốc Inca (từ 1532) và Copernicus công bố thuyết nhật tâm (1543). Các biến cố này không liên quan trực tiếp tới Đại Việt.",
+    "en": "In the same years Spain began conquering the Inca Empire (from 1532) and Copernicus published the Sun-centred model (1543). These events were not directly connected to Dai Viet."
    },
    "world": [
     {
@@ -895,8 +895,8 @@
      "year": 1532,
      "approx": false,
      "region": "am",
-     "vi": "Pizarro bắt Atahualpa ở Cajamarca; đế quốc Inca sụp đổ trong những năm sau",
-     "en": "Pizarro captures Atahualpa at Cajamarca; the Inca state collapses in the following years"
+     "vi": "Pizarro bắt Atahualpa ở Cajamarca; đế quốc Inca bị chinh phục dần trong những thập niên sau",
+     "en": "Pizarro captures Atahualpa at Cajamarca; the Inca state is conquered over the following decades"
     },
     {
      "id": "copernicus1543",

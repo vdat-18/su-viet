@@ -1,0 +1,198 @@
+{
+ "qe_title": {
+  "vi": "Quê em",
+  "en": "My Home Province"
+ },
+ "qe_btn": {
+  "vi": "Quê em",
+  "en": "My Home Province"
+ },
+ "qe_blurb": {
+  "vi": "Chọn tỉnh, thành của em để xem hồ sơ quê hương: di tích, nhân vật, sự kiện và tên xưa.",
+  "en": "Pick your province or city to see its home file: heritage, people, events and old names."
+ },
+ "qe_intro": {
+  "vi": "Em quê ở đâu? Chạm vào tên tỉnh, thành của em. Cả nước hiện có 34 tỉnh, thành phố (từ 1/7/2025).",
+  "en": "Where are you from? Tap your province or city. Vietnam now has 34 provincial units (since 1 July 2025)."
+ },
+ "qe_badge": {
+  "vi": "Đã khám phá %d/34 tỉnh",
+  "en": "Explored %d of 34 provinces"
+ },
+ "qe_draft": {
+  "vi": "Bản nháp do AI soạn từ nguồn công khai, cần giáo viên duyệt lại.",
+  "en": "A draft written by AI from public sources; a teacher needs to review it."
+ },
+ "qe_empty_data": {
+  "vi": "Chưa có dữ liệu quê hương.",
+  "en": "No home-province data yet."
+ },
+ "qe_btn_map": {
+  "vi": "Bản đồ",
+  "en": "Map"
+ },
+ "qe_btn_list": {
+  "vi": "Danh sách",
+  "en": "List"
+ },
+ "qe_btn_quiz": {
+  "vi": "Thử tài quê em",
+  "en": "Test your knowledge"
+ },
+ "qe_btn_next": {
+  "vi": "Câu tiếp",
+  "en": "Next"
+ },
+ "qe_btn_again": {
+  "vi": "Chơi lại",
+  "en": "Play again"
+ },
+ "qe_btn_profile": {
+  "vi": "Hồ sơ quê hương",
+  "en": "Home file"
+ },
+ "qe_btn_mark": {
+  "vi": "Đây là quê em",
+  "en": "This is my home"
+ },
+ "qe_home_is": {
+  "vi": "Quê em: %s",
+  "en": "My home: %s"
+ },
+ "qe_mark_ok": {
+  "vi": "Đã ghi nhớ quê em.",
+  "en": "Saved as your home."
+ },
+ "qe_marked": {
+  "vi": "Quê của em",
+  "en": "Your home"
+ },
+ "qe_region_north": {
+  "vi": "Đồng bằng sông Hồng, trung du",
+  "en": "Red River plain and midlands"
+ },
+ "qe_region_northeast": {
+  "vi": "Đông Bắc",
+  "en": "Northeast"
+ },
+ "qe_region_northwest": {
+  "vi": "Tây Bắc",
+  "en": "Northwest"
+ },
+ "qe_region_central": {
+  "vi": "Miền Trung",
+  "en": "Central coast"
+ },
+ "qe_region_highlands": {
+  "vi": "Tây Nguyên",
+  "en": "Central Highlands"
+ },
+ "qe_region_south": {
+  "vi": "Đông Nam Bộ",
+  "en": "Southeast"
+ },
+ "qe_region_mekong": {
+  "vi": "Đồng bằng sông Cửu Long",
+  "en": "Mekong Delta"
+ },
+ "qe_kind_city": {
+  "vi": "Thành phố trực thuộc Trung ương",
+  "en": "Centrally run city"
+ },
+ "qe_kind_province": {
+  "vi": "Tỉnh",
+  "en": "Province"
+ },
+ "qe_merged": {
+  "vi": "Từ 1/7/2025, gồm: %s",
+  "en": "Since 1 July 2025, made up of: %s"
+ },
+ "qe_unchanged": {
+  "vi": "Giữ nguyên địa giới từ trước 2025.",
+  "en": "Unchanged since before 2025."
+ },
+ "qe_sec_heritage": {
+  "vi": "Di tích và danh thắng",
+  "en": "Heritage sites"
+ },
+ "qe_sec_people": {
+  "vi": "Nhân vật quê ở đây",
+  "en": "People from here"
+ },
+ "qe_sec_events": {
+  "vi": "Nơi diễn ra sự kiện trong game",
+  "en": "Places from the game's episodes"
+ },
+ "qe_sec_names": {
+  "vi": "Tên xưa của vùng đất này",
+  "en": "Old names of this place"
+ },
+ "qe_sec_facts": {
+  "vi": "Em có biết?",
+  "en": "Did you know?"
+ },
+ "qe_born": {
+  "vi": "Quê: %s",
+  "en": "Born: %s"
+ },
+ "qe_home": {
+  "vi": "Quê hương (theo truyền thống): %s",
+  "en": "Homeland (by tradition): %s"
+ },
+ "qe_ep": {
+  "vi": "Tập: %s",
+  "en": "Episode: %s"
+ },
+ "qe_sources": {
+  "vi": "Nguồn: %s",
+  "en": "Sources: %s"
+ },
+ "qe_empty": {
+  "vi": "Chưa có dữ liệu cho quê em, mời bạn đóng góp! Hãy hỏi thầy cô hoặc người lớn ở địa phương, rồi ghi lại.",
+  "en": "No data for this place yet. Please contribute: ask a teacher or an elder from the area and write it down."
+ },
+ "qe_empty_sec": {
+  "vi": "Chưa có mục này.",
+  "en": "Nothing here yet."
+ },
+ "qe_quiz_head": {
+  "vi": "Câu %d/%d",
+  "en": "Question %d of %d"
+ },
+ "qe_q_where": {
+  "vi": "%s thuộc tỉnh, thành nào ngày nay?",
+  "en": "Which province or city is %s in today?"
+ },
+ "qe_q_which": {
+  "vi": "Nơi hoặc nhân vật nào gắn với %s?",
+  "en": "Which of these belongs to %s?"
+ },
+ "qe_right": {
+  "vi": "Đúng rồi!",
+  "en": "Correct!"
+ },
+ "qe_wrong": {
+  "vi": "Chưa đúng. Đáp án: %s",
+  "en": "Not quite. Answer: %s"
+ },
+ "qe_score": {
+  "vi": "Em đúng %d/%d câu.",
+  "en": "You got %d of %d right."
+ },
+ "qe_best": {
+  "vi": "Điểm cao nhất ở đây: %d/5",
+  "en": "Best here: %d of 5"
+ },
+ "qe_map_title": {
+  "vi": "Bản đồ các tỉnh, thành (sơ đồ, vị trí gần đúng)",
+  "en": "Map of provinces (schematic, approximate positions)"
+ },
+ "qe_map_tip": {
+  "vi": "Chạm một điểm để mở hồ sơ. Vị trí chỉ là ước chừng, không phải ranh giới.",
+  "en": "Tap a dot to open the file. Positions are rough, not borders."
+ },
+ "qe_map_pos": {
+  "vi": "Vị trí trên sơ đồ: khoảng %.1f°B, %.1f°Đ",
+  "en": "Position on the sketch: about %.1f°N, %.1f°E"
+ }
+}

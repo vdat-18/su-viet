@@ -1,0 +1,230 @@
+{
+ "sea_title": {
+  "vi": "Biển đảo Việt Nam",
+  "en": "Viet Nam's Seas and Islands"
+ },
+ "sea_btn": {
+  "vi": "Biển đảo Việt Nam",
+  "en": "Viet Nam's Seas and Islands"
+ },
+ "sea_intro": {
+  "vi": "Việt Nam có bờ biển dài và nhiều đảo. Hoàng Sa và Trường Sa là một phần của chương trình Lịch sử và Địa lí. Ở đây bạn học theo tư liệu: mỗi ý đều ghi nguồn, ghi rõ ý nào là quy định pháp lý, ý nào là quan điểm của một bên.",
+  "en": "Viet Nam has a long coast and many islands. Hoang Sa and Truong Sa are part of the history and geography curriculum. Here you learn from sources: every point lists its sources and says whether it is a legal rule or one party's position."
+ },
+ "sea_note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Nội dung cần chuyên gia luật biển và lịch sử rà soát. Các quốc gia khác có quan điểm khác; bài học chỉ trình bày có nguồn, không phán xét và không thay thế văn bản chính thức.",
+  "en": "Draft, needs teacher review. The content needs review by law-of-the-sea and history experts. Other states hold different views; the lesson only presents sourced material, passes no judgement and does not replace official texts."
+ },
+ "sea_progress": {
+  "vi": "Đã đọc %d/%d ý · Thẻ đã thuộc %d/%d · Đố vui tốt nhất %d/%d",
+  "en": "Points read %d/%d · Cards known %d/%d · Best quiz %d/%d"
+ },
+ "sea_m_path": {
+  "vi": "Lộ trình học theo chủ đề",
+  "en": "Learning path by topic"
+ },
+ "sea_m_docs": {
+  "vi": "Đọc tài liệu gốc (diễn giải)",
+  "en": "Read the documents (paraphrased)"
+ },
+ "sea_m_cards": {
+  "vi": "Thẻ thuật ngữ",
+  "en": "Term cards"
+ },
+ "sea_m_quiz": {
+  "vi": "Đố vui",
+  "en": "Quiz"
+ },
+ "sea_m_map": {
+  "vi": "Sơ đồ minh họa",
+  "en": "Schematic diagram"
+ },
+ "sea_home": {
+  "vi": "Về trang chính",
+  "en": "Back to start"
+ },
+ "sea_topic_geo": {
+  "vi": "1. Biển Việt Nam",
+  "en": "1. Viet Nam's sea"
+ },
+ "sea_topic_law": {
+  "vi": "2. Luật biển (UNCLOS 1982)",
+  "en": "2. The law of the sea (UNCLOS 1982)"
+ },
+ "sea_topic_doc": {
+  "vi": "3. Tư liệu lịch sử Việt Nam",
+  "en": "3. Vietnamese historical records"
+ },
+ "sea_topic_modern": {
+  "vi": "4. Thế kỷ XX - XXI và các quan điểm",
+  "en": "4. The 20th-21st centuries and the different views"
+ },
+ "sea_topic_heritage": {
+  "vi": "5. Di sản biển",
+  "en": "5. Maritime heritage"
+ },
+ "sea_topic_count": {
+  "vi": "(%d ý)",
+  "en": "(%d points)"
+ },
+ "sea_label_fact": {
+  "vi": "Sự kiện có ghi chép",
+  "en": "Documented fact"
+ },
+ "sea_label_legal": {
+  "vi": "Quy định / quyết định pháp lý",
+  "en": "Legal rule or decision"
+ },
+ "sea_label_position": {
+  "vi": "Quan điểm của một bên, có nguồn",
+  "en": "One party's position, with sources"
+ },
+ "sea_label_disputed": {
+  "vi": "Còn tranh chấp, nhiều quan điểm",
+  "en": "Disputed, several views"
+ },
+ "sea_src": {
+  "vi": "Nguồn: %s",
+  "en": "Sources: %s"
+ },
+ "sea_seen_mark": {
+  "vi": "Đã đọc",
+  "en": "Read"
+ },
+ "sea_docs_intro": {
+  "vi": "Chọn một tài liệu. Màn hình chỉ có diễn giải ngắn bằng lời của game, không chép nguyên văn.",
+  "en": "Pick a document. The screen shows a short paraphrase in the game's own words, not the original text."
+ },
+ "sea_doc_kind": {
+  "vi": "Loại: %s",
+  "en": "Type: %s"
+ },
+ "sea_doc_says": {
+  "vi": "Nội dung (theo các nguồn dẫn lại, diễn giải):",
+  "en": "Content (as reported by the sources, paraphrased):"
+ },
+ "sea_doc_caution": {
+  "vi": "Đây là diễn giải, không phải nguyên văn. Hãy đọc bản dịch có thẩm quyền hoặc hỏi giáo viên trước khi trích dẫn.",
+  "en": "This is a paraphrase, not the original text. Read an authoritative translation or ask a teacher before quoting."
+ },
+ "sea_doc_back": {
+  "vi": "Danh sách tài liệu",
+  "en": "Document list"
+ },
+ "sea_card_pos": {
+  "vi": "Thẻ %d/%d",
+  "en": "Card %d/%d"
+ },
+ "sea_card_show": {
+  "vi": "Xem nghĩa",
+  "en": "Show meaning"
+ },
+ "sea_card_known": {
+  "vi": "Đã thuộc",
+  "en": "I know it"
+ },
+ "sea_card_again": {
+  "vi": "Chưa thuộc",
+  "en": "Not yet"
+ },
+ "sea_card_done": {
+  "vi": "Bạn đã duyệt hết thẻ. Thẻ đã thuộc: %d/%d.",
+  "en": "You went through every card. Known: %d/%d."
+ },
+ "sea_card_restart": {
+  "vi": "Học lại từ đầu",
+  "en": "Start again"
+ },
+ "sea_quiz_q": {
+  "vi": "Câu %d/%d",
+  "en": "Question %d/%d"
+ },
+ "sea_quiz_right": {
+  "vi": "Đúng!",
+  "en": "Correct!"
+ },
+ "sea_quiz_wrong": {
+  "vi": "Chưa đúng. Đáp án: %s",
+  "en": "Not quite. Answer: %s"
+ },
+ "sea_quiz_why": {
+  "vi": "Tư liệu:",
+  "en": "Source material:"
+ },
+ "sea_quiz_next": {
+  "vi": "Câu tiếp",
+  "en": "Next question"
+ },
+ "sea_quiz_finish": {
+  "vi": "Xem kết quả",
+  "en": "See result"
+ },
+ "sea_quiz_result": {
+  "vi": "Bạn đúng %d/%d câu.",
+  "en": "You got %d of %d right."
+ },
+ "sea_quiz_best": {
+  "vi": "Kỷ lục: %d/%d",
+  "en": "Best: %d/%d"
+ },
+ "sea_quiz_again": {
+  "vi": "Chơi lại",
+  "en": "Play again"
+ },
+ "sea_map_title": {
+  "vi": "Sơ đồ minh họa vị trí",
+  "en": "Schematic locator"
+ },
+ "sea_map_zones": {
+  "vi": "Mặt cắt minh họa các vùng biển (UNCLOS)",
+  "en": "Illustrative cross-section of sea zones (UNCLOS)"
+ },
+ "sea_map_shown": {
+  "vi": "Sơ đồ minh họa",
+  "en": "Schematic illustration"
+ },
+ "sea_map_land": {
+  "vi": "Đất liền",
+  "en": "Mainland"
+ },
+ "sea_map_sea": {
+  "vi": "Biển Đông",
+  "en": "Bien Dong (South China Sea)"
+ },
+ "sea_zone_ts": {
+  "vi": "Lãnh hải: tới 12 hải lý",
+  "en": "Territorial sea: up to 12 nm"
+ },
+ "sea_zone_cz": {
+  "vi": "Vùng tiếp giáp: tới 24 hải lý",
+  "en": "Contiguous zone: up to 24 nm"
+ },
+ "sea_zone_eez": {
+  "vi": "Vùng đặc quyền kinh tế: tới 200 hải lý",
+  "en": "EEZ: up to 200 nm"
+ },
+ "sea_zone_shelf": {
+  "vi": "Thềm lục địa: thường tới 200 hải lý",
+  "en": "Continental shelf: usually to 200 nm"
+ },
+ "sea_zone_scale": {
+  "vi": "Không đúng tỉ lệ",
+  "en": "Not to scale"
+ },
+ "sea_map_a11y": {
+  "vi": "Sơ đồ minh họa: đảo Lý Sơn, quần đảo Hoàng Sa, quần đảo Trường Sa, Phú Quốc và Côn Đảo so với đất liền.",
+  "en": "Schematic: Ly Son island, the Hoang Sa and Truong Sa archipelagos, Phu Quoc and Con Dao relative to the mainland."
+ },
+ "sea_keys": {
+  "vi": "Phím: mũi tên chọn nút, Enter xác nhận, Esc quay lại.",
+  "en": "Keys: arrows choose a button, Enter confirms, Esc goes back."
+ },
+ "sea_prev": {
+  "vi": "Trước",
+  "en": "Previous"
+ },
+ "sea_next": {
+  "vi": "Sau",
+  "en": "Next"
+ }
+}

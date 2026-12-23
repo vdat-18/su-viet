@@ -44,3 +44,10 @@ Rule used: a fact goes in only if two sources agree; numbers (forces, casualties
 4. Van Don 1288 (Tran Khanh Du) timing "early 1288" and "March 1288" for the Yuan leaving Thang Long.
 5. Dien Bien Phu: "late 1953" for both the airlift and the siege, "April 1954" for trenches/airstrip.
 6. Ho Chi Minh Campaign: all wording and the neutral naming of the two sides.
+
+## Fact-check pass (history review)
+Checked against en.wikipedia (Battle of Ngoc Hoi-Dong Da; Battle of Bach Dang 1288), giaoduc.net.vn and danviet/znews on Van Don.
+- Tam Diep 15 Jan 1789, Ngoc Hoi dawn 30 Jan 1789, elephants breaching Ngoc Hoi, Sun Shiyi losing his seal: confirmed (Wikipedia).
+- Yuan left Thang Long 5 Mar 1288; Bach Dang 9 Apr 1288: confirmed. Van Don ambush: Jan 1288 (giaoduc) or 13 Feb 1288 (Dan Viet); outcome 'sunk' vs 'captured' differs, so caption now says 'breaks the convoy (sunk or captured)'.
+- Dien Bien Phu: guns were hauled up in early 1954 and the airstrip was unusable from late March, so those two step dates were widened.
+- Not re-verified: exact Chi Lang / Xuong Giang days (already left vague); Dong Quan oath 10 Dec 1427 kept (standard date).

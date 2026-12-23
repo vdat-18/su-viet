@@ -360,8 +360,8 @@
       "en": "late Dong Son"
      },
      "story": {
-      "vi": "Một kho ở Cầu Vực (1959) có khoảng 93 kg mũi tên, gần một vạn chiếc.",
-      "en": "A hoard at Cau Vuc (1959) held about 93 kg of arrowheads, nearly ten thousand."
+      "vi": "Một kho ở Cầu Vực (1959) có khoảng 93-110 kg mũi tên (tùy nguồn), cỡ một vạn chiếc.",
+      "en": "A hoard at Cau Vuc (1959) held about 93-110 kg of arrowheads (sources differ), roughly ten thousand."
      },
      "label": "true"
     },
@@ -463,8 +463,8 @@
     "en": "Why looting harms: taking a gold piece without recording where, in which layer and with what is erasing the story it tells."
    },
    "story": {
-    "vi": "Óc Eo được người Pháp phát hiện qua ảnh chụp từ máy bay, rồi khai quật từ năm 1942 do Louis Malleret chủ trì. Đây là cảng của Phù Nam, có kênh đào, nhà sàn, đồ trang sức vàng, và cả huy chương vàng thời hoàng đế La Mã Antoninus Pius: dấu vết buôn bán xa.",
-    "en": "Oc Eo was spotted by the French from aerial photographs and dug from 1942, led by Louis Malleret. It was a port of Funan with canals, pile houses, gold jewellery and even a gold medallion of the Roman emperor Antoninus Pius: signs of long-distance trade."
+    "vi": "Óc Eo được người Pháp phát hiện qua ảnh chụp từ máy bay, rồi khai quật từ năm 1942 (đợt chính được công bố là năm 1944) do Louis Malleret chủ trì. Đây là cảng của Phù Nam, có kênh đào, nhà sàn, đồ trang sức vàng, và cả huy chương vàng thời hoàng đế La Mã Antoninus Pius: dấu vết buôn bán xa.",
+    "en": "Oc Eo was spotted by the French from aerial photographs and dug from 1942 (his main published campaign was in 1944), led by Louis Malleret. It was a port of Funan with canals, pile houses, gold jewellery and even a gold medallion of the Roman emperor Antoninus Pius: signs of long-distance trade."
    },
    "sources": [
     "Wikipedia: Oc Eo (khai quật 1942, huy chương vàng Antoninus Pius, kênh, nhà sàn, tượng Vishnu thế kỷ 6-7, đồng xu bạc hamsa)",
@@ -648,7 +648,7 @@
    },
    "sources": [
     "Bảo tàng Điêu khắc Chăm Đà Nẵng: Phòng trưng bày Trà Kiệu (khai quật EFEO 1927-28, niên đại hiện vật chênh 3-4 thế kỷ)",
-    "Vietnam.vn: tháp C7 có bia khoảng năm 617 (một nguồn); nhóm tháp G 2003-2013",
+    "Vietnam.vn: nhóm tháp G 2003-2013 (mốc bia 617 ở tháp C7 không kiểm chứng được nên đã bỏ)",
     "Wikipedia: Trà Kiệu, My Son"
    ],
    "label": "disputed",
@@ -697,8 +697,8 @@
      "fragile": true,
      "layer": 3,
      "date": {
-      "vi": "có bia khoảng năm 617 ở tháp C7 (một nguồn)",
-      "en": "a stele of about 617 at tower C7 (one source)"
+      "vi": "bia ký Mỹ Sơn ghi niên đại theo lịch Śaka, nhiều bia từ thế kỷ 7 trở về sau",
+      "en": "My Son steles are dated in the Saka era; many are of the 7th century or later"
      },
      "story": {
       "vi": "Bia ghi tên vua và việc cúng dường. Đá phong hóa dễ bong.",
@@ -1183,12 +1183,12 @@
     "en": "One place, many ages: Hoi An shows changing people through its layers. Archaeologists join pots, jar burials and bricks into one story, and note what is still uncertain."
    },
    "story": {
-    "vi": "Ở Hội An, các nhà khảo cổ tìm thấy mộ chum văn hóa Sa Huỳnh (một đợt khai quật ở Thanh Chiêm năm 2019 ghi khoảng 2.500-3.000 năm), dấu tích Chăm Pa, rồi gốm sứ của thương nhân nhiều nước, trong đó có gốm Hizen của Nhật Bản. Phố cổ Hội An là di sản thế giới.",
-    "en": "In Hoi An archaeologists found Sa Huynh jar burials (a 2019 dig at Thanh Chiem gave about 2,500-3,000 years), traces of Champa, then ceramics of merchants from many countries, among them Japanese Hizen ware. Hoi An Ancient Town is a World Heritage Site."
+    "vi": "Ở Hội An, các nhà khảo cổ tìm thấy mộ chum văn hóa Sa Huỳnh (một đợt khai quật ở Thanh Chiêm ghi khoảng 2.500-3.000 năm), dấu tích Chăm Pa, rồi gốm sứ của thương nhân nhiều nước, trong đó có gốm Hizen của Nhật Bản. Phố cổ Hội An là di sản thế giới.",
+    "en": "In Hoi An archaeologists found Sa Huynh jar burials (a dig at Thanh Chiem gave about 2,500-3,000 years), traces of Champa, then ceramics of merchants from many countries, among them Japanese Hizen ware. Hoi An Ancient Town is a World Heritage Site."
    },
    "sources": [
     "Trung tâm Bảo tồn Di sản Hội An: 35 năm nghiên cứu khảo cổ (Sa Huỳnh, Chăm Pa, thương cảng; gốm Chu Đậu từ tàu đắm Cù Lao Chàm; gốm Hizen)",
-    "Báo Văn hóa: 6 mộ chum Sa Huỳnh tại Thanh Chiếm (2019)",
+    "Báo Văn hóa: 6 mộ chum Sa Huỳnh tại Thanh Chiếm (năm đào chưa kiểm chứng)",
     "Wikipedia: Hội An wreck (gốm Việt giữa-cuối thế kỷ 15)"
    ],
    "label": "true",

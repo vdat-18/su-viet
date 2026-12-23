@@ -25,7 +25,6 @@ func _ready() -> void:
 	_content = UI.page(self, Loc.t("review_title"), str(args.get("back", "menu")))
 	_content.add_child(UI.label(Loc.t("daily_due") % SRS.due_count(), 22, UI.RED))
 	_scope = _scope_from_args()
-	_status = UI.label("", 22, UI.INDIGO)
 	if _scope.is_empty() and not _reached_episodes().is_empty():
 		_show_picker()
 		return
@@ -57,6 +56,7 @@ func _start() -> void:
 			txt = str(args["era_name"])
 		_content.add_child(UI.label(Loc.t("rv2_scope") % txt, 20, UI.INDIGO))
 	_qs = _pick_questions()
+	_status = UI.label("", 22, UI.INDIGO)  # made here, not in _ready: the era picker never shows it (it would leak)
 	_content.add_child(_status)
 	if _qs.is_empty():
 		_status.text = Loc.t("review_empty" if _scope.is_empty() else "rv2_empty_scope")

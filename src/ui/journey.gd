@@ -13,6 +13,7 @@ const ROAD_H := 396.0
 const BANNER_H := 52.0
 const CARD_H := 184.0
 const PULSE_SEC := 1.4
+const PULSE_AWAKE_SEC := 10.0  # the ring pulses this long after opening / the last touch, then rests (no redraws)
 
 var args: Dictionary = {}
 var _scroll: ScrollContainer
@@ -24,6 +25,8 @@ var _selected := -1
 var _pulse: Control
 var _time := 0.0
 var _since_draw := 0.0
+var _awake_left := PULSE_AWAKE_SEC
+var _settled := false
 
 
 func _ready() -> void:
@@ -160,7 +163,7 @@ func _add_marker() -> void:
 	_pulse.position = c
 	_pulse.draw.connect(func():
 		var k := fmod(_time, PULSE_SEC) / PULSE_SEC
-		var still := ACCESS.reduce_motion()
+		var still := _settled or ACCESS.reduce_motion()
 		var r := NODE * 0.5 + (8.0 if still else 4.0 + 18.0 * k)
 		_pulse.draw_arc(Vector2.ZERO, r, 0.0, TAU, 48, Color(UI.RED, 1.0 if still else 1.0 - k), 6.0, true)
 		# pointer from the flag down to the node
@@ -179,9 +182,26 @@ func _add_marker() -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	_since_draw += delta
+	_awake_left -= delta
+	if _awake_left <= 0.0:  # nobody is touching the page: draw the still ring once and stop (saves battery)
+		_settled = true
+		set_process(false)
+		_pulse.queue_redraw()
+		return
 	if _since_draw >= 0.05:  # 20 redraws a second is plenty for a slow ring
 		_since_draw = 0.0
 		_pulse.queue_redraw()
+
+
+## Any press or key wakes the pulse again for another PULSE_AWAKE_SEC.
+func _input(e: InputEvent) -> void:
+	if _pulse == null or ACCESS.reduce_motion():
+		return
+	if (e is InputEventMouseButton or e is InputEventKey or e is InputEventScreenTouch or e is InputEventJoypadButton) and e.is_pressed():
+		_awake_left = PULSE_AWAKE_SEC
+		if _settled:
+			_settled = false
+			set_process(true)
 
 
 func _add_node(i: int) -> void:

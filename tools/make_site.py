@@ -23,6 +23,9 @@ import shutil
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import size_report  # noqa: E402  (tools/size_report.py)
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "build" / "site"
 WEB = ROOT / "build" / "web"
@@ -563,6 +566,7 @@ def build_play():
     dst = OUT / "play"
     if (WEB / "index.html").exists():
         shutil.copytree(WEB, dst)
+        write_sizes(dst)
         write_pwa(dst)
         check_pwa(dst)
         print("  play/ <- build/web (%d files)" % sum(1 for _ in dst.rglob("*") if _.is_file()))
@@ -572,6 +576,32 @@ def build_play():
                                         "The web version is being prepared. The worksheets are available."))
     write("play/index.html", page("Sử Việt", body, 1))
     print("  play/: build/web/ not found, wrote a notice page (run tools/build_web.sh for the real game)")
+
+
+def write_sizes(play):
+    """play/build_sizes.json: the real byte sizes of wasm, index.pck and voice.pck (and wasm gzip), measured from the
+    files that are being published, so docs and the game's size constants can be checked against them
+    (tests/web_shell_check.py). Written before write_pwa so the service worker lists it."""
+    s = size_report.summary(size_report.measure(play))
+    (play / "build_sizes.json").write_text(json.dumps(s, indent=1), encoding="utf-8", newline="\n")
+    print("  sizes: wasm %.1f MB (gzip %.1f), index.pck %.1f MB, voice.pck %.1f MB (1 MB = 10^6 bytes)" % (
+        s["wasm"] / 1e6, s["wasm_gzip"] / 1e6, s["pck"] / 1e6, s["voice"] / 1e6))
+
+
+# Host headers for Netlify / Cloudflare Pages (GitHub Pages ignores this file). The game files keep fixed names
+# (index.pck, index.wasm ...), so they must be revalidated, never "immutable": the service worker holds the real
+# offline copy and is keyed by content hash. The ETag the host adds makes revalidation cheap (304).
+HEADERS = """/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+/play/*
+  Cache-Control: public, max-age=0, must-revalidate
+/play/*.wasm
+  Content-Type: application/wasm
+/img/*
+  Cache-Control: public, max-age=86400
+"""
 
 
 def write_pwa(play):
@@ -661,6 +691,7 @@ def main():
         if f.is_file() and not f.name.startswith(".") and f.suffix != ".import" and f.name != "web_shell.html":  # Godot export template, not a page
             shutil.copy2(f, OUT / f.name)
     (OUT / ".nojekyll").write_text("", encoding="utf-8")  # GitHub Pages: serve files as they are
+    (OUT / "_headers").write_text(HEADERS, encoding="utf-8", newline="\n")
 
     episodes = load_episodes()
     build_play()

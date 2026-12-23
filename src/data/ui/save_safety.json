@@ -1,0 +1,10 @@
+{
+  "ss_recovered_corrupt": {"vi": "Tệp lưu bị hỏng nên trò chơi bắt đầu lại từ đầu. Bản hỏng được giữ lại (.bad) để cứu dữ liệu.", "en": "The save file was damaged, so the game started fresh. The damaged copy was kept (.bad) so it can be rescued."},
+  "ss_recovered_restored": {"vi": "Tệp lưu bị hỏng. Đã khôi phục bản lưu tốt gần nhất.", "en": "The save file was damaged. The last good copy was restored."},
+  "ss_transfer_warn": {"vi": "Lưu ý: mã chuyển chưa mang theo %d mục (ví dụ nhật ký, trang trí, cài đặt, mã PIN và dữ liệu lớp học).", "en": "Note: the transfer code does not carry %d items (for example journal, cosmetics, settings, PINs and class data)."},
+  "ss_transfer_dropped": {"vi": "Một số mục quá lớn nên không vào được mã: %s", "en": "Some items were too large to fit in the code: %s"},
+  "ss_delete_mine": {"vi": "Chỉ xóa dữ liệu của học sinh đang chơi trên máy này.", "en": "This deletes only the data of the pupil currently playing on this device."},
+  "ss_delete_all_pupils": {"vi": "Xóa dữ liệu của TẤT CẢ học sinh", "en": "Delete the data of ALL pupils"},
+  "ss_delete_all_warn": {"vi": "Việc này xóa tiến độ của mọi học sinh trên máy này và không thể hoàn tác. Em có chắc không?", "en": "This deletes the progress of every pupil on this device and cannot be undone. Are you sure?"},
+  "ss_delete_all_yes": {"vi": "Có, xóa tất cả học sinh", "en": "Yes, delete all pupils"}
+}

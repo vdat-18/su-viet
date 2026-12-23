@@ -36,3 +36,10 @@ AI draft. Needs a teacher / historian review. No new web research was done for t
 
 ## Balance numbers (headless, tests/card_battle_tests.gd)
 Plan deck per battle = starter deck + one pick from each earlier battle's first offer. Hint bot over 40 seeds: B1 33, B2 32, B3 38, B4 38, B5 34, B6 34 wins; random bot win rate about B1 19%, B2 14%, B3 19%, B4 16%, B5 9%, B6 6%; idle player loses every battle; assist mode raises the random bot's wins on B4-B6 from 22 to 101 of 180.
+
+## Fact-check pass (history review)
+- Dien Hong: Toan thu puts it in the 12th lunar month of Giap Than (late 1284 / early 1285): card text 'late 1284 or early 1285' is correct.
+- Call to Officers: sources give 1284 (en.wikipedia) or 1285 (RFA, popular articles); note now says 1284-1285.
+- Le Loi truce: letter seeking peace dated 6th day of 5th month 1423 (Nguyen Trai toan tap); Nghe An move late 1424. 'Truce 1423-1424' rewritten to avoid a firm end date.
+- 1288: 9 Apr; Omar captured; about 400 ships captured (Wikipedia); Tran Khanh Du Van Don Jan 1288. Debrief kept (it already says sources differ).
+- Ngoc Hoi elephants: confirmed (Wikipedia). 30 Jan 1789 = 5th of 1st month: confirmed.

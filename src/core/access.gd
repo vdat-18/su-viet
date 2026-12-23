@@ -159,6 +159,28 @@ static func apply(rebuild: bool = true) -> void:
 				return
 
 
+## Pure: should the first run switch reduce-motion on? Only when the player never chose (no saved key)
+## and the OS / browser asks for it.
+static func default_reduce_motion(has_saved_choice: bool, os_prefers_reduced: bool) -> bool:
+	return os_prefers_reduced and not has_saved_choice
+
+
+static var _os_checked := false
+
+
+## Web only: the browser's prefers-reduced-motion setting is the default for reduce-motion until the player
+## picks their own. Runs once per launch (UI.make_theme calls it); on desktop / mobile builds it does nothing.
+static func apply_os_default() -> void:
+	if _os_checked:
+		return
+	_os_checked = true
+	if not OS.has_feature("web") or not Engine.has_singleton("JavaScriptBridge"):
+		return
+	var v: Variant = JavaScriptBridge.eval("!!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)", true)
+	if default_reduce_motion(Save.d.has("reduce_motion"), bool(v)):
+		set_reduce_motion(true)
+
+
 ## Reduce motion mirrors into the existing shake / motion switches (so old code keeps working) and
 ## restores the pupil's own values when switched off.
 static func set_reduce_motion(on: bool) -> void:

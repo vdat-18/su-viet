@@ -27,6 +27,7 @@ func _initialize() -> void:
 	var tests: Array[Callable] = [
 		test_strings, test_clean_name, test_collect, test_no_private_data, test_layout_fits, test_render_all,
 		test_text_really_drawn, test_web_helpers, test_screen_card, test_screen_privacy,
+		test_today_every_day, test_bad_saved_style,
 	]
 	for t in tests:
 		var errs: Array = await t.call()
@@ -347,4 +348,59 @@ func test_screen_privacy() -> Array:
 			n.queue_free()
 			await process_frame
 	Loc.lang = "vi"
+	return e
+
+
+## The "today" style must draw on every day of a normal and a leap year (dates injected, no clock needed).
+func test_today_every_day() -> Array:
+	var e: Array = []
+	_fill_save()
+	Loc.lang = "vi"
+	var st: Dictionary = SC.collect(false)
+	var with_event := 0
+	for y in [2026, 2028]:
+		for m in range(1, 13):
+			for d in range(1, Today_days(m, y) + 1):
+				var ev: Dictionary = SC.event_for_date(d, m, y)
+				if not ev.is_empty():
+					with_event += 1
+					for k in ["y", "m", "d", "title", "text"]:
+						if not ev.has(k):
+							e.append("event for %d/%d/%d lacks %s" % [d, m, y, k])
+				st["event"] = ev
+				var ops: Array = SC.build(st, "today")
+				if ops.is_empty():
+					e.append("no ops for %d/%d/%d" % [d, m, y])
+	if with_event < 700:
+		e.append("fallback to the next event is not working (%d days with an event)" % with_event)
+	# an event shaped like a day row (the old bug) must degrade to the 'none' text instead of erroring
+	st["event"] = {"days": 3, "d": 1, "m": 1, "events": []}
+	if SC.build(st, "today").is_empty():
+		e.append("malformed event not survived")
+	return e
+
+
+func Today_days(m: int, y: int) -> int:
+	if m == 2:
+		return 29 if (y % 4 == 0 and y % 100 != 0) or y % 400 == 0 else 28
+	return 30 if m in [4, 6, 9, 11] else 31
+
+
+## A junk saved style must not break the screen.
+func test_bad_saved_style() -> Array:
+	var e: Array = []
+	_fill_save()
+	for bad in ["nope", 7, "", null]:
+		_save.d["sc_style"] = bad
+		var n: Control = await _open("res://src/ui/share_card.gd", {"out_dir": OUT}, Vector2i(844, 390))
+		if n.img == null or n.img.is_empty() or not SC.STYLES.has(n.style):
+			e.append("screen broken by saved style %s" % str(bad))
+		n.queue_free()
+		await process_frame
+	_save.d["sc_style"] = "today"
+	var n2: Control = await _open("res://src/ui/share_card.gd", {"out_dir": OUT}, Vector2i(844, 390))
+	if n2.img == null or n2.style != "today":
+		e.append("saved today style does not open")
+	n2.queue_free()
+	await process_frame
 	return e

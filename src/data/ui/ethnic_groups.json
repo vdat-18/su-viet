@@ -1,0 +1,234 @@
+{
+ "eth_title": {
+  "vi": "Các dân tộc Việt Nam",
+  "en": "Peoples of Viet Nam"
+ },
+ "eth_btn": {
+  "vi": "Các dân tộc Việt Nam",
+  "en": "Peoples of Viet Nam"
+ },
+ "eth_intro": {
+  "vi": "Việt Nam có 54 dân tộc cùng sinh sống. Mỗi dân tộc có tiếng nói, phong tục và lịch sử riêng. Hãy chọn một vùng trên sơ đồ, đọc hồ sơ và thử tài ở hai bài đố.",
+  "en": "Viet Nam is home to 54 ethnic communities. Each has its own language, customs and history. Pick a region on the map, read a profile and try the two quizzes."
+ },
+ "eth_note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Số dân lấy từ Tổng điều tra dân số và nhà ở năm 2019 của Tổng cục Thống kê. Hồ sơ chi tiết có nguồn ghi ở cuối trang; phần truyền thuyết hoặc còn tranh luận được ghi rõ.",
+  "en": "Draft, needs a teacher's check. Population figures come from the General Statistics Office 2019 Population and Housing Census. Profiles list their sources at the bottom; legends and disputed points are labelled."
+ },
+ "eth_progress": {
+  "vi": "Đã xem %d/%d dân tộc · %d/%d hồ sơ chi tiết",
+  "en": "Viewed %d/%d communities · %d/%d detailed profiles"
+ },
+ "eth_badge_line": {
+  "vi": "Huy hiệu: %s",
+  "en": "Badge: %s"
+ },
+ "eth_badge_0": {
+  "vi": "chưa có (xem 10 dân tộc để nhận huy hiệu đầu tiên)",
+  "en": "none yet (view 10 communities for the first badge)"
+ },
+ "eth_badge_1": {
+  "vi": "Người khám phá",
+  "en": "Explorer"
+ },
+ "eth_badge_2": {
+  "vi": "Người am hiểu",
+  "en": "Well informed"
+ },
+ "eth_badge_3": {
+  "vi": "Bạn của các dân tộc",
+  "en": "Friend of all communities"
+ },
+ "eth_menu_map": {
+  "vi": "Chọn theo vùng (sơ đồ)",
+  "en": "Browse by region (map)"
+ },
+ "eth_menu_list": {
+  "vi": "Cả 54 dân tộc",
+  "en": "All 54 communities"
+ },
+ "eth_menu_profiles": {
+  "vi": "Hồ sơ chi tiết (%d dân tộc)",
+  "en": "Detailed profiles (%d communities)"
+ },
+ "eth_menu_who": {
+  "vi": "Đố: Dân tộc nào?",
+  "en": "Quiz: Which community?"
+ },
+ "eth_menu_fest": {
+  "vi": "Đố: Lễ hội nào?",
+  "en": "Quiz: Which festival?"
+ },
+ "eth_map_title": {
+  "vi": "Sơ đồ các vùng",
+  "en": "Map of the regions"
+ },
+ "eth_map_hint": {
+  "vi": "Chạm vào một vùng hoặc dùng phím mũi tên rồi Enter.",
+  "en": "Tap a region, or use the arrow keys and Enter."
+ },
+ "eth_map_schematic": {
+  "vi": "Sơ đồ minh họa, không theo tỉ lệ; cách chia vùng chỉ gần đúng.",
+  "en": "Schematic only, not to scale; the regions are approximate."
+ },
+ "eth_region_head": {
+  "vi": "%s · %d dân tộc",
+  "en": "%s · %d communities"
+ },
+ "eth_pick_region": {
+  "vi": "Chọn một vùng để xem các dân tộc sinh sống ở đó.",
+  "en": "Pick a region to see the communities living there."
+ },
+ "eth_list_title": {
+  "vi": "54 dân tộc, xếp theo dân số điều tra 2019",
+  "en": "54 communities, ordered by 2019 census population"
+ },
+ "eth_row": {
+  "vi": "%s · %s",
+  "en": "%s · %s"
+ },
+ "eth_row_profile": {
+  "vi": "%s · %s (có hồ sơ)",
+  "en": "%s · %s (has profile)"
+ },
+ "eth_profiles_title": {
+  "vi": "Các hồ sơ chi tiết",
+  "en": "Detailed profiles"
+ },
+ "eth_pop_exact": {
+  "vi": "Dân số (điều tra 2019): %s người",
+  "en": "Population (2019 census): %s people"
+ },
+ "eth_pop_approx_million": {
+  "vi": "khoảng %s triệu",
+  "en": "about %s million"
+ },
+ "eth_pop_approx_thousand": {
+  "vi": "khoảng %s nghìn",
+  "en": "about %s thousand"
+ },
+ "eth_pop_line": {
+  "vi": "Dân số (điều tra 2019): %s người (%s)",
+  "en": "Population (2019 census): %s people (%s)"
+ },
+ "eth_share": {
+  "vi": "%s%% dân số cả nước",
+  "en": "%s%% of the national population"
+ },
+ "eth_family": {
+  "vi": "Nhóm ngôn ngữ: %s",
+  "en": "Language family: %s"
+ },
+ "eth_regions": {
+  "vi": "Nơi sinh sống chính: %s",
+  "en": "Main regions: %s"
+ },
+ "eth_everywhere": {
+  "vi": "khắp cả nước",
+  "en": "across the country"
+ },
+ "eth_sec_festivals": {
+  "vi": "Lễ hội và nghi lễ",
+  "en": "Festivals and rites"
+ },
+ "eth_sec_craft": {
+  "vi": "Nghề thủ công và nhạc cụ",
+  "en": "Crafts and music"
+ },
+ "eth_sec_house": {
+  "vi": "Nhà ở truyền thống",
+  "en": "Traditional houses"
+ },
+ "eth_sec_heritage": {
+  "vi": "Di sản",
+  "en": "Heritage"
+ },
+ "eth_sec_history": {
+  "vi": "Trong lịch sử",
+  "en": "In history"
+ },
+ "eth_sec_sources": {
+  "vi": "Nguồn",
+  "en": "Sources"
+ },
+ "eth_label_true": {
+  "vi": "Có sử liệu",
+  "en": "Documented"
+ },
+ "eth_label_legend": {
+  "vi": "Truyền thuyết",
+  "en": "Legend"
+ },
+ "eth_label_disputed": {
+  "vi": "Còn tranh luận",
+  "en": "Disputed"
+ },
+ "eth_ep": {
+  "vi": "Tập liên quan trong trò chơi: %s",
+  "en": "Related episode in the game: %s"
+ },
+ "eth_no_ep": {
+  "vi": "Trò chơi chưa có tập riêng về nội dung này.",
+  "en": "The game has no episode on this yet."
+ },
+ "eth_no_profile": {
+  "vi": "Chưa có hồ sơ chi tiết cho dân tộc này. Ở đây chỉ có tên gọi chính thức, nhóm ngôn ngữ, vùng sinh sống chính và dân số theo điều tra 2019.",
+  "en": "No detailed profile yet. Only the official name, language family, main regions and the 2019 census population are given."
+ },
+ "eth_back_list": {
+  "vi": "< Quay lại danh sách",
+  "en": "< Back to the list"
+ },
+ "eth_home": {
+  "vi": "Về màn hình chính của mục này",
+  "en": "Back to this section's start"
+ },
+ "eth_q_who": {
+  "vi": "Dân tộc nào?",
+  "en": "Which community?"
+ },
+ "eth_q_fest": {
+  "vi": "Dân tộc %s có lễ hội hoặc nghi lễ nào sau đây?",
+  "en": "Which of these festivals or rites belongs to the %s?"
+ },
+ "eth_q_num": {
+  "vi": "Câu %d/%d",
+  "en": "Question %d/%d"
+ },
+ "eth_right": {
+  "vi": "Đúng rồi!",
+  "en": "Correct!"
+ },
+ "eth_wrong": {
+  "vi": "Chưa đúng. Đáp án: %s",
+  "en": "Not quite. The answer: %s"
+ },
+ "eth_next": {
+  "vi": "Câu tiếp",
+  "en": "Next question"
+ },
+ "eth_finish": {
+  "vi": "Xem kết quả",
+  "en": "See the result"
+ },
+ "eth_result": {
+  "vi": "Bạn đúng %d/%d câu.",
+  "en": "You got %d of %d right."
+ },
+ "eth_best": {
+  "vi": "Kỷ lục: %d/%d",
+  "en": "Best: %d/%d"
+ },
+ "eth_again": {
+  "vi": "Chơi bộ câu hỏi tiếp theo",
+  "en": "Play the next set"
+ },
+ "eth_quiz_empty": {
+  "vi": "Chưa có câu hỏi.",
+  "en": "No questions yet."
+ },
+ "eth_q_fest_head": {
+  "vi": "Lễ hội nào?",
+  "en": "Which festival?"
+ }
+}

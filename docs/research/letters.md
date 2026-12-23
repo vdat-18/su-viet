@@ -37,3 +37,10 @@ Method: facts were taken from this project's already cross-checked episode notes
 4. l23b and l26: sensitive political events; keep tone neutral.
 5. All source names in `src` are publication / site names, not page citations; a teacher should add exact references if required.
 6. Place names use the old province level.
+
+## Fact-check pass (December 2026)
+- l16: a second search round (en.wikipedia "Tran dynasty military tactics", which cites only a Nam Dinh library web page and says "hands" not "arms", plus other results) still found no Toan thu / Nguyen shi passage for the "Sat That" tattoo. The letter no longer mentions it; the old disputed box was replaced by a verified fact (Tran Hung Dao in command in 1285 and 1288). NOTE: src/data/court_swipe.json (another feature, not edited here) still states the tattoo as fact with src "Toan thu; Wikipedia vi Sat That": needs the same fix.
+- l20: "sent men to ask for peace" has no support in the sources read (en.wikipedia says Nguyen Hue avoided a head-on attack at Sa Dec and set a trap); removed. "Almost wiped out" softened. Date note: Vietnamese accounts night of 18-19 Jan 1785, Wikipedia 20 Jan.
+- l19: "over 500 doctors" -> "about 500 (500 or 501)"; Van Mieu stelae: UNESCO international Memory of the World 2011, regional Asia-Pacific register 2010 (tuoitre.vn, rfa.org, Wikipedia).
+- l23 Dong Kinh Nghia Thuc: opened 1907 (March per one study; licence May per another), closed end of 1907; Tuoi Tre's "thang chap Dinh Mui 1908" is the same date in the lunar calendar (early 1908 solar). Box reworded. Luong Van Can was the head (thuc truong); Nguyen Quyen is variously called principal or head of studies, so the letter names only Luong Van Can.
+- Checked against memory and left as is (no second source opened this pass): l00, l04b, l11, l14, l15, l17, l17b, l18, l21, l21b, l22, l23a, l23b, l24, l24b, l25, l26, l26b, l27 (all dates agree with standard Vietnamese textbooks and the episode notes).

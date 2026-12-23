@@ -314,7 +314,8 @@ func _slim(b: Button) -> void:
 
 # ---- input --------------------------------------------------------------------------------------
 
-func _input(e: InputEvent) -> void:
+## Unhandled, so a focused button (Back, Hint) keeps Enter; letters/Backspace are not used by buttons.
+func _unhandled_key_input(e: InputEvent) -> void:
 	var k := e as InputEventKey
 	if k == null or not k.pressed or k.echo or s.is_empty() or _board == null or str(s["status"]) != "play":
 		return

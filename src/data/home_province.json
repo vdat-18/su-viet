@@ -1,0 +1,1996 @@
+{
+ "_doc": "Own additions for 'Quê em' (home_province). AI draft from recalled public sources, NOT live-fetched; teacher/historian must verify (docs/research/home_province.md). check:true must stay until signed off.",
+ "check": true,
+ "asof": "2025-07-01",
+ "sources_provinces": [
+  "Nghị quyết 202/2025/QH15 của Quốc hội (12/6/2025) về sắp xếp đơn vị hành chính cấp tỉnh",
+  "Wikipedia: Danh sách đơn vị hành chính cấp tỉnh của Việt Nam"
+ ],
+ "provinces": [
+  {
+   "id": "hanoi",
+   "vi": "Hà Nội",
+   "en": "Hanoi",
+   "kind": "city",
+   "region": "north",
+   "lat": 21.03,
+   "lon": 105.85
+  },
+  {
+   "id": "hue",
+   "vi": "Huế",
+   "en": "Hue",
+   "kind": "city",
+   "region": "central",
+   "lat": 16.46,
+   "lon": 107.59
+  },
+  {
+   "id": "laichau",
+   "vi": "Lai Châu",
+   "en": "Lai Chau",
+   "kind": "province",
+   "region": "northwest",
+   "lat": 22.4,
+   "lon": 103.46
+  },
+  {
+   "id": "dienbien",
+   "vi": "Điện Biên",
+   "en": "Dien Bien",
+   "kind": "province",
+   "region": "northwest",
+   "lat": 21.39,
+   "lon": 103.02
+  },
+  {
+   "id": "sonla",
+   "vi": "Sơn La",
+   "en": "Son La",
+   "kind": "province",
+   "region": "northwest",
+   "lat": 21.33,
+   "lon": 103.91
+  },
+  {
+   "id": "langson",
+   "vi": "Lạng Sơn",
+   "en": "Lang Son",
+   "kind": "province",
+   "region": "northeast",
+   "lat": 21.85,
+   "lon": 106.76
+  },
+  {
+   "id": "quangninh",
+   "vi": "Quảng Ninh",
+   "en": "Quang Ninh",
+   "kind": "province",
+   "region": "northeast",
+   "lat": 21.01,
+   "lon": 107.29
+  },
+  {
+   "id": "thanhhoa",
+   "vi": "Thanh Hóa",
+   "en": "Thanh Hoa",
+   "kind": "province",
+   "region": "central",
+   "lat": 19.81,
+   "lon": 105.78
+  },
+  {
+   "id": "nghean",
+   "vi": "Nghệ An",
+   "en": "Nghe An",
+   "kind": "province",
+   "region": "central",
+   "lat": 18.68,
+   "lon": 105.68
+  },
+  {
+   "id": "hatinh",
+   "vi": "Hà Tĩnh",
+   "en": "Ha Tinh",
+   "kind": "province",
+   "region": "central",
+   "lat": 18.34,
+   "lon": 105.91
+  },
+  {
+   "id": "caobang",
+   "vi": "Cao Bằng",
+   "en": "Cao Bang",
+   "kind": "province",
+   "region": "northeast",
+   "lat": 22.67,
+   "lon": 106.26
+  },
+  {
+   "id": "tuyenquang",
+   "vi": "Tuyên Quang",
+   "en": "Tuyen Quang",
+   "kind": "province",
+   "region": "northeast",
+   "lat": 21.82,
+   "lon": 105.21,
+   "merged": [
+    "Tuyên Quang",
+    "Hà Giang"
+   ],
+   "merged_en": [
+    "Tuyen Quang",
+    "Ha Giang"
+   ]
+  },
+  {
+   "id": "laocai",
+   "vi": "Lào Cai",
+   "en": "Lao Cai",
+   "kind": "province",
+   "region": "northwest",
+   "lat": 22.48,
+   "lon": 103.97,
+   "merged": [
+    "Lào Cai",
+    "Yên Bái"
+   ],
+   "merged_en": [
+    "Lao Cai",
+    "Yen Bai"
+   ]
+  },
+  {
+   "id": "thainguyen",
+   "vi": "Thái Nguyên",
+   "en": "Thai Nguyen",
+   "kind": "province",
+   "region": "northeast",
+   "lat": 21.59,
+   "lon": 105.84,
+   "merged": [
+    "Thái Nguyên",
+    "Bắc Kạn"
+   ],
+   "merged_en": [
+    "Thai Nguyen",
+    "Bac Kan"
+   ]
+  },
+  {
+   "id": "phutho",
+   "vi": "Phú Thọ",
+   "en": "Phu Tho",
+   "kind": "province",
+   "region": "north",
+   "lat": 21.32,
+   "lon": 105.4,
+   "merged": [
+    "Phú Thọ",
+    "Vĩnh Phúc",
+    "Hòa Bình"
+   ],
+   "merged_en": [
+    "Phu Tho",
+    "Vinh Phuc",
+    "Hoa Binh"
+   ]
+  },
+  {
+   "id": "bacninh",
+   "vi": "Bắc Ninh",
+   "en": "Bac Ninh",
+   "kind": "province",
+   "region": "north",
+   "lat": 21.19,
+   "lon": 106.07,
+   "merged": [
+    "Bắc Ninh",
+    "Bắc Giang"
+   ],
+   "merged_en": [
+    "Bac Ninh",
+    "Bac Giang"
+   ]
+  },
+  {
+   "id": "hungyen",
+   "vi": "Hưng Yên",
+   "en": "Hung Yen",
+   "kind": "province",
+   "region": "north",
+   "lat": 20.65,
+   "lon": 106.05,
+   "merged": [
+    "Hưng Yên",
+    "Thái Bình"
+   ],
+   "merged_en": [
+    "Hung Yen",
+    "Thai Binh"
+   ]
+  },
+  {
+   "id": "haiphong",
+   "vi": "Hải Phòng",
+   "en": "Hai Phong",
+   "kind": "city",
+   "region": "north",
+   "lat": 20.86,
+   "lon": 106.68,
+   "merged": [
+    "Hải Phòng",
+    "Hải Dương"
+   ],
+   "merged_en": [
+    "Hai Phong",
+    "Hai Duong"
+   ]
+  },
+  {
+   "id": "ninhbinh",
+   "vi": "Ninh Bình",
+   "en": "Ninh Binh",
+   "kind": "province",
+   "region": "north",
+   "lat": 20.25,
+   "lon": 105.97,
+   "merged": [
+    "Ninh Bình",
+    "Hà Nam",
+    "Nam Định"
+   ],
+   "merged_en": [
+    "Ninh Binh",
+    "Ha Nam",
+    "Nam Dinh"
+   ]
+  },
+  {
+   "id": "quangtri",
+   "vi": "Quảng Trị",
+   "en": "Quang Tri",
+   "kind": "province",
+   "region": "central",
+   "lat": 17.1,
+   "lon": 106.95,
+   "merged": [
+    "Quảng Trị",
+    "Quảng Bình"
+   ],
+   "merged_en": [
+    "Quang Tri",
+    "Quang Binh"
+   ]
+  },
+  {
+   "id": "danang",
+   "vi": "Đà Nẵng",
+   "en": "Da Nang",
+   "kind": "city",
+   "region": "central",
+   "lat": 16.05,
+   "lon": 108.2,
+   "merged": [
+    "Đà Nẵng",
+    "Quảng Nam"
+   ],
+   "merged_en": [
+    "Da Nang",
+    "Quang Nam"
+   ]
+  },
+  {
+   "id": "quangngai",
+   "vi": "Quảng Ngãi",
+   "en": "Quang Ngai",
+   "kind": "province",
+   "region": "central",
+   "lat": 15.12,
+   "lon": 108.8,
+   "merged": [
+    "Quảng Ngãi",
+    "Kon Tum"
+   ],
+   "merged_en": [
+    "Quang Ngai",
+    "Kon Tum"
+   ]
+  },
+  {
+   "id": "gialai",
+   "vi": "Gia Lai",
+   "en": "Gia Lai",
+   "kind": "province",
+   "region": "highlands",
+   "lat": 14.0,
+   "lon": 108.6,
+   "merged": [
+    "Gia Lai",
+    "Bình Định"
+   ],
+   "merged_en": [
+    "Gia Lai",
+    "Binh Dinh"
+   ]
+  },
+  {
+   "id": "khanhhoa",
+   "vi": "Khánh Hòa",
+   "en": "Khanh Hoa",
+   "kind": "province",
+   "region": "central",
+   "lat": 12.25,
+   "lon": 109.19,
+   "merged": [
+    "Khánh Hòa",
+    "Ninh Thuận"
+   ],
+   "merged_en": [
+    "Khanh Hoa",
+    "Ninh Thuan"
+   ]
+  },
+  {
+   "id": "lamdong",
+   "vi": "Lâm Đồng",
+   "en": "Lam Dong",
+   "kind": "province",
+   "region": "highlands",
+   "lat": 11.94,
+   "lon": 108.44,
+   "merged": [
+    "Lâm Đồng",
+    "Đắk Nông",
+    "Bình Thuận"
+   ],
+   "merged_en": [
+    "Lam Dong",
+    "Dak Nong",
+    "Binh Thuan"
+   ]
+  },
+  {
+   "id": "daklak",
+   "vi": "Đắk Lắk",
+   "en": "Dak Lak",
+   "kind": "province",
+   "region": "highlands",
+   "lat": 12.67,
+   "lon": 108.04,
+   "merged": [
+    "Đắk Lắk",
+    "Phú Yên"
+   ],
+   "merged_en": [
+    "Dak Lak",
+    "Phu Yen"
+   ]
+  },
+  {
+   "id": "hcm",
+   "vi": "TP. Hồ Chí Minh",
+   "en": "Ho Chi Minh City",
+   "kind": "city",
+   "region": "south",
+   "lat": 10.78,
+   "lon": 106.7,
+   "merged": [
+    "TP. Hồ Chí Minh",
+    "Bình Dương",
+    "Bà Rịa - Vũng Tàu"
+   ],
+   "merged_en": [
+    "Ho Chi Minh City",
+    "Binh Duong",
+    "Ba Ria - Vung Tau"
+   ]
+  },
+  {
+   "id": "dongnai",
+   "vi": "Đồng Nai",
+   "en": "Dong Nai",
+   "kind": "province",
+   "region": "south",
+   "lat": 10.95,
+   "lon": 106.82,
+   "merged": [
+    "Đồng Nai",
+    "Bình Phước"
+   ],
+   "merged_en": [
+    "Dong Nai",
+    "Binh Phuoc"
+   ]
+  },
+  {
+   "id": "tayninh",
+   "vi": "Tây Ninh",
+   "en": "Tay Ninh",
+   "kind": "province",
+   "region": "south",
+   "lat": 11.31,
+   "lon": 106.1,
+   "merged": [
+    "Tây Ninh",
+    "Long An"
+   ],
+   "merged_en": [
+    "Tay Ninh",
+    "Long An"
+   ]
+  },
+  {
+   "id": "cantho",
+   "vi": "Cần Thơ",
+   "en": "Can Tho",
+   "kind": "city",
+   "region": "mekong",
+   "lat": 10.03,
+   "lon": 105.78,
+   "merged": [
+    "Cần Thơ",
+    "Sóc Trăng",
+    "Hậu Giang"
+   ],
+   "merged_en": [
+    "Can Tho",
+    "Soc Trang",
+    "Hau Giang"
+   ]
+  },
+  {
+   "id": "vinhlong",
+   "vi": "Vĩnh Long",
+   "en": "Vinh Long",
+   "kind": "province",
+   "region": "mekong",
+   "lat": 10.25,
+   "lon": 105.97,
+   "merged": [
+    "Vĩnh Long",
+    "Bến Tre",
+    "Trà Vinh"
+   ],
+   "merged_en": [
+    "Vinh Long",
+    "Ben Tre",
+    "Tra Vinh"
+   ]
+  },
+  {
+   "id": "dongthap",
+   "vi": "Đồng Tháp",
+   "en": "Dong Thap",
+   "kind": "province",
+   "region": "mekong",
+   "lat": 10.45,
+   "lon": 105.63,
+   "merged": [
+    "Đồng Tháp",
+    "Tiền Giang"
+   ],
+   "merged_en": [
+    "Dong Thap",
+    "Tien Giang"
+   ]
+  },
+  {
+   "id": "camau",
+   "vi": "Cà Mau",
+   "en": "Ca Mau",
+   "kind": "province",
+   "region": "mekong",
+   "lat": 9.18,
+   "lon": 105.15,
+   "merged": [
+    "Cà Mau",
+    "Bạc Liêu"
+   ],
+   "merged_en": [
+    "Ca Mau",
+    "Bac Lieu"
+   ]
+  },
+  {
+   "id": "angiang",
+   "vi": "An Giang",
+   "en": "An Giang",
+   "kind": "province",
+   "region": "mekong",
+   "lat": 10.38,
+   "lon": 105.43,
+   "merged": [
+    "An Giang",
+    "Kiên Giang"
+   ],
+   "merged_en": [
+    "An Giang",
+    "Kien Giang"
+   ]
+  }
+ ],
+ "heritage": {
+  "nui_do": [
+   "thanhhoa"
+  ],
+  "den_hung": [
+   "phutho"
+  ],
+  "co_loa": [
+   "hanoi"
+  ],
+  "me_linh": [
+   "hanoi"
+  ],
+  "hat_mon": [
+   "hanoi"
+  ],
+  "nui_nua": [
+   "thanhhoa"
+  ],
+  "my_son": [
+   "danang"
+  ],
+  "po_nagar": [
+   "khanhhoa"
+  ],
+  "oc_eo": [
+   "angiang"
+  ],
+  "duong_lam": [
+   "hanoi"
+  ],
+  "hoa_lu": [
+   "ninhbinh"
+  ],
+  "thang_long": [
+   "hanoi"
+  ],
+  "van_mieu": [
+   "hanoi"
+  ],
+  "nhu_nguyet": [
+   "bacninh"
+  ],
+  "bach_dang": [
+   "haiphong",
+   "quangninh"
+  ],
+  "van_don": [
+   "quangninh"
+  ],
+  "chi_lang": [
+   "langson"
+  ],
+  "tay_do": [
+   "thanhhoa"
+  ],
+  "lam_kinh": [
+   "thanhhoa"
+  ],
+  "hoi_an": [
+   "danang"
+  ],
+  "ha_tien": [
+   "angiang"
+  ],
+  "tay_son": [
+   "gialai"
+  ],
+  "rach_gam": [
+   "dongthap"
+  ],
+  "ngoc_hoi": [
+   "hanoi"
+  ],
+  "dong_da": [
+   "hanoi"
+  ],
+  "hue": [
+   "hue"
+  ],
+  "da_nang": [
+   "danang"
+  ],
+  "yen_the": [
+   "bacninh"
+  ],
+  "yen_bai": [
+   "laocai"
+  ],
+  "xo_viet": [
+   "nghean"
+  ],
+  "pac_bo": [
+   "caobang"
+  ],
+  "tan_trao": [
+   "tuyenquang"
+  ],
+  "ba_dinh": [
+   "hanoi"
+  ],
+  "dien_bien": [
+   "dienbien"
+  ],
+  "hien_luong": [
+   "quangtri"
+  ],
+  "vinh_moc": [
+   "quangtri"
+  ],
+  "quang_tri": [
+   "quangtri"
+  ],
+  "cu_chi": [
+   "hcm"
+  ],
+  "buon_ma_thuot": [
+   "daklak"
+  ],
+  "doc_lap": [
+   "hcm"
+  ]
+ },
+ "events": {
+  "co_loa": [
+   "hanoi"
+  ],
+  "hat_mon": [
+   "hanoi"
+  ],
+  "me_linh": [
+   "hanoi"
+  ],
+  "nui_nua": [
+   "thanhhoa"
+  ],
+  "da_trach": [
+   "hungyen"
+  ],
+  "duong_lam": [
+   "hanoi"
+  ],
+  "van_an": [
+   "nghean"
+  ],
+  "thang_long": [
+   "hanoi"
+  ],
+  "hoa_lu": [
+   "ninhbinh"
+  ],
+  "bach_dang": [
+   "haiphong",
+   "quangninh"
+  ],
+  "chi_lang": [
+   "langson"
+  ],
+  "nhu_nguyet": [
+   "bacninh"
+  ],
+  "van_don": [
+   "quangninh"
+  ],
+  "tay_do": [
+   "thanhhoa"
+  ],
+  "lam_son": [
+   "thanhhoa"
+  ],
+  "tot_dong": [
+   "hanoi"
+  ],
+  "ngoc_hoi": [
+   "hanoi"
+  ],
+  "dong_da": [
+   "hanoi"
+  ],
+  "song_gianh": [
+   "quangtri"
+  ],
+  "ben_hai": [
+   "quangtri"
+  ],
+  "hue": [
+   "hue"
+  ],
+  "da_nang": [
+   "danang"
+  ],
+  "hoi_an": [
+   "danang"
+  ],
+  "tay_son": [
+   "gialai"
+  ],
+  "rach_gam": [
+   "dongthap"
+  ],
+  "yen_bai": [
+   "laocai"
+  ],
+  "vu_quang": [
+   "hatinh"
+  ],
+  "vinh": [
+   "nghean"
+  ],
+  "dien_bien": [
+   "dienbien"
+  ],
+  "buon_ma_thuot": [
+   "daklak"
+  ],
+  "sai_gon": [
+   "hcm"
+  ]
+ },
+ "people": [
+  {
+   "id": "ngo_quyen",
+   "vi": "Ngô Quyền",
+   "en": "Ngo Quyen",
+   "prov": "hanoi",
+   "rel": "home",
+   "born": {
+    "vi": "quê vùng Đường Lâm, Sơn Tây xưa (nơi sinh và quê quán còn được bàn luận, nay thuộc Hà Nội)",
+    "en": "home area Duong Lam, old Son Tay (exact birthplace is still discussed; now part of Hanoi)"
+   },
+   "people_id": "ngo_quyen",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "phung_hung",
+   "vi": "Phùng Hưng",
+   "en": "Phung Hung",
+   "prov": "hanoi",
+   "rel": "home",
+   "born": {
+    "vi": "quê làng Đường Lâm, Sơn Tây (theo truyền thống; một số thuyết khác nêu nơi khác)",
+    "en": "traditionally Duong Lam village, Son Tay (some theories name other places)"
+   },
+   "people_id": "phung_hung",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "chu_van_an",
+   "vi": "Chu Văn An",
+   "en": "Chu Van An",
+   "prov": "hanoi",
+   "rel": "home",
+   "born": {
+    "vi": "quê làng Văn (Thanh Liệt), Thanh Trì; sử sách không ghi năm sinh",
+    "en": "home village Van (Thanh Liet), Thanh Tri; the year of birth is not recorded"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "trung_sisters",
+   "vi": "Hai Bà Trưng",
+   "en": "The Trung Sisters",
+   "prov": "hanoi",
+   "rel": "home",
+   "born": {
+    "vi": "Mê Linh (theo sử cũ; vị trí Mê Linh xưa và quê cụ thể còn được các nhà sử học bàn luận)",
+    "en": "Me Linh (per old histories; the exact old location of Me Linh and their home village are still debated)"
+   },
+   "people_id": "trung_sisters",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "ba_trieu",
+   "vi": "Bà Triệu",
+   "en": "Lady Trieu",
+   "prov": "thanhhoa",
+   "rel": "home",
+   "born": {
+    "vi": "vùng núi Quan Yên/Nưa, quận Cửu Chân xưa, nay thuộc Thanh Hóa (địa điểm cụ thể các nguồn nêu khác nhau)",
+    "en": "mountain country of Cuu Chan commandery (Quan Yen / Nua area), now Thanh Hoa; sources name slightly different spots"
+   },
+   "people_id": "ba_trieu",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "le_loi",
+   "vi": "Lê Lợi",
+   "en": "Le Loi",
+   "prov": "thanhhoa",
+   "rel": "born",
+   "born": {
+    "vi": "Lam Sơn, Thọ Xuân",
+    "en": "Lam Son, Tho Xuan"
+   },
+   "people_id": "le_loi",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "ho_chi_minh",
+   "vi": "Hồ Chí Minh",
+   "en": "Ho Chi Minh",
+   "prov": "nghean",
+   "rel": "born",
+   "born": {
+    "vi": "làng Hoàng Trù (làng Chùa, quê ngoại), xã Kim Liên, Nam Đàn; quê nội là làng Sen",
+    "en": "Hoang Tru village (his mother's home), Kim Lien commune, Nam Dan; paternal home is Sen village"
+   },
+   "people_id": "ho_chi_minh",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "phan_boi_chau",
+   "vi": "Phan Bội Châu",
+   "en": "Phan Boi Chau",
+   "prov": "nghean",
+   "rel": "born",
+   "born": {
+    "vi": "làng Đan Nhiễm, Nam Đàn",
+    "en": "Dan Nhiem village, Nam Dan"
+   },
+   "people_id": "phan_boi_chau",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "phan_dinh_phung",
+   "vi": "Phan Đình Phùng",
+   "en": "Phan Dinh Phung",
+   "prov": "hatinh",
+   "rel": "born",
+   "born": {
+    "vi": "làng Đông Thái, nay thuộc xã Tùng Ảnh, Đức Thọ",
+    "en": "Dong Thai village, now Tung Anh commune, Duc Tho"
+   },
+   "people_id": "phan_dinh_phung",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "nguyen_cong_tru",
+   "vi": "Nguyễn Công Trứ",
+   "en": "Nguyen Cong Tru",
+   "prov": "hatinh",
+   "rel": "home",
+   "born": {
+    "vi": "quê quán làng Uy Viễn, Nghi Xuân (theo Wikipedia tiếng Việt ông sinh ở Quỳnh Côi, Thái Bình cũ)",
+    "en": "ancestral home Uy Vien village, Nghi Xuan (Vietnamese Wikipedia says he was born in Quynh Coi, former Thai Binh)"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "ha_huy_tap",
+   "vi": "Hà Huy Tập",
+   "en": "Ha Huy Tap",
+   "prov": "hatinh",
+   "rel": "born",
+   "born": {
+    "vi": "làng Kim Nặc, Cẩm Xuyên",
+    "en": "Kim Nac village, Cam Xuyen"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "vo_nguyen_giap",
+   "vi": "Võ Nguyên Giáp",
+   "en": "Vo Nguyen Giap",
+   "prov": "quangtri",
+   "rel": "born",
+   "born": {
+    "vi": "làng An Xá, Lệ Thủy (tỉnh Quảng Bình cũ)",
+    "en": "An Xa village, Le Thuy (former Quang Binh province)"
+   },
+   "people_id": "vo_nguyen_giap",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "le_duan",
+   "vi": "Lê Duẩn",
+   "en": "Le Duan",
+   "prov": "quangtri",
+   "rel": "born",
+   "born": {
+    "vi": "làng Bích La Đông, Triệu Phong",
+    "en": "Bich La Dong village, Trieu Phong"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "gia_long",
+   "vi": "Gia Long (Nguyễn Phúc Ánh)",
+   "en": "Gia Long (Nguyen Phuc Anh)",
+   "prov": "hue",
+   "rel": "born",
+   "born": {
+    "vi": "Phú Xuân (Huế)",
+    "en": "Phu Xuan (Hue)"
+   },
+   "people_id": "gia_long",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "phan_chau_trinh",
+   "vi": "Phan Châu Trinh",
+   "en": "Phan Chau Trinh",
+   "prov": "danang",
+   "rel": "born",
+   "born": {
+    "vi": "làng Tây Lộc, nay thuộc xã Tam Lộc, Phú Ninh (tỉnh Quảng Nam cũ)",
+    "en": "Tay Loc village, now Tam Loc commune, Phu Ninh (former Quang Nam province)"
+   },
+   "people_id": "phan_chau_trinh",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "huynh_thuc_khang",
+   "vi": "Huỳnh Thúc Kháng",
+   "en": "Huynh Thuc Khang",
+   "prov": "danang",
+   "rel": "born",
+   "born": {
+    "vi": "làng Thạnh Bình, Tiên Phước (tỉnh Quảng Nam cũ)",
+    "en": "Thanh Binh village, Tien Phuoc (former Quang Nam province)"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "quang_trung",
+   "vi": "Quang Trung (Nguyễn Huệ)",
+   "en": "Quang Trung (Nguyen Hue)",
+   "prov": "gialai",
+   "rel": "born",
+   "born": {
+    "vi": "làng Kiên Mỹ, Tây Sơn (tỉnh Bình Định cũ)",
+    "en": "Kien My village, Tay Son (former Binh Dinh province)"
+   },
+   "people_id": "quang_trung",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "bui_thi_xuan",
+   "vi": "Bùi Thị Xuân",
+   "en": "Bui Thi Xuan",
+   "prov": "gialai",
+   "rel": "home",
+   "born": {
+    "vi": "quê vùng Tây Sơn (tỉnh Bình Định cũ); sử liệu về nơi sinh sơ lược",
+    "en": "home area Tay Son (former Binh Dinh province); records of her birthplace are thin"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "truong_dinh",
+   "vi": "Trương Định",
+   "en": "Truong Dinh",
+   "prov": "quangngai",
+   "rel": "born",
+   "born": {
+    "vi": "Bình Sơn",
+    "en": "Binh Son"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "pham_van_dong",
+   "vi": "Phạm Văn Đồng",
+   "en": "Pham Van Dong",
+   "prov": "quangngai",
+   "rel": "born",
+   "born": {
+    "vi": "làng Thi Phổ Nhất, xã Đức Tân, Mộ Đức",
+    "en": "Thi Pho Nhat village, Duc Tan commune, Mo Duc"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "ly_cong_uan",
+   "vi": "Lý Công Uẩn (Lý Thái Tổ)",
+   "en": "Ly Cong Uan (Ly Thai To)",
+   "prov": "bacninh",
+   "rel": "born",
+   "born": {
+    "vi": "làng Cổ Pháp, Từ Sơn",
+    "en": "Co Phap village, Tu Son"
+   },
+   "people_id": "ly_cong_uan",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "le_van_thinh",
+   "vi": "Lê Văn Thịnh",
+   "en": "Le Van Thinh",
+   "prov": "bacninh",
+   "rel": "born",
+   "born": {
+    "vi": "Đông Cứu, Gia Bình",
+    "en": "Dong Cuu, Gia Binh"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "nguyen_van_cu",
+   "vi": "Nguyễn Văn Cừ",
+   "en": "Nguyen Van Cu",
+   "prov": "bacninh",
+   "rel": "born",
+   "born": {
+    "vi": "làng Phù Khê, Từ Sơn",
+    "en": "Phu Khe village, Tu Son"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "nguyen_thai_hoc",
+   "vi": "Nguyễn Thái Học",
+   "en": "Nguyen Thai Hoc",
+   "prov": "phutho",
+   "rel": "born",
+   "born": {
+    "vi": "làng Thổ Tang, Vĩnh Tường (tỉnh Vĩnh Phúc cũ)",
+    "en": "Tho Tang village, Vinh Tuong (former Vinh Phuc province)"
+   },
+   "people_id": "nguyen_thai_hoc",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "dinh_bo_linh",
+   "vi": "Đinh Bộ Lĩnh",
+   "en": "Dinh Bo Linh",
+   "prov": "ninhbinh",
+   "rel": "home",
+   "born": {
+    "vi": "vùng động Hoa Lư (châu Đại Hoàng), nay thuộc Ninh Bình; nguồn khác nhau về huyện cụ thể",
+    "en": "the Hoa Lu area (Dai Hoang district), now in Ninh Binh; sources differ on the exact district"
+   },
+   "people_id": "dinh_bo_linh",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "tran_hung_dao",
+   "vi": "Trần Hưng Đạo",
+   "en": "Tran Hung Dao",
+   "prov": "ninhbinh",
+   "rel": "home",
+   "born": {
+    "vi": "quê gốc (đất tổ nhà Trần) Tức Mặc, Nam Định cũ; nơi sinh chưa xác định (có thuyết Vạn Kiếp, A Sào, Thăng Long)",
+    "en": "ancestral home Tuc Mac (Tran clan homeland), former Nam Dinh; birthplace unsettled (Van Kiep, A Sao, Thang Long all proposed)"
+   },
+   "people_id": "tran_hung_dao",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "luong_the_vinh",
+   "vi": "Lương Thế Vinh",
+   "en": "Luong The Vinh",
+   "prov": "ninhbinh",
+   "rel": "born",
+   "born": {
+    "vi": "làng Cao Hương, Vụ Bản (tỉnh Nam Định cũ)",
+    "en": "Cao Huong village, Vu Ban (former Nam Dinh province)"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "truong_chinh",
+   "vi": "Trường Chinh",
+   "en": "Truong Chinh",
+   "prov": "ninhbinh",
+   "rel": "born",
+   "born": {
+    "vi": "làng Hành Thiện, Xuân Trường (tỉnh Nam Định cũ)",
+    "en": "Hanh Thien village, Xuan Truong (former Nam Dinh province)"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "nguyen_khuyen",
+   "vi": "Nguyễn Khuyến",
+   "en": "Nguyen Khuyen",
+   "prov": "ninhbinh",
+   "rel": "home",
+   "born": {
+    "vi": "quê nội làng Yên Đổ (làng Và), Bình Lục (tỉnh Hà Nam cũ); ông sinh ở quê ngoại Hoàng Xá, Ý Yên (tỉnh Nam Định cũ)",
+    "en": "paternal home village Yen Do (Va), Binh Luc (former Ha Nam province); he was born at his mother's home village Hoang Xa, Y Yen (former Nam Dinh province)"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "nguyen_binh_khiem",
+   "vi": "Nguyễn Bỉnh Khiêm",
+   "en": "Nguyen Binh Khiem",
+   "prov": "haiphong",
+   "rel": "born",
+   "born": {
+    "vi": "làng Trung Am, Vĩnh Bảo",
+    "en": "Trung Am village, Vinh Bao"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "mac_dang_dung",
+   "vi": "Mạc Đăng Dung",
+   "en": "Mac Dang Dung",
+   "prov": "haiphong",
+   "rel": "born",
+   "born": {
+    "vi": "làng Cổ Trai, huyện Nghi Dương xưa, nay thuộc Kiến Thụy",
+    "en": "Co Trai village, old Nghi Duong district, now Kien Thuy"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "le_quy_don",
+   "vi": "Lê Quý Đôn",
+   "en": "Le Quy Don",
+   "prov": "hungyen",
+   "rel": "born",
+   "born": {
+    "vi": "làng Diên Hà, Hưng Hà (tỉnh Thái Bình cũ)",
+    "en": "Dien Ha village, Hung Ha (former Thai Binh province)"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "le_huu_trac",
+   "vi": "Lê Hữu Trác (Hải Thượng Lãn Ông)",
+   "en": "Le Huu Trac (Hai Thuong Lan Ong)",
+   "prov": "hungyen",
+   "rel": "born",
+   "born": {
+    "vi": "làng Liêu Xá, Yên Mỹ",
+    "en": "Lieu Xa village, Yen My"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "kim_dong",
+   "vi": "Kim Đồng (Nông Văn Dền)",
+   "en": "Kim Dong (Nong Van Den)",
+   "prov": "caobang",
+   "rel": "born",
+   "born": {
+    "vi": "Nà Mạ, Hà Quảng",
+    "en": "Na Ma, Ha Quang"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "nguyen_dinh_chieu",
+   "vi": "Nguyễn Đình Chiểu",
+   "en": "Nguyen Dinh Chieu",
+   "prov": "hcm",
+   "rel": "born",
+   "born": {
+    "vi": "Gia Định (nay thuộc TP. Hồ Chí Minh); quê cha ở làng Bồ Điền, Huế",
+    "en": "Gia Dinh (now Ho Chi Minh City); his father's home village is Bo Dien, Hue"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "vo_thi_sau",
+   "vi": "Võ Thị Sáu",
+   "en": "Vo Thi Sau",
+   "prov": "hcm",
+   "rel": "born",
+   "born": {
+    "vi": "vùng Đất Đỏ (làng Phước Thọ, theo một số nguồn là Long Mỹ), tỉnh Bà Rịa - Vũng Tàu cũ",
+    "en": "Dat Do area (Phuoc Tho village, some sources say Long My), former Ba Ria - Vung Tau"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "truong_vinh_ky",
+   "vi": "Trương Vĩnh Ký",
+   "en": "Truong Vinh Ky",
+   "prov": "vinhlong",
+   "rel": "born",
+   "born": {
+    "vi": "ấp Cái Mơn, làng Vĩnh Thành, Chợ Lách (tỉnh Bến Tre cũ)",
+    "en": "Cai Mon hamlet, Vinh Thanh village, Cho Lach (former Ben Tre province)"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "nguyen_thi_dinh",
+   "vi": "Nguyễn Thị Định",
+   "en": "Nguyen Thi Dinh",
+   "prov": "vinhlong",
+   "rel": "born",
+   "born": {
+    "vi": "xã Lương Hòa, Giồng Trôm (tỉnh Bến Tre cũ)",
+    "en": "Luong Hoa commune, Giong Trom (former Ben Tre province)"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "pham_hung",
+   "vi": "Phạm Hùng",
+   "en": "Pham Hung",
+   "prov": "vinhlong",
+   "rel": "born",
+   "born": {
+    "vi": "Long Hồ (tỉnh Vĩnh Long cũ)",
+    "en": "Long Ho (former Vinh Long province)"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  },
+  {
+   "id": "ton_duc_thang",
+   "vi": "Tôn Đức Thắng",
+   "en": "Ton Duc Thang",
+   "prov": "angiang",
+   "rel": "born",
+   "born": {
+    "vi": "cù lao Ông Hổ, làng Mỹ Hòa Hưng (An Hòa), Long Xuyên (tỉnh An Giang cũ)",
+    "en": "Ong Ho islet, My Hoa Hung village, Long Xuyen (former An Giang province)"
+   },
+   "people_id": null,
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam (Nguyễn Q. Thắng, Nguyễn Bá Thế)"
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "f001",
+   "prov": "hanoi",
+   "vi": "Văn Miếu được xây năm 1070 thời vua Lý Thánh Tông để thờ Khổng Tử; năm 1076 vua Lý Nhân Tông lập Quốc Tử Giám bên cạnh, được coi là trường đại học đầu tiên của nước ta.",
+   "en": "The Temple of Literature was built in 1070 under King Ly Thanh Tong to honour Confucius; in 1076 King Ly Nhan Tong set up the Imperial Academy beside it, often called our first university.",
+   "sources": [
+    "Đại Việt sử ký toàn thư",
+    "Trung tâm Hoạt động Văn hóa Khoa học Văn Miếu - Quốc Tử Giám"
+   ]
+  },
+  {
+   "id": "f002",
+   "prov": "hanoi",
+   "vi": "Năm 1010, vua Lý Thái Tổ dời đô từ Hoa Lư ra thành Đại La và đổi tên là Thăng Long. Khu Hoàng thành Thăng Long được UNESCO ghi danh Di sản thế giới năm 2010.",
+   "en": "In 1010 King Ly Thai To moved the capital from Hoa Lu to Dai La and renamed it Thang Long. The Thang Long Imperial Citadel became a UNESCO World Heritage Site in 2010.",
+   "sources": [
+    "Chiếu dời đô, Đại Việt sử ký toàn thư",
+    "UNESCO World Heritage Centre"
+   ]
+  },
+  {
+   "id": "f003",
+   "prov": "hue",
+   "vi": "Quần thể di tích Cố đô Huế được UNESCO ghi danh Di sản thế giới năm 1993; Nhã nhạc cung đình Huế được UNESCO công nhận năm 2003.",
+   "en": "The Complex of Hue Monuments became a UNESCO World Heritage Site in 1993; Hue court music (Nha nhac) was recognised by UNESCO in 2003.",
+   "sources": [
+    "UNESCO World Heritage Centre",
+    "UNESCO Intangible Cultural Heritage list"
+   ]
+  },
+  {
+   "id": "f004",
+   "prov": "laichau",
+   "vi": "Tỉnh Lai Châu hiện nay được thành lập lại từ năm 2004, sau khi tỉnh Lai Châu cũ được chia thành hai tỉnh là Điện Biên và Lai Châu.",
+   "en": "The present Lai Chau province dates from 2004, when the old Lai Chau province was split into two: Dien Bien and Lai Chau.",
+   "sources": [
+    "Nghị quyết số 22/2003/QH11 của Quốc hội",
+    "Cổng thông tin điện tử Chính phủ"
+   ]
+  },
+  {
+   "id": "f005",
+   "prov": "laichau",
+   "vi": "Nhà máy thủy điện Lai Châu trên sông Đà khánh thành ngày 20/12/2016, công suất 1.200 MW.",
+   "en": "The Lai Chau hydropower plant on the Da River was inaugurated on 20 December 2016, with 1,200 MW.",
+   "sources": [
+    "Tập đoàn Điện lực Việt Nam (EVN)",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f006",
+   "prov": "dienbien",
+   "vi": "Chiến dịch Điện Biên Phủ diễn ra từ ngày 13/3 đến ngày 7/5/1954, trong lòng chảo Mường Thanh, một cánh đồng rộng bậc nhất vùng Tây Bắc.",
+   "en": "The Dien Bien Phu campaign ran from 13 March to 7 May 1954 in the Muong Thanh valley, one of the largest plains of the Northwest.",
+   "sources": [
+    "Bảo tàng Lịch sử Quân sự Việt Nam",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f007",
+   "prov": "sonla",
+   "vi": "Nhà tù Sơn La do thực dân Pháp xây từ năm 1908 để giam các chiến sĩ cách mạng; nay là Di tích quốc gia đặc biệt.",
+   "en": "Son La Prison was built by the French from 1908 to hold revolutionaries; it is now a Special National Monument.",
+   "sources": [
+    "Bộ Văn hóa, Thể thao và Du lịch",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f008",
+   "prov": "sonla",
+   "vi": "Thủy điện Sơn La khánh thành ngày 23/12/2012, công suất 2.400 MW, là nhà máy thủy điện lớn nhất cả nước.",
+   "en": "The Son La hydropower plant opened on 23 December 2012 with 2,400 MW, the largest in Vietnam.",
+   "sources": [
+    "Tập đoàn Điện lực Việt Nam (EVN)",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f009",
+   "prov": "langson",
+   "vi": "Ải Chi Lăng là nơi nghĩa quân Lam Sơn phục kích và tiêu diệt đạo quân của Liễu Thăng năm 1427.",
+   "en": "Chi Lang Pass is where the Lam Son rebels ambushed and destroyed Liu Sheng's army in 1427.",
+   "sources": [
+    "Đại Việt sử ký toàn thư",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f010",
+   "prov": "langson",
+   "vi": "Khởi nghĩa Bắc Sơn nổ ra ngày 27/9/1940 ở vùng Bắc Sơn, Lạng Sơn; sau đó lực lượng khởi nghĩa được duy trì thành Đội du kích Bắc Sơn, về sau là Cứu quốc quân.",
+   "en": "The Bac Son uprising broke out on 27 September 1940 in Bac Son, Lang Son; its fighters were then kept together as the Bac Son guerrilla unit, later the National Salvation Army.",
+   "sources": [
+    "Lịch sử Đảng Cộng sản Việt Nam",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f011",
+   "prov": "quangninh",
+   "vi": "Vịnh Hạ Long được UNESCO ghi danh Di sản thế giới năm 1994 (giá trị cảnh quan) và năm 2000 (giá trị địa chất).",
+   "en": "Ha Long Bay was inscribed as a UNESCO World Heritage Site in 1994 (scenery) and in 2000 (geology).",
+   "sources": [
+    "UNESCO World Heritage Centre",
+    "Ban Quản lý Vịnh Hạ Long"
+   ]
+  },
+  {
+   "id": "f012",
+   "prov": "thanhhoa",
+   "vi": "Thành nhà Hồ do Hồ Quý Ly cho xây năm 1397, tường làm bằng những khối đá lớn; được UNESCO ghi danh Di sản thế giới năm 2011.",
+   "en": "The Ho Dynasty Citadel was built by Ho Quy Ly in 1397 with walls of huge stone blocks; UNESCO inscribed it in 2011.",
+   "sources": [
+    "UNESCO World Heritage Centre",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f013",
+   "prov": "nghean",
+   "vi": "Làng Sen (xã Kim Liên, Nam Đàn) là quê nội của Chủ tịch Hồ Chí Minh; Làng Hoàng Trù là nơi Người sinh ra.",
+   "en": "Lang Sen (Kim Lien, Nam Dan) is President Ho Chi Minh's father's home village, and Hoang Tru is where he was born.",
+   "sources": [
+    "Khu di tích Kim Liên",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f014",
+   "prov": "nghean",
+   "vi": "Dân ca Ví, Giặm Nghệ Tĩnh được UNESCO ghi danh Di sản văn hóa phi vật thể đại diện của nhân loại năm 2014.",
+   "en": "Nghe Tinh Vi and Giam folk singing was inscribed on the UNESCO Representative List of Intangible Cultural Heritage in 2014.",
+   "sources": [
+    "UNESCO Intangible Cultural Heritage list",
+    "Cục Di sản văn hóa"
+   ]
+  },
+  {
+   "id": "f015",
+   "prov": "hatinh",
+   "vi": "Dân ca Ví, Giặm là di sản chung của hai tỉnh Nghệ An và Hà Tĩnh, được UNESCO ghi danh năm 2014.",
+   "en": "Vi and Giam folk singing is shared by Nghe An and Ha Tinh and was inscribed by UNESCO in 2014.",
+   "sources": [
+    "UNESCO Intangible Cultural Heritage list",
+    "Cục Di sản văn hóa"
+   ]
+  },
+  {
+   "id": "f016",
+   "prov": "hatinh",
+   "vi": "Ngã ba Đồng Lộc (Can Lộc) là nơi mười cô gái thanh niên xung phong hy sinh ngày 24/7/1968.",
+   "en": "Dong Loc junction (Can Loc) is where ten young volunteer girls died on 24 July 1968.",
+   "sources": [
+    "Khu di tích Ngã ba Đồng Lộc",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f017",
+   "prov": "caobang",
+   "vi": "Ngày 28/1/1941, Nguyễn Ái Quốc trở về nước qua cột mốc 108 và ở hang Cốc Bó, thuộc Pác Bó (Hà Quảng).",
+   "en": "On 28 January 1941 Nguyen Ai Quoc returned home across border marker 108 and lived in the Coc Bo cave at Pac Bo (Ha Quang).",
+   "sources": [
+    "Lịch sử Đảng Cộng sản Việt Nam",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f018",
+   "prov": "caobang",
+   "vi": "Công viên địa chất non nước Cao Bằng (có thác Bản Giốc) được UNESCO công nhận là Công viên địa chất toàn cầu năm 2018.",
+   "en": "Non Nuoc Cao Bang (with Ban Gioc waterfall) became a UNESCO Global Geopark in 2018.",
+   "sources": [
+    "UNESCO Global Geoparks",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f019",
+   "prov": "tuyenquang",
+   "vi": "Ngày 16 - 17/8/1945, Quốc dân Đại hội họp tại Tân Trào (Sơn Dương) và cử Ủy ban Dân tộc giải phóng do Hồ Chí Minh đứng đầu.",
+   "en": "On 16-17 August 1945 the National Congress met at Tan Trao (Son Duong) and chose the National Liberation Committee led by Ho Chi Minh.",
+   "sources": [
+    "Lịch sử Đảng Cộng sản Việt Nam",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f020",
+   "prov": "tuyenquang",
+   "vi": "Cột cờ Lũng Cú (Đồng Văn, Hà Giang cũ) ở địa đầu cực Bắc của Tổ quốc; Cao nguyên đá Đồng Văn là Công viên địa chất toàn cầu UNESCO từ năm 2010.",
+   "en": "Lung Cu flagpole (Dong Van, former Ha Giang) stands at the northernmost point of Vietnam; the Dong Van Karst Plateau has been a UNESCO Global Geopark since 2010.",
+   "sources": [
+    "UNESCO Global Geoparks",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f021",
+   "prov": "laocai",
+   "vi": "Đỉnh Fansipan (Lào Cai) cao 3.147 m theo số đo năm 2019 (số liệu cũ là 3.143 m), cao nhất bán đảo Đông Dương.",
+   "en": "Fansipan (Lao Cai) is 3,147 m high by the 2019 survey (older figure: 3,143 m), the highest peak of Indochina.",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Cổng thông tin điện tử tỉnh Lào Cai"
+   ]
+  },
+  {
+   "id": "f022",
+   "prov": "laocai",
+   "vi": "Ruộng bậc thang Mù Cang Chải (Yên Bái cũ) được xếp hạng Di tích danh thắng quốc gia năm 2007 (sau này được nâng lên di tích quốc gia đặc biệt).",
+   "en": "The Mu Cang Chai terraced fields (former Yen Bai) were ranked a national scenic site in 2007 (later raised to special national monument).",
+   "sources": [
+    "Bộ Văn hóa, Thể thao và Du lịch",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f023",
+   "prov": "thainguyen",
+   "vi": "Định Hóa (Thái Nguyên) là một trong những An toàn khu (ATK) của cách mạng thời kháng chiến chống Pháp.",
+   "en": "Dinh Hoa (Thai Nguyen) was one of the revolution's Safe Zones (ATK) in the war against the French.",
+   "sources": [
+    "Lịch sử Đảng Cộng sản Việt Nam",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f024",
+   "prov": "thainguyen",
+   "vi": "Cuộc khởi nghĩa Thái Nguyên nổ ra đêm 30 rạng sáng 31/8/1917 do Đội Cấn (Trịnh Văn Cấn) và Lương Ngọc Quyến lãnh đạo.",
+   "en": "The Thai Nguyen uprising broke out in the night of 30-31 August 1917, led by Doi Can (Trinh Van Can) and Luong Ngoc Quyen.",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam"
+   ]
+  },
+  {
+   "id": "f025",
+   "prov": "phutho",
+   "vi": "Tín ngưỡng thờ cúng Hùng Vương ở Phú Thọ (Giỗ Tổ mùng 10 tháng 3 âm lịch) được UNESCO ghi danh năm 2012; Hát Xoan Phú Thọ được ghi danh năm 2011 và năm 2017 chuyển sang danh sách đại diện.",
+   "en": "The worship of the Hung Kings in Phu Tho (Hung Kings Festival, 10th day of the 3rd lunar month) was inscribed by UNESCO in 2012; Phu Tho Xoan singing was inscribed in 2011 and moved to the Representative List in 2017.",
+   "sources": [
+    "UNESCO Intangible Cultural Heritage list",
+    "Cục Di sản văn hóa"
+   ]
+  },
+  {
+   "id": "f026",
+   "prov": "bacninh",
+   "vi": "Dân ca Quan họ Bắc Ninh được UNESCO ghi danh Di sản văn hóa phi vật thể đại diện của nhân loại năm 2009.",
+   "en": "Bac Ninh Quan ho folk singing was inscribed by UNESCO on the Representative List in 2009.",
+   "sources": [
+    "UNESCO Intangible Cultural Heritage list",
+    "Cục Di sản văn hóa"
+   ]
+  },
+  {
+   "id": "f027",
+   "prov": "bacninh",
+   "vi": "Luy Lâu (Thuận Thành) là trung tâm của quận Giao Chỉ thời Bắc thuộc; làng Đông Hồ ở đây nổi tiếng với tranh dân gian khắc gỗ.",
+   "en": "Luy Lau (Thuan Thanh) was the centre of Giao Chi commandery under Northern rule; Dong Ho village here is famed for woodblock folk prints.",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Bảo tàng Lịch sử quốc gia"
+   ]
+  },
+  {
+   "id": "f028",
+   "prov": "hungyen",
+   "vi": "Phố Hiến từng là thương cảng sầm uất thế kỷ 16 - 17, có câu: \"Thứ nhất Kinh Kỳ, thứ nhì Phố Hiến\".",
+   "en": "Pho Hien was a bustling trading port in the 16th-17th centuries, remembered in the saying 'First the capital, second Pho Hien'.",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Cổng thông tin điện tử tỉnh Hưng Yên"
+   ]
+  },
+  {
+   "id": "f029",
+   "prov": "hungyen",
+   "vi": "Nhãn lồng Hưng Yên là đặc sản nổi tiếng của vùng đất này.",
+   "en": "Hung Yen 'long' longan is a famous speciality of the area.",
+   "sources": [
+    "Cổng thông tin điện tử tỉnh Hưng Yên",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f030",
+   "prov": "haiphong",
+   "vi": "Lễ hội chọi trâu Đồ Sơn tổ chức vào ngày 9 tháng 8 âm lịch hằng năm.",
+   "en": "The Do Son buffalo-fighting festival is held every year on the 9th day of the 8th lunar month.",
+   "sources": [
+    "Cổng thông tin điện tử TP. Hải Phòng",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f031",
+   "prov": "haiphong",
+   "vi": "Quần đảo Cát Bà được UNESCO công nhận là Khu dự trữ sinh quyển thế giới năm 2004; năm 2023 Cát Bà được đưa vào Di sản thế giới cùng vịnh Hạ Long.",
+   "en": "The Cat Ba archipelago was named a UNESCO Biosphere Reserve in 2004; in 2023 it was added to the World Heritage site together with Ha Long Bay.",
+   "sources": [
+    "UNESCO Man and the Biosphere Programme",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f032",
+   "prov": "ninhbinh",
+   "vi": "Quần thể danh thắng Tràng An được UNESCO ghi danh Di sản thế giới hỗn hợp năm 2014.",
+   "en": "The Trang An Landscape Complex was inscribed as a mixed UNESCO World Heritage Site in 2014.",
+   "sources": [
+    "UNESCO World Heritage Centre",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f033",
+   "prov": "ninhbinh",
+   "vi": "Hoa Lư là kinh đô của nhà Đinh và nhà Tiền Lê (968 - 1009).",
+   "en": "Hoa Lu was the capital of the Dinh and Early Le dynasties (968-1009).",
+   "sources": [
+    "Đại Việt sử ký toàn thư",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f034",
+   "prov": "quangtri",
+   "vi": "Cầu Hiền Lương bắc qua sông Bến Hải, nơi vĩ tuyến 17 chia đôi đất nước từ năm 1954 đến năm 1975.",
+   "en": "Hien Luong Bridge crosses the Ben Hai River, where the 17th parallel divided the country from 1954 to 1975.",
+   "sources": [
+    "Hiệp định Giơnevơ 1954",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f035",
+   "prov": "quangtri",
+   "vi": "Vườn quốc gia Phong Nha - Kẻ Bàng (Quảng Bình cũ) được UNESCO ghi danh Di sản thế giới năm 2003.",
+   "en": "Phong Nha - Ke Bang National Park (former Quang Binh) became a UNESCO World Heritage Site in 2003.",
+   "sources": [
+    "UNESCO World Heritage Centre",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f036",
+   "prov": "danang",
+   "vi": "Phố cổ Hội An và khu đền tháp Mỹ Sơn cùng được UNESCO ghi danh Di sản thế giới năm 1999.",
+   "en": "The Hoi An Ancient Town and the My Son Sanctuary were both inscribed as UNESCO World Heritage Sites in 1999.",
+   "sources": [
+    "UNESCO World Heritage Centre",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f037",
+   "prov": "quangngai",
+   "vi": "Khởi nghĩa Ba Tơ nổ ra ngày 11/3/1945 và lập ra Đội du kích Ba Tơ.",
+   "en": "The Ba To uprising broke out on 11 March 1945 and formed the Ba To guerrilla unit.",
+   "sources": [
+    "Lịch sử Đảng Cộng sản Việt Nam",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f038",
+   "prov": "quangngai",
+   "vi": "Đảo Lý Sơn nổi tiếng với tỏi; vùng này được gọi là \"vương quốc tỏi\".",
+   "en": "Ly Son island is famous for its garlic.",
+   "sources": [
+    "Cổng thông tin điện tử tỉnh Quảng Ngãi",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f039",
+   "prov": "gialai",
+   "vi": "Không gian văn hóa cồng chiêng Tây Nguyên được UNESCO ghi danh năm 2005 (công nhận ban đầu) và đưa vào danh sách đại diện năm 2008.",
+   "en": "The Space of Gong Culture of the Central Highlands was proclaimed by UNESCO in 2005 and placed on the Representative List in 2008.",
+   "sources": [
+    "UNESCO Intangible Cultural Heritage list",
+    "Cục Di sản văn hóa"
+   ]
+  },
+  {
+   "id": "f040",
+   "prov": "gialai",
+   "vi": "Bảo tàng Quang Trung ở Tây Sơn (Bình Định cũ) lưu giữ nhiều hiện vật về phong trào Tây Sơn.",
+   "en": "The Quang Trung Museum in Tay Son (former Binh Dinh) keeps many objects about the Tay Son movement.",
+   "sources": [
+    "Bảo tàng Quang Trung",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f041",
+   "prov": "khanhhoa",
+   "vi": "Tháp Bà Ponagar ở Nha Trang là quần thể tháp Chăm được xây từ khoảng thế kỷ 8 trở đi.",
+   "en": "The Po Nagar towers in Nha Trang are a Cham temple complex built from around the 8th century onward.",
+   "sources": [
+    "Bảo tàng Lịch sử quốc gia",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f042",
+   "prov": "khanhhoa",
+   "vi": "Nghề làm gốm của người Chăm ở Bàu Trúc (Ninh Thuận cũ) được UNESCO ghi danh năm 2022 cần bảo vệ khẩn cấp.",
+   "en": "Cham pottery making at Bau Truc (former Ninh Thuan) was inscribed by UNESCO in 2022 as needing urgent safeguarding.",
+   "sources": [
+    "UNESCO Intangible Cultural Heritage list",
+    "Cục Di sản văn hóa"
+   ]
+  },
+  {
+   "id": "f043",
+   "prov": "lamdong",
+   "vi": "Năm 1893, bác sĩ Alexandre Yersin khám phá cao nguyên Lâm Viên, mở đường để thành phố Đà Lạt ra đời.",
+   "en": "In 1893 Dr Alexandre Yersin explored the Lam Vien plateau, paving the way for the city of Da Lat.",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Viện Pasteur Nha Trang"
+   ]
+  },
+  {
+   "id": "f044",
+   "prov": "lamdong",
+   "vi": "Trường Dục Thanh ở Phan Thiết (Bình Thuận cũ) là nơi thầy giáo Nguyễn Tất Thành dạy học năm 1910 - 1911.",
+   "en": "Duc Thanh School in Phan Thiet (former Binh Thuan) is where teacher Nguyen Tat Thanh taught in 1910-1911.",
+   "sources": [
+    "Bảo tàng Hồ Chí Minh",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f045",
+   "prov": "daklak",
+   "vi": "Ngày 10/3/1975, quân giải phóng mở màn Chiến dịch Tây Nguyên bằng trận đánh Buôn Ma Thuột.",
+   "en": "On 10 March 1975 the liberation forces opened the Central Highlands campaign with the battle of Buon Ma Thuot.",
+   "sources": [
+    "Bảo tàng Lịch sử Quân sự Việt Nam",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f046",
+   "prov": "daklak",
+   "vi": "Buôn Đôn là vùng nổi tiếng về nghề săn bắt và thuần dưỡng voi nhà của người Tây Nguyên; Hội voi Buôn Đôn ngày nay có lễ cúng bến nước và cúng sức khỏe cho voi.",
+   "en": "Buon Don is famous for the Central Highlands tradition of catching and taming elephants; today the Buon Don Elephant Festival includes water-wharf rites and rites for the elephants' health.",
+   "sources": [
+    "Cổng thông tin điện tử tỉnh Đắk Lắk",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f047",
+   "prov": "hcm",
+   "vi": "Ngày 5/6/1911, Nguyễn Tất Thành xuống tàu Amiral Latouche-Tréville tại bến Nhà Rồng (Sài Gòn) để ra đi tìm đường cứu nước.",
+   "en": "On 5 June 1911 Nguyen Tat Thanh boarded the Amiral Latouche-Treville at Nha Rong wharf in Saigon to seek a way to save the country.",
+   "sources": [
+    "Bảo tàng Hồ Chí Minh - Chi nhánh TP. Hồ Chí Minh",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f048",
+   "prov": "hcm",
+   "vi": "Ngày 30/4/1975, xe tăng của quân giải phóng húc cổng và tiến vào Dinh Độc Lập; chính quyền Sài Gòn đầu hàng, đánh dấu sự kết thúc của chiến tranh.",
+   "en": "On 30 April 1975, liberation-army tanks crashed through the gates and entered the Independence Palace; the Saigon government surrendered, marking the end of the war.",
+   "sources": [
+    "Bảo tàng Lịch sử Quân sự Việt Nam",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f049",
+   "prov": "dongnai",
+   "vi": "Văn Miếu Trấn Biên ở Biên Hòa được xây năm 1715, là Văn Miếu đầu tiên ở Nam Bộ.",
+   "en": "The Tran Bien Temple of Literature in Bien Hoa was built in 1715, the first of its kind in the South.",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Bảo tàng Đồng Nai"
+   ]
+  },
+  {
+   "id": "f050",
+   "prov": "dongnai",
+   "vi": "Vườn quốc gia Cát Tiên được UNESCO công nhận là Khu dự trữ sinh quyển thế giới năm 2001.",
+   "en": "Cat Tien National Park became a UNESCO World Biosphere Reserve in 2001.",
+   "sources": [
+    "UNESCO Man and the Biosphere Programme",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f051",
+   "prov": "tayninh",
+   "vi": "Núi Bà Đen cao 986 m, là ngọn núi cao nhất Nam Bộ.",
+   "en": "Ba Den Mountain, at 986 m, is the highest peak in the South.",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Cổng thông tin điện tử tỉnh Tây Ninh"
+   ]
+  },
+  {
+   "id": "f052",
+   "prov": "tayninh",
+   "vi": "Tòa Thánh Cao Đài ở Hòa Thành là trung tâm của đạo Cao Đài, tôn giáo ra đời ở Nam Bộ năm 1926.",
+   "en": "The Cao Dai Holy See at Hoa Thanh is the centre of Caodaism, a religion born in southern Vietnam in 1926.",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Cổng thông tin điện tử tỉnh Tây Ninh"
+   ]
+  },
+  {
+   "id": "f053",
+   "prov": "cantho",
+   "vi": "Chợ nổi Cái Răng là chợ buôn bán trên sông nổi tiếng của miền Tây Nam Bộ, họp từ sáng sớm.",
+   "en": "Cai Rang floating market is a famous river market of the Mekong Delta, open from early morning.",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Cổng thông tin điện tử TP. Cần Thơ"
+   ]
+  },
+  {
+   "id": "f054",
+   "prov": "cantho",
+   "vi": "Lễ hội Ok Om Bok (cúng trăng) của người Khmer ở Sóc Trăng có hội đua ghe ngo.",
+   "en": "The Khmer Ok Om Bok (moon worship) festival in Soc Trang features ngo boat racing.",
+   "sources": [
+    "Cổng thông tin điện tử tỉnh Sóc Trăng",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f055",
+   "prov": "vinhlong",
+   "vi": "Phong trào Đồng Khởi nổ ra ngày 17/1/1960 ở Bến Tre và lan ra khắp miền Nam.",
+   "en": "The Dong Khoi uprising broke out on 17 January 1960 in Ben Tre and spread across the South.",
+   "sources": [
+    "Lịch sử Đảng Cộng sản Việt Nam",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f056",
+   "prov": "vinhlong",
+   "vi": "Ao Bà Om ở Trà Vinh là danh thắng gắn với văn hóa người Khmer.",
+   "en": "Ba Om pond in Tra Vinh is a scenic site tied to Khmer culture.",
+   "sources": [
+    "Cổng thông tin điện tử tỉnh Trà Vinh",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f057",
+   "prov": "dongthap",
+   "vi": "Làng hoa Sa Đéc là vùng trồng hoa nổi tiếng của Đồng bằng sông Cửu Long.",
+   "en": "Sa Dec flower village is a famous flower-growing area of the Mekong Delta.",
+   "sources": [
+    "Cổng thông tin điện tử tỉnh Đồng Tháp",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f058",
+   "prov": "dongthap",
+   "vi": "Trận Ấp Bắc (Tiền Giang cũ) ngày 2/1/1963 là một chiến thắng quan trọng của quân giải phóng miền Nam.",
+   "en": "The battle of Ap Bac (former Tien Giang) on 2 January 1963 was an important victory for the southern liberation forces.",
+   "sources": [
+    "Bảo tàng Lịch sử Quân sự Việt Nam",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f059",
+   "prov": "camau",
+   "vi": "Đất Mũi là điểm cực Nam trên đất liền của Việt Nam.",
+   "en": "Dat Mui is the southernmost point of Vietnam's mainland.",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Cổng thông tin điện tử tỉnh Cà Mau"
+   ]
+  },
+  {
+   "id": "f060",
+   "prov": "camau",
+   "vi": "Đờn ca tài tử Nam Bộ được UNESCO ghi danh năm 2013; bản \"Dạ cổ hoài lang\" ra đời ở Bạc Liêu đầu thế kỷ 20 và là nền của vọng cổ.",
+   "en": "Southern Don ca tai tu music was inscribed by UNESCO in 2013; the piece 'Da co hoai lang' was born in Bac Lieu in the early 20th century and became the basis of vong co.",
+   "sources": [
+    "UNESCO Intangible Cultural Heritage list",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f061",
+   "prov": "angiang",
+   "vi": "Miếu Bà Chúa Xứ trên núi Sam (Châu Đốc) là nơi diễn ra lễ hội lớn mỗi năm vào tháng 4 âm lịch.",
+   "en": "Ba Chua Xu temple on Sam Mountain (Chau Doc) holds a big festival every year in the 4th lunar month.",
+   "sources": [
+    "Cổng thông tin điện tử tỉnh An Giang",
+    "Wikipedia tiếng Việt"
+   ]
+  },
+  {
+   "id": "f062",
+   "prov": "angiang",
+   "vi": "Hà Tiên do Mạc Cửu khai phá từ cuối thế kỷ 17; con ông là Mạc Thiên Tứ (Mạc Thiên Tích) kế nghiệp và gắn với tập thơ \"Hà Tiên thập vịnh\".",
+   "en": "Ha Tien was opened up by Mac Cuu from the late 17th century; his son Mac Thien Tu (Mac Thien Tich) succeeded him and is linked to the poem set \"Ha Tien thap vinh\".",
+   "sources": [
+    "Wikipedia tiếng Việt",
+    "Từ điển nhân vật lịch sử Việt Nam"
+   ]
+  }
+ ]
+}

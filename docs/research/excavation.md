@@ -26,3 +26,11 @@ AI draft. Needs a teacher / archaeologist to check. Reading was done with WebSea
 
 ## Rules / numbers (game-only)
 Trowel 1, brush 2, sieve 1 (limited), flag 0. Score 10 per whole find, -5 per broken (never below 0), complete: +10 + time left. Level time = bot cost + a small slack, always less than the squares left covered after the free start trench, so digging everything at random does not work.
+
+## Fact-check pass (history review)
+- 18 Hoang Dieu: excavation began December 2002 (nhandan special + hoangthanhthanglong.vn). The 2008 date is a later phase. Kept 2002.
+- Oc Eo: en.wikipedia gives Malleret's dig from 10 Feb 1942; other accounts date the main campaign to 1944 (BEFEO prelim report 1951). Text now says both. Eight hamsa silver coins, Antoninus Pius medallion, Vishnu 6th-7th c.: confirmed.
+- Cau Vuc hoard: 93 kg (Nhan Dan) vs about 110 kg (VnExpress), roughly 10,000 arrowheads: text now gives the range.
+- REMOVED: 'stele of about 617 at tower C7'. Not verifiable (ISAW/Champa inscription searches found no such C7 stele; steles are dated in the Saka era). Replaced with a general statement.
+- Hoi An: removed the unverified '2019' dig year for Thanh Chiem; Hizen ware (17th c.) confirmed by Hoi An Heritage Centre.
+- Not verified: Nui Do 400-300k BP (kept as museum figure), Tra Kieu EFEO 1927-28 (museum source).

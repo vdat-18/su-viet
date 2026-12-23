@@ -7,7 +7,7 @@ const STRINGS := "res://src/data/ui/parent.json"
 const BATTLE := "res://src/game/run.gd"
 const SNOOZE := 300.0        # seconds until the next reminder after either button
 const BATTLE_GRACE := 600.0  # longest the reminder waits for a battle to end
-const SAVE_EVERY := 5.0
+const SAVE_EVERY := 30.0  # hand counted time to Save this often; it only rides along with the next real write
 
 static var _strings: Dictionary = {}
 
@@ -40,6 +40,8 @@ static func today_seconds() -> float:
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_last_ms = Time.get_ticks_msec()
+	if not Save.flushing.is_connected(_flush):
+		Save.flushing.connect(_flush)  # pause, focus loss, close and page hide write the time first
 
 
 func _notification(what: int) -> void:
@@ -68,9 +70,7 @@ func tick(step: float) -> void:
 	_wait = maxf(_wait - step, 0.0)
 	var total := today_seconds() + _pending
 	if _pending >= SAVE_EVERY:
-		Save.set_v("pt_day", Time.get_date_string_from_system())
-		Save.set_v("pt_seconds", total)
-		_pending = 0.0
+		_hand_over(total, false)
 	var limit := float(Save.get_v("pt_limit", 0)) * 60.0
 	if limit <= 0.0 or total < limit or _wait > 0.0:
 		return
@@ -79,6 +79,23 @@ func tick(step: float) -> void:
 		if _in_battle < BATTLE_GRACE:
 			return
 	_show()
+
+
+## Put the counted time into Save. `mark` = also ask for a disk write (only on pause, close, page hide).
+func _hand_over(total: float, mark: bool) -> void:
+	var day := Time.get_date_string_from_system()
+	if mark:
+		Save.set_v("pt_day", day)
+		Save.set_v("pt_seconds", total)
+	else:  # no dirty flag: the 30 s timer must not cause a disk write by itself
+		Save.d["pt_day"] = day
+		Save.d["pt_seconds"] = total
+	_pending = 0.0
+
+
+func _flush() -> void:
+	if _pending > 0.0:
+		_hand_over(today_seconds() + _pending, true)
 
 
 func _battle() -> bool:
@@ -127,5 +144,6 @@ func close(rest: bool) -> void:
 	_wait = SNOOZE
 	get_tree().paused = _was_paused
 	if rest:
+		_flush()
 		Save.save()
 		Fx.goto("menu")

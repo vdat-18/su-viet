@@ -474,8 +474,8 @@
    ],
    "debrief": {
     "real": {
-     "vi": "Sau 1077 hai nước nối lại quan hệ: sử cũ ghi triều Lý nhiều lần cử sứ sang Tống, và đến năm 1079 nhà Tống trả lại một số châu động biên giới. Chi tiết từng chuyến sứ cần giáo viên kiểm tra.",
-     "en": "After 1077 the two courts resumed relations: the old chronicles record several Ly missions to the Song, and by 1079 the Song returned some border districts. Details of each mission need a teacher's check."
+     "vi": "Sau 1077 hai nước nối lại quan hệ. Năm 1078 triều Lý sai sứ sang đòi lại các châu động biên giới (như Quảng Nguyên); cuộc đấu tranh kéo dài nhiều năm. Toàn thư chỉ chép việc đòi được châu Quảng Nguyên năm 1084, và các nhà nghiên cứu cho rằng việc cắm mốc biên giới còn kéo dài đến khoảng 1088. Chi tiết từng chuyến sứ cần giáo viên kiểm tra.",
+     "en": "After 1077 the two courts resumed relations. In 1078 the Ly court sent envoys to ask for the border districts back (such as Quang Nguyen); the struggle lasted years. The Toan thu records Quang Nguyen as regained only in 1084, and researchers say the border settlement dragged on to about 1088. Details of each mission need a teacher's check."
     },
     "trad": {
      "vi": "Cuộc đối thoại do trò chơi soạn. Số voi và chi tiết lễ vật là minh họa.",
@@ -1312,8 +1312,8 @@
    "label": "anecdote",
    "face0": 5,
    "setting": {
-    "vi": "Giang Văn Minh đi sứ sang triều Minh, khoảng năm 1637 (một số nguồn ghi năm khác, cần kiểm tra). Giai thoại kể về một vế đối trong buổi tiếp kiến. Đây là giai thoại, lời chính xác chưa được xác minh.",
-    "en": "Giang Van Minh went as envoy to the Ming court around 1637 (some sources give other dates; to be checked). The anecdote tells of a couplet at the audience. This is an anecdote; the exact words are unverified."
+    "vi": "Giang Văn Minh được cử đi sứ sang triều Minh cuối năm 1637 và tới Bắc Kinh năm 1638 (theo gia phả họ Giang thế kỷ 19 và các bài dựa trên đó). Giai thoại kể về một vế đối trong buổi tiếp kiến. Đây là giai thoại, lời chính xác chưa được xác minh.",
+    "en": "Giang Van Minh was appointed envoy to the Ming court in late 1637 and reached Beijing in 1638 (per the 19th-century Giang family genealogy and accounts based on it). The anecdote tells of a couplet at the audience. This is an anecdote; the exact words are unverified."
    },
    "instruction": {
     "vi": "Chỉ dụ: giữ thể diện nước nhà bằng lời lẽ chắc chắn nhưng lễ độ. Quy tắc câu đối: đối chữ (địa danh đối địa danh, màu đối màu, thời gian đối thời gian) và đối ý.",
@@ -1827,7 +1827,7 @@
     "sources": [
      "Dai Viet thong su / Hoang Le nhat thong chi",
      "Ngo Thi Nham, Han cac anh hoa (Vietnamese literature overview)",
-     "Nguyen Duy Chinh and other Qing-Vietnam studies (to verify)",
+     "Wikipedia: Pham Van Tri (the stand-in) / Tien Phong: Nguoi dong gia vua Quang Trung",
      "Wikipedia: Ngo Thi Nham, Quang Trung"
     ]
    }
@@ -2104,7 +2104,7 @@
    "debrief": {
     "real": {
      "vi": "Có sứ đoàn Tây Sơn sang triều Thanh năm 1790 dự lễ mừng thọ Càn Long; Phan Huy Ích tham gia các sứ đoàn 1790-1792 và viết 'Tinh sà kỷ hành'. Người dẫn đầu chuyến 1790: truyền thống kể là một người đại diện thay Quang Trung (nhiều tác giả bàn cãi); nên coi đây là điểm còn tranh luận.",
-     "en": "A Tay Son mission went to the Qing court in 1790 for Qianlong's birthday; Phan Huy Ich took part in the missions of 1790-1792 and wrote 'Tinh sa ky hanh'. Who led the 1790 trip: tradition says a stand-in for Quang Trung (debated by many authors); treat it as a disputed point."
+     "en": "A Tay Son mission went to the Qing court in 1790 for Qianlong's birthday; Phan Huy Ich took part in the missions of 1790-1792 and wrote 'Tinh sa ky hanh'. Who led the 1790 trip: a popular 20th-century book (Hoa Bang) says a stand-in, Pham Cong Tri, played Quang Trung; other authors debate this and it is not settled, so treat it as a disputed point."
     },
     "trad": {
      "vi": "Chuyện 'giả vương' là điểm còn tranh luận. Lời thoại trong trò chơi là minh họa.",
@@ -2112,7 +2112,7 @@
     },
     "sources": [
      "Phan Huy Ich, Tinh sa ky hanh (poems)",
-     "Nguyen Duy Chinh and other Vietnamese-Qing studies on the 1790 mission (to verify)",
+     "Tien Phong: Nguoi dong gia vua Quang Trung (cites Hoa Bang, Quang Trung 1788-1792, a popular book)",
      "Wikipedia: Phan Huy Ich"
     ]
    }

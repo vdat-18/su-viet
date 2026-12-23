@@ -125,8 +125,20 @@ func _ready() -> void:
 	_hint = UI.label(Loc.t("tap_continue"), 16, Color(UI.INK, 0.8), HORIZONTAL_ALIGNMENT_RIGHT)
 	_hint.custom_minimum_size = Vector2(150, 0)
 	side.add_child(_hint)
-	side.add_child(UI.button(Loc.t("btn_skip"), _finish, Vector2(150, 52)))
+	var skip := UI.button(Loc.t("btn_skip"), _finish, Vector2(150, 52))
+	side.add_child(skip)
 	_pass_through(bottom)
+	# keyboard / gamepad: the whole page is the "next line" target (Enter, Space or A), arrows reach Skip
+	focus_mode = Control.FOCUS_ALL
+	grab_focus.call_deferred()
+	# the page covers the Skip button, so the engine's geometric search finds no way between them: link both ways
+	for side_id: int in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		set_focus_neighbor(side_id, get_path_to(skip))
+		skip.set_focus_neighbor(side_id, skip.get_path_to(self))
+	focus_next = get_path_to(skip)
+	focus_previous = get_path_to(skip)
+	skip.focus_next = skip.get_path_to(self)
+	skip.focus_previous = skip.get_path_to(self)
 	_show(0)
 	Sfx.cue(_era_cue())
 
@@ -258,6 +270,10 @@ func _gui_input(event: InputEvent) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_SPACE, KEY_ENTER]:
+		_advance()
+	elif event.is_action_pressed("ui_cancel") and not event.is_echo():
+		_finish()  # Esc / gamepad B skips, like the Skip button
+	elif event is InputEventJoypadButton and event.is_action_pressed("ui_accept"):
 		_advance()
 
 

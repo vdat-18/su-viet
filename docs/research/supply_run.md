@@ -34,3 +34,9 @@ AI draft. Needs a teacher / historian to check. I read only Wikipedia summaries 
 - Level 5 is explicitly marked as "how the army was fed is not well recorded".
 - Hazard days in levels 4, 6, 7, 8 are neutral cargo-loss events (patrols, air attack, landslide). No casualties are shown.
 - Seizure days in levels 3 and 4 are invented villages, not recorded events.
+
+## Fact-check pass (history review)
+- Group 559: founded 19 May 1959 (nhandan.vn; en.wikipedia Group 559). en.wikipedia 'Ho Chi Minh trail' says September 1959, so the text states both. The motto is from one English source only; the Vietnamese wording could not be verified, and the VI text had a different wording from the EN text, so both were replaced with one attributed line.
+- Quang Trung troop figures: Wikipedia gives about 20,000 growing to 100,000 after Nghe An recruiting. The unsupported '60,000 at the start' was removed.
+- Yuan grain fleet: sources say sunk, captured or driven back (Wikipedia: forced back toward Hainan). Fact card already says 'destroyed or captured'.
+- 1288 dates (5 Mar, about 30 Mar) match Wikipedia. 2,959 km (JCS), 40,000 t / 3.4% (1970), 43,000 workers: match en.wikipedia Ho Chi Minh trail; its '1964: 20-30 tonnes per day' kept.

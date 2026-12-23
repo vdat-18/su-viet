@@ -1,0 +1,226 @@
+{
+ "wm_title": {
+  "vi": "Phụ nữ trong lịch sử Việt Nam",
+  "en": "Women in Vietnamese History"
+ },
+ "wm_btn": {
+  "vi": "Phụ nữ trong lịch sử Việt Nam",
+  "en": "Women in Vietnamese History"
+ },
+ "wm_menu_title": {
+  "vi": "Phụ nữ trong lịch sử Việt Nam",
+  "en": "Women in Vietnamese History"
+ },
+ "wm_blurb": {
+  "vi": "Hồ sơ những người phụ nữ nổi tiếng trong lịch sử, câu đố Ai là ai? và trò ghép cặp.",
+  "en": "Profiles of famous women in history, a Who is who? quiz and a matching game."
+ },
+ "wm_intro": {
+  "vi": "Chạm vào tên một người phụ nữ để đọc hồ sơ: bà là ai, sống thời nào, vì sao được nhớ. Mỗi hồ sơ có nhãn cho biết đó là sự kiện đã kiểm chứng, truyền thuyết hay còn tranh luận.",
+  "en": "Tap a woman's name to read her profile: who she was, when she lived, why she is remembered. Each profile has a label saying whether it is verified history, legend, or debated."
+ },
+ "wm_note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Nội dung do AI soạn từ nguồn công khai.",
+  "en": "Draft, needs a teacher's review. Written by AI from public sources."
+ },
+ "wm_progress": {
+  "vi": "Đã đọc %d/%d hồ sơ",
+  "en": "Read %d of %d profiles"
+ },
+ "wm_badge_line": {
+  "vi": "Huy hiệu: %s",
+  "en": "Badge: %s"
+ },
+ "wm_badge_0": {
+  "vi": "chưa có (đọc 5 hồ sơ để nhận)",
+  "en": "none yet (read 5 profiles to earn one)"
+ },
+ "wm_badge_1": {
+  "vi": "Người tìm hiểu",
+  "en": "Curious reader"
+ },
+ "wm_badge_2": {
+  "vi": "Người giữ ký ức",
+  "en": "Keeper of memory"
+ },
+ "wm_badge_3": {
+  "vi": "Người kể chuyện các bà",
+  "en": "Storyteller of the women"
+ },
+ "wm_btn_quiz": {
+  "vi": "Câu đố: Ai là ai?",
+  "en": "Quiz: Who is who?"
+ },
+ "wm_btn_match": {
+  "vi": "Trò chơi: Ghép cặp",
+  "en": "Game: Match up"
+ },
+ "wm_seen": {
+  "vi": "(đã đọc)",
+  "en": "(read)"
+ },
+ "wm_empty": {
+  "vi": "Chưa có dữ liệu.",
+  "en": "No data yet."
+ },
+ "wm_label_true": {
+  "vi": "Đã kiểm chứng",
+  "en": "Verified history"
+ },
+ "wm_label_disputed": {
+  "vi": "Còn tranh luận",
+  "en": "Debated"
+ },
+ "wm_label_tradition": {
+  "vi": "Truyền thống địa phương",
+  "en": "Local tradition"
+ },
+ "wm_label_legend": {
+  "vi": "Truyền thuyết",
+  "en": "Legend"
+ },
+ "wm_when": {
+  "vi": "Thời gian: %s",
+  "en": "Dates: %s"
+ },
+ "wm_era_line": {
+  "vi": "Thời kỳ: %s",
+  "en": "Period: %s"
+ },
+ "wm_who_h": {
+  "vi": "Bà là ai?",
+  "en": "Who was she?"
+ },
+ "wm_why_h": {
+  "vi": "Vì sao được nhớ?",
+  "en": "Why is she remembered?"
+ },
+ "wm_note_h": {
+  "vi": "Lưu ý về nguồn",
+  "en": "About the sources"
+ },
+ "wm_sources": {
+  "vi": "Nguồn: %s",
+  "en": "Sources: %s"
+ },
+ "wm_see_ep": {
+  "vi": "Xem bài lịch sử liên quan",
+  "en": "Open the related lesson"
+ },
+ "wm_related_person": {
+  "vi": "Nhân vật liên quan trong game: %s",
+  "en": "Related person in the game: %s"
+ },
+ "wm_to_list": {
+  "vi": "Về danh sách",
+  "en": "Back to the list"
+ },
+ "wm_prev": {
+  "vi": "Hồ sơ trước",
+  "en": "Previous profile"
+ },
+ "wm_next": {
+  "vi": "Hồ sơ sau",
+  "en": "Next profile"
+ },
+ "wm_q_title": {
+  "vi": "Ai là ai?",
+  "en": "Who is who?"
+ },
+ "wm_q_intro": {
+  "vi": "Đọc gợi ý và chọn người phụ nữ đúng. Càng ít gợi ý, điểm càng cao (3, 2 hoặc 1 điểm).",
+  "en": "Read the clues and pick the right woman. The fewer clues you use, the more points (3, 2 or 1)."
+ },
+ "wm_q_num": {
+  "vi": "Câu %d/%d",
+  "en": "Question %d of %d"
+ },
+ "wm_q_clue": {
+  "vi": "Gợi ý %d: %s",
+  "en": "Clue %d: %s"
+ },
+ "wm_q_more": {
+  "vi": "Cho thêm gợi ý",
+  "en": "Show another clue"
+ },
+ "wm_q_ok": {
+  "vi": "Đúng rồi! +%d điểm",
+  "en": "Correct! +%d points"
+ },
+ "wm_q_no": {
+  "vi": "Chưa đúng. Đáp án là: %s",
+  "en": "Not quite. The answer is: %s"
+ },
+ "wm_q_score": {
+  "vi": "Điểm: %d",
+  "en": "Score: %d"
+ },
+ "wm_q_next": {
+  "vi": "Câu tiếp",
+  "en": "Next question"
+ },
+ "wm_q_finish": {
+  "vi": "Xem kết quả",
+  "en": "See the result"
+ },
+ "wm_q_result": {
+  "vi": "Kết quả: %d/%d điểm, đúng %d/%d câu",
+  "en": "Result: %d of %d points, %d of %d correct"
+ },
+ "wm_q_best": {
+  "vi": "Điểm cao nhất của em: %d",
+  "en": "Your best score: %d"
+ },
+ "wm_q_again": {
+  "vi": "Chơi lại",
+  "en": "Play again"
+ },
+ "wm_q_read": {
+  "vi": "Đọc hồ sơ: %s",
+  "en": "Read the profile: %s"
+ },
+ "wm_m_title": {
+  "vi": "Ghép cặp",
+  "en": "Match up"
+ },
+ "wm_m_intro": {
+  "vi": "Chạm vào tên một người phụ nữ, rồi chạm vào việc bà đã làm. Ghép đúng cả năm cặp để hoàn thành.",
+  "en": "Tap a woman's name, then tap what she did. Match all five pairs to finish."
+ },
+ "wm_m_women": {
+  "vi": "Nhân vật",
+  "en": "Women"
+ },
+ "wm_m_deeds": {
+  "vi": "Việc đã làm",
+  "en": "What they did"
+ },
+ "wm_m_ok": {
+  "vi": "Đúng rồi!",
+  "en": "Correct!"
+ },
+ "wm_m_no": {
+  "vi": "Chưa khớp, thử lại nhé.",
+  "en": "Not a match, try again."
+ },
+ "wm_m_pick": {
+  "vi": "Đã chọn: %s. Giờ chọn việc làm của bà.",
+  "en": "Picked: %s. Now pick what she did."
+ },
+ "wm_m_progress": {
+  "vi": "Đã ghép %d/%d cặp",
+  "en": "Matched %d of %d pairs"
+ },
+ "wm_m_done": {
+  "vi": "Hoàn thành! Số lần ghép sai: %d",
+  "en": "Done! Wrong tries: %d"
+ },
+ "wm_m_best": {
+  "vi": "Ít lần sai nhất của em: %d",
+  "en": "Your fewest mistakes: %d"
+ },
+ "wm_m_again": {
+  "vi": "Chơi ván mới",
+  "en": "New round"
+ }
+}

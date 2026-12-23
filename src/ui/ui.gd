@@ -32,6 +32,8 @@ const FRAME_SVG := """<svg xmlns="http://www.w3.org/2000/svg" width="96" height=
 </g></svg>"""
 const FRAME_MARGIN := 20
 const HUD_BG := Color("1c1412")  # lacquer black
+## Smallest touch target height, in design pixels.
+const MIN_TOUCH := 56.0
 const ACCESS := preload("res://src/core/access.gd")
 const KEYNAV := preload("res://src/ui/keynav.gd")
 const HINT_LAYER := preload("res://src/ui/hint_layer.gd")
@@ -66,6 +68,7 @@ static func box(bg: Color, border: Color = INK, radius: int = 12, bw: int = 3, p
 
 
 static func make_theme() -> Theme:
+	ACCESS.apply_os_default()  # web: OS prefers-reduced-motion is the first-run default (once per launch)
 	for f: Font in [FONT_BODY, FONT_STRONG, FONT_ITALIC, FONT_TITLE]:
 		f.fallbacks = [FONT_SYMBOL]
 	var t := Theme.new()
@@ -109,6 +112,15 @@ static func make_theme() -> Theme:
 	t.set_stylebox("normal", "OptionButton", box(PAPER_DARK, INK, 10, 2, 10))
 	t.set_stylebox("hover", "OptionButton", box(Color("f0d890"), RED, 10, 2, 10))
 	t.set_stylebox("pressed", "OptionButton", box(PAPER_DARK, INK, 10, 2, 10))
+	# CheckBox / CheckButton / HSlider: the same gold focus ring as the buttons (the engine default is faint on paper).
+	# (Row height: see _on_node_added, which gives every CheckBox a 56 px touch target.)
+	var cb_focus := StyleBoxFlat.new()
+	cb_focus.bg_color = Color(0, 0, 0, 0)
+	cb_focus.set_border_width_all(3)
+	cb_focus.border_color = GOLD
+	cb_focus.set_corner_radius_all(10)
+	for type: String in ["CheckBox", "CheckButton", "HSlider"]:
+		t.set_stylebox("focus", type, cb_focus)
 	# Native hover tooltip (usage hints): paper card, ink text.
 	var tip := box(PAPER, INK, 10, 2, 12)
 	tip.shadow_color = Color(INK, 0.35)
@@ -380,6 +392,14 @@ static func install_hints() -> void:
 static func _on_node_added(n: Node) -> void:
 	if n is Button and not n is OptionButton:
 		attach_hint(n as Button)
+	if n is CheckBox and (n as CheckBox).custom_minimum_size.y < MIN_TOUCH:
+		(n as CheckBox).custom_minimum_size.y = MIN_TOUCH  # touch target: a bare CheckBox row is only ~37 px tall
+	elif n is BaseButton and n.get_parent() is Container:
+		# list rows / chips built with Button.new() and a 40-55 px minimum (UI.button already rounds these up);
+		# only in layout containers: free-placed chips (map pins) keep their own size
+		var c := n as Control
+		if c.custom_minimum_size.y >= 40.0 and c.custom_minimum_size.y < MIN_TOUCH:
+			c.custom_minimum_size.y = MIN_TOUCH
 
 
 ## Lower-case label without leading / trailing decoration ("< ", " >", icons, a trailing colon).

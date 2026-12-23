@@ -30,3 +30,9 @@ Scenario 3 (dates, the gift-in-place-of-king detail), scenario 6 (year and the c
 
 ## Game numbers (not history)
 Face, prestige, +3/+1/0 prestige and 0/-1/-3 face per reply, +2 prestige for the key news source, and the easy mode are game rules only.
+
+## Fact-check pass (history review)
+- CORRECTED: the debrief said the Song returned border districts 'by 1079'. Ho Bach Thao (2018, dskbd.org) and Vietnam Law Magazine: the Ly asked in 1078; Toan thu records Quang Nguyen regained only in 1084; talks ran to about 1088.
+- Giang Van Minh: appointed Dec 1637, reached Beijing 1638, couplet and death story come only from the 1849 Giang genealogy (en.wikipedia Giang Van Minh); kept as 'anecdote', no independent Ming/Le source found.
+- Mac Dinh Chi: 1304 top scholar and 1308 mission to the Yuan are given in popular accounts; couplet is giai thoai (several baophapluat/vnreview retellings); kept labelled anecdote.
+- Stand-in king 1790: story traces to Hoa Bang's popular book (Tien Phong article); Phan Huy Ich with Vu Huy Tan in the mission; kept 'disputed'. Removed the placeholder '(to verify)' sources.

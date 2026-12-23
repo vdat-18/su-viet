@@ -3,19 +3,17 @@ extends Control
 
 const Features := preload("res://src/core/features.gd")
 const Platform := preload("res://src/core/platform.gd")
-const CL := preload("res://src/ui/classroom.gd")
 const Today := preload("res://src/core/today.gd")
 const Suggest := preload("res://src/core/suggest.gd")
 const SRS := preload("res://src/core/srs.gd")
-const SeasonCard := preload("res://src/ui/season_card.gd")
 const WebShare := preload("res://src/core/webshare.gd")
+const Warmup := preload("res://src/core/warmup.gd")
 
 var args: Dictionary = {}
 
 
 func _ready() -> void:
 	Sfx.music("menu")
-	CL.ensure_strings()
 	var bg := UI.tex_rect("title")
 	UI.full(bg)
 	add_child(bg)
@@ -80,7 +78,7 @@ func _ready() -> void:
 		b.autowrap_mode = TextServer.AUTOWRAP_OFF
 		row.add_child(b)
 	if get_viewport_rect().size.y >= 540.0:  # tall screens only: phones in landscape keep the short menu
-		left.add_child(load("res://src/ui/home_strip.gd").build(left))
+		load("res://src/ui/home_strip.gd").build(left)  # build() adds the strip to its parent itself
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	root.add_child(spacer)
@@ -114,6 +112,7 @@ func _ready() -> void:
 				get_tree().quit(), Vector2(330, 56)))
 	right.add_child(UI.button(Loc.t("sp_title"), func(): Fx.goto("surprise", {"back": "menu"}), Vector2(330, 64)))
 	_home_cards(right)
+	Warmup.start(self)  # idle time: pre-load the battle and a few big screens on a loader thread
 
 
 func _fullscreen() -> void:
@@ -131,7 +130,7 @@ func _play() -> void:
 
 ## Today-in-history banner (only when today has an event) and the "today's tip" card with the streak.
 func _home_cards(right: VBoxContainer) -> void:
-	var sc := SeasonCard.make()  # holiday card, only around a festival
+	var sc: Control = load("res://src/ui/season_card.gd").make()  # holiday card, only around a festival
 	if sc:
 		right.add_child(sc)
 	var evs := Today.todays_events()

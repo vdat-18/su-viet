@@ -5,6 +5,11 @@ var args: Dictionary = {}
 var _detail: PanelContainer
 var _detail_box: VBoxContainer
 var _selected := ""
+const ART_PX := 400    # card pictures are small copies (Fx.tex_thumb): a full 1024 px picture is about 2.8 MB
+const ART_BUDGET_MS := 8   # pictures are decoded a few at a time so the first frame is not held up
+var _art_jobs: Array = []  # [TextureRect, art name, order]; order -1 = the detail picture (first)
+var _cards_made := 0
+var _art_live := false     # after the first fill, new pictures (detail panel) are set at once
 
 
 func _ready() -> void:
@@ -55,6 +60,7 @@ func _ready() -> void:
 	sc.add_child(row)
 	var last_era := ""
 	var focus: Control = null
+	var focus_order := 0
 	for ep in Data.episodes:
 		var era := Loc.pick(ep.get("era", ""))
 		if era != last_era:
@@ -74,6 +80,7 @@ func _ready() -> void:
 		row.add_child(card)
 		if not Save.episode_done(ep["id"]) and Data.is_unlocked(ep) and focus == null:
 			focus = card
+			focus_order = _cards_made - 1
 	# ensure the first unfinished card is scrolled into view
 	if focus:
 		await get_tree().process_frame
@@ -94,6 +101,39 @@ func _ready() -> void:
 		first_ep = Data.episodes[0]
 	if not first_ep.is_empty():
 		_select(first_ep)
+	# pictures: the detail picture, then the cards nearest the one in view
+	var from := focus_order if focus != null else 0
+	_art_jobs.sort_custom(func(a: Array, b: Array) -> bool:
+		var da := -1 if int(a[2]) < 0 else absi(int(a[2]) - from)
+		var db := -1 if int(b[2]) < 0 else absi(int(b[2]) - from)
+		return da < db)
+	await _fill_art()
+	_art_live = true
+
+
+## Same look as UI.tex_rect, but the picture arrives from _fill_art (a small copy, a few per frame).
+func _art_rect(art_name: String, order: int = -1) -> TextureRect:
+	var r := TextureRect.new()
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	if _art_live:
+		r.texture = Fx.tex_thumb(art_name, ART_PX)
+	else:
+		_art_jobs.append([r, art_name, order])
+	return r
+
+
+func _fill_art() -> void:
+	var t0 := Time.get_ticks_msec()
+	while not _art_jobs.is_empty():
+		var job: Array = _art_jobs.pop_front()
+		if is_instance_valid(job[0]):
+			(job[0] as TextureRect).texture = Fx.tex_thumb(str(job[1]), ART_PX)
+		if Time.get_ticks_msec() - t0 >= ART_BUDGET_MS and not _art_jobs.is_empty():
+			await get_tree().process_frame
+			if not is_inside_tree():
+				return
+			t0 = Time.get_ticks_msec()
 
 
 func _card(ep: Dictionary) -> Control:
@@ -107,7 +147,8 @@ func _card(ep: Dictionary) -> Control:
 	vb.add_theme_constant_override("separation", 6)
 	pn.add_child(vb)
 	var art_name := str(ep.get("art", {}).get("card", "title"))
-	var img := UI.tex_rect(art_name)
+	var img := _art_rect(art_name, _cards_made)
+	_cards_made += 1
 	img.custom_minimum_size = Vector2(0, 80)
 	if not unlocked:
 		img.modulate = Color(0.35, 0.35, 0.4)
@@ -141,10 +182,18 @@ func _select(ep: Dictionary) -> void:
 	for c in _detail_box.get_children():
 		c.queue_free()
 	var unlocked := Data.is_unlocked(ep)
+	# Picture and text scroll when they are too long (English, big text); the play buttons stay pinned below,
+	# so they can never end up under the bottom edge of the screen.
+	var dsc := ScrollContainer.new()
+	dsc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	dsc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	dsc.custom_minimum_size = Vector2(0, 96)
+	_detail_box.add_child(dsc)
 	var hb := HBoxContainer.new()
+	hb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.add_theme_constant_override("separation", 20)
-	_detail_box.add_child(hb)
-	var pic := UI.tex_rect(str(ep.get("art", {}).get("card", "title")))
+	dsc.add_child(hb)
+	var pic := _art_rect(str(ep.get("art", {}).get("card", "title")))
 	pic.custom_minimum_size = Vector2(200, 112)
 	hb.add_child(pic)
 	var vb := VBoxContainer.new()
@@ -155,9 +204,15 @@ func _select(ep: Dictionary) -> void:
 	vb.add_child(UI.rich(Loc.both(ep.get("blurb", "")), 18))
 	if str(ep.get("status", "draft")) == "draft":
 		vb.add_child(UI.label(Loc.t("draft_notice"), 15, Color(UI.INK, 0.6)))
+	var bar := HBoxContainer.new()
+	bar.add_theme_constant_override("separation", 20)
+	_detail_box.add_child(bar)
+	var indent := Control.new()  # lines the buttons up under the text, to the right of the picture
+	indent.custom_minimum_size = Vector2(200, 0)
+	bar.add_child(indent)
 	var btns := HBoxContainer.new()
 	btns.add_theme_constant_override("separation", 6)
-	vb.add_child(btns)
+	bar.add_child(btns)
 	if unlocked:
 		btns.add_child(UI.primary(UI.button(Loc.t("btn_story_play"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "run"}), Vector2(210, 56))))
 		btns.add_child(UI.button(Loc.t("btn_skip_story"), func(): Fx.goto("run", {"episode": ep["id"]}), Vector2(150, 56)))

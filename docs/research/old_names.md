@@ -22,3 +22,15 @@ The rest rests on standard Vietnamese textbook knowledge and ONE source or memor
 
 ## Labels
 true = well documented; legend = legendary or debated (Xich Quy, Van Lang, Au Lac dates, Phong Chau, Long Bien, Prey Nokor, Faifo origin, Sai Gon origin).
+
+## Fact-check pass (December 2026)
+Checked with WebSearch / WebFetch (Wikipedia en/vi, thanglong.chinhphu.vn "changing names of Hanoi", hoangthanhthanglong.vn, Hue University journal, Vietnamese history pages; no primary texts opened). Two or more result sets agreed for: Giao Chau 203 (Truong Tan + Si Nhiep petition, per Vietnamese history page and en.wikipedia Jiaozhou), Dong Quan 1407-1428 and Dong Kinh renamed 1430 (Hanoi-name pages), Dong Do 1397, Phu Xuan 1687 / 1712 Bac Vong / 1738 return (Hue University article and Wikipedia seat table), Panduranga annexed 1832 (Wikipedia Thuan Thanh / Panduranga), Phien An 1808 -> province 1832 (Tran Hoai Duc via research paper, HCM history page), Viet Nam 1804 (several sources), Hai Phong city 1888.
+Corrections made:
+- Viet Nam (1804): Gia Long asked for "Nam Viet"; the Qing chose "Viet Nam". The old text said Gia Long "set" the name.
+- Dai Nam: 1838 in most Vietnamese books, 1839 in many Wikipedia timelines: both shown.
+- Phu Xuan: added that the lords left in 1712 (Bac Vong) and returned in 1738; en.wikipedia names Nguyen Phuc Tran for the 1687 move, Vietnamese sources name Nguyen Phuc Thai: stated as "per Vietnamese sources".
+- Kauthara 1653: sources agree on the 1653 war (Hung Loc, Po Nraup / Ba Tam) and cession of land north of the Phan Rang river; they disagree on the exact border, so the text says so.
+- Amaravati end date "10th century" removed (unsupported); now "until Champa declined, about the 15th century".
+- Phien An: the rename to Gia Dinh province is 1836 in most sources, 1833 in one: shown.
+- Kien An: 1888 could not be confirmed (one source says the province was split at the 1888 city creation, another says 1898; names changed in 1902/1906 per one site). Text now says "late 19th century, sources say 1888 or 1898"; the 1962 merger year stays unstated (single source).
+Still single-source or from memory: Giao Chi/Cuu Chan/Nhat Nam 111 BC, An Nam 679, Tong Binh dates, Dai La 866, Ke Cho, Hoa Lu 968-1009, Gia Dinh 1698, Dang Trong/Ngoai, Bac/Trung/Nam Ky dates, Cho Lon, Tourane 1888, Cua Han 1835, Vijaya c.1000-1471, 2/9/1945, 2/7/1976.

@@ -1,0 +1,1856 @@
+{
+ "sources": {
+  "un_chrono": {
+   "title": "UN DOALOS: chronological lists of ratifications",
+   "url": "https://www.un.org/depts/los/reference_files/chronological_lists_of_ratifications.htm"
+  },
+  "un_status": {
+   "title": "UN DOALOS: UNCLOS status table",
+   "url": "https://www.un.org/depts/los/reference_files/UNCLOS%20Status%20table_ENG.pdf"
+  },
+  "wipo_vn": {
+   "title": "WIPO Lex: UNCLOS, Viet Nam record",
+   "url": "https://www.wipo.int/wipolex/en/treaties/parties/remarks/VN/291"
+  },
+  "un_pamphlet": {
+   "title": "UN: The UN Convention on the Law of the Sea at 30 (pamphlet)",
+   "url": "https://static.un.org/depts/los/convention_agreements/pamphlet_unclos_at_30.pdf"
+  },
+  "un_overview": {
+   "title": "UN: UNCLOS overview and full text",
+   "url": "https://unoceans.un.org/www.un.org/depts/los/convention_agreements/convention_overview_convention.html"
+  },
+  "noaa": {
+   "title": "NOAA Ocean Service: law of the sea",
+   "url": "https://oceanservice.noaa.gov/facts/lawofsea.html"
+  },
+  "cia_mar": {
+   "title": "CIA World Factbook: maritime claims",
+   "url": "https://www.cia.gov/the-world-factbook/field/maritime-claims"
+  },
+  "wiki_unclos": {
+   "title": "Wikipedia: United Nations Convention on the Law of the Sea",
+   "url": "https://en.wikipedia.org/wiki/UNCLOS"
+  },
+  "hoatieu": {
+   "title": "Hoatieu: Bo bien quoc gia Viet Nam dai bao nhieu",
+   "url": "https://hoatieu.vn/phap-luat/bo-bien-quoc-gia-viet-nam-co-chieu-dai-bao-nhieu-214373"
+  },
+  "vietjack": {
+   "title": "VietJack: ly thuyet Dia li 9 bai 38 (theo sach giao khoa)",
+   "url": "https://vietjack.com/giai-bai-tap-dia-li-9/ly-thuyet-phat-trien-tong-hop-kinh-te-va-bao-ve-tai-nguyen-moi-truong-bien-dao.jsp"
+  },
+  "un_vnm1977": {
+   "title": "UN: Viet Nam, Statement of 12 May 1977",
+   "url": "https://static.un.org/Depts/los/LEGISLATIONANDTREATIES/PDFFILES/VNM_1977_Statement.pdf"
+  },
+  "fao_table": {
+   "title": "FAO: limits of territorial seas and exclusive economic zones (table)",
+   "url": "https://www.fao.org/4/v9982e/v9982e4l.htm"
+  },
+  "tvpl_sea": {
+   "title": "Thu vien Phap luat: Law No. 18/2012/QH13 on the sea (English)",
+   "url": "https://thuvienphapluat.vn/van-ban/EN/Giao-thong-Van-tai/Law-No-18-2012-QH13-on-Vietnamese-sea/143992/tieng-anh.aspx"
+  },
+  "giaoduc_luatbien": {
+   "title": "Giao duc: tu 1/1/2013 Luat Bien Viet Nam co hieu luc",
+   "url": "https://giaoduc.net.vn/tieu-diem/tu-1-1-2013-luat-bien-viet-nam-co-hieu-luc-thi-hanh-post104227.gd"
+  },
+  "wiki_pca": {
+   "title": "Wikipedia: Philippines v. China (South China Sea Arbitration)",
+   "url": "https://en.wikipedia.org/wiki/Philippines_v._China"
+  },
+  "amti": {
+   "title": "CSIS AMTI: arbitration outcomes",
+   "url": "https://amti.csis.org/mapping/philippines-china-arbitration-outcomes-remastered/"
+  },
+  "wk_blog": {
+   "title": "Wolters Kluwer Arbitration Blog: PCA tribunal in Philippines v China",
+   "url": "https://legalblogs.wolterskluwer.com/arbitration-blog/permanent-court-of-arbitration-tribunal-issues-landmark-interpretation-of-unclos-in-philippines-v-china-arbitration/"
+  },
+  "pca_case": {
+   "title": "Permanent Court of Arbitration: case 2013-19, South China Sea Arbitration",
+   "url": "https://pca-cpa.org/en/cases/7/"
+  },
+  "mofa_2016": {
+   "title": "Bo Ngoai giao Viet Nam: phat ngon vien 12/7/2016",
+   "url": "https://www.mofa.gov.vn/en/tt_baochi/pbnfn/ns160712211059"
+  },
+  "vnplus_2016": {
+   "title": "VietnamPlus: Vietnam welcomes tribunal's ruling issuance",
+   "url": "https://en.vietnamplus.vn/vietnam-welcomes-tribunals-ruling-issuance-spokesman-post96042.vnp"
+  },
+  "vnnet_pca": {
+   "title": "VietnamNet: PCA's press release on East Sea arbitration",
+   "url": "https://vietnamnet.vn/en/pcas-press-release-on-east-sea-arbitration-E160344.html"
+  },
+  "wiki_pbtl": {
+   "title": "Wikipedia: Phu bien tap luc",
+   "url": "https://en.wikipedia.org/wiki/Ph%E1%BB%A7_bi%C3%AAn_t%E1%BA%A1p_l%E1%BB%A5c"
+  },
+  "nqn_pdf": {
+   "title": "GS.TS Nguyen Quang Ngoc: Hoang Sa, Truong Sa, nhung trang su duoc viet bang mau",
+   "url": "https://files.vnu.edu.vn/data/upload/2011/08/10856/245%20p30-p36_Hoang%20Sa%20Truong%20Sa%20Nhung%20trang%20su%20duoc%20viet%20bang%20mau%20%20_%20GS_TS%20Nguyen%20Quang%20Ngoc.pdf"
+  },
+  "tt_kenghiep": {
+   "title": "Tuoi Tre: Ke nghiep tien nhan",
+   "url": "https://tuoitre.vn/ke-nghiep-tien-nhan-1185511.htm"
+  },
+  "tt_trieunguyen": {
+   "title": "Tuoi Tre: Trieu Nguyen thuc thi chu quyen",
+   "url": "https://tuoitre.vn/trieu-nguyen-thuc-thi-chu-quyen-1186624.htm"
+  },
+  "tt_bia": {
+   "title": "Tuoi Tre: Nguoi dung bia chu quyen o Hoang Sa",
+   "url": "https://tuoitre.vn/nguoi-dung-bia-chu-quyen-o-hoang-sa-236694.htm"
+  },
+  "vnnet_emp": {
+   "title": "VietNamNet: Vietnamese emperors claimed sovereignty over Hoang Sa, research shows",
+   "url": "https://vietnamnet.vn/en/vietnamese-emperors-claimed-sovereignty-over-hoang-sa-research-shows-E104355.html"
+  },
+  "vov_gialong": {
+   "title": "VOV: Hoang Sa duoi thoi cai quan cua vua Gia Long",
+   "url": "https://vov.vn/van-hoa-giai-tri/hoang-sa-duoi-thoi-cai-quan-cua-vua-gia-long-331884.vov"
+  },
+  "vnplus_atlas": {
+   "title": "VietnamPlus: Co vat qua khu khang dinh chu quyen (Dai Nam nhat thong toan do)",
+   "url": "https://www.vietnamplus.vn/co-vat-qua-khu-khang-dinh-chu-quyen-viet-nam-voi-hoang-sa-truong-sa-post670178.vnp"
+  },
+  "commons_atlas": {
+   "title": "Wikimedia Commons: Dai Nam nhat thong toan do 1834-1838 (file description)",
+   "url": "https://en.wikipedia.org/wiki/File:DaiNamNhatThongToanDo_1834-1838.jpg"
+  },
+  "vjol_dnntc": {
+   "title": "Tap chi Khoa hoc xa hoi Viet Nam 2014: gioi thieu Dai Nam nhat thong chi",
+   "url": "https://vjol.info.vn/khxhvn/article/download/23339/19935/"
+  },
+  "thanglong": {
+   "title": "Tap chi khoa hoc Dai hoc Thang Long: tu lieu dia chi trieu Nguyen ve Hoang Sa",
+   "url": "https://science.thanglong.edu.vn/index.php/volb/article/view/28"
+  },
+  "dantri_cb": {
+   "title": "Dan Tri: Chau ban trieu Nguyen duoc UNESCO cong nhan (2014)",
+   "url": "https://dtinews.dantri.com.vn/print/20140515212326573.htm"
+  },
+  "bcp_cb": {
+   "title": "Bao Chinh phu: UNESCO recognizes Nguyen dynasty's royal documents",
+   "url": "https://en.baochinhphu.vn/print/unesco-recognizes-nguyen-dynastys-royal-documents-as-world-heritage-11120646.htm"
+  },
+  "nsti_cb": {
+   "title": "Tran Trong Duong 2023: chau ban va viec thuc thi chu quyen Hoang Sa thoi Minh Mang",
+   "url": "https://nsti.vista.gov.vn/publication/download/hE/ZhqFTyqCjTyqbG.html"
+  },
+  "wiki_paracel": {
+   "title": "Wikipedia: Paracel Islands",
+   "url": "https://en.wikipedia.org/wiki/Paracel_Islands"
+  },
+  "wiki_battle": {
+   "title": "Wikipedia: Battle of the Paracel Islands",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_the_Paracel_Islands"
+  },
+  "rfa_1974": {
+   "title": "Radio Free Asia: Vietnam denounces China's occupation of islands in 1974",
+   "url": "https://www.rfa.org/english/news/vietnam/condemnation-01222024110513.html"
+  },
+  "vov_gacma": {
+   "title": "VOV: Nho mai tinh than cua 64 liet si Gac Ma",
+   "url": "https://vov.vn/chinh-tri/nho-mai-tinh-than-cua-64-liet-si-gac-ma-post1082394.vov"
+  },
+  "vne_gacma": {
+   "title": "VnExpress: Noi dau Gac Ma",
+   "url": "https://vnexpress.net/noi-dau-gac-ma-4247926.html"
+  },
+  "hatinh_gacma": {
+   "title": "Cong thong tin Ha Tinh: Tran hai chien Gac Ma",
+   "url": "https://hatinh.gov.vn/vi/bai-viet/tran-hai-chien-gac-ma-lich-su-khong-the-nao-quen"
+  },
+  "scmp_prc": {
+   "title": "South China Morning Post (2026): Beijing defends construction in the Paracels",
+   "url": "https://www.scmp.com/news/china/diplomacy/article/3347603/no-dispute-about-it-beijing-defends-construction-paracel-islands-south-china-sea"
+  },
+  "hanoitimes": {
+   "title": "Hanoi Times: Ambassador refutes China's East Sea statement",
+   "url": "https://m.hanoitimes.vn/ambassador-refutes-chinas-east-sea-statement-20732.html"
+  },
+  "wiki_spratly": {
+   "title": "Wikipedia: Spratly Islands dispute",
+   "url": "https://en.wikipedia.org/wiki/Spratly_Islands_dispute"
+  },
+  "cia_spratly": {
+   "title": "CIA World Factbook: Spratly Islands",
+   "url": "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/spratly-islands"
+  },
+  "tp_khaole": {
+   "title": "Tien Phong: Le Khao le the linh Hoang Sa tro thanh di san van hoa",
+   "url": "https://tienphong.vn/le-khao-le-the-linh-hoang-sa-tro-thanh-di-san-van-hoa-post624805.tpo"
+  },
+  "bvh_khaole": {
+   "title": "Bao Van hoa: Le Khao le the linh Hoang Sa tren dao Ly Son",
+   "url": "https://baovanhoa.vn/van-hoa/le-khao-le-the-linh-hoang-sa-tren-dao-ly-son-216673.html"
+  },
+  "vov_khaole": {
+   "title": "VOV: Le Khao le the linh Hoang Sa, ket noi lich su, hien tai va tuong lai",
+   "url": "https://vov.vn/van-hoa/le-khao-le-the-linh-hoang-sa-ket-noi-lich-su-hien-tai-va-tuong-lai-post1091104.vov"
+  },
+  "lh_vt": {
+   "title": "Dai doan ket: Ngon hai dang Vung Tau",
+   "url": "https://daidoanket.vn/ngon-hai-dang-vung-tau-10133152.html"
+  },
+  "lh_vnnet": {
+   "title": "VietNamNet: ten lighthouses stand out in Vietnam",
+   "url": "https://vietnamnet.vn/en/ten-lighthouses-stand-out-in-vietnam-723883.html"
+  },
+  "lh_kega": {
+   "title": "VnExpress: Mat bien Ke Ga",
+   "url": "https://vnexpress.net/mat-bien-ke-ga-2864896.html"
+  },
+  "ibiblio": {
+   "title": "Lighthouses of South Central Vietnam (ibiblio)",
+   "url": "https://ibiblio.org/lighthouse/vnmsc.htm"
+  },
+  "wiki_nm": {
+   "title": "Wikipedia: Nautical mile",
+   "url": "https://en.wikipedia.org/wiki/Nautical_mile"
+  }
+ },
+ "statements": [
+  {
+   "id": "geo_coast",
+   "topic": "geo",
+   "year": 0,
+   "label": "fact",
+   "text": {
+    "vi": "Bờ biển Việt Nam dài khoảng 3.260 km, chạy từ Móng Cái ở phía bắc đến Hà Tiên ở phía nam.",
+    "en": "Viet Nam's coastline is about 3,260 km long, running from Mong Cai in the north to Ha Tien in the south."
+   },
+   "src": [
+    "hoatieu",
+    "vietjack"
+   ],
+   "note": {
+    "vi": "Con số thay đổi theo cách đo; một số nguồn quốc tế ghi số khác.",
+    "en": "The figure depends on how it is measured; some international sources give other numbers."
+   }
+  },
+  {
+   "id": "geo_name",
+   "topic": "geo",
+   "year": 0,
+   "label": "fact",
+   "text": {
+    "vi": "Vùng biển phía đông Việt Nam được gọi là Biển Đông trong tiếng Việt. Văn bản quốc tế thường dùng tên South China Sea (Biển Nam Trung Hoa).",
+    "en": "The sea east of Viet Nam is called Bien Dong (East Sea) in Vietnamese. International documents usually use the name South China Sea."
+   },
+   "src": [
+    "pca_case",
+    "vnnet_pca"
+   ],
+   "note": {
+    "vi": "Mỗi nước có tên gọi riêng; trong bài này dùng Biển Đông.",
+    "en": "Each country uses its own name; this lesson says Bien Dong."
+   }
+  },
+  {
+   "id": "geo_names",
+   "topic": "geo",
+   "year": 0,
+   "label": "fact",
+   "text": {
+    "vi": "Hoàng Sa (tên quốc tế: Paracel Islands) và Trường Sa (Spratly Islands) là hai quần đảo nằm ngoài khơi, trong Biển Đông.",
+    "en": "Hoang Sa (international name: Paracel Islands) and Truong Sa (Spratly Islands) are two archipelagos far offshore, in the Bien Dong (South China Sea)."
+   },
+   "src": [
+    "wiki_paracel",
+    "wiki_spratly"
+   ]
+  },
+  {
+   "id": "law_unclos",
+   "topic": "law",
+   "year": 1982,
+   "label": "legal",
+   "text": {
+    "vi": "Công ước Liên hợp quốc về Luật Biển (UNCLOS) được thông qua năm 1982 (mở ký ngày 10/12/1982) và có hiệu lực từ ngày 16/11/1994.",
+    "en": "The UN Convention on the Law of the Sea (UNCLOS) was adopted in 1982 (opened for signature on 10 December 1982) and entered into force on 16 November 1994."
+   },
+   "src": [
+    "un_chrono",
+    "wipo_vn",
+    "wiki_unclos"
+   ]
+  },
+  {
+   "id": "law_ts",
+   "topic": "law",
+   "year": 0,
+   "label": "legal",
+   "text": {
+    "vi": "Theo UNCLOS, lãnh hải của một quốc gia ven biển rộng tối đa 12 hải lý tính từ đường cơ sở (Điều 3). Quốc gia có chủ quyền ở vùng này.",
+    "en": "Under UNCLOS, a coastal state's territorial sea extends up to 12 nautical miles from its baselines (Article 3). The state has sovereignty there."
+   },
+   "src": [
+    "un_pamphlet",
+    "noaa",
+    "cia_mar"
+   ]
+  },
+  {
+   "id": "law_cz",
+   "topic": "law",
+   "year": 0,
+   "label": "legal",
+   "text": {
+    "vi": "Vùng tiếp giáp lãnh hải có thể rộng tối đa 24 hải lý tính từ đường cơ sở (Điều 33). Ở đó quốc gia ven biển được kiểm soát về hải quan, thuế, y tế và nhập cư.",
+    "en": "The contiguous zone may extend up to 24 nautical miles from the baselines (Article 33). There the coastal state may exercise control over customs, fiscal, sanitary and immigration matters."
+   },
+   "src": [
+    "un_pamphlet",
+    "noaa",
+    "cia_mar"
+   ]
+  },
+  {
+   "id": "law_eez",
+   "topic": "law",
+   "year": 0,
+   "label": "legal",
+   "text": {
+    "vi": "Vùng đặc quyền kinh tế (EEZ) rộng tối đa 200 hải lý tính từ đường cơ sở (Điều 57). Quốc gia ven biển có quyền chủ quyền về khai thác tài nguyên; các nước khác vẫn có tự do hàng hải và hàng không.",
+    "en": "The exclusive economic zone (EEZ) extends up to 200 nautical miles from the baselines (Article 57). The coastal state has sovereign rights over resources; other states keep freedom of navigation and overflight."
+   },
+   "src": [
+    "un_pamphlet",
+    "noaa",
+    "cia_mar"
+   ]
+  },
+  {
+   "id": "law_shelf",
+   "topic": "law",
+   "year": 0,
+   "label": "legal",
+   "text": {
+    "vi": "Thềm lục địa thường kéo dài tới 200 hải lý. Nếu rìa lục địa kéo dài hơn, quốc gia có thể đề nghị mở rộng, tối đa 350 hải lý, qua Ủy ban Ranh giới thềm lục địa của Liên hợp quốc (Điều 76).",
+    "en": "The continental shelf normally extends to 200 nautical miles. Where the continental margin extends farther, a state may seek an extension of up to 350 nautical miles through the UN Commission on the Limits of the Continental Shelf (Article 76)."
+   },
+   "src": [
+    "un_pamphlet",
+    "noaa"
+   ]
+  },
+  {
+   "id": "law_rock",
+   "topic": "law",
+   "year": 0,
+   "label": "legal",
+   "text": {
+    "vi": "Điều 121 UNCLOS: đảo là vùng đất tự nhiên có nước bao quanh, nổi trên mặt nước khi thủy triều lên. Đảo có đủ lãnh hải, EEZ và thềm lục địa. Đá không thích hợp cho con người sinh sống hoặc có đời sống kinh tế riêng thì chỉ có lãnh hải.",
+    "en": "UNCLOS Article 121: an island is a naturally formed area of land surrounded by water, above water at high tide. It has a territorial sea, EEZ and continental shelf. Rocks that cannot sustain human habitation or economic life of their own have a territorial sea only."
+   },
+   "src": [
+    "wiki_pca",
+    "amti"
+   ],
+   "note": {
+    "vi": "Cách áp dụng điều này cho từng thực thể ở Trường Sa là chủ đề được bàn nhiều.",
+    "en": "How the article applies to individual features in the Spratlys is widely debated."
+   }
+  },
+  {
+   "id": "law_ratify",
+   "topic": "law",
+   "year": 1994,
+   "label": "fact",
+   "text": {
+    "vi": "Philippines phê chuẩn UNCLOS ngày 8/5/1984, Việt Nam ngày 25/7/1994 và Trung Quốc ngày 7/6/1996.",
+    "en": "The Philippines ratified UNCLOS on 8 May 1984, Viet Nam on 25 July 1994 and China on 7 June 1996."
+   },
+   "src": [
+    "un_chrono",
+    "un_status",
+    "wipo_vn"
+   ]
+  },
+  {
+   "id": "law_vn1977",
+   "topic": "law",
+   "year": 1977,
+   "label": "position",
+   "text": {
+    "vi": "Ngày 12/5/1977, Chính phủ Việt Nam ra tuyên bố về lãnh hải 12 hải lý, vùng tiếp giáp, vùng đặc quyền kinh tế 200 hải lý và thềm lục địa của Việt Nam.",
+    "en": "On 12 May 1977 the Government of Viet Nam issued a statement on its 12-nautical-mile territorial sea, contiguous zone, 200-nautical-mile EEZ and continental shelf."
+   },
+   "src": [
+    "un_vnm1977",
+    "fao_table"
+   ]
+  },
+  {
+   "id": "law_vn2012",
+   "topic": "law",
+   "year": 2012,
+   "label": "fact",
+   "text": {
+    "vi": "Luật Biển Việt Nam được Quốc hội thông qua ngày 21/6/2012 và có hiệu lực từ ngày 1/1/2013. Luật quy định lãnh hải rộng 12 hải lý.",
+    "en": "The Law of the Sea of Viet Nam was adopted by the National Assembly on 21 June 2012 and took effect on 1 January 2013. It sets a 12-nautical-mile territorial sea."
+   },
+   "src": [
+    "tvpl_sea",
+    "giaoduc_luatbien"
+   ]
+  },
+  {
+   "id": "doc_pbtl",
+   "topic": "doc",
+   "year": 1776,
+   "label": "position",
+   "text": {
+    "vi": "Theo Phủ biên tạp lục (Lê Quý Đôn, 1776), chúa Nguyễn lập đội Hoàng Sa gồm 70 suất, tuyển người xã An Vĩnh; mỗi năm tháng Hai nhận lệnh đi, và sau đó lập thêm đội Bắc Hải.",
+    "en": "According to Phu bien tap luc (Le Quy Don, 1776), the Nguyen lords set up the Hoang Sa flotilla of 70 men recruited from An Vinh village; each year in the second month they received orders to sail, and the Bac Hai flotilla was added later."
+   },
+   "src": [
+    "wiki_pbtl",
+    "nqn_pdf",
+    "tt_kenghiep"
+   ],
+   "note": {
+    "vi": "Theo tài liệu của Việt Nam. Hãy đối chiếu bản dịch có thẩm quyền khi cần trích dẫn.",
+    "en": "From Vietnamese records. Check an authoritative translation before quoting."
+   }
+  },
+  {
+   "id": "doc_1816",
+   "topic": "doc",
+   "year": 1816,
+   "label": "position",
+   "text": {
+    "vi": "Đại Nam thực lục (đệ nhất kỷ, quyển 52) ghi năm 1816 vua Gia Long sai thủy quân và đội Hoàng Sa ra Hoàng Sa để khảo sát, đo đạc đường biển.",
+    "en": "Dai Nam thuc luc (first reign, vol. 52) records that in 1816 Emperor Gia Long ordered the navy and the Hoang Sa flotilla to survey the sea routes at Hoang Sa."
+   },
+   "src": [
+    "tt_trieunguyen",
+    "vnnet_emp",
+    "vov_gialong"
+   ],
+   "note": {
+    "vi": "Một số nguồn còn nhắc chuyến đi năm 1815; các nguồn chưa hoàn toàn thống nhất. Việc cắm cờ năm 1816 do giám mục Taberd ghi lại (nguồn phương Tây).",
+    "en": "Some sources also mention a 1815 voyage; sources do not fully agree. The 1816 flag-raising is reported by Bishop Taberd (a Western source)."
+   }
+  },
+  {
+   "id": "doc_1833",
+   "topic": "doc",
+   "year": 1833,
+   "label": "position",
+   "text": {
+    "vi": "Năm 1833 (Minh Mạng thứ 14), Đại Nam thực lục chính biên ghi vua cho chuẩn bị đưa người ra Hoàng Sa dựng miếu, lập bia và trồng cây để làm dấu cho thuyền bè.",
+    "en": "In 1833 (Minh Mang year 14) Dai Nam thuc luc chinh bien records the emperor ordering preparations to send people to Hoang Sa to build a temple, set a stele and plant trees as markers for ships."
+   },
+   "src": [
+    "tt_trieunguyen",
+    "tt_bia",
+    "vnnet_emp"
+   ]
+  },
+  {
+   "id": "doc_1835",
+   "topic": "doc",
+   "year": 1835,
+   "label": "position",
+   "text": {
+    "vi": "Năm 1835, theo Đại Nam thực lục chính biên, cai đội thủy quân Phạm Văn Nguyên đưa lính và thợ ra Hoàng Sa dựng miếu và bia đá.",
+    "en": "In 1835, according to Dai Nam thuc luc chinh bien, naval captain Pham Van Nguyen took soldiers and workers to Hoang Sa to build a temple and a stone stele."
+   },
+   "src": [
+    "tt_trieunguyen",
+    "vnnet_emp"
+   ],
+   "note": {
+    "vi": "Hai nguồn trên cùng dựa vào Đại Nam thực lục; cần đối chiếu bản gốc.",
+    "en": "Both sources rely on Dai Nam thuc luc; check the original."
+   }
+  },
+  {
+   "id": "doc_1836",
+   "topic": "doc",
+   "year": 1836,
+   "label": "position",
+   "text": {
+    "vi": "Năm 1836, Bộ Công tâu xin hằng năm cử người ra Hoàng Sa khảo sát. Vua Minh Mạng chuẩn y và sai Phạm Hữu Nhật đưa binh thuyền đi, mang theo 10 bài gỗ để cắm làm dấu mốc.",
+    "en": "In 1836 the Ministry of Public Works asked to send people to Hoang Sa every year to survey. Emperor Minh Mang approved and sent Pham Huu Nhat with naval boats, carrying 10 wooden markers to set up."
+   },
+   "src": [
+    "tt_trieunguyen",
+    "tt_bia",
+    "vnnet_emp"
+   ]
+  },
+  {
+   "id": "doc_atlas",
+   "topic": "doc",
+   "year": 1838,
+   "label": "position",
+   "text": {
+    "vi": "Đại Nam nhất thống toàn đồ, bản đồ chính thức của triều Nguyễn hoàn thành khoảng năm 1838, vẽ Hoàng Sa và Vạn Lý Trường Sa như những vùng riêng biệt ngoài khơi miền Trung.",
+    "en": "The Dai Nam nhat thong toan do atlas, the Nguyen court's official map completed around 1838, shows Hoang Sa and Van Ly Truong Sa as separate areas off the central coast."
+   },
+   "src": [
+    "tt_trieunguyen",
+    "vnplus_atlas",
+    "commons_atlas"
+   ],
+   "note": {
+    "vi": "Niên đại ghi 1834-1838 tùy nguồn. Đây là bản đồ cổ, không dùng để vẽ biên giới hiện nay.",
+    "en": "Dated 1834-1838 depending on the source. It is an old map and not a guide to present borders."
+   }
+  },
+  {
+   "id": "doc_dnntc",
+   "topic": "doc",
+   "year": 0,
+   "label": "position",
+   "text": {
+    "vi": "Đại Nam nhất thống chí, bộ địa chí do Quốc sử quán triều Nguyễn biên soạn, có những đoạn chép về Hoàng Sa trong phần tỉnh Quảng Ngãi.",
+    "en": "Dai Nam nhat thong chi, a geography compiled by the Nguyen dynasty's National History Office, has passages about Hoang Sa in its section on Quang Ngai province."
+   },
+   "src": [
+    "vjol_dnntc",
+    "thanglong"
+   ],
+   "note": {
+    "vi": "Bộ sách được soạn qua nhiều giai đoạn, nhiều bản; chưa kiểm tra từng đoạn trong bản gốc.",
+    "en": "The work was compiled in several stages and versions; individual passages were not checked in the original."
+   }
+  },
+  {
+   "id": "doc_chauban",
+   "topic": "doc",
+   "year": 2014,
+   "label": "fact",
+   "text": {
+    "vi": "Châu bản triều Nguyễn là các văn bản hành chính có bút tích phê duyệt của nhà vua (hơn 86.000 văn bản của 11 đời vua). Năm 2014, UNESCO ghi vào Chương trình Ký ức thế giới khu vực châu Á - Thái Bình Dương.",
+    "en": "The Nguyen dynasty chau ban are administrative documents bearing the emperor's written approval (over 86,000 documents from 11 reigns). In 2014 UNESCO listed them in the Memory of the World Programme for Asia and the Pacific."
+   },
+   "src": [
+    "dantri_cb",
+    "bcp_cb",
+    "nsti_cb"
+   ]
+  },
+  {
+   "id": "mod_1974",
+   "topic": "modern",
+   "year": 1974,
+   "label": "disputed",
+   "text": {
+    "vi": "Tháng 1/1974 xảy ra trận hải chiến giữa hải quân Việt Nam Cộng hòa và Trung Quốc ở Hoàng Sa. Sau đó Trung Quốc kiểm soát toàn bộ quần đảo; Việt Nam không công nhận việc này.",
+    "en": "In January 1974 a naval battle took place at the Paracels between the navy of South Viet Nam and China. China has controlled the whole archipelago since then; Viet Nam does not accept this."
+   },
+   "src": [
+    "wiki_battle",
+    "rfa_1974",
+    "wiki_paracel"
+   ],
+   "note": {
+    "vi": "Các bên kể về trận đánh khác nhau; bài này không đưa số liệu thương vong.",
+    "en": "The sides tell the battle differently; this lesson gives no casualty figures."
+   }
+  },
+  {
+   "id": "mod_1988",
+   "topic": "modern",
+   "year": 1988,
+   "label": "position",
+   "text": {
+    "vi": "Ngày 14/3/1988 xảy ra vụ đụng độ trên biển ở khu vực đá Gạc Ma (Trường Sa). Theo tài liệu của Việt Nam, 64 cán bộ, chiến sĩ hải quân Việt Nam đã hy sinh.",
+    "en": "On 14 March 1988 a clash took place at sea near Gac Ma reef (Truong Sa). According to Vietnamese sources, 64 Vietnamese navy officers and soldiers died."
+   },
+   "src": [
+    "vov_gacma",
+    "vne_gacma",
+    "hatinh_gacma"
+   ],
+   "note": {
+    "vi": "Theo nguồn Việt Nam. Các bên có cách trình bày khác nhau về sự kiện.",
+    "en": "From Vietnamese sources. The sides describe the event differently."
+   }
+  },
+  {
+   "id": "mod_hist",
+   "topic": "modern",
+   "year": 2016,
+   "label": "legal",
+   "text": {
+    "vi": "Ngày 12/7/2016, tòa trọng tài lập theo Phụ lục VII của UNCLOS (đặt tại Tòa Trọng tài Thường trực, La Hay) ra phán quyết trong vụ Philippines kiện Trung Quốc. Việt Nam không phải một bên của vụ kiện.",
+    "en": "On 12 July 2016 an arbitral tribunal formed under Annex VII of UNCLOS (administered by the Permanent Court of Arbitration in The Hague) issued its award in the case brought by the Philippines against China. Viet Nam was not a party to the case."
+   },
+   "src": [
+    "wiki_pca",
+    "wk_blog",
+    "mofa_2016"
+   ]
+  },
+  {
+   "id": "mod_award1",
+   "topic": "modern",
+   "year": 2016,
+   "label": "legal",
+   "text": {
+    "vi": "Phán quyết 2016 cho rằng các quyền lịch sử vượt quá phạm vi UNCLOS cho phép không có hiệu lực pháp lý trong vùng gọi là đường chín đoạn.",
+    "en": "The 2016 award found that historic rights going beyond what UNCLOS allows have no lawful effect within the area of the so-called nine-dash line."
+   },
+   "src": [
+    "wiki_pca",
+    "wk_blog",
+    "amti"
+   ]
+  },
+  {
+   "id": "mod_award2",
+   "topic": "modern",
+   "year": 2016,
+   "label": "legal",
+   "text": {
+    "vi": "Phán quyết 2016 xác định các thực thể nhô cao khi thủy triều lên ở Trường Sa, kể cả đảo Ba Bình (Itu Aba), về pháp lý đều là đá chứ không phải đảo, nên không có EEZ hay thềm lục địa riêng.",
+    "en": "The 2016 award found that the high-tide features of the Spratlys, including Itu Aba (Ba Binh), are legally rocks and not islands, so they have no EEZ or continental shelf of their own."
+   },
+   "src": [
+    "wiki_pca",
+    "wk_blog",
+    "amti"
+   ],
+   "note": {
+    "vi": "Đài Loan, nơi quản lý Ba Bình, không chấp nhận phán quyết.",
+    "en": "Taiwan, which administers Itu Aba, rejects the award."
+   }
+  },
+  {
+   "id": "mod_award3",
+   "topic": "modern",
+   "year": 2016,
+   "label": "legal",
+   "text": {
+    "vi": "Trong phán quyết năm 2016, tòa tuyên bố không phán quyết về chủ quyền đối với đảo, đá và không phân định ranh giới biển. Vì vậy phán quyết không quyết định ai có chủ quyền ở Hoàng Sa hay Trường Sa.",
+    "en": "In its 2016 award the tribunal stated that it would not rule on sovereignty over islands and rocks and would not delimit any maritime boundary. So the award does not decide who holds sovereignty over Hoang Sa or Truong Sa."
+   },
+   "src": [
+    "wiki_pca",
+    "wk_blog"
+   ],
+   "note": {
+    "vi": "Phán quyết chỉ có hiệu lực giữa Philippines và Trung Quốc.",
+    "en": "The award is binding only between the Philippines and China."
+   }
+  },
+  {
+   "id": "mod_react",
+   "topic": "modern",
+   "year": 2016,
+   "label": "position",
+   "text": {
+    "vi": "Năm 2016, Việt Nam hoan nghênh việc tòa ra phán quyết, nhắc lại lập trường nhất quán và khẳng định chủ quyền đối với Hoàng Sa và Trường Sa. Trung Quốc không tham gia vụ kiện và không chấp nhận phán quyết.",
+    "en": "In 2016 Viet Nam welcomed the issuing of the award, restated its consistent position and affirmed its sovereignty over Hoang Sa and Truong Sa. China did not take part in the case and does not accept the award."
+   },
+   "src": [
+    "mofa_2016",
+    "vnplus_2016",
+    "wiki_pca"
+   ]
+  },
+  {
+   "id": "mod_claims",
+   "topic": "modern",
+   "year": 0,
+   "label": "disputed",
+   "text": {
+    "vi": "Hoàng Sa do Việt Nam, Trung Quốc và Đài Loan cùng nêu yêu sách. Ở Trường Sa, Việt Nam, Trung Quốc, Đài Loan, Philippines, Malaysia và Brunei đều có yêu sách với phạm vi khác nhau.",
+    "en": "Hoang Sa is claimed by Viet Nam, China and Taiwan. In Truong Sa, Viet Nam, China, Taiwan, the Philippines, Malaysia and Brunei all have claims of different scope."
+   },
+   "src": [
+    "wiki_paracel",
+    "wiki_spratly",
+    "cia_spratly"
+   ]
+  },
+  {
+   "id": "mod_prc",
+   "topic": "modern",
+   "year": 0,
+   "label": "position",
+   "text": {
+    "vi": "Trung Quốc nêu quan điểm khác: gọi Hoàng Sa là Tây Sa, cho rằng đó là lãnh thổ của Trung Quốc từ xa xưa và không có tranh chấp. Việt Nam bác bỏ quan điểm này.",
+    "en": "China holds a different view: it calls the Paracels the Xisha Islands, says they have long been Chinese territory and that there is no dispute. Viet Nam rejects this view."
+   },
+   "src": [
+    "wiki_paracel",
+    "scmp_prc",
+    "hanoitimes"
+   ],
+   "note": {
+    "vi": "Hai bên dẫn các tài liệu lịch sử khác nhau. Bài học chỉ trình bày, không phán xét.",
+    "en": "Each side cites different historical records. This lesson only presents them and does not judge."
+   }
+  },
+  {
+   "id": "mod_vn",
+   "topic": "modern",
+   "year": 0,
+   "label": "position",
+   "text": {
+    "vi": "Việt Nam cho rằng mình có đầy đủ cơ sở pháp lý và bằng chứng lịch sử về chủ quyền đối với Hoàng Sa và Trường Sa, và ủng hộ giải quyết tranh chấp bằng biện pháp hòa bình theo luật pháp quốc tế, trong đó có UNCLOS.",
+    "en": "Viet Nam says it has a full legal basis and historical evidence for its sovereignty over Hoang Sa and Truong Sa, and supports settling disputes by peaceful means under international law, including UNCLOS."
+   },
+   "src": [
+    "mofa_2016",
+    "hanoitimes",
+    "vnplus_2016"
+   ]
+  },
+  {
+   "id": "her_khaole",
+   "topic": "heritage",
+   "year": 2013,
+   "label": "fact",
+   "text": {
+    "vi": "Lễ Khao lề thế lính Hoàng Sa ở đảo Lý Sơn (Quảng Ngãi) là lễ tri ân những người đi Hoàng Sa xưa. Lễ được công nhận là di sản văn hóa phi vật thể quốc gia năm 2013 và tổ chức hằng năm.",
+    "en": "The Khao le the linh Hoang Sa ceremony on Ly Son island (Quang Ngai) honours the men who sailed to Hoang Sa in the past. It was recognised as national intangible cultural heritage in 2013 and is held every year."
+   },
+   "src": [
+    "tp_khaole",
+    "bvh_khaole",
+    "vov_khaole"
+   ],
+   "note": {
+    "vi": "Ngày tổ chức khác nhau giữa các nơi trên đảo, thường vào mùa xuân âm lịch.",
+    "en": "The date differs between places on the island, usually in the lunar spring."
+   }
+  },
+  {
+   "id": "her_vungtau",
+   "topic": "heritage",
+   "year": 1862,
+   "label": "fact",
+   "text": {
+    "vi": "Việc xây hải đăng Vũng Tàu bắt đầu năm 1862, thời Pháp thuộc. Ngọn hải đăng đứng trên mỏm phía nam của núi Nhỏ.",
+    "en": "Construction of the Vung Tau lighthouse began in 1862, in the French colonial period. It stands on the southern tip of Nui Nho (Small Mountain)."
+   },
+   "src": [
+    "lh_vt",
+    "lh_vnnet"
+   ],
+   "note": {
+    "vi": "Danh hiệu 'cổ nhất Việt Nam' còn được nhắc khác nhau giữa các nguồn nên không dùng ở đây.",
+    "en": "The title 'oldest in Viet Nam' is given differently by different sources, so it is not used here."
+   }
+  },
+  {
+   "id": "her_kega",
+   "topic": "heritage",
+   "year": 1897,
+   "label": "fact",
+   "text": {
+    "vi": "Hải đăng Kê Gà (Hàm Thuận Nam) do người Pháp xây dựng từ năm 1897, hoàn thành năm 1899, và vẫn là một điểm tham quan ven biển.",
+    "en": "The Ke Ga lighthouse (Ham Thuan Nam) was built by the French from 1897 and finished in 1899. It is still a coastal landmark."
+   },
+   "src": [
+    "lh_kega",
+    "ibiblio"
+   ]
+  }
+ ],
+ "docs": [
+  {
+   "id": "pbtl",
+   "stmt": "doc_pbtl",
+   "name": {
+    "vi": "Phủ biên tạp lục",
+    "en": "Phu bien tap luc"
+   },
+   "kind": {
+    "vi": "sách địa chí - lịch sử",
+    "en": "history-geography book"
+   },
+   "what": {
+    "vi": "Lê Quý Đôn viết khi làm việc ở vùng Thuận Hóa - Quảng Nam, ghi chép về đất đai, quan chế và hoạt động của chúa Nguyễn.",
+    "en": "Le Quy Don wrote it while working in the Thuan Hoa - Quang Nam region, recording land, offices and activities of the Nguyen lords."
+   }
+  },
+  {
+   "id": "dntl1816",
+   "stmt": "doc_1816",
+   "name": {
+    "vi": "Đại Nam thực lục - lệnh năm 1816",
+    "en": "Dai Nam thuc luc - the 1816 order"
+   },
+   "kind": {
+    "vi": "bộ sử của triều Nguyễn",
+    "en": "Nguyen court chronicle"
+   },
+   "what": {
+    "vi": "Là bộ biên niên sử chính thức do Quốc sử quán triều Nguyễn biên soạn, ghi việc làm hằng năm của các vua.",
+    "en": "The official chronicle compiled by the Nguyen National History Office, recording each reign's yearly events."
+   }
+  },
+  {
+   "id": "dntl1833",
+   "stmt": "doc_1833",
+   "name": {
+    "vi": "Đại Nam thực lục - các năm 1833 và 1835",
+    "en": "Dai Nam thuc luc - 1833 and 1835"
+   },
+   "kind": {
+    "vi": "bộ sử của triều Nguyễn",
+    "en": "Nguyen court chronicle"
+   },
+   "what": {
+    "vi": "Phần chính biên chép các việc dưới thời Minh Mạng, trong đó có kế hoạch và việc dựng miếu, bia ở Hoàng Sa.",
+    "en": "The main section (chinh bien) covers Minh Mang's reign, including plans and work on the temple and stele at Hoang Sa."
+   }
+  },
+  {
+   "id": "dntl1836",
+   "stmt": "doc_1836",
+   "name": {
+    "vi": "Tấu của Bộ Công năm 1836",
+    "en": "The Ministry of Public Works memorial, 1836"
+   },
+   "kind": {
+    "vi": "tấu và chuẩn y",
+    "en": "memorial and approval"
+   },
+   "what": {
+    "vi": "Nội dung được các nhà nghiên cứu Việt Nam dẫn lại từ Đại Nam thực lục chính biên.",
+    "en": "Its content is quoted by Vietnamese researchers from Dai Nam thuc luc chinh bien."
+   }
+  },
+  {
+   "id": "atlas",
+   "stmt": "doc_atlas",
+   "name": {
+    "vi": "Đại Nam nhất thống toàn đồ",
+    "en": "Dai Nam nhat thong toan do"
+   },
+   "kind": {
+    "vi": "bản đồ",
+    "en": "map atlas"
+   },
+   "what": {
+    "vi": "Bản đồ toàn quốc của triều Nguyễn, dựa trên các chuyến khảo sát những năm 1830.",
+    "en": "The Nguyen court's national map, based on surveys made in the 1830s."
+   }
+  },
+  {
+   "id": "dnntc",
+   "stmt": "doc_dnntc",
+   "name": {
+    "vi": "Đại Nam nhất thống chí",
+    "en": "Dai Nam nhat thong chi"
+   },
+   "kind": {
+    "vi": "sách địa chí",
+    "en": "geography book"
+   },
+   "what": {
+    "vi": "Mô tả núi sông, thành trì, phong tục từng tỉnh trong nước, do Quốc sử quán triều Nguyễn soạn.",
+    "en": "Describes mountains, rivers, citadels and customs of each province; compiled by the Nguyen National History Office."
+   }
+  },
+  {
+   "id": "chauban",
+   "stmt": "doc_chauban",
+   "name": {
+    "vi": "Châu bản triều Nguyễn",
+    "en": "Nguyen dynasty chau ban"
+   },
+   "kind": {
+    "vi": "văn bản hành chính",
+    "en": "administrative documents"
+   },
+   "what": {
+    "vi": "Châu bản là bản gốc có chữ phê, chữ điểm của vua, nên được coi là nguồn có độ tin cậy cao. Các nhà nghiên cứu dùng nó để tìm việc quản lý Hoàng Sa thời Minh Mạng.",
+    "en": "Chau ban are originals carrying the emperor's written notes, so they are treated as highly reliable. Researchers use them to trace the administration of Hoang Sa under Minh Mang."
+   }
+  }
+ ],
+ "terms": [
+  {
+   "id": "eez",
+   "term": {
+    "vi": "Vùng đặc quyền kinh tế (EEZ)",
+    "en": "Exclusive economic zone (EEZ)"
+   },
+   "def": {
+    "vi": "Vùng biển rộng tối đa 200 hải lý tính từ đường cơ sở. Quốc gia ven biển có quyền chủ quyền về tài nguyên; tàu thuyền các nước vẫn được đi lại tự do.",
+    "en": "A sea zone up to 200 nautical miles from the baselines. The coastal state has sovereign rights over resources; ships of other states still sail freely."
+   },
+   "src": [
+    "un_pamphlet",
+    "noaa"
+   ]
+  },
+  {
+   "id": "ts",
+   "term": {
+    "vi": "Lãnh hải",
+    "en": "Territorial sea"
+   },
+   "def": {
+    "vi": "Vùng biển rộng tối đa 12 hải lý tính từ đường cơ sở, nơi quốc gia ven biển có chủ quyền (tàu nước ngoài được qua lại vô hại).",
+    "en": "Sea up to 12 nautical miles from the baselines where the coastal state has sovereignty (foreign ships have innocent passage)."
+   },
+   "src": [
+    "un_pamphlet",
+    "noaa"
+   ]
+  },
+  {
+   "id": "cz",
+   "term": {
+    "vi": "Vùng tiếp giáp lãnh hải",
+    "en": "Contiguous zone"
+   },
+   "def": {
+    "vi": "Vùng nối liền lãnh hải, rộng tối đa 24 hải lý tính từ đường cơ sở, để kiểm soát hải quan, thuế, y tế, nhập cư.",
+    "en": "The zone next to the territorial sea, up to 24 nautical miles from the baselines, for customs, fiscal, sanitary and immigration control."
+   },
+   "src": [
+    "un_pamphlet",
+    "cia_mar"
+   ]
+  },
+  {
+   "id": "shelf",
+   "term": {
+    "vi": "Thềm lục địa",
+    "en": "Continental shelf"
+   },
+   "def": {
+    "vi": "Phần đáy biển là phần kéo dài tự nhiên của lục địa. Thường tới 200 hải lý, có thể mở rộng tới tối đa 350 hải lý theo thủ tục của Liên hợp quốc.",
+    "en": "The seabed that is the natural prolongation of the land. Usually to 200 nautical miles, extendable up to 350 nautical miles through a UN procedure."
+   },
+   "src": [
+    "un_pamphlet",
+    "noaa"
+   ]
+  },
+  {
+   "id": "baseline",
+   "term": {
+    "vi": "Đường cơ sở",
+    "en": "Baseline"
+   },
+   "def": {
+    "vi": "Đường dùng để đo chiều rộng các vùng biển. Thông thường là đường mực nước thủy triều thấp nhất dọc bờ.",
+    "en": "The line from which the breadth of sea zones is measured. Normally the low-water line along the coast."
+   },
+   "src": [
+    "un_pamphlet",
+    "wiki_unclos"
+   ]
+  },
+  {
+   "id": "nm",
+   "term": {
+    "vi": "Hải lý",
+    "en": "Nautical mile"
+   },
+   "def": {
+    "vi": "Đơn vị đo khoảng cách trên biển. 1 hải lý bằng 1.852 mét.",
+    "en": "A unit of distance at sea. One nautical mile is 1,852 metres."
+   },
+   "src": [
+    "wiki_nm",
+    "un_pamphlet"
+   ]
+  },
+  {
+   "id": "unclos",
+   "term": {
+    "vi": "UNCLOS 1982",
+    "en": "UNCLOS 1982"
+   },
+   "def": {
+    "vi": "Công ước Liên hợp quốc về Luật Biển, đặt ra các vùng biển và quyền của các nước. Việt Nam, Philippines và Trung Quốc đều là thành viên.",
+    "en": "The UN Convention on the Law of the Sea, which sets sea zones and states' rights. Viet Nam, the Philippines and China are all parties."
+   },
+   "src": [
+    "un_chrono",
+    "wiki_unclos"
+   ]
+  },
+  {
+   "id": "dao",
+   "term": {
+    "vi": "Đảo",
+    "en": "Island"
+   },
+   "def": {
+    "vi": "Vùng đất tự nhiên có nước bao quanh, vẫn nổi lên khi thủy triều lên cao. Theo Điều 121 UNCLOS, đảo có lãnh hải, vùng tiếp giáp, EEZ và thềm lục địa như các lãnh thổ đất liền khác. Riêng \"đá\" thì có hạn chế (xem thẻ Đá).",
+    "en": "A naturally formed area of land surrounded by water, above water at high tide. Under UNCLOS Article 121, an island has a territorial sea, contiguous zone, EEZ and continental shelf like other land territory. Only a \"rock\" is limited (see the Rock card)."
+   },
+   "src": [
+    "un_overview",
+    "wiki_pca",
+    "amti"
+   ]
+  },
+  {
+   "id": "da",
+   "term": {
+    "vi": "Đá",
+    "en": "Rock"
+   },
+   "def": {
+    "vi": "Thực thể tự nhiên nổi lên khi thủy triều lên cao nhưng không thích hợp cho con người ở hoặc không có đời sống kinh tế riêng. Theo Điều 121(3), đá có lãnh hải nhưng không có EEZ và thềm lục địa.",
+    "en": "A natural feature above water at high tide that cannot sustain human habitation or economic life of its own. Under Article 121(3) a rock has a territorial sea but no EEZ or continental shelf."
+   },
+   "src": [
+    "un_overview",
+    "wiki_pca",
+    "amti"
+   ]
+  },
+  {
+   "id": "bai",
+   "term": {
+    "vi": "Bãi (bãi cạn, bãi ngầm)",
+    "en": "Shoal, bank or reef (low-tide feature)"
+   },
+   "def": {
+    "vi": "Thực thể chỉ nổi khi thủy triều xuống thấp, chìm khi thủy triều lên. Tên gọi trong tiếng Việt không phải lúc nào cũng khớp đúng với thuật ngữ pháp lý.",
+    "en": "A feature above water only at low tide and submerged at high tide. Vietnamese names do not always match the legal terms exactly."
+   },
+   "src": [
+    "amti",
+    "wiki_pca"
+   ]
+  },
+  {
+   "id": "quandao",
+   "term": {
+    "vi": "Quần đảo",
+    "en": "Archipelago"
+   },
+   "def": {
+    "vi": "Nhóm đảo, đá và bãi ở gần nhau, như Hoàng Sa hay Trường Sa. Theo UNCLOS, quy chế của từng thực thể được xét riêng.",
+    "en": "A group of islands, rocks and shoals close together, like Hoang Sa or Truong Sa. Under UNCLOS each feature's status is assessed on its own."
+   },
+   "src": [
+    "wiki_pca",
+    "wk_blog"
+   ]
+  },
+  {
+   "id": "chauban",
+   "term": {
+    "vi": "Châu bản",
+    "en": "Chau ban"
+   },
+   "def": {
+    "vi": "Văn bản hành chính triều Nguyễn có chữ phê của vua. Được UNESCO ghi vào Chương trình Ký ức thế giới khu vực châu Á - Thái Bình Dương năm 2014.",
+    "en": "Nguyen administrative documents with the emperor's written notes. Listed by UNESCO in the Asia-Pacific Memory of the World Programme in 2014."
+   },
+   "src": [
+    "dantri_cb",
+    "bcp_cb"
+   ]
+  },
+  {
+   "id": "doi",
+   "term": {
+    "vi": "Đội Hoàng Sa",
+    "en": "Hoang Sa flotilla"
+   },
+   "def": {
+    "vi": "Đội dân binh do chúa Nguyễn lập, được ghi trong Phủ biên tạp lục, tuyển người xã An Vĩnh, mỗi năm ra khơi vào tháng Hai.",
+    "en": "A flotilla set up by the Nguyen lords, recorded in Phu bien tap luc, recruiting men from An Vinh village and sailing each year in the second month."
+   },
+   "src": [
+    "wiki_pbtl",
+    "tt_kenghiep"
+   ]
+  },
+  {
+   "id": "biendong",
+   "term": {
+    "vi": "Biển Đông",
+    "en": "Bien Dong (East Sea)"
+   },
+   "def": {
+    "vi": "Tên gọi tiếng Việt của vùng biển phía đông Việt Nam. Văn bản quốc tế thường dùng South China Sea.",
+    "en": "The Vietnamese name for the sea east of Viet Nam. International documents usually say South China Sea."
+   },
+   "src": [
+    "pca_case",
+    "vnnet_pca"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q_coast",
+   "stmt": "geo_coast",
+   "q": {
+    "vi": "Bờ biển Việt Nam dài khoảng bao nhiêu?",
+    "en": "About how long is Viet Nam's coastline?"
+   },
+   "opts": [
+    {
+     "vi": "khoảng 1.260 km",
+     "en": "about 1,260 km"
+    },
+    {
+     "vi": "khoảng 2.260 km",
+     "en": "about 2,260 km"
+    },
+    {
+     "vi": "khoảng 3.260 km",
+     "en": "about 3,260 km"
+    },
+    {
+     "vi": "khoảng 5.260 km",
+     "en": "about 5,260 km"
+    }
+   ],
+   "ans": 2
+  },
+  {
+   "id": "q_ts",
+   "stmt": "law_ts",
+   "q": {
+    "vi": "Lãnh hải rộng tối đa bao nhiêu hải lý theo UNCLOS?",
+    "en": "What is the maximum width of the territorial sea under UNCLOS?"
+   },
+   "opts": [
+    {
+     "vi": "12 hải lý",
+     "en": "12 nautical miles"
+    },
+    {
+     "vi": "24 hải lý",
+     "en": "24 nautical miles"
+    },
+    {
+     "vi": "200 hải lý",
+     "en": "200 nautical miles"
+    },
+    {
+     "vi": "350 hải lý",
+     "en": "350 nautical miles"
+    }
+   ],
+   "ans": 0
+  },
+  {
+   "id": "q_cz",
+   "stmt": "law_cz",
+   "q": {
+    "vi": "Vùng tiếp giáp lãnh hải rộng tối đa bao nhiêu hải lý?",
+    "en": "What is the maximum width of the contiguous zone?"
+   },
+   "opts": [
+    {
+     "vi": "12 hải lý",
+     "en": "12 nautical miles"
+    },
+    {
+     "vi": "24 hải lý",
+     "en": "24 nautical miles"
+    },
+    {
+     "vi": "100 hải lý",
+     "en": "100 nautical miles"
+    },
+    {
+     "vi": "200 hải lý",
+     "en": "200 nautical miles"
+    }
+   ],
+   "ans": 1
+  },
+  {
+   "id": "q_eez",
+   "stmt": "law_eez",
+   "q": {
+    "vi": "Vùng đặc quyền kinh tế (EEZ) rộng tối đa bao nhiêu hải lý?",
+    "en": "What is the maximum width of the exclusive economic zone (EEZ)?"
+   },
+   "opts": [
+    {
+     "vi": "12 hải lý",
+     "en": "12 nautical miles"
+    },
+    {
+     "vi": "24 hải lý",
+     "en": "24 nautical miles"
+    },
+    {
+     "vi": "200 hải lý",
+     "en": "200 nautical miles"
+    },
+    {
+     "vi": "350 hải lý",
+     "en": "350 nautical miles"
+    }
+   ],
+   "ans": 2
+  },
+  {
+   "id": "q_eez2",
+   "stmt": "law_eez",
+   "q": {
+    "vi": "Trong EEZ của một nước, tàu thuyền các nước khác thế nào?",
+    "en": "In a country's EEZ, what about ships of other countries?"
+   },
+   "opts": [
+    {
+     "vi": "Vẫn có tự do hàng hải",
+     "en": "They keep freedom of navigation"
+    },
+    {
+     "vi": "Bị cấm hoàn toàn",
+     "en": "They are completely banned"
+    },
+    {
+     "vi": "Phải dừng lại kiểm tra",
+     "en": "They must always stop for inspection"
+    },
+    {
+     "vi": "Chỉ được đi ban đêm",
+     "en": "They may only sail at night"
+    }
+   ],
+   "ans": 0
+  },
+  {
+   "id": "q_shelf",
+   "stmt": "law_shelf",
+   "q": {
+    "vi": "Thềm lục địa có thể được mở rộng tối đa tới bao nhiêu hải lý?",
+    "en": "Up to how many nautical miles can a continental shelf be extended?"
+   },
+   "opts": [
+    {
+     "vi": "200 hải lý",
+     "en": "200 nautical miles"
+    },
+    {
+     "vi": "250 hải lý",
+     "en": "250 nautical miles"
+    },
+    {
+     "vi": "350 hải lý",
+     "en": "350 nautical miles"
+    },
+    {
+     "vi": "500 hải lý",
+     "en": "500 nautical miles"
+    }
+   ],
+   "ans": 2
+  },
+  {
+   "id": "q_unclos",
+   "stmt": "law_unclos",
+   "q": {
+    "vi": "UNCLOS có hiệu lực từ năm nào?",
+    "en": "In which year did UNCLOS enter into force?"
+   },
+   "opts": [
+    {
+     "vi": "1982",
+     "en": "1982"
+    },
+    {
+     "vi": "1994",
+     "en": "1994"
+    },
+    {
+     "vi": "2002",
+     "en": "2002"
+    },
+    {
+     "vi": "2012",
+     "en": "2012"
+    }
+   ],
+   "ans": 1
+  },
+  {
+   "id": "q_rock",
+   "stmt": "law_rock",
+   "q": {
+    "vi": "Theo Điều 121 UNCLOS, thực thể không thích hợp cho người ở và không có đời sống kinh tế riêng sẽ có gì?",
+    "en": "Under UNCLOS Article 121, what does a feature that cannot sustain people or economic life have?"
+   },
+   "opts": [
+    {
+     "vi": "Chỉ có lãnh hải",
+     "en": "A territorial sea only"
+    },
+    {
+     "vi": "Đủ lãnh hải, EEZ và thềm lục địa",
+     "en": "A territorial sea, EEZ and shelf"
+    },
+    {
+     "vi": "Không có vùng biển nào",
+     "en": "No sea zone at all"
+    },
+    {
+     "vi": "Chỉ có EEZ",
+     "en": "An EEZ only"
+    }
+   ],
+   "ans": 0
+  },
+  {
+   "id": "q_ratify",
+   "stmt": "law_ratify",
+   "q": {
+    "vi": "Việt Nam phê chuẩn UNCLOS vào năm nào?",
+    "en": "In which year did Viet Nam ratify UNCLOS?"
+   },
+   "opts": [
+    {
+     "vi": "1977",
+     "en": "1977"
+    },
+    {
+     "vi": "1984",
+     "en": "1984"
+    },
+    {
+     "vi": "1994",
+     "en": "1994"
+    },
+    {
+     "vi": "2012",
+     "en": "2012"
+    }
+   ],
+   "ans": 2
+  },
+  {
+   "id": "q_1977",
+   "stmt": "law_vn1977",
+   "q": {
+    "vi": "Năm nào Chính phủ Việt Nam ra tuyên bố về lãnh hải, EEZ và thềm lục địa (12/5)?",
+    "en": "In which year did the Government issue the statement on the territorial sea, EEZ and shelf (12 May)?"
+   },
+   "opts": [
+    {
+     "vi": "1954",
+     "en": "1954"
+    },
+    {
+     "vi": "1977",
+     "en": "1977"
+    },
+    {
+     "vi": "1982",
+     "en": "1982"
+    },
+    {
+     "vi": "1991",
+     "en": "1991"
+    }
+   ],
+   "ans": 1
+  },
+  {
+   "id": "q_law2012",
+   "stmt": "law_vn2012",
+   "q": {
+    "vi": "Luật Biển Việt Nam có hiệu lực từ ngày nào?",
+    "en": "When did the Law of the Sea of Viet Nam take effect?"
+   },
+   "opts": [
+    {
+     "vi": "1/1/2013",
+     "en": "1 January 2013"
+    },
+    {
+     "vi": "21/6/2012",
+     "en": "21 June 2012"
+    },
+    {
+     "vi": "12/5/1977",
+     "en": "12 May 1977"
+    },
+    {
+     "vi": "16/11/1994",
+     "en": "16 November 1994"
+    }
+   ],
+   "ans": 0
+  },
+  {
+   "id": "q_pbtl",
+   "stmt": "doc_pbtl",
+   "q": {
+    "vi": "Phủ biên tạp lục được Lê Quý Đôn viết xong vào năm nào?",
+    "en": "In which year did Le Quy Don complete Phu bien tap luc?"
+   },
+   "opts": [
+    {
+     "vi": "1676",
+     "en": "1676"
+    },
+    {
+     "vi": "1776",
+     "en": "1776"
+    },
+    {
+     "vi": "1836",
+     "en": "1836"
+    },
+    {
+     "vi": "1876",
+     "en": "1876"
+    }
+   ],
+   "ans": 1
+  },
+  {
+   "id": "q_pbtl2",
+   "stmt": "doc_pbtl",
+   "q": {
+    "vi": "Theo Phủ biên tạp lục, đội Hoàng Sa tuyển người ở xã nào?",
+    "en": "According to Phu bien tap luc, which village supplied the Hoang Sa flotilla?"
+   },
+   "opts": [
+    {
+     "vi": "Xã An Vĩnh",
+     "en": "An Vinh village"
+    },
+    {
+     "vi": "Xã Đại Lãnh",
+     "en": "Dai Lanh village"
+    },
+    {
+     "vi": "Xã Kê Gà",
+     "en": "Ke Ga village"
+    },
+    {
+     "vi": "Xã Cát Hải",
+     "en": "Cat Hai village"
+    }
+   ],
+   "ans": 0
+  },
+  {
+   "id": "q_1816",
+   "stmt": "doc_1816",
+   "q": {
+    "vi": "Đại Nam thực lục ghi vua Gia Long sai thủy quân và đội Hoàng Sa ra khảo sát đường biển vào năm nào?",
+    "en": "In which year does Dai Nam thuc luc record Gia Long sending the navy and the Hoang Sa flotilla to survey sea routes?"
+   },
+   "opts": [
+    {
+     "vi": "1776",
+     "en": "1776"
+    },
+    {
+     "vi": "1816",
+     "en": "1816"
+    },
+    {
+     "vi": "1836",
+     "en": "1836"
+    },
+    {
+     "vi": "1936",
+     "en": "1936"
+    }
+   ],
+   "ans": 1
+  },
+  {
+   "id": "q_1836",
+   "stmt": "doc_1836",
+   "q": {
+    "vi": "Phạm Hữu Nhật mang theo bao nhiêu bài gỗ ra Hoàng Sa năm 1836?",
+    "en": "How many wooden markers did Pham Huu Nhat carry to Hoang Sa in 1836?"
+   },
+   "opts": [
+    {
+     "vi": "5",
+     "en": "5"
+    },
+    {
+     "vi": "10",
+     "en": "10"
+    },
+    {
+     "vi": "20",
+     "en": "20"
+    },
+    {
+     "vi": "100",
+     "en": "100"
+    }
+   ],
+   "ans": 1
+  },
+  {
+   "id": "q_1835",
+   "stmt": "doc_1835",
+   "q": {
+    "vi": "Năm 1835, ai được ghi là đưa lính, thợ ra Hoàng Sa dựng miếu và bia đá?",
+    "en": "In 1835, who is recorded as taking soldiers and workers to Hoang Sa to build a temple and stone stele?"
+   },
+   "opts": [
+    {
+     "vi": "Phạm Hữu Nhật",
+     "en": "Pham Huu Nhat"
+    },
+    {
+     "vi": "Phạm Văn Nguyên",
+     "en": "Pham Van Nguyen"
+    },
+    {
+     "vi": "Lê Quý Đôn",
+     "en": "Le Quy Don"
+    },
+    {
+     "vi": "Phan Huy Chú",
+     "en": "Phan Huy Chu"
+    }
+   ],
+   "ans": 1
+  },
+  {
+   "id": "q_atlas",
+   "stmt": "doc_atlas",
+   "q": {
+    "vi": "Bản đồ chính thức Đại Nam nhất thống toàn đồ hoàn thành khoảng năm nào?",
+    "en": "Around which year was the official map Dai Nam nhat thong toan do completed?"
+   },
+   "opts": [
+    {
+     "vi": "1738",
+     "en": "1738"
+    },
+    {
+     "vi": "1838",
+     "en": "1838"
+    },
+    {
+     "vi": "1938",
+     "en": "1938"
+    },
+    {
+     "vi": "1888",
+     "en": "1888"
+    }
+   ],
+   "ans": 1
+  },
+  {
+   "id": "q_chauban",
+   "stmt": "doc_chauban",
+   "q": {
+    "vi": "Châu bản triều Nguyễn được UNESCO ghi nhận (khu vực châu Á - Thái Bình Dương) vào năm nào?",
+    "en": "In which year did UNESCO list the Nguyen chau ban (Asia-Pacific register)?"
+   },
+   "opts": [
+    {
+     "vi": "1994",
+     "en": "1994"
+    },
+    {
+     "vi": "2004",
+     "en": "2004"
+    },
+    {
+     "vi": "2014",
+     "en": "2014"
+    },
+    {
+     "vi": "2024",
+     "en": "2024"
+    }
+   ],
+   "ans": 2
+  },
+  {
+   "id": "q_1988",
+   "stmt": "mod_1988",
+   "q": {
+    "vi": "Vụ đụng độ ở đá Gạc Ma xảy ra năm nào?",
+    "en": "In which year did the clash near Gac Ma reef take place?"
+   },
+   "opts": [
+    {
+     "vi": "1974",
+     "en": "1974"
+    },
+    {
+     "vi": "1988",
+     "en": "1988"
+    },
+    {
+     "vi": "1998",
+     "en": "1998"
+    },
+    {
+     "vi": "2016",
+     "en": "2016"
+    }
+   ],
+   "ans": 1
+  },
+  {
+   "id": "q_award",
+   "stmt": "mod_hist",
+   "q": {
+    "vi": "Phán quyết trọng tài Philippines kiện Trung Quốc được đưa ra năm nào?",
+    "en": "In which year was the arbitral award in Philippines v. China issued?"
+   },
+   "opts": [
+    {
+     "vi": "2006",
+     "en": "2006"
+    },
+    {
+     "vi": "2012",
+     "en": "2012"
+    },
+    {
+     "vi": "2016",
+     "en": "2016"
+    },
+    {
+     "vi": "2020",
+     "en": "2020"
+    }
+   ],
+   "ans": 2
+  },
+  {
+   "id": "q_award3",
+   "stmt": "mod_award3",
+   "q": {
+    "vi": "Phán quyết 2016 có quyết định ai có chủ quyền ở Hoàng Sa và Trường Sa không?",
+    "en": "Did the 2016 award decide who has sovereignty over Hoang Sa and Truong Sa?"
+   },
+   "opts": [
+    {
+     "vi": "Không, tòa nói không phán quyết về chủ quyền",
+     "en": "No, the tribunal said it would not rule on sovereignty"
+    },
+    {
+     "vi": "Có, giao toàn bộ cho Việt Nam",
+     "en": "Yes, it gave everything to Viet Nam"
+    },
+    {
+     "vi": "Có, giao toàn bộ cho Trung Quốc",
+     "en": "Yes, it gave everything to China"
+    },
+    {
+     "vi": "Có, chia đều cho các nước",
+     "en": "Yes, it divided it equally"
+    }
+   ],
+   "ans": 0
+  },
+  {
+   "id": "q_award2",
+   "stmt": "mod_award2",
+   "q": {
+    "vi": "Theo phán quyết 2016, các thực thể nhô cao khi thủy triều lên ở Trường Sa về pháp lý là gì?",
+    "en": "According to the 2016 award, what are the high-tide features of the Spratlys in legal terms?"
+   },
+   "opts": [
+    {
+     "vi": "Đá, không phải đảo",
+     "en": "Rocks, not islands"
+    },
+    {
+     "vi": "Đảo có EEZ riêng",
+     "en": "Islands with their own EEZ"
+    },
+    {
+     "vi": "Bãi ngầm",
+     "en": "Submerged banks"
+    },
+    {
+     "vi": "Một vùng nội thủy",
+     "en": "Internal waters"
+    }
+   ],
+   "ans": 0
+  },
+  {
+   "id": "q_claims",
+   "stmt": "mod_claims",
+   "q": {
+    "vi": "Ở Hoàng Sa, những bên nào cùng nêu yêu sách?",
+    "en": "Which parties claim Hoang Sa?"
+   },
+   "opts": [
+    {
+     "vi": "Việt Nam, Trung Quốc và Đài Loan",
+     "en": "Viet Nam, China and Taiwan"
+    },
+    {
+     "vi": "Chỉ Việt Nam",
+     "en": "Viet Nam only"
+    },
+    {
+     "vi": "Việt Nam và Lào",
+     "en": "Viet Nam and Laos"
+    },
+    {
+     "vi": "Malaysia và Brunei",
+     "en": "Malaysia and Brunei"
+    }
+   ],
+   "ans": 0
+  },
+  {
+   "id": "q_khaole",
+   "stmt": "her_khaole",
+   "q": {
+    "vi": "Lễ Khao lề thế lính Hoàng Sa tổ chức ở đảo nào?",
+    "en": "On which island is the Khao le the linh Hoang Sa ceremony held?"
+   },
+   "opts": [
+    {
+     "vi": "Phú Quốc",
+     "en": "Phu Quoc"
+    },
+    {
+     "vi": "Lý Sơn",
+     "en": "Ly Son"
+    },
+    {
+     "vi": "Cát Bà",
+     "en": "Cat Ba"
+    },
+    {
+     "vi": "Côn Đảo",
+     "en": "Con Dao"
+    }
+   ],
+   "ans": 1
+  },
+  {
+   "id": "q_khaole2",
+   "stmt": "her_khaole",
+   "q": {
+    "vi": "Lễ Khao lề thế lính Hoàng Sa được công nhận di sản văn hóa phi vật thể quốc gia năm nào?",
+    "en": "In which year was the ceremony recognised as national intangible heritage?"
+   },
+   "opts": [
+    {
+     "vi": "1993",
+     "en": "1993"
+    },
+    {
+     "vi": "2003",
+     "en": "2003"
+    },
+    {
+     "vi": "2013",
+     "en": "2013"
+    },
+    {
+     "vi": "2023",
+     "en": "2023"
+    }
+   ],
+   "ans": 2
+  },
+  {
+   "id": "q_vt",
+   "stmt": "her_vungtau",
+   "q": {
+    "vi": "Việc xây hải đăng Vũng Tàu bắt đầu năm nào?",
+    "en": "In which year did construction of the Vung Tau lighthouse begin?"
+   },
+   "opts": [
+    {
+     "vi": "1762",
+     "en": "1762"
+    },
+    {
+     "vi": "1862",
+     "en": "1862"
+    },
+    {
+     "vi": "1912",
+     "en": "1912"
+    },
+    {
+     "vi": "1962",
+     "en": "1962"
+    }
+   ],
+   "ans": 1
+  }
+ ],
+ "schematic": {
+  "note": {
+   "vi": "Sơ đồ minh họa, không đúng tỉ lệ, không vẽ đường biên giới. Vị trí chỉ cho biết thứ tự bắc - nam so với đất liền.",
+   "en": "Schematic illustration, not to scale, no borders drawn. Positions only show the north-south order relative to the mainland."
+  },
+  "places": [
+   {
+    "id": "hs",
+    "kind": "archipelago",
+    "y": 0.3,
+    "x": 0.74,
+    "name": {
+     "vi": "Quần đảo Hoàng Sa",
+     "en": "Hoang Sa (Paracel) Islands"
+    }
+   },
+   {
+    "id": "ls",
+    "kind": "island",
+    "y": 0.44,
+    "x": 0.36,
+    "name": {
+     "vi": "Đảo Lý Sơn",
+     "en": "Ly Son island"
+    }
+   },
+   {
+    "id": "ts",
+    "kind": "archipelago",
+    "y": 0.7,
+    "x": 0.8,
+    "name": {
+     "vi": "Quần đảo Trường Sa",
+     "en": "Truong Sa (Spratly) Islands"
+    }
+   },
+   {
+    "id": "cd",
+    "kind": "island",
+    "y": 0.9,
+    "x": 0.5,
+    "name": {
+     "vi": "Côn Đảo",
+     "en": "Con Dao"
+    }
+   },
+   {
+    "id": "pq",
+    "kind": "island",
+    "y": 0.8,
+    "x": 0.12,
+    "name": {
+     "vi": "Phú Quốc",
+     "en": "Phu Quoc"
+    }
+   }
+  ]
+ },
+ "version": 1,
+ "review": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra",
+  "en": "Draft, needs teacher review"
+ }
+}

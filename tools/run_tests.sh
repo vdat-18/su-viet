@@ -5,7 +5,9 @@
 # tests expect Vietnamese; a fresh save picks its language from the OS locale (Linux reads LANG)
 export LANG=vi_VN.UTF-8
 # a leftover save in the test profile may hold lang=en (tests that switch language); tests expect Vietnamese
-if [ -n "$APPDATA" ]; then find "$APPDATA" -name save.json -exec sed -i 's/"lang": *"en"/"lang": "vi"/' {} + 2>/dev/null; fi
+# only THIS project's user folder, top level: never other apps' or other Godot projects' save.json files
+USERDIR="$APPDATA/Godot/app_userdata/Sử Việt- Bạch Đằng 938"
+if [ -n "$APPDATA" ] && [ -d "$USERDIR" ]; then find "$USERDIR" -maxdepth 1 -name save.json -exec sed -i 's/"lang": *"en"/"lang": "vi"/' {} + 2>/dev/null; fi
 cd "$(dirname "$0")/.."
 failed=()
 for t in tests/*.gd; do
@@ -21,6 +23,8 @@ for t in tests/*.gd; do
 		failed+=("$t (exit $rc)")
 	fi
 done
+# scratch saves the suites leave behind (their own _*_save.json paths, never save.json / save_N.json)
+if [ -n "$APPDATA" ] && [ -d "$USERDIR" ]; then find "$USERDIR" -maxdepth 1 -name '_*_save.json*' -delete 2>/dev/null; fi
 if [ ${#failed[@]} -gt 0 ]; then
 	printf 'SUITE FAILED: %s\n' "${failed[@]}"
 	exit 1

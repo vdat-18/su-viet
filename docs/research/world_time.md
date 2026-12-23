@@ -35,3 +35,18 @@ AI draft, needs expert review. Data: `src/data/world_time.json` (52 Vietnamese e
 
 ## Vietnamese side: items needing episode-owner confirmation
 Khu Lien 192 (Hậu Hán thư), Funan embassy c. 245, Van Mieu 1070, Ly Thuong Kiet 1077 pairing, Nguyen Hoang 1558, Alexandre de Rhodes 1651, Phan Boi Chau to Japan 1905, ASEAN and US normalisation 1995 (both July 1995). The `episode` field links each event to the closest lesson; the reviewer should check the link, not just the year.
+
+## Fact-check pass (web verification)
+Sources actually opened/searched (Wikipedia en/vi, worldhistory.org, EBSCO, archaeology.org, history.com, VnExpress, VTC, National Archives of Japan, bibliographic records of the 1651 dictionary):
+- Kedukan Bukit: sources convert the Saka date (605) to 682 or 683 CE -> now `approx` "c. 682-683".
+- Khu Liên / Lâm Ấp 192: usual date but disputed (Taylor's dating questioned; Vickery doubts Linyi = Champa) -> wording "khoảng 192, còn tranh luận"; note reworded to "contemporary".
+- Funan envoys: only a blog gives 245-250; scholarly storymap says "240s"/possibly more than one mission -> "mid-3rd century, often estimated c. 245".
+- Nok: Wikipedia c. 1500 BCE-1 BCE, World History Encyclopedia 5th c. BCE-2nd c. CE, EBSCO 500 BCE-200 CE -> wording now a range.
+- Aztec Triple Alliance: war won 1428, treaty c. 1430 -> wording reflects both.
+- Kirina c. 1235 (several sources agree); Genji: diary mention in 1008 supported, completion date uncertain (c. 1003-1021 in sources) -> reworded.
+- Phùng Hưng: uprising 766, took Tống Bình 791 (Toàn thư via VnExpress/VTC); "Bố Cái Đại Vương" was a later honorific given by his son Phùng An; Tang histories credit Đỗ Anh Hàn -> wording corrected.
+- Văn Miếu 1070 (Toàn thư, 8th lunar month) confirmed; Quốc Tử Giám 1076 is separate.
+- Rhodes dictionary: Rome 1651, Propaganda Fide confirmed. Phan Bội Châu: Japan archive says left 1904, Vietnamese sources say Jan 1905; kept "1905".
+- An Dương Vương 257 BCE / Triệu Đà 179 BCE: kept as traditional/`legend`; Sima Qian mentions neither An Dương Vương nor the conquest of Âu Lạc by Zhao Tuo.
+- Zheng He: 1405 is departure, not arrival -> reworded "sails for ... (1405-07)". Ming invasion of Đại Ngu began 1406 (added to note). Inca: conquest was gradual -> "conquered over the following decades".
+Not re-verified one by one (standard dates, left as is): Cyrus 550, Ashoka, Qin, Han, Carthage, Guandu, Justinian, Hagia Sophia, Heian, Charlemagne, Hastings, Magna Carta, 20th-century items.

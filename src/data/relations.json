@@ -1106,8 +1106,8 @@
    "type": "rival",
    "label": "true",
    "text": {
-    "vi": "Lý Phật Tử đánh bại Triệu Việt Vương (năm 571) và lập Hậu Lý Nam Đế.",
-    "en": "Ly Phat Tu defeated Trieu Viet Vuong (571) and set up the Later Ly."
+    "vi": "Lý Phật Tử, người họ hàng của Lý Nam Đế, đánh bại Triệu Việt Vương (khoảng 570-571) và lập Hậu Lý Nam Đế.",
+    "en": "Ly Phat Tu, a relative of Ly Nam De, defeated Trieu Viet Vuong (about 570-571) and set up the Later Ly."
    },
    "quiz": true
   },
@@ -1194,8 +1194,8 @@
    "type": "kin",
    "label": "true",
    "text": {
-    "vi": "Dương Tam Kha là anh vợ Ngô Quyền; sau khi Ngô Quyền mất (944) ông cướp ngôi.",
-    "en": "Duong Tam Kha was Ngo Quyen's brother-in-law; after Ngo Quyen died (944) he seized the throne."
+    "vi": "Dương Tam Kha là anh vợ Ngô Quyền, được giao làm phụ chính cho con Ngô Quyền; sau khi Ngô Quyền mất (944) ông truất người thừa kế và cướp ngôi.",
+    "en": "Duong Tam Kha was Ngo Quyen's brother-in-law and was made regent for Ngo Quyen's son; after Ngo Quyen died (944) he forced the heir aside and took the throne himself."
    },
    "quiz": false
   },
@@ -1260,8 +1260,8 @@
    "type": "parent",
    "label": "true",
    "text": {
-    "vi": "Đinh Toàn là con út của Đinh Bộ Lĩnh, lên ngôi lúc còn nhỏ (979).",
-    "en": "Dinh Toan was Dinh Bo Linh's youngest son and became king as a small child (979)."
+    "vi": "Đinh Toàn là người con còn sống của Đinh Bộ Lĩnh, lên ngôi lúc còn nhỏ (979).",
+    "en": "Dinh Toan was Dinh Bo Linh's surviving son and became king as a small child (979)."
    },
    "quiz": true
   },
@@ -1436,8 +1436,8 @@
    "type": "kin",
    "label": "disputed",
    "text": {
-    "vi": "Cùng họ Trần, Thủ Độ lớn hơn trong họ và sắp xếp để Trần Cảnh lấy Chiêu Hoàng rồi lên ngôi (1225). Cách gọi chính xác (chú hay anh họ) các nguồn ghi không giống nhau.",
-    "en": "Same Tran clan; Thu Do, the senior figure, arranged Tran Canh's marriage to Chieu Hoang and his enthronement (1225). Sources differ on the exact kinship (uncle or cousin)."
+    "vi": "Cùng họ Trần: Thủ Độ là em họ của Trần Thừa (cha Trần Cảnh), tức chú họ của Trần Cảnh. Ông sắp xếp cho Trần Cảnh lấy Chiêu Hoàng rồi lên ngôi (1225). Còn một gia phả khác ghi nhánh họ khác nên bậc họ hàng chính xác chưa hoàn toàn thống nhất.",
+    "en": "Same Tran clan: Tran Thu Do was a cousin of Tran Thua, Thai Tong's father, so a 'chu ho' (father's cousin) of Tran Canh. He arranged Canh's marriage to Chieu Hoang and his enthronement (1225). Another genealogy gives a different branch, so the exact degree is not fully settled."
    },
    "quiz": false
   },
@@ -1513,8 +1513,8 @@
    "type": "mentor",
    "label": "true",
    "text": {
-    "vi": "Phạm Ngũ Lão là tướng dưới quyền Trần Hưng Đạo, được ông phát hiện và trọng dụng.",
-    "en": "Pham Ngu Lao served under Tran Hung Dao, who noticed his talent and trusted him."
+    "vi": "Phạm Ngũ Lão là tướng dưới quyền Trần Hưng Đạo, được ông phát hiện, dạy binh pháp và gả con gái nuôi.",
+    "en": "Pham Ngu Lao served under Tran Hung Dao, who noticed his talent, taught him warfare and married him to his adopted daughter."
    },
    "quiz": false
   },
@@ -1777,8 +1777,8 @@
    "type": "ally",
    "label": "true",
    "text": {
-    "vi": "Ngô Thì Nhậm là mưu sĩ của Nguyễn Huệ, giúp việc triều chính và ngoại giao.",
-    "en": "Ngo Thi Nham was an adviser to Nguyen Hue in court and diplomacy."
+    "vi": "Ngô Thì Nhậm làm quan dưới triều Quang Trung, soạn chiếu chỉ và đi sứ sang nhà Thanh.",
+    "en": "Ngo Thi Nham served Quang Trung at court, drafting edicts and acting as an envoy to China."
    },
    "quiz": true
   },
@@ -1821,8 +1821,8 @@
    "type": "ally",
    "label": "true",
    "text": {
-    "vi": "Giám mục Bá Đa Lộc giúp Nguyễn Ánh cầu viện nước Pháp.",
-    "en": "Bishop Pigneau de Behaine helped Nguyen Anh seek French help."
+    "vi": "Giám mục Bá Đa Lộc giúp Nguyễn Ánh cầu viện nước Pháp, đưa hoàng tử Cảnh sang Pháp (Hiệp ước Versailles 1787).",
+    "en": "Bishop Pigneau de Behaine helped Nguyen Anh seek French help, taking Prince Canh to France (Treaty of Versailles, 1787)."
    },
    "quiz": true
   },
@@ -1920,8 +1920,8 @@
    "type": "ally",
    "label": "true",
    "text": {
-    "vi": "Duy Tân hội (1904) tôn Cường Để làm hội chủ.",
-    "en": "The Duy Tan Hoi (1904) named Cuong De as its head."
+    "vi": "Phan Bội Châu cùng Cường Để lập Duy Tân hội (1904); Cường Để là người đứng đầu danh nghĩa của phong trào Đông Du ở Nhật.",
+    "en": "Phan Boi Chau and Prince Cuong De founded the Duy Tan Hoi (1904); Cuong De became the figurehead of the Dong Du movement in Japan."
    },
    "quiz": true
   },

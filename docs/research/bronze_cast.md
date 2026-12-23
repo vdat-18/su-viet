@@ -32,3 +32,9 @@ sun/star (Ngọc Lũ 14 rays), bird (Ngọc Lũ), boat (Ngọc Lũ), feathered p
 1. Confirm the Hoàng Hạ and Cổ Loa find places and dates before adding them.
 2. Confirm the Ngọc Lũ date range with the museum label.
 3. Decide whether the casting card should name specific researchers on each side of the debate.
+
+## Fact-check pass (history review)
+Source: National Museum of Vietnamese History pages (baotanglichsu.vn) for Ngoc Lu and Hoang Ha; en.wikipedia Co Loa.
+- Ngoc Lu: found 1893 (Nhu Trac), height 63 cm, face 79.3 cm, 14-ray sun, boats, birds, deer, tangent circles: confirmed. CORRECTED the museum dating: the page says 2,500-2,000 years ago, not '3rd-2nd century BCE'.
+- Hoang Ha: found 1937, 61.5 cm tall, face 78.5 cm (was 'about 79'). The museum page lists warriors with weapons and drummers; 'feather-crowned spear carriers' dropped from this card.
+- Co Loa I: 57 cm x 73.6 cm (Wikipedia); the unsupported motif sentence was removed.

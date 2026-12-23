@@ -14,15 +14,18 @@ Dành cho người đưa game lên mạng. Lệnh dựng trang: `bash tools/buil
 - **PWA:** bật sẵn; biểu tượng và trang ngoại tuyến nằm ở `site/pwa/`.
 - **Chơi ngoại tuyến:** `tools/make_site.py` thay service worker của Godot bằng `tools/sw_template.js` trong `build/site/play` (và bổ sung manifest). Phải đưa lên mạng `build/site`, không phải `build/web` (bản đó không lưu được ngay lần đầu). Lần tải đầu lưu luôn `index.wasm`, `index.pck`, `voice.pck`. Tên bộ nhớ đệm là mã băm của các tệp nên mỗi bản mới có bộ đệm mới; bản mới tải ngầm (chỉ tệp đã đổi) và áp dụng ở lần mở sau.
 - **Điện thoại cầm dọc:** màn tải có lớp phủ "xoay ngang" (bỏ qua được).
-- **Máy chủ:** không cần tiêu đề COOP/COEP (bản không đa luồng). Nên bật nén gzip hoặc brotli cho `.wasm` (39 MB còn khoảng 10 MB) và `Cache-Control` dài cho `.pck`.
+- **Máy chủ:** không cần tiêu đề COOP/COEP (bản không đa luồng). Nên bật nén gzip hoặc brotli cho `.wasm` (39,5 MB còn khoảng 10 MB). Các tệp game giữ tên cố định (`index.pck`, `index.wasm`...), nên **không** đặt `immutable`: dùng `Cache-Control: max-age=0, must-revalidate` (kèm ETag của máy chủ) và để service worker giữ bản ngoại tuyến theo mã băm. `tools/make_site.py` ghi sẵn `build/site/_headers` (Netlify, Cloudflare Pages; GitHub Pages bỏ qua). Kiểm tra sau khi đưa lên: `curl -sI -H "Accept-Encoding: gzip" <url>/play/index.wasm` phải có `Content-Encoding` và `Content-Type: application/wasm`.
+- **Vỏ web (`site/web_shell.html`):** có Content-Security-Policy dạng `<meta>` (script, ảnh, font chỉ cùng nguồn; `connect-src` cho phép thêm `https:` và `http:` vì địa chỉ trợ lý AI là cài đặt của người dùng và có thể là máy trong mạng LAN hoặc máy chủ riêng; `unsafe-eval` cần cho `JavaScriptBridge.eval`, `wasm-unsafe-eval` cho WebAssembly), cho phép thu phóng bằng hai ngón (đã bỏ `user-scalable=no`; riêng khung game vẫn tự xử lý cảm ứng nên không thu phóng được trên khung), tự tắt âm khi tab/điện thoại bị ẩn (tạm dừng `AudioContext`, không cần mã game), xin `navigator.storage.persist()` một lần sau khi đã chơi 30 giây và chạm lại (không xin khi tải trang), hiện dòng "Có bản mới, tải lại" khi service worker mới đã sẵn sàng, tự kiểm tra bản mới tối đa mỗi giờ khi tab đang hiện, và hiện nút "Tải lại trang" nếu ngữ cảnh WebGL bị mất.
+- **Hàm cho mã game (`JavaScriptBridge.eval`):** `window.__swStatus()` (Promise: `ok`, `cached`, `missing`, `failed`), `window.__swFetchBig()` (tải các tệp lớn còn thiếu để chơi ngoại tuyến), `window.__swWaiting` (đang có bản mới chờ), `window.__storageEstimate()` (Promise: `usage`, `quota`, `persisted`), `window.__storagePersisted`.
+- **Service worker:** mỗi tệp tải thử lại tối đa 3 lần; tệp nhỏ không bắt buộc lỗi thì bỏ qua (lưu khi trang gọi tới), `index.html` và trang ngoại tuyến bắt buộc; tệp lớn của bản cập nhật lỗi thì giữ bản cũ.
 
 ## Kích thước (đo gần nhất)
-`index.pck` khoảng 39 MB, `index.wasm` 39 MB (khoảng 10 MB khi nén). Giọng đọc nằm riêng ở `voice.pck` (22 MB), game tải ngầm sau khi đã vào. `bash tools/build_web.sh` tự tạo file này; khi đưa lên máy chủ phải để cạnh `index.html`. Giọng đọc có khi chơi ngoại tuyến nếu đã tải xong ít nhất một lần.
+Đo từ `build/web` bản dựng ngày 9/12 (1 MB = 10^6 byte; số liệu cũ, hãy đo lại sau khi xuất mới): `index.pck` 39,2 MB, `index.wasm` 39,5 MB (10,1 MB khi gzip -6), `voice.pck` 22,1 MB, vỏ `index.html` 8 KB. Lần đầu tải khoảng 101 MB thô. Giọng đọc nằm riêng ở `voice.pck`, game tải ngầm sau khi đã vào. `bash tools/build_web.sh` in bảng kích thước (`tools/size_report.py`, kèm gzip từng tệp) và **dừng** nếu vượt ngân sách: wasm gzip 12 MiB, `index.pck` 45 MiB, vỏ 20 KiB; số liệu thật nằm ở `build/site/play/build_sizes.json`. Hằng số `CORE_MB`/`VOICE_MB` trong `src/core/data_saver.gd` phải khớp số này (`python tests/web_shell_check.py --strict-constants` so sánh). `bash tools/build_web.sh` tự tạo file này; khi đưa lên máy chủ phải để cạnh `index.html`. Giọng đọc có khi chơi ngoại tuyến nếu đã tải xong ít nhất một lần.
 
 ## Thử trên thiết bị thật (không tự động được)
 - Chạm và kéo cần điều khiển, rung, vùng an toàn (tai thỏ), xoay ngang.
 - Chia sẻ, Lưu ảnh, "Cài như ứng dụng" (Android Chrome; iPhone dùng Safari > Thêm vào Màn hình chính).
-- Tự tạm dừng khi chuyển tab; gợi ý chế độ nhẹ trên máy yếu; nút loa tắt tiếng.
+- Tự tạm dừng và tắt tiếng khi chuyển tab hoặc khóa điện thoại (rồi có tiếng lại khi quay lại); thu phóng hai ngón trên trang tải; gợi ý chế độ nhẹ trên máy yếu; nút loa tắt tiếng.
 - Ngoại tuyến: mở một lần, đợi vài chục giây cho giọng đọc, bật chế độ máy bay, mở lại. Đưa bản mới lên rồi mở hai lần: phải thấy bản mới.
 - iPhone: Safari có thể tự xóa dữ liệu của trang lâu không mở (nhất là khi chưa thêm vào Màn hình chính).
 - Chế độ riêng tư của trình duyệt: phải thấy thông báo "Chưa lưu được tiến trình".
@@ -33,3 +36,6 @@ Game không thu thập dữ liệu; tiến trình lưu cục bộ trong trình d
 
 ## Khác biệt theo thiết bị (`src/core/platform.gd`)
 Khử răng cưa 2D đã tắt (GLES3 chưa hỗ trợ); màn hình tĩnh chỉ vẽ lại khi có thay đổi, để yên 20 giây thì giảm còn 30 khung/giây, mất tiêu điểm còn 15. Trình duyệt điện thoại được coi là bản điện thoại (xem `release-mobile.md`).
+
+## Kiểm tra vỏ web
+`python tests/web_shell_check.py` (cần `node` cho phần cú pháp JS và thử service worker bằng `tests/web_shell_sw_test.js`): chỗ giữ chỗ Godot, CSP, viewport, danh sách tệp của service worker, manifest, `_headers`, ngân sách kích thước.

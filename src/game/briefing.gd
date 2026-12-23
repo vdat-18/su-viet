@@ -32,6 +32,7 @@ var has_army := false
 var can_ambush := false
 var hide_spot := Vector2.INF       # nearest hidden spot (forest / reeds / tall grass), same search as army.gd
 var face := Vector2.RIGHT          # where the enemy comes from, seen from the hero's start
+var _go: Button = null
 var _btns: Dictionary = {}         # choice -> Button
 var _desc: Label
 var _map: Control
@@ -189,14 +190,13 @@ func _build() -> void:
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(gap)
 	_chip = UI.button("", func(): _cycle_difficulty(), Vector2(260, 56))
-	_chip.focus_mode = Control.FOCUS_NONE
 	_chip.add_theme_font_size_override("font_size", 18)
 	head.add_child(_chip)
 	_refresh_chip()
-	if run.has_method("set_coop") and not run.endless and not CoopLogic.here_touch_only():
+	if run.has_method("set_coop") and not run.endless and not run.boss_only and not run.args.has("mutators") \
+			and not CoopLogic.here_touch_only():
 		# two-player battle chip (key P); hidden on phones / tablets (src/game/coop.gd, strings coop.json)
 		_coop_chip = UI.button("", func(): _toggle_coop(), Vector2(240, 56))
-		_coop_chip.focus_mode = Control.FOCUS_NONE
 		_coop_chip.add_theme_font_size_override("font_size", 18)
 		head.add_child(_coop_chip)
 		_refresh_coop_chip()
@@ -244,7 +244,6 @@ func _build() -> void:
 		for i in CHOICES.size():
 			var c: String = CHOICES[i]
 			var b := UI.button("%d  %s" % [i + 1, _t("brief_" + c)], func(): _select(c), Vector2(372, 62))
-			b.focus_mode = Control.FOCUS_NONE
 			if c == "ambush" and not can_ambush:
 				b.disabled = true
 			row.add_child(b)
@@ -258,10 +257,11 @@ func _build() -> void:
 
 	# the one button that matters: big, red, centred (formation is optional, "follow" is already chosen)
 	var go := UI.primary(UI.button(_t("brief_start"), func(): _finish(), Vector2(440, 76)))
-	go.focus_mode = Control.FOCUS_NONE
 	go.add_theme_font_size_override("font_size", UI.fs(30))
 	go.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	root.add_child(go)
+	_go = go
+	go.grab_focus.call_deferred()  # keyboard / gamepad: Enter or A starts at once
 
 
 ## Shrink the whole panel (around its centre) when it does not fit on the screen.
@@ -329,6 +329,10 @@ func _input(event: InputEvent) -> void:
 				return
 			_toggle_coop()
 		KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
+			# a focused chip / formation button takes its own Enter or Space (keyboard users)
+			var fo := get_viewport().gui_get_focus_owner()
+			if fo is BaseButton and fo != _go and is_ancestor_of(fo):
+				return
 			_finish()
 		_:
 			return
@@ -353,10 +357,12 @@ func _refresh_coop_chip() -> void:
 
 func _toggle_coop() -> void:
 	var on: bool = run.coop == null
-	Save.set_v("coop", on)
 	run.set_coop(on)
+	if (run.coop != null) != on:
+		return  # the battle refused (not a two-player mode): keep the saved choice
+	Save.set_v("coop", on)
 	_refresh_coop_chip()
-	if on:
+	if on and Fx.main != null:
 		Fx.main.toast(Loc.t("cp_briefing_note"), UI.GREEN)
 
 

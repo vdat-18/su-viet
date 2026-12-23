@@ -2,18 +2,22 @@ extends Control
 ## Phòng tranh: every story illustration in a 4-column grid. Pictures of episodes not yet played are
 ## dark silhouettes with the words "Play X to unlock". Tap an unlocked one for the full-screen viewer.
 ## Args: back (scene to return to, default "explore").
-## Textures are only loaded for tiles near the visible part of the scroll area (Fx.tex).
+## Only tiles near the visible part of the scroll area exist as real nodes (button, picture, label): every
+## other tile is just an empty aspect box that keeps the layout. Pictures are small copies (Fx.tex_thumb), and
+## tiles that scroll more than two screens away are taken apart again, so memory and node count stay bounded.
 
 const INDEX := preload("res://src/core/gallery_index.gd")
 const COLUMNS := 4
 const THUMB := Vector2(260, 174)
-const LOAD_PER_FRAME := 8
+const LOAD_PER_FRAME := 6
+const THUMB_PX := 400  # decoded width of a tile picture (a tile is about 290 px wide at 1280)
 const SWIPE_MIN := 70.0
 const COMPACT_HEIGHT := 560.0
 
 var args: Dictionary = {}
 var _items: Array = []
-var _tiles: Array = []  # {btn, tex, item}
+var _tiles: Array = []  # {ratio, btn, tex, item, idx, built}
+var _fitted := false
 var _scroll: ScrollContainer
 var _dirty := 3
 var _overlay: ColorRect
@@ -79,12 +83,20 @@ func _ready() -> void:
 
 
 func _tile(idx: int) -> Control:
-	var it: Dictionary = _items[idx]
-	var open: bool = it["unlocked"]
 	var ratio := AspectRatioContainer.new()
 	ratio.ratio = THUMB.x / THUMB.y
 	ratio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ratio.custom_minimum_size = Vector2(0, 60)  # real height set by _fit_tiles
+	_tiles.append({"ratio": ratio, "btn": null, "tex": null, "item": _items[idx], "idx": idx, "built": false})
+	return ratio
+
+
+## The real tile: frame button, picture, and for a locked one the shade and the "locked" label.
+func _build_tile(t: Dictionary) -> void:
+	var idx: int = t["idx"]
+	var it: Dictionary = _items[idx]
+	var open: bool = it["unlocked"]
+	var ratio: AspectRatioContainer = t["ratio"]
 	var b := Button.new()
 	b.flat = true
 	b.clip_contents = true
@@ -127,8 +139,29 @@ func _tile(idx: int) -> Control:
 		l.offset_left = 8
 		l.offset_right = -8
 		b.add_child(l)
-	_tiles.append({"btn": b, "tex": tr, "item": it, "loaded": false})
-	return ratio
+	tr.texture = Fx.tex_thumb(str(it["art"]), THUMB_PX)
+	t["btn"] = b
+	t["tex"] = tr
+	t["built"] = true
+
+
+func _drop_tile(t: Dictionary) -> void:
+	var b: Button = t["btn"]
+	if b != null and is_instance_valid(b):
+		(t["ratio"] as Control).remove_child(b)
+		b.queue_free()
+	t["btn"] = null
+	t["tex"] = null
+	t["built"] = false
+
+
+## How many tiles are real nodes right now (tests and the perf driver look at this).
+func built_count() -> int:
+	var n := 0
+	for t in _tiles:
+		if t["built"]:
+			n += 1
+	return n
 
 
 ## The tile height follows the column width (the aspect container needs a real height to work from).
@@ -136,27 +169,29 @@ func _fit_tiles() -> void:
 	var w := (_scroll.size.x - 16.0 - 10.0 * (COLUMNS - 1)) / COLUMNS
 	var h := floorf(w * THUMB.y / THUMB.x)
 	for t in _tiles:
-		((t["btn"] as Control).get_parent() as Control).custom_minimum_size = Vector2(0, h)
+		(t["ratio"] as Control).custom_minimum_size = Vector2(0, h)
+	_fitted = true
 	_dirty = 3
 
 
 func _process(_dt: float) -> void:
-	if _dirty <= 0 or _scroll == null:
+	if _dirty <= 0 or _scroll == null or not _fitted:
 		return
 	_dirty -= 1
 	var view := _scroll.get_global_rect()
-	view = view.grow_individual(0, view.size.y, 0, view.size.y)  # one screen above and below
+	var near := view.grow_individual(0, view.size.y, 0, view.size.y)  # one screen above and below
+	var far := view.grow_individual(0, view.size.y * 2.0, 0, view.size.y * 2.0)
 	var n := 0
 	for t in _tiles:
-		if t["loaded"]:
-			continue
-		if (t["btn"] as Control).get_global_rect().intersects(view):
-			(t["tex"] as TextureRect).texture = Fx.tex(str(t["item"]["art"]))
-			t["loaded"] = true
+		var rect := (t["ratio"] as Control).get_global_rect()
+		if t["built"]:
+			if not rect.intersects(far) and not (t["btn"] as Button).has_focus():
+				_drop_tile(t)
+		elif n < LOAD_PER_FRAME and rect.intersects(near):
+			_build_tile(t)
 			n += 1
-			if n >= LOAD_PER_FRAME:
-				_dirty = 1  # more to do next frame
-				return
+	if n >= LOAD_PER_FRAME:
+		_dirty = maxi(_dirty, 1)  # more to do next frame
 
 
 # ---- viewer -------------------------------------------------------------------------------------
@@ -307,7 +342,7 @@ func _close_viewer() -> void:
 	if _overlay:
 		_overlay.visible = false
 	for t in _tiles:
-		if t["item"] == _items[_shown]:
+		if t["item"] == _items[_shown] and t["btn"] != null:
 			(t["btn"] as Button).grab_focus()
 
 

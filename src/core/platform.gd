@@ -13,7 +13,17 @@ const REST_AFTER := 20.0
 ## Anything not listed (battle, story, timed games, certificate) always runs at full rate.
 const IDLE_SCREENS := ["menu", "settings", "explore", "journey", "timeline", "codex", "shop", "album",
 	"minigames", "minigames2", "people", "notebook", "glossary", "dynasties", "stats", "profiles", "parent",
-	"search", "gallery", "wardrobe", "journal", "today", "season", "tactics_codex", "vocab", "first_run"]
+	"search", "gallery", "wardrobe", "journal", "today", "season", "tactics_codex", "vocab", "first_run",
+	# round 17: every other screen that has no _process, no Timer and no tween, measured 0 redraws at idle
+	"results", "teacher", "review", "order_game", "classroom", "daily", "vnmap", "endless", "transfer",
+	"yearline", "picquiz", "worksheet", "factcheck", "exam", "lesson", "playtest", "sorter", "compare",
+	"crossword", "whoami", "flashcards", "poems", "heritage", "daily_life", "can_chi", "names_capitals",
+	"street_names", "hero_match", "instruments", "march_run", "tactics_grid", "anachron", "two_views",
+	"mutators", "dike", "letters", "quiz_maker", "trade_ports", "card_battle", "tunnels", "boss_rush",
+	"excavation", "envoy_duel", "detective", "role_story", "data_saver", "game_picker", "word_guess",
+	"share_card", "privacy_page", "bingo", "mapquiz", "spotdiff", "surprise", "stickers", "colouring",
+	"village", "quests", "grade", "kidstory", "tutor_screen", "relations", "world_time", "old_names",
+	"cause_effect", "guess_year", "crossroads", "storyline", "access_panel"]
 const ROOT_SCREENS := ["menu", "first_run"]  # Android back leaves the app from these
 
 const POLL_SEC := 0.25

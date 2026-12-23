@@ -112,11 +112,11 @@
    "t": "house",
    "kind": "disputed",
    "icon": "stilt",
-   "vi": "Hình khắc trên một số trống đồng cho thấy nhà mái cong, có vẻ là nhà sàn. Nhà gỗ và tre dễ mục nên còn rất ít di vật, vì vậy các nhà nghiên cứu còn tranh luận về chi tiết.",
-   "en": "Carvings on some bronze drums show curved-roof houses that look like stilt houses. Wood and bamboo rot easily, so few remains survive and scholars still debate the details.",
+   "vi": "Trên trống đồng Ngọc Lũ có hình những ngôi nhà mái cong, có cột chống, được cho là nhà sàn. Nhà gỗ và tre dễ mục nên rất ít di vật còn lại, vì vậy các nhà nghiên cứu còn tranh luận về chi tiết.",
+   "en": "The Ngoc Lu bronze drum shows houses with curved roofs and supporting posts, thought to be stilt houses. Wood and bamboo rot easily, so very few remains survive and scholars still debate the details.",
    "now_vi": "Nhiều bản làng vùng núi ngày nay vẫn có nhà sàn.",
    "now_en": "Many mountain villages today still have stilt houses.",
-   "src": "Carvings on bronze drums (e.g. the Ngoc Lu drum), as museums describe them. NOT yet checked against a direct source: a teacher must check."
+   "src": "Carvings on the Ngoc Lu drum: vietnamplus.vn (Trống đồng Ngọc Lũ), en.wikipedia.org/wiki/Ngoc_Lu_drum. Popular-press descriptions only, no excavated house remains cited: keep as disputed."
   },
   {
    "id": "dongson_work",
@@ -170,13 +170,14 @@
    "id": "bacthuoc_clothing",
    "p": "bacthuoc",
    "t": "clothing",
-   "kind": "true",
+   "kind": "disputed",
    "icon": "tunic",
-   "vi": "Quan lại phải theo quy định ăn mặc của Trung Hoa. Người giàu mặc lụa có hoa văn, còn dân thường mặc vải gai trơn.",
-   "en": "Officials had to follow Chinese dress rules. The rich wore patterned silk, and ordinary people wore plain hemp cloth.",
+   "vi": "Chưa có nhiều tư liệu chắc chắn về trang phục của dân thường thời Bắc thuộc. Các quan Hán đến cai trị có mang theo phong cách ăn mặc của Trung Hoa, nhưng chuyện dân thường mặc gì còn ít được ghi lại.",
+   "en": "There is little firm evidence about the clothing of ordinary people under Northern rule. Han officials who came to govern brought Chinese styles of dress, but what ordinary people wore is poorly recorded.",
    "now_vi": "Ngày nay mỗi người tự chọn trang phục; học sinh thường mặc đồng phục.",
    "now_en": "Today people choose their own clothes; pupils usually wear a school uniform.",
-   "src": "en.wikipedia.org/wiki/Vietnamese_clothing (many sentences are uncited)"
+   "src": "Softened after fact-check: the earlier lines on 'dress rules' and 'silk vs plain hemp' rested only on an uncited part of en.wikipedia.org/wiki/Vietnamese_clothing and could not be confirmed in a second source.",
+   "thin": true
   },
   {
    "id": "bacthuoc_house",
@@ -207,13 +208,13 @@
    "id": "bacthuoc_school",
    "p": "bacthuoc",
    "t": "school",
-   "kind": "true",
+   "kind": "disputed",
    "icon": "scroll",
-   "vi": "Từ khoảng năm 29, thái thú Nhâm Diên ở Cửu Chân buộc việc cưới xin, ăn mặc, học hành theo lễ nghĩa Trung Hoa. Chữ Hán được đưa vào cùng với những lễ nghi ấy.",
-   "en": "From about the year 29, the governor Nham Dien in Cuu Chan required weddings, dress and schooling to follow Chinese custom. Chinese writing came in with these customs.",
+   "vi": "Sử cũ chép rằng các quan Hán như Tích Quang ở Giao Chỉ và Nhâm Diên ở Cửu Chân dạy dân cày cấy và lễ nghi theo kiểu Trung Hoa. Chữ Hán được đưa vào cùng với các lễ nghi ấy. Các nhà nghiên cứu nay còn bàn về mức độ thật của những ghi chép này.",
+   "en": "Old chronicles say Han officials such as Tich Quang in Giao Chi and Nham Dien in Cuu Chan taught the people farming and Chinese-style customs. Chinese writing came in with those customs. Scholars today still debate how far these accounts can be trusted.",
    "now_vi": "Ngày nay học sinh viết chữ quốc ngữ, dùng chữ cái Latin.",
    "now_en": "Today pupils write quoc ngu, which uses the Latin alphabet.",
-   "src": "vi.wikipedia.org/wiki/B%E1%BA%AFc_thu%E1%BB%99c_l%E1%BA%A7n_th%E1%BB%A9_nh%E1%BA%A5t (the 'Chinese writing came in' sentence is inferred; quoc ngu: see ep23b)"
+   "src": "Dai Viet su ky toan thu (ky thuoc Han: Tich Quang, Nham Dien; viettexts hawaii.edu); leminhkhai.blog on Hau Han thu's Nham Dien biography. The exact year of Nham Dien's posting differs between sources (25, 29 or 39 CE), so no year is given. 'Chinese writing came in' is an inference. quoc ngu: see ep23b."
   },
   {
    "id": "bacthuoc_travel",
@@ -345,11 +346,11 @@
    "t": "work",
    "kind": "true",
    "icon": "plough",
-   "vi": "Nhà Lý đắp đê và đào kênh, như đê Như Nguyệt năm 1077. Các làng nghề làm gốm, giấy, đúc đồng và rèn sắt. Luật nghiêm việc giết trâu bò để giữ sức cày.",
-   "en": "The Ly built dykes and dug canals, such as the Nhu Nguyet dyke in 1077. Villages made pottery, paper, bronze and ironwork. The law strictly controlled killing buffalo and oxen to protect ploughing power.",
+   "vi": "Nhà Lý đắp đê và đào kênh để chống lụt và phục vụ nông nghiệp. Các làng nghề làm gốm, giấy, đúc đồng và rèn sắt. Luật nghiêm việc giết trâu bò để giữ sức cày.",
+   "en": "The Ly built dykes and dug canals against floods and for farming. Villages made pottery, paper, bronze and ironwork. The law strictly controlled killing buffalo and oxen to protect ploughing power.",
    "now_vi": "Ngày nay nhiều đê sông vẫn được đắp cao và giữ gìn.",
    "now_en": "Today many river dykes are still maintained.",
-   "src": "vi.wikipedia.org/wiki/Nh%C3%A0_L%C3%BD"
+   "src": "vi.wikipedia.org/wiki/Nh%C3%A0_L%C3%BD (specific years of the dykes/canals removed after fact-check: the 'Nhu Nguyet dyke 1077' was in fact a defence line, not a farm dyke)"
   },
   {
    "id": "ly_school",
@@ -367,13 +368,14 @@
    "id": "ly_travel",
    "p": "ly",
    "t": "travel",
-   "kind": "true",
+   "kind": "disputed",
    "icon": "boat",
-   "vi": "Triều Lý đào hoặc nạo vét kênh nhiều lần, như các năm 1029, 1051, 1089 và 1192. Đua thuyền là một thú vui chung của dân.",
-   "en": "The Ly dug or dredged canals many times, in 1029, 1051, 1089 and 1192. Boat racing was a popular public pastime.",
+   "vi": "Tư liệu về việc đi lại thường ngày của dân thời Lý còn ít. Chỉ biết sông ngòi là đường giao thông quan trọng, và đua thuyền là một thú vui chung của dân.",
+   "en": "There is little evidence on everyday travel in Ly times. We only know that rivers were important routes and that boat racing was a popular pastime.",
    "now_vi": "Ngày nay có hội đua thuyền ở nhiều làng ven sông.",
    "now_en": "Today boat races are still held in many river villages.",
-   "src": "vi.wikipedia.org/wiki/Nh%C3%A0_L%C3%BD"
+   "src": "vi.wikipedia.org/wiki/Nh%C3%A0_L%C3%BD (boat racing). The list of canal-digging years (1029, 1051, 1089, 1192) was removed: a search for Toan thu confirmation found none.",
+   "thin": true
   },
   {
    "id": "tran_food",
@@ -393,11 +395,12 @@
    "t": "clothing",
    "kind": "disputed",
    "icon": "tunic",
-   "vi": "Theo một số nghiên cứu, áo tứ thân có thể bắt nguồn từ thời Lý-Trần. Một loại áo cổ tròn bốn mảnh (áo tứ điên) có cả nam và nữ mặc. Đàn ông thường để tóc ngắn hoặc cạo đầu.",
-   "en": "Some studies say the four-panel 'ao tu than' may date from the Ly-Tran era. A round-neck four-panel garment was worn by men and women. Men often kept short hair or shaved their heads.",
+   "vi": "Chưa có tư liệu chắc chắn về áo quần thường ngày thời Trần. Sử chép rằng khi chống quân Nguyên, nhiều quân sĩ xăm hai chữ \"Sát Thát\" lên cánh tay, nghĩa là giết giặc Thát.",
+   "en": "There is no firm record of everyday clothing in Tran times. The chronicles say that during the war against the Yuan many soldiers tattooed the two words \"Sat That\" (kill the Tartars) on their arms.",
    "now_vi": "Ngày nay áo tứ thân thường thấy ở lễ hội và biểu diễn.",
    "now_en": "Today the ao tu than is seen at festivals and performances.",
-   "src": "en.wikipedia.org/wiki/Vietnamese_clothing (many sentences are uncited) (this part is tagged 'dubious'; a teacher must check)"
+   "src": "Replaces the old 'ao tu than from Ly-Tran' lines, which were tagged dubious on Wikipedia and unverified. Sat That tattoo: Dai Viet su ky toan thu as cited by vietnammonpaysnatal.fr (Le tatouage) and widely in Vietnamese histories; checked in only one fetched source.",
+   "thin": true
   },
   {
    "id": "tran_house",
@@ -418,11 +421,11 @@
    "t": "work",
    "kind": "true",
    "icon": "plough",
-   "vi": "Năm 1244, vua Trần Thái Tông cho đắp đê dọc sông Hồng, người mất ruộng vì đê được đền. Xưởng đóng được thuyền lớn 100 mái chèo, nghề dệt gấm và thủ công phát triển.",
-   "en": "In 1244 King Tran Thai Tong had dykes built along the Red River, and people who lost fields were paid back. Shipyards built large 100-oar boats, and weaving and crafts grew.",
+   "vi": "Năm 1248, vua Trần Thái Tông cho đắp đê dọc sông Hồng (đê Đỉnh Nhĩ, tức đê Quai Vạc), người mất ruộng vì đê được đền. Nghề dệt gấm và thủ công phát triển.",
+   "en": "In 1248 King Tran Thai Tong had a large dyke built along the Red River (the Dinh Nhi, or Quai Vac, dyke), and people who lost fields were paid back. Weaving and crafts grew.",
    "now_vi": "Ngày nay hệ thống đê sông Hồng vẫn bảo vệ đồng bằng khỏi lũ.",
    "now_en": "Today dykes still protect the delta from Red River floods.",
-   "src": "en.wikipedia.org/wiki/Tr%E1%BA%A7n_dynasty (some books give 1248)"
+   "src": "Dai Viet su ky toan thu (1248, Dinh Nhi dyke) via Vietnamese articles and the Japanese Journal of Southeast Asian Studies paper; en.wikipedia.org/wiki/Tr%E1%BA%A7n_dynasty. Earlier '1244' and '100-oar boats' lines removed: not confirmed."
   },
   {
    "id": "tran_school",
@@ -430,11 +433,11 @@
    "t": "school",
    "kind": "disputed",
    "icon": "scroll",
-   "vi": "Năm 1282, Hàn Thuyên làm bài thơ chữ Nôm sớm nhất còn được ghi lại. Phật giáo rất thịnh, và những bài học Nho giáo đầu tiên thường được dạy ở chùa.",
-   "en": "In 1282 Han Thuyen wrote the earliest recorded poem in Nom script. Buddhism was strong, and early Confucian lessons were often taught at pagodas.",
+   "vi": "Theo Đại Việt sử ký toàn thư, năm 1282 Nguyễn Thuyên làm bài văn ném xuống sông Hồng đuổi cá sấu nên được vua ban tên Hàn Thuyên. Ông được cho là người đầu tiên làm thơ phú bằng chữ Nôm, nhưng tác phẩm của ông không còn. Phật giáo rất thịnh thời Trần.",
+   "en": "According to the Dai Viet su ky toan thu, in 1282 Nguyen Thuyen wrote a text and threw it into the Red River to drive away crocodiles, so the king gave him the name Han Thuyen. He is said to be the first to write verse in Nom script, but none of his work survives. Buddhism was strong in Tran times.",
    "now_vi": "Ngày nay ta viết tiếng Việt bằng chữ quốc ngữ, không còn dùng chữ Nôm hằng ngày.",
    "now_en": "Today we write Vietnamese in quoc ngu; Nom is no longer used every day.",
-   "src": "en.wikipedia.org/wiki/Tr%E1%BA%A7n_dynasty (1282 by old chronicle tradition)"
+   "src": "Dai Viet su ky toan thu on Nguyen Thuyen (crocodile text 1282); en.wikipedia.org/wiki/Nguy%E1%BB%85n_Thuy%C3%AAn; vnexpress.net (Nguyen Thuyen va van hoc Nom). That the crocodile text was in Nom and that he was the first Nom poet rest on later tradition: kept as disputed."
   },
   {
    "id": "tran_travel",
@@ -442,11 +445,11 @@
    "t": "travel",
    "kind": "true",
    "icon": "boat",
-   "vi": "Vân Đồn là cảng ven biển, nơi thương nhân Quảng Đông và Phúc Kiến đến buôn bán. Xưởng đóng thuyền làm cả thuyền lớn 100 mái chèo.",
-   "en": "Van Don was a coastal port where merchants from Guangdong and Fujian came to trade. Shipyards built large 100-oar boats.",
+   "vi": "Vân Đồn là cảng ven biển nơi thuyền buôn nước ngoài đến buôn bán. Toàn thư chép năm 1149 thuyền buôn từ Trảo Oa (Java), Lộ Lạc và Xiêm La xin đỗ ở đây, và năm 1345 vua Trần nâng Vân Đồn từ trang lên thành trấn.",
+   "en": "Van Don was a coastal port where foreign trading ships came. The Toan thu says that in 1149 merchants from Java, Lo Lac and Siam asked to land there, and in 1345 the Tran king raised Van Don from an estate to a garrison town.",
    "now_vi": "Ngày nay Quảng Ninh có cảng biển và sân bay Vân Đồn.",
    "now_en": "Today Quang Ninh has sea ports and Van Don airport.",
-   "src": "en.wikipedia.org/wiki/Tr%E1%BA%A7n_dynasty"
+   "src": "vjol.info.vn Khao co hoc 2023 (citing Toan thu 1149); Sun Paradise/Quang Ninh history page (1345). 'Merchants from Guangdong and Fujian' removed: could not be verified for the Tran era."
   },
   {
    "id": "holeso_food",
@@ -464,13 +467,13 @@
    "id": "holeso_clothing",
    "p": "holeso",
    "t": "clothing",
-   "kind": "true",
+   "kind": "disputed",
    "icon": "tunic",
-   "vi": "Thời Minh đô hộ (1407-1427), quan nhà Minh bắt người Việt ăn mặc và để tóc theo kiểu Trung Hoa. Sau đó một sắc lệnh năm 1474 cấm mặc áo và để tóc theo kiểu người nước ngoài.",
-   "en": "Under Ming rule (1407-1427), Ming officials made Vietnamese people dress and wear their hair in Chinese style. Later, an edict of 1474 banned foreign clothes and hairstyles.",
+   "vi": "Theo các sách sử, thời Minh đô hộ (1407-1427), nhà Minh ép người Việt ăn mặc và để tóc theo kiểu Trung Hoa. Chi tiết cụ thể còn được các nhà sử học bàn.",
+   "en": "Histories say that under Ming rule (1407-1427) the Ming pressed Vietnamese people to dress and wear their hair in Chinese style. Historians still discuss the details.",
    "now_vi": "Ngày nay ai cũng được chọn kiểu áo, kiểu tóc của mình.",
    "now_en": "Today everyone may choose their own clothes and hairstyle.",
-   "src": "en.wikipedia.org/wiki/Vietnamese_clothing (many sentences are uncited)"
+   "src": "Fourth Era of Northern Domination (en.wikipedia.org) and Vietnamese histories on Ming assimilation policy; a web search could not confirm specific orders. The '1474 edict' line was removed: no source found."
   },
   {
    "id": "holeso_house",
@@ -540,8 +543,8 @@
    "t": "clothing",
    "kind": "true",
    "icon": "tunic",
-   "vi": "Năm 1744 chúa Nguyễn Phúc Khoát ra lệnh cho nam nữ ở triều Đàng Trong mặc quần và áo dài cài khuy phía trước. Lê Quý Đôn coi đây là hình dạng tiền thân của áo dài.",
-   "en": "In 1744 Lord Nguyen Phuc Khoat ordered men and women at his court in the south to wear trousers and a gown fastened with front buttons. Le Quy Don saw it as an early form of the ao dai.",
+   "vi": "Năm 1744 chúa Nguyễn Phúc Khoát ra lệnh cho nam nữ ở triều Đàng Trong mặc quần và áo dài cài khuy phía trước. Lê Quý Đôn có ghi lại chuyện này, và nhiều người coi đó là hình dạng tiền thân của áo dài.",
+   "en": "In 1744 Lord Nguyen Phuc Khoat ordered men and women at his court in the south to wear trousers and a gown fastened with front buttons. Le Quy Don recorded this, and many people see it as an early form of the ao dai.",
    "now_vi": "Ngày nay áo dài được mặc trong lễ Tết, cưới hỏi và nhiều dịp trang trọng.",
    "now_en": "Today the ao dai is worn at Tet, weddings and other formal occasions.",
    "src": "en.wikipedia.org/wiki/Ao_dai; en.wikipedia.org/wiki/Vietnamese_clothing (many sentences are uncited)"
@@ -576,11 +579,11 @@
    "t": "school",
    "kind": "true",
    "icon": "scroll",
-   "vi": "Quốc Tử Giám hoạt động đến năm 1779. Bia tiến sĩ ở Văn Miếu ghi các khoa thi từ năm 1442 đến 1779. Việc dựng bia bắt đầu từ năm 1484.",
-   "en": "The Imperial Academy ran until 1779. Doctoral stelae at the Temple of Literature record exams from 1442 to 1779. Building the stelae began in 1484.",
-   "now_vi": "Ngày nay các bia tiến sĩ ở Văn Miếu là Di sản Tư liệu Thế giới của UNESCO (2011).",
-   "now_en": "Today the doctoral stelae at the Temple of Literature are on UNESCO's Memory of the World list (2011).",
-   "src": "en.wikipedia.org/wiki/Temple_of_Literature,_Hanoi"
+   "vi": "Bia tiến sĩ ở Văn Miếu ghi các khoa thi từ năm 1442 đến 1779, tổng cộng 82 bia. Việc dựng bia bắt đầu từ năm 1484.",
+   "en": "The doctoral stelae at the Temple of Literature record exams from 1442 to 1779, 82 stelae in all. Building the stelae began in 1484.",
+   "now_vi": "Ngày nay bia tiến sĩ ở Văn Miếu được UNESCO ghi vào danh sách Ký ức Thế giới (năm 2011).",
+   "now_en": "Today the doctoral stelae at the Temple of Literature are on UNESCO's Memory of the World register (2011).",
+   "src": "en.wikipedia.org/wiki/Temple_of_Literature,_Hanoi; en.wikipedia.org/wiki/Stone_stele_records_of_imperial_examinations_of_the_L%C3%AA_and_M%E1%BA%A1c_dynasties; thanglong.chinhphu.vn (Asia-Pacific register 2010, international register 26 May 2011). 'Imperial Academy ran until 1779' removed: not verified."
   },
   {
    "id": "trinhnguyen_travel",
@@ -613,11 +616,11 @@
    "t": "clothing",
    "kind": "disputed",
    "icon": "tunic",
-   "vi": "Triều Nguyễn dùng áo ngũ thân cổ đứng và quần. Theo một nguồn, vua Minh Mạng cấm mặc váy. Áo tràng vạt vẫn còn được dùng.",
-   "en": "The Nguyen court used the five-panel ao ngu than with a standing collar, and trousers. One source says King Minh Mang banned skirts. The cross-collared robe stayed in use.",
+   "vi": "Triều Nguyễn thường dùng áo ngũ thân cổ đứng và quần. Vua Minh Mạng ra lệnh cho phụ nữ mặc quần có đáy thay cho quần váy không đáy; dân gian phản ứng bằng ca dao (các tài liệu ghi năm khác nhau: 1822, 1827 hoặc 1828).",
+   "en": "Under the Nguyen the five-panel ao ngu than with a standing collar and trousers was common. King Minh Mang ordered women to wear trousers with a seam in place of open-bottom wrap-skirts, and people answered with folk verses (sources give different years: 1822, 1827 or 1828).",
    "now_vi": "Ngày nay áo dài vẫn có dáng cổ đứng.",
    "now_en": "Today the ao dai still has a standing collar.",
-   "src": "en.wikipedia.org/wiki/Vietnamese_clothing (many sentences are uncited) (a teacher must check)"
+   "src": "en.wikipedia.org/wiki/%C3%81o_ng%C5%A9_th%C3%A2n; en.wikipedia.org/wiki/Minh_M%E1%BA%A1ng; news.baothuathienhue.vn 'Costume in the old days'. Earlier 'banned skirts' wording corrected to the trouser order. Teacher check still advised."
   },
   {
    "id": "taysonnguyen_house",
@@ -757,11 +760,11 @@
    "t": "clothing",
    "kind": "true",
    "icon": "tunic",
-   "vi": "Sau năm 1975, áo dài ít được mặc ngoài đám cưới và dịp trang trọng. Từ cuối thập niên 1980, nhiều cơ quan và trường học lại dùng áo dài làm đồng phục.",
-   "en": "After 1975 the ao dai was rarely worn outside weddings and formal events. From the late 1980s many offices and schools used it as a uniform again.",
+   "vi": "Sau năm 1975 áo dài ít được mặc ngoài đám cưới và dịp trang trọng. Sau Đổi Mới, áo dài được mặc trở lại nhiều hơn, và nhiều trường học dùng làm đồng phục cho nữ sinh.",
+   "en": "After 1975 the ao dai was rarely worn outside weddings and formal events. After Doi Moi it came back, and many schools use it as a uniform for girls.",
    "now_vi": "Ngày nay nhiều học sinh nữ ở miền Nam mặc áo dài trắng đến trường.",
    "now_en": "Today many schoolgirls in the south wear a white ao dai to school.",
-   "src": "en.wikipedia.org/wiki/Ao_dai"
+   "src": "en.wikipedia.org/wiki/Ao_dai (exact decade of the revival not given in this card because sources are loose)"
   },
   {
    "id": "hiendai_house",

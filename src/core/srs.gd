@@ -7,6 +7,9 @@ const KEY := "daily_srs"
 ## Days to wait after a correct review at stage 0 and 1 (0 -> +3 -> +7). Correct at stage 2 = learnt.
 const GAPS := [3, 4]
 const MAX_WAIT := 7
+## Confident-but-wrong cards (confidence rating on) come back sooner: 0 -> +1 -> +2.
+const FAST_GAPS := [1, 2]
+const CL := preload("res://src/core/confidence_logic.gd")
 
 
 ## Day number of a local date; defaults to today on this device.
@@ -34,17 +37,32 @@ static func cards() -> Dictionary:
 
 ## Call for every answered question. A miss (re)starts the schedule; a correct answer only
 ## advances a card that is due, so answering early does not skip the waiting.
-static func record(qid: String, ok: bool, day: int = -1) -> void:
+## stars (0 = not rated) is the optional confidence rating, see confidence_logic.gd: sure + wrong
+## uses the shorter FAST_GAPS; right but unsure stays in review one more day instead of advancing.
+static func record(qid: String, ok: bool, day: int = -1, stars: int = 0) -> void:
 	if qid == "":
 		return
 	var today := day if day >= 0 else day_number()
 	var c := cards()
-	if not ok:
+	var oc := CL.outcome(ok, stars)
+	if oc == "sure_wrong":
+		c[qid] = {"stage": 0, "due": today, "fast": true}
+	elif not ok:
 		c[qid] = {"stage": 0, "due": today}
+	elif oc == "unsure_right":
+		if not c.has(qid):
+			c[qid] = {"stage": 0, "due": today + 1}
+		elif is_due(c[qid], today):
+			(c[qid] as Dictionary)["due"] = today + 1
+		else:
+			return
 	elif c.has(qid) and is_due(c[qid], today):
 		var stage := int(c[qid]["stage"])
+		var fast: bool = bool(c[qid].get("fast", false))
 		if stage >= GAPS.size():
 			c.erase(qid)
+		elif fast:
+			c[qid] = {"stage": stage + 1, "due": today + int(FAST_GAPS[stage]), "fast": true}
 		else:
 			c[qid] = {"stage": stage + 1, "due": today + int(GAPS[stage])}
 	else:

@@ -3,7 +3,7 @@
   {
    "id": "nam_quoc",
    "title": {"vi": "Nam quốc sơn hà", "en": "Nam quoc son ha (Mountains and Rivers of the South)"},
-   "author": {"vi": "Tương truyền của Lý Thường Kiệt", "en": "Traditionally credited to Ly Thuong Kiet"},
+   "author": {"vi": "Khuyết danh (tương truyền Lý Thường Kiệt)", "en": "Anonymous (traditionally credited to Ly Thuong Kiet)"},
    "year": {"vi": "1077", "en": "1077"},
    "kind": "legend",
    "form": {"vi": "Nguyên văn phiên âm Hán-Việt", "en": "Original text, Sino-Vietnamese reading"},
@@ -16,7 +16,7 @@
    ],
    "modern": {"vi": "Sông núi nước Nam, vua Nam ở. Ranh giới đã được định rõ ràng trong sách trời. Cớ sao quân giặc dám sang xâm phạm? Chúng bay rồi sẽ thấy mình thất bại thảm hại.", "en": ""},
    "translation": {"vi": "", "en": "The rivers and mountains of the South are where the Southern emperor lives. This is clearly written in the Book of Heaven. Why do you invaders come to attack us? You will soon see yourselves defeated."},
-   "about": {"vi": "Bài thơ gắn với cuộc kháng chiến chống quân Tống năm 1077 trên sông Như Nguyệt. Theo truyền thống, người ta cho là của Lý Thường Kiệt, nhưng tác giả thật sự không được ghi chắc chắn (có chỗ ghi khuyết danh); chuyện bài thơ được ngâm vang trong đêm bên sông là truyền thuyết. Cuộc kháng chiến năm 1077 là có thật.", "en": "The poem goes with the 1077 war against the Song army at the Nhu Nguyet river. Tradition credits it to Ly Thuong Kiet, but the real author is not certain (some sources list it as anonymous), and the story of it being chanted aloud by night beside the river is a legend. The 1077 war itself is real."},
+   "about": {"vi": "Bài thơ gắn với cuộc kháng chiến chống quân Tống năm 1077 trên sông Như Nguyệt. Theo truyền thống, người ta cho là của Lý Thường Kiệt, nhưng tác giả thật sự không rõ: nhiều sách giáo khoa nay ghi khuyết danh, và có nhà nghiên cứu đề xuất những người khác. Ngay cả thời điểm cũng được bàn: một số sách cũ gắn bài thơ với cuộc chống quân Tống năm 981 của Lê Hoàn. Chuyện thần sông ngâm bài thơ giữa đêm là truyền thuyết. Cuộc kháng chiến năm 1077 là có thật.", "en": "The poem goes with the 1077 war against the Song army at the Nhu Nguyet river. Tradition credits it to Ly Thuong Kiet, but the real author is unknown: many school textbooks now list it as anonymous and some scholars propose other people. Even the date is debated: some older books link the poem to Le Hoan's 981 war against the Song. The story of river spirits chanting it at night is a legend. The 1077 war itself is real."},
    "terms": [
     {"w": "sơn hà", "vi": "Sông núi, tức đất nước.", "en": "Rivers and mountains: the country."},
     {"w": "Nam đế", "vi": "Vua nước Nam (đế là vua ngang hàng với vua phương Bắc).", "en": "The Southern emperor (an emperor equal to the one in the North)."},
@@ -75,7 +75,7 @@
    ],
    "modern": {"vi": "Ta ngày không muốn ăn, đêm không ngủ được, đau lòng như bị cắt ruột, nước mắt tuôn rơi. Ta chỉ tức giận vì chưa thể trả thù quân giặc. Dù phải chết nơi chiến trường, ta cũng cam lòng.", "en": ""},
    "translation": {"vi": "", "en": "Day after day I cannot eat, night after night I cannot sleep; my heart aches as if cut, and tears pour down. I am only angry that I have not yet been able to punish the invaders. Even if my body must lie on the open field, wrapped in a horse hide, I will accept it."},
-   "about": {"vi": "Hịch là bài văn kêu gọi, thúc giục. Theo truyền thống, Trần Hưng Đạo (Trần Quốc Tuấn) viết bài này cuối thế kỷ XIII để khích lệ tướng sĩ trước cuộc kháng chiến chống Mông–Nguyên. Bản gốc bằng chữ Hán; đoạn trích là bản dịch tiếng Việt.", "en": "A hich is a call to arms. Tradition says Tran Hung Dao (Tran Quoc Tuan) wrote it in the late 13th century to inspire his officers before the war against the Mongol-Yuan army. The original is in classical Chinese; the excerpt is a Vietnamese translation."},
+   "about": {"vi": "Hịch là bài văn kêu gọi, thúc giục. Theo truyền thống, Trần Hưng Đạo (Trần Quốc Tuấn) viết bài này cuối thế kỷ XIII để khích lệ tướng sĩ, thường được đặt vào lúc chuẩn bị cuộc kháng chiến lần hai chống Mông–Nguyên (1285); năm soạn chính xác còn được bàn. Bản gốc bằng chữ Hán; đoạn trích là bản dịch tiếng Việt.", "en": "A hich is a call to arms. Tradition says Tran Hung Dao (Tran Quoc Tuan) wrote it in the late 13th century to inspire his officers, usually placed while preparing for the second war against the Mongol-Yuan army (1285); the exact year is debated. The original is in classical Chinese; the excerpt is a Vietnamese translation."},
    "terms": [
     {"w": "đầm đìa", "vi": "Chảy ra thật nhiều.", "en": "Flowing freely."},
     {"w": "căm-tức", "vi": "Giận và ghét rất sâu.", "en": "Deep anger and hatred."},

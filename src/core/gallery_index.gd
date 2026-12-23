@@ -9,6 +9,9 @@ const MAX_SENTENCES := 2
 const MAX_CHARS := 230
 
 static var _exists: Dictionary = {}
+static var _base: Array = []      # the part of every item that never changes: {ep, ep_title, art, caption, vo}
+static var _base_eps := -1        # Data.episodes.size() the base was built for
+static var _vo_found: Dictionary = {}  # voice paths seen to exist (a mounted voice pack never goes away)
 
 
 static func has_art(key: String) -> bool:
@@ -20,11 +23,38 @@ static func has_art(key: String) -> bool:
 
 
 ## All items in episode order. Per episode: card, backdrop, then the story beats in order. No duplicates.
+## The captions (sentence splitting is slow in GDScript) are worked out once; only `unlocked` and `voice`,
+## which can change while the game runs, are looked at on every call. Every item is a fresh Dictionary.
 static func build() -> Array:
+	if _base_eps != Data.episodes.size():
+		_base = _build_base()
+		_base_eps = Data.episodes.size()
+	var out: Array = []
+	var done_of: Dictionary = {}
+	for b: Dictionary in _base:
+		var id: String = b["ep"]
+		if not done_of.has(id):
+			done_of[id] = Save.episode_done(id)
+		out.append({"ep": id, "ep_title": b["ep_title"], "art": b["art"], "caption": b["caption"],
+			"unlocked": done_of[id], "voice": _voice(str(b["vo"]))})
+	return out
+
+
+static func _voice(path: String) -> String:
+	if path == "":
+		return ""
+	if _vo_found.has(path):
+		return path
+	if ResourceLoader.exists(path):
+		_vo_found[path] = true
+		return path
+	return ""
+
+
+static func _build_base() -> Array:
 	var out: Array = []
 	for ep in Data.episodes:
 		var id := str(ep.get("id", ""))
-		var done := Save.episode_done(id)
 		var art: Dictionary = ep.get("art", {})
 		var blurb: Variant = ep.get("blurb", {})
 		var seen: Dictionary = {}
@@ -32,8 +62,7 @@ static func build() -> Array:
 			if seen.has(key) or not has_art(key):
 				return
 			seen[key] = true
-			out.append({"ep": id, "ep_title": ep.get("title", ""), "art": key, "caption": caption,
-				"unlocked": done, "voice": voice})
+			out.append({"ep": id, "ep_title": ep.get("title", ""), "art": key, "caption": caption, "vo": voice})
 		for k: String in ["card", "bg"]:
 			add.call(str(art.get(k, "")), _shorten_pair(blurb), "")
 		for part: String in ["intro", "outro"]:
@@ -41,7 +70,7 @@ static func build() -> Array:
 			for i in beats.size():
 				var b: Dictionary = beats[i]
 				var vo := "%s%s_%s%d.mp3" % [VO_DIR, id, part, i]
-				add.call(str(b.get("art", "")), _shorten_pair(b.get("text", "")), vo if ResourceLoader.exists(vo) else "")
+				add.call(str(b.get("art", "")), _shorten_pair(b.get("text", "")), vo)
 	return out
 
 
@@ -67,15 +96,17 @@ static func _shorten(s: String) -> String:
 	s = s.strip_edges().replace("\n", " ")
 	var out := ""
 	var n := 0
-	var cur := ""
-	for i in s.length():
-		cur += s[i]
-		var end := s[i] in ".!?…" and (i + 1 >= s.length() or s[i + 1] == " ")
+	var start := 0
+	var len := s.length()
+	for i in len:
+		var ch := s.unicode_at(i)
+		var end := (ch == 46 or ch == 33 or ch == 63 or ch == 0x2026) and (i + 1 >= len or s.unicode_at(i + 1) == 32)  # . ! ? …
 		if end:
+			var cur := s.substr(start, i - start + 1)
 			if out != "" and out.length() + cur.length() + 1 > MAX_CHARS:
 				break
 			out = (out + " " + cur.strip_edges()).strip_edges()
-			cur = ""
+			start = i + 1
 			n += 1
 			if n >= MAX_SENTENCES:
 				break

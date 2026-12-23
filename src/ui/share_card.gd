@@ -85,6 +85,11 @@ func rebuild() -> void:
 	st = SC.collect(SC.hide_name())
 	_caption = SC.caption(st)
 	img = SC.render(SC.build(st, style))
+	if (img == null or img.is_empty()) and style != "achieve":
+		# A style that cannot be drawn must not trap the screen: fall back to the default one and forget it.
+		style = "achieve"
+		Save.set_v("sc_style", style)
+		img = SC.render(SC.build(st, style))
 	if img == null or img.is_empty():
 		_status.text = Loc.t("sc_fail")
 		return

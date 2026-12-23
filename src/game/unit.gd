@@ -39,8 +39,36 @@ var face := 1.0                # land sprites: 1 = facing right, -1 = facing lef
 var armor := 0.0               # damage reduction while NOT stuck on a stake
 
 
+# What _draw() depends on, as last drawn. A unit that stands still with nothing changing is not redrawn.
+var _d_hp := -1.0
+var _d_max_hp := -1.0
+var _d_fog := -1.0
+var _d_head := 1e9
+var _d_tint := Color(-1, -1, -1, -1)
+var _d_tex: Texture2D = null
+var _d_tex_h := -1.0
+var _d_radius := -1.0
+var _d_moving := false
+
+
 func _process(delta: float) -> void:
+	var animating := flash > 0.0 or stuck_t > 0.0   # flash fades, a stuck boat wobbles: redraw every frame
 	flash = maxf(0.0, flash - delta * 4.0)
+	var moving := land and vel.length_squared() > 625.0   # walking bob / step is Time-based: 30 Hz is plenty
+	var dirty := animating or moving != _d_moving or (moving and (Engine.get_process_frames() & 1) == 0) \
+			or hp != _d_hp or max_hp != _d_max_hp or fog_alpha != _d_fog or heading != _d_head \
+			or tex != _d_tex or tex_h != _d_tex_h or radius != _d_radius or tint != _d_tint
+	if not dirty:
+		return
+	_d_hp = hp
+	_d_max_hp = max_hp
+	_d_fog = fog_alpha
+	_d_head = heading
+	_d_tint = tint
+	_d_tex = tex
+	_d_tex_h = tex_h
+	_d_radius = radius
+	_d_moving = moving
 	queue_redraw()
 
 

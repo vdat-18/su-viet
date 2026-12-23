@@ -27,6 +27,8 @@ var _by_gid: Dictionary = {}   # group id -> current squad
 var _sq_of: Dictionary = {}    # unit instance id -> squad
 var _rout: Dictionary = {}     # unit instance id -> {"u": Unit, "dir": Vector2, "t": float}
 var _t := 0.0
+var _prune_t := 0.0
+var _was_visible := true
 var _auto_gid := -1            # ids for enemies spawned without a "group" meta
 
 
@@ -139,10 +141,14 @@ func update(delta: float) -> void:
 	if run == null:
 		return
 	_t += delta
-	# forget units that left without dying (escaped, breached, cleared at the end of a wave)
-	for id in _sq_of.keys():
-		if instance_from_id(id) == null:
-			_sq_of.erase(id)
+	# forget units that left without dying (escaped, breached, cleared at the end of a wave); twice a second is plenty
+	_prune_t -= delta
+	if _prune_t <= 0.0:
+		_prune_t = 0.5
+		for id in _sq_of.keys():
+			if instance_from_id(id) == null:
+				_sq_of.erase(id)
+	var visible_now := not _rout.is_empty()   # white flags
 	for sq in squads.duplicate():
 		var before: int = sq["members"].size()
 		var alive: Array = []
@@ -158,8 +164,12 @@ func update(delta: float) -> void:
 				_by_gid.erase(sq["gid"])
 			continue
 		var off = sq["officer"]
+		if off != null and is_instance_valid(off):
+			visible_now = true   # banner
 		if off != null and is_instance_valid(off) and not sq["routing"]:
 			sq["morale"] = minf(1.0, float(sq["morale"]) + RECOVER * delta)
+		if _t - float(sq["born"]) < LINK_TIME:
+			visible_now = true   # link lines
 		sq["lag"] = _lag(sq)
 	for id in _rout.keys():
 		var r: Dictionary = _rout[id]
@@ -171,7 +181,9 @@ func update(delta: float) -> void:
 		if float(r["t"]) > ROUT_FAILSAFE and run.enemies.has(u) and run.has_method("_remove_enemy"):
 			_rout.erase(id)
 			run._remove_enemy(u, false)
-	queue_redraw()
+	if visible_now or _was_visible or not _rout.is_empty():
+		queue_redraw()   # nothing to draw (no banner, flag or link line): leave the node alone
+	_was_visible = visible_now
 
 
 func morale() -> float:
@@ -327,6 +339,8 @@ func _rout_unit(e) -> void:
 
 # ---------------------------------------------------------------- steering
 func _goal_pos(e) -> Vector2:
+	if int(run.get("goal_for_id")) == e.get_instance_id():
+		return run.goal_for_pos   # set by run._update_enemies for this very enemy, this frame
 	if run.has_method("_goal_for"):
 		var g = run._goal_for(e)
 		if g != null and is_instance_valid(g):

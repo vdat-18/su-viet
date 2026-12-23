@@ -1,0 +1,1505 @@
+{
+ "note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Mỗi mục có ít nhất hai nguồn (xem docs/research/women_history.md). Nhãn: đã kiểm chứng, truyền thuyết, truyền thống địa phương, còn tranh luận.",
+  "en": "Draft, needs a teacher's review. Each entry has at least two sources (see docs/research/women_history.md). Labels: verified, legend, local tradition, debated."
+ },
+ "eras": [
+  {
+   "id": "e1",
+   "name": {
+    "vi": "Dựng nước và Bắc thuộc",
+    "en": "Founding and Northern Domination"
+   },
+   "span": {
+    "vi": "đến thế kỷ X",
+    "en": "to the 10th century"
+   }
+  },
+  {
+   "id": "e2",
+   "name": {
+    "vi": "Đinh, Lý, Trần",
+    "en": "Dinh, Ly and Tran"
+   },
+   "span": {
+    "vi": "thế kỷ X–XIV",
+    "en": "10th-14th century"
+   }
+  },
+  {
+   "id": "e3",
+   "name": {
+    "vi": "Hồ, Lê và Nam – Bắc phân tranh",
+    "en": "Ho, Le and the divided country"
+   },
+   "span": {
+    "vi": "thế kỷ XV–XVIII",
+    "en": "15th-18th century"
+   }
+  },
+  {
+   "id": "e4",
+   "name": {
+    "vi": "Tây Sơn và nhà Nguyễn",
+    "en": "Tay Son and Nguyen"
+   },
+   "span": {
+    "vi": "cuối thế kỷ XVIII – XIX",
+    "en": "late 18th-19th century"
+   }
+  },
+  {
+   "id": "e5",
+   "name": {
+    "vi": "Pháp thuộc",
+    "en": "French colonial period"
+   },
+   "span": {
+    "vi": "1858–1945",
+    "en": "1858-1945"
+   }
+  },
+  {
+   "id": "e6",
+   "name": {
+    "vi": "Kháng chiến và hiện đại",
+    "en": "Resistance wars and modern times"
+   },
+   "span": {
+    "vi": "1945 đến nay",
+    "en": "1945 to today"
+   }
+  }
+ ],
+ "women": [
+  {
+   "id": "au_co",
+   "era": "e1",
+   "name": {
+    "vi": "Âu Cơ",
+    "en": "Au Co"
+   },
+   "years": {
+    "vi": "thời Hùng Vương (truyền thuyết)",
+    "en": "Hung Kings era (legend)"
+   },
+   "uncertain": true,
+   "label": "legend",
+   "episode": "ep01_hongbang",
+   "person": "",
+   "who": {
+    "vi": "Nhân vật trong truyền thuyết Hồng Bàng, được kể là mẹ của trăm người con. Truyện kể bà kết duyên với Lạc Long Quân.",
+    "en": "A figure of the Hong Bang legends, said to be the mother of a hundred children. The tale says she married Lac Long Quan."
+   },
+   "why": {
+    "vi": "Truyện của bà là nguồn gốc của cách nói \"con Rồng cháu Tiên\" và nhắc người Việt rằng các cộng đồng cùng một cội nguồn.",
+    "en": "Her tale is the origin of the phrase \"children of the Dragon, grandchildren of the Fairy\" and reminds people that communities share one root."
+   },
+   "deed": {
+    "vi": "Theo truyền thuyết, sinh ra bọc trăm trứng; năm mươi con theo mẹ lên núi.",
+    "en": "In the legend, bore a sac of a hundred eggs; fifty children followed her to the mountains."
+   },
+   "clues": [
+    {
+     "vi": "Tên bà gắn với một bọc trăm trứng trong truyền thuyết.",
+     "en": "Her name is tied to a sac of a hundred eggs in a legend."
+    },
+    {
+     "vi": "Truyền thuyết kể bà thuộc dòng Tiên và kết duyên với Lạc Long Quân.",
+     "en": "The legend says she was of the fairy line and married Lac Long Quan."
+    },
+    {
+     "vi": "Khi hai vợ chồng chia tay, bà dẫn năm mươi người con lên miền núi.",
+     "en": "When the couple parted, she led fifty children to the mountains."
+    }
+   ],
+   "sources": [
+    "Lĩnh Nam chích quái, truyện Hồng Bàng thị",
+    "Đại Việt sử ký toàn thư, Ngoại kỷ",
+    "Wikipedia (en): Âu Cơ"
+   ],
+   "note": {
+    "vi": "Đây là truyền thuyết, không phải sự kiện sử học đã được kiểm chứng. Các bản kể khác nhau về nguồn gốc của bà.",
+    "en": "This is a legend, not a verified historical event. Versions differ on her origin."
+   }
+  },
+  {
+   "id": "trung_trac",
+   "era": "e1",
+   "name": {
+    "vi": "Trưng Trắc",
+    "en": "Trung Trac"
+   },
+   "years": {
+    "vi": "mất năm 43",
+    "en": "died in 43"
+   },
+   "uncertain": true,
+   "label": "true",
+   "episode": "ep04_haibatrung",
+   "person": "trung_sisters",
+   "who": {
+    "vi": "Con gái Lạc tướng Mê Linh. Khi chồng là Thi Sách bị thái thú Tô Định giết, bà cùng em dựng cờ khởi nghĩa ở cửa sông Hát vào mùa xuân năm 40.",
+    "en": "Daughter of the Lac lord of Me Linh. After her husband Thi Sach was killed by the governor To Dinh, she and her sister raised the revolt at the mouth of the Hat River in spring 40."
+   },
+   "why": {
+    "vi": "Cuộc khởi nghĩa giành lại nhiều thành trì, bà xưng vương, đóng đô ở Mê Linh. Đây là cuộc khởi nghĩa lớn đầu tiên chống Bắc thuộc do phụ nữ đứng đầu.",
+    "en": "The revolt took many citadels and she took the title of king, with her capital at Me Linh. It was the first great uprising against Northern rule led by women."
+   },
+   "deed": {
+    "vi": "Dựng cờ khởi nghĩa năm 40 và xưng vương ở Mê Linh.",
+    "en": "Raised the revolt in 40 and took the title of king at Me Linh."
+   },
+   "clues": [
+    {
+     "vi": "Bà sống ở thế kỷ thứ nhất, thời Bắc thuộc.",
+     "en": "She lived in the 1st century, under Northern rule."
+    },
+    {
+     "vi": "Chồng bà bị thái thú Tô Định giết hại.",
+     "en": "Her husband was killed by the governor To Dinh."
+    },
+    {
+     "vi": "Bà cùng em gái dựng cờ ở cửa sông Hát và đóng đô ở Mê Linh.",
+     "en": "With her younger sister she raised the banner at the Hat River and set her capital at Me Linh."
+    }
+   ],
+   "sources": [
+    "Đại Việt sử ký toàn thư, Ngoại kỷ",
+    "Wikipedia (en): Trưng sisters",
+    "Báo Nhân Dân: Hai Bà Trưng"
+   ],
+   "note": {
+    "vi": "Cách hai bà mất được chép khác nhau: sử Việt chép tự vẫn ở sông Hát năm 43, một số sử Trung Quốc chép bị bắt và chém. Bài thề bốn câu gán cho bà có trong sách thế kỷ XVII, không phải tư liệu đương thời.",
+    "en": "How the sisters died is recorded differently: Vietnamese histories say they drowned themselves in the Hat River in 43, some Chinese records say they were captured and beheaded. The four-line oath attributed to her comes from a 17th-century book, not a record of the time."
+   },
+   "pair": "trung_nhi"
+  },
+  {
+   "id": "trung_nhi",
+   "era": "e1",
+   "name": {
+    "vi": "Trưng Nhị",
+    "en": "Trung Nhi"
+   },
+   "years": {
+    "vi": "mất năm 43",
+    "en": "died in 43"
+   },
+   "uncertain": true,
+   "label": "true",
+   "episode": "ep04_haibatrung",
+   "person": "trung_sisters",
+   "who": {
+    "vi": "Em gái của Trưng Trắc. Bà cùng chị đứng đầu cuộc khởi nghĩa năm 40 chống thái thú Tô Định.",
+    "en": "Younger sister of Trung Trac. She stood with her sister at the head of the revolt of 40 against the governor To Dinh."
+   },
+   "why": {
+    "vi": "Hai chị em thường được nhắc chung là Hai Bà Trưng và được thờ ở nhiều đền trong cả nước. Các sách không thống nhất về chức vị của bà: có sách chép bà cùng làm vua, có sách chép bà ở vị trí phó.",
+    "en": "The two sisters are remembered together as the Trung Sisters and are worshipped in many temples. Books differ on her rank: some say she was co-ruler, others say deputy."
+   },
+   "deed": {
+    "vi": "Cùng chị dựng cờ khởi nghĩa năm 40 chống quân Hán.",
+    "en": "Raised the revolt of 40 with her sister against the Han."
+   },
+   "clues": [
+    {
+     "vi": "Bà là em gái của người đứng đầu cuộc khởi nghĩa mùa xuân năm 40.",
+     "en": "She was the younger sister of the leader of the spring revolt of 40."
+    },
+    {
+     "vi": "Tên bà luôn được nhắc cùng chị trong hai chữ \"Hai Bà\".",
+     "en": "Her name is always said together with her sister's in the words \"the Two Ladies\"."
+    },
+    {
+     "vi": "Theo sử cũ, hai chị em chiếm 65 thành rồi đóng đô ở Mê Linh.",
+     "en": "By the old histories the sisters took 65 citadels and set their capital at Me Linh."
+    }
+   ],
+   "sources": [
+    "Đại Việt sử ký toàn thư, Ngoại kỷ",
+    "Wikipedia (en): Trưng sisters",
+    "Báo Nhân Dân: Hai Bà Trưng"
+   ],
+   "note": {
+    "vi": "Cách hai bà mất được chép khác nhau giữa sử Việt và một số sử Trung Quốc.",
+    "en": "How the sisters died is recorded differently by Vietnamese and some Chinese histories."
+   },
+   "pair": "trung_trac"
+  },
+  {
+   "id": "le_chan",
+   "era": "e1",
+   "name": {
+    "vi": "Lê Chân",
+    "en": "Le Chan"
+   },
+   "years": {
+    "vi": "thế kỷ I (không rõ năm sinh, mất)",
+    "en": "1st century (birth and death unknown)"
+   },
+   "uncertain": true,
+   "label": "tradition",
+   "episode": "ep04_haibatrung",
+   "person": "",
+   "who": {
+    "vi": "Theo thần tích và truyền thuyết, bà là nữ tướng của Hai Bà Trưng, được giao trông coi vùng ven biển và lập ấp An Biên, nay thuộc Hải Phòng.",
+    "en": "By temple records and tradition she was a woman general of the Trung Sisters, put in charge of the coast, and founded the settlement of An Bien, now part of Hai Phong."
+   },
+   "why": {
+    "vi": "Người dân Hải Phòng thờ bà ở đền Nghè và mở lễ hội hằng năm, coi bà là vị thành hoàng của vùng đất cảng.",
+    "en": "People of Hai Phong honour her at Nghe Temple and hold a yearly festival, treating her as the guardian spirit of the port city."
+   },
+   "deed": {
+    "vi": "Theo thần tích, giữ vùng biển cho Hai Bà Trưng và lập ấp An Biên.",
+    "en": "By tradition, guarded the coast for the Trung Sisters and founded An Bien."
+   },
+   "clues": [
+    {
+     "vi": "Người dân thành phố cảng Hải Phòng mở lễ hội về bà mỗi năm.",
+     "en": "The people of the port city of Hai Phong hold a festival for her each year."
+    },
+    {
+     "vi": "Bà được thờ ở đền Nghè và coi là thành hoàng của vùng đất cảng.",
+     "en": "She is honoured at Nghe Temple as the guardian spirit of the port."
+    },
+    {
+     "vi": "Theo thần tích, bà là nữ tướng của Hai Bà Trưng, trấn giữ miền biển.",
+     "en": "By temple records she was a woman general of the Trung Sisters, holding the coast."
+    }
+   ],
+   "sources": [
+    "Báo Nhân Dân: Lễ hội Nữ tướng Lê Chân",
+    "Báo Tiền Phong: Khai mạc lễ hội Nữ tướng Lê Chân",
+    "Báo Pháp luật: Sự tích truyền kỳ về nữ tướng quân miền biển diệt giặc"
+   ],
+   "note": {
+    "vi": "Truyền thống địa phương dựa trên thần tích; quê quán và năm sinh của bà chưa có sử liệu chắc chắn và các nguồn ghi khác nhau.",
+    "en": "This is local tradition from temple records; her birthplace and birth year have no firm historical record and sources differ."
+   }
+  },
+  {
+   "id": "ba_trieu",
+   "era": "e1",
+   "name": {
+    "vi": "Bà Triệu (Triệu Thị Trinh)",
+    "en": "Lady Trieu (Trieu Thi Trinh)"
+   },
+   "years": {
+    "vi": "khoảng 226 – 248",
+    "en": "about 226 - 248"
+   },
+   "uncertain": true,
+   "label": "disputed",
+   "episode": "ep05_batrieu",
+   "person": "ba_trieu",
+   "who": {
+    "vi": "Người Cửu Chân (nay thuộc Thanh Hóa). Năm 248 bà cùng anh dấy binh chống nhà Ngô. Nhà Ngô cử Lục Dận sang đàn áp; bà mất trong năm đó, khi còn rất trẻ.",
+    "en": "From Cuu Chan (now Thanh Hoa). In 248 she raised an army against the Wu dynasty. Wu sent Luc Dan to crush it; she died that year, still very young."
+   },
+   "why": {
+    "vi": "Bà là hình ảnh của ý chí không chịu khuất phục. Đền thờ bà ở Hậu Lộc, Thanh Hóa, và tên bà được đặt cho nhiều đường phố.",
+    "en": "She stands for a will that would not bow. Her temple is at Hau Loc, Thanh Hoa, and many streets bear her name."
+   },
+   "deed": {
+    "vi": "Dấy binh ở Cửu Chân năm 248 chống nhà Ngô.",
+    "en": "Raised an army in Cuu Chan in 248 against the Wu."
+   },
+   "clues": [
+    {
+     "vi": "Bà sống ở thế kỷ III, thời Bắc thuộc, và mất khi mới ngoài hai mươi tuổi.",
+     "en": "She lived in the 3rd century, under Northern rule, and died in her early twenties."
+    },
+    {
+     "vi": "Quân nhà Ngô phải sai Lục Dận sang dẹp cuộc khởi nghĩa của bà ở Cửu Chân.",
+     "en": "The Wu had to send Luc Dan to put down her revolt in Cuu Chan."
+    },
+    {
+     "vi": "Sách cũ kể bà từng nói muốn cưỡi cơn gió mạnh, đạp sóng dữ, chém cá kình ở biển Đông.",
+     "en": "Later books say she wished to ride the great winds, tread fierce waves and slay the sea whales."
+    }
+   ],
+   "sources": [
+    "Đại Việt sử ký toàn thư, Ngoại kỷ",
+    "Wikipedia (en): Lady Triệu",
+    "Bảo tàng Thanh Hóa: Bà Triệu (226–248)"
+   ],
+   "note": {
+    "vi": "Năm sinh (225 hoặc 226) và cách bà mất khác nhau giữa các sách. Lời nói nổi tiếng và các chi tiết về ngoại hình được ghi trong sách đời sau, nhiều chi tiết mang tính truyền thuyết.",
+    "en": "Her birth year (225 or 226) and how she died differ between books. The famous saying and details of her appearance appear in later books and many are legendary."
+   }
+  },
+  {
+   "id": "duong_van_nga",
+   "era": "e2",
+   "name": {
+    "vi": "Dương Vân Nga",
+    "en": "Duong Van Nga"
+   },
+   "years": {
+    "vi": "sinh năm 942 hoặc 952 – mất năm 1000",
+    "en": "born 942 or 952 - died 1000"
+   },
+   "uncertain": true,
+   "label": "true",
+   "episode": "ep13_lehoan981",
+   "person": "le_hoan",
+   "who": {
+    "vi": "Hoàng hậu của Đinh Tiên Hoàng. Sau khi vua mất, con bà là Đinh Toàn còn rất nhỏ nên bà làm Thái hậu. Năm 980, trước nguy cơ quân Tống kéo sang, bà cùng các tướng tôn Lê Hoàn lên ngôi, mở đầu nhà Tiền Lê.",
+    "en": "Queen of Dinh Tien Hoang. When he died, her son Dinh Toan was a small child, so she became Queen Mother. In 980, with a Song invasion threatening, she and the generals raised Le Hoan to the throne, beginning the Early Le."
+   },
+   "why": {
+    "vi": "Quyết định đó giúp triều đình có người đủ sức chỉ huy, và năm 981 Lê Hoàn đánh bại quân Tống. Sử gia đời sau đánh giá chuyện riêng của bà không giống nhau.",
+    "en": "The decision gave the court a leader able to command, and in 981 Le Hoan beat the Song army. Later historians judge her private life in different ways."
+   },
+   "deed": {
+    "vi": "Cùng các tướng tôn Lê Hoàn lên ngôi năm 980 trước nguy cơ quân Tống.",
+    "en": "With the generals raised Le Hoan to the throne in 980 as the Song threatened."
+   },
+   "clues": [
+    {
+     "vi": "Bà là hoàng hậu của hai vị vua, nối tiếp hai triều đại ở thế kỷ X.",
+     "en": "She was queen to two kings in two dynasties of the 10th century."
+    },
+    {
+     "vi": "Chồng đầu của bà là Đinh Tiên Hoàng; con bà lên ngôi khi còn nhỏ.",
+     "en": "Her first husband was Dinh Tien Hoang; her young son took the throne."
+    },
+    {
+     "vi": "Năm 980 bà trao ngôi nhà Đinh cho Lê Hoàn để chống quân Tống.",
+     "en": "In 980 she passed the Dinh throne to Le Hoan to face the Song."
+    }
+   ],
+   "sources": [
+    "Đại Việt sử ký tiền biên",
+    "Wikipedia (en): Dương Vân Nga",
+    "Bài nghiên cứu về Dương Thái hậu trên Tạp chí VJOL (vjol.info.vn)"
+   ],
+   "note": {
+    "vi": "Năm sinh và quê quán khác nhau giữa các sách; sử gia đời sau còn bàn về danh hiệu và chuyện riêng của bà.",
+    "en": "Her birth year and origin differ between books; later historians also debate her title and private life."
+   }
+  },
+  {
+   "id": "y_lan",
+   "era": "e2",
+   "name": {
+    "vi": "Nguyên phi Ỷ Lan",
+    "en": "Y Lan (Imperial Consort)"
+   },
+   "years": {
+    "vi": "thế kỷ XI–XII (năm sinh, mất chưa chắc chắn)",
+    "en": "11th-12th century (birth and death years uncertain)"
+   },
+   "uncertain": true,
+   "label": "true",
+   "episode": "ep15_lythuongkiet1077",
+   "person": "",
+   "who": {
+    "vi": "Nguyên phi của vua Lý Thánh Tông, mẹ vua Lý Nhân Tông. Năm 1069 vua đi đánh Champa, bà ở lại trông coi việc nội trị. Khi Nhân Tông lên ngôi năm 1072, mới khoảng bảy tuổi, bà làm Thái hậu và cùng quan phụ chính điều hành việc nước.",
+    "en": "Imperial Consort of King Ly Thanh Tong and mother of King Ly Nhan Tong. In 1069 the king marched on Champa and she ran affairs at home. When Nhan Tong took the throne in 1072 at about seven, she became Queen Mother and ran the state with the regent officials."
+   },
+   "why": {
+    "vi": "Đại Việt sử ký toàn thư ghi rằng nhờ bà giữ việc trong nước yên ổn, nhà vua yên tâm đánh trận. Bà cũng được nhớ vì đề cao đạo Phật và chăm lo dân.",
+    "en": "The Dai Viet su ky toan thu records that because she kept the home front calm, the king could fight with confidence. She is also remembered for promoting Buddhism and caring for the people."
+   },
+   "deed": {
+    "vi": "Lo việc nội trị năm 1069 và nhiếp chính cho vua nhỏ sau năm 1072.",
+    "en": "Ran affairs at home in 1069 and was regent for the boy king after 1072."
+   },
+   "clues": [
+    {
+     "vi": "Bà sống ở thế kỷ XI, dưới nhà Lý, và là mẹ của một vị vua.",
+     "en": "She lived in the 11th century under the Ly and was a king's mother."
+    },
+    {
+     "vi": "Năm 1069, khi vua đi đánh Champa, bà được giao trông coi việc trong nước.",
+     "en": "In 1069, when the king marched on Champa, she was left in charge at home."
+    },
+    {
+     "vi": "Năm 1072 con bà lên ngôi khi mới khoảng bảy tuổi và bà cùng quan phụ chính lo việc nước.",
+     "en": "In 1072 her son took the throne at about seven and she ruled with the regents."
+    }
+   ],
+   "sources": [
+    "Đại Việt sử ký toàn thư, Bản kỷ (đời Lý Thánh Tông)",
+    "Wikipedia (en): Ỷ Lan",
+    "Báo Đại Đoàn Kết: Thái hậu Ỷ Lan, người phụ nữ vĩ đại"
+   ],
+   "note": {
+    "vi": "Năm sinh và năm mất của bà ít chắc chắn. Tên \"Ỷ Lan\" là tên gọi dân gian; truyền thuyết về bà (như được gọi là Quan Âm) không phải sử liệu.",
+    "en": "Her birth and death years are not certain. \"Y Lan\" is a popular name; legends about her (such as being called Quan Am) are not historical record."
+   }
+  },
+  {
+   "id": "ly_chieu_hoang",
+   "era": "e2",
+   "name": {
+    "vi": "Lý Chiêu Hoàng",
+    "en": "Ly Chieu Hoang"
+   },
+   "years": {
+    "vi": "1218 – 1278",
+    "en": "1218 - 1278"
+   },
+   "uncertain": false,
+   "label": "true",
+   "episode": "",
+   "person": "",
+   "who": {
+    "vi": "Con gái vua Lý Huệ Tông, lên ngôi năm 1224 khi mới sáu tuổi. Bà là người phụ nữ duy nhất làm vua của một triều đại ở Đại Việt. Năm 1225 bà nhường ngôi cho chồng là Trần Cảnh.",
+    "en": "Daughter of King Ly Hue Tong, she took the throne in 1224 aged six. She is the only woman to rule a dynasty in Dai Viet. In 1225 she yielded the throne to her husband Tran Canh."
+   },
+   "why": {
+    "vi": "Việc nhường ngôi do Trần Thủ Độ sắp đặt, chấm dứt nhà Lý và mở đầu nhà Trần.",
+    "en": "The handover was arranged by Tran Thu Do. It ended the Ly dynasty and began the Tran."
+   },
+   "deed": {
+    "vi": "Nhường ngôi cho Trần Cảnh năm 1225, kết thúc nhà Lý.",
+    "en": "Yielded the throne to Tran Canh in 1225, ending the Ly."
+   },
+   "clues": [
+    {
+     "vi": "Bà lên ngôi khi mới sáu tuổi.",
+     "en": "She became ruler at the age of six."
+    },
+    {
+     "vi": "Bà là người phụ nữ duy nhất làm vua của một triều đại ở Đại Việt.",
+     "en": "She is the only woman to rule a dynasty in Dai Viet."
+    },
+    {
+     "vi": "Năm 1225 bà nhường ngôi cho chồng, kết thúc nhà Lý.",
+     "en": "In 1225 she handed the throne to her husband, ending the Ly dynasty."
+    }
+   ],
+   "sources": [
+    "Đại Việt sử ký toàn thư, Bản kỷ",
+    "Wikipedia (en): Lý Chiêu Hoàng",
+    "Báo VTC News: Ai là nữ hoàng đầu tiên trong sử Việt"
+   ],
+   "note": {
+    "vi": "Một số sách ghi bà lên ngôi năm 1224, một số ghi 1225; tuổi của hai vợ chồng cũng được ghi hơi khác nhau.",
+    "en": "Some books give her accession as 1224, others 1225; the couple's ages are also given slightly differently."
+   }
+  },
+  {
+   "id": "an_tu",
+   "era": "e2",
+   "name": {
+    "vi": "Công chúa An Tư",
+    "en": "Princess An Tu"
+   },
+   "years": {
+    "vi": "thế kỷ XIII (không rõ năm sinh, mất)",
+    "en": "13th century (birth and death unknown)"
+   },
+   "uncertain": true,
+   "label": "disputed",
+   "episode": "ep16_diephong_mongnguyen",
+   "person": "",
+   "who": {
+    "vi": "Công chúa nhà Trần, em gái út của vua Trần Thánh Tông. Trong những năm kháng chiến chống Nguyên Mông, Đại Việt sử ký toàn thư chép việc triều đình sai đưa bà đến cho Thoát Hoan, thủ lĩnh quân Nguyên, nhằm làm chậm bước tiến của địch.",
+    "en": "A princess of the Tran, youngest sister of King Tran Thanh Tong. In the years of the wars against the Mongol Yuan, the Dai Viet su ky toan thu records that the court sent her to Toghon, the Yuan commander, to slow the enemy's advance."
+   },
+   "why": {
+    "vi": "Bà được nhắc như một người phụ nữ chịu hy sinh riêng vì đất nước. Sử sách chỉ ghi rất ngắn, không cho biết về cuộc đời bà về sau.",
+    "en": "She is remembered as a woman who gave up her own life's plans for her country. The records are very brief and say nothing of her later life."
+   },
+   "deed": {
+    "vi": "Được triều Trần đưa đến chỗ Thoát Hoan để kéo dài thời gian trước quân Nguyên.",
+    "en": "Sent by the Tran court to Toghon to buy time against the Yuan army."
+   },
+   "clues": [
+    {
+     "vi": "Bà là công chúa nhà Trần, sống vào thế kỷ XIII.",
+     "en": "She was a Tran princess who lived in the 13th century."
+    },
+    {
+     "vi": "Triều đình đưa bà đến chỗ một tướng giặc để kéo dài thời gian kháng chiến.",
+     "en": "The court sent her to an enemy commander to buy time in the war."
+    },
+    {
+     "vi": "Người nhận bà là Thoát Hoan, con vua Nguyên.",
+     "en": "The man who received her was Toghon, son of the Yuan emperor."
+    }
+   ],
+   "sources": [
+    "Đại Việt sử ký toàn thư, Bản kỷ",
+    "Lê Tắc, An Nam chí lược",
+    "Wikipedia (en): An Tư"
+   ],
+   "note": {
+    "vi": "Toàn thư chép ngắn gọn và không nói rõ năm tháng hay việc kết hôn; năm (khoảng 1282 hoặc 1285) và chuyện hôn nhân chỉ xuất hiện ở các nguồn khác, chưa được xác nhận chắc chắn.",
+    "en": "The Toan thu is brief and does not give a clear date or a marriage; the year (about 1282 or 1285) and any marriage come from other sources and are not firmly confirmed."
+   }
+  },
+  {
+   "id": "huyen_tran",
+   "era": "e2",
+   "name": {
+    "vi": "Công chúa Huyền Trân",
+    "en": "Princess Huyen Tran"
+   },
+   "years": {
+    "vi": "khoảng 1287–1289 – 1340",
+    "en": "about 1287-1289 - 1340"
+   },
+   "uncertain": true,
+   "label": "true",
+   "episode": "ep04b_champa",
+   "person": "",
+   "who": {
+    "vi": "Con gái vua Trần Nhân Tông, em vua Trần Anh Tông. Năm 1306 bà được gả cho vua Champa là Chế Mân; Champa dâng châu Ô và châu Lý làm sính lễ. Triều Trần đổi tên thành Thuận Châu và Hóa Châu.",
+    "en": "Daughter of King Tran Nhan Tong and sister of King Tran Anh Tong. In 1306 she married the Cham king Che Man, and Champa gave the provinces of O and Ly as the wedding gift. The Tran renamed them Thuan Chau and Hoa Chau."
+   },
+   "why": {
+    "vi": "Cuộc hôn nhân mở rộng đất Đại Việt về phía Nam, vùng nay thuộc Quảng Trị và Huế. Chế Mân mất năm 1307; về sau bà xuất gia và mất năm 1340.",
+    "en": "The marriage extended Dai Viet to the south, in the area of today's Quang Tri and Hue. Che Man died in 1307; she later became a nun and died in 1340."
+   },
+   "deed": {
+    "vi": "Lấy vua Champa Chế Mân năm 1306, đổi lấy châu Ô và châu Lý.",
+    "en": "Married the Cham king Che Man in 1306 in exchange for the provinces of O and Ly."
+   },
+   "clues": [
+    {
+     "vi": "Bà sống vào cuối thế kỷ XIII, đầu thế kỷ XIV, thời nhà Trần.",
+     "en": "She lived around the turn of the 14th century under the Tran."
+    },
+    {
+     "vi": "Bà là con gái một vị vua đã xuất gia làm thiền sư.",
+     "en": "She was the daughter of a king who became a Buddhist monk."
+    },
+    {
+     "vi": "Năm 1306 bà được gả sang Champa, đổi lấy hai châu Ô và Lý.",
+     "en": "In 1306 she was married into Champa in exchange for the two provinces of O and Ly."
+    }
+   ],
+   "sources": [
+    "Đại Việt sử ký toàn thư, Bản kỷ",
+    "Wikipedia (en): Huyền Trân",
+    "Báo VOH: Huyền Trân công chúa và cuộc hôn nhân với vua Chế Mân"
+   ],
+   "note": {
+    "vi": "Năm sinh được ghi là 1287 hoặc 1289. Các chi tiết về chuyến trở về sau khi Chế Mân mất được kể khác nhau, một phần là truyền thuyết.",
+    "en": "Her birth year is given as 1287 or 1289. Accounts of her journey home after Che Man's death differ and partly belong to legend."
+   }
+  },
+  {
+   "id": "nguyen_thi_lo",
+   "era": "e3",
+   "name": {
+    "vi": "Nguyễn Thị Lộ",
+    "en": "Nguyen Thi Lo"
+   },
+   "years": {
+    "vi": "thế kỷ XV (mất sau năm 1442)",
+    "en": "15th century (died after 1442)"
+   },
+   "uncertain": true,
+   "label": "disputed",
+   "episode": "",
+   "person": "nguyen_trai",
+   "who": {
+    "vi": "Nữ quan trong cung vua Lê Thái Tông, được nhiều sách ghi là thiếp của Nguyễn Trãi. Năm 1442 vua đột ngột mất ở vườn Lệ Chi sau một đêm có bà ở bên.",
+    "en": "A court lady under King Le Thai Tong, recorded by many books as a wife of Nguyen Trai. In 1442 the king died suddenly at Le Chi garden after a night with her nearby."
+   },
+   "why": {
+    "vi": "Sử cũ ghi dư luận quy cái chết của vua cho bà, và Nguyễn Trãi cùng gia tộc bị trị tội nặng. Nhiều nhà nghiên cứu ngày nay cho rằng bà và Nguyễn Trãi bị oan.",
+    "en": "Old histories record public opinion blaming her for the king's death, and Nguyen Trai and his family were harshly punished. Many researchers today believe that she and Nguyen Trai were wronged."
+   },
+   "deed": {
+    "vi": "Gắn với vụ án Lệ Chi Viên năm 1442, vai trò còn tranh luận.",
+    "en": "Linked to the Le Chi Vien case of 1442; her role is still debated."
+   },
+   "clues": [
+    {
+     "vi": "Bà sống ở thế kỷ XV, thời Lê sơ, và là một nữ quan có học.",
+     "en": "She lived in the 15th century under the early Le and was a learned court lady."
+    },
+    {
+     "vi": "Tên bà gắn với một vụ án làm cả gia tộc một đại thần bị xử nặng.",
+     "en": "Her name is tied to a case in which a great minister's whole family was punished."
+    },
+    {
+     "vi": "Bà là người đi cùng Nguyễn Trãi, và cả hai bị quy tội sau cái chết của vua ở vườn Lệ Chi.",
+     "en": "She was linked with Nguyen Trai, and both were blamed after the king died at Le Chi garden."
+    }
+   ],
+   "sources": [
+    "Đại Việt sử ký toàn thư, Bản kỷ (đời Lê Thái Tông)",
+    "Wikipedia (en): Lê Thái Tông",
+    "Báo Pháp luật: Lệ Chi Viên đâu chỉ là thảm án"
+   ],
+   "note": {
+    "vi": "Đây là một vấn đề còn tranh luận: sử cũ quy tội cho bà, còn hội thảo khoa học năm 2002 và nhiều nhà nghiên cứu cho rằng bà và Nguyễn Trãi không liên quan đến cái chết của vua. Thân thế và chức danh chính xác của bà cũng chưa thống nhất.",
+    "en": "This is a debated question: old histories blame her, while a 2002 conference and many researchers hold that she and Nguyen Trai had no part in the king's death. Her exact origins and title are also not agreed."
+   }
+  },
+  {
+   "id": "nguyen_thi_due",
+   "era": "e3",
+   "name": {
+    "vi": "Nguyễn Thị Duệ",
+    "en": "Nguyen Thi Due"
+   },
+   "years": {
+    "vi": "1574 – 1654 (theo một số sách)",
+    "en": "1574 - 1654 (according to some books)"
+   },
+   "uncertain": true,
+   "label": "disputed",
+   "episode": "",
+   "person": "",
+   "who": {
+    "vi": "Người Chí Linh, Hải Dương, sống vào cuối nhà Mạc. Nhiều sách kể bà giả trai đi thi và đỗ đầu, rồi vào cung nhà Mạc, sau này được giao dạy cung nhân. Bà được thờ ở Văn Miếu Mao Điền (Hải Dương).",
+    "en": "From Chi Linh, Hai Duong, living at the end of the Mac dynasty. Many books say she disguised herself as a man to sit the exam and came first, then entered the Mac court and later taught court ladies. She is honoured at the Mao Dien Temple of Literature (Hai Duong)."
+   },
+   "why": {
+    "vi": "Bà được nhắc như một phụ nữ học giỏi hiếm có của thời xưa, khi khoa cử chỉ mở cho nam giới. Tên bà được đặt cho nhiều đường phố và trường học.",
+    "en": "She is remembered as a rare, gifted woman scholar of old times, when exams were open only to men. Her name is given to streets and schools."
+   },
+   "deed": {
+    "vi": "Theo nhiều sách, giả trai đi thi và đỗ đầu khoa thi thời Mạc.",
+    "en": "According to many books, disguised as a man to sit a Mac-era exam and ranked first."
+   },
+   "clues": [
+    {
+     "vi": "Bà sống vào khoảng thế kỷ XVI–XVII, thời nhà Mạc, và quê ở Hải Dương.",
+     "en": "She lived around the 16th-17th century under the Mac and came from Hai Duong."
+    },
+    {
+     "vi": "Khoa thi thời xưa chỉ mở cho nam giới, nên bà phải thay đổi cách ăn mặc để dự thi.",
+     "en": "Old exams were open only to men, so she changed her dress to sit one."
+    },
+    {
+     "vi": "Bà được thờ ở Văn Miếu Mao Điền và được gọi là người phụ nữ đỗ đạt hiếm có.",
+     "en": "She is honoured at the Mao Dien Temple of Literature as a rare woman of academic success."
+    }
+   ],
+   "sources": [
+    "Wikipedia (en): Nguyễn Thị Duệ",
+    "Báo Pháp luật: Nữ trạng nguyên duy nhất trong lịch sử khoa bảng Việt Nam",
+    "Báo Người Quan Sát: Nữ tiến sĩ Nho học đầu tiên và duy nhất"
+   ],
+   "note": {
+    "vi": "Năm thi (1594 hay khác), năm mất và nhiều chi tiết (như chuyện giả trai) khác nhau giữa các sách và có yếu tố truyền thuyết. Tư liệu Hán Nôm xưa nhất về bà có niên đại 1653.",
+    "en": "The exam year (1594 or other), her death year and many details (such as the disguise) differ between books and include legend. The oldest Han-Nom record about her dates from 1653."
+   }
+  },
+  {
+   "id": "ngoc_van",
+   "era": "e3",
+   "name": {
+    "vi": "Công nữ Ngọc Vạn",
+    "en": "Princess Ngoc Van"
+   },
+   "years": {
+    "vi": "khoảng 1605 – 1656",
+    "en": "about 1605 - 1656"
+   },
+   "uncertain": true,
+   "label": "disputed",
+   "episode": "ep19c_namtien",
+   "person": "",
+   "who": {
+    "vi": "Con gái chúa Nguyễn Phúc Nguyên. Theo nhiều sách, khoảng năm 1620 bà kết hôn với vua Chân Lạp là Chey Chettha II và được phong hoàng hậu.",
+    "en": "Daughter of Lord Nguyen Phuc Nguyen. According to many books, around 1620 she married King Chey Chettha II of Cambodia and was made queen."
+   },
+   "why": {
+    "vi": "Sau cuộc hôn nhân, theo nhiều sách, người Việt được phép đến sinh sống ở những vùng như Mô Xoài và Sài Gòn. Sử Campuchia nhìn sự việc theo hướng khác.",
+    "en": "After the marriage, according to many books, Vietnamese were allowed to settle in places such as Mo Xoai and Saigon. Cambodian histories see these events differently."
+   },
+   "deed": {
+    "vi": "Theo nhiều sách, khoảng năm 1620 làm hoàng hậu Chân Lạp.",
+    "en": "According to many books, became queen of Cambodia around 1620."
+   },
+   "clues": [
+    {
+     "vi": "Bà là con gái của một chúa Nguyễn ở Đàng Trong, sống vào thế kỷ XVII.",
+     "en": "She was the daughter of a Nguyen lord of Dang Trong in the 17th century."
+    },
+    {
+     "vi": "Bà kết hôn với một vị vua ở nước láng giềng phía Nam.",
+     "en": "She married a king of the neighbouring country to the south."
+    },
+    {
+     "vi": "Người ta kể cuộc hôn nhân này mở đường cho người Việt đến Mô Xoài và Sài Gòn.",
+     "en": "It is said this marriage opened the way for Vietnamese settlers at Mo Xoai and Saigon."
+    }
+   ],
+   "sources": [
+    "Wikipedia (en): Nguyễn Phúc Ngọc Vạn",
+    "Wikipedia (en): Chey Chettha II",
+    "Wikipedia (en): Nguyễn Phúc Nguyên"
+   ],
+   "note": {
+    "vi": "Năm kết hôn được ghi là 1618 hoặc 1620; sử gia còn bàn về chi tiết. Phần nói bà thúc đẩy việc nhường Sài Gòn là quan điểm trong sử Campuchia, chưa phải kết luận chắc chắn.",
+    "en": "The marriage year is given as 1618 or 1620 and historians still discuss details. The claim that she urged the grant of Saigon is a view in Cambodian history, not a firm conclusion."
+   }
+  },
+  {
+   "id": "doan_thi_diem",
+   "era": "e3",
+   "name": {
+    "vi": "Đoàn Thị Điểm",
+    "en": "Doan Thi Diem"
+   },
+   "years": {
+    "vi": "1705 – 1748 (một số sách ghi 1746)",
+    "en": "1705 - 1748 (some say 1746)"
+   },
+   "uncertain": true,
+   "label": "disputed",
+   "episode": "",
+   "person": "",
+   "who": {
+    "vi": "Nữ sĩ nổi tiếng thế kỷ XVIII, hiệu là Hồng Hà. Bà để lại tập truyện chữ Hán Truyền kỳ tân phả. Theo truyền thống, bà còn là người diễn Nôm Chinh phụ ngâm khúc từ nguyên tác chữ Hán của Đặng Trần Côn.",
+    "en": "A famous woman writer of the 18th century, with the pen name Hong Ha. She left the Han-script story collection Truyen ky tan pha. By tradition she also rendered Chinh phu ngam khuc into Nom from Dang Tran Con's Han-script original."
+   },
+   "why": {
+    "vi": "Tên bà gắn với một trong những tác phẩm văn học nổi tiếng nhất của thời trung đại, nói về nỗi lòng người vợ có chồng đi chinh chiến.",
+    "en": "Her name is linked to one of the best-known literary works of the medieval period, about the feelings of a wife whose husband is away at war."
+   },
+   "deed": {
+    "vi": "Theo truyền thống, diễn Nôm Chinh phụ ngâm khúc.",
+    "en": "By tradition, rendered Chinh phu ngam khuc into Nom."
+   },
+   "clues": [
+    {
+     "vi": "Bà sống ở thế kỷ XVIII và là một nữ sĩ nổi tiếng.",
+     "en": "She lived in the 18th century and was a famous woman writer."
+    },
+    {
+     "vi": "Bà để lại tập truyện chữ Hán Truyền kỳ tân phả.",
+     "en": "She left the Han-script story collection Truyen ky tan pha."
+    },
+    {
+     "vi": "Theo truyền thống, bà là người dịch ra chữ Nôm bài ngâm khúc về người vợ có chồng đi lính.",
+     "en": "By tradition she translated into Nom the lament of a soldier's wife."
+    }
+   ],
+   "sources": [
+    "Báo Đại Đoàn Kết: Hồng Hà nữ sĩ",
+    "Wikipedia (en): Chinh phụ ngâm",
+    "Wikipedia (fr): Đoàn Thị Điểm"
+   ],
+   "note": {
+    "vi": "Ai là người dịch bản Nôm lưu truyền ngày nay còn tranh luận: có ý kiến cho là Đoàn Thị Điểm, có ý kiến cho là Phan Huy Ích. Năm mất ghi 1748 hoặc 1746.",
+    "en": "Who made the Nom version known today is still debated: some say Doan Thi Diem, others Phan Huy Ich. Her death year is given as 1748 or 1746."
+   }
+  },
+  {
+   "id": "bui_thi_xuan",
+   "era": "e4",
+   "name": {
+    "vi": "Bùi Thị Xuân",
+    "en": "Bui Thi Xuan"
+   },
+   "years": {
+    "vi": "mất năm 1802",
+    "en": "died in 1802"
+   },
+   "uncertain": true,
+   "label": "true",
+   "episode": "ep20_taysonraygam",
+   "person": "",
+   "who": {
+    "vi": "Nữ tướng thời Tây Sơn, vợ của tướng Trần Quang Diệu. Bà nổi tiếng với tài võ nghệ và việc luyện voi chiến. Theo nhiều sách, bà tham gia các trận như Rạch Gầm – Xoài Mút năm 1785.",
+    "en": "A woman general of the Tay Son, wife of General Tran Quang Dieu. She was famed for martial skill and training war elephants. According to many books she took part in battles such as Rach Gam - Xoai Mut in 1785."
+   },
+   "why": {
+    "vi": "Khi nhà Tây Sơn thất bại năm 1802, bà bị bắt và bị xử tử. Bà được nhớ như tấm gương dũng cảm của phụ nữ thời Tây Sơn.",
+    "en": "When the Tay Son fell in 1802, she was captured and put to death. She is remembered as a model of courage among the women of the Tay Son era."
+   },
+   "deed": {
+    "vi": "Nữ tướng Tây Sơn, giỏi võ và luyện voi chiến.",
+    "en": "A Tay Son woman general, skilled in martial arts and in training war elephants."
+   },
+   "clues": [
+    {
+     "vi": "Bà là vợ của một tướng Tây Sơn tên Trần Quang Diệu.",
+     "en": "She was the wife of a Tay Son general named Tran Quang Dieu."
+    },
+    {
+     "vi": "Bà nổi tiếng về võ nghệ và tài luyện voi chiến.",
+     "en": "She was famous for martial skill and for training war elephants."
+    },
+    {
+     "vi": "Năm 1802, khi nhà Tây Sơn sụp đổ, bà bị bắt.",
+     "en": "In 1802, when the Tay Son fell, she was captured."
+    }
+   ],
+   "sources": [
+    "Wikipedia (en): Bùi Thị Xuân",
+    "Wikipedia (en): Trần Quang Diệu",
+    "Wikipedia (en): Vietnamese Civil War of 1789-1802"
+   ],
+   "note": {
+    "vi": "Chuyện bà cứu Trần Quang Diệu khỏi hổ là truyền thuyết. Cách bà bị hành quyết được kể không thống nhất.",
+    "en": "The tale of her saving Tran Quang Dieu from a tiger is legend. Accounts of how she was executed are not consistent."
+   }
+  },
+  {
+   "id": "le_ngoc_han",
+   "era": "e4",
+   "name": {
+    "vi": "Công chúa Lê Ngọc Hân",
+    "en": "Princess Le Ngoc Han"
+   },
+   "years": {
+    "vi": "1770 (hoặc 1771) – 1799",
+    "en": "1770 (or 1771) - 1799"
+   },
+   "uncertain": true,
+   "label": "true",
+   "episode": "ep21_quangtrung1789",
+   "person": "quang_trung",
+   "who": {
+    "vi": "Con gái vua Lê Hiển Tông. Bà kết hôn với Nguyễn Huệ khoảng năm 1786 khi mới mười sáu tuổi, và về sau là hoàng hậu của vua Quang Trung.",
+    "en": "Daughter of King Le Hien Tong. She married Nguyen Hue around 1786 at sixteen and later became empress of King Quang Trung."
+   },
+   "why": {
+    "vi": "Khi Quang Trung mất, bà viết bài văn tế bằng chữ Nôm là Ai tư vãn (khoảng năm 1792), một tác phẩm cảm động được xem là kiệt tác của văn học Việt Nam.",
+    "en": "When Quang Trung died she wrote the lament Ai tu van in Nom script (about 1792), a moving work regarded as a masterpiece of Vietnamese literature."
+   },
+   "deed": {
+    "vi": "Viết bài văn tế Ai tư vãn khóc vua Quang Trung.",
+    "en": "Wrote the lament Ai tu van mourning King Quang Trung."
+   },
+   "clues": [
+    {
+     "vi": "Bà sinh ra trong một gia đình hoàng tộc nhà Lê ở thế kỷ XVIII.",
+     "en": "She was born into the Le royal family in the 18th century."
+    },
+    {
+     "vi": "Bà trở thành hoàng hậu của người anh hùng đại phá quân Thanh năm 1789.",
+     "en": "She became empress of the hero who crushed the Qing army in 1789."
+    },
+    {
+     "vi": "Bà viết bài Ai tư vãn bằng chữ Nôm để tiễn biệt chồng.",
+     "en": "She wrote Ai tu van in Nom script to mourn her husband."
+    }
+   ],
+   "sources": [
+    "Wikipedia (en): Lê Ngọc Hân",
+    "Tạp chí Khoa học và Công nghệ (stdj.scienceandtechnology.com.vn): nghiên cứu về Ai tư vãn",
+    "Báo Người Quan Sát: Công chúa lấy hai vị vua của hai triều đại"
+   ],
+   "note": {
+    "vi": "Năm sinh được ghi 1770 hoặc 1771; năm viết Ai tư vãn là khoảng 1792.",
+    "en": "Her birth year is given as 1770 or 1771; Ai tu van dates to about 1792."
+   }
+  },
+  {
+   "id": "ho_xuan_huong",
+   "era": "e4",
+   "name": {
+    "vi": "Hồ Xuân Hương",
+    "en": "Ho Xuan Huong"
+   },
+   "years": {
+    "vi": "khoảng 1772 – khoảng 1822",
+    "en": "about 1772 - about 1822"
+   },
+   "uncertain": true,
+   "label": "disputed",
+   "episode": "",
+   "person": "",
+   "who": {
+    "vi": "Nữ thi sĩ nổi tiếng đầu thế kỷ XIX, được gọi là \"Bà chúa thơ Nôm\". Bà viết thơ chữ Nôm và cả thơ chữ Hán, với lời thơ giàu chất dân gian, thông minh và dí dỏm.",
+    "en": "A famous woman poet of the early 19th century, called the \"Queen of Nom poetry\". She wrote in Nom and also in Han script, with folk-rich, clever and witty verse."
+   },
+   "why": {
+    "vi": "Thơ bà lên tiếng cho thân phận người phụ nữ. Năm 2021 UNESCO thông qua việc cùng kỷ niệm 250 năm ngày sinh và 200 năm ngày mất của bà.",
+    "en": "Her poems speak for the lot of women. In 2021 UNESCO joined in marking the 250th anniversary of her birth and the 200th of her death."
+   },
+   "deed": {
+    "vi": "Nữ sĩ \"Bà chúa thơ Nôm\" của đầu thế kỷ XIX.",
+    "en": "The poet called the \"Queen of Nom poetry\" of the early 19th century."
+   },
+   "clues": [
+    {
+     "vi": "Bà là một nhà thơ nữ sống vào khoảng đầu thế kỷ XIX.",
+     "en": "She was a woman poet who lived around the early 19th century."
+    },
+    {
+     "vi": "Người đời gọi bà là \"Bà chúa thơ Nôm\".",
+     "en": "People call her the \"Queen of Nom poetry\"."
+    },
+    {
+     "vi": "Năm 2021 UNESCO cùng kỷ niệm 250 năm ngày sinh của bà.",
+     "en": "In 2021 UNESCO joined in marking the 250th anniversary of her birth."
+    }
+   ],
+   "sources": [
+    "Wikipedia (en): Hồ Xuân Hương",
+    "Poets.org: Hồ Xuân Hương",
+    "Báo VietnamNet: Người phụ nữ Việt Nam được UNESCO vinh danh"
+   ],
+   "note": {
+    "vi": "Hầu hết chi tiết cuộc đời bà (năm sinh, năm mất, gia đình, quê quán) còn tranh luận; một số bài thơ gán cho bà có thể không phải của bà.",
+    "en": "Most details of her life (birth, death, family, home) are debated, and some poems attributed to her may not be hers."
+   }
+  },
+  {
+   "id": "ba_huyen_thanh_quan",
+   "era": "e4",
+   "name": {
+    "vi": "Bà Huyện Thanh Quan (Nguyễn Thị Hinh)",
+    "en": "Ba Huyen Thanh Quan (Nguyen Thi Hinh)"
+   },
+   "years": {
+    "vi": "nửa đầu thế kỷ XIX (không rõ năm sinh, mất)",
+    "en": "first half of the 19th century (birth and death unknown)"
+   },
+   "uncertain": true,
+   "label": "true",
+   "episode": "",
+   "person": "",
+   "who": {
+    "vi": "Tên thật là Nguyễn Thị Hinh, người Thăng Long. Bà là vợ ông huyện Thanh Quan nên được gọi như vậy, và về sau làm cung trung giáo tập, dạy cung nữ ở Huế dưới triều Nguyễn.",
+    "en": "Her real name was Nguyen Thi Hinh, from Thang Long. She was the wife of the Thanh Quan district magistrate, hence her name, and later served as a teacher of court ladies at Hue under the Nguyen."
+   },
+   "why": {
+    "vi": "Bà được nhớ qua những bài thơ Nôm Đường luật như Qua Đèo Ngang và Thăng Long thành hoài cổ, đầy nỗi nhớ về cảnh cũ người xưa.",
+    "en": "She is remembered for Nom poems in Tang regulated verse such as Qua Deo Ngang and Thang Long thanh hoai co, full of longing for old scenes and times."
+   },
+   "deed": {
+    "vi": "Tác giả các bài thơ Qua Đèo Ngang và Thăng Long thành hoài cổ.",
+    "en": "Author of the poems Qua Deo Ngang and Thang Long thanh hoai co."
+   },
+   "clues": [
+    {
+     "vi": "Bà là một nữ sĩ người Thăng Long, sống vào đầu thế kỷ XIX.",
+     "en": "She was a woman poet from Thang Long who lived in the early 19th century."
+    },
+    {
+     "vi": "Tên bà được gọi theo chức quan của chồng.",
+     "en": "She is named after her husband's office."
+    },
+    {
+     "vi": "Bà là tác giả bài thơ Qua Đèo Ngang với câu \"Bước tới Đèo Ngang bóng xế tà\".",
+     "en": "She wrote the poem Qua Deo Ngang that begins \"Buoc toi Deo Ngang bong xe ta\"."
+    }
+   ],
+   "sources": [
+    "Wikipedia (en): Bà Huyện Thanh Quan",
+    "Báo VOH: Những bài thơ Bà Huyện Thanh Quan sống mãi với thời gian",
+    "Ngữ văn 8, Kết nối tri thức: tác giả Qua Đèo Ngang"
+   ],
+   "note": {
+    "vi": "Năm sinh, năm mất và năm sáng tác từng bài thơ không rõ; việc gán các bài thơ cho bà dựa vào truyền thống.",
+    "en": "Her birth and death years and the dates of each poem are unknown; the attribution of the poems rests on tradition."
+   }
+  },
+  {
+   "id": "tu_du",
+   "era": "e4",
+   "name": {
+    "vi": "Thái hoàng thái hậu Từ Dụ",
+    "en": "Empress Dowager Tu Du"
+   },
+   "years": {
+    "vi": "1810 – 1901 (một số sách ghi 1902)",
+    "en": "1810 - 1901 (some books say 1902)"
+   },
+   "uncertain": true,
+   "label": "true",
+   "episode": "ep22_phapxamluoc1858",
+   "person": "",
+   "who": {
+    "vi": "Tên là Phạm Thị Hằng, người Gò Công. Bà là vợ vua Thiệu Trị và mẹ vua Tự Đức. Sau khi Tự Đức lên ngôi năm 1847, bà là Hoàng thái hậu, sau là Thái hoàng thái hậu, và vua thường hỏi ý kiến bà về việc nước.",
+    "en": "Her name was Pham Thi Hang, from Go Cong. She was the wife of King Thieu Tri and mother of King Tu Duc. After Tu Duc took the throne in 1847 she was Empress Dowager, later Grand Empress Dowager, and the king often asked her advice on state matters."
+   },
+   "why": {
+    "vi": "Bà nổi tiếng vì cách dạy con nghiêm khắc, những lời dạy được vua Tự Đức ghi lại trong sách Từ huấn lục.",
+    "en": "She is known for her strict upbringing of her son, whose teachings King Tu Duc recorded in the book Tu huan luc."
+   },
+   "deed": {
+    "vi": "Mẹ vua Tự Đức, lời dạy được ghi trong Từ huấn lục.",
+    "en": "Mother of King Tu Duc, whose teachings are recorded in Tu huan luc."
+   },
+   "clues": [
+    {
+     "vi": "Bà sống trọn thế kỷ XIX và mất khi đã hơn chín mươi tuổi.",
+     "en": "She lived through the 19th century and died at over ninety."
+    },
+    {
+     "vi": "Bà quê ở Gò Công, vào cung từ khi khoảng mười bốn tuổi.",
+     "en": "She came from Go Cong and entered the palace at about fourteen."
+    },
+    {
+     "vi": "Con trai bà là vua Tự Đức, và lời bà dạy được chép trong Từ huấn lục.",
+     "en": "Her son was King Tu Duc, and her teachings are recorded in Tu huan luc."
+    }
+   ],
+   "sources": [
+    "Wikipedia (en): Từ Dụ",
+    "Báo Znews: Chuyện bà Từ Dũ dạy vua Tự Đức",
+    "Báo Pháp luật: Bệnh viện Phụ sản lớn nhất phía Nam mang tên vị Hoàng thái hậu"
+   ],
+   "note": {
+    "vi": "Tên gọi viết là Từ Dụ (chính thức) hoặc Từ Dũ (dân gian). Năm mất được ghi 1901 hoặc 1902.",
+    "en": "Her name is written \"Từ Dụ\" (official) or \"Từ Dũ\" (popular). Her death year is given as 1901 or 1902."
+   }
+  },
+  {
+   "id": "suong_nguyet_anh",
+   "era": "e5",
+   "name": {
+    "vi": "Sương Nguyệt Anh",
+    "en": "Suong Nguyet Anh"
+   },
+   "years": {
+    "vi": "1864 – 1921 (có sách ghi 1922)",
+    "en": "1864 - 1921 (some say 1922)"
+   },
+   "uncertain": true,
+   "label": "true",
+   "episode": "",
+   "person": "",
+   "who": {
+    "vi": "Con gái nhà thơ Nguyễn Đình Chiểu, người Bến Tre. Bà là nữ chủ bút đầu tiên của báo chí Việt Nam: năm 1918 bà làm chủ bút tờ Nữ giới chung ở Sài Gòn, số đầu ra ngày 1/2/1918.",
+    "en": "Daughter of the poet Nguyen Dinh Chieu, from Ben Tre. She was the first woman chief editor in Vietnamese journalism: in 1918 she edited the paper Nu gioi chung in Saigon, whose first issue came out on 1 February 1918."
+   },
+   "why": {
+    "vi": "Tờ báo viết về giáo dục và quyền lợi của phụ nữ nhưng bị đình bản chỉ sau vài tháng, vào mùa hè năm 1918.",
+    "en": "The paper wrote about women's education and rights but was shut down after only a few months, in the summer of 1918."
+   },
+   "deed": {
+    "vi": "Làm chủ bút tờ Nữ giới chung năm 1918, nữ chủ bút đầu tiên.",
+    "en": "Edited the paper Nu gioi chung in 1918, the first woman editor-in-chief."
+   },
+   "clues": [
+    {
+     "vi": "Cha bà là một nhà thơ mù nổi tiếng ở Nam Bộ.",
+     "en": "Her father was a famous blind poet of the South."
+    },
+    {
+     "vi": "Bà là người phụ nữ đầu tiên làm chủ bút một tờ báo ở Việt Nam.",
+     "en": "She was the first woman to edit a newspaper in Vietnam."
+    },
+    {
+     "vi": "Tờ báo của bà tên Nữ giới chung và ra đời năm 1918.",
+     "en": "Her paper was called Nu gioi chung and appeared in 1918."
+    }
+   ],
+   "sources": [
+    "Báo Người Quan Sát: Nữ tổng biên tập đầu tiên của báo chí Việt Nam",
+    "Báo Đại Đoàn Kết: Nữ sĩ Sương Nguyệt Anh được Google vinh danh",
+    "Tạp chí Giáo dục: Báo Nữ giới chung và sự giáo dục nữ giới đầu thế kỷ XX"
+   ],
+   "note": {
+    "vi": "Tên khai sinh được ghi là Nguyễn Xuân Khuê, Nguyễn Thị Khuê hoặc Nguyễn Thị Ngọc Khuê; năm mất ghi 1921 hoặc 1922.",
+    "en": "Her birth name is given as Nguyen Xuan Khue, Nguyen Thi Khue or Nguyen Thi Ngoc Khue; her death year is given as 1921 or 1922."
+   }
+  },
+  {
+   "id": "dam_phuong",
+   "era": "e5",
+   "name": {
+    "vi": "Đạm Phương nữ sử",
+    "en": "Dam Phuong (woman scholar)"
+   },
+   "years": {
+    "vi": "1881 – 1947",
+    "en": "1881 - 1947"
+   },
+   "uncertain": false,
+   "label": "true",
+   "episode": "",
+   "person": "",
+   "who": {
+    "vi": "Sinh ở Huế, là con gái của quận vương Hoằng Hóa, một người con của vua Minh Mạng. Bà là nhà thơ, nhà báo và nhà hoạt động xã hội, viết hơn 150 bài báo (1918–1926) về vấn đề phụ nữ và giáo dục.",
+    "en": "Born in Hue, daughter of Prince Hoang Hoa, a son of King Minh Mang. A poet, journalist and social activist, she wrote more than 150 articles (1918-1926) on women's issues and education."
+   },
+   "why": {
+    "vi": "Năm 1926 bà góp sức lập Nữ công học hội ở Huế, được xem là tổ chức phụ nữ đầu tiên ở Việt Nam, dạy nghề và chữ cho phụ nữ.",
+    "en": "In 1926 she helped found the Women's Skills Association (Nu cong hoc hoi) in Hue, regarded as the first women's organisation in Vietnam, teaching crafts and literacy to women."
+   },
+   "deed": {
+    "vi": "Góp sức lập Nữ công học hội ở Huế năm 1926 và viết báo về quyền phụ nữ.",
+    "en": "Helped found the Nu cong hoc hoi in Hue in 1926 and wrote on women's rights."
+   },
+   "clues": [
+    {
+     "vi": "Bà là cháu nội của một vị vua nhà Nguyễn, sinh ở Huế năm 1881.",
+     "en": "She was a granddaughter of a Nguyen king, born in Hue in 1881."
+    },
+    {
+     "vi": "Bà viết báo và làm thơ, bàn về giáo dục cho phụ nữ.",
+     "en": "She wrote journalism and poems about education for women."
+    },
+    {
+     "vi": "Năm 1926 bà góp sức thành lập Nữ công học hội, tổ chức phụ nữ đầu tiên.",
+     "en": "In 1926 she helped found the Nu cong hoc hoi, the first women's organisation."
+    }
+   ],
+   "sources": [
+    "Wikipedia (en): Đạm Phương",
+    "Báo Nhân Dân: Đạm Phương nữ sử - Vấn đề phụ nữ ở nước ta",
+    "Tạp chí VJOL: Nữ công học hội"
+   ],
+   "note": {
+    "vi": "Ngày sinh và ngày mất cụ thể được ghi khác nhau giữa các nguồn.",
+    "en": "Exact birth and death days differ between sources."
+   }
+  },
+  {
+   "id": "co_giang",
+   "era": "e5",
+   "name": {
+    "vi": "Cô Giang (Nguyễn Thị Giang)",
+    "en": "Co Giang (Nguyen Thi Giang)"
+   },
+   "years": {
+    "vi": "1906 – 1930",
+    "en": "1906 - 1930"
+   },
+   "uncertain": false,
+   "label": "true",
+   "episode": "ep23b_1930",
+   "person": "nguyen_thai_hoc",
+   "who": {
+    "vi": "Sinh năm 1906 ở Phủ Lạng Thương (Bắc Giang), là một thành viên Việt Nam Quốc dân Đảng cùng với chị là Cô Bắc. Nhiều sách chép bà là hôn thê của Nguyễn Thái Học.",
+    "en": "Born in 1906 at Phu Lang Thuong (Bac Giang), a member of the Viet Nam Quoc Dan Dang together with her sister Co Bac. Many books record her as the fiancee of Nguyen Thai Hoc."
+   },
+   "why": {
+    "vi": "Sau khởi nghĩa Yên Bái thất bại và Nguyễn Thái Học bị xử tử ngày 17/6/1930, bà qua đời ngay sau đó, khi mới hai mươi bốn tuổi. Người đời nhớ bà là nữ chiến sĩ trung kiên của phong trào.",
+    "en": "After the Yen Bai uprising failed and Nguyen Thai Hoc was executed on 17 June 1930, she died soon after, aged twenty-four. She is remembered as a loyal woman fighter of the movement."
+   },
+   "deed": {
+    "vi": "Thành viên Quốc dân Đảng, gắn với cuộc khởi nghĩa Yên Bái năm 1930.",
+    "en": "A member of the Quoc Dan Dang, tied to the Yen Bai uprising of 1930."
+   },
+   "clues": [
+    {
+     "vi": "Bà mất rất trẻ, vào năm 1930.",
+     "en": "She died very young, in 1930."
+    },
+    {
+     "vi": "Bà cùng chị gái tham gia một đảng cách mạng chống thực dân Pháp.",
+     "en": "With her sister she joined a revolutionary party against French rule."
+    },
+    {
+     "vi": "Bà gắn với cuộc khởi nghĩa Yên Bái và với thủ lĩnh Nguyễn Thái Học.",
+     "en": "She is tied to the Yen Bai uprising and its leader Nguyen Thai Hoc."
+    }
+   ],
+   "sources": [
+    "Wikipedia (en): Cô Giang",
+    "Vietnammonpaysnatal.fr: Yên Bái (Nguyễn Thái Học - Cô Giang)",
+    "Wikipedia (vi): Cô Giang"
+   ],
+   "note": {
+    "vi": "Nơi và ngày bà mất được ghi khác nhau (khoảng ngày 18/6/1930); nhiều sách chép bà tự kết thúc cuộc đời vì đau buồn.",
+    "en": "The place and day of her death are recorded differently (about 18 June 1930); many books say she took her own life in grief."
+   }
+  },
+  {
+   "id": "hoang_thi_loan",
+   "era": "e5",
+   "name": {
+    "vi": "Bà Hoàng Thị Loan",
+    "en": "Madam Hoang Thi Loan"
+   },
+   "years": {
+    "vi": "1868 – 1901",
+    "en": "1868 - 1901"
+   },
+   "uncertain": false,
+   "label": "true",
+   "episode": "",
+   "person": "ho_chi_minh",
+   "who": {
+    "vi": "Sinh năm 1868 ở làng Hoàng Trù, Nam Đàn, Nghệ An. Bà kết hôn với ông Nguyễn Sinh Sắc năm 1883, sinh ba người con và cùng gia đình vào Huế sống từ năm 1895.",
+    "en": "Born in 1868 in Hoang Tru village, Nam Dan, Nghe An. She married Nguyen Sinh Sac in 1883, had three children, and moved with the family to Hue in 1895."
+   },
+   "why": {
+    "vi": "Bà vất vả nuôi con và mất ở Huế năm 1901. Bà là mẹ của Chủ tịch Hồ Chí Minh; ngày nay nhiều nơi tưởng niệm bà.",
+    "en": "She worked hard to raise her children and died in Hue in 1901. She was the mother of President Ho Chi Minh and is commemorated in many places today."
+   },
+   "deed": {
+    "vi": "Mẹ của Chủ tịch Hồ Chí Minh, mất ở Huế năm 1901.",
+    "en": "Mother of President Ho Chi Minh, died in Hue in 1901."
+   },
+   "clues": [
+    {
+     "vi": "Bà sinh ở Nghệ An và mất ở Huế vào năm 1901, khi mới khoảng ba mươi ba tuổi.",
+     "en": "She was born in Nghe An and died in Hue in 1901, aged about thirty-three."
+    },
+    {
+     "vi": "Chồng bà là ông Nguyễn Sinh Sắc, một nhà nho sau làm quan.",
+     "en": "Her husband was Nguyen Sinh Sac, a scholar who later became an official."
+    },
+    {
+     "vi": "Một người con của bà sau này là Chủ tịch Hồ Chí Minh.",
+     "en": "One of her children later became President Ho Chi Minh."
+    }
+   ],
+   "sources": [
+    "Wikipedia (en): Hoàng Thị Loan",
+    "Báo Nghệ An: Thân mẫu của Chủ tịch Hồ Chí Minh",
+    "Cổng thông tin Thừa Thiên Huế: Di tích Bà Hoàng Thị Loan"
+   ],
+   "note": {
+    "vi": "Ngày mất ghi khác nhau chút ít (10/2/1901 dương lịch theo một nguồn); nơi đặt mộ được dời nhiều lần.",
+    "en": "The death day differs slightly (10 February 1901 in one source); her grave was moved several times."
+   }
+  },
+  {
+   "id": "nguyen_thi_minh_khai",
+   "era": "e5",
+   "name": {
+    "vi": "Nguyễn Thị Minh Khai",
+    "en": "Nguyen Thi Minh Khai"
+   },
+   "years": {
+    "vi": "1910 – 1941",
+    "en": "1910 - 1941"
+   },
+   "uncertain": false,
+   "label": "true",
+   "episode": "ep23b_1930",
+   "person": "",
+   "who": {
+    "vi": "Sinh năm 1910 ở Vinh, Nghệ An. Bà là một nhà hoạt động của Đảng Cộng sản Đông Dương. Năm 1940 bà bị bắt khi đang chuẩn bị cho cuộc khởi nghĩa Nam Kỳ.",
+    "en": "Born in 1910 in Vinh, Nghe An. She was an activist of the Indochinese Communist Party. In 1940 she was arrested while helping prepare the Nam Ky uprising."
+   },
+   "why": {
+    "vi": "Bà bị thực dân Pháp xử bắn ở Hóc Môn vào tháng 8 năm 1941. Tên bà được đặt cho nhiều đường phố, trường học trong cả nước.",
+    "en": "She was executed by the French at Hoc Mon in August 1941. Her name is given to many streets and schools across the country."
+   },
+   "deed": {
+    "vi": "Nữ chiến sĩ cách mạng bị bắt năm 1940 và hy sinh ở Hóc Môn năm 1941.",
+    "en": "A woman revolutionary arrested in 1940 who died at Hoc Mon in 1941."
+   },
+   "clues": [
+    {
+     "vi": "Bà sinh ở Nghệ An năm 1910 và hy sinh khi mới ba mươi mốt tuổi.",
+     "en": "She was born in Nghe An in 1910 and died aged thirty-one."
+    },
+    {
+     "vi": "Bà hoạt động cho Đảng Cộng sản Đông Dương và chuẩn bị khởi nghĩa Nam Kỳ.",
+     "en": "She worked for the Indochinese Communist Party and helped prepare the Nam Ky uprising."
+    },
+    {
+     "vi": "Tháng 8 năm 1941 bà bị xử bắn ở Hóc Môn.",
+     "en": "In August 1941 she was executed at Hoc Mon."
+    }
+   ],
+   "sources": [
+    "Wikipedia (en): Nguyễn Thị Minh Khai",
+    "Báo Tiền Phong: Con gái cố Tổng Bí thư Lê Hồng Phong mong xác định nơi an nghỉ của mẹ",
+    "Báo Sài Gòn Giải Phóng: Tiếng mõ Nam Lân"
+   ],
+   "note": {
+    "vi": "Ngày sinh (30/9 âm lịch hay 1/11/1910) và ngày hy sinh (26 hoặc 28/8/1941) được ghi khác nhau; nơi an nghỉ chưa được xác định.",
+    "en": "The birth date (30 September lunar or 1 November 1910) and the day of her death (26 or 28 August 1941) differ between sources; her grave has not been identified."
+   }
+  },
+  {
+   "id": "nguyen_thi_thap",
+   "era": "e6",
+   "name": {
+    "vi": "Nguyễn Thị Thập",
+    "en": "Nguyen Thi Thap"
+   },
+   "years": {
+    "vi": "1908 – 1996",
+    "en": "1908 - 1996"
+   },
+   "uncertain": false,
+   "label": "true",
+   "episode": "",
+   "person": "",
+   "who": {
+    "vi": "Sinh năm 1908 ở Mỹ Tho (nay thuộc Tiền Giang). Bà vào Đảng Cộng sản Đông Dương năm 1931, bị thực dân Pháp bắt tù những năm 1930 và là một người phụ nữ chủ chốt của cuộc khởi nghĩa Nam Kỳ năm 1940 ở Mỹ Tho.",
+    "en": "Born in 1908 in My Tho (now in Tien Giang). She joined the Indochinese Communist Party in 1931, was imprisoned by the French in the 1930s and was a leading woman in the 1940 Nam Ky uprising at My Tho."
+   },
+   "why": {
+    "vi": "Bà được bầu vào Quốc hội đầu tiên năm 1946, là một trong những nữ đại biểu đầu tiên, và nhiều năm làm Chủ tịch Hội Liên hiệp Phụ nữ Việt Nam.",
+    "en": "She was elected to the first National Assembly in 1946, one of the first women deputies, and for many years was president of the Vietnam Women's Union."
+   },
+   "deed": {
+    "vi": "Một trong những nữ đại biểu Quốc hội đầu tiên (1946), nhiều năm đứng đầu Hội Liên hiệp Phụ nữ.",
+    "en": "One of the first women deputies of the National Assembly (1946) and for many years head of the Women's Union."
+   },
+   "clues": [
+    {
+     "vi": "Bà sinh ở Mỹ Tho năm 1908 và sống gần chín mươi năm.",
+     "en": "She was born in My Tho in 1908 and lived nearly ninety years."
+    },
+    {
+     "vi": "Bà từng bị thực dân Pháp bắt giam và tham gia khởi nghĩa Nam Kỳ năm 1940.",
+     "en": "She was imprisoned by the French and took part in the Nam Ky uprising of 1940."
+    },
+    {
+     "vi": "Năm 1946 bà là một trong những nữ đại biểu đầu tiên của Quốc hội.",
+     "en": "In 1946 she was one of the first women deputies of the National Assembly."
+    }
+   ],
+   "sources": [
+    "Báo Đại biểu Nhân dân: Nguyễn Thị Thập - người phụ nữ Việt Nam tiêu biểu của thế kỷ XX",
+    "Wikipedia (en): Nguyễn Thị Thập"
+   ],
+   "note": {
+    "vi": "Các nguồn ghi khác nhau về năm giữ từng chức vụ (Chủ tịch Hội Liên hiệp Phụ nữ khoảng 1955/56–1974); trang Wikipedia tiếng Anh còn thiếu nguồn dẫn.",
+    "en": "Sources differ on the years of each post (president of the Women's Union about 1955/56-1974); the English Wikipedia page lacks citations."
+   }
+  },
+  {
+   "id": "vo_thi_sau",
+   "era": "e6",
+   "name": {
+    "vi": "Võ Thị Sáu",
+    "en": "Vo Thi Sau"
+   },
+   "years": {
+    "vi": "1933 – 1952",
+    "en": "1933 - 1952"
+   },
+   "uncertain": false,
+   "label": "true",
+   "episode": "ep24b_khangchien1946",
+   "person": "",
+   "who": {
+    "vi": "Sinh năm 1933 ở Đất Đỏ, Bà Rịa. Chị tham gia đội công an xung phong của quận Đất Đỏ từ năm 1947, khi mới khoảng mười bốn tuổi. Năm 1950 chị bị bắt và đưa ra Côn Đảo.",
+    "en": "Born in 1933 at Dat Do, Ba Ria. She joined the Dat Do district armed security team in 1947, at about fourteen. In 1950 she was arrested and sent to Con Dao."
+   },
+   "why": {
+    "vi": "Chị hy sinh ngày 23/1/1952 ở tuổi mười tám hoặc mười chín. Năm 1993 chị được truy tặng danh hiệu Anh hùng Lực lượng vũ trang nhân dân; chị là biểu tượng của tuổi trẻ yêu nước.",
+    "en": "She died on 23 January 1952 aged eighteen or nineteen. In 1993 she was posthumously named Hero of the People's Armed Forces; she is a symbol of patriotic youth."
+   },
+   "deed": {
+    "vi": "Tham gia kháng chiến chống Pháp từ nhỏ, hy sinh ở Côn Đảo ngày 23/1/1952.",
+    "en": "Joined the resistance against the French as a child, died at Con Dao on 23 January 1952."
+   },
+   "clues": [
+    {
+     "vi": "Chị sinh ở Bà Rịa năm 1933 và hy sinh khi chưa đến hai mươi tuổi.",
+     "en": "She was born at Ba Ria in 1933 and died before turning twenty."
+    },
+    {
+     "vi": "Chị tham gia kháng chiến chống Pháp từ khi mới khoảng mười bốn tuổi.",
+     "en": "She joined the resistance against the French at about fourteen."
+    },
+    {
+     "vi": "Chị bị đưa ra Côn Đảo, hy sinh ngày 23/1/1952 và được truy tặng Anh hùng.",
+     "en": "She was sent to Con Dao, died on 23 January 1952 and was posthumously named a Hero."
+    }
+   ],
+   "sources": [
+    "Wikipedia (en): Võ Thị Sáu",
+    "Báo Pháp luật: Trang trọng Lễ giỗ nữ Anh hùng Võ Thị Sáu",
+    "Báo Znews: Võ Thị Sáu - nữ anh hùng huyền thoại vùng đất Đỏ"
+   ],
+   "note": {
+    "vi": "Tuổi khi mất ghi 18 hoặc 19; một số trang ghi ngày mất khác nhưng hầu hết các nguồn chính thống ghi 23/1/1952. Ngày truy tặng danh hiệu (2 hoặc 3/8/1993) cũng ghi khác nhau.",
+    "en": "Her age at death is given as 18 or 19; a few pages give another date but most official sources say 23 January 1952. The date of the posthumous title (2 or 3 August 1993) also differs."
+   }
+  },
+  {
+   "id": "nguyen_thi_dinh",
+   "era": "e6",
+   "name": {
+    "vi": "Nguyễn Thị Định",
+    "en": "Nguyen Thi Dinh"
+   },
+   "years": {
+    "vi": "1920 – 1992",
+    "en": "1920 - 1992"
+   },
+   "uncertain": false,
+   "label": "true",
+   "episode": "ep25b_1954_1973",
+   "person": "",
+   "who": {
+    "vi": "Sinh năm 1920 ở Giồng Trôm, Bến Tre. Bà là một lãnh đạo của phong trào Đồng khởi ở Bến Tre, bùng lên ngày 17/1/1960, rồi trở thành Phó Tư lệnh Quân giải phóng miền Nam.",
+    "en": "Born in 1920 at Giong Trom, Ben Tre. She was a leader of the Dong Khoi uprising in Ben Tre that broke out on 17 January 1960 and later became Deputy Commander of the Liberation Armed Forces of the South."
+   },
+   "why": {
+    "vi": "Sau năm 1975 bà làm Phó Chủ tịch Hội đồng Nhà nước (1987–1992) và Chủ tịch Hội Liên hiệp Phụ nữ Việt Nam. Bà được tôn vinh là một nữ tướng của lịch sử hiện đại.",
+    "en": "After 1975 she was Vice Chair of the Council of State (1987-1992) and president of the Vietnam Women's Union. She is honoured as a woman general of modern history."
+   },
+   "deed": {
+    "vi": "Lãnh đạo Đồng khởi Bến Tre 1960, Phó Tư lệnh Quân giải phóng miền Nam.",
+    "en": "Leader of the 1960 Ben Tre Dong Khoi, Deputy Commander of the Liberation Armed Forces."
+   },
+   "clues": [
+    {
+     "vi": "Bà sinh ở Bến Tre năm 1920 và mất năm 1992.",
+     "en": "She was born in Ben Tre in 1920 and died in 1992."
+    },
+    {
+     "vi": "Năm 1960 bà là một người lãnh đạo phong trào Đồng khởi ở quê hương.",
+     "en": "In 1960 she was a leader of the Dong Khoi uprising in her home province."
+    },
+    {
+     "vi": "Bà là một nữ tướng, từng làm Phó Tư lệnh Quân giải phóng miền Nam.",
+     "en": "She was a woman general, once Deputy Commander of the Liberation Armed Forces of the South."
+    }
+   ],
+   "sources": [
+    "Wikipedia (en): Nguyễn Thị Định",
+    "Báo Nhân Dân: Nữ tướng Nguyễn Thị Định",
+    "Báo Tuổi Trẻ: Bà Nguyễn Thị Định là nữ tướng có tài thao lược"
+   ],
+   "note": {
+    "vi": "Ngày sinh ghi 13/2 hoặc 15/3/1920; năm giữ chức Phó Tư lệnh được ghi 1961 hoặc 1965.",
+    "en": "Her birth day is given as 13 February or 15 March 1920; the year she became Deputy Commander is given as 1961 or 1965."
+   }
+  },
+  {
+   "id": "nguyen_thi_binh",
+   "era": "e6",
+   "name": {
+    "vi": "Nguyễn Thị Bình",
+    "en": "Nguyen Thi Binh"
+   },
+   "years": {
+    "vi": "sinh năm 1927",
+    "en": "born 1927"
+   },
+   "uncertain": false,
+   "label": "true",
+   "episode": "ep25b_1954_1973",
+   "person": "",
+   "who": {
+    "vi": "Sinh năm 1927 ở Sa Đéc (nay thuộc Đồng Tháp). Bà là trưởng đoàn đàm phán của Mặt trận Dân tộc Giải phóng và Chính phủ Cách mạng lâm thời tại Hội nghị Paris về Việt Nam.",
+    "en": "Born in 1927 at Sa Dec (now in Dong Thap). She was head of the negotiating delegation of the National Liberation Front and the Provisional Revolutionary Government at the Paris talks on Vietnam."
+   },
+   "why": {
+    "vi": "Ngày 27/1/1973 bà ký Hiệp định Paris với tư cách Bộ trưởng Ngoại giao của Chính phủ Cách mạng lâm thời. Sau đó bà làm Bộ trưởng Giáo dục và là Phó Chủ tịch nước.",
+    "en": "On 27 January 1973 she signed the Paris Agreement as Foreign Minister of the Provisional Revolutionary Government. Later she was Minister of Education and Vice President of the state."
+   },
+   "deed": {
+    "vi": "Ký Hiệp định Paris ngày 27/1/1973 với tư cách Bộ trưởng Ngoại giao Chính phủ Cách mạng lâm thời.",
+    "en": "Signed the Paris Agreement on 27 January 1973 as Foreign Minister of the Provisional Revolutionary Government."
+   },
+   "clues": [
+    {
+     "vi": "Bà là một nhà ngoại giao, sinh năm 1927 ở Sa Đéc.",
+     "en": "She is a diplomat, born in 1927 at Sa Dec."
+    },
+    {
+     "vi": "Bà là trưởng đoàn đàm phán tại Hội nghị Paris.",
+     "en": "She was head of a delegation at the Paris Conference."
+    },
+    {
+     "vi": "Năm 1973 bà ký Hiệp định Paris chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam.",
+     "en": "In 1973 she signed the Paris Agreement ending the war and restoring peace in Vietnam."
+    }
+   ],
+   "sources": [
+    "Wikipedia (en): Nguyễn Thị Bình",
+    "Báo Nhân Dân: Nguyên Phó Chủ tịch nước Nguyễn Thị Bình",
+    "Báo Viettimes: Bà Nguyễn Thị Bình, biểu tượng của hòa bình"
+   ],
+   "note": {
+    "vi": "Mục này chỉ ghi năm sinh vì tình trạng hiện nay của bà chưa được xác minh trong các nguồn đã tra.",
+    "en": "Only her birth year is given because her current status was not verified in the sources consulted."
+   }
+  }
+ ]
+}

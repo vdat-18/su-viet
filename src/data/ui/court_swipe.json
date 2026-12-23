@@ -1,0 +1,146 @@
+{
+ "tdn_title": {
+  "vi": "Triều đình",
+  "en": "Royal Court"
+ },
+ "tdn_btn": {
+  "vi": "Triều đình",
+  "en": "Royal Court"
+ },
+ "tdn_desc": {
+  "vi": "Làm vua hay đại thần: vuốt thẻ trái hoặc phải để quyết định, giữ bốn thang đo cân bằng.",
+  "en": "Be the ruler or chief minister: swipe a card left or right to decide, and keep four meters balanced."
+ },
+ "tdn_intro": {
+  "vi": "Mỗi lượt, một quan hoặc sứ giả dâng một việc lên triều. Em chọn chấp thuận hoặc từ chối. Bốn thang đo: Dân, Quân, Kho, Uy. Thang nào về 0 hoặc đầy tràn thì triều đại sụp đổ.",
+  "en": "Each turn a minister or envoy brings a matter to court. You accept or decline. Four meters: People, Army, Treasury, Authority. If any meter hits zero or overflows, the reign collapses."
+ },
+ "tdn_intro2": {
+  "vi": "Mục tiêu: giữ ngôi qua 40 thẻ. Vuốt thẻ, bấm nút lớn, hoặc dùng phím mũi tên trái/phải.",
+  "en": "Goal: hold the throne for 40 cards. Swipe the card, press a big button, or use the left/right arrow keys."
+ },
+ "tdn_draft": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Các sự kiện dựa trên sử cũ; thẻ có nhãn 'tình huống minh họa' là cảnh tưởng tượng theo thực tế. Số điểm của các thang là số của trò chơi, không phải số liệu lịch sử.",
+  "en": "Draft, needs a teacher's review. Events are based on the chronicles; cards marked 'illustration' are imagined scenes modelled on real practice. Meter points are game numbers, not historical figures."
+ },
+ "tdn_pick": {
+  "vi": "Chọn bối cảnh",
+  "en": "Choose a setting"
+ },
+ "tdn_set_line": {
+  "vi": "%s (%s)\nDài nhất %d/%d thẻ · thắng %d lần",
+  "en": "%s (%s)\nBest %d/%d cards · won %d times"
+ },
+ "tdn_gallery_btn": {
+  "vi": "Các kết cục đã gặp (%d/%d)",
+  "en": "Endings found (%d/%d)"
+ },
+ "tdn_gallery_title": {
+  "vi": "Các kết cục đã gặp",
+  "en": "Endings found"
+ },
+ "tdn_gallery_hint": {
+  "vi": "Mỗi thang chạm 0 hoặc đầy tràn là một kết cục khác nhau ở mỗi bối cảnh.",
+  "en": "Each meter hitting zero or overflowing is a different ending in each setting."
+ },
+ "tdn_lesson_btn": {
+  "vi": "Bài học triều đại",
+  "en": "Lessons of the dynasties"
+ },
+ "tdn_lesson_locked": {
+  "vi": "Bài học triều đại (thắng một lần để mở)",
+  "en": "Lessons of the dynasties (win once to unlock)"
+ },
+ "tdn_lesson_title": {
+  "vi": "Bài học triều đại",
+  "en": "Lessons of the dynasties"
+ },
+ "tdn_lesson_intro": {
+  "vi": "Vì sao các triều đại sụp đổ? Dưới đây là cách mỗi triều thật sự kết thúc và những điều có thật em đã học.",
+  "en": "Why did dynasties fall? Here is how each one really ended, and the real facts to remember."
+ },
+ "tdn_lesson_end": {
+  "vi": "Cuối cùng triều đại ấy kết thúc thế nào",
+  "en": "How that dynasty really ended"
+ },
+ "tdn_home": {
+  "vi": "Về màn chính",
+  "en": "Back to start"
+ },
+ "tdn_turn": {
+  "vi": "Thẻ %d/%d",
+  "en": "Card %d/%d"
+ },
+ "tdn_illus_tag": {
+  "vi": "Tình huống minh họa",
+  "en": "Illustration (imagined scene)"
+ },
+ "tdn_real_tag": {
+  "vi": "Dựa trên sử cũ",
+  "en": "Based on the chronicles"
+ },
+ "tdn_swipe_hint": {
+  "vi": "Vuốt thẻ, bấm nút, hoặc phím mũi tên trái/phải",
+  "en": "Swipe the card, press a button, or use the left/right arrow keys"
+ },
+ "tdn_win": {
+  "vi": "Em giữ được ngôi báu!",
+  "en": "You held the throne!"
+ },
+ "tdn_lose": {
+  "vi": "Triều đại sụp đổ",
+  "en": "The reign collapses"
+ },
+ "tdn_win_text": {
+  "vi": "Em đã qua đủ 40 thẻ mà bốn thang đo vẫn cân bằng. Bài học triều đại đã mở.",
+  "en": "You made it through all 40 cards with the four meters in balance. The lessons are unlocked."
+ },
+ "tdn_result_line": {
+  "vi": "Đã qua %d/%d thẻ · dài nhất %d",
+  "en": "Cards survived %d/%d · best %d"
+ },
+ "tdn_new_best": {
+  "vi": "Kỷ lục mới!",
+  "en": "New best!"
+ },
+ "tdn_new_end": {
+  "vi": "Kết cục mới được thêm vào bộ sưu tập.",
+  "en": "A new ending was added to your collection."
+ },
+ "tdn_epi_game": {
+  "vi": "Trong trò chơi",
+  "en": "In the game"
+ },
+ "tdn_epi_real": {
+  "vi": "Trong lịch sử",
+  "en": "In history"
+ },
+ "tdn_facts": {
+  "vi": "Điều có thật",
+  "en": "What was real"
+ },
+ "tdn_facts_ill": {
+  "vi": "Minh họa (tưởng tượng theo thực tế)",
+  "en": "Illustrations (imagined, modelled on real practice)"
+ },
+ "tdn_again": {
+  "vi": "Chơi lại bối cảnh này",
+  "en": "Play this setting again"
+ },
+ "tdn_dir_lo": {
+  "vi": "%s cạn kiệt",
+  "en": "%s ran out"
+ },
+ "tdn_dir_hi": {
+  "vi": "%s tràn đầy quá mức",
+  "en": "%s overflowed"
+ },
+ "tdn_unknown": {
+  "vi": "??? (chưa gặp)",
+  "en": "??? (not found yet)"
+ },
+ "tdn_empty": {
+  "vi": "Chưa có dữ liệu triều đình.",
+  "en": "No court data yet."
+ }
+}

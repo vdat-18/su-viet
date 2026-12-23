@@ -19,7 +19,7 @@ func _initialize() -> void:
 	_save.d = _save._defaults()
 	var tests: Array[Callable] = [
 		test_data, test_scoring, test_repeats, test_daily_word, test_game_flow, test_hints, test_share, test_streak,
-		test_bot_solves, test_bot_random_ends, test_screen_home, test_screen_play, test_screen_daily_saved,
+		test_bot_solves, test_bot_random_ends, test_screen_home, test_screen_play, test_screen_daily_saved, test_keyboard_input,
 	]
 	for t in tests:
 		var errs: Array = await t.call()
@@ -429,5 +429,31 @@ func test_screen_daily_saved() -> Array:
 	if not n3.daily_done():
 		e.append("daily_done")
 	n3.queue_free()
+	await process_frame
+	return e
+
+
+## Letters/Enter come through _unhandled_key_input (a focused button keeps Enter); _input must not exist.
+func test_keyboard_input() -> Array:
+	var e: Array = []
+	var n: Control = await _open({"mode": "free", "idx": 4}, Vector2i(1280, 720))
+	if n.has_method("_input"):
+		e.append("word_guess still reads keys in _input (steals Enter from focused buttons)")
+	if not n.has_method("_unhandled_key_input"):
+		e.append("no _unhandled_key_input")
+	else:
+		var k := InputEventKey.new()
+		k.pressed = true
+		k.keycode = KEY_Q
+		n._unhandled_key_input(k)
+		if str(n.s["cur"]) != "q":
+			e.append("typed letter not taken: '%s'" % str(n.s["cur"]))
+		var bs := InputEventKey.new()
+		bs.pressed = true
+		bs.keycode = KEY_BACKSPACE
+		n._unhandled_key_input(bs)
+		if str(n.s["cur"]) != "":
+			e.append("backspace not taken")
+	n.queue_free()
 	await process_frame
 	return e

@@ -144,6 +144,25 @@ var layer_stakes: Node2D
 var layer_units: Node2D
 var layer_proj: Node2D
 var overlay: Node2D
+var world_deco: Node2D        # rule decoration (draw_world), 30 Hz, drawn above the ground and below everything else
+var world_top: Node2D         # guide line, tide banks, waves, dash ghosts, swing: drawn only while there is something to show
+var goal_for_id := 0
+var goal_for_pos := Vector2.ZERO
+var _hud_hp_i := -99999
+var _hud_merit_i := -99999
+var _hud_stakes_i := -1
+var _deco_on := -1         # some module has a draw_world hook
+var _top_was := false
+var _bank_x := PackedFloat32Array()
+var _bank_dt := PackedFloat32Array()
+var _bank_db := PackedFloat32Array()
+var _bank_top_v := -1.0
+var _bank_bot_v := -1.0
+var _bank_pt := PackedVector2Array()
+var _bank_pb := PackedVector2Array()
+var _bank_lt := PackedVector2Array()
+var _bank_lb := PackedVector2Array()
+var _waves: Array = []
 var hud: CanvasLayer
 var ui: Control
 var hud_phase: Label
@@ -229,6 +248,18 @@ class Overlay extends Node2D:
 		run.draw_overlay(self)
 
 
+## Two thin layers between the ground (run._draw) and the terrain/units, so the per-frame parts redraw only what they own.
+class WorldLayer extends Node2D:
+	var run: Node2D
+	var top := false
+
+	func _draw() -> void:
+		if top:
+			run._draw_top(self)
+		else:
+			run._draw_deco(self)
+
+
 func _ready() -> void:
 	Eras.load_strings()
 	var id: String = str(args.get("episode", Data.episodes[0]["id"]))
@@ -276,6 +307,7 @@ func _ready() -> void:
 				rule.configure(self)  # may change WW / WH before the terrain is laid out
 	_setup_inputs()
 
+	_make_world_layers()  # before the terrain, so they draw under it
 	terrain = _module("res://src/game/terrain.gd")
 	if terrain:
 		terrain.set("run", self)
@@ -396,6 +428,31 @@ func _input(event: InputEvent) -> void:
 				_command(str(b.get_meta("cmd")))
 
 
+func _make_world_layers() -> void:
+	world_deco = WorldLayer.new()
+	world_deco.set("run", self)
+	world_top = WorldLayer.new()
+	world_top.set("run", self)
+	world_top.set("top", true)
+	add_child(world_deco)
+	add_child(world_top)
+
+
+## Called wherever the whole battlefield used to be redrawn each frame.
+func _redraw_world() -> void:
+	if _deco_on < 0:  # side/coach/mut are attached after the layers are made: look once, at the first redraw
+		_deco_on = 0
+		for m in [rule, side, coach, mut]:
+			if m != null and m.has_method("draw_world"):
+				_deco_on = 1
+	if _deco_on == 1 and (Engine.get_process_frames() & 1) == 0:
+		world_deco.queue_redraw()
+	var active := line_rule or not land or dash_cd_t > 0.0 or swing_t > 0.0 or not ghosts.is_empty()
+	if active or _top_was:
+		world_top.queue_redraw()
+	_top_was = active
+
+
 func _setup_inputs() -> void:
 	for pair in [["cmd_follow", KEY_1], ["cmd_hold", KEY_2], ["cmd_charge", KEY_3]]:
 		if not InputMap.has_action(pair[0]):
@@ -440,6 +497,9 @@ func set_difficulty(id: String, rebuild := true) -> void:
 	if rebuild and player:  # scale (keeps mutator / upgrade effects on max hp), refill: nothing has happened yet
 		player.max_hp *= float(dm["player_hp"]) / old_k
 		player.hp = player.max_hp
+		if coop != null and coop.get("unit") != null:   # hero 2 gets the same health as hero 1 (coop.setup copied it once)
+			coop.unit.max_hp = player.max_hp
+			coop.unit.hp = player.max_hp
 
 
 ## Two-player battle (src/game/coop.gd): only in an ordinary campaign battle, never on a touch-only device.
@@ -828,6 +888,7 @@ func _process(delta: float) -> void:
 	_update_fx(delta)
 	_update_hud()
 	queue_redraw()
+	_redraw_world()
 	overlay.queue_redraw()
 	_check_end(delta)
 
@@ -1316,13 +1377,15 @@ func _update_enemies(delta: float) -> void:
 			var d: float = e.position.distance_to(player.position)
 			e.fog_alpha = clampf(1.15 - (d - 260.0) / 160.0, 0.05, 1.0)
 		var goal := _goal_for(e)
+		goal_for_id = e.get_instance_id()   # squads.steer asks for the same goal a moment later: hand it over instead of searching again
+		goal_for_pos = goal.position
 		var routing: bool = squads != null and squads.is_routing(e)
 		var unseen: bool = terrain != null and (WW > W or WH > H) and goal == player and terrain.is_hidden(player.position) and e.position.distance_to(player.position) > 240.0
 		var to: Vector2 = goal.position - e.position
 		var dist := to.length()
 		var dir := to / maxf(dist, 0.001)
 		if terrain and (WW > W or WH > H) and dist > 90.0 and not e.is_boss:
-			dir = terrain.path_dir(e.position, goal.position)  # go round walls through their gates
+			dir = terrain.path_dir(e.position, goal.position, e.get_instance_id())  # go round walls through their gates
 		var desired := Vector2.ZERO
 		if e.is_stuck():
 			e.stuck_t -= delta
@@ -1430,17 +1493,26 @@ func _update_enemies(delta: float) -> void:
 				target.hp -= e.contact_dmg * 0.7
 				target.flash = 1.0
 				_float_text(target.position, "-%d" % int(e.contact_dmg * 0.7), UI.RED)
-	# separation
-	for i in enemies.size():
-		for j in range(i + 1, enemies.size()):
-			var a: Unit = enemies[i]
+	# separation (same pair order and results as before: squared distance first, sqrt only on overlap)
+	var en := enemies.size()
+	for i in en:
+		var a: Unit = enemies[i]
+		var pa := a.position
+		var ra := a.radius
+		for j in range(i + 1, en):
 			var b: Unit = enemies[j]
-			var d := a.position.distance_to(b.position)
-			var minimum := (a.radius + b.radius) * 0.8
-			if d < minimum and d > 0.01:
-				var push := (a.position - b.position).normalized() * (minimum - d) * 0.5
+			var pb := b.position
+			var minimum := (ra + b.radius) * 0.8
+			var dv := pa - pb
+			var d2 := dv.length_squared()
+			if d2 >= minimum * minimum:
+				continue
+			var d := sqrt(d2)
+			if d > 0.01:
+				var push := dv / d * (minimum - d) * 0.5
 				if not a.is_stuck():
 					a.position += push
+					pa = a.position
 				if not b.is_stuck():
 					b.position -= push
 
@@ -1548,7 +1620,8 @@ func _update_projs(delta: float) -> void:
 						break
 					p.pierce -= 1
 		else:
-			if p.position.distance_to(player.position) < player.radius + p.radius:
+			# in co-op a downed hero 1 does not soak up shots meant for hero 2, who is reviving him
+			if not (coop and player.hp <= 0.0) and p.position.distance_to(player.position) < player.radius + p.radius:
 				var cv: float = terrain.cover(player.position) if terrain else 0.0
 				_hurt_player(p.dmg * (1.0 - cv))
 				p.life = 0.0
@@ -1752,14 +1825,22 @@ func _particle(pos: Vector2, color: Color, n: int) -> void:
 
 
 func _update_fx(delta: float) -> void:
+	var expired := false
 	for t in texts:
 		t["age"] += delta
-	texts = texts.filter(func(t): return t["age"] < 0.9)
+		if t["age"] >= 0.9:
+			expired = true
+	if expired:   # allocate a new array only when something actually expired
+		texts = texts.filter(func(t): return t["age"] < 0.9)
+	expired = false
 	for p in parts:
 		p["age"] += delta
 		p["p"] += p["v"] * delta
 		p["v"] *= 0.94
-	parts = parts.filter(func(p): return p["age"] < p["life"])
+		if p["age"] >= p["life"]:
+			expired = true
+	if expired:
+		parts = parts.filter(func(p): return p["age"] < p["life"])
 	if cam:
 		cam.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * Fx.shake_amount
 	else:
@@ -1770,6 +1851,7 @@ func _update_fx(delta: float) -> void:
 			bark_panel.visible = false
 	player.queue_redraw()
 	queue_redraw()
+	_redraw_world()
 	overlay.queue_redraw()
 
 
@@ -1798,39 +1880,24 @@ func _draw() -> void:
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	else:
 		draw_rect(Rect2(0, 0, WW, WH), Color("6fa8b5"))
-	_hook("draw_world", [self])
+
+
+## Static decoration of the rules (routes, towers, hills): its own node, redrawn at 30 Hz, under everything drawn by _draw_top.
+func _draw_deco(c: Node2D) -> void:
+	_hook("draw_world", [c])
+
+
+## Guide line, tide banks, water waves, dash afterimages and the melee swing: the parts of the old _draw that came after draw_world.
+func _draw_top(c: Node2D) -> void:
 	if line_rule:
 		# guide line along the south-bank rampart that is painted in the level art
 		var weak := line_hp <= 3
-		draw_line(Vector2(0, LINE_Y), Vector2(W, LINE_Y), Color(0.85, 0.15, 0.1, 0.5 + 0.4 * sin(time_total * 8.0)) if weak else Color(1, 1, 1, 0.35), 4.0)
+		c.draw_line(Vector2(0, LINE_Y), Vector2(W, LINE_Y), Color(0.85, 0.15, 0.1, 0.5 + 0.4 * sin(time_total * 8.0)) if weak else Color(1, 1, 1, 0.35), 4.0)
 	if tide_mode and not land:
-		draw_rect(Rect2(0, 0, W, H), Color(0.08, 0.2, 0.45, 0.06 + tide * 0.30))
-		var top := _bank_top()
-		var bank_b := _bank_bot()
-		var mud := Color(0.46, 0.34, 0.2, 0.95)
-		var wet := Color(0.3, 0.22, 0.14, 0.85)
-		var pts_t := PackedVector2Array([Vector2(0, 0)])
-		var pts_b := PackedVector2Array([Vector2(0, H)])
-		var x := 0.0
-		while x <= W + 40.0:
-			pts_t.append(Vector2(x, top + sin(x * 0.02 + 1.0) * 8.0 + sin(x * 0.05) * 4.0))
-			pts_b.append(Vector2(x, bank_b - sin(x * 0.021) * 8.0 - sin(x * 0.047 + 2.0) * 4.0))
-			x += 40.0
-		pts_t.append(Vector2(W + 40, 0))
-		pts_b.append(Vector2(W + 40, H))
-		draw_colored_polygon(pts_t, mud)
-		draw_colored_polygon(pts_b, mud)
-		draw_polyline(pts_t.slice(1, pts_t.size() - 1), wet, 6.0)
-		draw_polyline(pts_b.slice(1, pts_b.size() - 1), wet, 6.0)
+		c.draw_rect(Rect2(0, 0, W, H), Color(0.08, 0.2, 0.45, 0.06 + tide * 0.30))
+		_draw_banks(c)
 	if not land:
-		var tt := Time.get_ticks_msec() * 0.001
-		for i in 9:
-			var y := 120.0 + i * 62.0
-			var pts := PackedVector2Array()
-			for k in int(WW / 40.0) + 2:
-				var xx := k * 40.0
-				pts.append(Vector2(xx, y + sin(xx * 0.02 + tt * 1.4 + i) * 6.0))
-			draw_polyline(pts, Color(1, 1, 1, 0.10), 3.0)
+		_draw_waves(c)
 	# melee swing arc
 	# dash afterimages (drawn under the units)
 	if is_instance_valid(player) and player.tex:
@@ -1839,16 +1906,16 @@ func _draw() -> void:
 		var sz := Vector2(t.get_width(), t.get_height()) * sc
 		for g in ghosts:
 			if land:
-				draw_set_transform(g["p"], 0.0, Vector2(player.face, 1.0))
+				c.draw_set_transform(g["p"], 0.0, Vector2(player.face, 1.0))
 			else:
-				draw_set_transform(g["p"], float(g["rot"]) + PI * 0.5, Vector2.ONE)
-			draw_texture_rect(t, Rect2(-sz * 0.5, sz), false, Color(0.6, 0.85, 1.0, 0.45 * (1.0 - float(g["age"]) / 0.25)))
-		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+				c.draw_set_transform(g["p"], float(g["rot"]) + PI * 0.5, Vector2.ONE)
+			c.draw_texture_rect(t, Rect2(-sz * 0.5, sz), false, Color(0.6, 0.85, 1.0, 0.45 * (1.0 - float(g["age"]) / 0.25)))
+		c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	# dash cooldown ring under the player
 	if is_instance_valid(player) and dash_cd_t > 0.0:
 		var full := 1.1 * float(mods["dash_cd"])
 		var frac := 1.0 - clampf(dash_cd_t / full, 0.0, 1.0)
-		draw_arc(player.position, player.radius + 14.0, -PI * 0.5, -PI * 0.5 + TAU * frac, 32, Color(0.7, 0.9, 1.0, 0.55), 4.0)
+		c.draw_arc(player.position, player.radius + 14.0, -PI * 0.5, -PI * 0.5 + TAU * frac, 32, Color(0.7, 0.9, 1.0, 0.55), 4.0)
 	# melee swing: a filled, fading crescent
 	if swing_t > 0.0 and is_instance_valid(player):
 		var a := swing_dir.angle()
@@ -1859,8 +1926,65 @@ func _draw() -> void:
 			pts.append(player.position + Vector2.from_angle(a - deg_to_rad(80) + deg_to_rad(160) * i / 16.0) * r)
 		for i in range(16, -1, -1):
 			pts.append(player.position + Vector2.from_angle(a - deg_to_rad(80) + deg_to_rad(160) * i / 16.0) * r * 0.55)
-		draw_colored_polygon(pts, Color(1.0, 0.95, 0.8, 0.35 * k))
-		draw_arc(player.position, r, a - deg_to_rad(80), a + deg_to_rad(80), 20, Color(1, 1, 1, k), 6.0)
+		c.draw_colored_polygon(pts, Color(1.0, 0.95, 0.8, 0.35 * k))
+		c.draw_arc(player.position, r, a - deg_to_rad(80), a + deg_to_rad(80), 20, Color(1, 1, 1, k), 6.0)
+
+
+## Bank outlines: the x-only sine offsets are computed once, only the bank heights follow the tide.
+func _draw_banks(c: Node2D) -> void:
+	if _bank_x.is_empty():
+		var x := 0.0
+		while x <= W + 40.0:
+			_bank_x.append(x)
+			_bank_dt.append(sin(x * 0.02 + 1.0) * 8.0 + sin(x * 0.05) * 4.0)
+			_bank_db.append(sin(x * 0.021) * 8.0 + sin(x * 0.047 + 2.0) * 4.0)
+			x += 40.0
+	var top := _bank_top()
+	var bank_b := _bank_bot()
+	if top != _bank_top_v or bank_b != _bank_bot_v or _bank_pt.is_empty():
+		_bank_top_v = top
+		_bank_bot_v = bank_b
+		var n := _bank_x.size()
+		var pt := PackedVector2Array()
+		var pb := PackedVector2Array()
+		pt.resize(n + 2)
+		pb.resize(n + 2)
+		pt[0] = Vector2(0, 0)
+		pb[0] = Vector2(0, H)
+		for i in n:
+			pt[i + 1] = Vector2(_bank_x[i], top + _bank_dt[i])
+			pb[i + 1] = Vector2(_bank_x[i], bank_b - _bank_db[i])
+		pt[n + 1] = Vector2(W + 40, 0)
+		pb[n + 1] = Vector2(W + 40, H)
+		_bank_pt = pt
+		_bank_pb = pb
+		_bank_lt = pt.slice(1, n + 1)
+		_bank_lb = pb.slice(1, n + 1)
+	var mud := Color(0.46, 0.34, 0.2, 0.95)
+	var wet := Color(0.3, 0.22, 0.14, 0.85)
+	c.draw_colored_polygon(_bank_pt, mud)
+	c.draw_colored_polygon(_bank_pb, mud)
+	c.draw_polyline(_bank_lt, wet, 6.0)
+	c.draw_polyline(_bank_lb, wet, 6.0)
+
+
+## Nine faint wave lines. The wave moves 0.07 rad per 20 Hz step, so the polylines are rebuilt every third frame only.
+func _draw_waves(c: Node2D) -> void:
+	if _waves.is_empty() or Engine.get_process_frames() % 3 == 0:
+		var tt := Time.get_ticks_msec() * 0.001
+		var cols := int(WW / 40.0) + 2
+		_waves.resize(9)
+		for i in 9:
+			var y := 120.0 + i * 62.0
+			var pts: PackedVector2Array = _waves[i] if _waves[i] is PackedVector2Array else PackedVector2Array()
+			pts.resize(cols)
+			for k in cols:
+				var xx := k * 40.0
+				pts[k] = Vector2(xx, y + sin(xx * 0.02 + tt * 1.4 + i) * 6.0)
+			_waves[i] = pts
+	var col := Color(1, 1, 1, 0.10)
+	for pts in _waves:
+		c.draw_polyline(pts, col, 3.0)
 
 
 func draw_overlay(o: Node2D) -> void:
@@ -2140,15 +2264,23 @@ func _update_hud() -> void:
 		hud_info.position.x = W - (104.0 if hud_touchy else 84.0) - hud_info.size.x  # right-aligned next to the pause button
 	hud_hp.max_value = player.max_hp
 	hud_hp.value = player.hp
-	hud_hp_text.text = "%d" % ceili(player.hp)
-	hud_merit.text = str(run_merit)
+	var hp_i := ceili(player.hp)
+	if hp_i != _hud_hp_i:   # only touch a Label when its number changed
+		_hud_hp_i = hp_i
+		hud_hp_text.text = "%d" % hp_i
+	if run_merit != _hud_merit_i:
+		_hud_merit_i = run_merit
+		hud_merit.text = str(run_merit)
 	if hud_allies and texts_due:
 		var t := "%d" % army.alive_count()
 		if squads and not tide_mode and not enemies.is_empty():
 			t += "   %s: %d%%" % [Loc.t("hud_morale"), int(round(squads.morale() * 100.0))]
 		hud_allies.text = t
 	hud_stakes_box.visible = tide_mode
-	hud_stakes.text = "%d/%d" % [stakes_left, _stake_cap()]
+	var stk := stakes_left * 1000 + _stake_cap()
+	if stk != _hud_stakes_i:
+		_hud_stakes_i = stk
+		hud_stakes.text = "%d/%d" % [stakes_left, _stake_cap()]
 	hud_tide.value = tide
 	if boss and is_instance_valid(boss):
 		hud_boss.max_value = boss.max_hp

@@ -3,6 +3,7 @@ extends Control
 ## Gate: the parent PIN if one is set, otherwise a sum for grown-ups. A light gate, not real security.
 
 const Playtime := preload("res://src/core/playtime.gd")
+const Profiles := preload("res://src/core/profiles.gd")
 const LIMITS := [0, 15, 30, 45, 60, 90, 120]
 
 var args: Dictionary = {}
@@ -175,16 +176,35 @@ func _data_section(vb: VBoxContainer) -> void:
 	confirm.add_child(hb)
 	hb.add_child(UI.button(Playtime.text("pa_delete_no"), func(): confirm.visible = false, Vector2(200, 48)))
 	hb.add_child(UI.primary(UI.button(Playtime.text("pa_delete_yes"), _delete_all, Vector2(320, 48))))
+	if Profiles.count() > 1:  # the default action only touches the pupil playing now; "all" needs its own two steps
+		confirm.add_child(UI.label(Loc.t("ss_delete_mine"), 18))
+		var all_confirm := VBoxContainer.new()
+		all_confirm.add_theme_constant_override("separation", 10)
+		all_confirm.visible = false
+		var all_ask := UI.button(Loc.t("ss_delete_all_pupils"), func(): all_confirm.visible = true, Vector2(420, 56))
+		all_ask.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		confirm.add_child(all_ask)
+		confirm.add_child(all_confirm)
+		all_confirm.add_child(UI.label(Loc.t("ss_delete_all_warn"), 20, UI.RED))
+		all_confirm.add_child(UI.button(Loc.t("ss_delete_all_yes"), _delete_all_pupils, Vector2(420, 56)))
 
 
-## Removes the save and every report or export the game wrote to user://.
+## Removes the save of the pupil playing now and the reports the game wrote. Other pupils keep their data.
 func _delete_all() -> void:
-	var dir := DirAccess.open("user://")
-	if dir:
-		for f in dir.get_files():
-			if f.get_extension() in ["json", "csv"]:
-				dir.remove(f)
-	Save.reset_all()  # writes a fresh, empty save
+	if Profiles.count() > 1:
+		Profiles.delete_active_data()
+	else:
+		Profiles.delete_everything()  # a single pupil: same as before, everything in user://
+	_after_delete()
+
+
+## Several pupils: a separate action that removes everyone, and Save is left on a valid new file.
+func _delete_all_pupils() -> void:
+	Profiles.delete_everything()
+	_after_delete()
+
+
+func _after_delete() -> void:
 	Loc.bilingual = bool(Save.get_v("bilingual", true))
 	Loc.set_language(str(Save.get_v("lang", "vi")))
 	Sfx.refresh_volume()

@@ -1,0 +1,1483 @@
+{
+ "note": "Bản nháp, cần giáo viên kiểm tra. Draft, needs a teacher's check. Census: General Statistics Office, 2019 Population and Housing Census. Sources: docs/research/ethnic_groups.md",
+ "census_year": 2019,
+ "census_total": 96208984,
+ "regions": [
+  {
+   "id": "nw",
+   "name": {
+    "vi": "Tây Bắc",
+    "en": "Northwest"
+   },
+   "box": [
+    0.0,
+    0.0,
+    0.48,
+    0.19
+   ]
+  },
+  {
+   "id": "ne",
+   "name": {
+    "vi": "Đông Bắc",
+    "en": "Northeast"
+   },
+   "box": [
+    0.52,
+    0.0,
+    0.48,
+    0.19
+   ]
+  },
+  {
+   "id": "nc",
+   "name": {
+    "vi": "Bắc Trung Bộ",
+    "en": "North Central coast"
+   },
+   "box": [
+    0.0,
+    0.22,
+    0.48,
+    0.17
+   ]
+  },
+  {
+   "id": "rr",
+   "name": {
+    "vi": "Đồng bằng sông Hồng",
+    "en": "Red River Delta"
+   },
+   "box": [
+    0.52,
+    0.22,
+    0.48,
+    0.17
+   ]
+  },
+  {
+   "id": "hl",
+   "name": {
+    "vi": "Tây Nguyên",
+    "en": "Central Highlands"
+   },
+   "box": [
+    0.0,
+    0.42,
+    0.48,
+    0.17
+   ]
+  },
+  {
+   "id": "sc",
+   "name": {
+    "vi": "Nam Trung Bộ",
+    "en": "South Central coast"
+   },
+   "box": [
+    0.52,
+    0.42,
+    0.48,
+    0.17
+   ]
+  },
+  {
+   "id": "se",
+   "name": {
+    "vi": "Đông Nam Bộ",
+    "en": "Southeast"
+   },
+   "box": [
+    0.0,
+    0.62,
+    1.0,
+    0.17
+   ]
+  },
+  {
+   "id": "mk",
+   "name": {
+    "vi": "Đồng bằng sông Cửu Long",
+    "en": "Mekong Delta"
+   },
+   "box": [
+    0.0,
+    0.82,
+    1.0,
+    0.18
+   ]
+  }
+ ],
+ "families": [
+  {
+   "id": "vm",
+   "name": {
+    "vi": "Việt - Mường",
+    "en": "Viet-Muong"
+   }
+  },
+  {
+   "id": "tt",
+   "name": {
+    "vi": "Tày - Thái",
+    "en": "Tai (Tay-Thai)"
+   }
+  },
+  {
+   "id": "kd",
+   "name": {
+    "vi": "Ka Đai (Kra)",
+    "en": "Kra (Ka Dai)"
+   }
+  },
+  {
+   "id": "hd",
+   "name": {
+    "vi": "Mông - Dao",
+    "en": "Hmong-Mien"
+   }
+  },
+  {
+   "id": "mk",
+   "name": {
+    "vi": "Môn - Khmer",
+    "en": "Mon-Khmer"
+   }
+  },
+  {
+   "id": "an",
+   "name": {
+    "vi": "Nam Đảo",
+    "en": "Austronesian (Malayo-Polynesian)"
+   }
+  },
+  {
+   "id": "han",
+   "name": {
+    "vi": "Hán",
+    "en": "Sinitic (Chinese)"
+   }
+  },
+  {
+   "id": "tb",
+   "name": {
+    "vi": "Tạng - Miến",
+    "en": "Tibeto-Burman"
+   }
+  }
+ ],
+ "groups": [
+  {
+   "id": "kinh",
+   "name": "Kinh",
+   "fam": "vm",
+   "reg": [
+    "nw",
+    "ne",
+    "rr",
+    "nc",
+    "sc",
+    "hl",
+    "se",
+    "mk"
+   ],
+   "pop": 82085826
+  },
+  {
+   "id": "tay",
+   "name": "Tày",
+   "fam": "tt",
+   "reg": [
+    "ne"
+   ],
+   "pop": 1845492
+  },
+  {
+   "id": "thai",
+   "name": "Thái",
+   "fam": "tt",
+   "reg": [
+    "nw",
+    "nc"
+   ],
+   "pop": 1820950
+  },
+  {
+   "id": "muong",
+   "name": "Mường",
+   "fam": "vm",
+   "reg": [
+    "nw",
+    "nc"
+   ],
+   "pop": 1452095
+  },
+  {
+   "id": "mong",
+   "name": "Mông",
+   "fam": "hd",
+   "reg": [
+    "nw",
+    "ne"
+   ],
+   "pop": 1393547
+  },
+  {
+   "id": "khmer",
+   "name": "Khmer",
+   "fam": "mk",
+   "reg": [
+    "mk"
+   ],
+   "pop": 1319652
+  },
+  {
+   "id": "nung",
+   "name": "Nùng",
+   "fam": "tt",
+   "reg": [
+    "ne"
+   ],
+   "pop": 1083298
+  },
+  {
+   "id": "dao",
+   "name": "Dao",
+   "fam": "hd",
+   "reg": [
+    "ne",
+    "nw"
+   ],
+   "pop": 891151
+  },
+  {
+   "id": "hoa",
+   "name": "Hoa",
+   "fam": "han",
+   "reg": [
+    "se",
+    "mk"
+   ],
+   "pop": 749466
+  },
+  {
+   "id": "gia_rai",
+   "name": "Gia Rai",
+   "fam": "an",
+   "reg": [
+    "hl"
+   ],
+   "pop": 513930
+  },
+  {
+   "id": "e_de",
+   "name": "Ê Đê",
+   "fam": "an",
+   "reg": [
+    "hl",
+    "sc"
+   ],
+   "pop": 398671
+  },
+  {
+   "id": "ba_na",
+   "name": "Ba Na",
+   "fam": "mk",
+   "reg": [
+    "hl",
+    "sc"
+   ],
+   "pop": 286910
+  },
+  {
+   "id": "xo_dang",
+   "name": "Xơ Đăng",
+   "fam": "mk",
+   "reg": [
+    "hl",
+    "sc"
+   ],
+   "pop": 212277
+  },
+  {
+   "id": "san_chay",
+   "name": "Sán Chay",
+   "fam": "tt",
+   "reg": [
+    "ne"
+   ],
+   "pop": 201398
+  },
+  {
+   "id": "co_ho",
+   "name": "Cơ Ho",
+   "fam": "mk",
+   "reg": [
+    "hl"
+   ],
+   "pop": 200800
+  },
+  {
+   "id": "san_diu",
+   "name": "Sán Dìu",
+   "fam": "han",
+   "reg": [
+    "ne",
+    "rr"
+   ],
+   "pop": 183004
+  },
+  {
+   "id": "cham",
+   "name": "Chăm",
+   "fam": "an",
+   "reg": [
+    "sc",
+    "se",
+    "mk"
+   ],
+   "pop": 178948
+  },
+  {
+   "id": "hre",
+   "name": "Hrê",
+   "fam": "mk",
+   "reg": [
+    "sc"
+   ],
+   "pop": 149460
+  },
+  {
+   "id": "ra_glai",
+   "name": "Ra Glai",
+   "fam": "an",
+   "reg": [
+    "sc"
+   ],
+   "pop": 146613
+  },
+  {
+   "id": "mnong",
+   "name": "Mnông",
+   "fam": "mk",
+   "reg": [
+    "hl"
+   ],
+   "pop": 127334
+  },
+  {
+   "id": "xtieng",
+   "name": "Xtiêng",
+   "fam": "mk",
+   "reg": [
+    "se"
+   ],
+   "pop": 100752
+  },
+  {
+   "id": "bru_van_kieu",
+   "name": "Bru - Vân Kiều",
+   "fam": "mk",
+   "reg": [
+    "nc"
+   ],
+   "pop": 94598
+  },
+  {
+   "id": "tho",
+   "name": "Thổ",
+   "fam": "vm",
+   "reg": [
+    "nc"
+   ],
+   "pop": 91430
+  },
+  {
+   "id": "kho_mu",
+   "name": "Khơ Mú",
+   "fam": "mk",
+   "reg": [
+    "nc",
+    "nw"
+   ],
+   "pop": 90612
+  },
+  {
+   "id": "co_tu",
+   "name": "Cơ Tu",
+   "fam": "mk",
+   "reg": [
+    "sc",
+    "nc"
+   ],
+   "pop": 74173
+  },
+  {
+   "id": "giay",
+   "name": "Giáy",
+   "fam": "tt",
+   "reg": [
+    "ne",
+    "nw"
+   ],
+   "pop": 67858
+  },
+  {
+   "id": "gie_trieng",
+   "name": "Giẻ Triêng",
+   "fam": "mk",
+   "reg": [
+    "hl",
+    "sc"
+   ],
+   "pop": 63322
+  },
+  {
+   "id": "ta_oi",
+   "name": "Tà Ôi",
+   "fam": "mk",
+   "reg": [
+    "nc"
+   ],
+   "pop": 52356
+  },
+  {
+   "id": "ma",
+   "name": "Mạ",
+   "fam": "mk",
+   "reg": [
+    "hl"
+   ],
+   "pop": 50322
+  },
+  {
+   "id": "co",
+   "name": "Co",
+   "fam": "mk",
+   "reg": [
+    "sc"
+   ],
+   "pop": 40442
+  },
+  {
+   "id": "cho_ro",
+   "name": "Chơ Ro",
+   "fam": "mk",
+   "reg": [
+    "se"
+   ],
+   "pop": 29520
+  },
+  {
+   "id": "xinh_mun",
+   "name": "Xinh Mun",
+   "fam": "mk",
+   "reg": [
+    "nw"
+   ],
+   "pop": 29503
+  },
+  {
+   "id": "ha_nhi",
+   "name": "Hà Nhì",
+   "fam": "tb",
+   "reg": [
+    "nw"
+   ],
+   "pop": 25539
+  },
+  {
+   "id": "chu_ru",
+   "name": "Chu Ru",
+   "fam": "an",
+   "reg": [
+    "hl"
+   ],
+   "pop": 23242
+  },
+  {
+   "id": "lao",
+   "name": "Lào",
+   "fam": "tt",
+   "reg": [
+    "nw"
+   ],
+   "pop": 17532
+  },
+  {
+   "id": "khang",
+   "name": "Kháng",
+   "fam": "mk",
+   "reg": [
+    "nw"
+   ],
+   "pop": 16180
+  },
+  {
+   "id": "la_chi",
+   "name": "La Chí",
+   "fam": "kd",
+   "reg": [
+    "ne"
+   ],
+   "pop": 15126
+  },
+  {
+   "id": "phu_la",
+   "name": "Phù Lá",
+   "fam": "tb",
+   "reg": [
+    "ne"
+   ],
+   "pop": 12471
+  },
+  {
+   "id": "la_hu",
+   "name": "La Hủ",
+   "fam": "tb",
+   "reg": [
+    "nw"
+   ],
+   "pop": 12113
+  },
+  {
+   "id": "la_ha",
+   "name": "La Ha",
+   "fam": "kd",
+   "reg": [
+    "nw"
+   ],
+   "pop": 10157
+  },
+  {
+   "id": "pa_then",
+   "name": "Pà Thẻn",
+   "fam": "hd",
+   "reg": [
+    "ne"
+   ],
+   "pop": 8248
+  },
+  {
+   "id": "chut",
+   "name": "Chứt",
+   "fam": "vm",
+   "reg": [
+    "nc"
+   ],
+   "pop": 7513
+  },
+  {
+   "id": "lu",
+   "name": "Lự",
+   "fam": "tt",
+   "reg": [
+    "nw"
+   ],
+   "pop": 6757
+  },
+  {
+   "id": "lo_lo",
+   "name": "Lô Lô",
+   "fam": "tb",
+   "reg": [
+    "ne"
+   ],
+   "pop": 4827
+  },
+  {
+   "id": "mang",
+   "name": "Mảng",
+   "fam": "mk",
+   "reg": [
+    "nw"
+   ],
+   "pop": 4650
+  },
+  {
+   "id": "co_lao",
+   "name": "Cờ Lao",
+   "fam": "kd",
+   "reg": [
+    "ne"
+   ],
+   "pop": 4003
+  },
+  {
+   "id": "bo_y",
+   "name": "Bố Y",
+   "fam": "tt",
+   "reg": [
+    "ne"
+   ],
+   "pop": 3232
+  },
+  {
+   "id": "cong",
+   "name": "Cống",
+   "fam": "tb",
+   "reg": [
+    "nw"
+   ],
+   "pop": 2729
+  },
+  {
+   "id": "ngai",
+   "name": "Ngái",
+   "fam": "han",
+   "reg": [
+    "ne",
+    "sc"
+   ],
+   "pop": 1649
+  },
+  {
+   "id": "si_la",
+   "name": "Si La",
+   "fam": "tb",
+   "reg": [
+    "nw"
+   ],
+   "pop": 909
+  },
+  {
+   "id": "pu_peo",
+   "name": "Pu Péo",
+   "fam": "kd",
+   "reg": [
+    "ne"
+   ],
+   "pop": 903
+  },
+  {
+   "id": "ro_mam",
+   "name": "Rơ Măm",
+   "fam": "mk",
+   "reg": [
+    "hl"
+   ],
+   "pop": 639
+  },
+  {
+   "id": "brau",
+   "name": "Brâu",
+   "fam": "mk",
+   "reg": [
+    "hl"
+   ],
+   "pop": 525
+  },
+  {
+   "id": "o_du",
+   "name": "Ơ Đu",
+   "fam": "mk",
+   "reg": [
+    "nc"
+   ],
+   "pop": 428
+  }
+ ],
+ "profiles": [
+  {
+   "id": "kinh",
+   "intro": {
+    "vi": "Kinh là dân tộc đông dân nhất, sống ở khắp cả nước; trong điều tra năm 2019 có khoảng 85% dân số.",
+    "en": "The Kinh are the largest community and live across the whole country: about 85% of the population in the 2019 census."
+   },
+   "festivals": [
+    {
+     "name": {
+      "vi": "Giỗ Tổ Hùng Vương",
+      "en": "Hung Kings Commemoration"
+     },
+     "desc": {
+      "vi": "Thờ các Vua Hùng ở Phú Thọ, được UNESCO ghi danh năm 2012 (Danh sách đại diện).",
+      "en": "Worship of the Hung Kings in Phu Tho, inscribed by UNESCO in 2012 (Representative List)."
+     },
+     "quiz": true
+    },
+    {
+     "name": {
+      "vi": "Hội Gióng",
+      "en": "Giong Festival"
+     },
+     "desc": {
+      "vi": "Hội Gióng ở đền Phù Đổng và đền Sóc, UNESCO ghi danh năm 2010.",
+      "en": "The Giong Festival of Phu Dong and Soc temples, inscribed by UNESCO in 2010."
+     },
+     "quiz": false
+    }
+   ],
+   "craft": null,
+   "house": null,
+   "heritage": {
+    "vi": "UNESCO: Quan họ Bắc Ninh (2009), Ca trù (2009, cần bảo vệ khẩn cấp), Hát Xoan Phú Thọ (2017), Bài chòi Trung Bộ (2017), Đờn ca tài tử Nam Bộ (2013).",
+    "en": "UNESCO: Quan ho Bac Ninh (2009), Ca tru (2009, urgent safeguarding), Xoan singing of Phu Tho (2017), Bai choi of Central Vietnam (2017), Don ca tai tu of the South (2013)."
+   },
+   "history": null,
+   "sources": [
+    {
+     "t": "Wikipedia: Intangible Cultural Heritage elements in Vietnam",
+     "u": "https://en.wikipedia.org/wiki/List_of_Intangible_Cultural_Heritage_elements_in_Vietnam"
+    },
+    {
+     "t": "VietnamPlus: 16 UNESCO-recognised elements",
+     "u": "https://en.vietnamplus.vn/16-unesco-recognised-intangible-cultural-heritage-elements-of-vietnam-post307244.vnp"
+    }
+   ],
+   "note": {
+    "vi": "Tỉ lệ 85% là số tính từ 82.085.826 trên 96.208.984 người (điều tra 2019).",
+    "en": "The 85% is computed from 82,085,826 of 96,208,984 people (2019 census)."
+   },
+   "clues": [
+    {
+     "vi": "Đây là dân tộc đông nhất Việt Nam (khoảng 85% dân số năm 2019). Quan họ và ca trù của họ được UNESCO ghi danh.",
+     "en": "This is the largest community in Viet Nam (about 85% of the population in 2019). Its quan ho and ca tru songs are on UNESCO lists.",
+     "not": []
+    },
+    {
+     "vi": "Dân tộc này giữ Giỗ Tổ Hùng Vương ở Phú Thọ, được UNESCO ghi danh năm 2012.",
+     "en": "This community keeps the Hung Kings Commemoration in Phu Tho, inscribed by UNESCO in 2012.",
+     "not": []
+    }
+   ]
+  },
+  {
+   "id": "tay",
+   "intro": {
+    "vi": "Tày là dân tộc thiểu số đông nhất, sống nhiều ở vùng núi phía Bắc.",
+    "en": "The Tay are the largest minority community, living mostly in the northern mountains."
+   },
+   "festivals": [
+    {
+     "name": {
+      "vi": "Lễ hội Lồng Tồng",
+      "en": "Long Tong (going to the field) festival"
+     },
+     "desc": {
+      "vi": "Lễ xuống đồng đầu năm (tháng Giêng âm lịch): cúng thần nông, cày nhát cày đầu tiên và cầu mùa màng tốt tươi.",
+      "en": "A spring ritual in the first lunar month: offerings to the farming spirit, the first furrow and wishes for a good harvest."
+     },
+     "quiz": true
+    }
+   ],
+   "craft": null,
+   "house": null,
+   "heritage": {
+    "vi": "Cùng người Nùng và Thái giữ gìn Then, được UNESCO ghi danh năm 2019. Thầy Then gảy đàn tính dẫn lễ.",
+    "en": "Together with the Nung and Thai they practise Then, inscribed by UNESCO in 2019. The Then master plays the tinh lute to lead the ritual."
+   },
+   "history": null,
+   "sources": [
+    {
+     "t": "UNESCO ICH: Then practices",
+     "u": "https://ich.unesco.org/en/RL/practices-of-then-by-tay-nung-and-thai-ethnic-groups-in-viet-nam-01379"
+    },
+    {
+     "t": "VietnamPlus: Long Tong, farming ritual of the Tay",
+     "u": "https://en.vietnamplus.vn/long-tong-unique-farming-ritual-of-the-tay/106570.vnp"
+    },
+    {
+     "t": "VNA: Long Tong, farming festival of the Tay",
+     "u": "https://vietnam.vnanet.vn/english/print/long-tong-an-original-farming-festival-of-the-tay-285205.html"
+    }
+   ],
+   "note": null,
+   "clues": [
+    {
+     "vi": "Dân tộc thiểu số đông dân nhất (khoảng 1,8 triệu người năm 2019); đầu xuân họ mở lễ xuống đồng Lồng Tồng.",
+     "en": "The most populous minority community (about 1.8 million in 2019); in early spring they hold the Long Tong field-going ritual.",
+     "not": [
+      "nung"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nung",
+   "intro": {
+    "vi": "Người Nùng sống chủ yếu ở các tỉnh miền núi Đông Bắc, gần gũi với người Tày về ngôn ngữ và nhiều phong tục.",
+    "en": "The Nung live mainly in the north-eastern mountains, close to the Tay in language and many customs."
+   },
+   "festivals": [
+    {
+     "name": {
+      "vi": "Lồng Tồng",
+      "en": "Long Tong"
+     },
+     "desc": {
+      "vi": "Người Nùng cũng tổ chức lễ xuống đồng này (ít phổ biến hơn người Tày).",
+      "en": "The Nung also hold this field-going festival (less widely than the Tay)."
+     },
+     "quiz": false
+    }
+   ],
+   "craft": null,
+   "house": null,
+   "heritage": {
+    "vi": "Cùng người Tày và Thái giữ gìn Then, được UNESCO ghi danh năm 2019.",
+    "en": "Together with the Tay and Thai they practise Then, inscribed by UNESCO in 2019."
+   },
+   "history": {
+    "ep": "",
+    "label": "disputed",
+    "text": {
+     "vi": "Giữa thế kỷ XI, thủ lĩnh người Nùng là Nùng Trí Cao nhiều lần nổi dậy ở vùng biên giới, rồi bị đánh bại ở đất nhà Tống. Sử liệu ghi năm và danh xưng khác nhau (có nguồn ghi từ năm 1041), và cách đánh giá cũng khác nhau, nên đây là phần còn tranh luận. Trò chơi chưa có tập riêng về việc này.",
+     "en": "In the mid 11th century the Nung leader Nong Zhigao (Nung Tri Cao) rose several times on the border and was finally beaten in Song territory. Sources differ on dates and titles (one gives 1041 as the start) and historians judge him differently, so this is disputed. The game has no episode on it yet."
+    }
+   },
+   "sources": [
+    {
+     "t": "UNESCO ICH: Then practices",
+     "u": "https://ich.unesco.org/en/RL/practices-of-then-by-tay-nung-and-thai-ethnic-groups-in-viet-nam-01379"
+    },
+    {
+     "t": "Wikipedia: Nung people",
+     "u": "https://en.wikipedia.org/wiki/N%C3%B9ng"
+    },
+    {
+     "t": "VietnamPlus: Long Tong, farming ritual of the Tay",
+     "u": "https://en.vietnamplus.vn/long-tong-unique-farming-ritual-of-the-tay/106570.vnp"
+    }
+   ],
+   "note": null,
+   "clues": []
+  },
+  {
+   "id": "thai",
+   "intro": {
+    "vi": "Người Thái sống nhiều ở Tây Bắc và miền núi Bắc Trung Bộ, là một trong những cộng đồng đông dân nhất cả nước.",
+    "en": "The Thai live mostly in the Northwest and the northern part of the North Central mountains, one of the most populous communities in the country."
+   },
+   "festivals": [
+    {
+     "name": {
+      "vi": "Múa xòe",
+      "en": "Xoe dance"
+     },
+     "desc": {
+      "vi": "Điệu múa vòng tròn trong nghi lễ, đám cưới và lễ hội, biểu tượng của lòng hiếu khách.",
+      "en": "A circle dance performed at rituals, weddings and festivals, a symbol of hospitality."
+     },
+     "quiz": false
+    }
+   ],
+   "craft": null,
+   "house": null,
+   "heritage": {
+    "vi": "UNESCO ghi danh Nghệ thuật Xòe Thái năm 2021 và Then (cùng Tày, Nùng) năm 2019.",
+    "en": "UNESCO inscribed the art of Xoe dance of the Tai people in 2021 and Then (with the Tay and Nung) in 2019."
+   },
+   "history": {
+    "ep": "ep25_dienbienphu1954",
+    "label": "true",
+    "text": {
+     "vi": "Trong chiến dịch Điện Biên Phủ (1954), đồng bào các dân tộc Tây Bắc như Thái, Mường, Mông, Dao, Hà Nhì cùng thi đua phục vụ chiến dịch ở hậu phương tại chỗ.",
+     "en": "In the Dien Bien Phu campaign (1954), peoples of the Northwest such as the Thai, Muong, Hmong, Dao and Ha Nhi supported the campaign from the local rear."
+    }
+   },
+   "sources": [
+    {
+     "t": "UNESCO ICH: Xoe dance",
+     "u": "https://ich.unesco.org/en/RL/art-of-xe-dance-of-the-tai-people-in-viet-nam-01575"
+    },
+    {
+     "t": "VTV: UNESCO recognises Xoe Thai",
+     "u": "https://english.vtv.vn/news/unesco-recognises-xoe-thai-as-intangible-cultural-heritage-of-humanity-20211216133608609.htm"
+    },
+    {
+     "t": "UNESCO ICH: Then practices",
+     "u": "https://ich.unesco.org/en/RL/practices-of-then-by-tay-nung-and-thai-ethnic-groups-in-viet-nam-01379"
+    }
+   ],
+   "note": {
+    "vi": "UNESCO viết là \"người Tai\" (Thái) ở Tây Bắc Việt Nam.",
+    "en": "UNESCO writes \"Tai people\" (the Thai of north-western Viet Nam)."
+   },
+   "clues": [
+    {
+     "vi": "Múa xòe vòng tròn của dân tộc này được UNESCO ghi danh năm 2021.",
+     "en": "This community's circle xoe dance was inscribed by UNESCO in 2021.",
+     "not": []
+    }
+   ]
+  },
+  {
+   "id": "muong",
+   "intro": {
+    "vi": "Người Mường sống đông nhất ở Hòa Bình (tỉnh này có hơn 549 nghìn người Mường, chiếm 64% dân số tỉnh theo điều tra 2019).",
+    "en": "The Muong live mostly in Hoa Binh (over 549 thousand Muong, 64% of the province in the 2019 census)."
+   },
+   "festivals": [],
+   "craft": null,
+   "house": null,
+   "heritage": {
+    "vi": "Sử thi \"Đẻ đất đẻ nước\" (tiếng Mường: Te tấc te đác) kể nguồn gốc con người và phong tục. Mo Mường là các bài mo của thầy mo trong nghi lễ, nhất là đám tang; nghề mo đang có nguy cơ mai một.",
+    "en": "The epic \"De dat de nuoc\" (Muong: Te tac te dac) tells the origin of people and customs. Mo Muong are the ritual chants of the mo master, especially at funerals, and the practice is at risk of fading."
+   },
+   "history": null,
+   "sources": [
+    {
+     "t": "Wikipedia: Muong people",
+     "u": "https://en.wikipedia.org/wiki/Muong_people"
+    },
+    {
+     "t": "Vietnam News: Preserving Mo Muong",
+     "u": "https://vietnamnews.vn/life-style/1107224/preserving-mo-muong-cultural-heritage.html"
+    }
+   ],
+   "note": null,
+   "clues": [
+    {
+     "vi": "Sử thi \"Đẻ đất đẻ nước\" và các bài mo trong đám tang gắn với dân tộc này; Hòa Bình là nơi đông người nhất.",
+     "en": "The epic \"De dat de nuoc\" and funeral mo chants belong to this community; Hoa Binh has the most of them.",
+     "not": []
+    }
+   ]
+  },
+  {
+   "id": "mong",
+   "intro": {
+    "vi": "Người Mông sống ở vùng núi cao phía Bắc; tên gọi chính thức hiện nay là Mông.",
+    "en": "The Hmong live in the high northern mountains; the official name today is Mong."
+   },
+   "festivals": [
+    {
+     "name": {
+      "vi": "Tết Gầu Tào",
+      "en": "Gau Tao festival"
+     },
+     "desc": {
+      "vi": "Lễ hội đầu xuân của người Mông, diễn ra quanh dịp Tết; nguồn ghi ngày khác nhau.",
+      "en": "A spring festival of the Hmong held around Tet; sources give different dates."
+     },
+     "quiz": true
+    }
+   ],
+   "craft": {
+    "vi": "Khèn là nhạc cụ gắn bó nhất với văn hóa Mông: có mặt trong lễ hội, ngày Tết và cả nghi lễ tang.",
+    "en": "The khen panpipe is the instrument most tied to Hmong culture: heard at festivals, Tet and funeral rites."
+   },
+   "house": null,
+   "heritage": null,
+   "history": {
+    "ep": "ep25_dienbienphu1954",
+    "label": "true",
+    "text": {
+     "vi": "Trong chiến dịch Điện Biên Phủ (1954), đồng bào các dân tộc Tây Bắc như Thái, Mường, Mông, Dao, Hà Nhì cùng thi đua phục vụ chiến dịch ở hậu phương tại chỗ.",
+     "en": "In the Dien Bien Phu campaign (1954), peoples of the Northwest such as the Thai, Muong, Hmong, Dao and Ha Nhi supported the campaign from the local rear."
+    }
+   },
+   "sources": [
+    {
+     "t": "VietnamPlus: Khen, soul of the Mong",
+     "u": "https://en.vietnamplus.vn/khen-panpine-soul-of-mong-ethnic-people-post247123.vnp"
+    },
+    {
+     "t": "VietnamNet: Khen panpipe, a cultural value",
+     "u": "https://vietnamnet.vn/en/khen-panpipe-a-cultural-value-of-the-mong-E193351.html"
+    },
+    {
+     "t": "APEC community tourism: Gau Tao",
+     "u": "https://communitytourism.apec.org/listing/gau-tao-festival/"
+    }
+   ],
+   "note": {
+    "vi": "Chưa kiểm chứng được việc UNESCO ghi danh khèn Mông nên không đưa vào.",
+    "en": "UNESCO listing of the khen could not be confirmed, so it is not stated."
+   },
+   "clues": [
+    {
+     "vi": "Tiếng khèn là biểu tượng văn hóa của dân tộc này; đầu xuân họ vui Tết Gầu Tào.",
+     "en": "The khen panpipe is a cultural symbol of this community, who celebrate the Gau Tao festival in spring.",
+     "not": []
+    }
+   ]
+  },
+  {
+   "id": "dao",
+   "intro": {
+    "vi": "Người Dao sống rải rác ở nhiều tỉnh miền núi phía Bắc.",
+    "en": "The Dao live scattered across many northern mountain provinces."
+   },
+   "festivals": [
+    {
+     "name": {
+      "vi": "Lễ cấp sắc",
+      "en": "Cap sac coming-of-age rite"
+     },
+     "desc": {
+      "vi": "Nghi lễ đánh dấu con trai trưởng thành, thường vào tuổi 10 đến 16, tổ chức sau mùa gặt (tháng 11, 12 hoặc tháng Giêng).",
+      "en": "A rite marking a boy's coming of age, usually at 10 to 16, held after the harvest (11th, 12th or 1st lunar month)."
+     },
+     "quiz": true
+    }
+   ],
+   "craft": null,
+   "house": null,
+   "heritage": {
+    "vi": "Lễ cấp sắc của người Dao ở Thái Nguyên được công nhận là di sản văn hóa phi vật thể quốc gia (2016); của nhóm Dao Quần Chẹt ở Điện Biên cũng được công nhận (2020).",
+    "en": "The Dao cap sac rite in Thai Nguyen was recognised as national intangible heritage (2016); that of the Dao Quan Chet group in Dien Bien followed (2020)."
+   },
+   "history": {
+    "ep": "ep25_dienbienphu1954",
+    "label": "true",
+    "text": {
+     "vi": "Trong chiến dịch Điện Biên Phủ (1954), đồng bào các dân tộc Tây Bắc như Thái, Mường, Mông, Dao, Hà Nhì cùng thi đua phục vụ chiến dịch ở hậu phương tại chỗ.",
+     "en": "In the Dien Bien Phu campaign (1954), peoples of the Northwest such as the Thai, Muong, Hmong, Dao and Ha Nhi supported the campaign from the local rear."
+    }
+   },
+   "sources": [
+    {
+     "t": "VietnamPlus: Dien Bien Dao maturity ritual",
+     "u": "https://en.vietnamplus.vn/dien-bien-dao-peoples-maturity-ritual-recognised-as-national-intangible-heritage/192733.vnp"
+    },
+    {
+     "t": "VOV: Dao people preserve coming of age tradition",
+     "u": "https://amp.vov.vn/en/culture/dao-people-fight-to-preserve-coming-of-age-tradition-273318.vov"
+    }
+   ],
+   "note": null,
+   "clues": [
+    {
+     "vi": "Lễ cấp sắc đánh dấu người con trai trưởng thành của dân tộc này.",
+     "en": "The cap sac rite marks a boy becoming an adult in this community.",
+     "not": []
+    }
+   ]
+  },
+  {
+   "id": "hoa",
+   "intro": {
+    "vi": "Người Hoa sống nhiều ở các đô thị phía Nam như Thành phố Hồ Chí Minh, Đồng Nai và vùng Đồng bằng sông Cửu Long.",
+    "en": "The Hoa live mostly in southern cities such as Ho Chi Minh City and Dong Nai and in the Mekong Delta."
+   },
+   "festivals": [
+    {
+     "name": {
+      "vi": "Tết Nguyên tiêu ở Chợ Lớn",
+      "en": "Nguyen Tieu (Lantern) festival in Cho Lon"
+     },
+     "desc": {
+      "vi": "Rằm tháng Giêng, diễu hành múa rồng múa lân ở Chợ Lớn; được công nhận di sản văn hóa phi vật thể quốc gia năm 2020.",
+      "en": "On the 15th of the first lunar month, a parade with dragon and lion dances in Cho Lon; recognised as national intangible heritage in 2020."
+     },
+     "quiz": true
+    }
+   ],
+   "craft": null,
+   "house": null,
+   "heritage": null,
+   "history": {
+    "ep": "ep19c_namtien",
+    "label": "true",
+    "text": {
+     "vi": "Mạc Cửu cùng những người theo ông, phần lớn gốc Quảng Đông, lập nên Hà Tiên; năm 1708 (một số nguồn ghi 1707) ông quy phục chúa Nguyễn và được giao chức quản vùng này.",
+     "en": "Mac Cuu and his followers, mostly Cantonese, built the town of Ha Tien; in 1708 (some sources say 1707) he submitted to the Nguyen lords and was given charge of the region."
+    }
+   },
+   "sources": [
+    {
+     "t": "VietnamNet: Lantern festival in Cho Lon",
+     "u": "https://vietnamnet.vn/en/lantern-festival-in-cho-lon-listed-as-national-intangible-cultural-heritage-615542.html"
+    },
+    {
+     "t": "Vietnam News: Lantern festival in Cho Lon",
+     "u": "https://vietnamnews.vn/life-style/749243/lantern-festival-in-cho-lon-receives-certificate-of-national-intangible-cultural-heritage.html"
+    },
+    {
+     "t": "Wikipedia: Mac Cuu",
+     "u": "https://en.wikipedia.org/wiki/M%E1%BA%A1c_C%E1%BB%ADu"
+    },
+    {
+     "t": "Wikipedia: Principality of Ha Tien",
+     "u": "https://en.wikipedia.org/wiki/Principality_of_H%C3%A0_Ti%C3%AAn"
+    }
+   ],
+   "note": null,
+   "clues": [
+    {
+     "vi": "Lễ hội Nguyên tiêu ở Chợ Lớn (TP. Hồ Chí Minh), có diễu hành múa rồng múa lân, của dân tộc này.",
+     "en": "The Nguyen Tieu festival in Cho Lon (Ho Chi Minh City), with a dragon and lion dance parade, belongs to this community.",
+     "not": []
+    }
+   ]
+  },
+  {
+   "id": "khmer",
+   "intro": {
+    "vi": "Người Khmer sống tập trung ở Đồng bằng sông Cửu Long, nhiều làng gắn với chùa của họ.",
+    "en": "The Khmer live mostly in the Mekong Delta, and many villages are centred on their pagodas."
+   },
+   "festivals": [
+    {
+     "name": {
+      "vi": "Lễ hội Ok Om Bok",
+      "en": "Ok Om Bok festival"
+     },
+     "desc": {
+      "vi": "Lễ cúng trăng vào rằm tháng 10 âm lịch, sau vụ mùa, với hội đua thuyền ngo (dài khoảng 22 đến 24 m) và thả đèn nước.",
+      "en": "A moon-worship rite on the full moon of the 10th lunar month after the harvest, with the ngo boat race (boats about 22 to 24 m long) and water lanterns."
+     },
+     "quiz": true
+    }
+   ],
+   "craft": {
+    "vi": "Thuyền ngo được cất giữ ở chùa và chỉ dùng mỗi năm một lần trong dịp hội.",
+    "en": "Ngo boats are kept at pagodas and used only once a year at the festival."
+   },
+   "house": null,
+   "heritage": null,
+   "history": null,
+   "sources": [
+    {
+     "t": "VietnamNet: Ok Om Bok opens in Soc Trang",
+     "u": "https://vietnamnet.vn/en/ok-om-bok-festival-opens-today-in-soc-trang-E213079.html"
+    },
+    {
+     "t": "QDND: Ok Om Bok promotes Khmer values",
+     "u": "https://en.qdnd.vn/culture-sports/culture/ok-om-bok-festival-promotes-traditional-values-of-khmer-people-510660"
+    }
+   ],
+   "note": null,
+   "clues": [
+    {
+     "vi": "Lễ cúng trăng Ok Om Bok và hội đua thuyền ngo là của dân tộc này.",
+     "en": "The Ok Om Bok moon rite and the ngo boat race belong to this community.",
+     "not": []
+    }
+   ]
+  },
+  {
+   "id": "cham",
+   "intro": {
+    "vi": "Người Chăm là hậu duệ của cư dân Champa; ngày nay có ba cộng đồng tôn giáo chính: Bà-la-môn (Balamon), Bani và Hồi giáo Sunni.",
+    "en": "The Cham descend from the people of Champa and today form three main religious communities: Balamon (Hindu), Bani and Sunni Muslim."
+   },
+   "festivals": [
+    {
+     "name": {
+      "vi": "Lễ hội Katê",
+      "en": "Kate festival"
+     },
+     "desc": {
+      "vi": "Lễ hội lớn nhất trong năm của người Chăm theo Bà-la-môn ở Ninh Thuận, tổ chức ở các tháp Chăm để tưởng nhớ các vị vua anh hùng và người đã khuất.",
+      "en": "The biggest yearly festival of the Balamon Cham in Ninh Thuan, held at the Cham towers to remember heroic kings and the departed."
+     },
+     "quiz": true
+    }
+   ],
+   "craft": {
+    "vi": "Gốm Chăm do phụ nữ làm, không dùng bàn xoay (người thợ đi quanh sản phẩm khi tạo hình), không tráng men, nung ngoài trời bằng củi và rơm khoảng 7 đến 8 giờ.",
+    "en": "Cham pottery is made by women without a wheel (the potter walks around the piece), unglazed and fired outdoors with wood and straw for about 7 to 8 hours."
+   },
+   "house": null,
+   "heritage": {
+    "vi": "UNESCO ghi danh Nghệ thuật làm gốm của người Chăm vào danh sách cần bảo vệ khẩn cấp (2022).",
+    "en": "UNESCO inscribed the art of pottery-making of the Cham people on the list needing urgent safeguarding (2022)."
+   },
+   "history": {
+    "ep": "ep04b_champa",
+    "label": "true",
+    "text": {
+     "vi": "Champa là tập hợp các vương quốc ở miền Trung và Nam Việt Nam ngày nay, tồn tại từ khoảng thế kỷ II. Người Chăm ngày nay là hậu duệ của cư dân Champa.",
+     "en": "Champa was a group of kingdoms in today's central and southern Viet Nam, existing from about the 2nd century. Today's Cham are descendants of the people of Champa."
+    }
+   },
+   "sources": [
+    {
+     "t": "UNESCO ICH: Art of pottery-making of Cham people",
+     "u": "https://ich.unesco.org/en/USL/art-of-pottery-making-of-chm-people-01574"
+    },
+    {
+     "t": "Government news: Cham pottery inscribed",
+     "u": "https://en.baochinhphu.vn/pottery-making-art-of-cham-people-inscribed-on-unescos-urgent-safeguarding-list-111221201160727154.htm"
+    },
+    {
+     "t": "Wikipedia: Chams",
+     "u": "https://en.wikipedia.org/wiki/Chams"
+    },
+    {
+     "t": "Vietnam News: Kate festival",
+     "u": "https://vietnamnews.vn/life-style/1801920/kate-festival-celebrates-vibrant-heritage-of-cham-people.html"
+    },
+    {
+     "t": "VietnamNet: Kate festival of Cham people",
+     "u": "https://vietnamnet.vn/en/kate-festival-of-cham-people-781005.html"
+    }
+   ],
+   "note": {
+    "vi": "Nguồn ghi năm công nhận Katê là di sản quốc gia không thống nhất nên không nêu năm.",
+    "en": "Sources disagree on the year Kate became national heritage, so no year is given."
+   },
+   "clues": [
+    {
+     "vi": "Phụ nữ dân tộc này làm gốm không dùng bàn xoay; nghề gốm được UNESCO ghi danh cần bảo vệ khẩn cấp năm 2022.",
+     "en": "Women of this community make pottery without a wheel; the craft was inscribed by UNESCO for urgent safeguarding in 2022.",
+     "not": []
+    },
+    {
+     "vi": "Lễ hội Katê ở các tháp cổ là lễ hội lớn nhất năm của dân tộc này.",
+     "en": "The Kate festival at the old towers is this community's biggest yearly festival.",
+     "not": []
+    }
+   ]
+  },
+  {
+   "id": "e_de",
+   "intro": {
+    "vi": "Người Ê Đê sống chủ yếu ở Đắk Lắk và Phú Yên, thuộc nhóm các cộng đồng Tây Nguyên giữ văn hóa cồng chiêng.",
+    "en": "The E De live mainly in Dak Lak and Phu Yen, among the Central Highlands communities with a gong culture."
+   },
+   "festivals": [
+    {
+     "name": {
+      "vi": "Lễ bỏ mả",
+      "en": "Tomb abandonment rite"
+     },
+     "desc": {
+      "vi": "Nghi lễ cuối cùng tiễn người đã mất; người sống đánh cồng chiêng và cúng rượu cần cho người mất.",
+      "en": "The final farewell to the dead; gongs are played and rice wine is offered to the deceased."
+     },
+     "quiz": true
+    }
+   ],
+   "craft": null,
+   "house": {
+    "vi": "Nhà dài: dài vài chục mét, được nối thêm một gian khi con gái lấy chồng, phản ánh truyền thống mẫu hệ; là nơi cúng lễ, đánh chiêng và kể sử thi.",
+    "en": "The long house is tens of metres long and gains a room when a daughter marries, reflecting a matrilineal tradition; it hosts rites, gong playing and epic telling."
+   },
+   "heritage": {
+    "vi": "Cùng các cộng đồng Tây Nguyên khác, Không gian văn hóa cồng chiêng được UNESCO ghi danh (2008, được công bố kiệt tác năm 2005).",
+    "en": "With other Central Highlands communities, the Space of gong culture was inscribed by UNESCO (2008, proclaimed a masterpiece in 2005)."
+   },
+   "history": null,
+   "sources": [
+    {
+     "t": "Vietnam News: Preserving the E De long house",
+     "u": "https://vietnamnews.vn/life-style/1732105/dak-lak-eyes-on-preservation-of-the-e-delong-house.html"
+    },
+    {
+     "t": "Vietnam.vn: The E De long house",
+     "u": "https://www.vietnam.vn/en/chuyen-chua-ke-ve-nha-dai-ede"
+    },
+    {
+     "t": "UNESCO ICH: Space of gong culture",
+     "u": "https://ich.unesco.org/en/RL/space-of-gong-culture-in-the-central-highlands-of-viet-nam-00120"
+    },
+    {
+     "t": "Wikipedia: Space of gong culture",
+     "u": "https://en.wikipedia.org/wiki/Space_of_gong_culture"
+    }
+   ],
+   "note": null,
+   "clues": [
+    {
+     "vi": "Nhà dài được nối thêm một gian mỗi khi con gái lấy chồng là nét văn hóa của dân tộc này ở Tây Nguyên.",
+     "en": "The long house that gains a room whenever a daughter marries is part of this Central Highlands community's culture.",
+     "not": []
+    }
+   ]
+  },
+  {
+   "id": "gia_rai",
+   "intro": {
+    "vi": "Người Gia Rai là dân tộc thiểu số đông nhất ở Tây Nguyên (513.930 người năm 2019), sống chủ yếu ở Gia Lai, Kon Tum và Đắk Lắk.",
+    "en": "The Gia Rai are the most populous minority community of the Central Highlands (513,930 people in 2019), living mainly in Gia Lai, Kon Tum and Dak Lak."
+   },
+   "festivals": [
+    {
+     "name": {
+      "vi": "Lễ bỏ mả",
+      "en": "Tomb abandonment rite"
+     },
+     "desc": {
+      "vi": "Tổ chức sau một đến ba năm kể từ khi người mất, kéo dài khoảng ba ngày, người thân canh nhà mồ mỗi đêm.",
+      "en": "Held one to three years after a death and lasting about three days, with relatives keeping vigil at the tomb house each night."
+     },
+     "quiz": true
+    }
+   ],
+   "craft": null,
+   "house": null,
+   "heritage": {
+    "vi": "Cùng các cộng đồng Tây Nguyên khác, Không gian văn hóa cồng chiêng được UNESCO ghi danh (2008).",
+    "en": "With other Central Highlands communities, the Space of gong culture was inscribed by UNESCO (2008)."
+   },
+   "history": null,
+   "sources": [
+    {
+     "t": "VietnamPlus: Grave-abandoning ceremony of the Jarai",
+     "u": "https://en.vietnamplus.vn/graveabandoning-ceremony-of-jarai-ethnic-people/207007.vnp"
+    },
+    {
+     "t": "VietnamNet: Jarai Po Thi funeral custom",
+     "u": "https://vietnamnet.vn/en/jarais-unique-po-thi-funeral-custom-525511.html"
+    },
+    {
+     "t": "UNESCO ICH: Space of gong culture",
+     "u": "https://ich.unesco.org/en/RL/space-of-gong-culture-in-the-central-highlands-of-viet-nam-00120"
+    },
+    {
+     "t": "Wikipedia: Space of gong culture",
+     "u": "https://en.wikipedia.org/wiki/Space_of_gong_culture"
+    }
+   ],
+   "note": null,
+   "clues": [
+    {
+     "vi": "Lễ bỏ mả của dân tộc này tổ chức sau một đến ba năm kể từ khi người mất và kéo dài khoảng ba ngày.",
+     "en": "This community's tomb abandonment rite is held one to three years after a death and lasts about three days.",
+     "not": [
+      "e_de",
+      "ra_glai"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ra_glai",
+   "intro": {
+    "vi": "Người Ra Glai sống ở vùng núi các tỉnh Nam Trung Bộ như Ninh Thuận, Khánh Hòa và Bình Thuận.",
+    "en": "The Ra Glai live in the southern central mountains, in provinces such as Ninh Thuan, Khanh Hoa and Binh Thuan."
+   },
+   "festivals": [
+    {
+     "name": {
+      "vi": "Lễ bỏ mả",
+      "en": "Tomb abandonment rite"
+     },
+     "desc": {
+      "vi": "Nghi lễ tiễn biệt người đã mất, được giới thiệu là nét độc đáo của người Ra Glai.",
+      "en": "A farewell rite for the dead, presented as a distinctive tradition of the Ra Glai."
+     },
+     "quiz": true
+    }
+   ],
+   "craft": null,
+   "house": null,
+   "heritage": null,
+   "history": null,
+   "sources": [
+    {
+     "t": "Khanh Hoa tourism: Tomb abandonment of the Raglai",
+     "u": "https://dulichso.khanhhoa.gov.vn/en/article/the-tomb-abandonment-ceremony-a-unique-farewell-ritual-of-the-raglai-people-606"
+    },
+    {
+     "t": "Vietnam Tales: Grave abandonment of the Raglai",
+     "u": "https://vietnamtales.pages.dev/heritage/grave-abandonment-ceremony-of-the-raglai"
+    },
+    {
+     "t": "Wikipedia: List of ethnic groups in Vietnam",
+     "u": "https://en.wikipedia.org/wiki/List_of_ethnic_groups_in_Vietnam"
+    }
+   ],
+   "note": {
+    "vi": "Hồ sơ ngắn: chỉ nêu những điều đã kiểm chứng được ở hai nguồn.",
+    "en": "Short profile: only what two sources confirm."
+   },
+   "clues": []
+  },
+  {
+   "id": "ba_na",
+   "intro": {
+    "vi": "Người Ba Na sống ở Gia Lai, Kon Tum và một phần Nam Trung Bộ, nổi tiếng với nhà rông.",
+    "en": "The Ba Na live in Gia Lai, Kon Tum and parts of the South Central coast, and are known for the rong house."
+   },
+   "festivals": [],
+   "craft": null,
+   "house": {
+    "vi": "Nhà rông làm trên sàn cao, mái dựng cao thon bằng gỗ, tre, lá; được xem là trái tim của làng, nơi diễn ra các sự kiện văn hóa. Nhà rông Kon So Lâl ở Gia Lai cao khoảng 20 m.",
+    "en": "The rong house stands on stilts with a tall tapering roof of wood, bamboo and leaves; it is the heart of the village and hosts cultural events. Kon So Lal in Gia Lai is about 20 m high."
+   },
+   "heritage": {
+    "vi": "Người Ba Na là một trong các cộng đồng giữ Không gian văn hóa cồng chiêng, được UNESCO ghi danh (2008).",
+    "en": "The Ba Na are among the communities of the Space of gong culture, inscribed by UNESCO (2008)."
+   },
+   "history": {
+    "ep": "ep20_taysonraygam",
+    "label": "legend",
+    "text": {
+     "vi": "Truyền thuyết địa phương kể bà Ya Đố, vợ Nguyễn Nhạc, vận động đồng bào Ba Na ủng hộ phong trào Tây Sơn ở vùng An Khê. Đây là truyền thuyết, chưa phải sử liệu đã kiểm chứng.",
+     "en": "A local legend says Ya Do, wife of Nguyen Nhac, urged the Ba Na to support the Tay Son movement around An Khe. This is a legend, not a verified historical record."
+    }
+   },
+   "sources": [
+    {
+     "t": "VietnamNet: Long live the rong house",
+     "u": "https://vietnamnet.vn/en/long-live-the-rong-house-676859.html"
+    },
+    {
+     "t": "VnExpress: Largest communal house",
+     "u": "https://e.vnexpress.net/news/travel/places/largest-communal-house-pulse-of-central-highlands-4083699.html"
+    },
+    {
+     "t": "Wikipedia: Space of gong culture",
+     "u": "https://en.wikipedia.org/wiki/Space_of_gong_culture"
+    },
+    {
+     "t": "UNESCO ICH: Space of gong culture",
+     "u": "https://ich.unesco.org/en/RL/space-of-gong-culture-in-the-central-highlands-of-viet-nam-00120"
+    },
+    {
+     "t": "SGGP: Canh dong Co Hau",
+     "u": "https://www.sggp.org.vn/canh-dong-co-hau-317312.html"
+    },
+    {
+     "t": "Tuoi Tre: Tay Son anniversary in Gia Lai",
+     "u": "https://tuoitre.vn/gia-lai-don-co-moi-nguoi-dan-an-gio-hoang-de-quang-trung-nguyen-hue-20250920171721019.htm"
+    }
+   ],
+   "note": null,
+   "clues": [
+    {
+     "vi": "Nhà rông mái cao vút được xem là trái tim của làng, nổi tiếng ở dân tộc này.",
+     "en": "The tall-roofed rong house, the heart of the village, is famous in this community.",
+     "not": [
+      "gia_rai"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "co_tu",
+   "intro": {
+    "vi": "Người Cơ Tu sống ở miền núi Quảng Nam và các vùng giáp ranh ở miền Trung.",
+    "en": "The Co Tu live in the mountains of Quang Nam and neighbouring parts of central Viet Nam."
+   },
+   "festivals": [],
+   "craft": {
+    "vi": "Dệt thổ cẩm là nghề truyền thống tiêu biểu; hoa văn lấy cảm hứng từ cây lá, chim, nhà sàn và cả nhà gươl. Nghề dệt thổ cẩm của người Cơ Tu ở Quảng Nam được công nhận di sản văn hóa phi vật thể quốc gia (2014).",
+    "en": "Brocade weaving is the signature craft; patterns draw on leaves, birds, stilt houses and the guol itself. The brocade weaving of the Co Tu in Quang Nam was listed as national intangible heritage (2014)."
+   },
+   "house": {
+    "vi": "Nhà gươl là nhà chung đặt giữa làng: nơi bàn việc làng, mở lễ hội, phân xử và truyền phong tục cho thế hệ sau.",
+    "en": "The guol is the communal house at the village centre: where the village discusses affairs, holds festivals, settles disputes and passes on customs."
+   },
+   "heritage": null,
+   "history": null,
+   "sources": [
+    {
+     "t": "VietnamNet: The guol where Co Tu traditions endure",
+     "u": "https://vietnamnet.vn/en/the-guol-where-co-tu-traditions-endure-in-modern-vietnam-2542219.html"
+    },
+    {
+     "t": "VOV: Co Tu keep brocade weaving alive",
+     "u": "https://english.vov.vn/en/your-vietnam/co-tu-ethnic-people-keep-their-traditional-brocade-weaving-alive-post1044877.vov"
+    },
+    {
+     "t": "Vietnam News: House for common spirit",
+     "u": "https://vietnamnews.vn/life-style/1594569/house-for-common-spirit.html"
+    }
+   ],
+   "note": null,
+   "clues": [
+    {
+     "vi": "Nhà gươl nằm giữa làng và nghề dệt thổ cẩm Quảng Nam của dân tộc này là di sản quốc gia (2014).",
+     "en": "The guol at the village centre and the Quang Nam brocade weaving of this community are national heritage (2014).",
+     "not": []
+    }
+   ]
+  }
+ ]
+}

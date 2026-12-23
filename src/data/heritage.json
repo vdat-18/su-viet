@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "Draft: needs teacher review. Coordinates approximate.",
+ "note": "Draft: needs teacher review. Province names follow the 34-unit structure of 1 July 2025 (Resolution 202/2025/QH15), old names kept in brackets where the province NAME changed (Quang Nam, Binh Dinh, Tien Giang, Bac Giang, Yen Bai, Kien Giang). Provinces that kept their name but absorbed others (Phu Tho, Ninh Binh, Khanh Hoa, Dak Lak, An Giang, Quang Tri, Ho Chi Minh City) are unchanged in the text. Coordinates: checked to ~2 decimals against Wikipedia/OSM for most sites; Nui Nua, Nhu Nguyet, Yen The, Chi Lang and Van Don remain approximate (a stretch of river or area, not one point). See docs/research/ (heritage notes).",
  "eras": [
   {
    "id": "founding",
@@ -45,8 +45,8 @@
     "vi": "Núi Đọ",
     "en": "Nui Do"
    },
-   "lat": 19.85,
-   "lon": 105.8,
+   "lat": 19.88,
+   "lon": 105.73,
    "where": {
     "vi": "Thanh Hóa, Bắc Trung Bộ",
     "en": "Thanh Hoa, North Central Vietnam"
@@ -189,8 +189,8 @@
     "vi": "Hát Môn",
     "en": "Hat Mon"
    },
-   "lat": 21.12,
-   "lon": 105.57,
+   "lat": 21.1,
+   "lon": 105.62,
    "where": {
     "vi": "Phúc Thọ, Hà Nội",
     "en": "Phuc Tho, Hanoi"
@@ -264,8 +264,8 @@
    "lat": 15.7667,
    "lon": 108.1167,
    "where": {
-    "vi": "Duy Xuyên, Quảng Nam (miền Trung)",
-    "en": "Duy Xuyen, Quang Nam area (central Vietnam)"
+    "vi": "Duy Xuyên, Đà Nẵng (trước 7/2025: Quảng Nam), miền Trung",
+    "en": "Duy Xuyen, Da Nang (before July 2025: Quang Nam), central Vietnam"
    },
    "region": "central",
    "era": "founding",
@@ -698,8 +698,8 @@
     "vi": "Lam Kinh",
     "en": "Lam Kinh"
    },
-   "lat": 19.92,
-   "lon": 105.38,
+   "lat": 19.93,
+   "lon": 105.41,
    "where": {
     "vi": "Thọ Xuân, Thanh Hóa",
     "en": "Tho Xuan, Thanh Hoa"
@@ -737,8 +737,8 @@
    "lat": 15.88,
    "lon": 108.33,
    "where": {
-    "vi": "Quảng Nam – Đà Nẵng (miền Trung)",
-    "en": "Quang Nam and Da Nang area (central Vietnam)"
+    "vi": "Hội An, Đà Nẵng (trước 7/2025: Quảng Nam), miền Trung",
+    "en": "Hoi An, Da Nang (before July 2025: Quang Nam), central Vietnam"
    },
    "region": "central",
    "era": "later",
@@ -773,8 +773,8 @@
    "lat": 10.38,
    "lon": 104.49,
    "where": {
-    "vi": "vùng Hà Tiên, Nam Bộ",
-    "en": "Ha Tien area, southwest coast"
+    "vi": "Hà Tiên, An Giang (trước 7/2025: Kiên Giang), Nam Bộ",
+    "en": "Ha Tien, An Giang (before July 2025: Kien Giang), southwest coast"
    },
    "region": "south",
    "era": "later",
@@ -809,8 +809,8 @@
    "lat": 13.93,
    "lon": 108.9,
    "where": {
-    "vi": "Tây Sơn, Bình Định (miền Trung)",
-    "en": "Tay Son, Binh Dinh area (central Vietnam)"
+    "vi": "Tây Sơn, Gia Lai (trước 7/2025: Bình Định), miền Trung",
+    "en": "Tay Son, Gia Lai (before July 2025: Binh Dinh), central Vietnam"
    },
    "region": "central",
    "era": "later",
@@ -842,11 +842,11 @@
     "vi": "Rạch Gầm – Xoài Mút",
     "en": "Rach Gam - Xoai Mut"
    },
-   "lat": 10.33,
-   "lon": 106.25,
+   "lat": 10.34,
+   "lon": 106.33,
    "where": {
-    "vi": "vùng sông Tiền, Nam Bộ",
-    "en": "Tien River area, Mekong Delta"
+    "vi": "vùng sông Tiền, Đồng Tháp (trước 7/2025: Tiền Giang), Nam Bộ",
+    "en": "Tien River area, Dong Thap (before July 2025: Tien Giang), Mekong Delta"
    },
    "region": "south",
    "era": "later",
@@ -1025,8 +1025,8 @@
    "lat": 21.4572,
    "lon": 106.1236,
    "where": {
-    "vi": "Yên Thế, Bắc Giang (vùng trung du Bắc Bộ)",
-    "en": "Yen The, Bac Giang area (northern midlands)"
+    "vi": "Yên Thế, Bắc Ninh (trước 7/2025: Bắc Giang), vùng trung du Bắc Bộ",
+    "en": "Yen The, Bac Ninh (before July 2025: Bac Giang), northern midlands"
    },
    "region": "north",
    "era": "french",
@@ -1061,8 +1061,8 @@
    "lat": 21.72,
    "lon": 104.9,
    "where": {
-    "vi": "Yên Bái, vùng Tây Bắc",
-    "en": "Yen Bai, northwest Vietnam"
+    "vi": "Yên Bái, Lào Cai (trước 7/2025: tỉnh Yên Bái), vùng Tây Bắc",
+    "en": "Yen Bai, Lao Cai (before July 2025: Yen Bai province), northwest Vietnam"
    },
    "region": "north",
    "era": "french",
@@ -1166,8 +1166,8 @@
     "vi": "Tân Trào",
     "en": "Tan Trao"
    },
-   "lat": 21.75,
-   "lon": 105.4,
+   "lat": 21.78,
+   "lon": 105.47,
    "where": {
     "vi": "Sơn Dương, vùng Việt Bắc",
     "en": "Son Duong, Viet Bac region"
@@ -1275,7 +1275,7 @@
     "en": "Hien Luong Bridge and Ben Hai River"
    },
    "lat": 17.0,
-   "lon": 107.08,
+   "lon": 107.05,
    "where": {
     "vi": "Vĩnh Linh, Quảng Trị",
     "en": "Vinh Linh, Quang Tri"
@@ -1310,8 +1310,8 @@
     "vi": "Địa đạo Vịnh Mốc",
     "en": "Vinh Moc Tunnels"
    },
-   "lat": 17.13,
-   "lon": 107.16,
+   "lat": 17.07,
+   "lon": 107.11,
    "where": {
     "vi": "Vĩnh Linh, Quảng Trị",
     "en": "Vinh Linh, Quang Tri"

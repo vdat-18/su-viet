@@ -186,6 +186,7 @@ func _show_home() -> void:
 		var b := UI.button("%s\n%s" % [Loc.t("bt_c_" + id), Loc.t("bt_set_info") % [n, estimate_minutes(id)]],
 				func(): start(id, 0), Vector2(0, 76))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # English set names can be wider than the half-width cell
 		grid.add_child(b)
 		_buttons.append(b)
 	if not any:
@@ -244,7 +245,6 @@ func _build_player() -> void:
 	top.add_theme_constant_override("separation", 14)
 	vb.add_child(top)
 	var back_b := UI.button("< " + Loc.t("btn_back"), _show_home, Vector2(150, 56))
-	back_b.focus_mode = Control.FOCUS_NONE
 	top.add_child(back_b)
 	_buttons.append(back_b)
 	_left_l = UI.label("", 20, DIM_TXT, HORIZONTAL_ALIGNMENT_RIGHT, false)
@@ -282,12 +282,13 @@ func _build_player() -> void:
 	add_child(_veil)
 	_last_alpha = -1.0
 	_last_sec = -1
+	_play_b.grab_focus.call_deferred()
 	if bool(args.get("keep", false)) or Platform.kind() == "mobile":
 		_set_keep(true)
 
 
+## Player buttons stay focusable (Tab, gamepad); Left / Right are taken in _input so they keep stepping tracks.
 func _nofocus(b: Button) -> Button:
-	b.focus_mode = Control.FOCUS_NONE
 	return b
 
 
@@ -431,6 +432,7 @@ func _show_end(msg: String, resumable: bool) -> void:
 	vb.add_child(_nofocus(h))
 	_buttons.append(h)
 	_end_box = box
+	(_buttons[_buttons.size() - 2] as Button).grab_focus.call_deferred()  # the primary button
 
 
 func _resume_after_sleep() -> void:
@@ -442,18 +444,29 @@ func _resume_after_sleep() -> void:
 	_begin(index, true)
 
 
-func _unhandled_input(event: InputEvent) -> void:
+## Left / Right (arrow keys and the D-pad) step tracks. In _input, so focus navigation does not eat them.
+func _input(event: InputEvent) -> void:
 	if not in_player or not (event is InputEventKey) or not event.pressed or event.echo:
 		return
 	match event.keycode:
-		KEY_SPACE:
-			toggle()
 		KEY_LEFT:
 			step(-1)
 		KEY_RIGHT:
 			step(1)
 		_:
 			return
+	get_viewport().set_input_as_handled()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not in_player:
+		return
+	if event.is_action_pressed("ui_cancel") and not event.is_echo():
+		_show_home()  # Esc / gamepad B: back to the list (the page's own Esc handler is gone in the player)
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_SPACE:
+		toggle()
+	else:
+		return
 	get_viewport().set_input_as_handled()
 
 

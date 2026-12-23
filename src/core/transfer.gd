@@ -14,7 +14,7 @@ const VERSION := 1
 const TAG := "SVT"
 const MAX_CODE_CHARS := 24000   # whole pasted text
 const MAX_RAW := 65536          # JSON bytes after decompression
-const MAX_ITEMS := 600          # entries of any array or dictionary
+const MAX_ITEMS := 1500         # entries of any array or dictionary
 const MAX_ID := 64              # characters of any id
 const MAX_INT := 100000000
 const UNDO_KEY := "transfer_undo"  # previous progress, kept once so an import can be undone (never exported)
@@ -33,7 +33,22 @@ const SPEC := {
 	"village": ["ids", 0, 0], "village_merit_peak": ["int", 0, 1000000], "river_best": ["int", 0, 100000], "quests_stamps": ["ids", 0, 0],
 }
 
+## Per-game results travel too, in one extra field "x" (older games ignore it, older codes simply lack it):
+## any save key named <prefix>_stars or <prefix>_best holding an int or a flat {id: int} dictionary.
+const EXTRA_RE := "^[a-z0-9_]{1,40}_(stars|best)$"
+const MAX_EXTRA_KEYS := 200
+const MAX_EXTRA_ITEMS := 200
+## Keys that never travel on purpose (settings, identity, PINs, class data, screen-time, internal).
+const NEVER := ["lang", "bilingual", "music", "sfx", "voice", "shake", "assist", "touch", "nickname", "class_code",
+	"teacher_pin", "parent_pin", "proxy_url", "ai_enabled", "class_lesson", "class_nick", "class_results", "class_watch",
+	"teacher_lesson", "teacher_lesson_sel", "teacher_lesson_story", "teacher_import", "transfer_undo", "unlock_all",
+	"pt_limit", "pt_day", "pt_seconds", "hub_open", "hub_recent", "big_text", "text_scale", "high_contrast", "low_fx",
+	"auto_attack"]
+
 static var _strings: Dictionary = {}
+static var _re_extra: RegEx = null
+## Filled by export_code(): {"extras": n, "dropped": [keys that did not fit or were invalid]}.
+static var last_export: Dictionary = {"extras": 0, "dropped": []}
 
 
 static func text(key: String) -> String:
@@ -49,15 +64,91 @@ static func text(key: String) -> String:
 ## The code for the progress on this device.
 static func export_code() -> String:
 	var p := {}
+	var dropped: Array = []
 	for k: String in SPEC:
 		var v: Variant = clean_field(k, Save.get_v(k))
 		if v != null:
 			p[k] = v
-	var raw := JSON.stringify({"v": VERSION, "p": p}).to_utf8_buffer()
+		elif Save.d.has(k) and Save.d[k] != Save._defaults().get(k):
+			dropped.append(k)  # present but invalid or over a limit: say so instead of losing it silently
+	var x := _extras()
+	var code := _build(p, x)
+	if x.size() > 0 and (code.length() > MAX_CODE_CHARS or code.length() > MAX_RAW):
+		dropped.append_array(x.keys())  # too big with the per-game results: fall back to the core fields
+		x = {}
+		code = _build(p, x)
+	last_export = {"extras": x.size(), "dropped": dropped}
+	return code
+
+
+static func _build(p: Dictionary, x: Dictionary) -> String:
+	var body := {"v": VERSION, "p": p}
+	if not x.is_empty():
+		body["x"] = x
+	var raw := JSON.stringify(body).to_utf8_buffer()
 	var check := raw.get_string_from_utf8().sha256_text().substr(0, 8)
 	var b64 := Marshalls.raw_to_base64(raw.compress(FileAccess.COMPRESSION_DEFLATE))
 	b64 = b64.replace("+", "-").replace("/", "_").replace("=", "")
 	return "%s%d.%d.%s.%s" % [TAG, VERSION, raw.size(), check, b64]
+
+
+## Per-game results of this device that pass the strict check.
+static func _extras() -> Dictionary:
+	var out := {}
+	for k in Save.d:
+		if k is String and not SPEC.has(k):
+			var ev: Variant = clean_extra(k, Save.d[k])
+			if ev != null:
+				out[k] = ev
+		if out.size() >= MAX_EXTRA_KEYS:
+			break
+	return out
+
+
+## A clean copy of one per-game result (int, or flat dictionary id -> int), or null.
+static func clean_extra(key: String, v: Variant) -> Variant:
+	if _re_extra == null:
+		_re_extra = RegEx.create_from_string(EXTRA_RE)
+	if _re_extra.search(key) == null:
+		return null
+	var n: Variant = _as_int(v)
+	if n != null:
+		return n if n >= -1 and n <= MAX_INT else null
+	if v is Dictionary and (v as Dictionary).size() <= MAX_EXTRA_ITEMS:
+		var d := {}
+		for k in v:
+			var e: Variant = _as_int(v[k])
+			if not _is_id(k) or e == null or e < -1 or e > MAX_INT:
+				return null
+			d[k] = e
+		return d
+	return null
+
+
+## Save keys that a code does not carry (so the screen can warn). Sorted.
+static func not_carried() -> Array:
+	var out: Array = []
+	for k in Save.d:
+		if not (k is String) or SPEC.has(k) or NEVER.has(k):
+			continue
+		if clean_extra(k, Save.d[k]) != null:
+			continue
+		out.append(k)
+	out.sort()
+	return out
+
+
+## One localized line to show next to the code: how many things the code leaves behind, plus any field
+## that was too large. Empty when nothing is left behind. Call after export_code().
+static func warning_text() -> String:
+	var parts: Array = []
+	var n := not_carried().size()
+	if n > 0:
+		parts.append(Loc.t("ss_transfer_warn") % n)
+	var dr: Array = last_export.get("dropped", [])
+	if not dr.is_empty():
+		parts.append(Loc.t("ss_transfer_dropped") % ", ".join(dr.slice(0, 6)))
+	return "\n".join(parts)
 
 
 # ---- import
@@ -119,8 +210,18 @@ static func decode(code: String) -> Dictionary:
 		if v == null:
 			return fail.call("tr_err_data")
 		out[k] = v
-	if out.is_empty():
+	var extra := {}
+	if top.get("x") is Dictionary:  # per-game results: invalid entries are skipped, never fatal
+		for k in (top["x"] as Dictionary):
+			if extra.size() >= MAX_EXTRA_KEYS:
+				break
+			var ev: Variant = clean_extra(str(k), (top["x"] as Dictionary)[k]) if k is String else null
+			if ev != null and not SPEC.has(k):
+				extra[k] = ev
+	if out.is_empty() and extra.is_empty():
 		return fail.call("tr_err_nodata")
+	if not extra.is_empty():
+		out["x"] = extra
 	return {"ok": true, "err": "", "data": out, "summary": summary(out)}
 
 
@@ -135,6 +236,10 @@ static func apply(data: Dictionary) -> void:
 			Save.set_v(k, defaults[k])
 		else:
 			Save.d.erase(k)
+	if data.get("x") is Dictionary:  # per-game results: set the ones in the code, leave the rest alone
+		for k in (data["x"] as Dictionary):
+			Save.set_v(k, data["x"][k])
+	Save._repair(Save.d)
 	Save.save()
 
 

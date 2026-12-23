@@ -9,6 +9,8 @@ const SIDE_W := 372.0
 
 ## picture id -> {state, history}
 static var _kept: Dictionary = {}
+## picture id -> LOGIC.anchors(regions): the pictures never change, so the grid scan runs once per picture
+static var _anchors: Dictionary = {}
 
 
 class Canvas:
@@ -185,7 +187,9 @@ func show_picture(i: int) -> void:
 	_state = _kept[id]["state"]
 	_history = _kept[id]["history"]
 	_canvas.regions = list
-	_canvas.points = LOGIC.anchors(list)
+	if not _anchors.has(id):
+		_anchors[id] = LOGIC.anchors(list)
+	_canvas.points = _anchors[id]
 	_canvas.state = _state
 	_canvas.cursor = -1
 	_name.text = Loc.t("tm_p_" + id)
