@@ -18,7 +18,7 @@ func _initialize() -> void:
 	_save.path = "user://_battle_perf_tests_save.json"
 	_save.d = _save._defaults()
 	for t in [test_los_cache, test_unit_redraw_gating, test_coop_downed_corpse_does_not_soak_shots, test_coop_difficulty_rescales_p2,
-			test_separation_pushes_apart]:
+			test_separation_pushes_apart, test_free_leaves_no_orphan]:
 		var errs: Array = []
 		await t.call(errs)
 		for m in errs:
@@ -175,3 +175,14 @@ func test_separation_pushes_apart(errs: Array) -> void:
 		errs.append("overlapping enemies were not pushed apart (distance %s)" % d)
 	r.queue_free()
 	await _frames(2)
+
+
+func test_free_leaves_no_orphan(errs: Array) -> void:
+	await _frames(3)
+	var before := int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
+	var r: Node = await _make_run(false)
+	r.queue_free()
+	await _frames(4)
+	var after := int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
+	if after > before:
+		errs.append("freeing a battle scene left %d orphan node(s)" % (after - before))

@@ -6,9 +6,10 @@
 # by more than OBJ_TOL / 0), opens slower than SLOW_MS (min over passes), has more than MAX_NODES nodes, fails to open,
 # or the log has script errors. Routes are read from main.gd, so new screens are included automatically.
 # Usage: bash tools/perf_check.sh        env: PASSES=3 ROUTES=a,b FRESH=1 (clean save instead of a progressed one)
+# Object growth up to OBJ_TOL (16) per open is allowed: screens that pick random pictures fill the bounded Fx texture cache (LRU, 160 MB). Orphan and node growth must stay 0.
 #        SLOW_MS=1500 MAX_NODES=1500 OBJ_TOL=0 TIMEOUT=1500
 cd "$(dirname "$0")/.."
-PASSES=${PASSES:-3}; SLOW_MS=${SLOW_MS:-1500}; MAX_NODES=${MAX_NODES:-1500}; OBJ_TOL=${OBJ_TOL:-0}
+PASSES=${PASSES:-6}; SLOW_MS=${SLOW_MS:-1500}; MAX_NODES=${MAX_NODES:-1500}; OBJ_TOL=${OBJ_TOL:-16}
 OUT=tools/.cache/perf_check; mkdir -p "$OUT"
 export APPDATA="${PERF_APPDATA:-$(cygpath -w "${TMPDIR:-/tmp}/perf_check_appdata" 2>/dev/null || echo /tmp/perf_check_appdata)}"
 rm -rf "$APPDATA"; mkdir -p "$APPDATA"

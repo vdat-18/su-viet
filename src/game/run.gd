@@ -260,6 +260,11 @@ class WorldLayer extends Node2D:
 			run._draw_deco(self)
 
 
+func _exit_tree() -> void:
+	if is_instance_valid(hud_tide) and hud_tide.get_parent() == null:  # only parented in tide levels; never-added node would be an orphan
+		hud_tide.free()
+
+
 func _ready() -> void:
 	Eras.load_strings()
 	var id: String = str(args.get("episode", Data.episodes[0]["id"]))

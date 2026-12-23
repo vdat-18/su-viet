@@ -35,7 +35,7 @@ func _initialize() -> void:
 		test_tex_cache_bounded, test_tex_thumb, test_missing_art_not_cached, test_layout_cache_and_golden,
 		test_person_index, test_idle_screens_are_static, test_pace, test_gallery_index_cached,
 		test_gallery_lazy, test_review_no_orphan, test_menu_home_strip_once, test_journey_rests,
-		test_timeline_on_screen, test_warmup, test_colouring_anchor_cache,
+		test_timeline_on_screen, test_warmup, test_colouring_anchor_cache, test_picquiz_opens_lazily,
 	]
 	for t in tests:
 		var errs: Array = await t.call()
@@ -426,5 +426,22 @@ func test_colouring_anchor_cache() -> Array:
 	var ms := (Time.get_ticks_usec() - t0) / 1000.0
 	if ms > 30.0:
 		e.append("switching to a cached picture took %.1f ms" % ms)
+	await _close(c)
+	return e
+
+
+func test_picquiz_opens_lazily() -> Array:
+	var e: Array = []
+	for ep in root.get_node("Data").episodes:
+		_save.mark_done(str(ep["id"]), 1)
+	_fx._tex.clear()
+	var t0 := Time.get_ticks_usec()
+	var c: Control = await _open("res://src/ui/picquiz.gd", {"back": "menu", "seed": 7})
+	var ms := (Time.get_ticks_usec() - t0) / 1000.0
+	var cached: int = (_fx._tex as Dictionary).size()
+	if cached > 12:
+		e.append("opening picquiz decoded %d pictures (should be only the rounds')" % cached)
+	if ms > 1000.0:
+		e.append("picquiz took %.0f ms to open" % ms)
 	await _close(c)
 	return e

@@ -46,9 +46,18 @@ static func pictures(ep: Dictionary, use_count: Dictionary) -> Array:
 	for key in ["intro", "outro"]:
 		for b in ep.get(key, []):
 			var a := str((b as Dictionary).get("art", ""))
-			if a != "" and int(use_count.get(a, 0)) == 1 and not out.has(a) and Fx.tex(a) != null:
+			if a != "" and int(use_count.get(a, 0)) == 1 and not out.has(a) and _art_exists(a):
 				out.append(a)
 	return out
+
+
+static var _exists: Dictionary = {}   # art name -> bool; a file check only (Fx.tex would decode every picture)
+
+
+static func _art_exists(a: String) -> bool:
+	if not _exists.has(a):
+		_exists[a] = ResourceLoader.exists("res://assets/art/%s.webp" % a) or ResourceLoader.exists("res://assets/art/%s.png" % a)
+	return bool(_exists[a])
 
 
 static func _art_use_count() -> Dictionary:
