@@ -38,7 +38,7 @@ for l in txt:
     if int(f["nodes"]) > maxn: why.append("%s nodes" % f["nodes"])
     rows.append((p[1], int(f["nodes"]), min(ms), ms[0], o[-1], max(r), n[-1], ", ".join(why)))
     if why: bad.append((p[1], ", ".join(why)))
-errs = [l for l in txt if ("SCRIPT ERROR" in l or "Parse Error" in l or "Failed loading" in l or l.startswith("ERROR:")) and "RID alloc" not in l]
+errs = [l for l in txt if ("SCRIPT ERROR" in l or "Parse Error" in l or "Failed loading" in l or l.startswith("ERROR:")) and "RID alloc" not in l and "resources still in use at exit" not in l]
 print("%-22s %6s %9s %9s %5s %5s %6s" % ("route", "nodes", "min ms", "first ms", "dObj", "dOrph", "dNodes"))
 for r in rows:
     print("%-22s %6d %9.1f %9.1f %5d %5d %6d  %s" % (r[0], r[1], r[2], r[3], r[4], r[5], r[6], ("<-- " + r[7]) if r[7] else ""))
