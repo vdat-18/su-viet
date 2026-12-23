@@ -68,3 +68,8 @@
 - Fact-check pass over rounds 10-12 content, Court, Home province, heritage, daily life, poems: corrections and deletions logged in docs/research/*.md. Still AI drafts needing teacher review.
 - Open: web build not re-exported, battle draw order not looked at, save_recovered toast and transfer warning not wired to UI, cfw settings checkbox missing.
 - Web export run for real (53 s, 108 MiB total, budgets OK); the game boots and shows the intro in a browser. Service worker could not be verified in the in-app browser (it refuses registration); test on a normal Chrome before release.
+
+## Rounds 18-19
+- Round 18: reforms_compare, vn_world, heritage_passport, what_if. Round 19: tour_mode, ho_chi_minh, listen first-play fix.
+- Web narration is now 39 per-episode voice packs (0.2-1.6 MiB each) fetched on demand; first visit fell from 108 to 70.9 MiB. Checked in a browser: manifest and the guide pack download on demand. Offline replay, the service worker and audio playback still need a test in normal Chrome.
+- Battle renders correctly on web; fps could not be judged (software WebGL in the in-app browser).

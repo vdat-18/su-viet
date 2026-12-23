@@ -1,7 +1,11 @@
 // Service worker of the published game. tools/make_site.py fills in FILES (name -> content hash) and writes the
 // result over Godot's own index.service.worker.js in build/site/play/.
-//  - first visit: only the small shell is stored up front; wasm, pck and voice.pck are stored as the page
+//  - first visit: only the small shell is stored up front; wasm and index.pck (BIG, the core) are stored as the page
 //    downloads them (site/web_shell.html starts the game only once this worker is in control: no second download).
+//  - narration packs (voice_<episode>.pck, voice.pck: LAZY) are never fetched at install: each is stored when the
+//    game asks for it (cache first, then network), so a played episode works offline and nothing else is downloaded.
+//    On an update an unchanged pack is carried over from the old cache; a changed one is dropped and fetched again
+//    when needed.
 //  - update: the new version is completed in the background, reusing unchanged files, then takes over at the
 //    next launch, so the files of two builds are never mixed on purpose.
 //  - robustness: every download is retried; a small file that cannot be fetched at install time is skipped (it is
@@ -12,6 +16,7 @@
 'use strict';
 const FILES = /*FILES*/{};
 const BIG = /*BIG*/[];
+const LAZY = /^voice[\w.-]*\.pck$/;  // narration packs: cached when fetched, never precached
 const PREFIX = 'suviet-';
 const CACHE = PREFIX + /*VERSION*/'dev';
 const HASHES = '__hashes.json';
@@ -55,6 +60,8 @@ async function install() {
 		const kept = old ? await old.match(abs(name)) : undefined;
 		if (kept && oldHashes[name] === FILES[name]) {
 			await cache.put(abs(name), kept);
+		} else if (LAZY.test(name)) {
+			continue;  // fetched (and stored) only when the game asks for it
 		} else if (!BIG.includes(name) || kept) {
 			// big files are only fetched here when this device already had them (an update)
 			try {

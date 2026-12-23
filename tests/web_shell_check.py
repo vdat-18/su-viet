@@ -89,6 +89,7 @@ sw = (ROOT / "tools" / "sw_template.js").read_text(encoding="utf-8")
 for mark in ("/*FILES*/{}", "/*BIG*/[]", "/*VERSION*/'dev'"):
     check(mark in sw, "sw_template.js lacks marker " + mark)
 node_check(sw, "tools/sw_template.js")
+check("const LAZY = " in sw and "LAZY.test(name)" in sw, "sw_template.js must treat voice packs as lazy")
 node = shutil.which("node")
 if node:
     r = subprocess.run([node, str(ROOT / "tests" / "web_shell_sw_test.js")], capture_output=True, text=True)
@@ -110,6 +111,28 @@ with tempfile.TemporaryDirectory() as d:
     check(len(size_report.check_budgets(files)) == 2, "size_report: budgets must catch a big pck and shell")
     check(size_report.summary(files)["pck"] == 46 * 1048576, "size_report summary")
 
+# ---------- narration packs: size_report numbers and the split ----------
+with tempfile.TemporaryDirectory() as d:
+    p = Path(d)
+    for n, size in (("index.wasm", 5000), ("index.pck", 3000), ("voice_ep01.pck", 700), ("voice_ep02.pck", 900)):
+        (p / n).write_bytes(b"\0" * size)
+    (p / "voice_manifest.json").write_bytes(b"{}")
+    sm = size_report.summary(size_report.measure(p))
+    check(sm["first_visit"] == 8000, "first visit with a manifest = wasm + index.pck only (got %s)" % sm["first_visit"])
+    check(sm["voice"] == 1600 and sm["voice_packs"] == 2 and sm["voice_pack_max"] == 900, "size_report voice pack numbers")
+    (p / "voice_big.pck").write_bytes(b"\0" * (5 * 1048576))
+    check(any("voice_big.pck" in b for b in size_report.check_budgets(size_report.measure(p))), "a 5 MiB voice pack must miss its budget")
+    (p / "voice_big.pck").unlink()
+    (p / "voice_manifest.json").unlink()
+    (p / "voice.pck").write_bytes(b"\0" * 1000)
+    check(size_report.summary(size_report.measure(p))["first_visit"] == 9000, "legacy voice.pck counts in the first visit")
+import split_voice  # noqa: E402
+_g, _problems = split_voice.check()
+check(not _problems, "voice split: " + "; ".join(_problems[:3]))
+check(split_voice.group_of("ep04b_x_y_intro0.mp3") == "ep04b" and split_voice.group_of("quiz/q04b_03.mp3") == "ep04b"
+      and split_voice.group_of("guide_prologue0.mp3") == "guide" and split_voice.group_of("zzz.mp3") is None,
+      "split_voice.group_of rules")
+
 # ---------- generated site (only if built) ----------
 play = ROOT / "build" / "site" / "play"
 if (play / "index.service.worker.js").exists():
@@ -123,8 +146,8 @@ if (play / "index.service.worker.js").exists():
         check(set(listed) == on_disk, "worker FILES differ from play/: %s" % sorted(set(listed) ^ on_disk))
         check({"index.html", "index.offline.html", "index.js", "index.wasm", "index.pck"} <= set(listed),
               "worker FILES lacks core files")
-        check(all(n.endswith((".wasm", ".pck")) for n in json.loads(big.group(1))) and json.loads(big.group(1)),
-              "worker BIG should hold the wasm and pck files")
+        check(sorted(json.loads(big.group(1))) == ["index.pck", "index.wasm"],
+              "worker BIG should hold exactly the core: index.wasm and index.pck (narration packs are lazy)")
         check("/*" not in gen.split("'use strict'", 1)[1].split("const PREFIX", 1)[0], "worker marker left unfilled")
     mf = json.loads((play / "index.manifest.json").read_text(encoding="utf-8"))
     for k in ("name", "start_url", "display", "icons", "scope", "id", "lang", "theme_color"):
@@ -150,6 +173,17 @@ if (play / "index.service.worker.js").exists():
                         check(False, msg)
                     else:
                         warns.append(msg)
+    mp = play / "voice_manifest.json"
+    if mp.exists():
+        man = json.loads(mp.read_text(encoding="utf-8"))
+        check(man.get("version") == 1 and man.get("groups"), "voice_manifest.json: version/groups")
+        for code, g in man.get("groups", {}).items():
+            f = play / g["name"]
+            check(f.exists() and f.stat().st_size == g["bytes"], "voice pack %s missing or its size differs from the manifest" % g["name"])
+        have = {f.name for f in play.glob("voice_*.pck")}
+        check(have == {g["name"] for g in man["groups"].values()}, "voice packs on disk differ from the manifest")
+        check(set(man["groups"]) == set(_g), "manifest groups differ from the vo folder groups")
+        check(sum(g["files"] for g in man["groups"].values()) == sum(len(v) for v in _g.values()), "manifest file count differs from the vo files")
     check((ROOT / "build" / "site" / "_headers").exists(), "build/site/_headers missing")
     hd = (ROOT / "build" / "site" / "_headers").read_text(encoding="utf-8") if (ROOT / "build/site/_headers").exists() else ""
     check("immutable" not in hd, "_headers must not mark fixed-name files immutable")

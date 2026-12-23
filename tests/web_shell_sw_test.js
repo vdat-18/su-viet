@@ -6,7 +6,7 @@ const path = require('path');
 const assert = require('assert');
 
 const src0 = fs.readFileSync(path.join(__dirname, '..', 'tools', 'sw_template.js'), 'utf8');
-const FILES = { 'index.html': 'h1', 'index.offline.html': 'h2', 'x.js': 'h3', 'big.pck': 'h4' };
+const FILES = { 'index.html': 'h1', 'index.offline.html': 'h2', 'x.js': 'h3', 'big.pck': 'h4', 'voice_manifest.json': 'h5', 'voice_ep01.pck': 'h6', 'voice.pck': 'h7' };
 
 function makeEnv(failing) {
 	// failing: {name: number of failures left, Infinity = always}
@@ -42,7 +42,7 @@ function makeEnv(failing) {
 	const src = src0.replace('/*FILES*/{}', JSON.stringify(FILES)).replace('/*BIG*/[]', '["big.pck"]').replace("/*VERSION*/'dev'", "'t1'");
 	const ctx = vm.createContext({ self, caches, fetch: fetchMock, Response, URL, console: { warn() {}, error() {}, log() {} }, setTimeout: (f) => { f(); return 0; } });
 	vm.runInContext(src, ctx);
-	return { listeners, calls, store };
+	return { listeners, calls, store, fetchMock, ctx };
 }
 
 async function run(listeners, type, extra) {
@@ -87,5 +87,32 @@ async function run(listeners, type, extra) {
 	// E: the plain 'update' message still works and unknown messages are ignored
 	await run(e.listeners, 'message', { data: 'update', ports: [] });
 	e.listeners.message({ data: 'nonsense', waitUntil() { throw new Error('should not wait'); } });
+	// F: narration packs are LAZY: not fetched at install, not part of status; the small manifest is precached
+	e = makeEnv({});
+	await run(e.listeners, 'install');
+	assert.strictEqual(e.calls['voice_ep01.pck'], undefined, 'voice pack must not be precached');
+	assert.strictEqual(e.calls['voice.pck'], undefined, 'legacy voice.pck must not be precached');
+	assert.strictEqual(e.calls['voice_manifest.json'], 1, 'manifest is precached');
+	await run(e.listeners, 'message', { data: { type: 'fetch-big' }, ports: [{ postMessage(v) { got = v; } }] });
+	assert.strictEqual(got.ok, true);
+	assert.strictEqual(e.calls['voice_ep01.pck'], undefined, 'fetch-big must not fetch voice packs');
+	// first request: network then stored; second: from the cache without the network
+	const ask = async (n) => { let r; const ev = { request: { url: 'http://t/' + n, method: 'GET', mode: 'cors' }, respondWith(p) { r = p; }, waitUntil(p) { ev.w = p; } }; e.listeners.fetch(ev); const res = await r; if (ev.w) { await ev.w; } return res; };
+	await ask('voice_ep01.pck');
+	assert.strictEqual(e.calls['voice_ep01.pck'], 1);
+	await ask('voice_ep01.pck');
+	assert.strictEqual(e.calls['voice_ep01.pck'], 1, 'a played episode is served from the cache (offline play)');
+
+	// G: an update keeps an unchanged cached pack, drops nothing it did not have, never precaches a changed one
+	const e1 = makeEnv({});
+	await run(e1.listeners, 'install');
+	const cacheName = [...e1.store.keys()][0];
+	const old = e1.store.get(cacheName);
+	old.set('http://t/voice_ep01.pck', { body: 'cached-old', ok: true, status: 200 });
+	const e2 = makeEnv({});
+	e2.store.set('suviet-old', old);
+	await run(e2.listeners, 'install');
+	assert.strictEqual(e2.calls['voice_ep01.pck'], undefined);
+	assert.strictEqual(e2.store.get('suviet-t1').get('http://t/voice_ep01.pck').body, 'cached-old', 'unchanged pack carried over');
 	console.log('SW_TEST PASS');
 })().catch((err) => { console.error(err); process.exit(1); });

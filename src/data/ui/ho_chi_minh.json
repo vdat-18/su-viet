@@ -1,0 +1,218 @@
+{
+ "hcm_title": {
+  "vi": "Hồ Chí Minh trong lịch sử",
+  "en": "Ho Chi Minh in History"
+ },
+ "hcm_btn": {
+  "vi": "Hồ Chí Minh trong lịch sử",
+  "en": "Ho Chi Minh in History"
+ },
+ "hcm_menu_title": {
+  "vi": "Hồ Chí Minh trong lịch sử",
+  "en": "Ho Chi Minh in History"
+ },
+ "hcm_blurb": {
+  "vi": "Ba chặng cuộc đời qua các thẻ có năm, nơi chốn và nguồn; câu đố Năm nào? Ở đâu? và trò xếp mốc thời gian.",
+  "en": "Three stages of a life in cards with year, place and sources; a Which year? Where? quiz and a timeline ordering game."
+ },
+ "hcm_intro": {
+  "vi": "Chọn một thẻ để đọc: chuyện gì xảy ra, ở đâu, vì sao quan trọng và nguồn nào cho biết. Thẻ có nhãn cho biết chi tiết đã kiểm chứng hay còn tranh luận.",
+  "en": "Pick a card to read: what happened, where, why it matters and which sources say so. Each card has a label saying whether it is verified or debated."
+ },
+ "hcm_names_note": {
+  "vi": "Một người, nhiều tên theo từng thời kỳ: Nguyễn Sinh Cung (lúc nhỏ), Nguyễn Tất Thành (thời trẻ), Nguyễn Ái Quốc (từ 1919) và Hồ Chí Minh (dùng từ khoảng 1942). Khi đi tàu năm 1911 ông dùng tên Văn Ba.",
+  "en": "One person, several names by period: Nguyen Sinh Cung (as a child), Nguyen Tat Thanh (youth), Nguyen Ai Quoc (from 1919) and Ho Chi Minh (used from about 1942). On the 1911 voyage he used the name Van Ba."
+ },
+ "hcm_note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Nội dung do AI soạn từ nguồn công khai, chỉ nêu sự kiện và lời trích có tài liệu.",
+  "en": "Draft, needs a teacher's review. Written by AI from public sources; it gives only events and quotes that are documented."
+ },
+ "hcm_progress": {
+  "vi": "Đã đọc %d/%d thẻ",
+  "en": "Read %d of %d cards"
+ },
+ "hcm_badge_line": {
+  "vi": "Huy hiệu: %s",
+  "en": "Badge: %s"
+ },
+ "hcm_badge_0": {
+  "vi": "chưa có (đọc 5 thẻ để nhận)",
+  "en": "none yet (read 5 cards to earn one)"
+ },
+ "hcm_badge_1": {
+  "vi": "Người tìm hiểu",
+  "en": "The Learner"
+ },
+ "hcm_badge_2": {
+  "vi": "Người theo dấu thời gian",
+  "en": "The Timeline Follower"
+ },
+ "hcm_badge_3": {
+  "vi": "Người đọc trọn ba chặng",
+  "en": "The Three-Stage Reader"
+ },
+ "hcm_btn_quiz": {
+  "vi": "Câu đố: Năm nào? Ở đâu?",
+  "en": "Quiz: Which year? Where?"
+ },
+ "hcm_btn_order": {
+  "vi": "Trò chơi: Xếp mốc thời gian",
+  "en": "Game: Order the timeline"
+ },
+ "hcm_seen": {
+  "vi": "(đã đọc)",
+  "en": "(read)"
+ },
+ "hcm_empty": {
+  "vi": "Chưa có dữ liệu.",
+  "en": "No data yet."
+ },
+ "hcm_label_true": {
+  "vi": "Đã kiểm chứng",
+  "en": "Verified"
+ },
+ "hcm_label_disputed": {
+  "vi": "Còn tranh luận",
+  "en": "Debated"
+ },
+ "hcm_part_line": {
+  "vi": "Chặng %d: %s",
+  "en": "Stage %d: %s"
+ },
+ "hcm_year_line": {
+  "vi": "Thời gian: %s",
+  "en": "When: %s"
+ },
+ "hcm_place_line": {
+  "vi": "Nơi chốn: %s",
+  "en": "Where: %s"
+ },
+ "hcm_name_line": {
+  "vi": "Tên dùng lúc này: %s",
+  "en": "Name used then: %s"
+ },
+ "hcm_what_h": {
+  "vi": "Chuyện gì xảy ra?",
+  "en": "What happened?"
+ },
+ "hcm_why_h": {
+  "vi": "Vì sao đáng nhớ?",
+  "en": "Why does it matter?"
+ },
+ "hcm_note_h": {
+  "vi": "Lưu ý về nguồn",
+  "en": "A note on the sources"
+ },
+ "hcm_quote_h": {
+  "vi": "Văn bản được trích",
+  "en": "Documented text"
+ },
+ "hcm_sources": {
+  "vi": "Nguồn: %s",
+  "en": "Sources: %s"
+ },
+ "hcm_see_ep": {
+  "vi": "Xem bài lịch sử liên quan",
+  "en": "See the related story"
+ },
+ "hcm_to_list": {
+  "vi": "Về danh sách",
+  "en": "Back to the list"
+ },
+ "hcm_prev": {
+  "vi": "Thẻ trước",
+  "en": "Previous card"
+ },
+ "hcm_next": {
+  "vi": "Thẻ sau",
+  "en": "Next card"
+ },
+ "hcm_q_title": {
+  "vi": "Năm nào? Ở đâu?",
+  "en": "Which year? Where?"
+ },
+ "hcm_q_num": {
+  "vi": "Câu %d/%d",
+  "en": "Question %d of %d"
+ },
+ "hcm_q_score": {
+  "vi": "Điểm: %d",
+  "en": "Score: %d"
+ },
+ "hcm_q_year": {
+  "vi": "Sự kiện này xảy ra vào năm nào?",
+  "en": "In which year did this happen?"
+ },
+ "hcm_q_place": {
+  "vi": "Sự kiện này xảy ra ở đâu?",
+  "en": "Where did this happen?"
+ },
+ "hcm_q_ok": {
+  "vi": "Đúng rồi!",
+  "en": "Correct!"
+ },
+ "hcm_q_no": {
+  "vi": "Chưa đúng. Đáp án là: %s",
+  "en": "Not quite. The answer is: %s"
+ },
+ "hcm_q_next": {
+  "vi": "Câu tiếp",
+  "en": "Next question"
+ },
+ "hcm_q_finish": {
+  "vi": "Xem kết quả",
+  "en": "See the result"
+ },
+ "hcm_q_result": {
+  "vi": "Kết quả: %d/%d câu đúng",
+  "en": "Result: %d of %d correct"
+ },
+ "hcm_q_best": {
+  "vi": "Số câu đúng nhiều nhất của em: %d",
+  "en": "Your best number of correct answers: %d"
+ },
+ "hcm_q_again": {
+  "vi": "Chơi lại",
+  "en": "Play again"
+ },
+ "hcm_q_read": {
+  "vi": "Đọc thẻ này",
+  "en": "Read this card"
+ },
+ "hcm_o_title": {
+  "vi": "Xếp mốc thời gian",
+  "en": "Order the timeline"
+ },
+ "hcm_o_intro": {
+  "vi": "Chạm vào các sự kiện theo thứ tự thời gian, từ sớm nhất đến muộn nhất.",
+  "en": "Tap the events in time order, earliest first."
+ },
+ "hcm_o_progress": {
+  "vi": "Đã xếp %d/%d sự kiện",
+  "en": "Placed %d of %d events"
+ },
+ "hcm_o_ok": {
+  "vi": "Đúng rồi!",
+  "en": "Correct!"
+ },
+ "hcm_o_no": {
+  "vi": "Chưa phải sự kiện sớm nhất còn lại, thử lại nhé.",
+  "en": "That is not the earliest one left, try again."
+ },
+ "hcm_o_done": {
+  "vi": "Hoàn thành! Số lần sai: %d",
+  "en": "Done! Mistakes: %d"
+ },
+ "hcm_o_best": {
+  "vi": "Ít lần sai nhất của em: %d",
+  "en": "Your fewest mistakes: %d"
+ },
+ "hcm_o_again": {
+  "vi": "Chơi ván mới",
+  "en": "New round"
+ },
+ "hcm_o_placed": {
+  "vi": "%s: %s",
+  "en": "%s: %s"
+ }
+}

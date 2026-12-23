@@ -6,7 +6,9 @@ extends RefCounted
 ## Every decision is a pure function that takes its inputs as parameters, so tests can feed made-up values.
 
 const MODES := ["auto", "on", "off"]
-const VOICE_MB := 39    # voice.pck, fetched in the background on the web
+const VOICE_MB := 39    # all narration (voice_<ep>.pck packs, total), fetched per episode on demand on the web
+const VOICE_PACKS := 39       # number of per-episode packs
+const VOICE_PACK_MAX_MB := 3  # the biggest single pack: what one episode can cost
 const CORE_MB := 35     # index.pck, always needed
 const VOICE_SAMPLE := "res://assets/audio/vo/ep01_hongbang_intro0.mp3"  # present once voice.pck is mounted
 const SLOW_TYPES := ["slow-2g", "2g", "3g"]
@@ -132,6 +134,9 @@ static func set_wants_voice(on: bool) -> void:
 
 
 static func voice_loaded() -> bool:
+	var vp: int = load("res://src/core/voicepack.gd").unloaded_mb()
+	if vp >= 0:
+		return vp == 0  # per-episode packs: everything is here only when no pack is left
 	return ResourceLoader.exists(VOICE_SAMPLE)
 
 
@@ -145,5 +150,11 @@ static func should_reduce_art() -> bool:
 	return decide_reduce_art(mode(), is_save_data(), is_slow_network(), low_end_hint())
 
 
+## Megabytes of narration still to come. With per-episode packs (web) the real manifest numbers are used
+## (VoicePack.unloaded_mb(), -1 when unknown), otherwise the total of the one big pack.
 static func mb_left() -> int:
-	return remaining_mb(voice_loaded(), should_skip_voice_download())
+	var skip := should_skip_voice_download()
+	var vp: int = load("res://src/core/voicepack.gd").unloaded_mb()
+	if vp >= 0 and not skip:
+		return vp
+	return remaining_mb(voice_loaded(), skip)

@@ -1,0 +1,986 @@
+{
+ "note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Mỗi thẻ có ít nhất hai nguồn (xem docs/research/ho_chi_minh.md). Nhãn: đã kiểm chứng hoặc còn tranh luận.",
+  "en": "Draft, needs a teacher's review. Each card has at least two sources (see docs/research/ho_chi_minh.md). Labels: verified or debated."
+ },
+ "parts": [
+  {
+   "id": 1,
+   "name": {
+    "vi": "Tuổi thơ và ra đi (1890–1911)",
+    "en": "Childhood and leaving (1890-1911)"
+   },
+   "span": {
+    "vi": "1890–1911",
+    "en": "1890-1911"
+   }
+  },
+  {
+   "id": 2,
+   "name": {
+    "vi": "Những năm ở nước ngoài và lập Đảng (1911–1941)",
+    "en": "The years abroad and founding the Party (1911-1941)"
+   },
+   "span": {
+    "vi": "1911–1941",
+    "en": "1911-1941"
+   }
+  },
+  {
+   "id": 3,
+   "name": {
+    "vi": "Cách mạng, độc lập và kháng chiến (1941–1969)",
+    "en": "Revolution, independence and resistance (1941-1969)"
+   },
+   "span": {
+    "vi": "1941–1969",
+    "en": "1941-1969"
+   }
+  }
+ ],
+ "cards": [
+  {
+   "id": "birth",
+   "part": 1,
+   "year": 1890,
+   "month": 5,
+   "year_label": {
+    "vi": "19/5/1890 (năm sinh còn khác nhau giữa các tài liệu)",
+    "en": "19 May 1890 (the birth year differs between documents)"
+   },
+   "place": {
+    "vi": "Làng Hoàng Trù (Kim Liên), Nam Đàn, Nghệ An",
+    "en": "Hoang Tru village (Kim Lien), Nam Dan, Nghe An"
+   },
+   "place_short": {
+    "vi": "Nghệ An",
+    "en": "Nghe An"
+   },
+   "name_used": {
+    "vi": "Nguyễn Sinh Cung (có tài liệu viết Nguyễn Sinh Côn)",
+    "en": "Nguyen Sinh Cung (some documents write Nguyen Sinh Con)"
+   },
+   "title": {
+    "vi": "Sinh ra ở Nghệ An",
+    "en": "Born in Nghe An"
+   },
+   "what": {
+    "vi": "Theo cách ghi chính thức, cậu bé Nguyễn Sinh Cung sinh ngày 19/5/1890 trong một gia đình nho học ở Nghệ An. Cha là ông Nguyễn Sinh Sắc, mẹ là bà Hoàng Thị Loan.",
+    "en": "By the official account, the boy Nguyen Sinh Cung was born on 19 May 1890 into a Confucian scholar family in Nghe An. His father was Nguyen Sinh Sac and his mother Hoang Thi Loan."
+   },
+   "why": {
+    "vi": "Đây là điểm bắt đầu của câu chuyện. Quê hương Nghệ An và nếp nhà nho là bối cảnh những năm đầu đời của ông.",
+    "en": "This is where the story starts. The Nghe An homeland and a scholar household were the setting of his first years."
+   },
+   "label": "disputed",
+   "quiz_year": false,
+   "quiz_place": false,
+   "order": true,
+   "sources": [
+    "Wikipedia (en): Ho Chi Minh (en.wikipedia.org/wiki/Ho_Chi_Minh)",
+    "Wikipedia (vi): Hồ Chí Minh (vi.wikipedia.org/wiki/Hồ_Chí_Minh)"
+   ],
+   "episode": "ep23_yeunuoc_dautranh",
+   "person": "ho_chi_minh",
+   "note": {
+    "vi": "Năm 1890 được công nhận rộng rãi, nhưng trong các giấy tờ về sau chính ông có lúc ghi các năm sinh khác (1891, 1892, 1894, 1895). Vì vậy năm sinh được gắn nhãn còn tranh luận.",
+    "en": "1890 is generally accepted, but in later papers he himself sometimes gave other birth years (1891, 1892, 1894, 1895). So the birth year is labelled debated."
+   }
+  },
+  {
+   "id": "name_1901",
+   "part": 1,
+   "year": 1901,
+   "month": 2,
+   "year_label": {
+    "vi": "1901",
+    "en": "1901"
+   },
+   "place": {
+    "vi": "Huế và Nghệ An",
+    "en": "Hue and Nghe An"
+   },
+   "place_short": {
+    "vi": "",
+    "en": ""
+   },
+   "name_used": {
+    "vi": "Nguyễn Sinh Cung, rồi Nguyễn Tất Thành",
+    "en": "Nguyen Sinh Cung, then Nguyen Tat Thanh"
+   },
+   "title": {
+    "vi": "Mẹ mất, nhận tên Nguyễn Tất Thành",
+    "en": "His mother dies; he takes the name Nguyen Tat Thanh"
+   },
+   "what": {
+    "vi": "Bà Hoàng Thị Loan mất ngày 10/2/1901 (22 tháng Chạp năm Canh Tý). Khoảng tuổi mười, theo lệ nhà nho, cha đặt cho cậu tên mới là Nguyễn Tất Thành.",
+    "en": "Hoang Thi Loan died on 10 February 1901 (22nd day of the 12th lunar month). Around age ten, following Confucian custom, his father gave him the new name Nguyen Tat Thanh."
+   },
+   "why": {
+    "vi": "Từ đây có hai tên cần phân biệt: Nguyễn Sinh Cung là tên lúc nhỏ, Nguyễn Tất Thành là tên thời trai trẻ cho đến khi ra đi năm 1911.",
+    "en": "From here there are two names to tell apart: Nguyen Sinh Cung was the childhood name, Nguyen Tat Thanh the name of his youth until he left in 1911."
+   },
+   "label": "true",
+   "quiz_year": false,
+   "quiz_place": false,
+   "order": true,
+   "sources": [
+    "Báo Nghệ An: Người mẹ vĩ đại (baonghean.vn/nguoi-me-vi-dai-322.html)",
+    "Wikipedia (en): Ho Chi Minh (en.wikipedia.org/wiki/Ho_Chi_Minh)"
+   ],
+   "episode": "ep23_yeunuoc_dautranh",
+   "person": "ho_chi_minh",
+   "note": {
+    "vi": "Các nguồn nói chắc về năm mất của bà Loan (1901); chi tiết nơi bà mất và thời điểm đổi tên được kể hơi khác nhau, nên thẻ này chỉ nêu mốc năm.",
+    "en": "Sources agree on the year of Hoang Thi Loan's death (1901); the place of her death and the exact time of the renaming are told slightly differently, so this card only gives the year."
+   }
+  },
+  {
+   "id": "hue_1908",
+   "part": 1,
+   "year": 1908,
+   "month": 4,
+   "year_label": {
+    "vi": "1908",
+    "en": "1908"
+   },
+   "place": {
+    "vi": "Huế",
+    "en": "Hue"
+   },
+   "place_short": {
+    "vi": "Huế",
+    "en": "Hue"
+   },
+   "name_used": {
+    "vi": "Nguyễn Tất Thành",
+    "en": "Nguyen Tat Thanh"
+   },
+   "title": {
+    "vi": "Phong trào chống thuế ở Trung Kỳ và trường Quốc học Huế",
+    "en": "The anti-tax movement in Central Vietnam and the Quoc Hoc school in Hue"
+   },
+   "what": {
+    "vi": "Từ ngày 9 đến 12 hoặc 13/4/1908, nông dân nhiều tỉnh Trung Kỳ biểu tình chống thuế và sưu dịch, có cuộc biểu tình lớn ở Huế. Cùng năm 1908 Nguyễn Tất Thành vào học trường Quốc học ở Huế.",
+    "en": "From 9 to 12 or 13 April 1908, farmers in several Central provinces protested against taxes and forced labour, with a large demonstration in Hue. In the same year, 1908, Nguyen Tat Thanh entered the Quoc Hoc school in Hue."
+   },
+   "why": {
+    "vi": "Sự kiện cho thấy bầu không khí chính trị thời trẻ của ông. Nhiều sách cho rằng ông tham gia hoặc chứng kiến, rồi nghỉ học.",
+    "en": "It shows the political atmosphere of his youth. Many books say he took part in or witnessed it, then left school."
+   },
+   "label": "disputed",
+   "quiz_year": false,
+   "quiz_place": false,
+   "order": true,
+   "sources": [
+    "Wikipedia (en): Ho Chi Minh (en.wikipedia.org/wiki/Ho_Chi_Minh)",
+    "Wikipedia (vi): Hồ Chí Minh (vi.wikipedia.org/wiki/Hồ_Chí_Minh)"
+   ],
+   "episode": "ep23_yeunuoc_dautranh",
+   "person": "ho_chi_minh",
+   "note": {
+    "vi": "Các tài liệu lưu trữ ghi ông nhập học trường Quốc học vào tháng 8/1908, tức sau các cuộc biểu tình bốn tháng. Vì thế chuyện ông bị đuổi học vì tham gia biểu tình bị một số nhà nghiên cứu nghi ngờ. Thẻ này không khẳng định ông tham gia.",
+    "en": "Archive records show he was admitted to Quoc Hoc in August 1908, about four months after the protests. So the story that he was expelled for joining them is doubted by some researchers. This card does not claim he took part."
+   }
+  },
+  {
+   "id": "saigon_1911",
+   "part": 1,
+   "year": 1911,
+   "month": 6,
+   "year_label": {
+    "vi": "5/6/1911",
+    "en": "5 June 1911"
+   },
+   "place": {
+    "vi": "Bến Nhà Rồng, Sài Gòn",
+    "en": "Nha Rong wharf, Saigon"
+   },
+   "place_short": {
+    "vi": "Sài Gòn",
+    "en": "Saigon"
+   },
+   "name_used": {
+    "vi": "Nguyễn Tất Thành, dùng tên Văn Ba",
+    "en": "Nguyen Tat Thanh, using the name Van Ba"
+   },
+   "title": {
+    "vi": "Rời Sài Gòn trên tàu Amiral Latouche-Tréville",
+    "en": "Leaves Saigon on the Amiral Latouche-Treville"
+   },
+   "what": {
+    "vi": "Ngày 5/6/1911, chàng trai 21 tuổi lên tàu Amiral Latouche-Tréville ở bến Nhà Rồng, xin làm phụ bếp dưới tên Văn Ba. Tàu cập cảng Marseille (Pháp) đầu tháng 7/1911.",
+    "en": "On 5 June 1911 the 21-year-old boarded the Amiral Latouche-Treville at Nha Rong wharf and asked for work as a kitchen helper under the name Van Ba. The ship reached Marseille (France) in early July 1911."
+   },
+   "why": {
+    "vi": "Đây là chuyến đi mở đầu hơn ba mươi năm sống và hoạt động ở nước ngoài. Tên con tàu được viết hơi khác nhau giữa các nguồn.",
+    "en": "It began more than thirty years of living and working abroad. The ship's name is spelled slightly differently between sources."
+   },
+   "label": "true",
+   "quiz_year": true,
+   "quiz_place": true,
+   "order": true,
+   "sources": [
+    "Báo Tiền Phong và báo Tuổi Trẻ: bài về bến Nhà Rồng ngày 5/6/1911 (tuoitre.vn, tienphong.vn)",
+    "Wikipedia (en): Ho Chi Minh (en.wikipedia.org/wiki/Ho_Chi_Minh)",
+    "Wikipedia (vi): Hồ Chí Minh (vi.wikipedia.org/wiki/Hồ_Chí_Minh)"
+   ],
+   "episode": "ep23_yeunuoc_dautranh",
+   "person": "ho_chi_minh",
+   "qtitle": {
+    "vi": "Chàng trai 21 tuổi lên tàu, xin làm phụ bếp dưới tên Văn Ba",
+    "en": "A 21-year-old boards a ship and asks for work as a kitchen helper under the name Van Ba"
+   }
+  },
+  {
+   "id": "abroad_1912",
+   "part": 2,
+   "year": 1912,
+   "month": 0,
+   "year_label": {
+    "vi": "khoảng 1912–1917",
+    "en": "about 1912-1917"
+   },
+   "place": {
+    "vi": "Mỹ, Anh (và các nơi khác)",
+    "en": "USA, Britain (and other places)"
+   },
+   "place_short": {
+    "vi": "",
+    "en": ""
+   },
+   "name_used": {
+    "vi": "Nguyễn Tất Thành",
+    "en": "Nguyen Tat Thanh"
+   },
+   "title": {
+    "vi": "Những năm đi biển và sống ở Anh, Mỹ",
+    "en": "The years at sea and living in Britain and the USA"
+   },
+   "what": {
+    "vi": "Sau chuyến tàu đầu tiên, ông làm nhiều việc ở nước ngoài. Các sách thường nhắc đến Hoa Kỳ khoảng 1912–1913 và nước Anh từ khoảng 1913 hoặc 1914 đến cuối 1916 hoặc 1917.",
+    "en": "After the first voyage he did various jobs abroad. Books usually mention the United States around 1912-1913 and Britain from about 1913 or 1914 until late 1916 or 1917."
+   },
+   "why": {
+    "vi": "Giai đoạn này cho thấy ông quan sát các xã hội thuộc địa và phương Tây từ bên trong. Nhưng đây là phần tư liệu mỏng nhất trong tiểu sử ông.",
+    "en": "It shows him observing colonial and Western societies from the inside. But this is the thinnest part of the documentary record of his life."
+   },
+   "label": "disputed",
+   "quiz_year": false,
+   "quiz_place": false,
+   "order": false,
+   "sources": [
+    "Wikipedia (en): Ho Chi Minh (en.wikipedia.org/wiki/Ho_Chi_Minh)",
+    "Wikipedia (vi): Hồ Chí Minh (vi.wikipedia.org/wiki/Hồ_Chí_Minh)"
+   ],
+   "episode": "ep23_yeunuoc_dautranh",
+   "person": "ho_chi_minh",
+   "note": {
+    "vi": "Năm tháng và nghề nghiệp cụ thể còn tranh luận. Chỉ có ít bằng chứng chắc chắn (ví dụ một bức thư đề 15/12/1912 gửi từ New York). Chuyện làm bếp ở khách sạn Carlton dưới quyền Escoffier không có tài liệu xác nhận. Thời gian ở Anh được ghi khác nhau giữa các sách.",
+    "en": "Exact dates and jobs are debated. Little firm evidence exists (for example a letter dated 15 December 1912 posted in New York). The story of kitchen work at the Carlton Hotel under Escoffier has no documentary support. The time in Britain is given differently across books."
+   }
+  },
+  {
+   "id": "versailles_1919",
+   "part": 2,
+   "year": 1919,
+   "month": 6,
+   "year_label": {
+    "vi": "18/6/1919",
+    "en": "18 June 1919"
+   },
+   "place": {
+    "vi": "Paris, Pháp",
+    "en": "Paris, France"
+   },
+   "place_short": {
+    "vi": "Paris",
+    "en": "Paris"
+   },
+   "name_used": {
+    "vi": "Nguyễn Ái Quốc (tên dùng công khai từ năm 1919)",
+    "en": "Nguyen Ai Quoc (name used publicly from 1919)"
+   },
+   "title": {
+    "vi": "Bản yêu sách của nhân dân An Nam gửi Hội nghị Versailles",
+    "en": "The Claims of the Annamese People sent to the Versailles conference"
+   },
+   "what": {
+    "vi": "Năm 1919 một nhóm người Việt yêu nước ở Pháp gửi các nước dự hội nghị hòa bình bản yêu sách tám điểm đòi các quyền tự do và bình đẳng cơ bản cho người Việt. Bản yêu sách ký tên Nguyễn Ái Quốc. Ngày trình thường được ghi là 18/6/1919.",
+    "en": "In 1919 a group of Vietnamese patriots in France sent the powers at the peace conference an eight-point list of claims for basic freedoms and equal rights for the Vietnamese. It was signed Nguyen Ai Quoc. The date of submission is usually given as 18 June 1919."
+   },
+   "why": {
+    "vi": "Yêu sách không được chú ý ở hội nghị, nhưng tên Nguyễn Ái Quốc bắt đầu được báo chí và dư luận biết đến.",
+    "en": "The claims got no attention at the conference, but the name Nguyen Ai Quoc began to be known in the press and public opinion."
+   },
+   "label": "true",
+   "quiz_year": true,
+   "quiz_place": true,
+   "order": true,
+   "sources": [
+    "Bảo tàng Lịch sử Quốc gia và báo Tuổi Trẻ: bài về Yêu sách của nhân dân An Nam (baotanglichsuquocgia.vn, tuoitre.vn)",
+    "Wikipedia (vi): Hồ Chí Minh (vi.wikipedia.org/wiki/Hồ_Chí_Minh)",
+    "Marxists Internet Archive: List of Claims of the Annamese People (marxists.org/reference/archive/ho-chi-minh/works/1919/0001.htm)"
+   ],
+   "episode": "ep23_yeunuoc_dautranh",
+   "person": "ho_chi_minh",
+   "note": {
+    "vi": "Ai viết bản tiếng Pháp còn được kể khác nhau: một số sách nói luật sư Phan Văn Trường soạn nội dung, nhóm cùng ký chung, còn nhiều sách Việt Nam nhấn mạnh vai trò của Nguyễn Ái Quốc. Ngoài ra hồ sơ cảnh sát Pháp ghi ông đến Paris tháng 6/1919, trong khi ông tự kể là đã đến từ 1917.",
+    "en": "Who wrote the French text is told differently: some books say the lawyer Phan Van Truong drafted it for the group, while many Vietnamese books stress Nguyen Ai Quoc's role. French police records also put his arrival in Paris in June 1919, while he himself said he came in 1917."
+   },
+   "qtitle": {
+    "vi": "Bản yêu sách tám điểm của nhân dân An Nam gửi các nước dự hội nghị hòa bình, ký tên Nguyễn Ái Quốc",
+    "en": "The eight-point claims of the Annamese people sent to the powers at the peace conference, signed Nguyen Ai Quoc"
+   }
+  },
+  {
+   "id": "tours_1920",
+   "part": 2,
+   "year": 1920,
+   "month": 12,
+   "year_label": {
+    "vi": "25–30/12/1920",
+    "en": "25-30 December 1920"
+   },
+   "place": {
+    "vi": "Tours, Pháp",
+    "en": "Tours, France"
+   },
+   "place_short": {
+    "vi": "Tours",
+    "en": "Tours"
+   },
+   "name_used": {
+    "vi": "Nguyễn Ái Quốc",
+    "en": "Nguyen Ai Quoc"
+   },
+   "title": {
+    "vi": "Đại hội Tours của Đảng Xã hội Pháp",
+    "en": "The Tours Congress of the French Socialist Party"
+   },
+   "what": {
+    "vi": "Tại Đại hội Tours, đa số đại biểu bỏ phiếu gia nhập Quốc tế Cộng sản và lập Đảng Cộng sản Pháp. Nguyễn Ái Quốc dự với tư cách đại biểu Đông Dương, bỏ phiếu theo phía này và được kể là một người sáng lập Đảng Cộng sản Pháp.",
+    "en": "At the Tours Congress most delegates voted to join the Communist International and form the French Communist Party. Nguyen Ai Quoc attended as a delegate for Indochina, voted with that side and is counted as a founding member of the French Communist Party."
+   },
+   "why": {
+    "vi": "Từ đây ông trở thành người cộng sản và hoạt động chính trị theo hướng đó. Đây là bước ngoặt trong con đường chính trị của ông.",
+    "en": "From here he became a communist and worked politically in that direction. It was a turning point in his political path."
+   },
+   "label": "true",
+   "quiz_year": true,
+   "quiz_place": true,
+   "order": true,
+   "sources": [
+    "Wikipedia (en): Ho Chi Minh (en.wikipedia.org/wiki/Ho_Chi_Minh)",
+    "Wikipedia (vi): Hồ Chí Minh (vi.wikipedia.org/wiki/Hồ_Chí_Minh)",
+    "Báo Nhân Dân: chuyên đề Nguyễn Ái Quốc và sự thành lập Đảng (special.nhandan.vn/nguyenaiquoc_thanhlapdang)"
+   ],
+   "episode": "ep23_yeunuoc_dautranh",
+   "person": "ho_chi_minh",
+   "qtitle": {
+    "vi": "Đại hội Đảng Xã hội Pháp bỏ phiếu gia nhập Quốc tế Cộng sản, có đại biểu Đông Dương dự",
+    "en": "A French Socialist Party congress votes to join the Communist International, with a delegate for Indochina present"
+   }
+  },
+  {
+   "id": "canton_1925",
+   "part": 2,
+   "year": 1925,
+   "month": 6,
+   "year_label": {
+    "vi": "cuối 1924 – 1925 (Hội thành lập tháng 6/1925)",
+    "en": "late 1924-1925 (the League was founded in June 1925)"
+   },
+   "place": {
+    "vi": "Quảng Châu, Trung Quốc",
+    "en": "Guangzhou, China"
+   },
+   "place_short": {
+    "vi": "Quảng Châu",
+    "en": "Guangzhou"
+   },
+   "name_used": {
+    "vi": "Nguyễn Ái Quốc (khi ở Quảng Châu dùng tên Lý Thụy)",
+    "en": "Nguyen Ai Quoc (used the name Ly Thuy in Guangzhou)"
+   },
+   "title": {
+    "vi": "Lập Hội Việt Nam Cách mạng Thanh niên",
+    "en": "Founding the Vietnamese Revolutionary Youth League"
+   },
+   "what": {
+    "vi": "Sau thời gian ở Liên Xô, cuối 1924 ông đến Quảng Châu. Năm 1925 ông lập Hội Việt Nam Cách mạng Thanh niên và báo Thanh Niên để tổ chức và huấn luyện thanh niên Việt Nam.",
+    "en": "After time in the Soviet Union he reached Guangzhou in late 1924. In 1925 he set up the Vietnamese Revolutionary Youth League and the Thanh Nien newspaper to organise and train young Vietnamese."
+   },
+   "why": {
+    "vi": "Hội và báo Thanh Niên là tổ chức và cơ quan ngôn luận ông lập ở Quảng Châu để đào tạo người hoạt động cho phong trào.",
+    "en": "The League and the Thanh Nien paper were the organisation and voice he built in Guangzhou to train activists for the movement."
+   },
+   "label": "true",
+   "quiz_year": true,
+   "quiz_place": true,
+   "order": true,
+   "sources": [
+    "Wikipedia (en): Ho Chi Minh (en.wikipedia.org/wiki/Ho_Chi_Minh)",
+    "Wikipedia (vi): Hồ Chí Minh (vi.wikipedia.org/wiki/Hồ_Chí_Minh)",
+    "Báo Nhân Dân: chuyên đề Nguyễn Ái Quốc và sự thành lập Đảng (special.nhandan.vn/nguyenaiquoc_thanhlapdang)"
+   ],
+   "episode": "ep23b_1930",
+   "person": "ho_chi_minh",
+   "note": {
+    "vi": "Ngày lập Hội được ghi là tháng 6/1925, có sách gắn với số đầu báo Thanh Niên (21/6/1925). Chi tiết về hôn nhân của ông ở Quảng Châu được một số sử gia nước ngoài kể nhưng nhà nước Việt Nam chưa xác nhận, nên thẻ này không nêu.",
+    "en": "The founding is dated June 1925, and some books tie it to the first issue of the Thanh Nien paper (21 June 1925). Claims about a marriage in Guangzhou are made by some foreign historians but not confirmed by the Vietnamese state, so this card does not state them."
+   }
+  },
+  {
+   "id": "hongkong_1930",
+   "part": 2,
+   "year": 1930,
+   "month": 2,
+   "year_label": {
+    "vi": "đầu năm 1930 (ngày thành lập Đảng: 3/2/1930)",
+    "en": "early 1930 (founding date: 3 February 1930)"
+   },
+   "place": {
+    "vi": "Hồng Kông (khu Cửu Long)",
+    "en": "Hong Kong (Kowloon)"
+   },
+   "place_short": {
+    "vi": "Hồng Kông",
+    "en": "Hong Kong"
+   },
+   "name_used": {
+    "vi": "Nguyễn Ái Quốc",
+    "en": "Nguyen Ai Quoc"
+   },
+   "title": {
+    "vi": "Hội nghị hợp nhất các tổ chức cộng sản",
+    "en": "The meeting that merged the communist groups"
+   },
+   "what": {
+    "vi": "Đầu năm 1930, Nguyễn Ái Quốc triệu tập và chủ trì ở Hồng Kông một hội nghị của đại biểu các tổ chức cộng sản trong nước. Hội nghị thống nhất lập một đảng duy nhất, lấy tên Đảng Cộng sản Việt Nam.",
+    "en": "In early 1930 Nguyen Ai Quoc called and chaired a meeting in Hong Kong of delegates from the communist groups in Vietnam. It agreed to form a single party, named the Communist Party of Vietnam."
+   },
+   "why": {
+    "vi": "Việc thống nhất chấm dứt tình trạng nhiều nhóm cộng sản riêng rẽ. Ngày 3/2 được lấy làm ngày kỷ niệm thành lập Đảng.",
+    "en": "The merger ended the situation of several separate communist groups. 3 February is observed as the anniversary of the founding of the Party."
+   },
+   "label": "true",
+   "quiz_year": true,
+   "quiz_place": true,
+   "order": true,
+   "sources": [
+    "Báo Nhân Dân: chuyên đề Nguyễn Ái Quốc và sự thành lập Đảng (special.nhandan.vn/nguyenaiquoc_thanhlapdang)",
+    "Wikipedia (vi): Hồ Chí Minh (vi.wikipedia.org/wiki/Hồ_Chí_Minh)",
+    "Wikipedia (en): Ho Chi Minh (en.wikipedia.org/wiki/Ho_Chi_Minh)"
+   ],
+   "episode": "ep23b_1930",
+   "person": "ho_chi_minh",
+   "note": {
+    "vi": "Các nguồn Đảng ghi hội nghị họp từ 6/1 đến 7/2/1930, còn 3/2/1930 là ngày được lấy làm ngày thành lập; một số tài liệu chỉ ghi ngày 3/2. Địa điểm có nguồn ghi Hồng Kông, có nguồn ghi Cửu Long (một phần của Hồng Kông).",
+    "en": "Party sources date the meeting from 6 January to 7 February 1930, with 3 February taken as the founding date; some documents give only 3 February. The place is given as Hong Kong by some sources and Kowloon (part of Hong Kong) by others."
+   }
+  },
+  {
+   "id": "arrest_1931",
+   "part": 2,
+   "year": 1931,
+   "month": 6,
+   "year_label": {
+    "vi": "6/1931 – 12/1932",
+    "en": "June 1931 - December 1932"
+   },
+   "place": {
+    "vi": "Hồng Kông",
+    "en": "Hong Kong"
+   },
+   "place_short": {
+    "vi": "Hồng Kông",
+    "en": "Hong Kong"
+   },
+   "name_used": {
+    "vi": "Nguyễn Ái Quốc (dùng tên Tống Văn Sơ khi bị giam)",
+    "en": "Nguyen Ai Quoc (held under the name Tong Van So)"
+   },
+   "title": {
+    "vi": "Bị bắt ở Hồng Kông",
+    "en": "Arrested in Hong Kong"
+   },
+   "what": {
+    "vi": "Tháng 6/1931 cảnh sát Hồng Kông bắt ông; thực dân Pháp muốn dẫn độ ông về Đông Dương. Ông được luật sư Frank Loseby bào chữa và được thả ngày 28/12/1932.",
+    "en": "In June 1931 the Hong Kong police arrested him, and the French sought his extradition to Indochina. He was defended by the lawyer Frank Loseby and was released on 28 December 1932."
+   },
+   "why": {
+    "vi": "Vụ án cho thấy chính quyền Pháp theo dõi ông và đề nghị dẫn độ; kết quả là ông được thả.",
+    "en": "The case shows French surveillance of him and the extradition request; the outcome was his release."
+   },
+   "label": "true",
+   "quiz_year": true,
+   "quiz_place": true,
+   "order": true,
+   "sources": [
+    "Wikipedia (en): Ho Chi Minh (en.wikipedia.org/wiki/Ho_Chi_Minh)",
+    "Wikipedia (vi): Hồ Chí Minh (vi.wikipedia.org/wiki/Hồ_Chí_Minh)"
+   ],
+   "episode": "ep23b_1930",
+   "person": "ho_chi_minh",
+   "note": {
+    "vi": "Các nguồn thống nhất về vụ bắt năm 1931. Chuyện tin ông đã chết được đăng báo năm 1932 được kể khác nhau, nên thẻ này không nêu.",
+    "en": "Sources agree on the 1931 arrest. The story that his death was reported in 1932 is told differently, so this card does not state it."
+   },
+   "qtitle": {
+    "vi": "Bị cảnh sát bắt; Pháp đề nghị dẫn độ về Đông Dương",
+    "en": "Arrested by the police; France asks for extradition to Indochina"
+   }
+  },
+  {
+   "id": "pacbo_1941",
+   "part": 2,
+   "year": 1941,
+   "month": 1,
+   "year_label": {
+    "vi": "28/1/1941",
+    "en": "28 January 1941"
+   },
+   "place": {
+    "vi": "Biên giới Việt – Trung, rồi Pác Bó, Cao Bằng",
+    "en": "The Vietnam-China border, then Pac Bo, Cao Bang"
+   },
+   "place_short": {
+    "vi": "Cao Bằng",
+    "en": "Cao Bang"
+   },
+   "name_used": {
+    "vi": "Nguyễn Ái Quốc",
+    "en": "Nguyen Ai Quoc"
+   },
+   "title": {
+    "vi": "Trở về nước sau gần ba mươi năm",
+    "en": "Returning home after nearly thirty years"
+   },
+   "what": {
+    "vi": "Ngày 28/1/1941 Nguyễn Ái Quốc vượt biên giới từ Trung Quốc về Việt Nam, sau gần 30 năm xa quê. Ông ở vùng Pác Bó (Cao Bằng), nơi ông chuẩn bị Hội nghị Trung ương tháng 5/1941.",
+    "en": "On 28 January 1941 Nguyen Ai Quoc crossed the border from China into Vietnam after nearly 30 years away. He stayed around Pac Bo (Cao Bang), where he prepared a Party Central Committee meeting."
+   },
+   "why": {
+    "vi": "Đây là lần đầu ông trực tiếp chỉ đạo phong trào ngay trên đất nước mình, khi Đông Dương đang bị Pháp và Nhật cùng chiếm đóng.",
+    "en": "It was the first time he directed the movement from inside Vietnam, while Indochina was occupied by both the French and the Japanese."
+   },
+   "label": "true",
+   "quiz_year": true,
+   "quiz_place": true,
+   "order": true,
+   "sources": [
+    "Cổng thông tin tỉnh Thái Nguyên: Uncle Ho returns to the country, January 28, 1941 (en.thainguyen.gov.vn)",
+    "Wikipedia (vi): Hồ Chí Minh (vi.wikipedia.org/wiki/Hồ_Chí_Minh)",
+    "Báo Nghệ An: Tet 1941, Cao Bang welcomed Him back (baonghean.vn/en)"
+   ],
+   "episode": "ep24_cachmang1945",
+   "person": "ho_chi_minh",
+   "note": {
+    "vi": "Có sách phương Tây ghi ông về nước vào tháng 2/1941; nguồn Việt Nam ghi 28/1 và đến Pác Bó ngày 8/2/1941.",
+    "en": "Some Western books say he returned in February 1941; Vietnamese sources give 28 January and arrival at Pac Bo on 8 February 1941."
+   }
+  },
+  {
+   "id": "vietminh_1941",
+   "part": 3,
+   "year": 1941,
+   "month": 5,
+   "year_label": {
+    "vi": "10–19/5/1941",
+    "en": "10-19 May 1941"
+   },
+   "place": {
+    "vi": "Pác Bó, Cao Bằng",
+    "en": "Pac Bo, Cao Bang"
+   },
+   "place_short": {
+    "vi": "Cao Bằng",
+    "en": "Cao Bang"
+   },
+   "name_used": {
+    "vi": "Nguyễn Ái Quốc",
+    "en": "Nguyen Ai Quoc"
+   },
+   "title": {
+    "vi": "Hội nghị Trung ương 8 và Mặt trận Việt Minh",
+    "en": "The 8th Central Committee meeting and the Viet Minh Front"
+   },
+   "what": {
+    "vi": "Hội nghị Trung ương lần thứ 8 của Đảng Cộng sản Đông Dương họp ở Pác Bó từ 10 đến 19/5/1941 dưới sự chủ trì của Nguyễn Ái Quốc. Hội nghị quyết định lập Mặt trận Việt Nam Độc lập Đồng minh (Việt Minh), đặt nhiệm vụ giải phóng dân tộc lên hàng đầu.",
+    "en": "The 8th Central Committee meeting of the Indochinese Communist Party took place at Pac Bo from 10 to 19 May 1941 with Nguyen Ai Quoc presiding. It decided to form the Viet Nam Independence League (Viet Minh), putting national liberation first."
+   },
+   "why": {
+    "vi": "Việt Minh là mặt trận tập hợp nhiều tầng lớp, về sau đóng vai trò lớn trong cuộc Tổng khởi nghĩa 1945.",
+    "en": "The Viet Minh was a front uniting many social groups and later played a big part in the 1945 General Uprising."
+   },
+   "label": "true",
+   "quiz_year": true,
+   "quiz_place": true,
+   "order": true,
+   "sources": [
+    "Wikipedia (vi): Hồ Chí Minh (vi.wikipedia.org/wiki/Hồ_Chí_Minh)",
+    "Báo Nhân Dân và Vietnam News: bài về Pác Bó và Hội nghị Trung ương 8 (nhandan.vn, vietnamnews.vn)",
+    "GlobalSecurity.org: Establishment of the Viet Minh (globalsecurity.org/military/world/vietnam/hist-establish-viet-minh.htm)"
+   ],
+   "episode": "ep24_cachmang1945",
+   "person": "ho_chi_minh",
+   "note": {
+    "vi": "Nguồn phương Tây có ghi Việt Minh được lập sớm hơn, vào tháng 10/1940 ở Quế Lâm (Guilin). Nguồn Việt Nam lấy tháng 5/1941 ở Pác Bó làm mốc lập Mặt trận.",
+    "en": "Some Western sources date an earlier Viet Minh founding, in October 1940 in Guilin. Vietnamese sources take May 1941 at Pac Bo as the founding of the Front."
+   }
+  },
+  {
+   "id": "prison_1942",
+   "part": 3,
+   "year": 1942,
+   "month": 8,
+   "year_label": {
+    "vi": "29/8/1942 – 10/9/1943",
+    "en": "29 August 1942 - 10 September 1943"
+   },
+   "place": {
+    "vi": "Quảng Tây, Trung Quốc",
+    "en": "Guangxi, China"
+   },
+   "place_short": {
+    "vi": "Quảng Tây",
+    "en": "Guangxi"
+   },
+   "name_used": {
+    "vi": "Lần đầu dùng tên Hồ Chí Minh (từ 8/1942)",
+    "en": "First use of the name Ho Chi Minh (from August 1942)"
+   },
+   "title": {
+    "vi": "Bị giam ở Trung Quốc, viết Nhật ký trong tù",
+    "en": "Jailed in China, writing the Prison Diary"
+   },
+   "what": {
+    "vi": "Tháng 8/1942 ông sang Trung Quốc với tư cách đại diện Việt Minh, dùng tên Hồ Chí Minh. Ngày 29/8/1942 chính quyền địa phương ở Quảng Tây bắt giam. Ông ở tù hơn một năm và được thả ngày 10/9/1943. Trong thời gian này ông viết tập thơ Ngục trung nhật ký.",
+    "en": "In August 1942 he went to China as a Viet Minh representative, using the name Ho Chi Minh. On 29 August 1942 local authorities in Guangxi arrested him. He spent over a year in prison and was released on 10 September 1943. During this time he wrote the poems of the Prison Diary."
+   },
+   "why": {
+    "vi": "Tên Hồ Chí Minh xuất hiện từ thời kỳ này và về sau trở thành tên ông dùng chính thức. Nhật ký trong tù là tác phẩm văn học nổi tiếng của ông.",
+    "en": "The name Ho Chi Minh appears from this period and later became the name he used officially. The Prison Diary is one of his best-known literary works."
+   },
+   "label": "true",
+   "quiz_year": true,
+   "quiz_place": true,
+   "order": true,
+   "sources": [
+    "Wikipedia (vi): Hồ Chí Minh (vi.wikipedia.org/wiki/Hồ_Chí_Minh)",
+    "Wikipedia (en): Ho Chi Minh (en.wikipedia.org/wiki/Ho_Chi_Minh)"
+   ],
+   "episode": "ep24_cachmang1945",
+   "person": "ho_chi_minh",
+   "note": {
+    "vi": "Nguồn tiếng Anh chỉ nói ông dùng tên Hồ Chí Minh vào khoảng thời gian này; nguồn tiếng Việt ghi lần đầu ngày 13/8/1942. Prison details are told differently in some sources.",
+    "en": "The English source only says he began using the name Ho Chi Minh around then; the Vietnamese source gives 13 August 1942 as the first use. Sources differ on some details of the prisons."
+   }
+  },
+  {
+   "id": "aug_1945",
+   "part": 3,
+   "year": 1945,
+   "month": 8,
+   "year_label": {
+    "vi": "tháng 8/1945",
+    "en": "August 1945"
+   },
+   "place": {
+    "vi": "Tân Trào (Tuyên Quang) và Hà Nội",
+    "en": "Tan Trao (Tuyen Quang) and Hanoi"
+   },
+   "place_short": {
+    "vi": "",
+    "en": ""
+   },
+   "name_used": {
+    "vi": "Hồ Chí Minh",
+    "en": "Ho Chi Minh"
+   },
+   "title": {
+    "vi": "Cách mạng Tháng Tám",
+    "en": "The August Revolution"
+   },
+   "what": {
+    "vi": "Ngày 16/8/1945 Quốc dân Đại hội họp ở Tân Trào, thành lập Ủy ban Dân tộc Giải phóng do Hồ Chí Minh làm chủ tịch. Ngày 19/8 lực lượng Việt Minh giành chính quyền ở Hà Nội. Vua Bảo Đại thoái vị cuối tháng 8.",
+    "en": "On 16 August 1945 the National Congress met at Tan Trao and set up the National Liberation Committee with Ho Chi Minh as chairman. On 19 August Viet Minh forces took power in Hanoi. Emperor Bao Dai abdicated in late August."
+   },
+   "why": {
+    "vi": "Chỉ trong vài tuần, chính quyền cũ ở nhiều nơi được thay bằng chính quyền mới, mở đường cho tuyên bố độc lập.",
+    "en": "Within weeks the old administration in many places was replaced by a new one, opening the way to the declaration of independence."
+   },
+   "label": "true",
+   "quiz_year": true,
+   "quiz_place": false,
+   "order": true,
+   "sources": [
+    "Wikipedia (vi): Hồ Chí Minh (vi.wikipedia.org/wiki/Hồ_Chí_Minh)",
+    "Alpha History và Vietcetera: bài về Cách mạng Tháng Tám (alphahistory.com/vietnamwar/august-revolution, vietcetera.com)",
+    "Wikipedia (en): Ho Chi Minh (en.wikipedia.org/wiki/Ho_Chi_Minh)"
+   ],
+   "episode": "ep24_cachmang1945",
+   "person": "ho_chi_minh",
+   "note": {
+    "vi": "Ngày Bảo Đại thoái vị được ghi khác nhau: 25/8 (quyết định), 28/8 (chiếu thoái vị) và 30/8 (lễ trao ấn kiếm ở Ngọ Môn). Các sử gia cũng bàn nhiều về vai trò của các lực lượng khác nhau trong cuộc cách mạng.",
+    "en": "The date of Bao Dai's abdication is given differently: 25 August (decision), 28 August (abdication decree) and 30 August (handing over the seal and sword at Ngo Mon). Historians also discuss the roles of different forces in the revolution."
+   }
+  },
+  {
+   "id": "independence_1945",
+   "part": 3,
+   "year": 1945,
+   "month": 9,
+   "year_label": {
+    "vi": "2/9/1945",
+    "en": "2 September 1945"
+   },
+   "place": {
+    "vi": "Quảng trường Ba Đình, Hà Nội",
+    "en": "Ba Dinh Square, Hanoi"
+   },
+   "place_short": {
+    "vi": "Hà Nội",
+    "en": "Hanoi"
+   },
+   "name_used": {
+    "vi": "Hồ Chí Minh",
+    "en": "Ho Chi Minh"
+   },
+   "title": {
+    "vi": "Tuyên ngôn Độc lập",
+    "en": "The Declaration of Independence"
+   },
+   "what": {
+    "vi": "Ngày 2/9/1945 tại Quảng trường Ba Đình, Hồ Chí Minh đọc Tuyên ngôn Độc lập, tuyên bố nước Việt Nam Dân chủ Cộng hòa ra đời. Bản Tuyên ngôn mở đầu bằng cách nhắc lại các tuyên ngôn năm 1776 của Hoa Kỳ và năm 1791 của Pháp.",
+    "en": "On 2 September 1945 at Ba Dinh Square, Ho Chi Minh read the Declaration of Independence, announcing the birth of the Democratic Republic of Vietnam. The text opens by recalling the American declaration of 1776 and the French declaration of 1791."
+   },
+   "why": {
+    "vi": "Ngày 2/9 là Quốc khánh của Việt Nam. Văn bản này khẳng định quyền độc lập dân tộc bằng chính các nguyên tắc nhân quyền mà các nước phương Tây đã nêu.",
+    "en": "2 September is Vietnam's National Day. The text asserts national independence using the very human-rights principles that Western countries had stated."
+   },
+   "label": "true",
+   "quiz_year": true,
+   "quiz_place": true,
+   "order": true,
+   "sources": [
+    "Wikipedia (en): Declaration of independence of the Democratic Republic of Vietnam (en.wikipedia.org)",
+    "Fordham University, Internet Modern History Sourcebook: Vietnamese Declaration of Independence (sourcebooks.web.fordham.edu/mod/1945vietnam.asp)",
+    "Wikipedia (vi): Hồ Chí Minh (vi.wikipedia.org/wiki/Hồ_Chí_Minh)"
+   ],
+   "episode": "ep24_cachmang1945",
+   "person": "ho_chi_minh",
+   "note": {
+    "vi": "Bản dịch tiếng Anh của câu mở đầu khác nhau giữa các ấn bản. Một sĩ quan Mỹ, Archimedes Patti, kể ông được xem bản nháp; đây chỉ là lời kể của ông ấy.",
+    "en": "English translations of the opening differ between editions. A US officer, Archimedes Patti, said he was shown a draft; this is only his own account."
+   },
+   "quote": {
+    "vi": "Tất cả mọi người đều sinh ra có quyền bình đẳng. (Tuyên ngôn Độc lập, 2/9/1945)",
+    "en": "\"All men are created equal.\" (Declaration of Independence, 2 September 1945, one common English translation)"
+   }
+  },
+  {
+   "id": "talks_1946",
+   "part": 3,
+   "year": 1946,
+   "month": 3,
+   "year_label": {
+    "vi": "6/3/1946 và 6/7–14/9/1946",
+    "en": "6 March 1946 and 6 July-14 September 1946"
+   },
+   "place": {
+    "vi": "Hà Nội và Fontainebleau (Pháp)",
+    "en": "Hanoi and Fontainebleau (France)"
+   },
+   "place_short": {
+    "vi": "",
+    "en": ""
+   },
+   "name_used": {
+    "vi": "Hồ Chí Minh",
+    "en": "Ho Chi Minh"
+   },
+   "title": {
+    "vi": "Hiệp định Sơ bộ và Hội nghị Fontainebleau",
+    "en": "The Preliminary Agreement and the Fontainebleau conference"
+   },
+   "what": {
+    "vi": "Ngày 6/3/1946 chính phủ Việt Nam ký với đại diện Pháp (Jean Sainteny) Hiệp định Sơ bộ: Pháp công nhận Việt Nam là một quốc gia tự do trong Liên bang Đông Dương và Liên hiệp Pháp. Từ tháng 7 đến tháng 9/1946 đàm phán ở Fontainebleau không đạt kết quả, và ngày 14/9/1946 Hồ Chí Minh ký bản Tạm ước với Pháp.",
+    "en": "On 6 March 1946 the Vietnamese government signed a Preliminary Agreement with a French representative (Jean Sainteny): France recognised Vietnam as a free state inside the Indochinese Federation and the French Union. Talks at Fontainebleau from July to September 1946 failed, and on 14 September 1946 Ho Chi Minh signed a modus vivendi with France."
+   },
+   "why": {
+    "vi": "Các thỏa thuận này muốn tránh chiến tranh nhưng chỉ kéo dài trong thời gian ngắn.",
+    "en": "These agreements tried to avoid war but lasted only a short time."
+   },
+   "label": "true",
+   "quiz_year": true,
+   "quiz_place": false,
+   "order": true,
+   "sources": [
+    "Wikipedia (vi): Hồ Chí Minh (vi.wikipedia.org/wiki/Hồ_Chí_Minh)",
+    "Wikipedia (en): Ho Chi Minh (en.wikipedia.org/wiki/Ho_Chi_Minh)"
+   ],
+   "episode": "ep24b_khangchien1946",
+   "person": "ho_chi_minh",
+   "note": {
+    "vi": "Các nhà sử học vẫn đánh giá khác nhau về mục đích và mức độ thành công của các thỏa thuận này.",
+    "en": "Historians still judge the aims and success of these agreements differently."
+   }
+  },
+  {
+   "id": "call_1946",
+   "part": 3,
+   "year": 1946,
+   "month": 12,
+   "year_label": {
+    "vi": "19/12/1946",
+    "en": "19 December 1946"
+   },
+   "place": {
+    "vi": "Hà Nội",
+    "en": "Hanoi"
+   },
+   "place_short": {
+    "vi": "Hà Nội",
+    "en": "Hanoi"
+   },
+   "name_used": {
+    "vi": "Hồ Chí Minh",
+    "en": "Ho Chi Minh"
+   },
+   "title": {
+    "vi": "Lời kêu gọi toàn quốc kháng chiến",
+    "en": "The call for nationwide resistance"
+   },
+   "what": {
+    "vi": "Sau vụ xung đột ở Hải Phòng cuối năm 1946, ngày 19/12/1946 Hồ Chí Minh viết Lời kêu gọi toàn quốc kháng chiến. Tối 19/12 chiến sự bùng nổ ở Hà Nội, mở đầu cuộc kháng chiến chống Pháp.",
+    "en": "After the Hai Phong clashes of late 1946, Ho Chi Minh wrote the Call for Nationwide Resistance on 19 December 1946. On the evening of 19 December fighting broke out in Hanoi, starting the war of resistance against France."
+   },
+   "why": {
+    "vi": "Đây là mốc bắt đầu cuộc kháng chiến chống Pháp kéo dài đến năm 1954 (Chiến tranh Đông Dương lần thứ nhất).",
+    "en": "It marks the start of the war against France that lasted until 1954 (the First Indochina War)."
+   },
+   "label": "true",
+   "quiz_year": true,
+   "quiz_place": true,
+   "order": true,
+   "sources": [
+    "Wikipedia (vi): Hồ Chí Minh (vi.wikipedia.org/wiki/Hồ_Chí_Minh)",
+    "Wikipedia (en): Ho Chi Minh (en.wikipedia.org/wiki/Ho_Chi_Minh)"
+   ],
+   "episode": "ep24b_khangchien1946",
+   "person": "ho_chi_minh",
+   "note": {
+    "vi": "Các sách ghi khác nhau về lúc phát thanh Lời kêu gọi (tối 19/12 hay sáng 20/12) và về trách nhiệm đối với việc chiến tranh nổ ra.",
+    "en": "Books differ on when the Call was broadcast (evening of 19 December or morning of 20 December) and on responsibility for the outbreak of war."
+   }
+  },
+  {
+   "id": "geneva_1954",
+   "part": 3,
+   "year": 1954,
+   "month": 7,
+   "year_label": {
+    "vi": "21/7/1954",
+    "en": "21 July 1954"
+   },
+   "place": {
+    "vi": "Genève, Thụy Sĩ",
+    "en": "Geneva, Switzerland"
+   },
+   "place_short": {
+    "vi": "Genève",
+    "en": "Geneva"
+   },
+   "name_used": {
+    "vi": "Hồ Chí Minh, Chủ tịch nước Việt Nam Dân chủ Cộng hòa",
+    "en": "Ho Chi Minh, President of the Democratic Republic of Vietnam"
+   },
+   "title": {
+    "vi": "Hiệp định Genève sau chiến thắng Điện Biên Phủ",
+    "en": "The Geneva Agreements after the victory at Dien Bien Phu"
+   },
+   "what": {
+    "vi": "Năm 1954 quân Pháp thua ở Điện Biên Phủ. Hội nghị Genève kết thúc với các hiệp định ngày 21/7/1954: ngừng bắn và chia tạm thời Việt Nam ở khoảng vĩ tuyến 17, dự kiến tổng tuyển cử năm 1956. Hồ Chí Minh là Chủ tịch nước Việt Nam Dân chủ Cộng hòa.",
+    "en": "In 1954 French forces were defeated at Dien Bien Phu. The Geneva conference ended with agreements on 21 July 1954: a ceasefire and a temporary division of Vietnam near the 17th parallel, with elections planned for 1956. Ho Chi Minh was President of the Democratic Republic of Vietnam."
+   },
+   "why": {
+    "vi": "Hiệp định chấm dứt cuộc chiến với Pháp nhưng đất nước bị chia làm hai miền, và cuộc tổng tuyển cử không được tổ chức.",
+    "en": "The agreements ended the war with France but split the country in two, and the planned elections were not held."
+   },
+   "label": "true",
+   "quiz_year": true,
+   "quiz_place": true,
+   "order": true,
+   "sources": [
+    "Alpha History: Geneva Accords of 1954 (alphahistory.com/vietnamwar/geneva-accords-of-1954)",
+    "Lumen Learning, SUNY World History: The Geneva Agreements (courses.lumenlearning.com)",
+    "Wikipedia (vi): Hồ Chí Minh (vi.wikipedia.org/wiki/Hồ_Chí_Minh)"
+   ],
+   "episode": "ep25_dienbienphu1954",
+   "person": "ho_chi_minh",
+   "note": {
+    "vi": "Thẻ này nói về hiệp định chứ không đi sâu vào vai trò cá nhân của ông trong hội nghị. Việc vì sao tổng tuyển cử 1956 không diễn ra được các bên giải thích khác nhau.",
+    "en": "This card is about the agreements, not his personal role at the conference. Why the 1956 elections were not held is explained differently by the parties."
+   },
+   "qtitle": {
+    "vi": "Hiệp định ngừng bắn, chia tạm thời Việt Nam ở khoảng vĩ tuyến 17",
+    "en": "A ceasefire agreement that temporarily divides Vietnam near the 17th parallel"
+   }
+  },
+  {
+   "id": "death_1969",
+   "part": 3,
+   "year": 1969,
+   "month": 9,
+   "year_label": {
+    "vi": "2/9/1969 (công bố ngày 3/9)",
+    "en": "2 September 1969 (announced as 3 September)"
+   },
+   "place": {
+    "vi": "Hà Nội",
+    "en": "Hanoi"
+   },
+   "place_short": {
+    "vi": "Hà Nội",
+    "en": "Hanoi"
+   },
+   "name_used": {
+    "vi": "Hồ Chí Minh",
+    "en": "Ho Chi Minh"
+   },
+   "title": {
+    "vi": "Qua đời ở Hà Nội và bản Di chúc",
+    "en": "Death in Hanoi and the Testament"
+   },
+   "what": {
+    "vi": "Hồ Chí Minh mất lúc 9 giờ 47 phút ngày 2/9/1969 ở Hà Nội vì suy tim, thọ 79 tuổi. Từ sinh nhật lần thứ 75 (10/5/1965) ông bắt đầu viết Di chúc và bổ sung vào các năm sau. Lễ tang tổ chức ngày 9/9/1969 ở Quảng trường Ba Đình.",
+    "en": "Ho Chi Minh died at 9:47 on 2 September 1969 in Hanoi of heart failure, aged 79. From his 75th birthday (10 May 1965) he began writing his Testament and added to it in later years. The funeral was held on 9 September 1969 at Ba Dinh Square."
+   },
+   "why": {
+    "vi": "Ngày mất trùng với ngày Quốc khánh, và bản Di chúc là văn bản cuối cùng ông để lại cho Đảng và nhân dân.",
+    "en": "The date of death fell on National Day, and the Testament is the last text he left for the Party and the people."
+   },
+   "label": "true",
+   "quiz_year": true,
+   "quiz_place": true,
+   "order": true,
+   "sources": [
+    "Wikipedia (vi): Hồ Chí Minh (vi.wikipedia.org/wiki/Hồ_Chí_Minh)",
+    "History.com: Ho Chi Minh dies (history.com/this-day-in-history/september-2/ho-chi-minh-dies)",
+    "UPI, 31/8/1989: Vietnam admits Ho Chi Minh request for cremation denied (upi.com/Archives)"
+   ],
+   "episode": "ep25b_1954_1973",
+   "person": "ho_chi_minh",
+   "note": {
+    "vi": "Lúc đầu Đảng công bố ngày mất là 3/9/1969, ngày chính thức được đính chính thành 2/9 năm 1989. Việc ông mong muốn hỏa táng và cách xử lý Di chúc về sau được các nguồn kể khác nhau, nên thẻ này không đi vào.",
+    "en": "At first the Party announced 3 September 1969 as the date of death; the official date was corrected to 2 September in 1989. His wish about cremation and how the Testament was handled afterwards are told differently by sources, so this card does not go into them."
+   },
+   "qtitle": {
+    "vi": "Qua đời vì suy tim, thọ 79 tuổi",
+    "en": "Dies of heart failure, aged 79"
+   }
+  }
+ ]
+}

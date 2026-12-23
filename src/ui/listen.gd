@@ -76,9 +76,28 @@ func _ready() -> void:
 
 ## Web: voice.pck arrived while this screen was open (see core/voicepack.gd).
 func voice_ready() -> void:
+	var had := ""
+	if in_player and cur >= 0 and cur < seq.size() + 0 and bi < seq.size():
+		had = str(seq[bi].get("vo", ""))
 	_build_entries()
 	if not in_player:
 		_show_picker()
+	elif cur >= 0 and cur < entries.size():
+		# narration of the open episode arrived while it plays: pick up the recordings for the beats
+		seq = entries[cur]["beats"]
+		if had == "" and bi < seq.size() and str(seq[bi].get("vo", "")) != "":
+			_begin_beat(bi, playing)
+
+
+## Web: ask for the episode's narration pack now (per-episode packs, see core/voicepack.gd).
+func _need_pack(entry_id: String) -> void:
+	if Fx.main == null:
+		return
+	for c in Fx.main.get_children():
+		var sc: Script = c.get_script()
+		if sc != null and sc.resource_path.ends_with("voicepack.gd") and c.has_method("need"):
+			c.need("guide" if entry_id == PROLOGUE else entry_id)
+			return
 
 
 func _exit_tree() -> void:
@@ -215,6 +234,7 @@ func play_entry(k: int) -> void:
 	if k < 0 or k >= entries.size() or entries[k]["locked"]:
 		return
 	_release_voice()
+	_need_pack(str(entries[k]["id"]))
 	cur = k
 	seq = entries[k]["beats"]
 	bi = 0

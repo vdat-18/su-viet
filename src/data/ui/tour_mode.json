@@ -1,0 +1,198 @@
+{
+ "tm_btn": {
+  "vi": "Tham quan có hướng dẫn",
+  "en": "Guided Tour"
+ },
+ "tm_t_title": {
+  "vi": "Tham quan",
+  "en": "Guided Tour"
+ },
+ "tm_t_menu_title": {
+  "vi": "Tham quan có hướng dẫn",
+  "en": "Guided Tour"
+ },
+ "tm_t_blurb": {
+  "vi": "Đi dạo qua từng thời kỳ, không giờ giấy, không thua. Cuối chuyến có 3 câu đố vui.",
+  "en": "A relaxed walk through each episode with no timer and no losing. A 3-question quiz at the end."
+ },
+ "tm_t_intro": {
+  "vi": "Chọn một thời kỳ để đi tham quan. Em sẽ ghé từng điểm dừng: nơi chốn, con người và những điều đáng nhớ. Không có đồng hồ, không có thua. Đi xong là có 3 câu đố vui để nhớ lại.",
+  "en": "Pick an episode to tour. You will visit its stops: places, people and things worth remembering. There is no timer and no way to lose. Afterwards a short 3-question quiz helps you remember."
+ },
+ "tm_t_progress": {
+  "vi": "Đã đi %d / %d chuyến tham quan",
+  "en": "Tours finished: %d of %d"
+ },
+ "tm_t_badge_line": {
+  "vi": "Huy hiệu: %s",
+  "en": "Badge: %s"
+ },
+ "tm_t_badge_0": {
+  "vi": "Chưa có",
+  "en": "None yet"
+ },
+ "tm_t_badge_1": {
+  "vi": "Người khách tò mò",
+  "en": "Curious visitor"
+ },
+ "tm_t_badge_2": {
+  "vi": "Người đi nhiều",
+  "en": "Seasoned traveller"
+ },
+ "tm_t_badge_3": {
+  "vi": "Hướng dẫn viên nhí",
+  "en": "Junior guide"
+ },
+ "tm_t_done_mark": {
+  "vi": "(đã đi)",
+  "en": "(done)"
+ },
+ "tm_t_empty": {
+  "vi": "Chưa có chuyến tham quan nào.",
+  "en": "No tours yet."
+ },
+ "tm_t_note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Mọi nội dung lấy từ các tập, nhân vật và địa danh có sẵn trong game.",
+  "en": "Draft, needs teacher review. All content comes from the episodes, people and places already in the game."
+ },
+ "tm_t_stops": {
+  "vi": "%d điểm dừng",
+  "en": "%d stops"
+ },
+ "tm_t_stop_of": {
+  "vi": "Điểm dừng %d / %d",
+  "en": "Stop %d of %d"
+ },
+ "tm_t_type_open": {
+  "vi": "Bắt đầu chuyến đi",
+  "en": "Start of the tour"
+ },
+ "tm_t_type_place": {
+  "vi": "Nơi chốn",
+  "en": "Place"
+ },
+ "tm_t_type_person": {
+  "vi": "Con người",
+  "en": "Person"
+ },
+ "tm_t_type_card": {
+  "vi": "Điều đáng nhớ",
+  "en": "Worth remembering"
+ },
+ "tm_t_type_why": {
+  "vi": "Vì sao điều này quan trọng",
+  "en": "Why it mattered"
+ },
+ "tm_t_uncertain": {
+  "vi": "Vị trí hoặc thông tin này còn chưa chắc chắn.",
+  "en": "This place or detail is not fully certain."
+ },
+ "tm_t_years": {
+  "vi": "Thời gian: %s",
+  "en": "Dates: %s"
+ },
+ "tm_t_objective": {
+  "vi": "Mục tiêu của tập này: %s",
+  "en": "Goal of this episode: %s"
+ },
+ "tm_t_vocab": {
+  "vi": "Từ vựng: %s",
+  "en": "Words: %s"
+ },
+ "tm_t_prev": {
+  "vi": "Điểm trước",
+  "en": "Previous stop"
+ },
+ "tm_t_next": {
+  "vi": "Điểm tiếp",
+  "en": "Next stop"
+ },
+ "tm_t_start": {
+  "vi": "Bắt đầu tham quan",
+  "en": "Start the tour"
+ },
+ "tm_t_to_quiz": {
+  "vi": "Sang câu đố vui",
+  "en": "On to the quiz"
+ },
+ "tm_t_to_list": {
+  "vi": "Chọn chuyến khác",
+  "en": "Choose another tour"
+ },
+ "tm_t_strip": {
+  "vi": "Hành trình: điểm dừng %d trên %d",
+  "en": "Route: stop %d of %d"
+ },
+ "tm_t_q_title": {
+  "vi": "Đố vui sau chuyến đi",
+  "en": "Quiz after the tour"
+ },
+ "tm_t_q_num": {
+  "vi": "Câu %d / %d",
+  "en": "Question %d of %d"
+ },
+ "tm_t_q_person": {
+  "vi": "Đây là ai? %s",
+  "en": "Who is this? %s"
+ },
+ "tm_t_q_place": {
+  "vi": "Đây là nơi nào? %s",
+  "en": "Which place is this? %s"
+ },
+ "tm_t_q_card": {
+  "vi": "Đoạn này nói về điều gì? %s",
+  "en": "What is this passage about? %s"
+ },
+ "tm_t_q_ok": {
+  "vi": "Đúng rồi, giỏi quá!",
+  "en": "Yes, well done!"
+ },
+ "tm_t_q_no": {
+  "vi": "Chưa đúng, không sao cả. Đáp án là: %s",
+  "en": "Not quite, and that is fine. The answer is: %s"
+ },
+ "tm_t_q_next": {
+  "vi": "Câu tiếp",
+  "en": "Next question"
+ },
+ "tm_t_q_finish": {
+  "vi": "Xem kết quả",
+  "en": "See the result"
+ },
+ "tm_t_q_none": {
+  "vi": "Tập này chưa có đủ câu đố. Chúc mừng em đã đi hết chuyến tham quan!",
+  "en": "This episode has no quiz yet. Well done for finishing the tour!"
+ },
+ "tm_t_r_title": {
+  "vi": "Kết thúc chuyến tham quan",
+  "en": "Tour complete"
+ },
+ "tm_t_r_score": {
+  "vi": "Em trả lời đúng %d / %d câu",
+  "en": "You answered %d of %d correctly"
+ },
+ "tm_t_r_t0": {
+  "vi": "Chuyến đi thật thú vị! Em thử đi lại một lần nữa để nhớ rõ hơn nhé.",
+  "en": "What a trip! Walk it again to remember even more."
+ },
+ "tm_t_r_t1": {
+  "vi": "Giỏi lắm! Em đã nhớ được nhiều điều về chuyến đi này.",
+  "en": "Great job! You remembered a lot from this tour."
+ },
+ "tm_t_r_t2": {
+  "vi": "Tuyệt vời! Em nhớ hết mọi điều rồi.",
+  "en": "Wonderful! You remembered everything."
+ },
+ "tm_t_r_best": {
+  "vi": "Kết quả tốt nhất của em ở tập này: %d",
+  "en": "Your best for this episode: %d"
+ },
+ "tm_t_r_again": {
+  "vi": "Đi lại chuyến này",
+  "en": "Walk this tour again"
+ },
+ "tm_t_r_story": {
+  "vi": "Chơi tập này",
+  "en": "Play this episode"
+ }
+}

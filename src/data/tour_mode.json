@@ -1,0 +1,33 @@
+{
+ "note": "Settings for the guided tour (src/core/tour_mode.gd). Stops are built from episode, people and places data only; this file holds extra per-episode fields. skip: {episode id: reason} removes an episode from the tour. place_clues: {\"episode|place\": {vi,en,uncertain}} replaces a generic places.json clue that is about another period (text taken from the episode's own cards); skip_places: [\"episode|place\"] drops such a stop.",
+ "max_stops": 8,
+ "min_stops": 4,
+ "quiz_len": 3,
+ "skip": {},
+ "place_clues": {
+  "ep10_duongdinhnghe931|thang_long": {
+   "vi": "Thành Đại La, nơi Dương Đình Nghệ hạ thành năm 931 và đuổi quân Nam Hán",
+   "en": "The citadel of Dai La, which Duong Dinh Nghe took in 931, driving out the Southern Han"
+  },
+  "ep16_diephong_mongnguyen|thang_long": {
+   "vi": "Kinh thành Đại Việt bị quân Mông Cổ chiếm đầu năm 1258",
+   "en": "The Dai Viet capital, taken by the Mongols in early 1258"
+  },
+  "ep13_lehoan981|bach_dang": {
+   "vi": "Nơi hạm đội Tống tiến vào đầu năm 981",
+   "en": "Where the Song fleet entered in early 981"
+  },
+  "ep13_lehoan981|chi_lang": {
+   "vi": "Ải ở vùng Lạng Sơn, sử cũ chép là nơi phục kích quân Tống năm 981 (còn tranh luận)",
+   "en": "A pass in the Lang Son area that the old chronicles name as the ambush of the Song in 981 (still debated)",
+   "uncertain": true
+  },
+  "ep26_thongnhat1975|sai_gon": {
+   "vi": "Nơi Tổng thống Dương Văn Minh tuyên bố đầu hàng ngày 30/4/1975",
+   "en": "Where President Duong Van Minh announced surrender on 30 April 1975"
+  }
+ },
+ "skip_places": [
+  "ep24_cachmang1945|thang_long"
+ ]
+}

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build the public website:
-#   build/web/         Godot web export (single-threaded, works on GitHub Pages without COOP/COEP headers)
+#   build/web/         Godot web export + narration packs (voice_<episode>.pck, voice_manifest.json) (single-threaded, works on GitHub Pages without COOP/COEP headers)
 #   build/site/        landing page, teacher guide, printable worksheets, privacy, credits
 #   build/site/play/   copy of build/web/ (the game itself)
 # Usage: bash tools/build_web.sh [--site-only]
@@ -46,8 +46,19 @@ if [ "$1" != "--site-only" ]; then
 			exit 1
 		fi
 	done
-	bash tools/godot.sh --headless --path . -s res://tools/make_voice_pck.gd -- "$(pwd -W 2>/dev/null || pwd)/build/web/voice.pck"
-	[ -s build/web/voice.pck ] || { echo "ERROR: build/web/voice.pck (narration) missing."; exit 1; }
+	# Narration: VOICE_PACKS=groups (default) one voice_<episode>.pck per episode + voice_manifest.json, fetched on demand;
+	# legacy = the old single voice.pck; both = both (the game prefers the manifest; see src/core/voicepack.gd).
+	VOICE_PACKS="${VOICE_PACKS:-groups}"
+	if [ "$VOICE_PACKS" = "groups" ] || [ "$VOICE_PACKS" = "both" ]; then
+		"$PY" tools/split_voice.py check || exit 1
+		"$PY" tools/split_voice.py plan build/voice_plan.json
+		bash tools/godot.sh --headless --path . -s res://tools/make_voice_packs.gd -- "$(pwd -W 2>/dev/null || pwd)/build/voice_plan.json" "$(pwd -W 2>/dev/null || pwd)/build/web"
+		"$PY" tools/split_voice.py manifest build/web || { echo "ERROR: voice packs missing."; exit 1; }
+	fi
+	if [ "$VOICE_PACKS" = "legacy" ] || [ "$VOICE_PACKS" = "both" ]; then
+		bash tools/godot.sh --headless --path . -s res://tools/make_voice_pck.gd -- "$(pwd -W 2>/dev/null || pwd)/build/web/voice.pck"
+		[ -s build/web/voice.pck ] || { echo "ERROR: build/web/voice.pck (narration) missing."; exit 1; }
+	fi
 	echo "Web export OK: $(du -sh build/web | cut -f1) in build/web/"
 	# GitHub Pages refuses files over 100 MB; the whole download should also stay small for school networks.
 	PCK_MB=$(( $(wc -c < build/web/index.pck) / 1048576 ))
