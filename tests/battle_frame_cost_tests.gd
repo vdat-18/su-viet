@@ -19,7 +19,7 @@ func _initialize() -> void:
 	var saved_path: String = str(_save.path)
 	_save.path = "user://_battle_frame_cost_tests_save.json"
 	_save.d = _save._defaults()
-	for t in [test_ring_helpers, test_shadows_gating, test_battle_static_layers]:
+	for t in [test_ring_helpers, test_quad_helpers, test_shadows_gating, test_battle_static_layers]:
 		var errs: Array = []
 		await t.call(errs)
 		for m in errs:
@@ -69,6 +69,43 @@ func test_ring_helpers(errs: Array) -> void:
 	root.add_child(d)
 	await _frames(2)   # draws without errors
 	d.queue_free()
+
+
+class QuadDummy extends Node2D:
+	func _draw() -> void:
+		DrawKit.line_q(self, Vector2(0, 0), Vector2(40, 0), 4.0, Color.WHITE)
+		DrawKit.rect_q(self, Rect2(0, 10, 20, 8), Color.RED)
+		DrawKit.oval_q(self, Vector2(30, 30), 8.0, 5.0, Color.GREEN)
+		DrawKit.dome_q(self, Vector2(30, 60), 10.0, Color.BLUE)
+		DrawKit.tri_q(self, Vector2(0, 0), Vector2(10, 0), Vector2(5, 9), Color.WHITE)
+		DrawKit.poly_q(self, PackedVector2Array([Vector2(0, 0), Vector2(9, 0), Vector2(9, 9), Vector2(0, 9)]), Color.WHITE)
+		DrawKit.poly_q(self, PackedVector2Array([Vector2(0, 0), Vector2(9, 0), Vector2(4, 9)]), Color.WHITE)   # not a quad: real polygon
+
+
+## The drawn-soldier primitives all share the dot texture (so a crowd batches) and a drawn ally army draws without errors.
+func test_quad_helpers(errs: Array) -> void:
+	var d := QuadDummy.new()
+	root.add_child(d)
+	_count(d)
+	await _frames(2)
+	if int(_draws[d]) < 1:
+		errs.append("the quad helpers did not draw")
+	d.queue_free()
+	var r: Node = load("res://src/game/run.gd").new()
+	r.set("args", {"episode": "ep25_dienbienphu1954"})
+	root.add_child(r)
+	await _frames(3)
+	r.state = "play"
+	await _frames(10)
+	var looks := {}
+	if r.army != null:
+		for a in r.army.allies:
+			looks[a.look] = true
+	if r.army == null or r.army.allies.is_empty():
+		errs.append("ep25 has no allies to draw")
+	elif not looks.has("person"):
+		errs.append("ep25 allies are not drawn people (looks: %s)" % str(looks.keys()))
+	r.queue_free()
 
 
 func test_shadows_gating(errs: Array) -> void:

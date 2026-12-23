@@ -30,6 +30,64 @@ static func oval(ci: CanvasItem, p: Vector2, rx: float, ry: float, col: Color) -
 	ci.draw_texture_rect(dot(), Rect2(p - h, h * 2.0), false, col)
 
 
+# ---- textured primitives: lines, rects, ovals, triangles and quads that all use the dot texture, so
+# they batch with each other (draw_line / draw_rect / draw_colored_polygon / draw_circle are three
+# different draw types and every switch between them is a new draw call).
+static var _qp := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
+static var _qc := PackedColorArray([Color.WHITE])
+static var _qu := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
+const _MID := Vector2(0.5, 0.5)
+
+
+static func _quad(ci: CanvasItem, a: Vector2, b: Vector2, c: Vector2, d: Vector2, col: Color, ua: Vector2, ub: Vector2, uc: Vector2, ud: Vector2) -> void:
+	_qp[0] = a
+	_qp[1] = b
+	_qp[2] = c
+	_qp[3] = d
+	_qc[0] = col
+	_qu[0] = ua
+	_qu[1] = ub
+	_qu[2] = uc
+	_qu[3] = ud
+	ci.draw_primitive(_qp, _qc, _qu, dot())
+
+
+## Same look as ci.draw_line(a, b, col, width) (butt ends, no antialiasing).
+static func line_q(ci: CanvasItem, a: Vector2, b: Vector2, width: float, col: Color) -> void:
+	var n := (b - a).orthogonal().normalized() * (width * 0.5)
+	_quad(ci, a + n, b + n, b - n, a - n, col, _MID, _MID, _MID, _MID)
+
+
+## Same look as a filled ci.draw_rect(r, col).
+static func rect_q(ci: CanvasItem, r: Rect2, col: Color) -> void:
+	_quad(ci, r.position, r.position + Vector2(r.size.x, 0), r.position + r.size, r.position + Vector2(0, r.size.y), col, _MID, _MID, _MID, _MID)
+
+
+## Same look as oval(), as a primitive.
+static func oval_q(ci: CanvasItem, p: Vector2, rx: float, ry: float, col: Color) -> void:
+	var k := SIZE / (SIZE - 2.0)
+	var h := Vector2(rx, ry) * k
+	_quad(ci, p - h, p + Vector2(h.x, -h.y), p + h, p + Vector2(-h.x, h.y), col, Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1))
+
+
+## The upper half of a disc of radius r whose flat side is the horizontal line through p.
+static func dome_q(ci: CanvasItem, p: Vector2, r: float, col: Color) -> void:
+	var h := r * SIZE / (SIZE - 2.0)
+	_quad(ci, p + Vector2(-h, -h), p + Vector2(h, -h), p + Vector2(h, 0), p + Vector2(-h, 0), col, Vector2(0, 0), Vector2(1, 0), Vector2(1, 0.5), Vector2(0, 0.5))
+
+
+static func tri_q(ci: CanvasItem, a: Vector2, b: Vector2, c: Vector2, col: Color) -> void:
+	_quad(ci, a, b, c, c, col, _MID, _MID, _MID, _MID)
+
+
+## A convex four-point polygon (the order goes round its outline).
+static func poly_q(ci: CanvasItem, pts: PackedVector2Array, col: Color) -> void:
+	if pts.size() == 4:
+		_quad(ci, pts[0], pts[1], pts[2], pts[3], col, _MID, _MID, _MID, _MID)
+	else:
+		ci.draw_colored_polygon(pts, col)
+
+
 static var _rings := {}
 
 

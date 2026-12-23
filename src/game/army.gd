@@ -124,24 +124,38 @@ class Ally extends Unit:
 		o.a = a
 		return o
 
-	static var _circ := PackedVector2Array()   # 20-point unit circle, built once (the ellipses are drawn every frame)
-	static var _dome := PackedVector2Array()   # 11-point upper half circle of the helmet
 
+	# Every shape of the drawn looks goes through DrawKit's textured primitives, so a crowd of drawn soldiers is
+	# one batched draw instead of ~10 draw calls (rect / polygon / line / disc) per soldier.
 	func _ellipse(c: Vector2, rx: float, ry: float, col: Color) -> void:
-		if _circ.is_empty():
-			for i in 20:
-				_circ.append(Vector2(cos(TAU * i / 20.0), sin(TAU * i / 20.0)))
-		var pts := PackedVector2Array()
-		pts.resize(20)
-		for i in 20:
-			var u := _circ[i]
-			pts[i] = Vector2(c.x + u.x * rx, c.y + u.y * ry)
-		draw_colored_polygon(pts, col)
+		DrawKit.oval_q(self, c, rx, ry, col)
+
+	func _disc(c: Vector2, r: float, col: Color) -> void:
+		DrawKit.oval_q(self, c, r, r, col)
+
+	func _ln(p: Vector2, q: Vector2, col: Color, w: float) -> void:
+		DrawKit.line_q(self, p, q, w, col)
+
+	func _rc(r: Rect2, col: Color) -> void:
+		DrawKit.rect_q(self, r, col)
+
+	func _box(r: Rect2, col: Color, w: float) -> void:
+		var h := w * 0.5
+		_ln(r.position + Vector2(-h, 0), r.position + Vector2(r.size.x + h, 0), col, w)
+		_ln(r.position + Vector2(-h, r.size.y), r.position + Vector2(r.size.x + h, r.size.y), col, w)
+		_ln(r.position + Vector2(0, h), r.position + Vector2(0, r.size.y - h), col, w)
+		_ln(r.position + Vector2(r.size.x, h), r.position + Vector2(r.size.x, r.size.y - h), col, w)
+
+	func _poly(pts: PackedVector2Array, col: Color, w: float) -> void:
+		for i in range(1, pts.size()):
+			_ln(pts[i - 1], pts[i], col, w)
+			if i < pts.size() - 1 and w > 3.0:
+				_disc(pts[i], w * 0.5, col)
 
 	## A rider on top of an animal: the usual ally sprite, smaller.
 	func _draw_rider(at: Vector2, h: float, a: float) -> void:
 		if tex == null:
-			DrawKit.disc(self, at, 9.0, _c(Color("e0b48a"), a))
+			_disc(at, 9.0, _c(Color("e0b48a"), a))
 			return
 		var s := h / float(tex.get_height())
 		var sz := Vector2(tex.get_width(), tex.get_height()) * s
@@ -154,17 +168,17 @@ class Ally extends Unit:
 		# legs (front pair and back pair move in turn)
 		for lx in [-24.0, -11.0, 11.0, 24.0]:
 			var sw: float = step * 3.0 * (1.0 if int(lx) % 2 == 0 else -1.0)
-			draw_rect(Rect2(lx - 5.0 + sw, 16.0, 10.0, 28.0), _c(dark, a))
+			_rc(Rect2(lx - 5.0 + sw, 16.0, 10.0, 28.0), _c(dark, a))
 		_ellipse(Vector2(0, 8), 36.0, 23.0, _c(hide, a))
-		draw_line(Vector2(-35, 4), Vector2(-41, 18), _c(dark, a), 3.0)   # tail
-		DrawKit.disc(self, Vector2(33, -2), 16.0, _c(hide, a))                 # head
+		_ln(Vector2(-35, 4), Vector2(-41, 18), _c(dark, a), 3.0)   # tail
+		_disc(Vector2(33, -2), 16.0, _c(hide, a))                 # head
 		_ellipse(Vector2(25, 0), 10.0, 14.0, _c(dark, a))               # ear
-		draw_polyline(PackedVector2Array([Vector2(44, 2), Vector2(49, 18), Vector2(45, 32), Vector2(49, 36)]), _c(hide, a), 7.0)  # trunk
-		draw_line(Vector2(40, 10), Vector2(52, 14), _c(Color("f3ecd8"), a), 3.0)  # tusk
-		DrawKit.disc(self, Vector2(37, -7), 2.2, ink)
+		_poly(PackedVector2Array([Vector2(44, 2), Vector2(49, 18), Vector2(45, 32), Vector2(49, 36)]), _c(hide, a), 7.0)  # trunk
+		_ln(Vector2(40, 10), Vector2(52, 14), _c(Color("f3ecd8"), a), 3.0)  # tusk
+		_disc(Vector2(37, -7), 2.2, ink)
 		# saddle cloth
-		draw_rect(Rect2(-16, -17, 32, 13), _c(Color("b8321f"), a))
-		draw_rect(Rect2(-16, -17, 32, 13), Color(1.0, 0.82, 0.3, a), false, 2.0)
+		_rc(Rect2(-16, -17, 32, 13), _c(Color("b8321f"), a))
+		_box(Rect2(-16, -17, 32, 13), Color(1.0, 0.82, 0.3, a), 2.0)
 		_draw_rider(Vector2(0, -34), 44.0, a)
 
 	func _draw_horse(a: float, step: float) -> void:
@@ -172,12 +186,12 @@ class Ally extends Unit:
 		var dark := Color("4e2f18")
 		for lx in [-17.0, -9.0, 10.0, 18.0]:
 			var sw: float = step * 5.0 * (1.0 if int(lx) % 2 == 0 else -1.0)
-			draw_line(Vector2(lx, 12), Vector2(lx + sw, 38), _c(dark, a), 4.0)
+			_ln(Vector2(lx, 12), Vector2(lx + sw, 38), _c(dark, a), 4.0)
 		_ellipse(Vector2(0, 6), 26.0, 12.0, _c(coat, a))
-		draw_colored_polygon(PackedVector2Array([Vector2(14, 0), Vector2(24, -20), Vector2(32, -16), Vector2(24, 6)]), _c(coat, a))  # neck
+		DrawKit.poly_q(self, PackedVector2Array([Vector2(14, 0), Vector2(24, -20), Vector2(32, -16), Vector2(24, 6)]), _c(coat, a))  # neck
 		_ellipse(Vector2(34, -16), 10.0, 6.0, _c(coat, a))
-		draw_line(Vector2(-25, 2), Vector2(-33, 16), _c(dark, a), 4.0)  # tail
-		draw_line(Vector2(22, -20), Vector2(14, -2), _c(dark, a), 3.0)  # mane
+		_ln(Vector2(-25, 2), Vector2(-33, 16), _c(dark, a), 4.0)  # tail
+		_ln(Vector2(22, -20), Vector2(14, -2), _c(dark, a), 3.0)  # mane
 		_draw_rider(Vector2(0, -22), 44.0, a)
 
 	## A simple drawn person (20th-century helpers): legs, shirt, head, hat and one item.
@@ -187,47 +201,44 @@ class Ally extends Unit:
 		var wood := Color("7a4a26")
 		# item carried on the back goes behind the body
 		if item == "rifle_back":
-			draw_line(Vector2(-11, -12), Vector2(7, 12), _c(Color("3a2a1c"), a), 3.0)
+			_ln(Vector2(-11, -12), Vector2(7, 12), _c(Color("3a2a1c"), a), 3.0)
 		if item == "sack":
 			_ellipse(Vector2(-7, -10), 10.0, 8.0, _c(Color("b08a55"), a))
-			draw_line(Vector2(-12, -16), Vector2(-3, -17), _c(Color("6b4a26"), a), 2.0)
+			_ln(Vector2(-12, -16), Vector2(-3, -17), _c(Color("6b4a26"), a), 2.0)
 		# legs
-		draw_line(Vector2(-4, 8), Vector2(-5 + step * 4.0, 25), _c(pants, a), 6.0)
-		draw_line(Vector2(4, 8), Vector2(5 - step * 4.0, 25), _c(pants, a), 6.0)
+		_ln(Vector2(-4, 8), Vector2(-5 + step * 4.0, 25), _c(pants, a), 6.0)
+		_ln(Vector2(4, 8), Vector2(5 - step * 4.0, 25), _c(pants, a), 6.0)
 		# body + arm
-		draw_rect(Rect2(-9, -10, 18, 21), _c(shirt, a))
-		draw_line(Vector2(2, -6), Vector2(11, 3), _c(shirt.darkened(0.15), a), 5.0)
+		_rc(Rect2(-9, -10, 18, 21), _c(shirt, a))
+		_ln(Vector2(2, -6), Vector2(11, 3), _c(shirt.darkened(0.15), a), 5.0)
 		# head
-		DrawKit.disc(self, Vector2(0, -17), 7.5, _c(skin, a))
-		DrawKit.disc(self, Vector2(3, -18), 1.3, ink)
+		_disc(Vector2(0, -17), 7.5, _c(skin, a))
+		_disc(Vector2(3, -18), 1.3, ink)
 		match hat:
 			"non_la":
-				DrawKit.tri(self, Vector2(-16, -18), Vector2(16, -18), Vector2(0, -32), _c(Color("e8d9a8"), a))
-				draw_polyline(PackedVector2Array([Vector2(-16, -18), Vector2(0, -32), Vector2(16, -18), Vector2(-16, -18)]), _c(Color("a08a55"), a), 1.5)
+				DrawKit.tri_q(self, Vector2(-16, -18), Vector2(16, -18), Vector2(0, -32), _c(Color("e8d9a8"), a))
+				_poly(PackedVector2Array([Vector2(-16, -18), Vector2(0, -32), Vector2(16, -18), Vector2(-16, -18)]), _c(Color("a08a55"), a), 1.5)
 			"helmet":
-				if _dome.is_empty():
-					for i in 11:
-						_dome.append(Vector2(0, -19) + Vector2.from_angle(PI + PI * i / 10.0) * 10.5)
-				draw_colored_polygon(_dome, _c(Color("55663a"), a))
-				draw_line(Vector2(-13, -19), Vector2(13, -19), _c(Color("3e4a2a"), a), 2.5)
+				DrawKit.dome_q(self, Vector2(0, -19), 10.5, _c(Color("55663a"), a))
+				_ln(Vector2(-13, -19), Vector2(13, -19), _c(Color("3e4a2a"), a), 2.5)
 		# item held in front
 		match item:
 			"screen":
 				# bamboo screen held up against the wind
-				draw_rect(Rect2(10, -22, 7, 34), _c(Color("c9a35a"), a))
+				_rc(Rect2(10, -22, 7, 34), _c(Color("c9a35a"), a))
 				for yy in [-16.0, -8.0, 0.0, 8.0]:
-					draw_line(Vector2(10, yy), Vector2(17, yy), _c(Color("8a6a2a"), a), 1.5)
+					_ln(Vector2(10, yy), Vector2(17, yy), _c(Color("8a6a2a"), a), 1.5)
 			"lantern":
-				draw_line(Vector2(11, 3), Vector2(13, 8), ink, 1.5)
-				DrawKit.disc(self, Vector2(13, 14), 10.0, Color(1.0, 0.85, 0.35, 0.25 * a))
-				draw_rect(Rect2(9, 8, 8, 10), _c(Color("f2c14e"), a))
-				draw_rect(Rect2(9, 8, 8, 10), ink, false, 1.5)
+				_ln(Vector2(11, 3), Vector2(13, 8), ink, 1.5)
+				_disc(Vector2(13, 14), 10.0, Color(1.0, 0.85, 0.35, 0.25 * a))
+				_rc(Rect2(9, 8, 8, 10), _c(Color("f2c14e"), a))
+				_box(Rect2(9, 8, 8, 10), ink, 1.5)
 			"shovel":
-				draw_line(Vector2(-2, -12), Vector2(15, 16), _c(wood, a), 3.0)
-				draw_colored_polygon(PackedVector2Array([Vector2(12, 14), Vector2(20, 13), Vector2(21, 23), Vector2(15, 25)]), _c(Color("9aa0a6"), a))
+				_ln(Vector2(-2, -12), Vector2(15, 16), _c(wood, a), 3.0)
+				DrawKit.poly_q(self, PackedVector2Array([Vector2(12, 14), Vector2(20, 13), Vector2(21, 23), Vector2(15, 25)]), _c(Color("9aa0a6"), a))
 			"rifle":
-				draw_line(Vector2(-3, -2), Vector2(24, -8), _c(Color("3a2a1c"), a), 4.0)
-				draw_line(Vector2(-3, -2), Vector2(4, 1), _c(wood, a), 5.0)
+				_ln(Vector2(-3, -2), Vector2(24, -8), _c(Color("3a2a1c"), a), 4.0)
+				_ln(Vector2(-3, -2), Vector2(4, 1), _c(wood, a), 5.0)
 
 
 ## Small round shots for the non-bow allies: bullets, lantern light, sandbags.
@@ -1171,10 +1182,11 @@ func _draw() -> void:
 		if is_instance_valid(pl):
 			draw_dashed_line(pl.position, _amb_spot, Color(0.7, 1.0, 0.6, 0.3), 3.0, 14.0)
 	var ring := Color(PaletteSet.color("ally"), 0.8)  # default = the old green; colour-blind modes change it
+	var fade := 0.55 if mode == "ambush" else 1.0
+	# rings first, then the pennants: alternating textured quads and lines would end the batch for every ally
 	for a in allies:
 		if not is_instance_valid(a):
 			continue
-		var fade := 0.55 if mode == "ambush" else 1.0
 		var ar: float = a.radius / 17.0  # bigger rings under elephants and horses
 		if is_land:
 			var rr := 24.0 * ar   # centre line of the ring; 6 px wide, squashed to 0.38 high
@@ -1182,6 +1194,10 @@ func _draw() -> void:
 		else:
 			var rw: float = a.radius + 12.0
 			DrawKit.ring(self, a.position, rw + 1.5, rw + 1.5, (rw - 1.5) / (rw + 1.5), Color(ring, 0.6 * fade))
+	for a in allies:
+		if not is_instance_valid(a):
+			continue
+		var ar: float = a.radius / 17.0
 		# small red pennant above the head: "one of ours"
 		var hp_top: Vector2 = a.position + Vector2(26.0 * ar, -a.tex_h * 0.5 + 2.0)
 		draw_line(hp_top, hp_top + Vector2(0, -22), Color(0.3, 0.18, 0.08, fade), 3.0)
