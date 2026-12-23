@@ -1,0 +1,222 @@
+{
+ "ldo_title": {
+  "vi": "Đọc lược đồ: hướng và chú giải",
+  "en": "Reading a Map: Directions and Legend"
+ },
+ "ldo_btn": {
+  "vi": "Đọc lược đồ: hướng và chú giải",
+  "en": "Reading a Map: Directions and Legend"
+ },
+ "ldo_intro": {
+  "vi": "Lược đồ trong sách Lịch sử và Địa lí thường có bảng chú giải và phương hướng: phía trên là bắc, phía dưới là nam, bên phải là đông, bên trái là tây. Hãy luyện đọc chúng. Hướng và vị trí được tính từ vĩ độ, kinh độ của mỗi nơi.",
+  "en": "Maps in history and geography books usually come with a legend and compass directions: up is north, down is south, right is east, left is west. Practise reading them. Directions and positions are worked out from each place's latitude and longitude."
+ },
+ "ldo_note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Lược đồ chỉ là hình phác, không đúng tỉ lệ.",
+  "en": "Draft, needs a teacher's review. The map is a rough sketch, not to scale."
+ },
+ "ldo_btn_quiz": {
+  "vi": "Luyện tập (9 câu)",
+  "en": "Practice (9 questions)"
+ },
+ "ldo_btn_legend": {
+  "vi": "Tự vẽ chú giải",
+  "en": "Build the legend"
+ },
+ "ldo_best": {
+  "vi": "Kết quả tốt nhất: %d/%d",
+  "en": "Best result: %d of %d"
+ },
+ "ldo_badge_line": {
+  "vi": "Huy hiệu: %s",
+  "en": "Badge: %s"
+ },
+ "ldo_badge_0": {
+  "vi": "chưa có",
+  "en": "none yet"
+ },
+ "ldo_badge_1": {
+  "vi": "Người đọc lược đồ",
+  "en": "Map reader"
+ },
+ "ldo_badge_2": {
+  "vi": "Người dẫn đường",
+  "en": "Pathfinder"
+ },
+ "ldo_badge_3": {
+  "vi": "Bậc thầy lược đồ",
+  "en": "Map master"
+ },
+ "ldo_legend_h": {
+  "vi": "Bảng chú giải",
+  "en": "Legend"
+ },
+ "ldo_sym_capital": {
+  "vi": "Kinh đô",
+  "en": "Capital"
+ },
+ "ldo_sym_battle": {
+  "vi": "Nơi diễn ra trận đánh",
+  "en": "Site of a battle"
+ },
+ "ldo_sym_relic": {
+  "vi": "Di tích, địa danh lịch sử",
+  "en": "Historic site or landmark"
+ },
+ "ldo_sym_march": {
+  "vi": "Mũi tên hành quân",
+  "en": "Army marching route"
+ },
+ "ldo_unsure": {
+  "vi": "chưa chắc",
+  "en": "uncertain"
+ },
+ "ldo_dir_n": {
+  "vi": "Bắc",
+  "en": "North"
+ },
+ "ldo_dir_ne": {
+  "vi": "Đông Bắc",
+  "en": "North-east"
+ },
+ "ldo_dir_e": {
+  "vi": "Đông",
+  "en": "East"
+ },
+ "ldo_dir_se": {
+  "vi": "Đông Nam",
+  "en": "South-east"
+ },
+ "ldo_dir_s": {
+  "vi": "Nam",
+  "en": "South"
+ },
+ "ldo_dir_sw": {
+  "vi": "Tây Nam",
+  "en": "South-west"
+ },
+ "ldo_dir_w": {
+  "vi": "Tây",
+  "en": "West"
+ },
+ "ldo_dir_nw": {
+  "vi": "Tây Bắc",
+  "en": "North-west"
+ },
+ "ldo_compass": {
+  "vi": "La bàn",
+  "en": "Compass"
+ },
+ "ldo_q_num": {
+  "vi": "Câu %d/%d",
+  "en": "Question %d of %d"
+ },
+ "ldo_q_symbol": {
+  "vi": "Chạm vào ký hiệu có nghĩa là: %s",
+  "en": "Tap the symbol that means: %s"
+ },
+ "ldo_q_dir": {
+  "vi": "Từ %s đi về hướng nào để tới %s?",
+  "en": "Which way do you go from %s to reach %s?"
+ },
+ "ldo_q_north": {
+  "vi": "Trong 4 nơi này, nơi nào ở cực bắc?",
+  "en": "Which of these 4 places is the northernmost?"
+ },
+ "ldo_q_south": {
+  "vi": "Trong 4 nơi này, nơi nào ở cực nam?",
+  "en": "Which of these 4 places is the southernmost?"
+ },
+ "ldo_q_sea": {
+  "vi": "Trong 4 nơi này, nơi nào gần biển nhất?",
+  "en": "Which of these 4 places is closest to the sea?"
+ },
+ "ldo_right": {
+  "vi": "Đúng rồi!",
+  "en": "Correct!"
+ },
+ "ldo_wrong": {
+  "vi": "Chưa đúng.",
+  "en": "Not quite."
+ },
+ "ldo_next": {
+  "vi": "Câu tiếp",
+  "en": "Next question"
+ },
+ "ldo_finish": {
+  "vi": "Xem kết quả",
+  "en": "See result"
+ },
+ "ldo_why_lat_low": {
+  "vi": "Vĩ độ của %s thấp hơn %s nên %s nằm về phía nam.",
+  "en": "%s has a lower latitude than %s, so %s lies to the south."
+ },
+ "ldo_why_lat_high": {
+  "vi": "Vĩ độ của %s cao hơn %s nên %s nằm về phía bắc.",
+  "en": "%s has a higher latitude than %s, so %s lies to the north."
+ },
+ "ldo_why_lon_east": {
+  "vi": "Kinh độ của %s lớn hơn %s nên %s lệch về phía đông.",
+  "en": "%s has a larger longitude than %s, so %s lies to the east."
+ },
+ "ldo_why_lon_west": {
+  "vi": "Kinh độ của %s nhỏ hơn %s nên %s lệch về phía tây.",
+  "en": "%s has a smaller longitude than %s, so %s lies to the west."
+ },
+ "ldo_why_bearing": {
+  "vi": "Hướng đi: %s (góc khoảng %d độ, tính từ hướng bắc theo chiều kim đồng hồ).",
+  "en": "Direction: %s (about %d degrees, measured clockwise from north)."
+ },
+ "ldo_why_north": {
+  "vi": "Vĩ độ của %s là %.2f, lớn nhất trong 4 nơi, nên ở cực bắc.",
+  "en": "The latitude of %s is %.2f, the highest of the 4, so it is the northernmost."
+ },
+ "ldo_why_south": {
+  "vi": "Vĩ độ của %s là %.2f, nhỏ nhất trong 4 nơi, nên ở cực nam.",
+  "en": "The latitude of %s is %.2f, the lowest of the 4, so it is the southernmost."
+ },
+ "ldo_why_sea": {
+  "vi": "%s cách bờ biển khoảng %d km trên lược đồ phác, gần nhất trong 4 nơi.",
+  "en": "%s is about %d km from the coast on the sketch map, the closest of the 4."
+ },
+ "ldo_why_symbol": {
+  "vi": "Ký hiệu của %s nghĩa là: %s.",
+  "en": "The symbol of %s means: %s."
+ },
+ "ldo_see_ep": {
+  "vi": "Xem tập phim liên quan",
+  "en": "See the related episode"
+ },
+ "ldo_result": {
+  "vi": "Kết quả: %d/%d",
+  "en": "Result: %d of %d"
+ },
+ "ldo_again": {
+  "vi": "Chơi lại",
+  "en": "Play again"
+ },
+ "ldo_home": {
+  "vi": "Về màn đầu",
+  "en": "Back to start"
+ },
+ "ldo_leg_how": {
+  "vi": "Chạm một ký hiệu bên trái, rồi chạm dòng chú giải đúng bên phải.",
+  "en": "Tap a symbol on the left, then tap the right legend line on the right."
+ },
+ "ldo_leg_done": {
+  "vi": "Chú giải hoàn chỉnh! Số lần nối sai: %d",
+  "en": "Legend complete! Wrong tries: %d"
+ },
+ "ldo_leg_ok": {
+  "vi": "Đúng",
+  "en": "Right"
+ },
+ "ldo_leg_bad": {
+  "vi": "Chưa đúng, thử lại",
+  "en": "Not right, try again"
+ },
+ "ldo_empty": {
+  "vi": "Chưa có dữ liệu địa điểm.",
+  "en": "No place data."
+ }
+}

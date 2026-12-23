@@ -1,0 +1,254 @@
+{
+ "hqs_title": {
+  "vi": "Hỏi như nhà sử học",
+  "en": "Ask Like a Historian"
+ },
+ "hqs_btn": {
+  "vi": "Hỏi như nhà sử học",
+  "en": "Ask Like a Historian"
+ },
+ "hqs_menu_title": {
+  "vi": "Hỏi như nhà sử học",
+  "en": "Ask Like a Historian"
+ },
+ "hqs_blurb": {
+  "vi": "Đọc một tấm thẻ tư liệu, chọn những câu hỏi mà chính tư liệu trả lời được, ghi câu hỏi mở vào Sổ nhà sử học.",
+  "en": "Read a source card, sort the questions the source itself can answer, and write open questions in the Historian's Notebook."
+ },
+ "hqs_intro": {
+  "vi": "Bạn là nhà sử học. Mỗi tấm thẻ là một đoạn tư liệu ngắn. Có sáu câu hỏi dán quanh thẻ: ai, khi nào, ở đâu, vì sao, kết quả ra sao, vậy có chắc không. Hãy chọn từng câu hỏi rồi chạm một trong hai khay: \"Trả lời được\" (chính đoạn này nói) hoặc \"Cần thêm tư liệu\". Không có điểm thắng thua.",
+  "en": "You are the historian. Each card is a short source passage. Six questions are pasted around it: who, when, where, why, what happened next, and how sure are we. Pick a question, then tap one of two trays: \"Answers it\" (this very passage says so) or \"Needs more sources\". There is no score."
+ },
+ "hqs_note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Đoạn tư liệu lấy từ dữ liệu của game; việc câu nào trả lời được do máy kiểm tra trên chính đoạn chữ đó.",
+  "en": "Draft, needs a teacher's review. The passages come from the game's data; whether a question can be answered is checked by the program on the passage itself."
+ },
+ "hqs_start": {
+  "vi": "Bắt đầu",
+  "en": "Start"
+ },
+ "hqs_book_count": {
+  "vi": "Sổ nhà sử học đang có %d câu hỏi mở.",
+  "en": "Your Historian's Notebook holds %d open questions."
+ },
+ "hqs_empty": {
+  "vi": "Chưa có thẻ tư liệu nào.",
+  "en": "There are no source cards yet."
+ },
+ "hqs_card_n": {
+  "vi": "Thẻ tư liệu %d/%d",
+  "en": "Source card %d of %d"
+ },
+ "hqs_about": {
+  "vi": "Nói về: %s",
+  "en": "About: %s"
+ },
+ "hqs_label_person": {
+  "vi": "Loại: lời kể trong sử sách, nhà sử học cần đối chiếu thêm.",
+  "en": "Kind: an account from the histories; a historian still cross-checks it."
+ },
+ "hqs_label_uncertain": {
+  "vi": "Loại: còn tranh luận, tư liệu chưa chắc.",
+  "en": "Kind: still debated; the evidence is not certain."
+ },
+ "hqs_label_true": {
+  "vi": "Loại: sự kiện đã được kiểm chứng.",
+  "en": "Kind: a verified event."
+ },
+ "hqs_label_legend": {
+  "vi": "Loại: ngày quy ước hoặc còn tranh luận.",
+  "en": "Kind: a conventional or debated date."
+ },
+ "hqs_q_who": {
+  "vi": "Ai?",
+  "en": "Who?"
+ },
+ "hqs_q_when": {
+  "vi": "Khi nào?",
+  "en": "When?"
+ },
+ "hqs_q_where": {
+  "vi": "Ở đâu?",
+  "en": "Where?"
+ },
+ "hqs_q_why": {
+  "vi": "Vì sao?",
+  "en": "Why?"
+ },
+ "hqs_q_result": {
+  "vi": "Kết quả ra sao?",
+  "en": "What was the result?"
+ },
+ "hqs_q_sure": {
+  "vi": "Vậy có chắc không?",
+  "en": "So how sure are we?"
+ },
+ "hqs_pool_h": {
+  "vi": "Câu hỏi chưa xếp (chạm một câu để chọn)",
+  "en": "Questions not sorted yet (tap one to pick it)"
+ },
+ "hqs_pool_done": {
+  "vi": "Đã xếp hết sáu câu hỏi.",
+  "en": "All six questions are sorted."
+ },
+ "hqs_picked": {
+  "vi": "Đang chọn: %s. Chạm một khay để đặt vào.",
+  "en": "Picked: %s. Tap a tray to place it."
+ },
+ "hqs_tray_yes": {
+  "vi": "Trả lời được (%d)",
+  "en": "Answers it (%d)"
+ },
+ "hqs_tray_no": {
+  "vi": "Cần thêm tư liệu (%d)",
+  "en": "Needs more sources (%d)"
+ },
+ "hqs_tray_hint": {
+  "vi": "Chạm câu đã đặt để lấy lại.",
+  "en": "Tap a placed question to take it back."
+ },
+ "hqs_tray_empty": {
+  "vi": "(trống)",
+  "en": "(empty)"
+ },
+ "hqs_check": {
+  "vi": "Xem tư liệu nói gì",
+  "en": "See what the source says"
+ },
+ "hqs_check_wait": {
+  "vi": "Xếp hết sáu câu hỏi để xem tư liệu",
+  "en": "Sort all six questions to see the source"
+ },
+ "hqs_reveal_h": {
+  "vi": "Tư liệu nói gì? Chữ tô vàng là chỗ trả lời.",
+  "en": "What does the source say? Yellow text is the answer."
+ },
+ "hqs_diff": {
+  "vi": "Có %d câu bạn xếp khác với tư liệu. Đọc phần giải thích bên dưới, không sao cả.",
+  "en": "%d questions were sorted differently from the source. Read the notes below; that is fine."
+ },
+ "hqs_diff_none": {
+  "vi": "Cách xếp của bạn khớp với tư liệu.",
+  "en": "Your sorting matches the source."
+ },
+ "hqs_row_same": {
+  "vi": "Khớp",
+  "en": "Match"
+ },
+ "hqs_row_diff": {
+  "vi": "Khác",
+  "en": "Different"
+ },
+ "hqs_found": {
+  "vi": "Trả lời được. Trích: %s",
+  "en": "Answerable. Quoted: %s"
+ },
+ "hqs_found_nospan": {
+  "vi": "Trả lời được (đoạn chữ tiếng Việt có chỗ trả lời; bản dịch diễn đạt khác).",
+  "en": "Answerable (the Vietnamese text holds the answer; the translation is worded differently)."
+ },
+ "hqs_need": {
+  "vi": "Chưa trả lời được. Cần tìm thêm: %s",
+  "en": "Not answerable yet. Look further in: %s"
+ },
+ "hqs_need_why": {
+  "vi": "Đoạn này không nêu nguyên nhân, nên chưa thể nói vì sao.",
+  "en": "This passage gives no cause, so we cannot say why yet."
+ },
+ "hqs_hint_bia": {
+  "vi": "bia đá",
+  "en": "stone steles"
+ },
+ "hqs_hint_su_sach": {
+  "vi": "sử sách",
+  "en": "chronicles"
+ },
+ "hqs_hint_khao_co": {
+  "vi": "khảo cổ (đồ vật đào được)",
+  "en": "archaeology (dug-up objects)"
+ },
+ "hqs_ask_btn": {
+  "vi": "Chọn câu hỏi hay nhất để hỏi tiếp",
+  "en": "Pick the best question to ask next"
+ },
+ "hqs_ask_h": {
+  "vi": "Câu nào đáng hỏi tiếp nhất? Chạm để ghi vào Sổ nhà sử học.",
+  "en": "Which question is most worth asking next? Tap it to write it in the Notebook."
+ },
+ "hqs_ask_open": {
+  "vi": "(chưa trả lời được)",
+  "en": "(not answered yet)"
+ },
+ "hqs_noted": {
+  "vi": "Đã ghi vào Sổ nhà sử học: %s",
+  "en": "Written in the Notebook: %s"
+ },
+ "hqs_note_line": {
+  "vi": "Câu hỏi mở: %s - về %s",
+  "en": "Open question: %s - about %s"
+ },
+ "hqs_next": {
+  "vi": "Thẻ tiếp theo",
+  "en": "Next card"
+ },
+ "hqs_finish": {
+  "vi": "Xem Sổ nhà sử học",
+  "en": "Open the Notebook"
+ },
+ "hqs_done_h": {
+  "vi": "Sổ nhà sử học",
+  "en": "Historian's Notebook"
+ },
+ "hqs_session_h": {
+  "vi": "Câu hỏi mở bạn ghi hôm nay:",
+  "en": "Open questions you wrote today:"
+ },
+ "hqs_session_none": {
+  "vi": "Hôm nay chưa ghi câu hỏi nào.",
+  "en": "No questions written today."
+ },
+ "hqs_book_total": {
+  "vi": "Tổng cộng trong sổ: %d câu hỏi mở.",
+  "en": "In the notebook in all: %d open questions."
+ },
+ "hqs_again": {
+  "vi": "Chơi bộ thẻ khác",
+  "en": "Play another set"
+ },
+ "hqs_other": {
+  "vi": "Đoạn này không nói điều đó, nhưng thẻ nguyên nhân - kết quả của game (một tư liệu khác) nói: %s",
+  "en": "This passage does not say it, but the game's cause and effect card (another source) does: %s"
+ },
+ "hqs_flag_note": {
+  "vi": "Thông tin thêm: dữ liệu của game ghi mục này là còn tranh luận hoặc theo truyền thuyết. Đó không phải điều đoạn này tự nói.",
+  "en": "Extra context: the game's data marks this entry as debated or legend. That is not something this passage says itself."
+ },
+ "hqs_who_note": {
+  "vi": "(\"Ai\" ở đây nghĩa là đoạn văn có nêu tên một người.)",
+  "en": "(\"Who\" here means the passage names a person.)"
+ },
+ "hqs_who_subject": {
+  "vi": "Đoạn này không nêu tên nhân vật của thẻ (%s), chỉ nói \"ông / bà / họ\" hoặc nêu người khác.",
+  "en": "This passage does not name the card's subject (%s); it only says \"he / she / they\" or names someone else."
+ },
+ "hqs_hint_luu_tru": {
+  "vi": "lưu trữ (hồ sơ, công văn)",
+  "en": "archives (files, official papers)"
+ },
+ "hqs_hint_bao": {
+  "vi": "báo chí thời đó",
+  "en": "newspapers of the time"
+ },
+ "hqs_hint_van_kien": {
+  "vi": "văn bản hiệp ước, nghị quyết",
+  "en": "treaty and resolution texts"
+ },
+ "hqs_hint_hoi_ky": {
+  "vi": "hồi ký, nhật ký",
+  "en": "memoirs and diaries"
+ },
+ "hqs_hint_anh": {
+  "vi": "ảnh, bản đồ thời đó",
+  "en": "photographs and maps of the time"
+ }
+}

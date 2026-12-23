@@ -1,0 +1,242 @@
+{
+ "tky_title": {
+  "vi": "Đồng hồ thế kỷ",
+  "en": "Century Clock"
+ },
+ "tky_btn": {
+  "vi": "Đồng hồ thế kỷ",
+  "en": "Century Clock"
+ },
+ "tky_menu_title": {
+  "vi": "Đồng hồ thế kỷ",
+  "en": "Century Clock"
+ },
+ "tky_blurb": {
+  "vi": "Luyện đọc thế kỷ, trước và sau Công nguyên, và tính khoảng cách giữa các năm.",
+  "en": "Practise centuries, BCE and CE, and counting the years between dates."
+ },
+ "tky_intro": {
+  "vi": "Chọn một kiểu chơi. Không bị trừ điểm, không giới hạn thời gian. Sau mỗi câu có lời giải từng bước.",
+  "en": "Pick a game. No penalties and no time limit. After every question you see the working, step by step."
+ },
+ "tky_note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Các mốc năm lấy từ dữ liệu của game; đáp án tính bằng công thức.",
+  "en": "Draft, needs a teacher's review. Years come from the game's own data; answers are worked out by formula."
+ },
+ "tky_rules": {
+  "vi": "Quy ước: thế kỷ I gồm các năm 1 đến 100, thế kỷ II từ 101 đến 200, và cứ thế tiếp tục. Không có năm 0: sau năm 1 TCN là năm 1 sau Công nguyên. Thế kỷ I TCN gồm các năm từ 100 TCN đến 1 TCN.",
+  "en": "Rule: century I is the years 1 to 100, century II is 101 to 200, and so on. There is no year 0: the year after 1 BCE is 1 CE. Century I BCE is the years 100 BCE to 1 BCE."
+ },
+ "tky_trap": {
+  "vi": "Bẫy hay gặp (ví dụ số học để luyện quy ước): năm 100 thuộc thế kỷ I, năm 101 thuộc thế kỷ II; năm 1000 thuộc thế kỷ X, năm 1001 thuộc thế kỷ XI.",
+  "en": "Common traps (arithmetic examples to practise the rule): year 100 is in century I, year 101 in century II; year 1000 is in century X, year 1001 in century XI."
+ },
+ "tky_h_century": {
+  "vi": "Thế kỷ mấy?",
+  "en": "Which century?"
+ },
+ "tky_h_ago": {
+  "vi": "Cách đây bao nhiêu năm?",
+  "en": "How many years ago?"
+ },
+ "tky_h_span": {
+  "vi": "Dưới hay trên 100 năm?",
+  "en": "Under or over 100 years?"
+ },
+ "tky_d_century": {
+  "vi": "Cho một năm, chạm vào ô thế kỷ đúng.",
+  "en": "Given a year, tap the right century."
+ },
+ "tky_d_ago": {
+  "vi": "Chọn 1 trong 3 đáp án: tính tới năm hiện tại (theo đồng hồ máy) hoặc giữa hai sự kiện.",
+  "en": "Pick 1 of 3 answers: counted to the current year (from the device clock) or between two events."
+ },
+ "tky_d_span": {
+  "vi": "Hai sự kiện cách nhau dưới 100 năm hay từ 100 năm trở lên?",
+  "en": "Are two events under 100 years apart, or 100 years or more?"
+ },
+ "tky_legend_off": {
+  "vi": "Chế độ truyền thuyết: Tắt",
+  "en": "Legend mode: Off"
+ },
+ "tky_legend_on": {
+  "vi": "Chế độ truyền thuyết: Bật",
+  "en": "Legend mode: On"
+ },
+ "tky_legend_note": {
+  "vi": "Chế độ truyền thuyết thêm các mốc còn tranh luận (như thời Hồng Bàng). Đó là niên đại theo sử cũ hoặc truyền thống, không phải mốc chắc chắn.",
+  "en": "Legend mode adds disputed dates (such as the Hong Bang period). They are dates from old histories or tradition, not certain."
+ },
+ "tky_best": {
+  "vi": "Điểm cao nhất: %d/%d",
+  "en": "Best score: %d/%d"
+ },
+ "tky_q_num": {
+  "vi": "Câu %d/%d",
+  "en": "Question %d of %d"
+ },
+ "tky_score": {
+  "vi": "Điểm: %d",
+  "en": "Score: %d"
+ },
+ "tky_year_line": {
+  "vi": "Năm đã cho sẵn (không cần đoán): %s",
+  "en": "Year given (no need to guess): %s"
+ },
+ "tky_y_ce": {
+  "vi": "%d",
+  "en": "%d"
+ },
+ "tky_y_bce": {
+  "vi": "%d TCN",
+  "en": "%d BCE"
+ },
+ "tky_cent_ce": {
+  "vi": "thế kỷ %s",
+  "en": "century %s"
+ },
+ "tky_cent_bce": {
+  "vi": "thế kỷ %s TCN",
+  "en": "century %s BCE"
+ },
+ "tky_bar_ce": {
+  "vi": "Sau Công nguyên (CN)",
+  "en": "Common Era (CE)"
+ },
+ "tky_bar_bce": {
+  "vi": "Trước Công nguyên (TCN), đếm ngược về trước",
+  "en": "Before the Common Era (BCE), counting back"
+ },
+ "tky_label_true": {
+  "vi": "Nhãn: đúng (có sử liệu)",
+  "en": "Label: true (documented)"
+ },
+ "tky_label_disputed": {
+  "vi": "Nhãn: còn tranh luận",
+  "en": "Label: disputed"
+ },
+ "tky_disputed_note": {
+  "vi": "Mốc này theo sử cũ hoặc truyền thống, còn tranh luận.",
+  "en": "This date follows old histories or tradition and is debated."
+ },
+ "tky_c_ask": {
+  "vi": "Sự kiện này thuộc thế kỷ nào? Chạm vào một ô trên thanh thế kỷ.",
+  "en": "Which century is this event in? Tap a cell on the century bar."
+ },
+ "tky_a_ask_now": {
+  "vi": "Sự kiện này cách năm %d bao nhiêu năm?",
+  "en": "How many years before the year %d is this event?"
+ },
+ "tky_a_ask_between": {
+  "vi": "Từ sự kiện A đến sự kiện B cách nhau bao nhiêu năm?",
+  "en": "How many years from event A to event B?"
+ },
+ "tky_ev_a": {
+  "vi": "Sự kiện A",
+  "en": "Event A"
+ },
+ "tky_ev_b": {
+  "vi": "Sự kiện B",
+  "en": "Event B"
+ },
+ "tky_opt": {
+  "vi": "%d năm",
+  "en": "%d years"
+ },
+ "tky_s_ask": {
+  "vi": "Hai sự kiện này cách nhau bao lâu?",
+  "en": "How far apart are these two events?"
+ },
+ "tky_s_lt": {
+  "vi": "Dưới 100 năm",
+  "en": "Under 100 years"
+ },
+ "tky_s_ge": {
+  "vi": "Từ 100 năm trở lên",
+  "en": "100 years or more"
+ },
+ "tky_s_result": {
+  "vi": "Khoảng cách là %d năm: %s.",
+  "en": "The gap is %d years: %s."
+ },
+ "tky_ok": {
+  "vi": "Đúng!",
+  "en": "Correct!"
+ },
+ "tky_no": {
+  "vi": "Chưa đúng. Đáp án: %s.",
+  "en": "Not quite. Answer: %s."
+ },
+ "tky_step_h": {
+  "vi": "Lời giải từng bước",
+  "en": "Step by step"
+ },
+ "tky_step_c_plain": {
+  "vi": "Năm %s = %d x 100 + %d. Còn dư %d nên cộng thêm 1: %d + 1 = %d. Vậy là %s.",
+  "en": "Year %s = %d x 100 + %d. There is a remainder (%d), so add 1: %d + 1 = %d. So it is %s."
+ },
+ "tky_step_c_edge": {
+  "vi": "Năm %s = %d x 100 + 0. Chia hết cho 100 nên đây là năm cuối của thế kỷ, không cộng 1: %d. Vậy là %s.",
+  "en": "Year %s = %d x 100 + 0. It divides exactly by 100, so it is the last year of the century and we do not add 1: %d. So it is %s."
+ },
+ "tky_step_c_bce": {
+  "vi": "Với TCN, lấy số năm rồi tính như trên; năm 1 TCN là năm sát ngay trước năm 1 CN.",
+  "en": "For BCE, take the number of the year and work as above; 1 BCE is the year right before 1 CE."
+ },
+ "tky_step_now_ce": {
+  "vi": "%d - %d = %d năm.",
+  "en": "%d - %d = %d years."
+ },
+ "tky_step_now_bce": {
+  "vi": "Qua mốc Công nguyên: %d + %d - 1 = %d năm. Không có năm 0 nên trừ 1.",
+  "en": "Crossing the Common Era: %d + %d - 1 = %d years. There is no year 0, so subtract 1."
+ },
+ "tky_step_btw_ce": {
+  "vi": "%d - %d = %d năm.",
+  "en": "%d - %d = %d years."
+ },
+ "tky_step_btw_bce": {
+  "vi": "Cùng trước Công nguyên: %d - %d = %d năm.",
+  "en": "Both BCE: %d - %d = %d years."
+ },
+ "tky_step_btw_cross": {
+  "vi": "Qua mốc Công nguyên: %d + %d - 1 = %d năm. Không có năm 0 nên trừ 1.",
+  "en": "Crossing the Common Era: %d + %d - 1 = %d years. There is no year 0, so subtract 1."
+ },
+ "tky_next": {
+  "vi": "Câu tiếp theo",
+  "en": "Next question"
+ },
+ "tky_finish": {
+  "vi": "Xem kết quả",
+  "en": "See result"
+ },
+ "tky_result": {
+  "vi": "Điểm: %d/%d",
+  "en": "Score: %d of %d"
+ },
+ "tky_again": {
+  "vi": "Chơi lại",
+  "en": "Play again"
+ },
+ "tky_to_menu": {
+  "vi": "Chọn kiểu khác",
+  "en": "Pick another game"
+ },
+ "tky_empty": {
+  "vi": "Chưa có dữ liệu sự kiện.",
+  "en": "No event data."
+ },
+ "tky_year_range": {
+  "vi": "%s đến %s (các nguồn ghi khác nhau, game lấy năm đầu)",
+  "en": "%s to %s (sources differ, the game uses the first year)"
+ },
+ "tky_label_draft": {
+  "vi": "Mốc từ mục \"Ngày này\": bản nháp, cần giáo viên kiểm tra",
+  "en": "Date from the \"On this day\" list: draft, needs a teacher's check"
+ },
+ "tky_bce_limit": {
+  "vi": "Lưu ý: ở chế độ thường, các mốc trước Công nguyên đã được xác minh trong dữ liệu đều thuộc thế kỷ %s TCN, nên thanh TCN chỉ có đến thế kỷ đó. Bật chế độ truyền thuyết để gặp các mốc TCN xa hơn.",
+  "en": "Note: in normal mode the verified BCE dates in the data are all in century %s BCE, so the BCE row stops there. Turn on legend mode to meet earlier BCE dates."
+ }
+}

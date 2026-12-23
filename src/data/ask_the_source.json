@@ -1,0 +1,446 @@
+{
+ "_note": "AI draft, needs teacher review. Phrase lists are search keys that must occur verbatim in src/data/people.json (line) or src/data/today.json (text); links point at items of src/data/causes.json. See docs/research/ask_the_source.md. Links are curated (a causes.json item of the SAME event as the card) and are shown only as 'another source says', never as 'this passage answers'. Needs teacher sign-off.",
+ "phrases": {
+  "who": [
+   {
+    "vi": "Thục Phán",
+    "en": "Thuc Phan"
+   },
+   {
+    "vi": "An Dương Vương",
+    "en": "An Duong Vuong"
+   },
+   {
+    "vi": "Lê Văn Hưu",
+    "en": "Le Van Huu"
+   },
+   {
+    "vi": "Lý Bí",
+    "en": "Ly Bi"
+   },
+   {
+    "vi": "Mai Hắc Đế",
+    "en": "Mai Hac De"
+   },
+   {
+    "vi": "Phùng Hưng",
+    "en": "Phung Hung"
+   },
+   {
+    "vi": "Phùng An",
+    "en": "Phung An"
+   },
+   {
+    "vi": "Dương Đình Nghệ",
+    "en": "Duong Dinh Nghe"
+   },
+   {
+    "vi": "Ngô Quyền",
+    "en": "Ngo Quyen"
+   },
+   {
+    "vi": "Đinh Bộ Lĩnh",
+    "en": "Dinh Bo Linh"
+   },
+   {
+    "vi": "Dương Vân Nga",
+    "en": "Duong Van Nga"
+   },
+   {
+    "vi": "Lê Hoàn",
+    "en": "Le Hoan"
+   },
+   {
+    "vi": "Lý Thường Kiệt",
+    "en": "Ly Thuong Kiet"
+   },
+   {
+    "vi": "Trần Thái Tông",
+    "en": "Tran Thai Tong"
+   },
+   {
+    "vi": "Hưng Đạo Vương",
+    "en": "Hung Dao Vuong"
+   },
+   {
+    "vi": "Trần Thiếu Đế",
+    "en": "Tran Thieu De"
+   },
+   {
+    "vi": "Nguyễn Ánh",
+    "en": "Nguyen Anh"
+   },
+   {
+    "vi": "Nguyễn Tri Phương",
+    "en": "Nguyen Tri Phuong"
+   },
+   {
+    "vi": "Hàm Nghi",
+    "en": "Ham Nghi"
+   },
+   {
+    "vi": "Phan Đình Phùng",
+    "en": "Phan Dinh Phung"
+   },
+   {
+    "vi": "Nguyễn Thái Học",
+    "en": "Nguyen Thai Hoc"
+   },
+   {
+    "vi": "Võ Nguyên Giáp",
+    "en": "Vo Nguyen Giap"
+   },
+   {
+    "vi": "Nguyễn Tất Thành",
+    "en": "Nguyen Tat Thanh"
+   },
+   {
+    "vi": "Dương Văn Minh",
+    "en": "Duong Van Minh"
+   },
+   {
+    "vi": "Bảo Đại",
+    "en": "Bao Dai"
+   },
+   {
+    "vi": "Đờ Cát-xtơ-ri",
+    "en": "de Castries"
+   },
+   {
+    "vi": "Quang Trung",
+    "en": "Quang Trung"
+   },
+   {
+    "vi": "Chủ tịch Hồ Chí Minh",
+    "en": "President Ho Chi Minh"
+   }
+  ],
+  "where": [
+   {
+    "vi": "Cổ Loa",
+    "en": "Co Loa"
+   },
+   {
+    "vi": "Ái Châu",
+    "en": "Ai Chau"
+   },
+   {
+    "vi": "Đại La",
+    "en": "Dai La"
+   },
+   {
+    "vi": "Vạn An",
+    "en": "Van An"
+   },
+   {
+    "vi": "Đà Nẵng",
+    "en": "Da Nang"
+   },
+   {
+    "vi": "Hương Khê",
+    "en": "Huong Khe"
+   },
+   {
+    "vi": "Vũ Quang",
+    "en": "Vu Quang"
+   },
+   {
+    "vi": "Hà Nội",
+    "en": "Hanoi"
+   },
+   {
+    "vi": "Huế",
+    "en": "Hue"
+   },
+   {
+    "vi": "Sài Gòn",
+    "en": "Saigon"
+   },
+   {
+    "vi": "Pa-ri",
+    "en": "Paris"
+   },
+   {
+    "vi": "Yên Bái",
+    "en": "Yen Bai"
+   },
+   {
+    "vi": "Vinh - Bến Thủy",
+    "en": "Vinh - Ben Thuy"
+   },
+   {
+    "vi": "Hưng Nguyên",
+    "en": "Hung Nguyen"
+   },
+   {
+    "vi": "Quảng trường Ba Đình",
+    "en": "Ba Dinh Square"
+   },
+   {
+    "vi": "Ngọ Môn",
+    "en": "Ngo Mon"
+   },
+   {
+    "vi": "Phú Xuân",
+    "en": "Phu Xuan"
+   },
+   {
+    "vi": "Thanh Hóa",
+    "en": "Thanh Hoa"
+   },
+   {
+    "vi": "Buôn Ma Thuột",
+    "en": "Buon Ma Thuot"
+   },
+   {
+    "vi": "Tây Nguyên",
+    "en": "Central Highlands"
+   },
+   {
+    "vi": "toàn bộ Nam Kỳ",
+    "en": "all of Cochinchina"
+   },
+   {
+    "vi": "Gia Định",
+    "en": "Gia Dinh"
+   },
+   {
+    "vi": "Bắc Kỳ",
+    "en": "Tonkin"
+   },
+   {
+    "vi": "Côn Lôn",
+    "en": "Con Lon"
+   },
+   {
+    "vi": "bến Nhà Rồng",
+    "en": "Nha Rong wharf"
+   },
+   {
+    "vi": "Mác-xây",
+    "en": "Marseille"
+   },
+   {
+    "vi": "Thăng Long",
+    "en": "Thang Long"
+   },
+   {
+    "vi": "Hải Phòng",
+    "en": "Hai Phong"
+   },
+   {
+    "vi": "Trường Sơn",
+    "en": "Truong Son"
+   },
+   {
+    "vi": "vĩ tuyến 17",
+    "en": "17th parallel"
+   },
+   {
+    "vi": "Ngọc Hồi",
+    "en": "Ngoc Hoi"
+   }
+  ],
+  "sure": [
+   {
+    "vi": "Theo sử cũ",
+    "en": "Old histories say"
+   },
+   {
+    "vi": "Theo nhiều sách",
+    "en": "According to many books"
+   },
+   {
+    "vi": "Sách cũ kể",
+    "en": "Later books say"
+   },
+   {
+    "vi": "Theo Đại Việt sử ký toàn thư",
+    "en": "According to the Dai Viet su ky toan thu"
+   },
+   {
+    "vi": "Các sử gia thường coi",
+    "en": "Historians often call"
+   },
+   {
+    "vi": "các nguồn ghi ngày bắt đầu và kết thúc hội nghị hơi khác nhau",
+    "en": "sources give slightly different start and end dates"
+   },
+   {
+    "vi": "được lấy làm ngày truyền thống",
+    "en": "is the traditional day"
+   },
+   {
+    "vi": "Sách giáo khoa coi đây là",
+    "en": "Textbooks treat it as"
+   },
+   {
+    "vi": "theo sử Việt Nam",
+    "en": "in Vietnamese accounts"
+   },
+   {
+    "vi": "còn nhiều nơi ở nước ngoài gọi là",
+    "en": "abroad it is often called"
+   },
+   {
+    "vi": "được Đại hội III (tháng 9/1960) chọn làm ngày kỷ niệm",
+    "en": "was fixed as the anniversary by the Third National Congress (September 1960)"
+   }
+  ],
+  "result": [
+   {
+    "vi": "thất bại",
+    "en": "failed"
+   },
+   {
+    "vi": "xử tử",
+    "en": "executed"
+   },
+   {
+    "vi": "bị bắt",
+    "en": "captured"
+   },
+   {
+    "vi": "các cứ điểm cuối cùng bị chiếm",
+    "en": "the last strongpoints fell"
+   },
+   {
+    "vi": "tuyên bố đầu hàng",
+    "en": "announced surrender"
+   },
+   {
+    "vi": "chiến tranh kết thúc",
+    "en": "the war ended"
+   },
+   {
+    "vi": "nhiều người chết",
+    "en": "very many were killed"
+   },
+   {
+    "vi": "mở đầu cao trào Xô viết Nghệ - Tĩnh",
+    "en": "opening the Nghe-Tinh Soviets movement"
+   },
+   {
+    "vi": "Pháp có quyền kiểm soát toàn bộ Nam Kỳ",
+    "en": "France gained authority over all of Cochinchina"
+   },
+   {
+    "vi": "Pháp công nhận độc lập",
+    "en": "France recognised Viet Nam's independence"
+   },
+   {
+    "vi": "được đổi tên thành Thành phố Hồ Chí Minh",
+    "en": "was renamed Ho Chi Minh City"
+   },
+   {
+    "vi": "mở đầu triều Nguyễn",
+    "en": "starting the Nguyen dynasty"
+   },
+   {
+    "vi": "loạn chấm dứt",
+    "en": "the chaos ended"
+   },
+   {
+    "vi": "Tàu cập cảng Mác-xây",
+    "en": "The ship reached Marseille"
+   },
+   {
+    "vi": "công nhận quyền cai trị của Pháp",
+    "en": "recognising French rule"
+   },
+   {
+    "vi": "công nhận quyền bảo hộ",
+    "en": "recognised a French protectorate"
+   },
+   {
+    "vi": "xác nhận quyền bảo hộ",
+    "en": "confirmed the French protectorate"
+   },
+   {
+    "vi": "đồn Ngọc Hồi bị phá",
+    "en": "the Ngoc Hoi fort was broken"
+   },
+   {
+    "vi": "quan Đường bị loại bỏ",
+    "en": "the Tang governor was removed"
+   },
+   {
+    "vi": "Tổng khởi nghĩa trong cả nước kéo dài",
+    "en": "General Uprising across the country ran"
+   }
+  ]
+ },
+ "links": {
+  "why": {
+   "p:trung_sisters": "han_ruling",
+   "p:le_hoan": "le_hoan_throne",
+   "p:ly_cong_uan": "dai_la_why",
+   "t:dbp_end_1954": "dbp_key"
+  },
+  "result": {
+   "p:trung_sisters": "rebel_end43",
+   "p:ly_thuong_kiet": "nhu_nguyet",
+   "p:quang_trung": "ngoc_hoi",
+   "t:paris_1973": "paris",
+   "t:ngochoi_1789": "ngoc_hoi",
+   "t:nhamtuat_1862": "nhamtuat",
+   "t:reunify_1976": "unify1976",
+   "t:geneva_end_1954": "geneva",
+   "t:tuyenngon_1945": "quoc_khanh",
+   "t:hungnguyen_1930": "hung_nguyen",
+   "t:khoan10_1988": "doimoi_law",
+   "t:fdi_1987": "doimoi_law"
+  }
+ },
+ "hints": {
+  "who": [
+   "bia",
+   "su_sach"
+  ],
+  "when": [
+   "bia",
+   "su_sach"
+  ],
+  "where": [
+   "khao_co",
+   "bia"
+  ],
+  "why": [
+   "su_sach"
+  ],
+  "result": [
+   "su_sach",
+   "bia"
+  ],
+  "sure": [
+   "khao_co",
+   "su_sach"
+  ]
+ },
+ "hints_modern": {
+  "who": [
+   "hoi_ky",
+   "bao"
+  ],
+  "when": [
+   "van_kien",
+   "bao"
+  ],
+  "where": [
+   "anh",
+   "luu_tru"
+  ],
+  "why": [
+   "hoi_ky",
+   "luu_tru"
+  ],
+  "result": [
+   "van_kien",
+   "bao"
+  ],
+  "sure": [
+   "luu_tru",
+   "hoi_ky"
+  ]
+ }
+}

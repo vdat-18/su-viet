@@ -1,0 +1,17 @@
+{
+ "note": "AI draft, needs teacher review. The symbol kind of each place is a game-side classification of the clue text in places.json (see docs/research/map_legend_reader.md). Places with an uncertain location are not used in direction questions, as an answer to an extreme question, or in the symbol question (symbol_pool).",
+ "symbol_pool": {
+  "capital": ["co_loa", "hoa_lu", "hue", "tay_do"],
+  "battle": ["bach_dang", "chi_lang", "ngoc_hoi", "dong_da", "rach_gam", "dien_bien", "buon_ma_thuot"],
+  "relic": ["lam_son", "song_gianh", "ben_hai", "hoi_an"]
+ },
+ "kinds": {
+  "co_loa": "capital", "hoa_lu": "capital", "hue": "capital", "thang_long": "capital", "tay_do": "capital",
+  "bach_dang": "battle", "chi_lang": "battle", "tot_dong": "battle", "ngoc_hoi": "battle", "dong_da": "battle",
+  "rach_gam": "battle", "dien_bien": "battle", "buon_ma_thuot": "battle", "van_don": "battle",
+  "nhu_nguyet": "battle", "da_nang": "battle",
+  "hat_mon": "relic", "me_linh": "relic", "nui_nua": "relic", "da_trach": "relic", "duong_lam": "relic",
+  "van_an": "relic", "lam_son": "relic", "tay_son": "relic", "yen_bai": "relic", "vu_quang": "relic",
+  "vinh": "relic", "song_gianh": "relic", "ben_hai": "relic", "hoi_an": "relic", "sai_gon": "relic"
+ }
+}

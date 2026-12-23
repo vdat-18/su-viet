@@ -104,3 +104,7 @@
 - sound_clue (snd_): identify shipped sounds; text mode for muted devices; sound names are the game's own effects.
 - year_ladder (yld_): which came first, 12-rung ladder from exact true years.
 - All AI drafts needing teacher review.
+
+## Round 25 (century_clock, map_legend_reader, ask_the_source)
+- Scouted gaps against the 2018 history curriculum skills: century/BC-AD arithmetic, reading a map legend and directions, asking questions of one source.
+- century_clock (tky_, puzzle), map_legend_reader (ldo_, lookup), ask_the_source (hqs_, creative). All AI drafts needing teacher review; century convention only partly sourced.
