@@ -80,3 +80,8 @@
 - Colour-blind palette option (pal_mode, default unchanged): marks and ally rings follow it; quiz feedback, HP bars and run/coop flashes still to adopt Palette.color.
 - Timeline Twist (tt_): place event cards into a year-sorted row against a bot or hot-seat; deck from today.json true events with exact years only. AI draft, needs teacher review.
 - Still needs a real-Chrome check (docs/chrome-check.md): smoothness, service worker, offline, audio.
+
+## Round 21 (map_trail, proverb_hist)
+- "Tôi là ai?" was NOT built: it duplicates the existing whoami screen.
+- map_trail (mtr_): follow 4 marches on the sketch map; stops are existing places.json entries; disputed stops labelled; Sầm Nghi Đống death cause left out.
+- proverb_hist (prh_): match 12 sayings to a person or event; sources and confidence shown; 2 single-source entries flagged. AI drafts, need teacher review.

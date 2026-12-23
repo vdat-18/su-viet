@@ -1,0 +1,158 @@
+{
+ "mtr_title": {
+  "vi": "Dấu chân trên bản đồ",
+  "en": "Footprints on the Map"
+ },
+ "mtr_btn": {
+  "vi": "Dấu chân trên bản đồ",
+  "en": "Footprints on the Map"
+ },
+ "mtr_blurb": {
+  "vi": "Lần theo đường hành quân của các chiến dịch nổi tiếng: chọn đúng chặng kế tiếp, con đường sẽ hiện dần trên bản đồ.",
+  "en": "Follow the route of famous campaigns: pick the right next stop and the path appears on the map."
+ },
+ "mtr_intro": {
+  "vi": "Chọn một hành trình. Mỗi lần, hãy chọn nơi quân đi đến tiếp theo trong ba địa điểm. Đúng thì đoạn đường hiện ra kèm một câu về chặng đó.",
+  "en": "Pick a trail. Each time, choose where the army went next out of three places. A right answer reveals that stretch of road and a one-line fact."
+ },
+ "mtr_start": {
+  "vi": "Bắt đầu",
+  "en": "Start"
+ },
+ "mtr_stops": {
+  "vi": "%d chặng",
+  "en": "%d stops"
+ },
+ "mtr_best": {
+  "vi": "Cao nhất: %d sao",
+  "en": "Best: %d stars"
+ },
+ "mtr_not_done": {
+  "vi": "Chưa hoàn thành",
+  "en": "Not finished yet"
+ },
+ "mtr_label_true": {
+  "vi": "Đã kiểm chứng",
+  "en": "Verified"
+ },
+ "mtr_label_disputed": {
+  "vi": "Có chi tiết còn tranh luận",
+  "en": "Some details debated"
+ },
+ "mtr_progress": {
+  "vi": "Đã hoàn thành %d trên %d hành trình",
+  "en": "%d of %d trails finished"
+ },
+ "mtr_badge_line": {
+  "vi": "Huy hiệu: %s",
+  "en": "Badge: %s"
+ },
+ "mtr_badge_0": {
+  "vi": "Chưa có",
+  "en": "None yet"
+ },
+ "mtr_badge_1": {
+  "vi": "Người lần dấu",
+  "en": "Trail follower"
+ },
+ "mtr_badge_2": {
+  "vi": "Người dẫn đường",
+  "en": "Pathfinder"
+ },
+ "mtr_badge_3": {
+  "vi": "Hướng đạo sử Việt",
+  "en": "Master pathfinder"
+ },
+ "mtr_start_at": {
+  "vi": "Điểm xuất phát: %s",
+  "en": "Start: %s"
+ },
+ "mtr_step": {
+  "vi": "Chặng %d / %d",
+  "en": "Stop %d of %d"
+ },
+ "mtr_score": {
+  "vi": "%d điểm",
+  "en": "%d points"
+ },
+ "mtr_ask": {
+  "vi": "Quân đi đến đâu tiếp theo?",
+  "en": "Where did the army go next?"
+ },
+ "mtr_clue": {
+  "vi": "Gợi ý: %s",
+  "en": "Clue: %s"
+ },
+ "mtr_so_far": {
+  "vi": "Các chặng đã qua",
+  "en": "Stops so far"
+ },
+ "mtr_wrong_1": {
+  "vi": "Chưa đúng. Hãy thử lại một lần nữa.",
+  "en": "Not quite. Try once more."
+ },
+ "mtr_wrong_2": {
+  "vi": "Chưa đúng. Đáp án được hiện ra để bạn ghi nhớ.",
+  "en": "Not quite. The answer is shown so you can remember it."
+ },
+ "mtr_right_1": {
+  "vi": "Đúng ngay lần đầu!",
+  "en": "Right on the first try!"
+ },
+ "mtr_right_2": {
+  "vi": "Đúng rồi!",
+  "en": "Correct!"
+ },
+ "mtr_missed": {
+  "vi": "Chặng này không được điểm.",
+  "en": "No points for this stop."
+ },
+ "mtr_next": {
+  "vi": "Chặng kế tiếp",
+  "en": "Next stop"
+ },
+ "mtr_finish": {
+  "vi": "Xem kết quả",
+  "en": "See the result"
+ },
+ "mtr_done": {
+  "vi": "Hành trình hoàn tất",
+  "en": "Trail complete"
+ },
+ "mtr_result": {
+  "vi": "%d trên %d điểm",
+  "en": "%d of %d points"
+ },
+ "mtr_again": {
+  "vi": "Đi lại hành trình này",
+  "en": "Walk this trail again"
+ },
+ "mtr_other": {
+  "vi": "Chọn hành trình khác",
+  "en": "Other trails"
+ },
+ "mtr_debated": {
+  "vi": "Còn tranh luận: %s",
+  "en": "Debated: %s"
+ },
+ "mtr_sources": {
+  "vi": "Nguồn: %s",
+  "en": "Sources: %s"
+ },
+ "mtr_note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Bản đồ chỉ là hình phác, vị trí gần đúng.",
+  "en": "Draft, needs teacher review. The map is a sketch and positions are approximate."
+ },
+ "mtr_keys": {
+  "vi": "Phím 1, 2, 3 chọn đáp án; Enter xác nhận nút đang chọn.",
+  "en": "Keys 1, 2, 3 pick an answer; Enter confirms the focused button."
+ },
+ "mtr_empty": {
+  "vi": "Chưa có hành trình nào.",
+  "en": "No trails yet."
+ },
+ "mtr_option": {
+  "vi": "%s. %s",
+  "en": "%s. %s"
+ }
+}

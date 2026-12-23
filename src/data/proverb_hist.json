@@ -1,0 +1,367 @@
+{
+ "note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Nội dung do AI soạn từ các nguồn công khai (xem docs/research/proverb_hist.md). Nhãn: đã kiểm chứng, truyền khẩu, truyền thuyết, còn tranh luận. Câu cổ là văn bản công cộng; câu hiện đại chỉ trích ngắn.",
+  "en": "Draft, needs a teacher's review. AI-written from public sources (see docs/research/proverb_hist.md). Labels: verified, tradition, legend, debated. Classical lines are public domain; modern ones are short quotations only."
+ },
+ "items": [
+  {
+   "id": "nam_quoc",
+   "saying": {
+    "vi": "Nam quốc sơn hà Nam đế cư, Tiệt nhiên định phận tại thiên thư.",
+    "en": "The mountains and rivers of the South belong to the Southern Emperor; their place is plainly written in heaven's book."
+   },
+   "who": {
+    "vi": "Cuộc kháng chiến chống Tống ở sông Như Nguyệt",
+    "en": "The resistance to the Song at the Nhu Nguyet river"
+   },
+   "when": {
+    "vi": "1077 (hoặc 981, tùy thuyết)",
+    "en": "1077 (or 981, depending on the theory)"
+   },
+   "label": "disputed",
+   "confidence": "medium",
+   "single_source": false,
+   "context": {
+    "vi": "Bài thơ bốn câu bằng chữ Hán được ngâm lên trong cuộc chiến chống quân Tống bên sông Như Nguyệt, nói rằng sông núi nước Nam có chủ riêng. Sách giáo khoa nhiều năm ghi tác giả là Lý Thường Kiệt, nhưng nay nhiều sách ghi khuyết danh: có thuyết gắn bài thơ với năm 981 thời Lê Đại Hành, có thuyết đề nghị thiền sư Pháp Thuận, chưa có kết luận chung.",
+    "en": "This four-line poem in classical Chinese was recited during the war against the Song army by the Nhu Nguyet river and says that the South has its own ruler. For years textbooks named Ly Thuong Kiet as the author, but many now list it as anonymous: one theory ties it to 981 under Le Dai Hanh, another proposes the monk Phap Thuan. There is no agreed answer."
+   },
+   "note": {
+    "vi": "Tác giả và năm còn tranh luận; vì vậy trò chơi ghép câu thơ với cuộc kháng chiến, không ghép với một tác giả.",
+    "en": "Author and date are debated, so the game matches the poem to the resistance, not to one author."
+   },
+   "sources": [
+    "Wikipedia (en): Nam quốc sơn hà",
+    "Báo Văn hóa (baovanhoa.vn): Ghi tác giả khuyết danh cho bài thơ Nam quốc sơn hà",
+    "Báo Pháp luật (baophapluat.vn): bản tuyên ngôn độc lập đầu tiên"
+   ]
+  },
+  {
+   "id": "binh_ngo",
+   "saying": {
+    "vi": "Việc nhân nghĩa cốt ở yên dân, Quân điếu phạt trước lo trừ bạo.",
+    "en": "A righteous cause is about giving the people peace; an army that punishes wrong must first rid the land of tyranny."
+   },
+   "who": {
+    "vi": "Nguyễn Trãi, Bình Ngô đại cáo",
+    "en": "Nguyen Trai, the Proclamation of Victory over the Ngo"
+   },
+   "when": {
+    "vi": "1428",
+    "en": "1428"
+   },
+   "label": "true",
+   "confidence": "high",
+   "single_source": false,
+   "context": {
+    "vi": "Bình Ngô đại cáo do Nguyễn Trãi soạn bằng chữ Hán, thay lời Lê Lợi, để tuyên bố cuộc kháng chiến chống quân Minh đã thắng lợi và nước Đại Việt độc lập. Hai câu mở đầu nêu lẽ chính nghĩa: đánh giặc là để dân được yên.",
+    "en": "Nguyen Trai wrote the Binh Ngo dai cao in classical Chinese, in Le Loi's name, to announce victory in the war against the Ming and the independence of Dai Viet. The opening two lines state the just cause: one fights in order that the people may live in peace."
+   },
+   "sources": [
+    "Wikipedia (en): Bình Ngô đại cáo",
+    "Wikipedia (vi): Nguyễn Trãi",
+    "Báo Đại biểu Nhân dân: Tư tưởng thân dân của Nguyễn Trãi"
+   ]
+  },
+  {
+   "id": "thu_do",
+   "saying": {
+    "vi": "Đầu thần chưa rơi xuống đất, xin bệ hạ đừng lo.",
+    "en": "While my head is still on my shoulders, Your Majesty need not worry."
+   },
+   "who": {
+    "vi": "Trần Thủ Độ, nói với vua Trần Thái Tông",
+    "en": "Tran Thu Do, speaking to King Tran Thai Tong"
+   },
+   "when": {
+    "vi": "kháng chiến Mông Cổ lần thứ nhất (khoảng 1258)",
+    "en": "the first Mongol invasion (about 1258)"
+   },
+   "label": "true",
+   "confidence": "medium",
+   "single_source": false,
+   "context": {
+    "vi": "Khi quân Mông Cổ tiến vào Đại Việt, vua Trần Thái Tông hỏi ý Thái sư Trần Thủ Độ nên đánh hay hàng. Theo Đại Việt sử ký toàn thư, ông đáp câu trên, nghĩa là còn ông thì chưa ai được nghĩ đến chuyện đầu hàng.",
+    "en": "When the Mongol army entered Dai Viet, King Tran Thai Tong asked the chief minister Tran Thu Do whether to fight or surrender. According to the Dai Viet su ky toan thu he gave this answer: while he lived, nobody should think of surrender."
+   },
+   "note": {
+    "vi": "Năm 1258 là suy ra từ cuộc xâm lược lần thứ nhất; các nguồn tìm được không ghi năm cụ thể. Chữ trong các bản dịch có thể hơi khác.",
+    "en": "The year 1258 is inferred from the first invasion; the sources found give no exact year. Wording differs slightly between translations."
+   },
+   "sources": [
+    "Đại Việt sử ký toàn thư, tập II, tr. 28 (NXB Khoa học xã hội, 1998), theo trích dẫn của Dân Việt",
+    "Dân Việt (danviet.vn): Thái sư Trần Thủ Độ, đầu thần chưa rơi xuống đất",
+    "Wikipedia (en): Trần Thủ Độ"
+   ]
+  },
+  {
+   "id": "hich",
+   "saying": {
+    "vi": "Ta thường tới bữa quên ăn, nửa đêm vỗ gối, ruột đau như cắt.",
+    "en": "I often forget to eat, I strike my pillow at midnight, my heart aches as if cut."
+   },
+   "who": {
+    "vi": "Trần Quốc Tuấn (Trần Hưng Đạo), Hịch tướng sĩ",
+    "en": "Tran Quoc Tuan (Tran Hung Dao), the Call to the Officers"
+   },
+   "when": {
+    "vi": "khoảng 1284, trước cuộc kháng chiến Nguyên – Mông lần hai",
+    "en": "about 1284, before the second war against the Mongol-Yuan"
+   },
+   "label": "true",
+   "confidence": "medium",
+   "single_source": false,
+   "context": {
+    "vi": "Hịch tướng sĩ là bài văn Trần Quốc Tuấn viết cho các tướng dưới quyền khi quân Nguyên – Mông sắp xâm lược lần nữa. Ông nói nỗi đau và lòng căm giận quân thù của mình để khuyên tướng sĩ học binh thư và sẵn sàng chiến đấu.",
+    "en": "The Hich tuong si was a text Tran Quoc Tuan wrote for his officers as the Mongol-Yuan prepared to invade again. He spoke of his own pain and anger at the enemy to urge the officers to study the military books and be ready to fight."
+   },
+   "note": {
+    "vi": "Nguồn tìm được chủ yếu là tài liệu học tập; nên đối chiếu bản chú giải học thuật.",
+    "en": "The sources found are mostly study materials; check an academic edition."
+   },
+   "sources": [
+    "RFA tiếng Việt: Hịch Tướng Sĩ",
+    "loigiaihay.com: Văn bản Hịch tướng sĩ (Trần Quốc Tuấn)",
+    "vietjack.com: Hịch tướng sĩ, tác giả tác phẩm"
+   ]
+  },
+  {
+   "id": "quoc_toan",
+   "saying": {
+    "vi": "Phá cường địch, báo hoàng ân.",
+    "en": "Defeat the strong enemy, repay the Emperor's grace."
+   },
+   "who": {
+    "vi": "Trần Quốc Toản, lá cờ sáu chữ",
+    "en": "Tran Quoc Toan and his six-character banner"
+   },
+   "when": {
+    "vi": "khoảng 1282–1285",
+    "en": "about 1282-1285"
+   },
+   "label": "disputed",
+   "confidence": "low",
+   "single_source": false,
+   "context": {
+    "vi": "Trần Quốc Toản là một thiếu niên hoàng tộc nhà Trần, tương truyền không được dự hội nghị Bình Than vì còn nhỏ nên tự lập đội quân riêng và treo lá cờ có sáu chữ này. Cảnh bóp nát quả cam và lá cờ nổi tiếng nhờ truyện Lá cờ thêu sáu chữ vàng của Nguyễn Huy Tưởng, nên các chi tiết có thể là sáng tạo văn học.",
+    "en": "Tran Quoc Toan was a young prince of the Tran family. By tradition he was kept out of the Binh Than conference for being too young, raised his own band and flew a banner with these six characters. The crushed orange and the banner are famous from Nguyen Huy Tuong's novel, so such details may be literary invention."
+   },
+   "note": {
+    "vi": "Cần kiểm tra thêm trong chính sử; nguồn tìm được là sách học tập và Wikipedia.",
+    "en": "Needs checking in the chronicles; the sources found are study materials and Wikipedia."
+   },
+   "sources": [
+    "Wikipedia (en): Trần Quốc Toản",
+    "VnExpress: Lá cờ thêu sáu chữ vàng",
+    "loigiaihay.com: bài tập về Trần Quốc Toản"
+   ]
+  },
+  {
+   "id": "dien_hong",
+   "saying": {
+    "vi": "Đánh!",
+    "en": "Fight!"
+   },
+   "who": {
+    "vi": "Các bô lão ở hội nghị Diên Hồng",
+    "en": "The elders at the Dien Hong conference"
+   },
+   "when": {
+    "vi": "cuối 1284",
+    "en": "late 1284"
+   },
+   "label": "true",
+   "confidence": "medium",
+   "single_source": false,
+   "context": {
+    "vi": "Khi quân Nguyên chuẩn bị xâm lược lần hai, Thượng hoàng Trần Thánh Tông mời các phụ lão trong nước họp ở thềm điện Diên Hồng, ban yến và hỏi nên đánh hay hòa. Đại Việt sử ký toàn thư chép các phụ lão đồng thanh đáp: đánh.",
+    "en": "As the Yuan prepared a second invasion, Retired Emperor Tran Thanh Tong invited the country's elders to the steps of the Dien Hong hall, gave a banquet and asked whether to fight or make peace. The Dai Viet su ky toan thu records that the elders answered with one voice: fight."
+   },
+   "note": {
+    "vi": "Một số bản dịch đặt sự kiện gần năm 1285; các bài báo tìm được là bài phổ thông.",
+    "en": "Some translations put it near 1285; the articles found are popular writing."
+   },
+   "sources": [
+    "Đại Việt sử ký toàn thư, bản kỷ quyển 5 (theo Báo Đại biểu Nhân dân)",
+    "Tuổi Trẻ: Tinh thần Diên Hồng sống mãi",
+    "Wikipedia (en): Mongol invasions of Vietnam"
+   ]
+  },
+  {
+   "id": "binh_trong",
+   "saying": {
+    "vi": "Ta thà làm quỷ nước Nam, còn hơn làm vương đất Bắc.",
+    "en": "I would rather be a ghost of the South than a king of the North."
+   },
+   "who": {
+    "vi": "Trần Bình Trọng, khi bị quân Nguyên bắt",
+    "en": "Tran Binh Trong, when captured by the Yuan army"
+   },
+   "when": {
+    "vi": "1285",
+    "en": "1285"
+   },
+   "label": "tradition",
+   "confidence": "low",
+   "single_source": false,
+   "context": {
+    "vi": "Tháng 2 năm 1285, quân của Trần Bình Trọng bị đánh bại gần Đà Mạc và ông bị quân Thoát Hoan bắt. Theo kể lại, ông từ chối lời dụ làm vương ở phương Bắc và đáp bằng câu này rồi bị giết.",
+    "en": "In February 1285 Tran Binh Trong's troops were beaten near Da Mac and he was captured by Toghan's army. As the story goes, he refused an offer of a kingship in the North, gave this reply and was put to death."
+   },
+   "note": {
+    "vi": "Chỉ tìm được nguồn thứ cấp; chưa xác nhận câu nói có trong Toàn thư.",
+    "en": "Only secondary sources were found; the line is not confirmed in the Toan thu."
+   },
+   "sources": [
+    "Wikipedia (vi, en): Trần Bình Trọng",
+    "Báo Tri thức trực tuyến (znews.vn)"
+   ]
+  },
+  {
+   "id": "trieu",
+   "saying": {
+    "vi": "Tôi muốn cưỡi cơn gió mạnh, đạp luồng sóng dữ, chém cá kình ở biển Đông.",
+    "en": "I want to ride the strong wind and tread the fierce waves, to slay the great whale of the Eastern Sea."
+   },
+   "who": {
+    "vi": "Bà Triệu (Triệu Thị Trinh)",
+    "en": "Lady Trieu (Trieu Thi Trinh)"
+   },
+   "when": {
+    "vi": "năm 248",
+    "en": "248"
+   },
+   "label": "legend",
+   "confidence": "low",
+   "single_source": false,
+   "context": {
+    "vi": "Bà Triệu lãnh đạo cuộc khởi nghĩa chống nhà Ngô ở vùng Cửu Chân năm 248. Câu nói nổi tiếng này được dẫn từ Việt Nam sử lược của Trần Trọng Kim, viết đầu thế kỷ XX; chưa tìm thấy trong sử liệu cổ, nên chỉ nên xem là lời truyền lại.",
+    "en": "Lady Trieu led an uprising against the Wu in the Cuu Chan region in 248. This famous line is cited from Tran Trong Kim's Viet Nam su luoc, written in the early 20th century; it was not found in older sources, so treat it as a handed-down saying."
+   },
+   "note": {
+    "vi": "Các bản chép khác nhau (cá kình / cá trường kình).",
+    "en": "Versions differ (ca kinh / ca truong kinh)."
+   },
+   "sources": [
+    "Wikipedia (en): Lady Triệu",
+    "Việt Nam sử lược (Trần Trọng Kim), theo trích dẫn trên Civilization wiki",
+    "Viện bảo tàng Thanh Hóa: Lady Triệu (226-248)"
+   ]
+  },
+  {
+   "id": "trung_truc",
+   "saying": {
+    "vi": "Bao giờ người Tây nhổ hết cỏ nước Nam thì mới hết người Nam đánh Tây.",
+    "en": "Only when the Westerners have pulled up all the grass of the South will the Southerners stop fighting the Westerners."
+   },
+   "who": {
+    "vi": "Nguyễn Trung Trực, trước khi bị xử tử",
+    "en": "Nguyen Trung Truc, before his execution"
+   },
+   "when": {
+    "vi": "1868",
+    "en": "1868"
+   },
+   "label": "tradition",
+   "confidence": "low",
+   "single_source": false,
+   "context": {
+    "vi": "Nguyễn Trung Trực lãnh đạo nghĩa quân đánh Pháp ở Nam Bộ, nổi tiếng với việc đốt tàu của Pháp trên sông Nhật Tảo. Các nguồn thống nhất ông bị xử tử ở Rạch Giá ngày 27 tháng 10 năm 1868; câu nói trên được gán cho ông khi ấy.",
+    "en": "Nguyen Trung Truc led fighters against the French in the South and is known for burning a French ship on the Nhat Tao river. Sources agree he was executed at Rach Gia on 27 October 1868; the line above is attributed to him at that time."
+   },
+   "note": {
+    "vi": "Không tìm thấy tư liệu đương thời ghi nguyên văn câu nói.",
+    "en": "No contemporary record of the exact words was found."
+   },
+   "sources": [
+    "Wikipedia (en): Nguyễn Trung Trực",
+    "VietnamPlus: Kỷ niệm ngày hy sinh anh hùng Nguyễn Trung Trực"
+   ]
+  },
+  {
+   "id": "truong_son",
+   "saying": {
+    "vi": "Dù phải đốt cháy cả dãy Trường Sơn cũng phải giành cho được độc lập.",
+    "en": "Even if we must burn the whole Truong Son range, we must win independence."
+   },
+   "who": {
+    "vi": "Hồ Chí Minh, trước Tổng khởi nghĩa",
+    "en": "Ho Chi Minh, before the General Uprising"
+   },
+   "when": {
+    "vi": "1945",
+    "en": "1945"
+   },
+   "label": "disputed",
+   "confidence": "low",
+   "single_source": true,
+   "context": {
+    "vi": "Năm 1945, khi thời cơ khởi nghĩa tới, câu nói này được dẫn lại như thể hiện quyết tâm giành độc lập của Chủ tịch Hồ Chí Minh. Chúng tôi chỉ tìm được một bài báo dẫn câu này, không nêu xuất xứ cụ thể, nên chưa xác minh được nguyên văn và hoàn cảnh.",
+    "en": "In 1945, as the moment for the uprising came, this line is quoted as showing Ho Chi Minh's determination to win independence. We found only one article quoting it, with no exact source, so the wording and setting are unverified."
+   },
+   "note": {
+    "vi": "Chỉ một nguồn, chưa kiểm chứng với tư liệu gốc.",
+    "en": "Single source, not checked against a primary text."
+   },
+   "sources": [
+    "Thương hiệu Công luận (thuonghieucongluan.com.vn): Chủ tịch Hồ Chí Minh biểu tượng cho khát vọng độc lập, tự do"
+   ]
+  },
+  {
+   "id": "doc_lap_1966",
+   "saying": {
+    "vi": "Không có gì quý hơn độc lập, tự do.",
+    "en": "Nothing is more precious than independence and freedom."
+   },
+   "who": {
+    "vi": "Hồ Chí Minh, lời kêu gọi ngày 17-7-1966",
+    "en": "Ho Chi Minh, the appeal of 17 July 1966"
+   },
+   "when": {
+    "vi": "17-7-1966",
+    "en": "17 July 1966"
+   },
+   "label": "true",
+   "confidence": "high",
+   "single_source": false,
+   "context": {
+    "vi": "Giữa lúc chiến tranh chống Mỹ ngày càng ác liệt, ngày 17-7-1966 Chủ tịch Hồ Chí Minh ra lời kêu gọi đồng bào và chiến sĩ cả nước, đưa ra câu này làm chân lý và khẩu hiệu hành động. Lời kêu gọi được báo Nhân Dân đăng và Đài Tiếng nói Việt Nam phát trong ngày.",
+    "en": "As the war against the United States grew fiercer, on 17 July 1966 President Ho Chi Minh issued an appeal to the people and soldiers, putting this line forward as a truth and a slogan. The appeal was printed in Nhan Dan and broadcast by the Voice of Vietnam the same day."
+   },
+   "sources": [
+    "Lịch sử Việt Nam (lsvn.vn): 55 năm ngày Bác Hồ ra lời kêu gọi",
+    "Báo Nhân Dân: Khẳng định chân lý Không có gì quý hơn độc lập, tự do",
+    "Wilson Center Digital Archive: Ho Chi Minh's Appeal to the Vietnamese Nation"
+   ]
+  },
+  {
+   "id": "toan_quoc_1946",
+   "saying": {
+    "vi": "Ta phải hy sinh đến giọt máu cuối cùng, để giữ gìn đất nước.",
+    "en": "We must sacrifice to the last drop of blood to protect the country."
+   },
+   "who": {
+    "vi": "Hồ Chí Minh, Lời kêu gọi toàn quốc kháng chiến",
+    "en": "Ho Chi Minh, the Appeal for Nationwide Resistance"
+   },
+   "when": {
+    "vi": "19-12-1946",
+    "en": "19 December 1946"
+   },
+   "label": "true",
+   "confidence": "medium",
+   "single_source": true,
+   "context": {
+    "vi": "Cuối năm 1946, quan hệ với Pháp đổ vỡ. Ngày 18 và 19-12-1946 Thường vụ Trung ương Đảng họp khẩn ở Vạn Phúc, Hà Đông, dưới sự chủ trì của Hồ Chí Minh và quyết định phát động kháng chiến toàn quốc. Lời kêu gọi được ban ra ngày 19-12-1946.",
+    "en": "At the end of 1946 relations with France broke down. On 18 and 19 December 1946 the Party's Standing Committee met urgently at Van Phuc, Ha Dong, under Ho Chi Minh and decided to launch nationwide resistance. The appeal was issued on 19 December 1946."
+   },
+   "note": {
+    "vi": "Câu trích chỉ khớp với một nguồn tìm được; nên đối chiếu Hồ Chí Minh toàn tập.",
+    "en": "The quoted line matched only one source found; check the Collected Works."
+   },
+   "sources": [
+    "Nhân Dân: Chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến",
+    "Bảo tàng Cần Thơ: Lời kêu gọi Toàn quốc kháng chiến (QR)"
+   ]
+  }
+ ]
+}

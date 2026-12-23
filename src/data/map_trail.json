@@ -1,0 +1,98 @@
+{
+ "_doc": "Dau chan tren ban do (map_trail). AI draft, needs teacher review. Every stop is a place id of src/data/places.json (so coordinates come from there, rough sketch positions); dates and one-line facts are only those already in docs/research/campaign_maps.md (two sources each) or re-checked in docs/research/map_trail.md. Stop 0 is the start and is shown; the player finds stops 1..n-1 in order. key = sortable yyyymmdd (month or day 00 when only the month/year is known), must not decrease. label: true | disputed. A stop with disputed=true carries a note.",
+ "routes": [
+  {
+   "id": "quangtrung1789",
+   "label": "true",
+   "view": "all",
+   "title": {"vi": "Quang Trung hành quân ra Bắc, 1788-1789", "en": "Quang Trung's march north, 1788-1789"},
+   "intro": {"vi": "Cuối năm 1788 quân Thanh vào Thăng Long. Nguyễn Huệ lên ngôi Quang Trung rồi dẫn quân từ Phú Xuân ra Bắc. Hãy lần theo các chặng đường.", "en": "In late 1788 a Qing army entered Thang Long. Nguyen Hue took the name Quang Trung and led his army north from Phu Xuan. Follow the stages."},
+   "sources": ["en.wikipedia.org: Battle of Ngoc Hoi-Dong Da", "vietsu.org: Quang Trung dai pha quan Thanh nam 1789", "nguoikesu.com: Tran Ngoc Hoi - Dong Da nam 1789"],
+   "stops": [
+    {"place": "hue", "name": {"vi": "Phú Xuân (Huế)", "en": "Phu Xuan (Hue)"}, "date": {"vi": "Tháng 12 năm 1788", "en": "December 1788"}, "key": 17881200,
+     "hint": {"vi": "Kinh đô của Tây Sơn ở miền Trung, nơi bắt đầu cuộc hành quân.", "en": "The Tay Son capital in the centre, where the march began."},
+     "fact": {"vi": "Nguyễn Huệ lên ngôi, lấy niên hiệu Quang Trung, rồi cho quân tiến ra Bắc đánh quân Thanh.", "en": "Nguyen Hue took the reign name Quang Trung and set the army moving north against the Qing."}},
+    {"place": "vinh", "name": {"vi": "Nghệ An (vùng Vinh)", "en": "Nghe An (the Vinh area)"}, "date": {"vi": "Trên đường ra Bắc, trước Tết Kỷ Dậu", "en": "On the way north, before the 1789 Tet"}, "key": 17890105,
+     "hint": {"vi": "Đoàn quân dừng lại ở một xứ miền Trung để tuyển thêm lính.", "en": "The army paused in a province to recruit more soldiers."},
+     "fact": {"vi": "Quang Trung dừng ở Nghệ An một thời gian ngắn để tuyển thêm binh lính.", "en": "Quang Trung paused in Nghe An for a short time to recruit more soldiers."},
+     "disputed": true, "note": {"vi": "Sách chỉ ghi chung là Nghệ An; chấm trên bản đồ (vùng Vinh) chỉ là nơi gần đúng.", "en": "Books only say Nghe An; the dot (the Vinh area) is a rough position."}},
+    {"place": "ngoc_hoi", "name": {"vi": "Ngọc Hồi", "en": "Ngoc Hoi"}, "date": {"vi": "Rạng sáng 30 tháng 1 năm 1789 (mùng 5 Tết)", "en": "Dawn of 30 January 1789 (5th day of Tet)"}, "key": 17890130,
+     "hint": {"vi": "Đồn Thanh kiên cố phía nam Thăng Long, bị đánh vào rạng sáng mùng 5 Tết.", "en": "A strong Qing fort south of Thang Long, attacked at dawn on the 5th day of Tet."},
+     "fact": {"vi": "Quân Tây Sơn, có voi chiến, phá đồn Ngọc Hồi vào rạng sáng.", "en": "The Tay Son army, with war elephants, broke the Ngoc Hoi fort at dawn."}},
+    {"place": "dong_da", "name": {"vi": "Đống Đa", "en": "Dong Da"}, "date": {"vi": "Đầu năm 1789 (Tết Kỷ Dậu)", "en": "Early 1789 (Tet of the Ky Dau year)"}, "key": 17890130,
+     "hint": {"vi": "Một gò đất nay nằm trong nội thành Hà Nội, nơi một đồn Thanh bị hạ.", "en": "A mound now inside Hanoi, where another Qing fort fell."},
+     "fact": {"vi": "Đồn Đống Đa bị hạ; tướng Thanh Sầm Nghi Đống chết ở đó.", "en": "The Dong Da fort fell and the Qing officer Sam Nghi Dong died."}},
+    {"place": "thang_long", "name": {"vi": "Thăng Long (Hà Nội)", "en": "Thang Long (Hanoi)"}, "date": {"vi": "Đầu năm 1789", "en": "Early 1789"}, "key": 17890130,
+     "hint": {"vi": "Kinh thành cũ của Đại Việt, nơi quân Thanh đóng bản doanh.", "en": "The old capital, where the Qing army had its headquarters."},
+     "fact": {"vi": "Tôn Sĩ Nghị bỏ chạy qua sông Hồng, đến mức mất cả ấn tín; Thăng Long được lấy lại.", "en": "Sun Shiyi fled over the Red River, even losing his seal; Thang Long was retaken."}}
+   ]
+  },
+  {
+   "id": "bachdang1288",
+   "label": "true",
+   "view": "north",
+   "title": {"vi": "Mùa xuân 1288: từ Vân Đồn đến Bạch Đằng", "en": "Spring 1288: from Van Don to Bach Dang"},
+   "intro": {"vi": "Năm 1288 quân Nguyên thiếu lương, phải rút lui. Nhà Trần đánh chặn ở từng chặng, cuối cùng là trận thủy chiến trên sông Bạch Đằng. Hành trình ngắn: chỉ ba chặng.", "en": "In 1288 the Yuan army ran short of food and had to retreat. The Tran struck at each stage, ending with the river battle on the Bach Dang. A short trail: only three stops."},
+   "sources": ["en.wikipedia.org: Battle of Bach Dang (1288)", "giaoduc.net.vn: Nhin lai tran chien tren song Bach Dang nam 1288", "vi.wikipedia.org: Tran Bach Dang (1288)"],
+   "stops": [
+    {"place": "van_don", "name": {"vi": "Vân Đồn", "en": "Van Don"}, "date": {"vi": "Đầu năm 1288", "en": "Early 1288"}, "key": 12880100,
+     "hint": {"vi": "Cảng đảo ở vùng biển Đông Bắc.", "en": "An island port off the north-east coast."},
+     "fact": {"vi": "Trần Khánh Dư đánh đoàn thuyền chở lương của quân Nguyên, làm quân Nguyên thiếu lương.", "en": "Tran Khanh Du struck the Yuan supply convoy, leaving the Yuan army short of food."},
+     "disputed": true, "note": {"vi": "Các sách ghi tháng Giêng hoặc giữa tháng 2 năm 1288, và khác nhau về việc thuyền bị đánh chìm hay bị bắt.", "en": "Books give January or mid-February 1288, and differ on whether the ships were sunk or captured."}},
+    {"place": "thang_long", "name": {"vi": "Thăng Long", "en": "Thang Long"}, "date": {"vi": "5 tháng 3 năm 1288", "en": "5 March 1288"}, "key": 12880305,
+     "hint": {"vi": "Kinh thành mà quân Nguyên bỏ lại khi hết lương.", "en": "The capital that the Yuan left when their food ran out."},
+     "fact": {"vi": "Thiếu lương thực, quân Nguyên rút khỏi Thăng Long.", "en": "Short of food, the Yuan army pulled out of Thang Long."}},
+    {"place": "bach_dang", "name": {"vi": "Sông Bạch Đằng", "en": "Bach Dang River"}, "date": {"vi": "9 tháng 4 năm 1288", "en": "9 April 1288"}, "key": 12880409,
+     "hint": {"vi": "Dòng sông nơi Trần Hưng Đạo lại cho cắm cọc, như Ngô Quyền năm 938.", "en": "The river where Tran Hung Dao again set stakes, as Ngo Quyen had in 938."},
+     "fact": {"vi": "Thuyền của Ô Mã Nhi bị nhử vào bãi cọc lúc nước triều rút; hạm đội bị tiêu diệt, Ô Mã Nhi bị bắt.", "en": "Omar's ships were lured onto the stakes as the tide fell; the fleet was destroyed and Omar was captured."}}
+   ]
+  },
+  {
+   "id": "lamson1427",
+   "label": "disputed",
+   "view": "north",
+   "title": {"vi": "Khởi nghĩa Lam Sơn: từ Lam Sơn đến Đông Quan", "en": "The Lam Son uprising: from Lam Son to Dong Quan"},
+   "intro": {"vi": "Đây là các chặng chính của cuộc khởi nghĩa 1418-1427, không phải một đường hành quân liền mạch. Một số ngày tháng trong sách còn khác nhau và được ghi chú.", "en": "These are the main stages of the 1418-1427 uprising, not one continuous march. Some dates differ between books and are noted."},
+   "sources": ["en.wikipedia.org: Lam Son uprising", "en.wikipedia.org: Battle of Tot Dong-Chuc Dong", "en.wikipedia.org: Battle of Chi Lang", "vietnam.vn / vtcnews.vn: Xuong Giang pages"],
+   "stops": [
+    {"place": "lam_son", "name": {"vi": "Lam Sơn", "en": "Lam Son"}, "date": {"vi": "Năm 1418", "en": "1418"}, "key": 14180000,
+     "hint": {"vi": "Quê hương của Lê Lợi ở Thanh Hóa.", "en": "Le Loi's home area in Thanh Hoa."},
+     "fact": {"vi": "Lê Lợi dựng cờ khởi nghĩa chống quân Minh ở Lam Sơn.", "en": "Le Loi raised the banner of revolt against the Ming at Lam Son."}},
+    {"place": "tot_dong", "name": {"vi": "Tốt Động – Chúc Động", "en": "Tot Dong - Chuc Dong"}, "date": {"vi": "7 tháng 11 năm 1426", "en": "7 November 1426"}, "key": 14261107,
+     "hint": {"vi": "Chiến thắng lớn ở gần Hà Nội, khiến Vương Thông phải lui vào thành.", "en": "A big victory near Hanoi that sent Wang Tong back into the citadel."},
+     "fact": {"vi": "Quân Lam Sơn thắng lớn; Vương Thông rút vào thành Đông Quan và bị bao vây.", "en": "The Lam Son army won; Wang Tong retreated into Dong Quan and was besieged."},
+     "disputed": true, "note": {"vi": "Vị trí chính xác của chiến trường không chắc chắn; chấm trên bản đồ là gần đúng. Số quân Minh chết, sách ghi khác nhau, nên không nêu.", "en": "The exact battlefield is uncertain; the dot is rough. Sources differ on Ming losses, so none are given."}},
+    {"place": "chi_lang", "name": {"vi": "Ải Chi Lăng", "en": "Chi Lang Pass"}, "date": {"vi": "Mùa thu năm 1427", "en": "Autumn 1427"}, "key": 14270900,
+     "hint": {"vi": "Ải hiểm trở phía Lạng Sơn, nơi quân cứu viện của nhà Minh bị chặn.", "en": "A narrow pass towards Lang Son where the Ming relief army was stopped."},
+     "fact": {"vi": "Quân cứu viện nhà Minh do Liễu Thăng chỉ huy bị phục kích; Liễu Thăng tử trận.", "en": "The Ming relief army under Liu Sheng was ambushed; Liu Sheng was killed."},
+     "disputed": true, "note": {"vi": "Ngày chính xác khác nhau giữa các sách (cuối tháng 9 hoặc tháng 10 năm 1427), nên chỉ ghi \"mùa thu\".", "en": "The exact day differs between books (late September or October 1427), so only \"autumn\" is given."}},
+    {"place": "thang_long", "name": {"vi": "Đông Quan (Thăng Long)", "en": "Dong Quan (Thang Long)"}, "date": {"vi": "10 tháng 12 năm 1427", "en": "10 December 1427"}, "key": 14271210,
+     "hint": {"vi": "Tên mà nhà Minh đặt cho Thăng Long; nơi diễn ra hội thề cuối cùng.", "en": "The name the Ming gave Thang Long; the place of the final oath."},
+     "fact": {"vi": "Hội thề Đông Quan: Vương Thông rút quân về nước, cuộc kháng chiến kết thúc.", "en": "At the Dong Quan oath Wang Tong withdrew his troops, ending the war."},
+     "disputed": true, "note": {"vi": "Ngày 10 tháng 12 năm 1427 là mốc kết thúc cuộc chiến thường dùng.", "en": "10 December 1427 is the usual end date given for the war."}}
+   ]
+  },
+  {
+   "id": "hcm1975",
+   "label": "true",
+   "view": "all",
+   "title": {"vi": "Mùa xuân 1975: từ Buôn Ma Thuột đến Sài Gòn", "en": "Spring 1975: from Buon Ma Thuot to Saigon"},
+   "intro": {"vi": "Từ trận mở màn ở Tây Nguyên đến ngày 30 tháng 4 năm 1975. Lần theo các thành phố mà cuộc tiến công đi qua: từ Tây Nguyên ra Huế, Đà Nẵng rồi vào Sài Gòn.", "en": "From the opening attack in the Central Highlands to 30 April 1975. Follow the cities it passed through: from the Highlands to Hue and Da Nang, then south to Saigon."},
+   "sources": ["en.wikipedia.org: Ho Chi Minh Campaign", "vnexpress.net / sggp.org.vn: pages on 30 April 1975"],
+   "stops": [
+    {"place": "buon_ma_thuot", "name": {"vi": "Buôn Ma Thuột", "en": "Buon Ma Thuot"}, "date": {"vi": "10 tháng 3 năm 1975", "en": "10 March 1975"}, "key": 19750310,
+     "hint": {"vi": "Thành phố Tây Nguyên nơi cuộc tiến công bắt đầu.", "en": "The Central Highlands city where the offensive began."},
+     "fact": {"vi": "Cuộc tiến công mở màn ở Buôn Ma Thuột.", "en": "The offensive opened with the attack on Buon Ma Thuot."}},
+    {"place": "hue", "name": {"vi": "Huế", "en": "Hue"}, "date": {"vi": "Cuối tháng 3 năm 1975", "en": "End of March 1975"}, "key": 19750330,
+     "hint": {"vi": "Cố đô ở miền Trung, nằm ở phía bắc Đà Nẵng.", "en": "The former imperial capital, north of Da Nang."},
+     "fact": {"vi": "Huế được giải phóng vào cuối tháng 3.", "en": "Hue fell to the PAVN at the end of March."}},
+    {"place": "da_nang", "name": {"vi": "Đà Nẵng", "en": "Da Nang"}, "date": {"vi": "Cuối tháng 3 năm 1975", "en": "End of March 1975"}, "key": 19750330,
+     "hint": {"vi": "Thành phố cảng lớn của miền Trung, được giải phóng ngay sau Huế.", "en": "The big port city of the centre, taken right after Hue."},
+     "fact": {"vi": "Đà Nẵng cũng được giải phóng trước khi tháng 3 kết thúc.", "en": "Da Nang was taken too before March ended."}},
+    {"place": "sai_gon", "name": {"vi": "Sài Gòn", "en": "Saigon"}, "date": {"vi": "30 tháng 4 năm 1975", "en": "30 April 1975"}, "key": 19750430,
+     "hint": {"vi": "Thành phố ở cực Nam, đích của chiến dịch.", "en": "The southern city that was the goal of the campaign."},
+     "fact": {"vi": "Xe tăng tiến vào Dinh Độc Lập; Dương Văn Minh ra lệnh đầu hàng, đất nước thống nhất.", "en": "Tanks reached the Independence Palace; Duong Van Minh ordered the surrender and the country was reunified."}}
+   ]
+  }
+ ]
+}

@@ -103,6 +103,8 @@ const SCENES := {
 	"tour_mode": "res://src/ui/tour_mode.gd",
 	"ho_chi_minh": "res://src/ui/ho_chi_minh.gd",
 	"timeline_twist": "res://src/ui/timeline_twist.gd",
+	"map_trail": "res://src/ui/map_trail.gd",
+	"proverb_hist": "res://src/ui/proverb_hist.gd",
 	"banh_chung": "res://src/ui/banh_chung.gd",
 	"detective": "res://src/ui/detective.gd",
 	"role_story": "res://src/ui/role_story.gd",
