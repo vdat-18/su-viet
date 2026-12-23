@@ -67,3 +67,4 @@
 - New: Quê em, Triều đình, Phụ nữ trong lịch sử, Các dân tộc, Biển đảo, Dạy bạn Nhí; confidence rating logic (opt-in, no settings checkbox yet).
 - Fact-check pass over rounds 10-12 content, Court, Home province, heritage, daily life, poems: corrections and deletions logged in docs/research/*.md. Still AI drafts needing teacher review.
 - Open: web build not re-exported, battle draw order not looked at, save_recovered toast and transfer warning not wired to UI, cfw settings checkbox missing.
+- Web export run for real (53 s, 108 MiB total, budgets OK); the game boots and shows the intro in a browser. Service worker could not be verified in the in-app browser (it refuses registration); test on a normal Chrome before release.

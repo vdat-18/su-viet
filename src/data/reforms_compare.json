@@ -1,0 +1,814 @@
+{
+ "note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Mỗi ô có ít nhất hai nguồn (xem docs/research/reforms_compare.md). Nhãn: đã kiểm chứng, còn tranh luận.",
+  "en": "Draft, needs a teacher's review. Each cell has at least two sources (see docs/research/reforms_compare.md). Labels: verified, debated."
+ },
+ "reformers": [
+  {
+   "id": "hq",
+   "name": {
+    "vi": "Hồ Quý Ly",
+    "en": "Ho Quy Ly"
+   },
+   "years": {
+    "vi": "khoảng 1396-1407",
+    "en": "c. 1396-1407"
+   },
+   "who": {
+    "vi": "Đại thần nhà Trần, từ 1400 là vua nhà Hồ (Đại Ngu)",
+    "en": "A senior Tran minister, from 1400 ruler of the Ho dynasty (Dai Ngu)"
+   },
+   "episode": "ep17b_nhaho1400",
+   "person": "ho_quy_ly"
+  },
+  {
+   "id": "lt",
+   "name": {
+    "vi": "Lê Thánh Tông",
+    "en": "Le Thanh Tong"
+   },
+   "years": {
+    "vi": "1460-1497 (niên hiệu Hồng Đức 1470-1497)",
+    "en": "1460-1497 (Hong Duc era 1470-1497)"
+   },
+   "who": {
+    "vi": "Vua thứ năm của nhà Hậu Lê",
+    "en": "Fifth emperor of the Later Le dynasty"
+   },
+   "episode": "ep19_lethanhtong",
+   "person": "le_thanh_tong"
+  },
+  {
+   "id": "mm",
+   "name": {
+    "vi": "Minh Mạng",
+    "en": "Minh Mang"
+   },
+   "years": {
+    "vi": "1820-1841",
+    "en": "1820-1841"
+   },
+   "who": {
+    "vi": "Vua thứ hai của nhà Nguyễn",
+    "en": "Second emperor of the Nguyen dynasty"
+   },
+   "episode": "ep21b_nhanguyen1802",
+   "person": ""
+  }
+ ],
+ "axes": [
+  {
+   "id": "ctx",
+   "name": {
+    "vi": "Bối cảnh",
+    "en": "Background"
+   }
+  },
+  {
+   "id": "pol",
+   "name": {
+    "vi": "Chính trị - hành chính",
+    "en": "Politics and administration"
+   }
+  },
+  {
+   "id": "eco",
+   "name": {
+    "vi": "Kinh tế - ruộng đất",
+    "en": "Economy and land"
+   }
+  },
+  {
+   "id": "mil",
+   "name": {
+    "vi": "Quân sự",
+    "en": "Military"
+   }
+  },
+  {
+   "id": "edu",
+   "name": {
+    "vi": "Giáo dục - khoa cử",
+    "en": "Education and exams"
+   }
+  },
+  {
+   "id": "cul",
+   "name": {
+    "vi": "Văn hóa - xã hội",
+    "en": "Culture and society"
+   }
+  },
+  {
+   "id": "out",
+   "name": {
+    "vi": "Kết quả",
+    "en": "Outcome"
+   }
+  }
+ ],
+ "cells": [
+  {
+   "id": "hq_ctx",
+   "who": "hq",
+   "axis": "ctx",
+   "label": "true",
+   "year": {
+    "vi": "cuối thế kỷ XIV",
+    "en": "late 14th century"
+   },
+   "text": {
+    "vi": "Nhà Trần suy yếu: mất mùa, đói kém kéo dài, quý tộc và địa chủ chiếm nhiều ruộng đất, nông dân và nô tì nhiều lần nổi dậy.",
+    "en": "The Tran dynasty was weakening: repeated crop failures and famine, nobles and landlords holding much of the land, and repeated revolts by peasants and slaves."
+   },
+   "sources": [
+    "SGK Lịch sử 11 (Cánh diều), bài 9: cải cách Hồ Quý Ly",
+    "Đại học Hiroshima (repository): bài về điền trang và nô tì cuối thời Trần"
+   ]
+  },
+  {
+   "id": "hq_pol",
+   "who": "hq",
+   "axis": "pol",
+   "label": "true",
+   "year": {
+    "vi": "1397-1400",
+    "en": "1397-1400"
+   },
+   "text": {
+    "vi": "Dời kinh đô vào Tây Đô (Thanh Hóa), đặt lại các đơn vị hành chính, tăng giám sát quan lại; năm 1400 lập triều mới và đổi quốc hiệu.",
+    "en": "Moved the capital to Tay Do in Thanh Hoa, reorganised administrative units and tightened the supervision of officials; in 1400 founded a new dynasty and renamed the state."
+   },
+   "sources": [
+    "Wikipedia en: Hồ Quý Ly",
+    "Wikipedia vi: Hồ Quý Ly",
+    "Vietnam Law Magazine: The state and law under the Ho dynasty (1400-1407)"
+   ],
+   "note": {
+    "vi": "Năm dời đô thường ghi là 1397; một chỗ trong Wikipedia tiếng Việt ghi 1395.",
+    "en": "The move is usually dated 1397; one passage in Vietnamese Wikipedia gives 1395."
+   }
+  },
+  {
+   "id": "hq_eco",
+   "who": "hq",
+   "axis": "eco",
+   "label": "true",
+   "year": {
+    "vi": "1396-1402",
+    "en": "1396-1402"
+   },
+   "text": {
+    "vi": "Phát hành tiền giấy và thu đổi tiền đồng (1396), hạn chế mức ruộng tư (1397), hạn chế số nô tì (1401), điều chỉnh thuế ruộng (1402).",
+    "en": "Issued paper money in place of copper coins (1396), capped private landholding (1397), capped the number of slaves an owner could hold (1401) and revised the land tax (1402)."
+   },
+   "sources": [
+    "SGK Lịch sử 11 (Cánh diều), bài 9: cải cách Hồ Quý Ly",
+    "Vietnam Law Magazine: The state and law under the Ho dynasty (1400-1407)"
+   ],
+   "note": {
+    "vi": "Một nguồn tiếng Anh (Wikipedia en: Hồ dynasty) ghi tiền giấy vào khoảng 1399-1400; các nguồn khác ghi 1396.",
+    "en": "One English source (Wikipedia en: Ho dynasty) puts the paper money around 1399-1400; the other sources say 1396."
+   }
+  },
+  {
+   "id": "hq_mil",
+   "who": "hq",
+   "axis": "mil",
+   "label": "true",
+   "year": {
+    "vi": "1400-1405",
+    "en": "c. 1400-1405"
+   },
+   "text": {
+    "vi": "Tuyển quân quy mô lớn, loại lính già yếu, chọn tướng theo tài năng thay vì dòng dõi, cải tiến vũ khí, xây xưởng thuyền, kho vũ khí và hệ thống phòng thủ.",
+    "en": "Recruited on a large scale, dropped old and weak soldiers, chose commanders for skill rather than birth, improved weapons and built shipyards, arsenals and defence works."
+   },
+   "sources": [
+    "SGK Lịch sử 11 (Cánh diều), bài 9: cải cách Hồ Quý Ly",
+    "Vietnam Law Magazine: The state and law under the Ho dynasty (1400-1407)",
+    "Wikipedia vi: Hồ Quý Ly"
+   ]
+  },
+  {
+   "id": "hq_edu",
+   "who": "hq",
+   "axis": "edu",
+   "label": "true",
+   "year": {
+    "vi": "1396-1402",
+    "en": "1396-1402"
+   },
+   "text": {
+    "vi": "Đổi cách thi (1396), ra lệnh mở trường học ở các địa phương (1397), quy định thi Hương và thi Hội định kỳ (1402).",
+    "en": "Changed the exam format (1396), ordered schools opened in the localities (1397) and set provincial and metropolitan exams on a regular cycle (1402)."
+   },
+   "sources": [
+    "Wikipedia vi: Hồ Quý Ly (các năm 1396, 1397, 1402)",
+    "Vietnam Law Magazine: The state and law under the Ho dynasty (1400-1407)",
+    "SGK Lịch sử 11 (Cánh diều), bài 9: cải cách Hồ Quý Ly"
+   ],
+   "note": {
+    "vi": "Lệnh mở trường ở các địa phương (1397) có thể chưa được thực hiện đầy đủ, theo Wikipedia tiếng Việt.",
+    "en": "The 1397 order to open local schools may never have been carried out in full, according to Vietnamese Wikipedia."
+   }
+  },
+  {
+   "id": "hq_cul",
+   "who": "hq",
+   "axis": "cul",
+   "label": "true",
+   "year": {
+    "vi": "1395-1400",
+    "en": "c. 1395-1400"
+   },
+   "text": {
+    "vi": "Đề cao Nho giáo có chọn lọc, hạn chế Phật giáo và Đạo giáo (sư dưới 50 tuổi phải hoàn tục), đổi trang phục và nghi lễ của triều đình.",
+    "en": "Promoted Confucianism selectively and limited Buddhism and Taoism (monks under 50 had to return to lay life); changed court dress and ritual."
+   },
+   "sources": [
+    "SGK Lịch sử 11 (Cánh diều), bài 9: cải cách Hồ Quý Ly",
+    "Vietnam Law Magazine: The state and law under the Ho dynasty (1400-1407)",
+    "Wikipedia en: Hồ Quý Ly"
+   ]
+  },
+  {
+   "id": "hq_out",
+   "who": "hq",
+   "axis": "out",
+   "label": "disputed",
+   "year": {
+    "vi": "1406-1407",
+    "en": "1406-1407"
+   },
+   "text": {
+    "vi": "Cải cách chưa kịp hoàn thành: năm 1406-1407 quân Minh đánh bại triều đại này, người đứng đầu và con trai bị bắt đưa sang Trung Quốc và nước ta bị đặt làm một tỉnh của nhà Minh. Tiền giấy không thành công vì dễ bị làm giả và lạm phát.",
+    "en": "The reforms were cut short: in 1406-1407 the Ming army defeated the dynasty, the ruler and his son were captured and taken to China, and the country became a Ming province. The paper money failed because it was easy to forge and prices rose."
+   },
+   "sources": [
+    "Wikipedia en: Hồ dynasty",
+    "Wikipedia en: Hồ Quý Ly",
+    "Vietnam Law Magazine: The state and law under the Ho dynasty (1400-1407)",
+    "Wikipedia vi: Hồ Quý Ly"
+   ],
+   "note": {
+    "vi": "Các sử gia giải thích nguyên nhân thất bại khác nhau (làm quá nhanh, mất lòng dân, việc lập triều mới); xem mục Nhận định.",
+    "en": "Historians explain the failure differently (too fast, loss of popular support, the founding of a new dynasty); see the Views screen."
+   }
+  },
+  {
+   "id": "lt_ctx",
+   "who": "lt",
+   "axis": "ctx",
+   "label": "true",
+   "year": {
+    "vi": "1460",
+    "en": "1460"
+   },
+   "text": {
+    "vi": "Lên ngôi năm 1460, nhà vua kế thừa một triều đình còn nhiều phe cánh, công thần lấn quyền; kinh tế đã phục hồi sau chiến tranh nhưng ruộng đất còn bất cập, cường hào lộng hành.",
+    "en": "He took the throne in 1460 and inherited a court full of factions and over-mighty veterans; the economy had recovered from the war but land holding was uneven and local strongmen abused their power."
+   },
+   "sources": [
+    "SGK Lịch sử 11 (Cánh diều), bài 10: cải cách Lê Thánh Tông",
+    "Wikipedia en: Lê Thánh Tông",
+    "Luật Minh Khuê: Cải cách hành chính dưới thời vua Lê Thánh Tông"
+   ]
+  },
+  {
+   "id": "lt_pol",
+   "who": "lt",
+   "axis": "pol",
+   "label": "true",
+   "year": {
+    "vi": "1466-1471",
+    "en": "1466-1471"
+   },
+   "text": {
+    "vi": "Sáu bộ do sáu khoa giám sát, thêm sáu tự; nước chia thành 12 rồi 13 đạo thừa tuyên, mỗi đạo có ba ty (hành chính, quân sự, thanh tra); bỏ cấp lộ và trấn, đặt lại phẩm trật quan lại.",
+    "en": "Six ministries watched by six supervising offices, plus six courts; the realm was divided into 12 and then 13 circuits, each with three offices (civil, military, inspection); the old lo and tran levels were dropped and official ranks were set anew."
+   },
+   "sources": [
+    "SGK Lịch sử 11 (Cánh diều), bài 10: cải cách Lê Thánh Tông",
+    "Vietnam Law Magazine: Administrative reforms under Vietnamese feudal dynasties",
+    "Wikipedia en: Lê Thánh Tông",
+    "Wikipedia vi: Lê Thánh Tông"
+   ],
+   "note": {
+    "vi": "Số đạo và năm lập đạo thứ 13 (Quảng Nam, 1471) được ghi hơi khác nhau giữa các nguồn (1466, 1469, 1471).",
+    "en": "Sources differ a little on the number and dating of the circuits (1466, 1469, 1471); the 13th, Quang Nam, is dated 1471."
+   }
+  },
+  {
+   "id": "lt_eco",
+   "who": "lt",
+   "axis": "eco",
+   "label": "disputed",
+   "year": {
+    "vi": "thế kỷ XV",
+    "en": "15th century"
+   },
+   "text": {
+    "vi": "Ban hành luật quân điền: ruộng công của làng xã được chia cho quan lại, binh lính, dân đinh, người tàn tật, góa bụa, trẻ mồ côi theo quy định.",
+    "en": "Issued the quan dien rules: village public land was shared by regulation among officials, soldiers, adult men, the disabled, widows and orphans."
+   },
+   "sources": [
+    "SGK Lịch sử 11 (Cánh diều), bài 10: cải cách Lê Thánh Tông",
+    "Wikipedia vi: Lê Thánh Tông (mục kinh tế, luật quân điền)"
+   ],
+   "note": {
+    "vi": "Sách giáo khoa ghi năm 1477 cho chính sách ruộng đất; Wikipedia tiếng Việt nhắc luật quân điền nhưng không nêu năm, nên năm không được ghi ở đây. Lộc điền và đồn điền không có nguồn thứ hai nên đã bỏ khỏi ô này.",
+    "en": "The textbook gives 1477 for the land policy; Vietnamese Wikipedia mentions the quan dien rules without a year, so no year is given here. The loc dien and the farm settlements (don dien) lacked a second source and were left out of this cell."
+   }
+  },
+  {
+   "id": "lt_mil",
+   "who": "lt",
+   "axis": "mil",
+   "label": "true",
+   "year": {
+    "vi": "1466-1471",
+    "en": "1466-1471"
+   },
+   "text": {
+    "vi": "Từ 1466 chia quân đội thành năm khu vực (Ngũ phủ quân), cấp ruộng công cho binh lính, quy định huấn luyện và thao diễn hằng năm; năm 1471 đem quân đánh Chăm Pa, phá sức mạnh nước này.",
+    "en": "From 1466 the army was split into five commands, soldiers received public land, and training and drill were set by rule; in 1471 his army broke the power of Champa."
+   },
+   "sources": [
+    "SGK Lịch sử 11 (Cánh diều), bài 10: cải cách Lê Thánh Tông",
+    "Wikipedia vi: Lê Thánh Tông",
+    "Wikipedia en: Lê Thánh Tông"
+   ]
+  },
+  {
+   "id": "lt_edu",
+   "who": "lt",
+   "axis": "edu",
+   "label": "true",
+   "year": {
+    "vi": "1460-1484",
+    "en": "1460-1484"
+   },
+   "text": {
+    "vi": "Khoa cử (thi Hương, thi Hội, thi Đình) thành cách tuyển quan chủ yếu, quy định ba năm mở một khoa thi lớn; mở rộng Quốc Tử Giám và trường công; năm 1484 bắt đầu dựng bia tiến sĩ ở Văn Miếu (nay còn 82 bia; được ghi vào danh sách Ký ức Thế giới khu vực châu Á - Thái Bình Dương của UNESCO năm 2010).",
+    "en": "Exams (provincial, metropolitan, palace) became the main way to choose officials, with a major exam set every three years; the National Academy and public schools were expanded; in 1484 doctoral steles began to be erected at the Temple of Literature (82 survive; they were inscribed on UNESCO's Memory of the World Asia-Pacific regional register in 2010)."
+   },
+   "sources": [
+    "SGK Lịch sử 11 (Cánh diều), bài 10: cải cách Lê Thánh Tông",
+    "Vietnam Law Magazine: Administrative reforms under Vietnamese feudal dynasties",
+    "Wikipedia vi: Lê Thánh Tông (quy định 3 năm một khoa thi lớn)",
+    "Tuổi Trẻ: Bia tiến sĩ tại Văn Miếu - Quốc Tử Giám là Di sản tư liệu thế giới (tiêu đề nói quá so với danh sách khu vực)",
+    "Báo Nhân Dân: bài về bia tiến sĩ Văn Miếu - Quốc Tử Giám"
+   ],
+   "note": {
+    "vi": "Năm 2010 là danh sách khu vực châu Á - Thái Bình Dương (MOWCAP), không phải danh sách Ký ức Thế giới toàn cầu của UNESCO; tiêu đề một số bài báo (như Tuổi Trẻ) nói 'di sản tư liệu thế giới' nên dễ gây hiểu nhầm. Số tiến sĩ ghi trên bia khác nhau tùy nguồn (khoảng 1.304 đến 1.307 lượt), nên không dùng ở đây.",
+    "en": "The 2010 listing is the Asia-Pacific regional register (MOWCAP), not UNESCO's global Memory of the World register; some headlines (such as Tuoi Tre's 'world documentary heritage') overstate it. Counts of doctoral graduates differ by source (about 1,304 to 1,307), so no figure is given here."
+   }
+  },
+  {
+   "id": "lt_cul",
+   "who": "lt",
+   "axis": "cul",
+   "label": "true",
+   "year": {
+    "vi": "1483",
+    "en": "1483"
+   },
+   "text": {
+    "vi": "Ban hành bộ Quốc triều hình luật: 722 điều, 13 chương, nhiều điều bảo vệ quyền của phụ nữ (như con gái được hưởng thừa kế); đề cao Nho giáo làm hệ tư tưởng chính.",
+    "en": "Promulgated the Quoc trieu hinh luat penal code: 722 articles in 13 chapters, with many provisions protecting women's rights (daughters could inherit); Confucianism was set as the main ideology."
+   },
+   "sources": [
+    "Vietnam Law Magazine: King Le Thanh Tong and the Hong Duc Code",
+    "Wikipedia en: Lê Thánh Tông",
+    "SGK Lịch sử 11 (Cánh diều), bài 10: cải cách Lê Thánh Tông"
+   ],
+   "note": {
+    "vi": "Thường gọi là Luật Hồng Đức. Một số học giả cho rằng bộ luật đã được soạn từ trước và được bổ sung nhiều lần; năm 1483 là năm ban hành thường được nêu.",
+    "en": "Usually called the Hong Duc Code. Some scholars think it was drafted earlier and amended several times; 1483 is the commonly given date of promulgation."
+   }
+  },
+  {
+   "id": "lt_out",
+   "who": "lt",
+   "axis": "out",
+   "label": "true",
+   "year": {
+    "vi": "1471-1500",
+    "en": "1471-c. 1500"
+   },
+   "text": {
+    "vi": "Bộ máy tập quyền chặt chẽ hơn và lãnh thổ mở rộng về phía nam; nhưng bộ máy đông, lương thấp, tham nhũng chưa hết, và chế độ quân điền suy dần từ đầu thế kỷ XVI.",
+    "en": "The state became more centralised and its territory grew southward; yet the bureaucracy was large, pay was low, corruption was not ended, and the quan dien system declined from the early 16th century."
+   },
+   "sources": [
+    "Wikipedia vi: Lê Thánh Tông",
+    "Wikipedia en: Lê Thánh Tông",
+    "SGK Lịch sử 11 (Cánh diều), bài 10: cải cách Lê Thánh Tông"
+   ],
+   "note": {
+    "vi": "Đánh giá về mức thành công khác nhau giữa các tác giả; xem mục Nhận định.",
+    "en": "Authors differ on how successful it was; see the Views screen."
+   }
+  },
+  {
+   "id": "mm_ctx",
+   "who": "mm",
+   "axis": "ctx",
+   "label": "true",
+   "year": {
+    "vi": "1802-1820",
+    "en": "1802-1820"
+   },
+   "text": {
+    "vi": "Triều Nguyễn lập năm 1802 trên lãnh thổ rộng từ Bắc đến Nam; Bắc Thành và Gia Định Thành do Tổng trấn đứng đầu, quyền lực trung ương còn hạn chế, an ninh địa phương bất ổn.",
+    "en": "The Nguyen dynasty was founded in 1802 over a territory stretching from north to south; Bac Thanh and Gia Dinh Thanh were run by viceroys, central power was limited and local order was unsettled."
+   },
+   "sources": [
+    "SGK Lịch sử 11 (Cánh diều), bài 11: cải cách Minh Mạng",
+    "Znews: Vua Minh Mệnh tổ chức lại bộ máy chính quyền địa phương (theo Đại Nam thực lục)"
+   ]
+  },
+  {
+   "id": "mm_pol",
+   "who": "mm",
+   "axis": "pol",
+   "label": "disputed",
+   "year": {
+    "vi": "1829-1832",
+    "en": "1829-1832"
+   },
+   "text": {
+    "vi": "Lập Nội các (1829) và Đô sát viện (1832), thêm Cơ mật viện; năm 1831-1832 bãi Bắc Thành, Gia Định Thành và chức Tổng trấn, chia nước thành khoảng 30 tỉnh do triều đình trực tiếp quản lý, đặt quy định hồi tị.",
+    "en": "Set up the Cabinet (1829) and the Censorate (1832), plus the Privy Council; in 1831-1832 abolished Bac Thanh, Gia Dinh Thanh and the viceroys and divided the country into about 30 provinces run directly by the court, with a rule against serving in one's home area."
+   },
+   "sources": [
+    "SGK Lịch sử 11 (Cánh diều), bài 11: cải cách Minh Mạng",
+    "Wikipedia vi: Minh Mạng",
+    "Wikipedia en: Government of the Nguyễn dynasty",
+    "Znews: Vua Minh Mệnh tổ chức lại bộ máy chính quyền địa phương (theo Đại Nam thực lục)"
+   ],
+   "note": {
+    "vi": "Cơ mật viện được ghi vào năm 1830 (Wikipedia vi) hoặc 1834 (SGK và Wikipedia en); Đô sát viện được ghi 1832 trong một nguồn và 1831 trong nguồn khác; số tỉnh được ghi là 30 hoặc 31.",
+    "en": "The Privy Council is dated 1830 (Vietnamese Wikipedia) or 1834 (textbook, English Wikipedia); the Censorate is dated 1832 in one source and 1831 in another; the provinces are counted as 30 or 31."
+   }
+  },
+  {
+   "id": "mm_eco",
+   "who": "mm",
+   "axis": "eco",
+   "label": "true",
+   "year": {
+    "vi": "1836",
+    "en": "1836"
+   },
+   "text": {
+    "vi": "Cho đo đạc ruộng đất ở Nam Kỳ (1836).",
+    "en": "Ordered a survey of the land of the south (1836)."
+   },
+   "sources": [
+    "Wikipedia vi: Minh Mạng",
+    "VJOL (Lê Thị Huyền): Trương Đăng Quế and the 1836 land survey in Southern Vietnam"
+   ]
+  },
+  {
+   "id": "mm_mil",
+   "who": "mm",
+   "axis": "mil",
+   "label": "true",
+   "year": {
+    "vi": "1820-1841",
+    "en": "1820-1841"
+   },
+   "text": {
+    "vi": "Quan tâm đến kỹ thuật phương Tây (cơ khí, vũ khí, hàng hải) và tìm cách đưa vào nước ta; nhưng không chấp nhận ý tưởng phương Tây nói chung.",
+    "en": "Showed keen interest in Western technology (mechanics, weaponry, navigation) and tried to introduce it; but did not accept Western ideas in general."
+   },
+   "sources": [
+    "Wikipedia en: Minh Mạng",
+    "Academia Sinica (rchss.sinica.edu.tw): nghiên cứu về Minh Mạng và kỹ thuật phương Tây"
+   ]
+  },
+  {
+   "id": "mm_edu",
+   "who": "mm",
+   "axis": "edu",
+   "label": "true",
+   "year": {
+    "vi": "1821-1822",
+    "en": "1821-1822"
+   },
+   "text": {
+    "vi": "Lập Quốc tử giám ở Huế với chức Tế tửu và Tư nghiệp; mở thi Hội và thi Đình, khác với thời trước chỉ mở thi Hương; khoa cử ngày càng chặt chẽ.",
+    "en": "Set up the National Academy at Hue with a Chancellor and Vice-Chancellor; held metropolitan and palace exams, unlike the previous reign which held only provincial exams; the exam system became stricter."
+   },
+   "sources": [
+    "Wikipedia vi: Minh Mạng",
+    "Tạp chí KHXH&NV ĐHQG-HCM: bài về khoa cử triều Nguyễn"
+   ],
+   "note": {
+    "vi": "Wikipedia tiếng Việt ghi thi Hội và thi Đình năm 1822; chưa đối chiếu được nguồn thứ hai cho năm này.",
+    "en": "Vietnamese Wikipedia dates the metropolitan and palace exams to 1822; a second source for that year was not found."
+   }
+  },
+  {
+   "id": "mm_cul",
+   "who": "mm",
+   "axis": "cul",
+   "label": "true",
+   "year": {
+    "vi": "1825-1838",
+    "en": "1825-1838"
+   },
+   "text": {
+    "vi": "Năm 1825 cấm giáo sĩ Công giáo vào nước ta, các lệnh cấm sau đó nghiêm ngặt hơn (1833-1838 có giáo sĩ bị xử tử); ở miền núi phía Bắc thay thổ quan cha truyền con nối bằng quan người Kinh, đổi bản, sách, động thành xã.",
+    "en": "In 1825 Catholic missionaries were banned from entering the country and later edicts grew harsher (missionaries were executed between 1833 and 1838); in the northern uplands hereditary local chiefs were replaced by officials from the lowlands and hamlets were reorganised as communes."
+   },
+   "sources": [
+    "Wikipedia en: Minh Mạng",
+    "Wikipedia vi: Minh Mạng",
+    "SGK Lịch sử 11 (Cánh diều), bài 11: cải cách Minh Mạng"
+   ]
+  },
+  {
+   "id": "mm_out",
+   "who": "mm",
+   "axis": "out",
+   "label": "true",
+   "year": {
+    "vi": "1833-1841",
+    "en": "1833-1841"
+   },
+   "text": {
+    "vi": "Hệ thống tỉnh - huyện - xã được thống nhất và để lại nền móng lâu dài; nhưng chính sách cứng rắn đi kèm phản kháng, như cuộc nổi dậy của Lê Văn Khôi ở Gia Định (1833-1835) và nhiều cuộc khởi nghĩa khác.",
+    "en": "A uniform province-district-commune system was left as a long-lasting base; but the firm policies met resistance, such as the Le Van Khoi revolt in Gia Dinh (1833-1835) and other uprisings."
+   },
+   "sources": [
+    "SGK Lịch sử 11 (Cánh diều), bài 11: cải cách Minh Mạng",
+    "Wikipedia en: Government of the Nguyễn dynasty",
+    "Wikipedia en: Lê Văn Khôi revolt",
+    "Wikipedia vi: Minh Mạng"
+   ]
+  }
+ ],
+ "views": [
+  {
+   "id": "hq_v1",
+   "who": "hq",
+   "by": "Một số sử gia",
+   "work": "(tổng quan, không nêu một tác giả)",
+   "vi": "Một số sử gia xưa và nay phủ nhận ý nghĩa của cuộc cải cách, chủ yếu vì cho rằng Hồ Quý Ly cướp ngôi nhà Trần và không giữ được nền độc lập trước nhà Minh.",
+   "en": "Some historians, old and modern, have denied the reforms' significance, mainly because they regard Ho Quy Ly as having usurped the Tran throne and as having failed to keep independence against the Ming.",
+   "src": [
+    "Nguyễn Hoài Văn, Tạp chí Khoa học xã hội Việt Nam (2015), bài về cải cách Hồ Quý Ly (phần tóm tắt)",
+    "Wikipedia en: Hồ Quý Ly (mục Legacy: some scholars value his reforms, others regard him as a usurper)"
+   ]
+  },
+  {
+   "id": "hq_v2",
+   "who": "hq",
+   "by": "Nhiều nhà nghiên cứu gần đây",
+   "work": "(tổng quan, không nêu một tác giả)",
+   "vi": "Nhiều nhà nghiên cứu gần đây coi đây là cuộc cải cách toàn diện và táo bạo, và cho rằng việc đánh giá Hồ Quý Ly ngày càng khách quan hơn; có ý kiến cho rằng cải cách đáp ứng yêu cầu của đất nước dù không cứu được nền độc lập.",
+   "en": "Many recent scholars call it a comprehensive and bold reform and say the assessment of Ho Quy Ly has become more objective; some argue it answered the country's needs although it did not save independence.",
+   "src": [
+    "Nguyễn Hoài Văn, Tạp chí Khoa học xã hội Việt Nam (2015), bài về cải cách Hồ Quý Ly (phần tóm tắt)",
+    "Wikipedia en: Hồ Quý Ly (mục Legacy)"
+   ]
+  },
+  {
+   "id": "lt_v1",
+   "who": "lt",
+   "by": "Phan Huy Chú",
+   "work": "Lịch triều hiến chương loại chí",
+   "vi": "Khen chế độ thi tuyển quan của nhà Lê là rất tinh tế và coi pháp luật nhà Lê là khuôn mẫu để trị nước.",
+   "en": "Praised the Le dynasty's system of testing officials as very fine and saw Le legislation as a model for governing.",
+   "src": [
+    "Vietnam Law Magazine: Administrative reforms under Vietnamese feudal dynasties",
+    "Vietnam Law Magazine: King Le Thanh Tong and the Hong Duc Code"
+   ]
+  },
+  {
+   "id": "lt_v2",
+   "who": "lt",
+   "by": "Nghiên cứu về Việt Nam thế kỷ XV (tổng hợp)",
+   "work": "gồm Kenneth Hall (được Wikipedia tiếng Anh dẫn lại)",
+   "vi": "Thế kỷ XV, nhất là thời Lê Thánh Tông (1460-1497), được xem là một trong những thời kỳ thịnh vượng nhất của Việt Nam trước thế kỷ XX; Kenneth Hall viết rằng cuối thế kỷ XV nền văn minh Việt Nam đạt tới đỉnh cao về thịnh vượng.",
+   "en": "The 15th century, especially the reign of Le Thanh Tong (1460-1497), is described as one of the most prosperous periods of Vietnam before the 20th century; Kenneth Hall wrote that by its end Vietnamese civilisation had reached its zenith in prosperity.",
+   "src": [
+    "Wikipedia en: Lê Thánh Tông (dẫn Kenneth Hall)",
+    "Land & Water: A History of Fifteenth-Century Vietnam from an Environmental Perspective (luận án, Univ. of Hawaii; phần tóm tắt)"
+   ]
+  },
+  {
+   "id": "mm_v1",
+   "who": "mm",
+   "by": "Phan Huy Lê",
+   "work": "(được Wikipedia tiếng Việt dẫn lại)",
+   "vi": "Cho rằng cải cách hành chính 1831-1832 cùng cải cách của Lê Thánh Tông (1471) là hai cuộc cải cách có quy mô toàn quốc và hiệu quả cao nhất trong lịch sử quân chủ Việt Nam.",
+   "en": "Held that the 1831-1832 administrative reform, together with Le Thanh Tong's of 1471, was one of the two nationwide and most effective reforms of the monarchy.",
+   "src": [
+    "Wikipedia vi: Minh Mạng",
+    "Vietnam Law Magazine: Administrative reforms under Vietnamese feudal dynasties"
+   ]
+  },
+  {
+   "id": "mm_v2",
+   "who": "mm",
+   "by": "Alexander Woodside",
+   "work": "Vietnam and the Chinese Model (1971)",
+   "vi": "Cho rằng triều Nguyễn du nhập thể chế Trung Hoa (bộ máy quan lại, khoa cử) mà không xóa được yếu tố bản địa; nước ta lúc đó vận hành trên hai truyền thống.",
+   "en": "Argued that the Nguyen imported Chinese institutions (bureaucracy, exams) without wiping out local elements; Vietnam then ran on two traditions.",
+   "src": [
+    "Southeast Asian Studies, Univ. Freiburg (occasional paper 33)",
+    "Vũ Đức Liêm, luận án Hamburg 2020 (tóm tắt Woodside)"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "ev_paper",
+   "who": "hq",
+   "y": 1396,
+   "year": {
+    "vi": "1396",
+    "en": "1396"
+   },
+   "vi": "Phát hành tiền giấy thay tiền đồng.",
+   "en": "Paper money is issued in place of copper coins.",
+   "sources": [
+    "SGK Lịch sử 11 (Cánh diều), bài 9: cải cách Hồ Quý Ly",
+    "Vietnam Law Magazine: The state and law under the Ho dynasty (1400-1407)",
+    "Wikipedia vi: Hồ Quý Ly"
+   ]
+  },
+  {
+   "id": "ev_limit",
+   "who": "hq",
+   "y": 1397,
+   "year": {
+    "vi": "1397",
+    "en": "1397"
+   },
+   "vi": "Ban hành chính sách hạn điền, giới hạn mức ruộng tư.",
+   "en": "A cap on private landholding is issued.",
+   "sources": [
+    "SGK Lịch sử 11 (Cánh diều), bài 9: cải cách Hồ Quý Ly",
+    "Vietnam Law Magazine: The state and law under the Ho dynasty (1400-1407)"
+   ]
+  },
+  {
+   "id": "ev_throne",
+   "who": "hq",
+   "y": 1400,
+   "year": {
+    "vi": "1400",
+    "en": "1400"
+   },
+   "vi": "Lập triều mới và đổi quốc hiệu thành Đại Ngu.",
+   "en": "A new dynasty is founded and the state is renamed Dai Ngu.",
+   "sources": [
+    "Wikipedia en: Hồ Quý Ly",
+    "Vietnam Law Magazine: The state and law under the Ho dynasty (1400-1407)"
+   ]
+  },
+  {
+   "id": "ev_ming",
+   "who": "hq",
+   "y": 1407,
+   "year": {
+    "vi": "1407",
+    "en": "1407"
+   },
+   "vi": "Nhà Minh bắt vua cha và vua con, nước ta bị đặt làm một tỉnh của nhà Minh.",
+   "en": "The Ming capture the ruler and his son and the country becomes a Ming province.",
+   "sources": [
+    "Wikipedia en: Hồ Quý Ly",
+    "Wikipedia en: Hồ dynasty"
+   ]
+  },
+  {
+   "id": "ev_army5",
+   "who": "lt",
+   "y": 1466,
+   "year": {
+    "vi": "1466",
+    "en": "1466"
+   },
+   "vi": "Quân đội được chia thành năm khu vực gọi là Ngũ phủ quân.",
+   "en": "The army is divided into five commands.",
+   "sources": [
+    "SGK Lịch sử 11 (Cánh diều), bài 10: cải cách Lê Thánh Tông",
+    "Wikipedia vi: Lê Thánh Tông (năm 1466 đổi vệ quân năm đạo thành quân năm phủ)",
+    "VJOL: Cải cách quân đội thời Lê Thánh Tông và tính lịch sử mang tính thời đại (bắt đầu từ 1466)"
+   ]
+  },
+  {
+   "id": "ev_13",
+   "who": "lt",
+   "y": 1471,
+   "year": {
+    "vi": "1471",
+    "en": "1471"
+   },
+   "vi": "Lập thêm đạo thừa tuyên thứ 13 là Quảng Nam sau cuộc đánh Chăm Pa.",
+   "en": "The 13th circuit, Quang Nam, is added after the campaign against Champa.",
+   "sources": [
+    "SGK Lịch sử 11 (Cánh diều), bài 10: cải cách Lê Thánh Tông",
+    "Wikipedia vi: Lê Thánh Tông"
+   ]
+  },
+  {
+   "id": "ev_code",
+   "who": "lt",
+   "y": 1483,
+   "year": {
+    "vi": "1483",
+    "en": "1483"
+   },
+   "vi": "Ban hành bộ Quốc triều hình luật.",
+   "en": "The Quoc trieu hinh luat penal code is promulgated.",
+   "sources": [
+    "Vietnam Law Magazine: King Le Thanh Tong and the Hong Duc Code",
+    "Wikipedia en: Lê Thánh Tông"
+   ]
+  },
+  {
+   "id": "ev_stele",
+   "who": "lt",
+   "y": 1484,
+   "year": {
+    "vi": "1484",
+    "en": "1484"
+   },
+   "vi": "Dựng những tấm bia tiến sĩ đầu tiên ở Văn Miếu.",
+   "en": "The first doctoral steles are set up at the Temple of Literature.",
+   "sources": [
+    "Tuổi Trẻ: Bia tiến sĩ tại Văn Miếu - Quốc Tử Giám là Di sản tư liệu thế giới",
+    "Báo Nhân Dân: bài về bia tiến sĩ Văn Miếu - Quốc Tử Giám"
+   ]
+  },
+  {
+   "id": "ev_ban",
+   "who": "mm",
+   "y": 1825,
+   "year": {
+    "vi": "1825",
+    "en": "1825"
+   },
+   "vi": "Cấm giáo sĩ Công giáo vào nước ta.",
+   "en": "Catholic missionaries are banned from entering the country.",
+   "sources": [
+    "Wikipedia en: Minh Mạng",
+    "Wikipedia vi: Minh Mạng"
+   ]
+  },
+  {
+   "id": "ev_cabinet",
+   "who": "mm",
+   "y": 1829,
+   "year": {
+    "vi": "1829",
+    "en": "1829"
+   },
+   "vi": "Nâng Văn thư phòng thành Nội các.",
+   "en": "The Writing Office is raised to the Cabinet.",
+   "sources": [
+    "SGK Lịch sử 11 (Cánh diều), bài 11: cải cách Minh Mạng",
+    "Wikipedia en: Government of the Nguyễn dynasty",
+    "Wikipedia vi: Minh Mạng"
+   ]
+  },
+  {
+   "id": "ev_prov",
+   "who": "mm",
+   "y": 1831,
+   "year": {
+    "vi": "1831-1832",
+    "en": "1831-1832"
+   },
+   "vi": "Bãi Bắc Thành, Gia Định Thành và chia nước thành các tỉnh.",
+   "en": "The northern and southern viceroyalties are abolished and the country is divided into provinces.",
+   "sources": [
+    "SGK Lịch sử 11 (Cánh diều), bài 11: cải cách Minh Mạng",
+    "Znews: Vua Minh Mệnh tổ chức lại bộ máy chính quyền địa phương (theo Đại Nam thực lục)",
+    "Wikipedia vi: Minh Mạng"
+   ]
+  },
+  {
+   "id": "ev_survey",
+   "who": "mm",
+   "y": 1836,
+   "year": {
+    "vi": "1836",
+    "en": "1836"
+   },
+   "vi": "Đo đạc ruộng đất ở Nam Kỳ.",
+   "en": "A land survey is made in the south.",
+   "sources": [
+    "Wikipedia vi: Minh Mạng",
+    "VJOL (Lê Thị Huyền): Trương Đăng Quế and the 1836 land survey in Southern Vietnam"
+   ]
+  }
+ ]
+}

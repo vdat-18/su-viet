@@ -1,0 +1,1261 @@
+{
+ "note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Mỗi mục có ít nhất hai nguồn (xem docs/research/vn_world.md). Nhãn: đã kiểm chứng, có chú thích.",
+  "en": "Draft, needs a teacher's review. Each entry has at least two sources (see docs/research/vn_world.md). Labels: verified, with a note."
+ },
+ "periods": [
+  {
+   "id": "p1",
+   "name": {
+    "vi": "Giành độc lập và kháng chiến",
+    "en": "Independence and the resistance war"
+   },
+   "span": {
+    "vi": "1945–1954",
+    "en": "1945-1954"
+   }
+  },
+  {
+   "id": "p2",
+   "name": {
+    "vi": "Chia cắt và chiến tranh",
+    "en": "Division and war"
+   },
+   "span": {
+    "vi": "1954–1975",
+    "en": "1954-1975"
+   }
+  },
+  {
+   "id": "p3",
+   "name": {
+    "vi": "Thống nhất, thế giới hai cực và Đổi mới",
+    "en": "Reunification, a bipolar world and Doi moi"
+   },
+   "span": {
+    "vi": "1975–1991",
+    "en": "1975-1991"
+   }
+  },
+  {
+   "id": "p4",
+   "name": {
+    "vi": "Bình thường hóa và hội nhập khu vực",
+    "en": "Normalisation and regional integration"
+   },
+   "span": {
+    "vi": "1991–2006",
+    "en": "1991-2006"
+   }
+  },
+  {
+   "id": "p5",
+   "name": {
+    "vi": "Hội nhập sâu rộng",
+    "en": "Deeper integration"
+   },
+   "span": {
+    "vi": "2007–2025",
+    "en": "2007-2025"
+   }
+  }
+ ],
+ "events": [
+  {
+   "id": "independence_1945",
+   "period": "p1",
+   "year": 1945,
+   "sort": 19450902,
+   "date": {
+    "vi": "2/9/1945",
+    "en": "2 Sep 1945"
+   },
+   "title": {
+    "vi": "Tuyên ngôn độc lập",
+    "en": "Declaration of Independence"
+   },
+   "what": {
+    "vi": "Chủ tịch Hồ Chí Minh đọc Tuyên ngôn độc lập tại Quảng trường Ba Đình, Hà Nội, tuyên bố thành lập nước Việt Nam Dân chủ Cộng hòa.",
+    "en": "President Ho Chi Minh read the Declaration of Independence at Ba Dinh Square in Hanoi, proclaiming the Democratic Republic of Vietnam."
+   },
+   "why": {
+    "vi": "Đây là điểm xuất phát của lịch sử đối ngoại của nhà nước Việt Nam hiện đại: từ đây Việt Nam xuất hiện trên bàn ngoại giao với tư cách một nhà nước độc lập.",
+    "en": "This is the starting point of the foreign relations of the modern Vietnamese state: from here Vietnam appears in diplomacy as an independent state."
+   },
+   "label": "true",
+   "sources": [
+    "History.com: Vietnam independence proclaimed",
+    "Nhân Dân (en.nhandan.vn): Declaration of Independence, 2 Sep 1945",
+    "Wikipedia: Declaration of independence of the Democratic Republic of Vietnam"
+   ],
+   "episode": "ep24_cachmang1945",
+   "person": "ho_chi_minh"
+  },
+  {
+   "id": "geneva_1954",
+   "period": "p1",
+   "year": 1954,
+   "sort": 19540721,
+   "date": {
+    "vi": "21/7/1954",
+    "en": "21 Jul 1954"
+   },
+   "title": {
+    "vi": "Hiệp định Genève",
+    "en": "Geneva Accords"
+   },
+   "what": {
+    "vi": "Hội nghị Genève về Đông Dương kết thúc với các hiệp định đình chiến cho Việt Nam, Lào và Campuchia. Việt Nam tạm thời chia ở khoảng vĩ tuyến 17 bằng một đường phân định quân sự tạm thời; dự kiến tổng tuyển cử năm 1956; một Ủy ban quốc tế gồm Canada, Ấn Độ và Ba Lan giám sát việc thi hành.",
+    "en": "The Geneva Conference on Indochina ended with cease-fire agreements for Vietnam, Laos and Cambodia. Vietnam was provisionally divided near the 17th parallel by a temporary military demarcation line; national elections were planned for 1956; an international commission of Canada, India and Poland supervised the agreements."
+   },
+   "why": {
+    "vi": "Đây là lần đầu vấn đề Đông Dương được bàn tại một hội nghị quốc tế có nhiều nước lớn tham dự. Kết quả quy định hình thái chia cắt tạm thời của Việt Nam trong các năm sau.",
+    "en": "It was a multi-power international conference that settled the end of the war in Indochina. Its terms set the form of Vietnam's temporary division in the following years."
+   },
+   "label": "note",
+   "sources": [
+    "Office of the Historian, FRUS 1952-1954 vol. XVI: The Geneva Conference on Indochina, May 8-July 21, 1954",
+    "Encyclopedia.com: Geneva Accords of 1954",
+    "Lumen Learning (SUNY World History): The Geneva Agreements"
+   ],
+   "note": {
+    "vi": "Ngày ký các văn bản được ghi 20 hoặc 21/7; 21/7 là ngày kết thúc hội nghị. Quốc gia Việt Nam không ký và Hoa Kỳ chỉ ghi nhận các hiệp định; các bên giải thích khác nhau về việc tổng tuyển cử 1956 không diễn ra.",
+    "en": "The signing is dated 20 or 21 July; 21 July is the day the conference ended. The State of Vietnam did not sign and the United States only took note of the accords; the parties explain differently why the 1956 elections were not held."
+   },
+   "episode": "ep25_dienbienphu1954"
+  },
+  {
+   "id": "paris_1973",
+   "period": "p2",
+   "year": 1973,
+   "sort": 19730127,
+   "date": {
+    "vi": "27/1/1973",
+    "en": "27 Jan 1973"
+   },
+   "title": {
+    "vi": "Hiệp định Paris",
+    "en": "Paris Peace Accords"
+   },
+   "what": {
+    "vi": "Hiệp định về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam được ký tại Paris bởi Việt Nam Dân chủ Cộng hòa, Chính phủ Cách mạng lâm thời Cộng hòa miền Nam Việt Nam, Hoa Kỳ và Việt Nam Cộng hòa. Văn kiện gồm hiệp định, bốn nghị định thư và một số thỏa thuận kèm theo.",
+    "en": "The Agreement on Ending the War and Restoring Peace in Viet-Nam was signed in Paris by the Democratic Republic of Vietnam, the Provisional Revolutionary Government of the Republic of South Vietnam, the United States and the Republic of Vietnam. It consists of the agreement, four protocols and a number of understandings."
+   },
+   "why": {
+    "vi": "Đây là văn kiện ngoại giao then chốt của giai đoạn cuối cuộc chiến, có bốn bên cùng ký. Sau đó chiến sự vẫn còn tiếp diễn cho đến tháng 4 năm 1975.",
+    "en": "It is the key diplomatic document of the last phase of the war, signed by four parties. Fighting nevertheless continued until April 1975."
+   },
+   "label": "note",
+   "sources": [
+    "Office of the Historian, FRUS 1969-1976 vol. IX/XLII: editorial note on the signing, 27 Jan 1973",
+    "US National Archives: Episode 11, Paris Peace Accords",
+    "Wikipedia: Paris Peace Accords"
+   ],
+   "note": {
+    "vi": "Các nguồn nêu thời điểm bắt đầu ngừng bắn khác nhau (24 giờ GMT ngày 27/1 hoặc ngày 28/1 theo giờ địa phương).",
+    "en": "Sources give the start of the cease-fire differently (2400 GMT on 27 January, or 28 January local time)."
+   },
+   "episode": "ep25b_1954_1973"
+  },
+  {
+   "id": "srv_1976",
+   "period": "p3",
+   "year": 1976,
+   "sort": 19760702,
+   "date": {
+    "vi": "2/7/1976",
+    "en": "2 Jul 1976"
+   },
+   "title": {
+    "vi": "Nước Cộng hòa Xã hội Chủ nghĩa Việt Nam",
+    "en": "Socialist Republic of Vietnam named"
+   },
+   "what": {
+    "vi": "Quốc hội khóa VI (họp từ 24/6 đến 2/7/1976) tuyên bố nước Việt Nam thống nhất và đặt quốc hiệu là Cộng hòa Xã hội Chủ nghĩa Việt Nam; Hà Nội là thủ đô.",
+    "en": "The Sixth National Assembly (in session 24 June to 2 July 1976) declared the country unified and named it the Socialist Republic of Vietnam, with Hanoi as capital."
+   },
+   "why": {
+    "vi": "Quốc hiệu mới là cơ sở để Việt Nam nộp đơn vào Liên Hợp Quốc. Ngày 15/11/1976 đơn bị Hoa Kỳ phủ quyết tại Hội đồng Bảo an (14 phiếu thuận, 1 phiếu chống). Hoa Kỳ nêu lý do là nghi ngờ Việt Nam có thực hiện nghĩa vụ Hiến chương hay không, cụ thể là việc cung cấp thông tin về quân nhân Mỹ mất tích (MIA). Tháng 7/1977 Hoa Kỳ rút phủ quyết và Việt Nam được kết nạp tháng 9/1977.",
+    "en": "The new name was the basis for Vietnam's application to the United Nations. On 15 November 1976 the United States vetoed it in the Security Council (14 votes to 1). The US stated its reason as doubt that Vietnam would meet its Charter obligations, specifically an accounting for missing US servicemen (MIA). In July 1977 the US dropped the veto and Vietnam was admitted in September 1977."
+   },
+   "label": "true",
+   "sources": [
+    "EBSCO Research Starters: North and South Vietnam are reunited (2 Jul 1976)",
+    "bpb.de: Seit 40 Jahren ist Vietnam wieder vereint",
+    "Office of the Historian, FRUS 1969-1976 vol. E-14 part 1, d99: telegram 5338 of 16 Nov 1976 from the US Mission to the UN",
+    "UPI, 18 Jul 1977: US drops Vietnam veto"
+   ],
+   "episode": "ep26_thongnhat1975"
+  },
+  {
+   "id": "un_1977",
+   "period": "p3",
+   "year": 1977,
+   "sort": 19770920,
+   "date": {
+    "vi": "20/9/1977",
+    "en": "20 Sep 1977"
+   },
+   "title": {
+    "vi": "Việt Nam gia nhập Liên Hợp Quốc",
+    "en": "Vietnam joins the United Nations"
+   },
+   "what": {
+    "vi": "Đại hội đồng Liên Hợp Quốc thông qua nghị quyết 32/2 kết nạp nước Cộng hòa Xã hội Chủ nghĩa Việt Nam, sau khi Hội đồng Bảo an khuyến nghị bằng nghị quyết 413 ngày 20/7/1977.",
+    "en": "The UN General Assembly adopted resolution 32/2 admitting the Socialist Republic of Viet Nam, after the Security Council recommended admission in resolution 413 of 20 July 1977."
+   },
+   "why": {
+    "vi": "Việt Nam có chỗ đứng trong diễn đàn đa phương toàn cầu. Các nhiệm kỳ Việt Nam đảm nhiệm sau này tại Hội đồng Bảo an (2008–2009, 2020–2021) bắt đầu từ tư cách thành viên này.",
+    "en": "Vietnam gained a place in the global multilateral forum. Its later terms on the Security Council (2008-09, 2020-21) rest on this membership."
+   },
+   "label": "true",
+   "sources": [
+    "UN Digital Library: A/RES/32/2, Admission of the Socialist Republic of Viet Nam to membership in the United Nations",
+    "UN Digital Library: S/RES/413 (1977)",
+    "UN Treaty Series vol. 1102 (Viet Nam declaration of acceptance, in force 20 Sep 1977)"
+   ],
+   "org": "un"
+  },
+  {
+   "id": "comecon_1978",
+   "period": "p3",
+   "year": 1978,
+   "sort": 19780600,
+   "date": {
+    "vi": "tháng 6/1978",
+    "en": "June 1978"
+   },
+   "title": {
+    "vi": "Gia nhập Hội đồng Tương trợ Kinh tế",
+    "en": "Joins Comecon"
+   },
+   "what": {
+    "vi": "Việt Nam gia nhập Hội đồng Tương trợ Kinh tế (SEV, tiếng Anh Comecon), tổ chức hợp tác kinh tế do Liên Xô đứng đầu, và bắt đầu phối hợp kế hoạch phát triển và thương mại với các nước thành viên.",
+    "en": "Vietnam joined the Council for Mutual Economic Assistance (Comecon), the Soviet-led economic organisation, and began to coordinate development and trade plans with its members."
+   },
+   "why": {
+    "vi": "Sự kiện cho thấy bối cảnh thế giới hai cực: trong những năm sau, viện trợ và thương mại của Việt Nam gắn nhiều với khối này. Tổ chức giải thể năm 1991.",
+    "en": "It shows the bipolar world of the time: in the following years Vietnam's aid and trade were closely tied to this bloc. The organisation was dissolved in 1991."
+   },
+   "label": "note",
+   "sources": [
+    "Library of Congress Country Studies (countrystudies.us): Vietnam, The Soviet Union",
+    "Wikipedia: Foreign trade of Vietnam / Comecon"
+   ],
+   "note": {
+    "vi": "Thẻ này chỉ dựa trên các nguồn thứ cấp (sách tra cứu, bách khoa); chưa kiểm được tài liệu gốc của Hội đồng. Một nguồn ghi ngày 28/6/1978 nhưng chưa có nguồn thứ hai xác nhận nên ở đây chỉ ghi tháng.",
+    "en": "This card rests on secondary sources only (reference works, encyclopedia); no primary Comecon document was checked. One source gives 28 June 1978 but no second source confirms the day, so only the month is stated."
+   },
+   "org": "comecon"
+  },
+  {
+   "id": "doimoi_1986",
+   "period": "p3",
+   "year": 1986,
+   "sort": 19861215,
+   "date": {
+    "vi": "15–18/12/1986",
+    "en": "15-18 Dec 1986"
+   },
+   "title": {
+    "vi": "Đại hội VI và Đổi mới",
+    "en": "Sixth Party Congress and Doi moi"
+   },
+   "what": {
+    "vi": "Đại hội đại biểu toàn quốc lần thứ VI của Đảng Cộng sản Việt Nam họp tại Hà Nội từ 15 đến 18/12/1986, chính thức khởi xướng đường lối Đổi mới.",
+    "en": "The Sixth National Congress of the Communist Party of Vietnam met in Hanoi from 15 to 18 December 1986 and formally launched the Doi moi (Renovation) policy."
+   },
+   "why": {
+    "vi": "Đổi mới là bối cảnh kinh tế - chính trị để Việt Nam mở rộng quan hệ đối ngoại và hội nhập kinh tế trong những năm sau (theo cách trình bày của sách giáo khoa và tài liệu chính thức).",
+    "en": "Doi moi is the economic and political background to Vietnam widening its foreign relations and economic integration in later years (as presented in textbooks and official documents)."
+   },
+   "label": "note",
+   "sources": [
+    "Nhân Dân (en.nhandan.vn): Sixth Party Congress ushers in historic Doi Moi reform",
+    "VietnamPlus: Communist Party leads Vietnam in Doi Moi process",
+    "Wikipedia: 6th National Congress of the Communist Party of Vietnam"
+   ],
+   "note": {
+    "vi": "Một số cải cách đã được thử nghiệm từ đầu thập niên 1980; năm 1986 là mốc chính thức của đường lối.",
+    "en": "Some reforms were tried from the early 1980s; 1986 is the formal start of the policy."
+   },
+   "episode": "ep27_doimoi1986"
+  },
+  {
+   "id": "cambodia_1991",
+   "period": "p4",
+   "year": 1991,
+   "sort": 19911023,
+   "date": {
+    "vi": "23/10/1991",
+    "en": "23 Oct 1991"
+   },
+   "title": {
+    "vi": "Hội nghị Paris về Campuchia",
+    "en": "Paris Conference on Cambodia"
+   },
+   "what": {
+    "vi": "Các hiệp định về giải pháp chính trị toàn diện cho vấn đề Campuchia được ký tại Paris bởi các nước dự hội nghị (19 nước), trong đó có Việt Nam.",
+    "en": "The agreements on a comprehensive political settlement of the Cambodia conflict were signed in Paris by the states taking part in the conference (19 states), Viet Nam among them."
+   },
+   "why": {
+    "vi": "Theo một số nhà nghiên cứu, việc giải quyết vấn đề Campuchia là điều kiện để Việt Nam bình thường hóa quan hệ với nhiều nước trong những năm tiếp theo.",
+    "en": "According to some scholars, settling the Cambodia question was a condition for Vietnam to normalise relations with many countries in the following years."
+   },
+   "label": "note",
+   "sources": [
+    "Wikipedia: 1991 Paris Peace Agreements",
+    "UN Digital Library: Paris Conference on Cambodia, Final Act and agreements, 23 Oct 1991",
+    "American Journal of International Law: The Cambodia Settlement Agreements"
+   ],
+   "note": {
+    "vi": "Mối liên hệ giữa giải pháp Campuchia và bình thường hóa quan hệ là nhận định của các nhà nghiên cứu, không phải văn bản của hiệp định.",
+    "en": "The link between the Cambodia settlement and normalisation is an interpretation by scholars, not text of the agreements."
+   }
+  },
+  {
+   "id": "china_1991",
+   "period": "p4",
+   "year": 1991,
+   "sort": 19911110,
+   "date": {
+    "vi": "5–10/11/1991",
+    "en": "5-10 Nov 1991"
+   },
+   "title": {
+    "vi": "Bình thường hóa quan hệ Việt Nam – Trung Quốc",
+    "en": "Vietnam-China normalisation"
+   },
+   "what": {
+    "vi": "Tổng Bí thư Đỗ Mười và Chủ tịch Hội đồng Bộ trưởng Võ Văn Kiệt thăm chính thức Bắc Kinh. Thông cáo chung ký ngày 10/11/1991 tuyên bố quan hệ hai nước trở lại bình thường sau nhiều năm căng thẳng.",
+    "en": "General Secretary Do Muoi and Chairman of the Council of Ministers Vo Van Kiet paid an official visit to Beijing. A joint communique signed on 10 November 1991 established normal relations after years of tension."
+   },
+   "why": {
+    "vi": "Là bước quan trọng đưa quan hệ với một nước láng giềng lớn trở lại bình thường, tạo thuận lợi cho việc mở rộng quan hệ với nhiều đối tác khác.",
+    "en": "A key step in restoring normal relations with a large neighbour, which made it easier to widen relations with other partners."
+   },
+   "label": "note",
+   "sources": [
+    "Cambridge University Press: China and Vietnam, general overview (joint communique of 10 Nov 1991)",
+    "Christian Science Monitor, 5 Nov 1991: China, Vietnam embark on full, normal relations",
+    "Deseret News, 5 Nov 1991: Vietnam and China resume ties"
+   ],
+   "note": {
+    "vi": "Một chronology ghi chuyến thăm là 5–9/11; thông cáo chung ghi ngày 10/11.",
+    "en": "One chronology gives the visit as 5-9 November; the communique is dated 10 November."
+   }
+  },
+  {
+   "id": "ussr_1991",
+   "period": "p4",
+   "year": 1991,
+   "sort": 19911226,
+   "date": {
+    "vi": "26/12/1991",
+    "en": "26 Dec 1991"
+   },
+   "title": {
+    "vi": "Liên Xô giải thể, Chiến tranh Lạnh kết thúc",
+    "en": "Soviet Union dissolved, Cold War ends"
+   },
+   "what": {
+    "vi": "Xô viết Tối cao ra tuyên bố giải thể Liên Xô ngày 26/12/1991, một ngày sau khi Tổng thống Gorbachev từ chức. Sự kiện thường được xem là dấu mốc kết thúc Chiến tranh Lạnh.",
+    "en": "The Supreme Soviet declared the Soviet Union dissolved on 26 December 1991, a day after President Gorbachev resigned. The event is usually taken as the end of the Cold War."
+   },
+   "why": {
+    "vi": "Trật tự thế giới hai cực chấm dứt. Hội đồng Tương trợ Kinh tế cũng giải thể năm 1991, buộc các nước phải tìm khuôn khổ hợp tác mới.",
+    "en": "The bipolar order ended. Comecon was also dissolved in 1991, leaving countries to look for new frameworks of cooperation."
+   },
+   "label": "note",
+   "sources": [
+    "Teaching American History: The Collapse of the Soviet Union in December 1991",
+    "EBSCO Research Starters: Gorbachev resigns and Soviet Union dissolves",
+    "Lumen Learning (SUNY World History): Dissolution of the USSR"
+   ],
+   "note": {
+    "vi": "Các sử gia còn thảo luận về thời điểm chính xác Chiến tranh Lạnh kết thúc (1989–1991).",
+    "en": "Historians still discuss exactly when the Cold War ended (1989-1991)."
+   }
+  },
+  {
+   "id": "us_1995",
+   "period": "p4",
+   "year": 1995,
+   "sort": 19950711,
+   "date": {
+    "vi": "11/7/1995",
+    "en": "11 Jul 1995"
+   },
+   "title": {
+    "vi": "Bình thường hóa quan hệ Việt Nam – Hoa Kỳ",
+    "en": "Vietnam-United States normalisation"
+   },
+   "what": {
+    "vi": "Tổng thống Bill Clinton tuyên bố bình thường hóa quan hệ ngoại giao với Việt Nam. Hai nước đã mở văn phòng liên lạc từ tháng 1/1995; đến tháng 8/1995 các văn phòng được nâng lên thành đại sứ quán.",
+    "en": "President Bill Clinton announced the normalisation of diplomatic relations with Vietnam. The two countries had opened liaison offices in January 1995; in August 1995 these were upgraded to embassies."
+   },
+   "why": {
+    "vi": "Mở đường cho Hiệp định Thương mại song phương năm 2000 và các bước hợp tác sau này. Cuối tháng 7 cùng năm, Việt Nam cũng gia nhập ASEAN.",
+    "en": "It paved the way for the 2000 Bilateral Trade Agreement and later cooperation. At the end of July the same year Vietnam also joined ASEAN."
+   },
+   "label": "note",
+   "sources": [
+    "Public Papers of the Presidents: William J. Clinton 1995, Book II (govinfo.gov), remarks on normalisation of relations with Vietnam",
+    "Clinton White House archive: Remarks on normalization of relations with Vietnam, 11 Jul 1995",
+    "Tuổi Trẻ News: Vietnam marks 30 years of diplomatic ties with US"
+   ],
+   "note": {
+    "vi": "Lời tuyên bố được đưa ra tối 11/7 giờ Washington, tức ngày 12/7 ở Việt Nam. Một số hội cựu chiến binh và gia đình quân nhân mất tích không ủng hộ quyết định này.",
+    "en": "The announcement was made on the evening of 11 July in Washington, which was 12 July in Vietnam. Some veterans' and families' groups did not support the decision."
+   }
+  },
+  {
+   "id": "asean_1995",
+   "period": "p4",
+   "year": 1995,
+   "sort": 19950728,
+   "date": {
+    "vi": "28/7/1995",
+    "en": "28 Jul 1995"
+   },
+   "title": {
+    "vi": "Việt Nam gia nhập ASEAN",
+    "en": "Vietnam joins ASEAN"
+   },
+   "what": {
+    "vi": "Việt Nam trở thành thành viên thứ bảy của ASEAN tại Bandar Seri Begawan (Brunei), trước Hội nghị Bộ trưởng Ngoại giao ASEAN lần thứ 28. ASEAN thành lập ngày 8/8/1967 tại Bangkok với năm nước.",
+    "en": "Vietnam became the seventh member of ASEAN in Bandar Seri Begawan, Brunei, before the 28th ASEAN Ministerial Meeting. ASEAN was founded on 8 August 1967 in Bangkok by five states."
+   },
+   "why": {
+    "vi": "Là lần đầu Việt Nam tham gia một tổ chức khu vực Đông Nam Á. ASEAN đủ 10 thành viên vào năm 1999.",
+    "en": "It was Vietnam's entry into the regional organisation of Southeast Asia. ASEAN reached ten members in 1999."
+   },
+   "label": "note",
+   "sources": [
+    "ASEAN: Viet Nam member state page (commencement 28 Jul 1995)",
+    "Centre for International Law, NUS: Declaration on the Admission of Viet Nam into ASEAN, 28 Jul 1995",
+    "VietnamPlus: Vietnam becomes ASEAN's 7th member"
+   ],
+   "note": {
+    "vi": "Một số bài báo ghi lễ ký ngày 29/7; văn kiện kết nạp và ASEAN ghi 28/7.",
+    "en": "A few reports date the signing 29 July; the admission declaration and ASEAN give 28 July."
+   },
+   "org": "asean"
+  },
+  {
+   "id": "asem_1996",
+   "period": "p4",
+   "year": 1996,
+   "sort": 19960301,
+   "date": {
+    "vi": "1–2/3/1996",
+    "en": "1-2 Mar 1996"
+   },
+   "title": {
+    "vi": "Thượng đỉnh Á – Âu (ASEM) đầu tiên",
+    "en": "First Asia-Europe Meeting (ASEM)"
+   },
+   "what": {
+    "vi": "Hội nghị thượng đỉnh Á – Âu lần đầu họp tại Bangkok, gồm 15 nước Liên minh châu Âu, Ủy ban châu Âu, bảy nước ASEAN (có Việt Nam), Trung Quốc, Nhật Bản và Hàn Quốc. Việt Nam là một thành viên sáng lập.",
+    "en": "The first Asia-Europe Meeting was held in Bangkok with the 15 EU states, the European Commission, seven ASEAN states (including Viet Nam), China, Japan and Korea. Viet Nam is a founding member."
+   },
+   "why": {
+    "vi": "Là kênh đối thoại Á – Âu đầu tiên mà Việt Nam tham gia ngay từ khi thành lập, một năm sau khi gia nhập ASEAN.",
+    "en": "It is the first Asia-Europe dialogue channel Vietnam joined from the start, a year after entering ASEAN."
+   },
+   "label": "true",
+   "sources": [
+    "EEAS: Asia-Europe Meeting (ASEM)",
+    "Ministry of Foreign Affairs of Japan: Chairman's Statement of the Asia-Europe Meeting, Bangkok",
+    "CORDIS (European Commission): First Asia-Europe Meeting"
+   ],
+   "org": "asem"
+  },
+  {
+   "id": "apec_1998",
+   "period": "p4",
+   "year": 1998,
+   "sort": 19981114,
+   "date": {
+    "vi": "14/11/1998",
+    "en": "14 Nov 1998"
+   },
+   "title": {
+    "vi": "Việt Nam gia nhập APEC",
+    "en": "Vietnam joins APEC"
+   },
+   "what": {
+    "vi": "Tại Hội nghị Bộ trưởng APEC lần thứ 10 ở Kuala Lumpur (Malaysia), Việt Nam, Nga và Peru được kết nạp, nâng số thành viên lên 21. Quyết định kết nạp đã được thông qua một năm trước đó tại Vancouver (Canada).",
+    "en": "At the 10th APEC Ministerial Meeting in Kuala Lumpur, Malaysia, Vietnam, Russia and Peru were admitted, bringing membership to 21. The decision had been taken a year earlier in Vancouver, Canada."
+   },
+   "why": {
+    "vi": "APEC là diễn đàn hợp tác kinh tế châu Á – Thái Bình Dương; các quyết định dựa trên đồng thuận và không có nghĩa vụ ràng buộc về hiệp ước.",
+    "en": "APEC is the forum for Asia-Pacific economic cooperation; its decisions are made by consensus and carry no binding treaty obligations."
+   },
+   "label": "note",
+   "sources": [
+    "APEC Secretariat: 1998 Report of the Executive Director to the 10th APEC Ministerial Meeting",
+    "VietnamNet: Vietnam marks 20 years of APEC membership",
+    "VietnamPlus: Vietnam leaves strong imprints on APEC cooperation"
+   ],
+   "note": {
+    "vi": "Các nguồn ghi ngày 14 hoặc 15/11/1998; ngày 14/11 được nhiều nguồn Việt Nam dùng nhất.",
+    "en": "Sources give 14 or 15 November 1998; 14 November is the one most Vietnamese sources use."
+   },
+   "org": "apec"
+  },
+  {
+   "id": "bta_2000",
+   "period": "p4",
+   "year": 2000,
+   "sort": 20000713,
+   "date": {
+    "vi": "13/7/2000",
+    "en": "13 Jul 2000"
+   },
+   "title": {
+    "vi": "Hiệp định Thương mại song phương Việt Nam – Hoa Kỳ",
+    "en": "Vietnam-US Bilateral Trade Agreement"
+   },
+   "what": {
+    "vi": "Hiệp định Thương mại song phương (BTA) được ký ngày 13/7/2000 và có hiệu lực từ ngày 10/12/2001, sau khi Quốc hội Hoa Kỳ và Quốc hội Việt Nam hoàn tất các thủ tục phê chuẩn.",
+    "en": "The Bilateral Trade Agreement (BTA) was signed on 13 July 2000 and entered into force on 10 December 2001, after both countries completed their approval steps."
+   },
+   "why": {
+    "vi": "Là khuôn khổ pháp lý cho thương mại song phương Việt – Mỹ trước khi Việt Nam gia nhập WTO.",
+    "en": "It was the legal framework for Vietnam-US trade before Vietnam joined the WTO."
+   },
+   "label": "true",
+   "sources": [
+    "Congressional Research Service: RL30416, The Vietnam-U.S. Bilateral Trade Agreement",
+    "Clinton White House archive: Fact sheet on Vietnam Bilateral Trade Agreement, 13 Jul 2000",
+    "WIPO Lex: Agreement between the US and Viet Nam on trade relations"
+   ]
+  },
+  {
+   "id": "wto_2007",
+   "period": "p5",
+   "year": 2007,
+   "sort": 20070111,
+   "date": {
+    "vi": "11/1/2007",
+    "en": "11 Jan 2007"
+   },
+   "title": {
+    "vi": "Việt Nam gia nhập WTO",
+    "en": "Vietnam joins the WTO"
+   },
+   "what": {
+    "vi": "Việt Nam trở thành thành viên thứ 150 của Tổ chức Thương mại Thế giới (WTO) vào ngày 11/1/2007. Đại hội đồng WTO đã thông qua việc kết nạp ngày 7/11/2006; Việt Nam phê chuẩn và thông báo cho WTO ngày 12/12/2006.",
+    "en": "Viet Nam became the 150th member of the World Trade Organization on 11 January 2007. The WTO General Council approved the accession on 7 November 2006; Viet Nam ratified it and notified the WTO on 12 December 2006."
+   },
+   "why": {
+    "vi": "Việt Nam chấp nhận các quy tắc thương mại chung của WTO. WTO thành lập ngày 1/1/1995 từ vòng đàm phán Uruguay.",
+    "en": "Vietnam accepted the common trade rules of the WTO. The WTO was founded on 1 January 1995 from the Uruguay Round."
+   },
+   "label": "note",
+   "sources": [
+    "WTO: 2006 press release 455, Viet Nam accession approved",
+    "WTO: Accessions, Viet Nam (information about the organization)",
+    "Harvard International Law Journal: Vietnam to become 150th member of the WTO"
+   ],
+   "note": {
+    "vi": "Có hai mốc ngày: 7/11/2006 (thông qua) và 11/1/2007 (có hiệu lực, thành viên chính thức). Một số báo Việt Nam nhắc cả hai.",
+    "en": "There are two dates: 7 November 2006 (approval) and 11 January 2007 (effective, full membership). Some Vietnamese reports mention both."
+   },
+   "org": "wto"
+  },
+  {
+   "id": "unsc_2008",
+   "period": "p5",
+   "year": 2008,
+   "sort": 20080101,
+   "date": {
+    "vi": "2008–2009 (bầu 16/10/2007)",
+    "en": "2008-2009 (elected 16 Oct 2007)"
+   },
+   "title": {
+    "vi": "Ủy viên không thường trực Hội đồng Bảo an lần thứ nhất",
+    "en": "First term on the Security Council"
+   },
+   "what": {
+    "vi": "Ngày 16/10/2007, Đại hội đồng Liên Hợp Quốc bầu Việt Nam cùng Burkina Faso, Costa Rica, Croatia và Libya làm ủy viên không thường trực Hội đồng Bảo an nhiệm kỳ hai năm bắt đầu từ 1/1/2008. Đây là lần đầu Việt Nam vào Hội đồng.",
+    "en": "On 16 October 2007 the UN General Assembly elected Viet Nam, with Burkina Faso, Costa Rica, Croatia and Libya, as non-permanent members of the Security Council for two years from 1 January 2008. It was Viet Nam's first time on the Council."
+   },
+   "why": {
+    "vi": "Hội đồng Bảo an có 5 ủy viên thường trực và 10 ủy viên không thường trực nhiệm kỳ hai năm do Đại hội đồng bầu.",
+    "en": "The Security Council has 5 permanent and 10 non-permanent members; the non-permanent ones serve two years and are elected by the General Assembly."
+   },
+   "label": "true",
+   "sources": [
+    "UN Press: GA/10637, General Assembly elects Burkina Faso, Costa Rica, Croatia, Libya, Viet Nam to two-year terms",
+    "UN General Assembly 62nd session: Elections and appointments (plenary record A/62/PV.26)",
+    "Security Council Report: Security Council Elections 2007"
+   ],
+   "org": "unsc"
+  },
+  {
+   "id": "cptpp_2019",
+   "period": "p5",
+   "year": 2019,
+   "sort": 20190114,
+   "date": {
+    "vi": "14/1/2019",
+    "en": "14 Jan 2019"
+   },
+   "title": {
+    "vi": "Hiệp định CPTPP có hiệu lực với Việt Nam",
+    "en": "CPTPP enters into force for Vietnam"
+   },
+   "what": {
+    "vi": "Hiệp định Đối tác Toàn diện và Tiến bộ xuyên Thái Bình Dương (CPTPP) được 11 nước ký tại Santiago (Chile) ngày 8/3/2018. Hiệp định có hiệu lực với sáu nước đầu tiên ngày 30/12/2018 và với Việt Nam ngày 14/1/2019.",
+    "en": "The Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP) was signed by 11 countries in Santiago, Chile on 8 March 2018. It entered into force for the first six on 30 December 2018 and for Vietnam on 14 January 2019."
+   },
+   "why": {
+    "vi": "Là một hiệp định thương mại tự do nhiều bên với các nền kinh tế ven Thái Bình Dương; Việt Nam là nước thứ bảy mà hiệp định có hiệu lực, khoảng hai tuần sau sáu nước đầu tiên.",
+    "en": "A multi-party free trade agreement among Pacific-rim economies; Vietnam was the seventh country for which it entered into force, about two weeks after the first six."
+   },
+   "label": "true",
+   "sources": [
+    "Global Affairs Canada: CPTPP timeline of negotiations",
+    "New Zealand MFAT: Comprehensive and Progressive Agreement for Trans-Pacific Partnership",
+    "Australian Border Force: CPTPP"
+   ],
+   "org": "cptpp"
+  },
+  {
+   "id": "evfta_2020",
+   "period": "p5",
+   "year": 2020,
+   "sort": 20200801,
+   "date": {
+    "vi": "1/8/2020 (ký 30/6/2019)",
+    "en": "1 Aug 2020 (signed 30 Jun 2019)"
+   },
+   "title": {
+    "vi": "Hiệp định EVFTA có hiệu lực",
+    "en": "EVFTA enters into force"
+   },
+   "what": {
+    "vi": "Hiệp định Thương mại tự do Việt Nam – Liên minh châu Âu (EVFTA) và Hiệp định Bảo hộ đầu tư được ký tại Hà Nội ngày 30/6/2019. Nghị viện châu Âu thông qua ngày 12/2/2020; hiệp định thương mại có hiệu lực từ 1/8/2020.",
+    "en": "The EU-Viet Nam Free Trade Agreement (EVFTA) and the Investment Protection Agreement were signed in Hanoi on 30 June 2019. The European Parliament approved on 12 February 2020; the trade agreement entered into force on 1 August 2020."
+   },
+   "why": {
+    "vi": "Là hiệp định thương mại tự do giữa Việt Nam và Liên minh châu Âu. Hiệp định bảo hộ đầu tư là văn bản riêng, chỉ có hiệu lực khi tất cả các nước thành viên EU phê chuẩn.",
+    "en": "It is the free trade agreement between Vietnam and the European Union. The Investment Protection Agreement is a separate text and enters into force only when all EU member states ratify it."
+   },
+   "label": "true",
+   "sources": [
+    "European Commission, DG Trade: EU-Viet Nam agreement",
+    "EEAS: EU-Viet Nam Free Trade Agreement and Investment Protection Agreement",
+    "VTV: EVFTA coming into force, a new landmark in Vietnam-EU relations"
+   ],
+   "org": "evfta"
+  },
+  {
+   "id": "unsc_2020",
+   "period": "p5",
+   "year": 2020,
+   "sort": 20200102,
+   "date": {
+    "vi": "2020–2021 (bầu 7/6/2019)",
+    "en": "2020-2021 (elected 7 Jun 2019)"
+   },
+   "title": {
+    "vi": "Ủy viên không thường trực Hội đồng Bảo an lần thứ hai",
+    "en": "Second term on the Security Council"
+   },
+   "what": {
+    "vi": "Ngày 7/6/2019, Đại hội đồng bầu Việt Nam làm ủy viên không thường trực nhiệm kỳ 2020–2021, với 192 trên 193 phiếu, thay chỗ Kuwait.",
+    "en": "On 7 June 2019 the General Assembly elected Viet Nam as a non-permanent member for 2020-2021 with 192 of 193 votes, taking Kuwait's seat."
+   },
+   "why": {
+    "vi": "Là nhiệm kỳ thứ hai của Việt Nam tại Hội đồng Bảo an, sau nhiệm kỳ 2008–2009.",
+    "en": "It was Vietnam's second term on the Security Council, after 2008-2009."
+   },
+   "label": "true",
+   "sources": [
+    "UN Press: General Assembly elects five non-permanent members, 7 Jun 2019 (GA/12152)",
+    "VnExpress: Vietnam elected non-permanent UN Security Council member for 2020-2021 term",
+    "Ministry of Foreign Affairs of Viet Nam: Vietnam wins election to UNSC"
+   ],
+   "org": "unsc"
+  },
+  {
+   "id": "rcep_2022",
+   "period": "p5",
+   "year": 2022,
+   "sort": 20220101,
+   "date": {
+    "vi": "1/1/2022 (ký 15/11/2020)",
+    "en": "1 Jan 2022 (signed 15 Nov 2020)"
+   },
+   "title": {
+    "vi": "Hiệp định RCEP có hiệu lực với Việt Nam",
+    "en": "RCEP enters into force for Vietnam"
+   },
+   "what": {
+    "vi": "Hiệp định Đối tác Kinh tế Toàn diện Khu vực (RCEP) được ký ngày 15/11/2020 giữa 10 nước ASEAN và năm đối tác (Úc, Trung Quốc, Nhật Bản, Hàn Quốc, New Zealand). Hiệp định có hiệu lực ngày 1/1/2022 với 10 nước đầu tiên, trong đó có Việt Nam.",
+    "en": "The Regional Comprehensive Economic Partnership (RCEP) was signed on 15 November 2020 by the 10 ASEAN states and five partners (Australia, China, Japan, Korea, New Zealand). It entered into force on 1 January 2022 for the first 10 parties, Vietnam among them."
+   },
+   "why": {
+    "vi": "Là hiệp định thương mại khu vực lấy ASEAN làm trung tâm; các nước còn lại có hiệu lực vào những thời điểm sau.",
+    "en": "It is a regional trade agreement centred on ASEAN; the remaining signatories joined at later dates."
+   },
+   "label": "true",
+   "sources": [
+    "ASEAN Secretariat: RCEP Agreement enters into force",
+    "Singapore Ministry of Trade and Industry: RCEP",
+    "ASEAN Secretariat: ASEAN hits historic milestone with signing of RCEP"
+   ],
+   "org": "rcep"
+  },
+  {
+   "id": "unhrc_2023",
+   "period": "p5",
+   "year": 2023,
+   "sort": 20230101,
+   "date": {
+    "vi": "2023–2025 (bầu 11/10/2022)",
+    "en": "2023-2025 (elected 11 Oct 2022)"
+   },
+   "title": {
+    "vi": "Thành viên Hội đồng Nhân quyền Liên Hợp Quốc",
+    "en": "Member of the UN Human Rights Council"
+   },
+   "what": {
+    "vi": "Ngày 11/10/2022, Đại hội đồng bầu Việt Nam vào Hội đồng Nhân quyền Liên Hợp Quốc nhiệm kỳ 2023–2025. Đây là nhiệm kỳ thứ hai, sau nhiệm kỳ 2014–2016.",
+    "en": "On 11 October 2022 the General Assembly elected Viet Nam to the UN Human Rights Council for 2023-2025. It was the second term, after 2014-2016."
+   },
+   "why": {
+    "vi": "Việt Nam tham gia cơ chế đa phương về nhân quyền của Liên Hợp Quốc với tư cách thành viên.",
+    "en": "Vietnam took part as a member in the UN's multilateral human rights body."
+   },
+   "label": "note",
+   "sources": [
+    "VnExpress: Vietnam wins seat on UN Human Rights Council",
+    "The Star (Malaysia): Vietnam elected member of UN Human Rights Council for 2023-2025",
+    "Ministry of Foreign Affairs of Viet Nam: press briefing, 12 Oct 2022"
+   ],
+   "note": {
+    "vi": "Ứng dụng chỉ ghi nhận việc bầu cử. Đánh giá thực tế nhân quyền ở các nước thành viên là chủ đề mà các bên có quan điểm khác nhau.",
+    "en": "This only records the election. Assessments of human rights practice in member states are a topic on which parties hold different views."
+   },
+   "org": "unhrc"
+  },
+  {
+   "id": "us_csp_2023",
+   "period": "p5",
+   "year": 2023,
+   "sort": 20230910,
+   "date": {
+    "vi": "10/9/2023",
+    "en": "10 Sep 2023"
+   },
+   "title": {
+    "vi": "Đối tác chiến lược toàn diện Việt Nam – Hoa Kỳ",
+    "en": "Vietnam-US Comprehensive Strategic Partnership"
+   },
+   "what": {
+    "vi": "Trong chuyến thăm Hà Nội của Tổng thống Joe Biden, hai nước nâng quan hệ từ Đối tác toàn diện (thiết lập năm 2013) lên Đối tác chiến lược toàn diện. Tuyên bố chung của hai nhà lãnh đạo được công bố ngày 11/9/2023.",
+    "en": "During President Joe Biden's visit to Hanoi the two countries upgraded relations from a Comprehensive Partnership (set up in 2013) to a Comprehensive Strategic Partnership. The leaders' joint statement was published on 11 September 2023."
+   },
+   "why": {
+    "vi": "Theo các nguồn tin, đây là cấp cao nhất trong khung đối tác của Việt Nam. Nó đến 28 năm sau khi hai nước bình thường hóa quan hệ.",
+    "en": "According to reports, this is the highest tier in Vietnam's partnership framework. It came 28 years after normalisation."
+   },
+   "label": "note",
+   "sources": [
+    "White House (Biden archive): Fact sheet announcing the US-Vietnam Comprehensive Strategic Partnership, 10 Sep 2023",
+    "White House (Biden archive): Joint leaders' statement, 11 Sep 2023",
+    "Vietnam Government portal (baochinhphu.vn): Joint leaders' statement on elevating ties"
+   ],
+   "note": {
+    "vi": "Giới quan sát có nhận định khác nhau về ý nghĩa chiến lược; Việt Nam nhấn mạnh chính sách đối ngoại độc lập, đa phương hóa, đa dạng hóa.",
+    "en": "Observers differ on its strategic meaning; Vietnam stresses an independent, multilateral and diversified foreign policy."
+   }
+  },
+  {
+   "id": "cyber_2025",
+   "period": "p5",
+   "year": 2025,
+   "sort": 20251025,
+   "date": {
+    "vi": "25–26/10/2025",
+    "en": "25-26 Oct 2025"
+   },
+   "title": {
+    "vi": "Lễ mở ký Công ước Liên Hợp Quốc về chống tội phạm mạng tại Hà Nội",
+    "en": "Signing ceremony of the UN Convention against Cybercrime in Hanoi"
+   },
+   "what": {
+    "vi": "Công ước của Liên Hợp Quốc về chống tội phạm mạng được mở ký tại một buổi lễ ở Hà Nội do Chính phủ Việt Nam và Văn phòng Liên Hợp Quốc về Ma túy và Tội phạm (UNODC) tổ chức, có Tổng Thư ký Liên Hợp Quốc tham dự. Công ước có hiệu lực 90 ngày sau khi quốc gia thứ 40 phê chuẩn.",
+    "en": "The UN Convention against Cybercrime was opened for signature at a ceremony in Hanoi hosted by the Government of Viet Nam and the UN Office on Drugs and Crime (UNODC), attended by the UN Secretary-General. It enters into force 90 days after the 40th ratification."
+   },
+   "why": {
+    "vi": "Việt Nam là nước chủ nhà của một lễ ký công ước của Liên Hợp Quốc, thể hiện vai trò nước đăng cai trong hợp tác đa phương.",
+    "en": "Vietnam was host country of a UN convention signing, showing its role as a host in multilateral cooperation."
+   },
+   "label": "note",
+   "sources": [
+    "UN Information Service Vienna: press release on the opening for signature in Hanoi, Oct 2025",
+    "The Star (Malaysia): Vietnam hosts signing ceremony for UN Convention against Cybercrime",
+    "UNODC-KOSTAT Centre of Excellence: CoE at the Signing Ceremony in Hanoi (25-27 Oct 2025, 72 signatories)"
+   ],
+   "note": {
+    "vi": "Số nước ký: Liên Hợp Quốc ghi 71 quốc gia cùng Liên minh châu Âu ký tại buổi lễ; phía Việt Nam và UNODC ghi tổng cộng 72. Các bản tin trong ngày đầu nêu con số thấp hơn (như 65) vì mới là số tạm tính. Một số tổ chức nhân quyền và doanh nghiệp công nghệ nêu lo ngại về quyền riêng tư; nhiều nước ủng hộ công ước.",
+    "en": "Signatories: the UN states 71 states plus the European Union signed at the ceremony; the Vietnamese government and UNODC give a total of 72. Early reports gave lower figures (such as 65) as interim tallies. Some rights groups and tech companies raised privacy concerns; many states support the convention."
+   }
+  }
+ ],
+ "orgs": [
+  {
+   "id": "un",
+   "name": {
+    "vi": "Liên Hợp Quốc",
+    "en": "United Nations"
+   },
+   "clue": {
+    "vi": "Tổ chức toàn cầu; ngày 20/9/1977 Đại hội đồng thông qua nghị quyết kết nạp nước Cộng hòa Xã hội Chủ nghĩa Việt Nam.",
+    "en": "A global organisation; on 20 September 1977 its General Assembly adopted the resolution admitting the Socialist Republic of Viet Nam."
+   },
+   "kind": "org",
+   "sources": [
+    "UN Digital Library: A/RES/32/2",
+    "UN Digital Library: S/RES/413 (1977)"
+   ]
+  },
+  {
+   "id": "unsc",
+   "name": {
+    "vi": "Hội đồng Bảo an Liên Hợp Quốc",
+    "en": "UN Security Council"
+   },
+   "clue": {
+    "vi": "Cơ quan có 15 thành viên, trong đó 10 ghế không thường trực nhiệm kỳ hai năm; Việt Nam trúng cử hai lần, năm 2007 và năm 2019.",
+    "en": "A body of 15 members, 10 of them non-permanent with two-year terms; Viet Nam was elected twice, in 2007 and in 2019."
+   },
+   "kind": "org",
+   "sources": [
+    "UN Press: GA/10637 (16 Oct 2007)",
+    "UN Press: GA/12152 (7 Jun 2019)"
+   ]
+  },
+  {
+   "id": "unhrc",
+   "name": {
+    "vi": "Hội đồng Nhân quyền Liên Hợp Quốc",
+    "en": "UN Human Rights Council"
+   },
+   "clue": {
+    "vi": "Cơ quan của Liên Hợp Quốc về quyền con người; ngày 11/10/2022 Việt Nam được bầu vào nhiệm kỳ 2023–2025, lần thứ hai.",
+    "en": "A UN body for human rights; on 11 October 2022 Viet Nam was elected for 2023-2025, for the second time."
+   },
+   "kind": "org",
+   "sources": [
+    "VnExpress: Vietnam wins seat on UN Human Rights Council",
+    "The Star (Malaysia): Vietnam elected member of UN Human Rights Council for 2023-2025"
+   ]
+  },
+  {
+   "id": "comecon",
+   "name": {
+    "vi": "Hội đồng Tương trợ Kinh tế (SEV, Comecon)",
+    "en": "Council for Mutual Economic Assistance (Comecon)"
+   },
+   "clue": {
+    "vi": "Tổ chức hợp tác kinh tế do Liên Xô đứng đầu; Việt Nam gia nhập tháng 6/1978, tổ chức giải thể năm 1991.",
+    "en": "An economic organisation led by the Soviet Union; Viet Nam joined in June 1978 and it was dissolved in 1991."
+   },
+   "kind": "org",
+   "sources": [
+    "Library of Congress Country Studies: Vietnam, The Soviet Union",
+    "Wikipedia: Comecon"
+   ]
+  },
+  {
+   "id": "asean",
+   "name": {
+    "vi": "Hiệp hội các quốc gia Đông Nam Á (ASEAN)",
+    "en": "Association of Southeast Asian Nations (ASEAN)"
+   },
+   "clue": {
+    "vi": "Tổ chức khu vực thành lập năm 1967 tại Bangkok với năm nước sáng lập; Việt Nam là thành viên thứ bảy từ ngày 28/7/1995.",
+    "en": "A regional organisation founded in 1967 in Bangkok by five states; Viet Nam became its seventh member on 28 July 1995."
+   },
+   "kind": "org",
+   "sources": [
+    "ASEAN: The Founding of ASEAN",
+    "Centre for International Law, NUS: Declaration on the Admission of Viet Nam into ASEAN"
+   ]
+  },
+  {
+   "id": "asem",
+   "name": {
+    "vi": "Diễn đàn Hợp tác Á – Âu (ASEM)",
+    "en": "Asia-Europe Meeting (ASEM)"
+   },
+   "clue": {
+    "vi": "Tiến trình đối thoại giữa hai châu lục, họp thượng đỉnh lần đầu tại Bangkok ngày 1–2/3/1996; Việt Nam là thành viên sáng lập.",
+    "en": "A dialogue process between two continents; its first summit was in Bangkok on 1-2 March 1996 and Viet Nam is a founding member."
+   },
+   "kind": "org",
+   "sources": [
+    "EEAS: Asia-Europe Meeting (ASEM)",
+    "Ministry of Foreign Affairs of Japan: ASEM history"
+   ]
+  },
+  {
+   "id": "apec",
+   "name": {
+    "vi": "Diễn đàn Hợp tác Kinh tế châu Á – Thái Bình Dương (APEC)",
+    "en": "Asia-Pacific Economic Cooperation (APEC)"
+   },
+   "clue": {
+    "vi": "Diễn đàn gọi thành viên là các nền kinh tế, quyết định theo đồng thuận; Việt Nam được kết nạp tháng 11/1998 ở Kuala Lumpur.",
+    "en": "A forum whose members are called economies and which decides by consensus; Viet Nam was admitted in November 1998 in Kuala Lumpur."
+   },
+   "kind": "org",
+   "sources": [
+    "APEC Secretariat: 1998 Executive Director report",
+    "VietnamNet: Vietnam marks 20 years of APEC membership"
+   ]
+  },
+  {
+   "id": "wto",
+   "name": {
+    "vi": "Tổ chức Thương mại Thế giới (WTO)",
+    "en": "World Trade Organization (WTO)"
+   },
+   "clue": {
+    "vi": "Tổ chức thương mại thành lập ngày 1/1/1995; Việt Nam là thành viên thứ 150 từ ngày 11/1/2007.",
+    "en": "A trade organisation founded on 1 January 1995; Viet Nam became its 150th member on 11 January 2007."
+   },
+   "kind": "org",
+   "sources": [
+    "WTO: Who we are",
+    "WTO: Viet Nam accession (a1_vietnam)"
+   ]
+  },
+  {
+   "id": "cptpp",
+   "name": {
+    "vi": "Hiệp định Đối tác Toàn diện và Tiến bộ xuyên Thái Bình Dương (CPTPP)",
+    "en": "Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP)"
+   },
+   "clue": {
+    "vi": "Hiệp định thương mại tự do của 11 nước ven Thái Bình Dương, ký ở Santiago (Chile) ngày 8/3/2018; có hiệu lực với Việt Nam ngày 14/1/2019.",
+    "en": "A free trade agreement of 11 Pacific-rim countries, signed in Santiago, Chile on 8 March 2018; in force for Viet Nam on 14 January 2019."
+   },
+   "kind": "agreement",
+   "sources": [
+    "Global Affairs Canada: CPTPP timeline",
+    "New Zealand MFAT: CPTPP"
+   ]
+  },
+  {
+   "id": "evfta",
+   "name": {
+    "vi": "Hiệp định Thương mại tự do Việt Nam – EU (EVFTA)",
+    "en": "EU-Viet Nam Free Trade Agreement (EVFTA)"
+   },
+   "clue": {
+    "vi": "Hiệp định thương mại tự do giữa Việt Nam và một liên minh các nước châu Âu, ký tại Hà Nội ngày 30/6/2019; có hiệu lực ngày 1/8/2020.",
+    "en": "A free trade agreement between Viet Nam and a union of European states, signed in Hanoi on 30 June 2019; in force on 1 August 2020."
+   },
+   "kind": "agreement",
+   "sources": [
+    "European Commission, DG Trade: EU-Viet Nam agreement",
+    "EEAS: EU-Viet Nam Free Trade Agreement"
+   ]
+  },
+  {
+   "id": "rcep",
+   "name": {
+    "vi": "Hiệp định Đối tác Kinh tế Toàn diện Khu vực (RCEP)",
+    "en": "Regional Comprehensive Economic Partnership (RCEP)"
+   },
+   "clue": {
+    "vi": "Hiệp định thương mại ký ngày 15/11/2020 giữa 10 nước ASEAN và năm đối tác ngoài khối; có hiệu lực với Việt Nam ngày 1/1/2022.",
+    "en": "A trade agreement signed on 15 November 2020 by the 10 ASEAN states and five partners outside the bloc; in force for Viet Nam on 1 January 2022."
+   },
+   "kind": "agreement",
+   "sources": [
+    "ASEAN Secretariat: RCEP Agreement enters into force",
+    "Singapore MTI: RCEP"
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "id": "asean",
+   "term": {
+    "vi": "ASEAN",
+    "en": "ASEAN"
+   },
+   "def": {
+    "vi": "Hiệp hội các quốc gia Đông Nam Á, thành lập ngày 8/8/1967 tại Bangkok với năm nước: Indonesia, Malaysia, Philippines, Singapore, Thái Lan. Việt Nam gia nhập năm 1995.",
+    "en": "Association of Southeast Asian Nations, founded on 8 August 1967 in Bangkok by five states: Indonesia, Malaysia, the Philippines, Singapore and Thailand. Vietnam joined in 1995."
+   },
+   "sources": [
+    "ASEAN: The Founding of ASEAN",
+    "EBSCO Research Starters: Association of Southeast Asian Nations formed"
+   ]
+  },
+  {
+   "id": "wto",
+   "term": {
+    "vi": "WTO",
+    "en": "WTO"
+   },
+   "def": {
+    "vi": "Tổ chức Thương mại Thế giới, thành lập ngày 1/1/1995, do các chính phủ thành viên điều hành và quyết định chủ yếu bằng đồng thuận. Việt Nam là thành viên từ 11/1/2007.",
+    "en": "World Trade Organization, established on 1 January 1995, run by its member governments, which decide mainly by consensus. Vietnam has been a member since 11 January 2007."
+   },
+   "sources": [
+    "WTO: Who we are",
+    "WTO: Viet Nam accession (a1_vietnam)"
+   ]
+  },
+  {
+   "id": "apec",
+   "term": {
+    "vi": "APEC",
+    "en": "APEC"
+   },
+   "def": {
+    "vi": "Diễn đàn hợp tác kinh tế châu Á – Thái Bình Dương, lập năm 1989 tại Canberra, nay có 21 nền kinh tế thành viên; quyết định theo đồng thuận, không có nghĩa vụ ràng buộc về hiệp ước.",
+    "en": "Asia-Pacific Economic Cooperation, founded in 1989 in Canberra and now 21 member economies; it decides by consensus with no binding treaty obligations."
+   },
+   "sources": [
+    "Office of the Historian: Asia Pacific Economic Cooperation (APEC), 1989",
+    "APEC: Frequently asked questions"
+   ]
+  },
+  {
+   "id": "un",
+   "term": {
+    "vi": "Liên Hợp Quốc",
+    "en": "United Nations"
+   },
+   "def": {
+    "vi": "Tổ chức quốc tế toàn cầu của các quốc gia. Việt Nam được Đại hội đồng kết nạp ngày 20/9/1977 (nghị quyết 32/2).",
+    "en": "The global organisation of states. Viet Nam was admitted by the General Assembly on 20 September 1977 (resolution 32/2)."
+   },
+   "sources": [
+    "UN Digital Library: A/RES/32/2",
+    "UN Digital Library: S/RES/413 (1977)"
+   ]
+  },
+  {
+   "id": "unsc",
+   "term": {
+    "vi": "Hội đồng Bảo an",
+    "en": "Security Council"
+   },
+   "def": {
+    "vi": "Cơ quan của Liên Hợp Quốc có 15 thành viên: 5 ủy viên thường trực và 10 ủy viên không thường trực.",
+    "en": "A UN body of 15 members: 5 permanent and 10 non-permanent."
+   },
+   "sources": [
+    "UN: Security Council, permanent and non-permanent members",
+    "UN Charter, Chapter V (Articles 23-32)"
+   ]
+  },
+  {
+   "id": "nonperm",
+   "term": {
+    "vi": "Ủy viên không thường trực",
+    "en": "Non-permanent member"
+   },
+   "def": {
+    "vi": "Thành viên Hội đồng Bảo an do Đại hội đồng bầu, nhiệm kỳ hai năm, không được bầu lại ngay sau nhiệm kỳ. Việt Nam đảm nhiệm 2008–2009 và 2020–2021.",
+    "en": "A Security Council member elected by the General Assembly for two years, who cannot be re-elected immediately. Vietnam served in 2008-2009 and 2020-2021."
+   },
+   "sources": [
+    "UN Charter, Chapter V (Articles 23-32)",
+    "UN General Assembly: elections of non-permanent members of the Security Council"
+   ]
+  },
+  {
+   "id": "treaty",
+   "term": {
+    "vi": "Hiệp định (điều ước quốc tế)",
+    "en": "Agreement (treaty)"
+   },
+   "def": {
+    "vi": "Thỏa thuận bằng văn bản giữa các quốc gia và do luật quốc tế điều chỉnh, dù có tên gọi riêng là hiệp định, công ước, nghị định thư hay tên khác.",
+    "en": "A written agreement between states governed by international law, whatever its particular name: agreement, convention, protocol or other."
+   },
+   "sources": [
+    "Vienna Convention on the Law of Treaties 1969, Article 2(1)(a)",
+    "WIPO Lex glossary: treaty"
+   ]
+  },
+  {
+   "id": "fta",
+   "term": {
+    "vi": "Hiệp định thương mại tự do",
+    "en": "Free trade agreement"
+   },
+   "def": {
+    "vi": "Thỏa thuận giữa hai hay nhiều bên nhằm giảm rào cản thương mại giữa các bên, không nâng rào cản đối với bên ngoài. Ví dụ: CPTPP, EVFTA, RCEP.",
+    "en": "An agreement between two or more partners to reduce trade barriers among them without raising barriers against outsiders. Examples: CPTPP, EVFTA, RCEP."
+   },
+   "sources": [
+    "WTO: Regional trade agreements, scope",
+    "European Commission, DG Trade: EU-Viet Nam agreement"
+   ]
+  },
+  {
+   "id": "normal",
+   "term": {
+    "vi": "Bình thường hóa quan hệ",
+    "en": "Normalisation of relations"
+   },
+   "def": {
+    "vi": "Đưa quan hệ giữa hai nước trở lại trạng thái bình thường, thường qua việc thiết lập quan hệ ngoại giao đầy đủ và mở đại sứ quán. Ví dụ: Việt Nam – Trung Quốc (1991), Việt Nam – Hoa Kỳ (1995).",
+    "en": "Bringing relations between two countries back to a normal state, usually by establishing full diplomatic relations and opening embassies. Examples: Vietnam-China (1991), Vietnam-US (1995)."
+   },
+   "sources": [
+    "Public Papers of the Presidents: Clinton 1995, Book II, normalisation remarks",
+    "History.com: US establishes diplomatic relations with Vietnam"
+   ]
+  },
+  {
+   "id": "doimoi",
+   "term": {
+    "vi": "Đổi mới",
+    "en": "Doi moi (Renovation)"
+   },
+   "def": {
+    "vi": "Đường lối cải cách do Đại hội VI của Đảng Cộng sản Việt Nam khởi xướng tháng 12/1986.",
+    "en": "The reform policy launched by the Sixth Congress of the Communist Party of Vietnam in December 1986."
+   },
+   "sources": [
+    "Nhân Dân: Sixth Party Congress ushers in historic Doi Moi reform",
+    "VietnamPlus: Communist Party leads Vietnam in Doi Moi process"
+   ]
+  },
+  {
+   "id": "coldwar",
+   "term": {
+    "vi": "Chiến tranh Lạnh",
+    "en": "Cold War"
+   },
+   "def": {
+    "vi": "Thời kỳ đối đầu chính trị, quân sự và tư tưởng giữa Hoa Kỳ và Liên Xô cùng các đồng minh sau năm 1945. Mốc kết thúc thường được nêu là việc Liên Xô giải thể ngày 26/12/1991.",
+    "en": "The period of political, military and ideological rivalry between the United States and the Soviet Union and their allies after 1945. The end is usually dated to the dissolution of the USSR on 26 December 1991."
+   },
+   "sources": [
+    "Teaching American History: The Collapse of the Soviet Union in December 1991",
+    "Lumen Learning (SUNY World History): Dissolution of the USSR"
+   ]
+  },
+  {
+   "id": "geneva",
+   "term": {
+    "vi": "Hiệp định Genève 1954",
+    "en": "Geneva Accords 1954"
+   },
+   "def": {
+    "vi": "Các hiệp định đình chiến ở Đông Dương ký tháng 7/1954; Việt Nam tạm thời chia ở khoảng vĩ tuyến 17, dự kiến tổng tuyển cử năm 1956.",
+    "en": "The Indochina cease-fire agreements of July 1954; Vietnam was provisionally divided near the 17th parallel, with elections planned for 1956."
+   },
+   "sources": [
+    "Office of the Historian, FRUS 1952-1954 vol. XVI",
+    "Encyclopedia.com: Geneva Accords of 1954"
+   ]
+  },
+  {
+   "id": "paris",
+   "term": {
+    "vi": "Hiệp định Paris 1973",
+    "en": "Paris Peace Accords 1973"
+   },
+   "def": {
+    "vi": "Hiệp định về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam, ký ngày 27/1/1973 giữa bốn bên.",
+    "en": "The Agreement on Ending the War and Restoring Peace in Viet-Nam, signed on 27 January 1973 by four parties."
+   },
+   "sources": [
+    "Office of the Historian, FRUS 1969-1976: editorial note on the signing",
+    "US National Archives: Episode 11, Paris Peace Accords"
+   ]
+  },
+  {
+   "id": "cptpp",
+   "term": {
+    "vi": "CPTPP",
+    "en": "CPTPP"
+   },
+   "def": {
+    "vi": "Hiệp định thương mại tự do của 11 nước ven Thái Bình Dương, ký ngày 8/3/2018; có hiệu lực với Việt Nam ngày 14/1/2019.",
+    "en": "A free trade agreement of 11 Pacific-rim countries, signed on 8 March 2018; in force for Vietnam on 14 January 2019."
+   },
+   "sources": [
+    "Global Affairs Canada: CPTPP timeline",
+    "New Zealand MFAT: CPTPP"
+   ]
+  },
+  {
+   "id": "evfta",
+   "term": {
+    "vi": "EVFTA",
+    "en": "EVFTA"
+   },
+   "def": {
+    "vi": "Hiệp định thương mại tự do Việt Nam – Liên minh châu Âu, ký ngày 30/6/2019, có hiệu lực ngày 1/8/2020.",
+    "en": "The EU-Viet Nam Free Trade Agreement, signed on 30 June 2019, in force on 1 August 2020."
+   },
+   "sources": [
+    "European Commission, DG Trade: EU-Viet Nam agreement",
+    "EEAS: EU-Viet Nam Free Trade Agreement"
+   ]
+  },
+  {
+   "id": "comecon",
+   "term": {
+    "vi": "Comecon (SEV)",
+    "en": "Comecon"
+   },
+   "def": {
+    "vi": "Hội đồng Tương trợ Kinh tế do Liên Xô đứng đầu; Việt Nam gia nhập tháng 6/1978; giải thể năm 1991.",
+    "en": "The Soviet-led Council for Mutual Economic Assistance; Vietnam joined in June 1978; dissolved in 1991."
+   },
+   "sources": [
+    "Library of Congress Country Studies: Vietnam, The Soviet Union",
+    "Wikipedia: Comecon"
+   ]
+  },
+  {
+   "id": "csp",
+   "term": {
+    "vi": "Đối tác chiến lược toàn diện",
+    "en": "Comprehensive Strategic Partnership"
+   },
+   "def": {
+    "vi": "Cấp quan hệ đối tác song phương cao trong khung đối ngoại của Việt Nam. Quan hệ Việt – Mỹ được nâng lên cấp này ngày 10/9/2023.",
+    "en": "A high tier of bilateral partnership in Vietnam's diplomatic framework. Vietnam-US relations were raised to this level on 10 September 2023."
+   },
+   "sources": [
+    "White House (Biden archive): Joint leaders' statement, 11 Sep 2023",
+    "Vietnam Government portal (baochinhphu.vn): Joint leaders' statement"
+   ]
+  },
+  {
+   "id": "asem",
+   "term": {
+    "vi": "ASEM",
+    "en": "ASEM"
+   },
+   "def": {
+    "vi": "Diễn đàn đối thoại Á – Âu, thượng đỉnh đầu tiên tại Bangkok ngày 1–2/3/1996.",
+    "en": "The Asia-Europe dialogue process; first summit in Bangkok on 1-2 March 1996."
+   },
+   "sources": [
+    "EEAS: Asia-Europe Meeting (ASEM)",
+    "CORDIS (European Commission): First Asia-Europe Meeting"
+   ]
+  }
+ ]
+}

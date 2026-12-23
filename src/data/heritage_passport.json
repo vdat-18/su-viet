@@ -1,0 +1,1644 @@
+{
+ "version": 1,
+ "note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Mỗi địa điểm có ít nhất hai nguồn (xem docs/research/heritage_passport.md). Câu hỏi chỉ cần quan sát tại chỗ, không cần mạng.",
+  "en": "Draft, needs a teacher's review. Each site has at least two sources (see docs/research/heritage_passport.md). Questions only need observation on site, no internet."
+ },
+ "provinces": [
+  {
+   "id": "ha_noi",
+   "name": {
+    "vi": "Hà Nội",
+    "en": "Hanoi"
+   }
+  },
+  {
+   "id": "thanh_hoa",
+   "name": {
+    "vi": "Thanh Hóa",
+    "en": "Thanh Hoa"
+   }
+  },
+  {
+   "id": "phu_tho",
+   "name": {
+    "vi": "Phú Thọ",
+    "en": "Phu Tho"
+   }
+  },
+  {
+   "id": "da_nang",
+   "name": {
+    "vi": "Đà Nẵng",
+    "en": "Da Nang"
+   }
+  },
+  {
+   "id": "khanh_hoa",
+   "name": {
+    "vi": "Khánh Hòa",
+    "en": "Khanh Hoa"
+   }
+  },
+  {
+   "id": "an_giang",
+   "name": {
+    "vi": "An Giang",
+    "en": "An Giang"
+   }
+  },
+  {
+   "id": "ninh_binh",
+   "name": {
+    "vi": "Ninh Bình",
+    "en": "Ninh Binh"
+   }
+  },
+  {
+   "id": "bac_ninh",
+   "name": {
+    "vi": "Bắc Ninh",
+    "en": "Bac Ninh"
+   }
+  },
+  {
+   "id": "hai_phong",
+   "name": {
+    "vi": "Hải Phòng",
+    "en": "Hai Phong"
+   }
+  },
+  {
+   "id": "quang_ninh",
+   "name": {
+    "vi": "Quảng Ninh",
+    "en": "Quang Ninh"
+   }
+  },
+  {
+   "id": "lang_son",
+   "name": {
+    "vi": "Lạng Sơn",
+    "en": "Lang Son"
+   }
+  },
+  {
+   "id": "gia_lai",
+   "name": {
+    "vi": "Gia Lai",
+    "en": "Gia Lai"
+   }
+  },
+  {
+   "id": "dong_thap",
+   "name": {
+    "vi": "Đồng Tháp",
+    "en": "Dong Thap"
+   }
+  },
+  {
+   "id": "hue",
+   "name": {
+    "vi": "Huế",
+    "en": "Hue"
+   }
+  },
+  {
+   "id": "lao_cai",
+   "name": {
+    "vi": "Lào Cai",
+    "en": "Lao Cai"
+   }
+  },
+  {
+   "id": "nghe_an",
+   "name": {
+    "vi": "Nghệ An",
+    "en": "Nghe An"
+   }
+  },
+  {
+   "id": "cao_bang",
+   "name": {
+    "vi": "Cao Bằng",
+    "en": "Cao Bang"
+   }
+  },
+  {
+   "id": "tuyen_quang",
+   "name": {
+    "vi": "Tuyên Quang",
+    "en": "Tuyen Quang"
+   }
+  },
+  {
+   "id": "dien_bien",
+   "name": {
+    "vi": "Điện Biên",
+    "en": "Dien Bien"
+   }
+  },
+  {
+   "id": "quang_tri",
+   "name": {
+    "vi": "Quảng Trị",
+    "en": "Quang Tri"
+   }
+  },
+  {
+   "id": "hcm",
+   "name": {
+    "vi": "TP. Hồ Chí Minh",
+    "en": "Ho Chi Minh City"
+   }
+  },
+  {
+   "id": "dak_lak",
+   "name": {
+    "vi": "Đắk Lắk",
+    "en": "Dak Lak"
+   }
+  }
+ ],
+ "sites": [
+  {
+   "id": "nui_do",
+   "provinces": [
+    "thanh_hoa"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Nhìn các tảng đá quanh núi. Em thử tìm một mảnh đá có cạnh sắc và đoán xem người xưa tạo ra cạnh ấy bằng cách nào?",
+      "en": "Look at the rocks around the hill. Can you find a stone with a sharp edge and guess how people long ago made that edge?"
+     },
+     "a": {
+      "vi": "Bằng cách ghè đẽo: đập đá cho vỡ ra thành cạnh sắc. Đây là kỹ thuật của thời đồ đá cũ.",
+      "en": "By chipping: striking the stone so that it breaks into a sharp edge. This is an Old Stone Age technique."
+     }
+    },
+    {
+     "q": {
+      "vi": "Hỏi người lớn hoặc tìm bảng chỉ dẫn: núi Đọ thuộc tỉnh nào hôm nay?",
+      "en": "Ask a grown-up or find a sign: which province is Nui Do in today?"
+     },
+     "a": {
+      "vi": "Tỉnh Thanh Hóa.",
+      "en": "Thanh Hoa province."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Núi Đọ là di tích quanh có đường xe chạy, đá có thể trơn và lởm chởm: đi giày kín mũi, không trèo lên vách đá.",
+    "en": "The area around Nui Do has roads nearby, and rocks can be slippery and jagged: wear closed shoes and do not climb rock faces."
+   },
+   "sources": [
+    "https://vi.wikipedia.org/wiki/N%C3%BAi_%C4%90%E1%BB%8D",
+    "https://mia.vn/cam-nang-du-lich/kinh-nghiem-du-lich-nui-do-17920"
+   ]
+  },
+  {
+   "id": "den_hung",
+   "provinces": [
+    "phu_tho"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Em đi qua mấy ngôi đền trên núi Nghĩa Lĩnh? Đền nào nằm cao nhất?",
+      "en": "How many temples do you pass on Nghia Linh mountain? Which one stands highest?"
+     },
+     "a": {
+      "vi": "Có đền Hạ, đền Trung, đền Thượng và đền Giếng; đền Thượng nằm cao nhất, gần đỉnh.",
+      "en": "There are the Lower, Middle, Upper and Well temples; the Upper Temple is the highest, near the summit."
+     }
+    },
+    {
+     "q": {
+      "vi": "Tìm bảng hoặc câu đối nói về lễ hội: Giỗ Tổ Hùng Vương được tổ chức vào ngày nào âm lịch?",
+      "en": "Look for a sign about the festival: on which lunar date is the Hung Kings' Commemoration held?"
+     },
+     "a": {
+      "vi": "Ngày 10 tháng 3 âm lịch hằng năm.",
+      "en": "The 10th day of the 3rd lunar month every year."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Đường lên đền có nhiều bậc đá: mang giày dễ đi, nước uống, và ăn mặc kín đáo, lịch sự khi vào nơi thờ cúng.",
+    "en": "The way up has many stone steps: bring comfortable shoes and water, and dress modestly when you enter a place of worship."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/H%C3%B9ng_Temple",
+    "https://vnexpress.net/nhung-bau-vat-o-den-hung-4640832.html",
+    "https://www.greensm.com/vn-vi/news/den-hung-vuong"
+   ]
+  },
+  {
+   "id": "co_loa",
+   "provinces": [
+    "ha_noi"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Em đứng trên hoặc cạnh một đoạn bờ đất cao. Thành Cổ Loa có mấy vòng thành? Thử đoán vì sao người ta gọi là Loa Thành.",
+      "en": "Stand by or near a stretch of the high earth bank. How many ramparts does Co Loa have? Guess why it is called the Snail Citadel."
+     },
+     "a": {
+      "vi": "Theo hồ sơ của UNESCO có ba vòng thành đất (ngoài, giữa, trong) xoáy như vỏ ốc nên gọi là Loa Thành.",
+      "en": "UNESCO's file describes three earthen enclosures (outer, middle, inner) coiled like a snail shell, hence the name."
+     }
+    },
+    {
+     "q": {
+      "vi": "Tìm ngôi đền thờ An Dương Vương. Trong đền có tượng của vị vua nào?",
+      "en": "Find the temple of An Duong Vuong. Whose statue is inside?"
+     },
+     "a": {
+      "vi": "Tượng An Dương Vương, vị vua theo truyền thuyết xây thành Cổ Loa (đền Thượng).",
+      "en": "A statue of An Duong Vuong, the king who by tradition built Co Loa (the Upper Temple)."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Cổ Loa rộng, nhiều chỗ là đường làng và đồng ruộng: đi bộ hoặc đạp xe chậm, đi theo lối có biển chỉ dẫn.",
+    "en": "Co Loa is large and parts of it are village lanes and fields: walk or cycle slowly and follow the signed paths."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/C%E1%BB%95_Loa_Citadel",
+    "https://whc.unesco.org/en/tentativelists/7056/",
+    "https://hanoitimes.vn/exploring-a-mystical-beauty-of-the-vietnams-oldest-citadel-6677.html"
+   ]
+  },
+  {
+   "id": "me_linh",
+   "provinces": [
+    "ha_noi"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Tìm bàn thờ hoặc tượng của Hai Bà Trưng. Em đếm được mấy vị và hai chị em tên là gì?",
+      "en": "Find the altar or statue of the Trung sisters. How many figures do you count and what are the sisters' names?"
+     },
+     "a": {
+      "vi": "Hai chị em: Trưng Trắc và Trưng Nhị.",
+      "en": "Two sisters: Trung Trac and Trung Nhi."
+     }
+    },
+    {
+     "q": {
+      "vi": "Đọc bảng giới thiệu: cuộc khởi nghĩa của Hai Bà nổ ra năm nào?",
+      "en": "Read the information board: in which year did the sisters' uprising begin?"
+     },
+     "a": {
+      "vi": "Năm 40 (và kéo dài đến năm 43).",
+      "en": "In 40 CE (and lasted until 43 CE)."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Đây là nơi thờ cúng: nói nhỏ, giữ trật tự, hỏi người trông đền trước khi chụp ảnh bên trong.",
+    "en": "This is a place of worship: speak softly, keep order, and ask the caretaker before taking photos inside."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/M%C3%AA_Linh_District",
+    "https://nhandan.vn/hai-ba-trung-post484759.html",
+    "https://www.vietnamtourism.com/en/the-trung-sisters-vietnam-s-first-rebellion-against-china"
+   ]
+  },
+  {
+   "id": "hat_mon",
+   "provinces": [
+    "ha_noi"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Tìm biển tên ngôi đền. Đền thờ những vị nào?",
+      "en": "Find the name board of the temple. Who is it dedicated to?"
+     },
+     "a": {
+      "vi": "Đền Hát Môn, thờ Hai Bà Trưng.",
+      "en": "Hat Mon Temple, dedicated to the Trung sisters."
+     }
+    },
+    {
+     "q": {
+      "vi": "Đền nằm gần một con sông. Thử hỏi người lớn xem tên sông cũ là gì (sông Hát).",
+      "en": "The temple is near a river. Ask a grown-up for the old river name (the Hat River)."
+     },
+     "a": {
+      "vi": "Đền dựng ở cửa sông Hát, tức đoạn sông Đáy; sách xưa còn tranh luận chính xác nơi diễn ra các sự kiện.",
+      "en": "The temple stands at the mouth of the Hat River, a stretch of the Day River; old books still debate exactly where the events took place."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Đền nằm gần sông và đê: không lại gần mép nước, đi cùng người lớn.",
+    "en": "The temple is near a river and dike: stay away from the water's edge and go with an adult."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Trung_sisters",
+    "https://nhandan.vn/tham-den-hat-mon-tuong-nho-cong-lao-hai-ba-trung-post848721.html",
+    "https://sovhtt.hanoi.gov.vn/en/?p=8528"
+   ]
+  },
+  {
+   "id": "nui_nua",
+   "provinces": [
+    "thanh_hoa"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Đây là nơi gắn với Bà Triệu. Hỏi người lớn: trong thành phố của em có đường nào mang tên Bà Triệu không?",
+      "en": "This place is linked to Lady Trieu. Ask a grown-up: is there a street called Ba Trieu in your city?"
+     },
+     "a": {
+      "vi": "Nhiều thành phố Việt Nam có đường Bà Triệu, ví dụ ở Hà Nội và nhiều tỉnh khác.",
+      "en": "Many Vietnamese cities have a Ba Trieu street, for example in Hanoi and other provinces."
+     }
+    },
+    {
+     "q": {
+      "vi": "Nếu có tượng hoặc tranh Bà Triệu, bà cưỡi con vật gì? Hãy nhớ đó là hình ảnh trong dân gian.",
+      "en": "If there is a statue or picture of Lady Trieu, what animal does she ride? Remember this is a folk image."
+     },
+     "a": {
+      "vi": "Dân gian kể bà cưỡi voi ra trận; chi tiết này đến từ truyền thuyết, không phải sử liệu chắc chắn.",
+      "en": "Folk tales say she rode a war elephant; this detail comes from legend, not firm records."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Núi Nưa có nhiều bậc và đường dốc: chuẩn bị nước và giày bám tốt; đi theo đường mòn chính.",
+    "en": "Nua Mountain has steps and steep paths: bring water, wear shoes with grip and stay on the main trail."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Lady_Tri%E1%BB%87u",
+    "https://baophapluat.vn/linh-khi-ngan-nua-post117399.html",
+    "https://vov.vn/di-san/khu-di-tich-lich-su-quoc-gia-am-tien-noi-mong-den-chon-uoc-ve-1001836.vov"
+   ]
+  },
+  {
+   "id": "my_son",
+   "provinces": [
+    "da_nang"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Nhìn kỹ bức tường của một ngọn tháp (không chạm vào). Tháp được xây bằng vật liệu gì?",
+      "en": "Look closely at a tower wall (do not touch it). What is it built of?"
+     },
+     "a": {
+      "vi": "Gạch nung. Cách người Chăm kết dính các viên gạch vẫn còn được các nhà khoa học bàn luận.",
+      "en": "Fired brick. How the Cham builders bonded the bricks is still debated by scientists."
+     }
+    },
+    {
+     "q": {
+      "vi": "Em thấy tháp nào bị hư hại nặng? Hãy đoán nguyên nhân rồi đọc bảng chỉ dẫn.",
+      "en": "Which towers look badly damaged? Guess why, then read the sign."
+     },
+     "a": {
+      "vi": "Nhiều công trình bị hư hại nặng trong các cuộc chiến tranh thế kỷ XX.",
+      "en": "Many buildings were badly damaged in the wars of the 20th century."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Khu đền ở giữa thung lũng, ít bóng râm: đội mũ, mang nước; chỉ đi theo lối được phép và không trèo lên tháp.",
+    "en": "The sanctuary lies in a valley with little shade: wear a hat, bring water, keep to permitted paths and never climb the towers."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/M%E1%BB%B9_S%C6%A1n",
+    "https://www.vietnamtourism.com/en/my-son-sanctuary-the-cham-temples-of-central-vietnam-explained",
+    "https://wmf.org/node/14252"
+   ]
+  },
+  {
+   "id": "po_nagar",
+   "provinces": [
+    "khanh_hoa"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Đếm số tháp còn đứng trên đồi. Có bao nhiêu tháp?",
+      "en": "Count the towers still standing on the hill. How many are there?"
+     },
+     "a": {
+      "vi": "Còn bốn tháp (ban đầu có bảy hoặc tám); tháp chính cao nhất là Po Nagar Kalan.",
+      "en": "Four towers remain (there were once seven or eight); the tallest, Po Nagar Kalan, is the main one."
+     }
+    },
+    {
+     "q": {
+      "vi": "Em có thấy người đến thắp hương hoặc cầu nguyện không? Họ thờ vị nữ thần nào?",
+      "en": "Do you see people lighting incense or praying? Which goddess do they honour?"
+     },
+     "a": {
+      "vi": "Nữ thần Po Nagar (người Việt gọi là Thiên Y A Na). Người Chăm và người Việt vẫn đến cầu nguyện ở đây.",
+      "en": "The goddess Po Nagar (Vietnamese call her Thien Y A Na). Cham and Vietnamese people still pray here."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Đây là nơi thờ cúng còn hoạt động: ăn mặc kín vai và đầu gối, bỏ giày dép ở nơi quy định khi vào tháp nếu có biển yêu cầu.",
+    "en": "This is an active place of worship: cover shoulders and knees and take shoes off where a sign asks you to."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Po_Nagar",
+    "https://dulichso.khanhhoa.gov.vn/en/article/po-nagar-cham-towers-77f",
+    "https://www.fodors.com/world/asia/vietnam/things-to-do/sights/reviews/po-nagar-cham-towers-590025"
+   ]
+  },
+  {
+   "id": "oc_eo",
+   "provinces": [
+    "an_giang"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Nhìn quanh: có ngọn núi nào nổi lên giữa đồng bằng? Hỏi người lớn tên núi đó.",
+      "en": "Look around: is there a mountain rising from the plain? Ask a grown-up its name."
+     },
+     "a": {
+      "vi": "Núi Ba Thê, dưới chân núi là di chỉ Óc Eo.",
+      "en": "Ba The mountain; the Oc Eo site lies at its foot."
+     }
+    },
+    {
+     "q": {
+      "vi": "Ở khu trưng bày, tìm đồ trang sức hoặc đồ vật đến từ xa. Điều đó cho biết Phù Nam đã làm gì?",
+      "en": "In the display area, look for jewellery or objects from far away. What does that tell us Funan did?"
+     },
+     "a": {
+      "vi": "Phù Nam buôn bán với Ấn Độ và những vùng xa khác; còn tìm thấy cả một huy chương vàng La Mã (nguồn gốc còn được bàn luận).",
+      "en": "Funan traded with India and other far places; a Roman gold medallion was even found (its provenance is debated)."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Di chỉ có nhiều chỗ là ruộng và đất mềm: mang mũ, nước, giày kín; không bước vào khu đang khai quật.",
+    "en": "Much of the site is fields and soft ground: bring a hat, water and closed shoes, and do not enter excavation areas."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/%C3%93c_Eo",
+    "https://www.ancient-history-sites.com/?p=133271",
+    "https://cyberleninka.ru/article/n/memory-of-oc-eo-ancient-city-and-funan-kingdom-in-light-of-recent-archaeological-discoveries"
+   ]
+  },
+  {
+   "id": "duong_lam",
+   "provinces": [
+    "ha_noi"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Nhìn tường nhà và cổng làng. Chúng được xây bằng loại đá màu gì, có nhiều lỗ nhỏ?",
+      "en": "Look at the house walls and the village gate. What kind of stone, with many small holes, are they made of?"
+     },
+     "a": {
+      "vi": "Đá ong (laterit), vật liệu có sẵn ở địa phương; cổng làng Mông Phụ xây bằng đá ong với cánh cổng gỗ lim.",
+      "en": "Laterite stone, a local material; the Mong Phu village gate is laterite with ironwood doors."
+     }
+    },
+    {
+     "q": {
+      "vi": "Làng được nhớ là quê của hai vị vua. Em đoán xem đó là ai?",
+      "en": "The village is remembered as the home of two kings. Can you guess who?"
+     },
+     "a": {
+      "vi": "Phùng Hưng (Bố Cái Đại Vương) và Ngô Quyền.",
+      "en": "Phung Hung (Bo Cai Dai Vuong) and Ngo Quyen."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Làng cổ vẫn có người ở: giữ yên lặng, chỉ vào nhà khi được phép và không chụp ảnh người dân khi chưa hỏi.",
+    "en": "People still live in this old village: be quiet, enter houses only when welcome and do not photograph residents without asking."
+   },
+   "sources": [
+    "https://vi.wikipedia.org/wiki/%C4%90%C6%B0%E1%BB%9Dng_L%C3%A2m",
+    "https://vnexpress.net/hon-que-moc-mac-o-lang-co-duong-lam-2950809.html",
+    "https://baolamdong.vn/duong-lam-kham-pha-lang-co-da-ong-doc-dao-ngay-gan-ha-noi-410538.html"
+   ]
+  },
+  {
+   "id": "hoa_lu",
+   "provinces": [
+    "ninh_binh"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Ngẩng nhìn quanh: núi bao quanh có tác dụng gì với một kinh đô ngày xưa?",
+      "en": "Look up around you: what use were the surrounding mountains to a capital of long ago?"
+     },
+     "a": {
+      "vi": "Núi đá vôi như bức tường thiên nhiên che chắn cho kinh đô.",
+      "en": "The limestone mountains acted as natural walls protecting the capital."
+     }
+    },
+    {
+     "q": {
+      "vi": "Có hai ngôi đền chính. Mỗi đền thờ vị vua nào?",
+      "en": "There are two main temples. Which king is honoured in each?"
+     },
+     "a": {
+      "vi": "Đền vua Đinh (Đinh Tiên Hoàng) và đền vua Lê (Lê Đại Hành).",
+      "en": "The temple of King Dinh (Dinh Tien Hoang) and of King Le (Le Dai Hanh)."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Hai đền cách nhau một quãng đi bộ: mang mũ, nước, giày thoải mái; ăn mặc lịch sự khi vào đền.",
+    "en": "The two temples are a walk apart: bring a hat, water, comfortable shoes and dress respectfully for the temples."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Hoa_L%C6%B0",
+    "https://www.vietnamplus.vn/kham-pha-ve-dep-co-kinh-cua-quan-the-khu-di-tich-co-do-hoa-lu-ve-dem-post623714.vnp",
+    "https://mia.vn/cam-nang-du-lich/den-vua-dinh-vua-le-19470"
+   ]
+  },
+  {
+   "id": "thang_long",
+   "provinces": [
+    "ha_noi"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Tìm bậc thềm đá có hình rồng trước nền điện Kính Thiên. Rồng được chạm thế nào?",
+      "en": "Find the stone steps carved with dragons in front of the Kinh Thien palace platform. How are the dragons carved?"
+     },
+     "a": {
+      "vi": "Một cặp rồng đá uốn lượn dọc bậc thang; nền điện còn lại sau khi người Pháp phá điện năm 1886 (niên đại chính xác của rồng còn được bàn luận).",
+      "en": "Stone dragons wind along the staircase; it survived when the French demolished the palace in 1886 (the exact carving date is debated)."
+     }
+    },
+    {
+     "q": {
+      "vi": "Nhìn các hố khai quật có bảng giải thích: các lớp dấu tích thuộc những thế kỷ nào?",
+      "en": "Look at the excavation areas with explanation boards: which centuries do the layers of remains belong to?"
+     },
+     "a": {
+      "vi": "Từ thế kỷ VII đến thế kỷ XIX.",
+      "en": "From the 7th to the 19th century."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Khu thành rất rộng và nhiều chỗ lộ thiên: mang nước, mũ; không bước lên hoặc chạm vào di vật ngoài hàng rào.",
+    "en": "The citadel is large and much of it is open air: bring water and a hat and do not step on or touch remains beyond the fences."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Imperial_Citadel_of_Th%C4%83ng_Long",
+    "https://vietnamnet.vn/en/kinh-thien-palace-unique-architectural-complex-E163536.html",
+    "https://en.vietnamplus.vn/dragon-steps-a-national-treasure-in-the-kinh-thien-palace/243046.vnp"
+   ]
+  },
+  {
+   "id": "van_mieu",
+   "provinces": [
+    "ha_noi"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Đếm những tấm bia đá đặt trên lưng con vật. Đó là con vật gì? Có bao nhiêu bia tiến sĩ còn lại?",
+      "en": "Look at the stone steles standing on an animal's back. Which animal? How many doctors' steles remain?"
+     },
+     "a": {
+      "vi": "Lưng rùa đá, biểu tượng của sự trường tồn; còn 82 bia tiến sĩ.",
+      "en": "Stone turtles, a symbol of longevity; 82 doctors' steles remain."
+     }
+    },
+    {
+     "q": {
+      "vi": "Đây từng là trường học đầu tiên của kinh thành. Trường tên là gì và lập năm nào?",
+      "en": "This was the capital's first national school. What was it called and when was it founded?"
+     },
+     "a": {
+      "vi": "Quốc Tử Giám, lập năm 1076; văn miếu dựng năm 1070.",
+      "en": "The Quoc Tu Giam, founded in 1076; the temple itself was built in 1070."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Bia và rùa đá rất quý: chỉ nhìn, không sờ hay trèo; có hàng rào bảo vệ.",
+    "en": "The steles and turtles are precious: look only, no touching or climbing; fences protect them."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Temple_of_Literature,_Hanoi",
+    "https://m.hanoitimes.vn/hanoi-restores-82-doctoral-steles-at-temple-of-literature-16917.html"
+   ]
+  },
+  {
+   "id": "nhu_nguyet",
+   "provinces": [
+    "bac_ninh"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Đứng bên sông và nhìn dòng nước: đây là sông nào? Dòng sông có rộng không?",
+      "en": "Stand by the river and watch the water: which river is this? Is it wide?"
+     },
+     "a": {
+      "vi": "Sông Cầu (đoạn xưa gọi là sông Như Nguyệt); ngày xưa Lý Thường Kiệt lập phòng tuyến ở đây.",
+      "en": "The Cau River (the old stretch called the Nhu Nguyet); Ly Thuong Kiet set up a defence line here long ago."
+     }
+    },
+    {
+     "q": {
+      "vi": "Tìm bài thơ Nam quốc sơn hà ở đền (nếu có). Câu đầu tiên là gì?",
+      "en": "Find the poem Nam quoc son ha at the temple (if shown). What is its first line?"
+     },
+     "a": {
+      "vi": "\"Nam quốc sơn hà Nam đế cư\" (Sông núi nước Nam, vua Nam ở). Tác giả và năm làm bài thơ vẫn còn tranh luận.",
+      "en": "\"Nam quoc son ha Nam de cu\" (The mountains and rivers of the South belong to the Southern emperor). Its author and date are still debated."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Địa điểm gắn với một đoạn sông, không phải một điểm duy nhất: đi cùng người lớn, tránh mép nước và đê sau mưa.",
+    "en": "This place is a stretch of river, not one spot: go with an adult and keep away from the water's edge and dike after rain."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ly_Thuong_Kiet",
+    "https://en.wikipedia.org/wiki/Nam_qu%E1%BB%91c_s%C6%A1n_h%C3%A0",
+    "https://baophapluat.vn/ve-den-xa-noi-vang-len-ban-tuyen-ngon-doc-lap-dau-tien.html"
+   ]
+  },
+  {
+   "id": "bach_dang",
+   "provinces": [
+    "hai_phong",
+    "quang_ninh"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Nhìn mực nước sông. Em nghĩ nước có lên xuống theo ngày không? Vì sao điều đó quan trọng với trận thủy chiến xưa?",
+      "en": "Look at the river level. Do you think it rises and falls during the day? Why did that matter in the old naval battles?"
+     },
+     "a": {
+      "vi": "Có, sông chịu ảnh hưởng thủy triều; quân ta cho cắm cọc rồi đợi nước rút để thuyền địch mắc cọc.",
+      "en": "Yes, the river is tidal; the defenders planted stakes and waited for the tide to fall to trap enemy ships."
+     }
+    },
+    {
+     "q": {
+      "vi": "Bãi cọc gỗ đã được đào lên thuộc về trận đánh năm 938 hay năm 1288?",
+      "en": "Do the excavated wooden stakes belong to the battle of 938 or of 1288?"
+     },
+     "a": {
+      "vi": "Bãi cọc đã khai quật (ví dụ Yên Giang) thuộc trận năm 1288 của quân nhà Trần.",
+      "en": "The excavated stake fields (for example Yen Giang) belong to the 1288 battle of the Tran army."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Sông lớn có thủy triều: không lại gần mép nước, chỉ quan sát từ bờ hoặc khu bảo tàng, đi cùng người lớn.",
+    "en": "This is a large tidal river: stay away from the edge, look from the bank or the museum, and go with an adult."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/B%E1%BA%A1ch_%C4%90%E1%BA%B1ng_River",
+    "https://daidoanket.vn/tran-chien-tren-nua-song-bach-dang-10155172.html",
+    "https://en.wikipedia.org/wiki/Battle_of_B%E1%BA%A1ch_%C4%90%E1%BA%B1ng_(938)"
+   ]
+  },
+  {
+   "id": "van_don",
+   "provinces": [
+    "quang_ninh"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Nhìn ra biển: em thấy có những hòn đảo nhỏ nào không? Vân Đồn là một đảo hay một nhóm đảo?",
+      "en": "Look out to sea: do you see small islands? Is Van Don one island or a group?"
+     },
+     "a": {
+      "vi": "Một nhóm đảo ở vịnh Bắc Bộ (vùng vịnh Bái Tử Long).",
+      "en": "A group of islands in the Gulf of Tonkin (the Bai Tu Long Bay area)."
+     }
+    },
+    {
+     "q": {
+      "vi": "Từ năm 1149 nơi này đón thuyền buôn nước ngoài. Em đoán tàu thuyền ngày xưa buôn bán những gì?",
+      "en": "From 1149 this place welcomed foreign trading ships. What do you think the ships traded?"
+     },
+     "a": {
+      "vi": "Hàng hóa như đồ gốm sứ và sản vật; hãy đọc bảng hoặc xem hiện vật khảo cổ nếu có.",
+      "en": "Goods such as ceramics and local products; read the board or look at archaeological finds if shown."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Muốn ra đảo phải đi tàu: mặc áo phao theo hướng dẫn, đi cùng người lớn và nghe cảnh báo thời tiết.",
+    "en": "Reaching the islands means a boat trip: wear a life jacket as instructed, go with an adult and heed weather warnings."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/V%C3%A2n_%C4%90%E1%BB%93n",
+    "https://en.wikipedia.org/wiki/V%C3%A2n_%C4%90%E1%BB%93n_special_administrative_region",
+    "https://baodautu.vn/van-don---thuong-cang-dau-tien-cua-nuoc-dai-viet-d174095.html"
+   ]
+  },
+  {
+   "id": "chi_lang",
+   "provinces": [
+    "lang_son"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Nhìn con đường nằm giữa hai dãy đồi. Vì sao một nơi như vậy lại thuận lợi cho phục kích?",
+      "en": "Look at the road between two ranges of hills. Why is a place like this good for an ambush?"
+     },
+     "a": {
+      "vi": "Thung lũng hẹp, quân đông khó dàn hàng, còn quân phục kích ẩn trên đồi cao hai bên.",
+      "en": "In a narrow valley a large army cannot spread out, while ambushers can hide on the hills at both sides."
+     }
+    },
+    {
+     "q": {
+      "vi": "Năm 1427, tướng nhà Minh nào bị giết ở đây?",
+      "en": "In 1427, which Ming general was killed here?"
+     },
+     "a": {
+      "vi": "Liễu Thăng (theo sử cũ, ông bị chém ở núi Mã Yên).",
+      "en": "Liu Sheng (old chronicles say he was beheaded at Ma Yen mountain)."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Đây là vùng đồi núi: đi theo đường chính, không rời lối, mang nước.",
+    "en": "This is hill country: stay on the main road, do not wander off the path, and bring water."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Chi_L%C4%83ng_district",
+    "https://en.wikipedia.org/wiki/Battle_of_Chi_L%C4%83ng",
+    "https://tienphong.vn/lang-son-ky-niem-600-nam-chien-thang-chi-lang-xuong-giang-post1889266.tpo"
+   ]
+  },
+  {
+   "id": "tay_do",
+   "provinces": [
+    "thanh_hoa"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Nhìn bức tường thành: nó được xây bằng gì và các khối to cỡ nào so với em?",
+      "en": "Look at the citadel wall: what is it made of and how big are the blocks compared with you?"
+     },
+     "a": {
+      "vi": "Những khối đá lớn ghép khít nhau (không dùng vữa); các tài liệu ghi kích thước và cân nặng khối đá khác nhau, nhưng đều là những khối rất nặng.",
+      "en": "Huge stone blocks fitted tightly together (no mortar); sources give different sizes and weights for the blocks."
+     }
+    },
+    {
+     "q": {
+      "vi": "Đi vào cổng phía nam: cổng có mấy lối đi vòm?",
+      "en": "Walk to the south gate: how many arched passages does it have?"
+     },
+     "a": {
+      "vi": "Cổng nam có ba lối đi vòm; ba cổng còn lại (bắc, đông, tây) mỗi cổng có một lối.",
+      "en": "The south gate has three arched passages; the other gates (north, east, west) have one each."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Khu thành rất rộng và nắng: mang mũ, nước; không trèo lên tường thành.",
+    "en": "The citadel is large and sunny: bring a hat and water and do not climb the walls."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Citadel_of_the_H%E1%BB%93_Dynasty",
+    "https://www.vietnamtourism.com/en/citadel-of-the-ho-dynasty-vietnam-s-stone-unesco-fortress",
+    "https://vietnamnet.vn/en/ho-dynasty-citadel-a-stone-wonder-E179943.html"
+   ]
+  },
+  {
+   "id": "lam_kinh",
+   "provinces": [
+    "thanh_hoa"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Tìm tấm bia lớn của lăng Lê Thái Tổ (Vĩnh Lăng). Bia đặt trên lưng con vật gì?",
+      "en": "Find the big stele of Le Thai To's tomb (Vinh Lang). What animal does it stand on?"
+     },
+     "a": {
+      "vi": "Một con rùa đá lớn; văn bia do Nguyễn Trãi soạn.",
+      "en": "A large stone turtle; the inscription was composed by Nguyen Trai."
+     }
+    },
+    {
+     "q": {
+      "vi": "Nơi đây là quê hương của vị vua nào? Ông bắt đầu cuộc khởi nghĩa năm nào?",
+      "en": "Whose homeland is this? In which year did he begin his uprising?"
+     },
+     "a": {
+      "vi": "Lê Lợi (Lê Thái Tổ), khởi nghĩa Lam Sơn năm 1418.",
+      "en": "Le Loi (Le Thai To), who began the Lam Son uprising in 1418."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Khu lăng tẩm rộng, nhiều cỏ cây: đi theo lối có biển, lịch sự và giữ yên lặng.",
+    "en": "The tomb complex is spacious and green: follow signed paths and stay quiet and respectful."
+   },
+   "sources": [
+    "https://vi.wikipedia.org/wiki/Khu_di_t%C3%ADch_Lam_Kinh",
+    "https://baovanhoa.vn/van-hoa/bi-an-bia-vinh-lang-nang-18-tan-o-lam-kinh-bao-vat-gan-600-nam-tuoi-212192.html",
+    "https://vietnamnet.vn/en/the-six-clawed-turtle-vietnam-s-unique-national-treasure-at-lam-kinh-2347005.html"
+   ]
+  },
+  {
+   "id": "hoi_an",
+   "provinces": [
+    "da_nang"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Đứng gần Chùa Cầu (cầu Nhật Bản): hai đầu cầu có tượng con vật nào?",
+      "en": "Stand near the Japanese Covered Bridge: which animals are statues at its ends?"
+     },
+     "a": {
+      "vi": "Một con khỉ và một con chó (các nguồn kể khác nhau về đầu nào có con nào).",
+      "en": "A monkey and a dog (sources differ on which end has which)."
+     }
+    },
+    {
+     "q": {
+      "vi": "Nhìn các ngôi nhà cổ trong phố: nhà được làm chủ yếu bằng vật liệu gì?",
+      "en": "Look at the old houses in the town: what are they mostly built of?"
+     },
+     "a": {
+      "vi": "Gỗ; nhiều nhà và hội quán đã có tuổi đời vài trăm năm.",
+      "en": "Wood; many houses and assembly halls are several hundred years old."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Phố cổ đông người và có xe máy: nắm tay người lớn khi qua đường; không leo lên cầu hay đồ cổ.",
+    "en": "The old town is busy with motorbikes: hold an adult's hand when crossing and do not climb on the bridge or antiques."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/H%E1%BB%99i_An",
+    "https://en.wikipedia.org/wiki/Japanese_Bridge",
+    "https://www.lonelyplanet.com/vietnam/central-vietnam/hoi-an/attractions/japanese-covered-bridge/a/poi-sig/1154466/357874"
+   ]
+  },
+  {
+   "id": "ha_tien",
+   "provinces": [
+    "an_giang"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Tìm bảng giới thiệu về họ Mạc. Người đã xây dựng vùng đất này tên là gì?",
+      "en": "Find a board about the Mac family. What was the name of the man who built up this land?"
+     },
+     "a": {
+      "vi": "Mạc Cửu; con trai ông là Mạc Thiên Tứ tiếp tục xây dựng.",
+      "en": "Mac Cuu; his son Mac Thien Tu carried on the work."
+     }
+    },
+    {
+     "q": {
+      "vi": "Năm 1708 ông làm gì với vùng đất này?",
+      "en": "What did he do with this land in 1708?"
+     },
+     "a": {
+      "vi": "Ông dâng đất cho chúa Nguyễn và được phong chức Tổng binh Hà Tiên.",
+      "en": "He offered the land to the Nguyen lord and received the title of Governor-General of Ha Tien."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Vùng ven biển, nắng gắt: mang mũ, kem chống nắng, nước; không lại gần mép nước hay đá trơn.",
+    "en": "A coastal area with strong sun: bring a hat, sunscreen and water and keep off slippery rocks and the water's edge."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/H%C3%A0_Ti%C3%AAn",
+    "https://en.wikipedia.org/wiki/M%E1%BA%A1c_C%E1%BB%ADu",
+    "https://en.wikipedia.org/wiki/Principality_of_H%C3%A0_Ti%C3%AAn"
+   ]
+  },
+  {
+   "id": "tay_son",
+   "provinces": [
+    "gia_lai"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Tìm bảng giới thiệu ba anh em Tây Sơn. Tên ba người là gì?",
+      "en": "Find a board about the three Tay Son brothers. What are their names?"
+     },
+     "a": {
+      "vi": "Nguyễn Nhạc, Nguyễn Huệ và Nguyễn Lữ.",
+      "en": "Nguyen Nhac, Nguyen Hue and Nguyen Lu."
+     }
+    },
+    {
+     "q": {
+      "vi": "Nguyễn Huệ về sau lên ngôi lấy hiệu gì? Tìm tên đó trong bảo tàng.",
+      "en": "Under what name did Nguyen Hue later become emperor? Find the name in the museum."
+     },
+     "a": {
+      "vi": "Quang Trung (Hoàng đế Quang Trung).",
+      "en": "Quang Trung (Emperor Quang Trung)."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Bảo tàng nằm trong khuôn viên có vườn và giếng cổ: không leo trèo, giữ khoảng cách với giếng.",
+    "en": "The museum stands in grounds with a garden and an old well: no climbing, and stay back from the well."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/T%C3%A2y_S%C6%A1n_dynasty",
+    "https://en.wikipedia.org/wiki/Quang_Trung_Museum",
+    "https://saigoneer.com/vietnam-heritage/26237-in-bình-định,-a-museum-retells-nguyễn-huệ-s-glorious-life-via-vivid-murals"
+   ]
+  },
+  {
+   "id": "rach_gam",
+   "provinces": [
+    "dong_thap"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Nhìn dòng sông trước mặt: nó rộng hay hẹp, có rạch nhỏ đổ vào không? Vì sao đó là nơi tốt để phục kích?",
+      "en": "Look at the river: is it wide or narrow, and are there small creeks joining it? Why was it a good place for an ambush?"
+     },
+     "a": {
+      "vi": "Sông Tiền có nhiều rạch nhánh; quân Tây Sơn hiểu rõ sông rạch nên giấu thuyền và bất ngờ đánh quân Xiêm.",
+      "en": "The Tien River has many side creeks; the Tay Son knew the waterways, hid their boats and surprised the Siamese army."
+     }
+    },
+    {
+     "q": {
+      "vi": "Trận đánh diễn ra năm nào, do ai chỉ huy?",
+      "en": "In which year did the battle take place and who led it?"
+     },
+     "a": {
+      "vi": "Đầu năm 1785, do Nguyễn Huệ chỉ huy.",
+      "en": "In early 1785, led by Nguyen Hue."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Khu tưởng niệm sát bờ sông: không lại gần mép nước, đi cùng người lớn.",
+    "en": "The memorial is right on the riverbank: keep away from the water's edge and go with an adult."
+   },
+   "sources": [
+    "https://vi.wikipedia.org/wiki/Tr%E1%BA%ADn_R%E1%BA%A1ch_G%E1%BA%A7m_%E2%80%93_Xo%C3%A0i_M%C3%BAt",
+    "https://giaoduc.net.vn/tieu-diem/ve-tien-giang-nho-rach-gam-xoai-mut-post173908.gd",
+    "https://nhandan.vn/tien-giang-to-chuc-ky-niem-240-nam-chien-thang-rach-gam-xoai-mut-post854836.html"
+   ]
+  },
+  {
+   "id": "ngoc_hoi",
+   "provinces": [
+    "ha_noi"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Tìm bảng hoặc đền kể về chiến thắng đầu năm 1789. Quân Tây Sơn đánh quân nào ở đây?",
+      "en": "Find a board or temple telling of the victory at the start of 1789. Which army did the Tay Son fight here?"
+     },
+     "a": {
+      "vi": "Quân Thanh (nhà Thanh, Trung Quốc).",
+      "en": "The Qing army (Qing dynasty, China)."
+     }
+    },
+    {
+     "q": {
+      "vi": "Ngọc Hồi là loại công trình gì ngày xưa, ở phía nào của Thăng Long?",
+      "en": "What kind of building was Ngoc Hoi long ago, and on which side of Thang Long?"
+     },
+     "a": {
+      "vi": "Một đồn lớn ở phía nam Thăng Long; sau khi đồn bị hạ, đường vào kinh thành được mở.",
+      "en": "A large fort south of Thang Long; once it fell, the way to the capital was open."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Đây là điểm di tích trong khu dân cư: đi cùng người lớn, giữ trật tự, qua đường cẩn thận.",
+    "en": "This site lies inside a residential area: go with an adult, keep order and cross roads carefully."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Battle_of_Ng%E1%BB%8Dc_H%E1%BB%93i-%C4%90%E1%BB%91ng_%C4%90a",
+    "https://www.sggp.org.vn/tung-bung-khai-hoi-ky-niem-236-nam-chien-thang-ngoc-hoi-dong-da-post780283.html",
+    "https://baovanhoa.vn/van-hoa/ky-niem-236-nam-chien-thang-ngoc-hoi-dong-da-120088.html"
+   ]
+  },
+  {
+   "id": "dong_da",
+   "provinces": [
+    "ha_noi"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Tìm tượng Quang Trung ở khu gò. Gò Đống Đa nhắc đến chiến thắng nào?",
+      "en": "Find the statue of Quang Trung at the mound. Which victory does Dong Da Mound recall?"
+     },
+     "a": {
+      "vi": "Chiến thắng quân Thanh năm 1789 (mùng 5 Tết Kỷ Dậu).",
+      "en": "The 1789 victory over the Qing army (the 5th day of Tet in the year Ky Dau)."
+     }
+    },
+    {
+     "q": {
+      "vi": "Hằng năm vào ngày nào có lễ hội lớn ở đây?",
+      "en": "On what day each year is the big festival held here?"
+     },
+     "a": {
+      "vi": "Mùng 5 Tết.",
+      "en": "The 5th day of Tet."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Gò nằm trong công viên: đi theo lối có biển chỉ dẫn, không trèo lên gò khi có biển cấm.",
+    "en": "The mound is in a park: follow the signed paths and do not climb the mound where a sign forbids it."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Battle_of_Ng%E1%BB%8Dc_H%E1%BB%93i-%C4%90%E1%BB%91ng_%C4%90a",
+    "https://vnexpress.net/tung-bung-le-hoi-go-dong-da-2120151.html",
+    "https://en.wikipedia.org/wiki/Battle_of_Ng%E1%BB%8Dc_H%E1%BB%93i-%C4%90%E1%BB%91ng_%C4%90a"
+   ]
+  },
+  {
+   "id": "hue",
+   "provinces": [
+    "hue"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Đứng trước Ngọ Môn: cổng có mấy cửa, cửa chính giữa dành cho ai?",
+      "en": "Stand in front of the Meridian Gate: how many doors does it have, and who was the middle door for?"
+     },
+     "a": {
+      "vi": "Năm cửa (ba cửa thẳng và hai cửa bên); cửa giữa dành riêng cho vua.",
+      "en": "Five doors (three in the middle block and two at the sides); the middle one was reserved for the emperor."
+     }
+    },
+    {
+     "q": {
+      "vi": "Hỏi người lớn: ai là người lập ra triều Nguyễn và đóng đô ở Huế năm 1802?",
+      "en": "Ask a grown-up: who founded the Nguyen dynasty and set the capital at Hue in 1802?"
+     },
+     "a": {
+      "vi": "Nguyễn Ánh, lên ngôi hiệu Gia Long.",
+      "en": "Nguyen Anh, who became Emperor Gia Long."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Hoàng thành rộng, nhiều nắng: mang mũ, nước; giữ khoảng cách với đồ trưng bày cổ.",
+    "en": "The Imperial City is large and sunny: bring a hat and water and keep your distance from antiques."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Complex_of_Hu%E1%BA%BF_Monuments",
+    "https://en.wikipedia.org/wiki/Meridian_Gate_(Hu%E1%BA%BF)",
+    "https://wikiwand.com/vi/Ng%E1%BB%8D_M%C3%B4n_(Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF)"
+   ]
+  },
+  {
+   "id": "da_nang",
+   "provinces": [
+    "da_nang"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Nhìn vịnh và bán đảo Sơn Trà. Vì sao tàu chiến thích hợp neo ở một vịnh kín gió như thế này?",
+      "en": "Look at the bay and the Son Tra peninsula. Why would warships like to anchor in a sheltered bay like this?"
+     },
+     "a": {
+      "vi": "Vịnh có bán đảo che chắn gió biển nên tàu neo thuận lợi; hạm đội Pháp - Tây Ban Nha vào đây ngày 1/9/1858.",
+      "en": "The peninsula shelters the bay from sea winds, so ships can anchor easily; the French-Spanish fleet arrived here on 1 September 1858."
+     }
+    },
+    {
+     "q": {
+      "vi": "Sau khi đổ bộ, quân Pháp có tiến sâu vào đất liền được không? Vì sao?",
+      "en": "After landing, could the French advance deep inland? Why not?"
+     },
+     "a": {
+      "vi": "Không; quân triều đình và người dân chống cự, nên họ không đi xa khỏi vùng pháo của tàu. Sau đó họ chuyển vào miền Nam đánh Gia Định.",
+      "en": "No; Nguyen troops and local people resisted, so they could not go far beyond their ships' guns. They then moved south to attack Gia Dinh."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Vùng bờ biển gió lớn: không lại gần mép nước hoặc đá ven biển khi sóng mạnh.",
+    "en": "A windy coast: stay away from the waterline and coastal rocks when waves are strong."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Siege_of_Tourane",
+    "https://en.wikipedia.org/wiki/Siege_of_Tourane",
+    "https://vietnamnet.vn/en/1858-60-fight-a-history-of-the-countrys-defence-in-retrospect-E220679.html"
+   ]
+  },
+  {
+   "id": "yen_the",
+   "provinces": [
+    "bac_ninh"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Nhìn vùng đồi quanh em. Vì sao nghĩa quân vừa làm ruộng vừa đánh giặc lại thuận lợi ở một vùng đồi như vậy?",
+      "en": "Look at the hills around you. Why was a hilly area handy for fighters who farmed and fought at the same time?"
+     },
+     "a": {
+      "vi": "Đồi rừng giúp ẩn nấp và dựng đồn; họ trồng trọt quanh căn cứ nên có lương thực.",
+      "en": "Wooded hills offered cover for forts; they farmed around their bases and so had food."
+     }
+    },
+    {
+     "q": {
+      "vi": "Người lãnh đạo nổi tiếng nhất tên gì, và cuộc khởi nghĩa kết thúc năm nào?",
+      "en": "Who was the best-known leader and in which year did the uprising end?"
+     },
+     "a": {
+      "vi": "Hoàng Hoa Thám (Đề Thám); kết thúc năm 1913 khi ông bị sát hại.",
+      "en": "Hoang Hoa Tham (De Tham); it ended in 1913 when he was killed."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Khu di tích ở vùng đồi: đi theo lối chính; không vào khu đang xây dựng.",
+    "en": "The site is hill country: keep to main paths and stay out of construction zones."
+   },
+   "sources": [
+    "https://vi.wikipedia.org/wiki/Kh%E1%BB%9Fi_ngh%C4%A9a_Y%C3%AAn_Th%E1%BA%BF",
+    "https://baophapluat.vn/theo-dau-chan-cu-de-tham-tai-bac-ninh.html",
+    "https://baolaocai.vn/le-ky-niem-140-nam-khoi-nghia-yen-the-post381384.html"
+   ]
+  },
+  {
+   "id": "yen_bai",
+   "provinces": [
+    "lao_cai"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Tìm tên đường hoặc tượng nhắc đến Nguyễn Thái Học. Ông là ai?",
+      "en": "Look for a street name or statue mentioning Nguyen Thai Hoc. Who was he?"
+     },
+     "a": {
+      "vi": "Lãnh đạo Việt Nam Quốc dân Đảng; ông bị xử tử sau khởi nghĩa Yên Bái.",
+      "en": "A leader of the Viet Nam Quoc Dan Dang; he was executed after the Yen Bai uprising."
+     }
+    },
+    {
+     "q": {
+      "vi": "Cuộc khởi nghĩa nổ ra đêm nào?",
+      "en": "On which night did the uprising break out?"
+     },
+     "a": {
+      "vi": "Đêm 9 rạng sáng 10 tháng 2 năm 1930; thực dân Pháp nhanh chóng đàn áp.",
+      "en": "The night of 9 to 10 February 1930; the French crushed it quickly."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Địa điểm trong thành phố: đi cùng người lớn, qua đường cẩn thận; giữ yên lặng ở nơi tưởng niệm.",
+    "en": "A city location: go with an adult, cross roads carefully and be quiet at memorial places."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Yen_Bai_mutiny",
+    "https://baolaocai.vn/95-nam-khoi-nghia-yen-bai-10-2-1930-10-2-2025-nguyen-thai-hoc-pho-duc-chinh-va-cac-dong-su-trong-khoi-nghia-yen-bai-post410570.html",
+    "https://www.wikipedia.com/wiki/Nguyen_Thai_Hoc"
+   ]
+  },
+  {
+   "id": "xo_viet",
+   "provinces": [
+    "nghe_an"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Tìm tượng đài hoặc bảng nói về phong trào Xô viết Nghệ Tĩnh. Những người tham gia là ai?",
+      "en": "Find a monument or board about the Nghe-Tinh Soviets. Who took part?"
+     },
+     "a": {
+      "vi": "Nông dân và công nhân ở Nghệ An và Hà Tĩnh, biểu tình đòi giảm thuế và chống áp bức (1930-1931).",
+      "en": "Peasants and workers in Nghe An and Ha Tinh, marching for lower taxes and against oppression (1930-1931)."
+     }
+    },
+    {
+     "q": {
+      "vi": "Ngày 12 tháng 9 năm 1930 có sự kiện gì ở Hưng Nguyên?",
+      "en": "What happened at Hung Nguyen on 12 September 1930?"
+     },
+     "a": {
+      "vi": "Một cuộc biểu tình rất lớn của nông dân (nguồn nêu khoảng tám nghìn người); chính quyền thực dân đàn áp mạnh.",
+      "en": "A very large march of peasants (a source gives about eight thousand people); the colonial authorities cracked down hard."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Khu tưởng niệm là nơi trang nghiêm: giữ yên lặng, ăn mặc lịch sự.",
+    "en": "The memorial is a solemn place: be quiet and dress respectfully."
+   },
+   "sources": [
+    "https://vi.wikipedia.org/wiki/X%C3%B4_vi%E1%BA%BFt_Ngh%E1%BB%87_T%C4%A9nh",
+    "https://baonghean.vn/en/xo-viet-nghe-tinh-dinh-cao-cua-phong-trao-cach-mang-30-31-10113873.html",
+    "https://hatinh.gov.vn/vi/page/du-lich/bai-viet/tiep-buoc-hao-khi-xo-viet-nghe-tinh"
+   ]
+  },
+  {
+   "id": "pac_bo",
+   "provinces": [
+    "cao_bang"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Tìm dòng suối trong xanh và ngọn núi gần cửa hang. Hai nơi ấy được đặt tên là gì?",
+      "en": "Find the clear stream and the mountain near the cave mouth. What were they named?"
+     },
+     "a": {
+      "vi": "Suối Lê-nin và núi Các Mác, do Nguyễn Ái Quốc (Hồ Chí Minh) đặt tên.",
+      "en": "The Lenin stream and Karl Marx mountain, named by Nguyen Ai Quoc (Ho Chi Minh)."
+     }
+    },
+    {
+     "q": {
+      "vi": "Pác Bó nằm sát biên giới với nước nào? Năm 1941 ở đây có sự kiện gì?",
+      "en": "Pac Bo lies by the border with which country? What happened here in 1941?"
+     },
+     "a": {
+      "vi": "Sát biên giới Trung Quốc; tháng 5/1941 Trung ương Đảng họp và quyết định thành lập Mặt trận Việt Minh.",
+      "en": "By the Chinese border; in May 1941 the Central Committee met and decided to found the Viet Minh Front."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Đường vào hang có đá và suối trơn: đi giày bám tốt, không lội xuống suối, đi cùng người lớn.",
+    "en": "The path to the cave has rocks and slippery streams: wear shoes with grip, do not wade into the stream and go with an adult."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/P%C3%A1c_B%C3%B3",
+    "https://nhandan.vn/ocop/theo-dau-chan-nguoi-tai-pac-bo-post461166.html",
+    "https://vnexpress.net/cam-nang-du-lich-cao-bang-4445913.html"
+   ]
+  },
+  {
+   "id": "tan_trao",
+   "provinces": [
+    "tuyen_quang"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Tìm ngôi đình nhỏ nơi Quốc dân Đại hội họp năm 1945. Đình làm bằng vật liệu gì, nhìn bên ngoài thế nào?",
+      "en": "Find the small communal house where the National Congress met in 1945. What is it made of and how does it look?"
+     },
+     "a": {
+      "vi": "Đình Tân Trào, nhà sàn mộc mạc; đại hội cử Ủy ban Dân tộc Giải phóng do Hồ Chí Minh làm chủ tịch.",
+      "en": "The Tan Trao communal house, a modest stilt building; the congress chose the National Liberation Committee with Ho Chi Minh as chairman."
+     }
+    },
+    {
+     "q": {
+      "vi": "Tìm cây đa Tân Trào. Cây gắn với sự kiện nào?",
+      "en": "Find the Tan Trao banyan tree. Which event is it linked to?"
+     },
+     "a": {
+      "vi": "Lễ xuất quân của quân giải phóng sau đại hội.",
+      "en": "The departure ceremony of the liberation troops after the congress."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Khu rừng núi Việt Bắc: mang nước, đi theo lối chính, mặc áo dài hoặc thuốc chống muỗi nếu cần.",
+    "en": "The Viet Bac forest region: bring water, follow main paths and use long sleeves or repellent if needed."
+   },
+   "sources": [
+    "https://vi.wikipedia.org/wiki/T%C3%A2n_Tr%C3%A0o",
+    "https://special.nhandan.vn/TanTrao-KhoinguoncachmangThangTam/index.html",
+    "https://thuonghieucongluan.com.vn/tan-trao-tuyen-quang-dau-an-80-nam-cach-mang-thang-tam-va-quoc-khanh-2-9-a275843.html"
+   ]
+  },
+  {
+   "id": "ba_dinh",
+   "provinces": [
+    "ha_noi"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Tìm cột cờ ở giữa quảng trường. Cạnh quảng trường có công trình nào lớn?",
+      "en": "Find the flagpole in the middle of the square. Which big building stands beside the square?"
+     },
+     "a": {
+      "vi": "Cột cờ ở trung tâm; Lăng Chủ tịch Hồ Chí Minh nằm bên phía tây quảng trường.",
+      "en": "The flagpole stands at the centre; the Ho Chi Minh Mausoleum is on the west side."
+     }
+    },
+    {
+     "q": {
+      "vi": "Ngày 2 tháng 9 năm 1945, Chủ tịch Hồ Chí Minh đã đọc văn bản nào ở đây?",
+      "en": "On 2 September 1945 which text did Ho Chi Minh read here?"
+     },
+     "a": {
+      "vi": "Bản Tuyên ngôn Độc lập, tuyên bố sự ra đời của nước Việt Nam Dân chủ Cộng hòa.",
+      "en": "The Declaration of Independence, announcing the Democratic Republic of Vietnam."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Khu vực có quy định riêng và lực lượng bảo vệ: làm theo hướng dẫn, ăn mặc lịch sự, hỏi tại cổng về quy định tham quan.",
+    "en": "The area has its own rules and guards: follow instructions, dress respectfully and ask at the gate about visiting rules."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ba_%C4%90%C3%ACnh_Square",
+    "https://thanglong.chinhphu.vn/english/historical-complex-of-ba-dinh-110242.htm",
+    "https://vietnamnet.vn/en/ba-dinh-square-a-national-historic-landmark-E207974.html"
+   ]
+  },
+  {
+   "id": "dien_bien",
+   "provinces": [
+    "dien_bien"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Nhìn quanh thung lũng Mường Thanh: xung quanh có gì bao bọc? Đây là nơi quân đội Pháp dựng cứ điểm.",
+      "en": "Look around the Muong Thanh valley: what surrounds it? The French army built its base here."
+     },
+     "a": {
+      "vi": "Núi bao quanh một thung lũng rộng; trận đánh kéo dài 56 ngày (13/3-7/5/1954).",
+      "en": "Mountains surround a wide valley; the battle lasted 56 days (13 March to 7 May 1954)."
+     }
+    },
+    {
+     "q": {
+      "vi": "Tìm hầm Đờ Cát (De Castries) hoặc đồi A1. Đó từng là nơi gì?",
+      "en": "Find the De Castries bunker or Hill A1. What was it?"
+     },
+     "a": {
+      "vi": "Hầm là sở chỉ huy của tập đoàn cứ điểm Pháp; đồi A1 là một cứ điểm quan trọng nơi giao tranh ác liệt.",
+      "en": "The bunker was the command post of the French stronghold; Hill A1 was an important stronghold with fierce fighting."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Nhiều di tích là hầm hào và đồi: đi theo lối có biển, không leo ra ngoài hàng rào; có nghĩa trang gần đó nên giữ yên lặng.",
+    "en": "Many sites are trenches and hills: keep to signed paths, stay inside fences, and be quiet near the cemetery."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Battle_of_%C4%90i%E1%BB%87n_Bi%C3%AAn_Ph%E1%BB%A7",
+    "https://vnexpress.net/nhung-dau-tich-lich-su-o-dien-bien-2979307.html",
+    "https://kienthuc.net.vn/kho-tri-thuc/kham-pha-can-ham-noi-bat-song-tuong-do-cat-cach-day-70-nam-1981912.html"
+   ]
+  },
+  {
+   "id": "hien_luong",
+   "provinces": [
+    "quang_tri"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Đứng ở cầu: cầu bắc qua con sông nào? Sông chảy gần vĩ tuyến nào?",
+      "en": "Stand at the bridge: which river does it cross? Near which parallel does it flow?"
+     },
+     "a": {
+      "vi": "Sông Bến Hải, chạy dọc vĩ tuyến 17.",
+      "en": "The Ben Hai River, which runs along the 17th parallel."
+     }
+    },
+    {
+     "q": {
+      "vi": "Từ năm 1954 đến 1975, cầu và dòng sông có ý nghĩa gì đối với đất nước?",
+      "en": "From 1954 to 1975 what did the bridge and river mean for the country?"
+     },
+     "a": {
+      "vi": "Giới tuyến quân sự tạm thời chia cắt đất nước thành hai miền theo Hiệp định Geneva.",
+      "en": "The temporary military line dividing the country in two under the Geneva Agreement."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Cầu nằm trên sông có đường xe chạy: giữ khoảng cách với mép nước và lan can, đi cùng người lớn.",
+    "en": "The bridge crosses a river near roads: keep away from the edge and railings and go with an adult."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Hi%E1%BB%81n_L%C6%B0%C6%A1ng_Bridge",
+    "https://en.wikipedia.org/wiki/Hi%E1%BB%81n_L%C6%B0%C6%A1ng_Bridge",
+    "https://special.nhandan.vn/vi_tuyen_17_co_hien_luong/index.html"
+   ]
+  },
+  {
+   "id": "vinh_moc",
+   "provinces": [
+    "quang_tri"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Đi vào đường hầm cùng người dẫn: hầm có mấy tầng? Em thấy những gì dành cho cuộc sống như giếng nước, chỗ ở?",
+      "en": "Walk into the tunnel with the guide: how many levels does it have? What do you see for daily life, such as wells and living spaces?"
+     },
+     "a": {
+      "vi": "Hầm có ba tầng (độ sâu mỗi nguồn ghi một khác); có giếng, nơi ở của gia đình, phòng họp.",
+      "en": "Three levels (sources give different depths); there are wells, family rooms and meeting halls."
+     }
+    },
+    {
+     "q": {
+      "vi": "Làng Vịnh Mốc nằm sát biển. Vì sao dân làng phải sống trong hầm?",
+      "en": "Vinh Moc village is right by the sea. Why did villagers have to live in tunnels?"
+     },
+     "a": {
+      "vi": "Để trú ẩn khi bị ném bom dữ dội; có em bé sinh ra trong hầm.",
+      "en": "To shelter from heavy bombing; some babies were born inside the tunnels."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Hầm hẹp, thấp và tối: đi cùng người dẫn và người lớn, cúi đầu, không chạy; ai sợ chỗ kín có thể chỉ xem phần ngoài.",
+    "en": "The tunnels are narrow, low and dim: go with a guide and an adult, mind your head, do not run; anyone uneasy in tight places can just see the outside."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/V%E1%BB%8Bnh_M%E1%BB%91c_tunnels",
+    "https://en.wikipedia.org/wiki/V%E1%BB%8Bnh_M%E1%BB%91c_tunnels",
+    "https://english.vov.vn/en/places/three-story-village-22m-deep-underground-327512.vov"
+   ]
+  },
+  {
+   "id": "quang_tri",
+   "provinces": [
+    "quang_tri"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Tìm tường thành còn lại. Có dấu vết hư hại nào không? Trận đánh nơi này kéo dài bao nhiêu ngày đêm?",
+      "en": "Look at the surviving citadel wall. Are there damage marks? How many days and nights did the fighting here last?"
+     },
+     "a": {
+      "vi": "81 ngày đêm, từ cuối tháng 6 đến giữa tháng 9 năm 1972; rất nhiều người đã hy sinh.",
+      "en": "81 days and nights, from late June to mid-September 1972; very many people died."
+     }
+    },
+    {
+     "q": {
+      "vi": "Nhìn sang con sông cạnh thành. Tên sông là gì và người ta thường làm gì để tưởng nhớ?",
+      "en": "Look at the river beside the citadel. What is it called and what do people do to remember?"
+     },
+     "a": {
+      "vi": "Sông Thạch Hãn; nhiều người thả hoa trên sông để tưởng nhớ.",
+      "en": "The Thach Han River; many people float flowers on it in remembrance."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Đây là nơi tưởng niệm: giữ yên lặng, không chạy nhảy; không lại gần mép sông.",
+    "en": "This is a place of remembrance: be quiet, do not run around, and stay away from the river edge."
+   },
+   "sources": [
+    "https://vi.wikipedia.org/wiki/Th%C3%A0nh_c%E1%BB%95_Qu%E1%BA%A3ng_Tr%E1%BB%8B",
+    "https://daidoanket.vn/dau-tich-oai-hung-va-nhung-moc-son-choi-loi-10304094.html",
+    "https://vi.wikipedia.org/wiki/Th%C3%A0nh_c%E1%BB%95_Qu%E1%BA%A3ng_Tr%E1%BB%8B"
+   ]
+  },
+  {
+   "id": "cu_chi",
+   "provinces": [
+    "hcm"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Nhìn cửa hầm mẫu được giữ nguyên. Cửa nhỏ cỡ nào, vì sao phải làm nhỏ và được ngụy trang?",
+      "en": "Look at the sample tunnel entrance. How small is it, and why was it made small and camouflaged?"
+     },
+     "a": {
+      "vi": "Rất nhỏ, chỉ vừa một người; nhỏ và được ngụy trang để khó bị phát hiện.",
+      "en": "Very small, about one person wide; small and camouflaged so it was hard to find."
+     }
+    },
+    {
+     "q": {
+      "vi": "Ở bếp Hoàng Cầm: khói được dẫn đi thế nào và vì sao?",
+      "en": "At the Hoang Cam kitchen: how was the smoke led away and why?"
+     },
+     "a": {
+      "vi": "Khói theo đường ống và rãnh dài rồi tản ra xa nơi nấu để không lộ vị trí.",
+      "en": "Smoke ran through long channels and came out far from the stove so the place would not be given away."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Đường hầm có thể chật, ngột: chỉ đi phần dành cho khách, nghe hướng dẫn viên; có thể bỏ qua nếu thấy sợ.",
+    "en": "Tunnels can be tight and stuffy: use only the visitor sections, follow the guide, and skip them if you feel uneasy."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/C%E1%BB%A7_Chi_tunnels",
+    "https://en.wikipedia.com/wiki/Cu_Chi_Tunnels",
+    "https://roughguides.com/vietnam/ho-chi-minh-city-and-around/the-cu-chi-tunnels"
+   ]
+  },
+  {
+   "id": "buon_ma_thuot",
+   "provinces": [
+    "dak_lak"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Nhìn quanh: em có thấy cây cà phê hoặc quán cà phê không? Vì sao thành phố có biệt danh gắn với cà phê?",
+      "en": "Look around: do you see coffee plants or coffee shops? Why does the city have a nickname tied to coffee?"
+     },
+     "a": {
+      "vi": "Buôn Ma Thuột được gọi là thủ phủ cà phê của Việt Nam.",
+      "en": "Buon Ma Thuot is called Vietnam's coffee capital."
+     }
+    },
+    {
+     "q": {
+      "vi": "Ngày 10 tháng 3 năm 1975 có sự kiện gì ở đây?",
+      "en": "What happened here on 10 March 1975?"
+     },
+     "a": {
+      "vi": "Lực lượng giải phóng tấn công Buôn Ma Thuột, mở màn chiến dịch Tây Nguyên.",
+      "en": "Liberation forces attacked Buon Ma Thuot, opening the Central Highlands campaign."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Thành phố khá đông xe cộ: qua đường cẩn thận; ở bảo tàng hoặc vườn cà phê hãy hỏi trước khi hái hay chạm.",
+    "en": "The city has busy traffic: cross carefully; at museums or coffee farms ask before picking or touching anything."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Buon_Ma_Thuot",
+    "https://en.wikipedia.org/wiki/Ho_Chi_Minh_Campaign",
+    "https://vietnamnet.vn/en/discovering-unique-world-coffee-museum-in-dak-lak-730904.html"
+   ]
+  },
+  {
+   "id": "doc_lap",
+   "provinces": [
+    "hcm"
+   ],
+   "questions": [
+    {
+     "q": {
+      "vi": "Tìm biển tên của công trình. Ngày nay dinh được gọi là gì?",
+      "en": "Find the name sign of the building. What is the palace called today?"
+     },
+     "a": {
+      "vi": "Hội trường Thống Nhất (Dinh Độc Lập).",
+      "en": "Reunification Hall (the Independence Palace)."
+     }
+    },
+    {
+     "q": {
+      "vi": "Ngày 30 tháng 4 năm 1975, sự kiện gì xảy ra ở cổng và trong dinh?",
+      "en": "On 30 April 1975 what happened at the gates and inside the palace?"
+     },
+     "a": {
+      "vi": "Xe tăng của lực lượng giải phóng tiến vào dinh; Tổng thống Dương Văn Minh tuyên bố đầu hàng, kết thúc chiến tranh ở miền Nam.",
+      "en": "Liberation tanks entered the palace; President Duong Van Minh announced surrender, ending the war in the South."
+     }
+    }
+   ],
+   "know": {
+    "vi": "Công trình có nhiều phòng và cầu thang: đi theo lối tham quan, không chạm vào hiện vật; hỏi quy định tại cổng.",
+    "en": "The building has many rooms and stairs: follow the visitor route, do not touch exhibits and ask at the gate about the rules."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Independence_Palace",
+    "https://en.wikipedia.org/wiki/Independence_Palace",
+    "https://vnexpress.net/sai-gon-ngay-thong-nhat-4876938.html"
+   ]
+  }
+ ]
+}

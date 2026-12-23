@@ -1,0 +1,900 @@
+{
+ "note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Các phần 'giả định' là suy luận, không phải sự kiện; mỗi sự kiện thật có ít nhất hai nguồn (xem docs/research/what_if.md).",
+  "en": "Draft, needs a teacher's review. The 'what if' parts are conjecture, not events; each real event has at least two sources (see docs/research/what_if.md)."
+ },
+ "eras": [
+  {
+   "id": "e1",
+   "name": {
+    "vi": "Dựng nước và tự chủ",
+    "en": "Founding and early independence"
+   },
+   "span": {
+    "vi": "đến thế kỷ X",
+    "en": "to the 10th century"
+   }
+  },
+  {
+   "id": "e2",
+   "name": {
+    "vi": "Lý và Trần",
+    "en": "Ly and Tran"
+   },
+   "span": {
+    "vi": "thế kỷ XI–XIV",
+    "en": "11th-14th century"
+   }
+  },
+  {
+   "id": "e3",
+   "name": {
+    "vi": "Hồ, Lê, Nam – Bắc phân tranh, Tây Sơn",
+    "en": "Ho, Le, the divided country and Tay Son"
+   },
+   "span": {
+    "vi": "thế kỷ XV–XVIII",
+    "en": "15th-18th century"
+   }
+  },
+  {
+   "id": "e4",
+   "name": {
+    "vi": "Thế kỷ XIX",
+    "en": "The 19th century"
+   },
+   "span": {
+    "vi": "thế kỷ XIX",
+    "en": "19th century"
+   }
+  }
+ ],
+ "points": [
+  {
+   "id": "trung_43",
+   "era": "e1",
+   "label": "disputed",
+   "years": {
+    "vi": "năm 40–43",
+    "en": "40-43 CE"
+   },
+   "title": {
+    "vi": "Nếu Hai Bà Trưng chống được quân Mã Viện (năm 43)?",
+    "en": "What if the Trung sisters had withstood Ma Yuan's army (43 CE)?"
+   },
+   "real": {
+    "vi": "Mùa xuân năm 40, Trưng Trắc và Trưng Nhị khởi nghĩa chống thái thú nhà Hán là Tô Định; theo sử sách, nhiều thành trì hưởng ứng (con số 65 thành là con số của sử cũ) và Trưng Trắc được tôn làm vua. Năm 42 nhà Hán cử Mã Viện đem quân sang; năm 43 nghĩa quân thất bại. Sử Hán ghi hai bà bị chém, sử Việt ghi hai bà tuẫn tiết.",
+    "en": "In spring 40 CE the sisters Trung Trac and Trung Nhi rose against the Han governor Su Ding. According to the old sources many strongholds joined (the figure of 65 comes from the old annals) and Trung Trac was proclaimed ruler. In 42 the Han court sent Ma Yuan; in 43 the revolt was defeated. Chinese sources say the sisters were beheaded; Vietnamese accounts say they took their own lives."
+   },
+   "short": {
+    "vi": "Hai Bà Trưng khởi nghĩa năm 40 và thất bại trước Mã Viện năm 43.",
+    "en": "The Trung sisters rose in 40 CE and were defeated by Ma Yuan in 43 CE."
+   },
+   "wrong": {
+    "vi": "Hai Bà Trưng đánh bại Mã Viện và giữ nền độc lập cho tới thế kỷ X.",
+    "en": "The Trung sisters defeated Ma Yuan and kept independence until the 10th century."
+   },
+   "historian": {
+    "vi": "Không thể biết điều gì sẽ xảy ra nếu trận đánh có kết quả khác. Điều được ghi lại: nhà Hán đã đưa quân lớn tới (các nguồn ghi từ khoảng 10.000 đến 20.000 người) và cuộc khởi nghĩa kéo dài ba năm. Động cơ cá nhân (việc chồng bà bị giết) chỉ có trong sử Việt, không có trong sử Hán; nguồn sử Hán sớm nhất là Hậu Hán thư (thế kỷ V), nguồn sử Việt Toàn thư viết năm 1479.",
+    "en": "Nobody can know what would have followed a different outcome. What is recorded: the Han court sent a large army (sources give roughly 10,000 to 20,000 men) and the revolt lasted three years. The personal motive (her husband's killing) appears only in Vietnamese sources, not in Chinese ones; the main Chinese source is the Book of the Later Han (5th century), the Vietnamese one the Toan thu of 1479."
+   },
+   "sources": [
+    "Wikipedia (en): Trung sisters; Trung sisters' rebellion",
+    "New World Encyclopedia: Trung Sisters",
+    "Dai Viet su ky toan thu (cited through the above)"
+   ],
+   "episode": "ep04_haibatrung",
+   "person": "trung_sisters",
+   "branches": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Có thể một chính quyền tự chủ ở Giao Chỉ tồn tại lâu hơn.",
+      "en": "Possibly a self-governing power in Jiaozhi would have lasted longer."
+     },
+     "more": {
+      "vi": "Cuộc khởi nghĩa lan từ Hợp Phố đến Nhật Nam, cho thấy sức hưởng ứng rộng (theo các nguồn).",
+      "en": "The revolt spread from Hepu to Rinan, which shows wide support (according to the sources)."
+     },
+     "less": {
+      "vi": "Nhà Hán đã chọn đáp lại bằng quân đội lớn và có thể còn gửi thêm quân; nghĩa quân rút về Cấm Khê sau trận Lãng Bạc.",
+      "en": "The Han court chose a large military response and could have sent more; the rebels withdrew to the Golden Gorge after Lang Bac."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Có thể triều Hán chấp nhận một mức tự trị địa phương.",
+      "en": "Possibly the Han court would have accepted some local autonomy."
+     },
+     "more": {
+      "vi": "Không có tài liệu nào gợi ý điều này.",
+      "en": "No document suggests this."
+     },
+     "less": {
+      "vi": "Nguồn sử Hán cho thấy triều đình chọn giải pháp quân sự ngay sau khi Tô Định bỏ chạy.",
+      "en": "Chinese sources show the court chose a military solution after Su Ding fled."
+     }
+    }
+   ]
+  },
+  {
+   "id": "bach_dang_938",
+   "era": "e1",
+   "label": "true",
+   "years": {
+    "vi": "năm 938–939",
+    "en": "938-939"
+   },
+   "title": {
+    "vi": "Nếu Ngô Quyền không dùng bãi cọc ngầm ở Bạch Đằng (938)?",
+    "en": "What if Ngo Quyen had not used hidden stakes at Bach Dang (938)?"
+   },
+   "real": {
+    "vi": "Cuối năm 938, Ngô Quyền đón đánh hạm đội Nam Hán do Lưu Hoằng Tháo chỉ huy trên sông Bạch Đằng. Theo các nguồn, quân ta đóng cọc nhọn bịt sắt ngầm dưới lòng sông, nhử thuyền địch vào khi nước triều lên rồi đánh khi triều rút; thuyền địch mắc cọc, Hoằng Tháo tử trận. Năm 939 Ngô Quyền xưng vương và đóng đô ở Cổ Loa.",
+    "en": "In late 938 Ngo Quyen met the Southern Han fleet, led by Liu Hongcao, on the Bach Dang River. According to the sources his men planted iron-tipped stakes under the water, lured the ships in at high tide and attacked as the tide fell; the ships were caught on the stakes and Liu Hongcao died. In 939 Ngo Quyen proclaimed himself king and made Co Loa his capital."
+   },
+   "short": {
+    "vi": "Ngô Quyền dùng cọc ngầm và thủy triều để đánh bại hạm đội Nam Hán năm 938.",
+    "en": "Ngo Quyen used hidden stakes and the tide to defeat the Southern Han fleet in 938."
+   },
+   "wrong": {
+    "vi": "Quân Nam Hán thắng ở Bạch Đằng và chiếm lại Giao Châu.",
+    "en": "The Southern Han won at Bach Dang and took back Jiaozhou."
+   },
+   "historian": {
+    "vi": "Các sử gia không có tài liệu về những gì sẽ xảy ra nếu không có bãi cọc. Điều được ghi lại là kế hoạch dựa vào thủy triều và địa hình cửa sông. Quân số hai bên được ghi rất khác nhau, và các chi tiết (ngày trận, bãi cọc cụ thể) vẫn được nghiên cứu; bản Toàn thư gốc chưa được đối chiếu trực tiếp trong bản nháp này.",
+    "en": "Historians have no record of what would have happened without the stakes. What is recorded is a plan built on the tide and the river mouth. Army sizes are reported very differently and details (the exact day, the exact stake field) are still studied; the original Toan thu text was not checked directly for this draft."
+   },
+   "sources": [
+    "Wikipedia (en): Battle of Bach Dang (938); Ngo Quyen",
+    "Nhan Dan: Ngo Quyen va chien thang Bach Dang lich su",
+    "Cambridge University Press: Battle of Bach Dang River 938 (abstract)"
+   ],
+   "episode": "ep11_bachdang938",
+   "person": "ngo_quyen",
+   "branches": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Có thể trận đánh vẫn diễn ra nhưng kéo dài và nhiều thương vong hơn.",
+      "en": "Possibly the battle would still have been fought but lasted longer with more losses."
+     },
+     "more": {
+      "vi": "Ngô Quyền biết rõ địa hình và thủy triều cửa Bạch Đằng, một lợi thế vẫn có thể dùng theo cách khác.",
+      "en": "Ngo Quyen knew the terrain and tides of the Bach Dang estuary, an advantage he could have used in other ways."
+     },
+     "less": {
+      "vi": "Hạm đội địch được nguồn tin mô tả là lớn; nếu không có lợi thế bất ngờ, kết quả là không chắc chắn.",
+      "en": "The enemy fleet is described as large; without surprise the outcome is uncertain."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Có thể Nam Hán tiếp tục đưa quân và đặt lại quyền cai trị ở Giao Châu.",
+      "en": "Possibly Southern Han would have sent more forces and restored its rule over Jiaozhou."
+     },
+     "more": {
+      "vi": "Hạm đội Nam Hán đã vượt biển đến tận cửa sông, cho thấy họ có ý định can thiệp.",
+      "en": "The Southern Han fleet had crossed the sea to the river mouth, which shows intent to intervene."
+     },
+     "less": {
+      "vi": "Đường biển xa làm việc tiếp tế khó khăn; đây là một suy luận chung, không phải tài liệu riêng về trường hợp này.",
+      "en": "The long sea route makes supply hard; this is a general inference, not a document about this case."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "vi": "Có thể việc xưng vương năm 939 sẽ đến muộn hơn hoặc theo cách khác.",
+      "en": "Possibly the royal proclamation of 939 would have come later or in another form."
+     },
+     "more": {
+      "vi": "Chiến thắng được ghi lại là sự kiện mở đường cho việc xưng vương và lập triều Ngô.",
+      "en": "The victory is recorded as the event that opened the way to the proclamation and the Ngo court."
+     },
+     "less": {
+      "vi": "Không có tài liệu nào cho biết lập trường của Ngô Quyền nếu trận thua.",
+      "en": "No document shows what Ngo Quyen would have done after a defeat."
+     }
+    }
+   ]
+  },
+  {
+   "id": "le_hoan_981",
+   "era": "e1",
+   "label": "disputed",
+   "years": {
+    "vi": "năm 979–981",
+    "en": "979-981"
+   },
+   "title": {
+    "vi": "Nếu Lê Hoàn không lên ngôi trước cuộc xâm lược của nhà Tống (980–981)?",
+    "en": "What if Le Hoan had not taken the throne before the Song invasion (980-981)?"
+   },
+   "real": {
+    "vi": "Cuối năm 979, Đinh Tiên Hoàng và con là Đinh Liễn bị sát hại; Đinh Toàn mới sáu tuổi lên nối ngôi. Lê Hoàn, một nhân vật có thế lực trong triều, lên ngôi năm 980 (một số nguồn ghi 981) và lập nhà Tiền Lê. Năm 981 quân Tống tiến đánh. Theo Toàn thư, Lê Hoàn dùng kế giả hàng ở Chi Lăng, tướng Tống Hầu Nhân Bảo bị giết và quân Tống rút; các nguồn Việt và Hoa khác nhau về nơi Hầu Nhân Bảo chết.",
+    "en": "In late 979 Dinh Bo Linh and his son Dinh Lien were killed; Dinh Toan, aged six, was enthroned. Le Hoan, a powerful court figure, took the throne in 980 (some sources say 981) and founded the Early Le dynasty. In 981 a Song army invaded. According to the Toan thu Le Hoan used a feigned surrender at Chi Lang, the Song general Hou Renbao was killed and the Song army withdrew; Vietnamese and Chinese sources differ on where Hou Renbao died."
+   },
+   "short": {
+    "vi": "Lê Hoàn lên ngôi, lập nhà Tiền Lê, rồi đánh lui quân Tống năm 981.",
+    "en": "Le Hoan took the throne, founded the Early Le and drove back the Song army in 981."
+   },
+   "wrong": {
+    "vi": "Nhà Tống chiếm kinh đô Hoa Lư và đặt quan cai trị năm 981.",
+    "en": "The Song took the capital Hoa Lu and appointed officials in 981."
+   },
+   "historian": {
+    "vi": "Việc Lê Hoàn lên ngôi có nhiều chi tiết còn tranh luận (năm 980 hay 981; vai trò của Thái hậu Dương Vân Nga). Một số sử gia ngờ rằng Thái hậu liên quan đến vụ ám sát 979 nhưng điều này chưa được xác nhận. Một số tài liệu cũng ghi quân Tống thắng một trận ở Bạch Đằng đầu năm 981. Các nhánh dưới đây chỉ là suy luận.",
+    "en": "Many details of Le Hoan's accession are debated (980 or 981; the role of Queen Mother Duong Van Nga). Some historians suspect the Queen Mother was involved in the 979 killings but this is not confirmed. Some sources also say the Song won a clash on the Bach Dang in early 981. The branches below are only conjecture."
+   },
+   "sources": [
+    "Wikipedia (en): Le Hoan; Song-Dai Co Viet war",
+    "Sai Gon Giai Phong (sggp.org.vn): Le Dai Hanh - Rang danh muon thuo",
+    "Dai Viet su ky toan thu (as cited in the above)"
+   ],
+   "episode": "ep13_lehoan981",
+   "person": "le_hoan",
+   "branches": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Có thể triều Đinh vẫn do Đinh Toàn trị vì dưới sự phụ chính của các đại thần và tự đối phó với nhà Tống.",
+      "en": "Possibly the Dinh court would have continued under the child Dinh Toan with regents and faced the Song itself."
+     },
+     "more": {
+      "vi": "Ngôi vua theo dòng họ Đinh vẫn hợp pháp trong mắt nhiều người đương thời.",
+      "en": "The Dinh line still held legitimate title in the eyes of many at the time."
+     },
+     "less": {
+      "vi": "Vua mới sáu tuổi và các tướng lĩnh được ghi là chia phe đánh nhau sau năm 979.",
+      "en": "The king was six and the generals are recorded as split into factions after 979."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Có thể nội bộ chia rẽ kéo dài và làm yếu việc phòng thủ.",
+      "en": "Possibly internal division would have lasted and weakened the defence."
+     },
+     "more": {
+      "vi": "Các nguồn ghi sau năm 979 các tướng lĩnh chia phe.",
+      "en": "The sources record factions among the generals after 979."
+     },
+     "less": {
+      "vi": "Mối đe dọa từ bên ngoài thường thúc đẩy các phe liên kết; đây là suy luận chung, không phải tài liệu về trường hợp này.",
+      "en": "An outside threat often pushes factions together; this is a general inference, not a document about this case."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ly_1010",
+   "era": "e2",
+   "label": "true",
+   "years": {
+    "vi": "năm 1009–1010",
+    "en": "1009-1010"
+   },
+   "title": {
+    "vi": "Nếu Lý Công Uẩn không dời đô ra Đại La (1010)?",
+    "en": "What if Ly Cong Uan had not moved the capital to Dai La (1010)?"
+   },
+   "real": {
+    "vi": "Tháng 11 năm 1009 Lý Công Uẩn được triều đình đưa lên ngôi, mở đầu nhà Lý. Năm 1010 ông ban Chiếu dời đô, chuyển kinh đô từ Hoa Lư ra Đại La và đổi tên thành Thăng Long (nay là Hà Nội). Chiếu nói nhà Đinh, Tiền Lê yên phận trong vùng đất nhỏ hẹp, khép kín, còn Đại La ở trung tâm, đất rộng và bằng phẳng, cao ráo, tránh được ngập lụt.",
+    "en": "In November 1009 Ly Cong Uan was enthroned by the court, beginning the Ly dynasty. In 1010 he issued the Edict on the Transfer of the Capital, moving the seat from Hoa Lu to Dai La and renaming it Thang Long (today Hanoi). The edict says the Dinh and Early Le stayed content in a small, enclosed land, and describes Dai La as central, vast and flat, elevated and dry, and free from flooding."
+   },
+   "short": {
+    "vi": "Năm 1010 Lý Thái Tổ dời đô từ Hoa Lư ra Đại La và đổi tên là Thăng Long.",
+    "en": "In 1010 Ly Thai To moved the capital from Hoa Lu to Dai La and renamed it Thang Long."
+   },
+   "wrong": {
+    "vi": "Kinh đô vẫn ở Hoa Lư trong suốt triều nhà Lý.",
+    "en": "The capital stayed at Hoa Lu throughout the Ly dynasty."
+   },
+   "historian": {
+    "vi": "Không ai biết kinh đô ở Hoa Lư sẽ ra sao. Nội dung Chiếu là lập luận của chính nhà vua, không phải đánh giá của người ngoài. Các nguồn khác nhau về năm soạn Chiếu (1009 hay 1010), và chuyện rồng vàng hiện lên khi thuyền cập bến là truyền thuyết chép trong sử cũ.",
+    "en": "Nobody can know how a capital at Hoa Lu would have developed. The edict is the king's own argument, not an outside assessment. Sources differ on when it was written (1009 or 1010), and the golden dragon rising as the boat docked is a legend in the old chronicles."
+   },
+   "sources": [
+    "Wikipedia (en): Ly Thai To; Edict on the Transfer of the Capital",
+    "Thang Long - Ha Noi portal (thanglong.chinhphu.vn): The royal edict on the transfer of the capital",
+    "VnExpress: Tim thay moc ban khac Chieu doi do"
+   ],
+   "episode": "ep14_lythaito1010",
+   "person": "ly_cong_uan",
+   "branches": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Có thể triều đình vẫn dựa vào thế núi hiểm trở của Hoa Lư để phòng thủ.",
+      "en": "Possibly the court would have kept relying on the mountain defences of Hoa Lu."
+     },
+     "more": {
+      "vi": "Hoa Lư là kinh đô của nhà Đinh và Tiền Lê, đã có sẵn thành lũy.",
+      "en": "Hoa Lu had been the capital of the Dinh and Early Le and already had citadels."
+     },
+     "less": {
+      "vi": "Chiếu nói các triều trước ở trong vùng đất nhỏ hẹp, khép kín; theo cách hiểu của các sử gia, đó là hạn chế đối với việc mở rộng thành một đô thị lớn.",
+      "en": "The edict says earlier dynasties stayed in a small, enclosed land; historians read this as a limit on growing into a large city."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Có thể trung tâm kinh tế và chính trị ở đồng bằng sông Hồng hình thành chậm hơn.",
+      "en": "Possibly the political and economic centre of the Red River delta would have formed more slowly."
+     },
+     "more": {
+      "vi": "Đại La nằm giữa đồng bằng sông Hồng và từng là trị sở thời Bắc thuộc.",
+      "en": "Dai La lies in the middle of the Red River delta and had been a seat of government in earlier centuries."
+     },
+     "less": {
+      "vi": "Sự phát triển của một đô thị còn phụ thuộc vào nhiều yếu tố khác ngoài vị trí.",
+      "en": "A city's growth depends on many factors besides location."
+     }
+    }
+   ]
+  },
+  {
+   "id": "nhu_nguyet_1077",
+   "era": "e2",
+   "label": "true",
+   "years": {
+    "vi": "năm 1075–1077",
+    "en": "1075-1077"
+   },
+   "title": {
+    "vi": "Nếu Lý Thường Kiệt không đánh trước sang đất Tống (1075)?",
+    "en": "What if Ly Thuong Kiet had not struck first across the border (1075)?"
+   },
+   "real": {
+    "vi": "Cuối năm 1075 đến đầu năm 1076, quân nhà Lý do Lý Thường Kiệt chỉ huy đánh các châu Khâm, Liêm và Ung của nhà Tống, phá kho lương rồi rút về. Đầu năm 1077 quân Tống do Quách Quỳ chỉ huy tiến đến sông Như Nguyệt (sông Cầu) nhưng bị phòng tuyến chặn lại; bệnh tật và tổn thất buộc họ rút. Hai bên giảng hòa năm 1077.",
+    "en": "From late 1075 to early 1076 Ly forces under Ly Thuong Kiet attacked the Song prefectures of Qinzhou, Lianzhou and Yongzhou, destroyed supplies and withdrew. In early 1077 a Song army under Guo Kui reached the Nhu Nguyet (Cau) River but was held by the defensive line; disease and losses forced it back. The two sides made peace in 1077."
+   },
+   "short": {
+    "vi": "Quân Lý đánh sang Ung Châu năm 1075-1076, rồi chặn quân Tống ở sông Như Nguyệt.",
+    "en": "Ly forces struck Yongzhou in 1075-1076, then held the Song army at the Nhu Nguyet River."
+   },
+   "wrong": {
+    "vi": "Quân Tống vượt sông Như Nguyệt và chiếm kinh thành Thăng Long năm 1077.",
+    "en": "The Song army crossed the Nhu Nguyet and took the capital Thang Long in 1077."
+   },
+   "historian": {
+    "vi": "Quân số và thương vong của cả hai bên được các nguồn ghi rất khác nhau. Bài thơ Nam quốc sơn hà thường gắn với trận này nhưng việc gán cho Lý Thường Kiệt và thời điểm đọc là điều còn tranh luận. Các nhánh dưới đây chỉ là suy luận.",
+    "en": "Army sizes and casualties are reported very differently. The poem Nam quoc son ha is tied to this battle but its attribution to Ly Thuong Kiet and the moment it was recited are debated. The branches below are only conjecture."
+   },
+   "sources": [
+    "Wikipedia (en): Ly-Song War; Battle of Nhu Nguyet River",
+    "Quan ly Nha nuoc (quanlynhanuoc.vn): He thong di tich phong tuyen song Nhu Nguyet",
+    "Sai Gon Giai Phong: Ly Thuong Kiet - Khi phach Tuyen ngon Doc lap"
+   ],
+   "episode": "ep15_lythuongkiet1077",
+   "person": "ly_thuong_kiet",
+   "branches": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Có thể quân Tống đến sớm hơn và kho lương ở biên giới còn nguyên.",
+      "en": "Possibly the Song army would have come sooner with border supplies intact."
+     },
+     "more": {
+      "vi": "Các nguồn mô tả cuộc tấn công nhằm phá kho lương dự trữ của Tống ở biên giới.",
+      "en": "Sources describe the raid as aimed at destroying Song supply stores at the border."
+     },
+     "less": {
+      "vi": "Nhà Tống vẫn cần thời gian tập hợp quân; việc tập trung quân ở biên giới mất khoảng ba tháng.",
+      "en": "The Song still needed time to muster; gathering the army on the border took about three months."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Có thể chiến sự chỉ diễn ra trên đất Đại Việt và gây nhiều thiệt hại hơn cho dân.",
+      "en": "Possibly the fighting would have taken place only on Dai Viet soil, with more harm to its people."
+     },
+     "more": {
+      "vi": "Trận chính ở Như Nguyệt vốn đã diễn ra trong lãnh thổ Đại Việt.",
+      "en": "The main battle at Nhu Nguyet was in Dai Viet territory anyway."
+     },
+     "less": {
+      "vi": "Chính cuộc tấn công sang Ung Châu cũng gây thương vong lớn cho dân thành Ung Châu theo các ước tính.",
+      "en": "The raid on Yongzhou itself caused heavy losses among the city's people according to estimates."
+     }
+    }
+   ]
+  },
+  {
+   "id": "tran_1285",
+   "era": "e2",
+   "label": "true",
+   "years": {
+    "vi": "năm 1285",
+    "en": "1285"
+   },
+   "title": {
+    "vi": "Nếu Hưng Đạo Vương và triều Trần không rút khỏi Thăng Long (1285)?",
+    "en": "What if Hung Dao Vuong and the Tran court had not left Thang Long (1285)?"
+   },
+   "real": {
+    "vi": "Cuối tháng 1 năm 1285 quân Nguyên vượt ải Nam Quan. Quân Trần thua ở một số trận biên giới và lui dần; triều đình cùng Trần Quốc Tuấn (Hưng Đạo Vương) rời Thăng Long về phía nam (Thiên Trường), và quân Nguyên chiếm kinh thành vào cuối tháng 2. Khoảng tháng 5-6, các trận Hàm Tử (Trần Nhật Duật) và Chương Dương (Trần Quang Khải, Phạm Ngũ Lão, Trần Quốc Tuấn) đánh bại quân Nguyên; quân Nguyên rút khỏi Thăng Long giữa năm 1285 và triều đình trở lại kinh thành.",
+    "en": "In late January 1285 the Yuan army crossed the Nam Quan Pass. Tran forces lost several border battles and fell back; the court and Tran Quoc Tuan (Hung Dao Vuong) left Thang Long for the south (Thien Truong) and the Yuan took the capital in late February. Around May-June the battles of Ham Tu (Tran Nhat Duat) and Chuong Duong (Tran Quang Khai, Pham Ngu Lao, Tran Quoc Tuan) defeated the Yuan; the Yuan left Thang Long in mid-1285 and the court returned."
+   },
+   "short": {
+    "vi": "Triều Trần rút khỏi Thăng Long, rồi phản công thắng ở Hàm Tử và Chương Dương năm 1285.",
+    "en": "The Tran court left Thang Long, then counterattacked at Ham Tu and Chuong Duong in 1285."
+   },
+   "wrong": {
+    "vi": "Quân Nguyên chiếm Thăng Long và ở lại cai trị nhiều năm.",
+    "en": "The Yuan took Thang Long and stayed to rule it for many years."
+   },
+   "historian": {
+    "vi": "Các nguồn ghi quân Trần thua nhiều trận ở giai đoạn đầu; việc rút lui và 'vườn không nhà trống' được trình bày như một lựa chọn chiến lược, nhưng đây là cách hiểu của các nhà viết sử sau này. Vai trò chính ở trận Hàm Tử và Chương Dương thuộc các tướng nêu trên. Các nhánh dưới đây chỉ là suy luận.",
+    "en": "Sources record that the Tran lost many early battles; the retreat and the 'empty fields' policy are presented as a strategic choice, but that is how later writers read it. The main commanders at Ham Tu and Chuong Duong are named above. The branches below are only conjecture."
+   },
+   "sources": [
+    "Wikipedia (en): Mongol invasions of Vietnam",
+    "Nhan Dan: Hoi nha su hoc (Ham Tu, Chuong Duong, 1285)",
+    "Zing News: Hang tram nghin giac Nguyen Mong thua tan tac o Chuong Duong, Ham Tu"
+   ],
+   "episode": "ep17_bachdang1288",
+   "person": "tran_hung_dao",
+   "branches": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Có thể quân Trần phải quyết chiến sớm bên thành với quân Nguyên đang mạnh.",
+      "en": "Possibly the Tran would have had to fight an early decisive battle at the city against a strong Yuan army."
+     },
+     "more": {
+      "vi": "Kinh thành có ý nghĩa chính trị lớn, và việc rời bỏ nó không dễ về mặt tinh thần.",
+      "en": "The capital had great political meaning and leaving it was not easy morally."
+     },
+     "less": {
+      "vi": "Quân Trần đã thua ở Nội Bàng, Khả Ly ở giai đoạn đầu; rút lui giữ được lực lượng để phản công sau đó.",
+      "en": "The Tran lost early at Noi Bang and Kha Ly; withdrawing kept forces for the later counterattack."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Có thể nhà vua và triều đình gặp nguy hiểm trực tiếp trước quân đuổi theo.",
+      "en": "Possibly the king and court would have faced direct danger from pursuing troops."
+     },
+     "more": {
+      "vi": "Quân Nguyên mở các cuộc tấn công đường thủy đẩy quân Việt xuống phía nam trong tháng 4.",
+      "en": "The Yuan launched naval offensives that pushed Vietnamese forces south in April."
+     },
+     "less": {
+      "vi": "Không có tài liệu cho biết điều gì sẽ xảy ra nếu triều đình ở lại.",
+      "en": "No document says what would have happened had the court stayed."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ho_1400",
+   "era": "e3",
+   "label": "true",
+   "years": {
+    "vi": "năm 1400–1407",
+    "en": "1400-1407"
+   },
+   "title": {
+    "vi": "Nếu Hồ Quý Ly không phế nhà Trần năm 1400?",
+    "en": "What if Ho Quy Ly had not replaced the Tran dynasty in 1400?"
+   },
+   "real": {
+    "vi": "Năm 1400 Hồ Quý Ly buộc vua Trần nhường ngôi, lên làm vua và đổi quốc hiệu thành Đại Ngu; năm 1401 ông nhường ngôi cho con là Hồ Hán Thương nhưng vẫn giữ nhiều quyền. Ông ban hành nhiều cải cách, trong đó có phát hành tiền giấy năm 1396 và xây thành Tây Đô năm 1397. Năm 1406 nhà Minh đem quân sang, lấy cớ nhà Trần bị cướp ngôi; năm 1407 cha con họ Hồ bị bắt và nước ta bị đặt dưới ách cai trị của nhà Minh.",
+    "en": "In 1400 Ho Quy Ly forced the Tran emperor to yield the throne, became king and renamed the country Dai Ngu; in 1401 he gave the throne to his son Ho Han Thuong but kept much power. He made many reforms, among them paper money in 1396 and the Tay Do citadel in 1397. In 1406 the Ming sent an army, using the dethroning of the Tran as a pretext; in 1407 father and son were captured and the country came under Ming rule."
+   },
+   "short": {
+    "vi": "Hồ Quý Ly lập nhà Hồ năm 1400; nhà Minh đánh bại nhà Hồ năm 1407.",
+    "en": "Ho Quy Ly founded the Ho dynasty in 1400; the Ming defeated it in 1407."
+   },
+   "wrong": {
+    "vi": "Hồ Quý Ly đánh bại hoàn toàn quân Minh trong cuộc chiến 1406-1407.",
+    "en": "Ho Quy Ly completely defeated the Ming army in the war of 1406-1407."
+   },
+   "historian": {
+    "vi": "Đánh giá về Hồ Quý Ly vẫn còn nhiều ý kiến khác nhau: có người nhấn mạnh các cải cách, có người nhấn mạnh việc cướp ngôi và thiếu sự ủng hộ của dân. Sách giáo khoa thường nêu lý do thất bại là nhà Hồ dựa vào thành lũy và chưa huy động được sức dân. Không ai biết nhà Minh có tìm cớ khác hay không. Các nhánh dưới đây chỉ là suy luận.",
+    "en": "Views of Ho Quy Ly remain divided: some stress his reforms, others the seizure of the throne and weak popular backing. Textbooks usually give the cause of defeat as reliance on citadels without mobilising the population. Nobody knows whether the Ming would have found another pretext. The branches below are only conjecture."
+   },
+   "sources": [
+    "Wikipedia (en): Ho Quy Ly; Ming conquest of Dai Ngu",
+    "Hoatieu.vn: Vi sao nha Ho that bai trong cuoc chien tranh ve quoc cua minh",
+    "VietJack: Nuoc Dai Ngu thoi Ho (1400 - 1407)"
+   ],
+   "episode": "ep17b_nhaho1400",
+   "person": "ho_quy_ly",
+   "branches": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Có thể nhà Minh khó có cớ can thiệp như đã làm.",
+      "en": "Possibly the Ming would have had less pretext to intervene as it did."
+     },
+     "more": {
+      "vi": "Các nguồn ghi nhà Minh lấy việc nhà Trần bị cướp ngôi làm cớ đưa quân sang.",
+      "en": "Sources record the Ming citing the dethroning of the Tran as its pretext."
+     },
+     "less": {
+      "vi": "Mục đích thật của nhà Minh có thể rộng hơn lý do được nêu; chưa có tài liệu chắc chắn.",
+      "en": "The Ming's real aims may have been wider than the stated reason; there is no firm document."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Có thể nhà Trần suy yếu vẫn gặp khủng hoảng chính trị riêng của nó.",
+      "en": "Possibly the weakened Tran would still have faced its own political crisis."
+     },
+     "more": {
+      "vi": "Nhiều sử gia mô tả cuối thời Trần là giai đoạn suy yếu, và các cải cách của Hồ Quý Ly nảy sinh từ bối cảnh đó.",
+      "en": "Many historians describe the late Tran as a weakening period, and Ho Quy Ly's reforms arose from that setting."
+     },
+     "less": {
+      "vi": "Không thể biết một triều Trần tiếp tục sẽ đi theo hướng nào.",
+      "en": "It cannot be known which way a continuing Tran court would have gone."
+     }
+    }
+   ]
+  },
+  {
+   "id": "lam_son",
+   "era": "e3",
+   "label": "true",
+   "years": {
+    "vi": "năm 1418–1428",
+    "en": "1418-1428"
+   },
+   "title": {
+    "vi": "Nếu Lê Lợi không có Nguyễn Trãi?",
+    "en": "What if Le Loi had not had Nguyen Trai?"
+   },
+   "real": {
+    "vi": "Ngày 7/2/1418 Lê Lợi dấy binh ở Lam Sơn. Nguyễn Trãi đến với nghĩa quân từ cuối năm 1420. Ông được giao viết thư gửi các tướng nhà Minh; các thư năm 1426-1427 góp phần thuyết phục một số tướng Minh đầu hàng. Về quân sự, trận Tốt Động – Chúc Động (1426) và Chi Lăng – Xương Giang (1427) là những bước ngoặt. Sau chiến thắng, Bình Ngô đại cáo được công bố (khoảng đầu 1428) và Lê Lợi lập nhà Hậu Lê.",
+    "en": "On 7 February 1418 Le Loi raised the revolt at Lam Son. Nguyen Trai joined the rebels in late 1420. He was given the task of writing letters to Ming commanders; the letters of 1426-1427 helped persuade some Ming commanders to surrender. Militarily the battles of Tot Dong - Chuc Dong (1426) and Chi Lang - Xuong Giang (1427) were turning points. After victory the Binh Ngo dai cao was proclaimed (around early 1428) and Le Loi founded the Later Le dynasty."
+   },
+   "short": {
+    "vi": "Nguyễn Trãi viết thư thuyết hàng tướng Minh và soạn Bình Ngô đại cáo.",
+    "en": "Nguyen Trai wrote letters persuading Ming commanders to surrender and composed the Binh Ngo dai cao."
+   },
+   "wrong": {
+    "vi": "Nguyễn Trãi viết Bình Ngô đại cáo từ trước khi Lê Lợi khởi nghĩa năm 1418.",
+    "en": "Nguyen Trai wrote the Binh Ngo dai cao before Le Loi's revolt of 1418."
+   },
+   "historian": {
+    "vi": "Chiến thắng của Lam Sơn có nhiều người đóng góp (như Lê Lai, Nguyễn Chích với kế hoạch tiến vào Nghệ An năm 1424, và nhiều tướng lĩnh), nên không thể gán kết quả cho riêng một người. Có tranh luận về việc ai soạn Bình Ngô đại cáo; phần lớn sách vẫn ghi là Nguyễn Trãi. Các nhánh dưới đây chỉ là suy luận.",
+    "en": "Many people contributed to the Lam Son victory (such as Le Lai, Nguyen Chich with the 1424 plan to move into Nghe An, and many commanders), so the result cannot be credited to one person. There is a debate over who composed the Binh Ngo dai cao; most books still credit Nguyen Trai. The branches below are only conjecture."
+   },
+   "sources": [
+    "Wikipedia (en): Lam Son uprising; Binh Ngo dai cao",
+    "VnExpress: Ai soan Binh Ngo dai cao (two-sided debate)",
+    "Wikipedia (en): Nguyen Trai"
+   ],
+   "episode": "ep18_lamson1418",
+   "person": "nguyen_trai",
+   "branches": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Có thể nghĩa quân vẫn thắng nhưng chiến tranh kéo dài hơn và nhiều tổn thất hơn.",
+      "en": "Possibly the rebels would still have won but the war would have lasted longer with more losses."
+     },
+     "more": {
+      "vi": "Các thắng lợi lớn ở Tốt Động và Xương Giang là chiến thắng quân sự do tướng lĩnh chỉ huy.",
+      "en": "The big wins at Tot Dong and Xuong Giang were military victories led by commanders."
+     },
+     "less": {
+      "vi": "Các thư thuyết hàng được ghi là đã giúp một số thành bị bao vây đầu hàng, giảm giao tranh.",
+      "en": "The surrender letters are recorded as helping some besieged forces yield, reducing fighting."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Có thể bản tuyên bố sau chiến thắng sẽ được viết khác về lập luận và văn phong.",
+      "en": "Possibly the post-victory proclamation would differ in argument and style."
+     },
+     "more": {
+      "vi": "Bình Ngô đại cáo được xem là tác phẩm gắn với tài văn chương của Nguyễn Trãi.",
+      "en": "The Binh Ngo dai cao is seen as tied to Nguyen Trai's literary skill."
+     },
+     "less": {
+      "vi": "Vẫn có tranh luận về người soạn thảo, và văn bản còn phản ánh ý chí của Lê Lợi.",
+      "en": "The authorship is still debated, and the text also reflected Le Loi's will."
+     }
+    }
+   ]
+  },
+  {
+   "id": "nguyen_hoang_1558",
+   "era": "e3",
+   "label": "disputed",
+   "years": {
+    "vi": "năm 1558",
+    "en": "1558"
+   },
+   "title": {
+    "vi": "Nếu Nguyễn Hoàng không vào Thuận Hóa năm 1558?",
+    "en": "What if Nguyen Hoang had not gone to Thuan Hoa in 1558?"
+   },
+   "real": {
+    "vi": "Năm 1558 Nguyễn Hoàng, con thứ của Nguyễn Kim, xin vào trấn thủ Thuận Hóa và được Trịnh Kiểm chấp thuận (nhiều nguồn ghi ông nhờ chị là vợ Trịnh Kiểm giúp). Ông đóng ở Ái Tử (Quảng Trị), đến năm 1600 chuyển trị sở sang dinh Cát. Ông mất năm 1613, con là Nguyễn Phúc Nguyên kế tục; họ Nguyễn (các chúa Nguyễn) cai quản vùng phía nam trong nhiều thế kỷ sau.",
+    "en": "In 1558 Nguyen Hoang, the second son of Nguyen Kim, asked to govern Thuan Hoa and Trinh Kiem agreed (many sources say he asked through his sister, Trinh Kiem's wife). He based himself at Ai Tu (Quang Tri) and in 1600 moved his seat to Dinh Cat. He died in 1613 and his son Nguyen Phuc Nguyen succeeded him; the Nguyen lords ruled the southern region for centuries afterwards."
+   },
+   "short": {
+    "vi": "Năm 1558 Nguyễn Hoàng vào trấn thủ Thuận Hóa, mở đầu việc họ Nguyễn cai quản phía nam.",
+    "en": "In 1558 Nguyen Hoang went to govern Thuan Hoa, beginning Nguyen family rule in the south."
+   },
+   "wrong": {
+    "vi": "Trịnh Kiểm giam Nguyễn Hoàng ở kinh thành nên ông không bao giờ đến Thuận Hóa.",
+    "en": "Trinh Kiem held Nguyen Hoang at the capital, so he never went to Thuan Hoa."
+   },
+   "historian": {
+    "vi": "Động cơ của Nguyễn Hoàng và Trịnh Kiểm được các sử gia trình bày khác nhau: một số nguồn nói ông lo cho an nguy sau cái chết của anh là Nguyễn Uông (việc Uông bị đầu độc chỉ là lời truyền), một số khác nhấn mạnh Thuận Hóa còn bất ổn và Trịnh Kiểm bận chiến với nhà Mạc. Câu 'Hoành Sơn nhất đái, khả dĩ dung thân' gắn với Nguyễn Bỉnh Khiêm là tương truyền. Các nhánh dưới đây chỉ là suy luận.",
+    "en": "Historians give different motives for Nguyen Hoang and Trinh Kiem: some say he feared for his safety after the death of his brother Nguyen Uong (the poisoning is only a story), others stress that Thuan Hoa was unsettled and Trinh Kiem was busy fighting the Mac. The saying 'Hoanh Son, one strip of land to shelter in', attached to Nguyen Binh Khiem, is tradition. The branches below are only conjecture."
+   },
+   "sources": [
+    "Wikipedia (en): Nguyen Hoang; Nguyen lords",
+    "Bao Phap Luat: Cuoc dao thoat gay dung co nghiep cua Chua Nguyen Hoang",
+    "Dai Viet su ky toan thu (as cited in the above)"
+   ],
+   "episode": "ep19b_trinhnguyen",
+   "person": "nguyen_hoang",
+   "branches": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Có thể Nguyễn Hoàng ở lại triều đình dưới quyền họ Trịnh.",
+      "en": "Possibly Nguyen Hoang would have stayed at court under the Trinh."
+     },
+     "more": {
+      "vi": "Một số nguồn nói ông lo cho an nguy của mình sau cái chết của anh trai.",
+      "en": "Some sources say he worried about his own safety after his brother's death."
+     },
+     "less": {
+      "vi": "Các nguồn ghi ông chủ động xin đi, nên việc ở lại là lựa chọn ông tự bỏ.",
+      "en": "Sources record that he asked to go, so staying would have been a choice he gave up."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Có thể Thuận Hóa do một tướng khác của họ Trịnh cai quản và lịch sử miền Nam đi theo hướng khác.",
+      "en": "Possibly another Trinh officer would have governed Thuan Hoa and the south's history would have differed."
+     },
+     "more": {
+      "vi": "Vùng này lúc đó còn bất ổn vì quân nhà Mạc, nên triều đình cần một người trấn giữ.",
+      "en": "The region was unsettled by the Mac then, so the court needed someone to hold it."
+     },
+     "less": {
+      "vi": "Không có tài liệu nào về một ứng viên khác.",
+      "en": "No document names another candidate."
+     }
+    }
+   ]
+  },
+  {
+   "id": "gia_long_1787",
+   "era": "e3",
+   "label": "true",
+   "years": {
+    "vi": "năm 1787–1802",
+    "en": "1787-1802"
+   },
+   "title": {
+    "vi": "Nếu Nguyễn Ánh không có sự giúp đỡ của người Pháp (từ 1787)?",
+    "en": "What if Nguyen Anh had not had French help (from 1787)?"
+   },
+   "real": {
+    "vi": "Tháng 11/1787 giám mục Bá Đa Lộc (Pigneau de Béhaine), thay mặt Nguyễn Ánh, ký hiệp ước ở Versailles: Pháp hứa tàu và quân, đổi lại đảo Côn Lôn và cửa Hàn (Đà Nẵng). Chính quyền Pháp phần lớn không thực hiện, vì thống đốc Pondichéry được tự do trì hoãn. Bá Đa Lộc tự gây quỹ và tuyển tình nguyện viên, đến Việt Nam năm 1789; một số sĩ quan Pháp giúp xây thành Gia Định và huấn luyện quân. Năm 1802 Nguyễn Ánh thắng nhà Tây Sơn và lập nhà Nguyễn.",
+    "en": "In November 1787 Bishop Pigneau de Behaine, acting for Nguyen Anh, signed a treaty at Versailles: France promised ships and troops in return for Con Dao island and the port of Tourane (Da Nang). The French government largely did not carry it out, as the governor of Pondicherry was free to delay. Pigneau raised funds and volunteers himself and reached Vietnam in 1789; some French officers helped build the Saigon citadel and train troops. In 1802 Nguyen Anh defeated the Tay Son and founded the Nguyen dynasty."
+   },
+   "short": {
+    "vi": "Hiệp ước Versailles 1787 phần lớn không được Pháp thực hiện; Nguyễn Ánh vẫn thắng năm 1802.",
+    "en": "The 1787 Versailles treaty was largely not carried out by France; Nguyen Anh still won in 1802."
+   },
+   "wrong": {
+    "vi": "Pháp gửi hạm đội lớn của chính phủ và thực hiện đầy đủ hiệp ước 1787.",
+    "en": "France sent a large government fleet and fully carried out the 1787 treaty."
+   },
+   "historian": {
+    "vi": "Các nhà sử học không nhất trí về mức độ quan trọng của sự giúp đỡ của người Pháp: viện trợ chính thức hầu như không đến, còn số tình nguyện viên nhỏ nhưng được ghi là có vai trò kỹ thuật. Cách các sử gia đánh giá ảnh hưởng của hiệp ước 1787 đối với quan hệ Việt – Pháp về sau cũng khác nhau; bản nháp này chỉ nêu các sự kiện đã được ghi lại. Các nhánh dưới đây chỉ là suy luận.",
+    "en": "Historians do not agree on how much the French help mattered: official aid barely arrived while the volunteers were few but are recorded in technical roles. Historians also differ on how far the 1787 treaty shaped later Franco-Vietnamese relations; this draft only gives recorded events. The branches below are only conjecture."
+   },
+   "sources": [
+    "Wikipedia (en): Pierre Pigneau de Behaine; Treaty of Versailles (1787)",
+    "Herodote.net: almanach (traite de Versailles 1787)",
+    "Wikipedia (en): French assistance to Nguyen Anh"
+   ],
+   "episode": "ep21b_nhanguyen1802",
+   "person": "gia_long",
+   "branches": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Có thể Nguyễn Ánh vẫn thắng nhưng muộn hơn hoặc theo cách khác.",
+      "en": "Possibly Nguyen Anh would still have won, but later or differently."
+     },
+     "more": {
+      "vi": "Viện trợ chính thức của Pháp hầu như không đến, nên phần lớn lực lượng vẫn là của ông.",
+      "en": "Official French aid barely arrived, so most of his forces were his own."
+     },
+     "less": {
+      "vi": "Các sĩ quan Pháp được ghi là giúp xây thành Gia Định và chỉ huy chiến thuyền (như trận thủy chiến ở cảng Quy Nhơn năm 1792 do Dayot chỉ huy và cuộc vây thành năm 1793).",
+      "en": "French officers are recorded as helping build the Saigon citadel and command ships (such as the 1792 naval action at Qui Nhon harbour under Dayot and the 1793 siege)."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Có thể quan hệ giữa Việt Nam và Pháp thế kỷ XIX bắt đầu theo cách khác.",
+      "en": "Possibly 19th-century relations between Vietnam and France would have begun differently."
+     },
+     "more": {
+      "vi": "Hiệp ước 1787 có điều khoản về Côn Lôn và Đà Nẵng.",
+      "en": "The 1787 treaty had clauses about Con Dao and Da Nang."
+     },
+     "less": {
+      "vi": "Hiệp ước không được thực hiện, và các sử gia khác nhau về mức ảnh hưởng của nó về sau.",
+      "en": "The treaty was not carried out and historians differ on its later influence."
+     }
+    }
+   ]
+  },
+  {
+   "id": "quang_trung_1792",
+   "era": "e3",
+   "label": "true",
+   "years": {
+    "vi": "năm 1792–1802",
+    "en": "1792-1802"
+   },
+   "title": {
+    "vi": "Nếu Quang Trung không mất sớm (1792)?",
+    "en": "What if Quang Trung had not died early (1792)?"
+   },
+   "real": {
+    "vi": "Quang Trung (Nguyễn Huệ) mất ngày 16/9/1792 ở Phú Xuân, thọ khoảng 40 tuổi (các nguồn ghi từ 38 đến 40). Sử sách không ghi rõ nguyên nhân; có giả thuyết là đột quỵ. Con ông là Nguyễn Quang Toản lên ngôi (Cảnh Thịnh) khi còn nhỏ tuổi, triều đình chia rẽ. Năm 1802 Nguyễn Ánh thắng và lập nhà Nguyễn.",
+    "en": "Quang Trung (Nguyen Hue) died on 16 September 1792 at Phu Xuan, aged about 40 (sources say 38 to 40). The records do not state the cause; a stroke has been suggested. His son Nguyen Quang Toan took the throne (Canh Thinh) while very young and the court split. In 1802 Nguyen Anh won and founded the Nguyen dynasty."
+   },
+   "short": {
+    "vi": "Quang Trung mất năm 1792; năm 1802 Nguyễn Ánh thắng và lập nhà Nguyễn.",
+    "en": "Quang Trung died in 1792; in 1802 Nguyen Anh won and founded the Nguyen dynasty."
+   },
+   "wrong": {
+    "vi": "Quang Trung mất ngay sau chiến thắng Đống Đa năm 1789.",
+    "en": "Quang Trung died right after the Dong Da victory of 1789."
+   },
+   "historian": {
+    "vi": "Đây là câu hỏi hay được đặt nhất trong lịch sử Việt Nam nhưng cũng là một trong những câu khó nhất để trả lời: kết quả của một cuộc chiến chưa diễn ra không thể được chứng minh. Điều được ghi lại là ông có kế hoạch đánh vào phía nam, kế hoạch với nhà Thanh (một số sử gia xem là cái cớ) và con kế vị còn nhỏ. Nguyên nhân cái chết có truyền thuyết (không có cơ sở sử liệu) bên cạnh giả thuyết đột quỵ.",
+    "en": "This is one of the most asked questions in Vietnamese history and one of the hardest to answer: the outcome of a war that never happened cannot be proven. What is recorded: he had plans to move south, a plan involving the Qing (which some historians read as a pretext) and a very young successor. The cause of death has a legend (with no documentary base) alongside the stroke theory."
+   },
+   "sources": [
+    "Wikipedia (en): Quang Trung",
+    "EBSCO Research Starters: Nguyen Hue",
+    "Wikipedia (en): Vietnamese Civil War of 1789-1802"
+   ],
+   "episode": "ep21_quangtrung1789",
+   "person": "quang_trung",
+   "branches": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Có thể quân Tây Sơn tiến đánh Nguyễn Ánh ở phía nam như dự định.",
+      "en": "Possibly the Tay Son would have marched south against Nguyen Anh as planned."
+     },
+     "more": {
+      "vi": "Theo các nguồn, ông đã chuẩn bị tấn công căn cứ của Nguyễn Ánh quanh Sài Gòn bằng thủy bộ.",
+      "en": "According to sources he had prepared an assault on Nguyen Anh's base around Saigon by land and sea."
+     },
+     "less": {
+      "vi": "Nguyễn Ánh đã chiếm lại Bình Thuận và Diên Khánh, và kết quả một chiến dịch không thể biết trước.",
+      "en": "Nguyen Anh had retaken Binh Thuan and Dien Khanh, and the outcome of a campaign cannot be known."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Có thể quan hệ với nhà Thanh trở nên căng thẳng.",
+      "en": "Possibly relations with the Qing would have become tense."
+     },
+     "more": {
+      "vi": "Ông đã dự định xin cưới công chúa nhà Thanh và đòi đất Lưỡng Quảng làm của hồi môn, điều nhiều sử gia xem là cái cớ.",
+      "en": "He planned to ask for a Qing princess and demand Liangguang as dowry, which many historians see as a pretext."
+     },
+     "less": {
+      "vi": "Sứ giả chưa lên đường thì ông đã bệnh, và các sử gia khác nhau về việc kế hoạch này nghiêm túc đến đâu.",
+      "en": "The envoy never left before he fell ill, and historians differ on how serious the plan was."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "vi": "Có thể triều đình ít chia rẽ hơn.",
+      "en": "Possibly the court would have been less divided."
+     },
+     "more": {
+      "vi": "Người kế vị còn nhỏ và không tiếp tục các chính sách của cha (theo một nguồn).",
+      "en": "The heir was very young and did not continue his father's policies (according to one source)."
+     },
+     "less": {
+      "vi": "Không ai biết tình hình chính trị sẽ ra sao nếu ông còn sống; có thể căng thẳng ngay trong triều vẫn tồn tại.",
+      "en": "Nobody knows what the politics would have been; tensions inside the court might have remained."
+     }
+    }
+   ]
+  },
+  {
+   "id": "da_nang_1858",
+   "era": "e4",
+   "label": "true",
+   "years": {
+    "vi": "năm 1858–1862",
+    "en": "1858-1862"
+   },
+   "title": {
+    "vi": "Nếu cuộc tấn công Đà Nẵng năm 1858 nhận được sự hưởng ứng như phía Pháp kỳ vọng?",
+    "en": "What if the 1858 attack on Da Nang had received the local support the French expected?"
+   },
+   "real": {
+    "vi": "Tháng 9/1858 liên quân Pháp – Tây Ban Nha do đô đốc Rigault de Genouilly đổ bộ chiếm Đà Nẵng (Tourane). Cộng đồng giáo dân không nổi lên ủng hộ như một giám mục từng dự đoán; bệnh tật làm hao quân và quân triều Nguyễn do Nguyễn Tri Phương chỉ huy chặn họ không tiến vào sâu. Đầu tháng 2/1859 phần lớn lực lượng vào đánh Gia Định (Sài Gòn), chiếm thành khoảng 17/2/1859; tháng 3/1860 Pháp rút khỏi Đà Nẵng. Ngày 5/6/1862 hiệp ước Nhâm Tuất được ký.",
+    "en": "In September 1858 a French-Spanish force under Admiral Rigault de Genouilly landed and took Da Nang (Tourane). The Christian community did not rise in support as a bishop had predicted; disease thinned the troops and a Nguyen army under Nguyen Tri Phuong stopped them from moving inland. In early February 1859 most of the force sailed to attack Gia Dinh (Saigon), taking the citadel around 17 February 1859; in March 1860 the French left Da Nang. The Treaty of Saigon was signed on 5 June 1862."
+   },
+   "short": {
+    "vi": "Sau khi bị chặn ở Đà Nẵng, Pháp chuyển lực lượng vào đánh Gia Định năm 1859.",
+    "en": "Held at Da Nang, the French moved their force south to attack Gia Dinh in 1859."
+   },
+   "wrong": {
+    "vi": "Quân Pháp chiếm kinh thành Huế ngay trong năm 1858.",
+    "en": "French forces took the capital Hue in 1858 itself."
+   },
+   "historian": {
+    "vi": "Các giả định không thể được chứng minh; chỉ có thể nói về điều đã được ghi lại: dự đoán về sự hưởng ứng của giáo dân không thành hiện thực, bệnh tật và sự chặn đánh khiến kế hoạch không tiến triển. Các nguồn khác nhau ở một số chi tiết (ngày chiếm Sài Gòn là 17 hay 18/2/1859; độ dài của cuộc vây Đà Nẵng). Đây là chủ đề nhạy cảm; bản nháp cố giữ giọng trung tính và cần giáo viên kiểm tra.",
+    "en": "Counterfactuals cannot be proven; one can only say what is recorded: the predicted support from the Christian community did not come, and disease and resistance stalled the plan. Sources differ on details (the fall of Saigon on 17 or 18 February 1859; how long Da Nang was besieged). This is a sensitive topic; the draft tries to stay neutral and needs a teacher's check."
+   },
+   "sources": [
+    "Wikipedia (en): Cochinchina campaign; Siege of Tourane",
+    "EBSCO Research Starters: France and Spain invade Vietnam",
+    "Wikipedia (en): Charles Rigault de Genouilly"
+   ],
+   "episode": "ep22_phapxamluoc1858",
+   "person": "nguyen_tri_phuong",
+   "branches": [
+    {
+     "id": "a",
+     "text": {
+      "vi": "Có thể liên quân tiến ra Huế nhanh hơn.",
+      "en": "Possibly the allied force would have advanced on Hue sooner."
+     },
+     "more": {
+      "vi": "Đà Nẵng nằm gần kinh đô Huế, nên một cuộc tiến quân là điều phía Pháp từng cân nhắc.",
+      "en": "Da Nang is near the capital Hue, and an advance was something the French considered."
+     },
+     "less": {
+      "vi": "Các nguồn nêu bệnh tật và sự chặn đánh của quân Nguyễn là những trở ngại thật sự.",
+      "en": "Sources name disease and Nguyen resistance as real obstacles."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "vi": "Có thể việc chuyển hướng vào Gia Định sẽ không cần thiết hoặc đến muộn hơn.",
+      "en": "Possibly the move to Gia Dinh would have been unnecessary or later."
+     },
+     "more": {
+      "vi": "Việc chuyển vào Nam đến từ sự bế tắc ở Đà Nẵng.",
+      "en": "The move south came out of the stalemate at Da Nang."
+     },
+     "less": {
+      "vi": "Các nguồn cho thấy Pháp còn có những mục tiêu khác ở phía nam; chưa thể biết kế hoạch đã thay đổi thế nào.",
+      "en": "Sources show France also had other aims in the south; it is unknown how the plan would have changed."
+     }
+    }
+   ]
+  }
+ ]
+}

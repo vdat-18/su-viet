@@ -1,0 +1,270 @@
+{
+ "vw_title": {
+  "vi": "Việt Nam và thế giới",
+  "en": "Vietnam and the World"
+ },
+ "vw_btn": {
+  "vi": "Việt Nam và thế giới",
+  "en": "Vietnam and the World"
+ },
+ "vw_menu_title": {
+  "vi": "Việt Nam và thế giới",
+  "en": "Vietnam and the World"
+ },
+ "vw_blurb": {
+  "vi": "Dòng thời gian quan hệ đối ngoại 1945–2025, câu đố và thẻ ghi nhớ thuật ngữ.",
+  "en": "A timeline of foreign relations 1945-2025, quizzes and term flashcards."
+ },
+ "vw_intro": {
+  "vi": "Chọn một giai đoạn để xem các sự kiện đối ngoại của Việt Nam: từ Tuyên ngôn độc lập 1945, Hiệp định Genève, Hiệp định Paris, Đổi mới, đến ASEAN, WTO, Hội đồng Bảo an và các hiệp định thương mại. Mỗi thẻ có ghi vì sao sự kiện quan trọng.",
+  "en": "Pick a period to see Vietnam's foreign-relations events: from the 1945 Declaration of Independence, the Geneva and Paris agreements and Doi moi to ASEAN, the WTO, the Security Council and trade agreements. Each card says why the event matters."
+ },
+ "vw_note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Nội dung do AI soạn từ nguồn công khai, chỉ ghi sự kiện, không đánh giá chính trị.",
+  "en": "Draft, needs a teacher's review. Written by AI from public sources; it records events and makes no political judgement."
+ },
+ "vw_progress": {
+  "vi": "Đã đọc %d/%d sự kiện",
+  "en": "Read %d of %d events"
+ },
+ "vw_badge_line": {
+  "vi": "Huy hiệu: %s",
+  "en": "Badge: %s"
+ },
+ "vw_badge_0": {
+  "vi": "chưa có (đọc 6 sự kiện để nhận)",
+  "en": "none yet (read 6 events to earn one)"
+ },
+ "vw_badge_1": {
+  "vi": "Người theo dõi thời sự",
+  "en": "News follower"
+ },
+ "vw_badge_2": {
+  "vi": "Nhà ngoại giao trẻ",
+  "en": "Young diplomat"
+ },
+ "vw_badge_3": {
+  "vi": "Bậc thầy hội nhập",
+  "en": "Integration master"
+ },
+ "vw_btn_quiz_order": {
+  "vi": "Câu đố: Sự kiện nào trước?",
+  "en": "Quiz: Which came first?"
+ },
+ "vw_btn_quiz_org": {
+  "vi": "Câu đố: Tổ chức nào?",
+  "en": "Quiz: Which organisation?"
+ },
+ "vw_btn_cards": {
+  "vi": "Thẻ thuật ngữ",
+  "en": "Term flashcards"
+ },
+ "vw_period_btn": {
+  "vi": "%s  (%s)",
+  "en": "%s  (%s)"
+ },
+ "vw_seen": {
+  "vi": "(đã đọc)",
+  "en": "(read)"
+ },
+ "vw_empty": {
+  "vi": "Chưa có dữ liệu.",
+  "en": "No data yet."
+ },
+ "vw_label_true": {
+  "vi": "Đã kiểm chứng",
+  "en": "Verified"
+ },
+ "vw_label_note": {
+  "vi": "Đã kiểm chứng, có chú thích",
+  "en": "Verified, with a note"
+ },
+ "vw_when": {
+  "vi": "Thời gian: %s",
+  "en": "When: %s"
+ },
+ "vw_period_line": {
+  "vi": "Giai đoạn: %s",
+  "en": "Period: %s"
+ },
+ "vw_what_h": {
+  "vi": "Điều gì đã xảy ra",
+  "en": "What happened"
+ },
+ "vw_why_h": {
+  "vi": "Vì sao quan trọng",
+  "en": "Why it matters"
+ },
+ "vw_note_h": {
+  "vi": "Lưu ý",
+  "en": "Note"
+ },
+ "vw_sources": {
+  "vi": "Nguồn: %s",
+  "en": "Sources: %s"
+ },
+ "vw_see_ep": {
+  "vi": "Xem tập truyện liên quan",
+  "en": "See the related story episode"
+ },
+ "vw_related_person": {
+  "vi": "Nhân vật liên quan: %s",
+  "en": "Related person: %s"
+ },
+ "vw_to_list": {
+  "vi": "Về danh sách",
+  "en": "Back to the list"
+ },
+ "vw_prev": {
+  "vi": "Sự kiện trước",
+  "en": "Previous event"
+ },
+ "vw_next": {
+  "vi": "Sự kiện sau",
+  "en": "Next event"
+ },
+ "vw_o_title": {
+  "vi": "Sự kiện nào trước?",
+  "en": "Which came first?"
+ },
+ "vw_o_intro": {
+  "vi": "Chọn sự kiện xảy ra sớm nhất trong bốn sự kiện.",
+  "en": "Pick the earliest of the four events."
+ },
+ "vw_o_num": {
+  "vi": "Câu %d/%d",
+  "en": "Question %d of %d"
+ },
+ "vw_o_score": {
+  "vi": "Điểm: %d",
+  "en": "Score: %d"
+ },
+ "vw_o_ok": {
+  "vi": "Đúng rồi!",
+  "en": "Correct!"
+ },
+ "vw_o_no": {
+  "vi": "Chưa đúng. Sự kiện sớm nhất là: %s.",
+  "en": "Not quite. The earliest is: %s."
+ },
+ "vw_o_order_h": {
+  "vi": "Theo thứ tự thời gian:",
+  "en": "In time order:"
+ },
+ "vw_o_next": {
+  "vi": "Câu tiếp",
+  "en": "Next question"
+ },
+ "vw_o_finish": {
+  "vi": "Xem kết quả",
+  "en": "See result"
+ },
+ "vw_o_result": {
+  "vi": "Đúng %d/%d câu",
+  "en": "%d of %d correct"
+ },
+ "vw_o_best": {
+  "vi": "Điểm cao nhất: %d",
+  "en": "Best score: %d"
+ },
+ "vw_o_again": {
+  "vi": "Chơi lại",
+  "en": "Play again"
+ },
+ "vw_o_read": {
+  "vi": "Đọc về: %s",
+  "en": "Read about: %s"
+ },
+ "vw_g_title": {
+  "vi": "Tổ chức nào?",
+  "en": "Which organisation?"
+ },
+ "vw_g_intro": {
+  "vi": "Đọc gợi ý và chọn tổ chức hoặc hiệp định đúng.",
+  "en": "Read the clue and pick the right organisation or agreement."
+ },
+ "vw_g_num": {
+  "vi": "Câu %d/%d",
+  "en": "Question %d of %d"
+ },
+ "vw_g_score": {
+  "vi": "Điểm: %d",
+  "en": "Score: %d"
+ },
+ "vw_g_ok": {
+  "vi": "Đúng rồi!",
+  "en": "Correct!"
+ },
+ "vw_g_no": {
+  "vi": "Chưa đúng. Đáp án: %s.",
+  "en": "Not quite. The answer is: %s."
+ },
+ "vw_g_next": {
+  "vi": "Câu tiếp",
+  "en": "Next question"
+ },
+ "vw_g_finish": {
+  "vi": "Xem kết quả",
+  "en": "See result"
+ },
+ "vw_g_result": {
+  "vi": "Đúng %d/%d câu",
+  "en": "%d of %d correct"
+ },
+ "vw_g_best": {
+  "vi": "Điểm cao nhất: %d",
+  "en": "Best score: %d"
+ },
+ "vw_g_again": {
+  "vi": "Chơi lại",
+  "en": "Play again"
+ },
+ "vw_g_clue": {
+  "vi": "Gợi ý: %s",
+  "en": "Clue: %s"
+ },
+ "vw_c_title": {
+  "vi": "Thẻ thuật ngữ",
+  "en": "Term flashcards"
+ },
+ "vw_c_intro": {
+  "vi": "Xem thuật ngữ, thử nhớ nghĩa rồi lật thẻ để kiểm tra.",
+  "en": "Look at the term, try to recall the meaning, then flip the card to check."
+ },
+ "vw_c_num": {
+  "vi": "Thẻ %d/%d",
+  "en": "Card %d of %d"
+ },
+ "vw_c_known": {
+  "vi": "Đã nhớ %d/%d thuật ngữ",
+  "en": "Remembered %d of %d terms"
+ },
+ "vw_c_flip": {
+  "vi": "Lật thẻ",
+  "en": "Flip the card"
+ },
+ "vw_c_got": {
+  "vi": "Đã nhớ",
+  "en": "I remembered"
+ },
+ "vw_c_again": {
+  "vi": "Xem lại sau",
+  "en": "Show me again later"
+ },
+ "vw_c_done": {
+  "vi": "Hết một lượt thẻ.",
+  "en": "You reached the end of the deck."
+ },
+ "vw_c_restart": {
+  "vi": "Học lại từ đầu",
+  "en": "Start over"
+ },
+ "vw_c_reset": {
+  "vi": "Xóa tiến độ thẻ",
+  "en": "Clear card progress"
+ },
+ "vw_c_def_h": {
+  "vi": "Nghĩa",
+  "en": "Meaning"
+ }
+}

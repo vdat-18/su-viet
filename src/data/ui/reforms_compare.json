@@ -1,0 +1,226 @@
+{
+ "rf_title": {
+  "vi": "So sánh ba cuộc cải cách",
+  "en": "Comparing Three Reforms"
+ },
+ "rf_btn": {
+  "vi": "So sánh ba cuộc cải cách",
+  "en": "Comparing Three Reforms"
+ },
+ "rf_menu_title": {
+  "vi": "So sánh ba cuộc cải cách",
+  "en": "Comparing Three Reforms"
+ },
+ "rf_blurb": {
+  "vi": "Hồ Quý Ly, Lê Thánh Tông và Minh Mạng cạnh nhau: bảng so sánh, câu đố Cải cách nào?, trò sắp xếp theo thời gian.",
+  "en": "Ho Quy Ly, Le Thanh Tong and Minh Mang side by side: a comparison table, a Which reform? quiz and a timeline sorting game."
+ },
+ "rf_empty": {
+  "vi": "Không đọc được dữ liệu.",
+  "en": "The data could not be read."
+ },
+ "rf_intro": {
+  "vi": "Ba người cầm quyền, ba cuộc cải cách lớn ở ba thời kỳ khác nhau. Xem từng mặt, so sánh, rồi tự thử sức. Các cải cách này còn được các sử gia đánh giá khác nhau.",
+  "en": "Three rulers, three major reforms in three different periods. Look at each side, compare, then test yourself. Historians still judge these reforms differently."
+ },
+ "rf_note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Nội dung do AI soạn từ nguồn công khai.",
+  "en": "Draft, needs a teacher's review. Written by AI from public sources."
+ },
+ "rf_progress": {
+  "vi": "Đã xem %d/%d mặt so sánh, %d/%d nhận định",
+  "en": "Seen %d of %d comparison pages, %d of %d views"
+ },
+ "rf_badge_line": {
+  "vi": "Huy hiệu: %s",
+  "en": "Badge: %s"
+ },
+ "rf_badge_0": {
+  "vi": "chưa có (xem một mặt so sánh để nhận)",
+  "en": "none yet (open one comparison page)"
+ },
+ "rf_badge_1": {
+  "vi": "Người so sánh",
+  "en": "Comparer"
+ },
+ "rf_badge_2": {
+  "vi": "Đã xem đủ các mặt",
+  "en": "Saw every axis"
+ },
+ "rf_badge_3": {
+  "vi": "Xem đủ mặt và nhận định",
+  "en": "Saw every axis and every view"
+ },
+ "rf_btn_table": {
+  "vi": "Bảng so sánh",
+  "en": "Comparison table"
+ },
+ "rf_btn_quiz": {
+  "vi": "Cải cách nào?",
+  "en": "Which reform?"
+ },
+ "rf_btn_order": {
+  "vi": "Sắp xếp theo dòng thời gian",
+  "en": "Sort on the timeline"
+ },
+ "rf_btn_views": {
+  "vi": "Nhận định của sử gia",
+  "en": "Historians' views"
+ },
+ "rf_best_line": {
+  "vi": "Câu đố tốt nhất: %d. Sắp xếp ít lỗi nhất: %s",
+  "en": "Best quiz: %d. Fewest timeline mistakes: %s"
+ },
+ "rf_none": {
+  "vi": "chưa có",
+  "en": "none yet"
+ },
+ "rf_to_home": {
+  "vi": "Về màn hình đầu",
+  "en": "Back to start"
+ },
+ "rf_label_true": {
+  "vi": "Đã kiểm chứng",
+  "en": "Verified"
+ },
+ "rf_label_disputed": {
+  "vi": "Còn tranh luận",
+  "en": "Debated"
+ },
+ "rf_t_axis": {
+  "vi": "Mặt %d/%d: %s",
+  "en": "Page %d of %d: %s"
+ },
+ "rf_t_prev": {
+  "vi": "< Mặt trước",
+  "en": "< Previous"
+ },
+ "rf_t_next": {
+  "vi": "Mặt sau >",
+  "en": "Next >"
+ },
+ "rf_t_jump": {
+  "vi": "Chuyển nhanh đến mặt số:",
+  "en": "Jump to page:"
+ },
+ "rf_t_when": {
+  "vi": "Thời gian: %s",
+  "en": "When: %s"
+ },
+ "rf_t_sources": {
+  "vi": "Nguồn: %s",
+  "en": "Sources: %s"
+ },
+ "rf_t_note": {
+  "vi": "Ghi chú:",
+  "en": "Note:"
+ },
+ "rf_t_ep": {
+  "vi": "Xem bài học về %s",
+  "en": "See the lesson on %s"
+ },
+ "rf_q_title": {
+  "vi": "Cải cách nào?",
+  "en": "Which reform?"
+ },
+ "rf_q_intro": {
+  "vi": "Câu nói sau thuộc về cuộc cải cách nào?",
+  "en": "Which reform does this statement describe?"
+ },
+ "rf_q_num": {
+  "vi": "Câu %d/%d",
+  "en": "Question %d of %d"
+ },
+ "rf_q_score": {
+  "vi": "Điểm: %d",
+  "en": "Score: %d"
+ },
+ "rf_q_ok": {
+  "vi": "Đúng rồi!",
+  "en": "Correct!"
+ },
+ "rf_q_no": {
+  "vi": "Chưa đúng. Đáp án: %s.",
+  "en": "Not quite. The answer is %s."
+ },
+ "rf_q_axis": {
+  "vi": "Mặt so sánh: %s. Thời gian: %s.",
+  "en": "Axis: %s. When: %s."
+ },
+ "rf_q_next": {
+  "vi": "Câu tiếp theo",
+  "en": "Next question"
+ },
+ "rf_q_finish": {
+  "vi": "Xem kết quả",
+  "en": "See result"
+ },
+ "rf_q_result": {
+  "vi": "Bạn đúng %d/%d câu",
+  "en": "You got %d of %d right"
+ },
+ "rf_q_best": {
+  "vi": "Điểm cao nhất: %d",
+  "en": "Best score: %d"
+ },
+ "rf_q_again": {
+  "vi": "Chơi lại",
+  "en": "Play again"
+ },
+ "rf_o_title": {
+  "vi": "Sắp xếp theo dòng thời gian",
+  "en": "Sort on the timeline"
+ },
+ "rf_o_intro": {
+  "vi": "Chạm vào sự kiện xảy ra sớm nhất trong số còn lại. Năm sẽ hiện ra khi bạn chọn đúng.",
+  "en": "Tap the earliest event among those left. The year appears when you are right."
+ },
+ "rf_o_progress": {
+  "vi": "Đã xếp %d/%d, lỗi: %d",
+  "en": "Placed %d of %d, mistakes: %d"
+ },
+ "rf_o_placed": {
+  "vi": "Đã xếp:",
+  "en": "Placed:"
+ },
+ "rf_o_left": {
+  "vi": "Còn lại:",
+  "en": "Left:"
+ },
+ "rf_o_ok": {
+  "vi": "Đúng, sự kiện này sớm nhất trong số còn lại.",
+  "en": "Right, this is the earliest left."
+ },
+ "rf_o_no": {
+  "vi": "Chưa đúng, còn sự kiện nào sớm hơn.",
+  "en": "Not yet, an earlier event is still waiting."
+ },
+ "rf_o_done": {
+  "vi": "Hoàn thành với %d lỗi.",
+  "en": "Finished with %d mistakes."
+ },
+ "rf_o_best": {
+  "vi": "Ít lỗi nhất: %d",
+  "en": "Fewest mistakes: %d"
+ },
+ "rf_o_again": {
+  "vi": "Chơi vòng mới",
+  "en": "New round"
+ },
+ "rf_v_title": {
+  "vi": "Nhận định của sử gia",
+  "en": "Historians' views"
+ },
+ "rf_v_note": {
+  "vi": "Đây là quan điểm của từng tác giả, không phải kết luận chung. Các ý kiến được dẫn lại qua nguồn thứ cấp; hãy đọc tác phẩm gốc để kiểm tra.",
+  "en": "These are the views of individual authors, not a settled verdict. They are quoted second-hand from secondary sources; read the original works to check."
+ },
+ "rf_v_by": {
+  "vi": "%s, %s",
+  "en": "%s, %s"
+ },
+ "rf_v_src": {
+  "vi": "Nguồn đã đọc: %s",
+  "en": "Read in: %s"
+ }
+}

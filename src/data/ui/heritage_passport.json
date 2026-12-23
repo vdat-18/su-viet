@@ -1,0 +1,190 @@
+{
+ "hp_title": {
+  "vi": "Hộ chiếu di sản",
+  "en": "Heritage Passport"
+ },
+ "hp_btn": {
+  "vi": "Hộ chiếu di sản",
+  "en": "Heritage Passport"
+ },
+ "hp_menu_title": {
+  "vi": "Hộ chiếu di sản",
+  "en": "Heritage Passport"
+ },
+ "hp_blurb": {
+  "vi": "Đi thăm di tích cùng gia đình, trả lời câu hỏi tại chỗ và sưu tầm dấu.",
+  "en": "Visit sites with your family, answer questions on the spot and collect stamps."
+ },
+ "hp_intro": {
+  "vi": "Hộ chiếu dành cho những chuyến đi thật. Khi em đến một di tích, hãy nhấn Em đã đến để nhận dấu, trả lời hai câu hỏi bằng cách nhìn quanh và viết một ghi chú nhỏ.",
+  "en": "A passport for real trips. When you reach a site, tap I was here to earn its stamp, answer two questions by looking around and write a short note."
+ },
+ "hp_privacy": {
+  "vi": "Riêng tư: trò chơi không dùng vị trí, máy ảnh hay mạng. Dấu và ghi chú chỉ lưu trên máy này.",
+  "en": "Privacy: the game uses no location, camera or network. Stamps and notes stay on this device only."
+ },
+ "hp_note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Nội dung do AI soạn từ nguồn công khai.",
+  "en": "Draft, needs a teacher's review. Written by AI from public sources."
+ },
+ "hp_progress": {
+  "vi": "Đã đóng dấu %d/%d địa điểm",
+  "en": "Stamped %d of %d sites"
+ },
+ "hp_badge_line": {
+  "vi": "Huy hiệu: %s",
+  "en": "Badge: %s"
+ },
+ "hp_badge_0": {
+  "vi": "chưa có (đóng 5 dấu để nhận)",
+  "en": "none yet (collect 5 stamps)"
+ },
+ "hp_badge_1": {
+  "vi": "Người đi thăm di tích",
+  "en": "Site visitor"
+ },
+ "hp_badge_2": {
+  "vi": "Người đi nhiều nơi",
+  "en": "Seasoned traveller"
+ },
+ "hp_badge_3": {
+  "vi": "Hộ chiếu đầy đủ",
+  "en": "Full passport"
+ },
+ "hp_filter": {
+  "vi": "Tỉnh, thành: %s (%d)",
+  "en": "Province or city: %s (%d)"
+ },
+ "hp_filter_all": {
+  "vi": "Tất cả",
+  "en": "All"
+ },
+ "hp_filter_hint": {
+  "vi": "Nhấn để đổi tỉnh, thành",
+  "en": "Tap to change province or city"
+ },
+ "hp_stamped": {
+  "vi": "[Đã có dấu]",
+  "en": "[Stamped]"
+ },
+ "hp_unstamped": {
+  "vi": "[Chưa có dấu]",
+  "en": "[Not yet]"
+ },
+ "hp_empty": {
+  "vi": "Không có dữ liệu để hiển thị.",
+  "en": "No data to show."
+ },
+ "hp_no_sites": {
+  "vi": "Không có địa điểm nào trong mục này.",
+  "en": "No sites in this selection."
+ },
+ "hp_where": {
+  "vi": "Ở đâu: %s",
+  "en": "Where: %s"
+ },
+ "hp_provinces": {
+  "vi": "Tỉnh, thành (từ 1/7/2025): %s",
+  "en": "Province or city (from 1 July 2025): %s"
+ },
+ "hp_era": {
+  "vi": "Thời kỳ: %s",
+  "en": "Period: %s"
+ },
+ "hp_what_h": {
+  "vi": "Chuyện gì đã xảy ra",
+  "en": "What happened here"
+ },
+ "hp_know_h": {
+  "vi": "Nên biết trước",
+  "en": "Good to know before you go"
+ },
+ "hp_know_hours": {
+  "vi": "Giờ mở cửa và giá vé hay thay đổi, hãy hỏi tại cổng hoặc nhờ người lớn kiểm tra trước.",
+  "en": "Hours and prices change, so ask at the gate or have an adult check beforehand."
+ },
+ "hp_q_h": {
+  "vi": "Câu hỏi khi đến thăm",
+  "en": "Questions for your visit"
+ },
+ "hp_q_n": {
+  "vi": "Câu hỏi %d",
+  "en": "Question %d"
+ },
+ "hp_a_show": {
+  "vi": "Xem gợi ý đáp án",
+  "en": "Show suggested answer"
+ },
+ "hp_a_hide": {
+  "vi": "Ẩn đáp án",
+  "en": "Hide answer"
+ },
+ "hp_a_label": {
+  "vi": "Gợi ý: %s",
+  "en": "Hint: %s"
+ },
+ "hp_q_tip": {
+  "vi": "Em nghĩ trước, rồi mới xem gợi ý. Có thể bảng chỉ dẫn tại chỗ viết khác một chút.",
+  "en": "Think first, then check. The signs on site may word things a little differently."
+ },
+ "hp_visit_btn": {
+  "vi": "Em đã đến",
+  "en": "I was here"
+ },
+ "hp_unvisit_btn": {
+  "vi": "Bỏ dấu (chưa đến)",
+  "en": "Remove stamp (not yet)"
+ },
+ "hp_status_yes": {
+  "vi": "Em đã nhận dấu của nơi này.",
+  "en": "You have earned the stamp for this place."
+ },
+ "hp_status_no": {
+  "vi": "Chưa có dấu. Chỉ nhấn khi em thực sự đã đến.",
+  "en": "No stamp yet. Tap only when you have really been there."
+ },
+ "hp_stamp_word": {
+  "vi": "ĐÃ ĐẾN",
+  "en": "VISITED"
+ },
+ "hp_note_h": {
+  "vi": "Ghi chú của em",
+  "en": "Your note"
+ },
+ "hp_note_ph": {
+  "vi": "Em thấy gì, nhớ gì nhất?",
+  "en": "What did you see, what do you remember most?"
+ },
+ "hp_note_save": {
+  "vi": "Lưu ghi chú",
+  "en": "Save note"
+ },
+ "hp_note_saved": {
+  "vi": "Đã lưu trên máy này.",
+  "en": "Saved on this device."
+ },
+ "hp_note_limit": {
+  "vi": "Tối đa %d ký tự",
+  "en": "Up to %d characters"
+ },
+ "hp_map_btn": {
+  "vi": "Xem trên bản đồ di tích",
+  "en": "See on the heritage map"
+ },
+ "hp_sources": {
+  "vi": "Nguồn: %s",
+  "en": "Sources: %s"
+ },
+ "hp_prev": {
+  "vi": "< Trước",
+  "en": "< Previous"
+ },
+ "hp_next": {
+  "vi": "Sau >",
+  "en": "Next >"
+ },
+ "hp_to_list": {
+  "vi": "Về hộ chiếu",
+  "en": "Back to passport"
+ }
+}

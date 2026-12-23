@@ -1,0 +1,186 @@
+{
+ "wi_title": {
+  "vi": "Nếu như... (các bước ngoặt)",
+  "en": "What if... (turning points)"
+ },
+ "wi_btn": {
+  "vi": "Nếu như...",
+  "en": "What if..."
+ },
+ "wi_menu_title": {
+  "vi": "Nếu như...",
+  "en": "What if..."
+ },
+ "wi_blurb": {
+  "vi": "Các bước ngoặt lịch sử: điều đã thật sự xảy ra, vài giả định có nhãn và lời lưu ý của sử gia.",
+  "en": "Historical turning points: what really happened, a few labelled what-ifs and a historian's note."
+ },
+ "wi_empty": {
+  "vi": "Chưa có dữ liệu.",
+  "en": "No data yet."
+ },
+ "wi_intro": {
+  "vi": "Chọn một bước ngoặt. Trước hết bạn đọc điều đã THẬT sự xảy ra, rồi xem vài giả định (chỉ là suy đoán, không phải sự thật) cùng lý do làm chúng dễ hoặc khó xảy ra.",
+  "en": "Pick a turning point. First read what REALLY happened, then look at a few what-ifs (only guesses, not facts) with the reasons that make them more or less likely."
+ },
+ "wi_progress": {
+  "vi": "Đã đọc %d / %d bước ngoặt",
+  "en": "Read %d of %d turning points"
+ },
+ "wi_ok_line": {
+  "vi": "Trả lời đúng câu đố: %d / %d",
+  "en": "Quiz answered right: %d of %d"
+ },
+ "wi_badge_line": {
+  "vi": "Huy hiệu: %s",
+  "en": "Badge: %s"
+ },
+ "wi_badge_0": {
+  "vi": "chưa có",
+  "en": "none yet"
+ },
+ "wi_badge_1": {
+  "vi": "Người tò mò",
+  "en": "Curious reader"
+ },
+ "wi_badge_2": {
+  "vi": "Người phân tích",
+  "en": "Analyst"
+ },
+ "wi_badge_3": {
+  "vi": "Nhà sử học nhí",
+  "en": "Young historian"
+ },
+ "wi_btn_quiz": {
+  "vi": "Câu đố: Điều gì đã THẬT sự xảy ra?",
+  "en": "Quiz: What REALLY happened?"
+ },
+ "wi_btn_quiz_one": {
+  "vi": "Câu đố về bước ngoặt này",
+  "en": "Quiz on this turning point"
+ },
+ "wi_seen": {
+  "vi": "(đã đọc)",
+  "en": "(read)"
+ },
+ "wi_note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Nội dung do AI soạn từ nguồn công khai; các giả định chỉ là suy luận.",
+  "en": "Draft, needs a teacher's review. Content written by AI from public sources; the what-ifs are only conjecture."
+ },
+ "wi_when": {
+  "vi": "Thời gian: %s",
+  "en": "When: %s"
+ },
+ "wi_real_h": {
+  "vi": "Điều đã THẬT sự xảy ra",
+  "en": "What REALLY happened"
+ },
+ "wi_branches_h": {
+  "vi": "Các giả định (không phải sự thật)",
+  "en": "What-ifs (not facts)"
+ },
+ "wi_branches_hint": {
+  "vi": "Chạm vào một giả định để xem lý do.",
+  "en": "Tap a what-if to see the reasoning."
+ },
+ "wi_hyp_tag": {
+  "vi": "Giả định:",
+  "en": "What-if:"
+ },
+ "wi_more_h": {
+  "vi": "Điều làm giả định này dễ xảy ra hơn",
+  "en": "What would make this more likely"
+ },
+ "wi_less_h": {
+  "vi": "Điều làm giả định này khó xảy ra hơn",
+  "en": "What would make this less likely"
+ },
+ "wi_not_fact": {
+  "vi": "Đây là suy đoán. Không ai có thể chứng minh nó.",
+  "en": "This is a guess. Nobody can prove it."
+ },
+ "wi_hist_h": {
+  "vi": "Sử gia lưu ý",
+  "en": "Historian's note"
+ },
+ "wi_sources": {
+  "vi": "Nguồn: %s",
+  "en": "Sources: %s"
+ },
+ "wi_see_ep": {
+  "vi": "Xem tập truyện liên quan",
+  "en": "See the related episode"
+ },
+ "wi_prev": {
+  "vi": "Trước",
+  "en": "Previous"
+ },
+ "wi_next": {
+  "vi": "Tiếp",
+  "en": "Next"
+ },
+ "wi_to_list": {
+  "vi": "Về danh sách",
+  "en": "Back to the list"
+ },
+ "wi_label_true": {
+  "vi": "Sự kiện đã kiểm chứng",
+  "en": "Verified event"
+ },
+ "wi_label_disputed": {
+  "vi": "Sự kiện có chi tiết còn tranh luận",
+  "en": "Event with debated details"
+ },
+ "wi_label_tradition": {
+  "vi": "Truyền thống địa phương",
+  "en": "Local tradition"
+ },
+ "wi_label_legend": {
+  "vi": "Truyền thuyết",
+  "en": "Legend"
+ },
+ "wi_q_title": {
+  "vi": "Điều gì đã THẬT sự xảy ra?",
+  "en": "What REALLY happened?"
+ },
+ "wi_q_num": {
+  "vi": "Câu %d / %d",
+  "en": "Question %d of %d"
+ },
+ "wi_q_about": {
+  "vi": "Bước ngoặt: %s. %s",
+  "en": "Turning point: %s. %s"
+ },
+ "wi_q_ok": {
+  "vi": "Đúng rồi!",
+  "en": "Correct!"
+ },
+ "wi_q_no": {
+  "vi": "Chưa đúng. Hãy đọc điều đã thật sự xảy ra bên dưới.",
+  "en": "Not quite. Read what really happened below."
+ },
+ "wi_q_read": {
+  "vi": "Đọc lại bước ngoặt này",
+  "en": "Read this turning point again"
+ },
+ "wi_q_next": {
+  "vi": "Câu tiếp",
+  "en": "Next question"
+ },
+ "wi_q_finish": {
+  "vi": "Xem kết quả",
+  "en": "See the result"
+ },
+ "wi_q_result": {
+  "vi": "Bạn đúng %d / %d câu",
+  "en": "You got %d of %d right"
+ },
+ "wi_q_best": {
+  "vi": "Kỷ lục: %d",
+  "en": "Best: %d"
+ },
+ "wi_q_again": {
+  "vi": "Chơi lại",
+  "en": "Play again"
+ }
+}
