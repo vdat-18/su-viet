@@ -1,0 +1,254 @@
+{
+ "itd__title": {
+  "vi": "In tranh Đông Hồ",
+  "en": "Dong Ho Printing"
+ },
+ "itd__btn": {
+  "vi": "In tranh Đông Hồ",
+  "en": "Dong Ho Printing"
+ },
+ "itd__menu_title": {
+  "vi": "In tranh Đông Hồ",
+  "en": "Dong Ho Printing"
+ },
+ "itd__blurb": {
+  "vi": "In tranh khắc gỗ từng lớp: ván nét đen trước, rồi các ván màu.",
+  "en": "Print woodblock pictures layer by layer: the black outline block first, then the colour blocks."
+ },
+ "itd__empty": {
+  "vi": "Chưa có mẫu tranh.",
+  "en": "No designs yet."
+ },
+ "itd__draft": {
+  "vi": "Bản nháp do AI soạn, cần giáo viên hoặc nghệ nhân kiểm tra.",
+  "en": "AI draft, needs a teacher's or craftsperson's review."
+ },
+ "itd__intro": {
+  "vi": "Mỗi bức tranh gồm nhiều ván. Với mỗi ván: chọn ván, quét mực đều, rồi ép ván xuống đúng chỗ khi khung căn chỉnh đung đưa qua vạch.",
+  "en": "Each picture uses several blocks. For each block: pick it, wipe the ink evenly, then press it down when the swinging guide passes the marks."
+ },
+ "itd__origin_conf": {
+  "vi": "độ chắc chắn vừa",
+  "en": "medium confidence"
+ },
+ "itd__materials": {
+  "vi": "Tranh được in từ các ván gỗ khắc, trên giấy, bằng màu làm thủ công. Danh sách chất liệu chi tiết chưa được kiểm chứng bằng hai nguồn nên game không nêu.",
+  "en": "Prints are made from carved wooden blocks on paper with hand-made colours. A detailed materials list is not shown because it has not been checked in two sources."
+ },
+ "itd__original": {
+  "vi": "Các mẫu trong game là hình vẽ gốc, lấy cảm hứng từ thể loại tranh, không sao chép tác phẩm có thật.",
+  "en": "The designs in the game are original silhouettes inspired by the genre, not copies of real prints."
+ },
+ "itd__order_note": {
+  "vi": "Quy tắc của game (không phải sử liệu): in ván nét đen trước, rồi các màu nhạt trước màu đậm (vàng, xanh lá, đỏ, xanh lam). Thứ tự thật của nghề chưa được nguồn nào xác nhận và có thể khác.",
+  "en": "Game rule (not a historical claim): the black outline block first, then lighter colours before darker (yellow, green, red, blue). The craft's real order is not confirmed by any source found and may differ."
+ },
+ "itd__rank_line": {
+  "vi": "Bậc thợ in: %s (%d/%d sao)",
+  "en": "Printer rank: %s (%d/%d stars)"
+ },
+ "itd__rank_0": {
+  "vi": "Học việc",
+  "en": "Apprentice"
+ },
+ "itd__rank_1": {
+  "vi": "Thợ phụ",
+  "en": "Assistant printer"
+ },
+ "itd__rank_2": {
+  "vi": "Thợ in",
+  "en": "Printer"
+ },
+ "itd__rank_3": {
+  "vi": "Thợ cả",
+  "en": "Master printer"
+ },
+ "itd__designs": {
+  "vi": "Phiên in",
+  "en": "Print commissions"
+ },
+ "itd__today_tag": {
+  "vi": "[Phiên in hôm nay]",
+  "en": "[Today's commission]"
+ },
+ "itd__card_btn": {
+  "vi": "Thẻ văn hóa",
+  "en": "Culture card"
+ },
+ "itd__card_locked": {
+  "vi": "Thẻ văn hóa (in đạt 1 sao để mở)",
+  "en": "Culture card (earn 1 star to unlock)"
+ },
+ "itd__gallery_btn": {
+  "vi": "Phòng tranh của em (%d)",
+  "en": "My gallery (%d)"
+ },
+ "itd__gallery_title": {
+  "vi": "Phòng tranh",
+  "en": "Gallery"
+ },
+ "itd__gallery_empty": {
+  "vi": "Chưa có bản in nào.",
+  "en": "No prints yet."
+ },
+ "itd__slow_on": {
+  "vi": "Khung đung đưa chậm: BẬT",
+  "en": "Slow swing: ON"
+ },
+ "itd__slow_off": {
+  "vi": "Khung đung đưa chậm: TẮT",
+  "en": "Slow swing: OFF"
+ },
+ "itd__slow_note": {
+  "vi": "Chế độ chậm giúp em có thêm thời gian bấm.",
+  "en": "Slow mode gives you more time to press."
+ },
+ "itd__back": {
+  "vi": "Quay lại",
+  "en": "Back"
+ },
+ "itd__home": {
+  "vi": "Về trang chính",
+  "en": "Home"
+ },
+ "itd__lab_true": {
+  "vi": "Có tư liệu",
+  "en": "Documented"
+ },
+ "itd__lab_tradition": {
+  "vi": "Truyền thuyết, truyền miệng (chưa rõ mốc chính xác)",
+  "en": "Tradition (no exact dates)"
+ },
+ "itd__lab_disputed": {
+  "vi": "Còn tranh luận",
+  "en": "Disputed"
+ },
+ "itd__conf_high": {
+  "vi": "độ chắc chắn cao",
+  "en": "high confidence"
+ },
+ "itd__conf_medium": {
+  "vi": "độ chắc chắn vừa",
+  "en": "medium confidence"
+ },
+ "itd__conf_low": {
+  "vi": "độ chắc chắn thấp, cần kiểm tra thêm",
+  "en": "low confidence, needs a second source"
+ },
+ "itd__disputed_note": {
+  "vi": "Đây là một cách đọc, không phải kết luận chắc chắn.",
+  "en": "This is one reading, not a settled conclusion."
+ },
+ "itd__src_head": {
+  "vi": "Nguồn đã tra",
+  "en": "Sources consulted"
+ },
+ "itd__src_note": {
+  "vi": "Các nguồn là hướng tra cứu, chưa đối chiếu hai nguồn cho từng ý; giáo viên hoặc nghệ nhân cần kiểm tra.",
+  "en": "The sources are search leads; each point still needs a second source and a teacher's or craftsperson's check."
+ },
+ "itd__step": {
+  "vi": "Ván %d / %d",
+  "en": "Block %d of %d"
+ },
+ "itd__pick_head": {
+  "vi": "Chọn ván cần in. Mỗi ván có hoa văn gạch khác nhau.",
+  "en": "Pick the block to print. Each block has its own hatch pattern."
+ },
+ "itd__wrong_key": {
+  "vi": "Chưa tới lượt (theo quy tắc của game): in ván nét đen trước.",
+  "en": "Not yet (game rule): print the black outline block first."
+ },
+ "itd__wrong_colour": {
+  "vi": "Chưa tới lượt (theo quy tắc của game): màu nhạt trước màu đậm: vàng, xanh lá, đỏ, xanh lam.",
+  "en": "Not yet (game rule): lighter colours before darker: yellow, green, red, blue."
+ },
+ "itd__h_solid": {
+  "vi": "đặc",
+  "en": "solid"
+ },
+ "itd__h_dots": {
+  "vi": "chấm",
+  "en": "dots"
+ },
+ "itd__h_horiz": {
+  "vi": "gạch ngang",
+  "en": "horizontal lines"
+ },
+ "itd__h_diag": {
+  "vi": "gạch chéo",
+  "en": "diagonal lines"
+ },
+ "itd__h_cross": {
+  "vi": "gạch ô vuông",
+  "en": "cross-hatch"
+ },
+ "itd__ink_head": {
+  "vi": "Quét mực lên %s",
+  "en": "Ink the %s"
+ },
+ "itd__ink_help": {
+  "vi": "Kéo chuột hoặc ngón tay qua ván để quét mực khắp mặt. Bàn phím: bấm Tab vào tranh rồi dùng phím mũi tên. Quét lại nhiều lần một chỗ sẽ làm mực không đều.",
+  "en": "Drag over the block to ink all of it. Keyboard: Tab to the picture, then use the arrow keys. Going over the same spot again makes the ink uneven."
+ },
+ "itd__ink_cover": {
+  "vi": "Mực phủ %d%%, quét lặp %d%%",
+  "en": "Ink covers %d%%, repeat passes %d%%"
+ },
+ "itd__ink_done": {
+  "vi": "Xong, đi ép ván",
+  "en": "Done, go to press"
+ },
+ "itd__ink_clear": {
+  "vi": "Xóa mực, quét lại",
+  "en": "Clear the ink and start again"
+ },
+ "itd__swing_head": {
+  "vi": "Ép %s xuống",
+  "en": "Press the %s"
+ },
+ "itd__swing_help": {
+  "vi": "Khung đung đưa. Bấm khi ván trùng khít: ván nét đen thì trùng với bốn dấu góc và vạch đen ở giữa; ván màu thì trùng với nét đã in (vạch vàng chạy theo khung). Lệch thì màu bị xô lệch. Có thể chạm vào tranh hoặc nhấn Enter/Space.",
+  "en": "The block swings. Press when it lines up: the black block with the four corner marks and the black centre line; a colour block with the printed outline (the yellow line moves with the block). A miss shifts the colour. You can tap the picture or press Enter/Space."
+ },
+ "itd__press": {
+  "vi": "ÉP!",
+  "en": "PRESS!"
+ },
+ "itd__last": {
+  "vi": "%s: mực %d%%, khớp %d%%",
+  "en": "%s: ink %d%%, registration %d%%"
+ },
+ "itd__result": {
+  "vi": "Kết quả %s  %d%%",
+  "en": "Result %s  %d%%"
+ },
+ "itd__card_new": {
+  "vi": "Đã mở thẻ văn hóa mới!",
+  "en": "New culture card unlocked!"
+ },
+ "itd__saved": {
+  "vi": "Bản in đã lưu vào phòng tranh.",
+  "en": "The print was saved to the gallery."
+ },
+ "itd__export": {
+  "vi": "Lưu hoặc chia sẻ ảnh",
+  "en": "Save or share the picture"
+ },
+ "itd__exported": {
+  "vi": "Đã lưu ảnh: %s",
+  "en": "Picture saved: %s"
+ },
+ "itd__export_fail": {
+  "vi": "Không lưu được ảnh.",
+  "en": "Could not save the picture."
+ },
+ "itd__again": {
+  "vi": "In lại",
+  "en": "Print again"
+ },
+ "itd__ink_more": {
+  "vi": "Chưa đủ mực: quét ít nhất %d%% mặt ván (đang %d%%) rồi mới đi ép được.",
+  "en": "Not enough ink: wipe at least %d%% of the block (now %d%%) before pressing."
+ }
+}

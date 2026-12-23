@@ -1,0 +1,314 @@
+{
+ "srt__title": {
+  "vi": "Phòng tư liệu",
+  "en": "Source Lab"
+ },
+ "srt__btn": {
+  "vi": "Phòng tư liệu",
+  "en": "Source Lab"
+ },
+ "srt__menu_title": {
+  "vi": "Phòng tư liệu",
+  "en": "Source Lab"
+ },
+ "srt__blurb": {
+  "vi": "Phân loại nguồn sử liệu: hiện vật, chữ viết, truyện miệng, hình ảnh. Hỏi ai làm ra, khi nào, chứng minh được gì.",
+  "en": "Sort sources into objects, writing, spoken tales and pictures. Ask who made them, when, and what they can prove."
+ },
+ "srt__intro": {
+  "vi": "Mỗi thẻ là một nguồn sử liệu. Em xếp thẻ vào đúng loại, trả lời 3 câu hỏi về vài thẻ, rồi xếp 3 nguồn cùng nói về một sự kiện theo thứ tự gần thời điểm xảy ra nhất. Không có giới hạn thời gian.",
+  "en": "Each card is a source. Sort cards into the right kind, answer 3 questions on a few cards, then put 3 sources about one event in order, closest in time first. No time limit."
+ },
+ "srt__rules": {
+  "vi": "Điểm: 1 điểm cho mỗi thẻ xếp đúng loại, tối đa 3 điểm cho mỗi thẻ được kiểm tra, 3 điểm cho bậc thang nguồn. Sao tính theo phần trăm.",
+  "en": "Points: 1 per card in the right bin, up to 3 per checked card, 3 for the ladder. Stars come from the percentage."
+ },
+ "srt__note": {
+  "vi": "Bản nháp do AI soạn, cần giáo viên kiểm tra. Nội dung lấy từ các bài two_views, letters, excavation, proverb_hist. Nhãn tin cậy hiện trên mỗi thẻ. Chủ đề Tìm hiểu lịch sử, Thông tư 32/2018/TT-BGDĐT.",
+  "en": "AI draft, needs a teacher's review. Content is reused from the two_views, letters, excavation and proverb_hist screens. Every card shows a confidence label. Strand Tim hieu lich su, Circular 32/2018/TT-BGDDT."
+ },
+ "srt__players_1": {
+  "vi": "Chơi một mình",
+  "en": "Play alone"
+ },
+ "srt__players_2": {
+  "vi": "Hai người luân phiên (hot-seat)",
+  "en": "Two players taking turns (hot-seat)"
+ },
+ "srt__start": {
+  "vi": "Bắt đầu",
+  "en": "Start"
+ },
+ "srt__bin_artefact": {
+  "vi": "Hiện vật",
+  "en": "Objects (artefacts)"
+ },
+ "srt__bin_written": {
+  "vi": "Chữ viết",
+  "en": "Writing"
+ },
+ "srt__bin_oral": {
+  "vi": "Truyện miệng",
+  "en": "Spoken tales"
+ },
+ "srt__bin_pictorial": {
+  "vi": "Hình ảnh / lược đồ",
+  "en": "Pictures / maps"
+ },
+ "srt__bind_artefact": {
+  "vi": "vật thật còn lại từ xưa, đào lên từ đất",
+  "en": "real things left from long ago, dug from the ground"
+ },
+ "srt__bind_written": {
+  "vi": "sách, thư, văn bản",
+  "en": "books, letters, documents"
+ },
+ "srt__bind_oral": {
+  "vi": "lời kể, bài ngâm truyền miệng",
+  "en": "stories and poems passed on by voice"
+ },
+ "srt__bind_pictorial": {
+  "vi": "tranh, ảnh, lược đồ",
+  "en": "pictures, photos, maps"
+ },
+ "srt__sort_h": {
+  "vi": "Bước 1: Xếp vào đúng loại",
+  "en": "Step 1: Sort into the right kind"
+ },
+ "srt__sort_hint": {
+  "vi": "Chạm vào một thẻ rồi chạm vào một ô loại, hoặc kéo thẻ thả vào ô.",
+  "en": "Tap a card, then tap a bin, or drag the card into a bin."
+ },
+ "srt__sort_left": {
+  "vi": "Còn %d thẻ",
+  "en": "%d cards left"
+ },
+ "srt__turn": {
+  "vi": "Lượt của người chơi %d",
+  "en": "Player %d, your turn"
+ },
+ "srt__pick_first": {
+  "vi": "Chọn một thẻ trước, rồi chạm vào ô loại.",
+  "en": "Pick a card first, then tap a bin."
+ },
+ "srt__placed_ok": {
+  "vi": "Đúng. Thẻ này thuộc loại: %s.",
+  "en": "Correct. This card belongs in: %s."
+ },
+ "srt__placed_no": {
+  "vi": "Chưa đúng. Thẻ này thuộc loại: %s.",
+  "en": "Not quite. This card belongs in: %s."
+ },
+ "srt__next": {
+  "vi": "Tiếp tục",
+  "en": "Continue"
+ },
+ "srt__to_check": {
+  "vi": "Sang bước 2",
+  "en": "On to step 2"
+ },
+ "srt__lbl_true": {
+  "vi": "Nhãn: có căn cứ (true)",
+  "en": "Label: documented (true)"
+ },
+ "srt__lbl_disputed": {
+  "vi": "Nhãn: truyền thuyết hoặc còn tranh luận (legend-disputed)",
+  "en": "Label: legend or still debated (legend-disputed)"
+ },
+ "srt__lbl_fiction": {
+  "vi": "Nhãn: hư cấu (fiction), do trò chơi bịa ra",
+  "en": "Label: invented (fiction), made up by the game"
+ },
+ "srt__modern": {
+  "vi": "Tái dựng hiện đại, không phải bằng chứng cùng thời.",
+  "en": "Modern reconstruction, not evidence from the time."
+ },
+ "srt__maker": {
+  "vi": "Người làm: %s",
+  "en": "Made by: %s"
+ },
+ "srt__made": {
+  "vi": "Làm ra: %s",
+  "en": "Made: %s"
+ },
+ "srt__about": {
+  "vi": "Nói về: %s",
+  "en": "About: %s"
+ },
+ "srt__gap_n": {
+  "vi": "Làm ra sau sự kiện khoảng %d năm. Đây là bản kể muộn hơn, không phải nguồn gốc.",
+  "en": "Made about %d years after the event. A later account, not a primary source."
+ },
+ "srt__gap_close": {
+  "vi": "Làm ra trong vòng 100 năm sau sự kiện, gần thời điểm xảy ra.",
+  "en": "Made within 100 years of the event, close in time."
+ },
+ "srt__gap_none": {
+  "vi": "Không có một sự kiện có năm hoặc không có ngày rõ để so.",
+  "en": "No single dated event, or no clear date, to compare."
+ },
+ "srt__because": {
+  "vi": "Vì sao: %s",
+  "en": "Why: %s"
+ },
+ "srt__chk_h": {
+  "vi": "Bước 2: Kiểm tra từng nguồn",
+  "en": "Step 2: Check each source"
+ },
+ "srt__chk_card": {
+  "vi": "Nguồn %d trên %d",
+  "en": "Source %d of %d"
+ },
+ "srt__chk_q": {
+  "vi": "Câu %d trên 3",
+  "en": "Question %d of 3"
+ },
+ "srt__q_when": {
+  "vi": "So với sự kiện nguồn này kể về, nó được làm ra khi nào?",
+  "en": "Compared with the event it tells about, when was this source made?"
+ },
+ "srt__q_prove": {
+  "vi": "Câu nào nguồn này CÓ THỂ làm bằng chứng?",
+  "en": "Which statement CAN this source support?"
+ },
+ "srt__q_cannot": {
+  "vi": "Câu nào đi QUÁ những gì nguồn này chứng minh được?",
+  "en": "Which statement goes BEYOND what this source can prove?"
+ },
+ "srt__gk_close": {
+  "vi": "Trong vòng 100 năm sau sự kiện",
+  "en": "Within 100 years after the event"
+ },
+ "srt__gk_later": {
+  "vi": "Từ 101 đến 1.000 năm sau sự kiện",
+  "en": "101 to 1,000 years after the event"
+ },
+ "srt__gk_much_later": {
+  "vi": "Hơn 1.000 năm sau sự kiện",
+  "en": "More than 1,000 years after the event"
+ },
+ "srt__gk_undated": {
+  "vi": "Không có sự kiện có năm, hoặc không rõ ngày làm",
+  "en": "No dated event, or no clear date made"
+ },
+ "srt__q_ok": {
+  "vi": "Đúng.",
+  "en": "Correct."
+ },
+ "srt__q_no": {
+  "vi": "Chưa đúng. Đáp án: %s",
+  "en": "Not quite. The answer: %s"
+ },
+ "srt__chk_score": {
+  "vi": "Thẻ này được %d trên 3 điểm.",
+  "en": "This card scored %d of 3."
+ },
+ "srt__to_ladder": {
+  "vi": "Sang bước 3",
+  "en": "On to step 3"
+ },
+ "srt__lad_h": {
+  "vi": "Bước 3: Bậc thang nguồn",
+  "en": "Step 3: The source ladder"
+ },
+ "srt__lad_ask": {
+  "vi": "Xếp 3 nguồn cùng nói về một sự kiện: nguồn làm ra gần thời điểm xảy ra nhất ở trên cùng.",
+  "en": "Put 3 sources about one event in order: the one made closest in time to the event goes on top."
+ },
+ "srt__lad_event": {
+  "vi": "Sự kiện: %s",
+  "en": "Event: %s"
+ },
+ "srt__lad_up": {
+  "vi": "Lên",
+  "en": "Up"
+ },
+ "srt__lad_down": {
+  "vi": "Xuống",
+  "en": "Down"
+ },
+ "srt__lad_check": {
+  "vi": "Kiểm tra thứ tự",
+  "en": "Check the order"
+ },
+ "srt__lad_ok": {
+  "vi": "Đúng thứ tự. Em được %d trên 3 điểm.",
+  "en": "Right order. You scored %d of 3 points."
+ },
+ "srt__lad_no": {
+  "vi": "Chưa đúng hết. Em được %d trên 3 điểm. Thứ tự đúng ở dưới.",
+  "en": "Not all right. You scored %d of 3 points. The right order is below."
+ },
+ "srt__lad_row": {
+  "vi": "%d. %s (%s)",
+  "en": "%d. %s (%s)"
+ },
+ "srt__lad_lesson": {
+  "vi": "Gần thời điểm xảy ra thường có cơ sở hơn, nhưng chưa chắc đúng hơn: mỗi nguồn vẫn có người viết và mục đích riêng. Cần đối chiếu nhiều nguồn.",
+  "en": "Closer in time usually has a better base, but it is not automatically right: every source still has an author and a purpose. Compare several sources."
+ },
+ "srt__lad_shared": {
+  "vi": "Bậc thang làm chung, điểm tính cho cả hai người.",
+  "en": "The ladder is done together; its points count for both players."
+ },
+ "srt__res_h": {
+  "vi": "Kết quả",
+  "en": "Result"
+ },
+ "srt__res_points": {
+  "vi": "%d trên %d điểm",
+  "en": "%d of %d points"
+ },
+ "srt__res_stars": {
+  "vi": "Sao: %d trên 3",
+  "en": "Stars: %d of 3"
+ },
+ "srt__res_player": {
+  "vi": "Người chơi %d: %d điểm (xếp loại và kiểm tra)",
+  "en": "Player %d: %d points (sorting and checks)"
+ },
+ "srt__res_ladder": {
+  "vi": "Bậc thang: %d điểm",
+  "en": "Ladder: %d points"
+ },
+ "srt__res_best": {
+  "vi": "Số sao cao nhất của em: %d",
+  "en": "Your best stars: %d"
+ },
+ "srt__again": {
+  "vi": "Chơi lại",
+  "en": "Play again"
+ },
+ "srt__to_menu": {
+  "vi": "Về màn hình đầu",
+  "en": "Back to start"
+ },
+ "srt__empty": {
+  "vi": "Chưa có dữ liệu để chơi.",
+  "en": "No data to play yet."
+ },
+ "srt__lbl_recon": {
+  "vi": "Nhãn: tái dựng hiện đại (reconstruction), làm từ các nguồn khác",
+  "en": "Label: modern reconstruction, made from other sources"
+ },
+ "srt__gap_modern": {
+  "vi": "Vẽ ngày nay, nhiều thế kỷ sau sự kiện. Đây là tái dựng, không phải nguồn cùng thời.",
+  "en": "Drawn today, many centuries after the event. A reconstruction, not a source from the time."
+ },
+ "srt__gap_approx_close": {
+  "vi": "Chỉ biết niên đại gần đúng (theo thế kỷ), trong vòng khoảng 100 năm quanh sự kiện.",
+  "en": "Only dated roughly (to the century), within about 100 years of the event."
+ },
+ "srt__gap_n_approx": {
+  "vi": "Làm ra sau sự kiện khoảng %d năm (con số gần đúng). Đây là bản kể muộn hơn.",
+  "en": "Made about %d years after the event (a rough figure). A later account."
+ },
+ "srt__cannot_why": {
+  "vi": "Giới hạn của nguồn: %s",
+  "en": "The limit of this source: %s"
+ },
+ "srt__can_why": {
+  "vi": "Nguồn này cho biết: %s",
+  "en": "This source tells us: %s"
+ }
+}

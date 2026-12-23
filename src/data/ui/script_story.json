@@ -1,0 +1,270 @@
+{
+ "scr__title": {
+  "vi": "Chữ của người Việt",
+  "en": "Scripts of the Vietnamese"
+ },
+ "scr__btn": {
+  "vi": "Chữ của người Việt",
+  "en": "Scripts of the Vietnamese"
+ },
+ "scr__menu_title": {
+  "vi": "Chữ của người Việt",
+  "en": "Scripts of the Vietnamese"
+ },
+ "scr__blurb": {
+  "vi": "Bảo tàng bốn phòng: chữ Hán, chữ Nôm, chữ quốc ngữ và câu tục ngữ viết ba kiểu, cộng trò chơi xếp loại.",
+  "en": "A four-room museum: Han, Nom, quoc ngu and one proverb written three ways, plus a sorting game."
+ },
+ "scr__intro": {
+  "vi": "Chạm để đi qua bốn phòng, rồi thử xếp loại. Không có đồng hồ, không bị trừ điểm. Mỗi phòng xong được một con dấu.",
+  "en": "Tap through four rooms, then try the sorter. No clock, no penalty. Every finished room earns a stamp."
+ },
+ "scr__draft": {
+  "vi": "Bản nháp do AI soạn, cần giáo viên kiểm tra. Mỗi thông tin có nhãn: có thể tin, còn tranh luận, truyền thuyết hoặc do trò chơi dựng lại.",
+  "en": "AI draft, needs a teacher's review. Every fact has a label: reliable, disputed, legend, or reconstructed for the game."
+ },
+ "scr__no_glyph": {
+  "vi": "Nếu máy không có phông chữ Hán, trò chơi hiện cách đọc và nghĩa thay cho hình chữ.",
+  "en": "If your device has no Han font, the game shows the reading and meaning instead of the character."
+ },
+ "scr__score": {
+  "vi": "Điểm: %d / %d",
+  "en": "Score: %d / %d"
+ },
+ "scr__best": {
+  "vi": "Điểm cao nhất: %d / %d",
+  "en": "Best score: %d / %d"
+ },
+ "scr__page": {
+  "vi": "Trang %d / %d",
+  "en": "Page %d / %d"
+ },
+ "scr__empty": {
+  "vi": "Chưa có dữ liệu để chơi.",
+  "en": "No data to play with."
+ },
+ "scr__all_stamps": {
+  "vi": "Bạn đã có đủ năm con dấu. Giỏi lắm!",
+  "en": "You have all five stamps. Well done!"
+ },
+ "scr__stamp": {
+  "vi": "Con dấu hoàn thành phòng này!",
+  "en": "Stamp earned for this room!"
+ },
+ "scr__to_hub": {
+  "vi": "Về các phòng",
+  "en": "Back to the rooms"
+ },
+ "scr__next": {
+  "vi": "Tiếp tục",
+  "en": "Continue"
+ },
+ "scr__finish_room": {
+  "vi": "Xong phòng này",
+  "en": "Finish this room"
+ },
+ "scr__room_han": {
+  "vi": "Phòng 1: Chữ Hán",
+  "en": "Room 1: Han characters"
+ },
+ "scr__room_nom": {
+  "vi": "Phòng 2: Chữ Nôm",
+  "en": "Room 2: Nom"
+ },
+ "scr__room_quocngu": {
+  "vi": "Phòng 3: Chữ quốc ngữ",
+  "en": "Room 3: Quoc ngu"
+ },
+ "scr__room_thennow": {
+  "vi": "Phòng 4: Xưa và nay",
+  "en": "Room 4: Then and now"
+ },
+ "scr__room_sorter": {
+  "vi": "Phòng cuối: Xếp loại",
+  "en": "Final room: The sorter"
+ },
+ "scr__room_han_d": {
+  "vi": "Chữ của triều đình và thi cử.",
+  "en": "The script of the court and the exams."
+ },
+ "scr__room_nom_d": {
+  "vi": "Chữ người Việt tạo ra, kèm 7 chữ để giải mã.",
+  "en": "The script Vietnamese people made, with 7 characters to decode."
+ },
+ "scr__room_quocngu_d": {
+  "vi": "Chữ cái La-tinh: công trình của nhiều người qua nhiều thế kỷ.",
+  "en": "Latin letters: the work of many people over centuries."
+ },
+ "scr__room_thennow_d": {
+  "vi": "Viết lại một câu tục ngữ theo ba cách.",
+  "en": "Rewrite one proverb in three ways."
+ },
+ "scr__room_sorter_d": {
+  "vi": "Văn bản này nhiều khả năng viết bằng chữ nào?",
+  "en": "Which script was this text most likely written in?"
+ },
+ "scr__label_true": {
+  "vi": "Nhãn: có thể tin (có nguồn)",
+  "en": "Label: reliable (sourced)"
+ },
+ "scr__label_disputed": {
+  "vi": "Nhãn: còn tranh luận",
+  "en": "Label: disputed"
+ },
+ "scr__label_legend": {
+  "vi": "Nhãn: truyền thuyết, còn tranh luận",
+  "en": "Label: legend, disputed"
+ },
+ "scr__label_reconstruction": {
+  "vi": "Nhãn: do trò chơi dựng lại",
+  "en": "Label: reconstruction made for this game"
+ },
+ "scr__uncertain_disputed": {
+  "vi": "Các nhà nghiên cứu chưa thống nhất; đừng coi đây là điều chắc chắn.",
+  "en": "Researchers do not agree; do not treat this as certain."
+ },
+ "scr__uncertain_legend": {
+  "vi": "Đây là truyền thuyết: sử sách không xác nhận.",
+  "en": "This is a legend: the sources do not confirm it."
+ },
+ "scr__uncertain_reconstruction": {
+  "vi": "Không phải văn bản cổ có thật; chỉ để học.",
+  "en": "Not a real old text; made for learning only."
+ },
+ "scr__conf_high": {
+  "vi": "Độ tin cậy: cao",
+  "en": "Confidence: high"
+ },
+ "scr__conf_medium": {
+  "vi": "Độ tin cậy: vừa, cần nguồn thứ hai",
+  "en": "Confidence: medium, a second source is needed"
+ },
+ "scr__conf_low": {
+  "vi": "Độ tin cậy: thấp, giáo viên cần kiểm tra",
+  "en": "Confidence: low, a teacher must check"
+ },
+ "scr__src": {
+  "vi": "Nguồn:",
+  "en": "Sources:"
+ },
+ "scr__nom_h": {
+  "vi": "Giải mã chữ Nôm",
+  "en": "Decode the Nom character"
+ },
+ "scr__nom_word": {
+  "vi": "Từ cần viết: %s (%s)",
+  "en": "Word to write: %s (%s)"
+ },
+ "scr__nom_q_sound": {
+  "vi": "Bước 1: Mảnh nào gợi ÂM của từ?",
+  "en": "Step 1: Which part hints at the SOUND of the word?"
+ },
+ "scr__nom_q_meaning": {
+  "vi": "Bước 2: Mảnh nào gợi NGHĨA của từ?",
+  "en": "Step 2: Which part hints at the MEANING of the word?"
+ },
+ "scr__nom_ok": {
+  "vi": "Đúng cả hai: được 1 điểm.",
+  "en": "Both right: 1 point."
+ },
+ "scr__nom_half": {
+  "vi": "Đúng một mảnh, chưa được điểm. Xem lời giải.",
+  "en": "One part right, no point. See the explanation."
+ },
+ "scr__nom_no": {
+  "vi": "Chưa đúng. Xem lời giải để lần sau thử lại.",
+  "en": "Not yet. Read the explanation and try the next one."
+ },
+ "scr__role_sound": {
+  "vi": "Mảnh gợi âm: %s",
+  "en": "Sound part: %s"
+ },
+ "scr__role_meaning": {
+  "vi": "Mảnh gợi nghĩa: %s",
+  "en": "Meaning part: %s"
+ },
+ "scr__tn_h_han": {
+  "vi": "Chữ Hán",
+  "en": "In Han"
+ },
+ "scr__tn_h_nom": {
+  "vi": "Chữ Nôm",
+  "en": "In Nom"
+ },
+ "scr__tn_h_qn": {
+  "vi": "Chữ quốc ngữ",
+  "en": "In quoc ngu"
+ },
+ "scr__tn_ask_han": {
+  "vi": "Chạm các chữ Hán theo thứ tự của câu tục ngữ em đã học (cách nói kiểu Hán văn).",
+  "en": "Tap the Han words in the order of the saying you have learned (the Chinese-style wording)."
+ },
+ "scr__tn_ask_nom": {
+  "vi": "Chạm các từ theo đúng thứ tự lời nói của câu tục ngữ.",
+  "en": "Tap the words in the spoken order of the saying."
+ },
+ "scr__tn_ask_qn": {
+  "vi": "Chạm các từ theo thứ tự để viết lại câu tục ngữ bằng chữ quốc ngữ.",
+  "en": "Tap the words in order to write the saying in quoc ngu."
+ },
+ "scr__tn_no": {
+  "vi": "Chưa phải từ kế tiếp. Thử lại, không bị trừ điểm.",
+  "en": "Not the next word. Try again, no penalty."
+ },
+ "scr__tn_done": {
+  "vi": "Hoàn thành: bạn đã viết câu này theo cả ba cách.",
+  "en": "Done: you have written this saying in all three ways."
+ },
+ "scr__sorter_h": {
+  "vi": "Xếp loại",
+  "en": "Sorter"
+ },
+ "scr__sorter_q": {
+  "vi": "Văn bản này nhiều khả năng viết bằng chữ nào?",
+  "en": "Which script was this text most likely written in?"
+ },
+ "scr__script_han": {
+  "vi": "Chữ Hán",
+  "en": "Han characters"
+ },
+ "scr__script_nom": {
+  "vi": "Chữ Nôm",
+  "en": "Nom"
+ },
+ "scr__script_qn": {
+  "vi": "Chữ quốc ngữ",
+  "en": "Quoc ngu"
+ },
+ "scr__sorter_ok": {
+  "vi": "Đúng: được 1 điểm.",
+  "en": "Right: 1 point."
+ },
+ "scr__sorter_no": {
+  "vi": "Chưa đúng. Đáp án nhiều khả năng nhất: %s.",
+  "en": "Not quite. The most likely answer: %s."
+ },
+ "scr__sorter_wrong_h": {
+  "vi": "Vì sao lựa chọn của bạn ít khả năng hơn:",
+  "en": "Why your choice is less likely:"
+ },
+ "scr__label_unverified": {
+  "vi": "Nhãn: chưa kiểm chứng",
+  "en": "Label: unverified"
+ },
+ "scr__uncertain_unverified": {
+  "vi": "? Người soạn chưa mở được nguồn dẫn; cần giáo viên đối chiếu từ điển trước khi tin.",
+  "en": "? The drafter could not open the cited source; a teacher must check it before you trust it."
+ },
+ "scr__tn_full_han": {
+  "vi": "Ẩm thủy tư nguyên (uống nước nhớ nguồn, cách nói Hán văn)",
+  "en": "Am thuy tu nguyen (drink water, remember the source, Chinese-style wording)"
+ },
+ "scr__tn_full_nom": {
+  "vi": "Uống nước nhớ nguồn (lời nói)",
+  "en": "Uong nuoc nho nguon (the spoken words)"
+ },
+ "scr__tn_full_qn": {
+  "vi": "Uống nước nhớ nguồn",
+  "en": "Uong nuoc nho nguon"
+ }
+}

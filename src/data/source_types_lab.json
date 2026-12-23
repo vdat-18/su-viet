@@ -1,0 +1,775 @@
+{
+ "note": {
+  "vi": "Bản nháp do AI soạn, cần giáo viên kiểm tra. Văn bản các thẻ lấy lại từ two_views, letters, excavation, proverb_hist; không thêm sự kiện mới. Nhãn: true (có căn cứ), legend-disputed (truyền thuyết hoặc còn tranh luận), fiction (hư cấu). Xem docs/research/source_types_lab.md.",
+  "en": "AI draft, needs a teacher's review. Card text is reused from two_views, letters, excavation and proverb_hist; no new events are added. Labels: true (documented), legend-disputed (legend or still debated), fiction (invented). See docs/research/source_types_lab.md."
+ },
+ "bins": [
+  "artefact",
+  "written",
+  "oral",
+  "pictorial"
+ ],
+ "cards": [
+  {
+   "id": "shiji",
+   "type": "written",
+   "confidence": "true",
+   "modern": false,
+   "name": {
+    "vi": "Sử ký của Tư Mã Thiên",
+    "en": "Records of the Grand Historian (Sima Qian)"
+   },
+   "text": {
+    "vi": "Triệu Đà dùng uy lực quân sự và của cải để khiến vùng Tây Âu Lạc phục tùng. Không có chuyện nỏ thần.",
+    "en": "Zhao Tuo used military pressure and gifts to make the western Au Lac region submit. There is no magic crossbow."
+   },
+   "maker": {
+    "vi": "Tư Mã Thiên, sử gia nhà Hán (Trung Hoa)",
+    "en": "Sima Qian, a Han Chinese historian"
+   },
+   "date_made": {
+    "vi": "Viết khoảng năm 91 TCN",
+    "en": "Written about 91 BC"
+   },
+   "made_year": -91,
+   "event_year": -179,
+   "event": {
+    "vi": "Triệu Đà thu phục Âu Lạc (năm 179 TCN theo truyền thống, còn bàn)",
+    "en": "Zhao Tuo takes Au Lac (179 BC by tradition, debated)"
+   },
+   "can_prove": {
+    "vi": "Khoảng 90 năm sau, một sử gia Hán ghi rằng Triệu Đà dùng sức mạnh và của cải để thu phục vùng Tây Âu Lạc.",
+    "en": "About 90 years later a Han historian recorded that Zhao Tuo took the western Au Lac region by force and gifts."
+   },
+   "cannot_prove": {
+    "vi": "Không chứng minh được nỏ thần hay Thục Phán, vì sách không nhắc đến.",
+    "en": "It cannot prove the magic crossbow or Thuc Phan, because the book does not mention them."
+   },
+   "trap_prove": {
+    "vi": "Chứng minh Thục Phán là An Dương Vương, và cho biết ông đã lên ngôi ở Cổ Loa.",
+    "en": "It proves that Thuc Phan was An Duong Vuong, and that he was crowned at Co Loa."
+   },
+   "trap_cannot": {
+    "vi": "Một sử gia Trung Hoa đã viết về Triệu Đà.",
+    "en": "A Chinese historian wrote about Zhao Tuo."
+   },
+   "because": {
+    "vi": "Đây là sách chép bằng chữ, viết khoảng 90 năm sau sự kiện, không phải hiện vật hay lời kể miệng.",
+    "en": "It is a book in writing, composed about 90 years after the event, not an object or a spoken story."
+   },
+   "source": "two_views.json topic coloa_fall (account a); Sima Qian, Shiji (c. 91 BC)",
+   "trap_prove2": {
+    "vi": "Kể rằng Thục Phán lập nước Âu Lạc và xây thành Cổ Loa, cùng với tên các tướng của ông.",
+    "en": "It tells how Thuc Phan founded Au Lac and built the Co Loa citadel, together with the names of his generals."
+   },
+   "over_claim": {
+    "vi": "Cho thấy nỏ thần là vũ khí có thật của An Dương Vương.",
+    "en": "It shows the magic crossbow was a real weapon of An Duong Vuong."
+   },
+   "also_true": {
+    "vi": "Cuốn sách được viết từ góc nhìn của triều Hán.",
+    "en": "The book was written from the point of view of the Han court."
+   }
+  },
+  {
+   "id": "linhnam",
+   "type": "written",
+   "confidence": "legend-disputed",
+   "modern": false,
+   "name": {
+    "vi": "Lĩnh Nam chích quái",
+    "en": "Linh Nam chich quai (Strange Tales of Linh Nam)"
+   },
+   "text": {
+    "vi": "Kể truyện Rùa Vàng giúp xây thành, chiếc nỏ thần, và việc Trọng Thủy lấy cắp lẫy nỏ nhờ vợ là Mỵ Châu, khiến An Dương Vương thua.",
+    "en": "Tells of the Golden Turtle helping build the citadel, the magic crossbow, and Trong Thuy stealing the trigger through his wife My Chau, so that An Duong Vuong loses."
+   },
+   "maker": {
+    "vi": "Tập hợp truyện cổ do người đời Trần chép lại (tác giả còn bàn)",
+    "en": "A collection of old tales written down in the Tran period (author debated)"
+   },
+   "date_made": {
+    "vi": "Biên soạn khoảng 1390 và về sau",
+    "en": "Compiled about 1390 and later"
+   },
+   "made_year": 1390,
+   "event_year": -179,
+   "event": {
+    "vi": "Triệu Đà thu phục Âu Lạc (năm 179 TCN theo truyền thống, còn bàn)",
+    "en": "Zhao Tuo takes Au Lac (179 BC by tradition, debated)"
+   },
+   "can_prove": {
+    "vi": "Đến cuối thế kỷ XIV, truyện nỏ thần đã được kể và chép thành sách.",
+    "en": "By the late 14th century the magic crossbow tale was told and written into a book."
+   },
+   "cannot_prove": {
+    "vi": "Không chứng minh được nỏ thần hay Rùa Vàng có thật, cũng không cho biết việc xảy ra năm nào.",
+    "en": "It cannot prove that the crossbow or the Golden Turtle were real, or in which year anything happened."
+   },
+   "trap_prove": {
+    "vi": "Chứng minh nỏ thần là một vũ khí có thật, vì sách có chép lại hình dạng của nó.",
+    "en": "It proves the magic crossbow was a real weapon, because the book describes what it looked like."
+   },
+   "trap_cannot": {
+    "vi": "Truyện này đã được chép thành sách từ khoảng năm 1390.",
+    "en": "This tale was in a book by about 1390."
+   },
+   "because": {
+    "vi": "Sách chép bằng chữ, viết khoảng 1390, hơn 1.500 năm sau sự kiện, và ghi lại truyện đã kể từ trước.",
+    "en": "It is a written book, composed about 1390, over 1,500 years after the event, recording a tale already told for a long time."
+   },
+   "source": "two_views.json topic coloa_fall (account b); docs/research/two_views.md",
+   "trap_prove2": {
+    "vi": "Chứng minh Trọng Thủy là một nhân vật có thật, vì sách kể rõ tên và việc làm của ông.",
+    "en": "It proves that Trong Thuy was a real person, because the book names him and tells what he did."
+   },
+   "over_claim": {
+    "vi": "Cho biết chính xác năm thành Cổ Loa thất thủ.",
+    "en": "It gives the exact year the Co Loa citadel fell."
+   },
+   "also_true": {
+    "vi": "Một tập truyện được chép từ thời Trần trở về sau, nhiều thế kỷ sau sự kiện.",
+    "en": "A collection of tales written from the Tran period onward, many centuries after the event."
+   }
+  },
+  {
+   "id": "toanthu_coloa",
+   "type": "written",
+   "confidence": "legend-disputed",
+   "modern": false,
+   "name": {
+    "vi": "Đại Việt sử ký toàn thư (về Cổ Loa)",
+    "en": "Complete Annals of Dai Viet (on Co Loa)"
+   },
+   "text": {
+    "vi": "Đưa câu chuyện Triệu Đà đánh Âu Lạc, nỏ thần và Mỵ Châu vào lịch sử chính thức của Đại Việt.",
+    "en": "Brings the story of Zhao Tuo's attack on Au Lac, the magic crossbow and My Chau into the official history of Dai Viet."
+   },
+   "maker": {
+    "vi": "Các sử thần nhà Lê (Ngô Sĩ Liên và người sau)",
+    "en": "Le-dynasty court historians (Ngo Si Lien and later hands)"
+   },
+   "date_made": {
+    "vi": "Hoàn thành 1479 và được bổ sung về sau",
+    "en": "Compiled 1479 and later"
+   },
+   "made_year": 1479,
+   "event_year": -179,
+   "event": {
+    "vi": "Triệu Đà thu phục Âu Lạc (năm 179 TCN theo truyền thống, còn bàn)",
+    "en": "Zhao Tuo takes Au Lac (179 BC by tradition, debated)"
+   },
+   "can_prove": {
+    "vi": "Đến năm 1479, sử chính thức của Đại Việt đã nhận câu chuyện nỏ thần vào lịch sử.",
+    "en": "By 1479 the official Dai Viet history had taken the crossbow story into its record."
+   },
+   "cannot_prove": {
+    "vi": "Không chứng minh được nỏ thần có thật, không phải lời của người cùng thời, và cách tính năm trong phần này còn tranh luận.",
+    "en": "It cannot prove the crossbow was real, it is not the word of someone alive at the time, and the way it counts the years in this part is debated."
+   },
+   "trap_prove": {
+    "vi": "Chứng minh năm 179 TCN chắc chắn đúng, vì đây là bộ sử chính thức.",
+    "en": "It proves that 179 BC is certainly the right year, because it is the official history."
+   },
+   "trap_cannot": {
+    "vi": "Sử Đại Việt thế kỷ XV có chép câu chuyện này.",
+    "en": "A 15th-century Dai Viet history includes this story."
+   },
+   "because": {
+    "vi": "Toàn thư là sách chép bằng chữ, hoàn thành 1479 và về sau, nên là bản kể muộn, không phải nguồn gốc.",
+    "en": "The Toan thu is a written book, compiled 1479 and later, so it is a later account, not a primary source."
+   },
+   "source": "two_views.json topic coloa_fall (account c)",
+   "trap_prove2": {
+    "vi": "Do một người sống cùng thời với Triệu Đà viết ra và chép lại những gì ông thấy tận mắt.",
+    "en": "It was written by someone who lived in the time of Zhao Tuo, and recorded what he saw with his own eyes."
+   },
+   "over_claim": {
+    "vi": "Chứng minh nỏ thần thật sự đã được dùng ở Cổ Loa.",
+    "en": "It proves the magic crossbow was really used at Co Loa."
+   },
+   "also_true": {
+    "vi": "Đây là bộ sử do triều đình nhà Lê tổ chức biên soạn.",
+    "en": "It is a history compiled under the Le court."
+   }
+  },
+  {
+   "id": "legend_crossbow",
+   "type": "oral",
+   "confidence": "legend-disputed",
+   "modern": false,
+   "name": {
+    "vi": "Truyền thuyết nỏ thần (lời kể dân gian)",
+    "en": "The magic crossbow legend (told aloud)"
+   },
+   "text": {
+    "vi": "Rùa Vàng giúp xây thành, nhà vua có chiếc nỏ thần, và Trọng Thủy lấy cắp lẫy nỏ nhờ vợ là Mỵ Châu.",
+    "en": "The Golden Turtle helps build the citadel, the king has a magic crossbow, and Trong Thuy steals the trigger through his wife My Chau."
+   },
+   "maker": {
+    "vi": "Nhiều người kể, không rõ tác giả",
+    "en": "Many tellers, no known author"
+   },
+   "date_made": {
+    "vi": "Không có ngày; chỉ biết đã được chép lại muộn nhất khoảng 1390",
+    "en": "No date; known only to have been written down by about 1390"
+   },
+   "made_year": null,
+   "event_year": -179,
+   "event": {
+    "vi": "Triệu Đà thu phục Âu Lạc (năm 179 TCN theo truyền thống, còn bàn)",
+    "en": "Zhao Tuo takes Au Lac (179 BC by tradition, debated)"
+   },
+   "can_prove": {
+    "vi": "Người Việt nhiều đời nhớ và kể về sự thất bại của thành Cổ Loa, kèm bài học về lòng tin.",
+    "en": "Many generations of Vietnamese remembered and told how Co Loa fell, with a lesson about trust."
+   },
+   "cannot_prove": {
+    "vi": "Không chứng minh được việc có thật, ai làm gì, hay xảy ra năm nào.",
+    "en": "It cannot prove that it happened, who did what, or in which year."
+   },
+   "trap_prove": {
+    "vi": "Chứng minh Mỵ Châu đã làm lộ bí mật nỏ thần, vì mọi người đều kể như vậy.",
+    "en": "It proves that My Chau gave away the crossbow secret, because everyone tells it that way."
+   },
+   "trap_cannot": {
+    "vi": "Câu chuyện đã được kể qua nhiều đời.",
+    "en": "The story was told over many generations."
+   },
+   "because": {
+    "vi": "Truyền thuyết là truyện kể miệng, không có tác giả hay ngày viết. Các sách chép lại nó thì là chữ viết và ra đời muộn hơn.",
+    "en": "A legend is a spoken story with no author or writing date. The books that wrote it down are written sources, and later."
+   },
+   "source": "two_views.json topic coloa_fall; docs/research/two_views.md",
+   "trap_prove2": {
+    "vi": "Chứng minh Rùa Vàng thật sự đã giúp xây thành, vì truyện kể rất chi tiết.",
+    "en": "It proves the Golden Turtle really helped build the citadel, because the tale is told in such detail."
+   },
+   "over_claim": {
+    "vi": "Cho biết chính xác Cổ Loa thất thủ vào năm nào.",
+    "en": "It tells in exactly which year Co Loa fell."
+   },
+   "also_true": {
+    "vi": "Truyện được kể miệng trước, rất lâu sau mới được chép thành sách.",
+    "en": "The tale was spoken first and only much later written into books."
+   }
+  },
+  {
+   "id": "coloa_dig",
+   "type": "artefact",
+   "confidence": "true",
+   "modern": false,
+   "name": {
+    "vi": "Thành Cổ Loa và mũi tên đồng",
+    "en": "Co Loa citadel and bronze arrowheads"
+   },
+   "text": {
+    "vi": "Cổ Loa là một thành đất lớn với ba vòng thành, có niên đại khoảng thế kỷ III trước Công nguyên trở đi. Tìm thấy hàng vạn mũi tên đồng và nhiều đồ Đông Sơn.",
+    "en": "Co Loa is a large earth citadel with three rings, dated from about the 3rd century BC onward. Tens of thousands of bronze arrowheads and many Dong Son objects were found."
+   },
+   "maker": {
+    "vi": "Người Âu Lạc làm ra; nhà khảo cổ khai quật ngày nay",
+    "en": "Made by the people of Au Lac; dug up by archaeologists today"
+   },
+   "date_made": {
+    "vi": "Khoảng thế kỷ III TCN trở đi (niên đại khảo cổ)",
+    "en": "About the 3rd century BC onward (archaeological date)"
+   },
+   "made_year": -250,
+   "event_year": null,
+   "event": {
+    "vi": "Không gắn với một sự kiện có năm",
+    "en": "Not tied to one dated event"
+   },
+   "can_prove": {
+    "vi": "Ở Cổ Loa từng có một thành đất lớn ba vòng, và người ở đó có rất nhiều mũi tên đồng, từ khoảng thế kỷ III TCN.",
+    "en": "A large three-ring earth citadel stood at Co Loa, and its people had very many bronze arrowheads, from about the 3rd century BC."
+   },
+   "cannot_prove": {
+    "vi": "Không cho biết tên nhà vua, và không chứng minh được nỏ thần hay Thục Phán có thật.",
+    "en": "It does not tell the king's name, and cannot prove the magic crossbow or Thuc Phan."
+   },
+   "trap_prove": {
+    "vi": "Chứng minh nhà vua ở đó tên là An Dương Vương, vì tên ông đã được khắc trên hiện vật.",
+    "en": "It proves the king who lived there was named An Duong Vuong, because his name was carved on the objects."
+   },
+   "trap_cannot": {
+    "vi": "Có một thành đất lớn ở Cổ Loa.",
+    "en": "A big earth citadel stood at Co Loa."
+   },
+   "because": {
+    "vi": "Đây là vật thật còn lại trong lòng đất từ thời xưa, nên là hiện vật.",
+    "en": "It is a real thing left in the ground from long ago, so it is an artefact."
+   },
+   "source": "two_views.json topic thucphan (account c); docs/research/two_views.md",
+   "trap_prove2": {
+    "vi": "Chứng minh nhà vua đã dùng nỏ thần để thắng các trận đánh, vì có nhiều mũi tên đồng ở đó.",
+    "en": "It proves the king won his battles with the magic crossbow, because so many bronze arrowheads were found there."
+   },
+   "over_claim": {
+    "vi": "Cho biết tên nhà vua và tên người chỉ huy quân ở thành.",
+    "en": "It tells the name of the king and of the commander at the citadel."
+   },
+   "also_true": {
+    "vi": "Người ở Cổ Loa đúc được rất nhiều đồ đồng.",
+    "en": "The people at Co Loa could cast a great many bronze objects."
+   }
+  },
+  {
+   "id": "stake_fields",
+   "type": "artefact",
+   "confidence": "true",
+   "modern": false,
+   "name": {
+    "vi": "Các bãi cọc gỗ Bạch Đằng",
+    "en": "The Bach Dang wooden stake fields"
+   },
+   "text": {
+    "vi": "Nhiều cọc gỗ được tìm thấy dọc dòng sông cổ. Phân tích cacbon phóng xạ ở một số bãi cho niên đại thế kỷ XIII, hợp với năm 1288. Với một vài bãi khác, các nhà khoa học còn tranh luận về niên đại.",
+    "en": "Many wooden stakes have been found along the old river channel. Radiocarbon tests at several fields give 13th-century dates, which fits 1288. For a few other fields, scientists still debate the date."
+   },
+   "maker": {
+    "vi": "Quân dân thời Trần cắm cọc; nhà khảo cổ khai quật ngày nay",
+    "en": "Planted in the Tran period; dug up by archaeologists today"
+   },
+   "date_made": {
+    "vi": "Thế kỷ XIII ở nhiều bãi (khớp với năm 1288)",
+    "en": "13th century at several fields (fits 1288)"
+   },
+   "made_year": 1288,
+   "event_year": 1288,
+   "event": {
+    "vi": "Trận Bạch Đằng năm 1288",
+    "en": "The Bach Dang battle of 1288"
+   },
+   "can_prove": {
+    "vi": "Cọc gỗ thật đã được cắm dưới lòng sông, và ở nhiều bãi thì có niên đại thế kỷ XIII, hợp với năm 1288.",
+    "en": "Real wooden stakes were set in the riverbed, and at many fields they date to the 13th century, matching 1288."
+   },
+   "cannot_prove": {
+    "vi": "Không cho biết ai ra lệnh, và ở vài bãi khác chưa chắc cọc thuộc trận nào vì niên đại còn tranh luận.",
+    "en": "It does not say who gave the order, and at a few other fields the battle is unsure because the date is still debated."
+   },
+   "trap_prove": {
+    "vi": "Chứng minh lời hạ lệnh cụ thể của chỉ huy, như người ta đọc trong sử sách.",
+    "en": "It proves the commander's exact words of command, as one reads in the chronicles."
+   },
+   "trap_cannot": {
+    "vi": "Có những cọc gỗ thật được cắm ở sông Bạch Đằng.",
+    "en": "Real wooden stakes were set in the Bach Dang river."
+   },
+   "because": {
+    "vi": "Cọc gỗ đào lên từ lòng sông là vật thật, tức hiện vật.",
+    "en": "Wooden stakes dug from the riverbed are real objects, so they are artefacts."
+   },
+   "source": "two_views.json topic stakes (account c)",
+   "trap_prove2": {
+    "vi": "Chứng minh mọi bãi cọc ở vùng Bạch Đằng đều thuộc trận năm 1288, dù một số bãi cọc còn tranh luận về niên đại.",
+    "en": "It proves every stake field in the Bach Dang area belongs to the 1288 battle, even though some fields are still debated."
+   },
+   "over_claim": {
+    "vi": "Cho biết tên từng chiến thuyền bị cọc đâm thủng.",
+    "en": "It names each ship that was holed by the stakes."
+   },
+   "also_true": {
+    "vi": "Người ta đã tìm thấy cọc gỗ ở nhiều chỗ dọc dòng sông cổ.",
+    "en": "Stakes have been found at many places along the old river channel."
+   },
+   "approx": true
+  },
+  {
+   "id": "toanthu_1288",
+   "type": "written",
+   "confidence": "true",
+   "modern": false,
+   "name": {
+    "vi": "Đại Việt sử ký toàn thư (năm 1288)",
+    "en": "Complete Annals of Dai Viet (for 1288)"
+   },
+   "text": {
+    "vi": "Trần Hưng Đạo cho cắm cọc trên sông Bạch Đằng và đánh thuyền quân Nguyên khi nước rút.",
+    "en": "Tran Hung Dao had stakes planted in the Bach Dang river and struck the Yuan ships when the water fell."
+   },
+   "maker": {
+    "vi": "Các sử thần nhà Lê (Ngô Sĩ Liên và người sau)",
+    "en": "Le-dynasty court historians (Ngo Si Lien and later hands)"
+   },
+   "date_made": {
+    "vi": "Hoàn thành 1479 và được bổ sung về sau",
+    "en": "Compiled 1479 and later"
+   },
+   "made_year": 1479,
+   "event_year": 1288,
+   "event": {
+    "vi": "Trận Bạch Đằng năm 1288",
+    "en": "The Bach Dang battle of 1288"
+   },
+   "can_prove": {
+    "vi": "Đến năm 1479, sử Việt chép rằng Trần Hưng Đạo dùng cọc trên sông và đánh khi nước rút.",
+    "en": "By 1479 Vietnamese history recorded that Tran Hung Dao used stakes in the river and struck at low tide."
+   },
+   "cannot_prove": {
+    "vi": "Không phải lời của người cùng thời, và tự nó không chứng minh cọc nằm ở đâu; cần hiện vật.",
+    "en": "It is not the word of someone alive then, and by itself it cannot prove where the stakes lay; objects are needed."
+   },
+   "trap_prove": {
+    "vi": "Là lời kể của người có mặt trong trận, vì bộ sử kể về trận đánh ấy.",
+    "en": "It is the account of someone present at the battle, because the history tells of that battle."
+   },
+   "trap_cannot": {
+    "vi": "Một sử Việt đời sau mô tả cách đánh bằng cọc năm 1288.",
+    "en": "A later Vietnamese history describes the stake tactic of 1288."
+   },
+   "because": {
+    "vi": "Toàn thư là sách chép bằng chữ, hoàn thành 1479 và về sau, khoảng 190 năm sau trận đánh.",
+    "en": "The Toan thu is a written book, compiled 1479 and later, about 190 years after the battle."
+   },
+   "source": "two_views.json topic stakes (account b)",
+   "trap_prove2": {
+    "vi": "Chứng minh chính xác bao nhiêu thuyền Nguyên bị đánh đắm trong trận đánh năm 1288.",
+    "en": "It proves exactly how many Yuan ships were sunk, in the battle of 1288."
+   },
+   "over_claim": {
+    "vi": "Cho thấy tận mắt vị trí của từng cọc dưới lòng sông.",
+    "en": "It shows exactly where each stake lay under the river."
+   },
+   "also_true": {
+    "vi": "Đây là bộ sử ra đời gần 200 năm sau trận đánh.",
+    "en": "It is a history made nearly 200 years after the battle."
+   }
+  },
+  {
+   "id": "tutri",
+   "type": "written",
+   "confidence": "true",
+   "modern": false,
+   "name": {
+    "vi": "Tư trị thông giám",
+    "en": "Comprehensive Mirror to Aid in Government (Zizhi tongjian)"
+   },
+   "text": {
+    "vi": "Ghi rằng khi nghe tin thất bại, vua Nam Hán là Lưu Cung (tức Lưu Nghiễm) khóc thương và rút quân của mình về.",
+    "en": "Records that on hearing of the defeat, the Southern Han ruler Liu Gong (Liu Yan, in Vietnamese Luu Nghiem) wept and pulled his own fleet back."
+   },
+   "maker": {
+    "vi": "Tư Mã Quang và các học giả, Trung Hoa",
+    "en": "Sima Guang and fellow scholars, China"
+   },
+   "date_made": {
+    "vi": "Hoàn thành năm 1084",
+    "en": "Completed in 1084"
+   },
+   "made_year": 1084,
+   "event_year": 938,
+   "event": {
+    "vi": "Trận Bạch Đằng năm 938",
+    "en": "The Bach Dang battle of 938"
+   },
+   "can_prove": {
+    "vi": "Khoảng 146 năm sau, sử Trung Hoa ghi rằng vua Nam Hán khóc thương và rút quân sau thất bại.",
+    "en": "About 146 years later Chinese history recorded that the Southern Han ruler wept and withdrew after the defeat."
+   },
+   "cannot_prove": {
+    "vi": "Không kể cách Ngô Quyền đánh trận, vì đây là sử Trung Hoa nhìn từ phía Nam Hán.",
+    "en": "It does not tell how Ngo Quyen fought, because it is Chinese history seen from the Southern Han side."
+   },
+   "trap_prove": {
+    "vi": "Mô tả chi tiết bãi cọc ngầm của Ngô Quyền, vì sách này do người Trung Hoa viết.",
+    "en": "It describes Ngo Quyen's hidden stakes in detail, because this book was written by Chinese scholars."
+   },
+   "trap_cannot": {
+    "vi": "Vua Nam Hán đã rút quân sau thất bại.",
+    "en": "The Southern Han ruler withdrew after the defeat."
+   },
+   "because": {
+    "vi": "Đây là sách chép bằng chữ, hoàn thành 1084, hơn một thế kỷ sau trận đánh.",
+    "en": "It is a written book, completed in 1084, over a century after the battle."
+   },
+   "source": "two_views.json topic bd938_end (account a)",
+   "trap_prove2": {
+    "vi": "Chứng minh chính Ngô Quyền là người nghĩ ra cách cắm cọc, vì sách chép tin về trận đánh.",
+    "en": "It proves that Ngo Quyen himself thought up the stake tactic, because the book reports news of the battle."
+   },
+   "over_claim": {
+    "vi": "Kể lại từng bước Ngô Quyền bố trí trận đánh.",
+    "en": "It tells step by step how Ngo Quyen set up the battle."
+   },
+   "also_true": {
+    "vi": "Đây là bộ sử Trung Hoa, viết hơn một thế kỷ sau trận đánh.",
+    "en": "It is a Chinese history, written over a century after the battle."
+   }
+  },
+  {
+   "id": "toanthu_938",
+   "type": "written",
+   "confidence": "true",
+   "modern": false,
+   "name": {
+    "vi": "Đại Việt sử ký toàn thư (năm 938)",
+    "en": "Complete Annals of Dai Viet (for 938)"
+   },
+   "text": {
+    "vi": "Kể kỹ cách đánh: cắm cọc nhọn bịt sắt ngầm dưới lòng sông, nhử thuyền địch vào khi nước lên, đánh khi nước rút. Lưu Hoằng Tháo tử trận cùng hơn nửa quân.",
+    "en": "Tells the tactic in detail: iron-tipped stakes hidden in the riverbed, the enemy lured in at high tide, attacked when the water fell. Liu Hongcao died in the battle together with over half his men."
+   },
+   "maker": {
+    "vi": "Các sử thần nhà Lê (Ngô Sĩ Liên và người sau)",
+    "en": "Le-dynasty court historians (Ngo Si Lien and later hands)"
+   },
+   "date_made": {
+    "vi": "Hoàn thành 1479 và được bổ sung về sau",
+    "en": "Compiled 1479 and later"
+   },
+   "made_year": 1479,
+   "event_year": 938,
+   "event": {
+    "vi": "Trận Bạch Đằng năm 938",
+    "en": "The Bach Dang battle of 938"
+   },
+   "can_prove": {
+    "vi": "Đến năm 1479, sử Việt kể chi tiết cách đánh bằng cọc ngầm và việc Lưu Hoằng Tháo tử trận.",
+    "en": "By 1479 Vietnamese history told in detail the hidden-stake tactic and the death of Liu Hongcao."
+   },
+   "cannot_prove": {
+    "vi": "Không phải nguồn cùng thời, và tự nó không chứng minh các chi tiết như con số quân.",
+    "en": "It is not a source from the time, and by itself it cannot prove details such as the number of men."
+   },
+   "trap_prove": {
+    "vi": "Được viết ngay sau trận đánh năm 938, vì sử chép rất chi tiết.",
+    "en": "It was written right after the battle of 938, because it records so many details."
+   },
+   "trap_cannot": {
+    "vi": "Một sử Việt thế kỷ XV kể chi tiết về cách đánh.",
+    "en": "A 15th-century Vietnamese history tells the tactic in detail."
+   },
+   "because": {
+    "vi": "Toàn thư hoàn thành 1479 và về sau, hơn 500 năm sau trận đánh, nên là bản kể muộn, không phải nguồn gốc.",
+    "en": "The Toan thu was compiled 1479 and later, over 500 years after the battle, so it is a later account, not primary."
+   },
+   "source": "two_views.json topic bd938_end (account b)",
+   "trap_prove2": {
+    "vi": "Là bản ghi do chính Ngô Quyền ra lệnh viết, để ghi lại chiến thắng cho đời sau.",
+    "en": "It is a record that Ngo Quyen himself ordered written, to record the victory for later times."
+   },
+   "over_claim": {
+    "vi": "Chứng minh con số quân của hai bên là chính xác.",
+    "en": "It proves the numbers of men on both sides are exact."
+   },
+   "also_true": {
+    "vi": "Đây là bộ sử ra đời hơn 500 năm sau trận đánh.",
+    "en": "It is a history made over 500 years after the battle."
+   }
+  },
+  {
+   "id": "nam_quoc",
+   "type": "oral",
+   "confidence": "legend-disputed",
+   "modern": false,
+   "name": {
+    "vi": "Bài thơ Nam quốc sơn hà (lời ngâm truyền lại)",
+    "en": "The poem Nam quoc son ha (recited and handed down)"
+   },
+   "text": {
+    "vi": "Nam quốc sơn hà Nam đế cư, Tiệt nhiên định phận tại thiên thư.",
+    "en": "The mountains and rivers of the South belong to the Southern Emperor; their place is plainly written in heaven's book."
+   },
+   "maker": {
+    "vi": "Khuyết danh; tác giả còn tranh luận",
+    "en": "Anonymous; the author is debated"
+   },
+   "date_made": {
+    "vi": "Năm 1077 hoặc 981, tùy thuyết",
+    "en": "1077 or 981, depending on the theory"
+   },
+   "made_year": null,
+   "event_year": 1077,
+   "event": {
+    "vi": "Kháng chiến chống Tống bên sông Như Nguyệt (1077, còn bàn)",
+    "en": "The resistance to the Song at the Nhu Nguyet river (1077, debated)"
+   },
+   "can_prove": {
+    "vi": "Từ rất lâu người Việt đã truyền nhau lời khẳng định rằng sông núi phương Nam có chủ riêng.",
+    "en": "For a very long time the Vietnamese passed on the claim that the southern lands have their own ruler."
+   },
+   "cannot_prove": {
+    "vi": "Không chứng minh được ai là tác giả hay bài thơ ra đời năm nào.",
+    "en": "It cannot prove who the author was or in which year the poem began."
+   },
+   "trap_prove": {
+    "vi": "Chứng minh Lý Thường Kiệt chắc chắn là tác giả, vì bài thơ nổi tiếng và được truyền khắp nơi.",
+    "en": "It proves that Ly Thuong Kiet was certainly the author, because the poem is famous and was passed everywhere."
+   },
+   "trap_cannot": {
+    "vi": "Bài thơ nói rằng phương Nam có vua riêng.",
+    "en": "The poem says the South has its own ruler."
+   },
+   "because": {
+    "vi": "Bài thơ được kể là ngâm lên, truyền lại từ đời này sang đời khác; tác giả và năm còn tranh luận, nên không có ngày chép rõ.",
+    "en": "The poem is said to have been recited and handed down; author and year are debated, so there is no clear writing date."
+   },
+   "source": "proverb_hist.json item nam_quoc; docs/research/proverb_hist.md",
+   "trap_prove2": {
+    "vi": "Chứng minh bài thơ được đọc trước quân Tống ở sông Như Nguyệt năm 1077, theo lời ngâm đã truyền lại.",
+    "en": "It proves the poem was read out to the Song army at the Nhu Nguyet river in 1077, according to the recitation handed down."
+   },
+   "over_claim": {
+    "vi": "Cho biết bài thơ ra đời năm 981 hay năm 1077.",
+    "en": "It settles whether the poem dates from 981 or from 1077."
+   },
+   "also_true": {
+    "vi": "Bài thơ được truyền lại qua nhiều đời.",
+    "en": "The poem was handed down over many generations."
+   }
+  },
+  {
+   "id": "modern_map",
+   "type": "pictorial",
+   "confidence": "reconstruction",
+   "modern": true,
+   "name": {
+    "vi": "Lược đồ hiện đại về trận Bạch Đằng 1288 (tái dựng hiện đại)",
+    "en": "Modern sketch map of the Bach Dang battle, 1288 (modern reconstruction)"
+   },
+   "text": {
+    "vi": "Một lược đồ kiểu sách giáo khoa, vẽ ngày nay: thuyền địch vào cửa sông lúc nước lên, cọc ngầm dưới nước, quân ta chờ hai bên bờ. Đây là tái dựng hiện đại, không phải tranh vẽ thời đó.",
+    "en": "A textbook-style sketch map drawn today: enemy ships enter the river mouth at high tide, stakes hidden below, our men waiting on both banks. This is a modern reconstruction, not a picture from the time."
+   },
+   "maker": {
+    "vi": "Người vẽ minh họa ngày nay, dựa vào sử sách và khảo cổ",
+    "en": "An illustrator today, working from chronicles and archaeology"
+   },
+   "date_made": {
+    "vi": "Vẽ ngày nay (thế kỷ XX-XXI)",
+    "en": "Drawn today (20th-21st century)"
+   },
+   "made_year": 2000,
+   "event_year": 1288,
+   "event": {
+    "vi": "Trận Bạch Đằng năm 1288",
+    "en": "The Bach Dang battle of 1288"
+   },
+   "can_prove": {
+    "vi": "Cho thấy các nhà sử học ngày nay đọc sử sách và hiện vật về trận đánh như thế nào.",
+    "en": "It shows how historians today read the chronicles and objects about the battle."
+   },
+   "cannot_prove": {
+    "vi": "Không chứng minh được vị trí từng đoàn thuyền hay quân, vì đó là phần tái dựng, không phải chứng cứ thời đó.",
+    "en": "It cannot prove where each fleet or army stood, because that is a reconstruction, not evidence from the time."
+   },
+   "trap_prove": {
+    "vi": "Chứng minh đúng vị trí từng thuyền trong trận, vì lược đồ vẽ rất rõ ràng.",
+    "en": "It proves the exact position of every ship in the battle, because the map is drawn so clearly."
+   },
+   "trap_cannot": {
+    "vi": "Các nhà sử học ngày nay hình dung trận đánh như thế này.",
+    "en": "Historians today picture the battle this way."
+   },
+   "because": {
+    "vi": "Đây là hình ảnh, lược đồ vẽ ngày nay, tái dựng hiện đại, không phải hình ảnh thời đó.",
+    "en": "It is a picture or map drawn today, a modern reconstruction, not an image from the time."
+   },
+   "source": "two_views.json topic stakes (accounts b, c); docs/research/source_types_lab.md (illustration described as a generic textbook-style map)",
+   "trap_prove2": {
+    "vi": "Chứng minh người xưa đã vẽ lược đồ này ngay sau trận đánh, vì lược đồ có hình thuyền và cọc.",
+    "en": "It proves people drew this map soon after the battle, because the map shows ships and stakes."
+   },
+   "over_claim": {
+    "vi": "Cho biết chắc chắn từng cọc đã nằm ở đâu.",
+    "en": "It shows for certain where every stake stood."
+   },
+   "also_true": {
+    "vi": "Lược đồ do người ngày nay vẽ, nên là tái dựng.",
+    "en": "People today drew this map, so it is a reconstruction."
+   }
+  },
+  {
+   "id": "dongson_letter",
+   "type": "written",
+   "confidence": "fiction",
+   "modern": false,
+   "name": {
+    "vi": "Thư của người học việc đúc đồng (hư cấu)",
+    "en": "Letter from an apprentice bronze caster (invented)"
+   },
+   "text": {
+    "vi": "Thầy nấu đồng với thiếc cho chảy ra, rồi rót vào khuôn đất. Hôm nay anh thấy một chiếc trống mới ra khuôn. Mặt trống có ngôi sao nhiều tia, quanh đó là chim và thuyền.",
+    "en": "He melts copper with tin, then pours it into clay moulds. Today I watched a new drum come out of its mould. Its face has a star with many rays, with birds and boats around it."
+   },
+   "maker": {
+    "vi": "Do trò chơi này sáng tác, không phải người xưa viết",
+    "en": "Invented by this game, not written by anyone of the time"
+   },
+   "date_made": {
+    "vi": "Viết ngày nay; kể chuyện khoảng 2.500 năm trước",
+    "en": "Written today; set about 2,500 years ago"
+   },
+   "made_year": 2000,
+   "event_year": null,
+   "event": {
+    "vi": "Không gắn với một sự kiện có năm",
+    "en": "Not tied to one dated event"
+   },
+   "can_prove": {
+    "vi": "Chỉ minh họa đời sống Đông Sơn mà hiện vật khảo cổ đã cho thấy, như đúc đồng và trống đồng.",
+    "en": "It only illustrates Dong Son life that archaeology already shows, such as bronze casting and drums."
+   },
+   "cannot_prove": {
+    "vi": "Không chứng minh điều gì: người viết và lá thư đều bịa, và văn hóa Đông Sơn chưa để lại chữ viết.",
+    "en": "It proves nothing: the writer and the letter are both invented, and the Dong Son culture left no writing."
+   },
+   "trap_prove": {
+    "vi": "Chứng minh một người thợ đúc thật đã viết lá thư này, vì lá thư kể rất chi tiết.",
+    "en": "It proves a real caster wrote this letter, because the letter is so detailed."
+   },
+   "trap_cannot": {
+    "vi": "Trò chơi bịa ra lá thư này để minh họa.",
+    "en": "The game invented this letter as an illustration."
+   },
+   "because": {
+    "vi": "Lá thư là chữ viết nhưng là hư cấu, viết ngày nay; Đông Sơn không để lại chữ.",
+    "en": "The letter is writing but it is fiction, written today; Dong Son left no writing."
+   },
+   "source": "letters.json letter l00_dongson (labelled FICTION); excavation.json / Lịch sử 6",
+   "trap_prove2": {
+    "vi": "Chứng minh người Đông Sơn đã biết viết thư, vì thư có nhắc đến trống đồng.",
+    "en": "It proves the Dong Son people wrote letters, because the letter mentions bronze drums."
+   },
+   "over_claim": {
+    "vi": "Cho biết tên một người thợ đúc đồng có thật thời Đông Sơn.",
+    "en": "It gives the name of a real Dong Son bronze caster."
+   },
+   "also_true": {
+    "vi": "Nó giúp hình dung việc đúc đồng khi đem so với hiện vật.",
+    "en": "It helps picture bronze casting when compared with real objects."
+   }
+  }
+ ],
+ "ladders": [
+  {
+   "id": "coloa",
+   "event": {
+    "vi": "Triệu Đà thu phục Âu Lạc (năm 179 TCN theo truyền thống, còn bàn)",
+    "en": "Zhao Tuo takes Au Lac (179 BC by tradition, debated)"
+   },
+   "event_year": -179,
+   "cards": [
+    "toanthu_coloa",
+    "shiji",
+    "linhnam"
+   ]
+  },
+  {
+   "id": "bachdang1288",
+   "event": {
+    "vi": "Trận Bạch Đằng năm 1288",
+    "en": "The Bach Dang battle of 1288"
+   },
+   "event_year": 1288,
+   "cards": [
+    "modern_map",
+    "stake_fields",
+    "toanthu_1288"
+   ]
+  }
+ ]
+}

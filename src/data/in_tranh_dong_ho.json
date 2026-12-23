@@ -1,0 +1,1502 @@
+{
+ "draft": true,
+ "layers": {
+  "key": {
+   "name": {
+    "vi": "Ván nét (đen)",
+    "en": "Outline block (black)"
+   },
+   "hatch": "solid",
+   "color": "2b1d14"
+  },
+  "vang": {
+   "name": {
+    "vi": "Ván vàng",
+    "en": "Yellow block"
+   },
+   "hatch": "dots",
+   "color": "e0a800"
+  },
+  "xanh": {
+   "name": {
+    "vi": "Ván xanh lá",
+    "en": "Green block"
+   },
+   "hatch": "horiz",
+   "color": "3c8d4f"
+  },
+  "do": {
+   "name": {
+    "vi": "Ván đỏ",
+    "en": "Red block"
+   },
+   "hatch": "diag",
+   "color": "c0392b"
+  },
+  "lam": {
+   "name": {
+    "vi": "Ván xanh lam",
+    "en": "Blue block"
+   },
+   "hatch": "cross",
+   "color": "2f5d9e"
+  }
+ },
+ "designs": [
+  {
+   "id": "ga",
+   "name": {
+    "vi": "Gà",
+    "en": "Rooster"
+   },
+   "order": [
+    "vang",
+    "xanh",
+    "do"
+   ],
+   "parts": [
+    {
+     "g": {
+      "e": [
+       24,
+       62,
+       5,
+       20,
+       -28
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "e": [
+       18,
+       72,
+       5,
+       19,
+       -52
+      ]
+     },
+     "c": "xanh"
+    },
+    {
+     "g": {
+      "e": [
+       30,
+       58,
+       4.5,
+       18,
+       -8
+      ]
+     },
+     "c": "xanh"
+    },
+    {
+     "g": {
+      "e": [
+       46,
+       82,
+       22,
+       16,
+       -8
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "e": [
+       44,
+       84,
+       11,
+       7,
+       -8
+      ]
+     },
+     "c": "xanh"
+    },
+    {
+     "g": {
+      "p": [
+       58,
+       76,
+       60,
+       58,
+       74,
+       58,
+       70,
+       82
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "e": [
+       68,
+       52,
+       8,
+       8,
+       0
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "e": [
+       64,
+       42,
+       3.4,
+       4,
+       0
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "e": [
+       69,
+       40,
+       3.4,
+       4.5,
+       0
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "e": [
+       74,
+       43,
+       3,
+       4,
+       0
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "p": [
+       75,
+       49,
+       87,
+       53,
+       75,
+       57
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "e": [
+       75,
+       62,
+       3,
+       5,
+       0
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "e": [
+       70,
+       50,
+       1.5,
+       1.5,
+       0
+      ]
+     },
+     "c": "key",
+     "nl": true
+    },
+    {
+     "g": {
+      "r": [
+       42,
+       96,
+       3,
+       20
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "r": [
+       54,
+       96,
+       3,
+       20
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "r": [
+       10,
+       116,
+       80,
+       6
+      ]
+     },
+     "c": "xanh"
+    },
+    {
+     "g": {
+      "p": [
+       20,
+       116,
+       23,
+       106,
+       26,
+       116
+      ]
+     },
+     "c": "xanh"
+    },
+    {
+     "g": {
+      "p": [
+       72,
+       116,
+       76,
+       104,
+       80,
+       116
+      ]
+     },
+     "c": "xanh"
+    }
+   ],
+   "card": {
+    "title": {
+     "vi": "Gà",
+     "en": "Rooster"
+    },
+    "text": {
+     "vi": "Gà và các con vật khác là đề tài quen thuộc của tranh Đông Hồ: nét viền đậm, mảng màu phẳng. Nhiều người đọc con gà như dấu hiệu của ngày mới và điều may mắn; cách hiểu có thể khác nhau.",
+     "en": "Roosters and other animals are familiar subjects of Dong Ho prints: strong outlines and flat colour. Many people read the rooster as a sign of a new day and good luck; readings can differ."
+    },
+    "label": "tradition",
+    "confidence": "low",
+    "source": [
+     "Wikipedia: Dong Ho painting (search lead)",
+     "VietnamNet: Dong Ho painting, art of daily life (search lead)"
+    ]
+   }
+  },
+  {
+   "id": "lon_am_duong",
+   "name": {
+    "vi": "Lợn âm dương",
+    "en": "Yin-yang pig"
+   },
+   "order": [
+    "vang",
+    "xanh",
+    "do"
+   ],
+   "parts": [
+    {
+     "g": {
+      "e": [
+       46,
+       78,
+       32,
+       22,
+       0
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "e": [
+       46,
+       78,
+       16,
+       16,
+       0
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "p": [
+       46,
+       62,
+       38,
+       64.1,
+       32.1,
+       70,
+       30,
+       78,
+       32.1,
+       86,
+       38,
+       91.9,
+       46,
+       94
+      ]
+     },
+     "c": "xanh"
+    },
+    {
+     "g": {
+      "e": [
+       52,
+       70,
+       2.5,
+       2.5,
+       0
+      ]
+     },
+     "c": "key",
+     "nl": true
+    },
+    {
+     "g": {
+      "e": [
+       40,
+       86,
+       2.5,
+       2.5,
+       0
+      ]
+     },
+     "c": "key",
+     "nl": true
+    },
+    {
+     "g": {
+      "e": [
+       80,
+       74,
+       13,
+       12,
+       0
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "e": [
+       91,
+       77,
+       5,
+       5.5,
+       0
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "p": [
+       73,
+       64,
+       74,
+       50,
+       85,
+       63
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "e": [
+       84,
+       71,
+       1.6,
+       1.6,
+       0
+      ]
+     },
+     "c": "key",
+     "nl": true
+    },
+    {
+     "g": {
+      "r": [
+       24,
+       96,
+       6,
+       18
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "r": [
+       36,
+       98,
+       6,
+       16
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "r": [
+       56,
+       98,
+       6,
+       16
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "r": [
+       68,
+       96,
+       6,
+       18
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "e": [
+       13,
+       74,
+       4,
+       7,
+       20
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "r": [
+       8,
+       114,
+       84,
+       6
+      ]
+     },
+     "c": "xanh"
+    }
+   ],
+   "card": {
+    "title": {
+     "vi": "Lợn âm dương",
+     "en": "Yin-yang pig"
+    },
+    "text": {
+     "vi": "\"Lợn âm dương\" là một đề tài nổi tiếng của tranh Đông Hồ. Vòng xoáy trên thân thường được hiểu là sự cân bằng của hai mặt âm và dương, nhưng các cách giải thích khác nhau. Con lợn trong game là hình vẽ gốc, không sao chép tác phẩm có thật.",
+     "en": "The \"yin-yang pig\" is one of the best-known Dong Ho subjects. The swirl on its body is usually read as the balance of yin and yang, but explanations differ. The game's pig is an original shape, not a copy of a real print."
+    },
+    "label": "tradition",
+    "confidence": "low",
+    "source": [
+     "Wikipedia: Dong Ho painting (search lead)",
+     "VietnamNet: Dong Ho folk paintings (search lead)"
+    ]
+   }
+  },
+  {
+   "id": "dam_cuoi_chuot",
+   "name": {
+    "vi": "Đám cưới chuột",
+    "en": "Mice wedding"
+   },
+   "order": [
+    "vang",
+    "xanh",
+    "do",
+    "lam"
+   ],
+   "parts": [
+    {
+     "g": {
+      "r": [
+       6,
+       64,
+       88,
+       3
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "p": [
+       34,
+       54,
+       38,
+       44,
+       50,
+       40,
+       62,
+       44,
+       66,
+       54
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "r": [
+       49,
+       54,
+       2,
+       10
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "p": [
+       56,
+       67,
+       70,
+       67,
+       66,
+       81,
+       60,
+       81
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "r": [
+       6,
+       114,
+       88,
+       6
+      ]
+     },
+     "c": "xanh"
+    },
+    {
+     "g": {
+      "e": [
+       20,
+       94,
+       7,
+       9,
+       0
+      ]
+     },
+     "c": "lam"
+    },
+    {
+     "g": {
+      "e": [
+       22,
+       80,
+       5.5,
+       5,
+       0
+      ]
+     },
+     "c": "lam"
+    },
+    {
+     "g": {
+      "e": [
+       19,
+       74,
+       2.8,
+       2.8,
+       0
+      ]
+     },
+     "c": "lam"
+    },
+    {
+     "g": {
+      "e": [
+       27,
+       80,
+       1.4,
+       1.4,
+       0
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "e": [
+       10,
+       104,
+       6,
+       1.6,
+       20
+      ]
+     },
+     "c": "lam"
+    },
+    {
+     "g": {
+      "r": [
+       16,
+       102,
+       2.5,
+       10
+      ]
+     },
+     "c": "lam"
+    },
+    {
+     "g": {
+      "r": [
+       22,
+       102,
+       2.5,
+       10
+      ]
+     },
+     "c": "lam"
+    },
+    {
+     "g": {
+      "e": [
+       24,
+       78.5,
+       1,
+       1,
+       0
+      ]
+     },
+     "c": "key",
+     "nl": true
+    },
+    {
+     "g": {
+      "e": [
+       50,
+       94,
+       7,
+       9,
+       0
+      ]
+     },
+     "c": "lam"
+    },
+    {
+     "g": {
+      "e": [
+       52,
+       80,
+       5.5,
+       5,
+       0
+      ]
+     },
+     "c": "lam"
+    },
+    {
+     "g": {
+      "e": [
+       49,
+       74,
+       2.8,
+       2.8,
+       0
+      ]
+     },
+     "c": "lam"
+    },
+    {
+     "g": {
+      "e": [
+       57,
+       80,
+       1.4,
+       1.4,
+       0
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "e": [
+       40,
+       104,
+       6,
+       1.6,
+       20
+      ]
+     },
+     "c": "lam"
+    },
+    {
+     "g": {
+      "r": [
+       46,
+       102,
+       2.5,
+       10
+      ]
+     },
+     "c": "lam"
+    },
+    {
+     "g": {
+      "r": [
+       52,
+       102,
+       2.5,
+       10
+      ]
+     },
+     "c": "lam"
+    },
+    {
+     "g": {
+      "e": [
+       54,
+       78.5,
+       1,
+       1,
+       0
+      ]
+     },
+     "c": "key",
+     "nl": true
+    },
+    {
+     "g": {
+      "e": [
+       80,
+       94,
+       7,
+       9,
+       0
+      ]
+     },
+     "c": "lam"
+    },
+    {
+     "g": {
+      "e": [
+       82,
+       80,
+       5.5,
+       5,
+       0
+      ]
+     },
+     "c": "lam"
+    },
+    {
+     "g": {
+      "e": [
+       79,
+       74,
+       2.8,
+       2.8,
+       0
+      ]
+     },
+     "c": "lam"
+    },
+    {
+     "g": {
+      "e": [
+       87,
+       80,
+       1.4,
+       1.4,
+       0
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "e": [
+       70,
+       104,
+       6,
+       1.6,
+       20
+      ]
+     },
+     "c": "lam"
+    },
+    {
+     "g": {
+      "r": [
+       76,
+       102,
+       2.5,
+       10
+      ]
+     },
+     "c": "lam"
+    },
+    {
+     "g": {
+      "r": [
+       82,
+       102,
+       2.5,
+       10
+      ]
+     },
+     "c": "lam"
+    },
+    {
+     "g": {
+      "e": [
+       84,
+       78.5,
+       1,
+       1,
+       0
+      ]
+     },
+     "c": "key",
+     "nl": true
+    }
+   ],
+   "card": {
+    "title": {
+     "vi": "Đám cưới chuột",
+     "en": "Mice wedding"
+    },
+    "text": {
+     "vi": "\"Đám cưới chuột\" là một đề tài rất nổi tiếng. Có cách đọc cho rằng đó là lời nhận xét nhẹ nhàng, hóm hỉnh về chuyện lễ vật và quyền thế; người nghiên cứu và nghệ nhân có thể hiểu khác, và không ai khẳng định chắc ý định của người thợ xưa. Đoàn chuột trong game là hình vẽ gốc.",
+     "en": "\"Mice wedding\" is a very famous subject. One reading takes it as a gentle, humorous comment on gifts and power; researchers and craftspeople may read it differently, and nobody can say for sure what the original makers meant. The game's mice are an original drawing."
+    },
+    "label": "disputed",
+    "confidence": "low",
+    "source": [
+     "Wikipedia: Dong Ho painting (search lead)",
+     "VietnamNet: Dong Ho paintings reveal folk culture (search lead)"
+    ]
+   }
+  },
+  {
+   "id": "vinh_hoa_phu_quy",
+   "name": {
+    "vi": "Vinh hoa - Phú quý",
+    "en": "Honour and wealth"
+   },
+   "order": [
+    "vang",
+    "xanh",
+    "do",
+    "lam"
+   ],
+   "parts": [
+    {
+     "g": {
+      "e": [
+       40,
+       34,
+       12,
+       12,
+       0
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "e": [
+       40,
+       21,
+       5,
+       5,
+       0
+      ]
+     },
+     "c": "lam"
+    },
+    {
+     "g": {
+      "e": [
+       33,
+       38,
+       2.6,
+       2.6,
+       0
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "e": [
+       47,
+       38,
+       2.6,
+       2.6,
+       0
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "e": [
+       36,
+       33,
+       1.3,
+       1.3,
+       0
+      ]
+     },
+     "c": "key",
+     "nl": true
+    },
+    {
+     "g": {
+      "e": [
+       44,
+       33,
+       1.3,
+       1.3,
+       0
+      ]
+     },
+     "c": "key",
+     "nl": true
+    },
+    {
+     "g": {
+      "e": [
+       40,
+       66,
+       15,
+       20,
+       0
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "r": [
+       32,
+       84,
+       5,
+       22
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "r": [
+       43,
+       84,
+       5,
+       22
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "e": [
+       62,
+       94,
+       22,
+       10,
+       -15
+      ]
+     },
+     "c": "lam"
+    },
+    {
+     "g": {
+      "p": [
+       82,
+       92,
+       96,
+       84,
+       94,
+       102
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "e": [
+       52,
+       91,
+       1.3,
+       1.3,
+       0
+      ]
+     },
+     "c": "key",
+     "nl": true
+    },
+    {
+     "g": {
+      "e": [
+       76,
+       50,
+       4,
+       9,
+       -20
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "e": [
+       84,
+       50,
+       4,
+       9,
+       20
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "e": [
+       80,
+       48,
+       4,
+       10,
+       0
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "r": [
+       79,
+       58,
+       2,
+       24
+      ]
+     },
+     "c": "xanh"
+    },
+    {
+     "g": {
+      "e": [
+       86,
+       72,
+       8,
+       4,
+       20
+      ]
+     },
+     "c": "xanh"
+    },
+    {
+     "g": {
+      "e": [
+       40,
+       118,
+       30,
+       6,
+       0
+      ]
+     },
+     "c": "xanh"
+    }
+   ],
+   "card": {
+    "title": {
+     "vi": "Vinh hoa - Phú quý",
+     "en": "Honour and wealth"
+    },
+    "text": {
+     "vi": "Tranh chúc tụng, gửi lời cầu mong một đời sống đủ đầy và được kính trọng, là một nhóm đề tài của tranh Đông Hồ. Cậu bé, con cá và bông sen trong game là bố cục gốc của trò chơi, lấy cảm hứng từ thể loại chứ không chép tranh thật.",
+     "en": "Wishing prints, hoping for a comfortable life and respect, are one group of Dong Ho subjects. The child, fish and flower in the game are the game's own composition, inspired by the genre and not copied from a real print."
+    },
+    "label": "tradition",
+    "confidence": "low",
+    "source": [
+     "Wikipedia: Dong Ho painting (search lead)",
+     "VietnamNet: Dong Ho painting, art of daily life (search lead)"
+    ]
+   }
+  },
+  {
+   "id": "tet",
+   "name": {
+    "vi": "Tranh Tết",
+    "en": "Tet print"
+   },
+   "order": [
+    "vang",
+    "xanh",
+    "do"
+   ],
+   "parts": [
+    {
+     "g": {
+      "r": [
+       31,
+       100,
+       38,
+       6
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "r": [
+       34,
+       106,
+       32,
+       14
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "e": [
+       50,
+       88,
+       2.6,
+       16,
+       0
+      ]
+     },
+     "c": "xanh"
+    },
+    {
+     "g": {
+      "e": [
+       40,
+       68,
+       2.4,
+       16,
+       35
+      ]
+     },
+     "c": "xanh"
+    },
+    {
+     "g": {
+      "e": [
+       62,
+       66,
+       2.4,
+       18,
+       -35
+      ]
+     },
+     "c": "xanh"
+    },
+    {
+     "g": {
+      "e": [
+       34,
+       50,
+       2.2,
+       12,
+       -20
+      ]
+     },
+     "c": "xanh"
+    },
+    {
+     "g": {
+      "e": [
+       68,
+       46,
+       2.2,
+       12,
+       25
+      ]
+     },
+     "c": "xanh"
+    },
+    {
+     "g": {
+      "e": [
+       30,
+       40,
+       5,
+       5,
+       0
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "e": [
+       42,
+       56,
+       5,
+       5,
+       0
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "e": [
+       62,
+       40,
+       5,
+       5,
+       0
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "e": [
+       72,
+       52,
+       5,
+       5,
+       0
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "e": [
+       50,
+       34,
+       5,
+       5,
+       0
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "e": [
+       28,
+       62,
+       4.5,
+       4.5,
+       0
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "e": [
+       70,
+       70,
+       4.5,
+       4.5,
+       0
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "e": [
+       54,
+       56,
+       4,
+       4,
+       0
+      ]
+     },
+     "c": "do"
+    },
+    {
+     "g": {
+      "e": [
+       30,
+       40,
+       1.2,
+       1.2,
+       0
+      ]
+     },
+     "c": "key",
+     "nl": true
+    },
+    {
+     "g": {
+      "e": [
+       62,
+       40,
+       1.2,
+       1.2,
+       0
+      ]
+     },
+     "c": "key",
+     "nl": true
+    },
+    {
+     "g": {
+      "e": [
+       50,
+       34,
+       1.2,
+       1.2,
+       0
+      ]
+     },
+     "c": "key",
+     "nl": true
+    },
+    {
+     "g": {
+      "e": [
+       48,
+       74,
+       5,
+       2.5,
+       30
+      ]
+     },
+     "c": "xanh"
+    },
+    {
+     "g": {
+      "e": [
+       56,
+       80,
+       5,
+       2.5,
+       -30
+      ]
+     },
+     "c": "xanh"
+    },
+    {
+     "g": {
+      "p": [
+       14,
+       96,
+       26,
+       108,
+       14,
+       120,
+       2,
+       108
+      ]
+     },
+     "c": "xanh"
+    },
+    {
+     "g": {
+      "r": [
+       13,
+       98,
+       2,
+       20
+      ]
+     },
+     "c": "key",
+     "nl": true
+    },
+    {
+     "g": {
+      "r": [
+       4,
+       107,
+       20,
+       2
+      ]
+     },
+     "c": "key",
+     "nl": true
+    },
+    {
+     "g": {
+      "e": [
+       82,
+       106,
+       6,
+       6,
+       0
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "e": [
+       90,
+       98,
+       4.5,
+       4.5,
+       0
+      ]
+     },
+     "c": "vang"
+    },
+    {
+     "g": {
+      "e": [
+       78,
+       92,
+       4,
+       4,
+       0
+      ]
+     },
+     "c": "vang"
+    }
+   ],
+   "card": {
+    "title": {
+     "vi": "Tranh Tết",
+     "en": "Tet print"
+    },
+    "text": {
+     "vi": "Tranh Đông Hồ thường được nhắc đến như món đồ trang trí nhà dịp Tết. Cành đào, bánh chưng và quất trong game là hình vẽ gốc của trò chơi.",
+     "en": "Dong Ho prints are often mentioned as home decoration for Tet. The peach branch, banh chung and kumquats in the game are an original drawing."
+    },
+    "label": "tradition",
+    "confidence": "low",
+    "source": [
+     "VietnamNet: Dong Ho painting, art of daily life (search lead)",
+     "Wikipedia: Dong Ho painting (search lead)"
+    ]
+   }
+  }
+ ],
+ "origin": {
+  "text": {
+   "vi": "Tranh khắc gỗ Đông Hồ là nghề của làng Đông Hồ (Bắc Ninh). Người ta nói nghề đã có từ hàng trăm năm; không có năm bắt đầu chính xác.",
+   "en": "Dong Ho woodblock printing is the craft of Dong Ho village (Bac Ninh). It is said to be centuries old; there is no exact start date."
+  },
+  "label": "tradition",
+  "confidence": "medium",
+  "source": [
+   "UNESCO ICH item 01737 (ich.unesco.org/en/RL/01737)",
+   "Vietnamnews, Dec 2025 (UNESCO listing)"
+  ]
+ }
+}
