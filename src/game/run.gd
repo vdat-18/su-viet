@@ -5,10 +5,12 @@ extends Node2D
 
 const Eras := preload("res://src/game/eras.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const HudSkin := preload("res://src/game/hud_skin.gd")
 const Pal := preload("res://src/core/palette.gd")
 const Journal := preload("res://src/core/journal.gd")
 const Haptics := preload("res://src/core/haptics.gd")
 const W := 1280.0
+const MODAL_Z := 20   # modals, briefing: above the HUD texts (z 1)
 const H := 720.0
 const PREP_TIME := 16.0
 const RISE_TIME := 20.0
@@ -163,7 +165,8 @@ var _bank_pt := PackedVector2Array()
 var _bank_pb := PackedVector2Array()
 var _bank_lt := PackedVector2Array()
 var _bank_lb := PackedVector2Array()
-var _waves: Array = []
+var _waves: PackedVector2Array = PackedVector2Array()   # segment endpoints of the nine wave lines (one draw_multiline)
+var _bank_segs := PackedVector2Array()
 var hud: CanvasLayer
 var ui: Control
 var hud_phase: Label
@@ -215,13 +218,38 @@ class Minimap extends Control:
 
 	func _process(d: float) -> void:
 		_acc += d / maxf(Engine.time_scale, 0.01)
-		if _acc >= 0.05:  # 20 Hz is plenty for a 224 px map
+		if _acc >= 0.1:  # 10 Hz is plenty for a 224 px map
 			_acc = 0.0
 			queue_redraw()
 
 	func _draw() -> void:
 		var sz := size
 		var k := Vector2(sz.x / run.WW, sz.y / run.WH)
+		var fast := HudSkin.map_ready()  # quads of the HUD atlas: the whole map is one batch
+		if not fast:
+			_draw_plain(sz, k)
+			return
+		HudSkin.fill_rect(self, Rect2(Vector2.ZERO, sz), Color(0.95, 0.88, 0.7, 0.78))
+		HudSkin.frame_rect(self, Rect2(Vector2.ZERO, sz), Color(0.23, 0.14, 0.09), 2.0)
+		if run.cam:
+			var c: Vector2 = run.cam.get_screen_center_position()
+			HudSkin.frame_rect(self, Rect2((c - Vector2(640, 360)) * k, Vector2(1280, 720) * k), Color(0.23, 0.14, 0.09, 0.7), 1.5)
+		if run.target and run.target.hp > 0.0:
+			HudSkin.fill_rect(self, Rect2(run.target.position * k - Vector2(5, 5), Vector2(10, 10)), Color(0.2, 0.35, 0.8))
+		for sc in run.scrolls:
+			HudSkin.disc(self, sc["p"] * k, 3.5, Color(0.95, 0.7, 0.1))
+		if run.army:
+			for a in run.army.allies:
+				if is_instance_valid(a):
+					HudSkin.disc(self, a.position * k, 2.5, Color(0.15, 0.6, 0.2))
+		for e in run.enemies:
+			if is_instance_valid(e) and not (run.fog and e.fog_alpha < 0.5):
+				HudSkin.disc(self, e.position * k, 6.0 if e.is_boss else 3.0, Color(0.8, 0.1, 0.08))
+		# the hero: a gold dot with a thin ink rim (ink disc, gold disc on top)
+		HudSkin.disc(self, run.player.position * k, 5.25, Color(0.2, 0.1, 0.05))
+		HudSkin.disc(self, run.player.position * k, 3.75, Color(0.95, 0.75, 0.1))
+
+	func _draw_plain(sz: Vector2, k: Vector2) -> void:
 		draw_rect(Rect2(Vector2.ZERO, sz), Color(0.95, 0.88, 0.7, 0.78))
 		draw_rect(Rect2(Vector2.ZERO, sz), Color(0.23, 0.14, 0.09), false, 2.0)
 		if run.cam:
@@ -376,6 +404,7 @@ func _ready() -> void:
 	_adapt_setup()
 	var brief = _module("res://src/game/briefing.gd") if not bot and not endless and not short and not boss_only and not args.has("no_brief") else null
 	if brief:
+		brief.z_index = MODAL_Z
 		hud.add_child(brief)
 		brief.done.connect(func(choice: String):
 			briefing_choice = choice
@@ -1992,12 +2021,16 @@ func _draw_banks(c: Node2D) -> void:
 		_bank_pb = pb
 		_bank_lt = pt.slice(1, n + 1)
 		_bank_lb = pb.slice(1, n + 1)
+		_bank_segs = PackedVector2Array()   # the two wet edges as segment pairs: one draw instead of two polylines
+		for ln in [_bank_lt, _bank_lb]:
+			for i in range(1, ln.size()):
+				_bank_segs.append(ln[i - 1])
+				_bank_segs.append(ln[i])
 	var mud := Color(0.46, 0.34, 0.2, 0.95)
 	var wet := Color(0.3, 0.22, 0.14, 0.85)
 	c.draw_colored_polygon(_bank_pt, mud)
 	c.draw_colored_polygon(_bank_pb, mud)
-	c.draw_polyline(_bank_lt, wet, 6.0)
-	c.draw_polyline(_bank_lb, wet, 6.0)
+	c.draw_multiline(_bank_segs, wet, 6.0)
 
 
 ## Nine faint wave lines. The wave moves 0.07 rad per 20 Hz step, so the polylines are rebuilt every third frame only.
@@ -2005,18 +2038,19 @@ func _draw_waves(c: Node2D) -> void:
 	if _waves.is_empty() or Engine.get_process_frames() % 3 == 0:
 		var tt := Time.get_ticks_msec() * 0.001
 		var cols := int(WW / 40.0) + 2
-		_waves.resize(9)
+		_waves.resize(9 * (cols - 1) * 2)   # segment endpoints: nine lines as ONE draw_multiline (nine polylines were nine draws)
+		var n := 0
 		for i in 9:
 			var y := 120.0 + i * 62.0
-			var pts: PackedVector2Array = _waves[i] if _waves[i] is PackedVector2Array else PackedVector2Array()
-			pts.resize(cols)
-			for k in cols:
+			var prev := Vector2(0.0, y + sin(tt * 1.4 + i) * 6.0)
+			for k in range(1, cols):
 				var xx := k * 40.0
-				pts[k] = Vector2(xx, y + sin(xx * 0.02 + tt * 1.4 + i) * 6.0)
-			_waves[i] = pts
-	var col := Color(1, 1, 1, 0.10)
-	for pts in _waves:
-		c.draw_polyline(pts, col, 3.0)
+				var cur := Vector2(xx, y + sin(xx * 0.02 + tt * 1.4 + i) * 6.0)
+				_waves[n] = prev
+				_waves[n + 1] = cur
+				n += 2
+				prev = cur
+	c.draw_multiline(_waves, Color(1, 1, 1, 0.10), 3.0)
 
 
 func draw_overlay(o: Node2D) -> void:
@@ -2104,12 +2138,12 @@ func _build_hud() -> void:
 	var hp_row := HBoxContainer.new()
 	hp_row.add_theme_constant_override("separation", 8)
 	hp_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hp_row.add_child(UI.icon("heart", 30.0))
+	hp_row.add_child(HudSkin.icon("heart", 30.0))
 	hud_hp = ProgressBar.new()
 	hud_hp.custom_minimum_size = Vector2(240, 24)
 	hud_hp.show_percentage = false
-	hud_hp.add_theme_stylebox_override("fill", UI.box(Pal.pick("bad", Color("d8402a")), UI.INK, 8, 2, 0))
-	hud_hp.add_theme_stylebox_override("background", UI.box(Color(0, 0, 0, 0.55), UI.INK, 8, 2, 0))
+	hud_hp.add_theme_stylebox_override("fill", HudSkin.box(Pal.pick("bad", Color("d8402a")), UI.INK, 8, 2, 0))
+	hud_hp.add_theme_stylebox_override("background", HudSkin.box(Color(0, 0, 0, 0.55), UI.INK, 8, 2, 0))
 	hp_row.add_child(hud_hp)
 	hud_hp_text = UI.label("", 18, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
 	hud_hp_text.add_theme_font_override("font", UI.FONT_STRONG)
@@ -2119,15 +2153,15 @@ func _build_hud() -> void:
 	row.add_theme_constant_override("separation", 18)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top.add_child(row)
-	var merit_box := UI.hud_stat("coin", UI.GOLD)
-	var stakes_box := UI.hud_stat("stake")
+	var merit_box := HudSkin.stat("coin", UI.GOLD)
+	var stakes_box := HudSkin.stat("stake")
 	hud_merit = merit_box.get_meta("value")
 	hud_stakes = stakes_box.get_meta("value")
 	hud_stakes_box = stakes_box
 	hud_cycle = UI.label("", 18, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
 	for n in [merit_box, stakes_box, hud_cycle]:
 		row.add_child(n)
-	var top_plate := UI.hud_plate(top)
+	var top_plate := HudSkin.plate(top)
 	top_plate.position = Vector2(12, 8)
 	ui.add_child(top_plate)
 	# tide gauge (top centre)
@@ -2141,10 +2175,10 @@ func _build_hud() -> void:
 	hud_tide.custom_minimum_size = Vector2(440, 18)
 	hud_tide.show_percentage = false
 	hud_tide.max_value = 1.0
-	hud_tide.add_theme_stylebox_override("fill", UI.box(Color("3b6fb5"), UI.INK, 8, 2, 0))
-	hud_tide.add_theme_stylebox_override("background", UI.box(Color("6b4a2a"), UI.INK, 8, 2, 0))
+	hud_tide.add_theme_stylebox_override("fill", HudSkin.box(Color("3b6fb5"), UI.INK, 8, 2, 0))
+	hud_tide.add_theme_stylebox_override("background", HudSkin.box(Color("6b4a2a"), UI.INK, 8, 2, 0))
 	tut_box = PanelContainer.new()
-	tut_box.add_theme_stylebox_override("panel", UI.box(Color(UI.PAPER, 0.94), UI.RED, 14, 4, 16))
+	tut_box.add_theme_stylebox_override("panel", HudSkin.box(Color(UI.PAPER, 0.94), UI.RED, 14, 4, 16))
 	tut_box.position = Vector2(W * 0.5 - 330, H * 0.68)
 	tut_box.custom_minimum_size = Vector2(660, 0)
 	tut_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2159,6 +2193,7 @@ func _build_hud() -> void:
 		tut = -1
 		Save.mark_seen("tutorial_controls"), Vector2(180, 52 if hud_touchy else 44))
 	tut_skip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	HudSkin.button(tut_skip)
 	tut_vb.add_child(tut_skip)
 	tut_box.visible = false
 	hud_hint = UI.label("", 18, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
@@ -2168,7 +2203,7 @@ func _build_hud() -> void:
 	if tide_mode:
 		tb.add_child(hud_tide)
 	tb.add_child(hud_hint)
-	var tb_plate := UI.hud_plate(tb)
+	var tb_plate := HudSkin.plate(tb)
 	tb_plate.position = Vector2(W * 0.5 - 240, 6)
 	ui.add_child(tb_plate)
 	ui.add_child(tut_box)
@@ -2184,8 +2219,8 @@ func _build_hud() -> void:
 	hud_boss.position = Vector2(W * 0.5 - 300, H - 64)
 	hud_boss.custom_minimum_size = Vector2(600, 24)
 	hud_boss.show_percentage = false
-	hud_boss.add_theme_stylebox_override("fill", UI.box(Pal.pick("bad", UI.RED), UI.INK, 8, 2, 0))
-	hud_boss.add_theme_stylebox_override("background", UI.box(Color(0, 0, 0, 0.55), UI.INK, 8, 2, 0))
+	hud_boss.add_theme_stylebox_override("fill", HudSkin.box(Pal.pick("bad", UI.RED), UI.INK, 8, 2, 0))
+	hud_boss.add_theme_stylebox_override("background", HudSkin.box(Color(0, 0, 0, 0.55), UI.INK, 8, 2, 0))
 	hud_boss.visible = false
 	ui.add_child(hud_boss)
 	# banner
@@ -2220,6 +2255,7 @@ func _build_hud() -> void:
 			if phase == "prep" and state == "play":
 				_set_phase("rise"), Vector2(210, 72 if touchy else 52))
 		# on touch screens the corner belongs to the thumb buttons, so the ready button sits left of them
+		HudSkin.button(ready_btn)
 		ready_btn.position = Vector2(W - 440, H - 250) if touchy else Vector2(W - 240, H - 76)
 		ready_btn.visible = false
 		ui.add_child(ready_btn)
@@ -2246,6 +2282,7 @@ func _build_hud() -> void:
 			var b := UI.button(c[1] + Loc.t("cmd_" + cmd), func(): _command(cmd), Vector2(180, 64 if touchy else 48))
 			b.add_theme_font_size_override("font_size", 19)
 			b.set_meta("cmd", cmd)
+			HudSkin.button(b)
 			b.focus_mode = Control.FOCUS_NONE
 			cr.add_child(b)
 			hud_cmd.append(b)
@@ -2264,18 +2301,25 @@ func _build_hud() -> void:
 		var ally_row := HBoxContainer.new()
 		ally_row.alignment = BoxContainer.ALIGNMENT_END
 		ally_row.add_theme_constant_override("separation", 6)
-		ally_row.add_child(UI.icon("shield", 26.0))
+		ally_row.add_child(HudSkin.icon("shield", 26.0))
 		ally_row.add_child(hud_allies)
 		info.add_child(ally_row)
 	info.add_child(hud_rule)
-	hud_info = UI.hud_plate(info)
+	hud_info = HudSkin.plate(info)
 	hud_info.position = Vector2(W - 380, 10)
 	hud_info.custom_minimum_size = Vector2(180, 0)
 	ui.add_child(hud_info)
 	# pause button
 	var pb := UI.button("II", func(): _open_pause(), Vector2(72, 64) if touchy else Vector2(52, 44))
+	HudSkin.button(pb)
 	pb.position = Vector2(W - 92, 8) if touchy else Vector2(W - 72, 12)
 	ui.add_child(pb)
+	# All HUD texts share z 1: they sit after every plate, icon and bar, so the glyph quads of the whole HUD batch into one or two draws
+	# instead of being split by each plate and icon between them.
+	HudSkin.flush()
+	for l in [hud_hp_text, hud_merit, hud_stakes, hud_cycle, hud_phase, hud_hint, hud_boss_name, banner, tut_lbl, bark_text, hud_allies, hud_rule]:
+		if l:
+			l.z_index = 1
 
 
 func _update_hud() -> void:
@@ -2470,6 +2514,7 @@ func _open_pause() -> void:
 	vb.add_child(quit_btn)
 	pn.add_child(vb)
 	c.add_child(pn)
+	m.z_index = MODAL_Z  # above the HUD texts, which sit on z 1 so they batch
 	ui.add_child(m)
 	modal = m
 
@@ -2507,6 +2552,7 @@ func _open_quiz() -> void:
 		panel.queue_free()
 		modal = null
 		_open_upgrades())
+	panel.z_index = MODAL_Z
 	ui.add_child(panel)
 	modal = panel
 	if bot:
@@ -2527,6 +2573,7 @@ func _open_upgrades() -> void:
 		panel.queue_free()
 		modal = null
 		_begin_cycle())
+	panel.z_index = MODAL_Z
 	ui.add_child(panel)
 	modal = panel
 	state = "choice"
@@ -2666,6 +2713,7 @@ func _end_endless() -> void:
 	var pn := UI.panel()
 	pn.add_child(vb)
 	c.add_child(pn)
+	m.z_index = MODAL_Z  # above the HUD texts, which sit on z 1 so they batch
 	ui.add_child(m)
 	modal = m
 
@@ -2699,6 +2747,7 @@ func _end_short(win: bool) -> void:
 	var pn := UI.panel()
 	pn.add_child(vb)
 	c.add_child(pn)
+	m.z_index = MODAL_Z  # above the HUD texts, which sit on z 1 so they batch
 	ui.add_child(m)
 	modal = m
 
@@ -2767,6 +2816,7 @@ func _open_helper_offer() -> void:
 	var pn := UI.panel()
 	pn.add_child(vb)
 	c.add_child(pn)
+	m.z_index = MODAL_Z  # above the HUD texts, which sit on z 1 so they batch
 	ui.add_child(m)
 	modal = m
 
@@ -2815,3 +2865,4 @@ func _open_card_review(pause_panel: Control) -> void:
 	UI.full(cc)
 	cc.add_child(pn)
 	holder.get_parent().add_child(cc)
+

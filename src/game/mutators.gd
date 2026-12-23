@@ -146,5 +146,6 @@ func on_end(win: bool) -> void:
 	var pn := UI.panel()
 	pn.add_child(vb)
 	c.add_child(pn)
+	m.z_index = 20
 	run.ui.add_child(m)
 	run.modal = m

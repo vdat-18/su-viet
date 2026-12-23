@@ -19,7 +19,7 @@ func _initialize() -> void:
 	var saved_path: String = str(_save.path)
 	_save.path = "user://_battle_frame_cost_tests_save.json"
 	_save.d = _save._defaults()
-	for t in [test_ring_helpers, test_quad_helpers, test_shadows_gating, test_battle_static_layers]:
+	for t in [test_ring_helpers, test_quad_helpers, test_shadows_gating, test_battle_static_layers, test_hud_skin]:
 		var errs: Array = []
 		await t.call(errs)
 		for m in errs:
@@ -176,3 +176,25 @@ func test_battle_static_layers(errs: Array) -> void:
 		errs.append("a floating text did not redraw the overlay")
 	r.queue_free()
 	await _frames(2)
+
+
+func test_hud_skin(errs: Array) -> void:
+	var HudSkin = load("res://src/game/hud_skin.gd")   # loaded late: it needs the Sfx autoload through UI
+	var b = HudSkin.box(Color(0, 0, 0, 0.5), Color.WHITE, 12, 2, 12)
+	if not (b is StyleBox) or b is StyleBoxFlat:
+		errs.append("the plate must be baked into the atlas, not a StyleBoxFlat")
+	var again = HudSkin.box(Color(0, 0, 0, 0.5), Color.WHITE, 12, 2, 12)
+	if again.region != b.region:
+		errs.append("a box baked twice must reuse its atlas region")
+	var ic: Control = HudSkin.icon("heart", 30.0)
+	root.add_child(ic)
+	await _frames(2)   # draws without errors
+	if ic.custom_minimum_size != Vector2(30, 30):
+		errs.append("icon size changed")
+	ic.queue_free()
+	var btn: Button = HudSkin.button(Button.new())
+	if btn.z_index != 1 or btn.get_child_count() != 1:
+		errs.append("a HUD button sits on z 1 with its face as a child")
+	btn.free()
+	if not HudSkin.map_ready():
+		errs.append("the minimap pieces must fit in the atlas")
