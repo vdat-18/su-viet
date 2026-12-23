@@ -59,6 +59,7 @@ func _cases(scenes: Dictionary) -> Array:
 	var b := {"back": "settings"}
 	var c: Array = [
 		["story", {"episode": ep1, "beats": "intro", "then": "run"}, "intro"],
+		["story", {"beats": "prologue", "then": "menu"}, "prologue"],
 		["run", {"episode": ep1}, "brief"],
 		["results", {"episode": ep1, "win": true, "stars": 2, "kills": 12, "quiz_right": 3, "quiz_total": 4, "merit": 20, "time": 95}, "win"],
 		["results", {"episode": ep1, "win": false}, "lose"],
