@@ -10,7 +10,7 @@ var _fail := 0
 func _initialize() -> void:
 	await process_frame
 	P = load("res://src/core/platform.gd")
-	var tests: Array[Callable] = [t_kind, t_defaults, t_pace, t_idle_routes, t_install, t_hints, t_settings, t_web_fps]
+	var tests: Array[Callable] = [t_kind, t_defaults, t_pace, t_idle_routes, t_install, t_hints, t_settings, t_web_fps, t_screen_busy]
 	for t in tests:
 		var errs: Array = t.call()
 		for m in errs:
@@ -116,4 +116,25 @@ func t_settings() -> Array:
 			e.append("project.godot lacks " + line)
 	if not root.has_node("PlatformSetup"):
 		e.append("autoload not loaded")
+	return e
+
+
+func t_screen_busy() -> Array:
+	var e: Array = []
+	if P.screen_busy({}):
+		e.append("empty description must be idle")
+	for k in ["processing", "anim", "particles", "timers", "tweens", "shaders"]:
+		if not P.screen_busy({k: 1}):
+			e.append(k + " must keep a screen busy")
+	if not P.screen_busy({"capped": true}):
+		e.append("a capped scan must count as busy")
+	if not P.screen_busy({"forced": true, "says": 1}):
+		e.append("forced beats platform_idle")
+	if P.screen_busy({"says": 1, "processing": 3, "tweens": 2}):
+		e.append("platform_idle() true is trusted")
+	if not P.screen_busy({"says": 0}):
+		e.append("platform_idle() false is busy")
+	for s: String in P.ALWAYS_ACTIVE:
+		if bool(P.pace(s, 0.0, true, true)["low"]):
+			e.append(s + " must never rest")
 	return e

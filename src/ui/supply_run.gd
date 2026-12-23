@@ -978,3 +978,8 @@ func _unhandled_key_input(e: InputEvent) -> void:
 		used = false
 	if used:
 		get_viewport().set_input_as_handled()
+
+
+## Platform: nothing animates unless the days are running (see Platform.screen_busy).
+func platform_idle() -> bool:
+	return not running or s.is_empty() or _result_shown or not _in_play

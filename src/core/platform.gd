@@ -24,6 +24,11 @@ const IDLE_SCREENS := ["menu", "settings", "explore", "journey", "timeline", "co
 	"share_card", "privacy_page", "bingo", "mapquiz", "spotdiff", "surprise", "stickers", "colouring",
 	"village", "quests", "grade", "kidstory", "tutor_screen", "relations", "world_time", "old_names",
 	"cause_effect", "guess_year", "crossroads", "storyline", "access_panel"]
+## Screens forced to full rate whatever the detector says (script file name). Reason: real-time play or audio sync that
+## the node scan cannot see (story/listen: voice and subtitles timed by the audio clock; run: the whole game loop;
+## certificate: animated seal and confetti). Everything else (drum, blitz, river ...) is decided by the scan.
+const ALWAYS_ACTIVE := ["run", "story", "listen", "certificate"]
+const SCAN_CAP := 2000       # nodes visited per scan; more than that counts as busy
 const ROOT_SCREENS := ["menu", "first_run"]  # Android back leaves the app from these
 
 const POLL_SEC := 0.25
@@ -137,13 +142,93 @@ static func show_keys() -> bool:
 # ---------------------------------------------------------------- running
 ## Pure: {low: redraw only on change, fps: frame cap, awake: keep the screen on}.
 static func pace(screen: String, quiet_seconds: float, focused: bool, screen_idle: bool = false) -> Dictionary:
-	var idle := IDLE_SCREENS.has(screen) or screen_idle  # screen_idle: the screen itself says nothing animates right now
+	var idle := (IDLE_SCREENS.has(screen) or screen_idle) and not ALWAYS_ACTIVE.has(screen)  # screen_idle: the screen itself says nothing animates right now
 	var fps := FPS_ACTIVE
 	if not focused:
 		fps = FPS_BACKGROUND
 	elif idle and quiet_seconds >= REST_AFTER:
 		fps = FPS_RESTING
 	return {"low": idle, "fps": fps, "awake": not idle}
+
+
+## Pure: does a screen, described by `d`, need full-rate rendering? Keys (all optional, default 0 / false):
+## forced (script in ALWAYS_ACTIVE), says (-1 screen has no platform_idle(), 0 it says busy, 1 it says idle),
+## processing, anim (playing AnimationPlayer / AnimatedSprite2D / video), particles (emitting), timers (fast running
+## Timers), tweens (running Tweens), shaders (TIME-driven shaders), capped (the scan hit SCAN_CAP).
+static func screen_busy(d: Dictionary) -> bool:
+	if bool(d.get("forced", false)):
+		return true
+	var says := int(d.get("says", -1))
+	if says >= 0:
+		return says == 0  # the screen knows best, both ways
+	if bool(d.get("capped", false)):
+		return true
+	for k in ["processing", "anim", "particles", "timers", "tweens", "shaders"]:
+		if int(d.get(k, 0)) > 0:
+			return true
+	return false
+
+
+static var _shader_time := {}  # Shader -> bool, whether its code uses TIME
+
+
+## The subtree walk behind screen_busy(): counts what keeps a screen animating. `tweens` is the running Tween count
+## (SceneTree-wide: a toast or fade owned by an autoload needs frames too).
+static func scan(root: Node, cap: int = SCAN_CAP) -> Dictionary:
+	var d := {"processing": 0, "anim": 0, "particles": 0, "timers": 0, "tweens": 0, "shaders": 0, "capped": false, "nodes": 0}
+	if root == null or not is_instance_valid(root):
+		return d
+	var stack: Array[Node] = [root]
+	var n := 0
+	while not stack.is_empty():
+		var nd: Node = stack.pop_back()
+		n += 1
+		if n > cap:
+			d["capped"] = true
+			break
+		if nd.is_processing() or nd.is_physics_processing():
+			d["processing"] += 1
+			if not d.has("who"):
+				d["who"] = "%s:%s" % [nd.get_class(), (nd.get_script() as Script).resource_path.get_file() if nd.get_script() != null else nd.name]
+		if nd is AnimationPlayer:
+			if (nd as AnimationPlayer).is_playing():
+				d["anim"] += 1
+		elif nd is AnimatedSprite2D:
+			if (nd as AnimatedSprite2D).is_playing():
+				d["anim"] += 1
+		elif nd is VideoStreamPlayer:
+			if (nd as VideoStreamPlayer).is_playing():
+				d["anim"] += 1
+		elif nd is CPUParticles2D:
+			if (nd as CPUParticles2D).emitting:
+				d["particles"] += 1
+		elif nd is GPUParticles2D:
+			if (nd as GPUParticles2D).emitting:
+				d["particles"] += 1
+		elif nd is Timer:
+			var t := nd as Timer
+			if not t.is_stopped() and not (t.one_shot and t.wait_time > 1.0):
+				d["timers"] += 1
+		if nd is CanvasItem:
+			var m: Material = (nd as CanvasItem).material
+			if m is ShaderMaterial and _uses_time((m as ShaderMaterial).shader):
+				d["shaders"] += 1
+		stack.append_array(nd.get_children())
+	d["nodes"] = n
+	var tree := root.get_tree()
+	if tree != null:
+		for tw: Tween in tree.get_processed_tweens():
+			if tw.is_valid() and tw.is_running():
+				d["tweens"] += 1
+	return d
+
+
+static func _uses_time(sh: Shader) -> bool:
+	if sh == null:
+		return false
+	if not _shader_time.has(sh):
+		_shader_time[sh] = sh.code.contains("TIME")
+	return bool(_shader_time[sh])
 
 
 static func automated() -> bool:
@@ -198,8 +283,13 @@ func _tick(delta: float) -> void:
 		_quiet = 0.0
 	_quiet += delta
 	var screen_idle := false
-	if cur != null and is_instance_valid(cur) and cur.has_method("platform_idle"):
-		screen_idle = bool(cur.call("platform_idle"))
+	if cur != null and is_instance_valid(cur) and screen != "":
+		var d := {"forced": ALWAYS_ACTIVE.has(screen), "says": -1}
+		if cur.has_method("platform_idle"):
+			d["says"] = 1 if bool(cur.call("platform_idle")) else 0
+		if not IDLE_SCREENS.has(screen) and int(d["says"]) < 0 and not bool(d["forced"]):
+			d.merge(scan(cur))
+		screen_idle = not screen_busy(d)
 	var p := pace(_screen, _quiet, _focused, screen_idle)
 	if OS.low_processor_usage_mode != p["low"]:
 		OS.low_processor_usage_mode = p["low"]

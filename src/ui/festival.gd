@@ -990,3 +990,8 @@ func _draw_con(r: Rect2) -> void:
 			_canvas.draw_circle(Vector2(lane.position.x + 16 + j * 20, lane.end.y - 20), 7.0, c)
 		if int(_fx[p]["left"]) > 0:
 			_label(Vector2(lane.position.x, lane.end.y - 36), str(_fx[p]["t"]), 18, PCOL[p], lane.size.x - 40.0, true)
+
+
+## Platform: nothing animates unless a round is being played (see Platform.screen_busy).
+func platform_idle() -> bool:
+	return _scr != S.PLAY or _paused or _st.is_empty()
