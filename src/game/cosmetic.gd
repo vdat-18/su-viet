@@ -1,4 +1,5 @@
 extends RefCounted
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Cosmetic hero options (decoration only, no gameplay effect). Static only: preload this file.
 ## Save key "cosmetic": {"band": id, "sash": id, "banner": id, "style": id, "owned": [ids]}.
 ## Ids are unique across slots. The first option of every slot is the default (draws nothing extra).
@@ -180,8 +181,8 @@ static func _land(ci: CanvasItem, o: Dictionary, P: Callable, u: float, w: float
 	if not is_default("sash", o["sash"]):
 		var sc := _col(o["sash"], a)
 		_poly(ci, PackedVector2Array([P.call(128, 236), P.call(172, 226), P.call(252, 258), P.call(246, 282), P.call(168, 262), P.call(126, 262)]), sc, w, a)
-		ci.draw_circle(P.call(188, 252), 17.0 * u, sc)
-		ci.draw_arc(P.call(188, 252), 17.0 * u, 0.0, TAU, 20, line, w)
+		DrawKit.disc(ci, P.call(188, 252), 17.0 * u, sc)
+		DrawKit.circle_line(ci, P.call(188, 252), 17.0 * u, line, w, 20)
 		_poly(ci, PackedVector2Array([P.call(176, 262), P.call(158, 322), P.call(184, 318), P.call(196, 268)]), sc, w, a)
 		_poly(ci, PackedVector2Array([P.call(194, 264), P.call(214, 322), P.call(236, 306), P.call(212, 262)]), sc, w, a)
 	# headband in the chosen colour, with its trailing tail
@@ -221,8 +222,8 @@ static func _boat(ci: CanvasItem, o: Dictionary, P: Callable, u: float, w: float
 	if not is_default("sash", o["sash"]):
 		var sc := _col(o["sash"], a)
 		_poly(ci, PackedVector2Array([P.call(110, 188), P.call(214, 188), P.call(214, 206), P.call(110, 206)]), sc, w, a)
-		ci.draw_circle(P.call(176, 197), 10.0 * u, sc)
-		ci.draw_arc(P.call(176, 197), 10.0 * u, 0.0, TAU, 16, line, w)
+		DrawKit.disc(ci, P.call(176, 197), 10.0 * u, sc)
+		DrawKit.circle_line(ci, P.call(176, 197), 10.0 * u, line, w, 16)
 	if not is_default("band", o["band"]):
 		var bc := _col(o["band"], a)
 		_poly(ci, PackedVector2Array([P.call(118, 140), P.call(160, 150), P.call(202, 140), P.call(206, 156), P.call(160, 166), P.call(114, 156)]), bc, w, a)
@@ -278,7 +279,7 @@ static func draw_glyph(ci: CanvasItem, glyph: String, c: Color, r: Rect2) -> voi
 				var rr := h if i % 2 == 0 else h * 0.45
 				pts.append(m + Vector2.from_angle(-PI * 0.5 + TAU * i / 10.0) * rr)
 		"none":
-			ci.draw_arc(m, h * 0.8, 0.0, TAU, 20, INK, 3.0)
+			DrawKit.circle_line(ci, m, h * 0.8, INK, 3.0, 20)
 			ci.draw_line(m + Vector2(-h, h) * 0.6, m + Vector2(h, -h) * 0.6, INK, 3.0)
 			return
 		"ribbon", "pennant", "flag", "swallow":

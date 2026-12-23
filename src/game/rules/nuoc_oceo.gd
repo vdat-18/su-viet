@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "nuoc_oceo" (ep04c, Funan / Oc Eo: living with the water).
 ##
 ## The history lesson (docs/research/ep04c_phunam_oceo.md, codex c04c_canals, c04c_stilt): Oc Eo lay
@@ -134,8 +135,8 @@ func draw_world(c: Node2D) -> void:
 			var y := fmod(float(i) * 97.0, run.WH)
 			c.draw_line(Vector2(x, y), Vector2(x + 26.0, y), Color(1, 1, 1, 0.22), 2.0)
 	for y in yards:
-		c.draw_circle(y, YARD_R, Color(0.55, 0.42, 0.22, 0.28))
-		c.draw_arc(y, YARD_R, 0.0, TAU, 48, Color(UI.GOLD, 0.5 if _flood else 0.28), 4.0)
+		DrawKit.disc(c, y, YARD_R, Color(0.55, 0.42, 0.22, 0.28))
+		DrawKit.circle_line(c, y, YARD_R, Color(UI.GOLD, 0.5 if _flood else 0.28), 4.0, 48)
 		_house(c, y)
 
 

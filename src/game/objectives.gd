@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Side objective: one optional extra goal per battle. It is a game challenge, not a
 ## historical event, and every title says so on the briefing screen.
 ##
@@ -164,6 +165,11 @@ func on_kill(e, _from_ally := false) -> void:
 			run._float_text(e.position + Vector2(-40.0, -float(e.tex_h) * 0.5 - 75.0), _t("side_officer_one") % [got, n], UI.GOLD)
 
 
+## run.gd skips the overlay redraw while nothing wants it.
+func overlay_active() -> bool:
+	return kind == "rescue"
+
+
 func draw_overlay(o) -> void:
 	if kind != "rescue":
 		return
@@ -206,7 +212,7 @@ func _draw_villager(o, p: Vector2, ph: float, saved: bool, a: float) -> void:
 	if not saved:
 		# pulsing gold ring = "come and help me"
 		var r := 34.0 + sin(_time * 4.0 + ph) * 4.0
-		o.draw_arc(c, r, 0.0, TAU, 32, Color(UI.GOLD, 0.85 * a), 3.0)
+		DrawKit.circle_line(o, c, r, Color(UI.GOLD, 0.85 * a), 3.0, 32)
 	var ink := Color(UI.INK, a)
 	o.draw_line(c + Vector2(-5, 10), c + Vector2(-7, 18), ink, 3.0)
 	o.draw_line(c + Vector2(5, 10), c + Vector2(7, 18), ink, 3.0)
@@ -214,9 +220,9 @@ func _draw_villager(o, p: Vector2, ph: float, saved: bool, a: float) -> void:
 	var arm_up := -14.0 if not saved and fmod(_time * 2.0 + ph, 2.0) < 1.0 else -2.0  # waving
 	o.draw_line(c + Vector2(7, -3), c + Vector2(15, arm_up), ink, 3.0)
 	o.draw_line(c + Vector2(-7, -3), c + Vector2(-13, 4), ink, 3.0)
-	o.draw_circle(c + Vector2(0, -11), 6.0, Color(0.93, 0.78, 0.6, a))
+	DrawKit.disc(o, c + Vector2(0, -11), 6.0, Color(0.93, 0.78, 0.6, a))
 	# conical hat
-	o.draw_colored_polygon(PackedVector2Array([c + Vector2(-13, -12), c + Vector2(13, -12), c + Vector2(0, -25)]), Color(0.93, 0.84, 0.6, a))
+	DrawKit.tri(o, c + Vector2(-13, -12), c + Vector2(13, -12), c + Vector2(0, -25), Color(0.93, 0.84, 0.6, a))
 	o.draw_polyline(PackedVector2Array([c + Vector2(-13, -12), c + Vector2(13, -12), c + Vector2(0, -25), c + Vector2(-13, -12)]), ink, 1.5)
 
 
@@ -229,8 +235,8 @@ func _edge_arrow(o, view: Rect2, to: Vector2) -> void:
 	var ty := INF if is_zero_approx(d.y) else ((inner.end.y if d.y > 0.0 else inner.position.y) - c.y) / d.y
 	var p := c + d * minf(tx, ty)
 	var s := d.orthogonal()
-	o.draw_circle(p, 20.0, Color(UI.PAPER, 0.9))
-	o.draw_arc(p, 20.0, 0.0, TAU, 24, UI.GOLD, 3.0)
+	DrawKit.disc(o, p, 20.0, Color(UI.PAPER, 0.9))
+	DrawKit.circle_line(o, p, 20.0, UI.GOLD, 3.0, 24)
 	o.draw_colored_polygon(PackedVector2Array([p + d * 14.0, p - d * 8.0 + s * 9.0, p - d * 8.0 - s * 9.0]), UI.GREEN)
 
 

@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "doi_do" (ep14, Ly Thai To moves the capital, 1010): survey the land of Dai La.
 ##
 ## What the sources say (docs/research/ep14_lythaito1010.md, episode JSON):
@@ -127,8 +128,8 @@ func draw_world(c: Node2D) -> void:
 		var opened: bool = i <= run.cycle
 		var a := 0.5 + 0.5 * sin(_t * 4.0)
 		var col: Color = UI.GREEN if fin else (UI.GOLD if opened else Color(0.5, 0.5, 0.5))
-		c.draw_circle(p, POST_R, Color(col, 0.08 if fin or not opened else 0.14))
-		c.draw_arc(p, POST_R, 0.0, TAU, 36, Color(col, 0.35 if fin or not opened else 0.35 + 0.3 * a), 3.0)
+		DrawKit.disc(c, p, POST_R, Color(col, 0.08 if fin or not opened else 0.14))
+		DrawKit.circle_line(c, p, POST_R, Color(col, 0.35 if fin or not opened else 0.35 + 0.3 * a), 3.0, 36)
 		# survey pole with a cloth flag
 		c.draw_line(p + Vector2(0, 18), p + Vector2(0, -44), INK, 6.0)
 		c.draw_line(p + Vector2(0, 18), p + Vector2(0, -44), Color("7a4a26"), 3.0)

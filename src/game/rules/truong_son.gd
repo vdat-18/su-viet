@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "truong_son" (ep25b, 1954-1973): keep the supply road open.
 ##
 ## What the sources say (docs/research/ep25b_1954_1973.md, cards c25b_truongson, c25b_trail_people,
@@ -341,19 +342,19 @@ func draw_world(c: Node2D) -> void:
 		c.draw_line(pts[i - 1], pts[i], Color(INK, 0.8), 22.0)
 		c.draw_line(pts[i - 1], pts[i], Color("a9824f"), 14.0)
 	for p in pts:
-		c.draw_circle(p, 12.0, INK)
-		c.draw_circle(p, 8.0, Color("a9824f"))
+		DrawKit.disc(c, p, 12.0, INK)
+		DrawKit.disc(c, p, 8.0, Color("a9824f"))
 	_label(c, (pts[0] as Vector2) + Vector2(0, -48), _s("ts_rule_north"), UI.GREEN, 260.0, 22)
 	_label(c, (pts[pts.size() - 1] as Vector2) + Vector2(0, -48), _s("ts_rule_south"), UI.GOLD, 260.0, 22)
 	for b in blocks:
 		_draw_block(c, b)
 	if warn > 0.0:
 		var pulse := 0.5 + 0.5 * sin(_t * 9.0)
-		c.draw_circle(zone, RAID_R, Color(UI.RED, 0.14 + 0.1 * pulse))
-		c.draw_arc(zone, RAID_R, 0.0, TAU, 56, Color(UI.RED, 0.8), 5.0)
+		DrawKit.disc(c, zone, RAID_R, Color(UI.RED, 0.14 + 0.1 * pulse))
+		DrawKit.circle_line(c, zone, RAID_R, Color(UI.RED, 0.8), 5.0, 56)
 		_label(c, zone + Vector2(0, 14), str(int(ceil(warn))), UI.PAPER, 120.0, 44)
 	elif after > 0.0:
-		c.draw_circle(zone, RAID_R * (0.6 + after * 0.3), Color(0.35, 0.28, 0.22, maxf(0.35 - after * 0.3, 0.0)))
+		DrawKit.disc(c, zone, RAID_R * (0.6 + after * 0.3), Color(0.35, 0.28, 0.22, maxf(0.35 - after * 0.3, 0.0)))
 	for cr in carriers:
 		_draw_carrier(c, cr)
 
@@ -364,37 +365,37 @@ func _draw_block(c: Node2D, b: Dictionary) -> void:
 	if kind == 0:
 		for k in 5:
 			var q := p + Vector2(-34.0 + k * 17.0, (k % 2) * 12.0 - 8.0)
-			c.draw_circle(q, 15.0, INK)
-			c.draw_circle(q, 12.0, Color("8a8a84"))
+			DrawKit.disc(c, q, 15.0, INK)
+			DrawKit.disc(c, q, 12.0, Color("8a8a84"))
 	elif kind == 1:
-		c.draw_circle(p, 54.0, Color(0.2, 0.45, 0.75, 0.55))
+		DrawKit.disc(c, p, 54.0, Color(0.2, 0.45, 0.75, 0.55))
 		for k in 3:
 			var q := p + Vector2(-30.0, -14.0 + k * 16.0)
 			c.draw_polyline(PackedVector2Array([q, q + Vector2(15, -7), q + Vector2(30, 0), q + Vector2(45, -7), q + Vector2(60, 0)]), Color(0.85, 0.93, 1.0), 3.0)
 	else:
-		c.draw_circle(p, 40.0, INK)
-		c.draw_circle(p, 34.0, Color("4a3a2c"))
+		DrawKit.disc(c, p, 40.0, INK)
+		DrawKit.disc(c, p, 34.0, Color("4a3a2c"))
 	var frac := clampf(float(b.prog) / CLEAR_TIME, 0.0, 1.0)
 	if frac > 0.0:
 		c.draw_arc(p, 62.0, -PI * 0.5, -PI * 0.5 + TAU * frac, 36, UI.GREEN, 8.0)
 	else:
 		var pulse := 0.5 + 0.5 * sin(_t * 4.0)
-		c.draw_arc(p, CLEAR_R, 0.0, TAU, 40, Color(UI.PAPER, 0.3 + 0.3 * pulse), 4.0)
+		DrawKit.circle_line(c, p, CLEAR_R, Color(UI.PAPER, 0.3 + 0.3 * pulse), 4.0, 40)
 
 
 func _draw_carrier(c: Node2D, cr: Dictionary) -> void:
 	var p := _at(float(cr.d))
 	var cover: bool = cr.st == "cover"
 	var body := Color("3d4a30") if cover else Color("5d6b45")
-	c.draw_circle(p + Vector2(0, 14), 16.0, Color(0, 0, 0, 0.25))
+	DrawKit.disc(c, p + Vector2(0, 14), 16.0, Color(0, 0, 0, 0.25))
 	c.draw_rect(Rect2(p + Vector2(-13, -24), Vector2(26, 28)), INK)          # load on the back
 	c.draw_rect(Rect2(p + Vector2(-10, -21), Vector2(20, 22)), Color("c8a560"))
-	c.draw_circle(p + Vector2(0, 4), 14.0, INK)
-	c.draw_circle(p + Vector2(0, 4), 11.0, body)
-	c.draw_circle(p + Vector2(0, -6), 7.0, Color("e8c9a0"))
+	DrawKit.disc(c, p + Vector2(0, 4), 14.0, INK)
+	DrawKit.disc(c, p + Vector2(0, 4), 11.0, body)
+	DrawKit.disc(c, p + Vector2(0, -6), 7.0, Color("e8c9a0"))
 	if cover:   # leafy cover over the carrier
-		c.draw_circle(p + Vector2(0, -2), 28.0, Color(0.2, 0.5, 0.25, 0.75))
-		c.draw_arc(p + Vector2(0, -2), 28.0, 0.0, TAU, 28, INK, 3.0)
+		DrawKit.disc(c, p + Vector2(0, -2), 28.0, Color(0.2, 0.5, 0.25, 0.75))
+		DrawKit.circle_line(c, p + Vector2(0, -2), 28.0, INK, 3.0, 28)
 
 
 func draw_overlay(o: Node2D) -> void:
@@ -415,7 +416,7 @@ func draw_overlay(o: Node2D) -> void:
 		o.draw_colored_polygon(tri, Color(col, 0.9))
 		o.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), INK, 2.5)
 	if warn > 0.0:   # escort range while a raid is coming
-		o.draw_arc(pp, ESCORT_R, 0.0, TAU, 56, Color(UI.GREEN, 0.35), 3.0)
+		DrawKit.circle_line(o, pp, ESCORT_R, Color(UI.GREEN, 0.35), 3.0, 56)
 
 
 func _label(c: Node2D, at: Vector2, title: String, col: Color, w: float, size: int) -> void:

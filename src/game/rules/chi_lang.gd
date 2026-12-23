@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "chi_lang" (ep18, Chi Lang 1427).
 ##
 ## The history lesson is the tactic itself: our forces hid, let the Ming relief column march
@@ -382,9 +383,9 @@ func _draw_ambusher(o: Node2D, p: Vector2, before: bool) -> void:
 	o.draw_line(h + Vector2(10.0, 4.0), h + Vector2(16.0, -34.0), INK, 3.0)
 	o.draw_colored_polygon(PackedVector2Array([h + Vector2(16.0, -44.0), h + Vector2(19.0, -33.0), h + Vector2(13.0, -34.0)]), Color("e8e2d0"))
 	o.draw_colored_polygon(PackedVector2Array([h + Vector2(15.0, -30.0), h + Vector2(27.0, -27.0), h + Vector2(15.0, -23.0)]), RED)
-	o.draw_circle(h, 10.0, Color("c7963f"))
-	o.draw_arc(h, 10.0, 0.0, TAU, 16, INK, 2.0)
+	DrawKit.disc(o, h, 10.0, Color("c7963f"))
+	DrawKit.circle_line(o, h, 10.0, INK, 2.0, 16)
 	for k in 3:
 		var bp := p + Vector2(-14.0 + k * 14.0, 2.0)
-		o.draw_circle(bp, 12.0, LEAF)
+		DrawKit.disc(o, bp, 12.0, LEAF)
 		o.draw_arc(bp, 12.0, PI * 1.05, TAU * 0.98, 10, INK, 2.0)

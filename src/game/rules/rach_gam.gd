@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "rach_gam" (ep20, Rach Gam - Xoai Mut, January 1785): the river ambush.
 ##
 ## What the sources say (docs/research/ep20_taysonraygam.md, episode text): Nguyen Hue lured the
@@ -262,8 +263,8 @@ func draw_world(c: Node2D) -> void:
 	var col := UI.GREEN if ready_now else UI.GOLD
 	if sprung:
 		col = Color(UI.GOLD, 0.35)
-	c.draw_circle(rp, RING_R, Color(col, 0.08 + (0.1 * pulse if ready_now else 0.0)))
-	c.draw_arc(rp, RING_R, 0.0, TAU, 40, Color(col, 0.4 + 0.4 * pulse if ready_now else 0.45), 4.0)
+	DrawKit.disc(c, rp, RING_R, Color(col, 0.08 + (0.1 * pulse if ready_now else 0.0)))
+	DrawKit.circle_line(c, rp, RING_R, Color(col, 0.4 + 0.4 * pulse if ready_now else 0.45), 4.0, 40)
 	if ring_prog > 0.0 and not sprung:
 		c.draw_arc(rp, RING_R - 8.0, -PI * 0.5, -PI * 0.5 + TAU * clampf(ring_prog, 0.0, 1.0), 40, UI.GREEN, 7.0)
 	# small watch tower
@@ -342,5 +343,5 @@ func draw_overlay(o: Node2D) -> void:
 		var a := float(s["age"]) / 0.6
 		var rr := 30.0 + 60.0 * a
 		var cc: Color = UI.RED if bool(s["ram"]) else Color("f08a24")
-		o.draw_arc(s["p"], rr, 0.0, TAU, 28, Color(cc, 0.8 * (1.0 - a)), 4.0)
-		o.draw_circle(s["p"], rr * 0.6, Color(1.0, 0.85, 0.5, 0.35 * (1.0 - a)))
+		DrawKit.circle_line(o, s["p"], rr, Color(cc, 0.8 * (1.0 - a)), 4.0, 28)
+		DrawKit.disc(o, s["p"], rr * 0.6, Color(1.0, 0.85, 0.5, 0.35 * (1.0 - a)))

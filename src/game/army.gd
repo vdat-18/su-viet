@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Allied troops ("quân ta") that follow the hero's orders: follow / hold / charge, plus the
 ## opening formation picked on the briefing screen (ambush / line / follow).
 ## Who the allies are depends on the episode (src/data/army_types.json): spearmen and archers by
@@ -43,6 +44,8 @@ var _wh := 720.0
 var _claims: Dictionary = {}       # enemy instance id -> number of allies targeting it
 var _dmg_args := 3                 # argument count of run._damage_enemy (3 = supports from_ally, 4 = ambush too)
 var _time := 0.0
+var _sig := PackedFloat32Array()    # ally x, y, tex_h, radius, fade as last drawn: an idle army is redrawn only for the waving pennants
+var _wave_t := 0.0
 var _types: Dictionary = {}        # type id -> stats/look (army_types.json)
 var _pattern: Array = []           # type ids repeated over the ally slots
 var _strings: Dictionary = {}      # own UI strings, used if Loc has not merged src/data/ui/army.json
@@ -138,7 +141,7 @@ class Ally extends Unit:
 	## A rider on top of an animal: the usual ally sprite, smaller.
 	func _draw_rider(at: Vector2, h: float, a: float) -> void:
 		if tex == null:
-			draw_circle(at, 9.0, _c(Color("e0b48a"), a))
+			DrawKit.disc(self, at, 9.0, _c(Color("e0b48a"), a))
 			return
 		var s := h / float(tex.get_height())
 		var sz := Vector2(tex.get_width(), tex.get_height()) * s
@@ -154,11 +157,11 @@ class Ally extends Unit:
 			draw_rect(Rect2(lx - 5.0 + sw, 16.0, 10.0, 28.0), _c(dark, a))
 		_ellipse(Vector2(0, 8), 36.0, 23.0, _c(hide, a))
 		draw_line(Vector2(-35, 4), Vector2(-41, 18), _c(dark, a), 3.0)   # tail
-		draw_circle(Vector2(33, -2), 16.0, _c(hide, a))                 # head
+		DrawKit.disc(self, Vector2(33, -2), 16.0, _c(hide, a))                 # head
 		_ellipse(Vector2(25, 0), 10.0, 14.0, _c(dark, a))               # ear
 		draw_polyline(PackedVector2Array([Vector2(44, 2), Vector2(49, 18), Vector2(45, 32), Vector2(49, 36)]), _c(hide, a), 7.0)  # trunk
 		draw_line(Vector2(40, 10), Vector2(52, 14), _c(Color("f3ecd8"), a), 3.0)  # tusk
-		draw_circle(Vector2(37, -7), 2.2, ink)
+		DrawKit.disc(self, Vector2(37, -7), 2.2, ink)
 		# saddle cloth
 		draw_rect(Rect2(-16, -17, 32, 13), _c(Color("b8321f"), a))
 		draw_rect(Rect2(-16, -17, 32, 13), Color(1.0, 0.82, 0.3, a), false, 2.0)
@@ -216,7 +219,7 @@ class Ally extends Unit:
 					draw_line(Vector2(10, yy), Vector2(17, yy), _c(Color("8a6a2a"), a), 1.5)
 			"lantern":
 				draw_line(Vector2(11, 3), Vector2(13, 8), ink, 1.5)
-				draw_circle(Vector2(13, 14), 10.0, Color(1.0, 0.85, 0.35, 0.25 * a))
+				DrawKit.disc(self, Vector2(13, 14), 10.0, Color(1.0, 0.85, 0.35, 0.25 * a))
 				draw_rect(Rect2(9, 8, 8, 10), _c(Color("f2c14e"), a))
 				draw_rect(Rect2(9, 8, 8, 10), ink, false, 1.5)
 			"shovel":
@@ -330,7 +333,33 @@ func update(delta: float) -> void:
 			_clamp(a)
 			# hidden ambushers look faded so the player can see they are in cover
 			a.modulate.a = 0.55 if mode == "ambush" and _hidden(a.position) else 1.0
-	queue_redraw()
+	_request_redraw(delta)
+
+
+## The ring / pennant layer only needs a new frame when something it shows moved. In follow mode with a
+## standing army the pennants still wave, but 20 Hz is plenty for a 2.5 px sway.
+func _request_redraw(delta: float) -> void:
+	var changed := mode != "follow"
+	var n := allies.size()
+	if _sig.size() != n * 5:
+		_sig.resize(n * 5)
+		changed = true
+	var i := 0
+	for a in allies:
+		if is_instance_valid(a):
+			var p: Vector2 = a.position
+			if _sig[i] != p.x or _sig[i + 1] != p.y or _sig[i + 2] != a.tex_h or _sig[i + 3] != a.radius or _sig[i + 4] != a.swing_t:
+				changed = true
+				_sig[i] = p.x
+				_sig[i + 1] = p.y
+				_sig[i + 2] = a.tex_h
+				_sig[i + 3] = a.radius
+				_sig[i + 4] = a.swing_t
+		i += 5
+	_wave_t += delta
+	if changed or _wave_t >= 0.05:
+		_wave_t = 0.0
+		queue_redraw()
 
 
 func command(cmd: String) -> void:
@@ -1133,12 +1162,12 @@ func _draw() -> void:
 	if mode == "hold" and _has_banner:
 		if is_instance_valid(pl):
 			draw_dashed_line(pl.position, _banner, Color(1.0, 0.85, 0.3, 0.35), 3.0, 14.0)
-		draw_arc(_banner, HOLD_CHASE + 40.0, 0.0, TAU, 48, Color(0.95, 0.25, 0.15, 0.18), 4.0)
+		DrawKit.circle_line(self, _banner, HOLD_CHASE + 40.0, Color(0.95, 0.25, 0.15, 0.18), 4.0, 48)
 		_draw_banner(_banner)
 	if mode == "ambush":
 		# the hiding place and how close the enemy may come before we strike
 		var pulse := 0.12 + 0.06 * sin(_time * 3.0)
-		draw_arc(_amb_spot, AMBUSH_TRIGGER, 0.0, TAU, 64, Color(1.0, 0.85, 0.3, pulse), 3.0)
+		DrawKit.circle_line(self, _amb_spot, AMBUSH_TRIGGER, Color(1.0, 0.85, 0.3, pulse), 3.0, 64)
 		if is_instance_valid(pl):
 			draw_dashed_line(pl.position, _amb_spot, Color(0.7, 1.0, 0.6, 0.3), 3.0, 14.0)
 	var ring := Color(PaletteSet.color("ally"), 0.8)  # default = the old green; colour-blind modes change it
@@ -1148,16 +1177,16 @@ func _draw() -> void:
 		var fade := 0.55 if mode == "ambush" else 1.0
 		var ar: float = a.radius / 17.0  # bigger rings under elephants and horses
 		if is_land:
-			draw_set_transform(a.position + Vector2(0, a.tex_h * 0.44), 0.0, Vector2(1.0, 0.38))
-			draw_arc(Vector2.ZERO, 24.0 * ar, 0.0, TAU, 28, Color(ring, ring.a * fade), 6.0)
-			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+			var rr := 24.0 * ar   # centre line of the ring; 6 px wide, squashed to 0.38 high
+			DrawKit.ring(self, a.position + Vector2(0, a.tex_h * 0.44), rr + 3.0, (rr + 3.0) * 0.38, (rr - 3.0) / (rr + 3.0), Color(ring, ring.a * fade))
 		else:
-			draw_arc(a.position, a.radius + 12.0, 0.0, TAU, 28, Color(ring, 0.6 * fade), 3.0)
+			var rw: float = a.radius + 12.0
+			DrawKit.ring(self, a.position, rw + 1.5, rw + 1.5, (rw - 1.5) / (rw + 1.5), Color(ring, 0.6 * fade))
 		# small red pennant above the head: "one of ours"
 		var hp_top: Vector2 = a.position + Vector2(26.0 * ar, -a.tex_h * 0.5 + 2.0)
 		draw_line(hp_top, hp_top + Vector2(0, -22), Color(0.3, 0.18, 0.08, fade), 3.0)
 		var wv := sin(_time * 7.0 + a.position.x * 0.05) * 2.5
-		draw_colored_polygon(PackedVector2Array([hp_top + Vector2(0, -22), hp_top + Vector2(16, -17 + wv), hp_top + Vector2(0, -12)]), Color(0.88, 0.12, 0.1, fade))
+		DrawKit.tri(self, hp_top + Vector2(0, -22), hp_top + Vector2(16, -17 + wv), hp_top + Vector2(0, -12), Color(0.88, 0.12, 0.1, fade))
 		if a.mark == "bow":
 			# small bow mark so children can tell archers from spearmen
 			var bp: Vector2 = a.position + Vector2(-a.tex_h * 0.38, -a.tex_h * 0.38)
@@ -1166,7 +1195,7 @@ func _draw() -> void:
 		if a.swing_t > 0.0:
 			_draw_swing(a)
 		if mode == "charge" and _charge_t > 0.0 and int(_time * 8.0) % 2 == 0:
-			draw_arc(a.position, a.radius + 18.0, 0.0, TAU, 20, Color(PaletteSet.pick("enemy", Color(1.0, 0.4, 0.2)), 0.5), 3.0)
+			DrawKit.circle_line(self, a.position, a.radius + 18.0, Color(PaletteSet.pick("enemy", Color(1.0, 0.4, 0.2)), 0.5), 3.0, 20)
 
 
 ## Attack flash: a spear thrust for spearmen, a dust burst for animals, a short push for people.
@@ -1189,11 +1218,11 @@ func _draw_banner(p: Vector2) -> void:
 	var top := p + Vector2(0, -96)
 	# base + shadow
 	draw_set_transform(p, 0.0, Vector2(1.0, 0.35))
-	draw_circle(Vector2.ZERO, 20.0, Color(0.1, 0.06, 0.02, 0.35))
+	DrawKit.disc(self, Vector2.ZERO, 20.0, Color(0.1, 0.06, 0.02, 0.35))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	draw_line(p, top + Vector2(0, -6), Color(0.15, 0.08, 0.03), 9.0)
 	draw_line(p, top + Vector2(0, -6), Color(0.5, 0.32, 0.14), 5.0)
-	draw_circle(top + Vector2(0, -8), 6.0, Color(1.0, 0.82, 0.3))
+	DrawKit.disc(self, top + Vector2(0, -8), 6.0, Color(1.0, 0.82, 0.3))
 	# waving red flag
 	var w := 66.0
 	var h := 44.0
@@ -1211,4 +1240,4 @@ func _draw_banner(p: Vector2) -> void:
 	draw_polyline(outline, Color(1.0, 0.82, 0.3), 3.0)
 	# a gold disc in the middle of the flag
 	var mid := top + Vector2(w * 0.5, h * 0.5 + sin(_time * 6.0 - w * 0.045) * 2.5)
-	draw_circle(mid, 9.0, Color(1.0, 0.82, 0.3))
+	DrawKit.disc(self, mid, 9.0, Color(1.0, 0.82, 0.3))

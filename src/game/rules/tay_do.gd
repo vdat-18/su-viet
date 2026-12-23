@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "tay_do" (ep17b, the Ho dynasty and Tay Do citadel, 1400-1407).
 ##
 ## What the sources say (docs/research/ep17b_nhaho1400.md, codex c17b_tay_do / c17b_long_dan /
@@ -184,17 +185,17 @@ func draw_world(c: Node2D) -> void:
 func _draw_gun(c: Node2D, g: Dictionary) -> void:
 	var p: Vector2 = g["p"]
 	var ready: bool = float(g["cool"]) <= 0.0
-	c.draw_circle(p, GUN_R, Color(UI.GOLD, 0.07 if ready else 0.02))
-	c.draw_arc(p, GUN_R, 0.0, TAU, 32, Color(UI.GOLD, 0.45) if ready else Color(0.5, 0.5, 0.5, 0.3), 3.0)
-	c.draw_circle(p, 17.0, UI.INK)
-	c.draw_circle(p, 13.0, Color("5b5148"))
+	DrawKit.disc(c, p, GUN_R, Color(UI.GOLD, 0.07 if ready else 0.02))
+	DrawKit.circle_line(c, p, GUN_R, Color(UI.GOLD, 0.45) if ready else Color(0.5, 0.5, 0.5, 0.3), 3.0, 32)
+	DrawKit.disc(c, p, 17.0, UI.INK)
+	DrawKit.disc(c, p, 13.0, Color("5b5148"))
 	var dir := (p - center).normalized()
 	c.draw_line(p, p + dir * 34.0, UI.INK, 11.0)
 	c.draw_line(p, p + dir * 34.0, Color("7a6e60"), 7.0)
 	if float(g["load"]) > 0.0 and ready:
 		c.draw_arc(p, GUN_R - 8.0, -PI * 0.5, -PI * 0.5 + TAU * float(g["load"]), 32, UI.RED, 6.0)
 	if float(g["flash"]) > 0.0:
-		c.draw_circle(p + dir * 40.0, 16.0, Color(1.0, 0.7, 0.2, 0.8))
+		DrawKit.disc(c, p + dir * 40.0, 16.0, Color(1.0, 0.7, 0.2, 0.8))
 
 
 func draw_overlay(o: Node2D) -> void:

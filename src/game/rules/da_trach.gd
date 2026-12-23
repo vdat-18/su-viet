@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "da_trach" (ep06, Van Xuan 544 and Trieu Quang Phuc in the Da Trach marsh).
 ##
 ## The history lesson (docs/research/ep06_lynamde.md, codex c06_da_trach): the marsh had reed
@@ -189,8 +190,8 @@ func draw_world(c: Node2D) -> void:
 func _draw_island(c: Node2D) -> void:
 	var p := island
 	var k := 0.5 + 0.5 * sin(_t * 1.5)
-	c.draw_circle(p, ISLAND_R, Color(0.24, 0.33, 0.16, 0.38))
-	c.draw_arc(p, ISLAND_R, 0.0, TAU, 48, Color(UI.GREEN, 0.3 + 0.15 * k), 4.0)
+	DrawKit.disc(c, p, ISLAND_R, Color(0.24, 0.33, 0.16, 0.38))
+	DrawKit.circle_line(c, p, ISLAND_R, Color(UI.GREEN, 0.3 + 0.15 * k), 4.0, 48)
 	for i in 22:
 		var a := float(i) * 2.399
 		var r := ISLAND_R * (0.25 + 0.7 * fmod(float(i) * 0.37, 1.0))
@@ -204,16 +205,16 @@ func _draw_camp(c: Node2D, cp: Dictionary) -> void:
 	var p: Vector2 = cp["p"]
 	var t: float = float(cp["t"])
 	if cp["burned"]:
-		c.draw_circle(p, 46.0, Color(0.1, 0.07, 0.05, 0.35))
+		DrawKit.disc(c, p, 46.0, Color(0.1, 0.07, 0.05, 0.35))
 		for i in 3:
 			var fl := 10.0 + 8.0 * sin(t * 7.0 + float(i) * 2.0)
-			c.draw_circle(p + Vector2(-18.0 + 18.0 * i, -6.0), fl, Color(0.9, 0.4, 0.1, 0.5))
+			DrawKit.disc(c, p + Vector2(-18.0 + 18.0 * i, -6.0), fl, Color(0.9, 0.4, 0.1, 0.5))
 		return
 	var pr := float(cp["prog"])
 	var pulse := 0.5 + 0.5 * sin(t * 4.0)
 	var ring := Color(UI.GOLD, 0.3 + 0.3 * pulse) if _night else Color(0.55, 0.55, 0.55, 0.35)
-	c.draw_circle(p, RAID_R, Color(ring, 0.06))
-	c.draw_arc(p, RAID_R, 0.0, TAU, 40, ring, 4.0)
+	DrawKit.disc(c, p, RAID_R, Color(ring, 0.06))
+	DrawKit.circle_line(c, p, RAID_R, ring, 4.0, 40)
 	if pr > 0.0:
 		c.draw_arc(p, RAID_R - 8.0, -PI * 0.5, -PI * 0.5 + TAU * pr, 40, UI.RED, 7.0)
 	# tent and supply sacks
@@ -224,8 +225,8 @@ func _draw_camp(c: Node2D, cp: Dictionary) -> void:
 	c.draw_polyline(edge, UI.INK, 2.5)
 	for i in 3:
 		var q := p + Vector2(-44.0 + 20.0 * i, 30.0)
-		c.draw_circle(q, 11.0, UI.INK)
-		c.draw_circle(q, 8.5, Color("d9b774"))
+		DrawKit.disc(c, q, 11.0, UI.INK)
+		DrawKit.disc(c, q, 8.5, Color("d9b774"))
 	c.draw_line(p + Vector2(40, 14), p + Vector2(40, -40), UI.INK, 4.0)
 	c.draw_colored_polygon(PackedVector2Array([p + Vector2(40, -40), p + Vector2(66, -32), p + Vector2(40, -22)]), Color("2d5aa0"))
 
@@ -240,5 +241,5 @@ func draw_overlay(o: Node2D) -> void:
 	o.draw_rect(view.grow(20.0), Color(0.04, 0.07, 0.2, 0.2 if low else 0.27))
 	# small moon, bottom-left of the view
 	var m := view.position + Vector2(46.0, view.size.y - 150.0)
-	o.draw_circle(m, 15.0, Color("f1e4bc"))
-	o.draw_circle(m + Vector2(7.0, -4.0), 13.0, Color(0.04, 0.07, 0.2, 0.9))
+	DrawKit.disc(o, m, 15.0, Color("f1e4bc"))
+	DrawKit.disc(o, m + Vector2(7.0, -4.0), 13.0, Color(0.04, 0.07, 0.2, 0.9))

@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "yen_the" (ep23a, the Yen The uprising, c. 1884-1913).
 ##
 ## What the sources say (docs/research/ep23a_yenthe.md, codex c23a_dacdiem): the fighters relied on
@@ -140,18 +141,18 @@ func hud_text() -> String:
 # ---------------------------------------------------------------- drawing
 func draw_world(c: Node2D) -> void:
 	for w in woods:
-		c.draw_circle(w, WOOD_R, Color(0.1, 0.35, 0.12, 0.22))
-		c.draw_arc(w, WOOD_R, 0.0, TAU, 48, Color(0.15, 0.5, 0.2, 0.6), 4.0)
+		DrawKit.disc(c, w, WOOD_R, Color(0.1, 0.35, 0.12, 0.22))
+		DrawKit.circle_line(c, w, WOOD_R, Color(0.15, 0.5, 0.2, 0.6), 4.0, 48)
 		for k in 5:
 			var a := TAU * float(k) / 5.0 + 0.4
 			_tree(c, w + Vector2(cos(a), sin(a)) * (WOOD_R * 0.45))
 		_tree(c, w)
 	var pulse := 0.5 + 0.5 * sin(_t * 4.0)
 	if ditch > 0.0:
-		c.draw_arc(base, BASE_R, 0.0, TAU, 64, Color(0.5, 0.33, 0.16, 0.9), 12.0)
-		c.draw_arc(base, BASE_R, 0.0, TAU, 64, Color(UI.GOLD, 0.4 + 0.3 * pulse), 3.0)
+		DrawKit.circle_line(c, base, BASE_R, Color(0.5, 0.33, 0.16, 0.9), 12.0, 64)
+		DrawKit.circle_line(c, base, BASE_R, Color(UI.GOLD, 0.4 + 0.3 * pulse), 3.0, 64)
 	else:
-		c.draw_arc(base, DIG_R, 0.0, TAU, 48, Color(UI.PAPER, 0.3 + 0.3 * pulse), 4.0)
+		DrawKit.circle_line(c, base, DIG_R, Color(UI.PAPER, 0.3 + 0.3 * pulse), 4.0, 48)
 		if dig > 0.0:
 			c.draw_arc(base, DIG_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * dig / DIG_TIME, 40, UI.GREEN, 8.0)
 	var f: Font = UI.FONT_STRONG
@@ -163,8 +164,8 @@ func draw_world(c: Node2D) -> void:
 
 func _tree(c: Node2D, p: Vector2) -> void:
 	c.draw_line(p + Vector2(0, 18), p + Vector2(0, -4), INK, 8.0)
-	c.draw_circle(p + Vector2(0, -22), 24.0, INK)
-	c.draw_circle(p + Vector2(0, -22), 20.0, Color("2f7a3a"))
+	DrawKit.disc(c, p + Vector2(0, -22), 24.0, INK)
+	DrawKit.disc(c, p + Vector2(0, -22), 20.0, Color("2f7a3a"))
 
 
 func draw_overlay(o: Node2D) -> void:

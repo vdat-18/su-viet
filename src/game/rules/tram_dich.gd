@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "tram_dich" (ep21b, the Nguyen north-south official road).
 ##
 ## What the sources say (docs/research/ep21b_nhanguyen1802.md, codex c21b_thienly): the court
@@ -120,10 +121,10 @@ func draw_world(c: Node2D) -> void:
 		var on: bool = s["open"]
 		var pulse := 0.5 + 0.5 * sin(_t * 4.0)
 		if on:
-			c.draw_circle(p, AURA_R, Color(UI.GREEN, 0.12))
-			c.draw_arc(p, AURA_R, 0.0, TAU, 48, Color(UI.GREEN, 0.4 + 0.2 * pulse), 4.0)
+			DrawKit.disc(c, p, AURA_R, Color(UI.GREEN, 0.12))
+			DrawKit.circle_line(c, p, AURA_R, Color(UI.GREEN, 0.4 + 0.2 * pulse), 4.0, 48)
 		else:
-			c.draw_arc(p, OPEN_R, 0.0, TAU, 48, Color(UI.PAPER, 0.35 + 0.3 * pulse), 4.0)
+			DrawKit.circle_line(c, p, OPEN_R, Color(UI.PAPER, 0.35 + 0.3 * pulse), 4.0, 48)
 			if float(s["prog"]) > 0.0:
 				c.draw_arc(p, OPEN_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * float(s["prog"]) / OPEN_TIME, 40, UI.GREEN, 8.0)
 		_station(c, p, on)

@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "vay_lan" (ep25 Dien Bien Phu 1954): dig trenches toward Hill A1.
 ##
 ## The history lesson: the command changed from "fast attack" to "steady, sure advance"
@@ -316,29 +317,29 @@ func draw_world(c: Node2D) -> void:
 			var dir := (point_at(d2 + 4.0) - point_at(d2 - 4.0)).normalized()
 			var n := Vector2(-dir.y, dir.x) * (HALF_W * 0.72)
 			for sgn in [-1.0, 1.0]:
-				c.draw_circle(p + n * sgn, 5.5, UI.INK)
-				c.draw_circle(p + n * sgn, 4.0, SAND)
+				DrawKit.disc(c, p + n * sgn, 5.5, UI.INK)
+				DrawKit.disc(c, p + n * sgn, 4.0, SAND)
 		d2 += 24.0
 	# trench head: dig zone ring and a shovel
 	if not done:
 		var h := head()
 		var pulse := 0.5 + 0.5 * sin(_t * 4.0)
 		var col := Color(UI.GOLD, 0.55 + 0.35 * pulse) if digging else Color(UI.GOLD, 0.35 + 0.3 * pulse)
-		c.draw_arc(h, HEAD_R, 0.0, TAU, 40, col, 4.0)
-		c.draw_circle(h, HEAD_R, Color(UI.GOLD, 0.08))
+		DrawKit.circle_line(c, h, HEAD_R, col, 4.0, 40)
+		DrawKit.disc(c, h, HEAD_R, Color(UI.GOLD, 0.08))
 		_draw_shovel(c, point_at(dug + 34.0) + Vector2(0, -6), digging)  # just ahead of the head, not under the hero
 	# incoming fire: red warning circles that fill up, then a blast ring
 	for s in shells:
 		var p: Vector2 = s["p"]
 		var k := clampf(1.0 - float(s["t"]) / 1.5, 0.0, 1.0)
-		c.draw_circle(p, SHELL_R * k, Color(UI.RED, 0.22))
-		c.draw_arc(p, SHELL_R, 0.0, TAU, 32, Color(UI.RED, 0.8), 3.0)
+		DrawKit.disc(c, p, SHELL_R * k, Color(UI.RED, 0.22))
+		DrawKit.circle_line(c, p, SHELL_R, Color(UI.RED, 0.8), 3.0, 32)
 		c.draw_line(p + Vector2(-10, -10), p + Vector2(10, 10), Color(UI.RED, 0.8), 3.0)
 		c.draw_line(p + Vector2(-10, 10), p + Vector2(10, -10), Color(UI.RED, 0.8), 3.0)
 	for b in booms:
 		var a := float(b["age"]) / 0.45
-		c.draw_circle(b["p"], SHELL_R * (0.6 + 0.5 * a), Color(0.95, 0.85, 0.6, 0.5 * (1.0 - a)))
-		c.draw_arc(b["p"], SHELL_R * (0.6 + 0.5 * a), 0.0, TAU, 28, Color(UI.INK, 0.7 * (1.0 - a)), 3.0)
+		DrawKit.disc(c, b["p"], SHELL_R * (0.6 + 0.5 * a), Color(0.95, 0.85, 0.6, 0.5 * (1.0 - a)))
+		DrawKit.circle_line(c, b["p"], SHELL_R * (0.6 + 0.5 * a), Color(UI.INK, 0.7 * (1.0 - a)), 3.0, 28)
 
 
 ## the dug part of the route split into dry runs and river (footbridge) runs: [[points, wet], ...]
@@ -377,7 +378,7 @@ func _draw_hill(c: Node2D) -> void:
 	c.draw_rect(Rect2(r.position + Vector2(18, 14), Vector2(56, 8)), DARK)
 	# a gold ring around the hill once the trench has reached it: time for the assault
 	if done and run.boss and is_instance_valid(run.boss) and run.boss.hp > 0.0:
-		c.draw_arc(a1, 200.0 + 8.0 * sin(_t * 5.0), 0.0, TAU, 48, Color(UI.GOLD, 0.7), 5.0)
+		DrawKit.circle_line(c, a1, 200.0 + 8.0 * sin(_t * 5.0), Color(UI.GOLD, 0.7), 5.0, 48)
 
 
 func _draw_shovel(c: Node2D, p: Vector2, busy: bool) -> void:
@@ -399,13 +400,13 @@ func draw_overlay(o: Node2D) -> void:
 	if not in_trench:
 		return
 	var p: Vector2 = run.player.position + Vector2(-34, -run.player.tex_h * 0.5 - 4.0)
-	o.draw_circle(p, 15.0, Color(UI.PAPER, 0.9))
-	o.draw_arc(p, 15.0, 0.0, TAU, 20, UI.INK, 2.0)
+	DrawKit.disc(o, p, 15.0, Color(UI.PAPER, 0.9))
+	DrawKit.circle_line(o, p, 15.0, UI.INK, 2.0, 20)
 	for k in 3:
 		var q := p + Vector2(-7 + k * 7, 3)
-		o.draw_circle(q, 4.5, UI.INK)
-		o.draw_circle(q, 3.2, SAND)
-	o.draw_circle(p + Vector2(-3.5, -4), 4.5, UI.INK)
-	o.draw_circle(p + Vector2(-3.5, -4), 3.2, SAND)
-	o.draw_circle(p + Vector2(3.5, -4), 4.5, UI.INK)
-	o.draw_circle(p + Vector2(3.5, -4), 3.2, SAND)
+		DrawKit.disc(o, q, 4.5, UI.INK)
+		DrawKit.disc(o, q, 3.2, SAND)
+	DrawKit.disc(o, p + Vector2(-3.5, -4), 4.5, UI.INK)
+	DrawKit.disc(o, p + Vector2(-3.5, -4), 3.2, SAND)
+	DrawKit.disc(o, p + Vector2(3.5, -4), 4.5, UI.INK)
+	DrawKit.disc(o, p + Vector2(3.5, -4), 3.2, SAND)

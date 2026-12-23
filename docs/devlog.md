@@ -85,3 +85,9 @@
 - "Tôi là ai?" was NOT built: it duplicates the existing whoami screen.
 - map_trail (mtr_): follow 4 marches on the sketch map; stops are existing places.json entries; disputed stops labelled; Sầm Nghi Đống death cause left out.
 - proverb_hist (prh_): match 12 sayings to a person or event; sources and confidence shown; 2 single-source entries flagged. AI drafts, need teacher review.
+
+## Round 22 (battle frame cost)
+- Measured in a hardware-GPU Chromium (Iris Xe): ep00 battle ran 13-16 fps with the main thread ~100% busy; the earlier "software WebGL" explanation was wrong.
+- Battle no longer redraws the ground/player/overlay every frame; army redraws on movement or at 20 Hz; per-frame polygon meshes replaced with batched quads (DrawKit.disc/ring/circle_line/tri). Native script cost was small, the win is in GL submission.
+- Re-measured on the rebuilt web export: 48-51 fps idle and moving (same machine, same episode). Service worker activates and the game boots offline from cache.
+- Ring textures are anti-aliased and built on first use; watch for a hitch.

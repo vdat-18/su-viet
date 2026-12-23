@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "hong_bang" (ep01, Hong Bang / Van Lang): the Son Tinh - Thuy Tinh flood legend.
 ##
 ## What the sources say (docs/research/ep01_hongbang.md, episode JSON, glossary c01_*):
@@ -228,14 +229,14 @@ func _draw_site(c: Node2D, s: Dictionary, ink: Color) -> void:
 	var ready := float(s["rest"]) <= 0.0
 	if ready:
 		var pulse := 0.5 + 0.3 * sin(_t * 4.0)
-		c.draw_circle(p, USE_R, Color(UI.GOLD, 0.1))
+		DrawKit.disc(c, p, USE_R, Color(UI.GOLD, 0.1))
 		for i in 14:
 			var a := TAU * i / 14.0 + _t * 0.4
 			c.draw_arc(p, USE_R, a, a + TAU / 28.0, 4, Color(UI.GOLD, pulse), 4.0)
 	# the earth mound grows with every time it is raised
 	var h := 26.0 + 8.0 * minf(float(s["built"]), 4.0) + float(s["t"]) * 8.0
 	c.draw_set_transform(p + Vector2(6, 22), 0.0, Vector2(1.0, 0.35))
-	c.draw_circle(Vector2.ZERO, 56.0, Color(ink, 0.28))
+	DrawKit.disc(c, Vector2.ZERO, 56.0, Color(ink, 0.28))
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	var mound := PackedVector2Array([p + Vector2(-54, 20), p + Vector2(-26, 20 - h * 0.8), p + Vector2(0, 20 - h), p + Vector2(26, 20 - h * 0.8), p + Vector2(54, 20)])
 	c.draw_colored_polygon(mound, EARTH if ready else EARTH.darkened(0.2))

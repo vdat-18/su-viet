@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Enemy squads: officers, formations and morale.
 ## run.gd tags every member of one spawned group with meta "group" and calls
 ## on_spawn / steer / on_kill / update. Each squad keeps a formation around its leader,
@@ -462,7 +463,7 @@ func _draw_banner(u) -> void:
 	var base: Vector2 = u.position + Vector2(x, -u.tex_h * 0.4)
 	var top: Vector2 = u.position + Vector2(x, -u.tex_h * 0.5 - 50.0)
 	draw_line(base, top, Color(0.25, 0.16, 0.07, a), 3.0)
-	draw_circle(top, 3.5, Color(0.85, 0.7, 0.2, a))
+	DrawKit.disc(self, top, 3.5, Color(0.85, 0.7, 0.2, a))
 	var ph: float = _t * 6.0 + float(u.get_instance_id() % 7)
 	var length := 42.0
 	var hh := 26.0

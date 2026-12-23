@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "ven_bien" (ep22, Da Nang 1858): the coast under fire from ships.
 ##
 ## What the episode text says: on 1 September 1858 a French and Spanish fleet attacked the
@@ -129,15 +130,15 @@ func draw_world(c: Node2D) -> void:
 		c.draw_line(p + Vector2(0, -8), p + Vector2(0, -50), INK, 4.0)
 		c.draw_colored_polygon(PackedVector2Array([p + Vector2(2, -48), p + Vector2(34, -34), p + Vector2(2, -20)]), Color("e8e0cc"))
 		if flash.has(i):
-			c.draw_circle(p + Vector2(0, 28), 16.0, Color(1.0, 0.85, 0.4, 0.8))
+			DrawKit.disc(c, p + Vector2(0, 28), 16.0, Color(1.0, 0.85, 0.4, 0.8))
 	for s in shells:
 		var q: Vector2 = s["p"]
 		var k := clampf(1.0 - float(s["t"]) / SHELL_WARN, 0.0, 1.0)
-		c.draw_circle(q, SHELL_R * k, Color(UI.RED, 0.22))
-		c.draw_arc(q, SHELL_R, 0.0, TAU, 32, Color(UI.RED, 0.8), 3.0)
+		DrawKit.disc(c, q, SHELL_R * k, Color(UI.RED, 0.22))
+		DrawKit.circle_line(c, q, SHELL_R, Color(UI.RED, 0.8), 3.0, 32)
 		c.draw_line(q + Vector2(-10, -10), q + Vector2(10, 10), Color(UI.RED, 0.8), 3.0)
 		c.draw_line(q + Vector2(-10, 10), q + Vector2(10, -10), Color(UI.RED, 0.8), 3.0)
 	for b in booms:
 		var a := float(b["age"]) / 0.45
-		c.draw_circle(b["p"], SHELL_R * (0.6 + 0.5 * a), Color(0.95, 0.85, 0.6, 0.5 * (1.0 - a)))
-		c.draw_arc(b["p"], SHELL_R * (0.6 + 0.5 * a), 0.0, TAU, 28, Color(INK, 0.7 * (1.0 - a)), 3.0)
+		DrawKit.disc(c, b["p"], SHELL_R * (0.6 + 0.5 * a), Color(0.95, 0.85, 0.6, 0.5 * (1.0 - a)))
+		DrawKit.circle_line(c, b["p"], SHELL_R * (0.6 + 0.5 * a), Color(INK, 0.7 * (1.0 - a)), 3.0, 28)

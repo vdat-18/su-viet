@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "dep_loan" (ep12 Dinh Bo Linh, c. 965-968): ending the chaos of the warlords.
 ##
 ## The history lesson (docs/research/ep12_dinhbolinh.md): the land was split among many
@@ -148,10 +149,10 @@ func draw_world(c: Node2D) -> void:
 		c.draw_line(p + Vector2(0, -30), p + Vector2(0, -80), UI.INK, 4.0)
 		c.draw_colored_polygon(PackedVector2Array([p + Vector2(0, -80), p + Vector2(38, -68), p + Vector2(0, -56)]), flag)
 		if not is_won:
-			c.draw_arc(p, RING, 0.0, TAU, 40, Color(UI.GOLD, 0.4 + 0.3 * pulse), 4.0)
-			c.draw_circle(p, RING, Color(UI.GOLD, 0.07))
+			DrawKit.circle_line(c, p, RING, Color(UI.GOLD, 0.4 + 0.3 * pulse), 4.0, 40)
+			DrawKit.disc(c, p, RING, Color(UI.GOLD, 0.07))
 			# progress arc around the camp
 			c.draw_arc(p, RING - 10.0, -PI * 0.5, -PI * 0.5 + TAU * float(prog[i]), 40, UI.GREEN, 6.0)
 	# the fortress: closed (red ring) until every camp is won
 	var col := Color(UI.GOLD, 0.5 + 0.3 * sin(_t * 4.0)) if open else Color(RED, 0.6)
-	c.draw_arc(fort, 190.0, 0.0, TAU, 48, col, 5.0)
+	DrawKit.circle_line(c, fort, 190.0, col, 5.0, 48)

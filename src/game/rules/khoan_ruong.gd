@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "khoan_ruong" (ep26b, the hard years 1976-1989; the rice field is a METAPHOR).
 ##
 ## What the sources say (docs/research/ep26b_1976_1989.md, codex c26b_khoan100 / c26b_khoan10):
@@ -134,7 +135,7 @@ func draw_world(c: Node2D) -> void:
 			c.draw_line(p + Vector2(x, -34), p + Vector2(x, 34), Color("3d7a28") if on else Color("8c733a"), 3.0)
 		if not on:
 			var pulse := 0.5 + 0.5 * sin(_t * 4.0)
-			c.draw_arc(p, TEND_R, 0.0, TAU, 48, Color(UI.PAPER, 0.3 + 0.3 * pulse), 4.0)
+			DrawKit.circle_line(c, p, TEND_R, Color(UI.PAPER, 0.3 + 0.3 * pulse), 4.0, 48)
 			if float(pl["prog"]) > 0.0:
 				c.draw_arc(p, TEND_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * float(pl["prog"]) / TEND_TIME, 40, UI.GREEN, 8.0)
 		var f: Font = UI.FONT_STRONG

@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "le_hoan" (ep13, Le Hoan against the Song, 981): two routes, two fronts.
 ##
 ## What the sources say (docs/research/ep13_lehoan981.md, codex c13_routes / c13_bach_dang /
@@ -182,10 +183,10 @@ func draw_world(c: Node2D) -> void:
 		var on: bool = float(left[i]) > 0.0
 		var pulse := 0.5 + 0.5 * sin(_t * 4.0)
 		if on:
-			c.draw_circle(p, GROUND_R, Color(UI.GOLD, 0.16))
-			c.draw_arc(p, GROUND_R, 0.0, TAU, 64, Color(UI.GOLD, 0.55 + 0.3 * pulse), 5.0)
+			DrawKit.disc(c, p, GROUND_R, Color(UI.GOLD, 0.16))
+			DrawKit.circle_line(c, p, GROUND_R, Color(UI.GOLD, 0.55 + 0.3 * pulse), 5.0, 64)
 		else:
-			c.draw_arc(p, CAP_R, 0.0, TAU, 48, Color(UI.PAPER, 0.35 + 0.3 * pulse), 4.0)
+			DrawKit.circle_line(c, p, CAP_R, Color(UI.PAPER, 0.35 + 0.3 * pulse), 4.0, 48)
 			if float(cap[i]) > 0.0:
 				c.draw_arc(p, CAP_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * float(cap[i]) / CAP_TIME, 40, UI.GREEN, 8.0)
 		if i == 0:
@@ -203,9 +204,9 @@ func draw_overlay(o: Node2D) -> void:
 	if pr >= 0:
 		var cp: Vector2 = pts[pr] + Vector2(0, -120)
 		var frac := clampf(float(left[pr]) / GROUND_TIME, 0.0, 1.0)
-		o.draw_circle(cp, 26.0, Color(UI.PAPER, 0.92))
+		DrawKit.disc(o, cp, 26.0, Color(UI.PAPER, 0.92))
 		o.draw_arc(cp, 20.0, -PI * 0.5, -PI * 0.5 + TAU * frac, 32, UI.GREEN.lerp(UI.RED, 1.0 - frac), 7.0)
-		o.draw_arc(cp, 26.0, 0.0, TAU, 32, INK, 3.0)
+		DrawKit.circle_line(o, cp, 26.0, INK, 3.0, 32)
 		return
 	# nothing prepared: arrow to the nearest flag
 	var pp: Vector2 = run.player.position

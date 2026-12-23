@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "ba_trieu" (ep05, Ba Trieu 248): forest guerrilla, morale, elephant charge.
 ##
 ## What the sources say (docs/research/ep05_batrieu.md): the 248 uprising began in Cuu Chan and spread to
@@ -189,25 +190,25 @@ func hud_text() -> String:
 func draw_world(c: Node2D) -> void:
 	for t in trail:
 		var a := 1.0 - float(t["age"]) / 0.5
-		c.draw_circle(t["p"], CHARGE_R * (0.5 + 0.5 * a), Color(GOLD_ROBE, 0.16 * a))
+		DrawKit.disc(c, t["p"], CHARGE_R * (0.5 + 0.5 * a), Color(GOLD_ROBE, 0.16 * a))
 	if charging and is_instance_valid(run.player):
 		_elephant(c, run.player.position, run.player.vel)
 	elif is_instance_valid(run.player) and charge_cd <= 0.0 and morale >= MORALE_NEED:
 		var k := 0.5 + 0.5 * sin(_t * 5.0)
-		c.draw_arc(run.player.position, 46.0 + 3.0 * k, 0.0, TAU, 32, Color(GOLD_ROBE, 0.5 + 0.3 * k), 3.0)
+		DrawKit.circle_line(c, run.player.position, 46.0 + 3.0 * k, Color(GOLD_ROBE, 0.5 + 0.3 * k), 3.0, 32)
 
 
 func _elephant(c: Node2D, p: Vector2, v: Vector2) -> void:
 	var dir := v.normalized() if v.length() > 1.0 else Vector2.RIGHT
 	var side := dir.orthogonal()
 	var body := p - dir * 6.0
-	c.draw_circle(body, 44.0, Color(UI.INK, 0.35))
-	c.draw_circle(body, 40.0, Color(ELEPHANT, 0.55))
-	c.draw_circle(body + dir * 38.0, 22.0, Color(ELEPHANT, 0.6))
+	DrawKit.disc(c, body, 44.0, Color(UI.INK, 0.35))
+	DrawKit.disc(c, body, 40.0, Color(ELEPHANT, 0.55))
+	DrawKit.disc(c, body + dir * 38.0, 22.0, Color(ELEPHANT, 0.6))
 	c.draw_line(body + dir * 50.0, body + dir * 78.0 + side * 8.0, Color(ELEPHANT, 0.7), 9.0)
 	c.draw_line(body + dir * 50.0 + side * 12.0, body + dir * 70.0 + side * 18.0, Color("f1e4bc"), 4.0)
 	c.draw_line(body + dir * 50.0 - side * 12.0, body + dir * 70.0 - side * 18.0, Color("f1e4bc"), 4.0)
-	c.draw_arc(body, 40.0, 0.0, TAU, 32, Color(GOLD_ROBE, 0.8), 3.0)
+	DrawKit.circle_line(c, body, 40.0, Color(GOLD_ROBE, 0.8), 3.0, 32)
 
 
 func draw_overlay(o: Node2D) -> void:

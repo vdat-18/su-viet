@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "tap_hop" (ep04 Hai Ba Trung, 40-43): rally the people to the uprising.
 ##
 ## The history lesson (docs/research/ep04_haibatrung.md): after the rising at the Hat river
@@ -165,13 +166,13 @@ func draw_world(c: Node2D) -> void:
 		var p: Vector2 = po["p"]
 		var t: float = float(po["pulse"])
 		if po["joined"]:
-			c.draw_arc(p, RALLY_R * 0.55, 0.0, TAU, 28, Color(UI.GREEN, 0.35), 3.0)
+			DrawKit.circle_line(c, p, RALLY_R * 0.55, Color(UI.GREEN, 0.35), 3.0, 28)
 			_flag(c, p, t, 1.0)
 		else:
 			var pr := float(po["prog"])
 			var pulse := 0.5 + 0.5 * sin(t * 4.0)
-			c.draw_circle(p, RALLY_R, Color(UI.GOLD, 0.07))
-			c.draw_arc(p, RALLY_R, 0.0, TAU, 40, Color(UI.GOLD, 0.35 + 0.3 * pulse), 4.0)
+			DrawKit.disc(c, p, RALLY_R, Color(UI.GOLD, 0.07))
+			DrawKit.circle_line(c, p, RALLY_R, Color(UI.GOLD, 0.35 + 0.3 * pulse), 4.0, 40)
 			if pr > 0.0:
 				c.draw_arc(p, RALLY_R - 8.0, -PI * 0.5, -PI * 0.5 + TAU * pr, 40, UI.GREEN, 7.0)
 			_flag(c, p, t, 0.45)
@@ -187,5 +188,5 @@ func _flag(c: Node2D, p: Vector2, t: float, k: float) -> void:
 	var edge := cloth.duplicate()
 	edge.append(edge[0])
 	c.draw_polyline(edge, UI.INK, 2.5)
-	c.draw_circle(p + Vector2(0, 8), 8.0, UI.INK)
-	c.draw_circle(p + Vector2(0, 8), 5.5, Color(POLE, 0.9))
+	DrawKit.disc(c, p + Vector2(0, 8), 8.0, UI.INK)
+	DrawKit.disc(c, p + Vector2(0, 8), 5.5, Color(POLE, 0.9))

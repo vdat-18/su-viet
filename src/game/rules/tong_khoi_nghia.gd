@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "tong_khoi_nghia" (ep24, August Revolution 1945).
 ##
 ## The General Uprising was a mass movement, so the game is NOT about beating crowds.
@@ -203,8 +204,8 @@ func _draw_place(o: Node2D, i: int) -> void:
 	var alpha := 0.9 if (lit or done_i) else 0.35
 	if lit:
 		var pulse := 0.5 + 0.5 * sin(_time * 4.0)
-		o.draw_circle(c, RING_R, Color(UI.GOLD, 0.08 + 0.05 * pulse))
-		o.draw_arc(c, RING_R, 0.0, TAU, 48, Color(UI.GOLD, 0.6 + 0.3 * pulse), 4.0)
+		DrawKit.disc(o, c, RING_R, Color(UI.GOLD, 0.08 + 0.05 * pulse))
+		DrawKit.circle_line(o, c, RING_R, Color(UI.GOLD, 0.6 + 0.3 * pulse), 4.0, 48)
 		# progress arc just inside the ring
 		o.draw_arc(c, RING_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * float(prog[i]), 48, UI.GREEN, 7.0)
 	# flag on a pole; raised once the place has risen
@@ -224,7 +225,7 @@ func _draw_place(o: Node2D, i: int) -> void:
 	pts.append(pts[0])
 	o.draw_polyline(pts, Color(INK, alpha), 2.5)
 	if done_i or lit:
-		o.draw_circle(top + Vector2(25.0, fy + 16.0), 6.0, Color(UI.GOLD, alpha))
+		DrawKit.disc(o, top + Vector2(25.0, fy + 16.0), 6.0, Color(UI.GOLD, alpha))
 	# name and date label
 	var f: Font = UI.FONT_STRONG
 	var txt := _s(PLACES[i][2])

@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "thanh_da" (ep16, Mong-Nguyen 1285): "vuon khong nha trong" (empty gardens, empty houses).
 ## History (codex c16_1285): in 1285 the Yuan army took Thang Long, then ran short of food, was counterattacked
 ## and had to retreat by June. The Tran "vuon khong nha trong" plan aimed to cut off the Yuan food supply
@@ -282,13 +283,13 @@ func _draw_granary(c: Node2D, g: Dictionary) -> void:
 	# the spot to stand on: a dashed gold ring while there is rice to save
 	if full:
 		var pulse := 0.5 + 0.3 * sin(_t * 4.0)
-		c.draw_circle(p, USE_R, Color(UI.GOLD, 0.12))
+		DrawKit.disc(c, p, USE_R, Color(UI.GOLD, 0.12))
 		for i in 16:
 			var a := TAU * i / 16.0 + _t * 0.4
 			c.draw_arc(p, USE_R, a, a + TAU / 32.0, 4, Color(UI.GOLD, pulse), 4.0)
 	# shadow
 	c.draw_set_transform(p + Vector2(8, 34), 0.0, Vector2(1.0, 0.35))
-	c.draw_circle(Vector2.ZERO, 62.0, Color(ink, 0.28))
+	DrawKit.disc(c, Vector2.ZERO, 62.0, Color(ink, 0.28))
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	# stilts (a raised village granary)
 	var wood := Color("8a5a33")
@@ -319,8 +320,8 @@ func _draw_granary(c: Node2D, g: Dictionary) -> void:
 	var sacks := int(ceil(float(g["stock"]) * 3.0)) if full else 0
 	for i in sacks:
 		var sp := p + Vector2(58 + (i % 2) * 18, 24 - int(i / 2.0) * 16 - (i % 2) * 4)
-		c.draw_circle(sp, 12.0, ink)
-		c.draw_circle(sp, 9.5, Color("efe0b8"))
+		DrawKit.disc(c, sp, 12.0, ink)
+		DrawKit.disc(c, sp, 9.5, Color("efe0b8"))
 		c.draw_line(sp + Vector2(-4, -9), sp + Vector2(4, -9), ink, 2.0)
 	# little flag on top: green tick = saved, red = seized by the enemy
 	if st != "full":
@@ -370,5 +371,5 @@ func draw_overlay(o: Node2D) -> void:
 		o.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), UI.INK, 3.0)
 		# a tiny rice sack next to the arrow so it reads as "granary", not "enemy"
 		var sp := ap - dn * sz * 1.5
-		o.draw_circle(sp, 9.0, UI.INK)
-		o.draw_circle(sp, 7.0, Color("efe0b8"))
+		DrawKit.disc(o, sp, 9.0, UI.INK)
+		DrawKit.disc(o, sp, 7.0, Color("efe0b8"))

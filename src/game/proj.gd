@@ -26,6 +26,6 @@ func _draw() -> void:
 	draw_line(Vector2(-length * 0.5, 0), Vector2(length * 0.5, 0), color, 4.0)
 	DrawKit.tri(self, Vector2(length * 0.5 + 9, 0), Vector2(length * 0.5 - 3, -5), Vector2(length * 0.5 - 3, 5), Color("c9c9c9") if team == 0 else Color("7a2a2a"))
 	if fire:
-		draw_circle(Vector2(length * 0.5 + 4, 0), 7.0, Color(1.0, 0.5, 0.1, 0.8))
+		DrawKit.disc(self, Vector2(length * 0.5 + 4, 0), 7.0, Color(1.0, 0.5, 0.1, 0.8))
 	draw_line(Vector2(-length * 0.5, 0), Vector2(-length * 0.5 - 8, -4), Color("b8321f"), 3.0)
 	draw_line(Vector2(-length * 0.5, 0), Vector2(-length * 0.5 - 8, 4), Color("b8321f"), 3.0)

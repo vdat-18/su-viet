@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## One historical ally who walks beside the hero and uses one skill on a cooldown.
 ## Data: "heroes" in src/data/army_types.json. A hero only joins in their own episode(s), after
 ## one of them has been completed (or with "unlock all"). Enemies do not target them.
@@ -202,14 +203,25 @@ func _use(skill: String) -> bool:
 	return false
 
 
+var _tag_at := Vector2(INF, INF)   # where the tag was last drawn
+var _tag_h := -1.0
+
+
+## true while the tag has to be redrawn: the hero moved, or the skill ring is showing.
+func tag_dirty() -> bool:
+	return unit != null and (_fx_t > 0.0 or unit.position != _tag_at or unit.tex_h != _tag_h)
+
+
 ## Name tag and skill ring (drawn above the units, called from run.draw_overlay).
 func draw_tag(o: Node2D) -> void:
 	if unit == null:
 		return
+	_tag_at = unit.position
+	_tag_h = unit.tex_h
 	var f: Font = ThemeDB.fallback_font
 	var s := Loc.pick(data["name"])
 	var at := unit.position + Vector2(-f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x * 0.5, -unit.tex_h * 0.5 - 8.0)
 	o.draw_string_outline(f, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, 6, Color(0.1, 0.05, 0.02))
 	o.draw_string(f, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, UI.GOLD)
 	if _fx_t > 0.0:
-		o.draw_arc(_fx_at, 40.0 + (0.5 - _fx_t) * 300.0, 0.0, TAU, 40, Color(1.0, 0.82, 0.3, _fx_t * 1.6), 5.0)
+		DrawKit.circle_line(o, _fx_at, 40.0 + (0.5 - _fx_t) * 300.0, Color(1.0, 0.82, 0.3, _fx_t * 1.6), 5.0, 40)

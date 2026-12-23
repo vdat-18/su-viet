@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "duong_so_4" (ep24b, Route 4 and the Dong Khe strongpoint, Border Campaign 1950).
 ##
 ## What the sources say (docs/research/ep24b_khangchien1946.md, codex c24b_dongkhe / c24b_biengioi):
@@ -153,10 +154,10 @@ func draw_world(c: Node2D) -> void:
 		var on: bool = float(left[i]) > 0.0
 		var pulse := 0.5 + 0.5 * sin(_t * 4.0)
 		if on:
-			c.draw_circle(p, BLOCK_R, Color(UI.GOLD, 0.14))
-			c.draw_arc(p, BLOCK_R, 0.0, TAU, 64, Color(UI.GOLD, 0.5 + 0.3 * pulse), 5.0)
+			DrawKit.disc(c, p, BLOCK_R, Color(UI.GOLD, 0.14))
+			DrawKit.circle_line(c, p, BLOCK_R, Color(UI.GOLD, 0.5 + 0.3 * pulse), 5.0, 64)
 		else:
-			c.draw_arc(p, CAP_R, 0.0, TAU, 48, Color(UI.PAPER, 0.35 + 0.3 * pulse), 4.0)
+			DrawKit.circle_line(c, p, CAP_R, Color(UI.PAPER, 0.35 + 0.3 * pulse), 4.0, 48)
 			if float(cap[i]) > 0.0:
 				c.draw_arc(p, CAP_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * float(cap[i]) / CAP_TIME, 40, UI.GREEN, 8.0)
 		# logs laid across the road

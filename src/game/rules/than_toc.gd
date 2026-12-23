@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "than_toc" (ep21, Tết Kỷ Dậu 1789): the lightning march.
 ##
 ## The world is a long road from Tam Điệp (south, bottom of the map) to Thăng Long (north, top).
@@ -99,7 +100,7 @@ class MapMarks extends Control:
 			draw_rect(Rect2(p - Vector2(5, 5), Vector2(10, 10)), col)
 			draw_rect(Rect2(p - Vector2(5, 5), Vector2(10, 10)), UI.INK, false, 1.5)
 			if i == rule.leg and not rule.taken[i]:
-				draw_arc(p, 9.0, 0.0, TAU, 16, UI.GOLD, 2.0)
+				DrawKit.circle_line(self, p, 9.0, UI.GOLD, 2.0, 16)
 
 
 # ---------------------------------------------------------------- hooks
@@ -279,7 +280,7 @@ func draw_world(c: Node2D) -> void:
 		var active: bool = i == leg and not taken[i]
 		if active:
 			var pulse := 0.5 + 0.5 * sin(_t * 4.0)
-			c.draw_arc(p, ARRIVE_R, 0.0, TAU, 72, Color(UI.GOLD, 0.25 + 0.35 * pulse), 5.0)
+			DrawKit.circle_line(c, p, ARRIVE_R, Color(UI.GOLD, 0.25 + 0.35 * pulse), 5.0, 72)
 		_tower(c, p + Vector2(0, -20), taken[i])
 		var date := _s("tt_date_" + str(POSTS[i]["key"])) if str(POSTS[i]["key"]) != "gk" else ""
 		_label(c, f, p + Vector2(0, 70), _name(i), date)
@@ -297,9 +298,9 @@ func draw_overlay(o: Node2D) -> void:
 		var frac := clampf(clock / float(POSTS[leg]["time"]), 0.0, 1.0)
 		var cp := post + Vector2(0, -150)
 		var col := UI.GREEN.lerp(UI.RED, 1.0 - frac)
-		o.draw_circle(cp, 30.0, Color(UI.PAPER, 0.92))
+		DrawKit.disc(o, cp, 30.0, Color(UI.PAPER, 0.92))
 		o.draw_arc(cp, 24.0, -PI * 0.5, -PI * 0.5 + TAU * frac, 32, col, 9.0)
-		o.draw_arc(cp, 30.0, 0.0, TAU, 32, UI.INK, 3.0)
+		DrawKit.circle_line(o, cp, 30.0, UI.INK, 3.0, 32)
 		var f: Font = UI.FONT_STRONG
 		var txt := str(int(ceil(maxf(clock, 0.0))))
 		o.draw_string(f, cp + Vector2(-30, 8), txt, HORIZONTAL_ALIGNMENT_CENTER, 60, 22, UI.INK)

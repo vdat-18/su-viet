@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## "Chiến đấu hai người": the second hero, driven by a second keyboard cluster or gamepad device 1 (or by a small
 ## scripted AI when run.bot is on). Attached by src/game/run.gd only when co-op is on (Save "coop", args.coop or --coop)
 ## and the battle is an ordinary campaign battle. Pure rules live in src/core/coop_logic.gd; strings in src/data/ui/coop.json.
@@ -362,10 +363,10 @@ func draw_tag(o: Node2D) -> void:
 
 func _tag(o: Node2D, f: Font, u: Unit, name: String, col: Color, down: bool, rev: float) -> void:
 	var at := u.position + Vector2(-f.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x * 0.5, -u.tex_h * 0.5 - 20.0)
-	o.draw_arc(u.position + Vector2(0, u.tex_h * 0.3), u.radius + 8.0, 0.0, TAU, 28, Color(col, 0.9), 4.0)
+	DrawKit.circle_line(o, u.position + Vector2(0, u.tex_h * 0.3), u.radius + 8.0, Color(col, 0.9), 4.0, 28)
 	o.draw_string_outline(f, at, name, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, 6, Color(0.1, 0.05, 0.02))
 	o.draw_string(f, at, name, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, col)
 	if down:
-		o.draw_arc(u.position, Logic.REVIVE_RANGE, 0.0, TAU, 40, Color(Pal.pick("ok", Color(0.5, 1.0, 0.6)), 0.5), 3.0)
+		DrawKit.circle_line(o, u.position, Logic.REVIVE_RANGE, Color(Pal.pick("ok", Color(0.5, 1.0, 0.6)), 0.5), 3.0, 40)
 		if rev > 0.0:
 			o.draw_arc(u.position, u.radius + 18.0, -PI * 0.5, -PI * 0.5 + TAU * clampf(rev / Logic.REVIVE_TIME, 0.0, 1.0), 32, Pal.pick("ok", Color(0.5, 1.0, 0.6)), 7.0)

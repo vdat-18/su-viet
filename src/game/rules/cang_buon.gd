@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "cang_buon" (ep04b, Champa: the trading harbour).
 ##
 ## The history lesson (docs/research/ep04b_champa.md, codex c04b_trade): the Champa coast lay on the
@@ -161,7 +162,7 @@ func draw_world(c: Node2D) -> void:
 			c.draw_line(p + Vector2(-70, y), p + Vector2(70, y), Color("8a5a30"), 8.0)
 		if float(q["ship"]) > 0.0:
 			var pulse := 0.5 + 0.5 * sin(_t * 4.0)
-			c.draw_arc(p, CAP_R, 0.0, TAU, 48, Color(UI.GOLD, 0.4 + 0.3 * pulse), 4.0)
+			DrawKit.circle_line(c, p, CAP_R, Color(UI.GOLD, 0.4 + 0.3 * pulse), 4.0, 48)
 			if float(q["cap"]) > 0.0:
 				c.draw_arc(p, CAP_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * float(q["cap"]) / CAP_TIME, 40, UI.GREEN, 8.0)
 			_ship(c, p + Vector2(-20.0, -64.0 + sin(_t * 2.0 + p.y) * 4.0), GOODS_COL[int(q["good"])])
@@ -174,5 +175,5 @@ func _ship(c: Node2D, p: Vector2, cargo: Color) -> void:
 	c.draw_line(p + Vector2(0, 0), p + Vector2(0, -52), UI.INK, 5.0)
 	c.draw_colored_polygon(PackedVector2Array([p + Vector2(0, -50), p + Vector2(40, -20), p + Vector2(0, -8)]), Color("f1e4bc"))
 	for i in 3:
-		c.draw_circle(p + Vector2(-26.0 + 26.0 * i, -6.0), 9.0, cargo)
-		c.draw_arc(p + Vector2(-26.0 + 26.0 * i, -6.0), 9.0, 0.0, TAU, 16, UI.INK, 2.0)
+		DrawKit.disc(c, p + Vector2(-26.0 + 26.0 * i, -6.0), 9.0, cargo)
+		DrawKit.circle_line(c, p + Vector2(-26.0 + 26.0 * i, -6.0), 9.0, UI.INK, 2.0, 16)

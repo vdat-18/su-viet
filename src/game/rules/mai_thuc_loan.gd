@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "mai_thuc_loan" (ep07): the siege of Tong Binh (Phung Hung, late 8th century).
 ##
 ## The history lesson (docs/research/ep07_maithucloan_phunghung.md, codex c07_phung_hung):
@@ -145,21 +146,21 @@ func draw_world(c: Node2D) -> void:
 	c.draw_colored_polygon(PackedVector2Array([ctr + Vector2(2, -90), ctr + Vector2(46, -76), ctr + Vector2(2, -62)]), Color("3b5a8c"))
 	# siege ring: tighter with every convoy cut
 	var rad := 330.0 - 26.0 * minf(cut, MAX_CUT)
-	c.draw_arc(ctr, rad, 0.0, TAU, 72, Color(UI.GOLD, 0.35), 3.0)
+	DrawKit.circle_line(c, ctr, rad, Color(UI.GOLD, 0.35), 3.0, 72)
 	for k in MAX_CUT:
 		var a := -PI * 0.5 + TAU * k / float(MAX_CUT)
 		var q := ctr + Vector2.from_angle(a) * rad
-		c.draw_circle(q, 9.0, Color(UI.GOLD, 0.95) if k < cut else Color(UI.GOLD, 0.2))
-		c.draw_arc(q, 9.0, 0.0, TAU, 14, UI.INK, 2.0)
+		DrawKit.disc(c, q, 9.0, Color(UI.GOLD, 0.95) if k < cut else Color(UI.GOLD, 0.2))
+		DrawKit.circle_line(c, q, 9.0, UI.INK, 2.0, 14)
 	# convoys
 	for cv in convoys:
 		var p: Vector2 = cv["p"]
 		var pulse := 0.5 + 0.5 * sin(_t * 5.0)
-		c.draw_circle(p, CATCH_R, Color(UI.GOLD, 0.08))
-		c.draw_arc(p, CATCH_R, 0.0, TAU, 36, Color(UI.GOLD, 0.4 + 0.4 * pulse), 4.0)
+		DrawKit.disc(c, p, CATCH_R, Color(UI.GOLD, 0.08))
+		DrawKit.circle_line(c, p, CATCH_R, Color(UI.GOLD, 0.4 + 0.4 * pulse), 4.0, 36)
 		c.draw_rect(Rect2(p + Vector2(-20, -10), Vector2(40, 20)), Color("8a5a2b"))
 		c.draw_rect(Rect2(p + Vector2(-20, -10), Vector2(40, 20)), UI.INK, false, 3.0)
-		c.draw_circle(p + Vector2(-12, 12), 6.0, UI.INK)
-		c.draw_circle(p + Vector2(12, 12), 6.0, UI.INK)
-		c.draw_circle(p + Vector2(-6, -16), 8.0, Color("d9c27a"))
-		c.draw_circle(p + Vector2(8, -16), 8.0, Color("d9c27a"))
+		DrawKit.disc(c, p + Vector2(-12, 12), 6.0, UI.INK)
+		DrawKit.disc(c, p + Vector2(12, 12), 6.0, UI.INK)
+		DrawKit.disc(c, p + Vector2(-6, -16), 8.0, Color("d9c27a"))
+		DrawKit.disc(c, p + Vector2(8, -16), 8.0, Color("d9c27a"))

@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "co_loa" (ep02, An Duong Vuong and Co Loa Citadel): hold the citadel with crossbows.
 ##
 ## What the sources say (docs/research/ep02_aduongvuong.md, episode JSON, glossary):
@@ -139,17 +140,17 @@ func draw_world(c: Node2D) -> void:
 	# arrow store: a gold ring, with bronze arrowhead heaps
 	var full := ammo >= MAX_AMMO
 	var pulse := 0.5 + 0.5 * sin(_t * 4.0)
-	c.draw_circle(store, STORE_R, Color(UI.GOLD, 0.07 if full else 0.12))
-	c.draw_arc(store, STORE_R, 0.0, TAU, 40, Color(UI.GOLD, 0.3 if full else 0.35 + 0.3 * pulse), 4.0)
+	DrawKit.disc(c, store, STORE_R, Color(UI.GOLD, 0.07 if full else 0.12))
+	DrawKit.circle_line(c, store, STORE_R, Color(UI.GOLD, 0.3 if full else 0.35 + 0.3 * pulse), 4.0, 40)
 	for i in 5:
 		var o := Vector2(-34 + i * 17, 6 - (i % 2) * 14)
 		_arrowhead(c, store + o, 1.0)
 	c.draw_rect(Rect2(store + Vector2(-46, 18), Vector2(92, 12)), INK)
 	c.draw_rect(Rect2(store + Vector2(-43, 20), Vector2(86, 8)), WOOD)
 	# crossbow emplacement: a wooden platform and a big bow
-	c.draw_circle(tower, 54.0, INK)
-	c.draw_circle(tower, 50.0, Color(WOOD, 0.95))
-	c.draw_arc(tower, RANGE, 0.0, TAU, 72, Color(UI.GOLD, 0.12), 3.0)
+	DrawKit.disc(c, tower, 54.0, INK)
+	DrawKit.disc(c, tower, 50.0, Color(WOOD, 0.95))
+	DrawKit.circle_line(c, tower, RANGE, Color(UI.GOLD, 0.12), 3.0, 72)
 	var aim := Vector2.UP
 	var near = _nearest_for_aim()
 	if near != null:

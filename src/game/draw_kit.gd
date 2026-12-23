@@ -30,6 +30,47 @@ static func oval(ci: CanvasItem, p: Vector2, rx: float, ry: float, col: Color) -
 	ci.draw_texture_rect(dot(), Rect2(p - h, h * 2.0), false, col)
 
 
+static var _rings := {}
+
+
+## A ring texture (outer radius 1, inner radius `inner`), cached by inner radius in 1/64 steps.
+static func ring_tex(inner: float) -> ImageTexture:
+	var key := clampi(roundi(inner * 64.0), 1, 63)
+	if _rings.has(key):
+		return _rings[key]
+	var n := 128
+	var half := n * 0.5
+	var ri := float(key) / 64.0 * (half - 1.0)
+	var ro := half - 1.0
+	var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
+	for y in n:
+		for x in n:
+			var d := Vector2(x + 0.5 - half, y + 0.5 - half).length()
+			var a := clampf(minf(ro + 0.5 - d, d - ri + 0.5), 0.0, 1.0)
+			img.set_pixel(x, y, Color(1, 1, 1, a))
+	var t := ImageTexture.create_from_image(img)
+	_rings[key] = t
+	return t
+
+
+## An ellipse outline of outer radii (rx, ry) whose line is `thick` of the radius wide: one batched textured quad
+## instead of the polyline mesh draw_arc builds (same look as draw_arc under a squashed transform).
+static func ring(ci: CanvasItem, p: Vector2, rx: float, ry: float, inner: float, col: Color) -> void:
+	var h := Vector2(rx, ry) * (float(64) / 63.0)
+	ci.draw_texture_rect(ring_tex(inner), Rect2(p - h, h * 2.0), false, col)
+
+
+## Same look as ci.draw_arc(p, r, 0.0, TAU, pts, col, width): a full circle outline as one batched textured quad
+## (draw_arc builds a new polyline mesh on every redraw). Very large circles keep the real arc, the texture would blur.
+static func circle_line(ci: CanvasItem, p: Vector2, r: float, col: Color, width: float, pts := 32) -> void:
+	var half := width * 0.5
+	var outer := r + half
+	if outer > 110.0 or r <= half or width <= 0.0:
+		ci.draw_arc(p, r, 0.0, TAU, pts, col, width)
+		return
+	ring(ci, p, outer, outer, (r - half) / outer, col)
+
+
 ## A filled triangle as a quad primitive, so it batches with draw_line.
 static func tri(ci: CanvasItem, a: Vector2, b: Vector2, c: Vector2, col: Color) -> void:
 	ci.draw_primitive(PackedVector2Array([a, b, c, c]), PackedColorArray([col]), PackedVector2Array())
@@ -38,8 +79,30 @@ static func tri(ci: CanvasItem, a: Vector2, b: Vector2, c: Vector2, col: Color) 
 ## First child of the unit layer: every ground shadow in one batch, under all the units, so the
 ## sprites that follow can batch with each other.
 class Shadows extends Node2D:
+	var _sig := PackedFloat32Array()   # what the shadows depend on, as last drawn: a standing crowd is not redrawn
+
 	func _process(_delta: float) -> void:
-		queue_redraw()
+		var kids := get_parent().get_children()
+		var n := kids.size() * 4
+		var changed := _sig.size() != n
+		if changed:
+			_sig.resize(n)
+		var i := 0
+		for u in kids:
+			if u != self and u.has_method("draw_shadow"):
+				var p: Vector2 = u.position
+				var v := 1.0 if u.visible else 0.0
+				var f: float = float(u.fog_alpha) * u.modulate.a * v
+				var h: float = float(u.tex_h) if u.tex != null else -1.0
+				if _sig[i] != p.x or _sig[i + 1] != p.y or _sig[i + 2] != f or _sig[i + 3] != h:
+					changed = true
+					_sig[i] = p.x
+					_sig[i + 1] = p.y
+					_sig[i + 2] = f
+					_sig[i + 3] = h
+			i += 4
+		if changed:
+			queue_redraw()
 
 	func _draw() -> void:
 		for u in get_parent().get_children():

@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "dai_la" (ep10, Duong Dinh Nghe 931): win back the citadel of Dai La.
 ##
 ## The history lesson (docs/research/ep10_duongdinhnghe931.md, Toan thu + Tu tri thong giam):
@@ -181,13 +182,13 @@ func draw_world(c: Node2D) -> void:
 		var p: Vector2 = g["p"]
 		var t: float = float(g["pulse"])
 		if g["taken"]:
-			c.draw_arc(p, GATE_R * 0.6, 0.0, TAU, 28, Color(UI.GOLD, 0.35), 3.0)
+			DrawKit.circle_line(c, p, GATE_R * 0.6, Color(UI.GOLD, 0.35), 3.0, 28)
 			_tower(c, p, t, 1.0)
 		else:
 			var pr := float(g["prog"])
 			var pulse := 0.5 + 0.5 * sin(t * 4.0)
-			c.draw_circle(p, GATE_R, Color(UI.RED, 0.07))
-			c.draw_arc(p, GATE_R, 0.0, TAU, 40, Color(UI.RED, 0.35 + 0.3 * pulse), 4.0)
+			DrawKit.disc(c, p, GATE_R, Color(UI.RED, 0.07))
+			DrawKit.circle_line(c, p, GATE_R, Color(UI.RED, 0.35 + 0.3 * pulse), 4.0, 40)
 			if pr > 0.0:
 				c.draw_arc(p, GATE_R - 8.0, -PI * 0.5, -PI * 0.5 + TAU * pr, 40, UI.GREEN, 7.0)
 			_tower(c, p, t, 0.45)

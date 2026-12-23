@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "mua_gat" (ep00, prehistory: the Dong Son rice harvest).
 ##
 ## The history lesson (docs/research/ep00_tiensu_dongson.md, codex c00_lua_nuoc, c00_duc_dong):
@@ -132,17 +133,25 @@ func hud_text() -> String:
 
 # ---------------------------------------------------------------- drawing
 func draw_world(c: Node2D) -> void:
+	# three passes (plots, stalks, grain heads) so each kind of primitive is one batch instead of alternating line / dot
+	var heads := PackedVector2Array()
+	var stalks := PackedVector2Array()
 	for pl in plots:
 		var p: Vector2 = pl["p"]
 		var f := float(pl["grain"]) / FULL
 		var col := Color(0.55, 0.62, 0.2, 0.28).lerp(Color(0.4, 0.3, 0.15, 0.3), 1.0 - f)
-		c.draw_circle(p, PLOT_R, col)
-		c.draw_arc(p, PLOT_R, 0.0, TAU, 48, Color(UI.GOLD, 0.35 + 0.2 * f), 4.0)
+		DrawKit.disc(c, p, PLOT_R, col)
+		DrawKit.circle_line(c, p, PLOT_R, Color(UI.GOLD, 0.35 + 0.2 * f), 4.0, 48)
 		var n := int(round(18.0 * f))
 		for i in n:
 			var a := float(i) * 2.399
 			var r := PLOT_R * (0.15 + 0.78 * fmod(float(i) * 0.37, 1.0))
 			var q := p + Vector2(cos(a), sin(a)) * r
 			var sway := sin(_t * 1.6 + float(i)) * 3.0
-			c.draw_line(q, q + Vector2(sway, -26.0), Color("a8a24a"), 3.0)
-			c.draw_circle(q + Vector2(sway * 1.2, -29.0), 5.0, Color("e0c25a"))
+			stalks.append(q)
+			stalks.append(q + Vector2(sway, -26.0))
+			heads.append(q + Vector2(sway * 1.2, -29.0))
+	if not stalks.is_empty():
+		c.draw_multiline(stalks, Color("a8a24a"), 3.0)
+	for h in heads:
+		DrawKit.disc(c, h, 5.0, Color("e0c25a"))

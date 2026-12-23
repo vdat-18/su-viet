@@ -205,7 +205,7 @@ class Stake extends Node2D:
 		else:
 			draw_line(Vector2(0, 22), Vector2(0, -22), Color(0.4, 0.25, 0.1, vis), 8.0)
 		if fire:
-			draw_circle(Vector2(0, -22), 7.0, Color(1.0, 0.5, 0.1, 0.7 * vis))
+			DrawKit.disc(self, Vector2(0, -22), 7.0, Color(1.0, 0.5, 0.1, 0.7 * vis))
 
 
 class Minimap extends Control:
@@ -239,7 +239,7 @@ class Minimap extends Control:
 			if is_instance_valid(e) and not (run.fog and e.fog_alpha < 0.5):
 				DrawKit.disc(self, e.position * k, 6.0 if e.is_boss else 3.0, Color(0.8, 0.1, 0.08))
 		DrawKit.disc(self, run.player.position * k, 4.5, Color(0.95, 0.75, 0.1))
-		draw_arc(run.player.position * k, 4.5, 0.0, TAU, 12, Color(0.2, 0.1, 0.05), 1.5)
+		DrawKit.circle_line(self, run.player.position * k, 4.5, Color(0.2, 0.1, 0.05), 1.5, 12)
 
 
 class Overlay extends Node2D:
@@ -442,6 +442,33 @@ func _make_world_layers() -> void:
 	world_top.set("top", true)
 	add_child(world_deco)
 	add_child(world_top)
+
+
+var _shaken := false          # the camera / world offset was last set by a shake
+var _ov_was := true           # the overlay had something to show last frame (one more redraw clears it)
+
+
+## The overlay (scroll glows, particles, floating text, tags, rule markers) is only redrawn while it has something to show.
+func _redraw_overlay() -> void:
+	var busy: bool = not (scrolls.is_empty() and parts.is_empty() and texts.is_empty()) or combo >= 3 or hurt_flash > 0.0 or fog \
+			or (hero_ally != null and hero_ally.tag_dirty()) or coop != null
+	if not busy:
+		var arrows := (WW > W or WH > H) and not enemies.is_empty()
+		var view := Rect2(Vector2.ZERO, Vector2(W, H))
+		if cam and arrows:
+			view = Rect2(cam.get_screen_center_position() - Vector2(W, H) * 0.5, Vector2(W, H))
+		for e in enemies:
+			if is_instance_valid(e) and (e.charge_t > 0.7 or (arrows and not view.has_point(e.position) and not (fog and e.fog_alpha < 0.5))):
+				busy = true   # a charge line, or an arrow at the screen edge for an enemy that is off screen
+				break
+	if not busy:
+		for m in [rule, side, coach, mut]:
+			if m != null and m.has_method("draw_overlay") and (not m.has_method("overlay_active") or m.overlay_active()):
+				busy = true
+				break
+	if busy or _ov_was:
+		overlay.queue_redraw()
+	_ov_was = busy
 
 
 ## Called wherever the whole battlefield used to be redrawn each frame.
@@ -893,9 +920,8 @@ func _process(delta: float) -> void:
 	_update_stuck(delta)
 	_update_fx(delta)
 	_update_hud()
-	queue_redraw()
 	_redraw_world()
-	overlay.queue_redraw()
+	_redraw_overlay()
 	_check_end(delta)
 
 
@@ -1847,18 +1873,18 @@ func _update_fx(delta: float) -> void:
 			expired = true
 	if expired:
 		parts = parts.filter(func(p): return p["age"] < p["life"])
-	if cam:
-		cam.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * Fx.shake_amount
-	else:
-		position = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * Fx.shake_amount
+	if Fx.shake_amount > 0.0 or _shaken:   # no shake: leave the camera alone (a camera write re-derives the canvas transform)
+		_shaken = Fx.shake_amount > 0.0
+		if cam:
+			cam.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * Fx.shake_amount
+		else:
+			position = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * Fx.shake_amount
 	if bark_t > 0.0:
 		bark_t -= delta
 		if bark_t <= 0.0:
 			bark_panel.visible = false
-	player.queue_redraw()
-	queue_redraw()
 	_redraw_world()
-	overlay.queue_redraw()
+	_redraw_overlay()
 
 
 func _draw() -> void:
@@ -1998,8 +2024,8 @@ func draw_overlay(o: Node2D) -> void:
 	for sc in scrolls:
 		var p: Vector2 = sc["p"] + Vector2(0, sin(float(sc["t"]) * 3.0) * 6.0)
 		var glow := 0.45 + 0.3 * sin(float(sc["t"]) * 5.0)
-		o.draw_circle(p, 50.0, Color(1.0, 0.85, 0.3, glow * 0.45))
-		o.draw_arc(p, 46.0, 0.0, TAU, 40, Color(1.0, 0.9, 0.4, glow), 3.0)
+		DrawKit.disc(o, p, 50.0, Color(1.0, 0.85, 0.3, glow * 0.45))
+		DrawKit.circle_line(o, p, 46.0, Color(1.0, 0.9, 0.4, glow), 3.0, 40)
 		o.draw_rect(Rect2(p + Vector2(-26, -17), Vector2(52, 34)), Color(0.96, 0.9, 0.74))
 		o.draw_rect(Rect2(p + Vector2(-26, -17), Vector2(52, 34)), Color(0.25, 0.15, 0.1), false, 2.5)
 		o.draw_rect(Rect2(p + Vector2(-33, -21), Vector2(8, 42)), Color(0.7, 0.17, 0.15))
@@ -2026,7 +2052,7 @@ func draw_overlay(o: Node2D) -> void:
 	if fog and is_instance_valid(player):
 		for i in 6:
 			var r := 330.0 + i * 70.0
-			o.draw_arc(player.position, r, 0.0, TAU, 48, Color(0.1, 0.1, 0.15, 0.10 + i * 0.07), 70.0)
+			DrawKit.circle_line(o, player.position, r, Color(0.1, 0.1, 0.15, 0.10 + i * 0.07), 70.0, 48)
 	if combo >= 3 and is_instance_valid(player):
 		var cp := player.position + Vector2(-34, player.radius + 42)
 		var ctext := "x%d" % combo

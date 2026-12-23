@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Coach: short tactical tips for kids during battle (see docs/modules.md).
 ## Each tip is shown once per save (Save.mark_seen("coach_<id>")), as a toast that never
 ## pauses play. At most one tip every GAP seconds, never while the controls tutorial runs,
@@ -147,6 +148,11 @@ func _any_routing() -> bool:
 	return false
 
 
+## run.gd skips the overlay redraw while nothing wants it.
+func overlay_active() -> bool:
+	return _focus != null and is_instance_valid(_focus)
+
+
 ## a pulsing gold ring around what the tip is about (the officer)
 func draw_overlay(o: Node2D) -> void:
 	if _focus == null or not is_instance_valid(_focus):
@@ -154,5 +160,5 @@ func draw_overlay(o: Node2D) -> void:
 	var k := 0.5 + 0.5 * sin(_focus_t * 9.0)
 	var r: float = float(_focus.get("radius")) + 20.0 + k * 6.0
 	var c: Vector2 = _focus.position
-	o.draw_arc(c, r + 3.0, 0.0, TAU, 40, Color(UI.INK, 0.6), 6.0)
-	o.draw_arc(c, r, 0.0, TAU, 40, Color(UI.GOLD, 0.6 + 0.4 * k), 4.0)
+	DrawKit.circle_line(o, c, r + 3.0, Color(UI.INK, 0.6), 6.0, 40)
+	DrawKit.circle_line(o, c, r, Color(UI.GOLD, 0.6 + 0.4 * k), 4.0, 40)

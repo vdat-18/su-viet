@@ -112,14 +112,14 @@ func _draw() -> void:
 		if team == 0 and kind == "player":
 			Cosmetic.draw_on(self, tex, tex_h, land, a)  # cosmetic hero options (decoration only)
 	else:
-		draw_circle(Vector2.ZERO, radius, Color(tint, a))
+		DrawKit.disc(self, Vector2.ZERO, radius, Color(tint, a))
 		draw_line(Vector2.ZERO, Vector2(0, -radius * 1.4), Color(0, 0, 0, a), 3.0)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if is_stuck():
-		draw_arc(Vector2.ZERO, radius + 6.0, 0.0, TAU, 24, Color(Pal.pick("bad", Color(0.85, 0.15, 0.1)), 0.9 * a), 4.0)
+		DrawKit.circle_line(self, Vector2.ZERO, radius + 6.0, Color(Pal.pick("bad", Color(0.85, 0.15, 0.1)), 0.9 * a), 4.0, 24)
 		for i in 3:
 			var ph := Time.get_ticks_msec() * 0.004 + i * 2.0
-			draw_circle(Vector2(sin(ph) * 14.0, -radius - 8.0 - fmod(ph * 6.0, 18.0)), 4.0, Color(1, 1, 1, 0.5 * a))
+			DrawKit.disc(self, Vector2(sin(ph) * 14.0, -radius - 8.0 - fmod(ph * 6.0, 18.0)), 4.0, Color(1, 1, 1, 0.5 * a))
 	if hp < max_hp and a > 0.5:
 		var w := maxf(radius * 2.0, 40.0)
 		var y := -tex_h * 0.5 - 12.0

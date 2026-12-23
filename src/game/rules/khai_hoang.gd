@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "khai_hoang" (ep19c, opening the south, 1558-1757).
 ##
 ## The history lesson (docs/research/ep19c_namtien.md, codex c19c_luudan, c19c_dattruoc, c19c_sulieu):
@@ -133,20 +134,20 @@ func draw_world(c: Node2D) -> void:
 	for pt in patches:
 		var p: Vector2 = pt["p"]
 		if pt["done"]:
-			c.draw_circle(p, CAP_R, Color(0.6, 0.65, 0.25, 0.3))
-			c.draw_arc(p, CAP_R, 0.0, TAU, 40, Color(UI.GREEN, 0.5), 4.0)
+			DrawKit.disc(c, p, CAP_R, Color(0.6, 0.65, 0.25, 0.3))
+			DrawKit.circle_line(c, p, CAP_R, Color(UI.GREEN, 0.5), 4.0, 40)
 			for i in 3:   # furrows of a new rice field
 				var y := -30.0 + 30.0 * i
 				c.draw_line(p + Vector2(-60, y), p + Vector2(60, y), Color("a8a24a"), 3.0)
 			continue
-		c.draw_circle(p, CAP_R, Color(0.1, 0.25, 0.1, 0.3))
+		DrawKit.disc(c, p, CAP_R, Color(0.1, 0.25, 0.1, 0.3))
 		var pulse := 0.5 + 0.5 * sin(_t * 4.0)
-		c.draw_arc(p, CAP_R, 0.0, TAU, 40, Color(UI.PAPER, 0.3 + 0.3 * pulse), 4.0)
+		DrawKit.circle_line(c, p, CAP_R, Color(UI.PAPER, 0.3 + 0.3 * pulse), 4.0, 40)
 		if float(pt["cap"]) > 0.0:
 			c.draw_arc(p, CAP_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * float(pt["cap"]) / CAP_TIME, 40, UI.GREEN, 8.0)
 		for i in 5:   # wild trees
 			var q := p + Vector2(-60.0 + 30.0 * i, (i % 2) * 22.0 - 12.0)
 			c.draw_line(q, q + Vector2(0, -34), UI.INK, 8.0)
 			c.draw_line(q, q + Vector2(0, -34), Color("6b4a22"), 4.0)
-			c.draw_circle(q + Vector2(0, -42), 17.0, UI.INK)
-			c.draw_circle(q + Vector2(0, -42), 14.0, Color("3f7a3a"))
+			DrawKit.disc(c, q + Vector2(0, -42), 17.0, UI.INK)
+			DrawKit.disc(c, q + Vector2(0, -42), 14.0, Color("3f7a3a"))

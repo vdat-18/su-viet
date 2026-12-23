@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "luy_thay" (ep19b, the divided country; the fictional village, Luy Thay as a lesson).
 ##
 ## What the sources say (docs/research/ep19b_trinhnguyen.md, episode JSON, card c19b_luythay):
@@ -249,7 +250,7 @@ func _draw_gate(c: Node2D, i: int) -> void:
 		c.draw_rect(Rect2(p.x - 14.0, p.y - 16.0, 28.0, 32.0), Color("5a3b1e"))
 		c.draw_rect(Rect2(p.x - 14.0, p.y - 16.0, 28.0, 32.0), INK, false, 2.5)
 	var k := 0.5 + 0.5 * sin(_t * 3.0)
-	c.draw_arc(gp, MEND_R, 0.0, TAU, 40, Color(col, 0.18 + 0.12 * k), 4.0)
+	DrawKit.circle_line(c, gp, MEND_R, Color(col, 0.18 + 0.12 * k), 4.0, 40)
 	var bw := 90.0
 	var bp := gp + Vector2(-bw * 0.5, -GAP * 0.5 - 44.0)
 	c.draw_rect(Rect2(bp, Vector2(bw, 12.0)), Color(INK, 0.8))
@@ -257,6 +258,6 @@ func _draw_gate(c: Node2D, i: int) -> void:
 	if breached[i]:
 		for j in 5:
 			var q := gp + Vector2(-20.0 + 10.0 * j, -8.0 + 6.0 * float(j % 2))
-			c.draw_circle(q, 6.0, Color("5a3b1e"))
+			DrawKit.disc(c, q, 6.0, Color("5a3b1e"))
 	elif int(waiting[i]) > 0:
-		c.draw_circle(gp + Vector2(WAIT_DIST * 0.5, 0.0), 8.0 + float(waiting[i]), Color(UI.RED, 0.25))
+		DrawKit.disc(c, gp + Vector2(WAIT_DIST * 0.5, 0.0), 8.0 + float(waiting[i]), Color(UI.RED, 0.25))

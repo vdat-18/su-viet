@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "tien_nhanh" (ep26, Spring 1975 and reunification): reconnect the roads fast.
 ##
 ## The level is a metaphor (docs/research/ep26_thongnhat1975.md: "the bridge/landslide level is a
@@ -183,9 +184,9 @@ func draw_overlay(o: Node2D) -> void:
 		# clock ring above the post
 		var cp: Vector2 = pts[i] + Vector2(0, -140)
 		var frac := clampf(clock[i] / float(TIMES[i]), 0.0, 1.0)
-		o.draw_circle(cp, 28.0, Color(UI.PAPER, 0.92))
+		DrawKit.disc(o, cp, 28.0, Color(UI.PAPER, 0.92))
 		o.draw_arc(cp, 22.0, -PI * 0.5, -PI * 0.5 + TAU * frac, 32, UI.GREEN.lerp(UI.RED, 1.0 - frac), 8.0)
-		o.draw_arc(cp, 28.0, 0.0, TAU, 32, UI.INK, 3.0)
+		DrawKit.circle_line(o, cp, 28.0, UI.INK, 3.0, 32)
 		o.draw_string(UI.FONT_STRONG, cp + Vector2(-28, 8), str(int(ceil(maxf(clock[i], 0.0)))), HORIZONTAL_ALIGNMENT_CENTER, 56, 20, UI.INK)
 		# guide arrow to the nearest open post
 	var best := -1
@@ -205,7 +206,7 @@ func _post(c: Node2D, f: Font, i: int) -> void:
 	var active: bool = opened[i] and not joined[i]
 	if active:
 		var pulse := 0.5 + 0.5 * sin(_t * 4.0)
-		c.draw_arc(p, CAP_R, 0.0, TAU, 64, Color(UI.GOLD, 0.25 + 0.35 * pulse), 5.0)
+		DrawKit.circle_line(c, p, CAP_R, Color(UI.GOLD, 0.25 + 0.35 * pulse), 5.0, 64)
 		if cap[i] > 0.0:
 			c.draw_arc(p, CAP_R - 14.0, -PI * 0.5, -PI * 0.5 + TAU * cap[i] / CAP_TIME, 48, UI.GREEN, 8.0)
 	# a wooden signpost with a flag: gold when connected, grey when still closed

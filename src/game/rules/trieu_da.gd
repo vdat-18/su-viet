@@ -1,4 +1,5 @@
 extends Node2D
+const DrawKit := preload("res://src/game/draw_kit.gd")
 ## Episode rule "trieu_da" (ep03, Trieu Da and Nam Viet): border tension, force versus diplomacy.
 ##
 ## What the sources say (docs/research/ep03_trieuda.md, codex c03_*): relations between Nam Viet
@@ -139,8 +140,8 @@ func hud_text() -> String:
 func draw_world(c: Node2D) -> void:
 	var pulse := 0.5 + 0.5 * sin(_t * 4.0)
 	var ring := Color(UI.GREEN, 0.7) if at_post else Color(UI.PAPER, 0.35 + 0.3 * pulse)
-	c.draw_circle(post, POST_R, Color(UI.GREEN, 0.14 if at_post else 0.06))
-	c.draw_arc(post, POST_R, 0.0, TAU, 48, ring, 4.0)
+	DrawKit.disc(c, post, POST_R, Color(UI.GREEN, 0.14 if at_post else 0.06))
+	DrawKit.circle_line(c, post, POST_R, ring, 4.0, 48)
 	var tent := PackedVector2Array([post + Vector2(-46, 26), post + Vector2(0, -34), post + Vector2(46, 26)])
 	c.draw_colored_polygon(tent, Color("c9b27a"))
 	c.draw_polyline(PackedVector2Array([tent[0], tent[1], tent[2], tent[0]]), INK, 3.0)
