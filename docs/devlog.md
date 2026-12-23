@@ -61,3 +61,9 @@
 - Vòng 14b: Dạo Hoàng thành; tools/layout_audit.gd (kiểm bố cục trong SubViewport).
 - Tập viết chữ xưa (10 chữ Hán đơn giản, xem nét / tập viết / đoán chữ).
 - Vòng 15-16: Ghép ba, Gộp qua thời kỳ, Nối chữ, Làm truyện tranh, Ai là triệu phú Sử, Xếp khối xây thành, Nặn gốm; Khám phá chia nhóm + tìm nhanh + gần đây; bớt vẽ lại mỗi khung hình.
+
+## Round 17 (audit, fixes, fact-check, six new features)
+- Audit (9 read-only agents) then 12 owners with independent review: save safety (atomic write, .bak/.bad recovery, type repair, fewer writes), battle perf (LOS cache, cached world decoration; land maps -19..40% frame cost), screen perf (bounded texture LRU, gallery virtualised, no more HomeStrip double add), focus/a11y (briefing focusable, touch targets 274 -> 27 small), web shell (persist, audio pause, CSP, size report), 113 art files to lossy (-8.1 MiB imported), share-card crash fix, perf_check tool.
+- New: Quê em, Triều đình, Phụ nữ trong lịch sử, Các dân tộc, Biển đảo, Dạy bạn Nhí; confidence rating logic (opt-in, no settings checkbox yet).
+- Fact-check pass over rounds 10-12 content, Court, Home province, heritage, daily life, poems: corrections and deletions logged in docs/research/*.md. Still AI drafts needing teacher review.
+- Open: web build not re-exported, battle draw order not looked at, save_recovered toast and transfer warning not wired to UI, cfw settings checkbox missing.
