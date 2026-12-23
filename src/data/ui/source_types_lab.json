@@ -24,8 +24,8 @@
   "en": "Points: 1 per card in the right bin, up to 3 per checked card, 3 for the ladder. Stars come from the percentage."
  },
  "srt__note": {
-  "vi": "Bản nháp do AI soạn, cần giáo viên kiểm tra. Nội dung lấy từ các bài two_views, letters, excavation, proverb_hist. Nhãn tin cậy hiện trên mỗi thẻ. Chủ đề Tìm hiểu lịch sử, Thông tư 32/2018/TT-BGDĐT.",
-  "en": "AI draft, needs a teacher's review. Content is reused from the two_views, letters, excavation and proverb_hist screens. Every card shows a confidence label. Strand Tim hieu lich su, Circular 32/2018/TT-BGDDT."
+  "vi": "Bản nháp do AI soạn, cần giáo viên kiểm tra. Nội dung lấy từ các màn Hai góc nhìn, Thư từ, Khai quật và Tục ngữ. Nhãn tin cậy hiện trên mỗi thẻ. Chủ đề Tìm hiểu lịch sử, Thông tư 32/2018/TT-BGDĐT.",
+  "en": "AI draft, needs a teacher's review. Content is reused from the Two Views, Letters, Excavation and Proverbs screens. Every card shows a confidence label. Strand Tim hieu lich su, Circular 32/2018/TT-BGDDT."
  },
  "srt__players_1": {
   "vi": "Chơi một mình",
