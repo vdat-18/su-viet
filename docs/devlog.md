@@ -121,3 +121,7 @@
 ## Round 28 (wide phones)
 - Real-pixel check at 844x390 showed the 1280x720 "keep" stretch letterboxed wide phones (bars of ~76 px each side, text at 0.54x). Stretch aspect is now "expand" via `UI.fit_canvas`: 16:9..2.4:1 fills the width, wider is capped at 1728x720, narrower/portrait keeps the old letterbox, battle (`run`) always stays 1280x720 so a wide view cannot show extra map. Menu status cards fit at 844x390. Menu has initial keyboard focus.
 - Headless Godot renders no pixels, so layout checks need the web build (Playwright). Not verified: notch insets, portrait, scenes with their own fixed canvas other than run.
+
+## Round 29 (nong_lich, hoi_chuyen_ong_ba, hai_nua_ban_do)
+- `nong_lich` (folk): a lunar year on a Red River delta farm over 24 solar terms; abstract resource levels only, no invented yields; proverbs are flavour lines; Champa rice is labelled unverified. `hoi_chuyen_ong_ba` (story): interview an elder with gentle prompts and a neutral "what historians say" card; notes stay on the device, no names/addresses/phones, privacy page updated. `hai_nua_ban_do` (puzzle): two-person describe-and-place map game scored by region.
+- Built via scout -> build -> independent review -> fix pipeline; all reviewer issues fixed or listed in docs/research. Not verified: 844x390 pixels, album wiring of the oral-history stamp.

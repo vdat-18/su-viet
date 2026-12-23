@@ -10,7 +10,7 @@ var args: Dictionary = {}
 ## Sections: [heading key, [paragraph keys]]. The tests check every key exists.
 const SECTIONS: Array = [
 	["pv_sum_h", ["pv_sum_1", "pv_sum_2", "pv_sum_3", "pv_sum_4", "pv_sum_5"]],
-	["pv_stored_h", ["pv_stored_1", "pv_stored_2", "pv_stored_3", "pv_stored_4"]],
+	["pv_stored_h", ["pv_stored_1", "pv_stored_2", "pv_stored_3", "pv_stored_4", "pv_stored_5"]],
 	["pv_net_h", ["pv_net_1", "pv_net_2", "pv_net_3", "pv_net_4", "pv_net_5"]],
 	["pv_delete_h", ["pv_delete_1", "pv_delete_2"]],
 	["pv_sound_h", ["pv_sound_1"]],

@@ -1,0 +1,322 @@
+{
+ "_note": "Hoi chuyen ong ba. The facts are period context, not answers to the question above them. AI draft, needs a teacher's review. Prompts are open and gentle; facts come only from docs/research/ep25b_1954_1973.md, ep26b_1976_1989.md, ep27_doimoi1986.md (see docs/research/hoi_chuyen_ong_ba.md). label: true | disputed | unverified.",
+ "eras": [
+  {
+   "id": "war",
+   "years": "1954-1975",
+   "title": {"vi": "Những năm chiến tranh (1954-1975)", "en": "The war years (1954-1975)"},
+   "blurb": {"vi": "Dành cho người đã sống, hoặc nghe cha mẹ kể, về những năm đất nước còn chiến tranh.", "en": "For someone who lived through, or heard their parents tell of, the years of war."},
+   "prompts": [
+    {
+     "id": "war_school", "theme": {"vi": "Trường học", "en": "School"},
+     "q": {"vi": "Ngày ấy ông bà đi học thế nào? Lớp học ở đâu, học những gì?", "en": "What was school like for you then? Where was the classroom, what did you learn?"},
+     "choices": [
+      {"vi": "Lớp học nhỏ, ít sách vở", "en": "A small class, few books"},
+      {"vi": "Đi bộ một quãng xa mới tới lớp", "en": "A long walk to class"},
+      {"vi": "Nhiều lứa tuổi học chung một lớp", "en": "Several ages in one class"},
+      {"vi": "Lớp học phải dời sang nơi khác", "en": "The class had to move elsewhere"}
+     ],
+     "fact": {
+      "label": "true",
+      "text": {"vi": "Hiệp định Giơ-ne-vơ năm 1954 lấy vĩ tuyến 17 làm giới tuyến quân sự tạm thời, không phải đường biên giới chính trị. Cuộc tổng tuyển cử dự kiến vào tháng 7 năm 1956 đã không được tổ chức.", "en": "The 1954 Geneva Conference set the 17th parallel as a provisional military line, not a political border. The elections planned for July 1956 were not held."},
+      "source_name": "Wikipedia: 1954 Geneva Conference; chinhphu.vn",
+      "source": "https://en.wikipedia.org/wiki/1954_Geneva_Conference ; https://chinhphu.vn/giai-doan-1945-1954-khang-chien-va-kien-quoc/vii-chien-dich-dien-bien-phu-toan-thang-hiep-dinh-gionevo-duoc-ky-ket-10001574 (docs/research/ep25b_1954_1973.md)"
+     }
+    },
+    {
+     "id": "war_tet", "theme": {"vi": "Tết", "en": "Tet"},
+     "q": {"vi": "Tết ngày ấy nhà mình ăn món gì? Ai cùng nấu?", "en": "What food did your family have at Tet then? Who cooked together?"},
+     "choices": [
+      {"vi": "Bánh chưng hoặc bánh tét", "en": "Banh chung or banh tet"},
+      {"vi": "Xôi, thịt hoặc cá", "en": "Sticky rice, meat or fish"},
+      {"vi": "Rau củ nhà tự trồng", "en": "Vegetables grown at home"},
+      {"vi": "Một bữa Tết giản dị", "en": "A simple Tet meal"}
+     ],
+     "fact": {
+      "label": "true",
+      "text": {"vi": "Đoàn 559 được lập ngày 19 tháng 5 năm 1959 để mở tuyến vận chuyển Bắc - Nam dọc dãy Trường Sơn. Lúc đầu hàng được mang đi bằng sức người và ngựa thồ, về sau mới dùng xe tải. Một nguồn khác ghi quyết định chính thức vào tháng 9 năm 1959.", "en": "Group 559 was set up on 19 May 1959 to open a supply route from North to South along the Truong Son range. Loads went first on foot and pack animals, later by truck. Another source gives September 1959 for the formal decision."},
+      "source_name": "Wikipedia: Group 559; nhandan.vn",
+      "source": "https://en.wikipedia.org/wiki/Group_559 ; https://nhandan.vn/65-nam-bo-doi-truong-son-huyen-thoai-post810050.html (docs/research/ep25b_1954_1973.md)"
+     }
+    },
+    {
+     "id": "war_light", "theme": {"vi": "Buổi tối", "en": "Evenings"},
+     "q": {"vi": "Buổi tối nhà mình dùng gì để thắp sáng? Có điện không?", "en": "What did you use for light in the evening? Was there electricity?"},
+     "choices": [
+      {"vi": "Đèn dầu", "en": "An oil lamp"},
+      {"vi": "Nến hoặc đèn pin", "en": "Candles or a torch"},
+      {"vi": "Có điện nhưng hay bị mất", "en": "Electricity, but often cut"},
+      {"vi": "Nhà không có điện", "en": "No electricity at home"}
+     ],
+     "fact": {
+      "label": "true",
+      "text": {"vi": "Từ ngày 18 đến 29 tháng 12 năm 1972, máy bay B-52 của Mỹ ném bom Hà Nội, Hải Phòng và một số nơi khác; người Việt gọi là \"12 ngày đêm\". Bệnh viện Bạch Mai bị trúng bom ngày 22 tháng 12. Nhiều nơi nay có đài tưởng niệm. Nhiều gia đình đã chịu mất mát.", "en": "From 18 to 29 December 1972, US B-52 aircraft bombed Ha Noi, Hai Phong and other places; in Viet Nam this is called the \"12 days and nights\". Bach Mai Hospital was hit on 22 December. Several places now have memorials. Many families suffered losses."},
+      "source_name": "Wikipedia: Operation Linebacker II; nhandan.vn",
+      "source": "https://en.wikipedia.org/wiki/Operation_Linebacker_II ; https://nhandan.vn/le-ky-niem-50-nam-phao-dai-bay-b52-oanh-tac-benh-vien-bach-mai-post731017.html (docs/research/ep25b_1954_1973.md)"
+     }
+    },
+    {
+     "id": "war_happy", "theme": {"vi": "Ngày vui nhất", "en": "Happiest day"},
+     "q": {"vi": "Một ngày vui nhất mà ông bà còn nhớ là ngày nào?", "en": "Which happy day do you remember best?"},
+     "choices": [
+      {"vi": "Ngày cả nhà gặp lại nhau", "en": "A day the family met again"},
+      {"vi": "Một ngày Tết hay lễ hội", "en": "A Tet or festival day"},
+      {"vi": "Ngày nhận được tin vui", "en": "A day with good news"},
+      {"vi": "Ngày chơi cùng bạn bè", "en": "A day playing with friends"}
+     ],
+     "fact": {
+      "label": "true",
+      "text": {"vi": "Hiệp định Paris được ký ngày 27 tháng 1 năm 1973 bởi bốn bên. Lính Mỹ cuối cùng rời Việt Nam ngày 29 tháng 3 năm 1973. Giao tranh chưa dừng hẳn và đất nước còn bị chia cắt đến năm 1975.", "en": "The Paris Agreement was signed on 27 January 1973 by four parties. The last US troops left on 29 March 1973. Fighting did not fully stop and the country stayed divided until 1975."},
+      "source_name": "Wikisource: Paris Peace Accords; Britannica",
+      "source": "https://en.wikisource.org/wiki/Paris_Peace_Accords ; https://www.britannica.com/topic/Paris-Peace-Accords (docs/research/ep25b_1954_1973.md)"
+     }
+    },
+    {
+     "id": "war_hard", "theme": {"vi": "Ngày khó khăn", "en": "A hard day"},
+     "q": {"vi": "Có một thời gian khó khăn nào ông bà nhớ không? Chỉ kể nếu ông bà muốn, bỏ qua cũng được.", "en": "Is there a hard time you remember? Only tell it if you want to; skipping is fine."},
+     "choices": [
+      {"vi": "Thiếu ăn hoặc thiếu đồ dùng", "en": "Too little food or supplies"},
+      {"vi": "Xa người thân", "en": "Far from loved ones"},
+      {"vi": "Phải chuyển chỗ ở", "en": "Having to move home"},
+      {"vi": "Những ngày lo lắng", "en": "Days of worry"},
+      {"vi": "Ông bà không muốn kể", "en": "My elder prefers not to say", "none": true}
+     ],
+     "fact": {
+      "label": "disputed",
+      "text": {"vi": "Sau đợt ném bom cuối năm 1972, các nguồn giải thích khác nhau. Tài liệu Việt Nam cho rằng thắng lợi này buộc phía Mỹ ký hiệp định; tài liệu Mỹ cho rằng các đợt ném bom đưa Hà Nội trở lại bàn đàm phán. Các nhà sử học chưa thống nhất.", "en": "Sources explain the end of 1972 differently. Vietnamese sources say the outcome pushed the US to sign; US accounts say the raids brought Ha Noi back to the table. Historians do not agree."},
+      "source_name": "Wikipedia: Operation Linebacker II and Paris Peace Accords",
+      "source": "https://en.wikipedia.org/wiki/Operation_Linebacker_II ; https://en.wikipedia.org/wiki/Paris_Peace_Accords (docs/research/ep25b_1954_1973.md, section on where sources differ)"
+     }
+    },
+    {
+     "id": "war_things", "theme": {"vi": "Vật kỷ niệm", "en": "Kept objects"},
+     "q": {"vi": "Ông bà còn giữ vật gì từ thời ấy? Vật đó có câu chuyện gì?", "en": "Do you still keep an object from those years? What is its story?"},
+     "choices": [
+      {"vi": "Một bức thư hoặc tấm ảnh", "en": "A letter or a photo"},
+      {"vi": "Một món đồ dùng trong nhà", "en": "A household item"},
+      {"vi": "Một quyển sổ hoặc quyển sách", "en": "A notebook or a book"},
+      {"vi": "Không còn giữ vật gì", "en": "Nothing kept"}
+     ],
+     "fact": {
+      "label": "true",
+      "text": {"vi": "Con đường Trường Sơn do bộ đội, thanh niên xung phong và dân công xây dựng, sửa chữa dưới bom đạn; nhiều người đã hy sinh. Độ dài ghi trong các nguồn khác nhau, tuỳ cách tính: khoảng 17.000 đến 20.000 km theo các nguồn Việt Nam.", "en": "Soldiers, youth volunteers and civilian labourers built and repaired the Truong Son route under bombing; many died. Lengths differ by how they are counted: about 17,000 to 20,000 km in Vietnamese sources."},
+      "source_name": "special.nhandan.vn (Truong Son); Wikipedia: Ho Chi Minh trail",
+      "source": "https://special.nhandan.vn/tam-voc-lich-su-duong-truong-son/index.html ; https://en.wikipedia.org/wiki/Ho_Chi_Minh_trail (docs/research/ep25b_1954_1973.md)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "subsidy",
+   "years": "1976-1989",
+   "title": {"vi": "Thời bao cấp và Đổi Mới (1976-1989)", "en": "The subsidy years and Doi Moi (1976-1989)"},
+   "blurb": {"vi": "Dành cho người đã sống những năm sau 1975, thời tem phiếu và những năm đầu Đổi Mới (từ 1986).", "en": "For someone who lived the years after 1975: ration coupons and the first years of Doi Moi (from 1986)."},
+   "prompts": [
+    {
+     "id": "sub_school", "theme": {"vi": "Trường học", "en": "School"},
+     "q": {"vi": "Ngày ấy ông bà đi học thế nào? Sách vở, bàn ghế ra sao?", "en": "What was school like for you then? What about books and desks?"},
+     "choices": [
+      {"vi": "Dùng lại sách cũ", "en": "Used old books"},
+      {"vi": "Viết trên giấy thô, tiết kiệm từng trang", "en": "Rough paper, every page saved"},
+      {"vi": "Lớp đông, bàn ghế chật", "en": "A crowded class, tight desks"},
+      {"vi": "Thầy cô được kính trọng", "en": "Teachers were deeply respected"}
+     ],
+     "fact": {
+      "label": "true",
+      "text": {"vi": "Ngày 2 tháng 7 năm 1976, Quốc hội đặt tên nước là Cộng hòa xã hội chủ nghĩa Việt Nam, thủ đô Hà Nội.", "en": "On 2 July 1976 the National Assembly named the country the Socialist Republic of Viet Nam, with Ha Noi as capital."},
+      "source_name": "Wikipedia: Viet Nam",
+      "check": true,
+      "source": "Wikipedia (vi, en): Viet Nam, History of Vietnam (1976-present), as cited in docs/research/ep26b_1976_1989.md; today.json reunify_1976"
+     }
+    },
+    {
+     "id": "sub_tet", "theme": {"vi": "Tết", "en": "Tet"},
+     "q": {"vi": "Tết thời ấy nhà mình có những món gì? Mua bằng cách nào?", "en": "What did your family have at Tet then? How was it bought?"},
+     "choices": [
+      {"vi": "Bánh chưng gói ở nhà", "en": "Banh chung wrapped at home"},
+      {"vi": "Phần hàng mua bằng tem phiếu", "en": "Goods bought with coupons"},
+      {"vi": "Xếp hàng từ sớm", "en": "Queuing early"},
+      {"vi": "Cả nhà góp mỗi người một ít", "en": "Everyone added a little"}
+     ],
+     "fact": {
+      "label": "true",
+      "text": {"vi": "Thời bao cấp, nhiều hàng hóa được phân phối theo tem phiếu và sổ gạo, hàng hay thiếu, nhiều bữa cơm phải độn khoai lang hoặc sắn. Chế độ này có từ trước ở miền Bắc, sau 1975 mở rộng ra cả nước.", "en": "In the subsidy period many goods were shared out by coupons and rice books, goods were often short, and rice was mixed with sweet potato or cassava. It began earlier in the North and spread nationwide after 1975."},
+      "source_name": "Wikipedia: Bao cap",
+      "check": true,
+      "source": "Wikipedia (vi, en): Bao cap, as cited in docs/research/ep26b_1976_1989.md (claims table)"
+     }
+    },
+    {
+     "id": "sub_light", "theme": {"vi": "Buổi tối", "en": "Evenings"},
+     "q": {"vi": "Buổi tối ngày ấy có điện không? Cả nhà làm gì khi mất điện?", "en": "Was there electricity in the evenings? What did the family do in a power cut?"},
+     "choices": [
+      {"vi": "Điện hay bị cắt", "en": "Power was often cut"},
+      {"vi": "Thắp đèn dầu hoặc nến", "en": "Lit an oil lamp or candle"},
+      {"vi": "Ra sân hóng mát, kể chuyện", "en": "Sat outside and told stories"},
+      {"vi": "Học bài dưới đèn nhỏ", "en": "Studied under a small lamp"}
+     ],
+     "fact": {
+      "label": "true",
+      "text": {"vi": "Giữa những năm 1980, lạm phát ở Việt Nam rất cao. Theo một nguồn kinh tế, cuộc cải cách giá - lương - tiền năm 1985 không thành công. Các nguồn đưa ra con số lạm phát khác nhau nhiều, nên trò chơi không nêu một con số.", "en": "In the mid-1980s inflation in Viet Nam was very high. According to one economic source, the 1985 price-wage-money reform did not succeed. Sources give quite different inflation figures, so the game states no single number."},
+      "source_name": "ERIA: Transition to a social-oriented market economy; Wikipedia: Doi Moi",
+      "source": "https://www.eria.org/uploads/8_ch_4-Transition-to-Social-Oriented-Market-Economy.pdf ; Wikipedia (en): Doi Moi, as cited in docs/research/ep26b_1976_1989.md and ep27_doimoi1986.md"
+     }
+    },
+    {
+     "id": "sub_happy", "theme": {"vi": "Ngày vui nhất", "en": "Happiest day"},
+     "q": {"vi": "Một ngày vui nhất của ông bà thời ấy là ngày nào?", "en": "Which happy day from those years do you remember best?"},
+     "choices": [
+      {"vi": "Một buổi sum họp gia đình", "en": "A family gathering"},
+      {"vi": "Được mùa, có đủ gạo", "en": "A good harvest, enough rice"},
+      {"vi": "Ngày cưới hay ngày sinh con", "en": "A wedding or a birth"},
+      {"vi": "Ngày được đi chơi xa", "en": "A day out far from home"}
+     ],
+     "fact": {
+      "label": "true",
+      "text": {"vi": "Ngày 13 tháng 1 năm 1981 có Chỉ thị 100 (khoán 100), ngày 5 tháng 4 năm 1988 có Nghị quyết 10 (khoán 10), giao ruộng cho hộ nông dân. Sản lượng lúa tăng cùng với những thay đổi khác.", "en": "Directive 100 (khoan 100) came on 13 January 1981 and Resolution 10 (khoan 10) on 5 April 1988, giving farm households more control of the land. Rice output rose, together with other changes."},
+      "source_name": "nvsk.vnanet.vn (Doi Moi 1986-1995); Wikipedia: Khoan 100",
+      "source": "Wikipedia (vi): Khoan 100 (docs/research/ep26b_1976_1989.md) ; https://nvsk.vnanet.vn/doi-moi-nam-1986-buoc-chuyen-quan-trong-trong-xay-dung-chu-nghia-xa-hoi-1986-1995-1-181627.vna (docs/research/ep26b_1976_1989.md; ep27_doimoi1986.md)"
+     }
+    },
+    {
+     "id": "sub_hard", "theme": {"vi": "Ngày khó khăn", "en": "A hard day"},
+     "q": {"vi": "Có một thời gian khó khăn nào ông bà nhớ không? Chỉ kể nếu ông bà muốn, bỏ qua cũng được.", "en": "Is there a hard time you remember? Only tell it if you want to; skipping is fine."},
+     "choices": [
+      {"vi": "Bữa cơm độn khoai sắn", "en": "Rice mixed with potato or cassava"},
+      {"vi": "Thiếu thốn đồ dùng", "en": "Short of everyday things"},
+      {"vi": "Xa người thân", "en": "Far from loved ones"},
+      {"vi": "Những ngày lo lắng", "en": "Days of worry"},
+      {"vi": "Ông bà không muốn kể", "en": "My elder prefers not to say", "none": true}
+     ],
+     "fact": {
+      "label": "true",
+      "text": {"vi": "Tháng 12 năm 1986, Đại hội Đảng lần thứ VI quyết định đường lối đổi mới (Đổi Mới).", "en": "In December 1986 the Sixth Party Congress decided on the policy of renewal (Doi Moi)."},
+      "source_name": "nvsk.vnanet.vn (Party leadership of Doi Moi)",
+      "source": "https://nvsk.vnanet.vn/05-dang-lanh-dao-cong-cuoc-doi-moi-1986-2020-1-32139.vna (docs/research/ep27_doimoi1986.md; ep26b_1976_1989.md)"
+     }
+    },
+    {
+     "id": "sub_things", "theme": {"vi": "Vật kỷ niệm", "en": "Kept objects"},
+     "q": {"vi": "Ông bà còn giữ vật gì từ thời ấy? Vật đó có câu chuyện gì?", "en": "Do you still keep an object from those years? What is its story?"},
+     "choices": [
+      {"vi": "Sổ gạo hoặc tem phiếu cũ", "en": "An old rice book or coupons"},
+      {"vi": "Một tấm ảnh", "en": "A photo"},
+      {"vi": "Một món đồ dùng trong nhà", "en": "A household item"},
+      {"vi": "Không còn giữ vật gì", "en": "Nothing kept"}
+     ],
+     "fact": {
+      "label": "unverified",
+      "text": {"vi": "Chưa kiểm chứng: thời điểm chính xác hệ thống tem phiếu chấm dứt. Dự án chưa đọc nguồn nào đủ chắc về điểm này. Trí nhớ của ông bà là một manh mối quý, nhưng cần đối chiếu thêm với tài liệu.", "en": "Unverified: exactly when the coupon system ended. This project has not read a source solid enough on that point. Your elder's memory is a valuable clue, but it needs checking against documents."},
+      "source_name": "Not verified: no source read",
+      "source": "docs/research/ep27_doimoi1986.md (searched, not verified; no source read in full)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mine",
+   "years": "1990-2025",
+   "title": {"vi": "Tuổi thơ của chính mình (từ thập niên 1990)", "en": "My own childhood (from the 1990s)"},
+   "blurb": {"vi": "Dành cho tuổi thơ của em, hoặc của cha mẹ, cô chú lớn lên từ thập niên 1990 đến nay.", "en": "For your own childhood, or that of a parent, aunt or uncle who grew up from the 1990s on."},
+   "prompts": [
+    {
+     "id": "mine_school", "theme": {"vi": "Trường học", "en": "School"},
+     "q": {"vi": "Trường học của em (hoặc người kể) thế nào? Có điều gì em nhớ nhất?", "en": "What was school like for you (or the person telling)? What do you remember most?"},
+     "choices": [
+      {"vi": "Cô thầy và bạn bè", "en": "Teachers and friends"},
+      {"vi": "Giờ ra chơi", "en": "Break time"},
+      {"vi": "Những bài kiểm tra", "en": "Tests"},
+      {"vi": "Đường đến trường", "en": "The way to school"}
+     ],
+     "fact": {
+      "label": "true",
+      "text": {"vi": "Một vài năm trước thập niên 1990: năm 1989 là năm đầu tiên Việt Nam đủ lương thực và xuất khẩu hơn một triệu tấn gạo (con số là 1,2 hay 1,4 triệu tấn tùy nguồn).", "en": "Shortly before the 1990s: 1989 was the first year Viet Nam had enough food and exported over one million tonnes of rice (1.2 or 1.4 million depending on the source)."},
+      "source_name": "nvsk.vnanet.vn (Doi Moi 1986-1995); congthuong.vn",
+      "source": "https://nvsk.vnanet.vn/doi-moi-nam-1986-buoc-chuyen-quan-trong-trong-xay-dung-chu-nghia-xa-hoi-1986-1995-1-181627.vna ; https://congthuong.vn/30-nam-doi-moi-va-dinh-vi-kinh-te-viet-nam-62954.html (docs/research/ep27_doimoi1986.md)"
+     }
+    },
+    {
+     "id": "mine_tet", "theme": {"vi": "Tết", "en": "Tet"},
+     "q": {"vi": "Tết của em có món gì đặc biệt? Ai cùng nấu, ai cùng ăn?", "en": "What is special at your Tet? Who cooks and eats together?"},
+     "choices": [
+      {"vi": "Bánh chưng hoặc bánh tét", "en": "Banh chung or banh tet"},
+      {"vi": "Mứt và bánh kẹo", "en": "Candied fruit and sweets"},
+      {"vi": "Cơm cúng của gia đình", "en": "The family's offering meal"},
+      {"vi": "Cả nhà cùng nấu", "en": "Everyone cooks together"}
+     ],
+     "fact": {
+      "label": "true",
+      "text": {"vi": "Một vài năm trước thập niên 1990: ngày 29 tháng 12 năm 1987, Quốc hội thông qua Luật Đầu tư nước ngoài, đạo luật đầu tiên về việc này của Việt Nam.", "en": "Shortly before the 1990s: on 29 December 1987 the National Assembly passed the Foreign Investment Law, Viet Nam's first law on the subject."},
+      "source_name": "nvsk.vnanet.vn (Doi Moi 1986-1995)",
+      "source": "https://nvsk.vnanet.vn/doi-moi-nam-1986-buoc-chuyen-quan-trong-trong-xay-dung-chu-nghia-xa-hoi-1986-1995-1-181627.vna (docs/research/ep27_doimoi1986.md)"
+     }
+    },
+    {
+     "id": "mine_light", "theme": {"vi": "Buổi tối", "en": "Evenings"},
+     "q": {"vi": "Buổi tối ở nhà em làm gì? Xem ti vi, học bài hay chơi cùng gia đình?", "en": "What do you do at home in the evening? Watch TV, study, or play with family?"},
+     "choices": [
+      {"vi": "Xem ti vi cùng gia đình", "en": "Watch TV with the family"},
+      {"vi": "Làm bài tập", "en": "Do homework"},
+      {"vi": "Chơi cùng anh chị em", "en": "Play with brothers and sisters"},
+      {"vi": "Nghe kể chuyện", "en": "Listen to stories"}
+     ],
+     "fact": {
+      "label": "true",
+      "text": {"vi": "Ngày 28 tháng 7 năm 1995, Việt Nam trở thành thành viên thứ bảy của ASEAN.", "en": "On 28 July 1995 Viet Nam became the seventh member of ASEAN."},
+      "source_name": "asean.org: Viet Nam in ASEAN",
+      "source": "https://asean.org/vietnam-in-asean-toward-cooperation-for-mutual-benefits (docs/research/ep27_doimoi1986.md)"
+     }
+    },
+    {
+     "id": "mine_happy", "theme": {"vi": "Ngày vui nhất", "en": "Happiest day"},
+     "q": {"vi": "Ngày vui nhất của em (hoặc người kể) là ngày nào?", "en": "Which was your happiest day (or the teller's)?"},
+     "choices": [
+      {"vi": "Một chuyến đi chơi", "en": "A trip"},
+      {"vi": "Sinh nhật", "en": "A birthday"},
+      {"vi": "Tết hoặc lễ hội", "en": "Tet or a festival"},
+      {"vi": "Một ngày được khen", "en": "A day I was praised"}
+     ],
+     "fact": {
+      "label": "true",
+      "text": {"vi": "Mỹ bỏ lệnh cấm vận thương mại với Việt Nam ngày 3 tháng 2 năm 1994 và hai nước bình thường hóa quan hệ ngoại giao năm 1995.", "en": "The US lifted its trade embargo on Viet Nam on 3 February 1994, and the two countries normalised relations in 1995."},
+      "source_name": "Britannica: Vietnam since c. 1990; Wikipedia: US embargo against Vietnam",
+      "source": "Wikipedia (en): United States embargo against Vietnam (docs/research/ep26b_1976_1989.md) ; https://www.britannica.com/place/Vietnam/Vietnam-since-c-1990 (docs/research/ep26b_1976_1989.md; ep27_doimoi1986.md)"
+     }
+    },
+    {
+     "id": "mine_hard", "theme": {"vi": "Ngày khó khăn", "en": "A hard day"},
+     "q": {"vi": "Có ngày nào em thấy khó khăn hoặc lo lắng không? Chỉ kể nếu em muốn, bỏ qua cũng được.", "en": "Was there a day that felt hard or worrying? Only tell it if you want to; skipping is fine."},
+     "choices": [
+      {"vi": "Một cơn bão hoặc trận lụt", "en": "A storm or flood"},
+      {"vi": "Ốm hoặc phải nghỉ học", "en": "Being ill or missing school"},
+      {"vi": "Lo lắng về bài kiểm tra", "en": "Worry about a test"},
+      {"vi": "Xa người thân", "en": "Far from loved ones"},
+      {"vi": "Em không muốn kể", "en": "I prefer not to say", "none": true}
+     ],
+     "fact": {
+      "label": "true",
+      "text": {"vi": "Ngày 11 tháng 1 năm 2007, Việt Nam trở thành thành viên thứ 150 của Tổ chức Thương mại Thế giới (WTO).", "en": "On 11 January 2007 Viet Nam became the 150th member of the World Trade Organization (WTO)."},
+      "source_name": "wto.org: Viet Nam accession",
+      "source": "https://www.wto.org/english/thewto_e/acc_e/a1_vietnam_e.htm (docs/research/ep27_doimoi1986.md)"
+     }
+    },
+    {
+     "id": "mine_things", "theme": {"vi": "Vật kỷ niệm", "en": "Kept objects"},
+     "q": {"vi": "Em (hoặc người kể) còn giữ món đồ nào từ hồi nhỏ? Vì sao giữ?", "en": "Do you (or the teller) still keep something from childhood? Why?"},
+     "choices": [
+      {"vi": "Một món đồ chơi", "en": "A toy"},
+      {"vi": "Một tấm ảnh", "en": "A photo"},
+      {"vi": "Một quyển vở hoặc sách", "en": "An exercise book or a book"},
+      {"vi": "Không còn giữ gì", "en": "Nothing kept"}
+     ],
+     "fact": {
+      "label": "unverified",
+      "text": {"vi": "Chưa kiểm chứng: đời sống hằng ngày từ thập niên 1990 (đồ chơi, trường học, Tết, điện thắp sáng). Dự án chưa đọc nguồn kiểm chứng nào về những chi tiết này, nên câu chuyện của người kể chính là nguồn, và cần được đối chiếu thêm.", "en": "Unverified: everyday life from the 1990s on (toys, school, Tet, electric light). This project has read no checked source on these details, so the teller's story is itself the source and needs checking against others."},
+      "source_name": "Not verified: no source read",
+      "source": "docs/research/ep27_doimoi1986.md (daily-life details searched, not verified, so omitted)"
+     }
+    }
+   ]
+  }
+ ]
+}

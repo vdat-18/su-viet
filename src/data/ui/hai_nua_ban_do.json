@@ -1,0 +1,234 @@
+{
+ "hnb_title": {
+  "vi": "Hai nửa bản đồ",
+  "en": "Two Halves of One Map"
+ },
+ "hnb_btn": {
+  "vi": "Hai nửa bản đồ",
+  "en": "Two Halves of One Map"
+ },
+ "hnb_menu_title": {
+  "vi": "Hai nửa bản đồ",
+  "en": "Two Halves of One Map"
+ },
+ "hnb_blurb": {
+  "vi": "Hai người cùng đoán: một người tả địa danh, người kia ghim lên bản đồ trống.",
+  "en": "Two people play together: one describes a place, the other pins it on a blank map."
+ },
+ "hnb_empty": {
+  "vi": "Chưa có thẻ nào để chơi.",
+  "en": "There are no cards to play yet."
+ },
+ "hnb_intro": {
+  "vi": "Chơi cùng nhau trên một thiết bị. Người tả đọc thẻ và tả địa danh bằng lời, không nói tên. Người ghim chỉ thấy đường viền Việt Nam, không có chữ, rồi ghim vị trí đoán.",
+  "en": "Play together on one device. The describer reads a card and describes the place aloud without saying its name. The placer sees only an unlabelled outline of Vietnam and pins a guess."
+ },
+ "hnb_rules": {
+  "vi": "Mỗi lượt có 3 ghim. Ghim đúng vùng (hoặc ở gần địa điểm) được 2 sao, vùng kề bên mà không quá xa được 1 sao, còn lại 0 sao. Không cần đoán chính xác từng điểm. Sao là của cả đội và mở thêm các vùng.",
+  "en": "Each round has 3 pins. A pin in the right region (or close to the spot) earns 2 stars, a neighbouring region that is not too far away 1 star, anything else 0. No exact aim needed. Stars belong to the whole team and open more regions."
+ },
+ "hnb_mode_pass": {
+  "vi": "Hai người, chuyền thiết bị",
+  "en": "Two players, pass the device"
+ },
+ "hnb_mode_pass_d": {
+  "vi": "Giữa hai vai có màn che: người kia quay đi, rồi bấm Hiện để xem.",
+  "en": "A cover page sits between the two roles: the other player looks away, then taps Reveal."
+ },
+ "hnb_mode_solo": {
+  "vi": "Một mình, đổi chỗ mỗi lượt",
+  "en": "Solo, swap seats every round"
+ },
+ "hnb_mode_solo_d": {
+  "vi": "Không có màn che. Tả thẻ cho người nhà nghe (hoặc tự tả), ẩn thẻ rồi ghim. Chỗ A và B đổi vai sau mỗi lượt.",
+  "en": "No cover pages. Describe the card to someone nearby (or to yourself), hide it, then pin. Seats A and B swap roles after every round."
+ },
+ "hnb_note": {
+  "vi": "Bản nháp do AI soạn, cần giáo viên kiểm tra; chưa thẻ nào được duyệt. Tọa độ gần đúng; chỉ chấm theo vùng.",
+  "en": "AI draft, needs a teacher's review; no card is signed off yet. Coordinates are approximate; only regions are scored."
+ },
+ "hnb_chart_h": {
+  "vi": "Bảng sao của đội: %d sao",
+  "en": "Team stars chart: %d stars"
+ },
+ "hnb_chart_open": {
+  "vi": "✓ %s - đã mở (%d sao ở vùng này)",
+  "en": "✓ %s - open (%d stars from this region)"
+ },
+ "hnb_chart_locked": {
+  "vi": "✗ %s - còn thiếu %d sao để mở",
+  "en": "✗ %s - locked, %d more stars to open"
+ },
+ "hnb_seat_a": {
+  "vi": "người A",
+  "en": "Player A"
+ },
+ "hnb_seat_b": {
+  "vi": "người B",
+  "en": "Player B"
+ },
+ "hnb_label_true": {
+  "vi": "có sử liệu",
+  "en": "documented"
+ },
+ "hnb_label_legend": {
+  "vi": "truyền thuyết, còn tranh luận",
+  "en": "legend-disputed"
+ },
+ "hnb_label_unverified": {
+  "vi": "chưa kiểm chứng",
+  "en": "unverified"
+ },
+ "hnb_head": {
+  "vi": "Lượt %d, ghim %d/%d. Ghim: %s. Tả: %s.",
+  "en": "Round %d, pin %d/%d. Placer: %s. Describer: %s."
+ },
+ "hnb_card_h": {
+  "vi": "Thẻ của %s (người ngoài đừng nhìn)",
+  "en": "Card for %s (the other player must not look)"
+ },
+ "hnb_dont_say": {
+  "vi": "Hãy tả vị trí, cảnh vật, sự kiện, nhưng đừng nói tên.",
+  "en": "Describe where it is, what it looks like, what happened, but do not say the name."
+ },
+ "hnb_hide": {
+  "vi": "Ẩn thẻ",
+  "en": "Hide the card"
+ },
+ "hnb_hidden_h": {
+  "vi": "Thẻ đang được ẩn",
+  "en": "The card is hidden"
+ },
+ "hnb_hidden": {
+  "vi": "%s ghim vào bản đồ bằng cách chạm (hoặc phím mũi tên), rồi bấm Xác nhận.",
+  "en": "%s pins on the map by tapping (or with the arrow keys), then presses Confirm."
+ },
+ "hnb_res_in_region": {
+  "vi": "Đúng vùng!",
+  "en": "Right region!"
+ },
+ "hnb_res_neighbour": {
+  "vi": "Vùng kề bên",
+  "en": "Next door"
+ },
+ "hnb_res_miss": {
+  "vi": "Trượt",
+  "en": "Missed"
+ },
+ "hnb_pts": {
+  "vi": "+%d sao cho cả đội",
+  "en": "+%d stars for the team"
+ },
+ "hnb_region_is": {
+  "vi": "Vùng của địa điểm: %s",
+  "en": "The place is in: %s"
+ },
+ "hnb_unsure_note": {
+  "vi": "Lưu ý: nội dung này là bản nháp chưa kiểm tra, hoặc là truyền thuyết còn tranh luận; hãy hỏi giáo viên trước khi tin.",
+  "en": "Careful: this is an unchecked draft, a disputed legend or not yet verified; ask a teacher before relying on it."
+ },
+ "hnb_source": {
+  "vi": "Nguồn: %s",
+  "en": "Source: %s"
+ },
+ "hnb_modern": {
+  "vi": "Tỉnh thành hiện nay (tham khảo): %s",
+  "en": "Present-day province (aid only): %s"
+ },
+ "hnb_modern_note": {
+  "vi": "Tên tỉnh hiện nay chỉ để tham khảo; nhiều tỉnh đã sáp nhập năm 2025 và tên này chưa được giáo viên kiểm tra, hãy xem bản đồ mới.",
+  "en": "Present-day province names are a modern aid only; many provinces merged in 2025 and these names are not teacher-checked, so check a current map."
+ },
+ "hnb_finish": {
+  "vi": "Xong lượt",
+  "en": "Finish round"
+ },
+ "hnb_next": {
+  "vi": "Ghim tiếp theo",
+  "en": "Next pin"
+ },
+ "hnb_wait": {
+  "vi": "%s đang ghim. Người tả giữ thẻ, chưa chỉ bản đồ.",
+  "en": "%s will pin next. The describer holds the card and does not point at the map."
+ },
+ "hnb_place_h": {
+  "vi": "%s: chạm lên bản đồ để ghim",
+  "en": "%s: tap the map to place a pin"
+ },
+ "hnb_confirm": {
+  "vi": "Xác nhận ghim",
+  "en": "Confirm pin"
+ },
+ "hnb_tap_first": {
+  "vi": "Chạm bản đồ trước",
+  "en": "Tap the map first"
+ },
+ "hnb_legend_map": {
+  "vi": "Hình thoi vàng là vị trí thật, vòng tròn là vùng rộng được tính đúng, chấm xanh là ghim của bạn.",
+  "en": "The yellow diamond is the true spot, the circle is the generous area that counts, the blue dot is your pin."
+ },
+ "hnb_cover_pass": {
+  "vi": "Đưa thiết bị cho %s",
+  "en": "Pass the device to %s"
+ },
+ "hnb_cover_describer": {
+  "vi": "Người ghim quay đi. Chỉ người tả được nhìn thẻ.",
+  "en": "The placer looks away. Only the describer may see the card."
+ },
+ "hnb_cover_placer": {
+  "vi": "Người tả đã ẩn thẻ. Người ghim nhìn bản đồ, người tả đừng chỉ tay.",
+  "en": "The card is hidden. The placer looks at the map; the describer must not point."
+ },
+ "hnb_reveal_card": {
+  "vi": "Hiện thẻ",
+  "en": "Reveal the card"
+ },
+ "hnb_reveal_map": {
+  "vi": "Hiện bản đồ",
+  "en": "Reveal the map"
+ },
+ "hnb_round_done": {
+  "vi": "Hết lượt %d",
+  "en": "Round %d finished"
+ },
+ "hnb_round_pts": {
+  "vi": "%d / %d sao trong lượt này",
+  "en": "%d / %d stars this round"
+ },
+ "hnb_team_stars": {
+  "vi": "Cả đội có %d sao",
+  "en": "The team now has %d stars"
+ },
+ "hnb_unlocked": {
+  "vi": "Mở vùng mới: %s",
+  "en": "New region open: %s"
+ },
+ "hnb_next_goal": {
+  "vi": "Vùng tiếp theo: %s, cần thêm %d sao",
+  "en": "Next region: %s, %d more stars"
+ },
+ "hnb_swap": {
+  "vi": "Lượt sau: %s ghim, %s tả. Đổi chỗ nhé!",
+  "en": "Next round: %s pins, %s describes. Swap seats!"
+ },
+ "hnb_again": {
+  "vi": "Chơi lượt tiếp",
+  "en": "Play the next round"
+ },
+ "hnb_to_home": {
+  "vi": "Về màn hình chính",
+  "en": "Back to start"
+ },
+ "hnb_label_draft": {
+  "vi": "từ dữ liệu của game, chưa kiểm tra",
+  "en": "from the game's own data, not yet checked"
+ },
+ "hnb_hs": {
+  "vi": "Hoàng Sa (VN)",
+  "en": "Hoang Sa (VN)"
+ },
+ "hnb_ts": {
+  "vi": "Trường Sa (VN)",
+  "en": "Truong Sa (VN)"
+ }
+}

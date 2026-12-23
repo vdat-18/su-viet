@@ -1,0 +1,758 @@
+{
+ "note": {
+  "vi": "Bản nháp do AI soạn, cần giáo viên kiểm tra. Tọa độ gần đúng; chỉ chấm theo vùng và bán kính rộng, không chấm tọa độ chính xác. Xem docs/research/hai_nua_ban_do.md",
+  "en": "AI draft, needs a teacher's review. Coordinates are approximate; scoring uses regions and a generous radius, never exact coordinates. See docs/research/hai_nua_ban_do.md"
+ },
+ "regions": [
+  {
+   "id": "red_river",
+   "centre": [
+    20.9,
+    105.8
+   ],
+   "stars": 0,
+   "neighbours": [
+    "ne_coast",
+    "ne_mountains",
+    "northwest",
+    "north_central"
+   ],
+   "name": {
+    "vi": "Đồng bằng sông Hồng và trung du",
+    "en": "Red River delta and midlands"
+   }
+  },
+  {
+   "id": "ne_coast",
+   "centre": [
+    21.0,
+    107.0
+   ],
+   "stars": 0,
+   "neighbours": [
+    "red_river",
+    "ne_mountains"
+   ],
+   "name": {
+    "vi": "Ven biển Đông Bắc",
+    "en": "North-east coast"
+   }
+  },
+  {
+   "id": "ne_mountains",
+   "centre": [
+    22.0,
+    106.4
+   ],
+   "stars": 0,
+   "neighbours": [
+    "red_river",
+    "ne_coast",
+    "northwest"
+   ],
+   "name": {
+    "vi": "Miền núi Đông Bắc",
+    "en": "North-east mountains"
+   }
+  },
+  {
+   "id": "north_central",
+   "centre": [
+    19.3,
+    105.6
+   ],
+   "stars": 6,
+   "neighbours": [
+    "red_river",
+    "northwest",
+    "central_coast"
+   ],
+   "name": {
+    "vi": "Thanh - Nghệ - Tĩnh",
+    "en": "Thanh Hoa to Ha Tinh"
+   }
+  },
+  {
+   "id": "northwest",
+   "centre": [
+    21.8,
+    103.8
+   ],
+   "stars": 12,
+   "neighbours": [
+    "red_river",
+    "ne_mountains",
+    "north_central"
+   ],
+   "name": {
+    "vi": "Tây Bắc",
+    "en": "North-west"
+   }
+  },
+  {
+   "id": "central_coast",
+   "centre": [
+    16.3,
+    107.9
+   ],
+   "stars": 18,
+   "neighbours": [
+    "north_central",
+    "south_central"
+   ],
+   "name": {
+    "vi": "Duyên hải miền Trung",
+    "en": "Central coast"
+   }
+  },
+  {
+   "id": "south_central",
+   "centre": [
+    13.2,
+    108.8
+   ],
+   "stars": 26,
+   "neighbours": [
+    "central_coast",
+    "south"
+   ],
+   "name": {
+    "vi": "Nam Trung Bộ và Tây Nguyên",
+    "en": "South-central coast and Highlands"
+   }
+  },
+  {
+   "id": "south",
+   "centre": [
+    10.6,
+    106.5
+   ],
+   "stars": 34,
+   "neighbours": [
+    "south_central"
+   ],
+   "name": {
+    "vi": "Nam Bộ",
+    "en": "The south (Mekong delta and south-east)"
+   }
+  }
+ ],
+ "cards": [
+  {
+   "id": "bach_dang",
+   "region": "ne_coast",
+   "lat": 20.94,
+   "lon": 106.77,
+   "radius_km": 60,
+   "label": "true",
+   "name": {
+    "vi": "Sông Bạch Đằng",
+    "en": "Bach Dang River"
+   },
+   "clue": {
+    "vi": "Dòng sông nơi cọc ngầm và nước triều làm tan hạm đội xâm lược.",
+    "en": "A river where hidden stakes and the tide broke invading fleets."
+   },
+   "fact": {
+    "vi": "Cọc ngầm và thủy triều đã đánh tan quân thuyền xâm lược ở đây, năm 938 và năm 1288.",
+    "en": "Hidden stakes and the tide broke invading fleets here, in 938 and again in 1288."
+   },
+   "source": {
+    "vi": "Thẻ địa danh và thẻ sử liệu của chính game (bản nháp, chưa có giáo viên duyệt); cần đối chiếu với Đại Việt sử ký toàn thư và sách giáo khoa",
+    "en": "The game's own place and codex cards (draft, no teacher sign-off yet); still to be checked against Dai Viet su ky toan thu and textbooks"
+   },
+   "modern": {
+    "vi": "Quảng Ninh / Hải Phòng (chưa kiểm tra sau năm 2025)",
+    "en": "Quang Ninh / Hai Phong (not checked after 2025)"
+   },
+   "draft": true
+  },
+  {
+   "id": "chi_lang",
+   "region": "ne_mountains",
+   "lat": 21.62,
+   "lon": 106.57,
+   "radius_km": 60,
+   "label": "true",
+   "name": {
+    "vi": "Ải Chi Lăng",
+    "en": "Chi Lang pass"
+   },
+   "clue": {
+    "vi": "Một ải núi phía Bắc, nơi đạo quân cứu viện của Liễu Thăng bị phục kích năm 1427.",
+    "en": "A mountain pass in the north where Lieu Thang's relief army was ambushed in 1427."
+   },
+   "fact": {
+    "vi": "Quân Lam Sơn phục kích đạo quân cứu viện của Liễu Thăng ở đây năm 1427.",
+    "en": "Lam Son forces ambushed Lieu Thang's relief army here in 1427."
+   },
+   "source": {
+    "vi": "Thẻ địa danh và thẻ sử liệu của chính game (bản nháp, chưa có giáo viên duyệt); cần đối chiếu với Đại Việt sử ký toàn thư và sách giáo khoa",
+    "en": "The game's own place and codex cards (draft, no teacher sign-off yet); still to be checked against Dai Viet su ky toan thu and textbooks"
+   },
+   "modern": "Lạng Sơn",
+   "draft": true
+  },
+  {
+   "id": "dien_bien",
+   "region": "northwest",
+   "lat": 21.39,
+   "lon": 103.02,
+   "radius_km": 60,
+   "label": "true",
+   "name": {
+    "vi": "Thung lũng Điện Biên Phủ",
+    "en": "Dien Bien Phu valley"
+   },
+   "clue": {
+    "vi": "Một thung lũng lòng chảo vùng núi Tây Bắc, nơi có chiến thắng ngày 7 tháng 5 năm 1954.",
+    "en": "A basin valley in the north-western mountains, scene of the victory of 7 May 1954."
+   },
+   "fact": {
+    "vi": "Chiến thắng ngày 7 tháng 5 năm 1954 diễn ra ở thung lũng này.",
+    "en": "The victory of 7 May 1954 took place in this valley."
+   },
+   "source": {
+    "vi": "Thẻ địa danh và thẻ sử liệu của chính game (bản nháp, chưa có giáo viên duyệt); cần đối chiếu với Đại Việt sử ký toàn thư và sách giáo khoa",
+    "en": "The game's own place and codex cards (draft, no teacher sign-off yet); still to be checked against Dai Viet su ky toan thu and textbooks"
+   },
+   "modern": "Điện Biên",
+   "draft": true
+  },
+  {
+   "id": "rach_gam",
+   "region": "south",
+   "lat": 10.33,
+   "lon": 106.25,
+   "radius_km": 50,
+   "label": "true",
+   "name": {
+    "vi": "Rạch Gầm - Xoài Mút",
+    "en": "Rach Gam - Xoai Mut"
+   },
+   "clue": {
+    "vi": "Đoạn sông ở đồng bằng sông Cửu Long, nơi hạm đội Xiêm bị phục kích đầu năm 1785.",
+    "en": "A stretch of waterway in the Mekong delta where a Siamese fleet was ambushed in early 1785."
+   },
+   "fact": {
+    "vi": "Đầu năm 1785, quân Tây Sơn phục kích hạm đội Xiêm ở đây.",
+    "en": "In early 1785 the Tay Son ambushed the Siamese fleet here."
+   },
+   "source": {
+    "vi": "Thẻ địa danh và thẻ sử liệu của chính game (bản nháp, chưa có giáo viên duyệt); cần đối chiếu với Đại Việt sử ký toàn thư và sách giáo khoa",
+    "en": "The game's own place and codex cards (draft, no teacher sign-off yet); still to be checked against Dai Viet su ky toan thu and textbooks"
+   },
+   "modern": {
+    "vi": "Đồng Tháp (trước 2025: Tiền Giang)",
+    "en": "Dong Thap (before 2025: Tien Giang)"
+   },
+   "draft": true
+  },
+  {
+   "id": "dong_da",
+   "region": "red_river",
+   "lat": 21.01,
+   "lon": 105.82,
+   "radius_km": 40,
+   "label": "true",
+   "name": {
+    "vi": "Đống Đa",
+    "en": "Dong Da"
+   },
+   "clue": {
+    "vi": "Nơi một đồn quân Thanh bị đánh úp vào đêm mồng 4 Tết năm 1789.",
+    "en": "The site of a Qing fort raided on the fourth night of Tet in 1789."
+   },
+   "fact": {
+    "vi": "Đồn Khương Thượng bị đánh úp vào đêm mồng 4 Tết, trong chiến dịch của vua Quang Trung năm 1789.",
+    "en": "Khuong Thuong fort was raided on the fourth night of Tet in the 1789 campaign of Quang Trung."
+   },
+   "source": {
+    "vi": "Thẻ địa danh và thẻ sử liệu của chính game (bản nháp, chưa có giáo viên duyệt); cần đối chiếu với Đại Việt sử ký toàn thư và sách giáo khoa",
+    "en": "The game's own place and codex cards (draft, no teacher sign-off yet); still to be checked against Dai Viet su ky toan thu and textbooks"
+   },
+   "modern": "Hà Nội",
+   "draft": true
+  },
+  {
+   "id": "co_loa",
+   "region": "red_river",
+   "lat": 21.11,
+   "lon": 105.87,
+   "radius_km": 40,
+   "label": "legend-disputed",
+   "name": {
+    "vi": "Cổ Loa",
+    "en": "Co Loa"
+   },
+   "clue": {
+    "vi": "Một thành đất ba vòng gần Hà Nội ngày nay, từng là kinh đô của Ngô Quyền.",
+    "en": "An earthen citadel with three rings near today's Hanoi, once the capital of Ngo Quyen."
+   },
+   "fact": {
+    "vi": "Thành đất ba vòng này là kinh đô của Ngô Quyền; việc gắn nó với kinh đô Âu Lạc là theo truyền thuyết.",
+    "en": "This three-ringed earthen citadel was the capital of Ngo Quyen; linking it to the capital of Au Lac is traditional (legend)."
+   },
+   "source": {
+    "vi": "Thẻ địa danh của game (bản nháp, chưa duyệt). Cổ Loa là kinh đô của Ngô Quyền (năm 939) cần giáo viên kiểm tra; liên hệ với Âu Lạc là truyền thuyết",
+    "en": "The game's own place card (draft, not signed off). Co Loa as Ngo Quyen's capital (939) needs a teacher's check; the Au Lac link is legend"
+   },
+   "modern": "Hà Nội",
+   "draft": true
+  },
+  {
+   "id": "hoa_lu",
+   "region": "red_river",
+   "lat": 20.28,
+   "lon": 105.91,
+   "radius_km": 50,
+   "label": "true",
+   "name": {
+    "vi": "Hoa Lư",
+    "en": "Hoa Lu"
+   },
+   "clue": {
+    "vi": "Một kinh đô cổ giữa núi đá vôi, thủ đô của Đinh Bộ Lĩnh.",
+    "en": "An old capital among limestone hills, the seat of Dinh Bo Linh."
+   },
+   "fact": {
+    "vi": "Hoa Lư là kinh đô của Đinh Bộ Lĩnh.",
+    "en": "Hoa Lu was the capital of Dinh Bo Linh."
+   },
+   "source": {
+    "vi": "Thẻ địa danh và thẻ sử liệu của chính game (bản nháp, chưa có giáo viên duyệt); cần đối chiếu với Đại Việt sử ký toàn thư và sách giáo khoa",
+    "en": "The game's own place and codex cards (draft, no teacher sign-off yet); still to be checked against Dai Viet su ky toan thu and textbooks"
+   },
+   "modern": "Ninh Bình",
+   "draft": true
+  },
+  {
+   "id": "lam_son",
+   "region": "north_central",
+   "lat": 19.93,
+   "lon": 105.41,
+   "radius_km": 60,
+   "label": "true",
+   "name": {
+    "vi": "Lam Sơn",
+    "en": "Lam Son"
+   },
+   "clue": {
+    "vi": "Quê vùng núi ở xứ Thanh, nơi Lê Lợi dựng cờ khởi nghĩa.",
+    "en": "A highland homeland in Thanh Hoa where Le Loi raised his uprising."
+   },
+   "fact": {
+    "vi": "Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn (năm 1418 theo dữ liệu của game).",
+    "en": "Le Loi raised his uprising at Lam Son (in 1418 according to the game's data)."
+   },
+   "source": {
+    "vi": "Thẻ địa danh và thẻ sử liệu của chính game (bản nháp, chưa có giáo viên duyệt); cần đối chiếu với Đại Việt sử ký toàn thư và sách giáo khoa",
+    "en": "The game's own place and codex cards (draft, no teacher sign-off yet); still to be checked against Dai Viet su ky toan thu and textbooks"
+   },
+   "modern": "Thanh Hóa",
+   "draft": true
+  },
+  {
+   "id": "hue",
+   "region": "central_coast",
+   "lat": 16.47,
+   "lon": 107.58,
+   "radius_km": 50,
+   "label": "true",
+   "name": {
+    "vi": "Phú Xuân - Huế",
+    "en": "Phu Xuan - Hue"
+   },
+   "clue": {
+    "vi": "Kinh đô bên sông Hương của nhà Nguyễn.",
+    "en": "A riverside capital on the Perfume River, seat of the Nguyen dynasty."
+   },
+   "fact": {
+    "vi": "Huế là kinh đô của nhà Nguyễn.",
+    "en": "Hue was the capital of the Nguyen dynasty."
+   },
+   "source": {
+    "vi": "Thẻ địa danh và thẻ sử liệu của chính game (bản nháp, chưa có giáo viên duyệt); cần đối chiếu với Đại Việt sử ký toàn thư và sách giáo khoa",
+    "en": "The game's own place and codex cards (draft, no teacher sign-off yet); still to be checked against Dai Viet su ky toan thu and textbooks"
+   },
+   "modern": "Huế",
+   "draft": true
+  },
+  {
+   "id": "da_nang",
+   "region": "central_coast",
+   "lat": 16.07,
+   "lon": 108.22,
+   "radius_km": 50,
+   "label": "true",
+   "name": {
+    "vi": "Đà Nẵng",
+    "en": "Da Nang"
+   },
+   "clue": {
+    "vi": "Một cảng biển miền Trung, bị liên quân Pháp và Tây Ban Nha tấn công năm 1858.",
+    "en": "A central port attacked by French and Spanish forces in 1858."
+   },
+   "fact": {
+    "vi": "Năm 1858, liên quân Pháp và Tây Ban Nha tấn công Đà Nẵng.",
+    "en": "In 1858 French and Spanish forces attacked Da Nang."
+   },
+   "source": {
+    "vi": "Thẻ địa danh và thẻ sử liệu của chính game (bản nháp, chưa có giáo viên duyệt); cần đối chiếu với Đại Việt sử ký toàn thư và sách giáo khoa",
+    "en": "The game's own place and codex cards (draft, no teacher sign-off yet); still to be checked against Dai Viet su ky toan thu and textbooks"
+   },
+   "modern": "Đà Nẵng",
+   "draft": true
+  },
+  {
+   "id": "hoi_an",
+   "region": "central_coast",
+   "lat": 15.88,
+   "lon": 108.33,
+   "radius_km": 50,
+   "label": "true",
+   "name": {
+    "vi": "Hội An",
+    "en": "Hoi An"
+   },
+   "clue": {
+    "vi": "Một thương cảng lớn của Đàng Trong bên bờ biển miền Trung.",
+    "en": "A great trading port of Dang Trong on the central coast."
+   },
+   "fact": {
+    "vi": "Hội An là thương cảng lớn của Đàng Trong.",
+    "en": "Hoi An was a great trading port of Dang Trong."
+   },
+   "source": {
+    "vi": "Thẻ địa danh và thẻ sử liệu của chính game (bản nháp, chưa có giáo viên duyệt); cần đối chiếu với Đại Việt sử ký toàn thư và sách giáo khoa",
+    "en": "The game's own place and codex cards (draft, no teacher sign-off yet); still to be checked against Dai Viet su ky toan thu and textbooks"
+   },
+   "modern": {
+    "vi": "Đà Nẵng (trước 2025: Quảng Nam)",
+    "en": "Da Nang city (before 2025: Quang Nam)"
+   },
+   "draft": true
+  },
+  {
+   "id": "buon_ma_thuot",
+   "region": "south_central",
+   "lat": 12.67,
+   "lon": 108.04,
+   "radius_km": 60,
+   "label": "true",
+   "name": {
+    "vi": "Buôn Ma Thuột",
+    "en": "Buon Ma Thuot"
+   },
+   "clue": {
+    "vi": "Thị xã trên cao nguyên, nơi một trận đánh mở màn ngày 10 tháng 3 năm 1975.",
+    "en": "A highland town where a battle opened on 10 March 1975."
+   },
+   "fact": {
+    "vi": "Trận đánh bắt đầu ngày 10 tháng 3 năm 1975 ở Tây Nguyên diễn ra tại Buôn Ma Thuột.",
+    "en": "The battle that began on 10 March 1975 in the Central Highlands was fought at Buon Ma Thuot."
+   },
+   "source": {
+    "vi": "Thẻ địa danh và thẻ sử liệu của chính game (bản nháp, chưa có giáo viên duyệt); cần đối chiếu với Đại Việt sử ký toàn thư và sách giáo khoa",
+    "en": "The game's own place and codex cards (draft, no teacher sign-off yet); still to be checked against Dai Viet su ky toan thu and textbooks"
+   },
+   "modern": "Đắk Lắk",
+   "draft": true
+  },
+  {
+   "id": "sai_gon",
+   "region": "south",
+   "lat": 10.77,
+   "lon": 106.7,
+   "radius_km": 40,
+   "label": "true",
+   "name": {
+    "vi": "Sài Gòn (Thành phố Hồ Chí Minh)",
+    "en": "Saigon (Ho Chi Minh City)"
+   },
+   "clue": {
+    "vi": "Thành phố cảng phía Nam, nơi Nguyễn Tất Thành xuống tàu ra đi năm 1911.",
+    "en": "A southern port city where Nguyen Tat Thanh set sail in 1911."
+   },
+   "fact": {
+    "vi": "Năm 1911, Nguyễn Tất Thành xuống tàu ra đi từ Sài Gòn.",
+    "en": "In 1911 Nguyen Tat Thanh set sail from Saigon."
+   },
+   "source": {
+    "vi": "Thẻ địa danh và thẻ sử liệu của chính game (bản nháp, chưa có giáo viên duyệt); cần đối chiếu với Đại Việt sử ký toàn thư và sách giáo khoa",
+    "en": "The game's own place and codex cards (draft, no teacher sign-off yet); still to be checked against Dai Viet su ky toan thu and textbooks"
+   },
+   "modern": "Thành phố Hồ Chí Minh",
+   "draft": true
+  },
+  {
+   "id": "ben_hai",
+   "region": "central_coast",
+   "lat": 17.0,
+   "lon": 107.05,
+   "radius_km": 50,
+   "label": "true",
+   "name": {
+    "vi": "Sông Bến Hải (vĩ tuyến 17)",
+    "en": "Ben Hai River (17th parallel)"
+   },
+   "clue": {
+    "vi": "Một con sông nhỏ miền Trung từng là ranh giới quân sự tạm thời năm 1954.",
+    "en": "A small central river that served as a temporary military line in 1954."
+   },
+   "fact": {
+    "vi": "Sông Bến Hải ở gần vĩ tuyến 17 là ranh giới quân sự tạm thời năm 1954.",
+    "en": "The Ben Hai River near the 17th parallel was the temporary military line of 1954."
+   },
+   "source": {
+    "vi": "Thẻ địa danh và thẻ sử liệu của chính game (bản nháp, chưa có giáo viên duyệt); cần đối chiếu với Đại Việt sử ký toàn thư và sách giáo khoa",
+    "en": "The game's own place and codex cards (draft, no teacher sign-off yet); still to be checked against Dai Viet su ky toan thu and textbooks"
+   },
+   "modern": "Quảng Trị",
+   "draft": true
+  },
+  {
+   "id": "tay_son",
+   "region": "south_central",
+   "lat": 13.93,
+   "lon": 108.9,
+   "radius_km": 70,
+   "label": "unverified",
+   "name": {
+    "vi": "Tây Sơn",
+    "en": "Tay Son"
+   },
+   "clue": {
+    "vi": "Vùng đất nơi ba anh em nổi dậy năm 1771 (vị trí chính xác chỉ là phỏng đoán).",
+    "en": "The land where three brothers rose in 1771 (its exact spot is only a rough guess)."
+   },
+   "fact": {
+    "vi": "Ba anh em Tây Sơn nổi dậy năm 1771 ở vùng này; vị trí đặt trên bản đồ chỉ gần đúng.",
+    "en": "The three Tay Son brothers rose in 1771 in this area; the position on the map is only approximate."
+   },
+   "source": {
+    "vi": "Thẻ địa danh của chính game (bản nháp); vị trí còn chưa chắc chắn, cần đối chiếu với sách giáo khoa và Đại Việt sử ký toàn thư",
+    "en": "The game's own place card (draft); the exact location is uncertain, still to be checked against textbooks and Dai Viet su ky toan thu"
+   },
+   "modern": {
+    "vi": "Gia Lai (trước 2025: Bình Định)",
+    "en": "Gia Lai (before 2025: Binh Dinh)"
+   },
+   "draft": true
+  },
+  {
+   "id": "van_don",
+   "region": "ne_coast",
+   "lat": 21.05,
+   "lon": 107.45,
+   "radius_km": 60,
+   "label": "unverified",
+   "name": {
+    "vi": "Vân Đồn",
+    "en": "Van Don"
+   },
+   "clue": {
+    "vi": "Vùng đảo ven biển Đông Bắc, nơi Trần Khánh Dư chặn đoàn thuyền lương của địch (vị trí chỉ gần đúng).",
+    "en": "A north-eastern coastal island area where Tran Khanh Du stopped the enemy supply fleet (position is approximate)."
+   },
+   "fact": {
+    "vi": "Trần Khánh Dư chặn đoàn thuyền lương của địch ở Vân Đồn; vị trí đặt trên bản đồ chỉ gần đúng.",
+    "en": "Tran Khanh Du stopped the enemy supply fleet at Van Don; the map position is approximate."
+   },
+   "source": {
+    "vi": "Thẻ địa danh của chính game (bản nháp); vị trí còn chưa chắc chắn, cần đối chiếu với sách giáo khoa và Đại Việt sử ký toàn thư",
+    "en": "The game's own place card (draft); the exact location is uncertain, still to be checked against textbooks and Dai Viet su ky toan thu"
+   },
+   "modern": "Quảng Ninh",
+   "draft": true
+  },
+  {
+   "id": "my_son",
+   "region": "central_coast",
+   "lat": 15.77,
+   "lon": 108.12,
+   "radius_km": 50,
+   "label": "unverified",
+   "name": {
+    "vi": "Thánh địa Mỹ Sơn",
+    "en": "My Son sanctuary"
+   },
+   "clue": {
+    "vi": "Một quần thể đền tháp gạch của người Chăm trong một thung lũng miền Trung.",
+    "en": "A group of brick temple towers of the Cham people in a central valley."
+   },
+   "fact": {
+    "vi": "Mỹ Sơn là quần thể đền tháp của người Chăm cổ.",
+    "en": "My Son is a group of temple towers built by the Cham."
+   },
+   "source": {
+    "vi": "Kiến thức phổ thông, chưa có nguồn nào được đọc lại trong bản nháp này",
+    "en": "Common knowledge; no source was re-read for this draft"
+   },
+   "modern": {
+    "vi": "Đà Nẵng (trước 2025: Quảng Nam)",
+    "en": "Da Nang city (before 2025: Quang Nam)"
+   },
+   "draft": true
+  },
+  {
+   "id": "oc_eo",
+   "region": "south",
+   "lat": 10.25,
+   "lon": 105.13,
+   "radius_km": 60,
+   "label": "unverified",
+   "name": {
+    "vi": "Óc Eo",
+    "en": "Oc Eo"
+   },
+   "clue": {
+    "vi": "Một di chỉ khảo cổ ở đồng bằng sông Cửu Long, dấu tích của một trung tâm buôn bán thời cổ.",
+    "en": "An archaeological site in the Mekong delta, the remains of an ancient trading centre."
+   },
+   "fact": {
+    "vi": "Óc Eo là di chỉ khảo cổ cổ ở đồng bằng sông Cửu Long.",
+    "en": "Oc Eo is an ancient archaeological site in the Mekong delta."
+   },
+   "source": {
+    "vi": "Kiến thức phổ thông, chưa có nguồn nào được đọc lại trong bản nháp này",
+    "en": "Common knowledge; no source was re-read for this draft"
+   },
+   "modern": "An Giang",
+   "draft": true
+  },
+  {
+   "id": "con_dao",
+   "region": "south",
+   "lat": 8.69,
+   "lon": 106.61,
+   "radius_km": 70,
+   "label": "unverified",
+   "name": {
+    "vi": "Côn Đảo",
+    "en": "Con Dao"
+   },
+   "clue": {
+    "vi": "Một quần đảo ngoài khơi phía Nam, nơi thực dân Pháp lập nhà tù.",
+    "en": "An island group off the southern coast where the French colonial rulers built a prison."
+   },
+   "fact": {
+    "vi": "Côn Đảo là quần đảo ngoài khơi phía Nam, có nhà tù thời Pháp thuộc.",
+    "en": "Con Dao is an island group off the south coast with a prison from the French colonial period."
+   },
+   "source": {
+    "vi": "Kiến thức phổ thông, chưa có nguồn nào được đọc lại trong bản nháp này",
+    "en": "Common knowledge; no source was re-read for this draft"
+   },
+   "modern": {
+    "vi": "Thành phố Hồ Chí Minh (trước 2025: Bà Rịa - Vũng Tàu)",
+    "en": "Ho Chi Minh City (before 2025: Ba Ria - Vung Tau)"
+   },
+   "draft": true
+  },
+  {
+   "id": "pac_bo",
+   "region": "ne_mountains",
+   "lat": 22.96,
+   "lon": 106.05,
+   "radius_km": 60,
+   "label": "unverified",
+   "name": {
+    "vi": "Pác Bó",
+    "en": "Pac Bo"
+   },
+   "clue": {
+    "vi": "Một vùng hang núi sát biên giới phía Bắc, nơi lãnh tụ Nguyễn Ái Quốc làm việc năm 1941.",
+    "en": "A mountain cave area near the northern border where Nguyen Ai Quoc worked in 1941."
+   },
+   "fact": {
+    "vi": "Năm 1941, Nguyễn Ái Quốc trở về nước và làm việc ở Pác Bó.",
+    "en": "In 1941 Nguyen Ai Quoc returned home and worked at Pac Bo."
+   },
+   "source": {
+    "vi": "Kiến thức phổ thông, chưa có nguồn nào được đọc lại trong bản nháp này",
+    "en": "Common knowledge; no source was re-read for this draft"
+   },
+   "modern": "Cao Bằng",
+   "draft": true
+  },
+  {
+   "id": "dong_son",
+   "region": "north_central",
+   "lat": 19.82,
+   "lon": 105.82,
+   "radius_km": 60,
+   "label": "unverified",
+   "name": {
+    "vi": "Đông Sơn",
+    "en": "Dong Son"
+   },
+   "clue": {
+    "vi": "Một làng bên sông Mã, nơi tìm thấy nhiều trống đồng nên một nền văn hóa mang tên nó.",
+    "en": "A village by the Ma River whose bronze drum finds gave their name to a whole culture."
+   },
+   "fact": {
+    "vi": "Văn hóa Đông Sơn lấy tên từ làng Đông Sơn bên sông Mã.",
+    "en": "The Dong Son culture is named after the village of Dong Son on the Ma River."
+   },
+   "source": {
+    "vi": "Kiến thức phổ thông, chưa có nguồn nào được đọc lại trong bản nháp này",
+    "en": "Common knowledge; no source was re-read for this draft"
+   },
+   "modern": "Thanh Hóa",
+   "draft": true
+  },
+  {
+   "id": "kim_lien",
+   "region": "north_central",
+   "lat": 18.67,
+   "lon": 105.52,
+   "radius_km": 50,
+   "label": "unverified",
+   "name": {
+    "vi": "Làng Sen - Kim Liên",
+    "en": "Lang Sen - Kim Lien"
+   },
+   "clue": {
+    "vi": "Một làng quê xứ Nghệ, quê hương của Chủ tịch Hồ Chí Minh.",
+    "en": "A village in Nghe An, the home village of President Ho Chi Minh."
+   },
+   "fact": {
+    "vi": "Làng Sen (Kim Liên) ở Nghệ An là quê của Chủ tịch Hồ Chí Minh.",
+    "en": "Lang Sen (Kim Lien) in Nghe An is the home village of President Ho Chi Minh."
+   },
+   "source": {
+    "vi": "Kiến thức phổ thông, chưa có nguồn nào được đọc lại trong bản nháp này",
+    "en": "Common knowledge; no source was re-read for this draft"
+   },
+   "modern": "Nghệ An",
+   "draft": true
+  },
+  {
+   "id": "hung_temple",
+   "region": "red_river",
+   "lat": 21.34,
+   "lon": 105.32,
+   "radius_km": 60,
+   "label": "legend-disputed",
+   "name": {
+    "vi": "Đền Hùng",
+    "en": "Hung Kings' Temple"
+   },
+   "clue": {
+    "vi": "Ngôi đền trên núi, nơi người Việt giỗ Tổ các vua Hùng.",
+    "en": "A hilltop temple where the Vietnamese honour the Hung Kings."
+   },
+   "fact": {
+    "vi": "Đền Hùng là nơi thờ các vua Hùng; ngôi đền có thật, còn các vua Hùng và kinh đô Phong Châu là truyền thuyết, còn tranh luận.",
+    "en": "The Hung Kings' Temple is a real shrine, but the Hung Kings and their capital Phong Chau are traditional legend and disputed."
+   },
+   "source": {
+    "vi": "Truyền thống dân gian và Đại Việt sử ký toàn thư (phần ngoại kỷ, truyền thuyết); chưa đối chiếu",
+    "en": "Tradition and the legendary opening of Dai Viet su ky toan thu; not re-checked"
+   },
+   "modern": "Phú Thọ",
+   "draft": true
+  }
+ ]
+}

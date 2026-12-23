@@ -1,0 +1,487 @@
+{
+ "ai_draft": true,
+ "needs_teacher_review": true,
+ "note": {
+  "vi": "Bản nháp AI, cần giáo viên kiểm tra. Lịch mùa vụ là mô hình đơn giản hóa của trò chơi, không phải số liệu lịch sử.",
+  "en": "AI draft, needs a teacher's review. The crop calendar is the game's simplified model, not historical data."
+ },
+ "region": {
+  "vi": "Đồng bằng sông Hồng (miền Bắc)",
+  "en": "Red River delta (northern Vietnam)"
+ },
+ "terms": [
+  {
+   "id": "lap_xuan",
+   "vi": "Lập xuân",
+   "en": "Beginning of Spring",
+   "day": 4,
+   "month": 2,
+   "sun_lon": 315,
+   "label": "true"
+  },
+  {
+   "id": "vu_thuy",
+   "vi": "Vũ thủy",
+   "en": "Rain Water",
+   "day": 19,
+   "month": 2,
+   "sun_lon": 330,
+   "label": "true"
+  },
+  {
+   "id": "kinh_trap",
+   "vi": "Kinh trập",
+   "en": "Awakening of Insects",
+   "day": 6,
+   "month": 3,
+   "sun_lon": 345,
+   "label": "true"
+  },
+  {
+   "id": "xuan_phan",
+   "vi": "Xuân phân",
+   "en": "Spring Equinox",
+   "day": 21,
+   "month": 3,
+   "sun_lon": 0,
+   "label": "true"
+  },
+  {
+   "id": "thanh_minh",
+   "vi": "Thanh minh",
+   "en": "Clear and Bright",
+   "day": 5,
+   "month": 4,
+   "sun_lon": 15,
+   "label": "true"
+  },
+  {
+   "id": "coc_vu",
+   "vi": "Cốc vũ",
+   "en": "Grain Rain",
+   "day": 20,
+   "month": 4,
+   "sun_lon": 30,
+   "label": "true"
+  },
+  {
+   "id": "lap_ha",
+   "vi": "Lập hạ",
+   "en": "Beginning of Summer",
+   "day": 6,
+   "month": 5,
+   "sun_lon": 45,
+   "label": "true"
+  },
+  {
+   "id": "tieu_man",
+   "vi": "Tiểu mãn",
+   "en": "Lesser Fullness",
+   "day": 21,
+   "month": 5,
+   "sun_lon": 60,
+   "label": "true"
+  },
+  {
+   "id": "mang_chung",
+   "vi": "Mang chủng",
+   "en": "Grain in Ear",
+   "day": 6,
+   "month": 6,
+   "sun_lon": 75,
+   "label": "true"
+  },
+  {
+   "id": "ha_chi",
+   "vi": "Hạ chí",
+   "en": "Summer Solstice",
+   "day": 21,
+   "month": 6,
+   "sun_lon": 90,
+   "label": "true"
+  },
+  {
+   "id": "tieu_thu",
+   "vi": "Tiểu thử",
+   "en": "Lesser Heat",
+   "day": 7,
+   "month": 7,
+   "sun_lon": 105,
+   "label": "true"
+  },
+  {
+   "id": "dai_thu",
+   "vi": "Đại thử",
+   "en": "Greater Heat",
+   "day": 23,
+   "month": 7,
+   "sun_lon": 120,
+   "label": "true"
+  },
+  {
+   "id": "lap_thu",
+   "vi": "Lập thu",
+   "en": "Beginning of Autumn",
+   "day": 8,
+   "month": 8,
+   "sun_lon": 135,
+   "label": "true"
+  },
+  {
+   "id": "xu_thu",
+   "vi": "Xử thử",
+   "en": "End of Heat",
+   "day": 23,
+   "month": 8,
+   "sun_lon": 150,
+   "label": "true"
+  },
+  {
+   "id": "bach_lo",
+   "vi": "Bạch lộ",
+   "en": "White Dew",
+   "day": 8,
+   "month": 9,
+   "sun_lon": 165,
+   "label": "true"
+  },
+  {
+   "id": "thu_phan",
+   "vi": "Thu phân",
+   "en": "Autumn Equinox",
+   "day": 23,
+   "month": 9,
+   "sun_lon": 180,
+   "label": "true"
+  },
+  {
+   "id": "han_lo",
+   "vi": "Hàn lộ",
+   "en": "Cold Dew",
+   "day": 8,
+   "month": 10,
+   "sun_lon": 195,
+   "label": "true"
+  },
+  {
+   "id": "suong_giang",
+   "vi": "Sương giáng",
+   "en": "Frost's Descent",
+   "day": 23,
+   "month": 10,
+   "sun_lon": 210,
+   "label": "true"
+  },
+  {
+   "id": "lap_dong",
+   "vi": "Lập đông",
+   "en": "Beginning of Winter",
+   "day": 7,
+   "month": 11,
+   "sun_lon": 225,
+   "label": "true"
+  },
+  {
+   "id": "tieu_tuyet",
+   "vi": "Tiểu tuyết",
+   "en": "Lesser Snow",
+   "day": 22,
+   "month": 11,
+   "sun_lon": 240,
+   "label": "true"
+  },
+  {
+   "id": "dai_tuyet",
+   "vi": "Đại tuyết",
+   "en": "Greater Snow",
+   "day": 7,
+   "month": 12,
+   "sun_lon": 255,
+   "label": "true"
+  },
+  {
+   "id": "dong_chi",
+   "vi": "Đông chí",
+   "en": "Winter Solstice",
+   "day": 22,
+   "month": 12,
+   "sun_lon": 270,
+   "label": "true"
+  },
+  {
+   "id": "tieu_han",
+   "vi": "Tiểu hàn",
+   "en": "Lesser Cold",
+   "day": 6,
+   "month": 1,
+   "sun_lon": 285,
+   "label": "true"
+  },
+  {
+   "id": "dai_han",
+   "vi": "Đại hàn",
+   "en": "Greater Cold",
+   "day": 20,
+   "month": 1,
+   "sun_lon": 300,
+   "label": "true"
+  }
+ ],
+ "terms_source": "vi.wikipedia.org/wiki/Tiết_khí (table of 24 tiết khí, read 2026-12; dates are approximate, +-1 day)",
+ "crops": {
+  "chiem": {
+   "name": {
+    "vi": "Vụ chiêm xuân",
+    "en": "Spring crop (chiêm)"
+   },
+   "sow": [
+    0,
+    1
+   ],
+   "grow": 5,
+   "seedbed_max": 3
+  },
+  "mua": {
+   "name": {
+    "vi": "Vụ mùa",
+    "en": "Summer-autumn crop (mùa)"
+   },
+   "sow": [
+    8,
+    10
+   ],
+   "grow": 6,
+   "seedbed_max": 3
+  }
+ },
+ "tuning": {
+  "eat_turns": [
+   7,
+   15,
+   23
+  ],
+  "cold_from": 20,
+  "ripe_wait": 3,
+  "start": {
+   "rice": 1,
+   "labour": 2,
+   "morale": 1,
+   "dike": 1
+  }
+ },
+ "events": [
+  {
+   "id": "flood",
+   "kind": "hazard",
+   "window": [
+    11,
+    15
+   ],
+   "chance": 35,
+   "max": 1,
+   "hint": "flood"
+  },
+  {
+   "id": "drought",
+   "kind": "hazard",
+   "window": [
+    5,
+    9
+   ],
+   "chance": 30,
+   "max": 1,
+   "hint": ""
+  },
+  {
+   "id": "pest",
+   "kind": "hazard",
+   "window": [
+    8,
+    16
+   ],
+   "chance": 30,
+   "max": 2,
+   "hint": ""
+  },
+  {
+   "id": "tet",
+   "kind": "festival",
+   "turns": [
+    0
+   ],
+   "label": "true",
+   "name": {
+    "vi": "Tết Nguyên đán",
+    "en": "Lunar New Year"
+   },
+   "why": {
+    "vi": "Tết rơi vào cuối tháng Giêng hoặc giữa tháng Hai dương lịch, tùy năm; trò chơi đặt ở tiết Lập xuân cho đơn giản.",
+    "en": "Tet falls in late January or mid February depending on the year; the game puts it at Lap xuan for simplicity."
+   }
+  },
+  {
+   "id": "trung_thu",
+   "kind": "festival",
+   "turns": [
+    14
+   ],
+   "label": "true",
+   "name": {
+    "vi": "Tết Trung thu",
+    "en": "Mid-Autumn Festival"
+   },
+   "why": {
+    "vi": "Rằm tháng Tám âm lịch, vào khoảng tháng Chín hoặc đầu tháng Mười dương lịch; đặt ở tiết Bạch lộ cho đơn giản.",
+    "en": "The 15th of the 8th lunar month, around September or early October; the game puts it at Bach lo for simplicity."
+   }
+  }
+ ],
+ "hint_chance": 40,
+ "false_alarm_chance": 40,
+ "proverbs": [
+  {
+   "id": "kien_bo",
+   "vi": "Tháng Bảy kiến bò, chỉ lo lại lụt.",
+   "en": "In the seventh month the ants crawl about, so beware of floods again.",
+   "sign": "flood",
+   "label": "folk_saying",
+   "attribution": {
+    "vi": "Tục ngữ (dân gian, không rõ tác giả)",
+    "en": "Folk saying (anonymous)"
+   },
+   "seen_in": [
+    "voh.com.vn ca-dao-tuc-ngu-ve-thoi-tiet-429197",
+    "vietjack.com ca-dao-tuc-ngu-ve-cac-mua"
+   ],
+   "book_check": "unverified",
+   "en_note": "English is the game's own translation"
+  },
+  {
+   "id": "heo_may",
+   "vi": "Tháng Bảy heo may, chuồn chuồn bay thì bão.",
+   "en": "In the seventh month, when the dry wind blows and dragonflies fly, a storm follows.",
+   "sign": "flood",
+   "label": "folk_saying",
+   "attribution": {
+    "vi": "Tục ngữ (dân gian, không rõ tác giả)",
+    "en": "Folk saying (anonymous)"
+   },
+   "seen_in": [
+    "voh.com.vn ca-dao-tuc-ngu-ve-thoi-tiet-429197"
+   ],
+   "book_check": "unverified",
+   "en_note": "English is the game's own translation"
+  },
+  {
+   "id": "chuon_chuon",
+   "vi": "Chuồn chuồn bay thấp thì mưa. Bay cao thì nắng, bay vừa thì râm.",
+   "en": "Dragonflies flying low mean rain. Flying high, sun; flying in between, cloud.",
+   "sign": "daily_weather",
+   "label": "folk_saying",
+   "attribution": {
+    "vi": "Tục ngữ (dân gian, không rõ tác giả)",
+    "en": "Folk saying (anonymous)"
+   },
+   "seen_in": [
+    "voh.com.vn ca-dao-tuc-ngu-ve-thoi-tiet-429197"
+   ],
+   "book_check": "unverified",
+   "en_note": "English is the game's own translation"
+  },
+  {
+   "id": "nhat_nuoc",
+   "vi": "Nhất nước, nhì phân, tam cần, tứ giống.",
+   "en": "First water, second manure, third diligence, fourth seed.",
+   "sign": "general",
+   "label": "folk_saying",
+   "attribution": {
+    "vi": "Tục ngữ (dân gian, không rõ tác giả)",
+    "en": "Folk saying (anonymous)"
+   },
+   "seen_in": [
+    "vietjack.com ca-dao-tuc-ngu-ve-cac-mua"
+   ],
+   "book_check": "unverified",
+   "en_note": "English is the game's own translation"
+  },
+  {
+   "id": "nang_mua",
+   "vi": "Nắng mưa là chuyện của trời, Cấy cày là việc của người trần gian.",
+   "en": "Sun and rain are matters for heaven; ploughing and planting are the work of people.",
+   "sign": "general",
+   "label": "folk_saying",
+   "attribution": {
+    "vi": "Ca dao (dân gian, không rõ tác giả)",
+    "en": "Folk verse (anonymous)"
+   },
+   "seen_in": [
+    "vietjack.com ca-dao-tuc-ngu-ve-cac-mua"
+   ],
+   "book_check": "unverified",
+   "en_note": "English is the game's own translation"
+  }
+ ],
+ "proverbs_note": {
+  "vi": "Câu tục ngữ chỉ là gợi ý, không phải dự báo. Lời câu được chép từ trang tổng hợp trên mạng, chưa đối chiếu với sách của Vũ Ngọc Phan.",
+  "en": "Proverbs are hints, not forecasts. The wording was copied from web compilations and has not yet been checked against Vu Ngoc Phan's book."
+ },
+ "codex": [
+  {
+   "id": "c_tietkhi",
+   "label": "true",
+   "title": {
+    "vi": "24 tiết khí",
+    "en": "The 24 solar terms"
+   },
+   "text": {
+    "vi": "Năm được chia thành 24 tiết khí, mỗi tiết khoảng nửa tháng, tính theo vị trí của Mặt Trời. Người làm nông dùng chúng để nhớ mùa vụ. Ngày dương lịch chỉ là xấp xỉ (lệch khoảng một ngày).",
+    "en": "The year is divided into 24 solar terms of about half a month each, set by the sun's position. Farmers used them to remember the seasons. Gregorian dates are approximate (give or take a day)."
+   },
+   "unlock": "year"
+  },
+  {
+   "id": "c_champa",
+   "label": "unverified",
+   "title": {
+    "vi": "Giống lúa Chăm",
+    "en": "Champa rice"
+   },
+   "text": {
+    "vi": "Theo một thuyết quen thuộc, năm 1012 vua Tống Chân Tông cho lấy giống lúa chín sớm từ Champa đem sang Trung Quốc (Phúc Kiến, Giang Nam). Điều này chưa được trò chơi kiểm chứng bằng nguồn đã đọc. Giống lúa ấy lan ra sao ở Việt Nam là một câu hỏi riêng, chưa có kết luận ở đây.",
+    "en": "A well-known account says that in 1012 the Song emperor Zhenzong had early-ripening rice taken from Champa to China (Fujian, Jiangnan). The game has not checked this against a source it read. How that rice spread in Vietnam is a separate question, not answered here."
+   },
+   "unlock": "year"
+  },
+  {
+   "id": "c_proverb",
+   "label": "folk_saying",
+   "title": {
+    "vi": "Tục ngữ về thời tiết",
+    "en": "Weather sayings"
+   },
+   "text": {
+    "vi": "Tục ngữ và ca dao là kinh nghiệm dân gian, truyền miệng. Chúng nêu dấu hiệu, không bảo đảm kết quả; mỗi vùng và mỗi năm có thể khác.",
+    "en": "Proverbs and folk verses are oral folk experience. They point to signs but guarantee nothing; each region and year can differ."
+   },
+   "unlock": "year"
+  },
+  {
+   "id": "c_model",
+   "label": "simplification",
+   "title": {
+    "vi": "Trò chơi đã đơn giản hóa",
+    "en": "What the game simplifies"
+   },
+   "text": {
+    "vi": "Hai vụ lúa, đê, sâu bệnh và lễ hội trong game là mô hình rút gọn cho vùng đồng bằng sông Hồng. Mức gạo, sức người, tinh thần chỉ là mức trừu tượng (thấp, vừa, cao), không có số liệu sản lượng hay thuế. Đê (ngăn lũ sông) và cống, mương (dẫn nước ruộng) là hai việc khác nhau, trò chơi gộp làm một mức. Tên vụ và thời điểm gieo, cấy trong game cũng chỉ gần đúng: ngoài đời vụ chiêm và vụ xuân được gieo, cấy sớm hơn hoặc khác với trò chơi.",
+    "en": "The two rice crops, dikes, pests and festivals in the game are a reduced model of the Red River delta. Rice, labour and morale are abstract levels (low, medium, high); there are no yield or tax figures. Dikes (against river floods) and sluices or canals (water for the fields) are different things; the game merges them into one level. The crop names and the sowing and transplanting times are also approximate: in real life the chiem and spring crops are sown and transplanted earlier or differently than shown."
+   },
+   "unlock": "year"
+  }
+ ],
+ "stamps": [
+  "first_year",
+  "two_harvests",
+  "no_hunger"
+ ]
+}

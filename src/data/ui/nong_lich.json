@@ -1,0 +1,574 @@
+{
+ "nlc_title": {
+  "vi": "Nông lịch: một năm làm ruộng",
+  "en": "Farm Calendar: a year on the farm"
+ },
+ "nlc_btn": {
+  "vi": "Nông lịch",
+  "en": "Farm Calendar"
+ },
+ "nlc_menu_title": {
+  "vi": "Nông lịch: một năm làm ruộng",
+  "en": "Farm Calendar: a year on the farm"
+ },
+ "nlc_blurb": {
+  "vi": "Lên kế hoạch một năm làm ruộng theo 24 tiết khí ở đồng bằng sông Hồng.",
+  "en": "Plan a farm year through the 24 solar terms in the Red River delta."
+ },
+ "nlc_intro": {
+  "vi": "Mỗi nửa tháng là một lượt, đặt theo tên tiết khí. Mỗi lượt chọn một việc: gieo mạ, cấy, làm cỏ, đắp đê, gặt, ăn mừng hoặc nghỉ. Hai vụ lúa trong năm: vụ chiêm xuân và vụ mùa.",
+  "en": "Each half-month is a turn named after a solar term. Each turn you pick one job: sow, transplant, weed, repair the dike, harvest, celebrate or rest. There are two rice crops in the year: the spring crop and the summer-autumn crop."
+ },
+ "nlc_region": {
+  "vi": "Chỉ áp dụng cho đồng bằng sông Hồng (miền Bắc). Các vùng khác có mùa vụ khác.",
+  "en": "Northern Red River delta only. Other regions have other seasons."
+ },
+ "nlc_abstract": {
+  "vi": "Gạo, sức người và tinh thần chỉ là mức trừu tượng (thấp, vừa, cao). Trò chơi không có số liệu sản lượng hay thuế. Lịch mùa vụ là mô hình đơn giản hóa của trò chơi, không phải số liệu lịch sử.",
+  "en": "Rice, labour and morale are abstract levels (low, medium, high). The game has no yield or tax figures. The crop calendar is the game's simplified model, not historical data."
+ },
+ "nlc_draft": {
+  "vi": "Bản nháp AI, cần giáo viên kiểm tra.",
+  "en": "AI draft, needs a teacher's review."
+ },
+ "nlc_mode_full": {
+  "vi": "Chơi đủ 24 lượt (khoảng 5 đến 6 phút)",
+  "en": "Full year, 24 turns (about 5 to 6 minutes)"
+ },
+ "nlc_mode_fast": {
+  "vi": "Chế độ nhanh cho lớp: 12 lượt",
+  "en": "Fast class mode: 12 turns"
+ },
+ "nlc_mode_d_fast": {
+  "vi": "Mỗi lượt chọn một việc, nửa tháng sau tự trôi qua.",
+  "en": "Each turn you pick one job and the next half-month passes by itself."
+ },
+ "nlc_best": {
+  "vi": "Điểm cao nhất của bạn: %d trên %d",
+  "en": "Your best score: %d of %d"
+ },
+ "nlc_runs": {
+  "vi": "Số năm đã chơi: %d. Chỉ điểm cao nhất được tính; tem và thẻ chỉ nhận một lần.",
+  "en": "Years played: %d. Only your best score counts; stamps and cards are earned once."
+ },
+ "nlc_codex_btn": {
+  "vi": "Thẻ tư liệu (%d/%d)",
+  "en": "Codex cards (%d/%d)"
+ },
+ "nlc_codex_h": {
+  "vi": "Thẻ tư liệu",
+  "en": "Codex cards"
+ },
+ "nlc_codex_locked": {
+  "vi": "Chưa mở. Hoàn thành một năm để mở thêm.",
+  "en": "Locked. Finish a year to unlock more."
+ },
+ "nlc_label_true": {
+  "vi": "Có cơ sở",
+  "en": "True (documented)"
+ },
+ "nlc_label_traditional_account": {
+  "vi": "Truyền thuật, chưa chắc chắn",
+  "en": "Traditional account, not a certainty"
+ },
+ "nlc_label_unverified": {
+  "vi": "Chưa kiểm chứng",
+  "en": "Unverified (no source read)"
+ },
+ "nlc_label_folk_saying": {
+  "vi": "Dân gian",
+  "en": "Folk saying"
+ },
+ "nlc_label_simplification": {
+  "vi": "Trò chơi đơn giản hóa",
+  "en": "Game simplification"
+ },
+ "nlc_turn": {
+  "vi": "Lượt %d trên %d",
+  "en": "Turn %d of %d"
+ },
+ "nlc_term_line": {
+  "vi": "Tiết %s (%s), khoảng %d/%d",
+  "en": "%s (%s), about %d/%d"
+ },
+ "nlc_res_h": {
+  "vi": "Gạo, sức người, tinh thần, đê",
+  "en": "Rice, labour, morale, dike"
+ },
+ "nlc_res_rice": {
+  "vi": "Gạo",
+  "en": "Rice"
+ },
+ "nlc_res_labour": {
+  "vi": "Sức người",
+  "en": "Labour"
+ },
+ "nlc_res_morale": {
+  "vi": "Tinh thần",
+  "en": "Morale"
+ },
+ "nlc_res_dike": {
+  "vi": "Đê và cống",
+  "en": "Dikes and sluices"
+ },
+ "nlc_lv_low": {
+  "vi": "thấp",
+  "en": "low"
+ },
+ "nlc_lv_medium": {
+  "vi": "vừa",
+  "en": "medium"
+ },
+ "nlc_lv_high": {
+  "vi": "cao",
+  "en": "high"
+ },
+ "nlc_res_line": {
+  "vi": "%s: %s %s",
+  "en": "%s: %s %s"
+ },
+ "nlc_field_h": {
+  "vi": "Ruộng",
+  "en": "Fields"
+ },
+ "nlc_crop_chiem": {
+  "vi": "Vụ chiêm xuân",
+  "en": "Spring crop"
+ },
+ "nlc_crop_mua": {
+  "vi": "Vụ mùa",
+  "en": "Summer-autumn crop"
+ },
+ "nlc_st_0": {
+  "vi": "chưa gieo",
+  "en": "not sown"
+ },
+ "nlc_st_1": {
+  "vi": "đang ở ruộng mạ",
+  "en": "in the seedbed"
+ },
+ "nlc_st_2": {
+  "vi": "đang lớn",
+  "en": "growing"
+ },
+ "nlc_st_3": {
+  "vi": "chín, sẵn sàng gặt",
+  "en": "ripe, ready to harvest"
+ },
+ "nlc_st_4": {
+  "vi": "đã gặt",
+  "en": "harvested"
+ },
+ "nlc_st_5": {
+  "vi": "mất vụ",
+  "en": "lost"
+ },
+ "nlc_weeded": {
+  "vi": "đã làm cỏ",
+  "en": "weeded"
+ },
+ "nlc_damaged": {
+  "vi": "bị hại",
+  "en": "damaged"
+ },
+ "nlc_crop_line": {
+  "vi": "%s: %s",
+  "en": "%s: %s"
+ },
+ "nlc_hint_h": {
+  "vi": "Trời cho dấu hiệu",
+  "en": "A sign from the sky"
+ },
+ "nlc_hint_none": {
+  "vi": "Hôm nay không có dấu hiệu nào. Không có dấu hiệu cũng không bảo đảm yên ổn.",
+  "en": "No sign today. No sign does not promise a calm turn."
+ },
+ "nlc_hint_note": {
+  "vi": "Câu tục ngữ chỉ là gợi ý của dân gian, có khi báo nhầm. Sâu bệnh và hạn hán không có câu tục ngữ nào được kiểm chứng trong game.",
+  "en": "A proverb is only folk guidance and can be a false alarm. The game has no verified proverb for pests or drought."
+ },
+ "nlc_proverb_attr": {
+  "vi": "%s (%s)",
+  "en": "%s (%s)"
+ },
+ "nlc_proverb_en": {
+  "vi": "Dịch: %s",
+  "en": "Translation: %s"
+ },
+ "nlc_proverb_src": {
+  "vi": "Lời câu chép từ trang tổng hợp, chưa đối chiếu với sách của Vũ Ngọc Phan.",
+  "en": "Wording copied from web compilations, not yet checked against Vu Ngoc Phan."
+ },
+ "nlc_pick_h": {
+  "vi": "Chọn một việc cho lượt này",
+  "en": "Pick one job for this turn"
+ },
+ "nlc_btn_sow": {
+  "vi": "Gieo mạ",
+  "en": "Sow seedbed"
+ },
+ "nlc_btn_transplant": {
+  "vi": "Cấy mạ",
+  "en": "Transplant"
+ },
+ "nlc_btn_weed": {
+  "vi": "Làm cỏ",
+  "en": "Weed"
+ },
+ "nlc_btn_dike": {
+  "vi": "Đắp đê",
+  "en": "Repair dike"
+ },
+ "nlc_btn_harvest": {
+  "vi": "Gặt lúa",
+  "en": "Harvest"
+ },
+ "nlc_btn_celebrate": {
+  "vi": "Ăn mừng",
+  "en": "Celebrate"
+ },
+ "nlc_btn_rest": {
+  "vi": "Nghỉ ngơi",
+  "en": "Rest"
+ },
+ "nlc_result_h": {
+  "vi": "Kết quả lượt này",
+  "en": "This turn"
+ },
+ "nlc_hint_true": {
+  "vi": "Dấu hiệu đã đúng.",
+  "en": "The sign was right."
+ },
+ "nlc_hint_false": {
+  "vi": "Dấu hiệu báo nhầm lần này.",
+  "en": "The sign was a false alarm this time."
+ },
+ "nlc_next": {
+  "vi": "Lượt tiếp theo",
+  "en": "Next turn"
+ },
+ "nlc_finish": {
+  "vi": "Xem báo cáo cuối năm",
+  "en": "See the year-end report"
+ },
+ "nlc_fx_sow_ok": {
+  "vi": "Đã gieo mạ vào ruộng mạ.",
+  "en": "Seedbed sown."
+ },
+ "nlc_fx_sow_off_season": {
+  "vi": "Gieo sai mùa: hạt không lên, mất công vô ích.",
+  "en": "Sown out of season: the seed does not take and the work is wasted."
+ },
+ "nlc_fx_sow_exists": {
+  "vi": "Ruộng mạ đã có rồi, không cần gieo thêm.",
+  "en": "The seedbed is already there, no need to sow again."
+ },
+ "nlc_fx_transplant_ok": {
+  "vi": "Đã cấy mạ ra ruộng.",
+  "en": "Seedlings transplanted to the field."
+ },
+ "nlc_fx_transplant_none": {
+  "vi": "Chưa có mạ để cấy.",
+  "en": "No seedlings to transplant."
+ },
+ "nlc_fx_weed_ok": {
+  "vi": "Đã làm cỏ, ruộng sạch hơn.",
+  "en": "Weeded: a cleaner field."
+ },
+ "nlc_fx_weed_none": {
+  "vi": "Không có ruộng nào cần làm cỏ lúc này.",
+  "en": "No field needs weeding right now."
+ },
+ "nlc_fx_dike_ok": {
+  "vi": "Đã đắp đê, đê chắc hơn.",
+  "en": "The dike is stronger."
+ },
+ "nlc_fx_dike_max": {
+  "vi": "Đê đã ở mức cao nhất.",
+  "en": "The dike is already at its highest level."
+ },
+ "nlc_fx_harvest_ok": {
+  "vi": "Đã gặt xong một vụ.",
+  "en": "A crop is harvested."
+ },
+ "nlc_fx_harvest_none": {
+  "vi": "Chưa có lúa chín để gặt.",
+  "en": "No ripe rice to harvest yet."
+ },
+ "nlc_fx_celebrate_ok": {
+  "vi": "Cả làng vui hơn, tinh thần tăng.",
+  "en": "The village cheers up: morale rises."
+ },
+ "nlc_fx_celebrate_empty": {
+  "vi": "Hết gạo nên không có gì để ăn mừng.",
+  "en": "No rice left, so there is nothing to feast on."
+ },
+ "nlc_fx_rest_ok": {
+  "vi": "Nghỉ ngơi, sức người hồi thêm.",
+  "en": "Rested: more labour."
+ },
+ "nlc_fx_tired": {
+  "vi": "Quá mệt, không làm được việc nặng. Hãy nghỉ.",
+  "en": "Too tired for hard work. Rest."
+ },
+ "nlc_fx_pass": {
+  "vi": "Nửa tháng trôi qua, không làm gì thêm.",
+  "en": "The half-month passes with no extra work."
+ },
+ "nlc_ev_none": {
+  "vi": "Không có biến cố.",
+  "en": "Nothing special happened."
+ },
+ "nlc_ev_flood_safe": {
+  "vi": "Lũ lên nhưng đê cao giữ được ruộng. Lũ vẫn làm đê xuống một mức.",
+  "en": "A flood came, but the high dike held. The flood still wore the dike down by one level."
+ },
+ "nlc_ev_flood_hurt": {
+  "vi": "Lũ lên, đê chỉ ở mức vừa nên lúa bị hại.",
+  "en": "A flood came; the dike was only medium and the crop was damaged."
+ },
+ "nlc_ev_flood_lost": {
+  "vi": "Lũ tràn qua đê thấp, ruộng bị mất.",
+  "en": "A flood overtopped the low dike and fields were lost."
+ },
+ "nlc_ev_flood_none": {
+  "vi": "Lũ lên nhưng ruộng chưa có gì để mất. Lũ vẫn làm đê xuống một mức.",
+  "en": "A flood came, but there was nothing in the fields to lose. The flood still wore the dike down by one level."
+ },
+ "nlc_ev_drought_safe": {
+  "vi": "Hạn kéo dài nhưng đê và cống tốt giữ nước cho ruộng.",
+  "en": "A drought came, but a high dike and good sluices kept water in the fields."
+ },
+ "nlc_ev_drought_hurt": {
+  "vi": "Hạn kéo dài, đê chưa đủ tốt nên lúa bị hại.",
+  "en": "A drought came and the dike was not good enough: the crop was damaged."
+ },
+ "nlc_ev_drought_none": {
+  "vi": "Hạn kéo dài nhưng ruộng chưa có lúa đang lớn.",
+  "en": "A drought came, but no rice was growing."
+ },
+ "nlc_ev_pest_safe": {
+  "vi": "Sâu bệnh xuất hiện nhưng ruộng đã làm cỏ sạch.",
+  "en": "Pests appeared, but the weeded fields were spared."
+ },
+ "nlc_ev_pest_hurt": {
+  "vi": "Sâu bệnh hại ruộng chưa làm cỏ.",
+  "en": "Pests damaged the fields that were not weeded."
+ },
+ "nlc_ev_pest_none": {
+  "vi": "Sâu bệnh xuất hiện nhưng ruộng chưa có lúa đang lớn.",
+  "en": "Pests appeared, but no rice was growing."
+ },
+ "nlc_ev_festival_joined": {
+  "vi": "Cả làng cùng dự lễ hội: tinh thần tăng thêm.",
+  "en": "The village joined the festival: extra morale."
+ },
+ "nlc_ev_festival_missed": {
+  "vi": "Lễ hội trôi qua mà bạn không ăn mừng.",
+  "en": "The festival passed and you did not celebrate."
+ },
+ "nlc_evn_flood": {
+  "vi": "Lũ",
+  "en": "Flood"
+ },
+ "nlc_evn_drought": {
+  "vi": "Hạn",
+  "en": "Drought"
+ },
+ "nlc_evn_pest": {
+  "vi": "Sâu bệnh",
+  "en": "Pests"
+ },
+ "nlc_evn_tet": {
+  "vi": "Tết Nguyên đán",
+  "en": "Lunar New Year"
+ },
+ "nlc_evn_trung_thu": {
+  "vi": "Tết Trung thu",
+  "en": "Mid-Autumn Festival"
+ },
+ "nlc_event_line": {
+  "vi": "Biến cố: %s",
+  "en": "Event: %s"
+ },
+ "nlc_event_fest_note": {
+  "vi": "Ngày lễ rơi vào lúc này, ngày dương lịch chỉ gần đúng.",
+  "en": "A festival falls here; the Gregorian date is only approximate."
+ },
+ "nlc_hungry_note": {
+  "vi": "Đến kỳ ăn mà hết gạo: tinh thần giảm.",
+  "en": "Mealtime came with no rice left: morale fell."
+ },
+ "nlc_eat_note": {
+  "vi": "Cả nhà dùng một phần gạo dự trữ.",
+  "en": "The household used part of the rice stock."
+ },
+ "nlc_rep_h": {
+  "vi": "Báo cáo cuối năm",
+  "en": "Year-end report"
+ },
+ "nlc_rep_sub": {
+  "vi": "Vì sao ra kết quả này",
+  "en": "Why it turned out this way"
+ },
+ "nlc_score": {
+  "vi": "Điểm: %d trên %d",
+  "en": "Score: %d of %d"
+ },
+ "nlc_new_best": {
+  "vi": "Điểm cao nhất mới!",
+  "en": "New best score!"
+ },
+ "nlc_not_best": {
+  "vi": "Điểm cao nhất của bạn vẫn là %d.",
+  "en": "Your best score is still %d."
+ },
+ "nlc_rep_harvest_low": {
+  "vi": "%s: gặt được, nhưng chỉ ở mức thấp.",
+  "en": "%s: harvested, but only a low yield."
+ },
+ "nlc_rep_harvest_medium": {
+  "vi": "%s: gặt được ở mức vừa.",
+  "en": "%s: harvested at a medium yield."
+ },
+ "nlc_rep_harvest_high": {
+  "vi": "%s: gặt được ở mức cao.",
+  "en": "%s: harvested at a high yield."
+ },
+ "nlc_rep_fate_never_sown": {
+  "vi": "%s: bạn chưa gieo, nên không có vụ này. Gieo phải đúng lúc.",
+  "en": "%s: never sown, so there was no crop. Sowing has to happen in its window."
+ },
+ "nlc_rep_fate_unfinished": {
+  "vi": "%s: đến cuối năm lúa vẫn chưa chín.",
+  "en": "%s: still not ripe at the end of the year."
+ },
+ "nlc_rep_fate_unharvested": {
+  "vi": "%s: lúa chín nhưng cuối năm chưa kịp gặt.",
+  "en": "%s: ripe but not harvested by the end of the year."
+ },
+ "nlc_rep_fate_flood_lost": {
+  "vi": "%s: lũ tràn qua đê thấp làm mất vụ.",
+  "en": "%s: lost when a flood overtopped the low dike."
+ },
+ "nlc_rep_fate_seedbed_spoiled": {
+  "vi": "%s: mạ để quá lâu chưa cấy nên hỏng.",
+  "en": "%s: the seedlings waited too long to be transplanted and spoiled."
+ },
+ "nlc_rep_fate_cold": {
+  "vi": "%s: lúa chưa chín khi trời rét vào cuối năm nên mất vụ (luật của trò chơi). Cấy sớm hơn thì kịp.",
+  "en": "%s: not ripe when the winter cold came, so it was lost (a game rule). Transplanting earlier would have made it."
+ },
+ "nlc_rep_fate_shattered": {
+  "vi": "%s: lúa chín để quá lâu ngoài đồng nên rụng hạt.",
+  "en": "%s: left ripe in the field too long and the grain shattered."
+ },
+ "nlc_rep_fate_damaged": {
+  "vi": "%s: bị hại nhiều lần nên không còn gặt được gì.",
+  "en": "%s: damaged too often, nothing left to harvest."
+ },
+ "nlc_rep_pest": {
+  "vi": "%s: sâu bệnh hại vào tiết %s.",
+  "en": "%s: pests struck in %s."
+ },
+ "nlc_rep_pest_why": {
+  "vi": "Nguyên nhân: ruộng chưa làm cỏ. Trong game, ruộng đã làm cỏ thì không bị sâu bệnh hại (luật đơn giản hóa).",
+  "en": "Cause: the field was not weeded. In the game a weeded field is spared (a simplified rule)."
+ },
+ "nlc_rep_flood": {
+  "vi": "%s: lũ vào tiết %s.",
+  "en": "%s: flood in %s."
+ },
+ "nlc_rep_flood_why": {
+  "vi": "Nguyên nhân: đê chưa đủ cao. Đê cao giữ được ruộng, đê vừa thì lúa bị hại, đê thấp thì mất ruộng.",
+  "en": "Cause: the dike was not high enough. A high dike holds, a medium one lets the crop be damaged, a low one loses fields."
+ },
+ "nlc_rep_drought": {
+  "vi": "%s: hạn vào tiết %s.",
+  "en": "%s: drought in %s."
+ },
+ "nlc_rep_drought_why": {
+  "vi": "Nguyên nhân: đê và cống chưa ở mức cao nên không giữ đủ nước (luật đơn giản hóa của trò chơi).",
+  "en": "Cause: the dike and sluices were not high enough to keep water in (the game's simplified rule)."
+ },
+ "nlc_rep_why_cold": {
+  "vi": "Nguyên nhân: cấy hoặc gieo quá muộn nên lúa chưa kịp chín trước rét. Gieo và cấy sớm hơn thì kịp (luật của trò chơi).",
+  "en": "Cause: sown or transplanted too late to ripen before the cold. Sowing and transplanting sooner would have made it (a game rule)."
+ },
+ "nlc_rep_why_shattered": {
+  "vi": "Nguyên nhân: lúa chín mà gặt quá muộn nên rụng hạt. Gặt ngay khi chín.",
+  "en": "Cause: the rice ripened but was harvested too late and the grain shattered. Harvest soon after it ripens."
+ },
+ "nlc_rep_why_seedbed": {
+  "vi": "Nguyên nhân: mạ để quá lâu ở ruộng mạ mà chưa cấy. Cấy sớm hơn, trong vài lượt sau khi gieo.",
+  "en": "Cause: the seedlings stayed too long in the seedbed. Transplant sooner, within a few turns of sowing."
+ },
+ "nlc_hint_next_h": {
+  "vi": "Nửa tháng kế (tự trôi qua sau lựa chọn của bạn)",
+  "en": "The next half-month (passes by itself after your pick)"
+ },
+ "nlc_next_h": {
+  "vi": "Tiếp theo:",
+  "en": "Next:"
+ },
+ "nlc_best_fast": {
+  "vi": "Điểm cao nhất, chế độ nhanh: %d trên %d",
+  "en": "Best score, fast mode: %d of %d"
+ },
+ "nlc_rep_hungry": {
+  "vi": "Có kỳ ăn mà hết gạo, tinh thần giảm. Gặt đủ vụ và để dành gạo cho các kỳ ăn.",
+  "en": "A mealtime came with no rice left and morale fell. Harvest both crops and keep some rice for mealtimes."
+ },
+ "nlc_rep_joined": {
+  "vi": "Bạn đã ăn mừng đúng dịp lễ hội, tinh thần được tăng thêm.",
+  "en": "You celebrated on a festival and morale rose."
+ },
+ "nlc_rep_missed": {
+  "vi": "Bạn bỏ lỡ dịp lễ hội, nên mất phần tinh thần thưởng thêm.",
+  "en": "You missed a festival and lost its extra morale."
+ },
+ "nlc_rep_water": {
+  "vi": "Tục ngữ nói: nhất nước, nhì phân, tam cần, tứ giống. Đó là kinh nghiệm dân gian, trò chơi chỉ tượng trưng bằng đê.",
+  "en": "The saying goes: first water, second manure, third diligence, fourth seed. It is folk experience; the game stands for it with the dike."
+ },
+ "nlc_stamps_h": {
+  "vi": "Tem năm nay",
+  "en": "Stamps this year"
+ },
+ "nlc_stamp_first_year": {
+  "vi": "Hoàn thành một năm",
+  "en": "Finished a year"
+ },
+ "nlc_stamp_two_harvests": {
+  "vi": "Gặt cả hai vụ",
+  "en": "Harvested both crops"
+ },
+ "nlc_stamp_no_hunger": {
+  "vi": "Cả năm không đói",
+  "en": "No hungry mealtimes"
+ },
+ "nlc_stamp_have": {
+  "vi": "Đã có",
+  "en": "Earned"
+ },
+ "nlc_stamp_new": {
+  "vi": "Tem mới: %s",
+  "en": "New stamp: %s"
+ },
+ "nlc_codex_new": {
+  "vi": "Thẻ mới mở: %s",
+  "en": "New card unlocked: %s"
+ },
+ "nlc_again": {
+  "vi": "Chơi lại",
+  "en": "Play again"
+ },
+ "nlc_ai_review": {
+  "vi": "Nội dung do AI soạn thảo, cần giáo viên kiểm tra trước khi dùng trên lớp.",
+  "en": "Drafted by AI, a teacher should review it before class use."
+ },
+ "nlc_to_home": {
+  "vi": "Về màn hình đầu",
+  "en": "Back to start"
+ }
+}

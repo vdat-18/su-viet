@@ -1,0 +1,290 @@
+{
+ "ohi_title": {
+  "vi": "Hỏi chuyện ông bà",
+  "en": "Ask an Elder"
+ },
+ "ohi_btn": {
+  "vi": "Hỏi chuyện ông bà",
+  "en": "Ask an Elder"
+ },
+ "ohi_blurb": {
+  "vi": "Phỏng vấn một người lớn tuổi thật sự: sáu câu hỏi nhẹ nhàng, rồi xem sử gia nói gì và làm Thẻ ký ức gia đình.",
+  "en": "Interview a real elder: six gentle questions, then see what historians say and make a Family memory card."
+ },
+ "ohi_empty": {
+  "vi": "Chưa có dữ liệu cho mục này.",
+  "en": "No data for this page yet."
+ },
+ "ohi_intro": {
+  "vi": "Đây là cuộc trò chuyện với một người thật (ông bà, cô bác, người lớn tuổi), không phải bài đố: không có câu trả lời đúng hay sai. Em hỏi, lắng nghe và ghi lại điều người kể muốn chia sẻ.",
+  "en": "This is a talk with a real person (a grandparent, an aunt or uncle, an older neighbour), not a quiz: there are no right or wrong answers. You ask, listen and note down what they want to share."
+ },
+ "ohi_distinct": {
+  "vi": "Khác với Đố vui gia đình, Nhật ký và Sổ tay: ở đây nguồn tin là người kể, và em so sánh với điều sử gia viết.",
+  "en": "Unlike the family quiz, the journal and the notebook: here the source is the teller, and you compare it with what historians write."
+ },
+ "ohi_ask_first": {
+  "vi": "Hãy xin phép trước. Người kể quyết định kể gì. Đừng ghi họ tên, địa chỉ hay số điện thoại. Câu nào cũng có thể bỏ qua.",
+  "en": "Ask permission first. The teller decides what to share. Do not write full names, addresses or phone numbers. Any question can be skipped."
+ },
+ "ohi_pick_era": {
+  "vi": "Chọn một thời kỳ",
+  "en": "Pick a period"
+ },
+ "ohi_stamp_mark": {
+  "vi": "[tem ✓]",
+  "en": "[stamp ✓]"
+ },
+ "ohi_stamps_line": {
+  "vi": "Tem Hỏi chuyện ông bà: %d / %d",
+  "en": "Ask-an-Elder stamps: %d / %d"
+ },
+ "ohi_save_toggle": {
+  "vi": "Lưu câu trả lời trên máy này",
+  "en": "Save my answers on this device"
+ },
+ "ohi_save_off_note": {
+  "vi": "Đang TẮT: câu trả lời chỉ nằm trong bộ nhớ khi em đang dùng màn hình này và mất khi thoát. Không gửi đi đâu.",
+  "en": "Currently OFF: answers stay in memory while this screen is open and are lost when you leave. Nothing is sent anywhere."
+ },
+ "ohi_save_on_note": {
+  "vi": "Đang BẬT: câu trả lời được lưu trên máy này, không gửi đi đâu. Em có thể xóa bất cứ lúc nào.",
+  "en": "Currently ON: answers are kept on this device only and are never sent anywhere. You can delete them at any time."
+ },
+ "ohi_delete": {
+  "vi": "Xóa câu trả lời đã lưu",
+  "en": "Delete saved answers"
+ },
+ "ohi_draft": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra.",
+  "en": "Draft, needs a teacher's review."
+ },
+ "ohi_q_num": {
+  "vi": "Câu %d / %d",
+  "en": "Question %d of %d"
+ },
+ "ohi_pick_hint": {
+  "vi": "Chạm để chọn điều người kể nói (chọn được nhiều):",
+  "en": "Tap what the teller says (you can tick several):"
+ },
+ "ohi_note_ph": {
+  "vi": "Ghi thêm nếu muốn (không bắt buộc; đừng ghi tên, địa chỉ, số điện thoại)",
+  "en": "Add a note if you like (optional; no names, addresses or phone numbers)"
+ },
+ "ohi_note_private": {
+  "vi": "Ghi chú này giống thông tin riêng tư (dãy số dài, thư điện tử hoặc đường dẫn) nên chưa được lưu. Hãy xóa phần đó.",
+  "en": "This note looks like private data (a long number, an email or a web address), so it is not stored. Please remove that part."
+ },
+ "ohi_skip": {
+  "vi": "Bỏ qua câu này",
+  "en": "Skip this question"
+ },
+ "ohi_next_fact": {
+  "vi": "Xong, xem sử gia nói gì",
+  "en": "Done, see what historians say"
+ },
+ "ohi_to_home": {
+  "vi": "Về danh sách thời kỳ",
+  "en": "Back to the periods"
+ },
+ "ohi_hist_h": {
+  "vi": "Bối cảnh cùng thời kỳ",
+  "en": "Context from the same period"
+ },
+ "ohi_lbl_true": {
+  "vi": "✓ Có nguồn xác nhận",
+  "en": "✓ Documented"
+ },
+ "ohi_lbl_disputed": {
+  "vi": "? Còn tranh cãi",
+  "en": "? Disputed"
+ },
+ "ohi_lbl_unverified": {
+  "vi": "△ Chưa kiểm chứng",
+  "en": "△ Unverified"
+ },
+ "ohi_source": {
+  "vi": "Nguồn: %s",
+  "en": "Source: %s"
+ },
+ "ohi_neutral": {
+  "vi": "Thẻ này chỉ nêu bối cảnh cùng thời kỳ, không trả lời thay người kể. Nhiều người ở mọi phía đã chịu mất mát. Các thẻ chỉ nêu sự kiện và nguồn, không khen hay chê ai.",
+  "en": "This card gives context from the same period; it does not answer for your elder. Many people on all sides suffered losses. The cards state events and sources only; they do not praise or blame anyone."
+ },
+ "ohi_cmp_q": {
+  "vi": "Sự kiện này người kể có nhắc tới, hay có nhớ cảnh tương tự không?",
+  "en": "Did your elder mention this, or remember something like it?"
+ },
+ "ohi_cmp_q_self": {
+  "vi": "Sự kiện này em có nghe nhắc tới, hay nhớ chuyện tương tự không?",
+  "en": "Have you heard of this, or remember something like it?"
+ },
+ "ohi_cmp_same": {
+  "vi": "Có, giống",
+  "en": "Yes, similar"
+ },
+ "ohi_cmp_diff": {
+  "vi": "Khác",
+  "en": "Different"
+ },
+ "ohi_cmp_new": {
+  "vi": "Chi tiết mới",
+  "en": "Something new"
+ },
+ "ohi_mem_same": {
+  "vi": "Giống nhau là một dấu hiệu tốt, nhưng chưa phải bằng chứng: hai nguồn có thể cùng nhớ nhầm một điều.",
+  "en": "Matching is a good sign but not proof: two sources can both misremember the same thing."
+ },
+ "ohi_mem_diff": {
+  "vi": "Khác nhau không có nghĩa là ai nói dối. Người kể thấy một phần câu chuyện, còn sách tổng hợp nhiều nguồn. Hãy ghi cả hai và hỏi thêm.",
+  "en": "A difference does not mean anyone is lying. The teller saw one part of the story, while a book gathers many sources. Note both and ask more."
+ },
+ "ohi_mem_new": {
+  "vi": "Chi tiết đời thường như thế thường chỉ có trong trí nhớ, ít khi được sách ghi lại. Hãy ghi lại và nhớ rằng đó là lời của một người.",
+  "en": "Everyday details like this are often found only in memory and rarely in books. Write them down and remember they are one person's account."
+ },
+ "ohi_mem_h": {
+  "vi": "Trí nhớ cũng là một nguồn sử",
+  "en": "Memory is also a historical source"
+ },
+ "ohi_mem_strength": {
+  "vi": "Điểm mạnh: người kể đã sống hoặc nghe kể từ người thân; có chi tiết về đời sống, cảm xúc, mùi vị mà văn bản ít ghi.",
+  "en": "Strength: the teller lived it or heard it from family, and gives details of daily life, feeling and taste that documents rarely record."
+ },
+ "ohi_mem_limit": {
+  "vi": "Giới hạn: năm tháng dễ nhòa, chuyện kể nhiều lần có thể đổi khác, và mỗi người chỉ thấy một phần. Vì vậy cần đối chiếu với nguồn khác.",
+  "en": "Limits: dates blur, a story told many times can change, and each person sees only part. That is why it must be checked against other sources."
+ },
+ "ohi_link_types": {
+  "vi": "Các loại nguồn sử",
+  "en": "Types of sources"
+ },
+ "ohi_link_ask": {
+  "vi": "Hỏi như nhà sử học",
+  "en": "Ask like a historian"
+ },
+ "ohi_next": {
+  "vi": "Câu tiếp theo",
+  "en": "Next question"
+ },
+ "ohi_finish": {
+  "vi": "Xong, tới phần cuối",
+  "en": "Finish"
+ },
+ "ohi_done_h": {
+  "vi": "Cảm ơn em và người kể!",
+  "en": "Thank you, and thank your elder!"
+ },
+ "ohi_done_sum": {
+  "vi": "Em đã ghi %d câu và bỏ qua %d câu.",
+  "en": "You noted %d questions and skipped %d."
+ },
+ "ohi_stamp_got": {
+  "vi": "Em nhận được tem Hỏi chuyện ông bà: %s",
+  "en": "You earned the Ask-an-Elder stamp: %s"
+ },
+ "ohi_stamp_none": {
+  "vi": "Ghi ít nhất một câu để nhận tem.",
+  "en": "Note at least one question to earn the stamp."
+ },
+ "ohi_thanks": {
+  "vi": "Cảm ơn người kể bằng một lời hỏi thăm hoặc một cái ôm. Câu chuyện của họ là một phần ký ức gia đình.",
+  "en": "Thank the teller with kind words or a hug. Their story is part of your family's memory."
+ },
+ "ohi_make_card": {
+  "vi": "Làm Thẻ ký ức gia đình",
+  "en": "Make a Family memory card"
+ },
+ "ohi_again": {
+  "vi": "Chọn thời kỳ khác",
+  "en": "Pick another period"
+ },
+ "ohi_card_title": {
+  "vi": "Thẻ ký ức gia đình",
+  "en": "Family memory card"
+ },
+ "ohi_card_count": {
+  "vi": "Đã ghi %d / %d câu hỏi",
+  "en": "%d of %d questions noted"
+ },
+ "ohi_card_note_only": {
+  "vi": "(chỉ có ghi chú riêng)",
+  "en": "(a private note only)"
+ },
+ "ohi_card_skipped": {
+  "vi": "(bỏ qua)",
+  "en": "(skipped)"
+ },
+ "ohi_card_blank": {
+  "vi": "(để trống)",
+  "en": "(left blank)"
+ },
+ "ohi_card_words": {
+  "vi": "Lời của người kể, viết tay:",
+  "en": "The teller's own words, by hand:"
+ },
+ "ohi_card_ready": {
+  "vi": "Thẻ đã sẵn sàng. Lưu ảnh rồi in ra để cả nhà cùng xem.",
+  "en": "The card is ready. Save the picture and print it for the family."
+ },
+ "ohi_card_local": {
+  "vi": "Thẻ chỉ có các lựa chọn nhanh, không có ghi chú tự do. Ảnh được tạo ngay trên máy và chỉ rời máy khi em bấm Chia sẻ.",
+  "en": "The card shows quick choices only, no free-text notes. The picture is made on this device and only leaves it if you tap Share."
+ },
+ "ohi_card_save": {
+  "vi": "Lưu ảnh để in",
+  "en": "Save the picture to print"
+ },
+ "ohi_card_share": {
+  "vi": "Chia sẻ",
+  "en": "Share"
+ },
+ "ohi_saved": {
+  "vi": "Đã lưu: %s",
+  "en": "Saved: %s"
+ },
+ "ohi_downloaded": {
+  "vi": "Đã tải ảnh về máy.",
+  "en": "The picture was downloaded."
+ },
+ "ohi_shared": {
+  "vi": "Đã mở chia sẻ.",
+  "en": "The share sheet was opened."
+ },
+ "ohi_share_fallback": {
+  "vi": "Đã tải ảnh về và chép đường dẫn trò chơi. Hãy gửi ảnh cho người thân.",
+  "en": "The picture was downloaded and the game link copied. Send the picture to your family."
+ },
+ "ohi_save_fail": {
+  "vi": "Chưa lưu được ảnh. Hãy thử lại.",
+  "en": "The picture could not be saved. Please try again."
+ },
+ "ohi_privacy_link": {
+  "vi": "Trang quyền riêng tư",
+  "en": "Privacy page"
+ },
+ "ohi_save_off_old": {
+  "vi": "Đang TẮT, nhưng câu trả lời đã lưu trước đó vẫn còn trên máy này cho đến khi em bấm xóa.",
+  "en": "Currently OFF, but earlier saved answers are still on this device until you delete them."
+ },
+ "ohi_prev": {
+  "vi": "Câu trước",
+  "en": "Previous question"
+ },
+ "ohi_note_count": {
+  "vi": "%d / %d ký tự",
+  "en": "%d / %d characters"
+ },
+ "ohi_teacher_details": {
+  "vi": "Chi tiết nguồn (cho giáo viên)",
+  "en": "Source details (for teachers)"
+ },
+ "ohi_check": {
+  "vi": "Cần giáo viên kiểm tra nguồn này.",
+  "en": "A teacher should check this source."
+ },
+ "ohi_clip_note": {
+  "vi": "Đã chép lời giới thiệu và liên kết vào bộ nhớ tạm.",
+  "en": "A caption and link were copied to the clipboard."
+ }
+}

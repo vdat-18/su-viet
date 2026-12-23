@@ -14,6 +14,7 @@
  "pv_stored_2": {"vi": "Cài đặt: ngôn ngữ, âm lượng, chữ lớn, độ khó.", "en": "Settings: language, volume, large text, difficulty."},
  "pv_stored_3": {"vi": "Chỉ khi người dùng tự nhập: biệt danh, mã lớp, mã PIN phụ huynh và giới hạn giờ chơi. Nên dùng biệt danh, đừng ghi họ tên thật.", "en": "Only if the user types them: a nickname, class code, parent PIN and play-time limit. Use a nickname, not a real full name."},
  "pv_stored_4": {"vi": "Thẻ khoe thành tích chỉ đọc những số liệu trên, tạo ảnh ngay trên máy và không lưu lại gì thêm ngoài kiểu thẻ đã chọn.", "en": "The share card only reads the numbers above, makes the picture on the device and stores nothing more than the chosen style."},
+ "pv_stored_5": {"vi": "Hỏi chuyện ông bà: câu trả lời và ghi chú chỉ được lưu nếu em tự bật \"Lưu câu trả lời trên máy này\", chỉ trên máy này, và có thể xóa. Trò chơi không hỏi họ tên, địa chỉ hay số điện thoại. Thẻ ký ức gia đình chỉ có các lựa chọn nhanh.", "en": "Ask an Elder: answers and notes are kept only if you turn on \"Save my answers on this device\", only on this device, and can be deleted. The game never asks for full names, addresses or phone numbers. The Family memory card shows quick choices only."},
  "pv_now": {"vi": "Trên máy này lúc này: %d bài đã chơi, %d thẻ Sử Ký, biệt danh: %s.", "en": "On this device right now: %d lessons played, %d History cards, nickname: %s."},
  "pv_now_yes": {"vi": "đã đặt", "en": "set"},
  "pv_now_no": {"vi": "chưa đặt", "en": "not set"},
