@@ -10,7 +10,7 @@ var _fail := 0
 func _initialize() -> void:
 	await process_frame
 	P = load("res://src/core/platform.gd")
-	var tests: Array[Callable] = [t_kind, t_defaults, t_pace, t_idle_routes, t_install, t_hints, t_settings]
+	var tests: Array[Callable] = [t_kind, t_defaults, t_pace, t_idle_routes, t_install, t_hints, t_settings, t_web_fps]
 	for t in tests:
 		var errs: Array = t.call()
 		for m in errs:
@@ -33,6 +33,15 @@ func t_kind() -> Array:
 			e.append("%s touch=%s -> %s" % [str(c[0]), c[1], P.classify(c[0], c[1])])
 	if not ["mobile", "web", "app"].has(P.kind()):
 		e.append("kind() = " + P.kind())
+	return e
+
+
+func t_web_fps() -> Array:
+	var e: Array = []
+	if P.web_fps(true, true, 60) != 0 or P.web_fps(true, false, 60) != 0:
+		e.append("web must drop the frame cap (busy-wait)")
+	if P.web_fps(false, true, 30) != 30 or P.web_fps(false, false, 15) != 15:
+		e.append("non-web keeps the cap")
 	return e
 
 

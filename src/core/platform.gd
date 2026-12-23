@@ -170,6 +170,8 @@ func _ready() -> void:
 		set_process_input(false)
 		return
 	apply()
+	if OS.has_feature("web"):
+		OS.low_processor_usage_mode_sleep_usec = 0  # the default 6.9 ms "sleep" is a spin loop in wasm
 	_last_ms = Time.get_ticks_msec()
 	var t := Timer.new()  # polling 4 times a second is enough: pace() only reacts to seconds-long idleness
 	t.wait_time = POLL_SEC
@@ -200,8 +202,16 @@ func _tick(delta: float) -> void:
 		OS.low_processor_usage_mode = p["low"]
 		if kind() == "mobile":
 			DisplayServer.screen_set_keep_on(p["awake"])
-	if Engine.max_fps != p["fps"]:
-		Engine.max_fps = p["fps"]
+	var fps := web_fps(OS.has_feature("web"), bool(p["low"]), int(p["fps"]))
+	if Engine.max_fps != fps:
+		Engine.max_fps = fps
+
+
+## Pure. In the browser the engine has no way to sleep: the frame cap (and the low-processor sleep) are busy-wait
+## loops, so a still screen kept the one main thread ~100% busy. requestAnimationFrame already paces at the screen
+## rate, so in the browser the cap is dropped (0 = none). Elsewhere the cap is kept.
+static func web_fps(web: bool, _low: bool, fps: int) -> int:
+	return 0 if web else fps
 
 
 func _input(event: InputEvent) -> void:
