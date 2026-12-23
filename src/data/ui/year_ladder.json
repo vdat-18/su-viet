@@ -1,0 +1,402 @@
+{
+ "yld_title": {
+  "vi": "Leo bậc năm tháng",
+  "en": "Climb the Year Ladder"
+ },
+ "yld_btn": {
+  "vi": "Leo bậc năm tháng",
+  "en": "Climb the Year Ladder"
+ },
+ "yld_blurb": {
+  "vi": "Hai sự kiện, chạm vào sự kiện xảy ra trước. Đúng thì leo lên, sai thì tụt một bậc.",
+  "en": "Two events: tap the one that happened first. Right climbs a rung, wrong slips one."
+ },
+ "yld_intro": {
+  "vi": "Mỗi lượt có hai sự kiện lịch sử. Hãy chạm vào sự kiện xảy ra TRƯỚC. Trả lời đúng thì leo lên một bậc, trả lời sai chỉ tụt xuống một bậc, không bao giờ thua. Càng lên cao, hai sự kiện càng gần nhau về thời gian. Leo hết 12 bậc là lên đỉnh!",
+  "en": "Each turn shows two events from history. Tap the one that happened FIRST. A right answer climbs one rung; a wrong answer only slips one rung, you never lose. The higher you go, the closer in time the two events are. Climb all 12 rungs to reach the top!"
+ },
+ "yld_note": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra. Chỉ dùng các sự kiện có năm chính xác, đã kiểm chứng trong dữ liệu của trò chơi.",
+  "en": "Draft, needs a teacher's review. Only events with an exact, verified year from the game's own data are used."
+ },
+ "yld_empty": {
+  "vi": "Chưa có dữ liệu sự kiện.",
+  "en": "No event data yet."
+ },
+ "yld_start": {
+  "vi": "Bắt đầu leo",
+  "en": "Start climbing"
+ },
+ "yld_rung": {
+  "vi": "Bậc %d/%d",
+  "en": "Rung %d of %d"
+ },
+ "yld_tier_0": {
+  "vi": "Hai sự kiện cách nhau rất xa",
+  "en": "The two events are far apart"
+ },
+ "yld_tier_1": {
+  "vi": "Hai sự kiện cách nhau khá xa",
+  "en": "The two events are fairly far apart"
+ },
+ "yld_tier_2": {
+  "vi": "Hai sự kiện khá gần nhau",
+  "en": "The two events are fairly close"
+ },
+ "yld_tier_3": {
+  "vi": "Hai sự kiện rất gần nhau",
+  "en": "The two events are very close"
+ },
+ "yld_q": {
+  "vi": "Sự kiện nào xảy ra TRƯỚC?",
+  "en": "Which happened FIRST?"
+ },
+ "yld_pick": {
+  "vi": "%d.  %s",
+  "en": "%d.  %s"
+ },
+ "yld_first_mark": {
+  "vi": "Xảy ra trước",
+  "en": "Happened first"
+ },
+ "yld_later_mark": {
+  "vi": "Xảy ra sau",
+  "en": "Happened later"
+ },
+ "yld_ok_up": {
+  "vi": "Đúng rồi! Bạn leo lên một bậc.",
+  "en": "Right! You climb one rung."
+ },
+ "yld_ok_up_summit": {
+  "vi": "Đúng rồi! Bạn đã lên tới đỉnh.",
+  "en": "Right! You have reached the top."
+ },
+ "yld_bad_drop": {
+  "vi": "Chưa đúng. Bạn tụt xuống một bậc, thử lại nhé.",
+  "en": "Not quite. You slip down one rung, try again."
+ },
+ "yld_bad_stay": {
+  "vi": "Chưa đúng. Bạn vẫn ở bậc thấp nhất, thử lại nhé.",
+  "en": "Not quite. You stay on the lowest rung, try again."
+ },
+ "yld_year_ce": {
+  "vi": "năm %d",
+  "en": "%d"
+ },
+ "yld_year_bce": {
+  "vi": "năm %d TCN",
+  "en": "%d BCE"
+ },
+ "yld_line": {
+  "vi": "%s: %s",
+  "en": "%s: %s"
+ },
+ "yld_gap": {
+  "vi": "Hai sự kiện cách nhau %d năm.",
+  "en": "The two events are %d years apart."
+ },
+ "yld_gap_one": {
+  "vi": "Hai sự kiện cách nhau 1 năm.",
+  "en": "The two events are 1 year apart."
+ },
+ "yld_next": {
+  "vi": "Tiếp tục",
+  "en": "Next"
+ },
+ "yld_stats": {
+  "vi": "Đã trả lời: %d. Đúng: %d. Chuỗi đúng dài nhất: %d.",
+  "en": "Answered: %d. Right: %d. Longest streak: %d."
+ },
+ "yld_best": {
+  "vi": "Bậc cao nhất từng đạt: %d/%d. Số lần lên đỉnh: %d.",
+  "en": "Highest rung ever: %d of %d. Times at the top: %d."
+ },
+ "yld_summit_title": {
+  "vi": "Bạn đã lên đỉnh!",
+  "en": "You reached the top!"
+ },
+ "yld_summit_text": {
+  "vi": "Bạn đã leo hết 12 bậc, từ những sự kiện cách nhau hàng thế kỷ đến những sự kiện chỉ cách vài năm. Giỏi lắm!",
+  "en": "You climbed all 12 rungs, from events centuries apart to events only a few years apart. Well done!"
+ },
+ "yld_again": {
+  "vi": "Leo lại từ đầu",
+  "en": "Climb again"
+ },
+ "yld_keys": {
+  "vi": "Phím 1 hoặc 2 để chọn, Enter để tiếp tục.",
+  "en": "Keys 1 or 2 to choose, Enter to continue."
+ },
+ "yld_label": {
+  "vi": "Nhãn: sự kiện có sử liệu, năm đã kiểm chứng.",
+  "en": "Label: a documented event with a verified year."
+ },
+ "yld_e_lugia_envoy": {
+  "vi": "Lục Giả sang thuyết phục Triệu Đà xưng thần với nhà Hán",
+  "en": "The Han envoy Lu Jia persuades Zhao Tuo to submit to Han"
+ },
+ "yld_e_han_destroys": {
+  "vi": "Nhà Hán diệt Nam Việt, chia đất thành các quận",
+  "en": "Han destroys Nam Viet and divides the land into commanderies"
+ },
+ "yld_e_hat_mon": {
+  "vi": "Hai Bà Trưng dựng cờ khởi nghĩa ở cửa sông Hát",
+  "en": "The Trung Sisters raise the revolt at the mouth of the Hat River"
+ },
+ "yld_e_khulien": {
+  "vi": "Khu Liên nổi dậy ở Tượng Lâm, mở đầu nước Lâm Ấp",
+  "en": "Khu Lien rises at Tuong Lam, the start of Lam Ap"
+ },
+ "yld_e_bachieu248": {
+  "vi": "Người Cửu Chân nổi dậy chống nhà Ngô: khởi nghĩa bà Triệu",
+  "en": "Cuu Chan rises against Eastern Wu: Lady Trieu's uprising"
+ },
+ "yld_e_vanxuan": {
+  "vi": "Lý Bí xưng đế, đặt tên nước là Vạn Xuân",
+  "en": "Ly Bi proclaims himself emperor and names the country Van Xuan"
+ },
+ "yld_e_anam_dohophu": {
+  "vi": "Nhà Đường đặt An Nam đô hộ phủ",
+  "en": "The Tang set up the Protectorate of An Nam"
+ },
+ "yld_e_khuc_start": {
+  "vi": "Khúc Thừa Dụ vào Đại La, tự xưng tiết độ sứ",
+  "en": "Khuc Thua Du enters Dai La as tiet do su"
+ },
+ "yld_e_bachdang938": {
+  "vi": "Ngô Quyền đại phá quân Nam Hán trên sông Bạch Đằng",
+  "en": "Ngo Quyen crushes the Southern Han fleet on the Bach Dang River"
+ },
+ "yld_e_ngo_king": {
+  "vi": "Ngô Quyền xưng vương, đóng đô ở Cổ Loa",
+  "en": "Ngo Quyen proclaims himself king, capital at Co Loa"
+ },
+ "yld_e_dinh968": {
+  "vi": "Đinh Bộ Lĩnh dẹp loạn 12 sứ quân, lên ngôi Vạn Thắng Vương",
+  "en": "Dinh Bo Linh ends the 12 Warlords and becomes Van Thang Vuong"
+ },
+ "yld_e_lehoan_throne": {
+  "vi": "Thái hậu Dương Vân Nga và các tướng tôn Lê Hoàn lên ngôi",
+  "en": "Queen Mother Duong Van Nga and the generals raise Le Hoan to the throne"
+ },
+ "yld_e_song_withdraw": {
+  "vi": "Quân Tống bị đánh bại, phải rút lui",
+  "en": "The defeated Song army withdraws"
+ },
+ "yld_e_dodo1010": {
+  "vi": "Lý Thái Tổ dời đô từ Hoa Lư về Thăng Long (Đại La)",
+  "en": "Ly Thai To moves the capital from Hoa Lu to Thang Long"
+ },
+ "yld_e_quoctugiam": {
+  "vi": "Lập Quốc Tử Giám, trường đại học đầu tiên",
+  "en": "The Quoc Tu Giam, our first university, is set up"
+ },
+ "yld_e_nhunguyet": {
+  "vi": "Quân ta qua sông đánh các trại quân Tống: trận Như Nguyệt",
+  "en": "Our army crosses the river and strikes the Song camps: Nhu Nguyet"
+ },
+ "yld_e_chuongduong": {
+  "vi": "Quân Trần thắng ở Tây Kết, Hàm Tử, Chương Dương",
+  "en": "The Tran win at Tay Ket, Ham Tu and Chuong Duong"
+ },
+ "yld_e_bachdang1288": {
+  "vi": "Trận Bạch Đằng, thuyền quân Nguyên bị tiêu diệt",
+  "en": "The Bach Dang battle: the Yuan fleet is destroyed"
+ },
+ "yld_e_banknote1396": {
+  "vi": "Hồ Quý Ly phát hành tiền giấy Thông bảo hội sao",
+  "en": "Ho Quy Ly issues the paper money Thong bao hoi sao"
+ },
+ "yld_e_ho_throne": {
+  "vi": "Hồ Quý Ly lên ngôi, đổi tên nước là Đại Ngu",
+  "en": "Ho Quy Ly takes the throne and renames the country Dai Ngu"
+ },
+ "yld_e_da_bang": {
+  "vi": "Thành Đa Bang thất thủ, nhà Hồ sụp đổ",
+  "en": "Da Bang falls and the Ho dynasty collapses"
+ },
+ "yld_e_lamson1418": {
+  "vi": "Lê Lợi xưng Bình Định Vương, dựng cờ khởi nghĩa Lam Sơn",
+  "en": "Le Loi takes the title Binh Dinh Vuong and raises the Lam Son banner"
+ },
+ "yld_e_chilang": {
+  "vi": "Viện binh nhà Minh bị phục kích ở ải Chi Lăng",
+  "en": "The Ming relief army is ambushed at Chi Lang pass"
+ },
+ "yld_e_lele": {
+  "vi": "Lê Lợi lên ngôi hoàng đế, lập nhà Hậu Lê",
+  "en": "Le Loi becomes emperor and founds the Later Le dynasty"
+ },
+ "yld_e_toanthu": {
+  "vi": "Hoàn thành bộ Đại Việt sử ký toàn thư",
+  "en": "The Dai Viet su ky toan thu is completed"
+ },
+ "yld_e_mac1527": {
+  "vi": "Mạc Đăng Dung buộc vua Lê nhường ngôi, lập nhà Mạc",
+  "en": "Mac Dang Dung forces the Le king to abdicate and founds the Mac dynasty"
+ },
+ "yld_e_nguyenhoang": {
+  "vi": "Nguyễn Hoàng xin vào trấn thủ Thuận Hóa",
+  "en": "Nguyen Hoang asks to go and govern Thuan Hoa"
+ },
+ "yld_e_giadinh1698": {
+  "vi": "Nguyễn Hữu Cảnh vào Nam, lập phủ Gia Định",
+  "en": "Nguyen Huu Canh goes south and sets up Gia Dinh prefecture"
+ },
+ "yld_e_taysonrise": {
+  "vi": "Ba anh em nhà Nguyễn dấy binh ở Tây Sơn",
+  "en": "The three Nguyen brothers rise at Tay Son"
+ },
+ "yld_e_quangtrung_throne": {
+  "vi": "Nguyễn Huệ lên ngôi hoàng đế, hiệu Quang Trung",
+  "en": "Nguyen Hue becomes emperor with the reign name Quang Trung"
+ },
+ "yld_e_ngochoi1789": {
+  "vi": "Tây Sơn thắng ở Ngọc Hồi và Đống Đa",
+  "en": "The Tay Son win at Ngoc Hoi and Dong Da"
+ },
+ "yld_e_gialong": {
+  "vi": "Nguyễn Ánh lên ngôi, niên hiệu Gia Long, lập nhà Nguyễn",
+  "en": "Nguyen Anh becomes emperor as Gia Long and founds the Nguyen dynasty"
+ },
+ "yld_e_vietnam1804": {
+  "vi": "Quốc hiệu Việt Nam được chính thức đặt",
+  "en": "The name Viet Nam is officially adopted"
+ },
+ "yld_e_luat1815": {
+  "vi": "Ban hành bộ luật Hoàng Việt luật lệ (luật Gia Long)",
+  "en": "The Hoang Viet code (Gia Long code) is issued"
+ },
+ "yld_e_dainam1838": {
+  "vi": "Minh Mạng đổi tên nước thành Đại Nam",
+  "en": "Minh Mang renames the country Dai Nam"
+ },
+ "yld_e_danang1858": {
+  "vi": "Pháp và Tây Ban Nha tấn công Đà Nẵng",
+  "en": "The French and Spanish attack Da Nang"
+ },
+ "yld_e_nham_tuat": {
+  "vi": "Ký Hòa ước Nhâm Tuất, nhượng ba tỉnh miền Đông Nam Kỳ cho Pháp",
+  "en": "The Treaty of Nham Tuat is signed, ceding three provinces to France"
+ },
+ "yld_e_harmand": {
+  "vi": "Ký Hòa ước Harmand",
+  "en": "The Harmand Treaty is signed"
+ },
+ "yld_e_canvuong": {
+  "vi": "Vua Hàm Nghi ban chiếu Cần Vương",
+  "en": "King Ham Nghi issues the Can Vuong edict"
+ },
+ "yld_e_dkns1907": {
+  "vi": "Mở trường Đông Kinh Nghĩa Thục ở Hà Nội",
+  "en": "The Dong Kinh Nghia Thuc school opens in Hanoi"
+ },
+ "yld_e_nhalong1911": {
+  "vi": "Nguyễn Tất Thành rời bến Nhà Rồng ra đi tìm đường cứu nước",
+  "en": "Nguyen Tat Thanh leaves Nha Rong harbour"
+ },
+ "yld_e_vnqdd": {
+  "vi": "Thành lập Việt Nam Quốc dân Đảng",
+  "en": "The Viet Nam Quoc Dan Dang is founded"
+ },
+ "yld_e_dang1930": {
+  "vi": "Hội nghị hợp nhất các nhóm cộng sản, thành lập Đảng Cộng sản Việt Nam",
+  "en": "The conference merges the communist groups and founds the Communist Party of Viet Nam"
+ },
+ "yld_e_declaration": {
+  "vi": "Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập ở Quảng trường Ba Đình",
+  "en": "President Ho Chi Minh reads the Declaration of Independence at Ba Dinh Square"
+ },
+ "yld_e_sobo": {
+  "vi": "Ký Hiệp định Sơ bộ với đại diện Pháp Sainteny",
+  "en": "The Preliminary Agreement is signed with the French representative Sainteny"
+ },
+ "yld_e_vietbac1947": {
+  "vi": "Pháp mở cuộc tấn công lên Việt Bắc",
+  "en": "France launches its attack on Viet Bac"
+ },
+ "yld_e_dbp": {
+  "vi": "Quân ta chiếm các cứ điểm cuối cùng ở Điện Biên Phủ",
+  "en": "Our army takes the last strongpoints at Dien Bien Phu"
+ },
+ "yld_e_doan559": {
+  "vi": "Thành lập Đoàn 559 mở đường Trường Sơn",
+  "en": "Group 559 is formed to open the Truong Son route"
+ },
+ "yld_e_b52_1972": {
+  "vi": "Mười hai ngày đêm B-52 ném bom Hà Nội và Hải Phòng",
+  "en": "Twelve days of B-52 bombing of Hanoi and Hai Phong"
+ },
+ "yld_e_paris1973": {
+  "vi": "Ký Hiệp định Paris về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam",
+  "en": "The Paris Agreement on ending the war in Viet Nam is signed"
+ },
+ "yld_e_apr30": {
+  "vi": "Tổng thống Dương Văn Minh tuyên bố đầu hàng vô điều kiện",
+  "en": "President Duong Van Minh announces unconditional surrender"
+ },
+ "yld_e_reunify": {
+  "vi": "Quốc hội đặt tên nước là Cộng hòa Xã hội Chủ nghĩa Việt Nam",
+  "en": "The National Assembly names the country the Socialist Republic of Viet Nam"
+ },
+ "yld_e_dh6": {
+  "vi": "Đại hội VI của Đảng, khởi đầu công cuộc Đổi mới",
+  "en": "The 6th Party Congress, the start of Doi Moi"
+ },
+ "yld_e_embargo94": {
+  "vi": "Mỹ bỏ lệnh cấm vận thương mại với Việt Nam",
+  "en": "The US trade embargo on Viet Nam is lifted"
+ },
+ "yld_e_asean95": {
+  "vi": "Việt Nam trở thành thành viên thứ bảy của ASEAN",
+  "en": "Viet Nam becomes the seventh member of ASEAN"
+ },
+ "yld_e_wto2007": {
+  "vi": "Việt Nam trở thành thành viên thứ 150 của WTO",
+  "en": "Viet Nam becomes the 150th member of the WTO"
+ },
+ "yld_e_myson_unesco": {
+  "vi": "UNESCO công nhận khu đền tháp Mỹ Sơn là Di sản Thế giới",
+  "en": "UNESCO recognises the My Son sanctuary as a World Heritage Site"
+ },
+ "yld_e_dongson_found": {
+  "vi": "Phát hiện đồ đồng ở làng Đông Sơn, Thanh Hóa",
+  "en": "Bronze objects are found at Dong Son village, Thanh Hoa"
+ },
+ "yld_e_vijaya": {
+  "vi": "Lê Thánh Tông đánh Chăm Pa, chiếm kinh đô Vijaya",
+  "en": "Le Thanh Tong takes the Champa capital Vijaya"
+ },
+ "yld_e_huyentran": {
+  "vi": "Công chúa Huyền Trân về làm dâu vua Chăm Chế Mân",
+  "en": "Princess Huyen Tran is married to the Cham king Che Man"
+ },
+ "yld_e_chemo_1069": {
+  "vi": "Lý Thánh Tông đánh Chăm Pa, bắt vua Chế Củ",
+  "en": "Ly Thanh Tong attacks Champa and captures King Che Cu"
+ },
+ "yld_e_ly_end": {
+  "vi": "Nhà Lý chấm dứt, nhà Trần bắt đầu",
+  "en": "The Ly dynasty ends"
+ },
+ "yld_e_thanhtong": {
+  "vi": "Lê Thánh Tông lên ngôi",
+  "en": "Le Thanh Tong takes the throne"
+ },
+ "yld_e_dongbodau": {
+  "vi": "Quân Mông Cổ từ Vân Nam vào Đại Việt, chiếm Thăng Long",
+  "en": "The Mongols enter Dai Viet from Yunnan and take Thang Long"
+ },
+ "yld_e_hocitadel_2011": {
+  "vi": "Thành nhà Hồ trở thành Di sản Thế giới",
+  "en": "The Citadel of the Ho Dynasty becomes a World Heritage site"
+ },
+ "yld_e_fdi1987": {
+  "vi": "Quốc hội thông qua Luật Đầu tư nước ngoài",
+  "en": "The National Assembly passes the Foreign Investment Law"
+ },
+ "yld_e_election46": {
+  "vi": "Cử tri cả nước bầu Quốc hội đầu tiên",
+  "en": "Voters across the country elect the first National Assembly"
+ }
+}

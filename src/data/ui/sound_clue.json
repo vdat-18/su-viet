@@ -1,0 +1,174 @@
+{
+ "snd_btn": {
+  "vi": "Nghe và đoán",
+  "en": "Listen and guess"
+ },
+ "snd_title": {
+  "vi": "Nghe và đoán",
+  "en": "Listen and Guess"
+ },
+ "snd_intro": {
+  "vi": "Nghe một âm thanh ngắn rồi đoán xem đó là gì. Em có thể bật chế độ chữ: mỗi âm thanh đều có lời tả để em đọc thay cho nghe.",
+  "en": "Hear a short sound and guess what it is. You can switch on text mode: every sound has a written description to read instead of listening."
+ },
+ "snd_start": {
+  "vi": "Bắt đầu",
+  "en": "Start"
+ },
+ "snd_mode_text": {
+  "vi": "Chế độ: đọc lời tả (không cần âm thanh)",
+  "en": "Mode: read the description (no sound needed)"
+ },
+ "snd_mode_audio": {
+  "vi": "Chế độ: nghe âm thanh",
+  "en": "Mode: listen to the sound"
+ },
+ "snd_auto_note": {
+  "vi": "Âm lượng nhạc hoặc hiệu ứng đang bằng 0 (hoặc máy tắt tiếng, trình duyệt chưa mở âm thanh), nên có âm thanh em sẽ không nghe được. Chế độ chữ được bật sẵn; em có thể đổi lại.",
+  "en": "The music or effects volume is 0 (or the device is muted or the browser has not unlocked audio), so some sounds cannot be heard. Text mode is on by default; you can change it."
+ },
+ "snd_q_num": {
+  "vi": "Câu %d/%d",
+  "en": "Question %d of %d"
+ },
+ "snd_q_score": {
+  "vi": "Điểm: %d",
+  "en": "Score: %d"
+ },
+ "snd_q_listen": {
+  "vi": "Nghe âm thanh này rồi chọn:",
+  "en": "Listen to this sound, then choose:"
+ },
+ "snd_q_read": {
+  "vi": "Đọc lời tả âm thanh rồi chọn:",
+  "en": "Read how this sound goes, then choose:"
+ },
+ "snd_q_what": {
+  "vi": "Đây là âm thanh gì?",
+  "en": "What is this sound?"
+ },
+ "snd_play": {
+  "vi": "Nghe",
+  "en": "Play"
+ },
+ "snd_replay": {
+  "vi": "Nghe lại",
+  "en": "Play again"
+ },
+ "snd_desc_h": {
+  "vi": "Lời tả âm thanh",
+  "en": "How it sounds"
+ },
+ "snd_ok": {
+  "vi": "Đúng rồi! +1 điểm",
+  "en": "Correct! +1 point"
+ },
+ "snd_no": {
+  "vi": "Chưa đúng. Đáp án: %s",
+  "en": "Not quite. The answer: %s"
+ },
+ "snd_fact_h": {
+  "vi": "Em có biết?",
+  "en": "Did you know?"
+ },
+ "snd_label_true": {
+  "vi": "Có thật",
+  "en": "True"
+ },
+ "snd_label_legend": {
+  "vi": "Truyền thuyết",
+  "en": "Legend"
+ },
+ "snd_next": {
+  "vi": "Câu tiếp",
+  "en": "Next"
+ },
+ "snd_finish": {
+  "vi": "Xem kết quả",
+  "en": "See result"
+ },
+ "snd_result": {
+  "vi": "Em đúng %d/%d câu.",
+  "en": "You got %d of %d right."
+ },
+ "snd_best": {
+  "vi": "Điểm cao nhất: %d",
+  "en": "Best score: %d"
+ },
+ "snd_again": {
+  "vi": "Chơi lại",
+  "en": "Play again"
+ },
+ "snd_draft": {
+  "vi": "Bản nháp, cần giáo viên kiểm tra",
+  "en": "Draft, needs a teacher's review"
+ },
+ "snd_empty": {
+  "vi": "Chưa có âm thanh để chơi.",
+  "en": "No sounds to play yet."
+ },
+ "snd_sound_note": {
+  "vi": "Đây là các hiệu ứng âm thanh của chính trò chơi, không phải ghi âm thật. Em hãy ghép mỗi âm thanh với ý nghĩa có vẻ đúng nhất.",
+  "en": "These are the game's own sound effects, not real recordings. Match each sound to the meaning that seems most likely."
+ },
+ "snd_drum_name": {
+  "vi": "Tiếng trống (nhạc nền thời dựng nước)",
+  "en": "Drum (the founding-era background music)"
+ },
+ "snd_drum_desc": {
+  "vi": "Dài khoảng 3 giây rưỡi. Tiếng trầm, vang, dồn từng hồi rồi nhỏ dần cho tới khi lặng hẳn.",
+  "en": "About three and a half seconds. A deep, booming sound that comes in beats and slowly fades to silence."
+ },
+ "snd_drum_fact": {
+  "vi": "Trống đồng Đông Sơn đúc bằng đồng, mặt có ngôi sao nhiều cánh; cư dân Đông Sơn dùng trống trong lễ hội và nghi lễ.",
+  "en": "Dong Son bronze drums were cast in bronze with a many-pointed star on the face; the Dong Son people used drums at festivals and ceremonies."
+ },
+ "snd_flute_name": {
+  "vi": "Tiếng sáo trúc",
+  "en": "Bamboo flute"
+ },
+ "snd_flute_desc": {
+  "vi": "Dài khoảng 3 giây rưỡi. Một tiếng trong, nhẹ, kéo dài đều, không có tiếng gõ.",
+  "en": "About three and a half seconds. One clear, soft note held steadily, with no knocking sound."
+ },
+ "snd_flute_fact": {
+  "vi": "Sáo trúc là ống tre khoét lỗ; người thổi bịt mở các lỗ để ra nốt nhạc, tiếng trong và nhẹ.",
+  "en": "The bamboo flute is a bamboo tube with finger holes; the player covers and opens them to make notes, with a clear and soft sound."
+ },
+ "snd_stake_name": {
+  "vi": "Tiếng đập nặng (như đóng cọc)",
+  "en": "A heavy thud (like driving a stake)"
+ },
+ "snd_stake_desc": {
+  "vi": "Rất ngắn, chưa tới nửa giây. Một tiếng \"bụp\" trầm, nặng, như vật cứng đập xuống đất.",
+  "en": "Very short, under half a second. One low, heavy thud, like something hard striking the ground."
+ },
+ "snd_stake_fact": {
+  "vi": "Năm 938, Ngô Quyền dùng thủy triều và cọc ngầm để đánh tan hạm đội xâm lược trên sông Bạch Đằng.",
+  "en": "In 938 Ngo Quyen used the tide and hidden stakes to smash the invading fleet on the Bach Dang River."
+ },
+ "snd_splash_name": {
+  "vi": "Tiếng nước bắn",
+  "en": "Water splash"
+ },
+ "snd_splash_desc": {
+  "vi": "Ngắn, khoảng nửa giây. Tiếng xào xạc, rì rào như nước tung lên, bắt đầu mạnh rồi tắt nhanh.",
+  "en": "Short, about half a second. A hissing, rushing noise like water thrown up, strong at first and fading fast."
+ },
+ "snd_splash_fact": {
+  "vi": "Cửa sông Bạch Đằng chịu ảnh hưởng của thủy triều: nước dâng lên rồi rút xuống.",
+  "en": "The mouth of the Bach Dang River is affected by the tide: the water rises and then falls."
+ },
+ "snd_shoot_name": {
+  "vi": "Tiếng bắn cung nỏ",
+  "en": "Bow or crossbow shot"
+ },
+ "snd_shoot_desc": {
+  "vi": "Cực ngắn, chỉ khoảng một phần tám giây. Một tiếng \"tách\" khô, gọn, như dây bật.",
+  "en": "Extremely short, about an eighth of a second. One dry, sharp snap, like a string springing."
+ },
+ "snd_shoot_fact": {
+  "vi": "Thành Cổ Loa có thật, nhưng chuyện nỏ thần Kim Quy và Mỵ Châu là truyền thuyết.",
+  "en": "Co Loa Citadel is real, but the story of the magic Kim Quy crossbow and My Chau is a legend."
+ }
+}

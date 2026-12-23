@@ -97,3 +97,10 @@
 - mini_museum (mmu_): curate 6 episode illustrations into 3 era rooms; spanning episodes (ep04b, ep04c) never offered.
 - chain_react (chr_): pick what came before and after a middle event in 8 sourced chains; every wrong option has a "wrong because".
 - All AI drafts needing teacher review.
+
+## Round 24 (day_in_life, sound_clue, year_ladder) + web idle fix
+- Web: Godot web has no real sleep, so Engine.max_fps and low-processor sleep spin-waited; the frame cap is now 0 on web and low-processor sleep 0 (platform.gd web_fps): static screens went from 0.7-1.0 to ~0.03 s/s main-thread script time.
+- day_in_life (dil_): role-play walk through 5 moments, 4 roles, no score; Lý role fixed at about 1080.
+- sound_clue (snd_): identify shipped sounds; text mode for muted devices; sound names are the game's own effects.
+- year_ladder (yld_): which came first, 12-rung ladder from exact true years.
+- All AI drafts needing teacher review.

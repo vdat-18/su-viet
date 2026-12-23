@@ -1,0 +1,823 @@
+{
+ "check": true,
+ "note": "AI draft from daily_life.json cards (see docs/research/day_in_life.md); scenes are reconstructed; needs a teacher's review.",
+ "confs": [
+  "true",
+  "disputed",
+  "recon"
+ ],
+ "roles": [
+  {
+   "id": "dongson",
+   "p": "dongson",
+   "name": {
+    "vi": "Em bé làng Đông Sơn",
+    "en": "A child in a Dong Son village"
+   },
+   "years": {
+    "vi": "khoảng thế kỷ 7 TCN - thế kỷ 1",
+    "en": "about 7th c. BC - 1st c. AD"
+   },
+   "intro": {
+    "vi": "Em sống trong một làng bên sông thời Đông Sơn. Em hầu như không có chữ viết để đọc, chỉ có trống đồng và di vật khảo cổ kể lại.",
+    "en": "You live in a riverside village of the Dong Son era. There is almost no writing to read, only bronze drums and finds from digs."
+   },
+   "moments": [
+    {
+     "id": "dongson_1",
+     "time": {
+      "vi": "Sáng",
+      "en": "Morning"
+     },
+     "scene": {
+      "vi": "Trời vừa sáng, cả làng đã thức dậy. Bụng em cồn cào.",
+      "en": "Day breaks and the village is awake. Your stomach is rumbling."
+     },
+     "choices": [
+      {
+       "vi": "Đến xem người lớn giã gạo",
+       "en": "Go and watch the grown-ups pound rice",
+       "why_vi": "Trống đồng có khắc hình người giã gạo, và khảo cổ tìm thấy dấu vết thóc gạo.",
+       "why_en": "Bronze drums show people pounding rice, and archaeologists found traces of rice grain.",
+       "card": "dongson_food",
+       "conf": "true"
+      },
+      {
+       "vi": "Đứng xem người lớn đánh cá ngoài sông",
+       "en": "Stand and watch the adults fish in the river",
+       "why_vi": "Người Đông Sơn trồng lúa nước, nuôi trâu, nuôi lợn và đánh cá.",
+       "why_en": "The Dong Son people grew wet rice, raised buffalo and pigs, and fished.",
+       "card": "dongson_food",
+       "conf": "true"
+      },
+      {
+       "vi": "Giúp cho lợn ăn sau nhà",
+       "en": "Help feed the pigs behind the house",
+       "why_vi": "Người Đông Sơn có nuôi lợn, nhưng chuyện trẻ em phụ cho lợn ăn là phỏng dựng.",
+       "why_en": "The Dong Son people kept pigs, but children feeding them is a reconstruction.",
+       "card": "dongson_food",
+       "conf": "recon"
+      }
+     ]
+    },
+    {
+     "id": "dongson_2",
+     "time": {
+      "vi": "Trưa",
+      "en": "Midday"
+     },
+     "scene": {
+      "vi": "Nắng gắt. Em muốn tìm một chỗ mát để nghỉ.",
+      "en": "The sun is fierce. You look for a cool place to rest."
+     },
+     "choices": [
+      {
+       "vi": "Leo lên ngôi nhà mái cong có cột chống",
+       "en": "Climb into the curved-roof house on posts",
+       "why_vi": "Trống đồng Ngọc Lũ có hình nhà mái cong, được cho là nhà sàn; chi tiết còn tranh luận.",
+       "why_en": "The Ngoc Lu drum shows curved-roof houses, thought to be stilt houses; details are still debated.",
+       "card": "dongson_house",
+       "conf": "disputed"
+      },
+      {
+       "vi": "Nghỉ chân cạnh một ngôi nhà gỗ tre",
+       "en": "Rest beside a wood-and-bamboo house",
+       "why_vi": "Nhà gỗ và tre dễ mục nên còn rất ít di vật; ta không biết chắc cuộc sống bên trong. Cảnh này là phỏng dựng.",
+       "why_en": "Wood and bamboo rot easily so few remains survive; we do not know life inside for sure. This scene is a reconstruction.",
+       "card": "dongson_house",
+       "conf": "recon"
+      },
+      {
+       "vi": "Chạy ra xem trẻ trong làng chơi",
+       "en": "Run out to see the village children play",
+       "why_vi": "Nguồn của em không nói về điều này; đây là phỏng dựng.",
+       "why_en": "The sources in this game do not say; this is a reconstruction.",
+       "card": "dongson_house",
+       "conf": "recon"
+      }
+     ]
+    },
+    {
+     "id": "dongson_3",
+     "time": {
+      "vi": "Chiều",
+      "en": "Afternoon"
+     },
+     "scene": {
+      "vi": "Chiều đến, làng rộn ràng việc làm.",
+      "en": "In the afternoon the village is busy with work."
+     },
+     "choices": [
+      {
+       "vi": "Xem thợ nấu đồng rồi rót vào khuôn",
+       "en": "Watch smiths melt bronze and pour it into moulds",
+       "why_vi": "Người Đông Sơn nấu chảy đồng thau rồi rót vào khuôn để đúc rìu, giáo và cả trống đồng.",
+       "why_en": "They melted bronze and poured it into moulds to cast axes, spears and even bronze drums.",
+       "card": "dongson_work",
+       "conf": "true"
+      },
+      {
+       "vi": "Xem người lớn gặt lúa bằng liềm đồng",
+       "en": "Watch the adults harvest with bronze sickles",
+       "why_vi": "Người Đông Sơn dùng lưỡi cày, lưỡi cuốc và lưỡi liềm bằng đồng.",
+       "why_en": "The Dong Son people used bronze ploughshares, hoes and sickles.",
+       "card": "dongson_work",
+       "conf": "true"
+      },
+      {
+       "vi": "Dắt trâu ra ruộng",
+       "en": "Lead the buffalo to the field",
+       "why_vi": "Người Đông Sơn nuôi trâu và trồng lúa nước, nhưng việc trẻ em dắt trâu là phỏng dựng.",
+       "why_en": "The Dong Son people kept buffalo and grew wet rice, but a child leading it is a reconstruction.",
+       "card": "dongson_food",
+       "conf": "recon"
+      }
+     ]
+    },
+    {
+     "id": "dongson_4",
+     "time": {
+      "vi": "Chiều tà",
+      "en": "Late afternoon"
+     },
+     "scene": {
+      "vi": "Con sông lấp lánh ánh nắng cuối ngày.",
+      "en": "The river glitters in the last light of the day."
+     },
+     "choices": [
+      {
+       "vi": "Đứng xem người lớn chèo thuyền độc mộc",
+       "en": "Stand and watch adults paddle a dugout canoe",
+       "why_vi": "Người Đông Sơn đi sông, đi biển bằng thuyền độc mộc, làm từ một thân cây khoét rỗng.",
+       "why_en": "The Dong Son people travelled on rivers and sea in dugout boats made from one hollowed tree trunk.",
+       "card": "dongson_travel",
+       "conf": "true"
+      },
+      {
+       "vi": "Đứng nhìn một chiếc thuyền chiến",
+       "en": "Stand and watch a war boat",
+       "why_vi": "Trên trống đồng có hình thuyền chiến.",
+       "why_en": "Bronze drums show war boats.",
+       "card": "dongson_travel",
+       "conf": "true"
+      },
+      {
+       "vi": "Đi bộ về làng theo đường đất",
+       "en": "Walk home along a dirt path",
+       "why_vi": "Nguồn của em không nói về điều này; đây là phỏng dựng.",
+       "why_en": "The sources in this game do not say; this is a reconstruction.",
+       "card": "dongson_travel",
+       "conf": "recon"
+      }
+     ]
+    },
+    {
+     "id": "dongson_5",
+     "time": {
+      "vi": "Tối",
+      "en": "Evening"
+     },
+     "scene": {
+      "vi": "Trời tối, trong làng vang lên tiếng trống.",
+      "en": "Night falls and a drum sounds in the village."
+     },
+     "choices": [
+      {
+       "vi": "Đến xem buổi lễ có trống đồng",
+       "en": "Go to a ceremony with a bronze drum",
+       "why_vi": "Trống đồng được dùng khi đánh trận, khi có tang và trong các buổi lễ.",
+       "why_en": "Bronze drums were used in battle, at funerals and in ceremonies.",
+       "card": "dongson_school",
+       "conf": "disputed"
+      },
+      {
+       "vi": "Lắng nghe người chơi nhạc",
+       "en": "Listen to the musicians",
+       "why_vi": "Hình trên trống có người đánh trống và người chơi nhạc.",
+       "why_en": "The pictures on the drum show drummers and musicians.",
+       "card": "dongson_school",
+       "conf": "disputed"
+      },
+      {
+       "vi": "Tìm xem có lớp học nào không",
+       "en": "Look for a classroom",
+       "why_vi": "Chưa tìm thấy bằng chứng về trường học thời này.",
+       "why_en": "No evidence of schools has been found for this time.",
+       "card": "dongson_school",
+       "conf": "disputed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ly",
+   "p": "ly",
+   "name": {
+    "vi": "Học trò Thăng Long thời Lý",
+    "en": "A student in Ly-era Thang Long"
+   },
+   "years": {
+    "vi": "khoảng năm 1080, thời Lý",
+    "en": "about the year 1080, Ly era"
+   },
+   "intro": {
+    "vi": "Em là một học trò ở Thăng Long, kinh đô của nhà Lý, vào khoảng năm 1080. Hôm nay em đi qua phố, làng nghề và ngày hội.",
+    "en": "You are a student in Thang Long, capital of the Ly dynasty, around the year 1080. Today you pass streets, craft villages and a festival."
+   },
+   "moments": [
+    {
+     "id": "ly_1",
+     "time": {
+      "vi": "Sáng",
+      "en": "Morning"
+     },
+     "scene": {
+      "vi": "Sáng sớm ở Thăng Long, kinh đô đã hơn bảy mươi năm tuổi.",
+      "en": "Early morning in Thang Long, a capital over seventy years old."
+     },
+     "choices": [
+      {
+       "vi": "Nghe ông bà kể chuyện vua dời đô năm 1010",
+       "en": "Hear grandparents tell of the king moving the capital in 1010",
+       "why_vi": "Năm 1010, vua Lý Thái Tổ dời kinh đô ra Đại La và đặt tên là Thăng Long, tức Hà Nội ngày nay.",
+       "why_en": "In 1010 King Ly Thai To moved the capital to Dai La and named it Thang Long, today's Hanoi.",
+       "card": "ly_house",
+       "conf": "true"
+      },
+      {
+       "vi": "Ra bến sông xem thuyền đi lại",
+       "en": "Go to the river landing to watch boats",
+       "why_vi": "Sông ngòi là đường giao thông quan trọng, nhưng tư liệu về đi lại thường ngày còn ít.",
+       "why_en": "Rivers were important routes, but sources on everyday travel are scarce.",
+       "card": "ly_travel",
+       "conf": "disputed"
+      },
+      {
+       "vi": "Đi dạo qua các phố trong kinh thành",
+       "en": "Stroll through the streets of the capital",
+       "why_vi": "Nguồn của em không tả phố xá Thăng Long thời Lý; đây là phỏng dựng.",
+       "why_en": "The sources in this game do not describe Ly-era Thang Long streets; this is a reconstruction.",
+       "card": "ly_house",
+       "conf": "recon"
+      }
+     ]
+    },
+    {
+     "id": "ly_2",
+     "time": {
+      "vi": "Trưa",
+      "en": "Midday"
+     },
+     "scene": {
+      "vi": "Em đi ngang một làng nghề.",
+      "en": "You walk past a craft village."
+     },
+     "choices": [
+      {
+       "vi": "Xem thợ dệt tơ lụa",
+       "en": "Watch weavers make silk",
+       "why_vi": "Làng nghề thời Lý làm tơ lụa và nhuộm vải.",
+       "why_en": "Craft villages of the Ly period made silk and dyed cloth.",
+       "card": "ly_clothing",
+       "conf": "true"
+      },
+      {
+       "vi": "Nghe kể chuyện vua dạy cung nữ dệt gấm năm 1040",
+       "en": "Hear how in 1040 the king had court ladies taught brocade",
+       "why_vi": "Năm 1040, vua Lý Thái Tông cho dạy cung nữ dệt gấm và dùng lụa trong nước thay lụa nước ngoài.",
+       "why_en": "In 1040 King Ly Thai Tong had court women taught to weave brocade and used home-made silk instead of foreign silk.",
+       "card": "ly_clothing",
+       "conf": "true"
+      },
+      {
+       "vi": "Thử mặc một tấm áo mới",
+       "en": "Try on a new garment",
+       "why_vi": "Nguồn của em không tả áo quần thường ngày thời Lý; đây là phỏng dựng.",
+       "why_en": "The sources do not describe everyday Ly clothes; this is a reconstruction.",
+       "card": "ly_clothing",
+       "conf": "recon"
+      }
+     ]
+    },
+    {
+     "id": "ly_3",
+     "time": {
+      "vi": "Chiều",
+      "en": "Afternoon"
+     },
+     "scene": {
+      "vi": "Chiều đến, em thấy nhiều người đang làm việc.",
+      "en": "In the afternoon you see many people at work."
+     },
+     "choices": [
+      {
+       "vi": "Xem dân đắp đê",
+       "en": "Watch people build a dyke",
+       "why_vi": "Nhà Lý đắp đê và đào kênh để chống lụt và phục vụ nông nghiệp.",
+       "why_en": "The Ly dynasty built dykes and dug canals against floods and for farming.",
+       "card": "ly_work",
+       "conf": "true"
+      },
+      {
+       "vi": "Xem thợ làng gốm nặn bình",
+       "en": "Watch potters shape a jar",
+       "why_vi": "Các làng nghề làm gốm, giấy, đúc đồng và rèn sắt.",
+       "why_en": "Craft villages made pottery and paper, cast bronze and forged iron.",
+       "card": "ly_work",
+       "conf": "true"
+      },
+      {
+       "vi": "Giúp nhà dắt trâu về chuồng",
+       "en": "Help lead the family buffalo home",
+       "why_vi": "Luật nhà Lý nghiêm việc giết trâu bò để giữ sức cày, nên trâu có giá trị với nhà nông. Cảnh này là phỏng dựng.",
+       "why_en": "Ly law was strict about killing buffalo and cattle to keep ploughing strength, so buffalo mattered to farmers. This scene is a reconstruction.",
+       "card": "ly_work",
+       "conf": "recon"
+      }
+     ]
+    },
+    {
+     "id": "ly_4",
+     "time": {
+      "vi": "Tối",
+      "en": "Evening"
+     },
+     "scene": {
+      "vi": "Tối đến, em mở sách ra học.",
+      "en": "In the evening you open your books to study."
+     },
+     "choices": [
+      {
+       "vi": "Nghe kể về Văn Miếu mới dựng năm 1070",
+       "en": "Hear about the Temple of Literature, built in 1070",
+       "why_vi": "Năm 1070 nhà Lý dựng Văn Miếu.",
+       "why_en": "In 1070 the Ly dynasty built the Temple of Literature.",
+       "card": "ly_school",
+       "conf": "true"
+      },
+      {
+       "vi": "Nghe kể về khoa thi đầu tiên năm 1075",
+       "en": "Hear about the first exam, held in 1075",
+       "why_vi": "Năm 1075 nhà Lý mở khoa thi đầu tiên; năm 1076 lập Quốc Tử Giám.",
+       "why_en": "In 1075 the Ly dynasty held its first exam, and in 1076 founded the National University.",
+       "card": "ly_school",
+       "conf": "true"
+      },
+      {
+       "vi": "Cầu may trước kỳ thi",
+       "en": "Pray for luck before an exam",
+       "why_vi": "Nguồn của em không nói người thời Lý cầu may trước kỳ thi. Việc này ngày nay vẫn có, nên đây là phỏng dựng.",
+       "why_en": "The sources do not say Ly people prayed before exams. It happens today, so this is a reconstruction.",
+       "card": "ly_school",
+       "conf": "recon"
+      }
+     ]
+    },
+    {
+     "id": "ly_5",
+     "time": {
+      "vi": "Ngày hội",
+      "en": "Festival"
+     },
+     "scene": {
+      "vi": "Làng có hội, ai cũng ra phố xem.",
+      "en": "There is a festival and everyone goes out to watch."
+     },
+     "choices": [
+      {
+       "vi": "Xem đua thuyền",
+       "en": "Watch a boat race",
+       "why_vi": "Đua thuyền được ghi là thú vui chung của dân thời Lý, nhưng chưa rõ hội nào, ở đâu, năm nào.",
+       "why_en": "Boat racing is recorded as a popular Ly pastime, but which festival, where and when is unclear.",
+       "card": "ly_travel",
+       "conf": "disputed"
+      },
+      {
+       "vi": "Xem múa rối nước",
+       "en": "Watch water puppets",
+       "why_vi": "Sách thường nói dân vui hội bằng múa rối nước, nhưng chưa có bằng chứng về một lễ hội cụ thể quanh năm 1080.",
+       "why_en": "Books commonly say people enjoyed water puppetry at festivals, but there is no evidence of a specific festival around 1080.",
+       "card": "ly_school",
+       "conf": "disputed"
+      },
+      {
+       "vi": "Đi đò trên sông về nhà",
+       "en": "Ride a ferry home along the river",
+       "why_vi": "Sông ngòi là đường giao thông quan trọng, nhưng tư liệu về đi lại thường ngày còn ít.",
+       "why_en": "Rivers were important routes, but sources on everyday travel are scarce.",
+       "card": "ly_travel",
+       "conf": "disputed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tran",
+   "p": "tran",
+   "name": {
+    "vi": "Em bé làng ven sông thời Trần",
+    "en": "A child in a Tran-era river village"
+   },
+   "years": {
+    "vi": "1225 - 1400",
+    "en": "1225 - 1400"
+   },
+   "intro": {
+    "vi": "Em sống ở một làng ven sông Hồng thời Trần. Làng gắn với ruộng, sông và những lần đắp đê.",
+    "en": "You live in a village by the Red River in the Tran era. Life is tied to fields, the river and dyke-building."
+   },
+   "moments": [
+    {
+     "id": "tran_1",
+     "time": {
+      "vi": "Sáng",
+      "en": "Morning"
+     },
+     "scene": {
+      "vi": "Mùa gặt đến, nhà em chuẩn bị nộp thuế.",
+      "en": "The harvest has come and your family prepares its taxes."
+     },
+     "choices": [
+      {
+       "vi": "Cùng cha gánh lúa đi nộp",
+       "en": "Help your father carry rice to pay tax",
+       "why_vi": "Nông dân nộp thuế lúa theo loại ruộng.",
+       "why_en": "Farmers paid rice tax according to the type of field.",
+       "card": "tran_food",
+       "conf": "true"
+      },
+      {
+       "vi": "Gom cá, hoa quả và trầu cau",
+       "en": "Gather fish, fruit and betel",
+       "why_vi": "Thuế còn thu cả cá, hoa quả và trầu cau, nên đó là những sản vật quen thuộc.",
+       "why_en": "Tax was also collected in fish, fruit and betel, so these were familiar goods.",
+       "card": "tran_food",
+       "conf": "true"
+      },
+      {
+       "vi": "Nhóm bếp nấu cơm",
+       "en": "Light the stove to cook rice",
+       "why_vi": "Nguồn của em không tả bữa ăn thường ngày thời Trần; đây là phỏng dựng.",
+       "why_en": "The sources do not describe everyday Tran meals; this is a reconstruction.",
+       "card": "tran_food",
+       "conf": "recon"
+      }
+     ]
+    },
+    {
+     "id": "tran_2",
+     "time": {
+      "vi": "Trưa",
+      "en": "Midday"
+     },
+     "scene": {
+      "vi": "Ngoài bờ sông, người ta đang đắp đê.",
+      "en": "On the riverbank people are building a dyke."
+     },
+     "choices": [
+      {
+       "vi": "Xem dân đắp đê Đỉnh Nhĩ",
+       "en": "Watch the Dinh Nhi dyke being built",
+       "why_vi": "Năm 1248, vua Trần Thái Tông cho đắp đê dọc sông Hồng; người mất ruộng vì đê được đền.",
+       "why_en": "In 1248 King Tran Thai Tong had dykes built along the Red River; people who lost fields to the dyke were compensated.",
+       "card": "tran_work",
+       "conf": "true"
+      },
+      {
+       "vi": "Xem thợ dệt gấm",
+       "en": "Watch brocade weavers",
+       "why_vi": "Nghề dệt gấm và thủ công phát triển.",
+       "why_en": "Brocade weaving and crafts developed.",
+       "card": "tran_work",
+       "conf": "true"
+      },
+      {
+       "vi": "Mang nước ra cho người đắp đê",
+       "en": "Bring water to the dyke builders",
+       "why_vi": "Nguồn của em không nói về điều này; đây là phỏng dựng.",
+       "why_en": "The sources in this game do not say; this is a reconstruction.",
+       "card": "tran_work",
+       "conf": "recon"
+      }
+     ]
+    },
+    {
+     "id": "tran_3",
+     "time": {
+      "vi": "Chiều",
+      "en": "Afternoon"
+     },
+     "scene": {
+      "vi": "Chiều muộn, có lính đi qua làng trong những năm chống quân Nguyên.",
+      "en": "Late in the day soldiers pass through during the years of war against the Yuan."
+     },
+     "choices": [
+      {
+       "vi": "Nhìn cánh tay lính xăm hai chữ Sát Thát",
+       "en": "Look at a soldier's arm tattooed Sat That",
+       "why_vi": "Sử chép nhiều quân sĩ xăm hai chữ Sát Thát lên cánh tay, nghĩa là giết giặc Thát.",
+       "why_en": "Chronicles say many soldiers tattooed the words Sat That on their arms, meaning kill the Tatars.",
+       "card": "tran_clothing",
+       "conf": "disputed"
+      },
+      {
+       "vi": "Ngắm áo quần của mọi người",
+       "en": "Look at what people are wearing",
+       "why_vi": "Chưa có tư liệu chắc chắn về áo quần thường ngày thời Trần.",
+       "why_en": "There is no reliable source on everyday Tran clothing.",
+       "card": "tran_clothing",
+       "conf": "disputed"
+      },
+      {
+       "vi": "Nhìn lại ngôi nhà bên ruộng và bên sông",
+       "en": "Look back at your home between fields and river",
+       "why_vi": "Chưa đủ tư liệu chắc chắn về nhà của dân thường; chỉ biết làng quê gắn với ruộng và sông.",
+       "why_en": "There is too little reliable evidence on commoners' houses; we only know village life was tied to fields and rivers.",
+       "card": "tran_house",
+       "conf": "disputed"
+      }
+     ]
+    },
+    {
+     "id": "tran_4",
+     "time": {
+      "vi": "Tối",
+      "en": "Evening"
+     },
+     "scene": {
+      "vi": "Tối đến, người lớn kể chuyện bên đèn.",
+      "en": "In the evening the adults tell stories by lamplight."
+     },
+     "choices": [
+      {
+       "vi": "Nghe kể chuyện Nguyễn Thuyên ném văn xuống sông",
+       "en": "Hear how Nguyen Thuyen threw a text into the river",
+       "why_vi": "Theo Toàn thư, năm 1282 Nguyễn Thuyên làm bài văn ném xuống sông Hồng đuổi cá sấu nên được vua ban tên Hàn Thuyên.",
+       "why_en": "The Toan thu records that in 1282 Nguyen Thuyen threw a text into the Red River to drive away crocodiles and was given the name Han Thuyen.",
+       "card": "tran_school",
+       "conf": "disputed"
+      },
+      {
+       "vi": "Theo người nhà đi chùa",
+       "en": "Go to the pagoda with your family",
+       "why_vi": "Phật giáo rất thịnh thời Trần.",
+       "why_en": "Buddhism flourished in the Tran era.",
+       "card": "tran_school",
+       "conf": "disputed"
+      },
+      {
+       "vi": "Nghe đọc thơ chữ Nôm",
+       "en": "Hear a poem in Nom script",
+       "why_vi": "Nguyễn Thuyên được cho là người đầu tiên làm thơ phú bằng chữ Nôm, nhưng tác phẩm của ông không còn.",
+       "why_en": "Nguyen Thuyen is said to be the first to write verse in Nom, but his works are lost.",
+       "card": "tran_school",
+       "conf": "disputed"
+      }
+     ]
+    },
+    {
+     "id": "tran_5",
+     "time": {
+      "vi": "Đêm",
+      "en": "Night"
+     },
+     "scene": {
+      "vi": "Có người đi xa về kể chuyện cảng biển.",
+      "en": "A traveller back from afar tells of a seaport."
+     },
+     "choices": [
+      {
+       "vi": "Mơ thấy thuyền buôn nước ngoài ở Vân Đồn",
+       "en": "Dream of foreign merchant ships at Van Don",
+       "why_vi": "Toàn thư chép năm 1149 (còn thời Lý) thuyền buôn từ Java, Lộ Lạc và Xiêm La xin đỗ ở Vân Đồn.",
+       "why_en": "The Toan thu records that in 1149 (still the Ly era) merchant ships from Java, Lo Lac and Siam asked to anchor at Van Don.",
+       "card": "tran_travel",
+       "conf": "true"
+      },
+      {
+       "vi": "Nghe tin Vân Đồn được nâng lên thành trấn",
+       "en": "Hear that Van Don became a garrison town",
+       "why_vi": "Năm 1345 vua Trần nâng Vân Đồn từ trang lên thành trấn.",
+       "why_en": "In 1345 the Tran king raised Van Don from an estate to a garrison town.",
+       "card": "tran_travel",
+       "conf": "true"
+      },
+      {
+       "vi": "Chèo xuồng nhỏ trên sông về nhà",
+       "en": "Paddle a small boat home on the river",
+       "why_vi": "Nguồn của em không nói về điều này; đây là phỏng dựng.",
+       "why_en": "The sources in this game do not say; this is a reconstruction.",
+       "card": "tran_travel",
+       "conf": "recon"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nguyen",
+   "p": "taysonnguyen",
+   "name": {
+    "vi": "Cậu học trò thời Nguyễn",
+    "en": "A student in the Nguyen era"
+   },
+   "years": {
+    "vi": "thế kỷ 19, thời Nguyễn",
+    "en": "19th century, Nguyen dynasty"
+   },
+   "intro": {
+    "vi": "Em là một cậu học trò ở vùng kinh đô Huế. Hôm nay em đi học, đi chợ và nghe người lớn bàn chuyện triều đình.",
+    "en": "You are a schoolboy near the capital, Hue. Today you go to class, pass the market and hear adults talk of the court."
+   },
+   "moments": [
+    {
+     "id": "nguyen_1",
+     "time": {
+      "vi": "Sáng",
+      "en": "Morning"
+     },
+     "scene": {
+      "vi": "Sáng sớm ở Huế, em chuẩn bị đến lớp.",
+      "en": "Early morning in Hue, you get ready for class."
+     },
+     "choices": [
+      {
+       "vi": "Mặc chiếc áo ngũ thân cổ đứng",
+       "en": "Put on a five-panel stand-collar robe",
+       "why_vi": "Triều Nguyễn thường dùng áo ngũ thân cổ đứng và quần.",
+       "why_en": "The Nguyen court commonly used the five-panel stand-collar robe and trousers.",
+       "card": "taysonnguyen_clothing",
+       "conf": "disputed"
+      },
+      {
+       "vi": "Nghe chuyện vua bắt mặc quần có đáy",
+       "en": "Hear about the king's order to wear trousers",
+       "why_vi": "Vua Minh Mạng ra lệnh cho phụ nữ mặc quần có đáy thay cho quần váy; các tài liệu ghi năm khác nhau (1822, 1827 hoặc 1828).",
+       "why_en": "King Minh Mang ordered women to wear trousers instead of skirts; sources give different years (1822, 1827 or 1828).",
+       "card": "taysonnguyen_clothing",
+       "conf": "disputed"
+      },
+      {
+       "vi": "Buộc gọn tóc rồi ra khỏi nhà",
+       "en": "Tie back your hair and leave home",
+       "why_vi": "Nguồn của em không nói về điều này; đây là phỏng dựng.",
+       "why_en": "The sources in this game do not say; this is a reconstruction.",
+       "card": "taysonnguyen_clothing",
+       "conf": "recon"
+      }
+     ]
+    },
+    {
+     "id": "nguyen_2",
+     "time": {
+      "vi": "Trưa",
+      "en": "Midday"
+     },
+     "scene": {
+      "vi": "Đường đến lớp đi ngang công trường quanh kinh thành.",
+      "en": "The way to class passes building sites near the capital."
+     },
+     "choices": [
+      {
+       "vi": "Ngắm thành gạch ở Phú Xuân",
+       "en": "Admire the brick citadel at Phu Xuan",
+       "why_vi": "Kinh đô Phú Xuân (Huế) có thành xây bằng gạch.",
+       "why_en": "The capital Phu Xuan (Hue) had a brick citadel.",
+       "card": "taysonnguyen_house",
+       "conf": "true"
+      },
+      {
+       "vi": "Thấy hàng vạn dân phu đi lao dịch",
+       "en": "See tens of thousands of labourers on corvée",
+       "why_vi": "Hàng vạn dân phu phải đi làm lao dịch.",
+       "why_en": "Tens of thousands of labourers had to do corvée work.",
+       "card": "taysonnguyen_house",
+       "conf": "true"
+      },
+      {
+       "vi": "Hỏi cha mỗi năm phải đi làm mấy ngày",
+       "en": "Ask your father how many days a year he must serve",
+       "why_vi": "Mỗi dân đinh phải làm khoảng 60 ngày mỗi năm cho triều đình.",
+       "why_en": "Each adult male had to work about 60 days a year for the court.",
+       "card": "taysonnguyen_house",
+       "conf": "true"
+      }
+     ]
+    },
+    {
+     "id": "nguyen_3",
+     "time": {
+      "vi": "Chiều",
+      "en": "Afternoon"
+     },
+     "scene": {
+      "vi": "Chiều về, cha em bàn chuyện ruộng đất với hàng xóm.",
+      "en": "Back home, your father talks about land with a neighbour."
+     },
+     "choices": [
+      {
+       "vi": "Nghe chuyện khai hoang và lập đồn điền",
+       "en": "Hear about clearing wasteland and founding plantations",
+       "why_vi": "Nhà Nguyễn khuyến khích khai hoang và lập đồn điền.",
+       "why_en": "The Nguyen dynasty encouraged clearing new land and founding plantations.",
+       "card": "taysonnguyen_food",
+       "conf": "disputed"
+      },
+      {
+       "vi": "Nghe con số ruộng đã khai năm 1847",
+       "en": "Hear the figure for cleared fields in 1847",
+       "why_vi": "Sách ghi năm 1847 ruộng đã khai khoảng 4,27 triệu mẫu.",
+       "why_en": "Records say about 4.27 million mau of fields were cleared by 1847.",
+       "card": "taysonnguyen_food",
+       "conf": "disputed"
+      },
+      {
+       "vi": "Ngồi vào mâm cơm cùng gia đình",
+       "en": "Sit down to a family meal",
+       "why_vi": "Nguồn của em chưa có thông tin chắc về món ăn thời này; đây là phỏng dựng.",
+       "why_en": "The sources have no reliable detail on food of this time; this is a reconstruction.",
+       "card": "taysonnguyen_food",
+       "conf": "recon"
+      }
+     ]
+    },
+    {
+     "id": "nguyen_4",
+     "time": {
+      "vi": "Tối",
+      "en": "Evening"
+     },
+     "scene": {
+      "vi": "Tối đến, em ngồi học bài.",
+      "en": "In the evening you sit down to study."
+     },
+     "choices": [
+      {
+       "vi": "Đọc sách Nho để chuẩn bị thi Hương",
+       "en": "Read Confucian books to prepare for the provincial exam",
+       "why_vi": "Thi cử Nho học vẫn là con đường làm quan, với thi Hương, thi Hội.",
+       "why_en": "Confucian exams were still the road to office, with provincial and metropolitan exams.",
+       "card": "taysonnguyen_school",
+       "conf": "true"
+      },
+      {
+       "vi": "Nghe kể về lễ Tịch điền",
+       "en": "Hear about the Tich Dien ploughing ceremony",
+       "why_vi": "Vua Minh Mạng quy định lễ Tịch điền, tức lễ vua xuống ruộng cày.",
+       "why_en": "King Minh Mang regulated the Tich Dien ceremony, in which the king ploughs a field.",
+       "card": "taysonnguyen_school",
+       "conf": "true"
+      },
+      {
+       "vi": "Hỏi thầy các kỳ thi này kéo dài đến bao giờ",
+       "en": "Ask your teacher how long these exams will last",
+       "why_vi": "Về sau, khoa thi chữ Hán cuối cùng diễn ra ở Huế năm 1919; người thời đó chưa biết điều này.",
+       "why_en": "Later, the last Han-script exam was held in Hue in 1919; people then could not know this.",
+       "card": "taysonnguyen_school",
+       "conf": "true"
+      }
+     ]
+    },
+    {
+     "id": "nguyen_5",
+     "time": {
+      "vi": "Cuối ngày",
+      "en": "End of the day"
+     },
+     "scene": {
+      "vi": "Trên đường về, em đi ngang bờ sông và khu chợ.",
+      "en": "On the way home you pass the riverbank and a market."
+     },
+     "choices": [
+      {
+       "vi": "Ghé xem xưởng nhà nước đóng thuyền",
+       "en": "Look in at the state boat-building yard",
+       "why_vi": "Xưởng nhà nước đóng thuyền, đúc tiền và làm đồ dùng cho hoàng gia.",
+       "why_en": "State workshops built boats, cast coins and made goods for the royal house.",
+       "card": "taysonnguyen_work",
+       "conf": "true"
+      },
+      {
+       "vi": "Nghe kể thuyền ra biển đo đạc đảo",
+       "en": "Hear how ships sailed out to survey islands",
+       "why_vi": "Những năm 1830, vua Minh Mạng nhiều lần cho thuyền ra biển đo đạc, vẽ bản đồ, dựng đền và bia ở các đảo ngoài khơi.",
+       "why_en": "In the 1830s King Minh Mang repeatedly sent ships to survey and map offshore islands and build shrines and steles.",
+       "card": "taysonnguyen_travel",
+       "conf": "true"
+      },
+      {
+       "vi": "Ghé chợ quê nhỏ",
+       "en": "Stop at a small village market",
+       "why_vi": "Buôn bán của dân chủ yếu ở các chợ quê nhỏ.",
+       "why_en": "Ordinary people's trade took place mostly in small village markets.",
+       "card": "taysonnguyen_work",
+       "conf": "true"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
