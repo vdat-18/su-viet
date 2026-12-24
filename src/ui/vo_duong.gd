@@ -339,6 +339,8 @@ func lines_for(id: String, w: String) -> Array:
 		"attack":
 			if bool(wd["melee"]):
 				_say(out, "vd_attack_melee", [int(wd["dmg"]), num(wd["rate"])])
+			elif int(wd["pierce"]) == 0:
+				_say(out, "vd_attack_ranged_one", [int(wd["dmg"]), num(wd["rate"])])
 			else:
 				_say(out, "vd_attack_ranged", [int(wd["dmg"]), num(wd["rate"]), int(wd["pierce"])])
 			_say(out, "vd_attack_auto")

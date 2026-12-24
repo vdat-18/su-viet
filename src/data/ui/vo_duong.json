@@ -12,6 +12,7 @@
 "vd_t_stake": {"vi": "Cọc và trùm", "en": "Stakes and the boss"},
 
 "vd_attack_ranged": {"vi": "Bắn về phía đang ngắm. Sát thương gốc %d, mỗi %s giây một đòn, xuyên thêm %d địch.", "en": "Shoot where you aim. Base damage %d, one attack every %s s, pierces %d more enemies."},
+"vd_attack_ranged_one": {"vi": "Bắn về phía đang ngắm. Sát thương gốc %d, mỗi %s giây một đòn.", "en": "Shoot where you aim. Base damage %d, one attack every %s s."},
 "vd_attack_melee": {"vi": "Quạt chèo một cung trước mặt. Sát thương gốc %d, mỗi %s giây một đòn.", "en": "Swing the oar in an arc in front of you. Base damage %d, one attack every %s s."},
 "vd_attack_auto": {"vi": "Có thể bật Tự đánh trong Cài đặt.", "en": "You can turn on Auto attack in Settings."},
 "vd_finisher": {"vi": "Cứ đòn thứ %d trong một chuỗi là đòn kết liễu: sát thương x%s.", "en": "Every attack number %d in a chain is a finisher: damage x%s."},
