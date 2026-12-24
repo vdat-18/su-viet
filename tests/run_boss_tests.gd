@@ -1,5 +1,6 @@
 extends SceneTree
-## Headless tests for the boss hooks of src/game/run.gd: the true / legend / fiction badge and the wall-leap watchdog.
+## Headless tests for the boss hooks of src/game/run.gd: the true / legend / fiction badge, the wall-leap watchdog,
+## the flagship barks and the end hold (a scratch save path is used).
 ## Run:  bash tools/godot.sh --headless --path . -s res://tests/run_boss_tests.gd --quit-after 3000
 
 var _fail := 0
@@ -62,6 +63,7 @@ func _initialize() -> void:
 	e.free()
 	run.free()
 	_flagship_barks(U)
+	await _end_hold()
 	print("---- %s, %d failed" % ["done", _fail])
 	quit(0 if _fail == 0 else 1)
 
@@ -137,6 +139,83 @@ func _flagship_barks(U: GDScript) -> void:
 	save.d["done"] = had
 	for node: Node in [r.bark_panel, r.bark_pic, r.bark_text, r]:
 		node.free()
+
+
+## A flagship falls: the battle is held about 3.5 s, a press after 1 s skips, the time scale comes back.
+func _end_hold() -> void:
+	var save: Node = root.get_node("Save")
+	var fx: Node = root.get_node("Fx")
+	var saved: Dictionary = (save.d as Dictionary).duplicate(true)
+	var saved_path: String = str(save.path)
+	var saved_main: Node = fx.main
+	save.path = "user://_boss_hold_test_save.json"
+	var stub := GDScript.new()
+	stub.source_code = "extends Node\nvar went: Array = []\nfunc goto(s: String, _a: Dictionary = {}) -> void:\n\twent.append(s)\nfunc toast(_t, _c = null) -> void:\n\tpass\n"
+	stub.reload()
+	for c: Array in [["ep11_bachdang938", "key", false], ["ep17_bachdang1288", "", false], ["ep21_quangtrung1789", "tap", true], ["ep17_bachdang1288", "bot", false]]:
+		var id: String = c[0]
+		var how: String = c[1]
+		save.d = save._defaults()
+		save.d["low_fx"] = c[2]
+		var main: Node = stub.new()
+		fx.main = main
+		var run: Node = load("res://src/game/run.gd").new()
+		run.args = {"episode": id, "no_brief": true, "helper_asked": true, "difficulty": "normal"}
+		root.add_child(run)
+		await process_frame
+		await process_frame
+		run.set_process(false)
+		run.state = "play"
+		run.tut = -1
+		run.bot = how == "bot"
+		var ctl: Node = run.bossctl
+		_check(ctl != null, "%s: flagship module attached" % id)
+		run._spawn("boss", run.player.position + Vector2(200, 0))
+		var boss: Node = run.enemies.back()
+		run.boss = boss
+		_check(not ctl.hold_end(func(): pass), "%s: no hold while the boss stands" % id)
+		var at: Vector2 = boss.position
+		run._kill(boss)
+		run._enemy_shot(run.player, at, 1, 0.0, 5.0)
+		run._end_run(true)
+		if how == "bot":
+			_check(ctl._hold < 0.0, "a bot run is not held")
+			await create_timer(1.8, true, false, true).timeout
+			_check(main.went == ["story"], "bot: the outro comes as before %s" % str(main.went))
+		else:
+			ctl.set_process(false)  # stepped by hand
+			_check(ctl._hold == 0.0 and run.projs.is_empty() and run.cam.position == at, "%s: held, shots cleared, camera on him" % id)
+			_check((Engine.time_scale < 1.0) != bool(c[2]), "%s: slow motion unless low effects (%.2f)" % [id, Engine.time_scale])
+			var key := InputEventKey.new()
+			key.keycode = KEY_SPACE
+			key.pressed = true
+			var tap := InputEventScreenTouch.new()
+			tap.pressed = true
+			var press: InputEvent = key if how == "key" else tap
+			var t := 0.0
+			while t < 2.0 and main.went.is_empty():
+				ctl._process(0.05 * Engine.time_scale)
+				t += 0.05
+				if t < 0.9:
+					ctl._input(press)
+			_check(main.went.is_empty(), "%s: still in the battle at 2 s, early presses ignored" % id)
+			_check(Engine.time_scale == 1.0, "%s: normal speed after the slow motion" % id)
+			if how != "":
+				ctl._input(press)
+				_check(main.went == ["story"], "%s: a %s skips to the story %s" % [id, how, str(main.went)])
+			while t < 4.0:
+				ctl._process(0.05)
+				t += 0.05
+			ctl._input(press)
+			_check(main.went == ["story"], "%s: in the story by 4 s, once %s" % [id, str(main.went)])
+			_check(Engine.time_scale == 1.0, "%s: time scale restored" % id)
+		run.queue_free()
+		main.free()
+		await process_frame
+		await process_frame
+	fx.main = saved_main
+	save.d = saved
+	save.path = saved_path
 
 
 ## The bark panel shows one of these lines under its speaker's name and portrait.

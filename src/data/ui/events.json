@@ -1,8 +1,8 @@
 {
  "gev_tag": {"vi": "Sự kiện trong game", "en": "Game event"},
- "gev_cart": {"vi": "Hộ tống xe lương", "en": "Escort the supply cart"},
+ "gev_cart": {"vi": "Hộ tống lương thực", "en": "Escort the food supplies"},
  "gev_cart_water": {"vi": "Hộ tống bè lương", "en": "Escort the supply raft"},
- "gev_cart_how": {"vi": "Đi sát bên để xe tiến tới cờ", "en": "Stay close so it moves to the flag"},
+ "gev_cart_how": {"vi": "Đi sát bên để đoàn lương tiến tới cờ", "en": "Stay close so the supplies move to the flag"},
  "gev_cart_water_how": {"vi": "Đi sát bên để bè tiến tới cờ", "en": "Stay close so it moves to the flag"},
  "gev_free": {"vi": "Giải vây cho đồng đội", "en": "Free a surrounded ally"},
  "gev_free_how": {"vi": "Đứng cạnh đồng đội một lúc", "en": "Stand beside your ally for a moment"},

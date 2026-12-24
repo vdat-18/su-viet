@@ -40,6 +40,8 @@ if [ "$1" != "--site-only" ]; then
 		echo "ERROR: web export failed (build/web/index.html or index.pck missing). See the Godot output above."
 		exit 1
 	fi
+	# Strip the indentation of the data .json files inside the pack (no value changes).
+	"$PY" tools/size_report.py --slim build/web || { echo "ERROR: could not slim index.pck."; exit 1; }
 	for f in index.manifest.json index.service.worker.js index.offline.html; do
 		if [ ! -f "build/web/$f" ]; then
 			echo "ERROR: PWA file build/web/$f missing. Check progressive_web_app/* in export_presets.cfg."

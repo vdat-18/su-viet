@@ -36,6 +36,7 @@ var _hinted := false
 var _still := false
 var _t := 0.0
 var _opening := false
+var _open_panel: Control = null  # the cache panel while it is up
 var _big := 1.0               # font factor on phones and small windows, as in quiz_panel
 
 
@@ -173,6 +174,7 @@ func _open() -> void:
 	m.z_index = run.MODAL_Z
 	run.ui.add_child(m)
 	run.modal = m
+	_open_panel = m
 	if run.bot:
 		get_tree().create_timer(0.4).timeout.connect(func():
 			answer(m, str(card["kind"]))
@@ -274,9 +276,31 @@ func answer(m: Control, picked: String) -> void:
 	Sfx.play("upgrade" if ok else "hit")
 
 
+## Up / down reads a long card; gamepad B / Esc leaves once answered.
+func _input(event: InputEvent) -> void:
+	var m := _open_panel
+	if not is_instance_valid(m) or run.modal != m:
+		return
+	var step := 0
+	if event.is_action_pressed("ui_down", true):
+		step = 60
+	elif event.is_action_pressed("ui_up", true):
+		step = -60
+	if step != 0:
+		(m.get_meta("scroll") as ScrollContainer).scroll_vertical += step
+		get_viewport().set_input_as_handled()
+	elif m.has_meta("picked") and event.is_action_pressed("ui_cancel"):
+		m.set_meta("cancel", true)
+		get_viewport().set_input_as_handled()
+	elif m.has_meta("cancel") and event.is_action_released("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		close(m)  # on release: Esc is also "pause", which must see the panel on the frame it goes down
+
+
 func close(m: Control) -> void:
 	if not is_instance_valid(m) or run.modal != m:
 		return
+	_open_panel = null
 	m.queue_free()
 	run.modal = null
 	run.state = "play"

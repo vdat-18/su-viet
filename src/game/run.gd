@@ -194,6 +194,12 @@ var tut_box: PanelContainer
 var scrolls: Array = []  # history scrolls to pick up: {p, id, t}
 var scrolls_got := 0
 var scrolls_read: Array = []
+var held_cards: Array = []     # records picked up in a fight: their text waits for the end of the wave
+var _card_panel: Control       # that text, while it is on screen (state "card")
+var missed_q: Array = []       # quiz questions answered wrong this battle (results: "Look again")
+var _pause_menu: Control       # the pause menu (other panels also use state "pause" and close themselves)
+var _pause_back := Callable()  # what Esc / Start / gamepad B does while that menu is up
+var _card_scroll: ScrollContainer  # record text on screen: up / down reads on
 var tut_lbl: Label
 
 var layer_stakes: Node2D
@@ -582,6 +588,11 @@ func _input(event: InputEvent) -> void:
 		pad_last = true
 	elif event is InputEventKey or event is InputEventMouseButton or event is InputEventMouseMotion:
 		pad_last = false
+	if is_instance_valid(_card_scroll) and _card_scroll.is_visible_in_tree():  # only one button there: up / down scrolls
+		var step := 60 if event.is_action_pressed("ui_down", true) else (-60 if event.is_action_pressed("ui_up", true) else 0)
+		if step != 0:
+			_card_scroll.scroll_vertical += step
+			get_viewport().set_input_as_handled()
 	if event is InputEventScreenTouch and event.pressed and event.index > 0:
 		for b in hud_cmd:
 			if (b as Button).get_global_rect().has_point(event.position):
@@ -918,14 +929,18 @@ func _read_scroll(id: String) -> void:
 	run_merit += 3
 	Sfx.play("upgrade")
 	_float_text(player.position, "+3 " + Loc.t("hud_merit"), UI.GOLD)
+	bark_pic.texture = Fx.tex("p_ong_su")
+	bark_text.text = "[b]" + Loc.t("scroll_found") + ": " + Loc.pick(c.get("title", "")) + "[/b]  " + UI.kind_badge(str(c.get("kind", "true")))
+	bark_panel.visible = true
+	if phase != "prep" and not (enemies.is_empty() and wave_queue.is_empty()):  # no reading in a fight: the title now, the text after the wave
+		held_cards.append(id)
+		bark_t = 3.0
+		return
 	var body: String = Loc.pick(c.get("body", ""))
 	var first := body.split(". ")[0]
 	if not first.ends_with("."):
 		first += "."
-	bark_pic.texture = Fx.tex("p_ong_su")
-	bark_text.text = "[b]" + Loc.t("scroll_found") + ": " + Loc.pick(c.get("title", "")) + "[/b]  " + UI.kind_badge(str(c.get("kind", "true"))) + "
-" + first
-	bark_panel.visible = true
+	bark_text.text += "\n" + first
 	bark_t = 7.0
 
 
@@ -1022,6 +1037,16 @@ func _cycle_done() -> void:
 		if not e.is_boss:
 			_remove_enemy(e, false)
 	projs_clear()
+	# a campaign win goes straight to the results, which list every record: nothing delays it
+	var to_results := boss_dead and not short and not endless and not boss_only and mut == null
+	if held_cards.is_empty() or bot or to_results:
+		held_cards.clear()
+		_after_wave()
+	else:
+		_open_held_cards()
+
+
+func _after_wave() -> void:
 	if short:
 		_end_run(true)  # one wave only
 		return
@@ -1140,6 +1165,9 @@ func _process(delta: float) -> void:
 		return
 	if Input.is_action_just_pressed("pause") and modal == null:
 		_open_pause()
+		return
+	if modal != null and modal == _pause_menu and (Input.is_action_just_pressed("pause") or Input.is_action_just_pressed("ui_cancel")):
+		_pause_back.call()
 		return
 	if state != "play":
 		_update_fx(delta)
@@ -3418,10 +3446,13 @@ func _open_pause() -> void:
 	vb.add_theme_constant_override("separation", 12)
 	vb.custom_minimum_size = Vector2(380, 0)
 	vb.add_child(UI.label(Loc.t("paused"), 34, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.button(Loc.t("btn_resume"), func():
+	var resume := func():
 		m.queue_free()
 		modal = null
-		state = prev))
+		state = prev
+	_pause_back = resume
+	var resume_btn := UI.button(Loc.t("btn_resume"), resume)
+	vb.add_child(resume_btn)
 	vb.add_child(UI.button(Loc.t("pause_restart"), func():
 		m.queue_free()
 		modal = null
@@ -3473,6 +3504,8 @@ func _open_pause() -> void:
 	m.z_index = MODAL_Z  # above the HUD texts, which sit on z 1 so they batch
 	ui.add_child(m)
 	modal = m
+	_pause_menu = m
+	resume_btn.grab_focus()  # without a focused button a gamepad cannot move in the menu
 
 
 func _open_quiz() -> void:
@@ -3503,6 +3536,8 @@ func _open_quiz() -> void:
 			player.hp = minf(player.max_hp, player.hp + 25.0)
 			run_merit += 10
 			Fx.main.toast(Loc.t("quiz_bonus"), Pal.pick("ok", UI.GREEN))
+		else:
+			missed_q.append(str(q["id"]))
 		Save.record_quiz(str(ep["id"]), str(q["id"]), ok))
 	panel.connect("closed", func():
 		panel.queue_free()
@@ -3580,6 +3615,10 @@ func _end_run(win: bool) -> void:
 			get_tree().create_timer(1.0, true, false, true).timeout.connect(get_tree().quit)  # bound to the tree: survives this node
 	state = "end"
 	Engine.time_scale = Fx.base_ts
+	if _card_panel != null:  # a rule can end the battle right after a wave
+		_card_panel.queue_free()
+		_card_panel = null
+		modal = null
 	if mut != null:  # mutator challenge: own score and results, the campaign (done, stars, merit) is left alone
 		mut.on_end(win)
 		return
@@ -3618,7 +3657,7 @@ func _end_run(win: bool) -> void:
 	if dfc_bonus > 0 and not bot:
 		Fx.main.toast(Loc.t("dfc_bonus") % dfc_bonus, UI.GOLD)
 	var res := {"difficulty": diff, "episode": ep["id"], "win": win, "stars": stars, "merit": gain, "kills": kills, "stuck_kills": stuck_kills,
-		"quiz_right": quiz_right, "quiz_total": quiz_total, "time": int(time_total), "upgrades": taken, "scrolls": scrolls_read,
+		"quiz_right": quiz_right, "quiz_total": quiz_total, "time": int(time_total), "upgrades": taken, "scrolls": scrolls_read, "missed": missed_q,
 		"hp_frac": clampf(player.hp / maxf(player.max_hp, 1.0), 0.0, 1.0), "cause": "" if win else _lose_cause(),
 		"boss_hp_frac": _boss_hp_frac(), "best_combo": best_combo, "perfect_dodges": perfect_dodges, "coop": coop != null,
 		"helper": helper, "bonus": bonus, "side": (side.title() if side != null and side.has_method("title") else ""), "formation": briefing_choice}
@@ -3823,14 +3862,9 @@ func _helper_hint() -> void:
 	Fx.main.toast(Loc.t("helper_hint") % Loc.both(tips[cycle % tips.size()]), UI.INDIGO)
 
 
-# ---------------------------------------------------------------- pause: review cards picked up this run
-func _open_card_review(pause_panel: Control) -> void:
-	pause_panel.visible = false
-	var pn := UI.panel()
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 10)
-	vb.custom_minimum_size = Vector2(700, 0)
-	vb.add_child(UI.label(Loc.t("review_cards_title"), 28, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
+# ---------------------------------------------------------------- records: read after the wave, or again from pause
+## The full text of these codex cards, scrollable.
+func _card_list(ids: Array, font_size: int) -> ScrollContainer:
 	var sc := ScrollContainer.new()
 	sc.custom_minimum_size = Vector2(700, 360)
 	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -3838,25 +3872,86 @@ func _open_card_review(pause_panel: Control) -> void:
 	lv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lv.add_theme_constant_override("separation", 10)
 	sc.add_child(lv)
-	var any := false
-	for id in scrolls_read:
+	for id in ids:
 		var cd: Dictionary = Data.codex.get(str(id), {})
 		if cd.is_empty():
 			continue
-		any = true
-		var rt := UI.rich("[b]" + Loc.pick(cd.get("title", "")) + "[/b]  " + UI.kind_badge(str(cd.get("kind", "true"))) + "\n" + Loc.pick(cd.get("body", "")), 19)
+		var rt := UI.rich("[b]" + Loc.pick(cd.get("title", "")) + "[/b]  " + UI.kind_badge(str(cd.get("kind", "true"))) + "\n" + Loc.pick(cd.get("body", "")), font_size)
 		rt.custom_minimum_size = Vector2(660, 0)
+		rt.mouse_filter = Control.MOUSE_FILTER_PASS  # a finger dragged over the text scrolls
 		lv.add_child(rt)
-	if not any:
+	if lv.get_child_count() == 0:
 		lv.add_child(UI.label(Loc.t("review_cards_none"), 21, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(sc)
+	return sc
+
+
+## The wave is over: the text of the records picked up during the fight, then the wave goes on.
+func _open_held_cards() -> void:
+	state = "card"
+	bark_t = 0.0
+	bark_panel.visible = false
+	var m := Control.new()
+	UI.full(m)
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.55)
+	UI.full(dim)
+	m.add_child(dim)
+	var c := CenterContainer.new()
+	UI.full(c)
+	m.add_child(c)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 10)
+	vb.add_child(UI.label(Loc.t("lm_records"), 28, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
+	_card_scroll = _card_list(held_cards, 24 if hud_touchy else 20)
+	vb.add_child(_card_scroll)
+	held_cards.clear()
+	var ok := UI.primary(UI.button(Loc.t("btn_continue"), func():
+		if _card_panel != m:
+			return
+		_card_panel = null
+		modal = null
+		m.queue_free()
+		_after_wave(), Vector2(240, 56)))
+	vb.add_child(ok)
+	var pn := UI.panel()
+	pn.add_child(vb)
+	c.add_child(pn)
+	m.z_index = MODAL_Z
+	ui.add_child(m)
+	modal = m
+	_card_panel = m
+	# Space is also the dash key: the button takes the focus only after a moment, so a late dash cannot close it
+	get_tree().create_timer(0.6, true, false, true).timeout.connect(func():
+		if _card_panel == m:
+			ok.grab_focus())
+
+
+# ---------------------------------------------------------------- pause: review cards picked up this run
+func _open_card_review(pause_panel: Control) -> void:
+	var resume := _pause_back
+	var opener := get_viewport().gui_get_focus_owner()
+	pause_panel.visible = false
+	var pn := UI.panel()
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 10)
+	vb.custom_minimum_size = Vector2(700, 0)
+	vb.add_child(UI.label(Loc.t("review_cards_title"), 28, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
+	_card_scroll = _card_list(scrolls_read, 19)
+	vb.add_child(_card_scroll)
 	pn.add_child(vb)
 	var holder := pause_panel.get_parent()
-	vb.add_child(UI.button(Loc.t("review_cards_back"), func():
+	var back := func():
 		pn.get_parent().queue_free()
-		pause_panel.visible = true))
+		pause_panel.visible = true
+		_pause_back = resume
+		if is_instance_valid(opener):
+			opener.grab_focus()
+	_pause_back = back  # Esc / B goes back to the menu, not straight into the fight
+	var back_btn := UI.button(Loc.t("review_cards_back"), back)
+	vb.add_child(back_btn)
 	var cc := CenterContainer.new()
 	UI.full(cc)
 	cc.add_child(pn)
 	holder.get_parent().add_child(cc)
+	back_btn.grab_focus()
 

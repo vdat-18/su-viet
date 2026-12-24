@@ -147,6 +147,9 @@ static func apply(rebuild: bool = true) -> void:
 	var ui_root: Variant = m.get("ui")
 	if ui_root is Control:
 		(ui_root as Control).theme = UI.make_theme()
+		var toasts: Variant = m.get("toast_box")  # on its own CanvasLayer, so it does not inherit ui's theme
+		if toasts is Control:
+			(toasts as Control).theme = (ui_root as Control).theme
 	if not rebuild:
 		return
 	var cur: Variant = m.get("current")

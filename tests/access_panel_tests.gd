@@ -17,7 +17,7 @@ func _initialize() -> void:
 	var saved_path: String = str(_save.path)
 	_save.path = "user://_access_panel_tests_save.json"
 	_save.d = _save._defaults()
-	var tests: Array[Callable] = [test_ratio_math, test_contrast_color, test_audit, test_save_roundtrip, test_reset, test_screen, test_strings]
+	var tests: Array[Callable] = [test_ratio_math, test_contrast_color, test_audit, test_save_roundtrip, test_reset, test_toast_theme, test_screen, test_strings]
 	for t in tests:
 		var errs: Array = await t.call()
 		for m in errs:
@@ -123,6 +123,28 @@ func test_reset() -> Array:
 		e.append("not default after reset")
 	if Panel.kid_mode():
 		e.append("kid mode still on")
+	return e
+
+
+func test_toast_theme() -> Array:
+	var e: Array = []
+	var stub := GDScript.new()
+	stub.source_code = "extends Node\nvar ui: Control\nvar toast_box: Control\n"
+	stub.reload()
+	var m: Node = stub.new()
+	m.set("ui", Control.new())
+	m.set("toast_box", Control.new())
+	var fx: Node = root.get_node("Fx")
+	var old: Variant = fx.get("main")
+	fx.set("main", m)
+	(load("res://src/core/access.gd") as GDScript).apply(false)
+	var t: Theme = (m.get("toast_box") as Control).theme
+	if t == null or t != (m.get("ui") as Control).theme:
+		e.append("toasts did not get the new theme")
+	fx.set("main", old)
+	(m.get("ui") as Control).free()
+	(m.get("toast_box") as Control).free()
+	m.free()
 	return e
 
 

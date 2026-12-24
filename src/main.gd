@@ -197,7 +197,11 @@ func _ready() -> void:
 	toast_box.offset_right = 330.0
 	toast_box.offset_top = 96.0
 	toast_box.alignment = BoxContainer.ALIGNMENT_BEGIN
-	ui.add_child(toast_box)
+	toast_box.theme = ui.theme
+	var toast_layer := CanvasLayer.new()  # own canvas: a battle's Camera2D must not move the toasts off screen
+	toast_layer.layer = 0                 # still under the battle HUD and its panels
+	add_child(toast_layer)
+	toast_layer.add_child(toast_box)
 	fade = ColorRect.new()
 	fade.color = Color(0.1, 0.05, 0.02, 0.0)
 	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE

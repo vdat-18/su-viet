@@ -309,17 +309,21 @@ func _draw() -> void:
 	_draw_arrow(pos)
 
 
+## The supplies: a raft on water, else two porters with a shoulder pole (no wheeled cart: this fits every period).
 func _draw_cart() -> void:
 	var wood := Color(0.55, 0.34, 0.17)
-	draw_rect(Rect2(pos + Vector2(-28, -8), Vector2(56, 22)), wood)
-	for i in 3:  # sacks of rice
-		DrawKit.disc(self, pos + Vector2(-16 + i * 16, -12), 10.0, Color(0.9, 0.82, 0.6))
-	for x in [-18.0, 18.0]:
-		if _water:
+	if _water:
+		draw_rect(Rect2(pos + Vector2(-28, -8), Vector2(56, 22)), wood)
+		for x in [-18.0, 18.0]:
 			draw_line(pos + Vector2(x - 14, 18), pos + Vector2(x + 14, 18), UI.INK, 5.0)
-		else:
-			DrawKit.disc(self, pos + Vector2(x, 16), 10.0, UI.INK)
-			DrawKit.disc(self, pos + Vector2(x, 16), 4.0, wood)
+	else:
+		for x in [-32.0, 32.0]:
+			draw_rect(Rect2(pos + Vector2(x - 7, -6), Vector2(14, 20)), UI.INDIGO)
+			DrawKit.disc(self, pos + Vector2(x, -13), 7.0, Color(0.93, 0.78, 0.6))
+			DrawKit.tri(self, pos + Vector2(x - 12, -15), pos + Vector2(x + 12, -15), pos + Vector2(x, -27), Color(0.93, 0.84, 0.6))
+		draw_line(pos + Vector2(-32, -4), pos + Vector2(32, -4), wood, 5.0)
+	for i in 3:  # sacks of rice
+		DrawKit.disc(self, pos + Vector2(-16 + i * 16, -12 if _water else 8), 10.0, Color(0.9, 0.82, 0.6))
 
 
 ## Name, "game event" tag and a shrinking bar for the time left, above the marker.

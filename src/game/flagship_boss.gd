@@ -26,6 +26,10 @@ const LAND_RAM_DMG := 18.0
 const SWEEP_DMG := 16.0
 const OPENING_MIN := 0.8         # a rest at least this long is shown as an opening to strike
 const FLEE_SPEED := 190.0
+const HOLD_TIME := 3.5           # the flagship's fall is held this long (real seconds) before the outro
+const HOLD_SKIP := 1.0           # a tap or a key skips it after this
+const HOLD_SLOW := 1.0           # slow motion only at the start
+const HOLD_SLOW_SCALE := 0.35
 
 var run = null
 var rng := RandomNumberGenerator.new()
@@ -70,6 +74,11 @@ var _cap_tex: Texture2D = null
 var _cap_h := 240.0
 var land := false
 var _fled := false
+var _down := false               # an owned boss has fallen
+var _hold := -1.0                # seconds into the end hold; -1 = not holding
+var _go := Callable()
+var _card: VBoxContainer = null  # banner above the capture, with the skip hint
+var _hint: Label = null
 
 
 func setup(r) -> void:
@@ -80,6 +89,8 @@ func setup(r) -> void:
 		cfg = (all as Dictionary).get(str(run.ep.get("id", "")), {})
 	land = bool(cfg.get("land", false))
 	_clear_ticks()
+	set_process(false)  # only the end hold needs it
+	set_process_input(false)
 
 
 func active() -> bool:
@@ -291,19 +302,126 @@ func on_kill(e, _from_ally: bool) -> void:
 	move = ""
 	snag_warn = 0.0
 	_ship = null
+	_down = true
+	_cap_pos = e.position
 	if _label != null:
 		_label.visible = false
 	var fate := str(cfg.get("fate", ""))
 	_fled = fate == "fled"
 	if fate == "captured" or _fled:  # taken alive: the ship stays upright with a rope round it; fled: he runs off
 		_cap_t = CAPTURE_SHOW
-		_cap_pos = e.position
 		_cap_rot = 0.0 if land else e.heading + PI * 0.5
 		_cap_tex = e.tex
 		_cap_h = e.tex_h
 	run._show_banner(Loc.t("bm_" + fate), Loc.t(str(cfg.get("sub", ""))))
 	if run.bot:
 		print("BOT boss down fate=%s alive=%.0f windows=%d t=%.0f" % [cfg.get("fate", ""), _age, windows, run.time_total])
+
+
+## Campaign win: stay on the fallen flagship for a moment, then call go() once. Not for bots.
+func hold_end(go: Callable) -> bool:
+	if not _down or run.bot or _hold >= 0.0 or not is_inside_tree():
+		return false
+	_go = go
+	_hold = 0.0
+	var calm := bool(Save.get_v("low_fx", false))
+	run.projs_clear()
+	Fx.shake_amount = 0.0  # the killing blow's shake would last far longer in slow motion
+	if not calm:
+		Engine.time_scale = Fx.base_ts * HOLD_SLOW_SCALE
+	if run.cam != null:
+		run.cam.position = _cap_pos
+		if calm or not bool(Save.get_v("shake", true)):
+			run.cam.reset_smoothing()  # reduced motion: cut, no glide
+	if _cap_tex != null:  # the fight may have gone on (escorts, a quiz) since he fell
+		_cap_t = CAPTURE_SHOW
+	if run.bark_panel != null and run.bark_panel.visible:
+		run.bark_t = maxf(run.bark_t, HOLD_TIME + 1.0)  # the win line stays readable
+	_build_card()
+	_clear_stage()
+	set_process(true)
+	set_process_input(true)
+	return true
+
+
+func _process(delta: float) -> void:
+	if _hold < 0.0 or not _go.is_valid():
+		return
+	var real := minf(delta / maxf(Engine.time_scale, 0.01), 0.1)
+	_hold += real
+	# set every frame: a hit-stop still pending from the last blow would otherwise end the slow motion early
+	var slow := _hold < HOLD_SLOW and not bool(Save.get_v("low_fx", false))
+	Engine.time_scale = Fx.base_ts * (HOLD_SLOW_SCALE if slow else 1.0)
+	_cap_t = maxf(0.0, _cap_t - real)
+	if _hint != null:
+		_hint.modulate.a = 1.0 if _hold >= HOLD_SKIP else 0.0
+	if _hold >= HOLD_TIME:
+		_finish_hold()
+
+
+## During the hold every press is swallowed (no pause button under the card); after HOLD_SKIP one of them skips.
+func _input(event: InputEvent) -> void:
+	if _hold < 0.0 or not _go.is_valid():
+		return
+	if not (event is InputEventKey or event is InputEventMouseButton or event is InputEventScreenTouch or event is InputEventJoypadButton):
+		return
+	get_viewport().set_input_as_handled()
+	if not event.is_pressed() or event.is_echo() or _hold < HOLD_SKIP:
+		return
+	if event is InputEventMouseButton and (event as InputEventMouseButton).button_index > MOUSE_BUTTON_MIDDLE:
+		return  # the wheel is not a tap
+	_finish_hold()
+
+
+func _finish_hold() -> void:
+	var go := _go
+	_go = Callable()  # exactly once
+	Engine.time_scale = Fx.base_ts
+	set_process(false)
+	set_process_input(false)
+	go.call()
+
+
+func _exit_tree() -> void:
+	if _go.is_valid():  # left mid-hold
+		_go = Callable()
+		Engine.time_scale = Fx.base_ts
+
+
+## The HUD leaves the picture (the outro follows, nothing is restored) and toasts move right, off the banner.
+func _clear_stage() -> void:
+	if run.ui == null:
+		return
+	for c in run.ui.get_children():
+		if c != _card and c != run.bark_panel and c is CanvasItem:
+			(c as CanvasItem).visible = false
+	var box: Variant = Fx.main.get("toast_box") if Fx.main != null else null
+	if box is Control:  # main._swap puts it back
+		(box as Control).offset_left = 130.0
+		(box as Control).offset_right = 630.0
+		(box as Control).offset_top = 190.0
+
+
+## The fate banner, moved above the capture and kept until the outro.
+func _build_card() -> void:
+	if run.ui == null:
+		return
+	if run.banner != null:
+		run.banner.visible = false
+	var fate := str(cfg.get("fate", ""))
+	_card = VBoxContainer.new()
+	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_card.position = Vector2(run.W * 0.5 - 500.0, 24.0)
+	_card.custom_minimum_size = Vector2(1000, 0)
+	for row: Array in [[Loc.t("bm_" + fate), 44, UI.GOLD], [Loc.t(str(cfg.get("sub", ""))), 30, UI.PAPER], [Loc.t("bm_skip"), 20, UI.PAPER]]:
+		var l := UI.label(row[0], row[1], row[2], HORIZONTAL_ALIGNMENT_CENTER)
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		l.add_theme_color_override("font_outline_color", UI.INK)
+		l.add_theme_constant_override("outline_size", 10)
+		_card.add_child(l)
+		_hint = l
+	_hint.modulate.a = 0.0
+	run.ui.add_child(_card)
 
 
 ## Test bot: get out of warned shapes, otherwise stand so that a stake lies between the ship and the hero.
@@ -636,12 +754,14 @@ func _clear_ticks() -> void:
 
 # ---------------------------------------------------------------- drawing (world coordinates, on top of units)
 func overlay_active() -> bool:
-	return _cap_t > 0.0 or (_ship != null and is_instance_valid(_ship) and (state == "warn" or state == "act" or snag_warn > 0.0 or invuln_t > 0.0 or opening()))
+	return _cap_t > 0.0 or _hold >= 0.0 or (_ship != null and is_instance_valid(_ship) and (state == "warn" or state == "act" or snag_warn > 0.0 or invuln_t > 0.0 or opening()))
 
 
 func draw_overlay(o: Node2D) -> void:
 	if _cap_t > 0.0:
 		_draw_capture(o)
+	elif _hold >= 0.0:  # where he fell
+		_draw_ring(o, _cap_pos, 84.0, UI.GOLD)
 	if _ship == null or not is_instance_valid(_ship):
 		return
 	var p := _ship.position

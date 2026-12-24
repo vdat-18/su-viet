@@ -15,6 +15,8 @@ const VO_DIR := "res://assets/audio/vo/quiz/"
 const LETTERS := "ABCDEFGH"
 const OWN_UI := "res://src/data/ui/read_aloud.json"
 const EDGE := 8.0  # free space kept above and below the panel
+const GUARD_MS := 500  # a player still tapping dash must not answer unseen
+const SCROLL_STEP := 80
 
 var question: Dictionary = {}
 var title_key := "quiz_title"
@@ -32,6 +34,8 @@ var _panel: PanelContainer
 var _scroll: ScrollContainer  # everything but Continue
 var _body: VBoxContainer
 var _scroll_wait := 0  # frames left before scrolling to the feedback (the layout has to settle)
+var _cancel_down := false
+var _guard_until := 0  # 0 once Enter / Space / gamepad may press the focused button
 
 static var _own_ui: Dictionary = {}
 
@@ -102,7 +106,10 @@ static func speaker_icon(px: int) -> ImageTexture:
 
 
 func _ready() -> void:
-	set_process(false)
+	_guard_until = Time.get_ticks_msec() + GUARD_MS
+	var old := get_viewport().gui_get_focus_owner()
+	if old != null:  # a button behind the panel must not take Enter
+		old.release_focus()
 	# phones show the 1280x720 canvas at about half size
 	var compact: bool = bool(Save.get_v("touch", false)) or DisplayServer.is_touchscreen_available() or get_window().size.y < 500
 	if compact:
@@ -202,6 +209,7 @@ func _ready() -> void:
 	_next.visibility_changed.connect(_fit)
 	resized.connect(_fit)
 	_fit.call_deferred()
+	set_process(true)
 	if _speaker:
 		# stop reading as soon as the question closes (closed may also be emitted by run.gd's bot).
 		# Only panels with a recording do this, so other narration is not cut off.
@@ -239,10 +247,70 @@ func _fit() -> void:
 
 
 func _process(_delta: float) -> void:
-	_scroll_wait -= 1
-	if _scroll_wait <= 0:
+	if _guard_until > 0 and Time.get_ticks_msec() >= _guard_until and not _held():
+		_guard_until = 0
+		_focus_default()
+	if _scroll_wait > 0:
+		_scroll_wait -= 1
+		if _scroll_wait == 0:
+			_scroll.scroll_vertical = int(_fb.position.y)
+	if _guard_until == 0 and _scroll_wait <= 0:
 		set_process(false)
-		_scroll.scroll_vertical = int(_fb.position.y)
+
+
+func _held() -> bool:
+	return Input.is_action_pressed("ui_accept") or (InputMap.has_action("dash") and Input.is_action_pressed("dash"))
+
+
+## Keyboard / gamepad focus on what comes next, unless a control of the panel already has it.
+func _focus_default() -> void:
+	var fo := get_viewport().gui_get_focus_owner()
+	if fo != null and is_ancestor_of(fo) and fo.is_visible_in_tree() and not (fo is Button and (fo as Button).disabled):
+		return
+	if _done:
+		_next.grab_focus()
+	elif _conf_box != null:
+		(_conf_box.find_children("*", "Button", true, false)[0] as Button).grab_focus()
+	else:
+		for p in _buttons:
+			if not (p[1] as Button).disabled:
+				(p[1] as Button).grab_focus()
+				return
+
+
+## Guard against a held dash, and up / down reads a long explanation (Continue keeps the focus).
+func _input(event: InputEvent) -> void:
+	if not _done:
+		if _guard_until > 0 and event.is_action("ui_accept"):
+			get_viewport().set_input_as_handled()
+		return
+	var step := 0
+	if event.is_action_pressed("ui_down", true):
+		step = SCROLL_STEP
+	elif event.is_action_pressed("ui_up", true):
+		step = -SCROLL_STEP
+	if step == 0:
+		return
+	var was := _scroll.scroll_vertical
+	_scroll.scroll_vertical = was + step
+	if _scroll.scroll_vertical != was:
+		_scroll_wait = 0
+		get_viewport().set_input_as_handled()
+
+
+## Gamepad B / Esc leaves an answered question, on release: Esc is also "pause", which must see the panel
+## on the frame it goes down.
+func _unhandled_input(event: InputEvent) -> void:
+	if not _done:
+		return
+	if event.is_action_pressed("ui_cancel"):
+		_cancel_down = true
+	elif _cancel_down and event.is_action_released("ui_cancel"):
+		_cancel_down = false
+		closed.emit()
+	else:
+		return
+	get_viewport().set_input_as_handled()
 
 
 ## Opt-in pre-step: three star buttons, answers stay hidden until one is tapped or the step is skipped.
@@ -278,7 +346,6 @@ func _build_confidence(vb: VBoxContainer, qrow: Control) -> void:
 		(p[1] as Button).visible = false
 	if _hint:
 		_hint.visible = false
-	first.grab_focus.call_deferred()
 
 
 static func text_cfw(key: String) -> String:
@@ -290,14 +357,15 @@ func _rate(n: int) -> void:
 	if _conf_box == null:
 		return
 	_stars = n
+	_conf_box.hide()  # takes the star's focus with it
 	_conf_box.queue_free()
 	_conf_box = null
 	for p in _buttons:
 		(p[1] as Button).visible = true
 	if _hint:
 		_hint.visible = true
-	if not _buttons.is_empty():
-		((_buttons[0] as Array)[1] as Button).grab_focus()
+	_guard_until = 0
+	_focus_default()
 
 
 func _use_hint() -> void:
@@ -309,6 +377,8 @@ func _use_hint() -> void:
 		b.disabled = true
 		b.modulate.a = 0.45
 	_hint.disabled = true
+	if _guard_until == 0:
+		_focus_default()
 
 
 ## Keys 1-4 / A-D answer, Enter or Space continues.
@@ -325,6 +395,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			_rate(0)
 		return
 	if _done:
+		var fo := get_viewport().gui_get_focus_owner()
+		if fo != null and is_ancestor_of(fo):  # the focused button takes Enter / Space itself
+			return
 		if _next and _next.visible and (k.keycode == KEY_ENTER or k.keycode == KEY_KP_ENTER or k.keycode == KEY_SPACE):
 			get_viewport().set_input_as_handled()
 			closed.emit()
@@ -393,6 +466,9 @@ func _pick(i: int) -> void:
 			_fb.text += "\n[color=#3f6b3a]" + Loc.t("cfw_bonus") + "[/color]"
 		CL.record(ok, _stars)
 	_next.visible = true
+	_guard_until = 0
+	if is_inside_tree():
+		_next.grab_focus()
 	_scroll_wait = 3
 	set_process(true)
 	Sfx.play("good" if ok else "bad")

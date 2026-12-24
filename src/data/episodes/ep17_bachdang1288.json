@@ -257,8 +257,8 @@
      "en": "The Storyteller"
     },
     "text": {
-     "vi": "Ô Mã Nhi, chỉ huy thủy quân Nguyên, dẫn thuyền vào cửa sông.",
-     "en": "Omar, commander of the Yuan fleet, leads his ships into the river mouth."
+     "vi": "Ô Mã Nhi, chỉ huy thủy quân Nguyên, đang đưa hạm đội rút theo sông Bạch Đằng.",
+     "en": "Omar, commander of the Yuan fleet, is retreating with his ships down the Bach Dang River."
     }
    },
    {
@@ -268,8 +268,8 @@
      "en": "The Storyteller"
     },
     "text": {
-     "vi": "Ô Mã Nhi dẫn thuyền vào! Em nhớ trận 938 mình đã đánh chứ? Cũng sông này, cũng kế triều và cọc.",
-     "en": "Omar leads his ships in! Remember your battle of 938? The same river, the same trick of tide and stakes."
+     "vi": "Thuyền Ô Mã Nhi tới rồi! Em nhớ trận 938 mình đã đánh chứ? Cũng sông này, cũng kế triều và cọc.",
+     "en": "Omar's ships are here! Remember your battle of 938? The same river, the same trick of tide and stakes."
     },
     "after": "ep11_bachdang938"
    }
@@ -381,7 +381,7 @@
     },
     "text": {
      "vi": "Toàn thư chép: lúc triều lên, quân ta ra khiêu chiến rồi giả thua, giặc đuổi theo.",
-     "en": "The Toan thu records that at high tide our forces offered battle, feigned defeat, and the enemy chased."
+     "en": "The Toan thu records that as the tide rose our forces offered battle, feigned defeat, and the enemy gave chase."
     }
    }
   ],

@@ -103,6 +103,9 @@ func _ready() -> void:
 	if not goals.is_empty():  # first thing above the recap; it scrolls with it, so the buttons never move
 		rv.add_child(_goals_block(goals))
 		shop_in_goals = goals.any(func(g): return g["action"] == "shop")
+	var again_block := _look_again(args.get("missed", []))
+	if again_block != null:
+		rv.add_child(again_block)
 	if args.has("quiz_total"):  # real runs only: announce badges once
 		Badges.ensure_strings()
 		for id in Badges.take_new():
@@ -178,6 +181,30 @@ func _ready() -> void:
 			var how := WebShare.share(Loc.t("share_text") % [Loc.pick(ep.get("title", "")), int(args.get("stars", 0))])
 			if how == "copied":
 				Fx.main.toast(Loc.t("share_copied"), UI.GREEN), Vector2(130, 56)))
+
+
+## The quiz questions missed in this battle: question, right answer and the explanation; null when there is none.
+func _look_again(ids: Array) -> Control:
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 8)
+	for q: Dictionary in Data.quiz:
+		if not ids.has(str(q.get("id", ""))):
+			continue
+		var choices: Array = q.get("choices", [])
+		var i := int(q.get("answer", 0))
+		if i < 0 or i >= choices.size():
+			continue
+		var right := Loc.both(choices[i]).replace("[i]", "").replace("[/i]", "")
+		var rt := UI.rich("[b]%s[/b]\n[color=#3f6b3a]✔ %s[/color]\n%s" % [Loc.both(q.get("q", "")), right, Loc.both(q.get("explain", ""))], 20)
+		rt.custom_minimum_size = Vector2(640, 0)
+		vb.add_child(rt)
+	if vb.get_child_count() == 0:
+		vb.free()
+		return null
+	var head := UI.label(Loc.t("lm_look_again"), 26, UI.INDIGO)
+	vb.add_child(head)
+	vb.move_child(head, 0)
+	return vb
 
 
 ## The episode's made-up companion {who, name}, from its battle barks, then its story; Ông Sử when it has none.
