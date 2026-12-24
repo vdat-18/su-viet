@@ -259,6 +259,10 @@
   "vi": "Nhấn E / chuột phải để cắm cọc. Cọc sẽ chìm khi nước lên.",
   "en": "Press E / right-click to plant a stake. Stakes vanish under rising water."
  },
+ "hint_prep_t": {
+  "vi": "Chạm nút Cọc để cắm cọc. Cọc sẽ chìm khi nước lên.",
+  "en": "Tap Stake to plant a stake. Stakes vanish under rising water."
+ },
  "hint_rise": {
   "vi": "Dẫn thuyền địch bơi qua bãi cọc đang chìm!",
   "en": "Lead the enemy boats over the hidden stakes!"

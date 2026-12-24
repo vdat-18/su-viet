@@ -1,0 +1,13 @@
+{
+ "cmb_counter": {"vi": "Phản đòn!", "en": "Counter!"},
+ "cmb_special": {"vi": "Tuyệt kỹ", "en": "Special"},
+ "cmb_ready": {"vi": "Tuyệt kỹ!", "en": "Special!"},
+ "cmb_sp_cung": {"vi": "Mưa tên", "en": "Arrow rain"},
+ "cmb_sp_giao": {"vi": "Xông giáo", "en": "Spear charge"},
+ "cmb_sp_cheo": {"vi": "Quét sóng", "en": "Wave sweep"},
+ "cmb_tip_special": {"vi": "Tuyệt kỹ đã đầy (cách chơi trong game): bấm Q, cò phải tay cầm, hoặc chuột phải khi không cắm cọc.", "en": "Special is full (game mechanic): press Q, the right trigger, or right mouse where there are no stakes."},
+ "cmb_tip_special_t": {"vi": "Tuyệt kỹ đã đầy (cách chơi trong game): chạm nút Tuyệt kỹ.", "en": "Special is full (game mechanic): tap the Special button."},
+ "hint_waves_k": {"vi": "Chuột đánh · Space lướt · Q tuyệt kỹ · 1 2 3 ra lệnh", "en": "Mouse attack · Space dash · Q special · 1 2 3 orders"},
+ "hint_waves_t": {"vi": "Nút Đánh và Lướt · đầy thanh thì chạm Tuyệt kỹ · 1 2 3 ra lệnh", "en": "Hit and Dash buttons · tap Special when the bar is full · 1 2 3 orders"},
+ "tc_special": {"vi": "Tuyệt kỹ", "en": "Special"}
+}

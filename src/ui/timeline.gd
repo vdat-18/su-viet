@@ -153,6 +153,9 @@ func _card(ep: Dictionary) -> Control:
 	if not unlocked:
 		img.modulate = Color(0.35, 0.35, 0.4)
 	vb.add_child(img)
+	var seal := seal_text(str(ep["id"]))
+	if seal != "":  # laid over the picture so the card keeps its size
+		img.add_child(_seal_plate(seal))
 	vb.add_child(UI.label(Loc.pick(ep.get("year", "")), 20, UI.RED))
 	var t := UI.label(Loc.pick(ep.get("title", "")), 20, UI.INK)
 	t.custom_minimum_size = Vector2(220, 46)
@@ -174,6 +177,33 @@ func _card(ep: Dictionary) -> Control:
 		Sfx.play("click")
 		_select(ep))
 	pn.add_child(b)
+	return pn
+
+
+## "Hard · Side ✓ · 221 s" from the save key "seals" (written by results.gd); "" when there is nothing to show.
+static func seal_text(ep_id: String) -> String:
+	var all: Variant = Save.get_v("seals", {})
+	var s: Variant = (all as Dictionary).get(ep_id) if all is Dictionary else null
+	if not (s is Dictionary):
+		return ""
+	var parts: PackedStringArray = []
+	var diff := str(s.get("best_diff", ""))
+	if diff == "hard" or diff == "hero":
+		parts.append(Loc.t("goal_seal_" + diff))
+	if bool(s.get("side", false)):
+		parts.append(Loc.t("goal_seal_side"))
+	if int(s.get("best_time", 0)) > 0:
+		parts.append(Loc.t("goal_seal_time") % int(s["best_time"]))
+	return " · ".join(parts)
+
+
+func _seal_plate(text: String) -> Control:
+	var pn := PanelContainer.new()
+	pn.add_theme_stylebox_override("panel", UI.box(Color(UI.PAPER, 0.94), UI.INK, 6, 1, 3))
+	pn.add_child(UI.label(text, 14, UI.INK, HORIZONTAL_ALIGNMENT_CENTER, false))
+	pn.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pn.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 3)
+	pn.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	return pn
 
 

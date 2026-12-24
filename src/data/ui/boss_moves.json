@@ -1,0 +1,16 @@
+{
+	"bm_design": {"vi": "Chiêu thức là thiết kế của trò chơi", "en": "Moves are game design"},
+	"bm_tip": {"vi": "Đứng sau một cọc để thuyền lớn lao qua đó, rồi né sang bên!", "en": "Stand behind a stake so the flagship rams across it, then step aside!"},
+	"bm_phase2": {"vi": "Thuyền chỉ huy vùng thoát!", "en": "The flagship breaks free!"},
+	"bm_phase2_sub": {"vi": "Nhử nó vào cọc lần nữa", "en": "Lure it onto the stakes again"},
+	"bm_phase3": {"vi": "Trận chiến quyết liệt!", "en": "The fight turns fierce!"},
+	"bm_phase3_sub": {"vi": "Cố lên, lại nhử nó vào cọc!", "en": "Nearly there: snag it again!"},
+	"bm_bark_who": {"vi": "Ông Sử", "en": "The Storyteller"},
+	"bm_bark_phase": {"vi": "Cọc vẫn còn đó. Đứng sau cọc, chờ thuyền lao tới!", "en": "The stakes are still there. Stand behind one and wait for the charge!"},
+	"bm_drum": {"vi": "Trống thúc! Đánh mạnh để ngắt", "en": "War drum! Hit hard to stop it"},
+	"bm_interrupt": {"vi": "Ngắt nhịp trống!", "en": "Drum broken!"},
+	"bm_slain": {"vi": "Chủ tướng tử trận", "en": "The commander has fallen"},
+	"bm_captured": {"vi": "Bắt sống", "en": "Taken alive"},
+	"bm_captured_sub": {"vi": "Ô Mã Nhi bị bắt sống", "en": "Omar is taken prisoner"},
+	"bm_slain_sub": {"vi": "Lưu Hoằng Tháo tử trận", "en": "Liu Hongcao died in the battle"}
+}

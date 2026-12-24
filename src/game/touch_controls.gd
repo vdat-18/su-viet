@@ -5,7 +5,14 @@ var move_vec := Vector2.ZERO
 var attack_down := false
 var dash_pressed := false
 var stake_pressed := false
+var special_pressed := false
+var special_ready := false:          # run.gd: the meter is full
+	set(v):
+		if v != special_ready:
+			special_ready = v
+			queue_redraw()
 var show_stake := true
+var gate := Callable()               # run.gd: false while no battle input is wanted (modal, pause, intro)
 
 var _stick_id := -1
 var _stick_origin := Vector2.ZERO
@@ -58,11 +65,13 @@ func _btn(name: String) -> Vector3:
 	var rs := _r(66.0)
 	var ax := s.x - m.z - ra - 40.0
 	var ay := s.y - m.w - ra - 40.0
+	var rsp := _r(48.0)
 	var v := Vector3.ZERO
 	match name:
 		"attack": v = Vector3(ax, ay, ra)
 		"dash": v = Vector3(ax - ra - rd - 24.0, s.y - m.w - rd - maxf(0.0, 24.0 - (rd - 66.0)), rd)
 		"stake": v = Vector3(s.x - m.z - rs - 34.0, ay - ra - rs - 24.0, rs)
+		"special": v = Vector3(ax - ra - rd - 24.0, s.y - m.w - rd - maxf(0.0, 24.0 - (rd - 66.0)) - rd - rsp - 24.0, rsp)  # above dash
 	if v != Vector3.ZERO and Keymap.touch_left_handed():
 		v.x = s.x - v.x
 	return v
@@ -82,10 +91,19 @@ func _hit(name: String, p: Vector2) -> bool:
 	return p.distance_to(Vector2(b.x, b.y)) <= b.z + 12.0
 
 
+## Drop presses nobody has consumed yet, so they cannot fire in the next wave.
+func clear_presses() -> void:
+	dash_pressed = false
+	stake_pressed = false
+	special_pressed = false
+
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		var p: Vector2 = event.position
 		if event.pressed:
+			if gate.is_valid() and not bool(gate.call()):
+				return  # this tap belongs to a card, quiz or pause button (releases below still count)
 			if _hit("attack", p):
 				Haptics.tap()
 				attack_down = true
@@ -96,6 +114,10 @@ func _input(event: InputEvent) -> void:
 			elif show_stake and _hit("stake", p):
 				Haptics.tap()
 				stake_pressed = true
+			elif _hit("special", p):
+				if special_ready:
+					Haptics.tap()
+					special_pressed = true
 			elif (p.x < _size_v().x * 0.5) != Keymap.touch_left_handed() and _stick_id == -1:
 				_stick_id = event.index
 				_stick_origin = p
@@ -123,17 +145,23 @@ func _draw() -> void:
 		draw_circle(_stick_origin + move_vec * 90.0, 36.0, Color(0.72, 0.2, 0.12, 0.7))
 	else:
 		draw_arc(_stick_home(), 90.0, 0.0, TAU, 40, Color(ink, 0.25), 3.0)
-	for n in ["attack", "dash", "stake"]:
+	for n in ["attack", "dash", "stake", "special"]:
 		if n == "stake" and not show_stake:
 			continue
 		var b := _btn(n)
 		var c := Vector2(b.x, b.y)
 		var col := Color(0.72, 0.2, 0.12, 0.55) if n == "attack" else (Color(0.17, 0.23, 0.4, 0.55) if n == "dash" else Color(0.85, 0.63, 0.17, 0.6))
+		if n == "special":
+			col = Color(0.93, 0.7, 0.12, 0.45) if special_ready else Color(0.3, 0.25, 0.2, 0.3)  # see-through: boats pass under it
 		draw_circle(c, b.z, col)
 		draw_arc(c, b.z, 0.0, TAU, 40, ink, 4.0)
+		if n == "special" and special_ready:
+			draw_arc(c, b.z - 5.0, 0.0, TAU, 40, Color(1.0, 0.85, 0.3), 6.0)
 		var f: Font = UI.FONT_STRONG
 		var label := Loc.t("tc_" + n)
 		var sz := 26
+		if n == "special":
+			sz = 22
 		var w := f.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x
 		draw_string_outline(f, c + Vector2(-w * 0.5, 9), label, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, 6, UI.INK)
 		draw_string(f, c + Vector2(-w * 0.5, 9), label, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, UI.PAPER)

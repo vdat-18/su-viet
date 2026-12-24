@@ -186,7 +186,7 @@ func _build() -> void:
 	var yr := UI.label(Loc.pick(run.ep.get("year", "")), 20, Color(UI.INK, 0.75), HORIZONTAL_ALIGNMENT_LEFT, false)
 	yr.size_flags_vertical = Control.SIZE_SHRINK_END
 	head.add_child(yr)
-	var gap := Control.new()  # one-tap difficulty chip (key D), saved like the settings selector
+	var gap := Control.new()  # one-tap difficulty chip (key T; D moves right), saved like the settings selector
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(gap)
 	_chip = UI.button("", func(): _cycle_difficulty(); _after_click(), Vector2(260, 56))
@@ -336,7 +336,7 @@ func _input(event: InputEvent) -> void:
 			_select(CHOICES[1])
 		KEY_3, KEY_KP_3:
 			_select(CHOICES[2])
-		KEY_D:
+		KEY_T:  # not a movement key: a player still holding WASD on a retry must not change the difficulty
 			_cycle_difficulty()
 		KEY_P:
 			if _coop_chip == null:

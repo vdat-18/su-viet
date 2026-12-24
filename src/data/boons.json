@@ -1,0 +1,24 @@
+{
+"boons": [
+{"id": "lua_finisher", "tags": ["lua"], "rarity": "common", "name": {"vi": "Đòn bén lửa", "en": "Kindling blow"}, "desc": {"vi": "Đòn kết liễu làm địch bỏng: 10 sát thương mỗi giây trong 3 giây.", "en": "Finisher hits burn: 10 damage per second for 3 s."}},
+{"id": "lua_dash", "tags": ["lua"], "rarity": "common", "name": {"vi": "Vệt tàn lửa", "en": "Ember trail"}, "desc": {"vi": "Mỗi lần lướt để lại 4 đốm lửa, 12 sát thương mỗi giây trong 2 giây.", "en": "Each dash leaves 4 fire patches, 12 damage per second for 2 s."}},
+{"id": "lua_spread", "tags": ["lua"], "rarity": "common", "name": {"vi": "Lửa bén lan", "en": "Catching fire"}, "desc": {"vi": "Địch đang bỏng gục xuống sẽ làm cháy kẻ đứng gần.", "en": "A burning enemy that falls ignites those nearby."}, "need": ["burn"]},
+{"id": "lua_special", "tags": ["lua"], "rarity": "rare", "name": {"vi": "Biển lửa", "en": "Sea of flame"}, "desc": {"vi": "Tuyệt kỹ đốt mọi thứ trúng phải. Bỏng gây gấp đôi.", "en": "The special ignites all it hits. Burns deal double."}},
+{"id": "song_knock", "tags": ["song"], "rarity": "common", "name": {"vi": "Sóng đẩy", "en": "Surging push"}, "desc": {"vi": "Đẩy lùi mạnh hơn 50%.", "en": "Knockback +50%."}},
+{"id": "song_crash", "tags": ["song"], "rarity": "common", "name": {"vi": "Sóng xô", "en": "Crashing waves"}, "desc": {"vi": "Địch bị hất văng trúng kẻ khác hoặc cọc: cả hai chịu 20 sát thương.", "en": "An enemy flung into another or a stake: both take 20 damage."}},
+{"id": "song_crush", "tags": ["song"], "rarity": "common", "name": {"vi": "Nước xiết", "en": "Undertow"}, "desc": {"vi": "Địch đang choáng hoặc mắc kẹt chịu thêm 35% sát thương.", "en": "Staggered or stuck enemies take +35% damage."}},
+{"id": "song_ring", "tags": ["song"], "rarity": "rare", "name": {"vi": "Sóng dội", "en": "Echoing wave"}, "desc": {"vi": "Đòn kết liễu dội thêm một vòng sóng sau đó (15 sát thương).", "en": "Finishers release a second ring shortly after (15 damage)."}},
+{"id": "trong_combo", "tags": ["trong"], "rarity": "common", "name": {"vi": "Hồi trống trận", "en": "Rolling drum"}, "desc": {"vi": "Cứ 10 đòn liên hoàn: sóng chấn động 18 sát thương, làm choáng.", "en": "Every 10 combo: a shockwave, 18 damage and a stagger."}},
+{"id": "trong_rally", "tags": ["trong"], "rarity": "common", "name": {"vi": "Trống thúc quân", "en": "Rallying beat"}, "desc": {"vi": "Sau tuyệt kỹ, đồng đội đánh mạnh hơn 40% trong 5 giây.", "en": "After your special, allies deal +40% for 5 s."}},
+{"id": "trong_meter", "tags": ["trong"], "rarity": "common", "name": {"vi": "Nhịp trống vang", "en": "Steady beat"}, "desc": {"vi": "Thanh tuyệt kỹ đầy nhanh hơn 35%.", "en": "The special meter fills 35% faster."}},
+{"id": "trong_cadence", "tags": ["trong"], "rarity": "rare", "name": {"vi": "Trống dồn", "en": "Drum roll"}, "desc": {"vi": "Đòn kết liễu đến sớm hơn một nhịp.", "en": "Finishers come one attack sooner."}},
+{"id": "bong_counter", "tags": ["bong"], "rarity": "common", "name": {"vi": "Bóng phản đòn", "en": "Shadow riposte"}, "desc": {"vi": "Đòn phản công sau khi né chuẩn gây x3 thay vì x2.", "en": "The counter after a perfect dodge deals x3 instead of x2."}},
+{"id": "bong_refresh", "tags": ["bong"], "rarity": "common", "name": {"vi": "Bóng lướt tiếp", "en": "Slipping shadow"}, "desc": {"vi": "Hạ địch trong 1,5 giây sau khi lướt: lướt lại được ngay.", "en": "A kill within 1.5 s of a dash resets the dash."}},
+{"id": "bong_strike", "tags": ["bong"], "rarity": "common", "name": {"vi": "Bóng đánh úp", "en": "Shadow strike"}, "desc": {"vi": "Đòn đánh ngay sau lướt gây x2,2 thay vì x1,6.", "en": "The dash strike deals x2.2 instead of x1.6."}},
+{"id": "bong_ward", "tags": ["bong"], "rarity": "rare", "name": {"vi": "Bóng hộ thân", "en": "Shadow ward"}, "desc": {"vi": "Né chuẩn hồi 6 máu và phóng ra 8 mũi ảnh.", "en": "A perfect dodge heals 6 and looses 8 shadow darts."}},
+{"id": "duo_lua_song", "tags": ["lua", "song"], "rarity": "duo", "name": {"vi": "Lửa gặp sóng", "en": "Flame on the wave"}, "desc": {"vi": "Địch đang bỏng mà mắc kẹt hoặc bị hất văng chịu bỏng gấp ba.", "en": "Burning enemies that are stuck or flung burn three times as hard."}},
+{"id": "duo_lua_trong", "tags": ["lua", "trong"], "rarity": "duo", "name": {"vi": "Trống lửa", "en": "Fire drum"}, "desc": {"vi": "Sóng chấn động của trống làm địch bốc cháy.", "en": "The drum shockwave ignites."}, "need": ["shock"]},
+{"id": "duo_song_trong", "tags": ["song", "trong"], "rarity": "duo", "name": {"vi": "Trống sóng", "en": "Tidal drum"}, "desc": {"vi": "Sóng chấn động của trống hất văng địch rất xa.", "en": "The drum shockwave flings enemies far."}, "need": ["shock"]},
+{"id": "duo_bong_lua", "tags": ["bong", "lua"], "rarity": "duo", "name": {"vi": "Bóng lửa", "en": "Flame shadow"}, "desc": {"vi": "Né chuẩn bùng vòng lửa: 20 sát thương và làm cháy.", "en": "A perfect dodge bursts into a fire ring: 20 damage and a burn."}}
+]
+}

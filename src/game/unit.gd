@@ -5,6 +5,7 @@ extends Node2D
 const Cosmetic := preload("res://src/game/cosmetic.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
 const Pal := preload("res://src/core/palette.gd")
+const CombatLogic := preload("res://src/core/combat_logic.gd")
 
 var kind := "light"
 var team := 1                  # 0 = player side, 1 = enemy
@@ -38,6 +39,15 @@ var fog_alpha := 1.0
 var retreating := false
 var face := 1.0                # land sprites: 1 = facing right, -1 = facing left
 var armor := 0.0               # damage reduction while NOT stuck on a stake
+# attack telegraphs and hit weight (src/core/combat_logic.gd); run.gd sets and counts them, this node only draws them
+var wind_t := 0.0              # wind-up time left; 0 = not winding up
+var wind_max := 0.0
+var wind_kind := ""            # "archer" (aim line) or "heavy" (slam circle)
+var aim_at := Vector2.ZERO     # world point an archer aims at
+var stagger_t := 0.0           # no moving, no attacking
+var recover_t := 0.0           # heavy: standing still after a slam
+var slam_cd := 0.0
+var squash_t := 0.0            # short squash after a hit
 
 
 # What _draw() depends on, as last drawn. A unit that stands still with nothing changing is not redrawn.
@@ -50,15 +60,17 @@ var _d_tex: Texture2D = null
 var _d_tex_h := -1.0
 var _d_radius := -1.0
 var _d_moving := false
+var _d_wind := 0.0
 
 
 func _process(delta: float) -> void:
-	var animating := flash > 0.0 or stuck_t > 0.0   # flash fades, a stuck boat wobbles: redraw every frame
+	var animating := flash > 0.0 or stuck_t > 0.0 or wind_t > 0.0 or squash_t > 0.0   # these change every frame
+	squash_t = maxf(0.0, squash_t - delta)
 	flash = maxf(0.0, flash - delta * 4.0)
 	var moving := land and vel.length_squared() > 625.0   # walking bob / step is Time-based: 30 Hz is plenty
 	var dirty := animating or moving != _d_moving or (moving and (Engine.get_process_frames() & 1) == 0) \
 			or hp != _d_hp or max_hp != _d_max_hp or fog_alpha != _d_fog or heading != _d_head \
-			or tex != _d_tex or tex_h != _d_tex_h or radius != _d_radius or tint != _d_tint
+			or tex != _d_tex or tex_h != _d_tex_h or radius != _d_radius or tint != _d_tint or wind_t != _d_wind
 	if not dirty:
 		return
 	_d_hp = hp
@@ -70,6 +82,7 @@ func _process(delta: float) -> void:
 	_d_tex_h = tex_h
 	_d_radius = radius
 	_d_moving = moving
+	_d_wind = wind_t
 	queue_redraw()
 
 
@@ -97,14 +110,15 @@ func _draw() -> void:
 	var tilt := 0.0
 	if is_stuck():
 		tilt = sin(Time.get_ticks_msec() * 0.03) * 0.06
+	var sq := Vector2(1.18, 0.85) if squash_t > 0.0 else Vector2.ONE
 	if land and tex:
 		# standing character art: keep it upright, face left/right, and bob while walking
 		if absf(cos(heading)) > 0.15:
 			face = -1.0 if cos(heading) < 0.0 else 1.0
 		var bob := absf(sin(Time.get_ticks_msec() * 0.014)) * 4.0 if vel.length() > 25.0 else 0.0
-		draw_set_transform(Vector2(0, -bob), tilt, Vector2(face, 1.0))
+		draw_set_transform(Vector2(0, -bob), tilt, Vector2(face, 1.0) * sq)
 	else:
-		draw_set_transform(Vector2.ZERO, rot + tilt, Vector2.ONE)
+		draw_set_transform(Vector2.ZERO, rot + tilt, sq)
 	if tex:
 		var s := tex_h / float(tex.get_height())
 		var sz := Vector2(tex.get_width(), tex.get_height()) * s
@@ -115,6 +129,8 @@ func _draw() -> void:
 		DrawKit.disc(self, Vector2.ZERO, radius, Color(tint, a))
 		draw_line(Vector2.ZERO, Vector2(0, -radius * 1.4), Color(0, 0, 0, a), 3.0)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	if wind_t > 0.0:
+		_draw_telegraph(a)
 	if is_stuck():
 		DrawKit.circle_line(self, Vector2.ZERO, radius + 6.0, Color(Pal.pick("bad", Color(0.85, 0.15, 0.1)), 0.9 * a), 4.0, 24)
 		for i in 3:
@@ -125,3 +141,17 @@ func _draw() -> void:
 		var y := -tex_h * 0.5 - 12.0
 		draw_rect(Rect2(-w * 0.5, y, w, 6.0), Color(0, 0, 0, 0.6))
 		draw_rect(Rect2(-w * 0.5, y, w * clampf(hp / max_hp, 0.0, 1.0), 6.0), Pal.pick("bad", Color(0.85, 0.2, 0.15)) if team == 1 else Pal.pick("ok", Color(0.3, 0.7, 0.3)))
+
+
+## Flat shapes only (no particles): an archer's aim line, or the circle a heavy is about to slam, filling up.
+func _draw_telegraph(a: float) -> void:
+	var red: Color = Pal.pick("bad", Color(0.85, 0.15, 0.1))
+	var k := 1.0 - clampf(wind_t / maxf(wind_max, 0.01), 0.0, 1.0)
+	if wind_kind == "heavy":
+		DrawKit.disc(self, Vector2.ZERO, CombatLogic.SLAM_R * k, Color(red, 0.28 * a))
+		DrawKit.circle_line(self, Vector2.ZERO, CombatLogic.SLAM_R, Color(0.1, 0.05, 0.02, 0.7 * a), 5.0, 32)
+		DrawKit.circle_line(self, Vector2.ZERO, CombatLogic.SLAM_R, Color(red, 0.95 * a), 2.5, 32)
+	else:
+		var to := aim_at - position
+		var locked := wind_t <= CombatLogic.AIM_LOCK
+		draw_line(to.limit_length(radius), to, Color(red, (0.95 if locked else 0.55) * a), 3.0 if locked else 1.5)

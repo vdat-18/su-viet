@@ -7,11 +7,31 @@ const CL := preload("res://src/ui/classroom.gd")
 const Badges := preload("res://src/core/badges.gd")
 const PT := preload("res://src/core/playtest.gd")
 const WebShare := preload("res://src/core/webshare.gd")
+const Goals := preload("res://src/core/goals_logic.gd")
+const Diff := preload("res://src/core/difficulty.gd")
+
+const GUARD_MS := 900  # Space is also the dash key: a player still dashing must not skip this screen
+const REPRESS_MS := 400
 
 var args: Dictionary = {}
+var _guard_until := 0
+
+
+## ui_accept (Space, Enter, gamepad A) is swallowed for a moment; a press or a held key in that time starts a
+## shorter wait, so it only counts after the player lets go. No _process: this screen stays idle.
+func _input(event: InputEvent) -> void:
+	if not event.is_action("ui_accept"):
+		return
+	var now := Time.get_ticks_msec()
+	if now >= _guard_until:
+		return
+	if event.is_pressed():
+		_guard_until = maxi(_guard_until, now + REPRESS_MS)
+	get_viewport().set_input_as_handled()
 
 
 func _ready() -> void:
+	_guard_until = Time.get_ticks_msec() + GUARD_MS
 	CL.ensure_strings()
 	if OS.is_debug_build() and OS.get_cmdline_user_args().has("--demo-class"):  # dev screenshot: a won battle inside a pretend lesson
 		CL.demo_state(self)
@@ -23,6 +43,7 @@ func _ready() -> void:
 	if counted:
 		counted = PT.record_run(str(args.get("episode", "")), bool(args.get("win", false)), int(args.get("time", 0)))
 	Music.play("win" if win else "lose")
+	var goals := _goals()  # also stores the seals
 	var ep := Data.episode(str(args.get("episode", "")))
 	var content := UI.page(self, Loc.t("results_win") if win else Loc.t("results_lose"), "timeline")
 	var hb := HBoxContainer.new()
@@ -69,6 +90,11 @@ func _ready() -> void:
 	rv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rv.add_theme_constant_override("separation", 10)
 	sc.add_child(rv)
+	sc.custom_minimum_size = Vector2(0, 96)  # the goals stay readable even with the class code under them
+	var shop_in_goals := false
+	if not goals.is_empty():  # first thing above the recap; it scrolls with it, so the buttons never move
+		rv.add_child(_goals_block(goals))
+		shop_in_goals = goals.any(func(g): return g["action"] == "shop")
 	if args.has("quiz_total"):  # real runs only: announce badges once
 		Badges.ensure_strings()
 		for id in Badges.take_new():
@@ -117,8 +143,17 @@ func _ready() -> void:
 	var nxt: Dictionary = Data.next_episode(str(ep["id"])) if win else {}
 	if not nxt.is_empty():
 		btns.add_child(UI.primary(UI.button(Loc.t("btn_next_ep") + " >", func(): Fx.goto("story", {"episode": str(nxt["id"]), "beats": "intro", "then": "run"}), Vector2(220, 56))))
-	var retry := UI.button(Loc.t("btn_retry"), func(): Fx.goto("run", {"episode": ep["id"]}), Vector2(150, 56))
+	var again := {"episode": ep["id"]}
+	var played := str(args.get("difficulty", ""))
+	if played != "" and played != Diff.current():  # started from a "try Hard" button: retry the same way
+		again["difficulty"] = played
+	var retry := UI.button(Loc.t("btn_retry"), func(): Fx.goto("run", again), Vector2(150, 56))
 	btns.add_child(UI.primary(retry) if nxt.is_empty() else retry)
+	# the main action holds the first focus (after keynav's own deferred pick)
+	var main_btn: Button = btns.get_child(0) if not nxt.is_empty() else retry
+	main_btn.grab_focus.call_deferred()
+	if args.has("quiz_total") and not shop_in_goals and Goals.shop_offer(Data.perms, _snapshot()).get("affordable", false):
+		btns.add_child(UI.button(Loc.t("btn_shop"), func(): Fx.goto("shop"), Vector2(120, 56)))
 	if win:
 		btns.add_child(UI.button(Loc.t("btn_codex"), func(): Fx.goto("codex", {"back": "timeline", "episode": ep["id"]}), Vector2(130, 56)))
 	else:
@@ -133,6 +168,49 @@ func _ready() -> void:
 			var how := WebShare.share(Loc.t("share_text") % [Loc.pick(ep.get("title", "")), int(args.get("stars", 0))])
 			if how == "copied":
 				Fx.main.toast(Loc.t("share_copied"), UI.GREEN), Vector2(130, 56)))
+
+
+func _snapshot() -> Dictionary:
+	return {"merit": int(Save.get_v("merit", 0)), "perm": Save.get_v("perm", {}), "unlocks": Save.get_v("unlocks", []), "seals": Save.get_v("seals", {})}
+
+
+## Ranked goals for this result (empty for anything that is not a real battle); keeps the episode seals.
+func _goals() -> Array:
+	if not args.has("quiz_total"):
+		return []
+	var out := Goals.compute(args, _snapshot(), Data.perms)
+	if Goals.is_campaign(args) and not Data.episode(str(args.get("episode", ""))).is_empty():
+		Save.set_v("seals", out["seals"])
+		Save.save()
+	return out["goals"]
+
+
+func _goals_block(goals: Array) -> Control:
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 6)
+	vb.custom_minimum_size = Vector2(640, 0)
+	vb.add_child(UI.label(Loc.t("goal_title"), 24, UI.INDIGO))
+	for g: Dictionary in goals:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 12)
+		vb.add_child(row)
+		var texts := VBoxContainer.new()
+		texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(texts)
+		var lines: Array = g["lines"]
+		for i in lines.size():
+			var vals: Array = (lines[i][1] as Array).map(func(v): return Loc.pick(v) if v is Dictionary else v)
+			var text := Loc.t(str(lines[i][0]))
+			if not vals.is_empty():
+				text = text % vals
+			texts.add_child(UI.label(("• " if i == 0 else "   ") + text, 20, UI.RED if g["type"] == "cause" and i == 0 else UI.INK))
+		if g["action"] == "shop":
+			row.add_child(UI.button(Loc.t("btn_shop"), func(): Fx.goto("shop"), Vector2(150, 56)))
+		elif g["action"] == "difficulty":
+			var d := str(g["difficulty"])
+			var run_args := {"episode": str(args.get("episode", "")), "difficulty": d}
+			row.add_child(UI.button(Loc.t("goal_btn_" + d), func(): Fx.goto("run", run_args), Vector2(190, 56)))
+	return UI.panel(vb)
 
 
 ## Optional, skippable feedback for the teacher's playtest data: difficulty (3 buttons) and fun (2 buttons).

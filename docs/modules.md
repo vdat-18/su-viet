@@ -63,6 +63,45 @@ Switch on: Save `coop` (settings tick; briefing chip, key P), `args.coop`, or `-
 - Quiz, upgrade choice, stars (P1 hp), merit, campaign progress and the results screen are unchanged (the quiz is answered by whoever uses the mouse / P1 keys).
 Keys: `Keymap.ACTIONS_P2` (+ `p2_defaults`, `is_p2`, `act_label`) live in the same `km_keys` save dictionary as P1's (old saves just get the defaults) and are conflict-checked only among themselves; `Keymap.apply(data, true)` / `apply_coop()` (called by `coop.setup`) drops from P1 every key P2 uses and makes Shift / Ctrl left-only for P1 / right-only for P2 (key location); P1's gamepad events are pinned to device 0. `coop._exit_tree` calls `Keymap.apply_saved()`. The keymap screen has a "Player 2" section. Test: `bash tools/godot.sh --headless --path . --quit-after 6000 -- --scene=run --ep=ep01_hongbang --bot --botquit --ts=8 --coop` (prints `BOT coop ...` on downs / revives).
 
+## Combat feel and the build / boss / target hooks
+
+Rules and numbers are pure in `src/core/combat_logic.gd` (`tests/combat_logic_tests.gd`), strings in `src/data/ui/combat.json`. These are game mechanics, not history. In short: every 5th arrow / 3rd spear or oar attack is a finisher (chain resets after 1.2 s); an attack within 0.30 s after a dash is a dash strike; a hit in the first 0.12 s of a dash is a perfect dodge (next attack x2), a dash blocks every hit; the special meter (0-100, kept between waves) is spent with action `special` (Q, right trigger, right mouse where there are no stakes, or the touch button); archers and heavies wind up before shooting / slamming, a limited number at once.
+
+### Modules
+
+| Module | File | When loaded |
+|---|---|---|
+| `run.boons` | `src/game/boons.gd` | unless `boss_only` or a mutator challenge |
+| `run.bossctl` | `src/game/flagship_boss.gd` | episode has `mode.boss` and the module's `active() -> bool` is true (otherwise freed) |
+| `run.watch` | `src/game/target_watch.gd` | there is a defend target; self-drawing, gets no hooks |
+
+They are attached after the HUD exists (`setup(run)`). `boons` and `bossctl` also get all the common hooks above (`update`, `on_spawn`, `on_kill`, `on_wave_start`, `draw_world`, `draw_overlay` with optional `overlay_active()`). Every call is guarded by `has_method`; with the files absent nothing changes.
+
+### Events (sent to every module through `_hook`)
+
+| Event | Notes |
+|---|---|
+| `on_hit(e, dmg, info)` | `info = {src: "arrow" / "melee" / "special" / "ally" / "stake" / "boon", finisher: bool, dash_strike: bool}` (hero attacks also carry `meter: true`). Sent before the kill check; a handler may damage `e` again (`_kill` runs once). Stake damage over time sends none. |
+| `on_dash(from, dir)` / `on_dash_end()` | |
+| `on_perfect_dodge()` / `on_special(weapon)` | |
+| `on_impale(e, stake)` / `on_combo(n)` | |
+
+To damage from a card call `run._damage_enemy(e, dmg, from_ally, false, {"src": "boon"})`: no combo, no meter. New parameters of `_damage_enemy` go at the end with a default (army.gd counts them).
+
+Unit fields modules may read or set: `stagger_t` (no moving or attacking; cancels a wind-up), `wind_t`, `wind_kind`, `knock`.
+
+### `boons` queries
+
+`damage_mul(e, info) -> float`, `knock_mul()`, `finisher_every(base) -> int`, `meter_mul()`, `counter_mul(base)`, `dash_strike_mul(base)`, `offer(pool, taken, ctx) -> Array` (up to 3 cards; `ctx = {group, tide, land, melee, weapon}`; replaces the shuffle), `on_take(card)`, `decorate_panel(panel, pool, taken, ctx)` (before the panel is added), `wants_opening_pick() -> bool` (one card before wave 1; not asked in endless, short or before the controls practice).
+
+### `bossctl` queries
+
+`owns(e) -> bool`; `think(e, delta, goal) -> Vector2` (replaces `_boss_ai`; the result is the velocity, no lerp, squad or rule steering; not called while snagged); `clamp_damage(e, d) -> float` (owned bosses: `_damage_enemy` and both stake damage paths); `stuck_time(e, base)`; `phase_seconds(phase, base)`; `allow_retreat(e) -> bool`; `bot_goal() -> Vector2` (`Vector2.INF` = none).
+
+### Result fields added by `_end_run`
+
+`hp_frac`, `cause` ("hero" / "target" / "line" / "rule" / ""), `boss_hp_frac` (-1 = the boss never appeared), `best_combo`, `perfect_dodges`.
+
 ## Useful run.gd state
 
 `run.player`, `run.enemies`, `run.army` (`allies`, `command()`), `run.terrain` (`is_hidden(p)`, `cover(p)`, `push_out(p, r)`, `entry_points()`), `run.squads`, `run.boss`, `run.target`, `run.cycle`, `run.cycles`, `run.time_total`, `run.WW/WH`, `run.bot`, `run.land`, `run.fog`. Helpers: `run._float_text(p, text, color)`, `run._particle(p, color, n)`, `run._spawn(kind, at)`, `run._kill(e)`, `run._end_run(win)`, `Fx.main.toast(text, color)`, `Sfx.play(name)`, `UI.GOLD / UI.RED / UI.GREEN / UI.PAPER / UI.INK`.

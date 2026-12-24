@@ -1,0 +1,580 @@
+extends Node2D
+## The flagship fight of Bach Dang 938 and 1288 (src/data/bosses.json): three phases, readable moves, and a ram that
+## the player can bait into the stakes. Implements the boss hooks of run.gd (docs/modules.md). Rules: src/core/boss_moves.gd.
+## The moves are game design, not history. Outcomes follow the chronicles: Liu Hongcao dies, Omar is taken alive.
+
+const Moves := preload("res://src/core/boss_moves.gd")
+const DrawKit := preload("res://src/game/draw_kit.gd")
+const Pal := preload("res://src/core/palette.gd")
+
+const DATA_PATH := "res://src/data/bosses.json"
+const HELPER_DMG := 0.8          # same as run.gd: "Ông Sử's help" softens enemy damage
+const RAM_SPEED := 540.0
+const RAM_DMG := 20.0
+const BOLT_DMG := 9.0
+const RAIN_DMG := 14.0
+const RAIN_R := 85.0
+const SHOVE_R := 240.0
+const RAM_STAKE_TIDE := 0.85
+const INVULN := 1.5
+const CAPTURE_SHOW := 4.0
+
+var run = null
+var rng := RandomNumberGenerator.new()
+var cfg: Dictionary = {}
+
+var phase := 1
+var state := "idle"              # idle | warn | act | recover | pause | stagger
+var move := ""
+var last_move := ""
+var t := 1.5                     # time left in the current state
+var t_full := 1.0
+var aim := Vector2.LEFT
+var gap_center := 0.0
+var rain := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
+var ram_n := 0
+var shots_done := 0
+var drum_taken := 0.0
+var invuln_t := 0.0
+var gate_pending := false
+var snag_t := 0.0                # time to the next burst while snagged
+var snag_warn := 0.0
+var windows := 0                 # stake windows seen
+var escort_cd := 0.0
+var drum_cd := 0.0
+var boost_t := 0.0
+var _boosted: Array = []         # [unit, speed before the drum]
+var _shove_t := 0.0
+var _shove_v := Vector2.ZERO
+var _ship: Unit = null
+var _was_stuck := false
+var _prev_pos := Vector2.ZERO
+var _prev_phase_name := ""
+var _base_contact := 22.0
+var _age := 0.0
+var _tipped := false
+var _label: Label = null
+var _cap_t := 0.0                # captured ship shown after the fight
+var _cap_pos := Vector2.ZERO
+var _cap_rot := 0.0
+var _cap_tex: Texture2D = null
+var _cap_h := 240.0
+
+
+func setup(r) -> void:
+	run = r
+	rng.randomize()
+	var all: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
+	if all is Dictionary:
+		cfg = (all as Dictionary).get(str(run.ep.get("id", "")), {})
+
+
+func active() -> bool:
+	return not cfg.is_empty() and bool(run.tide_mode)
+
+
+func owns(e) -> bool:
+	return active() and e != null and e.is_boss
+
+
+# ---------------------------------------------------------------- hooks
+func on_spawn(u) -> void:
+	if not owns(u):
+		return
+	var base := float(run.mode.get("boss", {}).get("hp", 0.0))
+	if base > 0.0:  # a ratio, so difficulty, heat and help multipliers still apply
+		var k := float(cfg["hp"]) / base
+		u.max_hp *= k
+		u.hp *= k
+	_ship = u
+	_base_contact = u.contact_dmg
+	_prev_pos = u.position
+	phase = 1
+	state = "idle"
+	t = 1.5
+	_age = 0.0
+
+
+func clamp_damage(e, d: float) -> float:
+	if not owns(e):
+		return d
+	if invuln_t > 0.0:
+		return 0.0
+	var g := Moves.gate(e.hp, e.max_hp, phase, d)
+	var out: float = g["dmg"]
+	if state == "warn" and move == "drum":  # armour would make the interrupt impossible: count the blow before it
+		drum_taken += out if e.is_stuck() else out / maxf(0.05, 1.0 - e.armor)
+	if g["reached"]:
+		phase += 1
+		invuln_t = INVULN
+		gate_pending = true   # applied next frame: _impale may still be writing the ship's state
+	return out
+
+
+func stuck_time(e, base: float) -> float:
+	return Moves.stuck_seconds(phase) if owns(e) else base
+
+
+func phase_seconds(phase_name: String, base: float) -> float:
+	if not active() or run.boss == null or not is_instance_valid(run.boss):
+		return base
+	return Moves.cycle_seconds(phase_name, base)
+
+
+func allow_retreat(e) -> bool:
+	return not owns(e)
+
+
+func update(delta: float) -> void:
+	if not active():
+		return
+	var pname := str(run.phase)
+	if run.boss_cycle and pname == "prep" and _prev_phase_name != "prep":
+		run.stakes_left = maxi(run.stakes_left, mini(6, run._stake_cap()))  # never a fight without stakes
+	_prev_phase_name = pname
+	if _cap_t > 0.0:
+		_cap_t -= delta
+	if boost_t > 0.0:
+		boost_t -= delta
+		if boost_t <= 0.0:
+			_end_boost()
+	if _shove_t > 0.0:
+		_shove_t -= delta
+		run.player.position += _shove_v * delta
+		run._clamp_to_water(run.player)
+	var e: Unit = run.boss if run.boss != null and is_instance_valid(run.boss) else null
+	if _label != null:
+		_label.visible = e != null
+	if e == null:
+		return
+	_ship = e
+	_ensure_label()
+	_age += delta
+	invuln_t = maxf(0.0, invuln_t - delta)
+	escort_cd = maxf(0.0, escort_cd - delta)
+	drum_cd = maxf(0.0, drum_cd - delta)
+	if gate_pending:
+		_break_free(e)
+	elif e.hp <= Moves.floor_for(phase, e.max_hp) - 0.5:  # damage that did not pass through the gate
+		phase += 1
+		invuln_t = INVULN
+		_break_free(e)
+	if state == "act" and move == "ram" and not e.is_stuck():
+		_ram_stakes(e)
+	_prev_pos = e.position
+	if e.is_stuck():
+		if not _was_stuck:
+			windows += 1
+			_cancel(e)
+			snag_t = 1.1
+			snag_warn = 0.0
+			if run.bot:
+				print("BOT boss window %d phase=%d hp=%d alive=%.0f" % [windows, phase, int(e.hp), _age])
+		_snag_burst(e, delta)
+	elif _was_stuck:
+		snag_warn = 0.0
+		state = "idle"
+		t = Moves.gap(phase)
+	_was_stuck = e.is_stuck()
+
+
+## Movement and attacks while the ship is free; returns its velocity.
+func think(e, delta: float, goal: Node2D) -> Vector2:
+	if e.is_stuck():
+		return Vector2.ZERO
+	var to: Vector2 = goal.position - e.position
+	var dist := to.length()
+	var dir := to / maxf(dist, 0.001)
+	var sail: float = e.speed * float(run.dm.get("speed", 1.0))
+	match state:
+		"idle":
+			if e.position.x > run.WW - 70.0:  # still entering the river
+				return Vector2(-sail * 1.6, 0.0)
+			t -= delta
+			if t <= 0.0:
+				_start_move(e, goal, dist)
+				return Vector2.ZERO
+			if dist > 430.0:
+				return dir * sail
+			if dist < 260.0:
+				return -dir * sail * 0.7
+			return dir.orthogonal() * sail * 0.6
+		"warn":
+			t -= delta
+			if move == "drum" and drum_taken >= Moves.DRUM_INTERRUPT:
+				state = "stagger"
+				t = Moves.DRUM_STAGGER
+				run._float_text(e.position + Vector2(-60, -e.radius - 20), Loc.t("bm_interrupt"), UI.GREEN)
+				Sfx.play("crack")
+			elif t <= 0.0:
+				_start_act(e)
+			return Vector2.ZERO
+		"act":
+			t -= delta
+			if move == "volley":
+				_volley_shots(e)
+			var v := aim * RAM_SPEED if move == "ram" else Vector2.ZERO
+			if t <= 0.0:
+				_end_act(e)
+			return v
+		"pause":
+			t -= delta
+			if t <= 0.0:
+				_lock_aim(e, goal)
+				_warn(maxf(Moves.MIN_WARN, 0.7) * (Moves.EASY_WARN if run.diff == "easy" else 1.0))
+			return Vector2.ZERO
+		_:  # recover, stagger
+			t -= delta
+			if t <= 0.0:
+				state = "idle"
+				t = Moves.gap(phase)
+	return Vector2.ZERO
+
+
+func on_kill(e, _from_ally: bool) -> void:
+	if not owns(e):
+		return
+	_end_boost()
+	state = "idle"
+	move = ""
+	snag_warn = 0.0
+	_ship = null
+	if _label != null:
+		_label.visible = false
+	var captured: bool = str(cfg.get("fate", "")) == "captured"
+	if captured:  # taken alive: the ship stays upright with a rope round it
+		_cap_t = CAPTURE_SHOW
+		_cap_pos = e.position
+		_cap_rot = e.heading + PI * 0.5
+		_cap_tex = e.tex
+		_cap_h = e.tex_h
+		run._show_banner(Loc.t("bm_captured"), Loc.t("bm_captured_sub"))
+	else:
+		run._show_banner(Loc.t("bm_slain"), Loc.t("bm_slain_sub"))
+	if run.bot:
+		print("BOT boss down fate=%s alive=%.0f windows=%d t=%.0f" % [cfg.get("fate", ""), _age, windows, run.time_total])
+
+
+## Test bot: get out of warned shapes, otherwise stand so that a stake lies between the ship and the hero.
+func bot_goal() -> Vector2:
+	if not active() or run.boss == null or not is_instance_valid(run.boss):
+		return Vector2.INF
+	var e: Unit = run.boss
+	var p: Vector2 = run.player.position
+	if (state == "warn" or state == "act") and move == "ram" or state == "warn" and move == "volley":
+		var rel: Vector2 = p - e.position
+		var side := aim.orthogonal()
+		var reach: float = e.radius + run.player.radius + 20.0 if move == "ram" else 90.0 + rel.dot(aim) * 0.3
+		var off := rel.dot(side)
+		if rel.dot(aim) > -40.0 and absf(off) < reach:
+			var s := 1.0 if off >= 0.0 else -1.0
+			var out: Vector2 = p + side * s * (reach - absf(off) + 40.0)
+			if out.y < run._bank_top() + 30.0 or out.y > run._bank_bot() - 30.0:
+				out = p - side * s * (reach + absf(off) + 40.0)
+			return out
+	if state == "warn" and move == "rain":
+		for c in rain:
+			if p.distance_to(c) < RAIN_R + 30.0:
+				var away: Vector2 = (p - c).normalized() if p.distance_to(c) > 1.0 else Vector2.LEFT
+				return c + away * (RAIN_R + 70.0)
+	if e.is_stuck() or e.immune_t > 1.5 or run.tide >= RAM_STAKE_TIDE:
+		return Vector2.INF
+	var best := Vector2.INF
+	var best_d := INF
+	for s in run.stakes:
+		var line: Vector2 = s.position - e.position
+		var len_b := line.length()
+		if len_b < 90.0 or len_b > 480.0:
+			continue
+		var g: Vector2 = s.position + line / len_b * 130.0
+		if g.x < 50.0 or g.x > run.WW - 50.0 or g.y < run._bank_top() + 25.0 or g.y > run._bank_bot() - 25.0:
+			continue
+		var d := p.distance_to(g)
+		if d < best_d:
+			best_d = d
+			best = g
+	return best
+
+
+# ---------------------------------------------------------------- moves
+func _start_move(e: Unit, goal: Node2D, dist: float) -> void:
+	var escorts := 0
+	for o in run.enemies:
+		if not o.is_boss:
+			escorts += 1
+	move = Moves.pick(rng, phase, dist, last_move, int(cfg.get("rain_from", 2)),
+			escort_cd <= 0.0 and run.enemies.size() < 8, drum_cd <= 0.0 and escorts > 0)
+	last_move = move
+	ram_n = 0
+	drum_taken = 0.0
+	_lock_aim(e, goal)
+	match move:
+		"rain":
+			rain[0] = run.player.position
+			for i in range(1, rain.size()):
+				var q: Vector2 = run.player.position + Vector2.from_angle(TAU * i / 3.0 + rng.randf() * 1.5) * rng.randf_range(150.0, 260.0)
+				rain[i] = Vector2(clampf(q.x, 60.0, run.WW - 60.0), clampf(q.y, run._bank_top() + 30.0, run._bank_bot() - 30.0))
+		"burst":
+			gap_center = rng.randf() * TAU
+		"escort":
+			escort_cd = Moves.ESCORT_COOLDOWN
+		"drum":
+			drum_cd = Moves.DRUM_COOLDOWN
+			run._float_text(e.position + Vector2(-110, -e.radius - 20), Loc.t("bm_drum"), UI.GOLD)
+			Sfx.play("horn", 0.8, 0.6)
+		"ram":
+			if not _tipped:
+				_tipped = true
+				if is_instance_valid(Fx.main):
+					Fx.main.toast(Loc.t("bm_tip"), UI.GREEN)
+			Sfx.play("horn", 0.6, 1.1)
+	_warn(Moves.warn_time(move, run.diff == "easy"))
+
+
+func _lock_aim(e: Unit, goal: Node2D) -> void:
+	var to: Vector2 = goal.position - e.position
+	aim = to.normalized() if to.length() > 1.0 else Vector2.LEFT
+
+
+func _warn(seconds: float) -> void:
+	state = "warn"
+	t = seconds
+	t_full = seconds
+
+
+func _start_act(e: Unit) -> void:
+	state = "act"
+	t = Moves.act_time(move)
+	t_full = t
+	shots_done = 0
+	match move:
+		"ram":
+			e.contact_dmg = RAM_DMG
+			_prev_pos = e.position
+		"rain":
+			for c in rain:
+				run._particle(c, Color(0.85, 0.9, 1.0, 0.9), 8)
+				if run.player.position.distance_to(c) < RAIN_R + run.player.radius * 0.5:
+					run._hurt_player(RAIN_DMG * float(run.dm.get("damage", 1.0)) * (HELPER_DMG if run.helper else 1.0))
+			Sfx.play("splash")
+		"burst":
+			_fire_burst(e)
+		"escort":
+			for i in 2:
+				run._spawn("light", e.position + Vector2(-30.0, -110.0 + 220.0 * i))
+		"drum":
+			_end_boost()
+			for o in run.enemies:
+				if not o.is_boss:
+					_boosted.append([o, o.speed])
+					o.speed *= Moves.DRUM_BOOST
+			boost_t = Moves.DRUM_BOOST_TIME
+
+
+func _end_act(e: Unit) -> void:
+	if move == "ram":
+		e.contact_dmg = _base_contact
+		ram_n += 1
+		if ram_n < 2 and phase >= 3 and bool(cfg.get("double_ram", false)):
+			state = "pause"
+			t = Moves.DOUBLE_RAM_PAUSE
+			return
+	state = "recover"
+	t = Moves.recover_time(move)
+
+
+## Three lanes, four bolts each, spread over the act time.
+func _volley_shots(e: Unit) -> void:
+	var due := mini(4, int((Moves.act_time("volley") - t) / Moves.act_time("volley") * 3.0) + 1)
+	while shots_done < due:
+		shots_done += 1
+		for i in 3:
+			run._enemy_shot(e, e.position + aim * 100.0, 1, deg_to_rad(14.0 * (i - 1)), BOLT_DMG, 300.0)
+		Sfx.play("shoot", 0.5, 0.7)
+
+
+func _fire_burst(e: Unit) -> void:
+	for i in Moves.BURST_BOLTS:
+		run._enemy_shot(e, e.position + Vector2(100.0, 0.0), 1, Moves.burst_angle(gap_center, i), BOLT_DMG, 260.0)
+	Sfx.play("shoot", 0.7, 0.6)
+
+
+## A snagged ship still fights: a warned ring of bolts every 2.5 s.
+func _snag_burst(e: Unit, delta: float) -> void:
+	if snag_warn > 0.0:
+		snag_warn -= delta
+		if snag_warn <= 0.0:
+			_fire_burst(e)
+		return
+	snag_t -= delta
+	if snag_t <= 0.0:
+		snag_warn = Moves.warn_time("burst", run.diff == "easy")
+		snag_t = Moves.SNAG_BURST_EVERY - snag_warn
+		gap_center = (run.player.position - e.position).angle() + rng.randf_range(-1.4, 1.4)
+
+
+func _ram_stakes(e: Unit) -> void:
+	if run.tide >= RAM_STAKE_TIDE or e.immune_t > 0.0:
+		return
+	var reach := e.radius * 0.75 + 16.0
+	for s in run.stakes:
+		if Geometry2D.get_closest_point_to_segment(s.position, _prev_pos, e.position).distance_to(s.position) < reach:
+			run._impale(e, s)
+			return
+
+
+## Drop whatever the ship was doing.
+func _cancel(e: Unit) -> void:
+	if state == "act" and move == "ram":
+		e.contact_dmg = _base_contact
+	state = "idle"
+	move = ""
+	t = Moves.gap(phase)
+
+
+func _break_free(e: Unit) -> void:
+	gate_pending = false
+	_cancel(e)
+	e.stuck_t = 0.0
+	e.immune_t = 3.0
+	_was_stuck = false
+	snag_warn = 0.0
+	t = INVULN
+	var away: Vector2 = run.player.position - e.position
+	if away.length() < SHOVE_R:  # a harmless push, spread over a quarter second
+		var dir := away.normalized() if away.length() > 1.0 else Vector2.LEFT
+		_shove_t = 0.25
+		_shove_v = dir * (SHOVE_R - away.length()) / _shove_t
+	var k := "bm_phase%d" % mini(phase, 3)
+	run._show_banner(Loc.t(k), Loc.t(k + "_sub"))
+	_say()
+	Sfx.play("horn", 1.0, 0.8)
+	Fx.shake(8.0)
+	if run.bot:
+		print("BOT boss phase=%d alive=%.0f" % [phase, _age])
+
+
+func _end_boost() -> void:
+	boost_t = 0.0
+	for pair in _boosted:
+		if is_instance_valid(pair[0]):
+			pair[0].speed = pair[1]
+	_boosted.clear()
+
+
+func _say() -> void:
+	if run.bark_panel == null:
+		return
+	run.bark_pic.texture = Fx.tex("p_ong_su")
+	run.bark_text.text = "[b]" + Loc.t("bm_bark_who") + "[/b]\n" + Loc.both({"vi": _both("bm_bark_phase", "vi"), "en": _both("bm_bark_phase", "en")})
+	run.bark_panel.visible = true
+	run.bark_t = 5.5
+
+
+func _both(key: String, lang: String) -> String:
+	var keep: String = Loc.lang
+	Loc.lang = lang
+	var s: String = Loc.t(key)
+	Loc.lang = keep
+	return s
+
+
+## "Moves are game design", under the boss health bar.
+func _ensure_label() -> void:
+	if _label != null or run.ui == null:
+		return
+	var text := Loc.t("bm_design")
+	if Loc.bilingual:
+		text += "  •  " + _both("bm_design", Loc.other())
+	_label = UI.label(text, 15, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
+	_label.position = Vector2(run.hud_boss.position.x, run.H - 38.0)  # as wide as the bar (narrower on touch)
+	_label.custom_minimum_size = Vector2(run.hud_boss.custom_minimum_size.x, 0)
+	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_label.add_theme_color_override("font_outline_color", UI.INK)
+	_label.add_theme_constant_override("outline_size", 5)
+	run.ui.add_child(_label)
+
+
+# ---------------------------------------------------------------- drawing (world coordinates, on top of units)
+func overlay_active() -> bool:
+	return _cap_t > 0.0 or (_ship != null and is_instance_valid(_ship) and (state == "warn" or state == "act" or snag_warn > 0.0 or invuln_t > 0.0))
+
+
+func draw_overlay(o: Node2D) -> void:
+	if _cap_t > 0.0:
+		_draw_capture(o)
+	if _ship == null or not is_instance_valid(_ship):
+		return
+	var p := _ship.position
+	var red: Color = Pal.pick("bad", Color(0.85, 0.15, 0.1))
+	var fill := Color(red, 0.22)
+	if invuln_t > 0.0:
+		DrawKit.circle_line(o, p, _ship.radius + 20.0, Color(0.85, 0.95, 1.0, 0.9), 5.0, 32)
+	if snag_warn > 0.0:
+		_draw_burst(o, p, red)
+	var k := 1.0 - clampf(t / maxf(t_full, 0.01), 0.0, 1.0)  # how full the warning is
+	if state == "warn":
+		match move:
+			"volley":
+				for i in 3:
+					_draw_lane(o, p, aim.rotated(deg_to_rad(14.0 * (i - 1))), 520.0, 22.0, fill, red)
+			"ram":
+				_draw_lane(o, p, aim, RAM_SPEED * Moves.act_time("ram"), _ship.radius * 2.0, fill, red)
+				DrawKit.line_q(o, p, p + aim * RAM_SPEED * Moves.act_time("ram") * k, 10.0, Color(red, 0.7))
+			"rain":
+				for c in rain:
+					DrawKit.disc(o, c, RAIN_R, fill)
+					DrawKit.disc(o, c, RAIN_R * k, fill)
+					_draw_ring(o, c, RAIN_R, red)
+			"burst":
+				_draw_burst(o, p, red)
+			"escort":
+				for i in 2:
+					_draw_ring(o, p + Vector2(-30.0, -110.0 + 220.0 * i), 30.0, red)
+			"drum":
+				_draw_ring(o, p, _ship.radius + 30.0 + 8.0 * sin(t * 12.0), UI.GOLD)
+				DrawKit.line_q(o, p + Vector2(-50, -90), p + Vector2(-50 + 100.0 * k, -90), 9.0, UI.GOLD)
+				DrawKit.line_q(o, p + Vector2(-50, -76), p + Vector2(-50 + 100.0 * clampf(drum_taken / Moves.DRUM_INTERRUPT, 0.0, 1.0), -76), 9.0, red)
+	elif state == "act" and move == "ram":
+		_draw_lane(o, p, aim, RAM_SPEED * maxf(t, 0.0), _ship.radius * 2.0, Color(red, 0.14), red)
+
+
+## A filled lane with a dark rim and a coloured edge (readable without colour).
+func _draw_lane(o: Node2D, from: Vector2, dir: Vector2, length: float, width: float, fill: Color, edge: Color) -> void:
+	var to := from + dir * length
+	var side := dir.orthogonal() * (width * 0.5)
+	DrawKit.line_q(o, from, to, width, fill)
+	for s: float in [1.0, -1.0]:
+		DrawKit.line_q(o, from + side * s, to + side * s, 6.0, Color(UI.INK, 0.8))
+		DrawKit.line_q(o, from + side * s, to + side * s, 3.0, edge)
+	DrawKit.line_q(o, to + side, to - side, 4.0, edge)
+
+
+func _draw_ring(o: Node2D, c: Vector2, r: float, col: Color) -> void:
+	DrawKit.circle_line(o, c, r + 2.0, Color(UI.INK, 0.8), 3.0, 32)
+	DrawKit.circle_line(o, c, r, col, 4.0, 32)
+
+
+## The ring of bolts to come: an arc everywhere except the safe gap.
+func _draw_burst(o: Node2D, p: Vector2, red: Color) -> void:
+	var a := gap_center + Moves.BURST_SAFE * 0.5
+	var b := gap_center + TAU - Moves.BURST_SAFE * 0.5
+	o.draw_arc(p, 132.0, a, b, 28, Color(UI.INK, 0.8), 11.0)
+	o.draw_arc(p, 132.0, a, b, 28, red, 6.0)
+	DrawKit.line_q(o, p + Vector2.from_angle(a) * 80.0, p + Vector2.from_angle(a) * 230.0, 3.0, red)
+	DrawKit.line_q(o, p + Vector2.from_angle(b) * 80.0, p + Vector2.from_angle(b) * 230.0, 3.0, red)
+
+
+func _draw_capture(o: Node2D) -> void:
+	if _cap_tex != null:
+		var sz := Vector2(_cap_tex.get_width(), _cap_tex.get_height()) * (_cap_h / float(_cap_tex.get_height()))
+		o.draw_set_transform(_cap_pos, _cap_rot, Vector2.ONE)
+		o.draw_texture_rect(_cap_tex, Rect2(-sz * 0.5, sz), false)
+		o.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	_draw_ring(o, _cap_pos, 84.0, UI.GOLD)
+	_draw_ring(o, _cap_pos, 70.0, Color(0.6, 0.42, 0.2))
+	var font: Font = ThemeDB.fallback_font
+	var text := Loc.t("bm_captured")
+	var at := _cap_pos + Vector2(-120.0, -100.0)
+	o.draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_CENTER, 240.0, 34, 8, UI.INK)
+	o.draw_string(font, at, text, HORIZONTAL_ALIGNMENT_CENTER, 240.0, 34, UI.GOLD)

@@ -33,6 +33,8 @@ const MOVES := [
 	[1.13, 1.13, Vector2(0.95, 0.5), Vector2(0.05, 0.3)],
 ]
 const MOVE_SECONDS := 18.0
+const TEXT_MIN_H := 100.0
+const TEXT_MAX_H := 420.0  # taller text scrolls (the screen is 720 high)
 
 var args: Dictionary = {}
 var _beats: Array = []
@@ -50,6 +52,7 @@ var _weather: Weather
 var _mood := ""
 var _name: Label
 var _text: RichTextLabel
+var _text_box: ScrollContainer
 var _pic: TextureRect
 var _hint: Label
 var _next: Label  # pulsing arrow: shown when the line is fully typed
@@ -95,6 +98,7 @@ func _ready() -> void:
 	bottom.offset_left = 40
 	bottom.offset_right = -40
 	bottom.offset_bottom = -26
+	bottom.grow_vertical = Control.GROW_DIRECTION_BEGIN  # long bilingual beats grow upward, not off screen
 	bottom.mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(bottom)
 	var hb := HBoxContainer.new()
@@ -108,10 +112,16 @@ func _ready() -> void:
 	hb.add_child(vb)
 	_name = UI.label("", 26, UI.RED)
 	vb.add_child(_name)
+	_text_box = ScrollContainer.new()
+	_text_box.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_text_box.custom_minimum_size = Vector2(600, TEXT_MIN_H)
+	_text_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	vb.add_child(_text_box)
 	_text = UI.rich("", 24)
-	_text.custom_minimum_size = Vector2(600, 100)
-	_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	vb.add_child(_text)
+	_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_text.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING  # height is final before typing ends
+	_text.minimum_size_changed.connect(_fit_text)
+	_text_box.add_child(_text)
 	var side := VBoxContainer.new()
 	side.add_theme_constant_override("separation", 8)
 	hb.add_child(side)
@@ -240,6 +250,7 @@ func _show(i: int) -> void:
 	_text.text = txt
 	_full_chars = _text.get_total_character_count()
 	_text.visible_characters = 0
+	_text_box.scroll_vertical = 0
 	_typing = 0.0
 	_count.text = "%d / %d" % [i + 1, _beats.size()]
 	var vo := _vo_path(i)
@@ -250,6 +261,10 @@ func _show(i: int) -> void:
 		Sfx.speak(vo)
 	else:
 		Sfx.stop_voice()
+
+
+func _fit_text() -> void:
+	_text_box.custom_minimum_size.y = clampf(_text.get_combined_minimum_size().y, TEXT_MIN_H, TEXT_MAX_H)
 
 
 func _vo_path(i: int) -> String:
@@ -303,6 +318,10 @@ func _advance() -> void:
 		return
 	if _text.visible_characters < _full_chars:
 		_text.visible_characters = _full_chars
+		return
+	var bar := _text_box.get_v_scroll_bar()
+	if bar.value + bar.page < bar.max_value - 1.0:  # capped text: read the rest before the next line
+		_text_box.scroll_vertical += int(bar.page * 0.8)
 		return
 	if _i + 1 < _beats.size():
 		_show(_i + 1)

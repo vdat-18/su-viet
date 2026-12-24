@@ -1,0 +1,38 @@
+{
+ "boon_tag_lua": {
+  "vi": "Lửa",
+  "en": "Fire"
+ },
+ "boon_tag_song": {
+  "vi": "Sóng",
+  "en": "Wave"
+ },
+ "boon_tag_trong": {
+  "vi": "Trống",
+  "en": "Drum"
+ },
+ "boon_tag_bong": {
+  "vi": "Bóng",
+  "en": "Shadow"
+ },
+ "boon_duo": {
+  "vi": "Kết hợp",
+  "en": "Duo"
+ },
+ "boon_mechanic": {
+  "vi": "Cơ chế trò chơi",
+  "en": "Game mechanic"
+ },
+ "boon_feeds": {
+  "vi": "Nối tiếp: %s",
+  "en": "Builds on: %s"
+ },
+ "boon_reroll": {
+  "vi": "Đổi thẻ (còn %d)",
+  "en": "Reroll (%d left)"
+ },
+ "boon_opening": {
+  "vi": "Chọn lối đánh",
+  "en": "Choose your style"
+ }
+}

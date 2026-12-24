@@ -287,6 +287,7 @@ func _swap(scene: String, args: Dictionary) -> void:
 		current.queue_free()
 		current = null
 	Engine.time_scale = Fx.base_ts
+	toast_box.offset_top = 96.0  # a battle moves it under its phase panel
 	get_tree().paused = false
 	_pad_menu_keys(scene != "run")
 	UI.fit_canvas(get_window(), scene == "run")
