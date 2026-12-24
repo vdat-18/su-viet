@@ -288,6 +288,19 @@
      "en": "Wonderful, we won!"
     }
    }
+  ],
+  "boss3": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Sắp thắng rồi! Né vùng đỏ, chờ tướng địch hết đà rồi cùng đánh!",
+     "en": "Almost there! Dodge the red areas, then strike together when the commander runs out of breath!"
+    }
+   }
   ]
  },
  "events": {

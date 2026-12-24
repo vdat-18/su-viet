@@ -255,6 +255,19 @@
      "en": "Ngoc Hoi has fallen! Thang Long is waiting for us!"
     }
    }
+  ],
+  "boss3": [
+   {
+    "who": "cau_be_dat_voi",
+    "name": {
+     "vi": "Cậu bé dắt voi",
+     "en": "The young elephant keeper"
+    },
+    "text": {
+     "vi": "Cố lên, sắp được rồi! Né vùng đỏ, thấy hở là đánh!",
+     "en": "Keep going, nearly there! Dodge the red areas and strike at any opening!"
+    }
+   }
   ]
  },
  "events": {

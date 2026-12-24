@@ -14,6 +14,7 @@ const Pal := preload("res://src/core/palette.gd")
 const VO_DIR := "res://assets/audio/vo/quiz/"
 const LETTERS := "ABCDEFGH"
 const OWN_UI := "res://src/data/ui/read_aloud.json"
+const EDGE := 8.0  # free space kept above and below the panel
 
 var question: Dictionary = {}
 var title_key := "quiz_title"
@@ -26,6 +27,11 @@ var _next: Button
 var _speaker: Button
 var _conf_box: Control  # the optional "how sure are you?" pre-step (setting cfw_on); null when off / done
 var _stars := 0  # 1-3 chosen in the pre-step, 0 = not rated
+var _big := 1.0  # font factor on phones and small windows, as in upgrade_panel
+var _panel: PanelContainer
+var _scroll: ScrollContainer  # everything but Continue
+var _body: VBoxContainer
+var _scroll_wait := 0  # frames left before scrolling to the feedback (the layout has to settle)
 
 static var _own_ui: Dictionary = {}
 
@@ -96,6 +102,11 @@ static func speaker_icon(px: int) -> ImageTexture:
 
 
 func _ready() -> void:
+	set_process(false)
+	# phones show the 1280x720 canvas at about half size
+	var compact: bool = bool(Save.get_v("touch", false)) or DisplayServer.is_touchscreen_available() or get_window().size.y < 500
+	if compact:
+		_big = maxf(1.0, 130.0 / UI.ACCESS.text_scale())  # a large text setting already counts
 	UI.full(self)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var dim := ColorRect.new()
@@ -106,29 +117,41 @@ func _ready() -> void:
 	UI.full(c)
 	add_child(c)
 	var pn := UI.panel()
-	pn.custom_minimum_size = Vector2(980, 0)
+	_panel = pn
+	pn.custom_minimum_size = Vector2(1200 if compact else 980, 0)
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 20)
 	pn.add_child(hb)
 	var pic := UI.tex_rect("p_" + npc)
-	pic.custom_minimum_size = Vector2(190, 190)
+	pic.custom_minimum_size = Vector2(110, 110) if compact else Vector2(190, 190)
 	pic.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	hb.add_child(pic)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 10)
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hb.add_child(column)
+	_scroll = ScrollContainer.new()
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.follow_focus = true
+	_scroll.scroll_deadzone = 12  # a shaky tap is still a tap
+	column.add_child(_scroll)
 	var vb := VBoxContainer.new()
+	_body = vb
 	vb.add_theme_constant_override("separation", 10)
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(vb)
-	vb.add_child(UI.label(Loc.t(title_key), 28, UI.RED))
+	_scroll.add_child(vb)
+	vb.add_child(UI.label(Loc.t(title_key), _fs(28), UI.RED))
 	# question text, with the speaker button beside it when the recording exists
 	var qrow := HBoxContainer.new()
 	qrow.add_theme_constant_override("separation", 12)
 	vb.add_child(qrow)
-	var q := UI.rich(Loc.both(question.get("q", "")), 24)
+	var q := UI.rich(Loc.both(question.get("q", "")), _fs(24))
 	q.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	qrow.add_child(q)
 	if has_vo(question):
 		_speaker = UI.button(text("read_aloud_btn"), read_aloud, Vector2(0, 52))
-		_speaker.icon = speaker_icon(UI.fs(26))
+		_enlarge(_speaker)
+		_speaker.icon = speaker_icon(UI.fs(_fs(26)))
 		_speaker.tooltip_text = text("read_aloud_tip")
 		var side := VBoxContainer.new()
 		side.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
@@ -137,7 +160,7 @@ func _ready() -> void:
 		var auto := CheckBox.new()
 		auto.text = text("read_aloud_auto")
 		auto.button_pressed = bool(Save.get_v("read_aloud", false))
-		auto.add_theme_font_size_override("font_size", UI.fs(18))
+		auto.add_theme_font_size_override("font_size", UI.fs(_fs(18)))
 		auto.add_theme_color_override("font_color", UI.INK)
 		auto.custom_minimum_size = Vector2(0, 44)  # big enough to tap on a classroom tablet
 		auto.toggled.connect(func(v: bool):
@@ -155,22 +178,30 @@ func _ready() -> void:
 		var b := UI.button(label, func(): _pick(i), Vector2(0, 56))
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_enlarge(b)
 		vb.add_child(b)
 		_buttons.append([i, b])
 	# stuck? one hint removes a wrong answer (no penalty, nobody is left staring at the screen)
 	if _buttons.size() > 2:
 		_hint = UI.button(Loc.t("q_hint"), _use_hint, Vector2(160, 46))
 		_hint.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		_enlarge(_hint)
 		vb.add_child(_hint)
 	if CL.enabled() and _buttons.size() > 0:
 		_build_confidence(vb, qrow)
-	_fb = UI.rich("", 21)
+	_fb = UI.rich("", _fs(21))
 	_fb.visible = false
 	vb.add_child(_fb)
 	_next = UI.button(Loc.t("btn_continue"), func(): closed.emit(), Vector2(240, 52))
 	_next.visible = false
-	vb.add_child(_next)
+	_enlarge(_next)
+	column.add_child(_next)  # outside the scroll: always on screen
 	c.add_child(pn)
+	_pass_drags(vb)
+	vb.minimum_size_changed.connect(_fit)
+	_next.visibility_changed.connect(_fit)
+	resized.connect(_fit)
+	_fit.call_deferred()
 	if _speaker:
 		# stop reading as soon as the question closes (closed may also be emitted by run.gd's bot).
 		# Only panels with a recording do this, so other narration is not cut off.
@@ -182,11 +213,43 @@ func _ready() -> void:
 var _hint: Button
 
 
+func _fs(size: int) -> int:
+	return roundi(size * _big)
+
+
+func _enlarge(b: Button) -> void:
+	if _big > 1.0:
+		b.add_theme_font_size_override("font_size", UI.fs(_fs(UI.BASE_FONT)))
+
+
+## A finger dragged over a button or a text must still scroll the panel.
+func _pass_drags(n: Node) -> void:
+	if n is Control and (n as Control).mouse_filter == Control.MOUSE_FILTER_STOP:
+		(n as Control).mouse_filter = Control.MOUSE_FILTER_PASS
+	for child in n.get_children():
+		_pass_drags(child)
+
+
+## The scrolled part is as tall as its content, but never so tall that the panel leaves the screen.
+func _fit() -> void:
+	var room: float = size.y - EDGE * 2.0 - _panel.get_theme_stylebox("panel").get_minimum_size().y
+	if _next.visible:
+		room -= _next.get_combined_minimum_size().y + 10.0
+	_scroll.custom_minimum_size.y = minf(_body.get_combined_minimum_size().y, maxf(room, 0.0))
+
+
+func _process(_delta: float) -> void:
+	_scroll_wait -= 1
+	if _scroll_wait <= 0:
+		set_process(false)
+		_scroll.scroll_vertical = int(_fb.position.y)
+
+
 ## Opt-in pre-step: three star buttons, answers stay hidden until one is tapped or the step is skipped.
 func _build_confidence(vb: VBoxContainer, qrow: Control) -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 8)
-	box.add_child(UI.label(text_cfw("cfw_ask"), 24, UI.INK))
+	box.add_child(UI.label(text_cfw("cfw_ask"), _fs(24), UI.INK))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	box.add_child(row)
@@ -205,6 +268,9 @@ func _build_confidence(vb: VBoxContainer, qrow: Control) -> void:
 	row2.add_child(UI.button(text_cfw("cfw_off"), func():
 		CL.set_enabled(false)
 		_rate(0), Vector2(200, 56)))
+	for button: Button in box.find_children("*", "Button", true, false):
+		_enlarge(button)
+	_pass_drags(box)
 	vb.add_child(box)
 	vb.move_child(box, qrow.get_index() + 1)
 	_conf_box = box
@@ -327,6 +393,8 @@ func _pick(i: int) -> void:
 			_fb.text += "\n[color=#3f6b3a]" + Loc.t("cfw_bonus") + "[/color]"
 		CL.record(ok, _stars)
 	_next.visible = true
+	_scroll_wait = 3
+	set_process(true)
 	Sfx.play("good" if ok else "bad")
 	# every quiz (battle, review, daily) passes here, so the schedule needs no other hook
 	SRS.record(str(question.get("id", "")), ok, -1, _stars)

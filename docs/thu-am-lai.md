@@ -51,3 +51,11 @@ Phát hiện khi soát cốt truyện. Chữ trong game **chưa đổi** để k
 
 ## Vòng 15-16 (bản nháp AI cần duyệt)
 - Mọi thẻ/ghi chú trong merge_eras, comic_maker (34 câu mẫu), word_chain (480 tên), millionaire (nhân vật gọi người thân), block_build (4 thẻ di tích), match_three, pottery (Bát Tràng/Chu Đậu/Thổ Hà), brush_write (thứ tự nét 10 chữ).
+
+## Lời thoại trận tướng lớn (chưa thu âm, bản nháp AI cần giáo viên duyệt)
+
+Trường `barks` trong JSON bài, chỉ hiện chữ. Mẹo đánh là luật chơi, không phải sử.
+
+- ep11: `boss3`, `snag` (Ngô Quyền).
+- ep16, ep18, ep21: `boss3`.
+- ep17: `boss2`, `boss3`; `snag` (câu cũ của Sậy chuyển từ `boss2`); hai câu mỗi loại `prep`, `high`, `ebb` (câu dẫn Toàn thư theo thẻ c17_plan); một câu `boss` nhắc lại trận 938 người chơi đã đánh (`after: ep11_bachdang938`).

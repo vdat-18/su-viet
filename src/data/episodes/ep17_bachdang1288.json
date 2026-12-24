@@ -247,19 +247,18 @@
      "vi": "Ô Mã Nhi, chỉ huy thủy quân Nguyên, dẫn thuyền vào cửa sông.",
      "en": "Omar, commander of the Yuan fleet, leads his ships into the river mouth."
     }
-   }
-  ],
-  "boss2": [
+   },
    {
-    "who": "be_say",
+    "who": "ong_su",
     "name": {
-     "vi": "Sậy",
-     "en": "Say"
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
     },
     "text": {
-     "vi": "Thuyền chỉ huy đang mắc cọc! Đánh ngay!",
-     "en": "The flagship is snagged on the stakes! Strike now!"
-    }
+     "vi": "Ô Mã Nhi dẫn thuyền vào! Em nhớ trận 938 mình đã đánh chứ? Cũng sông này, cũng kế triều và cọc.",
+     "en": "Omar leads his ships in! Remember your battle of 938? The same river, the same trick of tide and stakes."
+    },
+    "after": "ep11_bachdang938"
    }
   ],
   "win": [
@@ -283,6 +282,117 @@
     "text": {
      "vi": "Chúng ta làm được rồi!",
      "en": "We did it!"
+    }
+   }
+  ],
+  "snag": [
+   {
+    "who": "be_say",
+    "name": {
+     "vi": "Sậy",
+     "en": "Say"
+    },
+    "text": {
+     "vi": "Thuyền chỉ huy đang mắc cọc! Đánh ngay!",
+     "en": "The flagship is snagged on the stakes! Strike now!"
+    }
+   }
+  ],
+  "boss2": [
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Thuyền chỉ huy đánh gắt hơn rồi. Đứng sau cọc, chờ nó lao tới!",
+     "en": "The flagship is fighting harder now. Stand behind a stake and wait for its charge!"
+    }
+   }
+  ],
+  "boss3": [
+   {
+    "who": "be_say",
+    "name": {
+     "vi": "Sậy",
+     "en": "Say"
+    },
+    "text": {
+     "vi": "Coi chừng, nó lao hai lần liền đấy! Né lượt đầu xong chớ đứng yên!",
+     "en": "Watch out, it can charge twice in a row! Do not stand still after the first one!"
+    }
+   }
+  ],
+  "prep": [
+   {
+    "who": "be_say",
+    "name": {
+     "vi": "Sậy",
+     "en": "Say"
+    },
+    "text": {
+     "vi": "Nước đang kiệt. Cắm cọc nhanh lên, chỗ thuyền lớn sẽ đi qua!",
+     "en": "The water is low. Plant the stakes quickly, where the big ships will pass!"
+    }
+   },
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Toàn thư chép quân ta đóng cọc dưới sông rồi phủ cỏ che đi.",
+     "en": "The Toan thu records that our forces drove stakes into the river and covered them with grass."
+    }
+   }
+  ],
+  "high": [
+   {
+    "who": "be_say",
+    "name": {
+     "vi": "Sậy",
+     "en": "Say"
+    },
+    "text": {
+     "vi": "Nước lên cao rồi. Cứ nhử thuyền lớn đi qua bãi cọc!",
+     "en": "The water is high. Keep luring the big ships over the stakes!"
+    }
+   },
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Toàn thư chép: lúc triều lên, quân ta ra khiêu chiến rồi giả thua, giặc đuổi theo.",
+     "en": "The Toan thu records that at high tide our forces offered battle, feigned defeat, and the enemy chased."
+    }
+   }
+  ],
+  "ebb": [
+   {
+    "who": "be_say",
+    "name": {
+     "vi": "Sậy",
+     "en": "Say"
+    },
+    "text": {
+     "vi": "Nước rút rồi! Thuyền nào mắc cọc thì đánh ngay!",
+     "en": "The tide is falling! Strike any ship that snags on a stake!"
+    }
+   },
+   {
+    "who": "ong_su",
+    "name": {
+     "vi": "Ông Sử",
+     "en": "The Storyteller"
+    },
+    "text": {
+     "vi": "Triều xuống là lúc phản công. Giữ vững đội hình!",
+     "en": "The ebb is the time to strike back. Hold your formation!"
     }
    }
   ]

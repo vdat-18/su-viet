@@ -7,6 +7,7 @@
 | Episode rule | `src/game/rules/<mode.rule>.gd` | episode JSON has `mode.rule` (any value except `"line"`, which is built into run.gd for ep15) |
 | Side objective | `src/game/objectives.gd` | always (it decides itself whether the episode has one, from `src/data/side_objectives.json`) |
 | Coach (tactical tips) | `src/game/coach.gd` | always, except in bot runs |
+| Champions, events, caches | `src/game/elites.gd`, `events.gd`, `secrets.gd` | optional; not in `boss_only` or a mutator challenge. Attached after the HUD (`run.elites` / `run.events` / `run.secrets`, `setup(run)`). The module decides for itself about difficulty, endless, short, wave number and map size |
 | Mutators (challenge) | `src/game/mutators.gd` | only when `args` has `mutators` (an Array of ids) or the bot gets `--mutators=a,b`; never in endless or short battles |
 | Briefing screen | `src/game/briefing.gd` | before battle, except in bot runs; must be a `Control` with `signal done(choice: String)` and `func open(run)` |
 
@@ -75,6 +76,8 @@ Rules and numbers are pure in `src/core/combat_logic.gd` (`tests/combat_logic_te
 | `run.bossctl` | `src/game/flagship_boss.gd` | episode has `mode.boss` and the module's `active() -> bool` is true (otherwise freed) |
 | `run.watch` | `src/game/target_watch.gd` | there is a defend target; self-drawing, gets no hooks |
 
+`elites`, `events` and `secrets` get the same common hooks and events as `boons` and `bossctl` (table above).
+
 They are attached after the HUD exists (`setup(run)`). `boons` and `bossctl` also get all the common hooks above (`update`, `on_spawn`, `on_kill`, `on_wave_start`, `draw_world`, `draw_overlay` with optional `overlay_active()`). Every call is guarded by `has_method`; with the files absent nothing changes.
 
 ### Events (sent to every module through `_hook`)
@@ -96,7 +99,11 @@ Unit fields modules may read or set: `stagger_t` (no moving or attacking; cancel
 
 ### `bossctl` queries
 
-`owns(e) -> bool`; `think(e, delta, goal) -> Vector2` (replaces `_boss_ai`; the result is the velocity, no lerp, squad or rule steering; not called while snagged); `clamp_damage(e, d) -> float` (owned bosses: `_damage_enemy` and both stake damage paths); `stuck_time(e, base)`; `phase_seconds(phase, base)`; `allow_retreat(e) -> bool`; `bot_goal() -> Vector2` (`Vector2.INF` = none).
+`owns(e) -> bool`; `think(e, delta, goal) -> Vector2` (replaces `_boss_ai`; the result is the velocity, no lerp, squad or rule steering; not called while snagged); `clamp_damage(e, d) -> float` (owned bosses: `_damage_enemy` and both stake damage paths); `stuck_time(e, base)`; `phase_seconds(phase, base)`; `allow_retreat(e) -> bool`; `bot_goal() -> Vector2` (`Vector2.INF` = none); `hold_end(go: Callable) -> bool` (campaign win only, after the result is saved: return true to delay the outro, then call `go.call()` exactly once; `run` is in state "end", so drive the delay from the module's own `_process` or a timer).
+
+### Battle step, focus, barks
+
+The battle step is at most 0.1 s (`run.MAX_STEP`, times `--ts`); shots are tested along the whole step (`Proj.prev`). Losing focus or an application pause opens the pause menu (state "play", no modal, not in bot runs) and releases held input; nothing resumes by itself. `_bark(key)` says the lines of a key in order; a line with `"after": "<episode id>"` is hidden until that episode is done and then comes first.
 
 ### Result fields added by `_end_run`
 

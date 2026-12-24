@@ -1,0 +1,8 @@
+{
+ "el_drummer": {"vi": "Tinh binh: Đánh trống", "en": "Champion: Drummer"},
+ "el_guarded": {"vi": "Tinh binh: Giáp dày", "en": "Champion: Guarded"},
+ "el_firebrand": {"vi": "Tinh binh: Ném lửa", "en": "Champion: Firebrand"},
+ "el_swift": {"vi": "Tinh binh: Nhanh nhẹn", "en": "Champion: Swift"},
+ "el_heal": {"vi": "+%d máu", "en": "+%d health"},
+ "el_reroll": {"vi": "+1 lượt đổi thẻ", "en": "+1 card reroll"}
+}

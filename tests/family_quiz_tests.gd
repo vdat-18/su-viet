@@ -3,6 +3,8 @@ extends SceneTree
 ## Run:  bash tools/godot.sh --headless --path . -s res://tests/family_quiz_tests.gd --quit-after 3000
 ## Non-zero exit code on failure. The real save is never touched (a scratch save path is used).
 
+const Wait := preload("res://tests/support/wait.gd")
+
 var FQ: GDScript = null
 var _pass := 0
 var _fail := 0
@@ -199,7 +201,7 @@ func test_double_tap_guard() -> Array:
 	(btns[0] as Button).emit_signal("pressed")   # simulated second tap of a double tap
 	if n._answered:
 		e.append("a double tap answered the question unseen")
-	await create_timer(0.7).timeout
+	await Wait.until(self, func() -> bool: return not (btns[0] as Button).disabled and Time.get_ticks_msec() >= n._lock_until)
 	var live: Array = []
 	_collect_answer_buttons(n, live)
 	if (live[0] as Button).disabled:

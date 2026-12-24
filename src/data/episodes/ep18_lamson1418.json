@@ -257,6 +257,19 @@
      "en": "Victory at Chi Lang! Peace is near for our land!"
     }
    }
+  ],
+  "boss3": [
+   {
+    "who": "linh_tre_lam_son",
+    "name": {
+     "vi": "Cậu bé trinh sát",
+     "en": "The young scout"
+    },
+    "text": {
+     "vi": "Coi chừng, tướng địch có thể lao hai lần liền! Né xong hãy đánh!",
+     "en": "Watch out, the enemy commander can charge twice in a row! Dodge first, then strike!"
+    }
+   }
   ]
  },
  "events": {

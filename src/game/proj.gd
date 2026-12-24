@@ -14,9 +14,12 @@ var color := Color("3b2416")
 var length := 34.0
 var fire := false
 var hit_ids: Array = []
+var prev := Vector2.INF   # where the last step started (INF = not moved yet): run.gd tests hits along the way
 
 
 func _process(delta: float) -> void:
+	delta = minf(delta, 0.1 * maxf(1.0, Fx.base_ts))  # same longest step as the battle (run.MAX_STEP)
+	prev = position
 	position += vel * delta
 	life -= delta
 	rotation = vel.angle()  # the shape itself never changes: no queue_redraw

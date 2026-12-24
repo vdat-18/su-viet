@@ -1,0 +1,19 @@
+{
+  "lv_fate": {"vi": "Chuyện về sau", "en": "What happened"},
+  "lv_game_line": {"vi": "Lời thoại trong trò chơi", "en": "A line made for this game"},
+  "lv_hero_1": {"vi": "Ngã thì đứng dậy thôi. Lần tới thử lướt né sớm hơn một chút nhé.", "en": "Down, then up again. Next time, try dashing away a little sooner."},
+  "lv_hero_2": {"vi": "Không sao cả. Nghỉ một nhịp rồi mình thử lại.", "en": "That is all right. Take a breath, then we try again."},
+  "lv_hero_3": {"vi": "Bạn đã cố gắng nhiều. Lần sau cứ giữ khoảng cách rồi hãy đánh.", "en": "You tried hard. Next time, keep some distance before you strike."},
+  "lv_target_1": {"vi": "Vừa đánh vừa giữ nơi này không dễ đâu. Lần tới mình đứng gần nó hơn nhé.", "en": "Fighting while guarding is not easy. Next time, let's stay closer to it."},
+  "lv_target_2": {"vi": "Mình đã biết địch nhắm vào đâu rồi. Thử lại là sẽ giữ tốt hơn.", "en": "Now we know where they aim. Another try and we can guard it better."},
+  "lv_target_3": {"vi": "Đừng buồn. Để mắt tới nơi cần giữ, mình làm lại nhé.", "en": "Don't be sad. Keep an eye on what we guard, and let's go again."},
+  "lv_line_1": {"vi": "Phòng tuyến vỡ thì mình dựng lại. Lần tới chặn kẻ áp sát trước nhé.", "en": "The line broke, so we set it up again. Next time, stop the closest ones first."},
+  "lv_line_2": {"vi": "Giữ cả một tuyến là việc khó. Thử đứng ở chỗ đông địch nhất xem.", "en": "Holding a whole line is hard. Try standing where the most foes come."},
+  "lv_line_3": {"vi": "Không sao đâu. Mình đã quen đường địch tới, làm lại nào.", "en": "No worries. We know their paths now, so let's go again."},
+  "lv_rule_1": {"vi": "Trận này có luật riêng, thử thêm lần nữa là quen. Xem lại mục tiêu rồi đi tiếp nhé.", "en": "This battle has its own rule, and one more try helps. Check the goal, then carry on."},
+  "lv_rule_2": {"vi": "Gần hiểu được cách chơi rồi đấy. Mình thử cách khác xem.", "en": "You are getting the hang of it. Let's try another way."},
+  "lv_rule_3": {"vi": "Cứ từ từ. Đọc dòng nhiệm vụ trên màn hình rồi làm từng bước.", "en": "No rush. Read the task on screen and take it step by step."},
+  "lv_other_1": {"vi": "Tạm dừng cũng được. Khi nào sẵn sàng, mình chơi tiếp.", "en": "Stopping is fine. We can play on whenever you are ready."},
+  "lv_other_2": {"vi": "Lúc nào muốn thử lại, mình vẫn ở đây.", "en": "Whenever you want to try again, I am here."},
+  "lv_other_3": {"vi": "Mỗi lần thử là thêm một chút quen tay. Hẹn lần sau nhé.", "en": "Each try adds a little practice. See you next time."}
+}

@@ -2,6 +2,8 @@ extends SceneTree
 ## A new player reaches the first battle with one press, and the skipped story stays readable.
 ## Run:  bash tools/godot.sh --headless --path . -s res://tests/story_skip_tests.gd --quit-after 3000
 
+const Wait := preload("res://tests/support/wait.gd")
+
 var _fail := 0
 
 
@@ -19,8 +21,7 @@ func _initialize() -> void:
 			[{"episode": first, "beats": "intro", "then": "run"}, "button"]]:
 		var save: Node = root.get_node("Save")
 		(save.d["codex"] as Array).clear()
-		fx.goto("story", c[0])
-		await create_timer(0.7).timeout
+		await _go(main, fx, "story", c[0], "story.gd")
 		var n: Control = main.current
 		var b: Button = n._skip
 		var beats: Array = n._beats.duplicate()
@@ -36,25 +37,35 @@ func _initialize() -> void:
 			ev.action = "ui_cancel"
 			ev.pressed = true
 			n._unhandled_input(ev)
-		await create_timer(0.7).timeout
+		await _arrive(main, "run.gd")
 		_check(main.current.get_script().resource_path.ends_with("run.gd"), "battle after " + str(c))
 		_check(str(main.current.args.get("episode", "")) == first, "first episode")
 		for beat: Dictionary in beats:
 			for cid in beat.get("unlock", []):
 				_check(save.has_codex(str(cid)), "skipped card unlocked " + str(cid))
 	# history is still there
-	fx.goto("listen", {})
-	await create_timer(0.7).timeout
+	await _go(main, fx, "listen", {}, "listen.gd")
 	var listen: Node = main.current
 	for id in ["_prologue", first]:
 		var k: int = listen.find_entry(id)
 		_check(k >= 0 and not listen.entries[k]["locked"], "readable " + id)
 	# other ways into a story keep the plain Skip
-	fx.goto("story", {"episode": first, "beats": "intro", "then": "watch"})
-	await create_timer(0.7).timeout
+	await _go(main, fx, "story", {"episode": first, "beats": "intro", "then": "watch"}, "story.gd")
 	_check(main.current._skip.text == loc.t("btn_skip"), "plain skip when watching")
 	print("---- story skip: %d failed" % _fail)
 	quit(0 if _fail == 0 else 1)
+
+
+## Wait for the screen change (fade out, swap, fade in) to finish; goto is ignored while one is running.
+func _arrive(main: Node, script: String) -> void:
+	await Wait.until(self, func() -> bool:
+		return not main._busy and is_instance_valid(main.current) and main.current.get_script().resource_path.ends_with(script))
+
+
+func _go(main: Node, fx: Node, scene: String, args: Dictionary, script: String) -> void:
+	await Wait.until(self, func() -> bool: return not main._busy)
+	fx.goto(scene, args)
+	await _arrive(main, script)
 
 
 func _check(ok: bool, msg: String) -> void:

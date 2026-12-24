@@ -4,6 +4,8 @@ extends Control
 ## formation choice for the allied troops. run.gd adds it to its HUD layer while
 ## run.state == "intro" (nothing moves), and starts the battle when done() fires.
 ##
+## While the controls practice is still ahead, only the goal, the map, a short legend and Start show,
+## and the hotkeys of the hidden buttons do nothing.
 ## Keys: 1 / 2 / 3 pick a formation, Enter or Space starts. Buttons are big for touch.
 ## The order (follow, line, ambush) matches the in-battle order keys 1 Follow / 2 Hold, so a
 ## key means the same thing before and during the battle.
@@ -29,6 +31,7 @@ const SOLID_COL := {"wall": Color("6b5a4a"), "palisade": Color("7a4a26"), "rampa
 var run
 var choice := "follow"
 var has_army := false
+var simple := false                 # first battle: controls practice still ahead
 var can_ambush := false
 var hide_spot := Vector2.INF       # nearest hidden spot (forest / reeds / tall grass), same search as army.gd
 var face := Vector2.RIGHT          # where the enemy comes from, seen from the hero's start
@@ -84,7 +87,7 @@ class MapView extends Control:
 			tip = tip.clamp(Vector2(40, 40), sz - Vector2(40, 40))  # keep the whole arrow inside the map
 			_arrow(tip, e[1], Color("b8321f"))
 		# rescue villagers of the side objective
-		if run.side != null and str(run.side.get("kind")) == "rescue":
+		if not b.simple and run.side != null and str(run.side.get("kind")) == "rescue":
 			for f in run.side.folk:
 				# a little conical hat, so villagers do not look like the hero
 				var p: Vector2 = f["p"] * k
@@ -138,6 +141,9 @@ class MapView extends Control:
 func open(run_node) -> void:
 	run = run_node
 	has_army = run.army != null and not run.tide_mode and int(run.army.alive_count()) > 0
+	# the same condition run.gd uses to start the practice
+	simple = run.has_method("_update_tutorial") and not bool(Save.get_v("tutorial_off", false)) \
+			and not (Save.d["seen"] as Array).has("tutorial_controls")
 	_find_hide_spot()
 	face = _enemy_face()
 	choice = "follow"
@@ -186,24 +192,12 @@ func _build() -> void:
 	var yr := UI.label(Loc.pick(run.ep.get("year", "")), 20, Color(UI.INK, 0.75), HORIZONTAL_ALIGNMENT_LEFT, false)
 	yr.size_flags_vertical = Control.SIZE_SHRINK_END
 	head.add_child(yr)
-	var gap := Control.new()  # one-tap difficulty chip (key T; D moves right), saved like the settings selector
-	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(gap)
-	_chip = UI.button("", func(): _cycle_difficulty(); _after_click(), Vector2(260, 56))
-	_chip.add_theme_font_size_override("font_size", 18)
-	head.add_child(_chip)
-	_refresh_chip()
-	if run.has_method("set_coop") and not run.endless and not run.boss_only and not run.args.has("mutators") \
-			and not CoopLogic.here_touch_only():
-		# two-player battle chip (key P); hidden on phones / tablets (src/game/coop.gd, strings coop.json)
-		_coop_chip = UI.button("", func(): _toggle_coop(); _after_click(), Vector2(240, 56))
-		_coop_chip.add_theme_font_size_override("font_size", 18)
-		head.add_child(_coop_chip)
-		_refresh_coop_chip()
 	root.add_child(head)
-	var before := UI.label(Loc.t("sl_previous") + ": " + StoryBridge.previous(str(run.ep.get("id", ""))), 18, UI.INDIGO)
-	before.custom_minimum_size = Vector2(1140, 0)
-	root.add_child(before)
+	if not simple:
+		_build_chips(head)
+		var before := UI.label(Loc.t("sl_previous") + ": " + StoryBridge.previous(str(run.ep.get("id", ""))), 18, UI.INDIGO)
+		before.custom_minimum_size = Vector2(1140, 0)
+		root.add_child(before)
 
 	var mid := HBoxContainer.new()
 	mid.add_theme_constant_override("separation", 20)
@@ -217,11 +211,11 @@ func _build() -> void:
 	var side_t := ""
 	if run.side != null and run.side.has_method("title"):
 		side_t = str(run.side.title())
-	if side_t != "":
+	if side_t != "" and not simple:
 		left.add_child(UI.label(_t("brief_side"), 20, UI.RED))
 		left.add_child(UI.label(side_t, 21, UI.GREEN))
 		left.add_child(UI.label(_t("brief_side_note"), 16, Color(UI.INK, 0.7)))
-	if run.tide_mode:
+	if run.tide_mode and not simple:
 		left.add_child(UI.label(_t("brief_tide"), 18, Color(UI.INK, 0.85)))
 
 	var right := VBoxContainer.new()
@@ -237,7 +231,7 @@ func _build() -> void:
 	_map = mv
 	right.add_child(UI.rich(_legend(), 16))
 
-	if has_army:
+	if has_army and not simple:
 		root.add_child(UI.label(_t("brief_pick") % int(run.army.alive_count()), 20, UI.RED))
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 14)
@@ -252,7 +246,7 @@ func _build() -> void:
 		_desc = UI.label("", 18)
 		_desc.custom_minimum_size = Vector2(1140, 50)
 		root.add_child(_desc)
-	elif not run.tide_mode:
+	elif not run.tide_mode and not simple:
 		root.add_child(UI.label(_t("brief_no_army"), 18, Color(UI.INK, 0.8)))
 
 	# the one button that matters: big, red, centred (formation is optional, "follow" is already chosen)
@@ -262,6 +256,23 @@ func _build() -> void:
 	root.add_child(go)
 	_go = go
 	go.grab_focus.call_deferred()  # keyboard / gamepad: Enter or A starts at once
+
+
+func _build_chips(head: HBoxContainer) -> void:
+	var gap := Control.new()  # one-tap difficulty chip (key T; D moves right), saved like the settings selector
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(gap)
+	_chip = UI.button("", func(): _cycle_difficulty(); _after_click(), Vector2(260, 56))
+	_chip.add_theme_font_size_override("font_size", 18)
+	head.add_child(_chip)
+	_refresh_chip()
+	if run.has_method("set_coop") and not run.endless and not run.boss_only and not run.args.has("mutators") \
+			and not CoopLogic.here_touch_only():
+		# two-player battle chip (key P); hidden on phones / tablets (src/game/coop.gd, strings coop.json)
+		_coop_chip = UI.button("", func(): _toggle_coop(); _after_click(), Vector2(240, 56))
+		_coop_chip.add_theme_font_size_override("font_size", 18)
+		head.add_child(_coop_chip)
+		_refresh_coop_chip()
 
 
 ## Shrink the whole panel (around its centre) when it does not fit on the screen.
@@ -283,12 +294,18 @@ func _legend() -> String:
 		"[color=#b8321f]➜[/color] " + _t("brief_lg_enemy")]
 	if run.target != null:
 		parts.append("[color=#2b3a67]■[/color] " + _t("brief_lg_target"))
+	if simple:
+		return _join_legend(parts)
 	if has_army:
 		parts.append("[color=#3f8f3a]●[/color] " + _t("brief_lg_allies"))
 	if run.side != null and str(run.side.get("kind")) == "rescue":
 		parts.append("[color=#3b2416]△[/color] " + _t("brief_lg_folk"))
 	if has_army:
 		parts.append("[color=#3f7a5f]■[/color] " + _t("brief_lg_hide"))
+	return _join_legend(parts)
+
+
+func _join_legend(parts: Array) -> String:
 	# no-break spaces inside an item, so a line only wraps between items
 	return "   ".join(parts.map(func(x): return str(x).replace(" ", "\u00a0")))
 
@@ -336,7 +353,7 @@ func _input(event: InputEvent) -> void:
 			_select(CHOICES[1])
 		KEY_3, KEY_KP_3:
 			_select(CHOICES[2])
-		KEY_T:  # not a movement key: a player still holding WASD on a retry must not change the difficulty
+		KEY_T when not simple:  # not a movement key: a player still holding WASD on a retry must not change the difficulty
 			_cycle_difficulty()
 		KEY_P:
 			if _coop_chip == null:
@@ -465,7 +482,7 @@ func _find_hide_spot() -> void:
 ## Where the allies will stand for the chosen formation (preview only; army.gd places them).
 func preview_spots() -> Array:
 	var out: Array = []
-	if not has_army:
+	if not has_army or simple:
 		return out
 	var cnt := int(run.army.alive_count())
 	var pl: Vector2 = run.player.position

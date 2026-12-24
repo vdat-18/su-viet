@@ -5,6 +5,7 @@
 # Exit 1 when a route:  leaks (orphan nodes grow in any pass, or object count / node count grows in the last pass
 # by more than OBJ_TOL / 0), opens slower than SLOW_MS (min over passes), has more than MAX_NODES nodes, fails to open,
 # or the log has script errors. Routes are read from main.gd, so new screens are included automatically.
+# Also runs tests/battle_budget_tests.gd (crowd frame-time budget) and prints its BUDGET lines.
 # Usage: bash tools/perf_check.sh        env: PASSES=3 ROUTES=a,b FRESH=1 (clean save instead of a progressed one)
 # Object growth up to OBJ_TOL (16) per open is allowed: screens that pick random pictures fill the bounded Fx texture cache (LRU, 160 MB). Orphan and node growth must stay 0.
 #        SLOW_MS=1500 MAX_NODES=1500 OBJ_TOL=0 TIMEOUT=1500
@@ -16,6 +17,9 @@ rm -rf "$APPDATA"; mkdir -p "$APPDATA"
 extra=""; [ -n "$ROUTES" ] && extra="--routes=$ROUTES"; [ "$FRESH" = "1" ] && extra="$extra --fresh"
 log="$OUT/perf.log"
 timeout "${TIMEOUT:-1500}" bash tools/godot.sh --headless --path . --quit-after 200000 -s res://tools/perf_driver.gd -- --passes=$PASSES $extra > "$log" 2>&1
+budget=$(timeout "${TIMEOUT:-1500}" bash tools/godot.sh --headless --path . --quit-after 3000 -s res://tests/battle_budget_tests.gd 2>&1); budget_rc=$?
+grep -E "^(BUDGET|FAIL)|SCRIPT ERROR" <<<"$budget"
+grep -q "battle budget: 0 failed" <<<"$budget" || budget_rc=1
 PYTHONIOENCODING=utf-8 python - "$log" "$SLOW_MS" "$MAX_NODES" "$OBJ_TOL" <<'PY'
 import re, sys
 log, slow, maxn, tol = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
@@ -51,3 +55,6 @@ if not done: print("driver did not finish (see %s)" % log)
 print("PERF_CHECK %s (%d problem routes, %d engine errors)" % ("PASS" if ok else "FAIL", len(bad), len(errs)))
 sys.exit(0 if ok else 1)
 PY
+rc=$?
+[ $budget_rc -eq 0 ] || { echo "BATTLE_BUDGET FAIL"; rc=1; }
+exit $rc

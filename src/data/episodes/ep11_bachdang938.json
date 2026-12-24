@@ -315,6 +315,32 @@
      "en": "Victory at Bach Dang! Our land is safe!"
     }
    }
+  ],
+  "boss3": [
+   {
+    "who": "ngo_quyen",
+    "name": {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    },
+    "text": {
+     "vi": "Hắn sắp đuối rồi! Né cho khéo, thấy hắn hở là đánh!",
+     "en": "He is tiring! Dodge with care and strike when he leaves an opening!"
+    }
+   }
+  ],
+  "snag": [
+   {
+    "who": "ngo_quyen",
+    "name": {
+     "vi": "Ngô Quyền",
+     "en": "Ngo Quyen"
+    },
+    "text": {
+     "vi": "Thuyền hắn mắc cọc rồi! Đánh ngay, nhớ đứng vào khoảng trống của vòng tên!",
+     "en": "His ship is caught on the stakes! Strike now, and stand in the gap of the arrow ring!"
+    }
+   }
   ]
  },
  "events": {

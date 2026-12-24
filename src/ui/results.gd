@@ -13,6 +13,9 @@ const Mastery := preload("res://src/core/mastery_logic.gd")
 
 const GUARD_MS := 900  # Space is also the dash key: a player still dashing must not skip this screen
 const REPRESS_MS := 400
+const LOSS_LINES := 3  # per cause, keys lv_<cause>_<n> in data/ui/loss_voices.json
+## historical people who speak in battle or story: a made-up encouragement is never put in their mouths
+const NOT_COMPANIONS := ["ong_su", "ngo_quyen", "hoang_thao"]
 
 var args: Dictionary = {}
 var _guard_until := 0
@@ -94,6 +97,9 @@ func _ready() -> void:
 	sc.add_child(rv)
 	sc.custom_minimum_size = Vector2(0, 96)  # the goals stay readable even with the class code under them
 	var shop_in_goals := false
+	var voice := _fate_block(ep) if win else _loss_block(ep)
+	if voice != null:  # inside the scroller, so the buttons never move
+		rv.add_child(voice)
 	if not goals.is_empty():  # first thing above the recap; it scrolls with it, so the buttons never move
 		rv.add_child(_goals_block(goals))
 		shop_in_goals = goals.any(func(g): return g["action"] == "shop")
@@ -172,6 +178,63 @@ func _ready() -> void:
 			var how := WebShare.share(Loc.t("share_text") % [Loc.pick(ep.get("title", "")), int(args.get("stars", 0))])
 			if how == "copied":
 				Fx.main.toast(Loc.t("share_copied"), UI.GREEN), Vector2(130, 56)))
+
+
+## The episode's made-up companion {who, name}, from its battle barks, then its story; Ông Sử when it has none.
+static func companion(ep: Dictionary) -> Dictionary:
+	var lines: Array = []
+	for list: Array in (ep.get("barks", {}) as Dictionary).values():
+		lines.append_array(list)
+	lines.append_array(ep.get("intro", []))
+	lines.append_array(ep.get("outro", []))
+	var names: Dictionary = Data.guide.get("names", {})
+	for b: Dictionary in lines:
+		var who := str(b.get("who", "ong_su"))
+		if not NOT_COMPANIONS.has(who):
+			return {"who": who, "name": b.get("name", names.get(who, ""))}
+	return {"who": "ong_su", "name": names.get("ong_su", "Ông Sử")}
+
+
+## String key of the encouragement for a loss cause ("" = the battle was left); n rotates the lines.
+static func loss_key(cause: String, n: int) -> String:
+	var c := cause if Goals.CAUSES.has(cause) else "other"
+	return "lv_%s_%d" % [c, posmod(n, LOSS_LINES) + 1]
+
+
+## After a win: what happened to the commander, word for word from commanders.json; null without an entry.
+func _fate_block(ep: Dictionary) -> Control:
+	if ep.is_empty():
+		return null
+	var c := Mastery.commander(ep, Mastery.facts())
+	if c.is_empty() or (c["fate"] as Dictionary).is_empty():
+		return null
+	return _voice_panel("", "[b]%s: %s[/b]  %s\n%s" % [Loc.t("lv_fate"), Loc.pick(c["name"]),
+		UI.kind_badge(str(c["fate_kind"])), Loc.both(c["fate"])])
+
+
+## After a loss: one line from the companion, marked as game dialogue (no history, no blame).
+func _loss_block(ep: Dictionary) -> Control:
+	if ep.is_empty():
+		return null
+	var who := companion(ep)
+	var key := loss_key(str(args.get("cause", "")), int(Save.get_v("deaths", 0)))  # run.gd counts each loss
+	return _voice_panel(str(who["who"]), "[b]%s[/b]  %s · %s\n%s" % [Loc.pick(who["name"]),
+		UI.kind_badge("fiction"), Loc.t("lv_game_line"), Loc.both(Loc._ui.get(key, {}))])
+
+
+func _voice_panel(who: String, text: String) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	row.custom_minimum_size = Vector2(640, 0)
+	if who != "" and Fx.tex("p_" + who) != null:
+		var pic := UI.tex_rect("p_" + who)
+		pic.custom_minimum_size = Vector2(72, 72)
+		pic.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		row.add_child(pic)
+	var rt := UI.rich(text, 21)
+	rt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(rt)
+	return UI.panel(row)
 
 
 func _snapshot() -> Dictionary:

@@ -147,6 +147,14 @@ def read_engine():
     barks = set(re.findall(r'\b_bark\(\s*"(\w+)"\s*\)', text))
     if barks:
         eng["barks"] = barks
+    # flagship_boss.gd says its own keys through _line(): _line("snag"), _line("boss%d" % phase) for phases 2 and 3
+    try:
+        fb = (SRC / "game" / "flagship_boss.gd").read_text(encoding="utf-8")
+        eng["barks"].update(re.findall(r'\b_line\(\s*"(\w+)"\s*\)', fb))
+        if '_line("boss%d"' in fb:
+            eng["barks"].update({"boss2", "boss3"})
+    except OSError:
+        pass
     events = set(re.findall(r'\b_first_event\(\s*"(\w+)"\s*\)', text))
     if events:
         eng["events"] = events

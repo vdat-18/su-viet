@@ -184,6 +184,8 @@ func update(delta: float) -> void:
 			_cancel(e)
 			snag_t = 1.1
 			snag_warn = 0.0
+			if windows == 1:
+				_line("snag")
 			if run.bot:
 				print("BOT boss window %d phase=%d hp=%d alive=%.0f" % [windows, phase, int(e.hp), _age])
 		if not land:  # on land only the hero's friend can stun him: that must stay a free opening
@@ -549,8 +551,17 @@ func _end_boost() -> void:
 	_boosted.clear()
 
 
+## The episode's own line (barks.<key>, with its speaker); false when it has none.
+func _line(key: String) -> bool:
+	if run.bark_panel == null or (run.ep.get("barks", {}) as Dictionary).get(key, []).is_empty():
+		return false
+	run._bark(key)
+	return true
+
+
+## A phase line: barks.boss2 / boss3, else Ông Sử's general advice.
 func _say() -> void:
-	if run.bark_panel == null:
+	if run.bark_panel == null or _line("boss%d" % mini(phase, 3)):
 		return
 	run.bark_pic.texture = Fx.tex("p_ong_su")
 	var key := "bm_land_bark" if land else "bm_bark_phase"

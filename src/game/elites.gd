@@ -1,0 +1,211 @@
+extends Node2D
+## Champion enemies (a game mechanic, not history): from wave 2, one enemy per wave gets ~2.5x health and one affix.
+## Drummer (quickens enemies nearby), Guarded (takes less damage unless snagged), Firebrand (warned fire circle),
+## Swift (moves faster). Its kill gives a heal or a card reroll. None on Easy wave 2, in a boss duel or a boss battle.
+## Hooks used (docs/modules.md): setup, on_wave_start, on_spawn, on_kill, update. It draws by itself (the ring and
+## label are children of the champion, the fire circle is this node), so no draw hooks. Strings: ui/elites.json.
+
+const DrawKit := preload("res://src/game/draw_kit.gd")
+
+const AFFIXES: Array[String] = ["drummer", "guarded", "firebrand", "swift"]
+const COLORS := {"drummer": Color(1.0, 0.8, 0.2), "guarded": Color(0.45, 0.65, 0.95),
+	"firebrand": Color(1.0, 0.42, 0.12), "swift": Color(0.25, 0.9, 0.75)}
+const HP_MUL := 2.5
+const DRUM_R := 240.0
+const DRUM_SPEED := 1.25
+const GUARD_ARMOR := 0.5
+const SWIFT_SPEED := 1.45
+const FIRE_R := 90.0
+const FIRE_WARN := 1.3
+const FIRE_EVERY := 5.0
+const FIRE_RANGE := 460.0
+const FIRE_DMG := 12.0
+const HEAL := 25.0
+
+
+## The ring (behind the champion) and the label (above it). Redrawn only when created: they follow the parent.
+class Mark extends Node2D:
+	var text := ""          # empty = this is the ring
+	var color := Color.WHITE
+	var r := 30.0
+	var range_r := 0.0      # drummer: how far the drum reaches
+
+	func _draw() -> void:
+		if text == "":
+			DrawKit.ring(self, Vector2.ZERO, r + 16.0, (r + 16.0) * 0.55, 0.78, color)
+			if range_r > 0.0:
+				draw_set_transform(Vector2(0, -position.y))
+				DrawKit.circle_line(self, Vector2.ZERO, range_r, Color(color, 0.3), 2.0, 48)
+			return
+		var f: Font = ThemeDB.fallback_font
+		var w := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
+		var at := Vector2(-w * 0.5, 0.0)
+		draw_string_outline(f, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, 7, Color(0.1, 0.05, 0.02))
+		draw_string(f, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, color)
+
+
+var run = null
+var champ: Unit = null
+var _marks: Array[Mark] = []   # the champion's ring and label
+var affix := ""
+var pending := false        # this wave still owes a champion
+var fire_t := 0.0           # warning time left; 0 = no circle
+var fire_cd := 2.0
+var fire_at := Vector2.ZERO
+var _last := ""
+
+
+func setup(r) -> void:
+	run = r
+
+
+## Is wave index `cycle` (0 = first wave) one that gets a champion?
+func eligible(cycle: int) -> bool:
+	if run.boss_only or run.boss_cycle or cycle < 1:
+		return false
+	return not (cycle == 1 and str(run.diff) == "easy")
+
+
+func on_wave_start(cycle: int) -> void:
+	_clear()
+	pending = eligible(cycle)
+
+
+func on_spawn(u: Unit) -> void:
+	if not pending or u.is_boss:
+		return
+	pending = false
+	var pool := AFFIXES.duplicate()
+	pool.erase(_last)  # never the same twice in a row
+	if u.armor >= GUARD_ARMOR:  # ships on the water are already armoured: "Guarded" would add nothing
+		pool.erase("guarded")
+	promote(u, pool[randi() % pool.size()])
+
+
+func promote(u: Unit, id: String) -> void:
+	champ = u
+	affix = id
+	_last = id
+	fire_t = 0.0
+	fire_cd = 2.0
+	u.max_hp *= HP_MUL
+	u.hp = u.max_hp
+	u.set_meta("champion", id)
+	if id == "guarded":
+		u.armor = maxf(u.armor, GUARD_ARMOR)
+	elif id == "swift":
+		u.speed *= SWIFT_SPEED
+	var ring := Mark.new()
+	ring.color = COLORS[id]
+	ring.r = u.radius
+	ring.position = Vector2(0, u.tex_h * 0.42 if u.land else 0.0)
+	ring.range_r = DRUM_R if id == "drummer" else 0.0
+	ring.show_behind_parent = true
+	u.add_child(ring)
+	var label := Mark.new()
+	label.text = Loc.t("el_" + id)
+	label.color = COLORS[id]
+	label.position = Vector2(0, -u.tex_h * 0.5 - 20.0)
+	label.z_index = 2   # other soldiers must not cover the name
+	u.add_child(label)
+	_marks = [ring, label]
+
+
+func on_kill(e: Unit, _from_ally := false) -> void:
+	if champ == null or not is_instance_valid(champ) or e != champ:
+		return
+	_clear()
+	_reward(e.position)
+
+
+## A reroll when the hero is healthy and boon cards are on; otherwise a heal.
+func _reward(at: Vector2) -> void:
+	var p: Unit = run.player
+	if run.boons != null and p.hp > p.max_hp * 0.7:
+		run.boons.rerolls_left += 1
+		run._float_text(at + Vector2(0, -40), Loc.t("el_reroll"), UI.GOLD)
+	elif p.hp > 0.0:  # a downed hero (two players) is not revived by it
+		p.hp = minf(p.max_hp, p.hp + HEAL)
+		run._float_text(p.position + Vector2(0, -30), Loc.t("el_heal") % int(HEAL), UI.GREEN)
+
+
+func update(delta: float) -> void:
+	if champ == null:
+		return
+	if not is_instance_valid(champ) or champ.hp <= 0.0 or not run.enemies.has(champ):  # left the field: no reward
+		_clear()
+		return
+	for m in _marks:
+		m.modulate.a = champ.fog_alpha  # hidden by fog like the champion itself
+	if affix == "drummer":
+		_drum()
+	elif affix == "firebrand":
+		_fire(delta)
+
+
+func _drum() -> void:
+	for e: Unit in run.enemies:
+		if e == champ or e.is_boss:
+			continue
+		var near := e.position.distance_squared_to(champ.position) <= DRUM_R * DRUM_R
+		if near and not e.has_meta("drum_base"):
+			e.set_meta("drum_base", e.speed)
+			e.speed *= DRUM_SPEED
+		elif not near and e.has_meta("drum_base"):
+			_undrum(e)
+
+
+func _undrum(e: Unit) -> void:
+	e.speed = float(e.get_meta("drum_base"))
+	e.remove_meta("drum_base")
+
+
+func _fire(delta: float) -> void:
+	if fire_t > 0.0:
+		fire_t -= delta
+		if fire_t <= 0.0:
+			fire_t = 0.0
+			_burst()
+		queue_redraw()
+		return
+	fire_cd -= delta
+	if fire_cd <= 0.0 and champ.spawn_t <= 0.0 and not champ.is_stuck() and not champ.retreating \
+			and champ.position.distance_to(run.player.position) < FIRE_RANGE:
+		fire_cd = FIRE_EVERY
+		fire_t = FIRE_WARN
+		fire_at = run.player.position  # fixed once shown: walk or dash out of it
+		Sfx.play("windup")
+		queue_redraw()
+
+
+func _burst() -> void:
+	var dmg: float = FIRE_DMG * float(run.dm["damage"]) * (run.HELPER_DMG if run.helper else 1.0)
+	run._particle(fire_at, COLORS["firebrand"], 16)
+	Sfx.play("boom", 0.6, 1.1)
+	if run.player.position.distance_to(fire_at) <= FIRE_R + run.player.radius * 0.5:
+		run._hurt_player(dmg, champ)
+	var co = run.coop
+	if co != null and co.unit != null and co.unit.position.distance_to(fire_at) <= FIRE_R + co.unit.radius * 0.5:
+		co.hurt(dmg)
+
+
+func _clear() -> void:
+	champ = null
+	affix = ""
+	_marks = []
+	pending = false
+	if fire_t > 0.0:
+		fire_t = 0.0
+		queue_redraw()
+	for e: Unit in run.enemies:
+		if e.has_meta("drum_base"):
+			_undrum(e)
+
+
+func _draw() -> void:
+	if fire_t <= 0.0:
+		return
+	var col: Color = COLORS["firebrand"]
+	DrawKit.disc(self, fire_at, FIRE_R * (1.0 - fire_t / FIRE_WARN), Color(col, 0.3))
+	DrawKit.circle_line(self, fire_at, FIRE_R, Color(0.1, 0.05, 0.02, 0.75), 5.0, 32)
+	DrawKit.circle_line(self, fire_at, FIRE_R, Color(col, 0.95), 2.5, 32)

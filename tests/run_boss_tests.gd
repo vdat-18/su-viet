@@ -61,5 +61,86 @@ func _initialize() -> void:
 	goal.free()
 	e.free()
 	run.free()
+	_flagship_barks(U)
 	print("---- %s, %d failed" % ["done", _fail])
 	quit(0 if _fail == 0 else 1)
+
+
+## The flagship fights speak the episode's own lines (src/game/flagship_boss.gd).
+func _flagship_barks(U: GDScript) -> void:
+	var stub := GDScript.new()  # run.gd with the screen-wide banner silenced
+	stub.source_code = "extends \"res://src/game/run.gd\"\nfunc _show_banner(_a: String, _b: String) -> void:\n\tpass\n"
+	stub.reload()
+	var save: Node = root.get_node("Save")
+	var B: GDScript = load("res://src/game/flagship_boss.gd")
+	for id: String in ["ep11_bachdang938", "ep16_diephong_mongnguyen", "ep17_bachdang1288", "ep18_lamson1418", "ep21_quangtrung1789"]:
+		var run: Node = stub.new()
+		run.ep = JSON.parse_string(FileAccess.get_file_as_string("res://src/data/episodes/%s.json" % id))
+		run.bark_panel = PanelContainer.new()
+		run.bark_pic = TextureRect.new()
+		run.bark_text = RichTextLabel.new()
+		run.player = U.new()
+		var boss: Node = U.new()
+		boss.is_boss = true
+		boss.max_hp = 900.0
+		boss.hp = 900.0
+		var ctl: Node = B.new()
+		ctl.setup(run)
+		run.tide_mode = not bool(ctl.land)
+		run.boss = boss
+		var barks: Dictionary = run.ep["barks"]
+		for n: int in [2, 3]:
+			boss.hp -= ctl.clamp_damage(boss, 900.0)
+			ctl._break_free(boss)
+			_check(_said(run, barks.get("boss%d" % n, [])), "%s: phase %d line and speaker" % [id, n])
+			ctl.invuln_t = 0.0
+		if not bool(ctl.land):
+			run.bark_text.text = ""
+			boss.stuck_t = 5.0
+			ctl.update(0.1)
+			_check(_said(run, barks.get("snag", [])), "%s: the first snag shows the snag line" % id)
+			run.bark_text.text = ""
+			boss.stuck_t = 0.0
+			ctl.update(0.1)
+			boss.stuck_t = 5.0
+			ctl.update(0.1)
+			_check(run.bark_text.text == "", "%s: a later snag stays quiet" % id)
+		run.ep = {}
+		ctl._say()
+		_check("[b]" + root.get_node("Loc").t("bm_bark_who") in run.bark_text.text, "%s: no line falls back to the storyteller" % id)
+		for node: Node in [ctl, boss, run.player, run.bark_panel, run.bark_pic, run.bark_text, run]:
+			node.free()
+
+	var r: Node = stub.new()
+	r.ep = JSON.parse_string(FileAccess.get_file_as_string("res://src/data/episodes/ep17_bachdang1288.json"))
+	r.bark_panel = PanelContainer.new()
+	r.bark_pic = TextureRect.new()
+	r.bark_text = RichTextLabel.new()
+	var last := {}
+	for cycle in 3:
+		for key: String in ["prep", "rise", "high", "ebb"]:
+			r._bark(key)
+			_check(r.bark_text.text != last.get(key, ""), "ep17 %s cycle %d: no immediate repeat" % [key, cycle])
+			last[key] = r.bark_text.text
+	var done: Dictionary = save.d["done"]
+	var had := done.duplicate()
+	done.erase("ep11_bachdang938")
+	for i in 4:
+		r._bark("boss")
+		_check(not "938" in r.bark_text.text, "the 938 memory is hidden before ep11 is done")
+	done["ep11_bachdang938"] = true
+	r._bark("boss")
+	_check("938" in r.bark_text.text, "the 938 memory shows once ep11 is done")
+	save.d["done"] = had
+	for node: Node in [r.bark_panel, r.bark_pic, r.bark_text, r]:
+		node.free()
+
+
+## The bark panel shows one of these lines under its speaker's name and portrait.
+func _said(run: Node, list: Array) -> bool:
+	var loc: Node = root.get_node("Loc")
+	var fx: Node = root.get_node("Fx")
+	for b: Dictionary in list:
+		if run.bark_text.text == "[b]" + loc.pick(b["name"]) + "[/b]\n" + loc.both(b["text"]) and run.bark_pic.texture == fx.tex("p_" + str(b["who"])):
+			return true
+	return false

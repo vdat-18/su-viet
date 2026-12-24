@@ -4,6 +4,8 @@ extends SceneTree
 ## Run:  bash tools/godot.sh --headless --path . -s res://tests/hai_nua_ban_do_tests.gd --quit-after 3000
 ## Non-zero exit code on failure. The real save is never touched (a scratch save path is used).
 
+const Wait := preload("res://tests/support/wait.gd")
+
 var HB: GDScript = null
 var _pass := 0
 var _fail := 0
@@ -477,8 +479,9 @@ func _find_pad(n: Node) -> Control:
 	return null
 
 
-func _wait_guard() -> void:
-	await create_timer(0.55).timeout
+## Until the screen's double-tap guard is over.
+func _wait_guard(n: Control) -> void:
+	await Wait.until(self, func() -> bool: return not n._guarded())
 
 
 func test_screen_pass_and_play() -> Array:
@@ -486,7 +489,7 @@ func test_screen_pass_and_play() -> Array:
 	var n: Control = await _open({"seed": 3, "stars": 0})
 	n.show_home()
 	await process_frame
-	await _wait_guard()
+	await _wait_guard(n)
 	n._start_mode(false)
 	await process_frame
 	if n.phase != "cover_describer":
@@ -502,7 +505,7 @@ func test_screen_pass_and_play() -> Array:
 			phases_seen.append(n.phase)
 			if n.phase == "place":
 				break
-			await _wait_guard()
+			await _wait_guard(n)
 			n._step()
 			await process_frame
 		# the placer's panel never shows the answer
@@ -524,7 +527,7 @@ func test_screen_pass_and_play() -> Array:
 		await process_frame
 		if n._confirm.disabled:
 			e.append("confirm stays disabled after a pin")
-		await _wait_guard()
+		await _wait_guard(n)
 		n.confirm_pin()
 		await process_frame
 		if n.phase != "reveal":
@@ -535,7 +538,7 @@ func test_screen_pass_and_play() -> Array:
 		if not _has_text(n, _loc.pick(c["source"])):
 			e.append("reveal lacks the source")
 		total_pts += 2
-		await _wait_guard()
+		await _wait_guard(n)
 		n._step()
 		await process_frame
 	if not phases_seen.has("cover_placer") or not phases_seen.has("describe"):
@@ -547,7 +550,7 @@ func test_screen_pass_and_play() -> Array:
 	if str(n.ids[0]) != first_card:
 		e.append("round changed")
 	# next round swaps seats
-	await _wait_guard()
+	await _wait_guard(n)
 	n._next_round()
 	await process_frame
 	if n.round_idx != 1 or str(HB.seats(n.round_idx)["placer"]) != "B":
@@ -559,14 +562,14 @@ func test_screen_pass_and_play() -> Array:
 func test_screen_solo() -> Array:
 	var e: Array = []
 	var n: Control = await _open({"seed": 9, "solo": true, "stars": 0})
-	await _wait_guard()
+	await _wait_guard(n)
 	n._start_mode(true)
 	await process_frame
 	if n.phase != "describe":
 		e.append("solo starts on the card, got %s" % n.phase)
 	var seen: Array = []
 	for pin in HB.PINS_PER_ROUND:
-		await _wait_guard()
+		await _wait_guard(n)
 		n._step()   # hide card
 		await process_frame
 		if n.phase != "place":
@@ -575,11 +578,11 @@ func test_screen_solo() -> Array:
 		# a far-away pin is a miss, no stars
 		var c: Dictionary = n.current_card()
 		n.place_pin(8.5 if float(c["lat"]) > 15.0 else 22.5, 106.0)
-		await _wait_guard()
+		await _wait_guard(n)
 		n.confirm_pin()
 		await process_frame
 		seen.append(str(n.results[n.results.size() - 1]))
-		await _wait_guard()
+		await _wait_guard(n)
 		n._step()
 		await process_frame
 	if n.phase != "round_end":
@@ -588,7 +591,7 @@ func test_screen_solo() -> Array:
 		e.append("results %s" % [seen])
 	# solo seat swap over two rounds
 	var placers: Array = [str(HB.seats(n.round_idx)["placer"])]
-	await _wait_guard()
+	await _wait_guard(n)
 	n._next_round()
 	await process_frame
 	placers.append(str(HB.seats(n.round_idx)["placer"]))
@@ -614,7 +617,7 @@ func test_screen_layout() -> Array:
 	for b in _buttons(n):
 		if (b as Button).custom_minimum_size.y < 56.0:
 			e.append("small touch target on the home screen: %s" % (b as Button).text)
-	await _wait_guard()
+	await _wait_guard(n)
 	n._start_mode(true)
 	await process_frame
 	var panels: BoxContainer = n._panels
@@ -646,7 +649,7 @@ func test_screen_labels_and_pad() -> Array:
 	var starts := 0
 	while n.ids.is_empty() and starts < 6:  # _start_mode is ignored while the tap guard runs
 		starts += 1
-		await _wait_guard()
+		await _wait_guard(n)
 		n._start_mode(true)
 		await process_frame
 	# a draft "true" card never shows the tick; the unsure note shows on the reveal
@@ -659,7 +662,7 @@ func test_screen_labels_and_pad() -> Array:
 	var tries := 0
 	while n.phase != "place" and tries < 5:
 		tries += 1
-		await _wait_guard()
+		await _wait_guard(n)
 		n._step()
 		await process_frame
 	var card: Dictionary = n.current_card()
@@ -667,7 +670,7 @@ func test_screen_labels_and_pad() -> Array:
 		e.append("no current card in the place phase: phase=%s pin_i=%d ids=%s tries=%d" % [str(n.phase), int(n.pin_i), str(n.ids), tries])
 		return e
 	n.place_pin(float(card["lat"]), float(card["lon"]))
-	await _wait_guard()
+	await _wait_guard(n)
 	n.confirm_pin()
 	await process_frame
 	if str(card["label"]) == "true" and not _has_text(n, _loc.t("hnb_unsure_note")):
@@ -675,10 +678,10 @@ func test_screen_labels_and_pad() -> Array:
 	for t in _texts(n):
 		if str(t).contains("places.json"):
 			e.append("developer path on screen")
-	await _wait_guard()
+	await _wait_guard(n)
 	n._step()
 	await process_frame
-	await _wait_guard()
+	await _wait_guard(n)
 	# Confirm sits before the pad in the place panel
 	var pad := _find_pad(n)
 	var conf: Button = n._confirm
@@ -696,7 +699,7 @@ func test_screen_labels_and_pad() -> Array:
 func test_recycle_rounds() -> Array:
 	var e: Array = []
 	var n: Control = await _open({"seed": 8, "stars": 0})
-	await _wait_guard()
+	await _wait_guard(n)
 	n._start_mode(true)
 	await process_frame
 	var prev: Array = []
@@ -719,7 +722,7 @@ func test_recycle_rounds() -> Array:
 func test_screen_guard_and_idle() -> Array:
 	var e: Array = []
 	var n: Control = await _open({"seed": 11, "stars": 0})
-	await _wait_guard()
+	await _wait_guard(n)
 	n._start_mode(false)
 	await process_frame
 	# a second tap right after a rebuild is ignored
@@ -743,19 +746,19 @@ func test_save_stars() -> Array:
 	var e: Array = []
 	_save.d = _save._defaults()
 	var n: Control = await _open({"seed": 21})
-	await _wait_guard()
+	await _wait_guard(n)
 	n._start_mode(true)
 	await process_frame
 	for pin in HB.PINS_PER_ROUND:
-		await _wait_guard()
+		await _wait_guard(n)
 		n._step()
 		await process_frame
 		var c: Dictionary = n.current_card()
 		n.place_pin(float(c["lat"]), float(c["lon"]))
-		await _wait_guard()
+		await _wait_guard(n)
 		n.confirm_pin()
 		await process_frame
-		await _wait_guard()
+		await _wait_guard(n)
 		n._step()
 		await process_frame
 	if int(_save.get_v("hnb_stars", 0)) != 6:

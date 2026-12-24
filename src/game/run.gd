@@ -41,6 +41,7 @@ const CoopLogic := preload("res://src/core/coop_logic.gd")
 const CL := preload("res://src/core/combat_logic.gd")
 const Keymap := preload("res://src/core/keymap.gd")
 const LOW_HP := 0.3             # below this share the health bar pulses
+const MAX_STEP := 0.1           # longest battle step in seconds: a hitch never skips a warning or a hit
 var args: Dictionary = {}
 var ep: Dictionary = {}
 var mode: Dictionary = {}
@@ -64,6 +65,10 @@ var boons = null              # boons.gd: build-defining upgrade cards (hook con
 var bossctl = null            # flagship_boss.gd: owns some bosses (think, damage gate, timing)
 var boss_art = null           # boss_art.gd (optional): own drawing for a boss; its hazard bosses never shoot
 var watch = null              # target_watch.gd: shows the health of the defend target
+var elites = null             # elites.gd (optional): champion enemies
+var events = null             # events.gd (optional): mid-battle events
+var secrets = null            # secrets.gd (optional): hidden evidence caches
+var _bark_next := {}          # bark key -> index of the line to show next
 # combat feel (rules: src/core/combat_logic.gd)
 var chain := 0                # attacks in the current finisher chain
 var chain_idle := 9.0         # seconds since the last attack
@@ -479,6 +484,9 @@ func _start_intro() -> void:
 func _attach_combat_modules() -> void:
 	if not boss_only and mut == null:
 		boons = _attach("res://src/game/boons.gd")
+		elites = _attach("res://src/game/elites.gd")
+		events = _attach("res://src/game/events.gd")
+		secrets = _attach("res://src/game/secrets.gd")
 	if mode.has("boss"):
 		bossctl = _attach("res://src/game/flagship_boss.gd")
 		if bossctl != null and not (bossctl.has_method("active") and bool(bossctl.active())):
@@ -535,9 +543,14 @@ func _attach(path: String):
 	return m
 
 
-## Call an optional hook on the episode rule, the side objective and the coach.
+## Every module that gets the common hooks, in call order (absent ones are null).
+func _modules() -> Array:
+	return [rule, side, coach, mut, boons, bossctl, elites, events, secrets]
+
+
+## Call an optional hook on the episode rule, the side objective, the coach and the other modules.
 func _hook(name: String, a: Array = []) -> void:
-	for m in [rule, side, coach, mut, boons, bossctl]:
+	for m in _modules():
 		if m != null and m.has_method(name):
 			m.callv(name, a)
 
@@ -590,7 +603,7 @@ func _redraw_overlay() -> void:
 				busy = true   # a charge line, or an arrow at the screen edge for an enemy that is off screen
 				break
 	if not busy:
-		for m in [rule, side, coach, mut, boons, bossctl]:
+		for m in _modules():
 			if m != null and m.has_method("draw_overlay") and (not m.has_method("overlay_active") or m.overlay_active()):
 				busy = true
 				break
@@ -603,7 +616,7 @@ func _redraw_overlay() -> void:
 func _redraw_world() -> void:
 	if _deco_on < 0:  # side/coach/mut are attached after the layers are made: look once, at the first redraw
 		_deco_on = 0
-		for m in [rule, side, coach, mut, boons, bossctl]:
+		for m in _modules():
 			if m != null and m.has_method("draw_world"):
 				_deco_on = 1
 	if _deco_on == 1 and (Engine.get_process_frames() & 1) == 0:
@@ -1067,6 +1080,33 @@ func _pad_modal_keys() -> void:
 			Fx.main._pad_menu_keys(want)
 
 
+## Leaving the game (another window, a phone call, the home button) pauses a running battle. It never resumes by itself.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_APPLICATION_FOCUS_OUT and what != NOTIFICATION_APPLICATION_PAUSED:
+		return
+	if bot or ui == null:
+		return
+	_release_input()
+	if state == "play" and modal == null:
+		_open_pause()
+
+
+## Forget whatever is held: the release event may never arrive while the game is in the background.
+func _release_input() -> void:
+	for a in InputMap.get_actions():
+		if Input.is_action_pressed(a):
+			Input.action_release(a)
+	dash_buf = 0.0
+	strike_queued = false
+	if touch:
+		touch.set("attack_down", false)
+		touch.set("move_vec", Vector2.ZERO)
+		touch.set("_stick_id", -1)
+		touch.set("_atk_id", -1)
+		touch.call("clear_presses")
+		touch.queue_redraw()
+
+
 func _process(delta: float) -> void:
 	_pad_modal_keys()
 	if state == "intro" or state == "end":
@@ -1078,6 +1118,7 @@ func _process(delta: float) -> void:
 	if state != "play":
 		_update_fx(delta)
 		return
+	delta = minf(delta, MAX_STEP * maxf(1.0, Fx.base_ts))  # --ts (bot / QA) makes every step longer on purpose
 	time_total += delta
 	Save.d["play_seconds"] = float(Save.d["play_seconds"]) + delta
 	_update_phase(delta)
@@ -1929,9 +1970,10 @@ func _update_enemies(delta: float) -> void:
 		if target and target.hp > 0.0 and target.position.distance_to(e.position) < target.radius + e.radius * 0.8 and e.spawn_t <= 0.0:
 			if e.hurt_cd <= 0.0:
 				e.hurt_cd = 0.8
-				target.hp -= e.contact_dmg * 0.7
+				var td: float = e.contact_dmg * 0.7 * float(dm["damage"]) * (HELPER_DMG if helper else 1.0)
+				target.hp -= td
 				target.flash = 1.0
-				_float_text(target.position, "-%d" % int(e.contact_dmg * 0.7), UI.RED)
+				_float_text(target.position, "-%d" % int(td), UI.RED)
 	# separation (same pair order and results as before: squared distance first, sqrt only on overlap)
 	var en := enemies.size()
 	for i in en:
@@ -2141,11 +2183,12 @@ func _update_projs(delta: float) -> void:
 			projs.erase(p)
 			p.queue_free()
 			continue
+		var from: Vector2 = p.position if p.prev == Vector2.INF else p.prev
 		if p.team == 0:
 			for e in enemies:
 				if p.hit_ids.has(e.get_instance_id()):
 					continue
-				if p.position.distance_to(e.position) < e.radius + p.radius:
+				if _swept_dist(from, p.position, e.position) < e.radius + p.radius:
 					p.hit_ids.append(e.get_instance_id())
 					var ally := bool(p.get_meta("ally", false))
 					var info: Dictionary = p.get_meta("info") if p.has_meta("info") else {"src": "ally" if ally else "arrow", "finisher": false, "dash_strike": false}
@@ -2164,7 +2207,7 @@ func _update_projs(delta: float) -> void:
 					p.pierce -= 1
 		else:
 			# in co-op a downed hero 1 does not soak up shots meant for hero 2, who is reviving him
-			if not (coop and player.hp <= 0.0) and p.position.distance_to(player.position) < player.radius + p.radius:
+			if not (coop and player.hp <= 0.0) and _swept_dist(from, p.position, player.position) < player.radius + p.radius:
 				var cv: float = terrain.cover(player.position) if terrain else 0.0
 				_hurt_player(p.dmg * (1.0 - cv))
 				p.life = 0.0
@@ -2172,10 +2215,15 @@ func _update_projs(delta: float) -> void:
 				p.life = 0.0
 			elif army and army.hit_by_enemy_shot(p.position, p.radius, p.dmg):
 				p.life = 0.0
-			elif target and target.hp > 0.0 and p.position.distance_to(target.position) < target.radius:
+			elif target and target.hp > 0.0 and _swept_dist(from, p.position, target.position) < target.radius:
 				target.hp -= p.dmg * 0.5
 				target.flash = 1.0
 				p.life = 0.0
+
+
+## Distance from `at` to the path a shot flew this step.
+func _swept_dist(from: Vector2, to: Vector2, at: Vector2) -> float:
+	return Geometry2D.get_closest_point_to_segment(at, from, to).distance_to(at)
 
 
 func _can_ambush() -> bool:
@@ -3140,12 +3188,27 @@ func _show_boss_kind() -> void:
 	chip.position = Vector2(minf((cw + tw) * 0.5 + 12.0, cw - chip.size.x), 2.0)
 
 
+## The lines of one bark key in the order they are said. A line with "after": <episode id> is hidden until that
+## episode is done, then comes before the others.
+func _bark_lines(key: String) -> Array:
+	var first: Array = []
+	var rest: Array = []
+	for b: Dictionary in (ep.get("barks", {}) as Dictionary).get(key, []):
+		if not b.has("after"):
+			rest.append(b)
+		elif Save.episode_done(str(b["after"])):
+			first.append(b)
+	return first + rest
+
+
 func _bark(key: String) -> void:
-	var barks: Dictionary = ep.get("barks", {})
-	var list: Array = barks.get(key, [])
+	var list := _bark_lines(key)
 	if list.is_empty():
 		return
-	var b: Dictionary = list[randi() % list.size()]
+	# first use: an "after" line leads; otherwise start anywhere, so keys said once a battle still vary
+	var i := int(_bark_next.get(key, 0 if list[0].has("after") else randi() % list.size()))
+	_bark_next[key] = i + 1
+	var b: Dictionary = list[i % list.size()]
 	bark_pic.texture = Fx.tex("p_" + str(b.get("who", "ngo_quyen")))
 	bark_text.text = "[b]" + Loc.pick(b.get("name", "")) + "[/b]\n" + Loc.both(b.get("text", ""))
 	bark_panel.visible = true
@@ -3378,11 +3441,14 @@ func _end_run(win: bool) -> void:
 		"helper": helper, "bonus": bonus, "side": (side.title() if side != null and side.has_method("title") else ""), "formation": briefing_choice}
 	if bot:
 		print("BOT bonus=%s side=%s" % [bonus, res["side"]])
-	get_tree().create_timer(1.6).timeout.connect(func():
+	var go := func():
 		if win:
 			Fx.goto("story", {"episode": ep["id"], "beats": "outro", "then": "results", "results": res})
 		else:
-			Fx.goto("results", res))
+			Fx.goto("results", res)
+	if win and bool(_boss_q("hold_end", false, [go])):
+		return  # the boss module holds the moment and calls go() itself
+	get_tree().create_timer(1.6).timeout.connect(go)
 
 
 ## Why a battle was lost, for the results screen: "hero", "target", "line", "rule" or "" (left on purpose).
