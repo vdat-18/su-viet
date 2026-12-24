@@ -73,7 +73,9 @@ func _flagship_barks(U: GDScript) -> void:
 	stub.reload()
 	var save: Node = root.get_node("Save")
 	var B: GDScript = load("res://src/game/flagship_boss.gd")
-	for id: String in ["ep11_bachdang938", "ep16_diephong_mongnguyen", "ep17_bachdang1288", "ep18_lamson1418", "ep21_quangtrung1789"]:
+	for id: String in ["ep11_bachdang938", "ep16_diephong_mongnguyen", "ep17_bachdang1288", "ep18_lamson1418", "ep21_quangtrung1789",
+			"ep00_tiensu_dongson", "ep02_aduongvuong", "ep05_batrieu", "ep10_duongdinhnghe931", "ep12_dinhbolinh",
+			"ep13_lehoan981", "ep19c_namtien"]:
 		var run: Node = stub.new()
 		run.ep = JSON.parse_string(FileAccess.get_file_as_string("res://src/data/episodes/%s.json" % id))
 		run.bark_panel = PanelContainer.new()
@@ -92,7 +94,8 @@ func _flagship_barks(U: GDScript) -> void:
 		for n: int in [2, 3]:
 			boss.hp -= ctl.clamp_damage(boss, 900.0)
 			ctl._break_free(boss)
-			_check(_said(run, barks.get("boss%d" % n, [])), "%s: phase %d line and speaker" % [id, n])
+			if n == 2 or barks.has("boss3"):
+				_check(_said(run, barks.get("boss%d" % n, [])), "%s: phase %d line and speaker" % [id, n])
 			ctl.invuln_t = 0.0
 		if not bool(ctl.land):
 			run.bark_text.text = ""

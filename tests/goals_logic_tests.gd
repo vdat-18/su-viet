@@ -31,9 +31,9 @@ func _initialize() -> void:
 	DirAccess.make_dir_recursive_absolute(DIR)
 	_save.path = DIR + "save.json"
 	_save.d = _save._defaults()
-	for t: Callable in [t_loss, t_win, t_limit, t_shop, t_seals, t_missing, t_watch, t_strings, t_reload]:
+	for t: Callable in [t_loss, t_win, t_limit, t_shop, t_seals, t_missing, t_watch, t_strings, t_reload, t_easy]:
 		_report(t.get_method(), t.call())
-	for t: Callable in [t_results_layout, t_timeline_layout, t_story_layout]:
+	for t: Callable in [t_results_layout, t_easy_button, t_timeline_layout, t_story_layout]:
 		_report(t.get_method(), await t.call())
 	_save.d = saved
 	_save.path = saved_path
@@ -82,6 +82,44 @@ func t_loss() -> Array:
 	_eq(e, lines[2][1], [43], "boss percent")
 	out = G.compute(_res({"win": false, "cause": "", "boss_hp_frac": -1.0}), {}, [])
 	_eq(e, out["goals"], [], "unknown cause, no boss")
+	return e
+
+
+func t_easy() -> Array:
+	var e: Array = []
+	var lost := {"win": false, "cause": "hero", "quiz_total": 3}
+	_eq(e, _types(G.compute(_res(lost), {"losses": 1}, PERMS)).has("easy"), false, "1 loss")
+	for d in ["normal", "hard", "hero"]:
+		lost["difficulty"] = d
+		var out: Dictionary = G.compute(_res(lost), {"losses": 2}, PERMS)
+		_eq(e, _types(out), ["cause", "easy", "perm"], "2 losses on " + d)
+		_eq(e, out["goals"][1].get("difficulty"), "easy", "offers easy")
+	lost["difficulty"] = "easy"
+	_eq(e, _types(G.compute(_res(lost), {"losses": 2}, PERMS)).has("easy"), false, "2 losses on easy")
+	_eq(e, _types(G.compute(_res({}), {"losses": 5}, PERMS)).has("easy"), false, "a win")
+	return e
+
+
+func t_easy_button() -> Array:
+	var e: Array = []
+	var id: String = _data.episodes[0]["id"]
+	_loc.lang = "en"
+	_loc.bilingual = true
+	for case in [[1, "normal", false], [2, "normal", true], [2, "easy", false]]:
+		_save.d = _save._defaults()
+		_save.d["difficulty"] = case[1]
+		_save.d["adapt"] = {id: {"losses": case[0]}}
+		var args := _res({"episode": id, "win": false, "cause": "hero", "quiz_total": 3, "difficulty": case[1]})
+		for size: Vector2i in SIZES:
+			var s: Array = await _screen("res://src/ui/results.gd", args, size)
+			var found := not (s[1] as Control).find_children("*", "Button", true, false).filter(
+				func(b): return (b as Button).text == _loc.t("goal_btn_easy")).is_empty()
+			_eq(e, found, case[2], "button after %d losses on %s" % [case[0], case[1]])
+			_outside(s[1], Vector2(size), e, "easy offer")
+			s[0].queue_free()
+			await process_frame
+		_eq(e, _save.d["difficulty"], case[1], "saved difficulty")
+		_eq(e, bool(_save.d.get("assist", false)), false, "saved assist")
 	return e
 
 

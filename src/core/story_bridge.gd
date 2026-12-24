@@ -3,12 +3,19 @@ extends RefCounted
 ## Both calls return text in the current language, or "" for an unknown episode.
 
 const PATH := "res://src/data/story_bridges.json"
+const OPENERS: Array[String] = ["ep00_tiensu_dongson", "ep01_hongbang"]
 
 static var _data: Dictionary = {}
 
 
 static func previous(ep_id: String) -> String:
 	return _line(ep_id, "prev")
+
+
+## The "Previously..." ribbon of the story screen. The first two episodes have nothing to recap
+## (their "prev" line opens the book), so they get none.
+static func ribbon(ep_id: String) -> String:
+	return "" if ep_id in OPENERS else previous(ep_id)
 
 
 static func next(ep_id: String) -> String:

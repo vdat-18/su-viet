@@ -16,7 +16,9 @@ func _initialize() -> void:
 	var before := JSON.stringify(save.d)
 	for t in [test_cadence, test_meter, test_dodge_window, test_tokens, test_strings, test_dash_blocks, test_shield_kept,
 			test_meter_sources, test_sweep_finisher, test_arrow_finisher, test_dash_strike, test_archer_tokens, test_special, test_result_fields, test_touch_layout,
-			test_touch_gate, test_slam_scales, test_results_guard]:
+			test_touch_gate, test_slam_scales, test_results_guard,
+			test_wave_rules, test_wave_parts_in_battle, test_ambush_not_capped, test_wave_gentle, test_wave_tide_clear,
+			test_wade]:
 		var errs: Array = []
 		await t.call(errs)
 		for m in errs:
@@ -382,3 +384,171 @@ func test_touch_layout(errs: Array) -> void:
 						errs.append("%s overlaps %s (%s, %s)" % [names[i], names[j], hand, size])
 	t.queue_free()
 	await _frames(1)
+
+
+# ---------------------------------------------------------------- waves: opening, reinforcement, final push
+func test_wave_rules(errs: Array) -> void:
+	for n in range(1, 30):
+		var ends: Array = C.wave_parts(n)
+		_eq(errs, ends.back(), n, "parts of %d cover the wave" % n)
+		_eq(errs, ends.size() <= 3, true, "at most three parts of %d" % n)
+		for i in range(1, ends.size()):
+			_eq(errs, int(ends[i]) > int(ends[i - 1]), true, "no empty part of %d" % n)
+	_eq(errs, C.wave_parts(10), [4, 7, 10], "ten")
+	_eq(errs, C.wave_parts(3), [3], "a tiny wave comes at once")
+	_eq(errs, C.part_due(0, 0.0, "normal"), true, "empty field: at once")
+	_eq(errs, C.part_due(2, 0.5, "normal"), false, "just arrived")
+	_eq(errs, C.part_due(2, 2.0, "normal"), true, "two left")
+	_eq(errs, C.part_due(3, 7.9, "normal"), false, "three left, early")
+	_eq(errs, C.part_due(3, 8.0, "normal"), true, "time is up")
+	_eq(errs, C.part_due(2, 8.0, "easy"), false, "easy waits longer")
+	_eq(errs, C.part_due(1, 2.0, "easy"), true, "easy: one left")
+	_eq(errs, [C.alive_cap(false), C.alive_cap(true)], [14, 10], "cap")
+	_eq(errs, [C.light_count(1), C.light_count(4), C.light_count(5)], [2, 6, 8], "1.5x light")
+
+
+func _wave(r: Node, cycle: int, diff := "normal") -> void:
+	for e in r.enemies.duplicate():
+		r._remove_enemy(e, false)
+	r.set_difficulty(diff)
+	r.heat = 0
+	r.helper = false
+	r.bot = true  # no toasts without the main scene
+	r.cycle = cycle
+	r.boss_cycle = false
+	r._queue_wave()
+	r._hook("on_wave_start", [cycle])
+	r.phase = "rise"
+	r.phase_t = 0.0
+
+
+func _step(r: Node, seconds: float) -> void:
+	for i in int(round(seconds / 0.1)):
+		r._update_phase(0.1)
+
+
+## Episodes with a named ally (or a second wave part) toast through the main scene, which a script run does not have.
+func _stub_main() -> Node:
+	var s := GDScript.new()
+	s.source_code = "extends Node\nfunc toast(_t, _c = null): pass\n"
+	s.reload()
+	var n: Node = s.new()
+	root.add_child(n)
+	root.get_node("Fx").set("main", n)
+	return n
+
+
+func test_ambush_not_capped(errs: Array) -> void:
+	var main := _stub_main()
+	var save: Node = root.get_node("Save")
+	var was: Variant = save.get_v("low_fx", false)
+	save.set_v("low_fx", true)
+	var r: Node = await _make_run("ep20_taysonraygam")
+	_wave(r, 2)
+	var all: int = r.wave_queue.size()
+	_step(r, 40.0)
+	_eq(errs, all > 10 and r.enemies.size() == all, true, "the whole fleet comes (%d of %d)" % [r.enemies.size(), all])
+	save.set_v("low_fx", was)
+	r.free()
+	main.free()
+
+
+func test_wave_parts_in_battle(errs: Array) -> void:
+	var main := _stub_main()
+	var r: Node = await _make_run("ep02_aduongvuong")
+	_wave(r, 1)  # spec 4 light, 3 archer, 1 heavy
+	_eq(errs, r.wave_queue.count("light"), 6, "1.5x light from wave 2")
+	_eq(errs, r.wave_queue.size(), 10, "wave size")
+	_step(r, 4.0)
+	_eq(errs, r.enemies.size(), 4, "opening only")
+	var first: Vector2 = r.opening_entry
+	var light: Node = null
+	for e in r.enemies:
+		if e.kind == "light" and not e.has_meta("champion") and not e.has_meta("officer"):
+			light = e
+	if light != null:  # land x0.8, weaker light x0.7
+		_eq(errs, is_equal_approx(light.max_hp, 26.0 * 0.8 * 0.7), true, "lower health (%s dm=%s k=%s)" % [light.max_hp, r.dm["hp"], r.light_hp_mul])
+	_step(r, 8.0)
+	_eq(errs, r.enemies.size(), 7, "reinforcement after 8 s")
+	_step(r, 8.5)
+	_eq(errs, r.enemies.size(), 10, "final push")
+	_eq(errs, r.part_entry.distance_to(first) > 350.0, true, "final push from a second entry")
+	var champs := 0
+	for e in r.enemies:
+		champs += 1 if e.has_meta("champion") else 0
+	if r.elites != null:
+		_eq(errs, champs, 1, "one champion per split wave")
+	_wave(r, 1)
+	_step(r, 1.0)
+	for e in r.enemies.duplicate():
+		r._remove_enemy(e, false)
+	_step(r, 1.0)
+	_eq(errs, r.enemies.size() > 0, true, "an empty field is refilled within a second")
+	_wave(r, 1)
+	for i in 30:
+		r.wave_queue.append("light")
+	var most := 0
+	for i in 900:
+		r._update_phase(0.1)
+		most = maxi(most, r.enemies.size())
+	_eq(errs, most, C.WAVE_ALIVE_CAP, "no more than the cap on the field")
+	await _free(r)
+	main.free()
+
+
+func test_wave_gentle(errs: Array) -> void:
+	var main := _stub_main()
+	var r: Node = await _make_run("ep02_aduongvuong")
+	_wave(r, 1, "easy")
+	_eq(errs, r.wave_queue.count("light") <= 4, true, "easy: no extra light soldiers")
+	_eq(errs, r.light_hp_mul, 1.0, "easy: full health")
+	_wave(r, 0)
+	_eq(errs, r.wave_queue.count("light"), 3, "first wave unchanged")
+	await _free(r)
+	r = await _make_run()
+	_wave(r, 0)
+	_step(r, 0.3)
+	_eq(errs, r.wave_ends, [4], "first battle, first wave: one body")
+	_wave(r, 1)
+	_eq(errs, r.wave_queue.count("light"), 5, "first battle: no extra light soldiers")
+	await _free(r)
+	main.free()
+
+
+func test_wave_tide_clear(errs: Array) -> void:
+	var main := _stub_main()
+	var r: Node = await _make_run("ep11_bachdang938")
+	_wave(r, 0)
+	r.phase_dur = r.RISE_TIME
+	_step(r, 6.0)
+	for i in 40:
+		for e in r.enemies.duplicate():
+			r._remove_enemy(e, false)
+		_step(r, 0.1)
+	_eq(errs, r.wave_queue.size(), 0, "every part came in within 4 s of a cleared river")
+	_step(r, 1.0)
+	_eq(errs, r.phase, "high", "a cleared river brings the high tide")
+	await _free(r)
+	main.free()
+
+
+## A soldier pinned on the way (the ep27 bank stall) wades through after 5 s; one that moves or waits does not.
+func test_wade(errs: Array) -> void:
+	var r: Node = load("res://src/game/run.gd").new()
+	var e: Node2D = load("res://src/game/unit.gd").new()
+	e.position = Vector2(1340, 118)
+	var t := 0.0
+	while t < 4.5:
+		_eq(errs, r._wade(e, 0.1, 900.0, true), false, "not yet")
+		t += 0.1
+	for i in 10:
+		r._wade(e, 0.1, 900.0, true)
+	_eq(errs, r._wade(e, 0.1, 900.0, true), true, "pinned for 5 s: wades")
+	e.wade_t = 0.0
+	for i in 100:
+		e.position.x -= 10.0
+		_eq(errs, r._wade(e, 0.1, 900.0, true), false, "moving: never")
+	for i in 100:
+		_eq(errs, r._wade(e, 0.1, 900.0, false), false, "waiting on purpose: never")
+	e.free()
+	r.free()

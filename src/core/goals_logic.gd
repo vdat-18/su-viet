@@ -4,7 +4,8 @@ extends RefCounted
 ##
 ## compute(res, snap, perms) -> {"goals": Array (at most MAX_GOALS, ranked), "seals": Dictionary}
 ##   res    the results args of run.gd (every field may be missing)
-##   snap   {merit: int, perm: {id: level}, unlocks: [weapon], seals: {episode: seal}}
+##   snap   {merit: int, perm: {id: level}, unlocks: [weapon], seals: {episode: seal},
+##          losses: losses in a row on this episode, this one included}
 ##   perms  the "perms" list of src/data/upgrades.json
 ##   goal   {type, lines: [[string key, [values]]], action: ""|"shop"|"difficulty", difficulty?}
 ##          a {vi, en} value is picked into the UI language by the caller.
@@ -14,6 +15,7 @@ const MAX_GOALS := 3
 const ORDER := ["easy", "normal", "hard", "hero"]
 const CAUSES := ["hero", "target", "line", "rule"]
 const HP_STAR := 0.5
+const EASY_AFTER := 2  # losses in a row before Easy is offered
 const QUIZ_STAR := 0.66
 const TOAST_GAP := 8.0
 
@@ -39,6 +41,12 @@ static func compute(res: Dictionary, snap: Dictionary, perms: Array) -> Dictiona
 			lines.append(["goal_boss_hp", [clampi(ceili(boss * 100.0), 0, 100)]])
 		if not lines.is_empty():
 			goals.append(_goal("cause", lines))
+		# optional and for this battle only: the button passes args.difficulty, the saved setting is not touched
+		var played := str(res.get("difficulty", ""))
+		if is_campaign(res) and played != "easy" and ORDER.has(played) and int(snap.get("losses", 0)) >= EASY_AFTER:
+			var easy := _goal("easy", [["goal_easy", []]], "difficulty")
+			easy["difficulty"] = "easy"
+			goals.append(easy)
 	else:
 		var stars: Array = []
 		if res.has("hp_frac") and float(res["hp_frac"]) < HP_STAR:

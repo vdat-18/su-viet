@@ -14,6 +14,8 @@
   "goal_side": {"vi": "Thử hoàn thành mục tiêu phụ: %s.", "en": "Try the side objective: %s."},
   "goal_next_hard": {"vi": "Thử mức Khó (thưởng thêm 10%% công trạng).", "en": "Try Hard (10%% more merit)."},
   "goal_next_hero": {"vi": "Thử mức Anh hùng (thưởng thêm 25%% công trạng).", "en": "Try Hero (25%% more merit)."},
+  "goal_easy": {"vi": "Nếu muốn, hãy thử riêng trận này ở mức Dễ. Cài đặt của bạn vẫn giữ nguyên.", "en": "If you like, try just this battle on Easy. Your setting stays as it is."},
+  "goal_btn_easy": {"vi": "Chơi trận này mức Dễ", "en": "Play this one on Easy"},
   "goal_btn_hard": {"vi": "Chơi mức Khó", "en": "Play Hard"},
   "goal_btn_hero": {"vi": "Chơi mức Anh hùng", "en": "Play Hero"},
   "goal_buy_now": {"vi": "Mua được ngay: %s.", "en": "You can buy this now: %s."},

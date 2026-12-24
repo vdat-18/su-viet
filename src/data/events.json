@@ -1,0 +1,9 @@
+{
+ "_note": "Mid-battle events are game events, not historical events. At most one per battle, on wave 2 or 3. 'land' / 'water' / 'tide' say which battlefields allow it; 'not_rules' lists episode rules it would clash with (own entry points, own escort / rally goals, or a line that must be held); 'not_side' lists side objectives it would be confused with.",
+ "time": 20,
+ "events": {
+  "cart": {"land": true, "water": true, "tide": false, "not_rules": ["line", "truong_son", "tram_dich"], "not_side": []},
+  "free": {"land": true, "water": true, "tide": false, "not_rules": ["line", "tap_hop", "nghe_tinh"], "not_side": ["rescue"]},
+  "flank": {"land": true, "water": true, "tide": false, "not_rules": ["line", "chi_lang", "le_hoan", "luy_thay", "mai_thuc_loan", "than_toc", "thanh_da", "tong_khoi_nghia", "vay_lan", "ven_bien", "khoan_ruong", "tien_nhanh"], "not_side": []}
+ }
+}

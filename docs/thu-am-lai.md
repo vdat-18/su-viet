@@ -59,3 +59,19 @@ Trường `barks` trong JSON bài, chỉ hiện chữ. Mẹo đánh là luật c
 - ep11: `boss3`, `snag` (Ngô Quyền).
 - ep16, ep18, ep21: `boss3`.
 - ep17: `boss2`, `boss3`; `snag` (câu cũ của Sậy chuyển từ `boss2`); hai câu mỗi loại `prep`, `high`, `ebb` (câu dẫn Toàn thư theo thẻ c17_plan); một câu `boss` nhắc lại trận 938 người chơi đã đánh (`after: ep11_bachdang938`).
+
+## Lời tạm biệt / tự giới thiệu cuối bài (mục 5.2, chưa thu âm, bản nháp AI cần giáo viên duyệt)
+
+Nhân vật và lời thoại đều hư cấu (nhãn fiction), thêm vào cuối outro nên số file giọng cũ không đổi.
+
+- `ep04_haibatrung_outro4.mp3` (Minh): Trận này xong rồi, mình tạm biệt bạn nhé! Mình sẽ nhớ chuyện hai chị em mà ông Sử đã kể. / This battle is over, so goodbye for now! I will remember the story Ong Su told us about the two sisters.
+- `ep11_bachdang938_outro4.mp3` (Ông thầy xem nước): Lúc đánh trận, con chỉ kịp nghe ta gọi thôi. Ta là ông thầy xem nước trong câu chuyện này. Tạm biệt con! / In the battle you only had time to hear me call out. I am the tide reader in this story. Goodbye, child!
+- `ep11_bachdang938_outro5.mp3` (Cậu bé giữ đò): Còn cháu là cậu bé giữ đò, người hô lên khi nước ngập hết cọc đấy. Tạm biệt bạn nhé! / And I am the ferry boy, the one who shouted when the water covered the stakes. Goodbye, friend!
+- `ep15_lythuongkiet1077_outro4.mp3` (Mơ): Cháu lại phải chạy đi đưa tin rồi. Tạm biệt bạn nhé, Mơ sẽ nhớ trận này bên sông! / I have to run off with messages again. Goodbye, friend, Mo will remember this day by the river!
+- `ep16_diephong_mongnguyen_outro4.mp3` (Lúa): Lúa phải về làng đây. Cảm ơn bạn đã sát cánh cùng cháu, hẹn gặp lại! / Lua has to go back to the village now. Thank you for standing with me, see you again!
+- `ep17_bachdang1288_outro4.mp3` (Sậy): Sậy phải đưa thuyền nhỏ về bến đây. Tạm biệt bạn, cảm ơn bạn đã cùng cháu trông con nước! / Say has to row the little boat back now. Goodbye, and thank you for watching the tide with me!
+- `ep18_lamson1418_outro4.mp3` (Cậu bé trinh sát): Trong trận, bạn mới chỉ nghe tiếng mình gọi. Mình là cậu bé trinh sát trong câu chuyện này. Tạm biệt bạn nhé! / In the battle you only heard me calling. I am the young scout in this story. Goodbye, friend!
+- `ep19_lethanhtong_outro4.mp3` (Cậu học trò): Chào bạn, mình là cậu học trò đã gọi to lúc nãy đây. Cảm ơn bạn, giờ mình đi ôn bài nhé! / Hello, I am the young student who called out earlier. Thank you, and now I am off to study!
+- `ep19b_trinhnguyen_outro4.mp3` (Cô bé trong làng): Em là cô bé trong làng, người vừa gọi bạn giúp giữ thóc đấy. Cảm ơn bạn, tạm biệt nhé! / I am the village girl who asked you to help save our rice. Thank you, and goodbye!
+- `ep20_taysonraygam_outro4.mp3` (Cô bé chèo đò): Lúc nãy đánh gấp quá, em chưa kịp chào. Em là cô bé chèo đò trong câu chuyện này. Tạm biệt bạn nhé! / The battle was so hurried that I never said hello. I am the young boat girl in this story. Goodbye, friend!
+- `ep21_quangtrung1789_outro4.mp3` (Cậu bé dắt voi): Mình là cậu bé dắt voi, người cứ giục bạn nhanh lên đấy. Giờ mình đưa voi đi nghỉ đây. Tạm biệt bạn! / I am the young elephant keeper, the one who kept telling you to hurry. Now I am taking the elephants to rest. Goodbye!

@@ -49,6 +49,9 @@ var wind_kind := ""            # "archer" (aim line) or "heavy" (slam circle)
 var aim_at := Vector2.ZERO     # world point an archer aims at
 var stagger_t := 0.0           # no moving, no attacking
 var recover_t := 0.0           # heavy: standing still after a slam
+var pin_at := Vector2.ZERO    # run._wade: where it last made headway ...
+var pin_t := 0.0              # ... how long it has walked without any since
+var wade_t := 0.0             # pinned too long: straight through for this long
 var slam_cd := 0.0
 var squash_t := 0.0            # short squash after a hit
 

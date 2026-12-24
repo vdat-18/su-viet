@@ -168,6 +168,32 @@
     "vi": "Em đã viết xong một trang sử. Hãy lật sang trang sau, cuốn sách còn nhiều chuyện lắm!",
     "en": "You have finished writing a page of history. Turn to the next one, the book holds many more stories!"
    }
+  },
+  {
+   "art": "s5_victory",
+   "who": "ong_thay",
+   "name": {
+    "vi": "Ông thầy xem nước",
+    "en": "The tide reader"
+   },
+   "kind": "fiction",
+   "text": {
+    "vi": "Lúc đánh trận, con chỉ kịp nghe ta gọi thôi. Ta là ông thầy xem nước trong câu chuyện này. Tạm biệt con!",
+    "en": "In the battle you only had time to hear me call out. I am the tide reader in this story. Goodbye, child!"
+   }
+  },
+  {
+   "art": "s5_victory",
+   "who": "be_do",
+   "name": {
+    "vi": "Cậu bé giữ đò",
+    "en": "The ferry boy"
+   },
+   "kind": "fiction",
+   "text": {
+    "vi": "Còn cháu là cậu bé giữ đò, người hô lên khi nước ngập hết cọc đấy. Tạm biệt bạn nhé!",
+    "en": "And I am the ferry boy, the one who shouted when the water covered the stakes. Goodbye, friend!"
+   }
   }
  ],
  "recap": [

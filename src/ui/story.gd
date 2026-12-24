@@ -35,6 +35,7 @@ const MOVES := [
 const MOVE_SECONDS := 18.0
 const TEXT_MIN_H := 100.0
 const TEXT_MAX_H := 420.0  # taller text scrolls (the screen is 720 high)
+const StoryBridge := preload("res://src/core/story_bridge.gd")
 ## Truth labels, same words and colours as the codex. Order = order of the badges.
 const KIND_COLORS := {"true": Color("3f6b3a"), "legend": Color("705314"), "fiction": Color("2b3a67")}
 
@@ -65,6 +66,7 @@ var _full_chars := 0
 var _ep_id := ""
 var _vo_missing := -1
 var _skip: Button
+var _ribbon: PanelContainer  # "Previously...", on the first intro beat only
 
 
 func _ready() -> void:
@@ -154,6 +156,9 @@ func _ready() -> void:
 	_skip = skip
 	side.add_child(skip)
 	_pass_through(bottom)
+	var before := StoryBridge.ribbon(_ep_id) if kind == "intro" else ""
+	if before != "":
+		_add_ribbon(before)
 	# keyboard / gamepad: the whole page is the "next line" target (Enter, Space or A), arrows reach Skip
 	focus_mode = Control.FOCUS_ALL
 	grab_focus.call_deferred()
@@ -167,6 +172,18 @@ func _ready() -> void:
 	skip.focus_previous = skip.get_path_to(self)
 	_show(0)
 	Sfx.cue(_era_cue())
+
+
+func _add_ribbon(text: String) -> void:
+	_ribbon = PanelContainer.new()
+	_ribbon.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	_ribbon.offset_left = 40
+	_ribbon.offset_right = -40
+	_ribbon.offset_top = 16
+	var l := UI.label(Loc.t("story_previously") + ": " + text, 19, UI.INDIGO)
+	_ribbon.add_child(l)
+	add_child(_ribbon)
+	_pass_through(_ribbon)
 
 
 func _layer() -> TextureRect:
@@ -247,6 +264,8 @@ func _frame_art(r: TextureRect, move: Array, t: float) -> void:
 
 func _show(i: int) -> void:
 	_i = i
+	if _ribbon:
+		_ribbon.visible = i == 0
 	var b: Dictionary = _beats[i]
 	for cid in b.get("unlock", []):
 		Save.unlock_codex(str(cid))

@@ -169,6 +169,19 @@
     "vi": "Nhờ luật pháp, thi cử và học hành, thời Hồng Đức được nhớ đến là một thời thịnh trị. Em đã học được rất nhiều rồi đấy!",
     "en": "Through law, exams and learning, the Hong Duc era is remembered as a prosperous time. You have learned a great deal!"
    }
+  },
+  {
+   "art": "ep19_lethanhtong_b10",
+   "who": "thu_sinh",
+   "name": {
+    "vi": "Cậu học trò",
+    "en": "The young student"
+   },
+   "kind": "fiction",
+   "text": {
+    "vi": "Chào bạn, mình là cậu học trò đã gọi to lúc nãy đây. Cảm ơn bạn, giờ mình đi ôn bài nhé!",
+    "en": "Hello, I am the young student who called out earlier. Thank you, and now I am off to study!"
+   }
   }
  ],
  "recap": [

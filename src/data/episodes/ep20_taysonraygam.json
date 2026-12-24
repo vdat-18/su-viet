@@ -171,6 +171,19 @@
     "vi": "Em đã làm tốt lắm! Các con số về quân số và thương vong của trận này còn khác nhau giữa các nguồn, nhưng thắng lợi của Tây Sơn thì được ghi nhận rõ ràng.",
     "en": "Well done! The numbers of troops and losses in this battle differ between sources, but the Tay Son victory is clearly recorded."
    }
+  },
+  {
+   "art": "ep20_taysonraygam_b10",
+   "who": "co_be_cheo_do",
+   "name": {
+    "vi": "Cô bé chèo đò",
+    "en": "The young boat girl"
+   },
+   "kind": "fiction",
+   "text": {
+    "vi": "Lúc nãy đánh gấp quá, em chưa kịp chào. Em là cô bé chèo đò trong câu chuyện này. Tạm biệt bạn nhé!",
+    "en": "The battle was so hurried that I never said hello. I am the young boat girl in this story. Goodbye, friend!"
+   }
   }
  ],
  "recap": [

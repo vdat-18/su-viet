@@ -1,8 +1,10 @@
 extends Node2D
 ## Flagship fights (src/data/bosses.json): three phases and readable moves. At Bach Dang 938 / 1288 the ram can be
-## baited into the stakes; the land commanders ("land": true) charge and sweep instead, with no tide or stakes. Implements the boss hooks of run.gd (docs/modules.md). Rules: src/core/boss_moves.gd.
+## baited into the stakes; the land commanders ("land": true) charge and sweep instead, with no tide or stakes. A smaller
+## land fight lists its own "moves" and "voice" (general / beast strings) and ends "defeated": no fate is claimed. Implements the boss hooks of run.gd (docs/modules.md). Rules: src/core/boss_moves.gd.
 ## The moves are game design, not history. Outcomes follow the chronicles: Liu Hongcao, Sogetu and Liu Sheng die,
-## Omar is taken alive, Sun Shiyi flees.
+## Omar is taken alive, Sun Shiyi flees. ep07 has no profile: its rule wounds the governor before the fight (it would
+## skip a phase), and the sources say he fell ill and died during the siege.
 
 const Moves := preload("res://src/core/boss_moves.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
@@ -197,8 +199,16 @@ func update(delta: float) -> void:
 	_was_stuck = e.is_stuck()
 
 
+## A smaller fight is a duel: with a place to defend, its commander goes for the hero and does not batter the place too
+## (the longer fight would otherwise lose ep02's citadel). His soldiers still attack it.
+func spares_target() -> bool:
+	return cfg.has("moves")
+
+
 ## Movement and attacks while the ship is free; returns its velocity.
 func think(e, delta: float, goal: Node2D) -> Vector2:
+	if spares_target() and run.get("target") != null and goal == run.get("target"):
+		goal = run.player
 	if e.is_stuck():
 		return Vector2.ZERO
 	var to: Vector2 = goal.position - e.position
@@ -215,9 +225,9 @@ func think(e, delta: float, goal: Node2D) -> Vector2:
 		var terrain: Variant = run.get("terrain")
 		if terrain != null and dist > 90.0:
 			walk = terrain.path_dir(e.position, goal.position)
-		var coop: Variant = run.get("coop")  # hero 2 is a hero, not a place to defend
-		var at_hero: bool = goal == run.player or coop != null and goal == coop.unit
-		if dist > 560.0 or not at_hero and dist > e.radius + 20.0:
+		# an ally or the second hero is fought like the hero; only the defended place is marched on
+		var on_place: bool = goal == run.get("target") and run.get("target") != null
+		if dist > 560.0 or on_place and dist > e.radius + 20.0:
 			return walk * sail  # still on the way, or marching on the defended place
 		t -= delta
 		if t <= 0.0:
@@ -352,7 +362,7 @@ func _start_move(e: Unit, goal: Node2D, dist: float) -> void:
 		if not o.is_boss:
 			escorts += 1
 	move = Moves.pick(rng, phase, dist, last_move, int(cfg.get("rain_from", 2)),
-			escort_cd <= 0.0 and run.enemies.size() < 8, drum_cd <= 0.0 and escorts > 0, land)
+			escort_cd <= 0.0 and run.enemies.size() < 8, drum_cd <= 0.0 and escorts > 0, land, cfg.get("moves", []))
 	last_move = move
 	ram_n = 0
 	drum_taken = 0.0
@@ -375,7 +385,7 @@ func _start_move(e: Unit, goal: Node2D, dist: float) -> void:
 			if not _tipped:
 				_tipped = true
 				if is_instance_valid(Fx.main):
-					Fx.main.toast(Loc.t("bm_land_tip" if land else "bm_tip"), UI.GREEN)
+					Fx.main.toast(Loc.t("bm_" + _voice() + "tip"), UI.GREEN)
 			Sfx.play("horn", 0.6, 1.1)
 	_warn(Moves.warn_time(move, run.diff == "easy"))
 
@@ -534,7 +544,7 @@ func _break_free(e: Unit) -> void:
 		var dir := away.normalized() if away.length() > 1.0 else Vector2.LEFT
 		_shove_t = 0.25
 		_shove_v = dir * (SHOVE_R - away.length()) / _shove_t
-	var k := ("bm_land_phase%d" if land else "bm_phase%d") % mini(phase, 3)
+	var k := "bm_%sphase%d" % [_voice(), mini(phase, 3)]
 	run._show_banner(Loc.t(k), Loc.t(k + "_sub"))
 	_say()
 	Sfx.play("boss_phase")
@@ -551,6 +561,11 @@ func _end_boost() -> void:
 	_boosted.clear()
 
 
+## Which strings the fight uses: "" on water, else "land_", "general_" or "beast_".
+func _voice() -> String:
+	return str(cfg.get("voice", "land")) + "_" if land else ""
+
+
 ## The episode's own line (barks.<key>, with its speaker); false when it has none.
 func _line(key: String) -> bool:
 	if run.bark_panel == null or (run.ep.get("barks", {}) as Dictionary).get(key, []).is_empty():
@@ -564,8 +579,8 @@ func _say() -> void:
 	if run.bark_panel == null or _line("boss%d" % mini(phase, 3)):
 		return
 	run.bark_pic.texture = Fx.tex("p_ong_su")
-	var key := "bm_land_bark" if land else "bm_bark_phase"
-	run.bark_text.text = "[b]" + Loc.t("bm_bark_who") + "[/b]\n" + Loc.both({"vi": _both(key, "vi"), "en": _both(key, "en")})
+	var said := "bm_" + _voice() + "bark" if land else "bm_bark_phase"
+	run.bark_text.text = "[b]" + Loc.t("bm_bark_who") + "[/b]\n" + Loc.both({"vi": _both(said, "vi"), "en": _both(said, "en")})
 	run.bark_panel.visible = true
 	run.bark_t = 5.5
 

@@ -80,8 +80,17 @@ static func recover_time(move: String) -> float:
 
 
 ## Moves allowed now with their weights. rain_from: the first phase with rain (Omar: 1, Hongcao: 2).
-static func weights(phase: int, dist: float, rain_from: int, escort_ready: bool, drum_ready: bool, land := false) -> Dictionary:
+## only: the short move list of a smaller fight (bosses.json "moves"); its drum and escort start in phase 2.
+static func weights(phase: int, dist: float, rain_from: int, escort_ready: bool, drum_ready: bool, land := false, only: Array = []) -> Dictionary:
 	var far := dist > RAM_FAR
+	if not only.is_empty():
+		var all := {"volley": 2.5, "ram": 4.0 if far else 1.5, "sweep": 3.0 if dist < SWEEP_NEAR else 0.0,
+			"escort": 1.2 if escort_ready and phase >= 2 else 0.0, "drum": 1.2 if drum_ready and phase >= 2 else 0.0}
+		var out := {}
+		for m in only:
+			if float(all.get(m, 0.0)) > 0.0:
+				out[m] = all[m]
+		return out
 	var w := {"volley": 1.5 if far else 2.5, "ram": 4.0 if far else 1.0}
 	if phase >= rain_from:
 		w["rain"] = 1.5
@@ -97,10 +106,11 @@ static func weights(phase: int, dist: float, rain_from: int, escort_ready: bool,
 	return w
 
 
-## Weighted choice; never the same move twice in a row.
-static func pick(rng: RandomNumberGenerator, phase: int, dist: float, last: String, rain_from: int, escort_ready: bool, drum_ready: bool, land := false) -> String:
-	var w := weights(phase, dist, rain_from, escort_ready, drum_ready, land)
-	w.erase(last)
+## Weighted choice; never the same move twice in a row, unless it is the only one possible now.
+static func pick(rng: RandomNumberGenerator, phase: int, dist: float, last: String, rain_from: int, escort_ready: bool, drum_ready: bool, land := false, only: Array = []) -> String:
+	var w := weights(phase, dist, rain_from, escort_ready, drum_ready, land, only)
+	if w.size() > 1:
+		w.erase(last)
 	var total := 0.0
 	for k in w:
 		total += float(w[k])

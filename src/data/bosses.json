@@ -3,5 +3,12 @@
 	"ep17_bachdang1288": {"hp": 2400, "fate": "captured", "sub": "bm_captured_sub", "rain_from": 1, "double_ram": true, "weapon_hp": {"cung": 1.15, "giao": 1.25, "cheo": 0.5}},
 	"ep16_diephong_mongnguyen": {"land": true, "hp": 3300, "fate": "slain", "sub": "bm_toado_sub", "rain_from": 2, "double_ram": false, "weapon_hp": {"cung": 0.9, "giao": 1.3, "cheo": 1.5}},
 	"ep18_lamson1418": {"land": true, "hp": 3300, "fate": "slain", "sub": "bm_lieuthang_sub", "rain_from": 2, "double_ram": true, "weapon_hp": {"cung": 1.15, "giao": 1.45, "cheo": 1.3}},
-	"ep21_quangtrung1789": {"land": true, "hp": 3000, "fate": "fled", "sub": "bm_tonsinghi_sub", "rain_from": 1, "double_ram": false, "weapon_hp": {"cung": 1.2, "giao": 1.6, "cheo": 1.35}}
+	"ep21_quangtrung1789": {"land": true, "hp": 3000, "fate": "fled", "sub": "bm_tonsinghi_sub", "rain_from": 1, "double_ram": false, "weapon_hp": {"cung": 1.2, "giao": 1.6, "cheo": 1.35}},
+	"ep00_tiensu_dongson": {"fate": "defeated", "sub": "bm_defeated_sub", "land": true, "voice": "beast", "moves": ["ram", "sweep"], "hp": 1800, "weapon_hp": {"cung": 1.0, "giao": 1.3, "cheo": 1.3}},
+	"ep02_aduongvuong": {"fate": "defeated", "sub": "bm_defeated_sub", "land": true, "voice": "general", "moves": ["volley", "drum", "escort"], "hp": 2100, "weapon_hp": {"cung": 1.0, "giao": 1.3, "cheo": 1.3}},
+	"ep05_batrieu": {"fate": "defeated", "sub": "bm_defeated_sub", "land": true, "voice": "general", "moves": ["volley", "drum", "escort"], "hp": 1800, "weapon_hp": {"cung": 1.0, "giao": 1.3, "cheo": 1.3}},
+	"ep10_duongdinhnghe931": {"fate": "defeated", "sub": "bm_defeated_sub", "land": true, "voice": "general", "moves": ["volley", "drum", "escort"], "hp": 1800, "weapon_hp": {"cung": 1.0, "giao": 1.3, "cheo": 1.3}},
+	"ep12_dinhbolinh": {"fate": "defeated", "sub": "bm_defeated_sub", "land": true, "voice": "general", "moves": ["volley", "drum", "escort"], "hp": 2100, "weapon_hp": {"cung": 1.0, "giao": 1.3, "cheo": 1.3}},
+	"ep13_lehoan981": {"fate": "defeated", "sub": "bm_defeated_sub", "land": true, "voice": "general", "moves": ["volley", "drum", "escort"], "hp": 1800, "weapon_hp": {"cung": 1.0, "giao": 1.3, "cheo": 1.3}},
+	"ep19c_namtien": {"fate": "defeated", "sub": "bm_defeated_sub", "land": true, "voice": "beast", "moves": ["ram", "sweep"], "hp": 2000, "weapon_hp": {"cung": 1.0, "giao": 1.3, "cheo": 1.3}}
 }

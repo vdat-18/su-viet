@@ -176,6 +176,19 @@
     "vi": "Em đã giữ vững Thăng Long cùng quân dân nhà Trần! Hãy lật sang trang sau, nơi dòng Bạch Đằng đang chờ.",
     "en": "You held Thang Long with the Tran people and army! Turn the page, where the Bach Dang River awaits."
    }
+  },
+  {
+   "art": "ep16_diephong_mongnguyen_b10",
+   "who": "be_lua",
+   "name": {
+    "vi": "Lúa",
+    "en": "Lua"
+   },
+   "kind": "fiction",
+   "text": {
+    "vi": "Lúa phải về làng đây. Cảm ơn bạn đã sát cánh cùng cháu, hẹn gặp lại!",
+    "en": "Lua has to go back to the village now. Thank you for standing with me, see you again!"
+   }
   }
  ],
  "recap": [

@@ -238,7 +238,10 @@ func _voice_panel(who: String, text: String) -> Control:
 
 
 func _snapshot() -> Dictionary:
-	return {"merit": int(Save.get_v("merit", 0)), "perm": Save.get_v("perm", {}), "unlocks": Save.get_v("unlocks", []), "seals": Save.get_v("seals", {})}
+	var adapt: Variant = Save.get_v("adapt", {})  # run.gd _adapt_record: losses in a row per episode
+	var entry: Variant = (adapt as Dictionary).get(str(args.get("episode", ""))) if adapt is Dictionary else null
+	var losses := int((entry as Dictionary).get("losses", 0)) if entry is Dictionary else 0
+	return {"losses": losses, "merit": int(Save.get_v("merit", 0)), "perm": Save.get_v("perm", {}), "unlocks": Save.get_v("unlocks", []), "seals": Save.get_v("seals", {})}
 
 
 ## Ranked goals for this result (empty for anything that is not a real battle); keeps the episode seals.

@@ -1,0 +1,16 @@
+{
+ "gev_tag": {"vi": "Sự kiện trong game", "en": "Game event"},
+ "gev_cart": {"vi": "Hộ tống xe lương", "en": "Escort the supply cart"},
+ "gev_cart_water": {"vi": "Hộ tống bè lương", "en": "Escort the supply raft"},
+ "gev_cart_how": {"vi": "Đi sát bên để xe tiến tới cờ", "en": "Stay close so it moves to the flag"},
+ "gev_cart_water_how": {"vi": "Đi sát bên để bè tiến tới cờ", "en": "Stay close so it moves to the flag"},
+ "gev_free": {"vi": "Giải vây cho đồng đội", "en": "Free a surrounded ally"},
+ "gev_free_how": {"vi": "Đứng cạnh đồng đội một lúc", "en": "Stand beside your ally for a moment"},
+ "gev_flank": {"vi": "Cẩn thận: toán địch đánh vòng!", "en": "Watch out: a flanking party!"},
+ "gev_flank_how": {"vi": "Đánh tan toán này để được thưởng", "en": "Defeat this party for a reward"},
+ "gev_done": {"vi": "Hoàn thành sự kiện!", "en": "Event complete!"},
+ "gev_missed": {"vi": "Sự kiện đã qua. Trận đánh vẫn tiếp tục.", "en": "The event has passed. The battle goes on."},
+ "gev_heal": {"vi": "+%d máu", "en": "+%d health"},
+ "gev_ally": {"vi": "Đồng đội nhập đội!", "en": "An ally joins you!"},
+ "gev_merit": {"vi": "+%d công trạng", "en": "+%d merit"}
+}

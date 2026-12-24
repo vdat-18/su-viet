@@ -56,6 +56,47 @@ const SLAM_DMG := 18.0
 const SLAM_RECOVER := 0.6
 const SLAM_COOLDOWN := 2.5
 
+# ---- waves: an opening, a reinforcement and a final push (boss waves are not split)
+const WAVE_ALIVE_CAP := 14          # no more enemies of a wave join while this many are on the field
+const WAVE_ALIVE_CAP_LOW := 10      # ... on low effects (weak devices)
+const PART_ALIVE := 2               # the next part comes when at most this many are left (1 on easy) ...
+const PART_MIN_WAIT := 1.5          # ... at least this long after the last one was out (at once when none are left)
+const PART_SECS := 8.0              # ... or after this long whatever is left (longer on easy)
+const PART_SECS_EASY := 12.0
+const EMPTY_WAIT := 0.8             # an empty field never waits longer than this for a squad still to come
+const LIGHT_MUL := 1.5              # from wave 2: more light soldiers, each weaker
+const LIGHT_HP := 0.7
+const LIGHT_DMG := 0.75             # ... hitting a little softer, so the hero and a defended place are not swamped
+
+
+## Where each part of a wave of n soldiers ends, as a running count ([4, 7, 10]). Small waves have fewer parts.
+static func wave_parts(n: int) -> Array[int]:
+	var a := mini(n, maxi(3, int(round(n * 0.4))))
+	var b := mini(n - a, maxi(2, int(round(n * 0.3))))
+	var out: Array[int] = [a]
+	if b > 0:
+		out.append(a + b)
+	if n - a - b > 0:
+		out.append(n)
+	return out
+
+
+static func part_due(alive: int, waited: float, diff: String) -> bool:
+	if alive <= 0:
+		return true
+	var easy := diff == "easy"
+	if alive <= (1 if easy else PART_ALIVE) and waited >= PART_MIN_WAIT:
+		return true
+	return waited >= (PART_SECS_EASY if easy else PART_SECS)
+
+
+static func alive_cap(low_fx: bool) -> int:
+	return WAVE_ALIVE_CAP_LOW if low_fx else WAVE_ALIVE_CAP
+
+
+static func light_count(n: int) -> int:
+	return int(round(n * LIGHT_MUL))
+
 
 ## A heavy's slam grows and shrinks with its contact damage (land, endless waves, episode rules).
 static func slam_damage(contact: float, base_contact: float) -> float:

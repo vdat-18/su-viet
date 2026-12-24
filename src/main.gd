@@ -174,6 +174,7 @@ var fade: ColorRect
 var toast_box: VBoxContainer
 var current: Node = null
 var _busy := false
+var _toast_w := 600.0
 var _shots: Array = []
 var _frame := 0
 
@@ -290,6 +291,9 @@ func _swap(scene: String, args: Dictionary) -> void:
 		current = null
 	Engine.time_scale = Fx.base_ts
 	toast_box.offset_top = 96.0  # a battle moves it under its phase panel
+	_toast_w = 470.0 if scene == "run" else 600.0  # in a battle a wide toast runs under the corner panels
+	toast_box.offset_left = -_toast_w * 0.5 - (15.0 if scene == "run" else 30.0)
+	toast_box.offset_right = -toast_box.offset_left
 	get_tree().paused = false
 	_pad_menu_keys(scene != "run")
 	UI.fit_canvas(get_window(), scene == "run")
@@ -323,7 +327,7 @@ func toast(msg: String, color: Color = UI.INK) -> void:
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.add_theme_stylebox_override("panel", UI.box(Color(UI.PAPER, 0.97), color, 12, 3, 14))
 	var l := UI.label(msg, 21)
-	l.custom_minimum_size = Vector2(600, 0)
+	l.custom_minimum_size = Vector2(_toast_w, 0)
 	p.add_child(l)
 	toast_box.add_child(p)
 	var tw := create_tween()

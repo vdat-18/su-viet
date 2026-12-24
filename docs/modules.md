@@ -99,7 +99,7 @@ Unit fields modules may read or set: `stagger_t` (no moving or attacking; cancel
 
 ### `bossctl` queries
 
-`owns(e) -> bool`; `think(e, delta, goal) -> Vector2` (replaces `_boss_ai`; the result is the velocity, no lerp, squad or rule steering; not called while snagged); `clamp_damage(e, d) -> float` (owned bosses: `_damage_enemy` and both stake damage paths); `stuck_time(e, base)`; `phase_seconds(phase, base)`; `allow_retreat(e) -> bool`; `bot_goal() -> Vector2` (`Vector2.INF` = none); `hold_end(go: Callable) -> bool` (campaign win only, after the result is saved: return true to delay the outro, then call `go.call()` exactly once; `run` is in state "end", so drive the delay from the module's own `_process` or a timer).
+`owns(e) -> bool`; `think(e, delta, goal) -> Vector2` (replaces `_boss_ai`; the result is the velocity, no lerp, squad or rule steering; not called while snagged); `clamp_damage(e, d) -> float` (owned bosses: `_damage_enemy` and both stake damage paths); `stuck_time(e, base)`; `phase_seconds(phase, base)`; `allow_retreat(e) -> bool`; `spares_target() -> bool` (its boss does no contact damage to the defend target); `bot_goal() -> Vector2` (`Vector2.INF` = none); `hold_end(go: Callable) -> bool` (campaign win only, after the result is saved: return true to delay the outro, then call `go.call()` exactly once; `run` is in state "end", so drive the delay from the module's own `_process` or a timer).
 
 ### Battle step, focus, barks
 

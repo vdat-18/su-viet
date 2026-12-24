@@ -123,6 +123,19 @@ var phase_dur := PREP_TIME
 var tide := 0.1
 var wave_queue: Array = []
 var spawn_timer := 0.0
+var wave_ends: Array[int] = [] # where each part of this wave ends (combat_logic.wave_parts); empty = not planned yet
+var wave_part := 0             # 0 opening, 1 reinforcement, 2 final push
+var wave_out := 0              # soldiers of this wave that have come in
+var part_wait := 0.0           # seconds since the current part was fully out
+var part_entry := Vector2.INF  # where the current part marches in
+var opening_entry := Vector2.ZERO
+var light_hp_mul := 1.0        # health of this wave's light soldiers (more of them, each weaker)
+var light_dmg_mul := 1.0       # ... and their blows
+var entry_mark := Vector2.ZERO # an arrow points here while entry_mark_t > 0
+var entry_mark_t := 0.0
+var _part_said := -1           # the last part announced with a horn
+var _clear_t := 0.0            # tide levels: seconds the field has been clear while the water still rises
+var _gap_t := 0.0              # bot: seconds without any enemy in the middle of a wave
 var boss: Unit = null
 var boss_spawned := false
 var boss_dead := false
@@ -591,7 +604,7 @@ var _ov_was := true           # the overlay had something to show last frame (on
 
 ## The overlay (scroll glows, particles, floating text, tags, rule markers) is only redrawn while it has something to show.
 func _redraw_overlay() -> void:
-	var busy: bool = not (scrolls.is_empty() and parts.is_empty() and texts.is_empty()) or combo >= 3 or hurt_flash > 0.0 or fog \
+	var busy: bool = not (scrolls.is_empty() and parts.is_empty() and texts.is_empty()) or combo >= 3 or hurt_flash > 0.0 or fog or entry_mark_t > 0.0 \
 			or (hero_ally != null and hero_ally.tag_dirty()) or coop != null
 	if not busy:
 		var arrows := (WW > W or WH > H) and not enemies.is_empty()
@@ -962,6 +975,10 @@ func _queue_wave() -> void:
 		for k in ["heavy", "archer", "light"]:
 			spec[k] = int(spec.get(k, 0)) + int(w2.get(k, 0))
 	var hm := (1.0 + 0.25 * heat) * float(dm["count"])
+	# from wave 2: more light soldiers with less health. Never on easy, in the first battle, at a rampart or with a boss
+	var more_lights := cycle >= 1 and diff != "easy" and not boss_cycle and not line_rule and not _first_battle()
+	light_hp_mul = CL.LIGHT_HP if more_lights else 1.0
+	light_dmg_mul = CL.LIGHT_DMG if more_lights else 1.0
 	if boss_only:
 		spec = {}  # boss duel: no waves
 	if endless and not waves.is_empty():
@@ -974,10 +991,19 @@ func _queue_wave() -> void:
 		var n := int(round(float(spec.get(k, 0)) * hm))
 		if int(spec.get(k, 0)) > 0:
 			n = maxi(n, 1)  # difficulty: never fewer than one of a kind that the wave has
+		if more_lights and k == "light":
+			n = CL.light_count(n)
 		for i in n:
 			wave_queue.append(k)
 	wave_queue.shuffle()
 	_announced = false
+	wave_ends.clear()
+	wave_part = 0
+	wave_out = 0
+	part_wait = 0.0
+	part_entry = Vector2.INF
+	_part_said = -1
+	_clear_t = 0.0
 	if boss_cycle and not boss_spawned:
 		wave_queue.push_front("boss")
 		var esc: Dictionary = mode.get("boss", {}).get("escort", {}) if not boss_only else {}
@@ -1186,7 +1212,7 @@ func _update_phase(delta: float) -> void:
 				if phase_t >= phase_dur:
 					_set_phase("high")
 			"high":
-				tide = 0.95
+				tide = move_toward(tide, 0.95, delta * 1.5)  # no jump when the rise was cut short
 				if phase_t >= phase_dur:
 					_set_phase("ebb")
 			"ebb":
@@ -1194,6 +1220,12 @@ func _update_phase(delta: float) -> void:
 				if phase_t >= phase_dur:
 					_cycle_done()
 					return
+		# the whole wave fell while the water still rose: bring the high tide now instead of waiting on an empty river
+		if phase == "rise" and not boss_cycle and wave_out > 0 and wave_queue.is_empty() and enemies.is_empty():
+			_clear_t += delta
+			if _clear_t >= CL.EMPTY_WAIT:
+				_set_phase("high")
+				return
 		# early finish: everything dead after the wave arrived
 		if phase in ["high", "ebb"] and wave_queue.is_empty() and enemies.is_empty() and not boss_cycle:
 			if phase_t > 1.2:
@@ -1212,28 +1244,138 @@ func _update_phase(delta: float) -> void:
 				if phase_t > 1.2:
 					_cycle_done()
 					return
+	if bot:
+		_bot_gap(delta)
 	# spawning
 	if (not tide_mode and phase == "rise") or (tide_mode and phase == "rise" and tide >= 0.3) or (tide_mode and phase in ["high", "ebb"]):
 		if wave_queue.size() > 0:
-			spawn_timer -= delta
-			if spawn_timer <= 0.0:
-				if tide_mode or line_rule or wave_queue[0] == "boss":
-					group_id += 1
-					_spawn(wave_queue.pop_front())
-					spawn_timer = 0.9 if tide_mode else (1.1 if line_rule else 1.6)
-				else:
-					# a squad marches in together from one entry point
-					group_id += 1
-					var at := _entry_point()
-					if not _announced and not bot:
-						_announced = true
-						_announce_entry(at)
-					var n := mini(wave_queue.size(), randi_range(3, 5))
-					for i in n:
-						if wave_queue.is_empty() or wave_queue[0] == "boss":
-							break
-						_spawn(wave_queue.pop_front(), at + Vector2(randf_range(-60, 60), randf_range(-60, 60)))
-					spawn_timer = 3.4 + 0.4 * n
+			if boss_cycle:
+				_spawn_boss_wave(delta)
+			else:
+				_spawn_wave_part(delta)
+
+
+## The boss and his escort: not split, not capped (episode rules hold them back with spawn_timer).
+func _spawn_boss_wave(delta: float) -> void:
+	spawn_timer -= delta
+	if spawn_timer > 0.0:
+		return
+	group_id += 1
+	if tide_mode or line_rule or wave_queue[0] == "boss":
+		_spawn(wave_queue.pop_front())
+		spawn_timer = 0.9 if tide_mode else (1.1 if line_rule else 1.6)
+		return
+	# a squad marches in together from one entry point
+	var at := _entry_point()
+	if not _announced and not bot:
+		_announced = true
+		_announce_entry(at)
+	var n := mini(wave_queue.size(), randi_range(3, 5))
+	for i in n:
+		if wave_queue.is_empty() or wave_queue[0] == "boss":
+			break
+		_spawn(wave_queue.pop_front(), at + Vector2(randf_range(-60, 60), randf_range(-60, 60)))
+	spawn_timer = 3.4 + 0.4 * n
+
+
+## An ordinary wave: opening, reinforcement, final push (combat_logic), with a cap on how many are on the field.
+func _spawn_wave_part(delta: float) -> void:
+	if wave_ends.is_empty():  # planned late: mutators add to the queue after it is made
+		if _one_body():
+			wave_ends = [wave_queue.size()]
+		else:
+			wave_ends = CL.wave_parts(wave_queue.size())
+	var split := wave_ends.size() > 1
+	if wave_out > 0 and enemies.is_empty():
+		spawn_timer = minf(spawn_timer, CL.EMPTY_WAIT)
+	var last := wave_part >= wave_ends.size() - 1
+	if not last and wave_out >= wave_ends[wave_part]:
+		part_wait += delta
+		if not CL.part_due(enemies.size(), part_wait, diff):
+			return
+		wave_part += 1
+		part_wait = 0.0
+		part_entry = Vector2.INF
+		spawn_timer = 0.0
+		last = wave_part >= wave_ends.size() - 1
+	spawn_timer -= delta
+	if spawn_timer > 0.0:
+		return
+	# an ambush is judged on the whole column or fleet being in the reach, so no cap holds any of it back
+	var room := wave_queue.size() if _ambush() else CL.alive_cap(bool(Save.get_v("low_fx", false))) - enemies.size()
+	if room <= 0:
+		return
+	var new_part := _part_said != wave_part
+	_part_said = wave_part
+	group_id += 1
+	if tide_mode or line_rule:
+		_spawn(wave_queue.pop_front())
+		wave_out += 1
+		spawn_timer = 0.9 if tide_mode else 1.1
+		if new_part and wave_part > 0:
+			_announce_part(enemies.back().position)
+		return
+	# a squad marches in together; the final push comes from another side than the opening
+	var at := part_entry
+	if not split or part_entry == Vector2.INF:
+		part_entry = _second_entry(opening_entry) if split and last else _entry_point()
+		at = part_entry
+		if wave_part == 0:
+			opening_entry = part_entry
+	elif rule and rule.has_method("entry_point"):
+		at = _entry_point()  # a rule moves its entry (and keeps it off the hero): ask for every squad
+	if new_part:
+		_announce_part(part_entry)
+	var due := wave_queue.size() if last else mini(wave_ends[wave_part] - wave_out, wave_queue.size())
+	var n := due if split and due <= 5 else mini(due, randi_range(3, 5))  # a small part comes all together
+	n = mini(n, room)
+	for i in n:
+		_spawn(wave_queue.pop_front(), at + Vector2(randf_range(-60, 60), randf_range(-60, 60)))
+	wave_out += n
+	spawn_timer = 3.4 + 0.4 * n
+
+
+## These waves stay in one body: the first wave of the first battle, and rules that ambush a whole column or fleet.
+func _one_body() -> bool:
+	return (cycle == 0 and _first_battle()) or _ambush()
+
+
+func _ambush() -> bool:
+	return str(mode.get("rule", "")) in ["chi_lang", "rach_gam"]
+
+
+func _first_battle() -> bool:
+	return str(ep.get("id", "")) == str(Data.episodes[0]["id"])
+
+
+func _announce_part(at: Vector2) -> void:
+	entry_mark = at
+	entry_mark_t = 2.5
+	if not bot:
+		_announce_entry(at)
+
+
+func _second_entry(first: Vector2) -> Vector2:
+	var q := first
+	for i in 8:
+		q = _entry_point()
+		if q.distance_to(first) > 350.0:
+			return q
+	if terrain and (rule == null or not rule.has_method("entry_point")):  # only one entry is far from the hero: take another
+		for p: Vector2 in terrain.entry_points():
+			if p.distance_to(first) > q.distance_to(first) and p.distance_to(player.position) > 300.0:
+				q = p
+	return q
+
+
+## Test bot: report a wave that leaves the field empty for more than 3 s.
+func _bot_gap(delta: float) -> void:
+	if wave_out == 0 or boss_cycle or phase == "prep" or not enemies.is_empty():
+		_gap_t = 0.0
+		return
+	if _gap_t <= 3.0 and _gap_t + delta > 3.0:
+		print("BOT gap over 3 s cycle=%d phase=%s left=%d" % [cycle, phase, wave_queue.size()])
+	_gap_t += delta
 
 
 func _check_end(_delta: float) -> void:
@@ -1743,6 +1885,10 @@ func _spawn(kind: String, at: Vector2 = Vector2.INF) -> void:
 		u.max_hp *= float(dm["hp"])
 		if kind != "boss" or boss_hp_saved < 0.0:
 			u.hp = u.max_hp
+	if kind == "light" and light_hp_mul != 1.0:
+		u.max_hp *= light_hp_mul
+		u.hp *= light_hp_mul
+		u.contact_dmg *= light_dmg_mul
 	if helper:  # Ông Sử's help: enemies a little weaker (hp -10%)
 		u.max_hp *= HELPER_HP
 		u.hp *= HELPER_HP
@@ -1919,6 +2065,11 @@ func _update_enemies(delta: float) -> void:
 		var leaping: bool = e.is_boss and not owned and _boss_leap(e, delta, dist, desired)
 		if leaping:  # no progress for a while: break straight through whatever is in the way
 			e.vel = to / maxf(dist, 0.001) * e.speed * 1.6 * float(dm["speed"])
+		var walking: bool = terrain != null and (owned or not e.is_boss) and not routing and not e.retreating and not e.is_stuck() \
+				and desired.length_squared() > 400.0 and desired.dot(dir) > 0.0
+		var wading := _wade(e, delta, dist, walking)
+		if wading:
+			e.vel = to / maxf(dist, 0.001) * e.speed * float(dm["speed"])
 		var smul: float = terrain.speed_mul(e.position) if terrain else 1.0
 		if rule and rule.has_method("enemy_speed_mul"):
 			smul *= float(rule.enemy_speed_mul(e))
@@ -1926,9 +2077,9 @@ func _update_enemies(delta: float) -> void:
 			smul *= 0.6 if e.is_boss else 0.45
 		var pos_before: Vector2 = e.position
 		e.position += (e.vel * smul + e.knock) * delta
-		if terrain and not routing and not leaping:
+		if terrain and not routing and not leaping and not wading:
 			e.position = terrain.push_out(e.position, e.radius * 0.8)
-		if not routing and not owned and not leaping and not e.is_stuck() and not e.retreating and dist > 120.0 and desired.length() > 20.0 and e.charge_t <= 0.0:
+		if not routing and not owned and not leaping and not wading and not e.is_stuck() and not e.retreating and dist > 120.0 and desired.length() > 20.0 and e.charge_t <= 0.0:
 			# stuck detector: a soldier pushing straight into a rock slides nowhere. After ~1.5 s without
 			# progress it sidesteps (alternating side) for a moment, which gets it round the obstacle.
 			var nudge_t: float = float(e.get_meta("nudge_t", 0.0))
@@ -1967,7 +2118,8 @@ func _update_enemies(delta: float) -> void:
 				e.charge_t = 0.0
 		if coop:
 			coop.contact(e)  # the second hero
-		if target and target.hp > 0.0 and target.position.distance_to(e.position) < target.radius + e.radius * 0.8 and e.spawn_t <= 0.0:
+		if target and target.hp > 0.0 and target.position.distance_to(e.position) < target.radius + e.radius * 0.8 and e.spawn_t <= 0.0 \
+				and not (e.is_boss and _boss_owns(e) and bool(_boss_q("spares_target", false))):
 			if e.hurt_cd <= 0.0:
 				e.hurt_cd = 0.8
 				var td: float = e.contact_dmg * 0.7 * float(dm["damage"]) * (HELPER_DMG if helper else 1.0)
@@ -2380,6 +2532,23 @@ func _remove_enemy(e: Unit, _killed: bool) -> void:
 		e.queue_free()
 
 
+## An ordinary soldier can be pinned between a rock and the bank (the path grid is coarser than a big man). After
+## 5 s of walking without getting anywhere it wades straight at its goal for a moment, through what is in the way.
+func _wade(e: Unit, delta: float, dist: float, walking: bool) -> bool:
+	if e.wade_t > 0.0:
+		e.wade_t -= delta
+		return walking
+	if not walking or dist < 250.0 or e.position.distance_squared_to(e.pin_at) > 8100.0:
+		e.pin_at = e.position
+		e.pin_t = 0.0
+		return false
+	e.pin_t += delta
+	if e.pin_t > 5.0:
+		e.pin_t = 0.0
+		e.wade_t = 1.5
+	return false
+
+
 func _update_stuck(delta: float) -> void:
 	if bot and phase == "ebb" and int(phase_t * 2.0) != int((phase_t - delta) * 2.0):
 		var info := []
@@ -2460,6 +2629,7 @@ func _particle(pos: Vector2, color: Color, n: int) -> void:
 
 
 func _update_fx(delta: float) -> void:
+	entry_mark_t = maxf(0.0, entry_mark_t - delta)
 	var expired := false
 	for t in texts:
 		t["age"] += delta
@@ -2714,11 +2884,24 @@ func draw_overlay(o: Node2D) -> void:
 			var col := Color(0.9, 0.15, 0.1, 0.85) if not e.is_boss else Color(1.0, 0.8, 0.2, 0.95)
 			var sz := 16.0 if not e.is_boss else 24.0
 			DrawKit.tri(o, ap + dirn * sz, ap - dirn * sz * 0.6 + dirn.orthogonal() * sz * 0.7, ap - dirn * sz * 0.6 - dirn.orthogonal() * sz * 0.7, col)
+	if entry_mark_t > 0.0:
+		_draw_entry_mark(o, view)
 	if hero_ally:
 		hero_ally.draw_tag(o)
 	if coop:
 		coop.draw_tag(o)
 	_hook("draw_overlay", [o])
+
+
+## A big arrow where a new part of the wave marches in (at the screen edge while the place is off screen).
+func _draw_entry_mark(o: Node2D, view: Rect2) -> void:
+	var inner := view.grow(-70.0)
+	var at := entry_mark.clamp(inner.position, inner.end)
+	var dirn := (entry_mark - view.get_center()).normalized()
+	var side := dirn.orthogonal()
+	var sz := 30.0 if Access.reduce_motion() else 30.0 + 5.0 * sin(time_total * 8.0)
+	DrawKit.tri(o, at + dirn * (sz + 7.0), at - dirn * (sz * 0.6 + 5.0) + side * (sz * 0.8 + 6.0), at - dirn * (sz * 0.6 + 5.0) - side * (sz * 0.8 + 6.0), Color(0.1, 0.05, 0.02, 0.85))
+	DrawKit.tri(o, at + dirn * sz, at - dirn * sz * 0.6 + side * sz * 0.8, at - dirn * sz * 0.6 - side * sz * 0.8, Color(0.9, 0.15, 0.1, 0.95))
 
 
 # ---------------------------------------------------------------- HUD

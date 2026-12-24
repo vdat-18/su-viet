@@ -110,8 +110,12 @@ static func plan(ep_id: String, grade: String = "") -> Dictionary:
 	var pages: Array = (ep.get("intro", []) as Array) + (ep.get("outro", []) as Array)
 	var short := false
 	if young and pages.size() > 5:
-		pages = pages.slice(0, 3) + pages.slice(pages.size() - 2)
-		short = true
+		# the companion's goodbye (made up, last) must not push a history page out of the short version
+		while pages.size() > 5 and str((pages.back() as Dictionary).get("kind", "")) == "fiction":
+			pages.pop_back()
+		if pages.size() > 5:
+			pages = pages.slice(0, 3) + pages.slice(pages.size() - 2)
+			short = true
 	var story: Array = []
 	for pg in pages:
 		story.append(pg.get("text", {}))

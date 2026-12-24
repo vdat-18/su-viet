@@ -23,5 +23,18 @@
 	"bm_land_phase2_sub": {"vi": "Coi chừng trống thúc", "en": "Watch for the war drum"},
 	"bm_land_phase3": {"vi": "Trận chiến quyết liệt!", "en": "The fight turns fierce!"},
 	"bm_land_phase3_sub": {"vi": "Tìm khe hở trong vòng tên", "en": "Find the gap in the ring of arrows"},
-	"bm_land_bark": {"vi": "Đừng vội. Thấy vùng đỏ thì né, chờ tướng địch hết đà rồi hãy đánh!", "en": "No hurry. Dodge the red areas, and strike when the commander runs out of breath!"}
+	"bm_land_bark": {"vi": "Đừng vội. Thấy vùng đỏ thì né, chờ tướng địch hết đà rồi hãy đánh!", "en": "No hurry. Dodge the red areas, and strike when the commander runs out of breath!"},
+	"bm_defeated": {"vi": "Đã đánh bại đối thủ", "en": "Opponent defeated"},
+	"bm_defeated_sub": {"vi": "Kết quả trong trò chơi, không phải lịch sử", "en": "A game result, not history"},
+	"bm_general_phase2": {"vi": "Chủ tướng gọi quân tiếp ứng!", "en": "The commander rallies his men!"},
+	"bm_general_phase2_sub": {"vi": "Coi chừng trống thúc", "en": "Watch for the war drum"},
+	"bm_general_phase3": {"vi": "Trận chiến quyết liệt!", "en": "The fight turns fierce!"},
+	"bm_general_phase3_sub": {"vi": "Né làn tên, đánh mạnh để ngắt trống", "en": "Dodge the arrow lanes, hit hard to stop the drum"},
+	"bm_general_bark": {"vi": "Đừng vội. Né làn tên màu đỏ, rồi áp sát mà đánh!", "en": "No hurry. Dodge the red arrow lanes, then close in and strike!"},
+	"bm_beast_tip": {"vi": "Né khỏi vùng đỏ, rồi đánh khi con hổ đang thở dốc!", "en": "Step out of the red area, then strike while the tiger is winded!"},
+	"bm_beast_phase2": {"vi": "Con hổ gầm lên!", "en": "The tiger roars!"},
+	"bm_beast_phase2_sub": {"vi": "Coi chừng cú vồ", "en": "Watch for the pounce"},
+	"bm_beast_phase3": {"vi": "Con hổ càng hung dữ!", "en": "The tiger turns wilder!"},
+	"bm_beast_phase3_sub": {"vi": "Né trước, đánh sau", "en": "Dodge first, strike after"},
+	"bm_beast_bark": {"vi": "Đừng vội. Thấy vùng đỏ thì né, chờ con hổ thở dốc rồi hãy đánh!", "en": "No hurry. Dodge the red areas, and strike when the tiger is out of breath!"}
 }

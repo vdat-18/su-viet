@@ -112,6 +112,19 @@
     "vi": "Dù thất bại, cuộc khởi nghĩa vẫn được ghi nhớ. Đền thờ Hai Bà ở Hát Môn và nhiều nơi khác vẫn có người đến dâng hương. Em đã viết thêm một trang sử rồi đấy!",
     "en": "Though it failed, the uprising is still remembered. People still offer incense at temples to the sisters at Hat Mon and many other places. You have written another page of history!"
    }
+  },
+  {
+   "art": "ep04_haibatrung_b9",
+   "who": "minh",
+   "name": {
+    "vi": "Minh",
+    "en": "Minh"
+   },
+   "kind": "fiction",
+   "text": {
+    "vi": "Trận này xong rồi, mình tạm biệt bạn nhé! Mình sẽ nhớ chuyện hai chị em mà ông Sử đã kể.",
+    "en": "This battle is over, so goodbye for now! I will remember the story Ong Su told us about the two sisters."
+   }
   }
  ],
  "recap": [

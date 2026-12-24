@@ -169,6 +169,19 @@
     "vi": "Lê Chiêu Thống chạy sang Trung Quốc. Sau đó nhà Thanh công nhận Quang Trung cai quản nước ta. Em đã hoàn thành chiến dịch mùa xuân Kỷ Dậu!",
     "en": "Le Chieu Thong fled to China. Afterwards the Qing recognized Quang Trung as ruler of our country. You have completed the spring campaign of Ky Dau!"
    }
+  },
+  {
+   "art": "ep21_quangtrung1789_b10",
+   "who": "cau_be_dat_voi",
+   "name": {
+    "vi": "Cậu bé dắt voi",
+    "en": "The young elephant keeper"
+   },
+   "kind": "fiction",
+   "text": {
+    "vi": "Mình là cậu bé dắt voi, người cứ giục bạn nhanh lên đấy. Giờ mình đưa voi đi nghỉ đây. Tạm biệt bạn!",
+    "en": "I am the young elephant keeper, the one who kept telling you to hurry. Now I am taking the elephants to rest. Goodbye!"
+   }
   }
  ],
  "recap": [

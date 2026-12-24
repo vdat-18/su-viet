@@ -52,6 +52,8 @@ func _bank_bot(): return 620.0
 """
 
 const LAND := ["ep16_diephong_mongnguyen", "ep18_lamson1418", "ep21_quangtrung1789"]
+const SMALL := ["ep00_tiensu_dongson", "ep02_aduongvuong", "ep05_batrieu", "ep10_duongdinhnghe931",
+	"ep12_dinhbolinh", "ep13_lehoan981", "ep19c_namtien"]
 
 var M: GDScript
 var Boss: GDScript
@@ -74,7 +76,7 @@ func _initialize() -> void:
 	Stub.source_code = STUB
 	Stub.reload()
 	var tests: Array[Callable] = [test_thresholds, test_gate_pure, test_no_repeat, test_warnings, test_gaps_and_stuck,
-		test_move_sets, test_burst_gap, test_active_only_listed_episodes, test_land_fights, test_land_second_hero, test_weapon_hp, test_hp_and_gate_module, test_cycle_and_retreat,
+		test_move_sets, test_burst_gap, test_active_only_listed_episodes, test_land_fights, test_small_fights, test_land_second_hero, test_weapon_hp, test_hp_and_gate_module, test_cycle_and_retreat,
 		test_stakes_guarantee, test_ram_into_stake, test_snagged_is_not_idle, test_fight_runs, test_opening, test_phase_ticks, test_strings_and_data]
 	for c in tests:
 		var errs: Array = c.call()
@@ -91,7 +93,7 @@ func _initialize() -> void:
 func _fight(ep_id: String) -> Array:  # [run, module, ship]
 	var run: Node = Stub.new()
 	root.add_child(run)
-	if LAND.has(ep_id):
+	if LAND.has(ep_id) or SMALL.has(ep_id):
 		run.tide_mode = false
 		run.land = true
 	var hp := 650.0 if ep_id == "ep11_bachdang938" else 700.0
@@ -173,6 +175,50 @@ func test_land_fights() -> Array:
 		mod.on_kill(ship, false)
 		var fled: bool = id == "ep21_quangtrung1789"
 		if mod._fled != fled or str(run.banners.back()) != root.get_node("Loc").t("bm_fled" if fled else "bm_slain"):
+			e.append("%s ending %s" % [id, run.banners.back()])
+		run.free()
+	return e
+
+
+## The smaller land fights: only their listed moves, three phases, a "defeated" ending that claims no fate.
+func test_small_fights() -> Array:
+	var e: Array = []
+	var loc: Node = root.get_node("Loc")
+	for id in SMALL:
+		var tiger: bool = id in ["ep00_tiensu_dongson", "ep19c_namtien"]
+		var f := _fight(id)
+		var run: Node = f[0]
+		var mod: Node2D = f[1]
+		var ship: Node2D = f[2]
+		ship.armor = 0.0
+		if not mod.active():
+			e.append(id + " not active")
+		var man = U.new()  # one soldier left alive: the drum needs someone to call to
+		run.add_child(man)
+		run.enemies.append(man)
+		var seen := {}
+		for i in 12000:
+			run.player.position = ship.position + Vector2.from_angle(i * 0.004) * (200.0 if i % 400 < 200 else 450.0)
+			_step(run, mod, ship, 0.05)
+			if mod.move != "":
+				seen[mod.move] = true
+			if mod.phase == 1 and mod.move in ["drum", "escort"]:
+				e.append(id + " drum or escort in phase 1")
+				break
+			if i % 10 == 9:
+				ship.hp -= mod.clamp_damage(ship, 8.0)
+			if ship.hp <= 0.0:
+				break
+		var want: Array = ["ram", "sweep"] if tiger else ["drum", "escort", "volley"]
+		var got := seen.keys()
+		got.sort()
+		if ship.hp > 0.0 or mod.phase != 3 or got != want:
+			e.append("%s phase %d hp %s moves %s" % [id, mod.phase, ship.hp, got])
+		var voice := "bm_beast_phase" if tiger else "bm_general_phase"
+		if run.banners != [loc.t(voice + "2"), loc.t(voice + "3")]:
+			e.append("%s phase banners %s" % [id, run.banners])
+		mod.on_kill(ship, false)
+		if str(run.banners.back()) != loc.t("bm_defeated") or mod._cap_t > 0.0 or mod._fled:
 			e.append("%s ending %s" % [id, run.banners.back()])
 		run.free()
 	return e
@@ -298,7 +344,7 @@ func test_burst_gap() -> Array:
 
 func test_active_only_listed_episodes() -> Array:
 	var e: Array = []
-	for id in ["ep11_bachdang938", "ep17_bachdang1288", "ep05_batrieu", "ep15_lythuongkiet1077"]:
+	for id in ["ep11_bachdang938", "ep17_bachdang1288", "ep07_maithucloan_phunghung", "ep15_lythuongkiet1077"]:
 		var f := _fight(id)
 		var want: bool = id.contains("bachdang")
 		if f[1].active() != want or f[1].owns(f[2]) != want:
@@ -506,6 +552,8 @@ func test_strings_and_data() -> Array:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://src/data/bosses.json"))
 	var fates := {"ep11_bachdang938": "slain", "ep17_bachdang1288": "captured", "ep16_diephong_mongnguyen": "slain",
 		"ep18_lamson1418": "slain", "ep21_quangtrung1789": "fled"}
+	for id in SMALL:
+		fates[id] = "defeated"
 	if data.size() != fates.size():
 		e.append("bosses.json keys %s" % [data.keys()])
 	for id in fates:
