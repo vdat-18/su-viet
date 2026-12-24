@@ -39,6 +39,8 @@ const Diff := preload("res://src/core/difficulty.gd")
 const BossRush := preload("res://src/core/boss_rush_logic.gd")
 const CoopLogic := preload("res://src/core/coop_logic.gd")
 const CL := preload("res://src/core/combat_logic.gd")
+const Keymap := preload("res://src/core/keymap.gd")
+const LOW_HP := 0.3             # below this share the health bar pulses
 var args: Dictionary = {}
 var ep: Dictionary = {}
 var mode: Dictionary = {}
@@ -83,6 +85,7 @@ var swing_full := false
 var swing_r := 105.0
 var corpses: Array = []       # fading copies of dead units (cosmetic): {p, tex, h, r, rot, face, c, age}
 var hud_meter: ProgressBar
+var hud_ready: Label          # "special ready [key]", on the meter while it is full
 var _meter_i := -1
 var briefing_choice := ""     # formation picked on the briefing screen before battle
 var bonus := false            # side objective completed
@@ -1753,7 +1756,7 @@ func _update_enemies(delta: float) -> void:
 	var wind_archers := 0  # attack tokens: only a few wind up at once
 	var wind_heavies := 0
 	for u: Unit in enemies:
-		if u.wind_t > 0.0:
+		if u.wind_t > 0.0 and not u.has_meta("hazard"):  # a hazard boss is not an archer or a heavy
 			if u.wind_kind == "heavy":
 				wind_heavies += 1
 			else:
@@ -1955,12 +1958,19 @@ func _update_enemies(delta: float) -> void:
 
 ## True while a boss that could not get closer to its goal is leaping over the walls. Keeps every run finishable.
 func _boss_leap(e: Unit, delta: float, dist: float, desired: Vector2) -> bool:
+	if e.retreating or not _may_charge(e):  # a leap goes at the hero: not for a boss leaving, or one that holds its post
+		e.set_meta("leap_t", 0.0)
+		e.set_meta("stall_t", 0.0)
+		e.set_meta("near_d", INF)
+		return false
 	var leap: float = e.get_meta("leap_t", 0.0)
 	if leap > 0.0:
 		e.set_meta("leap_t", leap - delta)
 		return dist > 90.0
 	var best: float = e.get_meta("near_d", INF)
-	if dist <= 150.0 or dist < best - 40.0 or desired.length() < 20.0 or e.wind_t > 0.0:
+	if e.wind_t > 0.0:  # planted for a warning: the stall clock pauses, it does not start over
+		return false
+	if dist <= 150.0 or dist < best - 40.0 or desired.length() < 20.0:
 		e.set_meta("near_d", dist)
 		e.set_meta("stall_t", 0.0)
 		return false
@@ -1971,6 +1981,11 @@ func _boss_leap(e: Unit, delta: float, dist: float, desired: Vector2) -> bool:
 		e.set_meta("leap_t", BOSS_LEAP)
 	e.set_meta("stall_t", stall)
 	return false
+
+
+## False while the episode rule holds the boss in place (vay_lan before the sally).
+func _may_charge(e: Unit) -> bool:
+	return rule == null or not rule.has_method("allows_charge") or bool(rule.allows_charge(e))
 
 
 ## Hazard bosses (boss_art.is_hazard) have no arrows: a warned area attack up close, a warned lunge from afar.
@@ -1992,7 +2007,7 @@ func _hazard_ai(e: Unit, delta: float, goal: Node2D) -> void:
 	if e.shoot_cd <= 0.0 and e.charge_t <= 0.0 and e.spawn_t <= 0.0:
 		if e.position.distance_to(goal.position) < Unit.HAZARD_R:
 			_start_wind(e, "hazard", HAZARD_WIND, goal.position)
-		else:
+		elif _may_charge(e):  # never warn of a lunge the episode rule would cancel
 			_start_wind(e, "archer", LUNGE_WIND, goal.position)
 
 
@@ -2726,13 +2741,21 @@ func _build_hud() -> void:
 	hp_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hp_col.add_child(hud_hp)
 	hud_meter = ProgressBar.new()  # special meter
-	hud_meter.custom_minimum_size = Vector2(240, 10)
+	hud_meter.custom_minimum_size = Vector2(240, 18)  # tall enough for the "ready" words
 	hud_meter.show_percentage = false
 	hud_meter.max_value = CL.METER_MAX
 	hud_meter.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud_meter.add_theme_stylebox_override("fill", HudSkin.box(Color("e8b020"), UI.INK, 4, 1, 0))
 	hud_meter.add_theme_stylebox_override("background", HudSkin.box(Color(0, 0, 0, 0.55), UI.INK, 4, 1, 0))
 	hp_col.add_child(hud_meter)
+	hud_ready = UI.label("", 14, UI.INK, HORIZONTAL_ALIGNMENT_CENTER, false)
+	hud_ready.add_theme_font_override("font", UI.FONT_STRONG)
+	hud_ready.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	UI.full(hud_ready)
+	hud_ready.grow_vertical = Control.GROW_DIRECTION_BOTH
+	hud_ready.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud_ready.visible = false
+	hud_meter.add_child(hud_ready)
 	hp_row.add_child(hp_col)
 	hud_hp_text = UI.label("", 18, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
 	hud_hp_text.add_theme_font_override("font", UI.FONT_STRONG)
@@ -2882,9 +2905,11 @@ func _build_hud() -> void:
 		hud_allies = UI.label("", 20, UI.PAPER, HORIZONTAL_ALIGNMENT_RIGHT, false)
 		hud_allies.add_theme_font_override("font", UI.FONT_STRONG)
 		_refresh_cmd_buttons()
-	hud_rule = UI.label("", 18, UI.GOLD, HORIZONTAL_ALIGNMENT_RIGHT, false)
+	hud_rule = UI.label("", 16, UI.GOLD, HORIZONTAL_ALIGNMENT_RIGHT, false)
 	hud_rule.add_theme_font_override("font", UI.FONT_STRONG)
 	hud_rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud_rule.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # long objective lines must not cover the phase panel
+	hud_rule.custom_minimum_size = Vector2(280, 0)
 	var info := VBoxContainer.new()
 	info.alignment = BoxContainer.ALIGNMENT_END
 	info.add_theme_constant_override("separation", 2)
@@ -2909,7 +2934,7 @@ func _build_hud() -> void:
 	# All HUD texts share z 1: they sit after every plate, icon and bar, so the glyph quads of the whole HUD batch into one or two draws
 	# instead of being split by each plate and icon between them.
 	HudSkin.flush()
-	for l in [hud_hp_text, hud_merit, hud_stakes, hud_cycle, hud_phase, hud_hint, hud_boss_name, banner, tut_lbl, bark_text, hud_allies, hud_rule]:
+	for l in [hud_hp_text, hud_merit, hud_stakes, hud_cycle, hud_phase, hud_hint, hud_boss_name, banner, tut_lbl, bark_text, hud_allies, hud_rule, hud_ready]:
 		if l:
 			l.z_index = 1
 
@@ -2929,13 +2954,24 @@ func _update_hud() -> void:
 		hud_rule.text = "\n".join(parts_t)
 		hud_rule.visible = hud_rule.text != ""
 		hud_info.visible = hud_rule.visible or hud_allies != null
+		hud_info.size = hud_info.get_combined_minimum_size()  # fit the new text before aligning it
 		hud_info.position.x = W - (104.0 if hud_touchy else 84.0) - hud_info.size.x  # right-aligned next to the pause button
+		if not hud_cmd.is_empty():  # the order buttons move down under a tall objective panel
+			(hud_cmd[0].get_parent() as Control).position.y = maxf(142.0, hud_info.position.y + hud_info.size.y + 6.0)
 	hud_hp.max_value = player.max_hp
 	hud_hp.value = player.hp
 	var hp_i := ceili(player.hp)
 	if hp_i != _hud_hp_i:   # only touch a Label when its number changed
 		_hud_hp_i = hp_i
 		hud_hp_text.text = "%d" % hp_i
+	var hp_tint := Color.WHITE
+	if player.hp < player.max_hp * LOW_HP:  # danger: a colour change only
+		if Access.reduce_motion():
+			hp_tint = Color(1.5, 1.5, 0.7)
+		else:
+			var glow := 1.0 + 0.6 * (0.5 + 0.5 * sin(now * 0.01))
+			hp_tint = Color(glow, glow, glow)
+	hud_hp.modulate = hp_tint
 	if run_merit != _hud_merit_i:
 		_hud_merit_i = run_merit
 		hud_merit.text = str(run_merit)
@@ -2954,6 +2990,13 @@ func _update_hud() -> void:
 	if CL.meter_full(meter):  # ready pulse: a colour change only, nothing is redrawn
 		var pulse := 1.0 if Access.reduce_motion() else 1.0 + 0.35 * (0.5 + 0.5 * sin(now * 0.008))
 		hud_meter.modulate = Color(pulse, pulse, pulse)
+	var full := CL.meter_full(meter)
+	if full and (texts_due or not hud_ready.visible):
+		var ready_text := Loc.t("cmb_hud_ready")
+		if not hud_touchy:  # touch players tap the button, there is no key to name
+			ready_text += " [%s]" % _special_key()
+		hud_ready.text = ready_text
+	hud_ready.visible = full
 	hud_stakes_box.visible = tide_mode
 	var stk := stakes_left * 1000 + _stake_cap()
 	if stk != _hud_stakes_i:
@@ -2995,7 +3038,15 @@ func _update_hud() -> void:
 	elif tide_mode and phase == "ebb":
 		hud_hint.text = Loc.t("hint_ebb") + "  (%ds)" % int(ceil(phase_dur - phase_t))
 	else:
-		hud_hint.text = Loc.t("hint_waves_t" if hud_touchy else "hint_waves_k")
+		hud_hint.text = Loc.t("hint_waves_t") if hud_touchy else Loc.t("hint_waves_k").replace("{key}", _special_key())
+
+
+## The key the special is really bound to right now (the player may have rebound it).
+func _special_key() -> String:
+	for ev in InputMap.action_get_events("special"):
+		if ev is InputEventKey:
+			return Keymap.key_name((ev as InputEventKey).physical_keycode)
+	return "-"
 
 
 func _refresh_phase_label() -> void:

@@ -387,10 +387,17 @@ func _skip_story() -> void:
 	if not _to_battle():
 		_finish()
 		return
+	var next_id := str(Data.next_episode()["id"])
+	var skipped := _beats.duplicate()
+	if str(args.get("then", "")) == "play_next":  # the intro that is jumped over too
+		skipped.append_array(Data.episode(next_id).get("intro", []))
+	for b: Dictionary in skipped:  # the codex cards of unseen beats still unlock
+		for cid in b.get("unlock", []):
+			Save.unlock_codex(str(cid))
 	if Fx.main != null:
 		Fx.main.toast(Loc.t("story_skip_note"), UI.INDIGO)
 	Sfx.stop_voice()
-	var id := _ep_id if str(args.get("then", "")) == "run" else str(Data.next_episode()["id"])
+	var id := _ep_id if str(args.get("then", "")) == "run" else next_id
 	Fx.goto("run", {"episode": id})
 
 

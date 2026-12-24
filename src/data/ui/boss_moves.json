@@ -8,6 +8,7 @@
 	"bm_bark_who": {"vi": "Ông Sử", "en": "The Storyteller"},
 	"bm_bark_phase": {"vi": "Cọc vẫn còn đó. Đứng sau cọc, chờ thuyền lao tới!", "en": "The stakes are still there. Stand behind one and wait for the charge!"},
 	"bm_drum": {"vi": "Trống thúc! Đánh mạnh để ngắt", "en": "War drum! Hit hard to stop it"},
+	"bm_opening": {"vi": "Sơ hở!", "en": "Opening!"},
 	"bm_interrupt": {"vi": "Ngắt nhịp trống!", "en": "Drum broken!"},
 	"bm_slain": {"vi": "Chủ tướng tử trận", "en": "The commander has fallen"},
 	"bm_captured": {"vi": "Bắt sống", "en": "Taken alive"},

@@ -55,6 +55,8 @@ func _initialize() -> void:
 	var save: Node = root.get_node("Save")
 	for id: String in ids:
 		save.d["done"][id] = true
+		save.d["stars"][id] = 1
+	save.d["stars"][ids[0]] = 0  # only watched: not beaten
 	save.d["mastery"] = b["data"]
 	for size in [Vector2i(1280, 720), Vector2i(1558, 720)]:
 		for tab: String in ["cmd", "weapons"]:
@@ -69,7 +71,7 @@ func _initialize() -> void:
 			await process_frame
 			await process_frame
 			var buttons := s.find_children("*", "Button", true, false)
-			_ok(buttons.size() == 3 + (ids.size() if tab == "cmd" else 0), "%s buttons: %d" % [tab, buttons.size()])
+			_ok(buttons.size() == 3 + (ids.size() - 1 if tab == "cmd" else 0), "%s buttons: %d" % [tab, buttons.size()])
 			for n: Button in buttons:
 				_ok(n.get_global_rect().end.x <= size.x and n.size.y >= 56 and n.focus_mode != Control.FOCUS_NONE, "%s button fits %s" % [tab, n.text])
 			for n: Control in s.find_children("*", "PanelContainer", true, false):

@@ -22,6 +22,7 @@ const CAPTURE_SHOW := 4.0
 const LAND_RAM_SPEED := 500.0
 const LAND_RAM_DMG := 18.0
 const SWEEP_DMG := 16.0
+const OPENING_MIN := 0.8         # a rest at least this long is shown as an opening to strike
 const FLEE_SPEED := 190.0
 
 var run = null
@@ -59,6 +60,7 @@ var _base_contact := 22.0
 var _age := 0.0
 var _tipped := false
 var _label: Label = null
+var _ticks: Array[ColorRect] = []  # phase thresholds on the boss health bar
 var _cap_t := 0.0                # captured ship shown after the fight
 var _cap_pos := Vector2.ZERO
 var _cap_rot := 0.0
@@ -75,6 +77,7 @@ func setup(r) -> void:
 	if all is Dictionary:
 		cfg = (all as Dictionary).get(str(run.ep.get("id", "")), {})
 	land = bool(cfg.get("land", false))
+	_clear_ticks()
 
 
 func active() -> bool:
@@ -87,6 +90,8 @@ func owns(e) -> bool:
 
 # ---------------------------------------------------------------- hooks
 func on_spawn(u) -> void:
+	if u.is_boss:
+		_clear_ticks()
 	if not owns(u):
 		return
 	var base := float(run.mode.get("boss", {}).get("hp", 0.0))
@@ -159,6 +164,7 @@ func update(delta: float) -> void:
 		return
 	_ship = e
 	_ensure_label()
+	_ensure_ticks()
 	_age += delta
 	invuln_t = maxf(0.0, invuln_t - delta)
 	escort_cd = maxf(0.0, escort_cd - delta)
@@ -207,7 +213,9 @@ func think(e, delta: float, goal: Node2D) -> Vector2:
 		var terrain: Variant = run.get("terrain")
 		if terrain != null and dist > 90.0:
 			walk = terrain.path_dir(e.position, goal.position)
-		if dist > 560.0 or goal != run.player and dist > e.radius + 20.0:
+		var coop: Variant = run.get("coop")  # hero 2 is a hero, not a place to defend
+		var at_hero: bool = goal == run.player or coop != null and goal == coop.unit
+		if dist > 560.0 or not at_hero and dist > e.radius + 20.0:
 			return walk * sail  # still on the way, or marching on the defended place
 		t -= delta
 		if t <= 0.0:
@@ -235,6 +243,7 @@ func think(e, delta: float, goal: Node2D) -> Vector2:
 				state = "stagger"
 				t = Moves.DRUM_STAGGER
 				run._float_text(e.position + Vector2(-60, -e.radius - 20), Loc.t("bm_interrupt"), UI.GREEN)
+				_show_opening(e)
 				Sfx.play("crack")
 			elif t <= 0.0:
 				_start_act(e)
@@ -265,6 +274,7 @@ func on_kill(e, _from_ally: bool) -> void:
 	if not owns(e):
 		return
 	_end_boost()
+	_clear_ticks()
 	state = "idle"
 	move = ""
 	snag_warn = 0.0
@@ -391,13 +401,11 @@ func _start_act(e: Unit) -> void:
 		"rain":
 			for c in rain:
 				run._particle(c, Color(0.85, 0.9, 1.0, 0.9), 8)
-				if run.player.position.distance_to(c) < RAIN_R + run.player.radius * 0.5:
-					_hurt(RAIN_DMG)
+				_hurt_in(c, RAIN_R, RAIN_DMG)
 			Sfx.play("shoot" if land else "splash")
 		"sweep":
 			run._particle(e.position, Color(0.7, 0.55, 0.35, 0.95), 14)
-			if run.player.position.distance_to(e.position) < Moves.SWEEP_R + run.player.radius * 0.5:
-				_hurt(SWEEP_DMG)
+			_hurt_in(e.position, Moves.SWEEP_R, SWEEP_DMG)
 			Fx.shake(5.0)
 			Sfx.play("boom", 0.6, 0.8)
 		"burst":
@@ -424,10 +432,30 @@ func _end_act(e: Unit) -> void:
 			return
 	state = "recover"
 	t = Moves.LAND_CHARGE_REST if land and move == "ram" else Moves.recover_time(move)
+	if t >= OPENING_MIN - 0.001:
+		_show_opening(e)
+	else:
+		t_full = 0.0
 
 
-func _hurt(dmg: float) -> void:
-	run._hurt_player(dmg * float(run.dm.get("damage", 1.0)) * (HELPER_DMG if run.helper else 1.0))
+## The boss is resting: announce it; the ring and the bar (draw_overlay) last as long as the rest.
+func _show_opening(e: Unit) -> void:
+	t_full = t
+	run._float_text(e.position + Vector2(-40, -e.radius - 48), Loc.t("bm_opening"), UI.GOLD)
+
+
+func opening() -> bool:
+	return (state == "recover" or state == "stagger") and t_full >= OPENING_MIN - 0.001 and t > 0.0
+
+
+## Both heroes standing in a warned circle are hit.
+func _hurt_in(at: Vector2, r: float, dmg: float) -> void:
+	var d := dmg * float(run.dm.get("damage", 1.0)) * (HELPER_DMG if run.helper else 1.0)
+	if run.player.position.distance_to(at) < r + run.player.radius * 0.5:
+		run._hurt_player(d)
+	var coop: Variant = run.get("coop")
+	if coop != null and coop.unit != null and coop.unit.position.distance_to(at) < r + coop.unit.radius * 0.5:
+		coop.hurt(d)
 
 
 func _ram_speed() -> float:
@@ -555,9 +583,34 @@ func _ensure_label() -> void:
 	run.ui.add_child(_label)
 
 
+## Two marks on the health bar where the next phases begin.
+func _ensure_ticks() -> void:
+	var bar := run.get("hud_boss") as ProgressBar
+	if bar == null:
+		return
+	if _ticks.is_empty():
+		for i in Moves.THRESHOLDS.size():
+			var mark := ColorRect.new()
+			mark.color = UI.PAPER
+			mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			bar.add_child(mark)
+			_ticks.append(mark)
+	for i in _ticks.size():  # the bar is narrower on touch screens
+		_ticks[i].position = Vector2(Moves.floor_for(i + 1, bar.custom_minimum_size.x) - 1.5, 2.0)
+		_ticks[i].size = Vector2(3.0, bar.custom_minimum_size.y - 4.0)
+
+
+func _clear_ticks() -> void:
+	for mark in _ticks:
+		if is_instance_valid(mark):
+			mark.get_parent().remove_child(mark)
+			mark.queue_free()
+	_ticks.clear()
+
+
 # ---------------------------------------------------------------- drawing (world coordinates, on top of units)
 func overlay_active() -> bool:
-	return _cap_t > 0.0 or (_ship != null and is_instance_valid(_ship) and (state == "warn" or state == "act" or snag_warn > 0.0 or invuln_t > 0.0))
+	return _cap_t > 0.0 or (_ship != null and is_instance_valid(_ship) and (state == "warn" or state == "act" or snag_warn > 0.0 or invuln_t > 0.0 or opening()))
 
 
 func draw_overlay(o: Node2D) -> void:
@@ -572,6 +625,11 @@ func draw_overlay(o: Node2D) -> void:
 		DrawKit.circle_line(o, p, _ship.radius + 20.0, Color(0.85, 0.95, 1.0, 0.9), 5.0, 32)
 	if snag_warn > 0.0:
 		_draw_burst(o, p, red)
+	if opening():
+		_draw_ring(o, p, _ship.radius + 14.0, UI.GOLD)
+		var left := p + Vector2(-60.0, -_ship.radius - 30.0)
+		DrawKit.line_q(o, left, left + Vector2(120.0, 0.0), 12.0, Color(UI.INK, 0.8))
+		DrawKit.line_q(o, left, left + Vector2(120.0 * clampf(t / t_full, 0.0, 1.0), 0.0), 8.0, UI.GOLD)
 	var k := 1.0 - clampf(t / maxf(t_full, 0.01), 0.0, 1.0)  # how full the warning is
 	if state == "warn":
 		match move:

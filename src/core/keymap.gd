@@ -25,6 +25,8 @@ const RUN_SCRIPT := "res://src/game/run.gd"
 const ACTIONS := ["move_up", "move_down", "move_left", "move_right", "attack", "dash", "stake",
 	"cmd_follow", "cmd_hold", "cmd_charge", "pause",
 	"special"]  # last: on a clash in an old save the player's earlier binding keeps the key
+## Fallbacks for "special" when its default is taken; if all are too, right mouse and the trigger still work.
+const SPECIAL_SPARES := [KEY_R, KEY_F, KEY_C, KEY_V, KEY_G, KEY_H, KEY_T]
 ## Player 2 (local co-op, src/game/coop.gd). Keyboard only here; player 2's gamepad (device 1) is fixed: left stick, X attack, A dash.
 ## Stored in the same "keys" dictionary as the actions above (old saves without them get the defaults) and conflict-checked
 ## only against each other (P1 and P2 may both have the arrow keys saved; apply(data, true) drops them from P1 during co-op).
@@ -267,7 +269,12 @@ static func sanitize(data: Dictionary) -> Dictionary:
 			for i in 2:
 				if seen.has(s[i]):
 					s[i] = 0
-			if s[0] == 0 and s[1] == 0:
+			if s[0] == 0 and s[1] == 0 and a == "special":  # an old save uses Q elsewhere: take a free key
+				for c: int in SPECIAL_SPARES:
+					if not seen.has(c):
+						s[0] = c
+						break
+			elif s[0] == 0 and s[1] == 0:
 				s[0] = d[0]  # last resort: the default key, even if it is shared
 		for c in s:
 			if c != 0:

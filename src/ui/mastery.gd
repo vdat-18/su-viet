@@ -11,7 +11,7 @@ var _body: VBoxContainer
 func _ready() -> void:
 	var content := UI.page(self, Loc.t("mst_title"), str(args.get("back", "explore")))
 	var all := M.commanders(Data.episodes)
-	var beaten := all.filter(func(c): return Save.d["done"].has(c["episode"]))
+	var beaten := all.filter(func(c): return int(Save.d["stars"].get(c["episode"], 0)) > 0)  # watched only = 0 stars
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	content.add_child(row)

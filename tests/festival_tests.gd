@@ -522,7 +522,8 @@ func t_screens_play() -> Array:
 					node._set_ctl(0, "u", true)
 				node._tick()
 				if n % 50 == 0:
-					node._canvas.queue_redraw()
+					if node._canvas != null:  # gone once the last tick ends the play
+						node._canvas.queue_redraw()
 					await process_frame
 				n += 1
 			if node._scr != node.S.ROUND:

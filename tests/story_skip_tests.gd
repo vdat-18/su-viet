@@ -17,10 +17,15 @@ func _initialize() -> void:
 	for c: Array in [[{"beats": "prologue", "then": "play_next"}, "button"],
 			[{"beats": "prologue", "then": "play_next"}, "esc"],
 			[{"episode": first, "beats": "intro", "then": "run"}, "button"]]:
+		var save: Node = root.get_node("Save")
+		(save.d["codex"] as Array).clear()
 		fx.goto("story", c[0])
 		await create_timer(0.7).timeout
 		var n: Control = main.current
 		var b: Button = n._skip
+		var beats: Array = n._beats.duplicate()
+		if c[0]["then"] == "play_next":
+			beats.append_array(data.episode(first).get("intro", []))
 		_check(b.text == loc.t("btn_skip_story"), "label " + b.text)
 		_check(b.focus_mode == Control.FOCUS_ALL and b.is_visible_in_tree(), "focusable")
 		_check(n.get_node(n.focus_next) == b, "Tab reaches it")
@@ -34,6 +39,9 @@ func _initialize() -> void:
 		await create_timer(0.7).timeout
 		_check(main.current.get_script().resource_path.ends_with("run.gd"), "battle after " + str(c))
 		_check(str(main.current.args.get("episode", "")) == first, "first episode")
+		for beat: Dictionary in beats:
+			for cid in beat.get("unlock", []):
+				_check(save.has_codex(str(cid)), "skipped card unlocked " + str(cid))
 	# history is still there
 	fx.goto("listen", {})
 	await create_timer(0.7).timeout

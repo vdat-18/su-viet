@@ -14,6 +14,7 @@ var tide_mode := true
 var land := false
 var weapon := ""
 var rule: Node = null
+var coop: Node = null
 var terrain: Node = null
 var diff := "normal"
 var dm := {"speed": 1.0, "damage": 1.0}
@@ -28,6 +29,7 @@ var boss_cycle := true
 var stakes_left := 0
 var ui: Control = null
 var bot := false
+var hud_boss: ProgressBar = null
 var time_total := 0.0
 var bark_panel: Control = null
 var shots := 0
@@ -72,8 +74,8 @@ func _initialize() -> void:
 	Stub.source_code = STUB
 	Stub.reload()
 	var tests: Array[Callable] = [test_thresholds, test_gate_pure, test_no_repeat, test_warnings, test_gaps_and_stuck,
-		test_move_sets, test_burst_gap, test_active_only_listed_episodes, test_land_fights, test_weapon_hp, test_hp_and_gate_module, test_cycle_and_retreat,
-		test_stakes_guarantee, test_ram_into_stake, test_snagged_is_not_idle, test_fight_runs, test_strings_and_data]
+		test_move_sets, test_burst_gap, test_active_only_listed_episodes, test_land_fights, test_land_second_hero, test_weapon_hp, test_hp_and_gate_module, test_cycle_and_retreat,
+		test_stakes_guarantee, test_ram_into_stake, test_snagged_is_not_idle, test_fight_runs, test_opening, test_phase_ticks, test_strings_and_data]
 	for c in tests:
 		var errs: Array = c.call()
 		for m in errs:
@@ -82,7 +84,7 @@ func _initialize() -> void:
 		if errs.is_empty():
 			_pass += 1
 			print("PASS  %s" % c.get_method())
-	print("---- %d passed, %d fail" % [_pass, _fail])
+	print("---- %d passed, %d failed" % [_pass, _fail])
 	quit(0 if _fail == 0 else 1)
 
 
@@ -173,6 +175,42 @@ func test_land_fights() -> Array:
 		if mod._fled != fled or str(run.banners.back()) != root.get_node("Loc").t("bm_fled" if fled else "bm_slain"):
 			e.append("%s ending %s" % [id, run.banners.back()])
 		run.free()
+	return e
+
+
+## Two heroes: the commander fights hero 2 too, and sweep / rain hit whoever stands in them.
+func test_land_second_hero() -> Array:
+	var e: Array = []
+	var f := _fight(LAND[0])
+	var run: Node = f[0]
+	var mod: Node2D = f[1]
+	var ship: Node2D = f[2]
+	var s := GDScript.new()
+	s.source_code = "extends Node\nvar unit: Unit\nvar hits := 0\nfunc hurt(_d): hits += 1\n"
+	s.reload()
+	var coop: Node = s.new()
+	coop.unit = U.new()
+	coop.unit.radius = 22.0
+	coop.unit.position = ship.position + Vector2(-200, 0)
+	coop.add_child(coop.unit)
+	run.add_child(coop)
+	run.coop = coop
+	run.player.position = ship.position + Vector2(-900, 0)
+	mod.t = 0.0
+	mod.think(ship, 0.05, coop.unit)
+	if mod.state != "warn":
+		e.append("no move against hero 2")
+	coop.unit.position = ship.position + Vector2(-60, 0)
+	mod.move = "sweep"
+	mod._start_act(ship)
+	mod.move = "rain"
+	mod.rain[0] = coop.unit.position
+	for i in range(1, mod.rain.size()):
+		mod.rain[i] = Vector2(-999, -999)
+	mod._start_act(ship)
+	if coop.hits != 2 or run.hurts != 0:
+		e.append("hero 2 hits %d, hero 1 %d" % [coop.hits, run.hurts])
+	run.free()
 	return e
 
 
@@ -402,6 +440,60 @@ func test_fight_runs() -> Array:
 		if last != loc.t("bm_captured" if captured else "bm_slain"):
 			e.append("%s defeat banner %s" % [id, last])
 		run.free()
+	return e
+
+
+func test_opening() -> Array:
+	var e: Array = []
+	var f := _fight("ep11_bachdang938")
+	var mod: Node2D = f[1]
+	var ship: Node2D = f[2]
+	for m in M.TIMES:
+		mod.move = m
+		mod.state = "act"
+		mod.ram_n = 0
+		mod._end_act(ship)
+		if mod.opening() != (M.recover_time(m) >= 0.8 - 0.001) or (mod.opening() and not mod.overlay_active()):
+			e.append("opening after " + m)
+		if not is_equal_approx(mod.t, M.recover_time(m)):
+			e.append("rest time changed after " + m)
+	mod.move = "drum"
+	mod.state = "warn"
+	mod.t = 1.0
+	mod.drum_taken = M.DRUM_INTERRUPT
+	mod.think(ship, 0.05, f[0].player)
+	if mod.state != "stagger" or not mod.opening() or not is_equal_approx(mod.t, M.DRUM_STAGGER):
+		e.append("no opening on stagger")
+	for i in 60:
+		mod.think(ship, 0.05, f[0].player)
+	if mod.opening():
+		e.append("opening did not end")
+	f[0].free()
+	return e
+
+
+func test_phase_ticks() -> Array:
+	var e: Array = []
+	var f := _fight("ep11_bachdang938")
+	var run: Node = f[0]
+	var mod: Node2D = f[1]
+	var bar := ProgressBar.new()
+	bar.custom_minimum_size = Vector2(400, 24)
+	run.add_child(bar)
+	run.hud_boss = bar
+	mod.update(0.05)
+	mod.update(0.05)
+	var xs: Array = bar.get_children().map(func(c): return c.position.x + 1.5)
+	if xs.size() != 2 or not is_equal_approx(xs[0], 264.0) or not is_equal_approx(xs[1], 132.0):
+		e.append("ticks at %s" % [xs])
+	mod.on_spawn(f[2])
+	if bar.get_child_count() != 0:
+		e.append("ticks kept for a new boss")
+	mod.update(0.05)
+	mod.on_kill(f[2], false)
+	if bar.get_child_count() != 0:
+		e.append("ticks kept after the kill")
+	run.free()
 	return e
 
 

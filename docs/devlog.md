@@ -146,3 +146,8 @@
 - Review fixes: the badge wrapped one letter per line and had no visible box; a fleeing commander showed the old sprite; stunning a land commander triggered the ship's counter-burst.
 - Checked: boss_art, run_boss, boss_moves, boss_rush, coop, special_key, keymap, story_badge, combat_logic tests pass. Bot (ts=8): 41 of 42 runs won, no script errors (one loss: ep17, bow); flagship boss fights 38-125 s. Web build screenshots: ep11, ep16, ep18, ep21, ep23b boss fights.
 - Not verified: hand-played balance (the bot is not a human), real phones, gamepad, audio, sweep / charge warnings seen close up, Chi Lang ambush pacing by eye. All history text is an AI draft needing teacher review.
+
+## Round 33 (combat readability and shared meter)
+- Boss rests of 0.8 s or more and drum stagger show a gold ring, shrinking bar and "Opening!"; the boss bar has two phase ticks. A full meter names the special key on the meter (no key on touch); health pulses below 30%; hazard-boss wind-ups no longer take attack tokens. Player 2 hits charge the shared meter; sweep and lunge apply knock_mul.
+- Visual check (web build, 1280x720 and 844x390): How to fight, mastery, ep21 battle and boss duel. One defect fixed: long objective text made the top-right HUD panel cover the phase panel or run off screen; it now wraps and the order buttons move below it.
+- Not verified: real phones and touch HUD pixels (desktop browser only), gamepad, audio, hand-played balance, co-op meter play, the full-meter label and low-health pulse on screen, phase 2/3 boss warnings. The boss duel was viewed with a temporary local build switch (removed, rebuilt). Small Vietnamese grey text at 844x390 is hard to read (not changed).

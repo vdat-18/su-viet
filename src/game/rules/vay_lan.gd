@@ -231,6 +231,11 @@ func entry_point() -> Vector2:
 	return pool[randi() % pool.size()]
 
 
+## run.gd asks before a boss lunges or leaps: the strongpoint holds its hill until the sally.
+func allows_charge(e) -> bool:
+	return sally or not e.is_boss
+
+
 func enemy_desired(e, desired: Vector2, _delta: float) -> Vector2:
 	if e.is_boss and not sally:
 		var off: Vector2 = e.position - a1

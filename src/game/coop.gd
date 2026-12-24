@@ -32,7 +32,7 @@ var sp_dir := Vector2.ZERO
 var sp_from := Vector2.ZERO
 var sp_hit: Array[int] = []
 var _prev_pad_special := false
-var _sp_info := {"src": "special", "finisher": false, "dash_strike": false}
+var _sp_info := {"src": "special", "finisher": false, "dash_strike": false}  # no "meter": specials do not refill themselves
 
 
 func setup(run_node) -> void:
@@ -303,6 +303,8 @@ func _attack(pressed: bool) -> void:
 			dir = aim.normalized()
 	unit.heading = lerp_angle(unit.heading, dir.angle(), 0.5)
 	atk_cd = float(w["rate"])
+	# normal hits charge the shared special meter, like player 1's
+	var info := {"src": "melee" if w["melee"] else "arrow", "finisher": false, "dash_strike": false, "meter": true}
 	if w["melee"]:
 		swing_t = 0.18
 		swing_dir = dir
@@ -316,7 +318,7 @@ func _attack(pressed: bool) -> void:
 			if rel.length() < r + e.radius and absf(angle_difference(dir.angle(), rel.angle())) < deg_to_rad(80.0):
 				var resist := 0.35 if e.kind == "heavy" or e.is_boss else 1.0
 				e.knock = rel.normalized() * 380.0 * resist
-				run._damage_enemy(e, float(w["dmg"]) * float(run.mods["dmg"]))
+				run._damage_enemy(e, float(w["dmg"]) * float(run.mods["dmg"]), false, false, info)
 				hit_any = true
 		if hit_any:
 			Fx.hitstop(0.035)
@@ -334,6 +336,7 @@ func _attack(pressed: bool) -> void:
 			p.pierce = int(w["pierce"]) + int(run.mods["pierce"])
 			p.length = 34.0 if run.weapon == "cung" else 52.0
 			p.radius = 10.0 if run.weapon == "cung" else 14.0
+			p.set_meta("info", info)
 			run.layer_proj.add_child(p)
 			run.projs.append(p)
 
@@ -382,10 +385,11 @@ func use_special() -> void:
 			for pr in run.projs:  # the sweep knocks enemy bolts out of the air
 				if pr.team != 0 and pr.position.distance_to(unit.position) < CL.SWEEP_ERASE_R:
 					pr.life = 0.0
+			var kb := CL.SWEEP_KNOCK * float(run._boon("knock_mul", 1.0))
 			for e in run.enemies.duplicate():
 				var rel: Vector2 = e.position - unit.position
 				if rel.length() < CL.SWEEP_R + e.radius:
-					e.knock = rel.normalized() * CL.SWEEP_KNOCK * (CL.BOSS_KNOCK if e.is_boss else 1.0)
+					e.knock = rel.normalized() * kb * (CL.BOSS_KNOCK if e.is_boss else 1.0)
 					run._damage_enemy(e, CL.SWEEP_DMG * float(run.mods["dmg"]), false, false, _sp_info)
 
 
@@ -397,6 +401,7 @@ func _lunge(delta: float) -> void:
 	if run.terrain:
 		unit.position = run.terrain.push_out(unit.position, unit.radius * 0.8)
 	run._clamp_to_water(unit)
+	var kb := CL.LUNGE_KNOCK * float(run._boon("knock_mul", 1.0))
 	var i: int = run.enemies.size() - 1
 	while i >= 0:  # backwards: a kill removes the enemy from the list
 		if i < run.enemies.size():
@@ -406,7 +411,7 @@ func _lunge(delta: float) -> void:
 				if near.distance_to(e.position) <= e.radius + CL.LUNGE_REACH:
 					sp_hit.append(e.get_instance_id())
 					var side := 1.0 if (e.position - near).dot(sp_dir.orthogonal()) >= 0.0 else -1.0
-					e.knock = sp_dir.orthogonal() * side * CL.LUNGE_KNOCK * (CL.BOSS_KNOCK if e.is_boss else 1.0)
+					e.knock = sp_dir.orthogonal() * side * kb * (CL.BOSS_KNOCK if e.is_boss else 1.0)
 					run._damage_enemy(e, CL.LUNGE_DMG * float(run.mods["dmg"]), false, false, _sp_info)
 		i -= 1
 	if sp_t <= 0.0:

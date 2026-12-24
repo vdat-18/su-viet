@@ -36,6 +36,30 @@ func _initialize() -> void:
 		d -= 8.0
 		_check(not run._boss_leap(e, 0.1, d, Vector2(80, 0)), "a boss that gets closer never leaps")
 	e.free()
+	e = U.new()
+	leapt = false
+	for i in 200:  # a hazard boss: 0.9 s planted every 2.5 s must not restart the stall clock
+		e.wind_t = 0.5 if i % 25 < 9 else 0.0
+		leapt = leapt or run._boss_leap(e, 0.1, 500.0, Vector2.ZERO if e.wind_t > 0.0 else Vector2(80, 0))
+	_check(leapt, "warnings only pause the stall clock")
+	e.retreating = true
+	for i in 100:
+		_check(not run._boss_leap(e, 0.1, 500.0 + i, Vector2(80, 0)), "a retreating boss never leaps")
+	e.free()
+	e = U.new()
+	e.is_boss = true
+	e.position = Vector2(900, 0)
+	var goal := Node2D.new()
+	var rule: Node2D = load("res://src/game/rules/vay_lan.gd").new()
+	run.rule = rule
+	run._hazard_ai(e, 0.1, goal)
+	_check(e.wind_t == 0.0, "no lunge warning before the sally")
+	rule.sally = true
+	run._hazard_ai(e, 0.1, goal)
+	_check(e.wind_t > 0.0, "the lunge is warned after the sally")
+	rule.free()
+	goal.free()
+	e.free()
 	run.free()
 	print("---- %s, %d failed" % ["done", _fail])
 	quit(0 if _fail == 0 else 1)

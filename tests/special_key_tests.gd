@@ -16,6 +16,9 @@ func _initialize() -> void:
 	_check(K.key_of(d, "special", 0) == KEY_Q and K.pad_of(d, "special") == -1, "default Q, no button")
 	_check(K.key_of(d, "p2_special", 0) == KEY_SLASH, "p2 default /")
 	_check(K.key_of(K.from_dict({"keys": {"attack": [KEY_Q, 0]}, "pad": {}}), "attack", 0) == KEY_Q, "old Q binding kept")
+	var old: Dictionary = K.from_dict({"keys": {"attack": [KEY_Q, 0]}, "pad": {}})
+	var sk: int = K.key_of(old, "special", 0)
+	_check(sk != 0 and sk != KEY_Q and K.key_conflict(old, "special", 0, sk) == "", "old Q save: special gets a free key")
 	_check(K.set_key(d, "special", 0, KEY_R) == "ok", "rebind R")
 	K.save_data(d)
 	K.apply(d)
@@ -52,6 +55,7 @@ func _initialize() -> void:
 						for i in 30:
 							run.coop._drive(1.0 / 60.0)
 						_check(run.coop.sp_t <= 0.0 and run.coop.unit.position != at, "p2 lunge moves and ends")
+				_check_p2_hits(run)
 		run.queue_free()
 		await process_frame
 		await process_frame
@@ -60,6 +64,59 @@ func _initialize() -> void:
 	K.apply_saved()
 	print("---- %d failed" % _fail)
 	quit(0 if _fail == 0 else 1)
+
+
+## Hero 2's normal hits fill the shared meter, its specials do not, and both knocks take the knock_mul boon.
+func _check_p2_hits(run: Node) -> void:
+	var CL: GDScript = load("res://src/core/combat_logic.gd")
+	var cp = run.coop
+	_check(run.boons != null, "boons attached")
+	if run.boons == null:
+		return
+	run.boons.taken.append("song_knock")
+	for old in run.enemies:
+		old.queue_free()
+	run.enemies.clear()
+	var e = load("res://src/game/unit.gd").new()
+	e.team = 1
+	e.kind = "light"
+	e.max_hp = 100000.0
+	e.hp = e.max_hp
+	e.radius = 20.0
+	e.land = run.land
+	e.tex = run.player.tex
+	e.tex_h = run.player.tex_h
+	run.layer_units.add_child(e)
+	run.enemies.append(e)
+
+	for w in ["cung", "giao", "cheo"]:
+		run.weapon = w
+		run.meter = 0.0
+		e.position = cp.unit.position + Vector2(60, 0)
+		var first: int = run.projs.size()
+		cp._attack(true)
+		if run.WEAPONS[w]["melee"]:
+			_check(run.meter > 0.0, "p2 melee hit charges meter " + w)
+		else:
+			var p = run.projs[first]
+			_check(bool(p.get_meta("info", {}).get("meter", false)), "p2 arrow charges meter " + w)
+			p.position = e.position
+			run._update_projs(0.0)
+			_check(run.meter > 0.0, "p2 arrow hit fills meter " + w)
+
+	for w in ["giao", "cheo"]:
+		run.weapon = w
+		run.meter = 100.0
+		e.position = cp.unit.position + Vector2(60, 0)
+		e.knock = Vector2.ZERO
+		var hp: float = e.hp
+		cp.use_special()
+		if w == "giao":
+			for i in 30:
+				cp._drive(1.0 / 60.0)
+		var base: float = CL.LUNGE_KNOCK if w == "giao" else CL.SWEEP_KNOCK
+		_check(e.hp < hp and run.meter == 0.0, "p2 special hits without refill " + w)
+		_check(is_equal_approx(e.knock.length(), base * 1.5), "p2 knock boon " + w)
 
 
 func _has_key(code: int) -> bool:
