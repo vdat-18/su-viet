@@ -247,6 +247,10 @@ static func _poly(p: Array, col: Color, line := 3.0) -> void:
 	if line > 0.0:
 		for i in pts.size():
 			_line(pts[i], pts[(i + 1) % pts.size()], line, INK)
+		if line >= 4.0:  # round the joins of the bold outline
+			for q in pts:
+				for i in 8:
+					_tri(q, q + Vector2.from_angle(TAU * i / 8.0) * line * 0.5, q + Vector2.from_angle(TAU * (i + 1) / 8.0) * line * 0.5, INK)
 
 
 static func _line(a: Vector2, b: Vector2, w: float, col: Color) -> void:
@@ -266,106 +270,221 @@ static func _oval(x: float, y: float, rx: float, ry: float, col: Color, line := 
 
 
 # ---- commanders ----
+# Rounded silhouettes under a thick ink line. The face is the same calm face for every army.
+
+const BOLD := 4.5
+
 
 static func _robe(fig: String) -> Color:
 	match fig:
-		"north": return Color(0.55, 0.2, 0.16)
-		"yuan": return Color(0.25, 0.4, 0.52)
-		"ming": return Color(0.66, 0.2, 0.15)
-		"qing": return INDIGO
-		"colonial": return Color(0.22, 0.28, 0.45)
-		"warlord": return GREEN
-		_: return Color(0.36, 0.3, 0.24)
+		"north": return Color(0.66, 0.2, 0.14)
+		"yuan": return Color(0.2, 0.42, 0.55)
+		"ming": return Color(0.73, 0.22, 0.14)
+		"qing": return Color(0.18, 0.29, 0.52)
+		"colonial": return Color(0.2, 0.27, 0.47)
+		"warlord": return Color(0.2, 0.46, 0.29)
+		_: return Color(0.46, 0.33, 0.22)
+
+
+## A smooth closed shape through the control points (Catmull-Rom). p = flat [x, y, ...].
+static func _blob(p: Array, col: Color, line := BOLD) -> void:
+	var n := p.size() / 2
+	var out := []
+	for i in n:
+		var a := _pt(p, (i + n - 1) % n)
+		var b := _pt(p, i)
+		var c := _pt(p, (i + 1) % n)
+		var d := _pt(p, (i + 2) % n)
+		for k in 4:
+			var q := b.cubic_interpolate(c, a, d, k / 4.0)
+			out.append(q.x)
+			out.append(q.y)
+	_poly(out, col, line)
+
+
+static func _pt(p: Array, i: int) -> Vector2:
+	return Vector2(p[i * 2], p[i * 2 + 1])
+
+
+## An open ink or trim stroke with rounded ends.
+static func _stroke(p: Array, w: float, col: Color) -> void:
+	for i in p.size() / 2 - 1:
+		_line(_pt(p, i), _pt(p, i + 1), w, col)
+
+
+## A rod with an ink rim (shafts, straps).
+static func _rod(a: Vector2, b: Vector2, w: float, col: Color) -> void:
+	_line(a, b, w + 5.0, INK)
+	_line(a, b, w, col)
 
 
 static func _man_body(fig: String) -> void:
 	var robe := _robe(fig)
-	# legs and boots
-	_poly([-30, 50, -8, 50, -12, 104, -32, 104], INK.lightened(0.18))
-	_poly([8, 50, 30, 50, 34, 104, 14, 104], INK.lightened(0.18))
-	_poly([-36, 96, -8, 96, -4, 110, -38, 110], WOOD)
-	_poly([12, 96, 36, 96, 46, 110, 12, 110], WOOD)
-	# back arm, torso, skirt
-	_poly([-34, -34, -52, 10, -40, 18, -24, -18], robe.darkened(0.25))
-	_oval(-46, 16, 9, 9, SKIN)
-	_poly([-36, -40, 36, -40, 30, 22, -30, 22], robe)
-	var hem := 80.0 if fig == "qing" or fig == "yuan" else 66.0
-	_poly([-30, 22, 30, 22, 44, hem, -44, hem], robe.darkened(0.12))
-	_poly([-31, 16, 31, 16, 30, 30, -30, 30], GOLD if fig != "bandit" else RED)
+	var dark := robe.darkened(0.28)
+	var trim := RED if fig == "bandit" else GOLD
+	var armour := fig == "north" or fig == "warlord" or fig == "yuan" or fig == "ming"
+	# cape behind the armoured commanders
+	if armour:
+		_blob([-30, -36, 0, -44, 30, -36, 44, 10, 56, 62, 62, 84, 34, 76, 0, 84, -36, 76, -70, 88, -60, 54, -46, 8], RED.darkened(0.12) if fig != "ming" and fig != "north" else INDIGO)
+		_stroke([-42, 10, -54, 70], 3.0, INK)
+	# legs: loose trousers, boots with turned-up toes
+	for x in [-19.0, 19.0]:
+		_blob([x - 13, 48, x + 13, 48, x + 15, 76, x + 8, 94, x - 8, 94, x - 15, 76], INK.lightened(0.2))
+		_blob([x - 10, 88, x + 10, 88, x + 11, 100, x + 21, 103, x + 22, 110, x, 111, x - 11, 109], INK.lightened(0.07))
+		_stroke([x - 9, 92, x + 10, 92], 4.0, trim)
+	# back arm
+	_blob([-26, -38, -44, -30, -55, -6, -54, 12, -40, 16, -34, -2, -24, -18], dark)
+	_stroke([-55, 8, -39, 12], 6.0, trim)
+	_oval(-47, 21, 9, 10, SKIN, 3.5)
+	# long robe, hem band and folds
+	var hem := 84.0 if fig == "qing" or fig == "yuan" or fig == "colonial" else 74.0
+	if fig == "colonial":
+		hem = 64.0
+	_blob([-28, 12, 0, 10, 28, 12, 38, 44, 48, hem, 24, hem + 5, 0, hem + 2, -24, hem + 5, -48, hem, -38, 44], robe)
+	_stroke([-43, hem - 5, -22, hem - 1, 0, hem - 4, 22, hem - 1, 43, hem - 5], 5.0, trim)
+	_stroke([-22, 34, -30, hem - 8], 3.0, dark)
+	_stroke([22, 34, 30, hem - 8], 3.0, dark)
+	# torso
+	_blob([-20, -44, 0, -40, 20, -44, 38, -32, 33, -4, 28, 22, 0, 26, -28, 22, -33, -4, -38, -32], robe)
 	match fig:
-		"north", "warlord":  # rows of lamellar armour
-			for y in [-28.0, -14.0, 0.0]:
-				_line(Vector2(-27, y), Vector2(27, y), 4.0, GOLD)
-			_oval(-34, -34, 16, 11, STEEL.darkened(0.2))
-			_oval(34, -34, 16, 11, STEEL.darkened(0.2))
-		"yuan":  # crossed coat collar
-			_line(Vector2(-18, -38), Vector2(20, 14), 7.0, PAPER)
-		"ming":  # studded coat
-			for y in [-26.0, -6.0, 46.0]:
-				for x in [-18.0, 0.0, 18.0]:
-					_oval(x, y, 4, 4, GOLD, 0.0)
-		"qing":  # chest badge
-			_poly([-14, -26, 14, -26, 14, 2, -14, 2], GOLD)
-			_oval(0, -12, 7, 7, RED, 2.0)
-		"colonial":  # buttons and cross belt
-			_line(Vector2(-30, -36), Vector2(24, 18), 6.0, PAPER)
-			for y in [-24.0, -8.0, 6.0]:
-				_oval(8, y, 3.5, 3.5, GOLD, 0.0)
-		"bandit":
-			_line(Vector2(-22, -38), Vector2(18, 16), 5.0, WOOD)
-	# head
-	_oval(2, -62, 22, 23, SKIN)
-	_oval(8, -64, 2.5, 3.0, INK, 0.0)
-	_oval(18, -64, 2.5, 3.0, INK, 0.0)
-	_line(Vector2(6, -52), Vector2(17, -52), 2.5, INK)
+		"north", "warlord", "ming", "yuan":
+			var plate := STEEL.darkened(0.42)
+			if fig == "warlord":
+				plate = WOOD
+			elif fig == "yuan":
+				plate = WOOD.darkened(0.15)
+			# cuirass, rows of rounded scales, shoulder guards
+			_blob([-25, -32, 0, -28, 25, -32, 29, -4, 25, 18, 0, 22, -25, 18, -29, -4], plate, 3.5)
+			for row in 3:
+				var y := -18.0 + row * 13.0
+				for i in 4 + row % 2:
+					var x := -18.0 + i * 12.0 - (row % 2) * 6.0
+					_stroke([x - 5, y - 2, x - 3, y + 3, x, y + 4.5, x + 3, y + 3, x + 5, y - 2], 2.0, GOLD)
+			if fig == "ming":  # round mirror plate
+				_oval(0, -10, 10, 10, STEEL, 3.0)
+				_oval(0, -10, 3.5, 3.5, GOLD, 1.5)
+			elif fig == "yuan":  # crossed coat collar
+				_stroke([-20, -36, 0, -18, 16, 2], 8.0, PAPER)
+			for s in [-1.0, 1.0]:
+				_blob([s * 20, -42, s * 37, -44, s * 49, -30, s * 50, -16, s * 38, -20, s * 24, -26], plate.lightened(0.1))
+				_stroke([s * 47, -24, s * 37, -30, s * 25, -34], 4.0, GOLD)
+			# hanging skirt guards
+			for s in [-1.0, 1.0]:
+				_blob([s * 12, 28, s * 30, 28, s * 37, 52, s * 30, 62, s * 16, 56], plate, 3.5)
+				_stroke([s * 16, 42, s * 33, 42], 2.5, GOLD)
+				_stroke([s * 18, 51, s * 34, 51], 2.5, GOLD)
+		"qing":  # surcoat over the long gown, round chest badge, court beads
+			_blob([-26, -38, 0, -34, 26, -38, 32, -4, 34, 36, 0, 40, -34, 36, -32, -4], INK.lerp(robe, 0.45), 3.5)
+			_oval(0, -8, 14, 14, GOLD, 3.0)
+			_oval(0, -8, 7, 7, RED, 2.0)
+			for i in 9:
+				var an := PI * (i + 0.5) / 9.0
+				_oval(cos(an) * 18.0, -34.0 + sin(an) * 24.0, 3.0, 3.0, WOOD.lightened(0.15), 1.5)
+			_stroke([-28, 32, 0, 35, 28, 32], 4.0, GOLD)
+		"colonial":  # buttoned tunic, epaulettes, cross belt
+			_stroke([0, -34, 0, 20], 2.5, INK)
+			_rod(Vector2(-26, -34), Vector2(24, 14), 6.0, PAPER)
+			for y in [-26.0, -12.0, 2.0]:
+				_oval(10, y, 3.5, 3.5, GOLD, 1.5)
+			for s in [-1.0, 1.0]:
+				_blob([s * 22, -42, s * 38, -40, s * 43, -30, s * 30, -31], GOLD, 3.0)
+		_:  # cloth tunic with an open hide vest
+			for s in [-1.0, 1.0]:
+				_blob([s * 12, -40, s * 32, -33, s * 30, -4, s * 27, 20, s * 14, 22, s * 6, -8], WOOD.darkened(0.12), 3.5)
+			_stroke([-14, -38, 2, -18, 14, -38], 5.0, PAPER.darkened(0.12))
+	# sash, clasp and the front panel over the robe
+	_blob([-31, 14, 0, 19, 31, 14, 32, 27, 0, 33, -32, 27], trim, 3.5)
+	_blob([-9, 30, 9, 30, 12, 58, 0, 66, -12, 58], RED if fig != "bandit" else WOOD, 3.5)
+	_stroke([-7, 52, 0, 57, 7, 52], 3.0, GOLD)
+	_oval(0, 24, 9, 9, GOLD, 3.0)
+	_oval(0, 24, 3.5, 3.5, RED, 1.5)
+	# collar, then the head
+	_blob([-17, -42, 0, -36, 17, -42, 14, -30, 0, -25, -14, -30], PAPER if fig != "bandit" else SKIN.darkened(0.12), 3.0)
+	_face()
 	_hat(fig)
+
+
+static func _face() -> void:
+	_blob([-22, -76, 2, -84, 26, -76, 28, -56, 18, -40, 4, -35, -10, -40, -22, -54], SKIN)
+	_oval(-21, -58, 5, 7, SKIN, 3.0)
+	for x in [-5.0, 15.0]:
+		_blob([x - 6, -61, x, -65, x + 6, -61, x, -58], PAPER, 1.5)
+		_oval(x + 1.0, -61, 2.8, 3.0, INK, 0.0)
+		_stroke([x - 8, -68, x - 1, -71, x + 7, -69], 3.0, INK)
+	_stroke([7, -60, 9, -52, 5, -51], 2.0, INK)
+	_stroke([-4, -44, 1, -48, 7, -47, 13, -48, 18, -44], 3.0, INK)
+	_stroke([3, -42, 11, -42], 2.5, RED.darkened(0.15))
+	_blob([2, -39, 7, -38, 12, -39, 7, -29], INK.lightened(0.1), 1.5)
 
 
 static func _hat(fig: String) -> void:
 	match fig:
-		"north", "warlord":
-			_poly([-24, -72, -18, -92, 2, -100, 22, -92, 28, -72], STEEL.darkened(0.25))
-			_poly([-26, -72, -18, -72, -20, -46, -30, -48], STEEL.darkened(0.25))
-			_poly([0, -100, -20, -122, -2, -116, 8, -100], RED)
-		"yuan":
-			_poly([-22, -76, -12, -94, 2, -104, 16, -94, 26, -76], STEEL.darkened(0.15))
-			_poly([-28, -82, 30, -82, 30, -70, -28, -70], WOOD.darkened(0.2))
-			_poly([-28, -70, -16, -70, -20, -42, -32, -46], WOOD)
-		"ming":
-			_poly([-28, -74, -16, -94, 2, -100, 20, -94, 32, -74], STEEL)
-			_line(Vector2(2, -100), Vector2(2, -118), 4.0, INK)
-			_oval(2, -112, 6, 6, RED)
-		"qing":
-			_poly([-36, -76, 2, -108, 40, -76], Color(0.16, 0.14, 0.14))
-			_poly([-10, -98, -24, -84, -4, -94, 8, -84, 14, -98], RED)
-			_oval(2, -110, 5, 6, GOLD)
-		"colonial":
-			_poly([-22, -74, -18, -94, 2, -102, 22, -94, 26, -74], PAPER)
-			_poly([-34, -76, 38, -76, 44, -68, -38, -68], PAPER.darkened(0.12))
-		_:  # bandit: head cloth with a tail
-			_poly([-24, -68, -18, -86, 2, -90, 22, -84, 26, -70], RED)
-			_poly([-22, -74, -44, -60, -36, -54, -20, -64], RED)
+		"north", "warlord":  # round helmet, ear guards, flowing tassel
+			var metal := STEEL.darkened(0.3) if fig == "north" else WOOD.darkened(0.1)
+			_blob([1, -108, -14, -124, -36, -118, -46, -100, -28, -108, -14, -104, -2, -100], RED)
+			_blob([-22, -74, -31, -66, -31, -46, -20, -40, -17, -58], metal)
+			_blob([-26, -73, -23, -91, -9, -101, 3, -104, 17, -100, 29, -89, 31, -73, 3, -78], metal)
+			_stroke([-24, -76, -10, -80, 4, -81, 18, -80, 30, -76], 6.0, GOLD)
+			_rod(Vector2(3, -102), Vector2(3, -112), 4.0, GOLD)
+			_oval(3, -86, 5, 6, RED, 2.0)
+		"yuan":  # pointed cap, fur brim, fur flaps
+			_blob([-23, -70, -35, -58, -34, -42, -24, -38, -17, -54], WOOD)
+			_blob([-23, -80, -18, -94, -4, -101, 3, -116, 10, -101, 23, -94, 28, -80, 3, -84], STEEL.darkened(0.2))
+			_blob([-31, -80, -14, -88, 4, -89, 22, -88, 36, -80, 34, -70, 4, -76, -28, -70], WOOD.darkened(0.2))
+			for x in [-22.0, -9.0, 4.0, 17.0, 28.0]:
+				_stroke([x, -83, x + 2, -76], 2.5, INK)
+			_oval(3, -116, 4.5, 4.5, RED, 2.0)
+		"ming":  # ridged helmet with a tall red-tasselled spike
+			_blob([-22, -74, -34, -60, -34, -46, -22, -44, -17, -60], STEEL.darkened(0.15))
+			_blob([-27, -74, -21, -93, -6, -101, 3, -104, 13, -101, 27, -93, 32, -74, 3, -80], STEEL)
+			_stroke([3, -102, 3, -80], 3.0, INK)
+			_stroke([-26, -77, -10, -82, 4, -83, 19, -82, 31, -77], 6.0, GOLD)
+			_rod(Vector2(3, -102), Vector2(3, -124), 3.5, GOLD)
+			_blob([3, -119, 12, -108, 15, -99, 3, -105, -9, -99, -6, -108], RED, 3.0)
+		"qing":  # official's hat: upturned brim, red fringe, finial
+			_blob([-26, -80, -16, -96, 3, -103, 22, -96, 32, -80, 3, -86], RED)
+			for x in [-14.0, -5.0, 11.0, 20.0]:
+				_stroke([3, -101, x, -85], 2.0, RED.darkened(0.35))
+			_blob([-38, -90, -18, -83, 3, -85, 24, -83, 44, -90, 36, -73, 18, -70, 3, -74, -12, -70, -30, -73], INK.lightened(0.08))
+			_rod(Vector2(3, -102), Vector2(3, -108), 5.0, GOLD)
+			_oval(3, -113, 6, 7, GOLD, 3.0)
+		"colonial":  # sun helmet
+			_blob([-25, -76, -21, -93, -8, -101, 3, -103, 15, -101, 27, -93, 31, -76, 3, -80], PAPER)
+			_blob([-40, -68, -24, -79, 3, -82, 30, -79, 48, -68, 26, -71, 3, -74, -20, -71], PAPER.darkened(0.14))
+			_stroke([-24, -81, -8, -84, 3, -85, 14, -84, 30, -81], 5.0, WOOD)
+			_oval(3, -105, 4, 3, GOLD, 2.0)
+		_:  # bandit: knotted head cloth with two tails
+			_blob([-22, -76, -40, -74, -52, -58, -38, -60, -22, -66], RED)
+			_blob([-22, -72, -36, -58, -38, -42, -28, -52, -18, -62], RED.darkened(0.2))
+			_blob([-25, -70, -24, -86, -10, -96, 6, -97, 21, -91, 30, -72, 18, -76, 4, -78, -12, -75], RED)
+			_stroke([-22, -79, -6, -85, 10, -85, 27, -77], 3.0, RED.darkened(0.4))
+			_oval(-24, -71, 7, 7, RED, 3.0)
 
 
 static func _man_arm(fig: String) -> void:
 	var robe := _robe(fig)
 	match fig:
-		"north", "warlord":  # long-handled blade
-			_line(Vector2(62, 92), Vector2(62, -86), 8.0, WOOD)
-			_poly([56, -82, 62, -122, 84, -106, 80, -88, 68, -80], STEEL)
-			_oval(62, -78, 8, 6, RED)
+		"north", "warlord":  # long-handled blade with a tassel
+			_rod(Vector2(62, 96), Vector2(62, -84), 7.0, WOOD)
+			_blob([56, -86, 57, -106, 66, -124, 72, -112, 88, -108, 86, -92, 72, -82], STEEL)
+			_stroke([63, -90, 63, -106, 66, -115], 2.5, PAPER)
+			_blob([62, -82, 74, -68, 72, -56, 62, -66, 52, -56, 50, -68], RED, 3.0)
+			_oval(62, -82, 8, 6, GOLD, 3.0)
 		"colonial":  # officer's sabre
-			_line(Vector2(56, 4), Vector2(86, -84), 7.0, STEEL)
-			_line(Vector2(48, -4), Vector2(68, 6), 6.0, GOLD)
-		"bandit":
-			_line(Vector2(52, 14), Vector2(62, -8), 9.0, WOOD)
-			_poly([56, -10, 68, -74, 86, -68, 70, -6], STEEL)
-		_:  # curved sabre
-			_line(Vector2(52, 14), Vector2(62, -8), 9.0, WOOD)
-			_poly([58, -10, 66, -54, 80, -86, 94, -98, 84, -62, 70, -6], STEEL)
-			_line(Vector2(50, -12), Vector2(74, -2), 6.0, GOLD)
-	_poly([26, -38, 46, -34, 62, -4, 50, 6], robe.lightened(0.08))
-	_oval(58, 2, 10, 10, SKIN)
+			_blob([58, -8, 66, -46, 76, -72, 90, -94, 82, -64, 68, -6], STEEL, 3.5)
+			_rod(Vector2(56, 12), Vector2(62, -8), 6.0, INK.lightened(0.2))
+			_stroke([50, -12, 72, -3, 72, 8, 60, 15], 4.0, GOLD)
+		_:  # broad curved sabre with a ringed pommel
+			_blob([57, -12, 62, -44, 72, -72, 86, -92, 100, -102, 94, -80, 90, -60, 82, -38, 72, -8], STEEL)
+			_stroke([64, -18, 70, -46, 80, -72, 92, -90], 2.5, PAPER)
+			_rod(Vector2(54, 16), Vector2(64, -8), 8.0, RED)
+			_rod(Vector2(52, -13), Vector2(76, -5), 5.0, GOLD)
+			_oval(52, 21, 6, 6, GOLD, 3.0)
+	_blob([24, -40, 40, -38, 52, -22, 64, -8, 58, 8, 44, 6, 36, -10, 24, -22], robe.lightened(0.1))
+	_stroke([64, -7, 49, 4], 7.0, RED if fig == "bandit" else GOLD)
+	_oval(59, 3, 10, 10, SKIN, 3.5)
+	for y in [-1.0, 4.0]:
+		_stroke([57, y, 67, y - 2], 2.0, INK)
 
 
 # ---- hazards ----
