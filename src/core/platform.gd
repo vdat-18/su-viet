@@ -27,6 +27,7 @@ const IDLE_SCREENS := ["menu", "settings", "explore", "journey", "timeline", "co
 ## Screens forced to full rate whatever the detector says (script file name). Reason: real-time play or audio sync that
 ## the node scan cannot see (story/listen: voice and subtitles timed by the audio clock; run: the whole game loop;
 ## certificate: animated seal and confetti). Everything else (drum, blitz, river ...) is decided by the scan.
+const BUSY_TAIL := 1.5  # s a scanned screen stays busy after the scan last saw activity
 const ALWAYS_ACTIVE := ["run", "story", "listen", "certificate"]
 const SCAN_CAP := 2000       # nodes visited per scan; more than that counts as busy
 const ROOT_SCREENS := ["menu", "first_run"]  # Android back leaves the app from these
@@ -35,6 +36,7 @@ const POLL_SEC := 0.25
 var _last_ms := 0
 var _screen := ""
 var _quiet := 0.0
+var _tail := 0.0  # busy_tail() state
 var _focused := true
 
 
@@ -141,8 +143,8 @@ static func show_keys() -> bool:
 
 # ---------------------------------------------------------------- running
 ## Pure: {low: redraw only on change, fps: frame cap, awake: keep the screen on}.
-static func pace(screen: String, quiet_seconds: float, focused: bool, screen_idle: bool = false) -> Dictionary:
-	var idle := (IDLE_SCREENS.has(screen) or screen_idle) and not ALWAYS_ACTIVE.has(screen)  # screen_idle: the screen itself says nothing animates right now
+static func pace(screen: String, quiet_seconds: float, focused: bool, screen_idle: bool = false, screen_busy_says: bool = false) -> Dictionary:
+	var idle := (IDLE_SCREENS.has(screen) or screen_idle) and not screen_busy_says and not ALWAYS_ACTIVE.has(screen)  # a screen saying busy beats the list  # screen_idle: the screen itself says nothing animates right now
 	var fps := FPS_ACTIVE
 	if not focused:
 		fps = FPS_BACKGROUND
@@ -167,6 +169,12 @@ static func screen_busy(d: Dictionary) -> bool:
 		if int(d.get(k, 0)) > 0:
 			return true
 	return false
+
+
+## Pure: scan hysteresis. Returns the seconds of "still busy" left: refilled to BUSY_TAIL while the scan sees activity
+## (a one-shot particle burst keeps animating after `emitting` went false), otherwise counting down by delta.
+static func busy_tail(busy: bool, tail: float, delta: float) -> float:
+	return BUSY_TAIL if busy else maxf(0.0, tail - delta)
 
 
 static var _shader_time := {}  # Shader -> bool, whether its code uses TIME
@@ -281,16 +289,22 @@ func _tick(delta: float) -> void:
 	if screen != _screen:
 		_screen = screen
 		_quiet = 0.0
+		_tail = 0.0
 	_quiet += delta
 	var screen_idle := false
+	var says_busy := false
 	if cur != null and is_instance_valid(cur) and screen != "":
 		var d := {"forced": ALWAYS_ACTIVE.has(screen), "says": -1}
 		if cur.has_method("platform_idle"):
 			d["says"] = 1 if bool(cur.call("platform_idle")) else 0
 		if not IDLE_SCREENS.has(screen) and int(d["says"]) < 0 and not bool(d["forced"]):
 			d.merge(scan(cur))
-		screen_idle = not screen_busy(d)
-	var p := pace(_screen, _quiet, _focused, screen_idle)
+			_tail = busy_tail(screen_busy(d), _tail, delta)
+			screen_idle = _tail <= 0.0
+		else:
+			screen_idle = not screen_busy(d)
+			says_busy = int(d["says"]) == 0
+	var p := pace(_screen, _quiet, _focused, screen_idle, says_busy)
 	if OS.low_processor_usage_mode != p["low"]:
 		OS.low_processor_usage_mode = p["low"]
 		if kind() == "mobile":

@@ -643,28 +643,28 @@ func test_screen_layout() -> Array:
 func test_screen_labels_and_pad() -> Array:
 	var e: Array = []
 	var n: Control = await _open({"seed": 3, "stars": 0})
-	await _wait_guard()
-	n._start_mode(true)
-	await process_frame
+	var starts := 0
+	while n.ids.is_empty() and starts < 6:  # _start_mode is ignored while the tap guard runs
+		starts += 1
+		await _wait_guard()
+		n._start_mode(true)
+		await process_frame
 	# a draft "true" card never shows the tick; the unsure note shows on the reveal
 	var c: Dictionary = {"label": "true", "draft": true}
 	if n._label_text(c).begins_with("✓"):
 		e.append("draft card shows the verified tick")
 	if not n._label_text({"label": "true"}).begins_with("✓"):
 		e.append("signed-off card lost its tick")
-	await _wait_guard()
-	n._step()
-	await process_frame
-	var card: Dictionary = n.current_card()
+	# bring the screen to the "place" phase of the first card (solo has no cover page)
 	var tries := 0
-	while card.is_empty() and tries < 5:  # the tap guard can still be running on a loaded machine
+	while n.phase != "place" and tries < 5:
 		tries += 1
 		await _wait_guard()
 		n._step()
 		await process_frame
-		card = n.current_card()
+	var card: Dictionary = n.current_card()
 	if card.is_empty():
-		e.append("no current card after stepping")
+		e.append("no current card in the place phase: phase=%s pin_i=%d ids=%s tries=%d" % [str(n.phase), int(n.pin_i), str(n.ids), tries])
 		return e
 	n.place_pin(float(card["lat"]), float(card["lon"]))
 	await _wait_guard()

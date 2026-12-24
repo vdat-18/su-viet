@@ -28,6 +28,17 @@ func _initialize() -> void:
 	if not camps.is_empty():
 		cm.call("open", str((camps[0] as Dictionary)["id"]))
 		await process_frame
+		var CMS: GDScript = load("res://src/core/campaign_maps.gd")
+		var camp: Dictionary = cm.get("camp")
+		var clear := -1
+		var marked := -1
+		for si in int(cm.call("steps_count")):
+			if CMS.marks_at(camp, si).is_empty():
+				clear = si if clear < 0 else clear
+			else:
+				marked = si if marked < 0 else marked
+		if clear >= 0:
+			cm.set("step", clear)
 		cm.set("t", 1.0)
 		cm.set("playing", false)
 		var cv: Control = cm.get("_canvas")
@@ -37,6 +48,14 @@ func _initialize() -> void:
 			cm.call("tick", 0.016)
 			await process_frame
 		_check(n[0] == 0, "campaign view at rest redraws %d times in 30 frames" % n[0])
+		if clear >= 0:
+			_check(bool(cm.call("platform_idle")), "campaign at rest without marks is idle")
+		cm.set("playing", true)
+		_check(not bool(cm.call("platform_idle")), "campaign playing is not idle")
+		cm.set("playing", false)
+		if marked >= 0 and not load("res://src/core/access.gd").reduce_motion():
+			cm.set("step", marked)
+			_check(not bool(cm.call("platform_idle")), "campaign with pulsing marks is not idle")
 	else:
 		print("campaign ids helper not found - redraw check skipped")
 	print("---- idle_cost2: %d failed" % _fail)

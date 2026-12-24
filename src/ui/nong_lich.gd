@@ -401,7 +401,7 @@ func _show_report() -> void:
 	if bool(_new.get("best", false)):
 		vb.add_child(UI.label(Loc.t("nlc_new_best"), 20, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	else:
-		vb.add_child(UI.label(Loc.t("nlc_not_best") % best(), 18, Color(UI.INK, 0.75), HORIZONTAL_ALIGNMENT_CENTER))
+		vb.add_child(UI.label(Loc.t("nlc_not_best") % best(_fast), 18, Color(UI.INK, 0.75), HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.label(Loc.t("nlc_rep_sub"), 22, UI.INDIGO))
 	for ln in NL.report(_s):
 		vb.add_child(UI.label(report_text(ln), 20, UI.INK))

@@ -18,7 +18,7 @@ const MIN_FONT := 20
 
 var args: Dictionary = {}
 var _body: VBoxContainer
-var _states: Dictionary = {}     ## era id -> state (kept while the screen is open)
+static var _states: Dictionary = {}     ## era id -> state (kept while the screen is open)
 var _era := ""
 var _pi := 0
 var _lock_until := 0
@@ -154,9 +154,19 @@ func _save_note() -> String:
 	return Loc.t("ohi_save_off_old") if d is Dictionary and not (d as Dictionary).is_empty() else Loc.t("ohi_save_off_note")
 
 
+var _del_armed := false
+var _del_armed_keep := false
+
+
 func delete_saved() -> void:
 	if _locked():
 		return
+	if not _del_armed:
+		_del_armed = true
+		_del_armed_keep = true
+		show_home()
+		return
+	_del_armed = false
 	Save.set_v("ohi_data", {})
 	_states = {}
 	Save.save()
@@ -166,6 +176,9 @@ func delete_saved() -> void:
 # ---- home -----------------------------------------------------------------------------------------------
 
 func show_home() -> void:
+	if not _del_armed_keep:
+		_del_armed = false
+	_del_armed_keep = false
 	_clear()
 	_era = ""
 	var vb := _scroll()
@@ -188,7 +201,9 @@ func show_home() -> void:
 	vb.add_child(_lbl(_save_note(), 20, Color(UI.INK, 0.75)))
 	var d: Variant = Save.get_v("ohi_data", {})
 	if d is Dictionary and not (d as Dictionary).is_empty():
-		vb.add_child(_btn(Loc.t("ohi_delete"), delete_saved, 56))
+		if _del_armed:
+			vb.add_child(_lbl(Loc.t("ohi_delete_sure"), 20, UI.RED))
+		vb.add_child(_btn(Loc.t("ohi_delete_yes") if _del_armed else Loc.t("ohi_delete"), delete_saved, 56))
 	vb.add_child(_lbl(Loc.t("ohi_draft"), 17, Color(UI.INK, 0.7)))
 	_focus.call_deferred(first)
 

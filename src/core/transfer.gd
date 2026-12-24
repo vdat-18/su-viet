@@ -49,7 +49,7 @@ const NEVER := ["lang", "bilingual", "music", "sfx", "voice", "shake", "assist",
 ## any other new key must be a plain int). Found by reading how the screens use them.
 const DICT_EXTRAS := ["br_best", "bc_stars", "shape_stars", "jigsaw_best", "endless_best", "crossbow_best", "crossbow_stars",
 	"dk_best", "env_best", "kq_best", "hc_best", "tch_best", "tp_best", "tun_best", "mu_stars", "tdn_best", "dk_stars",
-	"env_stars", "eth_best", "kq_stars", "hc_stars", "tun_stars", "pot_best", "m3_stars"]
+	"env_stars", "eth_best", "kq_stars", "hc_stars", "tun_stars", "pot_best", "m3_stars", "hnb_region_stars"]
 
 static var _strings: Dictionary = {}
 static var _re_extra: RegEx = null

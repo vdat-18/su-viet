@@ -115,6 +115,10 @@ func _initialize() -> void:
 	ck(str(scr.get("phase")) == "list", "screen opens on the list")
 	scr.call("open", "bd938")
 	await process_frame
+	ck(bool(scr.call("platform_idle")) or scr.is_processing() == false, "puzzle platform_idle consistent at rest")
+	scr.set_process(true)
+	ck(not bool(scr.call("platform_idle")), "processing puzzle is not idle")
+	scr.set_process(false)
 	ck(str(scr.get("phase")) == "plan" and (scr.get("_zone_btns") as Dictionary).size() == 6, "puzzle screen has a button per zone")
 	ck(str(scr.get("selected")) == "stake", "first piece is selected when the puzzle opens")
 	scr.call("select_piece", "stake")

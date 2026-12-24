@@ -400,7 +400,9 @@ func tick(dt: float) -> void:
 	if mode != "view" or _canvas == null:
 		return
 	if t >= 1.0 and not playing:
-		return  # nothing moves: _go/_refresh redraw on every change
+		if _pulsing():
+			_canvas.queue_redraw()  # the marks pulse by clock: keep redrawing while any is on screen
+		return  # nothing else moves: _go/_refresh redraw on every change
 	if t < 1.0:
 		t = minf(1.0, t + dt * speed() / ANIM)
 	elif playing:
@@ -564,4 +566,13 @@ func _unhandled_key_input(e: InputEvent) -> void:
 
 ## Platform pace hook: true while nothing animates, so the engine may redraw only on change (web: no busy loop).
 func platform_idle() -> bool:
-	return true
+	if mode != "view":
+		return true
+	return t >= 1.0 and not playing and not _pulsing()
+
+
+## True while pulsing marks are on screen (their size follows the clock, so the canvas must keep redrawing).
+func _pulsing() -> bool:
+	if mode != "view" or _canvas == null or camp.is_empty() or ACCESS.reduce_motion():
+		return false
+	return t >= 0.5 and not (load("res://src/core/campaign_maps.gd") as GDScript).call("marks_at", camp, step).is_empty()

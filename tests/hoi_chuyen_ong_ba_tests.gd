@@ -134,10 +134,10 @@ func test_no_private_prompts() -> Array:
 
 func test_privacy_helpers() -> Array:
 	var e: Array = []
-	for bad in ["call 0912345678", "mail me a@b.vn", "see http://x.y", "www.example.com", "1234567", "091 234 5678", "0912.345.678", "(091) 234-5678", "0912 345 678 is home"]:
+	for bad in ["call 0912345678", "mail me a@b.vn", "see http://x.y", "www.example.com", "1234567", "091 234 5678", "0912.345.678", "(091) 234-5678", "0912 345 678 is home", "0912,345,678", "0912/345/678", "0912_345_678", "me (at) mail", "x dot com"]:
 		if not OH.looks_private(bad):
 			e.append("should look private: %s" % bad)
-	for ok in ["Tet 1975, we ate banh chung", "5 children, 3 rooms", "1954 to 1975", "Tet 1972, 1973 and 1975", "born 1958, married 1979, moved 1986", "12-03-1958 and 1975", "1972 1973 1975", "in 1975. 1980 was better"]:
+	for ok in ["Tet 1975, we ate banh chung", "5 children, 3 rooms", "1954 to 1975", "Tet 1972, 1973 and 1975", "born 1958, married 1979, moved 1986", "12-03-1958 and 1975", "1972 1973 1975", "in 1975. 1980 was better", "gia 100.000.000 dong"]:
 		if OH.looks_private(ok):
 			e.append("should not look private: %s" % ok)
 	var long := "x".repeat(500)
@@ -145,6 +145,14 @@ func test_privacy_helpers() -> Array:
 		e.append("note not capped")
 	if OH.clean_note("  a\nb  ") != "a b":
 		e.append("clean_note whitespace")
+	return e
+
+
+func test_transfer_carries_region_stars() -> Array:
+	var e: Array = []
+	var T: GDScript = load("res://src/core/transfer.gd")
+	if not (T.DICT_EXTRAS as Array).has("hnb_region_stars"):
+		e.append("hnb_region_stars must travel in Transfer.DICT_EXTRAS")
 	return e
 
 
@@ -305,6 +313,8 @@ func test_card_ops() -> Array:
 func _open(a: Dictionary, size: Vector2i = Vector2i(1280, 720)) -> Control:
 	root.size = size
 	var scr: GDScript = load("res://src/ui/hoi_chuyen_ong_ba.gd")
+	if not bool(a.get("keep_progress", false)):
+		scr.set("_states", {})
 	var n: Control = scr.new()
 	var aa := a.duplicate()
 	aa["no_lock"] = bool(a.get("no_lock", true))
@@ -467,6 +477,9 @@ func test_saving_on() -> Array:
 		e.append("saved answer not restored")
 	n2.show_home()
 	await process_frame
+	n2.delete_saved()
+	if n2.get("_del_armed") != true or _save.get_v("ohi_data", {}).is_empty():
+		e.append("delete must need a second tap")
 	n2.delete_saved()
 	await process_frame
 	if not (_save.get_v("ohi_data", {}) as Dictionary).is_empty():

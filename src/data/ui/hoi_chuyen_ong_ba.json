@@ -51,6 +51,14 @@
   "vi": "Đang BẬT: câu trả lời được lưu trên máy này, không gửi đi đâu. Em có thể xóa bất cứ lúc nào.",
   "en": "Currently ON: answers are kept on this device only and are never sent anywhere. You can delete them at any time."
  },
+ "ohi_delete_sure": {
+  "vi": "Xóa hết câu trả lời đã lưu? Không lấy lại được.",
+  "en": "Delete all saved answers? This cannot be undone."
+ },
+ "ohi_delete_yes": {
+  "vi": "Bấm lần nữa để xóa hẳn",
+  "en": "Tap again to delete for good"
+ },
  "ohi_delete": {
   "vi": "Xóa câu trả lời đã lưu",
   "en": "Delete saved answers"

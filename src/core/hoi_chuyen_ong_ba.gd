@@ -68,7 +68,11 @@ static func prompt(era_id: String, pid: String) -> Dictionary:
 ## dash or brackets), an "@", or a web address. Years and dates are the point of this feature, so a run made only of 4-digit
 ## groups ("1972 1973 1975") and short dates ("12-03-1958") are fine. Refused: any group of 7+ digits, or 9+ digits in one run
 ## whose groups are not all 4-digit years ("091 234 5678", "0912.345.678").
-static func looks_private(s: String) -> bool:
+static func looks_private(s0: String) -> bool:
+	# dot-grouped money ("100.000.000 dong") is not a phone number
+	var rx := RegEx.new()
+	rx.compile("(?<![0-9])[0-9]{1,3}(\\.[0-9]{3}){2,}(?![0-9])")
+	var s := rx.sub(s0, "x", true)
 	var groups: Array[int] = []
 	var cur := 0
 	var alive := false
@@ -81,14 +85,14 @@ static func looks_private(s: String) -> bool:
 		if cur > 0:
 			groups.append(cur)
 			cur = 0
-		if " .-()+".contains(ch) and alive:
+		if " .-()+,/_".contains(ch) and alive:
 			continue
 		if _digit_run_private(groups):
 			return true
 		groups = []
 		alive = false
 	var low := s.to_lower()
-	return low.contains("@") or low.contains("http") or low.contains("www.")
+	return low.contains("@") or low.contains("http") or low.contains("www.") or low.contains("(at)") or low.contains(" at gmail") or low.contains("dot com") or low.contains("[at]")
 
 
 static func _digit_run_private(groups: Array[int]) -> bool:

@@ -10,7 +10,7 @@ var _fail := 0
 func _initialize() -> void:
 	await process_frame
 	P = load("res://src/core/platform.gd")
-	var tests: Array[Callable] = [t_kind, t_defaults, t_pace, t_idle_routes, t_install, t_hints, t_settings, t_web_fps, t_screen_busy]
+	var tests: Array[Callable] = [t_kind, t_defaults, t_pace, t_idle_routes, t_install, t_hints, t_settings, t_web_fps, t_screen_busy, t_busy_says_and_tail]
 	for t in tests:
 		var errs: Array = t.call()
 		for m in errs:
@@ -137,4 +137,20 @@ func t_screen_busy() -> Array:
 	for s: String in P.ALWAYS_ACTIVE:
 		if bool(P.pace(s, 0.0, true, true)["low"]):
 			e.append(s + " must never rest")
+	return e
+
+
+func t_busy_says_and_tail() -> Array:
+	var e: Array = []
+	if P.pace("menu", 1.0, true, true, true)["low"]:
+		e.append("a listed screen that says busy must not be low")
+	if not P.pace("menu", 1.0, true, true, false)["low"]:
+		e.append("a listed screen saying idle stays low")
+	if P.busy_tail(true, 0.0, 0.25) != P.BUSY_TAIL:
+		e.append("busy refills the tail")
+	var t: float = P.busy_tail(false, P.BUSY_TAIL, 0.25)
+	if t <= 0.0 or t >= P.BUSY_TAIL:
+		e.append("tail counts down: %f" % t)
+	if P.busy_tail(false, 0.1, 5.0) != 0.0:
+		e.append("tail floors at 0")
 	return e

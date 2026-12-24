@@ -687,4 +687,4 @@ func _unhandled_key_input(e: InputEvent) -> void:
 
 ## Platform pace hook: true while nothing animates, so the engine may redraw only on change (web: no busy loop).
 func platform_idle() -> bool:
-	return true
+	return not is_processing() and _timer.is_stopped()

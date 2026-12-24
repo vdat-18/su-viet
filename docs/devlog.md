@@ -129,3 +129,7 @@
 ## Round 30 (readable gold text)
 - `UI.GOLD` (#d9a12b) was used as text on the paper background at ~1.9:1. New `UI.GOLD_TEXT` (#705314, 5.8:1 on paper, 4.8:1 on dark paper); 142 text uses across 53 screens switched, fills/borders/stars/dark panels keep GOLD. `Palette.text_color("warn")` in default mode is now darkened to 4.5:1 too (default-mode warn text looks slightly darker than before).
 - Flaky `hai_nua_ban_do_tests` fixed (waits out the tap guard on a loaded machine).
+
+## Round 30b (second bug hunt: canvas, idle detector, round 29)
+- Wide-canvas change: no confirmed bug. Idle detector: campaign_maps/battle_puzzle no longer claim "idle" while animating (keep-awake and 60 fps preserved), a screen saying "busy" now beats IDLE_SCREENS, scanned screens stay busy 1.5 s after the last activity (particle tails). Oral history: progress survives leaving to a link (static holder), delete-saved needs a second tap, privacy filter handles `, / _` separators, "(at)", "dot com" and exempts dot-grouped money. Transfer carries `hnb_region_stars`.
+- Not fixed: hai_nua_ban_do pad swallows touch drags on phones (needs real-device check); web idle cost not re-measured after these changes.
