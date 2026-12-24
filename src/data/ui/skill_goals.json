@@ -1,0 +1,11 @@
+{
+ "skg_pick": {"vi": "Chọn một mục tiêu phụ (thử thách trong trò chơi):", "en": "Pick one side goal (a game challenge):"},
+ "skg_note": {"vi": "Đạt được và thắng trận: thêm 15 công trạng.", "en": "Do it and win: +15 merit."},
+ "skg_dodge": {"vi": "Né hoàn hảo %d lần", "en": "Make %d perfect dodges"},
+ "skg_finisher": {"vi": "Hạ %d địch bằng đòn kết liễu", "en": "Defeat %d enemies with finisher blows"},
+ "skg_snag": {"vi": "Cho %d thuyền địch mắc cọc cùng lúc", "en": "Hold %d enemy boats on the stakes at once"},
+ "skg_hud_dodge": {"vi": "Né hoàn hảo: %d/%d", "en": "Perfect dodges: %d/%d"},
+ "skg_hud_finisher": {"vi": "Đòn kết liễu: %d/%d", "en": "Finisher kills: %d/%d"},
+ "skg_hud_snag": {"vi": "Thuyền mắc cọc cùng lúc: %d/%d", "en": "Boats held at once: %d/%d"},
+ "skg_mark_new": {"vi": "Dấu kỹ năng mới cho trận này", "en": "New skill mark for this battle"}
+}

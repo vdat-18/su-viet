@@ -123,7 +123,7 @@ func contact(e: Unit) -> void:
 	if unit == null or p2_down() or e.spawn_t > 0.0:
 		return
 	if unit.position.distance_to(e.position) < unit.radius + e.radius * 0.8:
-		hurt(e.contact_dmg * float(run.dm["damage"]) * (run.HELPER_DMG if run.helper else 1.0))
+		hurt(e.contact_dmg * (CL.CHARGE_HIT if e.lunge_t > 0.0 else 1.0) * float(run.dm["damage"]) * (run.HELPER_DMG if run.helper else 1.0))
 		if e.charge_t > 0.0:
 			e.charge_t = 0.0
 
@@ -318,7 +318,7 @@ func _attack(pressed: bool) -> void:
 			if rel.length() < r + e.radius and absf(angle_difference(dir.angle(), rel.angle())) < deg_to_rad(80.0):
 				var resist := 0.35 if e.kind == "heavy" or e.is_boss else 1.0
 				e.knock = rel.normalized() * 380.0 * resist
-				run._damage_enemy(e, float(w["dmg"]) * float(run.mods["dmg"]), false, false, info)
+				run._damage_enemy(e, float(w["dmg"]) * float(run.mods["dmg"]), false, false, info, unit.position - e.position)  # P2's side, for the shield guard
 				hit_any = true
 		if hit_any:
 			Fx.hitstop(0.035)

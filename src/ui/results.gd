@@ -10,6 +10,7 @@ const WebShare := preload("res://src/core/webshare.gd")
 const Goals := preload("res://src/core/goals_logic.gd")
 const Diff := preload("res://src/core/difficulty.gd")
 const Mastery := preload("res://src/core/mastery_logic.gd")
+const Objectives := preload("res://src/game/objectives.gd")
 
 const GUARD_MS := 900  # Space is also the dash key: a player still dashing must not skip this screen
 const REPRESS_MS := 400
@@ -76,6 +77,10 @@ func _ready() -> void:
 		lv.add_child(UI.label(line, 22))
 	if bool(args.get("bonus", false)):  # side objective done (run.gd: won battle + side.done())
 		lv.add_child(UI.label("%s: %s ✓" % [Loc.t("res_side_done"), str(args.get("side", ""))], 21, UI.GREEN))
+	# a won skill goal leaves a permanent mark for this episode
+	if bool(args.get("bonus", false)) and args.has("quiz_total") and Objectives.add_mark(str(args.get("episode", "")), Objectives.last_skill):
+		Save.save()
+		lv.add_child(UI.label("★ " + Loc.t("skg_mark_new"), 20, UI.RED))
 	if bool(args.get("helper", false)):  # adaptive help was on (src/game/run.gd); shown so it is never silent
 		lv.add_child(UI.label(Loc.t("helper_used"), 19, UI.INDIGO))
 	var right := VBoxContainer.new()

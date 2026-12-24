@@ -9,11 +9,21 @@ const DrawKit := preload("res://src/game/draw_kit.gd")
 ## "alt" is used when the first choice cannot work in this run (for example every history
 ## scroll of the episode is already read, so none will drop).
 ## run.gd: a won battle with done() == true sets run.bonus (+15 merit, shown on results).
+##
+## Skill goals: the briefing offers the episode goal plus two feasible skill goals ("dodge", "finisher",
+## "snag"); the player picks one, so it replaces the episode goal for this battle. Counts are in the
+## "_skill" entry of the data file. Winning with one done leaves a permanent mark (Save "skill_marks",
+## written by results.gd). No streaks. Not offered in the very first battle or in mutator challenges.
 
 const PATH := "res://src/data/side_objectives.json"
 const TOUCH_R := 46.0       # how close the hero must get to a villager
 const WALK := 95.0          # rescued villagers walk to safety at this speed
 const GONE_T := 3.5         # ... and fade out after this many seconds
+const SKILLS := ["snag", "dodge", "finisher"]  # order of preference; the first two feasible are offered
+const MIN_FOES := 8         # finisher kills are only asked where at least this many enemies come
+
+static var last_skill := ""  # the skill goal of the latest battle ("" = none), read by results.gd
+
 
 var run
 var kind := ""              # "" = no side objective in this episode / run
@@ -24,20 +34,110 @@ var folk: Array = []        # rescue: {p: Vector2, safe: Vector2, saved: bool, t
 var _scroll0 := 0
 var _cheered := false       # the "side objective done" toast is shown once
 var _time := 0.0
+var _base := {"kind": "", "n": 0, "pct": 0}  # the episode goal, kept while a skill goal is picked
+var _need := {}             # skill kind -> count, only the feasible ones that are offered
 
 
 func setup(run_node) -> void:
 	run = run_node
+	last_skill = ""
 	var all: Variant = _read()
 	if not (all is Dictionary):
 		return
 	var cfg: Variant = (all as Dictionary).get(str(run.ep.get("id", "")), null)
-	if not (cfg is Dictionary):
-		return
-	if not _try(cfg) and (cfg as Dictionary).get("alt", null) is Dictionary:
+	if cfg is Dictionary and not _try(cfg) and (cfg as Dictionary).get("alt", null) is Dictionary:
 		_try(cfg["alt"])
+	_base = {"kind": kind, "n": n, "pct": pct}
+	_need = {}
+	# run.gd counts "runs" before it loads this module: 1 means the very first battle
+	if int(Save.get_v("runs", 0)) > 1 and not run.args.has("mutators"):
+		var want: Dictionary = (all as Dictionary).get("_skill", {})
+		for k in feasible(run.mode, run.tide_mode, want).slice(0, 2):
+			_need[k] = int(want[k])
+	if run.bot:  # QA: --skillgoal=dodge|finisher|snag
+		for a in OS.get_cmdline_user_args():
+			if str(a).begins_with("--skillgoal="):
+				var k := str(a).get_slice("=", 1)
+				_need[k] = int((all as Dictionary).get("_skill", {}).get(k, 2))
+				pick(k)
 	if run.bot and kind != "":
 		print("BOT side ", kind, " n=", n, " pct=", pct)
+
+
+## Skill goals that can be finished in a battle with these waves, best first.
+static func feasible(mode: Dictionary, tide: bool, want: Dictionary) -> Array:
+	var foes := 0
+	var boats := 0  # most boats of one wave that can catch on stakes (light boats ride over them)
+	for w in mode.get("waves", []):
+		foes += int(w.get("light", 0)) + int(w.get("archer", 0)) + int(w.get("heavy", 0))
+		boats = maxi(boats, int(w.get("archer", 0)) + int(w.get("heavy", 0)))
+	var out: Array = []
+	for k: String in SKILLS:
+		var c := int(want.get(k, 0))
+		var ok := false
+		match k:
+			"snag":
+				ok = tide and boats >= c
+			"dodge":
+				ok = foes > 0
+			"finisher":
+				ok = foes >= maxi(MIN_FOES, c)
+		if ok and c > 0:
+			out.append(k)
+	return out
+
+
+## What the briefing can offer: "" first stands for the episode goal (when there is one), then skill goals.
+func offers() -> Array:
+	if _need.is_empty():
+		return []
+	var out: Array = [str(_base["kind"])] if str(_base["kind"]) != "" else []
+	out.append_array(_need.keys())
+	return out
+
+
+## Make one of offers() the goal of this battle (before it starts).
+func pick(want: String) -> void:
+	if _need.has(want):
+		kind = want
+		n = int(_need[want])
+		pct = 0
+		last_skill = want
+	elif want == str(_base["kind"]):
+		kind = want
+		n = int(_base["n"])
+		pct = int(_base["pct"])
+		last_skill = ""
+	else:
+		return
+	if kind != "rescue":
+		got = 0
+	_cheered = false
+
+
+## Full sentence for one of offers(), without picking it.
+func offer_title(k: String) -> String:
+	if _need.has(k):
+		return _t("skg_" + k) % int(_need[k])
+	return _sentence(k, int(_base["n"]), int(_base["pct"]))
+
+
+static func has_mark(episode: String, k: String) -> bool:
+	var all: Variant = Save.get_v("skill_marks", {})
+	return all is Dictionary and (all as Dictionary).get(episode, []) is Array and ((all as Dictionary).get(episode, []) as Array).has(k)
+
+
+## Keep a mark for good; true when it is new. The caller saves.
+static func add_mark(episode: String, k: String) -> bool:
+	if episode == "" or not SKILLS.has(k) or has_mark(episode, k):
+		return false
+	var old: Variant = Save.get_v("skill_marks", {})
+	var all: Dictionary = (old as Dictionary).duplicate(true) if old is Dictionary else {}
+	var list: Array = all.get(episode, []) if all.get(episode, []) is Array else []
+	list.append(k)
+	all[episode] = list
+	Save.set_v("skill_marks", all)
+	return true
 
 
 func _read() -> Variant:
@@ -152,7 +252,7 @@ func update(delta: float) -> void:
 	_time += delta
 	if kind == "rescue":
 		_update_folk(delta)
-	if not _cheered and kind in ["rescue", "officers", "scrolls"] and done():
+	if not _cheered and kind in ["rescue", "officers", "scrolls", "snag", "dodge", "finisher"] and done():
 		_cheered = true
 		Fx.main.toast(_t("side_done_toast"), UI.GREEN)
 
@@ -163,6 +263,28 @@ func on_kill(e, _from_ally := false) -> void:
 		if got <= n:
 			# squads.gd already shows "Officer down!" just above the unit; put the count higher
 			run._float_text(e.position + Vector2(-40.0, -float(e.tex_h) * 0.5 - 75.0), _t("side_officer_one") % [got, n], UI.GOLD)
+
+
+func on_perfect_dodge() -> void:
+	if kind == "dodge":
+		got += 1
+
+
+## Sent before the kill check, so hp <= 0 here means this hit defeats the enemy.
+func on_hit(e, _dmg, info: Dictionary) -> void:
+	if kind == "finisher" and bool(info.get("finisher", false)) and e.hp <= 0.0:
+		got += 1
+
+
+## "snag": the most enemy boats caught on stakes at the same moment.
+func on_impale(_e, _stake) -> void:
+	if kind != "snag":
+		return
+	var held := 0
+	for u in run.enemies:
+		if u.is_stuck():
+			held += 1
+	got = maxi(got, held)
 
 
 ## run.gd skips the overlay redraw while nothing wants it.
@@ -243,7 +365,7 @@ func _edge_arrow(o, view: Rect2, to: Vector2) -> void:
 # ---------------------------------------------------------------- results
 func done() -> bool:
 	match kind:
-		"rescue", "officers":
+		"rescue", "officers", "snag", "dodge", "finisher":
 			return got >= n
 		"keep_allies":
 			return run.army != null and int(run.army.alive_count()) >= n
@@ -263,17 +385,23 @@ func _target_pct() -> int:
 
 ## Full sentence for the briefing and results screens.
 func title() -> String:
-	match kind:
+	if kind in SKILLS:
+		return _t("skg_" + kind) % n
+	return _sentence(kind, n, pct)
+
+
+func _sentence(k: String, count: int, percent: int) -> String:
+	match k:
 		"rescue":
-			return _t("side_rescue") % n
+			return _t("side_rescue") % count
 		"officers":
-			return _t("side_officers") % n
+			return _t("side_officers") % count
 		"keep_allies":
-			return _t("side_keep_allies") % n
+			return _t("side_keep_allies") % count
 		"no_hurt_target":
-			return _t("side_no_hurt_target") % pct
+			return _t("side_no_hurt_target") % percent
 		"scrolls":
-			return _t("side_scrolls") % n
+			return _t("side_scrolls") % count
 	return ""
 
 
@@ -283,6 +411,8 @@ func hud_text() -> String:
 		return ""
 	var mark := _t("side_hud_ok") if done() else ""
 	match kind:
+		"snag", "dodge", "finisher":
+			return _t("skg_hud_" + kind) % [mini(got, n), n] + mark
 		"rescue":
 			return _t("side_hud_rescue") % [got, n] + mark
 		"officers":

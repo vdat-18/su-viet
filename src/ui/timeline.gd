@@ -22,10 +22,23 @@ func _ready() -> void:
 		add_child(cl)
 		UI.full(cl)
 		return
-	var content := UI.page(self, Loc.t("timeline_title"), "menu")
+	var page := UI.page(self, Loc.t("timeline_title"), "menu")
+	# Big text makes the page taller and wider than a phone screen: it scrolls and the toolbar wraps,
+	# instead of the whole page shrinking (which made every button smaller than a finger).
+	var outer := ScrollContainer.new()
+	outer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	outer.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	outer.follow_focus = true
+	page.add_child(outer)
+	var content := VBoxContainer.new()
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content.add_theme_constant_override("separation", 12)
+	outer.add_child(content)
 	# top toolbar
-	var bar := HBoxContainer.new()
-	bar.add_theme_constant_override("separation", 10)
+	var bar := HFlowContainer.new()
+	bar.add_theme_constant_override("h_separation", 10)
+	bar.add_theme_constant_override("v_separation", 8)
 	content.add_child(bar)
 	# Learning tools on the left, then a gap, then shop/settings; merit sits on a plate at the right.
 	bar.add_child(UI.button(Loc.t("btn_codex"), func(): Fx.goto("codex", {"back": "timeline"}), Vector2(140, 52)))
@@ -91,7 +104,11 @@ func _ready() -> void:
 	_detail_box = VBoxContainer.new()
 	_detail_box.add_theme_constant_override("separation", 12)
 	_detail.add_child(_detail_box)
-	content.add_child(_detail)
+	if UI.fs(UI.BASE_FONT) != UI.BASE_FONT:  # big text: the play buttons stay on screen, only the upper part scrolls
+		_detail.size_flags_vertical = Control.SIZE_FILL
+		page.add_child(_detail)
+	else:
+		content.add_child(_detail)
 	var first_ep: Dictionary = {}
 	for ep in Data.episodes:
 		if Data.is_unlocked(ep) and not Save.episode_done(ep["id"]):

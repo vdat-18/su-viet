@@ -41,6 +41,8 @@ var _desc: Label
 var _map: Control
 var _pan: Control
 var _closed := false
+var _goal_btns: Dictionary = {}    # offered goal kind ("dodge", ... or the episode goal) -> Button
+var _legend_text: RichTextLabel = null
 
 
 class MapView extends Control:
@@ -211,7 +213,10 @@ func _build() -> void:
 	var side_t := ""
 	if run.side != null and run.side.has_method("title"):
 		side_t = str(run.side.title())
-	if side_t != "" and not simple:
+	var offered: Array = run.side.offers() if run.side != null and run.side.has_method("offers") and not simple else []
+	if not offered.is_empty():
+		_build_goals(left, offered)
+	elif side_t != "" and not simple:
 		left.add_child(UI.label(_t("brief_side"), 20, UI.RED))
 		left.add_child(UI.label(side_t, 21, UI.GREEN))
 		left.add_child(UI.label(_t("brief_side_note"), 16, Color(UI.INK, 0.7)))
@@ -229,7 +234,8 @@ func _build() -> void:
 	mv.clip_contents = true
 	right.add_child(mv)
 	_map = mv
-	right.add_child(UI.rich(_legend(), 16))
+	_legend_text = UI.rich(_legend(), 16)
+	right.add_child(_legend_text)
 
 	if has_army and not simple:
 		root.add_child(UI.label(_t("brief_pick") % int(run.army.alive_count()), 20, UI.RED))
@@ -273,6 +279,41 @@ func _build_chips(head: HBoxContainer) -> void:
 		_coop_chip.add_theme_font_size_override("font_size", 18)
 		head.add_child(_coop_chip)
 		_refresh_coop_chip()
+
+
+## One side goal per battle: the episode goal (already chosen) or one of two skill goals. A star marks a
+## skill goal already won in this episode.
+func _build_goals(box: VBoxContainer, offered: Array) -> void:
+	box.add_child(UI.label(_t("skg_pick"), 20, UI.RED))
+	for k: String in offered:
+		var text := str(run.side.offer_title(k))
+		if run.side.has_mark(str(run.ep.get("id", "")), k):
+			text = "★ " + text
+		var btn := UI.button(text, func(): _pick_goal(k); _after_click(), Vector2(560, 56))
+		btn.add_theme_font_size_override("font_size", UI.fs(17))
+		btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		box.add_child(btn)
+		_goal_btns[k] = btn
+	box.add_child(UI.label(_t("skg_note"), 15, Color(UI.INK, 0.7)))
+	_paint_goals(str(run.side.kind))
+
+
+func _pick_goal(k: String) -> void:
+	run.side.pick(k)
+	_paint_goals(k)
+	if _legend_text != null:  # the villagers leave the map with the rescue goal
+		_legend_text.text = _legend()
+	Sfx.play("click")
+
+
+func _paint_goals(sel: String) -> void:
+	for k: String in _goal_btns:
+		var btn: Button = _goal_btns[k]
+		for s: String in ["normal", "hover"]:
+			if k == sel:
+				btn.add_theme_stylebox_override(s, UI.box(Color("f0d890"), UI.RED, 14, 4, 8))
+			else:
+				btn.remove_theme_stylebox_override(s)
 
 
 ## Shrink the whole panel (around its centre) when it does not fit on the screen.

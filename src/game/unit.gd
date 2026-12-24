@@ -53,6 +53,9 @@ var pin_at := Vector2.ZERO    # run._wade: where it last made headway ...
 var pin_t := 0.0              # ... how long it has walked without any since
 var wade_t := 0.0             # pinned too long: straight through for this long
 var slam_cd := 0.0
+var foe := ""                  # "shield" / "charger" (combat_logic): a special soldier; "" = none
+var guard_t := 0.0             # shield bearer: guard broken for this long
+var lunge_t := 0.0             # charger: time left of the lunge
 var squash_t := 0.0            # short squash after a hit
 
 
@@ -67,6 +70,7 @@ var _d_tex_h := -1.0
 var _d_radius := -1.0
 var _d_moving := false
 var _d_wind := 0.0
+var _d_open := 0               # guard broken / charger open, as last drawn
 
 
 func _process(delta: float) -> void:
@@ -74,7 +78,8 @@ func _process(delta: float) -> void:
 	squash_t = maxf(0.0, squash_t - delta)
 	flash = maxf(0.0, flash - delta * 4.0)
 	var moving := land and vel.length_squared() > 625.0   # walking bob / step is Time-based: 30 Hz is plenty
-	var dirty := animating or moving != _d_moving or (moving and (Engine.get_process_frames() & 1) == 0) \
+	var open := int(guard_t > 0.0) + 2 * int(foe == "charger" and recover_t > 0.0)
+	var dirty := animating or open != _d_open or moving != _d_moving or (moving and (Engine.get_process_frames() & 1) == 0) \
 			or hp != _d_hp or max_hp != _d_max_hp or fog_alpha != _d_fog or heading != _d_head \
 			or tex != _d_tex or tex_h != _d_tex_h or radius != _d_radius or tint != _d_tint or wind_t != _d_wind
 	if not dirty:
@@ -89,6 +94,7 @@ func _process(delta: float) -> void:
 	_d_radius = radius
 	_d_moving = moving
 	_d_wind = wind_t
+	_d_open = open
 	queue_redraw()
 
 
@@ -140,6 +146,10 @@ func _draw() -> void:
 		DrawKit.disc(self, Vector2.ZERO, radius, Color(tint, a))
 		draw_line(Vector2.ZERO, Vector2(0, -radius * 1.4), Color(0, 0, 0, a), 3.0)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	if foe == "shield":
+		_draw_guard(a)
+	elif foe == "charger" and recover_t > 0.0:  # open: takes more damage
+		DrawKit.circle_line(self, Vector2.ZERO, radius + 9.0, Color(1.0, 0.85, 0.3, 0.95 * a), 4.0, 24)
 	if wind_t > 0.0:
 		_draw_telegraph(a)
 	if is_stuck():
@@ -154,7 +164,21 @@ func _draw() -> void:
 		draw_rect(Rect2(-w * 0.5, y, w * clampf(hp / max_hp, 0.0, 1.0), 6.0), Pal.pick("bad", Color(0.85, 0.2, 0.15)) if team == 1 else Pal.pick("ok", Color(0.3, 0.7, 0.3)))
 
 
-## Flat shapes only (no particles): an archer's aim line, or the circle a heavy is about to slam, filling up.
+## The guarded arc in front of a shield bearer: thick while up, two thin stubs while broken.
+func _draw_guard(a: float) -> void:
+	var up := guard_t <= 0.0
+	var half := deg_to_rad(CombatLogic.SHIELD_ARC_DEG)
+	var r := radius + 14.0
+	for i in 6:
+		if not up and i > 0 and i < 5:
+			continue
+		var p := Vector2.from_angle(heading - half + half * i / 3.0) * r
+		var q := Vector2.from_angle(heading - half + half * (i + 1) / 3.0) * r
+		DrawKit.line_q(self, p, q, 11.0 if up else 6.0, Color(0.1, 0.05, 0.02, (0.85 if up else 0.4) * a))
+		DrawKit.line_q(self, p, q, 6.0 if up else 3.0, Color(0.86, 0.9, 0.95, (1.0 if up else 0.5) * a))
+
+
+## Flat shapes only (no particles): an archer's aim line, a charger's lunge line, or the circle a heavy is about to slam.
 func _draw_telegraph(a: float) -> void:
 	var red: Color = Pal.pick("bad", Color(0.85, 0.15, 0.1))
 	var k := 1.0 - clampf(wind_t / maxf(wind_max, 0.01), 0.0, 1.0)
@@ -163,6 +187,13 @@ func _draw_telegraph(a: float) -> void:
 		DrawKit.disc(self, Vector2.ZERO, r * k, Color(red, 0.28 * a))
 		DrawKit.circle_line(self, Vector2.ZERO, r, Color(0.1, 0.05, 0.02, 0.7 * a), 5.0, 32)
 		DrawKit.circle_line(self, Vector2.ZERO, r, Color(red, 0.95 * a), 2.5, 32)
+	elif wind_kind == "charge":
+		var dir := (aim_at - position).normalized()
+		var end := dir * CombatLogic.CHARGE_SPEED * CombatLogic.CHARGE_TIME
+		var held := wind_t <= CombatLogic.AIM_LOCK
+		draw_line(dir * radius, end, Color(0.1, 0.05, 0.02, 0.5 * a), 18.0)
+		draw_line(dir * radius, end, Color(red, (0.55 if held else 0.3) * a), 13.0)
+		draw_line(dir * radius, (dir * radius).lerp(end, k), Color(red, 0.95 * a), 13.0)
 	else:
 		var to := aim_at - position
 		var locked := wind_t <= CombatLogic.AIM_LOCK

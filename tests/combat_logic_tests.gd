@@ -18,7 +18,7 @@ func _initialize() -> void:
 			test_meter_sources, test_sweep_finisher, test_arrow_finisher, test_dash_strike, test_archer_tokens, test_special, test_result_fields, test_touch_layout,
 			test_touch_gate, test_slam_scales, test_results_guard,
 			test_wave_rules, test_wave_parts_in_battle, test_ambush_not_capped, test_wave_gentle, test_wave_tide_clear,
-			test_wade]:
+			test_wade, test_guard_arc, test_role_rules, test_shield_in_battle, test_charger_timing, test_roles_in_waves]:
 		var errs: Array = []
 		await t.call(errs)
 		for m in errs:
@@ -464,7 +464,7 @@ func test_wave_parts_in_battle(errs: Array) -> void:
 	var first: Vector2 = r.opening_entry
 	var light: Node = null
 	for e in r.enemies:
-		if e.kind == "light" and not e.has_meta("champion") and not e.has_meta("officer"):
+		if e.kind == "light" and e.foe == "" and not e.has_meta("champion") and not e.has_meta("officer"):
 			light = e
 	if light != null:  # land x0.8, weaker light x0.7
 		_eq(errs, is_equal_approx(light.max_hp, 26.0 * 0.8 * 0.7), true, "lower health (%s dm=%s k=%s)" % [light.max_hp, r.dm["hp"], r.light_hp_mul])
@@ -552,3 +552,145 @@ func test_wade(errs: Array) -> void:
 		_eq(errs, r._wade(e, 0.1, 900.0, false), false, "waiting on purpose: never")
 	e.free()
 	r.free()
+
+
+# ---------------------------------------------------------------- shield bearer and charger
+func test_guard_arc(errs: Array) -> void:
+	for deg in [0.0, 59.0, -60.0, 60.0]:
+		_eq(errs, C.in_front(0.0, Vector2.from_angle(deg_to_rad(deg))), true, "front %s" % deg)
+	for deg in [61.0, -90.0, 180.0]:
+		_eq(errs, C.in_front(0.0, Vector2.from_angle(deg_to_rad(deg))), false, "not front %s" % deg)
+	_eq(errs, C.in_front(PI, Vector2.from_angle(-PI + 0.5)), true, "arc wraps round")
+	for deg in [180.0, 121.0, -121.0]:
+		_eq(errs, C.from_behind(0.0, Vector2.from_angle(deg_to_rad(deg))), true, "rear %s" % deg)
+	_eq(errs, C.from_behind(0.0, Vector2.from_angle(deg_to_rad(100.0))), false, "a side hit is not a rear hit")
+	_eq(errs, C.breaks_guard("arrow", false, false, false), false, "a plain front arrow")
+	_eq(errs, C.breaks_guard("arrow", true, false, false), true, "finisher")
+	_eq(errs, C.breaks_guard("melee", false, true, false), true, "dash strike")
+	_eq(errs, C.breaks_guard("special", false, false, false), true, "special")
+	_eq(errs, C.breaks_guard("arrow", false, false, true), true, "rear")
+	_eq(errs, C.breaks_guard("stake", false, false, true), false, "not a hero blow")
+
+
+func test_role_rules(errs: Array) -> void:
+	_eq(errs, [C.wave_role(0), C.wave_role(1), C.wave_role(2), C.wave_role(3)], ["", "shield", "charger", "shield"], "one kind per wave from wave 2")
+	for d in ["easy", "normal", "hard"]:
+		var got := 0
+		for n in 40:
+			got += 1 if C.takes_role(n, d) else 0
+		_eq(errs, got, C.tokens(d), "how many on " + d)
+	_eq(errs, C.takes_role(0, "normal"), false, "never the first light soldier (the champion)")
+
+
+func _role_enemy(r: Node, role: String, offset: Vector2) -> Node:
+	var e := _enemy(r, "light", offset)
+	e.foe = role
+	e.heading = (r.player.position - e.position).angle()
+	return e
+
+
+func test_shield_in_battle(errs: Array) -> void:
+	var r: Node = await _make_run()
+	r.boons = null
+	var e := _role_enemy(r, "shield", Vector2(200, 0))  # faces left, towards the hero
+	var plain := {"src": "arrow", "finisher": false, "dash_strike": false}
+	var full := 10.0 * float(r.dm["hero"])
+	var hit := func(info: Dictionary, from: Vector2) -> float:
+		var before: float = e.hp
+		r._damage_enemy(e, 10.0, false, false, info, from)
+		return before - e.hp
+	_eq(errs, snappedf(hit.call(plain, Vector2.LEFT), 0.01), snappedf(full * 0.2, 0.01), "front arrow: 20%")
+	_eq(errs, snappedf(hit.call(plain, Vector2.DOWN), 0.01), snappedf(full, 0.01), "side arrow: full")
+	_eq(errs, e.guard_t, 0.0, "guard still up")
+	_eq(errs, snappedf(hit.call({"src": "melee"}, Vector2.LEFT), 0.01), snappedf(full, 0.01), "an oar is not an arrow")
+	_eq(errs, snappedf(hit.call(plain, Vector2.RIGHT), 0.01), snappedf(full, 0.01), "rear: full")
+	_eq(errs, e.guard_t, C.GUARD_BREAK, "rear breaks the guard")
+	_eq(errs, snappedf(hit.call(plain, Vector2.LEFT), 0.01), snappedf(full, 0.01), "broken: front arrow full")
+	for i in 19:
+		r._update_enemies(0.1)
+	_eq(errs, e.guard_t > 0.0, true, "still broken at 1.9 s")
+	r._update_enemies(0.15)
+	_eq(errs, e.guard_t <= 0.0, true, "up again after 2 s")
+	hit.call({"src": "arrow", "finisher": true}, Vector2.from_angle(e.heading))
+	_eq(errs, e.guard_t, C.GUARD_BREAK, "finisher breaks it")
+	# it turns towards the hero slowly: dashing behind it works
+	e.position = r.player.position + Vector2(300, 0)
+	e.knock = Vector2.ZERO
+	e.stagger_t = 0.0
+	e.heading = 0.0
+	r._update_enemies(0.1)
+	_eq(errs, snappedf(absf(angle_difference(0.0, e.heading)), 0.01), snappedf(C.SHIELD_TURN * 0.1, 0.01), "turn rate")
+	await _free(r)
+
+
+func test_charger_timing(errs: Array) -> void:
+	var r: Node = await _make_run()
+	r.boons = null
+	r.squads = null
+	r.army = null
+	var e := _role_enemy(r, "charger", Vector2(180, 0))
+	var other := _role_enemy(r, "charger", Vector2(-180, 0))
+	var third := _role_enemy(r, "charger", Vector2(0, 180))
+	r.set_difficulty("normal")
+	r._update_enemies(0.05)
+	var winding: Array = r.enemies.filter(func(u): return u.wind_t > 0.0)
+	_eq(errs, winding.size(), C.tokens("normal"), "chargers take attack tokens")
+	_eq(errs, e.wind_kind, "charge", "line warning")
+	var start: Vector2 = e.position
+	r.player.immune_t = 99.0
+	for i in 11:
+		r._update_enemies(0.05)
+	_eq(errs, e.wind_t > 0.0 and e.lunge_t == 0.0, true, "still warning at 0.55 s")
+	_eq(errs, e.position.distance_to(start) < 10.0, true, "planted during the warning")
+	r._update_enemies(0.05)
+	r._update_enemies(0.05)
+	_eq(errs, e.lunge_t > 0.0, true, "lunging after 0.6 s")
+	for i in 7:
+		r._update_enemies(0.05)
+	_eq(errs, e.lunge_t, 0.0, "lunge over after 0.3 s")
+	_eq(errs, e.recover_t > 0.0, true, "recovering")
+	var went: float = e.position.distance_to(start)
+	_eq(errs, went > 200.0 and went < 300.0, true, "lunge length %s" % went)
+	var before: float = e.hp
+	r._damage_enemy(e, 10.0, true)
+	_eq(errs, snappedf(before - e.hp, 0.01), snappedf(10.0 * C.RECOVER_MUL * float(r.dm["ally"]), 0.01), "+50% while recovering")
+	for i in 22:
+		r._update_enemies(0.05)
+	_eq(errs, e.recover_t <= 0.0, true, "recovered after 1 s")
+	_eq(errs, e.wind_t, 0.0, "cooling down")
+	# a blow during the warning interrupts it
+	third.slam_cd = 0.0
+	third.position = r.player.position + Vector2(0, 150)
+	other.slam_cd = 99.0
+	e.slam_cd = 99.0
+	for i in 40:
+		r._update_enemies(0.05)
+		if third.wind_t > 0.0:
+			break
+	_eq(errs, third.wind_t > 0.0, true, "third charger gets its turn")
+	r._damage_enemy(third, 1.0, false, false, {"src": "melee"})
+	r._update_enemies(0.05)
+	_eq(errs, [third.wind_t, third.lunge_t], [0.0, 0.0], "interrupted")
+	await _free(r)
+
+
+func test_roles_in_waves(errs: Array) -> void:
+	var main := _stub_main()
+	var r: Node = await _make_run("ep02_aduongvuong")
+	for c in [0, 1, 2]:
+		_wave(r, c)
+		_step(r, 60.0)
+		var roles := {}
+		for e in r.enemies:
+			if e.foe != "":
+				roles[e.foe] = int(roles.get(e.foe, 0)) + 1
+				_eq(errs, e.kind, "light", "a role is a light soldier")
+		_eq(errs, roles.keys(), [] if c == 0 else [C.wave_role(c)], "wave %d" % (c + 1))
+		if c > 0:
+			_eq(errs, int(roles.values()[0]) <= C.tokens("normal") if not roles.is_empty() else false, true, "a few only")
+	await _free(r)
+	r = await _make_run()
+	_wave(r, 1)
+	_eq(errs, r.wave_role, "", "none in the first battle")
+	await _free(r)
+	main.free()

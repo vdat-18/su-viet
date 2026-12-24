@@ -51,7 +51,7 @@ func _ready() -> void:
 		if done_n >= int(th[0]):
 			rank_key = str(th[1])
 			break
-	var rk := UI.label("%s: %s   •   %d/%d %s   •   %d/%d %s" % [Loc.t("rank_label"), Loc.t(rank_key), done_n, total_n, Loc.t("rank_eps"), (Save.d["codex"] as Array).size(), Data.codex.size(), Loc.t("rank_cards")], 18, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
+	var rk := UI.label("%s: %s   •   %d/%d %s   •   %d/%d %s" % [Loc.t("rank_label"), Loc.t(rank_key), done_n, total_n, Loc.t("rank_eps"), (Save.d["codex"] as Array).size(), Data.codex.size(), Loc.t("rank_cards")], 18, UI.PAPER)  # wraps: at big text it would push the right column off screen
 	rk.add_theme_color_override("font_outline_color", UI.INK)
 	rk.add_theme_constant_override("outline_size", 6)
 	left.add_child(rk)

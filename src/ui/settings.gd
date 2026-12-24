@@ -195,7 +195,7 @@ func _slider(text: String, key: String, extra: Callable) -> HBoxContainer:
 	s.max_value = 1.0
 	s.step = 0.05
 	s.value = float(Save.get_v(key, 0.5))
-	s.custom_minimum_size = Vector2(320, 30)
+	s.custom_minimum_size = Vector2(320, 56)  # a finger-sized grab area
 	s.value_changed.connect(func(v):
 		Save.set_v(key, v)
 		extra.call())

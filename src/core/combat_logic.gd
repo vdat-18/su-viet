@@ -138,3 +138,46 @@ static func tokens(diff: String) -> int:
 
 static func can_wind(active: int, diff: String) -> bool:
 	return active < tokens(diff)
+
+
+# ---- shield bearer and charger (game roles on light soldiers, no era-specific look), one kind per wave from wave 2
+const SHIELD_ARC_DEG := 60.0        # guarded arc: this far either side of where it faces
+const SHIELD_MUL := 0.2             # hero arrows and thrown spears from the front
+const GUARD_BREAK := 2.0
+const SHIELD_TURN := 2.4            # rad/s: slow enough to dash round it
+const CHARGE_WIND := 0.6            # line warning (the line stops following for the last AIM_LOCK)
+const CHARGE_TIME := 0.3
+const CHARGE_SPEED := 800.0
+const CHARGE_REACH := 210.0         # starts a charge when its goal is this near
+const CHARGE_HIT := 2.0             # contact damage during the lunge
+const CHARGE_RECOVER := 1.0
+const RECOVER_MUL := 1.5            # damage taken while recovering
+const CHARGE_COOLDOWN := 3.0        # after the recovery
+const ROLE_HP := {"shield": 1.6, "charger": 1.8}
+const ROLE_SPEED := {"shield": 0.65, "charger": 0.75}
+
+
+## The special soldier of wave index `cycle` (0 = first wave): none, then shield bearers and chargers in turn.
+static func wave_role(cycle: int) -> String:
+	if cycle < 1:
+		return ""
+	return "shield" if cycle % 2 == 1 else "charger"
+
+
+## Whether the n-th light soldier of a wave (0 = first) takes the wave's role: every third, up to a few.
+static func takes_role(n: int, diff: String) -> bool:
+	return n % 3 == 1 and n / 3 < tokens(diff)
+
+
+## `to_attacker` points from the shield bearer to whoever hits it.
+static func in_front(heading: float, to_attacker: Vector2) -> bool:
+	return absf(angle_difference(heading, to_attacker.angle())) <= deg_to_rad(SHIELD_ARC_DEG) + 0.001
+
+
+static func from_behind(heading: float, to_attacker: Vector2) -> bool:
+	return absf(angle_difference(heading, to_attacker.angle())) >= PI - deg_to_rad(SHIELD_ARC_DEG) - 0.001
+
+
+## A hero hit that opens the guard: dash strike, finisher, special, or any hit from behind.
+static func breaks_guard(src: String, finisher: bool, dash_strike: bool, rear: bool) -> bool:
+	return finisher or dash_strike or src == "special" or (rear and (src == "arrow" or src == "melee"))

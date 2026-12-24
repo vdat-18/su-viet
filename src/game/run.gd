@@ -131,6 +131,8 @@ var part_entry := Vector2.INF  # where the current part marches in
 var opening_entry := Vector2.ZERO
 var light_hp_mul := 1.0        # health of this wave's light soldiers (more of them, each weaker)
 var light_dmg_mul := 1.0       # ... and their blows
+var wave_role := ""            # this wave's special soldier: "shield", "charger" or "" (combat_logic.wave_role)
+var role_seen := 0             # light soldiers of this wave so far (decides who takes the role)
 var entry_mark := Vector2.ZERO # an arrow points here while entry_mark_t > 0
 var entry_mark_t := 0.0
 var _part_said := -1           # the last part announced with a horn
@@ -994,6 +996,8 @@ func _queue_wave() -> void:
 	var more_lights := cycle >= 1 and diff != "easy" and not boss_cycle and not line_rule and not _first_battle()
 	light_hp_mul = CL.LIGHT_HP if more_lights else 1.0
 	light_dmg_mul = CL.LIGHT_DMG if more_lights else 1.0
+	wave_role = "" if boss_cycle or boss_only or line_rule or _first_battle() else CL.wave_role(cycle)
+	role_seen = 0
 	if boss_only:
 		spec = {}  # boss duel: no waves
 	if endless and not waves.is_empty():
@@ -1913,7 +1917,16 @@ func _spawn(kind: String, at: Vector2 = Vector2.INF) -> void:
 		u.max_hp *= float(dm["hp"])
 		if kind != "boss" or boss_hp_saved < 0.0:
 			u.hp = u.max_hp
-	if kind == "light" and light_hp_mul != 1.0:
+	if kind == "light" and wave_role != "":
+		if CL.takes_role(role_seen, diff):
+			u.foe = wave_role
+		role_seen += 1
+	if u.foe != "":  # a special soldier is not one of the weaker extra lights
+		u.max_hp *= float(CL.ROLE_HP[u.foe])
+		u.hp *= float(CL.ROLE_HP[u.foe])
+		u.speed *= float(CL.ROLE_SPEED[u.foe])
+		u.slam_cd = 1.0 if u.foe == "charger" else 0.0
+	elif kind == "light" and light_hp_mul != 1.0:
 		u.max_hp *= light_hp_mul
 		u.hp *= light_hp_mul
 		u.contact_dmg *= light_dmg_mul
@@ -1944,6 +1957,8 @@ func _spawn(kind: String, at: Vector2 = Vector2.INF) -> void:
 	if squads:
 		squads.on_spawn(u)
 	_hook("on_spawn", [u])
+	if u.foe != "" and not bot and Fx.main != null and Save.mark_seen("tip_foe_" + u.foe):
+		Fx.main.toast(Loc.t("foe_tip_" + u.foe), UI.GREEN)
 
 
 func _enemy_tex(kind: String) -> Texture2D:
@@ -1970,8 +1985,11 @@ func _goal_for(e: Unit) -> Node2D:
 func _update_enemies(delta: float) -> void:
 	var wind_archers := 0  # attack tokens: only a few wind up at once
 	var wind_heavies := 0
+	var chargers := 0
 	for u: Unit in enemies:
-		if u.wind_t > 0.0 and not u.has_meta("hazard"):  # a hazard boss is not an archer or a heavy
+		if u.foe == "charger":
+			chargers += 1 if u.wind_t > 0.0 or u.lunge_t > 0.0 else 0
+		elif u.wind_t > 0.0 and not u.has_meta("hazard"):  # a hazard boss is not an archer or a heavy
 			if u.wind_kind == "heavy":
 				wind_heavies += 1
 			else:
@@ -2005,6 +2023,10 @@ func _update_enemies(delta: float) -> void:
 			e.slam_cd -= delta
 		if e.wind_t > 0.0 and (held or routing or e.retreating or e.is_stuck()):
 			e.wind_t = 0.0  # interrupted
+		if e.lunge_t > 0.0 and (held or routing or e.retreating or e.is_stuck()):
+			e.lunge_t = 0.0
+		if e.guard_t > 0.0:
+			e.guard_t -= delta
 		if e.is_stuck():
 			e.stuck_t -= delta
 			if e.stuck_t <= 0.0:
@@ -2021,7 +2043,32 @@ func _update_enemies(delta: float) -> void:
 				desired = e.charge_dir * 560.0
 		else:
 			var spd: float = e.speed * float(dm["speed"])
-			match e.kind:
+			match e.foe if e.foe != "" else e.kind:
+				"shield":
+					desired = dir * spd  # walks straight at its goal behind the shield
+				"charger":
+					desired = dir * spd
+					if e.lunge_t > 0.0:
+						e.lunge_t -= delta
+						if e.lunge_t <= 0.0:
+							e.lunge_t = 0.0
+							e.recover_t = CL.CHARGE_RECOVER
+					elif e.recover_t > 0.0:
+						e.recover_t -= delta
+					elif e.wind_t > 0.0:
+						e.wind_t -= delta
+						if e.wind_t > CL.AIM_LOCK:
+							e.aim_at = goal.position
+						elif e.wind_t <= 0.0:
+							e.wind_t = 0.0
+							e.charge_dir = (e.aim_at - e.position).normalized()
+							e.lunge_t = CL.CHARGE_TIME
+							if bot:
+								print("BOT lunge")
+					elif dist < CL.CHARGE_REACH and e.slam_cd <= 0.0 and e.spawn_t <= 0.0 and not routing and not e.retreating and not unseen and CL.can_wind(chargers, diff):
+						chargers += 1
+						e.slam_cd = CL.CHARGE_WIND + CL.CHARGE_TIME + CL.CHARGE_RECOVER + CL.CHARGE_COOLDOWN
+						_start_wind(e, "charge", CL.CHARGE_WIND, goal.position)
 				"light":
 					e.ai_t += delta
 					desired = (dir + dir.orthogonal() * sin(e.ai_t * 3.0) * 0.45).normalized() * spd
@@ -2073,7 +2120,9 @@ func _update_enemies(delta: float) -> void:
 				desired = squads.steer(e, desired, delta)
 			if rule and rule.has_method("enemy_desired"):
 				desired = rule.enemy_desired(e, desired, delta)
-			if e.kind == "heavy" and (e.wind_t > 0.0 or e.recover_t > 0.0):
+			if e.lunge_t > 0.0:
+				desired = e.charge_dir * CL.CHARGE_SPEED  # past squads and rules: the warned line is kept
+			elif (e.kind == "heavy" or e.foe == "charger") and (e.wind_t > 0.0 or e.recover_t > 0.0):
 				desired = Vector2.ZERO  # planted while winding up and recovering
 				e.vel = Vector2.ZERO
 		if tide_mode and not land and phase == "ebb" and e.draft > 0.0 and tide < e.draft + 0.06 and not e.is_stuck() \
@@ -2084,7 +2133,7 @@ func _update_enemies(delta: float) -> void:
 					_float_text(e.position, Loc.t("retreat"), UI.INDIGO)
 		if e.retreating and not e.is_stuck() and e.charge_t <= 0.0:
 			desired = Vector2(e.speed * 1.15, 0.0)
-		if owned and not e.is_stuck():
+		if (owned and not e.is_stuck()) or e.lunge_t > 0.0:
 			e.vel = desired
 		elif e.charge_t <= 0.0 or e.charge_t >= 0.7:
 			e.vel = e.vel.lerp(desired, clampf(delta * 3.0, 0.0, 1.0)) if not e.is_stuck() else Vector2.ZERO
@@ -2093,7 +2142,7 @@ func _update_enemies(delta: float) -> void:
 		var leaping: bool = e.is_boss and not owned and _boss_leap(e, delta, dist, desired)
 		if leaping:  # no progress for a while: break straight through whatever is in the way
 			e.vel = to / maxf(dist, 0.001) * e.speed * 1.6 * float(dm["speed"])
-		var walking: bool = terrain != null and (owned or not e.is_boss) and not routing and not e.retreating and not e.is_stuck() \
+		var walking: bool = terrain != null and (owned or not e.is_boss) and not routing and not e.retreating and not e.is_stuck() and e.lunge_t <= 0.0 \
 				and desired.length_squared() > 400.0 and desired.dot(dir) > 0.0
 		var wading := _wade(e, delta, dist, walking)
 		if wading:
@@ -2101,13 +2150,15 @@ func _update_enemies(delta: float) -> void:
 		var smul: float = terrain.speed_mul(e.position) if terrain else 1.0
 		if rule and rule.has_method("enemy_speed_mul"):
 			smul *= float(rule.enemy_speed_mul(e))
+		if e.lunge_t > 0.0:
+			smul = 1.0  # the lunge covers exactly the warned line, whatever the ground
 		if slow_t > 0.0:
 			smul *= 0.6 if e.is_boss else 0.45
 		var pos_before: Vector2 = e.position
 		e.position += (e.vel * smul + e.knock) * delta
 		if terrain and not routing and not leaping and not wading:
 			e.position = terrain.push_out(e.position, e.radius * 0.8)
-		if not routing and not owned and not leaping and not wading and not e.is_stuck() and not e.retreating and dist > 120.0 and desired.length() > 20.0 and e.charge_t <= 0.0:
+		if not routing and not owned and not leaping and not wading and not e.is_stuck() and not e.retreating and dist > 120.0 and desired.length() > 20.0 and e.charge_t <= 0.0 and e.lunge_t <= 0.0:
 			# stuck detector: a soldier pushing straight into a rock slides nowhere. After ~1.5 s without
 			# progress it sidesteps (alternating side) for a moment, which gets it round the obstacle.
 			var nudge_t: float = float(e.get_meta("nudge_t", 0.0))
@@ -2125,7 +2176,10 @@ func _update_enemies(delta: float) -> void:
 					e.set_meta("nudge_t", 1.2)
 					e.set_meta("nudge_s", -float(e.get_meta("nudge_s", -1.0)))
 				e.set_meta("idle_t", idle)
-		if e.vel.length() > 10.0:
+		if e.foe == "shield" and not routing and not e.retreating:
+			if not held and not e.is_stuck():  # faces its goal, turning slowly enough to be flanked
+				e.heading = rotate_toward(e.heading, to.angle(), CL.SHIELD_TURN * delta)
+		elif e.vel.length() > 10.0:
 			e.heading = lerp_angle(e.heading, e.vel.angle(), clampf(delta * 5.0, 0.0, 1.0))
 		_clamp_to_water(e)
 		if e.retreating and e.position.x > WW + 70.0:
@@ -2141,7 +2195,7 @@ func _update_enemies(delta: float) -> void:
 			continue
 		# contact with player
 		if player.position.distance_to(e.position) < player.radius + e.radius * 0.8 and e.spawn_t <= 0.0:
-			_hurt_player(e.contact_dmg * float(dm["damage"]) * (HELPER_DMG if helper else 1.0), e)
+			_hurt_player(e.contact_dmg * (CL.CHARGE_HIT if e.lunge_t > 0.0 else 1.0) * float(dm["damage"]) * (HELPER_DMG if helper else 1.0), e)
 			if e.charge_t > 0.0:
 				e.charge_t = 0.0
 		if coop:
@@ -2379,7 +2433,7 @@ func _update_projs(delta: float) -> void:
 						if not ally:
 							push *= float(_boon("knock_mul", 1.0))
 						e.knock += p.vel.normalized() * push * (0.4 if e.kind == "heavy" else 1.0)
-					_damage_enemy(e, p.dmg, ally, bool(p.get_meta("amb", false)), info)
+					_damage_enemy(e, p.dmg, ally, bool(p.get_meta("amb", false)), info, -p.vel)
 					p.set_meta("amb", false)
 					if p.pierce <= 0:
 						p.life = 0.0
@@ -2418,7 +2472,8 @@ func _can_ambush() -> bool:
 
 ## army.gd counts these arguments (4 or more = ambush support): add new ones only at the end, with a default.
 ## info: {src: "arrow"|"melee"|"special"|"ally"|"stake"|"boon", finisher, dash_strike, meter (hero attack: fills the meter)}
-func _damage_enemy(e: Unit, dmg: float, from_ally := false, amb := false, info: Dictionary = {}) -> void:
+## from_dir: from the enemy towards the attacker (a shot: back along its path); ZERO = towards the hero.
+func _damage_enemy(e: Unit, dmg: float, from_ally := false, amb := false, info: Dictionary = {}, from_dir := Vector2.ZERO) -> void:
 	if not is_instance_valid(e) or e.hp <= 0.0:
 		return
 	if info.is_empty():
@@ -2435,6 +2490,19 @@ func _damage_enemy(e: Unit, dmg: float, from_ally := false, amb := false, info: 
 	if not e.is_stuck() and e.armor > 0.0:
 		d *= (1.0 - e.armor)
 		_first_event("first_armor")
+	if e.foe == "charger" and e.recover_t > 0.0:
+		d *= CL.RECOVER_MUL
+	elif e.foe == "shield" and e.guard_t <= 0.0 and not from_ally and not e.is_stuck():
+		if from_dir == Vector2.ZERO:
+			from_dir = player.position - e.position
+		if CL.breaks_guard(src, finisher, bool(info.get("dash_strike", false)), CL.from_behind(e.heading, from_dir)):
+			e.guard_t = CL.GUARD_BREAK
+			_float_text(e.position + Vector2(-50, -e.radius - 30), Loc.t("foe_guard_break"), UI.GOLD)
+			Sfx.play("crack", 0.6, 1.3)
+			if bot:
+				print("BOT guard_break")
+		elif src == "arrow" and CL.in_front(e.heading, from_dir):
+			d *= CL.SHIELD_MUL
 	if boons != null:
 		d *= float(_boon("damage_mul", 1.0, [e, info]))
 	d = _clamp_boss_damage(e, d)

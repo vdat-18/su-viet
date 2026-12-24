@@ -1,5 +1,10 @@
 {
  "_note": "Side objectives are game challenges, not historical events. Types: rescue (n), officers (n), keep_allies (n), no_hurt_target (pct), scrolls (n). 'alt' is used when the first type cannot work in a run. Officers never appear on tide or 'line' levels (enemies arrive one by one there), so those use other types.",
+ "_skill": {
+  "dodge": 3,
+  "finisher": 3,
+  "snag": 2
+ },
  "ep01_hongbang": {
   "type": "rescue",
   "n": 3,

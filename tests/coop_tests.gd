@@ -19,7 +19,7 @@ func _initialize() -> void:
 	_loc = root.get_node("Loc")
 	var before := JSON.stringify(_save.d)
 	for t in [test_scale, test_touch, test_move, test_revive, test_team, test_frame, test_tether, test_target, test_nearer, test_bot, test_keymap_defaults,
-			test_keymap_compat, test_keymap_conflict, test_keymap_apply, test_strings]:
+			test_keymap_compat, test_keymap_conflict, test_keymap_apply, test_strings, test_p2_hits]:
 		var errs: Array = []
 		t.call(errs)
 		for m in errs:
@@ -240,3 +240,49 @@ func test_strings(errs: Array) -> void:
 	_loc.set_language("vi")
 	_eq(errs, K.act_label("p2_attack"), _loc.t("cp_act_p2_attack"), "act_label P2")
 	_eq(errs, K.act_label("attack"), K.text("km_act_attack"), "act_label P1")
+
+
+class StubRun:
+	const WEAPONS := {"cheo": {"melee": true, "rate": 0.5, "dmg": 10.0}}
+	const HELPER_DMG := 0.5
+	var weapon := "cheo"
+	var mods := {"melee_r": 1.0, "dmg": 1.0}
+	var dm := {"damage": 1.0}
+	var helper := false
+	var bot := true
+	var terrain = null
+	var enemies: Array = []
+	var from := Vector2.ZERO
+	func _damage_enemy(_e, _d, _a, _b, _i, from_dir := Vector2.ZERO) -> void:
+		from = from_dir
+	func _float_text(_p, _s, _c) -> void:
+		pass
+	func _particle(_p, _c, _n) -> void:
+		pass
+
+
+## Player 2's hits and hurts: the shield guard sees P2's side, and a charger's lunge hits as hard as on P1.
+func test_p2_hits(errs: Array) -> void:
+	var co: Node2D = load("res://src/game/coop.gd").new()
+	var run := StubRun.new()
+	var me = load("res://src/game/unit.gd").new()
+	var foe = load("res://src/game/unit.gd").new()
+	co.run = run
+	co.unit = me
+	me.hp = 100.0
+	me.radius = 22.0
+	foe.radius = 20.0
+	foe.position = Vector2(50, 0)
+	foe.contact_dmg = 10.0
+	run.enemies = [foe]
+	co._attack(true)
+	_eq(errs, run.from, Vector2(-50, 0), "melee passes the direction to P2")
+	foe.position = Vector2(10, 0)
+	co.contact(foe)
+	_eq(errs, me.hp, 90.0, "plain contact")
+	me.hurt_cd = 0.0
+	foe.lunge_t = 0.3
+	co.contact(foe)
+	_eq(errs, me.hp, 70.0, "lunge contact is doubled")
+	for n in [co, me, foe]:
+		n.free()
