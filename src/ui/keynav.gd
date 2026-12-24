@@ -53,6 +53,33 @@ static func focusables(n: Node) -> Array:
 	return out
 
 
+## Text fields swallow up / down, so a gamepad or arrow keys could get into one and never out. Leave a
+## single-line field at once; leave a TextEdit from its first (up) or last (down) visual line.
+func _input(e: InputEvent) -> void:
+	var down := e.is_action_pressed("ui_down", true)
+	if not down and not e.is_action_pressed("ui_up", true):
+		return
+	var f := get_viewport().gui_get_focus_owner()
+	if f == null or page == null or not page.is_ancestor_of(f):
+		return
+	if f is TextEdit:
+		var t := f as TextEdit
+		var line := t.get_caret_line()
+		var wrap := t.get_caret_wrap_index()
+		if down and (line < t.get_line_count() - 1 or wrap < t.get_line_wrap_count(line)):
+			return
+		if not down and (line > 0 or wrap > 0):
+			return
+	elif not f is LineEdit:
+		return
+	var next := f.find_valid_focus_neighbor(SIDE_BOTTOM if down else SIDE_TOP)
+	if next == null:
+		next = f.find_next_valid_focus() if down else f.find_prev_valid_focus()
+	if next != null and next != f:
+		next.grab_focus()
+		get_viewport().set_input_as_handled()
+
+
 func _unhandled_input(e: InputEvent) -> void:
 	if not e.is_pressed():
 		return
@@ -84,6 +111,14 @@ func _unhandled_input(e: InputEvent) -> void:
 			break
 		p = p.get_parent()
 	if sc == null:
+		# A drop-down or the Back button above a scrolled list has no visible neighbour: step on in tab
+		# order. Only these two, so games that steer with the arrows keep them.
+		var is_back := f is Button and (f as Button).text.begins_with("< ")
+		if (f is OptionButton or is_back) and (side == SIDE_BOTTOM or side == SIDE_TOP):
+			var next := f.find_next_valid_focus() if side == SIDE_BOTTOM else f.find_prev_valid_focus()
+			if next != null:
+				next.grab_focus()
+				get_viewport().set_input_as_handled()
 		return
 	var list := focusables(sc)
 	var i := list.find(f)

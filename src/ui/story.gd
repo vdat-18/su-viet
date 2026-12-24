@@ -35,6 +35,8 @@ const MOVES := [
 const MOVE_SECONDS := 18.0
 const TEXT_MIN_H := 100.0
 const TEXT_MAX_H := 420.0  # taller text scrolls (the screen is 720 high)
+## Truth labels, same words and colours as the codex. Order = order of the badges.
+const KIND_COLORS := {"true": Color("3f6b3a"), "legend": Color("705314"), "fiction": Color("2b3a67")}
 
 var args: Dictionary = {}
 var _beats: Array = []
@@ -51,6 +53,7 @@ var _motion := true
 var _weather: Weather
 var _mood := ""
 var _name: Label
+var _badges: HBoxContainer
 var _text: RichTextLabel
 var _text_box: ScrollContainer
 var _pic: TextureRect
@@ -61,6 +64,7 @@ var _typing := 0.0
 var _full_chars := 0
 var _ep_id := ""
 var _vo_missing := -1
+var _skip: Button
 
 
 func _ready() -> void:
@@ -110,8 +114,14 @@ func _ready() -> void:
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.add_child(vb)
-	_name = UI.label("", 26, UI.RED)
-	vb.add_child(_name)
+	var head := HFlowContainer.new()  # the badges wrap under the name if there is no room
+	head.add_theme_constant_override("h_separation", 14)
+	vb.add_child(head)
+	_name = UI.label("", 26, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false)
+	head.add_child(_name)
+	_badges = HBoxContainer.new()
+	_badges.add_theme_constant_override("separation", 8)
+	head.add_child(_badges)
 	_text_box = ScrollContainer.new()
 	_text_box.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_text_box.custom_minimum_size = Vector2(600, TEXT_MIN_H)
@@ -137,7 +147,11 @@ func _ready() -> void:
 	_hint = UI.label(Loc.t("tap_continue"), 16, Color(UI.INK, 0.8), HORIZONTAL_ALIGNMENT_RIGHT)
 	_hint.custom_minimum_size = Vector2(150, 0)
 	side.add_child(_hint)
-	var skip := UI.button(Loc.t("btn_skip"), _finish, Vector2(150, 52))
+	# on the way to a battle the button says so and goes all the way there
+	var skip := UI.button(Loc.t("btn_skip_story" if _to_battle() else "btn_skip"), _skip_story, Vector2(150, 52))
+	if _to_battle():
+		UI.primary(skip)
+	_skip = skip
 	side.add_child(skip)
 	_pass_through(bottom)
 	# keyboard / gamepad: the whole page is the "next line" target (Enter, Space or A), arrows reach Skip
@@ -246,6 +260,7 @@ func _show(i: int) -> void:
 	_pic.texture = Fx.tex("p_" + who)
 	_pic.visible = _pic.texture != null
 	_name.text = Loc.pick(b.get("name", Data.guide.get("names", {}).get(who, "")))
+	_show_badges(b)
 	var txt := Loc.both(b.get("text", ""))
 	_text.text = txt
 	_full_chars = _text.get_total_character_count()
@@ -261,6 +276,39 @@ func _show(i: int) -> void:
 		Sfx.speak(vo)
 	else:
 		Sfx.stop_voice()
+
+
+## Truth labels the data gives this beat: its own "kind", else the kinds of the codex cards it
+## unlocks (the badge then says it is about the card). No data, no badge.
+func beat_kinds(b: Dictionary) -> Array:
+	var found: Array = [str(b.get("kind", ""))]
+	if found[0] == "":
+		for cid in b.get("unlock", []):
+			found.append(str(Data.codex.get(str(cid), {}).get("kind", "")))
+	return KIND_COLORS.keys().filter(func(k): return k in found)
+
+
+func _show_badges(b: Dictionary) -> void:
+	for c in _badges.get_children():
+		_badges.remove_child(c)
+		c.queue_free()
+	var own := str(b.get("kind", "")) != ""
+	for kind: String in beat_kinds(b):
+		var text := Loc.t("kind_" + kind)
+		if not own:
+			text = Loc.t("story_card_badge") + ": " + text
+		var l := UI.label(text, 19, KIND_COLORS[kind], HORIZONTAL_ALIGNMENT_LEFT, false)
+		var box := StyleBoxFlat.new()
+		box.bg_color = Color(1.0, 0.97, 0.88)
+		box.border_color = KIND_COLORS[kind]
+		box.set_border_width_all(2)
+		box.set_corner_radius_all(6)
+		box.content_margin_left = 8
+		box.content_margin_right = 8
+		l.add_theme_stylebox_override("normal", box)
+		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		l.mouse_filter = Control.MOUSE_FILTER_PASS
+		_badges.add_child(l)
 
 
 func _fit_text() -> void:
@@ -308,7 +356,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_SPACE, KEY_ENTER]:
 		_advance()
 	elif event.is_action_pressed("ui_cancel") and not event.is_echo():
-		_finish()  # Esc / gamepad B skips, like the Skip button
+		_skip_story()  # Esc / gamepad B skips, like the Skip button
 	elif event is InputEventJoypadButton and event.is_action_pressed("ui_accept"):
 		_advance()
 
@@ -327,6 +375,23 @@ func _advance() -> void:
 		_show(_i + 1)
 	else:
 		_finish()
+
+
+func _to_battle() -> bool:
+	return str(args.get("then", "")) in ["run", "play_next"]
+
+
+## The Skip button. Heading for a battle, it also jumps over the episode intro that follows the prologue.
+## Nothing is lost: the listen screen (Explore) keeps the prologue and every open episode's story.
+func _skip_story() -> void:
+	if not _to_battle():
+		_finish()
+		return
+	if Fx.main != null:
+		Fx.main.toast(Loc.t("story_skip_note"), UI.INDIGO)
+	Sfx.stop_voice()
+	var id := _ep_id if str(args.get("then", "")) == "run" else str(Data.next_episode()["id"])
+	Fx.goto("run", {"episode": id})
 
 
 func _finish() -> void:

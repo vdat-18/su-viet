@@ -255,6 +255,7 @@ func show_prompt() -> void:
 		if first == null:
 			first = b
 	_note = TextEdit.new()
+	_note.tab_input_mode = false
 	_note.placeholder_text = Loc.t("ohi_note_ph")
 	_note.custom_minimum_size = Vector2(0, 84)
 	_note.size_flags_horizontal = Control.SIZE_EXPAND_FILL

@@ -82,6 +82,8 @@ func _ready() -> void:
 
 
 func _build_keyboard(parent: Control) -> void:
+	# A gamepad has no letter keys, so with one connected the on-screen keys take the focus.
+	var mode := Control.FOCUS_NONE if Input.get_connected_joypads().is_empty() else Control.FOCUS_ALL
 	var rows := ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"]
 	for r in rows:
 		var hb := HBoxContainer.new()
@@ -90,11 +92,11 @@ func _build_keyboard(parent: Control) -> void:
 		parent.add_child(hb)
 		for ch in r:
 			var b := UI.button(ch, _type.bind(ch), Vector2(50, 56))
-			b.focus_mode = Control.FOCUS_NONE
+			b.focus_mode = mode
 			hb.add_child(b)
 		if r == "ZXCVBNM":
 			var del := UI.button(Loc.t("cw_del"), _backspace, Vector2(90, 56))
-			del.focus_mode = Control.FOCUS_NONE
+			del.focus_mode = mode
 			hb.add_child(del)
 
 

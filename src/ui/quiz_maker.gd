@@ -414,6 +414,7 @@ func _show_results() -> void:
 
 func _box(editable: bool) -> TextEdit:
 	var t := TextEdit.new()
+	t.tab_input_mode = false
 	t.editable = editable
 	t.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 	t.custom_minimum_size = Vector2(0, 110)

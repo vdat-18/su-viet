@@ -1,7 +1,8 @@
 extends Node2D
-## The flagship fight of Bach Dang 938 and 1288 (src/data/bosses.json): three phases, readable moves, and a ram that
-## the player can bait into the stakes. Implements the boss hooks of run.gd (docs/modules.md). Rules: src/core/boss_moves.gd.
-## The moves are game design, not history. Outcomes follow the chronicles: Liu Hongcao dies, Omar is taken alive.
+## Flagship fights (src/data/bosses.json): three phases and readable moves. At Bach Dang 938 / 1288 the ram can be
+## baited into the stakes; the land commanders ("land": true) charge and sweep instead, with no tide or stakes. Implements the boss hooks of run.gd (docs/modules.md). Rules: src/core/boss_moves.gd.
+## The moves are game design, not history. Outcomes follow the chronicles: Liu Hongcao, Sogetu and Liu Sheng die,
+## Omar is taken alive, Sun Shiyi flees.
 
 const Moves := preload("res://src/core/boss_moves.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
@@ -18,6 +19,10 @@ const SHOVE_R := 240.0
 const RAM_STAKE_TIDE := 0.85
 const INVULN := 1.5
 const CAPTURE_SHOW := 4.0
+const LAND_RAM_SPEED := 500.0
+const LAND_RAM_DMG := 18.0
+const SWEEP_DMG := 16.0
+const FLEE_SPEED := 190.0
 
 var run = null
 var rng := RandomNumberGenerator.new()
@@ -59,6 +64,8 @@ var _cap_pos := Vector2.ZERO
 var _cap_rot := 0.0
 var _cap_tex: Texture2D = null
 var _cap_h := 240.0
+var land := false
+var _fled := false
 
 
 func setup(r) -> void:
@@ -67,10 +74,11 @@ func setup(r) -> void:
 	var all: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
 	if all is Dictionary:
 		cfg = (all as Dictionary).get(str(run.ep.get("id", "")), {})
+	land = bool(cfg.get("land", false))
 
 
 func active() -> bool:
-	return not cfg.is_empty() and bool(run.tide_mode)
+	return not cfg.is_empty() and bool(run.tide_mode) != land
 
 
 func owns(e) -> bool:
@@ -83,9 +91,11 @@ func on_spawn(u) -> void:
 		return
 	var base := float(run.mode.get("boss", {}).get("hp", 0.0))
 	if base > 0.0:  # a ratio, so difficulty, heat and help multipliers still apply
-		var k := float(cfg["hp"]) / base
+		var k := float(cfg["hp"]) * Moves.hp_mul(cfg, str(run.get("weapon")), run.diff == "easy") / base
 		u.max_hp *= k
 		u.hp *= k
+		if u.has_meta("chl_hp"):  # Chi Lang rule noted the health before this: not a hit on the column
+			u.set_meta("chl_hp", u.hp)
 	_ship = u
 	_base_contact = u.contact_dmg
 	_prev_pos = u.position
@@ -116,7 +126,7 @@ func stuck_time(e, base: float) -> float:
 
 
 func phase_seconds(phase_name: String, base: float) -> float:
-	if not active() or run.boss == null or not is_instance_valid(run.boss):
+	if not active() or land or run.boss == null or not is_instance_valid(run.boss):
 		return base
 	return Moves.cycle_seconds(phase_name, base)
 
@@ -129,7 +139,7 @@ func update(delta: float) -> void:
 	if not active():
 		return
 	var pname := str(run.phase)
-	if run.boss_cycle and pname == "prep" and _prev_phase_name != "prep":
+	if not land and run.boss_cycle and pname == "prep" and _prev_phase_name != "prep":
 		run.stakes_left = maxi(run.stakes_left, mini(6, run._stake_cap()))  # never a fight without stakes
 	_prev_phase_name = pname
 	if _cap_t > 0.0:
@@ -159,7 +169,7 @@ func update(delta: float) -> void:
 		phase += 1
 		invuln_t = INVULN
 		_break_free(e)
-	if state == "act" and move == "ram" and not e.is_stuck():
+	if not land and state == "act" and move == "ram" and not e.is_stuck():
 		_ram_stakes(e)
 	_prev_pos = e.position
 	if e.is_stuck():
@@ -170,7 +180,8 @@ func update(delta: float) -> void:
 			snag_warn = 0.0
 			if run.bot:
 				print("BOT boss window %d phase=%d hp=%d alive=%.0f" % [windows, phase, int(e.hp), _age])
-		_snag_burst(e, delta)
+		if not land:  # on land only the hero's friend can stun him: that must stay a free opening
+			_snag_burst(e, delta)
 	elif _was_stuck:
 		snag_warn = 0.0
 		state = "idle"
@@ -186,6 +197,25 @@ func think(e, delta: float, goal: Node2D) -> Vector2:
 	var dist := to.length()
 	var dir := to / maxf(dist, 0.001)
 	var sail: float = e.speed * float(run.dm.get("speed", 1.0))
+	if land and (state == "idle"):
+		var r: Variant = run.get("rule")
+		if r != null and str(r.get("state")) == "march" and r.has_method("_alerted") and not r._alerted(e):
+			return r.enemy_desired(e, Vector2.ZERO, delta)  # Chi Lang: he marches into the ambush with his column
+		if e.has_meta("tt_leg") and e.hp >= e.max_hp and dist > 420.0:
+			return Vector2.ZERO  # Ngoc Hoi: he waits inside the fort
+		var walk := dir
+		var terrain: Variant = run.get("terrain")
+		if terrain != null and dist > 90.0:
+			walk = terrain.path_dir(e.position, goal.position)
+		if dist > 560.0 or goal != run.player and dist > e.radius + 20.0:
+			return walk * sail  # still on the way, or marching on the defended place
+		t -= delta
+		if t <= 0.0:
+			_start_move(e, goal, dist)
+			return Vector2.ZERO
+		if dist > 260.0:
+			return walk * sail
+		return dir.orthogonal() * sail * 0.35  # stands his ground: melee weapons can reach him
 	match state:
 		"idle":
 			if e.position.x > run.WW - 70.0:  # still entering the river
@@ -213,7 +243,7 @@ func think(e, delta: float, goal: Node2D) -> Vector2:
 			t -= delta
 			if move == "volley":
 				_volley_shots(e)
-			var v := aim * RAM_SPEED if move == "ram" else Vector2.ZERO
+			var v := aim * _ram_speed() if move == "ram" else Vector2.ZERO
 			if t <= 0.0:
 				_end_act(e)
 			return v
@@ -241,16 +271,15 @@ func on_kill(e, _from_ally: bool) -> void:
 	_ship = null
 	if _label != null:
 		_label.visible = false
-	var captured: bool = str(cfg.get("fate", "")) == "captured"
-	if captured:  # taken alive: the ship stays upright with a rope round it
+	var fate := str(cfg.get("fate", ""))
+	_fled = fate == "fled"
+	if fate == "captured" or _fled:  # taken alive: the ship stays upright with a rope round it; fled: he runs off
 		_cap_t = CAPTURE_SHOW
 		_cap_pos = e.position
-		_cap_rot = e.heading + PI * 0.5
+		_cap_rot = 0.0 if land else e.heading + PI * 0.5
 		_cap_tex = e.tex
 		_cap_h = e.tex_h
-		run._show_banner(Loc.t("bm_captured"), Loc.t("bm_captured_sub"))
-	else:
-		run._show_banner(Loc.t("bm_slain"), Loc.t("bm_slain_sub"))
+	run._show_banner(Loc.t("bm_" + fate), Loc.t(str(cfg.get("sub", ""))))
 	if run.bot:
 		print("BOT boss down fate=%s alive=%.0f windows=%d t=%.0f" % [cfg.get("fate", ""), _age, windows, run.time_total])
 
@@ -261,6 +290,11 @@ func bot_goal() -> Vector2:
 		return Vector2.INF
 	var e: Unit = run.boss
 	var p: Vector2 = run.player.position
+	var y_lo: float = _y_lo() + 30.0
+	var y_hi: float = _y_hi() - 30.0
+	if state == "warn" and move == "sweep" and p.distance_to(e.position) < Moves.SWEEP_R + 40.0:
+		var off_c: Vector2 = (p - e.position).normalized() if p.distance_to(e.position) > 1.0 else Vector2.LEFT
+		return e.position + off_c * (Moves.SWEEP_R + 90.0)
 	if (state == "warn" or state == "act") and move == "ram" or state == "warn" and move == "volley":
 		var rel: Vector2 = p - e.position
 		var side := aim.orthogonal()
@@ -269,7 +303,7 @@ func bot_goal() -> Vector2:
 		if rel.dot(aim) > -40.0 and absf(off) < reach:
 			var s := 1.0 if off >= 0.0 else -1.0
 			var out: Vector2 = p + side * s * (reach - absf(off) + 40.0)
-			if out.y < run._bank_top() + 30.0 or out.y > run._bank_bot() - 30.0:
+			if out.y < y_lo or out.y > y_hi:
 				out = p - side * s * (reach + absf(off) + 40.0)
 			return out
 	if state == "warn" and move == "rain":
@@ -277,7 +311,10 @@ func bot_goal() -> Vector2:
 			if p.distance_to(c) < RAIN_R + 30.0:
 				var away: Vector2 = (p - c).normalized() if p.distance_to(c) > 1.0 else Vector2.LEFT
 				return c + away * (RAIN_R + 70.0)
-	if e.is_stuck() or e.immune_t > 1.5 or run.tide >= RAM_STAKE_TIDE:
+	if land and str(run.get("weapon")) == "cheo":  # the oar has to get close
+		var near: Vector2 = e.position + (p - e.position).normalized() * (e.radius + 45.0)
+		return near
+	if land or e.is_stuck() or e.immune_t > 1.5 or run.tide >= RAM_STAKE_TIDE:
 		return Vector2.INF
 	var best := Vector2.INF
 	var best_d := INF
@@ -303,7 +340,7 @@ func _start_move(e: Unit, goal: Node2D, dist: float) -> void:
 		if not o.is_boss:
 			escorts += 1
 	move = Moves.pick(rng, phase, dist, last_move, int(cfg.get("rain_from", 2)),
-			escort_cd <= 0.0 and run.enemies.size() < 8, drum_cd <= 0.0 and escorts > 0)
+			escort_cd <= 0.0 and run.enemies.size() < 8, drum_cd <= 0.0 and escorts > 0, land)
 	last_move = move
 	ram_n = 0
 	drum_taken = 0.0
@@ -313,7 +350,7 @@ func _start_move(e: Unit, goal: Node2D, dist: float) -> void:
 			rain[0] = run.player.position
 			for i in range(1, rain.size()):
 				var q: Vector2 = run.player.position + Vector2.from_angle(TAU * i / 3.0 + rng.randf() * 1.5) * rng.randf_range(150.0, 260.0)
-				rain[i] = Vector2(clampf(q.x, 60.0, run.WW - 60.0), clampf(q.y, run._bank_top() + 30.0, run._bank_bot() - 30.0))
+				rain[i] = Vector2(clampf(q.x, 60.0, run.WW - 60.0), clampf(q.y, _y_lo() + 30.0, _y_hi() - 30.0))
 		"burst":
 			gap_center = rng.randf() * TAU
 		"escort":
@@ -326,7 +363,7 @@ func _start_move(e: Unit, goal: Node2D, dist: float) -> void:
 			if not _tipped:
 				_tipped = true
 				if is_instance_valid(Fx.main):
-					Fx.main.toast(Loc.t("bm_tip"), UI.GREEN)
+					Fx.main.toast(Loc.t("bm_land_tip" if land else "bm_tip"), UI.GREEN)
 			Sfx.play("horn", 0.6, 1.1)
 	_warn(Moves.warn_time(move, run.diff == "easy"))
 
@@ -349,14 +386,20 @@ func _start_act(e: Unit) -> void:
 	shots_done = 0
 	match move:
 		"ram":
-			e.contact_dmg = RAM_DMG
+			e.contact_dmg = LAND_RAM_DMG if land else RAM_DMG
 			_prev_pos = e.position
 		"rain":
 			for c in rain:
 				run._particle(c, Color(0.85, 0.9, 1.0, 0.9), 8)
 				if run.player.position.distance_to(c) < RAIN_R + run.player.radius * 0.5:
-					run._hurt_player(RAIN_DMG * float(run.dm.get("damage", 1.0)) * (HELPER_DMG if run.helper else 1.0))
-			Sfx.play("splash")
+					_hurt(RAIN_DMG)
+			Sfx.play("shoot" if land else "splash")
+		"sweep":
+			run._particle(e.position, Color(0.7, 0.55, 0.35, 0.95), 14)
+			if run.player.position.distance_to(e.position) < Moves.SWEEP_R + run.player.radius * 0.5:
+				_hurt(SWEEP_DMG)
+			Fx.shake(5.0)
+			Sfx.play("boom", 0.6, 0.8)
 		"burst":
 			_fire_burst(e)
 		"escort":
@@ -380,7 +423,23 @@ func _end_act(e: Unit) -> void:
 			t = Moves.DOUBLE_RAM_PAUSE
 			return
 	state = "recover"
-	t = Moves.recover_time(move)
+	t = Moves.LAND_CHARGE_REST if land and move == "ram" else Moves.recover_time(move)
+
+
+func _hurt(dmg: float) -> void:
+	run._hurt_player(dmg * float(run.dm.get("damage", 1.0)) * (HELPER_DMG if run.helper else 1.0))
+
+
+func _ram_speed() -> float:
+	return LAND_RAM_SPEED if land else RAM_SPEED
+
+
+func _y_lo() -> float:
+	return 40.0 if land else run._bank_top()
+
+
+func _y_hi() -> float:
+	return run.WH - 40.0 if land else run._bank_bot()
 
 
 ## Three lanes, four bolts each, spread over the act time.
@@ -445,10 +504,10 @@ func _break_free(e: Unit) -> void:
 		var dir := away.normalized() if away.length() > 1.0 else Vector2.LEFT
 		_shove_t = 0.25
 		_shove_v = dir * (SHOVE_R - away.length()) / _shove_t
-	var k := "bm_phase%d" % mini(phase, 3)
+	var k := ("bm_land_phase%d" if land else "bm_phase%d") % mini(phase, 3)
 	run._show_banner(Loc.t(k), Loc.t(k + "_sub"))
 	_say()
-	Sfx.play("horn", 1.0, 0.8)
+	Sfx.play("boss_phase")
 	Fx.shake(8.0)
 	if run.bot:
 		print("BOT boss phase=%d alive=%.0f" % [phase, _age])
@@ -466,7 +525,8 @@ func _say() -> void:
 	if run.bark_panel == null:
 		return
 	run.bark_pic.texture = Fx.tex("p_ong_su")
-	run.bark_text.text = "[b]" + Loc.t("bm_bark_who") + "[/b]\n" + Loc.both({"vi": _both("bm_bark_phase", "vi"), "en": _both("bm_bark_phase", "en")})
+	var key := "bm_land_bark" if land else "bm_bark_phase"
+	run.bark_text.text = "[b]" + Loc.t("bm_bark_who") + "[/b]\n" + Loc.both({"vi": _both(key, "vi"), "en": _both(key, "en")})
 	run.bark_panel.visible = true
 	run.bark_t = 5.5
 
@@ -519,13 +579,17 @@ func draw_overlay(o: Node2D) -> void:
 				for i in 3:
 					_draw_lane(o, p, aim.rotated(deg_to_rad(14.0 * (i - 1))), 520.0, 22.0, fill, red)
 			"ram":
-				_draw_lane(o, p, aim, RAM_SPEED * Moves.act_time("ram"), _ship.radius * 2.0, fill, red)
-				DrawKit.line_q(o, p, p + aim * RAM_SPEED * Moves.act_time("ram") * k, 10.0, Color(red, 0.7))
+				_draw_lane(o, p, aim, _ram_speed() * Moves.act_time("ram"), _ship.radius * 2.0, fill, red)
+				DrawKit.line_q(o, p, p + aim * _ram_speed() * Moves.act_time("ram") * k, 10.0, Color(red, 0.7))
 			"rain":
 				for c in rain:
 					DrawKit.disc(o, c, RAIN_R, fill)
 					DrawKit.disc(o, c, RAIN_R * k, fill)
 					_draw_ring(o, c, RAIN_R, red)
+			"sweep":
+				DrawKit.disc(o, p, Moves.SWEEP_R, fill)
+				DrawKit.disc(o, p, Moves.SWEEP_R * k, fill)
+				_draw_ring(o, p, Moves.SWEEP_R, red)
 			"burst":
 				_draw_burst(o, p, red)
 			"escort":
@@ -536,7 +600,7 @@ func draw_overlay(o: Node2D) -> void:
 				DrawKit.line_q(o, p + Vector2(-50, -90), p + Vector2(-50 + 100.0 * k, -90), 9.0, UI.GOLD)
 				DrawKit.line_q(o, p + Vector2(-50, -76), p + Vector2(-50 + 100.0 * clampf(drum_taken / Moves.DRUM_INTERRUPT, 0.0, 1.0), -76), 9.0, red)
 	elif state == "act" and move == "ram":
-		_draw_lane(o, p, aim, RAM_SPEED * maxf(t, 0.0), _ship.radius * 2.0, Color(red, 0.14), red)
+		_draw_lane(o, p, aim, _ram_speed() * maxf(t, 0.0), _ship.radius * 2.0, Color(red, 0.14), red)
 
 
 ## A filled lane with a dark rim and a coloured edge (readable without colour).
@@ -566,6 +630,16 @@ func _draw_burst(o: Node2D, p: Vector2, red: Color) -> void:
 
 
 func _draw_capture(o: Node2D) -> void:
+	if _fled:  # runs off the field, fading
+		var at_f := _cap_pos + Vector2(0.0, -FLEE_SPEED * (CAPTURE_SHOW - _cap_t))
+		var alpha := clampf(_cap_t / CAPTURE_SHOW, 0.0, 1.0)
+		var art: Variant = run.get("boss_art")
+		if art != null and art.draw_still(o, at_f, _cap_h, alpha):
+			return
+		if _cap_tex != null:
+			var fs := Vector2(_cap_tex.get_width(), _cap_tex.get_height()) * (_cap_h / float(_cap_tex.get_height()))
+			o.draw_texture_rect(_cap_tex, Rect2(at_f - fs * 0.5, fs), false, Color(1, 1, 1, alpha))
+		return
 	if _cap_tex != null:
 		var sz := Vector2(_cap_tex.get_width(), _cap_tex.get_height()) * (_cap_h / float(_cap_tex.get_height()))
 		o.draw_set_transform(_cap_pos, _cap_rot, Vector2.ONE)

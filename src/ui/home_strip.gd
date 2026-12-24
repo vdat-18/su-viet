@@ -38,6 +38,7 @@ static func _card(row: HBoxContainer, head: String, sub: String, cb: Callable) -
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.add_theme_font_size_override("font_size", UI.fs(17))
 	b.clip_text = false
+	b.name = "Card%d" % row.get_child_count()
 	row.add_child(b)
 	return b
 
@@ -88,6 +89,14 @@ static func build(parent: Control) -> Control:
 	_card(row, _s("hs_today"), _s("hs_today_sub"), func(): Fx.goto("today", {"back": "menu"}))
 	# 5. Game picker
 	_card(row, _s("hs_pick"), _s("hs_pick_sub"), func(): Fx.goto("game_picker", {"back": "menu"}))
+	# Cards past the screen edge are clipped, and Godot's arrow search skips those: chain them by hand.
+	sc.follow_focus = true
+	var cards := row.get_children()
+	for i in range(1, cards.size()):
+		var a := cards[i - 1] as Control
+		var b := cards[i] as Control
+		a.focus_neighbor_right = NodePath("../" + String(b.name))
+		b.focus_neighbor_left = NodePath("../" + String(a.name))
 	if parent != null:
 		parent.add_child(sc)
 	return sc

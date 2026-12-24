@@ -6,6 +6,8 @@ extends RefCounted
 ## Key codes are physical keycodes (like Fx._setup_input). Pad buttons are JOY_BUTTON_* ints.
 ## apply(data) rewrites only the keyboard and gamepad-button events of ACTIONS in the InputMap. Mouse buttons
 ## and stick axes stay as Fx set them, so run.gd needs no change.
+## "special" (the battle special): run.gd rebuilds it with Q for every battle, so apply() watches for the battle
+## node and applies the saved layout again once it is ready. Right mouse and the right trigger are not rebindable.
 ##
 ## Startup:   Keymap.apply_saved()   (after Fx has set up its default actions, i.e. any time after autoloads)
 ## Save keys: km_keys (Dictionary), km_pad (Dictionary), km_preset (String), km_touch_size ("s"/"m"/"l"),
@@ -17,17 +19,19 @@ const PRESETS := ["wasd", "arrows", "lefty"]
 const ESC := KEY_ESCAPE
 const TOUCH_SIZES := ["s", "m", "l"]
 const TOUCH_SCALE := {"s": 0.85, "m": 1.0, "l": 1.2}
+const RUN_SCRIPT := "res://src/game/run.gd"
 
 ## Every rebindable action, in the order the screen lists them.
 const ACTIONS := ["move_up", "move_down", "move_left", "move_right", "attack", "dash", "stake",
-	"cmd_follow", "cmd_hold", "cmd_charge", "pause"]
+	"cmd_follow", "cmd_hold", "cmd_charge", "pause",
+	"special"]  # last: on a clash in an old save the player's earlier binding keeps the key
 ## Player 2 (local co-op, src/game/coop.gd). Keyboard only here; player 2's gamepad (device 1) is fixed: left stick, X attack, A dash.
 ## Stored in the same "keys" dictionary as the actions above (old saves without them get the defaults) and conflict-checked
 ## only against each other (P1 and P2 may both have the arrow keys saved; apply(data, true) drops them from P1 during co-op).
 ## Shift / Ctrl codes bound to a P2 action mean the RIGHT key (apply sets the key location), and P1 gets the LEFT one.
-const ACTIONS_P2 := ["p2_up", "p2_down", "p2_left", "p2_right", "p2_attack", "p2_dash"]
+const ACTIONS_P2 := ["p2_up", "p2_down", "p2_left", "p2_right", "p2_attack", "p2_dash", "p2_special"]
 ## Actions with a rebindable gamepad button (movement stays on the left stick).
-const PAD_ACTIONS := ["attack", "dash", "stake", "cmd_follow", "cmd_hold", "cmd_charge", "pause"]
+const PAD_ACTIONS := ["attack", "dash", "stake", "cmd_follow", "cmd_hold", "cmd_charge", "pause", "special"]
 ## Keys that can never be bound to anything (Esc is pause + back, F11 is full screen, Delete / Backspace clear a slot).
 const BLOCKED := [KEY_ESCAPE, KEY_F11, KEY_DELETE, KEY_BACKSPACE, KEY_F12, KEY_PRINT]
 const PAD_NAMES := ["A", "B", "X", "Y", "Back", "Guide", "Start", "L3", "R3", "LB", "RB", "D-pad up", "D-pad down", "D-pad left", "D-pad right"]
@@ -49,7 +53,7 @@ static func text(key: String) -> String:
 
 static func p2_defaults() -> Dictionary:
 	return {"p2_up": [KEY_UP, 0], "p2_down": [KEY_DOWN, 0], "p2_left": [KEY_LEFT, 0], "p2_right": [KEY_RIGHT, 0],
-		"p2_attack": [KEY_ENTER, KEY_CTRL], "p2_dash": [KEY_SHIFT, KEY_KP_0]}
+		"p2_attack": [KEY_ENTER, KEY_CTRL], "p2_dash": [KEY_SHIFT, KEY_KP_0], "p2_special": [KEY_SLASH, KEY_KP_1]}
 
 
 static func is_p2(action: String) -> bool:
@@ -63,7 +67,8 @@ static func act_label(action: String) -> String:
 
 static func default_pad() -> Dictionary:
 	return {"attack": JOY_BUTTON_X, "dash": JOY_BUTTON_A, "stake": JOY_BUTTON_B, "pause": JOY_BUTTON_START,
-		"cmd_follow": JOY_BUTTON_LEFT_SHOULDER, "cmd_hold": JOY_BUTTON_Y, "cmd_charge": JOY_BUTTON_RIGHT_SHOULDER}
+		"cmd_follow": JOY_BUTTON_LEFT_SHOULDER, "cmd_hold": JOY_BUTTON_Y, "cmd_charge": JOY_BUTTON_RIGHT_SHOULDER,
+		"special": -1}  # the right trigger always works (run.gd); a button here is an extra
 
 
 ## A preset's keyboard layout. "wasd" is the default (it matches what Fx sets up).
@@ -83,6 +88,7 @@ static func preset_data(preset: String) -> Dictionary:
 	k["cmd_hold"] = [KEY_2, 0]
 	k["cmd_charge"] = [KEY_3, 0]
 	k["pause"] = [ESC, KEY_P]
+	k["special"] = [KEY_Q, 0]
 	k.merge(p2_defaults())
 	return {"keys": k, "pad": default_pad()}
 
@@ -309,7 +315,7 @@ static func from_dict(raw: Variant) -> Dictionary:
 
 static func _ensure(action: String) -> void:
 	if not InputMap.has_action(action):
-		InputMap.add_action(action, 0.3)
+		InputMap.add_action(action, 0.5 if action == "special" else 0.3)  # 0.5: the trigger, as in run.gd
 
 
 const MODIFIERS := [KEY_SHIFT, KEY_CTRL, KEY_ALT, KEY_META]
@@ -319,6 +325,7 @@ const MODIFIERS := [KEY_SHIFT, KEY_CTRL, KEY_ALT, KEY_META]
 ## coop = true (a two-player battle): player 1 loses every key player 2 uses (a modifier key becomes the LEFT one) and
 ## listens to gamepad device 0 only; call apply_saved() when the battle ends to go back to the normal layout.
 static func apply(data: Dictionary, coop: bool = false) -> void:
+	_watch_battles()
 	sanitize(data)
 	var p2_codes: Array = []
 	if coop:
@@ -349,6 +356,22 @@ static func apply(data: Dictionary, coop: bool = false) -> void:
 			for e in InputMap.action_get_events(a):
 				if e is InputEventJoypadMotion:
 					(e as InputEventJoypadMotion).device = 0
+
+
+static func _watch_battles() -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree != null and not tree.node_added.is_connected(_on_node_added):
+		tree.node_added.connect(_on_node_added)
+
+
+static func _on_node_added(n: Node) -> void:
+	var s := n.get_script() as Script
+	if s != null and s.resource_path == RUN_SCRIPT:
+		n.ready.connect(_on_battle_ready.bind(n), CONNECT_ONE_SHOT)
+
+
+static func _on_battle_ready(run: Node) -> void:
+	apply(load_saved(), run.get("coop") != null)
 
 
 # ---- save
@@ -413,5 +436,8 @@ static func set_touch_left_handed(on: bool) -> void:
 static func pad_layout_lines(data: Dictionary) -> Array:
 	var out: Array = [text("km_pad_stick")]
 	for a in PAD_ACTIONS:
-		out.append("%s: %s" % [pad_name(pad_of(data, a)), text("km_act_" + a)])
+		var b := pad_name(pad_of(data, a))
+		if a == "special":
+			b = "RT" if pad_of(data, a) < 0 else "RT / " + b
+		out.append("%s: %s" % [b, text("km_act_" + a)])
 	return out

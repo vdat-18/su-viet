@@ -7,6 +7,7 @@ const SCENES := {
 	"story": "res://src/ui/story.gd",
 	"run": "res://src/game/run.gd",
 	"results": "res://src/ui/results.gd",
+	"mastery": "res://src/ui/mastery.gd",
 	"codex": "res://src/ui/codex.gd",
 	"tutor": "res://src/ui/tutor_screen.gd",
 	"settings": "res://src/ui/settings.gd",
@@ -162,6 +163,7 @@ const SCENES := {
 	"quests": "res://src/ui/quests.gd",
 	"grade": "res://src/ui/grade.gd",
 	"kidstory": "res://src/ui/kidstory.gd",
+	"vo_duong": "res://src/ui/vo_duong.gd",
 }
 const Playtime := preload("res://src/core/playtime.gd")
 const Keymap := preload("res://src/core/keymap.gd")

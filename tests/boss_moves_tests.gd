@@ -11,6 +11,10 @@ var WH := 720.0
 var ep := {}
 var mode := {}
 var tide_mode := true
+var land := false
+var weapon := ""
+var rule: Node = null
+var terrain: Node = null
 var diff := "normal"
 var dm := {"speed": 1.0, "damage": 1.0}
 var helper := false
@@ -45,6 +49,8 @@ func _bank_top(): return 100.0
 func _bank_bot(): return 620.0
 """
 
+const LAND := ["ep16_diephong_mongnguyen", "ep18_lamson1418", "ep21_quangtrung1789"]
+
 var M: GDScript
 var Boss: GDScript
 var Stub: GDScript
@@ -66,7 +72,7 @@ func _initialize() -> void:
 	Stub.source_code = STUB
 	Stub.reload()
 	var tests: Array[Callable] = [test_thresholds, test_gate_pure, test_no_repeat, test_warnings, test_gaps_and_stuck,
-		test_move_sets, test_burst_gap, test_active_only_two_episodes, test_hp_and_gate_module, test_cycle_and_retreat,
+		test_move_sets, test_burst_gap, test_active_only_listed_episodes, test_land_fights, test_weapon_hp, test_hp_and_gate_module, test_cycle_and_retreat,
 		test_stakes_guarantee, test_ram_into_stake, test_snagged_is_not_idle, test_fight_runs, test_strings_and_data]
 	for c in tests:
 		var errs: Array = c.call()
@@ -83,6 +89,9 @@ func _initialize() -> void:
 func _fight(ep_id: String) -> Array:  # [run, module, ship]
 	var run: Node = Stub.new()
 	root.add_child(run)
+	if LAND.has(ep_id):
+		run.tide_mode = false
+		run.land = true
 	var hp := 650.0 if ep_id == "ep11_bachdang938" else 700.0
 	run.ep = {"id": ep_id}
 	run.mode = {"boss": {"hp": hp}}
@@ -125,6 +134,46 @@ func _step(run: Node, mod: Node2D, e, dt: float) -> void:
 		e.vel = mod.think(e, dt, run.player)
 		e.position += e.vel * dt
 		e.position = e.position.clamp(Vector2(30, 160), Vector2(1400, 560))
+
+
+func test_weapon_hp() -> Array:
+	var cfg := {"weapon_hp": {"giao": 1.5}}
+	if M.hp_mul(cfg, "giao", false) != 1.5 or M.hp_mul(cfg, "cung", false) != 1.0 or not is_equal_approx(M.hp_mul(cfg, "giao", true), 1.5 * M.EASY_HP):
+		return ["hp_mul"]
+	return []
+
+
+## Land commanders: no tide, no stakes; charge and sweep, three phases, the chronicle outcome.
+func test_land_fights() -> Array:
+	var e: Array = []
+	for id in LAND:
+		var f := _fight(id)
+		var run: Node = f[0]
+		var mod: Node2D = f[1]
+		var ship: Node2D = f[2]
+		ship.armor = 0.0
+		run.stakes_left = 0
+		if not mod.active() or mod.phase_seconds("ebb", 22.0) != 22.0:
+			e.append(id + " not active or timing changed")
+		var seen := {}
+		for i in 12000:
+			run.player.position = ship.position + Vector2.from_angle(i * 0.004) * 200.0
+			_step(run, mod, ship, 0.05)
+			seen[mod.move] = true
+			if i % 10 == 9:
+				ship.hp -= mod.clamp_damage(ship, 8.0)
+			if ship.hp <= 0.0:
+				break
+		if ship.hp > 0.0 or mod.phase != 3 or not (seen.has("sweep") and seen.has("ram") and seen.has("burst")):
+			e.append("%s phase %d hp %s moves %s" % [id, mod.phase, ship.hp, seen.keys()])
+		if run.stakes_left != 0 or run.impales != 0 or run.hurts == 0:
+			e.append("%s stakes %d impales %d hurts %d" % [id, run.stakes_left, run.impales, run.hurts])
+		mod.on_kill(ship, false)
+		var fled: bool = id == "ep21_quangtrung1789"
+		if mod._fled != fled or str(run.banners.back()) != root.get_node("Loc").t("bm_fled" if fled else "bm_slain"):
+			e.append("%s ending %s" % [id, run.banners.back()])
+		run.free()
+	return e
 
 
 func test_thresholds() -> Array:
@@ -209,9 +258,9 @@ func test_burst_gap() -> Array:
 	return []
 
 
-func test_active_only_two_episodes() -> Array:
+func test_active_only_listed_episodes() -> Array:
 	var e: Array = []
-	for id in ["ep11_bachdang938", "ep17_bachdang1288", "ep05_batrieu", "ep21_quangtrung1789"]:
+	for id in ["ep11_bachdang938", "ep17_bachdang1288", "ep05_batrieu", "ep15_lythuongkiet1077"]:
 		var f := _fight(id)
 		var want: bool = id.contains("bachdang")
 		if f[1].active() != want or f[1].owns(f[2]) != want:
@@ -363,8 +412,13 @@ func test_strings_and_data() -> Array:
 		if str(strings[k].get("vi", "")) == "" or str(strings[k].get("en", "")) == "":
 			e.append("string %s misses a language" % k)
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://src/data/bosses.json"))
-	if data.keys() != ["ep11_bachdang938", "ep17_bachdang1288"]:
+	var fates := {"ep11_bachdang938": "slain", "ep17_bachdang1288": "captured", "ep16_diephong_mongnguyen": "slain",
+		"ep18_lamson1418": "slain", "ep21_quangtrung1789": "fled"}
+	if data.size() != fates.size():
 		e.append("bosses.json keys %s" % [data.keys()])
-	if data["ep11_bachdang938"]["fate"] != "slain" or data["ep17_bachdang1288"]["fate"] != "captured":
-		e.append("outcomes contradict the chronicles")
+	for id in fates:
+		if str(data.get(id, {}).get("fate", "")) != fates[id]:
+			e.append(id + ": outcome contradicts the chronicles")
+		if not strings.has(str(data.get(id, {}).get("sub", ""))):
+			e.append(id + ": missing defeat line")
 	return e

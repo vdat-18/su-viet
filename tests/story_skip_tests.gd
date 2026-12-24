@@ -1,0 +1,55 @@
+extends SceneTree
+## A new player reaches the first battle with one press, and the skipped story stays readable.
+## Run:  bash tools/godot.sh --headless --path . -s res://tests/story_skip_tests.gd --quit-after 3000
+
+var _fail := 0
+
+
+func _initialize() -> void:
+	await process_frame
+	var fx: Node = root.get_node("Fx")
+	var data: Node = root.get_node("Data")
+	var loc: Node = root.get_node("Loc")
+	var main: Node = (load("res://src/main.gd") as GDScript).new()
+	root.add_child(main)
+	await process_frame
+	var first := str(data.next_episode()["id"])
+	for c: Array in [[{"beats": "prologue", "then": "play_next"}, "button"],
+			[{"beats": "prologue", "then": "play_next"}, "esc"],
+			[{"episode": first, "beats": "intro", "then": "run"}, "button"]]:
+		fx.goto("story", c[0])
+		await create_timer(0.7).timeout
+		var n: Control = main.current
+		var b: Button = n._skip
+		_check(b.text == loc.t("btn_skip_story"), "label " + b.text)
+		_check(b.focus_mode == Control.FOCUS_ALL and b.is_visible_in_tree(), "focusable")
+		_check(n.get_node(n.focus_next) == b, "Tab reaches it")
+		if c[1] == "button":
+			b.pressed.emit()
+		else:
+			var ev := InputEventAction.new()
+			ev.action = "ui_cancel"
+			ev.pressed = true
+			n._unhandled_input(ev)
+		await create_timer(0.7).timeout
+		_check(main.current.get_script().resource_path.ends_with("run.gd"), "battle after " + str(c))
+		_check(str(main.current.args.get("episode", "")) == first, "first episode")
+	# history is still there
+	fx.goto("listen", {})
+	await create_timer(0.7).timeout
+	var listen: Node = main.current
+	for id in ["_prologue", first]:
+		var k: int = listen.find_entry(id)
+		_check(k >= 0 and not listen.entries[k]["locked"], "readable " + id)
+	# other ways into a story keep the plain Skip
+	fx.goto("story", {"episode": first, "beats": "intro", "then": "watch"})
+	await create_timer(0.7).timeout
+	_check(main.current._skip.text == loc.t("btn_skip"), "plain skip when watching")
+	print("---- story skip: %d failed" % _fail)
+	quit(0 if _fail == 0 else 1)
+
+
+func _check(ok: bool, msg: String) -> void:
+	if not ok:
+		_fail += 1
+		print("FAIL  " + msg)

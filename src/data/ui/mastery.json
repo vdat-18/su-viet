@@ -1,0 +1,17 @@
+{
+  "mst_btn": {"vi": "Thành tích & Tướng địch", "en": "Mastery & Commanders"},
+  "mst_title": {"vi": "Thành tích & Tướng địch", "en": "Mastery & Commanders"},
+  "mst_tab_cmd": {"vi": "Tướng địch %d/%d", "en": "Commanders %d/%d"},
+  "mst_tab_wpn": {"vi": "Vũ khí", "en": "Weapons"},
+  "mst_note": {"vi": "Thắng trong game không phải là lịch sử. Số phận dưới đây là điều sách sử hoặc truyền thuyết kể.", "en": "Winning in the game is not history. The fate below is what history books or legends say."},
+  "mst_empty": {"vi": "Chưa có tướng nào. Thắng một trận trong dòng thời gian để thêm vào đây.", "en": "No commanders yet. Win a battle on the timeline to add one here."},
+  "mst_codex": {"vi": "Xem sổ sử", "en": "Open codex"},
+  "mst_wins": {"vi": "Trận thắng: %d", "en": "Battles won: %d"},
+  "mst_combo": {"vi": "Chuỗi đòn cao nhất: %d", "en": "Best combo: %d"},
+  "mst_dodges": {"vi": "Né hoàn hảo: %d", "en": "Perfect dodges: %d"},
+  "mst_new": {"vi": "Dấu thành thạo mới: %s - %s", "en": "New mastery mark: %s - %s"},
+  "mst_m_first_win": {"vi": "Thắng trận đầu", "en": "First victory"},
+  "mst_m_win5": {"vi": "Thắng 5 trận", "en": "Five victories"},
+  "mst_m_combo20": {"vi": "Chuỗi 20 đòn", "en": "20-hit combo"},
+  "mst_m_dodge10": {"vi": "10 lần né hoàn hảo", "en": "10 perfect dodges"}
+}

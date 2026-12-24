@@ -168,8 +168,7 @@ func _lesson_section(vb: VBoxContainer) -> void:
 		var full := "%s  -  %s" % [Loc.pick(ep.get("year", "")), Loc.pick(ep.get("title", ""))]
 		var cb := _check(full, sel.has(str(ep["id"])))
 		cb.custom_minimum_size = Vector2(565, 46)
-		cb.clip_text = true
-		cb.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		cb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # long titles wrap: touch has no tooltip
 		cb.tooltip_text = full
 		_checks[str(ep["id"])] = cb
 		grid.add_child(cb)
@@ -248,6 +247,7 @@ func _import_section(vb: VBoxContainer) -> void:
 	vb.add_child(UI.label(Loc.t("t_import_hint"), 22, UI.INDIGO))
 	vb.add_child(UI.label(Loc.t("t_private_note"), 17, Color(UI.INK, 0.7)))
 	_paste = TextEdit.new()
+	_paste.tab_input_mode = false
 	_paste.custom_minimum_size = Vector2(0, 190)
 	_paste.placeholder_text = "LAN-A4SY4-R30A7\nMINH-....."
 	_paste.add_theme_font_size_override("font_size", 24)

@@ -31,6 +31,9 @@ var knock := Vector2.ZERO
 var merit := 1
 var land := false
 var is_boss := false
+const HAZARD_R := 170.0        # radius of a hazard boss's area attack
+var art = null                 # boss_art.gd: draws this boss itself (draw_boss returns true)
+var art_drawn := false
 var phase := 0
 var charge_t := 0.0
 var charge_dir := Vector2.ZERO
@@ -92,7 +95,7 @@ func is_stuck() -> bool:
 
 ## Soft ground shadow so a standing character does not float. Drawn by DrawKit.Shadows.
 func draw_shadow(ci: CanvasItem) -> void:
-	if land and tex:
+	if land and tex and not art_drawn:
 		_shadow_oval(ci, tex_h * 0.3)
 
 
@@ -111,7 +114,10 @@ func _draw() -> void:
 	if is_stuck():
 		tilt = sin(Time.get_ticks_msec() * 0.03) * 0.06
 	var sq := Vector2(1.18, 0.85) if squash_t > 0.0 else Vector2.ONE
-	if land and tex:
+	art_drawn = art != null and art.has_method("draw_boss") and bool(art.draw_boss(self, self))
+	if art_drawn:
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	elif land and tex:
 		# standing character art: keep it upright, face left/right, and bob while walking
 		if absf(cos(heading)) > 0.15:
 			face = -1.0 if cos(heading) < 0.0 else 1.0
@@ -119,7 +125,9 @@ func _draw() -> void:
 		draw_set_transform(Vector2(0, -bob), tilt, Vector2(face, 1.0) * sq)
 	else:
 		draw_set_transform(Vector2.ZERO, rot + tilt, sq)
-	if tex:
+	if art_drawn:
+		pass
+	elif tex:
 		var s := tex_h / float(tex.get_height())
 		var sz := Vector2(tex.get_width(), tex.get_height()) * s
 		draw_texture_rect(tex, Rect2(-sz * 0.5, sz), false, col)
@@ -147,10 +155,11 @@ func _draw() -> void:
 func _draw_telegraph(a: float) -> void:
 	var red: Color = Pal.pick("bad", Color(0.85, 0.15, 0.1))
 	var k := 1.0 - clampf(wind_t / maxf(wind_max, 0.01), 0.0, 1.0)
-	if wind_kind == "heavy":
-		DrawKit.disc(self, Vector2.ZERO, CombatLogic.SLAM_R * k, Color(red, 0.28 * a))
-		DrawKit.circle_line(self, Vector2.ZERO, CombatLogic.SLAM_R, Color(0.1, 0.05, 0.02, 0.7 * a), 5.0, 32)
-		DrawKit.circle_line(self, Vector2.ZERO, CombatLogic.SLAM_R, Color(red, 0.95 * a), 2.5, 32)
+	if wind_kind == "heavy" or wind_kind == "hazard":
+		var r := HAZARD_R if wind_kind == "hazard" else CombatLogic.SLAM_R
+		DrawKit.disc(self, Vector2.ZERO, r * k, Color(red, 0.28 * a))
+		DrawKit.circle_line(self, Vector2.ZERO, r, Color(0.1, 0.05, 0.02, 0.7 * a), 5.0, 32)
+		DrawKit.circle_line(self, Vector2.ZERO, r, Color(red, 0.95 * a), 2.5, 32)
 	else:
 		var to := aim_at - position
 		var locked := wind_t <= CombatLogic.AIM_LOCK

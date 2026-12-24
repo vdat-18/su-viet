@@ -186,7 +186,7 @@ func test_keymap_compat(errs: Array) -> void:
 	K.set_key(d2, "p2_dash", 0, KEY_M)
 	var back: Dictionary = K.from_dict(JSON.parse_string(JSON.stringify(K.to_dict(d2))))
 	_eq(errs, K.key_of(back, "p2_dash", 0), KEY_M, "p2 round trip")
-	_eq(errs, K.ACTIONS.size(), 11, "P1 action list unchanged")
+	_eq(errs, K.ACTIONS.size(), 12, "P1 actions: 11 plus special")
 
 
 func test_keymap_conflict(errs: Array) -> void:

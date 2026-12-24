@@ -12,5 +12,15 @@
 	"bm_slain": {"vi": "Chủ tướng tử trận", "en": "The commander has fallen"},
 	"bm_captured": {"vi": "Bắt sống", "en": "Taken alive"},
 	"bm_captured_sub": {"vi": "Ô Mã Nhi bị bắt sống", "en": "Omar is taken prisoner"},
-	"bm_slain_sub": {"vi": "Lưu Hoằng Tháo tử trận", "en": "Liu Hongcao died in the battle"}
+	"bm_slain_sub": {"vi": "Lưu Hoằng Tháo tử trận", "en": "Liu Hongcao died in the battle"},
+	"bm_fled": {"vi": "Chủ tướng bỏ chạy", "en": "The commander flees"},
+	"bm_toado_sub": {"vi": "Toa Đô bị giết (1285)", "en": "Sogetu was killed (1285)"},
+	"bm_lieuthang_sub": {"vi": "Liễu Thăng tử trận (1427)", "en": "Liu Sheng was killed (1427)"},
+	"bm_tonsinghi_sub": {"vi": "Tôn Sĩ Nghị bỏ chạy (1789)", "en": "Sun Shiyi fled (1789)"},
+	"bm_land_tip": {"vi": "Né khỏi vùng đỏ, rồi đánh khi tướng địch đang thở dốc!", "en": "Step out of the red area, then strike while the commander is winded!"},
+	"bm_land_phase2": {"vi": "Chủ tướng gọi quân tiếp ứng!", "en": "The commander rallies his men!"},
+	"bm_land_phase2_sub": {"vi": "Coi chừng trống thúc", "en": "Watch for the war drum"},
+	"bm_land_phase3": {"vi": "Trận chiến quyết liệt!", "en": "The fight turns fierce!"},
+	"bm_land_phase3_sub": {"vi": "Tìm khe hở trong vòng tên", "en": "Find the gap in the ring of arrows"},
+	"bm_land_bark": {"vi": "Đừng vội. Thấy vùng đỏ thì né, chờ tướng địch hết đà rồi hãy đánh!", "en": "No hurry. Dodge the red areas, and strike when the commander runs out of breath!"}
 }

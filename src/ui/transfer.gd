@@ -82,6 +82,7 @@ func _import_section(vb: VBoxContainer) -> void:
 func _box(editable: bool) -> TextEdit:
 	var t := TextEdit.new()
 	t.editable = editable
+	t.tab_input_mode = false  # Tab moves on instead of typing a tab (keyboard trap)
 	t.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 	t.custom_minimum_size = Vector2(0, 110)
 	t.add_theme_font_size_override("font_size", UI.fs(16))

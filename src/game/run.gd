@@ -18,6 +18,10 @@ const RISE_TIME := 20.0
 const HELPER_DMG := 0.8      # Ông Sử's help: enemy damage x0.8, enemy hp x0.9
 const HELPER_HP := 0.9
 const HIGH_TIME := 5.0
+const HAZARD_WIND := 0.9      # hazard boss (storm, flood...): warning before its area attack
+const LUNGE_WIND := 0.7       # ... and before its lunge
+const BOSS_STALL := 5.0       # seconds without getting closer before a boss breaks through walls
+const BOSS_LEAP := 2.5
 const EBB_TIME := 22.0
 const WEAPONS := {
 	"cung": {"rate": 0.27, "dmg": 12.0, "speed": 760.0, "pierce": 0, "life": 0.95, "melee": false},
@@ -56,6 +60,7 @@ var coach = null              # coach.gd: one-time tactical tips during battle
 var mut = null                # mutators.gd: only when args has "mutators" (challenge mode, see docs/modules.md)
 var boons = null              # boons.gd: build-defining upgrade cards (hook contract: docs/modules.md)
 var bossctl = null            # flagship_boss.gd: owns some bosses (think, damage gate, timing)
+var boss_art = null           # boss_art.gd (optional): own drawing for a boss; its hazard bosses never shoot
 var watch = null              # target_watch.gd: shows the health of the defend target
 # combat feel (rules: src/core/combat_logic.gd)
 var chain := 0                # attacks in the current finisher chain
@@ -354,6 +359,10 @@ func _ready() -> void:
 	weapon = str(Save.get_v("weapon", "cung"))
 	if not (Save.get_v("unlocks") as Array).has(weapon):
 		weapon = "cung"
+	if bot:  # bot / QA: --weapon=cheo
+		for a in OS.get_cmdline_user_args():
+			if str(a).begins_with("--weapon=") and WEAPONS.has(str(a).get_slice("=", 1)):
+				weapon = str(a).get_slice("=", 1)
 	stakes_left = _stake_cap()
 	if not short and not boss_only:
 		Save.set_v("runs", int(Save.get_v("runs", 0)) + 1)
@@ -750,6 +759,8 @@ func _bot_move() -> Vector2:
 	for e: Unit in enemies:  # get out of a winding heavy's circle
 		if e.wind_t > 0.0 and e.wind_kind == "heavy" and e.position.distance_to(player.position) < CL.SLAM_R + player.radius + 20.0:
 			return (player.position - e.position).normalized()
+		if e.wind_t > 0.0 and e.wind_kind == "hazard" and e.position.distance_to(player.position) < Unit.HAZARD_R + player.radius + 20.0:
+			return (player.position - e.position).normalized()
 	if phase == "prep" and tide_mode:
 		var tgt := Vector2(640.0 + (_bot_i % 2) * 70.0, 150.0 + (_bot_i % 8) * 62.0)
 		if player.position.distance_to(tgt) < 26.0:
@@ -991,6 +1002,9 @@ func _cycle_done() -> void:
 	if army:
 		army.on_wave_end()
 	Save.add_merit(0)
+	if cycle == 1 and str(ep.get("id", "")) == str(Data.episodes[0]["id"]):
+		_open_upgrades()  # first battle: keep the pace, the first quiz comes after wave 2
+		return
 	state = "quiz"
 	_open_quiz()
 
@@ -1372,6 +1386,7 @@ func _player_attack(strike := false) -> void:
 	var fin := CL.is_finisher(chain, every)
 	if fin:
 		chain = 0
+		Sfx.play("finisher")
 		if Save.get_v("shake", true) and not Save.get_v("low_fx", false):
 			cam_kick = dir * CL.KICK
 	var mult := float(f["dmg"]) if fin else 1.0
@@ -1450,6 +1465,8 @@ func _shift_player(step: Vector2) -> void:
 func _gain_meter(amount: float) -> void:
 	var was := CL.meter_full(meter)
 	meter = CL.meter_add(meter, amount * float(_boon("meter_mul", 1.0)))
+	if not was and CL.meter_full(meter):
+		Sfx.play("special_ready")
 	if not was and CL.meter_full(meter) and not bot and Fx.main != null and Save.mark_seen("tip_special"):
 		Fx.main.toast(Loc.t("cmb_tip_special_t" if hud_touchy else "cmb_tip_special"), UI.GREEN)
 
@@ -1482,7 +1499,7 @@ func _use_special() -> void:
 				var p := _hero_proj(dir.rotated(-arc * 0.5 + arc * i / float(CL.ARROWS - 1)), float(WEAPONS["cung"]["speed"]), CL.ARROW_DMG * float(mods["dmg"]), info)
 				p.pierce = 1
 				p.color = Color(0.95, 0.68, 0.1)
-			Sfx.play("shoot", 1.0, 0.6)
+			Sfx.play("arrow_rain")
 		"giao":
 			sp_t = CL.LUNGE_TIME
 			sp_dir = dir
@@ -1490,8 +1507,9 @@ func _use_special() -> void:
 			sp_hit.clear()
 			dash_t = 0.0
 			player.immune_t = maxf(player.immune_t, CL.LUNGE_TIME + 0.05)
-			Sfx.play("dash", 1.0, 0.7)
+			Sfx.play("spear_charge")
 		"cheo":
+			Sfx.play("oar_sweep")
 			var kb := CL.SWEEP_KNOCK * float(_boon("knock_mul", 1.0))
 			swing_t = 0.18
 			swing_dir = dir
@@ -1638,6 +1656,13 @@ func _spawn(kind: String, at: Vector2 = Vector2.INF) -> void:
 		u.tex = Fx.tex("spr_boss_" + str(ep.get("id", "")))  # an episode's own boss art, when it exists
 		if u.tex == null:
 			u.tex = Fx.tex("spr_land_boss") if land and Fx.tex("spr_land_boss") else Fx.tex("spr_boss")
+		if boss_art == null:
+			boss_art = _attach("res://src/game/boss_art.gd")
+		var eid := str(ep.get("id", ""))
+		if boss_art != null and boss_art.has_method("active") and bool(boss_art.active(eid)):
+			u.art = boss_art
+		if boss_art != null and boss_art.has_method("is_hazard") and bool(boss_art.is_hazard(eid)):
+			u.set_meta("hazard", true)
 		boss_seen = true
 		boss = u
 		boss_spawned = true
@@ -1751,7 +1776,7 @@ func _update_enemies(delta: float) -> void:
 		var to: Vector2 = goal.position - e.position
 		var dist := to.length()
 		var dir := to / maxf(dist, 0.001)
-		if terrain and (WW > W or WH > H) and dist > 90.0 and not e.is_boss:
+		if terrain and (WW > W or WH > H) and dist > 90.0:
 			dir = terrain.path_dir(e.position, goal.position, e.get_instance_id())  # go round walls through their gates
 		var desired := Vector2.ZERO
 		var owned: bool = e.is_boss and _boss_owns(e) and bossctl.has_method("think")
@@ -1818,6 +1843,9 @@ func _update_enemies(delta: float) -> void:
 				"boss":
 					desired = dir * spd * (1.25 if e.hp < e.max_hp * 0.33 else 1.0)
 					_boss_ai(e, delta, goal)
+					if e.wind_t > 0.0:
+						desired = Vector2.ZERO  # hazard boss: planted while the warning shows
+						e.vel = Vector2.ZERO
 			if line_rule and (e.kind == "light" or e.kind == "heavy"):
 				# they are not after the player: they want to get across the river line
 				desired = Vector2(sin(e.ai_t * 2.2 + e.position.x * 0.01) * 0.3, 1.0).normalized() * spd * 0.55
@@ -1844,6 +1872,9 @@ func _update_enemies(delta: float) -> void:
 			e.vel = e.vel.lerp(desired, clampf(delta * 3.0, 0.0, 1.0)) if not e.is_stuck() else Vector2.ZERO
 		else:
 			e.vel = desired
+		var leaping: bool = e.is_boss and not owned and _boss_leap(e, delta, dist, desired)
+		if leaping:  # no progress for a while: break straight through whatever is in the way
+			e.vel = to / maxf(dist, 0.001) * e.speed * 1.6 * float(dm["speed"])
 		var smul: float = terrain.speed_mul(e.position) if terrain else 1.0
 		if rule and rule.has_method("enemy_speed_mul"):
 			smul *= float(rule.enemy_speed_mul(e))
@@ -1851,9 +1882,9 @@ func _update_enemies(delta: float) -> void:
 			smul *= 0.6 if e.is_boss else 0.45
 		var pos_before: Vector2 = e.position
 		e.position += (e.vel * smul + e.knock) * delta
-		if terrain and not routing:
+		if terrain and not routing and not leaping:
 			e.position = terrain.push_out(e.position, e.radius * 0.8)
-		if not routing and not owned and not e.is_stuck() and not e.retreating and dist > 120.0 and desired.length() > 20.0 and e.charge_t <= 0.0:
+		if not routing and not owned and not leaping and not e.is_stuck() and not e.retreating and dist > 120.0 and desired.length() > 20.0 and e.charge_t <= 0.0:
 			# stuck detector: a soldier pushing straight into a rock slides nowhere. After ~1.5 s without
 			# progress it sidesteps (alternating side) for a moment, which gets it round the obstacle.
 			var nudge_t: float = float(e.get_meta("nudge_t", 0.0))
@@ -1922,12 +1953,59 @@ func _update_enemies(delta: float) -> void:
 					b.position -= push
 
 
+## True while a boss that could not get closer to its goal is leaping over the walls. Keeps every run finishable.
+func _boss_leap(e: Unit, delta: float, dist: float, desired: Vector2) -> bool:
+	var leap: float = e.get_meta("leap_t", 0.0)
+	if leap > 0.0:
+		e.set_meta("leap_t", leap - delta)
+		return dist > 90.0
+	var best: float = e.get_meta("near_d", INF)
+	if dist <= 150.0 or dist < best - 40.0 or desired.length() < 20.0 or e.wind_t > 0.0:
+		e.set_meta("near_d", dist)
+		e.set_meta("stall_t", 0.0)
+		return false
+	var stall: float = float(e.get_meta("stall_t", 0.0)) + delta
+	if stall >= BOSS_STALL:
+		stall = 0.0
+		e.set_meta("near_d", INF)
+		e.set_meta("leap_t", BOSS_LEAP)
+	e.set_meta("stall_t", stall)
+	return false
+
+
+## Hazard bosses (boss_art.is_hazard) have no arrows: a warned area attack up close, a warned lunge from afar.
+func _hazard_ai(e: Unit, delta: float, goal: Node2D) -> void:
+	if e.wind_t > 0.0:
+		e.wind_t -= delta
+		if e.wind_kind == "archer" and e.wind_t > CL.AIM_LOCK:
+			e.aim_at = goal.position
+		if e.wind_t <= 0.0:
+			e.wind_t = 0.0
+			e.shoot_cd = 2.6 if e.hp > e.max_hp * 0.5 else 2.0
+			if e.wind_kind == "hazard":
+				_slam(e, Unit.HAZARD_R, e.contact_dmg * float(dm["damage"]) * (HELPER_DMG if helper else 1.0))
+			else:
+				e.charge_dir = (e.aim_at - e.position).normalized()
+				e.charge_t = 0.69  # below 0.7 the charge moves at once
+		return
+	e.shoot_cd -= delta
+	if e.shoot_cd <= 0.0 and e.charge_t <= 0.0 and e.spawn_t <= 0.0:
+		if e.position.distance_to(goal.position) < Unit.HAZARD_R:
+			_start_wind(e, "hazard", HAZARD_WIND, goal.position)
+		else:
+			_start_wind(e, "archer", LUNGE_WIND, goal.position)
+
+
 func _boss_ai(e: Unit, delta: float, goal: Node2D) -> void:
 	if e.is_stuck():
 		return
-	e.shoot_cd -= delta
+	var hazard: bool = e.has_meta("hazard")
+	if hazard:
+		_hazard_ai(e, delta, goal)
+	else:
+		e.shoot_cd -= delta
 	e.ai_t += delta
-	if e.shoot_cd <= 0.0 and e.charge_t <= 0.0:
+	if not hazard and e.shoot_cd <= 0.0 and e.charge_t <= 0.0:
 		var n := 5 if e.hp > e.max_hp * 0.5 else 7
 		e.shoot_cd = 2.6 if e.hp > e.max_hp * 0.5 else 2.0
 		for i in n:
@@ -1938,7 +2016,7 @@ func _boss_ai(e: Unit, delta: float, goal: Node2D) -> void:
 		e.phase = 1
 		_bark("boss2")
 		_float_text(e.position, Loc.t("boss_rage"), UI.RED)
-	if e.hp < e.max_hp * 0.5 and e.ai_t > 7.0 and e.charge_t <= 0.0:
+	if not hazard and e.hp < e.max_hp * 0.5 and e.ai_t > 7.0 and e.charge_t <= 0.0:
 		e.ai_t = 0.0
 		e.charge_dir = (goal.position - e.position).normalized()
 		e.charge_t = 1.5
@@ -1952,26 +2030,28 @@ func _start_wind(e: Unit, kind: String, seconds: float, at: Vector2) -> void:
 	e.wind_max = seconds
 	e.wind_t = seconds
 	e.aim_at = at
+	Sfx.play("windup")
 
 
 ## A heavy's ground slam: everything of ours inside the warned circle.
-func _slam(e: Unit) -> void:
+func _slam(e: Unit, r := CL.SLAM_R, dmg := -1.0) -> void:
 	e.recover_t = CL.SLAM_RECOVER
 	e.slam_cd = CL.SLAM_COOLDOWN
 	var at := e.position
-	var dmg := CL.slam_damage(e.contact_dmg, float(KINDS["heavy"]["contact"])) * float(dm["damage"]) * (HELPER_DMG if helper else 1.0)
+	if dmg < 0.0:
+		dmg = CL.slam_damage(e.contact_dmg, float(KINDS["heavy"]["contact"])) * float(dm["damage"]) * (HELPER_DMG if helper else 1.0)
 	_particle(at, Color(0.7, 0.55, 0.35, 0.95), 14)
 	Fx.shake(5.0)
 	Sfx.play("boom", 0.6, 0.8)
-	if player.position.distance_to(at) <= CL.SLAM_R + player.radius * 0.5:
+	if player.position.distance_to(at) <= r + player.radius * 0.5:
 		_hurt_player(dmg, e)
-	if coop and coop.unit != null and coop.unit.position.distance_to(at) <= CL.SLAM_R + coop.unit.radius * 0.5:
+	if coop and coop.unit != null and coop.unit.position.distance_to(at) <= r + coop.unit.radius * 0.5:
 		coop.hurt(dmg)
 	if army:
 		for a in army.allies.duplicate():
-			if is_instance_valid(a) and a.hp > 0.0 and a.position.distance_to(at) <= CL.SLAM_R + a.radius * 0.5:
+			if is_instance_valid(a) and a.hp > 0.0 and a.position.distance_to(at) <= r + a.radius * 0.5:
 				army.damage_ally(a, dmg)
-	if target and target.hp > 0.0 and target.position.distance_to(at) <= CL.SLAM_R + target.radius * 0.5:
+	if target and target.hp > 0.0 and target.position.distance_to(at) <= r + target.radius * 0.5:
 		target.hp -= dmg
 		target.flash = 1.0
 		_float_text(target.position, "-%d" % int(dmg), UI.RED)
@@ -2029,7 +2109,7 @@ func _perfect_dodge() -> void:
 	_gain_meter(float(CL.GAIN["dodge"]))
 	_hook("on_perfect_dodge")
 	_particle(player.position, Color(1.0, 0.9, 0.4, 1.0), 10)
-	Sfx.play("dash", 0.8, 1.4)
+	Sfx.play("perfect_dodge")
 	Fx.slowmo(0.35, 0.22)
 
 
@@ -2150,7 +2230,7 @@ func _kill(e: Unit, from_ally := false) -> void:
 	if e.has_meta("dead"):
 		return  # a hit hook may already have finished it off
 	e.set_meta("dead", true)
-	if not (e.is_boss and _boss_owns(e)):
+	if not (e.is_boss and _boss_owns(e)) and not e.art_drawn:
 		_add_corpse(e)
 	kills += 1
 	if e.kind == "heavy" and randf() < 0.35 * float(dm["drop"]):
@@ -2964,8 +3044,49 @@ func _show_boss_bar(b: Dictionary) -> void:
 	hud_boss_name.visible = true
 	hud_boss_name.text = Loc.pick(b.get("name", {"vi": "Tướng địch", "en": "Enemy commander"}))
 	_place_boss_bar()
+	_show_boss_kind()
 	_show_banner(Loc.pick(b.get("name", "")), Loc.t("boss_arrives"))
 	Sfx.play("horn", 1.0, 0.7)
+
+
+## "true" / "legend" / "fiction" for this episode's boss, from the episode's own data; "" when unknown.
+## A mark in the boss name wins; without one, only a "true" codex card that names the boss counts.
+static func boss_kind(data: Dictionary) -> String:
+	var n: Dictionary = ((data.get("mode", {}) as Dictionary).get("boss", {}) as Dictionary).get("name", {})
+	var en := str(n.get("en", "")).to_lower()
+	for mark in ["(fiction)", "(fictional)", "(game)", "(in the game)"]:
+		if en.contains(mark):
+			return "fiction"
+	if en.contains("(legend)"):
+		return "legend"
+	var names: Array = [en.get_slice(" (", 0), str(n.get("vi", "")).to_lower().get_slice(" (", 0)]
+	for c: Dictionary in data.get("codex", []):
+		if str(c.get("kind", "")) != "true":
+			continue
+		var text := JSON.stringify(c).to_lower()
+		for s: String in names:
+			if s != "" and text.contains(s):
+				return "true"
+	return ""
+
+
+func _show_boss_kind() -> void:
+	var chip: Label = hud_boss_name.get_node_or_null("Kind")
+	if chip == null:
+		chip = UI.label("", 16, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
+		chip.name = "Kind"
+		chip.add_theme_stylebox_override("normal", UI.box(UI.PAPER, UI.INK, 8, 2, 4))
+		hud_boss_name.add_child(chip)
+	var kind := boss_kind(ep)
+	chip.visible = kind != ""
+	if kind == "":
+		return
+	chip.text = "● " + Loc.t("kind_" + kind)
+	chip.add_theme_color_override("font_color", Color({"true": "#3f6b3a", "legend": "#8a5f10", "fiction": "#2b3a67"}[kind]))
+	chip.reset_size()
+	var tw := hud_boss_name.get_theme_font("font").get_string_size(hud_boss_name.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
+	var cw := hud_boss_name.custom_minimum_size.x
+	chip.position = Vector2(minf((cw + tw) * 0.5 + 12.0, cw - chip.size.x), 2.0)
 
 
 func _bark(key: String) -> void:
@@ -3202,7 +3323,7 @@ func _end_run(win: bool) -> void:
 	var res := {"difficulty": diff, "episode": ep["id"], "win": win, "stars": stars, "merit": gain, "kills": kills, "stuck_kills": stuck_kills,
 		"quiz_right": quiz_right, "quiz_total": quiz_total, "time": int(time_total), "upgrades": taken, "scrolls": scrolls_read,
 		"hp_frac": clampf(player.hp / maxf(player.max_hp, 1.0), 0.0, 1.0), "cause": "" if win else _lose_cause(),
-		"boss_hp_frac": _boss_hp_frac(), "best_combo": best_combo, "perfect_dodges": perfect_dodges,
+		"boss_hp_frac": _boss_hp_frac(), "best_combo": best_combo, "perfect_dodges": perfect_dodges, "coop": coop != null,
 		"helper": helper, "bonus": bonus, "side": (side.title() if side != null and side.has_method("title") else ""), "formation": briefing_choice}
 	if bot:
 		print("BOT bonus=%s side=%s" % [bonus, res["side"]])

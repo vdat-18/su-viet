@@ -107,6 +107,14 @@
   "vi": "Tạm dừng",
   "en": "Pause"
  },
+ "km_act_special": {
+  "vi": "Tuyệt kỹ",
+  "en": "Special"
+ },
+ "km_special_note": {
+  "vi": "Tuyệt kỹ: chuột phải (khi không cắm cọc) và cò phải tay cầm luôn dùng được, không cần gán.",
+  "en": "Special: right mouse (where there are no stakes) and the gamepad right trigger always work, no binding needed."
+ },
  "km_locked": {
   "vi": "Esc luôn là tạm dừng / quay lại, không đổi được.",
   "en": "Esc is always pause / back and cannot be changed."

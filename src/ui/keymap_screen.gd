@@ -128,6 +128,7 @@ func _build_keys(vb: VBoxContainer) -> void:
 			_btns["%s:%d" % [a, slot]] = b
 			g.add_child(b)
 	vb.add_child(UI.label(Keymap.text("km_locked"), 18, Color(UI.INK, 0.8)))
+	vb.add_child(UI.label(Keymap.text("km_special_note"), 18, Color(UI.INK, 0.8)))
 
 
 ## Player 2 (co-op): keys only, two slots per action; a short note explains the fixed gamepad and the right Shift / Ctrl.

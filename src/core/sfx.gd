@@ -12,6 +12,10 @@ var _amb_name := ""
 var _amb_owner := 0
 var _amb_gain: Array[float] = [0.0, 0.0]
 var _cue: AudioStreamPlayer
+## Shortest real time (seconds) between two plays of the same sound; ids not listed are not limited.
+const MIN_GAP := {"finisher": 0.15, "special_ready": 1.0, "arrow_rain": 0.3, "spear_charge": 0.3,
+	"oar_sweep": 0.3, "perfect_dodge": 0.2, "windup": 0.45, "boss_phase": 1.5, "mastery": 1.0}
+var _last: Dictionary = {}
 
 
 func _ready() -> void:
@@ -42,17 +46,23 @@ func _load(path: String) -> AudioStream:
 	return s
 
 
-func play(name: String, vol: float = 1.0, pitch: float = 1.0) -> void:
+## False when nothing started: no such file, rate-limited, or every player busy.
+func play(name: String, vol: float = 1.0, pitch: float = 1.0) -> bool:
 	var s := _load("res://assets/audio/sfx_%s.wav" % name)
 	if s == null:
-		return
+		return false
+	var now := Time.get_ticks_msec()
+	if MIN_GAP.has(name) and _last.has(name) and now - int(_last[name]) < int(float(MIN_GAP[name]) * 1000.0):
+		return false
 	for p in _pool:
 		if not p.playing:
 			p.stream = s
 			p.volume_db = linear_to_db(clampf(vol * float(Save.get_v("sfx", 0.8)), 0.0001, 1.0))
 			p.pitch_scale = pitch + randf_range(-0.05, 0.05)
 			p.play()
-			return
+			_last[name] = now
+			return true
+	return false
 
 
 func music(name: String) -> void:

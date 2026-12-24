@@ -401,8 +401,8 @@
     "en": "Kieu Cong Tien"
    },
    "body": {
-    "vi": "Kiều Công Tiễn giết Dương Đình Nghệ năm 937 để cướp quyền, rồi cầu cứu Nam Hán khi Ngô Quyền kéo quân ra. Có sách chép ông bị Ngô Quyền giết ngay trong cuộc đánh, có sách chép ông bị xử tử: các nguồn chép khác nhau.",
-    "en": "Kieu Cong Tien killed Duong Dinh Nghe in 937 to seize power, then asked Southern Han for help when Ngo Quyen marched against him. Some sources say he was killed by Ngo Quyen during the fighting, others that he was executed: the sources differ."
+    "vi": "Kiều Công Tiễn giết Dương Đình Nghệ năm 937 để cướp quyền, rồi cầu cứu Nam Hán khi Ngô Quyền kéo quân ra. Toàn thư và Tư trị thông giám đều chép Ngô Quyền đã giết Kiều Công Tiễn trước khi hạm đội Nam Hán kéo vào sông.",
+    "en": "Kieu Cong Tien killed Duong Dinh Nghe in 937 to seize power, then asked Southern Han for help when Ngo Quyen marched against him. The Toan thu and the Chinese chronicle Zizhi Tongjian both record that Ngo Quyen had killed him before the Southern Han fleet sailed into the river."
    },
    "source": "Wikipedia: Kiều Công Tiễn; Mộc Bản Triều Nguyễn",
    "vocab": [
@@ -574,18 +574,18 @@
     "en": "Liu Hongcao"
    },
    "body": {
-    "vi": "Lưu Hoằng Tháo là con vua Nam Hán, chỉ huy hạm đội sang đánh. Ông chết trong trận Bạch Đằng. Sách chép khác nhau: có nơi nói tử trận, có nơi nói chết đuối khi thuyền mắc cọc.",
-    "en": "Liu Hongcao was a son of the Southern Han king and commanded the invasion fleet. He died at the Battle of Bach Dang. Sources differ: some say he was killed in battle, others that he drowned when his ship was caught on the stakes."
+    "vi": "Lưu Hoằng Tháo là con vua Nam Hán, chỉ huy hạm đội sang đánh. Ông chết trong trận Bạch Đằng. Sách chép khác nhau: Toàn thư ghi ông bị bắt rồi bị giết, còn Tư trị thông giám chỉ ghi ông chết.",
+    "en": "Liu Hongcao was a son of the Southern Han king and commanded the invasion fleet. He died at the Battle of Bach Dang. Sources differ: the Toan thu says he was captured and then killed, while the Zizhi Tongjian only records that he died."
    },
-   "source": "Wikipedia; Cương mục (qua nguồn thứ cấp)",
+   "source": "Đại Việt sử ký toàn thư, Ngoại kỷ q.5; Tư trị thông giám q.281; Wikipedia",
    "vocab": [
     {
      "en": "commander",
      "vi": "chủ tướng"
     },
     {
-     "en": "to drown",
-     "vi": "chết đuối"
+     "en": "to capture",
+     "vi": "bắt giữ"
     }
    ]
   },
@@ -666,8 +666,8 @@
     "en": "Where are the real stakes?"
    },
    "body": {
-    "vi": "Các bãi cọc đã khai quật ở Yên Giang, Vạn Muối, Má Ngựa chủ yếu thuộc trận Bạch Đằng năm 1288 thời Trần. Bãi cọc của năm 938 chưa được xác nhận chắc chắn. Bãi cọc Cao Quỳ được một số chuyên gia liên hệ với năm 938 nhưng còn tranh luận.",
-    "en": "The stake fields excavated at Yen Giang, Van Muoi and Ma Ngua mostly date from the 1288 Battle of Bach Dang under the Tran dynasty. Stakes from 938 have not been firmly confirmed. The Cao Quy stake field is linked to 938 by some experts, but this is still debated."
+    "vi": "Các bãi cọc đã khai quật ở Yên Giang, Vạn Muối, Má Ngựa chủ yếu thuộc trận Bạch Đằng năm 1288 thời Trần. Bãi cọc của năm 938 chưa được xác nhận chắc chắn. Bãi cọc Cao Quỳ (Hải Phòng) từng được hỏi có liên quan năm 938 không, nhưng nhiều chuyên gia nghiêng về trận 1288; vấn đề còn tranh luận.",
+    "en": "The stake fields excavated at Yen Giang, Van Muoi and Ma Ngua mostly date from the 1288 Battle of Bach Dang under the Tran dynasty. Stakes from 938 have not been firmly confirmed. People have asked whether the Cao Quy stake field (Hai Phong) belongs to 938, but many experts lean towards the 1288 battle; this is still debated."
    },
    "source": "Lao Động; Tiền Phong; Wikipedia",
    "vocab": [

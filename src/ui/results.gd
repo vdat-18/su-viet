@@ -9,6 +9,7 @@ const PT := preload("res://src/core/playtest.gd")
 const WebShare := preload("res://src/core/webshare.gd")
 const Goals := preload("res://src/core/goals_logic.gd")
 const Diff := preload("res://src/core/difficulty.gd")
+const Mastery := preload("res://src/core/mastery_logic.gd")
 
 const GUARD_MS := 900  # Space is also the dash key: a player still dashing must not skip this screen
 const REPRESS_MS := 400
@@ -44,6 +45,7 @@ func _ready() -> void:
 		counted = PT.record_run(str(args.get("episode", "")), bool(args.get("win", false)), int(args.get("time", 0)))
 	Music.play("win" if win else "lose")
 	var goals := _goals()  # also stores the seals
+	var mastered := _mastery()
 	var ep := Data.episode(str(args.get("episode", "")))
 	var content := UI.page(self, Loc.t("results_win") if win else Loc.t("results_lose"), "timeline")
 	var hb := HBoxContainer.new()
@@ -99,6 +101,8 @@ func _ready() -> void:
 		Badges.ensure_strings()
 		for id in Badges.take_new():
 			rv.add_child(UI.label("★ %s %s - %s" % [Loc.t("album_new_badge"), Loc.t("badge_" + id), Loc.t("badge_%s_d" % id)], 22, UI.RED))
+	for id: String in mastered:
+		rv.add_child(UI.label("★ " + Loc.t("mst_new") % [Loc.t("w_" + _weapon()), Loc.t("mst_m_" + id)], 22, UI.RED))
 	var read: Array = args.get("scrolls", [])
 	if not read.is_empty():
 		rv.add_child(UI.label(Loc.t("res_learned"), 26, UI.GREEN))
@@ -183,6 +187,25 @@ func _goals() -> Array:
 		Save.set_v("seals", out["seals"])
 		Save.save()
 	return out["goals"]
+
+
+func _weapon() -> String:
+	var w := str(args.get("weapon", Save.get_v("weapon", "cung")))
+	var owned: Variant = Save.get_v("unlocks", [])  # run.gd fights with the bow when the saved weapon is not unlocked
+	return w if owned is Array and (owned as Array).has(w) else "cung"
+
+
+## Adds a campaign battle to the weapon's record and returns the marks it just earned.
+func _mastery() -> Array:
+	if not Goals.is_campaign(args) or Data.episode(str(args.get("episode", ""))).is_empty() or args.has("mastery_done"):
+		return []
+	args["mastery_done"] = true  # wins and dodges add up: the same result shown again must not count twice
+	var out := Mastery.apply(Save.get_v("mastery", {}), _weapon(), args)
+	Save.set_v("mastery", out["data"])
+	Save.save()
+	if not (out["new"] as Array).is_empty():
+		Sfx.play("mastery")
+	return out["new"]
 
 
 func _goals_block(goals: Array) -> Control:

@@ -9,6 +9,7 @@ const DrawKit := preload("res://src/game/draw_kit.gd")
 const Logic := preload("res://src/core/coop_logic.gd")
 const Pal := preload("res://src/core/palette.gd")
 const Keymap := preload("res://src/core/keymap.gd")
+const CL := preload("res://src/core/combat_logic.gd")
 const TINT := Color(0.55, 0.8, 1.0)
 const RING := Color(0.35, 0.7, 1.0)
 
@@ -26,6 +27,12 @@ var rev2 := 0.0        # revive progress of player 2 (helped by player 1)
 var _prev_pad_dash := false
 var _p1_was_down := false
 var _p2_was_down := false
+var sp_t := 0.0        # spear charge (special) time left
+var sp_dir := Vector2.ZERO
+var sp_from := Vector2.ZERO
+var sp_hit: Array[int] = []
+var _prev_pad_special := false
+var _sp_info := {"src": "special", "finisher": false, "dash_strike": false}
 
 
 func setup(run_node) -> void:
@@ -160,6 +167,7 @@ func update(delta: float) -> void:
 	if p2_down():
 		unit.vel = Vector2.ZERO
 		unit.modulate.a = 0.45
+		sp_t = 0.0
 	else:
 		unit.modulate.a = 1.0
 		_drive(delta)
@@ -216,6 +224,7 @@ func _read() -> Dictionary:
 		Input.get_action_strength("p2_left"), Input.get_action_strength("p2_right"))
 	var atk := Input.is_action_pressed("p2_attack")
 	var dsh := Input.is_action_just_pressed("p2_dash")
+	var spc := Input.is_action_just_pressed("p2_special")
 	if 1 in Input.get_connected_joypads():  # gamepad device 1 is player 2 (device 0 stays with player 1)
 		var st := Logic.stick_vector(Input.get_joy_axis(1, JOY_AXIS_LEFT_X), Input.get_joy_axis(1, JOY_AXIS_LEFT_Y))
 		if st.length() > mv.length():
@@ -224,13 +233,19 @@ func _read() -> Dictionary:
 		var pd := Input.is_joy_button_pressed(1, JOY_BUTTON_A)
 		dsh = dsh or (pd and not _prev_pad_dash)
 		_prev_pad_dash = pd
-	return {"move": mv, "attack": atk, "dash": dsh}
+		var ps := Input.get_joy_axis(1, JOY_AXIS_TRIGGER_RIGHT) > 0.5
+		spc = spc or (ps and not _prev_pad_special)
+		_prev_pad_special = ps
+	return {"move": mv, "attack": atk, "dash": dsh, "special": spc}
 
 
 func _drive(delta: float) -> void:
 	var inp := _read()
 	var mv: Vector2 = inp["move"]
 	var spd: float = unit.speed * float(run.mods["speed"]) * (1.25 if run.haste_t > 0.0 else 1.0)
+	if sp_t > 0.0:
+		_lunge(delta)
+		return
 	if run.terrain and dash_t <= 0.0:
 		spd *= run.terrain.speed_mul(unit.position)
 	if dash_t > 0.0:
@@ -253,6 +268,9 @@ func _drive(delta: float) -> void:
 	run._clamp_to_water(unit)
 	if unit.vel.length() > 20.0:
 		unit.heading = lerp_angle(unit.heading, unit.vel.angle(), clampf(delta * 12.0, 0.0, 1.0))
+	if bool(inp.get("special", run.bot and bool(inp["attack"]))) and CL.meter_full(run.meter) and dash_t <= 0.0:
+		use_special()
+		return
 	if (bool(inp["attack"]) or run.auto_attack) and atk_cd <= 0.0 and dash_t <= 0.0:
 		_attack(bool(inp["attack"]))
 
@@ -318,6 +336,81 @@ func _attack(pressed: bool) -> void:
 			p.radius = 10.0 if run.weapon == "cung" else 14.0
 			run.layer_proj.add_child(p)
 			run.projs.append(p)
+
+
+## Player 2's special: the same move as player 1's (by weapon), paid from the team's shared meter (run.meter).
+func use_special() -> void:
+	run.meter = 0.0
+	run.specials += 1
+	run._hook("on_special", [run.weapon])
+	if run.bot:
+		print("BOT coop special w=%s t=%.0f" % [run.weapon, run.time_total])
+	var n := _nearest(unit.position)
+	var dir := (n.position - unit.position).normalized() if n != null else Vector2.RIGHT.rotated(unit.heading)
+	unit.heading = dir.angle()
+	run._float_text(unit.position + Vector2(-40, -70), Loc.t("cmb_sp_" + run.weapon), UI.GOLD)
+	Sfx.play("upgrade", 0.8, 0.7)
+	match run.weapon:
+		"cung":
+			var arc := deg_to_rad(CL.ARROW_ARC_DEG)
+			for i in CL.ARROWS:
+				var p := Proj.new()
+				p.team = 0
+				p.position = unit.position + dir * 26.0
+				p.vel = dir.rotated(-arc * 0.5 + arc * i / float(CL.ARROWS - 1)) * float(run.WEAPONS["cung"]["speed"])
+				p.dmg = CL.ARROW_DMG * float(run.mods["dmg"])
+				p.life = maxf(float(run.WEAPONS["cung"]["life"]), 0.6)
+				p.radius = 10.0
+				p.pierce = 1
+				p.color = Color(0.95, 0.68, 0.1)
+				p.set_meta("info", _sp_info)
+				run.layer_proj.add_child(p)
+				run.projs.append(p)
+			Sfx.play("shoot", 1.0, 0.6)
+		"giao":
+			sp_t = CL.LUNGE_TIME
+			sp_dir = dir
+			sp_from = unit.position
+			sp_hit.clear()
+			unit.immune_t = maxf(unit.immune_t, CL.LUNGE_TIME + 0.05)
+			Sfx.play("dash", 1.0, 0.7)
+		"cheo":
+			swing_t = 0.18
+			swing_dir = dir
+			Sfx.play("swing", 1.0, 0.6)
+			Fx.shake(8.0)
+			for pr in run.projs:  # the sweep knocks enemy bolts out of the air
+				if pr.team != 0 and pr.position.distance_to(unit.position) < CL.SWEEP_ERASE_R:
+					pr.life = 0.0
+			for e in run.enemies.duplicate():
+				var rel: Vector2 = e.position - unit.position
+				if rel.length() < CL.SWEEP_R + e.radius:
+					e.knock = rel.normalized() * CL.SWEEP_KNOCK * (CL.BOSS_KNOCK if e.is_boss else 1.0)
+					run._damage_enemy(e, CL.SWEEP_DMG * float(run.mods["dmg"]), false, false, _sp_info)
+
+
+func _lunge(delta: float) -> void:
+	var step := minf(delta, sp_t)
+	sp_t -= delta
+	unit.vel = sp_dir * (CL.LUNGE_DIST / CL.LUNGE_TIME)
+	unit.position += unit.vel * step
+	if run.terrain:
+		unit.position = run.terrain.push_out(unit.position, unit.radius * 0.8)
+	run._clamp_to_water(unit)
+	var i: int = run.enemies.size() - 1
+	while i >= 0:  # backwards: a kill removes the enemy from the list
+		if i < run.enemies.size():
+			var e: Unit = run.enemies[i]
+			if is_instance_valid(e) and not sp_hit.has(e.get_instance_id()):
+				var near := Geometry2D.get_closest_point_to_segment(e.position, sp_from, unit.position)
+				if near.distance_to(e.position) <= e.radius + CL.LUNGE_REACH:
+					sp_hit.append(e.get_instance_id())
+					var side := 1.0 if (e.position - near).dot(sp_dir.orthogonal()) >= 0.0 else -1.0
+					e.knock = sp_dir.orthogonal() * side * CL.LUNGE_KNOCK * (CL.BOSS_KNOCK if e.is_boss else 1.0)
+					run._damage_enemy(e, CL.LUNGE_DMG * float(run.mods["dmg"]), false, false, _sp_info)
+		i -= 1
+	if sp_t <= 0.0:
+		unit.vel = sp_dir * unit.speed * 0.5
 
 
 ## Camera follows the middle of the two heroes and zooms out (down to 0.6) when they are apart. Only on big battlefields:
