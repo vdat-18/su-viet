@@ -133,7 +133,7 @@ func show_home() -> void:
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("prh_intro"), 22, UI.INK))
 	vb.add_child(UI.label(Loc.t("prh_progress") % [read_count(), PH.count()], 21, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("prh_best") % _int_v("prh_perfect"), 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("prh_best") % _int_v("prh_perfect"), 20, UI.GOLD_TEXT))
 	var first: Button = UI.primary(_btn(Loc.t("prh_start"), func(): start_play()))
 	vb.add_child(first)
 	vb.add_child(UI.label(Loc.t("prh_list_h"), 24, UI.RED))
@@ -161,7 +161,7 @@ func _add_card(vb: VBoxContainer, id: String) -> void:
 	vb.add_child(UI.label(Loc.t("prh_when") % Loc.pick(it["when"]), 20, UI.INDIGO))
 	_bi(vb, it["context"], 21, UI.INK)
 	if it.has("note"):
-		vb.add_child(UI.label(Loc.t("prh_note_h"), 20, UI.GOLD))
+		vb.add_child(UI.label(Loc.t("prh_note_h"), 20, UI.GOLD_TEXT))
 		_bi(vb, it["note"], 19, UI.INK)
 	var conf := Loc.t("prh_conf") % Loc.t("prh_conf_" + str(it["confidence"]))
 	if bool(it.get("single_source", false)):
@@ -215,9 +215,9 @@ func _render_round(feedback: String) -> void:
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("prh_title"), 28, UI.RED))
 	vb.add_child(UI.label(Loc.t("prh_round") % [_ri + 1, _session.size()], 20, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("prh_wrong") % _wrong, 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("prh_wrong") % _wrong, 20, UI.GOLD_TEXT))
 	if _sel != "":
-		vb.add_child(UI.label(Loc.t("prh_pick") % _short(Loc.pick(PH.find(_sel)["saying"]), 60), 20, UI.GOLD))
+		vb.add_child(UI.label(Loc.t("prh_pick") % _short(Loc.pick(PH.find(_sel)["saying"]), 60), 20, UI.GOLD_TEXT))
 	if feedback != "":
 		vb.add_child(UI.label(feedback, 21, UI.GREEN if feedback == Loc.t("prh_ok") else UI.RED))
 	var cols := VBoxContainer.new()

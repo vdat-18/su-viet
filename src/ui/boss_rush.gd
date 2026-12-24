@@ -81,7 +81,7 @@ func _result_view(body: VBoxContainer, r: Dictionary) -> void:
 	pn.add_child(UI.label(Loc.t("br_win") if win else Loc.t("br_lose"), 32, UI.GREEN if win else UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
 	if win:
 		pn.add_child(UI.label(Loc.t("br_time") % BR.fmt_time(float(r.get("time", 0.0))), 24, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
-		pn.add_child(UI.label(Loc.t("br_new_best") if bool(r.get("new_best", false)) else Loc.t("br_best") % BR.fmt_time(float(r.get("best", 0.0))), 22, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+		pn.add_child(UI.label(Loc.t("br_new_best") if bool(r.get("new_best", false)) else Loc.t("br_best") % BR.fmt_time(float(r.get("best", 0.0))), 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	var key := str(r.get("key", ""))
 	var again: Button = UI.button(Loc.t("br_again"), func():
 		if key == "chain":

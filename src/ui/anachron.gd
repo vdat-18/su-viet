@@ -166,7 +166,7 @@ func _head() -> void:
 	l1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(l1)
 	if mode != "streak":
-		head.add_child(UI.label(Loc.t("an_score_n") % score, 22, UI.GOLD, HORIZONTAL_ALIGNMENT_RIGHT, false))
+		head.add_child(UI.label(Loc.t("an_score_n") % score, 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT, false))
 
 
 func _show_scene() -> void:
@@ -276,7 +276,7 @@ func _show_card(r: Dictionary) -> void:
 		var who := Loc.t("an_you") if tapped else Loc.t("an_you_not")
 		var right := (bad and tapped) or (not bad and not tapped)
 		vb.add_child(UI.label("%s: %s  (%s)" % [tag, Loc.pick(item["text"]), who], 21, UI.RED if bad else UI.GREEN))
-		vb.add_child(UI.label(Loc.pick(item["why"]), 20, UI.INK if right else UI.GOLD))
+		vb.add_child(UI.label(Loc.pick(item["why"]), 20, UI.INK if right else UI.GOLD_TEXT))
 		if Loc.bilingual:
 			vb.add_child(UI.label(Loc.pick(item["why"], Loc.other()), 17, Color(UI.INK, 0.65)))
 		var pn := UI.panel(vb)

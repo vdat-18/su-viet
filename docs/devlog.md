@@ -125,3 +125,7 @@
 ## Round 29 (nong_lich, hoi_chuyen_ong_ba, hai_nua_ban_do)
 - `nong_lich` (folk): a lunar year on a Red River delta farm over 24 solar terms; abstract resource levels only, no invented yields; proverbs are flavour lines; Champa rice is labelled unverified. `hoi_chuyen_ong_ba` (story): interview an elder with gentle prompts and a neutral "what historians say" card; notes stay on the device, no names/addresses/phones, privacy page updated. `hai_nua_ban_do` (puzzle): two-person describe-and-place map game scored by region.
 - Built via scout -> build -> independent review -> fix pipeline; all reviewer issues fixed or listed in docs/research. Not verified: 844x390 pixels, album wiring of the oral-history stamp.
+
+## Round 30 (readable gold text)
+- `UI.GOLD` (#d9a12b) was used as text on the paper background at ~1.9:1. New `UI.GOLD_TEXT` (#705314, 5.8:1 on paper, 4.8:1 on dark paper); 142 text uses across 53 screens switched, fills/borders/stars/dark panels keep GOLD. `Palette.text_color("warn")` in default mode is now darkened to 4.5:1 too (default-mode warn text looks slightly darker than before).
+- Flaky `hai_nua_ban_do_tests` fixed (waits out the tap guard on a loaded machine).

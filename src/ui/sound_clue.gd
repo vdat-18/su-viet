@@ -108,7 +108,7 @@ func show_home() -> void:
 	vb.add_child(_btn(_mode_text(), func(): _toggle_mode()))
 	var best := int(Save.get_v("snd_best", 0))
 	if best > 0:
-		vb.add_child(UI.label(Loc.t("snd_best") % best, 20, UI.GOLD))
+		vb.add_child(UI.label(Loc.t("snd_best") % best, 20, UI.GOLD_TEXT))
 	vb.add_child(UI.label(Loc.t("snd_sound_note"), 16, Color(UI.INK, 0.7)))
 	vb.add_child(UI.label(Loc.t("snd_draft"), 16, Color(UI.INK, 0.7)))
 	_focus.call_deferred(start)
@@ -133,7 +133,7 @@ func _render_question(feedback: String) -> void:
 	var it := SC.find(str(q["id"]))
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("snd_q_num") % [_qi + 1, _quiz.size()], 20, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("snd_q_score") % _score, 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("snd_q_score") % _score, 20, UI.GOLD_TEXT))
 	vb.add_child(UI.label(Loc.t("snd_q_read") if _text else Loc.t("snd_q_listen"), 24, UI.INK))
 	var play: Button = null
 	if _text:
@@ -209,7 +209,7 @@ func _result() -> void:
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("snd_title"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.label(Loc.t("snd_result") % [_correct, _quiz.size()], 26, Palette.color("ok"), HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("snd_best") % best, 21, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("snd_best") % best, 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	var again := UI.primary(_btn(Loc.t("snd_again"), func(): start_quiz()))
 	vb.add_child(again)
 	vb.add_child(_btn(Loc.t("snd_start"), func(): show_home()))

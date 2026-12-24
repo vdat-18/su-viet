@@ -340,7 +340,7 @@ func _head(vb: Control) -> void:
 	var l1 := UI.label(Loc.t("rl_round") % [idx + 1, rounds.size()], 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
 	l1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(l1)
-	head.add_child(UI.label(Loc.t("rl_mistakes") % (total_mistakes + mistakes), 22, UI.GOLD, HORIZONTAL_ALIGNMENT_RIGHT, false))
+	head.add_child(UI.label(Loc.t("rl_mistakes") % (total_mistakes + mistakes), 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT, false))
 	vb.add_child(head)
 
 

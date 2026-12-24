@@ -155,7 +155,7 @@ func show_hub() -> void:
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("scr__intro"), 22, UI.INK))
 	vb.add_child(UI.label(Loc.t("scr__draft"), 18, PAL.text_color("warn")))
-	vb.add_child(UI.label(Loc.t("scr__score") % [int(_state["score"]), SS.max_score()], 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("scr__score") % [int(_state["score"]), SS.max_score()], 20, UI.GOLD_TEXT))
 	var first: Button = null
 	for r in SS.ROOMS:
 		var rr: String = r
@@ -482,8 +482,8 @@ func _room_done() -> void:
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("scr__room_" + _room), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.label(Loc.t("scr__stamp") , 28, PAL.text_color("ok"), HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("scr__score") % [int(_state["score"]), SS.max_score()], 22, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("scr__best") % [best, SS.max_score()], 19, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("scr__score") % [int(_state["score"]), SS.max_score()], 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("scr__best") % [best, SS.max_score()], 19, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	var back := UI.primary(_btn(Loc.t("scr__to_hub"), func(): if not _locked(): show_hub()))
 	vb.add_child(back)
 	_focus.call_deferred(back)

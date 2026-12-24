@@ -293,7 +293,7 @@ func show_card(m: Dictionary, fresh: bool) -> void:
 	vb.add_child(UI.label(Loc.t("mmu_card_h"), 24, UI.INDIGO))
 	vb.add_child(UI.label(Loc.t("mmu_theme_" + str(m["theme"])), 32, UI.RED))
 	vb.add_child(UI.label(Loc.t("mmu_card_curator"), 20, Color(UI.INK, 0.8)))
-	vb.add_child(UI.label(Loc.t("mmu_card_stars") % [MM.stars(m), int(m["mistakes"])], 21, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("mmu_card_stars") % [MM.stars(m), int(m["mistakes"])], 21, UI.GOLD_TEXT))
 	for r in MM.ROOM_COUNT:
 		vb.add_child(UI.label(Loc.t("mmu_room_%d" % r), 23, UI.INDIGO))
 		var items := MM.room_items(m, r)

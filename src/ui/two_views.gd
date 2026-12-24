@@ -273,7 +273,7 @@ func _open_case() -> void:
 	var l1 := UI.label(Loc.t("tv_case_head") % [ci + 1, cases.size()], 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
 	l1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(l1)
-	head.add_child(UI.label(Loc.pick(cur["era"]), 20, UI.GOLD, HORIZONTAL_ALIGNMENT_RIGHT, false))
+	head.add_child(UI.label(Loc.pick(cur["era"]), 20, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT, false))
 	_body.add_child(UI.label(Loc.pick(cur["title"]), 32, UI.RED))
 	if Loc.bilingual:
 		_body.add_child(UI.label(Loc.pick(cur["title"], Loc.other()), 20, Color(UI.INK, 0.65)))
@@ -291,7 +291,7 @@ func _account_panel(a: Dictionary) -> Control:
 	vb.add_theme_constant_override("separation", 4)
 	var letter := str(a["id"]).to_upper()
 	vb.add_child(UI.label("%s. %s" % [letter, Loc.pick(a["source"])], 23, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("tv_kind_" + str(a["kind"])), 18, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("tv_kind_" + str(a["kind"])), 18, UI.GOLD_TEXT))
 	vb.add_child(UI.label(Loc.t("tv_acc_by") % Loc.pick(a["author"]), 18, Color(UI.INK, 0.8)))
 	var y := int(a.get("year", 0))
 	if y == 0:
@@ -427,7 +427,7 @@ func _show_reveal() -> void:
 		names.append(str(s))
 	vb.add_child(UI.label(Loc.t("tv_sources") % ", ".join(names), 17, Color(UI.INK, 0.7)))
 	vb.add_child(UI.label(Loc.t("tv_review") % Loc.pick(cur["review"]), 17, Color(UI.INK, 0.7)))
-	vb.add_child(UI.label(Loc.t("tv_points") % case_points, 22, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("tv_points") % case_points, 22, UI.GOLD_TEXT))
 	var pn := UI.panel(vb)
 	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_body.add_child(pn)

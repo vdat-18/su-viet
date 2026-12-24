@@ -166,7 +166,7 @@ const TEXT_CONTRAST := 4.5
 
 
 ## Role colour for text on the light paper panel (PALE). The default mode returns the colour the game always
-## used; the colour-blind modes get the role colour darkened towards ink until it reads at TEXT_CONTRAST
+## used (except warn, darkened to read as text); the colour-blind modes get the role colour darkened towards ink until it reads at TEXT_CONTRAST
 ## (the bright Okabe-Ito yellow of "warn" is ~1.05:1 on paper otherwise).
 static func text_color(role: String) -> Color:
 	return text_color_for(mode(), role)
@@ -174,7 +174,8 @@ static func text_color(role: String) -> Color:
 
 static func text_color_for(m: String, role: String) -> Color:
 	var c := color_for(m, role)
-	if clean_mode(m) == DEFAULT_MODE:
+	# default mode keeps every old colour as TEXT except warn (amber c88a12 is ~2.6:1 on paper): it darkens like the other modes
+	if clean_mode(m) == DEFAULT_MODE and role != "warn":
 		return c
 	var t := 0.0
 	while contrast_ratio(c.lerp(INK, t), PALE) < TEXT_CONTRAST and t < 1.0:

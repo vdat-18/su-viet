@@ -112,7 +112,7 @@ func show_home() -> void:
 	vb.add_child(UI.label(Loc.t("chr_progress") % [done_count(), CR.count()], 21, UI.INDIGO))
 	var best := int(Save.get_v("chr_best", 0))
 	if best > 0:
-		vb.add_child(UI.label(Loc.t("chr_best") % best, 20, UI.GOLD))
+		vb.add_child(UI.label(Loc.t("chr_best") % best, 20, UI.GOLD_TEXT))
 	var start := UI.primary(_btn(Loc.t("chr_btn_start") % mini(CR.SESSION_LEN, CR.count()), func(): start_session()))
 	vb.add_child(start)
 	vb.add_child(UI.label(Loc.t("chr_links_h"), 24, UI.RED))
@@ -171,7 +171,7 @@ func _render() -> void:
 	var sl: Dictionary = r[slot]
 	var vb := _scroll()
 	vb.add_child(UI.label("%s   %s   %s" % [Loc.t("chr_round") % [_ri + 1, _session.size()], Loc.t("chr_step") % (_step + 1), Loc.t("chr_score") % _score], 20, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("chr_pivot_h"), 22, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("chr_pivot_h"), 22, UI.GOLD_TEXT))
 	var pv := VBoxContainer.new()
 	pv.add_theme_constant_override("separation", 4)
 	_bi(pv, c["pivot"], 26, UI.INK)
@@ -233,7 +233,7 @@ func _feedback(vb: VBoxContainer, c: Dictionary, sl: Dictionary) -> void:
 		vb.add_child(UI.label(sentence(c, "after"), 21, UI.INK))
 		vb.add_child(UI.label(Loc.t("chr_why_h"), 22, UI.RED))
 		_bi(vb, c["explain"], 20, UI.INK)
-		vb.add_child(UI.label("%s.  %s" % [Loc.t("chr_label_" + str(c["label"])), Loc.t("chr_conf") % Loc.t("chr_conf_" + str(c.get("confidence", "medium")))], 18, UI.GOLD))
+		vb.add_child(UI.label("%s.  %s" % [Loc.t("chr_label_" + str(c["label"])), Loc.t("chr_conf") % Loc.t("chr_conf_" + str(c.get("confidence", "medium")))], 18, UI.GOLD_TEXT))
 		vb.add_child(UI.label(Loc.t("chr_sources") % sources_text(c), 15, Color(UI.INK, 0.7)))
 
 
@@ -304,7 +304,7 @@ func _result() -> void:
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("chr_title"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.label(Loc.t("chr_result") % [_score, CR.session_max(_session.size()), _perfect, _session.size()], 25, Palette.color("ok"), HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("chr_best") % best, 21, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("chr_best") % best, 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	var again := UI.primary(_btn(Loc.t("chr_again"), func(): start_session()))
 	vb.add_child(again)
 	vb.add_child(_btn(Loc.t("chr_to_home"), func(): show_home()))

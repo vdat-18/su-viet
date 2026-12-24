@@ -212,7 +212,7 @@ func show_detail(kind: String, id: String) -> void:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 8)
 	var lane := Loc.t("wt_lane_vn") if kind == "vn" else Loc.t("wt_region_" + str(e["region"]))
-	vb.add_child(UI.label(lane, 20, UI.GOLD))
+	vb.add_child(UI.label(lane, 20, UI.GOLD_TEXT))
 	vb.add_child(UI.label(_year(int(e["year"]), bool(e["approx"])), 30, UI.RED))
 	for l in _both(e, 24):
 		vb.add_child(l)
@@ -291,7 +291,7 @@ func _head() -> void:
 	var l1 := UI.label(Loc.t("wt_round") % [idx + 1, rounds.size()], 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
 	l1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(l1)
-	head.add_child(UI.label(Loc.t("wt_mistakes") % (total_mistakes + mistakes), 22, UI.GOLD, HORIZONTAL_ALIGNMENT_RIGHT, false))
+	head.add_child(UI.label(Loc.t("wt_mistakes") % (total_mistakes + mistakes), 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT, false))
 
 
 func _show_round() -> void:
@@ -317,7 +317,7 @@ func _build_quiz(r: Dictionary) -> void:
 	var ev: Dictionary = r["ev"]
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 6)
-	vb.add_child(UI.label(Loc.t("wt_lane_vn"), 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("wt_lane_vn"), 20, UI.GOLD_TEXT))
 	vb.add_child(UI.label(_year(int(ev["year"]), bool(ev["approx"])), 28, UI.RED))
 	for l in _both(ev, 23):
 		vb.add_child(l)

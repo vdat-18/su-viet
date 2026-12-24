@@ -129,7 +129,7 @@ func show_home() -> void:
 	var total := WI.count()
 	vb.add_child(UI.label(Loc.t("wi_progress") % [seen, total], 21, UI.INDIGO))
 	vb.add_child(UI.label(Loc.t("wi_ok_line") % [ok_count(), total], 20, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("wi_badge_line") % Loc.t("wi_badge_%d" % WI.badge_level(seen, total)), 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("wi_badge_line") % Loc.t("wi_badge_%d" % WI.badge_level(seen, total)), 20, UI.GOLD_TEXT))
 	var first: Button = UI.primary(_btn(Loc.t("wi_btn_quiz"), func(): start_quiz()))
 	vb.add_child(first)
 	var seen_map := _map("wi_seen")
@@ -195,7 +195,7 @@ func show_point(id: String) -> void:
 			box.add_child(UI.label(Loc.t("wi_less_h"), 19, UI.RED))
 			_bi(box, b["less"], 19, UI.INK)
 			box.add_child(UI.label(Loc.t("wi_not_fact"), 17, Color(COL_HYP)))
-	vb.add_child(UI.label(Loc.t("wi_hist_h"), 22, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("wi_hist_h"), 22, UI.GOLD_TEXT))
 	_bi(vb, p["historian"], 19, UI.INK)
 	vb.add_child(UI.label(Loc.t("wi_sources") % "; ".join(PackedStringArray(p["sources"])), 16, Color(UI.INK, 0.7)))
 	vb.add_child(UI.label(Loc.t("wi_note"), 16, Color(UI.INK, 0.7)))
@@ -309,7 +309,7 @@ func _quiz_result() -> void:
 	vb.add_child(UI.label(Loc.t("wi_q_title"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.label(Loc.t("wi_q_result") % [_qscore, _quiz.size()], 26, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
 	if _single == "":
-		vb.add_child(UI.label(Loc.t("wi_q_best") % best, 21, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+		vb.add_child(UI.label(Loc.t("wi_q_best") % best, 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	var again := UI.primary(_btn(Loc.t("wi_q_again"), func(): start_quiz(_single)))
 	vb.add_child(again)
 	if _single != "":

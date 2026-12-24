@@ -235,7 +235,7 @@ func show_home() -> void:
 	vb.add_child(UI.label(Loc.t("itd__original"), 18, Color(UI.INK, 0.8)))
 	var tot := ITD.total_stars(star_map())
 	var rk := ITD.rank_for(tot, ITD.max_stars())
-	vb.add_child(UI.label(Loc.t("itd__rank_line") % [Loc.t("itd__rank_%d" % rk), tot, ITD.max_stars()], 24, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("itd__rank_line") % [Loc.t("itd__rank_%d" % rk), tot, ITD.max_stars()], 24, UI.GOLD_TEXT))
 	vb.add_child(UI.label(Loc.t("itd__order_note"), 18, Color(UI.INK, 0.75)))
 	var cid := commission_id()
 	var first: Button = null
@@ -389,7 +389,7 @@ func _to_pick() -> void:
 	_side_clear()
 	_head()
 	if _last_result != "":
-		_side.add_child(UI.label(_last_result, 18, UI.GOLD))
+		_side.add_child(UI.label(_last_result, 18, UI.GOLD_TEXT))
 	_side.add_child(UI.label(Loc.t("itd__pick_head"), 21, UI.INK))
 	_msg = UI.label("", 18, PAL.text_color("warn"))
 	_side.add_child(_msg)
@@ -445,7 +445,7 @@ func _to_ink() -> void:
 	_head()
 	_side.add_child(UI.label(Loc.t("itd__ink_head") % _layer_name(_cur), 21, UI.INK))
 	_side.add_child(UI.label(Loc.t("itd__ink_help"), 18, Color(UI.INK, 0.8)))
-	_cover_lbl = UI.label("", 22, UI.GOLD)
+	_cover_lbl = UI.label("", 22, UI.GOLD_TEXT)
 	_side.add_child(_cover_lbl)
 	_update_cover()
 	_msg = UI.label("", 18, PAL.text_color("warn"))
@@ -555,7 +555,7 @@ func _fill_done(viewing: bool) -> void:
 	_side_clear()
 	_side.add_child(UI.label(Loc.pick(_design["name"]), 26, UI.RED))
 	var q := float(_result["q"])
-	_side.add_child(UI.label(Loc.t("itd__result") % [_star_text(int(_result["stars"])), int(round(q * 100.0))], 24, UI.GOLD))
+	_side.add_child(UI.label(Loc.t("itd__result") % [_star_text(int(_result["stars"])), int(round(q * 100.0))], 24, UI.GOLD_TEXT))
 	for i in _done.size():
 		var r: Dictionary = _done[i]
 		_side.add_child(UI.label(Loc.t("itd__last") % [_layer_name(str(r["id"])), int(round(float(r["cov"]) * 100.0)), int(round(ITD.layer_reg(_done, i) * 100.0))], 17, Color(UI.INK, 0.85)))

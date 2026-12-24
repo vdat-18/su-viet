@@ -270,10 +270,10 @@ func test_text_color() -> Array:
 			var c: Color = P.text_color_for(m, r)
 			var cr: float = P.contrast_ratio(c, P.PALE)
 			if m == "default":
-				if c != P.color_for(m, r):
+				if r != "warn" and c != P.color_for(m, r):
 					e.append("default %s text colour must be the old colour" % r)
-				# warn / ally / enemy keep their old default colours (ally / enemy are never text)
-				if (r == "ok" or r == "bad") and cr < 4.5:
+				# ally / enemy keep their old default colours (ally / enemy are never text; warn as text is darkened to 4.5)
+				if (r == "ok" or r == "bad" or r == "warn") and cr < 4.5:
 					e.append("default %s text contrast %.2f" % [r, cr])
 			elif cr < 4.5:
 				e.append("%s %s text contrast %.2f on paper" % [m, r, cr])

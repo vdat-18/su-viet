@@ -520,7 +520,7 @@ func _show_result(sc: int, st: int) -> void:
 	var vb := _scroll()
 	Sfx.play("win" if st >= 1 else "lose")
 	vb.add_child(UI.label(Loc.t("kq_result_win") if st >= 1 else Loc.t("kq_result_lose"), 32, UI.GREEN if st >= 1 else UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("kq_result_stars") % st, 28, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("kq_result_stars") % st, 28, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.label(Loc.t("kq_result_score") % [sc, int(star_t[0]), int(star_t[1]), int(star_t[2])], 19, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.label(Loc.t("kq_result_counts") % [int(s["rec"]), int(s["broken"]), KQ.remaining_finds(s), _new_notes], 19, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
 	# the story card: oldest (deepest) first

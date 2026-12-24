@@ -144,7 +144,7 @@ func show_home() -> void:
 	var views_total := RC.all_views().size()
 	vb.add_child(UI.label(Loc.t("rf_progress") % [axes_seen(), RC.axis_count(), views_seen(), views_total], 21, UI.INDIGO))
 	var lvl := RC.badge_level(axes_seen(), RC.axis_count(), views_seen(), views_total)
-	vb.add_child(UI.label(Loc.t("rf_badge_line") % Loc.t("rf_badge_%d" % lvl), 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("rf_badge_line") % Loc.t("rf_badge_%d" % lvl), 20, UI.GOLD_TEXT))
 	var ob := int(Save.get_v("rf_order_best", -1))
 	vb.add_child(UI.label(Loc.t("rf_best_line") % [int(Save.get_v("rf_quiz_best", 0)), (str(ob) if ob >= 0 else Loc.t("rf_none"))], 19, UI.INK))
 	for r in RC.reformers():
@@ -187,7 +187,7 @@ func show_table(axis_i: int) -> void:
 		col.add_child(UI.label(Loc.t("rf_t_when") % Loc.pick(cl["year"]), 17, UI.INDIGO))
 		_bi(col, cl["text"], 19, UI.INK)
 		if cl.has("note"):
-			col.add_child(UI.label(Loc.t("rf_t_note") + " " + Loc.pick(cl["note"]), 16, UI.GOLD))
+			col.add_child(UI.label(Loc.t("rf_t_note") + " " + Loc.pick(cl["note"]), 16, UI.GOLD_TEXT))
 		col.add_child(UI.label(Loc.t("rf_t_sources") % "; ".join(PackedStringArray(cl["sources"])), 14, Color(UI.INK, 0.7)))
 	var jump := Loc.t("rf_t_jump")
 	vb.add_child(UI.label(jump, 18, Color(UI.INK, 0.8)))
@@ -235,7 +235,7 @@ func _render_question(feedback: String) -> void:
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("rf_q_title"), 28, UI.RED))
 	vb.add_child(UI.label(Loc.t("rf_q_num") % [_qi + 1, _quiz.size()], 20, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("rf_q_score") % _qscore, 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("rf_q_score") % _qscore, 20, UI.GOLD_TEXT))
 	vb.add_child(UI.label(Loc.t("rf_q_intro"), 20, Color(UI.INK, 0.8)))
 	_bi(vb, cl["text"], 22, UI.INK)
 	var first_opt: Button = null
@@ -251,7 +251,7 @@ func _render_question(feedback: String) -> void:
 		vb.add_child(UI.label(feedback, 22, UI.GREEN if _last_right else UI.RED))
 		vb.add_child(UI.label(Loc.t("rf_q_axis") % [Loc.pick(_axis_of(str(cl["axis"]))), Loc.pick(cl["year"])], 18, UI.INDIGO))
 		if cl.has("note"):
-			vb.add_child(UI.label(Loc.t("rf_t_note") + " " + Loc.pick(cl["note"]), 16, UI.GOLD))
+			vb.add_child(UI.label(Loc.t("rf_t_note") + " " + Loc.pick(cl["note"]), 16, UI.GOLD_TEXT))
 	if _answered:
 		var last := _qi + 1 >= _quiz.size()
 		var nb := UI.primary(_btn(Loc.t("rf_q_finish") if last else Loc.t("rf_q_next"), func(): _next_question()))
@@ -303,7 +303,7 @@ func _quiz_result() -> void:
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("rf_q_title"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.label(Loc.t("rf_q_result") % [_qscore, _quiz.size()], 26, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("rf_q_best") % best, 21, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("rf_q_best") % best, 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	var again := UI.primary(_btn(Loc.t("rf_q_again"), func(): start_quiz()))
 	vb.add_child(again)
 	vb.add_child(_btn(Loc.t("rf_to_home"), func(): show_home()))
@@ -377,7 +377,7 @@ func _order_done(vb: VBoxContainer) -> void:
 	Save.set_v("rf_order_runs", int(Save.get_v("rf_order_runs", 0)) + 1)
 	Save.save()
 	vb.add_child(UI.label(Loc.t("rf_o_done") % _mistakes, 26, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("rf_o_best") % best, 21, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("rf_o_best") % best, 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	var again := UI.primary(_btn(Loc.t("rf_o_again"), func(): start_order()))
 	vb.add_child(again)
 	vb.add_child(_btn(Loc.t("rf_to_home"), func(): show_home()))

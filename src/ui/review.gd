@@ -198,7 +198,7 @@ func _finish() -> void:
 	vb.add_theme_constant_override("separation", 12)
 	pn.add_child(vb)
 	vb.add_child(UI.label(Loc.t("review_done") % [_right, _qs.size()], 34, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label("+%d %s" % [merit, Loc.t("hud_merit")], 26, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label("+%d %s" % [merit, Loc.t("hud_merit")], 26, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	var msg := "review_great" if _right >= _qs.size() * 0.8 else ("review_ok" if _right >= _qs.size() * 0.5 else "review_try")
 	vb.add_child(UI.label(Loc.t(msg), 22, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.label(Loc.t("rv2_encourage"), 20, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))

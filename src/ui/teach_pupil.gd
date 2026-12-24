@@ -239,7 +239,7 @@ func _show_teach() -> void:
 		_person_btns[pid] = b
 	vb.add_child(UI.label(Loc.t("tch_pick_card"), 21, UI.INDIGO))
 	for kind in TL.SLOTS:
-		vb.add_child(UI.label(Loc.t("tch_kind_" + kind), 19, UI.GOLD))
+		vb.add_child(UI.label(Loc.t("tch_kind_" + kind), 19, UI.GOLD_TEXT))
 		var flow := HFlowContainer.new()
 		flow.add_theme_constant_override("h_separation", 8)
 		flow.add_theme_constant_override("v_separation", 8)

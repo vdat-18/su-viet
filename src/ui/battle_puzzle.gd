@@ -89,7 +89,7 @@ func show_list() -> void:
 		_body.add_child(UI.label(Loc.t("bpz_empty"), 24, UI.INK))
 		return
 	_body.add_child(UI.label(Loc.t("bpz_intro"), 20, Color(UI.INK, 0.85)))
-	_body.add_child(UI.label(Loc.t("bpz_total") % [BP.total_stars(), ps.size() * 3], 20, UI.GOLD))
+	_body.add_child(UI.label(Loc.t("bpz_total") % [BP.total_stars(), ps.size() * 3], 20, UI.GOLD_TEXT))
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -499,7 +499,7 @@ func _build_result(win: bool, best: int) -> void:
 	box.add_child(UI.label(Loc.t("bpz_win") if win else Loc.t("bpz_lose"), 26, UI.GREEN if win else UI.RED))
 	if win:
 		box.add_child(UI.stars(last_stars, 30))
-		box.add_child(UI.label(Loc.t("bpz_stars_got") % [last_stars, best], 17, UI.GOLD))
+		box.add_child(UI.label(Loc.t("bpz_stars_got") % [last_stars, best], 17, UI.GOLD_TEXT))
 		box.add_child(UI.label(Loc.t("bpz_star_rule"), 14, Color(UI.INK, 0.7)))
 	var card := VBoxContainer.new()
 	card.add_theme_constant_override("separation", 6)

@@ -115,7 +115,7 @@ func show_home() -> void:
 	var seen := seen_count()
 	var total := WH.count()
 	vb.add_child(UI.label(Loc.t("wm_progress") % [seen, total], 21, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("wm_badge_line") % Loc.t("wm_badge_%d" % WH.badge_level(seen, total)), 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("wm_badge_line") % Loc.t("wm_badge_%d" % WH.badge_level(seen, total)), 20, UI.GOLD_TEXT))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	vb.add_child(row)
@@ -187,7 +187,7 @@ func show_profile(id: String) -> void:
 	vb.add_child(UI.label(Loc.t("wm_why_h"), 22, UI.INDIGO))
 	_bi(vb, w["why"], 21, UI.INK)
 	if w.has("note"):
-		vb.add_child(UI.label(Loc.t("wm_note_h"), 20, UI.GOLD))
+		vb.add_child(UI.label(Loc.t("wm_note_h"), 20, UI.GOLD_TEXT))
 		_bi(vb, w["note"], 19, UI.INK)
 	vb.add_child(UI.label(Loc.t("wm_sources") % "; ".join(PackedStringArray(w["sources"])), 16, Color(UI.INK, 0.7)))
 	if str(w.get("person", "")) != "":
@@ -237,7 +237,7 @@ func _render_question(feedback: String) -> void:
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("wm_q_title"), 28, UI.RED))
 	vb.add_child(UI.label(Loc.t("wm_q_num") % [_qi + 1, _quiz.size()], 20, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("wm_q_score") % _qscore, 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("wm_q_score") % _qscore, 20, UI.GOLD_TEXT))
 	for i in _clues:
 		vb.add_child(UI.label(Loc.t("wm_q_clue") % [i + 1, Loc.pick(w["clues"][i])], 22, UI.INK))
 	var first_opt: Button = null
@@ -310,7 +310,7 @@ func _quiz_result() -> void:
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("wm_q_title"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.label(Loc.t("wm_q_result") % [_qscore, WH.quiz_max(_quiz.size()), _qcorrect, _quiz.size()], 26, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("wm_q_best") % best, 21, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("wm_q_best") % best, 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	var again := UI.primary(_btn(Loc.t("wm_q_again"), func(): start_quiz()))
 	vb.add_child(again)
 	vb.add_child(_btn(Loc.t("wm_to_list"), func(): show_home()))
@@ -336,7 +336,7 @@ func _render_match(feedback: String) -> void:
 	vb.add_child(UI.label(Loc.t("wm_m_intro"), 20, UI.INK))
 	vb.add_child(UI.label(Loc.t("wm_m_progress") % [_matched.size(), ids.size()], 20, UI.INDIGO))
 	if _sel != "":
-		vb.add_child(UI.label(Loc.t("wm_m_pick") % Loc.pick(WH.find(_sel)["name"]), 20, UI.GOLD))
+		vb.add_child(UI.label(Loc.t("wm_m_pick") % Loc.pick(WH.find(_sel)["name"]), 20, UI.GOLD_TEXT))
 	if feedback != "":
 		vb.add_child(UI.label(feedback, 21, UI.GREEN if feedback == Loc.t("wm_m_ok") else UI.RED))
 	if _matched.size() >= ids.size():
@@ -405,7 +405,7 @@ func _match_done(vb: VBoxContainer) -> void:
 	Save.set_v("wm_match_runs", int(Save.get_v("wm_match_runs", 0)) + 1)
 	Save.save()
 	vb.add_child(UI.label(Loc.t("wm_m_done") % _wrong, 26, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("wm_m_best") % best, 21, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("wm_m_best") % best, 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	var again := UI.primary(_btn(Loc.t("wm_m_again"), func(): start_match()))
 	vb.add_child(again)
 	vb.add_child(_btn(Loc.t("wm_to_list"), func(): show_home()))

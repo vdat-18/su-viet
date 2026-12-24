@@ -518,7 +518,7 @@ func _build_play() -> void:
 	side.add_child(_dem)
 	_fc = UI.label("", 17, UI.INDIGO)
 	side.add_child(_fc)
-	_uinfo = UI.label("", 18, UI.GOLD)
+	_uinfo = UI.label("", 18, UI.GOLD_TEXT)
 	side.add_child(_uinfo)
 	var gr := GridContainer.new()
 	gr.columns = 2
@@ -914,7 +914,7 @@ func _show_result(sc: int, st: int) -> void:
 	sv.add_child(vb)
 	Sfx.play("win" if st >= 1 else "lose")
 	vb.add_child(UI.label(Loc.t("hc_result_win") if st >= 1 else Loc.t("hc_result_lose"), 32, UI.GREEN if st >= 1 else UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("hc_result_stars") % st, 28, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("hc_result_stars") % st, 28, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.label(Loc.t("hc_result_score") % [sc, SL.max_points(s), SL.star_need(s, 0), SL.star_need(s, 1), SL.star_need(s, 2), int(s["lost"])], 19, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
 	var facts := SL.facts()
 	var fi := int(lv.get("fact", li))

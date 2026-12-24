@@ -332,7 +332,7 @@ func _show_round() -> void:
 	vb.add_child(_bar)
 	_face_l = UI.label("", 19, UI.RED)
 	vb.add_child(_face_l)
-	_pres_l = UI.label("", 19, UI.GOLD)
+	_pres_l = UI.label("", 19, UI.GOLD_TEXT)
 	vb.add_child(_pres_l)
 	_dossier_btn = UI.button(Loc.t("env_dossier"), func(): _toggle_dossier(), Vector2(0, 52))
 	vb.add_child(_dossier_btn)
@@ -401,7 +401,7 @@ func pick(i: int) -> Dictionary:
 		Sfx.play("good")
 	elif g == "F":
 		msg = Loc.t("env_res_fair") % [int(res["pres_d"]), -int(res["face_d"])]
-		col = UI.GOLD
+		col = UI.GOLD_TEXT
 		Sfx.play("bad")
 	else:
 		msg = Loc.t("env_res_poor") % -int(res["face_d"])
@@ -457,7 +457,7 @@ func _show_result(sc: int, st: int) -> void:
 	var vb := _scroll()
 	Sfx.play("win" if won else "lose")
 	vb.add_child(UI.label(Loc.t("env_win") if won else Loc.t("env_lose"), 30, UI.GREEN if won else UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("env_stars") % st, 26, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("env_stars") % st, 26, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.label(Loc.t("env_score") % [sc, EV.max_pres(si), maxi(int(s["face"]), 0)], 19, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
 	var db: Dictionary = scn["debrief"]
 	var fb := VBoxContainer.new()

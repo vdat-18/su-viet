@@ -36,7 +36,7 @@ func _ready() -> void:
 	if open_eps.is_empty():
 		body.add_child(UI.label(Loc.t("mu_none_open"), 24, UI.RED))
 		return
-	body.add_child(UI.label(Loc.t("mu_stars_total") % ML.total_stars(), 20, UI.GOLD))
+	body.add_child(UI.label(Loc.t("mu_stars_total") % ML.total_stars(), 20, UI.GOLD_TEXT))
 	body.add_child(UI.label(Loc.t("mu_pick_ep"), 22, UI.INDIGO))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
@@ -62,7 +62,7 @@ func _ready() -> void:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		body.add_child(b)
 		_btns[mid] = b
-	_mult_label = UI.label("", 26, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER)
+	_mult_label = UI.label("", 26, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER)
 	body.add_child(_mult_label)
 	_status = UI.label("", 20, UI.RED, HORIZONTAL_ALIGNMENT_CENTER)
 	body.add_child(_status)

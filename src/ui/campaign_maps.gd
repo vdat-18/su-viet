@@ -456,7 +456,7 @@ func _show_question() -> void:
 	answered = false
 	var q: Dictionary = quiz_qs[qi]
 	_body.add_child(UI.label(Loc.pick(camp["title"]), 22, UI.INDIGO))
-	_body.add_child(UI.label(Loc.t("cm_q") % [qi + 1, quiz_qs.size()], 22, UI.GOLD))
+	_body.add_child(UI.label(Loc.t("cm_q") % [qi + 1, quiz_qs.size()], 22, UI.GOLD_TEXT))
 	_body.add_child(UI.label(Loc.pick(q["q"]), 28, UI.RED))
 	if Loc.bilingual:
 		_body.add_child(UI.label(Loc.pick(q["q"], Loc.other()), 19, Color(UI.INK, 0.65)))

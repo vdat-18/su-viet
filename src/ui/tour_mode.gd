@@ -130,7 +130,7 @@ func show_home() -> void:
 	var total := TM.tour_ids().size()
 	var done := done_count()
 	vb.add_child(UI.label(Loc.t("tm_t_progress") % [done, total], 21, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("tm_t_badge_line") % Loc.t("tm_t_badge_%d" % TM.badge_level(done, total)), 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("tm_t_badge_line") % Loc.t("tm_t_badge_%d" % TM.badge_level(done, total)), 20, UI.GOLD_TEXT))
 	var done_map := _map("tm_tour_done")
 	var first: Button = null
 	for g in TM.eras():
@@ -177,7 +177,7 @@ func show_stop(i: int) -> void:
 	_body.add_child(strip)
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("tm_t_stop_of") % [_si + 1, _stops.size()], 20, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("tm_t_type_" + str(s["type"])), 21, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("tm_t_type_" + str(s["type"])), 21, UI.GOLD_TEXT))
 	var art := str(s.get("art", ""))
 	if art != "":
 		var tex: Texture2D = Fx.tex_thumb(art, 640)
@@ -202,7 +202,7 @@ func show_stop(i: int) -> void:
 	if str(s["type"]) == "card" and not extra.is_empty():
 		vb.add_child(UI.label(Loc.t("tm_t_vocab") % Loc.pick(extra), 18, Color(UI.INK, 0.75)))
 	if bool(s.get("uncertain", false)):
-		vb.add_child(UI.label(Loc.t("tm_t_uncertain"), 18, UI.GOLD))
+		vb.add_child(UI.label(Loc.t("tm_t_uncertain"), 18, UI.GOLD_TEXT))
 	vb.add_child(UI.label(Loc.t("tm_t_note"), 16, Color(UI.INK, 0.7)))
 	# navigation stays outside the scroll area, so it is always on screen
 	var nav := HBoxContainer.new()
@@ -267,7 +267,7 @@ func _render_question(feedback: String) -> void:
 			first_opt = b
 	var focus_btn: Button = first_opt
 	if feedback != "":
-		vb.add_child(UI.label(feedback, 22, UI.GREEN if _last_right else UI.GOLD))
+		vb.add_child(UI.label(feedback, 22, UI.GREEN if _last_right else UI.GOLD_TEXT))
 		_bi(vb, q["explain"], 19, UI.INK)
 	if _answered:
 		var last := _qi + 1 >= _quiz.size()
@@ -324,10 +324,10 @@ func _finish() -> void:
 	else:
 		vb.add_child(UI.label(Loc.t("tm_t_r_score") % [_qcorrect, _quiz.size()], 26, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
 		vb.add_child(UI.label(Loc.t("tm_t_r_t%d" % TM.tier(_qcorrect, _quiz.size())), 22, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
-		vb.add_child(UI.label(Loc.t("tm_t_r_best") % int(best[_ep]), 20, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+		vb.add_child(UI.label(Loc.t("tm_t_r_best") % int(best[_ep]), 20, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	var total := TM.tour_ids().size()
 	var n := done_count()
-	vb.add_child(UI.label(Loc.t("tm_t_badge_line") % Loc.t("tm_t_badge_%d" % TM.badge_level(n, total)), 21, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("tm_t_badge_line") % Loc.t("tm_t_badge_%d" % TM.badge_level(n, total)), 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	var again := UI.primary(_btn(Loc.t("tm_t_r_again"), func(): start_tour(_ep, 0)))
 	vb.add_child(again)
 	var ep := _ep

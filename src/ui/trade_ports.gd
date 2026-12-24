@@ -361,7 +361,7 @@ func _build_play() -> void:
 	sc.add_child(side)
 	_status = UI.label("", 19, UI.INK)
 	side.add_child(_status)
-	_hold_l = UI.label("", 20, UI.GOLD)
+	_hold_l = UI.label("", 20, UI.GOLD_TEXT)
 	side.add_child(_hold_l)
 	# destination chooser + sail
 	var hb := HBoxContainer.new()
@@ -692,7 +692,7 @@ func _show_result(p: int) -> void:
 	var vb := _scroll_vb(_body)
 	Sfx.play("win" if won else "lose")
 	vb.add_child(UI.label(Loc.t("tp_result_win") if won else Loc.t("tp_result_lose"), 32, UI.GREEN if won else UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("tp_result_profit") % [p, int(e["target"])], 24, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("tp_result_profit") % [p, int(e["target"])], 24, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	var best: Variant = _map("tp_best").get(_eid(ei), p)
 	vb.add_child(UI.label(Loc.t("tp_result_best") % int(best), 19, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.label(Loc.t("tp_result_lost") % int(s["lost_total"]), 18, Color(UI.INK, 0.8), HORIZONTAL_ALIGNMENT_CENTER))

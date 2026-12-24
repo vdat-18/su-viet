@@ -39,7 +39,7 @@ func _ready() -> void:
 	title.add_theme_color_override("font_outline_color", UI.INK)
 	title.add_theme_constant_override("outline_size", 18)
 	left.add_child(title)
-	var sub := UI.label(Loc.t("game_subtitle"), 28, UI.GOLD)
+	var sub := UI.label(Loc.t("game_subtitle"), 28, UI.GOLD_TEXT)
 	sub.add_theme_color_override("font_outline_color", UI.INK)
 	sub.add_theme_constant_override("outline_size", 10)
 	left.add_child(sub)

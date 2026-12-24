@@ -75,7 +75,7 @@ func _show_card() -> void:
 	var l1 := UI.label(Loc.t("so_card") % [idx + 1, cards.size()], 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
 	l1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(l1)
-	head.add_child(UI.label(Loc.t("so_streak") % streak, 22, UI.GOLD, HORIZONTAL_ALIGNMENT_RIGHT, false))
+	head.add_child(UI.label(Loc.t("so_streak") % streak, 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT, false))
 	_body.add_child(UI.label(Loc.t("so_intro"), 20, Color(UI.INK, 0.8)))
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 10)
@@ -138,7 +138,7 @@ func _show_feedback(c: Dictionary, picked: String, ok: bool) -> void:
 	var l1 := UI.label(Loc.t("so_card") % [idx + 1, cards.size()], 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
 	l1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(l1)
-	head.add_child(UI.label(Loc.t("so_streak") % streak, 22, UI.GOLD, HORIZONTAL_ALIGNMENT_RIGHT, false))
+	head.add_child(UI.label(Loc.t("so_streak") % streak, 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT, false))
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 10)
 	var res := UI.label(Loc.t("so_right") if ok else Loc.t("so_wrong") % _kind_name(str(c["kind"])), 30, UI.GREEN if ok else UI.RED, HORIZONTAL_ALIGNMENT_CENTER)
@@ -203,7 +203,7 @@ func _show_results() -> void:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 10)
 	vb.add_child(UI.label(Loc.t("so_done") % [right, cards.size()], 34, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("so_best") % best, 22, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("so_best") % best, 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	if missed.is_empty():
 		vb.add_child(UI.label(Loc.t("so_all_right"), 22, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
 	else:

@@ -204,7 +204,7 @@ func _finished(merit: int) -> void:
 	_text(vb, Loc.t("daily_done"), 34, UI.RED)
 	_text(vb, Loc.t("daily_score") % [int(_set["right"]), (_set["ids"] as Array).size()], 24)
 	if merit > 0:
-		_text(vb, "+%d %s" % [merit, Loc.t("hud_merit")], 26, UI.GOLD)
+		_text(vb, "+%d %s" % [merit, Loc.t("hud_merit")], 26, UI.GOLD_TEXT)
 	var n := streak(_today)
 	if n > 0:
 		_text(vb, Loc.t("daily_streak") % n, 24, UI.INDIGO)

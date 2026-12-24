@@ -656,6 +656,16 @@ func test_screen_labels_and_pad() -> Array:
 	n._step()
 	await process_frame
 	var card: Dictionary = n.current_card()
+	var tries := 0
+	while card.is_empty() and tries < 5:  # the tap guard can still be running on a loaded machine
+		tries += 1
+		await _wait_guard()
+		n._step()
+		await process_frame
+		card = n.current_card()
+	if card.is_empty():
+		e.append("no current card after stepping")
+		return e
 	n.place_pin(float(card["lat"]), float(card["lon"]))
 	await _wait_guard()
 	n.confirm_pin()

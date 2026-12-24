@@ -138,7 +138,7 @@ func _head() -> void:
 	var l1 := UI.label(Loc.t("ce_round") % [idx + 1, rounds.size()], 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
 	l1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(l1)
-	head.add_child(UI.label(Loc.t("ce_mistakes") % (total_mistakes + mistakes), 22, UI.GOLD, HORIZONTAL_ALIGNMENT_RIGHT, false))
+	head.add_child(UI.label(Loc.t("ce_mistakes") % (total_mistakes + mistakes), 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT, false))
 
 
 func _show_round() -> void:
@@ -284,7 +284,7 @@ func choose(n: int) -> bool:
 func _build_why(r: Dictionary) -> void:
 	var rs: Dictionary = r["reason"]
 	var badge := Loc.t("ce_outcome_" + str(rs["outcome"]))
-	_body.add_child(UI.label(badge, 20, UI.GOLD))
+	_body.add_child(UI.label(badge, 20, UI.GOLD_TEXT))
 	var t := UI.label(Loc.pick(rs["event"]), 30, UI.RED)
 	_body.add_child(t)
 	if Loc.bilingual:

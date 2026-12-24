@@ -181,7 +181,7 @@ func show_home() -> void:
 	var total := HP.count()
 	var got := stamp_count()
 	vb.add_child(UI.label(Loc.t("hp_progress") % [got, total], 22, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("hp_badge_line") % Loc.t("hp_badge_%d" % HP.badge_level(got, total)), 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("hp_badge_line") % Loc.t("hp_badge_%d" % HP.badge_level(got, total)), 20, UI.GOLD_TEXT))
 	var sites := HP.sites_in(_prov)
 	var fb := _btn(Loc.t("hp_filter") % [_prov_name(_prov), sites.size()], func(): _next_province(), 60)
 	vb.add_child(fb)
@@ -298,7 +298,7 @@ func show_site(id: String) -> void:
 
 
 func _question_block(vb: VBoxContainer, i: int, q: Dictionary) -> void:
-	vb.add_child(UI.label(Loc.t("hp_q_n") % (i + 1), 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("hp_q_n") % (i + 1), 20, UI.GOLD_TEXT))
 	_bi(vb, q.get("q", {}), 21, UI.INK)
 	var holder := VBoxContainer.new()
 	holder.add_theme_constant_override("separation", 6)

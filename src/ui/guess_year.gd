@@ -263,10 +263,10 @@ func _menu() -> void:
 			first = UI.primary(b)
 	var b5 := int(Save.get_v(K_BEST5, 0))
 	if b5 > 0:
-		vb.add_child(UI.label(Loc.t("gy_best5") % b5, 20, UI.GOLD))
+		vb.add_child(UI.label(Loc.t("gy_best5") % b5, 20, UI.GOLD_TEXT))
 	var be := int(Save.get_v(K_BESTE, 0))
 	if be > 0:
-		vb.add_child(UI.label(Loc.t("gy_bestE") % be, 20, UI.GOLD))
+		vb.add_child(UI.label(Loc.t("gy_bestE") % be, 20, UI.GOLD_TEXT))
 	if _daily_done():
 		var tot := 0
 		for s in Save.get_v(K_DAILY, []):
@@ -467,7 +467,7 @@ func _lock() -> void:
 		verdict = Loc.t("gy_off1") if d == 1 else Loc.t("gy_off") % d
 	vb.add_child(UI.label("%s   %s" % [verdict, Loc.t("gy_pts") % pts], 24, UI.GREEN if pts >= 500 else UI.INDIGO))
 	var disputed := str(_ev["label"]) == "disputed"
-	vb.add_child(UI.label(Loc.t("gy_lbl_disputed") if disputed else Loc.t("gy_lbl_true"), 18, UI.GOLD if disputed else UI.GREEN))
+	vb.add_child(UI.label(Loc.t("gy_lbl_disputed") if disputed else Loc.t("gy_lbl_true"), 18, UI.GOLD_TEXT if disputed else UI.GREEN))
 	vb.add_child(UI.label(GY.explain(_ev), 20, UI.INK))
 	var ep: Dictionary = Data.episode(str(_ev["ep"]))
 	if not ep.is_empty():
@@ -524,7 +524,7 @@ func _end() -> void:
 		var txt := GY.share_text(_day, _scores)
 		vb.add_child(UI.label(txt, 20, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
 	if new_best:
-		vb.add_child(UI.label(Loc.t("gy_new_best"), 24, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+		vb.add_child(UI.label(Loc.t("gy_new_best"), 24, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	_msg = UI.label("", 18, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER)
 	var row := HFlowContainer.new()
 	row.alignment = FlowContainer.ALIGNMENT_CENTER

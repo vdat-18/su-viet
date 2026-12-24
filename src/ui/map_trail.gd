@@ -159,7 +159,7 @@ func show_home() -> void:
 	sc.add_child(vb)
 	vb.add_child(_wrap(Loc.t("mtr_intro"), 22))
 	vb.add_child(_wrap(Loc.t("mtr_progress") % [done_count(), MT.count()], 21, UI.INDIGO))
-	vb.add_child(_wrap(Loc.t("mtr_badge_line") % Loc.t("mtr_badge_%d" % MT.badge_level(best_map())), 20, UI.GOLD))
+	vb.add_child(_wrap(Loc.t("mtr_badge_line") % Loc.t("mtr_badge_%d" % MT.badge_level(best_map())), 20, UI.GOLD_TEXT))
 	var first: Button = null
 	for r: Dictionary in MT.routes():
 		var rid := str(r["id"])
@@ -301,7 +301,7 @@ func _stop_block(box: VBoxContainer, i: int, s: Dictionary) -> void:
 	box.add_child(_wrap("%d. %s  (%s)" % [i + 1, Loc.pick(s["name"]), Loc.pick(s["date"])], 20, UI.RED))
 	box.add_child(_wrap(Loc.pick(s["fact"]), 19, UI.INK))
 	if bool(s.get("disputed", false)):
-		box.add_child(_wrap(Loc.t("mtr_debated") % Loc.pick(s["note"]), 17, UI.GOLD))
+		box.add_child(_wrap(Loc.t("mtr_debated") % Loc.pick(s["note"]), 17, UI.GOLD_TEXT))
 
 
 func _update_layer() -> void:

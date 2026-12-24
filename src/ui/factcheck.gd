@@ -151,7 +151,7 @@ func _show_round() -> void:
 	vb.add_child(head)
 	head.add_child(UI.label(Loc.t("fc_round") % [_i + 1, _rounds.size()], 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false))
 	head.add_child(UI.label(Loc.t("fc_score") % _right, 22, UI.GREEN, HORIZONTAL_ALIGNMENT_LEFT, false))
-	head.add_child(UI.label(Loc.t("fc_streak") % _streak, 22, UI.GOLD, HORIZONTAL_ALIGNMENT_LEFT, false))
+	head.add_child(UI.label(Loc.t("fc_streak") % _streak, 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_LEFT, false))
 	if _era_name != "":
 		head.add_child(UI.label(Loc.t("fc_era_row") % _era_name, 20, Color(UI.INK, 0.7), HORIZONTAL_ALIGNMENT_LEFT, false))
 	var tap := UI.label(Loc.t("fc_tap"), 22, UI.RED)
@@ -277,7 +277,7 @@ func _finish() -> void:
 	var pn := UI.panel(vb)
 	pn.custom_minimum_size = Vector2(760, 0)
 	vb.add_child(UI.label(Loc.t("fc_done") % [_right, _rounds.size()], 34, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("fc_best_streak") % _best, 24, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("fc_best_streak") % _best, 24, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	var rv := UI.label(Loc.t("fc_review_added") % added if added > 0 else Loc.t("fc_review_none"), 20, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER)
 	rv.custom_minimum_size = Vector2(700, 0)
 	vb.add_child(rv)

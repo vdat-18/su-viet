@@ -183,7 +183,7 @@ func show_home() -> void:
 			first = b
 		vb.add_child(b)
 		vb.add_child(_lbl(Loc.pick(e["blurb"]), 18, Color(UI.INK, 0.75)))
-	vb.add_child(_lbl(Loc.t("ohi_stamps_line") % [got.size(), OH.eras().size()], 19, UI.GOLD))
+	vb.add_child(_lbl(Loc.t("ohi_stamps_line") % [got.size(), OH.eras().size()], 19, UI.GOLD_TEXT))
 	vb.add_child(_btn(("[x] " if save_on() else "[ ] ") + Loc.t("ohi_save_toggle"), toggle_saving, 56))
 	vb.add_child(_lbl(_save_note(), 20, Color(UI.INK, 0.75)))
 	var d: Variant = Save.get_v("ohi_data", {})
@@ -220,7 +220,7 @@ func show_prompt() -> void:
 	var pid := str(p["id"])
 	var vb := _scroll()
 	vb.add_child(_lbl(Loc.pick(OH.era(_era)["title"]), 20, UI.INDIGO))
-	vb.add_child(_lbl(Loc.t("ohi_q_num") % [_pi + 1, OH.prompts(_era).size()] + "  -  " + Loc.pick(p["theme"]), 22, UI.GOLD))
+	vb.add_child(_lbl(Loc.t("ohi_q_num") % [_pi + 1, OH.prompts(_era).size()] + "  -  " + Loc.pick(p["theme"]), 22, UI.GOLD_TEXT))
 	_bi(vb, p["q"], 26, UI.INK)
 	vb.add_child(_lbl(Loc.t("ohi_pick_hint"), 18, Color(UI.INK, 0.75)))
 	var grid := GridContainer.new()
@@ -343,7 +343,7 @@ func show_fact(teach: bool = false) -> void:
 	var fact: Dictionary = p["fact"]
 	var st := _state(_era)
 	var vb := _scroll()
-	vb.add_child(_lbl(Loc.t("ohi_q_num") % [_pi + 1, OH.prompts(_era).size()] + "  -  " + Loc.pick(p["theme"]), 20, UI.GOLD))
+	vb.add_child(_lbl(Loc.t("ohi_q_num") % [_pi + 1, OH.prompts(_era).size()] + "  -  " + Loc.pick(p["theme"]), 20, UI.GOLD_TEXT))
 	vb.add_child(_lbl(Loc.t("ohi_hist_h"), 26, UI.RED))
 	var lbl := str(fact["label"])
 	var lcol: Color = {"true": PAL.text_color("ok"), "disputed": PAL.text_color("warn"), "unverified": UI.INDIGO}.get(lbl, UI.INDIGO)
@@ -442,7 +442,7 @@ func show_done() -> void:
 	vb.add_child(_lbl(Loc.t("ohi_done_h"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(_lbl(Loc.t("ohi_done_sum") % [OH.answered_count(st), OH.skipped_count(st)], 22, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
 	if stamped:
-		vb.add_child(_lbl(Loc.t("ohi_stamp_got") % Loc.pick(OH.era(_era)["title"]), 22, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+		vb.add_child(_lbl(Loc.t("ohi_stamp_got") % Loc.pick(OH.era(_era)["title"]), 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	else:
 		vb.add_child(_lbl(Loc.t("ohi_stamp_none"), 19, Color(UI.INK, 0.75), HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(_lbl(Loc.t("ohi_thanks"), 20, UI.INDIGO))

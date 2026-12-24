@@ -136,7 +136,7 @@ func show_home() -> void:
 	var seen := seen_count()
 	var total := VW.count()
 	vb.add_child(UI.label(Loc.t("vw_progress") % [seen, total], 21, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("vw_badge_line") % Loc.t("vw_badge_%d" % VW.badge_level(seen, total)), 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("vw_badge_line") % Loc.t("vw_badge_%d" % VW.badge_level(seen, total)), 20, UI.GOLD_TEXT))
 	var seen_map := _map("vw_seen")
 	var first: Button = null
 	for p in VW.periods():
@@ -216,7 +216,7 @@ func show_event(id: String) -> void:
 	vb.add_child(UI.label(Loc.t("vw_why_h"), 22, UI.INDIGO))
 	_bi(vb, ev["why"], 21, UI.INK)
 	if ev.has("note"):
-		vb.add_child(UI.label(Loc.t("vw_note_h"), 20, UI.GOLD))
+		vb.add_child(UI.label(Loc.t("vw_note_h"), 20, UI.GOLD_TEXT))
 		_bi(vb, ev["note"], 19, UI.INK)
 	vb.add_child(UI.label(Loc.t("vw_sources") % "; ".join(PackedStringArray(ev["sources"])), 16, Color(UI.INK, 0.7)))
 	if str(ev.get("person", "")) != "":
@@ -272,7 +272,7 @@ func _render_question() -> void:
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t(_p() + "title"), 28, UI.RED))
 	vb.add_child(UI.label(Loc.t(_p() + "num") % [_qi + 1, _quiz.size()], 20, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t(_p() + "score") % _qscore, 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t(_p() + "score") % _qscore, 20, UI.GOLD_TEXT))
 	if _kind == "order":
 		vb.add_child(UI.label(Loc.t("vw_o_intro"), 21, UI.INK))
 	else:
@@ -340,7 +340,7 @@ func _quiz_result() -> void:
 	var kind := _kind
 	vb.add_child(UI.label(Loc.t(_p() + "title"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.label(Loc.t(_p() + "result") % [_qscore, _quiz.size()], 26, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t(_p() + "best") % best, 21, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t(_p() + "best") % best, 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	var again := UI.primary(_btn(Loc.t(_p() + "again"), func(): start_quiz(kind)))
 	vb.add_child(again)
 	vb.add_child(_btn(Loc.t("vw_to_list"), func(): show_home()))
@@ -363,7 +363,7 @@ func _render_card() -> void:
 	vb.add_child(UI.label(Loc.t("vw_c_title"), 28, UI.RED))
 	if _ci >= _deck.size():
 		vb.add_child(UI.label(Loc.t("vw_c_done"), 24, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
-		vb.add_child(UI.label(Loc.t("vw_c_known") % [known_count(), VW.terms().size()], 21, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+		vb.add_child(UI.label(Loc.t("vw_c_known") % [known_count(), VW.terms().size()], 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 		var again := UI.primary(_btn(Loc.t("vw_c_restart"), func(): start_cards()))
 		vb.add_child(again)
 		vb.add_child(_btn(Loc.t("vw_c_reset"), func(): _reset_cards()))
@@ -372,7 +372,7 @@ func _render_card() -> void:
 		return
 	var t := VW.find_term(str(_deck[_ci]))
 	vb.add_child(UI.label(Loc.t("vw_c_num") % [_ci + 1, _deck.size()], 20, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("vw_c_known") % [known_count(), VW.terms().size()], 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("vw_c_known") % [known_count(), VW.terms().size()], 20, UI.GOLD_TEXT))
 	if not _flipped:
 		vb.add_child(UI.label(Loc.t("vw_c_intro"), 19, Color(UI.INK, 0.75)))
 	vb.add_child(UI.label(Loc.pick(t["term"]), 34, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))

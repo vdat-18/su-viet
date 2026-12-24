@@ -122,7 +122,7 @@ func _intro(n_done: int) -> void:
 		return
 	_text(vb, Loc.t("bz_pool_done") % n_done if _from_done else Loc.t("bz_pool_all"), 20, UI.INDIGO)
 	if best() > 0:
-		_text(vb, Loc.t("bz_best") % best(), 22, UI.GOLD)
+		_text(vb, Loc.t("bz_best") % best(), 22, UI.GOLD_TEXT)
 	var b := UI.primary(UI.button(Loc.t("bz_start"), _start, Vector2(280, 64)))
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	vb.add_child(b)
@@ -247,8 +247,8 @@ func _end() -> void:
 	_text(vb, Loc.t("bz_stats") % [_right, _asked, _best_combo], 22)
 	if is_best and _score > 0:
 		Sfx.play("win")
-		_text(vb, Loc.t("bz_new_best"), 26, UI.GOLD)
-	_text(vb, Loc.t("bz_best") % best(), 22, UI.GOLD)
+		_text(vb, Loc.t("bz_new_best"), 26, UI.GOLD_TEXT)
+	_text(vb, Loc.t("bz_best") % best(), 22, UI.GOLD_TEXT)
 	var b := UI.primary(UI.button(Loc.t("bz_again"), _start, Vector2(280, 64)))
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	vb.add_child(b)

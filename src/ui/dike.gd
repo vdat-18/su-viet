@@ -318,7 +318,7 @@ func _build_play() -> void:
 	side.add_child(_fore)
 	_after = UI.label("", 18, Color(UI.INK, 0.8))
 	side.add_child(_after)
-	_res = UI.label("", 21, UI.GOLD)
+	_res = UI.label("", 21, UI.GOLD_TEXT)
 	side.add_child(_res)
 	_score_l = UI.label("", 18, UI.GREEN)
 	side.add_child(_score_l)
@@ -479,7 +479,7 @@ func _show_result(sc: int, st: int, rep: Dictionary) -> void:
 	sv.add_child(vb)
 	Sfx.play("win" if st >= 1 else "lose")
 	vb.add_child(UI.label(Loc.t("dk_result_win") if st >= 1 else Loc.t("dk_result_lose"), 32, UI.GREEN if st >= 1 else UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("dk_result_stars") % st, 28, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("dk_result_stars") % st, 28, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.label(Loc.t("dk_result_score") % [sc, DK.max_score(s), int(star_t[0]), int(star_t[1]), int(star_t[2])], 19, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
 	var facts := DK.facts()
 	if li < facts.size():

@@ -256,7 +256,7 @@ func _head(label_key: String, score_text: String) -> void:
 	var l1 := UI.label(Loc.t(label_key) % [idx + 1, rounds.size()], 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
 	l1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(l1)
-	head.add_child(UI.label(score_text, 22, UI.GOLD, HORIZONTAL_ALIGNMENT_RIGHT, false))
+	head.add_child(UI.label(score_text, 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT, false))
 
 
 func _show_round() -> void:

@@ -93,7 +93,7 @@ func show_setup() -> void:
 	vb.add_child(_btn(Loc.t("fam_mode_kids"), func(): start("kids")))
 	var best := int(Save.get_v("fam_best", 0))
 	if best > 0:
-		vb.add_child(UI.label(Loc.t("fam_end_best") % best, 20, UI.GOLD))
+		vb.add_child(UI.label(Loc.t("fam_end_best") % best, 20, UI.GOLD_TEXT))
 	vb.add_child(UI.label(Loc.t("fam_draft"), 16, Color(UI.INK, 0.7)))
 	_focus.call_deferred(first)
 
@@ -117,7 +117,7 @@ func _show_handover() -> void:
 	var who := player_name(int(_round[_ti]["player"]))
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("fam_q_num") % [_ti + 1, _round.size()], 22, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("fam_team") % _score, 22, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("fam_team") % _score, 22, UI.GOLD_TEXT))
 	vb.add_child(UI.label(Loc.t("fam_pass") % who, 34, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.label(Loc.t("fam_pass_sub") % who, 22, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
 	var go := UI.primary(_btn(Loc.t("fam_ready"), func(): _show_question(""), 72))
@@ -132,7 +132,7 @@ func _show_question(feedback: String) -> void:
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("fam_q_num") % [_ti + 1, _round.size()], 20, UI.INDIGO))
 	vb.add_child(UI.label(Loc.t("fam_turn") % player_name(int(turn["player"])), 28, UI.RED))
-	vb.add_child(UI.label(Loc.t("fam_team") % _score, 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("fam_team") % _score, 20, UI.GOLD_TEXT))
 	vb.add_child(UI.label(_txt(q["q"]), 26, UI.INK))
 	var right := FQ.right_slot(turn)
 	var picked := -1
@@ -230,7 +230,7 @@ func _show_results() -> void:
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("fam_end_title"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.label(Loc.t("fam_end_team") % [s["score"], s["max"]], 28, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("fam_end_best") % best, 21, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("fam_end_best") % best, 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	for p in 2:
 		vb.add_child(UI.label(Loc.t("fam_end_player") % [player_name(p), s["correct"][p], s["asked"][p]], 23, UI.INDIGO))
 	vb.add_child(UI.label(Loc.t("fam_review_h"), 26, UI.RED))

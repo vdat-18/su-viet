@@ -299,7 +299,7 @@ func show_home() -> void:
 	vb.add_child(UI.label(Loc.t("ldo_intro"), 22, UI.INK))
 	var n := ML.ROUND_LEN
 	vb.add_child(UI.label(Loc.t("ldo_best") % [mini(best(), n), n], 21, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("ldo_badge_line") % Loc.t("ldo_badge_%d" % ML.badge_level(best(), n)), 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("ldo_badge_line") % Loc.t("ldo_badge_%d" % ML.badge_level(best(), n)), 20, UI.GOLD_TEXT))
 	vb.add_child(_legend_box(ML.LEGEND_KINDS))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
@@ -512,7 +512,7 @@ func _finish() -> void:
 	vb.add_theme_constant_override("separation", 14)
 	_body.add_child(vb)
 	vb.add_child(UI.label(Loc.t("ldo_result") % [_score, total], 34, UI.RED))
-	vb.add_child(UI.label(Loc.t("ldo_badge_line") % Loc.t("ldo_badge_%d" % ML.badge_level(_score, total)), 24, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("ldo_badge_line") % Loc.t("ldo_badge_%d" % ML.badge_level(_score, total)), 24, UI.GOLD_TEXT))
 	var again: Button = _btn(Loc.t("ldo_again"), func(): start_quiz())
 	vb.add_child(again)
 	vb.add_child(_btn(Loc.t("ldo_home"), func(): show_home()))

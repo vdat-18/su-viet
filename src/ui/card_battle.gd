@@ -460,7 +460,7 @@ func _build_battle() -> void:
 	sc.add_child(side)
 	_turn_l = UI.label("", 19, UI.RED)
 	side.add_child(_turn_l)
-	_lu_l = UI.label("", 22, UI.GOLD)
+	_lu_l = UI.label("", 22, UI.GOLD_TEXT)
 	side.add_child(_lu_l)
 	_hp_me_l = UI.label("", 16, UI.GREEN)
 	side.add_child(_hp_me_l)

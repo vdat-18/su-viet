@@ -149,7 +149,7 @@ func start_role(id: String) -> void:
 	vb.add_child(UI.label(Loc.pick(r["intro"]), 22, UI.INK))
 	if Loc.bilingual:
 		vb.add_child(UI.label(Loc.pick(r["intro"], Loc.other()), 18, Color(UI.INK, 0.65)))
-	vb.add_child(UI.label(Loc.t("dil_scene_note"), 19, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("dil_scene_note"), 19, UI.GOLD_TEXT))
 	var go := UI.primary(_btn(Loc.t("dil_begin"), func(): show_moment()))
 	vb.add_child(go)
 	vb.add_child(_btn(Loc.t("dil_to_roles"), func(): show_home(), 60))
@@ -163,7 +163,7 @@ func show_moment() -> void:
 	vb.add_child(UI.label(Loc.t("dil_moment_n") % [_mi + 1, DIL.MOMENTS], 20, UI.INDIGO))
 	vb.add_child(UI.label(Loc.pick(m["time"]), 30, UI.RED))
 	_bi(vb, str(m["scene"]["vi"]), str(m["scene"]["en"]), 23, UI.INK)
-	vb.add_child(UI.label(Loc.t("dil_what_do"), 22, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("dil_what_do"), 22, UI.GOLD_TEXT))
 	var first: Button = null
 	for ci in DIL.order(_seed, _role, _mi):
 		var idx: int = int(ci)
@@ -197,7 +197,7 @@ func _show_reveal() -> void:
 	if not cd.is_empty():
 		vb.add_child(UI.label(Loc.t("dil_now_h"), 21, UI.INDIGO))
 		_bi(vb, str(cd.get("now_vi", "")), str(cd.get("now_en", "")), 21, UI.INK)
-	vb.add_child(UI.label(Loc.t("dil_others_h"), 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("dil_others_h"), 20, UI.GOLD_TEXT))
 	for ci in 3:
 		if ci == picked:
 			continue

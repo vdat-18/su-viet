@@ -304,7 +304,7 @@ func show_home() -> void:
 
 func _chart(vb: VBoxContainer) -> void:
 	var stars := team_stars()
-	vb.add_child(_wrap(Loc.t("hnb_chart_h") % stars, 24, UI.GOLD))
+	vb.add_child(_wrap(Loc.t("hnb_chart_h") % stars, 24, UI.GOLD_TEXT))
 	var rs := region_stars()
 	for r: Dictionary in HB.chart(stars):
 		var rid := str(r["id"])
@@ -462,7 +462,7 @@ func _fill_left(vb: VBoxContainer) -> void:
 			var res := str(results[results.size() - 1])
 			var sym := {"in_region": "✓✓", "neighbour": "≈", "miss": "✗"}
 			vb.add_child(_wrap("%s %s" % [sym[res], Loc.t("hnb_res_" + res)], 26, PAL.text_color("ok") if res == "in_region" else (PAL.text_color("warn") if res == "neighbour" else PAL.text_color("bad"))))
-			vb.add_child(_wrap(Loc.t("hnb_pts") % int(HB.POINTS[res]), 20, UI.GOLD))
+			vb.add_child(_wrap(Loc.t("hnb_pts") % int(HB.POINTS[res]), 20, UI.GOLD_TEXT))
 			_bi(vb, c["name"], 26, UI.RED)
 			_bi(vb, c["fact"], 21, UI.INK)
 			vb.add_child(_wrap(Loc.t("hnb_region_is") % Loc.pick(HB.region(str(c["region"]))["name"]), 20, UI.INDIGO))
@@ -535,7 +535,7 @@ func _round_end() -> void:
 	var vb := _scroll(_body)
 	vb.add_child(UI.label(Loc.t("hnb_round_done") % (round_idx + 1), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.label(Loc.t("hnb_round_pts") % [pts, HB.max_points()], 28, PAL.text_color("ok"), HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("hnb_team_stars") % after, 22, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("hnb_team_stars") % after, 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	for id in fresh:
 		vb.add_child(UI.label(Loc.t("hnb_unlocked") % Loc.pick(HB.region(str(id))["name"]), 22, PAL.text_color("ok"), HORIZONTAL_ALIGNMENT_CENTER))
 	var goal := HB.next_goal(after)

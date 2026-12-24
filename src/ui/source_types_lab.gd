@@ -166,7 +166,7 @@ func _card_info(vb: VBoxContainer, c: Dictionary, mode: String) -> void:
 	if mode != "brief":
 		vb.add_child(UI.label(Loc.t("srt__about") % _bt(c["event"]), 19, UI.INDIGO))
 	if mode == "full":
-		vb.add_child(UI.label(gap_line(c), 19, UI.GOLD))
+		vb.add_child(UI.label(gap_line(c), 19, UI.GOLD_TEXT))
 
 
 # ---- progress --------------------------------------------------------------------------------------
@@ -291,7 +291,7 @@ func _sort_head(vb: VBoxContainer) -> void:
 	vb.add_child(UI.label(Loc.t("srt__sort_h"), 28, UI.RED))
 	if _players == 2:
 		vb.add_child(UI.label(Loc.t("srt__turn") % (_player() + 1), 22, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("srt__sort_left") % _pool.size(), 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("srt__sort_left") % _pool.size(), 20, UI.GOLD_TEXT))
 
 
 func _drag_card(_at: Vector2, id: String, src: Control) -> Variant:
@@ -397,7 +397,7 @@ func _render_check() -> void:
 	vb.add_child(UI.label(head, 20, UI.INDIGO))
 	_card_info(vb, STL.card(str(_checks[_ci])), "check")
 	var q: Dictionary = (_chk["qs"] as Array)[_qi]
-	vb.add_child(UI.label(Loc.t("srt__chk_q") % (_qi + 1), 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("srt__chk_q") % (_qi + 1), 20, UI.GOLD_TEXT))
 	vb.add_child(UI.label(Loc.t("srt__q_" + str(q["kind"])), 23, UI.INK))
 	var first: Button = null
 	var opts: Array = q["options"]
@@ -427,12 +427,12 @@ func _render_check() -> void:
 		vb.add_child(_fb)
 		var cc := STL.card(str(_checks[_ci]))
 		if _qi == 0:
-			vb.add_child(UI.label(gap_line(cc), 20, UI.GOLD))
+			vb.add_child(UI.label(gap_line(cc), 20, UI.GOLD_TEXT))
 		elif _qi == 1:
 			vb.add_child(UI.label(Loc.t("srt__can_why") % _bt(cc["can_prove"]), 20, UI.INK))
 		else:
 			vb.add_child(UI.label(Loc.t("srt__cannot_why") % _bt(cc["cannot_prove"]), 20, UI.INK))
-			vb.add_child(UI.label(Loc.t("srt__chk_score") % _chk_pts, 21, UI.GOLD))
+			vb.add_child(UI.label(Loc.t("srt__chk_score") % _chk_pts, 21, UI.GOLD_TEXT))
 			vb.add_child(UI.label(Loc.t("srt__because") % _bt(cc["because"]), 20, UI.INK))
 		var last := _qi == 2 and _ci + 1 >= _checks.size()
 		var nb := UI.primary(_btn(Loc.t("srt__to_ladder") if last else Loc.t("srt__next"), func(): if _tap_ok(): _next_q()))
@@ -564,12 +564,12 @@ func _result() -> void:
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("srt__res_h"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.label(Loc.t("srt__res_points") % [total, max_points()], 28, PAL.text_color("ok"), HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("srt__res_stars") % st, 26, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("srt__res_stars") % st, 26, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	if _players == 2:
 		for p in 2:
 			vb.add_child(UI.label(Loc.t("srt__res_player") % [p + 1, int(_pts[p])], 21, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
 		vb.add_child(UI.label(Loc.t("srt__res_ladder") % _lad_pts, 21, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("srt__res_best") % best, 21, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("srt__res_best") % best, 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	var again := UI.primary(_btn(Loc.t("srt__again"), func(): if _tap_ok(): start()))
 	vb.add_child(again)
 	vb.add_child(_btn(Loc.t("srt__to_menu"), func(): show_home()))

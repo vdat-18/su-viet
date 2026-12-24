@@ -406,7 +406,7 @@ func _build_play() -> void:
 	sc.add_child(side)
 	_hud = UI.label("", 20, UI.INDIGO)
 	side.add_child(_hud)
-	_turn_l = UI.label("", 17, UI.GOLD)
+	_turn_l = UI.label("", 17, UI.GOLD_TEXT)
 	side.add_child(_turn_l)
 	side.add_child(_dpad())
 	var hb := HBoxContainer.new()
@@ -588,7 +588,7 @@ func _show_result(st: int) -> void:
 	vb.add_child(UI.label(Loc.t("tun_result_win") if win else Loc.t("tun_result_lose"), 32, UI.GREEN if win else UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
 	if win:
 		var par := int(lv.get("par", 0))
-		vb.add_child(UI.label(Loc.t("tun_result_stars") % st, 28, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+		vb.add_child(UI.label(Loc.t("tun_result_stars") % st, 28, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 		vb.add_child(UI.label(Loc.t("tun_result_steps") % [int(s["steps"]), par, TN.three_star_limit(par)], 19, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
 		vb.add_child(_fact_panel(lv["fact"]))
 	else:

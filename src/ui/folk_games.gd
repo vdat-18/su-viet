@@ -337,7 +337,7 @@ func _begin_play() -> void:
 	scr.add_child(side)
 	_lesson_box = UI.label("", 19, UI.INDIGO)
 	side.add_child(_lesson_box)
-	_score = UI.label("", 18, UI.GOLD)
+	_score = UI.label("", 18, UI.GOLD_TEXT)
 	side.add_child(_score)
 	_status = UI.label("", 20, UI.INK)
 	side.add_child(_status)

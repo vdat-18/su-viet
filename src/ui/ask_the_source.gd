@@ -153,7 +153,7 @@ func show_sort() -> void:
 	else:
 		vb.add_child(UI.label(Loc.t("hqs_pool_done"), 21, UI.INDIGO))
 	if _sel != "":
-		vb.add_child(UI.label(Loc.t("hqs_picked") % _qtext(_sel), 20, UI.GOLD))
+		vb.add_child(UI.label(Loc.t("hqs_picked") % _qtext(_sel), 20, UI.GOLD_TEXT))
 	var trays := HBoxContainer.new()
 	trays.add_theme_constant_override("separation", 12)
 	trays.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -337,7 +337,7 @@ func show_notebook() -> void:
 		if c.is_empty():
 			continue
 		vb.add_child(UI.label("- " + Loc.t("hqs_note_line") % [_qtext(parts[1]), Loc.pick(c["title"])], 21, UI.INK))
-	vb.add_child(UI.label(Loc.t("hqs_book_total") % _book_size(), 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("hqs_book_total") % _book_size(), 20, UI.GOLD_TEXT))
 	vb.add_child(UI.label(Loc.t("hqs_note"), 17, Color(UI.INK, 0.7)))
 	var again := UI.primary(_btn(Loc.t("hqs_again"), func(): start(), 64))
 	vb.add_child(again)

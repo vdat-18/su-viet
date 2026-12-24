@@ -795,7 +795,7 @@ func _show_result() -> void:
 	Sfx.play("win" if win else "lose")
 	vb.add_child(UI.label(Loc.t("tg_result_win") if win else Loc.t("tg_result_lose"), 32, UI.GREEN if win else UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
 	if win:
-		vb.add_child(UI.label(Loc.t("tg_result_stars") % int(last_result["stars"]), 28, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+		vb.add_child(UI.label(Loc.t("tg_result_stars") % int(last_result["stars"]), 28, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 		vb.add_child(UI.label(Loc.t("tg_result_score") % [int(last_result["score"]), int(last_result["best"])] + ("  " + Loc.t("tg_new_best") if last_result["new_best"] else ""), 20, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
 	else:
 		var why := "tg_why_turns"

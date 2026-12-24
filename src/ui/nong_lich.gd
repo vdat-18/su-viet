@@ -160,8 +160,8 @@ func show_home() -> void:
 	vb.add_child(first)
 	vb.add_child(_btn(Loc.t("nlc_mode_fast"), func(): _tap_start(true)))
 	_small(vb, Loc.t("nlc_mode_d_fast"))
-	vb.add_child(UI.label(Loc.t("nlc_best") % [best(false), NL.SCORE_MAX], 20, UI.GOLD))
-	vb.add_child(UI.label(Loc.t("nlc_best_fast") % [best(true), NL.SCORE_MAX], 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("nlc_best") % [best(false), NL.SCORE_MAX], 20, UI.GOLD_TEXT))
+	vb.add_child(UI.label(Loc.t("nlc_best_fast") % [best(true), NL.SCORE_MAX], 20, UI.GOLD_TEXT))
 	vb.add_child(UI.label(Loc.t("nlc_runs") % int(Save.get_v("nlc_runs", 0)), 18, Color(UI.INK, 0.7)))
 	vb.add_child(_btn(Loc.t("nlc_codex_btn") % [_arr("nlc_codex").size(), NL.codex().size()], _tap_codex, 56))
 	_focus.call_deferred(first)
@@ -399,7 +399,7 @@ func _show_report() -> void:
 	vb.add_child(UI.label(Loc.t("nlc_score") % [sc, NL.SCORE_MAX], 26, PAL.text_color("ok"), HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.stars(NL.stars(sc)))
 	if bool(_new.get("best", false)):
-		vb.add_child(UI.label(Loc.t("nlc_new_best"), 20, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+		vb.add_child(UI.label(Loc.t("nlc_new_best"), 20, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	else:
 		vb.add_child(UI.label(Loc.t("nlc_not_best") % best(), 18, Color(UI.INK, 0.75), HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.label(Loc.t("nlc_rep_sub"), 22, UI.INDIGO))
@@ -414,7 +414,7 @@ func _show_report() -> void:
 	for id in (_new.get("codex", []) as Array):
 		for e in NL.codex():
 			if str(e["id"]) == str(id):
-				vb.add_child(UI.label(Loc.t("nlc_codex_new") % Loc.pick(e["title"]), 20, UI.GOLD))
+				vb.add_child(UI.label(Loc.t("nlc_codex_new") % Loc.pick(e["title"]), 20, UI.GOLD_TEXT))
 	_small(vb, Loc.t("nlc_ai_review"), "warn")
 	var again := UI.primary(_btn(Loc.t("nlc_again"), _tap_again))
 	vb.add_child(again)

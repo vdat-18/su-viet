@@ -142,7 +142,7 @@ func show_home() -> void:
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("tky_intro"), 22, UI.INK))
 	vb.add_child(UI.label(Loc.t("tky_rules"), 20, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("tky_trap"), 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("tky_trap"), 20, UI.GOLD_TEXT))
 	var first: Button = null
 	for t in CC.TYPES:
 		var tt: String = t
@@ -188,7 +188,7 @@ func _render(keep_state: bool = false) -> void:
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("tky_h_" + _type), 28, UI.RED))
 	vb.add_child(UI.label(Loc.t("tky_q_num") % [_qi + 1, _round.size()], 20, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("tky_score") % _score, 20, UI.GOLD))
+	vb.add_child(UI.label(Loc.t("tky_score") % _score, 20, UI.GOLD_TEXT))
 	match _type:
 		"century": _draw_century(vb, q)
 		"ago": _draw_ago(vb, q)
@@ -457,7 +457,7 @@ func _result() -> void:
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("tky_h_" + _type), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(UI.label(Loc.t("tky_result") % [_score, _round.size()], 28, PAL.text_color("ok"), HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("tky_best") % [best, _round.size()], 21, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("tky_best") % [best, _round.size()], 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	var again := UI.primary(_btn(Loc.t("tky_again"), func(): start(_type)))
 	vb.add_child(again)
 	vb.add_child(_btn(Loc.t("tky_to_menu"), func(): show_home()))

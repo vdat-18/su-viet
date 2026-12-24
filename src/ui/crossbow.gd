@@ -767,7 +767,7 @@ func _finish() -> void:
 	sr.alignment = BoxContainer.ALIGNMENT_CENTER
 	sr.add_theme_constant_override("separation", 14)
 	sr.add_child(UI.stars(int(res["stars"]), 34.0))
-	sr.add_child(UI.label(Loc.t("cb_stars") % int(res["stars"]), 22, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER, false))
+	sr.add_child(UI.label(Loc.t("cb_stars") % int(res["stars"]), 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER, false))
 	sr.add_child(UI.label(Loc.t("cb_result_score") % int(res["score"]) + ("  " + Loc.t("cb_new_best") if _best_new else ""), 24, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER, false))
 	vb.add_child(sr)
 	var acc := roundi(100.0 * float(res["hits"]) / maxf(float(res["arrows"]), 1.0))
