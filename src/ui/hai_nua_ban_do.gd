@@ -478,6 +478,20 @@ func _fill_left(vb: VBoxContainer) -> void:
 			_focus.call_deferred(nb)
 
 
+## The pad takes every drag (to move the pin), so on a touch screen the page could not be scrolled from it.
+## This strip passes drags on to the ScrollContainer, so a finger always has somewhere to scroll from.
+func _scroll_strip() -> Control:
+	var strip := Label.new()
+	strip.text = Loc.t("hnb_scroll_strip")
+	strip.custom_minimum_size = Vector2(0, 44)
+	strip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	strip.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	strip.mouse_filter = Control.MOUSE_FILTER_PASS
+	strip.add_theme_font_size_override("font_size", 16)
+	strip.add_theme_color_override("font_color", Color(UI.INK, 0.6))
+	return strip
+
+
 func _fill_right(vb: VBoxContainer) -> void:
 	var seat := HB.seats(round_idx)
 	_pad = Pad.new()
@@ -490,6 +504,7 @@ func _fill_right(vb: VBoxContainer) -> void:
 		"describe":
 			vb.add_child(_wrap(Loc.t("hnb_wait") % _seat(seat["placer"]), 21, Color(UI.INK, 0.8)))
 			vb.add_child(_pad)
+			vb.add_child(_scroll_strip())
 			_pad.set_state(Vector2.INF, Vector2.INF, 0.0, false)
 		"place":
 			vb.add_child(_wrap(Loc.t("hnb_place_h") % _seat(seat["placer"]), 22, UI.INDIGO))
@@ -497,11 +512,13 @@ func _fill_right(vb: VBoxContainer) -> void:
 			_confirm.disabled = pin == Vector2.INF
 			vb.add_child(_confirm)   ## above the pad: always reachable without scrolling
 			vb.add_child(_pad)
+			vb.add_child(_scroll_strip())
 			_pad.set_state(pin, Vector2.INF, 0.0, true)
 		"reveal":
 			var c := current_card()
 			vb.add_child(_wrap(Loc.t("hnb_legend_map"), 19, Color(UI.INK, 0.8)))
 			vb.add_child(_pad)
+			vb.add_child(_scroll_strip())
 			_pad.set_state(pin, Vector2(float(c["lat"]), float(c["lon"])), float(c["radius_km"]), false)
 
 

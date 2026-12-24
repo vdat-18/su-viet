@@ -230,5 +230,9 @@
  "hnb_ts": {
   "vi": "Trường Sa (VN)",
   "en": "Truong Sa (VN)"
+ },
+ "hnb_scroll_strip": {
+  "vi": "↕ Vuốt ở đây để cuộn trang",
+  "en": "↕ Drag here to scroll the page"
  }
 }
