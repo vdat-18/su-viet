@@ -1,0 +1,10 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+/play/*
+  Cache-Control: public, max-age=0, must-revalidate
+/play/*.wasm
+  Content-Type: application/wasm
+/img/*
+  Cache-Control: public, max-age=86400

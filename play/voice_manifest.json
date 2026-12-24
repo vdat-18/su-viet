@@ -1,0 +1,200 @@
+{
+ "version": 1,
+ "groups": {
+  "ep00": {
+   "name": "voice_ep00.pck",
+   "bytes": 1641496,
+   "files": 23
+  },
+  "ep01": {
+   "name": "voice_ep01.pck",
+   "bytes": 1266484,
+   "files": 17
+  },
+  "ep02": {
+   "name": "voice_ep02.pck",
+   "bytes": 1181916,
+   "files": 17
+  },
+  "ep03": {
+   "name": "voice_ep03.pck",
+   "bytes": 1314996,
+   "files": 17
+  },
+  "ep04": {
+   "name": "voice_ep04.pck",
+   "bytes": 1228604,
+   "files": 17
+  },
+  "ep04b": {
+   "name": "voice_ep04b.pck",
+   "bytes": 1484556,
+   "files": 23
+  },
+  "ep04c": {
+   "name": "voice_ep04c.pck",
+   "bytes": 1355396,
+   "files": 21
+  },
+  "ep05": {
+   "name": "voice_ep05.pck",
+   "bytes": 1218196,
+   "files": 17
+  },
+  "ep06": {
+   "name": "voice_ep06.pck",
+   "bytes": 1148996,
+   "files": 18
+  },
+  "ep07": {
+   "name": "voice_ep07.pck",
+   "bytes": 997116,
+   "files": 18
+  },
+  "ep08": {
+   "name": "voice_ep08.pck",
+   "bytes": 1023668,
+   "files": 18
+  },
+  "ep10": {
+   "name": "voice_ep10.pck",
+   "bytes": 1072836,
+   "files": 18
+  },
+  "ep11": {
+   "name": "voice_ep11.pck",
+   "bytes": 1303332,
+   "files": 22
+  },
+  "ep12": {
+   "name": "voice_ep12.pck",
+   "bytes": 1128276,
+   "files": 18
+  },
+  "ep13": {
+   "name": "voice_ep13.pck",
+   "bytes": 1048848,
+   "files": 17
+  },
+  "ep14": {
+   "name": "voice_ep14.pck",
+   "bytes": 793868,
+   "files": 12
+  },
+  "ep15": {
+   "name": "voice_ep15.pck",
+   "bytes": 726404,
+   "files": 10
+  },
+  "ep16": {
+   "name": "voice_ep16.pck",
+   "bytes": 705620,
+   "files": 10
+  },
+  "ep17": {
+   "name": "voice_ep17.pck",
+   "bytes": 756436,
+   "files": 10
+  },
+  "ep17b": {
+   "name": "voice_ep17b.pck",
+   "bytes": 1001940,
+   "files": 10
+  },
+  "ep18": {
+   "name": "voice_ep18.pck",
+   "bytes": 764116,
+   "files": 10
+  },
+  "ep19": {
+   "name": "voice_ep19.pck",
+   "bytes": 807444,
+   "files": 10
+  },
+  "ep19b": {
+   "name": "voice_ep19b.pck",
+   "bytes": 1095572,
+   "files": 10
+  },
+  "ep19c": {
+   "name": "voice_ep19c.pck",
+   "bytes": 1313252,
+   "files": 12
+  },
+  "ep20": {
+   "name": "voice_ep20.pck",
+   "bytes": 891316,
+   "files": 10
+  },
+  "ep21": {
+   "name": "voice_ep21.pck",
+   "bytes": 820772,
+   "files": 10
+  },
+  "ep21b": {
+   "name": "voice_ep21b.pck",
+   "bytes": 1254084,
+   "files": 14
+  },
+  "ep22": {
+   "name": "voice_ep22.pck",
+   "bytes": 696228,
+   "files": 10
+  },
+  "ep23": {
+   "name": "voice_ep23.pck",
+   "bytes": 797348,
+   "files": 10
+  },
+  "ep23a": {
+   "name": "voice_ep23a.pck",
+   "bytes": 859604,
+   "files": 11
+  },
+  "ep23b": {
+   "name": "voice_ep23b.pck",
+   "bytes": 1086784,
+   "files": 13
+  },
+  "ep24": {
+   "name": "voice_ep24.pck",
+   "bytes": 619932,
+   "files": 9
+  },
+  "ep24b": {
+   "name": "voice_ep24b.pck",
+   "bytes": 1377796,
+   "files": 14
+  },
+  "ep25": {
+   "name": "voice_ep25.pck",
+   "bytes": 703268,
+   "files": 9
+  },
+  "ep25b": {
+   "name": "voice_ep25b.pck",
+   "bytes": 748284,
+   "files": 9
+  },
+  "ep26": {
+   "name": "voice_ep26.pck",
+   "bytes": 690592,
+   "files": 9
+  },
+  "ep26b": {
+   "name": "voice_ep26b.pck",
+   "bytes": 1354900,
+   "files": 14
+  },
+  "ep27": {
+   "name": "voice_ep27.pck",
+   "bytes": 683260,
+   "files": 9
+  },
+  "guide": {
+   "name": "voice_guide.pck",
+   "bytes": 237668,
+   "files": 4
+  }
+ }
+}
