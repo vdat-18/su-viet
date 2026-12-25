@@ -217,3 +217,6 @@
 ## Final review fixes
 - Fixed: co-op restart kept the old input layout; progress codes now carry mastery, skill marks and secrets; phone swipes scroll the collection, results and cache cards; the Bold reward and event success messages wait for the next wave; gamepad label for the special; champion health in the ep18 ambush and the firebrand's hidden-hero rule; disputed wording of the 938 puzzle (teacher sheet 220 lines).
 - Checked: event, elite, mastery, secret, risk_choice, save_safety, special_key, battle_puzzle, coop, old_save tests; bot battles ep02, co-op ep11 and ep18, all won, no script errors. Not tried: real touchscreen, physical gamepad, the messages seen on screen.
+
+## ep22 balance (bot)
+- Wave 3 of ep22: archers 3 -> 2, heavy 2 -> 1. Bot median damage, 8 runs: Easy 67% -> 48%, Normal 90% -> 65% (before: 3 runs). Game balance only; no history change. Hand playtest needed.

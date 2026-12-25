@@ -45,8 +45,8 @@
    },
    {
     "light": 4,
-    "archer": 3,
-    "heavy": 2
+    "archer": 2,
+    "heavy": 1
    }
   ],
   "boss": {
