@@ -188,6 +188,7 @@ func _fs(size: int) -> int:
 func _rich(text: String, size: int, color: Color) -> RichTextLabel:
 	var r := UI.rich("[color=#%s]%s[/color]" % [color.to_html(false), text], _fs(size))
 	r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	r.mouse_filter = Control.MOUSE_FILTER_PASS  # a swipe on the card scrolls it
 	return r
 
 

@@ -15,6 +15,12 @@ var coop = null
 var helper := false
 var dm := {"damage": 1.0}
 var hurt := 0.0
+var rule = null
+var terrain = null
+var W := 1000.0
+var H := 600.0
+var WW := 2000.0
+var WH := 1200.0
 func _hurt_player(d, _s = null): hurt += d
 func _float_text(_p, _t, _c, _b = false): pass
 func _particle(_p, _c, _n): pass
@@ -31,7 +37,7 @@ func _initialize() -> void:
 	await process_frame
 	E = load("res://src/game/elites.gd")
 	U = load("res://src/game/unit.gd")
-	for t: Callable in [test_one_per_eligible_wave, test_guarded_swift, test_drummer, test_firebrand, test_reward, test_two_players, test_strings]:
+	for t: Callable in [test_one_per_eligible_wave, test_guarded_swift, test_drummer, test_firebrand, test_reward, test_two_players, test_ambush_gates, test_strings]:
 		var errs: Array = t.call()
 		for m in errs:
 			_fail += 1
@@ -191,6 +197,35 @@ func test_firebrand() -> Array:
 	el.update(E.FIRE_WARN + 0.1)
 	if el.fire_t != 0.0 or not is_equal_approx(run.hurt, E.FIRE_DMG):
 		e.append("killing the champion cancels the circle")
+	run.free()
+	return e
+
+
+func test_ambush_gates() -> Array:
+	var e: Array = []
+	var m := _make()
+	var run = m[0]
+	var el = m[1]
+	var rule = _script("extends RefCounted\nvar state := \"march\"\nvar alert := false\nfunc _alerted(_e): return alert\n").new()
+	var terrain = _script("extends RefCounted\nfunc is_hidden(_p): return true\n").new()
+	run.rule = rule
+	var f = _unit(run, "archer", Vector2(300, 0))
+	f.set_meta("chl_hp", f.hp)
+	el.promote(f, "firebrand")
+	if f.get_meta("chl_hp") != f.hp:
+		e.append("chl_hp must follow the champion's health")
+	el.update(2.1)
+	if el.fire_t != 0.0:
+		e.append("an unalerted column must not fire")
+	rule.alert = true
+	run.terrain = terrain
+	el.update(0.1)
+	if el.fire_t != 0.0:
+		e.append("a hidden hero must not be fired on")
+	f.position = Vector2(200, 0)
+	el.update(0.1)
+	if el.fire_t <= 0.0:
+		e.append("close and alerted: fires")
 	run.free()
 	return e
 

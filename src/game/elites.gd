@@ -90,6 +90,8 @@ func promote(u: Unit, id: String) -> void:
 	fire_cd = 2.0
 	u.max_hp *= HP_MUL
 	u.hp = u.max_hp
+	if u.has_meta("chl_hp"):  # chi_lang counts a first hit below this: the extra health must count too
+		u.set_meta("chl_hp", u.hp)
 	u.set_meta("champion", id)
 	if id == "guarded":
 		u.armor = maxf(u.armor, GUARD_ARMOR)
@@ -193,12 +195,23 @@ func _fire(delta: float) -> void:
 		return
 	fire_cd -= delta
 	if fire_cd <= 0.0 and champ.spawn_t <= 0.0 and not champ.is_stuck() and not champ.retreating \
-			and champ.position.distance_to(_aim_at()) < FIRE_RANGE:
+			and champ.position.distance_to(_aim_at()) < FIRE_RANGE and _may_fire():
 		fire_cd = FIRE_EVERY
 		fire_t = FIRE_WARN
 		fire_at = _aim_at()  # fixed once shown: walk or dash out of it
 		Sfx.play("windup")
 		queue_redraw()
+
+
+## The same gates as archers (run.gd): no shot at an unseen hero, nor while a marching column is not yet alerted.
+func _may_fire() -> bool:
+	var rule = run.get("rule")
+	if rule != null and rule.has_method("_alerted") and rule.state == "march" and not rule._alerted(champ):
+		return false
+	var terrain = run.get("terrain")
+	if terrain == null or not (run.WW > run.W or run.WH > run.H) or _aim_at() != run.player.position:
+		return true
+	return not terrain.is_hidden(run.player.position) or champ.position.distance_to(run.player.position) <= 240.0
 
 
 func _burst() -> void:

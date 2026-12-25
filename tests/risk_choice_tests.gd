@@ -40,6 +40,14 @@ func _initialize() -> void:
 	run.held_cards.clear()
 	run._cycle_done()
 	_check(not run.bold and run.rare_next and run.run_merit == merit + run.BOLD_MERIT, "cleared bold wave pays once")
+	_check(run.bold_won, "reward message held while panels are up")
+	run.tut = 0  # no scroll drop: its toast needs the main scene
+	run._begin_cycle()
+	_check(not run.bold_won, "reward message shown when the next wave starts")
+	run.pad_last = true
+	_check(run._special_key() == "RT", "gamepad label is RT")
+	run.pad_last = false
+	_check(run._special_key() != "RT", "keyboard label comes back")
 
 	var B: Node = run.boons
 	var pool: Array = root.get_node("Data").upgrades.duplicate()
@@ -108,6 +116,26 @@ func _initialize() -> void:
 	await _end(run)
 	_check(_trigger_device() == -1, "trigger restored after the co-op battle")
 
+	# Restart of a co-op battle through main._swap: the old battle must not undo the new one's input
+	var main: Node = load("res://src/main.gd").new()
+	root.add_child(main)
+	await process_frame
+	save.set_v("coop", true)
+	var a := {"episode": "ep02_aduongvuong", "no_brief": true, "coop": true}
+	main._swap("run", a)
+	await process_frame
+	var first := _input_state()
+	main._swap("run", a)
+	await process_frame
+	await process_frame
+	_check(_trigger_device() == 0 and _input_state() == first, "co-op restart keeps devices and keys")
+	main._swap("menu", {})
+	await process_frame
+	_check(_trigger_device() == -1, "menu gets the trigger back")
+	main.queue_free()
+	paused = false
+	await process_frame
+
 	save.d = JSON.parse_string(before)
 	print("---- %d failed" % _fail)
 	quit(0 if _fail == 0 else 1)
@@ -134,6 +162,14 @@ func _wave(run: Node, bold: bool) -> int:
 	run._queue_wave()
 	run.bold = false
 	return run.wave_queue.size()
+
+
+func _input_state() -> String:
+	var out := ""
+	for act in ["move_up", "move_left", "dash", "attack", "special", "p2_special"]:
+		for e in InputMap.action_get_events(act) if InputMap.has_action(act) else []:
+			out += "%s:%d:%s;" % [act, e.device, e.as_text()]
+	return out
 
 
 func _trigger_device() -> int:

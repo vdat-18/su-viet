@@ -30,7 +30,7 @@ func _initialize() -> void:
 	Profiles.dir = DIR
 	var tests: Array[Callable] = [
 		test_corrupt_files, test_backup_restore, test_wrong_types, test_huge_values, test_failed_write,
-		test_atomic_write, test_transfer_old_code, test_transfer_extras, test_transfer_bad_extras,
+		test_atomic_write, test_transfer_old_code, test_transfer_extras, test_transfer_bad_extras, test_transfer_later_keys,
 		test_profiles_corrupt_index, test_profiles_delete, test_empty_save_recovers, test_profiles_playtime, test_transfer_type_guard, test_playtime_rate, test_run_tests_sh,
 	]
 	for t in tests:
@@ -257,6 +257,44 @@ func test_transfer_old_code() -> Array:
 	Transfer.apply(r["data"])
 	if int(_save.d["merit"]) != 40 or not _save.episode_done("e1"):
 		errs.append("apply of an old code failed")
+	return errs
+
+
+func test_transfer_later_keys() -> Array:
+	var errs: Array = []
+	var want := {"secrets": ["ep01_hongbang"], "mastery": {"cung": {"wins": 3, "combo": 21, "dodges": 4}},
+		"skill_marks": {"ep01_hongbang": ["dodge", "snag"]}, "bch_stars": {"play_n": 2}, "bch_best": {"play_n": 90}}
+	for k: String in want:
+		_save.d[k] = want[k].duplicate(true)
+	var code: String = Transfer.export_code()
+	for k: String in want:
+		_save.d.erase(k)
+	var r: Dictionary = Transfer.decode(code)
+	if not r["ok"]:
+		return ["decode failed: %s" % [r]]
+	Transfer.apply(r["data"])
+	for k: String in want:
+		if _save.d.get(k) != want[k]:
+			errs.append("%s not restored: %s" % [k, _save.d.get(k)])
+	# an older code has none of these fields: the device keeps its own
+	Transfer.apply({"merit": 5})
+	for k: String in ["secrets", "mastery", "skill_marks"]:
+		if _save.d.get(k) != want[k]:
+			errs.append("old code changed %s" % k)
+	# a new code from a device without them replaces, and undo brings them back
+	for k: String in want:
+		_save.d.erase(k)
+	var empty: String = Transfer.export_code()
+	for k: String in want:
+		_save.d[k] = want[k].duplicate(true)
+	Transfer.apply(Transfer.decode(empty)["data"])
+	if not (_save.d.get("secrets", []) as Array).is_empty():
+		errs.append("new code did not replace secrets")
+	Transfer.apply(Transfer.decode(Transfer.undo_code())["data"])
+	if _save.d.get("mastery") != want["mastery"]:
+		errs.append("undo lost mastery")
+	if Transfer.clean_field("mastery", {"cung": {"wins": -1}}) != null or Transfer.clean_field("skill_marks", {"e": "x"}) != null:
+		errs.append("bad values accepted")
 	return errs
 
 

@@ -44,6 +44,7 @@ func _show(tab: String, beaten: Array) -> void:
 		n.queue_free()
 	if tab == "weapons":
 		_weapons()
+		_pass_drags(_body)
 		return
 	_body.add_child(UI.label(Loc.t("mst_note"), 19, UI.INDIGO))
 	if beaten.is_empty():
@@ -62,6 +63,15 @@ func _show(tab: String, beaten: Array) -> void:
 		open.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(open)
 		_body.add_child(UI.panel(row))
+	_pass_drags(_body)
+
+
+## A finger swipe that starts on a card or a text must reach the scroller; buttons keep their own input.
+func _pass_drags(n: Node) -> void:
+	if n is Control and not n is BaseButton and (n as Control).mouse_filter == Control.MOUSE_FILTER_STOP:
+		(n as Control).mouse_filter = Control.MOUSE_FILTER_PASS
+	for child in n.get_children():
+		_pass_drags(child)
 
 
 func _weapons() -> void:

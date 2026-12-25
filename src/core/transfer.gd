@@ -19,7 +19,7 @@ const MAX_ID := 64              # characters of any id
 const MAX_INT := 100000000
 const UNDO_KEY := "transfer_undo"  # previous progress, kept once so an import can be undone (never exported)
 
-## key -> [kind, min, max]. Kinds: int, float, id, ids, flags, ints, quiz, qlog, srs.
+## key -> [kind, min, max]. Kinds: int, float, id, ids, flags, ints, quiz, qlog, srs, mastery, marks.
 const SPEC := {
 	"codex": ["ids", 0, 0], "done": ["flags", 0, 0], "stars": ["ints", 0, 3], "seen": ["ids", 0, 0],
 	"merit": ["int", 0, MAX_INT], "unlocks": ["ids", 0, 0], "weapon": ["id", 0, 0], "heat": ["int", 0, 1000],
@@ -31,7 +31,11 @@ const SPEC := {
 	"seasons_done": ["ids", 0, 0], "jigsaw_best": ["ints", 0, 100000], "drum_best": ["int", 0, 1000],
 	"stickers_got": ["ids", 0, 0], "stickers_placed": ["ids", 0, 0],
 	"village": ["ids", 0, 0], "village_merit_peak": ["int", 0, 1000000], "river_best": ["int", 0, 100000], "quests_stamps": ["ids", 0, 0],
+	"secrets": ["ids", 0, 0], "mastery": ["mastery", 0, MAX_INT], "skill_marks": ["marks", 0, 0],
 }
+## Added after codes were already in use: a code without one leaves this device's value alone. Export always
+## writes them (empty when unused), so a new code, and the undo code, replaces them like any other field.
+const LATER := {"secrets": [], "mastery": {}, "skill_marks": {}}
 
 ## Per-game results travel too, in one extra field "x" (older games ignore it, older codes simply lack it):
 ## any save key named <prefix>_stars or <prefix>_best holding an int or a flat {id: int} dictionary.
@@ -49,7 +53,7 @@ const NEVER := ["lang", "bilingual", "music", "sfx", "voice", "shake", "assist",
 ## any other new key must be a plain int). Found by reading how the screens use them.
 const DICT_EXTRAS := ["br_best", "bc_stars", "shape_stars", "jigsaw_best", "endless_best", "crossbow_best", "crossbow_stars",
 	"dk_best", "env_best", "kq_best", "hc_best", "tch_best", "tp_best", "tun_best", "mu_stars", "tdn_best", "dk_stars",
-	"env_stars", "eth_best", "kq_stars", "hc_stars", "tun_stars", "pot_best", "m3_stars", "hnb_region_stars"]
+	"env_stars", "bch_best", "bch_stars", "eth_best", "kq_stars", "hc_stars", "tun_stars", "pot_best", "m3_stars", "hnb_region_stars"]
 
 static var _strings: Dictionary = {}
 static var _re_extra: RegEx = null
@@ -72,7 +76,7 @@ static func export_code() -> String:
 	var p := {}
 	var dropped: Array = []
 	for k: String in SPEC:
-		var v: Variant = clean_field(k, Save.get_v(k))
+		var v: Variant = clean_field(k, Save.get_v(k, LATER.get(k)))
 		if v != null:
 			p[k] = v
 		elif Save.d.has(k) and Save.d[k] != Save._defaults().get(k):
@@ -238,6 +242,8 @@ static func apply(data: Dictionary) -> void:
 	for k: String in SPEC:
 		if data.has(k):
 			Save.set_v(k, data[k])
+		elif LATER.has(k):
+			continue
 		elif defaults.has(k):
 			Save.set_v(k, defaults[k])
 		else:
@@ -359,6 +365,32 @@ static func clean_field(key: String, v: Variant) -> Variant:
 				if st == null or due == null or st < 0 or st > 5 or due < 0 or due > 10000000:
 					return null
 				d[k] = {"stage": st, "due": due}
+			return d
+		"mastery":
+			if not (v is Dictionary) or (v as Dictionary).size() > MAX_ITEMS:
+				return null
+			var d := {}
+			for k in v:
+				var e: Variant = v[k]
+				if not _is_id(k) or not (e is Dictionary):
+					return null
+				var rec := {}
+				for f: String in ["wins", "combo", "dodges"]:
+					var n: Variant = _as_int(e.get(f, 0))
+					if n == null or n < lo or n > hi:
+						return null
+					rec[f] = n
+				d[k] = rec
+			return d
+		"marks":
+			if not (v is Dictionary) or (v as Dictionary).size() > MAX_ITEMS:
+				return null
+			var d := {}
+			for k in v:
+				var list: Variant = clean_field("secrets", v[k])  # a list of ids
+				if not _is_id(k) or list == null:
+					return null
+				d[k] = list
 			return d
 	return null
 

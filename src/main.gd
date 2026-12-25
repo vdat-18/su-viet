@@ -291,6 +291,7 @@ func _swap(scene: String, args: Dictionary) -> void:
 	if scene != "menu" and scene != "settings" and scene != "explore" and scene != "results":  # opening a game counts for the daily streak
 		load("res://src/ui/home_strip.gd").record_play()
 	if current:
+		holder.remove_child(current)  # its _exit_tree restores input now, before the next scene sets its own
 		current.queue_free()
 		current = null
 	Engine.time_scale = Fx.base_ts

@@ -154,6 +154,9 @@ func test_dash_opens_and_pays_once() -> Array:
 	if not (disk is Dictionary and (disk.get("secrets", []) as Array).has(ep["id"])):
 		errs.append("not written to disk")
 	var panel: Control = run.modal
+	for r: Control in (panel.get_meta("scroll") as Node).find_children("*", "RichTextLabel", true, false):
+		if r.mouse_filter != Control.MOUSE_FILTER_PASS:
+			errs.append("card text blocks swipe scrolling")
 	var wrong := "true" if str(sec.card["kind"]) != "true" else "fiction"
 	sec.answer(panel, wrong)
 	sec.answer(panel, str(sec.card["kind"]))

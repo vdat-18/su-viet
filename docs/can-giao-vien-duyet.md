@@ -1,6 +1,6 @@
 # Cần giáo viên duyệt
 
-Các dòng chữ người chơi nhìn thấy, do AI soạn nháp, thêm sau bản `34b674e` (đến ngày 2026-12-25). Tất cả đều **chưa được giáo viên duyệt**. Tổng: 219 dòng.
+Các dòng chữ người chơi nhìn thấy, do AI soạn nháp, thêm sau bản `34b674e` (đến ngày 2026-12-25). Tất cả đều **chưa được giáo viên duyệt**. Tổng: 220 dòng.
 
 Cách ghi: đánh dấu ngay sau câu nếu cần sửa. Nhãn là một trong: sử thật, truyền thuyết/còn tranh cãi, hư cấu, hoặc luật chơi (không phải sử).
 
@@ -16,6 +16,7 @@ Không nằm trong bảng này: chữ của các trò bài chòi, cờ gánh, tr
 - ep17, câu `boss` cũ "dẫn thuyền vào cửa sông": sửa thành hạm đội đang rút theo sông Bạch Đằng.
 - Sự kiện hộ tống trên bộ: vẽ hai người gánh lương thay cho xe có bánh.
 - Tiếng Anh "rallies his men" sửa thành "calls for more men" cho khớp "gọi quân tiếp ứng".
+- Câu đố trận 938 (bd938), mục "Còn tranh luận": bãi cọc Cao Quỳ sửa cho khớp thẻ sử `c938_archaeology` (nhiều chuyên gia nghiêng về 1288).
 
 ## Câu hỏi còn mở (chưa sửa)
 
@@ -355,3 +356,9 @@ Không nằm trong bảng này: chữ của các trò bài chòi, cờ gánh, tr
 | `ep17_bachdang1288` | Ô Mã Nhi bị bắt, theo Toàn thư dâng lên Thượng hoàng Trần Thánh Tông. | Omar was captured and, according to the Toan thu, presented to retired king Tran Thanh Tong. | Sử thật | Trích nguyên văn thẻ sử cùng bài; xem còn đúng khi đứng riêng |
 | `ep18_lamson1418` | Liễu Thăng bị giết. | Liu Sheng was killed. | Sử thật | Trích nguyên văn thẻ sử cùng bài; xem còn đúng khi đứng riêng |
 | `ep21_quangtrung1789` | Tôn Sĩ Nghị bỏ chạy về biên giới với rất ít tùy tùng. | Sun Shiyi fled toward the border with very few followers. | Sử thật | Trích nguyên văn thẻ sử cùng bài; xem còn đúng khi đứng riêng |
+
+### `src/data/battle_puzzles.json`
+
+| Vị trí | Tiếng Việt | English | Nhãn | Cần kiểm tra |
+|---|---|---|---|---|
+| `bd938.disputed` | Còn tranh luận: chưa có bằng chứng khảo cổ chắc chắn về bãi cọc năm 938. Các bãi cọc đã khai quật ở Yên Giang, Vạn Muối, Má Ngựa chủ yếu thuộc trận 1288. Bãi cọc Cao Quỳ từng được hỏi có liên quan năm 938 không, nhưng nhiều chuyên gia nghiêng về trận 1288; vấn đề còn tranh luận. Chuyện tướng Kiều Công Hãn nghĩ ra kế cắm cọc chỉ là truyền thuyết. | Disputed: there is no firm archaeological proof of a stake field for 938. The excavated stake fields at Yên Giang, Vạn Muối and Má Ngựa mostly belong to the 1288 battle. People have asked whether the Cao Quỳ stake field belongs to 938, but many experts lean towards the 1288 battle; this is still debated. The story that general Kiều Công Hãn thought up the stakes is only a legend. | Truyền thuyết/còn tranh cãi | Cách cân nhắc niên đại bãi cọc Cao Quỳ có khớp thẻ sử không |

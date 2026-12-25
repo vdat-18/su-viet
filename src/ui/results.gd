@@ -147,6 +147,7 @@ func _ready() -> void:
 	rv.add_child(UI.label("%s: %d/%d" % [Loc.t("codex_unlocked"), cards.size(), (ep.get("codex", []) as Array).size()], 22, UI.GREEN))
 	if args.has("quiz_total"):  # real runs only: one more verbatim card sentence to leave with
 		rv.add_child(preload("res://src/ui/tip_card.gd").make())
+	_pass_drags(rv)
 	# classroom: one result code per finished battle of a lesson episode
 	var entry := CL.result_for_run(args) if args.has("quiz_total") else {}
 	if not entry.is_empty():
@@ -186,6 +187,14 @@ func _ready() -> void:
 			var how := WebShare.share(Loc.t("share_text") % [Loc.pick(ep.get("title", "")), int(args.get("stars", 0))])
 			if how == "copied":
 				Fx.main.toast(Loc.t("share_copied"), UI.GREEN), Vector2(130, 56)))
+
+
+## A finger swipe that starts on a card or a text must reach the scroller; buttons keep their own input.
+func _pass_drags(n: Node) -> void:
+	if n is Control and not n is BaseButton and (n as Control).mouse_filter == Control.MOUSE_FILTER_STOP:
+		(n as Control).mouse_filter = Control.MOUSE_FILTER_PASS
+	for child in n.get_children():
+		_pass_drags(child)
 
 
 ## The quiz questions missed in this battle: question, right answer and the explanation; null when there is none.

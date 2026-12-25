@@ -23,6 +23,7 @@ var run = null
 var plan := {}              # {id, wave (cycle index), delay}; empty = no event in this battle
 var limit := 20.0
 var state := ""             # "" = not started, "on", "done", "missed"
+var held := false           # the success message is waiting for the panels to close
 var t := 0.0                # seconds left
 var wait_t := 0.0           # seconds until the planned event starts; 0 = not waiting
 var pos := Vector2.ZERO     # cart / captive / flank entry
@@ -248,10 +249,17 @@ func on_cycle_done(_cycle: int) -> void:
 		state = "done"  # the party never arrived: no reward, nothing missed
 		queue_redraw()
 		return
-	_finish(true)
+	_finish(true, true)
 
 
-func _finish(won: bool) -> void:
+## Toasts sit under the quiz and card panels: a success at wave end is said when the next wave starts.
+func say_held() -> void:
+	if held:
+		held = false
+		_say(Loc.t("gev_done"), UI.GREEN)
+
+
+func _finish(won: bool, at_wave_end := false) -> void:
 	state = "done" if won else "missed"
 	party.clear()
 	queue_redraw()
@@ -260,7 +268,10 @@ func _finish(won: bool) -> void:
 	if not won:
 		_say(Loc.t("gev_missed"), UI.PAPER)
 		return
-	_say(Loc.t("gev_done"), UI.GREEN)
+	if at_wave_end:
+		held = true
+	else:
+		_say(Loc.t("gev_done"), UI.GREEN)
 	Sfx.play("upgrade")
 	_reward(str(plan["id"]))
 

@@ -174,6 +174,7 @@ var taken: Array = []
 const BOLD_EXTRA := 0.4       # risk choice (upgrade panel, after the card): +40% enemies in the coming wave
 const BOLD_MERIT := 12
 var bold := false             # the player chose the bold way for the coming wave
+var bold_won := false         # the bold reward message waits until no panel covers it
 var rare_next := false        # a bold wave was cleared: the next offer holds a rare or duo card
 var shake_off := Vector2.ZERO
 var hurt_flash := 0.0
@@ -880,6 +881,12 @@ func _bot_move() -> Vector2:
 # ---------------------------------------------------------------- phases
 func _begin_cycle() -> void:
 	state = "play"
+	if bold_won:  # toasts sit under the quiz and card panels, so say it once they are gone
+		bold_won = false
+		if Fx.main != null:
+			Fx.main.toast(Loc.t("risk_won") % BOLD_MERIT, UI.GOLD)
+	if events != null and events.has_method("say_held"):
+		events.say_held()
 	if touch:
 		touch.call("clear_presses")
 	if cycle == 0 and not bot and not short and not Save.get_v("tutorial_off", false) and not Save.d["seen"].has("tutorial_controls"):
@@ -1055,8 +1062,7 @@ func _cycle_done() -> void:
 		bold = false
 		rare_next = true
 		run_merit += BOLD_MERIT
-		if Fx.main != null:
-			Fx.main.toast(Loc.t("risk_won") % BOLD_MERIT, UI.GOLD)
+		bold_won = true
 	_hook("on_cycle_done", [cycle])
 	if state == "end":
 		return
@@ -3435,8 +3441,13 @@ func _place_hint() -> void:
 	hud_hint_plate.position = Vector2(clampf(W * 0.5 - width * 0.5, x0, x1 - width), top)
 
 
-## The key the special is really bound to right now (the player may have rebound it).
+## The key the special is really bound to right now (the player may have rebound it); on a gamepad, its button or RT.
 func _special_key() -> String:
+	if pad_last:
+		for ev in InputMap.action_get_events("special"):
+			if ev is InputEventJoypadButton:
+				return Keymap.pad_name((ev as InputEventJoypadButton).button_index)
+		return "RT"
 	for ev in InputMap.action_get_events("special"):
 		if ev is InputEventKey:
 			return Keymap.key_name((ev as InputEventKey).physical_keycode)

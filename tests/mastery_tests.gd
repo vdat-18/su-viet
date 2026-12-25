@@ -11,6 +11,19 @@ func _ok(cond: bool, what: String) -> void:
 		print("FAIL ", what)
 
 
+## Non-button controls inside a ScrollContainer that keep a finger swipe to themselves.
+func _swipe_blockers(screen: Node) -> Array:
+	var out: Array = []
+	var scrolls := screen.find_children("*", "ScrollContainer", true, false)
+	if scrolls.is_empty():
+		out.append("no scroller")
+	for sc: Node in scrolls:
+		for n: Control in sc.find_children("*", "Control", true, false):
+			if not (n is BaseButton or n is ScrollBar) and n.mouse_filter == Control.MOUSE_FILTER_STOP:
+				out.append(n.get_class())
+	return out
+
+
 func _initialize() -> void:
 	await process_frame
 	var M: GDScript = load("res://src/core/mastery_logic.gd")
@@ -76,6 +89,14 @@ func _initialize() -> void:
 				_ok(n.get_global_rect().end.x <= size.x and n.size.y >= 56 and n.focus_mode != Control.FOCUS_NONE, "%s button fits %s" % [tab, n.text])
 			for n: Control in s.find_children("*", "PanelContainer", true, false):
 				_ok(n.get_global_rect().end.x <= size.x, "%s panel fits %s" % [tab, size])
+			_ok(_swipe_blockers(s).is_empty(), "%s swipes reach the scroller: %s" % [tab, _swipe_blockers(s)])
 			vp.queue_free()
+	# results after a loss with a missed question: nothing but a button stops a swipe on the recap
+	var res: Control = load("res://src/ui/results.gd").new()
+	res.args = {"episode": "ep01_hongbang", "win": false, "quiz_total": 3, "side": "(demo)", "missed": [str(data.quiz[0]["id"])]}
+	root.add_child(res)
+	await process_frame
+	_ok(_swipe_blockers(res).is_empty(), "results swipes reach the scroller: %s" % [_swipe_blockers(res)])
+	res.queue_free()
 	print("MASTERY_TESTS %d failed" % _fail)
 	quit(1 if _fail else 0)

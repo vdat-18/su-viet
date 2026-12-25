@@ -313,6 +313,11 @@ func test_cycle_done() -> Array:
 	m[1].on_cycle_done(1)
 	if m[1].state != "done":
 		e.append("a cleared wave lets the cart through")
+	if not m[1].held:
+		e.append("its message waits for the panels to close")
+	m[1].say_held()
+	if m[1].held:
+		e.append("the message is said once")
 	m[0].free()
 	var m2 := _make("flank")
 	_begin(m2[1])
