@@ -36,9 +36,52 @@ const FRAME_MARGIN := 20
 const HUD_BG := Color("1c1412")  # lacquer black
 ## Smallest touch target height, in design pixels.
 const MIN_TOUCH := 56.0
+## Kit tokens (docs/ui/00-huong-thiet-ke.md, sections 2-4).
+const PAPER_LIGHT := Color("fbf3dd")  # sheet and card fill, text on red / indigo / green
+const PAPER_SHADE := Color("cdb583")  # side band of blocks, wells, tracks
+const INK_SOFT := Color("6a4f38")  # captions, hints, disabled labels (opaque, not faded ink)
+const RED_DEEP := Color("8a2416")  # red text on PAPER_DARK, washes and GOLD_LIGHT
+const RED_LIGHT := Color("f0907a")  # red meaning on lacquer only
+const GOLD_LIGHT := Color("f0d890")  # hover face, highlight wash
+const GREEN_DEEP := Color("2f5a2e")  # green text on PAPER_DARK and washes
+const JADE := Color("5aa888")  # fill only
+const JADE_LIGHT := Color("8fd0ad")  # good / ally text on lacquer
+const WASH_RED := Color("f2cdb6")
+const WASH_INDIGO := Color("cfd6e6")
+const WASH_JADE := Color("d2e2c4")
+const LACQUER := HUD_BG
+const SCRIM := Color(INK, 0.55)  # behind modals only
+# type sizes (pass through fs() / label())
+const T_DISPLAY := 84
+const T_H1 := 38
+const T_H2 := 28
+const T_H3 := 24
+const T_BODY_L := 24
+const T_BODY := 22
+const T_CAPTION := 18
+const T_MICRO := 16
+# spacing
+const S1 := 4
+const S2 := 8
+const S3 := 12
+const S4 := 16
+const S5 := 24
+const S6 := 32
+const S7 := 40
+# corner radius
+const R_S := 8
+const R_M := 12
+const R_L := 14
+# motion, seconds
+const T_FAST := 0.10
+const T_BASE := 0.18
+const T_SLOW := 0.32
+const T_REWARD := 0.50
 const ACCESS := preload("res://src/core/access.gd")
 const KEYNAV := preload("res://src/ui/keynav.gd")
 const HINT_LAYER := preload("res://src/ui/hint_layer.gd")
+const SKIN := preload("res://src/ui/ui_skin.gd")
+const PARTS := preload("res://src/ui/ui_parts.gd")
 const HOLD_SEC := 0.5  # press-and-hold on touch shows the button's usage hint
 const HOLD_SLOP := 12.0
 ## Buttons whose label is not a Loc string: lower-cased label -> key of tip_<key> in src/data/ui/tips.json.
@@ -753,3 +796,93 @@ static func kind_badge(kind: String) -> String:
 		"legend": return "[color=#a8761a]● " + Loc.t("kind_legend") + "[/color]"
 		"fiction": return "[color=#2b3a67]● " + Loc.t("kind_fiction") + "[/color]"
 	return ""
+
+
+# ---- kit parts: bodies in ui_parts.gd ------------------------------------------------------------
+
+## Paper card for grouped content; tone tints it.
+static func card(child: Control = null, tone_name := "") -> PanelContainer:
+	return PARTS.card(child, tone_name)
+
+
+## Sunken area for inputs and lists.
+static func well(child: Control) -> PanelContainer:
+	return PARTS.well(child)
+
+
+## Dark lacquer plate.
+static func lacquer(child: Control) -> PanelContainer:
+	return PARTS.lacquer(child)
+
+
+## Small pill label.
+static func badge(text: String, role := "indigo") -> PanelContainer:
+	return PARTS.badge(text, role)
+
+
+## Tilted red seal; the outer box keeps the layout.
+static func seal(text: String, size := 64, color := RED) -> Control:
+	return PARTS.seal(text, size, color)
+
+
+## Repeating ornament strip.
+static func band(kind := "fret", color := RED, h := 16) -> TextureRect:
+	return PARTS.band(kind, color, h)
+
+
+## Second ink plate behind a big title.
+static func misprint(l: Label, color := GOLD) -> Label:
+	return PARTS.misprint(l, color)
+
+
+## Section title at a T_* size.
+static func heading(text: String, token := T_H2, color := RED) -> Label:
+	return PARTS.heading(text, token, color)
+
+
+static func bar(role := "", h := 20) -> ProgressBar:
+	return PARTS.bar(role, h)
+
+
+## `done` of `total` steps.
+static func pips(done: int, total: int, size := 18) -> Control:
+	return PARTS.pips(done, total, size)
+
+
+## Mark a button as the current choice (it stays enabled).
+static func selected(b: Button, on := true) -> Button:
+	return PARTS.selected(b, on)
+
+
+## Tint a button's face: red, indigo, jade or gold.
+static func tone(b: Button, tone_name: String) -> Button:
+	return PARTS.tone(b, tone_name)
+
+
+## Low-emphasis button.
+static func quiet(b: Button) -> Button:
+	return PARTS.quiet(b)
+
+
+static func button_icon(kind: String, text: String, cb: Callable, min_size := Vector2(0, 56)) -> Button:
+	return PARTS.button_icon(kind, text, cb, min_size)
+
+
+## Line icon texture; null when the kind is unknown.
+static func icon_tex(kind: String, size := 28, color := INK) -> Texture2D:
+	return PARTS.icon_tex(kind, size, color)
+
+
+## One-shot entrance: rise, pop or fade.
+static func enter(node: Control, kind := "rise", delay := 0.0) -> void:
+	PARTS.enter(node, kind, delay)
+
+
+## One-shot seal stamp.
+static func stamp(node: Control) -> void:
+	PARTS.stamp(node)
+
+
+## Is this a page's back button?
+static func is_back(c: Object) -> bool:
+	return PARTS.is_back(c)
