@@ -14,8 +14,8 @@ const REST_TICKS := 80  # 20 s without input
 const KEEP_CLEAR: Array[Rect2] = [Rect2(185, 400, 150, 135), Rect2(480, 285, 420, 250)]
 
 const DASH_W := 1.8
-const RING_W := 2.2
-const BIRD_W := 2.2
+const RING_W := 2.0
+const BIRD_W := 2.6
 # x, y, length of each dash; every dash is cut like a gouge mark, longest in the middle (see _dashes)
 const GLINTS: Array = [
 	[Vector3(640, 458, 26), Vector3(742, 462, 18), Vector3(690, 472, 34), Vector3(776, 480, 22), Vector3(655, 492, 16), Vector3(724, 503, 30), Vector3(700, 522, 20)],
@@ -24,15 +24,15 @@ const GLINTS: Array = [
 ]
 # x, y at the waterline and size of the ring (near stakes have wide rings)
 const STAKES: Array[Vector3] = [
-	Vector3(621, 557, 0.8), Vector3(771, 557, 0.8), Vector3(814, 555, 0.8), Vector3(857, 550, 0.8), Vector3(971, 544, 0.8),
-	Vector3(671, 590, 1.0), Vector3(980, 616, 1.5), Vector3(866, 639, 1.6), Vector3(740, 657, 1.6),
+	Vector3(621, 557, 0.6), Vector3(771, 557, 0.6), Vector3(814, 555, 0.6), Vector3(857, 550, 0.6), Vector3(971, 544, 0.6),
+	Vector3(671, 590, 0.9), Vector3(980, 616, 1.5), Vector3(866, 639, 1.6), Vector3(740, 657, 1.6),
 ]
 const RING := [Vector2(17, 4), Vector2(27, 7)]  # half width and depth on plate 0 (closed) and plate 1 (open)
 const RING_ARCS := [[Vector2(12, 168)], [Vector2(8, 66), Vector2(114, 172)]]  # front half only, in degrees; it breaks as it opens
 const RING_STEPS := 6
-const FLOCK: Array[Vector2] = [Vector2(0, 0), Vector2(29, 11), Vector2(54, -6)]
-const WING_UP: Array[Vector2] = [Vector2(-12, -4), Vector2(-6, -6), Vector2(0, 0), Vector2(6, -6), Vector2(12, -4)]
-const WING_DOWN: Array[Vector2] = [Vector2(-12, 4), Vector2(-6, -1), Vector2(0, 0), Vector2(6, -1), Vector2(12, 4)]
+const FLOCK: Array[Vector2] = [Vector2(0, 0), Vector2(36, 14), Vector2(68, -7)]
+const WING_UP: Array[Vector2] = [Vector2(-15, -5), Vector2(-7.5, -7.5), Vector2(0, 0), Vector2(7.5, -7.5), Vector2(15, -5)]
+const WING_DOWN: Array[Vector2] = [Vector2(-15, 5), Vector2(-7.5, -1.2), Vector2(0, 0), Vector2(7.5, -1.2), Vector2(15, 5)]
 const BIRD_START := Vector2(1060, 352)
 const BIRD_STEP := Vector2(-6, -0.6)
 const BIRD_END_X := 300.0
@@ -217,8 +217,8 @@ func _draw_live() -> void:
 	if not live_drawn():
 		return
 	_live.draw_set_transform(_off, 0.0, Vector2(_k, _k))
-	_live.draw_multiline(_glints[(tick / 2) % _glints.size()], UI.GOLD_LIGHT, DASH_W)
-	_live.draw_multiline(_ripples[((tick + 1) / 2) % _ripples.size()], UI.PAPER, RING_W)
+	_live.draw_multiline(_glints[(tick / 2) % _glints.size()], UI.GOLD_LIGHT, DASH_W, true)
+	_live.draw_multiline(_ripples[((tick + 1) / 2) % _ripples.size()], UI.PAPER, RING_W, true)
 	if birds_on:
 		_live.draw_set_transform(_off + bird_at * _k, 0.0, Vector2(_k, _k))
-		_live.draw_multiline(_wings[tick % _wings.size()], UI.INK, BIRD_W)
+		_live.draw_multiline(_wings[tick % _wings.size()], UI.INK, BIRD_W, true)

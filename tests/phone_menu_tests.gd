@@ -26,10 +26,10 @@ func _initialize() -> void:
 	_save.path = "user://_phone_menu_tests_save.json"
 	var eps: Array = data.episodes
 	var ep1 := str(eps[0]["id"])
-	var screens := [["menu", {}], ["explore", {}], ["explore", {"_group": "hub_learn"}], ["explore", {"_group": "hub_adults"}],
+	var screens := [["menu", {}], ["explore", {}], ["explore", {"open": "puzzle"}], ["explore", {"open": "hub_learn"}],
 		["journey", {"back": "menu"}], ["timeline", {"back": "menu"}], ["mastery", {}], ["mastery", {"tab": "weapons"}],
 		["vo_duong", {}], ["vo_duong", {"weapon": "cheo", "topic": "stake"}], ["settings", {"back": "menu"}],
-		["codex", {"back": "menu"}], ["codex", {"back": "menu", "episode": ep1}], ["first_run", {}]]
+		["codex", {"back": "menu"}], ["codex", {"back": "menu", "episode": ep1}], ["first_run", {}], ["first_run", {"step": 2}], ["first_run", {"step": 3}]]
 	# fresh save, then everything unlocked: the lists and cards differ
 	for full: bool in [false, true]:
 		for cfg in [["vi", 100, false], ["en", 130, false], ["vi", 130, true]]:
@@ -65,8 +65,10 @@ func _walk(route: String, args: Dictionary, size: Vector2i, tag: String) -> void
 	sv.add_child(holder)
 	var scr: GDScript = load("res://src/ui/%s.gd" % route)
 	if route == "explore":
-		scr.set("_group", str(args.get("_group", "")))
-		scr.set("_open", args.has("_group"))
+		for k: String in ["_group", "_tone", "_fresh"]:  # nothing left over from the case before
+			scr.set(k, "")
+		scr.set("_open", false)
+		_save.set_v("hub_open", "")
 	var n: Control = scr.new()
 	if "args" in n:
 		n.set("args", args.duplicate())
@@ -75,6 +77,9 @@ func _walk(route: String, args: Dictionary, size: Vector2i, tag: String) -> void
 	for i in 8:
 		await process_frame
 	var errs := _audit(n, Rect2(Vector2.ZERO, Vector2(size)))
+	if args.has("open") and not (n.get("_bodies") as Dictionary).values().any(func(c): return c.get_child_count() > 0) \
+			and not (n.get("_xbodies") as Dictionary).values().any(func(c): return c.get_child_count() > 0):
+		errs.append("no shelf is open")
 	if errs.is_empty():
 		_pass += 1
 	else:

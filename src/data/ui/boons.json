@@ -19,6 +19,14 @@
   "vi": "Kết hợp",
   "en": "Duo"
  },
+ "boon_rare": {
+  "vi": "Hiếm",
+  "en": "Rare"
+ },
+ "boon_taken": {
+  "vi": "Đã chọn",
+  "en": "Chosen"
+ },
  "boon_mechanic": {
   "vi": "Cơ chế trò chơi",
   "en": "Game mechanic"

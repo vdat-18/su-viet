@@ -124,26 +124,80 @@ func cache_stats() -> Dictionary:
 	return {"tex": _tex.size(), "thumbs": _thumbs.size(), "bytes": b}
 
 
+## Hit-stop budget: however many blows land, the picture stands still for at most STOP_BANK real seconds in any
+## one second, so a crowd fight never turns into a stutter. A stop shorter than about a frame is not worth making.
+const STOP_BANK := 0.30
+const STOP_MIN := 0.016
+const SHAKE_MAX := 16.0
+const FLASHES_PER_SEC := 3
+var _stops: Array[Vector2] = []        # freezes of the last second: x = when it ends (real s), y = its length
+var _flashes: PackedFloat64Array = []  # when the last flashes were allowed (real s)
+var _ts_owner := 0                     # only the newest hit-stop or slow motion may put the speed back
+
+
+static func _now() -> float:
+	return Time.get_ticks_usec() / 1000000.0
+
+
+## Real seconds of freeze still allowed right now.
+func _stop_left(now: float) -> float:
+	var left := STOP_BANK
+	for i in range(_stops.size() - 1, -1, -1):
+		if _stops[i].x <= now - 1.0:
+			_stops.remove_at(i)
+		else:
+			left -= _stops[i].y
+	return maxf(left, 0.0)
+
+
+## Freeze for a moment on a blow. Shortened or skipped when the budget is used up; half as long under low effects.
 func hitstop(seconds: float) -> void:
 	if Engine.time_scale < base_ts * 0.5:
 		return
-	Engine.time_scale = 0.05
-	await get_tree().create_timer(seconds, true, false, true).timeout
-	Engine.time_scale = base_ts
+	var now := _now()
+	var want := seconds * (0.5 if Save.get_v("low_fx", false) else 1.0)
+	# the timer ends on a frame, so a freeze lasts up to one frame longer than asked: that frame is paid for too
+	var frame := clampf(get_process_delta_time() / maxf(Engine.time_scale, 0.01), 0.0, 0.05)
+	var hold := minf(want, _stop_left(now) - frame)
+	if hold < STOP_MIN:
+		return
+	_stops.append(Vector2(now + hold + frame, hold + frame))
+	await _hold_speed(0.05, hold)
 
 
-## Short slow motion (e.g. a perfect dodge). Uses real time so it always ends.
+## Short slow motion (e.g. a perfect dodge). Uses real time so it always ends. Not part of the hit-stop budget.
 func slowmo(scale: float, seconds: float) -> void:
 	if Engine.time_scale < base_ts * 0.5:
 		return
-	Engine.time_scale = base_ts * scale
+	await _hold_speed(base_ts * scale, seconds)
+
+
+func _hold_speed(speed: float, seconds: float) -> void:
+	_ts_owner += 1
+	var me := _ts_owner
+	Engine.time_scale = speed
 	await get_tree().create_timer(seconds, true, false, true).timeout
-	Engine.time_scale = base_ts
+	if me == _ts_owner:
+		Engine.time_scale = base_ts
 
 
 func shake(amount: float) -> void:
 	if Save.get_v("shake", true) and not Save.get_v("low_fx", false):
-		shake_amount = maxf(shake_amount, amount)
+		shake_amount = maxf(shake_amount, minf(amount, SHAKE_MAX))
+
+
+## Ask right before a full-view light flash; true uses up one of the FLASHES_PER_SEC allowed in any one second.
+## Always false under reduced motion or low effects (same rule as Access.reduce_motion()).
+func flash_ok() -> bool:
+	if Save.get_v("reduce_motion", false) or Save.get_v("low_fx", false):
+		return false
+	var now := _now()
+	while not _flashes.is_empty() and _flashes[0] <= now - 1.0:
+		_flashes.remove_at(0)
+	if _flashes.size() >= FLASHES_PER_SEC:
+		return false
+	_flashes.append(now)
+	return true
 
 
 func _process(delta: float) -> void:

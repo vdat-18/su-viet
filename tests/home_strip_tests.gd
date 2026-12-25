@@ -18,7 +18,7 @@ func _initialize() -> void:
 	var saved_path: String = str(_save.path)
 	_save.path = "user://_hs_tests_save.json"
 	_save.d = _save._defaults()
-	var tests: Array[Callable] = [test_basic, test_freeze, test_reset_keeps_best, test_clock_back, test_simulation, test_milestones_once, test_strip, test_routes]
+	var tests: Array[Callable] = [test_basic, test_freeze, test_reset_keeps_best, test_clock_back, test_simulation, test_milestones_once, test_strip, test_routes, test_tray, test_tray_event_day, test_tray_states]
 	for t in tests:
 		var errs: Array = await t.call()
 		for m in errs:
@@ -29,7 +29,7 @@ func _initialize() -> void:
 			print("PASS  %s" % t.get_method())
 	_save.d = saved
 	_save.path = saved_path
-	print("---- %d passed, %d fail" % [_pass, _fail])
+	print("---- %d passed, %d failed" % [_pass, _fail])
 	quit(0 if _fail == 0 else 1)
 
 
@@ -163,4 +163,122 @@ func test_routes() -> Array:
 		if not strs.contains('"%s"' % r): e.append("route %s unused" % r)
 	for m in [3, 7, 14, 30, 60, 100]:
 		if root.get_node("Loc").t("hs_title_%d" % m) == "hs_title_%d" % m: e.append("title %d missing" % m)
+	return e
+
+
+## A date with neither an anniversary nor a festival near it.
+func _quiet_day() -> Dictionary:
+	var today: GDScript = load("res://src/core/today.gd")
+	var seasons: GDScript = load("res://src/core/seasons.gd")
+	for m in range(1, 13):
+		for d in range(1, 29):
+			var dt := {"d": d, "m": m, "y": 2026}
+			if today.events_on(d, m).is_empty() and seasons.active(dt).is_empty():
+				return dt
+	return {}
+
+
+func _event_day(festival: bool) -> Dictionary:
+	var today: GDScript = load("res://src/core/today.gd")
+	var seasons: GDScript = load("res://src/core/seasons.gd")
+	for ev: Dictionary in today.all_events():
+		var dt := {"d": int(ev["d"]), "m": int(ev["m"]), "y": 2026}
+		if seasons.active(dt).is_empty() != festival:
+			return dt
+	return {}
+
+
+func _tray(date: Dictionary) -> Array:
+	var vb := VBoxContainer.new()
+	vb.custom_minimum_size.x = 600
+	root.add_child(vb)
+	var strip: Control = HS.build(vb, true, date)
+	await process_frame
+	await process_frame
+	return [vb, strip, strip.get_child(0).get_children()]
+
+
+func test_tray() -> Array:
+	var e: Array = []
+	var quiet := _quiet_day()
+	for progress in [false, true]:
+		_save.d = _save._defaults()
+		if progress:
+			_save.d["done"] = {str(root.get_node("Data").episodes[0]["id"]): true}
+			_save.d["runs"] = 3
+			_save.d["daily_last"] = load("res://src/core/srs.gd").day_number()
+		for lang in ["vi", "en"]:
+			root.get_node("Loc").lang = lang
+			for pct in [100, 115, 130]:
+				_save.d["text_scale"] = pct
+				for date: Dictionary in [quiet, _event_day(false), _event_day(true)]:
+					var at := "%s %d%% %s" % [lang, pct, str(date)]
+					var t: Array = await _tray(date)
+					var cards: Array = t[2]
+					if cards.size() < 5 or cards.size() > 7: e.append("%d cards at %s" % [cards.size(), at])
+					if (t[1] as Control).size.y > 150.0: e.append("tray %s high at %s" % [(t[1] as Control).size.y, at])
+					for i in cards.size():
+						var b := cards[i] as Button
+						if b == null:
+							e.append("a tray child is not a Button")
+							continue
+						if str(b.get_meta("route", "story")) == "story": e.append("card %d routes to story at %s" % [i, at])
+						if b.icon == null: e.append("no icon on %s" % b.text)
+						if b.size.y < 56.0 or b.size.y > 112.5: e.append("card %s is %s high at %s" % [b.text, b.size.y, at])
+						if b.focus_mode != Control.FOCUS_ALL: e.append("%s cannot take focus" % b.text)
+						if (b.focus_neighbor_right != NodePath()) != (i < cards.size() - 1): e.append("right neighbour of card %d at %s" % [i, at])
+						elif i < cards.size() - 1 and b.get_node(b.focus_neighbor_right) != cards[i + 1]: e.append("card %d leads to the wrong card" % i)
+						var sub := b.get_node("Sub") as Label
+						if b.get_theme_font_size("font_size") < 18 or sub.get_theme_font_size("font_size") < 18: e.append("text under 18 on %s" % b.text)
+						for key in ["hs_", "hm_", "sp_", "%"]:
+							if (b.text + sub.text).contains(key): e.append("raw text '%s / %s'" % [b.text, sub.text])
+						if not Rect2(Vector2.ZERO, b.size).encloses(sub.get_rect()): e.append("second line leaves card %s at %s" % [b.text, at])
+						# only the open-ended lines (anniversary, festival names) may end in an ellipsis
+						if not str(b.get_meta("route")) in ["today", "season"] and sub.get_line_count() > 2: e.append("cut text '%s' at %s" % [sub.text, at])
+					(t[0] as Node).queue_free()
+					await process_frame
+	_save.d = _save._defaults()
+	root.get_node("Loc").lang = "vi"
+	return e
+
+
+func test_tray_event_day() -> Array:
+	var e: Array = []
+	var t: Array = await _tray(_event_day(false))
+	var first := t[2][0] as Button
+	if first.get_meta("route") != "today" or not is_equal_approx(first.size.x, 348.0): e.append("event day: first card %s, %s wide" % [first.get_meta("route"), first.size.x])
+	if (first.get_node("Sub") as Label).text == root.get_node("Loc").t("hs_today_sub"): e.append("event not named")
+	(t[0] as Node).queue_free()
+	t = await _tray(_event_day(true))
+	if not (t[2] as Array).any(func(b: Button) -> bool: return b.get_meta("route") == "season"): e.append("no season card near a festival")
+	(t[0] as Node).queue_free()
+	t = await _tray(_quiet_day())
+	if t[2][0].get_meta("route") != "daily": e.append("quiet day should open with the tip")
+	(t[0] as Node).queue_free()
+	await process_frame
+	return e
+
+
+## The streak has no card but its data stays; a finished word guess shows the check icon.
+func test_tray_states() -> Array:
+	var e: Array = []
+	var wg: GDScript = load("res://src/core/word_guess_logic.gd")
+	_save.d["ps_streak"] = 5
+	_save.d["ps_last_day"] = load("res://src/core/srs.gd").day_number()
+	var before: Dictionary = (_save.d as Dictionary).duplicate(true)
+	var t: Array = await _tray(_quiet_day())
+	var todo: Texture2D = null
+	for b: Button in t[2]:
+		if b.text.contains(root.get_node("Loc").t("hs_streak") % 5): e.append("streak card is on the tray")
+		if b.get_meta("route") == "word_guess": todo = b.icon
+	if _save.d != before: e.append("building the tray changed the save")
+	(t[0] as Node).queue_free()
+	_save.d["wg_last_day"] = wg.today_days()
+	_save.d["wg_daily"] = {"day": wg.today_days()}
+	t = await _tray(_quiet_day())
+	for b: Button in t[2]:
+		if b.get_meta("route") == "word_guess" and b.icon == todo: e.append("done word guess keeps the book icon")
+	(t[0] as Node).queue_free()
+	await process_frame
+	_save.d = _save._defaults()
 	return e

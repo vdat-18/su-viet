@@ -35,6 +35,7 @@ func _initialize() -> void:
 	for k in ["music", "sfx"]:
 		_save.set_v(k, 0.0)
 	_save.set_v("voice", false)
+	await _freeze_bank()
 	await _soak()
 	_save.d = saved
 	_save.path = saved_path
@@ -51,6 +52,60 @@ func _check(ok: bool, what: String) -> void:
 func _frames(n: int) -> void:
 	for i in n:
 		await process_frame
+
+
+## Hit-stop budget, flash limit and shake cap (Fx), before any battle uses them.
+func _freeze_bank() -> void:
+	for low: bool in [false, true]:
+		_save.set_v("low_fx", low)
+		_fx._stops.clear()
+		var frozen := 0.0
+		var calls := 0
+		var t0 := Time.get_ticks_usec()
+		var last := t0
+		while last - t0 < 1000000:
+			if calls < 10 and last - t0 >= calls * 100000:
+				calls += 1
+				_fx.hitstop(0.1)
+			var was_frozen: bool = Engine.time_scale < _fx.base_ts * 0.5
+			OS.delay_msec(4)  # few frames: the whole suite has 3000
+			await process_frame
+			var now := Time.get_ticks_usec()
+			if was_frozen:
+				frozen += (now - last) / 1000000.0
+			last = now
+		# the timer ends on a frame, so each freeze may run one frame long
+		_check(calls == 10, "freeze bank: %d calls made" % calls)
+		_check(frozen > 0.1 and frozen <= 0.30 + 0.05, "freeze bank (low_fx %s): %.3f s frozen in one second" % [low, frozen])
+		var booked := 0.0
+		for s: Vector2 in _fx._stops:
+			booked += s.y
+		_check(booked <= 0.3001, "freeze bank: %.3f s booked" % booked)
+		await create_timer(0.15, true, false, true).timeout
+		_check(is_equal_approx(Engine.time_scale, _fx.base_ts), "freeze bank: time_scale %f" % Engine.time_scale)
+	_save.set_v("low_fx", false)
+	# overlapping: a leftover timer must not cut a newer slow motion short, and the speed always comes back
+	_fx._stops.clear()
+	_fx.hitstop(0.05)
+	Engine.time_scale = _fx.base_ts  # what a screen change does
+	_fx.slowmo(0.4, 0.2)
+	_fx.hitstop(0.1)
+	await create_timer(0.1, true, false, true).timeout
+	_check(is_equal_approx(Engine.time_scale, _fx.base_ts * 0.4), "an old hit-stop ended a newer slow motion")
+	await create_timer(0.25, true, false, true).timeout
+	_check(is_equal_approx(Engine.time_scale, _fx.base_ts), "overlap: time_scale %f" % Engine.time_scale)
+	var ok := 0
+	for i in 10:
+		ok += int(_fx.flash_ok())
+	_check(ok == 3, "flash_ok allowed %d flashes at once" % ok)
+	_fx._flashes.clear()
+	_save.set_v("reduce_motion", true)
+	_check(not _fx.flash_ok(), "flash_ok under reduced motion")
+	_save.set_v("reduce_motion", false)
+	_fx.shake(99.0)
+	_check(_fx.shake_amount <= 16.0, "shake %.1f above the cap" % _fx.shake_amount)
+	_fx.shake_amount = 0.0
+	_fx._stops.clear()
 
 
 ## [route, args, how to leave]

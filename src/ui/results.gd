@@ -11,6 +11,8 @@ const Goals := preload("res://src/core/goals_logic.gd")
 const Diff := preload("res://src/core/difficulty.gd")
 const Mastery := preload("res://src/core/mastery_logic.gd")
 const Objectives := preload("res://src/game/objectives.gd")
+const ResultPrint := preload("res://src/ui/result_print.gd")
+const Pal := preload("res://src/core/palette.gd")
 
 const GUARD_MS := 900  # Space is also the dash key: a player still dashing must not skip this screen
 const REPRESS_MS := 400
@@ -18,8 +20,27 @@ const LOSS_LINES := 3  # per cause, keys lv_<cause>_<n> in data/ui/loss_voices.j
 ## historical people who speak in battle or story: a made-up encouragement is never put in their mouths
 const NOT_COMPANIONS := ["ong_su", "ngo_quyen", "hoang_thao"]
 
+const WIDE := 1500.0  # canvas width from which the next steps get a column of their own (phones in landscape)
+const NEXT_W := 280.0
+const TEXT_W := 640.0
+const CUE_R := 13.0  # half size of the "more below" mark
+
 var args: Dictionary = {}
 var _guard_until := 0
+var _print: Control  # the award print; the only thing here that ever moves
+var _body: HBoxContainer
+var _right: VBoxContainer
+var _next: Container  # the next-step buttons: a row under the text, or a column beside it
+var _steps: Array[Button] = []  # the first one is the main action
+var _keep: Array[Button] = []  # web only, save picture and share: at the end of the title row, or last in the column
+var _head: Container
+
+static var _faces := {}  # outline face -> the same on paper
+
+
+## Full frame rate only while the print is being pulled (core/platform.gd asks).
+func platform_idle() -> bool:
+	return _print == null or _print.is_done()
 
 
 ## ui_accept (Space, Enter, gamepad A) is swallowed for a moment; a press or a held key in that time starts a
@@ -52,56 +73,55 @@ func _ready() -> void:
 	var mastered := _mastery()
 	var ep := Data.episode(str(args.get("episode", "")))
 	var content := UI.page(self, Loc.t("results_win") if win else Loc.t("results_lose"), "timeline")
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 24)
-	hb.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	content.add_child(hb)
-	var left := PanelContainer.new()
-	left.custom_minimum_size = Vector2(380, 0)
-	hb.add_child(left)
-	var lv := VBoxContainer.new()
-	lv.add_theme_constant_override("separation", 8)
-	left.add_child(lv)
-	var pic := UI.tex_rect("p_ong_su")
-	pic.custom_minimum_size = Vector2(0, 200)
-	lv.add_child(pic)
-	var stars := int(args.get("stars", 0))
-	lv.add_child(UI.stars(stars, 46.0))
-	for line in [
-		"%s: %d" % [Loc.t("res_kills"), int(args.get("kills", 0))],
-		"%s: %d" % [Loc.t("res_stuck"), int(args.get("stuck_kills", 0))],
-		"%s: %d/%d" % [Loc.t("res_quiz"), int(args.get("quiz_right", 0)), int(args.get("quiz_total", 0))],
-		"%s: +%d" % [Loc.t("hud_merit"), int(args.get("merit", 0))],
-		"%s: %d s" % [Loc.t("res_time"), int(args.get("time", 0))],
-	]:
-		lv.add_child(UI.label(line, 22))
-	if bool(args.get("bonus", false)):  # side objective done (run.gd: won battle + side.done())
-		lv.add_child(UI.label("%s: %s ✓" % [Loc.t("res_side_done"), str(args.get("side", ""))], 21, UI.GREEN))
-	# a won skill goal leaves a permanent mark for this episode
-	if bool(args.get("bonus", false)) and args.has("quiz_total") and Objectives.add_mark(str(args.get("episode", "")), Objectives.last_skill):
-		Save.save()
-		lv.add_child(UI.label("★ " + Loc.t("skg_mark_new"), 20, UI.RED))
-	if bool(args.get("helper", false)):  # adaptive help was on (src/game/run.gd); shown so it is never silent
-		lv.add_child(UI.label(Loc.t("helper_used"), 19, UI.INDIGO))
-	var right := VBoxContainer.new()
-	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	right.add_theme_constant_override("separation", 10)
-	hb.add_child(right)
+	_head = content.get_parent().get_child(0)
+	if not win:
+		_calm_title(content)
+	_body = HBoxContainer.new()
+	_body.add_theme_constant_override("separation", UI.S5)
+	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content.add_child(_body)
+	var who := companion(ep)
+	_print = ResultPrint.make({"win": win, "stars": int(args.get("stars", 0)), "rows": _rows(), "extras": _extras(),
+		"who": str(who["who"]), "who_name": Loc.pick(who["name"]), "wide": _is_wide()})
+	_body.add_child(_print)
+	_right = VBoxContainer.new()
+	_right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_right.add_theme_constant_override("separation", 10)
+	_body.add_child(_right)
 	var rp := PanelContainer.new()
+	rp.name = "ReadSheet"
 	rp.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	right.add_child(rp)
-	if win:  # under the scrolling recap, so the link to the next lesson is seen without scrolling
-		var teaser := UI.label(Loc.t("sl_next") + ": " + StoryBridge.next(str(ep.get("id", ""))), 20, UI.INDIGO)
-		teaser.custom_minimum_size = Vector2(640, 0)
-		right.add_child(UI.panel(teaser))
+	_right.add_child(rp)
+	# classroom: one result code per finished battle of a lesson episode
+	var entry := CL.result_for_run(args) if args.has("quiz_total") else {}
+	var teaser_card: Control = null
+	var next_story := StoryBridge.next(str(ep.get("id", ""))) if win else ""
+	if next_story != "":
+		var teaser := UI.rich("[b][color=#%s]%s:[/color][/b] %s" % [UI.INDIGO.to_html(false), Loc.t("sl_next"), next_story], UI.T_BODY)
+		teaser.custom_minimum_size = Vector2(TEXT_W, 0)
+		teaser.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var strip := UI.card(teaser, "indigo")  # opaque: the page's picture must not run through the line
+		strip.name = "Teaser"
+		if entry.is_empty():  # under the scrolling recap, so the link to the next lesson is seen without scrolling
+			_right.add_child(strip)
+		else:  # the class code takes that place; both would squeeze the text and shrink a page with large text
+			teaser_card = strip
 	var sc := ScrollContainer.new()
 	rp.add_child(sc)
 	var rv := VBoxContainer.new()
 	rv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	rv.add_theme_constant_override("separation", 10)
-	sc.add_child(rv)
+	rv.add_theme_constant_override("separation", UI.S3)
+	var inset := MarginContainer.new()  # cards keep off the sheet's rule, the last line off the mark below
+	inset.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for side: Array in [["top", 6], ["right", 6], ["bottom", UI.S4]]:
+		inset.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	inset.add_child(rv)
+	sc.add_child(inset)
+	rp.add_child(_more_cue(sc))
 	sc.custom_minimum_size = Vector2(0, 96)  # the goals stay readable even with the class code under them
 	var shop_in_goals := false
+	if win:  # what was just earned comes first
+		_add_news(rv, mastered)
 	var voice := _fate_block(ep) if win else _loss_block(ep)
 	if voice != null:  # inside the scroller, so the buttons never move
 		rv.add_child(voice)
@@ -109,84 +129,234 @@ func _ready() -> void:
 		rv.add_child(_goals_block(goals))
 		shop_in_goals = goals.any(func(g): return g["action"] == "shop")
 	var again_block := _look_again(args.get("missed", []))
-	if again_block != null:
-		rv.add_child(again_block)
-	if args.has("quiz_total"):  # real runs only: announce badges once
-		Badges.ensure_strings()
-		for id in Badges.take_new():
-			rv.add_child(UI.label("★ %s %s - %s" % [Loc.t("album_new_badge"), Loc.t("badge_" + id), Loc.t("badge_%s_d" % id)], 22, UI.RED))
-	for id: String in mastered:
-		rv.add_child(UI.label("★ " + Loc.t("mst_new") % [Loc.t("w_" + _weapon()), Loc.t("mst_m_" + id)], 22, UI.RED))
-	var read: Array = args.get("scrolls", [])
-	if not read.is_empty():
-		rv.add_child(UI.label(Loc.t("res_learned"), 26, UI.GREEN))
-		for id in read:
-			var c: Dictionary = Data.codex.get(str(id), {})
-			if c.is_empty():
-				continue
-			var lt := UI.rich("[b]" + Loc.pick(c.get("title", "")) + "[/b]  " + UI.kind_badge(str(c.get("kind", "true"))) + "
-" + Loc.pick(c.get("body", "")), 19)
-			lt.custom_minimum_size = Vector2(640, 0)
-			rv.add_child(lt)
-	rv.add_child(UI.label(Loc.t("recap_title"), 28, UI.RED))
-	var recap: Array = ep.get("recap", [])
-	for r in recap:
-		var rt := UI.rich("• " + Loc.both(r), 21)
-		rt.custom_minimum_size = Vector2(640, 0)
-		rv.add_child(rt)
-	if not win:
-		rv.add_child(UI.label(Loc.t("tips_title"), 24, UI.INDIGO))
-		for tip in ep.get("tips", []):
-			var tt := UI.rich("• " + Loc.both(tip), 20)
-			tt.custom_minimum_size = Vector2(640, 0)
-			rv.add_child(tt)
+	if win:
+		_add_points(rv, "recap_title", ep.get("recap", []), UI.T_H2, UI.RED)
+		if again_block != null:
+			rv.add_child(again_block)
+	else:  # what helps the next try comes before the lesson; red is kept for the one main button
+		_add_points(rv, "tips_title", ep.get("tips", []), UI.T_H3, UI.INDIGO)
+		if again_block != null:
+			rv.add_child(again_block)
+		_add_news(rv, mastered)
+		_add_points(rv, "recap_title", ep.get("recap", []), UI.T_H2, UI.INDIGO)
+	_add_learned(rv, args.get("scrolls", []))
 	var cards: Array = []
 	for c in ep.get("codex", []):
 		if Save.has_codex(c["id"]):
 			cards.append(c)
-	rv.add_child(UI.label("%s: %d/%d" % [Loc.t("codex_unlocked"), cards.size(), (ep.get("codex", []) as Array).size()], 22, UI.GREEN))
+	rv.add_child(UI.label("%s: %d/%d" % [Loc.t("codex_unlocked"), cards.size(), (ep.get("codex", []) as Array).size()], UI.T_BODY, UI.GREEN))
 	if args.has("quiz_total"):  # real runs only: one more verbatim card sentence to leave with
 		rv.add_child(preload("res://src/ui/tip_card.gd").make())
-	_pass_drags(rv)
-	# classroom: one result code per finished battle of a lesson episode
-	var entry := CL.result_for_run(args) if args.has("quiz_total") else {}
+	if teaser_card != null:
+		rv.add_child(teaser_card)
+	_pass_drags(inset)
 	if not entry.is_empty():
-		right.add_child(CL.code_panel(entry))
+		_right.add_child(CL.code_panel(entry))
 	if counted:
-		right.add_child(_feedback_row(str(args.get("episode", ""))))
-	var btns := HFlowContainer.new()  # wraps to a second row when the share button is there
-	btns.add_theme_constant_override("h_separation", 10)
-	btns.add_theme_constant_override("v_separation", 8)
-	right.add_child(btns)
+		_right.add_child(_feedback_row(str(args.get("episode", ""))))
 	# One obvious next step: after a win the next lesson, after a loss another try.
 	var nxt: Dictionary = Data.next_episode(str(ep["id"])) if win else {}
 	if not nxt.is_empty():
-		btns.add_child(UI.primary(UI.button(Loc.t("btn_next_ep") + " >", func(): Fx.goto("story", {"episode": str(nxt["id"]), "beats": "intro", "then": "run"}), Vector2(220, 56))))
+		var go := _step("next", "btn_next_ep", func(): Fx.goto("story", {"episode": str(nxt["id"]), "beats": "intro", "then": "run"}), 240)
+		go.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var again := {"episode": ep["id"]}
 	var played := str(args.get("difficulty", ""))
 	if played != "" and played != Diff.current():  # started from a "try Hard" button: retry the same way
 		again["difficulty"] = played
-	var retry := UI.button(Loc.t("btn_retry"), func(): Fx.goto("run", again), Vector2(150, 56))
-	btns.add_child(UI.primary(retry) if nxt.is_empty() else retry)
-	# the main action holds the first focus (after keynav's own deferred pick)
-	var main_btn: Button = btns.get_child(0) if not nxt.is_empty() else retry
-	main_btn.grab_focus.call_deferred()
+	_step("replay", "btn_retry", func(): Fx.goto("run", again), 150 if not nxt.is_empty() else 240)
+	var main_btn := UI.primary(_steps[0])
+	main_btn.add_theme_font_size_override("font_size", maxi(UI.T_H2, UI.fs(UI.T_BODY)))
+	main_btn.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))
 	if args.has("quiz_total") and not shop_in_goals and Goals.shop_offer(Data.perms, _snapshot()).get("affordable", false):
-		btns.add_child(UI.button(Loc.t("btn_shop"), func(): Fx.goto("shop"), Vector2(120, 56)))
+		_step("", "btn_shop", func(): Fx.goto("shop"), 120)
 	if win:
-		btns.add_child(UI.button(Loc.t("btn_codex"), func(): Fx.goto("codex", {"back": "timeline", "episode": ep["id"]}), Vector2(130, 56)))
+		_step("book", "btn_codex", func(): Fx.goto("codex", {"back": "timeline", "episode": ep["id"]}), 130)
 	else:
-		btns.add_child(UI.button(Loc.t("btn_tutor"), func(): Fx.goto("tutor", {"back": "timeline"}), Vector2(180, 56)))
-	btns.add_child(UI.button(Loc.t("btn_timeline"), func(): Fx.goto("timeline"), Vector2(170, 56)))
+		_step("lantern", "btn_tutor", func(): Fx.goto("tutor", {"back": "timeline"}), 180)
+	_outline(_step("", "btn_timeline", func(): Fx.goto("timeline"), 150))
 	if WebShare.available():  # web only: keep a picture of this result
-		btns.add_child(UI.button(Loc.t("wg_shot_btn"), func():
+		_keep.append(_outline(UI.button(Loc.t("wg_shot_btn"), func():
 			if preload("res://src/core/webshot.gd").save_png_web():
-				Fx.main.toast(Loc.t("wg_shot_done")), Vector2(150, 56)))
+				Fx.main.toast(Loc.t("wg_shot_done")))))
 	if win and WebShare.available():  # web only: phone share sheet, or copy
-		btns.add_child(UI.button(Loc.t("share_btn"), func():
+		_keep.append(_outline(UI.button(Loc.t("share_btn"), func():
 			var how := WebShare.share(Loc.t("share_text") % [Loc.pick(ep.get("title", "")), int(args.get("stars", 0))])
 			if how == "copied":
-				Fx.main.toast(Loc.t("share_copied"), UI.GREEN), Vector2(130, 56)))
+				Fx.main.toast(Loc.t("share_copied"), UI.GREEN))))
+	_place_steps()
+	get_viewport().size_changed.connect(_place_steps)  # a phone turned on its side gets a wider canvas
+	# the main action holds the first focus (after keynav's own deferred pick)
+	main_btn.grab_focus.call_deferred()
+
+
+func _is_wide() -> bool:
+	return get_viewport_rect().size.x >= WIDE
+
+
+## One next-step button; "w" is its width in the row under the text.
+func _step(icon: String, key: String, cb: Callable, w: float) -> Button:
+	var b := UI.button_icon(icon, Loc.t(key), cb)
+	b.set_meta("w", w)
+	_steps.append(b)
+	return b
+
+
+## Row under the text on a 16:9 canvas, column beside it on a wide one, so the text keeps the full height there.
+func _place_steps() -> void:
+	var wide := _is_wide()
+	if _next != null and (_next is VBoxContainer) == wide:
+		return
+	var old := _next
+	var held: Control = get_viewport().gui_get_focus_owner()
+	_next = VBoxContainer.new() if wide else HFlowContainer.new()
+	_next.name = "NextStep"
+	if wide:
+		_next.custom_minimum_size = Vector2(NEXT_W, 0)
+		_next.add_theme_constant_override("separation", UI.S3)
+	else:
+		_next.add_theme_constant_override("h_separation", 10)
+		_next.add_theme_constant_override("v_separation", 8)
+	for b in _steps:
+		if old != null:
+			old.remove_child(b)
+		var main := b == _steps[0]
+		if wide:
+			b.custom_minimum_size = Vector2(NEXT_W, 84 if main else 56)
+		else:
+			b.custom_minimum_size = Vector2(float(b.get_meta("w")), 64 if main else 56)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wide else TextServer.AUTOWRAP_OFF
+		_next.add_child(b)
+	for b in _keep:
+		if b.get_parent() != null:
+			b.get_parent().remove_child(b)
+		b.custom_minimum_size = Vector2(NEXT_W if wide else 130.0, 56)
+		(_next if wide else _head).add_child(b)
+	(_body if wide else _right).add_child(_next)
+	# on canvases wider than a phone's the print takes its share too, so text lines stay readable
+	_print.size_flags_horizontal = Control.SIZE_EXPAND_FILL if wide else Control.SIZE_FILL
+	_print.size_flags_stretch_ratio = 400.0 / 750.0
+	if old != null:
+		old.get_parent().remove_child(old)
+		old.queue_free()
+		if held is Button and (_steps.has(held) or _keep.has(held)):
+			held.grab_focus()
+
+
+## Third-rank button. The kit's outline is see-through; here it lies on the illustrated page, so it gets paper.
+func _outline(b: Button) -> Button:
+	UI.quiet(b)
+	var face := b.get_theme_stylebox("normal")
+	if not _faces.has(face):
+		var s: StyleBox = face.duplicate()
+		if s is StyleBoxFlat:
+			(s as StyleBoxFlat).bg_color = UI.PAPER_LIGHT
+		_faces[face] = s
+	b.add_theme_stylebox_override("normal", _faces[face])
+	return b
+
+
+## Small coin with a chevron on the lower edge of the sheet while there is more to read below.
+func _more_cue(sc: ScrollContainer) -> Control:
+	var cue := Control.new()
+	cue.name = "MoreCue"
+	cue.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bar := sc.get_v_scroll_bar()
+	cue.draw.connect(func():
+		if bar.max_value - bar.page - bar.value < 24.0:
+			return
+		var at := Vector2(cue.size.x * 0.5, cue.size.y)
+		cue.draw_circle(at, CUE_R, UI.INK, true, -1.0, true)
+		cue.draw_circle(at, CUE_R - 2.0, UI.GOLD_LIGHT, true, -1.0, true)
+		cue.draw_polyline(PackedVector2Array([at + Vector2(-5, -2), at + Vector2(0, 3), at + Vector2(5, -2)]), UI.INK, 3.0, true))
+	bar.changed.connect(cue.queue_redraw)
+	bar.value_changed.connect(cue.queue_redraw.unbind(1))
+	return cue
+
+
+## A loss is calm: the page title is printed in indigo, not in red.
+func _calm_title(content: Control) -> void:
+	for n in content.get_parent().get_child(0).get_children():
+		if n is Label:
+			(n as Label).add_theme_color_override("font_color", UI.INDIGO)
+			return
+
+
+## Ledger of the print: only what the player really did, never a row of zeros.
+func _rows() -> Array:
+	var out: Array = []
+	var right := int(args.get("quiz_right", 0))
+	var asked := int(args.get("quiz_total", 0))
+	var secs := int(args.get("time", 0))
+	for r: Array in [["res_kills", int(args.get("kills", 0)), "%d", ""], ["res_stuck", int(args.get("stuck_kills", 0)), "%d", ""]]:
+		if r[1] > 0:
+			out.append([Loc.t(r[0]), r[2] % r[1], r[3]])
+	if right > 0 or (asked > 0 and bool(args.get("win", false))):
+		out.append([Loc.t("res_quiz"), "%d/%d" % [right, asked], ""])
+	if int(args.get("merit", 0)) > 0:
+		out.append([Loc.t("hud_merit"), "+%d" % int(args["merit"]), "coin"])
+	if secs > 0:
+		out.append([Loc.t("res_time"), "%d:%02d" % [secs / 60, secs % 60], ""])
+	return out
+
+
+func _extras() -> Array:
+	var out: Array = []
+	if bool(args.get("bonus", false)):  # side objective done (run.gd: won battle + side.done())
+		out.append(["%s: %s ✓" % [Loc.t("res_side_done"), str(args.get("side", ""))], UI.GREEN, UI.T_BODY])
+	# a won skill goal leaves a permanent mark for this episode
+	if bool(args.get("bonus", false)) and args.has("quiz_total") and Objectives.add_mark(str(args.get("episode", "")), Objectives.last_skill):
+		Save.save()
+		out.append(["★ " + Loc.t("skg_mark_new"), UI.RED, UI.T_BODY])
+	if bool(args.get("helper", false)):  # adaptive help was on (src/game/run.gd); shown so it is never silent
+		out.append([Loc.t("helper_used"), UI.INDIGO, UI.T_CAPTION])
+	return out
+
+
+## New badges and weapon marks, one line each, on a gold card.
+func _add_news(rv: Control, mastered: Array) -> void:
+	var lines := PackedStringArray()
+	if args.has("quiz_total"):  # real runs only: announce badges once
+		Badges.ensure_strings()
+		for id in Badges.take_new():
+			lines.append("★ %s %s - %s" % [Loc.t("album_new_badge"), Loc.t("badge_" + id), Loc.t("badge_%s_d" % id)])
+	for id: String in mastered:
+		lines.append("★ " + Loc.t("mst_new") % [Loc.t("w_" + _weapon()), Loc.t("mst_m_" + id)])
+	if lines.is_empty():
+		return
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 6)
+	vb.custom_minimum_size = Vector2(TEXT_W, 0)
+	for line in lines:
+		var l := UI.label(line, UI.T_BODY, UI.RED_DEEP)
+		l.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))
+		vb.add_child(l)
+	var card := UI.card(vb, "gold")
+	card.name = "NewsCard"
+	rv.add_child(card)
+
+
+## A section head and its bullets.
+func _add_points(rv: Control, key: String, points: Array, size: int, color: Color) -> void:
+	rv.add_child(UI.heading(Loc.t(key), size, color))
+	for p in points:
+		rv.add_child(_text("• " + Loc.both(p)))
+
+
+## The records picked up in this battle, word for word.
+func _add_learned(rv: Control, read: Array) -> void:
+	if read.is_empty():
+		return
+	rv.add_child(UI.heading(Loc.t("res_learned"), UI.T_H3, UI.GREEN))
+	for id in read:
+		var c: Dictionary = Data.codex.get(str(id), {})
+		if not c.is_empty():
+			rv.add_child(_text("[b]%s[/b]  %s\n%s" % [Loc.pick(c.get("title", "")), UI.kind_badge(str(c.get("kind", "true"))), Loc.pick(c.get("body", ""))]))
+
+
+func _text(bbcode: String) -> RichTextLabel:
+	var rt := UI.rich(bbcode, UI.T_BODY)
+	rt.custom_minimum_size = Vector2(TEXT_W, 0)
+	return rt
 
 
 ## A finger swipe that starts on a card or a text must reach the scroller; buttons keep their own input.
@@ -209,13 +379,12 @@ func _look_again(ids: Array) -> Control:
 		if i < 0 or i >= choices.size():
 			continue
 		var right := Loc.both(choices[i]).replace("[i]", "").replace("[/i]", "")
-		var rt := UI.rich("[b]%s[/b]\n[color=#3f6b3a]✔ %s[/color]\n%s" % [Loc.both(q.get("q", "")), right, Loc.both(q.get("explain", ""))], 20)
-		rt.custom_minimum_size = Vector2(640, 0)
-		vb.add_child(rt)
+		vb.add_child(_text("[b]%s[/b]\n[color=#%s]✔ %s[/color]\n%s" % [Loc.both(q.get("q", "")),
+			Pal.pick("ok", UI.GREEN).to_html(false), right, Loc.both(q.get("explain", ""))]))
 	if vb.get_child_count() == 0:
 		vb.free()
 		return null
-	var head := UI.label(Loc.t("lm_look_again"), 26, UI.INDIGO)
+	var head := UI.heading(Loc.t("lm_look_again"), UI.T_H3, UI.INDIGO)
 	vb.add_child(head)
 	vb.move_child(head, 0)
 	return vb
@@ -249,7 +418,7 @@ func _fate_block(ep: Dictionary) -> Control:
 	var c := Mastery.commander(ep, Mastery.facts())
 	if c.is_empty() or (c["fate"] as Dictionary).is_empty():
 		return null
-	return _voice_panel("", "[b]%s: %s[/b]  %s\n%s" % [Loc.t("lv_fate"), Loc.pick(c["name"]),
+	return _voice_panel("scroll", "[b]%s: %s[/b]  %s\n%s" % [Loc.t("lv_fate"), Loc.pick(c["name"]),
 		UI.kind_badge(str(c["fate_kind"])), Loc.both(c["fate"])])
 
 
@@ -259,23 +428,32 @@ func _loss_block(ep: Dictionary) -> Control:
 		return null
 	var who := companion(ep)
 	var key := loss_key(str(args.get("cause", "")), int(Save.get_v("deaths", 0)))  # run.gd counts each loss
-	return _voice_panel(str(who["who"]), "[b]%s[/b]  %s · %s\n%s" % [Loc.pick(who["name"]),
+	return _voice_panel("", "[b]%s[/b]  %s · %s\n%s" % [Loc.pick(who["name"]),
 		UI.kind_badge("fiction"), Loc.t("lv_game_line"), Loc.both(Loc._ui.get(key, {}))])
 
 
-func _voice_panel(who: String, text: String) -> Control:
+## Card with one voice; the first line is its heading. After a loss the speaker's picture is on the print already.
+func _voice_panel(icon: String, text: String) -> Control:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	row.custom_minimum_size = Vector2(640, 0)
-	if who != "" and Fx.tex("p_" + who) != null:
-		var pic := UI.tex_rect("p_" + who)
-		pic.custom_minimum_size = Vector2(72, 72)
+	row.add_theme_constant_override("separation", UI.S3)
+	row.custom_minimum_size = Vector2(TEXT_W, 0)
+	var tex: Texture2D = UI.icon_tex(icon, 40, UI.INDIGO) if icon != "" else null
+	if tex != null:
+		var pic := TextureRect.new()
+		pic.texture = tex
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.custom_minimum_size = Vector2(40, 40)
 		pic.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		row.add_child(pic)
-	var rt := UI.rich(text, 21)
+	var ink := "[color=#%s]" % UI.INDIGO.to_html(false)
+	var rt := UI.rich(text.replace("[b]", "[b]" + ink).replace("[/b]", "[/color][/b]"), UI.T_BODY)
+	rt.add_theme_font_size_override("bold_font_size", UI.fs(UI.T_H3))
 	rt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(rt)
-	return UI.panel(row)
+	var card := UI.card(row)
+	card.name = "VoiceCard"
+	return card
 
 
 func _snapshot() -> Dictionary:
@@ -317,15 +495,18 @@ func _mastery() -> Array:
 
 func _goals_block(goals: Array) -> Control:
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 6)
-	vb.custom_minimum_size = Vector2(640, 0)
-	vb.add_child(UI.label(Loc.t("goal_title"), 24, UI.INDIGO))
+	vb.add_theme_constant_override("separation", 10)
+	vb.custom_minimum_size = Vector2(TEXT_W, 0)
+	vb.add_child(UI.heading(Loc.t("goal_title"), UI.T_H3, UI.INDIGO))
+	var inset := StyleBoxEmpty.new()  # follow-up lines stand under the words, not under the bullet
+	inset.content_margin_left = UI.S4
 	for g: Dictionary in goals:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 12)
 		vb.add_child(row)
 		var texts := VBoxContainer.new()
 		texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		texts.alignment = BoxContainer.ALIGNMENT_CENTER
 		row.add_child(texts)
 		var lines: Array = g["lines"]
 		for i in lines.size():
@@ -333,43 +514,91 @@ func _goals_block(goals: Array) -> Control:
 			var text := Loc.t(str(lines[i][0]))
 			if not vals.is_empty():
 				text = text % vals
-			texts.add_child(UI.label(("• " if i == 0 else "   ") + text, 20, UI.RED if g["type"] == "cause" and i == 0 else UI.INK))
+			var cause: bool = g["type"] == "cause" and i == 0
+			var line := UI.label(("• " if i == 0 else "") + text, UI.T_BODY, UI.INDIGO if cause else UI.INK)
+			if i > 0:
+				line.add_theme_stylebox_override("normal", inset)
+			if cause:
+				line.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))
+			texts.add_child(line)
 		if g["action"] == "shop":
-			row.add_child(UI.button(Loc.t("btn_shop"), func(): Fx.goto("shop"), Vector2(150, 56)))
+			row.add_child(UI.button(Loc.t("btn_shop"), func(): Fx.goto("shop"), Vector2(190, 56)))
 		elif g["action"] == "difficulty":
 			var d := str(g["difficulty"])
 			var run_args := {"episode": str(args.get("episode", "")), "difficulty": d}
 			row.add_child(UI.button(Loc.t("goal_btn_" + d), func(): Fx.goto("run", run_args), Vector2(190, 56)))
-	return UI.panel(vb)
+	var card := UI.card(vb)
+	card.name = "GoalsCard"
+	return card
 
 
 ## Optional, skippable feedback for the teacher's playtest data: difficulty (3 buttons) and fun (2 buttons).
+## One row with the question in front when it fits, so the reading sheet keeps the height; else the question above.
 func _feedback_row(ep_id: String) -> Control:
+	var ask := UI.label(Loc.t("plt_ask"), UI.T_CAPTION, UI.INK_SOFT)
+	ask.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ask.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var tick := UI.mark("ok", 20)
+	tick.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var thanks := UI.label(Loc.t("plt_thanks"), UI.T_CAPTION, UI.GREEN)
+	thanks.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	thanks.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var cell := HBoxContainer.new()  # the thanks take the place of the question: nothing moves
+	cell.add_theme_constant_override("separation", UI.S2)
+	cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for c: Control in [ask, tick, thanks]:
+		c.visible = c == ask
+		cell.add_child(c)
+	var groups := {"diff": [], "fun": []}
+	var pick := func(kind: String, i: int, v: String):
+		var mine: Button = groups[kind][i]
+		if mine.has_meta("voted") or not PT.vote(ep_id, kind, v):
+			return
+		mine.set_meta("voted", true)
+		for b: Button in groups[kind]:
+			b.disabled = b != mine
+		UI.selected(mine)
+		mine.icon = null  # the tick stands beside the thanks; in the button it would push the row about
+		(mine.get_parent() as Container).queue_sort()
+		ask.visible = false
+		tick.visible = true
+		thanks.visible = true
+	var font: Font = UI.ACCESS.font(UI.FONT_STRONG, "strong")
+	var px := UI.fs(UI.BASE_FONT)
+	var all: Array[Button] = []
+	var taken := 0.0
+	for spec: Array in [["diff", PT.DIFFS, 96.0], ["fun", PT.FUNS, 88.0]]:
+		for v: String in spec[1]:
+			var kind := str(spec[0])
+			var i: int = groups[kind].size()
+			var words := Loc.t("plt_%s_%s" % [kind, v])
+			var w := maxf(spec[2], font.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 34.0)
+			var b := _outline(UI.button(words, func(): pick.call(kind, i, v), Vector2(ceilf(w), 56)))
+			groups[kind].append(b)
+			all.append(b)
+			taken += ceilf(w) + UI.S2
+	var space := get_viewport_rect().size.x - 80.0
+	space = (space - NEXT_W - UI.S5 * 2.0) * 750.0 / 1150.0 if _is_wide() else space - 380.0 - UI.S5
+	var gap := Control.new()  # between the two questions
+	gap.custom_minimum_size = Vector2(UI.S2, 0)
+	if space - taken - UI.S4 >= 170.0 * UI.fs(UI.T_CAPTION) / UI.T_CAPTION:
+		var line := HBoxContainer.new()
+		line.add_theme_constant_override("separation", UI.S2)
+		line.add_child(cell)
+		for b in all:
+			if b == groups["fun"][0]:
+				line.add_child(gap)
+			line.add_child(b)
+		return line
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)
-	var ask := UI.label(Loc.t("plt_ask"), 18, Color(UI.INK, 0.75))
-	ask.custom_minimum_size = Vector2(560, 0)
-	box.add_child(ask)
-	var thanks := UI.label(Loc.t("plt_thanks"), 18, UI.GREEN)
-	thanks.custom_minimum_size = Vector2(560, 0)
-	thanks.visible = false
-	box.add_child(thanks)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
+	box.add_child(cell)
+	var row := HFlowContainer.new()
+	row.add_theme_constant_override("h_separation", UI.S2)
+	row.add_theme_constant_override("v_separation", UI.S2)
 	box.add_child(row)
-	var groups := {"diff": [], "fun": []}
-	var pick := func(kind: String, v: String):
-		if PT.vote(ep_id, kind, v):
-			for b in groups[kind]:
-				(b as Button).disabled = true
-			thanks.visible = true
-	for v in PT.DIFFS:
-		var b := UI.button(Loc.t("plt_diff_" + v), func(): pick.call("diff", v), Vector2(130, 56))
-		groups["diff"].append(b)
-		row.add_child(b)
-	row.add_child(Control.new())
-	for v in PT.FUNS:
-		var b := UI.button(Loc.t("plt_fun_" + v), func(): pick.call("fun", v), Vector2(110, 56))
-		groups["fun"].append(b)
+	for b in all:
+		if b == groups["fun"][0]:
+			row.add_child(gap)
 		row.add_child(b)
 	return box

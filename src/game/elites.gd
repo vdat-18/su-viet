@@ -6,6 +6,8 @@ extends Node2D
 ## label are children of the champion, the fire circle is this node), so no draw hooks. Strings: ui/elites.json.
 
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Pal := preload("res://src/core/palette.gd")
+const CombatLogic := preload("res://src/core/combat_logic.gd")
 
 const AFFIXES: Array[String] = ["drummer", "guarded", "firebrand", "swift"]
 const COLORS := {"drummer": Color(1.0, 0.8, 0.2), "guarded": Color(0.45, 0.65, 0.95),
@@ -32,16 +34,21 @@ class Mark extends Node2D:
 
 	func _draw() -> void:
 		if text == "":
+			DrawKit.ring(self, Vector2.ZERO, r + 18.5, (r + 18.5) * 0.55, 0.7, Color(UI.INK, 0.8))
 			DrawKit.ring(self, Vector2.ZERO, r + 16.0, (r + 16.0) * 0.55, 0.78, color)
 			if range_r > 0.0:
 				draw_set_transform(Vector2(0, -position.y))
-				DrawKit.circle_line(self, Vector2.ZERO, range_r, Color(color, 0.3), 2.0, 48)
+				DrawKit.circle_line(self, Vector2.ZERO, range_r, Color(UI.INK, 0.25), 7.0, 64)
+				DrawKit.circle_line(self, Vector2.ZERO, range_r, Color(color, 0.5), 4.0, 64)
 			return
-		var f: Font = ThemeDB.fallback_font
+		var f: Font = UI.FONT_STRONG
 		var w := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
-		var at := Vector2(-w * 0.5, 0.0)
-		draw_string_outline(f, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, 7, Color(0.1, 0.05, 0.02))
-		draw_string(f, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, color)
+		var at := Vector2(-w * 0.5 + 11.0, 0.0)
+		draw_string_outline(f, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, 7, UI.INK)
+		draw_string(f, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UI.GOLD_LIGHT)
+		# a drawn lozenge (no font of ours is sure to have the sign) in the affix colour, like the ring
+		DrawKit.lozenge_q(self, at + Vector2(-14.0, -8.0), 10.0, UI.INK)
+		DrawKit.lozenge_q(self, at + Vector2(-14.0, -8.0), 7.0, color)
 
 
 var run = null
@@ -107,7 +114,7 @@ func promote(u: Unit, id: String) -> void:
 	var label := Mark.new()
 	label.text = Loc.t("el_" + id)
 	label.color = COLORS[id]
-	label.position = Vector2(0, -u.tex_h * 0.5 - 20.0)
+	label.position = Vector2(0, -u.tex_h * 0.5 - 25.0)
 	label.z_index = 2   # other soldiers must not cover the name
 	u.add_child(label)
 	_marks = [ring, label]
@@ -241,7 +248,4 @@ func _clear() -> void:
 func _draw() -> void:
 	if fire_t <= 0.0:
 		return
-	var col: Color = COLORS["firebrand"]
-	DrawKit.disc(self, fire_at, FIRE_R * (1.0 - fire_t / FIRE_WARN), Color(col, 0.3))
-	DrawKit.circle_line(self, fire_at, FIRE_R, Color(0.1, 0.05, 0.02, 0.75), 5.0, 32)
-	DrawKit.circle_line(self, fire_at, FIRE_R, Color(col, 0.95), 2.5, 32)
+	DrawKit.warn_ring(self, fire_at, FIRE_R, 1.0 - fire_t / FIRE_WARN, Pal.pick("bad", Color(0.85, 0.15, 0.1)), fire_t <= CombatLogic.AIM_LOCK)

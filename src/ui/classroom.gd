@@ -613,17 +613,19 @@ static func copy_button(text: String) -> Button:
 static func code_panel(e: Dictionary) -> PanelContainer:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 4)
-	var pn := UI.panel(vb)
-	pn.add_theme_stylebox_override("panel", UI.box(Color("fff4d6"), UI.GOLD, 14, 4, 14))
-	vb.add_child(UI.label(Loc.t("cl_result_code"), 22, UI.INDIGO))
+	var pn := UI.card(vb)
+	vb.add_child(UI.heading(Loc.t("cl_result_code"), UI.T_H3, UI.INDIGO))
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 14)
 	vb.add_child(hb)
 	var code := UI.label(str(e.get("code", "")), 40, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false)
 	code.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var line := UI.box(Color(UI.GOLD, 0.0), UI.GOLD, 0, 0, 0)  # a gold stroke under the code
+	line.border_width_bottom = 4
+	code.add_theme_stylebox_override("normal", line)
 	hb.add_child(code)
 	hb.add_child(copy_button(str(e.get("code", ""))))
-	vb.add_child(UI.label(Loc.t("cl_result_hint"), 17, Color(UI.INK, 0.75)))
+	vb.add_child(UI.label(Loc.t("cl_result_hint"), UI.T_CAPTION, UI.INK_SOFT))
 	return pn
 
 

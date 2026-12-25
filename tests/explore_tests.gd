@@ -17,7 +17,7 @@ func _initialize() -> void:
 	SearchIndex = load("res://src/core/search_index.gd")
 	Loc = root.get_node("Loc")
 	Save = root.get_node("Save")
-	var tests: Array[Callable] = [t_each_route_once, t_coverage, t_strings, t_filter, t_recent, t_screens]
+	var tests: Array[Callable] = [t_each_route_once, t_coverage, t_strings, t_filter, t_recent, t_screens, t_hub_v2, t_tried, t_one_red]
 	for t in tests:
 		var errs: Array = await t.call()
 		for m in errs:
@@ -234,4 +234,167 @@ func t_screens() -> Array:
 			await process_frame
 	Save.set_v(EL.get("OPEN_KEY"), "")
 	Loc.set("lang", "vi")
+	return e
+
+
+# ---- the print stall (docs/ui/04-hub-kham-pha.md) ----
+
+func _open_hub(args: Dictionary, size := Vector2i(1280, 720)) -> Control:
+	root.size = size
+	var node: Control = load("res://src/ui/explore.gd").new()
+	node.set("args", args)
+	root.add_child(node)
+	node.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for i in 4:
+		await process_frame
+	return node
+
+
+func _blocks(node: Control, kind: String) -> Array:
+	return node.find_children("*", "Button", true, false).filter(func(b: Button) -> bool:
+		return b.is_visible_in_tree() and b.has_meta("hub") and str(b.get_meta("hub").kind).begins_with(kind))
+
+
+func _tones_of(list: Array) -> Array:
+	var out: Array = []
+	for b: Button in list:
+		if not out.has(b.get_meta("hub").tone):
+			out.append(b.get_meta("hub").tone)
+	return out
+
+
+func _reset_hub() -> void:
+	var scr: GDScript = load("res://src/ui/explore.gd")
+	scr.set("_tone", "")
+	scr.set("_fresh", "")
+	scr.set("_open", false)
+	for k: String in ["OPEN_KEY", "RECENT_KEY", "TRIED_KEY"]:
+		Save.set_v(EL.get(k), "" if k == "OPEN_KEY" else [])
+
+
+func t_hub_v2() -> Array:
+	var e: Array = []
+	_reset_hub()
+	var node: Control = await _open_hub({"back": "menu"})
+	if _blocks(node, "tile").size() != 12 or _blocks(node, "shelf").size() != 8:
+		e.append("expected 12 tiles and 8 shelves, got %d and %d" % [_blocks(node, "tile").size(), _blocks(node, "shelf").size()])
+	var cta: Button = node.get("_cta")
+	if cta == null or cta.has_meta("hub") or root.gui_get_focus_owner() != cta:
+		e.append("the featured button must exist and hold the first focus")
+	for i in 14:
+		await process_frame
+	for f in node.get("_frames"):
+		if f.tex == null:
+			e.append("no picture in a frame: " + f.art)
+	# the Learn shelf folds the other groups and is folded by them
+	var learn: Button = node.get("_xheads")["hub_learn"]
+	learn.pressed.emit()
+	if node.get("_xbodies")["hub_learn"].get_child_count() == 0 or Save.get_v(EL.get("OPEN_KEY"), "") != "hub_learn":
+		e.append("the Learn shelf did not open")
+	node.get("_heads")["lookup"].pressed.emit()
+	await process_frame
+	if node.get("_xbodies")["hub_learn"].get_child_count() != 0 or node.get("_bodies")["lookup"].get_child_count() == 0:
+		e.append("opening a group must fold the Learn shelf")
+	var n := node.find_children("*", "Control", true, false).size()
+	if n > 230:
+		e.append("%d controls with the largest shelf open" % n)
+	# filter
+	node.get("_chips")["red"].pressed.emit()
+	await process_frame
+	var tones := _tones_of(_blocks(node, "tile") + _blocks(node, "shelf"))
+	if tones != ["red"]:
+		e.append("filter Play shows " + str(tones))
+	if _blocks(node, "tile").size() != 4 or _blocks(node, "shelf").size() != 5:
+		e.append("filter Play: tiles or shelves missing")
+	node.get("_find").text_changed.emit(Loc.t("cw_title"))
+	if node.get("_browse").visible or _blocks(node, "entry").is_empty():
+		e.append("search under a filter")
+	node.get("_find").text_changed.emit("zzzqqq")
+	if node.get("_res_box").get_child_count() != 1:
+		e.append("no message for an empty search")
+	node.get("_find").text_changed.emit("")
+	node.get("_chips")[""].pressed.emit()
+	await process_frame
+	if _tones_of(_blocks(node, "tile")).size() != 3 or node.get("_bodies").size() != 7:
+		e.append("chip All did not bring everything back")
+	node.free()
+	# arguments
+	node = await _open_hub({"back": "menu", "open": "puzzle"}, Vector2i(1558, 720))
+	for i in 4:
+		await process_frame
+	var head: Button = node.get("_heads")["puzzle"]
+	var view: Rect2 = node.get("_scroll").get_global_rect()
+	if node.get("_bodies")["puzzle"].get_child_count() == 0 or not view.intersects(head.get_global_rect()):
+		e.append("open: the shelf is not open in view")
+	node.free()
+	node = await _open_hub({"back": "menu", "find": "tr"})
+	if node.get("_browse").visible or _blocks(node, "entry").is_empty():
+		e.append("find: no results")
+	node.free()
+	_reset_hub()
+	return e
+
+
+## Opening an activity marks it tried; the way back shows one seal, once, where the player left.
+func t_tried() -> Array:
+	var e: Array = []
+	var scr: GDScript = load("res://src/ui/explore.gd")
+	for from_shelf: bool in [false, true]:
+		for calm: bool in [false, true]:
+			var tag := "shelf %s calm %s: " % [from_shelf, calm]
+			_reset_hub()
+			Save.set_v("reduce_motion", calm)
+			Save.set_v(EL.get("OPEN_KEY"), "puzzle")
+			var node: Control = scr.new()
+			node.call("_go", "crossword", from_shelf)
+			node.free()
+			if Save.get_v(EL.get("TRIED_KEY"), []) != ["crossword"] or scr.get("_fresh") != "crossword":
+				e.append(tag + "not marked as tried")
+			node = await _open_hub({})
+			var seals := node.find_children("tried_seal", "", true, false)
+			if seals.size() != 1:
+				e.append(tag + "%d seals" % seals.size())
+			elif node.get("_bodies")["puzzle"].is_ancestor_of(seals[0]) != from_shelf:
+				e.append(tag + "the seal is in the wrong place")
+			await create_timer(0.8).timeout
+			var bar: ProgressBar = node.get("_heads")["puzzle"].get_meta("bar")
+			if not is_equal_approx(bar.value, 1.0) or not is_equal_approx(node.get("_total_bar").value, 1.0):
+				e.append(tag + "bars stand at %s and %s" % [bar.value, node.get("_total_bar").value])
+			if seals.size() == 1 and seals[0].modulate.a < 1.0:
+				e.append(tag + "the seal is not shown")
+			node.free()
+			node = await _open_hub({})
+			if not node.find_children("tried_seal", "", true, false).is_empty():
+				e.append(tag + "the seal came twice")
+			node.free()
+	Save.set_v("reduce_motion", false)
+	_reset_hub()
+	return e
+
+
+## One red button and at most two seals, also right after a first try and with a shelf open; "Play" hides the other tones.
+func t_one_red() -> Array:
+	var e: Array = []
+	var kit: GDScript = load("res://src/ui/ui.gd")
+	var red: StyleBox = kit._button_boxes("primary")["normal"]
+	for size: Vector2i in [Vector2i(1280, 720), Vector2i(1558, 720)]:
+		for args: Dictionary in [{}, {"open": "puzzle"}, {"open": "hub_learn"}]:
+			_reset_hub()
+			var scr: GDScript = load("res://src/ui/explore.gd")
+			scr.set("_fresh", "crossword")
+			Save.set_v(EL.get("RECENT_KEY"), ["crossword"])
+			Save.set_v(EL.get("TRIED_KEY"), ["crossword"])
+			var node: Control = await _open_hub(args, size)
+			var tag := "%s %s: " % [size, args]
+			var n := node.find_children("*", "Button", true, false).filter(func(b: Button) -> bool:
+				return b.is_visible_in_tree() and b.get_theme_stylebox("normal") == red).size()
+			if n != 1:
+				e.append(tag + "%d red buttons" % n)
+			var words: Array = [Loc.t("hub_seal_new"), Loc.t("hub_seal_tried").replace(" ", "\n")]
+			var seals := node.find_children("*", "Label", true, false).filter(func(l: Label) -> bool:
+				return l.is_visible_in_tree() and words.has(l.text)).size()
+			if seals < 1 or seals > 2:
+				e.append(tag + "%d seals" % seals)
+			node.free()
+	_reset_hub()
 	return e

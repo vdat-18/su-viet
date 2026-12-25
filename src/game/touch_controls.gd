@@ -1,8 +1,15 @@
 extends Control
-## On-screen controls for phones and tablets: left virtual stick, right buttons (attack, dash, stake).
+## On-screen controls for phones and tablets: left virtual stick, right buttons (attack, dash, stake, special).
+## Look (docs/ui/08-hud-tran.md, 2b): discs and rings come from the HudSkin atlas. This node draws only the stick;
+## `faces`, `special` and the two label nodes are redrawn on their own, so a drag or the charging meter never repaints
+## the other buttons.
 
 var move_vec := Vector2.ZERO
-var attack_down := false
+var attack_down := false:
+	set(v):
+		if v != attack_down:
+			attack_down = v
+			_redraw(faces)
 var dash_pressed := false
 var stake_pressed := false
 var special_pressed := false
@@ -10,8 +17,18 @@ var special_ready := false:          # run.gd: the meter is full
 	set(v):
 		if v != special_ready:
 			special_ready = v
-			queue_redraw()
-var show_stake := true
+			_on_ready_changed()
+var special_fill := 0.0:             # run.gd: meter / full (0-1); the special node repaints on 24 steps only
+	set(v):
+		v = clampf(v, 0.0, 1.0)
+		var step := int(v * FILL_STEPS) != int(special_fill * FILL_STEPS)
+		special_fill = v
+		if step:
+			_redraw(special)
+var show_stake := true:
+	set(v):
+		show_stake = v
+		_redraw_buttons()
 var gate := Callable()               # run.gd: false while no battle input is wanted (modal, pause, intro)
 var tut_step := -1:                  # run.gd: controls practice (0 move, 1 attack, 2 dash, -1 off); that control is ringed
 	set(v):
@@ -25,6 +42,24 @@ var _stick_origin := Vector2.ZERO
 var _stick_pos := Vector2.ZERO
 var _atk_id := -1
 
+var faces: Node2D          # attack, dash, stake
+var labels: Node2D         # their words, on z 1 with the other HUD texts
+var special: Node2D        # disc, rim and charge arc
+var special_label: Node2D
+var _star: Node2D          # drum face behind the special's word; only scaled and tinted
+var _pulse: Node2D         # one ring that grows when the special becomes ready
+var _stake_icon: Control
+var _flash := {}           # button name -> Tween of its short press flash
+var _star_tw: Tween
+var _board: StyleBox       # lacquer name board of the special
+var _board_on: StyleBox    # the same with a full gold rim: ready
+var _look := []            # what the buttons were last drawn for (layout, language, contrast)
+
+const HudSkin := preload("res://src/game/hud_skin.gd")
+const FILL_STEPS := 24.0
+const FLASH_SEC := 0.12
+const PRESSED := 0.94      # face size while pressed
+const STAKE_ICON := 40.0
 const Haptics := preload("res://src/core/haptics.gd")
 const SafeArea := preload("res://src/core/safe_area.gd")
 const Keymap := preload("res://src/core/keymap.gd")
@@ -42,19 +77,55 @@ class Ring extends Node2D:
 				queue_redraw()
 
 	func _draw() -> void:
-		draw_arc(Vector2.ZERO, r, 0.0, TAU, 48, UI.INK, 13.0)
-		draw_arc(Vector2.ZERO, r, 0.0, TAU, 48, Color(1.0, 0.85, 0.3), 7.0)
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 48, UI.INK, 13.0, true)
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 48, UI.GOLD_LIGHT, 7.0, true)
 
 
 func _ready() -> void:
 	UI.full(self)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_build()
 	_update_ring()
 	# touch drives these actions; stop emulated mouse clicks from also firing them
 	for a in ["attack", "stake"]:
 		for e in InputMap.action_get_events(a):
 			if e is InputEventMouseButton:
 				InputMap.action_erase_event(a, e)
+
+
+func _build() -> void:
+	_board = HudSkin.box(UI.HUD_BG, UI.HUD_BG.lerp(UI.GOLD, 0.45), 12, 2, 0)
+	_board_on = HudSkin.box(UI.HUD_BG, UI.GOLD_LIGHT, 12, 2, 0)
+	HudSkin.flush()
+	faces = _layer(self, _draw_faces)
+	_stake_icon = HudSkin.icon("stake", STAKE_ICON)
+	add_child(_stake_icon)
+	special = _layer(self, _draw_special)
+	_pulse = _layer(special, func() -> void: _ring(_pulse, "ring4", Vector2.ZERO, _btn("special").z, UI.GOLD_LIGHT))
+	_pulse.visible = false
+	_star = _layer(special, _draw_star)
+	labels = _layer(self, _draw_labels)
+	labels.z_index = 1
+	special_label = _layer(self, _draw_special_label)
+	special_label.z_index = 1
+	_tint_star()
+
+
+func _layer(parent: Node, painter: Callable) -> Node2D:
+	var n := Node2D.new()
+	n.draw.connect(painter)
+	parent.add_child(n)
+	return n
+
+
+func _redraw(n: CanvasItem) -> void:
+	if n != null:
+		n.queue_redraw()
+
+
+func _redraw_buttons() -> void:
+	for n: CanvasItem in [faces, labels, special, special_label, _star, _pulse]:
+		_redraw(n)
 
 
 func _update_ring() -> void:
@@ -157,13 +228,16 @@ func _input(event: InputEvent) -> void:
 			elif _hit("dash", p):
 				Haptics.tap()
 				dash_pressed = true
+				_press("dash")
 			elif show_stake and _hit("stake", p):
 				Haptics.tap()
 				stake_pressed = true
+				_press("stake")
 			elif _hit("special", p):
 				if special_ready:
 					Haptics.tap()
 					special_pressed = true
+					_press("special")
 			elif (p.x < _size_v().x * 0.5) != Keymap.touch_left_handed() and _stick_id == -1:
 				_stick_id = event.index
 				_stick_origin = p
@@ -183,31 +257,168 @@ func _input(event: InputEvent) -> void:
 		queue_redraw()
 
 
+# ---------------------------------------------------------------- press and ready moments
+
+func _is_down(name: String) -> bool:
+	return attack_down if name == "attack" else _flash.has(name)
+
+
+## A tap is over at once, so its pressed face stays for a moment.
+func _press(name: String) -> void:
+	if _flash.has(name):
+		(_flash[name] as Tween).kill()
+	var tw := create_tween()
+	_flash[name] = tw
+	tw.tween_interval(FLASH_SEC)
+	tw.tween_callback(_unpress.bind(name))
+	_redraw(special if name == "special" else faces)
+
+
+func _unpress(name: String) -> void:
+	_flash.erase(name)
+	_redraw(special if name == "special" else faces)
+
+
+func _on_ready_changed() -> void:
+	if special == null:
+		return
+	_redraw(special)
+	_redraw(special_label)
+	_tint_star()
+	if _star_tw != null:
+		_star_tw.kill()
+	_star.scale = Vector2.ONE
+	_pulse.visible = false
+	if not special_ready or Access.reduce_motion():
+		return
+	var r := _btn("special").z
+	_star.scale = Vector2.ONE * 1.6
+	_pulse.scale = Vector2.ONE
+	_pulse.modulate.a = 1.0
+	_pulse.visible = true
+	_star_tw = create_tween().set_parallel()
+	_star_tw.tween_property(_star, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_star_tw.tween_property(_pulse, "scale", Vector2.ONE * ((r + 16.0) / r), UI.T_SLOW).set_ease(Tween.EASE_OUT)
+	_star_tw.tween_property(_pulse, "modulate:a", 0.0, UI.T_SLOW)
+	_star_tw.chain().tween_callback(_pulse.hide)
+
+
+func _tint_star() -> void:
+	_star.modulate = UI.GOLD if special_ready else Color(UI.GOLD, 0.4)
+
+
+# ---------------------------------------------------------------- painting
+
+func _opaque() -> bool:
+	return Access.high_contrast() or Access.dyslexia()
+
+
+## See-through at rest, because boats pass under the buttons, but dense enough to keep the ink colours.
+func _face(col: Color, down: bool, rest: float = 0.8) -> Color:
+	return Color(col, 1.0 if down or _opaque() else rest)
+
+
+func _disc(ci: CanvasItem, p: Vector2, r: float, col: Color) -> void:
+	if not HudSkin.draw_round(ci, "disc", p, r, col):
+		ci.draw_circle(p, r, col)
+
+
+## "ring4" / "ring2": a line of about 4 or 2 units whose outer edge is at `r`.
+func _ring(ci: CanvasItem, key: String, p: Vector2, r: float, col: Color) -> void:
+	if not HudSkin.draw_round(ci, key, p, r, col):
+		var w := 4.0 if key == "ring4" else 2.0
+		ci.draw_arc(p, r - w * 0.5, 0.0, TAU, 40, col, w)
+
+
 func _draw() -> void:
-	var ink := Color(0.23, 0.14, 0.09, 0.55)
+	var look := [_btn("attack"), _btn("special"), _btn("stake"), Loc.lang, _opaque()]
+	if look != _look:   # window, hand, size or language changed since the buttons were painted
+		_look = look
+		_redraw_buttons()
 	if _stick_id != -1:
-		draw_circle(_stick_origin, 90.0, Color(1, 1, 1, 0.15))
-		draw_arc(_stick_origin, 90.0, 0.0, TAU, 40, ink, 4.0)
-		draw_circle(_stick_origin + move_vec * 90.0, 36.0, Color(0.72, 0.2, 0.12, 0.7))
-	else:
-		draw_arc(_stick_home(), 90.0, 0.0, TAU, 40, Color(ink, 0.25), 3.0)
-	for n in ["attack", "dash", "stake", "special"]:
+		_disc(self, _stick_origin, 90.0, Color(UI.PAPER_LIGHT, 0.22))
+		_ring(self, "ring4", _stick_origin, 90.0, UI.INK)
+		var knob := _stick_origin + move_vec * 90.0
+		_disc(self, knob, 39.0, UI.INK)
+		_disc(self, knob, 36.0, Color(UI.RED, 0.9))
+		_ring(self, "ring4", knob, 30.0, UI.PAPER_LIGHT)
+		return
+	var c := _stick_home()
+	_disc(self, c, 90.0, Color(UI.PAPER_LIGHT, 0.14))
+	_ring(self, "ring4", c, 90.0, Color(UI.INK, 0.45))
+	_disc(self, c, 36.0, Color(UI.PAPER_LIGHT, 0.22))
+	_ring(self, "ring4", c, 36.0, Color(UI.INK, 0.45))
+	if not _opaque():
+		for d: Vector2 in [Vector2.UP, Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT]:
+			HudSkin.draw_sprite(self, "loz", Rect2(c + d * 88.0 - Vector2(7, 7), Vector2(14, 14)), UI.GOLD)
+
+
+func _draw_faces() -> void:
+	for n: String in ["attack", "dash", "stake"]:
 		if n == "stake" and not show_stake:
 			continue
 		var b := _btn(n)
 		var c := Vector2(b.x, b.y)
-		var col := Color(0.72, 0.2, 0.12, 0.55) if n == "attack" else (Color(0.17, 0.23, 0.4, 0.55) if n == "dash" else Color(0.85, 0.63, 0.17, 0.6))
-		if n == "special":
-			col = Color(0.93, 0.7, 0.12, 0.45) if special_ready else Color(0.3, 0.25, 0.2, 0.3)  # see-through: boats pass under it
-		draw_circle(c, b.z, col)
-		draw_arc(c, b.z, 0.0, TAU, 40, ink, 4.0)
-		if n == "special" and special_ready:
-			draw_arc(c, b.z - 5.0, 0.0, TAU, 40, Color(1.0, 0.85, 0.3), 6.0)
-		var f: Font = UI.FONT_STRONG
-		var label := Loc.t("tc_" + n)
-		var sz := 26
-		if n == "special":
-			sz = 22
-		var w := f.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x
-		draw_string_outline(f, c + Vector2(-w * 0.5, 9), label, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, 6, UI.INK)
-		draw_string(f, c + Vector2(-w * 0.5, 9), label, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, UI.PAPER)
+		var down := _is_down(n)
+		var r := b.z * (PRESSED if down else 1.0)
+		var col: Color = {"attack": UI.RED, "dash": UI.INDIGO, "stake": UI.GOLD}[n]
+		var rule := UI.INK if n == "stake" else UI.PAPER_LIGHT
+		if down:
+			rule = UI.PAPER_LIGHT if n == "stake" else UI.GOLD   # gold on the gold disc would vanish
+		_disc(faces, c, r, _face(col, down))
+		_ring(faces, "ring4", c, r, UI.INK)
+		_ring(faces, "ring2", c, r - 8.0, rule)
+	var s := _btn("stake")
+	_stake_icon.visible = show_stake
+	_stake_icon.position = Vector2(s.x - STAKE_ICON * 0.5, s.y - STAKE_ICON - 2.0)
+
+
+func _draw_special() -> void:
+	var b := _btn("special")
+	special.position = Vector2(b.x, b.y)
+	var down := _is_down("special")
+	var r := b.z * (PRESSED if down else 1.0)
+	_disc(special, Vector2.ZERO, r, _face(UI.HUD_BG, down, 0.7))
+	_ring(special, "ring2", Vector2.ZERO, r, UI.GOLD)
+	if special_ready:
+		_ring(special, "ring4", Vector2.ZERO, r - 4.0, UI.GOLD_LIGHT if down else UI.GOLD)
+		return
+	var k := floorf(special_fill * FILL_STEPS) / FILL_STEPS
+	if k > 0.0:   # from 12 o'clock, clockwise
+		special.draw_arc(Vector2.ZERO, r - 6.0, -PI * 0.5, -PI * 0.5 + TAU * k, maxi(3, int(48.0 * k)), UI.GOLD, 6.0, true)
+
+
+func _draw_star() -> void:
+	var h := _btn("special").z * 0.7
+	HudSkin.draw_sprite(_star, "drum", Rect2(-h, -h, h * 2.0, h * 2.0))
+
+
+func _draw_labels() -> void:
+	_word(labels, "attack", 28, UI.PAPER_LIGHT, 6)
+	_word(labels, "dash", 26, UI.PAPER_LIGHT, 6)
+	if show_stake:
+		_word(labels, "stake", 24, UI.INK, 0, 14.0)
+
+
+func _draw_special_label() -> void:
+	_word(special_label, "special", 22, UI.GOLD_LIGHT if special_ready else UI.PAPER, 0, 0.0, true)
+
+
+## The button's word, centred `dy` below its middle; made smaller when it would touch the inner rule.
+## `board`: on a small lacquer name board, for a word that lies across an ornament.
+func _word(ci: CanvasItem, name: String, size: int, col: Color, outline: int, dy: float = 0.0, board: bool = false) -> void:
+	var b := _btn(name)
+	var f: Font = UI.FONT_STRONG
+	var text := Loc.t("tc_" + name)
+	var w := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	var room := (b.z - (22.0 if board else 10.0)) * 2.0
+	if w > room:
+		size = int(size * room / w)
+		w = f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	var at := Vector2(b.x - w * 0.5, b.y + dy + size * 0.36)
+	if board:
+		var plate := Rect2(b.x - w * 0.5 - 12.0, b.y + dy - size * 0.78, w + 24.0, size * 1.56)
+		ci.draw_style_box(_board_on if special_ready else _board, plate)
+	if outline > 0:
+		ci.draw_string_outline(f, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, outline, UI.INK)
+	ci.draw_string(f, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, col)

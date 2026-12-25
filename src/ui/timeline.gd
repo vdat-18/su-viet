@@ -3,8 +3,22 @@ extends Control
 
 var args: Dictionary = {}
 var _detail: PanelContainer
-var _detail_box: VBoxContainer
+var _top: ScrollContainer   # toolbar and cards
+var _content: VBoxContainer
 var _selected := ""
+var _next_id := ""         # first open lesson not finished yet: carries the "new" seal
+var _cards := {}           # episode id -> card
+var _faces := {}           # card style boxes, see _face
+var _ring: StyleBoxFlat
+var _chip: StyleBoxFlat
+var _era_box: StyleBoxFlat
+var _era_line: StyleBoxFlat
+var _empty := StyleBoxEmpty.new()
+const CARD := Vector2(250, 232)
+const HANG := 16           # room above the cards for the string
+const STRING_Y := 5.0
+const PEG_X := 40.0        # from either side of a card
+const STAGGER := 8
 const ART_PX := 400    # card pictures are small copies (Fx.tex_thumb): a full 1024 px picture is about 2.8 MB
 const ART_BUDGET_MS := 8   # pictures are decoded a few at a time so the first frame is not held up
 var _art_jobs: Array = []  # [TextureRect, art name, order]; order -1 = the detail picture (first)
@@ -23,109 +37,183 @@ func _ready() -> void:
 		UI.full(cl)
 		return
 	var page := UI.page(self, Loc.t("timeline_title"), "menu")
-	# Big text makes the page taller and wider than a phone screen: it scrolls and the toolbar wraps,
-	# instead of the whole page shrinking (which made every button smaller than a finger).
-	var outer := ScrollContainer.new()
-	outer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	outer.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	outer.follow_focus = true
-	page.add_child(outer)
-	var content := VBoxContainer.new()
-	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	content.add_theme_constant_override("separation", 12)
-	outer.add_child(content)
-	# top toolbar
-	var bar := HFlowContainer.new()
-	bar.add_theme_constant_override("h_separation", 10)
-	bar.add_theme_constant_override("v_separation", 8)
-	content.add_child(bar)
-	# Learning tools on the left, then a gap, then shop/settings; merit sits on a plate at the right.
-	bar.add_child(UI.button(Loc.t("btn_codex"), func(): Fx.goto("codex", {"back": "timeline"}), Vector2(140, 52)))
-	bar.add_child(UI.button(Loc.t("btn_tutor"), func(): Fx.goto("tutor", {"back": "timeline"}), Vector2(140, 52)))
-	bar.add_child(UI.button(Loc.t("btn_vocab"), func(): Fx.goto("vocab", {"back": "timeline"}), Vector2(140, 52)))
-	var gap := Control.new()
-	gap.custom_minimum_size = Vector2(20, 0)
-	bar.add_child(gap)
-	bar.add_child(UI.button(Loc.t("btn_shop"), func(): Fx.goto("shop"), Vector2(120, 52)))
-	bar.add_child(UI.button(Loc.t("btn_settings"), func(): Fx.goto("settings", {"back": "timeline"}), Vector2(120, 52)))
-	var sp := Control.new()
-	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bar.add_child(sp)
-	# weapon and difficulty are global choices, so they live on the toolbar rather than in every episode's panel
-	bar.add_child(_options())
-	var gap3 := Control.new()
-	gap3.custom_minimum_size = Vector2(12, 0)
-	bar.add_child(gap3)
-	var merit := UI.hud_stat("coin", UI.GOLD, 24)
-	(merit.get_meta("value") as Label).text = str(int(Save.get_v("merit", 0)))
-	merit.tooltip_text = Loc.t("hud_merit")
-	var mp := UI.hud_plate(merit)
-	mp.mouse_filter = Control.MOUSE_FILTER_PASS
-	bar.add_child(mp)
-	# timeline scroller
+	_build_merit(page.get_parent().get_child(0))
+	# Big text makes the page taller and wider than a phone screen: the upper part scrolls and the toolbar wraps,
+	# instead of the whole page shrinking (which made every button smaller than a finger). See _fit_top.
+	_top = ScrollContainer.new()
+	_top.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_top.follow_focus = true
+	page.add_child(_top)
+	_content = VBoxContainer.new()
+	_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_content.add_theme_constant_override("separation", 6)
+	_top.add_child(_content)
+	_build_toolbar(_content)
+	# timeline scroller: the cards hang on a string, like prints at a Tet market
 	var sc := ScrollContainer.new()
-	sc.custom_minimum_size = Vector2(0, 236)
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	content.add_child(sc)
+	_content.add_child(sc)
+	var hang := MarginContainer.new()
+	hang.add_theme_constant_override("margin_top", HANG)
+	hang.add_theme_constant_override("margin_left", 4)  # room for the focus ring
+	hang.add_theme_constant_override("margin_right", 8)
+	hang.add_theme_constant_override("margin_bottom", 6)  # room for the printed shadow
+	sc.add_child(hang)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 16)
-	sc.add_child(row)
+	hang.add_child(row)
+	hang.draw.connect(_draw_string.bind(hang, row))
+	row.sort_children.connect(hang.queue_redraw)
+	for ep in Data.episodes:
+		if Data.is_unlocked(ep) and not Save.episode_done(ep["id"]):
+			_next_id = str(ep["id"])
+			break
 	var last_era := ""
 	var focus: Control = null
 	var focus_order := 0
+	var order: Array[Control] = []
 	for ep in Data.episodes:
 		var era := Loc.pick(ep.get("era", ""))
 		if era != last_era:
 			last_era = era
-			var lbl := UI.label(era, 22, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
-			lbl.custom_minimum_size = Vector2(40, 230)
-			lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-			lbl.rotation_degrees = 0
-			var pn := PanelContainer.new()
-			pn.add_theme_stylebox_override("panel", UI.box(UI.INDIGO, UI.INK, 10, 3, 8))
-			pn.add_child(lbl)
-			pn.custom_minimum_size = Vector2(150, 232)
-			lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			lbl.custom_minimum_size = Vector2(130, 0)
-			row.add_child(pn)
+			row.add_child(_era_plate(era))
 		var card := _card(ep)
 		row.add_child(card)
-		if not Save.episode_done(ep["id"]) and Data.is_unlocked(ep) and focus == null:
+		order.append(card)
+		if str(ep["id"]) == _next_id:
 			focus = card
 			focus_order = _cards_made - 1
-	# ensure the first unfinished card is scrolled into view
-	if focus:
-		await get_tree().process_frame
-		sc.scroll_horizontal = int(maxf(0.0, focus.position.x - 200.0))
-	# detail panel
+	# The sheet stays pinned to the bottom at every text size, so the play buttons are never under the fold.
 	_detail = PanelContainer.new()
 	_detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_detail_box = VBoxContainer.new()
-	_detail_box.add_theme_constant_override("separation", 12)
-	_detail.add_child(_detail_box)
-	if UI.fs(UI.BASE_FONT) != UI.BASE_FONT:  # big text: the play buttons stay on screen, only the upper part scrolls
-		_detail.size_flags_vertical = Control.SIZE_FILL
-		page.add_child(_detail)
-	else:
-		content.add_child(_detail)
+	page.add_child(_detail)
 	var first_ep: Dictionary = {}
 	for ep in Data.episodes:
-		if Data.is_unlocked(ep) and not Save.episode_done(ep["id"]):
+		if str(ep["id"]) == _next_id:
 			first_ep = ep
-			break
 	if first_ep.is_empty() and Data.episodes.size() > 0:
 		first_ep = Data.episodes[0]
 	if not first_ep.is_empty():
 		_select(first_ep)
+	resized.connect(_fit_top)
+	_content.minimum_size_changed.connect(_fit_top)
+	_detail.minimum_size_changed.connect(_fit_top)
+	_fit_top()
+	for i in STAGGER:  # only the cards in view rise, and only on the first build
+		if focus_order + i < order.size():
+			UI.enter(order[focus_order + i], "rise", i * 0.03)
+	# ensure the first unfinished card is scrolled into view
+	if focus:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+		sc.scroll_horizontal = int(maxf(0.0, focus.position.x - 200.0))
 	# pictures: the detail picture, then the cards nearest the one in view
-	var from := focus_order if focus != null else 0
+	var from := focus_order
 	_art_jobs.sort_custom(func(a: Array, b: Array) -> bool:
 		var da := -1 if int(a[2]) < 0 else absi(int(a[2]) - from)
 		var db := -1 if int(b[2]) < 0 else absi(int(b[2]) - from)
 		return da < db)
 	await _fill_art()
 	_art_live = true
+
+
+## Merit sits at the right end of the title row, where it always has room (on the toolbar it wrapped to a line of its own).
+func _build_merit(title_row: Node) -> void:
+	var merit := UI.hud_stat("coin", UI.GOLD, 24)
+	(merit.get_meta("value") as Label).text = str(int(Save.get_v("merit", 0)))
+	var plate := UI.lacquer(merit)
+	plate.mouse_filter = Control.MOUSE_FILTER_PASS
+	plate.tooltip_text = Loc.t("hud_merit")
+	plate.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	title_row.add_child(plate)
+
+
+## Learning tools on the left, then shop and settings; weapon and difficulty are global choices, so they live here
+## rather than in every episode's sheet. Buttons are as wide as their words: one line at 1280 up to 115% text.
+func _build_toolbar(to: Control) -> void:
+	var bar := HFlowContainer.new()
+	bar.add_theme_constant_override("h_separation", 10)
+	bar.add_theme_constant_override("v_separation", 10)
+	to.add_child(bar)
+	bar.add_child(UI.tone(UI.button(Loc.t("btn_codex"), func(): Fx.goto("codex", {"back": "timeline"}), Vector2(104, 56)), "jade"))
+	bar.add_child(UI.tone(UI.button(Loc.t("btn_tutor"), func(): Fx.goto("tutor", {"back": "timeline"}), Vector2(104, 56)), "jade"))
+	bar.add_child(UI.tone(UI.button(Loc.t("btn_vocab"), func(): Fx.goto("vocab", {"back": "timeline"}), Vector2(104, 56)), "jade"))
+	bar.add_child(UI.button(Loc.t("btn_shop"), func(): Fx.goto("shop"), Vector2(104, 56)))
+	bar.add_child(UI.button(Loc.t("btn_settings"), func(): Fx.goto("settings", {"back": "timeline"}), Vector2(104, 56)))
+	var sp := Control.new()
+	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.add_child(sp)
+	bar.add_child(_options())
+
+
+## The upper part is as tall as its content, unless that would push the sheet off the screen: then it scrolls.
+func _fit_top() -> void:
+	var m := _top.get_parent().get_parent().get_parent() as Control  # the page's margin container
+	var others := m.get_combined_minimum_size().y - _top.get_combined_minimum_size().y
+	var h := floorf(minf(_content.get_combined_minimum_size().y, maxf(size.y - others, 120.0)))
+	if not is_equal_approx(_top.custom_minimum_size.y, h):
+		_top.custom_minimum_size.y = h
+
+
+## One slack ink line from peg to peg.
+func _draw_string(hang: Control, row: Control) -> void:
+	var pts := PackedVector2Array([Vector2(0, STRING_Y)])
+	for c: Control in row.get_children():
+		var x := row.position.x + c.position.x
+		for at in [x + PEG_X, x + c.size.x - PEG_X]:
+			var from := pts[pts.size() - 1]
+			for k in [0.25, 0.5, 0.75]:
+				pts.append(Vector2(lerpf(from.x, at, k), STRING_Y + sin(k * PI) * minf((at - from.x) * 0.03, 5.0)))
+			pts.append(Vector2(at, STRING_Y))
+	pts.append(Vector2(hang.size.x, STRING_Y + 2.0))
+	hang.draw_polyline(pts, UI.INK, 2.0, true)
+
+
+## Two wooden pegs over the top edge of a print, drawn on the card itself (after its own face).
+func _draw_pegs(c: Control) -> void:
+	for x in [PEG_X, c.size.x - PEG_X]:
+		var r := Rect2(x - 4.0, STRING_Y - HANG - 4.0, 8.0, 18.0)
+		c.draw_rect(r, UI.INK)
+		c.draw_rect(r.grow(-1.5), UI.INK_SOFT)
+		c.draw_line(Vector2(x - 2.5, STRING_Y - HANG), Vector2(x + 2.5, STRING_Y - HANG), UI.GOLD, 2.0)
+
+
+## Era sign between the prints. It widens for its longest word and then sets smaller type, so no word breaks in the middle.
+func _era_plate(era: String) -> Control:
+	var pn := PanelContainer.new()
+	pn.name = "Era"
+	if _era_box == null:
+		_era_box = UI.box(UI.INDIGO, UI.INK, 10, 3, 14)
+		_era_box.shadow_color = Color(UI.RED, 0.30)
+		_era_box.shadow_size = 0 if UI.ACCESS.high_contrast() else 1
+		_era_box.shadow_offset = Vector2(3, 3)
+		_era_line = UI.box(Color(0, 0, 0, 0), UI.GOLD, 6, 2, 0)
+		_era_line.draw_center = false
+	pn.add_theme_stylebox_override("panel", _era_box)
+	var lbl := UI.label(era, 22, UI.PAPER_LIGHT, HORIZONTAL_ALIGNMENT_CENTER)
+	var font: Font = UI.ACCESS.font(UI.FONT_STRONG, "strong")
+	lbl.add_theme_font_override("font", font)
+	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var px := UI.fs(22)
+	var w := 0.0
+	while true:
+		w = 0.0
+		for word in era.split(" ", false):
+			w = maxf(w, font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x)
+		var h := font.get_multiline_string_size(era, HORIZONTAL_ALIGNMENT_CENTER, clampf(ceilf(w) + 2.0, 122.0, 172.0), px).y
+		if px <= UI.T_MICRO or (w <= 170.0 and h <= 196.0):
+			break
+		px -= 1
+	lbl.add_theme_font_size_override("font_size", px)
+	lbl.custom_minimum_size = Vector2(maxf(122.0, ceilf(w) + 2.0), 0)
+	pn.custom_minimum_size = Vector2(150, CARD.y)
+	pn.add_child(lbl)
+	pn.draw.connect(func():
+		pn.draw_style_box(_era_line, Rect2(Vector2.ZERO, pn.size).grow(-7.0))
+		_draw_pegs(pn))
+	return pn
 
 
 ## Same look as UI.tex_rect, but the picture arrives from _fill_art (a small copy, a few per frame).
@@ -135,6 +223,8 @@ func _art_rect(art_name: String, order: int = -1) -> TextureRect:
 	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	if _art_live:
 		r.texture = Fx.tex_thumb(art_name, ART_PX)
+	elif order < 0:  # the sheet's picture goes first, also when a card is chosen while the others still load
+		_art_jobs.push_front([r, art_name, order])
 	else:
 		_art_jobs.append([r, art_name, order])
 	return r
@@ -154,47 +244,164 @@ func _fill_art() -> void:
 
 
 func _card(ep: Dictionary) -> Control:
+	var id := str(ep["id"])
 	var unlocked := Data.is_unlocked(ep)
-	var done := Save.episode_done(ep["id"])
+	var done := Save.episode_done(id)
 	var pn := PanelContainer.new()
-	pn.custom_minimum_size = Vector2(250, 232)
-	var border := UI.GREEN if done else (UI.RED if unlocked else Color(UI.INK, 0.4))
-	pn.add_theme_stylebox_override("panel", UI.box(UI.PAPER if unlocked else Color(UI.PAPER_DARK, 0.7), border, 14, 4, 10))
+	pn.custom_minimum_size = CARD
+	pn.set_meta("tone", "" if unlocked else "locked")
+	pn.add_theme_stylebox_override("panel", _face(pn, false))
+	pn.offset_transform_enabled = true
+	pn.offset_transform_pivot_ratio = Vector2(0.5, 0.5)
+	pn.draw.connect(_draw_pegs.bind(pn))
+	_cards[id] = pn
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 6)
+	vb.add_theme_constant_override("separation", 4)
 	pn.add_child(vb)
-	var art_name := str(ep.get("art", {}).get("card", "title"))
-	var img := _art_rect(art_name, _cards_made)
+	var img := _art_rect(str(ep.get("art", {}).get("card", "title")), _cards_made)
 	_cards_made += 1
-	img.custom_minimum_size = Vector2(0, 80)
-	if not unlocked:
-		img.modulate = Color(0.35, 0.35, 0.4)
+	img.custom_minimum_size = Vector2(0, 80 if UI.ACCESS.text_scale() <= 115 else 68)
+	img.draw.connect(_draw_print.bind(img, not unlocked))
 	vb.add_child(img)
-	var seal := seal_text(str(ep["id"]))
+	var seal := seal_text(id)
 	if seal != "":  # laid over the picture so the card keeps its size
 		img.add_child(_seal_plate(seal))
-	vb.add_child(UI.label(Loc.pick(ep.get("year", "")), 20, UI.RED))
-	var t := UI.label(Loc.pick(ep.get("title", "")), 20, UI.INK)
-	t.custom_minimum_size = Vector2(220, 46)
+	var year := UI.label(Loc.pick(ep.get("year", "")), 20, UI.RED if unlocked else UI.INK_SOFT)
+	year.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))
+	_clamp_lines(year, 1)
+	_shrink_to(year, 1)
+	vb.add_child(year)
+	var t := UI.label(Loc.pick(ep.get("title", "")), 20, UI.INK if unlocked else UI.INK_SOFT)
+	_clamp_lines(t, 2)
+	_shrink_to(t, 2)
+	t.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(t)
-	var stars := int((Save.get_v("stars") as Dictionary).get(ep["id"], 0))
+	# status on the left, the draft tag on the right of the same line
+	var foot := HBoxContainer.new()
+	foot.custom_minimum_size.y = 28.0
+	foot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vb.add_child(foot)
 	if done:
-		var row := UI.stars(stars, 22.0)
-		row.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		vb.add_child(row)
+		var row := UI.stars(int((Save.get_v("stars") as Dictionary).get(id, 0)), 22.0)
+		row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		foot.add_child(row)
+	elif not unlocked:
+		foot.add_child(UI.label(Loc.t("locked"), 18, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_LEFT, false))
+	elif id == _next_id:
+		_new_seal(img)
 	else:
-		vb.add_child(UI.label(Loc.t("new") if unlocked else Loc.t("locked"), 18, UI.RED if unlocked else Color(UI.INK, 0.75)))
+		foot.add_child(UI.badge(Loc.t("new"), "red"))
 	if str(ep.get("status", "draft")) == "draft":
-		vb.add_child(UI.label(Loc.t("draft_tag"), 14, Color(UI.INK, 0.75)))
+		var tag := UI.label(Loc.t("draft_tag"), UI.T_MICRO, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_RIGHT, false)
+		tag.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		foot.add_child(tag)
 	var b := Button.new()
 	b.flat = true
 	b.mouse_filter = Control.MOUSE_FILTER_PASS
-	UI.full(b)
+	b.add_theme_stylebox_override("focus", _focus_ring())
+	for k: String in ["normal", "hover", "pressed", "hover_pressed"]:
+		b.add_theme_stylebox_override(k, _empty)
 	b.pressed.connect(func():
-		Sfx.play("click")
+		Sfx.play("click", 1.0, 1.0 if unlocked else 0.7)
 		_select(ep))
+	b.mouse_entered.connect(func(): _scale_card(pn, 1.0 if DisplayServer.is_touchscreen_available() else UI.HOVER_SCALE))
+	b.mouse_exited.connect(_scale_card.bind(pn, 1.0))
+	b.button_down.connect(_scale_card.bind(pn, UI.PRESS_SCALE))
+	b.button_up.connect(_scale_card.bind(pn, 1.0))
 	pn.add_child(b)
 	return pn
+
+
+## Card faces come from the kit's shared cache; only the red edge of a chosen locked card is made here.
+func _face(pn: Control, on: bool) -> StyleBox:
+	var tone := str(pn.get_meta("tone", ""))
+	var key := tone + ("|on" if on else "")
+	if not _faces.has(key):
+		var probe := UI.card(null, "selected" if on and tone == "" else tone)
+		var sb: StyleBoxFlat = probe.get_theme_stylebox("panel")
+		probe.free()
+		if on and tone != "":
+			sb = sb.duplicate()
+			sb.border_color = UI.RED
+			sb.set_border_width_all(4)
+		_faces[key] = sb
+	return _faces[key]
+
+
+## Gold and ink around the whole card (the button itself only covers the area inside the card's padding).
+func _focus_ring() -> StyleBox:
+	if _ring == null:
+		_ring = UI.box(Color(0, 0, 0, 0), UI.GOLD, 15, 4, 0)
+		_ring.draw_center = false
+		_ring.expand_margin_left = 18.0
+		_ring.expand_margin_right = 18.0
+		_ring.expand_margin_top = 12.0
+		_ring.expand_margin_bottom = 12.0
+	return _ring
+
+
+## Black key line round a print; before the picture arrives plain paper, on a locked one a brown veil and a padlock.
+func _draw_print(img: TextureRect, locked: bool) -> void:
+	var r := Rect2(Vector2.ZERO, img.size)
+	if img.texture == null:
+		img.draw_rect(r, UI.PAPER_SHADE)
+	if locked:
+		img.draw_rect(r, Color(UI.INK, 0.36))  # still a picture to look forward to
+		img.draw_circle(r.size * 0.5, 28.0, UI.INK, true, -1.0, true)
+		var tex := UI.icon_tex("lock", 40, UI.PAPER_LIGHT)
+		if tex:
+			img.draw_texture(tex, ((r.size - tex.get_size()) * 0.5).floor())
+	img.draw_rect(r.grow(-1.0), UI.INK_SOFT if locked else UI.INK, false, 2.0)
+
+
+## "New" on the lesson to play next: the one seal of this screen, stamped once when the screen opens.
+func _new_seal(img: Control) -> void:
+	var seal := UI.seal(Loc.t("new"), 56, UI.RED)
+	seal.name = "NewSeal"
+	img.add_child(seal)
+	var px := seal.custom_minimum_size
+	seal.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	seal.offset_left = -px.x - 6.0
+	seal.offset_right = -6.0
+	seal.offset_top = 6.0
+	seal.offset_bottom = 6.0 + px.y
+	if UI.ACCESS.reduce_motion():
+		UI.stamp(seal)
+		return
+	seal.modulate.a = 0.0
+	seal.tree_entered.connect(func():
+		seal.create_tween().tween_callback(func():
+			seal.modulate.a = 1.0
+			UI.stamp(seal)).set_delay(0.30), CONNECT_ONE_SHOT)
+
+
+func _clamp_lines(l: Label, n: int) -> void:
+	l.max_lines_visible = n
+	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	if n == 1:
+		l.autowrap_mode = TextServer.AUTOWRAP_OFF
+		l.clip_text = true
+
+
+## Smaller type (never under T_MICRO) for card text a little too long for `n` lines; what still does not fit ends in "…".
+func _shrink_to(l: Label, n: int) -> void:
+	# not in the tree yet, so no theme: name the body face, which is wider in easy-read mode
+	var font: Font = l.get_theme_font("font") if l.has_theme_font_override("font") else UI.ACCESS.font(UI.FONT_BODY, "body")
+	var px := l.get_theme_font_size("font_size")
+	while px > UI.T_MICRO and font.get_multiline_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, CARD.x - 30.0 - 8.0 * (n - 1), px).y > font.get_height(px) * (n + 0.5):
+		px -= 1
+	l.add_theme_font_size_override("font_size", px)
+
+
+func _scale_card(pn: Control, k: float) -> void:
+	if UI.ACCESS.reduce_motion() or not pn.is_inside_tree() or pn.has_meta("fx_tw"):
+		return
+	if pn.has_meta("press_tw"):
+		(pn.get_meta("press_tw") as Tween).kill()
+	pn.offset_transform_enabled = true
+	var tw := pn.create_tween()
+	tw.tween_property(pn, "offset_transform_scale", Vector2(k, k), UI.T_FAST).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	pn.set_meta("press_tw", tw)
 
 
 ## "Hard · Side ✓ · 221 s" from the save key "seals" (written by results.gd); "" when there is nothing to show.
@@ -214,65 +421,120 @@ static func seal_text(ep_id: String) -> String:
 	return " · ".join(parts)
 
 
+## Record chip along the foot of the picture; a long one ends in "…" instead of leaving the card.
 func _seal_plate(text: String) -> Control:
-	var pn := PanelContainer.new()
-	pn.add_theme_stylebox_override("panel", UI.box(Color(UI.PAPER, 0.94), UI.INK, 6, 1, 3))
-	pn.add_child(UI.label(text, 14, UI.INK, HORIZONTAL_ALIGNMENT_CENTER, false))
-	pn.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pn.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 3)
+	var l := UI.label(text, UI.T_MICRO, UI.GOLD_LIGHT, HORIZONTAL_ALIGNMENT_CENTER, false)
+	l.clip_text = true
+	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var pn := UI.lacquer(l)
+	if _chip == null:
+		_chip = pn.get_theme_stylebox("panel").duplicate()
+		_chip.set_corner_radius_all(6)
+		_chip.set_border_width_all(1)
+		_chip.set_content_margin_all(3)
+	pn.add_theme_stylebox_override("panel", _chip)
+	pn.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE, Control.PRESET_MODE_MINSIZE, 3)
 	pn.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	return pn
 
 
 func _select(ep: Dictionary) -> void:
-	_selected = ep["id"]
-	for c in _detail_box.get_children():
+	var first := _selected == ""
+	if _cards.has(_selected):
+		var old: Control = _cards[_selected]
+		old.add_theme_stylebox_override("panel", _face(old, false))
+	_selected = str(ep["id"])
+	if _cards.has(_selected):
+		var now: Control = _cards[_selected]
+		now.add_theme_stylebox_override("panel", _face(now, true))
+	for c in _detail.get_children():  # out of the layout at once: old and new together would stretch the sheet for a frame
+		_detail.remove_child(c)
 		c.queue_free()
 	var unlocked := Data.is_unlocked(ep)
-	# Picture and text scroll when they are too long (English, big text); the play buttons stay pinned below,
-	# so they can never end up under the bottom edge of the screen.
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 20)
+	var room := MarginContainer.new()  # keeps the picture and the buttons' rings off the sheet's red rule
+	room.add_theme_constant_override("margin_top", 3)
+	room.add_theme_constant_override("margin_bottom", 4)
+	room.add_child(hb)
+	_detail.add_child(room)
+	var pic := _art_rect(str(ep.get("art", {}).get("card", "title")))
+	pic.custom_minimum_size = Vector2(300 if UI.fs(UI.BASE_FONT) == UI.BASE_FONT else 200, 112)
+	pic.draw.connect(_draw_print.bind(pic, not unlocked))
+	hb.add_child(pic)
+	var side := VBoxContainer.new()
+	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	side.add_theme_constant_override("separation", 10)
+	hb.add_child(side)
+	# The words scroll when they are too long (English, big text); the play buttons stay pinned below them.
 	var dsc := ScrollContainer.new()
 	dsc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	dsc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	dsc.custom_minimum_size = Vector2(0, 96)
-	_detail_box.add_child(dsc)
-	var hb := HBoxContainer.new()
-	hb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_theme_constant_override("separation", 20)
-	dsc.add_child(hb)
-	var pic := _art_rect(str(ep.get("art", {}).get("card", "title")))
-	pic.custom_minimum_size = Vector2(200, 112)
-	hb.add_child(pic)
+	side.add_child(dsc)
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	hb.add_child(vb)
-	vb.add_child(UI.label("%s - %s" % [Loc.pick(ep.get("year", "")), Loc.pick(ep.get("title", ""))], 26, UI.RED))
+	vb.add_theme_constant_override("separation", 4)
+	dsc.add_child(vb)
+	var when := Loc.pick(ep.get("year", ""))
+	var title := UI.heading(Loc.pick(ep.get("title", "")), UI.T_H2)
+	title.name = "Heading"
+	var strong: Font = UI.ACCESS.font(UI.FONT_STRONG, "strong")
+	var need := title.get_theme_font("font").get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, title.get_theme_font_size("font_size")).x \
+		+ strong.get_string_size(when, HORIZONTAL_ALIGNMENT_LEFT, -1, UI.fs(20)).x
+	if need + 60.0 < get_viewport_rect().size.x - 80.0 - 36.0 - pic.custom_minimum_size.x - 20.0:
+		# name and year on one line: the words below get the height
+		var top := HBoxContainer.new()
+		top.add_theme_constant_override("separation", 14)
+		title.autowrap_mode = TextServer.AUTOWRAP_OFF
+		UI.misprint(title)
+		top.add_child(title)
+		var pill := UI.badge(when, "indigo")
+		pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		top.add_child(pill)
+		vb.add_child(top)
+	else:
+		var year := UI.label(when, 20, UI.INDIGO)
+		year.add_theme_font_override("font", strong)
+		vb.add_child(year)
+		vb.add_child(title)
 	vb.add_child(UI.rich(Loc.both(ep.get("blurb", "")), 18))
 	if str(ep.get("status", "draft")) == "draft":
-		vb.add_child(UI.label(Loc.t("draft_notice"), 15, Color(UI.INK, 0.6)))
-	var bar := HBoxContainer.new()
-	bar.add_theme_constant_override("separation", 20)
-	_detail_box.add_child(bar)
-	var indent := Control.new()  # lines the buttons up under the text, to the right of the picture
-	indent.custom_minimum_size = Vector2(200, 0)
-	bar.add_child(indent)
-	var btns := HBoxContainer.new()
-	btns.add_theme_constant_override("separation", 6)
-	bar.add_child(btns)
+		vb.add_child(UI.label(Loc.t("draft_notice"), UI.T_MICRO, UI.INK_SOFT))
 	if unlocked:
-		btns.add_child(UI.primary(UI.button(Loc.t("btn_story_play"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "run"}), Vector2(210, 56))))
+		var btns := HFlowContainer.new()
+		btns.add_theme_constant_override("h_separation", 12)
+		btns.add_theme_constant_override("v_separation", 10)
+		side.add_child(btns)
+		var play := UI.primary(UI.button_icon("play", Loc.t("btn_story_play"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "run"}), Vector2(210, 56)))
+		btns.add_child(play)
+		if first:  # Enter or gamepad A starts the lesson straight away
+			play.grab_focus()
 		btns.add_child(UI.button(Loc.t("btn_skip_story"), func(): Fx.goto("run", {"episode": ep["id"]}), Vector2(150, 56)))
-		btns.add_child(UI.button(Loc.t("btn_watch"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "watch"}), Vector2(160, 56)))
+		btns.add_child(UI.quiet(UI.button(Loc.t("btn_watch"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "watch"}), Vector2(150, 56))))
 	else:
-		btns.add_child(UI.label(Loc.t("locked_hint"), 20, Color(UI.INK, 0.7), HORIZONTAL_ALIGNMENT_LEFT, false))
+		var why := HBoxContainer.new()
+		why.add_theme_constant_override("separation", 10)
+		var ic := TextureRect.new()
+		ic.texture = UI.icon_tex("lock", 28, UI.INK)
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		why.add_child(ic)
+		var hint := UI.label(Loc.t("locked_hint"), 22, UI.INK)
+		hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		why.add_child(hint)
+		side.add_child(UI.well(why))
+	if not first:
+		UI.enter(hb, "fade")
 
 
 func _options() -> HBoxContainer:
 	var opts := HBoxContainer.new()
 	opts.add_theme_constant_override("separation", 6)
+	if get_viewport_rect().size.x * 100.0 / UI.ACCESS.text_scale() >= 1280.0:  # room for the word on the toolbar's one line
+		var wl := UI.label(Loc.t("weapon") + ":", 18, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
+		opts.add_child(wl)
 	var ob := OptionButton.new()
-	ob.custom_minimum_size = Vector2(0, 52)
+	ob.custom_minimum_size = Vector2(0, 56)
 	ob.tooltip_text = Loc.t("weapon")
 	var unlocks: Array = Save.get_v("unlocks", ["cung"])
 	var idx := 0
@@ -284,15 +546,16 @@ func _options() -> HBoxContainer:
 			if w == Save.get_v("weapon"):
 				idx = n
 			n += 1
-	ob.select(idx)
+	if n > 0:  # an old or damaged save may list no weapon
+		ob.select(idx)
 	ob.item_selected.connect(func(i): Save.set_v("weapon", ob.get_item_metadata(i)))
 	opts.add_child(ob)
 	var hb2 := OptionButton.new()
-	hb2.custom_minimum_size = Vector2(0, 52)
+	hb2.custom_minimum_size = Vector2(0, 56)
 	hb2.tooltip_text = Loc.t("heat_tip")
 	for h in 4:
 		hb2.add_item(Loc.t("heat_%d" % h), h)
-	hb2.select(int(Save.get_v("heat", 0)))
+	hb2.select(clampi(int(Save.get_v("heat", 0)), 0, 3))
 	hb2.item_selected.connect(func(i): Save.set_v("heat", i))
 	var dl := UI.label(Loc.t("heat_label") + ":", 18, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
 	dl.tooltip_text = Loc.t("heat_tip")

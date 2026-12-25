@@ -6,6 +6,8 @@ extends Node2D
 const Eras := preload("res://src/game/eras.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
 const HudSkin := preload("res://src/game/hud_skin.gd")
+const HitFx := preload("res://src/game/hit_fx.gd")
+const HudFx := preload("res://src/game/battle_hud_fx.gd")
 const Pal := preload("res://src/core/palette.gd")
 const Journal := preload("res://src/core/journal.gd")
 const Haptics := preload("res://src/core/haptics.gd")
@@ -41,6 +43,7 @@ const CoopLogic := preload("res://src/core/coop_logic.gd")
 const CL := preload("res://src/core/combat_logic.gd")
 const Keymap := preload("res://src/core/keymap.gd")
 const LOW_HP := 0.3             # below this share the health bar pulses
+const SEAL_SKIP := 0.3          # seconds before a press may cut the wave seal short
 const MAX_STEP := 0.1           # longest battle step in seconds: a hitch never skips a warning or a hit
 var args: Dictionary = {}
 var ep: Dictionary = {}
@@ -110,6 +113,7 @@ var _announced := false
 var ambush_cd := 0.0
 var hud_cmd: Array = []
 var hud_allies: Label
+const STAKE_LINE := 0.4       # water above this hides the stakes and stops planting (the gold tick on the tide gauge)
 const LINE_Y := 500.0         # the south-bank rampart in the level art
 
 var state := "intro"
@@ -147,8 +151,16 @@ var stakes: Array = []
 var projs: Array = []
 var player: Unit
 var target: Unit = null
-var texts: Array = []
+var texts: Array = []         # always empty: numbers, words and chips live in hitfx
 var parts: Array = []
+var hitfx := HitFx.new()      # cuts, chips, stars, numbers and words over the field
+var hudfx: HudFx              # danger frame, banner band, boss plate, wave seal
+var _paper_f := 0             # frames left of the one paper flash when a commander falls
+var _seal_t := 0.0            # the breath after a cleared wave, while the seal stands: only the hero and his men move
+var _seal_age := 0.0
+var _combo_n := -1            # the combo the cached text belongs to
+var _combo_text := ""
+var _combo_w := 0.0
 
 var mods := {"dmg": 1.0, "speed": 1.0, "dash_cd": 1.0, "stake_cap": 0, "stake_dmg": 1.0, "multishot": 0, "pierce": 0,
 	"melee_r": 1.0, "prep_bonus": 0.0, "stuck_bonus": 1.0, "fire_stake": false, "maxhp": 0, "regen": 0.0, "merit_mul": 1.0}
@@ -177,7 +189,6 @@ var bold := false             # the player chose the bold way for the coming wav
 var bold_won := false         # the bold reward message waits until no panel covers it
 var rare_next := false        # a bold wave was cleared: the next offer holds a rare or duo card
 var shake_off := Vector2.ZERO
-var hurt_flash := 0.0
 var swing_t := 0.0
 var swing_dir := Vector2.RIGHT
 var heat := 0
@@ -198,6 +209,9 @@ var tut := -1  # first-run controls practice: 0 move, 1 attack, 2 dash, -1 off
 var tut_move := 0.0
 var tut_atk := 0
 var tut_box: PanelContainer
+var _tut_shown := -99           # step, swings left and input device the practice card shows now
+var _tut_row: HBoxContainer     # its top row: three coins, then the key chips
+var _tut_keys: HBoxContainer
 var scrolls: Array = []  # history scrolls to pick up: {p, id, t}
 var scrolls_got := 0
 var scrolls_read: Array = []
@@ -238,13 +252,14 @@ var ui: Control
 var hud_phase: Label
 var hud_tb: Control              # the phase panel (top centre): toasts go under it
 var hud_hint: Label
-var hud_hint_plate: PanelContainer   # touch screens: the hint has its own plate under the phase panel
+var hud_hint_plate: PanelContainer   # the hint strip under the phase panel, hidden while there is no hint
 var hud_top: PanelContainer         # health / merit plate, top left
 var wave_hint := true               # the generic wave hint: first wave of the first two battles only
 var hud_hp: ProgressBar
 var hud_tide: ProgressBar
 var hud_stakes: Label
 var hud_cycle: Label
+var hud_warn_slot: Control      # hudfx puts the low-health mark here
 var hud_merit: Label
 var hud_hp_text: Label
 var hud_info: PanelContainer
@@ -252,6 +267,20 @@ var hud_touchy := false
 var hud_stakes_box: Control
 var hud_boss: ProgressBar
 var hud_boss_name: Label
+var hud_ghost: ProgressBar       # behind hud_hp: the health just lost, and the track of the bar
+var hud_star: Control            # drum star beside the special bar: solid gold when it is ready
+var _hud_rects: Array[Rect2] = []   # what edge arrows keep clear of
+var _hint_fit := ""             # what the hint strip was last measured for
+var hud_pips: WavePips           # one coin per wave, a lozenge for the boss
+var hud_crest: Control           # wave crest riding the edge of the tide gauge
+var hud_side: Label              # the side goal, with its lozenge
+var hud_side_pip: Control
+var hud_pause: Button
+var hud_map: Minimap
+var _side_ok := false
+var _cmd_mode := ""
+var _hint_key := ""
+var _hud_tw := {}                # animated HUD piece -> its one tween
 var banner: Label
 var bark_panel: PanelContainer
 var bark_pic: TextureRect
@@ -268,8 +297,8 @@ class Stake extends Node2D:
 
 	func _draw() -> void:
 		var vis := 1.0
-		if run.tide_mode and run.tide > 0.4:
-			vis = clampf(1.0 - (run.tide - 0.4) * 2.2, 0.2, 1.0)
+		if run.tide_mode and run.tide > STAKE_LINE:
+			vis = clampf(1.0 - (run.tide - STAKE_LINE) * 2.2, 0.2, 1.0)
 		var col := Color(1, 1, 1, vis)
 		if tex:
 			var s := 64.0 / float(tex.get_height())
@@ -283,7 +312,9 @@ class Stake extends Node2D:
 
 class Minimap extends Control:
 	## small map of the whole battlefield (only when the world is bigger than the screen)
+	const RIM := 5.0
 	var run: Node2D
+	var frame: StyleBox   # lacquer frame, drawn RIM outside the map
 	var _acc := 1.0
 
 	func _process(d: float) -> void:
@@ -299,45 +330,85 @@ class Minimap extends Control:
 		if not fast:
 			_draw_plain(sz, k)
 			return
-		HudSkin.fill_rect(self, Rect2(Vector2.ZERO, sz), Color(0.95, 0.88, 0.7, 0.78))
-		HudSkin.frame_rect(self, Rect2(Vector2.ZERO, sz), Color(0.23, 0.14, 0.09), 2.0)
+		var ally: Color = Pal.pick("ally", UI.JADE)
+		var foe: Color = Pal.pick("bad", UI.RED)
+		if frame != null:
+			draw_style_box(frame, Rect2(Vector2.ZERO, sz).grow(RIM))
+		HudSkin.fill_rect(self, Rect2(Vector2.ZERO, sz), Color(UI.PAPER, 0.92))
+		HudSkin.frame_rect(self, Rect2(Vector2.ZERO, sz), UI.INK, 2.0)
 		if run.cam:
 			var c: Vector2 = run.cam.get_screen_center_position()
-			HudSkin.frame_rect(self, Rect2((c - Vector2(640, 360)) * k, Vector2(1280, 720) * k), Color(0.23, 0.14, 0.09, 0.7), 1.5)
+			HudSkin.frame_rect(self, Rect2((c - Vector2(640, 360)) * k, Vector2(1280, 720) * k), UI.INK, 2.0)
 		if run.target and run.target.hp > 0.0:
-			HudSkin.fill_rect(self, Rect2(run.target.position * k - Vector2(5, 5), Vector2(10, 10)), Color(0.2, 0.35, 0.8))
+			HudSkin.fill_rect(self, Rect2(run.target.position * k - Vector2(5, 5), Vector2(10, 10)), UI.INDIGO)
 		for sc in run.scrolls:
-			HudSkin.disc(self, sc["p"] * k, 3.5, Color(0.95, 0.7, 0.1))
+			HudSkin.disc(self, sc["p"] * k, 3.5, UI.GOLD_TEXT)
 		if run.army:
 			for a in run.army.allies:
 				if is_instance_valid(a):
-					HudSkin.disc(self, a.position * k, 2.5, Color(0.15, 0.6, 0.2))
+					HudSkin.disc(self, a.position * k, 2.5, ally)
 		for e in run.enemies:
 			if is_instance_valid(e) and not (run.fog and e.fog_alpha < 0.5):
-				HudSkin.disc(self, e.position * k, 6.0 if e.is_boss else 3.0, Color(0.8, 0.1, 0.08))
+				HudSkin.disc(self, e.position * k, 6.0 if e.is_boss else 3.0, foe)
 		# the hero: a gold dot with a thin ink rim (ink disc, gold disc on top)
-		HudSkin.disc(self, run.player.position * k, 5.25, Color(0.2, 0.1, 0.05))
-		HudSkin.disc(self, run.player.position * k, 3.75, Color(0.95, 0.75, 0.1))
+		HudSkin.disc(self, run.player.position * k, 5.25, UI.INK)
+		HudSkin.disc(self, run.player.position * k, 3.75, UI.GOLD)
 
 	func _draw_plain(sz: Vector2, k: Vector2) -> void:
-		draw_rect(Rect2(Vector2.ZERO, sz), Color(0.95, 0.88, 0.7, 0.78))
-		draw_rect(Rect2(Vector2.ZERO, sz), Color(0.23, 0.14, 0.09), false, 2.0)
+		var ally: Color = Pal.pick("ally", UI.JADE)
+		var foe: Color = Pal.pick("bad", UI.RED)
+		draw_rect(Rect2(Vector2.ZERO, sz), Color(UI.PAPER, 0.85))
+		draw_rect(Rect2(Vector2.ZERO, sz), UI.INK, false, 2.0)
 		if run.cam:
 			var c: Vector2 = run.cam.get_screen_center_position()
-			draw_rect(Rect2((c - Vector2(640, 360)) * k, Vector2(1280, 720) * k), Color(0.23, 0.14, 0.09, 0.7), false, 1.5)
+			draw_rect(Rect2((c - Vector2(640, 360)) * k, Vector2(1280, 720) * k), UI.INK, false, 2.0)
 		if run.target and run.target.hp > 0.0:
-			draw_rect(Rect2(run.target.position * k - Vector2(5, 5), Vector2(10, 10)), Color(0.2, 0.35, 0.8))
+			draw_rect(Rect2(run.target.position * k - Vector2(5, 5), Vector2(10, 10)), UI.INDIGO)
 		for sc in run.scrolls:
-			DrawKit.disc(self, sc["p"] * k, 3.5, Color(0.95, 0.7, 0.1))
+			DrawKit.disc(self, sc["p"] * k, 3.5, UI.GOLD_TEXT)
 		if run.army:
 			for a in run.army.allies:
 				if is_instance_valid(a):
-					DrawKit.disc(self, a.position * k, 2.5, Color(0.15, 0.6, 0.2))
+					DrawKit.disc(self, a.position * k, 2.5, ally)
 		for e in run.enemies:
 			if is_instance_valid(e) and not (run.fog and e.fog_alpha < 0.5):
-				DrawKit.disc(self, e.position * k, 6.0 if e.is_boss else 3.0, Color(0.8, 0.1, 0.08))
-		DrawKit.disc(self, run.player.position * k, 4.5, Color(0.95, 0.75, 0.1))
-		DrawKit.circle_line(self, run.player.position * k, 4.5, Color(0.2, 0.1, 0.05), 1.5, 12)
+				DrawKit.disc(self, e.position * k, 6.0 if e.is_boss else 3.0, foe)
+		DrawKit.disc(self, run.player.position * k, 4.5, UI.GOLD)
+		DrawKit.circle_line(self, run.player.position * k, 4.5, UI.INK, 1.5, 12)
+
+
+## The waves of the battle: an old coin for each one won, a ring with a dot for this one, an empty ring for the rest;
+## a level that ends with a commander adds a lozenge. The shape carries the state, not only the colour.
+class WavePips extends Control:
+	const S := 18.0
+	const GAP := 10.0
+	var total := 0
+	var boss := false
+	var now := -1
+	var pop := 1.0:           # size of the coin just won
+		set(v):
+			pop = v
+			queue_redraw()
+
+	func setup(waves: int, with_boss: bool) -> void:
+		total = waves
+		boss = with_boss
+		var n := total + int(boss)
+		custom_minimum_size = Vector2(n * S + (n - 1) * GAP, S)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		for i in total + int(boss):
+			var c := Vector2(i * (S + GAP) + S * 0.5, size.y * 0.5)
+			var h := S * 0.5 * (pop if i == now - 1 else 1.0)
+			var box := Rect2(c - Vector2(h, h), Vector2(h, h) * 2.0)
+			var done := i < now
+			if i == total:
+				var on := now >= total
+				if not HudSkin.draw_sprite(self, "loz" if on else "loz_open", box, UI.GOLD_LIGHT if on else UI.PAPER_SHADE):
+					draw_arc(c, h * 0.7, 0.0, TAU, 4, UI.GOLD_LIGHT if on else UI.PAPER_SHADE, 3.0 if on else 2.0)
+			elif not HudSkin.draw_sprite(self, "coin_done" if done else ("coin_now" if i == now else "coin_todo"), box):
+				draw_circle(c, h - 1.0, UI.GOLD if i <= now else UI.PAPER_SHADE, done, -1.0 if done else 2.0)
 
 
 class Overlay extends Node2D:
@@ -420,6 +491,7 @@ func _ready() -> void:
 				rule.configure(self)  # may change WW / WH before the terrain is laid out
 	_setup_inputs()
 
+	hitfx.setup(self)
 	_make_world_layers()  # before the terrain, so they draw under it
 	terrain = _module("res://src/game/terrain.gd")
 	if terrain:
@@ -477,6 +549,12 @@ func _ready() -> void:
 	if coop_on:
 		coop = _attach("res://src/game/coop.gd")
 		coop_on = coop != null
+		if coop and coop.hp_label != null:  # player 2's health belongs to the health plate, not on top of the phase title
+			coop.hp_label.reparent(hud_top.get_child(0), false)
+			coop.hp_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			coop.hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			coop.hp_label.add_theme_constant_override("outline_size", 0)
+			coop.hp_label.z_index = 1
 	_attach_combat_modules()
 	Music.play(Music.mood_for_episode(str(ep.get("id", ""))))
 	Music.prewarm(["boss", "win", "lose"])
@@ -502,6 +580,7 @@ func _start_intro() -> void:
 		args["helper_asked"] = true
 		_open_helper_offer()
 		return
+	_hud_enter()
 	_show_banner(Loc.pick(ep.get("title", "")), Loc.t("endless_goal") if endless else Loc.pick(ep.get("objective", {"vi": "Hạ tướng địch!", "en": "Defeat the enemy commander!"})))
 	get_tree().create_timer(2.6).timeout.connect(func():
 		if state == "intro":
@@ -612,6 +691,10 @@ func _input(event: InputEvent) -> void:
 		for b in hud_cmd:
 			if (b as Button).get_global_rect().has_point(event.position):
 				_command(str(b.get_meta("cmd")))
+	if _seal_t > 0.0 and _seal_age >= SEAL_SKIP and state == "play" \
+			and (event.is_action_pressed("attack") or (event is InputEventScreenTouch and event.pressed)):
+		_seal_t = 0.001   # over at the next step
+		hudfx.seal_off()
 
 
 func _make_world_layers() -> void:
@@ -630,7 +713,7 @@ var _ov_was := true           # the overlay had something to show last frame (on
 
 ## The overlay (scroll glows, particles, floating text, tags, rule markers) is only redrawn while it has something to show.
 func _redraw_overlay() -> void:
-	var busy: bool = not (scrolls.is_empty() and parts.is_empty() and texts.is_empty()) or combo >= 3 or hurt_flash > 0.0 or fog or entry_mark_t > 0.0 \
+	var busy: bool = not scrolls.is_empty() or hitfx.active() or combo >= 3 or _paper_f > 0 or fog or entry_mark_t > 0.0 \
 			or (hero_ally != null and hero_ally.tag_dirty()) or coop != null
 	if not busy:
 		var arrows := (WW > W or WH > H) and not enemies.is_empty()
@@ -702,11 +785,13 @@ func _command(cmd: String) -> void:
 	_refresh_cmd_buttons()
 
 
+## The current order is the pushed-in indigo block with a tick; the others stay at full colour.
 func _refresh_cmd_buttons() -> void:
-	var cur: String = str(army.get("mode")) if army else ""
-	for b in hud_cmd:
-		var on: bool = str((b as Button).get_meta("cmd")) == cur
-		(b as Button).modulate = Color(1, 1, 1) if on else Color(0.72, 0.72, 0.72)
+	_cmd_mode = str(army.get("mode")) if army else ""
+	for b: Button in hud_cmd:
+		var on: bool = str(b.get_meta("cmd")) == _cmd_mode
+		b.set_pressed_no_signal(on)
+		b.text = ("✔ " if on else "") + str(b.get_meta("label"))
 
 
 ## Difficulty (src/core/difficulty.gd): --difficulty=<id> (bot / QA) > args.difficulty > the saved choice.
@@ -951,9 +1036,12 @@ func _read_scroll(id: String) -> void:
 	Sfx.play("upgrade")
 	_float_text(player.position, "+3 " + Loc.t("hud_merit"), UI.GOLD)
 	bark_pic.texture = Fx.tex("p_ong_su")
-	bark_text.text = "[b]" + Loc.t("scroll_found") + ": " + Loc.pick(c.get("title", "")) + "[/b]  " + UI.kind_badge(str(c.get("kind", "true")))
+	var title := "[b]" + Loc.t("scroll_found") + ": " + Loc.pick(c.get("title", "")) + "[/b]"
+	var badge := UI.kind_badge(str(c.get("kind", "true")))
+	bark_text.text = title + "  " + badge
 	bark_panel.visible = true
 	if phase != "prep" and not (enemies.is_empty() and wave_queue.is_empty()):  # no reading in a fight: the title now, the text after the wave
+		bark_text.text = title + "\n" + badge  # the room below is free: the label need not break after the title
 		held_cards.append(id)
 		bark_t = 3.0
 		return
@@ -1054,6 +1142,58 @@ func _queue_wave() -> void:
 			for i in int(esc[k]):
 				wave_queue.append(k)
 	spawn_timer = 0.5 if not tide_mode else 0.0
+
+
+## The wave is over: a red seal lands and the fight holds for one breath, then the panels open. Nothing is stamped (and
+## nothing waits) for the bot, when survivors only withdrew, or in the boss's wave: his fate card owns that beat.
+func _wave_cleared() -> void:
+	if bot or boss_cycle or hudfx == null or not enemies.is_empty():
+		_cycle_done()
+		return
+	projs_clear()   # a shot still in the air must not hit after the wave is won
+	var caption := ""
+	if Loc.bilingual:
+		var keep: String = Loc.lang
+		Loc.lang = Loc.other()
+		caption = Loc.t("endless_wave") % (cycle + 1) + " · " + Loc.t("fx_wave_clear")
+		Loc.lang = keep
+	_seal_age = 0.0
+	_seal_t = hudfx.seal(Loc.t("endless_wave") % (cycle + 1), Loc.t("fx_wave_clear"), caption)
+
+
+## One step of that breath. The clock, the rules and the end checks stand still, so it changes no time and no result.
+func _hold_seal(delta: float) -> void:
+	_seal_age += delta
+	_seal_t -= delta
+	if _seal_t <= 0.0:
+		_seal_t = 0.0
+		_cycle_done()
+		_update_fx(delta)
+		return
+	_update_player(delta)
+	if army:
+		army.update(delta)
+	if hero_ally:
+		hero_ally.update(delta)
+	if coop:
+		coop.update(delta)
+	_follow_cam(delta)
+	_update_scrolls(delta)
+	_update_projs(delta)   # only our own shots are left
+	_update_fx(delta)
+	_update_hud()
+
+
+func _follow_cam(delta: float) -> void:
+	if cam == null:
+		return
+	if coop:
+		coop.camera(delta)  # frames both heroes
+	else:
+		cam.position = player.position
+	if cam.is_inside_tree() and (not cam.is_current() or cam.get_screen_center_position() == Vector2.ZERO):
+		cam.make_current()  # a camera that never took over (seen once in the web build) left the hero off centre
+		cam.force_update_scroll()
 
 
 func _cycle_done() -> void:
@@ -1203,9 +1343,13 @@ func _process(delta: float) -> void:
 		_pause_back.call()
 		return
 	if state != "play":
+		hudfx.set_low(false)  # no beating frame round a quiz or a menu; the next battle step brings it back
 		_update_fx(delta)
 		return
 	delta = minf(delta, MAX_STEP * maxf(1.0, Fx.base_ts))  # --ts (bot / QA) makes every step longer on purpose
+	if _seal_t > 0.0:
+		_hold_seal(delta)
+		return
 	time_total += delta
 	Save.d["play_seconds"] = float(Save.d["play_seconds"]) + delta
 	_update_phase(delta)
@@ -1222,11 +1366,7 @@ func _process(delta: float) -> void:
 	if squads:
 		squads.update(delta)
 	_hook("update", [delta])
-	if cam:
-		if coop:
-			coop.camera(delta)  # frames both heroes
-		else:
-			cam.position = player.position
+	_follow_cam(delta)
 	_update_scrolls(delta)
 	_update_enemies(delta)
 	_update_projs(delta)
@@ -1257,6 +1397,105 @@ func _update_tutorial(delta: float) -> void:
 				_drop_scroll(Vector2.ZERO)
 
 
+## Top row of the practice card: a coin per step, then (keyboard and gamepad only) the keys of the step.
+func _tut_top_row() -> HBoxContainer:
+	_tut_row = HBoxContainer.new()
+	_tut_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	_tut_row.add_theme_constant_override("separation", 8)
+	_tut_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for i in 3:
+		var coin := Control.new()
+		coin.custom_minimum_size = Vector2(18, 18)
+		coin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		coin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		coin.draw.connect(func():
+			var key := "coin_done" if i < tut else ("coin_now" if i == tut else "coin_todo")
+			if not HudSkin.draw_sprite(coin, key, Rect2(0, 0, 18, 18)):
+				coin.draw_circle(Vector2(9, 9), 8.0, UI.GOLD if i <= tut else UI.PAPER_SHADE, i < tut, -1.0 if i < tut else 2.0))
+		_tut_row.add_child(coin)
+	_tut_keys = HBoxContainer.new()
+	_tut_keys.add_theme_constant_override("separation", 6)
+	_tut_keys.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tut_keys.visible = false
+	_tut_row.add_child(_tut_keys)
+	return _tut_row
+
+
+## Runs only when the step, the swings left or the input device changed.
+func _refresh_tut(card: int) -> void:
+	var old_step := -1 if _tut_shown < 0 else floori(_tut_shown / 20.0)
+	var old_pad := posmod(_tut_shown, 2) == 1
+	_tut_shown = card
+	var sfx := "_t" if hud_touchy else ""  # touch players get touch wording, not keyboard keys
+	tut_lbl.text = Loc.t("tut_move" + sfx) if tut == 0 else (Loc.t("tut_attack" + sfx).replace("{n}", str(maxi(0, 3 - tut_atk))) if tut == 1 else Loc.t("tut_dash" + sfx))
+	if tut == old_step and old_pad == pad_last:
+		return
+	if not hud_touchy:
+		_fill_tut_keys()
+	tut_box.reset_size()
+	_place_tut()
+	if tut == old_step:
+		return
+	for i in 3:
+		(_tut_row.get_child(i) as Control).queue_redraw()
+	if Access.reduce_motion():
+		return
+	if old_step < 0:  # the card arrives: fade and drop into place
+		tut_box.offset_transform_enabled = true
+		tut_box.offset_transform_position = Vector2(0, -12)
+		tut_box.modulate.a = 0.0
+		var tw := tut_box.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tw.tween_property(tut_box, "offset_transform_position", Vector2.ZERO, UI.T_BASE)
+		tw.tween_property(tut_box, "modulate:a", 1.0, UI.T_BASE)
+		return
+	tut_lbl.modulate.a = 0.0
+	tut_lbl.create_tween().tween_property(tut_lbl, "modulate:a", 1.0, 0.12)
+	if tut > old_step:  # the coin just earned pops
+		var coin := _tut_row.get_child(tut - 1) as Control
+		coin.offset_transform_enabled = true
+		coin.offset_transform_pivot_ratio = Vector2(0.5, 0.5)
+		coin.offset_transform_scale = Vector2(1.4, 1.4)
+		coin.create_tween().tween_property(coin, "offset_transform_scale", Vector2.ONE, UI.T_BASE).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## The keys of the current step as the player has bound them (on a gamepad: its button; the stick has no chip).
+func _fill_tut_keys() -> void:
+	for c in _tut_keys.get_children():
+		_tut_keys.remove_child(c)
+		c.queue_free()
+	var data: Dictionary = Keymap.load_saved()
+	var acts: Array = [["move_up", "move_left", "move_down", "move_right"], ["attack"], ["dash"]][clampi(tut, 0, 2)]
+	for a: String in acts:
+		var key := ""
+		if pad_last:
+			var btn := Keymap.pad_of(data, a)
+			key = Keymap.pad_name(btn) if btn >= 0 else ""
+		else:
+			var code := Keymap.key_of(data, a, 0)
+			if code == 0:
+				code = Keymap.key_of(data, a, 1)
+			key = Keymap.key_name(code) if code != 0 else ""
+		if key == "":
+			continue
+		var chip := PanelContainer.new()
+		chip.custom_minimum_size = Vector2(40, 40)
+		chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		chip.add_theme_stylebox_override("panel", HudSkin.box(UI.PAPER_LIGHT, UI.INK, 8, 2, 8))
+		var l := UI.label(key, 22, UI.INK, HORIZONTAL_ALIGNMENT_CENTER, false)
+		l.add_theme_font_override("font", UI.FONT_STRONG)
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		l.z_index = 1  # with the other HUD texts
+		chip.add_child(l)
+		_tut_keys.add_child(chip)
+	_tut_keys.visible = _tut_keys.get_child_count() > 0
+	HudSkin.flush()
+
+
+## Under the phase plate on touch; low on the screen elsewhere, moved up when big text makes the card taller.
+func _place_tut() -> void:
+	tut_box.position = Vector2(W * 0.5 - 330, 136.0 if hud_touchy else minf(H * 0.68, H - 12.0 - tut_box.size.y))
+
+
 func _update_phase(delta: float) -> void:
 	if tut >= 0:
 		_update_tutorial(delta)
@@ -1279,7 +1518,7 @@ func _update_phase(delta: float) -> void:
 			"ebb":
 				tide = lerpf(0.95, 0.1, clampf(phase_t / phase_dur, 0.0, 1.0))
 				if phase_t >= phase_dur:
-					_cycle_done()
+					_wave_cleared()
 					return
 		# the whole wave fell while the water still rose: bring the high tide now instead of waiting on an empty river
 		if phase == "rise" and not boss_cycle and wave_out > 0 and wave_queue.is_empty() and enemies.is_empty():
@@ -1290,20 +1529,20 @@ func _update_phase(delta: float) -> void:
 		# early finish: everything dead after the wave arrived
 		if phase in ["high", "ebb"] and wave_queue.is_empty() and enemies.is_empty() and not boss_cycle:
 			if phase_t > 1.2:
-				_cycle_done()
+				_wave_cleared()
 				return
 		if boss_dead and enemies.is_empty():
-			_cycle_done()
+			_wave_cleared()
 			return
 	else:
 		tide = 0.9
 		if wave_queue.is_empty() and enemies.is_empty():
 			if boss_cycle and boss_dead:
-				_cycle_done()
+				_wave_cleared()
 				return
 			if not boss_cycle or boss_spawned:
 				if phase_t > 1.2:
-					_cycle_done()
+					_wave_cleared()
 					return
 	if bot:
 		_bot_gap(delta)
@@ -1497,7 +1736,6 @@ func _nearest_enemy(p: Vector2) -> Unit:
 
 
 func _update_player(delta: float) -> void:
-	hurt_flash = maxf(0.0, hurt_flash - delta * 3.0)
 	player.hurt_cd = maxf(0.0, player.hurt_cd - delta)
 	atk_cd = maxf(0.0, atk_cd - delta)
 	stake_cd = maxf(0.0, stake_cd - delta)
@@ -1506,7 +1744,9 @@ func _update_player(delta: float) -> void:
 	for g in ghosts:
 		g["age"] = float(g["age"]) + delta
 	ghosts = ghosts.filter(func(g): return float(g["age"]) < 0.25)
-	combo_t = maxf(0.0, combo_t - delta)
+	if _seal_t <= 0.0:   # nothing to hit while the seal stands: the combo and the counter wait for the next wave
+		combo_t = maxf(0.0, combo_t - delta)
+		counter_t = maxf(0.0, counter_t - delta)
 	if combo_t <= 0.0:
 		combo = 0
 	chain_idle += delta
@@ -1514,7 +1754,6 @@ func _update_player(delta: float) -> void:
 		dash_window -= delta
 		if dash_window <= 0.0:
 			strike_queued = false
-	counter_t = maxf(0.0, counter_t - delta)
 	var glow := Color(1.0, 0.85, 0.35) if counter_t > 0.0 else Color.WHITE
 	if player.tint != glow:
 		player.tint = glow
@@ -1523,7 +1762,7 @@ func _update_player(delta: float) -> void:
 		dash_t = 0.0
 		sp_t = 0.0
 		return
-	if float(mods["regen"]) > 0.0:
+	if float(mods["regen"]) > 0.0 and _seal_t <= 0.0:
 		player.hp = minf(player.max_hp, player.hp + float(mods["regen"]) * delta)
 	ambush_cd = maxf(0.0, ambush_cd - delta)
 	if Input.is_action_just_pressed("cmd_follow"):
@@ -1609,13 +1848,13 @@ func _update_player(delta: float) -> void:
 		touch.set("special_pressed", false)
 	if not want_special and (auto_attack or bot) and tut < 0 and CL.meter_full(meter):
 		want_special = _auto_special()
-	if want_special and CL.meter_full(meter) and dash_t <= 0.0 and sp_t <= 0.0:
+	if want_special and CL.meter_full(meter) and dash_t <= 0.0 and sp_t <= 0.0 and _seal_t <= 0.0:  # not wasted on an empty field
 		_use_special()
 	# stake
 	var want_stake: bool = bot_stake or Input.is_action_pressed("stake") or (touch != null and touch.get("stake_pressed") == true)
 	if touch:
 		touch.set("stake_pressed", false)
-	if want_stake and tide_mode and stake_cd <= 0.0:
+	if want_stake and tide_mode and stake_cd <= 0.0 and _seal_t <= 0.0:
 		_place_stake()
 
 
@@ -1639,10 +1878,11 @@ func _player_attack(strike := false) -> void:
 	var mult := float(f["dmg"]) if fin else 1.0
 	if strike:
 		mult *= float(_boon("dash_strike_mul", CL.DASH_MUL, [CL.DASH_MUL]))
-	if counter_t > 0.0:  # the counter is spent on this one attack
+	var counter := counter_t > 0.0
+	if counter:  # the counter is spent on this one attack
 		mult *= float(_boon("counter_mul", CL.COUNTER_MUL, [CL.COUNTER_MUL]))
 		counter_t = 0.0
-	var info := {"src": "melee" if w["melee"] else "arrow", "finisher": fin, "dash_strike": strike, "meter": true}
+	var info := {"src": "melee" if w["melee"] else "arrow", "finisher": fin, "dash_strike": strike, "meter": true, "counter": counter}
 	if w["melee"]:
 		if strike:
 			_shift_player(dir * CL.DASH_LUNGE)
@@ -1797,7 +2037,7 @@ func _update_lunge(delta: float) -> void:
 
 
 func _place_stake() -> void:
-	if phase != "prep" and tide > 0.4:
+	if phase != "prep" and tide > STAKE_LINE:
 		_float_text(player.position, Loc.t("hint_water_high"), UI.INDIGO)
 		stake_cd = 0.6
 		return
@@ -2408,12 +2648,12 @@ func _hurt_player(dmg: float, _src: Node2D = null) -> void:
 	player.hp -= dmg
 	player.hurt_cd = 0.7
 	player.flash = 1.0
-	hurt_flash = 1.0
+	hudfx.hurt()
 	Fx.shake(7.0)
 	Fx.hitstop(0.05)
 	Sfx.play("hurt")
 	_float_text(player.position, "-%d" % int(dmg), Pal.pick("bad", UI.RED))
-	_particle(player.position, Color(Pal.pick("bad", Color(0.9, 0.2, 0.1)), 0.9), 6)
+	_particle(player.position, Pal.pick("bad", UI.RED_LIGHT), 6)
 
 
 func _perfect_dodge() -> void:
@@ -2428,7 +2668,8 @@ func _perfect_dodge() -> void:
 	_float_text(player.position + Vector2(-30, -68), Loc.t("cmb_counter"), UI.GOLD)
 	_gain_meter(float(CL.GAIN["dodge"]))
 	_hook("on_perfect_dodge")
-	_particle(player.position, Color(1.0, 0.9, 0.4, 1.0), 10)
+	hitfx.ring(player.position, 40.0, 78.0)
+	Haptics.good()
 	Sfx.play("perfect_dodge")
 	Fx.slowmo(0.35, 0.22)
 
@@ -2545,15 +2786,38 @@ func _damage_enemy(e: Unit, dmg: float, from_ally := false, amb := false, info: 
 	if not from_ally and not proc:
 		_add_combo()
 		Sfx.play("hit", 0.7)
-		Fx.shake(2.0 if not e.is_boss else 1.5)
-	if d > 0.0:
-		_float_text(e.position + Vector2(randf_range(-10, 10), -e.radius), str(int(d)), UI.PAPER if not e.is_stuck() else UI.GOLD)
-	_particle(e.position, Color(1.0, 0.95, 0.8, 0.9), 3)
+		Fx.shake(4.0 if finisher else (2.0 if not e.is_boss else 1.5))
+		if finisher:
+			Haptics.hit()
+	_mark_hit(e, d, info, from_dir, amb)
 	if bool(info.get("meter", false)):
 		_gain_meter(float(CL.GAIN["finisher" if finisher else "hit"]) + (float(CL.GAIN["kill"]) if e.hp <= 0.0 else 0.0))
 	_hook("on_hit", [e, d, info])
 	if e.hp <= 0.0:
 		_kill(e, from_ally)
+
+
+## What a blow looks like: a chisel cut along it on the side it came from, and one growing number per enemy. Cosmetic only.
+func _mark_hit(e: Unit, d: float, info: Dictionary, from_dir: Vector2, amb: bool) -> void:
+	var src := str(info.get("src", ""))
+	var finisher := bool(info.get("finisher", false))
+	var tone := UI.GOLD if finisher or e.is_stuck() else UI.PAPER_LIGHT
+	if src == "boon" or src == "stake":   # fire and card effects have no direction
+		hitfx.chips(e.position, Vector2.ZERO, tone, 3)
+	else:
+		var way := -(from_dir if from_dir != Vector2.ZERO else player.position - e.position).normalized()
+		hitfx.cut(e.position - way * e.radius * 0.8, way, tone, 9 if finisher else 3)
+		if finisher and e.hp > 0.0:   # never over a fallen man
+			hitfx.star(e.position)
+	if d > 0.0:
+		var kind := HitFx.HIT
+		if finisher or amb or bool(info.get("dash_strike", false)):
+			kind = HitFx.FINISHER
+		elif e.is_stuck() or bool(info.get("counter", false)) or (e.foe == "charger" and e.recover_t > 0.0):
+			kind = HitFx.WEAK
+		hitfx.number(e.get_instance_id(), e.position + Vector2(0, -e.radius), d, kind)
+	if e.is_boss:
+		hudfx.boss_hit()
 
 
 func _add_combo() -> void:
@@ -2562,6 +2826,7 @@ func _add_combo() -> void:
 	best_combo = maxi(best_combo, combo)
 	if combo % 10 == 0:
 		run_merit += 2
+		hitfx.star(player.position + Vector2(0, -90), 44.0)   # behind the words, clear of the hero
 		_float_text(player.position + Vector2(-40, -60), Loc.t("combo_bonus") % combo, Color(1.0, 0.94, 0.45), true)  # over blue water
 		Sfx.play("upgrade", 0.6, 1.3)
 	_hook("on_combo", [combo])
@@ -2585,8 +2850,17 @@ func _kill(e: Unit, from_ally := false) -> void:
 		Sfx.play("hit", 0.8, 0.6)
 	else:
 		Sfx.play("boom" if e.kind != "light" else "splash", 0.8)
-	_particle(e.position, Color(0.8, 0.9, 1.0, 0.9), 14)
-	_particle(e.position, Color(0.6, 0.4, 0.2, 0.9), 8)
+	if not from_ally:
+		Haptics.hit()
+	if e.is_boss:   # no blot: many commanders are taken alive
+		if Fx.flash_ok():
+			_paper_f = 3
+		for c: Color in [UI.RED, UI.GOLD, UI.JADE, UI.INDIGO, UI.PAPER_LIGHT]:
+			hitfx.chips(e.position, Vector2.ZERO, c, 5)
+	else:
+		var big: bool = e.kind == "heavy"
+		hitfx.blot(e.position, 30.0 if big else 22.0)
+		hitfx.chips(e.position, e.knock, UI.PAPER_LIGHT if land else UI.WASH_INDIGO, 8 if big else 5)
 	_float_text(e.position, "+%d" % m, UI.GOLD)
 	if helper and not e.is_boss and randf() < 0.2 and player.hp < player.max_hp:  # more healing drops
 		player.hp = minf(player.max_hp, player.hp + 7.0)
@@ -2596,8 +2870,8 @@ func _kill(e: Unit, from_ally := false) -> void:
 	if e.is_boss:
 		boss_dead = true
 		boss = null
-		hud_boss.visible = false
-		hud_boss_name.visible = false
+		hud_boss.value = 0.0
+		hudfx.boss_hide()
 		_first_event("boss_down")
 		_bark("win")
 	if squads:
@@ -2623,8 +2897,7 @@ func _escape(e: Unit) -> void:
 		boss_hp_saved = e.hp
 		boss_spawned = false
 		boss = null
-		hud_boss.visible = false
-		hud_boss_name.visible = false
+		hudfx.boss_hide()
 		Fx.main.toast(Loc.t("boss_escaped"), UI.INDIGO)
 	else:
 		_float_text(Vector2(WW - 120.0, e.position.y), Loc.t("escaped"), UI.INDIGO)
@@ -2645,7 +2918,7 @@ func _breach(e: Unit) -> void:
 	combo = 0
 	Fx.shake(9.0)
 	Sfx.play("hurt")
-	hurt_flash = 0.6
+	hudfx.hurt()
 	_float_text(Vector2(e.position.x - 60.0, LINE_Y - 20.0), Loc.t("line_breach"), UI.RED)
 	_particle(e.position, Color(0.7, 0.5, 0.2, 0.9), 10)
 	_remove_enemy(e, false)
@@ -2689,8 +2962,8 @@ func _update_stuck(delta: float) -> void:
 		if e.is_stuck():
 			var dps := 14.0 if not e.is_boss else 34.0
 			e.hp -= _clamp_boss_damage(e, dps * float(mods["stake_dmg"]) * delta)
-			if randf() < delta * 3.0:
-				_float_text(e.position + Vector2(randf_range(-20, 20), -10), "cọc!", UI.RED)
+			if randf() < delta * 3.0:  # about three times a second: a third of it each time, in the gold of a stake hit
+				hitfx.number(0, e.position + Vector2(0, -e.radius), dps * float(mods["stake_dmg"]) / 3.0, HitFx.WEAK)
 			if e.hp <= 0.0:
 				_kill(e)
 			continue
@@ -2716,8 +2989,10 @@ func _impale(e: Unit, s: Node2D) -> void:
 	Sfx.play("crack")
 	Fx.shake(9.0)
 	Fx.hitstop(0.08)
-	_particle(e.position, Color(0.75, 0.5, 0.25, 0.95), 14)
+	_particle(e.position, UI.GOLD, 14)
 	_float_text(e.position, Loc.t("impaled"), UI.RED)
+	if e.is_boss:
+		hudfx.boss_hit()
 	_first_event("first_stuck")
 	if bool(mods["fire_stake"]):
 		for o in enemies:
@@ -2743,35 +3018,19 @@ func _first_event(ev: String) -> void:
 
 
 # ---------------------------------------------------------------- fx
+## Numbers, words and chips: every module calls these two; the marks themselves live in hit_fx.gd.
 func _float_text(pos: Vector2, text: String, color: Color, big := false) -> void:
-	texts.append({"p": pos, "t": text, "age": 0.0, "c": color, "big": big})
+	hitfx.float_text(pos, text, color, big)
 
 
 func _particle(pos: Vector2, color: Color, n: int) -> void:
-	if Save.get_v("low_fx", false):
-		n = int(ceil(n * 0.3))  # low-effects mode: fewer particles
-	for i in n:
-		parts.append({"p": pos, "v": Vector2.from_angle(randf() * TAU) * randf_range(40.0, 230.0), "life": randf_range(0.3, 0.7), "age": 0.0, "c": color, "s": randf_range(2.0, 6.0)})
+	hitfx.chips(pos, Vector2.ZERO, color, n)   # hit_fx thins them itself under low effects
 
 
 func _update_fx(delta: float) -> void:
 	entry_mark_t = maxf(0.0, entry_mark_t - delta)
-	var expired := false
-	for t in texts:
-		t["age"] += delta
-		if t["age"] >= 0.9:
-			expired = true
-	if expired:   # allocate a new array only when something actually expired
-		texts = texts.filter(func(t): return t["age"] < 0.9)
-	expired = false
-	for p in parts:
-		p["age"] += delta
-		p["p"] += p["v"] * delta
-		p["v"] *= 0.94
-		if p["age"] >= p["life"]:
-			expired = true
-	if expired:
-		parts = parts.filter(func(p): return p["age"] < p["life"])
+	_paper_f = maxi(0, _paper_f - 1)
+	hitfx.update(delta)
 	if not corpses.is_empty():
 		for c in corpses:
 			c["age"] += delta
@@ -2951,7 +3210,6 @@ func _draw_waves(c: Node2D) -> void:
 
 
 func draw_overlay(o: Node2D) -> void:
-	var sf: Font = ThemeDB.fallback_font
 	for sc in scrolls:
 		var p: Vector2 = sc["p"] + Vector2(0, sin(float(sc["t"]) * 3.0) * 6.0)
 		var glow := 0.45 + 0.3 * sin(float(sc["t"]) * 5.0)
@@ -2963,39 +3221,26 @@ func draw_overlay(o: Node2D) -> void:
 		o.draw_rect(Rect2(p + Vector2(25, -21), Vector2(8, 42)), Color(0.7, 0.17, 0.15))
 		for i in 3:
 			o.draw_line(p + Vector2(-17, -8 + i * 8), p + Vector2(17, -8 + i * 8), Color(0.3, 0.2, 0.15, 0.7), 2.0)
-		var lp := p + Vector2(-34, -40)
-		o.draw_string_outline(sf, lp, Loc.t("scroll_found"), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, 6, Color(0.1, 0.05, 0.02))
-		o.draw_string(sf, lp, Loc.t("scroll_found"), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, UI.GOLD)
-	for p in parts:
-		var c: Color = p["c"]
-		c.a *= 1.0 - float(p["age"]) / float(p["life"])
-		DrawKit.disc(o, p["p"], float(p["s"]), c)
-	var f: Font = ThemeDB.fallback_font
-	for t in texts:
-		var c: Color = t["c"]
-		c.a = 1.0 - float(t["age"]) / 0.9
-		var pos: Vector2 = t["p"] + Vector2(-20, -30.0 * float(t["age"]) - 20.0)
-		var fsize := 32 if t["big"] else 26
-		o.draw_string_outline(f, pos, str(t["t"]), HORIZONTAL_ALIGNMENT_LEFT, -1, fsize, 12 if t["big"] else 6, Color(0.1, 0.05, 0.02, c.a))
-		o.draw_string(f, pos, str(t["t"]), HORIZONTAL_ALIGNMENT_LEFT, -1, fsize, c)
+		var lp := p + Vector2(-80, -34)
+		var px := 24 if hud_touchy else 20
+		o.draw_string_outline(UI.FONT_STRONG, lp, Loc.t("scroll_found"), HORIZONTAL_ALIGNMENT_CENTER, 160, px, 6, UI.INK)
+		o.draw_string(UI.FONT_STRONG, lp, Loc.t("scroll_found"), HORIZONTAL_ALIGNMENT_CENTER, 160, px, UI.GOLD_LIGHT)
 	for e in enemies:
-		if is_instance_valid(e) and e.charge_t > 0.7:
-			o.draw_line(e.position, e.position + e.charge_dir * 700.0, Color(0.9, 0.1, 0.1, 0.35 + 0.3 * sin(time_total * 25.0)), 14.0)
+		if is_instance_valid(e) and e.charge_t > 0.7:   # 0.8 s of warning, then 0.7 s at 560
+			DrawKit.warn_lane(o, e.position, e.charge_dir, 392.0 + e.radius, e.radius * 1.6, 1.0 - (e.charge_t - 0.7) / 0.8,
+				Pal.pick("bad", UI.RED), e.charge_t <= 0.7 + CL.AIM_LOCK)
+	hitfx.draw(o)
 	if fog and is_instance_valid(player):
 		for i in 6:
 			var r := 330.0 + i * 70.0
 			DrawKit.circle_line(o, player.position, r, Color(0.1, 0.1, 0.15, 0.10 + i * 0.07), 70.0, 48)
 	if combo >= 3 and is_instance_valid(player):
-		var cp := player.position + Vector2(-34, player.radius + 42)
-		var ctext := "x%d" % combo
-		var cs := 22 + mini(combo, 30) / 2
-		o.draw_string_outline(f, cp, ctext, HORIZONTAL_ALIGNMENT_LEFT, -1, cs, 10, Color(0.1, 0.05, 0.02, minf(1.0, combo_t)))
-		o.draw_string(f, cp, ctext, HORIZONTAL_ALIGNMENT_LEFT, -1, cs, Color(1.0, 0.92, 0.4, minf(1.0, combo_t)))
+		_draw_combo(o)
 	var view := Rect2(Vector2.ZERO, Vector2(W, H))
 	if cam:
 		view = Rect2(cam.get_screen_center_position() - Vector2(W, H) * 0.5, Vector2(W, H))
-	if hurt_flash > 0.0 and not Access.reduce_motion():
-		o.draw_rect(view.grow(20.0), Color(Pal.pick("bad", Color(0.8, 0.1, 0.05)), hurt_flash * 0.25))
+	if _paper_f > 0:
+		o.draw_rect(view.grow(20.0), Color(UI.PAPER_LIGHT, 0.5))
 	if WW > W or WH > H:
 		# arrows at the screen edge point to enemies you cannot see yet
 		var inner := view.grow(-34.0)
@@ -3007,9 +3252,12 @@ func draw_overlay(o: Node2D) -> void:
 			var k := minf(absf(inner.size.x * 0.5 / maxf(absf(d.x), 0.01)), absf(inner.size.y * 0.5 / maxf(absf(d.y), 0.01)))
 			var ap := c + d * k
 			var dirn := d.normalized()
-			var col := Color(0.9, 0.15, 0.1, 0.85) if not e.is_boss else Color(1.0, 0.8, 0.2, 0.95)
+			ap = _clear_of_hud(ap - view.position, dirn) + view.position
+			var col: Color = Pal.pick("bad", UI.RED) if not e.is_boss else UI.GOLD
 			var sz := 16.0 if not e.is_boss else 24.0
-			DrawKit.tri(o, ap + dirn * sz, ap - dirn * sz * 0.6 + dirn.orthogonal() * sz * 0.7, ap - dirn * sz * 0.6 - dirn.orthogonal() * sz * 0.7, col)
+			var wing := dirn.orthogonal() * sz * 0.7
+			DrawKit.tri_q(o, ap + dirn * (sz + 7.0), ap - dirn * (sz * 0.6 + 4.0) + wing * 1.45, ap - dirn * (sz * 0.6 + 4.0) - wing * 1.45, UI.INK)
+			DrawKit.tri_q(o, ap + dirn * sz, ap - dirn * sz * 0.6 + wing, ap - dirn * sz * 0.6 - wing, col)
 	if entry_mark_t > 0.0:
 		_draw_entry_mark(o, view)
 	if hero_ally:
@@ -3019,15 +3267,63 @@ func draw_overlay(o: Node2D) -> void:
 	_hook("draw_overlay", [o])
 
 
+## The combo under the hero: a step bigger every ten blows, over a bar of the time left to keep it.
+func _draw_combo(o: Node2D) -> void:
+	var size := 26 + 4 * mini(combo / 10, 3)
+	var f := UI.title_font()
+	if combo != _combo_n:
+		_combo_n = combo
+		_combo_text = "x%d" % combo
+		_combo_w = f.get_string_size(_combo_text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	var a := minf(1.0, combo_t)
+	var at := player.position + Vector2(-_combo_w * 0.5, player.radius + 22.0 + size * 0.85)
+	o.draw_string_outline(f, at, _combo_text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 8, Color(UI.INK, a))
+	o.draw_string(f, at, _combo_text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(UI.GOLD_LIGHT, a))
+	var bar := Rect2(player.position.x - 24.0, at.y + 8.0, 48.0, 5.0)
+	DrawKit.rect_q(o, bar.grow(2.0), Color(UI.INK, 0.8 * a))
+	DrawKit.rect_q(o, Rect2(bar.position, Vector2(48.0 * clampf(combo_t / 1.8, 0.0, 1.0), 5.0)), Color(UI.GOLD, a))
+
+
 ## A big arrow where a new part of the wave marches in (at the screen edge while the place is off screen).
 func _draw_entry_mark(o: Node2D, view: Rect2) -> void:
 	var inner := view.grow(-70.0)
 	var at := entry_mark.clamp(inner.position, inner.end)
 	var dirn := (entry_mark - view.get_center()).normalized()
+	at = _clear_of_hud(at - view.position, dirn) + view.position
 	var side := dirn.orthogonal()
 	var sz := 30.0 if Access.reduce_motion() else 30.0 + 5.0 * sin(time_total * 8.0)
 	DrawKit.tri(o, at + dirn * (sz + 7.0), at - dirn * (sz * 0.6 + 5.0) + side * (sz * 0.8 + 6.0), at - dirn * (sz * 0.6 + 5.0) - side * (sz * 0.8 + 6.0), Color(0.1, 0.05, 0.02, 0.85))
 	DrawKit.tri(o, at + dirn * sz, at - dirn * sz * 0.6 + side * sz * 0.8, at - dirn * sz * 0.6 - side * sz * 0.8, Color(0.9, 0.15, 0.1, 0.95))
+
+
+## An edge arrow under a plate or a button tells nothing: it slides in towards the middle until it is free.
+func _clear_of_hud(p: Vector2, dirn: Vector2) -> Vector2:
+	for i in 40:
+		var under := false
+		for r in _hud_rects:
+			if r.has_point(p):
+				under = true
+				break
+		if not under:
+			break
+		p -= dirn * 12.0
+	return p
+
+
+## Where the HUD stands now, with room for an arrow around it (10 times a second).
+func _note_hud_rects() -> void:
+	_hud_rects.clear()
+	var parts: Array = [hud_top, hud_tb, hud_info, hud_pause, hud_map, hud_hint_plate, hudfx.plate]
+	if not hud_cmd.is_empty():
+		parts.append(hud_cmd[0].get_parent())
+	for c: Control in parts:
+		if c != null and c.visible:
+			_hud_rects.append(Rect2(c.position, c.size).grow(22.0))
+	if touch:
+		for n: String in ["attack", "dash", "special", "stake"]:
+			if n != "stake" or tide_mode:
+				var b: Vector3 = touch.call("_btn", n)
+				_hud_rects.append(Rect2(b.x - b.z, b.y - b.z, b.z * 2.0, b.z * 2.0).grow(12.0))
 
 
 # ---------------------------------------------------------------- HUD
@@ -3046,15 +3342,15 @@ func _touch_layout() -> void:
 func _place_bark() -> void:
 	var bottom := H - 40.0
 	if hud_boss.visible:
-		bottom = hud_boss_name.position.y - 6.0
+		bottom = HudFx.PLATE_Y - 6.0
 	var need := bark_panel.get_combined_minimum_size()
 	if bark_panel.size.x > need.x or bark_panel.size.y > need.y:  # a shorter text (or a narrower touch box) shrinks it
 		bark_panel.reset_size()
 	bark_panel.position.y = bottom - bark_panel.size.y
 
 
-## The boss bar; on touch screens it stops short of the thumb buttons.
-func _place_boss_bar() -> void:
+## Left and right ends of the boss bar; on touch screens it stops short of the thumb buttons.
+func _boss_span() -> Vector2:
 	var x0 := W * 0.5 - 300.0
 	var x1 := W * 0.5 + 300.0
 	if touch:
@@ -3063,10 +3359,7 @@ func _place_boss_bar() -> void:
 			x1 = minf(x1, dash.x - dash.z - 16.0)
 		else:
 			x0 = maxf(x0, dash.x + dash.z + 16.0)
-	for c: Control in [hud_boss, hud_boss_name]:
-		c.position.x = x0
-		c.custom_minimum_size.x = x1 - x0
-		c.size.x = x1 - x0
+	return Vector2(x0, x1)
 
 
 func _build_hud() -> void:
@@ -3081,134 +3374,51 @@ func _build_hud() -> void:
 	var touchy: bool = bool(Save.get_v("touch", false)) or DisplayServer.is_touchscreen_available()
 	hud_touchy = touchy
 	wave_hint = int(Save.get_v("wins", 0)) + int(Save.get_v("deaths", 0)) < 2  # finished battles so far
-	# top bar: lacquer plate with health, merit and stakes
-	var top := VBoxContainer.new()
-	top.add_theme_constant_override("separation", 6)
-	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var hp_row := HBoxContainer.new()
-	hp_row.add_theme_constant_override("separation", 8)
-	hp_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hp_row.add_child(HudSkin.icon("heart", 30.0))
-	hud_hp = ProgressBar.new()
-	hud_hp.custom_minimum_size = Vector2(240, 24)
-	hud_hp.show_percentage = false
-	hud_hp.add_theme_stylebox_override("fill", HudSkin.box(Pal.pick("bad", Color("d8402a")), UI.INK, 8, 2, 0))
-	hud_hp.add_theme_stylebox_override("background", HudSkin.box(Color(0, 0, 0, 0.55), UI.INK, 8, 2, 0))
-	var hp_col := VBoxContainer.new()
-	hp_col.add_theme_constant_override("separation", 2)
-	hp_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hp_col.add_child(hud_hp)
-	hud_meter = ProgressBar.new()  # special meter
-	hud_meter.custom_minimum_size = Vector2(240, 18)  # tall enough for the "ready" words
-	hud_meter.show_percentage = false
-	hud_meter.max_value = CL.METER_MAX
-	hud_meter.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud_meter.add_theme_stylebox_override("fill", HudSkin.box(Color("e8b020"), UI.INK, 4, 1, 0))
-	hud_meter.add_theme_stylebox_override("background", HudSkin.box(Color(0, 0, 0, 0.55), UI.INK, 4, 1, 0))
-	hp_col.add_child(hud_meter)
-	hud_ready = UI.label("", 14, UI.INK, HORIZONTAL_ALIGNMENT_CENTER, false)
-	hud_ready.add_theme_font_override("font", UI.FONT_STRONG)
-	hud_ready.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	UI.full(hud_ready)
-	hud_ready.grow_vertical = Control.GROW_DIRECTION_BOTH
-	hud_ready.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud_ready.visible = false
-	hud_meter.add_child(hud_ready)
-	hp_row.add_child(hp_col)
-	hud_hp_text = UI.label("", 18, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
-	hud_hp_text.add_theme_font_override("font", UI.FONT_STRONG)
-	hp_row.add_child(hud_hp_text)
-	top.add_child(hp_row)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 18)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	top.add_child(row)
-	var merit_box := HudSkin.stat("coin", UI.GOLD)
-	var stakes_box := HudSkin.stat("stake")
-	hud_merit = merit_box.get_meta("value")
-	hud_stakes = stakes_box.get_meta("value")
-	hud_stakes_box = stakes_box
-	hud_cycle = UI.label("", 18, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
-	for n in [merit_box, stakes_box, hud_cycle]:
-		row.add_child(n)
-	var top_plate := HudSkin.plate(top)
-	top_plate.position = Vector2(12, 8)
-	hud_top = top_plate
-	ui.add_child(top_plate)
-	# tide gauge (top centre)
-	var tb := VBoxContainer.new()
-	tb.custom_minimum_size = Vector2(440, 0)
-	tb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud_phase = UI.label("", 26, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
-	hud_phase.add_theme_color_override("font_outline_color", UI.INK)
-	hud_phase.add_theme_constant_override("outline_size", 8)
-	hud_tide = ProgressBar.new()
-	hud_tide.custom_minimum_size = Vector2(440, 18)
-	hud_tide.show_percentage = false
-	hud_tide.max_value = 1.0
-	hud_tide.add_theme_stylebox_override("fill", HudSkin.box(Color("3b6fb5"), UI.INK, 8, 2, 0))
-	hud_tide.add_theme_stylebox_override("background", HudSkin.box(Color("6b4a2a"), UI.INK, 8, 2, 0))
+	_build_hero_plate()
+	_build_phase_plate()
 	tut_box = PanelContainer.new()
-	tut_box.add_theme_stylebox_override("panel", HudSkin.box(Color(UI.PAPER, 0.94), UI.RED, 14, 4, 16))
+	tut_box.add_theme_stylebox_override("panel", HudSkin.box(Color(UI.HUD_BG, 0.82), Color(UI.GOLD, 0.85), 12, 2, 16))
 	tut_box.position = Vector2(W * 0.5 - 330, 136.0 if touchy else H * 0.68)  # touch: the bottom belongs to the thumbs
 	tut_box.custom_minimum_size = Vector2(660, 0)
 	tut_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tut_lbl = UI.label("", 24, UI.INK, HORIZONTAL_ALIGNMENT_CENTER)
+	tut_box.resized.connect(_place_tut)
+	tut_lbl = UI.label("", 28 if touchy else 24, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
+	tut_lbl.custom_minimum_size.x = 628  # the wrapped height is right from the first layout
 	tut_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var tut_vb := VBoxContainer.new()
 	tut_vb.add_theme_constant_override("separation", 8)
 	tut_vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tut_box.add_child(tut_vb)
+	tut_vb.add_child(_tut_top_row())
 	tut_vb.add_child(tut_lbl)
 	var tut_skip := UI.button(Loc.t("tut_skip"), func():  # never trap a player in the practice
 		tut = -1
 		if touch:
 			touch.set("tut_step", -1)
-		Save.mark_seen("tutorial_controls"), Vector2(180, 52 if hud_touchy else 44))
+		Save.mark_seen("tutorial_controls"), Vector2(180, 56))
 	tut_skip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	HudSkin.button(tut_skip)
+	HudSkin.button(tut_skip, "block")
 	tut_vb.add_child(tut_skip)
 	tut_box.visible = false
-	hud_hint = UI.label("", 28 if touchy else 18, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
-	hud_hint.add_theme_color_override("font_outline_color", UI.INK)
-	hud_hint.add_theme_constant_override("outline_size", 6)
-	tb.add_child(hud_phase)
-	if tide_mode:
-		tb.add_child(hud_tide)
-	if not touchy:
-		tb.add_child(hud_hint)
-	var tb_plate := HudSkin.plate(tb)
-	hud_tb = tb_plate
-	tb_plate.position = Vector2(W * 0.5 - 240, 6)
-	ui.add_child(tb_plate)
-	if touchy:
-		hud_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		hud_hint_plate = HudSkin.plate(hud_hint)
-		hud_hint_plate.visible = false
-		ui.add_child(hud_hint_plate)
+	hud_hint = UI.label("", 28 if touchy else 22, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
+	hud_hint.add_theme_font_override("font", _strong())  # running text, whatever its size
+	hud_hint_plate = HudSkin.plate(hud_hint, "bare")
+	hud_hint_plate.visible = false
+	ui.add_child(hud_hint_plate)
 	ui.add_child(tut_box)
-	# boss bar
-	hud_boss_name = UI.label("", 22, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
-	hud_boss_name.position = Vector2(W * 0.5 - 300, H - 96)
-	hud_boss_name.custom_minimum_size = Vector2(600, 0)
-	hud_boss_name.add_theme_color_override("font_outline_color", UI.INK)
-	hud_boss_name.add_theme_constant_override("outline_size", 6)
+	# boss name and bar: hudfx dresses and places them when the boss arrives
+	hud_boss_name = UI.label("", 26, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
 	hud_boss_name.visible = false
 	ui.add_child(hud_boss_name)
 	hud_boss = ProgressBar.new()
-	hud_boss.position = Vector2(W * 0.5 - 300, H - 64)
 	hud_boss.custom_minimum_size = Vector2(600, 24)
 	hud_boss.show_percentage = false
-	hud_boss.add_theme_stylebox_override("fill", HudSkin.box(Pal.pick("bad", UI.RED), UI.INK, 8, 2, 0))
-	hud_boss.add_theme_stylebox_override("background", HudSkin.box(Color(0, 0, 0, 0.55), UI.INK, 8, 2, 0))
+	hud_boss.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud_boss.visible = false
 	ui.add_child(hud_boss)
-	# banner
-	banner = UI.label("", 44, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
-	banner.custom_minimum_size = Vector2(1000, 0)
-	banner.position = Vector2(W * 0.5 - 500, H * 0.38)
-	banner.add_theme_color_override("font_outline_color", UI.INK)
-	banner.add_theme_constant_override("outline_size", 14)
+	# banner: the title line; hudfx lays the lacquer band behind it and the second line under it
+	banner = UI.label("", 44, UI.PAPER_LIGHT, HORIZONTAL_ALIGNMENT_CENTER, false)
+	UI.misprint(banner, UI.RED)
 	banner.visible = false
 	ui.add_child(banner)
 	# bark panel
@@ -3233,10 +3443,10 @@ func _build_hud() -> void:
 	if tide_mode:
 		ready_btn = UI.button(Loc.t("btn_ready"), func():
 			if phase == "prep" and state == "play":
-				_set_phase("rise"), Vector2(210, 72 if touchy else 52))
+				_set_phase("rise"), Vector2(210, 72 if touchy else 56))
 		# on touch screens the bottom belongs to the thumbs and the dialogue box, so the button sits under the phase panel
-		HudSkin.button(ready_btn)
-		ready_btn.position = Vector2(W * 0.5 - 105, 136) if touchy else Vector2(W - 240, H - 76)
+		HudSkin.button(ready_btn, "primary")
+		ready_btn.position = Vector2(W * 0.5 - 105, 96) if touchy else Vector2(W - 222, H - 68)
 		ready_btn.visible = false
 		ui.add_child(ready_btn)
 	# touch controls
@@ -3250,60 +3460,364 @@ func _build_hud() -> void:
 	if WW > W or WH > H:
 		var mm := Minimap.new()
 		mm.run = self
-		mm.position = Vector2(16, 108)
+		mm.position = Vector2(17, 119)   # its frame lines up with the hero plate
+		mm.frame = HudSkin.box(Color(UI.HUD_BG, 0.82), Color(UI.GOLD, 0.85), 8, 2, 0)
 		mm.size = Vector2(224, 224.0 * WH / WW)
 		mm.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ui.add_child(mm)
+		hud_map = mm
 	# troop commands (keys 1 2 3)
 	if army:
-		var cr := VBoxContainer.new()
-		cr.add_theme_constant_override("separation", 6)
-		cr.position = Vector2(W - 196, 142)
-		for c in [["follow", "1 "], ["hold", "2 "], ["charge", "3 "]]:
-			var cmd: String = c[0]
-			var b := UI.button(c[1] + Loc.t("cmd_" + cmd), func(): _command(cmd), Vector2(180, 64 if touchy else 48))
-			b.add_theme_font_size_override("font_size", 19)
-			b.set_meta("cmd", cmd)
-			HudSkin.button(b)
-			b.focus_mode = Control.FOCUS_NONE
-			cr.add_child(b)
-			hud_cmd.append(b)
-		ui.add_child(cr)
-		hud_allies = UI.label("", 20, UI.PAPER, HORIZONTAL_ALIGNMENT_RIGHT, false)
-		hud_allies.add_theme_font_override("font", UI.FONT_STRONG)
-		_refresh_cmd_buttons()
-	hud_rule = UI.label("", 16, UI.GOLD, HORIZONTAL_ALIGNMENT_RIGHT, false)
-	hud_rule.add_theme_font_override("font", UI.FONT_STRONG)
-	hud_rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud_rule.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # long objective lines must not cover the phase panel
-	hud_rule.custom_minimum_size = Vector2(280, 0)
-	var info := VBoxContainer.new()
-	info.alignment = BoxContainer.ALIGNMENT_END
-	info.add_theme_constant_override("separation", 2)
-	info.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if hud_allies:
-		var ally_row := HBoxContainer.new()
-		ally_row.alignment = BoxContainer.ALIGNMENT_END
-		ally_row.add_theme_constant_override("separation", 6)
-		ally_row.add_child(HudSkin.icon("shield", 26.0))
-		ally_row.add_child(hud_allies)
-		info.add_child(ally_row)
-	info.add_child(hud_rule)
-	hud_info = HudSkin.plate(info)
-	hud_info.position = Vector2(W - 380, 10)
-	hud_info.custom_minimum_size = Vector2(180, 0)
-	ui.add_child(hud_info)
+		_build_orders()
+		hud_allies = UI.label("", 20, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
+		hud_allies.add_theme_font_override("font", _strong())
+		var widest := "88   %s: 100%%" % Loc.t("hud_morale")
+		var px := UI.fs(20)
+		while px > 18 and _strong().get_string_size(widest, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > 246.0:
+			px -= 1   # the plate keeps to 304, clear of the phase plate
+		hud_allies.add_theme_font_size_override("font_size", px)
+	_build_goal_plate()
 	# pause button
-	var pb := UI.button("II", func(): _open_pause(), Vector2(72, 64) if touchy else Vector2(52, 44))
-	HudSkin.button(pb)
-	pb.position = Vector2(W - 92, 8) if touchy else Vector2(W - 72, 12)
-	ui.add_child(pb)
+	hud_pause = UI.button("II", func(): _open_pause(), Vector2(72, 64) if touchy else Vector2(56, 56))
+	HudSkin.button(hud_pause, "block")
+	hud_pause.position = Vector2(W - 84, 8) if touchy else Vector2(W - 68, 8)
+	ui.add_child(hud_pause)
 	# All HUD texts share z 1: they sit after every plate, icon and bar, so the glyph quads of the whole HUD batch into one or two draws
 	# instead of being split by each plate and icon between them.
 	HudSkin.flush()
-	for l in [hud_hp_text, hud_merit, hud_stakes, hud_cycle, hud_phase, hud_hint, hud_boss_name, banner, tut_lbl, bark_text, hud_allies, hud_rule, hud_ready]:
+	for l in [hud_hp_text, hud_merit, hud_stakes, hud_cycle, hud_phase, hud_hint, hud_boss_name, banner, tut_lbl, bark_text, hud_allies, hud_rule, hud_side, hud_ready]:
 		if l:
 			l.z_index = 1
+	hudfx = HudFx.new()
+	hud.add_child(hudfx)
+	hudfx.setup(self)
+
+
+func _strong() -> Font:
+	return Access.font(UI.FONT_STRONG, "strong")
+
+
+## SemiBold with less air above and below: the plate's rows are as tall as their icons. For numbers only.
+func _tight() -> Font:
+	var f := FontVariation.new()
+	f.base_font = _strong()
+	f.spacing_top = -3
+	f.spacing_bottom = -3
+	return f
+
+
+## Red fill of the health and boss bars: a light line along the top in the default palette only.
+func _bad_fill() -> StyleBox:
+	var c: Color = Pal.pick("bad", UI.RED)
+	return HudSkin.bar_fill(c, UI.RED_LIGHT if c == UI.RED else Color.TRANSPARENT)
+
+
+func _bar(size: Vector2, fill: StyleBox, track: StyleBox) -> ProgressBar:
+	var b := ProgressBar.new()
+	b.custom_minimum_size = size
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.show_percentage = false
+	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_theme_stylebox_override("fill", fill)
+	b.add_theme_stylebox_override("background", track)
+	return b
+
+
+func _track() -> StyleBox:
+	return HudSkin.box(Color(0, 0, 0, 0.55), UI.INK, 8, 2, 0)
+
+
+func _hud_row(gap: int) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", gap)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return h
+
+
+## A small drawn piece: `paint` gets the control.
+func _hud_mark(size: Vector2, paint: Callable) -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = size
+	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.draw.connect(paint.bind(c))
+	return c
+
+
+## P1, top left: health, special and the counters.
+func _build_hero_plate() -> void:
+	var top := VBoxContainer.new()
+	top.add_theme_constant_override("separation", 2)
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var hp_row := _hud_row(8)
+	hp_row.add_child(HudSkin.icon("heart", 26.0))
+	hud_hp = _bar(Vector2(240, 24), _bad_fill(), StyleBoxEmpty.new())
+	hud_ghost = _bar(Vector2.ZERO, HudSkin.box(UI.RED_LIGHT, UI.INK, 8, 2, 0), _track())
+	hud_ghost.show_behind_parent = true
+	UI.full(hud_ghost)
+	hud_hp.add_child(hud_ghost)
+	var ticks := _hud_mark(Vector2.ZERO, func(c: Control):
+		if HudSkin.map_ready():
+			for i in 3:
+				HudSkin.fill_rect(c, Rect2(roundf(c.size.x * 0.25 * (i + 1)) - 1.0, 2.0, 2.0, c.size.y - 4.0), Color(UI.HUD_BG, 0.5)))
+	UI.full(ticks)
+	hud_hp.add_child(ticks)
+	hp_row.add_child(hud_hp)
+	hud_hp_text = UI.label("", 22, UI.PAPER, HORIZONTAL_ALIGNMENT_RIGHT, false)
+	hud_hp_text.add_theme_font_override("font", _tight())
+	hud_hp_text.custom_minimum_size.x = 48
+	hp_row.add_child(hud_hp_text)
+	top.add_child(hp_row)
+	var sp_row := _hud_row(8)
+	hud_star = _hud_mark(Vector2(26, 24), func(c: Control):
+		var on := CL.meter_full(meter)
+		if not HudSkin.draw_sprite(c, "drum", Rect2(1, 0, 24, 24), UI.GOLD_LIGHT if on else Color(UI.GOLD, 0.4)):
+			c.draw_circle(Vector2(13, 12), 10.0, UI.GOLD_LIGHT if on else Color(UI.GOLD, 0.4)))
+	sp_row.add_child(hud_star)
+	hud_meter = _bar(Vector2(240, 20), HudSkin.bar_fill(UI.GOLD), _track())
+	hud_meter.max_value = CL.METER_MAX
+	hud_ready = UI.label("", 16, UI.INK, HORIZONTAL_ALIGNMENT_CENTER, false)
+	hud_ready.add_theme_font_override("font", _strong())
+	hud_ready.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	UI.full(hud_ready)
+	hud_ready.grow_vertical = Control.GROW_DIRECTION_BOTH
+	hud_ready.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud_ready.visible = false
+	hud_meter.add_child(hud_ready)
+	sp_row.add_child(hud_meter)
+	hud_warn_slot = _hud_mark(Vector2(48, 24), func(_c: Control): pass)
+	sp_row.add_child(hud_warn_slot)
+	top.add_child(sp_row)
+	var stats := MarginContainer.new()
+	stats.add_theme_constant_override("margin_top", 4)
+	stats.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var row := _hud_row(10)
+	stats.add_child(row)
+	top.add_child(stats)
+	var merit_box := HudSkin.stat("coin", UI.GOLD)
+	hud_stakes_box = HudSkin.stat("stake")
+	hud_merit = merit_box.get_meta("value")
+	hud_merit.custom_minimum_size.x = 40
+	hud_stakes = hud_stakes_box.get_meta("value")
+	for l: Label in [hud_merit, hud_stakes]:
+		l.add_theme_font_override("font", _tight())
+	hud_cycle = UI.label("", 18, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
+	for n: Control in [merit_box, hud_stakes_box, hud_cycle]:
+		row.add_child(n)
+	hud_top = HudSkin.plate(top, "rim")
+	hud_top.position = Vector2(12, 8)
+	hud_top.resized.connect(func():  # big text or a second player: the map makes room
+		if hud_map != null:
+			hud_map.position.y = maxf(119.0, hud_top.position.y + hud_top.size.y + 13.0))
+	hud_top.minimum_size_changed.connect(hud_top.reset_size, CONNECT_DEFERRED)  # and it shrinks back
+	ui.add_child(hud_top)
+
+
+## P2, top centre: the phase, then the wave coins and (tide levels) the tide gauge.
+func _build_phase_plate() -> void:
+	var tb := VBoxContainer.new()
+	tb.custom_minimum_size = Vector2(440, 0)
+	tb.add_theme_constant_override("separation", 4)
+	tb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud_phase = UI.label("", 26, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER, false)
+	var face := UI.title_font().duplicate() as FontVariation
+	face.spacing_glyph = 1
+	hud_phase.add_theme_font_override("font", face)
+	tb.add_child(hud_phase)
+	hud_tide = _bar(Vector2(240, 20), HudSkin.bar_fill(Color("3b6fb5")), _track())
+	hud_tide.max_value = 1.0
+	hud_tide.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var line := _hud_mark(Vector2.ZERO, func(c: Control):  # above this water no stake can be planted
+		if HudSkin.map_ready():
+			HudSkin.fill_rect(c, Rect2(roundf(c.size.x * STAKE_LINE) - 1.0, 2.0, 2.0, c.size.y - 4.0), UI.GOLD))
+	UI.full(line)
+	hud_tide.add_child(line)
+	hud_crest = _hud_mark(Vector2(14, 16), func(c: Control):
+		HudSkin.draw_sprite(c, "crest", Rect2(0, 0, 14, 16), Color.WHITE, phase == "ebb"))
+	hud_crest.visible = false
+	hud_tide.add_child(hud_crest)
+	hud_pips = WavePips.new()
+	hud_pips.setup(cycles, mode.has("boss") and not short)
+	hud_pips.visible = not endless and cycles > 1 and cycles <= 6
+	hud_pips.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var row := _hud_row(16)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.custom_minimum_size.y = 20
+	row.visible = tide_mode or hud_pips.visible
+	if tide_mode:
+		row.add_child(hud_tide)
+	row.add_child(hud_pips)
+	tb.add_child(row)
+	hud_tb = HudSkin.plate(tb, "rim")
+	hud_tb.position = Vector2(W * 0.5 - 232, 8)
+	if not (Access.high_contrast() or Access.dyslexia()):
+		hud_tb.draw.connect(func():  # two gold studs on the rim
+			for x: float in [0.0, hud_tb.size.x]:
+				HudSkin.draw_sprite(hud_tb, "loz", Rect2(x - 6.0, hud_tb.size.y * 0.5 - 6.0, 12, 12), UI.GOLD))
+	ui.add_child(hud_tb)
+
+
+## P4, top right: allies, the episode's rule, the side goal.
+func _build_goal_plate() -> void:
+	var info := VBoxContainer.new()
+	info.add_theme_constant_override("separation", 4)
+	info.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if hud_allies:
+		var ally_row := _hud_row(6)
+		ally_row.add_child(HudSkin.icon("shield", 26.0))
+		ally_row.add_child(hud_allies)
+		info.add_child(ally_row)
+	hud_rule = UI.label("", 18, UI.GOLD_LIGHT)
+	hud_side = UI.label("", 18, UI.PAPER)
+	for l: Label in [hud_rule, hud_side]:
+		l.add_theme_font_override("font", _strong())
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	info.add_child(hud_rule)
+	var line_h := ceilf(_strong().get_height(hud_side.get_theme_font_size("font_size")))
+	hud_side_pip = _hud_mark(Vector2(18, line_h), func(c: Control):  # beside the first line, however many follow
+		var y := roundf((c.size.y - 18.0) * 0.5)
+		if not HudSkin.draw_sprite(c, "loz_done" if _side_ok else "loz_open", Rect2(0, y, 18, 18), Color.WHITE if _side_ok else UI.GOLD):
+			c.draw_arc(Vector2(9, y + 9.0), 6.0, 0.0, TAU, 4, UI.JADE_LIGHT if _side_ok else UI.GOLD, 2.0))
+	hud_side_pip.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	var side_row := _hud_row(6)
+	side_row.add_child(hud_side_pip)
+	side_row.add_child(hud_side)
+	side_row.visible = false
+	info.add_child(side_row)
+	hud_info = HudSkin.plate(info, "rim")
+	hud_info.position = Vector2(W - 76.0 - 180.0, 8)
+	hud_info.custom_minimum_size = Vector2(180, 0)
+	ui.add_child(hud_info)
+
+
+## P6: three order blocks under the goals (keys 1 2 3).
+func _build_orders() -> void:
+	var cr := VBoxContainer.new()
+	cr.add_theme_constant_override("separation", 12 if hud_touchy else 8)
+	cr.position = Vector2(W - 192, 96)
+	cr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var font := _strong()
+	var size := UI.fs(20)
+	var wide := 0.0
+	while true:  # as wide as the longest order with its tick, so the column never changes width
+		wide = 0.0
+		for cmd: String in ["follow", "hold", "charge"]:
+			wide = maxf(wide, font.get_string_size("✔ 1 " + Loc.t("cmd_" + cmd), HORIZONTAL_ALIGNMENT_LEFT, -1, size).x + 34.0)
+		if wide <= 180.0 or size <= 18:
+			break
+		size -= 1
+	for c: Array in [["follow", "1 "], ["hold", "2 "], ["charge", "3 "]]:
+		var cmd: String = c[0]
+		var b := UI.button(c[1] + Loc.t("cmd_" + cmd), func(): _command(cmd), Vector2(maxf(180.0, wide), 64 if hud_touchy else 56))
+		b.add_theme_font_size_override("font_size", size)
+		b.set_meta("cmd", cmd)
+		b.set_meta("label", b.text)
+		b.toggle_mode = true
+		HudSkin.button(b, "block")
+		b.focus_mode = Control.FOCUS_NONE
+		cr.add_child(b)
+		hud_cmd.append(b)
+	cr.resized.connect(func(): cr.position.x = W - 12.0 - cr.size.x)
+	ui.add_child(cr)
+	_refresh_cmd_buttons()
+
+
+## The one tween of a HUD piece: a new one replaces the running one.
+func _hud_tween(c: Control) -> Tween:
+	var old: Tween = _hud_tw.get(c)
+	if old != null:
+		old.kill()
+	var tw := c.create_tween()
+	_hud_tw[c] = tw
+	return tw
+
+
+## Something was earned: the mark lands like a seal.
+func _stamp(c: Control, from := 1.6, sec := 0.22) -> void:
+	if Access.reduce_motion():
+		return
+	c.offset_transform_enabled = true
+	c.offset_transform_pivot_ratio = Vector2(0.5, 0.5)
+	c.offset_transform_scale = Vector2(from, from)
+	_hud_tween(c).tween_property(c, "offset_transform_scale", Vector2.ONE, sec).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## The plates arrive once, one after the other.
+func _hud_enter() -> void:
+	var still := Access.reduce_motion()
+	var i := 0
+	for p: Control in [hud_top, hud_tb, hud_info, hud_pause]:
+		p.modulate.a = 0.0
+		var tw := _hud_tween(p).set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		var wait := 0.0 if still else 0.03 * i
+		tw.tween_property(p, "modulate:a", 1.0, 0.12 if still else UI.T_BASE).set_delay(wait)
+		if not still:
+			p.offset_transform_enabled = true
+			p.offset_transform_position = Vector2(0, -12)
+			tw.tween_property(p, "offset_transform_position", Vector2.ZERO, UI.T_BASE).set_delay(wait)
+		i += 1
+
+
+## Sets a wrapped goal line and makes it only as wide as its text needs.
+func _goal_line(l: Label, text: String, limit: float) -> void:
+	if l.text == text:
+		return
+	l.text = text
+	var need := l.get_theme_font("font").get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x + 2.0
+	var wide := minf(limit, ceilf(need / 20.0) * 20.0)  # in steps, so a counting number does not shake the plate
+	l.custom_minimum_size.x = wide
+	l.size = Vector2(wide, 0.0)
+	l.get_line_count()  # shape at this width before the plate measures the height
+	l.update_minimum_size()
+
+
+## The rule and the side goal, 10 times a second; the order buttons follow the height of the plate.
+func _update_goals() -> void:
+	var rt := str(rule.hud_text()) if rule != null and rule.has_method("hud_text") else ""
+	var st := str(side.hud_text()) if side != null and side.has_method("hud_text") else ""
+	_goal_line(hud_rule, rt, 280.0)
+	_goal_line(hud_side, st, 256.0)
+	hud_rule.visible = rt != ""
+	(hud_side.get_parent() as Control).visible = st != ""
+	var ok: bool = st != "" and side.has_method("done") and side.done()
+	if ok != _side_ok:
+		_side_ok = ok
+		hud_side.add_theme_color_override("font_color", UI.JADE_LIGHT if ok else UI.PAPER)
+		hud_side_pip.queue_redraw()
+		if ok:
+			_stamp(hud_side_pip)
+	hud_info.visible = rt != "" or st != "" or hud_allies != null
+	hud_info.size = hud_info.get_combined_minimum_size()  # fit the new text before aligning it
+	hud_info.position.x = W - (92.0 if hud_touchy else 76.0) - hud_info.size.x
+	if not hud_cmd.is_empty():  # the order buttons move down under a tall objective panel
+		(hud_cmd[0].get_parent() as Control).position.y = maxf(96.0, hud_info.position.y + hud_info.size.y + 8.0)
+		if str(army.get("mode")) != _cmd_mode:  # the army changed its order by itself
+			_refresh_cmd_buttons()
+
+
+## Health changed: the part just lost stays for a moment, then runs out.
+func _ghost_step() -> void:
+	if player.hp < hud_ghost.value and not Access.reduce_motion():
+		var tw := _hud_tween(hud_ghost)
+		tw.tween_interval(0.25)
+		tw.tween_property(hud_ghost, "value", player.hp, 0.32).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	else:
+		if _hud_tw.has(hud_ghost):
+			(_hud_tw[hud_ghost] as Tween).kill()
+		hud_ghost.value = player.hp
+
+
+## A wave was won: its coin lands.
+func _update_pips() -> void:
+	var won := hud_pips.now >= 0 and cycle > hud_pips.now
+	hud_pips.now = cycle
+	hud_pips.queue_redraw()
+	if not won or not hud_pips.visible:
+		return
+	Sfx.play("stake", 0.6, 1.2)
+	if not Access.reduce_motion():
+		hud_pips.pop = 1.6
+		_hud_tween(hud_pips).tween_property(hud_pips, "pop", 1.0, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func _update_hud() -> void:
@@ -3311,26 +3825,25 @@ func _update_hud() -> void:
 	var texts_due := now - _hud_text_ms >= 100  # joining and formatting strings 10 times a second is enough
 	if texts_due:
 		_hud_text_ms = now
-	if hud_rule and texts_due:
-		var parts_t: Array = []
-		for m in [rule, side]:
-			if m != null and m.has_method("hud_text"):
-				var ht := str(m.hud_text())
-				if ht != "":
-					parts_t.append(ht)
-		hud_rule.text = "\n".join(parts_t)
-		hud_rule.visible = hud_rule.text != ""
-		hud_info.visible = hud_rule.visible or hud_allies != null
-		hud_info.size = hud_info.get_combined_minimum_size()  # fit the new text before aligning it
-		hud_info.position.x = W - (104.0 if hud_touchy else 84.0) - hud_info.size.x  # right-aligned next to the pause button
-		if not hud_cmd.is_empty():  # the order buttons move down under a tall objective panel
-			(hud_cmd[0].get_parent() as Control).position.y = maxf(142.0, hud_info.position.y + hud_info.size.y + 6.0)
+	if texts_due:
+		if hud_allies:  # before the goals: they fit the plate to this text
+			var t := "%d" % army.alive_count()
+			if squads and not tide_mode and not enemies.is_empty():
+				t += "   %s: %d%%" % [Loc.t("hud_morale"), int(round(squads.morale() * 100.0))]
+			hud_allies.text = t
+		_update_goals()
+		if WW > W or WH > H:
+			_note_hud_rects()
+	if hud_pips.now != cycle:
+		_update_pips()
 	hud_hp.max_value = player.max_hp
+	hud_ghost.max_value = player.max_hp
 	hud_hp.value = player.hp
 	var hp_i := ceili(player.hp)
 	if hp_i != _hud_hp_i:   # only touch a Label when its number changed
 		_hud_hp_i = hp_i
 		hud_hp_text.text = "%d" % hp_i
+		_ghost_step()
 	var hp_tint := Color.WHITE
 	if player.hp < player.max_hp * LOW_HP:  # danger: a colour change only
 		if Access.reduce_motion():
@@ -3339,21 +3852,25 @@ func _update_hud() -> void:
 			var glow := 1.0 + 0.6 * (0.5 + 0.5 * sin(now * 0.01))
 			hp_tint = Color(glow, glow, glow)
 	hud_hp.modulate = hp_tint
+	hudfx.set_low(player.hp < player.max_hp * LOW_HP)
 	if run_merit != _hud_merit_i:
+		if _hud_merit_i >= 0 and run_merit > _hud_merit_i:
+			hudfx.bump_merit()
 		_hud_merit_i = run_merit
 		hud_merit.text = str(run_merit)
-	if hud_allies and texts_due:
-		var t := "%d" % army.alive_count()
-		if squads and not tide_mode and not enemies.is_empty():
-			t += "   %s: %d%%" % [Loc.t("hud_morale"), int(round(squads.morale() * 100.0))]
-		hud_allies.text = t
 	var mi := int(meter)
 	if mi != _meter_i:
+		var was_full := CL.meter_full(_meter_i)
 		_meter_i = mi
 		hud_meter.value = meter
 		hud_meter.modulate = Color.WHITE
 		if touch:
 			touch.set("special_ready", CL.meter_full(meter))
+			touch.set("special_fill", meter / CL.METER_MAX)
+		if CL.meter_full(meter) != was_full:
+			hud_star.queue_redraw()
+			if not was_full:
+				_stamp(hud_star)
 	if CL.meter_full(meter):  # ready pulse: a colour change only, nothing is redrawn
 		var pulse := 1.0 if Access.reduce_motion() else 1.0 + 0.35 * (0.5 + 0.5 * sin(now * 0.008))
 		hud_meter.modulate = Color(pulse, pulse, pulse)
@@ -3362,21 +3879,33 @@ func _update_hud() -> void:
 		var ready_text := Loc.t("cmb_hud_ready")
 		if not hud_touchy:  # touch players tap the button, there is no key to name
 			ready_text += " [%s]" % _special_key()
-		hud_ready.text = ready_text
+		if hud_ready.text != ready_text:
+			hud_ready.text = ready_text
+			var rs := UI.fs(16)
+			if hud_ready.get_theme_font("font").get_string_size(ready_text, HORIZONTAL_ALIGNMENT_LEFT, -1, rs).x > 232.0:
+				rs = 16
+			hud_ready.add_theme_font_size_override("font_size", rs)
 	hud_ready.visible = full
 	hud_stakes_box.visible = tide_mode
 	var stk := stakes_left * 1000 + _stake_cap()
 	if stk != _hud_stakes_i:
 		_hud_stakes_i = stk
 		hud_stakes.text = "%d/%d" % [stakes_left, _stake_cap()]
-	hud_tide.value = tide
+	if tide_mode and hud_tide.value != tide:
+		hud_tide.value = tide
+		hud_crest.position = Vector2(clampf(hud_tide.value * hud_tide.size.x - 7.0, 0.0, maxf(0.0, hud_tide.size.x - 14.0)), 2.0)
 	if boss and is_instance_valid(boss):
 		hud_boss.max_value = boss.max_hp
 		hud_boss.value = boss.hp
+		hudfx.boss_see_through(player.get_global_transform_with_canvas().origin, (boss as Node2D).get_global_transform_with_canvas().origin)
 	if phase != _prev_phase:
 		_prev_phase = phase
 		_refresh_phase_label()
+		hud_crest.visible = phase == "rise" or phase == "ebb"
+		hud_crest.queue_redraw()
 	tut_box.visible = tut >= 0
+	if tut < 0:
+		_tut_shown = -99
 	if touch:
 		touch.set("tut_step", tut)  # the control of the current practice step is ringed
 	# controls practice: no dialogue box or Ready button on top of the instructions (the tide waits too)
@@ -3387,9 +3916,10 @@ func _update_hud() -> void:
 		var ready_on := state == "play" and phase == "prep" and tut < 0
 		if ready_btn.visible != ready_on:
 			ready_btn.visible = ready_on
-	var hinted := hud_hint_plate != null and hud_hint_plate.visible
-	if ready_btn and hud_touchy:  # the Ready button makes room for the hint plate
-		ready_btn.position.y = maxf(136.0, hud_hint_plate.position.y + hud_hint_plate.size.y + 6.0) if hinted and hud_hint_plate != null else 136.0
+	var hinted := hud_hint_plate.visible
+	if ready_btn and hud_touchy:  # under the phase panel, or under the hint strip
+		var over := hud_hint_plate if hinted else hud_tb
+		ready_btn.position.y = over.position.y + over.size.y + 8.0
 	if texts_due and Fx.main != null and Fx.main.get("toast_box") != null:  # toasts go under the phase panel (and the coach)
 		var under := hud_tb.position.y + hud_tb.size.y
 		if hinted:
@@ -3398,47 +3928,110 @@ func _update_hud() -> void:
 			under = tut_box.position.y + tut_box.size.y
 		elif hud_touchy and ready_btn != null and ready_btn.visible:
 			under = ready_btn.position.y + ready_btn.size.y
+		if hudfx.band != null and hudfx.band.visible:
+			under = maxf(under, hudfx.band.position.y + hudfx.band.size.y)
 		(Fx.main.toast_box as Control).offset_top = maxf(96.0, under + 8.0)
+	var hint_key := ""
 	if tut >= 0:
-		var sfx := "_t" if hud_touchy else ""  # touch players get touch wording, not keyboard keys
-		tut_lbl.text = Loc.t("tut_move" + sfx) if tut == 0 else (Loc.t("tut_attack" + sfx).replace("{n}", str(maxi(0, 3 - tut_atk))) if tut == 1 else Loc.t("tut_dash" + sfx))
+		var card := (tut * 10 + maxi(0, 3 - tut_atk)) * 2 + int(pad_last)
+		if card != _tut_shown:
+			_refresh_tut(card)
 		hud_hint.text = ""
 	elif tide_mode and phase == "prep":
+		hint_key = "prep"
 		hud_hint.text = Loc.t("hint_prep_t" if hud_touchy else "hint_prep") + "  (%ds)" % int(ceil(phase_dur - phase_t))
 	elif tide_mode and phase == "rise":
+		hint_key = "rise"
 		hud_hint.text = Loc.t("hint_rise")
 	elif tide_mode and phase == "high":
+		hint_key = "high"
 		hud_hint.text = Loc.t("hint_high")
 	elif tide_mode and phase == "ebb":
+		hint_key = "ebb"
 		hud_hint.text = Loc.t("hint_ebb") + "  (%ds)" % int(ceil(phase_dur - phase_t))
-	elif wave_hint and cycle == 0:
-		hud_hint.text = Loc.t("hint_waves_t") if hud_touchy else Loc.t("hint_waves_k").replace("{key}", _special_key())
+	elif wave_hint and cycle == 0 and not _toast_up():  # a message takes its place, so the fight is not covered twice
+		hint_key = "waves"
+		if texts_due or _hint_key != "waves":
+			hud_hint.text = _hint_glue(Loc.t("hint_waves_t") if hud_touchy else Loc.t("hint_waves_k").replace("{key}", _special_key()))
 	else:
 		hud_hint.text = ""
-	if hud_hint_plate != null:
-		var shown := hud_hint.text != ""
-		if shown and (texts_due or not hud_hint_plate.visible):
-			_place_hint()
-		hud_hint_plate.visible = shown
+	var shown := hint_key != ""
+	if shown and (texts_due or not hud_hint_plate.visible):
+		_place_hint()
+	hud_hint_plate.visible = shown
+	if hint_key != _hint_key:
+		_hint_key = hint_key
+		if shown:
+			hud_hint_plate.modulate.a = 0.0
+			_hud_tween(hud_hint_plate).tween_property(hud_hint_plate, "modulate:a", 1.0, 0.12)
 
 
-## Touch hint plate: under the phase panel, right of the minimap, left of the order buttons and the objective panel.
+func _toast_up() -> bool:
+	return Fx.main != null and Fx.main.get("toast_box") != null and (Fx.main.toast_box as Control).get_child_count() > 0
+
+
+## Hint strip: always centred, under the phase panel or, when that saves a line, under the hero plate too.
+## Clear of the minimap, the order buttons and the objective panel; the lines are about equally long.
 func _place_hint() -> void:
-	var top := hud_tb.position.y + hud_tb.size.y + 6.0
-	var x0 := 252.0
-	var x1 := W - 204.0
+	var text := hud_hint.text
+	if text.ends_with("s)") and text.contains("  ("):   # a countdown must not shake the strip
+		text = text.left(text.rfind("  (")) + "  (88s)"
+	var font := hud_hint.get_theme_font("font")
+	var first := hud_tb.position.y + hud_tb.size.y + 6.0
 	var plate := hud_top.size.max(hud_top.get_combined_minimum_size())  # the size may lag a frame behind the health text
-	if hud_top.position.y + plate.y > top:
-		x0 = maxf(x0, hud_top.position.x + plate.x + 8.0)
-	if hud_info.visible and hud_info.position.y + hud_info.size.y > top:
-		x1 = minf(x1, hud_info.position.x - 8.0)
-	var width := minf(640.0, x1 - x0)
-	hud_hint.custom_minimum_size.x = width - 24.0  # the plate's margins
-	hud_hint.size = Vector2(width - 24.0, 0.0)  # wrap at this width before the plate measures the height
-	hud_hint.get_line_count()                   # shape now: a label not yet laid out would report one letter per line
+	var tops: Array[float] = [first, maxf(first, hud_top.position.y + plate.y + 8.0)]
+	var rooms: Array[float] = []
+	for top in tops:
+		var x0 := 252.0
+		var x1 := W - 204.0
+		if hud_top.position.y + plate.y > top:
+			x0 = maxf(x0, hud_top.position.x + plate.x + 8.0)
+		if hud_info.visible and hud_info.position.y + hud_info.size.y > top:
+			x1 = minf(x1, hud_info.position.x - 8.0)
+		if not hud_cmd.is_empty():
+			x1 = minf(x1, (hud_cmd[0].get_parent() as Control).position.x - 8.0)
+		rooms.append(minf(640.0 if hud_touchy else 560.0, 2.0 * minf(W * 0.5 - x0, x1 - W * 0.5)) - 24.0)   # 24: the plate's margins
+	var key := "%s|%s|%s" % [text, tops, rooms]
+	if key == _hint_fit:
+		return
+	_hint_fit = key
+	var full := UI.fs(28 if hud_touchy else 22)
+	var least := 28 if hud_touchy else UI.fs(20)
+	var line_h := font.get_height(full)
+	var best := INF
+	var pick := [first, rooms[0], full, 1]
+	for i in tops.size():
+		for size in range(full, mini(full, least) - 1, -1):   # a little smaller only when that saves a line
+			var n := _hint_lines(font, text, rooms[i], size)
+			if tops[i] + n * line_h < best - 1.0:
+				best = tops[i] + n * line_h
+				pick = [tops[i], rooms[i], size, n]
+	var width: float = pick[1]
+	var px: int = pick[2]
+	while width > 180.0 and _hint_lines(font, text, width - 20.0, px) <= int(pick[3]):
+		width -= 20.0
+	hud_hint.add_theme_font_size_override("font_size", px)
+	hud_hint.custom_minimum_size.x = width
+	hud_hint.size = Vector2(width, 0.0)  # wrap at this width before the plate measures the height
+	hud_hint.get_line_count()            # shape now: a label not yet laid out would report one letter per line
 	hud_hint.update_minimum_size()
 	hud_hint_plate.size = Vector2.ZERO
-	hud_hint_plate.position = Vector2(clampf(W * 0.5 - width * 0.5, x0, x1 - width), top)
+	hud_hint_plate.position = Vector2(W * 0.5 - (width + 24.0) * 0.5, pick[0])
+
+
+## Lines `text` takes at `width`; a word wider than that counts as no fit at all.
+static func _hint_lines(font: Font, text: String, width: float, size: int) -> int:
+	for w in text.split(" ", false):
+		if font.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > width - 2.0:
+			return 99
+	return roundi(font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, width - 2.0, size).y / font.get_height(size))
+
+
+## The wave hint breaks after a dot, never before one, and its last part ("1 2 3 orders") stays together.
+static func _hint_glue(text: String) -> String:
+	text = text.replace(" · ", "\u00a0· ")
+	var cut := text.rfind("· ") + 2
+	return text.left(cut) + text.substr(cut).replace(" ", "\u00a0") if cut > 1 else text
 
 
 ## The key the special is really bound to right now (the player may have rebound it); on a gamepad, its button or RT.
@@ -3455,14 +4048,26 @@ func _special_key() -> String:
 
 
 func _refresh_phase_label() -> void:
+	var text := ""
 	if endless:
-		hud_phase.text = Loc.t("endless_wave") % (cycle + 1)
+		text = Loc.t("endless_wave") % (cycle + 1)
 		if tide_mode:
-			hud_phase.text += "  •  " + Loc.t("phase_" + phase)
+			text += "  •  " + Loc.t("phase_" + phase)
 	elif tide_mode:
-		hud_phase.text = Loc.t("phase_" + phase)
+		text = Loc.t("phase_" + phase)
 	else:
-		hud_phase.text = Loc.t("wave") + " %d/%d" % [mini(cycle + 1, cycles), cycles] if not boss_cycle else Loc.t("phase_boss")
+		text = Loc.t("wave") + " %d/%d" % [mini(cycle + 1, cycles), cycles] if not boss_cycle else Loc.t("phase_boss")
+	if text == hud_phase.text:
+		return
+	var first := hud_phase.text == ""
+	hud_phase.text = text
+	hud_phase.add_theme_color_override("font_color", UI.GOLD_LIGHT if boss_cycle else UI.PAPER)
+	var size := UI.fs(26)
+	while size > 20 and hud_phase.get_theme_font("font").get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > 436.0:
+		size -= 1
+	hud_phase.add_theme_font_size_override("font_size", size)
+	if not first:
+		_stamp(hud_phase, 0.92, UI.T_BASE)
 
 
 func _update_cycle_label() -> void:
@@ -3473,7 +4078,7 @@ func _update_cycle_label() -> void:
 	elif endless:
 		hud_cycle.text = ""
 	elif boss_cycle:
-		hud_cycle.text = Loc.t("phase_boss")
+		hud_cycle.text = ""  # the gold phase title, the lit lozenge and the boss plate say it; the words pushed this plate into the next one
 	else:
 		hud_cycle.text = "%s %d/%d" % [Loc.t("hud_cycle"), cycle + 1, cycles]
 
@@ -3485,21 +4090,14 @@ func _diff_badge() -> String:
 func _show_banner(title: String, sub: String) -> void:
 	if _diff_badge() != "":
 		sub += "   [" + _diff_badge() + "]"
-	banner.text = title + "\n" + sub
-	banner.modulate.a = 0.0
-	banner.visible = true
-	var tw := create_tween()
-	tw.tween_property(banner, "modulate:a", 1.0, 0.4)
-	tw.tween_interval(1.6)
-	tw.tween_property(banner, "modulate:a", 0.0, 0.5)
-	tw.tween_callback(func(): banner.visible = false)
+	hudfx.banner(title, sub.strip_edges())
 
 
 func _show_boss_bar(b: Dictionary) -> void:
-	hud_boss.visible = true
-	hud_boss_name.visible = true
 	hud_boss_name.text = Loc.pick(b.get("name", {"vi": "Tướng địch", "en": "Enemy commander"}))
-	_place_boss_bar()
+	var span := _boss_span()
+	hudfx.boss_place(span.x, span.y)
+	hudfx.boss_show(hud_boss, hud_boss_name)
 	_show_boss_kind()
 	_show_banner(Loc.pick(b.get("name", "")), Loc.t("boss_arrives"))
 	Sfx.play("horn", 1.0, 0.7)
@@ -3529,20 +4127,25 @@ static func boss_kind(data: Dictionary) -> String:
 func _show_boss_kind() -> void:
 	var chip: Label = hud_boss_name.get_node_or_null("Kind")
 	if chip == null:
-		chip = UI.label("", 16, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
+		chip = UI.label("", 18, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
 		chip.name = "Kind"
-		chip.add_theme_stylebox_override("normal", UI.box(UI.PAPER, UI.INK, 8, 2, 4))
+		var face := HudSkin.box(UI.PAPER_LIGHT, UI.INK, 8, 2, 4)
+		if face is HudSkin.AtlasBox:  # long names on phones need the room: a slim label, its face drawn 3 units wider
+			face.content_margin_left = 2.0
+			face.content_margin_right = 2.0
+			face.el = 3.0
+			face.er = 3.0
+		chip.add_theme_stylebox_override("normal", face)
+		HudSkin.flush()
 		hud_boss_name.add_child(chip)
 	var kind := boss_kind(ep)
 	chip.visible = kind != ""
 	if kind == "":
 		return
 	chip.text = "● " + Loc.t("kind_" + kind)
-	chip.add_theme_color_override("font_color", Color({"true": "#3f6b3a", "legend": "#8a5f10", "fiction": "#2b3a67"}[kind]))
+	chip.add_theme_color_override("font_color", {"true": UI.GREEN, "legend": UI.GOLD_TEXT, "fiction": UI.INDIGO}[kind] as Color)
 	chip.reset_size()
-	var tw := hud_boss_name.get_theme_font("font").get_string_size(hud_boss_name.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
-	var cw := hud_boss_name.custom_minimum_size.x
-	chip.position = Vector2(minf((cw + tw) * 0.5 + 12.0, cw - chip.size.x), 2.0)
+	hudfx.boss_fit()   # name and chip as one centred group
 
 
 ## The lines of one bark key in the order they are said. A line with "after": <episode id> is hidden until that
@@ -3581,57 +4184,101 @@ func _open_pause() -> void:
 	var m := Control.new()
 	UI.full(m)
 	var dim := ColorRect.new()
-	dim.color = Color(0, 0, 0, 0.55)
+	dim.color = UI.SCRIM
 	UI.full(dim)
 	m.add_child(dim)
 	var c := CenterContainer.new()
 	UI.full(c)
 	m.add_child(c)
 	var pn := UI.panel()
+	var k := maxf(1.0, UI.fs(20) / 20.0)  # larger text gets wider columns, so the lines break where they do at 100%
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 12)
-	vb.custom_minimum_size = Vector2(380, 0)
-	vb.add_child(UI.label(Loc.t("paused"), 34, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_theme_constant_override("separation", UI.S3)
+	var title := UI.heading(Loc.t("paused").to_upper())
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vb.add_child(UI.misprint(title))
+	vb.add_child(UI.band())
+	var cols := HBoxContainer.new()
+	cols.add_theme_constant_override("separation", UI.S5)
+	vb.add_child(cols)
+	# left: what to do next
+	var left := VBoxContainer.new()
+	left.add_theme_constant_override("separation", UI.S3)
+	left.custom_minimum_size = Vector2(320 * k, 0)
+	cols.add_child(left)
 	var resume := func():
 		m.queue_free()
 		modal = null
 		state = prev
 	_pause_back = resume
-	var resume_btn := UI.button(Loc.t("btn_resume"), resume)
-	vb.add_child(resume_btn)
-	vb.add_child(UI.button(Loc.t("pause_restart"), func():
+	var resume_btn := UI.primary(UI.button_icon("play", Loc.t("btn_resume"), resume, Vector2(0, 64)))
+	resume_btn.add_theme_font_size_override("font_size", maxi(28, UI.fs(22)))
+	left.add_child(resume_btn)
+	left.add_child(UI.button_icon("replay", Loc.t("pause_restart"), func():
 		m.queue_free()
 		modal = null
 		Fx.goto("run", args)))
-	for sl in [["set_music", "music"], ["set_sfx", "sfx"]]:  # sound without leaving the battle
-		var sh := HBoxContainer.new()
-		sh.add_theme_constant_override("separation", 10)
-		var sn := UI.label(Loc.t(sl[0]), 20, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
-		sn.custom_minimum_size = Vector2(110, 0)
-		sh.add_child(sn)
-		var hs := HSlider.new()
-		hs.max_value = 1.0
-		hs.step = 0.05
-		hs.value = float(Save.get_v(sl[1], 0.5))
-		hs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		hs.custom_minimum_size = Vector2(0, 36)
-		hs.value_changed.connect(func(v):
-			Save.set_v(sl[1], v)
-			Sfx.refresh_volume())
-		sh.add_child(hs)
-		vb.add_child(sh)
-	vb.add_child(UI.button(Loc.t("pause_help"), func():
-		Fx.main.toast("%s\n%s\n%s" % [Loc.t("tut_move_t" if hud_touchy else "tut_move"), Loc.t("tut_attack_t" if hud_touchy else "tut_attack").replace("{n}", "3"), Loc.t("tut_dash_t" if hud_touchy else "tut_dash")])))
-	vb.add_child(UI.button(Loc.t("review_cards"), func(): _open_card_review(pn)))
+	left.add_child(UI.button_icon("book", Loc.t("review_cards"), func(): _open_card_review(pn)))
+	left.add_child(_pause_leave_button(m))
+	for b: Control in left.get_children():   # the column ends where the right one does; Resume is the biggest
+		b.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	resume_btn.size_flags_stretch_ratio = 1.25
+	# right: sound, help, controls
+	var right := VBoxContainer.new()
+	right.add_theme_constant_override("separation", UI.S3)
+	right.custom_minimum_size = Vector2(340 * k, 0)
+	cols.add_child(right)
+	right.add_child(UI.heading(Loc.t("pause_sound"), UI.T_H3))
+	right.add_child(_pause_slider(Loc.t("set_music"), "music", k))
+	right.add_child(_pause_slider(Loc.t("set_sfx"), "sfx", k))
 	if helper_avail:
-		var hb: Button = UI.button(Loc.t("helper_on") if helper else Loc.t("helper_off"), func(): pass)
+		var hb := UI.button_icon("lantern", Loc.t("helper_on") if helper else Loc.t("helper_off"), func(): pass)
+		UI.selected(hb, helper)
 		hb.pressed.connect(func():
 			helper = not helper
-			hb.text = Loc.t("helper_on") if helper else Loc.t("helper_off"))
-		vb.add_child(hb)
-	var quit_btn := UI.button(Loc.t("pause_quit"), func(): pass)
-	quit_btn.pressed.connect(func():
-		if quit_btn.get_meta("sure", false):
+			hb.text = Loc.t("helper_on") if helper else Loc.t("helper_off")
+			UI.selected(hb, helper))
+		right.add_child(hb)
+	right.add_child(_pause_controls())
+	var ring: Array[Control] = []  # up / down walk the left column, then the right one, and round again
+	for b: Control in left.get_children() + right.find_children("*", "HSlider", true, false) + right.find_children("*", "Button", false, false):
+		ring.append(b)
+		if b is Button:
+			(b as Button).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var back := Panel.new()   # the sheet's paper lets 3% through: enough to read the HUD in it
+	var solid := UI.box(UI.PAPER_LIGHT, UI.PAPER_LIGHT, UI.R_S, 0, 0)
+	solid.set_expand_margin_all(8.0)
+	back.add_theme_stylebox_override("panel", solid)
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pn.add_child(back)
+	pn.add_child(vb)
+	c.add_child(pn)
+	m.z_index = MODAL_Z  # above the HUD texts, which sit on z 1 so they batch
+	ui.add_child(m)
+	for i in ring.size():
+		ring[i].focus_neighbor_bottom = ring[i].get_path_to(ring[(i + 1) % ring.size()])
+		ring[i].focus_neighbor_top = ring[i].get_path_to(ring[i - 1])
+	modal = m
+	_pause_menu = m
+	resume_btn.grab_focus()  # without a focused button a gamepad cannot move in the menu
+	dim.modulate.a = 0.0
+	dim.create_tween().set_ignore_time_scale(true).tween_property(dim, "modulate:a", 1.0, 0.12)
+	UI.enter(pn)
+	if pn.has_meta("fx_tw"):  # a hit-stop may be running, and the sheet rises slower than a card does
+		(pn.get_meta("fx_tw") as Tween).set_ignore_time_scale(true).set_speed_scale(UI.T_BASE / UI.T_SLOW)
+
+
+## Leaving takes two presses: the first only asks (red edge, warning mark) and is forgotten when the focus moves on.
+func _pause_leave_button(m: Control) -> Button:
+	var b := UI.quiet(UI.button_icon("map", Loc.t("pause_quit"), func(): pass))
+	var icon := b.icon
+	var warn := Access.mark("warn", 28)
+	warn.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	warn.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT, Control.PRESET_MODE_MINSIZE, UI.S4)
+	warn.visible = false
+	b.add_child(warn)
+	b.pressed.connect(func():
+		if b.get_meta("sure", false):
 			m.queue_free()
 			modal = null
 			if endless:
@@ -3640,18 +4287,113 @@ func _open_pause() -> void:
 				Fx.goto(str(args.get("back", "menu")))
 			else:
 				Fx.goto("timeline")
-		else:  # first press asks, second press leaves: no silent loss of a battle
-			quit_btn.set_meta("sure", true)
-			quit_btn.text = Loc.t("pause_confirm"))
-	quit_btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	vb.add_child(quit_btn)
-	pn.add_child(vb)
-	c.add_child(pn)
-	m.z_index = MODAL_Z  # above the HUD texts, which sit on z 1 so they batch
-	ui.add_child(m)
-	modal = m
-	_pause_menu = m
-	resume_btn.grab_focus()  # without a focused button a gamepad cannot move in the menu
+			return
+		b.set_meta("sure", true)  # no silent loss of a battle
+		b.text = Loc.t("pause_confirm")
+		b.icon = null
+		warn.visible = true
+		var face := UI.box(UI.PAPER_LIGHT, UI.RED, UI.R_L, 4, 10)
+		face.content_margin_left = 16.0 + warn.custom_minimum_size.x + (UI.S2 if warn.custom_minimum_size.x > 0.0 else 0)
+		for s: String in ["normal", "hover"]:
+			b.add_theme_stylebox_override(s, face))
+	b.focus_exited.connect(func():
+		if not b.get_meta("sure", false) or not b.is_inside_tree():
+			return
+		b.set_meta("sure", false)
+		b.text = Loc.t("pause_quit")
+		b.icon = icon
+		warn.visible = false
+		UI.quiet(b))
+	return b
+
+
+## Sound without leaving the battle: name, slider, percent. The effects slider plays one sample when it comes to rest.
+func _pause_slider(text: String, key: String, k: float) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	var sn := UI.label(text, 20, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
+	sn.custom_minimum_size = Vector2(96 * k, 0)
+	sn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(sn)
+	var hs := HSlider.new()
+	hs.max_value = 1.0
+	hs.step = 0.05
+	hs.value = float(Save.get_v(key, 0.5))
+	hs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hs.custom_minimum_size = Vector2(0, 56)
+	row.add_child(hs)
+	var pct := UI.label("%d%%" % roundi(hs.value * 100.0), 20, UI.INK, HORIZONTAL_ALIGNMENT_RIGHT, false)
+	pct.custom_minimum_size = Vector2(56 * k, 0)
+	pct.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(pct)
+	var rest := Timer.new()
+	rest.one_shot = true
+	rest.wait_time = 0.25
+	rest.ignore_time_scale = true
+	row.add_child(rest)
+	if key == "sfx":
+		rest.timeout.connect(func(): Sfx.play("good", 0.7))
+	hs.value_changed.connect(func(v: float):
+		Save.set_v(key, v)
+		Sfx.refresh_volume()
+		pct.text = "%d%%" % roundi(v * 100.0)
+		rest.start())  # restarts while the coin still moves
+	return row
+
+
+## How to play, always in view: the keys as bound now (or the gamepad's buttons); on touch the practice sentences.
+func _pause_controls() -> PanelContainer:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", UI.S2)
+	box.add_child(UI.label(Loc.t("pause_help"), UI.T_CAPTION, UI.INK_SOFT))
+	if hud_touchy:
+		for key: String in ["tut_move_t", "tut_attack_t", "tut_dash_t"]:
+			var line := Loc.t(key)
+			line = line.substr(line.find(": ") + 2)  # without "Practice 1/3:" and the count of swings left
+			if line.contains("{n}"):
+				line = line.get_slice(". ", 0) + "."
+			box.add_child(UI.label(line.left(1).to_upper() + line.substr(1), UI.T_CAPTION))
+		return UI.well(box)
+	var data: Dictionary = Keymap.load_saved()
+	var face := UI.box(UI.PAPER_LIGHT, UI.INK, UI.R_S, 2, 0)
+	face.content_margin_left = 9.0
+	face.content_margin_right = 9.0
+	var moves := Loc.pick({"vi": "Di chuyển", "en": "Move"})
+	var hits := Loc.pick({"vi": "Đánh (hoặc chuột trái)", "en": "Attack (or left mouse)"})
+	if pad_last:
+		moves = Keymap.text("km_pad_stick")
+		hits = Keymap.act_label("attack")
+	for line: Array in [[["move_up", "move_left", "move_down", "move_right"], moves], [["attack"], hits], [["dash"], Keymap.act_label("dash")], [["special"], Keymap.act_label("special")]]:
+		var row := HFlowContainer.new()
+		row.add_theme_constant_override("h_separation", 6)
+		row.add_theme_constant_override("v_separation", 4)
+		for a: String in line[0]:
+			var key := ""
+			if pad_last:
+				var btn := Keymap.pad_of(data, a)
+				key = Keymap.pad_name(btn) if btn >= 0 else ""
+			else:
+				var code := Keymap.key_of(data, a, 0)
+				if code == 0:
+					code = Keymap.key_of(data, a, 1)
+				if code != 0:
+					key = str({KEY_UP: "↑", KEY_DOWN: "↓", KEY_LEFT: "←", KEY_RIGHT: "→"}.get(code, Keymap.key_name(code)))
+			if key == "" and pad_last and a == "special":
+				key = "RT"
+			if key == "":
+				continue
+			var chip := PanelContainer.new()
+			chip.custom_minimum_size = Vector2(32, 32)
+			chip.add_theme_stylebox_override("panel", face)
+			var l := UI.label(key, UI.T_CAPTION, UI.INK, HORIZONTAL_ALIGNMENT_CENTER, false)
+			l.add_theme_font_override("font", UI.FONT_STRONG)
+			chip.add_child(l)
+			row.add_child(chip)
+		var what := UI.label(str(line[1]), UI.T_CAPTION, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
+		what.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(what)
+		box.add_child(row)
+	return UI.well(box)
 
 
 func _open_quiz() -> void:
@@ -3775,6 +4517,11 @@ func _end_run(win: bool) -> void:
 		if OS.get_cmdline_user_args().has("--botquit"):  # QA scripts: no need to wait for a timeout
 			get_tree().create_timer(1.0, true, false, true).timeout.connect(get_tree().quit)  # bound to the tree: survives this node
 	state = "end"
+	_seal_t = 0.0
+	if win and boss_dead:   # the line of his fate stays readable; his plate is leaving by itself
+		hudfx.set_low(false)
+	else:
+		hudfx.hide_all()
 	Engine.time_scale = Fx.base_ts
 	if _card_panel != null:  # a rule can end the battle right after a wave
 		_card_panel.queue_free()

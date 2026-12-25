@@ -19,6 +19,7 @@ const KEYLINES := 80     # chips that get an ink keyline (the newest): keeps the
 const PLATES := 6        # numbers that get the red misprint plate (the newest): keeps them under 60 strings
 const WORDS_SHOWN := 2
 const WORD_GAP := 32.0
+const WORD_TOP := 176.0   # from the top of the view: below the plates, with room for a second word above
 const MERGE := 0.25      # seconds between two hits on one id that still add up
 const MERGE_AGE := 0.15
 const SLOT := 14.0
@@ -464,10 +465,22 @@ func _wide(title: bool, text: String, size: int) -> float:
 	return _font(title).get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 
 
+## Words are news: they stay on the screen, below the top plates and left of the order buttons.
+func _in_view(at: Vector2, w: float) -> Vector2:
+	var centre := Vector2(640.0, 360.0)
+	var cam: Variant = run.get("cam") if run != null else null
+	if cam is Camera2D and (cam as Camera2D).is_inside_tree():
+		centre = (cam as Camera2D).get_screen_center_position()
+	var orders: Variant = run.get("hud_cmd") if run != null else null
+	var right := 632.0 - (200.0 if orders is Array and not (orders as Array).is_empty() else 0.0)
+	return Vector2(clampf(at.x, centre.x - 632.0 + w * 0.5, centre.x + right - w * 0.5), maxf(at.y, centre.y - 360.0 + WORD_TOP))
+
+
 func _place_word(at: Vector2, text: String, tone: Color, w: float) -> void:
 	var ww: Variant = run.get("WW") if run != null else null
 	if ww != null and float(ww) > w + 16.0:
 		at.x = clampf(at.x, w * 0.5 + 8.0, float(ww) - w * 0.5 - 8.0)
+	at = _in_view(at, w)
 	var i := _take(WORDS, WORD_LIFE)
 	_w_age[i] = -1.0
 	var shown := 0

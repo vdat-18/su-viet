@@ -6,6 +6,7 @@ extends RefCounted
 const RECENT_KEY := "hub_recent"
 const OPEN_KEY := "hub_open"
 const RECENT_N := 6
+const TRIED_KEY := "hub_tried"  # routes opened from the hub at least once, oldest first
 ## Routes of the Play groups that only exist in school mode.
 const SCHOOL_ROUTES := ["grade", "classroom", "teacher", "classquiz"]
 
@@ -19,6 +20,19 @@ const GROUPS := [
 	["story", "hub_g_story", [["ohi_btn", "hoi_chuyen_ong_ba"], ["dil_btn", "day_in_life"], ["tm_btn", "tour_mode"], ["wi_btn", "what_if"], ["rf_btn", "reforms_compare"], ["tdn_btn", "court_swipe"], ["det_btn", "detective"], ["rs_btn", "role_story"], ["kq_title", "excavation"], ["cwk_btn", "citadel_walk"], ["tp_title", "trade_ports"], ["cr_title", "crossroads"], ["vl_title", "village"], ["rv_title", "river"]]],
 	["lookup", "hub_g_lookup", [["scr__btn", "script_story"], ["ldo_btn", "map_legend_reader"], ["mtr_btn", "map_trail"], ["prh_btn", "proverb_hist"], ["hcm_btn", "ho_chi_minh"], ["hp_btn", "heritage_passport"], ["vw_btn", "vn_world"], ["qe_btn", "home_province"], ["wm_btn", "women_history"], ["eth_btn", "ethnic_groups"], ["sea_btn", "sea_islands"], ["jr_title", "journey"], ["gallery_btn", "gallery"], ["explore_people_btn", "people"], ["yl_title", "yearline"], ["td_title", "today"], ["cmp_title", "compare"], ["st_title", "stats"], ["cert_title", "certificate"], ["hr_menu", "heritage"], ["rl_title", "relations"], ["cm_title", "campaign_maps"], ["ltr_title", "letters"], ["mst_btn", "mastery"], ["btn_timeline", "timeline"]]],
 ]
+
+## Shelf id -> tone: learn = jade, play = red, discover = indigo.
+const TONES := {
+	"hub_learn": "jade",
+	"quiz": "red", "puzzle": "red", "action": "red", "creative": "red", "folk": "red",
+	"story": "indigo", "lookup": "indigo",
+}
+## Favourite route (explore.gd MAIN) -> tone.
+const MAIN_TONES := {
+	"codex": "jade", "review": "jade", "listen": "jade", "kidstory": "jade",
+	"game_picker": "red", "minigames": "red", "word_guess": "red", "share_card": "red",
+	"album": "indigo", "vnmap": "indigo", "storyline": "indigo", "bedtime": "indigo",
+}
 
 ## Scene routes that are deliberately NOT a button in the hub (reason in the comment).
 const EXCLUDED := {
@@ -105,3 +119,90 @@ static func recent_entries(saved: Variant, entries: Array) -> Array:
 
 static func push_recent(saved: Variant, route: String) -> Array:
 	return (load("res://src/core/picker_logic.gd") as GDScript).push_recent(saved, route, RECENT_N)
+
+
+# ---- shelves, tones, "tried" progress, today's pick (docs/ui/04-hub-kham-pha.md) ----
+
+## The 8 shelves in display order: Learn, then the Play groups.
+static func shelf_ids() -> Array:
+	return ["hub_learn"] + group_ids()
+
+
+## Route -> tone for every favourite and shelf entry. `main` and `more` have the shape of explore.gd MAIN and MORE.
+## Sections without a tone (the adults row) are left out. Build it once per screen.
+static func tone_map(main: Array, more: Array) -> Dictionary:
+	var out := {}
+	for sec in more:
+		if TONES.has(sec[0]):
+			for it in sec[1]:
+				out[it[1]] = TONES[sec[0]]
+	for g in GROUPS:
+		for it in g[2]:
+			out[it[1]] = TONES[g[0]]
+	for it in main:
+		if MAIN_TONES.has(it[1]):
+			out[it[1]] = MAIN_TONES[it[1]]
+	return out
+
+
+## New tried list with `route` in it. Drops duplicates and anything that is not a route name; never edits `saved`.
+static func mark_tried(saved: Variant, route: String) -> Array:
+	var out: Array = []
+	if saved is Array:
+		for x in saved:
+			if x is String and x != "" and not out.has(x):
+				out.append(x)
+	if route != "" and not out.has(route):
+		out.append(route)
+	return out
+
+
+static func is_tried(saved: Variant, route: String) -> bool:
+	return saved is Array and saved.has(route)
+
+
+## (tried, total) over the unique routes of `entries`.
+static func progress(entries: Array, saved: Variant) -> Vector2i:
+	var seen := {}
+	var done := 0
+	for it in entries:
+		if seen.has(it[1]):
+			continue
+		seen[it[1]] = true
+		if is_tried(saved, it[1]):
+			done += 1
+	return Vector2i(done, seen.size())
+
+
+## Label keys of the first n entries (the "what is inside" line of a shelf).
+static func teaser(entries: Array, n: int = 3) -> Array:
+	return entries.slice(0, maxi(n, 0)).map(func(it: Array) -> String: return it[0])
+
+
+## Today's pick {label_key, route, minutes, type}, or {} when no entry is in the catalog.
+## The day chooses a place in the whole list, then the first untried entry from there on: trying some other
+## activity does not change today's pick. When everything was tried, the day's own place is used.
+static func featured(entries: Array, catalog: Array, day: int, tried: Variant) -> Dictionary:
+	var info := {}
+	for c in catalog:
+		if c is Dictionary and c.get("route") is String:
+			info[c["route"]] = c
+	var pool: Array = []
+	var seen := {}
+	for it in entries:
+		if info.has(it[1]) and not seen.has(it[1]):
+			seen[it[1]] = true
+			pool.append(it)
+	var n := pool.size()
+	if n == 0:
+		return {}
+	var step := 31 if n % 31 != 0 else 1  # a step that divides the size would show the same pick every day
+	var at := posmod(day * step + 7, n)
+	var pick: Array = pool[at]
+	for i in n:
+		var it: Array = pool[(at + i) % n]
+		if not is_tried(tried, it[1]):
+			pick = it
+			break
+	var c: Dictionary = info[pick[1]]
+	return {"label_key": pick[0], "route": pick[1], "minutes": int(c.get("minutes", 0)), "type": str(c.get("type", ""))}

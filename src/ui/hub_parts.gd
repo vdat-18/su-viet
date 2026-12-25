@@ -51,7 +51,7 @@ static func art_tex(name: String, w: int, h: int, focus: Vector2 = WHOLE) -> Tex
 	if name == "" or w <= 0 or h <= 0:
 		return null
 	var k := bake_scale()
-	var key := "%s@%dx%d@%.1f@%s" % [name, w, h, k, focus]
+	var key := _art_key(name, w, h, focus)
 	if _art.has(key):
 		return _art[key]
 	var src: Texture2D = Fx.tex_thumb(name, SRC_W)
@@ -64,12 +64,18 @@ static func art_tex(name: String, w: int, h: int, focus: Vector2 = WHOLE) -> Tex
 		return null
 	img = img.get_region(crop(img.get_size(), float(w) / h, focus))
 	img.convert(Image.FORMAT_RGBA8)
+	while img.get_width() >= w * k * 2.0 and img.get_height() >= h * k * 2.0:  # halving steps: one big jump leaves speckles
+		img.resize(img.get_width() / 2, img.get_height() / 2, Image.INTERPOLATE_BILINEAR)
 	img.resize(maxi(1, roundi(w * k)), maxi(1, roundi(h * k)), Image.INTERPOLATE_BILINEAR)
 	_round(img, UI.R_S * k)
 	var t := ImageTexture.create_from_image(img)
 	t.set_size_override(Vector2i(w, h))
 	_art[key] = t
 	return t
+
+
+static func _art_key(name: String, w: int, h: int, focus: Vector2) -> String:
+	return "%s@%dx%d@%.1f@%s" % [name, w, h, bake_scale(), focus]
 
 
 ## Texture px per canvas unit: sharp on big windows, half size on weak devices.
@@ -134,9 +140,9 @@ class ArtFrame extends Control:
 			_edge = UI.box(UI.PAPER_SHADE, UI.INK, UI.R_S, 2, 0)
 			_edge.draw_center = false
 
-	func show_tex(t: Texture2D) -> void:
+	func show_tex(t: Texture2D, fade := true) -> void:
 		tex = t
-		if is_inside_tree():
+		if fade and is_inside_tree():
 			create_tween().tween_method(_fade, 0.0, 1.0, FADE)
 		else:
 			_fade(1.0)
@@ -178,8 +184,16 @@ static func load_art(f: ArtFrame) -> void:
 
 
 ## Cut one picture per frame, in the given order. Freed frames are skipped, so a screen may leave half-way.
+## Pictures cut earlier in this run are there from the first frame.
 static func bake_all(tree: SceneTree, frames: Array) -> void:
-	for f: Variant in frames:
+	var todo: Array = []
+	for f: ArtFrame in frames:
+		var key := _art_key(f.art, int(f.custom_minimum_size.x), int(f.custom_minimum_size.y), f.focus)
+		if _art.has(key):
+			f.show_tex(_art[key], false)
+		else:
+			todo.append(f)
+	for f: Variant in todo:
 		await tree.process_frame
 		if is_instance_valid(f):
 			load_art(f)
@@ -192,7 +206,7 @@ static func _line(size: int) -> float:
 
 
 static func _style(kind: String, tone: String, open: bool, m: Vector4) -> Dictionary:
-	var key := "%s|%s|%d|%s|%d" % [kind, tone, UI.fs(UI.T_BODY), open, int(m.x)]
+	var key := "%s|%s|%d|%s|%d|%d" % [kind, tone, UI.fs(UI.T_BODY), open, int(m.x), int(m.w)]
 	if _boxes.has(key):
 		return _boxes[key]
 	var face: Color = FACES.get(tone, UI.PAPER_DARK)
@@ -248,9 +262,9 @@ static func block(kind: String, title: String, tone: String, cb: Callable, h: fl
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.add_theme_font_size_override("font_size", UI.fs(title_size))
-	for part: String in ["font", "icon"]:
-		for st: Array in [["", UI.INK], ["_focus", UI.INK], ["_hover", UI.RED_DEEP], ["_pressed", UI.PAPER_LIGHT], ["_hover_pressed", UI.PAPER_LIGHT]]:
-			b.add_theme_color_override("%s%s_color" % [part, st[0]], st[1])
+	for st: Array in [["", UI.INK], ["_focus", UI.INK], ["_hover", UI.RED_DEEP], ["_pressed", UI.PAPER_LIGHT], ["_hover_pressed", UI.PAPER_LIGHT]]:
+		b.add_theme_color_override("font%s_color" % st[0], st[1])
+		b.add_theme_color_override("icon%s_color" % ("_normal" if st[0] == "" else st[0]), st[1])
 	b.set_meta("hub", {"kind": kind, "tone": tone, "margins": m, "open": false, "down": false, "ink": []})
 	_dress(b)
 	var over := Control.new()
@@ -341,16 +355,51 @@ static func tile(title: String, desc: String, route: String, tone: String, cb: C
 	b.add_theme_constant_override("icon_max_width", 40)
 	b.add_theme_constant_override("h_separation", 10)
 	b.set_meta("tip", desc)
-	_sub(b, desc, UI.INK_SOFT, 14, 14, 9)
+	b.set_meta("caption", _sub(b, desc, UI.INK_SOFT, 14, 14, 9))
 	if tried:
 		_add_coin(b, Control.PRESET_TOP_RIGHT)
 	return b
 
 
-## One activity in an open tray or in the search results.
-static func entry(title: String, tone: String, cb: Callable, tried := false) -> Button:
+## Tiles of one row, each `w` wide: when a caption needs a second line, all of them make room, so the row stays level.
+static func level(row: Array, w: float) -> void:
+	var cap := _line(UI.T_CAPTION)
+	var lines := 1
+	for b: Button in row:
+		var l: Label = b.get_meta("caption")
+		if l.get_theme_font("font").get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x > w - 28.0:
+			lines = 2
+	for b: Button in row:
+		var d: Dictionary = b.get_meta("hub")
+		var m: Vector4 = d.margins
+		var foot := cap * lines + 12.0
+		if is_equal_approx(m.w, foot):
+			continue
+		b.custom_minimum_size.y += foot - m.w
+		d.margins = Vector4(m.x, m.y, m.z, foot)
+		_dress(b)
+		var l: Label = b.get_meta("caption")
+		l.add_theme_constant_override("line_spacing", 0)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if lines > 1 else TextServer.AUTOWRAP_OFF
+		l.max_lines_visible = lines
+		l.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+		l.offset_top = l.offset_bottom - cap * lines
+
+
+## One activity in an open tray, or with a caption (where it lives) in the search results.
+static func entry(title: String, tone: String, cb: Callable, tried := false, caption := "") -> Button:
 	var b := block("entry", title, tone, cb, ENTRY_H)
-	if tried:
+	if caption != "":
+		var e: Dictionary = b.get_meta("hub")
+		var cap := _line(UI.T_CAPTION)
+		e.kind = "entry_found"
+		e.margins = Vector4(14, 8, 18 + COIN, cap + 12)
+		b.custom_minimum_size.y = maxf(ENTRY_H, 8.0 + _line(UI.T_BODY) + cap + 14.0)
+		_dress(b)
+		_sub(b, caption, UI.INK_SOFT, 14, 18 + COIN, 9)
+		if tried:
+			_add_coin(b, Control.PRESET_CENTER_RIGHT)
+	elif tried:
 		var d: Dictionary = b.get_meta("hub")
 		d.kind = "entry_tried"
 		d.margins = Vector4(14, 6, 18 + COIN, 6)
@@ -447,6 +496,7 @@ static func set_progress(b: Button, done: int, total: int, count_up := false) ->
 		var p := UI.bar("gold" if full else "jade", 20)
 		p.set_meta("full", full)
 		p.show_percentage = false
+		p.add_theme_stylebox_override("background", UI.PARTS._bar_box(UI.PAPER_LIGHT, UI.INK))  # an empty bar on a wash stays clean
 		_over(b).add_child(p)
 		p.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 		p.offset_left = l.offset_right + 8
@@ -510,9 +560,13 @@ static func column_head(text: String, tone: String) -> HBoxContainer:
 
 ## Today's pick. `item` = {label_key, route, minutes, type}; `shelf` = its shelf id, "" for a favourite.
 ## The call to action is get_meta("cta") (the screen's only UI.primary), the picture is art_of(card).
-static func featured_card(item: Dictionary, shelf: String, tone: String, cb: Callable, fresh := true, wide := false) -> PanelContainer:
+## `alone`: nothing stands beside the card, so a scene is shown as a panorama (portraits keep their shape).
+static func featured_card(item: Dictionary, shelf: String, tone: String, cb: Callable, fresh := true, wide := false, alone := false) -> PanelContainer:
 	var pic := Vector2(330, 220) if wide else Vector2(300, 200)
-	var f := art_frame(pic, featured_art(shelf, tone), tone)
+	var art := featured_art(shelf, tone)
+	if alone and art[1] == WHOLE:
+		pic.x = pic.y * 2.2
+	var f := art_frame(pic, art, tone)
 	f.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	if fresh:
 		var s := UI.seal(Loc.t("hub_seal_new"), 64, UI.RED)
@@ -522,8 +576,13 @@ static func featured_card(item: Dictionary, shelf: String, tone: String, cb: Cal
 	var col := VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_theme_constant_override("separation", UI.S1)
-	col.add_child(UI.label(Loc.t("gp_result"), UI.T_CAPTION, UI.INK_SOFT))
-	col.add_child(UI.heading(Loc.t(str(item.get("label_key", ""))), UI.T_H2))
+	var over_title := UI.label(Loc.t("gp_result"), UI.T_CAPTION, UI.INDIGO)
+	over_title.add_theme_font_override("font", ACCESS.font(UI.FONT_STRONG, "strong"))
+	col.add_child(over_title)
+	var name_ := UI.misprint(UI.heading(Loc.t(str(item.get("label_key", ""))), UI.T_H2))
+	if alone:  # nothing beside it: the name may carry the row
+		name_.add_theme_font_size_override("font_size", 34)
+	col.add_child(name_)
 	var dkey := "gp_d_" + str(item.get("route", ""))
 	var desc := Loc.t(dkey)
 	if desc != "" and desc != dkey:
@@ -549,11 +608,12 @@ static func featured_card(item: Dictionary, shelf: String, tone: String, cb: Cal
 	row.add_child(tags)
 	var cta := UI.primary(UI.button_icon("play", Loc.t("gp_play"), cb, Vector2(220, 64)))
 	cta.add_theme_font_size_override("font_size", 28)
-	cta.size_flags_vertical = Control.SIZE_SHRINK_END
+	cta.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	row.add_child(cta)
+	row.custom_minimum_size.y = 72  # the button stands 8 up: its side band and focus ring keep off the card's edge
 	col.add_child(row)
 	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", UI.S4)
+	h.add_theme_constant_override("separation", UI.S5 if alone else UI.S4)
 	h.add_child(f)
 	h.add_child(col)
 	var card := UI.card(h)

@@ -138,6 +138,7 @@ func t_blocks() -> void:
 	await _frames()
 	ok(t.size.y <= 96.0 and s.size.y <= 128.0, "sizes at 100: tile %s shelf %s" % [t.size, s.size])
 	ok(ui.hint_for(t) == "x", "tile hint")
+	ok(t.get_theme_color("icon_normal_color") == ui.INK, "the tile icon is drawn in ink")
 	_ended = true
 
 
@@ -199,6 +200,9 @@ func t_featured() -> void:
 		ok(c.get_meta("cta") is Button and HP.art_of(c).art == "s2_meet" and HP.art_of(c).focus == HP.WHOLE, "featured parts")
 		ok(HP.art_of(c).has_node("seal"), "seal while new")
 	_save.d["text_scale"] = 100
+	var big: PanelContainer = HP.featured_card({"route": "jigsaw"}, "puzzle", "red", func(): pass, true, false, true)
+	ok(HP.art_of(big).custom_minimum_size.x > 400.0, "panorama when nothing stands beside the card")
+	big.free()
 	var p: PanelContainer = HP.featured_card({}, "", "jade", func(): pass, false, true)
 	ok(HP.art_of(p).art == "p_ong_su" and not HP.art_of(p).has_node("seal"), "empty item is safe")
 	p.free()
@@ -217,6 +221,10 @@ func t_bake() -> void:
 	gone.free()
 	await _frames(6)
 	ok(a.tex != null and none.tex == null, "one picture per frame, freed and missing ones skipped")
+	var again: Control = HP.art_frame(Vector2(150, 100), HP.ART["quiz"], "red")
+	host.add_child(again)
+	HP.bake_all(self, [again])
+	ok(again.tex == a.tex, "a picture cut before is there at once")
 	_ended = true
 
 

@@ -1,120 +1,484 @@
 extends Control
-## Title screen.
+## Title screen: the opening print. The picture is the screen; the controls keep to an L (the empty sky on top, a low
+## tray bottom left) so the sun, the fleet and the rower stay in view. One red block. Design: docs/ui/02-menu-chinh.md.
 
 const Features := preload("res://src/core/features.gd")
 const Platform := preload("res://src/core/platform.gd")
-const Today := preload("res://src/core/today.gd")
-const Suggest := preload("res://src/core/suggest.gd")
-const SRS := preload("res://src/core/srs.gd")
+const SafeArea := preload("res://src/core/safe_area.gd")
 const WebShare := preload("res://src/core/webshare.gd")
 const Warmup := preload("res://src/core/warmup.gd")
+const Certificate := preload("res://src/ui/certificate.gd")
+const TitleScene := preload("res://src/ui/title_scene.gd")
+
+const SIDE := 60.0
+const TOP := 22.0
+const BOTTOM := 4.0  # the cards end level with the mute button
+const TRAY_INDENT := 36.0  # the global mute button owns the corner
+const LOGO_SIZE := 104
+const PLAY := Vector2(460, 84)  # as wide as the row of entries under it, from this up to PLAY_WIDEST
+const PLAY_WIDEST := 640.0
+const PLAY_TALL := 100.0  # with the next lesson as a second line
+const PLAY_ICON := 34
+const PASS := 0.18  # seconds between two printing passes
+const PULSE_WAIT := 6.0
+
+static var _printed := false  # the three-pass opening plays once per launch
+static var _last_rank := []  # [save file, rank key] of the last visit
 
 var args: Dictionary = {}
+
+var _rank_key := "rank_0"
+var _logo: Label
+var _seal: Control
+var _play_btn: Button
+var _pulse: Timer
+var _pulse_tw: Tween
 
 
 func _ready() -> void:
 	Sfx.music("menu")
-	var bg := UI.tex_rect("title")
-	UI.full(bg)
-	add_child(bg)
-	var shade := ColorRect.new()
-	shade.color = Color(0.1, 0.05, 0.02, 0.38)
-	UI.full(shade)
-	add_child(shade)
+	_build_scene()
+	var ins := SafeArea.insets()
 	var m := MarginContainer.new()
 	UI.full(m)
-	m.add_theme_constant_override("margin_left", 60)
-	m.add_theme_constant_override("margin_top", 40)
-	m.add_theme_constant_override("margin_bottom", 36)
-	m.add_theme_constant_override("margin_right", 60)
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	m.add_theme_constant_override("margin_left", int(SIDE + ins.x))
+	m.add_theme_constant_override("margin_top", int(TOP + ins.y))
+	m.add_theme_constant_override("margin_right", int(SIDE + ins.z))
+	m.add_theme_constant_override("margin_bottom", int(BOTTOM + ins.w))
 	add_child(m)
-	var root := HBoxContainer.new()
-	m.add_child(root)
-	var left := VBoxContainer.new()
-	left.add_theme_constant_override("separation", 12)
-	# wide enough for the three home cards side by side (3 x 232 + gaps) when the canvas has the room; else the strip scrolls
-	left.custom_minimum_size = Vector2(716 if get_viewport_rect().size.x >= 1200.0 else 430, 0)
-	root.add_child(left)
-	var title := UI.label(Loc.t("game_title"), 84, UI.PAPER)
-	title.add_theme_color_override("font_outline_color", UI.INK)
-	title.add_theme_constant_override("outline_size", 18)
-	left.add_child(title)
-	var sub := UI.label(Loc.t("game_subtitle"), 28, UI.GOLD_TEXT)
-	sub.add_theme_color_override("font_outline_color", UI.INK)
-	sub.add_theme_constant_override("outline_size", 10)
-	left.add_child(sub)
-	# scholar rank from progress (real titles of the old examination system)
-	var done_n := (Save.get_v("done") as Dictionary).size()
-	var total_n := Data.episodes.size()
-	var rank_key := "rank_0"
-	for th in [[total_n, "rank_4"], [15, "rank_3"], [8, "rank_2"], [3, "rank_1"]]:
-		if done_n >= int(th[0]):
-			rank_key = str(th[1])
-			break
-	var rk := UI.label("%s: %s   •   %d/%d %s   •   %d/%d %s" % [Loc.t("rank_label"), Loc.t(rank_key), done_n, total_n, Loc.t("rank_eps"), (Save.d["codex"] as Array).size(), Data.codex.size(), Loc.t("rank_cards")], 18, UI.PAPER)  # wraps: at big text it would push the right column off screen
-	rk.add_theme_color_override("font_outline_color", UI.INK)
-	rk.add_theme_constant_override("outline_size", 6)
-	left.add_child(rk)
-	var has_progress: bool = (Save.get_v("done") as Dictionary).size() > 0 or Save.get_v("runs", 0) > 0
-	# One obvious thing to press; the rest is quieter. Teacher / class tools live under Explore > For adults.
-	var play := UI.primary(UI.button(Loc.t("btn_continue") if has_progress else Loc.t("btn_play"), _play, Vector2(0, 84)))
-	play.add_theme_font_size_override("font_size", UI.fs(34))
-	left.add_child(play)
-	play.grab_focus.call_deferred()  # keyboard / gamepad start on the one obvious button
-	if has_progress:
-		var nx := Data.next_episode()
-		var nl := UI.label(Loc.t("menu_next") % Loc.pick(nx.get("title", "")), 20, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
-		nl.add_theme_color_override("font_outline_color", UI.INK)
-		nl.add_theme_constant_override("outline_size", 6)
-		left.add_child(nl)
-	var gap := Control.new()
-	gap.custom_minimum_size = Vector2(0, 10)
-	left.add_child(gap)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	left.add_child(row)
-	for it in [[Loc.t("menu_pick"), func(): Fx.goto("journey", {"back": "menu"})], [Loc.t("hub_btn"), func(): Fx.goto("explore", {"back": "menu"})], [Loc.t("btn_settings"), func(): Fx.goto("settings", {"back": "menu"})]]:
-		var b := UI.button(it[0], it[1], Vector2(0, 60))
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.add_theme_font_size_override("font_size", UI.fs(20))
-		b.autowrap_mode = TextServer.AUTOWRAP_OFF
-		row.add_child(b)
-	if get_viewport_rect().size.y >= 540.0:  # tall screens only: phones in landscape keep the short menu
-		load("res://src/ui/home_strip.gd").build(left)  # build() adds the strip to its parent itself
+	var root := _column(m)
+	var top := HBoxContainer.new()
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	top.add_theme_constant_override("separation", 0)
+	root.add_child(top)
+	var left := _column(top)
+	left.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	var spacer := Control.new()
+	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	root.add_child(spacer)
-	var right := VBoxContainer.new()
-	right.add_theme_constant_override("separation", 10)
-	root.add_child(right)
-	var lang_row := HBoxContainer.new()
-	lang_row.add_theme_constant_override("separation", 6)
-	for l in ["vi", "en"]:
-		var b := UI.button(l.to_upper(), func():
-			Loc.set_language(l)
-			Save.set_v("lang", l)
-			Fx.goto("menu"), Vector2(70, 56))
-		if Loc.lang == l:
-			b.disabled = true
-		lang_row.add_child(b)
-	lang_row.add_child(UI.button(Loc.t("sr_btn"), func(): Fx.goto("search", {"back": "menu"}), Vector2(110, 56)))
-	right.add_child(lang_row)
-	if Features.SCHOOL and Save.in_class():  # a pupil who joined a lesson still gets a way back to it
-		right.add_child(UI.button("%s: %s" % [Loc.t("cl_class_btn"), Save.get_v("class_lesson", "")], func(): Fx.goto("classroom", {"mode": "class"}), Vector2(330, 56)))
+	top.add_child(spacer)
+	var right := _column(top)
+	right.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_rank_key = Certificate.rank_key((Save.get_v("done") as Dictionary).size(), Data.episodes.size())
+	_build_logo(left)
+	var nav := _build_nav(left)
+	_build_play(left, clampf(ceilf(nav.get_combined_minimum_size().x), PLAY.x, PLAY_WIDEST))
+	left.move_child(nav, -1)
+	var room := get_viewport_rect().size.x - 2.0 * SIDE - ins.x - ins.z
+	var right_w := clampf(room - left.get_combined_minimum_size().x - UI.S5, 420.0, 560.0)
+	right.custom_minimum_size.x = right_w
+	_build_utilities(right)
+	_build_rank(right, right_w)
+	_build_today(root, 860.0 if room >= 1380.0 else 730.0)
+	_link_focus()
+	_play_btn.grab_focus.call_deferred()  # keyboard / gamepad start on the one obvious button
+	_enter()
+	Warmup.start(self)  # idle time: pre-load the battle and a few big screens on a loader thread
+
+
+# ---- layout --------------------------------------------------------------------------------------
+
+func _build_scene() -> void:
+	var scene := TitleScene.new()
+	scene.name = "Scene"
+	add_child(scene)
+
+
+## The game's name, the scholar's seal, the subtitle board.
+func _build_logo(left: VBoxContainer) -> void:
+	var row := HBoxContainer.new()
+	row.name = "LogoRow"
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 18)
+	left.add_child(row)
+	_gap(left, 8)  # the dot under the last word stays clear of the board
+	var plain: bool = UI.ACCESS.high_contrast() or UI.ACCESS.dyslexia()
+	_logo = UI.label(Loc.t("game_title"), LOGO_SIZE, UI.INK if plain else UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
+	_logo.name = "Logo"
+	if plain:
+		row.add_child(UI.card(_logo))
+	else:
+		_logo.add_theme_color_override("font_outline_color", UI.INK)
+		_logo.add_theme_constant_override("outline_size", 22)
+		if not bool(Save.get_v("low_fx", false)):  # the red plate, printed a little out of register
+			_logo.add_theme_color_override("font_shadow_color", UI.RED)
+			_logo.add_theme_constant_override("shadow_offset_x", 6)
+			_logo.add_theme_constant_override("shadow_offset_y", 7)
+			_logo.add_theme_constant_override("shadow_outline_size", 22)
+		row.add_child(_logo)
+	_seal = UI.seal(Loc.t("mn_seal_" + _rank_key.trim_prefix("rank_")), 92, UI.RED)
+	_seal.name = "Seal"
+	_seal.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(_seal)
+	var sub := UI.lacquer(UI.label(Loc.t("game_subtitle"), UI.T_H2, UI.GOLD_LIGHT, HORIZONTAL_ALIGNMENT_LEFT, false))
+	sub.name = "Subtitle"
+	_pad(sub, 16, 5)
+	sub.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	left.add_child(sub)
+	_gap(left, 12)
+
+
+## One obvious thing to press; the rest is quieter. Teacher / class tools live under Explore > For adults.
+## With progress the same block names the next lesson on a second line.
+func _build_play(left: VBoxContainer, width: float) -> void:
+	var has_progress := _has_progress()
+	var word := Loc.t("btn_continue") if has_progress else Loc.t("btn_play")
+	var h := PLAY_TALL if has_progress else PLAY.y
+	_play_btn = UI.button_icon("play", word, _play, Vector2(width, h))
+	UI.primary(_play_btn)
+	_play_btn.name = "Play"
+	_play_btn.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_play_btn.icon = UI.icon_tex("play", PLAY_ICON, Color.WHITE)
+	_play_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	var strong: Font = UI.ACCESS.font(UI.FONT_STRONG, "strong")
+	var px := UI.fs(34)
+	_play_btn.add_theme_font_override("font", strong)
+	_play_btn.add_theme_font_size_override("font_size", px)
+	_play_btn.add_theme_constant_override("h_separation", UI.S3)
+	# icon and word stand in the middle as one group
+	var side := maxf(16.0, floorf((width - PLAY_ICON - UI.S3 - strong.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x) / 2.0) - 4.0)
+	var line := ceilf(strong.get_height(UI.fs(20)))
+	for k: String in ["normal", "hover", "pressed"]:
+		var sb := _play_btn.get_theme_stylebox(k).duplicate() as StyleBox
+		sb.content_margin_left = side
+		sb.content_margin_right = 16.0
+		if has_progress:
+			sb.content_margin_bottom += line
+		_play_btn.add_theme_stylebox_override(k, sb)
+	left.add_child(_play_btn)
+	if has_progress:
+		var next := UI.label(Loc.t("menu_next") % Loc.pick(Data.next_episode().get("title", "")), 20, UI.PAPER_LIGHT, HORIZONTAL_ALIGNMENT_CENTER, false)
+		next.name = "NextLesson"
+		next.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		next.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		var body: Font = UI.ACCESS.font(UI.FONT_BODY, "body")
+		var small := UI.fs(20)
+		while small > UI.T_CAPTION and body.get_string_size(next.text, HORIZONTAL_ALIGNMENT_LEFT, -1, small).x > width - 34.0:
+			small -= 1  # large text: a long title a little smaller rather than cut short
+		next.add_theme_font_size_override("font_size", small)
+		next.offset_transform_enabled = true
+		_play_btn.add_child(next)
+		next.set_anchors_preset(Control.PRESET_FULL_RECT)
+		next.offset_left = 16.0
+		next.offset_right = -16.0
+		next.offset_top = h - line - 14.0
+		next.offset_bottom = -14.0
+		_play_btn.draw.connect(func():  # the line goes down with the face
+			var down := _play_btn.get_draw_mode() in [BaseButton.DRAW_PRESSED, BaseButton.DRAW_HOVER_PRESSED]
+			next.offset_transform_position = Vector2(0, 4.0 if down else 0.0))
+	_gap(left, 12)
+
+
+func _build_nav(left: VBoxContainer) -> Control:
+	var nav := HBoxContainer.new()
+	nav.name = "Nav"
+	nav.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	nav.add_theme_constant_override("separation", 12)
+	left.add_child(nav)
+	for it: Array in [["map", "red", "menu_pick", "journey"], ["drum", "indigo", "hub_btn", "explore"], ["gear", "", "btn_settings", "settings"]]:
+		var route: String = it[3]
+		var b := UI.button_icon(it[0], Loc.t(it[2]), func(): Fx.goto(route, {"back": "menu"}), Vector2(0, 60))
+		if it[1] != "":
+			UI.tone(b, it[1])
+		b.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))
+		b.add_theme_font_size_override("font_size", UI.fs(20))
+		nav.add_child(b)
+	return nav
+
+
+## Language and search on the first line, the quieter window tools on a line of their own.
+func _build_utilities(right: VBoxContainer) -> void:
+	var row := _tool_row("Utilities")
+	right.add_child(row)
+	for l: String in ["vi", "en"]:
+		var b := UI.button(l.to_upper(), _set_language.bind(l), Vector2(70, 56))
+		row.add_child(b)
+		UI.selected(b, Loc.lang == l)
+	row.add_child(UI.button_icon("search", Loc.t("sr_btn"), func(): Fx.goto("search", {"back": "menu"})))
+	var system := _tool_row("System")
 	if DisplayServer.get_name() != "headless":
 		if Platform.can_fullscreen():
-			right.add_child(UI.button(Loc.t("menu_full"), _fullscreen, Vector2(330, 56)))
+			system.add_child(_small_tool(Loc.t("menu_full"), _fullscreen))
 		if Platform.install_mode() != "":
-			right.add_child(UI.button(Loc.t("menu_install"), func():
+			system.add_child(_small_tool(Loc.t("menu_install"), func():
 				if not WebShare.install():
-					Fx.main.toast(Loc.t("menu_install_na")), Vector2(330, 56)))
+					Fx.main.toast(Loc.t("menu_install_na"))))
 		if Platform.can_quit():
-			right.add_child(UI.button(Loc.pick({"vi": "Thoát game", "en": "Quit game"}), func():
+			system.add_child(_small_tool(Loc.t("mn_quit"), func():
 				Save.save()
-				get_tree().quit(), Vector2(330, 56)))
-	right.add_child(UI.button(Loc.t("sp_title"), func(): Fx.goto("surprise", {"back": "menu"}), Vector2(330, 64)))
-	_home_cards(right)
-	Warmup.start(self)  # idle time: pre-load the battle and a few big screens on a loader thread
+				get_tree().quit()))
+	if system.get_child_count() > 0:
+		_gap(right, 12)
+		right.add_child(system)
+	else:
+		system.free()
+	if Features.SCHOOL and Save.in_class():  # a pupil who joined a lesson still gets a way back to it
+		_gap(right, 12)
+		var b := UI.button_icon("people", "%s: %s" % [Loc.t("cl_class_btn"), Save.get_v("class_lesson", "")], func(): Fx.goto("classroom", {"mode": "class"}))
+		UI.tone(b, "jade")
+		b.size_flags_horizontal = Control.SIZE_SHRINK_END
+		right.add_child(b)
+
+
+func _tool_row(node_name: String) -> HFlowContainer:
+	var row := HFlowContainer.new()
+	row.name = node_name
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.alignment = FlowContainer.ALIGNMENT_END
+	row.add_theme_constant_override("h_separation", 12)
+	row.add_theme_constant_override("v_separation", 12)
+	return row
+
+
+func _small_tool(text: String, cb: Callable) -> Button:
+	var b := UI.quiet(UI.button(text, cb))
+	b.add_theme_font_size_override("font_size", UI.fs(UI.T_CAPTION))
+	return b
+
+
+## Scholar rank from progress (real titles of the old examination system). The counts wait until there is something to count.
+func _build_rank(right: VBoxContainer, width: float) -> void:
+	_gap(right, 12)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 0)
+	var lines: Array = [["%s: %s" % [Loc.t("rank_label"), Loc.t(_rank_key)], UI.GOLD_LIGHT, UI.FONT_STRONG, "strong"]]
+	if _has_progress():
+		lines.append(["%d/%d %s   •   %d/%d %s" % [(Save.get_v("done") as Dictionary).size(), Data.episodes.size(), Loc.t("rank_eps"), (Save.d["codex"] as Array).size(), Data.codex.size(), Loc.t("rank_cards")], UI.PAPER, UI.FONT_BODY, "body"])
+	for it: Array in lines:
+		var font: Font = UI.ACCESS.font(it[2], it[3])
+		var l := UI.label(it[0], UI.T_CAPTION, it[1], HORIZONTAL_ALIGNMENT_RIGHT, false)
+		l.add_theme_font_override("font", font)
+		if font.get_string_size(it[0], HORIZONTAL_ALIGNMENT_LEFT, -1, UI.fs(UI.T_CAPTION)).x > width - 36.0:  # large text
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			l.custom_minimum_size.x = width - 36.0
+		vb.add_child(l)
+	var chip := UI.lacquer(vb)
+	chip.name = "RankChip"
+	_pad(chip, 16, 7)
+	chip.size_flags_horizontal = Control.SIZE_SHRINK_END
+	right.add_child(chip)
+
+
+## The tray: a lacquer tab and as many whole cards as fit; a lacquer cap at the end turns to the next ones.
+func _build_today(root: VBoxContainer, widest: float) -> void:
+	var push := Control.new()
+	push.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	push.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	root.add_child(push)
+	var shift := MarginContainer.new()
+	shift.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shift.add_theme_constant_override("margin_left", int(TRAY_INDENT))
+	root.add_child(shift)
+	var line := HBoxContainer.new()
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.add_theme_constant_override("separation", 4)
+	shift.add_child(line)
+	var tray := _column(line)
+	tray.name = "Today"
+	tray.add_theme_constant_override("separation", -4)  # the cards stand on the foot of the tab
+	tray.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	var word := UI.label(Loc.t("mn_today"), UI.T_CAPTION, UI.GOLD_LIGHT, HORIZONTAL_ALIGNMENT_LEFT, false)
+	word.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))
+	var tab := UI.lacquer(word)
+	tab.name = "TodayTab"
+	var sb := _pad(tab, 16, 3)
+	sb.content_margin_bottom = 6.0
+	sb.corner_radius_bottom_left = 0
+	sb.corner_radius_bottom_right = 0
+	sb.border_width_bottom = 0
+	var tab_row := MarginContainer.new()
+	tab_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tab_row.add_theme_constant_override("margin_left", 14)
+	tab_row.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	tab_row.add_child(tab)
+	tray.add_child(tab_row)
+	load("res://src/ui/home_strip.gd").build(tray, true)  # build() adds the strip to its parent itself
+	var strip := tray.get_node("HomeStrip") as ScrollContainer
+	var cap := _more_cap(strip)
+	var fit := _tray_width(strip.get_child(0), widest, cap.get_combined_minimum_size().x + 4.0)
+	tray.custom_minimum_size.x = fit.x
+	if fit.y > 0.0:
+		line.add_child(cap)
+	else:
+		cap.free()
+
+
+## x: width of the whole cards that fit in `widest`; y: 1 when cards are left over and the cap needs its room.
+func _tray_width(row: Control, widest: float, cap: float) -> Vector2:
+	var x := 6.0  # the strip keeps this much on both sides for the focus ring
+	var best := 0.0
+	for c: Control in row.get_children():
+		x += c.get_combined_minimum_size().x
+		if x + 6.0 + cap <= widest or best == 0.0:
+			best = x + 6.0
+		x += 10.0
+	return Vector2(x - 4.0, 0) if x - 4.0 <= widest else Vector2(best, 1)
+
+
+## "More" for a mouse or a tap. Not a focus stop: the arrow keys already walk through every card.
+func _more_cap(strip: ScrollContainer) -> Control:
+	var vb := VBoxContainer.new()
+	vb.alignment = BoxContainer.ALIGNMENT_CENTER
+	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vb.add_theme_constant_override("separation", 2)
+	var arrow := TextureRect.new()
+	arrow.texture = UI.icon_tex("next", 28, UI.GOLD)
+	arrow.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vb.add_child(arrow)
+	var word := UI.label(Loc.pick({"vi": "Thêm", "en": "More"}), UI.T_CAPTION, UI.GOLD_LIGHT, HORIZONTAL_ALIGNMENT_CENTER, false)
+	word.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))
+	vb.add_child(word)
+	var plate := UI.lacquer(vb)
+	_pad(plate, 10, 6)
+	plate.custom_minimum_size = Vector2(68, 116)  # a card with its side band
+	plate.mouse_filter = Control.MOUSE_FILTER_STOP
+	plate.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	plate.gui_input.connect(func(e: InputEvent):
+		if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and e.pressed:
+			plate.accept_event()
+			Sfx.play("click")
+			_turn_tray(strip))
+	var cap := MarginContainer.new()
+	cap.name = "More"
+	cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cap.size_flags_vertical = Control.SIZE_SHRINK_END
+	cap.add_theme_constant_override("margin_bottom", 4)
+	cap.add_child(plate)
+	return cap
+
+
+## Brings the first card that is not fully in view to the left edge; after the last one, back to the start.
+func _turn_tray(strip: ScrollContainer) -> void:
+	var seen := strip.scroll_horizontal + strip.size.x - 12.0
+	var to := 0
+	for c: Control in strip.get_child(0).get_children():
+		if c.position.x + c.size.x > seen + 1.0 and int(c.position.x) > strip.scroll_horizontal:
+			to = int(c.position.x)
+			break
+	if UI.ACCESS.reduce_motion():
+		strip.scroll_horizontal = to
+	else:
+		strip.create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).tween_property(strip, "scroll_horizontal", to, UI.T_BASE)
+
+
+func _column(parent: Control) -> VBoxContainer:
+	var vb := VBoxContainer.new()
+	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vb.add_theme_constant_override("separation", 0)
+	parent.add_child(vb)
+	return vb
+
+
+func _gap(vb: VBoxContainer, h: float) -> void:
+	var c := Control.new()
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.custom_minimum_size.y = h
+	vb.add_child(c)
+
+
+## Own copy of a kit plate's box, with other margins.
+func _pad(p: PanelContainer, h: float, v: float) -> StyleBoxFlat:
+	var sb := p.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
+	sb.content_margin_left = h
+	sb.content_margin_right = h
+	sb.content_margin_top = v
+	sb.content_margin_bottom = v
+	p.add_theme_stylebox_override("panel", sb)
+	return sb
+
+
+## Arrow keys: Play > entries > tray, and Play > tools on the right. The strip chains its own cards.
+func _link_focus() -> void:
+	var nav := find_child("Nav", true, false).get_children()
+	var tools := find_child("Utilities", true, false).get_children()
+	var cards := find_child("HomeStrip", true, false).get_child(0).get_children()
+	_play_btn.focus_neighbor_bottom = _play_btn.get_path_to(nav[0])
+	_play_btn.focus_neighbor_right = _play_btn.get_path_to(tools[0])
+	tools[0].focus_neighbor_left = tools[0].get_path_to(_play_btn)
+	for b: Control in nav:
+		b.focus_neighbor_top = b.get_path_to(_play_btn)
+		if not cards.is_empty():
+			b.focus_neighbor_bottom = b.get_path_to(cards[0])
+	for c: Control in cards:
+		c.focus_neighbor_top = c.get_path_to(nav[0])
+
+
+# ---- motion --------------------------------------------------------------------------------------
+
+## First visit per launch: the name is printed in three passes and the controls rise. Input is live from the first frame.
+func _enter() -> void:
+	var still: bool = UI.ACCESS.reduce_motion()
+	var was := _last_rank
+	_last_rank = [str(Save.path), _rank_key]
+	if not _printed and not still:
+		if _logo.has_theme_color_override("font_shadow_color"):
+			_logo.add_theme_color_override("font_color", Color(UI.PAPER, 0.0))
+			_logo.add_theme_color_override("font_outline_color", Color(UI.INK, 0.0))
+			var tw := create_tween()
+			tw.tween_interval(PASS)
+			tw.tween_callback(_logo.add_theme_color_override.bind("font_color", UI.PAPER))
+			tw.tween_interval(PASS)
+			tw.tween_callback(_logo.add_theme_color_override.bind("font_outline_color", UI.INK))
+		var seal_at := create_tween()
+		_seal.modulate.a = 0.0
+		seal_at.tween_interval(PASS * 3.0)
+		seal_at.tween_callback(func():
+			_seal.modulate.a = 1.0
+			UI.stamp(_seal))
+		var delay := 0.12
+		for n: String in ["Subtitle", "Play", "Nav", "Utilities", "System", "RankChip", "Today", "More"]:
+			var c := find_child(n, true, false) as Control
+			if c != null:
+				UI.enter(c, "rise", delay)
+				delay += 0.03
+	elif was.size() == 2 and was[0] == _last_rank[0] and str(was[1]) < _rank_key:  # a new title since the last visit
+		Sfx.play("mastery")
+		UI.stamp(_seal)
+	_printed = true
+	set_process_input(false)
+	if not still and DisplayServer.get_name() != "headless":
+		_pulse = Timer.new()
+		_pulse.name = "Pulse"
+		_pulse.one_shot = true
+		_pulse.wait_time = PULSE_WAIT
+		_pulse.timeout.connect(_pulse_play)
+		add_child(_pulse)
+		_pulse.start()
+		set_process_input(true)
+
+
+## Two slow breaths of the red block, once per visit; any input ends the wait or the breath.
+func _pulse_play() -> void:
+	_pulse_tw = _play_btn.create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_play_btn.set_meta("tw", _pulse_tw)  # the button's own hover / press motion takes over from here
+	for i in 2:
+		_pulse_tw.tween_property(_play_btn, "offset_transform_scale", Vector2(1.04, 1.04), 0.25)
+		_pulse_tw.tween_property(_play_btn, "offset_transform_scale", Vector2.ONE, 0.25)
+	_pulse_tw.tween_callback(set_process_input.bind(false))
+
+
+func _input(_e: InputEvent) -> void:
+	set_process_input(false)
+	_pulse.stop()
+	if _pulse_tw != null and _pulse_tw.is_running():
+		_pulse_tw.kill()
+		_play_btn.offset_transform_scale = Vector2.ONE
+
+
+# ---- actions -------------------------------------------------------------------------------------
+
+func _has_progress() -> bool:
+	return (Save.get_v("done") as Dictionary).size() > 0 or int(Save.get_v("runs", 0)) > 0
+
+
+func _set_language(l: String) -> void:
+	if Loc.lang == l:
+		return
+	Loc.set_language(l)
+	Save.set_v("lang", l)
+	Fx.goto("menu")
 
 
 func _fullscreen() -> void:
@@ -128,35 +492,3 @@ func _play() -> void:
 		Fx.goto("story", {"beats": "prologue", "then": "play_next"})
 	else:
 		Fx.goto("story", {"episode": str(Data.next_episode()["id"]), "beats": "intro", "then": "run"})
-
-
-## Today-in-history banner (only when today has an event) and the "today's tip" card with the streak.
-func _home_cards(right: VBoxContainer) -> void:
-	var sc: Control = load("res://src/ui/season_card.gd").make()  # holiday card, only around a festival
-	if sc:
-		right.add_child(sc)
-	var evs := Today.todays_events()
-	if not evs.is_empty():
-		var b := UI.button("%s\n%s" % [Loc.t("hm_today_head"), Today.banner_text(evs)], func(): Fx.goto("today", {"back": "menu"}), Vector2(330, 64))
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.add_theme_font_size_override("font_size", UI.fs(17))
-		right.add_child(b)
-	var ids: Array = []
-	for ep in Data.episodes:
-		ids.append(str(ep["id"]))
-	var day := SRS.day_number()
-	var sv: Dictionary = Save.d
-	var sg := Suggest.suggest(sv, {"day": day, "due": SRS.due_count(day), "episodes": ids})
-	var fmt: Array = (sg["fmt"] as Array).duplicate()
-	if sg["label_key"] == "hm_s_episode" and not fmt.is_empty():
-		fmt[0] = Loc.pick(Data.episode(str(fmt[0])).get("title", fmt[0]))
-	var text := Loc.t(str(sg["label_key"]))
-	if not fmt.is_empty():
-		text = text % fmt
-	var st := Suggest.streak(sv, day)
-	if st > 0:
-		text += "\n" + Loc.t("hm_streak") % st
-	var card := UI.button("%s\n%s" % [Loc.t("hm_tip_head"), text], func(): Fx.goto(str(sg["route"]), sg["args"]), Vector2(330, 64))
-	card.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	card.add_theme_font_size_override("font_size", UI.fs(17))
-	right.add_child(card)

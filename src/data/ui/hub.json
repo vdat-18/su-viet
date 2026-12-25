@@ -114,5 +114,25 @@
  "hub_no_result": {
   "vi": "Không thấy gì. Thử gõ ngắn hơn nhé.",
   "en": "Nothing found. Try fewer letters."
+ },
+ "hub_shelves": {
+  "vi": "Xem theo nhóm",
+  "en": "Browse by group"
+ },
+ "hub_tried": {
+  "vi": "Đã thử %d/%d",
+  "en": "Tried %d of %d"
+ },
+ "hub_f_all": {
+  "vi": "Tất cả",
+  "en": "All"
+ },
+ "hub_seal_new": {
+  "vi": "Mới",
+  "en": "New"
+ },
+ "hub_seal_tried": {
+  "vi": "Đã thử",
+  "en": "Tried"
  }
 }

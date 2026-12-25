@@ -41,6 +41,10 @@ const FIGURES := {
 }
 const HAZARDS := ["tiger", "water", "storm", "squall", "whirlwind", "fort", "flood", "slide", "swarm"]
 
+const Access := preload("res://src/core/access.gd")
+const DrawKit := preload("res://src/game/draw_kit.gd")
+const RECOIL := 5.0
+
 const INK := Color(0.13, 0.08, 0.05)
 const PAPER := Color(0.95, 0.89, 0.74)
 const SKIN := Color(0.87, 0.68, 0.48)
@@ -90,7 +94,9 @@ func draw_boss(canvas: CanvasItem, unit) -> bool:
 	var m := figure(fig)
 	var t := Time.get_ticks_msec() * 0.001
 	var a: float = unit.fog_alpha
-	var light: float = 1.0 + maf(unit.flash)
+	var calm: bool = (unit.flash > 0.0 or unit.squash_t > 0.0) and Access.reduce_motion()
+	var hurt: bool = unit.squash_t > 0.0 and not calm
+	var light := DrawKit.flash_light(unit.flash, calm)
 	var col := Color(light, light, light, a)
 	var hazard := HAZARDS.has(fig)
 	if absf(cos(unit.heading)) > 0.15:
@@ -98,9 +104,13 @@ func draw_boss(canvas: CanvasItem, unit) -> bool:
 	var face: float = 1.0 if fig == "fort" else unit.face
 	var s: float = unit.tex_h / 240.0
 	var breathe := 0.0 if fig == "fort" else sin(t * 2.2) * 0.015
-	var sq := Vector2(1.12, 0.9) if unit.squash_t > 0.0 else Vector2.ONE
+	var sq := Vector2(1.12, 0.9) if hurt else Vector2.ONE
 	var size := Vector2(face * s * sq.x, s * sq.y * (1.0 + breathe))
 	var at: Vector2 = Vector2.ZERO if canvas == unit else unit.position
+	if hurt and fig != "fort":  # knocked back a little, away from the hero
+		var hero: Variant = run.get("player")
+		if hero is Node2D and is_instance_valid(hero):
+			at += ((unit.position as Vector2) - (hero as Node2D).position).normalized() * RECOIL
 	at.y += 110.0 * s * (1.0 - size.y / s)  # squash and breathing keep the feet on the ground
 	var body := Transform2D(Vector2(size.x, 0), Vector2(0, size.y), at)
 	canvas.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
@@ -139,10 +149,6 @@ func draw_still(canvas: CanvasItem, at: Vector2, tex_h: float, alpha: float) -> 
 	canvas.draw_mesh(m["body"], null, body, col)
 	canvas.draw_mesh(m["part"], null, body, col)
 	return true
-
-
-static func maf(flash: float) -> float:
-	return clampf(flash, 0.0, 1.0) * 0.9
 
 
 ## -1 = drawing back for a blow, 1 = striking, 0 = idle. Read from the unit, so no state is kept here.

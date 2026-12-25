@@ -16,7 +16,16 @@ const LETTERS := "ABCDEFGH"
 const OWN_UI := "res://src/data/ui/read_aloud.json"
 const EDGE := 8.0  # free space kept above and below the panel
 const GUARD_MS := 500  # a player still tapping dash must not answer unseen
+const MASH_MS := 350  # every accept press while guarded asks for this much quiet first
 const SCROLL_STEP := 80
+const CHIP := 40.0
+const CHIP_ROOM := 52  # what the letter chip adds to the left margin of an answer
+const TAIL := Vector2(14, 22)
+const TAIL_Y := 28.0
+const DIM := 0.72  # deeper than a page's scrim: the battle's plates and toasts must not compete with the question
+const PAD_V := 7  # between the sheet's rule and what stands inside it
+const MAT_PAD := 10
+const STAR_ROOM := 26  # what the drawn stars add to the top margin of a confidence button
 
 var question: Dictionary = {}
 var title_key := "quiz_title"
@@ -25,7 +34,11 @@ var _done := false
 var _buttons: Array = []
 var _order: Array = []
 var _fb: RichTextLabel
+var _fb_card: PanelContainer  # paper card round _fb, coloured by right / wrong
+var _portrait: PanelContainer
+var _mat: PanelContainer  # indigo plate behind the portrait, as tall as the sheet
 var _next: Button
+var _foot: MarginContainer
 var _speaker: Button
 var _conf_box: Control  # the optional "how sure are you?" pre-step (setting cfw_on); null when off / done
 var _stars := 0  # 1-3 chosen in the pre-step, 0 = not rated
@@ -38,6 +51,7 @@ var _cancel_down := false
 var _guard_until := 0  # 0 once Enter / Space / gamepad may press the focused button
 
 static var _own_ui: Dictionary = {}
+static var _boxes: Dictionary = {}  # key -> StyleBox, shared by every panel (read-only)
 
 
 ## Fixed per-question rotation of the choices. MUST match choice_order() in tools/gen_quiz_vo.py,
@@ -117,7 +131,7 @@ func _ready() -> void:
 	UI.full(self)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var dim := ColorRect.new()
-	dim.color = Color(0.05, 0.03, 0.01, 0.7)
+	dim.color = Color(UI.SCRIM, DIM)
 	UI.full(dim)
 	add_child(dim)
 	var c := CenterContainer.new()
@@ -125,14 +139,21 @@ func _ready() -> void:
 	add_child(c)
 	var pn := UI.panel()
 	_panel = pn
-	pn.custom_minimum_size = Vector2(1200 if compact else 980, 0)
+	pn.custom_minimum_size = Vector2(1232 if compact else 1060, 0)
 	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 20)
-	pn.add_child(hb)
-	var pic := UI.tex_rect("p_" + npc)
-	pic.custom_minimum_size = Vector2(110, 110) if compact else Vector2(190, 190)
-	pic.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	hb.add_child(pic)
+	hb.add_theme_constant_override("separation", 4)  # the scrolled part brings its own left margin
+	pn.add_child(_backing())
+	var inset := MarginContainer.new()
+	inset.add_theme_constant_override("margin_top", PAD_V)
+	inset.add_theme_constant_override("margin_bottom", PAD_V)
+	inset.add_child(hb)
+	pn.add_child(inset)
+	_portrait = _portrait_card(148.0 if compact else 212.0)
+	var side_col := VBoxContainer.new()
+	side_col.add_theme_constant_override("separation", UI.S3)
+	side_col.add_child(_portrait)
+	_mat = _make_mat(side_col)
+	hb.add_child(_mat)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 10)
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -145,14 +166,26 @@ func _ready() -> void:
 	var vb := VBoxContainer.new()
 	_body = vb
 	vb.add_theme_constant_override("separation", 10)
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_scroll.add_child(vb)
-	vb.add_child(UI.label(Loc.t(title_key), _fs(28), UI.RED))
+	# the scroll clips: this margin keeps room for the prompt's tail, focus rings and block edges
+	var pad := MarginContainer.new()
+	pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for side: Array in [["left", 20], ["right", 10], ["top", 4], ["bottom", 8]]:
+		pad.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	pad.add_child(vb)
+	_scroll.add_child(pad)
+	var head := VBoxContainer.new()
+	head.add_theme_constant_override("separation", 4)
+	head.add_child(UI.heading(Loc.t(title_key), _fs(UI.T_H2)))
+	if not compact and not bool(Save.get_v("low_fx", false)):
+		head.add_child(UI.band("fret", UI.RED, 16))
+	vb.add_child(head)
 	# question text, with the speaker button beside it when the recording exists
 	var qrow := HBoxContainer.new()
 	qrow.add_theme_constant_override("separation", 12)
-	vb.add_child(qrow)
-	var q := UI.rich(Loc.both(question.get("q", "")), _fs(24))
+	var prompt := UI.card(qrow, "indigo")
+	prompt.draw.connect(_draw_tail.bind(prompt))
+	vb.add_child(prompt)
+	var q := UI.rich(Loc.both(question.get("q", "")), _fs(UI.T_H3))
 	q.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	qrow.add_child(q)
 	if has_vo(question):
@@ -181,34 +214,54 @@ func _ready() -> void:
 	_order = choice_order(str(question.get("id", "")), choices.size())
 	for slot in _order.size():
 		var i: int = _order[slot]
-		var label := "%s.  %s" % [LETTERS[slot], Loc.both(choices[i]).replace("[i]", "").replace("[/i]", "")]
-		var b := UI.button(label, func(): _pick(i), Vector2(0, 56))
+		var label := Loc.both(choices[i]).replace("[i]", "").replace("[/i]", "")
+		var b := UI.button(label, func(): _pick(i), Vector2(0, 64))
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_enlarge(b)
+		_widen(b, "answer", SIDE_LEFT, CHIP_ROOM)
+		b.add_child(_make_chip(LETTERS[slot]))
 		vb.add_child(b)
 		_buttons.append([i, b])
 	# stuck? one hint removes a wrong answer (no penalty, nobody is left staring at the screen)
 	if _buttons.size() > 2:
-		_hint = UI.button(Loc.t("q_hint"), _use_hint, Vector2(160, 46))
-		_hint.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		_hint = UI.button_icon("lantern", Loc.t("q_hint"), _use_hint, Vector2(0, 56))
 		_enlarge(_hint)
-		vb.add_child(_hint)
+		side_col.add_child(_hint)  # it is his help, so it stands under his picture
 	if CL.enabled() and _buttons.size() > 0:
-		_build_confidence(vb, qrow)
-	_fb = UI.rich("", _fs(21))
-	_fb.visible = false
-	vb.add_child(_fb)
-	_next = UI.button(Loc.t("btn_continue"), func(): closed.emit(), Vector2(240, 52))
+		_build_confidence(vb, prompt)
+	_fb = UI.rich("", _fs(UI.T_BODY))
+	_fb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_fb_card = PanelContainer.new()
+	_fb_card.visible = false
+	var fb_row := HBoxContainer.new()
+	fb_row.add_theme_constant_override("separation", 12)
+	fb_row.add_child(_fb)
+	_fb_card.add_child(fb_row)
+	vb.add_child(_fb_card)
+	_next = UI.primary(UI.button(Loc.t("btn_continue"), func(): closed.emit(), Vector2(240, 56)))
+	_next.size_flags_horizontal = Control.SIZE_SHRINK_END
 	_next.visible = false
 	_enlarge(_next)
-	column.add_child(_next)  # outside the scroll: always on screen
+	_foot = MarginContainer.new()  # lines the button up with the answers, its focus ring clear of the sheet's rule
+	_foot.add_theme_constant_override("margin_right", 10)
+	_foot.add_theme_constant_override("margin_bottom", 4)
+	_foot.visible = false
+	_foot.add_child(_next)
+	column.add_child(_foot)  # outside the scroll: always on screen
+	UI.enter(pn, "rise")
 	c.add_child(pn)
 	_pass_drags(vb)
+	if _conf_box == null:
+		_enter_options()
 	vb.minimum_size_changed.connect(_fit)
 	_next.visibility_changed.connect(_fit)
 	resized.connect(_fit)
 	_fit.call_deferred()
+	_guard_until = Time.get_ticks_msec() + GUARD_MS  # again: building the panel must not eat into the guard
+	if _hint != null:  # down from the last answer still finds it
+		(_buttons[-1][1] as Button).focus_neighbor_bottom = (_buttons[-1][1] as Button).get_path_to(_hint)
+		_hint.focus_neighbor_right = _hint.get_path_to(_buttons[0][1])
 	set_process(true)
 	if _speaker:
 		# stop reading as soon as the question closes (closed may also be emitted by run.gd's bot).
@@ -230,6 +283,180 @@ func _enlarge(b: Button) -> void:
 		b.add_theme_font_size_override("font_size", UI.fs(_fs(UI.BASE_FONT)))
 
 
+## Portrait in an ink keyline with an indigo plate a hair out of register.
+func _portrait_card(side: float) -> PanelContainer:
+	var hc: bool = UI.ACCESS.high_contrast()
+	var key := "portrait|%s" % hc
+	if not _boxes.has(key):
+		var s := UI.box(UI.PAPER_LIGHT, UI.INK, UI.R_M, 2, 6)
+		if not hc:
+			s.shadow_color = Color(UI.INDIGO, 0.30)
+			s.shadow_size = 1
+			s.shadow_offset = Vector2(3, 3)
+		_boxes[key] = s
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", _boxes[key])
+	card.custom_minimum_size = Vector2(side, side)
+	card.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	var pic := UI.tex_rect("p_" + npc)
+	var small: Texture2D = Fx.tex_thumb("p_" + npc, 256 if side < 200.0 else 448)  # the 640 original breaks up when it is drawn this small
+	if small != null:
+		pic.texture = small
+	card.add_child(pic)
+	return card
+
+
+## The sheet lets 3% through; over a battle that is enough for a bright toast to ghost under the question.
+func _backing() -> Control:
+	var c := Control.new()
+	c.name = "Backing"
+	c.show_behind_parent = true
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.draw.connect(func(): c.draw_rect(Rect2(Vector2(-12, -5), c.size + Vector2(24, 10)), UI.PAPER_LIGHT))
+	return c
+
+
+## Indigo plate the whole height of the sheet: portrait, hint, and a printed drum sun over water where room is left.
+func _make_mat(column: VBoxContainer) -> PanelContainer:
+	if not _boxes.has("mat"):
+		var s := UI.box(UI.INDIGO, UI.INK, UI.R_M, 2, MAT_PAD)
+		s.set_content_margin_all(MAT_PAD)
+		_boxes["mat"] = s
+	var mat := PanelContainer.new()
+	mat.name = "Mat"
+	mat.add_theme_stylebox_override("panel", _boxes["mat"])
+	mat.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mat.add_child(column)
+	if not (UI.ACCESS.high_contrast() or UI.ACCESS.dyslexia()):
+		mat.draw.connect(_draw_mat.bind(mat, column))
+		column.sort_children.connect(mat.queue_redraw)
+	return mat
+
+
+func _draw_mat(mat: Control, column: Control) -> void:
+	var top := 0.0
+	for c: Control in column.get_children():
+		if c.visible:
+			top = maxf(top, column.position.y + c.position.y + c.size.y)
+	var free := mat.size.y - top - 5.0  # clear of the plate's round corners
+	var across := mat.size.x - 12.0
+	var step := across / roundf(across / 36.0)
+	var rows := mini(3, floori((free - 14.0) / 16.0))
+	for r in maxi(rows, 0):  # sóng nước: scales of water, the near row over the far one
+		var base := mat.size.y - 5.0 - 16.0 * (rows - 1 - r)
+		var shift := step * 0.5 if r % 2 == 1 else 0.0
+		for i in range(0, roundi(across / step) + (1 if shift > 0.0 else 0)):
+			var mid := Vector2(6.0 + step * (i + 0.5) - shift, base)
+			for ring: Array in [[0.5, UI.INDIGO], [0.29, Color(UI.WASH_INDIGO, 0.5)]]:
+				var pts := PackedVector2Array()
+				for k in 13:
+					var p := mid + Vector2.from_angle(PI + PI * k / 12.0) * step * float(ring[0])
+					pts.append(Vector2(clampf(p.x, 6.0, mat.size.x - 6.0), p.y))
+				if ring[0] == 0.5:
+					mat.draw_colored_polygon(pts, ring[1])
+				mat.draw_polyline(pts, Color(UI.WASH_INDIGO, 0.5), 2.0, true)
+	var sky := free - 16.0 * maxi(rows, 0) - step * 0.5
+	var sun := minf(sky - 28.0, mat.size.x * 0.5)
+	if sun >= 44.0:
+		var at := Vector2(mat.size.x * 0.5, top + sky * 0.5)
+		mat.draw_arc(at, sun * 0.5 + 7.0, 0.0, TAU, 48, Color(UI.GOLD, 0.6), 2.0, true)
+		CardFace.draw_emblem(mat, "drum", Rect2(at - Vector2(sun, sun) * 0.5, Vector2(sun, sun)), UI.GOLD, UI.INK, UI.INDIGO)
+
+
+## Speech tail of the prompt card, pointing at the portrait.
+func _draw_tail(card: PanelContainer) -> void:
+	var sb := card.get_theme_stylebox("panel") as StyleBoxFlat
+	var y := minf(TAIL_Y, (card.size.y - TAIL.y) * 0.5)  # a one-line question is a low card
+	var tip := Vector2(-TAIL.x, y + TAIL.y * 0.5)
+	var top := Vector2(2, y)
+	var low := Vector2(2, y + TAIL.y)
+	card.draw_colored_polygon(PackedVector2Array([top, tip, low]), sb.bg_color)
+	card.draw_polyline(PackedVector2Array([top - Vector2(1, 0), tip, low - Vector2(1, 0)]), UI.INK, 2.0, true)
+
+
+## Button faces with more room on one side; one set per kind, shared by all buttons of that kind.
+func _widen(b: Button, kind: String, side: Side, by: int) -> void:
+	var big := UI.fs(UI.BASE_FONT) != UI.BASE_FONT
+	for state: String in ["normal", "hover", "pressed", "disabled", "focus"]:
+		var key := "%s|%s|%s|%s" % [kind, state, big, UI.ACCESS.high_contrast()]
+		if not _boxes.has(key):
+			var from: StyleBox = UI._button_boxes("default", big)[state]
+			var s: StyleBox = from.duplicate()
+			s.set_content_margin(side, from.get_margin(side) + by)
+			_boxes[key] = s
+		b.add_theme_stylebox_override(state, _boxes[key])
+
+
+## Round letter at the left of an answer. Meta "off": the hint has struck this answer out; "role": ok / bad once marked.
+func _make_chip(letter: String) -> Control:
+	var chip := Control.new()
+	chip.name = "Chip"
+	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	chip.set_anchors_preset(Control.PRESET_CENTER_LEFT)
+	chip.offset_left = 12.0
+	chip.offset_right = 12.0 + CHIP
+	chip.offset_top = -CHIP * 0.5
+	chip.offset_bottom = CHIP * 0.5
+	chip.set_meta("letter", letter)
+	var font: Font = UI.ACCESS.font(UI.FONT_STRONG, "strong")
+	var px := mini(UI.fs(_fs(22)), 28)
+	chip.draw.connect(func():
+		var off := bool(chip.get_meta("off", false))
+		var mid := chip.size * 0.5
+		chip.draw_circle(mid, CHIP * 0.5, UI.INK_SOFT if off else UI.INK, true, -1.0, true)
+		var face: Color = UI.PAPER if off else UI.GOLD_LIGHT
+		var ink: Color = UI.INK_SOFT if off else UI.INK
+		if chip.has_meta("role"):
+			var role := str(chip.get_meta("role"))
+			face = Pal.pick(role, UI.GREEN if role == "ok" else UI.RED)
+			ink = UI.PAPER_LIGHT if Pal.contrast_ratio(UI.PAPER_LIGHT, face) >= Pal.contrast_ratio(UI.INK, face) else UI.INK
+		chip.draw_circle(mid, CHIP * 0.5 - 2.0, face, true, -1.0, true)
+		var base := mid.y + (font.get_ascent(px) - font.get_descent(px)) * 0.5
+		chip.draw_string(font, Vector2(0, base), letter, HORIZONTAL_ALIGNMENT_CENTER, chip.size.x, px, ink))
+	return chip
+
+
+func _enter_options() -> void:
+	for n in _buttons.size():
+		UI.enter(_buttons[n][1], "rise", n * 0.03)
+
+
+## The right letter jumps once, so the eye lands on the answer; the portrait nods when it was found.
+func _celebrate(right: Button, ok: bool) -> void:
+	if UI.ACCESS.reduce_motion() or not is_inside_tree():
+		return
+	UI.enter(_fb_card, "rise")
+	var chip := right.get_node("Chip") as Control
+	_from(chip, "offset_transform_scale", Vector2(1.4, 1.4), Vector2.ONE)
+	if ok:
+		_from(_portrait, "offset_transform_rotation", deg_to_rad(-3.0), 0.0)
+
+
+func _from(node: Control, prop: String, start: Variant, rest: Variant) -> void:
+	node.offset_transform_enabled = true
+	node.offset_transform_pivot_ratio = Vector2(0.5, 0.5)
+	node.set(prop, start)
+	node.create_tween().tween_property(node, prop, rest, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## Shared box for the marked answers ("mark") and the feedback card ("card"). role: ok / bad.
+static func _role_box(use: String, role: String) -> StyleBoxFlat:
+	var key := "%s|%s|%s|%d" % [use, role, Pal.mode(), UI.fs(UI.BASE_FONT)]
+	if not _boxes.has(key):
+		var edge: Color = Pal.pick(role, UI.GREEN if role == "ok" else UI.RED)
+		var s: StyleBoxFlat
+		if use == "card":
+			s = UI.box(UI.PAPER_LIGHT, edge, UI.R_M, 3, 14)
+		else:
+			s = UI.box(Pal.pale(role, Color("bfe0a8") if role == "ok" else Color("f0b4a8")), edge, 14, 4, 16)
+			s.content_margin_left = 16.0 + CHIP_ROOM
+			# as tall as the block face, so the rows do not jump when they are marked
+			s.content_margin_top = 9.6 if UI.fs(UI.BASE_FONT) == UI.BASE_FONT else 6.0
+			s.content_margin_bottom = s.content_margin_top
+		_boxes[key] = s
+	return _boxes[key]
+
+
 ## A finger dragged over a button or a text must still scroll the panel.
 func _pass_drags(n: Node) -> void:
 	if n is Control and (n as Control).mouse_filter == Control.MOUSE_FILTER_STOP:
@@ -240,10 +467,10 @@ func _pass_drags(n: Node) -> void:
 
 ## The scrolled part is as tall as its content, but never so tall that the panel leaves the screen.
 func _fit() -> void:
-	var room: float = size.y - EDGE * 2.0 - _panel.get_theme_stylebox("panel").get_minimum_size().y
+	var room: float = size.y - EDGE * 2.0 - PAD_V * 2.0 - _panel.get_theme_stylebox("panel").get_minimum_size().y
 	if _next.visible:
-		room -= _next.get_combined_minimum_size().y + 10.0
-	_scroll.custom_minimum_size.y = minf(_body.get_combined_minimum_size().y, maxf(room, 0.0))
+		room -= _foot.get_combined_minimum_size().y + 10.0
+	_scroll.custom_minimum_size.y = minf((_scroll.get_child(0) as Control).get_combined_minimum_size().y, maxf(room, 0.0))
 
 
 func _process(_delta: float) -> void:
@@ -253,7 +480,7 @@ func _process(_delta: float) -> void:
 	if _scroll_wait > 0:
 		_scroll_wait -= 1
 		if _scroll_wait == 0:
-			_scroll.scroll_vertical = int(_fb.position.y)
+			_scroll.scroll_vertical = int(_body.position.y + _fb_card.position.y) - 4
 	if _guard_until == 0 and _scroll_wait <= 0:
 		set_process(false)
 
@@ -282,6 +509,8 @@ func _focus_default() -> void:
 func _input(event: InputEvent) -> void:
 	if not _done:
 		if _guard_until > 0 and event.is_action("ui_accept"):
+			if event.is_action_pressed("ui_accept"):  # still hammering the attack or dash button
+				_guard_until = maxi(_guard_until, Time.get_ticks_msec() + MASH_MS)
 			get_viewport().set_input_as_handled()
 		return
 	var step := 0
@@ -314,7 +543,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 ## Opt-in pre-step: three star buttons, answers stay hidden until one is tapped or the step is skipped.
-func _build_confidence(vb: VBoxContainer, qrow: Control) -> void:
+func _build_confidence(vb: VBoxContainer, prompt: Control) -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 8)
 	box.add_child(UI.label(text_cfw("cfw_ask"), _fs(24), UI.INK))
@@ -326,21 +555,27 @@ func _build_confidence(vb: VBoxContainer, qrow: Control) -> void:
 		var b := UI.button(text_cfw("cfw_star%d" % n), func(): _rate(n), Vector2(0, 56))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_widen(b, "stars", SIDE_TOP, STAR_ROOM)
+		var drawn := UI.stars(n, 20)
+		drawn.set_anchors_preset(Control.PRESET_TOP_WIDE)
+		drawn.offset_top = 11.0
+		drawn.offset_bottom = 31.0
+		b.add_child(drawn)
 		row.add_child(b)
 		if first == null:
 			first = b
 	var row2 := HBoxContainer.new()
 	row2.add_theme_constant_override("separation", 10)
 	box.add_child(row2)
-	row2.add_child(UI.button(text_cfw("cfw_skip"), func(): _rate(0), Vector2(160, 56)))
-	row2.add_child(UI.button(text_cfw("cfw_off"), func():
+	row2.add_child(UI.quiet(UI.button(text_cfw("cfw_skip"), func(): _rate(0), Vector2(160, 56))))
+	row2.add_child(UI.quiet(UI.button(text_cfw("cfw_off"), func():
 		CL.set_enabled(false)
-		_rate(0), Vector2(200, 56)))
+		_rate(0), Vector2(200, 56))))
 	for button: Button in box.find_children("*", "Button", true, false):
 		_enlarge(button)
 	_pass_drags(box)
 	vb.add_child(box)
-	vb.move_child(box, qrow.get_index() + 1)
+	vb.move_child(box, prompt.get_index() + 1)
 	_conf_box = box
 	for p in _buttons:
 		(p[1] as Button).visible = false
@@ -364,6 +599,7 @@ func _rate(n: int) -> void:
 		(p[1] as Button).visible = true
 	if _hint:
 		_hint.visible = true
+	_enter_options()
 	_guard_until = 0
 	_focus_default()
 
@@ -375,22 +611,27 @@ func _use_hint() -> void:
 	if wrong.size() > 1:  # always leave at least one wrong choice so it is still a question
 		var b: Button = (wrong[randi() % wrong.size()] as Array)[1]
 		b.disabled = true
-		b.modulate.a = 0.45
+		var chip := b.get_node("Chip") as Control
+		chip.set_meta("off", true)
+		chip.queue_redraw()
 	_hint.disabled = true
 	if _guard_until == 0:
 		_focus_default()
 
 
-## Keys 1-4 / A-D answer, Enter or Space continues.
+## Keys 1-4 answer, Enter or Space continues. A and D are movement keys in the fight (and 1-3 are commands), so the
+## letters only move the focus to that answer and no key counts while the opening guard is up.
 func _unhandled_key_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
 	if k == null or not k.pressed or k.echo:
 		return
-	if _conf_box != null and not _done:  # pre-step: 1-3 stars, S skips
+	if _guard_until > 0 and not _done:
+		return
+	if _conf_box != null and not _done:  # pre-step: 1-3 stars, 0 skips (S is "move down")
 		if k.keycode >= KEY_1 and k.keycode <= KEY_3:
 			get_viewport().set_input_as_handled()
 			_rate(k.keycode - KEY_1 + 1)
-		elif k.keycode == KEY_S:
+		elif k.keycode == KEY_0:
 			get_viewport().set_input_as_handled()
 			_rate(0)
 		return
@@ -403,16 +644,22 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			closed.emit()
 		return
 	var slot := -1
+	var answers := true
 	if k.keycode >= KEY_1 and k.keycode <= KEY_4:
 		slot = k.keycode - KEY_1
 	elif k.keycode >= KEY_A and k.keycode <= KEY_D:
 		slot = k.keycode - KEY_A
+		answers = false
 	if slot >= 0 and slot < _order.size():
 		var idx: int = _order[slot]
 		for p in _buttons:
 			if p[0] == idx and not (p[1] as Button).disabled:
 				get_viewport().set_input_as_handled()
-				_pick(idx)
+				if answers:
+					_pick(idx)
+				else:
+					(p[1] as Button).grab_focus()
+				return
 
 
 func _exit_tree() -> void:
@@ -447,28 +694,44 @@ func _pick(i: int) -> void:
 		Sfx.stop_voice()  # the child has answered; let them read the explanation in peace
 		_speaker.disabled = true
 	var ok: bool = i == int(question.get("answer", 0))
+	var right: Button = null
 	for pair in _buttons:
 		var b: Button = pair[1]
 		b.disabled = true
+		if pair[0] == int(question.get("answer", 0)) or pair[0] == i:
+			b.get_node("Chip").set_meta("role", "ok" if pair[0] == int(question.get("answer", 0)) else "bad")
+			(b.get_node("Chip") as Control).queue_redraw()
 		if pair[0] == int(question.get("answer", 0)):
-			b.add_theme_stylebox_override("disabled", UI.box(Pal.pale("ok", Color("bfe0a8")), Pal.pick("ok", UI.GREEN), 14, 4, 16))
+			b.add_theme_stylebox_override("disabled", _role_box("mark", "ok"))
+			b.add_theme_color_override("font_disabled_color", UI.INK)
+			right = b
 			b.text = "✔ " + b.text  # mark by symbol too, not colour alone
 		elif pair[0] == i:
-			b.add_theme_stylebox_override("disabled", UI.box(Pal.pale("bad", Color("f0b4a8")), Pal.pick("bad", UI.RED), 14, 4, 16))
+			b.add_theme_stylebox_override("disabled", _role_box("mark", "bad"))
+			b.add_theme_color_override("font_disabled_color", UI.INK)
 			b.text = "✘ " + b.text
-	_fb.visible = true
-	var head := "[b][color=#" + Pal.pick("ok", Color("3f6b3a")).to_html(false) + "]" + Loc.t("quiz_right") + "[/color][/b]" if ok else "[b][color=#" + Pal.pick("bad", Color("b8321f")).to_html(false) + "]" + Loc.t("quiz_wrong") + "[/color][/b]"
+	var role := "ok" if ok else "bad"
+	_fb_card.add_theme_stylebox_override("panel", _role_box("card", role))
+	var mark := UI.mark(role, 32)
+	mark.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_fb.get_parent().add_child(mark)
+	_fb.get_parent().move_child(mark, 0)
+	_fb_card.visible = true
+	var head := "[b][color=#" + Pal.pick("ok", UI.GREEN).to_html(false) + "]" + Loc.t("quiz_right") + "[/color][/b]" if ok else "[b][color=#" + Pal.pick("bad", UI.RED).to_html(false) + "]" + Loc.t("quiz_wrong") + "[/color][/b]"
 	_fb.text = head + "  " + Loc.both(question.get("explain", ""))
 	if _stars > 0:  # only with the confidence setting on and a rating given
 		if CL.is_surprise(ok, _stars):
 			_fb.text = head + "  [b]" + Loc.t("cfw_surprise") + "[/b] " + Loc.both(question.get("explain", "")) + "\n" + Loc.t("cfw_review_later")
 		elif CL.bonus(ok, _stars) > 0:
-			_fb.text += "\n[color=#3f6b3a]" + Loc.t("cfw_bonus") + "[/color]"
+			_fb.text += "\n[color=#" + UI.GREEN.to_html(false) + "]" + Loc.t("cfw_bonus") + "[/color]"
 		CL.record(ok, _stars)
+	_foot.visible = true
 	_next.visible = true
 	_guard_until = 0
 	if is_inside_tree():
 		_next.grab_focus()
+	if right != null:
+		_celebrate(right, ok)
 	_scroll_wait = 3
 	set_process(true)
 	Sfx.play("good" if ok else "bad")

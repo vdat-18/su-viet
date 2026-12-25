@@ -5,6 +5,7 @@ extends Node2D
 const Cosmetic := preload("res://src/game/cosmetic.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
 const Pal := preload("res://src/core/palette.gd")
+const Access := preload("res://src/core/access.gd")
 const CombatLogic := preload("res://src/core/combat_logic.gd")
 
 var kind := "light"
@@ -57,6 +58,7 @@ var foe := ""                  # "shield" / "charger" (combat_logic): a special 
 var guard_t := 0.0             # shield bearer: guard broken for this long
 var lunge_t := 0.0             # charger: time left of the lunge
 var squash_t := 0.0            # short squash after a hit
+var bar_from := -1.0           # health before the current run of hits: the lost chunk on the bar while `flash` runs
 
 
 # What _draw() depends on, as last drawn. A unit that stands still with nothing changing is not redrawn.
@@ -74,6 +76,10 @@ var _d_open := 0               # guard broken / charger open, as last drawn
 
 
 func _process(delta: float) -> void:
+	if flash <= 0.0 or bar_from < 0.0:
+		bar_from = _d_hp if flash > 0.0 and _d_hp > hp else hp
+	elif _d_hp > bar_from:
+		bar_from = _d_hp
 	var animating := flash > 0.0 or stuck_t > 0.0 or wind_t > 0.0 or squash_t > 0.0   # these change every frame
 	squash_t = maxf(0.0, squash_t - delta)
 	flash = maxf(0.0, flash - delta * 4.0)
@@ -117,12 +123,14 @@ func _draw() -> void:
 	var rot := heading + PI * 0.5
 	var col := tint
 	col.a = a
-	if flash > 0.0:
-		col = col.lerp(Color(1, 1, 1, a), flash)
+	var calm := (flash > 0.0 or squash_t > 0.0) and Access.reduce_motion()
+	var light := DrawKit.flash_light(flash, calm)   # over-bright: a lerp to white did nothing on an untinted sprite
+	if light > 1.0:
+		col = Color(col.r * light, col.g * light, col.b * light, a)
 	var tilt := 0.0
 	if is_stuck():
 		tilt = sin(Time.get_ticks_msec() * 0.03) * 0.06
-	var sq := Vector2(1.18, 0.85) if squash_t > 0.0 else Vector2.ONE
+	var sq := Vector2(1.18, 0.85) if squash_t > 0.0 and not calm else Vector2.ONE
 	art_drawn = art != null and art.has_method("draw_boss") and bool(art.draw_boss(self, self))
 	if art_drawn:
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
@@ -149,19 +157,28 @@ func _draw() -> void:
 	if foe == "shield":
 		_draw_guard(a)
 	elif foe == "charger" and recover_t > 0.0:  # open: takes more damage
-		DrawKit.circle_line(self, Vector2.ZERO, radius + 9.0, Color(1.0, 0.85, 0.3, 0.95 * a), 4.0, 24)
+		DrawKit.good_ring(self, Vector2.ZERO, radius + 9.0, Color(UI.GOLD, a))
 	if wind_t > 0.0:
 		_draw_telegraph(a)
 	if is_stuck():
-		DrawKit.circle_line(self, Vector2.ZERO, radius + 6.0, Color(Pal.pick("bad", Color(0.85, 0.15, 0.1)), 0.9 * a), 4.0, 24)
+		DrawKit.inked_ring(self, Vector2.ZERO, radius + 6.0, Color(Pal.pick("bad", Color(0.85, 0.15, 0.1)), a))
 		for i in 3:
 			var ph := Time.get_ticks_msec() * 0.004 + i * 2.0
 			DrawKit.disc(self, Vector2(sin(ph) * 14.0, -radius - 8.0 - fmod(ph * 6.0, 18.0)), 4.0, Color(1, 1, 1, 0.5 * a))
 	if hp < max_hp and a > 0.5:
-		var w := maxf(radius * 2.0, 40.0)
-		var y := -tex_h * 0.5 - 12.0
-		draw_rect(Rect2(-w * 0.5, y, w, 6.0), Color(0, 0, 0, 0.6))
-		draw_rect(Rect2(-w * 0.5, y, w * clampf(hp / max_hp, 0.0, 1.0), 6.0), Pal.pick("bad", Color(0.85, 0.2, 0.15)) if team == 1 else Pal.pick("ok", Color(0.3, 0.7, 0.3)))
+		_draw_bar()
+
+
+## Health bar: keyline (gold on a champion), dark track, the chunk just lost, what is left.
+func _draw_bar() -> void:
+	var w := maxf(radius * 2.0, 44.0)
+	var at := Vector2(-w * 0.5, -tex_h * 0.5 - 14.0)
+	var left := clampf(hp / max_hp, 0.0, 1.0)
+	DrawKit.rect_q(self, Rect2(at - Vector2(2, 2), Vector2(w + 4.0, 12.0)), UI.GOLD if has_meta("champion") else UI.INK)
+	DrawKit.rect_q(self, Rect2(at, Vector2(w, 8.0)), Color("2a1f1a"))   # opaque: the keyline is a filled plate below it
+	if flash > 0.0 and bar_from > hp:
+		DrawKit.rect_q(self, Rect2(at + Vector2(w * left, 0), Vector2(w * (clampf(bar_from / max_hp, 0.0, 1.0) - left), 8.0)), UI.PAPER_LIGHT)
+	DrawKit.rect_q(self, Rect2(at, Vector2(w * left, 8.0)), Pal.pick("bad", Color(0.85, 0.2, 0.15)) if team == 1 else Pal.pick("ok", UI.JADE))
 
 
 ## The guarded arc in front of a shield bearer: thick while up, two thin stubs while broken.
@@ -178,23 +195,16 @@ func _draw_guard(a: float) -> void:
 		DrawKit.line_q(self, p, q, 6.0 if up else 3.0, Color(0.86, 0.9, 0.95, (1.0 if up else 0.5) * a))
 
 
-## Flat shapes only (no particles): an archer's aim line, a charger's lunge line, or the circle a heavy is about to slam.
+## Flat shapes only (DrawKit marks): an archer's aim line, a charger's lunge lane, or the circle a heavy is about to slam.
 func _draw_telegraph(a: float) -> void:
-	var red: Color = Pal.pick("bad", Color(0.85, 0.15, 0.1))
+	var red := Color(Pal.pick("bad", Color(0.85, 0.15, 0.1)), a)
 	var k := 1.0 - clampf(wind_t / maxf(wind_max, 0.01), 0.0, 1.0)
+	var locked := wind_t <= CombatLogic.AIM_LOCK
 	if wind_kind == "heavy" or wind_kind == "hazard":
-		var r := HAZARD_R if wind_kind == "hazard" else CombatLogic.SLAM_R
-		DrawKit.disc(self, Vector2.ZERO, r * k, Color(red, 0.28 * a))
-		DrawKit.circle_line(self, Vector2.ZERO, r, Color(0.1, 0.05, 0.02, 0.7 * a), 5.0, 32)
-		DrawKit.circle_line(self, Vector2.ZERO, r, Color(red, 0.95 * a), 2.5, 32)
+		DrawKit.warn_ring(self, Vector2.ZERO, HAZARD_R if wind_kind == "hazard" else CombatLogic.SLAM_R, k, red, locked)
 	elif wind_kind == "charge":
 		var dir := (aim_at - position).normalized()
-		var end := dir * CombatLogic.CHARGE_SPEED * CombatLogic.CHARGE_TIME
-		var held := wind_t <= CombatLogic.AIM_LOCK
-		draw_line(dir * radius, end, Color(0.1, 0.05, 0.02, 0.5 * a), 18.0)
-		draw_line(dir * radius, end, Color(red, (0.55 if held else 0.3) * a), 13.0)
-		draw_line(dir * radius, (dir * radius).lerp(end, k), Color(red, 0.95 * a), 13.0)
+		DrawKit.warn_lane(self, dir * radius, dir, CombatLogic.CHARGE_SPEED * CombatLogic.CHARGE_TIME - radius, radius * 1.5, k, red, locked)
 	else:
 		var to := aim_at - position
-		var locked := wind_t <= CombatLogic.AIM_LOCK
-		draw_line(to.limit_length(radius), to, Color(red, (0.95 if locked else 0.55) * a), 3.0 if locked else 1.5)
+		DrawKit.aim_line(self, to.limit_length(radius), to, red, locked)

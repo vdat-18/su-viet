@@ -293,7 +293,8 @@ func _drive(delta: float) -> void:
 	run._clamp_to_water(unit)
 	if unit.vel.length() > 20.0:
 		unit.heading = lerp_angle(unit.heading, unit.vel.angle(), clampf(delta * 12.0, 0.0, 1.0))
-	if bool(inp.get("special", run.bot and bool(inp["attack"]))) and CL.meter_full(run.meter) and dash_t <= 0.0:
+	if bool(inp.get("special", run.bot and bool(inp["attack"]))) and CL.meter_full(run.meter) and dash_t <= 0.0 \
+			and run._seal_t <= 0.0:  # as for player 1: not wasted on an empty field
 		use_special()
 		return
 	if (bool(inp["attack"]) or run.auto_attack) and atk_cd <= 0.0 and dash_t <= 0.0:

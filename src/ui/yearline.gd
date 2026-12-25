@@ -7,6 +7,7 @@ extends Control
 
 const DATA_FILE := "res://src/data/ui/yearline.json"
 const PEOPLE_FILE := "res://src/data/people.json"
+const HUB := preload("res://src/ui/hub_parts.gd")  # rounded prints in an ink frame
 const LEG := -100000          # handle value for the legend zone
 const STEP := 10
 const NEAR_YEARS := 25
@@ -61,18 +62,16 @@ func _ready() -> void:
 	Sfx.music("menu")
 	_load()
 	var content := UI.page(self, Loc.t("yl_title"), str(args.get("back", "menu")))
-	content.add_theme_constant_override("separation", 8)
+	content.add_theme_constant_override("separation", 6)
 	# year pill + era
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 16)
 	content.add_child(head)
-	var pp := PanelContainer.new()
-	pp.add_theme_stylebox_override("panel", UI.box(UI.PAPER, UI.RED, 14, 4, 8))
-	head.add_child(pp)
-	_pill = UI.label("", 34, UI.RED, HORIZONTAL_ALIGNMENT_CENTER, false)
-	_pill.custom_minimum_size = Vector2(300, 0)
-	pp.add_child(_pill)
-	_era_l = UI.label("", 26, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
+	_pill = UI.label("", 34, UI.GOLD_LIGHT, HORIZONTAL_ALIGNMENT_CENTER, false)
+	_pill.custom_minimum_size = Vector2(276, 0)  # 300 with the plate: a running counter never jitters
+	head.add_child(UI.lacquer(_pill))
+	_era_l = UI.misprint(UI.heading("", UI.T_H2, UI.INDIGO))
+	_era_l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_era_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_era_l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(_era_l)
@@ -84,13 +83,14 @@ func _ready() -> void:
 	content.add_child(row)
 	var left := VBoxContainer.new()
 	left.add_theme_constant_override("separation", 8)
-	_btn_prev = UI.button(Loc.t("yl_prev_mark"), _jump_stop.bind(-1), Vector2(150, 64))
-	_btn_back = UI.button(Loc.t("yl_back10"), _nudge.bind(-STEP), Vector2(150, 64))
+	_btn_prev = _step("back", "yl_prev_mark", _jump_stop.bind(-1))
+	_btn_back = _step("back", "yl_back10", _nudge.bind(-STEP))
 	var right := VBoxContainer.new()
 	right.add_theme_constant_override("separation", 8)
-	_btn_next = UI.button(Loc.t("yl_next_mark"), _jump_stop.bind(1), Vector2(150, 64))
-	_btn_fwd = UI.button(Loc.t("yl_fwd10"), _nudge.bind(STEP), Vector2(150, 64))
+	_btn_next = _step("next", "yl_next_mark", _jump_stop.bind(1))
+	_btn_fwd = _step("next", "yl_fwd10", _nudge.bind(STEP))
 	for b: Button in [_btn_prev, _btn_back, _btn_next, _btn_fwd]:
+		UI.tone(b, "indigo")
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	left.add_child(_btn_prev)
@@ -106,10 +106,7 @@ func _ready() -> void:
 	row.add_child(left)
 	row.add_child(_track)
 	row.add_child(right)
-	var kp := PanelContainer.new()
-	kp.add_theme_stylebox_override("panel", UI.box(Color(UI.PAPER, 0.9), Color(UI.INK, 0.3), 8, 2, 6))
-	kp.add_child(UI.label(Loc.t("yl_key"), 15, UI.INK))
-	content.add_child(kp)
+	content.add_child(UI.well(_key()))
 	# information
 	var panel := PanelContainer.new()
 	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -121,16 +118,45 @@ func _ready() -> void:
 	cols.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cols.add_theme_constant_override("separation", 16)
 	sc.add_child(cols)
-	_col_eps = _column(cols)
+	_col_eps = _column(cols, 1.3)  # its cards carry a picture and two buttons
 	_col_people = _column(cols)
 	_set_year(_start_year())
 	_track.grab_focus()
 
 
-func _column(parent: Control) -> VBoxContainer:
+## A tall side button: arrow above the words (an arrow typed into the text wrapped to a line of its own).
+func _step(kind: String, key: String, cb: Callable) -> Button:
+	var b := UI.button_icon(kind, Loc.t(key).replace("◀", "").replace("▶", "").strip_edges(), cb, Vector2(150, 64))
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+	return b
+
+
+## The key shows the very marks the track draws; each word comes from "yl_key".
+func _key() -> Control:
+	var flow := HFlowContainer.new()
+	flow.add_theme_constant_override("h_separation", 14)
+	flow.add_theme_constant_override("v_separation", 2)
+	for part in Loc.t("yl_key").split("   ", false):
+		var item := HBoxContainer.new()
+		item.add_theme_constant_override("separation", 4)
+		var text := part.strip_edges()
+		if KeyMark.GLYPHS.contains(text.left(1)):
+			var m := KeyMark.new()
+			m.glyph = text.left(1)
+			m.custom_minimum_size = Vector2(20, 22)
+			m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			item.add_child(m)
+			text = text.substr(1).strip_edges()
+		item.add_child(UI.label(text, UI.T_CAPTION, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false))
+		flow.add_child(item)
+	return flow
+
+
+func _column(parent: Control, share := 1.0) -> VBoxContainer:
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.size_flags_stretch_ratio = 1.0
+	v.size_flags_stretch_ratio = share
 	v.add_theme_constant_override("separation", 8)
 	parent.add_child(v)
 	return v
@@ -253,6 +279,7 @@ func _set_year(y: int) -> void:
 func _toggle_zoom() -> void:
 	_track.set_zoom(not _track.zoomed)
 	_btn_zoom.text = Loc.t("yl_zoom_out") if _track.zoomed else Loc.t("yl_zoom_in")
+	UI.selected(_btn_zoom, _track.zoomed)
 
 
 func _nudge(d: int) -> void:
@@ -336,57 +363,58 @@ func _refresh_info() -> void:
 	for c in _col_people.get_children():
 		_col_people.remove_child(c)
 		c.queue_free()
-	_col_eps.add_child(UI.label(Loc.t("yl_nearest"), 24, UI.RED))
-	for e in near_eps:
-		_col_eps.add_child(_ep_card(e))
-	_col_people.add_child(UI.label(Loc.t("yl_alive"), 24, UI.RED))
+	_col_eps.add_child(UI.heading(Loc.t("yl_nearest"), UI.T_H3))
+	for i in near_eps.size():
+		_col_eps.add_child(_ep_card(near_eps[i], i == 0))
+	_col_people.add_child(UI.heading(Loc.t("yl_alive"), UI.T_H3))
 	if _y == LEG:
-		_col_people.add_child(UI.label(Loc.t("yl_legend_ep"), 20, UI.INDIGO))
+		_col_people.add_child(UI.well(UI.label(Loc.t("yl_legend_ep"), 20, UI.INDIGO)))
 	elif alive.is_empty():
-		_col_people.add_child(UI.label(Loc.t("yl_alive_none"), 18, Color(UI.INK, 0.8)))
+		_col_people.add_child(UI.label(Loc.t("yl_alive_none"), UI.T_CAPTION, UI.INK_SOFT))
 	for it in alive:
 		_col_people.add_child(_person_card(it, false))
 	if _y != LEG:
-		_col_people.add_child(UI.label(Loc.t("yl_near"), 22, UI.RED))
+		_col_people.add_child(UI.heading(Loc.t("yl_near"), UI.T_BODY))
 		if near.is_empty():
-			_col_people.add_child(UI.label(Loc.t("yl_near_none"), 18, Color(UI.INK, 0.8)))
+			_col_people.add_child(UI.label(Loc.t("yl_near_none"), UI.T_CAPTION, UI.INK_SOFT))
 		for it in near:
 			_col_people.add_child(_person_card(it, true))
 
 
-func _card_box() -> VBoxContainer:
-	var pn := PanelContainer.new()
-	pn.add_theme_stylebox_override("panel", UI.box(UI.PAPER, Color(UI.INK, 0.5), 12, 3, 10))
+func _card_box(open: bool) -> VBoxContainer:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
-	pn.add_child(v)
-	# the caller adds `pn` to the right column through v.get_parent()
+	UI.card(v, "" if open else "locked")
+	# the caller adds the card to its column through v.get_parent()
 	return v
 
 
-func _ep_card(e: Dictionary) -> Control:
+## The episode's print in a thin ink frame; a locked one stays dark.
+func _picture(ep: Dictionary, open: bool) -> Control:
+	var pic := HUB.art_frame(Vector2(141, 94), [str((ep.get("art", {}) as Dictionary).get("card", "title")), HUB.WHOLE])
+	HUB.load_art(pic)
+	pic.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	if not open:
+		pic.modulate = Color(0.5, 0.5, 0.52)
+	return pic
+
+
+## `lead`: the nearest episode, which carries the one red button of the screen.
+func _ep_card(e: Dictionary, lead: bool) -> Control:
 	var ep: Dictionary = e["ep"]
 	var state: int = e["state"]
-	var v := _card_box()
+	var open := state != 0
+	var v := _card_box(open)
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 10)
 	v.add_child(top)
-	var pic := UI.tex_rect(str((ep.get("art", {}) as Dictionary).get("card", "title")))
-	pic.custom_minimum_size = Vector2(120, 72)
-	if state == 0:
-		pic.modulate = Color(0.35, 0.35, 0.4)
-	top.add_child(pic)
+	top.add_child(_picture(ep, open))
 	var tv := VBoxContainer.new()
 	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(tv)
-	tv.add_child(UI.label(Loc.pick(ep.get("title", "")), 22, UI.INK))
+	tv.add_child(UI.heading(Loc.pick(ep.get("title", "")), UI.T_BODY, UI.INK))
 	var yt := Loc.pick(ep.get("year", ""))
-	if e["legend"]:
-		tv.add_child(UI.label(yt, 18, UI.INDIGO))
-		tv.add_child(UI.label(Loc.t("yl_legend_ep"), 16, Color(UI.INK, 0.8)))
-	else:
-		tv.add_child(UI.label(yt, 18, UI.INDIGO))
-		tv.add_child(UI.label(Loc.t("yl_range_note") % fmt_range(int(e["a"]), int(e["b"]), e["approx"]), 16, Color(UI.INK, 0.8)))
+	tv.add_child(UI.label(yt, 18, UI.INDIGO))
 	var d := _dist(e)
 	var rel := ""
 	if _y != LEG and not e["legend"]:
@@ -394,52 +422,58 @@ func _ep_card(e: Dictionary) -> Control:
 			rel = Loc.t("yl_inside")
 		else:
 			rel = (Loc.t("yl_gap_approx") if e["approx"] else Loc.t("yl_gap")) % str(d)
+	var line := HFlowContainer.new()  # one line, so the buttons below stay in sight
+	line.add_theme_constant_override("h_separation", 20)
+	line.add_child(UI.label(Loc.t(["yl_locked", "yl_open", "yl_done"][state]), UI.T_CAPTION, _track.state_color(state), HORIZONTAL_ALIGNMENT_LEFT, false))
 	if rel != "":
-		v.add_child(UI.label(rel, 18, UI.RED))
-	v.add_child(UI.label(Loc.t(["yl_locked", "yl_open", "yl_done"][state]), 18, UI.GREEN if state == 2 else (UI.INK if state == 1 else Color(UI.INK, 0.8))))
+		line.add_child(UI.label(rel, UI.T_CAPTION, UI.RED if d == 0 else UI.INK_SOFT, HORIZONTAL_ALIGNMENT_LEFT, false))
+	tv.add_child(line)
+	if not (_y == LEG and e["legend"]):  # there the right column says it, and the card ends above the fold
+		tv.add_child(UI.label(Loc.t("yl_legend_ep") if e["legend"] else Loc.t("yl_range_note") % fmt_range(int(e["a"]), int(e["b"]), e["approx"]), UI.T_CAPTION, UI.INK_SOFT))
 	var cards: Array = ep.get("codex", [])
 	var have := cards.filter(func(c): return Save.has_codex(c["id"])).size()
-	var row := HFlowContainer.new()
-	row.add_theme_constant_override("h_separation", 8)
-	row.add_theme_constant_override("v_separation", 8)
-	v.add_child(row)
-	var open := state != 0
-	var b1 := UI.primary(UI.button(Loc.t("yl_see_ep"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "watch"}), Vector2(200, 60)))
+	var row := VBoxContainer.new()  # beside the words, so the way in is in sight without scrolling
+	row.add_theme_constant_override("separation", 10)
+	row.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	top.add_child(row)
+	var b1 := UI.button(Loc.t("yl_see_ep"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "watch"}), Vector2(200, 56))
+	if lead:
+		UI.primary(b1)
 	b1.disabled = not open
 	row.add_child(b1)
-	var b2 := UI.button(Loc.t("yl_see_cards") % [have, cards.size()], func(): Fx.goto("codex", {"back": "yearline", "episode": ep["id"]}), Vector2(200, 60))
+	var b2 := UI.button(Loc.t("yl_see_cards") % [have, cards.size()], func(): Fx.goto("codex", {"back": "yearline", "episode": ep["id"]}), Vector2(200, 56))
 	b2.disabled = not open
 	row.add_child(b2)
 	if not open:
-		v.add_child(UI.label(Loc.t("locked_hint"), 17, Color(UI.INK, 0.85)))
+		v.add_child(UI.label(Loc.t("locked_hint"), UI.T_CAPTION, UI.INK_SOFT))
 	# figures of this episode (some have no years in the source, so they are listed, not placed)
 	var names: Array = []
 	for it in _people:
 		if str((it["p"] as Dictionary).get("episode", "")) == str(ep["id"]):
 			names.append(Loc.pick((it["p"] as Dictionary)["name"]))
 	if not names.is_empty():
-		v.add_child(UI.label(Loc.t("yl_in_ep") + ": " + ", ".join(names), 16, Color(UI.INK, 0.85)))
+		v.add_child(UI.label(Loc.t("yl_in_ep") + ": " + ", ".join(names), UI.T_CAPTION, UI.INK_SOFT))
 	return v.get_parent()
 
 
 func _person_card(it: Dictionary, single: bool) -> Control:
 	var p: Dictionary = it["p"]
-	var v := _card_box()
-	v.add_child(UI.label(Loc.pick(p["name"]), 22, UI.INK))
+	var ep := Data.episode(str(p.get("episode", "")))
+	var open := not ep.is_empty() and Data.is_unlocked(ep)
+	var v := _card_box(open)
+	v.add_child(UI.heading(Loc.pick(p["name"]), UI.T_BODY, UI.INK))
 	var years: Variant = p.get("years")
 	var yt := Loc.pick(years)
 	v.add_child(UI.label(yt, 18, UI.INDIGO))
 	if it["approx"]:
-		v.add_child(UI.label(Loc.t("yl_uncertain"), 16, Color(UI.INK, 0.8)))
-	v.add_child(UI.rich(Loc.both(p.get("event", "")), 17))
-	var ep := Data.episode(str(p.get("episode", "")))
-	var open := not ep.is_empty() and Data.is_unlocked(ep)
+		v.add_child(UI.label(Loc.t("yl_uncertain"), UI.T_CAPTION, UI.INK_SOFT))
+	v.add_child(UI.rich(Loc.both(p.get("event", "")), UI.T_CAPTION))
 	var card_id := str((p.get("line", {}) as Dictionary).get("card", ""))
 	var b := UI.button(Loc.t("yl_see_card"), func(): Fx.goto("codex", {"back": "yearline", "episode": str(p.get("episode", "")), "card": card_id}), Vector2(200, 60))
 	b.disabled = not open
 	v.add_child(b)
 	if not open:
-		v.add_child(UI.label(Loc.t("yl_locked") + ". " + Loc.t("locked_hint"), 16, Color(UI.INK, 0.85)))
+		v.add_child(UI.label(Loc.t("yl_locked") + ". " + Loc.t("locked_hint"), UI.T_CAPTION, UI.INK_SOFT))
 	return v.get_parent()
 
 
@@ -453,11 +487,27 @@ class Track extends Control:
 	signal homed(end: bool)
 
 	const LEG := -100000
-	const LEG_W := 100.0
+	const LEG_MIN := 100.0
 	const PAD_R := 26.0
 	const HANDLE_W := 34.0
 	const ZOOM_SPAN := 240
 	const STEP_KEY := 10
+	const BAND_H := 26.0
+	const MARK_R := 12.0
+	const MARK_DROP := 22.0   # second row of episode marks, used where they crowd
+	const LANE_H := 13.0
+	const GRIP := Vector2(34, 22)
+	const STRIPE := 8.0
+	const CLEAR := Color(0, 0, 0, 0)
+
+	# Shapes around (0, 0), drawn through draw_set_transform: _draw builds nothing.
+	static var _diamond := PackedVector2Array([Vector2(0, -14), Vector2(14, 0), Vector2(0, 14), Vector2(-14, 0)])
+	static var _diamond_line := PackedVector2Array([Vector2(0, -14), Vector2(14, 0), Vector2(0, 14), Vector2(-14, 0), Vector2(0, -14)])
+	static var _tick_line := PackedVector2Array([Vector2(-6, 0), Vector2(-2, 5), Vector2(6.5, -5)])
+	static var _born_tri := PackedVector2Array([Vector2(0, -7), Vector2(7, 6), Vector2(-7, 6)])
+	static var _born_line := PackedVector2Array([Vector2(0, -7), Vector2(7, 6), Vector2(-7, 6), Vector2(0, -7)])
+	static var _chev_l := PackedVector2Array([Vector2(-5, -6), Vector2(-11, 0), Vector2(-5, 6)])
+	static var _chev_r := PackedVector2Array([Vector2(5, -6), Vector2(11, 0), Vector2(5, 6)])
 
 	var eps: Array
 	var people: Array
@@ -470,11 +520,30 @@ class Track extends Control:
 	var vb := 0               # last visible year
 	var fmt: Callable
 	var _drag := false
-	var _labels: Array = []   # {text, x, w, row, lead}
+	var _labels: Array = []   # name plates: {text, x, w, row, lead, now}; the full view has one, for the current era
 	var _rows := 1
+	var _now := 0             # index of the band under the handle
+	var _leg_w := LEG_MIN     # legend zone, wide enough for its caption
+	# filled by _relayout / setup so that _draw only paints
+	var _band_r: Array[Rect2] = []
+	var _stripes := PackedVector2Array()
+	var _dashes := PackedVector2Array()
+	var _minor := PackedFloat32Array()
+	var _ticks: Array = []    # {x, text, tx}
+	var _legend_text := ""
+	var _strong: Font
+	var _paper_sb: StyleBox
+	var _rim_sb: StyleBox
+	var _plate_sb: StyleBox
+	var _plate_now_sb: StyleBox
+	var _grip_sb: StyleBox
+	var _halo_sb: StyleBox
+	var _ring_sb: StyleBox
 	var _lanes: Array = []
+	var _drops := PackedFloat32Array()   # per episode: 0 or MARK_DROP
 	var _lane_n := 1
-	var _fs := 15
+	var _fs := 16
+	var _pfs := 18            # name plates
 
 	func setup(e: Array, p: Array, b: Array, lo: int, hi: int, f: Callable) -> void:
 		eps = e
@@ -485,6 +554,14 @@ class Track extends Control:
 		va = lo
 		vb = hi
 		fmt = f
+		_strong = UI.ACCESS.font(UI.FONT_STRONG, "strong")
+		_paper_sb = UI.box(UI.PAPER_LIGHT, UI.INK, UI.R_M, 2, 0)
+		_rim_sb = UI.box(CLEAR, UI.INK, UI.R_M, 2, 0)
+		_plate_sb = UI.box(UI.PAPER, UI.INK_SOFT, UI.R_S, 2, 0)
+		_plate_now_sb = UI.box(UI.INDIGO, UI.INK, UI.R_S, 2, 0)
+		_grip_sb = UI.box(UI.RED, UI.INK, 6, 2, 0)
+		_halo_sb = UI.box(CLEAR, UI.INK, UI.R_M, 7, 0)
+		_ring_sb = UI.box(CLEAR, UI.GOLD, UI.R_M, 4, 0)
 		focus_mode = Control.FOCUS_ALL
 		mouse_filter = Control.MOUSE_FILTER_STOP
 		clip_contents = true
@@ -494,8 +571,11 @@ class Track extends Control:
 
 	func set_year(y: int) -> void:
 		cur = y
-		if zoomed:
-			_fit_window(false)
+		var was := _now
+		_now = _band_index(y)
+		var moved := zoomed and _fit_window(false)
+		if _now != was and not moved:
+			_relayout()  # the name plate and the solid band move on
 		queue_redraw()
 
 	func set_zoom(z: bool) -> void:
@@ -507,7 +587,8 @@ class Track extends Control:
 		queue_redraw()
 
 	## Full view shows every year; zoomed view keeps the handle inside a window (with a margin).
-	func _fit_window(centre: bool) -> void:
+	## Returns true when the window moved (and was laid out again).
+	func _fit_window(centre: bool) -> bool:
 		var old := va
 		if not zoomed:
 			va = vmin
@@ -527,17 +608,28 @@ class Track extends Control:
 			vb = va + ZOOM_SPAN
 		if va != old:
 			_relayout()
+			return true
+		return false
+
+	## Same rule as the screen's _band_at.
+	func _band_index(y: int) -> int:
+		if y == LEG:
+			return 0
+		for i in bands.size():
+			if y >= int(bands[i]["a"]) and y < int(bands[i]["b"]):
+				return i
+		return maxi(0, bands.size() - 1)
 
 	# --- geometry
 	func _zone() -> bool:
 		return va <= vmin
 
 	func _l() -> float:
-		return LEG_W + 14.0 if _zone() else 14.0
+		return _leg_w + 14.0 if _zone() else 14.0
 
 	func x_of(y: int) -> float:
 		if y == LEG:
-			return LEG_W * 0.5
+			return _leg_w * 0.5
 		var l := _l()
 		var w := maxf(10.0, size.x - l - PAD_R)
 		return l + (float(y - va) / float(maxi(1, vb - va))) * w
@@ -552,8 +644,8 @@ class Track extends Control:
 	func _font() -> Font:
 		return get_theme_default_font()
 
-	func _tw(t: String, s: int) -> float:
-		return _font().get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, s).x
+	func _tw(t: String, s: int, f: Font = null) -> float:
+		return (f if f != null else _font()).get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, s).x
 
 	func _band_x(i: int) -> Vector2:
 		var a := 0.0 if (i == 0 and _zone()) else x_of(int(bands[i]["a"]))
@@ -563,33 +655,78 @@ class Track extends Control:
 	func _relayout() -> void:
 		if size.x < 50.0:
 			return
-		_fs = UI.fs(15)
-		# era labels in staggered rows (row 0 is next to the band); leader lines are drawn under the label plates
+		_fs = UI.fs(UI.T_MICRO)
+		_pfs = UI.fs(UI.T_CAPTION)
+		_legend_text = Loc.t("yl_legend_zone")
+		_leg_w = maxf(LEG_MIN, _tw(_legend_text, _fs) + 20.0)
+		_rows = 2 if zoomed else 1  # fixed per view: the track never changes height while the handle moves
+		_layout_bands()
 		_labels.clear()
+		_add_label(_now)  # the current era always gets its plate
+		if zoomed:
+			for i in bands.size():
+				if i != _now:
+					_add_label(i)
+		_layout_marks()
+		_layout_lanes()
+		_layout_ticks()
+		var want := _axis_y() + 9.0 + float(_fs) + 12.0
+		if absf(custom_minimum_size.y - want) > 1.0:
+			custom_minimum_size.y = want
+		queue_redraw()
+
+	func _layout_bands() -> void:
+		_band_r.clear()
+		_stripes.clear()
+		_dashes.clear()
+		var bt := _top_of_band()
 		for i in bands.size():
 			var bx := _band_x(i)
 			var x0 := maxf(bx.x, 0.0)
 			var x1 := minf(bx.y, size.x)
-			if x1 - x0 < 4.0:
-				continue
-			var text := Loc.pick(bands[i]["name"])
-			var w := _tw(text, _fs) + 10.0
-			var mid := (x0 + x1) * 0.5
-			var lx := clampf(mid - w * 0.5, 2.0, maxf(2.0, size.x - w - 2.0))
-			var row := 0
-			while row < 7:
-				var ok := true
-				for p: Dictionary in _labels:
-					if p["row"] == row and lx < p["x"] + p["w"] + 4.0 and lx + w + 4.0 > p["x"]:
-						ok = false
-				if ok:
-					break
-				row += 1
-			_labels.append({"text": text, "x": lx, "w": w, "row": row, "lead": mid})
-		_rows = 1
-		for l: Dictionary in _labels:
-			_rows = maxi(_rows, int(l["row"]) + 1)
-		# lanes for the figures' lives
+			_band_r.append(Rect2(x0, bt, maxf(0.0, x1 - x0), BAND_H))
+			if i % 2 == 1 and i != _now:  # odd bands are striped as well: never told apart by colour alone
+				var sx := x0 + 5.0
+				while sx < x1 - 2.0:
+					_stripes.append(Vector2(sx, bt))
+					_stripes.append(Vector2(sx, bt + BAND_H))
+					sx += STRIPE
+		if _zone():
+			var zx := 2.0
+			while zx < _leg_w:
+				_dashes.append(Vector2(zx, bt + BAND_H))
+				_dashes.append(Vector2(minf(zx + 6.0, _leg_w), bt + BAND_H))
+				zx += 12.0
+
+	## One name plate above its band, in the first row with room; a name that fits in no row is left out.
+	func _add_label(i: int) -> void:
+		if i >= _band_r.size() or _band_r[i].size.x < 4.0:
+			return
+		var text := Loc.pick(bands[i]["name"])
+		var w := _tw(text, _pfs, _strong) + 20.0
+		var mid := _band_r[i].get_center().x
+		var lx := clampf(mid - w * 0.5, 10.0, maxf(10.0, size.x - w - 10.0))
+		for row in _rows:
+			var free := true
+			for p: Dictionary in _labels:
+				if p["row"] == row and lx < p["x"] + p["w"] + 6.0 and lx + w + 6.0 > p["x"]:
+					free = false
+			if free:
+				_labels.append({"text": text, "x": lx, "w": w, "row": row, "lead": mid, "now": i == _now})
+				return
+
+	## A mark that would cover its neighbour goes to the second row (or to the row with more room).
+	func _layout_marks() -> void:
+		_drops.clear()
+		var last: Array[float] = [-1000.0, -1000.0]
+		for e: Dictionary in eps:
+			var x := _leg_w * 0.5 if e["legend"] else x_of(int(e["a"]))
+			var k := 0 if x - last[0] >= MARK_R * 2.0 + 2.0 or last[0] <= last[1] else 1
+			last[k] = x
+			_drops.append(k * MARK_DROP)
+
+	## Lanes for the figures' lives.
+	func _layout_lanes() -> void:
 		_lanes.clear()
 		var ends: Array = []
 		for it: Dictionary in people:
@@ -603,16 +740,57 @@ class Track extends Control:
 			ends[lane] = xb + 12.0
 			_lanes.append(lane)
 		_lane_n = maxi(1, ends.size())
-		var want := _top_of_band() + 26.0 + 6.0 + 30.0 + 6.0 + _lane_n * 13.0 + 8.0 + float(_fs) + 10.0
-		if absf(custom_minimum_size.y - want) > 1.0:
-			custom_minimum_size.y = want
-		queue_redraw()
+
+	func _layout_ticks() -> void:
+		_minor.clear()
+		_ticks.clear()
+		var minor := 10 if zoomed else 100
+		var major := 50 if zoomed else 500
+		var years: Array[int] = []
+		if not zoomed:
+			years.append(-200)
+		if va <= 1 and vb >= 1:
+			years.append(1)
+		var t := (va / minor) * minor
+		while t <= vb:
+			if t >= va and t != 0:
+				if t % major == 0:
+					years.append(t)
+				else:
+					_minor.append(x_of(t))
+			t += minor
+		years.sort()
+		var free_x := 10.0 + _tw(_legend_text, _fs) + 8.0 if _zone() else 4.0  # the zone's caption stands on the same line
+		for y in years:
+			if y < vmin or y > vmax:
+				continue
+			var x := x_of(y)
+			var text := (Loc.t("yl_bce") % str(-y)) if y < 0 else str(y)
+			var w := _tw(text, _fs)
+			var tx := clampf(x - w * 0.5, 4.0, maxf(4.0, size.x - w - 10.0))
+			if tx < free_x and free_x - tx <= 16.0:
+				tx = free_x  # a nudge keeps the first number
+			if tx < free_x:
+				text = ""  # the mark stays, its number would run into the last one
+			else:
+				free_x = tx + w + 6.0
+			_ticks.append({"x": x, "text": text, "tx": tx})
 
 	func _row_h() -> float:
-		return float(_fs) + 6.0
+		return float(_pfs) + 12.0
 
+	## Plates, then a strip for the grip tab, then the bands.
 	func _top_of_band() -> float:
-		return 4.0 + _rows * _row_h() + 8.0
+		return 10.0 + _rows * _row_h() + GRIP.y + 10.0
+
+	func _marks_y() -> float:
+		return _top_of_band() + BAND_H + 8.0 + MARK_R
+
+	func _lives_y() -> float:
+		return _marks_y() + MARK_DROP + MARK_R + 6.0
+
+	func _axis_y() -> float:
+		return _lives_y() + _lane_n * LANE_H + 4.0
 
 	# --- input
 	func _gui_input(e: InputEvent) -> void:
@@ -642,169 +820,191 @@ class Track extends Control:
 		if what == NOTIFICATION_FOCUS_ENTER or what == NOTIFICATION_FOCUS_EXIT:
 			queue_redraw()
 
-	# --- drawing
+	# --- drawing (paints what _relayout prepared; runs on input only)
 	func _draw() -> void:
 		if size.x < 50.0:
 			return
-		var font := _font()
-		var ink := UI.INK
-		var plate := Color(UI.PAPER, 0.92)
-		draw_style_box(UI.box(plate, Color(ink, 0.55), 12, 3, 0), Rect2(Vector2.ZERO, size))
-		var rh := _row_h()
+		var all := Rect2(Vector2.ZERO, size)
+		draw_style_box(_paper_sb, all)
+		var ay := _axis_y()
+		_draw_bands()
+		_draw_episodes()
+		_draw_lives()
+		_draw_axis(ay)
+		draw_style_box(_rim_sb, all)
+		_draw_handle(ay)
+		if has_focus():
+			draw_style_box(_halo_sb, all)
+			draw_style_box(_ring_sb, all)
+
+	func _draw_bands() -> void:
 		var bt := _top_of_band()
-		var bh := 26.0
-		# era bands: alternate tone, odd ones also striped (not colour-only)
-		for i in bands.size():
-			var bx := _band_x(i)
-			var r := Rect2(bx.x, bt, maxf(2.0, bx.y - bx.x), bh)
-			draw_rect(r, Color(UI.INDIGO, 0.22) if i % 2 == 0 else Color(UI.GOLD, 0.30))
-			if i % 2 == 1:
-				var sx := maxf(r.position.x, 0.0) + 3.0
-				while sx < minf(r.end.x, size.x):
-					draw_line(Vector2(sx, r.position.y), Vector2(sx, r.end.y), Color(ink, 0.25), 1.0)
-					sx += 6.0
-			draw_line(Vector2(r.position.x, bt - 3.0), Vector2(r.position.x, bt + bh + 3.0), ink, 2.0)
-		if _zone():
-			var zx := 0.0
-			while zx < LEG_W + 4.0:
-				draw_line(Vector2(zx, bt + bh), Vector2(minf(zx + 6.0, LEG_W + 4.0), bt + bh), Color(ink, 0.7), 2.0)
-				zx += 12.0
-		# era labels: leader lines first, then plates with the text
+		var bb := bt + BAND_H
+		for i in _band_r.size():
+			if _band_r[i].size.x > 0.0:
+				draw_rect(_band_r[i], UI.INDIGO if i == _now else (UI.WASH_INDIGO if i % 2 == 0 else UI.GOLD_LIGHT))
+		if not _stripes.is_empty():
+			draw_multiline(_stripes, UI.PAPER_SHADE, 2.0)
+		for i in _band_r.size():
+			var r := _band_r[i]
+			if r.size.x > 0.0 and r.position.x > 0.0:
+				draw_line(Vector2(r.position.x, bt - 3.0), Vector2(r.position.x, bb + 3.0), UI.INK, 2.0)
+		var right: float = _band_r.back().end.x if not _band_r.is_empty() else size.x
+		draw_line(Vector2(0, bt), Vector2(right, bt), UI.INK, 2.0)
+		if _zone():  # legend: an unsure, dashed edge
+			draw_multiline(_dashes, UI.INK, 2.0)
+			draw_line(Vector2(_leg_w + 4.0, bb), Vector2(right, bb), UI.INK, 2.0)
+		else:
+			draw_line(Vector2(0, bb), Vector2(right, bb), UI.INK, 2.0)
+		draw_line(Vector2(right, bt - 3.0), Vector2(right, bb + 3.0), UI.INK, 2.0)
+		# leader lines first, then the plates over them
+		var rh := _row_h()
 		for l: Dictionary in _labels:
-			var ly := 4.0 + (float(_rows) - 1.0 - float(l["row"])) * rh
-			draw_line(Vector2(l["lead"], ly + rh - 2.0), Vector2(l["lead"], bt), Color(ink, 0.55), 1.0)
+			var ly := 10.0 + (float(_rows) - 1.0 - float(l["row"])) * rh
+			draw_line(Vector2(l["lead"], ly + rh - 6.0), Vector2(l["lead"], bt), UI.INDIGO if l["now"] else UI.INK_SOFT, 2.0)
 		for l: Dictionary in _labels:
-			var ly2 := 4.0 + (float(_rows) - 1.0 - float(l["row"])) * rh
-			draw_rect(Rect2(l["x"], ly2, l["w"], rh - 1.0), plate)
-			draw_string(font, Vector2(l["x"] + 5.0, ly2 + float(_fs) + 1.0), str(l["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, _fs, ink)
-		# episode marks
-		var ey := bt + bh + 6.0 + 15.0
-		if _zone():
-			draw_string(font, Vector2(4.0, ey + 15.0 + float(_fs) - 2.0), Loc.t("yl_legend_zone"), HORIZONTAL_ALIGNMENT_LEFT, LEG_W, _fs - 1, Color(ink, 0.85))
-		for e: Dictionary in eps:
+			var ly := 10.0 + (float(_rows) - 1.0 - float(l["row"])) * rh
+			var h := rh - 4.0
+			draw_style_box(_plate_now_sb if l["now"] else _plate_sb, Rect2(l["x"], ly, l["w"], h))
+			var base := ly + (h + _strong.get_ascent(_pfs) - _strong.get_descent(_pfs)) * 0.5
+			draw_string(_strong, Vector2(l["x"] + 10.0, base), l["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, _pfs, UI.PAPER_LIGHT if l["now"] else UI.INK)
+
+	func _draw_episodes() -> void:
+		var ey := _marks_y()
+		for i in eps.size():
+			var e: Dictionary = eps[i]
 			if e["legend"]:
 				continue
 			var xa := x_of(int(e["a"]))
 			var xb := x_of(int(e["b"]))
 			if xb - xa > 2.0:
-				draw_line(Vector2(xa, ey), Vector2(xb, ey), Color(_state_color(int(e["state"])), 0.55), 6.0)
-		for e: Dictionary in eps:
+				var y := ey + _drops[i]
+				draw_line(Vector2(xa, y), Vector2(xb, y), state_color(int(e["state"])), 6.0)
+		for i in eps.size():
+			var e: Dictionary = eps[i]
 			if e["legend"] and not _zone():
 				continue
-			_mark(Vector2(LEG_W * 0.5 if e["legend"] else x_of(int(e["a"])), ey), int(e["state"]), bool(e["legend"]))
-		# lives of figures: bar = both years known, triangle = birth only, cross = death only; open ends = uncertain
-		var ly0 := ey + 15.0 + 8.0
+			_mark(Vector2(_leg_w * 0.5 if e["legend"] else x_of(int(e["a"])), ey + _drops[i]), int(e["state"]), bool(e["legend"]))
+		draw_set_transform(Vector2.ZERO)
+
+	## Bar = both years known, triangle = birth only, cross = death only; open ends = uncertain.
+	func _draw_lives() -> void:
+		var top := _lives_y()
 		for i in people.size():
 			var it: Dictionary = people[i]
-			var y := ly0 + float(_lanes[i]) * 13.0 + 6.0
+			var y := top + float(_lanes[i]) * LANE_H + 6.0
 			var open: bool = it["approx"]
 			if it["a"] != null and it["b"] != null:
-				var xa2 := x_of(int(it["a"]))
-				var xb2 := x_of(int(it["b"]))
-				draw_line(Vector2(xa2, y), Vector2(xb2, y), ink, 5.0)
-				_end_cap(Vector2(xa2, y), open)
-				_end_cap(Vector2(xb2, y), open)
+				var xa := x_of(int(it["a"]))
+				var xb := x_of(int(it["b"]))
+				draw_line(Vector2(xa, y), Vector2(xb, y), UI.INK, 5.0)
+				_end_cap(Vector2(xa, y), open)
+				_end_cap(Vector2(xb, y), open)
 			elif it["a"] != null:
 				_born(Vector2(x_of(int(it["a"])), y), open)
 			else:
 				_died(Vector2(x_of(int(it["b"])), y), open)
-		# axis and ticks
-		var ay := ly0 + _lane_n * 13.0 + 4.0
-		draw_line(Vector2(maxf(x_of(maxi(va, vmin)), 0.0), ay), Vector2(minf(x_of(mini(vb, vmax)), size.x), ay), ink, 2.0)
-		var minor := 10 if zoomed else 100
-		var major := 50 if zoomed else 500
-		var t := (va / minor) * minor
-		while t <= vb:
-			if t >= va and t != 0 and t % major != 0:
-				draw_line(Vector2(x_of(t), ay), Vector2(x_of(t), ay + 4.0), Color(ink, 0.6), 1.0)
-			t += minor
-		var majors: Array = []
-		t = (va / major) * major
-		while t <= vb:
-			if t >= va and t != 0:
-				majors.append(t)
-			t += major
-		if not zoomed:
-			majors.append(-200)
-		if va <= 1 and vb >= 1:
-			majors.append(1)
-		for tv: int in majors:
-			if tv < vmin or tv > vmax:
-				continue
-			var tx := x_of(tv)
-			draw_line(Vector2(tx, ay), Vector2(tx, ay + 8.0), ink, 2.0)
-			var label := (Loc.t("yl_bce") % str(-tv)) if tv < 0 else str(tv)
-			var wv := _tw(label, _fs - 1)
-			draw_string(font, Vector2(clampf(tx - wv * 0.5, 2.0, size.x - wv - 2.0), ay + 9.0 + float(_fs)), label, HORIZONTAL_ALIGNMENT_LEFT, -1, _fs - 1, Color(ink, 0.85))
-		# handle: a wide translucent window (easy to hit) with a centre line and chevrons
+
+	func _draw_axis(ay: float) -> void:
+		draw_line(Vector2(maxf(x_of(maxi(va, vmin)), 0.0), ay), Vector2(minf(x_of(mini(vb, vmax)), size.x), ay), UI.INK, 2.0)
+		for x in _minor:
+			draw_line(Vector2(x, ay), Vector2(x, ay + 5.0), UI.INK_SOFT, 2.0)
+		var font := _font()
+		if _zone():  # below the handle's window, which would strike the word through
+			draw_string(font, Vector2(10.0, ay + 10.0 + float(_fs)), _legend_text, HORIZONTAL_ALIGNMENT_LEFT, -1, _fs, UI.INK)
+		for t: Dictionary in _ticks:
+			draw_line(Vector2(t["x"], ay), Vector2(t["x"], ay + 9.0), UI.INK, 2.0)
+			if t["text"] != "":
+				draw_string(font, Vector2(t["tx"], ay + 10.0 + float(_fs)), t["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, _fs, UI.INK_SOFT)
+
+	## A wide see-through window (easy to hit) hanging from a red grip tab: "drag me".
+	func _draw_handle(ay: float) -> void:
 		var hx := x_of(cur)
-		var top := bt - 6.0
-		var hr := Rect2(hx - HANDLE_W * 0.5, top, HANDLE_W, ay + 6.0 - top)
+		var top := _top_of_band() - 6.0
+		var bottom := ay + 5.0
+		var hr := Rect2(hx - HANDLE_W * 0.5, top, HANDLE_W, bottom - top)
 		draw_rect(hr, Color(UI.RED, 0.16))
 		draw_rect(hr, UI.RED, false, 3.0)
-		draw_line(Vector2(hx, top), Vector2(hx, hr.end.y), UI.RED, 3.0)
-		var my := (top + hr.end.y) * 0.5
-		draw_colored_polygon(PackedVector2Array([Vector2(hx - 5, my), Vector2(hx - 12, my - 7), Vector2(hx - 12, my + 7)]), UI.RED)
-		draw_colored_polygon(PackedVector2Array([Vector2(hx + 5, my), Vector2(hx + 12, my - 7), Vector2(hx + 12, my + 7)]), UI.RED)
-		if has_focus():
-			draw_rect(Rect2(Vector2(1.5, 1.5), size - Vector2(3, 3)), UI.INDIGO, false, 4.0)
+		draw_line(Vector2(hx, top), Vector2(hx, bottom), UI.PAPER_LIGHT, 6.0)  # keeps the red line clear of the indigo band
+		draw_line(Vector2(hx, top), Vector2(hx, bottom), UI.RED, 3.0)
+		draw_style_box(_grip_sb, Rect2(hx - GRIP.x * 0.5, top - GRIP.y + 2.0, GRIP.x, GRIP.y))
+		draw_set_transform(Vector2(hx, top - GRIP.y * 0.5 + 2.0))
+		draw_polyline(_chev_l, UI.PAPER_LIGHT, 3.0)
+		draw_polyline(_chev_r, UI.PAPER_LIGHT, 3.0)
+		draw_set_transform(Vector2.ZERO)
 
-	func _state_color(state: int) -> Color:
-		return UI.GREEN if state == 2 else (UI.RED if state == 1 else Color(UI.INK, 0.6))
+	func state_color(state: int) -> Color:
+		return UI.RED if state == 2 else (UI.INDIGO if state == 1 else UI.INK_SOFT)
 
-	## done = green disc with a tick; open = ring with a dot; locked = dashed ring with a slash. Legend = diamond.
-	func _mark(c: Vector2, state: int, legend: bool) -> void:
-		var r := 10.0
-		var col := _state_color(state)
-		var paper := Color(UI.PAPER)
+	## done = red seal with a tick; open = ring with a dot; locked = a small blank disc (many crowd together). Legend = diamond.
+	## Moves the draw origin to `c`; the caller puts it back.
+	func _mark(c: Vector2, state: int, legend: bool, k := 1.0) -> void:
+		var col := state_color(state)
+		draw_set_transform(c, 0.0, Vector2(k, k))
 		if legend:
-			var pts := PackedVector2Array([c + Vector2(0, -r - 3), c + Vector2(r + 3, 0), c + Vector2(0, r + 3), c + Vector2(-r - 3, 0)])
-			draw_colored_polygon(pts, col if state == 2 else paper)
-			var closed := pts.duplicate()
-			closed.append(pts[0])
-			draw_polyline(closed, col, 3.0)
+			draw_colored_polygon(_diamond, col if state == 2 else UI.PAPER_LIGHT)
+			draw_polyline(_diamond_line, col, 3.0)
+		else:
+			draw_circle(Vector2.ZERO, (MARK_R if state != 0 else 8.0) + 1.5, UI.PAPER_LIGHT)  # paper rim: crowded marks stay apart
 			if state == 2:
-				_tick(c)
+				draw_circle(Vector2.ZERO, MARK_R, col)
 			elif state == 1:
-				draw_circle(c, 3.5, col)
+				draw_arc(Vector2.ZERO, MARK_R - 2.0, 0.0, TAU, 24, col, 4.0)
 			else:
-				draw_line(c + Vector2(-5, 5), c + Vector2(5, -5), col, 2.5)
-			return
+				draw_circle(Vector2.ZERO, 8.0, UI.PAPER_SHADE)
+				draw_arc(Vector2.ZERO, 7.0, 0.0, TAU, 20, col, 2.5)
 		match state:
 			2:
-				draw_circle(c, r, col)
-				_tick(c)
+				draw_polyline(_tick_line, UI.PAPER_LIGHT, 3.0)
 			1:
-				draw_circle(c, r, paper)
-				draw_arc(c, r - 1.5, 0.0, TAU, 24, col, 3.5)
-				draw_circle(c, 3.5, col)
+				draw_circle(Vector2.ZERO, 4.5, col)
 			_:
-				draw_circle(c, r, paper)
-				for k in 4:
-					draw_arc(c, r - 1.5, k * TAU / 4.0, k * TAU / 4.0 + 1.1, 8, col, 3.0)
-				draw_line(c + Vector2(-5, 5), c + Vector2(5, -5), col, 2.5)
-
-	func _tick(c: Vector2) -> void:
-		draw_polyline(PackedVector2Array([c + Vector2(-5, 0), c + Vector2(-1.5, 4), c + Vector2(5.5, -4)]), Color.WHITE, 3.0)
+				if legend:
+					draw_line(Vector2(-5, 5), Vector2(5, -5), col, 2.5)
 
 	func _end_cap(c: Vector2, open: bool) -> void:
 		if open:
-			draw_circle(c, 5.5, Color(UI.PAPER))
+			draw_circle(c, 5.5, UI.PAPER_LIGHT)
 			draw_arc(c, 5.0, 0.0, TAU, 16, UI.INK, 2.0)
 		else:
 			draw_line(c + Vector2(0, -6), c + Vector2(0, 6), UI.INK, 3.0)
 
 	func _born(c: Vector2, open: bool) -> void:
-		var pts := PackedVector2Array([c + Vector2(0, -7), c + Vector2(7, 6), c + Vector2(-7, 6)])
+		draw_set_transform(c)
 		if open:
-			var cl := pts.duplicate()
-			cl.append(pts[0])
-			draw_polyline(cl, UI.INK, 2.0)
+			draw_polyline(_born_line, UI.INK, 2.0)
 		else:
-			draw_colored_polygon(pts, UI.INK)
+			draw_colored_polygon(_born_tri, UI.INK)
+		draw_set_transform(Vector2.ZERO)
 
 	func _died(c: Vector2, open: bool) -> void:
 		draw_line(c + Vector2(-6, -6), c + Vector2(6, 6), UI.INK, 3.0)
 		draw_line(c + Vector2(-6, 6), c + Vector2(6, -6), UI.INK, 3.0)
 		if open:
-			draw_arc(c, 9.0, 0.0, TAU, 16, UI.INK, 1.5)
+			draw_arc(c, 9.0, 0.0, TAU, 16, UI.INK, 2.0)
+
+
+## One sign of the key, painted by the track's own code. `glyph` is the sign that stands for it in the text.
+class KeyMark extends Track:
+	const GLYPHS := "✓◉✘◆▬▲✕"
+	var glyph := ""
+
+	func _draw() -> void:
+		var c := size * 0.5
+		match glyph:
+			"✓":
+				_mark(c, 2, false, 0.8)
+			"◉":
+				_mark(c, 1, false, 0.8)
+			"✘":
+				_mark(c, 0, false)
+			"◆":
+				_mark(c, 2, true, 0.7)
+			"▬":
+				draw_line(c - Vector2(9, 0), c + Vector2(9, 0), UI.INK, 5.0)
+				_end_cap(c - Vector2(9, 0), false)
+				_end_cap(c + Vector2(9, 0), false)
+			"▲":
+				_born(c, false)
+			"✕":
+				_died(c, false)

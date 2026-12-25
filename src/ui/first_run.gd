@@ -1,113 +1,424 @@
 extends Control
-## One-time first screen: language (one or both), play style, device. Shown once (Save "seen" has "first_run").
+## One-time first screen, "the three-seal ticket" (docs/ui/03-lan-dau.md): language (one or both), play style, device,
+## one question at a time over the title painting. Every confirmed answer stamps a seal; Skip leaves at once.
+## Shown once (Save "seen" has "first_run"). args.step (1-3) opens at that step.
+
+const ACCESS := preload("res://src/core/access.gd")
+const SAFE := preload("res://src/core/safe_area.gd")
+const STEPS := 3
+const SLOT := 56.0
+const SHEET_H := 640.0
+const EDGE := 40.0
+const TITLE := 104  # the size of the name on the title screen
+const PICTURE := 124
+const INNER := Vector2(10, 10)  # keeps everything off the red rule of the sheet
+const GREETING := 58
+const NOTE := 20
+const GO_ICON := 30.0
+# one short line under the big words, so a newcomer knows what the answer does
+const NOTES := {
+	"fr_easy": {"vi": "Tự đánh, địch chậm hơn", "en": "Auto-attack, slower enemies"},
+	"fr_normal": {"vi": "Em tự ra đòn", "en": "You make every attack yourself"},
+	"fr_touch": {"vi": "Có nút bấm trên màn hình", "en": "Play with on-screen buttons"},
+	"fr_keys": {"vi": "Chơi trên máy tính", "en": "Play on a computer"},
+}
+const LATER := {"vi": "Sau này đổi được trong Cài đặt.", "en": "You can change this later in Settings."}
 
 var args: Dictionary = {}
 var _style_easy := false
 var _touch := false
 var _both := -1  # -1 = not picked: one language on touch screens, both elsewhere
+var _step := 1
+var _gone := false
 var _root: Control
+var _sheet: PanelContainer
+var _stamps: HBoxContainer
+var _body: VBoxContainer
+var _back: Button
+var _go_btn: Button
+var _go_icon: Texture2D
+var _later: Label
+var _pairs := {}  # question (see _pick) -> [button for true, button for false], only those on screen
 
 
 func _ready() -> void:
 	_style_easy = bool(Save.get_v("assist", false)) and bool(Save.get_v("auto_attack", false))
 	_touch = bool(Save.get_v("touch", false)) or DisplayServer.is_touchscreen_available()
+	_step = clampi(int(args.get("step", 1)), 1, STEPS)
+	resized.connect(_place)
 	_build()
 
 
+## The parts that stay for all three steps. Runs again only when the language changes.
 func _build() -> void:
-	var held := -1  # which button had the focus, so a choice does not throw it back to the top
-	if _root:
-		held = _root.find_children("*", "Button", true, false).find(get_viewport().gui_get_focus_owner())
+	var first := _root == null
+	var held := ""  # the language card just pressed keeps the focus
+	if not first:
+		var fo := get_viewport().gui_get_focus_owner()
+		if fo and _body.is_ancestor_of(fo):
+			held = str(fo.name)
 		_root.queue_free()
 	_root = Control.new()
 	UI.full(_root)
 	add_child(_root)
-	var bg := UI.tex_rect("bg_menu_paper")
+	_add_picture()
+
+	_sheet = UI.panel()
+	_sheet.name = "Sheet"
+	_root.add_child(_sheet)
+	_place()
+	var inner := MarginContainer.new()
+	for side: String in ["left", "right"]:
+		inner.add_theme_constant_override("margin_" + side, int(INNER.x))
+	for side: String in ["top", "bottom"]:
+		inner.add_theme_constant_override("margin_" + side, int(INNER.y))
+	_sheet.add_child(inner)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", UI.S3)
+	inner.add_child(col)
+	var top := HBoxContainer.new()
+	col.add_child(top)
+	_stamps = HBoxContainer.new()
+	_stamps.name = "Stamps"
+	_stamps.add_theme_constant_override("separation", UI.S3)
+	_stamps.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(_stamps)
+	for n in range(1, STEPS + 1):
+		var slot := Control.new()
+		slot.name = "Slot%d" % n
+		slot.custom_minimum_size = Vector2(SLOT, SLOT)
+		slot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		_stamps.add_child(slot)
+	var skip := UI.quiet(UI.button(Loc.t("fr_skip"), func(): _go(false), Vector2(160, 56)))
+	skip.name = "Skip"
+	top.add_child(skip)
+
+	_body = VBoxContainer.new()
+	_body.name = "Body"
+	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_body.add_theme_constant_override("separation", UI.S3)
+	col.add_child(_body)
+
+	var foot := HBoxContainer.new()
+	foot.alignment = BoxContainer.ALIGNMENT_END
+	col.add_child(foot)
+	_back = UI.quiet(UI.button_icon("back", Loc.t("btn_back"), _prev, Vector2(170, 56)))
+	_back.name = "Back"
+	_back.size_flags_vertical = Control.SIZE_SHRINK_END
+	foot.add_child(_back)
+	_later = UI.label(Loc.pick(LATER), UI.T_CAPTION, UI.INK_SOFT)  # where Back stands on the other steps
+	_later.name = "Later"
+	_later.custom_minimum_size.x = 200
+	_later.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_later.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	foot.add_child(_later)
+	var gap := Control.new()
+	gap.custom_minimum_size.x = UI.S4
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gap.size_flags_stretch_ratio = 0.01
+	foot.add_child(gap)
+	_go_btn = UI.primary(UI.button(Loc.t("btn_continue"), _next, Vector2(320, 84)))
+	_go_btn.draw.connect(_draw_go_icon.bind(_go_btn))  # its own button: after a language change the old one may paint once more
+	_go_btn.name = "Go"
+	_go_btn.add_theme_font_size_override("font_size", UI.fs(30))
+	foot.add_child(_go_btn)
+
+	_fill_step()
+	if first:
+		UI.enter(_sheet, "rise")
+	# before keynav looks: it would pick Skip, the first button in the tree
+	var target: Control = _body.find_child(held, true, false) as Control if held != "" else null
+	(target if target else _go_btn).grab_focus()
+	UI.add_keynav(_root)
+
+
+## The title painting in full colour, the game's name and its subtitle. Plain paper in high contrast / easy-read mode.
+func _add_picture() -> void:
+	var plain: bool = ACCESS.high_contrast() or ACCESS.dyslexia()
+	var bg: Control
+	if plain:
+		var paper := ColorRect.new()
+		paper.color = UI.PAPER
+		bg = paper
+	else:
+		bg = UI.tex_rect("title")
+	bg.name = "Bg"
 	UI.full(bg)
 	_root.add_child(bg)
-	var tint := ColorRect.new()
-	tint.color = Color(UI.PAPER, 0.85)
-	UI.full(tint)
-	_root.add_child(tint)
-	var m := MarginContainer.new()
-	UI.full(m)
-	for s in ["left", "right"]:
-		m.add_theme_constant_override("margin_" + s, 40)
-	m.add_theme_constant_override("margin_top", 20)
-	m.add_theme_constant_override("margin_bottom", 16)
-	_root.add_child(m)
-	var outer := VBoxContainer.new()
-	outer.add_theme_constant_override("separation", 10)
-	m.add_child(outer)
-	outer.add_child(UI.label(Loc.t("fr_title"), 36, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	outer.add_child(sc)
-	var col := VBoxContainer.new()
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	col.add_theme_constant_override("separation", 10)
-	sc.add_child(col)
-	var cur := str(Loc.lang)
-	var both := _show_both()
-	_question(col, "fr_q_lang", [
-		["fr_lang_vi", cur == "vi", func(): _set_lang("vi")],
-		["fr_lang_en", cur == "en", func(): _set_lang("en")],
-		[],  # gap: the same row also asks "one language or both", so the screen gets no taller
-		["fr_lang_one", not both, func(): _pick(2, false)],
-		["fr_lang_two", both, func(): _pick(2, true)]])
-	_question(col, "fr_q_style", [
-		["fr_easy", _style_easy, func(): _pick(0, true)],
-		["fr_normal", not _style_easy, func(): _pick(0, false)]])
-	_question(col, "fr_q_device", [
-		["fr_touch", _touch, func(): _pick(1, true)],
-		["fr_keys", not _touch, func(): _pick(1, false)]])
-	var small := get_viewport_rect().size.y < 600.0
-	var foot := VBoxContainer.new()
-	foot.add_theme_constant_override("separation", 6)
-	(col if small else outer).add_child(foot)
-	var go := UI.primary(UI.button(Loc.t("fr_start"), func(): _go(true), Vector2(0, 84)))
-	go.add_theme_font_size_override("font_size", UI.fs(32))
-	foot.add_child(go)
-	var skip := UI.button(Loc.t("fr_skip"), func(): _go(false), Vector2(0, 56))
-	skip.flat = true
-	skip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	skip.custom_minimum_size.x = 160
-	foot.add_child(skip)
-	UI.add_keynav(_root)
-	if held >= 0:
-		_refocus.call_deferred(held)
+
+	var names := VBoxContainer.new()
+	names.add_theme_constant_override("separation", UI.S3)
+	names.position = Vector2(60.0 + _insets().x, EDGE)
+	_root.add_child(names)
+	var title := UI.label(Loc.t("game_title"), TITLE, UI.RED if plain else UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
+	title.name = "Title"
+	if not plain:
+		title.add_theme_color_override("font_outline_color", UI.INK)
+		title.add_theme_constant_override("outline_size", 22)
+		UI.misprint(title, UI.RED)
+		if title.has_theme_constant_override("shadow_offset_x"):
+			# as wide as the ink outline, else the red plate would hide under it
+			title.add_theme_constant_override("shadow_outline_size", 22)
+	names.add_child(title)
+	var sub := UI.lacquer(UI.label(Loc.t("game_subtitle"), UI.T_H2, UI.GOLD_LIGHT, HORIZONTAL_ALIGNMENT_LEFT, false))
+	sub.name = "Sub"
+	sub.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	names.add_child(sub)
 
 
-func _refocus(i: int) -> void:
-	await get_tree().process_frame  # after keynav has given its own first focus
-	if not is_inside_tree():
+func _insets() -> Vector4:
+	return SAFE.insets(get_viewport_rect().size)
+
+
+## Right-hand sheet: half the canvas, within limits.
+func _place() -> void:
+	if _sheet == null:
 		return
-	var all := _root.find_children("*", "Button", true, false)
-	if i < all.size():
-		(all[i] as Button).grab_focus()
+	var right := EDGE + _insets().z
+	_sheet.anchor_left = 1.0
+	_sheet.anchor_right = 1.0
+	_sheet.anchor_top = 0.5
+	_sheet.anchor_bottom = 0.5
+	_sheet.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_sheet.grow_vertical = Control.GROW_DIRECTION_BOTH
+	_sheet.offset_right = -right
+	_sheet.offset_left = -right - clampf(get_viewport_rect().size.x * 0.5, 640.0, 760.0)
+	_sheet.offset_top = -SHEET_H * 0.5
+	_sheet.offset_bottom = SHEET_H * 0.5
 
 
-## A heading plus a row of big choice buttons; the chosen one gets a tick and the vermilion face.
-func _question(col: VBoxContainer, key: String, opts: Array) -> void:
-	col.add_child(UI.label(Loc.t(key), 24, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false))
+## Question, choices, seals and footer of the current step.
+func _fill_step() -> void:
+	_pairs.clear()
+	for c in _body.get_children():
+		_body.remove_child(c)
+		c.queue_free()
+	for n in range(1, STEPS + 1):
+		_fill_slot(n)
+	# the seal above already carries the number
+	var q := UI.heading(Loc.t(["fr_q_lang", "fr_q_style", "fr_q_device"][_step - 1]).trim_prefix("%d. " % _step), 32)
+	q.name = "Question"
+	q.custom_minimum_size.y = 50
+	q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_body.add_child(q)
+	var band := UI.band("fret", UI.RED, 16)
+	band.name = "Band"
+	_body.add_child(band)
+	match _step:
+		1:
+			var vi := str(Loc.lang) == "vi"
+			_row("Choices", [
+				_choice("ChoiceA", "fr_lang_vi", vi, func(): _set_lang("vi")),
+				_choice("ChoiceB", "fr_lang_en", not vi, func(): _set_lang("en"))])
+			var both := _show_both()
+			var one := _choice("PairOne", "fr_lang_one", not both, func(): _pick(2, false))
+			var two := _choice("PairBoth", "fr_lang_two", both, func(): _pick(2, true))
+			_pairs[2] = [two, one]
+			_row("Pair", [one, two])
+		2:
+			var easy := _choice("ChoiceA", "fr_easy", _style_easy, func(): _pick(0, true), "kite")
+			var normal := _choice("ChoiceB", "fr_normal", not _style_easy, func(): _pick(0, false), "drum")
+			_pairs[0] = [easy, normal]
+			_row("Choices", [easy, normal])
+		3:
+			var hand := _choice("ChoiceA", "fr_touch", _touch, func(): _pick(1, true), "hand")
+			var keys := _choice("ChoiceB", "fr_keys", not _touch, func(): _pick(1, false), "keys")
+			_pairs[1] = [hand, keys]
+			_row("Choices", [hand, keys])
+	_back.visible = _step > 1
+	_later.visible = _step == 1
+	# across the gap the arrow keys would miss it
+	_go_btn.focus_neighbor_left = _go_btn.get_path_to(_back) if _step > 1 else NodePath()
+	var last := _step == STEPS
+	_go_btn.text = Loc.t("fr_start" if last else "btn_continue")
+	_go_icon = UI.icon_tex("play" if last else "next", int(GO_ICON), Color.WHITE)
+	_go_btn.queue_redraw()
+
+
+## Right beside the words (before "play", after "continue"); the button's own icon would stand at the far edge.
+func _draw_go_icon(b: Button) -> void:
+	var font := b.get_theme_font("font")
+	var words := font.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, b.get_theme_font_size("font_size")).x
+	var from := words * 0.5 + 10.0
+	var at := b.size * 0.5 + Vector2(-from - GO_ICON if _step == STEPS else from, -GO_ICON * 0.5)
+	if b.get_draw_mode() in [BaseButton.DRAW_PRESSED, BaseButton.DRAW_HOVER_PRESSED]:
+		at.y += 4.0
+	if _go_icon:
+		b.draw_texture_rect(_go_icon, Rect2(at, Vector2(GO_ICON, GO_ICON)), false, UI.PAPER_LIGHT)
+
+
+func _row(node_name: String, buttons: Array) -> void:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 14)
-	col.add_child(row)
-	for o in opts:
-		if o.is_empty():
-			var gap := Control.new()
-			gap.custom_minimum_size.x = 24
-			row.add_child(gap)
+	row.name = node_name
+	row.add_theme_constant_override("separation", UI.S4)
+	if node_name == "Choices":
+		row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_body.add_child(row)
+	for i in buttons.size():
+		row.add_child(buttons[i])
+		if node_name == "Choices":
+			UI.enter(buttons[i], "rise", 0.03 * i)
+
+
+## One answer: a big card (with a picture on steps 2 and 3) or a button of the small language pair.
+func _choice(node_name: String, key: String, on: bool, cb: Callable, icon := "") -> Button:
+	var card := node_name.begins_with("Choice")
+	var size_min := Vector2(0, 200 if card else 64)
+	var b := UI.button("", cb, size_min) if icon == "" else UI.button_icon(icon, "", cb, size_min)
+	b.name = node_name
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if card:
+		var faces: Dictionary = UI._button_boxes("default", UI.fs(UI.BASE_FONT) != UI.BASE_FONT)
+		for k: String in faces:
+			b.add_theme_stylebox_override(k, faces[k])
+		UI.tone(b, "jade" if node_name == "ChoiceA" else "red")
+		_second_line(b, key)
+	if icon != "":
+		b.set_meta("picture", UI.icon_tex(icon, PICTURE, Color.WHITE))
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		b.add_theme_font_size_override("font_size", UI.fs(UI.T_H2))
+	elif card:
+		b.add_theme_font_override("font", UI.title_font())
+		b.add_theme_font_size_override("font_size", UI.fs(UI.T_H1))
+	b.set_meta("key", key)
+	_mark(b, on)
+	return b
+
+
+## Shows one answer as chosen or not, in place.
+func _mark(b: Button, on: bool) -> void:
+	UI.selected(b, on)
+	b.text = ("✔ " if on else "") + Loc.t(str(b.get_meta("key")))
+	b.icon = b.get_meta("picture") if b.has_meta("picture") else null  # the tick is in the text, not a second one as icon
+	if b.has_meta("room"):
+		_pad_faces(b)
+
+
+## Language cards say hello above their name; the others explain themselves below.
+func _second_line(b: Button, key: String) -> void:
+	var hello: String = {"fr_lang_vi": "Xin chào!", "fr_lang_en": "Hello!"}.get(key, "")
+	var l: Label
+	if hello != "":
+		l = UI.label(hello, GREETING, UI.RED_DEEP, HORIZONTAL_ALIGNMENT_CENTER, false)
+		l.add_theme_font_override("font", UI.title_font())
+		var h := ceilf(UI.title_font().get_height(GREETING))
+		l.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+		l.offset_top = 44.0
+		l.offset_bottom = 44.0 + h
+		b.set_meta("room", Vector2(44.0 + h - 16.0, 24.0))
+	else:
+		l = UI.label(Loc.pick(NOTES[key]), NOTE, UI.INK, HORIZONTAL_ALIGNMENT_CENTER)
+		var h := ceilf(l.get_theme_font("font").get_height(UI.fs(NOTE))) * 2.0 + 8.0
+		l.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+		l.offset_left = 16.0
+		l.offset_right = -16.0
+		l.offset_top = -h - 16.0
+		l.offset_bottom = -16.0
+		b.set_meta("room", Vector2(36.0 if _step == 2 else 12.0, h))
+	l.name = "Second"
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.offset_transform_enabled = true
+	b.add_child(l)
+	b.draw.connect(_follow.bind(b, l, l.get_theme_color("font_color"), UI.GOLD_LIGHT if hello != "" else UI.PAPER_LIGHT))
+
+
+## The second line sinks and turns light together with the face.
+func _follow(b: Button, l: Label, ink: Color, light: Color) -> void:
+	var down := b.has_meta("sel_prev") or b.get_draw_mode() in [BaseButton.DRAW_PRESSED, BaseButton.DRAW_HOVER_PRESSED]
+	if l.has_meta("down") and l.get_meta("down") == down:
+		return
+	l.set_meta("down", down)
+	l.add_theme_color_override("font_color", light if down else ink)
+	l.offset_transform_position = Vector2(0, 4.0 if down else 0.0)
+
+
+## Room above and below for the second line and the picture. Works on copies: the kit's boxes are shared.
+func _pad_faces(b: Button) -> void:
+	var room: Vector2 = b.get_meta("room")
+	for k: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		if not b.has_theme_stylebox_override(k):
 			continue
-		var on: bool = o[1]
-		var b := UI.button(("✔ " if on else "") + Loc.t(str(o[0])), o[2], Vector2(0, 96))
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.add_theme_font_size_override("font_size", UI.fs(26))
-		if on:
-			UI.primary(b)
-		row.add_child(b)
+		var sb := b.get_theme_stylebox(k)
+		if sb.has_meta("padded"):
+			continue
+		sb = sb.duplicate()
+		sb.set_meta("padded", true)
+		sb.content_margin_top += room.x
+		sb.content_margin_bottom += room.y
+		b.add_theme_stylebox_override(k, sb)
+
+
+## A numbered slot; answered steps carry their seal.
+func _fill_slot(n: int) -> void:
+	var slot := _stamps.get_node("Slot%d" % n) as Control
+	for c in slot.get_children():
+		slot.remove_child(c)
+		c.queue_free()
+	var mark: Control
+	if n < _step:
+		mark = _seal(n)
+	else:
+		var here := n == _step
+		var p := PanelContainer.new()
+		p.add_theme_stylebox_override("panel", UI.box(UI.GOLD if here else UI.PAPER,
+			UI.INK if here else UI.INK_SOFT, UI.R_S, 3 if here else 2, 0))
+		p.add_child(UI.label(str(n), UI.T_H2, UI.INK if here else UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER, false))
+		mark = p
+	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI.full(mark)
+	slot.add_child(mark)
+
+
+func _seal(n: int) -> Control:
+	var s := UI.seal(str(n), int(SLOT), UI.RED)
+	s.name = "Seal"
+	for l: Label in s.find_children("*", "Label", true, false):
+		l.add_theme_font_size_override("font_size", UI.T_H2)  # one digit has the room
+	return s
+
+
+func _stamp(n: int) -> void:
+	var slot := _stamps.get_node("Slot%d" % n) as Control
+	if not slot.has_node("Seal"):
+		for c in slot.get_children():
+			slot.remove_child(c)
+			c.queue_free()
+		var s := _seal(n)
+		UI.full(s)
+		slot.add_child(s)
+	UI.stamp(slot.get_node("Seal") as Control)
+
+
+func _next() -> void:
+	if _gone:
+		return
+	if _step == 1:
+		_both = int(_show_both())  # confirmed: the device answer must not change it later
+	if _step == STEPS:
+		_stamp(STEPS)
+		_go(true)
+		return
+	_step += 1
+	_fill_step()
+	_stamp(_step - 1)
+	_go_btn.grab_focus()
+
+
+func _prev() -> void:
+	if _gone or _step <= 1:
+		return
+	_step -= 1
+	_fill_step()
+	_go_btn.grab_focus()
+
+
+## Esc / pad B: the step before. On step 1 nothing, so Android back still leaves the app.
+func _unhandled_input(e: InputEvent) -> void:
+	if _step > 1 and e.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_prev()
 
 
 func _set_lang(l: String) -> void:
@@ -116,6 +427,7 @@ func _set_lang(l: String) -> void:
 	_build.call_deferred()
 
 
+## which: 0 = easy play, 1 = touch, 2 = both languages.
 func _pick(which: int, v: bool) -> void:
 	if which == 0:
 		_style_easy = v
@@ -123,7 +435,9 @@ func _pick(which: int, v: bool) -> void:
 		_touch = v
 	else:
 		_both = int(v)
-	_build.call_deferred()
+	if _pairs.has(which):
+		_mark(_pairs[which][0], v)
+		_mark(_pairs[which][1], not v)
 
 
 func _show_both() -> bool:
@@ -132,6 +446,9 @@ func _show_both() -> bool:
 
 ## chosen = apply the answers; otherwise defaults (normal play, device as detected).
 func _go(chosen: bool) -> void:
+	if _gone:
+		return  # a double tap must not skip the prologue
+	_gone = true
 	if not chosen:
 		_style_easy = false
 		_touch = DisplayServer.is_touchscreen_available()

@@ -20,10 +20,10 @@ const HURT_GAP_MS := 350      # at most 3 frame flashes a second
 const BAND_TOP := 150.0
 const PLATE_Y := 612.0
 const PLATE_H := 96.0
-const NAME_Y := 615.0
-const NAME_H := 38.0
-const BAR_Y := 656.0
-const BAR_H := 24.0
+const NAME_Y := 613.0
+const NAME_H := 36.0
+const BAR_Y := 651.0   # the caption under it starts at 677 on phones
+const BAR_H := 22.0
 const INSET := 16.0
 const NAME_SIZE := 26
 const NAME_MIN := 18
@@ -68,6 +68,7 @@ var _off := 0.0
 var _x0 := W * 0.5 - 300.0
 var _x1 := W * 0.5 + 300.0
 var _lag_wait := 0.0
+var _draining := false
 var _ticks := PackedFloat32Array()
 var _broken := 0
 var _fill: StyleBox
@@ -129,8 +130,13 @@ func setup(run: Object) -> void:
 		warn_mark = UI.mark("warn", 24.0)  # low health is never told by colour alone
 		warn_mark.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		warn_mark.visible = _low
-		row.add_child(warn_mark)
-		row.move_child(warn_mark, hp_text.get_index())
+		var slot := _ctl("hud_warn_slot")   # the empty cell under the number: the plate keeps its width
+		if slot != null:
+			warn_mark.position = Vector2(slot.custom_minimum_size.x - 24.0, 0.0)
+			slot.add_child(warn_mark)
+		else:
+			row.add_child(warn_mark)
+			row.move_child(warn_mark, hp_text.get_index())
 
 
 func _ctl(member: String) -> Control:
@@ -161,7 +167,10 @@ func _process(delta: float) -> void:
 		if _lag_wait > 0.0:
 			_lag_wait -= delta
 		else:
+			_draining = true
 			lag.value = maxf(_bar.value, lag.value - lag.max_value * LAG_RATE * delta)
+	else:
+		_draining = false
 	if not busy:
 		set_process(false)
 
@@ -306,20 +315,22 @@ func banner(title: String, sub: String = "") -> void:
 	if _band_tw:
 		_band_tw.kill()
 	var top := _band_top()
-	var ts := _fit(UI.title_font(), title, 44, 30, 1180.0)
+	var room := _band_room()
+	var sub_room := minf(room, 1080.0)
+	var ts := _fit(UI.title_font(), title, 44, 30, room)
 	var ss := mini(UI.fs(24), 26)
 	var th := UI.title_font().get_height(ts)
 	var sh := 0.0
 	if sub != "":
-		sh = minf(UI.FONT_STRONG.get_multiline_string_size(sub, HORIZONTAL_ALIGNMENT_CENTER, 1080.0, ss).y, UI.FONT_STRONG.get_height(ss) * 2.0 + 4.0)
+		sh = minf(UI.FONT_STRONG.get_multiline_string_size(sub, HORIZONTAL_ALIGNMENT_CENTER, sub_room, ss).y, UI.FONT_STRONG.get_height(ss) * 2.0 + 4.0)
 	_band_h = th + sh + 24.0
 	title_lbl.text = title
 	title_lbl.add_theme_font_size_override("font_size", ts)
 	_misprint(title_lbl, Vector2(4, 5))
-	title_lbl.size = Vector2(1180, th)
+	title_lbl.size = Vector2(room, th)
 	sub_lbl.text = sub
 	sub_lbl.add_theme_font_size_override("font_size", ss)
-	sub_lbl.size = Vector2(1080, sh)
+	sub_lbl.size = Vector2(sub_room, sh)
 	band.position = Vector2(0, top)
 	band.modulate.a = 1.0
 	band.visible = true
@@ -349,6 +360,14 @@ func _band_top() -> float:
 	return top
 
 
+## Text width: between the minimap and the order buttons where a battle has them.
+func _band_room() -> float:
+	var orders: Variant = _run.get("hud_cmd") if is_instance_valid(_run) else null
+	if _ctl("hud_map") != null or (orders is Array and not (orders as Array).is_empty()):
+		return 776.0
+	return 1180.0
+
+
 func _band_wipe(k: float) -> void:
 	band.size = Vector2(maxf(W * k, 1.0), _band_h)
 	title_lbl.modulate.a = k
@@ -357,8 +376,8 @@ func _band_wipe(k: float) -> void:
 
 
 func _band_text(dy: float) -> void:
-	title_lbl.position = Vector2(50, band.position.y + 11.0 + dy)
-	sub_lbl.position = Vector2(100, band.position.y + 13.0 + title_lbl.size.y + dy)
+	title_lbl.position = Vector2((W - title_lbl.size.x) * 0.5, band.position.y + 11.0 + dy)
+	sub_lbl.position = Vector2((W - sub_lbl.size.x) * 0.5, band.position.y + 13.0 + title_lbl.size.y + dy)
 
 
 func _band_alpha(a: float) -> void:
@@ -376,7 +395,10 @@ func _band_off() -> void:
 
 ## A second impression in red, off register; plain under low effects.
 func _misprint(l: Label, off: Vector2) -> void:
-	l.add_theme_color_override("font_shadow_color", Color(UI.RED, 0.0 if _plates_off() else 1.0))
+	if _plates_off():
+		l.remove_theme_color_override("font_shadow_color")
+		return
+	l.add_theme_color_override("font_shadow_color", UI.RED)
 	l.add_theme_constant_override("shadow_offset_x", int(off.x))
 	l.add_theme_constant_override("shadow_offset_y", int(off.y))
 	l.add_theme_constant_override("shadow_outline_size", 0)
@@ -548,7 +570,8 @@ func _build_boss(bar: ProgressBar, name_lbl: Label) -> void:
 	name_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	name_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	name_lbl.add_theme_font_override("font", UI.title_font())
-	name_lbl.add_theme_constant_override("outline_size", 0)
+	name_lbl.add_theme_color_override("font_outline_color", UI.INK)   # ink between letter and red print: crisp on a phone
+	name_lbl.add_theme_constant_override("outline_size", 4)
 	bar.value_changed.connect(func(_v: float): _bar_moved())
 	bar.changed.connect(_bar_moved)
 	bar.visibility_changed.connect(func():
@@ -563,7 +586,8 @@ func boss_show(bar: ProgressBar, name_lbl: Label) -> void:
 	_kill_boss_tweens()
 	_hiding = false
 	_broken = 0
-	_misprint(name_lbl, Vector2(2, 3))
+	_misprint(name_lbl, Vector2(3, 3))
+	name_lbl.add_theme_constant_override("shadow_outline_size", 4)
 	bar.visible = true
 	name_lbl.visible = true
 	for c: Control in [plate, lag, deco]:
@@ -620,11 +644,12 @@ func boss_fit() -> void:
 	var font := UI.title_font()
 	var fs := _fit(font, _name.text, NAME_SIZE, NAME_MIN, w - cw - 14.0)
 	var tw := minf(font.get_string_size(_name.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x, w - cw)
+	var x := (w - cw - tw) * 0.5
 	var pad := StyleBoxEmpty.new()
-	pad.content_margin_right = cw
+	pad.content_margin_left = x
+	_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT  # a centred label ignores its margins and slid under the chip
 	_name.add_theme_stylebox_override("normal", pad)
 	_name.add_theme_font_size_override("font_size", fs)
-	var x := (w - cw - tw) * 0.5
 	if cw > 0.0:
 		chip.position = Vector2(x + tw + 12.0, (NAME_H - chip.size.y) * 0.5)
 	shield.position = Vector2(x - 30.0, NAME_Y - BAR_Y + (NAME_H - 24.0) * 0.5)
@@ -634,6 +659,10 @@ func boss_fit() -> void:
 func boss_ticks(shares: PackedFloat32Array) -> void:
 	_ticks = shares
 	_broken = 0
+	if _bar != null and is_instance_valid(_bar):
+		for c in _bar.get_children():   # the plain marks of flagship_boss: the lozenges say it, and the marks ran into the caption
+			if c is ColorRect:
+				c.visible = false
 	if deco != null and is_instance_valid(deco):
 		deco.queue_redraw()
 
@@ -667,7 +696,8 @@ func _bar_moved() -> void:
 		if _bar.scale.x >= 1.0:  # not while the bar is still filling in
 			lag.value = _bar.value
 		return
-	_lag_wait = LAG_WAIT
+	if _lag_wait <= 0.0 and not _draining:   # only the first blow holds it: steady blows would never let it run out
+		_lag_wait = LAG_WAIT
 	set_process(true)
 
 
@@ -728,6 +758,15 @@ func _boss_y() -> void:
 		c.position.y = BAR_Y + _off
 
 
+## At the bottom of a big map hero and boss fight behind the plate: only its lacquer thins, the outlined bar and name stay.
+func boss_see_through(hero: Vector2, foe: Vector2) -> void:
+	if plate == null or not is_instance_valid(plate) or not plate.visible:
+		return
+	var area := Rect2(plate.position, plate.size).grow(40.0)
+	var hidden := area.has_point(hero) or area.has_point(foe)
+	plate.self_modulate.a = move_toward(plate.self_modulate.a, 0.3 if hidden else 1.0, 0.1)
+
+
 func _kill_boss_tweens() -> void:
 	for t: Tween in [_boss_tw, _hit_tw]:
 		if t:
@@ -742,6 +781,7 @@ func _boss_clear() -> void:
 	_kill_boss_tweens()
 	_hiding = false
 	_boss_pose(0.0, 1.0)
+	plate.self_modulate.a = 1.0
 	for c: Control in [plate, lag, deco]:
 		c.visible = false
 

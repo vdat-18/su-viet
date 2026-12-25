@@ -18,6 +18,7 @@ const SEAL_T := 0.22
 const DIP_T := 0.10
 const DIP := 3.0
 const SHEET_H := 600.0  # height the results screen has for the sheet
+const ART_EDGE := 0.03  # share of a portrait taken by its printed border
 const TEXT_MIN := 18  # smallest label when a very full sheet has to give way
 
 static var _star := PackedVector2Array()  # closed star outline, unit radius
@@ -310,18 +311,19 @@ func _plate(who: String, side: int) -> Control:
 		_seal.name = "Seal"
 		_seal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		plate.add_child(_seal)
-		_seal.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		_seal.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)  # where a print is signed: clear of the face
 		_seal.offset_left = -side - 10.0
 		_seal.offset_right = -10.0
-		_seal.offset_top = 10.0
-		_seal.offset_bottom = side + 10.0
+		_seal.offset_top = -side - 10.0
+		_seal.offset_bottom = -10.0
 	return plate
 
 
-## Source rectangle that covers `to`. Spare height comes off the bottom: faces sit in the upper half of the portraits.
+## Source rectangle that covers `to`, without the art's own printed border (the plate has a keyline). Spare height comes off the bottom: faces sit in the upper half of the portraits.
 static func _cover(art: Vector2, to: Vector2) -> Rect2:
-	var part := to / maxf(to.x / art.x, to.y / art.y)
-	return Rect2((art - part) * Vector2(0.5, 0.1), part)
+	var inner := art * (1.0 - 2.0 * ART_EDGE)
+	var part := to / maxf(to.x / inner.x, to.y / inner.y)
+	return Rect2(art * ART_EDGE + (inner - part) * Vector2(0.5, 0.1), part)
 
 
 static func _corner(size: Vector2, which: int) -> PackedVector2Array:

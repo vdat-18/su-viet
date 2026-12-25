@@ -4,6 +4,7 @@ class_name CardFace
 
 const PAD := 14
 const CROWN_H := 60.0
+const CROWN_H_TALL := 124.0
 const CROWN_H_TIGHT := 44.0
 const EMBLEM := 44.0
 const EMBLEM_TIGHT := 32.0
@@ -24,6 +25,7 @@ enum { FILL, CUT_LINE, CUT_FILL }  # roles of an emblem part
 static var _boxes := {}   # key -> StyleBoxFlat
 static var _parts := {}   # emblem -> [[unit-square points, role], ...]
 static var _scaled := {}  # "emblem:size" -> the same, in pixels
+static var _rays := {}    # crown size and layout -> [[wedge, ...] per emblem]
 
 
 ## Card frame. Every variant has the same content margins, so swapping one for another never moves the content.
@@ -55,6 +57,16 @@ static func crown(u: Dictionary, key_digit: int, h: float = CROWN_H) -> Control:
 	c.custom_minimum_size = Vector2(0, h)
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	c.draw.connect(_draw_crown.bind(c, inks_of(u), emblems_of(u), key_digit, lozenges(str(u.get("rarity", "common")))))
+	return c
+
+
+## The same picture band in one ink with a chosen emblem (the Steady / Bold blocks).
+static func banner(ink: Color, emblem: String, key_digit: int, h: float) -> Control:
+	var c := Control.new()
+	c.name = "Banner"
+	c.custom_minimum_size = Vector2(0, h)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.draw.connect(_draw_crown.bind(c, PackedColorArray([ink]), PackedStringArray([emblem]), key_digit, 0))
 	return c
 
 
@@ -100,6 +112,15 @@ static func motif_ink(ground: Color) -> Color:
 	return UI.INK if ground == UI.GOLD or ground == UI.PAPER_SHADE else UI.PAPER_LIGHT
 
 
+## Second ink of a crown: broad rays behind the emblem, always moving the ground away from the emblem's own colour.
+static func ray_ink(ground: Color) -> Color:
+	match ground:
+		UI.GOLD: return Color(UI.GOLD_LIGHT, 0.7)
+		UI.PAPER_SHADE: return Color(UI.PAPER_LIGHT, 0.6)
+		UI.HUD_BG: return Color(UI.INDIGO, 0.55)
+	return Color(UI.HUD_BG, 0.24)
+
+
 ## Draws an emblem into rect (square, centred) from inside a `draw` callback; an unknown kind draws the drum.
 ## `cut` colours the inner cuts: pass the ground so they look carved out (default: the keyline colour).
 ## Resets the canvas item's draw transform.
@@ -138,25 +159,19 @@ static func _draw_crown(c: Control, inks: PackedColorArray, emblems: PackedStrin
 	var w := c.size.x
 	var h := c.size.y
 	var full := Rect2(Vector2.ZERO, c.size)
-	var e := EMBLEM if h >= CROWN_H else minf(EMBLEM_TIGHT, h - 8.0)
+	var e := EMBLEM + (h - CROWN_H) * 0.75 if h >= CROWN_H else minf(EMBLEM_TIGHT, h - 8.0)
 	c.draw_style_box(_solid(inks[0]), full)
 	if inks.size() > 1:
 		var lean := h * 0.35
 		var top := Vector2(w * 0.5 + lean, 0)
 		var foot := Vector2(w * 0.5 - lean, h)
-		var pts := PackedVector2Array([top])
-		var rad := float(UI.R_S)
-		for i in 5:
-			pts.append(Vector2(w - rad, rad) + Vector2.from_angle(-PI / 2 + PI / 8 * i) * rad)
-		for i in 5:
-			pts.append(Vector2(w - rad, h - rad) + Vector2.from_angle(PI / 8 * i) * rad)
-		pts.append(foot)
-		c.draw_colored_polygon(pts, inks[1])
+		c.draw_colored_polygon(_half(c.size, true), inks[1])
+		_draw_rays(c, inks)
 		c.draw_line(top, foot, UI.INK, LINE, true)
-	elif not _plain():
-		_flank(c, Vector2(w, h) * 0.5, e * 0.5 + 12.0, motif_ink(inks[0]))
+	else:
+		_draw_rays(c, inks)
 	for i in emblems.size():
-		var x := w * 0.5 if emblems.size() == 1 else w * (0.28 + 0.44 * i)
+		var x := _emblem_x(w, i, emblems.size())
 		var ground := inks[mini(i, inks.size() - 1)]
 		var box := Rect2(Vector2(x - e * 0.5, (h - e) * 0.5), Vector2(e, e))
 		draw_emblem(c, emblems[i], box, motif_ink(ground), UI.GOLD if ground == UI.HUD_BG else UI.INK, ground)
@@ -171,12 +186,58 @@ static func _draw_crown(c: Control, inks: PackedColorArray, emblems: PackedStrin
 		_lozenge(c, Vector2(w - 18.0 - 20.0 * i, 18.0), 8.0)
 
 
-## A tapering stroke with a small lozenge on each side of a lone emblem.
-static func _flank(c: Control, mid: Vector2, gap: float, ink: Color) -> void:
-	var reach := minf(48.0, c.size.x * 0.5 - gap - 44.0)  # clear of the key chip and the rarity mark
-	if reach < 16.0:
+static func _emblem_x(w: float, i: int, n: int) -> float:
+	return w * 0.5 if n == 1 else w * (0.28 + 0.44 * i)
+
+
+## The crown's area right (or left) of the slanted cut, with its two rounded corners.
+static func _half(size: Vector2, right: bool) -> PackedVector2Array:
+	var lean := size.y * 0.35
+	var rad := float(UI.R_S)
+	var pts := PackedVector2Array([Vector2(size.x * 0.5 + lean, 0)])
+	for i in 5:
+		pts.append(Vector2(size.x - rad, rad) + Vector2.from_angle(-PI / 2 + PI / 8 * i) * rad)
+	for i in 5:
+		pts.append(Vector2(size.x - rad, size.y - rad) + Vector2.from_angle(PI / 8 * i) * rad)
+	pts.append(Vector2(size.x * 0.5 - lean, size.y))
+	if not right:  # the cut is the same after half a turn
+		for i in pts.size():
+			pts[i] = size - pts[i]
+	return pts
+
+
+## Rays of light behind each emblem, cut once per crown size. Left out in high contrast / easy-read modes.
+static func _draw_rays(c: Control, inks: PackedColorArray) -> void:
+	if _plain() or c.size.x < 40.0:
 		return
-	var col := Color(ink, 0.6)
+	var n := inks.size()
+	var key := "%s:%d" % [c.size.round(), n]
+	if not _rays.has(key):
+		var sets := []
+		for i in n:
+			var mid := Vector2(_emblem_x(c.size.x, i, n), c.size.y * 0.5)
+			var areas := [_half(c.size, i == 1)] if n > 1 else [_half(c.size, false), _half(c.size, true)]
+			var cut := []
+			for k in 10:
+				var a := TAU * k / 10.0 - PI / 2 - PI / 20.0
+				var wedge := PackedVector2Array([mid, mid + Vector2.from_angle(a) * c.size.x, mid + Vector2.from_angle(a + PI / 10.0) * c.size.x])
+				for area: PackedVector2Array in areas:
+					for bit in Geometry2D.intersect_polygons(wedge, area):
+						if not Geometry2D.triangulate_polygon(bit).is_empty():  # a sliver cannot be drawn
+							cut.append(bit)
+			sets.append(cut)
+		_rays[key] = sets
+	for i in n:
+		for pts: PackedVector2Array in _rays[key][i]:
+			c.draw_colored_polygon(pts, ray_ink(inks[i]))
+
+
+## A tapering stroke with a small lozenge on each side of an emblem or a title; call from c's `draw`. Left out where
+## there is no room, and in high contrast / easy-read modes.
+static func flank(c: Control, mid: Vector2, gap: float, col: Color, longest := 48.0) -> void:
+	var reach := minf(longest, c.size.x * 0.5 - gap - 44.0)  # clear of the key chip and the rarity mark
+	if reach < 16.0 or _plain():
+		return
 	for dir: float in [-1.0, 1.0]:
 		var a := mid + Vector2(dir * gap, 0)
 		c.draw_colored_polygon(_diamond(a, 4.0), col)

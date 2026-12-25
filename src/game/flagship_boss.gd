@@ -9,6 +9,7 @@ extends Node2D
 const Moves := preload("res://src/core/boss_moves.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
 const Pal := preload("res://src/core/palette.gd")
+const CombatLogic := preload("res://src/core/combat_logic.gd")
 
 const DATA_PATH := "res://src/data/bosses.json"
 const HELPER_DMG := 0.8          # same as run.gd: "Ông Sử's help" softens enemy damage
@@ -28,6 +29,8 @@ const OPENING_MIN := 0.8         # a rest at least this long is shown as an open
 const FLEE_SPEED := 190.0
 const HOLD_TIME := 3.5           # the flagship's fall is held this long (real seconds) before the outro
 const HOLD_SKIP := 1.0           # a tap or a key skips it after this
+const HOLD_SEAL := 0.35          # the "won" seal lands on the fate card
+const SEAL_SIZE := 112
 const HOLD_SLOW := 1.0           # slow motion only at the start
 const HOLD_SLOW_SCALE := 0.35
 
@@ -79,6 +82,8 @@ var _hold := -1.0                # seconds into the end hold; -1 = not holding
 var _go := Callable()
 var _card: VBoxContainer = null  # banner above the capture, with the skip hint
 var _hint: Label = null
+var _seal: Control = null        # stamped beside the fate during the hold
+var _seal_x := 0.0
 
 
 func setup(r) -> void:
@@ -180,6 +185,9 @@ func update(delta: float) -> void:
 	_ensure_ticks()
 	_age += delta
 	invuln_t = maxf(0.0, invuln_t - delta)
+	var fx := _hudfx()
+	if fx != null:
+		fx.boss_guard(invuln_t > 0.0)
 	escort_cd = maxf(0.0, escort_cd - delta)
 	drum_cd = maxf(0.0, drum_cd - delta)
 	if gate_pending:
@@ -356,6 +364,8 @@ func _process(delta: float) -> void:
 	_cap_t = maxf(0.0, _cap_t - real)
 	if _hint != null:
 		_hint.modulate.a = 1.0 if _hold >= HOLD_SKIP else 0.0
+	if _hold >= HOLD_SEAL and _seal == null and _card != null:
+		_stamp_seal()
 	if _hold >= HOLD_TIME:
 		_finish_hold()
 
@@ -414,7 +424,7 @@ func _build_card() -> void:
 	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_card.position = Vector2(run.W * 0.5 - 500.0, 24.0)
 	_card.custom_minimum_size = Vector2(1000, 0)
-	for row: Array in [[Loc.t("bm_" + fate), 44, UI.GOLD], [Loc.t(str(cfg.get("sub", ""))), 30, UI.PAPER], [Loc.t("bm_skip"), 20, UI.PAPER]]:
+	for row: Array in [[Loc.t("bm_" + fate), 44, UI.GOLD], [Loc.t(str(cfg.get("sub", ""))), 30, UI.PAPER], [Loc.t("bm_skip"), UI.fs(22), UI.PAPER]]:
 		var l := UI.label(row[0], row[1], row[2], HORIZONTAL_ALIGNMENT_CENTER)
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		l.add_theme_color_override("font_outline_color", UI.INK)
@@ -423,6 +433,19 @@ func _build_card() -> void:
 		_hint = l
 	_hint.modulate.a = 0.0
 	run.ui.add_child(_card)
+	var title_w := UI.title_font().get_string_size(Loc.t("bm_" + fate), HORIZONTAL_ALIGNMENT_LEFT, -1, 44).x
+	var sub_w := UI.title_font().get_string_size(Loc.t(str(cfg.get("sub", ""))), HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x
+	_seal_x = minf(run.W * 0.5 + minf(maxf(title_w, sub_w), 1000.0) * 0.5 + 24.0, run.W - SEAL_SIZE - 16.0)
+
+
+## The same stamp that closes a wave, right of the fate.
+func _stamp_seal() -> void:
+	_seal = UI.seal(Loc.t("fx_seal_win"), SEAL_SIZE)
+	_seal.position = Vector2(_seal_x, 28.0)
+	run.ui.add_child(_seal)
+	UI.stamp(_seal)
+	if _seal.has_meta("fx_tw"):  # real time, also inside the slow motion
+		(_seal.get_meta("fx_tw") as Tween).set_speed_scale(1.0 / maxf(Engine.time_scale, 0.01))
 
 
 ## Test bot: get out of warned shapes, otherwise stand so that a stake lies between the ship and the hero.
@@ -676,6 +699,9 @@ func _break_free(e: Unit) -> void:
 	run._show_banner(Loc.t(k), Loc.t(k + "_sub"))
 	_say()
 	Sfx.play("boss_phase")
+	var fx := _hudfx()
+	if fx != null:
+		fx.boss_phase(phase)
 	Fx.shake(8.0)
 	if run.bot:
 		print("BOT boss phase=%d alive=%.0f" % [phase, _age])
@@ -726,15 +752,22 @@ func _ensure_label() -> void:
 	if _label != null or run.ui == null:
 		return
 	var text := Loc.t("bm_design")
-	if Loc.bilingual:
+	var touch: bool = run.get("touch") != null
+	if Loc.bilingual and not touch:  # a thumb-wide bar has room for one language
 		text += "  •  " + _both("bm_design", Loc.other())
-	_label = UI.label(text, 15, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
+	_label = UI.label(text, mini(UI.fs(18), 22) if touch else 16, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
 	_label.position = Vector2(run.hud_boss.position.x, run.H - 38.0)  # as wide as the bar (narrower on touch)
 	_label.custom_minimum_size = Vector2(run.hud_boss.custom_minimum_size.x, 0)
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_label.add_theme_color_override("font_outline_color", UI.INK)
 	_label.add_theme_constant_override("outline_size", 5)
 	run.ui.add_child(_label)
+	_label.position.y = minf(run.H - 38.0, run.H - 15.0 - _label.get_combined_minimum_size().y)  # above the rim of the plate
+
+
+## battle_hud_fx.gd (the boss plate) once run.gd has it; null before that and in the tests' small run.
+func _hudfx() -> Node:
+	return run.get("hudfx") as Node
 
 
 ## Two marks on the health bar where the next phases begin.
@@ -745,13 +778,16 @@ func _ensure_ticks() -> void:
 	if _ticks.is_empty():
 		for i in Moves.THRESHOLDS.size():
 			var mark := ColorRect.new()
-			mark.color = UI.PAPER
+			mark.color = UI.GOLD_LIGHT
 			mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			bar.add_child(mark)
 			_ticks.append(mark)
+		var fx := _hudfx()
+		if fx != null:
+			fx.boss_ticks(PackedFloat32Array(Moves.THRESHOLDS))
 	for i in _ticks.size():  # the bar is narrower on touch screens
-		_ticks[i].position = Vector2(Moves.floor_for(i + 1, bar.custom_minimum_size.x) - 1.5, 2.0)
-		_ticks[i].size = Vector2(3.0, bar.custom_minimum_size.y - 4.0)
+		_ticks[i].position = Vector2(Moves.floor_for(i + 1, bar.custom_minimum_size.x) - 1.5, -3.0)
+		_ticks[i].size = Vector2(3.0, bar.custom_minimum_size.y + 6.0)
 
 
 func _clear_ticks() -> void:
@@ -771,76 +807,60 @@ func draw_overlay(o: Node2D) -> void:
 	if _cap_t > 0.0:
 		_draw_capture(o)
 	elif _hold >= 0.0:  # where he fell
-		_draw_ring(o, _cap_pos, 84.0, UI.GOLD)
+		DrawKit.inked_ring(o, _cap_pos, 84.0, UI.GOLD)
 	if _ship == null or not is_instance_valid(_ship):
 		return
 	var p := _ship.position
 	var red: Color = Pal.pick("bad", Color(0.85, 0.15, 0.1))
-	var fill := Color(red, 0.22)
 	if invuln_t > 0.0:
-		DrawKit.circle_line(o, p, _ship.radius + 20.0, Color(0.85, 0.95, 1.0, 0.9), 5.0, 32)
+		DrawKit.inked_ring(o, p, _ship.radius + 20.0, UI.PAPER_LIGHT)
 	if snag_warn > 0.0:
-		_draw_burst(o, p, red)
+		var full := Moves.warn_time("burst", run.diff == "easy")
+		_draw_burst(o, p, 1.0 - clampf(snag_warn / full, 0.0, 1.0), red, snag_warn <= CombatLogic.AIM_LOCK)
 	if opening():
-		_draw_ring(o, p, _ship.radius + 14.0, UI.GOLD)
-		var left := p + Vector2(-60.0, -_ship.radius - 30.0)
-		DrawKit.line_q(o, left, left + Vector2(120.0, 0.0), 12.0, Color(UI.INK, 0.8))
-		DrawKit.line_q(o, left, left + Vector2(120.0 * clampf(t / t_full, 0.0, 1.0), 0.0), 8.0, UI.GOLD)
+		DrawKit.good_ring(o, p, _ship.radius + 14.0, UI.GOLD)
+		_draw_meter(o, p + Vector2(-60.0, -_ship.radius - 34.0), 120.0, t / t_full, UI.GOLD)
 	var k := 1.0 - clampf(t / maxf(t_full, 0.01), 0.0, 1.0)  # how full the warning is
+	var locked := t <= CombatLogic.AIM_LOCK
 	if state == "warn":
 		match move:
 			"volley":
 				for i in 3:
-					_draw_lane(o, p, aim.rotated(deg_to_rad(14.0 * (i - 1))), 520.0, 22.0, fill, red)
+					DrawKit.warn_lane(o, p, aim.rotated(deg_to_rad(14.0 * (i - 1))), 520.0, 22.0, k, red, locked)
 			"ram":
-				_draw_lane(o, p, aim, _ram_speed() * Moves.act_time("ram"), _ship.radius * 2.0, fill, red)
-				DrawKit.line_q(o, p, p + aim * _ram_speed() * Moves.act_time("ram") * k, 10.0, Color(red, 0.7))
+				DrawKit.warn_lane(o, p, aim, _ram_speed() * Moves.act_time("ram"), _ship.radius * 2.0, k, red, locked)
 			"rain":
 				for c in rain:
-					DrawKit.disc(o, c, RAIN_R, fill)
-					DrawKit.disc(o, c, RAIN_R * k, fill)
-					_draw_ring(o, c, RAIN_R, red)
+					DrawKit.warn_ring(o, c, RAIN_R, k, red, locked)
 			"sweep":
-				DrawKit.disc(o, p, Moves.SWEEP_R, fill)
-				DrawKit.disc(o, p, Moves.SWEEP_R * k, fill)
-				_draw_ring(o, p, Moves.SWEEP_R, red)
+				DrawKit.warn_ring(o, p, Moves.SWEEP_R, k, red, locked)
 			"burst":
-				_draw_burst(o, p, red)
+				_draw_burst(o, p, k, red, locked)
 			"escort":
 				for i in 2:
-					_draw_ring(o, p + Vector2(-30.0, -110.0 + 220.0 * i), 30.0, red)
-			"drum":
-				_draw_ring(o, p, _ship.radius + 30.0 + 8.0 * sin(t * 12.0), UI.GOLD)
-				DrawKit.line_q(o, p + Vector2(-50, -90), p + Vector2(-50 + 100.0 * k, -90), 9.0, UI.GOLD)
-				DrawKit.line_q(o, p + Vector2(-50, -76), p + Vector2(-50 + 100.0 * clampf(drum_taken / Moves.DRUM_INTERRUPT, 0.0, 1.0), -76), 9.0, red)
+					DrawKit.warn_ring(o, p + Vector2(-30.0, -110.0 + 220.0 * i), 30.0, k, red, locked)
+			"drum":  # hit him now to break the drum call
+				DrawKit.good_ring(o, p, _ship.radius + 30.0, UI.GOLD)
+				_draw_meter(o, p + Vector2(-50, -92), 100.0, k, UI.GOLD)
+				_draw_meter(o, p + Vector2(-50, -76), 100.0, drum_taken / Moves.DRUM_INTERRUPT, red)
 	elif state == "act" and move == "ram":
-		_draw_lane(o, p, aim, _ram_speed() * maxf(t, 0.0), _ship.radius * 2.0, Color(red, 0.14), red)
+		DrawKit.warn_lane(o, p, aim, _ram_speed() * maxf(t, 0.0), _ship.radius * 2.0, 0.0, red, true)
 
 
-## A filled lane with a dark rim and a coloured edge (readable without colour).
-func _draw_lane(o: Node2D, from: Vector2, dir: Vector2, length: float, width: float, fill: Color, edge: Color) -> void:
-	var to := from + dir * length
-	var side := dir.orthogonal() * (width * 0.5)
-	DrawKit.line_q(o, from, to, width, fill)
-	for s: float in [1.0, -1.0]:
-		DrawKit.line_q(o, from + side * s, to + side * s, 6.0, Color(UI.INK, 0.8))
-		DrawKit.line_q(o, from + side * s, to + side * s, 3.0, edge)
-	DrawKit.line_q(o, to + side, to - side, 4.0, edge)
-
-
-func _draw_ring(o: Node2D, c: Vector2, r: float, col: Color) -> void:
-	DrawKit.circle_line(o, c, r + 2.0, Color(UI.INK, 0.8), 3.0, 32)
-	DrawKit.circle_line(o, c, r, col, 4.0, 32)
-
-
-## The ring of bolts to come: an arc everywhere except the safe gap.
-func _draw_burst(o: Node2D, p: Vector2, red: Color) -> void:
+## The ring of bolts to come: an arc everywhere except the safe gap, whose two sides are drawn outwards.
+func _draw_burst(o: Node2D, p: Vector2, k: float, red: Color, locked: bool) -> void:
 	var a := gap_center + Moves.BURST_SAFE * 0.5
 	var b := gap_center + TAU - Moves.BURST_SAFE * 0.5
-	o.draw_arc(p, 132.0, a, b, 28, Color(UI.INK, 0.8), 11.0)
-	o.draw_arc(p, 132.0, a, b, 28, red, 6.0)
-	DrawKit.line_q(o, p + Vector2.from_angle(a) * 80.0, p + Vector2.from_angle(a) * 230.0, 3.0, red)
-	DrawKit.line_q(o, p + Vector2.from_angle(b) * 80.0, p + Vector2.from_angle(b) * 230.0, 3.0, red)
+	DrawKit.warn_arc(o, p, 132.0, a, b, k, red, locked)
+	for side: float in [a, b]:
+		var d := Vector2.from_angle(side)
+		DrawKit.inked_line(o, p + d * 80.0, p + d * 230.0, 4.0, red)
+
+
+## A bar over the boss: dark track, then the filled part.
+func _draw_meter(o: Node2D, left: Vector2, width: float, share: float, tone: Color) -> void:
+	DrawKit.line_q(o, left - Vector2(2, 0), left + Vector2(width + 2.0, 0.0), 12.0, Color(UI.INK, 0.8))
+	DrawKit.line_q(o, left, left + Vector2(width * clampf(share, 0.0, 1.0), 0.0), 8.0, tone)
 
 
 func _draw_capture(o: Node2D) -> void:
@@ -859,10 +879,11 @@ func _draw_capture(o: Node2D) -> void:
 		o.draw_set_transform(_cap_pos, _cap_rot, Vector2.ONE)
 		o.draw_texture_rect(_cap_tex, Rect2(-sz * 0.5, sz), false)
 		o.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-	_draw_ring(o, _cap_pos, 84.0, UI.GOLD)
-	_draw_ring(o, _cap_pos, 70.0, Color(0.6, 0.42, 0.2))
-	var font: Font = ThemeDB.fallback_font
+	DrawKit.inked_ring(o, _cap_pos, 84.0, UI.GOLD)
+	DrawKit.inked_ring(o, _cap_pos, 70.0, Color(0.6, 0.42, 0.2))
+	var font: Font = UI.title_font()
 	var text := Loc.t("bm_captured")
 	var at := _cap_pos + Vector2(-120.0, -100.0)
-	o.draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_CENTER, 240.0, 34, 8, UI.INK)
+	o.draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_CENTER, 240.0, 34, 10, UI.INK)
+	o.draw_string(font, at + Vector2(2, 3), text, HORIZONTAL_ALIGNMENT_CENTER, 240.0, 34, UI.RED)
 	o.draw_string(font, at, text, HORIZONTAL_ALIGNMENT_CENTER, 240.0, 34, UI.GOLD)

@@ -170,6 +170,9 @@ const Keymap := preload("res://src/core/keymap.gd")
 
 const Pal := preload("res://src/core/palette.gd")
 const TOAST_MARK := 28.0
+const TOAST_MAX := 3
+const TOAST_MAX_BATTLE := 2  # they hang over the fight
+const TOAST_DROP := 12.0
 
 var ui: Control
 var holder: Control
@@ -332,10 +335,21 @@ func _pad_menu_keys(on: bool) -> void:
 
 func toast(msg: String, color: Color = UI.INK) -> void:
 	var p := _toast_panel(msg, color)
+	while toast_box.get_child_count() >= (TOAST_MAX_BATTLE if _toast_w < 600.0 else TOAST_MAX):  # the oldest makes room at once
+		var old := toast_box.get_child(0)
+		toast_box.remove_child(old)
+		old.queue_free()
 	toast_box.add_child(p)
-	var tw := create_tween()
+	var still := UI.ACCESS.reduce_motion()
+	p.modulate.a = 0.0
+	var tw := p.create_tween()  # the panel's own: it ends with a toast that is freed early
+	tw.tween_property(p, "modulate:a", 1.0, 0.12 if still else UI.T_BASE)
+	if not still:
+		p.offset_transform_enabled = true  # moves the picture only, so the column does not lay out again
+		p.offset_transform_position = Vector2(0, -TOAST_DROP)
+		tw.parallel().tween_property(p, "offset_transform_position", Vector2.ZERO, UI.T_BASE).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.tween_interval(3.2)
-	tw.tween_property(p, "modulate:a", 0.0, 0.5)
+	tw.tween_property(p, "modulate:a", 0.0, 0.3)
 	tw.tween_callback(p.queue_free)
 
 
@@ -362,11 +376,13 @@ func _toast_panel(msg: String, color: Color) -> PanelContainer:
 
 
 ## Leading sign of a toast, so its meaning does not rest on the border colour alone.
+## In a battle green is a tip or good news from the field (lantern) and gold a gain (coin); on menus tick and star.
 func _toast_mark(color: Color) -> Control:
 	var kind := "scroll"
 	var tint := color
+	var battle := _toast_w < 600.0  # the narrow column _swap sets for "run"
 	if color == UI.GREEN or color == Pal.pick("ok", UI.GREEN):
-		kind = "check"
+		kind = "lantern" if battle else "check"
 	elif color == UI.RED or color == Pal.pick("bad", UI.RED):
 		if UI.ACCESS.marks_on():
 			return UI.mark("warn", TOAST_MARK)
@@ -378,7 +394,10 @@ func _toast_mark(color: Color) -> Control:
 	r.custom_minimum_size = Vector2(TOAST_MARK, TOAST_MARK)
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	r.texture = UI.icon_tex(kind, int(TOAST_MARK), tint)
+	if battle and color == UI.GOLD:
+		r.texture = UI.SKIN.coin(int(TOAST_MARK))
+	if r.texture == null:
+		r.texture = UI.icon_tex(kind, int(TOAST_MARK), tint)
 	return r
 
 

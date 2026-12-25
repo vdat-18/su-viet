@@ -4,11 +4,15 @@ extends SceneTree
 ## Size: --size=WxH, else the engine's --resolution, else the name of the --out folder. The root window is really set
 ## to it (headless keeps a 64x64 window whatever --resolution says). Under 500 px high, text starts at the phone default.
 ## cfg: vi | en | bi | big | lowfx  (language / bilingual / big_text / low_fx).
+## A case can name a setup method: it brings the opened route to the wanted state (a wave under way, a panel over the
+## battle) and returns the node to audit. Names: run_play, run_tide, panel_cards, panel_risk, panel_quiz, panel_quiz_done.
 ## Output lines (stdout, parsed by smoke_ui.sh):  UIW|<kind>|<route>|<detail>
 ##   kinds: OFFSCREEN CLIPPED RAWKEY BBCODE SMALLTARGET NOFOCUS UNREACHABLE NOKEYS MOUSEONLY BACK VIETTEXT OPENED
 ## Nothing in src/ is edited: raw keys are found by scanning visible text, not by hooking _loc.
 
 const SMALL_TARGET := 56.0
+const LAND_EP := "ep02_aduongvuong"
+const TIDE_EP := "ep11_bachdang938"
 const KEY_RE := "^[a-z][a-z0-9]*(_[a-z0-9]+)+$"
 
 var cfg := "vi"
@@ -67,22 +71,28 @@ func _wait(n: int) -> void:
 		await process_frame
 
 
+func _phone() -> bool:
+	return want.y > 0 and want.y < 500
+
+
 func _apply_cfg() -> void:
 	_save.set_v("big_text", cfg == "big")
 	# what a new phone player gets (Platform.defaults_for); "big" stays at 100, where big_text counts
-	_save.set_v("text_scale", 115 if want.y > 0 and want.y < 500 and cfg != "big" else 100)
+	_save.set_v("text_scale", 115 if _phone() and cfg != "big" else 100)
 	_save.set_v("low_fx", cfg == "lowfx")
 	_save.set_v("lang", "en" if cfg == "en" else "vi")
 	_save.set_v("bilingual", cfg == "bi" or cfg == "big" or cfg == "lowfx")
 	_loc.lang = "en" if cfg == "en" else "vi"
 	_loc.bilingual = cfg == "bi" or cfg == "big" or cfg == "lowfx"
+	_save.set_v("touch", _phone())  # a phone battle has its thumb buttons
+	_save.set_v("hub_open", "")  # an explore case that opens a shelf must not change the next one
 	# keep the scratch save from changing between runs: music / voice off (headless-safe too)
 	_save.set_v("music", 0.0)
 	_save.set_v("sfx", 0.0)
 	_save.set_v("voice", false)
 
 
-## [route, args, tag]
+## [route, args, tag, setup method (optional)]; a tag starting with "=" is the whole name
 func _cases() -> Array:
 	var eps: Array = _data.episodes
 	var ep1: String = str(eps[0]["id"]) if eps.size() > 0 else "ep01_hongbang"
@@ -96,6 +106,15 @@ func _cases() -> Array:
 		["story", {"beats": "prologue", "then": "timeline"}, "prologue"],
 		["run", {"episode": ep1}, "brief"],
 		["run", {"episode": ep2, "short": true, "back": "settings"}, "short"],
+		["run", _battle(LAND_EP), "play", "_set_play"],
+		["run", _battle(TIDE_EP), "tide", "_set_play"],
+		["run", _battle(LAND_EP), "=panel_cards", "_set_cards"],
+		["run", _battle(LAND_EP), "=panel_risk", "_set_risk"],
+		["run", _battle(LAND_EP), "=panel_quiz", "_set_quiz"],
+		["run", _battle(LAND_EP), "=panel_quiz_done", "_set_quiz_done"],
+		["first_run", {"step": 1}, "s1"],
+		["first_run", {"step": 2}, "s2"],
+		["first_run", {"step": 3}, "s3"],
 		["results", {"episode": ep1, "win": true, "stars": 2, "kills": 12, "quiz_right": 3, "quiz_total": 4, "merit": 20, "time": 95}, "win"],
 		["results", {"episode": ep1, "win": false}, "lose"],
 		["codex", b.duplicate(), ""],
@@ -111,6 +130,8 @@ func _cases() -> Array:
 		["classroom", {"mode": "class"}, "class"],
 		["classroom", {"mode": "mine"}, "mine"],
 		["explore", b.duplicate(), ""],
+		["explore", {"back": "settings", "open": "puzzle"}, "open"],
+		["explore", {"back": "settings", "find": "tr"}, "find"],
 		["daily", b.duplicate(), ""],
 		["album", b.duplicate(), ""],
 		["vnmap", b.duplicate(), ""],
@@ -139,6 +160,88 @@ func _cases() -> Array:
 	return c
 
 
+func _battle(episode: String) -> Dictionary:
+	return {"episode": episode, "no_brief": true, "helper_asked": true, "difficulty": "normal", "back": "settings"}
+
+
+## A wave under way: enemies on the field, every text filled, the special ready, low health, a side goal.
+func _set_play() -> Node:
+	var r: Node = main.current
+	r._begin_cycle()
+	r.tut = -1
+	if r.tide_mode:
+		r.phase_t = r.phase_dur  # straight to the rising tide, when the enemy comes
+	for i in 20:  # the hero only stands there: he must live through it
+		await create_timer(0.25).timeout
+		r.player.hp = r.player.max_hp
+	r.meter = 100.0
+	r.player.hp = r.player.max_hp * 0.25
+	r.run_merit = 24
+	r._hud_text_ms = -1000
+	r._update_hud()
+	await create_timer(0.5).timeout  # stamps and the lost part of the health bar settle
+	if r.state != "play" or r.hud_phase.text == "" or r.hud_info.size.y < 20.0:
+		print("UIW|OPENED|run|battle did not start: state=%s" % r.state)
+	return r
+
+
+## A battle standing still, with `panel` on top as run.gd shows it.
+func _mount(panel: Control) -> Control:
+	var r: Node = main.current
+	r.state = "choice"
+	r.tut = -1
+	r._update_cycle_label()
+	r._refresh_phase_label()
+	r._update_hud()
+	panel.z_index = r.MODAL_Z
+	r.ui.add_child(panel)
+	r.modal = panel
+	await create_timer(1.0).timeout  # entrance and the 0.5 s input guard
+	return panel
+
+
+## One common, one rare and one duo card.
+func _cards_panel() -> Control:
+	var all: Array = JSON.parse_string(FileAccess.get_file_as_string("res://src/data/boons.json"))["boons"]
+	var p: Control = load("res://src/ui/upgrade_panel.gd").new()
+	p.choices = ["lua_dash", "song_ring", "duo_lua_trong"].map(func(id): return all.filter(func(x): return x["id"] == id)[0])
+	p.owned_tags = {"lua": true, "trong": true}
+	p.rerolls = 1
+	p.reroll_cb = func(): return []
+	p.touchy = _phone()
+	p.bold_merit = 12
+	main.current.hud_tb.visible = false
+	main.current.hud_hint_plate.visible = false
+	return p
+
+
+func _set_cards() -> Node:
+	return await _mount(_cards_panel())
+
+
+func _set_risk() -> Node:
+	var p := _cards_panel()
+	p.ask_risk = true
+	await _mount(p)
+	p._take(p.choices[0])
+	await create_timer(1.2).timeout  # the chosen card leaves first
+	return p
+
+
+func _set_quiz() -> Node:
+	var p: Control = load("res://src/ui/quiz_panel.gd").new()
+	p.question = _data.questions_for(LAND_EP)[0]
+	p.title_key = "quiz_su_title"
+	return await _mount(p)
+
+
+func _set_quiz_done() -> Node:
+	var p: Control = await _set_quiz()
+	p._pick((int(p.question["answer"]) + 1) % (p.question["choices"] as Array).size())  # wrong: the explanation shows
+	await create_timer(1.0).timeout
+	return p
+
+
 func _run() -> void:
 	_apply_cfg()
 	if want != Vector2i.ZERO and root.size != want:
@@ -154,17 +257,23 @@ func _run() -> void:
 	for cs in _cases():
 		var route: String = cs[0]
 		var tag: String = cs[2]
-		var name := route if tag == "" else route + "_" + tag
+		var name := route if tag == "" else (tag.substr(1) if tag.begins_with("=") else route + "_" + tag)
 		if not only.is_empty() and not (only.has(route) or only.has(name)):
 			continue
 		_apply_cfg()
+		for t in main.toast_box.get_children():
+			t.free()  # a battle's last toast must not cover the next screen
 		main._swap(route, (cs[1] as Dictionary).duplicate(true))
 		await _wait(30)
 		if not is_instance_valid(main.current):
 			print("UIW|OPENED|%s|current node missing" % name)
 			continue
 		print("UIW|OPENED|%s|%s" % [name, main.current.get_script().resource_path])
-		_audit(name, main.current)
+		var scr: Node = main.current
+		if cs.size() > 3:
+			scr = await call(cs[3])
+			await _wait(4)
+		_audit(name, scr)
 		if shots:
 			var img: Image = vp.get_texture().get_image()
 			if img:
@@ -364,7 +473,7 @@ func _find_back(scr: Node) -> Button:
 
 func _back_test(name: String, cs: Array) -> void:
 	var route: String = cs[0]
-	if route in ["menu", "run", "story", "results"]:
+	if route in ["menu", "run", "story", "results", "first_run"]:
 		return
 	var b := _find_back(main.current)
 	if b == null:
