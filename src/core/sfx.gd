@@ -14,7 +14,10 @@ var _amb_gain: Array[float] = [0.0, 0.0]
 var _cue: AudioStreamPlayer
 ## Shortest real time (seconds) between two plays of the same sound; ids not listed are not limited.
 const MIN_GAP := {"finisher": 0.15, "special_ready": 1.0, "arrow_rain": 0.3, "spear_charge": 0.3,
-	"oar_sweep": 0.3, "perfect_dodge": 0.2, "windup": 0.45, "boss_phase": 1.5, "mastery": 1.0}
+	"oar_sweep": 0.3, "perfect_dodge": 0.2, "windup": 0.45, "boss_phase": 1.5, "mastery": 1.0,
+	"click": 0.05}
+## Sounds asked for by name that borrow another file.
+const ALIAS := {"coin": "upgrade"}
 var _last: Dictionary = {}
 
 
@@ -48,6 +51,7 @@ func _load(path: String) -> AudioStream:
 
 ## False when nothing started: no such file, rate-limited, or every player busy.
 func play(name: String, vol: float = 1.0, pitch: float = 1.0) -> bool:
+	name = ALIAS.get(name, name)
 	var s := _load("res://assets/audio/sfx_%s.wav" % name)
 	if s == null:
 		return false

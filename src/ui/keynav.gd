@@ -17,18 +17,36 @@ func _setup() -> void:
 		return
 	for sc in _of_type(page, "ScrollContainer"):
 		(sc as ScrollContainer).follow_focus = true
+	for d in _of_type(page, "OptionButton"):
+		_link_dropdown(d)
 	var fo := get_viewport().gui_get_focus_owner()
 	if fo == null or not page.is_ancestor_of(fo):  # (a leaving screen may still hold focus this frame)
 		var list := focusables(page)
 		var pick: Control = null
 		for c in list:
-			if c is BaseButton and not (c as Button).text.begins_with("< "):
+			if c is BaseButton and not UI.is_back(c):
 				pick = c
 				break
 		if pick == null and not list.is_empty():
 			pick = list[0]
 		if pick:
 			pick.grab_focus()
+
+
+## Two drop-downs in one row reach each other with left / right: the engine's distance search can prefer a card in the
+## row below, and then the first drop-down is out of reach. Links set by a screen stay.
+func _link_dropdown(d: OptionButton) -> void:
+	if not d.get_parent() is HBoxContainer:
+		return
+	var prev: OptionButton = null
+	for c in d.get_parent().get_children():
+		if c is OptionButton and (c as OptionButton).visible:
+			if c == d and prev != null:
+				if d.focus_neighbor_left.is_empty():
+					d.focus_neighbor_left = d.get_path_to(prev)
+				if prev.focus_neighbor_right.is_empty():
+					prev.focus_neighbor_right = prev.get_path_to(d)
+			prev = c
 
 
 func _of_type(n: Node, cls: String) -> Array:
@@ -113,8 +131,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	if sc == null:
 		# A drop-down or the Back button above a scrolled list has no visible neighbour: step on in tab
 		# order. Only these two, so games that steer with the arrows keep them.
-		var is_back := f is Button and (f as Button).text.begins_with("< ")
-		if (f is OptionButton or is_back) and (side == SIDE_BOTTOM or side == SIDE_TOP):
+		if (f is OptionButton or UI.is_back(f)) and (side == SIDE_BOTTOM or side == SIDE_TOP):
 			var next := f.find_next_valid_focus() if side == SIDE_BOTTOM else f.find_prev_valid_focus()
 			if next != null:
 				next.grab_focus()

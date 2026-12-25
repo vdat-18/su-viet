@@ -220,3 +220,11 @@
 
 ## ep22 balance (bot)
 - Wave 3 of ep22: archers 3 -> 2, heavy 2 -> 1. Bot median damage, 8 runs: Easy 67% -> 48%, Normal 90% -> 65% (before: 3 runs). Game balance only; no history change. Hand playtest needed.
+
+## UI wave 1 (kit, helpers and unwired parts)
+- Visible now, on every screen: carved block buttons with a side band, gold focus ring, indigo pressed / selected state, lighter sheets with a red plate, misprinted titles, drawn icons, coin sliders, tick / cross switches. New phone saves start at 115% text.
+- Built but NOT wired into any screen yet: title scene, HUD plates and sprites (`hud_skin`, `battle_hud_fx`), hit effects, upgrade card faces, result print, Explore parts, truth badges.
+- Integration fixes: sheets have more room at the bottom (buttons lay on the red rule); the scrollbar keeps off the content; the two timeline drop-downs reach each other with left / right; the smoke driver finds the Back button by its mark.
+- Checked: full suite once, before the last kit edits (3 failures: the wave cap in `combat_logic`, a time limit in `folk_games`, `keymap`; all three pass alone on a fresh save); 34 layout and focus suites and the kit suites rerun after the last edits. Smoke at 1280x720 and 844x390 (vi, en), plus big text and low effects at 1280x720, against the previous commit: same number of small targets, nothing newly cut off, two overlong labels fixed; one Journal button is newly out of reach by arrow keys (Tab works). perf_check: 162 routes, no problem routes, open times level with the previous commit in alternating runs. Web build seen at 1280x720 and 844x390 in headless Chrome (menu, first run, Explore, settings, timeline, shop, codex, Blitz, memory, briefing, results).
+- Still looks wrong (screens not repainted yet): the muddy title-screen subtitle; the chosen VI / EN button looks disabled; Explore is one beige grid; the shop has an ornate frame per row; amber text on tan in the codex filters; `<` `>` as text arrows; all chosen answers are red in the first run; timeline at 1280x720: the coin counter wraps and the play buttons are cut at the fold (older than this wave); at 115% text the English era plate breaks "Domination".
+- Not verified: a real phone or finger, gamepad, sound, high contrast and easy-read looks, the unwired parts in the engine, battle in play after this wave.

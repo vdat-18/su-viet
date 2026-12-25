@@ -123,10 +123,10 @@ static func _draw_mark(c: Control, kind: String, size: float) -> void:
 static func plain_panel(child: Control) -> PanelContainer:
 	var p := PanelContainer.new()
 	var s := StyleBoxFlat.new()
-	s.bg_color = Color("fbf3dd")
-	s.border_color = Color("3b2416")
+	s.bg_color = UI.PAPER_LIGHT
+	s.border_color = UI.INK
 	s.set_border_width_all(2)
-	s.set_corner_radius_all(8)
+	s.set_corner_radius_all(UI.R_S)
 	s.content_margin_left = 16
 	s.content_margin_right = 16
 	s.content_margin_top = 10

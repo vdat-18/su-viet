@@ -168,6 +168,9 @@ const SCENES := {
 const Playtime := preload("res://src/core/playtime.gd")
 const Keymap := preload("res://src/core/keymap.gd")
 
+const Pal := preload("res://src/core/palette.gd")
+const TOAST_MARK := 28.0
+
 var ui: Control
 var holder: Control
 var fade: ColorRect
@@ -328,17 +331,55 @@ func _pad_menu_keys(on: bool) -> void:
 
 
 func toast(msg: String, color: Color = UI.INK) -> void:
-	var p := PanelContainer.new()
-	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	p.add_theme_stylebox_override("panel", UI.box(Color(UI.PAPER, 0.97), color, 12, 3, 14))
-	var l := UI.label(msg, 21)
-	l.custom_minimum_size = Vector2(_toast_w, 0)
-	p.add_child(l)
+	var p := _toast_panel(msg, color)
 	toast_box.add_child(p)
 	var tw := create_tween()
 	tw.tween_interval(3.2)
 	tw.tween_property(p, "modulate:a", 0.0, 0.5)
 	tw.tween_callback(p.queue_free)
+
+
+func _toast_panel(msg: String, color: Color) -> PanelContainer:
+	var p := PanelContainer.new()
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sb := UI.box(UI.PAPER_LIGHT, color, UI.R_M, 3, 14)  # opaque: the text must not mix with the screen behind
+	sb.shadow_color = Color(UI.INK, 0.35)
+	sb.shadow_size = 1
+	sb.shadow_offset = Vector2(0, 4)
+	p.add_theme_stylebox_override("panel", sb)
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", UI.S3)
+	p.add_child(row)
+	var mark := _toast_mark(color)
+	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mark.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(mark)
+	var l := UI.label(msg, 21)
+	l.custom_minimum_size = Vector2(_toast_w - TOAST_MARK - UI.S3, 0)
+	row.add_child(l)
+	return p
+
+
+## Leading sign of a toast, so its meaning does not rest on the border colour alone.
+func _toast_mark(color: Color) -> Control:
+	var kind := "scroll"
+	var tint := color
+	if color == UI.GREEN or color == Pal.pick("ok", UI.GREEN):
+		kind = "check"
+	elif color == UI.RED or color == Pal.pick("bad", UI.RED):
+		if UI.ACCESS.marks_on():
+			return UI.mark("warn", TOAST_MARK)
+		kind = "drum"  # the alarm drum
+	elif color == UI.GOLD:
+		kind = "star"
+		tint = UI.GOLD_TEXT  # plain gold is lost on paper
+	var r := TextureRect.new()
+	r.custom_minimum_size = Vector2(TOAST_MARK, TOAST_MARK)
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	r.texture = UI.icon_tex(kind, int(TOAST_MARK), tint)
+	return r
 
 
 func _notification(what: int) -> void:

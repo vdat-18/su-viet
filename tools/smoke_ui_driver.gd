@@ -1,6 +1,8 @@
 extends SceneTree
 ## Throwaway UI driver for tools/smoke_ui.sh. Opens every route in src/main.gd SCENES and audits it.
 ## Run: godot [--headless] -s tools/smoke_ui_driver.gd -- --cfg=vi --out=DIR [--routes=a,b] [--shots=1]
+## Size: --size=WxH, else the engine's --resolution, else the name of the --out folder. The root window is really set
+## to it (headless keeps a 64x64 window whatever --resolution says). Under 500 px high, text starts at the phone default.
 ## cfg: vi | en | bi | big | lowfx  (language / bilingual / big_text / low_fx).
 ## Output lines (stdout, parsed by smoke_ui.sh):  UIW|<kind>|<route>|<detail>
 ##   kinds: OFFSCREEN CLIPPED RAWKEY BBCODE SMALLTARGET NOFOCUS UNREACHABLE NOKEYS MOUSEONLY BACK VIETTEXT OPENED
@@ -11,6 +13,7 @@ const KEY_RE := "^[a-z][a-z0-9]*(_[a-z0-9]+)+$"
 
 var cfg := "vi"
 var out_dir := "res://tools/.cache/smoke_ui"
+var want := Vector2i.ZERO  # requested window size
 var only: PackedStringArray = []
 var shots := true
 var verbose := false
@@ -31,14 +34,32 @@ func _initialize() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--cfg="): cfg = a.substr(6)
 		elif a.begins_with("--out="): out_dir = a.substr(6)
+		elif a.begins_with("--size="): want = _parse_size(a.substr(7))
 		elif a.begins_with("--routes="): only = a.substr(9).split(",")
 		elif a == "--noshots": shots = false
 		elif a == "--noback": back_test = false
 		elif a == "--verbose": verbose = true
 		elif a == "--walk": walk = true
+	if shots and DisplayServer.get_name() == "headless":
+		shots = false  # nothing is drawn: asking for the image only logs engine errors
+		print("UIW|INFO|-|headless: layout audit only, no screenshots")
+	if want == Vector2i.ZERO:
+		var eng := OS.get_cmdline_args()
+		var i := eng.find("--resolution")
+		if i >= 0 and i + 1 < eng.size():
+			want = _parse_size(eng[i + 1])
+	if want == Vector2i.ZERO:
+		want = _parse_size(out_dir.get_file())
 	_key_re.compile(KEY_RE)
 	_viet_re.compile("[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]")
 	_run.call_deferred()
+
+
+func _parse_size(s: String) -> Vector2i:
+	var p := s.split("x")
+	if p.size() != 2 or not p[0].is_valid_int() or not p[1].is_valid_int():
+		return Vector2i.ZERO
+	return Vector2i(int(p[0]), int(p[1]))
 
 
 func _wait(n: int) -> void:
@@ -48,6 +69,8 @@ func _wait(n: int) -> void:
 
 func _apply_cfg() -> void:
 	_save.set_v("big_text", cfg == "big")
+	# what a new phone player gets (Platform.defaults_for); "big" stays at 100, where big_text counts
+	_save.set_v("text_scale", 115 if want.y > 0 and want.y < 500 and cfg != "big" else 100)
 	_save.set_v("low_fx", cfg == "lowfx")
 	_save.set_v("lang", "en" if cfg == "en" else "vi")
 	_save.set_v("bilingual", cfg == "bi" or cfg == "big" or cfg == "lowfx")
@@ -118,11 +141,15 @@ func _cases() -> Array:
 
 func _run() -> void:
 	_apply_cfg()
+	if want != Vector2i.ZERO and root.size != want:
+		root.size = want  # before main: _ready() code reads the window size
 	main = load("res://src/main.tscn").instantiate()
 	root.add_child(main)
 	await _wait(5)
 	var vp := root.get_viewport()
-	print("UIW|INFO|-|cfg=%s window=%s content=%s" % [cfg, str(root.size), str(root.content_scale_size)])
+	print("UIW|INFO|-|cfg=%s requested=%s window=%s content=%s" % [cfg, str(want), str(root.size), str(root.get_visible_rect().size)])
+	if want != Vector2i.ZERO and root.size != want:
+		print("UIW|OFFSCREEN|-|window is %s, not the requested %s: this run does not show that size" % [str(root.size), str(want)])
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	for cs in _cases():
 		var route: String = cs[0]
@@ -198,9 +225,7 @@ func _clip_ancestor(c: Control, stop: Node) -> Control:
 func _audit(name: String, scr: Node) -> void:
 	var nodes: Array = []
 	_all(scr, nodes)
-	var vsize := Vector2(root.content_scale_size)
-	if vsize == Vector2.ZERO:
-		vsize = Vector2(root.size)
+	var vsize := root.get_visible_rect().size  # the canvas really laid out; content_scale_size is only its base
 	var focusables: Array = []
 	var seen_off := 0
 	var seen_clip := 0
@@ -332,7 +357,7 @@ func _find_back(scr: Node) -> Button:
 	var nodes: Array = []
 	_all(scr, nodes)
 	for n in nodes:
-		if n is Button and (n as Button).is_visible_in_tree() and (n as Button).text.begins_with("< "):
+		if n is Button and (n as Button).is_visible_in_tree() and (bool(n.get_meta("back", false)) or (n as Button).text.begins_with("<")):
 			return n
 	return null
 

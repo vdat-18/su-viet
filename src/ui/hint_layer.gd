@@ -22,8 +22,8 @@ func _init() -> void:
 func _ready() -> void:
 	_panel = PanelContainer.new()
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var sb := UI.box(UI.PAPER, UI.INK, 12, 3, 12)
-	sb.shadow_color = Color(UI.INK, 0.4)
+	var sb := UI.box(UI.PAPER_LIGHT, UI.INK, UI.R_M, 2, 12)
+	sb.shadow_color = Color(UI.INK, 0.35)
 	sb.shadow_size = 1
 	sb.shadow_offset = Vector2(0, 4)
 	_panel.add_theme_stylebox_override("panel", sb)

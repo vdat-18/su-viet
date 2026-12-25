@@ -47,10 +47,13 @@ func t_web_fps() -> Array:
 
 func t_defaults() -> Array:
 	var fresh := {"touch": false, "seen": [], "done": {}, "runs": 0}
-	if P.defaults_for(fresh, "mobile", true) != {"touch": true, "low_fx": true}:
+	if P.defaults_for(fresh, "mobile", true) != {"touch": true, "text_scale": 115, "low_fx": true}:
 		return ["new weak phone"]
-	if P.defaults_for(fresh, "mobile", false) != {"touch": true}:
+	if P.defaults_for(fresh, "mobile", false) != {"touch": true, "text_scale": 115}:
 		return ["new fast phone"]
+	for own: Dictionary in [{"text_scale": 100}, {"text_scale": 130}, {"big_text": true}]:
+		if P.defaults_for(fresh.merged(own), "mobile", false).has("text_scale"):
+			return ["overrode a chosen text size %s" % own]
 	for k in ["web", "app"]:
 		if not P.defaults_for(fresh, k, true).is_empty():
 			return ["%s must keep the defaults" % k]
@@ -59,7 +62,7 @@ func t_defaults() -> Array:
 		return ["overrode a choice"]
 	var old := {"touch": false, "seen": [], "done": {"ep01": true}, "runs": 3}
 	if P.defaults_for(old, "mobile", false) != {}:
-		return ["changed touch for a returning player"]
+		return ["changed touch or text size for a returning player"]
 	if not P.is_weak(4, 0.0) or not P.is_weak(8, 2.0) or P.is_weak(8, 4.0) or P.is_weak(0, 0.0):
 		return ["is_weak wrong"]
 	return []

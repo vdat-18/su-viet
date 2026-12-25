@@ -33,6 +33,7 @@ const SCAN_CAP := 2000       # nodes visited per scan; more than that counts as 
 const ROOT_SCREENS := ["menu", "first_run"]  # Android back leaves the app from these
 
 const POLL_SEC := 0.25
+const PHONE_TEXT_SCALE := 115  # one of AccessLogic's text levels
 var _last_ms := 0
 var _screen := ""
 var _quiet := 0.0
@@ -92,6 +93,9 @@ static func defaults_for(save: Dictionary, platform: String, weak: bool) -> Dict
 		and (save.get("done", {}) as Dictionary).is_empty() and int(save.get("runs", 0)) == 0
 	if fresh and not bool(save.get("touch", false)):
 		out["touch"] = true
+	# 22 units is under 12 css px on a phone, so a new player starts one text step up (still theirs to change)
+	if fresh and not save.has("text_scale") and not bool(save.get("big_text", false)):
+		out["text_scale"] = PHONE_TEXT_SCALE
 	if weak and not save.has("low_fx"):
 		out["low_fx"] = true
 	return out

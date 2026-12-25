@@ -31,7 +31,7 @@ func _initialize() -> void:
 			_ok(is_equal_approx(on[0].volume_db, linear_to_db(0.5)), "follows volume: " + id)
 			_ok(on[0].stream.get_length() <= 1.3, "short: " + id)
 		_ok(not sfx.play(id), "rate-limited: " + id)
-	_ok(sfx.play("click") and sfx.play("click"), "older sounds are not limited")
+	_ok(sfx.play("upgrade") and sfx.play("upgrade"), "older sounds are not limited")
 	_ok(not sfx.play("no_such_sound"), "missing file is skipped")
 	for p: AudioStreamPlayer in sfx.get("_pool"):
 		p.stop()

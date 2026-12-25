@@ -208,7 +208,7 @@ func test_screen_flow() -> Array:
 	await process_frame
 	# touch targets
 	for b in _buttons(n):
-		if (b as Button).visible and (b as Button).get_combined_minimum_size().y < 56.0 and not str((b as Button).text).begins_with("<"):
+		if (b as Button).visible and (b as Button).get_combined_minimum_size().y < 56.0 and not load("res://src/ui/ui.gd").is_back(b):
 			e.append("button under 56 px: %s" % (b as Button).text)
 	var short: Array = n.get("_short")
 	# pick the first PICK ids; the 7th pick is refused

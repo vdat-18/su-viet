@@ -419,7 +419,7 @@ func test_ui_wrong_bin() -> Array:
 
 func _all_buttons(n: Node, out: Array) -> void:
 	for c in n.get_children():
-		if c is Button and not (c as Button).text.begins_with("< "):
+		if c is Button and not load("res://src/ui/ui.gd").is_back(c):
 			out.append(c)
 		_all_buttons(c, out)
 

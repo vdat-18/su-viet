@@ -595,7 +595,7 @@ func _close(n: Control) -> void:
 func _buttons(n: Node) -> Array:
 	var out: Array = []
 	for c in n.get_children():
-		if c is Button and not (c as Button).text.begins_with("< "):
+		if c is Button and not load("res://src/ui/ui.gd").is_back(c):
 			out.append(c)
 		out.append_array(_buttons(c))
 	return out

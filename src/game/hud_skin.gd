@@ -97,14 +97,144 @@ static func box(bg: Color, border: Color, radius: int = 12, bw: int = 2, pad: in
 	return s
 
 
-static func plate(child: Control) -> PanelContainer:
+## A lacquer plate. kind "" and "rim": gold rim; "bare": no rim, a little lighter (hint strip). "rim" and "bare"
+## turn opaque in the high-contrast and dyslexia modes, "" always keeps the see-through fill.
+static func plate(child: Control, kind: String = "") -> PanelContainer:
 	var p := PanelContainer.new()
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var bg := UI.HUD_BG
-	bg.a = 0.82
-	p.add_theme_stylebox_override("panel", box(bg, Color(UI.GOLD, 0.85), 12, 2, 12))
+	bg.a = 0.72 if kind == "bare" else 0.82
+	if kind != "" and (UI.ACCESS.high_contrast() or UI.ACCESS.dyslexia()):
+		bg.a = 1.0
+	if kind == "bare":
+		p.add_theme_stylebox_override("panel", box(bg, Color(UI.HUD_BG, 0.0), 12, 0, 12))
+	else:
+		p.add_theme_stylebox_override("panel", box(bg, Color(UI.GOLD, 0.85), 12, 2, 12))
 	p.add_child(child)
 	return p
+
+
+## Fill of a lacquer bar: flat `color`, ink border 2, radius 8 and, when `stripe` is visible, one flat 3-unit line of
+## that second ink along the top. The matching track is box(Color(0, 0, 0, 0.55), UI.INK, 8, 2, 0).
+static func bar_fill(color: Color, stripe: Color = Color.TRANSPARENT) -> StyleBox:
+	if stripe.a <= 0.0:
+		return box(color, UI.INK, 8, 2, 0)
+	var n := 20
+	var i := 6.0 - sqrt(27.0)   # how far the inner radius-6 corner has come in, 3 units down
+	var svg := "<svg xmlns='http://www.w3.org/2000/svg' width='%d' height='%d'>" % [n, n]
+	svg += "<path d='%s' fill='%s'/>" % [_rrect(0, 0, n, n, 8), _hex(UI.INK)]
+	svg += "<path d='%s' fill='%s'/>" % [_rrect(2, 2, n - 4, n - 4, 6), _hex(color)]
+	svg += "<path d='M%f,5 A6,6 0 0 1 8,2 H12 A6,6 0 0 1 %f,5 Z' fill='%s' fill-opacity='%f'/>" % [2.0 + i, 18.0 - i, _hex(stripe), stripe.a]
+	svg += "</svg>"
+	var r := _bake("bar|%s|%s" % [color.to_html(true), stripe.to_html(true)], svg, n, n, BAKE)
+	if r.size.x == 0:
+		return box(color, UI.INK, 8, 2, 0)
+	return _atlas_box(r, 8.0)
+
+
+static func _atlas_box(r: Rect2i, margin: float) -> AtlasBox:
+	var s := AtlasBox.new()
+	s.tex = _tex
+	s.region = Rect2(r)
+	s.ts = BAKE
+	s.ml = margin
+	s.mt = margin
+	s.mr = margin
+	s.mb = margin
+	s.content_margin_left = 0.0
+	s.content_margin_right = 0.0
+	s.content_margin_top = 0.0
+	s.content_margin_bottom = 0.0
+	return s
+
+
+# ---- sprites: small ornaments and state marks, plus the discs and rings of the thumb buttons
+## White, tint with modulate: loz (its ink keyline darkens with the tint), loz_open, drum, disc, ring4, ring2.
+## Own colours: loz_done (jade with a tick), coin_done, coin_now, coin_todo, crest (faces right).
+const SPRITES: Array[String] = ["disc", "ring4", "ring2", "drum_l", "drum", "coin_done", "coin_now", "coin_todo", "loz", "loz_open", "loz_done", "crest"]
+const DISC_TILE := 184.0   # disc, ring4 and ring2: tile size, and the outer radius inside it
+const DISC_R := 90.0
+static var _sprites_baked := false
+
+
+static func _star(c: float, points: int, outer: float, inner: float) -> String:
+	var d := ""
+	for i in points * 2:
+		var v := Vector2(c, c) + Vector2.from_angle(PI * i / points - PI * 0.5) * (outer if i % 2 == 0 else inner)
+		d += "%s%f,%f " % ["M" if i == 0 else "L", v.x, v.y]
+	return d + "Z"
+
+
+static func _ring_svg(c: float, r: float, w: float, col: String) -> String:
+	return "<circle cx='%f' cy='%f' r='%f' fill='none' stroke='%s' stroke-width='%f'/>" % [c, c, r, col, w]
+
+
+## [svg body, width, height, bake scale]
+static func _sprite_def(key: String) -> Array:
+	var ink := _hex(UI.INK)
+	var loz := "<path d='M7,1.4 L12.6,7 L7,12.6 L1.4,7 Z' fill='%s' stroke='%s' stroke-width='2' stroke-linejoin='round'/>"
+	match key:
+		"disc":
+			return ["<circle cx='92' cy='92' r='90' fill='#ffffff'/>", 184, 184, 1.0]
+		"ring4":
+			return [_ring_svg(92, 88, 4, "#ffffff"), 184, 184, 1.0]
+		"ring2":
+			return [_ring_svg(92, 89, 2, "#ffffff"), 184, 184, 1.0]
+		"drum":
+			return [_ring_svg(12, 10.5, 2, "#ffffff") + "<path d='%s' fill='#ffffff'/>" % _star(12, 8, 8.4, 3.4), 24, 24, BAKE]
+		"drum_l":   # the face of a Dong Son drum: rim, bead band, inner rule, 14-ray star
+			var d := _ring_svg(28, 26, 2.6, "#ffffff") + _ring_svg(28, 18.6, 1.4, "#ffffff")
+			for i in 28:
+				var v := Vector2(28, 28) + Vector2.from_angle(TAU * i / 28.0) * 22.0
+				d += "<circle cx='%f' cy='%f' r='1.25' fill='#ffffff'/>" % [v.x, v.y]
+			return [d + "<path d='%s' fill='#ffffff'/>" % _star(28, 14, 16.4, 6.6), 56, 56, BAKE]
+		"coin_done":
+			return ["<path fill-rule='evenodd' d='M9,1 A8,8 0 1 1 8.99,1 Z M6.5,6.5 V11.5 H11.5 V6.5 Z' fill='%s' stroke='%s' stroke-width='2' stroke-linejoin='round'/>" % [_hex(UI.GOLD), ink], 18, 18, BAKE]
+		"coin_now":
+			return [_ring_svg(9, 7.3, 3, _hex(UI.GOLD_LIGHT)) + "<circle cx='9' cy='9' r='2.6' fill='%s'/>" % _hex(UI.GOLD_LIGHT), 18, 18, BAKE]
+		"coin_todo":
+			return [_ring_svg(9, 7.6, 2, _hex(UI.PAPER_SHADE)), 18, 18, BAKE]
+		"loz":
+			return [loz % ["#ffffff", ink], 14, 14, BAKE]
+		"loz_open":
+			return [loz.replace("fill='%s'", "fill='none'") % "#ffffff", 14, 14, BAKE]
+		"loz_done":
+			return ["<path d='M7,0.4 L13.6,7 L7,13.6 L0.4,7 Z' fill='%s'/><path d='M4.4,7.2 L6.4,9.2 L9.8,5.2' fill='none' stroke='%s' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/>" % [_hex(UI.JADE_LIGHT), ink], 14, 14, BAKE]
+		"crest":   # a woodblock wave: the back rises from the left and curls over to the right
+			return ["<path d='M0.5,15.5 C2.5,11.5 1.8,1 8,0.8 C11.6,0.7 13.7,3.4 13.3,6.6 C12.2,4.9 10.2,4.6 9.2,6 C7.8,8 9.6,12.6 13.5,15.5 Z' fill='%s'/>" % _hex(UI.PAPER_LIGHT), 14, 16, BAKE]
+	return []
+
+
+## Atlas region of a sprite; empty when the key is unknown or the atlas is full (the caller then draws its own
+## fallback). The first call bakes the whole set, big tiles first, so they share one row of the atlas.
+static func sprite(key: String) -> Rect2i:
+	if not _sprites_baked:
+		_sprites_baked = true
+		for k in SPRITES:
+			var d := _sprite_def(k)
+			var svg := "<svg xmlns='http://www.w3.org/2000/svg' width='%d' height='%d'>%s</svg>" % [d[1], d[2], d[0]]
+			_bake("sprite|" + k, svg, d[1], d[2], d[3])
+		flush()
+	return _cache.get("sprite|" + key, Rect2i())
+
+
+## Draws a sprite stretched over `rect`; false when it has no region. `flip` mirrors it left to right (tide crest).
+static func draw_sprite(ci: CanvasItem, key: String, rect: Rect2, modulate: Color = Color.WHITE, flip: bool = false) -> bool:
+	if key == "drum" and rect.size.x > 40.0:
+		key = "drum_l"   # the thumb button is big enough for the full drum face
+	var src := sprite(key)
+	if src.size.x == 0:
+		return false
+	if flip:
+		rect.size.x = -rect.size.x   # a negative width mirrors the quad in place
+	ci.draw_texture_rect_region(_tex, rect, Rect2(src), modulate)
+	return true
+
+
+## disc, ring4 or ring2 with its outer edge exactly at radius `r` around `p`.
+static func draw_round(ci: CanvasItem, key: String, p: Vector2, r: float, modulate: Color = Color.WHITE) -> bool:
+	var h := r * DISC_TILE * 0.5 / DISC_R
+	return draw_sprite(ci, key, Rect2(p - Vector2(h, h), Vector2(h, h) * 2.0), modulate)
 
 
 ## Same as UI.icon: the polygons of UI._icon_parts, baked at 2x so they stay smooth when the window is bigger.
@@ -257,6 +387,52 @@ static func _btn_style(state: String, bg: Color, border: Color, depth: int, vpad
 	return s
 
 
+## Carved block of the kit (docs/ui/00, section 6): a side band 4 units under the face; `sunk` = pushed in, no band.
+static func _block_style(face: Color, band: Color, key: Color, kw: float, sunk: bool, hi: bool, gold: bool) -> StyleBox:
+	var svg := "<svg xmlns='http://www.w3.org/2000/svg' width='34' height='38'>"
+	if band.a > 0.0:
+		svg += "<rect x='1' y='5' width='32' height='32' rx='13' fill='%s' stroke='%s' stroke-width='2'/>" % [_hex(band), _hex(key)]
+	svg += "<rect x='%f' y='%f' width='%f' height='%f' rx='%f' fill='%s' stroke='%s' stroke-width='%f'/>" % [
+		kw * 0.5, kw * 0.5 + (4.0 if sunk else 0.0), 34.0 - kw, 34.0 - kw, 14.0 - kw * 0.5, _hex(face), _hex(key), kw]
+	if hi:
+		svg += "<path d='M13,4.5 H21' stroke='%s' stroke-opacity='0.7' stroke-width='2' stroke-linecap='round'/>" % _hex(UI.PAPER_LIGHT)
+	if gold:
+		svg += "<rect x='5' y='5' width='24' height='24' rx='9' fill='none' stroke='%s' stroke-width='2'/>" % _hex(UI.GOLD)
+	svg += "</svg>"
+	var r := _bake("block|%s|%s|%s|%d%d%d" % [_hex(face), band.to_html(true), _hex(key), int(sunk), int(hi), int(gold)], svg, 34, 38, BAKE)
+	if r.size.x == 0:
+		return null
+	var s := _atlas_box(r, 16.0)
+	s.mb = 20.0
+	s.eb = 4.0
+	return s
+
+
+static func _faces(kind: String, vpad: float) -> Dictionary:
+	var none := Color.TRANSPARENT
+	match kind:
+		"block":
+			return {
+				"normal": _block_style(UI.PAPER_DARK, UI.PAPER_SHADE, UI.INK, 3.0, false, true, false),
+				"hover": _block_style(UI.GOLD_LIGHT, UI.PAPER_SHADE, UI.INK, 3.0, false, true, false),
+				"pressed": _block_style(UI.INDIGO, none, UI.INK, 3.0, true, false, false),
+				"disabled": _block_style(UI.PAPER, none, UI.INK_SOFT, 2.0, false, false, false),
+			}
+		"primary":
+			return {
+				"normal": _block_style(UI.RED, UI.RED_DEEP, UI.INK, 3.0, false, false, false),
+				"hover": _block_style(UI.RED, UI.RED_DEEP, UI.INK, 3.0, false, false, true),
+				"pressed": _block_style(UI.RED_DEEP, none, UI.INK, 3.0, true, false, false),
+				"disabled": _block_style(UI.PAPER, none, UI.INK_SOFT, 2.0, false, false, false),
+			}
+	return {
+		"normal": _btn_style("normal", UI.PAPER_DARK, UI.INK, 4, vpad),
+		"hover": _btn_style("hover", Color("f0d890"), UI.RED, 4, vpad),
+		"pressed": _btn_style("pressed", UI.RED, UI.INK, 0, vpad),
+		"disabled": _btn_style("disabled", Color(UI.PAPER_DARK, 0.6), Color(UI.INK, 0.4), 0, vpad),
+	}
+
+
 ## Which baked face a button shows right now.
 static func face_state(b: Button) -> String:
 	if b.disabled:
@@ -268,23 +444,20 @@ static func face_state(b: Button) -> String:
 	return "normal"
 
 
-## Gives a HUD Button the baked faces (same colours and shadow as the theme's). Falls back to the theme faces.
 ## Gives a HUD Button the baked face. The face is drawn by a child on z -1 (so z 0 overall, where it shares one
 ## draw call with every other plate, bar and icon) while the Button itself sits on z 1 with its text: a button's
 ## own face and glyphs would otherwise split the batch twice per button.
-static func button(b: Button) -> Button:
+## kind "": the plain theme look; "block": the kit's carved block (indigo when pressed or toggled on); "primary": the
+## one red action. Falls back to the theme faces when the atlas is full.
+static func button(b: Button, kind: String = "") -> Button:
 	var vpad := 9.6 if UI.fs(UI.BASE_FONT) == UI.BASE_FONT else 6.0
-	if not _btn.has(vpad):
-		var d := {}
-		d["normal"] = _btn_style("normal", UI.PAPER_DARK, UI.INK, 4, vpad)
-		d["hover"] = _btn_style("hover", Color("f0d890"), UI.RED, 4, vpad)
-		d["pressed"] = _btn_style("pressed", UI.RED, UI.INK, 0, vpad)
-		d["disabled"] = _btn_style("disabled", Color(UI.PAPER_DARK, 0.6), Color(UI.INK, 0.4), 0, vpad)
-		_btn[vpad] = d
-	var d: Dictionary = _btn[vpad]
+	var set_key := "%s|%f" % [kind, vpad]
+	if not _btn.has(set_key):
+		_btn[set_key] = _faces(kind, vpad)
+	var d: Dictionary = _btn[set_key]
 	flush()
 	if d["normal"] == null or d["hover"] == null or d["pressed"] == null or d["disabled"] == null:
-		return b   # no room in the atlas: keep the theme faces
+		return UI.primary(b) if kind == "primary" else b   # no room in the atlas: keep the theme faces
 	var empty := StyleBoxEmpty.new()
 	empty.content_margin_left = 16.0
 	empty.content_margin_right = 16.0
@@ -292,6 +465,19 @@ static func button(b: Button) -> Button:
 	empty.content_margin_bottom = vpad
 	for k: String in ["normal", "hover", "pressed", "disabled"]:
 		b.add_theme_stylebox_override(k, empty)
+	if kind != "":
+		var sunk := empty.duplicate() as StyleBoxEmpty   # the label goes down with the pushed-in face
+		sunk.content_margin_top = vpad + 4.0
+		sunk.content_margin_bottom = vpad - 4.0
+		b.add_theme_stylebox_override("pressed", sunk)
+		b.add_theme_stylebox_override("hover_pressed", sunk)
+		var idle := UI.PAPER_LIGHT if kind == "primary" else UI.INK
+		b.add_theme_color_override("font_color", idle)
+		b.add_theme_color_override("font_focus_color", idle)
+		b.add_theme_color_override("font_hover_color", UI.PAPER_LIGHT if kind == "primary" else UI.RED_DEEP)
+		b.add_theme_color_override("font_pressed_color", UI.PAPER_LIGHT)
+		b.add_theme_color_override("font_hover_pressed_color", UI.PAPER_LIGHT)
+		b.add_theme_color_override("font_disabled_color", UI.INK_SOFT)
 	var face := Control.new()
 	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

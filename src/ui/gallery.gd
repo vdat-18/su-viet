@@ -201,7 +201,7 @@ func _process(_dt: float) -> void:
 ## first picture once one exists (unless the player has focused something else meanwhile).
 func _focus_first_tile() -> void:
 	var fo := get_viewport().gui_get_focus_owner()
-	if fo != null and not (fo is Button and (fo as Button).text.begins_with("<")):
+	if fo != null and not UI.is_back(fo):
 		_focus_pending = false
 		return
 	for t in _tiles:

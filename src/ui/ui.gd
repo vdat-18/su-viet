@@ -22,10 +22,9 @@ const FONT_TITLE := preload("res://assets/fonts/Phudu.ttf")
 ## ✔ ✘ ★ ▶ ● and friends: the game fonts lack them and a browser has no system font to fall back on.
 const FONT_SYMBOL := preload("res://assets/fonts/DejaVuSans.ttf")
 const TITLE_WEIGHT := 700
-const PRESS_SCALE := 0.95
+const PRESS_SCALE := 0.97
 const HOVER_SCALE := 1.03
-const ANIM_TIME := 0.1
-## Nine-patch paper frame: thick ink outline, thin vermilion rule, a turmeric lozenge in each corner.
+## Fallback for SKIN.sheet(). Nine-patch paper frame: thick ink outline, thin vermilion rule, a turmeric lozenge in each corner.
 const FRAME_SVG := """<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96">
 <rect x="2" y="2" width="92" height="92" rx="14" fill="#f4e6c8" fill-opacity="0.97" stroke="#3b2416" stroke-width="4"/>
 <rect x="9" y="9" width="78" height="78" rx="8" fill="none" stroke="#b8321f" stroke-opacity="0.55" stroke-width="1.5"/>
@@ -87,8 +86,7 @@ const HOLD_SLOP := 12.0
 ## Buttons whose label is not a Loc string: lower-cased label -> key of tip_<key> in src/data/ui/tips.json.
 const TIP_LITERALS := {"ii": "pause_btn", "ok": "ok_btn", "vi": "lang_btn", "en": "lang_btn"}
 
-static var _big_btn: Dictionary = {}
-static var _frame: StyleBoxTexture
+static var _sets: Dictionary = {}  # "kind|big|high contrast" -> button faces; "ring|wrap", "sheet|plain" -> one box
 static var _title_font: FontVariation
 static var _tip_map: Dictionary = {}  # normalised label -> key, only for keys that have a tip_ entry
 static var _tip_patterns: Array = []  # [prefix, suffix, key] for labels with a %d / %s
@@ -121,7 +119,7 @@ static func make_theme() -> Theme:
 	var strong: Font = ACCESS.font(FONT_STRONG, "strong")
 	t.default_font = body
 	t.default_font_size = fs(BASE_FONT)
-	for type: String in ["Button", "OptionButton", "CheckButton"]:
+	for type: String in ["Button", "OptionButton", "CheckButton", "ProgressBar"]:
 		t.set_font("font", type, strong)
 	# easy-read mode: no italics, taller line gap
 	t.set_font("italics_font", "RichTextLabel", body if ACCESS.dyslexia() else FONT_ITALIC)
@@ -132,45 +130,15 @@ static func make_theme() -> Theme:
 	t.set_color("font_color", "Label", INK)
 	t.set_color("font_color", "RichTextLabel", INK)
 	t.set_color("default_color", "RichTextLabel", INK)
-	t.set_color("font_color", "Button", INK)
-	t.set_color("font_focus_color", "Button", INK)  # Godot defaults this to near-white, unreadable on paper
-	t.set_color("font_hover_color", "Button", INK)
-	t.set_color("font_pressed_color", "Button", PAPER)  # pressed face is vermilion
-	t.set_color("font_hover_color", "Button", RED)
-	t.set_color("font_pressed_color", "Button", PAPER)
-	t.set_color("font_disabled_color", "Button", Color(INK, 0.65))
-	var bb := _button_boxes()
-	for k: String in bb:
-		t.set_stylebox(k, "Button", bb[k])
 	t.set_stylebox("panel", "PanelContainer", frame())
-	t.set_stylebox("normal", "LineEdit", box(Color.WHITE, INK, 8, 2, 10))
-	t.set_stylebox("focus", "LineEdit", box(Color.WHITE, RED, 8, 3, 10))
-	t.set_color("font_color", "LineEdit", INK)
-	t.set_color("font_color", "CheckButton", INK)
-	# Big switches: the knob side and the tick/cross say on/off, not colour alone.
-	t.set_icon("checked", "CheckButton", _toggle_icon(true))
-	t.set_icon("unchecked", "CheckButton", _toggle_icon(false))
-	t.set_icon("checked_disabled", "CheckButton", _toggle_icon(true))
-	t.set_icon("unchecked_disabled", "CheckButton", _toggle_icon(false))
-	t.set_constant("h_separation", "CheckButton", 14)
-	t.set_color("font_color", "OptionButton", INK)
-	t.set_stylebox("normal", "OptionButton", box(PAPER_DARK, INK, 10, 2, 10))
-	t.set_stylebox("hover", "OptionButton", box(Color("f0d890"), RED, 10, 2, 10))
-	t.set_stylebox("pressed", "OptionButton", box(PAPER_DARK, INK, 10, 2, 10))
-	# CheckBox / CheckButton / HSlider: the same gold focus ring as the buttons (the engine default is faint on paper).
-	# (Row height: see _on_node_added, which gives every CheckBox a 56 px touch target.)
-	var cb_focus := StyleBoxFlat.new()
-	cb_focus.bg_color = Color(0, 0, 0, 0)
-	cb_focus.set_border_width_all(3)
-	cb_focus.border_color = GOLD
-	cb_focus.set_corner_radius_all(10)
-	for type: String in ["CheckBox", "CheckButton", "HSlider"]:
-		t.set_stylebox("focus", type, cb_focus)
+	_theme_buttons(t)
+	_theme_fields(t)
+	_theme_ranges(t)
 	# Native hover tooltip (usage hints): paper card, ink text.
-	var tip := box(PAPER, INK, 10, 2, 12)
+	var tip := box(PAPER_LIGHT, INK, R_M, 2, 12)
 	tip.shadow_color = Color(INK, 0.35)
 	tip.shadow_size = 1
-	tip.shadow_offset = Vector2(0, 3)
+	tip.shadow_offset = Vector2(0, 4)
 	t.set_stylebox("panel", "TooltipPanel", tip)
 	t.set_color("font_color", "TooltipLabel", INK)
 	t.set_font("font", "TooltipLabel", body)
@@ -178,6 +146,134 @@ static func make_theme() -> Theme:
 	t.set_constant("outline_size", "TooltipLabel", 0)
 	install_hints()
 	return t
+
+
+## Icon slot of the theme; the engine's own icon stays when the piece could not be baked.
+static func _set_icons(t: Theme, type: String, names: Array, tex: Texture2D) -> void:
+	if tex != null:
+		for n: String in names:
+			t.set_icon(n, type, tex)
+
+
+## Buttons, dropdowns, switches, tick boxes. Every font colour slot is named: the engine defaults are near-white.
+static func _theme_buttons(t: Theme) -> void:
+	for type: String in ["Button", "OptionButton", "CheckButton", "CheckBox"]:
+		var on_face := INK if type.begins_with("Check") else PAPER_LIGHT  # a checked row keeps its paper face
+		t.set_color("font_color", type, INK)
+		t.set_color("font_focus_color", type, INK)
+		t.set_color("font_hover_color", type, RED_DEEP)
+		t.set_color("font_pressed_color", type, on_face)
+		t.set_color("font_hover_pressed_color", type, on_face)
+		t.set_color("font_disabled_color", type, INK_SOFT)
+		t.set_color("font_outline_color", type, INK)
+	# "hover_pressed" is left out on purpose: the engine then uses "pressed", so screens that override only
+	# "pressed" (or shrink its margins, word_guess) keep working.
+	var bb := _button_boxes()
+	for k: String in bb:
+		t.set_stylebox(k, "Button", bb[k])
+	# CheckBox / CheckButton: without boxes of their own they would inherit the Button blocks (and turn indigo when on).
+	var row := box(PAPER_LIGHT, INK, R_M, 0, 16)
+	var row_hover := box(GOLD_LIGHT, INK, R_M, 0, 16)
+	for type: String in ["CheckBox", "CheckButton"]:
+		for k: String in ["normal", "pressed", "disabled"]:
+			t.set_stylebox(k, type, row)
+		for k: String in ["hover", "hover_pressed"]:
+			t.set_stylebox(k, type, row_hover)
+	# Big switches: the knob side and the tick / cross say on / off, not colour alone.
+	_set_icons(t, "CheckButton", ["checked", "checked_disabled"], SKIN.toggle(true))
+	_set_icons(t, "CheckButton", ["unchecked", "unchecked_disabled"], SKIN.toggle(false))
+	t.set_constant("h_separation", "CheckButton", 14)
+	_set_icons(t, "CheckBox", ["checked", "checked_disabled"], SKIN.check_box(true, 28))
+	_set_icons(t, "CheckBox", ["unchecked", "unchecked_disabled"], SKIN.check_box(false, 28))
+	# (Row height: see _on_node_added, which gives every CheckBox a 56 px touch target.)
+	t.set_stylebox("normal", "OptionButton", box(PAPER_DARK, INK, R_S, 2, 10))
+	t.set_stylebox("hover", "OptionButton", box(GOLD_LIGHT, INK, R_S, 2, 10))
+	t.set_stylebox("pressed", "OptionButton", box(INDIGO, INK, R_S, 2, 10))
+	t.set_stylebox("disabled", "OptionButton", box(PAPER, INK_SOFT, R_S, 2, 10))
+	# 16 px chevron with no gap takes the same width as the engine's 12 px arrow with a gap of 4; white, tinted like the label
+	var down: Texture2D = SKIN.icon("down", 16, Color.WHITE)
+	if down != null:
+		t.set_icon("arrow", "OptionButton", down)
+		t.set_constant("h_separation", "OptionButton", 0)
+	t.set_constant("modulate_arrow", "OptionButton", 1)
+	for type: String in ["CheckBox", "CheckButton", "HSlider", "OptionButton"]:
+		t.set_stylebox("focus", type, _ring(false))
+
+
+## Text fields and the dropdown list.
+static func _theme_fields(t: Theme) -> void:
+	var field := box(PAPER_LIGHT, INK, R_S, 2, 10)
+	var field_focus := box(PAPER_LIGHT, RED, R_S, 3, 10)
+	field_focus.draw_center = false  # drawn over the normal box
+	for type: String in ["LineEdit", "TextEdit"]:
+		t.set_stylebox("normal", type, field)
+		t.set_stylebox("focus", type, field_focus)
+		t.set_stylebox("read_only", type, box(PAPER, INK_SOFT, R_S, 2, 10))
+		t.set_color("font_color", type, INK)
+		t.set_color("font_selected_color", type, INK)
+		t.set_color("font_placeholder_color", type, INK_SOFT)
+		t.set_color("caret_color", type, INK)
+		t.set_color("selection_color", type, GOLD_LIGHT)
+	t.set_color("font_uneditable_color", "LineEdit", INK_SOFT)
+	t.set_color("font_readonly_color", "TextEdit", INK_SOFT)
+	t.set_color("clear_button_color", "LineEdit", INK)
+	t.set_color("clear_button_color_pressed", "LineEdit", RED)
+	for way: String in ["up", "down"]:
+		t.set_color(way + "_icon_modulate", "SpinBox", INK)
+		t.set_color(way + "_hover_icon_modulate", "SpinBox", RED)
+		t.set_color(way + "_pressed_icon_modulate", "SpinBox", RED_DEEP)
+		t.set_color(way + "_disabled_icon_modulate", "SpinBox", INK_SOFT)
+	t.set_stylebox("panel", "PopupMenu", _strip(PAPER_LIGHT, 2, R_S, 4))  # its margins also widen every OptionButton
+	t.set_stylebox("hover", "PopupMenu", box(GOLD_LIGHT, INK, 6, 0, 4))
+	t.set_color("font_color", "PopupMenu", INK)
+	t.set_color("font_hover_color", "PopupMenu", RED_DEEP)
+	for k: String in ["font_disabled_color", "font_accelerator_color", "font_separator_color"]:
+		t.set_color(k, "PopupMenu", INK_SOFT)
+	t.set_constant("v_separation", "PopupMenu", 26)  # rows about 56 high
+	# the engine's radio dots are pale grey, lost on paper: a tick marks the current row, the others stay blank
+	var tick: Texture2D = SKIN.icon("check", 16, INDIGO)
+	if tick != null:
+		_set_icons(t, "PopupMenu", ["radio_checked", "checked"], tick)
+		_set_icons(t, "PopupMenu", ["radio_unchecked", "unchecked"], ImageTexture.create_from_image(Image.create_empty(16, 16, false, Image.FORMAT_RGBA8)))
+
+
+## Sliders, scrollbars, progress bars. Margins double as thickness here.
+static func _theme_ranges(t: Theme) -> void:
+	t.set_stylebox("slider", "HSlider", _strip(Color(INK, 0.25), 0, 4, 4))
+	t.set_stylebox("grabber_area", "HSlider", _strip(GOLD, 2, 4, 4))
+	t.set_stylebox("grabber_area_highlight", "HSlider", _strip(GOLD_LIGHT, 2, 4, 4))
+	_set_icons(t, "HSlider", ["grabber", "grabber_highlight", "grabber_disabled"], SKIN.coin(32))
+	for type: String in ["VScrollBar", "HScrollBar"]:
+		t.set_stylebox("scroll", type, _bar_strip(Color(INK, 0.12), type, true))
+		t.set_stylebox("grabber", type, _bar_strip(INK_SOFT, type))
+		t.set_stylebox("grabber_highlight", type, _bar_strip(RED, type))
+		t.set_stylebox("grabber_pressed", type, _bar_strip(RED, type))
+	t.set_stylebox("background", "ProgressBar", _strip(Color(INK, 0.18), 2, R_S, 2))
+	t.set_stylebox("fill", "ProgressBar", _strip(JADE, 2, R_S, 2))
+	t.set_color("font_color", "ProgressBar", INK)
+
+
+## Scrollbar piece: 10 units of room, 7 painted, so the bar keeps off the content it scrolls. (A clear border
+## instead leaves hairlines on scaled phone canvases.)
+static func _bar_strip(bg: Color, type: String, track := false) -> StyleBoxFlat:
+	var s := _strip(bg, 0, 5, 5)
+	if type == "VScrollBar":
+		s.expand_margin_left = -3.0
+	else:
+		s.expand_margin_top = -3.0
+	if track and type == "VScrollBar":
+		s.content_margin_top = 0.0
+		s.content_margin_bottom = 0.0
+	elif track:
+		s.content_margin_left = 0.0
+		s.content_margin_right = 0.0
+	return s
+
+
+static func _strip(bg: Color, bw: int, radius: int, margin: float) -> StyleBoxFlat:
+	var s := box(bg, INK, radius, bw, 0)
+	s.set_content_margin_all(margin)
+	return s
 
 
 ## Display face for headings (variable font pinned to a bold weight).
@@ -189,47 +285,107 @@ static func title_font() -> FontVariation:
 	return _title_font
 
 
-static func frame() -> StyleBoxTexture:
-	if _frame == null:
-		var img := Image.new()
-		img.load_svg_from_string(FRAME_SVG)
-		_frame = StyleBoxTexture.new()
-		_frame.texture = ImageTexture.create_from_image(img)
-		_frame.set_texture_margin_all(FRAME_MARGIN)
-		_frame.content_margin_left = 18.0
-		_frame.content_margin_right = 18.0
-		_frame.content_margin_top = 11.0
-		_frame.content_margin_bottom = 11.0
-	return _frame
+## The paper sheet (shared). Plain in high contrast / easy-read mode.
+static func frame() -> StyleBox:
+	var plain: bool = ACCESS.high_contrast() or ACCESS.dyslexia()
+	var key := "sheet|%s" % plain
+	if not _sets.has(key):
+		var s: StyleBox = SKIN.sheet(plain)
+		if s == null:
+			var img := Image.new()
+			img.load_svg_from_string(FRAME_SVG)
+			var st := StyleBoxTexture.new()
+			st.texture = ImageTexture.create_from_image(img)
+			st.set_texture_margin_all(FRAME_MARGIN)
+			s = st
+		_sets[key] = _pad(s, 18.0, 12.0)
+		s.content_margin_bottom = 16.0  # a block's side band hangs 4 below it and must clear the red rule
+	return _sets[key]
 
 
-## A button face raised off the paper like a carved block; `depth` 0 means pushed in.
-static func _raised(bg: Color, border: Color, depth: int = 4) -> StyleBoxFlat:
-	var s := box(bg, border, 14, 3, 16)
+## Content margins; `sink` moves the label down without changing the sum.
+static func _pad(s: StyleBox, h: float, v: float, sink: float = 0.0) -> StyleBox:
+	s.content_margin_left = h
+	s.content_margin_right = h
+	s.content_margin_top = v + sink
+	s.content_margin_bottom = v - sink
+	return s
+
+
+## Focus ring (shared): ink, gold, ink. `wrap_band` for carved blocks, whose side band hangs below the control.
+static func _ring(wrap_band: bool) -> StyleBox:
+	var key := "ring|%s" % wrap_band
+	if not _sets.has(key):
+		var s: StyleBox = SKIN.ring(wrap_band)
+		if s == null:
+			s = box(Color(0, 0, 0, 0), GOLD, R_L if wrap_band else 10, 4, 16)
+		_sets[key] = _pad(s, 16.0, 9.6) if wrap_band else _pad(s, 4.0, 4.0)
+	return _sets[key]
+
+
+## A carved block face without the baked skin; `depth` 0 means pushed in or flat.
+static func _raised(bg: Color, border: Color, depth: int = 4, band_col: Color = PAPER_SHADE) -> StyleBoxFlat:
+	var s := box(bg, border, R_L, 3, 16)
 	if depth > 0:
-		s.shadow_color = Color(INK, 0.45)
+		s.shadow_color = band_col
 		s.shadow_size = 1
 		s.shadow_offset = Vector2(0, depth)
 	return s
 
 
-static func _button_boxes() -> Dictionary:
-	return {
-		"normal": _raised(PAPER_DARK, INK),
-		"hover": _raised(Color("f0d890"), RED),
-		"pressed": _raised(RED, INK, 0),
-		"disabled": _raised(Color(PAPER_DARK, 0.6), Color(INK, 0.4), 0),
-		"focus": box(Color(0, 0, 0, 0), GOLD, 14, 4, 16),
+## One block face. No band (alpha 0) = flat, or pushed in when `sunk`.
+static func _face(bg: Color, band_col: Color, v: float, key: Color = INK, kw: int = 3, sunk := false, gold_line := false) -> StyleBox:
+	var raised := band_col.a > 0.0
+	var s: StyleBox = SKIN.block(bg, band_col, key, kw, sunk, raised and not ACCESS.high_contrast(), gold_line)
+	if s == null:
+		s = _raised(bg, GOLD if gold_line else key, 4 if raised else 0, band_col)
+	return _pad(s, 16.0, v, 4.0 if sunk else 0.0)
+
+
+## Shared button faces (treat as read-only: duplicate() before changing one).
+## Kinds: default, primary, selected, quiet, tone_red, tone_indigo, tone_jade, tone_gold. `big`: slimmer padding for large text.
+static func _button_boxes(kind: String = "default", big: bool = false) -> Dictionary:
+	var id := "%s|%s|%s" % [kind, big, ACCESS.high_contrast()]
+	if _sets.has(id):
+		return _sets[id]
+	var v := 6.0 if big else 9.6
+	var none := Color(0, 0, 0, 0)
+	var focus := _ring(true)
+	if big:
+		focus = _pad(focus.duplicate() as StyleBox, 16.0, v)
+	var d := {
+		"normal": _face(PAPER_DARK, PAPER_SHADE, v),
+		"hover": _face(GOLD_LIGHT, PAPER_SHADE, v),
+		"pressed": _face(INDIGO, none, v, INK, 3, true),
+		"disabled": _face(PAPER, none, v, INK_SOFT, 2),
+		"focus": focus,
 	}
+	match kind:
+		"primary":
+			d["normal"] = _face(RED, RED_DEEP, v)
+			d["hover"] = _face(RED, RED_DEEP, v, INK, 3, false, true)
+			d["pressed"] = _face(RED_DEEP, none, v, INK, 3, true)
+		"selected":
+			d["normal"] = d["pressed"]
+			d["hover"] = d["pressed"]
+		"quiet":
+			d["normal"] = _face(Color(PAPER_LIGHT, 0.0), none, v, INK_SOFT, 2)
+			d["hover"] = _face(GOLD_LIGHT, none, v, INK_SOFT, 2)
+		"tone_red", "tone_indigo", "tone_jade", "tone_gold":
+			var wash: Color = {"tone_red": WASH_RED, "tone_indigo": WASH_INDIGO, "tone_jade": WASH_JADE, "tone_gold": GOLD_LIGHT}[kind]
+			d["normal"] = _face(wash, wash.darkened(0.18), v)
+			d["hover"] = _face(wash.lightened(0.35), wash.darkened(0.18), v)
+	_sets[id] = d
+	return d
 
 
 ## The one main action of a screen: vermilion face, paper text.
 static func primary(b: Button) -> Button:
-	b.add_theme_stylebox_override("normal", _raised(RED, INK))
-	b.add_theme_stylebox_override("hover", _raised(RED.lightened(0.03), GOLD))
-	b.add_theme_stylebox_override("pressed", _raised(RED.darkened(0.15), INK, 0))
-	for k: String in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color"]:
-		b.add_theme_color_override(k, PAPER)
+	var faces := _button_boxes("primary")
+	for k: String in ["normal", "hover", "pressed"]:
+		b.add_theme_stylebox_override(k, faces[k])
+	for k: String in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(k, PAPER_LIGHT)
 	return b
 
 
@@ -237,13 +393,32 @@ static func primary(b: Button) -> Button:
 static func _animate(b: Button) -> void:
 	b.offset_transform_enabled = true
 	b.offset_transform_pivot_ratio = Vector2(0.5, 0.5)
-	var to := func(k: float):
-		if not b.disabled and b.is_inside_tree():
-			b.create_tween().tween_property(b, "offset_transform_scale", Vector2(k, k), ANIM_TIME)
-	b.mouse_entered.connect(to.bind(HOVER_SCALE))
-	b.mouse_exited.connect(to.bind(1.0))
-	b.button_down.connect(to.bind(PRESS_SCALE))
-	b.button_up.connect(to.bind(1.0))
+	b.mouse_entered.connect(func(): _scale_to(b, _rest_scale(b, true)))
+	b.mouse_exited.connect(_scale_to.bind(b, 1.0))
+	b.button_down.connect(_scale_to.bind(b, PRESS_SCALE))
+	b.button_up.connect(func(): _scale_to(b, _rest_scale(b, b.is_hovered())))
+
+
+## Hover growth is for a mouse; on a touch screen it would stick after the tap.
+static func _rest_scale(b: Button, hovered: bool) -> float:
+	return HOVER_SCALE if hovered and not b.disabled and not DisplayServer.is_touchscreen_available() else 1.0
+
+
+## One tween per button (meta "tw"); none under reduced motion.
+static func _scale_to(b: Button, k: float) -> void:
+	if not b.is_inside_tree() or (b.disabled and k != 1.0):
+		return
+	var old: Tween = b.get_meta("tw") if b.has_meta("tw") else null
+	if old != null:
+		old.kill()
+	if ACCESS.reduce_motion():
+		b.offset_transform_scale = Vector2.ONE
+		return
+	if b.offset_transform_scale.is_equal_approx(Vector2(k, k)):
+		return
+	var tw := b.create_tween()
+	tw.tween_property(b, "offset_transform_scale", Vector2(k, k), T_FAST).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	b.set_meta("tw", tw)
 
 
 ## Small glyphs for the battle HUD, drawn from polygons so they stay sharp at any scale.
@@ -310,30 +485,6 @@ static func ornament_rule() -> Control:
 	return c
 
 
-static var _toggle_cache := {}
-
-
-static func _toggle_icon(on: bool) -> Texture2D:
-	if _toggle_cache.has(on):
-		return _toggle_cache[on]
-	var svg: String
-	if on:
-		svg = "<svg xmlns='http://www.w3.org/2000/svg' width='68' height='36' viewBox='0 0 68 36'>" \
-			+ "<rect x='2' y='2' width='64' height='32' rx='16' fill='#3f6b3a' stroke='#2b1d14' stroke-width='3'/>" \
-			+ "<path d='M15 18 l5 5 l9 -10' fill='none' stroke='#f4e6c8' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/>" \
-			+ "<circle cx='50' cy='18' r='11' fill='#f4e6c8' stroke='#2b1d14' stroke-width='3'/></svg>"
-	else:
-		svg = "<svg xmlns='http://www.w3.org/2000/svg' width='68' height='36' viewBox='0 0 68 36'>" \
-			+ "<rect x='2' y='2' width='64' height='32' rx='16' fill='#8a7a64' stroke='#2b1d14' stroke-width='3'/>" \
-			+ "<path d='M44 12 l10 12 M54 12 l-10 12' fill='none' stroke='#f4e6c8' stroke-width='3.5' stroke-linecap='round'/>" \
-			+ "<circle cx='18' cy='18' r='11' fill='#f4e6c8' stroke='#2b1d14' stroke-width='3'/></svg>"
-	var img := Image.new()
-	img.load_svg_from_string(svg)
-	var tex := ImageTexture.create_from_image(img)
-	_toggle_cache[on] = tex
-	return tex
-
-
 ## Dark lacquer plate behind HUD text: every colour on it reads at 4.5:1 or better.
 static func hud_plate(child: Control) -> PanelContainer:
 	var p := PanelContainer.new()
@@ -371,7 +522,7 @@ static func stars(got: int, size: float = 24.0, total: int = 3) -> Control:
 			for k in 10:
 				var rad := r if k % 2 == 0 else r * 0.46
 				pts.append(Vector2(x + i * size * 1.15, r) + Vector2.from_angle(-PI * 0.5 + k * PI / 5.0) * rad)
-			c.draw_colored_polygon(pts, GOLD if i < got else Color(INK, 0.15))
+			c.draw_colored_polygon(pts, GOLD if i < got else PAPER_SHADE)
 			pts.append(pts[0])
 			c.draw_polyline(pts, INK, maxf(1.5, size * 0.06), true))
 	return c
@@ -399,21 +550,17 @@ static func button(text: String, cb: Callable, min_size: Vector2 = Vector2(0, 56
 	var big := fs(BASE_FONT)
 	if big != BASE_FONT:
 		# Bigger text, same button height: trade vertical padding for the taller glyphs.
-		if _big_btn.is_empty():
-			_big_btn = _button_boxes()
-			for sb: StyleBoxFlat in _big_btn.values():
-				sb.content_margin_top = 6.0
-				sb.content_margin_bottom = 6.0
 		b.add_theme_font_size_override("font_size", big)
-		for k: String in _big_btn:
-			b.add_theme_stylebox_override(k, _big_btn[k])
+		var faces := _button_boxes("default", true)
+		for k: String in faces:
+			b.add_theme_stylebox_override(k, faces[k])
 	if min_size.y >= 44.0 and min_size.y < 56.0:
 		min_size.y = 56.0  # touch targets: at least 56 px tall
 	b.custom_minimum_size = min_size
 	_animate(b)
 	attach_hint(b)
 	b.pressed.connect(func():
-		Sfx.play("click")
+		Sfx.play("click", 1.0, float(b.get_meta("sfx_pitch", 1.0)))
 		preload("res://src/core/haptics.gd").tap()
 		cb.call())
 	return b
@@ -437,6 +584,10 @@ static func install_hints() -> void:
 static func _on_node_added(n: Node) -> void:
 	if n is Button and not n is OptionButton:
 		attach_hint(n as Button)
+	if (n is CheckBox or n is CheckButton) and not n.has_meta("sfx_on"):
+		n.set_meta("sfx_on", true)
+		# "pressed", not "toggled": a value set by code stays silent
+		(n as Button).pressed.connect(func(): Sfx.play("click", 1.0, 1.15 if (n as Button).button_pressed else 0.9))
 	if n is CheckBox and (n as CheckBox).custom_minimum_size.y < MIN_TOUCH:
 		(n as CheckBox).custom_minimum_size.y = MIN_TOUCH  # touch target: a bare CheckBox row is only ~37 px tall
 	elif n is BaseButton and n.get_parent() is Container:
@@ -594,6 +745,8 @@ static func _layer(b: Node) -> Node:
 static func _hint_focus(b: Button) -> void:
 	if not b.is_inside_tree():
 		return
+	if is_instance_valid(_hint_layer) and _hint_layer.recent_nav():
+		Sfx.play("click", 0.3, 1.4)
 	var tip := hint_for(b)
 	if tip == "":
 		return
@@ -637,7 +790,7 @@ static func _hold_fire(b: Button, id: int) -> void:
 		b.disabled = true
 		b.disabled = false
 	if b.offset_transform_enabled:
-		b.create_tween().tween_property(b, "offset_transform_scale", Vector2(HOVER_SCALE, HOVER_SCALE) if b.is_hovered() else Vector2.ONE, ANIM_TIME)
+		_scale_to(b, _rest_scale(b, b.is_hovered()))
 	_layer(b).show_for(b, tip, 2500)
 
 
@@ -647,8 +800,11 @@ static func label(text: String, size: int = 22, color: Color = INK, align: int =
 	l.add_theme_font_size_override("font_size", fs(size))
 	if size >= TITLE_SIZE:
 		l.add_theme_font_override("font", title_font())
-	if color.a < 1.0 and ACCESS.high_contrast():
-		color.a = 1.0  # high contrast: no faded text
+	if color.a > 0.0 and color.a < 1.0:
+		if Color(color, 1.0) == INK:
+			color = INK if color.a >= 0.8 or ACCESS.high_contrast() else INK_SOFT  # captions: a real ink, never see-through
+		elif ACCESS.high_contrast():
+			color.a = 1.0  # high contrast: no faded text
 	l.add_theme_color_override("font_color", color)
 	l.horizontal_alignment = align as HorizontalAlignment
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wrap else TextServer.AUTOWRAP_OFF
@@ -720,7 +876,7 @@ static func page(parent: Control, title: String, back: String = "timeline", back
 	full(bg)
 	parent.add_child(bg)
 	var tint := ColorRect.new()
-	tint.color = Color(PAPER, 1.0 if (ACCESS.dyslexia() or ACCESS.high_contrast()) else 0.80)  # fade the illustrated paper so it never competes with text
+	tint.color = Color(PAPER, 1.0 if (ACCESS.dyslexia() or ACCESS.high_contrast()) else 0.86)  # fade the illustrated paper so it never competes with text
 	full(tint)
 	parent.add_child(tint)
 	var m := MarginContainer.new()
@@ -736,13 +892,18 @@ static func page(parent: Control, title: String, back: String = "timeline", back
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 16)
 	vb.add_child(hb)
-	hb.add_child(button("< " + Loc.t("btn_back"), func(): Fx.goto(back, back_args), Vector2(150, 56)))
+	var back_btn := button_icon("back", Loc.t("btn_back"), func(): Fx.goto(back, back_args), Vector2(150, 56))
+	back_btn.name = "Back"
+	back_btn.set_meta("back", true)
+	back_btn.set_meta("sfx_pitch", 0.85)
+	hb.add_child(back_btn)
 	var esc := preload("res://src/ui/esc_back.gd").new()
 	esc.back = back
 	esc.back_args = back_args
 	parent.add_child(esc)
-	var t := label(title, 38, RED, HORIZONTAL_ALIGNMENT_LEFT, false)
+	var t := misprint(label(title, T_H1, RED, HORIZONTAL_ALIGNMENT_LEFT, false))
 	hb.add_child(t)
+	_register_plate(t)
 	var rule := ornament_rule()
 	rule.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rule.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -756,6 +917,21 @@ static func page(parent: Control, title: String, back: String = "timeline", back
 		m.minimum_size_changed.connect(_fit_page.bind(m))
 		_fit_page(m)
 	return content
+
+
+## "Pulling the print": the gold plate of a page title lands in register just after the red one. One shot.
+static func _register_plate(l: Label) -> void:
+	if not l.is_inside_tree() or not l.has_theme_color_override("font_shadow_color") or ACCESS.reduce_motion():
+		return
+	var ink := l.get_theme_color("font_shadow_color")
+	var at := Vector2(l.get_theme_constant("shadow_offset_x"), l.get_theme_constant("shadow_offset_y"))
+	var step := func(k: float) -> void:
+		var o := Vector2(10, -6).lerp(at, k).round()
+		l.add_theme_constant_override("shadow_offset_x", int(o.x))
+		l.add_theme_constant_override("shadow_offset_y", int(o.y))
+		l.add_theme_color_override("font_shadow_color", Color(ink, ink.a * k))
+	step.call(0.0)
+	l.create_tween().tween_method(step, 0.0, 1.0, T_SLOW).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
 ## First keyboard / gamepad focus, plus arrow-key stepping through scrolled lists (see keynav.gd).
@@ -793,7 +969,7 @@ static func _fit_page(m: Control) -> void:
 static func kind_badge(kind: String) -> String:
 	match kind:
 		"true": return "[color=#3f6b3a]● " + Loc.t("kind_true") + "[/color]"
-		"legend": return "[color=#a8761a]● " + Loc.t("kind_legend") + "[/color]"
+		"legend": return "[color=#705314]● " + Loc.t("kind_legend") + "[/color]"
 		"fiction": return "[color=#2b3a67]● " + Loc.t("kind_fiction") + "[/color]"
 	return ""
 
