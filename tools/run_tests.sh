@@ -16,6 +16,12 @@ if [ -n "$APPDATA" ]; then
 		sed -i 's/"lang": *"en"/"lang": "vi"/' "$USERDIR/save.json" 2>/dev/null
 	fi
 fi
+# every suite starts from the same save, and the one found here is put back at the end: a suite that autosaves
+# test settings (low effects, left hand) must not change the next one
+SAVE0=""
+if [ -n "$APPDATA" ]; then SAVE0=$(mktemp) && cp "$USERDIR/save.json" "$SAVE0"; fi
+restore_save() { if [ -n "$SAVE0" ]; then cp "$SAVE0" "$USERDIR/save.json"; fi; }
+trap restore_save EXIT
 limit=()
 if command -v timeout >/dev/null; then limit=(timeout -k 10 "${SUITE_TIMEOUT:-600}"); fi
 cd "$(dirname "$0")/.."
@@ -23,6 +29,7 @@ failed=()
 for t in tests/*.gd; do
 	case "${t##*/}" in _*) continue ;; esac
 	echo "== $t"
+	restore_save
 	if [ -n "$GODOT" ]; then
 		out=$("${limit[@]}" "$GODOT" --headless --path . -s "res://$t" --quit-after 3000 2>&1)
 	else

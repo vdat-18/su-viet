@@ -26,6 +26,8 @@ func _initialize() -> void:
 	save.d["reduce_motion"] = false
 	await _places()
 	save.d = JSON.parse_string(before)
+	save.set("_dirty", true)  # autosave may have written the test settings: put the real ones back
+	save.flush()
 	_check(_done == 11, "only %d of 11 sections finished" % _done)
 	print("---- %d failed" % _fail)
 	quit(0 if _fail == 0 else 1)
