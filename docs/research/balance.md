@@ -1,84 +1,100 @@
 # Balance matrix (bot measurement, 2026-12-25)
 
 ## Reproduce
-`REF=4b4e3fd bash tools/balance_matrix.sh` (all 38 episodes, Easy and Normal 3 runs each, the five flagship battles also on Hard: 243 runs, about 15-25 minutes on 16 threads). Drop `REF` to measure the working tree. Pass episode ids to measure a few. Raw rows: `tools/.cache/balance/runs.csv`; summary: `table.md` beside it. No game file is edited and each run uses a throwaway save.
+`REF=f659d33 bash tools/balance_matrix.sh` (all 38 episodes, Easy and Normal 3 runs each, the five flagship battles also on Hard: 243 runs). Drop `REF` to measure the working tree. Pass episode ids to measure a few; `RUNS=10` to check a suspicious cell. Raw rows: `tools/.cache/balance/runs.csv`; summary: `table.md` beside it. No game file is edited and each run uses a throwaway save.
 
-State measured: **commit 4b4e3fd (round 36)**, exported with `git archive`. The uncommitted enemy work of item 4.1 (shield bearer, charger) is **not** in these numbers. Measure again after it lands.
+State measured: **commit f659d33 (round 37: shield bearer, charger, chosen skill goals)**, exported with `git archive`, so uncommitted edits are excluded. Compared with 4b4e3fd (round 36), measured again the same day with the same script.
 
 ## Bot limits (read first)
 - A bot is not a player. It aims perfectly, reacts at once, does not read and is not afraid. A win rate only shows that an episode is broken or wildly off; it says nothing about fun or difficulty for a child.
 - Fresh save: bow only, no permanent upgrades, no weapon choice, always the first upgrade card. No briefing or coach.
 - It plays most episode rules and objectives poorly or not at all, so losses of a place or convoy may be the bot's fault.
+- It does not try to get behind a shield bearer or step off a charger's line.
 - Three runs per cell is very few. Runs are **not exactly repeatable** even with fixed seeds (the game uses wall-clock time in places). A second Normal batch gave ep11 27-32% damage (first: 9-49%) and ep22 52-102% (first: 32-70%).
 - "Damage taken" is every health loss of the hero added up, healing not subtracted, as % of max health (Easy max is 140). The defended place's health is not in it.
 - `--ts=4` speeds the game up 4x with a fixed 60 fps, so one step is about 0.067 game seconds.
 - Times are battle seconds, without story or menus.
 
+## What changed since round 36
+| All episodes | 4b4e3fd, first report | 4b4e3fd, run again | f659d33 |
+|---|---|---|---|
+| Easy won | 112/114 | 110/113 | 113/113 |
+| Normal won | 113/114 | 111/114 | 112/114 |
+| Hard won | 13/15 | 15/15 | 12/15 |
+| Median time E / N / H (s) | 128 / 108 / 171 | 124 / 110 / 174 | 132 / 114 / 196 |
+| Median damage E / N / H | 3 / 9 / 19% | 0 / 9 / 5% | 3 / 9 / 19% |
+
+- **No clear overall change.** The two measurements of the same old commit differ from each other about as much as the new commit differs from them.
+- Episode by episode (f659d33 minus the old commit run again), the median change is -3 s (Easy), +3.5 s (Normal), -2 s (Hard) and 0 points of damage.
+- The new soldiers do appear and act: 89 charger lunges in 58 of 243 runs, and 342 guard breaks in 219 runs (by special, finisher, dash strike or rear hit). The old commit has none.
+- ep16 Hard looked worse in 3 runs (0/3 against 3/3; the place fell each time). With 10 runs it is **9/10 on both commits**, so that was chance. Median damage there was 22% against 16%, a small difference that 10 runs cannot confirm.
+- ep22 with 10 runs is the same on both: Easy 57%, Normal 70% damage, all won.
+- Round 37 also changed other things (skill goals, objectives), so this comparison cannot separate the two new soldiers from the rest.
+
 ## Results
-Measured: commit 4b4e3fd, 3 runs, ts=4
+Measured: commit f659d33, 3 runs, ts=4
 
 Cell: wins/finished, median battle seconds, median damage taken as % of max health.
 
 | Episode | Easy | Normal | Hard |
 |---|---|---|---|
-| ep00_tiensu_dongson | 2/3, 165 s, 0% | 3/3, 130 s, 12% | - |
-| ep01_hongbang | 3/3, 78 s, 11% | 3/3, 63 s, 9% | - |
-| ep02_aduongvuong | 3/3, 123 s, 4% | 2/3, 103 s, 33% | - |
-| ep03_trieuda | 3/3, 126 s, 0% | 3/3, 117 s, 0% | - |
-| ep04_haibatrung | 3/3, 156 s, 0% | 3/3, 116 s, 0% | - |
-| ep04b_champa | 3/3, 157 s, 2% | 3/3, 124 s, 0% | - |
-| ep04c_phunam_oceo | 3/3, 199 s, 4% | 3/3, 144 s, 10% | - |
-| ep05_batrieu | 3/3, 247 s, 3% | 3/3, 187 s, 0% | - |
-| ep06_lynamde | 3/3, 135 s, 4% | 3/3, 100 s, 15% | - |
-| ep07_maithucloan_phunghung | 3/3, 65 s, 0% | 3/3, 55 s, 9% | - |
-| ep08_khuc | 3/3, 119 s, 0% | 3/3, 104 s, 9% | - |
-| ep10_duongdinhnghe931 | 3/3, 164 s, 4% | 3/3, 148 s, 0% | - |
-| ep11_bachdang938 | 3/3, 213 s, 14% | 3/3, 206 s, 46% | 3/3, 234 s, 39% |
-| ep12_dinhbolinh | 3/3, 165 s, 0% | 3/3, 139 s, 0% | - |
-| ep13_lehoan981 | 3/3, 120 s, 11% | 3/3, 112 s, 45% | - |
-| ep14_lythaito1010 | 3/3, 69 s, 0% | 3/3, 68 s, 10% | - |
-| ep15_lythuongkiet1077 | 3/3, 44 s, 6% | 3/3, 43 s, 19% | - |
-| ep16_diephong_mongnguyen | 3/3, 185 s, 3% | 3/3, 151 s, 12% | 1/3, 148 s, 19% |
-| ep17_bachdang1288 | 3/3, 207 s, 14% | 3/3, 211 s, 29% | 3/3, 242 s, 44% |
-| ep17b_nhaho1400 | 3/3, 178 s, 5% | 3/3, 123 s, 6% | - |
-| ep18_lamson1418 | 3/3, 124 s, 0% | 3/3, 154 s, 0% | 3/3, 171 s, 14% |
-| ep19_lethanhtong | 3/3, 130 s, 9% | 3/3, 105 s, 10% | - |
-| ep19b_trinhnguyen | 3/3, 129 s, 8% | 3/3, 130 s, 12% | - |
-| ep19c_namtien | 3/3, 149 s, 4% | 3/3, 130 s, 9% | - |
-| ep20_taysonraygam | 3/3, 149 s, 0% | 3/3, 127 s, 0% | - |
-| ep21_quangtrung1789 | 3/3, 110 s, 0% | 3/3, 122 s, 14% | 3/3, 153 s, 0% |
-| ep21b_nhanguyen1802 | 3/3, 86 s, 0% | 3/3, 67 s, 14% | - |
-| ep22_phapxamluoc1858 | 3/3, 83 s, 43% | 3/3, 87 s, 52% | - |
-| ep23_yeunuoc_dautranh | 3/3, 119 s, 2% | 3/3, 98 s, 0% | - |
-| ep23a_yenthe | 3/3, 97 s, 13% | 3/3, 82 s, 17% | - |
-| ep23b_1930 | 3/3, 106 s, 7% | 3/3, 105 s, 7% | - |
-| ep24_cachmang1945 | 3/3, 31 s, 0% | 3/3, 49 s, 0% | - |
-| ep24b_khangchien1946 | 3/3, 47 s, 8% | 3/3, 42 s, 27% | - |
-| ep25_dienbienphu1954 | 3/3, 209 s, 0% | 3/3, 162 s, 0% | - |
-| ep25b_1954_1973 | 2/3, 59 s, 0% | 3/3, 51 s, 0% | - |
-| ep26_thongnhat1975 | 3/3, 88 s, 8% | 3/3, 69 s, 9% | - |
-| ep26b_1976_1989 | 3/3, 138 s, 0% | 3/3, 86 s, 0% | - |
-| ep27_doimoi1986 | 3/3, 133 s, 4% | 3/3, 103 s, 7% | - |
+| ep00_tiensu_dongson | 3/3, 136 s, 0% | 2/3, 115 s, 0% | - |
+| ep01_hongbang | 3/3, 68 s, 8% | 3/3, 72 s, 0% | - |
+| ep02_aduongvuong | 3/3, 138 s, 2% | 2/3, 116 s, 9% | - |
+| ep03_trieuda | 3/3, 120 s, 0% | 3/3, 111 s, 9% | - |
+| ep04_haibatrung | 3/3, 161 s, 0% | 3/3, 124 s, 8% | - |
+| ep04b_champa | 3/3, 146 s, 4% | 3/3, 125 s, 18% | - |
+| ep04c_phunam_oceo | 3/3, 143 s, 4% | 3/3, 145 s, 0% | - |
+| ep05_batrieu | 3/3, 208 s, 0% | 3/3, 163 s, 0% | - |
+| ep06_lynamde | 3/3, 98 s, 11% | 3/3, 106 s, 9% | - |
+| ep07_maithucloan_phunghung | 3/3, 59 s, 0% | 3/3, 53 s, 9% | - |
+| ep08_khuc | 3/3, 134 s, 0% | 3/3, 98 s, 0% | - |
+| ep10_duongdinhnghe931 | 3/3, 142 s, 0% | 3/3, 129 s, 9% | - |
+| ep11_bachdang938 | 3/3, 226 s, 14% | 3/3, 220 s, 36% | 3/3, 218 s, 45% |
+| ep12_dinhbolinh | 3/3, 156 s, 0% | 3/3, 129 s, 9% | - |
+| ep13_lehoan981 | 3/3, 111 s, 8% | 3/3, 114 s, 36% | - |
+| ep14_lythaito1010 | 3/3, 93 s, 4% | 3/3, 82 s, 7% | - |
+| ep15_lythuongkiet1077 | 3/3, 43 s, 3% | 3/3, 44 s, 8% | - |
+| ep16_diephong_mongnguyen | 3/3, 166 s, 3% | 3/3, 141 s, 10% | 0/3, 151 s, 19% |
+| ep17_bachdang1288 | 3/3, 209 s, 12% | 3/3, 229 s, 38% | 3/3, 244 s, 54% |
+| ep17b_nhaho1400 | 3/3, 159 s, 3% | 3/3, 139 s, 10% | - |
+| ep18_lamson1418 | 3/3, 132 s, 0% | 3/3, 158 s, 0% | 3/3, 172 s, 11% |
+| ep19_lethanhtong | 3/3, 133 s, 0% | 3/3, 109 s, 0% | - |
+| ep19b_trinhnguyen | 3/3, 119 s, 4% | 3/3, 129 s, 5% | - |
+| ep19c_namtien | 3/3, 157 s, 4% | 3/3, 130 s, 0% | - |
+| ep20_taysonraygam | 3/3, 152 s, 0% | 3/3, 131 s, 9% | - |
+| ep21_quangtrung1789 | 3/3, 107 s, 0% | 3/3, 139 s, 9% | 3/3, 196 s, 0% |
+| ep21b_nhanguyen1802 | 2/2, 144 s, 2% (+1 no result) | 3/3, 110 s, 14% | - |
+| ep22_phapxamluoc1858 | 3/3, 83 s, 41% | 3/3, 93 s, 110% | - |
+| ep23_yeunuoc_dautranh | 3/3, 122 s, 5% | 3/3, 90 s, 0% | - |
+| ep23a_yenthe | 3/3, 90 s, 3% | 3/3, 79 s, 24% | - |
+| ep23b_1930 | 3/3, 117 s, 3% | 3/3, 101 s, 0% | - |
+| ep24_cachmang1945 | 3/3, 36 s, 0% | 3/3, 45 s, 7% | - |
+| ep24b_khangchien1946 | 3/3, 47 s, 4% | 3/3, 45 s, 21% | - |
+| ep25_dienbienphu1954 | 3/3, 215 s, 0% | 3/3, 150 s, 0% | - |
+| ep25b_1954_1973 | 3/3, 66 s, 3% | 3/3, 59 s, 0% | - |
+| ep26_thongnhat1975 | 3/3, 87 s, 0% | 3/3, 61 s, 9% | - |
+| ep26b_1976_1989 | 3/3, 112 s, 0% | 3/3, 97 s, 12% | - |
+| ep27_doimoi1986 | 3/3, 149 s, 4% | 3/3, 121 s, 18% | - |
 
-- easy: 112/114 won, median of episode medians 128 s, 3% damage
-- normal: 113/114 won, median of episode medians 108 s, 9% damage
-- hard: 13/15 won, median of episode medians 171 s, 19% damage
-- runs with script errors: 0; runs without a result: 0
+- easy: 113/113 won, median of episode medians 132 s, 3% damage
+- normal: 112/114 won, median of episode medians 114 s, 9% damage
+- hard: 12/15 won, median of episode medians 196 s, 19% damage
+- runs with script errors: 0; runs without a result: 1
+
+The run without a result (ep21b Easy, seed 3) reached the frame limit without finishing and printed no script error; the re-run of the old commit also had one (ep19 Easy).
 
 ## Outliers and suggested data changes
-None applied. Confirm by hand playtest first; change one thing, then run the script again. All five lost runs: ep00 Easy, ep25b Easy, ep02 Normal, ep16 Hard (2).
+None applied, and the new soldiers give no reason for a data change. Confirm by hand playtest first; change one thing, then run the script again.
 
 | Outlier | Evidence | Concrete change |
 |---|---|---|
-| ep16 Hard | 1/3 won; place fell with the commander at 9% health | `src/data/bosses.json` ep16 `hp` 3300 -> 3000 (also shortens Easy and Normal) |
-| ep22 | highest damage: 43% Easy, 52% Normal, up to about 100% in the second batch | ep22 `mode.waves[2].archer` 3 -> 2 |
-| ep13 | 45% damage on Normal (Easy 11%) | ep13 `mode.waves[2].heavy` 3 -> 2 |
-| ep02 Normal | 2/3; place fell with the hero untouched at the end | ep02 `mode.waves[2].heavy` 3 -> 2 |
-| ep00 Easy | 2/3; place fell, hero took no damage, still in wave 1 after 195 s | most likely the bot stalling; playtest before changing. If real: `mode.waves[0].light` 4 -> 3 |
-| ep25b Easy | 2/3; convoy rule failed, hero untouched | bot does not escort. The limits (`MAX_LOST`, raid timing) are in the rule script, not data; no data change advised |
-| ep05 | longest: 247 s Easy, 187 s Normal | `bosses.json` ep05 `hp` 1800 -> 1500 |
-| ep11, ep17 | 206-242 s, among the longest; ep11 46% and ep17 29% damage on Normal | `bosses.json` ep11 `hp` 2200 -> 2000, ep17 2400 -> 2200 |
-| ep24 | very short: 31 s Easy, 49 s Normal, no damage | `mode.waves[2].light` 4 -> 6 |
-| ep15, ep24b | short: 42-47 s | `mode.waves[2].light` 4 -> 6 (ep15 is a line rule: watch the line health) |
+| ep22 | highest damage: 57% Easy, 70% Normal over 10 runs (3-run medians reached 110%) | ep22 `mode.waves[2].archer` 3 -> 2 |
+| ep16 Hard | 9/10 won; the loss was the place falling | watch only |
+| ep17, ep11 | longest at 209-244 s; Normal damage 38% and 36% | `bosses.json` ep11 `hp` 2200 -> 2000, ep17 2400 -> 2200 |
+| ep13 | 36% damage on Normal (Easy 8%) | ep13 `mode.waves[2].heavy` 3 -> 2 |
+| ep05 | 208 s Easy, 163 s Normal | `bosses.json` ep05 `hp` 1800 -> 1500 |
+| ep00, ep02 Normal | 2/3; the place fell | playtest first; the bot guards places poorly |
+| ep24, ep15, ep24b | short: 36-47 s | `mode.waves[2].light` 4 -> 6 (ep15: watch the line health) |
 
 Many episodes show 0% damage. That is the bot's dodging, not proof that they are too easy, so no change is suggested for it. An older, narrower report is in `docs/balance-report.md`.

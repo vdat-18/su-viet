@@ -273,9 +273,18 @@ func _reward(id: String) -> void:
 		run._float_text(at, Loc.t("gev_merit") % MERIT, UI.GOLD)
 	elif id == "free" and run.army != null and int(run.army.reinforce(1)) > 0:
 		run._float_text(at, Loc.t("gev_ally"), UI.GREEN)
-	elif p.hp > 0.0:  # a downed hero (two players) is not revived by it
-		p.hp = minf(p.max_hp, p.hp + HEAL)
-		run._float_text(at, Loc.t("gev_heal") % int(HEAL), UI.GREEN)
+	else:
+		_heal(p)
+		var coop = run.get("coop")  # two players: both are healed
+		if coop != null and coop.unit != null:
+			_heal(coop.unit)
+
+
+func _heal(u: Unit) -> void:
+	if u.hp <= 0.0:  # a downed hero (two players) is not revived by it
+		return
+	u.hp = minf(u.max_hp, u.hp + HEAL)
+	run._float_text(u.position + Vector2(0, -30), Loc.t("gev_heal") % int(HEAL), UI.GREEN)
 
 
 func _say(text: String, color: Color) -> void:

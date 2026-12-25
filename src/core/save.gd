@@ -10,6 +10,7 @@ var failed := false
 
 const PATH := "user://save.json"  # the original save = profile 1 (see core/profiles.gd)
 const Profiles = preload("res://src/core/profiles.gd")
+const Schema = preload("res://src/core/save_schema.gd")
 var path := PATH  # save file of the active pupil profile
 var d: Dictionary = {}
 var _dirty := false
@@ -77,7 +78,7 @@ func load_profile(p_path: String) -> void:
 	if p is Dictionary:
 		for k in p:
 			d[k] = p[k]
-		had_lang = (p as Dictionary).get("lang") is String
+		had_lang = str((p as Dictionary).get("lang")) in ["vi", "en"]
 	_repair(d)
 	if not had_lang:  # first visit: follow the browser / OS language instead of forcing Vietnamese
 		d["lang"] = "vi" if OS.get_locale_language() in ["vi", ""] else "en"
@@ -167,6 +168,7 @@ func _repair(dd: Dictionary) -> void:
 		if e is Dictionary:
 			cr.append(e)
 	dd["class_results"] = cr
+	Schema.repair(dd)
 	_cap_growth(dd)
 
 

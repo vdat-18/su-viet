@@ -32,16 +32,21 @@ static func _read() -> Dictionary:
 		var seen := {}
 		for e in (p["list"] as Array):
 			if e is Dictionary:
-				var s := int(e.get("slot", 0))
+				var s := _int(e.get("slot"))
 				if s >= 1 and s <= MAX and not seen.has(s):
 					seen[s] = true
 					list.append({"slot": s, "name": clean_name(e["name"] if e.get("name") is String else "")})
 		if not list.is_empty():
 			out["list"] = list
-			var a := int(p.get("active", 1))
+			var a := _int(p.get("active"))
 			out["active"] = a if seen.has(a) else int((list[0] as Dictionary)["slot"])
 			return out
 	return _rebuild(out, true)  # unreadable index: never guess "one pupil", look at the save files that exist
+
+
+## A number from the index file; 0 for anything else.
+static func _int(v: Variant) -> int:
+	return int(v) if (v is int or v is float) else 0
 
 
 ## The index is lost or damaged: rebuild it from the save files on disk so no pupil's slot looks free.

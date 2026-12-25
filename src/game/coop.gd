@@ -19,6 +19,7 @@ var hp_label: Label = null
 var dash_t := 0.0
 var dash_cd := 0.0
 var dash_dir := Vector2.ZERO
+var dodged := false     # perfect dodge already rewarded during this dash
 var atk_cd := 0.0
 var swing_t := 0.0
 var swing_dir := Vector2.RIGHT
@@ -132,7 +133,8 @@ func contact(e: Unit) -> void:
 func hit_by_shot(p) -> bool:
 	if unit == null or p2_down():
 		return false
-	if p.position.distance_to(unit.position) < unit.radius + p.radius:
+	var from: Vector2 = p.position if p.prev == Vector2.INF else p.prev  # the whole step, as for player 1
+	if Geometry2D.get_closest_point_to_segment(unit.position, from, p.position).distance_to(unit.position) < unit.radius + p.radius:
 		var cv: float = run.terrain.cover(unit.position) if run.terrain else 0.0
 		hurt(p.dmg * (1.0 - cv))
 		return true
@@ -140,7 +142,13 @@ func hit_by_shot(p) -> bool:
 
 
 func hurt(dmg: float) -> void:
-	if p2_down() or dash_t > 0.0 or unit.hurt_cd > 0.0 or unit.immune_t > 0.0:
+	if p2_down():
+		return
+	if dash_t > 0.0:  # as for player 1: a dash blocks, and early in it that is a perfect dodge
+		if CL.is_perfect(dash_t) and not dodged:
+			_perfect_dodge()
+		return
+	if unit.hurt_cd > 0.0 or unit.immune_t > 0.0:
 		return
 	unit.hp -= dmg
 	unit.hurt_cd = 0.7
@@ -152,6 +160,22 @@ func hurt(dmg: float) -> void:
 	if unit.hp <= 0.0:
 		unit.hp = 0.0
 		unit.vel = Vector2.ZERO
+
+
+## Counts for the "dodge" skill goal, merit, the results screen and the shared meter. Boons and the counter strike
+## stay player 1's: they act on his own position and weapon.
+func _perfect_dodge() -> void:
+	dodged = true
+	if run.bot:
+		print("BOT coop perfect_dodge")
+	run.run_merit += 1
+	run.perfect_dodges += 1
+	run._gain_meter(float(CL.GAIN["dodge"]))
+	if run.side != null:
+		run.side.on_perfect_dodge()
+	run._float_text(unit.position + Vector2(-30, -40), Loc.t("perfect_dodge"), UI.GOLD)
+	run._particle(unit.position, Color(1.0, 0.9, 0.4, 1.0), 10)
+	Sfx.play("perfect_dodge")
 
 
 # ---------------------------------------------------------------- per frame
@@ -260,6 +284,7 @@ func _drive(delta: float) -> void:
 		if bool(inp["dash"]) and dash_cd <= 0.0:
 			dash_dir = (mv if mv.length() > 0.2 else Vector2.RIGHT.rotated(unit.heading)).normalized()
 			dash_t = 0.2
+			dodged = false
 			dash_cd = 1.1 * float(run.mods["dash_cd"])
 			Sfx.play("dash")
 	unit.position += unit.vel * delta

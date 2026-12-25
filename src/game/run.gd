@@ -233,6 +233,9 @@ var ui: Control
 var hud_phase: Label
 var hud_tb: Control              # the phase panel (top centre): toasts go under it
 var hud_hint: Label
+var hud_hint_plate: PanelContainer   # touch screens: the hint has its own plate under the phase panel
+var hud_top: PanelContainer         # health / merit plate, top left
+var wave_hint := true               # the generic wave hint: first wave of the first two battles only
 var hud_hp: ProgressBar
 var hud_tide: ProgressBar
 var hud_stakes: Label
@@ -1224,7 +1227,7 @@ func _update_tutorial(delta: float) -> void:
 			if dash_t > 0.0:
 				tut = -1
 				Save.mark_seen("tutorial_controls")
-				Fx.main.toast(Loc.t("tut_done"), UI.GREEN)
+				Fx.main.toast(Loc.t("tut_done_t" if hud_touchy else "tut_done"), UI.GREEN)
 				_drop_scroll(Vector2.ZERO)
 
 
@@ -2116,7 +2119,7 @@ func _update_enemies(delta: float) -> void:
 				desired = Vector2(sin(e.ai_t * 2.2 + e.position.x * 0.01) * 0.3, 1.0).normalized() * spd * 0.55
 			if unseen and not e.is_boss:
 				desired *= 0.35  # lost sight of the hero in the forest / reeds: they hesitate
-			if squads:
+			if squads and (routing or e.foe != "charger"):  # a charger breaks ranks to reach lunge range
 				desired = squads.steer(e, desired, delta)
 			if rule and rule.has_method("enemy_desired"):
 				desired = rule.enemy_desired(e, desired, delta)
@@ -2509,7 +2512,8 @@ func _damage_enemy(e: Unit, dmg: float, from_ally := false, amb := false, info: 
 	e.hp -= d
 	e.flash = 1.0
 	e.squash_t = CL.SQUASH_TIME
-	if not e.is_boss and (e.kind == "light" or e.kind == "archer") and (finisher or src == "melee" or src == "special"):
+	if not e.is_boss and (e.kind == "light" or e.kind == "archer") and (finisher or src == "melee" or src == "special") \
+			and not (e.foe == "charger" and src == "arrow"):  # braced: arrows do not stop its warning or lunge
 		e.stagger_t = maxf(e.stagger_t, CL.STAGGER)
 		e.wind_t = 0.0
 	if not from_ally and not proc:
@@ -3050,6 +3054,7 @@ func _build_hud() -> void:
 	hud.add_child(ui)
 	var touchy: bool = bool(Save.get_v("touch", false)) or DisplayServer.is_touchscreen_available()
 	hud_touchy = touchy
+	wave_hint = int(Save.get_v("wins", 0)) + int(Save.get_v("deaths", 0)) < 2  # finished battles so far
 	# top bar: lacquer plate with health, merit and stakes
 	var top := VBoxContainer.new()
 	top.add_theme_constant_override("separation", 6)
@@ -3102,6 +3107,7 @@ func _build_hud() -> void:
 		row.add_child(n)
 	var top_plate := HudSkin.plate(top)
 	top_plate.position = Vector2(12, 8)
+	hud_top = top_plate
 	ui.add_child(top_plate)
 	# tide gauge (top centre)
 	var tb := VBoxContainer.new()
@@ -3130,22 +3136,30 @@ func _build_hud() -> void:
 	tut_vb.add_child(tut_lbl)
 	var tut_skip := UI.button(Loc.t("tut_skip"), func():  # never trap a player in the practice
 		tut = -1
+		if touch:
+			touch.set("tut_step", -1)
 		Save.mark_seen("tutorial_controls"), Vector2(180, 52 if hud_touchy else 44))
 	tut_skip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	HudSkin.button(tut_skip)
 	tut_vb.add_child(tut_skip)
 	tut_box.visible = false
-	hud_hint = UI.label("", 18, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
+	hud_hint = UI.label("", 28 if touchy else 18, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
 	hud_hint.add_theme_color_override("font_outline_color", UI.INK)
 	hud_hint.add_theme_constant_override("outline_size", 6)
 	tb.add_child(hud_phase)
 	if tide_mode:
 		tb.add_child(hud_tide)
-	tb.add_child(hud_hint)
+	if not touchy:
+		tb.add_child(hud_hint)
 	var tb_plate := HudSkin.plate(tb)
 	hud_tb = tb_plate
 	tb_plate.position = Vector2(W * 0.5 - 240, 6)
 	ui.add_child(tb_plate)
+	if touchy:
+		hud_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		hud_hint_plate = HudSkin.plate(hud_hint)
+		hud_hint_plate.visible = false
+		ui.add_child(hud_hint_plate)
 	ui.add_child(tut_box)
 	# boss bar
 	hud_boss_name = UI.label("", 22, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
@@ -3337,6 +3351,8 @@ func _update_hud() -> void:
 		_prev_phase = phase
 		_refresh_phase_label()
 	tut_box.visible = tut >= 0
+	if touch:
+		touch.set("tut_step", tut)  # the control of the current practice step is ringed
 	# controls practice: no dialogue box or Ready button on top of the instructions (the tide waits too)
 	var bark_on := bark_t > 0.0 and tut < 0
 	if bark_panel.visible != bark_on:
@@ -3345,8 +3361,13 @@ func _update_hud() -> void:
 		var ready_on := state == "play" and phase == "prep" and tut < 0
 		if ready_btn.visible != ready_on:
 			ready_btn.visible = ready_on
+	var hinted := hud_hint_plate != null and hud_hint_plate.visible
+	if ready_btn and hud_touchy:  # the Ready button makes room for the hint plate
+		ready_btn.position.y = maxf(136.0, hud_hint_plate.position.y + hud_hint_plate.size.y + 6.0) if hinted and hud_hint_plate != null else 136.0
 	if texts_due and Fx.main != null and Fx.main.get("toast_box") != null:  # toasts go under the phase panel (and the coach)
 		var under := hud_tb.position.y + hud_tb.size.y
+		if hinted:
+			under = hud_hint_plate.position.y + hud_hint_plate.size.y
 		if hud_touchy and tut_box.visible:
 			under = tut_box.position.y + tut_box.size.y
 		elif hud_touchy and ready_btn != null and ready_btn.visible:
@@ -3364,8 +3385,34 @@ func _update_hud() -> void:
 		hud_hint.text = Loc.t("hint_high")
 	elif tide_mode and phase == "ebb":
 		hud_hint.text = Loc.t("hint_ebb") + "  (%ds)" % int(ceil(phase_dur - phase_t))
-	else:
+	elif wave_hint and cycle == 0:
 		hud_hint.text = Loc.t("hint_waves_t") if hud_touchy else Loc.t("hint_waves_k").replace("{key}", _special_key())
+	else:
+		hud_hint.text = ""
+	if hud_hint_plate != null:
+		var shown := hud_hint.text != ""
+		if shown and (texts_due or not hud_hint_plate.visible):
+			_place_hint()
+		hud_hint_plate.visible = shown
+
+
+## Touch hint plate: under the phase panel, right of the minimap, left of the order buttons and the objective panel.
+func _place_hint() -> void:
+	var top := hud_tb.position.y + hud_tb.size.y + 6.0
+	var x0 := 252.0
+	var x1 := W - 204.0
+	var plate := hud_top.size.max(hud_top.get_combined_minimum_size())  # the size may lag a frame behind the health text
+	if hud_top.position.y + plate.y > top:
+		x0 = maxf(x0, hud_top.position.x + plate.x + 8.0)
+	if hud_info.visible and hud_info.position.y + hud_info.size.y > top:
+		x1 = minf(x1, hud_info.position.x - 8.0)
+	var width := minf(640.0, x1 - x0)
+	hud_hint.custom_minimum_size.x = width - 24.0  # the plate's margins
+	hud_hint.size = Vector2(width - 24.0, 0.0)  # wrap at this width before the plate measures the height
+	hud_hint.get_line_count()                   # shape now: a label not yet laid out would report one letter per line
+	hud_hint.update_minimum_size()
+	hud_hint_plate.size = Vector2.ZERO
+	hud_hint_plate.position = Vector2(clampf(W * 0.5 - width * 0.5, x0, x1 - width), top)
 
 
 ## The key the special is really bound to right now (the player may have rebound it).
@@ -3643,6 +3690,8 @@ func _open_upgrades() -> void:
 		_begin_cycle())
 	panel.z_index = MODAL_Z
 	hud_tb.visible = false  # the card title sits where the phase panel is
+	if hud_hint_plate != null:
+		hud_hint_plate.visible = false  # _update_hud (play only) brings it back
 	_boon("decorate_panel", null, [panel, pool, taken, ctx])
 	ui.add_child(panel)
 	modal = panel

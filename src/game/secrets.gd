@@ -130,7 +130,7 @@ func update(delta: float) -> void:
 	if through and not _opening:
 		_opening = true
 		_open.call_deferred()  # after this frame: a quiz or the end of the battle comes first
-	elif not _hinted and p.distance_squared_to(spot) <= HINT_R * HINT_R:
+	elif not _hinted and minf(p.distance_squared_to(spot), _prev2.distance_squared_to(spot)) <= HINT_R * HINT_R:  # either hero
 		_hinted = true
 		run._float_text(spot + Vector2(0, -34), Loc.t("sec_hint"), UI.GOLD)
 

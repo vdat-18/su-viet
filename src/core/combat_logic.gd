@@ -148,13 +148,13 @@ const SHIELD_TURN := 2.4            # rad/s: slow enough to dash round it
 const CHARGE_WIND := 0.6            # line warning (the line stops following for the last AIM_LOCK)
 const CHARGE_TIME := 0.3
 const CHARGE_SPEED := 800.0
-const CHARGE_REACH := 210.0         # starts a charge when its goal is this near
+const CHARGE_REACH := 270.0         # starts a charge when its goal is this near
 const CHARGE_HIT := 2.0             # contact damage during the lunge
 const CHARGE_RECOVER := 1.0
 const RECOVER_MUL := 1.5            # damage taken while recovering
 const CHARGE_COOLDOWN := 3.0        # after the recovery
-const ROLE_HP := {"shield": 1.6, "charger": 1.8}
-const ROLE_SPEED := {"shield": 0.65, "charger": 0.75}
+const ROLE_HP := {"shield": 1.6, "charger": 3.0}      # a charger must live long enough to get its lunge in
+const ROLE_SPEED := {"shield": 0.65, "charger": 1.1}
 
 
 ## The special soldier of wave index `cycle` (0 = first wave): none, then shield bearers and chargers in turn.

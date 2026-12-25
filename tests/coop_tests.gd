@@ -19,7 +19,7 @@ func _initialize() -> void:
 	_loc = root.get_node("Loc")
 	var before := JSON.stringify(_save.d)
 	for t in [test_scale, test_touch, test_move, test_revive, test_team, test_frame, test_tether, test_target, test_nearer, test_bot, test_keymap_defaults,
-			test_keymap_compat, test_keymap_conflict, test_keymap_apply, test_strings, test_p2_hits]:
+			test_keymap_compat, test_keymap_conflict, test_keymap_apply, test_strings, test_p2_hits, test_p2_dodge, test_p2_events]:
 		var errs: Array = []
 		t.call(errs)
 		for m in errs:
@@ -242,7 +242,28 @@ func test_strings(errs: Array) -> void:
 	_eq(errs, K.act_label("attack"), K.text("km_act_attack"), "act_label P1")
 
 
+class StubSide:
+	var n := 0
+	func on_perfect_dodge() -> void:
+		n += 1
+
+
+class StubShot:
+	var position := Vector2.ZERO
+	var prev := Vector2.INF
+	var radius := 9.0
+	var dmg := 10.0
+
+
 class StubRun:
+	var side = StubSide.new()
+	var run_merit := 0
+	var perfect_dodges := 0
+	var meter := 0.0
+	var coop = null
+	var player = null
+	func _gain_meter(v: float) -> void:
+		meter += v
 	const WEAPONS := {"cheo": {"melee": true, "rate": 0.5, "dmg": 10.0}}
 	const HELPER_DMG := 0.5
 	var weapon := "cheo"
@@ -285,4 +306,57 @@ func test_p2_hits(errs: Array) -> void:
 	co.contact(foe)
 	_eq(errs, me.hp, 70.0, "lunge contact is doubled")
 	for n in [co, me, foe]:
+		n.free()
+
+
+## A dash early enough counts as a perfect dodge for player 2 too, once per dash; fast shots do not tunnel.
+func test_p2_dodge(errs: Array) -> void:
+	var co: Node2D = load("res://src/game/coop.gd").new()
+	var run := StubRun.new()
+	var me = load("res://src/game/unit.gd").new()
+	co.run = run
+	co.unit = me
+	me.hp = 100.0
+	me.radius = 22.0
+	co.dash_t = 0.2
+	co.hurt(10.0)
+	co.hurt(10.0)
+	_eq(errs, me.hp, 100.0, "dash blocks")
+	_eq(errs, [run.side.n, run.perfect_dodges, run.run_merit], [1, 1, 1], "one perfect dodge per dash")
+	if run.meter <= 0.0:
+		errs.append("the dodge fills the shared meter")
+	co.dodged = false
+	co.dash_t = 0.01
+	co.hurt(10.0)
+	_eq(errs, run.side.n, 1, "late dash only blocks")
+	co.dash_t = 0.0
+	var shot := StubShot.new()
+	shot.prev = Vector2(-60, 0)
+	shot.position = Vector2(60, 0)
+	_eq(errs, co.hit_by_shot(shot), true, "shot hits along its step")
+	_eq(errs, me.hp, 90.0, "shot damage")
+	for n in [co, me]:
+		n.free()
+
+
+## An event's heal reaches both standing heroes and revives nobody.
+func test_p2_events(errs: Array) -> void:
+	var ev: Node2D = load("res://src/game/events.gd").new()
+	var co: Node2D = load("res://src/game/coop.gd").new()
+	var run := StubRun.new()
+	var one = load("res://src/game/unit.gd").new()
+	var two = load("res://src/game/unit.gd").new()
+	for u in [one, two]:
+		u.max_hp = 100.0
+		u.hp = 40.0
+	run.player = one
+	co.unit = two
+	run.coop = co
+	ev.run = run
+	ev._reward("cart")
+	_eq(errs, [one.hp, two.hp], [65.0, 65.0], "both healed")
+	one.hp = 0.0
+	ev._reward("cart")
+	_eq(errs, [one.hp, two.hp], [0.0, 90.0], "downed hero is not revived")
+	for n in [ev, co, one, two]:
 		n.free()

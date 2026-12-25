@@ -13,6 +13,12 @@ var special_ready := false:          # run.gd: the meter is full
 			queue_redraw()
 var show_stake := true
 var gate := Callable()               # run.gd: false while no battle input is wanted (modal, pause, intro)
+var tut_step := -1:                  # run.gd: controls practice (0 move, 1 attack, 2 dash, -1 off); that control is ringed
+	set(v):
+		if v != tut_step:
+			tut_step = v
+			_update_ring()
+var ring: Ring = null
 
 var _stick_id := -1
 var _stick_origin := Vector2.ZERO
@@ -24,16 +30,56 @@ const SafeArea := preload("res://src/core/safe_area.gd")
 const Keymap := preload("res://src/core/keymap.gd")
 const MIN_PX := 96.0  # smallest button diameter on the real screen, whatever the window size
 const MAX_R := 100.0
+const Access := preload("res://src/core/access.gd")
+
+
+## The practice highlight: drawn once, then only moved and scaled.
+class Ring extends Node2D:
+	var r := 0.0:
+		set(v):
+			if not is_equal_approx(v, r):
+				r = v
+				queue_redraw()
+
+	func _draw() -> void:
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 48, UI.INK, 13.0)
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 48, Color(1.0, 0.85, 0.3), 7.0)
 
 
 func _ready() -> void:
 	UI.full(self)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_update_ring()
 	# touch drives these actions; stop emulated mouse clicks from also firing them
 	for a in ["attack", "stake"]:
 		for e in InputMap.action_get_events(a):
 			if e is InputEventMouseButton:
 				InputMap.action_erase_event(a, e)
+
+
+func _update_ring() -> void:
+	set_process(tut_step >= 0)
+	if tut_step >= 0 and ring == null:
+		ring = Ring.new()
+		add_child(ring)
+	if ring != null:
+		ring.visible = tut_step >= 0
+		if tut_step >= 0:
+			_process(0.0)
+
+
+func _process(_delta: float) -> void:
+	if tut_step < 0 or ring == null:
+		return
+	if tut_step == 0:
+		ring.position = _stick_origin if _stick_id != -1 else _stick_home()
+		ring.r = 102.0
+	else:
+		var b := _btn("attack" if tut_step == 1 else "dash")
+		ring.position = Vector2(b.x, b.y)
+		ring.r = b.z + 10.0
+	var s := 1.0 if Access.reduce_motion() else 1.0 + 0.06 * sin(Time.get_ticks_msec() * 0.007)
+	ring.scale = Vector2(s, s)
 
 
 func _size_v() -> Vector2:
