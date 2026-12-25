@@ -1,5 +1,5 @@
 {
  "foe_guard_break": {"vi": "Phá khiên!", "en": "Guard broken!"},
  "foe_tip_shield": {"vi": "Lính cầm khiên (cách chơi trong game): đừng bắn thẳng mặt. Đánh sau lưng, đòn kết liễu, lướt đánh hoặc Tuyệt kỹ sẽ phá khiên.", "en": "Shield bearer (game mechanic): don't shoot it head-on. A rear hit, finisher, dash strike or Special breaks the guard."},
- "foe_tip_charger": {"vi": "Lính xung phong (cách chơi trong game): thấy vạch đỏ thì tránh sang bên. Lao xong nó đứng thở, đánh vào sẽ đau hơn.", "en": "Charger (game mechanic): step aside from the red line. After the lunge it stands open and takes more damage."}
+ "foe_tip_charger": {"vi": "Lính xung phong (cách chơi trong game): thấy vạch đỏ thì tránh sang bên. Lao xong nó đứng thở, đánh lúc này gây sát thương nhiều hơn.", "en": "Charger (game mechanic): step aside from the red line. After the lunge it stands open and takes more damage."}
 }

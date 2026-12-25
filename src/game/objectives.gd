@@ -232,9 +232,13 @@ func _place_folk() -> void:
 
 func _update_folk(delta: float) -> void:
 	var pl = run.player
+	var p2 = run.coop.unit if run.coop != null else null
+	if p2 != null and p2.hp <= 0.0:
+		p2 = null
 	for f in folk:
 		if not f["saved"]:
-			if is_instance_valid(pl) and pl.position.distance_to(f["p"]) < pl.radius + TOUCH_R:
+			if is_instance_valid(pl) and pl.position.distance_to(f["p"]) < pl.radius + TOUCH_R \
+					or p2 != null and p2.position.distance_to(f["p"]) < p2.radius + TOUCH_R:
 				f["saved"] = true
 				got += 1
 				run._float_text(f["p"] + Vector2(0, -50), _t("side_saved_one") % [got, n], UI.GREEN)

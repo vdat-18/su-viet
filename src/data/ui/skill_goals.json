@@ -5,7 +5,7 @@
  "skg_finisher": {"vi": "Hạ %d địch bằng đòn kết liễu", "en": "Defeat %d enemies with finisher blows"},
  "skg_snag": {"vi": "Cho %d thuyền địch mắc cọc cùng lúc", "en": "Hold %d enemy boats on the stakes at once"},
  "skg_hud_dodge": {"vi": "Né hoàn hảo: %d/%d", "en": "Perfect dodges: %d/%d"},
- "skg_hud_finisher": {"vi": "Đòn kết liễu: %d/%d", "en": "Finisher kills: %d/%d"},
+ "skg_hud_finisher": {"vi": "Hạ bằng đòn kết liễu: %d/%d", "en": "Finisher kills: %d/%d"},
  "skg_hud_snag": {"vi": "Thuyền mắc cọc cùng lúc: %d/%d", "en": "Boats held at once: %d/%d"},
  "skg_mark_new": {"vi": "Dấu kỹ năng mới cho trận này", "en": "New skill mark for this battle"}
 }

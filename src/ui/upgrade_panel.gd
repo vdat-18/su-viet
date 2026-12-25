@@ -15,12 +15,17 @@ var opening := false
 var rerolls := 0
 var reroll_cb := Callable()      # () -> Array: new choices, [] when none are left
 var touchy := false              # run.gd: phone / tablet
+var ask_risk := false            # run.gd: after the card, ask steady or bold for the coming wave
+var bold := false                # the answer (read in the "picked" handler)
+var bold_merit := 0
 var _guard_until := 0            # 0 once keys and gamepad may pick
 var _big := 1.0                  # card font factor on small screens
 var _key_down := -1              # number key pressed after the guard
 
 var _cards: HBoxContainer
 var _reroll_btn: Button
+var _risk: HBoxContainer         # the second step, once a card is taken
+var _taken_card: Dictionary = {}
 
 
 func _ready() -> void:
@@ -68,6 +73,9 @@ func _process(_delta: float) -> void:
 	if Time.get_ticks_msec() < _guard_until or _held():
 		return
 	_guard_until = 0
+	if _risk != null:
+		(_risk.get_child(0) as Button).grab_focus()
+		return
 	var fo := get_viewport().gui_get_focus_owner()
 	if (fo == null or not is_ancestor_of(fo)) and _cards.get_child_count() > 0:
 		(_cards.get_child(0).find_child("Take", true, false) as Button).grab_focus()
@@ -85,15 +93,72 @@ func _input(event: InputEvent) -> void:
 	var i := [KEY_1, KEY_2, KEY_3].find(k.physical_keycode)
 	if i < 0:
 		i = [KEY_KP_1, KEY_KP_2, KEY_KP_3].find(k.physical_keycode)
-	if i < 0 or i >= choices.size():
+	if i < 0 or i >= (2 if _risk != null else choices.size()):
 		return
 	get_viewport().set_input_as_handled()
 	if k.pressed:
 		_key_down = i
 	elif _key_down == i:
-		_guard_until = 9223372036854775807  # one pick only
-		set_process(false)
-		picked.emit(choices[i])
+		_key_down = -1
+		if _risk != null:
+			risk_pick(i == 1)
+		else:
+			_take(choices[i])
+
+
+func _take(u: Dictionary) -> void:
+	if not ask_risk:
+		_done(u)
+	elif _risk == null:
+		_show_risk(u)
+
+
+func _done(u: Dictionary) -> void:
+	_guard_until = 9223372036854775807  # one pick only
+	set_process(false)
+	picked.emit(u)
+
+
+## Step two. The same input guard again, so a double press or tap on "Take" cannot choose unseen. No time limit.
+func _show_risk(u: Dictionary) -> void:
+	_taken_card = u
+	_key_down = -1
+	_guard_until = Time.get_ticks_msec() + GUARD_MS
+	get_viewport().gui_release_focus()
+	var vb := _cards.get_parent()
+	for n: Control in vb.get_children():
+		n.visible = false
+	var t := UI.label(Loc.t("risk_title"), 38, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
+	t.add_theme_color_override("font_outline_color", UI.INK)
+	t.add_theme_constant_override("outline_size", 10)
+	vb.add_child(t)
+	_risk = HBoxContainer.new()
+	_risk.add_theme_constant_override("separation", 24)
+	_risk.alignment = BoxContainer.ALIGNMENT_CENTER
+	vb.add_child(_risk)
+	for b: Button in [UI.button(Loc.t("risk_steady"), risk_pick.bind(false), Vector2(440, 150)),
+			UI.button(Loc.t("risk_bold").replace("{merit}", str(bold_merit)), risk_pick.bind(true), Vector2(440, 150))]:
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.add_theme_font_size_override("font_size", _fs(22))
+		_risk.add_child(b)
+	if Loc.bilingual:  # the other language small under its button: both in one button read as one block
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 24)
+		row.alignment = BoxContainer.ALIGNMENT_CENTER
+		vb.add_child(row)
+		for key in ["risk_steady", "risk_bold"]:
+			var text := Loc.pick(Loc._ui.get(key, key), Loc.other()).replace("{merit}", str(bold_merit))
+			var l := UI.label(text, _fs(17), UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
+			l.custom_minimum_size = Vector2(440, 0)
+			row.add_child(l)
+	set_process(true)
+
+
+func risk_pick(take_bold: bool) -> void:
+	if Time.get_ticks_msec() < _guard_until:
+		return
+	bold = take_bold
+	_done(_taken_card)
 
 
 func _fs(size: int) -> int:
@@ -173,7 +238,7 @@ func _card(u: Dictionary) -> Control:
 		vb.add_child(UI.label(Loc.t("boon_feeds") % names, _fs(17), UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
 	if not tags.is_empty():
 		vb.add_child(UI.label(_bi("boon_mechanic"), _fs(14), Color(UI.INK, 0.75), HORIZONTAL_ALIGNMENT_CENTER))
-	var take := UI.button(Loc.t("btn_take"), func(): picked.emit(u))
+	var take := UI.button(Loc.t("btn_take"), _take.bind(u))
 	take.name = "Take"
 	vb.add_child(take)
 	return pn

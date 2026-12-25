@@ -219,7 +219,8 @@ func spares_target() -> bool:
 ## Movement and attacks while the ship is free; returns its velocity.
 func think(e, delta: float, goal: Node2D) -> Vector2:
 	if spares_target() and run.get("target") != null and goal == run.get("target"):
-		goal = run.player
+		var co: Variant = run.get("coop")
+		goal = co.pick_goal(e) if co != null else run.player  # never a downed hero while the other stands
 	if e.is_stuck():
 		return Vector2.ZERO
 	var to: Vector2 = goal.position - e.position
@@ -487,9 +488,10 @@ func _start_move(e: Unit, goal: Node2D, dist: float) -> void:
 	_lock_aim(e, goal)
 	match move:
 		"rain":
-			rain[0] = run.player.position
+			var at: Vector2 = _hero().position
+			rain[0] = at
 			for i in range(1, rain.size()):
-				var q: Vector2 = run.player.position + Vector2.from_angle(TAU * i / 3.0 + rng.randf() * 1.5) * rng.randf_range(150.0, 260.0)
+				var q: Vector2 = at + Vector2.from_angle(TAU * i / 3.0 + rng.randf() * 1.5) * rng.randf_range(150.0, 260.0)
 				rain[i] = Vector2(clampf(q.x, 60.0, run.WW - 60.0), clampf(q.y, _y_lo() + 30.0, _y_hi() - 30.0))
 		"burst":
 			gap_center = rng.randf() * TAU
@@ -578,6 +580,14 @@ func opening() -> bool:
 	return (state == "recover" or state == "stagger") and t_full >= OPENING_MIN - 0.001 and t > 0.0
 
 
+## The hero that moves are aimed around: player 1, or player 2 while player 1 is down.
+func _hero() -> Node2D:
+	var co: Variant = run.get("coop")
+	if co != null and co.unit != null and run.player.hp <= 0.0 and co.unit.hp > 0.0:
+		return co.unit
+	return run.player
+
+
 ## Both heroes standing in a warned circle are hit.
 func _hurt_in(at: Vector2, r: float, dmg: float) -> void:
 	var d := dmg * float(run.dm.get("damage", 1.0)) * (HELPER_DMG if run.helper else 1.0)
@@ -627,7 +637,7 @@ func _snag_burst(e: Unit, delta: float) -> void:
 	if snag_t <= 0.0:
 		snag_warn = Moves.warn_time("burst", run.diff == "easy")
 		snag_t = Moves.SNAG_BURST_EVERY - snag_warn
-		gap_center = (run.player.position - e.position).angle() + rng.randf_range(-1.4, 1.4)
+		gap_center = (_hero().position - e.position).angle() + rng.randf_range(-1.4, 1.4)
 
 
 func _ram_stakes(e: Unit) -> void:

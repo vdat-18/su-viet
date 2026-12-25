@@ -118,15 +118,38 @@ func on_kill(e: Unit, _from_ally := false) -> void:
 	_reward(e.position)
 
 
-## A reroll when the hero is healthy and boon cards are on; otherwise a heal.
+## A reroll when every standing hero is healthy and boon cards are on; otherwise a heal for each standing hero.
 func _reward(at: Vector2) -> void:
 	var p: Unit = run.player
-	if run.boons != null and p.hp > p.max_hp * 0.7:
+	var p2: Unit = run.coop.unit if run.coop != null else null
+	if run.boons != null and (p.hp > 0.0 or p2 != null) and not _needs_heal(p) and not _needs_heal(p2):
 		run.boons.rerolls_left += 1
 		run._float_text(at + Vector2(0, -40), Loc.t("el_reroll"), UI.GOLD)
-	elif p.hp > 0.0:  # a downed hero (two players) is not revived by it
-		p.hp = minf(p.max_hp, p.hp + HEAL)
-		run._float_text(p.position + Vector2(0, -30), Loc.t("el_heal") % int(HEAL), UI.GREEN)
+		return
+	_heal(p)
+	_heal(p2)
+
+
+func _needs_heal(u: Unit) -> bool:
+	return u != null and u.hp > 0.0 and u.hp <= u.max_hp * 0.7
+
+
+func _heal(u: Unit) -> void:
+	if u == null or u.hp <= 0.0:  # a downed hero (two players) is not revived by it
+		return
+	u.hp = minf(u.max_hp, u.hp + HEAL)
+	run._float_text(u.position + Vector2(0, -30), Loc.t("el_heal") % int(HEAL), UI.GREEN)
+
+
+## Where the fire circle is aimed: player 1, or with two players the standing hero nearer to the champion.
+func _aim_at() -> Vector2:
+	var p: Unit = run.player
+	var co = run.coop
+	if co == null or co.unit == null or co.unit.hp <= 0.0:
+		return p.position
+	if p.hp <= 0.0 or champ.position.distance_squared_to(co.unit.position) < champ.position.distance_squared_to(p.position):
+		return co.unit.position
+	return p.position
 
 
 func update(delta: float) -> void:
@@ -170,10 +193,10 @@ func _fire(delta: float) -> void:
 		return
 	fire_cd -= delta
 	if fire_cd <= 0.0 and champ.spawn_t <= 0.0 and not champ.is_stuck() and not champ.retreating \
-			and champ.position.distance_to(run.player.position) < FIRE_RANGE:
+			and champ.position.distance_to(_aim_at()) < FIRE_RANGE:
 		fire_cd = FIRE_EVERY
 		fire_t = FIRE_WARN
-		fire_at = run.player.position  # fixed once shown: walk or dash out of it
+		fire_at = _aim_at()  # fixed once shown: walk or dash out of it
 		Sfx.play("windup")
 		queue_redraw()
 

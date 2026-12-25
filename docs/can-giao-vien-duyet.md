@@ -1,6 +1,6 @@
 # Cần giáo viên duyệt
 
-Các dòng chữ người chơi nhìn thấy, do AI soạn nháp, thêm sau bản `34b674e` (đến ngày 2026-12-25). Tất cả đều **chưa được giáo viên duyệt**. Tổng: 196 dòng.
+Các dòng chữ người chơi nhìn thấy, do AI soạn nháp, thêm sau bản `34b674e` (đến ngày 2026-12-25). Tất cả đều **chưa được giáo viên duyệt**. Tổng: 219 dòng.
 
 Cách ghi: đánh dấu ngay sau câu nếu cần sửa. Nhãn là một trong: sử thật, truyền thuyết/còn tranh cãi, hư cấu, hoặc luật chơi (không phải sử).
 
@@ -100,6 +100,8 @@ Không nằm trong bảng này: chữ của các trò bài chòi, cờ gánh, tr
 | `bm_beast_phase3` | Con hổ càng hung dữ! | The tiger turns wilder! | Luật chơi (thiết kế game) | Rõ nghĩa, VI và EN khớp |
 | `bm_beast_phase3_sub` | Né trước, đánh sau | Dodge first, strike after | Luật chơi (thiết kế game) | Rõ nghĩa, VI và EN khớp |
 | `bm_beast_bark` | Đừng vội. Thấy vùng đỏ thì né, chờ con hổ thở dốc rồi hãy đánh! | No hurry. Dodge the red areas, and strike when the tiger is out of breath! | Luật chơi (thiết kế game) | Rõ nghĩa, VI và EN khớp |
+| `bm_land_phase3` | Trận chiến quyết liệt! | The fight turns fierce! | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+| `bm_general_phase3` | Trận chiến quyết liệt! | The fight turns fierce! | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
 
 ### `src/data/ui/combat.json`
 
@@ -162,6 +164,8 @@ Không nằm trong bảng này: chữ của các trò bài chòi, cờ gánh, tr
 |---|---|---|---|---|
 | `goal_easy` | Nếu muốn, hãy thử riêng trận này ở mức Dễ. Cài đặt của bạn vẫn giữ nguyên. | If you like, try just this battle on Easy. Your setting stays as it is. | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
 | `goal_btn_easy` | Chơi trận này mức Dễ | Play this one on Easy | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+| `goal_next_hard` | Thử mức Khó (thưởng thêm 10% công trạng). | Try Hard (10% more merit). | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+| `goal_next_hero` | Thử mức Anh hùng (thưởng thêm 25% công trạng). | Try Hero (25% more merit). | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
 
 ### `src/data/ui/keymap.json`
 
@@ -175,7 +179,7 @@ Không nằm trong bảng này: chữ của các trò bài chòi, cờ gánh, tr
 | Khóa | Tiếng Việt | English | Nhãn | Cần kiểm tra |
 |---|---|---|---|---|
 | `lm_records` | Thẻ sử bạn vừa nhặt được | History cards you picked up | Giao diện | Đứng trên cả thẻ truyền thuyết/hư cấu (mỗi thẻ có nhãn riêng) |
-| `lm_look_again` | Xem lại câu chưa đúng | Look again | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+| `lm_look_again` | Xem lại câu chưa đúng | Look again at what you missed | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
 
 ### `src/data/ui/loss_voices.json`
 
@@ -294,6 +298,45 @@ Không nằm trong bảng này: chữ của các trò bài chòi, cờ gánh, tr
 | `vd_t_btn` | nút %s | the %s button | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
 | `vd_t_dash_then` | nút %s rồi nút %s | the %s button, then %s | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
 | `vd_dash_then` | %s rồi %s | %s, then %s | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+
+### `src/data/ui/easy.json`
+
+| Khóa | Tiếng Việt | English | Nhãn | Cần kiểm tra |
+|---|---|---|---|---|
+| `tut_move_t` | Tập 1/3: kéo ngón tay trên vòng tròn điều khiển để di chuyển. | Practice 1/3: drag your thumb on the move circle to move. | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+| `tut_attack_t` | Tập 2/3: chạm nút đánh. Còn {n} đòn. | Practice 2/3: tap the attack button. {n} swings left. | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+| `tut_done_t` | Tốt lắm! Trận đánh bắt đầu. Chạm nút II để tạm dừng. | Well done! The battle begins. Tap II to pause. | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+
+### `src/data/ui/foes.json`
+
+| Khóa | Tiếng Việt | English | Nhãn | Cần kiểm tra |
+|---|---|---|---|---|
+| `foe_guard_break` | Phá khiên! | Guard broken! | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+| `foe_tip_shield` | Lính cầm khiên (cách chơi trong game): đừng bắn thẳng mặt. Đánh sau lưng, đòn kết liễu, lướt đánh hoặc Tuyệt kỹ sẽ phá khiên. | Shield bearer (game mechanic): don't shoot it head-on. A rear hit, finisher, dash strike or Special breaks the guard. | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+| `foe_tip_charger` | Lính xung phong (cách chơi trong game): thấy vạch đỏ thì tránh sang bên. Lao xong nó đứng thở, đánh lúc này gây sát thương nhiều hơn. | Charger (game mechanic): step aside from the red line. After the lunge it stands open and takes more damage. | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+
+### `src/data/ui/skill_goals.json`
+
+| Khóa | Tiếng Việt | English | Nhãn | Cần kiểm tra |
+|---|---|---|---|---|
+| `skg_pick` | Chọn một mục tiêu phụ (thử thách trong trò chơi): | Pick one side goal (a game challenge): | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+| `skg_note` | Đạt được và thắng trận: thêm 15 công trạng. | Do it and win: +15 merit. | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+| `skg_dodge` | Né hoàn hảo %d lần | Make %d perfect dodges | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+| `skg_finisher` | Hạ %d địch bằng đòn kết liễu | Defeat %d enemies with finisher blows | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+| `skg_snag` | Cho %d thuyền địch mắc cọc cùng lúc | Hold %d enemy boats on the stakes at once | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+| `skg_hud_dodge` | Né hoàn hảo: %d/%d | Perfect dodges: %d/%d | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+| `skg_hud_finisher` | Hạ bằng đòn kết liễu: %d/%d | Finisher kills: %d/%d | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+| `skg_hud_snag` | Thuyền mắc cọc cùng lúc: %d/%d | Boats held at once: %d/%d | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+| `skg_mark_new` | Dấu kỹ năng mới cho trận này | New skill mark for this battle | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+
+### `src/data/ui/risk.json`
+
+| Khóa | Tiếng Việt | English | Nhãn | Cần kiểm tra |
+|---|---|---|---|---|
+| `risk_title` | Đợt tới đánh thế nào? | How will you meet the next wave? | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+| `risk_steady` | Vững vàng / Đợt địch như thường | Steady / The usual wave | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+| `risk_bold` | Liều lĩnh / Địch đông hơn khoảng 40% / Qua được đợt: +{merit} công trạng và một thẻ hiếm hoặc thẻ kết hợp | Bold / About 40% more enemies / Get through it: +{merit} merit and a rare or duo card | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
+| `risk_won` | Liều lĩnh thành công: +%d công trạng! | The bold way paid off: +%d merit! | Luật chơi / giao diện | Rõ nghĩa, VI và EN khớp |
 
 ### `src/data/commanders.json`
 

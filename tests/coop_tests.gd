@@ -19,7 +19,7 @@ func _initialize() -> void:
 	_loc = root.get_node("Loc")
 	var before := JSON.stringify(_save.d)
 	for t in [test_scale, test_touch, test_move, test_revive, test_team, test_frame, test_tether, test_target, test_nearer, test_bot, test_keymap_defaults,
-			test_keymap_compat, test_keymap_conflict, test_keymap_apply, test_strings, test_p2_hits, test_p2_dodge, test_p2_events]:
+			test_keymap_compat, test_keymap_conflict, test_keymap_apply, test_strings, test_p2_hits, test_p2_dodge, test_p2_events, test_p2_boss, test_p2_rescue]:
 		var errs: Array = []
 		t.call(errs)
 		for m in errs:
@@ -274,6 +274,9 @@ class StubRun:
 	var terrain = null
 	var enemies: Array = []
 	var from := Vector2.ZERO
+	var target = null
+	var rule = null
+	var tide_mode := false
 	func _damage_enemy(_e, _d, _a, _b, _i, from_dir := Vector2.ZERO) -> void:
 		from = from_dir
 	func _float_text(_p, _s, _c) -> void:
@@ -359,4 +362,60 @@ func test_p2_events(errs: Array) -> void:
 	ev._reward("cart")
 	_eq(errs, [one.hp, two.hp], [0.0, 90.0], "downed hero is not revived")
 	for n in [ev, co, one, two]:
+		n.free()
+
+
+## A flagship boss turns to player 2 while player 1 is down.
+func test_p2_boss(errs: Array) -> void:
+	var boss: Node2D = load("res://src/game/flagship_boss.gd").new()
+	var co: Node2D = load("res://src/game/coop.gd").new()
+	var run := StubRun.new()
+	var one = load("res://src/game/unit.gd").new()
+	var two = load("res://src/game/unit.gd").new()
+	var foe = load("res://src/game/unit.gd").new()
+	for u in [one, two]:
+		u.hp = 100.0
+	one.position = Vector2(-900, 0)
+	two.position = Vector2(900, 0)
+	foe.speed = 100.0
+	run.player = one
+	run.target = load("res://src/game/unit.gd").new()
+	co.run = run
+	co.unit = two
+	run.coop = co
+	boss.run = run
+	boss.cfg = {"moves": ["ram"]}
+	boss.land = true
+	_eq(errs, boss._hero(), one, "player 1 while standing")
+	one.hp = 0.0
+	_eq(errs, boss._hero(), two, "player 2 while player 1 is down")
+	var v: Vector2 = boss.think(foe, 0.1, run.target)
+	if v.x <= 0.0:
+		errs.append("the boss walks to the standing hero: %s" % str(v))
+	for n in [boss, co, one, two, foe, run.target]:
+		n.free()
+
+
+## Player 2 can reach a villager; a downed player 2 cannot.
+func test_p2_rescue(errs: Array) -> void:
+	var side: Node2D = load("res://src/game/objectives.gd").new()
+	var co: Node2D = load("res://src/game/coop.gd").new()
+	var run := StubRun.new()
+	var one = load("res://src/game/unit.gd").new()
+	var two = load("res://src/game/unit.gd").new()
+	two.position = Vector2(500, 0)
+	two.radius = 22.0
+	run.player = one
+	co.unit = two
+	run.coop = co
+	side.run = run
+	side.n = 1
+	side.folk = [{"p": Vector2(500, 0), "safe": Vector2.ZERO, "saved": false, "t": 0.0, "ph": 0.0}]
+	two.hp = 0.0
+	side._update_folk(0.1)
+	_eq(errs, side.got, 0, "a downed player 2 saves nobody")
+	two.hp = 50.0
+	side._update_folk(0.1)
+	_eq(errs, side.got, 1, "player 2 saves the villager")
+	for n in [side, co, one, two]:
 		n.free()

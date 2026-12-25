@@ -31,7 +31,7 @@ func _initialize() -> void:
 	await process_frame
 	E = load("res://src/game/elites.gd")
 	U = load("res://src/game/unit.gd")
-	for t: Callable in [test_one_per_eligible_wave, test_guarded_swift, test_drummer, test_firebrand, test_reward, test_strings]:
+	for t: Callable in [test_one_per_eligible_wave, test_guarded_swift, test_drummer, test_firebrand, test_reward, test_two_players, test_strings]:
 		var errs: Array = t.call()
 		for m in errs:
 			_fail += 1
@@ -214,6 +214,48 @@ func test_reward() -> Array:
 		if run.player.hp != c[2] or boons.rerolls_left != c[3]:
 			e.append("case %s: hp %s rerolls %d" % [c, run.player.hp, boons.rerolls_left])
 		run.free()
+	return e
+
+
+func test_two_players() -> Array:
+	var e: Array = []
+	var co = _script("extends RefCounted\nvar unit = null\nvar hurts := 0.0\nfunc hurt(d): hurts += d\n").new()
+	var boons = _script(FAKE_BOONS).new()
+	# [P1 hp, P2 hp, boons on, P1 after, P2 after, rerolls]
+	for c in [[40.0, 40.0, false, 65.0, 65.0, 0], [100.0, 40.0, true, 100.0, 65.0, 0], [0.0, 40.0, true, 0.0, 65.0, 0],
+			[40.0, 0.0, false, 65.0, 0.0, 0], [100.0, 90.0, true, 100.0, 90.0, 1], [0.0, 90.0, true, 0.0, 90.0, 1]]:
+		var m := _make()
+		var run = m[0]
+		boons.rerolls_left = 0
+		run.boons = boons if c[2] else null
+		co.unit = _unit(run, "player2", Vector2(50, 0))
+		run.coop = co
+		run.player.hp = c[0]
+		co.unit.hp = c[1]
+		m[1]._reward(Vector2.ZERO)
+		if run.player.hp != c[3] or co.unit.hp != c[4] or boons.rerolls_left != c[5]:
+			e.append("case %s: %s %s %d" % [c, run.player.hp, co.unit.hp, boons.rerolls_left])
+		run.free()
+	var m2 := _make()
+	var run2 = m2[0]
+	var el = m2[1]
+	co.unit = _unit(run2, "player2", Vector2(1000, 0))
+	run2.coop = co
+	var f = _unit(run2, "archer", Vector2(800, 0))
+	el.promote(f, "firebrand")
+	el.update(2.1)
+	if el.fire_t <= 0.0 or el.fire_at != co.unit.position:
+		e.append("the circle goes for the nearer hero, player 2")
+	el.update(E.FIRE_WARN + 0.1)
+	if not is_equal_approx(co.hurts, E.FIRE_DMG) or run2.hurt != 0.0:
+		e.append("player 2 burns: %s %s" % [co.hurts, run2.hurt])
+	f.position = Vector2(100, 0)
+	run2.player.hp = 0.0
+	f.position = Vector2(600, 0)
+	el.update(E.FIRE_EVERY)
+	if el.fire_at != co.unit.position:
+		e.append("a downed player 1 is not aimed at")
+	run2.free()
 	return e
 
 

@@ -1,0 +1,6 @@
+{
+"risk_title": {"vi": "Đợt tới đánh thế nào?", "en": "How will you meet the next wave?"},
+"risk_steady": {"vi": "Vững vàng\nĐợt địch như thường", "en": "Steady\nThe usual wave"},
+"risk_bold": {"vi": "Liều lĩnh\nĐịch đông hơn khoảng 40%\nQua được đợt: +{merit} công trạng và một thẻ hiếm hoặc thẻ kết hợp", "en": "Bold\nAbout 40% more enemies\nGet through it: +{merit} merit and a rare or duo card"},
+"risk_won": {"vi": "Liều lĩnh thành công: +%d công trạng!", "en": "The bold way paid off: +%d merit!"}
+}

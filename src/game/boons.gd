@@ -44,10 +44,32 @@ func wants_opening_pick() -> bool:
 	return _opening
 
 
-func offer(pool: Array, run_taken: Array, _ctx: Dictionary) -> Array:
+func offer(pool: Array, run_taken: Array, ctx: Dictionary) -> Array:
 	if _opening:
 		return Logic.opening_offer(cards, run_taken, rng)
-	return Logic.offer(pool, cards, run_taken, rng)
+	var out := Logic.offer(pool, cards, run_taken, rng)
+	if bool(ctx.get("rare", false)):  # reward of a bold wave; rerolls keep it
+		_ensure_rare(out, pool, run_taken)
+	return out
+
+
+## Put a rare or duo card in the offer when it has none and one is still available.
+func _ensure_rare(out: Array, pool: Array, run_taken: Array) -> void:
+	if out.is_empty() or out.any(_is_rare):
+		return
+	var good := cards.filter(func(c): return _is_rare(c) and Logic.available(c, cards, run_taken))
+	good.append_array(pool.filter(_is_rare))
+	if good.is_empty():
+		return
+	var slot := rng.randi_range(0, out.size() - 1)
+	for i in out.size():
+		if not (out[i] as Dictionary).has("tags"):  # give up a stat card first, to keep the boons
+			slot = i
+	out[slot] = good[rng.randi_range(0, good.size() - 1)]
+
+
+func _is_rare(c: Dictionary) -> bool:
+	return str(c.get("rarity", "")) in ["rare", "duo"]
 
 
 func decorate_panel(panel: Control, pool: Array, run_taken: Array, ctx: Dictionary) -> void:

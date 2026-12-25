@@ -171,6 +171,10 @@ var stuck_kills := 0
 var quiz_right := 0
 var quiz_total := 0
 var taken: Array = []
+const BOLD_EXTRA := 0.4       # risk choice (upgrade panel, after the card): +40% enemies in the coming wave
+const BOLD_MERIT := 12
+var bold := false             # the player chose the bold way for the coming wave
+var rare_next := false        # a bold wave was cleared: the next offer holds a rare or duo card
 var shake_off := Vector2.ZERO
 var hurt_flash := 0.0
 var swing_t := 0.0
@@ -357,6 +361,11 @@ class WorldLayer extends Node2D:
 func _exit_tree() -> void:
 	if is_instance_valid(hud_tide) and hud_tide.get_parent() == null:  # only parented in tide levels; never-added node would be an orphan
 		hud_tide.free()
+	# two players pinned the special trigger to gamepad 0: give it back to the menus (children, so coop.gd, exit first)
+	if InputMap.has_action("special"):
+		for e in InputMap.action_get_events("special"):
+			if e is InputEventJoypadMotion:
+				e.device = -1
 
 
 func _ready() -> void:
@@ -1017,6 +1026,11 @@ func _queue_wave() -> void:
 			n = CL.light_count(n)
 		for i in n:
 			wave_queue.append(k)
+	if bold and not wave_queue.is_empty():
+		var n := wave_queue.size()  # still grouped by kind: evenly spaced picks grow every kind alike
+		var extra := maxi(1, roundi(n * BOLD_EXTRA))
+		for i in extra:
+			wave_queue.append(wave_queue[int((i + 0.5) * n / extra)])
 	wave_queue.shuffle()
 	_announced = false
 	wave_ends.clear()
@@ -1037,6 +1051,12 @@ func _queue_wave() -> void:
 
 func _cycle_done() -> void:
 	# retreat survivors, then quiz, then upgrade, then next cycle
+	if bold:  # the bold wave is cleared: pay now, the rare card comes with the next offer
+		bold = false
+		rare_next = true
+		run_merit += BOLD_MERIT
+		if Fx.main != null:
+			Fx.main.toast(Loc.t("risk_won") % BOLD_MERIT, UI.GOLD)
 	_hook("on_cycle_done", [cycle])
 	if state == "end":
 		return
@@ -3672,7 +3692,8 @@ func _open_upgrades() -> void:
 	# only cards that fit this period and this kind of battle (see eras.gd)
 	var group: String = Eras.group_of(str(ep["id"]))
 	var pool: Array = Data.upgrades.filter(func(u): return (not taken.has(u["id"]) or u.get("repeat", false)) and Eras.card_fits(u, group, tide_mode, land, bool(WEAPONS[weapon]["melee"])))
-	var ctx := {"group": group, "tide": tide_mode, "land": land, "melee": bool(WEAPONS[weapon]["melee"]), "weapon": weapon}
+	var ctx := {"group": group, "tide": tide_mode, "land": land, "melee": bool(WEAPONS[weapon]["melee"]), "weapon": weapon, "rare": rare_next}
+	rare_next = false
 	var choices: Array = []
 	if boons != null and boons.has_method("offer"):
 		choices = boons.offer(pool.duplicate(), taken, ctx)
@@ -3682,7 +3703,10 @@ func _open_upgrades() -> void:
 		choices = mixed.slice(0, 3)
 	panel.set("choices", choices)
 	panel.set("touchy", hud_touchy)
+	panel.set("ask_risk", _risk_allowed())
+	panel.set("bold_merit", BOLD_MERIT)
 	panel.connect("picked", func(u: Dictionary):
+		bold = bool(panel.get("bold"))  # bots emit "picked" directly: they stay steady
 		_apply_upgrade(u)
 		panel.queue_free()
 		modal = null
@@ -3698,6 +3722,15 @@ func _open_upgrades() -> void:
 	state = "choice"
 	if bot and not (panel.get("choices") as Array).is_empty():
 		get_tree().create_timer(0.4).timeout.connect(func(): panel.picked.emit((panel.get("choices") as Array)[0]))
+
+
+## Steady or bold is asked only when an ordinary wave follows: never in short, boss-only or mutator runs, the first
+## battle, or before the boss.
+func _risk_allowed() -> bool:
+	if boons == null or mut != null or short or boss_only or (_first_battle() and not endless):
+		return false
+	var waves: Array = mode.get("waves", [])
+	return not waves.is_empty() and (endless or cycle < mini(cycles, waves.size()))
 
 
 func _apply_upgrade(u: Dictionary) -> void:
