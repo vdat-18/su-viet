@@ -77,6 +77,26 @@ body { color: #f5e6c4; background-color: #2a1a0f; overflow: hidden; touch-action
 		</div>
 
 		<script>
+/* gl-scissor-shim (tools/web_page.py fails the build without it): the engine asks gl.getParameter(SCISSOR_TEST) every
+   frame, and in Chrome that query waits for the GPU process (5-10 ms). Answer it from what the page itself enabled. */
+(function () {
+	const P = window.WebGL2RenderingContext && WebGL2RenderingContext.prototype;
+	if (!P) { return; }
+	const S = 3089, on = P.enable, off = P.disable, get = P.getParameter;
+	const flag = new WeakMap();  // context -> {v: is SCISSOR_TEST on}
+	function of(gl) {
+		let f = flag.get(gl);
+		if (!f) {
+			flag.set(gl, f = { v: false });
+			gl.canvas.addEventListener('webglcontextrestored', () => { f.v = false; });
+		}
+		return f;
+	}
+	P.enable = function (c) { if (c === S) { of(this).v = true; } on.call(this, c); };
+	P.disable = function (c) { if (c === S) { of(this).v = false; } off.call(this, c); };
+	P.getParameter = function (p) { return p === S ? of(this).v : get.call(this, p); };
+}());
+
 // Remember every AudioContext the engine creates, so the tab can silence them when it is hidden (phone locked, tab
 // switched) without any game code: a suspended context stops the mixer and the sound. Must run before the engine.
 (function () {
@@ -107,9 +127,8 @@ body { color: #f5e6c4; background-color: #2a1a0f; overflow: hidden; touch-action
 		<script>
 // keep the browser's "install app" offer so the game's own button can open it later
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.__installEv = e; });
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":35271320,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":36695424,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
-const engine = new Engine(GODOT_CONFIG);
 
 (function () {
 	const overlay = document.getElementById('status');
@@ -152,26 +171,77 @@ const engine = new Engine(GODOT_CONFIG);
 			'This browser is too old or has WebGL turned off. Please use a recent Chrome, Edge, Firefox or Safari.\n\n' + missing.join(', '));
 		return;
 	}
-	// Put the service worker in charge BEFORE the big downloads, so the first visit is already stored for offline
-	// play; and switch to a waiting new version now, while nothing is running. Never holds the game up for long.
+	// The service worker is registered beside the downloads, never in front of them. Only when a new version is already
+	// waiting does the page switch to it first (while nothing is running), for at most 4 s.
+	let swWork = Promise.resolve();
 	function prepareOffline() {
 		const sw = navigator.serviceWorker;
 		if (!sw || !GODOT_CONFIG.serviceWorker) { return Promise.resolve(); }
+		swWork = sw.register(GODOT_CONFIG.serviceWorker, { updateViaCache: 'none' }).then((reg) => { swReg = reg; })
+			.catch((e) => console.warn('offline play unavailable', e));
+		if (!sw.controller) { return Promise.resolve(); }
 		let started = false;
-		const work = sw.register(GODOT_CONFIG.serviceWorker, { updateViaCache: 'none' }).then((reg) => {
-			swReg = reg;
-			const update = sw.controller && reg.waiting;
-			if (sw.controller && !update) { return undefined; }
-			return new Promise((resolve) => {
-				sw.addEventListener('controllerchange', () => {
-					if (update && !started) { window.location.reload(); } else { resolve(); }
-				}, { once: true });
-				if (update) { reg.waiting.postMessage('update'); }
+		const update = sw.getRegistration().then((reg) => {  // local lookup, no network
+			if (!reg || !reg.waiting) { return undefined; }
+			return new Promise(() => {
+				sw.addEventListener('controllerchange', () => { if (!started) { window.location.reload(); } }, { once: true });
+				swWork.then(() => reg.waiting && reg.waiting.postMessage('update'));  // Chrome only hands over after register()
 			});
 		});
 		const limit = new Promise((resolve) => setTimeout(resolve, 4000));
-		return Promise.race([work, limit]).catch((e) => console.warn('offline play unavailable', e))
-			.then(() => { started = true; });
+		return Promise.race([update, limit]).catch(() => {}).then(() => { started = true; });
+	}
+
+	// First visit: the big files came straight from the network, so let the worker store them for offline play. It
+	// revalidates them, so they are copied from the browser's own cache (304), not downloaded twice.
+	function storeBig() {
+		const sw = navigator.serviceWorker;
+		if (!swReg || (navigator.connection && navigator.connection.saveData)) { return; }
+		sw.ready.then((reg) => reg.active && reg.active.postMessage({ type: 'fetch-big' })).catch(() => {});
+	}
+
+	// Chrome on Windows needs 9-10 s to compile two 3D shaders of the engine, once per browser, with the page frozen.
+	// site/warm/ compiles the same sources during the download instead. Only a hint: any failure is ignored.
+	function warmShaders() {
+		if (!/Windows.*Chrome\//.test(navigator.userAgent)) { return Promise.resolve(); }
+		return new Promise((resolve) => {
+			const s = document.createElement('script');
+			s.src = 'warm_shaders.js';
+			s.onerror = resolve;
+			s.onload = () => resolve(window.__warmShaders && window.__warmShaders());
+			document.head.appendChild(s);
+			setTimeout(resolve, 15000);
+		}).catch(() => {});
+	}
+
+	// window.__gameReady(false): the game is still preparing, keep this screen (for 20 s after the last such call);
+	// window.__gameReady(): show the game. A game that says nothing is shown once its frames run smoothly (3 s at most).
+	let hold = 0;
+	function reveal() {
+		clearTimeout(hold);
+		if (initializing) { overlay.style.display = 'none'; initializing = false; }  // kept (not removed): fail() can bring it back
+	}
+	const afterPaint = (f) => {  // two frames, or 300 ms in a hidden tab
+		let done = false;
+		const go = () => { if (!done) { done = true; f(); } };
+		requestAnimationFrame(() => requestAnimationFrame(go));
+		setTimeout(go, 300);
+	};
+	window.__gameReady = function (state) {
+		clearTimeout(hold);
+		if (state === false) { hold = setTimeout(reveal, 20000); } else { hold = -1; afterPaint(reveal); }
+	};
+	function revealWhenSmooth() {
+		const t0 = performance.now();
+		let last = t0;
+		let calm = 0;
+		(function frame() {
+			if (hold || !initializing) { return; }
+			const t = performance.now();
+			calm = t - last < 50 ? calm + 1 : 0;
+			last = t;
+			if (calm > 10 || t - t0 > 3000) { reveal(); } else { requestAnimationFrame(frame); }
+		}());
 	}
 
 	// ---- after the game is running ------------------------------------------------------------------------
@@ -249,11 +319,13 @@ const engine = new Engine(GODOT_CONFIG);
 			}, 2500);
 		};
 		no.onclick = () => { dismissed = true; box.className = ''; };
-		reg.addEventListener('updatefound', () => {
+		function follow() {
 			const w = reg.installing;
 			if (!w) { return; }
 			w.addEventListener('statechange', () => { if (w.state === 'installed' && sw.controller) { offer(); } });
-		});
+		}
+		reg.addEventListener('updatefound', follow);
+		follow();  // an update may have been found while the game was starting
 		if (reg.waiting && sw.controller) { offer(); }
 		let last = Date.now();
 		function poll() {
@@ -272,20 +344,26 @@ const engine = new Engine(GODOT_CONFIG);
 		}, 15000);
 	}
 
+	function opening() {
+		clearTimeout(stall);
+		seen = Infinity;
+		fill.style.width = '100%';
+		bar.setAttribute('aria-valuenow', '100');
+		pct.textContent = 'Đang mở sách… / Opening the book…';
+	}
+
 	show();
 	prepareOffline().then(() => {
 		waitMessage();
-		return engine.startGame({
+		// Same steps as engine.startGame(), taken apart so the text can change, and be painted, before the page blocks.
+		const pack = GODOT_CONFIG.mainPack || GODOT_CONFIG.executable + '.pck';
+		const engine = new Engine(Object.assign({}, GODOT_CONFIG, {
+			'args': ['--main-pack', pack].concat(GODOT_CONFIG.args || []),
 			'onProgress': function (current, total) {
 				if (current <= seen) { return; }  // called every frame: only react to new bytes
 				seen = current;
 				const mb = (current / 1048576).toFixed(0);
-				if (total > 0 && current >= total) {
-					clearTimeout(stall);
-					fill.style.width = '100%';
-					pct.textContent = 'Đang mở sách… / Opening the book…';
-					return;
-				}
+				if (total > 0 && current >= total) { opening(); return; }
 				waitMessage();
 				if (total > 0) {
 					const p = Math.round(current / total * 100);
@@ -296,12 +374,16 @@ const engine = new Engine(GODOT_CONFIG);
 					pct.textContent = mb + ' MB…';
 				}
 			},
-		});
+		}));
+		const warm = warmShaders();
+		return Promise.all([engine.init(GODOT_CONFIG.executable), engine.preloadFile(pack, pack)])
+			.then(() => { opening(); return warm; })
+			.then(() => new Promise(afterPaint))
+			.then(() => engine.start());
 	}).then(() => {
-		clearTimeout(stall);
-		if (initializing) { overlay.style.display = 'none'; initializing = false; }  // kept (not removed): fail() can bring it back
-		watchUpdates();
+		revealWhenSmooth();
 		persistLater();
+		swWork.then(() => { watchUpdates(); setTimeout(storeBig, 1500); });
 	}).catch((err) => fail(friendly(err)));
 }());
 		</script>
