@@ -3,8 +3,9 @@ extends Control
 ##   args.beats == "prologue"  -> Data.guide["prologue"]
 ##   args.beats == "intro"/"outro" -> episode["intro"/"outro"]
 ## args.then: "run" | "results" | "timeline"
-## Staging: slow pan/zoom over the art, cross-fades, weather particles, ambience and era cues.
-## Save key "motion" (default true) turns off pan/zoom and particles.
+## Staging: slow pan/zoom over the art, cross-fades, weather particles, ambience and era cues. The words are on a
+## handscroll (story_scroll.gd) that opens from the middle; the speaker's print stands over its top edge.
+## Save key "motion" (default true), reduced motion and low effects each turn off everything that moves.
 
 ## One letter per beat, [intro, outro]: l leaves, m mist, e embers, r rain, d dust motes.
 const SCENERY := {
@@ -33,11 +34,29 @@ const MOVES := [
 	[1.13, 1.13, Vector2(0.95, 0.5), Vector2(0.05, 0.3)],
 ]
 const MOVE_SECONDS := 18.0
+const SHEET_SIDE := 40.0
+const SHEET_BOTTOM := 26.0
+const HOLD := 0.12  # the scroll waits, rolled up, while main.gd takes the cover off the screen
+const UNROLL := 0.42
+const QUICK := 0.12  # every fade when nothing may move
+const CARD := 168.0  # portrait print
+const CARD_LIFT := 44.0  # how far it stands above the text row
+const PRINT := CARD - 12.0  # the picture inside the card's mount
+const GAP := 18
+const RECAP_GAP := 18.0  # between the recap and the scroll: the rollers stand 14 above the paper
+const SKY := 0.25  # of the height a painting has to spare, this part goes at the top: heads are up there, the scroll is below
+const SIDE_W := 196.0
+const COLUMN_EM := 32  # longest text line, in units of the type size
+const MAX_PIPS := 9
 const TEXT_MIN_H := 100.0
 const TEXT_MAX_H := 420.0  # taller text scrolls (the screen is 720 high)
 const StoryBridge := preload("res://src/core/story_bridge.gd")
-## Truth labels, same words and colours as the codex. Order = order of the badges.
-const KIND_COLORS := {"true": Color("3f6b3a"), "legend": Color("705314"), "fiction": Color("2b3a67")}
+const StoryScroll := preload("res://src/ui/story_scroll.gd")
+const TruthBadge := preload("res://src/ui/truth_badge.gd")
+const Weather := preload("res://src/ui/weather.gd")
+const Platform := preload("res://src/core/platform.gd")
+## Truth labels, same words as the codex. Order = order of the badges.
+const KIND_COLORS := {"true": UI.GREEN, "legend": UI.GOLD, "fiction": UI.INDIGO}
 
 var args: Dictionary = {}
 var _beats: Array = []
@@ -54,28 +73,44 @@ var _motion := true
 var _weather: Weather
 var _mood := ""
 var _name: Label
-var _badges: HBoxContainer
+var _sheet: StoryScroll
+var _open_tw: Tween
+var _head: HFlowContainer
+var _head_gap: Control  # pushes the hint to the right end of the head row
+var _badges: HFlowContainer
+var _badge_key := ""  # what the badges on screen say
+var _column: MarginContainer  # keeps the text lines short on wide screens
 var _text: RichTextLabel
 var _text_box: ScrollContainer
+var _portrait: Control  # room for the print in the row
+var _card: Panel
 var _pic: TextureRect
+var _who := ""
 var _hint: Label
-var _next: Label  # pulsing arrow: shown when the line is fully typed
+var _next: Button
+var _arrow: TextureRect  # on _next; nudges once when the line is complete
+var _arrow_tw: Tween
 var _count: Label
+var _pips: Control
+var _line_done := false
 var _typing := 0.0
 var _full_chars := 0
 var _ep_id := ""
 var _vo_missing := -1
 var _skip: Button
 var _ribbon: PanelContainer  # "Previously...", on the first intro beat only
+var _recap: Label  # its words
+
+static var _prints := {}  # "speaker@pixels" -> Texture2D
 
 
 func _ready() -> void:
 	add_to_group("voice_listeners")
-	Sfx.music("story")
 	var kind: String = str(args.get("beats", "intro"))
 	_ep_id = str(args.get("episode", ""))
-	if _ep_id != "":
-		Music.play(Music.mood_for_episode(_ep_id))
+	var tune: String = Music.mood_for_episode(_ep_id) if _ep_id != "" else "story"
+	Sfx.music(tune)   # one loop only; Sfx remembers the name, so the next screen's music starts
+	Music.play(tune)  # ... and a battle may have changed the tune behind its back
 	if kind == "prologue":
 		_beats = Data.guide.get("prologue", [])
 	else:
@@ -84,10 +119,10 @@ func _ready() -> void:
 	if _beats.is_empty():
 		_finish()
 		return
-	_motion = bool(Save.get_v("motion", true)) and not bool(Save.get_v("low_fx", false))
+	_motion = bool(Save.get_v("motion", true)) and not UI.ACCESS.reduce_motion()
 	clip_contents = true
 	var backing := ColorRect.new()
-	backing.color = Color(0.1, 0.05, 0.02)
+	backing.color = UI.HUD_BG
 	backing.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UI.full(backing)
 	add_child(backing)
@@ -98,64 +133,8 @@ func _ready() -> void:
 		_weather.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		UI.full(_weather)
 		add_child(_weather)
-	var bottom := PanelContainer.new()
-	bottom.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	bottom.offset_top = -230
-	bottom.offset_left = 40
-	bottom.offset_right = -40
-	bottom.offset_bottom = -26
-	bottom.grow_vertical = Control.GROW_DIRECTION_BEGIN  # long bilingual beats grow upward, not off screen
-	bottom.mouse_filter = Control.MOUSE_FILTER_PASS
-	add_child(bottom)
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 18)
-	bottom.add_child(hb)
-	_pic = UI.tex_rect("p_ong_su")
-	_pic.custom_minimum_size = Vector2(150, 150)
-	hb.add_child(_pic)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(vb)
-	var head := HFlowContainer.new()  # the badges wrap under the name if there is no room
-	head.add_theme_constant_override("h_separation", 14)
-	vb.add_child(head)
-	_name = UI.label("", 26, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false)
-	head.add_child(_name)
-	_badges = HBoxContainer.new()
-	_badges.add_theme_constant_override("separation", 8)
-	head.add_child(_badges)
-	_text_box = ScrollContainer.new()
-	_text_box.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_text_box.custom_minimum_size = Vector2(600, TEXT_MIN_H)
-	_text_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	vb.add_child(_text_box)
-	_text = UI.rich("", 24)
-	_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_text.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING  # height is final before typing ends
-	_text.minimum_size_changed.connect(_fit_text)
-	_text_box.add_child(_text)
-	var side := VBoxContainer.new()
-	side.add_theme_constant_override("separation", 8)
-	hb.add_child(side)
-	side.custom_minimum_size = Vector2(150, 0)
-	var count_row := HBoxContainer.new()
-	count_row.alignment = BoxContainer.ALIGNMENT_END
-	count_row.add_theme_constant_override("separation", 8)
-	_next = UI.label("▼", 22, UI.RED, HORIZONTAL_ALIGNMENT_RIGHT, false)
-	_count = UI.label("", 18, Color(UI.INK, 0.8), HORIZONTAL_ALIGNMENT_RIGHT, false)
-	count_row.add_child(_next)
-	count_row.add_child(_count)
-	side.add_child(count_row)
-	_hint = UI.label(Loc.t("tap_continue"), 16, Color(UI.INK, 0.8), HORIZONTAL_ALIGNMENT_RIGHT)
-	_hint.custom_minimum_size = Vector2(150, 0)
-	side.add_child(_hint)
-	# on the way to a battle the button says so and goes all the way there
-	var skip := UI.button(Loc.t("btn_skip_story" if _to_battle() else "btn_skip"), _skip_story, Vector2(150, 52))
-	if _to_battle():
-		UI.primary(skip)
-	_skip = skip
-	side.add_child(skip)
-	_pass_through(bottom)
+	_build_sheet()
+	var skip := _skip
 	var before := StoryBridge.ribbon(_ep_id) if kind == "intro" else ""
 	if before != "":
 		_add_ribbon(before)
@@ -171,19 +150,230 @@ func _ready() -> void:
 	skip.focus_next = skip.get_path_to(self)
 	skip.focus_previous = skip.get_path_to(self)
 	_show(0)
+	resized.connect(_on_resized)
+	_open_sheet()
 	Sfx.cue(_era_cue())
 
 
+func _build_sheet() -> void:
+	_sheet = StoryScroll.new()
+	_sheet.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_sheet.offset_left = SHEET_SIDE
+	_sheet.offset_right = -SHEET_SIDE
+	_sheet.offset_top = -SHEET_BOTTOM  # as high as its content
+	_sheet.offset_bottom = -SHEET_BOTTOM
+	_sheet.grow_vertical = Control.GROW_DIRECTION_BEGIN  # long bilingual beats grow upward, not off screen
+	add_child(_sheet)
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", GAP)
+	var foot := MarginContainer.new()  # the band under a block and cut-off text keep clear of the scroll's red rule
+	foot.add_theme_constant_override("margin_bottom", 6)
+	foot.add_child(hb)
+	_sheet.add_child(foot)
+	hb.add_child(_build_portrait())
+	var vb := VBoxContainer.new()
+	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hb.add_child(vb)
+	_column = MarginContainer.new()
+	vb.add_child(_column)
+	var lines := VBoxContainer.new()  # the hint ends where the text lines end
+	lines.add_theme_constant_override("separation", UI.S2)
+	_column.add_child(lines)
+	_head = HFlowContainer.new()  # the badges wrap under the name if there is no room
+	_head.add_theme_constant_override("h_separation", 14)
+	lines.add_child(_head)
+	_name = UI.misprint(UI.label("", UI.T_H2, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false))
+	_head.add_child(_name)
+	_badges = HFlowContainer.new()
+	_badges.add_theme_constant_override("h_separation", UI.S2)
+	_badges.add_theme_constant_override("v_separation", UI.S1)
+	_badges.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_head.add_child(_badges)
+	_head_gap = Control.new()
+	_head_gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_head.add_child(_head_gap)
+	var how := Loc.t("tap_continue")
+	if not Platform.show_keys():
+		how = how.replace(" / Space", "")  # a phone has no such key
+	_hint = UI.label(how, UI.T_CAPTION, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_RIGHT, false)
+	_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_head.add_child(_hint)
+	_text_box = ScrollContainer.new()
+	_text_box.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_text_box.custom_minimum_size = Vector2(0, TEXT_MIN_H)
+	lines.add_child(_text_box)
+	_text = UI.rich("", UI.T_BODY_L)
+	_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if not UI.ACCESS.dyslexia():  # easy-read mode has its own, wider gap
+		_text.add_theme_constant_override("line_separation", 4)
+	_text.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING  # height is final before typing ends
+	_text.minimum_size_changed.connect(_fit_text)
+	_text_box.add_child(_text)
+	vb.resized.connect(_fit_column.bind(vb))
+	hb.add_child(_build_side())
+	_pass_through(_sheet)
+
+
+## The speaker as a small mounted print. It is taller than the room it takes, so it stands over the scroll's edge.
+func _build_portrait() -> Control:
+	_portrait = Control.new()
+	_portrait.custom_minimum_size = Vector2(CARD, CARD - CARD_LIFT)
+	_portrait.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_card = Panel.new()
+	var mount := UI.box(UI.PAPER_LIGHT, UI.INK, UI.R_M, 2, 0)
+	if not (UI.ACCESS.high_contrast() or UI.ACCESS.dyslexia()):
+		mount.shadow_color = Color(UI.INK, 0.3)
+		mount.shadow_size = 1
+		mount.shadow_offset = Vector2(3, 3)
+	_card.add_theme_stylebox_override("panel", mount)
+	_card.position = Vector2(0, -CARD_LIFT)
+	_card.size = Vector2(CARD, CARD)
+	_portrait.add_child(_card)
+	_pic = UI.tex_rect("p_ong_su")
+	_pic.position = Vector2(6, 6)
+	_pic.size = Vector2(PRINT, PRINT)
+	_card.add_child(_pic)
+	return _portrait
+
+
+## Counter and coins, then the two blocks. Only one block is red: the way to the battle, else "Continue".
+func _build_side() -> VBoxContainer:
+	var side := VBoxContainer.new()
+	var grown := UI.fs(UI.T_BODY) - UI.T_BODY  # larger words (the default on phones): larger blocks to hit
+	var block := Vector2(SIDE_W, UI.MIN_TOUCH) + Vector2(5, 3) * grown
+	side.custom_minimum_size = Vector2(block.x, 0)
+	side.alignment = BoxContainer.ALIGNMENT_END
+	side.add_theme_constant_override("separation", UI.S3)
+	var steps := HBoxContainer.new()
+	steps.add_theme_constant_override("separation", UI.S2)
+	_count = UI.label("", UI.T_CAPTION, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_LEFT, false)
+	_count.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))
+	_count.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	steps.add_child(_count)
+	if _beats.size() <= MAX_PIPS:
+		_pips = UI.pips(0, _beats.size(), 18 if _beats.size() <= 6 else 14)
+		_pips.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		steps.add_child(_pips)
+	side.add_child(steps)
+	_next = UI.button(Loc.t("btn_continue"), _advance, block)
+	_next.focus_mode = Control.FOCUS_NONE  # the page itself is the "next" target for keys and gamepad
+	_arrow = TextureRect.new()
+	_arrow.texture = UI.icon_tex("next", 24, Color.WHITE)
+	_arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_arrow.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
+	_next.add_child(_arrow)
+	_next.draw.connect(_tint_arrow)
+	side.add_child(_next)
+	# on the way to a battle the button says so and goes all the way there
+	_skip = UI.button(Loc.t("btn_skip_story" if _to_battle() else "btn_skip"), _skip_story, block)
+	if _to_battle():
+		UI.primary(_skip)
+	else:
+		UI.primary(_next)
+		UI.quiet(_skip)
+	side.add_child(_skip)
+	return side
+
+
+## The arrow wears the label's colour in every state of the block.
+func _tint_arrow() -> void:
+	var slot := "font_color"
+	match _next.get_draw_mode():
+		BaseButton.DRAW_PRESSED: slot = "font_pressed_color"
+		BaseButton.DRAW_HOVER: slot = "font_hover_color"
+		BaseButton.DRAW_HOVER_PRESSED: slot = "font_hover_pressed_color"
+	_arrow.self_modulate = _next.get_theme_color(slot)
+
+
+## First sight of the screen. Taps work from the first frame: _advance() finishes this at once.
+func _open_sheet() -> void:
+	if not _motion:
+		_fade_in(_sheet)
+		if _ribbon:
+			_fade_in(_ribbon)
+		return
+	_sheet.open = 0.0
+	_open_tw = create_tween()
+	_open_tw.tween_interval(HOLD)
+	_open_tw.tween_callback(_sheet.unroll.bind(UNROLL))
+	UI.enter(_card, "rise", HOLD + 0.15)
+	if _ribbon:
+		UI.enter(_ribbon, "fade", HOLD)
+
+
+func _snap_sheet() -> void:
+	if _open_tw != null:
+		_open_tw.kill()
+		_open_tw = null
+	_sheet.snap()
+
+
+func _fade_in(c: CanvasItem) -> void:
+	c.modulate.a = 0.0
+	c.create_tween().tween_property(c, "modulate:a", 1.0, QUICK)
+
+
+## Lands from a little larger, words level. Visual only: the layout does not move.
+func _land(c: Control) -> void:
+	c.offset_transform_enabled = true
+	c.offset_transform_pivot_ratio = Vector2(0.5, 0.5)
+	c.offset_transform_scale = Vector2(1.3, 1.3)
+	c.create_tween().tween_property(c, "offset_transform_scale", Vector2.ONE, 0.22) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
 func _add_ribbon(text: String) -> void:
-	_ribbon = PanelContainer.new()
-	_ribbon.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	_ribbon.offset_left = 40
-	_ribbon.offset_right = -40
-	_ribbon.offset_top = 16
-	var l := UI.label(Loc.t("story_previously") + ": " + text, 19, UI.INDIGO)
-	_ribbon.add_child(l)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", UI.S3)
+	var tag := UI.label(Loc.t("story_previously"), UI.T_CAPTION, UI.GOLD_LIGHT, HORIZONTAL_ALIGNMENT_LEFT, false)
+	tag.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))
+	tag.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	var recap := UI.label(text, UI.T_BODY, UI.PAPER)
+	# both sit on the baseline of the first line
+	var drop := UI.FONT_BODY.get_ascent(UI.fs(UI.T_BODY)) - UI.FONT_STRONG.get_ascent(UI.fs(UI.T_CAPTION))
+	var lift := StyleBoxEmpty.new()
+	lift.content_margin_top = roundf(drop)
+	tag.add_theme_stylebox_override("normal", lift)
+	row.add_child(tag)
+	recap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(recap)
+	_recap = recap
+	_ribbon = UI.lacquer(row)
 	add_child(_ribbon)
 	_pass_through(_ribbon)
+	_sheet.resized.connect(_seat_ribbon)
+	_ribbon.minimum_size_changed.connect(_seat_ribbon)  # a plate cannot shrink before its label has wrapped
+	_seat_ribbon()
+
+
+## The recap stands on the scroll, beside the portrait: all the words in one place, the painting's faces clear.
+## Without room there (very long or very large text) it hangs from the top of the screen.
+func _seat_ribbon() -> void:
+	if not _ribbon.visible:
+		return
+	var left := SHEET_SIDE + StoryScroll.PAD_X + CARD + GAP  # in line with the text
+	var wide := size.x - left - SHEET_SIDE - StoryScroll.PAD_X
+	var foot := _sheet.position.y - RECAP_GAP
+	var high := _recap_height(wide)
+	if foot - high < 8.0:
+		left = SHEET_SIDE
+		wide = size.x - SHEET_SIDE * 2.0
+		high = _recap_height(wide)
+		foot = 8.0 + high
+	_ribbon.position = Vector2(left, foot - high)
+	_ribbon.size = Vector2(wide, high)
+
+
+## Height of the recap plate at this width. Measured, because a wrapping label only knows after its next layout.
+func _recap_height(wide: float) -> float:
+	var pad := _ribbon.get_theme_stylebox("panel").get_minimum_size()
+	var tag := _ribbon.get_child(0).get_child(0) as Control
+	var room := maxf(wide - pad.x - tag.get_combined_minimum_size().x - UI.S3, 50.0)
+	var font := _recap.get_theme_font("font")
+	var fs := _recap.get_theme_font_size("font_size")
+	var one := font.get_height(fs)
+	var lines := roundf(font.get_multiline_string_size(_recap.text, HORIZONTAL_ALIGNMENT_LEFT, room, fs).y / one)
+	return ceilf(pad.y + lines * one + (lines - 1.0) * _recap.get_theme_constant("line_spacing"))
 
 
 func _layer() -> TextureRect:
@@ -195,6 +385,43 @@ func _layer() -> TextureRect:
 	return r
 
 
+## Pictures are taller than the screen: show their upper part, the scroll covers the rest anyway.
+func _seat_art(r: TextureRect) -> void:
+	var spare := 0.0
+	if r.texture != null and r.texture.get_width() > 0:
+		spare = maxf(0.0, size.x * r.texture.get_height() / r.texture.get_width() - size.y)
+	r.offset_top = -spare * SKY
+	r.offset_bottom = spare * (1.0 - SKY)
+
+
+func _on_resized() -> void:
+	_seat_art(_art)
+	_seat_art(_old)
+	if _ribbon:
+		_seat_ribbon()
+	_show_hint()
+
+
+## The speaker's portrait at the size it is seen: shrunk well once, not roughly on every frame.
+func _print_of(who: String) -> Texture2D:
+	var full: Texture2D = Fx.tex("p_" + who)
+	if full == null:
+		return null
+	var px := int(ceilf(PRINT * maxf(get_viewport().get_screen_transform().get_scale().y, 0.1) / 40.0)) * 40
+	if full.get_width() < px * 1.5:
+		return full
+	var key := "%s@%d" % [who, px]
+	if not _prints.has(key):
+		var img := full.get_image()
+		if img == null or img.is_empty():
+			return full
+		if img.is_compressed():
+			img.decompress()
+		img.resize(px, int(roundf(float(px) * img.get_height() / img.get_width())), Image.INTERPOLATE_LANCZOS)
+		_prints[key] = ImageTexture.create_from_image(img)
+	return _prints[key]
+
+
 func _pass_through(n: Node) -> void:
 	if n is Control and not n is BaseButton:
 		(n as Control).mouse_filter = Control.MOUSE_FILTER_PASS
@@ -203,6 +430,8 @@ func _pass_through(n: Node) -> void:
 
 
 func _exit_tree() -> void:
+	if _open_tw != null:
+		_open_tw.kill()
 	Sfx.release_ambience(self)
 
 
@@ -245,9 +474,11 @@ func _set_art(t: Texture2D) -> void:
 	_move = MOVES[_moves_used % MOVES.size()]
 	_moves_used += 1
 	_t = 0.0
+	_seat_art(_art)
+	_seat_art(_old)
 	_frame_art(_art, _move, _t)
 	_frame_art(_old, _old_move, _old_t)
-	var dur := 0.9 if _motion else 0.35
+	var dur := 0.9 if _motion else QUICK
 	_fade = create_tween()
 	_fade.tween_property(_art, "modulate:a", 1.0, dur)
 	_fade.tween_property(_old, "modulate:a", 0.0, 0.05)
@@ -258,7 +489,8 @@ func _frame_art(r: TextureRect, move: Array, t: float) -> void:
 	if not _motion:
 		return
 	var k := smoothstep(0.0, 1.0, clampf(t / MOVE_SECONDS, 0.0, 1.0))
-	r.pivot_offset = size * (move[2] as Vector2).lerp(move[3], k)
+	var eye := (move[2] as Vector2).lerp(move[3], k)
+	r.pivot_offset = size * Vector2(eye.x, eye.y * 0.3)  # near the top, so zooming in cuts no heads
 	r.scale = Vector2.ONE * lerpf(move[0], move[1], k)
 
 
@@ -276,17 +508,30 @@ func _show(i: int) -> void:
 	_set_art(t)
 	_set_mood(i)
 	var who := str(b.get("who", "ong_su"))
-	_pic.texture = Fx.tex("p_" + who)
-	_pic.visible = _pic.texture != null
+	_pic.texture = _print_of(who)
+	_portrait.visible = _pic.texture != null
 	_name.text = Loc.pick(b.get("name", Data.guide.get("names", {}).get(who, "")))
+	if _who != "" and _who != who:  # somebody else speaks
+		for c: Control in [_card, _name]:
+			if _motion:
+				UI.enter(c, "rise" if c == _card else "fade")
+			else:
+				_fade_in(c)
+	_who = who
 	_show_badges(b)
+	_show_hint()
 	var txt := Loc.both(b.get("text", ""))
 	_text.text = txt
 	_full_chars = _text.get_total_character_count()
-	_text.visible_characters = 0
+	_text.visible_characters = 0 if _motion else _full_chars
+	_line_done = not _motion
+	if _arrow_tw != null:
+		_arrow_tw.kill()
+		_rest_arrow()
 	_text_box.scroll_vertical = 0
 	_typing = 0.0
 	_count.text = "%d / %d" % [i + 1, _beats.size()]
+	_show_pips()
 	var vo := _vo_path(i)
 	_vo_missing = -1
 	if Loc.lang == "vi":
@@ -312,26 +557,82 @@ func _show_badges(b: Dictionary) -> void:
 		_badges.remove_child(c)
 		c.queue_free()
 	var own := str(b.get("kind", "")) != ""
-	for kind: String in beat_kinds(b):
+	var kinds := beat_kinds(b)
+	var key := "%s %s" % [own, kinds]
+	var fresh := key != _badge_key and _badge_key != ""  # the same labels as on the last beat stay put
+	_badge_key = key
+	_badges.visible = not kinds.is_empty()
+	for kind: String in kinds:
 		var text := Loc.t("kind_" + kind)
 		if not own:
 			text = Loc.t("story_card_badge") + ": " + text
-		var l := UI.label(text, 19, KIND_COLORS[kind], HORIZONTAL_ALIGNMENT_LEFT, false)
-		var box := StyleBoxFlat.new()
-		box.bg_color = Color(1.0, 0.97, 0.88)
-		box.border_color = KIND_COLORS[kind]
-		box.set_border_width_all(2)
-		box.set_corner_radius_all(6)
-		box.content_margin_left = 8
-		box.content_margin_right = 8
-		l.add_theme_stylebox_override("normal", box)
-		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		l.mouse_filter = Control.MOUSE_FILTER_PASS
+		var l: Label = TruthBadge.make(kind, text)
 		_badges.add_child(l)
+		if fresh and _motion:
+			_land(l)
+
+
+## "Tap to continue" is said once, on the first beat, and only where it fits beside the name and the labels.
+func _show_hint() -> void:
+	var need := _name.get_combined_minimum_size().x + _hint.get_combined_minimum_size().x + 14.0 * 3.0
+	for l: Control in _badges.get_children():
+		need += l.get_combined_minimum_size().x + UI.S2
+	var other := _portrait.get_combined_minimum_size().x + GAP if _portrait.visible else 0.0
+	var free := size.x - (SHEET_SIDE + StoryScroll.PAD_X) * 2.0 - other - GAP - _side_width()
+	free = minf(free, COLUMN_EM * UI.fs(UI.T_BODY_L))
+	_hint.visible = _i == 0 and need <= free
+	_head_gap.visible = _hint.visible
+
+
+func _side_width() -> float:
+	return (_skip.get_parent() as Control).get_combined_minimum_size().x
+
+
+func _show_pips() -> void:
+	if _pips == null:
+		return
+	var step := int(_pips.get_meta("done", 0)) + 1
+	_pips.set_meta("done", _i + 1)
+	_pips.queue_redraw()
+	for c in _pips.get_children():
+		c.queue_free()
+	if _motion and step == _i + 1 and _i > 0:  # the new coin lands on its place in the row
+		var d := int(_pips.custom_minimum_size.y)
+		var coin := UI.pips(1, 1, d)
+		coin.size = Vector2(d, d)
+		coin.position.x = (_pips.custom_minimum_size.x - d) / maxf(_beats.size() - 1, 1) * _i
+		_pips.add_child(coin)
+		_land(coin)
 
 
 func _fit_text() -> void:
 	_text_box.custom_minimum_size.y = clampf(_text.get_combined_minimum_size().y, TEXT_MIN_H, TEXT_MAX_H)
+
+
+## Lines longer than about 32 em are hard to follow: the rest of a wide sheet stays empty.
+func _fit_column(vb: Control) -> void:
+	var spare := vb.size.x - COLUMN_EM * UI.fs(UI.T_BODY_L)
+	_column.add_theme_constant_override("margin_right", int(maxf(spare, 0.0)))
+
+
+## The line is fully shown: the arrow on "Continue" nudges twice, then rests.
+func _finish_line() -> void:
+	_text.visible_characters = _full_chars
+	if _line_done:
+		return
+	_line_done = true
+	if not _motion:
+		return
+	var x := _arrow.position.x
+	_arrow_tw = _arrow.create_tween().set_trans(Tween.TRANS_SINE).set_loops(2)
+	_arrow_tw.tween_property(_arrow, "position:x", x + 6.0, 0.16)
+	_arrow_tw.tween_property(_arrow, "position:x", x, 0.16)
+	_arrow_tw.finished.connect(_rest_arrow)
+
+
+func _rest_arrow() -> void:
+	_arrow_tw = null
+	_arrow.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
 
 
 func _vo_path(i: int) -> String:
@@ -359,9 +660,8 @@ func _process(delta: float) -> void:
 	if _text and _text.visible_characters < _full_chars:
 		_typing += delta * 70.0
 		_text.visible_characters = int(_typing)
-	if _next:
-		var done: bool = _text.visible_characters >= _full_chars
-		_next.modulate.a = (0.55 + 0.45 * sin(Time.get_ticks_msec() * 0.006)) if done else 0.0
+		if _typing >= _full_chars:
+			_finish_line()
 
 
 ## Mouse and touch (touch arrives as an emulated mouse click, so it advances only once).
@@ -383,8 +683,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func _advance() -> void:
 	if _beats.is_empty():
 		return
+	_snap_sheet()
 	if _text.visible_characters < _full_chars:
-		_text.visible_characters = _full_chars
+		_finish_line()
 		return
 	var bar := _text_box.get_v_scroll_bar()
 	if bar.value + bar.page < bar.max_value - 1.0:  # capped text: read the rest before the next line
@@ -438,76 +739,3 @@ func _finish() -> void:
 			Fx.goto("timeline")
 		_:
 			Fx.goto("timeline")
-
-
-## Light weather drawn over the painting (under the text box). Cheap enough for the web build.
-class Weather extends Control:
-	const COUNT := {"l": 22, "m": 9, "e": 46, "r": 90, "d": 28}
-	var _mood := ""
-	var _p: Array = []
-	var _puff: GradientTexture2D
-	var _time := 0.0
-
-	func _init() -> void:
-		var g := Gradient.new()
-		g.set_color(0, Color(1, 1, 1, 1))
-		g.set_color(1, Color(1, 1, 1, 0))
-		_puff = GradientTexture2D.new()
-		_puff.gradient = g
-		_puff.fill = GradientTexture2D.FILL_RADIAL
-		_puff.fill_from = Vector2(0.5, 0.5)
-		_puff.fill_to = Vector2(1.0, 0.5)
-
-	func set_mood(m: String) -> void:
-		if m == _mood:
-			return
-		_mood = m
-		_p.clear()
-		for i in int(COUNT.get(m, 0)):
-			# x, y are screen fractions; s size/speed factor; a phase
-			_p.append({"x": randf(), "y": randf(), "s": randf_range(0.5, 1.3), "a": randf() * TAU})
-		modulate.a = 0.0
-		create_tween().tween_property(self, "modulate:a", 1.0, 1.2)
-
-	func _process(delta: float) -> void:
-		_time += delta
-		var v := Vector2.ZERO  # screen fractions per second
-		match _mood:
-			"l": v = Vector2(0.035, 0.07)
-			"m": v = Vector2(0.018, 0.0)
-			"e": v = Vector2(0.012, -0.09)
-			"r": v = Vector2(-0.12, 1.1)
-			"d": v = Vector2(0.006, -0.012)
-		for q: Dictionary in _p:
-			q["x"] = wrapf(q["x"] + v.x * q["s"] * delta, -0.25, 1.25)
-			q["y"] = wrapf(q["y"] + v.y * q["s"] * delta, -0.1, 1.1)
-		queue_redraw()
-
-	func _draw() -> void:
-		for q: Dictionary in _p:
-			var s: float = q["s"]
-			var a: float = q["a"]
-			var wob := sin(_time * 1.4 + a)
-			var at := Vector2(q["x"], q["y"]) * size
-			match _mood:
-				"l":
-					at.x += wob * 18.0
-					var dir := Vector2.from_angle(a + _time * s + wob * 0.5) * 12.0 * s
-					var side := dir.orthogonal() * 0.45 * (0.35 + absf(sin(_time * 2.0 + a)))
-					var col := Color(0.45, 0.58, 0.2).lerp(Color(0.85, 0.55, 0.15), absf(sin(a)))
-					draw_colored_polygon(PackedVector2Array([at - dir, at + side, at + dir, at - side]), Color(col, 0.85))
-				"m":
-					# keep the banks of mist in the lower half so faces stay clear
-					at.y = size.y * (0.38 + 0.3 * float(q["y"])) + wob * 6.0
-					var box := Vector2(760, 120) * s
-					draw_texture_rect(_puff, Rect2(at - box * 0.5, box), false, Color(0.93, 0.95, 0.96, 0.24))
-				"e":
-					at.x += wob * 14.0
-					var glow := 0.55 + 0.45 * sin(_time * 5.0 + a * 3.0)
-					draw_texture_rect(_puff, Rect2(at - Vector2.ONE * 8.0 * s, Vector2.ONE * 16.0 * s), false, Color(1.0, 0.45, 0.1, 0.5 * glow))
-					draw_circle(at, 1.8 * s, Color(1.0, 0.82, 0.4, 0.5 + 0.5 * glow))
-				"r":
-					draw_line(at, at + Vector2(-3, 26) * s, Color(0.82, 0.87, 0.95, 0.35), 1.2)
-				"d":
-					at += Vector2(wob, cos(_time * 0.9 + a)) * 10.0
-					draw_circle(at, 1.7 * s, Color(1.0, 0.9, 0.6, 0.25 + 0.3 * absf(wob)))
