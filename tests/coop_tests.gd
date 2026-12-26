@@ -169,7 +169,7 @@ func test_keymap_defaults(errs: Array) -> void:
 	var d: Dictionary = K.default_data()
 	_eq(errs, K.key_of(d, "p2_up", 0), KEY_UP, "p2 up")
 	_eq(errs, K.key_of(d, "p2_attack", 0), KEY_ENTER, "p2 attack")
-	_eq(errs, K.key_of(d, "p2_attack", 1), KEY_CTRL, "p2 attack 2")
+	_eq(errs, K.key_of(d, "p2_attack", 1), KEY_KP_ENTER, "p2 attack 2")
 	_eq(errs, K.key_of(d, "p2_dash", 0), KEY_SHIFT, "p2 dash")
 	_eq(errs, K.key_of(d, "move_up", 1), KEY_UP, "P1 default keeps its arrow keys")
 	_eq(errs, K.detect_preset(d), "wasd", "P2 keys do not change preset detection")
@@ -283,6 +283,8 @@ class StubRun:
 		pass
 	func _particle(_p, _c, _n) -> void:
 		pass
+	func _lunge_hit(e) -> float:   # the real rule is run.gd's, checked with a real battle in tide_drops_tests
+		return 2.0 if e.lunge_t > 0.0 else 1.0
 
 
 ## Player 2's hits and hurts: the shield guard sees P2's side, and a charger's lunge hits as hard as on P1.

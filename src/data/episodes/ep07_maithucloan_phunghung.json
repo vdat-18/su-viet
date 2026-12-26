@@ -3,7 +3,7 @@
  "status": "draft",
  "era": {
   "vi": "Thời Bắc thuộc",
-  "en": "The Northern Domination Era"
+  "en": "The Northern Domination"
  },
  "year": {
   "vi": "722 và cuối thế kỷ VIII",
@@ -20,6 +20,10 @@
  "objective": {
   "vi": "Vây thành Tống Bình và hạ viên quan đô hộ!",
   "en": "Besiege the citadel of Tong Binh and defeat the protectorate governor!"
+ },
+ "order": {
+  "vi": "Vây thành Tống Bình!",
+  "en": "Besiege Tong Binh Citadel!"
  },
  "art": {
   "bg": "ep07_maithucloan_phunghung_bg",

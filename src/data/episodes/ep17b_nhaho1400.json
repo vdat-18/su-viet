@@ -3,7 +3,7 @@
  "status": "draft",
  "era": {
   "vi": "Thời Hồ",
-  "en": "The Ho dynasty"
+  "en": "The Ho Dynasty"
  },
  "year": {
   "vi": "1400–1407",
@@ -21,9 +21,13 @@
   "vi": "Giữ cổng thành Đa Bang trước quân Minh của tướng Trương Phụ!",
   "en": "Hold the gate of Da Bang fortress against Commander Zhang Fu's Ming army!"
  },
+ "order": {
+  "vi": "Giữ cổng thành Đa Bang!",
+  "en": "Hold the gate of Da Bang!"
+ },
  "art": {
   "bg": "ep08_khuc_bg",
-  "card": "ep17b_nhaho1400_card"
+  "card": "sc17b_stone"
  },
  "mode": {
   "type": "waves",
@@ -63,7 +67,7 @@
  },
  "intro": [
   {
-   "art": "ep17b_nhaho1400_b1",
+   "art": "sc17b_stone",
    "who": "ong_su",
    "unlock": [
     "c17b_ho_quy_ly"
@@ -74,7 +78,7 @@
    }
   },
   {
-   "art": "ep17b_nhaho1400_b2",
+   "art": "sc17b_stone",
    "who": "ong_su",
    "unlock": [
     "c17b_money_land"
@@ -85,7 +89,7 @@
    }
   },
   {
-   "art": "ep17b_nhaho1400_b3",
+   "art": "sc17b_stone",
    "who": "ong_su",
    "unlock": [
     "c17b_exams"
@@ -96,7 +100,7 @@
    }
   },
   {
-   "art": "ep17b_nhaho1400_b4",
+   "art": "sc17b_gate",
    "who": "ong_su",
    "unlock": [
     "c17b_tay_do"
@@ -107,7 +111,7 @@
    }
   },
   {
-   "art": "ep17b_nhaho1400_b5",
+   "art": "sc17b_stone",
    "who": "ong_su",
    "unlock": [
     "c17b_two_views",
@@ -119,7 +123,7 @@
    }
   },
   {
-   "art": "ep17b_nhaho1400_b6",
+   "art": "sc17b_dusk",
    "who": "ong_su",
    "unlock": [
     "c17b_ming_invasion",
@@ -133,7 +137,7 @@
  ],
  "outro": [
   {
-   "art": "ep17b_nhaho1400_b7",
+   "art": "sc17b_dusk",
    "who": "ong_su",
    "unlock": [
     "c17b_da_bang"
@@ -144,7 +148,7 @@
    }
   },
   {
-   "art": "ep17b_nhaho1400_b8",
+   "art": "sc18_mountains",
    "who": "ong_su",
    "text": {
     "vi": "Mùa xuân năm 1407, quân nhà Hồ còn đánh ở Mộc Phàm Giang và Hàm Tử nhưng đều thua. Giữa tháng 6 năm 1407, Hồ Quý Ly và Hồ Hán Thương bị bắt ở vùng Hà Tĩnh ngày nay rồi bị đưa sang Trung Quốc. Nhà Hồ chỉ tồn tại bảy năm.",
@@ -152,7 +156,7 @@
    }
   },
   {
-   "art": "ep17b_nhaho1400_b9",
+   "art": "sc17b_dusk",
    "who": "ong_su",
    "unlock": [
     "c17b_ming_rule"
@@ -163,7 +167,7 @@
    }
   },
   {
-   "art": "ep17b_nhaho1400_b10",
+   "art": "ep04_haibatrung_b2",
    "who": "ong_su",
    "text": {
     "vi": "Vì sao nhà Hồ thua? Các nhà sử học nêu nhiều lý do: quân Minh đông và mạnh, cải cách quá gấp, lòng dân chưa theo. Nhưng câu chuyện chưa hết. Ở vùng núi Lam Sơn, Thanh Hóa, một cuộc khởi nghĩa sắp bắt đầu. Hẹn em ở màn sau!",

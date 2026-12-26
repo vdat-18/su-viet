@@ -27,6 +27,7 @@ func _initialize() -> void:
 	await _t_changes()
 	await _t_reduced()
 	await _t_advance()
+	await _t_short()
 	_t_source()
 	_save.d = mine
 	print("---- story layout: %d passed, %d failed" % [_pass, _fail])
@@ -187,8 +188,80 @@ func _t_advance() -> void:
 		if n._i == 0:
 			n._advance()
 			await process_frame
-	_check(n._i == 1, "3: goes on")
+	_check(n._at == 1 and n._i == n._order[1], "3: goes on")
 	n.queue_free()
+	await process_frame
+
+
+## Stands in for main.gd: remembers where the story went.
+class FakeMain extends Node:
+	var ui: Control
+	var current: Node
+	var went: Array = []
+
+	func goto(scene: String, a: Dictionary = {}) -> void:
+		went.append([scene, a.duplicate(true)])
+
+	func toast(text: String, _c: Color = Color.WHITE) -> void:
+		went.append(["toast", text])
+
+
+## Before a battle: a few beats, then the choice between the battle and the rest; no card is lost, nothing is announced.
+func _t_short() -> void:
+	var fx := root.get_node("Fx")
+	var was: Variant = fx.main
+	var scr: GDScript = load("res://src/ui/story.gd")
+	for id: String in scr.KEY_BEATS:
+		var beats: Array = root.get_node("Data").episode(id)["intro"]
+		var key: Array = scr.KEY_BEATS[id]
+		_check(key.size() in [3, 4] and key.max() < beats.size(), id + ": three or four beats that exist")
+		_check(key.min() >= 0 and range(1, key.size()).all(func(i: int): return key[i] > key[i - 1]), id + ": in the order of the story")
+	for e: Dictionary in root.get_node("Data").episodes:
+		_check(scr.KEY_BEATS.has(e["id"]), str(e["id"]) + " has its short telling")
+	for more: bool in [false, true]:
+		var main := FakeMain.new()
+		root.add_child(main)
+		fx.main = main
+		var n := _story({"episode": "ep17_bachdang1288", "beats": "intro", "then": "run"}, SCREENS[0])
+		var cards := {}
+		for b: Dictionary in n._beats:
+			for c in b.get("unlock", []):
+				cards[str(c)] = true
+		var told := [n._i]
+		for k in 2:
+			n._text.visible_characters = n._full_chars
+			n._sheet.open = 1.0
+			n._show(n._order[n._at + 1])
+			told.append(n._i)
+		_check(told == scr.KEY_BEATS["ep17_bachdang1288"], "told: %s" % [told])
+		_check(n._count.text == "3 / 3" and n._next.text == root.get_node("Loc").t("story_more") and n._skip.text == root.get_node("Loc").t("story_go"), "the fork: %s, %s, %s" % [n._count.text, n._next.text, n._skip.text])
+		n._text.visible_characters = n._full_chars
+		n._sheet.open = 1.0
+		n._text_box.scroll_vertical = 100000
+		if more:
+			n._next.pressed.emit()
+			_check(n._at == 3 and n._count.text == "4 / %d" % n._beats.size() and main.went.is_empty(), "Hear more goes on: %s" % n._count.text)
+			var rest := [n._i]
+			while n._at + 1 < n._beats.size():
+				n._show(n._order[n._at + 1])
+				rest.append(n._i)
+			var all: Array = told + rest
+			all.sort()
+			_check(all == range(n._beats.size()), "every beat once: %s" % [all])
+			_check(rest == range(n._beats.size()).filter(func(i: int): return not told.has(i)), "the rest in order")
+			_check(n._cards.visible and n._new_cards == cards.size(), "%d new cards shown" % n._new_cards)
+			n._skip_story()
+		else:
+			n._advance()
+		_check(main.went.size() == 1 and main.went[0][0] == "run", "then the battle: %s" % [main.went])
+		_check(cards.size() > 0 and cards.keys().all(func(c: String): return root.get_node("Save").has_codex(c)), "every card is in the album")
+		n.queue_free()
+		fx.main = was
+		main.free()
+		await process_frame
+	var w := _story({"episode": "ep17_bachdang1288", "beats": "intro", "then": "watch"}, SCREENS[0])
+	_check(w._short == 0 and w._order == range(w._beats.size()), "watching tells the whole story")
+	w.queue_free()
 	await process_frame
 
 

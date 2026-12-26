@@ -4,8 +4,9 @@ extends RefCounted
 ## baked piece here is a plain textured quad of the same texture, and the HUD pieces that follow each other
 ## in the tree merge into one draw. Pieces are rendered once from SVG (ThorVG), so no per-frame cost.
 
-const AW := 1024   # boxes and buttons are baked at 2x (see BAKE): 1024 x 512 x 4 = 2 MB
-const AH := 512
+const HudIcons := preload("res://src/game/hud_icons.gd")
+const AW := 1024   # boxes and buttons are baked at 2x (see BAKE): 1024 x 640 x 4 = 2.5 MB
+const AH := 640
 const BAKE := 2.0  # texture px per destination px of boxes and buttons
 const PAD := 2     # transparent gap around every piece so linear filtering cannot pull in a neighbour
 
@@ -155,6 +156,7 @@ const SPRITES: Array[String] = ["disc", "ring4", "ring2", "drum_l", "drum", "coi
 const DISC_TILE := 184.0   # disc, ring4 and ring2: tile size, and the outer radius inside it
 const DISC_R := 90.0
 static var _sprites_baked := false
+static var _icons_baked := false
 
 
 static func _star(c: float, points: int, outer: float, inner: float) -> String:
@@ -218,11 +220,39 @@ static func sprite(key: String) -> Rect2i:
 	return _cache.get("sprite|" + key, Rect2i())
 
 
+## Atlas region of "i_<name>", a picture of hud_icons.gd. All are baked on the first call, so none is uploaded in mid-fight.
+static func _picture(key: String) -> Rect2i:
+	if not _icons_baked:
+		_icons_baked = true
+		var inks := {"k": _hex(UI.INK), "p": _hex(UI.PAPER_LIGHT), "g": _hex(UI.GOLD), "r": "#c43a26", "j": _hex(UI.JADE), "b": "#9db4d8", "d": _hex(UI.PAPER_SHADE)}
+		var n := HudIcons.SIZE
+		for k: String in HudIcons.ART:
+			_bake("sprite|i_" + k, "<svg xmlns='http://www.w3.org/2000/svg' width='%d' height='%d'>%s</svg>" % [n, n, str(HudIcons.ART[k]).format(inks)], n, n, BAKE)
+		flush()
+	return _cache.get("sprite|" + key, Rect2i())
+
+
+## True when the HUD can draw this picture.
+static func has_picture(name: String) -> bool:
+	return HudIcons.ART.has(name) and _picture("i_" + name).size.x > 0
+
+
+## A picture as a control of its own, `size` units wide.
+static func picture(name: String, size: float) -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(size, size)
+	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.set_meta("pic", name)
+	c.draw.connect(func(): draw_sprite(c, "i_" + str(c.get_meta("pic")), Rect2(0, 0, size, size)))
+	return c
+
+
 ## Draws a sprite stretched over `rect`; false when it has no region. `flip` mirrors it left to right (tide crest).
 static func draw_sprite(ci: CanvasItem, key: String, rect: Rect2, modulate: Color = Color.WHITE, flip: bool = false) -> bool:
 	if key == "drum" and rect.size.x > 40.0:
 		key = "drum_l"   # the thumb button is big enough for the full drum face
-	var src := sprite(key)
+	var src := _picture(key) if key.begins_with("i_") else sprite(key)
 	if src.size.x == 0:
 		return false
 	if flip:

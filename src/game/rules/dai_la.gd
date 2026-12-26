@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "dai_la" (ep10, Duong Dinh Nghe 931): win back the citadel of Dai La.
 ##
 ## The history lesson (docs/research/ep10_duongdinhnghe931.md, Toan thu + Tu tri thong giam):
@@ -47,15 +48,15 @@ func setup(r) -> void:
 
 func on_wave_start(cycle: int) -> void:
 	if cycle == 0:
-		_say("intro", _s("dl_intro"), UI.GREEN)
+		_say("intro", "dl_intro", UI.GREEN)
 	elif run.boss_cycle and taken < gates.size() and not relief_here:
-		_say("wait", _s("dl_wait"), UI.GOLD)
+		_say("wait", "dl_wait", UI.GOLD)
 
 
 func on_spawn(u) -> void:
 	if u != null and u.get("is_boss") == true:
 		var key := "dl_boss_after" if taken >= gates.size() else "dl_boss_early"
-		_say("boss", _s(key), UI.GOLD)
+		_say("boss", key, UI.GOLD)
 
 
 func update(delta: float) -> void:
@@ -87,9 +88,7 @@ func update(delta: float) -> void:
 		if rate > 0.0:
 			if foes > 0:
 				rate *= CONTEST
-				_say("contest", _s("dl_contest"), UI.GOLD)
-			elif rate >= 1.0:
-				_say("take", _s("dl_take"), UI.GREEN)
+				_say("contest", "dl_contest", UI.GOLD)
 			g["prog"] = float(g["prog"]) + delta * rate / TAKE_TIME
 			if float(g["prog"]) >= 1.0:
 				_take(i)
@@ -115,16 +114,15 @@ func _take(i: int) -> void:
 			run.army._spawn_ally("spear" if k == 0 else "archer", at)
 	if is_instance_valid(run.player):
 		run.player.hp = minf(run.player.max_hp, run.player.hp + run.player.max_hp * 0.12)
-	_say("first", _s("dl_first"), UI.GREEN)
 	if taken >= gates.size():
-		_say("fell", _s("dl_fell") if not relief_here else _s("dl_fell_late"), UI.GOLD)
+		_say("fell", "dl_fell" if not relief_here else "dl_fell_late", UI.GOLD)
 	if run.bot:
 		print("BOT dai_la gate %d taken total=%d relief=%.0f t=%.1f" % [i, taken, relief_t, run.time_total])
 
 
 func _relief_arrives() -> void:
 	relief_here = true
-	_say("relief", _s("dl_relief"), UI.RED)
+	_say("relief", "dl_relief", UI.RED)
 	Sfx.play("horn", 0.7, 0.8)
 	for k in 2:
 		run._spawn("light", Vector2(run.WW - 40.0, run.WH * (0.35 + 0.3 * k)))
@@ -154,6 +152,14 @@ func hud_text() -> String:
 	return line + "\n" + _s("dl_hud_relief") % int(round(100.0 * relief_t / RELIEF_TIME))
 
 
+func hud_icon() -> String:
+	return "gate"
+
+
+func hud_ratio() -> float:
+	return float(taken) / float(maxi(gates.size(), 1))
+
+
 ## UI string: Loc first; fall back to our own file
 func _s(key: String) -> String:
 	var v := Loc.t(key)
@@ -168,12 +174,12 @@ func _s(key: String) -> String:
 	return Loc.pick(_own.get(key, key))
 
 
-func _say(id: String, text: String, col: Color) -> void:
+func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id):
 		return
 	_said[id] = true
 	if Fx.main and not run.bot:
-		Fx.main.toast(text, col)
+		Say.tell(run, key, col)
 
 
 # ---------------------------------------------------------------- drawing

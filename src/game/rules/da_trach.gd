@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "da_trach" (ep06, Van Xuan 544 and Trieu Quang Phuc in the Da Trach marsh).
 ##
 ## The history lesson (docs/research/ep06_lynamde.md, codex c06_da_trach): the marsh had reed
@@ -65,11 +66,11 @@ func setup(r) -> void:
 		camps.append({"p": Vector2(float(q[0]), float(q[1])) * ws, "prog": 0.0, "burned": false, "t": randf() * 6.0})
 
 
-func _say(id: String, text: String, col: Color) -> void:
+func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id) or not Fx.main:
 		return
 	_said[id] = true
-	Fx.main.toast(text, col)
+	Say.tell(run, key, col)
 
 
 func _in_island(p: Vector2, extra := 0.0) -> bool:
@@ -78,9 +79,9 @@ func _in_island(p: Vector2, extra := 0.0) -> bool:
 
 func on_wave_start(cycle: int) -> void:
 	if cycle == 0:
-		_say("intro", _s("dt_intro"), UI.GREEN)
+		_say("intro", "dt_intro", UI.GREEN)
 	elif run.boss_cycle and burned < NEED:
-		_say("wait", _s("dt_wait"), UI.GOLD)
+		_say("wait", "dt_wait", UI.GOLD)
 
 
 func update(delta: float) -> void:
@@ -89,7 +90,7 @@ func update(delta: float) -> void:
 	var was_night := _night
 	_night = _clock >= DAY
 	if _night != was_night:
-		_say("night" if _night else "day", _s("dt_night" if _night else "dt_day"), UI.GOLD)
+		_say("night" if _night else "day", "dt_night" if _night else "dt_day", UI.GOLD)
 	var pp: Vector2 = run.player.position
 	# raids: only at night, hero near an unburned camp
 	for c in camps:
@@ -106,7 +107,7 @@ func update(delta: float) -> void:
 	if alert > 0.0:
 		if _in_island(pp):
 			alert = 0.0
-			_say("safe", _s("dt_safe"), UI.GREEN)
+			_say("safe", "dt_safe", UI.GREEN)
 		else:
 			alert = maxf(0.0, alert - delta)
 	if _in_island(pp) and is_instance_valid(run.player) and run.player.hp < run.player.max_hp:
@@ -128,11 +129,11 @@ func _burn(c: Dictionary) -> void:
 	run._particle(p, UI.GOLD, 10)
 	Sfx.play("horn", 0.9, 1.1)
 	run._float_text(p + Vector2(0, -80), _s("dt_raided"), UI.GOLD)
-	_say("lesson", _s("dt_lesson"), UI.GREEN)
+	_say("lesson", "dt_lesson", UI.GREEN)
 	if burned >= NEED:
-		_say("enough", _s("dt_enough"), UI.GOLD)
+		_say("enough", "dt_enough", UI.GOLD)
 	elif not _in_island(run.player.position):
-		_say("retreat", _s("dt_retreat"), UI.RED)
+		_say("retreat", "dt_retreat", UI.RED)
 	if run.bot:
 		print("BOT da_trach burned=%d t=%.1f" % [burned, run.time_total])
 
@@ -173,11 +174,15 @@ func hud_text() -> String:
 		line += "\n" + _s("dt_hud_alert") % int(ceilf(alert))
 	else:
 		line += "\n" + _s("dt_hud_night" if _night else "dt_hud_day")
-	if run.boss_cycle and burned < NEED:
-		line += "\n" + _s("dt_hud_need") % NEED
-	elif burned >= NEED:
-		line += "\n" + _s("dt_hud_ok")
 	return line
+
+
+func hud_icon() -> String:
+	return "flag"
+
+
+func hud_ratio() -> float:
+	return clampf(float(burned) / float(NEED), 0.0, 1.0)
 
 
 # ---------------------------------------------------------------- drawing

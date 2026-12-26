@@ -59,7 +59,9 @@ var wade_t := 0.0             # pinned too long: straight through for this long
 var slam_cd := 0.0
 var foe := ""                  # "shield" / "charger" (combat_logic): a special soldier; "" = none
 var guard_t := 0.0             # shield bearer: guard broken for this long
-var lunge_t := 0.0             # charger: time left of the lunge
+var lunge_t := 0.0             # charger, light soldier: time left of the lunge / the pounce ...
+var lunge_v := CombatLogic.CHARGE_SPEED   # ... how fast it goes ...
+var lunge_len := CombatLogic.CHARGE_SPEED * CombatLogic.CHARGE_TIME   # ... and how far: the warned lane
 var squash_t := 0.0            # short squash after a hit
 var bar_from := -1.0           # health before the current run of hits: the lost chunk on the bar while `flash` runs
 
@@ -124,7 +126,7 @@ func _process(delta: float) -> void:
 			RenderingServer.canvas_item_set_visible(_body, false)
 	if own:
 		_sync_body()
-		var marks := stuck_t > 0.0 or wind_t > 0.0 or foe != ""
+		var marks := stuck_t > 0.0 or wind_t > 0.0 or foe != "" or is_open()
 		if not marks and not _d_marks and (bars != null or (hp >= max_hp and _d_hp >= _d_max_hp)) and _d_head < 1e8:
 			_d_hp = hp
 			_d_max_hp = max_hp
@@ -133,7 +135,7 @@ func _process(delta: float) -> void:
 	var beat := 3 if DrawKit.low else 1
 	var tick := ((Engine.get_process_frames() + get_index()) & beat) == 0
 	var moving := land and not own and vel.length_squared() > 625.0   # walking bob / step is Time-based: 30 Hz is plenty
-	var open := int(guard_t > 0.0) + 2 * int(foe == "charger" and recover_t > 0.0)
+	var open := int(guard_t > 0.0) + 2 * int(is_open())
 	var turned := absf(heading - _d_head) > TURN
 	if land and tex != null and foe != "shield" and art == null and _d_head < 1e8:   # upright art only looks left or right
 		turned = absf(cos(heading)) > 0.15 and (cos(heading) < 0.0) != (face < 0.0)
@@ -228,6 +230,11 @@ func is_stuck() -> bool:
 	return stuck_t > 0.0
 
 
+## Standing open after a lunge or a pounce: takes more damage (a heavy's rest after a slam is not that).
+func is_open() -> bool:
+	return recover_t > 0.0 and kind == "light"
+
+
 ## Soft ground shadow so a standing character does not float. Drawn by DrawKit.Shadows.
 func draw_shadow(ci: CanvasItem) -> void:
 	if land and tex and not art_drawn:
@@ -285,7 +292,7 @@ func _draw() -> void:
 func _draw_marks(a: float) -> void:
 	if foe == "shield":
 		_draw_guard(a)
-	elif foe == "charger" and recover_t > 0.0:  # open: takes more damage
+	elif is_open():  # takes more damage
 		DrawKit.good_ring(self, Vector2.ZERO, radius + 9.0, Color(UI.GOLD, a))
 	if wind_t > 0.0:
 		_draw_telegraph(a)
@@ -339,7 +346,7 @@ func _draw_telegraph(a: float) -> void:
 		DrawKit.warn_ring(self, Vector2.ZERO, HAZARD_R if wind_kind == "hazard" else CombatLogic.SLAM_R, k, red, locked)
 	elif wind_kind == "charge":
 		var dir := (aim_at - position).normalized()
-		DrawKit.warn_lane(self, dir * radius, dir, CombatLogic.CHARGE_SPEED * CombatLogic.CHARGE_TIME - radius, radius * 1.5, k, red, locked)
+		DrawKit.warn_lane(self, dir * radius, dir, lunge_len - radius, radius * 1.5, k, red, locked)
 	else:
 		var to := aim_at - position
 		DrawKit.aim_line(self, to.limit_length(radius), to, red, locked)

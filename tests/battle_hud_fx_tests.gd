@@ -111,7 +111,7 @@ func _frame(still: bool) -> void:
 func _seal(still: bool) -> void:
 	var r := await _make()
 	var fx: Node = r.get_meta("fx")
-	var hold: float = fx.seal("Đợt 2", "Xong!", "Wave 2 · Clear!")
+	var hold: float = fx.seal("Đợt 2", "Xong!")
 	_check(is_equal_approx(hold, 0.6 if still else 0.9), "still=%s: seal holds %.2f" % [still, hold])
 	for l: Label in fx.seal_box.find_children("Line*", "Label", true, false):
 		var w := l.get_theme_font("font").get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x

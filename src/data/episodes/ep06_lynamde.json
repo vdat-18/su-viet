@@ -3,7 +3,7 @@
  "status": "draft",
  "era": {
   "vi": "Thời Bắc thuộc",
-  "en": "The Northern Domination Era"
+  "en": "The Northern Domination"
  },
  "year": {
   "vi": "544",
@@ -20,6 +20,10 @@
  "objective": {
   "vi": "Giữ đầm Dạ Trạch trong sương mù và đánh bại tướng Dương Sàn!",
   "en": "Hold the Da Trach marsh in the mist and defeat the Liang general Duong San!"
+ },
+ "order": {
+  "vi": "Giữ đầm Dạ Trạch, hạ Dương Sàn!",
+  "en": "Hold Da Trach marsh, beat Duong San!"
  },
  "art": {
   "bg": "ep06_lynamde_bg",
@@ -163,7 +167,7 @@
    ]
   },
   {
-   "art": "ep06_lynamde_b10",
+   "art": "sc06_banner",
    "who": "ong_su",
    "text": {
     "vi": "Vạn Xuân kéo dài đến năm 602, khi quân nhà Tùy kéo sang. Nhưng tên gọi và ước mơ độc lập của nước Vạn Xuân vẫn được nhớ mãi!",

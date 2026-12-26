@@ -21,6 +21,10 @@
   "vi": "Nhử hạm đội Tống vào sông và hạ chủ tướng Hầu Nhân Bảo!",
   "en": "Lure the Song fleet up the river and defeat their commander Hou Renbao!"
  },
+ "order": {
+  "vi": "Nhử thuyền Tống, hạ Hầu Nhân Bảo!",
+  "en": "Lure the Song fleet, beat Hou Renbao!"
+ },
  "art": {
   "bg": "ep13_lehoan981_bg",
   "card": "ep13_lehoan981_card"

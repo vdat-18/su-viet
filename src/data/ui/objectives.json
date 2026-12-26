@@ -1,0 +1,7 @@
+{
+ "obj_hud_rescue": {"vi": "Cứu dân: %d/%d", "en": "Rescued: %d/%d"},
+ "obj_hud_officers": {"vi": "Đội trưởng: %d/%d", "en": "Officers: %d/%d"},
+ "obj_hud_keep_allies": {"vi": "Quân ta: %d (cần %d)", "en": "Troops: %d (need %d)"},
+ "obj_hud_target": {"vi": "Nơi giữ: %d%% (cần %d%%)", "en": "Place: %d%% (need %d%%)"},
+ "obj_hud_scrolls": {"vi": "Cuộn sử: %d/%d", "en": "Scrolls: %d/%d"}
+}

@@ -42,7 +42,7 @@ func _initialize() -> void:
 	_loc = root.get_node("Loc")
 	cards = L.load_cards()
 	var before := JSON.stringify(_save.d)
-	for t in [test_data, test_offer, test_opening, test_duo_and_need, test_taken_and_rare, test_reroll_and_maths, test_module, test_shop_perm, test_panel, test_panel_keys, test_panel_phone]:
+	for t in [test_data, test_offer, test_opening, test_showcase, test_duo_and_need, test_taken_and_rare, test_reroll_and_maths, test_module, test_shop_perm, test_panel, test_panel_keys, test_panel_phone]:
 		var errs: Array = []
 		await t.call(errs)
 		for m in errs:
@@ -122,6 +122,52 @@ func test_opening(e: Array) -> void:
 		if o.size() != 3 or tags.size() != 3 or o.any(func(c): return c["rarity"] == "duo" or c.has("need")):
 			e.append("seed %d: %s" % [s, _ids(o)])
 			return
+		if o.any(func(c): return not L.OPENING.has(c["id"])):
+			e.append("seed %d: a first card that does not act at once: %s" % [s, _ids(o)])
+			return
+
+
+## The first card shows itself: one burst at the first enemy near the hero, once; shots wear its colour.
+func test_showcase(e: Array) -> void:
+	var sc := GDScript.new()
+	sc.source_code = FAKE_RUN
+	sc.reload()
+	var run: Node2D = sc.new()
+	var m: Node2D = load("res://src/game/boons.gd").new()
+	run.module = m
+	run.player = _unit(Vector2.ZERO, 50.0)
+	m.setup(run)
+	var far := _unit(Vector2(L.SHOW_REACH + 40.0, 0), 500.0)
+	run.enemies = [far]
+	m.on_take(cards.filter(func(c): return c["id"] == "lua_dash")[0])
+	m.update(0.1)
+	if not run.hits.is_empty():
+		e.append("nobody near yet")
+	far.position = Vector2(200, 0)
+	m.update(0.1)
+	if run.hits.size() != 1 or not m.burns.has(far.get_instance_id()) or far.stagger_t < L.SHOW_STAGGER:
+		e.append("the burst hits, staggers and (fire) burns: %s" % [run.hits])
+	m.burns.clear()
+	m.update(0.1)
+	if run.hits.size() != 1:
+		e.append("only once")
+	if L.shot_color(cards, [], 0, Color.RED) != Color.RED or L.shot_color(cards, ["up_x"], 3, Color.RED) != Color.RED:
+		e.append("no card: the plain colour")
+	var two := {}
+	for i in 4:
+		two[L.shot_color(cards, ["lua_dash", "song_knock", "bong_ward"], i, Color.RED)] = true
+	if two.size() != 2 or not two.has(L.TAG_COLORS["lua"]) or not two.has(L.TAG_COLORS["song"]):
+		e.append("the first two colours take turns")
+	for c in cards:
+		if c["id"] == "trong_combo":
+			for lang in ["vi", "en"]:
+				for f in ["desc", "short"]:
+					if c.has(f) and not str(c[f][lang]).contains(str(L.SHOCK_EVERY)):
+						e.append("card text and rule differ: %s" % c[f][lang])
+	for u in [far, run.player]:
+		u.free()
+	m.free()
+	run.free()
 
 
 func test_duo_and_need(e: Array) -> void:
@@ -222,7 +268,7 @@ func test_module(e: Array) -> void:
 	if m.burns.is_empty() or m.patches.size() != 12:
 		e.append("burn %d patches %d" % [m.burns.size(), m.patches.size()])
 	m.on_perfect_dodge()
-	m.on_combo(10)
+	m.on_combo(L.SHOCK_EVERY)
 	m.on_special("cung")
 	a.knock = Vector2(400, 0)
 	b.position = a.position + Vector2(10, 0)

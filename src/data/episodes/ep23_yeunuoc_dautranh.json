@@ -21,9 +21,14 @@
   "vi": "Giữ ngọn đèn lớp học sáng qua đêm giông!",
   "en": "Keep the classroom lantern burning through the stormy night!"
  },
+ "order": {
+  "vi": "Giữ đèn lớp học sáng qua đêm!",
+  "en": "Keep the classroom lantern lit all night!",
+  "kind": "fiction"
+ },
  "art": {
   "bg": "ep05_batrieu_bg",
-  "card": "ep23_yeunuoc_dautranh_card"
+  "card": "sc23_steamer"
  },
  "mode": {
   "type": "waves",
@@ -61,7 +66,7 @@
  },
  "intro": [
   {
-   "art": "ep23_yeunuoc_dautranh_b1",
+   "art": "sc18_mountains",
    "who": "ong_su",
    "unlock": [
     "c23_canvuong",
@@ -73,7 +78,7 @@
    }
   },
   {
-   "art": "ep23_yeunuoc_dautranh_b2",
+   "art": "sc18_mountains",
    "who": "ong_su",
    "unlock": [
     "c23_phandinhphung"
@@ -84,7 +89,7 @@
    }
   },
   {
-   "art": "ep23_yeunuoc_dautranh_b3",
+   "art": "sc23_steamer",
    "who": "ong_su",
    "unlock": [
     "c23_phanboichau",
@@ -96,7 +101,7 @@
    }
   },
   {
-   "art": "ep23_yeunuoc_dautranh_b4",
+   "art": "sc23_lamp",
    "who": "ong_su",
    "unlock": [
     "c23_phanchautrinh",
@@ -108,7 +113,7 @@
    }
   },
   {
-   "art": "ep23_yeunuoc_dautranh_b5",
+   "art": "sc23_lamp",
    "who": "tam_hoctro",
    "unlock": [
     "c23_tam_fiction"
@@ -119,7 +124,7 @@
    }
   },
   {
-   "art": "ep23_yeunuoc_dautranh_b6",
+   "art": "sc23_lamp",
    "who": "ong_su",
    "text": {
     "vi": "Nhiệm vụ của em: giữ ngọn đèn lớp học sáng suốt đêm giông. Đây là phép ẩn dụ của trò chơi, không phải một trận đánh có thật!",
@@ -129,7 +134,7 @@
  ],
  "outro": [
   {
-   "art": "ep23_yeunuoc_dautranh_b7",
+   "art": "sc23_lamp",
    "who": "ong_su",
    "unlock": [
     "c23_duytan"
@@ -140,7 +145,7 @@
    }
   },
   {
-   "art": "ep23_yeunuoc_dautranh_b8",
+   "art": "sc23_lamp",
    "who": "ong_su",
    "text": {
     "vi": "Phan Châu Trinh mất ngày 24/3/1926 ở Sài Gòn, Phan Bội Châu mất năm 1940 ở Huế. Hai ông chọn con đường khác nhau nhưng cùng mong đất nước độc lập.",
@@ -148,7 +153,7 @@
    }
   },
   {
-   "art": "ep23_yeunuoc_dautranh_b9",
+   "art": "sc23_ship",
    "who": "ong_su",
    "unlock": [
     "c23_nguyentatthanh"
@@ -159,7 +164,7 @@
    }
   },
   {
-   "art": "ep23_yeunuoc_dautranh_b10",
+   "art": "sc23_steamer",
    "who": "ong_su",
    "unlock": [
     "c23_debate"

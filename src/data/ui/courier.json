@@ -40,8 +40,8 @@
   "en": "The yellow cone is what a guard can see. If it sweeps over you the Suspicion bar fills; when it is full you are spotted. Out of sight, the bar slowly drops.\n\nHide in tall grass, reeds or rice: you are only seen from very close. Crouching is slower, silent and harder to spot. Running is fast but guards hear it from far away.\n\nThrow a pebble (when you have one) to draw a guard away. Take your time and learn their patrol."
  },
  "cou_keys": {
-  "vi": "Phím: mũi tên hoặc WASD để đi, giữ Shift hoặc Space để chạy, C hoặc Ctrl để cúi người, E để ném sỏi, P hoặc Esc để dừng. Tay cầm: cần trái đi, A chạy, X cúi, B ném sỏi, Start dừng.",
-  "en": "Keys: arrows or WASD to move, hold Shift or Space to run, C or Ctrl to crouch, E to throw a pebble, P or Esc to pause. Gamepad: left stick moves, A runs, X crouches, B throws, Start pauses."
+  "vi": "Phím: mũi tên hoặc WASD để đi, giữ Shift hoặc Space để chạy, C để cúi người, E để ném sỏi, P hoặc Esc để dừng. Tay cầm: cần trái đi, A chạy, X cúi, B ném sỏi, Start dừng.",
+  "en": "Keys: arrows or WASD to move, hold Shift or Space to run, C to crouch, E to throw a pebble, P or Esc to pause. Gamepad: left stick moves, A runs, X crouches, B throws, Start pauses."
  },
  "cou_touch": {
   "vi": "Cảm ứng: kéo cần điều khiển ở góc trái; đẩy nhẹ thì cúi, đẩy vừa thì đi, đẩy hết cỡ thì chạy. Chạm vào bản đồ để ném sỏi tới chỗ đó.",

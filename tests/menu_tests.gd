@@ -3,7 +3,7 @@ extends SceneTree
 ## Run:  bash tools/godot.sh --headless --path . -s res://tests/menu_tests.gd --quit-after 4000
 
 const SIZES: Array[Vector2i] = [Vector2i(1280, 720), Vector2i(1558, 720)]
-const PARTS: Array[String] = ["Scene", "Logo", "Seal", "Subtitle", "Play", "Nav", "Utilities", "RankChip", "TodayTab", "HomeStrip"]
+const PARTS: Array[String] = ["Scene", "Logo", "Seal", "ModeTag", "Play", "Nav", "MoreTools", "Utilities", "RankChip", "TodayTab", "HomeStrip"]
 
 var MENU: GDScript
 var TS: GDScript
@@ -27,7 +27,7 @@ func _initialize() -> void:
 	var saved_path: String = str(_save.path)
 	var saved_lang: String = str(_loc.lang)
 	_save.path = "user://_menu_tests_save.json"
-	var tests: Array[Callable] = [test_layout, test_no_shade_one_red, test_language, test_progress_line, test_opening, test_new_rank, test_reduced, test_plain, test_focus_links, test_safe_area, test_mode_tag, test_mode_sheet, test_mode_notice, test_mode_locked]
+	var tests: Array[Callable] = [test_layout, test_no_shade_one_red, test_language, test_progress_line, test_opening, test_new_rank, test_reduced, test_plain, test_focus_links, test_safe_area, test_mode_tag, test_mode_sheet, test_mode_notice, test_mode_locked, test_more, test_few_words]
 	for t in tests:
 		_fresh()
 		var errs: Array = await t.call()
@@ -52,6 +52,7 @@ func _fresh() -> void:
 	_loc.lang = "vi"
 	MENU.set("_printed", true)
 	MENU.set("_last_rank", [])
+	MENU.set("_more", false)
 
 
 func _full() -> void:
@@ -98,6 +99,7 @@ func test_layout() -> Array:
 				_loc.lang = lang
 				if full:
 					_full()
+				MENU.set("_more", true)
 				var tag := "%d %s%s: " % [size.x, lang, " full" if full else ""]
 				var m := await _open(size)
 				for n in PARTS:
@@ -189,6 +191,7 @@ func test_progress_line() -> Array:
 
 func test_opening() -> Array:
 	var e: Array = []
+	MENU.set("_more", true)
 	MENU.set("_printed", false)
 	var m := await _open(SIZES[0], 1)
 	var logo := _part(m, "Logo") as Label
@@ -199,7 +202,7 @@ func test_opening() -> Array:
 	await create_timer(1.1).timeout
 	if logo.get_theme_color("font_color") != _ui.PAPER or logo.get_theme_color("font_outline_color") != _ui.INK:
 		e.append("the name is not finished")
-	for n: String in ["Seal", "Subtitle", "Play", "Nav", "Utilities", "RankChip", "Today"]:
+	for n: String in ["Seal", "ModeTag", "Play", "Nav", "Utilities", "RankChip", "Today"]:
 		if _part(m, n).modulate.a < 1.0 or _part(m, n).has_meta("fx_tw"):
 			e.append(n + " is not at rest")
 	await _close(m)
@@ -269,13 +272,14 @@ func test_plain() -> Array:
 			e.append(key + ": red plate")
 		for b: Button in _part(m, "Nav").get_children():
 			if _rect(b).end.y > 420.0:
-				e.append("%s: '%s' covers the rower" % [key, b.text])
+				e.append("%s: '%s' covers the rower, %s" % [key, b.text, _rect(b)])
 		await _close(m)
 	return e
 
 
 func test_focus_links() -> Array:
 	var e: Array = []
+	MENU.set("_more", true)
 	var m := await _open(SIZES[0])
 	var play := _part(m, "Play")
 	var nav := _part(m, "Nav").get_children()
@@ -298,6 +302,7 @@ func test_safe_area() -> Array:
 	_save.d["safe_test"] = [60, 0, 60, 20]
 	_save.d["text_scale"] = 115
 	_full()
+	MENU.set("_more", true)
 	for size in SIZES:
 		var m := await _open(size)
 		for n: String in ["Logo", "Play", "Nav", "Utilities", "RankChip", "Today"]:
@@ -305,6 +310,55 @@ func test_safe_area() -> Array:
 			if r.position.x < 119.0 or r.end.x > size.x - 119.0 or r.end.y > size.y - 20.0:
 				e.append("%d: %s %s" % [size.x, n, r])
 		await _close(m)
+	return e
+
+
+## The title, the day's cards and the window tools come and go with one button; the choice lasts while the game runs.
+func test_more() -> Array:
+	var e: Array = []
+	var m := await _open(SIZES[0])
+	var more := _part(m, "MoreTools") as Button
+	for on: bool in [false, true, false, true]:
+		for n: String in ["RankChip", "Today"]:
+			if _part(m, n).is_visible_in_tree() != on:
+				e.append("%s, open %s" % [n, on])
+		if more.has_meta("sel_prev") != on:
+			e.append("the button does not show that it is open")
+		if _part(m, "Nav").get_child(0).focus_neighbor_bottom.is_empty() == on:
+			e.append("open %s: arrow down from the entries" % on)
+		if on:
+			break
+		more.pressed.emit()
+		await process_frame
+	more.pressed.emit()
+	more.pressed.emit()
+	await _close(m)
+	m = await _open(SIZES[0])
+	if not _part(m, "RankChip").is_visible_in_tree():
+		e.append("forgotten on the next visit")
+	await _close(m)
+	return e
+
+
+## At most 25 words at first sight, one of them the button that matters.
+func test_few_words() -> Array:
+	var e: Array = []
+	for lang: String in ["vi", "en"]:
+		for full: bool in [false, true]:
+			_fresh()
+			_loc.lang = lang
+			_save.d["learn_seen"] = true
+			if full:
+				_full()
+			var m := await _open(SIZES[0])
+			var n := 0
+			for c: Control in m.find_children("*", "Control", true, false):
+				if c.is_visible_in_tree() and (c is Label or c is Button):
+					n += str(c.get("text")).replace("\n", " ").split(" ", false).size()
+			print("      menu %s %s: %d words" % [lang, "with progress" if full else "new", n])
+			if n > 25:
+				e.append("%s full=%s: %d words" % [lang, full, n])
+			await _close(m)
 	return e
 
 

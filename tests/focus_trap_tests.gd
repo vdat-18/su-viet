@@ -81,6 +81,8 @@ func _run() -> void:
 	_check(await _leaves(pick, KEY_DOWN, 1), "compare: Down leaves the episode drop-down")
 
 	await _open("menu")
+	main.current._show_more(true)  # the cards wait behind "More"
+	await _wait(2)
 	var strip: Array = _find(main.current, "ScrollContainer", []).filter(func(n: Node): return n.name == "HomeStrip")
 	_check(strip.size() == 1, "menu: card strip built")
 	if strip.size() == 1:

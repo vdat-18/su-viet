@@ -21,9 +21,14 @@
   "vi": "Bảo vệ đoàn vận tải qua mưa lũ và đá lở!",
   "en": "Protect the supply convoy through floods and rockslides!"
  },
+ "order": {
+  "vi": "Đưa đoàn vận tải qua mưa lũ!",
+  "en": "Bring the convoy through the floods!",
+  "kind": "fiction"
+ },
  "art": {
   "bg": "ep03_trieuda_bg",
-  "card": "ep25b_1954_1973_card"
+  "card": "sc25b_trucks"
  },
  "mode": {
   "type": "waves",
@@ -62,7 +67,7 @@
  },
  "intro": [
   {
-   "art": "ep25b_1954_1973_b1",
+   "art": "sc25b_river",
    "who": "ong_su",
    "unlock": [
     "c25b_division"
@@ -73,7 +78,7 @@
    }
   },
   {
-   "art": "ep25b_1954_1973_b2",
+   "art": "sc25b_trucks",
    "who": "ong_su",
    "unlock": [
     "c25b_truongson"
@@ -84,7 +89,7 @@
    }
   },
   {
-   "art": "ep25b_1954_1973_b3",
+   "art": "sc25b_trucks",
    "who": "ong_su",
    "unlock": [
     "c25b_trail_people"
@@ -95,7 +100,7 @@
    }
   },
   {
-   "art": "ep25b_1954_1973_b4",
+   "art": "sc25b_trucks",
    "who": "hanh_dancong",
    "unlock": [
     "c25b_hanh_fiction"
@@ -106,7 +111,7 @@
    }
   },
   {
-   "art": "ep25b_1954_1973_b5",
+   "art": "sc25b_trucks",
    "who": "ong_su",
    "text": {
     "vi": "Nhiệm vụ của em: bảo vệ đoàn vận tải qua mưa lũ và đá lở để con đường thông suốt. Cảnh này do trò chơi tưởng tượng, không phải một trận đánh có thật!",
@@ -116,7 +121,7 @@
  ],
  "outro": [
   {
-   "art": "ep25b_1954_1973_b6",
+   "art": "sc24b_bridge",
    "who": "ong_su",
    "unlock": [
     "c25b_12days",
@@ -128,7 +133,7 @@
    }
   },
   {
-   "art": "ep25b_1954_1973_b7",
+   "art": "sc24b_bridge",
    "who": "ong_su",
    "unlock": [
     "c25b_civilians"
@@ -139,7 +144,7 @@
    }
   },
   {
-   "art": "ep25b_1954_1973_b8",
+   "art": "sc24_hanoi",
    "who": "ong_su",
    "unlock": [
     "c25b_paris",
@@ -151,7 +156,7 @@
    }
   },
   {
-   "art": "ep25b_1954_1973_b9",
+   "art": "sc25b_river",
    "who": "ong_su",
    "unlock": [
     "c25b_views"

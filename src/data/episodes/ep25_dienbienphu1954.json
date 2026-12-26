@@ -21,9 +21,13 @@
   "vi": "Đào hào tiến chắc tới Đồi A1, rồi chiếm cứ điểm!",
   "en": "Dig a trench steadily toward Hill A1, then take the strongpoint!"
  },
+ "order": {
+  "vi": "Đào hào tới Đồi A1!",
+  "en": "Dig the trench to Hill A1!"
+ },
  "art": {
   "bg": "ep03_trieuda_bg",
-  "card": "ep25_dienbienphu1954_card"
+  "card": "sc25_porters"
  },
  "mode": {
   "type": "waves",
@@ -63,7 +67,7 @@
  },
  "intro": [
   {
-   "art": "ep25_dienbienphu1954_b1",
+   "art": "sc25_valley",
    "who": "ong_su",
    "unlock": [
     "c25_background",
@@ -75,7 +79,7 @@
    }
   },
   {
-   "art": "ep25_dienbienphu1954_b2",
+   "art": "sc24b_mountains",
    "who": "ong_su",
    "unlock": [
     "c25_strategy"
@@ -86,7 +90,7 @@
    }
   },
   {
-   "art": "ep25_dienbienphu1954_b3",
+   "art": "sc25_porters",
    "who": "ong_su",
    "unlock": [
     "c25_dancong",
@@ -98,7 +102,7 @@
    }
   },
   {
-   "art": "ep25_dienbienphu1954_b4",
+   "art": "sc25_porters",
    "who": "hanh_dancong",
    "unlock": [
     "c25_hanh_fiction"
@@ -109,7 +113,7 @@
    }
   },
   {
-   "art": "ep25_dienbienphu1954_b5",
+   "art": "sc25_porters",
    "who": "ong_su",
    "text": {
     "vi": "Chiến dịch mở màn ngày 13 tháng 3 năm 1954. Hai bên đều chịu nhiều mất mát. Nhiệm vụ của em: mở đường cho đoàn dân công và chiếm cứ điểm Đồi A1.",
@@ -119,7 +123,7 @@
  ],
  "outro": [
   {
-   "art": "ep25_dienbienphu1954_b6",
+   "art": "sc25_valley",
    "who": "ong_su",
    "unlock": [
     "c25_victory"
@@ -130,7 +134,7 @@
    }
   },
   {
-   "art": "ep25_dienbienphu1954_b7",
+   "art": "sc25b_river",
    "who": "ong_su",
    "unlock": [
     "c25_geneva"
@@ -141,7 +145,7 @@
    }
   },
   {
-   "art": "ep25_dienbienphu1954_b8",
+   "art": "sc25b_river",
    "who": "ong_su",
    "unlock": [
     "c25_17th"
@@ -152,7 +156,7 @@
    }
   },
   {
-   "art": "ep25_dienbienphu1954_b9",
+   "art": "sc25_valley",
    "who": "ong_su",
    "unlock": [
     "c25_election"

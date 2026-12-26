@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "ba_trieu" (ep05, Ba Trieu 248): forest guerrilla, morale, elephant charge.
 ##
 ## What the sources say (docs/research/ep05_batrieu.md): the 248 uprising began in Cuu Chan and spread to
@@ -71,7 +72,7 @@ func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id) or not Fx.main:
 		return
 	_said[id] = true
-	Fx.main.toast(_s(key), col)
+	Say.tell(run, key, col)
 
 
 func on_wave_start(cycle: int) -> void:
@@ -172,18 +173,19 @@ func hurt_mul(_dmg: float, _src) -> float:
 
 
 func hud_text() -> String:
-	var lines: Array = [_s("bt_rule_hud") % int(morale)]
+	if relief_t > 0.0 and relief_t <= RELIEF_WARN:
+		return _s("bt_rule_hud_relief") % int(ceil(relief_t))
 	if charge_cd > 0.0:
-		lines.append(_s("bt_rule_hud_cd") % int(ceil(charge_cd)))
-	elif morale >= MORALE_NEED:
-		lines.append(_s("bt_rule_hud_ready"))
-	else:
-		lines.append(_s("bt_rule_hud_need") % int(MORALE_NEED))
-	if relief_t > 0.0 and not relief_done:
-		lines.append(_s("bt_rule_hud_relief") % int(ceil(relief_t)))
-	if in_forest:
-		lines.append(_s("bt_rule_hud_forest"))
-	return "\n".join(lines)
+		return _s("bt_rule_hud_cd") % int(ceil(charge_cd))
+	return _s("bt_rule_hud_ready") if morale >= MORALE_NEED else _s("bt_rule_hud") % int(morale)
+
+
+func hud_icon() -> String:
+	return "elephant"
+
+
+func hud_ratio() -> float:
+	return 1.0 - charge_cd / CHARGE_CD if charge_cd > 0.0 else clampf(morale / MORALE_NEED, 0.0, 1.0)
 
 
 # ---------------------------------------------------------------- drawing

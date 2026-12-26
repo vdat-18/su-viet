@@ -21,9 +21,13 @@
   "vi": "Giành lại thành Đại La và đánh bại viện binh Nam Hán của Trần Bảo!",
   "en": "Win back the citadel of Dai La and defeat Tran Bao's Southern Han reinforcements!"
  },
+ "order": {
+  "vi": "Giành lại thành Đại La!",
+  "en": "Win back Dai La Citadel!"
+ },
  "art": {
   "bg": "ep08_khuc_bg",
-  "card": "ep10_duongdinhnghe931_card"
+  "card": "sc10_dai_la"
  },
  "mode": {
   "type": "waves",
@@ -63,7 +67,7 @@
  },
  "intro": [
   {
-   "art": "ep10_duongdinhnghe931_b1",
+   "art": "sc10_dai_la",
    "who": "ong_su",
    "text": {
     "vi": "Năm 930, quân Nam Hán, một nước ở phía nam Trung Hoa, bắt Khúc Thừa Mỹ và chiếm thành Đại La. Vua Nam Hán để tướng Lý Tiến ở lại giữ thành.",
@@ -74,7 +78,7 @@
    ]
   },
   {
-   "art": "ep10_duongdinhnghe931_b2",
+   "art": "ep04_haibatrung_b2",
    "who": "minh",
    "text": {
     "vi": "Vậy có ai đứng lên giành lại thành không hả ông?",
@@ -85,7 +89,7 @@
    ]
   },
   {
-   "art": "ep10_duongdinhnghe931_b3",
+   "art": "sc10_dusk",
    "who": "ong_su",
    "text": {
     "vi": "Có chứ! Đó là Dương Đình Nghệ, người Ái Châu, nay thuộc Thanh Hóa. Ông vốn là tướng cũ của họ Khúc và muốn giành lại quyền tự chủ.",
@@ -96,7 +100,7 @@
    ]
   },
   {
-   "art": "ep10_duongdinhnghe931_b4",
+   "art": "sc10_dusk",
    "who": "ong_su",
    "text": {
     "vi": "Sử cũ chép ông nuôi ba nghìn 'con nuôi', tức những người lính thân tín được ông coi như con. Con số ấy khó kiểm chứng, nên em hãy xem thẻ truyền thuyết nhé!",
@@ -107,7 +111,7 @@
    ]
   },
   {
-   "art": "ep10_duongdinhnghe931_b5",
+   "art": "sc21_march",
    "who": "ong_su",
    "text": {
     "vi": "Năm 931, ông kéo quân từ Ái Châu ra vây thành Đại La. Vua Nam Hán sai Trần Bảo đem quân sang cứu, nhưng viện binh chưa đến thì thành đã bị hạ. Lý Tiến bỏ chạy về nước.",
@@ -118,7 +122,7 @@
    ]
   },
   {
-   "art": "ep10_duongdinhnghe931_b6",
+   "art": "sc10_dusk",
    "who": "ong_su",
    "text": {
     "vi": "Đến lượt em! Hãy giành lại thành Đại La, rồi đánh bại đạo viện binh của Trần Bảo đang kéo tới. Chúc em may mắn!",
@@ -128,7 +132,7 @@
  ],
  "outro": [
   {
-   "art": "ep10_duongdinhnghe931_b7",
+   "art": "sc10_dusk",
    "who": "ong_su",
    "text": {
     "vi": "Trần Bảo đến nơi và cho quân vây thành. Dương Đình Nghệ đem quân ra đánh. Trần Bảo thua và chết trận. Quân Nam Hán bị đuổi khỏi Đại La.",
@@ -139,7 +143,7 @@
    ]
   },
   {
-   "art": "ep10_duongdinhnghe931_b8",
+   "art": "sc16_thang_long",
    "who": "ong_su",
    "text": {
     "vi": "Sau chiến thắng, Dương Đình Nghệ tự xưng tiết độ sứ và cai quản đất nước. Ông giao Ái Châu cho Ngô Quyền, tướng và cũng là con rể của ông. Đinh Công Trứ thì trông coi Hoan Châu.",
@@ -151,7 +155,7 @@
    ]
   },
   {
-   "art": "ep10_duongdinhnghe931_b9",
+   "art": "sc10_dusk",
    "who": "ong_su",
    "text": {
     "vi": "Sử cũ chép rất ít về khoảng sáu năm ông cầm quyền. Mùa xuân năm 937, ông bị một tướng dưới quyền là Kiều Công Tiễn giết hại. Kiều Công Tiễn lên thay ông. Sử không chép rõ vì sao.",
@@ -163,7 +167,7 @@
    ]
   },
   {
-   "art": "ep10_duongdinhnghe931_b10",
+   "art": "sc10_dai_la",
    "who": "ong_su",
    "text": {
     "vi": "Lúc ấy Ngô Quyền, con rể của Dương Đình Nghệ, đang trông coi Ái Châu. Ông ấy sẽ làm gì? Hãy lật sang trang sau nhé!",

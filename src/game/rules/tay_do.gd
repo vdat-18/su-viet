@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "tay_do" (ep17b, the Ho dynasty and Tay Do citadel, 1400-1407).
 ##
 ## What the sources say (docs/research/ep17b_nhaho1400.md, codex c17b_tay_do / c17b_long_dan /
@@ -66,7 +67,7 @@ func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id) or run.bot or not Fx.main:
 		return
 	_said[id] = true
-	Fx.main.toast(_s(key), col)
+	Say.tell(run, key, col)
 
 
 func _inside(p: Vector2, m := 0.0) -> bool:
@@ -158,9 +159,15 @@ func hud_text() -> String:
 	var line := _s("td_rule_hud") % [ready, guns.size(), int(support)]
 	if support < SUP_LOW:
 		line += "\n" + _s("td_rule_hud_low")
-	else:
-		line += "\n" + _s("td_rule_hud_in" if _inside(run.player.position) else "td_rule_hud_out")
 	return line
+
+
+func hud_icon() -> String:
+	return "gun"
+
+
+func hud_ratio() -> float:
+	return support / 100.0
 
 
 # ---------------------------------------------------------------- drawing

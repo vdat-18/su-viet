@@ -2,8 +2,8 @@
  "id": "ep04c_phunam_oceo",
  "status": "draft",
  "era": {
-  "vi": "Thời Bắc thuộc",
-  "en": "The Northern Domination"
+  "vi": "Vương quốc Phù Nam",
+  "en": "The Kingdom of Funan"
  },
  "year": {
   "vi": "Khoảng thế kỷ I – VII",
@@ -21,9 +21,14 @@
   "vi": "Giữ thương cảng khi nước dâng: ẩn trong sân nhà sàn và đánh bại thủ lĩnh cướp biển hư cấu!",
   "en": "Hold the trading port in the flood season: shelter in stilt-house yards and defeat the fictional pirate chief!"
  },
+ "order": {
+  "vi": "Giữ thương cảng mùa nước dâng!",
+  "en": "Hold the flooded trading port!",
+  "kind": "fiction"
+ },
  "art": {
   "bg": "ep06_lynamde_bg",
-  "card": "ep04c_phunam_oceo_card"
+  "card": "sc04c_delta"
  },
  "mode": {
   "type": "waves",
@@ -62,7 +67,7 @@
  },
  "intro": [
   {
-   "art": "ep04c_phunam_oceo_b1",
+   "art": "sc04c_delta",
    "who": "ong_su",
    "text": {
     "vi": "Khoảng hai nghìn năm trước, ở miền Nam nước ta ngày nay đã có một vương quốc cổ. Sử sách Trung Hoa gọi là Phù Nam. Vương quốc này tồn tại từ khoảng thế kỷ I đến khoảng thế kỷ VI–VII, quanh vùng Đồng bằng sông Cửu Long và hạ lưu sông Mê Kông (nay có phần ở Việt Nam, phần ở Campuchia).",
@@ -73,7 +78,7 @@
    ]
   },
   {
-   "art": "ep04c_phunam_oceo_b2",
+   "art": "ep04_haibatrung_b2",
    "who": "minh",
    "text": {
     "vi": "Ông ơi, làm sao người ta biết về một vương quốc cổ như vậy ạ?",
@@ -81,7 +86,7 @@
    }
   },
   {
-   "art": "ep04c_phunam_oceo_b3",
+   "art": "sc04c_stilts",
    "who": "ong_su",
    "text": {
     "vi": "Nhờ hai nguồn: chữ ghi chép của người Trung Hoa, và các nhà khảo cổ đào được di vật dưới đất. Năm 1944, nhà khảo cổ người Pháp Louis Malleret khai quật khu Óc Eo ở An Giang và tìm ra rất nhiều vật quý.",
@@ -94,7 +99,7 @@
    ]
   },
   {
-   "art": "ep04c_phunam_oceo_b4",
+   "art": "sc04c_delta",
    "who": "ong_su",
    "text": {
     "vi": "Óc Eo là một thương cảng. Tàu thuyền từ nhiều nơi cập bến để trao đổi hàng hóa. Người ta tìm thấy tiền, hạt chuỗi, đồ trang sức, con dấu, và cả một huy chương vàng của La Mã.",
@@ -105,7 +110,7 @@
    ]
   },
   {
-   "art": "ep04c_phunam_oceo_b5",
+   "art": "sc04c_stilts",
    "who": "ong_su",
    "text": {
     "vi": "Cư dân Óc Eo sống ở vùng đất thấp nhiều nước. Họ ở nhà sàn và đào nhiều kênh để đi lại, dẫn nước và buôn bán. Dấu vết các kênh này còn thấy được trên ảnh chụp từ trên cao.",
@@ -117,7 +122,7 @@
    ]
   },
   {
-   "art": "ep04c_phunam_oceo_b6",
+   "art": "sc04c_delta",
    "who": "ha",
    "name": {
     "vi": "Hà",
@@ -132,7 +137,7 @@
    ]
   },
   {
-   "art": "ep04c_phunam_oceo_b7",
+   "art": "sc04c_stilts",
    "who": "ong_su",
    "text": {
     "vi": "Đến lượt em! Hãy giữ vững thương cảng và đánh bại thủ lĩnh cướp biển. Chúc em may mắn!",
@@ -142,7 +147,7 @@
  ],
  "outro": [
   {
-   "art": "ep04c_phunam_oceo_b8",
+   "art": "sc04c_delta",
    "who": "ong_su",
    "text": {
     "vi": "Cảng được giữ vững, thuyền buôn lại ra khơi. Đây chỉ là trò chơi, nhưng nó cho em thấy một thương cảng cần được bảo vệ để việc buôn bán diễn ra yên ổn.",
@@ -150,7 +155,7 @@
    }
   },
   {
-   "art": "ep04c_phunam_oceo_b9",
+   "art": "sc04c_port",
    "who": "ong_su",
    "text": {
     "vi": "Ở Óc Eo, người ta tìm thấy cả tượng thần Visnu của Ấn Độ giáo lẫn tượng Phật. Điều đó cho thấy văn hóa Ấn Độ ảnh hưởng mạnh đến Phù Nam qua đường biển.",
@@ -161,7 +166,7 @@
    ]
   },
   {
-   "art": "ep04c_phunam_oceo_b10",
+   "art": "sc04c_stilts",
    "who": "ong_su",
    "text": {
     "vi": "Sử Trung Hoa còn chép một chuyện xưa về người lập nước là Hỗn Điền và Liễu Diệp. Đó là truyền thuyết ghi trong sử Trung Hoa, em đừng tin như sự thật chắc chắn nhé!",
@@ -172,7 +177,7 @@
    ]
   },
   {
-   "art": "ep04c_phunam_oceo_b11",
+   "art": "sc04c_delta",
    "who": "ong_su",
    "text": {
     "vi": "Về sau Phù Nam yếu dần. Khoảng thế kỷ VI–VII, Chân Lạp, một nước láng giềng, thôn tính phần lớn đất Phù Nam. Nhưng những di vật ở Óc Eo vẫn còn, kể lại một nền văn minh cổ ở phương Nam.",

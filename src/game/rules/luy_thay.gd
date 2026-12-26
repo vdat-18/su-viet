@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "luy_thay" (ep19b, the divided country; the fictional village, Luy Thay as a lesson).
 ##
 ## What the sources say (docs/research/ep19b_trinhnguyen.md, episode JSON, card c19b_luythay):
@@ -67,7 +68,7 @@ func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id) or run.bot or not Fx.main:
 		return
 	_said[id] = true
-	Fx.main.toast(_s(key), col)
+	Say.tell(run, key, col)
 
 
 func entry_point() -> Vector2:
@@ -212,9 +213,15 @@ func hud_text() -> String:
 	var line := _s("lt_rule_hud") % [int(round(float(gstr[0]) * 100.0)), int(round(float(gstr[1]) * 100.0)), int(round(float(gstr[2]) * 100.0))]
 	if breached.has(true):
 		line += "\n" + _s("lt_rule_hud_breach")
-	else:
-		line += "\n" + _s("lt_rule_hud_hold")
 	return line
+
+
+func hud_icon() -> String:
+	return "gate"
+
+
+func hud_ratio() -> float:
+	return minf(float(gstr[0]), minf(float(gstr[1]), float(gstr[2])))
 
 
 # ---------------------------------------------------------------- drawing

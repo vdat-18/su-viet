@@ -303,7 +303,6 @@ func _cards_panel() -> Control:
 	p.touchy = _phone()
 	p.bold_merit = 12
 	main.current.hud_tb.visible = false
-	main.current.hud_hint_plate.visible = false
 	return p
 
 

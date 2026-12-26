@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "cang_buon" (ep04b, Champa: the trading harbour).
 ##
 ## The history lesson (docs/research/ep04b_champa.md, codex c04b_trade): the Champa coast lay on the
@@ -55,7 +56,7 @@ func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id) or run.bot or not Fx.main:
 		return
 	_said[id] = true
-	Fx.main.toast(_s(key), col)
+	Say.tell(run, key, col)
 
 
 func on_wave_start(cycle: int) -> void:
@@ -101,7 +102,6 @@ func update(delta: float) -> void:
 		q["ship"] = float(q["ship"]) - delta
 		if float(q["ship"]) <= 0.0:
 			q["cap"] = 0.0
-			_say("left", "cangbuon_left", UI.INK)
 			continue
 		if _pirates_at(p):
 			q["cap"] = maxf(float(q["cap"]) - delta, 0.0)
@@ -149,6 +149,14 @@ func hud_text() -> String:
 		if float(q["ship"]) > 0.0:
 			return line + "\n" + _s("cangbuon_hud_wait") % int(ceil(float(q["ship"])))
 	return line
+
+
+func hud_icon() -> String:
+	return "boat"
+
+
+func hud_ratio() -> float:
+	return -1.0
 
 
 # ---------------------------------------------------------------- drawing

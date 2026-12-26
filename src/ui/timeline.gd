@@ -3,6 +3,7 @@ extends Control
 
 const THUMBS := preload("res://src/ui/thumbs.gd")
 const LEARN := preload("res://src/core/learn.gd")
+const WORDS := preload("res://src/core/brief_words.gd")
 
 var args: Dictionary = {}
 var _detail: PanelContainer
@@ -14,6 +15,7 @@ var _cards := {}           # episode id -> card
 var _faces := {}           # card style boxes, see _face
 var _ring: StyleBoxFlat
 var _chip: StyleBoxFlat
+var _mark_box: StyleBoxFlat
 var _era_box: StyleBoxFlat
 var _era_line: StyleBoxFlat
 var _empty := StyleBoxEmpty.new()
@@ -39,7 +41,8 @@ func _ready() -> void:
 		add_child(cl)
 		UI.full(cl)
 		return
-	var page := UI.page(self, Loc.t("timeline_title"), "menu")
+	var page := UI.page(self, Loc.t("tl_title"), "menu")
+	_build_legend(page.get_parent().get_child(0))
 	_build_merit(page.get_parent().get_child(0))
 	# Big text makes the page taller and wider than a phone screen: the upper part scrolls and the toolbar wraps,
 	# instead of the whole page shrinking (which made every button smaller than a finger). See _fit_top.
@@ -132,6 +135,36 @@ func _build_merit(title_row: Node) -> void:
 	title_row.add_child(plate)
 
 
+## What the small "AI" mark on the cards means, said once for the whole screen.
+func _build_legend(title_row: Node) -> void:
+	if not Data.episodes.any(func(ep: Dictionary) -> bool: return str(ep.get("status", "draft")) == "draft"):
+		return
+	var hb := HBoxContainer.new()
+	hb.name = "DraftLegend"
+	hb.add_theme_constant_override("separation", 8)
+	hb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hb.add_child(_draft_mark())
+	var l := UI.label(Loc.t("tl_draft"), UI.T_CAPTION, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hb.add_child(l)
+	title_row.add_child(hb)
+
+
+func _draft_mark() -> Control:
+	var l := UI.label("AI", UI.T_MICRO, UI.INK, HORIZONTAL_ALIGNMENT_CENTER, false)
+	l.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))
+	var pn := PanelContainer.new()
+	if _mark_box == null:
+		_mark_box = UI.box(UI.PAPER_LIGHT, UI.INK_SOFT, 5, 2, 0)
+		_mark_box.content_margin_left = 6.0
+		_mark_box.content_margin_right = 6.0
+	pn.add_theme_stylebox_override("panel", _mark_box)
+	pn.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	pn.add_child(l)
+	return pn
+
+
 ## Learning tools on the left, then shop and settings; weapon and difficulty are global choices, so they live here
 ## rather than in every episode's sheet. Buttons are as wide as their words: one line at 1280 up to 115% text.
 func _build_toolbar(to: Control) -> void:
@@ -140,8 +173,9 @@ func _build_toolbar(to: Control) -> void:
 	bar.add_theme_constant_override("v_separation", 10)
 	to.add_child(bar)
 	bar.add_child(UI.tone(UI.button(Loc.t("btn_codex"), func(): Fx.goto("codex", {"back": "timeline"}), Vector2(104, 56)), "jade"))
-	bar.add_child(UI.tone(UI.button(Loc.t("btn_tutor"), func(): Fx.goto("tutor", {"back": "timeline"}), Vector2(104, 56)), "jade"))
-	bar.add_child(UI.tone(UI.button(Loc.t("btn_vocab"), func(): Fx.goto("vocab", {"back": "timeline"}), Vector2(104, 56)), "jade"))
+	if LEARN.on(args):  # in just play they stay under Explore
+		bar.add_child(UI.tone(UI.button(Loc.t("btn_tutor"), func(): Fx.goto("tutor", {"back": "timeline"}), Vector2(104, 56)), "jade"))
+		bar.add_child(UI.tone(UI.button(Loc.t("btn_vocab"), func(): Fx.goto("vocab", {"back": "timeline"}), Vector2(104, 56)), "jade"))
 	bar.add_child(UI.button(Loc.t("btn_shop"), func(): Fx.goto("shop"), Vector2(104, 56)))
 	bar.add_child(UI.button(Loc.t("btn_settings"), func(): Fx.goto("settings", {"back": "timeline"}), Vector2(104, 56)))
 	var sp := Control.new()
@@ -263,41 +297,42 @@ func _card(ep: Dictionary) -> Control:
 	pn.add_child(vb)
 	var img := _art_rect(str(ep.get("art", {}).get("card", "title")), _cards_made)
 	_cards_made += 1
-	img.custom_minimum_size = Vector2(0, 80 if UI.ACCESS.text_scale() <= 115 else 68)
+	img.custom_minimum_size = Vector2(0, 108 if UI.ACCESS.text_scale() <= 115 else 84)
 	img.draw.connect(_draw_print.bind(img, not unlocked))
 	vb.add_child(img)
 	var seal := seal_text(id)
 	if seal != "":  # laid over the picture so the card keeps its size
 		img.add_child(_seal_plate(seal))
+	var line := HBoxContainer.new()
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.add_theme_constant_override("separation", 6)
+	vb.add_child(line)
+	var draft := str(ep.get("status", "draft")) == "draft"
 	var year := UI.label(Loc.pick(ep.get("year", "")), 20, UI.RED if unlocked else UI.INK_SOFT)
+	year.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	year.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))
 	_clamp_lines(year, 1)
-	_shrink_to(year, 1)
-	vb.add_child(year)
+	_shrink_to(year, 1, 40.0 if draft else 0.0)
+	line.add_child(year)
+	if draft:
+		line.add_child(_draft_mark())
 	var t := UI.label(Loc.pick(ep.get("title", "")), 20, UI.INK if unlocked else UI.INK_SOFT)
 	_clamp_lines(t, 2)
 	_shrink_to(t, 2)
 	t.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(t)
-	# status on the left, the draft tag on the right of the same line
-	var foot := HBoxContainer.new()
-	foot.custom_minimum_size.y = 28.0
-	foot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vb.add_child(foot)
+	# the state is told on the picture: stars, the "new" seal, or the padlock of _draw_print
 	if done:
-		var row := UI.stars(int((Save.get_v("stars") as Dictionary).get(id, 0)), 22.0)
-		row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		foot.add_child(row)
-	elif not unlocked:
-		foot.add_child(UI.label(Loc.t("locked"), 18, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_LEFT, false))
-	elif id == _next_id:
+		var row := UI.lacquer(UI.stars(int((Save.get_v("stars") as Dictionary).get(id, 0)), 22.0))
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		img.add_child(row)
+		row.position = Vector2(6, 6)
+	elif unlocked and id == _next_id:
 		_new_seal(img)
-	else:
-		foot.add_child(UI.badge(Loc.t("new"), "red"))
-	if str(ep.get("status", "draft")) == "draft":
-		var tag := UI.label(Loc.t("draft_tag"), UI.T_MICRO, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_RIGHT, false)
-		tag.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		foot.add_child(tag)
+	elif unlocked:
+		var tag := UI.badge(Loc.t("new"), "red")
+		img.add_child(tag)
+		tag.position = Vector2(6, 6)
 	var b := Button.new()
 	b.flat = true
 	b.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -387,11 +422,11 @@ func _clamp_lines(l: Label, n: int) -> void:
 
 
 ## Smaller type (never under T_MICRO) for card text a little too long for `n` lines; what still does not fit ends in "…".
-func _shrink_to(l: Label, n: int) -> void:
+func _shrink_to(l: Label, n: int, taken := 0.0) -> void:
 	# not in the tree yet, so no theme: name the body face, which is wider in easy-read mode
 	var font: Font = l.get_theme_font("font") if l.has_theme_font_override("font") else UI.ACCESS.font(UI.FONT_BODY, "body")
 	var px := l.get_theme_font_size("font_size")
-	while px > UI.T_MICRO and font.get_multiline_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, CARD.x - 30.0 - 8.0 * (n - 1), px).y > font.get_height(px) * (n + 0.5):
+	while px > UI.T_MICRO and font.get_multiline_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, CARD.x - 30.0 - taken - 8.0 * (n - 1), px).y > font.get_height(px) * (n + 0.5):
 		px -= 1
 	l.add_theme_font_size_override("font_size", px)
 
@@ -501,12 +536,15 @@ func _select(ep: Dictionary) -> void:
 		year.add_theme_font_override("font", strong)
 		vb.add_child(year)
 		vb.add_child(title)
-	vb.add_child(UI.rich(Loc.both(ep.get("blurb", "")), 18))
-	if str(ep.get("status", "draft")) == "draft":
-		vb.add_child(UI.label(Loc.t("draft_notice"), UI.T_MICRO, UI.INK_SOFT))
+	# one sentence; the whole text and the full draft notice open with "Read more"
+	var short := UI.rich(Loc.both({"vi": WORDS.context(ep, "vi"), "en": WORDS.context(ep, "en")}), 20)
+	short.name = "Short"
+	vb.add_child(short)
+	var more := UI.quiet(UI.button(Loc.t("tl_more"), func(): _read_more(ep, vb), Vector2(0, 56)))
+	more.name = "ReadMore"
 	if unlocked:
 		var btns := HFlowContainer.new()
-		btns.add_theme_constant_override("h_separation", 12)
+		btns.add_theme_constant_override("h_separation", 8)
 		btns.add_theme_constant_override("v_separation", 10)
 		side.add_child(btns)
 		var learn := LEARN.on(args)
@@ -521,6 +559,7 @@ func _select(ep: Dictionary) -> void:
 			var hear := UI.quiet(UI.button(Loc.t("learn_hear"), func(): Fx.goto(to[0], to[1]), Vector2(150, 56)))
 			hear.name = "HearStory"
 			btns.add_child(hear)
+		btns.add_child(more)
 		btns.add_child(UI.quiet(UI.button(Loc.t("btn_watch"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "watch"}), Vector2(150, 56))))
 	else:
 		var why := HBoxContainer.new()
@@ -532,17 +571,32 @@ func _select(ep: Dictionary) -> void:
 		var hint := UI.label(Loc.t("locked_hint"), 22, UI.INK)
 		hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		why.add_child(hint)
+		why.add_child(more)
 		side.add_child(UI.well(why))
 	if not first:
 		UI.enter(hb, "fade")
 
 
+## The sentence gives way to the whole text; a second press folds it again.
+func _read_more(ep: Dictionary, vb: VBoxContainer) -> void:
+	var short := vb.get_node("Short") as Control
+	var full := vb.get_node_or_null("Full")
+	if full == null:
+		full = VBoxContainer.new()
+		full.name = "Full"
+		full.add_child(UI.rich(Loc.both(ep.get("blurb", "")), 18))
+		if str(ep.get("status", "draft")) == "draft":
+			full.add_child(UI.label(Loc.t("draft_notice"), UI.T_MICRO, UI.INK_SOFT))
+		vb.add_child(full)
+		full.hide()
+	full.visible = not full.visible
+	short.visible = not full.visible
+	UI.selected(_detail.find_child("ReadMore", true, false), full.visible)
+
+
 func _options() -> HBoxContainer:
 	var opts := HBoxContainer.new()
 	opts.add_theme_constant_override("separation", 6)
-	if get_viewport_rect().size.x * 100.0 / UI.ACCESS.text_scale() >= 1280.0:  # room for the word on the toolbar's one line
-		var wl := UI.label(Loc.t("weapon") + ":", 18, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
-		opts.add_child(wl)
 	var ob := OptionButton.new()
 	ob.custom_minimum_size = Vector2(0, 56)
 	ob.tooltip_text = Loc.t("weapon")

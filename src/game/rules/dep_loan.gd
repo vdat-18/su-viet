@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "dep_loan" (ep12 Dinh Bo Linh, c. 965-968): ending the chaos of the warlords.
 ##
 ## The history lesson (docs/research/ep12_dinhbolinh.md): the land was split among many
@@ -47,11 +48,9 @@ func setup(r) -> void:
 
 func on_wave_start(cycle: int) -> void:
 	if cycle == 0:
-		_say("intro", _s("rule_dep_loan_intro"), UI.GREEN)
-		if Fx.main and not run.bot:
-			Fx.main.toast(_s("rule_dep_loan_coach"), UI.GOLD)
+		_say("intro", "rule_dep_loan_intro", UI.GREEN)
 	elif run.boss_cycle and not open:
-		_say("wait", _s("rule_dep_loan_wait"), UI.GOLD)
+		_say("wait", "rule_dep_loan_wait", UI.GOLD)
 
 
 func on_cycle_done(_cycle: int) -> void:
@@ -94,10 +93,9 @@ func update(delta: float) -> void:
 			Sfx.play("horn", 0.9, 1.1)
 			run._float_text(pts[i], _s("rule_dep_loan_label") + " " + str(count()) + "/" + str(pts.size()), UI.GOLD)
 			run._particle(pts[i], UI.GOLD, 10)
-			_say("camp" + str(i), _s("rule_dep_loan_camp"), UI.GREEN)
 	if not open and count() >= pts.size():
 		open = true
-		_say("done", _s("rule_dep_loan_done"), UI.GREEN)
+		_say("done", "rule_dep_loan_done", UI.GREEN)
 		if run.bot:
 			print("BOT dep_loan all camps won t=%.1f" % run.time_total)
 	# the last wave waits until every camp is won
@@ -115,6 +113,14 @@ func hud_text() -> String:
 	return _s("rule_dep_loan_hud") % [count(), pts.size()]
 
 
+func hud_icon() -> String:
+	return "flag"
+
+
+func hud_ratio() -> float:
+	return float(count()) / float(maxi(pts.size(), 1))
+
+
 func _s(key: String) -> String:
 	var v := Loc.t(key)
 	if v != key:
@@ -128,12 +134,12 @@ func _s(key: String) -> String:
 	return Loc.pick(_own.get(key, key))
 
 
-func _say(id: String, text: String, col: Color) -> void:
+func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id):
 		return
 	_said[id] = true
 	if Fx.main:
-		Fx.main.toast(text, col)
+		Say.tell(run, key, col)
 
 
 func draw_world(c: Node2D) -> void:

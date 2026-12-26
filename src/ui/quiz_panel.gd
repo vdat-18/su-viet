@@ -1,7 +1,9 @@
 extends Control
 ## One multiple-choice question, shown by a character. Emits answered(ok) then closed.
 ## Read-aloud: when assets/audio/vo/quiz/<id>.mp3 exists (made by tools/gen_quiz_vo.py) a speaker
-## button reads the question and the choices; setting "read_aloud" plays it automatically.
+## button reads the question and the choices; setting "read_aloud" (Settings) plays it automatically.
+## Few words at a time: the answers stand in one language (the other one is their hint), and after an answer only the
+## right one, the player's own and the first sentence of the explanation are left; "Read more" shows all of it.
 
 signal answered(ok: bool)
 signal closed
@@ -11,6 +13,7 @@ const Journal := preload("res://src/core/journal.gd")
 const Haptics := preload("res://src/core/haptics.gd")
 const CL := preload("res://src/core/confidence_logic.gd")
 const Pal := preload("res://src/core/palette.gd")
+const ShortText := preload("res://src/core/short_text.gd")
 const THUMBS := preload("res://src/ui/thumbs.gd")
 const VO_DIR := "res://assets/audio/vo/quiz/"
 const LETTERS := "ABCDEFGH"
@@ -38,6 +41,7 @@ var _buttons: Array = []
 var _order: Array = []
 var _fb: RichTextLabel
 var _fb_card: PanelContainer  # paper card round _fb, coloured by right / wrong
+var _more: Button  # "Read more" under a cut explanation
 var _portrait: PanelContainer
 var _mat: PanelContainer  # indigo plate behind the portrait, as tall as the sheet
 var _next: Button
@@ -196,35 +200,25 @@ func _ready() -> void:
 	q.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	qrow.add_child(q)
 	if has_vo(question):
-		_speaker = UI.button(text("read_aloud_btn"), read_aloud, Vector2(0, 52))
-		_enlarge(_speaker)
+		_speaker = UI.button("", read_aloud, Vector2(64, 56))
 		_speaker.icon = speaker_icon(UI.fs(_fs(26)))
-		_speaker.tooltip_text = text("read_aloud_tip")
-		var side := VBoxContainer.new()
-		side.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		side.add_child(_speaker)
-		# the auto-read switch sits right here (also in Settings) so a teacher finds it easily
-		var auto := CheckBox.new()
-		auto.text = text("read_aloud_auto")
-		auto.button_pressed = bool(Save.get_v("read_aloud", false))
-		auto.add_theme_font_size_override("font_size", UI.fs(_fs(18)))
-		auto.add_theme_color_override("font_color", UI.INK)
-		auto.custom_minimum_size = Vector2(0, 44)  # big enough to tap on a classroom tablet
-		auto.toggled.connect(func(v: bool):
-			Save.set_v("read_aloud", v)
-			if v and not _done:
-				read_aloud())
-		side.add_child(auto)
-		qrow.add_child(side)
+		_speaker.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_speaker.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		_speaker.accessibility_name = text("read_aloud_btn")
+		_speaker.set_meta("tip", text("read_aloud_tip"))
+		qrow.add_child(_speaker)
 	var choices: Array = question.get("choices", [])
 	# same order (and letters) as the recording, see choice_order()
 	_order = choice_order(str(question.get("id", "")), choices.size())
 	for slot in _order.size():
 		var i: int = _order[slot]
-		var label := Loc.both(choices[i]).replace("[i]", "").replace("[/i]", "")
+		var label := Loc.pick(choices[i])
 		var b := UI.button(label, func(): _pick(i), Vector2(0, 64))
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var other := Loc.pick(choices[i], Loc.other())
+		if Loc.bilingual and other != label:
+			b.set_meta("tip", other)
 		_enlarge(b)
 		_widen(b, "answer", SIDE_LEFT, CHIP_ROOM)
 		b.add_child(_make_chip(LETTERS[slot]))
@@ -728,6 +722,19 @@ func read_aloud() -> void:
 	Sfx.speak(vo_path(question))
 
 
+## "Read more": the whole explanation, in both languages when the player reads both.
+func _add_more(whole: String) -> void:
+	_more = UI.quiet(UI.button(Loc.t("learn_read_more"), func():
+		_fb.text = whole
+		_more.visible = false
+		_next.grab_focus(), Vector2(0, 56)))
+	_more.name = "ReadMore"
+	_more.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_more.mouse_filter = Control.MOUSE_FILTER_PASS
+	_enlarge(_more)
+	_fb.get_parent().add_child(_more)
+
+
 func _pick(i: int) -> void:
 	if _done:
 		return
@@ -757,6 +764,8 @@ func _pick(i: int) -> void:
 			b.add_theme_stylebox_override("disabled", _role_box("mark", "bad"))
 			b.add_theme_color_override("font_disabled_color", UI.INK)
 			b.text = "✘ " + b.text
+		else:
+			b.visible = false  # done with: the eye goes to the right answer and why
 	var role := "ok" if ok else "bad"
 	_fb_card.add_theme_stylebox_override("panel", _role_box("card", role))
 	var mark := UI.mark(role, 32)
@@ -765,13 +774,20 @@ func _pick(i: int) -> void:
 	_fb.get_parent().move_child(mark, 0)
 	_fb_card.visible = true
 	var head := "[b][color=#" + Pal.pick("ok", UI.GREEN).to_html(false) + "]" + Loc.t("quiz_right") + "[/color][/b]" if ok else "[b][color=#" + Pal.pick("bad", UI.RED).to_html(false) + "]" + Loc.t("quiz_wrong") + "[/color][/b]"
-	_fb.text = head + "  " + Loc.both(question.get("explain", ""))
+	var whole := Loc.both(question.get("explain", ""))
+	var short := ShortText.opening(Loc.pick(question.get("explain", "")))
+	var tail := ""
+	head += "  "
 	if _stars > 0:  # only with the confidence setting on and a rating given
 		if CL.is_surprise(ok, _stars):
-			_fb.text = head + "  [b]" + Loc.t("cfw_surprise") + "[/b] " + Loc.both(question.get("explain", "")) + "\n" + Loc.t("cfw_review_later")
+			head += "[b]" + Loc.t("cfw_surprise") + "[/b] "
+			tail = "\n" + Loc.t("cfw_review_later")
 		elif CL.bonus(ok, _stars) > 0:
-			_fb.text += "\n[color=#" + UI.GREEN.to_html(false) + "]" + Loc.t("cfw_bonus") + "[/color]"
+			tail = "\n[color=#" + UI.GREEN.to_html(false) + "]" + Loc.t("cfw_bonus") + "[/color]"
 		CL.record(ok, _stars)
+	_fb.text = head + short + tail
+	if short != whole:
+		_add_more(head + whole + tail)
 	_foot.visible = true
 	_next.visible = true
 	_guard_until = 0

@@ -56,12 +56,24 @@
   "en": "During battle you can still give orders: key 1 Follow, 2 Hold, 3 Charge."
  },
  "brief_start": {
-  "vi": "Vào trận! (Enter)",
-  "en": "To battle! (Enter)"
+  "vi": "Vào trận!",
+  "en": "Fight!"
  },
  "brief_start_touch": {
   "vi": "Vào trận!",
-  "en": "To battle!"
+  "en": "Fight!"
+ },
+ "brief_kind_legend": {
+  "vi": "Truyền thuyết",
+  "en": "Legend"
+ },
+ "brief_kind_fiction": {
+  "vi": "Hư cấu",
+  "en": "Made up"
+ },
+ "brief_details": {
+  "vi": "Chi tiết trận đánh, độ khó, hai người chơi",
+  "en": "Battle details, difficulty, two players"
  },
  "brief_lg_hero": {
   "vi": "Em",

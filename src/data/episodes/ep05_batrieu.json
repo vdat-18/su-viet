@@ -12,6 +12,10 @@
   "vi": "Xuyên qua rừng sương, chặn viên tướng nhà Ngô Lục Dận!",
   "en": "Make your way through the misty forest and stop the Wu general Luc Dan!"
  },
+ "order": {
+  "vi": "Chặn tướng nhà Ngô, Lục Dận!",
+  "en": "Stop the Wu general Luc Dan!"
+ },
  "art": {"bg": "ep05_batrieu_bg", "card": "ep05_batrieu_card"},
  "mode": {
   "type": "waves",

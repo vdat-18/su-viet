@@ -349,7 +349,7 @@ def eras(episodes):
 
 # ---------- pages ----------
 
-# First sentence of the landing page and of the link preview. Must stay exact: the chronicles credit Ngô Quyền with stakes hidden
+# Headline of the pictures on the landing page and first sentence of the link preview. Must stay exact: the chronicles credit Ngô Quyền with stakes hidden
 # in the river and an attack at ebb tide (cards c938_stakes, c938_tide); it says nothing about where the stakes are today.
 HOOK = ("Năm 938, Ngô Quyền giấu cọc nhọn dưới sông Bạch Đằng: ông chờ điều gì rồi mới đánh?",
         "In 938, Ngô Quyền hid sharp stakes under the Bạch Đằng River: what was he waiting for before he struck?")
@@ -376,10 +376,10 @@ def build_index(episodes):
     # Real screenshots of the game, one set per language (site/shots/); the hidden language is never downloaded.
     shots = []
     for name, vi, en in (
-            ("tide", "Nhử thuyền lớn qua bãi cọc trên sông Bạch Đằng", "Lure the big ship across the stakes on the Bạch Đằng River"),
-            ("land", "Chỉ huy quân giữ thành Cổ Loa", "Lead your troops and hold Cổ Loa citadel"),
-            ("quiz", "Trả lời câu hỏi của Ông Sử giữa trận", "Answer Ông Sử's questions between waves"),
-            ("map", "Đi từng bài theo dòng lịch sử", "Travel through history, one episode at a time")):
+            ("tide", "Nhử thuyền vào bãi cọc", "Lure the ship onto the stakes"),
+            ("land", "Dẫn quân giữ thành Cổ Loa", "Hold Cổ Loa citadel"),
+            ("quiz", "Trả lời câu đố của Ông Sử", "Answer Ông Sử's quiz"),
+            ("map", "Đi dọc dòng lịch sử", "Travel through history")):
         pics = "".join('<img class="{0}" src="shots/{1}_{0}.webp" alt="{2}" width="720" height="405" loading="lazy">'.format(
             lg, name, esc(alt)) for lg, alt in (("vi", "Ảnh chụp trong game: " + vi), ("en", "Screenshot from the game: " + en)))
         shots.append("<figure>%s<figcaption>%s</figcaption></figure>" % (pics, bi(esc(vi), esc(en))))
@@ -403,54 +403,38 @@ def build_index(episodes):
 <div class="pic">{img}</div>
 <div class="say">
 <h1>Sử Việt</h1>
-<p class="hook">{hook}</p>
-<p class="tagline">{tag}</p>
+<p class="hook">{tag}</p>
 <a class="play" href="play/index.html" data-in>{play}</a>
-<p class="small">{play_note}</p>
 </div>
 </section>
 
 <section aria-label="{shots_label}">
+<p class="ask">{hook}</p>
 <div class="shots">{shots}</div>
 <p class="small shots-note">{shots_note}</p>
-</section>
-
-<section class="cards3">
-<div class="box"><h3>{f1h}</h3><p>{f1}</p></div>
-<div class="box"><h3>{f2h}</h3><p>{f2}</p></div>
-<div class="box"><h3>{f3h}</h3><p>{f3}</p></div>
+<p class="labels">{kinds}<span>{kinds_note}</span></p>
 </section>
 
 {school}
 <section><div class="box warn"><p>{ai}</p></div></section>
 <section id="cac-tap">
-<h2>{eh}</h2>
+<details>
+<summary>{eh}</summary>
 {eps}
+</details>
 </section>
 """.format(
         hook=bi(*HOOK),
         shots="\n".join(shots),
         shots_label="Ảnh trong game / Pictures from the game",
-        shots_note=bi("Ảnh chụp từ game. Chiêu thức và diễn biến từng trận là thiết kế của trò chơi.",
-                      "Pictures from the game. Moves and the course of each battle are game design."),
-        tag=bi("Game hành động miễn phí, đi qua %d tập từ thời Hùng Vương đến thời Đổi Mới. "
-               "Có tiếng Việt và tiếng Anh, cho mọi lứa tuổi." % n,
-               "A free action game: %d episodes from the Hùng kings to Đổi Mới, "
-               "in Vietnamese and English, for all ages." % n),
-        play=bi("▶ Chơi ngay", "▶ Play now"),
-        play_note=bi("Chơi trên trình duyệt máy tính, máy tính bảng hoặc điện thoại. Không cần cài đặt, không cần tài khoản. "
-                     "Lần đầu tải hơi lâu.",
-                     "Runs in the browser on a computer, tablet or phone. No install, no account. The first load takes a moment."),
+        shots_note=bi("Chiêu thức và diễn biến trận đánh là của trò chơi.",
+                      "Moves and the course of each battle are made up for the game."),
+        tag=bi("Dẫn quân, giữ thành, nhử thuyền vào cọc. Miễn phí, chơi ngay.",
+               "Lead troops, hold citadels, lure ships onto stakes. Free, play now."),
+        play=bi("▶ Chơi", "▶ Play"),
         img=hero_img,
-        f1h=bi("Nghe truyện, vào trận", "Story, then battle"),
-        f1=bi("Mỗi tập có truyện mở đầu, một màn chơi và phần kết. Em có thể chọn chỉ xem truyện.",
-              "Each episode has a story, a battle and an ending. You can choose to only watch the story."),
-        f2h=bi("Sử Ký có nhãn rõ ràng", "Labelled knowledge cards"),
-        f2=bi("Mỗi thẻ Sử Ký ghi rõ là <b>Sử thật</b>, <b>Truyền thuyết</b> hay <b>Hư cấu của game</b>, kèm nguồn.",
-              "Every card says if it is <b>Historical</b>, a <b>Legend</b> or <b>Fiction in this game</b>, with its source."),
-        f3h=bi("Câu hỏi và từ vựng", "Quiz and vocabulary"),
-        f3=bi("Trả lời câu hỏi giữa các đợt quân, ôn tập, xếp dòng thời gian và học từ vựng tiếng Anh.",
-              "Answer questions between waves, review, put events in order and learn English words."),
+        kinds="".join(kind_badge(k) for k in ("true", "legend", "fiction")),
+        kinds_note=bi("Thẻ Sử Ký nào cũng có nhãn và nguồn.", "Every history card has a label and a source."),
         school=SCHOOL_SECTION.format(
             th=bi("Dành cho giáo viên", "For teachers"),
             t1=bi("Game được làm để dùng trong lớp học và hoàn toàn miễn phí. Chế độ lớp học không cần tài khoản.",
@@ -469,13 +453,9 @@ def build_index(episodes):
                 link("privacy.html", bi("Quyền riêng tư", "Privacy"), "btn"),
             ]),
         ) if SCHOOL else "",
-        ai=bi("<b>Lưu ý:</b> truyện, thẻ Sử Ký và câu hỏi do AI soạn thảo từ các nguồn tra cứu và chưa được "
-              "nhà sử học duyệt. Các tập ghi \"Bản nháp AI\" càng cần kiểm tra. Màn chơi là trò chơi đã đơn giản hóa. "
-              "Hãy đối chiếu với sách giáo khoa và tài liệu tin cậy.",
-              "<b>Note:</b> the stories, cards and quiz questions were drafted by AI from reference sources and have "
-              "not yet been reviewed by a historian. Episodes tagged \"AI draft\" especially need checking. "
-              "Battles are simplified game mechanics. Please check against your textbook before teaching."),
-        eh=bi("Các tập theo dòng thời gian", "Episodes on the timeline"),
+        ai=bi("Nội dung do AI soạn từ nguồn tra cứu, chưa được nhà sử học duyệt.",
+              "Content drafted by AI from sources, not yet reviewed by a historian."),
+        eh=bi("Xem %d bài" % n, "See %d episodes" % n),
         eps="\n".join(ep_html),
     )
     write("index.html", page("Sử Việt — game lịch sử Việt Nam", body, 0, HOOK[0] + " " + SITE_DESC["vi"], "vi", True))

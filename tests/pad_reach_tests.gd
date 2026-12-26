@@ -234,7 +234,7 @@ func test_pause() -> void:
 	for i in 12:
 		await _tap("ui_down")
 		var f := _focus()
-		if f is Button and (f as Button).text == root.get_node("Loc").t("review_cards"):
+		if f is Button and (f as Button).text == root.get_node("Loc").t("ps_notes"):
 			opener = f
 			break
 	_check(opener != null, "pause: down reaches the card review")
@@ -259,9 +259,13 @@ func test_held_cards() -> void:
 	await _wait(0.8)
 	var sc: ScrollContainer = r._card_scroll
 	_check(r.state == "card" and _focus() is Button and r.modal.is_ancestor_of(_focus()), "cards: Continue has the focus")
-	await _tap("ui_down")
-	await _tap("ui_down")
-	_check(sc.scroll_vertical > 0, "cards: down reads on")
+	var more: Button = r.modal.find_children("*", "Button", true, false).filter(func(b: Button): return b.text == root.get_node("Loc").t("learn_read_more"))[0]
+	var ok := _focus()
+	await _tap("ui_left")
+	_check(_focus() == more, "cards: left reaches Read more")
+	await _tap("ui_accept")
+	_check(r.state == "card" and _focus() == ok, "cards: the whole card is open, Continue has the focus again")
+	_check(sc.get_child(0).get_parsed_text().length() > 0, "cards: it has its text")
 	await _tap("ui_accept")
 	_check(r.state != "card", "cards: accept continues")
 	_pad_menu(false)

@@ -21,6 +21,11 @@
   "vi": "Bảo vệ đoàn người dời đô và giữ vững bến sông Đại La!",
   "en": "Protect the travelling court and hold the Dai La riverbank!"
  },
+ "order": {
+  "vi": "Giữ bến cho đoàn dời đô!",
+  "en": "Guard the landing for the court!",
+  "kind": "fiction"
+ },
  "art": {
   "bg": "ep14_lythaito1010_bg",
   "card": "ep14_lythaito1010_card"

@@ -21,6 +21,10 @@
   "vi": "Nhử thuyền địch qua bãi cọc và hạ tướng Hoằng Tháo!",
   "en": "Lure the ships over the stakes and defeat Commander Hongcao!"
  },
+ "order": {
+  "vi": "Nhử thuyền vào cọc, hạ Hoằng Tháo!",
+  "en": "Lure ships onto stakes, beat Hongcao!"
+ },
  "art": {
   "bg": "bg_arena",
   "card": "s4_tide"
@@ -239,6 +243,10 @@
     "text": {
      "vi": "Nước đang kiệt. Cắm cọc cho nhanh, mỗi cọc là một mũi chặn đường giặc!",
      "en": "The water is low. Plant the stakes quickly, each one blocks the enemy's path!"
+    },
+    "short": {
+     "vi": "Nước kiệt rồi, cắm cọc nhanh!",
+     "en": "Low water: plant the stakes, quick!"
     }
    },
    {
@@ -250,6 +258,10 @@
     "text": {
      "vi": "Cọc phải nằm giữa dòng, nơi thuyền lớn đi qua.",
      "en": "Stakes must sit mid-river, where the big ships pass."
+    },
+    "short": {
+     "vi": "Cắm giữa dòng, nơi thuyền lớn qua!",
+     "en": "Mid-river, where the big ships pass!"
     }
    }
   ],
@@ -263,6 +275,10 @@
     "text": {
      "vi": "Triều đang lên. Nhử chúng đi qua bãi cọc, đừng để bị bắt kịp!",
      "en": "The tide is rising. Lure them over the stakes, do not let them catch you!"
+    },
+    "short": {
+     "vi": "Triều lên! Nhử chúng qua bãi cọc!",
+     "en": "Rising! Lure them over the stakes!"
     }
    }
   ],
@@ -276,6 +292,10 @@
     "text": {
      "vi": "Nước lên cao rồi, cọc chìm hết! Giặc không thấy đâu!",
      "en": "The water is high, the stakes are all hidden! The enemy cannot see them!"
+    },
+    "short": {
+     "vi": "Nước cao, cọc chìm hết rồi!",
+     "en": "High water: the stakes are hidden!"
     }
    }
   ],
@@ -289,6 +309,10 @@
     "text": {
      "vi": "Nước rút rồi! Cọc đang lộ ra, tấn công!",
      "en": "The water is falling! The stakes are showing, attack!"
+    },
+    "short": {
+     "vi": "Nước rút rồi, tấn công!",
+     "en": "The water is falling, attack!"
     }
    },
    {
@@ -300,6 +324,10 @@
     "text": {
      "vi": "Thuyền lớn mắc cạn rồi, ra tay đi!",
      "en": "The big ships are stranded, strike now!"
+    },
+    "short": {
+     "vi": "Thuyền lớn mắc cạn rồi, đánh!",
+     "en": "Big ships are stranded, strike!"
     }
    }
   ],
@@ -313,6 +341,10 @@
     "text": {
      "vi": "Ta dẫn hạm đội Nam Hán đến đây. Kẻ nào dám cản đường?",
      "en": "I lead the Southern Han fleet. Who dares block my way?"
+    },
+    "short": {
+     "vi": "Kẻ nào dám cản đường?",
+     "en": "Who dares block my way?"
     }
    }
   ],
@@ -326,6 +358,10 @@
     "text": {
      "vi": "Hắn nổi giận rồi! Giữ vững, dẫn hắn về phía cọc!",
      "en": "He is furious! Stay steady and lead him toward the stakes!"
+    },
+    "short": {
+     "vi": "Hắn nổi giận! Dẫn hắn về phía cọc!",
+     "en": "He is furious! Lure him to the stakes!"
     }
    }
   ],
@@ -339,6 +375,10 @@
     "text": {
      "vi": "Bạch Đằng toàn thắng! Bờ cõi được giữ yên!",
      "en": "Victory at Bach Dang! Our land is safe!"
+    },
+    "short": {
+     "vi": "Bạch Đằng toàn thắng!",
+     "en": "Victory at Bach Dang!"
     }
    }
   ],
@@ -352,6 +392,10 @@
     "text": {
      "vi": "Hắn sắp đuối rồi! Né cho khéo, thấy hắn hở là đánh!",
      "en": "He is tiring! Dodge with care and strike when he leaves an opening!"
+    },
+    "short": {
+     "vi": "Hắn sắp đuối! Né rồi đánh!",
+     "en": "He is tiring! Dodge, then strike!"
     }
    }
   ],
@@ -365,6 +409,10 @@
     "text": {
      "vi": "Thuyền hắn mắc cọc rồi! Đánh ngay, nhớ đứng vào khoảng trống của vòng tên!",
      "en": "His ship is caught on the stakes! Strike now, and stand in the gap of the arrow ring!"
+    },
+    "short": {
+     "vi": "Thuyền mắc cọc! Đánh ngay!",
+     "en": "His ship is stuck! Strike!"
     }
    }
   ]

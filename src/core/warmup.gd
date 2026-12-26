@@ -24,22 +24,25 @@ const PATHS: Array[String] = [
 const BATTLE := [
 	["res://src/game/eras.gd", 14], ["res://src/game/draw_kit.gd", 14], ["res://src/game/hud_skin.gd", 47],
 	["res://src/game/hit_fx.gd", 43], ["res://src/game/battle_hud_fx.gd", 69], ["res://src/core/combat_logic.gd", 4],
+	["res://src/game/battle_say.gd", 2],   # estimated, as is drops.gd
 	["res://src/game/unit.gd", 62], ["res://src/game/run.gd", 770], ["res://src/game/terrain.gd", 112],
 	["res://src/game/squads.gd", 42], ["res://src/game/army.gd", 105], ["res://src/game/briefing.gd", 113],
 	["res://src/game/flagship_boss.gd", 124], ["res://src/game/hero_ally.gd", 53], ["res://src/game/objectives.gd", 42],
 	["res://src/game/coach.gd", 37], ["res://src/game/boons.gd", 24], ["res://src/game/elites.gd", 38],
 	["res://src/game/events.gd", 70], ["res://src/game/secrets.gd", 84], ["res://src/game/target_watch.gd", 40],
+	["res://src/game/drops.gd", 15],
 ]
-## Idle menu time: what opens in the middle of a fight first, then the big screens, their larger parts on their own.
+## Idle menu time: what a new player opens next, then what opens in the middle of a fight, then the big screens, their larger parts on their own.
 const LATER := [
+	["res://src/game/first_tide.gd", 60], ["res://src/ui/story.gd", 157],
 	["res://src/ui/quiz_panel.gd", 60], ["res://src/ui/card_face.gd", 40], ["res://src/ui/upgrade_panel.gd", 95],
-	["res://src/game/boss_art.gd", 25], ["res://src/game/touch_controls.gd", 37], ["res://src/ui/story.gd", 157],
+	["res://src/game/boss_art.gd", 25], ["res://src/game/touch_controls.gd", 37],
 	["res://src/ui/hub_parts.gd", 166], ["res://src/ui/classroom.gd", 347], ["res://src/ui/result_print.gd", 71],
 	["res://src/core/badges.gd", 40], ["res://src/core/playtest.gd", 40], ["res://src/core/mastery_logic.gd", 40],
 	["res://src/core/didyouknow.gd", 40], ["res://src/ui/results.gd", 250], ["res://src/ui/certificate.gd", 70],
 	["res://src/ui/title_scene.gd", 70], ["res://src/ui/menu.gd", 200], ["res://src/ui/timeline.gd", 201],
 	["res://src/ui/journey.gd", 254], ["res://src/core/explore_logic.gd", 80], ["res://src/ui/explore.gd", 120],
-	["res://src/core/transfer.gd", 130], ["res://src/ui/settings.gd", 130], ["res://src/game/first_tide.gd", 60],
+	["res://src/core/transfer.gd", 130], ["res://src/ui/settings.gd", 130],
 ]
 ## From the end of a battle to the results: run.gd takes one a frame while the fallen are still in view. story.gd plays
 ## the closing scene after a win.

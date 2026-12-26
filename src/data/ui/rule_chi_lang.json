@@ -1,31 +1,43 @@
 {
  "chl_intro": {
+  "vi": "Nấp trong rừng, chờ địch tới cờ đỏ!",
+  "en": "Hide! Wait until they reach the red flag!"
+ },
+ "chl_intro_note": {
   "vi": "Mai phục ở ải Chi Lăng! Nấp trong rừng, đừng đánh vội. Chờ quân Minh đi sâu tới cờ đỏ bên đầm lầy, quân ta sẽ cùng xông ra.",
   "en": "Set the ambush at Chi Lang Pass! Hide in the forest and do not strike yet. Wait until the Ming column marches deep in, to the red flag by the marsh, then our troops all charge out."
  },
  "chl_next": {
-  "vi": "Một đoàn quân Minh nữa đang vào ải. Nấp kín, chờ chúng tới cờ đỏ!",
-  "en": "Another Ming column is entering the pass. Stay hidden and wait for them to reach the red flag!"
+  "vi": "Đoàn nữa vào ải! Nấp, chờ cờ đỏ!",
+  "en": "Another column! Hide until the red flag!"
  },
  "chl_boss": {
-  "vi": "Đoàn viện binh của Liễu Thăng đang vào ải. Chờ tướng giặc đi sâu vào bẫy!",
-  "en": "Liu Sheng's relief column is entering the pass. Wait until the commander is deep in the trap!"
+  "vi": "Liễu Thăng vào ải! Chờ hắn sa bẫy!",
+  "en": "Liu Sheng enters the pass! Wait for him!"
+ },
+ "chl_boss_note": {
+  "vi": "Đoàn quân cuối vào ải là viện binh của Liễu Thăng.",
+  "en": "The last column to enter the pass is Liu Sheng's relief force."
  },
  "chl_lure": {
-  "vi": "Chúng thấy em rồi! Giả thua: chạy về phía cờ đỏ để nhử chúng vào đầm lầy.",
-  "en": "They have seen you! Pretend to flee: run toward the red flag to lure them into the marsh."
+  "vi": "Bị lộ! Chạy về cờ đỏ nhử địch!",
+  "en": "Spotted! Run to the red flag, lure them!"
  },
  "chl_spring": {
-  "vi": "Phục kích! Quân ta từ hai bên rừng đổ ra đánh. Quân Minh hoảng loạn!",
-  "en": "Ambush! Our troops burst out of the forest on both sides. The Ming troops panic!"
+  "vi": "Phục kích! Quân Minh hoảng loạn!",
+  "en": "Ambush! The Ming troops panic!"
  },
  "chl_spring_boss": {
-  "vi": "Phục kích! Liễu Thăng đã sa vào bẫy. Dồn sức hạ tướng giặc!",
-  "en": "Ambush! Liu Sheng has walked into the trap. Strike the enemy commander with all you have!"
+  "vi": "Phục kích! Dồn sức hạ Liễu Thăng!",
+  "en": "Ambush! Bring down Liu Sheng!"
  },
  "chl_early": {
-  "vi": "Đánh sớm quá! Phần sau đoàn quân kịp quay đầu chạy thoát. (Đây là luật của trò chơi.)",
-  "en": "Too early! The back of the column had time to turn round and escape. (This is a game rule.)"
+  "vi": "Đánh sớm quá! Chúng thoát mất rồi!",
+  "en": "Too early! The rest got away!"
+ },
+ "chl_early_note": {
+  "vi": "(Luật chơi) Đánh sớm thì phần sau đoàn quân kịp quay đầu chạy thoát.",
+  "en": "(Game rule) Strike too early and the back of the column has time to turn round and escape."
  },
  "chl_hud_wait": {
   "vi": "Nấp kín, chờ quân Minh",

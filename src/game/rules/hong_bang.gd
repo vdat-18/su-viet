@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "hong_bang" (ep01, Hong Bang / Van Lang): the Son Tinh - Thuy Tinh flood legend.
 ##
 ## What the sources say (docs/research/ep01_hongbang.md, episode JSON, glossary c01_*):
@@ -89,7 +90,7 @@ func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id) or run.bot or not Fx.main:
 		return
 	_said[id] = true
-	Fx.main.toast(_s(key), col)
+	Say.tell(run, key, col)
 
 
 func on_wave_start(cycle: int) -> void:
@@ -103,9 +104,7 @@ func on_wave_start(cycle: int) -> void:
 
 func on_cycle_done(_cycle: int) -> void:
 	level = maxf(0.0, level - WAVE_FALL)
-	if not run.boss_cycle:
-		_say("fall", "hb_rule_fall", UI.GREEN)
-	else:
+	if run.boss_cycle:
 		_say("lesson", "hb_rule_lesson", UI.INDIGO)
 	if run.bot:
 		print("BOT hong_bang level=%.2f peak=%.2f built=%d" % [level, peak, built])
@@ -182,14 +181,21 @@ func bot_goal() -> Vector2:
 
 func hud_text() -> String:
 	var line := _s("hb_rule_hud") % int(round(clampf(level, 0.0, 1.0) * 100.0))
+	if level >= 1.0:
+		return line + "\n" + _s("hb_rule_hud_hit")
 	var ready := 0
 	for s in sites:
 		if float(s["rest"]) <= 0.0:
 			ready += 1
-	line += "\n" + _s("hb_rule_hud2") % [ready, sites.size()]
-	if level >= 1.0:
-		line += "\n" + _s("hb_rule_hud_hit")
-	return line
+	return line + "\n" + _s("hb_rule_hud2") % [ready, sites.size()]
+
+
+func hud_icon() -> String:
+	return "wave"
+
+
+func hud_ratio() -> float:
+	return clampf(level, 0.0, 1.0)
 
 
 # ---------------------------------------------------------------- drawing

@@ -144,7 +144,7 @@ func test_boss() -> void:
 		r._update_hud()
 		var fx: Node = r.hudfx
 		_check(fx.plate.visible and r.hud_boss_name.visible and fx.band.visible, "touch=%s: plate and band with the boss" % touch)
-		_check(not r.banner.text.contains("\n") and fx.sub_lbl.text != "", "title and sub are two lines")
+		_check(not r.banner.text.contains("\n") and fx.sub_lbl.text == "", "a boss is announced by the name alone")
 		if touch:
 			var dash: Vector3 = r.touch.call("_btn", "dash")
 			_check(fx.plate.position.x + fx.plate.size.x <= dash.x - dash.z, "plate clear of the dash button")

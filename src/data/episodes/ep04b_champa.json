@@ -21,9 +21,14 @@
   "vi": "Giữ bến cảng buôn bán: nhận hàng từ thuyền buôn và đánh bại thủ lĩnh toán cướp biển hư cấu!",
   "en": "Guard the trading harbour: receive cargo from merchant ships and defeat the leader of the fictional pirate gang!"
  },
+ "order": {
+  "vi": "Giữ bến cảng khỏi cướp biển!",
+  "en": "Guard the harbour from pirates!",
+  "kind": "fiction"
+ },
  "art": {
   "bg": "ep13_lehoan981_bg",
-  "card": "ep04b_champa_card"
+  "card": "sc04b_towers"
  },
  "mode": {
   "type": "waves",
@@ -63,7 +68,7 @@
  },
  "intro": [
   {
-   "art": "ep04b_champa_b1",
+   "art": "sc04b_towers",
    "who": "ong_su",
    "text": {
     "vi": "Năm 40 Hai Bà Trưng đứng lên. Hơn 150 năm sau, ở xa hơn về phía nam, một vương quốc khác ra đời. Đó là Champa, nơi người Chăm sinh sống.",
@@ -74,7 +79,7 @@
    ]
   },
   {
-   "art": "ep04b_champa_b2",
+   "art": "ep04_haibatrung_b2",
    "who": "minh",
    "text": {
     "vi": "Người Chăm ở đâu hả ông? Có phải họ ở miền Trung mình không?",
@@ -82,7 +87,7 @@
    }
   },
   {
-   "art": "ep04b_champa_b3",
+   "art": "sc04b_harbour",
    "who": "ong_su",
    "text": {
     "vi": "Đúng rồi! Năm 192, Khu Liên lập nước ở vùng Tượng Lâm, sử Trung Hoa gọi là Lâm Ấp. Nhiều người xem đó là khởi đầu của Champa, trải dài dọc dải đất miền Trung.",
@@ -93,7 +98,7 @@
    ]
   },
   {
-   "art": "ep04b_champa_b4",
+   "art": "sc04b_harbour",
    "who": "ong_su",
    "text": {
     "vi": "Champa gồm nhiều vùng. Có Indrapura và Amaravati ở Quảng Nam, Vijaya ở Bình Định, Kauthara ở Nha Trang, Panduranga ở Phan Rang. Mỗi nơi từng giữ vai trò quan trọng vào những thời khác nhau.",
@@ -101,7 +106,7 @@
    }
   },
   {
-   "art": "ep04b_champa_b5",
+   "art": "sc04b_towers",
    "who": "ong_su",
    "text": {
     "vi": "Người Chăm xây những tháp gạch rất đẹp. Mỹ Sơn ở Quảng Nam là một thánh địa nổi tiếng, và tháp Bà Po Nagar ở Nha Trang vẫn còn người đến cúng bái.",
@@ -114,7 +119,7 @@
    ]
   },
   {
-   "art": "ep04b_champa_b6",
+   "art": "sc04b_tower",
    "who": "ong_su",
    "text": {
     "vi": "Người ta còn kể bà Po Nagar là nữ thần dạy dân trồng lúa, dệt vải. Đó là truyền thuyết, em hãy xem thẻ truyền thuyết để phân biệt với chuyện có thật.",
@@ -125,7 +130,7 @@
    ]
   },
   {
-   "art": "ep04b_champa_b7",
+   "art": "sc04b_harbour",
    "who": "dara",
    "name": {
     "vi": "Dara",
@@ -141,7 +146,7 @@
    ]
   },
   {
-   "art": "ep04b_champa_b8",
+   "art": "sc04b_harbour",
    "who": "ong_su",
    "text": {
     "vi": "Trong trò chơi có toán cướp biển hư cấu đang đe dọa bến cảng. Em hãy giúp Dara giữ bến và đánh bại thủ lĩnh chúng!",
@@ -151,7 +156,7 @@
  ],
  "outro": [
   {
-   "art": "ep04b_champa_b9",
+   "art": "sc04b_harbour",
    "who": "ong_su",
    "text": {
     "vi": "Bến cảng đã yên! Nhờ buôn bán đường biển, Champa giàu có và gặp gỡ nhiều nền văn hóa.",
@@ -159,7 +164,7 @@
    }
   },
   {
-   "art": "ep04b_champa_b10",
+   "art": "sc04b_towers",
    "who": "ong_su",
    "text": {
     "vi": "Đại Việt và Champa lúc đánh nhau, lúc hòa hảo, và bên nào cũng có lúc thắng. Năm 1069 vua Lý Thánh Tông đánh Chế Củ. Năm 1306 công chúa Huyền Trân về làm vợ vua Chế Mân. Năm 1377 quân của vua Chế Bồng Nga thắng quân Trần.",
@@ -172,7 +177,7 @@
    ]
   },
   {
-   "art": "ep04b_champa_b11",
+   "art": "sc04b_towers",
    "who": "ong_su",
    "text": {
     "vi": "Năm 1471 vua Lê Thánh Tông chiếm Vijaya. Từ đó nhiều người Chăm sống chung với người Việt, và phần đất phía nam của Champa còn tồn tại thêm nhiều thế kỷ.",
@@ -183,7 +188,7 @@
    ]
   },
   {
-   "art": "ep04b_champa_b12",
+   "art": "ep04_haibatrung_b2",
    "who": "ong_su",
    "text": {
     "vi": "Người Chăm là một phần của đại gia đình các dân tộc Việt Nam. Họ vẫn giữ lễ hội, nghề gốm, nghề dệt và tháp cổ của tổ tiên.",
@@ -194,7 +199,7 @@
    ]
   },
   {
-   "art": "ep04b_champa_b13",
+   "art": "ep03_trieuda_b7",
    "who": "ong_su",
    "text": {
     "vi": "Câu chuyện Champa còn tiếp suốt nhiều thế kỷ, ta sẽ gặp lại. Giờ ta lùi về đồng bằng sông Cửu Long để gặp vương quốc Phù Nam và nền văn hóa Óc Eo.",

@@ -13,6 +13,14 @@ const EFFECTS := [
 const WEIGHTS := {"common": 100.0, "rare": 35.0, "duo": 80.0}
 const SHARED_TAG := 1.8          # a card sharing an owned tag is offered more often
 const MIN_BOONS := 2             # of the 3 offered cards, when that many boons are available
+# the first card of a battle must show itself by itself: none that waits for a perfect dodge, a crash or a special
+const OPENING := ["lua_finisher", "lua_dash", "song_knock", "song_ring", "trong_combo", "trong_cadence"]
+const SHOCK_EVERY := 8           # trong_combo: a shockwave every so many hits (the card's text says the same number)
+const SHOW_R := 140.0            # the burst that shows a new card, once, in the wave after the pick
+const SHOW_REACH := 260.0
+const SHOW_DMG := 12.0
+const SHOW_STAGGER := 0.3
+const TAG_COLORS := {"lua": Color(1.0, 0.45, 0.1), "song": Color(0.3, 0.65, 1.0), "trong": Color(0.95, 0.75, 0.2), "bong": Color(0.55, 0.35, 0.85)}
 const BURN_SOURCES := ["lua_finisher", "lua_dash", "lua_special", "duo_bong_lua"]
 
 const BURN_DPS := 10.0           # finisher / spread / special burn
@@ -99,15 +107,25 @@ static func offer(stats: Array, cards: Array, taken: Array, rng: RandomNumberGen
 	return out
 
 
-## Before wave 1: 3 boons, each with a different tag.
+## Before wave 1: 3 boons, each with a different tag, out of those that act at once (OPENING).
 static func opening_offer(cards: Array, taken: Array, rng: RandomNumberGenerator) -> Array:
-	var pool := cards.filter(func(c): return available(c, cards, taken))
+	var pool := cards.filter(func(c): return OPENING.has(c["id"]) and available(c, cards, taken))
 	var out: Array = []
 	while out.size() < 3 and not pool.is_empty():
 		var c: Dictionary = pool[_draw_index(pool, {}, rng)]
 		out.append(c)
 		pool = pool.filter(func(o): return not c["tags"].any(func(t): return o["tags"].has(t)))
 	return out
+
+
+## Colour of the n-th finisher shot: that of an owned card; the first two colours owned take turns.
+static func shot_color(cards: Array, taken: Array, n: int, plain: Color) -> Color:
+	var tags: Array = []
+	for id in taken:
+		for c in cards:
+			if c["id"] == id and not tags.has(c["tags"][0]):
+				tags.append(c["tags"][0])
+	return plain if tags.is_empty() else TAG_COLORS[tags[n % mini(tags.size(), 2)]]
 
 
 static func rerolls(perm_level: int) -> int:

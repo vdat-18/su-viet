@@ -21,9 +21,13 @@
   "vi": "Giúp bộ đội chiếm cứ điểm Đông Khê trên đường số 4!",
   "en": "Help the troops take the Dong Khe strongpoint on Route 4!"
  },
+ "order": {
+  "vi": "Giúp bộ đội chiếm Đông Khê!",
+  "en": "Help the troops take Dong Khe!"
+ },
  "art": {
   "bg": "ep04_haibatrung_bg",
-  "card": "ep24b_khangchien1946_card"
+  "card": "sc24b_bridge"
  },
  "mode": {
   "type": "waves",
@@ -63,7 +67,7 @@
  },
  "intro": [
   {
-   "art": "ep24b_khangchien1946_b1",
+   "art": "sc24_flag",
    "who": "ong_su",
    "text": {
     "vi": "Ngày 2/9/1945, nước Việt Nam Dân chủ Cộng hòa ra đời. Nhưng nước non còn rất nhiều khó khăn. Người ta gọi đó là ba thứ giặc: giặc đói, giặc dốt và giặc ngoại xâm.",
@@ -74,7 +78,7 @@
    ]
   },
   {
-   "art": "ep24b_khangchien1946_b2",
+   "art": "sc23_lamp",
    "who": "ong_su",
    "text": {
     "vi": "Chính phủ kêu gọi dân tăng gia sản xuất, tiết kiệm lương thực. Ngày 8/9/1945 có sắc lệnh lập Nha Bình dân học vụ để dạy chữ cho mọi người. Ngày 6/1/1946, dân cả nước đi bỏ phiếu bầu Quốc hội đầu tiên.",
@@ -86,7 +90,7 @@
    ]
   },
   {
-   "art": "ep24b_khangchien1946_b3",
+   "art": "sc24b_bridge",
    "who": "ong_su",
    "text": {
     "vi": "Về phía ngoại xâm, quân Pháp muốn quay lại cai trị. Ngày 6/3/1946, ở Hà Nội, Chủ tịch Hồ Chí Minh ký với đại diện Pháp bản Hiệp định Sơ bộ để tránh chiến tranh. Pháp công nhận Việt Nam là một quốc gia tự do.",
@@ -97,7 +101,7 @@
    ]
   },
   {
-   "art": "ep24b_khangchien1946_b4",
+   "art": "sc24b_bridge",
    "who": "ong_su",
    "text": {
     "vi": "Cuộc đàm phán sau đó ở Fontainebleau, nước Pháp, họp từ tháng 7/1946, không đạt kết quả. Ngày 14/9/1946, Chủ tịch Hồ Chí Minh còn ký thêm bản Tạm ước ở Pa-ri, đồng ý thêm một số quyền lợi kinh tế và văn hóa cho Pháp để giữ hòa bình.",
@@ -108,7 +112,7 @@
    ]
   },
   {
-   "art": "ep24b_khangchien1946_b5",
+   "art": "sc24b_bridge",
    "who": "ong_su",
    "text": {
     "vi": "Hòa bình không giữ được. Tháng 11/1946 có xung đột ở Hải Phòng (pháo hạm Pháp bắn vào thành phố ngày 23/11), rồi ở Lạng Sơn. Giữa tháng 12 căng thẳng dồn về Hà Nội, quân Pháp gửi tối hậu thư ngày 18/12. Khoảng 20 giờ tối 19/12/1946, tiếng súng báo hiệu kháng chiến vang lên khắp Thủ đô.",
@@ -120,7 +124,7 @@
    ]
   },
   {
-   "art": "ep24b_khangchien1946_b6",
+   "art": "sc24_hanoi",
    "who": "ong_su",
    "text": {
     "vi": "Lời kêu gọi Toàn quốc kháng chiến của Chủ tịch Hồ Chí Minh nói rằng: ai có súng dùng súng, ai có gươm dùng gươm, không có gươm thì dùng cuốc, thuổng, gậy gộc. Cả dân tộc cùng kháng chiến.",
@@ -128,7 +132,7 @@
    }
   },
   {
-   "art": "ep24b_khangchien1946_b7",
+   "art": "sc24b_bridge",
    "who": "ong_su",
    "text": {
     "vi": "Ở Hà Nội, bộ đội và nhân dân dựng chướng ngại vật, giữ từng khu phố khoảng 60 ngày đêm. Nhờ vậy cơ quan của Chính phủ kịp rút lên căn cứ Việt Bắc. Đêm 17/2/1947, Trung đoàn Thủ đô rời thành phố.",
@@ -139,7 +143,7 @@
    ]
   },
   {
-   "art": "ep24b_khangchien1946_b8",
+   "art": "sc24b_mountains",
    "who": "ong_su",
    "text": {
     "vi": "Tháng 10/1947, quân Pháp mở cuộc tấn công lên Việt Bắc, có cả quân nhảy dù, mong bắt các cơ quan đầu não. Cuộc tấn công không đạt mục tiêu, và vào cuối tháng 12/1947 quân Pháp rút đi.",
@@ -150,7 +154,7 @@
    ]
   },
   {
-   "art": "ep24b_khangchien1946_b9",
+   "art": "sc24b_mountains",
    "who": "binh_giaolien",
    "name": {
     "vi": "Bình",
@@ -165,7 +169,7 @@
    ]
   },
   {
-   "art": "ep24b_khangchien1946_b10",
+   "art": "sc24b_mountains",
    "who": "ong_su",
    "text": {
     "vi": "Năm 1950, ta mở chiến dịch Biên giới, bắt đầu từ cứ điểm Đông Khê trên đường số 4. Nhiệm vụ của em: giúp bộ đội chiếm cứ điểm Đông Khê. Trận đánh trong game đã được đơn giản hóa.",
@@ -175,7 +179,7 @@
  ],
  "outro": [
   {
-   "art": "ep24b_khangchien1946_b11",
+   "art": "sc24b_mountains",
    "who": "ong_su",
    "text": {
     "vi": "Chiến dịch Biên giới bắt đầu từ ngày 16/9/1950. Sáng 16/9 bộ đội ta mở màn đánh Đông Khê, và đến ngày 18/9/1950 chiếm được cứ điểm này, cắt đứt đoạn giữa của đường số 4.",
@@ -186,7 +190,7 @@
    ]
   },
   {
-   "art": "ep24b_khangchien1946_b12",
+   "art": "sc24b_mountains",
    "who": "ong_su",
    "text": {
     "vi": "Sau đó, quân Pháp quyết định bỏ Cao Bằng, rút theo đường số 4 và bị chặn đánh, nên phải bỏ nhiều vị trí khác. Chiến dịch kết thúc ngày 14/10/1950, giải phóng một dải biên giới dài từ Cao Bằng đến Đình Lập.",
@@ -197,7 +201,7 @@
    ]
   },
   {
-   "art": "ep24b_khangchien1946_b13",
+   "art": "sc24b_mountains",
    "who": "ong_su",
    "text": {
     "vi": "Từ đây, đường biên giới với Trung Quốc được nối thông, ta nhận thêm viện trợ và giành thế chủ động trên chiến trường. Đó là bước chuẩn bị để bốn năm sau, ta tiến tới chiến dịch Điện Biên Phủ.",
@@ -208,7 +212,7 @@
    ]
   },
   {
-   "art": "ep24b_khangchien1946_b14",
+   "art": "sc24b_mountains",
    "who": "binh_giaolien",
    "name": {
     "vi": "Bình",

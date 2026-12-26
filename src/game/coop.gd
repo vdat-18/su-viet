@@ -9,6 +9,7 @@ const DrawKit := preload("res://src/game/draw_kit.gd")
 const Logic := preload("res://src/core/coop_logic.gd")
 const Pal := preload("res://src/core/palette.gd")
 const Keymap := preload("res://src/core/keymap.gd")
+const Steer := preload("res://src/core/steer.gd")
 const CL := preload("res://src/core/combat_logic.gd")
 const TINT := Color(0.55, 0.8, 1.0)
 const RING := Color(0.35, 0.7, 1.0)
@@ -16,6 +17,7 @@ const RING := Color(0.35, 0.7, 1.0)
 var run
 var unit: Unit = null
 var hp_label: Label = null
+var steer := Steer.new(&"p2_left", &"p2_right", &"p2_up", &"p2_down")
 var dash_t := 0.0
 var dash_cd := 0.0
 var dash_dir := Vector2.ZERO
@@ -124,7 +126,7 @@ func contact(e: Unit) -> void:
 	if unit == null or p2_down() or e.spawn_t > 0.0:
 		return
 	if unit.position.distance_to(e.position) < unit.radius + e.radius * 0.8:
-		hurt(e.contact_dmg * (CL.CHARGE_HIT if e.lunge_t > 0.0 else 1.0) * float(run.dm["damage"]) * (run.HELPER_DMG if run.helper else 1.0))
+		hurt(e.contact_dmg * run._lunge_hit(e) * float(run.dm["damage"]) * (run.HELPER_DMG if run.helper else 1.0))
 		if e.charge_t > 0.0:
 			e.charge_t = 0.0
 
@@ -244,8 +246,7 @@ func _read() -> Dictionary:
 			if is_instance_valid(e) and e.spawn_t <= 0.0:
 				pts.append(e.position)
 		return Logic.bot_plan(unit.position, run.player.position, p1_down(), pts)
-	var mv := Logic.move_vector(Input.get_action_strength("p2_up"), Input.get_action_strength("p2_down"),
-		Input.get_action_strength("p2_left"), Input.get_action_strength("p2_right"))
+	var mv := steer.read()
 	var atk := Input.is_action_pressed("p2_attack")
 	var dsh := Input.is_action_just_pressed("p2_dash")
 	var spc := Input.is_action_just_pressed("p2_special")
@@ -277,22 +278,24 @@ func _drive(delta: float) -> void:
 		unit.vel = dash_dir * 720.0
 		unit.immune_t = maxf(unit.immune_t, 0.2)
 	else:
-		if mv.length() > 0.1:
-			unit.vel = unit.vel.move_toward(mv * spd, 2600.0 * delta)
-		else:
-			unit.vel = unit.vel.move_toward(Vector2.ZERO, 3400.0 * delta)
+		unit.vel = Steer.velocity(unit.vel, mv * spd if mv.length() > 0.05 else Vector2.ZERO, spd, not unit.land, delta)
 		if bool(inp["dash"]) and dash_cd <= 0.0:
 			dash_dir = (mv if mv.length() > 0.2 else Vector2.RIGHT.rotated(unit.heading)).normalized()
 			dash_t = 0.2
 			dodged = false
 			dash_cd = 1.1 * float(run.mods["dash_cd"])
 			Sfx.play("dash")
-	unit.position += unit.vel * delta
+	var from := unit.position
+	var at := from + unit.vel * delta
 	if run.terrain:
-		unit.position = run.terrain.push_out(unit.position, unit.radius * 0.8)
+		var free := at
+		at = run.terrain.push_out(at, unit.radius * 0.8)
+		if at != free and dash_t <= 0.0:
+			at = steer.slip(run.terrain, from, at, mv * spd, unit.radius * 0.8, delta)
+	unit.position = at
 	run._clamp_to_water(unit)
 	if unit.vel.length() > 20.0:
-		unit.heading = lerp_angle(unit.heading, unit.vel.angle(), clampf(delta * 12.0, 0.0, 1.0))
+		unit.heading = lerp_angle(unit.heading, unit.vel.angle(), 1.0 - exp(-20.0 * delta))
 	if bool(inp.get("special", run.bot and bool(inp["attack"]))) and CL.meter_full(run.meter) and dash_t <= 0.0 \
 			and run._seal_t <= 0.0:  # as for player 1: not wasted on an empty field
 		use_special()

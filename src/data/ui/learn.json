@@ -1,5 +1,5 @@
 {
-  "learn_q": {"vi": "Bạn thích chơi kiểu nào?", "en": "How do you like to play?"},
+  "learn_q": {"vi": "Em thích chơi kiểu nào?", "en": "How do you like to play?"},
   "learn_play": {"vi": "Chơi thôi", "en": "Just play"},
   "learn_study": {"vi": "Chơi và học", "en": "Play and learn"},
   "learn_play_d": {"vi": "Vào trận nhanh, không câu đố", "en": "Quick into battle, no quizzes"},
@@ -16,10 +16,12 @@
   "learn_true_story": {"vi": "Chuyện thật phía sau trận này", "en": "The true story behind this battle"},
   "learn_card": {"vi": "Thẻ mới: %s", "en": "New card: %s"},
   "learn_wave_gift": {"vi": "Xong một đợt: +%d máu, +%d công", "en": "Wave cleared: +%d health, +%d merit"},
-  "learn_star_combo": {"vi": "Thêm sao: đánh liên hoàn %d đòn (lần này %d).", "en": "One more star: land a %d-hit combo (this time %d)."},
-  "learn_star_side": {"vi": "Thêm sao: xong mục tiêu phụ, hoặc đánh liên hoàn %d đòn (lần này %d).", "en": "One more star: finish the side objective, or land a %d-hit combo (this time %d)."},
+  "learn_star_combo": {"vi": "Thêm sao: liên hoàn %d (mới %d)", "en": "Next star: %d-hit combo (now %d)"},
+  "learn_star_side": {"vi": "Thêm sao: mục tiêu phụ hoặc liên hoàn %d (mới %d)", "en": "Next star: side goal or %d-hit combo (now %d)"},
   "qs_q_battle5": {"vi": "Chơi %d trận, thắng hay thua đều được", "en": "Play %d battles, win or lose"},
   "qs_q_battle_days": {"vi": "Ra trận trong %d ngày khác nhau", "en": "Play a battle on %d different days"},
   "jn_goal_play_days": {"vi": "Ra trận %d ngày", "en": "Play on %d days"},
-  "sk_how_days": {"vi": "Ra trận trong %d ngày để nhận.", "en": "Play battles on different days to get it. Days needed: %d."}
+  "sk_how_days": {"vi": "Ra trận trong %d ngày để nhận.", "en": "Play battles on different days to get it. Days needed: %d."},
+  "learn_read_more": {"vi": "Đọc thêm", "en": "Read more"},
+  "learn_facts": {"vi": "Ghi chép trong trận", "en": "Notes from this battle"}
 }

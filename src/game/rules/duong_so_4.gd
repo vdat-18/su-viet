@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "duong_so_4" (ep24b, Route 4 and the Dong Khe strongpoint, Border Campaign 1950).
 ##
 ## What the sources say (docs/research/ep24b_khangchien1946.md, codex c24b_dongkhe / c24b_biengioi):
@@ -56,7 +57,7 @@ func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id) or run.bot or not Fx.main:
 		return
 	_said[id] = true
-	Fx.main.toast(_s(key), col)
+	Say.tell(run, key, col)
 
 
 func on_wave_start(cycle: int) -> void:
@@ -85,8 +86,8 @@ func update(delta: float) -> void:
 	for i in 2:
 		if float(left[i]) > 0.0:
 			left[i] = maxf(float(left[i]) - delta, 0.0)
-			if float(left[i]) <= 0.0 and not run.bot and Fx.main:
-				Fx.main.toast(_s("d4_expired"), UI.INK)
+			if float(left[i]) <= 0.0:
+				_say("expired", "d4_expired", UI.INK)  # once: the HUD counts the seconds
 		elif pp.distance_to(pts[i]) < CAP_R:
 			cap[i] = minf(float(cap[i]) + delta, CAP_TIME)
 			if float(cap[i]) >= CAP_TIME:
@@ -134,15 +135,23 @@ func bot_goal() -> Vector2:
 
 
 func hud_text() -> String:
-	var lines: Array = [_s("d4_hud_title")]
+	var parts: Array = []
 	for i in 2:
 		var st := _s("d4_state_idle")
 		if float(left[i]) > 0.0:
 			st = _s("d4_state_on") % int(ceil(float(left[i])))
 		elif float(cap[i]) > 0.0:
 			st = _s("d4_cap")
-		lines.append(_s("d4_hud_post") % [_s("d4_name_w" if i == 0 else "d4_name_e"), st])
-	return "\n".join(lines)
+		parts.append(st)
+	return _s("d4_hud") % parts
+
+
+func hud_icon() -> String:
+	return "shield"
+
+
+func hud_ratio() -> float:
+	return maxf(float(left[0]), float(left[1])) / BLOCK_TIME
 
 
 # ---------------------------------------------------------------- drawing

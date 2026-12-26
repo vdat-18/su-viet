@@ -1,46 +1,46 @@
 {
  "rule_vay_lan_intro": {
-  "vi": "Đánh chắc, tiến chắc! Đứng ở đầu hào (vòng vàng) để đào hào tiến về Đồi A1. Ở trong hào, em ít bị trúng đạn hơn.",
-  "en": "Steady, sure advance! Stand at the trench head (gold ring) to dig toward Hill A1. Inside the trench you are hit less."
+  "vi": "Đứng ở vòng vàng để đào hào!",
+  "en": "Stand in the gold ring to dig!"
+ },
+ "rule_vay_lan_intro_note": {
+  "vi": "Đánh chắc, tiến chắc: đứng ở đầu hào để đào hào tiến về Đồi A1, đồng đội đứng gần cũng đào giúp. Ở trong hào em ít bị trúng đạn hơn. (Luật chơi.)",
+  "en": "Steady, sure advance: stand at the trench head to dig toward Hill A1; allies nearby help too. Inside the trench you are hit less. (Game rule.)"
  },
  "rule_vay_lan_dig": {
-  "vi": "Em đang đào hào! Đồng đội đứng gần cũng đào giúp. Tránh các vòng đỏ: đạn địch sắp rơi.",
-  "en": "You are digging! Allies nearby help too. Avoid the red circles: enemy fire is about to land."
+  "vi": "Đạn sắp rơi! Tránh vòng đỏ!",
+  "en": "Shells coming! Avoid the red circles!"
  },
  "rule_vay_lan_half": {
-  "vi": "Chiến hào đã đi được nửa đường tới Đồi A1!",
-  "en": "The trench is halfway to Hill A1!"
+  "vi": "Hào đã đi được nửa đường!",
+  "en": "The trench is halfway there!"
  },
  "rule_vay_lan_wait": {
-  "vi": "Chiến hào chưa tới Đồi A1. Hãy đứng ở đầu hào để đào tiếp, rồi mới tấn công.",
-  "en": "The trench has not reached Hill A1 yet. Stand at the trench head to keep digging, then attack."
+  "vi": "Đào hào tới Đồi A1 đã!",
+  "en": "Dig to Hill A1 first!"
  },
  "rule_vay_lan_done": {
-  "vi": "Chiến hào đã tới Đồi A1! Xung phong chiếm cứ điểm!",
-  "en": "The trench has reached Hill A1! Charge and take the strongpoint!"
+  "vi": "Hào tới Đồi A1! Xung phong!",
+  "en": "Trench at Hill A1! Charge!"
  },
  "rule_vay_lan_done_early": {
-  "vi": "Chiến hào đã tới Đồi A1! Đánh lui các đợt địch, rồi tấn công cứ điểm.",
-  "en": "The trench has reached Hill A1! Push back the enemy waves, then attack the strongpoint."
- },
- "rule_vay_lan_reached_short": {
-  "vi": "Hào đã tới A1!",
-  "en": "Trench at A1!"
+  "vi": "Hào tới Đồi A1! Đánh lui địch!",
+  "en": "Trench at Hill A1! Push them back!"
  },
  "rule_vay_lan_hud": {
-  "vi": "Chiến hào tới Đồi A1: %d%%",
-  "en": "Trench to Hill A1: %d%%"
+  "vi": "Hào tới A1: %d%%",
+  "en": "Trench to A1: %d%%"
  },
  "rule_vay_lan_hud_done": {
-  "vi": "Chiến hào đã tới Đồi A1: tấn công!",
-  "en": "Trench at Hill A1: attack!"
+  "vi": "Tấn công Đồi A1!",
+  "en": "Attack Hill A1!"
  },
  "rule_vay_lan_in": {
-  "vi": "Em ở trong hào: ít bị trúng đạn",
-  "en": "In the trench: hit less"
+  "vi": "Đang trong hào",
+  "en": "In the trench"
  },
  "rule_vay_lan_out": {
-  "vi": "Em ở ngoài hào: dễ trúng đạn",
-  "en": "Out in the open: easier to hit"
+  "vi": "Ngoài hào: cẩn thận!",
+  "en": "In the open: careful!"
  }
 }

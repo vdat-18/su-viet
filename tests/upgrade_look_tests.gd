@@ -140,7 +140,7 @@ func test_anatomy() -> void:
 		if not is_equal_approx(card.size.x, 340.0) or card.size.y < 380.0:
 			_bad("card size %s" % card.size)
 		texts.append(" ".join(card.find_children("*", "Label", true, false).map(func(l): return l.text)))
-	if texts[0].contains("Hiếm") or not texts[1].contains("Lửa · Hiếm") or not texts[2].contains("Lửa + Sóng · Kết hợp"):
+	if texts[0].contains("Hiếm") or not texts[1].contains("Hiếm") or not texts[2].contains("Kết hợp"):
 		_bad("rarity in words: %s" % str(texts))
 	await _drop(n)
 	n = _panel([{"id": "x", "name": {"vi": "a", "en": "b"}, "desc": {"vi": "c", "en": "d"}}])  # a bare card
@@ -250,7 +250,7 @@ func test_tap() -> void:
 	await _frames(3)
 	for part in ["Crown", ""]:
 		var card: Control = n._cards.get_child(2)
-		var spot: Control = card.find_child(part, true, false) if part != "" else card.find_children("*", "RichTextLabel", true, false)[0]
+		var spot: Control = card.find_child(part, true, false) if part != "" else card.find_child("Number", true, false)
 		await _click(spot.get_global_rect().get_center(), spot.get_global_rect().get_center())
 		if not got.is_empty():
 			_bad("tap during the guard")

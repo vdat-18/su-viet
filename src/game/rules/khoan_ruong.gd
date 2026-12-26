@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "khoan_ruong" (ep26b, the hard years 1976-1989; the rice field is a METAPHOR).
 ##
 ## What the sources say (docs/research/ep26b_1976_1989.md, codex c26b_khoan100 / c26b_khoan10):
@@ -56,7 +57,7 @@ func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id) or run.bot or not Fx.main:
 		return
 	_said[id] = true
-	Fx.main.toast(_s(key), col)
+	Say.tell(run, key, col)
 
 
 func on_wave_start(cycle: int) -> void:
@@ -120,6 +121,14 @@ func bot_goal() -> Vector2:
 
 func hud_text() -> String:
 	return _s("kr_hud") % [_tended(), plots.size()]
+
+
+func hud_icon() -> String:
+	return "sprout"
+
+
+func hud_ratio() -> float:
+	return float(_tended()) / float(maxi(plots.size(), 1))
 
 
 # ---------------------------------------------------------------- drawing

@@ -21,9 +21,13 @@
   "vi": "Hành quân thần tốc: hạ đồn Gián Khẩu, Hà Hồi rồi phá đồn Ngọc Hồi!",
   "en": "Lightning march: take Gian Khau and Ha Hoi, then break the Ngoc Hoi fort!"
  },
+ "order": {
+  "vi": "Hành quân thần tốc, phá đồn Ngọc Hồi!",
+  "en": "March fast, break the Ngoc Hoi fort!"
+ },
  "art": {
   "bg": "ep12_dinhbolinh_bg",
-  "card": "ep21_quangtrung1789_card"
+  "card": "sc21_march"
  },
  "mode": {
   "type": "waves",
@@ -59,7 +63,7 @@
  },
  "intro": [
   {
-   "art": "ep21_quangtrung1789_b1",
+   "art": "sc19_capital",
    "who": "ong_su",
    "unlock": [
     "c21_background"
@@ -70,7 +74,7 @@
    }
   },
   {
-   "art": "ep21_quangtrung1789_b2",
+   "art": "sc19_capital",
    "who": "ong_su",
    "unlock": [
     "c21_qing_army"
@@ -81,7 +85,7 @@
    }
   },
   {
-   "art": "ep21_quangtrung1789_b3",
+   "art": "sc21b_capital",
    "who": "ong_su",
    "unlock": [
     "c21_proclaim"
@@ -92,7 +96,7 @@
    }
   },
   {
-   "art": "ep21_quangtrung1789_b4",
+   "art": "sc21_march",
    "who": "ong_su",
    "unlock": [
     "c21_march"
@@ -103,7 +107,7 @@
    }
   },
   {
-   "art": "ep21_quangtrung1789_b5",
+   "art": "sc21_march",
    "who": "ong_su",
    "unlock": [
     "c21_ha_hoi"
@@ -114,7 +118,7 @@
    }
   },
   {
-   "art": "ep21_quangtrung1789_b6",
+   "art": "sc21_fire",
    "who": "ong_su",
    "unlock": [
     "c21_game_fiction"
@@ -127,7 +131,7 @@
  ],
  "outro": [
   {
-   "art": "ep21_quangtrung1789_b7",
+   "art": "sc21_fire",
    "who": "ong_su",
    "unlock": [
     "c21_ngoc_hoi"
@@ -138,7 +142,7 @@
    }
   },
   {
-   "art": "ep21_quangtrung1789_b8",
+   "art": "sc21_fire",
    "who": "ong_su",
    "unlock": [
     "c21_dong_da"
@@ -149,7 +153,7 @@
    }
   },
   {
-   "art": "ep21_quangtrung1789_b9",
+   "art": "sc21_fire",
    "who": "ong_su",
    "unlock": [
     "c21_result"
@@ -160,7 +164,7 @@
    }
   },
   {
-   "art": "ep21_quangtrung1789_b10",
+   "art": "sc21_march",
    "who": "ong_su",
    "unlock": [
     "c21_coin_legend"
@@ -171,7 +175,7 @@
    }
   },
   {
-   "art": "ep21_quangtrung1789_b10",
+   "art": "sc21_march",
    "who": "cau_be_dat_voi",
    "name": {
     "vi": "Cậu bé dắt voi",

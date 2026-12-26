@@ -20,6 +20,8 @@ class FakeArmy extends RefCounted:
 
 class FakeSide extends RefCounted:
 	var kind := "rescue"
+	var n := 3
+	var pct := 60
 	var folk: Array = [{"p": Vector2(900, 300)}]
 	var many := true
 
@@ -83,6 +85,9 @@ func _initialize() -> void:
 	await _looks()
 	await _no_army()
 	await _every_episode()
+	await _poster()
+	await _poster_goals()
+	await _toggle()
 	_loc.lang = lang
 	_save.d = saved
 	_save.path = saved_path
@@ -103,7 +108,7 @@ func _reset(lang := "vi", more := {}) -> void:
 	_loc.lang = lang
 
 
-func _open(run: FakeRun, ep_id := "ep01_hongbang", room := DESK) -> Control:
+func _open(run: FakeRun, ep_id := "ep01_hongbang", room := DESK, full := true) -> Control:
 	run.ep = JSON.parse_string(FileAccess.get_file_as_string("res://src/data/episodes/%s.json" % ep_id))
 	run.player.position = Vector2(420, 630)
 	var host := Control.new()
@@ -119,6 +124,7 @@ func _open(run: FakeRun, ep_id := "ep01_hongbang", room := DESK) -> Control:
 	var b: Control = Briefing.new()
 	host.add_child(b)
 	b.open(run)
+	b.show_details(full)
 	for i in 4:
 		await process_frame
 	return b
@@ -283,3 +289,99 @@ func _every_episode() -> void:
 			_ok(_scale(b) >= 0.93, "%s %s: scale %.3f, sheet %s" % [f, lang, _scale(b), b._pan.size])
 			_ok(b._pan.size.x <= DESK.x - 16.0, "%s %s: sheet width %d" % [f, lang, b._pan.size.x])
 			_close(b)
+
+
+## Words of letters on the sheet; the "Em" on the map counts, icons with numbers do not.
+func _words(b: Control) -> int:
+	var n := 0
+	for x: Control in _of(b, "Label") + _of(b, "Button"):
+		if x.is_visible_in_tree():
+			for w: String in str(x.text).replace("\n", " ").split(" ", false):
+				n += int(w.to_upper() != w.to_lower())
+	return n
+
+
+## The poster every battle opens with: title, order with its truth label, side goal as a picture, one red button.
+func _poster() -> void:
+	var most := {}
+	for f: String in DirAccess.get_files_at("res://src/data/episodes"):
+		if not f.begins_with("ep") or not f.ends_with(".json"):
+			continue
+		for lang: String in ["vi", "en"]:
+			for learn: bool in [false, true]:
+				_reset(lang, {"learn": learn})
+				var run := FakeRun.new()
+				var b := await _open(run, f.get_basename(), DESK, false)
+				var tag := "%s %s learn %s: " % [f, lang, learn]
+				var order: Dictionary = run.ep.get("order", {})
+				var text: String = str(order.get(lang, ""))
+				_ok(text != "" and text.split(" ", false).size() <= 8, tag + "an order of at most eight words: '%s'" % text)
+				var words: Array = _of(b, "Label").map(func(l: Label): return l.text)
+				_ok(words.has(text), tag + "the order is shown")
+				var kind := str(order.get("kind", ""))
+				_ok(kind in ["", "legend", "fiction"], tag + "kind " + kind)
+				for k: String in ["legend", "fiction"]:
+					_ok(words.has(_loc.t("brief_kind_" + k)) == (k == kind), tag + "label " + k)
+				_ok(words.has(_loc.pick(run.ep["year"])) == learn, tag + "the year")
+				_ok(b._btns.size() == (3 if learn else 0) and b._desc == null, tag + "formations")
+				var n := _words(b)
+				most[[lang, learn]] = maxi(n, int(most.get([lang, learn], 0)))
+				if not learn:
+					_ok(n <= 20, tag + "%d words" % n)
+				_ok(_scale(b) >= 0.93 and Rect2(Vector2.ZERO, DESK).encloses(Rect2(b._pan.global_position, b._pan.size * b._pan.scale)), tag + "scale %.3f" % _scale(b))
+				for l: Label in _of(b, "Label"):
+					_ok(l.get_line_count() <= l.get_visible_line_count(), tag + "'%s' is cut" % l.text)
+				_close(b)
+	print("      most words on the poster: ", most)
+
+
+func _poster_goals() -> void:
+	for kind: String in ["rescue", "officers", "keep_allies", "no_hurt_target", "scrolls", "snag", "dodge", "finisher"]:
+		_reset()
+		var run := FakeRun.new()
+		run.side.kind = kind
+		var b := await _open(run, "ep01_hongbang", DESK, false)
+		var chip := b.find_child("SideGoal", true, false) as Button
+		var words: Array = _of(chip, "Label").map(func(l: Label): return l.text)
+		_ok(words == [">60%" if kind == "no_hurt_target" else "×3", "+15"], "%s: %s" % [kind, words])
+		_ok(chip.get_meta("tip") == run.side.offer_title(kind) and chip.size.y >= 56.0, kind + ": the whole sentence is its tip")
+		chip.pressed.emit()
+		await process_frame
+		_ok(b.details and b._goal_btns.size() == 3, kind + ": a tap opens the choice of goals")
+		_close(b)
+
+
+## "i" opens and closes the long form; what was chosen stays.
+func _toggle() -> void:
+	_reset("vi", {"learn": false})
+	var run := FakeRun.new()
+	var b := await _open(run, "ep01_hongbang", DESK, false)
+	_ok(b._chip == null and b._coop_chip == null and b._goal_btns.is_empty(), "the poster has no settings")
+	for k in [KEY_T, KEY_P, KEY_1, KEY_2, KEY_3]:
+		_press(b, k)
+	_ok(run.diff == "normal" and run.coop == null and b.choice == "follow", "their keys do nothing there")
+	_press(b, KEY_I)
+	await process_frame
+	_ok(b.details and b._chip != null and b._btns.size() == 3, "I opens the details")
+	_press(b, KEY_2)
+	_press(b, KEY_T)
+	_ok(b.choice != "follow" and run.diff != "normal", "now they work")
+	var was := str(b.choice)
+	(b._more as Button).pressed.emit()
+	await process_frame
+	await process_frame
+	_ok(not b.details and b.choice == was, "the choice stays")
+	_ok(root.gui_get_focus_owner() == b._go, "Start has the focus")
+	var got: Array = []
+	b.done.connect(func(c: String): got.append(c))
+	_press(b, KEY_ENTER)
+	_ok(got == [was], "Enter starts from the poster: %s" % [got])
+	_close(b)
+
+
+func _press(b: Control, code: Key) -> void:
+	var ev := InputEventKey.new()
+	ev.physical_keycode = code
+	ev.keycode = code
+	ev.pressed = true
+	b._input(ev)

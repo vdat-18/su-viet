@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "rach_gam" (ep20, Rach Gam - Xoai Mut, January 1785): the river ambush.
 ##
 ## What the sources say (docs/research/ep20_taysonraygam.md, episode text): Nguyen Hue lured the
@@ -74,12 +75,12 @@ func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id) or run.bot or not Fx.main:
 		return
 	_said[id] = true
-	Fx.main.toast(_s(key), col)
+	Say.tell(run, key, col)
 
 
 func _toast(key: String, col: Color) -> void:
 	if not run.bot and Fx.main:
-		Fx.main.toast(_s(key), col)
+		Say.tell(run, key, col)
 
 
 func _x0() -> float:
@@ -235,6 +236,14 @@ func hud_text() -> String:
 	if in_count >= MIN_IN and meter >= READY:
 		line += "\n" + _s("rg_hud_go")
 	return line
+
+
+func hud_icon() -> String:
+	return "boat"
+
+
+func hud_ratio() -> float:
+	return -1.0 if sprung else clampf(meter, 0.0, 1.0)
 
 
 # ---------------------------------------------------------------- drawing

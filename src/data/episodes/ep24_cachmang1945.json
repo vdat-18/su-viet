@@ -21,9 +21,14 @@
   "vi": "Đưa lá cờ đến Ba Đình an toàn qua cơn lốc!",
   "en": "Carry the flag safely to Ba Dinh through the whirlwind!"
  },
+ "order": {
+  "vi": "Đưa lá cờ đến Ba Đình!",
+  "en": "Carry the flag to Ba Dinh!",
+  "kind": "fiction"
+ },
  "art": {
   "bg": "ep04_haibatrung_bg",
-  "card": "ep24_cachmang1945_card"
+  "card": "ep06_lynamde_b10"
  },
  "mode": {
   "type": "waves",
@@ -62,7 +67,7 @@
  },
  "intro": [
   {
-   "art": "ep24_cachmang1945_b1",
+   "art": "sc24_hanoi",
    "who": "ong_su",
    "unlock": [
     "c24_background"
@@ -73,7 +78,7 @@
    }
   },
   {
-   "art": "ep24_cachmang1945_b2",
+   "art": "ep06_lynamde_b10",
    "who": "ong_su",
    "unlock": [
     "c24_august"
@@ -84,7 +89,7 @@
    }
   },
   {
-   "art": "ep24_cachmang1945_b3",
+   "art": "sc21b_lotus",
    "who": "ong_su",
    "unlock": [
     "c24_baodai"
@@ -95,7 +100,7 @@
    }
   },
   {
-   "art": "ep24_cachmang1945_b4",
+   "art": "ep06_lynamde_b10",
    "who": "mai_hanoi",
    "unlock": [
     "c24_mai_fiction"
@@ -106,7 +111,7 @@
    }
   },
   {
-   "art": "ep24_cachmang1945_b5",
+   "art": "ep06_lynamde_b10",
    "who": "ong_su",
    "text": {
     "vi": "Nhiệm vụ của em: đưa lá cờ đến Ba Đình qua những cơn lốc. Đây là phép ẩn dụ của trò chơi, không phải một trận đánh có thật!",
@@ -116,7 +121,7 @@
  ],
  "outro": [
   {
-   "art": "ep24_cachmang1945_b6",
+   "art": "sc24_flag",
    "who": "ong_su",
    "unlock": [
     "c24_ceremony",
@@ -129,7 +134,7 @@
    }
   },
   {
-   "art": "ep24_cachmang1945_b7",
+   "art": "sc24_hanoi",
    "who": "ong_su",
    "unlock": [
     "c24_declaration"
@@ -140,7 +145,7 @@
    }
   },
   {
-   "art": "ep24_cachmang1945_b8",
+   "art": "ep06_lynamde_b10",
    "who": "ong_su",
    "unlock": [
     "c24_flag",
@@ -152,7 +157,7 @@
    }
   },
   {
-   "art": "ep24_cachmang1945_b9",
+   "art": "sc24_hanoi",
    "who": "ong_su",
    "text": {
     "vi": "Ngày 2 tháng 9 từ đó là Quốc khánh của nước ta. Còn nhiều thử thách phía trước, nhưng em đã chứng kiến một trang sử lớn!",

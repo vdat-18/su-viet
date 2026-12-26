@@ -12,6 +12,11 @@
   "vi": "Giữ làng Lạc trước đoàn quân nước của thần Thủy Tinh trong truyền thuyết!",
   "en": "Defend the Lac village from the water spirit Thuy Tinh's host, as told in the legend!"
  },
+ "order": {
+  "vi": "Giữ làng trước nước lũ Thủy Tinh!",
+  "en": "Hold the village against Thuy Tinh's flood!",
+  "kind": "legend"
+ },
  "art": {"bg": "ep01_hongbang_bg", "card": "ep01_hongbang_card"},
  "mode": {
   "type": "waves",
@@ -151,7 +156,11 @@
    {
     "who": "ong_su",
     "name": {"vi": "Ông Sử", "en": "Ong Su"},
-    "text": {"vi": "Nước đang dâng! Giữ vững hàng rào quanh làng nhé.", "en": "The water is rising! Hold the fence around the village."}
+    "text": {"vi": "Nước đang dâng! Giữ vững hàng rào quanh làng nhé.", "en": "The water is rising! Hold the fence around the village."},
+    "short": {
+     "vi": "Nước dâng! Giữ hàng rào quanh làng!",
+     "en": "The water rises! Hold the fence!"
+    }
    },
    {
     "who": "minh",
@@ -163,21 +172,33 @@
    {
     "who": "ong_su",
     "name": {"vi": "Ông Sử", "en": "Ong Su"},
-    "text": {"vi": "Thủy Tinh, thần nước trong truyền thuyết, xuất hiện rồi! Cẩn thận sóng lớn.", "en": "Thuy Tinh, the water spirit of the legend, has appeared! Beware the big waves."}
+    "text": {"vi": "Thủy Tinh, thần nước trong truyền thuyết, xuất hiện rồi! Cẩn thận sóng lớn.", "en": "Thuy Tinh, the water spirit of the legend, has appeared! Beware the big waves."},
+    "short": {
+     "vi": "Thủy Tinh tới! Coi chừng sóng lớn.",
+     "en": "Thuy Tinh! Beware the big waves."
+    }
    }
   ],
   "boss2": [
    {
     "who": "ong_su",
     "name": {"vi": "Ông Sử", "en": "Ong Su"},
-    "text": {"vi": "Thủy Tinh đã yếu đi, cố thêm chút nữa!", "en": "Thuy Tinh is weakening, a little more!"}
+    "text": {"vi": "Thủy Tinh đã yếu đi, cố thêm chút nữa!", "en": "Thuy Tinh is weakening, a little more!"},
+    "short": {
+     "vi": "Thủy Tinh yếu rồi, đánh tiếp!",
+     "en": "Thuy Tinh is weak, keep going!"
+    }
    }
   ],
   "win": [
    {
     "who": "minh",
     "name": {"vi": "Minh", "en": "Minh"},
-    "text": {"vi": "Làng được giữ yên rồi! Trang sử đầu tiên thật kỳ lạ.", "en": "The village is safe! What a strange first page of history."}
+    "text": {"vi": "Làng được giữ yên rồi! Trang sử đầu tiên thật kỳ lạ.", "en": "The village is safe! What a strange first page of history."},
+    "short": {
+     "vi": "Làng được giữ yên rồi!",
+     "en": "The village is safe!"
+    }
    }
   ]
  },

@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "le_hoan" (ep13, Le Hoan against the Song, 981): two routes, two fronts.
 ##
 ## What the sources say (docs/research/ep13_lehoan981.md, codex c13_routes / c13_bach_dang /
@@ -61,7 +62,7 @@ func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id) or run.bot or not Fx.main:
 		return
 	_said[id] = true
-	Fx.main.toast(_s(key), col)
+	Say.tell(run, key, col)
 
 
 func on_wave_start(cycle: int) -> void:
@@ -72,10 +73,8 @@ func on_wave_start(cycle: int) -> void:
 
 
 func on_kill(e, _from_ally: bool) -> void:
-	if e != null and e.is_boss and not run.bot and Fx.main:
-		get_tree().create_timer(2.5, false).timeout.connect(func():
-			if is_inside_tree() and Fx.main:
-				Fx.main.toast(_s("lh_boss_dead"), UI.GOLD))
+	if e != null and e.is_boss and not run.bot:
+		Say.note(run, "lh_boss_dead")
 
 
 func entry_point() -> Vector2:
@@ -110,8 +109,8 @@ func update(delta: float) -> void:
 	for i in 2:
 		if float(left[i]) > 0.0:
 			left[i] = maxf(float(left[i]) - delta, 0.0)
-			if float(left[i]) <= 0.0 and not run.bot and Fx.main:
-				Fx.main.toast(_s("lh_expired"), UI.INK)
+			if float(left[i]) <= 0.0:
+				_say("expired", "lh_expired", UI.INK)  # once: the HUD counts the seconds
 		elif pp.distance_to(pts[i]) < CAP_R:
 			cap[i] = minf(float(cap[i]) + delta, CAP_TIME)
 			if float(cap[i]) >= CAP_TIME:
@@ -163,15 +162,23 @@ func bot_goal() -> Vector2:
 
 
 func hud_text() -> String:
-	var lines: Array = [_s("lh_hud_title")]
+	var parts: Array = []
 	for i in 2:
 		var st := _s("lh_state_idle")
 		if float(left[i]) > 0.0:
 			st = _s("lh_state_on") % int(ceil(float(left[i])))
 		elif float(cap[i]) > 0.0:
 			st = _s("lh_cap")
-		lines.append(_s("lh_hud_front") % [_s("lh_name_river" if i == 0 else "lh_name_land"), st])
-	return "\n".join(lines)
+		parts.append(st)
+	return _s("lh_hud") % parts
+
+
+func hud_icon() -> String:
+	return "flag"
+
+
+func hud_ratio() -> float:
+	return maxf(float(left[0]), float(left[1])) / GROUND_TIME
 
 
 # ---------------------------------------------------------------- drawing

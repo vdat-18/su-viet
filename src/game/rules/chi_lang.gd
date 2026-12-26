@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "chi_lang" (ep18, Chi Lang 1427).
 ##
 ## The history lesson is the tactic itself: our forces hid, let the Ming relief column march
@@ -73,7 +74,7 @@ func _w(f: Vector2) -> Vector2:
 
 func _toast(key: String, col: Color) -> void:
 	if Fx.main and not run.bot:
-		Fx.main.toast(_s(key), col)
+		Say.tell(run, key, col)
 
 
 func setup(r) -> void:
@@ -166,6 +167,14 @@ func hud_text() -> String:
 		"early":
 			return _s("chl_hud_early") % [good, columns]
 	return _s("chl_hud_wait")
+
+
+func hud_icon() -> String:
+	return "flag"
+
+
+func hud_ratio() -> float:
+	return clampf(1.0 - head_d / march_len, 0.0, 1.0) if state == "march" else -1.0
 
 
 # ---------------------------------------------------------------- march, lure and spring

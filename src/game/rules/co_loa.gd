@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "co_loa" (ep02, An Duong Vuong and Co Loa Citadel): hold the citadel with crossbows.
 ##
 ## What the sources say (docs/research/ep02_aduongvuong.md, episode JSON, glossary):
@@ -65,7 +66,7 @@ func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id) or run.bot or not Fx.main:
 		return
 	_said[id] = true
-	Fx.main.toast(_s(key), col)
+	Say.tell(run, key, col)
 
 
 func on_wave_start(cycle: int) -> void:
@@ -91,7 +92,6 @@ func update(delta: float) -> void:
 	if is_instance_valid(run.player) and run.player.position.distance_to(store) < STORE_R:
 		if ammo < MAX_AMMO:
 			ammo = minf(MAX_AMMO, ammo + REFILL * delta)
-			_say("store", "cl_rule_store", UI.GREEN)
 			if ammo >= 3.0:
 				_low_said = false
 	cd -= delta
@@ -112,7 +112,6 @@ func update(delta: float) -> void:
 		if not _low_said:
 			_low_said = true
 			_say("empty", "cl_rule_empty", UI.RED)
-			run._float_text(tower + Vector2(0, -90), _s("cl_rule_empty_short"), UI.RED)
 		return
 	ammo -= 1.0
 	shots += 1
@@ -129,10 +128,15 @@ func bot_goal() -> Vector2:
 
 
 func hud_text() -> String:
-	var line := _s("cl_rule_hud") % [int(ceil(ammo)), int(MAX_AMMO)]
-	if ammo < 1.0:
-		line += "\n" + _s("cl_rule_hud_empty")
-	return line
+	return _s("cl_rule_hud_empty") if ammo < 1.0 else _s("cl_rule_hud") % [int(ceil(ammo)), int(MAX_AMMO)]
+
+
+func hud_icon() -> String:
+	return "arrow"
+
+
+func hud_ratio() -> float:
+	return ammo / MAX_AMMO
 
 
 # ---------------------------------------------------------------- drawing

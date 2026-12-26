@@ -173,7 +173,7 @@ const Warmup := preload("res://src/core/warmup.gd")
 const Pal := preload("res://src/core/palette.gd")
 const TOAST_MARK := 28.0
 const TOAST_MAX := 3
-const TOAST_MAX_BATTLE := 2  # they hang over the fight
+const TOAST_MAX_BATTLE := 1   # one message at a time over a fight
 const TOAST_DROP := 12.0
 const FADE_OUT := 0.10
 const FADE_IN := 0.14
@@ -186,6 +186,8 @@ var current: Node = null
 var _busy := false        # a screen change is on its way: further ones are ignored until the new screen is in
 var _fade_tw: Tween
 var _opening: Control     # the "opening" card, on top of the fade; made when first needed
+var _drum: TextureRect    # on it
+var _held: Resource       # the script of the screen that opens next
 var _toast_w := 600.0
 var _shots: Array = []
 var _frame := 0
@@ -218,14 +220,19 @@ func _ready() -> void:
 	fade.color = Color(0.1, 0.05, 0.02, 0.0)
 	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UI.full(fade)
-	ui.add_child(fade)
+	var cover := CanvasLayer.new()  # own canvas over the battle HUD (5) and its camera
+	cover.layer = 50
+	add_child(cover)
+	cover.add_child(fade)
 	ui.add_child(preload("res://src/ui/rotate_hint.gd").new())  # portrait hint on phones
 	ui.add_child(preload("res://src/ui/mute_button.gd").new())  # one-tap mute everywhere outside battle
 	Save.codex_unlocked.connect(func(id):
+		if _in_battle():
+			return  # a record picked up in a fight flies to its counter; its name and label come after the wave
 		var c: Dictionary = Data.codex.get(id, {})
 		toast(Loc.t("new_card") + ": " + Loc.pick(c.get("title", id)), UI.GOLD))
-	Save.save_failed.connect(func(): toast(Loc.t("save_failed"), UI.RED))
-	Save.save_recovered.connect(func(kind: String): toast(Loc.t("ss_recovered_" + kind), UI.RED))
+	Save.save_failed.connect(func(): _show_notice(Loc.t("save_failed")))  # never kept back, a fight or not
+	Save.save_recovered.connect(func(kind: String): _show_notice(Loc.t("ss_recovered_" + kind)))
 	for a in _user_args():
 		if a.begins_with("--shots="):
 			for n in a.substr(8).split(","):
@@ -246,7 +253,7 @@ func _ready() -> void:
 	if Warmup.staged_here(forced):
 		_boot(start)
 	else:
-		_swap(start, _args_from_cmdline())
+		await _swap(start, _args_from_cmdline())
 		_tell_page(true)
 
 
@@ -263,7 +270,7 @@ func _boot(start: String) -> void:
 	await get_tree().process_frame  # drawn by now
 	primer.queue_free()
 	await Warmup.warm_battle(get_tree())
-	_swap(start, _args_from_cmdline())
+	await _swap(start, _args_from_cmdline())
 	await _reveal()
 	add_child(Warmup.Idle.new(Warmup.BATTLE + Warmup.LATER))
 	_tell_page(true)
@@ -275,7 +282,10 @@ func _tell_page(ready: bool) -> void:
 		JavaScriptBridge.eval("typeof window.__gameReady === 'function' && window.__gameReady(%s)" % ("true" if ready else "false"), true)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_battle_step(delta)
+	if _opening != null and _opening.visible and not UI.ACCESS.reduce_motion():
+		_drum.offset_transform_rotation += minf(delta, 0.05) * TAU * 0.3  # a long frame does not make it jump
 	if _shots.is_empty():
 		return
 	_frame += 1
@@ -325,11 +335,17 @@ func goto(scene: String, args: Dictionary = {}) -> void:
 	_fade_tw = create_tween()
 	_fade_tw.tween_property(fade, "color:a", 1.0, FADE_OUT)
 	await _fade_tw.finished
-	if Warmup.is_cold(SCENES.get(scene, SCENES["menu"])):  # the swap will hold the picture still: say so first
+	var path: String = SCENES.get(scene, SCENES["menu"])
+	var cold := Warmup.is_cold(path)
+	if cold:  # the swap will hold the picture still: say so first
 		_show_opening({"vi": "Đang vào trận…", "en": "Entering the battle…"} if scene == "run" else {"vi": "Đang mở…", "en": "Opening…"})
 		await get_tree().process_frame
 		await get_tree().process_frame  # drawn by now
-	_swap(scene, args)
+		_held = load(path) if ResourceLoader.exists(path) else null  # compiled in one frame, built in the next
+		await get_tree().process_frame
+	elif scene == "run":  # built over several frames: only the drum turns meanwhile
+		_show_opening({})
+	await _swap(scene, args)
 	await _reveal()
 
 
@@ -348,7 +364,7 @@ func _reveal() -> void:
 		_fade_tw.tween_callback(_opening.hide)
 
 
-## A small lacquer plate in the middle of the covered screen: drum, words, fret band.
+## A small lacquer plate in the middle of the covered screen: a turning drum, words (none: only the drum), fret band.
 func _show_opening(words: Dictionary) -> void:
 	if _opening == null:
 		_opening = CenterContainer.new()
@@ -366,6 +382,9 @@ func _show_opening(words: Dictionary) -> void:
 		drum.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		drum.texture = UI.icon_tex("drum", 44, UI.GOLD)
 		drum.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		drum.offset_transform_enabled = true
+		drum.offset_transform_pivot_ratio = Vector2(0.5, 0.5)
+		_drum = drum
 		row.add_child(drum)
 		var l := UI.label("", UI.T_H2, UI.GOLD_LIGHT, HORIZONTAL_ALIGNMENT_CENTER, false)
 		l.name = "Words"
@@ -381,13 +400,15 @@ func _show_opening(words: Dictionary) -> void:
 		plate.add_child(col)
 		_opening.add_child(UI.lacquer(plate))
 		UI.full(_opening)
-		ui.add_child(_opening)
-		ui.move_child(_opening, fade.get_index() + 1)
-	(_opening.find_child("Words", true, false) as Label).text = Loc.pick(words)
+		fade.add_sibling(_opening)
+	var said := _opening.find_child("Words", true, false) as Label
+	said.visible = not words.is_empty()
+	said.text = Loc.pick(words) if said.visible else ""
 	_opening.modulate.a = 1.0
 	_opening.show()
 
 
+## Done at once, except for a screen that can build itself in parts (run.gd): under the cover that takes a few frames.
 func _swap(scene: String, args: Dictionary) -> void:
 	if scene != "menu" and scene != "settings" and scene != "explore" and scene != "results":  # opening a game counts for the daily streak
 		load("res://src/ui/home_strip.gd").record_play()
@@ -396,6 +417,7 @@ func _swap(scene: String, args: Dictionary) -> void:
 		current.queue_free()
 		current = null
 	Engine.time_scale = Fx.base_ts
+	_clear_toasts(scene == "run" or _in_battle())
 	toast_box.offset_top = 96.0  # a battle moves it under its phase panel
 	_toast_w = 470.0 if scene == "run" else 600.0  # in a battle a wide toast runs under the corner panels
 	toast_box.offset_left = -_toast_w * 0.5 - (15.0 if scene == "run" else 30.0)
@@ -408,10 +430,15 @@ func _swap(scene: String, args: Dictionary) -> void:
 	var node: Node = scr.new()
 	if "args" in node:
 		node.set("args", args)
+	if "staged" in node:
+		node.set("staged", fade.color.a >= 1.0)
 	holder.add_child(node)
 	if node is Control:
 		UI.full(node as Control)
 	current = node
+	_held = null  # the screen has it now
+	if "staged" in node and not node.get("is_built"):
+		await node.get("built")
 
 
 ## Gamepad A / B press and leave buttons on menu screens. Removed during a battle, where
@@ -429,9 +456,125 @@ func _pad_menu_keys(on: bool) -> void:
 
 
 func toast(msg: String, color: Color = UI.INK) -> void:
+	if _in_battle():
+		_battle_toast(msg, color)
+	else:
+		_show_toast(msg, color, 3.2)
+
+
+# ---------------------------------------------------------------- messages in a battle
+## One message at a time: a toast, a spoken line, a banner and the practice card share one place. Danger comes before
+## what to do now, that before a commander's line, that before a gain. A message replaces a lesser one; otherwise one
+## message waits for its turn, WAIT_MAX seconds at most. More than Say.MAX_WORDS words are no message for a fight: such
+## a text goes to the notes on the pause screen.
+const Say := preload("res://src/game/battle_say.gd")
+enum {PRIO_NONE = -1, PRIO_GAIN, PRIO_LINE, PRIO_TODO, PRIO_DANGER}
+const WAIT_MAX := 4.0
+const TOAST_MIN := 2.0      # seconds; longer texts stay for their words at READ_SPEED
+const READ_SPEED := 2.5     # words a second
+var _slot := PRIO_NONE      # priority of the toast now showing
+var _next := {}             # the message that waits: {msg, color, prio, t}
+
+
+func _in_battle() -> bool:
+	return _toast_w < 600.0   # the narrow column _swap sets for "run"
+
+
+static func toast_prio(color: Color) -> int:
+	if color == UI.RED or color == Pal.pick("bad", UI.RED):
+		return PRIO_DANGER
+	return PRIO_GAIN if color == UI.GOLD else PRIO_TODO
+
+
+static func read_time(msg: String) -> float:
+	return maxf(TOAST_MIN, Say.words(msg) / READ_SPEED)
+
+
+## Priority of what the player is reading now; PRIO_NONE = the place is free.
+func slot_prio() -> int:
+	return _slot if not _messages().is_empty() else PRIO_NONE
+
+
+## The toasts on screen without the notices, which stand beside the messages of a fight.
+func _messages() -> Array[Node]:
+	return toast_box.get_children().filter(func(t: Node) -> bool: return not t.has_meta("notice"))
+
+
+func _said() -> int:
+	return int(current.say_prio()) if current != null and current.has_method("say_prio") else PRIO_NONE
+
+
+func _battle_toast(msg: String, color: Color) -> void:
+	var prio := toast_prio(color)
+	if Say.words(msg) > Say.MAX_WORDS and prio < PRIO_DANGER:   # a warning is said even when it is too long
+		if current != null and current.has_method("keep_fact"):
+			current.keep_fact(msg)
+		return
+	if _talking() and prio > maxi(slot_prio(), _said()):
+		_say_now(msg, color, prio)
+	elif _next.is_empty() or prio >= int(_next["prio"]):
+		_next = {"msg": msg, "color": color, "prio": prio, "t": 0.0}
+
+
+## The fight goes on: no panel is open and it has begun.
+func _talking() -> bool:
+	return current == null or str(current.get("state")) == "play"
+
+
+func _say_now(msg: String, color: Color, prio: int) -> void:
+	if current != null and current.has_method("clear_say"):
+		current.clear_say()
+	_slot = prio
+	_show_toast(msg, color, read_time(msg))
+
+
+func _battle_step(delta: float) -> void:
+	if _next.is_empty() or not _in_battle() or not _talking():
+		return
+	var busy := maxi(slot_prio(), _said())
+	var prio := int(_next["prio"])
+	if busy < prio:
+		var m := _next
+		_next = {}
+		_say_now(m["msg"], m["color"], prio)
+	elif current == null or int(current.get("tut")) < 0:   # the practice is long: what was said meanwhile keeps
+		_next["t"] = float(_next["t"]) + delta
+		if float(_next["t"]) > WAIT_MAX:
+			_next = {}
+
+
+## Another screen, another moment: what was said about the old one goes. Between menus a toast younger than a second
+## belongs to the button that led here ("Saved"), so it stays.
+func _clear_toasts(all: bool) -> void:
+	_next = {}
+	for t: Control in toast_box.get_children():
+		if t.has_meta("notice"):
+			continue   # about the player's own progress: it stays for its time, whatever screen comes
+		if all or Time.get_ticks_msec() - int(t.get_meta("born", 0)) > 1000:
+			toast_box.remove_child(t)
+			t.queue_free()
+
+
+func clear_battle_toasts() -> void:
+	_clear_toasts(true)
+
+
+## Something about the saved progress: up long enough to read, and no message and no new screen takes its place.
+func _show_notice(msg: String) -> void:
+	for t in toast_box.get_children():
+		if t.has_meta("notice"):   # one at a time
+			toast_box.remove_child(t)
+			t.queue_free()
+	_show_toast(msg, UI.RED, maxf(6.0, read_time(msg)), true)
+
+
+func _show_toast(msg: String, color: Color, hold: float, notice := false) -> void:
 	var p := _toast_panel(msg, color)
-	while toast_box.get_child_count() >= (TOAST_MAX_BATTLE if _toast_w < 600.0 else TOAST_MAX):  # the oldest makes room at once
-		var old := toast_box.get_child(0)
+	p.set_meta("born", Time.get_ticks_msec())
+	if notice:
+		p.set_meta("notice", true)
+	while not notice and _messages().size() >= (TOAST_MAX_BATTLE if _in_battle() else TOAST_MAX):  # the oldest makes room at once
+		var old := _messages()[0]
 		toast_box.remove_child(old)
 		old.queue_free()
 	toast_box.add_child(p)
@@ -443,7 +586,7 @@ func toast(msg: String, color: Color = UI.INK) -> void:
 		p.offset_transform_enabled = true  # moves the picture only, so the column does not lay out again
 		p.offset_transform_position = Vector2(0, -TOAST_DROP)
 		tw.parallel().tween_property(p, "offset_transform_position", Vector2.ZERO, UI.T_BASE).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tw.tween_interval(3.2)
+	tw.tween_interval(hold)
 	tw.tween_property(p, "modulate:a", 0.0, 0.3)
 	tw.tween_callback(p.queue_free)
 
@@ -465,7 +608,11 @@ func _toast_panel(msg: String, color: Color) -> PanelContainer:
 	mark.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(mark)
 	var l := UI.label(msg, 21)
-	l.custom_minimum_size = Vector2(_toast_w - TOAST_MARK - UI.S3, 0)
+	var wide := _toast_w - TOAST_MARK - UI.S3
+	if _in_battle():   # a few words: the card is no wider than they are
+		p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		wide = minf(wide, ceilf(l.get_theme_font("font").get_string_size(msg, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x) + 4.0)
+	l.custom_minimum_size = Vector2(wide, 0)
 	row.add_child(l)
 	return p
 
@@ -475,7 +622,7 @@ func _toast_panel(msg: String, color: Color) -> PanelContainer:
 func _toast_mark(color: Color) -> Control:
 	var kind := "scroll"
 	var tint := color
-	var battle := _toast_w < 600.0  # the narrow column _swap sets for "run"
+	var battle := _in_battle()
 	if color == UI.GREEN or color == Pal.pick("ok", UI.GREEN):
 		kind = "lantern" if battle else "check"
 	elif color == UI.RED or color == Pal.pick("bad", UI.RED):

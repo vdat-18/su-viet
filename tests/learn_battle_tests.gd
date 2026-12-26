@@ -140,8 +140,7 @@ func t_plain_wave() -> void:
 		_eq([r.player.hp, r.run_merit], [40.0 + gift["hp"], gift["merit"]], ep + ": the stand-in")
 		_eq([r.quiz_total, (_save.d["qlog"] as Array).size()], [0, 0], ep + ": no answer is recorded")
 		r.modal.picked.emit((r.modal.choices as Array)[0])
-		var line: String = _loc.t("learn_wave_gift") % [15, 6]
-		_eq(_main.said.count(line), 1, ep + ": the reward is said once, after the cards")
+		_eq([_main.said.filter(func(s: String): return s.contains("+")), r._gift], [[], {}], ep + ": the reward flies to its counters once, without a word")
 		_ok(r.state == "play" and r.modal == null, ep + ": the next wave runs")
 		r.player.hp = r.player.max_hp - 3.0
 		r._open_quiz()
@@ -180,7 +179,8 @@ func t_cards() -> void:
 			r._spawn("light", r.player.position + Vector2(400, 0))
 			r._read_scroll(id)
 			var card: Dictionary = _data.codex[id]
-			_eq(_main.said, [_loc.t("learn_card") % _loc.pick(card["title"]) + "\n● " + _loc.t("kind_" + str(card["kind"]))], "its name and its label, once")
+			_eq(_main.said, [], str(card["id"]) + ": no words in the fight, the pause and the results have the card")
+			_eq(r.hud_scrolls.text, str(r.scrolls_read.size()), "the counter goes up")
 			_ok(_save.has_codex(id) and r.scrolls_read.has(id), id + " is saved")
 			_ok(not r.bark_panel.visible and r.held_cards.is_empty(), id + ": no portrait, nothing held")
 		r._cycle_done()
@@ -204,15 +204,11 @@ func t_lines() -> void:
 			cut[key] = int(cut.get(key, 0)) + all.size() - some.size()
 			if key.begins_with("boss") or key == "snag":
 				_eq(some, all, "%s %s is kept" % [r.ep["id"], key])
-			elif key == "win":
-				_eq(some, [], "%s win is left out" % r.ep["id"])
-			elif r.ep["mode"]["type"] == "tide_stakes":
-				_ok(not some.is_empty(), "%s %s still says what to do" % [r.ep["id"], key])
-				for b: Dictionary in some:
-					_ok(not str(b["text"]["vi"]).contains("Toàn thư"), "%s %s quotes no source" % [r.ep["id"], key])
+			else:
+				_eq(some, [], "%s %s is left out: the title and the picture say it" % [r.ep["id"], key])
 	print("      lines kept %s, left out %s" % [kept, cut])
 	r.ep = _data.episode(TIDE)
-	r.bark_panel.visible = false
+	r.clear_say()
 	r._bark("win")
 	_ok(not r.bark_panel.visible, "a line left out opens no panel")
 	r._bark("boss")
@@ -275,7 +271,7 @@ func t_pause() -> void:
 				while not seen.has(at) and seen.size() < 20:
 					seen[at] = true
 					at = at.find_valid_focus_neighbor(SIDE_BOTTOM)
-				_ok(seen.size() == 8 and (seen.has(plain) or seen.has(study)), "%s: down reaches the choice (%d stops)" % [tag, seen.size()])
+				_ok(seen.size() == 9 and (seen.has(plain) or seen.has(study)), "%s: down reaches the choice (%d stops)" % [tag, seen.size()])
 				_ok(plain.find_valid_focus_neighbor(SIDE_RIGHT) == study and study.find_valid_focus_neighbor(SIDE_LEFT) == plain, tag + ": left and right between the two")
 				plain.pressed.emit()
 				_ok(not L.on() and plain.has_meta("sel_prev") and not study.has_meta("sel_prev"), tag + ": one press changes it")
@@ -353,8 +349,11 @@ func t_brief() -> void:
 		_ok(b != null and r.state == "intro", "the briefing is up")
 		if b == null:
 			continue
+		_ok(b.find_child("HearStory", true, false) == null and b._more != null, "learn %s: it opens as the poster" % learn)
+		b.show_details(true)
+		await process_frame
 		var words: Array = b.find_children("*", "Label", true, false).map(func(l: Label): return l.text.replace("\n", " "))
-		var line: String = load("res://src/game/briefing.gd").context(r.ep)
+		var line: String = load("res://src/core/brief_words.gd").context(r.ep)
 		var hear: Button = b.find_child("HearStory", true, false)
 		_eq([words.has(line), hear != null], [not learn, not learn], "learn %s: the context line and the way to the story" % learn)
 		_eq(words.any(func(w: String): return w.begins_with(_loc.t("sl_previous"))), learn, "learn %s: the recap" % learn)
@@ -363,6 +362,7 @@ func t_brief() -> void:
 			hear.pressed.emit()
 			_eq(_main.went, [["story", {"episode": TIDE, "beats": "intro", "then": "run"}]], "the story, then the battle")
 	var once: Node = await _make(false, TIDE, {"no_brief": false, "difficulty": "easy"})
+	_brief(once).show_details(true)
 	_ok(_brief(once).find_child("HearStory", true, false) == null, "a retry on another difficulty is not lost through the story")
 	(_save.d["seen"] as Array).erase("tutorial_controls")
 	var first: Node = await _make(false, "ep01_hongbang", {"no_brief": false})
@@ -381,6 +381,9 @@ func t_brief_fits() -> void:
 					_save.d["text_scale"] = size
 					var r: Node = await _make(learn, str(e["id"]), {"no_brief": false})
 					var b := _brief(r)
+					_ok(b._pan.scale.y >= 0.9 and b.get_global_rect().grow(1.0).encloses(b._pan.get_global_rect()), "%s %d %s learn %s: the poster, %.2f" % [lang, size, e["id"], learn, b._pan.scale.y])
+					b.show_details(true)
+					await process_frame
 					var k: float = b._pan.scale.y
 					if k < low[learn]:
 						low[learn] = k
@@ -392,7 +395,7 @@ func t_brief_fits() -> void:
 
 
 func t_context() -> void:
-	var B: GDScript = load("res://src/game/briefing.gd")
+	var B: GDScript = load("res://src/core/brief_words.gd")
 	for id: String in B.CONTEXT_AT:
 		_ok(_data.episodes.any(func(e: Dictionary): return str(e["id"]) == id), id + " exists")
 	for e: Dictionary in _data.episodes:

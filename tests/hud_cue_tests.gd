@@ -1,5 +1,5 @@
 extends SceneTree
-## Battle HUD cues: "special ready" label, rebound key in the hint, low-health pulse, hazard wind-up tokens, no overlap.
+## Battle HUD cues: the key cap on the full special bar (as bound now), low-health pulse, hazard wind-up tokens, no overlap.
 ## Run:  bash tools/godot.sh --headless --path . -s res://tests/hud_cue_tests.gd --quit-after 3000
 
 var _fail := 0
@@ -64,10 +64,9 @@ func _run(save: Node, size: Vector2i, touch: bool) -> void:
 	InputMap.action_add_event("special", ev)
 	r.meter = 100.0
 	_refresh(r)
-	_check(r.hud_ready.visible, tag + ": label when full")
-	_check(r.hud_ready.text.ends_with("[F]") != r.hud_touchy, tag + ": label key: " + r.hud_ready.text)
-	_check(r.hud_touchy or r.hud_hint.text.contains("F "), tag + ": hint key: " + r.hud_hint.text)
-	_check(not r.hud_hint.text.contains("{key}"), tag + ": placeholder left")
+	_check(r.hud_ready.visible != r.hud_touchy, tag + ": the key when full, only where there are keys")
+	_check(r.hud_touchy or r.hud_ready.text == "F", tag + ": the key alone: " + r.hud_ready.text)
+	_check(r.hud_touchy or r.hud_ready.accessibility_name.length() > 2, tag + ": and its words for a screen reader")
 	for i in 3:
 		await process_frame
 	var font_w: float = r.hud_ready.get_theme_font("font").get_string_size(r.hud_ready.text, HORIZONTAL_ALIGNMENT_LEFT, -1, r.hud_ready.get_theme_font_size("font_size")).x

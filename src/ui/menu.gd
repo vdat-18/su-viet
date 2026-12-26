@@ -1,6 +1,7 @@
 extends Control
 ## Title screen: the opening print. The picture is the screen; the controls keep to an L (the empty sky on top, a low
 ## tray bottom left) so the sun, the fleet and the rower stay in view. One red block. Design: docs/ui/02-menu-chinh.md.
+## Few words at first sight: the scholar's title, the day's cards and the window tools wait behind "More".
 
 const Features := preload("res://src/core/features.gd")
 const Platform := preload("res://src/core/platform.gd")
@@ -16,10 +17,11 @@ const TOP := 22.0
 const BOTTOM := 4.0  # the cards end level with the mute button
 const TRAY_INDENT := 36.0  # the global mute button owns the corner
 const LOGO_SIZE := 104
-const PLAY := Vector2(460, 84)  # as wide as the row of entries under it, from this up to PLAY_WIDEST
+const PLAY := Vector2(460, 100)  # as wide as the row of entries under it, from this up to PLAY_WIDEST
 const PLAY_WIDEST := 640.0
-const PLAY_TALL := 100.0  # with the next lesson as a second line
-const PLAY_ICON := 34
+const PLAY_TALL := 112.0  # with the next lesson as a second line
+const PLAY_ICON := 42
+const PLAY_SIZE := 44
 const PASS := 0.18  # seconds between two printing passes
 const PULSE_WAIT := 6.0
 const RIGHT_MIN := 420.0
@@ -28,6 +30,7 @@ const NOTICE_WAIT := 1.0  # the one-time notice comes after the opening, never o
 const NOTICE_GUARD := 350  # ms: a press meant for the screen under it does not answer it
 
 static var _printed := false  # the three-pass opening plays once per launch
+static var _more := false  # "More" is open; kept while the game runs, so a visit elsewhere does not close it
 static var _last_rank := []  # [save file, rank key] of the last visit
 
 var args: Dictionary = {}
@@ -37,6 +40,8 @@ var _logo: Label
 var _seal: Control
 var _play_btn: Button
 var _mode_btn: Button
+var _more_btn: Button
+var _extras: Array[Control] = []  # what "More" shows
 var _sheet: Control
 var _pulse: Timer
 var _pulse_tw: Tween
@@ -70,7 +75,7 @@ func _ready() -> void:
 	_rank_key = Certificate.rank_key((Save.get_v("done") as Dictionary).size(), Data.episodes.size())
 	var room := get_viewport_rect().size.x - 2.0 * SIDE - ins.x - ins.z
 	_build_logo(left)
-	_build_mode(left, room - UI.S5 - RIGHT_MIN)
+	_build_mode(left)
 	var nav := _build_nav(left)
 	_build_play(left, clampf(ceilf(nav.get_combined_minimum_size().x), PLAY.x, PLAY_WIDEST))
 	left.move_child(nav, -1)
@@ -79,7 +84,7 @@ func _ready() -> void:
 	_build_utilities(right)
 	_build_rank(right, right_w)
 	_build_today(root, 860.0 if room >= 1380.0 else 730.0)
-	_link_focus()
+	_show_more(_more)
 	_play_btn.grab_focus.call_deferred()  # keyboard / gamepad start on the one obvious button
 	_enter()
 	if Learn.notice_due():
@@ -95,14 +100,14 @@ func _build_scene() -> void:
 	add_child(scene)
 
 
-## The game's name, the scholar's seal, the subtitle board.
+## The game's name and the scholar's seal.
 func _build_logo(left: VBoxContainer) -> void:
 	var row := HBoxContainer.new()
 	row.name = "LogoRow"
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation", 18)
 	left.add_child(row)
-	_gap(left, 8)  # the dot under the last word stays clear of the board
+	_gap(left, 14)  # the dot under the last word stays clear of the tag
 	var plain: bool = UI.ACCESS.high_contrast() or UI.ACCESS.dyslexia()
 	_logo = UI.label(Loc.t("game_title"), LOGO_SIZE, UI.INK if plain else UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
 	_logo.name = "Logo"
@@ -121,34 +126,23 @@ func _build_logo(left: VBoxContainer) -> void:
 	_seal.name = "Seal"
 	_seal.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(_seal)
-	var sub := UI.lacquer(UI.label(Loc.t("game_subtitle"), UI.T_H2, UI.GOLD_LIGHT, HORIZONTAL_ALIGNMENT_LEFT, false))
-	sub.name = "Subtitle"
-	_pad(sub, 16, 5)
-	sub.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	left.add_child(sub)
-	_gap(left, 12)
 
 
-## The way to play, as a small tag beside the board, right above Play. It says "Mode:" when there is room for it.
-func _build_mode(left: VBoxContainer, widest: float) -> void:
-	var sub := left.find_child("Subtitle", true, false) as Control
+## The way to play, as a small tag right above Play.
+func _build_mode(left: VBoxContainer) -> void:
 	var row := HBoxContainer.new()
 	row.name = "ModeRow"
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation", 12)
 	left.add_child(row)
-	left.move_child(row, sub.get_index())
-	sub.reparent(row, false)
-	sub.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_gap(left, 10)
 	var word := Loc.t("learn_study" if Learn.on(args) else "learn_play")
-	_mode_btn = UI.button_icon("down", Loc.pick({"vi": "Chế độ: %s", "en": "Mode: %s"}) % word, _open_modes)
+	_mode_btn = UI.button_icon("down", word, _open_modes)
 	_mode_btn.name = "ModeTag"
 	_mode_btn.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_mode_btn.add_theme_font_size_override("font_size", UI.fs(UI.T_CAPTION))
 	_mode_btn.set_meta("tip", Loc.t("learn_set_note"))
 	row.add_child(_mode_btn)
-	if row.get_combined_minimum_size().x > widest:
-		_mode_btn.text = word
 
 
 ## One obvious thing to press; the rest is quieter. Teacher / class tools live under Explore > For adults.
@@ -164,7 +158,7 @@ func _build_play(left: VBoxContainer, width: float) -> void:
 	_play_btn.icon = UI.icon_tex("play", PLAY_ICON, Color.WHITE)
 	_play_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	var strong: Font = UI.ACCESS.font(UI.FONT_STRONG, "strong")
-	var px := UI.fs(34)
+	var px := UI.fs(PLAY_SIZE)
 	_play_btn.add_theme_font_override("font", strong)
 	_play_btn.add_theme_font_size_override("font_size", px)
 	_play_btn.add_theme_constant_override("h_separation", UI.S3)
@@ -180,7 +174,7 @@ func _build_play(left: VBoxContainer, width: float) -> void:
 		_play_btn.add_theme_stylebox_override(k, sb)
 	left.add_child(_play_btn)
 	if has_progress:
-		var next := UI.label(Loc.t("menu_next") % Loc.pick(Data.next_episode().get("title", "")), 20, UI.PAPER_LIGHT, HORIZONTAL_ALIGNMENT_CENTER, false)
+		var next := UI.label(Loc.pick(Data.next_episode().get("title", "")), 20, UI.PAPER_LIGHT, HORIZONTAL_ALIGNMENT_CENTER, false)
 		next.name = "NextLesson"
 		next.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		next.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -208,7 +202,7 @@ func _build_nav(left: VBoxContainer) -> Control:
 	nav.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	nav.add_theme_constant_override("separation", 12)
 	left.add_child(nav)
-	for it: Array in [["map", "red", "menu_pick", "journey"], ["drum", "indigo", "hub_btn", "explore"], ["gear", "", "btn_settings", "settings"]]:
+	for it: Array in [["map", "red", "mn_map", "journey"], ["drum", "indigo", "hub_btn", "explore"], ["gear", "", "btn_settings", "settings"]]:
 		var route: String = it[3]
 		var b := UI.button_icon(it[0], Loc.t(it[2]), func(): Fx.goto(route, {"back": "menu"}), Vector2(0, 60))
 		if it[1] != "":
@@ -219,6 +213,15 @@ func _build_nav(left: VBoxContainer) -> Control:
 	return nav
 
 
+## The scholar's title, the day's cards and the window tools.
+func _show_more(on: bool) -> void:
+	_more = on
+	for c in _extras:
+		c.visible = on
+	UI.selected(_more_btn, on)
+	_link_focus()
+
+
 ## Language and search on the first line, the quieter window tools on a line of their own.
 func _build_utilities(right: VBoxContainer) -> void:
 	var row := _tool_row("Utilities")
@@ -227,7 +230,17 @@ func _build_utilities(right: VBoxContainer) -> void:
 		var b := UI.button(l.to_upper(), _set_language.bind(l), Vector2(70, 56))
 		row.add_child(b)
 		UI.selected(b, Loc.lang == l)
-	row.add_child(UI.button_icon("search", Loc.t("sr_btn"), func(): Fx.goto("search", {"back": "menu"})))
+	var search := UI.button_icon("search", "", func(): Fx.goto("search", {"back": "menu"}), Vector2(64, 56))
+	search.name = "Search"
+	search.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	search.set_meta("tip", Loc.t("sr_btn"))
+	row.add_child(search)
+	_more_btn = UI.button_icon("down", Loc.t("mn_more"), func(): _show_more(not _more), Vector2(0, 56))
+	_more_btn.name = "MoreTools"
+	_more_btn.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_more_btn.add_theme_font_size_override("font_size", UI.fs(UI.T_CAPTION))
+	_more_btn.set_meta("tip", Loc.t("mn_more_tip"))
+	row.add_child(_more_btn)
 	var system := _tool_row("System")
 	if DisplayServer.get_name() != "headless":
 		if Platform.can_fullscreen():
@@ -243,6 +256,7 @@ func _build_utilities(right: VBoxContainer) -> void:
 	if system.get_child_count() > 0:
 		_gap(right, 12)
 		right.add_child(system)
+		_extras.append(system)
 	else:
 		system.free()
 	if Features.SCHOOL and Save.in_class():  # a pupil who joined a lesson still gets a way back to it
@@ -290,6 +304,7 @@ func _build_rank(right: VBoxContainer, width: float) -> void:
 	_pad(chip, 16, 7)
 	chip.size_flags_horizontal = Control.SIZE_SHRINK_END
 	right.add_child(chip)
+	_extras.append(chip)
 
 
 ## The tray: a lacquer tab and as many whole cards as fit; a lacquer cap at the end turns to the next ones.
@@ -302,6 +317,7 @@ func _build_today(root: VBoxContainer, widest: float) -> void:
 	shift.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shift.add_theme_constant_override("margin_left", int(TRAY_INDENT))
 	root.add_child(shift)
+	_extras.append(shift)
 	var line := HBoxContainer.new()
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	line.add_theme_constant_override("separation", 4)
@@ -425,7 +441,7 @@ func _pad(p: PanelContainer, h: float, v: float) -> StyleBoxFlat:
 func _link_focus() -> void:
 	var nav := find_child("Nav", true, false).get_children()
 	var tools := find_child("Utilities", true, false).get_children()
-	var cards := find_child("HomeStrip", true, false).get_child(0).get_children()
+	var cards: Array = find_child("HomeStrip", true, false).get_child(0).get_children() if _more else []
 	_play_btn.focus_neighbor_bottom = _play_btn.get_path_to(nav[0])
 	_play_btn.focus_neighbor_right = _play_btn.get_path_to(tools[0])
 	_play_btn.focus_neighbor_top = _play_btn.get_path_to(_mode_btn)
@@ -434,8 +450,7 @@ func _link_focus() -> void:
 	tools[0].focus_neighbor_left = tools[0].get_path_to(_play_btn)
 	for b: Control in nav:
 		b.focus_neighbor_top = b.get_path_to(_play_btn)
-		if not cards.is_empty():
-			b.focus_neighbor_bottom = b.get_path_to(cards[0])
+		b.focus_neighbor_bottom = b.get_path_to(cards[0]) if not cards.is_empty() else NodePath("")
 	for c: Control in cards:
 		c.focus_neighbor_top = c.get_path_to(nav[0])
 
@@ -465,7 +480,7 @@ func _enter() -> void:
 		var delay := 0.12
 		for n: String in ["ModeRow", "Play", "Nav", "Utilities", "System", "RankChip", "Today", "More"]:
 			var c := find_child(n, true, false) as Control
-			if c != null:
+			if c != null and c.is_visible_in_tree():
 				UI.enter(c, "rise", delay)
 				delay += 0.03
 	elif was.size() == 2 and was[0] == _last_rank[0] and str(was[1]) < _rank_key:  # a new title since the last visit

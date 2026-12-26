@@ -1,29 +1,37 @@
 {
  "bt_rule_intro": {
-  "vi": "Rừng sương là chỗ của quân nổi dậy. Hạ địch khi đứng trong rừng để tăng khí thế. Khi khí thế đủ, lướt (dash) sẽ thành cú xông voi chiến, một chi tiết truyền thuyết. Cẩn thận: quân cứu viện nhà Ngô (chi tiết hư cấu của game) sẽ đến sau một lúc!",
-  "en": "The misty forest belongs to the rebels. Defeat enemies while standing in the forest to raise morale. When morale is high, your dash becomes a war-elephant charge, a detail from legend. Beware: a Wu relief force (a fictional game detail) arrives after a while!"
+  "vi": "Đánh trong rừng để tăng khí thế!",
+  "en": "Fight in the forest to raise morale!"
  },
- "bt_rule_charge_first": {
-  "vi": "Xông voi chiến! Truyền thuyết kể Bà Triệu cưỡi voi ra trận; sử liệu cổ không ghi chi tiết này.",
-  "en": "War-elephant charge! Legend says Lady Trieu rode an elephant into battle; the early records do not mention it."
+ "bt_rule_intro_note": {
+  "vi": "Rừng sương là chỗ của quân nổi dậy. Hạ địch khi đứng trong rừng để tăng khí thế; trong rừng em cũng bớt đau. Khi khí thế đủ, lướt sẽ thành cú xông voi chiến, một chi tiết truyền thuyết. Quân cứu viện nhà Ngô đến sau một lúc là chi tiết hư cấu của game; hạ địch từ trong rừng thì chúng đến chậm hơn.",
+  "en": "The misty forest belongs to the rebels. Defeat enemies while standing in the forest to raise morale; in the forest you also take less damage. When morale is high, your dash becomes a war-elephant charge, a detail from legend. The Wu relief force that comes after a while is a fictional game detail; defeating enemies from the forest slows it down."
+ },
+ "bt_rule_charge_first_note": {
+  "vi": "[Truyền thuyết] Truyền thuyết kể Bà Triệu cưỡi voi ra trận; sử liệu cổ không ghi chi tiết này.",
+  "en": "[Legend] Legend says Lady Trieu rode an elephant into battle; the early records do not mention it."
  },
  "bt_rule_charge_ready": {
-  "vi": "Voi chiến sẵn sàng: lướt để xông!",
-  "en": "Elephant ready: dash to charge!"
+  "vi": "Voi (truyền thuyết) sẵn sàng: lướt!",
+  "en": "Elephant (legend) ready: dash!"
  },
  "bt_rule_relief_warn": {
-  "vi": "Quân cứu viện nhà Ngô sắp tới! Hạ địch từ trong rừng để làm chúng đến chậm hơn.",
-  "en": "A Wu relief force is nearly here! Defeat enemies from the forest to slow it down."
+  "vi": "Viện binh (hư cấu) sắp tới! Vào rừng!",
+  "en": "Relief force (fictional) near! Into the forest!"
  },
  "bt_rule_relief_come": {
-  "vi": "Quân cứu viện nhà Ngô đã đến!",
-  "en": "The Wu relief force has arrived!"
+  "vi": "Viện binh (hư cấu) đã tới!",
+  "en": "The relief force (fictional) is here!"
  },
  "bt_rule_lure": {
-  "vi": "Lục Dận đến, vừa đánh vừa chiêu dụ: sử Trung Quốc ghi ông dùng của cải và lời hứa để lôi kéo các thủ lĩnh. Khí thế của ta bị lung lay!",
-  "en": "Luc Dan arrives, fighting and persuading: Chinese records say he used gifts and promises to win chiefs over. Our morale is shaken!"
+  "vi": "Lục Dận tới! Khí thế lung lay!",
+  "en": "Luc Dan arrives! Our morale shakes!"
  },
- "bt_rule_lesson": {
+ "bt_rule_lure_note": {
+  "vi": "Lục Dận đến, vừa đánh vừa chiêu dụ: sử Trung Quốc ghi ông dùng của cải và lời hứa để lôi kéo các thủ lĩnh. (Khí thế giảm là luật chơi.)",
+  "en": "Luc Dan arrives, fighting and persuading: Chinese records say he used gifts and promises to win chiefs over. (The drop in morale is a game rule.)"
+ },
+ "bt_rule_lesson_note": {
   "vi": "Bài học: cuộc nổi dậy năm 248 bị dẹp sau vài tháng; nhà Ngô dùng cả quân đội lẫn chiêu dụ.",
   "en": "Lesson: the 248 revolt was put down after several months; Wu used both troops and persuasion."
  },
@@ -32,28 +40,20 @@
   "en": "Morale: %d/100"
  },
  "bt_rule_hud_ready": {
-  "vi": "Voi chiến (truyền thuyết): sẵn sàng, bấm lướt",
-  "en": "War elephant (legend): ready, press dash"
+  "vi": "Voi (truyền thuyết): bấm lướt!",
+  "en": "Elephant (legend): press dash!"
  },
  "bt_rule_hud_cd": {
-  "vi": "Voi chiến (truyền thuyết): chờ %ds",
-  "en": "War elephant (legend): wait %ds"
- },
- "bt_rule_hud_need": {
-  "vi": "Voi chiến (truyền thuyết): cần khí thế %d",
-  "en": "War elephant (legend): needs morale %d"
+  "vi": "Voi (truyền thuyết): chờ %ds",
+  "en": "Elephant (legend): wait %ds"
  },
  "bt_rule_hud_relief": {
-  "vi": "Quân cứu viện Ngô: %ds",
-  "en": "Wu relief force: %ds"
- },
- "bt_rule_hud_forest": {
-  "vi": "Đang ở trong rừng: bớt đau",
-  "en": "In the forest: less damage"
+  "vi": "Viện binh (hư cấu): %ds",
+  "en": "Relief force (fictional): %ds"
  },
  "bt_rule_float_charge": {
-  "vi": "Xông voi!",
-  "en": "Charge!"
+  "vi": "Xông voi! (truyền thuyết)",
+  "en": "Elephant charge! (legend)"
  },
  "bt_rule_float_gain": {
   "vi": "Khí thế +%d",

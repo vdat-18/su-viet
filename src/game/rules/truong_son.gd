@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "truong_son" (ep25b, 1954-1973): keep the supply road open.
 ##
 ## What the sources say (docs/research/ep25b_1954_1973.md, cards c25b_truongson, c25b_trail_people,
@@ -95,7 +96,7 @@ func _toast(key: String, col: Color, once_id := "") -> void:
 		if _said.has(once_id):
 			return
 		_said[once_id] = true
-	Fx.main.toast(_s(key), col)
+	Say.tell(run, key, col)
 
 
 func on_wave_start(cycle: int) -> void:
@@ -318,12 +319,22 @@ func hud_text() -> String:
 		return _s("ts_rule_hud_done")
 	if failed:
 		return _s("ts_rule_hud_fail")
-	var lines: Array = [_s("ts_rule_hud") % [delivered, LOADS, lost, MAX_LOST, int(maxf(TIME_LIMIT - _t, 0.0))]]
+	var lines: Array = [_s("ts_rule_hud") % [delivered, LOADS, lost, MAX_LOST]]
 	if warn > 0.0:
 		lines.append(_s("ts_rule_hud_warn") % int(ceil(warn)))
 	elif not blocks.is_empty():
 		lines.append(_s("ts_rule_hud_block"))
+	else:
+		lines.append(_s("ts_rule_hud_time") % int(maxf(TIME_LIMIT - _t, 0.0)))
 	return "\n".join(lines)
+
+
+func hud_icon() -> String:
+	return "person"
+
+
+func hud_ratio() -> float:
+	return clampf(float(delivered) / float(LOADS), 0.0, 1.0)
 
 
 # ---------------------------------------------------------------- drawing

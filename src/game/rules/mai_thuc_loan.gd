@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "mai_thuc_loan" (ep07): the siege of Tong Binh (Phung Hung, late 8th century).
 ##
 ## The history lesson (docs/research/ep07_maithucloan_phunghung.md, codex c07_phung_hung):
@@ -49,7 +50,7 @@ func _say(id: String, key: String, col: Color) -> void:
 		return
 	_said[id] = true
 	if Fx.main:
-		Fx.main.toast(_s(key), col)
+		Say.tell(run, key, col)
 
 
 func on_wave_start(cycle: int) -> void:
@@ -108,7 +109,6 @@ func update(delta: float) -> void:
 			Sfx.play("good", 0.9, 1.1)
 			run._float_text(p + Vector2(0, -50), _s("mt_rule_cut"), UI.GOLD)
 			run.player.hp = minf(run.player.max_hp, run.player.hp + run.player.max_hp * 0.08)
-			_say("cut", "mt_rule_cut", UI.GREEN)
 			if run.bot:
 				print("BOT mai_thuc_loan cut=%d t=%.1f" % [cut, run.time_total])
 		elif p.distance_to(gate) < 8.0:
@@ -117,7 +117,6 @@ func update(delta: float) -> void:
 			run._float_text(gate + Vector2(0, -40), _s("mt_rule_fed"), UI.RED)
 			if not run.boss_spawned:
 				run._spawn("light", entry_point())
-			_say("fed", "mt_rule_fed", UI.RED)
 
 
 func hud_text() -> String:
@@ -125,6 +124,14 @@ func hud_text() -> String:
 	if not convoys.is_empty():
 		line += "\n" + _s("mt_rule_hud_go")
 	return line
+
+
+func hud_icon() -> String:
+	return "cart"
+
+
+func hud_ratio() -> float:
+	return -1.0
 
 
 # ---------------------------------------------------------------- drawing

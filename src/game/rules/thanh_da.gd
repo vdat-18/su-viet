@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "thanh_da" (ep16, Mong-Nguyen 1285): "vuon khong nha trong" (empty gardens, empty houses).
 ## History (codex c16_1285): in 1285 the Yuan army took Thang Long, then ran short of food, was counterattacked
 ## and had to retreat by June. The Tran "vuon khong nha trong" plan aimed to cut off the Yuan food supply
@@ -26,7 +27,6 @@ var emptied := 0
 var taken := 0
 var _t := 0.0
 var _told_history := false
-var _later: Array = []          # [time, key, color]: second half of a message, so each toast stays short enough to read
 var _own: Dictionary = {}     # fallback copy of src/data/ui/rule_thanh_da.json
 var _bot_rule := false         # --bot-rule: the test bot also walks to the granaries (checks the mechanic itself)
 
@@ -64,12 +64,10 @@ func _restrength() -> void:
 func on_wave_start(cycle: int) -> void:
 	if cycle == 0:
 		run.spawn_timer = HEAD_START
-		_toast(_s("td_intro"), UI.GOLD)
-		_later.append([_t + 4.0, "td_intro2", UI.GOLD])
+		_toast("td_intro", UI.GOLD)
 	elif not _told_history:
 		_told_history = true
-		_toast(_s("td_history"), UI.INDIGO)
-		_later.append([_t + 4.2, "td_history2", UI.INDIGO])
+		Say.note(run, "td_history")
 
 
 ## First wave marches in along the main road (the entry farthest from the granaries), so the plan can start in time.
@@ -91,9 +89,6 @@ func entry_point() -> Vector2:
 
 func update(delta: float) -> void:
 	_t += delta
-	if not _later.is_empty() and _t >= float(_later[0][0]):
-		var m: Array = _later.pop_front()
-		_toast(_s(str(m[1])), m[2])
 	var pl: Unit = run.player
 	if _bot_rule and run.bot:
 		_bot_walk(delta)
@@ -132,7 +127,7 @@ func _empty(g: Dictionary) -> void:
 	_hungry_squads()
 	_restrength()
 	if emptied == granaries.size():
-		_toast(_s("td_all"), UI.GREEN)
+		_toast("td_all", UI.GREEN)
 
 
 func _seize(g: Dictionary) -> void:
@@ -145,8 +140,7 @@ func _seize(g: Dictionary) -> void:
 			e.hp = e.max_hp
 			run._particle(e.position, Color(0.4, 0.9, 0.4, 0.9), 4)
 	_restrength()
-	run._float_text(g["p"], _s("td_seized"), UI.RED)
-	_toast(_s("td_taken"), UI.RED)
+	_toast("td_taken", UI.RED)
 	Sfx.play("horn", 0.6, 0.8)
 
 
@@ -179,9 +173,9 @@ func _s(key: String) -> String:
 	return key
 
 
-func _toast(msg: String, col: Color) -> void:
+func _toast(key: String, col: Color) -> void:
 	if Fx.main:
-		Fx.main.toast(msg, col)
+		Say.tell(run, key, col)
 
 
 ## Optional hook for the test bot (run._bot_move): walk to the nearest granary that still holds rice.
@@ -259,14 +253,20 @@ func enemy_desired(e, desired: Vector2, delta: float) -> Vector2:
 
 func hud_text() -> String:
 	var s := _s("td_hud") % [emptied, granaries.size()]
-	if taken > 0:
-		s += "  ·  " + _s("td_hud_taken") % taken
 	var k := _strength()
 	if k < 0.999:
 		s += "\n" + _s("td_hud_hungry") % int(round((1.0 - k) * 100.0))
 	elif k > 1.001:
 		s += "\n" + _s("td_hud_fed") % int(round((k - 1.0) * 100.0))
 	return s
+
+
+func hud_icon() -> String:
+	return "rice"
+
+
+func hud_ratio() -> float:
+	return float(emptied) / float(maxi(granaries.size(), 1))
 
 
 # ---------------------------------------------------------------- drawing

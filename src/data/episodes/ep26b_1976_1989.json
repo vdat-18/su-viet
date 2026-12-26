@@ -21,9 +21,14 @@
   "vi": "Bảo vệ ruộng lúa của làng khỏi bão, sâu bệnh và đợt sâu hại lớn!",
   "en": "Protect the village rice field from storms, pests and the great pest swarm!"
  },
+ "order": {
+  "vi": "Giữ ruộng lúa khỏi bão và sâu!",
+  "en": "Save the rice from storms and pests!",
+  "kind": "fiction"
+ },
  "art": {
   "bg": "ep06_lynamde_bg",
-  "card": "ep26b_1976_1989_card"
+  "card": "sc26b_fields"
  },
  "mode": {
   "type": "waves",
@@ -62,7 +67,7 @@
  },
  "intro": [
   {
-   "art": "ep26b_1976_1989_b1",
+   "art": "sc24_flag",
    "who": "ong_su",
    "text": {
     "vi": "Ngày 2/7/1976, nước ta có tên là Cộng hòa xã hội chủ nghĩa Việt Nam. Đất nước đã thống nhất, nhưng chiến tranh để lại nhiều hậu quả: cầu đường, nhà máy, ruộng đồng bị hư hại, nhiều nơi còn bom mìn.",
@@ -73,7 +78,7 @@
    ]
   },
   {
-   "art": "ep26b_1976_1989_b2",
+   "art": "sc24_hanoi",
    "who": "ong_su",
    "text": {
     "vi": "Những năm đó gọi là thời bao cấp. Nhà nước phân phối gạo, vải, đường, thịt theo tem phiếu và sổ gạo. Hàng hóa thiếu, nhiều gia đình phải ăn độn thêm khoai, sắn.",
@@ -84,7 +89,7 @@
    ]
   },
   {
-   "art": "ep26b_1976_1989_b3",
+   "art": "sc26b_fields",
    "who": "ha_nongdan",
    "name": {
     "vi": "Hà",
@@ -99,7 +104,7 @@
    ]
   },
   {
-   "art": "ep26b_1976_1989_b4",
+   "art": "sc26b_fields",
    "who": "ong_su",
    "text": {
     "vi": "Sau năm 1975, Mỹ vẫn duy trì lệnh cấm vận với Việt Nam. Việc buôn bán và nhận giúp đỡ từ nhiều nước vì thế rất khó khăn. Mãi đến năm 1994 lệnh này mới được bãi bỏ.",
@@ -110,7 +115,7 @@
    ]
   },
   {
-   "art": "ep26b_1976_1989_b5",
+   "art": "sc26b_sea",
    "who": "ong_su",
    "text": {
     "vi": "Hòa bình chưa trọn vẹn. Từ năm 1977, các làng biên giới Tây Nam nhiều lần bị tấn công từ phía quân của chính quyền Khmer Đỏ ở Campuchia. Chính quyền này đã gây ra tội ác diệt chủng với chính người dân Campuchia.",
@@ -121,7 +126,7 @@
    ]
   },
   {
-   "art": "ep26b_1976_1989_b6",
+   "art": "sc18_mountains",
    "who": "ong_su",
    "text": {
     "vi": "Cuối năm 1978, quân Việt Nam cùng lực lượng Campuchia chống Khmer Đỏ tiến vào Campuchia, và ngày 7/1/1979 họ vào Phnom Penh, chấm dứt chế độ này. Quân Việt Nam ở lại đến năm 1989. Việt Nam gọi đó là giúp nhân dân Campuchia; nhiều nước khác gọi là xâm lược, và các nước đánh giá rất khác nhau.",
@@ -129,7 +134,7 @@
    }
   },
   {
-   "art": "ep26b_1976_1989_b7",
+   "art": "sc18_mountains",
    "who": "ong_su",
    "text": {
     "vi": "Ngày 17/2/1979, Trung Quốc đưa quân vào biên giới phía Bắc của Việt Nam. Cuộc chiến kéo dài khoảng một tháng, nhưng căng thẳng ở biên giới còn nhiều năm. Hai nước có cách gọi và đánh giá khác nhau; ở đây ta chỉ nhớ hậu quả đau thương cho người dân biên giới và mong hòa bình.",
@@ -140,7 +145,7 @@
    ]
   },
   {
-   "art": "ep26b_1976_1989_b8",
+   "art": "sc26b_sea",
    "who": "ong_su",
    "text": {
     "vi": "Trong lúc khó khăn, nhiều người rời quê hương bằng thuyền nhỏ ra biển để tìm cuộc sống mới. Biển rất nguy hiểm, và nhiều gia đình đã chịu mất mát. Mỗi người ra đi có hoàn cảnh riêng: đời sống khó khăn, chiến tranh, hoặc lo sợ vì thay đổi chính trị sau 1975.",
@@ -151,7 +156,7 @@
    ]
   },
   {
-   "art": "ep26b_1976_1989_b9",
+   "art": "sc26b_fields",
    "who": "ong_su",
    "text": {
     "vi": "Đến lượt em! Màn chơi là phép ẩn dụ về mùa gặt: hãy giúp Hà bảo vệ ruộng lúa của làng khỏi bão và sâu bệnh. Đây không phải trận đánh thật!",
@@ -161,7 +166,7 @@
  ],
  "outro": [
   {
-   "art": "ep26b_1976_1989_b10",
+   "art": "sc26b_fields",
    "who": "ong_su",
    "text": {
     "vi": "Người dân và các địa phương không đứng yên. Tháng 8/1979, Hội nghị Trung ương 6 chủ trương cho sản xuất \"bung ra\". Một số nơi như Hải Phòng, Long An và Thành phố Hồ Chí Minh đã thử những cách làm mới.",
@@ -172,7 +177,7 @@
    ]
   },
   {
-   "art": "ep26b_1976_1989_b11",
+   "art": "sc26b_fields",
    "who": "ha_nongdan",
    "name": {
     "vi": "Hà",
@@ -187,7 +192,7 @@
    ]
   },
   {
-   "art": "ep26b_1976_1989_b12",
+   "art": "sc27_port",
    "who": "ong_su",
    "text": {
     "vi": "Tháng 12/1986, Đại hội VI của Đảng Cộng sản Việt Nam quyết định đổi mới. Ngày 5/4/1988, Nghị quyết 10 (khoán 10) cho hộ nông dân tự chủ hơn trên ruộng nhận khoán.",
@@ -199,7 +204,7 @@
    ]
   },
   {
-   "art": "ep26b_1976_1989_b13",
+   "art": "sc27_port",
    "who": "ong_su",
    "text": {
     "vi": "Năm 1989, nhiều nguồn ghi nước ta xuất khẩu hơn một triệu tấn gạo. Cũng trong năm đó, Việt Nam tuyên bố hoàn thành việc rút quân khỏi Campuchia.",
@@ -210,7 +215,7 @@
    ]
   },
   {
-   "art": "ep26b_1976_1989_b14",
+   "art": "sc26b_fields",
    "who": "ong_su",
    "text": {
     "vi": "Những năm 1976 – 1989 rất gian khó. Nhưng người dân đã bền bỉ, sáng tạo, như \"khoán hộ\" ở ruộng đồng, và chính những thử nghiệm ấy đã chuẩn bị nền cho công cuộc Đổi Mới.",

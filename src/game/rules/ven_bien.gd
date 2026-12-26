@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "ven_bien" (ep22, Da Nang 1858): the coast under fire from ships.
 ##
 ## What the episode text says: on 1 September 1858 a French and Spanish fleet attacked the
@@ -53,7 +54,7 @@ func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id) or run.bot or not Fx.main:
 		return
 	_said[id] = true
-	Fx.main.toast(_s(key), col)
+	Say.tell(run, key, col)
 
 
 func on_wave_start(cycle: int) -> void:
@@ -108,13 +109,19 @@ func update(delta: float) -> void:
 		flash[k] = 0.3
 		Sfx.play("boom", 0.3, 0.7)
 		_say("shell", "rule_ven_bien_shell", UI.RED)
-	if run.terrain and run.terrain.cover(pp) > 0.3:
-		_say("cover", "rule_ven_bien_cover", UI.GREEN)
 
 
 func hud_text() -> String:
 	var cov: bool = run.terrain != null and run.terrain.cover(run.player.position) > 0.3
 	return _s("rule_ven_bien_hud_in") if cov else _s("rule_ven_bien_hud_out")
+
+
+func hud_icon() -> String:
+	return "shield"
+
+
+func hud_ratio() -> float:
+	return -1.0
 
 
 ## Something quick is on the ground: draw_world runs 30 times a second instead of 20.

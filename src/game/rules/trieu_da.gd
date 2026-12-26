@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "trieu_da" (ep03, Trieu Da and Nam Viet): border tension, force versus diplomacy.
 ##
 ## What the sources say (docs/research/ep03_trieuda.md, codex c03_*): relations between Nam Viet
@@ -62,7 +63,7 @@ func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id) or run.bot or not Fx.main:
 		return
 	_said[id] = true
-	Fx.main.toast(_s(key), col)
+	Say.tell(run, key, col)
 
 
 func on_wave_start(cycle: int) -> void:
@@ -76,10 +77,8 @@ func on_kill(e, _from_ally: bool) -> void:
 	if e == null:
 		return
 	if e.is_boss:
-		if not run.bot and Fx.main:
-			get_tree().create_timer(2.5, false).timeout.connect(func():
-				if is_inside_tree() and Fx.main:
-					Fx.main.toast(_s("tdd_rule_boss_dead"), UI.GOLD))
+		if not run.bot:
+			Say.note(run, "tdd_rule_boss_dead")
 		return
 	tension = minf(tension + KILL_UP, 100.0)
 
@@ -132,8 +131,15 @@ func bot_goal() -> Vector2:
 
 
 func hud_text() -> String:
-	var k := "tdd_rule_s_tense" if state == "tense" else ("tdd_rule_s_calm" if state == "calm" else "tdd_rule_s_mid")
-	return _s("tdd_rule_hud") % [int(tension), _s(k)]
+	return _s("tdd_rule_hud") % int(tension)
+
+
+func hud_icon() -> String:
+	return "sword"
+
+
+func hud_ratio() -> float:
+	return tension / 100.0
 
 
 # ---------------------------------------------------------------- drawing

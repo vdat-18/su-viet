@@ -10,7 +10,7 @@ var _fail := 0
 func _initialize() -> void:
 	await process_frame
 	W = load("res://src/core/warmup.gd")
-	var tests: Array[Callable] = [t_staged, t_fits, t_lists, t_battle_parts, t_boot_budget, t_idle, t_goto]
+	var tests: Array[Callable] = [t_staged, t_fits, t_lists, t_battle_parts, t_boot_budget, t_idle, t_goto, t_parts, t_whole]
 	for t in tests:
 		var got: Variant = await t.call()
 		var errs: Array = got if got is Array else ["stopped by a script error"]
@@ -167,6 +167,66 @@ func t_idle() -> Array:
 	host.queue_free()
 	await process_frame
 	return e
+
+
+## A battle opened by main.gd is built one part a frame under the cover: hidden and asleep until it stands, and the
+## screen change is not over before that.
+func t_parts() -> Array:
+	var e: Array = []
+	var save := root.get_node("Save")
+	var saved: Dictionary = (save.d as Dictionary).duplicate(true)
+	var path: String = save.path
+	save.path = "user://_warmup_tests_save.json"
+	save.d = save._defaults()
+	var main: Node = load("res://src/main.gd").new()
+	root.add_child(main)
+	await process_frame
+	main.goto("run", {"episode": "ep11_bachdang938", "helper_asked": true})
+	var frames := 0
+	var turned := {}
+	for i in 900:
+		await process_frame
+		var r: Node = main.current
+		if r != null and "is_built" in r and not r.is_built:
+			frames += 1
+			turned[main._drum.offset_transform_rotation] = true
+			if r.can_process() or r.visible or not main._busy or main.fade.color.a < 1.0 or not main._opening.visible:
+				e.append("frame %d: a half-built battle runs, shows or is uncovered" % frames)
+				break
+		if not main._busy and r != null and "is_built" in r:
+			break
+	var run: Node = main.current
+	if frames < 5 or turned.size() < 4:
+		e.append("built in %d frames, the drum stood in %d places" % [frames, turned.size()])
+	if not run.is_built or not run.can_process() or not run.visible or run.state != "intro":
+		e.append("the battle does not stand after the change")
+	var briefing := false
+	for n in run.hud.get_children():
+		briefing = briefing or n.has_signal("done") and n.has_method("_finish")
+	if not briefing:
+		e.append("no briefing")
+	main.queue_free()
+	await process_frame
+	save.d = saved
+	save.path = path
+	return e
+
+
+## Without main.gd's cover (tests, tools) the battle stands as soon as it is in the tree.
+func t_whole() -> Array:
+	var save := root.get_node("Save")
+	var saved: Dictionary = (save.d as Dictionary).duplicate(true)
+	var path: String = save.path
+	save.path = "user://_warmup_tests_save.json"
+	var r: Node = load("res://src/game/run.gd").new()
+	r.args = {"episode": "ep11_bachdang938", "helper_asked": true}
+	root.add_child(r)
+	var ok: bool = r.is_built and r.visible and r.can_process() and r.hud != null
+	r.queue_free()
+	await process_frame
+	save.d = saved
+	save.path = path
+	return [] if ok else ["_ready() must be over at once"]
 
 
 ## goto: the card shows for a cold screen only, the change is over (_busy) before the fade-in ends, both languages.

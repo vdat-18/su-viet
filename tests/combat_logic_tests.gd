@@ -17,7 +17,7 @@ func _initialize() -> void:
 	for t in [test_cadence, test_meter, test_dodge_window, test_tokens, test_strings, test_dash_blocks, test_shield_kept,
 			test_meter_sources, test_sweep_finisher, test_arrow_finisher, test_dash_strike, test_archer_tokens, test_special, test_result_fields, test_touch_layout,
 			test_touch_gate, test_slam_scales, test_results_guard,
-			test_wave_rules, test_wave_parts_in_battle, test_ambush_not_capped, test_wave_gentle, test_wave_tide_clear,
+			test_wave_rules, test_wave_shapes, test_shape_in_battle, test_pounce_rules, test_pounce_in_battle, test_wave_parts_in_battle, test_ambush_not_capped, test_wave_gentle, test_wave_tide_clear,
 			test_wade, test_guard_arc, test_role_rules, test_shield_in_battle, test_charger_timing, test_roles_in_waves]:
 		var errs: Array = []
 		await t.call(errs)
@@ -56,7 +56,7 @@ func test_cadence(errs: Array) -> void:
 func test_meter(errs: Array) -> void:
 	_eq(errs, C.meter_add(0.0, float(C.GAIN["hit"])), 4.0, "hit")
 	_eq(errs, C.meter_add(0.0, float(C.GAIN["finisher"])), 6.0, "finisher")
-	_eq(errs, C.meter_add(10.0, float(C.GAIN["kill"])), 18.0, "kill")
+	_eq(errs, C.meter_add(10.0, float(C.GAIN["kill"])), 15.0, "kill")
 	_eq(errs, C.meter_add(90.0, float(C.GAIN["dodge"])), 100.0, "clamped high")
 	_eq(errs, C.meter_add(5.0, -20.0), 0.0, "clamped low")
 	_eq(errs, C.meter_full(99.0), false, "not full")
@@ -164,7 +164,7 @@ func test_meter_sources(errs: Array) -> void:
 	r._damage_enemy(e, 5.0, false, false, {"src": "special"})
 	_eq(errs, r.meter, 10.0, "ally, card and special hits give nothing")
 	r._damage_enemy(e, 100000.0, false, false, {"src": "arrow", "meter": true})
-	_eq(errs, r.meter, 22.0, "hit + kill")
+	_eq(errs, r.meter, 19.0, "hit + kill")
 	_eq(errs, r.enemies.has(e), false, "dead unit leaves enemies[] at once")
 	_eq(errs, r.corpses.size(), 1, "and leaves a fading copy")
 	for i in 60:
@@ -397,14 +397,163 @@ func test_wave_rules(errs: Array) -> void:
 	_eq(errs, C.wave_parts(10), [4, 7, 10], "ten")
 	_eq(errs, C.wave_parts(3), [3], "a tiny wave comes at once")
 	_eq(errs, C.part_due(0, 0.0, "normal"), true, "empty field: at once")
-	_eq(errs, C.part_due(2, 0.5, "normal"), false, "just arrived")
-	_eq(errs, C.part_due(2, 2.0, "normal"), true, "two left")
-	_eq(errs, C.part_due(3, 7.9, "normal"), false, "three left, early")
-	_eq(errs, C.part_due(3, 8.0, "normal"), true, "time is up")
-	_eq(errs, C.part_due(2, 8.0, "easy"), false, "easy waits longer")
-	_eq(errs, C.part_due(1, 2.0, "easy"), true, "easy: one left")
+	var few: int = C.PART_ALIVE
+	_eq(errs, C.part_due(few, 0.5, "normal"), false, "just arrived")
+	_eq(errs, C.part_due(few, C.PART_MIN_WAIT, "normal"), true, "overlaps the last part")
+	_eq(errs, C.part_due(few + 1, 7.9, "normal"), false, "too many left, early")
+	_eq(errs, C.part_due(few + 1, 8.0, "normal"), true, "time is up")
+	_eq(errs, C.PART_ALIVE_EASY < few, true, "easy overlaps less")
+	_eq(errs, C.part_due(C.PART_ALIVE_EASY + 1, 8.0, "easy"), false, "easy waits longer")
+	_eq(errs, C.part_due(C.PART_ALIVE_EASY, 3.0, "easy"), true, "easy: few left")
 	_eq(errs, [C.alive_cap(false), C.alive_cap(true)], [14, 10], "cap")
-	_eq(errs, [C.light_count(1), C.light_count(4), C.light_count(5)], [2, 6, 8], "1.5x light")
+	_eq(errs, [C.light_count(1, 0), C.light_count(5, 0), C.light_count(3, 1), C.light_count(3, 5)], [8, 10, 14, 18], "more light soldiers, never fewer than the least")
+	_eq(errs, [C.light_count(3, 0, "easy"), C.light_count(4, 2, "easy")], [5, 9], "a few on easy")
+	_eq(errs, [C.light_count(3, 0, "normal", false), C.light_count(4, 1, "normal", false), C.light_count(4, 1, "easy", false)], [3, 6, 4], "a long march: as before")
+
+
+func test_wave_shapes(errs: Array) -> void:
+	for ep in 2:
+		_eq(errs, C.wave_shape(0, ep), "one", "wave 1 is one squad")
+		_eq(errs, C.wave_shape(1, ep) != C.wave_shape(2, ep), true, "waves 2 and 3 differ")
+	_eq(errs, [C.wave_shape(1, 0), C.wave_shape(1, 1)], ["pincer", "ring"], "neighbouring battles differ")
+	for shape in ["one", "pincer", "ring"]:
+		for n in range(1, 30):
+			var ends: Array = C.wave_parts(n, shape)
+			_eq(errs, ends.back(), n, "%s: parts of %d cover the wave" % [shape, n])
+			for i in range(1, ends.size()):
+				_eq(errs, int(ends[i]) > int(ends[i - 1]), true, "%s: no empty part of %d" % [shape, n])
+	_eq(errs, [C.shape_groups("pincer", 8, "normal"), C.shape_groups("ring", 8, "normal"), C.shape_groups("ring", 8, "easy"), C.shape_groups("ring", 1, "hero")], [2, 3, 2, 1], "groups")
+	_eq(errs, C.shape_groups("ring", 40, "hero") <= 3, true, "a way out always stays open")
+	_eq(errs, C.spread([0.0, 0.2, PI, 1.6], 2, 0.6), [0, 2], "a pincer comes from opposite sides")
+	_eq(errs, C.spread([0.0, 0.2, 0.3], 3, 0.6), [0], "places side by side are one place")
+
+
+## A shaped wave in a real battle: squads stand near but out of the picture, groups come from different sides.
+func test_shape_in_battle(errs: Array) -> void:
+	var main := _stub_main()
+	var r: Node = await _make_run("ep02_aduongvuong")   # third in the list: wave 2 pincer, wave 3 ring
+	for c in [1, 2]:
+		_wave(r, c)
+		var queued: int = r.wave_queue.size()
+		_step(r, 1.0)
+		var view: Rect2 = r.view_rect()
+		for e in r.enemies:
+			_eq(errs, view.grow(260.0).has_point(e.position), true, "wave %d: near the picture (%s)" % [c, e.position])
+			_eq(errs, e.position.distance_to(r.player.position) > 250.0, true, "wave %d: not on top of the hero" % c)
+		_eq(errs, r.wave_shape, ["pincer", "ring"][c - 1], "shape")
+		var part: int = c
+		var before: Array = []
+		for i in 400:
+			if r.wave_part == part:
+				break
+			while r.enemies.size() > 3:   # they fall one after the other
+				r._remove_enemy(r.enemies[0], false)
+			before = r.enemies.duplicate()
+			_step(r, 0.1)
+		_step(r, 0.1 if c == 1 else C.HEAVY_GAP + 0.3)
+		var groups := {}
+		for e in r.enemies:
+			if not before.has(e):
+				groups[e.get_meta("group")] = e.position
+		_eq(errs, groups.size() >= 2 and groups.size() <= 3, true, "wave %d: %d groups" % [c, groups.size()])
+		_eq(errs, r.entry_marks.size(), c + 1, "an arrow for each")
+		if c == 1 and groups.size() == 2:
+			_eq(errs, (groups.values()[0] as Vector2).distance_to(groups.values()[1]) > 350.0, true, "two sides")
+		var left: int = queued
+		for i in 900:
+			for e in r.enemies.duplicate():
+				r._remove_enemy(e, false)
+			_step(r, 0.1)
+			left = r.wave_queue.size()
+			if left == 0:
+				break
+		_eq(errs, [left, r.wave_out], [0, queued], "every soldier comes in")
+	await _free(r)
+	r = await _make_run("ep11_bachdang938")
+	_wave(r, 1)
+	_step(r, 1.0)
+	_eq(errs, [r.wave_shape, r._free_entry()], ["one", false], "tide battles keep their fleets")
+	await _free(r)
+	main.free()
+
+
+# ---------------------------------------------------------------- the pounce of a light soldier
+func test_pounce_rules(errs: Array) -> void:
+	_eq(errs, C.pounce_wind("easy") > C.pounce_wind("normal"), true, "easy: a longer warning")
+	_eq(errs, C.pounce_wind("normal") >= 0.45, true, "time to see it")
+	_eq(errs, C.pounce_wind("normal") > C.AIM_LOCK, true, "the aim locks before the leap")
+	_eq(errs, [C.pounce_tokens("easy", false), C.pounce_tokens("normal", false), C.pounce_tokens("hard", false)], [1, 2, 3], "tokens")
+	_eq(errs, C.pounce_tokens("hard", true), 1, "the very first wave teaches one at a time")
+
+
+func test_pounce_in_battle(errs: Array) -> void:
+	var r: Node = await _make_run("ep02_aduongvuong")
+	r.boons = null
+	r.squads = null
+	r.rule = null
+	r.terrain = null
+	r.target = null
+	r.army = null
+	r.set_difficulty("normal")
+	r.cycle = 1
+	var e := _enemy(r, "light", Vector2(150, 0))
+	e.spawn_t = 0.0
+	e.max_hp = 500.0
+	e.hp = 500.0
+	r._update_enemies(0.02)
+	_eq(errs, [e.wind_kind, e.wind_t > 0.0], ["charge", true], "plants and warns")
+	var from: Vector2 = e.position
+	for i in 10:
+		r._update_enemies(0.02)
+	_eq(errs, e.position.distance_to(from) < 1.0, true, "stands still while it warns")
+	# aside in time: the leap goes past
+	for i in 6:
+		r._update_enemies(0.02)
+	_eq(errs, e.wind_t <= C.AIM_LOCK, true, "locked")
+	var hp: float = r.player.hp
+	var home: Vector2 = r.player.position
+	r.player.position += Vector2(0, 110)
+	for i in 24:
+		r._update_enemies(0.02)
+	_eq(errs, r.player.hp, hp, "a sidestep avoids it")
+	_eq(errs, from.distance_to(e.position) > 100.0, true, "it leapt")
+	_eq(errs, e.is_open(), true, "open afterwards")
+	var was: float = e.hp
+	r._damage_enemy(e, 10.0, false, false, {"src": "arrow", "finisher": false, "dash_strike": false}, Vector2.RIGHT)
+	_eq(errs, snappedf(was - e.hp, 0.01), snappedf(10.0 * C.RECOVER_MUL * float(r.dm["hero"]), 0.01), "takes more damage while open")
+	# standing still: it hits; a finisher during the warning stops it
+	for f in [false, true]:
+		r.player.position = home
+		r.player.hurt_cd = 0.0
+		e.position = home + Vector2(150, 0)
+		e.recover_t = 0.0
+		e.lunge_t = 0.0
+		e.slam_cd = 0.0
+		e.knock = Vector2.ZERO
+		r._pounce_t = 0.0
+		hp = r.player.hp
+		r._update_enemies(0.02)
+		_eq(errs, e.wind_t > 0.0, true, "warns again")
+		if f:
+			r._damage_enemy(e, 1.0, false, false, {"src": "arrow", "finisher": true, "dash_strike": false}, Vector2.RIGHT)
+			_eq(errs, e.wind_t, 0.0, "a finisher stops it")
+		else:
+			for i in 40:
+				r._update_enemies(0.02)
+			_eq(errs, r.player.hp < hp, true, "hits who stands still")
+	# easy: one at a time
+	r.set_difficulty("easy")
+	for o in r.enemies.duplicate():
+		r._remove_enemy(o, false)
+	for i in 5:
+		var o := _enemy(r, "light", Vector2.from_angle(i * 1.2) * 170.0)
+		o.spawn_t = 0.0
+	var most := 0
+	for i in 100:
+		r._update_enemies(0.02)
+		most = maxi(most, r.enemies.filter(func(o): return o.wind_t > 0.0 or o.lunge_t > 0.0).size())
+	_eq(errs, most, 1, "easy: one pounce at a time")
+	await _free(r)
 
 
 func _wave(r: Node, cycle: int, diff := "normal") -> void:
@@ -457,21 +606,23 @@ func test_wave_parts_in_battle(errs: Array) -> void:
 	var main := _stub_main()
 	var r: Node = await _make_run("ep02_aduongvuong")
 	_wave(r, 1)  # spec 4 light, 3 archer, 1 heavy
-	_eq(errs, r.wave_queue.count("light"), 6, "1.5x light from wave 2")
-	_eq(errs, r.wave_queue.size(), 10, "wave size")
-	_step(r, 4.0)
-	_eq(errs, r.enemies.size(), 4, "opening only")
+	_eq(errs, r.wave_queue.count("light"), 14, "more light soldiers from wave 2")
+	_eq(errs, r.wave_queue.size(), 18, "wave size")
+	_step(r, 2.0)
+	_eq(errs, r.enemies.size(), r.wave_ends[0], "opening only")
 	var first: Vector2 = r.opening_entry
 	var light: Node = null
 	for e in r.enemies:
 		if e.kind == "light" and e.foe == "" and not e.has_meta("champion") and not e.has_meta("officer"):
 			light = e
-	if light != null:  # land x0.8, weaker light x0.7
-		_eq(errs, is_equal_approx(light.max_hp, 26.0 * 0.8 * 0.7), true, "lower health (%s dm=%s k=%s)" % [light.max_hp, r.dm["hp"], r.light_hp_mul])
+	if light != null:  # land x0.8
+		_eq(errs, is_equal_approx(light.max_hp, 26.0 * 0.8 * C.LIGHT_HP), true, "tougher (%s dm=%s k=%s)" % [light.max_hp, r.dm["hp"], r.light_hp_mul])
 	_step(r, 8.0)
-	_eq(errs, r.enemies.size(), 7, "reinforcement after 8 s")
+	_eq(errs, r.enemies.size(), r.wave_ends[1], "reinforcement within 8 s")
+	while r.enemies.size() > 3:
+		r._remove_enemy(r.enemies.back(), false)
 	_step(r, 8.5)
-	_eq(errs, r.enemies.size(), 10, "final push")
+	_eq(errs, [r.wave_queue.size(), r.enemies.size()], [0, 8], "final push")
 	_eq(errs, r.part_entry.distance_to(first) > 350.0, true, "final push from a second entry")
 	var champs := 0
 	for e in r.enemies:
@@ -500,17 +651,19 @@ func test_wave_gentle(errs: Array) -> void:
 	var main := _stub_main()
 	var r: Node = await _make_run("ep02_aduongvuong")
 	_wave(r, 1, "easy")
-	_eq(errs, r.wave_queue.count("light") <= 4, true, "easy: no extra light soldiers")
+	_eq(errs, r.wave_queue.count("light"), 7, "easy: half as many light soldiers as on normal")
 	_eq(errs, r.light_hp_mul, 1.0, "easy: full health")
 	_wave(r, 0)
-	_eq(errs, r.wave_queue.count("light"), 3, "first wave unchanged")
+	_eq(errs, r.wave_queue.count("light"), 8, "first wave")
+	_eq(errs, r.light_hp_mul, 1.0, "first wave: plain health")
 	await _free(r)
 	r = await _make_run()
 	_wave(r, 0)
 	_step(r, 0.3)
 	_eq(errs, r.wave_ends, [4], "first battle, first wave: one body")
+	_eq(errs, r.wave_shape, "one", "... from one side")
 	_wave(r, 1)
-	_eq(errs, r.wave_queue.count("light"), 5, "first battle: no extra light soldiers")
+	_eq(errs, r.wave_queue.count("light"), 14, "first battle: as many as elsewhere from wave 2")
 	await _free(r)
 	main.free()
 
@@ -521,13 +674,16 @@ func test_wave_tide_clear(errs: Array) -> void:
 	_wave(r, 0)
 	r.phase_dur = r.RISE_TIME
 	_step(r, 6.0)
+	var next := ""   # what follows the rise: the river may be clear early, and the high water of such a wave is short
 	for i in 40:
 		for e in r.enemies.duplicate():
 			r._remove_enemy(e, false)
 		_step(r, 0.1)
+		if next == "" and r.phase != "rise":
+			next = r.phase
 	_eq(errs, r.wave_queue.size(), 0, "every part came in within 4 s of a cleared river")
 	_step(r, 1.0)
-	_eq(errs, r.phase, "high", "a cleared river brings the high tide")
+	_eq(errs, next if next != "" else r.phase, "high", "a cleared river brings the high tide")
 	await _free(r)
 	main.free()
 
@@ -550,6 +706,14 @@ func test_wade(errs: Array) -> void:
 		_eq(errs, r._wade(e, 0.1, 900.0, true), false, "moving: never")
 	for i in 100:
 		_eq(errs, r._wade(e, 0.1, 900.0, false), false, "waiting on purpose: never")
+	# a commander too wide for a gate stops to shoot now and then: that must not start his clock again (ep10 stood still for ever)
+	e.is_boss = true
+	e.pin_t = 0.0
+	e.wade_t = 0.0
+	var waded := false
+	for i in 200:
+		waded = waded or r._wade(e, 0.1, 900.0, i % 20 < 10)
+	_eq(errs, waded, true, "a commander held at a gate wades although he stops to shoot")
 	e.free()
 	r.free()
 

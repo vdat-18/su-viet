@@ -42,15 +42,16 @@ const BossRush := preload("res://src/core/boss_rush_logic.gd")
 const CoopLogic := preload("res://src/core/coop_logic.gd")
 const CL := preload("res://src/core/combat_logic.gd")
 const Keymap := preload("res://src/core/keymap.gd")
+const Steer := preload("res://src/core/steer.gd")
 const DidYouKnow := preload("res://src/core/didyouknow.gd")
 const Warmup := preload("res://src/core/warmup.gd")
 const Learn := preload("res://src/core/learn.gd")
 const Goals := preload("res://src/core/goals_logic.gd")
-## Just play ("Chơi thôi") keeps the lines that name the boss or say what changes in the fight: he arrives, he
-## turns angrier, he is stuck on a stake, the tide turns. It leaves out "win", and what Ông Sử tells at the tide
-## (PLAY_TIDE): those lines retell the sources, and another speaker has already said what to do.
-const PLAY_BARKS := ["boss", "boss2", "boss3", "snag", "prep", "rise", "high", "ebb"]
-const PLAY_TIDE := ["prep", "rise", "high", "ebb"]
+const Say := preload("res://src/game/battle_say.gd")
+const ShortText := preload("res://src/core/short_text.gd")
+## Just play ("Chơi thôi") keeps the lines that name the boss or say what changes in the fight. It leaves out "win" and
+## the lines about the tide: the title over the gauge already says what to do.
+const PLAY_BARKS := ["boss", "boss2", "boss3", "snag"]
 const LOW_HP := 0.3             # below this share the health bar pulses
 const SEAL_SKIP := 0.3          # seconds before a press may cut the wave seal short
 const MAX_STEP := 0.1           # longest battle step in seconds: a hitch never skips a warning or a hit
@@ -83,7 +84,18 @@ var events = null             # events.gd (optional): mid-battle events
 var secrets = null            # secrets.gd (optional): hidden evidence caches
 var learn := true             # the play mode of the running wave (learn.gd); a change in the pause sheet waits for the wave's end
 var plain_waves := false      # part of this battle was fought in just play
-var _gift := {}               # the stand-in for a quiz, said once the cards are gone
+var _gift := {}               # {hp, merit} earned while a panel was open: they fly to their counters once it is gone
+var facts_kept: Array[String] = []   # notes of this battle (keep_fact): pause screen and results
+var _facts_new: Array[String] = []   # ... not yet shown on the card after a wave (play and learn)
+var _banner_next := []        # [title, sub] of a banner that waits for a warning to end
+var _line_next := {}          # the spoken line that waits for its turn: {who, name, text, t}
+var _floated := {}            # words that have floated over the field in this battle
+var _briefed := false         # the briefing screen came before this battle
+var _covered: Array[Control] = []    # plates hidden behind a panel
+const LINE_WAIT := 4.0        # seconds a spoken line waits for its turn
+const LINE_MIN := 2.4         # ... and stays at least
+const LINE_HELD := 1.6        # ... of which this long before an order may take its place
+var _line_age := 0.0
 var _bark_next := {}          # bark key -> index of the line to show next
 # combat feel (rules: src/core/combat_logic.gd)
 var chain := 0                # attacks in the current finisher chain
@@ -104,6 +116,7 @@ var boss_frac_left := -1.0    # health fraction of a boss that sailed away
 var cam_kick := Vector2.ZERO
 var swing_full := false
 var swing_r := 105.0
+var drops = null               # drops.gd: what the hero's kills leave on the ground
 var corpses: Array = []       # fading copies of dead units (cosmetic): {p, tex, h, r, rot, face, c, age}
 var hud_meter: ProgressBar
 var hud_ready: Label          # "special ready [key]", on the meter while it is full
@@ -150,7 +163,9 @@ var light_hp_mul := 1.0        # health of this wave's light soldiers (more of t
 var light_dmg_mul := 1.0       # ... and their blows
 var wave_role := ""            # this wave's special soldier: "shield", "charger" or "" (combat_logic.wave_role)
 var role_seen := 0             # light soldiers of this wave so far (decides who takes the role)
-var entry_mark := Vector2.ZERO # an arrow points here while entry_mark_t > 0
+var wave_shape := "one"        # "one", "pincer" or "ring" (combat_logic.wave_shape)
+var wave_groups: Array = []    # a shaped part's groups still to come: {at, n (soldiers), gap (s until the next group)}
+var entry_marks: Array[Vector2] = []   # an arrow points at each while entry_mark_t > 0
 var entry_mark_t := 0.0
 var _part_said := -1           # the last part announced with a horn
 var _clear_t := 0.0            # tide levels: seconds the field has been clear while the water still rises
@@ -173,6 +188,7 @@ var _seal_t := 0.0            # the breath after a cleared wave, while the seal 
 var _seal_age := 0.0
 var _combo_n := -1            # the combo the cached text belongs to
 var _combo_text := ""
+var _combo_px := 0
 var _combo_w := 0.0
 
 var mods := {"dmg": 1.0, "speed": 1.0, "dash_cd": 1.0, "stake_cap": 0, "stake_dmg": 1.0, "multishot": 0, "pierce": 0,
@@ -182,6 +198,13 @@ var atk_cd := 0.0
 var dash_t := 0.0
 var dash_cd_t := 0.0
 var dash_dir := Vector2.ZERO
+var steer := Steer.new()
+var _way := Vector2.ZERO     # the last direction steered, and how long ago (s): a dash just after letting go still goes there
+var _way_age := 99.0
+var _aim_ms := -99999        # when the mouse was last really moved or clicked ...
+var _aim_last := -99999
+var _aim_px := 0.0           # ... and how far it has gone in this movement
+var _aim_at: Unit = null     # the enemy a key attack is aimed at
 var dash_buf := 0.0          # input buffer: a dash pressed slightly early still happens
 var dodged := false          # perfect dodge already rewarded during this dash
 var ghosts: Array = []       # dash afterimages: {p, rot, age}
@@ -272,10 +295,7 @@ var hud: CanvasLayer
 var ui: Control
 var hud_phase: Label
 var hud_tb: Control              # the phase panel (top centre): toasts go under it
-var hud_hint: Label
-var hud_hint_plate: PanelContainer   # the hint strip under the phase panel, hidden while there is no hint
 var hud_top: PanelContainer         # health / merit plate, top left
-var wave_hint := true               # the generic wave hint: first wave of the first two battles only
 var hud_hp: ProgressBar
 var hud_tide: ProgressBar
 var hud_stakes: Label
@@ -291,7 +311,6 @@ var hud_boss_name: Label
 var hud_ghost: ProgressBar       # behind hud_hp: the health just lost, and the track of the bar
 var hud_star: Control            # drum star beside the special bar: solid gold when it is ready
 var _hud_rects: Array[Rect2] = []   # what edge arrows keep clear of
-var _hint_fit := ""             # what the hint strip was last measured for
 var hud_pips: WavePips           # one coin per wave, a lozenge for the boss
 var hud_crest: Control           # wave crest riding the edge of the tide gauge
 var hud_side: Label              # the side goal, with its lozenge
@@ -300,7 +319,20 @@ var hud_pause: Button
 var hud_map: Minimap
 var _side_ok := false
 var _cmd_mode := ""
-var _hint_key := ""
+var hud_scrolls: Label            # records picked up in this battle, with their picture; hidden until there is one
+var hud_scrolls_box: Control
+var hud_morale: Control           # a broken flag and a bar: the enemy's morale, once it is low
+var hud_rule2: Label              # second line of the rule
+var hud_ring: Control             # time left in this phase of the tide, beside its title
+var hud_side_pic: Control
+var _goal_bars := {}              # goal label -> the bars drawn after it
+var _morale := 1.0
+var _title_at := 0.0              # when the wave title came up: words for TITLE_TIME, then the coins say it alone
+var _side_at := 0.0               # when the side goal was reached: its tick stays DONE_TIME
+var _combo_pop := 0.0             # the counter swells every ten blows
+const TITLE_TIME := 2.0           # seconds of play
+const DONE_TIME := 2.0
+const LOW_MORALE := 0.6
 var _hud_tw := {}                # animated HUD piece -> its one tween
 var banner: Label
 var bark_panel: PanelContainer
@@ -370,6 +402,12 @@ class Minimap extends Control:
 		for e in run.enemies:
 			if is_instance_valid(e) and not (run.fog and e.fog_alpha < 0.5):
 				HudSkin.disc(self, e.position * k, 6.0 if e.is_boss else 3.0, foe)
+		if run.entry_mark_t > 0.0 and (run.Access.reduce_motion() or fmod(run.entry_mark_t, 0.5) > 0.2):   # they come from here
+			for at: Vector2 in run.entry_marks:
+				var p: Vector2 = (at * k).clamp(Vector2(7, 7), sz - Vector2(7, 7))
+				HudSkin.disc(self, p, 9.0, UI.INK)
+				HudSkin.disc(self, p, 7.0, foe)
+				HudSkin.disc(self, p, 3.0, UI.GOLD_LIGHT)
 		# the hero: a gold dot with a thin ink rim (ink disc, gold disc on top)
 		HudSkin.disc(self, run.player.position * k, 5.25, UI.INK)
 		HudSkin.disc(self, run.player.position * k, 3.75, UI.GOLD)
@@ -504,7 +542,33 @@ func _exit_tree() -> void:
 				e.device = -1
 
 
+signal built               # everything stands: main.gd takes its cover off
+var staged := false        # main.gd: build one part a frame, because the cover is up
+var is_built := false
+
+
+## End of one part of the set-up. Built in one go it froze the web page for up to 0.7 s; without `staged` nothing waits
+## and _ready() is over when the node is in the tree.
+func _breath() -> void:
+	if staged:
+		await get_tree().process_frame
+
+
 func _ready() -> void:
+	if staged:   # half a battle must neither run nor show; entrance tweens wait with it
+		process_mode = Node.PROCESS_MODE_DISABLED
+		hide()
+		await _breath()   # the old screen went away in this frame
+	await _build()
+	if staged:
+		await _breath()   # the panels are laid out and drawn in one frame, the battlefield in the next
+		process_mode = Node.PROCESS_MODE_INHERIT
+		show()
+	is_built = true
+	built.emit()
+
+
+func _build() -> void:
 	Eras.load_strings()
 	var id: String = str(args.get("episode", Data.episodes[0]["id"]))
 	ep = Data.episode(id)
@@ -558,6 +622,7 @@ func _ready() -> void:
 	UI.fit_canvas(get_window())   # the battle fills a wide screen: more ground at the sides, HUD at the real corners
 	VW = maxf(W, get_viewport_rect().size.x)
 	_read_low_fx()
+	await _breath()
 
 	hitfx.setup(self)
 	_make_world_layers()  # before the terrain, so they draw under it
@@ -565,7 +630,9 @@ func _ready() -> void:
 	if terrain:
 		terrain.set("run", self)
 		add_child(terrain)
+		await _breath()
 		terrain.setup(self, ep, Vector2(WW, WH))
+	await _breath()
 	layer_stakes = Node2D.new()
 	add_child(layer_stakes)
 	layer_units = Node2D.new()
@@ -610,10 +677,11 @@ func _ready() -> void:
 	cam.limit_top = 0
 	cam.limit_bottom = int(WH)
 	cam.position_smoothing_enabled = true
-	cam.position_smoothing_speed = 7.0 / maxf(1.0, Fx.base_ts)  # fast-forwarded bot runs: smoothing must not overshoot
+	cam.position_smoothing_speed = 10.0 / maxf(1.0, Fx.base_ts)  # fast-forwarded bot runs: smoothing must not overshoot
 	cam.position = player.position
 	add_child(cam)
 	cam.make_current()
+	await _breath()
 	_build_hud()
 	if coop_on:
 		coop = _attach("res://src/game/coop.gd")
@@ -624,13 +692,19 @@ func _ready() -> void:
 			coop.hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 			coop.hp_label.add_theme_constant_override("outline_size", 0)
 			coop.hp_label.z_index = 1
+	await _breath()
 	_attach_combat_modules()
+	if not boss_only:   # boss duels keep their recorded times
+		drops = _attach("res://src/game/drops.gd")
+		if drops != null:
+			move_child(drops, layer_units.get_index())   # above the ground and the stakes, under everyone
 	Music.play(Music.mood_for_episode(str(ep.get("id", ""))))
 	if mode.has("boss"):
 		Music.prewarm(["boss"])   # win and lose wait for the first panel (_open_quiz, _open_upgrades)
 	_plan_warm()
 	state = "intro"
 	_adapt_setup()
+	await _breath()
 	var brief = _module("res://src/game/briefing.gd") if not bot and not endless and not short and not boss_only and not args.has("no_brief") else null
 	if brief:
 		brief.z_index = MODAL_Z
@@ -641,6 +715,7 @@ func _ready() -> void:
 				army.set_formation(choice)
 			_hook("on_briefing", [choice])
 			_start_intro())
+		_briefed = true
 		brief.open(self)
 	else:
 		_start_intro()
@@ -692,7 +767,7 @@ func _start_intro() -> void:
 		_open_helper_offer()
 		return
 	_hud_enter()
-	_show_banner(Loc.pick(ep.get("title", "")), Loc.t("endless_goal") if endless else Loc.pick(ep.get("objective", {"vi": "Hạ tướng địch!", "en": "Defeat the enemy commander!"})))
+	_show_banner(Loc.pick(ep.get("title", "")), "" if _briefed else _objective())   # the briefing has just said what to do
 	get_tree().create_timer(2.6).timeout.connect(func():
 		if state == "intro":
 			if _opening_pick_wanted():
@@ -702,6 +777,10 @@ func _start_intro() -> void:
 				_open_upgrades()
 			else:
 				_begin_cycle())
+
+
+func _objective() -> String:
+	return Loc.t("endless_goal") if endless else Loc.pick(ep.get("objective", {"vi": "Hạ tướng địch!", "en": "Defeat the enemy commander!"}))
 
 
 ## The boon, boss and defend-target modules (see docs/modules.md). A missing file turns the feature off.
@@ -794,6 +873,7 @@ func _input(event: InputEvent) -> void:
 		pad_last = true
 	elif event is InputEventKey or event is InputEventMouseButton or event is InputEventMouseMotion:
 		pad_last = false
+	_note_aim(event)
 	if is_instance_valid(_card_scroll) and _card_scroll.is_visible_in_tree():  # only one button there: up / down scrolls
 		var step := 60 if event.is_action_pressed("ui_down", true) else (-60 if event.is_action_pressed("ui_up", true) else 0)
 		if step != 0:
@@ -893,8 +973,8 @@ func _redraw_overlay(delta: float) -> void:
 			if not m[1] or m[0].overlay_active():
 				busy = true
 				break
-	spot = spot or _ov_has[0]
-	near = near or _ov_has[1]
+	spot = spot or _ov_has[0] or _mark_midstream()
+	near = near or _ov_has[1] or tut >= 0
 	edge = edge or _ov_has[2]
 	if busy or _ov_was:
 		overlay.queue_redraw()
@@ -976,13 +1056,16 @@ func _command(cmd: String) -> void:
 	_refresh_cmd_buttons()
 
 
-## The current order is the pushed-in indigo block with a tick; the others stay at full colour.
+## The current order is the pushed-in indigo block, its picture pushed in with it; the others stay at full colour.
 func _refresh_cmd_buttons() -> void:
 	_cmd_mode = str(army.get("mode")) if army else ""
 	for b: Button in hud_cmd:
 		var on: bool = str(b.get_meta("cmd")) == _cmd_mode
 		b.set_pressed_no_signal(on)
-		b.text = ("✔ " if on else "") + str(b.get_meta("label"))
+		for c: Control in b.get_children().filter(func(n): return n.has_meta("y")):
+			c.position.y = float(c.get_meta("y")) + (4.0 if on else 0.0)
+			if c is Label:
+				c.add_theme_color_override("font_color", UI.PAPER_LIGHT if on else UI.INK)
 
 
 ## Difficulty (src/core/difficulty.gd): --difficulty=<id> (bot / QA) > args.difficulty > the saved choice.
@@ -1091,8 +1174,14 @@ func _bot_move() -> Vector2:
 			return (player.position - e.position).normalized()
 		if e.wind_t > 0.0 and e.wind_kind == "hazard" and e.position.distance_to(player.position) < Unit.HAZARD_R + player.radius + 20.0:
 			return (player.position - e.position).normalized()
+		if e.wind_kind == "charge" and (e.lunge_t > 0.0 or (e.wind_t > 0.0 and e.wind_t <= CL.AIM_LOCK)):   # step out of the lane
+			var way := (e.aim_at - e.position).normalized()
+			var off: Vector2 = player.position - e.position
+			var wide: float = way.orthogonal().dot(off)
+			if off.dot(way) > -10.0 and off.dot(way) < e.lunge_len + 40.0 and absf(wide) < e.radius + player.radius + 12.0:
+				return way.orthogonal() * (1.0 if wide >= 0.0 else -1.0)
 	if phase == "prep" and tide_mode:
-		var tgt := Vector2(640.0 + (_bot_i % 2) * 70.0, 150.0 + (_bot_i % 8) * 62.0)
+		var tgt := Vector2(640.0 + (_bot_i % 2) * 70.0 + (_bot_i / 8 % 3) * 150.0, 150.0 + (_bot_i % 8) * 62.0)
 		if player.position.distance_to(tgt) < 26.0:
 			bot_stake = true
 			if stake_cd <= 0.0 and stakes_left > 0:
@@ -1106,6 +1195,9 @@ func _bot_move() -> Vector2:
 		return Vector2.ZERO if to_goal.length() < 18.0 else to_goal.normalized()
 	if not scrolls.is_empty() and enemies.size() <= 2:
 		return (scrolls[0]["p"] - player.position).normalized()
+	var drop := _bot_drop()
+	if drop != Vector2.INF and drop.distance_to(player.position) < 420.0 and not line_rule:
+		return (drop - player.position).normalized()
 	var home := Vector2(640.0, 430.0) if line_rule else Vector2(330.0, 360.0)
 	var n := _nearest_enemy(player.position)
 	if rule and rule.has_method("bot_goal") and not (n and n.position.distance_to(player.position) < 200.0):
@@ -1126,8 +1218,10 @@ func _bot_move() -> Vector2:
 	if guard:
 		var gt := _nearest_enemy(target.position)
 		home = target.position + ((gt.position - target.position).normalized() if gt else Vector2.RIGHT) * (target.radius + 110.0)
-	var v := (home - player.position) * (0.02 if guard else 0.01)
 	var scared := player.hp < player.max_hp * 0.4  # low health: keep a wider distance
+	var v := (home - player.position) * (0.02 if guard else 0.01)
+	if drop != Vector2.INF:
+		v = (drop - player.position).normalized() * 1.5
 	var push := Vector2.ZERO
 	for e: Unit in enemies:
 		var d: float = e.position.distance_to(player.position)
@@ -1153,16 +1247,28 @@ func _bot_move() -> Vector2:
 	return v.limit_length(1.0)
 
 
+## Where the bot goes for a token: not when it is nearly down, nor away from a place under attack.
+func _bot_drop() -> Vector2:
+	if drops == null or player.hp < player.max_hp * 0.4:
+		return Vector2.INF
+	var at: Vector2 = drops.goal()
+	if at != Vector2.INF and target != null and at.distance_to(target.position) > 300.0:
+		for e: Unit in enemies:
+			if e.position.distance_to(target.position) < 520.0:
+				return Vector2.INF
+	return at
+
+
 # ---------------------------------------------------------------- phases
 func _begin_cycle() -> void:
 	state = "play"
-	if bold_won:  # toasts sit under the quiz and card panels, so say it once they are gone
+	_cover_hud(false)
+	if bold_won:
 		bold_won = false
-		if Fx.main != null:
-			Fx.main.toast(Loc.t("risk_won") % BOLD_MERIT, UI.GOLD)
+		_owe(0, BOLD_MERIT)
 	if not _gift.is_empty():
-		if Fx.main != null:
-			Fx.main.toast(Loc.t("learn_wave_gift") % [int(_gift["hp"]), int(_gift["merit"])], Pal.pick("ok", UI.GREEN))
+		_gain("heart", int(_gift["hp"]), hud_hp)
+		_gain("coin", int(_gift["merit"]), hud_merit)
 		_gift = {}
 	_read_mode()
 	if events != null and events.has_method("say_held"):
@@ -1184,6 +1290,8 @@ func _begin_cycle() -> void:
 		Fx.main.toast(Loc.t("line_intro"), UI.GREEN)
 	if helper:
 		_helper_hint()
+	if tide_mode and cycle == 0:
+		keep_fact(Loc.t("tide_rule"))
 	_hook("on_wave_start", [cycle])
 
 
@@ -1205,7 +1313,7 @@ func _drop_scroll(at: Vector2) -> void:
 		else:
 			pos = Vector2(randf_range(420.0, W - 260.0), randf_range(_bank_top() + 90.0, minf(_bank_bot() - 90.0, H * 0.62)) if not land else randf_range(140.0, H * 0.62))
 	scrolls.append({"p": pos, "id": str(c["id"]), "t": 0.0})
-	if learn and not bot and Save.mark_seen("tip_scroll"):  # it promises something to read
+	if not bot and Fx.main != null and Save.mark_seen("tip_scroll"):
 		Fx.main.toast(Loc.t("tip_scroll"), UI.GREEN)
 
 
@@ -1224,7 +1332,8 @@ func _read_scroll(id: String) -> void:
 		return
 	if learn:
 		Save.unlock_codex(id)
-	else:  # told below in one line, not in two
+		held_cards.append(id)   # no reading in a fight: one card opens after the wave, the results list them all
+	else:
 		Learn.keep_card(id)
 		Save.save()
 	scrolls_got += 1
@@ -1233,28 +1342,10 @@ func _read_scroll(id: String) -> void:
 		print("BOT scroll ", id)
 	run_merit += 3
 	Sfx.play("upgrade")
-	_float_text(player.position, "+3 " + Loc.t("hud_merit"), UI.GOLD)
-	if not learn:  # its name, and its truth label below; the card itself waits in the album
-		var kind := str(c.get("kind", "true"))
-		if Fx.main != null:
-			Fx.main.toast(Loc.t("learn_card") % Loc.pick(c.get("title", "")) + "\n● " + Loc.t("kind_" + kind), UI.GOLD)
-		return
-	bark_pic.texture = Fx.tex("p_ong_su")
-	var title := "[b]" + Loc.t("scroll_found") + ": " + Loc.pick(c.get("title", "")) + "[/b]"
-	var badge := UI.kind_badge(str(c.get("kind", "true")))
-	bark_text.text = title + "  " + badge
-	bark_panel.visible = true
-	if phase != "prep" and not (enemies.is_empty() and wave_queue.is_empty()):  # no reading in a fight: the title now, the text after the wave
-		bark_text.text = title + "\n" + badge  # the room below is free: the label need not break after the title
-		held_cards.append(id)
-		bark_t = 3.0
-		return
-	var body: String = Loc.pick(c.get("body", ""))
-	var first := body.split(". ")[0]
-	if not first.ends_with("."):
-		first += "."
-	bark_text.text += "\n" + first
-	bark_t = 7.0
+	Save.mark_seen("scroll_picked")   # from now on the glowing scroll needs no word over it
+	hud_scrolls_box.visible = true
+	hud_scrolls.text = str(scrolls_got)
+	_gain("scroll", 1, hud_scrolls_box)
 
 
 func _set_phase(p: String) -> void:
@@ -1266,31 +1357,37 @@ func _set_phase(p: String) -> void:
 		"prep":
 			phase_dur = (PREP_TIME if cycle == 0 else PREP_TIME_LATER) + float(mods["prep_bonus"])
 			stakes_left = mini(stakes_left + 3, _stake_cap()) if cycle > 0 else _stake_cap()
-			_bark("prep")
+			if cycle == 0:
+				_bark("prep")
 			Sfx.play("horn", 0.7)
 			if ready_btn:
 				ready_btn.visible = true
 		"rise":
-			phase_dur = RISE_TIME
+			phase_dur = CL.RISE_SHORT if _tide_wave() else RISE_TIME
+			_lured_t = 0.0
 			for e in enemies:
 				e.retreating = false
 			if tide_mode:
 				_queue_wave()
-				_bark("rise")
+				if cycle == 0:
+					_bark("rise")
 				Sfx.play("horn", 0.9, 1.2)
 			if ready_btn:
 				ready_btn.visible = false
 		"high":
-			phase_dur = HIGH_TIME
-			_bark("high")
+			phase_dur = CL.HIGH_LONG if _tide_wave() else HIGH_TIME
+			if cycle == 0:
+				_bark("high")
 		"ebb":
-			phase_dur = EBB_TIME
-			_bark("ebb")
+			phase_dur = CL.EBB_SHORT if _tide_wave() else EBB_TIME
+			if cycle == 0:
+				_bark("ebb")
 			Sfx.play("horn", 0.7, 0.8)
 	phase_dur = float(_boss_q("phase_seconds", phase_dur, [p, phase_dur]))
 	_refresh_phase_label()
 
 
+## Someone names the turn of the tide the first time round only; after that the title and the gauge do.
 func _queue_wave() -> void:
 	wave_queue.clear()
 	var waves: Array = mode.get("waves", [])
@@ -1303,10 +1400,10 @@ func _queue_wave() -> void:
 		for k in ["heavy", "archer", "light"]:
 			spec[k] = int(spec.get(k, 0)) + int(w2.get(k, 0))
 	var hm := (1.0 + 0.25 * heat) * float(dm["count"])
-	# from wave 2: more light soldiers with less health. Never on easy, in the first battle, at a rampart or with a boss
-	var more_lights := cycle >= 1 and diff != "easy" and not boss_cycle and not line_rule and not _first_battle()
-	light_hp_mul = CL.LIGHT_HP if more_lights else 1.0
-	light_dmg_mul = CL.LIGHT_DMG if more_lights else 1.0
+	# more light soldiers (a few on easy), tougher but softer in their blows from wave 2. Never at a rampart, with a boss or in the very first wave
+	var more_lights := not boss_cycle and not line_rule and not (cycle == 0 and _first_battle())
+	light_hp_mul = (CL.LIGHT_HP if _free_entry() else CL.LIGHT_HP_FAR) if more_lights and cycle >= 1 and diff != "easy" else 1.0
+	light_dmg_mul = CL.LIGHT_DMG if more_lights and cycle >= 1 and diff != "easy" else 1.0
 	wave_role = "" if boss_cycle or boss_only or line_rule or _first_battle() else CL.wave_role(cycle)
 	role_seen = 0
 	if boss_only:
@@ -1321,8 +1418,8 @@ func _queue_wave() -> void:
 		var n := int(round(float(spec.get(k, 0)) * hm))
 		if int(spec.get(k, 0)) > 0:
 			n = maxi(n, 1)  # difficulty: never fewer than one of a kind that the wave has
-		if more_lights and k == "light":
-			n = CL.light_count(n)
+		if more_lights and k == "light" and n > 0:
+			n = CL.light_count(n, cycle, diff, _free_entry())
 		for i in n:
 			wave_queue.append(k)
 	if bold and not wave_queue.is_empty():
@@ -1331,8 +1428,13 @@ func _queue_wave() -> void:
 		for i in extra:
 			wave_queue.append(wave_queue[int((i + 0.5) * n / extra)])
 	wave_queue.shuffle()
+	if _tide_wave():
+		CL.scouts_first(wave_queue)
+		wave_queue = CL.ships_early(wave_queue)
 	_announced = false
 	wave_ends.clear()
+	wave_groups.clear()
+	wave_shape = "one"
 	wave_part = 0
 	wave_out = 0
 	part_wait = 0.0
@@ -1355,14 +1457,8 @@ func _wave_cleared() -> void:
 		_cycle_done()
 		return
 	projs_clear()   # a shot still in the air must not hit after the wave is won
-	var caption := ""
-	if Loc.bilingual:
-		var keep: String = Loc.lang
-		Loc.lang = Loc.other()
-		caption = Loc.t("endless_wave") % (cycle + 1) + " · " + Loc.t("fx_wave_clear")
-		Loc.lang = keep
 	_seal_age = 0.0
-	_seal_t = hudfx.seal(Loc.t("endless_wave") % (cycle + 1), Loc.t("fx_wave_clear"), caption)
+	_seal_t = hudfx.seal(Loc.t("fx_wave_clear"))
 
 
 ## One step of that breath. The clock, the rules and the end checks stand still, so it changes no time and no result.
@@ -1398,20 +1494,57 @@ func _follow_cam(delta: float) -> void:
 			if cam.zoom.x < least:
 				cam.zoom = Vector2(least, least)
 	else:
-		cam.position = player.position
+		# a little ahead of the hero, eased so that a quick turn does not swing the picture
+		_ahead = _ahead.lerp((player.vel * LOOK_AHEAD).limit_length(LOOK_MAX) if not Access.reduce_motion() else Vector2.ZERO, 1.0 - exp(-3.0 * delta))
+		cam.position = player.position + _ahead
+		if hud_touchy:   # the hero stands in the middle of what the buttons leave free
+			cam.position.x += -TOUCH_SIDE if Keymap.touch_left_handed() else TOUCH_SIDE
+	if touch != null and is_instance_valid(touch):
+		_clear_buttons(delta)
 		_room_at_top(delta)
 	if cam.is_inside_tree() and (not cam.is_current() or cam.get_screen_center_position() == Vector2.ZERO):
 		cam.make_current()  # a camera that never took over (seen once in the web build) left the hero off centre
 		cam.force_update_scroll()
 
 
+var _look_t := 0.0
+
+
+## The buttons turn to glass while the hero, the boss or the nearest foe is under them.
+func _clear_buttons(delta: float) -> void:
+	_look_t -= delta
+	if _look_t <= 0.0:
+		_look_t = 0.12
+		var at: Array[Vector2] = []
+		var see := get_viewport().canvas_transform
+		for u in [player, boss, _nearest_enemy(player.position)]:
+			if u != null and is_instance_valid(u):
+				at.append(see * u.position)
+		touch.call("fighters_at", at)
+	touch.call("fade", delta)
+
+
 ## Left and right end of the camera: the map, or a strip of ground on both sides when the screen is wider than the map.
+## With touch buttons there is always a strip on their side, so that the thumbs cover ground and not the fight.
 func _limit_cam() -> void:
-	var over := ceili(maxf(0.0, VW - WW) * 0.5)
-	cam.limit_left = -over
-	cam.limit_right = int(WW) + over
+	var over := ceili(maxf(0.0, VW - WW))
+	var left := over - over / 2
+	var right := over / 2
+	if hud_touchy:
+		right = int(PAST)
+		left = maxi(0, over - right)
+		if Keymap.touch_left_handed():
+			var swap := left
+			left = right
+			right = swap
+	cam.limit_left = -left
+	cam.limit_right = int(WW) + right
 
 
+const LOOK_AHEAD := 0.28      # seconds of the hero's way the camera looks ahead, at most LOOK_MAX
+const LOOK_MAX := 75.0
+const TOUCH_SIDE := 100.0
+var _ahead := Vector2.ZERO
 const TOP_ROOM := 150.0       # how far the camera may look past the top edge of the map
 const TOP_CLEAR := 118.0      # height of the plates at the top of the screen, and a health bar
 var _room := 0.0
@@ -1420,7 +1553,7 @@ var _room := 0.0
 ## The plates cover the top of the screen, so a fighter at the top edge of the map would stand under them: the camera
 ## goes a little past the edge (ground is painted there, see _draw). For the boss as well, unless the hero is far down.
 func _room_at_top(delta: float) -> void:
-	var y := minf(player.position.y, WH - H * 0.5)
+	var y := minf(cam.position.y, WH - H * 0.5)
 	var want := clampf(TOP_CLEAR + player.tex_h * 0.5 - player.position.y, 0.0, TOP_ROOM)
 	if boss != null and is_instance_valid(boss) and boss.hp > 0.0 and absf(boss.position.x - player.position.x) < VW:
 		var for_boss := clampf(TOP_CLEAR + boss.tex_h * 0.5 - boss.position.y, 0.0, TOP_ROOM)
@@ -1449,16 +1582,19 @@ func _cycle_done() -> void:
 		if not e.is_boss:
 			_remove_enemy(e, false)
 	projs_clear()
+	_facts_new = _facts_new.filter(ShortText.teaches)   # a game rule alone is no reason to stop: it stays in the notes
 	# a campaign win goes straight to the results, which list every record: nothing delays it
 	var to_results := boss_dead and not short and not endless and not boss_only and mut == null
-	if held_cards.is_empty() or bot or to_results:
+	if (held_cards.is_empty() and _facts_new.is_empty()) or bot or to_results:
 		held_cards.clear()
+		_facts_new.clear()
 		_after_wave()
 	else:
 		_open_held_cards()
 
 
 func _after_wave() -> void:
+	_cover_hud(false)
 	if short:
 		_end_run(true)  # one wave only
 		return
@@ -1496,6 +1632,7 @@ func _read_mode() -> void:
 		return
 	plain_waves = true
 	held_cards.clear()
+	_facts_new.clear()
 	if secrets != null:
 		secrets.queue_free()
 		secrets = null
@@ -1506,7 +1643,7 @@ func _endless_next() -> void:
 	cycle += 1
 	var pay := 4 + cycle
 	run_merit += pay
-	Fx.main.toast(Loc.t("endless_bonus") % [cycle, pay], UI.GOLD)
+	_owe(0, pay)
 	player.hp = minf(player.max_hp, player.hp + 12.0)
 	if target:
 		target.hp = minf(target.max_hp, target.hp + target.max_hp * 0.15)
@@ -1620,6 +1757,8 @@ func _process(delta: float) -> void:
 	_hook("update", [delta])
 	_follow_cam(delta)
 	_update_scrolls(delta)
+	if drops != null:
+		drops.update(delta)
 	_update_enemies(delta)
 	_update_projs(delta)
 	_update_stuck(delta)
@@ -1643,11 +1782,11 @@ func _update_tutorial(delta: float) -> void:
 			if dash_t > 0.0:
 				tut = -1
 				Save.mark_seen("tutorial_controls")
-				Fx.main.toast(Loc.t("tut_done_t" if hud_touchy else "tut_done"), UI.GREEN)
+				Fx.main.toast(Loc.t("pr_done"), UI.GREEN)
 				_drop_scroll(Vector2.ZERO)
 
 
-## Top row of the practice card: a coin per step, then (keyboard and gamepad only) the keys of the step.
+## Row of the practice card: a coin per step, then (keyboard and gamepad only) the keys of the step.
 func _tut_top_row() -> HBoxContainer:
 	_tut_row = HBoxContainer.new()
 	_tut_row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -1676,9 +1815,10 @@ func _refresh_tut(card: int) -> void:
 	var old_step := -1 if _tut_shown < 0 else floori(_tut_shown / 20.0)
 	var old_pad := posmod(_tut_shown, 2) == 1
 	_tut_shown = card
-	var sfx := "_t" if hud_touchy else ""  # touch players get touch wording, not keyboard keys
-	tut_lbl.text = Loc.t("tut_move" + sfx) if tut == 0 else (Loc.t("tut_attack" + sfx).replace("{n}", str(maxi(0, 3 - tut_atk))) if tut == 1 else Loc.t("tut_dash" + sfx))
+	tut_lbl.text = Loc.t(["pr_move", "pr_attack", "pr_dash"][clampi(tut, 0, 2)]) + ("  ×%d" % maxi(0, 3 - tut_atk) if tut == 1 else "")
 	if tut == old_step and old_pad == pad_last:
+		if tut == 1:   # one blow less to go
+			_stamp(tut_lbl, 1.2)
 		return
 	if not hud_touchy:
 		_fill_tut_keys()
@@ -1715,6 +1855,8 @@ func _fill_tut_keys() -> void:
 		c.queue_free()
 	var data: Dictionary = Keymap.load_saved()
 	var acts: Array = [["move_up", "move_left", "move_down", "move_right"], ["attack"], ["dash"]][clampi(tut, 0, 2)]
+	if tut == 1 and not pad_last:
+		_tut_keys.add_child(HudSkin.picture("mouse", 40.0))
 	for a: String in acts:
 		var key := ""
 		if pad_last:
@@ -1736,6 +1878,7 @@ func _fill_tut_keys() -> void:
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		l.z_index = 1  # with the other HUD texts
 		chip.add_child(l)
+		chip.set_meta("act", a)
 		_tut_keys.add_child(chip)
 	_tut_keys.visible = _tut_keys.get_child_count() > 0
 	HudSkin.flush()
@@ -1743,7 +1886,16 @@ func _fill_tut_keys() -> void:
 
 ## Under the phase plate on touch; low on the screen elsewhere, moved up when big text makes the card taller.
 func _place_tut() -> void:
-	tut_box.position = Vector2(VW * 0.5 - 330, 136.0 if hud_touchy else minf(H * 0.68, H - 12.0 - tut_box.size.y))
+	tut_box.position = Vector2((VW - tut_box.size.x) * 0.5, 136.0 if hud_touchy else minf(H * 0.7, H - 12.0 - tut_box.size.y))
+
+
+## The key caps of the practice light up under the finger.
+func _light_tut_keys() -> void:
+	for c: Control in _tut_keys.get_children():
+		if c.has_meta("act"):
+			var tint := Color(1.0, 0.82, 0.38) if Input.is_action_pressed(str(c.get_meta("act"))) else Color.WHITE
+			if c.self_modulate != tint:
+				c.self_modulate = tint
 
 
 func _update_phase(delta: float) -> void:
@@ -1755,7 +1907,7 @@ func _update_phase(delta: float) -> void:
 		match phase:
 			"prep":
 				tide = 0.1
-				if phase_t >= phase_dur:
+				if phase_t >= phase_dur or _all_planted(delta):
 					_set_phase("rise")
 			"rise":
 				tide = lerpf(0.1, 0.95, clampf(phase_t / phase_dur, 0.0, 1.0))
@@ -1766,10 +1918,18 @@ func _update_phase(delta: float) -> void:
 				if phase_t >= phase_dur:
 					_set_phase("ebb")
 			"ebb":
-				tide = lerpf(0.95, 0.1, clampf(phase_t / phase_dur, 0.0, 1.0))
-				if phase_t >= phase_dur:
+				var out := clampf(phase_t / phase_dur, 0.0, 1.0)
+				tide = lerpf(0.95, 0.1, pow(out, CL.EBB_EASE) if _tide_wave() else out)
+				if phase_t >= phase_dur and not (_tide_wave() and _ship_held()):   # a ship on the stakes is still to be won
 					_wave_cleared()
 					return
+		if _tide_wave() and _ships_lured(delta):   # the water answers the fight instead of the clock
+			if phase == "rise":
+				_set_phase("high")
+				phase_dur = CL.HIGH_SHORT
+			elif phase_t >= CL.HIGH_SHORT:
+				_set_phase("ebb")
+			return
 		# the whole wave fell while the water still rose: bring the high tide now instead of waiting on an empty river
 		if phase == "rise" and not boss_cycle and wave_out > 0 and wave_queue.is_empty() and enemies.is_empty():
 			_clear_t += delta
@@ -1797,12 +1957,67 @@ func _update_phase(delta: float) -> void:
 	if bot:
 		_bot_gap(delta)
 	# spawning
-	if (not tide_mode and phase == "rise") or (tide_mode and phase == "rise" and tide >= 0.3) or (tide_mode and phase in ["high", "ebb"]):
+	if (not tide_mode and phase == "rise") or (tide_mode and phase == "rise" and (tide >= 0.3 or _scouts_due())) or (tide_mode and phase in ["high", "ebb"]):
 		if wave_queue.size() > 0:
 			if boss_cycle:
 				_spawn_boss_wave(delta)
 			else:
 				_spawn_wave_part(delta)
+
+
+# ---------------------------------------------------------------- the tide follows the fight (Bạch Đằng 938, 1288)
+## Game rules, not history: how fast the water moves, and that it waits for the ships. The boss's wave keeps its own
+## clock (flagship_boss.gd phase_seconds).
+var _planted_t := 0.0          # since the last stake of this low tide went in
+var _lured_t := 0.0            # since the first big ship came past the stakes, with the whole wave in
+
+
+func _tide_wave() -> bool:
+	return tide_mode and not land and not boss_cycle
+
+
+## Every stake is in: no waiting for the clock.
+func _all_planted(delta: float) -> bool:
+	_planted_t = _planted_t + delta if stakes_left <= 0 and _tide_wave() else 0.0
+	return _planted_t >= CL.PLANTED_WAIT
+
+
+## Two light boats come in with the first of the flood; the ships wait for deeper water.
+func _scouts_due() -> bool:
+	return _tide_wave() and wave_out < CL.SCOUTS and not wave_queue.is_empty() and wave_queue[0] == "light"
+
+
+## Most of the light boats are beaten and the big ships have followed the hero past the stakes: time for the water to fall.
+func _ships_lured(delta: float) -> bool:
+	if not phase in ["rise", "high"] or wave_out == 0 or not wave_queue.is_empty() or enemies.is_empty():
+		return false
+	var ships := 0
+	var past := 0
+	for e: Unit in enemies:
+		if e.kind != "heavy":
+			continue
+		ships += 1
+		if _stake_ahead(e) != null:
+			past += 1
+	if past > 0:
+		_lured_t += delta
+	return enemies.size() - ships <= CL.TURN_REST and CL.tide_turns(ships, past, _lured_t)
+
+
+func _ship_held() -> bool:
+	return enemies.any(func(e: Unit) -> bool: return e.is_stuck())
+
+
+## The stake a ship runs onto when the ebb carries it back out to the east; null = open water.
+func _stake_ahead(e: Unit) -> Node2D:
+	var best: Node2D = null
+	var near := 1e9
+	for s: Node2D in stakes:
+		var off := s.position - e.position
+		if CL.on_the_way(off) and off.length_squared() < near:
+			near = off.length_squared()
+			best = s
+	return best
 
 
 ## The boss and his escort: not split, not capped (episode rules hold them back with spawn_timer).
@@ -1816,7 +2031,7 @@ func _spawn_boss_wave(delta: float) -> void:
 		spawn_timer = 0.9 if tide_mode else (1.1 if line_rule else 1.6)
 		return
 	# a squad marches in together from one entry point
-	var at := _entry_point()
+	var at := _march_in(_entry_point())
 	if not _announced and not bot:
 		_announced = true
 		_announce_entry(at)
@@ -1834,12 +2049,14 @@ func _spawn_wave_part(delta: float) -> void:
 		if _one_body():
 			wave_ends = [wave_queue.size()]
 		else:
-			wave_ends = CL.wave_parts(wave_queue.size())
+			if _free_entry():
+				wave_shape = CL.wave_shape(cycle, _episode_index())
+			wave_ends = CL.wave_parts(wave_queue.size(), wave_shape)
 	var split := wave_ends.size() > 1
 	if wave_out > 0 and enemies.is_empty():
 		spawn_timer = minf(spawn_timer, CL.EMPTY_WAIT)
 	var last := wave_part >= wave_ends.size() - 1
-	if not last and wave_out >= wave_ends[wave_part]:
+	if not last and wave_out >= wave_ends[wave_part] and wave_groups.is_empty():
 		part_wait += delta
 		if not CL.part_due(enemies.size(), part_wait, diff):
 			return
@@ -1865,6 +2082,17 @@ func _spawn_wave_part(delta: float) -> void:
 		if new_part and wave_part > 0:
 			_announce_part(enemies.back().position)
 		return
+	if new_part and split and wave_part == (1 if wave_shape == "pincer" else 2) and wave_shape != "one":
+		_plan_groups((wave_queue.size() if last else mini(wave_ends[wave_part] - wave_out, wave_queue.size())))
+		var marks: Array[Vector2] = []
+		for g: Dictionary in wave_groups:
+			g["at"] = _march_in(g["at"])
+			marks.append(g["at"])
+		part_entry = marks[0]
+		_announce_part(marks[0], marks)
+	if not wave_groups.is_empty():
+		_spawn_groups(room)
+		return
 	# a squad marches in together; the final push comes from another side than the opening
 	var at := part_entry
 	if not split or part_entry == Vector2.INF:
@@ -1874,8 +2102,9 @@ func _spawn_wave_part(delta: float) -> void:
 			opening_entry = part_entry
 	elif rule and rule.has_method("entry_point"):
 		at = _entry_point()  # a rule moves its entry (and keeps it off the hero): ask for every squad
+	at = _march_in(at)
 	if new_part:
-		_announce_part(part_entry)
+		_announce_part(at)
 	var due := wave_queue.size() if last else mini(wave_ends[wave_part] - wave_out, wave_queue.size())
 	var n := due if split and due <= 5 else mini(due, randi_range(3, 5))  # a small part comes all together
 	n = mini(n, room)
@@ -1883,6 +2112,98 @@ func _spawn_wave_part(delta: float) -> void:
 		_spawn(wave_queue.pop_front(), at + Vector2(randf_range(-60, 60), randf_range(-60, 60)))
 	wave_out += n
 	spawn_timer = 3.4 + 0.4 * n
+
+
+## A shaped part: its groups come from different sides, those without a gap in the same moment.
+func _spawn_groups(room: int) -> void:
+	while room > 0 and not wave_groups.is_empty() and not wave_queue.is_empty():
+		var g: Dictionary = wave_groups[0]
+		var n := mini(mini(int(g["n"]), room), wave_queue.size())
+		for i in n:
+			_spawn(wave_queue.pop_front(), (g["at"] as Vector2) + Vector2(randf_range(-45, 45), randf_range(-45, 45)))
+		wave_out += n
+		room -= n
+		g["n"] = int(g["n"]) - n
+		if int(g["n"]) > 0:
+			break   # the field is full: the rest of this group follows
+		wave_groups.pop_front()
+		if not wave_groups.is_empty():
+			group_id += 1   # every group is a squad of its own
+			if float(g["gap"]) > 0.0:
+				spawn_timer = float(g["gap"])
+				return
+	if wave_queue.is_empty():
+		wave_groups.clear()
+	spawn_timer = 1.0
+
+
+## Split the next `due` soldiers into the wave's shape. In a ring the heavies come last, together, after a gap to dash through.
+func _plan_groups(due: int) -> void:
+	var part := wave_queue.slice(0, due)
+	var rest := wave_queue.slice(due)
+	var ring := wave_shape == "ring"
+	var heavies := part.filter(func(k): return k == "heavy")
+	var light := part.filter(func(k): return k != "heavy")
+	var want := CL.shape_groups(wave_shape, due, diff)
+	var apart := ring and want > 1 and not heavies.is_empty() and light.size() >= want - 1
+	var sides := _far_sides(want)
+	wave_queue = light + heavies + rest
+	wave_groups.clear()
+	var each := want - 1 if apart else want   # groups the lighter soldiers (or everyone) are dealt to
+	var pool := light.size() if apart else due
+	for i in each:
+		wave_groups.append({"at": sides[i], "n": pool * (i + 1) / each - pool * i / each, "gap": 0.0})
+	if apart:
+		wave_groups.back()["gap"] = CL.HEAVY_GAP
+		wave_groups.append({"at": sides[want - 1], "n": heavies.size(), "gap": 0.0})
+
+
+## `count` places to come from, as far apart round the hero as the map allows: the entries of the map first, then open
+## ground at its edges with nothing solid between it and the hero. Never beside the place he defends.
+func _far_sides(count: int) -> Array[Vector2]:
+	var me := player.position
+	var spots: Array[Vector2] = [_second_entry(opening_entry)]
+	if terrain != null:
+		for p: Vector2 in terrain.entry_points():
+			if p.distance_to(me) > 350.0 and p != spots[0]:
+				spots.append(p)
+	if land:
+		var seen := view_rect().grow(20.0)
+		for p: Vector2 in [Vector2(WW + 40.0, me.y), Vector2(me.x, -40.0), Vector2(me.x, WH + 40.0), Vector2(-40.0, me.y),
+				Vector2(WW + 40.0, 60.0), Vector2(WW + 40.0, WH - 60.0), Vector2(60.0, -40.0), Vector2(60.0, WH + 40.0)]:
+			if not seen.has_point(p) and p.distance_to(me) > 400.0 and (target == null or p.distance_to(target.position) > 520.0) \
+					and (terrain == null or terrain.los(p, me)):
+				spots.append(p)
+	var angles := spots.map(func(p: Vector2) -> float: return (p - me).angle())
+	var out: Array[Vector2] = []
+	for i in CL.spread(angles, count, deg_to_rad(35.0)):
+		out.append(spots[i])
+	while out.size() < count:   # a map with one way in: they come one behind the other
+		out.append(out[out.size() % maxi(1, out.size())])
+	return out
+
+
+## Waves that may be shaped and brought near: they walk in over open ground, and no rule decides where from.
+func _free_entry() -> bool:
+	return not tide_mode and not line_rule and not _ambush() and not (rule != null and rule.has_method("entry_point"))
+
+
+## From an entry of the map along the way they would walk anyway (round walls, through gates) to just outside the picture.
+## Worked out once for a squad, not while it walks.
+func _march_in(from: Vector2, margin := CL.MARCH_VIEW) -> Vector2:
+	if not _free_entry():
+		return from
+	var near := view_rect().grow(margin)
+	var me := player.position
+	var at := from
+	var open := terrain == null
+	for i in 60:
+		if near.has_point(at) or at.distance_squared_to(me) < CL.MARCH_NEAR * CL.MARCH_NEAR \
+				or (target != null and at.distance_squared_to(target.position) < CL.MARCH_NEAR * CL.MARCH_NEAR):
+			break
+		open = open or terrain.los(at, me)   # from here on the way is straight
+		at += (at.direction_to(me) if open else terrain.path_dir(at, me)) * 40.0
+	return terrain.push_out(at, 30.0) if terrain != null and at != from else at
 
 
 ## These waves stay in one body: the first wave of the first battle, and rules that ambush a whole column or fleet.
@@ -1894,15 +2215,22 @@ func _ambush() -> bool:
 	return str(mode.get("rule", "")) in ["chi_lang", "rach_gam"]
 
 
+func _episode_index() -> int:
+	for i in Data.episodes.size():
+		if str(Data.episodes[i]["id"]) == str(ep.get("id", "")):
+			return i
+	return 0
+
+
 func _first_battle() -> bool:
 	return str(ep.get("id", "")) == str(Data.episodes[0]["id"])
 
 
-func _announce_part(at: Vector2) -> void:
-	entry_mark = at
+func _announce_part(at: Vector2, all: Array[Vector2] = []) -> void:
+	entry_marks = all if not all.is_empty() else ([at] as Array[Vector2])
 	entry_mark_t = 2.5
 	if not bot:
-		_announce_entry(at)
+		_announce_entry(at, all)
 
 
 func _second_entry(first: Vector2) -> Vector2:
@@ -1945,8 +2273,8 @@ func _check_end(_delta: float) -> void:
 func _move_input() -> Vector2:
 	if bot:
 		return _bot_move()
-	var v := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	if touch and touch.get("move_vec") != null and (touch.get("move_vec") as Vector2).length() > 0.1:
+	var v := steer.read()
+	if touch and touch.get("move_vec") != null and (touch.get("move_vec") as Vector2).length() > 0.05:
 		v = touch.get("move_vec")
 	return v
 
@@ -1963,15 +2291,74 @@ func _aim_dir() -> Vector2:
 	var joy := Vector2(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X), Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y))
 	if joy.length() > 0.4:
 		return joy.normalized()
-	# gamepad players are auto-aimed only while the gamepad is what they are using (two players: always, P2 may be typing)
-	if touch or auto_attack or enemies.size() > 0 and (pad_last or coop != null) and Input.get_connected_joypads().size() > 0:
-		var n := _nearest_enemy(player.position)
-		if n:
-			return (n.position - player.position).normalized()
-	var m := get_global_mouse_position() - player.position
-	if m.length() < 4.0:
-		return Vector2.RIGHT.rotated(player.heading)
-	return m.normalized()
+	if _aims_by_mouse():
+		var m := get_global_mouse_position() - player.position
+		if m.length() >= 4.0:
+			return m.normalized()
+	else:
+		var e := _assist_target()
+		if e:
+			return (e.position - player.position).normalized()
+	return _facing()
+
+
+const AIM_MS := 1200          # a mouse that moved this recently still aims for the attack key
+const AIM_PX := 24.0          # ... if it was a movement, not a knock against the table
+const AIM_KEEP := 0.65        # the target in hand counts as this much nearer than it is
+
+
+func _note_aim(event: InputEvent) -> void:
+	# a finger is no mouse, and the click on a card or a menu aims at nobody
+	if state != "play" or not (event is InputEventMouse) or event.device == InputEvent.DEVICE_ID_EMULATION:
+		return
+	var now := Time.get_ticks_msec()
+	if event is InputEventMouseButton:
+		if event.pressed:
+			_aim_ms = now
+	elif event is InputEventMouseMotion:
+		_aim_px = (_aim_px if now - _aim_last < 250 else 0.0) + (event as InputEventMouseMotion).relative.length()
+		_aim_last = now
+		if _aim_px >= AIM_PX:
+			_aim_ms = now
+
+
+## The cursor aims for whoever uses the mouse: its button is down, or it has just been moved. A key, a gamepad button, the
+## touch button and auto-attack are aimed at an enemy instead (_assist_target).
+func _aims_by_mouse() -> bool:
+	if touch or auto_attack:
+		return false
+	if (pad_last or coop != null) and Input.get_connected_joypads().size() > 0:
+		return false
+	return Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) or Time.get_ticks_msec() - _aim_ms < AIM_MS
+
+
+func _facing() -> Vector2:
+	return _way if _way_age < 0.25 else Vector2.RIGHT.rotated(player.heading)
+
+
+## Nearest enemy, one ahead of the hero counting as nearer than one behind him. The same one is kept until another is clearly
+## better, so the aim does not flicker between two. With a blade, whoever stands within its reach comes first: a stroke at
+## somebody out of reach, with another one beside the hero, hits nobody.
+func _assist_target() -> Unit:
+	var front := _facing()
+	var reach: float = 105.0 * float(mods["melee_r"]) if WEAPONS[weapon]["melee"] else INF
+	var best: Unit = null
+	var least := INF
+	for e: Unit in enemies:
+		if not is_instance_valid(e) or (fog and e.fog_alpha < 0.5):
+			continue
+		var off := e.position - player.position
+		var far := off.length()
+		var score := maxf(0.0, far - e.radius) * (1.3 - 0.3 * off.dot(front) / maxf(far, 1.0))
+		if e == _aim_at:
+			score *= AIM_KEEP
+		if far >= reach + e.radius:
+			score += 10000.0
+		if score < least:
+			least = score
+			best = e
+	_aim_at = best
+	return best
 
 
 func _nearest_enemy(p: Vector2) -> Unit:
@@ -2022,9 +2409,16 @@ func _update_player(delta: float) -> void:
 	elif Input.is_action_just_pressed("cmd_charge"):
 		_command("charge")
 	var mv := _move_input()
+	_way_age += delta
+	if mv.length() > 0.2:
+		_way = mv.normalized()
+		_way_age = 0.0
 	var spd: float = player.speed * float(mods["speed"]) * (1.25 if haste_t > 0.0 else 1.0)
 	if terrain and dash_t <= 0.0:
 		spd *= terrain.speed_mul(player.position)
+	if sp_t <= 0.0 and dash_t <= 0.0:
+		player.immune_t = maxf(0.0, player.immune_t - delta)
+		_dash_input(delta, mv)
 	if sp_t > 0.0:
 		_update_lunge(delta)
 	elif dash_t > 0.0:
@@ -2038,46 +2432,25 @@ func _update_player(delta: float) -> void:
 			dash_window = CL.DASH_WINDOW
 			_hook("on_dash_end")
 	else:
-		# snappy, frame-rate independent acceleration; stopping is quicker than starting
-		if mv.length() > 0.1:
-			player.vel = player.vel.move_toward(mv * spd, 2600.0 * delta)
-		else:
-			player.vel = player.vel.move_toward(Vector2.ZERO, 3400.0 * delta)
-		player.immune_t = maxf(0.0, player.immune_t - delta)
-		if Input.is_action_just_pressed("dash") or (touch and touch.get("dash_pressed") == true):
-			dash_buf = 0.15
-		dash_buf = maxf(0.0, dash_buf - delta)
-		if bot and dash_cd_t <= 0.0:
-			var bn := _nearest_enemy(player.position)
-			if bn and bn.position.distance_to(player.position) < bn.radius + 70.0:
-				dash_buf = 0.15
-			var crowd := 0
-			for ce: Unit in enemies:  # surrounded: dash out
-				if ce.position.distance_to(player.position) < ce.radius + 110.0:
-					crowd += 1
-			if crowd >= 2:
-				dash_buf = 0.15
-		if dash_buf > 0.0 and dash_cd_t <= 0.0:
-			dash_buf = 0.0
-			dodged = false
-			var dd := mv if mv.length() > 0.2 else Vector2.RIGHT.rotated(player.heading)
-			dash_dir = dd.normalized()
-			dash_t = 0.2
-			dash_cd_t = 1.1 * float(mods["dash_cd"])
-			Sfx.play("dash")
-			Fx.shake(2.0)
-			_hook("on_dash", [player.position, dash_dir])
+		player.vel = Steer.velocity(player.vel, mv * spd if mv.length() > 0.05 else Vector2.ZERO, spd, not land, delta)
 	if touch:
 		touch.set("dash_pressed", false)
+	var from := player.position
+	var at := from
 	if sp_t <= 0.0:
-		player.position += player.vel * delta
+		at += player.vel * delta
 	if terrain:
-		player.position = terrain.push_out(player.position, player.radius * 0.8)
+		var free := at
+		at = terrain.push_out(at, player.radius * 0.8)
+		if at != free and dash_t <= 0.0 and sp_t <= 0.0:
+			at = steer.slip(terrain, from, at, mv * spd, player.radius * 0.8, delta)
+	player.position = at
 	_clamp_to_water(player)
 	if player.vel.length() > 20.0:
-		player.heading = lerp_angle(player.heading, player.vel.angle(), clampf(delta * 12.0, 0.0, 1.0))
+		player.heading = lerp_angle(player.heading, player.vel.angle(), 1.0 - exp(-20.0 * delta))
 	# attack
-	var mouse_atk := Input.is_action_pressed("attack") and not (get_viewport().gui_get_hovered_control() is Button)
+	# a click on a button of the HUD is no attack; the attack key is one wherever the pointer rests
+	var mouse_atk := Input.is_action_pressed("attack") and not (Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and get_viewport().gui_get_hovered_control() is Button)
 	var attacking: bool = (bot and enemies.size() > 0 and not (bot_passive and phase != "ebb")) or mouse_atk or (touch != null and touch.get("attack_down") == true)
 	if auto_attack and not attacking and tut != 1:
 		var ne := _nearest_enemy(player.position)
@@ -2106,6 +2479,32 @@ func _update_player(delta: float) -> void:
 		touch.set("stake_pressed", false)
 	if want_stake and tide_mode and stake_cd <= 0.0 and _seal_t <= 0.0:
 		_place_stake()
+
+
+## A dash goes where the keys point, else where they pointed a moment ago, else ahead.
+func _dash_input(delta: float, mv: Vector2) -> void:
+	if Input.is_action_just_pressed("dash") or (touch and touch.get("dash_pressed") == true):
+		dash_buf = 0.15
+	dash_buf = maxf(0.0, dash_buf - delta)
+	if bot and dash_cd_t <= 0.0:
+		var bn := _nearest_enemy(player.position)
+		if bn and bn.position.distance_to(player.position) < bn.radius + 70.0:
+			dash_buf = 0.15
+		var crowd := 0
+		for ce: Unit in enemies:  # surrounded: dash out
+			if ce.position.distance_to(player.position) < ce.radius + 110.0:
+				crowd += 1
+		if crowd >= 2:
+			dash_buf = 0.15
+	if dash_buf > 0.0 and dash_cd_t <= 0.0:
+		dash_buf = 0.0
+		dodged = false
+		dash_dir = mv.normalized() if mv.length() > 0.2 else _facing()
+		dash_t = 0.2 + delta   # it moves in this very step, and still protects for the full 0.2 s
+		dash_cd_t = 1.1 * float(mods["dash_cd"])
+		Sfx.play("dash")
+		Fx.shake(2.0)
+		_hook("on_dash", [player.position, dash_dir])
 
 
 func _player_attack(strike := false) -> void:
@@ -2163,6 +2562,7 @@ func _player_attack(strike := false) -> void:
 	else:
 		Sfx.play("shoot", 0.7, (1.0 if weapon == "cung" else 0.8) * (0.75 if fin else 1.0))
 		var amb_shot := _can_ambush()
+		var tone: Color = _boon("shot_color", Color(0.95, 0.68, 0.1), [Color(0.95, 0.68, 0.1)]) if fin else Color.WHITE
 		var n := 1 + int(mods["multishot"])
 		var spread := deg_to_rad(9.0)
 		for i in n:
@@ -2173,7 +2573,7 @@ func _player_attack(strike := false) -> void:
 			p.pierce = int(w["pierce"]) + int(mods["pierce"]) + (int(f["pierce"]) if fin else 0)
 			p.length = float(f["length"]) if fin else (34.0 if weapon == "cung" else 52.0)
 			if fin:
-				p.color = Color(0.95, 0.68, 0.1)
+				p.color = tone
 
 
 func _hero_proj(dir: Vector2, spd: float, dmg: float, info: Dictionary) -> Proj:
@@ -2204,8 +2604,8 @@ func _gain_meter(amount: float) -> void:
 	meter = CL.meter_add(meter, amount * float(_boon("meter_mul", 1.0)))
 	if not was and CL.meter_full(meter):
 		Sfx.play("special_ready")
-	if not was and CL.meter_full(meter) and not bot and Fx.main != null and Save.mark_seen("tip_special"):
-		Fx.main.toast(Loc.t("cmb_tip_special_t" if hud_touchy else "cmb_tip_special"), UI.GREEN)
+	if not was and CL.meter_full(meter) and not bot and not hud_touchy and Fx.main != null and Save.mark_seen("tip_special"):
+		Fx.main.toast(Loc.t("cmb_tip_special").replace("{key}", _special_key()), UI.GREEN)   # a thumb button lights up by itself
 
 
 ## Auto-attack players and the test bot: fire when at least three enemies, or a boss, are in reach.
@@ -2336,10 +2736,15 @@ func _bank_bot() -> float:
 
 
 # ---------------------------------------------------------------- enemies
-func _announce_entry(at: Vector2) -> void:
-	var d := at - player.position
-	var key := ("dir_e" if d.x > 0.0 else "dir_w") if absf(d.x) >= absf(d.y) else ("dir_s" if d.y > 0.0 else "dir_n")
-	Fx.main.toast(Loc.t("enemy_from") % Loc.t(key), UI.RED)
+## One horn; the arrows at the edge and the blinking minimap show where. The sentence is for screen readers only.
+func _announce_entry(at: Vector2, all: Array[Vector2] = []) -> void:
+	var from: Array[String] = []
+	for p: Vector2 in (all if not all.is_empty() else [at]):
+		var d := p - player.position
+		var key := ("dir_e" if d.x > 0.0 else "dir_w") if absf(d.x) >= absf(d.y) else ("dir_s" if d.y > 0.0 else "dir_n")
+		if not from.has(Loc.t(key)):
+			from.append(Loc.t(key))
+	hud_tb.accessibility_description = Loc.t("enemy_from") % ", ".join(from)
 	Sfx.play("horn", 0.8, 0.9)
 
 
@@ -2382,6 +2787,8 @@ func _spawn(kind: String, at: Vector2 = Vector2.INF) -> void:
 		u.kind = "boss"
 		u.is_boss = true
 		u.max_hp = float(b.get("hp", 600.0)) * (1.0 + 0.15 * heat)
+		if diff != "easy" and not boss_only and _free_entry() and not _boss_owns(u):
+			u.max_hp *= CL.BOSS_NEAR_HP
 		u.hp = u.max_hp if boss_hp_saved < 0.0 else boss_hp_saved
 		u.speed = 80.0
 		u.radius = 62.0
@@ -2423,6 +2830,9 @@ func _spawn(kind: String, at: Vector2 = Vector2.INF) -> void:
 		u.tex = _enemy_tex(kind)
 		if kind == "archer":
 			u.tint = Color(1.0, 0.82, 0.82)
+	if kind == "heavy" and _tide_wave():
+		u.max_hp *= CL.SHIP_HP
+		u.hp = u.max_hp
 	if land:
 		# land levels have no tide/stakes advantage, so enemies are softer than on water
 		u.max_hp *= 0.8
@@ -2470,6 +2880,8 @@ func _spawn(kind: String, at: Vector2 = Vector2.INF) -> void:
 		u.position = Vector2(randf_range(180.0, W - 140.0), _bank_top() + 30.0)  # from the north bank
 	else:
 		u.position = Vector2(WW + 90, randf_range(_bank_top() + 80, _bank_bot() - 80))
+	if kind == "boss" and not boss_only:   # boss duels keep their old length: best times are recorded there
+		u.position = _march_in(u.position, CL.MARCH_VIEW + 70.0)   # a rule or the boss module may still move him (on_spawn)
 	u.heading = PI * 0.5 if line_rule else (u.position.direction_to(player.position).angle() if land else PI)
 	u.set_meta("group", group_id)
 	layer_units.add_child(u)
@@ -2490,7 +2902,8 @@ func _enemy_tex(kind: String) -> Texture2D:
 
 
 func _goal_for(e: Unit) -> Node2D:
-	if target and target.hp > 0.0 and (e.position.distance_to(target.position) < e.position.distance_to(player.position) * 1.4 or e.kind == "heavy"):
+	# light soldiers are after the hero unless the place is nearer; the others prefer the place
+	if target and target.hp > 0.0 and (e.position.distance_to(target.position) < e.position.distance_to(player.position) * (0.9 if e.kind == "light" else 1.4) or e.kind == "heavy"):
 		return target
 	if army:
 		var dp := e.position.distance_to(player.position)
@@ -2502,6 +2915,8 @@ func _goal_for(e: Unit) -> Node2D:
 	return player
 
 
+var _pounce_t := 0.0          # until the next light soldier may start a pounce
+var _camp_t := 0.0            # how long the hero has stood in one place
 var _flow_frame := -1         # frame of the last new flow field ...
 var _flow_key := 0            # ... and its key in terrain.flows
 
@@ -2540,9 +2955,18 @@ func _update_enemies(delta: float) -> void:
 	var wind_archers := 0  # attack tokens: only a few wind up at once
 	var wind_heavies := 0
 	var chargers := 0
+	_pounce_t = maxf(0.0, _pounce_t - delta)
+	var pouncers := 0   # and chargers: they share the tokens
+	var rush := diff != "easy" and not tide_mode and not line_rule
+	_camp_t = _camp_t + delta if player.vel.length_squared() < 1600.0 else 0.0
+	var camping := _camp_t > CL.CAMP_TIME and diff != "easy"
+	var pounces := CL.pounce_tokens(diff, cycle == 0 and _first_battle(), camping)
 	for u: Unit in enemies:
-		if u.foe == "charger":
+		if u.kind == "light" and u.foe == "":
+			pouncers += 1 if u.wind_t > 0.0 or u.lunge_t > 0.0 else 0
+		elif u.foe == "charger":
 			chargers += 1 if u.wind_t > 0.0 or u.lunge_t > 0.0 else 0
+			pouncers += 1 if u.wind_t > 0.0 or u.lunge_t > 0.0 else 0
 		elif u.wind_t > 0.0 and not u.has_meta("hazard"):  # a hazard boss is not an archer or a heavy
 			if u.wind_kind == "heavy":
 				wind_heavies += 1
@@ -2551,6 +2975,9 @@ func _update_enemies(delta: float) -> void:
 	var rule_steers: bool = rule != null and rule.has_method("enemy_desired")
 	var rule_slows: bool = rule != null and rule.has_method("enemy_speed_mul")
 	var big := WW > W or WH > H
+	var few: bool = enemies.size() <= CL.FEW_LEFT and terrain != null and not tide_mode and not line_rule and wave_queue.is_empty()
+	if not few and not _quiet.is_empty():
+		_quiet.clear()
 	for each in enemies.duplicate():
 		if not is_instance_valid(each):
 			continue
@@ -2629,7 +3056,36 @@ func _update_enemies(delta: float) -> void:
 						_start_wind(e, "charge", CL.CHARGE_WIND, goal.position)
 				"light":
 					e.ai_t += delta
+					if dist < CL.RUSH_FROM and rush:
+						spd *= CL.RUSH
 					desired = (dir + dir.orthogonal() * sin(e.ai_t * 3.0) * 0.45).normalized() * spd
+					if e.lunge_t > 0.0:
+						e.lunge_t -= delta
+						if e.lunge_t <= 0.0:
+							e.lunge_t = 0.0
+							e.recover_t = CL.POUNCE_RECOVER
+					elif e.recover_t > 0.0:
+						e.recover_t -= delta
+					elif e.wind_t > 0.0:
+						e.wind_t -= delta
+						if e.wind_t > CL.AIM_LOCK:
+							e.aim_at = _prey(e).position
+						elif e.wind_t <= 0.0:
+							e.wind_t = 0.0
+							e.charge_dir = (e.aim_at - e.position).normalized()
+							e.lunge_t = CL.POUNCE_TIME
+							Sfx.play("dash", 0.5, 1.25)
+					elif pouncers < pounces and (_pounce_t <= 0.0 or camping) and e.slam_cd <= 0.0 and e.spawn_t <= 0.0 and not routing and not e.retreating and not line_rule and not unseen:
+						var prey := _prey(e)   # the hero, even for one on his way to an ally or the defended place
+						if e.position.distance_squared_to(prey.position) < CL.POUNCE_REACH * CL.POUNCE_REACH and prey.get("hp") > 0.0 \
+								and (terrain == null or terrain.los(e.position, prey.position)):
+							pouncers += 1
+							_pounce_t = float(CL.POUNCE_GAP.get(diff, 1.2))
+							var warn := CL.pounce_wind(diff)
+							e.slam_cd = warn + CL.POUNCE_TIME + CL.POUNCE_RECOVER + (CL.POUNCE_COOLDOWN if not camping else CL.CAMP_COOLDOWN)
+							e.lunge_v = CL.POUNCE_SPEED
+							e.lunge_len = CL.POUNCE_SPEED * CL.POUNCE_TIME
+							_start_wind(e, "charge", warn, prey.position)
 				"archer":
 					if dist > 340.0:
 						desired = dir * spd
@@ -2679,8 +3135,8 @@ func _update_enemies(delta: float) -> void:
 			if rule_steers:
 				desired = rule.enemy_desired(e, desired, delta)
 			if e.lunge_t > 0.0:
-				desired = e.charge_dir * CL.CHARGE_SPEED  # past squads and rules: the warned line is kept
-			elif (e.kind == "heavy" or e.foe == "charger") and (e.wind_t > 0.0 or e.recover_t > 0.0):
+				desired = e.charge_dir * e.lunge_v  # past squads and rules: the warned line is kept
+			elif (e.kind == "heavy" or (e.kind == "light" and e.foe != "shield")) and (e.wind_t > 0.0 or e.recover_t > 0.0):
 				desired = Vector2.ZERO  # planted while winding up and recovering
 				e.vel = Vector2.ZERO
 		if tide_mode and not land and phase == "ebb" and e.draft > 0.0 and tide < e.draft + 0.06 and not e.is_stuck() \
@@ -2689,8 +3145,11 @@ func _update_enemies(delta: float) -> void:
 				e.retreating = true
 				if e.is_boss:
 					_float_text(e.position, Loc.t("retreat"), UI.INDIGO)
+		if e.kind == "heavy" and phase in ["rise", "high"] and _tide_wave() and e.position.x > player.position.x + CL.FLOOD_FROM:
+			desired *= CL.FLOOD   # the rising water carries the big ships in
 		if e.retreating and not e.is_stuck() and e.charge_t <= 0.0:
-			desired = Vector2(e.speed * 1.15, 0.0)
+			var snag := _stake_ahead(e) if _tide_wave() and e.immune_t <= 0.0 else null
+			desired = (e.position.direction_to(snag.position) if snag != null else Vector2.RIGHT) * e.speed * (CL.EBB_PULL if snag != null else 1.15)
 		if (owned and not e.is_stuck()) or e.lunge_t > 0.0:
 			e.vel = desired
 		elif e.charge_t <= 0.0 or e.charge_t >= 0.7:
@@ -2700,6 +3159,9 @@ func _update_enemies(delta: float) -> void:
 		var leaping: bool = e.is_boss and not owned and _boss_leap(e, delta, dist, desired)
 		if leaping:  # no progress for a while: break straight through whatever is in the way
 			e.vel = to / maxf(dist, 0.001) * e.speed * 1.6 * float(dm["speed"])
+		elif few and not routing and _comes_out(e, delta):
+			leaping = true
+			e.vel = e.position.direction_to(player.position) * e.speed * 1.3 * float(dm["speed"])
 		var walking: bool = terrain != null and (owned or not e.is_boss) and not routing and not e.retreating and not e.is_stuck() and e.lunge_t <= 0.0 \
 				and desired.length_squared() > 400.0 and desired.dot(dir) > 0.0
 		var wading := _wade(e, delta, dist, walking)
@@ -2713,7 +3175,10 @@ func _update_enemies(delta: float) -> void:
 		if slow_t > 0.0:
 			smul *= 0.6 if e.is_boss else 0.45
 		var pos_before: Vector2 = e.position
-		e.position += (e.vel * smul + e.knock) * delta
+		if e.lunge_t > 0.0 or (e.wind_t > 0.0 and e.kind == "light"):   # planted or in the leap: a plain arrow does not push him off the line
+			e.position += e.vel * smul * delta
+		else:
+			e.position += (e.vel * smul + e.knock) * delta
 		if terrain and not routing and not leaping and not wading:
 			e.position = terrain.push_out(e.position, e.radius * 0.8)
 		if not routing and not owned and not leaping and not wading and not e.is_stuck() and not e.retreating and dist > 120.0 and desired.length() > 20.0 and e.charge_t <= 0.0 and e.lunge_t <= 0.0:
@@ -2752,7 +3217,7 @@ func _update_enemies(delta: float) -> void:
 			continue
 		# contact with player
 		if player.position.distance_to(e.position) < player.radius + e.radius * 0.8 and e.spawn_t <= 0.0:
-			_hurt_player(e.contact_dmg * (CL.CHARGE_HIT if e.lunge_t > 0.0 else 1.0) * float(dm["damage"]) * (HELPER_DMG if helper else 1.0), e)
+			_hurt_player(e.contact_dmg * _lunge_hit(e) * float(dm["damage"]) * (HELPER_DMG if helper else 1.0), e)
 			if e.charge_t > 0.0:
 				e.charge_t = 0.0
 		if coop:
@@ -2797,6 +3262,19 @@ func _update_enemies(delta: float) -> void:
 
 var _sep_p := PackedVector2Array()   # places and sizes for the separation above (pairs: too many to ask every unit)
 var _sep_r := PackedFloat64Array()
+
+
+## Whom a light soldier pounces at: the hero, or the nearer of two.
+func _prey(_e: Unit) -> Node2D:
+	return coop.pick_goal(_e) if coop else player
+
+
+func _lunge_hit(e: Unit) -> float:
+	if e.lunge_t <= 0.0:
+		return 1.0
+	if e.foe == "charger":
+		return CL.CHARGE_HIT
+	return (CL.POUNCE_HIT if land else CL.POUNCE_HIT_WATER) / light_dmg_mul   # few may pounce at once: a full blow
 
 
 ## True while a boss that could not get closer to its goal is leaping over the walls. Keeps every run finishable.
@@ -3058,7 +3536,9 @@ func _damage_enemy(e: Unit, dmg: float, from_ally := false, amb := false, info: 
 	if not e.is_stuck() and e.armor > 0.0:
 		d *= (1.0 - e.armor)
 		_first_event("first_armor")
-	if e.foe == "charger" and e.recover_t > 0.0:
+	if src == "arrow" and e.kind == "heavy" and not stakes.is_empty() and _tide_wave():
+		d *= CL.FLOAT_MUL   # afloat with all its men: the stakes are the quick way
+	if e.is_open():
 		d *= CL.RECOVER_MUL
 	elif e.foe == "shield" and e.guard_t <= 0.0 and not from_ally and not e.is_stuck():
 		if from_dir == Vector2.ZERO:
@@ -3111,7 +3591,7 @@ func _mark_hit(e: Unit, d: float, info: Dictionary, from_dir: Vector2, amb: bool
 		var kind := HitFx.HIT
 		if finisher or amb or bool(info.get("dash_strike", false)):
 			kind = HitFx.FINISHER
-		elif e.is_stuck() or bool(info.get("counter", false)) or (e.foe == "charger" and e.recover_t > 0.0):
+		elif e.is_stuck() or bool(info.get("counter", false)) or e.is_open():
 			kind = HitFx.WEAK
 		hitfx.number(e.get_instance_id(), e.position + Vector2(0, -e.radius), d, kind)
 	if e.is_boss:
@@ -3124,8 +3604,8 @@ func _add_combo() -> void:
 	best_combo = maxi(best_combo, combo)
 	if combo % 10 == 0:
 		run_merit += 2
-		hitfx.star(player.position + Vector2(0, -90), 44.0)   # behind the words, clear of the hero
-		_float_text(player.position + Vector2(-40, -60), Loc.t("combo_bonus") % combo, Color(1.0, 0.94, 0.45), true)  # over blue water
+		hitfx.star(player.position + Vector2(0, -90), 44.0)   # clear of the hero; the counter under him swells (_draw_combo)
+		_combo_pop = 1.0
 		Sfx.play("upgrade", 0.6, 1.3)
 	_hook("on_combo", [combo])
 
@@ -3159,10 +3639,11 @@ func _kill(e: Unit, from_ally := false) -> void:
 		var big: bool = e.kind == "heavy"
 		hitfx.blot(e.position, 30.0 if big else 22.0)
 		hitfx.chips(e.position, e.knock, UI.PAPER_LIGHT if land else UI.WASH_INDIGO, 8 if big else 5)
-	_float_text(e.position, "+%d" % m, UI.GOLD)
+	if e.kind != "light":   # the counter jumps for every kill; a number only for a big one
+		_float_text(e.position, "+%d" % m, UI.GOLD)
 	if helper and not e.is_boss and randf() < 0.2 and player.hp < player.max_hp:  # more healing drops
 		player.hp = minf(player.max_hp, player.hp + 7.0)
-		_float_text(player.position + Vector2(0, -26), Loc.t("helper_heal") % 7, UI.GREEN)
+		_float_text(player.position + Vector2(0, -26), "+7", UI.GREEN)
 	if e.is_stuck():
 		stuck_kills += 1
 	if e.is_boss:
@@ -3175,6 +3656,8 @@ func _kill(e: Unit, from_ally := false) -> void:
 	if squads:
 		squads.on_kill(e)
 	_hook("on_kill", [e, from_ally])
+	if drops != null and not from_ally:
+		drops.on_kill(e)
 	_remove_enemy(e, true)
 
 
@@ -3229,13 +3712,36 @@ func _remove_enemy(e: Unit, _killed: bool) -> void:
 		e.queue_free()
 
 
+var _quiet: Dictionary = {}   # the last few enemies: instance id -> [health, seconds without a scratch]
+
+
+## The last few of a wave may end up behind a rock, busy with an ally, where no shot of the hero reaches them, and the
+## wave would never end. After a while without a scratch such a man comes straight out into the hero's sight.
+func _comes_out(e: Unit, delta: float) -> bool:
+	if e.is_boss and e.hp >= e.max_hp:   # some commanders wait in their fort until the hero comes
+		return false
+	var id := e.get_instance_id()
+	var q: Array = _quiet.get(id, [e.hp, 0.0])
+	q = [e.hp, 0.0] if e.hp < float(q[0]) else [q[0], float(q[1]) + delta]
+	_quiet[id] = q
+	if float(q[1]) < CL.QUIET_TIME or e.is_stuck() or e.retreating or e.wind_t > 0.0 or e.lunge_t > 0.0 or e.charge_t > 0.0 \
+			or (_boss_owns(e) and str(bossctl.get("state")) != "idle"):
+		return false
+	return not terrain.los(player.position, e.position)
+
+
 ## An ordinary soldier can be pinned between a rock and the bank (the path grid is coarser than a big man). After
 ## 5 s of walking without getting anywhere it wades straight at its goal for a moment, through what is in the way.
 func _wade(e: Unit, delta: float, dist: float, walking: bool) -> bool:
 	if e.wade_t > 0.0:
 		e.wade_t -= delta
 		return walking
-	if not walking or dist < 250.0 or e.position.distance_squared_to(e.pin_at) > 8100.0:
+	var near := dist < 250.0
+	if e.is_boss:   # too wide for some gates: a commander held there stops to shoot now and then, or has an ally behind the wall
+		if not walking:
+			return false
+		near = near and terrain.los(e.position, _goal_for(e).position)
+	if not walking or near or e.position.distance_squared_to(e.pin_at) > 8100.0:
 		e.pin_at = e.position
 		e.pin_t = 0.0
 		return false
@@ -3281,13 +3787,20 @@ func _impale(e: Unit, s: Node2D) -> void:
 	if e.is_boss and _boss_owns(e):
 		e.stuck_t = float(_boss_q("stuck_time", e.stuck_t, [e, e.stuck_t]))
 	e.wind_t = 0.0
-	var sd := _clamp_boss_damage(e, 22.0 * float(mods["stake_dmg"]))
+	var sd := _clamp_boss_damage(e, (22.0 if e.is_boss else maxf(22.0, e.max_hp * CL.IMPALE_SHARE)) * float(mods["stake_dmg"]))
 	e.hp -= sd
 	e.flash = 1.0
 	Sfx.play("crack")
 	Fx.shake(9.0)
 	Fx.hitstop(0.08)
-	_particle(e.position, UI.GOLD, 14)
+	Sfx.play("splash", 0.9, 0.7)
+	hitfx.star(e.position, e.radius * 2.2)
+	hitfx.ring(e.position, e.radius, e.radius * 3.4)
+	hitfx.ring(s.position, 14.0, e.radius * 2.2, UI.PAPER_LIGHT)
+	hitfx.chips(e.position, Vector2.ZERO, UI.WASH_INDIGO, 10)   # water
+	hitfx.chips(s.position, Vector2.ZERO, UI.GOLD, 14)           # and broken planks
+	Haptics.good()
+	_gain_meter(float(CL.GAIN["impale"]))
 	_float_text(e.position, Loc.t("impaled"), UI.RED)
 	if e.is_boss:
 		hudfx.boss_hit()
@@ -3310,15 +3823,149 @@ func _first_event(ev: String) -> void:
 	if hints.has(ev):
 		var h: Dictionary = hints[ev]
 		if h.has("tip"):
-			Fx.main.toast((Loc.t("tip") + ": " if learn else "") + Loc.pick(h["tip"]), UI.GREEN)  # says how it really ended
+			keep_fact(Loc.pick(h["tip"]))  # says how it really was: read on the pause screen, after the wave or in the results
 		if h.has("codex"):
 			Save.unlock_codex(str(h["codex"]))
 
 
 # ---------------------------------------------------------------- fx
 ## Numbers, words and chips: every module calls these two; the marks themselves live in hit_fx.gd.
+static func _has_digit(text: String) -> bool:
+	for i in text.length():
+		var c := text.unicode_at(i)
+		if c >= 48 and c <= 57:
+			return true
+	return false
+
+
+## A word that names a trick or a good moment ("Ambush!") floats the first time only; later the star and the sound say
+## it. Numbers, and warnings in red, always show.
 func _float_text(pos: Vector2, text: String, color: Color, big := false) -> void:
+	if color != UI.RED and not _has_digit(text):
+		if _floated.has(text):
+			return
+		_floated[text] = true
 	hitfx.float_text(pos, text, color, big)
+
+
+# ---------------------------------------------------------------- what is said (docs: main.gd, "messages in a battle")
+## A fact, a legend's note or a longer rule, with its label. Never shown in the fight: it waits on the pause screen and
+## in the results, and with play and learn on the card after the wave.
+func keep_fact(text: String) -> void:
+	if text.strip_edges() == "" or facts_kept.has(text):
+		return
+	facts_kept.append(text)
+	if learn:
+		_facts_new.append(text)
+
+
+## How much the thing on screen matters (main.gd PRIO_*): the practice and a banner stand like an order.
+func say_prio() -> int:
+	if tut >= 0 or (banner != null and banner.visible):
+		return 2
+	if bark_t > 0.0:
+		return 2 if _line_age < LINE_HELD else 1   # only danger cuts a line that has just begun
+	return -1
+
+
+## Something more urgent takes the place.
+func clear_say() -> void:
+	bark_t = 0.0
+	if bark_panel != null:
+		bark_panel.visible = false
+	if banner != null:
+		banner.hide()   # hudfx takes the band away with it
+
+
+## One short spoken line. It waits for its turn like every other message (see _step_line).
+func say_line(who: String, name: String, text: String) -> void:
+	_line_next = {"who": who, "name": name, "text": text, "t": 0.0}
+	_step_line(0.0)
+
+
+func _step_line(delta: float) -> void:
+	if not _banner_next.is_empty() and state == "play" and int(Fx.main.slot_prio()) < 3:
+		_show_banner(_banner_next[0], _banner_next[1])
+	if _line_next.is_empty() or tut >= 0 or state not in ["play", "intro"]:
+		return
+	var toast_now := int(Fx.main.slot_prio()) if Fx.main != null and Fx.main.has_method("slot_prio") else -1
+	if toast_now >= 1 or (banner != null and banner.visible):
+		_line_next["t"] = float(_line_next["t"]) + delta
+		if float(_line_next["t"]) > LINE_WAIT:
+			_line_next = {}
+		return
+	if toast_now >= 0:
+		Fx.main.clear_battle_toasts()
+	bark_pic.texture = Fx.tex("p_" + str(_line_next["who"]))
+	bark_text.text = "[b]" + str(_line_next["name"]) + "[/b]\n" + str(_line_next["text"])
+	bark_panel.visible = true
+	_line_age = 0.0
+	bark_t = maxf(LINE_MIN, Say.words(str(_line_next["text"])) / 2.5)
+	_line_next = {}
+
+
+## Something earned: a picture and a number rise from the hero and fly to their counter. No words.
+func _gain(pic: String, n: int, to: Control) -> void:
+	if ui == null or n <= 0 or to == null:
+		return
+	var row := _hud_row(6)
+	row.add_child(HudSkin.picture(pic, 30.0) if HudSkin.has_picture(pic) else HudSkin.icon(pic, 30.0))
+	var l := UI.label("+%d" % n, 28, UI.GOLD_LIGHT, HORIZONTAL_ALIGNMENT_LEFT, false)
+	l.add_theme_font_override("font", UI.title_font())
+	l.add_theme_color_override("font_outline_color", UI.INK)
+	l.add_theme_constant_override("outline_size", 8)
+	row.add_child(l)
+	row.z_index = 1
+	ui.add_child(row)
+	HudSkin.flush()
+	var size := row.get_combined_minimum_size()
+	var side := -0.5 if pic != "coin" else 0.5   # health and merit rise side by side
+	var from := player.get_global_transform_with_canvas().origin + Vector2(size.x * (side - 0.5) + 14.0 * signf(side), -player.tex_h * 0.5 - 40.0)
+	from = from.clamp(Vector2(8.0, 120.0), Vector2(VW - size.x - 8.0, H - 60.0))
+	row.position = from
+	var tw := row.create_tween()
+	if Access.reduce_motion():
+		tw.tween_interval(1.2)
+	else:
+		row.pivot_offset = size * 0.5
+		row.scale = Vector2(0.4, 0.4)
+		tw.tween_property(row, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.parallel().tween_property(row, "position:y", from.y - 26.0, 0.25).set_ease(Tween.EASE_OUT)
+		tw.tween_interval(0.45)
+		tw.tween_method(func(k: float): row.position = Vector2(from.x, from.y - 26.0).lerp(to.get_global_rect().get_center() - size * 0.5, k * k), 0.0, 1.0, 0.38)
+		tw.parallel().tween_property(row, "scale", Vector2(0.6, 0.6), 0.38)
+	tw.tween_property(row, "modulate:a", 0.0, 0.1)
+	tw.tween_callback(row.queue_free)
+	tw.tween_callback(func(): _stamp(to, 1.25))
+
+
+## Health and merit given while a panel is open: they fly when it is gone.
+func _owe(hp: int, merit: int) -> void:
+	_gift = {"hp": int(_gift.get("hp", 0)) + hp, "merit": int(_gift.get("merit", 0)) + merit}
+
+
+## A panel over the fight (a card, a quiz, the upgrades) stands alone: the plates behind it are not there to be read.
+func _cover_hud(on: bool) -> void:
+	if on == not _covered.is_empty() or ui == null:
+		return
+	if not on:
+		for c in _covered:
+			if is_instance_valid(c):
+				c.visible = true
+		_covered.clear()
+		return
+	clear_say()
+	_line_next = {}
+	_banner_next = []
+	if Fx.main != null and Fx.main.has_method("clear_battle_toasts"):
+		Fx.main.clear_battle_toasts()
+	var parts: Array = [hud_top, hud_tb, hud_info, hud_pause, hud_map, ready_btn, touch]   # the commander's plate goes with him
+	if not hud_cmd.is_empty():
+		parts.append(hud_cmd[0].get_parent())
+	for c: Control in parts:
+		if c != null and c.visible:
+			c.visible = false
+			_covered.append(c)
 
 
 func _particle(pos: Vector2, color: Color, n: int) -> void:
@@ -3341,8 +3988,10 @@ func _update_fx(delta: float) -> void:
 			cam.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * Fx.shake_amount + cam_kick
 		else:
 			position = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * Fx.shake_amount + cam_kick
-	if bark_t > 0.0 and tut < 0:  # held back during the controls practice
+	_step_line(delta)
+	if bark_t > 0.0 and tut < 0:
 		bark_t -= delta
+		_line_age += delta
 		if bark_t <= 0.0:
 			bark_panel.visible = false
 	if bark_panel != null and bark_panel.visible:
@@ -3364,8 +4013,16 @@ func _draw() -> void:
 	if terrain and terrain.has_method("draw_ground") and terrain.draw_ground(self, bg):
 		var baked: Texture2D = terrain.ground_texture()  # the terrain painted its own ground for the big world
 		if baked != null:
-			draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, -1.0))   # the same ground, mirrored, above the top edge
-			draw_texture_rect_region(baked, Rect2(0, 0, WW, PAST), Rect2(0, 0, baked.get_width(), PAST * baked.get_height() / WH))
+			# the same ground, mirrored, above the top edge and (touch) past the edge on the side of the buttons
+			var px := Vector2(baked.get_width() / WW, baked.get_height() / WH)
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, -1.0))
+			draw_texture_rect_region(baked, Rect2(0, 0, WW, PAST), Rect2(0, 0, baked.get_width(), PAST * px.y))
+			if hud_touchy:
+				var x := 0.0 if Keymap.touch_left_handed() else WW - PAST
+				for up: float in [1.0, -1.0]:
+					var h := WH if up > 0.0 else PAST
+					draw_set_transform(Vector2(0.0 if x == 0.0 else WW * 2.0, 0.0), 0.0, Vector2(-1.0, up))
+					draw_texture_rect_region(baked, Rect2(x, 0, PAST, h), Rect2(x * px.x, 0, PAST * px.x, h * px.y))
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	elif bg:
 		# one picture over the whole world when it has its 16:9 shape (terrain layouts line up with the painted walls and
@@ -3507,7 +4164,7 @@ func _draw_banks(c: Node2D) -> void:
 ## Nine faint wave lines (nothing else in their layer moves faster than its 20 Hz).
 func _draw_waves(c: Node2D) -> void:
 	var tt := Time.get_ticks_msec() * 0.001
-	var x0 := -PAST if VW > WW else 0.0
+	var x0 := -PAST if VW > WW or hud_touchy else 0.0
 	var cols := int((WW - x0 * 2.0) / 40.0) + 2
 	_waves.resize(9 * (cols - 1) * 2)   # segment endpoints: nine lines as ONE draw_multiline (nine polylines were nine draws)
 	var n := 0
@@ -3557,11 +4214,39 @@ func _draw_spots(o: Node2D) -> void:
 		DrawKit.rect(o, Rect2(p + Vector2(25, -21), Vector2(8, 42)), Color(0.7, 0.17, 0.15))
 		for i in 3:
 			DrawKit.line(o, p + Vector2(-17, -8 + i * 8), p + Vector2(17, -8 + i * 8), Color(0.3, 0.2, 0.15, 0.7), 2.0)
+		if Save.d["seen"].has("scroll_picked"):
+			continue
 		var lp := p + Vector2(-80, -34)
 		var px := 24 if hud_touchy else 20
 		o.draw_string_outline(UI.FONT_STRONG, lp, Loc.t("scroll_found"), HORIZONTAL_ALIGNMENT_CENTER, 160, px, 6, UI.INK)
 		o.draw_string(UI.FONT_STRONG, lp, Loc.t("scroll_found"), HORIZONTAL_ALIGNMENT_CENTER, 160, px, UI.GOLD_LIGHT)
+	if _mark_midstream():
+		_draw_midstream(o)
 	_hook("draw_spot", [o])
+
+
+## Where stakes belong, painted on the water in the first low tide: the stretch the big ships sail through.
+func _mark_midstream() -> bool:
+	return tide_mode and phase == "prep" and cycle == 0 and state == "play" and not Data.episodes.is_empty()
+
+
+func _draw_midstream(o: Node2D) -> void:
+	var mid := (_bank_top() + _bank_bot()) * 0.5
+	var from := WW * 0.34
+	var wide := WW * 0.36
+	var tall := 74.0
+	var beat := 0.0 if Access.reduce_motion() else 0.5 + 0.5 * sin(time_total * 4.0)
+	DrawKit.rect(o, Rect2(from, mid - tall, wide, tall * 2.0), Color(UI.GOLD, 0.10 + 0.06 * beat))
+	var dash := 34.0
+	var n := int(wide / dash)
+	for i in n:
+		if i % 2 == 0:
+			for y: float in [mid - tall, mid + tall]:
+				DrawKit.rect(o, Rect2(from + i * dash, y - 2.5, dash, 5.0), Color(UI.GOLD_LIGHT, 0.55 + 0.35 * beat))
+	for i in 5:   # ghosts of stakes to come
+		var at := Vector2(from + wide * (0.1 + 0.2 * i), mid + (26.0 if i % 2 == 0 else -26.0))
+		if not stakes.any(func(s): return s.position.distance_to(at) < 60.0):
+			HudSkin.draw_sprite(o, "i_stake", Rect2(at - Vector2(20, 20), Vector2(40, 40)), Color(1, 1, 1, 0.35 + 0.25 * beat))
 
 
 func _draw_near(o: Node2D) -> void:
@@ -3571,7 +4256,25 @@ func _draw_near(o: Node2D) -> void:
 		_draw_combo(o)
 	else:
 		_combo_n = combo
+	if tut >= 0 and not hud_touchy:
+		_draw_practice(o)
 	_hook("draw_near", [o])
+
+
+## Arrows round the hero show what the practice asks for: any way (move), at the enemy (hit), forward (dash).
+func _draw_practice(o: Node2D) -> void:
+	var beat := 0.5 if Access.reduce_motion() else fmod(Time.get_ticks_msec() * 0.0012, 1.0)
+	var ways: Array[Vector2] = [Vector2.UP, Vector2.LEFT, Vector2.DOWN, Vector2.RIGHT]
+	if tut > 0:
+		ways = [_aim_dir() if tut == 1 else Vector2.from_angle(player.heading)]
+	for d in ways:
+		for i in (1 if tut < 2 else 3):
+			var at := player.position + d * (player.radius + 34.0 + 16.0 * beat + 20.0 * i)
+			var s := 17.0
+			var side := d.orthogonal() * s
+			var a := 1.0 - 0.35 * beat
+			DrawKit.tri_q(o, at + d * (s + 5.0), at - d * 6.0 + side * 1.4, at - d * 6.0 - side * 1.4, Color(UI.INK, a))
+			DrawKit.tri_q(o, at + d * s, at - d * 3.0 + side, at - d * 3.0 - side, Color(UI.GOLD_LIGHT, a))
 
 
 func _draw_edge(o: Node2D) -> void:
@@ -3594,37 +4297,50 @@ func _draw_edge(o: Node2D) -> void:
 			DrawKit.tri_q(o, ap + dirn * (sz + 7.0), ap - dirn * (sz * 0.6 + 4.0) + wing * 1.45, ap - dirn * (sz * 0.6 + 4.0) - wing * 1.45, UI.INK)
 			DrawKit.tri_q(o, ap + dirn * sz, ap - dirn * sz * 0.6 + wing, ap - dirn * sz * 0.6 - wing, col)
 	if entry_mark_t > 0.0:
-		_draw_entry_mark(o, view)
+		for at in entry_marks:
+			_draw_entry_mark(o, view, at)
 	_hook("draw_edge", [o])
 
 
 ## The combo under the hero: a step bigger every ten blows, over a bar of the time left to keep it.
 func _draw_combo(o: Node2D) -> void:
-	var size := 26 + 4 * mini(combo / 10, 3)
+	_combo_pop = 0.0 if Access.reduce_motion() else maxf(0.0, _combo_pop - 0.12)   # painted 20 times a second
+	var size := 26 + 4 * mini(combo / 10, 3) + int(16.0 * _combo_pop)
 	var f := UI.title_font()
-	if combo != _combo_n:
+	if combo != _combo_n or _combo_pop > 0.0 or size != _combo_px:
 		_combo_n = combo
+		_combo_px = size
 		_combo_text = "x%d" % combo
 		_combo_w = f.get_string_size(_combo_text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 	var a := minf(1.0, combo_t)
 	var at := player.position + Vector2(-_combo_w * 0.5, player.radius + 22.0 + size * 0.85)
 	o.draw_string_outline(f, at, _combo_text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 8, Color(UI.INK, a))
-	o.draw_string(f, at, _combo_text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(UI.GOLD_LIGHT, a))
+	o.draw_string(f, at, _combo_text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(UI.GOLD_LIGHT.lerp(Color.WHITE, _combo_pop), a))
 	var bar := Rect2(player.position.x - 24.0, at.y + 8.0, 48.0, 5.0)
 	DrawKit.rect_q(o, bar.grow(2.0), Color(UI.INK, 0.8 * a))
 	DrawKit.rect_q(o, Rect2(bar.position, Vector2(48.0 * clampf(combo_t / 1.8, 0.0, 1.0), 5.0)), Color(UI.GOLD, a))
 
 
-## A big arrow where a new part of the wave marches in (at the screen edge while the place is off screen).
-func _draw_entry_mark(o: Node2D, view: Rect2) -> void:
-	var inner := view.grow(-70.0)
-	var at := entry_mark.clamp(inner.position, inner.end)
-	var dirn := (entry_mark - view.get_center()).normalized()
+## Where a new part of the wave marches in: an enemy's face on a red seal with an arrow (at the screen edge while the
+## place is off screen). It stands there for as long as entry_mark_t runs.
+func _draw_entry_mark(o: Node2D, view: Rect2, place: Vector2) -> void:
+	var inner := view.grow(-78.0)
+	var at := place.clamp(inner.position, inner.end)
+	var dirn := (place - view.get_center()).normalized()
 	at = _clear_of_hud(at - view.position, dirn) + view.position
 	var side := dirn.orthogonal()
-	var sz := 30.0 if Access.reduce_motion() else 30.0 + 5.0 * sin(time_total * 8.0)
-	DrawKit.tri_q(o, at + dirn * (sz + 7.0), at - dirn * (sz * 0.6 + 5.0) + side * (sz * 0.8 + 6.0), at - dirn * (sz * 0.6 + 5.0) - side * (sz * 0.8 + 6.0), Color(0.1, 0.05, 0.02, 0.85))
-	DrawKit.tri_q(o, at + dirn * sz, at - dirn * sz * 0.6 + side * sz * 0.8, at - dirn * sz * 0.6 - side * sz * 0.8, Color(0.9, 0.15, 0.1, 0.95))
+	var k := 1.0 if Access.reduce_motion() else 1.0 + 0.12 * sin(time_total * 8.0)
+	var red: Color = Pal.pick("bad", UI.RED)
+	var r := 34.0 * k
+	var tip := at + dirn * (r + 30.0 * k)
+	var root := at + dirn * (r * 0.55)
+	DrawKit.tri_q(o, tip + dirn * 9.0, root + side * (r * 0.92 + 5.0), root - side * (r * 0.92 + 5.0), UI.INK)
+	DrawKit.tri_q(o, tip, root + side * r * 0.86, root - side * r * 0.86, red)
+	DrawKit.disc(o, at, r + 4.0, UI.INK)
+	DrawKit.disc(o, at, r, red)
+	DrawKit.circle_line(o, at, r - 4.0, UI.GOLD_LIGHT, 2.5, 32)
+	var h := 23.0 * k
+	HudSkin.draw_sprite(o, "i_foe", Rect2(at - Vector2(h, h), Vector2(h, h) * 2.0))
 
 
 ## An edge arrow under a plate or a button tells nothing: it slides in towards the middle until it is free.
@@ -3644,7 +4360,7 @@ func _clear_of_hud(p: Vector2, dirn: Vector2) -> Vector2:
 ## Where the HUD stands now, with room for an arrow around it (10 times a second).
 func _note_hud_rects() -> void:
 	_hud_rects.clear()
-	var parts: Array = [hud_top, hud_tb, hud_info, hud_pause, hud_map, hud_hint_plate, hudfx.plate]
+	var parts: Array = [hud_top, hud_tb, hud_info, hud_pause, hud_map, hudfx.plate]
 	if not hud_cmd.is_empty():
 		parts.append(hud_cmd[0].get_parent())
 	for c: Control in parts:
@@ -3664,8 +4380,8 @@ func _touch_layout() -> void:
 	var left := dash.x < VW * 0.5  # left-handed: buttons on the left, stick on the right
 	var edge := dash.x + (dash.z + 8.0 if left else -dash.z - 8.0)
 	var width := clampf(VW - 260.0 - edge if left else edge - 260.0, 420.0, 580.0)
-	bark_panel.custom_minimum_size = Vector2(width, 110)
-	bark_text.custom_minimum_size = Vector2(width - 184.0, 0)  # portrait, gap and the panel's margins
+	bark_panel.custom_minimum_size = Vector2(width, 88)
+	bark_text.custom_minimum_size = Vector2(width - 164.0, 0)  # portrait, gap and the panel's margins
 	bark_panel.position.x = VW - 260.0 - width if left else 260.0
 
 
@@ -3704,38 +4420,29 @@ func _build_hud() -> void:
 	hud.add_child(ui)
 	var touchy: bool = bool(Save.get_v("touch", false)) or DisplayServer.is_touchscreen_available()
 	hud_touchy = touchy
-	wave_hint = int(Save.get_v("wins", 0)) + int(Save.get_v("deaths", 0)) < 2  # finished battles so far
 	_build_hero_plate()
 	_build_phase_plate()
 	tut_box = PanelContainer.new()
 	tut_box.add_theme_stylebox_override("panel", HudSkin.box(Color(UI.HUD_BG, 0.82), Color(UI.GOLD, 0.85), 12, 2, 16))
-	tut_box.position = Vector2(VW * 0.5 - 330, 136.0 if touchy else H * 0.68)  # touch: the bottom belongs to the thumbs
-	tut_box.custom_minimum_size = Vector2(660, 0)
 	tut_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tut_box.resized.connect(_place_tut)
-	tut_lbl = UI.label("", 28 if touchy else 24, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
-	tut_lbl.custom_minimum_size.x = 628  # the wrapped height is right from the first layout
-	tut_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var tut_vb := VBoxContainer.new()
-	tut_vb.add_theme_constant_override("separation", 8)
-	tut_vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tut_box.add_child(tut_vb)
-	tut_vb.add_child(_tut_top_row())
-	tut_vb.add_child(tut_lbl)
-	var tut_skip := UI.button(Loc.t("tut_skip"), func():  # never trap a player in the practice
+	tut_lbl = UI.label("", 28 if touchy else 26, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER, false)
+	tut_lbl.add_theme_font_override("font", _strong())
+	var tut_row := _tut_top_row()
+	tut_row.add_theme_constant_override("separation", 12)
+	tut_box.add_child(tut_row)
+	tut_row.add_child(tut_lbl)
+	var tut_skip := UI.quiet(UI.button(Loc.t("pr_skip"), func():  # never trap a player in the practice
 		tut = -1
 		if touch:
 			touch.set("tut_step", -1)
-		Save.mark_seen("tutorial_controls"), Vector2(180, 56))
-	tut_skip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	HudSkin.button(tut_skip, "block")
-	tut_vb.add_child(tut_skip)
+		Save.mark_seen("tutorial_controls"), Vector2(0, 56 if touchy else 40)))
+	tut_skip.add_theme_font_size_override("font_size", 20 if touchy else 18)
+	for state_name: String in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color"]:
+		tut_skip.add_theme_color_override(state_name, UI.INK if state_name == "font_hover_color" else UI.PAPER_SHADE)
+	tut_skip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	tut_row.add_child(tut_skip)
 	tut_box.visible = false
-	hud_hint = UI.label("", 28 if touchy else 22, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
-	hud_hint.add_theme_font_override("font", _strong())  # running text, whatever its size
-	hud_hint_plate = HudSkin.plate(hud_hint, "bare")
-	hud_hint_plate.visible = false
-	ui.add_child(hud_hint_plate)
 	ui.add_child(tut_box)
 	# boss name and bar: hudfx dresses and places them when the boss arrives
 	hud_boss_name = UI.label("", 26, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
@@ -3755,18 +4462,18 @@ func _build_hud() -> void:
 	# bark panel
 	bark_panel = PanelContainer.new()
 	bark_panel.position = Vector2(20, H - 150)
-	bark_panel.custom_minimum_size = Vector2(620, 110)
+	bark_panel.custom_minimum_size = Vector2(470, 88)
 	bark_panel.visible = false
 	bark_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 12)
 	bark_pic = TextureRect.new()
-	bark_pic.custom_minimum_size = Vector2(88, 88)
+	bark_pic.custom_minimum_size = Vector2(68, 68)
 	bark_pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bark_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	hb.add_child(bark_pic)
 	bark_text = UI.rich("", 20)
-	bark_text.custom_minimum_size = Vector2(480, 0)
+	bark_text.custom_minimum_size = Vector2(350, 0)
 	hb.add_child(bark_text)
 	bark_panel.add_child(hb)
 	ui.add_child(bark_panel)
@@ -3801,20 +4508,23 @@ func _build_hud() -> void:
 		_build_orders()
 		hud_allies = UI.label("", 20, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
 		hud_allies.add_theme_font_override("font", _strong())
-		var widest := "88   %s: 100%%" % Loc.t("hud_morale")
-		var px := UI.fs(20)
-		while px > 18 and _strong().get_string_size(widest, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > 246.0:
-			px -= 1   # the plate keeps to 304, clear of the phase plate
-		hud_allies.add_theme_font_size_override("font_size", px)
 	_build_goal_plate()
 	# pause button
-	hud_pause = UI.button("II", func(): _open_pause(), Vector2(72, 64) if touchy else Vector2(56, 56))
+	hud_pause = UI.button("", func(): _open_pause(), Vector2(72, 64) if touchy else Vector2(56, 56))
+	hud_pause.accessibility_name = Loc.t("paused")
 	HudSkin.button(hud_pause, "block")
+	var bars := _hud_mark(Vector2.ZERO, func(c: Control):
+		var mid := (c.size * 0.5).round()
+		for x: float in [-9.0, 3.0]:
+			if HudSkin.map_ready():
+				HudSkin.fill_rect(c, Rect2(mid.x + x, mid.y - 11.0, 6.0, 22.0), UI.INK))
+	UI.full(bars)
+	hud_pause.add_child(bars)
 	ui.add_child(hud_pause)
 	# All HUD texts share z 1: they sit after every plate, icon and bar, so the glyph quads of the whole HUD batch into one or two draws
 	# instead of being split by each plate and icon between them.
 	HudSkin.flush()
-	for l in [hud_hp_text, hud_merit, hud_stakes, hud_cycle, hud_phase, hud_hint, hud_boss_name, banner, tut_lbl, bark_text, hud_allies, hud_rule, hud_side, hud_ready]:
+	for l in [hud_hp_text, hud_merit, hud_stakes, hud_cycle, hud_phase, hud_boss_name, banner, tut_lbl, bark_text, hud_allies, hud_rule, hud_rule2, hud_side, hud_ready, hud_scrolls]:
 		if l:
 			l.z_index = 1
 	hudfx = HudFx.new()
@@ -3837,12 +4547,14 @@ func _on_canvas_resized() -> void:
 
 ## Everything placed by the width of the canvas that does not place itself.
 func _layout_hud() -> void:
-	hud_tb.position.x = VW * 0.5 - 232.0
+	if cam != null:
+		_limit_cam()
+	hud_tb.position.x = (VW - hud_tb.size.x) * 0.5
 	hud_pause.position = Vector2(VW - 84, 8) if hud_touchy else Vector2(VW - 68, 8)
 	hud_info.position.x = VW - (92.0 if hud_touchy else 76.0) - hud_info.size.x
 	if not hud_cmd.is_empty():
 		var orders := hud_cmd[0].get_parent() as Control
-		orders.position.x = VW - 12.0 - maxf(orders.size.x, 180.0)
+		orders.position.x = VW - 12.0 - orders.size.x
 	if ready_btn:
 		ready_btn.position = Vector2(VW * 0.5 - 105, 96) if hud_touchy else Vector2(VW - 222, H - 68)
 	if touch:
@@ -3851,7 +4563,6 @@ func _layout_hud() -> void:
 		var span := _boss_span()
 		hudfx.boss_place(span.x, span.y)
 	_place_tut()
-	_hint_fit = ""   # the hint strip fits itself again
 	hudfx.set_width(VW)
 
 
@@ -3938,11 +4649,13 @@ func _build_hero_plate() -> void:
 	sp_row.add_child(hud_star)
 	hud_meter = _bar(Vector2(240, 20), HudSkin.bar_fill(UI.GOLD), _track())
 	hud_meter.max_value = CL.METER_MAX
-	hud_ready = UI.label("", 16, UI.INK, HORIZONTAL_ALIGNMENT_CENTER, false)
-	hud_ready.add_theme_font_override("font", _strong())
+	hud_ready = UI.label("", 18, UI.INK, HORIZONTAL_ALIGNMENT_CENTER, false)   # the key to press, as a key cap on the full bar
+	hud_ready.add_theme_font_override("font", _tight())
 	hud_ready.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	UI.full(hud_ready)
+	hud_ready.add_theme_stylebox_override("normal", HudSkin.box(UI.PAPER_LIGHT, UI.INK, 8, 2, 10))
+	hud_ready.set_anchors_preset(Control.PRESET_CENTER)
 	hud_ready.grow_vertical = Control.GROW_DIRECTION_BOTH
+	hud_ready.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	hud_ready.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud_ready.visible = false
 	hud_meter.add_child(hud_ready)
@@ -3961,10 +4674,15 @@ func _build_hero_plate() -> void:
 	hud_merit = merit_box.get_meta("value")
 	hud_merit.custom_minimum_size.x = 40
 	hud_stakes = hud_stakes_box.get_meta("value")
-	for l: Label in [hud_merit, hud_stakes]:
+	hud_scrolls_box = _hud_row(6)
+	hud_scrolls_box.add_child(HudSkin.picture("scroll", 26.0))
+	hud_scrolls = UI.label("0", 22, UI.GOLD_LIGHT, HORIZONTAL_ALIGNMENT_LEFT, false)
+	hud_scrolls_box.add_child(hud_scrolls)
+	hud_scrolls_box.visible = false
+	for l: Label in [hud_merit, hud_stakes, hud_scrolls]:
 		l.add_theme_font_override("font", _tight())
 	hud_cycle = UI.label("", 18, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
-	for n: Control in [merit_box, hud_stakes_box, hud_cycle]:
+	for n: Control in [merit_box, hud_stakes_box, hud_scrolls_box, hud_cycle]:
 		row.add_child(n)
 	hud_top = HudSkin.plate(top, "rim")
 	hud_top.position = Vector2(12, 8)
@@ -3978,14 +4696,24 @@ func _build_hero_plate() -> void:
 ## P2, top centre: the phase, then the wave coins and (tide levels) the tide gauge.
 func _build_phase_plate() -> void:
 	var tb := VBoxContainer.new()
-	tb.custom_minimum_size = Vector2(440, 0)
+	tb.custom_minimum_size = Vector2(440 if tide_mode else 0, 0)
 	tb.add_theme_constant_override("separation", 4)
 	tb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud_phase = UI.label("", 26, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER, false)
 	var face := UI.title_font().duplicate() as FontVariation
 	face.spacing_glyph = 1
 	hud_phase.add_theme_font_override("font", face)
-	tb.add_child(hud_phase)
+	var title := _hud_row(10)
+	title.alignment = BoxContainer.ALIGNMENT_CENTER
+	title.add_child(hud_phase)
+	hud_ring = _hud_mark(Vector2(24, 24), func(c: Control):   # an hourglass without numbers: the ring runs out
+		var left := clampf(1.0 - phase_t / maxf(phase_dur, 0.01), 0.0, 1.0)
+		c.draw_arc(Vector2(12, 12), 9.0, 0.0, TAU, 28, Color(UI.PAPER_SHADE, 0.35), 4.0, true)
+		if left > 0.0:
+			c.draw_arc(Vector2(12, 12), 9.0, -PI * 0.5, -PI * 0.5 + TAU * left, 28, UI.RED_LIGHT if left < 0.25 else UI.GOLD_LIGHT, 4.0, true))
+	hud_ring.visible = false
+	title.add_child(hud_ring)
+	tb.add_child(title)
 	hud_tide = _bar(Vector2(240, 20), HudSkin.bar_fill(Color("3b6fb5")), _track())
 	hud_tide.max_value = 1.0
 	hud_tide.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -4012,6 +4740,8 @@ func _build_phase_plate() -> void:
 	tb.add_child(row)
 	hud_tb = HudSkin.plate(tb, "rim")
 	hud_tb.position = Vector2(VW * 0.5 - 232, 8)
+	hud_tb.resized.connect(func(): hud_tb.position.x = (VW - hud_tb.size.x) * 0.5)
+	hud_tb.minimum_size_changed.connect(hud_tb.reset_size, CONNECT_DEFERRED)
 	if not (Access.high_contrast() or Access.dyslexia()):
 		hud_tb.draw.connect(func():  # two gold studs on the rim
 			for x: float in [0.0, hud_tb.size.x]:
@@ -4019,7 +4749,8 @@ func _build_phase_plate() -> void:
 	ui.add_child(hud_tb)
 
 
-## P4, top right: allies, the episode's rule, the side goal.
+## P4, top right: allies (with the enemy's morale once it is low), the episode's rule, the side goal. Pictures with a
+## number or a bar; the words stand in the tooltip and on the pause screen.
 func _build_goal_plate() -> void:
 	var info := VBoxContainer.new()
 	info.add_theme_constant_override("separation", 4)
@@ -4028,55 +4759,107 @@ func _build_goal_plate() -> void:
 		var ally_row := _hud_row(6)
 		ally_row.add_child(HudSkin.icon("shield", 26.0))
 		ally_row.add_child(hud_allies)
+		hud_morale = _hud_mark(Vector2(100, 26), func(c: Control):
+			HudSkin.draw_sprite(c, "i_flag_broken", Rect2(8, 0, 26, 26))
+			_paint_bar(c, Rect2(40, 7, 58, 12), _morale, UI.RED_LIGHT))
+		hud_morale.visible = false
+		ally_row.add_child(hud_morale)
 		info.add_child(ally_row)
-	hud_rule = UI.label("", 18, UI.GOLD_LIGHT)
-	hud_side = UI.label("", 18, UI.PAPER)
-	for l: Label in [hud_rule, hud_side]:
+	hud_rule = UI.label("", 20, UI.GOLD_LIGHT)
+	hud_rule2 = UI.label("", 20, UI.GOLD_LIGHT)
+	hud_side = UI.label("", 20, UI.PAPER)
+	hud_side_pip = _hud_mark(Vector2(20, 20), func(c: Control):
+		if not HudSkin.draw_sprite(c, "loz_done", Rect2(0, 0, 20, 20)):
+			c.draw_arc(Vector2(10, 10), 6.0, 0.0, TAU, 4, UI.JADE_LIGHT, 2.0))
+	hud_side_pip.visible = false
+	for l: Label in [hud_rule, hud_rule2, hud_side]:
 		l.add_theme_font_override("font", _strong())
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	info.add_child(hud_rule)
-	var line_h := ceilf(_strong().get_height(hud_side.get_theme_font_size("font_size")))
-	hud_side_pip = _hud_mark(Vector2(18, line_h), func(c: Control):  # beside the first line, however many follow
-		var y := roundf((c.size.y - 18.0) * 0.5)
-		if not HudSkin.draw_sprite(c, "loz_done" if _side_ok else "loz_open", Rect2(0, y, 18, 18), Color.WHITE if _side_ok else UI.GOLD):
-			c.draw_arc(Vector2(9, y + 9.0), 6.0, 0.0, TAU, 4, UI.JADE_LIGHT if _side_ok else UI.GOLD, 2.0))
-	hud_side_pip.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	var side_row := _hud_row(6)
-	side_row.add_child(hud_side_pip)
-	side_row.add_child(hud_side)
-	side_row.visible = false
-	info.add_child(side_row)
+		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		var row := _hud_row(6)
+		var pic := HudSkin.picture("", 26.0)
+		row.add_child(pic)
+		l.set_meta("pic", pic)
+		row.add_child(l)
+		var bars := _hud_mark(Vector2.ZERO, func(c: Control):
+			var vals: PackedFloat32Array = c.get_meta("vals", PackedFloat32Array())
+			for i in vals.size():
+				var at := Rect2(i * (BAR_W + 6.0), 7.0, BAR_W if vals.size() > 1 else c.size.x, 12.0)
+				var need := float(c.get_meta("need", 0.0))
+				_paint_bar(c, at, vals[i], _goal_ink(str(pic.get_meta("pic")), vals[i] if need <= 0.0 else (1.0 if vals[i] >= need else 0.0)))
+				if need > 0.0 and HudSkin.map_ready():
+					HudSkin.fill_rect(c, Rect2(roundf(at.position.x + at.size.x * need) - 1.5, 3.0, 3.0, 20.0), UI.PAPER_LIGHT))
+		row.add_child(bars)
+		_goal_bars[l] = bars
+		if l == hud_side:
+			hud_side_pic = pic
+			row.add_child(hud_side_pip)
+		row.visible = false
+		info.add_child(row)
 	hud_info = HudSkin.plate(info, "rim")
-	hud_info.position = Vector2(VW - 76.0 - 180.0, 8)
-	hud_info.custom_minimum_size = Vector2(180, 0)
+	hud_info.position = Vector2(VW - 76.0 - 90.0, 8)
+	hud_info.mouse_filter = Control.MOUSE_FILTER_PASS   # for the tooltip; blows are read from the input map, not from here
 	ui.add_child(hud_info)
 
 
-## P6: three order blocks under the goals (keys 1 2 3).
+const BAR_W := 34.0
+
+
+## A small bar in the HUD's own atlas: ink frame, dark track, flat fill.
+func _paint_bar(c: Control, at: Rect2, v: float, ink: Color) -> void:
+	if not HudSkin.map_ready():
+		return
+	HudSkin.fill_rect(c, at, UI.INK)
+	HudSkin.fill_rect(c, at.grow(-2.0), Color(UI.PAPER_SHADE, 0.35))
+	var inside := at.grow(-2.0)
+	inside.size.x *= clampf(v, 0.0, 1.0)
+	HudSkin.fill_rect(c, inside, ink)
+
+
+## Colour of a goal's bar: water rising and things running out turn red; the length says the same.
+static func _goal_ink(pic: String, v: float) -> Color:
+	if pic == "wave":
+		return UI.RED_LIGHT if v > 0.7 else Color("6f9fdc")
+	return UI.RED_LIGHT if v < 0.35 and pic in ["rice", "gate", "tower", "shield"] else UI.GOLD
+
+
+## P6: three order blocks under the goals (keys 1 2 3): a picture and its key. Footsteps, a shield, crossed swords.
+const CMD_PIC := {"follow": "follow", "hold": "shield", "charge": "charge"}
+
+
 func _build_orders() -> void:
 	var cr := VBoxContainer.new()
 	cr.add_theme_constant_override("separation", 12 if hud_touchy else 8)
-	cr.position = Vector2(VW - 192, 96)
 	cr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var font := _strong()
-	var size := UI.fs(20)
-	var wide := 0.0
-	while true:  # as wide as the longest order with its tick, so the column never changes width
-		wide = 0.0
-		for cmd: String in ["follow", "hold", "charge"]:
-			wide = maxf(wide, font.get_string_size("✔ 1 " + Loc.t("cmd_" + cmd), HORIZONTAL_ALIGNMENT_LEFT, -1, size).x + 34.0)
-		if wide <= 180.0 or size <= 18:
-			break
-		size -= 1
-	for c: Array in [["follow", "1 "], ["hold", "2 "], ["charge", "3 "]]:
-		var cmd: String = c[0]
-		var b := UI.button(c[1] + Loc.t("cmd_" + cmd), func(): _command(cmd), Vector2(maxf(180.0, wide), 64 if hud_touchy else 56))
-		b.add_theme_font_size_override("font_size", size)
+	var side := 64.0 if hud_touchy else 56.0
+	cr.position = Vector2(VW - 12.0 - side, 96)
+	for i in 3:
+		var cmd: String = ["follow", "hold", "charge"][i]
+		var words := Loc.t("cmd_" + cmd)
+		var drawn := HudSkin.has_picture(CMD_PIC[cmd])
+		var b := UI.button("" if drawn else "%d %s" % [i + 1, words], func(): _command(cmd), Vector2(side, side))
 		b.set_meta("cmd", cmd)
-		b.set_meta("label", b.text)
+		b.tooltip_text = "%d  %s" % [i + 1, words]
+		b.accessibility_name = words
 		b.toggle_mode = true
 		HudSkin.button(b, "block")
 		b.focus_mode = Control.FOCUS_NONE
+		if drawn:
+			var px := 40.0 if hud_touchy else 34.0
+			var pic := HudSkin.picture(CMD_PIC[cmd], px)
+			pic.size = Vector2(px, px)
+			pic.position = Vector2((side - px) * 0.5 - (0.0 if hud_touchy else 5.0), (side - px) * 0.5 - (0.0 if hud_touchy else 3.0))
+			pic.set_meta("y", pic.position.y)
+			b.add_child(pic)
+			if not hud_touchy:   # a thumb has no number keys
+				var key := UI.label(str(i + 1), 18, UI.INK, HORIZONTAL_ALIGNMENT_RIGHT, false)
+				key.add_theme_font_override("font", _tight())
+				key.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				key.z_index = 1
+				b.add_child(key)
+				key.size = Vector2(14, 22)
+				key.position = Vector2(side - 22.0, side - 29.0)
+				key.set_meta("y", key.position.y)
 		cr.add_child(b)
 		hud_cmd.append(b)
 	cr.resized.connect(func(): cr.position.x = VW - 12.0 - cr.size.x)
@@ -4133,28 +4916,103 @@ func _goal_line(l: Label, text: String, limit: float) -> void:
 	l.update_minimum_size()
 
 
+## One line of a goal as the HUD shows it: {"say": text, "bars": shares}. With a picture before it, "Label: 3/5" needs
+## only "3/5" and "Label: 90% · 40%" only its bars; every other line keeps its words.
+static func goal_part(line: String, drawn: bool) -> Dictionary:
+	var out := {"say": line, "bars": PackedFloat32Array()}
+	if not drawn or line.count(": ") != 1:
+		return out
+	var v := line.get_slice(": ", 1).strip_edges()
+	var need := 0.0
+	var cut := v.find("% (")   # "80% (cần 50%)": a bar with a line at the half
+	if cut > 0 and v.ends_with("%)"):
+		need = v.get_slice(" ", v.get_slice_count(" ") - 1).to_float() / 100.0
+		v = v.left(cut + 1)
+	var bars := PackedFloat32Array()
+	for part in v.split(" · "):
+		var pct := part.trim_suffix("%") if part.ends_with("%") else (part.trim_suffix("/100") if part.ends_with("/100") else "")
+		if not pct.is_valid_int():
+			bars.clear()
+			break
+		bars.append(float(pct) / 100.0)
+	if not bars.is_empty():
+		return {"say": "", "bars": bars, "need": need}
+	for n in v.split("/"):
+		if not n.is_valid_int():
+			return out
+	out["say"] = v
+	return out
+
+
+## A second line has no picture of its own, except here: rule -> picture.
+const SECOND_PIC := {"hong_bang": "mound"}
+
+
+func _show_goal(l: Label, line: String, pic: String, limit: float) -> void:
+	var drawn := HudSkin.has_picture(pic)
+	var part := goal_part(line, drawn)
+	var p := l.get_meta("pic") as Control
+	p.visible = drawn
+	if drawn and str(p.get_meta("pic")) != pic:
+		p.set_meta("pic", pic)
+		p.queue_redraw()
+	_goal_line(l, str(part["say"]), limit)
+	l.visible = part["say"] != ""
+	var bars: Control = _goal_bars[l]
+	var vals: PackedFloat32Array = part["bars"]
+	bars.visible = not vals.is_empty()
+	if bars.visible and bars.get_meta("vals", PackedFloat32Array()) != vals:
+		bars.set_meta("vals", vals)
+		bars.set_meta("need", float(part.get("need", 0.0)))
+		bars.custom_minimum_size = Vector2(84.0 if vals.size() == 1 else vals.size() * (BAR_W + 6.0) - 6.0, 26.0)
+		bars.queue_redraw()
+	(l.get_parent() as Control).visible = line != ""
+
+
 ## The rule and the side goal, 10 times a second; the order buttons follow the height of the plate.
 func _update_goals() -> void:
 	var rt := str(rule.hud_text()) if rule != null and rule.has_method("hud_text") else ""
 	var st := str(side.hud_text()) if side != null and side.has_method("hud_text") else ""
-	_goal_line(hud_rule, rt, 280.0)
-	_goal_line(hud_side, st, 256.0)
-	hud_rule.visible = rt != ""
-	(hud_side.get_parent() as Control).visible = st != ""
+	var rule_pic := str(rule.hud_icon()) if rule != null and rule.has_method("hud_icon") else ""
+	var side_pic := str(side.hud_icon()) if side != null and side.has_method("hud_icon") else ""
+	var cut := rt.find("\n")
+	_show_goal(hud_rule, rt if cut < 0 else rt.left(cut), rule_pic, 270.0)
+	_show_goal(hud_rule2, "" if cut < 0 else rt.substr(cut + 1), str(SECOND_PIC.get(str(mode.get("rule", "")), "")), 270.0)
+	var empty: bool = rule != null and rule.has_method("hud_ratio") and rule_pic == "arrow" and float(rule.hud_ratio()) <= 0.03
+	hud_rule.add_theme_color_override("font_color", UI.RED_LIGHT if empty else UI.GOLD_LIGHT)
+	_show_goal(hud_side, st, side_pic, 240.0)
 	var ok: bool = st != "" and side.has_method("done") and side.done()
 	if ok != _side_ok:
 		_side_ok = ok
+		_side_at = time_total
 		hud_side.add_theme_color_override("font_color", UI.JADE_LIGHT if ok else UI.PAPER)
-		hud_side_pip.queue_redraw()
+		hud_side_pip.visible = ok
 		if ok:
 			_stamp(hud_side_pip)
-	hud_info.visible = rt != "" or st != "" or hud_allies != null
+	if ok and time_total - _side_at > DONE_TIME:   # reached, ticked, out of the way
+		(hud_side.get_parent() as Control).visible = false
+	hud_info.visible = rt != "" or (hud_side.get_parent() as Control).visible or hud_allies != null
+	hud_info.tooltip_text = _goal_words(rt, st)
+	hud_info.accessibility_name = hud_info.tooltip_text
 	hud_info.size = hud_info.get_combined_minimum_size()  # fit the new text before aligning it
 	hud_info.position.x = VW - (92.0 if hud_touchy else 76.0) - hud_info.size.x
 	if not hud_cmd.is_empty():  # the order buttons move down under a tall objective panel
 		(hud_cmd[0].get_parent() as Control).position.y = maxf(96.0, hud_info.position.y + hud_info.size.y + 8.0)
 		if str(army.get("mode")) != _cmd_mode:  # the army changed its order by itself
 			_refresh_cmd_buttons()
+
+
+## The plate at the top right in words: its tooltip, and the list on the pause screen.
+func _goal_words(rt: String, st: String) -> String:
+	var out: Array[String] = []
+	if hud_allies:
+		out.append(Loc.t("a_troops") % int(army.alive_count()))
+		if hud_morale.visible:
+			out.append(Loc.t("a_morale") % roundi(_morale * 100.0))
+	for s in [rt, st]:
+		if s != "":
+			out.append(s)
+	return "\n".join(out)
 
 
 ## Health changed: the part just lost stays for a moment, then runs out.
@@ -4189,10 +5047,12 @@ func _update_hud() -> void:
 		_hud_text_ms = now
 	if texts_due:
 		if hud_allies:  # before the goals: they fit the plate to this text
-			var t := "%d" % army.alive_count()
-			if squads and not tide_mode and not enemies.is_empty():
-				t += "   %s: %d%%" % [Loc.t("hud_morale"), int(round(squads.morale() * 100.0))]
-			hud_allies.text = t
+			hud_allies.text = "%d" % army.alive_count()
+			var low: float = squads.morale() if squads and not tide_mode and not enemies.is_empty() else 1.0
+			hud_morale.visible = low < LOW_MORALE
+			if low != _morale:
+				_morale = low
+				hud_morale.queue_redraw()
 		_update_goals()
 		if WW > W or WH > H:
 			_note_hud_rects()
@@ -4204,7 +5064,7 @@ func _update_hud() -> void:
 	var hp_i := ceili(player.hp)
 	if hp_i != _hud_hp_i:   # only touch a Label when its number changed
 		_hud_hp_i = hp_i
-		hud_hp_text.text = "%d" % hp_i
+		hud_hp_text.text = "%d" % hp_i if player.hp < player.max_hp else ""   # a full bar says it
 		_ghost_step()
 	var hp_tint := Color.WHITE
 	if player.hp < player.max_hp * LOW_HP:  # danger: a colour change only
@@ -4237,17 +5097,10 @@ func _update_hud() -> void:
 		var pulse := 1.0 if Access.reduce_motion() else 1.0 + 0.35 * (0.5 + 0.5 * sin(now * 0.008))
 		hud_meter.modulate = Color(pulse, pulse, pulse)
 	var full := CL.meter_full(meter)
-	if full and (texts_due or not hud_ready.visible):
-		var ready_text := Loc.t("cmb_hud_ready")
-		if not hud_touchy:  # touch players tap the button, there is no key to name
-			ready_text += " [%s]" % _special_key()
-		if hud_ready.text != ready_text:
-			hud_ready.text = ready_text
-			var rs := UI.fs(16)
-			if hud_ready.get_theme_font("font").get_string_size(ready_text, HORIZONTAL_ALIGNMENT_LEFT, -1, rs).x > 232.0:
-				rs = 16
-			hud_ready.add_theme_font_size_override("font_size", rs)
-	hud_ready.visible = full
+	if full and not hud_touchy and (texts_due or not hud_ready.visible):   # a thumb button shows itself that it is ready
+		hud_ready.text = _special_key()
+		hud_ready.accessibility_name = "%s %s" % [Loc.t("cmb_ready"), hud_ready.text]
+	hud_ready.visible = full and not hud_touchy
 	hud_stakes_box.visible = tide_mode
 	var stk := stakes_left * 1000 + _stake_cap()
 	if stk != _hud_stakes_i:
@@ -4268,6 +5121,8 @@ func _update_hud() -> void:
 	tut_box.visible = tut >= 0
 	if tut < 0:
 		_tut_shown = -99
+	else:
+		_light_tut_keys()
 	if touch:
 		touch.set("tut_step", tut)  # the control of the current practice step is ringed
 	# controls practice: no dialogue box or Ready button on top of the instructions (the tide waits too)
@@ -4278,14 +5133,16 @@ func _update_hud() -> void:
 		var ready_on := state == "play" and phase == "prep" and tut < 0
 		if ready_btn.visible != ready_on:
 			ready_btn.visible = ready_on
-	var hinted := hud_hint_plate.visible
-	if ready_btn and hud_touchy:  # under the phase panel, or under the hint strip
-		var over := hud_hint_plate if hinted else hud_tb
-		ready_btn.position.y = over.position.y + over.size.y + 8.0
+	if ready_btn and hud_touchy:  # under the phase panel
+		ready_btn.position.y = hud_tb.position.y + hud_tb.size.y + 8.0
+	if texts_due:
+		var words := tide_mode or not hud_pips.visible or time_total - _title_at < TITLE_TIME
+		(hud_phase.get_parent() as Control).visible = words
+		hud_ring.visible = tide_mode and phase in ["prep", "ebb"]
+		if hud_ring.visible:
+			hud_ring.queue_redraw()
 	if texts_due and Fx.main != null and Fx.main.get("toast_box") != null:  # toasts go under the phase panel (and the coach)
 		var under := hud_tb.position.y + hud_tb.size.y
-		if hinted:
-			under = hud_hint_plate.position.y + hud_hint_plate.size.y
 		if hud_touchy and tut_box.visible:
 			under = tut_box.position.y + tut_box.size.y
 		elif hud_touchy and ready_btn != null and ready_btn.visible:
@@ -4296,73 +5153,36 @@ func _update_hud() -> void:
 		_tips_clear = 0.4 if _fighter_under_tips() else 1.0
 	if _tips_a != _tips_clear:
 		_fade_tips(move_toward(_tips_a, _tips_clear, get_process_delta_time() * 4.0))
-	var hint_key := ""
 	if tut >= 0:
 		var card := (tut * 10 + maxi(0, 3 - tut_atk)) * 2 + int(pad_last)
 		if card != _tut_shown:
 			_refresh_tut(card)
-		hud_hint.text = ""
-	elif tide_mode and phase == "prep":
-		hint_key = "prep"
-		if texts_due or _hint_key != hint_key:
-			hud_hint.text = Loc.t("hint_prep_t" if hud_touchy else "hint_prep") + "  (%ds)" % int(ceil(phase_dur - phase_t))
-	elif tide_mode and phase == "rise":
-		hint_key = "rise"
-		hud_hint.text = Loc.t("hint_rise")
-	elif tide_mode and phase == "high":
-		hint_key = "high"
-		hud_hint.text = Loc.t("hint_high")
-	elif tide_mode and phase == "ebb":
-		hint_key = "ebb"
-		if texts_due or _hint_key != hint_key:
-			hud_hint.text = Loc.t("hint_ebb") + "  (%ds)" % int(ceil(phase_dur - phase_t))
-	elif wave_hint and cycle == 0 and not _toast_up():  # a message takes its place, so the fight is not covered twice
-		hint_key = "waves"
-		if texts_due or _hint_key != "waves":
-			hud_hint.text = _hint_glue(Loc.t("hint_waves_t") if hud_touchy else Loc.t("hint_waves_k").replace("{key}", _special_key()))
-	else:
-		hud_hint.text = ""
-	var shown := hint_key != ""
-	if shown and (texts_due or not hud_hint_plate.visible):
-		_place_hint()
-	hud_hint_plate.visible = shown
-	if hint_key != _hint_key:
-		_hint_key = hint_key
-		if shown:
-			hud_hint_plate.modulate.a = 0.0
-			_hud_tween(hud_hint_plate).tween_property(hud_hint_plate, "modulate:a", 1.0, 0.12)
 
 
 var _tips_a := 1.0
 var _tips_clear := 1.0
 
 
-## The tip card and the hint strip turn see-through while the hero, the boss or a fighter stands behind them.
+## The message card turns see-through while the hero, the boss or a fighter stands behind it.
 func _fade_tips(a: float) -> void:
 	_tips_a = a
-	if hud_hint != null and is_instance_valid(hud_hint):
-		hud_hint_plate.self_modulate.a = a
 	if Fx.main != null and Fx.main.get("toast_box") != null:
 		(Fx.main.toast_box as Control).modulate.a = a
 
 
 func _fighter_under_tips() -> bool:
-	var spots: Array[Rect2] = []
-	if _toast_up():
-		spots.append((Fx.main.toast_box as Control).get_global_rect())
-	if hud_hint_plate.visible:
-		spots.append(hud_hint_plate.get_global_rect())
-	if spots.is_empty():
+	if not _toast_up():
 		return false
+	var spot := (Fx.main.toast_box as Control).get_child(0) as Control
+	var card := spot.get_global_rect()
 	var to_screen := get_viewport().get_canvas_transform()
 	for u: Unit in ([player] as Array[Unit]) + enemies:
 		if not is_instance_valid(u):
 			continue
 		var half := Vector2(u.radius, u.tex_h * 0.5)
 		var box := to_screen * Rect2(u.position - half, half * 2.0)
-		for r in spots:
-			if r.intersects(box):
-				return true
+		if card.intersects(box):
+			return true
 	return false
 
 
@@ -4370,81 +5190,21 @@ func _toast_up() -> bool:
 	return Fx.main != null and Fx.main.get("toast_box") != null and (Fx.main.toast_box as Control).get_child_count() > 0
 
 
-## Hint strip: always centred, under the phase panel or, when that saves a line, under the hero plate too.
-## Clear of the minimap, the order buttons and the objective panel; the lines are about equally long.
-func _place_hint() -> void:
-	var text := hud_hint.text
-	if text.ends_with("s)") and text.contains("  ("):   # a countdown must not shake the strip
-		text = text.left(text.rfind("  (")) + "  (88s)"
-	var font := hud_hint.get_theme_font("font")
-	var first := hud_tb.position.y + hud_tb.size.y + 6.0
-	var plate := hud_top.size.max(hud_top.get_combined_minimum_size())  # the size may lag a frame behind the health text
-	var tops: Array[float] = [first, maxf(first, hud_top.position.y + plate.y + 8.0)]
-	var rooms: Array[float] = []
-	for top in tops:
-		var x0 := 252.0
-		var x1 := VW - 204.0
-		if hud_top.position.y + plate.y > top:
-			x0 = maxf(x0, hud_top.position.x + plate.x + 8.0)
-		if hud_info.visible and hud_info.position.y + hud_info.size.y > top:
-			x1 = minf(x1, hud_info.position.x - 8.0)
-		if not hud_cmd.is_empty():
-			x1 = minf(x1, (hud_cmd[0].get_parent() as Control).position.x - 8.0)
-		rooms.append(minf(640.0 if hud_touchy else 560.0, 2.0 * minf(VW * 0.5 - x0, x1 - VW * 0.5)) - 24.0)   # 24: the plate's margins
-	var key := "%s|%s|%s" % [text, tops, rooms]
-	if key == _hint_fit:
-		return
-	_hint_fit = key
-	var full := UI.fs(28 if hud_touchy else 22)
-	var least := 28 if hud_touchy else UI.fs(20)
-	var line_h := font.get_height(full)
-	var best := INF
-	var pick := [first, rooms[0], full, 1]
-	for i in tops.size():
-		for size in range(full, mini(full, least) - 1, -1):   # a little smaller only when that saves a line
-			var n := _hint_lines(font, text, rooms[i], size)
-			if tops[i] + n * line_h < best - 1.0:
-				best = tops[i] + n * line_h
-				pick = [tops[i], rooms[i], size, n]
-	var width: float = pick[1]
-	var px: int = pick[2]
-	while width > 180.0 and _hint_lines(font, text, width - 20.0, px) <= int(pick[3]):
-		width -= 20.0
-	hud_hint.add_theme_font_size_override("font_size", px)
-	hud_hint.custom_minimum_size.x = width
-	hud_hint.size = Vector2(width, 0.0)  # wrap at this width before the plate measures the height
-	hud_hint.get_line_count()            # shape now: a label not yet laid out would report one letter per line
-	hud_hint.update_minimum_size()
-	hud_hint_plate.size = Vector2.ZERO
-	hud_hint_plate.position = Vector2(VW * 0.5 - (width + 24.0) * 0.5, pick[0])
-
-
-## Lines `text` takes at `width`; a word wider than that counts as no fit at all.
-static func _hint_lines(font: Font, text: String, width: float, size: int) -> int:
-	for w in text.split(" ", false):
-		if font.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > width - 2.0:
-			return 99
-	return roundi(font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, width - 2.0, size).y / font.get_height(size))
-
-
-## The wave hint breaks after a dot, never before one, and its last part ("1 2 3 orders") stays together.
-static func _hint_glue(text: String) -> String:
-	text = text.replace(" · ", "\u00a0· ")
-	var cut := text.rfind("· ") + 2
-	return text.left(cut) + text.substr(cut).replace(" ", "\u00a0") if cut > 1 else text
-
-
-## The key the special is really bound to right now (the player may have rebound it); on a gamepad, its button or RT.
-func _special_key() -> String:
+## The key an action is really bound to right now (the player may have rebound it); on a gamepad, its button (or RT).
+func _key_of(action: String) -> String:
 	if pad_last:
-		for ev in InputMap.action_get_events("special"):
+		for ev in InputMap.action_get_events(action):
 			if ev is InputEventJoypadButton:
 				return Keymap.pad_name((ev as InputEventJoypadButton).button_index)
 		return "RT"
-	for ev in InputMap.action_get_events("special"):
+	for ev in InputMap.action_get_events(action):
 		if ev is InputEventKey:
 			return Keymap.key_name((ev as InputEventKey).physical_keycode)
 	return "-"
+
+
+func _special_key() -> String:
+	return _key_of("special")
 
 
 func _refresh_phase_label() -> void:
@@ -4455,11 +5215,15 @@ func _refresh_phase_label() -> void:
 			text += "  •  " + Loc.t("phase_" + phase)
 	elif tide_mode:
 		text = Loc.t("phase_" + phase)
+		if phase == "prep" and not hud_touchy:
+			text += "  [%s]" % _key_of("stake")
 	else:
 		text = Loc.t("wave") + " %d/%d" % [mini(cycle + 1, cycles), cycles] if not boss_cycle else Loc.t("phase_boss")
 	if text == hud_phase.text:
 		return
 	var first := hud_phase.text == ""
+	_title_at = time_total
+	hud_tb.accessibility_name = text
 	hud_phase.text = text
 	hud_phase.add_theme_color_override("font_color", UI.GOLD_LIGHT if boss_cycle else UI.PAPER)
 	var size := UI.fs(26)
@@ -4475,10 +5239,8 @@ func _update_cycle_label() -> void:
 		hud_cycle.text = "%s: %d" % [Loc.t("line_name"), maxi(line_hp, 0)]
 	elif not tide_mode:
 		hud_cycle.text = _diff_badge()  # the top label already shows "Wave n/3"
-	elif endless:
-		hud_cycle.text = ""
-	elif boss_cycle:
-		hud_cycle.text = ""  # the gold phase title, the lit lozenge and the boss plate say it; the words pushed this plate into the next one
+	elif endless or boss_cycle or hud_pips.visible:
+		hud_cycle.text = ""  # the coins, the lit lozenge and the boss plate say it
 	else:
 		hud_cycle.text = "%s %d/%d" % [Loc.t("hud_cycle"), cycle + 1, cycles]
 
@@ -4488,18 +5250,31 @@ func _diff_badge() -> String:
 
 
 func _show_banner(title: String, sub: String) -> void:
-	if _diff_badge() != "":
-		sub += "   [" + _diff_badge() + "]"
+	_banner_next = []
+	if state == "play" and Fx.main != null and Fx.main.has_method("slot_prio") and int(Fx.main.slot_prio()) >= 3:
+		_banner_next = [title, sub]   # a warning is read to its end first (_step_line brings the banner)
+		return
+	if bark_t > 0.0:   # one thing at a time: the line gives way
+		bark_t = 0.0
+		bark_panel.visible = false
+	if Fx.main != null and Fx.main.has_method("clear_battle_toasts"):
+		Fx.main.clear_battle_toasts()
 	hudfx.banner(title, sub.strip_edges())
 
 
+## The commander's name without the note in brackets when the chip beside it says the same ("Hổ dữ (trò chơi)").
+func _boss_name(b: Dictionary) -> String:
+	var name := Loc.pick(b.get("name", {"vi": "Tướng địch", "en": "Enemy commander"}))
+	return name.get_slice(" (", 0) if boss_kind(ep) != "" else name
+
+
 func _show_boss_bar(b: Dictionary) -> void:
-	hud_boss_name.text = Loc.pick(b.get("name", {"vi": "Tướng địch", "en": "Enemy commander"}))
+	hud_boss_name.text = _boss_name(b)
 	var span := _boss_span()
 	hudfx.boss_place(span.x, span.y)
 	hudfx.boss_show(hud_boss, hud_boss_name)
 	_show_boss_kind()
-	_show_banner(Loc.pick(b.get("name", "")), Loc.t("boss_arrives"))
+	_show_banner(_boss_name(b), "")
 	Sfx.play("horn", 1.0, 0.7)
 
 
@@ -4542,7 +5317,7 @@ func _show_boss_kind() -> void:
 	chip.visible = kind != ""
 	if kind == "":
 		return
-	chip.text = "● " + Loc.t("kind_" + kind)
+	chip.text = "● " + Loc.t({"true": "kind_true", "legend": "boss_kind_legend", "fiction": "boss_kind_fiction"}[kind])
 	chip.add_theme_color_override("font_color", {"true": UI.GREEN, "legend": UI.GOLD_TEXT, "fiction": UI.INDIGO}[kind] as Color)
 	chip.reset_size()
 	hudfx.boss_fit()   # name and chip as one centred group
@@ -4556,8 +5331,6 @@ func _bark_lines(key: String) -> Array:
 	var first: Array = []
 	var rest: Array = []
 	for b: Dictionary in (ep.get("barks", {}) as Dictionary).get(key, []):
-		if not learn and PLAY_TIDE.has(key) and str(b.get("who", "")) == "ong_su":
-			continue
 		if not b.has("after"):
 			rest.append(b)
 		elif Save.episode_done(str(b["after"])):
@@ -4573,10 +5346,28 @@ func _bark(key: String) -> void:
 	var i := int(_bark_next.get(key, 0 if list[0].has("after") else randi() % list.size()))
 	_bark_next[key] = i + 1
 	var b: Dictionary = list[i % list.size()]
-	bark_pic.texture = Fx.tex("p_" + str(b.get("who", "ngo_quyen")))
-	bark_text.text = "[b]" + Loc.pick(b.get("name", "")) + "[/b]\n" + Loc.both(b.get("text", ""))
-	bark_panel.visible = true
-	bark_t = 5.5
+	var full := Loc.pick(b.get("text", ""))
+	var line := short_line(b, key)
+	if line != full and (_labelled(full) or b.has("after") or key == "boss"):   # who came, too, is worth keeping
+		keep_fact(full)
+	if line != "":
+		say_line(str(b.get("who", "ngo_quyen")), Loc.pick(b.get("name", "")), line)
+
+
+## What is said of a line in a fight, at most Say.MAX_WORDS words in one language: its "short" field, the text or its
+## first sentence when that is short, else a plain line for that moment ("bk_<key>"); "" = nothing.
+static func short_line(b: Dictionary, key: String) -> String:
+	var text := Loc.pick(b.get("text", ""))
+	for s: String in [Loc.pick(b.get("short", "")), text, ShortText.opening(text), Loc.t("bk_" + key)]:
+		if s != "" and s != "bk_" + key and Say.words(s) <= Say.MAX_WORDS:
+			return s
+	return ""
+
+
+## Does the text say how true it is (legend, disputed, fiction), or what the books and the game make of it?
+static func _labelled(text: String) -> bool:
+	var low := text.to_lower()
+	return (ShortText.LABELS + ["trong sử", "sử thật", "ông sử nói", "chép", "màn chơi", "ngoài đời thật", "histor", "chronicle", "record", "in this level", "in the game", "in real life"]).any(func(w): return low.contains(w))
 
 
 # ---------------------------------------------------------------- modal flows
@@ -4622,7 +5413,13 @@ func _open_pause() -> void:
 		m.queue_free()
 		modal = null
 		Fx.goto("run", args)))
-	left.add_child(UI.button_icon("book", Loc.t("review_cards"), func(): _open_card_review(pn)))
+	var reads := HBoxContainer.new()   # two halves of one row: what was kept, and how to fight
+	reads.add_theme_constant_override("separation", UI.S3)
+	for it: Array in [["ps_notes", _open_card_review], ["ps_how", _open_how]]:
+		var b := UI.button(Loc.t(it[0]), (it[1] as Callable).bind(pn))
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		reads.add_child(b)
+	left.add_child(reads)
 	left.add_child(_pause_leave_button(m))
 	for b: Control in left.get_children():   # the column ends where the right one does; Resume is the biggest
 		b.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -4668,7 +5465,7 @@ func _open_pause() -> void:
 			pair.append(b)
 			mode_row.add_child(b)
 	var ring: Array[Control] = []  # up / down walk the left column, then the right one, and round again
-	for b: Control in left.get_children() + right.find_children("*", "HSlider", true, false) + right.find_children("*", "Button", false, false):
+	for b: Control in left.find_children("*", "Button", true, false) + right.find_children("*", "HSlider", true, false) + right.find_children("*", "Button", false, false):
 		ring.append(b)
 		if b is Button:
 			(b as Button).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -4783,7 +5580,7 @@ func _pause_controls() -> PanelContainer:
 	box.add_child(UI.label(Loc.t("pause_help"), UI.T_CAPTION, UI.INK_SOFT))
 	if hud_touchy:
 		for key: String in ["tut_move_t", "tut_attack_t", "tut_dash_t"]:
-			var line := Loc.t(key)
+			var line := Loc.t(key)   # the long sentences live here only: the practice itself shows a verb
 			line = line.substr(line.find(": ") + 2)  # without "Practice 1/3:" and the count of swings left
 			if line.contains("{n}"):
 				line = line.get_slice(". ", 0) + "."
@@ -4835,9 +5632,10 @@ func _open_quiz() -> void:
 	var qs: Array = Data.questions_for(str(ep["id"]))
 	if not learn:
 		if not qs.is_empty():
-			_gift = Learn.wave_gift()
-			player.hp = minf(player.max_hp, player.hp + float(_gift["hp"]))
-			run_merit += int(_gift["merit"])
+			var g: Dictionary = Learn.wave_gift()
+			player.hp = minf(player.max_hp, player.hp + float(g["hp"]))
+			run_merit += int(g["merit"])
+			_owe(int(g["hp"]), int(g["merit"]))
 		_open_upgrades()
 		return
 	var qlog: Array = Save.get_v("qlog", [])
@@ -4865,7 +5663,7 @@ func _open_quiz() -> void:
 			quiz_right += 1
 			player.hp = minf(player.max_hp, player.hp + 25.0)
 			run_merit += 10
-			Fx.main.toast(Loc.t("quiz_bonus"), Pal.pick("ok", UI.GREEN))
+			_owe(25, 10)
 		else:
 			missed_q.append(str(q["id"]))
 		Save.record_quiz(str(ep["id"]), str(q["id"]), ok))
@@ -4874,6 +5672,7 @@ func _open_quiz() -> void:
 		modal = null
 		_open_upgrades())
 	panel.z_index = MODAL_Z
+	_cover_hud(true)
 	ui.add_child(panel)
 	modal = panel
 	if bot:
@@ -4913,12 +5712,9 @@ func _open_upgrades() -> void:
 		_apply_upgrade(u)
 		panel.queue_free()
 		modal = null
-		hud_tb.visible = true
 		_begin_cycle())
 	panel.z_index = MODAL_Z
-	hud_tb.visible = false  # the card title sits where the phase panel is
-	if hud_hint_plate != null:
-		hud_hint_plate.visible = false  # _update_hud (play only) brings it back
+	_cover_hud(true)
 	_boon("decorate_panel", null, [panel, pool, taken, ctx])
 	ui.add_child(panel)
 	modal = panel
@@ -4960,6 +5756,8 @@ func _end_run(win: bool) -> void:
 	if state == "end":
 		return
 	if bot:
+		if drops != null:
+			print("BOT drops ", drops.stats())
 		print("BOT best_combo=", best_combo)
 		print("BOT specials=%d perfect=%d" % [specials, perfect_dodges])
 		print("BOT hp=%d target=%d" % [int(player.hp), int(target.hp) if target else -1])
@@ -5016,13 +5814,13 @@ func _end_run(win: bool) -> void:
 	Music.prewarm(["win" if win else "lose"])
 	_warm_list = Warmup.RESULTS.duplicate()   # in the moment before the screen changes
 	if dfc_bonus > 0 and not bot:
-		Fx.main.toast(Loc.t("dfc_bonus") % dfc_bonus, UI.GOLD)
+		_gain("coin", dfc_bonus, hud_merit)
 	var res := {"difficulty": diff, "episode": ep["id"], "win": win, "stars": stars, "merit": gain, "kills": kills, "stuck_kills": stuck_kills,
 		"quiz_right": quiz_right, "quiz_total": quiz_total, "time": int(time_total), "upgrades": taken, "scrolls": scrolls_read, "missed": missed_q,
 		"hp_frac": clampf(player.hp / maxf(player.max_hp, 1.0), 0.0, 1.0), "cause": "" if win else _lose_cause(),
 		"boss_hp_frac": _boss_hp_frac(), "best_combo": best_combo, "perfect_dodges": perfect_dodges, "coop": coop != null,
 		"helper": helper, "bonus": bonus, "side": (side.title() if side != null and side.has_method("title") else ""), "formation": briefing_choice,
-		"learn": Learn.on(args), "third": Goals.third_star(third)}
+		"learn": Learn.on(args), "third": Goals.third_star(third), "facts_kept": facts_kept}
 	if bot:
 		print("BOT bonus=%s side=%s" % [bonus, res["side"]])
 	var go := func():
@@ -5213,12 +6011,19 @@ func _open_helper_offer() -> void:
 	modal = m
 
 
-## One of the episode's tips, shown as a toast at the start of each wave while the help is on.
+## While the help is on: one of the episode's tips at the start of each wave when it is short; the long ones wait under
+## "How to fight" on the pause screen, and the first wave says so.
 func _helper_hint() -> void:
 	var tips: Array = ep.get("tips", [])
 	if tips.is_empty() or bot:
 		return
-	Fx.main.toast(Loc.t("helper_hint") % Loc.both(tips[cycle % tips.size()]), UI.INDIGO)
+	var tip := Loc.pick(tips[cycle % tips.size()])
+	if Say.words(tip) > Say.MAX_WORDS:
+		if _first.has("ps_helper"):
+			return
+		_first["ps_helper"] = true
+		tip = Loc.t("ps_helper")
+	Fx.main.toast(tip, UI.INDIGO)
 
 
 # ---------------------------------------------------------------- records: read after the wave, or again from pause
@@ -5244,11 +6049,25 @@ func _card_list(ids: Array, font_size: int) -> ScrollContainer:
 	return sc
 
 
-## The wave is over: the text of the records picked up during the fight, then the wave goes on.
+## The wave is over: one card, its name, its label and its first sentence; "Read more" opens the rest. Other records and
+## notes of this wave wait for the next pause, the pause screen or the results.
 func _open_held_cards() -> void:
 	state = "card"
-	bark_t = 0.0
-	bark_panel.visible = false
+	_cover_hud(true)
+	var title := Loc.t("learn_facts")
+	var badge := ""
+	var full := ""
+	var pic := "flag"
+	if not held_cards.is_empty():
+		var cd: Dictionary = Data.codex.get(held_cards[0], {})
+		title = Loc.pick(cd.get("title", ""))
+		badge = UI.kind_badge(str(cd.get("kind", "true")))
+		full = Loc.pick(cd.get("body", ""))
+		pic = "scroll"
+	else:
+		full = _facts_new.pop_front()
+	held_cards.clear()
+	var short_text := ShortText.brief(full)
 	var m := Control.new()
 	UI.full(m)
 	var dim := ColorRect.new()
@@ -5259,11 +6078,31 @@ func _open_held_cards() -> void:
 	UI.full(c)
 	m.add_child(c)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 10)
-	vb.add_child(UI.label(Loc.t("lm_records"), 28, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	_card_scroll = _card_list(held_cards, 24 if hud_touchy else 20)
+	vb.add_theme_constant_override("separation", 12)
+	var mark := HudSkin.picture(pic, 56.0)
+	mark.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	vb.add_child(mark)
+	vb.add_child(UI.label(title, 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
+	var px := 26 if hud_touchy else 23
+	var body := UI.rich("", px)
+	body.custom_minimum_size = Vector2(600, 0)
+	body.mouse_filter = Control.MOUSE_FILTER_PASS  # a finger dragged over the text scrolls
+	var show_text := func(text: String, centred: bool):
+		body.text = ("[center]" + badge + "[/center]\n" if badge != "" else "") + ("[center]" + text + "[/center]" if centred else text)
+	show_text.call(short_text, short_text.length() < 100)   # a sentence sits under its title; a paragraph starts at the left
+	_card_scroll = ScrollContainer.new()
+	_card_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_card_scroll.custom_minimum_size = Vector2(620, 0)
+	_card_scroll.add_child(body)
 	vb.add_child(_card_scroll)
-	held_cards.clear()
+	var fit := func():   # as tall as the text, up to what the screen holds
+		_card_scroll.custom_minimum_size.y = minf(body.get_combined_minimum_size().y + 4.0, 330.0)
+	body.minimum_size_changed.connect(fit)
+	fit.call()
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", UI.S4)
+	vb.add_child(row)
 	var ok := UI.primary(UI.button(Loc.t("btn_continue"), func():
 		if _card_panel != m:
 			return
@@ -5271,12 +6110,20 @@ func _open_held_cards() -> void:
 		modal = null
 		m.queue_free()
 		_after_wave(), Vector2(240, 56)))
-	vb.add_child(ok)
+	if short_text != full:
+		var more := UI.button(Loc.t("learn_read_more"), func(): pass, Vector2(180, 56))
+		more.pressed.connect(func():
+			show_text.call(full, false)
+			more.hide()
+			ok.grab_focus())
+		row.add_child(more)
+	row.add_child(ok)
 	var pn := UI.panel()
 	pn.add_child(vb)
 	c.add_child(pn)
 	m.z_index = MODAL_Z
 	ui.add_child(m)
+	HudSkin.flush()
 	modal = m
 	_card_panel = m
 	# Space is also the dash key: the button takes the focus only after a moment, so a late dash cannot close it
@@ -5287,6 +6134,58 @@ func _open_held_cards() -> void:
 
 # ---------------------------------------------------------------- pause: review cards picked up this run
 func _open_card_review(pause_panel: Control) -> void:
+	var list := _card_list(scrolls_read, 19)
+	if not facts_kept.is_empty():
+		var lv := list.get_child(0)
+		if scrolls_read.is_empty():
+			lv.get_child(0).free()   # "no cards yet": there is something to read after all
+		lv.add_child(UI.heading(Loc.t("learn_facts"), UI.T_H3))
+		_paragraphs(lv, facts_kept, 19)
+	_open_sheet(pause_panel, Loc.t("ps_notes"), list)
+
+
+## What the short words and pictures of the fight stand for: the goals on the plate now, then every longer tip.
+func _open_how(pause_panel: Control) -> void:
+	var list := _card_list([], 19)
+	var lv := list.get_child(0)
+	lv.get_child(0).free()
+	var said: Array[String] = [_objective()]
+	if hud_info.tooltip_text != "":
+		said.append(hud_info.tooltip_text)
+	if army != null:   # the three pictures under the goals
+		var names: Array[String] = []
+		for cmd: String in ["follow", "hold", "charge"]:
+			names.append("%d %s" % [names.size() + 1, Loc.t("cmd_" + cmd)])
+		said.append(" · ".join(names))
+	var sfx := "_t" if hud_touchy else ""
+	if tide_mode:
+		for key in ["tide_how_prep" + sfx, "hint_rise", "hint_high", "hint_ebb"]:
+			said.append(Loc.t(key))
+	if line_rule:
+		said.append(Loc.t("line_intro_long"))
+	if helper:
+		for tip: Variant in ep.get("tips", []):
+			said.append(Loc.pick(tip))
+	said.append(Loc.t("cmb_tip_special_long" + sfx))
+	for role in ["shield", "charger"]:
+		if Save.d["seen"].has("tip_foe_" + role):
+			said.append(Loc.t("foe_tip_%s_long" % role))
+	if coach != null and coach.has_method("how_to_fight"):
+		said.append_array(coach.how_to_fight())
+	said.append(Loc.t("ps_design"))
+	_paragraphs(lv, said, 19)
+	_open_sheet(pause_panel, Loc.t("ps_how"), list)
+
+
+func _paragraphs(to: Node, texts: Array[String], font_size: int) -> void:
+	for text in texts:
+		var l := UI.label(text, font_size)
+		l.custom_minimum_size = Vector2(660, 0)
+		to.add_child(l)
+
+
+## A page over the pause menu: a title, a list to scroll, and the way back.
+func _open_sheet(pause_panel: Control, title: String, list: ScrollContainer) -> void:
 	var resume := _pause_back
 	var opener := get_viewport().gui_get_focus_owner()
 	pause_panel.visible = false
@@ -5294,8 +6193,8 @@ func _open_card_review(pause_panel: Control) -> void:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 10)
 	vb.custom_minimum_size = Vector2(700, 0)
-	vb.add_child(UI.label(Loc.t("review_cards_title"), 28, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	_card_scroll = _card_list(scrolls_read, 19)
+	vb.add_child(UI.label(title, 28, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
+	_card_scroll = list
 	vb.add_child(_card_scroll)
 	pn.add_child(vb)
 	var holder := pause_panel.get_parent()
@@ -5313,4 +6212,3 @@ func _open_card_review(pause_panel: Control) -> void:
 	cc.add_child(pn)
 	holder.get_parent().add_child(cc)
 	back_btn.grab_focus()
-

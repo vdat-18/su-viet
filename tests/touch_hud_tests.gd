@@ -1,5 +1,5 @@
 extends SceneTree
-## Phone battle HUD: the touch practice ring, the hint plate that covers no control, when the wave hint shows.
+## Phone battle HUD: the touch practice ring, and a spoken line that covers no control.
 ## Run:  bash tools/godot.sh --headless --path . -s res://tests/touch_hud_tests.gd --quit-after 3000
 ## The real save is never touched (a scratch save path is used).
 
@@ -14,7 +14,7 @@ func _initialize() -> void:
 	var saved_path: String = str(_save.path)
 	_save.path = "user://_touch_hud_test_save.json"
 	_save.d = _save._defaults()
-	for t in [test_ring, test_hint_clear, test_hint_when]:
+	for t in [test_ring, test_line_clear, test_glass]:
 		var before := _fail
 		await t.call()
 		print("%s  %s" % ["PASS" if _fail == before else "FAIL", t.get_method()])
@@ -85,11 +85,27 @@ func test_ring() -> void:
 	_set_left(false)
 
 
+## A fighter under a button can be seen: that button turns to glass, and back again when he has gone.
+func test_glass() -> void:
+	var r := await _make()
+	var tc: Control = r.touch
+	var b: Vector3 = tc._btn("special")
+	var on: Array[Vector2] = [Vector2(b.x, b.y)]
+	var off: Array[Vector2] = [Vector2(400, 300)]
+	tc.fighters_at(on)
+	tc.fade(1.0)
+	_check(is_equal_approx(tc.special.modulate.a, tc.CLEAR) and tc.faces.modulate.a == 1.0, "only the special is glass")
+	tc.fighters_at(off)
+	tc.fade(1.0)
+	_check(tc.special.modulate.a == 1.0, "and full again")
+	await _free(r)
+
+
 func _set_left(on: bool) -> void:
 	_save.d["km_touch_hand"] = "left" if on else "right"
 
 
-func test_hint_clear() -> void:
+func test_line_clear() -> void:
 	_save.d["touch"] = true
 	for size in [Vector2i(1280, 720), Vector2i(844, 390)]:
 		root.size = size
@@ -98,26 +114,22 @@ func test_hint_clear() -> void:
 			var r: Node = await _make("ep11_bachdang938")
 			r.tut = -1
 			r.phase = "prep"
-			r.bark_t = 5.0
-			r.bark_text.text = "[b]Ngô Quyền[/b]\n" + "Giữ vững hàng ngũ, chờ nước rút rồi đánh. ".repeat(2)
 			r._show_boss_bar({"name": {"vi": "Tướng địch", "en": "Enemy commander"}})
-			var longest := ""
-			for key in ["hint_waves_t", "hint_prep_t", "hint_rise", "hint_high", "hint_ebb"]:
-				var s: String = root.get_node("Loc").t(key)
-				if s.length() > longest.length():
-					longest = s
 			for phase in ["prep", "rise", "high", "ebb", "waves"]:
 				r.tide_mode = phase != "waves"
 				r.phase = phase
 				r.cycle = 0
 				await _refresh(r)
+				r.clear_say()
+				r.say_line("ngo_quyen", "Ngô Quyền", "Giữ vững hàng ngũ, chờ nước rút rồi đánh!")
 				r._place_bark()
+				await process_frame
 				var tag := "%s lefty=%s %s" % [size, lefty, phase]
-				var p: Control = r.hud_hint_plate
-				_check(p.visible and r.hud_hint.get_theme_font_size("font_size") >= 28, tag + ": hint shown at 28")
+				var p: Control = r.bark_panel
+				_check(p.visible, tag + ": the line shows")
 				var box := p.get_global_rect()
-				_check(Rect2(Vector2.ZERO, Vector2(1280, 720)).encloses(box) and box.size.y < 190.0, tag + ": on screen " + str(box))
-				var others: Array = [r.hud_top, r.hud_tb, r.bark_panel, r.hud_boss, r.hud_boss_name]
+				_check(Rect2(Vector2.ZERO, r.get_viewport_rect().size).encloses(box) and box.size.y < 190.0, tag + ": on screen " + str(box))
+				var others: Array = [r.hud_top, r.hud_tb, r.hud_boss, r.hud_boss_name]
 				if r.hud_info.visible:
 					others.append(r.hud_info)
 				if r.ready_btn.visible:
@@ -136,27 +148,3 @@ func test_hint_clear() -> void:
 			await _free(r)
 	_set_left(false)
 	root.size = Vector2i(1280, 720)
-
-
-func test_hint_when() -> void:
-	for touch in [false, true]:
-		_save.d["touch"] = touch
-		for c in [[0, 0, 0, true], [1, 0, 0, true], [2, 0, 0, false], [1, 1, 0, false], [0, 0, 1, false]]:  # wins, deaths, wave index, shown
-			_save.d["wins"] = c[0]
-			_save.d["deaths"] = c[1]
-			var r: Node = await _make()
-			r.tut = -1
-			r.tide_mode = false
-			r.cycle = c[2]
-			await _refresh(r)
-			_check((r.hud_hint.text != "") == c[3], "touch=%s wins=%s deaths=%s wave %d: '%s'" % [touch, _save.d["wins"], _save.d["deaths"], c[2] + 1, r.hud_hint.text])
-			if touch:
-				_check(r.hud_hint_plate.visible == c[3], "no empty plate")
-			r.tide_mode = true
-			r.phase = "high"
-			await _refresh(r)
-			_check(r.hud_hint.text != "", "tide hints always show")
-			r.tide_mode = false
-			await _free(r)
-	_save.d["wins"] = 0
-	_save.d["deaths"] = 0

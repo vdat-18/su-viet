@@ -21,9 +21,14 @@
   "vi": "Bảo vệ vụ mùa và phiên chợ qua bão lũ!",
   "en": "Protect the harvest and the market through storms and floods!"
  },
+ "order": {
+  "vi": "Giữ mùa gặt qua bão lũ!",
+  "en": "Save the harvest from the storms!",
+  "kind": "fiction"
+ },
  "art": {
   "bg": "ep06_lynamde_bg",
-  "card": "ep27_doimoi1986_card"
+  "card": "sc27_port"
  },
  "mode": {
   "type": "waves",
@@ -61,7 +66,7 @@
  },
  "intro": [
   {
-   "art": "ep27_doimoi1986_b1",
+   "art": "sc27_port",
    "who": "ong_su",
    "unlock": [
     "c27_background",
@@ -73,7 +78,7 @@
    }
   },
   {
-   "art": "ep27_doimoi1986_b2",
+   "art": "sc27_port",
    "who": "ong_su",
    "unlock": [
     "c27_mixed"
@@ -84,7 +89,7 @@
    }
   },
   {
-   "art": "ep27_doimoi1986_b3",
+   "art": "sc27_delta",
    "who": "ong_su",
    "unlock": [
     "c27_fdi",
@@ -96,7 +101,7 @@
    }
   },
   {
-   "art": "ep27_doimoi1986_b4",
+   "art": "sc27_delta",
    "who": "mua_nongdan",
    "unlock": [
     "c27_mua_fiction"
@@ -107,7 +112,7 @@
    }
   },
   {
-   "art": "ep27_doimoi1986_b5",
+   "art": "sc27_delta",
    "who": "ong_su",
    "text": {
     "vi": "Nhiệm vụ của em: bảo vệ vụ mùa và phiên chợ khỏi những đợt bão lũ. Cơn bão ở đây là phép ẩn dụ cho thử thách, không phải kẻ thù hay một trận đánh có thật!",
@@ -117,7 +122,7 @@
  ],
  "outro": [
   {
-   "art": "ep27_doimoi1986_b6",
+   "art": "sc27_ship",
    "who": "ong_su",
    "unlock": [
     "c27_rice"
@@ -128,7 +133,7 @@
    }
   },
   {
-   "art": "ep27_doimoi1986_b7",
+   "art": "sc24_hanoi",
    "who": "ong_su",
    "unlock": [
     "c27_1995"
@@ -139,7 +144,7 @@
    }
   },
   {
-   "art": "ep27_doimoi1986_b8",
+   "art": "sc27_port",
    "who": "ong_su",
    "unlock": [
     "c27_wto"
@@ -150,7 +155,7 @@
    }
   },
   {
-   "art": "ep27_doimoi1986_b9",
+   "art": "sc27_delta",
    "who": "ong_su",
    "unlock": [
     "c27_debate"

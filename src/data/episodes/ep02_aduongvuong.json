@@ -12,6 +12,10 @@
   "vi": "Giữ vững thành Cổ Loa trước đội quân Nam Việt đang kéo tới!",
   "en": "Hold Co Loa Citadel against the Nam Viet army that is marching in!"
  },
+ "order": {
+  "vi": "Giữ thành Cổ Loa!",
+  "en": "Hold Co Loa Citadel!"
+ },
  "art": {"bg": "ep02_aduongvuong_bg", "card": "ep02_aduongvuong_card"},
  "mode": {
   "type": "waves",
@@ -151,7 +155,11 @@
    {
     "who": "ong_su",
     "name": {"vi": "Ông Sử", "en": "Ong Su"},
-    "text": {"vi": "Đợt tấn công mới đang áp sát tường thành!", "en": "A new attack is closing in on the walls!"}
+    "text": {"vi": "Đợt tấn công mới đang áp sát tường thành!", "en": "A new attack is closing in on the walls!"},
+    "short": {
+     "vi": "Địch áp sát tường thành!",
+     "en": "They are close to the walls!"
+    }
    },
    {
     "who": "minh",
@@ -163,7 +171,11 @@
    {
     "who": "ong_su",
     "name": {"vi": "Ông Sử", "en": "Ong Su"},
-    "text": {"vi": "Tướng Nam Việt trong game đã đến cổng thành. Nhân vật này là hư cấu!", "en": "The game's Nam Viet commander has reached the gate. This character is fiction!"}
+    "text": {"vi": "Tướng Nam Việt trong game đã đến cổng thành. Nhân vật này là hư cấu!", "en": "The game's Nam Viet commander has reached the gate. This character is fiction!"},
+    "short": {
+     "vi": "Tướng địch đến cổng thành!",
+     "en": "Their commander is at the gate!"
+    }
    }
   ],
   "boss2": [
@@ -177,7 +189,11 @@
    {
     "who": "minh",
     "name": {"vi": "Minh", "en": "Minh"},
-    "text": {"vi": "Giữ được Cổ Loa rồi! Nhưng sách còn nhiều điều muốn kể.", "en": "We held Co Loa! But the book has more to tell."}
+    "text": {"vi": "Giữ được Cổ Loa rồi! Nhưng sách còn nhiều điều muốn kể.", "en": "We held Co Loa! But the book has more to tell."},
+    "short": {
+     "vi": "Cổ Loa giữ được, trong trò chơi!",
+     "en": "Co Loa holds, in this game!"
+    }
    }
   ]
  },

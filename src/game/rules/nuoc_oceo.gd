@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "nuoc_oceo" (ep04c, Funan / Oc Eo: living with the water).
 ##
 ## The history lesson (docs/research/ep04c_phunam_oceo.md, codex c04c_canals, c04c_stilt): Oc Eo lay
@@ -54,7 +55,7 @@ func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id) or run.bot or not Fx.main:
 		return
 	_said[id] = true
-	Fx.main.toast(_s(key), col)
+	Say.tell(run, key, col)
 
 
 func on_wave_start(cycle: int) -> void:
@@ -83,12 +84,9 @@ func update(delta: float) -> void:
 	_flood = _clock >= DRY
 	if _flood and not was:
 		_floods += 1
+		_say("flood", "nuocoe_flood", UI.GOLD)  # once: the HUD counts the seconds
 		if _floods - 1 < FACTS.size():
 			_say("fact%d" % _floods, FACTS[_floods - 1], UI.GOLD)
-		else:
-			_say("flood%d" % _floods, "nuocoe_flood", UI.GOLD)
-	elif was and not _flood:
-		_say("dry%d" % _floods, "nuocoe_dry", UI.GREEN)
 	if _flood and _in_yard(run.player.position) and run.player.hp < run.player.max_hp:
 		run.player.hp = minf(run.player.max_hp, run.player.hp + run.player.max_hp * YARD_HEAL * delta)
 
@@ -123,6 +121,14 @@ func hud_text() -> String:
 	if _flood:
 		return _s("nuocoe_hud_flood") % int(ceil(DRY + FLOOD - _clock))
 	return _s("nuocoe_hud_dry") % int(ceil(DRY - _clock))
+
+
+func hud_icon() -> String:
+	return "wave"
+
+
+func hud_ratio() -> float:
+	return (DRY + FLOOD - _clock) / FLOOD if _flood else _clock / DRY
 
 
 # ---------------------------------------------------------------- drawing

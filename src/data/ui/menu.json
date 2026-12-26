@@ -1,4 +1,11 @@
 {
+	"mn_map": {"vi": "Bản đồ", "en": "Map"},
+	"mn_more": {"vi": "Thêm", "en": "More"},
+	"mn_more_tip": {"vi": "Học vị, việc hôm nay, cửa sổ", "en": "Your title, today's cards, window"},
+	"tl_title": {"vi": "Dòng thời gian", "en": "Timeline"},
+	"tl_draft": {"vi": "Bản nháp AI, chưa được nhà sử học duyệt", "en": "AI draft, not yet reviewed by a historian"},
+	"tl_more": {"vi": "Đọc thêm", "en": "Read more"},
+	"jr_list_short": {"vi": "Danh sách", "en": "List"},
 	"mn_today": {"vi": "Hôm nay", "en": "Today"},
 	"mn_quit": {"vi": "Thoát game", "en": "Quit game"},
 	"mn_seal_0": {"vi": "Sĩ\ntử", "en": "Si\ntu"},

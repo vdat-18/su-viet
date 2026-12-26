@@ -21,9 +21,13 @@
   "vi": "Chở lương khỏi các kho trước khi giặc tới, giữ vững vùng quanh Thăng Long và hạ tướng Toa Đô!",
   "en": "Carry the rice out of the granaries before the enemy comes, hold the capital region and defeat Commander Sogetu!"
  },
+ "order": {
+  "vi": "Chở lương đi, chặn tướng Toa Đô!",
+  "en": "Move the rice, stop Commander Sogetu!"
+ },
  "art": {
   "bg": "ep03_trieuda_bg",
-  "card": "ep16_diephong_mongnguyen_card"
+  "card": "sc16_thang_long"
  },
  "mode": {
   "type": "waves",
@@ -64,7 +68,7 @@
  },
  "intro": [
   {
-   "art": "ep16_diephong_mongnguyen_b1",
+   "art": "sc16_thang_long",
    "who": "ong_su",
    "unlock": [
     "c16_1258"
@@ -75,7 +79,7 @@
    }
   },
   {
-   "art": "ep16_diephong_mongnguyen_b2",
+   "art": "sc16_thang_long",
    "who": "ong_su",
    "unlock": [
     "c16_thu_do"
@@ -86,7 +90,7 @@
    }
   },
   {
-   "art": "ep16_diephong_mongnguyen_b3",
+   "art": "sc16_thang_long",
    "who": "ong_su",
    "unlock": [
     "c16_dien_hong"
@@ -97,7 +101,7 @@
    }
   },
   {
-   "art": "ep16_diephong_mongnguyen_b4",
+   "art": "sc16_river",
    "who": "ong_su",
    "unlock": [
     "c16_hich"
@@ -108,7 +112,7 @@
    }
   },
   {
-   "art": "ep16_diephong_mongnguyen_b5",
+   "art": "sc16_thang_long",
    "who": "be_lua",
    "name": {
     "vi": "Lúa",
@@ -123,7 +127,7 @@
    }
   },
   {
-   "art": "ep16_diephong_mongnguyen_b6",
+   "art": "sc16_river",
    "who": "ong_su",
    "unlock": [
     "c16_1285"
@@ -136,7 +140,7 @@
  ],
  "outro": [
   {
-   "art": "ep16_diephong_mongnguyen_b7",
+   "art": "sc19_capital",
    "who": "ong_su",
    "unlock": [
     "c16_chuong_duong",
@@ -148,7 +152,7 @@
    }
   },
   {
-   "art": "ep16_diephong_mongnguyen_b8",
+   "art": "sc18_mountains",
    "who": "ong_su",
    "unlock": [
     "c16_toa_do"
@@ -159,7 +163,7 @@
    }
   },
   {
-   "art": "ep16_diephong_mongnguyen_b9",
+   "art": "sc17_stakes",
    "who": "ong_su",
    "unlock": [
     "c16_after"
@@ -170,7 +174,7 @@
    }
   },
   {
-   "art": "ep16_diephong_mongnguyen_b10",
+   "art": "sc16_thang_long",
    "who": "ong_su",
    "text": {
     "vi": "Em đã giữ vững Thăng Long cùng quân dân nhà Trần! Hãy lật sang trang sau, nơi dòng Bạch Đằng đang chờ.",
@@ -178,7 +182,7 @@
    }
   },
   {
-   "art": "ep16_diephong_mongnguyen_b10",
+   "art": "sc16_thang_long",
    "who": "be_lua",
    "name": {
     "vi": "Lúa",

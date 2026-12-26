@@ -21,9 +21,13 @@
   "vi": "Nhử thuyền Nguyên qua bãi cọc và bắt tướng Ô Mã Nhi!",
   "en": "Lure the Yuan ships over the stakes and capture Admiral Omar!"
  },
+ "order": {
+  "vi": "Nhử thuyền vào cọc, bắt Ô Mã Nhi!",
+  "en": "Lure ships onto stakes, capture Omar!"
+ },
  "art": {
   "bg": "bg_arena",
-  "card": "ep17_bachdang1288_card"
+  "card": "sc17_stakes"
  },
  "mode": {
   "type": "tide_stakes",
@@ -63,7 +67,7 @@
  },
  "intro": [
   {
-   "art": "ep17_bachdang1288_b1",
+   "art": "sc17_stakes",
    "who": "ong_su",
    "unlock": [
     "c17_why"
@@ -74,7 +78,7 @@
    }
   },
   {
-   "art": "ep17_bachdang1288_b2",
+   "art": "sc16_river",
    "who": "ong_su",
    "unlock": [
     "c17_van_don"
@@ -85,7 +89,7 @@
    }
   },
   {
-   "art": "ep17_bachdang1288_b3",
+   "art": "sc17_stakes",
    "who": "ong_su",
    "unlock": [
     "c17_hung_dao"
@@ -96,7 +100,7 @@
    }
   },
   {
-   "art": "ep17_bachdang1288_b4",
+   "art": "sc17_trap",
    "who": "be_say",
    "name": {
     "vi": "Sậy",
@@ -111,7 +115,7 @@
    }
   },
   {
-   "art": "ep17_bachdang1288_b5",
+   "art": "sc17_stakes",
    "who": "ong_su",
    "unlock": [
     "c17_stakes"
@@ -122,7 +126,7 @@
    }
   },
   {
-   "art": "ep17_bachdang1288_b6",
+   "art": "sc17_trap",
    "who": "ong_su",
    "unlock": [
     "c17_plan"
@@ -135,7 +139,7 @@
  ],
  "outro": [
   {
-   "art": "ep17_bachdang1288_b7",
+   "art": "sc17_ships",
    "who": "ong_su",
    "unlock": [
     "c17_battle"
@@ -146,7 +150,7 @@
    }
   },
   {
-   "art": "ep17_bachdang1288_b8",
+   "art": "sc17_trap",
    "who": "ong_su",
    "unlock": [
     "c17_contrast"
@@ -157,7 +161,7 @@
    }
   },
   {
-   "art": "ep17_bachdang1288_b9",
+   "art": "ep13_lehoan981_b10",
    "who": "ong_su",
    "unlock": [
     "c17_archaeology"
@@ -168,7 +172,7 @@
    }
   },
   {
-   "art": "ep17_bachdang1288_b10",
+   "art": "sc17_stakes",
    "who": "ong_su",
    "unlock": [
     "c17_after"
@@ -179,7 +183,7 @@
    }
   },
   {
-   "art": "ep17_bachdang1288_b10",
+   "art": "sc17_trap",
    "who": "be_say",
    "name": {
     "vi": "Sậy",

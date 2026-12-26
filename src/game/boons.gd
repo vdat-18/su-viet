@@ -25,6 +25,8 @@ var _busy := false               # inside our own damage call
 var _opening := false
 var _last_echo := -1000
 var _last_shock := 0
+var _show: Dictionary = {}       # the card just taken, until its burst has shown it
+var _shots := 0
 
 
 func setup(r: Node2D) -> void:
@@ -94,6 +96,7 @@ func on_take(card: Dictionary) -> void:
 	var id := str(card.get("id", ""))
 	if Logic.EFFECTS.has(id) and not taken.has(id):
 		taken.append(id)
+		_show = card
 
 
 # ---- queries --------------------------------------------------------------------------------------
@@ -120,6 +123,12 @@ func counter_mul(base: float) -> float:
 
 func dash_strike_mul(base: float) -> float:
 	return Logic.dash_strike_mul(taken, base)
+
+
+## The hero's next finisher shot wears the colour of a card he owns.
+func shot_color(plain: Color) -> Color:
+	_shots += 1
+	return Logic.shot_color(cards, taken, _shots, plain)
 
 
 # ---- events ---------------------------------------------------------------------------------------
@@ -180,7 +189,7 @@ func on_special(_weapon: String) -> void:
 
 
 func on_combo(n: int) -> void:
-	if not has("trong_combo") or n <= 0 or n % 10 != 0:
+	if not has("trong_combo") or n <= 0 or n % Logic.SHOCK_EVERY != 0:
 		_last_shock = 0
 		return
 	if n == _last_shock:
@@ -216,6 +225,8 @@ func ignite(e: Unit, dps: float = Logic.BURN_DPS, time: float = Logic.BURN_TIME)
 func update(delta: float) -> void:
 	if taken.is_empty():
 		return
+	if not _show.is_empty():
+		_show_card()
 	rally_t = maxf(0.0, rally_t - delta)
 	after_dash_t = maxf(0.0, after_dash_t - delta)
 	if not _crash_cd.is_empty():
@@ -233,6 +244,28 @@ func update(delta: float) -> void:
 		rings[i]["t"] -= delta
 		if rings[i]["t"] <= 0.0:
 			rings.remove_at(i)
+
+
+## The first enemy near the hero after a pick sets off one free burst in the card's colour: what was chosen is seen at once.
+func _show_card() -> void:
+	var first: Unit = null
+	for e: Unit in run.enemies:
+		if e.hp > 0.0 and e.spawn_t <= 0.0 and e.position.distance_squared_to(run.player.position) < Logic.SHOW_REACH * Logic.SHOW_REACH:
+			first = e
+			break
+	if first == null:
+		return
+	var tag := str(_show["tags"][0])
+	_show = {}
+	var at := first.position
+	_ring(at, Logic.SHOW_R, Logic.TAG_COLORS[tag])
+	Sfx.play("finisher")
+	for e: Unit in _within(at, Logic.SHOW_R):
+		if not e.is_boss:
+			e.stagger_t = maxf(e.stagger_t, Logic.SHOW_STAGGER)
+		if tag == "lua":
+			ignite(e)
+		_hurt(e, Logic.SHOW_DMG)
 
 
 func _update_burns(delta: float) -> void:

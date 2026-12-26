@@ -21,9 +21,13 @@
   "vi": "Giữ vững bờ biển Đà Nẵng và hạ soái hạm!",
   "en": "Hold the Da Nang coast and defeat the flagship!"
  },
+ "order": {
+  "vi": "Giữ bờ biển Đà Nẵng!",
+  "en": "Hold the Da Nang coast!"
+ },
  "art": {
   "bg": "ep13_lehoan981_bg",
-  "card": "ep22_phapxamluoc1858_card"
+  "card": "sc22_warships"
  },
  "mode": {
   "type": "waves",
@@ -62,7 +66,7 @@
  },
  "intro": [
   {
-   "art": "ep22_phapxamluoc1858_b1",
+   "art": "sc21b_capital",
    "who": "ong_su",
    "unlock": [
     "c22_gialong",
@@ -74,7 +78,7 @@
    }
   },
   {
-   "art": "ep22_phapxamluoc1858_b2",
+   "art": "sc22_warships",
    "who": "ong_su",
    "unlock": [
     "c22_danang"
@@ -85,7 +89,7 @@
    }
   },
   {
-   "art": "ep22_phapxamluoc1858_b3",
+   "art": "sc22_ship",
    "who": "son_chai",
    "unlock": [
     "c22_son_fiction"
@@ -96,7 +100,7 @@
    }
   },
   {
-   "art": "ep22_phapxamluoc1858_b4",
+   "art": "sc19b_rampart",
    "who": "ong_su",
    "unlock": [
     "c22_nguyen_tri_phuong"
@@ -107,7 +111,7 @@
    }
   },
   {
-   "art": "ep22_phapxamluoc1858_b5",
+   "art": "sc22_ship",
    "who": "ong_su",
    "text": {
     "vi": "Sau khoảng năm tháng, họ chỉ chiếm được bán đảo Sơn Trà. Đầu năm 1859, họ chuyển hướng vào phía Nam, đánh vào Gia Định (Sài Gòn).",
@@ -115,7 +119,7 @@
    }
   },
   {
-   "art": "ep22_phapxamluoc1858_b6",
+   "art": "sc22_ship",
    "who": "ong_su",
    "text": {
     "vi": "Nhiệm vụ của em: giữ vững bờ biển Đà Nẵng và hạ soái hạm dẫn đầu. Đây chỉ là trò chơi, lịch sử thật phức tạp hơn nhiều!",
@@ -125,7 +129,7 @@
  ],
  "outro": [
   {
-   "art": "ep22_phapxamluoc1858_b7",
+   "art": "sc22_ship",
    "who": "ong_su",
    "unlock": [
     "c22_1862"
@@ -136,7 +140,7 @@
    }
   },
   {
-   "art": "ep22_phapxamluoc1858_b8",
+   "art": "sc21b_lotus",
    "who": "ong_su",
    "unlock": [
     "c22_1874"
@@ -147,7 +151,7 @@
    }
   },
   {
-   "art": "ep22_phapxamluoc1858_b9",
+   "art": "sc21b_lotus",
    "who": "ong_su",
    "unlock": [
     "c22_1883",
@@ -159,7 +163,7 @@
    }
   },
   {
-   "art": "ep22_phapxamluoc1858_b10",
+   "art": "ep04_haibatrung_b2",
    "who": "ong_su",
    "unlock": [
     "c22_debate"

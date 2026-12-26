@@ -32,7 +32,7 @@ var pct := 0
 var got := 0                # rescued villagers or defeated officers
 var folk: Array = []        # rescue: {p: Vector2, safe: Vector2, saved: bool, t: float, ph: float}
 var _scroll0 := 0
-var _cheered := false       # the "side objective done" toast is shown once
+var _cheered := false       # the "side objective done" sound is played once
 var _time := 0.0
 var _base := {"kind": "", "n": 0, "pct": 0}  # the episode goal, kept while a skill goal is picked
 var _need := {}             # skill kind -> count, only the feasible ones that are offered
@@ -257,8 +257,8 @@ func update(delta: float) -> void:
 	if kind == "rescue":
 		_update_folk(delta)
 	if not _cheered and kind in ["rescue", "officers", "scrolls", "snag", "dodge", "finisher"] and done():
-		_cheered = true
-		Fx.main.toast(_t("side_done_toast"), UI.GREEN)
+		_cheered = true  # no words: the HUD stamps its mark
+		Sfx.play("good")
 
 
 func on_kill(e, _from_ally := false) -> void:
@@ -413,25 +413,42 @@ func _sentence(k: String, count: int, percent: int) -> String:
 	return ""
 
 
-## Short progress line for the HUD (top right, gold).
+## Short progress line for the HUD (top right, gold). The HUD marks it when done() turns true.
 func hud_text() -> String:
 	if kind == "":
 		return ""
-	var mark := _t("side_hud_ok") if done() else ""
 	match kind:
 		"snag", "dodge", "finisher":
-			return _t("skg_hud_" + kind) % [mini(got, n), n] + mark
+			return _t("skg_hud_" + kind) % [mini(got, n), n]
 		"rescue":
-			return _t("side_hud_rescue") % [got, n] + mark
+			return _t("obj_hud_rescue") % [got, n]
 		"officers":
-			return _t("side_hud_officers") % [mini(got, n), n] + mark
+			return _t("obj_hud_officers") % [mini(got, n), n]
 		"keep_allies":
-			return _t("side_hud_keep_allies") % [int(run.army.alive_count()), n] + mark
+			return _t("obj_hud_keep_allies") % [int(run.army.alive_count()), n]
 		"no_hurt_target":
-			return _t("side_hud_target") % [_target_pct(), pct] + mark
+			return _t("obj_hud_target") % [_target_pct(), pct]
 		"scrolls":
-			return _t("side_hud_scrolls") % [mini(int(run.scrolls_got) - _scroll0, n), n] + mark
+			return _t("obj_hud_scrolls") % [mini(int(run.scrolls_got) - _scroll0, n), n]
 	return ""
+
+
+## One of battle_say.ICONS, "" without a side goal.
+func hud_icon() -> String:
+	return str({"rescue": "person", "officers": "flag", "keep_allies": "shield", "no_hurt_target": "tower", "scrolls": "scroll",
+		"snag": "stake", "dodge": "shield", "finisher": "sword"}.get(kind, ""))
+
+
+## Progress from 0 to 1, -1 = nothing to draw as a bar.
+func hud_ratio() -> float:
+	match kind:
+		"snag", "dodge", "finisher", "rescue", "officers":
+			return clampf(float(got) / float(maxi(n, 1)), 0.0, 1.0)
+		"no_hurt_target":
+			return _target_pct() / 100.0
+		"scrolls":
+			return clampf(float(int(run.scrolls_got) - _scroll0) / float(maxi(n, 1)), 0.0, 1.0)
+	return -1.0
 
 
 ## UI string: Loc first; falls back to our own strings file in case Loc does not merge

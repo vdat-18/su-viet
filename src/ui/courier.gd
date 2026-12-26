@@ -514,7 +514,8 @@ func _input(event: InputEvent) -> void:
 		return
 	if _scr != SCR_PLAY:
 		return
-	var crouch_key: bool = event is InputEventKey and ((event as InputEventKey).keycode == KEY_C or (event as InputEventKey).keycode == KEY_CTRL)
+	# never Ctrl: with WASD, Ctrl+W closes the browser tab. Ctrl+C stays the browser's own copy key.
+	var crouch_key: bool = event is InputEventKey and (event as InputEventKey).keycode == KEY_C and not (event as InputEventKey).ctrl_pressed
 	var crouch_pad: bool = event is InputEventJoypadButton and (event as InputEventJoypadButton).button_index == JOY_BUTTON_X
 	if crouch_key or crouch_pad:
 		get_viewport().set_input_as_handled()

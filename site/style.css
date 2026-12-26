@@ -59,9 +59,8 @@ main { padding-bottom: 2.5em; }
 /* hero */
 .hero { position: relative; display: flex; align-items: center; min-height: 500px; }
 .hero .say { position: relative; width: 47%; padding: 22px 0; }
-.hero h1 { font-size: 3.4rem; line-height: 1.1; margin: 0; }
+.hero h1 { font-size: 4.6rem; line-height: 1.1; margin: 0; }
 .hook { font-family: Cambria, "Noto Serif", "Times New Roman", serif; font-size: 1.65rem; line-height: 1.35; font-weight: bold; margin: 0.4em 0 0.5em; text-wrap: balance; }
-.tagline { font-size: 1.08rem; margin: 0.5em 0; }
 /* the title picture runs to the right edge of the window and fades into the paper behind the words */
 .hero .pic { position: absolute; top: 0; bottom: 0; left: 47%; right: calc(50% - 50vw); }
 .hero .pic img {
@@ -70,27 +69,31 @@ main { padding-bottom: 2.5em; }
 }
 .play {
 	display: inline-block; background: var(--red); color: #fff8ea; text-decoration: none;
-	font-size: 1.4rem; font-weight: bold; padding: 0.55em 1.6em; border-radius: 12px;
-	border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); margin: 0.6em 0;
+	font-size: 1.9rem; font-weight: bold; padding: 0.45em 2em; border-radius: 12px;
+	border: 3px solid var(--ink); box-shadow: 0 0 0 4px var(--gold), 4px 7px 0 4px var(--ink); margin: 0.6em 0;
 }
 .play:hover { color: #fff; background: #9e2a19; }
 .small { font-size: 0.9rem; opacity: 0.85; }
 
 /* screenshots */
-.shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+.shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 10px; }
+.ask { font-family: Cambria, "Noto Serif", "Times New Roman", serif; font-size: 1.35rem; line-height: 1.35; font-weight: bold; margin: 1.2em 0 0; text-wrap: balance; }
 .shots figure { margin: 0; }
 .shots img { display: block; width: 100%; aspect-ratio: 16 / 9; border: 2px solid var(--ink); border-radius: 8px; }
-.shots figcaption { font-size: 0.88rem; line-height: 1.35; padding: 6px 2px 0; }
-.shots-note { margin: 0.6em 0 1.4em; }
+.shots figcaption { font-size: 1.05rem; font-weight: bold; line-height: 1.35; padding: 6px 2px 0; }
+.shots-note { margin: 0.6em 0 0.8em; }
+.labels { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 1.4em; }
+.labels .kind { font-size: 0.95rem; padding: 3px 12px; }
 
-.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .box { background: #f9efd9; border: 2px solid var(--line); border-radius: 10px; padding: 12px 16px; }
-.cards3 + section { margin-top: 14px; }
 .box h3 { margin-top: 0.2em; }
 .teacher-box { border-color: var(--indigo); background: #eef0f6; }
 .warn { border-color: var(--gold); background: #fbf1d6; }
 
-/* episode list */
+/* episode list, folded */
+summary { font-family: Cambria, "Noto Serif", "Times New Roman", serif; font-size: 1.4rem; font-weight: bold; color: var(--indigo); background: #f9efd9; border: 2px solid var(--ink); border-radius: 10px; padding: 12px 18px; margin-top: 18px; cursor: pointer; }
+summary:hover { color: var(--red); }
+details { margin-bottom: 28px; }
 .eps { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; padding: 0; list-style: none; }
 .eps li { background: #f9efd9; border: 2px solid var(--line); border-radius: 10px; overflow: hidden; }
 .eps img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--paper-dark); }
@@ -140,7 +143,7 @@ footer a { margin-right: 14px; }
 	html { font-size: 16px; }
 	.hero { display: block; min-height: 0; }
 	.hero .say { width: auto; padding: 6px 0 0; }
-	.hero h1 { font-size: 2.6rem; }
+	.hero h1 { font-size: 3rem; }
 	.hook { font-size: 1.4rem; margin: 0.3em 0 0.4em; }
 	.hero .pic { position: static; margin: 0 -18px; height: 225px; }
 	.hero .pic img {
@@ -151,10 +154,24 @@ footer a { margin-right: 14px; }
 	/* swipe sideways instead of a long column */
 	.shots { grid-template-columns: repeat(4, 78%); overflow-x: auto; scroll-snap-type: x mandatory; margin: 14px -18px 0; padding: 0 18px 6px; scroll-padding: 18px; }
 	.shots figure { scroll-snap-align: start; }
-	.cards3 { grid-template-columns: 1fr; }
 	.fill { grid-template-columns: 1fr; }
 	.sheet { padding: 12px 12px; }
 	h1 { font-size: 1.8rem; }
+}
+
+/* a phone held sideways: title, one line and Play fit above the fold */
+@media (max-height: 480px) and (min-width: 721px) {
+	.hero { min-height: calc(100vh - 56px); }
+	.hero .say { padding: 8px 0; }
+	.hero h1 { font-size: 3rem; }
+}
+
+@media (max-height: 480px) and (max-width: 720px) {
+	.hero .pic { height: 26vh; }
+	.hero .pic img { object-position: 40% 62%; }
+	.hero h1 { font-size: 2.2rem; }
+	.hook { font-size: 1.2rem; }
+	.play { font-size: 1.5rem; }
 }
 
 @media print {

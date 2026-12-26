@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "tong_khoi_nghia" (ep24, August Revolution 1945).
 ##
 ## The General Uprising was a mass movement, so the game is NOT about beating crowds.
@@ -59,9 +60,9 @@ func _place(i: int) -> Vector2:
 	return _w(PLACES[i][1])
 
 
-func _toast(text: String, col: Color) -> void:
+func _toast(key: String, col: Color, args: Array = []) -> void:
 	if Fx.main and not run.bot:
-		Fx.main.toast(text, col)
+		Say.tell(run, key, col, args)
 
 
 func setup(r) -> void:
@@ -82,10 +83,10 @@ func momentum() -> float:
 # ---------------------------------------------------------------- hooks
 func on_wave_start(c: int) -> void:
 	if c == 0:
-		_toast(_s("tkn_intro"), UI.GREEN)
+		_toast("tkn_intro", UI.GREEN)
 	elif run.boss_cycle and not finished and not _told_wait:
 		_told_wait = true
-		_toast(_s("tkn_wait_boss"), UI.GOLD)
+		_toast("tkn_wait_boss", UI.GOLD)
 
 
 func bot_goal() -> Vector2:
@@ -138,7 +139,7 @@ func update(delta: float) -> void:
 		rate *= BLOCK_MUL
 		if in_ring and not _told_block:
 			_told_block = true
-			_toast(_s("tkn_blocked"), UI.GOLD)
+			_toast("tkn_blocked", UI.GOLD)
 	prog[idx] = minf(1.0, float(prog[idx]) + rate * delta)
 	if in_ring and int(_time * 3.0) != int((_time - delta) * 3.0):
 		run._particle(c + Vector2.from_angle(randf() * TAU) * randf_range(20.0, RING_R * 0.8), UI.GOLD, 2)
@@ -152,21 +153,18 @@ func update(delta: float) -> void:
 func _place_done(c: Vector2) -> void:
 	var name_key: String = PLACES[idx][3]
 	if idx < PLACES.size() - 1:
-		_toast(_s("tkn_joined") % _s(name_key), UI.GREEN)
-		run._float_text(c + Vector2(-70.0, -120.0), _s("tkn_ft_joined"), UI.GOLD)
 		run.run_merit += 2
 		Sfx.play("horn", 1.1, 1.3)
 		run._particle(c, UI.GOLD, 16)
 		idx += 1
-		_toast(_s("tkn_next") % _s(PLACES[idx][3]), UI.GOLD)
+		_toast("tkn_joined", UI.GREEN, [_s(name_key), _s(PLACES[idx][3])])
 		if run.bot:
 			print("BOT tong_khoi_nghia joined %s t=%.1f" % [name_key, run.time_total])
 	else:
 		finished = true
 		_end_t = 0.0
 		run.run_merit += 5
-		_toast(_s("tkn_ceremony"), UI.GOLD)
-		run._float_text(c + Vector2(-70.0, -140.0), _s("tkn_ft_ceremony"), UI.GOLD)
+		_toast("tkn_ceremony", UI.GOLD)
 		Sfx.play("horn", 0.9, 1.1)
 		Fx.shake(6.0)
 		run._particle(c, RED, 24)
@@ -187,6 +185,14 @@ func hud_text() -> String:
 	if blocked and in_ring:
 		return _s("tkn_hud_block") % pct
 	return _s("tkn_hud") % [pct, _s(PLACES[idx][3])]
+
+
+func hud_icon() -> String:
+	return "flag"
+
+
+func hud_ratio() -> float:
+	return clampf(momentum(), 0.0, 1.0)
 
 
 # ---------------------------------------------------------------- drawing

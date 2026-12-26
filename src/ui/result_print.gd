@@ -2,7 +2,9 @@ extends PanelContainer
 ## The award print on the results screen: portrait plate, printed stars, red seal, ledger (docs/ui/11-ket-qua.md).
 ## Reads no save data and no run args; results.gd prepares every string:
 ##   {win, stars, rows: [[label, value, icon_kind]], extras: [[text, color, size]], who, who_name, wide}
-## A win prints its stars colour block first, key block second, then the seal lands. One tween, about a second;
+## The rows stand as tiles, two abreast: picture, big number, one or two words. who_name "" = the portrait alone.
+## icon_kind: a CardFace emblem ("blade", "flame", "stake", "coin"), a kit icon ("book") or "clock".
+## A win prints its stars colour block first, key block second, then the seal lands, while the numbers count up. One tween, about a second;
 ## any press finishes it at once and still reaches the button under it. A loss shows no stars and no seal.
 
 const ACCESS := preload("res://src/core/access.gd")
@@ -19,6 +21,8 @@ const DIP_T := 0.10
 const DIP := 3.0
 const SHEET_H := 600.0  # height the results screen has for the sheet
 const ART_EDGE := 0.03  # share of a portrait taken by its printed border
+const TILE_ICON := 38.0
+const T_NUMBER := 34
 const TEXT_MIN := 18  # smallest label when a very full sheet has to give way
 
 static var _star := PackedVector2Array()  # closed star outline, unit radius
@@ -28,6 +32,7 @@ var _win := false
 var _fills: Array[Control] = []  # earned stars only
 var _keys: Array[Control] = []
 var _seal: Control
+var _counts: Array = []  # [label, final text, prefix, number]: numbers that count up on a win
 var _tween: Tween
 var _burst: CPUParticles2D
 var _tight := false  # fullest sheets: captions share a line, smaller gaps and seal
@@ -113,6 +118,9 @@ func _pose(t: float) -> void:
 		var k := (t - at - FILL_T) / KEY_T
 		_keys[i].modulate.a = 1.0 if k >= 0.0 else 0.0
 		_keys[i].offset_transform_scale = Vector2.ONE * _back(1.25, 1.0, k)
+	for c: Array in _counts:
+		var k := clampf(t / _seal_start(), 0.0, 1.0)
+		(c[0] as Label).text = c[1] if k >= 1.0 else str(c[2]) + str(roundi(float(c[3]) * k))
 	if _seal == null:
 		return
 	var s := (t - _seal_start()) / SEAL_T
@@ -182,7 +190,7 @@ func _build(d: Dictionary) -> void:
 	custom_minimum_size = Vector2(400 if wide else 380, 0)
 	_pct = ACCESS.text_scale()
 	_tight = _need(d) > SHEET_H
-	while _tight and roundi(UI.T_BODY * _pct / 100.0) > TEXT_MIN and _need(d) > SHEET_H:
+	while _tight and roundi(UI.T_CAPTION * _pct / 100.0) > TEXT_MIN and _need(d) > SHEET_H:
 		_pct -= 5
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", _gap())
@@ -196,29 +204,12 @@ func _build(d: Dictionary) -> void:
 		cap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		for k in ["normal_font_size", "bold_font_size"]:
 			cap.add_theme_font_size_override(k, _px(UI.T_CAPTION))
-	if _win:
-		var count := _text(_stars_text(), UI.T_CAPTION, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER, not _tight)
-		count.name = "StarsCaption"
-		if _tight:
-			var line := HBoxContainer.new()
-			if cap != null:
-				line.add_child(cap)
-			line.add_child(count)
-			v.add_child(line)
-			v.add_child(_star_row())
-		else:
-			if cap != null:
-				v.add_child(cap)
-			v.add_child(_star_row())
-			v.add_child(count)
-	elif cap != null:
+	if cap != null:
 		v.add_child(cap)
+	if _win:
+		v.add_child(_star_row())
 	var rows: Array = d.get("rows", [])
 	if not rows.is_empty():
-		if not _win:
-			var did := UI.heading(Loc.t("res_did"), UI.T_H3, UI.INDIGO)
-			did.name = "Did"
-			v.add_child(did)
 		v.add_child(_ledger(rows))
 	for x: Array in d.get("extras", []):
 		v.add_child(_text(str(x[0]), int(x[2]), x[1]))
@@ -253,25 +244,30 @@ func _need(d: Dictionary) -> float:
 	var h := 22.0 + 6.0 + _plate_min(_seal_side(wide))  # sheet margins, a little slack for symbol fonts
 	var cap := str(d.get("who_name", ""))
 	if cap != "":
-		var beside := _wide_of(_stars_text(), UI.T_CAPTION) + 4.0 if _win and _tight else 0.0
-		h += _high_of(cap + "  ● " + Loc.t("kind_fiction"), UI.T_CAPTION, width - beside) + _gap()
+		h += _high_of(cap + "  ● " + Loc.t("kind_fiction"), UI.T_CAPTION, width) + _gap()
 	if _win:
 		h += STAR_ROW + _gap()
-		if not _tight or cap == "":
-			h += _high_of(_stars_text(), UI.T_CAPTION, width) + _gap()
 	var rows: Array = d.get("rows", [])
-	if not rows.is_empty():
-		h += _gap() + (0.0 if _win else 40.0 + _gap())
-	for r: Array in rows:
-		var side := maxf(72.0, _wide_of(str(r[1]), UI.T_H3)) + UI.S2 + (24.0 + UI.S2 if r.size() > 2 and str(r[2]) != "" else 0.0)
-		h += maxf(34.0, maxf(_high_of(str(r[1]), UI.T_H3, width), _high_of(str(r[0]), UI.T_BODY, width - side)))
+	for i in range(0, rows.size(), 2):
+		var row := 0.0
+		for r: Array in rows.slice(i, i + 2):
+			row = maxf(row, _number_h() + _high_of(str(r[0]), UI.T_CAPTION, _tile_text_w(width)))
+		h += row + (UI.S2 if i > 0 else _gap())
 	for x: Array in d.get("extras", []):
 		h += _high_of(str(x[0]), int(x[2]), width) + _gap()
 	return h
 
 
-func _wide_of(text: String, size: int) -> float:
-	return ACCESS.font(UI.FONT_STRONG, "strong").get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, _px(size)).x
+func _tile_text_w(width: float) -> float:
+	return (width - UI.S2) * 0.5 - TILE_ICON - UI.S2
+
+
+func _number_h() -> float:
+	return ACCESS.font(UI.FONT_STRONG, "strong").get_height(_number_px())
+
+
+func _number_px() -> int:
+	return roundi(T_NUMBER * minf(_pct, 115) / 100.0)
 
 
 func _high_of(text: String, size: int, width: float) -> float:
@@ -307,7 +303,14 @@ func _plate(who: String, side: int) -> Control:
 				plate.draw_colored_polygon(_corner(r.size, c), UI.PAPER_LIGHT)
 		plate.draw_style_box(line, r))
 	if _win:
-		_seal = UI.seal(_seal_text(), side, UI.RED)
+		_seal = UI.seal("", side, UI.RED)  # the title already says it is won: the seal carries the drum star
+		var star := Control.new()
+		star.name = "SealStar"
+		star.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		UI.full(star)
+		star.draw.connect(func(): CardFace.draw_emblem(star, "drum", Rect2(star.size * 0.18, star.size * 0.64), UI.PAPER_LIGHT, UI.RED_DEEP, UI.RED))
+		_seal.add_child(star)
+		_seal.accessibility_name = Loc.t("res_seal")
 		_seal.name = "Seal"
 		_seal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		plate.add_child(_seal)
@@ -338,16 +341,10 @@ static func _corner(size: Vector2, which: int) -> PackedVector2Array:
 	return pts
 
 
-static func _seal_text() -> String:
-	var a := Loc.t("res_seal").to_upper()
-	if Loc.bilingual:
-		a += "\n" + Loc.pick(Loc._ui.get("res_seal", {}), Loc.other()).to_upper()
-	return a
-
-
 func _star_row() -> Control:
 	var row := Control.new()
 	row.name = "Stars"
+	row.accessibility_name = _stars_text()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.custom_minimum_size = Vector2(STAR_PITCH * 2.0 + STAR, STAR_ROW)
 	for i in 3:
@@ -404,27 +401,50 @@ static func _draw_empty(c: Control) -> void:
 
 
 func _ledger(rows: Array) -> Control:
-	var v := VBoxContainer.new()
-	v.name = "Ledger"
-	v.add_theme_constant_override("separation", 0)
-	for i in rows.size():
-		var r: Array = rows[i]
-		var row := HBoxContainer.new()
-		row.custom_minimum_size = Vector2(0, 34)
-		row.add_theme_constant_override("separation", UI.S2)
-		if i < rows.size() - 1:
-			row.draw.connect(func(): row.draw_rect(Rect2(0, row.size.y - 2.0, row.size.x, 2.0), Color(UI.INK, 0.25)))
-		var kind := str(r[2]) if r.size() > 2 else ""
-		if kind != "":
-			var ic := UI.icon(kind, 24.0)
-			ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			row.add_child(ic)
-		var l := _text(str(r[0]), UI.T_BODY, UI.INK)
-		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(l)
-		var val := _text(str(r[1]), UI.T_H3, UI.INK, HORIZONTAL_ALIGNMENT_RIGHT, false)
+	var g := GridContainer.new()
+	g.name = "Ledger"
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", UI.S2)
+	g.add_theme_constant_override("v_separation", UI.S2)
+	for r: Array in rows:
+		var tile := HBoxContainer.new()
+		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tile.add_theme_constant_override("separation", UI.S2)
+		var pic := Control.new()
+		pic.custom_minimum_size = Vector2(TILE_ICON, TILE_ICON)
+		pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		pic.draw.connect(_draw_icon.bind(pic, str(r[2]) if r.size() > 2 else ""))
+		tile.add_child(pic)
+		var words := VBoxContainer.new()
+		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		words.add_theme_constant_override("separation", 0)
+		tile.add_child(words)
+		var val := UI.label(str(r[1]), T_NUMBER, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
 		val.add_theme_font_override("font", ACCESS.font(UI.FONT_STRONG, "strong"))
-		val.custom_minimum_size = Vector2(72, 0)
-		row.add_child(val)
-		v.add_child(row)
-	return v
+		val.add_theme_font_size_override("font_size", _number_px())
+		words.add_child(val)
+		words.add_child(_text(str(r[0]), UI.T_CAPTION, UI.INK_SOFT))
+		g.add_child(tile)
+		var digits := str(r[1]).trim_prefix("+")
+		if _win and digits.is_valid_int():
+			_counts.append([val, str(r[1]), "+" if str(r[1]).begins_with("+") else "", int(digits)])
+	return g
+
+
+static func _draw_icon(c: Control, kind: String) -> void:
+	var box := Rect2(Vector2.ZERO, c.size).grow(-2)
+	if kind == "clock":
+		var mid := box.get_center()
+		var rad := box.size.x * 0.5
+		c.draw_circle(mid, rad, UI.INK, true, -1.0, true)
+		c.draw_circle(mid, rad - 3.0, UI.PAPER_LIGHT, true, -1.0, true)
+		c.draw_polyline(PackedVector2Array([mid - Vector2(0, rad * 0.6), mid, mid + Vector2(rad * 0.45, rad * 0.2)]), UI.INDIGO, 3.0, true)
+		return
+	var ink: Color = {"blade": UI.INDIGO, "flame": UI.RED, "coin": UI.GOLD, "stake": UI.PAPER_SHADE}.get(kind, Color.TRANSPARENT)
+	if ink.a > 0.0:
+		CardFace.draw_emblem(c, kind, box, ink, UI.INK, UI.PAPER_LIGHT)
+		return
+	var tex := UI.icon_tex(kind, int(box.size.x), UI.GREEN_DEEP)
+	if tex != null:
+		c.draw_texture_rect(tex, box, false)

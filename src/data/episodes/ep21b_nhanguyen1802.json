@@ -21,9 +21,14 @@
   "vi": "Bảo vệ đoàn đo đạc trên đường thiên lý và hạ tên đầu lĩnh cướp đường!",
   "en": "Protect the survey party on the Thien Ly road and defeat the bandit chief!"
  },
+ "order": {
+  "vi": "Hộ tống đoàn đo đạc!",
+  "en": "Escort the survey party!",
+  "kind": "fiction"
+ },
  "art": {
   "bg": "ep14_lythaito1010_bg",
-  "card": "ep21b_nhanguyen1802_card"
+  "card": "sc21b_capital"
  },
  "mode": {
   "type": "waves",
@@ -63,7 +68,7 @@
  },
  "intro": [
   {
-   "art": "ep21b_nhanguyen1802_b1",
+   "art": "sc21b_capital",
    "who": "ong_su",
    "text": {
     "vi": "Sau khi đánh bại nhà Tây Sơn, năm 1802 Nguyễn Ánh lên ngôi hoàng đế, niên hiệu Gia Long, mở đầu triều Nguyễn. Đất nước từ Bắc vào Nam nằm dưới một triều đình.",
@@ -74,7 +79,7 @@
    ]
   },
   {
-   "art": "ep21b_nhanguyen1802_b2",
+   "art": "ep04_haibatrung_b2",
    "who": "minh",
    "name": {
     "vi": "Minh",
@@ -86,7 +91,7 @@
    }
   },
   {
-   "art": "ep21b_nhanguyen1802_b3",
+   "art": "sc21b_river",
    "who": "ong_su",
    "text": {
     "vi": "Năm 1804, quốc hiệu Việt Nam được chính thức đặt. Sách sử chép hơi khác nhau về tên nước trong những năm đầu, nên em nhớ mốc 1804 là chắc nhất.",
@@ -97,7 +102,7 @@
    ]
   },
   {
-   "art": "ep21b_nhanguyen1802_b4",
+   "art": "sc21b_lotus",
    "who": "ong_su",
    "text": {
     "vi": "Kinh đô đặt ở Phú Xuân, nay là Huế, ở miền Trung. Từ năm 1805, triều đình bắt đầu xây kinh thành Huế bên sông Hương. Dân gian kể chuyện chọn đất theo phong thủy, em xem thẻ truyền thuyết nhé!",
@@ -109,7 +114,7 @@
    ]
   },
   {
-   "art": "ep21b_nhanguyen1802_b5",
+   "art": "sc21b_capital",
    "who": "ha",
    "name": {
     "vi": "Hà",
@@ -124,7 +129,7 @@
    ]
   },
   {
-   "art": "ep21b_nhanguyen1802_b6",
+   "art": "sc21b_capital",
    "who": "ong_su",
    "text": {
     "vi": "Đường quan lộ Bắc – Nam có trạm dịch dọc đường để chuyển công văn. Người ta quen gọi là đường thiên lý. Cũng thời này, nhà Nguyễn soạn bộ luật Hoàng Việt luật lệ, ban hành năm 1815.",
@@ -136,7 +141,7 @@
    ]
   },
   {
-   "art": "ep21b_nhanguyen1802_b7",
+   "art": "sc21b_lotus",
    "who": "ong_su",
    "text": {
     "vi": "Đến thời vua Minh Mạng, triều đình muốn quản lý chặt hơn. Các năm 1831–1832, cả nước được chia lại thành khoảng 30 tỉnh, do quan triều đình cử về cai quản.",
@@ -147,7 +152,7 @@
    ]
   },
   {
-   "art": "ep21b_nhanguyen1802_b8",
+   "art": "sc00_forest",
    "who": "ong_su",
    "text": {
     "vi": "Đường xa, nhiều đoạn vắng vẻ, đoàn đo đạc và đoàn công văn phải đi cẩn thận. Đến lượt em! Hãy bảo vệ đoàn đo đạc trên đường thiên lý và hạ tên đầu lĩnh cướp đường. Đây chỉ là trò chơi!",
@@ -157,7 +162,7 @@
  ],
  "outro": [
   {
-   "art": "ep21b_nhanguyen1802_b9",
+   "art": "sc27_delta",
    "who": "ong_su",
    "text": {
     "vi": "Năm 1838, vua Minh Mạng đổi tên nước là Đại Nam (một số sách ghi là đầu năm 1839). Đất nước rộng lớn, kéo dài từ Bắc vào Nam, với kinh đô ở Huế.",
@@ -168,7 +173,7 @@
    ]
   },
   {
-   "art": "ep21b_nhanguyen1802_b10",
+   "art": "sc21b_capital",
    "who": "ong_su",
    "text": {
     "vi": "Triều Nguyễn cũng quan tâm đến biển đảo. Theo sử triều Nguyễn, năm 1816 vua Gia Long sai thủy quân ra Hoàng Sa khảo sát đường biển. Những năm 1830, vua Minh Mạng cho thuyền ra đo đạc, vẽ bản đồ, dựng đền và bia. Ngày nay quần đảo này còn có tranh chấp giữa các nước, nên em xem kỹ thẻ nhé.",
@@ -179,7 +184,7 @@
    ]
   },
   {
-   "art": "ep21b_nhanguyen1802_b11",
+   "art": "sc21b_lotus",
    "who": "ong_su",
    "text": {
     "vi": "Nhưng đời sống không yên ả mãi. Thiên tai, đói kém và thuế nặng khiến nhiều nơi có nông dân nổi dậy, như cuộc nổi dậy của Phan Bá Vành (1821–1827) và Lê Văn Khôi (1833–1835).",
@@ -190,7 +195,7 @@
    ]
   },
   {
-   "art": "ep21b_nhanguyen1802_b12",
+   "art": "sc21b_lotus",
    "who": "ong_su",
    "text": {
     "vi": "Triều đình lo ngại ảnh hưởng của các giáo sĩ phương Tây. Năm 1825 vua Minh Mạng cấm giáo sĩ nước ngoài vào nước; từ năm 1833 có chỉ dụ cấm đạo Thiên Chúa, về sau còn gắt hơn. Triều đình cũng hạn chế buôn bán với tàu phương Tây.",
@@ -201,7 +206,7 @@
    ]
   },
   {
-   "art": "ep21b_nhanguyen1802_b13",
+   "art": "sc22_ship",
    "who": "ong_su",
    "text": {
     "vi": "Tháng 4 năm 1847, thời vua Thiệu Trị, tàu chiến Pháp, đến để đòi thả một giáo sĩ bị bắt, đã bắn chìm tàu của triều đình ở cửa biển Đà Nẵng. Các nước phương Tây ngày càng muốn mở cửa nước ta bằng sức mạnh.",
@@ -212,7 +217,7 @@
    ]
   },
   {
-   "art": "ep21b_nhanguyen1802_b14",
+   "art": "ep03_trieuda_b7",
    "who": "ong_su",
    "text": {
     "vi": "Dưới thời vua Tự Đức, nước ta vẫn giữ chính sách hạn chế đó khi năm 1858 Pháp tấn công Đà Nẵng. Câu chuyện đó ở màn kế tiếp. Trước khi đi tiếp, em hãy xem thẻ nhìn lại triều Nguyễn: có cả điểm được khen lẫn điểm bị phê phán. Em đã hoàn thành màn đường thiên lý!",

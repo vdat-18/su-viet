@@ -21,6 +21,11 @@
   "vi": "Giữ vững thành Đại La và đánh bại thủ lĩnh quân cướp!",
   "en": "Hold the citadel of Dai La and defeat the bandit chief!"
  },
+ "order": {
+  "vi": "Giữ thành Đại La khỏi quân cướp!",
+  "en": "Hold Dai La against the bandits!",
+  "kind": "fiction"
+ },
  "art": {
   "bg": "ep08_khuc_bg",
   "card": "ep08_khuc_card"

@@ -32,7 +32,8 @@ func _initialize() -> void:
 	var saved_main: Variant = _fx.main
 	var saved_lang: String = _loc.lang
 	_save.path = "user://_first_tide_tests_save.json"
-	var tests: Array[Callable] = [test_strings, test_shooter_sees_every_beat, test_nobody_plays, test_hostile_players,
+	var tests: Array[Callable] = [test_strings, test_shooter_sees_every_beat, test_nobody_plays, test_rest_at_low_water,
+		test_breaks_only_from_shots, test_small_child, test_never_pinned, test_hostile_players,
 		test_rammed, test_only_caught_when_low, test_no_way_through, test_ram_grace, test_finger_is_no_mouse, test_skip_anywhere, test_skip_too_early, test_pauses, test_then_args, test_keys, test_mouse_and_pad,
 		test_touch, test_few_words, test_fits, test_reduced_motion, test_page, test_resize, test_step_is_cheap]
 	for c in tests:
@@ -109,14 +110,30 @@ func _play(s: Control, brain: Callable, watch := Callable()) -> Array:
 	return said
 
 
-## Someone who gets it: shoots, keeps away from the bow, rows round the ship when it comes near.
+## Someone who gets it: rows over the stakes when the ship is on this side, shoots the rest of the time.
 func _good(s: Control) -> void:
 	Input.action_press("attack")
 	var off: Vector2 = s.player.position - s.ship.position
-	if off.length() < 260.0:
+	if s.bounces >= 3 and s.phase != FT.HUSH and s.phase != FT.STUCK and s._should_cross():
+		_steer(Vector2(-s._side, 0))
+	elif off.length() < 260.0 and s.phase < FT.STUCK:
 		_steer((off.normalized() + off.normalized().orthogonal() * 0.8).normalized())
 	else:
 		_steer(Vector2.ZERO)
+
+
+## A small child: reacts late, holds a key for a moment and lets go again, taps slowly, often looks away, and does only
+## what the pictures show (arrows on the water: row that way; the attack key or the red ring: shoot).
+func _child(s: Control) -> void:
+	var beat := fmod(s.t, 4.0)
+	_release()
+	if s.t < 5.0 or beat > 2.6:
+		return
+	if s._should_cross():
+		_steer(Vector2(-s._side, 0))
+	elif s.phase == FT.STUCK or s.phase == FT.TRY:
+		if fmod(s.t, 0.5) < 0.1:
+			Input.action_press("attack")
 
 
 func test_strings() -> Array:
@@ -160,21 +177,123 @@ func test_shooter_sees_every_beat() -> Array:
 	return e
 
 
+## Nobody there: the ship lies off, nothing is hit and nothing happens by itself; the pictures keep asking. Whoever
+## comes back finds everything as slow as at the start.
 func test_nobody_plays() -> Array:
 	var e: Array = []
 	var s := await _open()
-	var said := _play(s, func(_x): pass)
-	if s.phase != FT.PAGE or s.t > 65.0:
-		e.append("must end by itself: phase %d, %.0f s" % [s.phase, s.t])
-	for k in ["glide", "hush", "stuck", "broke"]:
-		if not said.has(k):
-			e.append("never saw " + k)
-	print("      nobody plays: %.1f s, %s" % [s.t, said])
+	var bumped := false
+	var asked := 0
+	for i in 3000:
+		s.step(DT)
+		bumped = bumped or s.player.immune_t > 0.0 or s.player.vel.length() > 1.0
+		if s._hint != "" and (s.phase == FT.TRY or s._trail.visible):
+			asked += 1
+	if s.phase != FT.LURE or s.glided or s.tide < FT.HIGH or s.ship.hp < s.ship.max_hp:
+		e.append("something happened by itself: phase %d, tide %.2f, hull %.0f" % [s.phase, s.tide, s.ship.hp])
+	if bumped:
+		e.append("the ship must leave a resting boat alone")
+	if asked < 2900:
+		e.append("the pictures were there for only %d of 3000 steps" % asked)
+	if s._hurry():
+		e.append("waiting must not make the ship faster")
+	var from: float = s.t
+	var said := _play(s, _good)
+	if s.phase != FT.PAGE or s.t - from > 60.0 or not said.has("stuck"):
+		e.append("coming back: phase %d, %.0f s, %s" % [s.phase, s.t - from, said])
 	_close(s)
 	return e
 
 
-## Corner sitters, ship huggers, random rowers: always under 65 s, always on the water.
+## Resting at low water, too: the ship comes no nearer than the edge of the stakes and is not caught.
+func test_rest_at_low_water() -> Array:
+	var e: Array = []
+	for side: float in [-1.0, 1.0]:
+		var s := await _open()
+		s.glided = true
+		s.tide = FT.LOW_TIDE
+		s.ship.position = s._field + Vector2(260.0 * side, 0)
+		s.player.position = s._field + Vector2(75.0 * side, 60)   # close to the stakes, but not over them
+		s._set_phase(FT.LOW)
+		var asked := false
+		for i in 1200:
+			s.step(DT)
+			asked = asked or s._trail.visible and s._hint.begins_with("move")
+		if s.phase != FT.LOW or s.again > 0 or not asked:
+			e.append("side %d: phase %d, again %d, asked %s" % [side, s.phase, s.again, asked])
+		_play(s, _good)
+		if s.phase != FT.PAGE:
+			e.append("side %d: cannot go on" % side)
+		_close(s)
+	return e
+
+
+## Caught, but only the player's arrows break it.
+func test_breaks_only_from_shots() -> Array:
+	var e: Array = []
+	var s := await _open()
+	s.tide = 0.2
+	s._impale()
+	for i in 1500:
+		s.step(DT)
+	if s.phase != FT.STUCK or s.ship.hp < s.ship.max_hp or not s._hint.begins_with("attack"):
+		e.append("alone: phase %d, hull %.0f, hint %s" % [s.phase, s.ship.hp, s._hint])
+	Input.action_press("attack")
+	for i in 240:
+		s.step(DT)
+	if s.phase == FT.STUCK:
+		e.append("8 s of arrows do not break it, hull %.0f" % s.ship.hp)
+	_close(s)
+	return e
+
+
+func test_small_child() -> Array:
+	var e: Array = []
+	for w: float in [1280.0, 1728.0]:
+		var s := await _open({}, Vector2(w, 720))
+		var said := _play(s, _child)
+		print("      small child at %d: %.1f s, %s" % [w, s.t, said])
+		if s.phase != FT.PAGE or s.t > 60.0:
+			e.append("at %d: phase %d after %.0f s" % [w, s.phase, s.t])
+		_close(s)
+	return e
+
+
+## Whoever just holds the key the arrows on the water point to gets over the stakes, wherever the ship lies.
+func test_never_pinned() -> Array:
+	var e: Array = []
+	var worst := 0.0
+	var s := await _open()
+	for boat: Vector2 in [Vector2(-392, 292), Vector2(-392, 0), Vector2(-392, -200), Vector2(-250, 100)]:
+		for by: Vector2 in [Vector2(-270, 243), Vector2(-160, 0), Vector2(-160, -150), Vector2(-250, 100), Vector2(-200, 240)]:
+			for turn: float in [0.0, PI * 0.5, PI, PI * 1.25]:
+				for side: float in [1.0, -1.0]:
+					s.again = 0
+					s._awake = 0.0
+					s.tide = FT.LOW_TIDE
+					s._pins.clear()
+					s._set_phase(FT.LOW)
+					s.player.immune_t = 0.0
+					s.player.vel = Vector2.ZERO
+					s._chase = false
+					s._side = -side
+					s.ship.position = s._field + by * Vector2(side, 1)
+					s.ship.heading = turn
+					s.player.position = s._field + boat * Vector2(side, 1)
+					var sec := 0.0
+					while s.phase == FT.LOW and s._side != side and sec < 15.0:
+						_steer(Vector2(side, 0))
+						s.step(DT)
+						sec += DT
+					worst = maxf(worst, sec)
+					if s._side != side:
+						e.append("boat %s, ship %s turned %.1f, side %d: phase %d after %.0f s" % [boat, by, turn, side, s.phase, sec])
+	print("      longest way over: %.1f s" % worst)
+	_close(s)
+	return e.slice(0, 8)
+
+
+## Corner sitters, ship huggers, random rowers: always on the water, never set back twice, and the way on stays open.
 func test_hostile_players() -> Array:
 	var e: Array = []
 	var rng := RandomNumberGenerator.new()
@@ -188,14 +307,18 @@ func test_hostile_players() -> Array:
 	for w: float in [1280.0, 1728.0]:
 		for n: String in brains:
 			var s := await _open({}, Vector2(w, 720))
-			var out := [0]
-			_play(s, brains[n], func(x: Control):
-				var p: Vector2 = x.player.position
-				if p.x < x._bank(p.y, 0) or p.x > x._bank(p.y, 1) or p.y < 0.0 or p.y > 720.0: out[0] += 1)
-			if s.phase != FT.PAGE or s.t > 65.0:
-				e.append("%s at %d: phase %d, %.0f s" % [n, w, s.phase, s.t])
-			if out[0] > 0:
+			var out := 0
+			for i in 1200:
+				(brains[n] as Callable).call(s)
+				s.step(DT)
+				var p: Vector2 = s.player.position
+				if p.x < s._bank(p.y, 0) or p.x > s._bank(p.y, 1) or p.y < 0.0 or p.y > 720.0: out += 1
+			if out > 0:
 				e.append("%s left the river" % n)
+			var from: float = s.t
+			_play(s, _good)
+			if s.phase != FT.PAGE or s.t - from > 60.0:
+				e.append("%s at %d: phase %d, %.0f s after he understood" % [n, w, s.phase, s.t - from])
 			if s.again > FT.MAX_AGAIN:
 				e.append("%s: water rose %d times" % [n, s.again])
 			_close(s)
@@ -269,8 +392,9 @@ func test_no_way_through() -> Array:
 				var way := Vector2.from_angle(deg_to_rad(deg)) * side
 				var from: Vector2 = s._field + Vector2(0, y) - way * 260.0
 				s.ship.heading = way.angle()
-				s._sea = s._field + Vector2(0, y) + way * 5000.0
-				s.player.position = Vector2(-900, -900)
+				s._chase = true
+				s.player.position = s._field + Vector2(0, y) + way * 900.0
+				s._side = signf(way.x)
 				for i in 60:
 					s.ship.position = from + way * i * 9.0
 					s._ship_v = 0.0

@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "doi_do" (ep14, Ly Thai To moves the capital, 1010): survey the land of Dai La.
 ##
 ## What the sources say (docs/research/ep14_lythaito1010.md, episode JSON):
@@ -56,7 +57,7 @@ func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id) or run.bot or not Fx.main:
 		return
 	_said[id] = true
-	Fx.main.toast(_s(key), col)
+	Say.tell(run, key, col)
 
 
 func _open(i: int) -> bool:
@@ -114,11 +115,15 @@ func bot_goal() -> Vector2:
 
 
 func hud_text() -> String:
-	var line := _s("dd_rule_hud") % [done_n, pts.size()]
-	for i in pts.size():
-		if _open(i) and prog[i] > 0.0:
-			line += "\n" + _s(NAMES[i]) + " " + str(int(prog[i] / SURVEY_T * 100.0)) + "%"
-	return line
+	return _s("dd_rule_hud") % [done_n, pts.size()]
+
+
+func hud_icon() -> String:
+	return "flag"
+
+
+func hud_ratio() -> float:
+	return float(done_n) / float(maxi(pts.size(), 1))
 
 
 func draw_world(c: Node2D) -> void:

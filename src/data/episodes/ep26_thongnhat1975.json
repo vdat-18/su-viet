@@ -21,9 +21,14 @@
   "vi": "Giữ vững chiếc cầu qua những đợt sạt lở!",
   "en": "Hold the bridge against the landslides!"
  },
+ "order": {
+  "vi": "Giữ chiếc cầu qua sạt lở!",
+  "en": "Hold the bridge against landslides!",
+  "kind": "fiction"
+ },
  "art": {
   "bg": "ep04_haibatrung_bg",
-  "card": "ep26_thongnhat1975_card"
+  "card": "sc26_train"
  },
  "mode": {
   "type": "waves",
@@ -62,7 +67,7 @@
  },
  "intro": [
   {
-   "art": "ep26_thongnhat1975_b1",
+   "art": "sc00_forest",
    "who": "ong_su",
    "unlock": [
     "c26_background",
@@ -74,7 +79,7 @@
    }
   },
   {
-   "art": "ep26_thongnhat1975_b2",
+   "art": "sc00_forest",
    "who": "ong_su",
    "unlock": [
     "c26_hcm_campaign"
@@ -85,7 +90,7 @@
    }
   },
   {
-   "art": "ep26_thongnhat1975_b3",
+   "art": "sc26_train",
    "who": "ong_su",
    "unlock": [
     "c26_apr30"
@@ -96,7 +101,7 @@
    }
   },
   {
-   "art": "ep26_thongnhat1975_b4",
+   "art": "sc26_train",
    "who": "hoa_cau",
    "unlock": [
     "c26_hoa_fiction"
@@ -107,7 +112,7 @@
    }
   },
   {
-   "art": "ep26_thongnhat1975_b5",
+   "art": "sc26_train",
    "who": "ong_su",
    "text": {
     "vi": "Nhiệm vụ của em: giữ vững chiếc cầu trước những đợt sạt lở để con đường thông suốt. Đây là phép ẩn dụ của trò chơi, không phải một trận đánh!",
@@ -117,7 +122,7 @@
  ],
  "outro": [
   {
-   "art": "ep26_thongnhat1975_b6",
+   "art": "sc26_train",
    "who": "ong_su",
    "unlock": [
     "c26_consult"
@@ -128,7 +133,7 @@
    }
   },
   {
-   "art": "ep26_thongnhat1975_b7",
+   "art": "sc24_flag",
    "who": "ong_su",
    "unlock": [
     "c26_election76"
@@ -139,7 +144,7 @@
    }
   },
   {
-   "art": "ep26_thongnhat1975_b8",
+   "art": "ep06_lynamde_b10",
    "who": "ong_su",
    "unlock": [
     "c26_reunify",
@@ -151,7 +156,7 @@
    }
   },
   {
-   "art": "ep26_thongnhat1975_b9",
+   "art": "sc26_train",
    "who": "ong_su",
    "unlock": [
     "c26_perspectives"

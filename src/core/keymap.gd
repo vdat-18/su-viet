@@ -53,9 +53,10 @@ static func text(key: String) -> String:
 
 # ---- defaults and presets
 
+## No Ctrl here: held together with W of player 1 it is Ctrl+W, and the browser closes the tab.
 static func p2_defaults() -> Dictionary:
 	return {"p2_up": [KEY_UP, 0], "p2_down": [KEY_DOWN, 0], "p2_left": [KEY_LEFT, 0], "p2_right": [KEY_RIGHT, 0],
-		"p2_attack": [KEY_ENTER, KEY_CTRL], "p2_dash": [KEY_SHIFT, KEY_KP_0], "p2_special": [KEY_SLASH, KEY_KP_1]}
+		"p2_attack": [KEY_ENTER, KEY_KP_ENTER], "p2_dash": [KEY_SHIFT, KEY_KP_0], "p2_special": [KEY_SLASH, KEY_KP_1]}
 
 
 static func is_p2(action: String) -> bool:
@@ -374,7 +375,7 @@ static func _watch_battles() -> void:
 static func _on_node_added(n: Node) -> void:
 	var s := n.get_script() as Script
 	if s != null and s.resource_path == RUN_SCRIPT:
-		n.ready.connect(_on_battle_ready.bind(n), CONNECT_ONE_SHOT)
+		n.connect("built", _on_battle_ready.bind(n), CONNECT_ONE_SHOT)   # not `ready`: under the cover that comes before run.gd resets "special" to Q
 
 
 static func _on_battle_ready(run: Node) -> void:

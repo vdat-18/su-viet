@@ -21,9 +21,14 @@
   "vi": "Giữ bếp lửa sân đình cháy qua trận mưa giông!",
   "en": "Keep the village fire burning through the rainstorm!"
  },
+ "order": {
+  "vi": "Giữ bếp lửa cháy qua mưa giông!",
+  "en": "Keep the fire burning through the storm!",
+  "kind": "fiction"
+ },
  "art": {
   "bg": "ep04_haibatrung_bg",
-  "card": "ep23b_1930_card"
+  "card": "sc23b_factory"
  },
  "mode": {
   "type": "waves",
@@ -62,7 +67,7 @@
  },
  "intro": [
   {
-   "art": "ep23b_1930_b1",
+   "art": "sc23b_factory",
    "who": "ong_su",
    "unlock": [
     "c23b_nguyenaiquoc"
@@ -73,7 +78,7 @@
    }
   },
   {
-   "art": "ep23b_1930_b2",
+   "art": "sc23b_factory",
    "who": "ong_su",
    "unlock": [
     "c23b_founding"
@@ -84,7 +89,7 @@
    }
   },
   {
-   "art": "ep23b_1930_b3",
+   "art": "ep04_haibatrung_b2",
    "who": "minh",
    "text": {
     "vi": "Ông ơi, hội nghị họp nhiều ngày, vậy sao ngày kỷ niệm lại là mồng 3 tháng 2 ạ?",
@@ -92,7 +97,7 @@
    }
   },
   {
-   "art": "ep23b_1930_b4",
+   "art": "ep03_trieuda_b7",
    "who": "ong_su",
    "unlock": [
     "c23b_date"
@@ -103,7 +108,7 @@
    }
   },
   {
-   "art": "ep23b_1930_b5",
+   "art": "sc18_mountains",
    "who": "ong_su",
    "unlock": [
     "c23b_nguyenthaihoc",
@@ -115,7 +120,7 @@
    }
   },
   {
-   "art": "ep23b_1930_b6",
+   "art": "sc18_mountains",
    "who": "ong_su",
    "unlock": [
     "c23b_saying"
@@ -126,7 +131,7 @@
    }
   },
   {
-   "art": "ep23b_1930_b7",
+   "art": "sc23b_fire",
    "who": "ong_su",
    "unlock": [
     "c23b_nghetinh"
@@ -137,7 +142,7 @@
    }
   },
   {
-   "art": "ep23b_1930_b8",
+   "art": "sc23b_fire",
    "who": "minh",
    "unlock": [
     "c23b_beplua_fiction"
@@ -148,7 +153,7 @@
    }
   },
   {
-   "art": "ep23b_1930_b9",
+   "art": "sc23b_fire",
    "who": "ong_su",
    "text": {
     "vi": "Nhiệm vụ của em: giữ bếp lửa sân đình cháy qua trận mưa giông. Đây là phép ẩn dụ của trò chơi, không phải một trận đánh có thật!",
@@ -158,7 +163,7 @@
  ],
  "outro": [
   {
-   "art": "ep23b_1930_b10",
+   "art": "sc23_lamp",
    "who": "ong_su",
    "unlock": [
     "c23b_xoviet"
@@ -169,7 +174,7 @@
    }
   },
   {
-   "art": "ep23b_1930_b11",
+   "art": "sc23b_factory",
    "who": "ong_su",
    "text": {
     "vi": "Ngày 12/9/1930, hàng nghìn nông dân Hưng Nguyên đi biểu tình. Thực dân Pháp cho máy bay ném bom, làm rất nhiều người thiệt mạng. Ngày 12/9 nay là ngày kỷ niệm Xô viết Nghệ Tĩnh.",
@@ -177,7 +182,7 @@
    }
   },
   {
-   "art": "ep23b_1930_b12",
+   "art": "sc23b_factory",
    "who": "ong_su",
    "text": {
     "vi": "Thực dân Pháp đưa thêm quân, lập nhiều đồn và bắt giam rất nhiều người. Trong năm 1931, các Xô viết lần lượt tan rã và phong trào tạm lắng xuống.",
@@ -185,7 +190,7 @@
    }
   },
   {
-   "art": "ep23b_1930_b13",
+   "art": "sc23b_fire",
    "who": "ong_su",
    "unlock": [
     "c23b_lessons"

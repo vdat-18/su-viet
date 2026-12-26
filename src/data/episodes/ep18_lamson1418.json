@@ -21,9 +21,13 @@
   "vi": "Nấp trong rừng, chờ quân Minh đi sâu vào ải rồi mới phục kích. Hạ tướng Liễu Thăng!",
   "en": "Hide in the forest and wait until the Ming column is deep in the pass before you ambush. Defeat Commander Liu Sheng!"
  },
+ "order": {
+  "vi": "Nấp chờ, rồi phục kích Liễu Thăng!",
+  "en": "Hide, wait, then ambush Liu Sheng!"
+ },
  "art": {
   "bg": "ep05_batrieu_bg",
-  "card": "ep18_lamson1418_card"
+  "card": "sc18_mountains"
  },
  "mode": {
   "type": "waves",
@@ -63,7 +67,7 @@
  },
  "intro": [
   {
-   "art": "ep18_lamson1418_b1",
+   "art": "sc18_mountains",
    "who": "ong_su",
    "unlock": [
     "c18_minh_rule"
@@ -74,7 +78,7 @@
    }
   },
   {
-   "art": "ep18_lamson1418_b2",
+   "art": "sc18_mountains",
    "who": "ong_su",
    "unlock": [
     "c18_le_loi"
@@ -85,7 +89,7 @@
    }
   },
   {
-   "art": "ep18_lamson1418_b3",
+   "art": "sc18_mountains",
    "who": "ong_su",
    "text": {
     "vi": "Ngày 7 tháng 2 năm 1418, Lê Lợi xưng Bình Định vương và dựng cờ khởi nghĩa. Những năm đầu rất gian nan: quân Minh mạnh, nghĩa quân phải đánh du kích và nhiều lần rút lên núi.",
@@ -93,7 +97,7 @@
    }
   },
   {
-   "art": "ep18_lamson1418_b4",
+   "art": "sc19_scroll",
    "who": "ong_su",
    "unlock": [
     "c18_nguyen_trai"
@@ -104,7 +108,7 @@
    }
   },
   {
-   "art": "ep18_lamson1418_b5",
+   "art": "sc18_pass",
    "who": "ong_su",
    "unlock": [
     "c18_tot_dong"
@@ -115,7 +119,7 @@
    }
   },
   {
-   "art": "ep18_lamson1418_b6",
+   "art": "sc18_pass",
    "who": "ong_su",
    "unlock": [
     "c18_scout_fiction"
@@ -128,7 +132,7 @@
  ],
  "outro": [
   {
-   "art": "ep18_lamson1418_b7",
+   "art": "sc18_pass",
    "who": "ong_su",
    "unlock": [
     "c18_chi_lang"
@@ -139,7 +143,7 @@
    }
   },
   {
-   "art": "ep18_lamson1418_b8",
+   "art": "sc19_capital",
    "who": "ong_su",
    "unlock": [
     "c18_dong_quan_oath"
@@ -150,7 +154,7 @@
    }
   },
   {
-   "art": "ep18_lamson1418_b9",
+   "art": "sc18_mountains",
    "who": "ong_su",
    "unlock": [
     "c18_binh_ngo"
@@ -161,7 +165,7 @@
    }
   },
   {
-   "art": "ep18_lamson1418_b10",
+   "art": "sc19_capital",
    "who": "ong_su",
    "unlock": [
     "c18_dynasty",
@@ -173,7 +177,7 @@
    }
   },
   {
-   "art": "ep18_lamson1418_b10",
+   "art": "sc18_pass",
    "who": "linh_tre_lam_son",
    "name": {
     "vi": "Cậu bé trinh sát",

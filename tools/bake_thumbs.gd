@@ -4,8 +4,8 @@ extends SceneTree
 ##   bash tools/godot.sh --headless --path . -s res://tools/bake_thumbs.gd --quit-after 6000
 ## Add  -- --check  to only compare: exit code 1 when a picture is missing from the file or has changed since.
 
-const QUALITY := 0.45
-const MAX_BYTES := 600 * 1000
+const QUALITY := 0.36
+const MAX_BYTES := 1100 * 1000  # painted cards need about 27 KB each; the flat placeholders needed 5
 
 
 func _initialize() -> void:

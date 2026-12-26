@@ -21,9 +21,14 @@
   "vi": "Bảo vệ dân làng trước toán cướp hư cấu thừa lúc loạn lạc. Em không đánh cho chúa nào cả!",
   "en": "Protect the villagers from fictional bandits who strike during the wars. You do not fight for either lord!"
  },
+ "order": {
+  "vi": "Giữ dân làng khỏi toán cướp!",
+  "en": "Protect the villagers from bandits!",
+  "kind": "fiction"
+ },
  "art": {
   "bg": "ep04_haibatrung_bg",
-  "card": "ep19b_trinhnguyen_card"
+  "card": "sc19b_rampart"
  },
  "mode": {
   "type": "waves",
@@ -62,7 +67,7 @@
  },
  "intro": [
   {
-   "art": "ep19b_trinhnguyen_b1",
+   "art": "sc19b_rampart",
    "who": "ong_su",
    "unlock": [
     "c19b_mac"
@@ -73,7 +78,7 @@
    }
   },
   {
-   "art": "ep19b_trinhnguyen_b2",
+   "art": "sc19b_rampart",
    "who": "ong_su",
    "unlock": [
     "c19b_nambac"
@@ -84,7 +89,7 @@
    }
   },
   {
-   "art": "ep19b_trinhnguyen_b3",
+   "art": "sc19b_rampart",
    "who": "ong_su",
    "unlock": [
     "c19b_nguyenhoang",
@@ -96,7 +101,7 @@
    }
   },
   {
-   "art": "ep19b_trinhnguyen_b4",
+   "art": "sc19b_rampart",
    "who": "ong_su",
    "unlock": [
     "c19b_war"
@@ -107,7 +112,7 @@
    }
   },
   {
-   "art": "ep19b_trinhnguyen_b5",
+   "art": "sc19b_rampart",
    "who": "ong_su",
    "unlock": [
     "c19b_luythay"
@@ -118,7 +123,7 @@
    }
   },
   {
-   "art": "ep19b_trinhnguyen_b6",
+   "art": "sc19b_rampart",
    "who": "ong_su",
    "unlock": [
     "c19b_village_fiction"
@@ -131,7 +136,7 @@
  ],
  "outro": [
   {
-   "art": "ep19b_trinhnguyen_b7",
+   "art": "sc25b_river",
    "who": "ong_su",
    "text": {
     "vi": "Năm 1672, hai bên ngừng đánh. Sông Gianh ở Quảng Bình trở thành ranh giới. Phía bắc là Đàng Ngoài, có vua Lê nhưng chúa Trịnh nắm quyền. Phía nam là Đàng Trong của các chúa Nguyễn. Đất nước bị chia cắt khoảng một trăm năm.",
@@ -139,7 +144,7 @@
    }
   },
   {
-   "art": "ep19b_trinhnguyen_b8",
+   "art": "sc19b_port",
    "who": "ong_su",
    "unlock": [
     "c19b_hoian"
@@ -150,7 +155,7 @@
    }
   },
   {
-   "art": "ep19b_trinhnguyen_b9",
+   "art": "sc19c_settlers",
    "who": "ong_su",
    "unlock": [
     "c19b_namtien"
@@ -161,7 +166,7 @@
    }
   },
   {
-   "art": "ep19b_trinhnguyen_b10",
+   "art": "sc19b_rampart",
    "who": "ong_su",
    "unlock": [
     "c19b_people"
@@ -172,7 +177,7 @@
    }
   },
   {
-   "art": "ep19b_trinhnguyen_b10",
+   "art": "sc19b_port",
    "who": "be_lua",
    "name": {
     "vi": "Cô bé trong làng",

@@ -5,6 +5,8 @@ extends Control
 ## args.then: "run" | "results" | "timeline"
 ## Staging: slow pan/zoom over the art, cross-fades, weather particles, ambience and era cues. The words are on a
 ## handscroll (story_scroll.gd) that opens from the middle; the speaker's print stands over its top edge.
+## On the way to a battle the intro is told in three or four beats (KEY_BEATS); then "To battle" stands beside "Hear more",
+## which tells the rest. Nothing is lost: Explore keeps every story whole, and the cards of unheard beats still unlock.
 ## Save key "motion" (default true), reduced motion and low effects each turn off everything that moves.
 
 ## One letter per beat, [intro, outro]: l leaves, m mist, e embers, r rain, d dust motes.
@@ -24,6 +26,24 @@ const SCENERY := {
 	"ep23b_1930": ["ddddeeelr", "eeld"], "ep24_cachmang1945": ["llldr", "lddl"],
 	"ep25_dienbienphu1954": ["llllr", "emml"], "ep25b_1954_1973": ["mlllr", "dddl"],
 	"ep26_thongnhat1975": ["elllr", "dddl"], "ep27_doimoi1986": ["dddlr", "ldld"],
+}
+## The beats of the intro told before the battle, counted from 0: who and when, what it was about, the player's part.
+## Picked by hand so that they make sense without the others and keep every "legend" / "made up for the game" remark
+## about what they tell. An episode that is not listed, or has no more beats than this, is told whole.
+const KEY_BEATS := {
+	"ep00_tiensu_dongson": [0, 5, 6], "ep01_hongbang": [0, 2, 4], "ep02_aduongvuong": [0, 2, 4],
+	"ep03_trieuda": [0, 3, 4], "ep04_haibatrung": [0, 2, 4], "ep04b_champa": [0, 6, 7],
+	"ep04c_phunam_oceo": [0, 3, 6], "ep05_batrieu": [0, 3, 4], "ep06_lynamde": [1, 4, 5],
+	"ep07_maithucloan_phunghung": [1, 3, 5], "ep08_khuc": [0, 1, 5], "ep10_duongdinhnghe931": [0, 1, 2],
+	"ep11_bachdang938": [0, 1, 2, 5], "ep12_dinhbolinh": [0, 1, 5], "ep13_lehoan981": [1, 2, 5],
+	"ep14_lythaito1010": [0, 3, 5], "ep15_lythuongkiet1077": [0, 4, 5], "ep16_diephong_mongnguyen": [0, 2, 5],
+	"ep17_bachdang1288": [0, 2, 5], "ep17b_nhaho1400": [0, 1, 5], "ep18_lamson1418": [0, 2, 5],
+	"ep19_lethanhtong": [0, 3, 5], "ep19b_trinhnguyen": [0, 3, 5], "ep19c_namtien": [0, 1, 6],
+	"ep20_taysonraygam": [1, 3, 4, 5], "ep21_quangtrung1789": [0, 2, 5], "ep21b_nhanguyen1802": [0, 5, 7],
+	"ep22_phapxamluoc1858": [0, 1, 5], "ep23a_yenthe": [0, 2, 5], "ep23_yeunuoc_dautranh": [0, 2, 3, 5],
+	"ep23b_1930": [0, 4, 6, 8], "ep24_cachmang1945": [0, 1, 4], "ep24b_khangchien1946": [0, 4, 9],
+	"ep25_dienbienphu1954": [0, 1, 4], "ep25b_1954_1973": [0, 1, 4], "ep26_thongnhat1975": [0, 2, 4],
+	"ep26b_1976_1989": [0, 1, 8], "ep27_doimoi1986": [0, 2, 4],
 }
 const AMBIENCE := {"l": "leaves", "m": "mist", "e": "embers", "r": "rain", "d": ""}
 ## Camera moves: [zoom from, zoom to, focus from, focus to]; focus is a fraction of the screen.
@@ -55,12 +75,16 @@ const StoryScroll := preload("res://src/ui/story_scroll.gd")
 const TruthBadge := preload("res://src/ui/truth_badge.gd")
 const Weather := preload("res://src/ui/weather.gd")
 const Platform := preload("res://src/core/platform.gd")
+const Learn := preload("res://src/core/learn.gd")
 ## Truth labels, same words as the codex. Order = order of the badges.
 const KIND_COLORS := {"true": UI.GREEN, "legend": UI.GOLD, "fiction": UI.INDIGO}
 
 var args: Dictionary = {}
 var _beats: Array = []
-var _i := 0
+var _i := 0  # the beat on screen, an index into _beats (recordings and scenery go by it)
+var _order: Array[int] = []  # the beats in the order they are told
+var _at := 0  # place of _i in _order
+var _short := 0  # how many beats come before the choice to go or to hear more; 0 = the story is told whole
 var _art: TextureRect  # incoming / current picture
 var _old: TextureRect  # outgoing picture during a cross-fade
 var _move: Array = MOVES[0]
@@ -91,6 +115,9 @@ var _next: Button
 var _arrow: TextureRect  # on _next; nudges once when the line is complete
 var _arrow_tw: Tween
 var _count: Label
+var _steps: HBoxContainer  # counter, new cards, coins
+var _cards: HBoxContainer  # a book and "+2": cards this story has put in the album
+var _new_cards := 0
 var _pips: Control
 var _line_done := false
 var _typing := 0.0
@@ -119,6 +146,12 @@ func _ready() -> void:
 	if _beats.is_empty():
 		_finish()
 		return
+	_order.assign(range(_beats.size()))
+	if kind == "intro" and str(args.get("then", "")) == "run":
+		var first: Array = (KEY_BEATS.get(_ep_id, []) as Array).filter(func(k: int) -> bool: return k < _beats.size())
+		if first.size() > 0 and first.size() < _beats.size():
+			_short = first.size()
+			_order.assign(first + range(_beats.size()).filter(func(k: int) -> bool: return not first.has(k)))
 	_motion = bool(Save.get_v("motion", true)) and not UI.ACCESS.reduce_motion()
 	clip_contents = true
 	var backing := ColorRect.new()
@@ -135,7 +168,8 @@ func _ready() -> void:
 		add_child(_weather)
 	_build_sheet()
 	var skip := _skip
-	var before := StoryBridge.ribbon(_ep_id) if kind == "intro" else ""
+	# someone who has just finished the episode before needs no recap of it (the briefing details still have it)
+	var before := StoryBridge.ribbon(_ep_id) if kind == "intro" and not _played_before() else ""
 	if before != "":
 		_add_ribbon(before)
 	# keyboard / gamepad: the whole page is the "next line" target (Enter, Space or A), arrows reach Skip
@@ -149,7 +183,7 @@ func _ready() -> void:
 	focus_previous = get_path_to(skip)
 	skip.focus_next = skip.get_path_to(self)
 	skip.focus_previous = skip.get_path_to(self)
-	_show(0)
+	_show(_order[0])
 	resized.connect(_on_resized)
 	_open_sheet()
 	Sfx.cue(_era_cue())
@@ -250,12 +284,22 @@ func _build_side() -> VBoxContainer:
 	_count.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))
 	_count.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	steps.add_child(_count)
-	if _beats.size() <= MAX_PIPS:
-		_pips = UI.pips(0, _beats.size(), 18 if _beats.size() <= 6 else 14)
-		_pips.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		steps.add_child(_pips)
+	_cards = HBoxContainer.new()
+	_cards.name = "NewCards"
+	_cards.add_theme_constant_override("separation", UI.S1)
+	_cards.hide()
+	var book := TextureRect.new()
+	book.texture = UI.icon_tex("book", 22, UI.GREEN)
+	book.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	_cards.add_child(book)
+	var plus := UI.label("", UI.T_CAPTION, UI.GREEN, HORIZONTAL_ALIGNMENT_LEFT, false)
+	plus.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))
+	_cards.add_child(plus)
+	_steps = steps
+	steps.add_child(_cards)
+	_build_pips()
 	side.add_child(steps)
-	_next = UI.button(Loc.t("btn_continue"), _advance, block)
+	_next = UI.button(Loc.t("btn_continue"), _press_next, block)
 	_next.focus_mode = Control.FOCUS_NONE  # the page itself is the "next" target for keys and gamepad
 	_arrow = TextureRect.new()
 	_arrow.texture = UI.icon_tex("next", 24, Color.WHITE)
@@ -273,6 +317,30 @@ func _build_side() -> VBoxContainer:
 		UI.quiet(_skip)
 	side.add_child(_skip)
 	return side
+
+
+## One coin per beat still planned: the short telling, or all of them after "Hear more".
+func _build_pips() -> void:
+	if _pips != null:
+		_steps.remove_child(_pips)
+		_pips.queue_free()
+		_pips = null
+	var n := _planned()
+	if n <= MAX_PIPS:
+		_pips = UI.pips(0, n, 18 if n <= 6 else 14)
+		_pips.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		_steps.add_child(_pips)
+
+
+func _planned() -> int:
+	return _short if _short > 0 else _beats.size()
+
+
+func _played_before() -> bool:
+	for k in range(1, Data.episodes.size()):
+		if str(Data.episodes[k]["id"]) == _ep_id:
+			return Save.episode_done(str(Data.episodes[k - 1]["id"]))
+	return false
 
 
 ## The arrow wears the label's colour in every state of the block.
@@ -496,11 +564,17 @@ func _frame_art(r: TextureRect, move: Array, t: float) -> void:
 
 func _show(i: int) -> void:
 	_i = i
+	_at = _order.find(i)
 	if _ribbon:
-		_ribbon.visible = i == 0
+		_ribbon.visible = _at == 0
 	var b: Dictionary = _beats[i]
-	for cid in b.get("unlock", []):
-		Save.unlock_codex(str(cid))
+	for cid in b.get("unlock", []):  # quietly: a message for every card covered the painting and the next screen
+		if not Save.has_codex(str(cid)):
+			Learn.keep_card(str(cid))
+			_new_cards += int(Save.has_codex(str(cid)))
+	_cards.visible = _new_cards > 0
+	(_cards.get_child(1) as Label).text = "+%d" % _new_cards
+	_mark_fork()
 	var art_name := str(b.get("art", ""))
 	var t: Texture2D = Fx.tex(art_name)
 	if t == null:
@@ -530,7 +604,7 @@ func _show(i: int) -> void:
 		_rest_arrow()
 	_text_box.scroll_vertical = 0
 	_typing = 0.0
-	_count.text = "%d / %d" % [i + 1, _beats.size()]
+	_count.text = "%d / %d" % [_at + 1, _planned()]
 	_show_pips()
 	var vo := _vo_path(i)
 	_vo_missing = -1
@@ -580,7 +654,7 @@ func _show_hint() -> void:
 	var other := _portrait.get_combined_minimum_size().x + GAP if _portrait.visible else 0.0
 	var free := size.x - (SHEET_SIDE + StoryScroll.PAD_X) * 2.0 - other - GAP - _side_width()
 	free = minf(free, COLUMN_EM * UI.fs(UI.T_BODY_L))
-	_hint.visible = _i == 0 and need <= free
+	_hint.visible = _at == 0 and need <= free
 	_head_gap.visible = _hint.visible
 
 
@@ -592,15 +666,15 @@ func _show_pips() -> void:
 	if _pips == null:
 		return
 	var step := int(_pips.get_meta("done", 0)) + 1
-	_pips.set_meta("done", _i + 1)
+	_pips.set_meta("done", _at + 1)
 	_pips.queue_redraw()
 	for c in _pips.get_children():
 		c.queue_free()
-	if _motion and step == _i + 1 and _i > 0:  # the new coin lands on its place in the row
+	if _motion and step == _at + 1 and _at > 0:  # the new coin lands on its place in the row
 		var d := int(_pips.custom_minimum_size.y)
 		var coin := UI.pips(1, 1, d)
 		coin.size = Vector2(d, d)
-		coin.position.x = (_pips.custom_minimum_size.x - d) / maxf(_beats.size() - 1, 1) * _i
+		coin.position.x = (_pips.custom_minimum_size.x - d) / maxf(_planned() - 1, 1) * _at
 		_pips.add_child(coin)
 		_land(coin)
 
@@ -691,10 +765,39 @@ func _advance() -> void:
 	if bar.value + bar.page < bar.max_value - 1.0:  # capped text: read the rest before the next line
 		_text_box.scroll_vertical += int(bar.page * 0.8)
 		return
-	if _i + 1 < _beats.size():
-		_show(_i + 1)
+	if _at_fork():
+		_skip_story()  # the short telling is over: a tap goes on to the battle
+	elif _at + 1 < _beats.size():
+		_show(_order[_at + 1])
 	else:
 		_finish()
+
+
+## Is this the last beat of the short telling? The two blocks then read "Hear more" and "To battle".
+func _at_fork() -> bool:
+	return _short > 0 and _at == _short - 1
+
+
+func _mark_fork() -> void:
+	var on := _at_fork()
+	_next.text = Loc.t("story_more" if on else "btn_continue")
+	_next.focus_mode = Control.FOCUS_ALL if on else Control.FOCUS_NONE  # elsewhere the page itself is the "next" target
+	if on:
+		_skip.focus_neighbor_top = _skip.get_path_to(_next)
+		_next.focus_neighbor_bottom = _next.get_path_to(_skip)
+	if _skip.is_inside_tree() and _to_battle():
+		_skip.text = Loc.t("story_go" if on else "btn_skip_story")
+
+
+## The "Continue" block. At the fork it tells the rest of the story instead of leaving.
+func _press_next() -> void:
+	if not _at_fork() or _text.visible_characters < _full_chars:
+		_advance()
+		return
+	_short = 0
+	_build_pips()
+	_show(_order[_at + 1])
+	grab_focus()
 
 
 func _to_battle() -> bool:
@@ -713,12 +816,11 @@ func _skip_story() -> void:
 		skipped.append_array(Data.episode(next_id).get("intro", []))
 	for b: Dictionary in skipped:  # the codex cards of unseen beats still unlock
 		for cid in b.get("unlock", []):
-			Save.unlock_codex(str(cid))
-	if Fx.main != null:
-		Fx.main.toast(Loc.t("story_skip_note"), UI.INDIGO)
+			Learn.keep_card(str(cid))
+	Save.save()
 	Sfx.stop_voice()
 	var id := _ep_id if str(args.get("then", "")) == "run" else next_id
-	load("res://src/core/learn.gd").battle(id)
+	Learn.battle(id)
 
 
 func _finish() -> void:
@@ -730,7 +832,7 @@ func _finish() -> void:
 		"results":
 			Fx.goto("results", args.get("results", {}))
 		"play_next":  # after the prologue: straight into the first unfinished episode
-			load("res://src/core/learn.gd").start(str(Data.next_episode()["id"]))
+			Learn.start(str(Data.next_episode()["id"]))
 		"watch":  # story-only mode: intro, then outro, no battle
 			Fx.goto("story", {"episode": _ep_id, "beats": "outro", "then": "watched"})
 		"watched":

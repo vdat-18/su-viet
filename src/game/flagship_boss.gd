@@ -68,7 +68,6 @@ var _prev_phase_name := ""
 var _base_contact := 22.0
 var _age := 0.0
 var _tipped := false
-var _label: Label = null
 var _ticks: Array[ColorRect] = []  # phase thresholds on the boss health bar
 var _cap_t := 0.0                # captured ship shown after the fight
 var _cap_pos := Vector2.ZERO
@@ -176,12 +175,9 @@ func update(delta: float) -> void:
 		run.player.position += _shove_v * delta
 		run._clamp_to_water(run.player)
 	var e: Unit = run.boss if run.boss != null and is_instance_valid(run.boss) else null
-	if _label != null:
-		_label.visible = e != null
 	if e == null:
 		return
 	_ship = e
-	_ensure_label()
 	_ensure_ticks()
 	_age += delta
 	invuln_t = maxf(0.0, invuln_t - delta)
@@ -313,8 +309,6 @@ func on_kill(e, _from_ally: bool) -> void:
 	_ship = null
 	_down = true
 	_cap_pos = e.position
-	if _label != null:
-		_label.visible = false
 	var fate := str(cfg.get("fate", ""))
 	_fled = fate == "fled"
 	if fate == "captured" or _fled:  # taken alive: the ship stays upright with a rope round it; fled: he runs off
@@ -696,7 +690,7 @@ func _break_free(e: Unit) -> void:
 		_shove_t = 0.25
 		_shove_v = dir * (SHOVE_R - away.length()) / _shove_t
 	var k := "bm_%sphase%d" % [_voice(), mini(phase, 3)]
-	run._show_banner(Loc.t(k), Loc.t(k + "_sub"))
+	run._show_banner(Loc.t(k), "")
 	_say()
 	Sfx.play("boss_phase")
 	var fx := _hudfx()
@@ -732,37 +726,7 @@ func _line(key: String) -> bool:
 func _say() -> void:
 	if run.bark_panel == null or _line("boss%d" % mini(phase, 3)):
 		return
-	run.bark_pic.texture = Fx.tex("p_ong_su")
-	var said := "bm_" + _voice() + "bark" if land else "bm_bark_phase"
-	run.bark_text.text = "[b]" + Loc.t("bm_bark_who") + "[/b]\n" + Loc.both({"vi": _both(said, "vi"), "en": _both(said, "en")})
-	run.bark_panel.visible = true
-	run.bark_t = 5.5
-
-
-func _both(key: String, lang: String) -> String:
-	var keep: String = Loc.lang
-	Loc.lang = lang
-	var s: String = Loc.t(key)
-	Loc.lang = keep
-	return s
-
-
-## "Moves are game design", under the boss health bar.
-func _ensure_label() -> void:
-	if _label != null or run.ui == null:
-		return
-	var text := Loc.t("bm_design")
-	var touch: bool = run.get("touch") != null
-	if Loc.bilingual and not touch:  # a thumb-wide bar has room for one language
-		text += "  •  " + _both("bm_design", Loc.other())
-	_label = UI.label(text, mini(UI.fs(18), 22) if touch else 16, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
-	_label.position = Vector2(run.hud_boss.position.x, run.H - 38.0)  # as wide as the bar (narrower on touch)
-	_label.custom_minimum_size = Vector2(run.hud_boss.custom_minimum_size.x, 0)
-	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_label.add_theme_color_override("font_outline_color", UI.INK)
-	_label.add_theme_constant_override("outline_size", 5)
-	run.ui.add_child(_label)
-	_label.position.y = minf(run.H - 38.0, run.H - 15.0 - _label.get_combined_minimum_size().y)  # above the rim of the plate
+	run.say_line("ong_su", Loc.t("bm_bark_who"), Loc.t("bm_" + _voice() + "bark" if land else "bm_bark_phase"))
 
 
 ## battle_hud_fx.gd (the boss plate) once run.gd has it; null before that and in the tests' small run.

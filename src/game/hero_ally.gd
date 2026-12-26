@@ -49,7 +49,9 @@ func setup(run_node) -> void:
 	unit.tint = Color(1.0, 0.86, 0.45)
 	unit.position = run.player.position + Vector2(-70, 50)
 	run.layer_units.add_child(unit)
-	Fx.main.toast(Loc.t("ally_joins") % [Loc.pick(data["name"]), Loc.pick(data["skill_name"])], UI.GOLD)
+	Fx.main.toast(Loc.t("ally_joins") % Loc.pick(data["name"]), UI.GREEN)
+	if run.has_method("keep_fact"):
+		run.keep_fact(Loc.t("ally_joins_note") % [Loc.pick(data["name"]), Loc.pick(data["skill_name"])])
 	if run.bot:
 		print("BOT hero=", data["id"])
 

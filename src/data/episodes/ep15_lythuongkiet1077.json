@@ -21,6 +21,10 @@
   "vi": "Giữ vững phòng tuyến sông Như Nguyệt và hạ tướng Quách Quỳ!",
   "en": "Hold the Nhu Nguyet river line and defeat Commander Guo Kui!"
  },
+ "order": {
+  "vi": "Giữ phòng tuyến sông Như Nguyệt!",
+  "en": "Hold the Nhu Nguyet river line!"
+ },
  "art": {
   "bg": "ep15_lythuongkiet1077_bg",
   "card": "ep15_lythuongkiet1077_card"

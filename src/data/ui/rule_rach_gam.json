@@ -1,47 +1,51 @@
 {
  "rg_intro": {
+  "vi": "Nhử thuyền Xiêm vào giữa hai cửa rạch!",
+  "en": "Lure the boats between the creek mouths!"
+ },
+ "rg_intro_note": {
   "vi": "Nguyễn Huệ không đánh thẳng căn cứ địch mà nhử chúng bằng những trận nhỏ. Hãy nhử thuyền Xiêm vào đoạn sông giữa hai cửa rạch, rồi đứng ở đài quan sát (vòng vàng) để ra hiệu phục kích.",
   "en": "Nguyen Hue did not attack the enemy base directly; he lured them with small raids. Lure the Siamese boats into the river stretch between the two creek mouths, then stand at the lookout (gold ring) to give the ambush signal."
  },
  "rg_ready": {
-  "vi": "Cả hạm đội đã vào đoạn sông! Ra hiệu ngay ở đài quan sát!",
-  "en": "The fleet is inside the stretch! Give the signal at the lookout now!"
+  "vi": "Đủ rồi! Ra hiệu ở đài quan sát!",
+  "en": "Now! Give the signal at the lookout!"
  },
  "rg_perfect": {
-  "vi": "Đúng lúc! Hai cánh thủy binh lao ra chặn đầu và đuôi, địch rối loạn.",
-  "en": "Perfect timing! The two naval wings rush out to block head and tail, and the enemy falls into disorder."
+  "vi": "Đúng lúc! Địch rối loạn!",
+  "en": "Perfect! The enemy is in disorder!"
  },
  "rg_good": {
-  "vi": "Phục kích khá tốt, nhưng còn vài thuyền chưa vào đoạn sông.",
-  "en": "A decent ambush, but a few boats had not yet entered the stretch."
+  "vi": "Khá tốt! Vài thuyền thoát bẫy.",
+  "en": "Good! A few boats escaped."
  },
  "rg_early": {
-  "vi": "Ra hiệu quá sớm! Phần lớn hạm đội chưa vào đoạn sông nên đòn đánh yếu.",
-  "en": "Too early! Most of the fleet was not in the stretch yet, so the blow is weak."
+  "vi": "Sớm quá! Đòn đánh yếu.",
+  "en": "Too early! A weak blow."
  },
  "rg_late": {
-  "vi": "Chờ quá lâu, hai cánh tự lao ra. Lần sau hãy ra hiệu khi địch đã vào đoạn sông.",
-  "en": "You waited too long and the wings sprang by themselves. Next time signal as soon as the enemy is inside the stretch."
+  "vi": "Chờ lâu quá! Lần sau ra hiệu sớm!",
+  "en": "Too slow! Signal sooner next time!"
  },
- "rg_lesson": {
+ "rg_lesson_note": {
   "vi": "Bài học: Nguyễn Huệ chọn đoạn sông Tiền dài khoảng 7 km từ Rạch Gầm đến Xoài Mút. Hai cánh thủy binh ẩn trong các nhánh sông lao ra chặn đầu và đuôi, pháo hai bên bờ nổ vang. Hình vẽ trong game chỉ là sơ đồ.",
   "en": "Lesson: Nguyen Hue chose a stretch of the Tien River about 7 km long, from Rach Gam to Xoai Mut. Two naval wings hidden in the river branches rushed out to block head and tail, while cannon on both banks opened fire. The picture in the game is only a diagram."
  },
  "rg_hud": {
-  "vi": "Phục kích: %d%% hạm đội trong đoạn sông",
-  "en": "Ambush: %d%% of the fleet in the stretch"
+  "vi": "Phục kích: %d%%",
+  "en": "Ambush: %d%%"
  },
  "rg_hud_wait": {
-  "vi": "Nhử địch vào giữa hai cửa rạch...",
-  "en": "Lure the enemy between the two creek mouths..."
+  "vi": "Nhử địch vào rạch",
+  "en": "Lure the enemy in"
  },
  "rg_hud_go": {
-  "vi": "Đứng ở vòng vàng để ra hiệu!",
-  "en": "Stand in the gold ring to signal!"
+  "vi": "Vào vòng vàng ra hiệu!",
+  "en": "Signal at the ring!"
  },
  "rg_hud_done": {
-  "vi": "Đã phục kích! Hạ chủ tướng.",
-  "en": "Ambushed! Finish the commander."
+  "vi": "Đã phục kích! Đánh tan địch!",
+  "en": "Ambush sprung! Finish them!"
  },
  "rg_gate_a": {
   "vi": "Rạch Gầm",

@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "tien_nhanh" (ep26, Spring 1975 and reunification): reconnect the roads fast.
 ##
 ## The level is a metaphor (docs/research/ep26_thongnhat1975.md: "the bridge/landslide level is a
@@ -49,8 +50,8 @@ func setup(r) -> void:
 func on_wave_start(c: int) -> void:
 	var i := mini(c, POSTS.size() - 1)
 	if c == 0:
-		Fx.main.toast(_s("tn_intro"), UI.GOLD)
-	_open(i, true)
+		Say.tell(run, "tn_intro", UI.GOLD)
+	_open(i, c > 0)  # the first road is named by the order above and by the HUD
 
 
 func _open(i: int, announce: bool) -> void:
@@ -59,7 +60,7 @@ func _open(i: int, announce: bool) -> void:
 	opened[i] = true
 	clock[i] = float(TIMES[i])
 	if announce:
-		Fx.main.toast(_s("tn_open") % [i + 1, int(clock[i])], UI.INK)
+		Say.tell(run, "tn_open", UI.INK, [i + 1, int(clock[i])])
 
 
 func update(delta: float) -> void:
@@ -73,7 +74,7 @@ func update(delta: float) -> void:
 		clock[i] = maxf(clock[i] - delta, -1.0)
 		if clock[i] <= 0.0 and clock[i] > -0.5:
 			clock[i] = -1.0
-			Fx.main.toast(_s("tn_late") % (i + 1), UI.RED)
+			Say.tell(run, "tn_late", UI.RED, [i + 1])
 		if pp.distance_to(pts[i]) < CAP_R:
 			cap[i] = minf(cap[i] + delta, CAP_TIME)
 			if cap[i] >= CAP_TIME:
@@ -91,24 +92,34 @@ func _join(i: int) -> void:
 		on_time_p[i] = true
 	var n := 1 if late else 2
 	columns.append({"from": pts[i], "t": 0.0, "n": n, "late": late})
-	Fx.main.toast(_s("tn_connected_late" if late else "tn_connected") % (i + 1), UI.RED if late else UI.GREEN)
 	run._particle(pts[i], Color(1.0, 0.85, 0.3, 1.0), 16)
 	Sfx.play("good")
 	var count := 0
 	for j in joined:
 		if j:
 			count += 1
-	get_tree().create_timer(3.5, false).timeout.connect(_history.bind(count))
+	Say.note(run, "tn_hist_%d" % clampi(count, 1, 3))
 	if i + 1 < POSTS.size() and not opened[i + 1]:
 		_open(i + 1, false)
-		Fx.main.toast(_s("tn_unlock_next") % (i + 2), UI.GOLD)
 	if count >= POSTS.size():
 		_reward()
+		return
+	var next := _next_open()  # one message: what is done and where to go now
+	if next >= 0:
+		Say.tell(run, "tn_connected", UI.GREEN, [next + 1])
+	else:
+		Say.tell(run, "tn_connected_last", UI.GREEN, [i + 1])
 
 
-func _history(count: int) -> void:
-	if is_inside_tree() and run != null and str(run.get("state")) != "end":
-		Fx.main.toast(_s("tn_hist_%d" % clampi(count, 1, 3)), UI.GREEN)
+## The open road with the least time left (late ones last), -1 when none waits.
+func _next_open() -> int:
+	var best := -1
+	for i in POSTS.size():
+		if not opened[i] or joined[i]:
+			continue
+		if best < 0 or clock[i] > 0.0 and (clock[best] <= 0.0 or clock[i] < clock[best]):
+			best = i
+	return best
 
 
 ## helpers appear one by one at the post and walk to the army near the bridge
@@ -138,26 +149,25 @@ func _reward() -> void:
 	var grade := 3 if on_time >= n else (2 if on_time >= n - 1 else 1)
 	var bonus := [0, 3, 8, 15][grade] as int
 	run.run_merit += bonus
-	get_tree().create_timer(7.0, false).timeout.connect(func():
-		if is_inside_tree() and str(run.get("state")) != "end":
-			Fx.main.toast(_s("tn_all") % [on_time, _s("tn_grade_%d" % grade), bonus], UI.GOLD))
+	Say.tell(run, "tn_all", UI.GOLD, [on_time, bonus])
 	if run.bot:
 		print("BOT tien_nhanh on_time=%d/%d grade=%d t=%.1f" % [on_time, n, grade, run.time_total])
 
 
 func hud_text() -> String:
-	var n := 0
-	for j in joined:
-		if j:
-			n += 1
-	var lines: Array = [_s("tn_hud") % [n, on_time]]
-	for i in POSTS.size():
-		if opened[i] and not joined[i]:
-			if clock[i] > 0.0:
-				lines.append(_s("tn_hud_open") % [i + 1, int(ceil(clock[i]))])
-			else:
-				lines.append(_s("tn_hud_late") % (i + 1))
-	return "\n".join(lines)
+	var line := _s("tn_hud") % joined.count(true)
+	var i := _next_open()
+	if i < 0:
+		return line
+	return line + "\n" + (_s("tn_hud_open") % [i + 1, int(ceil(clock[i]))] if clock[i] > 0.0 else _s("tn_hud_late") % (i + 1))
+
+
+func hud_icon() -> String:
+	return "flag"
+
+
+func hud_ratio() -> float:
+	return float(joined.count(true)) / float(POSTS.size())
 
 
 # ---------------------------------------------------------------- drawing

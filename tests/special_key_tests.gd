@@ -60,6 +60,17 @@ func _initialize() -> void:
 		await process_frame
 		await process_frame
 
+	save.set_v("coop", false)   # built in parts under main.gd's cover, as on the web
+	var parts: Node = load("res://src/game/run.gd").new()
+	parts.args = {"no_brief": true}
+	parts.staged = true
+	root.add_child(parts)
+	await parts.built
+	_check(_has_key(KEY_R) and not _has_key(KEY_Q), "battle built in parts uses R, not Q")
+	parts.queue_free()
+	await process_frame
+	await process_frame
+
 	save.d = JSON.parse_string(before)
 	K.apply_saved()
 	print("---- %d failed" % _fail)

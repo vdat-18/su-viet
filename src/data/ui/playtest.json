@@ -21,7 +21,7 @@
   "plt_diff_hard": {"vi": "Khó quá", "en": "Too hard"},
   "plt_fun_boring": {"vi": "Chán", "en": "Boring"},
   "plt_fun_good": {"vi": "Hay", "en": "Fun"},
-  "plt_ask": {"vi": "Trận này thế nào? (có thể bỏ qua)", "en": "How was this battle? (you can skip)"},
-  "plt_thanks": {"vi": "Cảm ơn em đã góp ý!", "en": "Thanks for your feedback!"},
+  "plt_ask": {"vi": "Trận này thế nào?", "en": "How was this battle?"},
+  "plt_thanks": {"vi": "Cảm ơn bạn!", "en": "Thank you!"},
   "plt_none": {"vi": "-", "en": "-"}
 }

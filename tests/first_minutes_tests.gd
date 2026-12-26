@@ -80,27 +80,25 @@ func _first_run(touch: bool) -> Control:
 
 
 func _language_choice() -> void:
-	var two: String = _loc.t("fr_lang_two")
 	var one: String = _loc.t("fr_lang_one")
 	for touch in [true, false]:
 		var s := await _first_run(touch)
-		var ticked := "✔ " + (one if touch else two)
+		var ticked := "✔ " + one
 		_ok(_buttons(s).any(func(b): return b.text == ticked), "preselection, touch=%s" % touch)
 		s.queue_free()
 	for pick in [false, true]:
-		var s := await _first_run(not pick)  # choose against the preselection
+		var s := await _first_run(not pick)
 		s.call("_pick", 2, pick)
 		await process_frame
 		s.call("_go", true)
 		_ok(_save.d["bilingual"] == pick and _loc.bilingual == pick, "saved choice both=%s" % pick)
 		s.queue_free()
-	# Skip applies the preselection (headless: no touch screen detected, so both)
+	# Skip keeps one language, whatever was tried before and on every device
 	var s := await _first_run(true)
-	s.call("_pick", 2, false)
+	s.call("_pick", 2, true)
 	await process_frame
 	s.call("_go", false)
-	var want := not DisplayServer.is_touchscreen_available()
-	_ok(_save.d["bilingual"] == want and _loc.bilingual == want, "skip applies the preselection")
+	_ok(not _save.d["bilingual"] and not _loc.bilingual, "skip: one language")
 	s.queue_free()
 
 
@@ -132,7 +130,7 @@ func _short_briefing() -> void:
 	var all := _buttons(b)
 	_ok(all.size() == 1 and all[0] == b.get("_go"), "fresh save shows only Start, got %d" % all.size())
 	_ok((b.call("preview_spots") as Array).is_empty(), "no unexplained ally dots")
-	for k in [KEY_T, KEY_P, KEY_1, KEY_2, KEY_3]:
+	for k in [KEY_T, KEY_P, KEY_1, KEY_2, KEY_3, KEY_I]:
 		_key(b, k)
 	_ok(run.diff == "normal" and run.coop == null and b.get("choice") == "follow", "hidden hotkeys do nothing")
 	var pan: Control = b.get("_pan")
@@ -142,11 +140,14 @@ func _short_briefing() -> void:
 
 	_save.d["seen"].append("tutorial_controls")
 	var b2 := await _briefing(FakeRun.new())
+	_ok((b2.get("_btns") as Dictionary).size() == 3 and b2.get("_more") != null, "formations and the way to the details return")
+	b2.call("show_details", true)
 	_ok((b2.get("_btns") as Dictionary).size() == 3 and b2.get("_chip") != null, "chips and formations return")
 	b2.get_parent().queue_free()
 
 	_save.d = _save._defaults()
 	_save.d["tutorial_off"] = true
 	var b3 := await _briefing(FakeRun.new())
+	b3.call("show_details", true)
 	_ok(b3.get("_chip") != null, "tutorial turned off: full briefing")
 	b3.get_parent().queue_free()

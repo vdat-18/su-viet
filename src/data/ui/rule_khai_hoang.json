@@ -1,5 +1,9 @@
 {
  "khaihoang_intro": {
+  "vi": "Đứng trong rừng hoang để dọn đất!",
+  "en": "Stand in a wild patch to clear it!"
+ },
+ "khaihoang_intro_note": {
   "vi": "Khai hoang là việc gian khổ. Đứng trong mảnh rừng hoang cho tới khi vòng đầy để dọn đất làm ruộng: mỗi mảnh dọn xong em được hồi sức và thêm một người giúp. (Các mảnh rừng và thú dữ là hư cấu; luật chơi, không phải lịch sử.)",
   "en": "Clearing land was hard work. Stand in a patch of wild forest until the ring fills to clear it for fields: each cleared patch heals you and brings one more helper. (The patches and beasts are fiction; these are game rules, not history.)"
  },
@@ -19,16 +23,16 @@
   "vi": "Người Chăm cùng khai khẩn!",
   "en": "Cham neighbours help clear the land!"
  },
- "khaihoang_cleared": {
+ "khaihoang_cleared_note": {
   "vi": "Sử thật: nhiều dân tộc cùng khai khẩn vùng đất phương Nam, và đó cũng là đất mà các cộng đồng bản địa đã sống từ trước.",
   "en": "History: many peoples cleared the southern lands together, and these were lands where local communities already lived."
  },
  "khaihoang_all": {
-  "vi": "Đã dọn xong bốn mảnh đất. Làng mới có ruộng để trồng lúa!",
-  "en": "All four patches are cleared. The new village has fields to plant rice!"
+  "vi": "Dọn xong! Làng có ruộng cấy lúa!",
+  "en": "All cleared! Time to plant rice!"
  },
  "khaihoang_hud": {
-  "vi": "Đất đã dọn: %d/%d mảnh",
-  "en": "Land cleared: %d/%d patches"
+  "vi": "Đất đã dọn: %d/%d",
+  "en": "Land cleared: %d/%d"
  }
 }

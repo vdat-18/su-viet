@@ -12,6 +12,10 @@
   "vi": "Đẩy lui thái thú Tô Định và giải phóng thành trì của Giao Chỉ!",
   "en": "Drive back Governor To Dinh and free the strongholds of Giao Chi!"
  },
+ "order": {
+  "vi": "Đánh đuổi thái thú Tô Định!",
+  "en": "Drive out Governor To Dinh!"
+ },
  "art": {"bg": "ep04_haibatrung_bg", "card": "ep04_haibatrung_card"},
  "mode": {
   "type": "waves",

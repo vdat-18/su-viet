@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "than_toc" (ep21, Tết Kỷ Dậu 1789): the lightning march.
 ##
 ## The world is a long road from Tam Điệp (south, bottom of the map) to Thăng Long (north, top).
@@ -128,22 +129,11 @@ func on_wave_start(c: int) -> void:
 	late = false
 	daze_t = 0.0
 	if c == 0:
-		Fx.main.toast(_s("tt_intro"), UI.GOLD)
-	Fx.main.toast(_s("tt_leg") % [_name(leg), int(clock)], UI.INK)
-	if c == 0:
-		# the history line comes a moment later, so children are not given three toasts at once
-		get_tree().create_timer(3.8, false).timeout.connect(_history_toast)
-
-
-func _history_toast() -> void:
-	if _playing():
-		Fx.main.toast(_s("tt_intro_history"), UI.GREEN)
-
-
-func _playing() -> bool:
-	return is_inside_tree() and run != null and str(run.get("state")) != "end"
+		Say.note(run, "tt_intro")
+		Say.note(run, "tt_intro_history")
+	Say.tell(run, "tt_leg", UI.INK, [_name(leg), int(clock)])
 	if str(POSTS[leg]["key"]) == "nh":
-		Fx.main.toast(_s("tt_leg_nh"), UI.RED)
+		Say.tell(run, "tt_leg_nh", UI.RED)
 
 
 func update(delta: float) -> void:
@@ -163,8 +153,7 @@ func update(delta: float) -> void:
 			if not late:
 				on_time += 1
 				daze_t = DAZE_TIME
-				Fx.main.toast(_s("tt_on_time"), UI.GREEN)
-				run._float_text(post + Vector2(-60, -120), _s("tt_hud_arrived"), UI.GOLD)
+				Say.tell(run, "tt_on_time", UI.GREEN)
 				Sfx.play("good")
 		elif clock <= 0.0 and not late:
 			late = true
@@ -229,8 +218,9 @@ func on_cycle_done(c: int) -> void:
 		on_time += 1  # garrison beaten before the clock ran out: that is on time too
 		arrived = true
 	var post: Vector2 = POSTS[i]["p"]
-	Fx.main.toast(_s("tt_taken_" + str(POSTS[i]["key"])), UI.GOLD)
-	run._float_text(post + Vector2(-50, -150), _name(i) + "!", UI.GOLD)
+	Say.note(run, "tt_taken_" + str(POSTS[i]["key"]))
+	if not run.boss_dead:  # the last fort: the march speed below is the message
+		Say.tell(run, "tt_taken", UI.GOLD, [_name(i)])
 	run._particle(post, Color(1.0, 0.85, 0.3, 1.0), 18)
 	if run.boss_dead:
 		_speed_reward()
@@ -249,7 +239,7 @@ func hud_text() -> String:
 	if leg < 0:
 		return ""
 	# two short lines: the HUD corner is shared with the side objective and the troop buttons
-	var lines: Array = [_s("tt_hud_leg") % [leg + 1, POSTS.size(), _name(leg)] + " · " + _s("tt_hud_ontime") % on_time]
+	var lines: Array = [_s("tt_hud_leg") % [leg + 1, POSTS.size(), _name(leg)]]
 	if taken[leg]:
 		pass
 	elif arrived:
@@ -259,6 +249,14 @@ func hud_text() -> String:
 	else:
 		lines.append(_s("tt_hud_clock") % int(ceil(maxf(clock, 0.0))))
 	return "\n".join(lines)
+
+
+func hud_icon() -> String:
+	return "clock"
+
+
+func hud_ratio() -> float:
+	return -1.0 if leg < 0 or arrived or late or taken[leg] else clampf(clock / float(POSTS[leg]["time"]), 0.0, 1.0)
 
 
 # ---------------------------------------------------------------- drawing
@@ -389,7 +387,7 @@ func _reinforce() -> void:
 		for i in int(extra[k]):
 			run.wave_queue.append(k)
 	run.spawn_timer = minf(run.spawn_timer, 0.8)
-	Fx.main.toast(_s("tt_late") % _name(leg), UI.RED)
+	Say.tell(run, "tt_late", UI.RED, [_name(leg)])
 	Sfx.play("horn", 0.9, 0.8)
 
 
@@ -418,7 +416,7 @@ func _speed_reward() -> void:
 	var grade := 3 if on_time >= n else (2 if on_time >= n - 1 else 1)
 	var bonus := [0, 3, 8, 15][grade] as int
 	run.run_merit += bonus
-	Fx.main.toast(_s("tt_speed") % [on_time, n, _s("tt_grade_%d" % grade), bonus], UI.GOLD)
+	Say.tell(run, "tt_speed", UI.GOLD, [on_time, n, _s("tt_grade_%d" % grade), bonus])
 	if run.bot:
 		print("BOT than_toc on_time=%d/%d grade=%d" % [on_time, n, grade])
 

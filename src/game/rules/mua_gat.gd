@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "mua_gat" (ep00, prehistory: the Dong Son rice harvest).
 ##
 ## The history lesson (docs/research/ep00_tiensu_dongson.md, codex c00_lua_nuoc, c00_duc_dong):
@@ -49,7 +50,7 @@ func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id) or run.bot or not Fx.main:
 		return
 	_said[id] = true
-	Fx.main.toast(_s(key), col)
+	Say.tell(run, key, col)
 
 
 func on_wave_start(cycle: int) -> void:
@@ -65,6 +66,14 @@ func _alive() -> int:
 		if float(pl["grain"]) > 0.0:
 			n += 1
 	return n
+
+
+## Grain left in all plots together, 0 to 1.
+func _grain() -> float:
+	var g := 0.0
+	for pl in plots:
+		g += float(pl["grain"]) / FULL
+	return g / float(maxi(plots.size(), 1))
 
 
 func on_cycle_done(cycle: int) -> void:
@@ -129,6 +138,14 @@ func hud_text() -> String:
 	for pl in plots:
 		parts.append("%d%%" % int(round(float(pl["grain"]))))
 	return _s("muagat_hud") % " · ".join(parts)
+
+
+func hud_icon() -> String:
+	return "rice"
+
+
+func hud_ratio() -> float:
+	return _grain()
 
 
 # ---------------------------------------------------------------- drawing

@@ -21,9 +21,14 @@
   "vi": "Giữ ba thửa lúa chín bên làng: đứng trong thửa ruộng để đuổi thú dữ (cảnh trong game)!",
   "en": "Guard the three ripe rice plots by the village: stand in a plot to drive off wild beasts (a scene in the game)!"
  },
+ "order": {
+  "vi": "Giữ ba thửa lúa khỏi thú dữ!",
+  "en": "Save three rice plots from the beasts!",
+  "kind": "fiction"
+ },
  "art": {
   "bg": "ep01_hongbang_bg",
-  "card": "ep00_tiensu_dongson_card"
+  "card": "sc00_forest"
  },
  "mode": {
   "type": "waves",
@@ -62,7 +67,7 @@
  },
  "intro": [
   {
-   "art": "ep00_tiensu_dongson_b1",
+   "art": "sc00_forest",
    "who": "ong_su",
    "unlock": [
     "c00_prehistory"
@@ -73,7 +78,7 @@
    }
   },
   {
-   "art": "ep00_tiensu_dongson_b2",
+   "art": "ep01_hongbang_b2",
    "who": "minh",
    "unlock": [
     "c00_fiction"
@@ -84,7 +89,7 @@
    }
   },
   {
-   "art": "ep00_tiensu_dongson_b3",
+   "art": "ep01_hongbang_b7",
    "who": "ong_su",
    "unlock": [
     "c00_nui_do"
@@ -95,7 +100,7 @@
    }
   },
   {
-   "art": "ep00_tiensu_dongson_b4",
+   "art": "sc00_forest",
    "who": "ong_su",
    "unlock": [
     "c00_hoa_binh",
@@ -107,7 +112,7 @@
    }
   },
   {
-   "art": "ep00_tiensu_dongson_b5",
+   "art": "ep01_hongbang_b7",
    "who": "ong_su",
    "unlock": [
     "c00_phung_nguyen"
@@ -118,7 +123,7 @@
    }
   },
   {
-   "art": "ep00_tiensu_dongson_b6",
+   "art": "sc00_forest",
    "who": "ong_su",
    "unlock": [
     "c00_dong_son"
@@ -129,7 +134,7 @@
    }
   },
   {
-   "art": "ep00_tiensu_dongson_b7",
+   "art": "sc00_forest",
    "who": "ong_su",
    "text": {
     "vi": "Giờ đến lượt em! Lúa đã chín, nhưng bầy thú dữ kéo về ruộng. Hãy cùng dân làng giữ mùa gặt. Trận này do trò chơi nghĩ ra, không phải một sự kiện có thật.",
@@ -139,7 +144,7 @@
  ],
  "outro": [
   {
-   "art": "ep00_tiensu_dongson_b8",
+   "art": "sc00_drum",
    "who": "ong_su",
    "unlock": [
     "c00_lua_nuoc"
@@ -150,7 +155,7 @@
    }
   },
   {
-   "art": "ep00_tiensu_dongson_b9",
+   "art": "sc00_drum",
    "who": "ong_su",
    "unlock": [
     "c00_duc_dong",
@@ -162,7 +167,7 @@
    }
   },
   {
-   "art": "ep00_tiensu_dongson_b10",
+   "art": "sc00_forest",
    "who": "ong_su",
    "unlock": [
     "c00_sa_huynh"
@@ -173,7 +178,7 @@
    }
   },
   {
-   "art": "ep00_tiensu_dongson_b11",
+   "art": "ep04_haibatrung_b2",
    "who": "minh",
    "text": {
     "vi": "Vậy các vua Hùng trong truyện cổ tích có phải là người Đông Sơn không ạ?",
@@ -181,7 +186,7 @@
    }
   },
   {
-   "art": "ep00_tiensu_dongson_b12",
+   "art": "ep01_hongbang_b7",
    "who": "ong_su",
    "unlock": [
     "c00_arch_vs_legend",
@@ -249,6 +254,10 @@
     "text": {
      "vi": "Con hổ dữ trong trò chơi đã xuất hiện! Giữ lấy mùa lúa nhé.",
      "en": "The fierce tiger of the game has appeared! Protect the rice."
+    },
+    "short": {
+     "vi": "Hổ tới! Giữ ruộng lúa!",
+     "en": "The tiger! Guard the rice!"
     }
    }
   ],
@@ -262,6 +271,10 @@
     "text": {
      "vi": "Nó yếu đi rồi! Cố thêm chút nữa!",
      "en": "It is getting weak! A little more!"
+    },
+    "short": {
+     "vi": "Nó yếu rồi, đánh tiếp!",
+     "en": "It is weak, keep going!"
     }
    }
   ],
@@ -275,6 +288,10 @@
     "text": {
      "vi": "Mùa gặt được giữ rồi! Người xưa chắc đã vất vả lắm.",
      "en": "The harvest is safe! Life must have been hard for the people long ago."
+    },
+    "short": {
+     "vi": "Mùa gặt được giữ rồi!",
+     "en": "The harvest is safe!"
     }
    }
   ]

@@ -103,6 +103,9 @@ func test_briefing_focus() -> Array:
 	var b := await _briefing(run)
 	await process_frame
 	await process_frame
+	b.call("show_details", true)
+	await process_frame
+	await process_frame
 	var go: Button = b.get("_go")
 	if go == null or go.focus_mode != Control.FOCUS_ALL:
 		e.append("start button must be focusable")
@@ -123,12 +126,14 @@ func test_coop_chip_rules() -> Array:
 	var run := FakeRun.new()
 	run.args = {"mutators": ["x"]}
 	var b := await _briefing(run)
+	b.call("show_details", true)
 	if b.get("_coop_chip") != null:
 		e.append("co-op chip must not exist in a mutator battle")
 	b.get_parent().queue_free()
 	var run2 := FakeRun.new()
 	run2.boss_only = true
 	var b2 := await _briefing(run2)
+	b2.call("show_details", true)
 	if b2.get("_coop_chip") != null:
 		e.append("co-op chip must not exist in a boss duel")
 	b2.get_parent().queue_free()
@@ -137,6 +142,7 @@ func test_coop_chip_rules() -> Array:
 	var run3 := FakeRun.new()
 	run3.refuse_coop = true
 	var b3 := await _briefing(run3)
+	b3.call("show_details", true)
 	b3.call("_toggle_coop")
 	if bool(_save.get_v("coop", false)):
 		e.append("a refused co-op toggle must not be saved")

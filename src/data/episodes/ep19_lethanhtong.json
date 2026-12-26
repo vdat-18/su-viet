@@ -21,9 +21,14 @@
   "vi": "Giữ vững kinh thành trước toán đạo tặc hư cấu để các quan và sĩ tử yên tâm làm việc!",
   "en": "Defend the capital from a fictional band of raiders so officials and scholars can work in peace!"
  },
+ "order": {
+  "vi": "Giữ kinh thành khỏi toán cướp!",
+  "en": "Guard the capital from raiders!",
+  "kind": "fiction"
+ },
  "art": {
   "bg": "ep14_lythaito1010_bg",
-  "card": "ep19_lethanhtong_card"
+  "card": "sc19_steles"
  },
  "mode": {
   "type": "waves",
@@ -61,7 +66,7 @@
  },
  "intro": [
   {
-   "art": "ep19_lethanhtong_b1",
+   "art": "sc19_capital",
    "who": "ong_su",
    "unlock": [
     "c19_reign"
@@ -72,7 +77,7 @@
    }
   },
   {
-   "art": "ep19_lethanhtong_b2",
+   "art": "sc19_capital",
    "who": "ong_su",
    "unlock": [
     "c19_admin"
@@ -83,7 +88,7 @@
    }
   },
   {
-   "art": "ep19_lethanhtong_b3",
+   "art": "sc19_scroll",
    "who": "ong_su",
    "unlock": [
     "c19_exams"
@@ -94,7 +99,7 @@
    }
   },
   {
-   "art": "ep19_lethanhtong_b4",
+   "art": "sc19_capital",
    "who": "ong_su",
    "unlock": [
     "c19_law"
@@ -105,7 +110,7 @@
    }
   },
   {
-   "art": "ep19_lethanhtong_b5",
+   "art": "sc19_steles",
    "who": "ong_su",
    "unlock": [
     "c19_stelae",
@@ -117,7 +122,7 @@
    }
   },
   {
-   "art": "ep19_lethanhtong_b6",
+   "art": "sc19_capital",
    "who": "ong_su",
    "unlock": [
     "c19_raiders_fiction"
@@ -130,7 +135,7 @@
  ],
  "outro": [
   {
-   "art": "ep19_lethanhtong_b7",
+   "art": "sc19_capital",
    "who": "ong_su",
    "unlock": [
     "c19_champa"
@@ -141,7 +146,7 @@
    }
   },
   {
-   "art": "ep19_lethanhtong_b8",
+   "art": "sc19_steles",
    "who": "ong_su",
    "unlock": [
     "c19_history"
@@ -152,7 +157,7 @@
    }
   },
   {
-   "art": "ep19_lethanhtong_b9",
+   "art": "sc19_steles",
    "who": "ong_su",
    "unlock": [
     "c19_legend"
@@ -163,7 +168,7 @@
    }
   },
   {
-   "art": "ep19_lethanhtong_b10",
+   "art": "sc19_capital",
    "who": "ong_su",
    "text": {
     "vi": "Nhờ luật pháp, thi cử và học hành, thời Hồng Đức được nhớ đến là một thời thịnh trị. Em đã học được rất nhiều rồi đấy!",
@@ -171,7 +176,7 @@
    }
   },
   {
-   "art": "ep19_lethanhtong_b10",
+   "art": "sc19_steles",
    "who": "thu_sinh",
    "name": {
     "vi": "Cậu học trò",

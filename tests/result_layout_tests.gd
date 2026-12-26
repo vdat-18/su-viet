@@ -142,6 +142,7 @@ func _play_case(lang: String, win: bool, size: Vector2i, scale: int, full: bool)
 	_layout(c, size, tag)
 	var ep: Dictionary = _data.episode(EP)
 	_check(not _shows(c, _loc.t("res_quiz")) and not _shows(c, "0/0"), tag + ": a quiz row")
+	c._print.finish()
 	_check(_shows(c, "23"), tag + ": best combo not in the ledger")
 	_check(c._steps[0].text == _loc.t("btn_next_ep" if win else "btn_retry"), tag + ": wrong main action")
 	_check(s[0].gui_get_focus_owner() == c._steps[0], tag + ": main action has no focus")
@@ -176,7 +177,7 @@ func _play_case(lang: String, win: bool, size: Vector2i, scale: int, full: bool)
 ## A lesson of someone who normally just plays is a learning lesson, and the class pages say so.
 func _play_in_class() -> void:
 	var s: Array = await _open("vi", true, true, SIZES[0], 100, false, true)
-	_check(s[1].find_child("TrueStoryLine", true, false) == null and _shows(s[1], _loc.t("recap_title")), "class: history folded")
+	_check(_shows(s[1], _loc.t("recap_title")), "class: history folded")
 	s[0].queue_free()
 	for learn: bool in [true, false]:
 		for mode: String in ["join", "class"]:

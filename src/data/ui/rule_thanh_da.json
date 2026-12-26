@@ -1,35 +1,27 @@
 {
  "td_intro": {
-  "vi": "Kế \"vườn không nhà trống\": đứng cạnh mỗi kho lương để chở lương đi trước khi giặc tới!",
-  "en": "The \"empty gardens, empty houses\" plan: stand next to each granary to carry the rice away before the enemy comes!"
+  "vi": "Chở lương đi trước khi giặc tới!",
+  "en": "Carry the rice off before they come!"
  },
- "td_intro2": {
-  "vi": "Giặc không có gì ăn sẽ đói, yếu và chậm đi. Kho nào giặc tới trước sẽ nuôi chúng.",
-  "en": "With nothing to eat, the enemy grows hungry, weak and slow. A granary the enemy reaches first feeds them."
+ "td_intro_note": {
+  "vi": "Kế \"vườn không nhà trống\": đứng cạnh mỗi kho lương để chở lương đi trước khi giặc tới. Giặc không có gì ăn sẽ đói, yếu và chậm đi; kho nào giặc tới trước sẽ nuôi chúng. (Kho lương và việc giặc khỏe lên khi cướp lương là cách đơn giản hóa của trò chơi.)",
+  "en": "The \"empty gardens, empty houses\" plan: stand next to each granary to carry the rice away before the enemy comes. With nothing to eat, the enemy grows hungry, weak and slow; a granary they reach first feeds them. (The granaries, and the enemy growing stronger from seized rice, are a game simplification.)"
  },
- "td_history": {
-  "vi": "Năm 1285 nhà Trần làm \"vườn không nhà trống\" để giặc không có lương ăn. Quân Nguyên chiếm Thăng Long nhưng thiếu lương, bị phản công và phải rút.",
-  "en": "In 1285 the Tran used \"empty gardens, empty houses\" so the enemy had no food. The Yuan army took Thang Long but ran short of food, was counterattacked and had to retreat."
- },
- "td_history2": {
-  "vi": "(Kho lương và việc giặc khỏe lên khi cướp lương là cách đơn giản hóa của trò chơi.)",
-  "en": "(The granaries, and the enemy growing stronger from seized rice, are a game simplification.)"
+ "td_history_note": {
+  "vi": "Sử thật: năm 1285 nhà Trần làm \"vườn không nhà trống\" để giặc không có lương ăn. Quân Nguyên chiếm Thăng Long nhưng thiếu lương, bị phản công và phải rút.",
+  "en": "History: in 1285 the Tran used \"empty gardens, empty houses\" so the enemy had no food. The Yuan army took Thang Long but ran short of food, was counterattacked and had to retreat."
  },
  "td_all": {
-  "vi": "Mọi kho đều trống! Giặc không tìm được gì để ăn.",
-  "en": "Every granary is empty! The enemy finds nothing to eat."
+  "vi": "Mọi kho đều trống! Giặc đói rồi!",
+  "en": "All granaries empty! The enemy starves!"
  },
  "td_taken": {
-  "vi": "Giặc tới kho trước và cướp được lương. Chúng khỏe lại!",
-  "en": "The enemy reached a granary first and seized the rice. They grow stronger!"
+  "vi": "Giặc cướp lương! Chúng khỏe lên!",
+  "en": "Rice seized! They grow stronger!"
  },
  "td_saved": {
   "vi": "Đã chở lương đi!",
   "en": "Rice carried away!"
- },
- "td_seized": {
-  "vi": "Giặc cướp lương!",
-  "en": "Rice seized!"
  },
  "td_label": {
   "vi": "Kho lương",
@@ -44,19 +36,15 @@
   "en": "Seized"
  },
  "td_hud": {
-  "vi": "Kho lương đã chở đi: %d/%d",
+  "vi": "Kho đã chở: %d/%d",
   "en": "Granaries emptied: %d/%d"
  },
- "td_hud_taken": {
-  "vi": "Giặc cướp được: %d",
-  "en": "Seized by the enemy: %d"
- },
  "td_hud_hungry": {
-  "vi": "Giặc đói: yếu và chậm hơn %d%%",
-  "en": "Enemy hungry: %d%% weaker and slower"
+  "vi": "Giặc yếu: %d%%",
+  "en": "Enemy weaker: %d%%"
  },
  "td_hud_fed": {
-  "vi": "Giặc no: mạnh và nhanh hơn %d%%",
-  "en": "Enemy well fed: %d%% stronger and faster"
+  "vi": "Giặc mạnh thêm: %d%%",
+  "en": "Enemy stronger: %d%%"
  }
 }

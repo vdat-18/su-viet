@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "nghe_tinh" (ep23b, 1930-1931): call the villagers to the communal-house yard.
 ##
 ## What the sources say (docs/research/ep23b_1930.md, codex c23b_xoviet): from September 1930 the
@@ -64,7 +65,7 @@ func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id) or run.bot or not Fx.main:
 		return
 	_said[id] = true
-	Fx.main.toast(_s(key), col)
+	Say.tell(run, key, col)
 
 
 func on_wave_start(cycle: int) -> void:
@@ -75,10 +76,8 @@ func on_wave_start(cycle: int) -> void:
 
 
 func on_kill(e, _from_ally: bool) -> void:
-	if e != null and e.is_boss and not run.bot and Fx.main:
-		get_tree().create_timer(2.5, false).timeout.connect(func():
-			if is_inside_tree() and Fx.main:
-				Fx.main.toast(_s("nt_rule_end"), UI.GOLD))
+	if e != null and e.is_boss and not run.bot:
+		Say.note(run, "nt_rule_end")
 
 
 func hurt_mul(_dmg: float, _src) -> float:
@@ -167,14 +166,15 @@ func bot_goal() -> Vector2:
 
 
 func hud_text() -> String:
-	var ready := 0
-	for h in hamlets:
-		if str(h["state"]) == "ready":
-			ready += 1
-	return "\n".join([
-		_s("nt_rule_hud_title"),
-		_s("nt_rule_hud_crowd") % [crowd, MAX_CROWD],
-		_s("nt_rule_hud_hamlets") % [ready, groups.size()]])
+	return _s("nt_rule_hud_crowd") % [crowd, MAX_CROWD]
+
+
+func hud_icon() -> String:
+	return "person"
+
+
+func hud_ratio() -> float:
+	return float(crowd) / float(MAX_CROWD)
 
 
 # ---------------------------------------------------------------- drawing

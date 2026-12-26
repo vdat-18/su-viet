@@ -21,9 +21,14 @@
   "vi": "Dọn bốn mảnh rừng hoang thành ruộng và bảo vệ đoàn khẩn hoang hư cấu trước toán cướp rừng và thú dữ hư cấu!",
   "en": "Clear four patches of wild forest for fields and defend a fictional band of settlers from fictional forest bandits and wild beasts!"
  },
+ "order": {
+  "vi": "Dọn ruộng mới, giữ đoàn khẩn hoang!",
+  "en": "Clear new fields, protect the settlers!",
+  "kind": "fiction"
+ },
  "art": {
   "bg": "ep13_lehoan981_bg",
-  "card": "ep19c_namtien_card"
+  "card": "sc19c_settlers"
  },
  "mode": {
   "type": "waves",
@@ -62,7 +67,7 @@
  },
  "intro": [
   {
-   "art": "ep19c_namtien_b1",
+   "art": "sc19c_settlers",
    "who": "ong_su",
    "unlock": [
     "c19c_luudan"
@@ -73,7 +78,7 @@
    }
   },
   {
-   "art": "ep19c_namtien_b2",
+   "art": "sc04b_towers",
    "who": "ong_su",
    "unlock": [
     "c19c_dattruoc"
@@ -84,7 +89,7 @@
    }
   },
   {
-   "art": "ep19c_namtien_b3",
+   "art": "sc00_forest",
    "who": "ong_su",
    "unlock": [
     "c19c_phuyen",
@@ -96,7 +101,7 @@
    }
   },
   {
-   "art": "ep19c_namtien_b4",
+   "art": "sc19c_settlers",
    "who": "ong_su",
    "unlock": [
     "c19c_chanlap",
@@ -108,7 +113,7 @@
    }
   },
   {
-   "art": "ep19c_namtien_b5",
+   "art": "sc19b_port",
    "who": "ong_su",
    "unlock": [
     "c19c_hoa"
@@ -119,7 +124,7 @@
    }
   },
   {
-   "art": "ep19c_namtien_b6",
+   "art": "sc19c_settlers",
    "who": "ha",
    "name": {
     "vi": "Hà (hư cấu)",
@@ -134,7 +139,7 @@
    }
   },
   {
-   "art": "ep19c_namtien_b7",
+   "art": "sc00_forest",
    "who": "ong_su",
    "unlock": [
     "c19c_fiction"
@@ -147,7 +152,7 @@
  ],
  "outro": [
   {
-   "art": "ep19c_namtien_b8",
+   "art": "sc19c_settlers",
    "who": "ong_su",
    "unlock": [
     "c19c_giadinh"
@@ -158,7 +163,7 @@
    }
   },
   {
-   "art": "ep19c_namtien_b9",
+   "art": "sc19b_port",
    "who": "ong_su",
    "unlock": [
     "c19c_hatien",
@@ -170,7 +175,7 @@
    }
   },
   {
-   "art": "ep19c_namtien_b10",
+   "art": "sc27_delta",
    "who": "ong_su",
    "unlock": [
     "c19c_taynambo",
@@ -182,7 +187,7 @@
    }
   },
   {
-   "art": "ep19c_namtien_b11",
+   "art": "sc19c_settlers",
    "who": "ong_su",
    "unlock": [
     "c19c_hoangsa",
@@ -194,7 +199,7 @@
    }
   },
   {
-   "art": "ep19c_namtien_b12",
+   "art": "sc27_delta",
    "who": "ong_su",
    "text": {
     "vi": "Đến giữa thế kỷ 18, Đàng Trong rộng lớn đã tới tận mũi Cà Mau. Nhưng ở nhiều nơi thuế nặng và tham quan làm dân khổ. Năm 1771, từ vùng Tây Sơn ở Bình Định, một phong trào lớn sẽ nổi lên. Hẹn em ở bài sau!",

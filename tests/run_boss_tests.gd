@@ -97,13 +97,13 @@ func _flagship_barks(U: GDScript) -> void:
 			boss.hp -= ctl.clamp_damage(boss, 900.0)
 			ctl._break_free(boss)
 			if n == 2 or barks.has("boss3"):
-				_check(_said(run, barks.get("boss%d" % n, [])), "%s: phase %d line and speaker" % [id, n])
+				_check(_said(run, barks.get("boss%d" % n, []), "boss%d" % n), "%s: phase %d line and speaker" % [id, n])
 			ctl.invuln_t = 0.0
 		if not bool(ctl.land):
 			run.bark_text.text = ""
 			boss.stuck_t = 5.0
 			ctl.update(0.1)
-			_check(_said(run, barks.get("snag", [])), "%s: the first snag shows the snag line" % id)
+			_check(_said(run, barks.get("snag", []), "snag"), "%s: the first snag shows the snag line" % id)
 			run.bark_text.text = ""
 			boss.stuck_t = 0.0
 			ctl.update(0.1)
@@ -121,21 +121,26 @@ func _flagship_barks(U: GDScript) -> void:
 	r.bark_panel = PanelContainer.new()
 	r.bark_pic = TextureRect.new()
 	r.bark_text = RichTextLabel.new()
-	var last := {}
-	for cycle in 3:
-		for key: String in ["prep", "rise", "high", "ebb"]:
+	for key: String in ["prep", "rise", "high", "ebb"]:
+		var n: int = r._bark_lines(key).size()
+		for turn in n:
+			var was := int(r._bark_next.get(key, -1))
+			r.bark_text.text = ""
 			r._bark(key)
-			_check(r.bark_text.text != last.get(key, ""), "ep17 %s cycle %d: no immediate repeat" % [key, cycle])
-			last[key] = r.bark_text.text
+			var b: Dictionary = r._bark_lines(key)[(int(r._bark_next[key]) - 1) % n]
+			_check((r.bark_text.text != "") == (r.short_line(b, key) != "") and (was < 0 or int(r._bark_next[key]) == was + 1), "ep17 %s turn %d: the next line" % [key, turn])
+		for b: Dictionary in r._bark_lines(key):   # what the books say is cut from the fight, not lost
+			var text: String = root.get_node("Loc").pick(b["text"])
+			_check(not text.contains("Toàn thư") or r.facts_kept.has(text), "ep17 %s keeps: %s" % [key, text])
 	var done: Dictionary = save.d["done"]
 	var had := done.duplicate()
 	done.erase("ep11_bachdang938")
 	for i in 4:
 		r._bark("boss")
-		_check(not "938" in r.bark_text.text, "the 938 memory is hidden before ep11 is done")
+		_check(not "938" in r.bark_text.text and not r.facts_kept.any(func(x: String): return "938" in x), "the 938 memory is hidden before ep11 is done")
 	done["ep11_bachdang938"] = true
 	r._bark("boss")
-	_check("938" in r.bark_text.text, "the 938 memory shows once ep11 is done")
+	_check(r.facts_kept.any(func(x: String): return "938" in x), "the 938 memory shows once ep11 is done")
 	save.d["done"] = had
 	for node: Node in [r.bark_panel, r.bark_pic, r.bark_text, r]:
 		node.free()
@@ -219,10 +224,10 @@ func _end_hold() -> void:
 
 
 ## The bark panel shows one of these lines under its speaker's name and portrait.
-func _said(run: Node, list: Array) -> bool:
+func _said(run: Node, list: Array, key: String) -> bool:
 	var loc: Node = root.get_node("Loc")
 	var fx: Node = root.get_node("Fx")
 	for b: Dictionary in list:
-		if run.bark_text.text == "[b]" + loc.pick(b["name"]) + "[/b]\n" + loc.both(b["text"]) and run.bark_pic.texture == fx.tex("p_" + str(b["who"])):
+		if run.bark_text.text == "[b]" + loc.pick(b["name"]) + "[/b]\n" + run.short_line(b, key) and run.bark_pic.texture == fx.tex("p_" + str(b["who"])):
 			return true
 	return false

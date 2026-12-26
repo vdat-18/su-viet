@@ -1,7 +1,10 @@
 extends Control
 ## "Con nước đầu tiên" (docs/hoc-tu-49-dem.md, "Lát cắt đầu tiên"): the idea of Bạch Đằng 938 in the hands, before a
-## word of the story. About 40 seconds: arrows bounce off the big ship, its hull glides over the sunken stakes at high
+## word of the story. About half a minute: arrows bounce off the big ship, its hull glides over the sunken stakes at high
 ## water, everything goes quiet, the tide falls, the ship is caught and can be broken. Then one page and on.
+## The player does it: the ship keeps to its side of the stakes and comes over them only after somebody who rowed
+## across, and it breaks only from arrows. Whoever does nothing is left in peace: the ship lies off and the pictures
+## (keycaps, a trail of arrows over the stakes) say again what to do, for as long as it takes.
 ## No way to lose: when the ship rams the boat, the water rises again and the tide falls once more.
 ## Args:  then       scene to open afterwards (default "run")
 ##        then_args  its args (default {"episode": "ep11_bachdang938"})
@@ -14,6 +17,7 @@ const HudSkin := preload("res://src/game/hud_skin.gd")
 const Access := preload("res://src/core/access.gd")
 const Haptics := preload("res://src/core/haptics.gd")
 const Keymap := preload("res://src/core/keymap.gd")
+const Steer := preload("res://src/core/steer.gd")
 const Pal := preload("res://src/core/palette.gd")
 const Platform := preload("res://src/core/platform.gd")
 const SafeArea := preload("res://src/core/safe_area.gd")
@@ -30,12 +34,14 @@ const LOW_TIDE := 0.1
 const DRAFT := 0.6               # the hull reaches the stakes below this (a heavy ship in the battle: 0.62)
 const SHOW := 0.5                # tips break the surface below this
 const LOOK_SEC := 9.0            # longest wait for the first shots
-const LURE_SEC := 8.0            # then the ship takes the way over the stakes by itself
-const LOW_SEC := 4.5             # then it makes for the open water, over the stakes
 const QUIET := 1.4               # nothing but the river
 const FALL := 0.16               # tide per second
-const HURRY := 46.0              # from here on everything goes faster, so the whole stays well under 75 s
-const GRACE := LOW_SEC + 2.0     # until then a ram only pushes: when the stakes show, the ship often lies right beside the boat
+const HURRY := 46.0              # seconds of rowing and shooting; from here on everything goes faster
+const STILL := 1.5               # no input for this long: the ship lies off ...
+const CUE := 3.0                 # ... and then the pictures come again
+const LIE_OFF := 290.0           # how near it comes to a boat that rests
+const LINE := 48.0               # half the width of the belt of stakes
+const GRACE := 6.5               # until then a ram only pushes: when the stakes show, the ship often lies right beside the boat
 const MAX_AGAIN := 1             # the water rises again at most this often; after that a ram only pushes the boat
 const SHIP_HP := 100.0
 const ARROW := 8.0
@@ -86,13 +92,17 @@ var _h := 720.0
 var _bg_rect := Rect2()
 var _field := Vector2.ZERO
 var _ship_v := 0.0
-var _sea := Vector2.INF          # where the ship is heading by itself
+var _side := 1.0                 # the side of the stakes the boat is on, once it is past them all: -1 left, 1 right
+var _chase := false              # the ship is coming over the stakes, after the boat
+var _still := 0.0                # seconds since the player last did anything ...
+var _awake := 0.0                # ... and how long he has been doing things
 var _pins: Array[int] = []       # stakes through the hull
 var _lurch := 0.0
 var _atk_cd := 0.0
 var _shots := 0
 var _moved := 0.0
 var _idle := 0.0                 # stuck, and nobody shoots
+var _steer := Steer.new()
 var _dash_t := 0.0
 var _dash_cd := 0.0
 var _dash_dir := Vector2.RIGHT
@@ -127,6 +137,7 @@ var _tips: Layer
 var _shots_layer: Node2D
 var _top: Layer
 var _keys: Layer
+var _trail: Layer                # arrows on the water: this way, over the stakes
 var _say_box: PanelContainer
 var _say: Label
 var _cut: Control                # cross-section of the river: the tide gauge
@@ -179,6 +190,9 @@ func _open_pause() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		_away = true
+		for act in InputMap.get_actions():   # a key let go in another window is never reported (as in run.gd)
+			if Input.is_action_pressed(act):
+				Input.action_release(act)
 	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
 		_away = false
 
@@ -231,9 +245,10 @@ func _build_world() -> void:
 	player.tex_h = 92.0
 	player.radius = 22.0
 	player.speed = 255.0
-	player.position = Vector2(_field.x - 270.0, _field.y + 60.0)
+	player.position = Vector2(_field.x + 125.0, _field.y + 60.0)   # on the ship's side: one way over the stakes lures it
 	_world.add_child(player)
 	_tips = _layer(_draw_tips)
+	_trail = _layer(_draw_trail)
 	ship.bars = Node2D.new()   # the health bar stays level when the ship lies over
 	_world.add_child(ship.bars)
 	_shots_layer = Node2D.new()
@@ -361,18 +376,21 @@ func _note(e: InputEvent) -> void:
 
 
 func _move_input() -> Vector2:
-	var v := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	if touch != null and (touch.get("move_vec") as Vector2).length() > 0.1:
+	var v := _steer.read()
+	if touch != null and (touch.get("move_vec") as Vector2).length() > 0.05:
 		v = touch.get("move_vec")
 	return v
 
 
-func _wants_attack() -> bool:
+## The player's own finger on the trigger, not the auto-attack setting.
+func _pressing() -> bool:
 	if _mouse or (touch != null and bool(touch.get("attack_down"))):
 		return true
-	if Input.is_action_pressed("attack") and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		return true
-	return bool(Save.get_v("auto_attack", false)) and player.position.distance_to(ship.position) < 460.0
+	return Input.is_action_pressed("attack") and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+
+
+func _wants_attack() -> bool:
+	return _pressing() or bool(Save.get_v("auto_attack", false)) and player.position.distance_to(ship.position) < 460.0
 
 
 ## The mouse aims when it shoots; everybody else is aimed at the one ship there is.
@@ -417,7 +435,7 @@ func _set_phase(p: int) -> void:
 
 
 func _hurry() -> bool:
-	return t > HURRY
+	return _awake > HURRY
 
 
 func _step_phase(delta: float) -> void:
@@ -434,8 +452,6 @@ func _step_phase(delta: float) -> void:
 				_pt = 0.0
 			elif line_key == "glide" and _pt > 2.0:
 				_quiet()
-			elif not glided and (_pt > LURE_SEC or _hurry()):
-				_cross()
 		RISE:
 			tide = move_toward(tide, HIGH, delta * 0.7)
 			if tide >= HIGH and _pt > 2.6:
@@ -450,13 +466,9 @@ func _step_phase(delta: float) -> void:
 				_tell("low")
 		LOW:
 			tide = move_toward(tide, LOW_TIDE, delta * FALL)
-			if _pt > LOW_SEC - 2.0 * again or _hurry():
-				_cross()
 		STUCK:
 			tide = move_toward(tide, LOW_TIDE, delta * FALL)
 			_idle += delta
-			# the stakes do their part, more when nobody helps: this always ends
-			_wound(delta * (30.0 if _hurry() or _pt > 9.0 else 2.5))
 		BREAK:
 			tide = move_toward(tide, LOW_TIDE, delta * FALL)
 			if _pt > 2.5:
@@ -466,19 +478,23 @@ func _step_phase(delta: float) -> void:
 ## The sound goes first, then the water.
 func _quiet() -> void:
 	_set_phase(HUSH)
-	_sea = Vector2.INF
 	_tell("hush")
 	Music.stop()
 
 
-## Whoever does not lure it still gets to see it: the ship takes the way over the stakes by itself, through the middle
-## of the field to the other side.
-func _cross() -> void:
-	if _sea == Vector2.INF:
-		var side := 1.0 if ship.position.x < _field.x else -1.0
-		_sea = Vector2(_field.x + side * 330.0, _field.y)
-	elif ship.position.distance_to(_sea) < 90.0:
-		_sea = Vector2(_field.x * 2.0 - _sea.x, _field.y)
+func _side_of(p: Vector2) -> float:
+	return -1.0 if p.x < _field.x else 1.0
+
+
+## The ship lies between the boat and the stakes, not after it: it has to let the boat by.
+func _in_the_way() -> bool:
+	return not _chase and _side == _side_of(ship.position) \
+			and absf(ship.position.x - _field.x) < absf(player.position.x - _field.x) + 60.0
+
+
+## The next thing to do is to row over the stakes with the ship behind.
+func _should_cross() -> bool:
+	return (phase == LURE and not glided or phase == LOW) and not _chase and _side == _side_of(ship.position)
 
 
 func _step_player(delta: float) -> void:
@@ -487,6 +503,11 @@ func _step_player(delta: float) -> void:
 	_dash_cd = maxf(0.0, _dash_cd - delta)
 	var mv := _move_input()
 	var push := touch != null and bool(touch.get("dash_pressed"))
+	if mv.length() > 0.05 or push or _pressing():
+		_still = 0.0
+		_awake += delta
+	else:
+		_still += delta
 	if touch != null:
 		touch.set("dash_pressed", false)
 	if (push or Input.is_action_just_pressed("dash")) and _dash_cd <= 0.0:
@@ -499,14 +520,12 @@ func _step_player(delta: float) -> void:
 		player.vel = _dash_dir * 720.0
 	elif player.immune_t > 1.1:   # just rammed: the blow carries the boat
 		player.vel = player.vel.move_toward(Vector2.ZERO, 900.0 * delta)
-	elif mv.length() > 0.1:
-		player.vel = player.vel.move_toward(mv * player.speed, 2200.0 * delta)
 	else:
-		player.vel = player.vel.move_toward(Vector2.ZERO, 1500.0 * delta)   # a boat drifts on a little
+		player.vel = Steer.velocity(player.vel, mv * player.speed if mv.length() > 0.05 else Vector2.ZERO, player.speed, true, delta)
 	player.position += player.vel * delta
 	_moved += player.vel.length() * delta
 	if player.vel.length() > 20.0:
-		player.heading = lerp_angle(player.heading, player.vel.angle(), clampf(delta * 10.0, 0.0, 1.0))
+		player.heading = lerp_angle(player.heading, player.vel.angle(), 1.0 - exp(-20.0 * delta))
 	if phase < BREAK and _wants_attack():
 		_idle = 0.0
 		if _atk_cd <= 0.0:
@@ -516,6 +535,8 @@ func _step_player(delta: float) -> void:
 	at.y = clampf(at.y, TOP + 40.0, _h - 46.0)
 	at.x = clampf(at.x, _bank(at.y, 0) + 30.0, _bank(at.y, 1) - 30.0)
 	player.position = at
+	if absf(at.x - _field.x) > LINE:
+		_side = _side_of(at)
 	player.fog_alpha = 0.55 if player.immune_t > 0.0 and (_calm or fmod(player.immune_t, 0.24) < 0.12) else 1.0
 
 
@@ -530,6 +551,9 @@ func _meet_hull() -> void:
 		return
 	var away := off.normalized() if off.length() > 1.0 else Vector2.from_angle(ship.heading + PI * 0.5)
 	player.position = near + away * room
+	if phase != STUCK and _in_the_way():   # it is rowing off: nobody gets hurt or pinned to the bank
+		ship.position -= away * (room - off.length()) * 0.5
+		return
 	if phase == STUCK or phase == HUSH or player.immune_t > 0.0 or _ship_v < 14.0:
 		return
 	player.immune_t = 1.6
@@ -541,9 +565,8 @@ func _meet_hull() -> void:
 	Fx.shake(5.0)
 	Haptics.bad()
 	_ripple(player.position, 70.0)
-	if phase == LOW and _pt > GRACE and again < MAX_AGAIN and not _hurry() and t < HURRY - 14.0:
+	if phase == LOW and _pt > GRACE and again < MAX_AGAIN and _awake < HURRY - 14.0:
 		again += 1
-		_sea = Vector2.INF
 		_set_phase(RISE)
 		_tell("again")
 		Sfx.play("splash", 0.7, 0.7)
@@ -557,15 +580,27 @@ func _step_ship(delta: float) -> void:
 		return
 	var fast := 1.7 if _hurry() else 1.0
 	var speed: float = {TRY: 46.0, LURE: 112.0, RISE: 60.0, HUSH: 0.0, LOW: 100.0}[phase] * fast
-	var goal := player.position if _sea == Vector2.INF else _sea
-	if player.immune_t > 0.0 and _sea == Vector2.INF:
+	var goal := player.position
+	var here := _side_of(ship.position)
+	var clear := absf(ship.position.x - _field.x) >= _reach()
+	if _side != here:
+		_chase = true
+	elif clear:
+		_chase = false
+	if player.immune_t > 0.0:
 		speed *= 0.4   # it lets the boat get clear
+	elif _in_the_way():   # round behind the boat, the far way from it
+		goal = Vector2(_field.x + here * 400.0, _field.y + (-150.0 if player.position.y > ship.position.y else 150.0))
+	elif not _chase and (_still > STILL or _awake < 0.5) and ship.position.distance_to(player.position) < LIE_OFF:
+		speed = 0.0
 	var want := (goal - ship.position).angle() if phase != HUSH else ship.heading   # they rest on their oars and listen
 	ship.heading = rotate_toward(ship.heading, want, delta * 0.95 * fast)
 	var ahead := cos(angle_difference(ship.heading, want))
 	# slow to gather way and slow to lose it: that is its weight
 	_ship_v = move_toward(_ship_v, speed * clampf(ahead, 0.3, 1.0), delta * (55.0 if _ship_v < speed else 38.0) * fast)
 	var at := ship.position + Vector2.from_angle(ship.heading) * _ship_v * delta
+	if not _chase and (at.x - _field.x) * here < _reach():   # it does not come near the stakes for nothing
+		at.x = move_toward(ship.position.x, _field.x + here * _reach(), delta * 70.0)
 	var along := absf(cos(ship.heading))
 	var across := absf(sin(ship.heading))
 	var tall := across * 104.0 + along * 46.0
@@ -577,7 +612,7 @@ func _step_ship(delta: float) -> void:
 		var s := _field + STAKES[i]
 		var under := _axis_point(s).distance_to(s) < HULL_R
 		# caught once a stake is well inside the bow, not when it first touches
-		if tide < DRAFT and phase != RISE and (under and _axis_point(s, 32.0).distance_to(s) < 36.0 or _amidships(s)):
+		if _chase and tide < DRAFT and phase != RISE and (under and _axis_point(s, 32.0).distance_to(s) < 36.0 or _amidships(s)):
 			_impale()
 			return
 		if under and not _over[i]:
@@ -586,6 +621,11 @@ func _step_ship(delta: float) -> void:
 				glided = true
 				Sfx.play("splash", 0.25, 1.5)
 		_over[i] = under
+
+
+## How far from the middle of the stakes the hull lies clear of them, as it is turned now.
+func _reach() -> float:
+	return LINE + HULL_R + absf(cos(ship.heading)) * HULL_L
 
 
 ## Beside the middle of the hull, up to the oars: at low water no slanting course may slip between two stakes.
@@ -833,9 +873,13 @@ func _refresh(delta := 0.0) -> void:
 	_cut.queue_redraw()
 	var want := ""
 	if phase < BREAK and _dev != "touch":
-		if _moved < 120.0 and t < 14.0:
-			want = "both" if _shots == 0 else "move"
-		elif _shots == 0 and phase <= LURE or phase == STUCK and _idle > 2.0:
+		if phase == STUCK:
+			want = "attack" if _idle > 1.0 else ""
+		elif _moved < 120.0 and (t < 14.0 or _still > CUE):
+			want = "both" if _shots == 0 and phase == TRY else "move"
+		elif _should_cross() and _still > CUE:
+			want = "move"
+		elif phase == TRY and (_shots == 0 or _still > CUE):
 			want = "attack"
 	var key := want + _dev if want != "" else ""
 	if key != _hint:
@@ -844,7 +888,18 @@ func _refresh(delta := 0.0) -> void:
 	if want != "":
 		_keys.position = player.position
 	if touch != null:
-		touch.set("tut_step", -1 if phase >= BREAK else (0 if _moved < 120.0 and phase != STUCK else (1 if _shots == 0 or phase == STUCK and _idle > 2.0 else -1)))
+		var ring := -1
+		if phase == STUCK:
+			ring = 1 if _idle > 1.0 else -1
+		elif phase < STUCK and (_moved < 120.0 or _should_cross() and _still > CUE):
+			ring = 0
+		elif phase == TRY and (_shots == 0 or _still > CUE):
+			ring = 1
+		touch.set("tut_step", ring)
+	var way := _should_cross()
+	if way or _trail.visible:
+		_trail.visible = way
+		_trail.queue_redraw()
 
 
 # ---------------------------------------------------------------- painting
@@ -1076,6 +1131,20 @@ func _draw_side_ship(c: Control, at: Vector2, face: float) -> void:
 
 
 # ---- control hints: keycaps, not words
+
+## Big arrows on the water from the boat over the stakes to the other side, lit one after the other.
+func _draw_trail(c: Node2D) -> void:
+	var way := -_side
+	var from := player.position + Vector2(way * 64.0, 0)
+	var to := _field.x + way * 210.0
+	var n := clampi(ceili((to - from.x) * way / 58.0), 2, 9)
+	for i in n:
+		var at := from + Vector2(way * 58.0 * i, 0)
+		var lit := 0.75 if _calm else 0.3 + 0.7 * maxf(0.0, 1.0 - absf(fposmod(t * 1.1, 1.3) * n - i) / 2.2)
+		for q: Array in [[13.0, Color(UI.INK, 0.8 * lit)], [7.0, Color(UI.GOLD_LIGHT, lit)]]:
+			for s: float in [-1.0, 1.0]:
+				DrawKit.line_q(c, at + Vector2(way * 13.0, 0), at + Vector2(way * -9.0, s * 21.0), q[0], q[1])
+
 
 func _draw_keys(c: Node2D) -> void:
 	if _hint == "":

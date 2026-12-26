@@ -1,5 +1,5 @@
 extends Node2D
-## Mid-battle events (game mechanics, not history; every message says "Game event"). At most one per battle,
+## Mid-battle events (game mechanics, not history: gev_note says so on the pause screen). At most one per battle,
 ## on wave 2 or 3, picked from a seed: escort a supply cart (a raft on water), free a surrounded ally, or beat a
 ## warned flanking party. 20 seconds; missing it costs nothing. Clearing the wave also finishes it.
 ## Rules (which battlefields, which episode rules clash): src/data/events.json. Strings: ui/events.json.
@@ -7,6 +7,7 @@ extends Node2D
 ## Seed: args "seed" if given, else episode id + number of battles played. QA: --event=cart|free|flank (wave 2).
 
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 const PATH := "res://src/data/events.json"
 
 const WARN := 3.0            # flank: warning before the party arrives (part of the 20 s)
@@ -18,12 +19,13 @@ const FREE_R := 70.0
 const FREE_HOLD := 2.5
 const HEAL := 25.0
 const MERIT := 10
+const TICK := 1.4            # seconds the green tick of a finished event stays
 
 var run = null
 var plan := {}              # {id, wave (cycle index), delay}; empty = no event in this battle
 var limit := 20.0
 var state := ""             # "" = not started, "on", "done", "missed"
-var held := false           # the success message is waiting for the panels to close
+var held := false           # the tick is waiting for the panels to close
 var t := 0.0                # seconds left
 var wait_t := 0.0           # seconds until the planned event starts; 0 = not waiting
 var pos := Vector2.ZERO     # cart / captive / flank entry
@@ -32,8 +34,8 @@ var hold := 0.0             # free: seconds stood beside
 var party: Array = []       # flank: spawned units still alive
 var spawned := false
 var _title := ""
-var _how := ""
-var _tag := ""
+var _tick_t := 0.0
+var _tick_at := Vector2.ZERO
 var _water := false
 
 
@@ -98,6 +100,9 @@ func on_wave_start(cycle: int) -> void:
 
 
 func update(delta: float) -> void:
+	if _tick_t > 0.0:
+		_tick_t = maxf(0.0, _tick_t - delta)
+		queue_redraw()
 	if wait_t > 0.0:
 		if run.tut >= 0 or run.phase != "rise":
 			return
@@ -130,10 +135,8 @@ func start(id: String) -> void:
 	party.clear()
 	spawned = false
 	_water = not run.land
-	var named := id + ("_water" if id == "cart" and _water else "")
-	_title = Loc.t("gev_" + named)
-	_how = Loc.t("gev_" + named + "_how")
-	_tag = Loc.t("gev_tag")
+	var key := "gev_" + id + ("_water" if id == "cart" and _water else "")
+	_title = Loc.t(key)
 	match id:
 		"cart":
 			_place_cart()
@@ -141,7 +144,8 @@ func start(id: String) -> void:
 			pos = _spot(run.player.position, 420.0)
 		"flank":
 			pos = run._entry_point()
-	_say("%s: %s. %s" % [_tag, _title, _how], UI.GOLD)
+	Say.note(run, "gev")
+	Say.tell(run, key, UI.GOLD)
 	Sfx.play("horn", 0.8, 1.1)
 	if run.get("bot") == true:
 		print("BOT event ", id, " wave=", int(run.cycle) + 1)
@@ -252,11 +256,17 @@ func on_cycle_done(_cycle: int) -> void:
 	_finish(true, true)
 
 
-## Toasts sit under the quiz and card panels: a success at wave end is said when the next wave starts.
+## The quiz and card panels cover the field: a success at wave end gets its tick when the next wave starts.
 func say_held() -> void:
 	if held:
 		held = false
-		_say(Loc.t("gev_done"), UI.GREEN)
+		_show_tick(run.player.position)
+
+
+func _show_tick(at: Vector2) -> void:
+	_tick_at = at + Vector2(0, -70)
+	_tick_t = TICK
+	queue_redraw()
 
 
 func _finish(won: bool, at_wave_end := false) -> void:
@@ -266,12 +276,11 @@ func _finish(won: bool, at_wave_end := false) -> void:
 	if run.get("bot") == true:
 		print("BOT event ", plan["id"], " ", state, " left=%.1f" % t)
 	if not won:
-		_say(Loc.t("gev_missed"), UI.PAPER)
-		return
+		return  # it costs nothing, so nothing is said
 	if at_wave_end:
 		held = true
 	else:
-		_say(Loc.t("gev_done"), UI.GREEN)
+		_show_tick(run.player.position if str(plan["id"]) == "flank" else pos)
 	Sfx.play("upgrade")
 	_reward(str(plan["id"]))
 
@@ -298,13 +307,13 @@ func _heal(u: Unit) -> void:
 	run._float_text(u.position + Vector2(0, -30), Loc.t("gev_heal") % int(HEAL), UI.GREEN)
 
 
-func _say(text: String, color: Color) -> void:
-	if Fx.main != null:
-		Fx.main.toast(text, color)
-
-
 # ---------------------------------------------------------------- drawing
 func _draw() -> void:
+	if _tick_t > 0.0:
+		var a := minf(1.0, _tick_t / 0.4)
+		var pts := PackedVector2Array([_tick_at + Vector2(-18, 0), _tick_at + Vector2(-5, 14), _tick_at + Vector2(20, -16)])
+		DrawKit.pline(self, pts, Color(UI.INK, a), 13.0)
+		DrawKit.pline(self, pts, Color(0.45, 0.85, 0.4, a), 7.0)
 	if state != "on":
 		return
 	var id := str(plan["id"])
@@ -346,10 +355,9 @@ func _draw_cart() -> void:
 		DrawKit.disc(self, pos + Vector2(-16 + i * 16, -12 if _water else 8), 10.0, Color(0.9, 0.82, 0.6))
 
 
-## Name, "game event" tag and a shrinking bar for the time left, above the marker.
+## Name and a shrinking bar for the time left, above the marker.
 func _draw_label(at: Vector2) -> void:
 	var f: Font = ThemeDB.fallback_font
-	_text(f, at + Vector2(0, -92), _tag, 16, UI.PAPER)
 	_text(f, at + Vector2(0, -70), _title, 22, UI.GOLD)
 	DrawKit.rect(self, Rect2(at + Vector2(-60, -60), Vector2(120, 7)), Color(0.1, 0.05, 0.02, 0.8))
 	DrawKit.rect(self, Rect2(at + Vector2(-59, -59), Vector2(118.0 * clampf(t / limit, 0.0, 1.0), 5)), UI.GOLD)

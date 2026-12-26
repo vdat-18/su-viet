@@ -28,7 +28,7 @@ func _initialize() -> void:
 	DirAccess.make_dir_recursive_absolute("user://_rp_tests/")
 	_save.path = "user://_rp_tests/save.json"
 	_save.d = _save._defaults()
-	for k in ["res_seal", "res_did", "res_stars_of"]:
+	for k in ["res_seal", "res_stars_of", "res_t_kills", "res_t_stuck", "res_t_quiz", "res_t_combo"]:
 		var e: Dictionary = _loc._ui.get(k, {})
 		_check(str(e.get("vi", "")) != "" and str(e.get("en", "")) != "", "no VI/EN for " + k)
 	await _content()
@@ -45,19 +45,22 @@ func _content() -> void:
 		for part in ["Plate", "Seal", "Caption", "Stars", "Ledger"]:
 			_check(_find(p, part) != null, "win %d has no %s" % [n, part])
 		_check(_find(p, "Stars").get_child_count() == 3 + n, "star blocks for %d" % n)
-		_check((_find(p, "StarsCaption") as Label).text == _loc.t("res_stars_of") % n, "caption for %d" % n)
-		_check(p.find_children("*", "", true, false).size() <= 40, "too many nodes")
+		_check(_find(p, "Stars").accessibility_name == _loc.t("res_stars_of") % n, "caption for %d" % n)
+		_check(p.find_children("*", "", true, false).size() <= 50, "too many nodes")
 		for c: Control in _find(p, "Plate").find_children("*", "Control", true, false) + _find(p, "Stars").get_children():
 			_check(c.mouse_filter == Control.MOUSE_FILTER_IGNORE, "%s takes the mouse" % c.name)
 		p.free()
 	var lost: Control = _open({"win": false, "stars": 2})
-	for part in ["Seal", "Stars", "StarsCaption"]:
+	for part in ["Seal", "Stars"]:
 		_check(_find(lost, part) == null, "loss shows " + part)
-	_check(_find(lost, "Did") != null and _find(lost, "Ledger") != null, "loss has no ledger")
+	_check(_find(lost, "Ledger") != null, "loss has no ledger")
 	_check(lost.is_done(), "loss runs a sequence")
 	lost.free()
 	var bare: Control = _open({"win": false, "rows": []})
-	_check(_find(bare, "Did") == null and _find(bare, "Ledger") == null, "heading without rows")
+	_check(_find(bare, "Ledger") == null, "ledger without rows")
+	var anon: Control = _open({"who_name": ""})
+	_check(_find(anon, "Caption") == null and _find(anon, "Plate") != null, "a caption without a name")
+	anon.free()
 	bare.free()
 	var none: Control = _print.make({})
 	root.add_child(none)
@@ -112,6 +115,9 @@ func _sequence() -> void:
 
 
 func _final(p: Control, what: String) -> void:
+	var shown: Array = _find(p, "Ledger").find_children("*", "Label", true, false).map(func(l): return l.text)
+	for number in ["12", "4", "3/4", "+20", "1:35"]:
+		_check(shown.has(number), "%s: %s is not the final number in %s" % [what, number, shown])
 	for c: Control in p._fills + p._keys + [p._seal]:
 		_check(is_equal_approx(c.modulate.a, 1.0), what + ": not opaque")
 		_check(c.offset_transform_scale.is_equal_approx(Vector2.ONE) and is_zero_approx(c.offset_transform_rotation), what + ": not at rest")
@@ -146,18 +152,13 @@ func _fits() -> void:
 					var star: Control = p._fills[1]
 					_check(absf(star.position.x + star.size.x * 0.5 - row.size.x * 0.5) < 1.0 and star.size == Vector2(64, 64), tag + ": middle star off centre")
 					var seal: Control = _find(p, "Seal")
-					var labels := seal.find_children("*", "Label", true, false)
-					_check(not labels.is_empty(), "no seal text")
-					if not labels.is_empty():
-						var l: Label = labels[0]
-						var need := l.get_minimum_size()
-						_check(need.x <= seal.size.x * 0.8 and need.y <= seal.size.y * 0.9, "%s: seal text %s in %s" % [tag, need, seal.size])
+					_check(_find(seal, "SealStar") != null and seal.accessibility_name == _loc.t("res_seal"), "the seal is empty")
 					_check(Rect2(Vector2.ZERO, _find(p, "Plate").size).encloses(seal.get_rect()), "%s: seal %s off the plate" % [tag, seal.get_rect()])
 					if lang == "vi" and not bi:
 						print("%s: text %d%%, tight %s, height %d" % [tag, p._pct, p._tight, p.get_combined_minimum_size().y])
 					p.free()
 	_save.d["text_scale"] = 130
-	var plain: Control = _open({"win": true, "stars": 3, "rows": [[_loc.t("res_kills"), "12", ""], [_loc.t("res_quiz"), "3/4", ""], [_loc.t("hud_merit"), "+20", "coin"], [_loc.t("res_time"), "1:35", ""]]})
+	var plain: Control = _open({"win": true, "stars": 3, "rows": [[_loc.t("res_t_kills"), "12", "blade"], [_loc.t("res_t_quiz"), "3/4", "book"], [_loc.t("hud_merit"), "+20", "coin"], [_loc.t("res_time"), "1:35", "clock"]]})
 	_check(plain._pct == 130, "an ordinary win shrinks the big text")
 	plain.free()
 	_save.d["text_scale"] = 100
@@ -172,8 +173,8 @@ func _cover() -> void:
 
 func _open(over: Dictionary) -> Control:
 	var d := {"win": true, "stars": 3, "who": "be_lua", "who_name": "Bé Lúa", "wide": false, "extras": [], "rows": [
-		[_loc.t("res_kills"), "12", ""], [_loc.t("res_stuck"), "4", ""], [_loc.t("res_quiz"), "3/4", ""],
-		[_loc.t("hud_merit"), "+20", "coin"], [_loc.t("res_time"), "1:35", ""]]}
+		[_loc.t("res_t_kills"), "12", "blade"], [_loc.t("res_t_stuck"), "4", "stake"], [_loc.t("res_t_quiz"), "3/4", "book"],
+		[_loc.t("hud_merit"), "+20", "coin"], [_loc.t("res_time"), "1:35", "clock"]]}
 	d.merge(over, true)
 	var p: Control = _print.make(d)
 	p.theme = _ui.make_theme()

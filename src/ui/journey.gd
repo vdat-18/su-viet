@@ -8,6 +8,7 @@ const ACCESS := preload("res://src/core/access.gd")
 const HUB := preload("res://src/ui/hub_parts.gd")  # rounded prints in an ink frame
 const THUMBS := preload("res://src/ui/thumbs.gd")
 const LEARN := preload("res://src/core/learn.gd")
+const WORDS := preload("res://src/core/brief_words.gd")
 
 const STEP := 216.0  # horizontal distance between nodes
 const EDGE := 130.0  # first / last node centre from the road's ends
@@ -94,7 +95,7 @@ func _ready() -> void:
 	var head := content.get_parent().get_child(0)
 	head.add_child(_star_chip())
 	# the full list (weapon, difficulty, shop, skip the story) stays one tap away, in the title row
-	head.add_child(UI.button(Loc.t("jr_list"), func(): Fx.goto("timeline"), Vector2(240, 56)))
+	head.add_child(UI.button(Loc.t("jr_list_short"), func(): Fx.goto("timeline"), Vector2(150, 56)))
 	var nx := Data.next_episode()
 	if not Save.episode_done(str(nx["id"])):
 		_next = Data.episodes.find(nx)
@@ -550,7 +551,8 @@ func _add_node(i: int) -> void:
 	b.size = Vector2(NODE, NODE)
 	b.position = _centre(i) - b.size * 0.5
 	b.mouse_filter = Control.MOUSE_FILTER_PASS  # lets a swipe that starts on a node scroll the road
-	b.set_meta("tip", "%s - %s" % [Loc.pick(ep.get("year", "")), Loc.pick(ep.get("title", ""))])
+	var tip := "%s - %s" % [Loc.pick(ep.get("year", "")), Loc.pick(ep.get("title", ""))]
+	b.set_meta("tip", tip + (" (%s)" % Loc.t("jr_locked") if state == "locked" else ""))
 	# the icon layer paints the whole disc, so the button itself shows only its focus ring
 	for k: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
 		b.add_theme_stylebox_override(k, StyleBoxEmpty.new())
@@ -593,7 +595,7 @@ func _add_node(i: int) -> void:
 	icon.hide()
 	tag.hide()
 
-	if state == "next":  # its flag already says so
+	if state == "next" or state == "locked":  # its flag or padlock already says so
 		return
 	var under: Control
 	if state == "done":
@@ -601,7 +603,7 @@ func _add_node(i: int) -> void:
 		under.size = Vector2(STEP, 20)
 		under.position = top + Vector2(-STEP * 0.5, tag.size.y + 4.0)
 	else:
-		var l := UI.label(Loc.t("jr_" + state), 18, UI.INK_SOFT if state == "locked" else UI.INK, HORIZONTAL_ALIGNMENT_CENTER, false)
+		var l := UI.label(Loc.t("jr_" + state), 18, UI.INK, HORIZONTAL_ALIGNMENT_CENTER, false)
 		l.add_theme_font_override("font", _strong())
 		l.add_theme_color_override("font_outline_color", UI.PAPER_LIGHT)
 		l.add_theme_constant_override("outline_size", 8)
@@ -975,17 +977,14 @@ func _caption(i: int, w: float) -> Control:
 	return box
 
 
-## What the lesson is about: its short text, or as many whole first sentences as the sheet has room for.
+## What the lesson is about, in one sentence; nothing when the sheet has no room for it.
 func _about(ep: Dictionary, w: float, room: float) -> Label:
-	var text := Loc.pick(ep.get("blurb", "")).strip_edges()
+	var text := WORDS.context(ep).strip_edges()
 	if text == "" or text.contains("["):
 		return null
 	var px := UI.fs(UI.T_CAPTION)
-	while _body().get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, w, px).y > room:
-		var cut := text.rfind(". ", text.length() - 2)
-		if cut < 40:  # too little left to be a sentence of its own
-			return null
-		text = text.left(cut + 1)
+	if _body().get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, w, px).y > room:
+		return null
 	var l := UI.label(text, UI.T_CAPTION, UI.INK)
 	l.add_theme_constant_override("line_spacing", 0)
 	l.size.x = w

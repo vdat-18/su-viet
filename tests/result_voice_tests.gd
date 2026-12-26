@@ -52,7 +52,13 @@ func _initialize() -> void:
 		for size: Vector2i in SIZES:
 			var won: Array = await _screen(R, "ep17_bachdang1288", true, "", size)
 			var text := _text(won[1])
-			_check(text.contains(fate["vi"]) and text.contains(fate["en"]), "ep17 win lacks the fate (%s)" % lang)
+			var more: Button = (won[1] as Control).find_child("ReadMore", true, false)
+			_check(more != null, "no way to the whole fate (%s)" % lang)
+			if more != null:
+				more.pressed.emit()
+			var whole := _text(won[1])
+			_check(whole.contains(fate["vi"]) and whole.contains(fate["en"]), "ep17 win lacks the fate (%s)" % lang)
+			_check(whole.contains(_loc.t("kind_true")), "the whole fate lost its truth badge")
 			_check(text.contains(_loc.t("kind_true")), "fate lacks its truth badge")
 			_check(not text.contains(_loc.t("lv_game_line")), "win shows a loss line")
 			_inside(won[1], Vector2(size))

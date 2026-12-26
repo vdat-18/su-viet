@@ -83,6 +83,10 @@
         "vi": "Cọc gây sát thương +60%. Đúng như Ngô Quyền năm 938!",
         "en": "Stakes deal +60% damage. Just like Ngo Quyen in 938!"
       },
+      "short": {
+        "vi": "Sát thương cọc +60%",
+        "en": "Stake damage +60%"
+      },
       "mul": {
         "stake_dmg": 1.6
       },
@@ -119,6 +123,10 @@
         "vi": "Hồi chiêu lướt giảm 25%.",
         "en": "Dash cooldown -25%."
       },
+      "short": {
+        "vi": "Hồi chiêu lướt -25%",
+        "en": "Dash cooldown -25%"
+      },
       "mul": {
         "dash_cd": 0.75
       }
@@ -132,6 +140,10 @@
       "desc": {
         "vi": "Thêm 6 giây chuẩn bị lúc nước kiệt.",
         "en": "6 extra seconds of preparation at low tide."
+      },
+      "short": {
+        "vi": "Chuẩn bị thêm +6 giây",
+        "en": "Prepare longer: +6 s"
       },
       "add": {
         "prep_bonus": 6.0
@@ -150,6 +162,10 @@
         "vi": "+4 cọc tối đa và nhận ngay 4 cọc.",
         "en": "+4 max stakes and 4 stakes now."
       },
+      "short": {
+        "vi": "+4 cọc ngay, tối đa +4",
+        "en": "+4 stakes now, max +4"
+      },
       "add": {
         "stake_cap": 4
       },
@@ -167,6 +183,10 @@
       "desc": {
         "vi": "Máu tối đa +25 và hồi 25.",
         "en": "Max health +25 and heal 25."
+      },
+      "short": {
+        "vi": "Máu tối đa +25, hồi 25",
+        "en": "Max health +25, heal 25"
       },
       "add": {
         "maxhp": 25
@@ -203,6 +223,10 @@
         "vi": "Bắn thêm 1 mũi mỗi lần (cung, giáo).",
         "en": "Fire 1 extra projectile (bow, spear)."
       },
+      "short": {
+        "vi": "Mỗi lần bắn: +1 mũi",
+        "en": "Each shot: +1 projectile"
+      },
       "add": {
         "multishot": 1
       },
@@ -227,6 +251,10 @@
       "desc": {
         "vi": "Đạn xuyên thêm 1 kẻ địch.",
         "en": "Projectiles pierce 1 more enemy."
+      },
+      "short": {
+        "vi": "Đạn xuyên: +1 địch",
+        "en": "Pierce: +1 enemy"
       },
       "add": {
         "pierce": 1
@@ -270,6 +298,10 @@
         "vi": "Khi địch mắc cọc, lửa lan sang thuyền gần đó.",
         "en": "When an enemy is caught, fire spreads to nearby ships."
       },
+      "short": {
+        "vi": "Địch mắc cọc: lửa lan",
+        "en": "Caught ships spread fire"
+      },
       "set": {
         "fire_stake": true
       },
@@ -288,6 +320,10 @@
         "vi": "Địch mắc cọc bị kẹt lâu hơn 40%.",
         "en": "Caught enemies stay stuck 40% longer."
       },
+      "short": {
+        "vi": "Thời gian mắc cọc +40%",
+        "en": "Stuck time +40%"
+      },
       "mul": {
         "stuck_bonus": 1.4
       },
@@ -304,6 +340,10 @@
       "desc": {
         "vi": "Hồi 1.5 máu mỗi giây.",
         "en": "Regenerate 1.5 health per second."
+      },
+      "short": {
+        "vi": "Hồi máu +1,5/giây",
+        "en": "Health +1.5/s"
       },
       "add": {
         "regen": 1.5
@@ -386,6 +426,10 @@
         "vi": "Máu tối đa +30 và hồi 30.",
         "en": "Max health +30 and heal 30."
       },
+      "short": {
+        "vi": "Máu tối đa +30, hồi 30",
+        "en": "Max health +30, heal 30"
+      },
       "eras": [
         "founding"
       ],
@@ -403,6 +447,10 @@
       "desc": {
         "vi": "Hồi 1 máu mỗi giây.",
         "en": "Regenerate 1 health per second."
+      },
+      "short": {
+        "vi": "Hồi máu +1/giây",
+        "en": "Health +1/s"
       },
       "eras": [
         "founding"
@@ -455,6 +503,10 @@
         "vi": "Hồi chiêu lướt giảm 20%.",
         "en": "Dash cooldown -20%."
       },
+      "short": {
+        "vi": "Hồi chiêu lướt -20%",
+        "en": "Dash cooldown -20%"
+      },
       "eras": [
         "bac_thuoc"
       ],
@@ -489,6 +541,10 @@
         "vi": "Máu tối đa +20 và hồi 35.",
         "en": "Max health +20 and heal 35."
       },
+      "short": {
+        "vi": "Máu tối đa +20, hồi 35",
+        "en": "Max health +20, heal 35"
+      },
       "eras": [
         "bac_thuoc"
       ],
@@ -506,6 +562,10 @@
       "desc": {
         "vi": "Đạn xuyên thêm 1 kẻ địch.",
         "en": "Projectiles pierce 1 more enemy."
+      },
+      "short": {
+        "vi": "Đạn xuyên: +1 địch",
+        "en": "Pierce: +1 enemy"
       },
       "eras": [
         "bac_thuoc"
@@ -562,6 +622,10 @@
         "vi": "Máu tối đa +25 và hồi 25.",
         "en": "Max health +25 and heal 25."
       },
+      "short": {
+        "vi": "Máu tối đa +25, hồi 25",
+        "en": "Max health +25, heal 25"
+      },
       "eras": [
         "tu_chu"
       ],
@@ -579,6 +643,10 @@
       "desc": {
         "vi": "Tốc độ +8% và hồi chiêu lướt giảm 10%.",
         "en": "Speed +8% and dash cooldown -10%."
+      },
+      "short": {
+        "vi": "Tốc độ +8%, hồi lướt -10%",
+        "en": "Speed +8%, dash cooldown -10%"
       },
       "eras": [
         "tu_chu"
@@ -615,6 +683,10 @@
         "vi": "Hồi 1.2 máu mỗi giây.",
         "en": "Regenerate 1.2 health per second."
       },
+      "short": {
+        "vi": "Hồi máu +1,2/giây",
+        "en": "Health +1.2/s"
+      },
       "eras": [
         "tu_chu"
       ],
@@ -650,6 +722,10 @@
         "vi": "Máu tối đa +30 và hồi 15.",
         "en": "Max health +30 and heal 15."
       },
+      "short": {
+        "vi": "Máu tối đa +30, hồi 15",
+        "en": "Max health +30, heal 15"
+      },
       "eras": [
         "dai_viet"
       ],
@@ -667,6 +743,10 @@
       "desc": {
         "vi": "Bắn thêm 1 mũi mỗi lần.",
         "en": "Fire 1 extra projectile."
+      },
+      "short": {
+        "vi": "Mỗi lần bắn: +1 mũi",
+        "en": "Each shot: +1 projectile"
       },
       "eras": [
         "dai_viet"
@@ -726,6 +806,10 @@
         "vi": "Hồi 1.5 máu mỗi giây.",
         "en": "Regenerate 1.5 health per second."
       },
+      "short": {
+        "vi": "Hồi máu +1,5/giây",
+        "en": "Health +1.5/s"
+      },
       "eras": [
         "dai_viet"
       ],
@@ -761,6 +845,10 @@
         "vi": "Tốc độ +10% và hồi chiêu lướt giảm 15%.",
         "en": "Speed +10% and dash cooldown -15%."
       },
+      "short": {
+        "vi": "Tốc độ +10%, hồi lướt -15%",
+        "en": "Speed +10%, dash cooldown -15%"
+      },
       "eras": [
         "phan_tranh"
       ],
@@ -779,6 +867,10 @@
       "desc": {
         "vi": "Máu tối đa +35 và hồi 20.",
         "en": "Max health +35 and heal 20."
+      },
+      "short": {
+        "vi": "Máu tối đa +35, hồi 20",
+        "en": "Max health +35, heal 20"
       },
       "eras": [
         "phan_tranh"
@@ -813,6 +905,10 @@
       "desc": {
         "vi": "Đạn xuyên thêm 1 kẻ địch.",
         "en": "Projectiles pierce 1 more enemy."
+      },
+      "short": {
+        "vi": "Đạn xuyên: +1 địch",
+        "en": "Pierce: +1 enemy"
       },
       "eras": [
         "phan_tranh"
@@ -868,6 +964,10 @@
         "vi": "Máu tối đa +25 và hồi 25.",
         "en": "Max health +25 and heal 25."
       },
+      "short": {
+        "vi": "Máu tối đa +25, hồi 25",
+        "en": "Max health +25, heal 25"
+      },
       "eras": [
         "nguyen_hien_dai"
       ],
@@ -885,6 +985,10 @@
       "desc": {
         "vi": "Mỗi lần ra tay thêm 1 phát.",
         "en": "Each attack fires 1 extra shot."
+      },
+      "short": {
+        "vi": "Mỗi lần đánh: +1 phát",
+        "en": "Each attack: +1 shot"
       },
       "eras": [
         "nguyen_hien_dai"
@@ -907,6 +1011,10 @@
         "vi": "Hồi 1.5 máu mỗi giây.",
         "en": "Regenerate 1.5 health per second."
       },
+      "short": {
+        "vi": "Hồi máu +1,5/giây",
+        "en": "Health +1.5/s"
+      },
       "eras": [
         "nguyen_hien_dai"
       ],
@@ -924,6 +1032,10 @@
       "desc": {
         "vi": "Hồi chiêu lướt giảm 20%.",
         "en": "Dash cooldown -20%."
+      },
+      "short": {
+        "vi": "Hồi chiêu lướt -20%",
+        "en": "Dash cooldown -20%"
       },
       "eras": [
         "nguyen_hien_dai"

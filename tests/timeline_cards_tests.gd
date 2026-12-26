@@ -31,7 +31,7 @@ func _initialize() -> void:
 	var saved: Dictionary = (_save.d as Dictionary).duplicate(true)
 	var saved_path := str(_save.path)
 	_save.path = "user://_timeline_cards_tests_save.json"
-	for t: Callable in [t_selected_card, t_seal_and_locked, t_layout, t_era_words, t_no_motion, t_two_modes, t_layout_just_play]:
+	for t: Callable in [t_selected_card, t_seal_and_locked, t_layout, t_era_words, t_no_motion, t_two_modes, t_layout_just_play, t_few_words]:
 		_save.d = _save._defaults()
 		_save.set_v("voice", false)
 		_loc.lang = "vi"
@@ -197,7 +197,7 @@ func t_two_modes() -> Array:
 			texts[b.text] = b
 		var play: Button = texts.get(_loc.t("btn_story_play" if learn else "jr_play"))
 		var hear := t._detail.find_child("HearStory", true, false) as Button
-		if texts.size() != 3 or play == null or not texts.has(_loc.t("btn_watch")):
+		if texts.size() != 4 or play == null or not texts.has(_loc.t("btn_watch")):
 			e.append("learn %s: buttons %s" % [learn, texts.keys()])
 		if (hear == null) != learn or texts.has(_loc.t("btn_skip_story")) != learn:
 			e.append("learn %s: wrong story buttons %s" % [learn, texts.keys()])
@@ -214,6 +214,42 @@ func t_two_modes() -> Array:
 		await _close(t)
 	fx.main = was
 	main.free()
+	return e
+
+
+## A lock instead of "locked", one line about the drafts instead of a tag per card, one sentence until "Read more".
+func t_few_words() -> Array:
+	var e: Array = []
+	for lang: String in ["vi", "en"]:
+		_loc.lang = lang
+		var t := await _open()
+		var words: Array = t.find_children("*", "Label", true, false).map(func(l: Label): return l.text)
+		if words.has(_loc.t("locked")):
+			e.append("a card says it is locked")
+		if words.count(_loc.t("tl_draft")) != 1 or not (t.find_child("DraftLegend", true, false) as Control).is_visible_in_tree():
+			e.append("the line about the drafts")
+		var draft: int = _data.episodes.filter(func(ep: Dictionary): return str(ep.get("status", "draft")) == "draft").size()
+		if words.count("AI") != draft + 1:
+			e.append("%d marks for %d drafts" % [words.count("AI"), draft])
+		for i: int in [0, 5]:
+			var ep: Dictionary = _data.episodes[i]
+			t._select(ep)
+			await process_frame
+			var short := t._detail.find_child("Short", true, false) as RichTextLabel
+			if not short.visible or t._detail.find_child("Full", true, false) != null:
+				e.append("the whole text is open at once")
+			if not short.get_parsed_text().begins_with(load("res://src/core/brief_words.gd").context(ep)):
+				e.append("not the context sentence")
+			var more := t._detail.find_child("ReadMore", true, false) as Button
+			more.pressed.emit()
+			var full := t._detail.find_child("Full", true, false) as Control
+			var text: String = (full.get_child(0) as RichTextLabel).get_parsed_text()
+			if not full.visible or short.visible or not text.begins_with(_loc.pick(ep["blurb"])) or (full.get_child(1) as Label).text != _loc.t("draft_notice"):
+				e.append("Read more does not show the whole text and the notice")
+			more.pressed.emit()
+			if full.visible or not short.visible:
+				e.append("it does not fold again")
+		await _close(t)
 	return e
 
 

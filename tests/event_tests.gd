@@ -315,9 +315,14 @@ func test_cycle_done() -> Array:
 		e.append("a cleared wave lets the cart through")
 	if not m[1].held:
 		e.append("its message waits for the panels to close")
+	if m[1]._tick_t > 0.0:
+		e.append("no tick under the panels")
 	m[1].say_held()
-	if m[1].held:
-		e.append("the message is said once")
+	if m[1].held or m[1]._tick_t <= 0.0:
+		e.append("the tick is shown once, when the field is clear")
+	m[1].update(E.TICK + 0.1)
+	if m[1]._tick_t > 0.0:
+		e.append("the tick goes away")
 	m[0].free()
 	var m2 := _make("flank")
 	_begin(m2[1])
@@ -331,9 +336,28 @@ func test_cycle_done() -> Array:
 func test_strings() -> Array:
 	var e: Array = []
 	var s: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://src/data/ui/events.json"))
-	for k in ["gev_tag", "gev_cart", "gev_cart_water", "gev_free", "gev_flank"]:
-		if not s.has(k) or (k != "gev_tag" and not s.has(k + "_how")):
+	for k in ["gev_note", "gev_cart", "gev_cart_water", "gev_free", "gev_flank"]:
+		if not s.has(k):
 			e.append("missing " + k)
+	# one short order starts an event (it used to read "...!. ..."), nothing is said when it is missed
+	var fx: Node = root.get_node("Fx")
+	var was: Variant = fx.main
+	fx.main = _script("extends Node\nvar said: Array = []\nfunc toast(t, _c = null) -> void:\n\tsaid.append(str(t))\n").new()
+	var loc: Node = root.get_node("Loc")
+	var lang: String = loc.lang
+	loc.lang = "vi"
+	var m := _make("flank")
+	_begin(m[1])
+	if fx.main.said != ["Địch đánh vòng!"]:
+		e.append("event order: %s" % [fx.main.said])
+	m[0].player.position = Vector2(-4000, 0)
+	m[1].update(21.0)
+	if m[1].state != "missed" or fx.main.said.size() != 1:
+		e.append("a missed event is silent: %s" % [fx.main.said])
+	m[0].free()
+	fx.main.free()
+	fx.main = was
+	loc.lang = lang
 	for k in s:
 		if str(s[k].get("vi", "")) == "" or str(s[k].get("en", "")) == "":
 			e.append(k + " lacks vi/en")

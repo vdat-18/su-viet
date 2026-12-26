@@ -12,26 +12,19 @@ const SLOT := 56.0
 const SHEET_H := 640.0
 const EDGE := 40.0
 const TITLE := 104  # the size of the name on the title screen
-const PICTURE := 124
+const PICTURE := 168
 const INNER := Vector2(10, 10)  # keeps everything off the red rule of the sheet
 const GREETING := 58
-const NOTE := 20
 const NOTE_ART := 18  # under a painting: one line in most cases
 const GO_ICON := 30.0
-# one short line under the big words, so a newcomer knows what the answer does
-const NOTES := {
-	"fr_touch": {"vi": "Có nút bấm trên màn hình", "en": "Play with on-screen buttons"},
-	"fr_keys": {"vi": "Chơi trên máy tính", "en": "Play on a computer"},
-}
 const ART := {"learn_play": "s4_tide", "learn_study": "ep01_hongbang_b1"}  # the paintings on the two cards of step 2
 const ART_W := 440
-const LATER := {"vi": "Sau này đổi được trong Cài đặt.", "en": "You can change this later in Settings."}
 
 var args: Dictionary = {}
 var _style_easy := false
 var _touch := false
 var _mode := -1  # way to play: -1 = not answered (nothing is preselected), 0 = just play, 1 = play and learn
-var _both := -1  # -1 = not picked: one language on touch screens, both elsewhere
+var _both := false  # both languages at once: only when the player picks it
 var _step := 1
 var _gone := false
 var _root: Control
@@ -41,7 +34,6 @@ var _body: VBoxContainer
 var _back: Button
 var _go_btn: Button
 var _go_icon: Texture2D
-var _later: Label
 var _pairs := {}  # question (see _pick) -> [button for true, button for false], only those on screen
 
 
@@ -110,12 +102,6 @@ func _build() -> void:
 	_back.name = "Back"
 	_back.size_flags_vertical = Control.SIZE_SHRINK_END
 	foot.add_child(_back)
-	_later = UI.label(Loc.pick(LATER), UI.T_CAPTION, UI.INK_SOFT)  # where Back stands on the other steps
-	_later.name = "Later"
-	_later.custom_minimum_size.x = 200
-	_later.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_later.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	foot.add_child(_later)
 	var gap := Control.new()
 	gap.name = "Gap"
 	gap.custom_minimum_size.x = UI.S4
@@ -140,7 +126,7 @@ func _build() -> void:
 	UI.add_keynav(_root)
 
 
-## The title painting in full colour, the game's name and its subtitle. Plain paper in high contrast / easy-read mode.
+## The title painting in full colour and the game's name. Plain paper in high contrast / easy-read mode.
 func _add_picture() -> void:
 	var plain: bool = ACCESS.high_contrast() or ACCESS.dyslexia()
 	var bg: Control
@@ -154,12 +140,9 @@ func _add_picture() -> void:
 	UI.full(bg)
 	_root.add_child(bg)
 
-	var names := VBoxContainer.new()
-	names.add_theme_constant_override("separation", UI.S3)
-	names.position = Vector2(60.0 + _insets().x, EDGE)
-	_root.add_child(names)
 	var title := UI.label(Loc.t("game_title"), TITLE, UI.RED if plain else UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
 	title.name = "Title"
+	title.position = Vector2(60.0 + _insets().x, EDGE)
 	if not plain:
 		title.add_theme_color_override("font_outline_color", UI.INK)
 		title.add_theme_constant_override("outline_size", 22)
@@ -167,11 +150,7 @@ func _add_picture() -> void:
 		if title.has_theme_constant_override("shadow_offset_x"):
 			# as wide as the ink outline, else the red plate would hide under it
 			title.add_theme_constant_override("shadow_outline_size", 22)
-	names.add_child(title)
-	var sub := UI.lacquer(UI.label(Loc.t("game_subtitle"), UI.T_H2, UI.GOLD_LIGHT, HORIZONTAL_ALIGNMENT_LEFT, false))
-	sub.name = "Sub"
-	sub.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	names.add_child(sub)
+	_root.add_child(title)
 
 
 func _insets() -> Vector4:
@@ -207,8 +186,7 @@ func _fill_step() -> void:
 		c.queue_free()
 	for n in range(1, STEPS + 1):
 		_fill_slot(n)
-	# the seal above already carries the number
-	var q := UI.heading(Loc.t(["fr_q_lang", "learn_q", "fr_q_device"][_step - 1]).trim_prefix("%d. " % _step), 32)
+	var q := UI.heading(Loc.t(["fr_q_lang", "learn_q", "fr_q_device"][_step - 1]), 32)
 	q.name = "Question"
 	q.custom_minimum_size.y = 50
 	q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -222,9 +200,8 @@ func _fill_step() -> void:
 			_row("Choices", [
 				_choice("ChoiceA", "fr_lang_vi", vi, func(): _set_lang("vi")),
 				_choice("ChoiceB", "fr_lang_en", not vi, func(): _set_lang("en"))])
-			var both := _show_both()
-			var one := _choice("PairOne", "fr_lang_one", not both, func(): _pick(2, false))
-			var two := _choice("PairBoth", "fr_lang_two", both, func(): _pick(2, true))
+			var one := _choice("PairOne", "fr_lang_one", not _both, func(): _pick(2, false))
+			var two := _choice("PairBoth", "fr_lang_two", _both, func(): _pick(2, true))
 			_pairs[2] = [two, one]
 			_row("Pair", [one, two])
 		2:
@@ -244,8 +221,6 @@ func _fill_step() -> void:
 	_back.visible = _step > 1
 	_go_btn.visible = _step != 2 or _mode >= 0  # step 2: the cards themselves are the way on until one is picked
 	(_go_btn.get_parent().get_node("Gap") as Control).visible = _go_btn.visible
-	_later.visible = _step == 1 or not _go_btn.visible
-	_later.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if _step == 1 else HORIZONTAL_ALIGNMENT_RIGHT
 	# across the gap the arrow keys would miss it
 	_go_btn.focus_neighbor_left = _go_btn.get_path_to(_back) if _step > 1 else NodePath()
 	var last := _step == STEPS
@@ -344,7 +319,7 @@ func _mark(b: Button, on: bool) -> void:
 		pad_faces(b)
 
 
-## Language cards say hello above their name; the others explain themselves below.
+## Language cards say hello above their name; the two ways to play explain themselves below.
 func _second_line(b: Button, key: String) -> void:
 	var hello: String = {"fr_lang_vi": "Xin chào!", "fr_lang_en": "Hello!"}.get(key, "")
 	var l: Label
@@ -356,16 +331,17 @@ func _second_line(b: Button, key: String) -> void:
 		l.offset_top = 44.0
 		l.offset_bottom = 44.0 + h
 		b.set_meta("room", Vector2(44.0 + h - 16.0, 24.0))
+	elif not ART.has(key):  # hand and keys: the picture says it
+		return
 	else:
-		var art := ART.has(key)
-		var px := NOTE_ART if art else NOTE
-		var side := 6.0 if art else 16.0
-		var foot := 8.0 if art else 16.0
-		l = UI.label(Loc.t(key + "_d") if art else Loc.pick(NOTES[key]), px, UI.INK, HORIZONTAL_ALIGNMENT_CENTER)
+		var px := NOTE_ART
+		var side := 6.0
+		var foot := 8.0
+		l = UI.label(Loc.t(key + "_d"), px, UI.INK, HORIZONTAL_ALIGNMENT_CENTER)
 		var f := l.get_theme_font("font")
 		var lines := 2.0
 		var note_w := (_sheet_w() - 74.0) * 0.5 - 2.0 * side - 6.0  # one of two cards on the sheet
-		if art and ART.keys().all(func(k: String) -> bool:
+		if ART.keys().all(func(k: String) -> bool:
 				return f.get_string_size(Loc.t(k + "_d"), HORIZONTAL_ALIGNMENT_LEFT, -1, UI.fs(px)).x < note_w):
 			lines = 1.0  # both notes, so the two cards stay alike; the room goes to the paintings
 		var h := ceilf(f.get_height(UI.fs(px))) * lines + 8.0
@@ -374,7 +350,7 @@ func _second_line(b: Button, key: String) -> void:
 		l.offset_right = -side
 		l.offset_top = -h - foot
 		l.offset_bottom = -foot
-		b.set_meta("room", Vector2(3.0 if art else 12.0, h))
+		b.set_meta("room", Vector2(3.0, h))
 	l.name = "Second"
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l.offset_transform_enabled = true
@@ -408,7 +384,7 @@ static func pad_faces(b: Button) -> void:
 		b.add_theme_stylebox_override(k, sb)
 
 
-## A numbered slot; answered steps carry their seal.
+## An empty square per question, gold for the one being asked; answered ones carry their seal.
 func _fill_slot(n: int) -> void:
 	var slot := _stamps.get_node("Slot%d" % n) as Control
 	for c in slot.get_children():
@@ -416,24 +392,27 @@ func _fill_slot(n: int) -> void:
 		c.queue_free()
 	var mark: Control
 	if n < _step:
-		mark = _seal(n)
+		mark = _seal()
 	else:
 		var here := n == _step
 		var p := PanelContainer.new()
 		p.add_theme_stylebox_override("panel", UI.box(UI.GOLD if here else UI.PAPER,
 			UI.INK if here else UI.INK_SOFT, UI.R_S, 3 if here else 2, 0))
-		p.add_child(UI.label(str(n), UI.T_H2, UI.INK if here else UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER, false))
 		mark = p
 	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UI.full(mark)
 	slot.add_child(mark)
 
 
-func _seal(n: int) -> Control:
-	var s := UI.seal(str(n), int(SLOT), UI.RED)
+func _seal() -> Control:
+	var s := UI.seal("", int(SLOT), UI.RED)
 	s.name = "Seal"
-	for l: Label in s.find_children("*", "Label", true, false):
-		l.add_theme_font_size_override("font_size", UI.T_H2)  # one digit has the room
+	var tick := TextureRect.new()
+	tick.texture = UI.icon_tex("check", int(SLOT * 0.6), UI.PAPER_LIGHT)
+	tick.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	tick.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI.full(tick)
+	s.add_child(tick)
 	return s
 
 
@@ -443,7 +422,7 @@ func _stamp(n: int) -> void:
 		for c in slot.get_children():
 			slot.remove_child(c)
 			c.queue_free()
-		var s := _seal(n)
+		var s := _seal()
 		UI.full(s)
 		slot.add_child(s)
 	UI.stamp(slot.get_node("Seal") as Control)
@@ -452,8 +431,6 @@ func _stamp(n: int) -> void:
 func _next() -> void:
 	if _gone:
 		return
-	if _step == 1:
-		_both = int(_show_both())  # confirmed: the device answer must not change it later
 	if _step == STEPS:
 		_stamp(STEPS)
 		_go(true)
@@ -507,17 +484,13 @@ func _pick(which: int, v: bool) -> void:
 	elif which == 1:
 		_touch = v
 	else:
-		_both = int(v)
+		_both = v
 	if _pairs.has(which):
 		_mark(_pairs[which][0], v)
 		_mark(_pairs[which][1], not v)
 
 
-func _show_both() -> bool:
-	return not _touch if _both < 0 else _both == 1
-
-
-## chosen = apply the answers; otherwise defaults (normal play, device as detected).
+## chosen = apply the answers; otherwise defaults (one language, normal play, device as detected).
 func _go(chosen: bool) -> void:
 	if _gone:
 		return  # a double tap must not skip the prologue
@@ -525,8 +498,8 @@ func _go(chosen: bool) -> void:
 	if not chosen:
 		_style_easy = false
 		_touch = DisplayServer.is_touchscreen_available()
-		_both = -1
-	Loc.bilingual = _show_both()
+		_both = false
+	Loc.bilingual = _both
 	Save.set_v("bilingual", Loc.bilingual)
 	Save.set_v("assist", _style_easy)
 	Save.set_v("auto_attack", _style_easy)

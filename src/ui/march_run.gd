@@ -10,7 +10,7 @@ extends Control
 const Shell := preload("res://src/ui/game_shell.gd")
 const L := preload("res://src/core/march_run_logic.gd")
 ## Route -> [picture, top of the strip shown, as a part of its height].
-const ROUTE_ART := {"lamson": ["ep18_lamson1418_card", 0.47], "baidang": ["s2_meet", 0.08], "quangtrung": ["ep21_quangtrung1789_card", 0.47]}
+const ROUTE_ART := {"lamson": ["sc18_mountains", 0.10], "baidang": ["s2_meet", 0.08], "quangtrung": ["sc21_march", 0.24]}
 const KIND_ICON := {"battle": "drum", "event": "scroll", "rest": "lantern", "market": "people", "boss": "star"}
 
 

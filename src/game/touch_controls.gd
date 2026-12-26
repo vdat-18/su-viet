@@ -65,6 +65,10 @@ const SafeArea := preload("res://src/core/safe_area.gd")
 const Keymap := preload("res://src/core/keymap.gd")
 const MIN_PX := 96.0  # smallest button diameter on the real screen, whatever the window size
 const MAX_R := 100.0
+const STICK_R := 90.0      # the ring; its centre follows a thumb that goes past it
+const STICK_DEAD := 10.0
+const STICK_FULL := 54.0   # full speed from here on
+const NEAR := 40.0         # a tap this far outside a button still counts for the nearest one
 const Access := preload("res://src/core/access.gd")
 
 
@@ -153,6 +157,32 @@ func _process(_delta: float) -> void:
 	ring.scale = Vector2(s, s)
 
 
+const CLEAR := 0.4   # how much of a button stays while somebody fights under it; the words keep their strength
+var _over := [false, false]   # under attack, dash, stake / under the special
+
+
+## run.gd: where the hero and the foes that matter stand on the screen (looked at a few times a second).
+func fighters_at(points: Array[Vector2]) -> void:
+	_over = [false, false]
+	if _opaque():
+		return
+	for n: String in ["attack", "dash", "stake", "special"]:
+		if n == "stake" and not show_stake:
+			continue
+		var b := _btn(n)
+		for p in points:
+			if p.distance_to(Vector2(b.x, b.y)) < b.z + 20.0:
+				_over[1 if n == "special" else 0] = true
+
+
+func fade(delta: float) -> void:
+	for i in 2:
+		var node: Node2D = [faces, special][i]
+		var want := CLEAR if _over[i] else 1.0
+		if node.modulate.a != want:
+			node.modulate.a = move_toward(node.modulate.a, want, delta * 4.0)
+
+
 func _size_v() -> Vector2:
 	return get_viewport_rect().size
 
@@ -203,9 +233,33 @@ func _stick_home() -> Vector2:
 	return Vector2(m.x + 150.0, s.y - m.w - 150.0)
 
 
-func _hit(name: String, p: Vector2) -> bool:
-	var b := _btn(name)
-	return p.distance_to(Vector2(b.x, b.y)) <= b.z + 12.0
+## The button under a tap, or the nearest one when the thumb landed a little beside it; "" = none.
+func _button_at(p: Vector2) -> String:
+	var best := ""
+	var least := NEAR
+	for n: String in ["attack", "dash", "stake", "special"]:
+		if n == "stake" and not show_stake or n == "special" and not special.visible:
+			continue
+		var b := _btn(n)
+		var off := p.distance_to(Vector2(b.x, b.y)) - b.z
+		if off < least:
+			least = off
+			best = n
+	return best
+
+
+func _on_stick_side(p: Vector2) -> bool:
+	return (p.x < _size_v().x * 0.5) != Keymap.touch_left_handed()
+
+
+## The way and strength of the thumb: nothing inside the dead zone, full from STICK_FULL on.
+func _steer(p: Vector2) -> void:
+	_stick_pos = p
+	var d := p - _stick_origin
+	var l := d.length()
+	if l > STICK_R:
+		_stick_origin = p - d * (STICK_R / l)
+	move_vec = d / maxf(l, 0.001) * clampf((l - STICK_DEAD) / (STICK_FULL - STICK_DEAD), 0.0, 1.0)
 
 
 ## Drop presses nobody has consumed yet, so they cannot fire in the next wave.
@@ -215,30 +269,46 @@ func clear_presses() -> void:
 	special_pressed = false
 
 
+## Fingers that are lifted while the app is away are never reported.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_stick_id = -1
+		_atk_id = -1
+		move_vec = Vector2.ZERO
+		attack_down = false
+		clear_presses()
+		queue_redraw()
+
+
+func _open() -> bool:
+	return not gate.is_valid() or bool(gate.call())
+
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		var p: Vector2 = event.position
 		if event.pressed:
-			if gate.is_valid() and not bool(gate.call()):
+			if not _open():
 				return  # this tap belongs to a card, quiz or pause button (releases below still count)
-			if _hit("attack", p):
+			var hit := "" if _on_stick_side(p) else _button_at(p)
+			if hit == "attack":
 				Haptics.tap()
 				attack_down = true
 				_atk_id = event.index
-			elif _hit("dash", p):
+			elif hit == "dash":
 				Haptics.tap()
 				dash_pressed = true
 				_press("dash")
-			elif show_stake and _hit("stake", p):
+			elif hit == "stake":
 				Haptics.tap()
 				stake_pressed = true
 				_press("stake")
-			elif _hit("special", p):
+			elif hit == "special":
 				if special_ready:
 					Haptics.tap()
 					special_pressed = true
 					_press("special")
-			elif (p.x < _size_v().x * 0.5) != Keymap.touch_left_handed() and _stick_id == -1:
+			elif _stick_id == -1 and _on_stick_side(p):
 				_stick_id = event.index
 				_stick_origin = p
 				_stick_pos = p
@@ -250,11 +320,14 @@ func _input(event: InputEvent) -> void:
 				_atk_id = -1
 				attack_down = false
 		queue_redraw()
-	elif event is InputEventScreenDrag and event.index == _stick_id:
-		_stick_pos = event.position
-		var d := _stick_pos - _stick_origin
-		move_vec = (d / 90.0).limit_length(1.0)
-		queue_redraw()
+	elif event is InputEventScreenDrag:
+		# a thumb put down while a card was still open steers as soon as it moves
+		if _stick_id == -1 and event.index != _atk_id and _on_stick_side(event.position) and _open():
+			_stick_id = event.index
+			_stick_origin = event.position - event.relative
+		if event.index == _stick_id:
+			_steer(event.position)
+			queue_redraw()
 
 
 # ---------------------------------------------------------------- press and ready moments
@@ -336,16 +409,16 @@ func _draw() -> void:
 		_look = look
 		_redraw_buttons()
 	if _stick_id != -1:
-		_disc(self, _stick_origin, 90.0, Color(UI.PAPER_LIGHT, 0.22))
-		_ring(self, "ring4", _stick_origin, 90.0, UI.INK)
-		var knob := _stick_origin + move_vec * 90.0
+		_disc(self, _stick_origin, STICK_R, Color(UI.PAPER_LIGHT, 0.22))
+		_ring(self, "ring4", _stick_origin, STICK_R, UI.INK)
+		var knob := _stick_pos
 		_disc(self, knob, 39.0, UI.INK)
 		_disc(self, knob, 36.0, Color(UI.RED, 0.9))
 		_ring(self, "ring4", knob, 30.0, UI.PAPER_LIGHT)
 		return
 	var c := _stick_home()
-	_disc(self, c, 90.0, Color(UI.PAPER_LIGHT, 0.14))
-	_ring(self, "ring4", c, 90.0, Color(UI.INK, 0.45))
+	_disc(self, c, STICK_R, Color(UI.PAPER_LIGHT, 0.14))
+	_ring(self, "ring4", c, STICK_R, Color(UI.INK, 0.45))
 	_disc(self, c, 36.0, Color(UI.PAPER_LIGHT, 0.22))
 	_ring(self, "ring4", c, 36.0, Color(UI.INK, 0.45))
 	if not _opaque():

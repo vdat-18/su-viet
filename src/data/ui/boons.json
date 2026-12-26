@@ -36,8 +36,8 @@
   "en": "Builds on: %s"
  },
  "boon_reroll": {
-  "vi": "Đổi thẻ (còn %d)",
-  "en": "Reroll (%d left)"
+  "vi": "Đổi thẻ ×%d",
+  "en": "Reroll ×%d"
  },
  "boon_opening": {
   "vi": "Chọn lối đánh",

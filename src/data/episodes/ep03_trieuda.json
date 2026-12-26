@@ -12,6 +12,11 @@
   "vi": "Vượt màn sương núi, chặn tướng tiên phong Nam Việt tiến vào vùng đất của các Lạc tướng!",
   "en": "Push through the mountain mist and stop the Nam Viet vanguard commander from entering the lands of the Lac lords!"
  },
+ "order": {
+  "vi": "Chặn tướng tiên phong Nam Việt!",
+  "en": "Stop the Nam Viet vanguard!",
+  "kind": "fiction"
+ },
  "art": {"bg": "ep03_trieuda_bg", "card": "ep03_trieuda_card"},
  "mode": {
   "type": "waves",

@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "tap_hop" (ep04 Hai Ba Trung, 40-43): rally the people to the uprising.
 ##
 ## The history lesson (docs/research/ep04_haibatrung.md): after the rising at the Hat river
@@ -46,9 +47,9 @@ func setup(r) -> void:
 
 func on_wave_start(cycle: int) -> void:
 	if cycle == 0:
-		_say("intro", _s("rule_tap_hop_intro"), UI.GREEN)
+		_say("intro", "rule_tap_hop_intro", UI.GREEN)
 	elif run.boss_cycle and joined < NEED:
-		_say("wait", _s("rule_tap_hop_wait"), UI.GOLD)
+		_say("wait", "rule_tap_hop_wait", UI.GOLD)
 
 
 func on_cycle_done(_cycle: int) -> void:
@@ -87,8 +88,6 @@ func update(delta: float) -> void:
 					n += 1
 			rate += ALLY_RATE * mini(n, 3)
 		if rate > 0.0:
-			if rate >= 1.0:
-				_say("rally", _s("rule_tap_hop_rally"), UI.GREEN)
 			po["prog"] = float(po["prog"]) + delta * rate / RALLY_TIME
 			if float(po["prog"]) >= 1.0:
 				_join(i, false)
@@ -118,9 +117,9 @@ func _join(i: int, by_news: bool) -> void:
 			run.army._spawn_ally("spear" if k == 0 else "archer", at)
 	if not by_news and is_instance_valid(run.player):
 		run.player.hp = minf(run.player.max_hp, run.player.hp + run.player.max_hp * 0.15)
-	_say("first", _s("rule_tap_hop_first"), UI.GREEN)
+	_say("first", "rule_tap_hop_first", UI.GREEN)
 	if joined >= NEED:
-		_say("enough", _s("rule_tap_hop_enough"), UI.GOLD)
+		_say("enough", "rule_tap_hop_enough", UI.GOLD)
 	if run.bot:
 		print("BOT tap_hop post %d joined (%s) total=%d t=%.1f" % [i, "news" if by_news else "rally", joined, run.time_total])
 
@@ -133,9 +132,15 @@ func hud_text() -> String:
 	var line := _s("rule_tap_hop_hud") % [joined, posts.size()]
 	if run.boss_cycle and joined < NEED:
 		line += "\n" + _s("rule_tap_hop_hud_need") % NEED
-	elif joined >= NEED:
-		line += "\n" + _s("rule_tap_hop_hud_ok")
 	return line
+
+
+func hud_icon() -> String:
+	return "flag"
+
+
+func hud_ratio() -> float:
+	return clampf(float(joined) / float(NEED), 0.0, 1.0)
 
 
 ## UI string: Loc first; fall back to our own file
@@ -152,12 +157,12 @@ func _s(key: String) -> String:
 	return Loc.pick(_own.get(key, key))
 
 
-func _say(id: String, text: String, col: Color) -> void:
+func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id):
 		return
 	_said[id] = true
 	if Fx.main:
-		Fx.main.toast(text, col)
+		Say.tell(run, key, col)
 
 
 # ---------------------------------------------------------------- drawing

@@ -1,62 +1,78 @@
 {
  "dl_intro": {
-  "vi": "Đại La bị Nam Hán chiếm. Hãy đứng trong vòng đỏ ở từng cổng thành để hạ cổng. Quân canh gần cổng sẽ làm chậm việc này.",
-  "en": "Southern Han holds Dai La. Stand in the red ring at each city gate to take it. Guards near the gate slow you down."
+  "vi": "Đứng ở cổng thành để hạ cổng!",
+  "en": "Stand at a gate to take it!"
  },
- "dl_take": {
-  "vi": "Đang hạ cổng! Đứng yên, vòng xanh sẽ đầy. Đồng đội đứng gần cũng giúp.",
-  "en": "Taking the gate! Stay put and the green ring fills. Allies nearby help too."
+ "dl_intro_note": {
+  "vi": "Đại La bị Nam Hán chiếm. Đứng trong vòng đỏ ở từng cổng để hạ cổng; quân canh gần cổng làm chậm việc này. Số cổng và vị trí trong game là thiết kế trò chơi, không phải lịch sử.",
+  "en": "Southern Han holds Dai La. Stand in the red ring at each gate to take it; guards near the gate slow you down. The number and place of the gates are game design, not history."
  },
  "dl_contest": {
-  "vi": "Quân canh còn gần cổng! Hãy đánh lui chúng để hạ cổng nhanh hơn.",
-  "en": "Guards are still near the gate! Drive them off to take it faster."
- },
- "dl_first": {
-  "vi": "Một cổng đã hạ! Số cổng và vị trí trong game là thiết kế trò chơi, không phải lịch sử.",
-  "en": "A gate is taken! The number and place of the gates are game design, not history."
+  "vi": "Đánh lui quân canh quanh cổng!",
+  "en": "Drive the guards off the gate!"
  },
  "dl_taken_short": {
   "vi": "Hạ cổng!",
   "en": "Gate taken!"
  },
  "dl_wait": {
-  "vi": "Viện binh Nam Hán chưa tới. Hãy hạ nốt các cổng thành trước!",
-  "en": "The Southern Han relief army has not come yet. Take the remaining gates first!"
+  "vi": "Hạ nốt các cổng thành trước!",
+  "en": "Take the last gates first!"
  },
  "dl_relief": {
-  "vi": "Viện binh Nam Hán đã tới sớm hơn! Trong sử, thành đã thất thủ trước khi viện binh đến. Em hãy nhanh tay hơn!",
-  "en": "The Southern Han relief army arrives early! In history the citadel fell before the relief came. Be quicker!"
+  "vi": "Viện binh Nam Hán tới! Nhanh tay lên!",
+  "en": "Southern Han relief is here! Be quick!"
+ },
+ "dl_relief_note": {
+  "vi": "Trong sử, thành đã thất thủ trước khi viện binh Nam Hán đến. Viện binh tới sớm là của trò chơi.",
+  "en": "In history the citadel fell before the Southern Han relief came. The early arrival belongs to the game."
  },
  "dl_fell": {
+  "vi": "Thành Đại La đã về tay ta!",
+  "en": "Dai La is ours!"
+ },
+ "dl_fell_note": {
   "vi": "Thành Đại La đã về tay ta! Sử chép: thành bị hạ trước khi viện binh Nam Hán đến, tướng giữ thành là Lý Tiến bỏ chạy về nước.",
   "en": "Dai La is ours! The chronicles say the citadel fell before the Southern Han relief arrived, and its commander Ly Tien fled home."
  },
  "dl_fell_late": {
+  "vi": "Thành Đại La đã về tay ta!",
+  "en": "Dai La is ours!"
+ },
+ "dl_fell_late_note": {
   "vi": "Thành Đại La đã về tay ta, nhưng viện binh đã tới. Trong sử, thành thất thủ trước khi viện binh đến.",
   "en": "Dai La is ours, but the relief has already come. In history the citadel fell before the relief arrived."
  },
  "dl_boss_after": {
+  "vi": "Trần Bảo tới vây thành! Đánh!",
+  "en": "Tran Bao besieges the citadel! Fight!"
+ },
+ "dl_boss_after_note": {
   "vi": "Trần Bảo đến vây thành. Theo sử, Dương Đình Nghệ ra đánh, Trần Bảo thua và chết trận. (Toàn thư; Tư trị thông giám)",
   "en": "Tran Bao arrives and besieges the citadel. In the records Duong Dinh Nghe came out to fight and Tran Bao was beaten and died. (Toan thu; Zizhi Tongjian)"
  },
  "dl_boss_early": {
+  "vi": "Trần Bảo tới rồi! Đánh lui hắn!",
+  "en": "Tran Bao is here! Beat him back!"
+ },
+ "dl_boss_early_note": {
   "vi": "Trần Bảo đến khi thành chưa hạ hết cổng. Trong sử, thành đã thất thủ trước rồi mới tới lượt Trần Bảo, ông ta thua và chết trận. (Toàn thư; Tư trị thông giám)",
   "en": "Tran Bao arrives before every gate is taken. In history the citadel had already fallen before Tran Bao came, and he was beaten and died. (Toan thu; Zizhi Tongjian)"
  },
  "dl_hud": {
-  "vi": "Cổng thành đã hạ: %d/%d",
+  "vi": "Cổng đã hạ: %d/%d",
   "en": "Gates taken: %d/%d"
  },
  "dl_hud_relief": {
-  "vi": "Viện binh Nam Hán đang tiến: %d%%",
-  "en": "Southern Han relief marching: %d%%"
+  "vi": "Viện binh: %d%%",
+  "en": "Relief: %d%%"
  },
  "dl_hud_here": {
-  "vi": "Viện binh đã tới! Hạ nốt các cổng.",
-  "en": "The relief has arrived! Take the last gates."
+  "vi": "Viện binh đã tới!",
+  "en": "Relief is here!"
  },
  "dl_hud_fell": {
-  "vi": "Thành đã hạ! Đón Trần Bảo.",
-  "en": "Citadel taken! Meet Tran Bao."
+  "vi": "Đón đánh Trần Bảo!",
+  "en": "Meet Tran Bao!"
  }
 }

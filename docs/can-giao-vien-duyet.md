@@ -22,9 +22,75 @@ Không nằm trong bảng này: chữ của các trò bài chòi, cờ gánh, tr
 Nhờ giáo viên xem:
 
 - Bổ tử (ô thêu vuông trước ngực) và mũ cánh chuồn trên áo quan ở ep03, ep04, ep05, ep08: kiểu của đời sau.
-- `ep06_lynamde_b10`: cờ đỏ sao vàng trong tranh kết bài Vạn Xuân; người trong tranh mặc đồ xưa.
+- `ep06_lynamde_b10` (cờ đỏ sao vàng): không còn dùng cho bài Vạn Xuân; nay dùng ở bài 1945 và trang quốc kỳ 1976. Người trong tranh mặc đồ nông dân cũ: có hợp năm 1945 và 1976 không?
 - `ep01_hongbang_b8`: ngôi đền đá trên đồi, không giống đền Hùng.
 - Gốm hoa lam và nhà mái ngói đỏ xuất hiện trong tranh các thời rất sớm.
+
+## Tranh ghép từ tranh có sẵn (2026-12-26)
+
+57 tranh `assets/art/sc*.webp` thay hình phẳng tạm ở 25 bài (thêm một tranh cho bài Vạn Xuân). `tools/compose_art.py` cắt ghép từ chính các tranh của game; tàu, cầu, xe, tháp Chăm, nhà máy vẽ bằng mã. Tranh là minh họa, không phải tư liệu. Tất cả **chưa có giáo viên duyệt**.
+
+| Tranh | Thời | Cần kiểm tra |
+|---|---|---|
+| `sc00_forest` | Tiền sử | Rừng, sông, núi, không có người |
+| `sc00_drum` | Đông Sơn | Trống đồng bên suối; hoa văn vẽ giản lược |
+| `sc04b_towers` | Champa | Tháp Chăm vẽ mới, dáng chung (thân vuông, cửa giả, ba tầng mái), không phải một tháp có thật; thuyền buồm là bóng đen thuyền mành kiểu Á Đông |
+| `sc04b_harbour` | Champa | Như trên; tháp đặt cạnh bến là dàn dựng |
+| `sc04c_delta` | Phù Nam | Nhà sàn, ruộng lúa, thuyền buồm: kiểu dân gian đời sau, nón lá có hợp thế kỷ I–VII không |
+| `sc04c_stilts` | Phù Nam | Nhà tranh trong sương |
+| `sc06_banner` | Vạn Xuân (544) | Tranh cũ có cờ đỏ sao vàng, nay ngôi sao đã được tô kín thành cờ đỏ trơn; áo cài khuy của người trong tranh là kiểu đời sau |
+| `sc10_dai_la` | 930–931 | Thành Đại La, gạch đỏ, cờ xanh là cờ tưởng tượng |
+| `sc10_dusk` | 931 | Thành lúc hoàng hôn, lồng đèn |
+| `sc16_thang_long` | 1258–1285 | Thành bên sông; tranh gốc vẽ cho bài 1077 |
+| `sc16_river` | 1285 | Thuyền nhẹ và thuyền lớn trên sông; tranh gốc vẽ cho bài 981 |
+| `sc17_stakes` | 1288 | Bãi cọc lúc nước cạn, thuyền xa |
+| `sc17_trap` | 1288 | Quân mai phục trong lau sậy; tranh gốc vẽ cho bài 981 |
+| `sc17b_stone` | 1397–1407 | Thành đá có một cửa vòm; cửa nam Tây Đô thật có ba cửa vòm; lầu trên cổng là tưởng tượng |
+| `sc17b_dusk` | 1407 | Như trên, trời đỏ |
+| `sc18_mountains` | Lam Sơn, Tây Sơn, Cần Vương, Yên Thế, Yên Bái, biên giới | Núi trong mây, không có người |
+| `sc18_pass` | Chi Lăng 1427 | Mai phục ở đèo; tranh gốc vẽ cho bài 981, giáp phục quân Minh chưa đúng riêng |
+| `sc19_capital` | Đông Kinh thế kỷ 15 | Cổng thành, chợ, thuyền; tranh gốc vẽ cho bài 1010 |
+| `sc19_steles` | Hồng Đức | Bia trên lưng rùa, giấy bút; cảnh bên sông là dàn dựng (bia thật ở Văn Miếu) |
+| `sc19b_rampart` | Lũy Thầy, thập niên 1630 | Lũy đất và hàng rào tre bên sông; quân phục chung chung |
+| `sc19b_port` | Phố Hiến, Hội An | Phố cảng; nhà vòm cuốn có hợp thế kỷ 17 không |
+| `sc19c_settlers` | Thế kỷ 17–18 | Gia đình đi thuyền vào Nam; mái ngói đỏ bên bờ |
+| `sc20_marsh` | 1785 | Thuyền trong lau sậy; quân phục chung chung |
+| `sc20_night` | 1785 | Thuyền nhỏ và đuốc ban đêm |
+| `sc21_march` | 1789 | Hành quân, đồn gỗ trên đồi; tranh gốc vẽ cho bài 968 |
+| `sc21_fire` | 1789 | Đồn cháy ban đêm; giáp phục quân Thanh chưa đúng riêng |
+| `sc21b_capital` | Phú Xuân – Huế | Thành gạch bên sông; tháp nhiều tầng là tưởng tượng |
+| `sc21b_lotus` | Huế; lễ thoái vị 1945 | Cổng thành và hồ sen; không phải hình đúng của Ngọ Môn |
+| `sc22_warships` | Đà Nẵng 1858 | Tàu chiến buồm và hơi nước vẽ mới, bóng đen ở chân trời, không treo cờ |
+| `sc22_ship` | 1847–1862 | Như trên, vẽ gần |
+| `sc23_steamer` | Sài Gòn 5/6/1911 | Tàu hơi nước vẽ mới, dáng chung, không phải bản vẽ đúng của Amiral Latouche-Tréville; bờ sông có núi là dàn dựng |
+| `sc23_lamp` | Đầu thế kỷ 20 | Đèn dầu, sách trên bàn (ẩn dụ lớp học đêm) |
+| `sc23a_hills` | Yên Thế | Đồi rừng và nhà tranh |
+| `sc23b_factory` | Vinh – Bến Thủy 1930 | Nhà máy gạch, ống khói vẽ mới, dáng chung |
+| `sc23b_fire` | Nghệ Tĩnh 1930 | Đống lửa bên sông (ẩn dụ của màn chơi) |
+| `sc24_hanoi` | Hà Nội 1945 | Cầu sắt nhiều nhịp kiểu cầu Long Biên, vẽ giản lược |
+| `sc24b_bridge` | Hà Nội 1946; 1972 | Cầu như trên, trời đỏ |
+| `sc24b_mountains` | Việt Bắc | Núi rừng trong sương, nhà tranh |
+| `sc25_porters` | Điện Biên Phủ 1954 | Dân công đẩy xe đạp thồ, vẽ mới; cách chất hàng và cây nối tay lái có đúng không |
+| `sc25_valley` | Lòng chảo Điện Biên | Cánh đồng giữa núi; cây chuối, nhà tranh là dàn dựng |
+| `sc25b_river` | Bến Hải; sông Gianh | Dòng sông yên tĩnh, không có người |
+| `sc25b_trucks` | Trường Sơn | Xe tải phủ bạt ngụy trang, vẽ mới, dáng chung |
+| `sc26_train` | 1975–1976 | Tàu hơi nước qua cầu, vẽ mới; ẩn dụ nối lại đường |
+| `sc26b_fields` | 1976–1989 | Nhà ngói và ruộng lúa |
+| `sc26b_sea` | Cuối thập niên 1970 | Một thuyền nhỏ trên biển, không vẽ người; có phù hợp, tôn trọng không |
+| `sc27_port` | Khoảng 1989 | Tàu hàng và cần cẩu vẽ mới; lúa ở tiền cảnh |
+| `sc27_delta` | Đồng bằng, mùa gặt | Thuyền buồm và nhà sàn |
+| `sc04b_tower` | Champa | Cận cảnh của sc04b_towers, cùng câu hỏi |
+| `sc04c_port` | Phù Nam | Cận cảnh của sc04c_delta, cùng câu hỏi |
+| `sc17_ships` | 1288 | Thuyền địch và bãi cọc lúc hoàng hôn; cọc nhô khỏi mặt nước là vẽ cho dễ hiểu |
+| `sc17b_gate` | 1397–1407 | Cận cảnh cổng thành đá, cùng câu hỏi với sc17b_stone |
+| `sc19_scroll` | Lam Sơn, Hồng Đức | Giấy, bút, mực; trên giấy vẽ núi, không có chữ |
+| `sc20_far` | 1785 | Cận cảnh của sc20_night |
+| `sc21b_river` | Phú Xuân – Huế | Cận cảnh của sc21b_capital, cùng câu hỏi |
+| `sc23_ship` | 1911 | Cận cảnh của sc23_steamer, cùng câu hỏi |
+| `sc24_flag` | 1945; 1976 | Quốc kỳ cắt từ ep06_lynamde_b10; hình ngôi sao có đúng mẫu từng thời không (mẫu 1945 và mẫu 1955 khác nhau đôi chút) |
+| `sc27_ship` | Khoảng 1989 | Cận cảnh của sc27_port |
+
+Dùng lại tranh cũ cho bài khác, nhờ xem có hợp không: `ep01_hongbang_b7` (khai quật, bài tiền sử); `ep13_lehoan981_b10` (bãi cọc ngày nay, bài 1288); ông Sử và các bạn nhỏ `ep01_hongbang_b2`, `ep03_trieuda_b7`, `ep04_haibatrung_b2`.
 
 ## Đã sửa trong đợt soát này
 

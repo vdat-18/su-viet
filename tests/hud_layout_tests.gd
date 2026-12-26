@@ -1,5 +1,5 @@
 extends SceneTree
-## Layout of the battle HUD: one top row of plates, bars, wave coins, hint strip, goals, orders.
+## Layout of the battle HUD: one top row of plates, bars, wave coins, goals, orders: pictures and numbers, few words.
 ## Run:  bash tools/godot.sh --headless --path . -s res://tests/hud_layout_tests.gd --quit-after 6000
 ## The real save is never touched (a scratch save path is used).
 
@@ -78,7 +78,7 @@ func _common(r: Node, tag: String) -> void:
 		_check(is_equal_approx(c.position.y, 8.0), "%s: %s starts at y %.0f" % [tag, c, c.position.y])
 	_check(absf(_rect(r.hud_tb).get_center().x - 640.0) < 0.6, "%s: phase plate centre %s" % [tag, _rect(r.hud_tb)])
 	_check(r.hud_pause.size.x >= 56.0 and r.hud_pause.size.y >= 56.0, tag + ": pause is a full target")
-	var boxes: Array = [r.hud_top, r.hud_tb, r.hud_info, r.hud_pause, r.hud_hint_plate] + r.hud_cmd.slice(0, 0)
+	var boxes: Array = [r.hud_top, r.hud_tb, r.hud_info, r.hud_pause]
 	if not r.hud_cmd.is_empty():
 		boxes.append(r.hud_cmd[0].get_parent())
 	if r.hud_map != null:
@@ -95,8 +95,21 @@ func _common(r: Node, tag: String) -> void:
 		if l.is_visible_in_tree() and l.text != "":
 			var least := 16 if l == r.hud_ready else 18
 			_check(l.get_theme_font_size("font_size") >= least, "%s: '%s' at %d" % [tag, l.text, l.get_theme_font_size("font_size")])
+	r._title_at -= r.TITLE_TIME + 0.1
+	r._hud_text_ms = -1000
+	r._update_hud()
+	_check(_words(r) <= 12, "%s: %d words on the HUD" % [tag, _words(r)])
 	var phase: Label = r.hud_phase
 	_check(phase.get_line_count() == 1 and phase.get_combined_minimum_size().x <= 440.0, "%s: phase title '%s' fits" % [tag, phase.text])
+
+
+## Words a player can see on the plates of a fight that goes on (the wave title has gone back to its coins).
+func _words(r: Node) -> int:
+	var n := 0
+	for l: Label in r.ui.find_children("*", "Label", true, false):
+		if l.is_visible_in_tree() and not l.has_meta("test_long") and l != r.banner and l != r.hudfx.sub_lbl:
+			n += load("res://src/game/battle_say.gd").words(l.text)
+	return n
 
 
 func test_row() -> void:
@@ -111,8 +124,6 @@ func test_row() -> void:
 				var tag := "%s touch=%s %s" % [ep, touch, lang]
 				_common(r, tag)
 				_check(_rect(r.hud_top).end.y <= 108.0, "%s: hero plate ends at %.0f" % [tag, _rect(r.hud_top).end.y])
-				_check(r.hud_hint_plate != null and r.hud_hint_plate.visible and r.hud_hint.text != "", tag + ": hint strip")
-				_check(r.hud_hint.get_line_count() <= 3, tag + ": hint lines")
 				_check(r.hud_pips.total == r.cycles and r.hud_pips.visible == (r.cycles > 1 and r.cycles <= 6), tag + ": one coin per wave")
 				await _free(r)
 	_done += 1
@@ -142,6 +153,10 @@ func test_big_text() -> void:
 class Goal extends Node:
 	var ok := false
 	var line := "Phụ: đội trưởng 0/3"
+	var pic := ""
+
+	func hud_icon() -> String:
+		return pic
 
 	func hud_text() -> String:
 		return line
@@ -156,7 +171,7 @@ func test_side_goal() -> void:
 	var g := Goal.new()
 	r.side = g
 	await _refresh(r)
-	_check(r.hud_side.is_visible_in_tree() and r.hud_side.text == g.line, "side goal has its own line")
+	_check(r.hud_side.is_visible_in_tree() and r.hud_side.text == g.line, "a goal without a picture keeps its words")
 	_check(not r.hud_rule.text.contains(g.line), "and is not glued to the rule")
 	_check(r.hud_side.get_theme_color("font_color") == _kit.PAPER, "open goal in paper")
 	var right: float = _rect(r.hud_info).end.x
@@ -164,10 +179,31 @@ func test_side_goal() -> void:
 	g.ok = true
 	g.line = "Phụ: đội trưởng 3/3 - xong! " + "Một dòng thật dài để xuống hàng. ".repeat(3)
 	await _refresh(r)
-	_check(r.hud_side.get_theme_color("font_color") == _kit.JADE_LIGHT, "done goal in jade")
+	_check(r.hud_side.get_theme_color("font_color") == _kit.JADE_LIGHT and r.hud_side_pip.is_visible_in_tree(), "done goal in jade, with its tick")
 	_check(r.hud_side.get_line_count() > 1, "long goal wraps")
+	r.hud_side.set_meta("test_long", true)
 	_common(r, "long goal")
 	_check(r.hud_info.size.x <= 304.5, "goal plate is %.0f wide" % r.hud_info.size.x)
+	r._side_at -= r.DONE_TIME + 0.1
+	await _refresh(r)
+	_check(not r.hud_side.is_visible_in_tree(), "a goal that was reached leaves after its tick")
+	g.ok = false
+	g.pic = "person"
+	g.line = "Phụ: cứu dân 1/3"
+	await _refresh(r)
+	_check(r.hud_side.is_visible_in_tree() and r.hud_side_pic.visible, "the picture stands before the goal")
+	g.line = "Cứu dân: 1/3"
+	await _refresh(r)
+	_check(r.hud_side.text == "1/3" and r.hud_info.tooltip_text.contains(g.line), "with a picture only the count; the words are in the tooltip")
+	g.line = "Giữ đền: 40%"
+	await _refresh(r)
+	_check(not r.hud_side.visible and r._goal_bars[r.hud_side].is_visible_in_tree(), "a share is a bar")
+	var run: GDScript = r.get_script()
+	for c in [["Lúa: 100% · 40% · 0%", "", 3], ["Nỏ: 12/16", "12/16", 0], ["Khí thế: 40/100", "", 1], ["Nơi giữ: 80% (cần 50%)", "", 1],
+			["Voi (truyền thuyết): bấm lướt!", "", -1], ["Hết tên! Tới kho!", "", -1], ["Nước rút sau 12s", "", -1], ["Súng: 3/4 · Lòng dân: 60%", "", -1]]:
+		var part: Dictionary = run.goal_part(c[0], true)
+		_check(part["say"] == (c[0] if c[2] < 0 else c[1]) and part["bars"].size() == maxi(c[2], 0), "%s is shown as %s" % [c[0], part])
+		_check(run.goal_part(c[0], false)["say"] == c[0], "%s: no picture, all its words" % c[0])
 	g.line = ""
 	await _refresh(r)
 	_check(not r.hud_side.is_visible_in_tree() and not r.hud_side_pip.is_visible_in_tree(), "no goal, no pip")
@@ -198,9 +234,10 @@ func test_orders() -> void:
 
 func _one_order(r: Node, cmd: String) -> void:
 	var on: Array = r.hud_cmd.filter(func(b): return b.button_pressed)
-	_check(on.size() == 1 and on[0].get_meta("cmd") == cmd and str(on[0].text).begins_with("✔"), "%s is the one pressed order: %s" % [cmd, on.map(func(b): return b.text)])
+	_check(on.size() == 1 and on[0].get_meta("cmd") == cmd, "%s is the one pressed order: %s" % [cmd, on.map(func(b): return b.tooltip_text)])
 	for b: Button in r.hud_cmd:
-		_check(not b.disabled and b.modulate == Color.WHITE and b.size.y >= 56.0, "order %s at full colour" % b.text)
+		_check(not b.disabled and b.modulate == Color.WHITE and b.size.y >= 56.0 and b.size.x == b.size.y, "order %s: a full square target" % b.tooltip_text)
+		_check(b.text == "" and b.tooltip_text != "" and b.accessibility_name != "", "order %s: a picture, its name on hover and for screen readers" % b.get_meta("cmd"))
 
 
 func test_motion() -> void:
@@ -279,6 +316,7 @@ func test_two_players() -> void:
 		r.coop.hp_label.text = "Người chơi 2: 100/100"
 		await _refresh(r)
 		_check(r.hud_top.is_ancestor_of(r.coop.hp_label), "player 2 sits in the health plate")
+		r.coop.hp_label.set_meta("test_long", true)   # its own words are not counted
 		_common(r, "two players")
 	await _free(r)
 	_done += 1

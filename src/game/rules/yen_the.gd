@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "yen_the" (ep23a, the Yen The uprising, c. 1884-1913).
 ##
 ## What the sources say (docs/research/ep23a_yenthe.md, codex c23a_dacdiem): the fighters relied on
@@ -58,7 +59,7 @@ func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id) or run.bot or not Fx.main:
 		return
 	_said[id] = true
-	Fx.main.toast(_s(key), col)
+	Say.tell(run, key, col)
 
 
 func _in_wood(p: Vector2) -> bool:
@@ -100,7 +101,6 @@ func update(delta: float) -> void:
 		ditch = maxf(ditch - delta, 0.0)
 		if ditch <= 0.0:
 			_say("worn", "yt_worn", UI.INK)
-			_said.erase("worn")
 	elif pp.distance_to(base) < DIG_R:
 		dig = minf(dig + delta, DIG_TIME)
 		if dig >= DIG_TIME:
@@ -136,6 +136,14 @@ func hud_text() -> String:
 	elif dig > 0.0:
 		st = _s("yt_state_dig")
 	return _s("yt_hud") % st
+
+
+func hud_icon() -> String:
+	return "shield"
+
+
+func hud_ratio() -> float:
+	return clampf(ditch / DITCH_TIME, 0.0, 1.0)
 
 
 # ---------------------------------------------------------------- drawing

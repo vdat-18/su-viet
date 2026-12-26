@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "tram_dich" (ep21b, the Nguyen north-south official road).
 ##
 ## What the sources say (docs/research/ep21b_nhanguyen1802.md, codex c21b_thienly): the court
@@ -51,7 +52,7 @@ func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id) or run.bot or not Fx.main:
 		return
 	_said[id] = true
-	Fx.main.toast(_s(key), col)
+	Say.tell(run, key, col)
 
 
 func on_wave_start(cycle: int) -> void:
@@ -112,6 +113,14 @@ func bot_goal() -> Vector2:
 
 func hud_text() -> String:
 	return _s("tdi_hud") % [opened, st.size()]
+
+
+func hud_icon() -> String:
+	return "flag"
+
+
+func hud_ratio() -> float:
+	return float(opened) / float(maxi(st.size(), 1))
 
 
 # ---------------------------------------------------------------- drawing

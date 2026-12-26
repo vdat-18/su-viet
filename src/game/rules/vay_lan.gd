@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "vay_lan" (ep25 Dien Bien Phu 1954): dig trenches toward Hill A1.
 ##
 ## The history lesson: the command changed from "fast attack" to "steady, sure advance"
@@ -88,9 +89,9 @@ func _wet_at(d: float) -> bool:
 
 func on_wave_start(cycle: int) -> void:
 	if cycle == 0:
-		_say("intro", _s("rule_vay_lan_intro"), UI.GREEN)
+		_say("intro", "rule_vay_lan_intro", UI.GREEN)
 	elif run.boss_cycle and not done:
-		_say("wait", _s("rule_vay_lan_wait"), UI.GOLD)
+		_say("wait", "rule_vay_lan_wait", UI.GOLD)
 
 
 func on_cycle_done(_cycle: int) -> void:
@@ -145,7 +146,7 @@ func update(delta: float) -> void:
 			rate += HERO_DIG
 			digging = true
 			if run.bot == false:
-				_say("dig", _s("rule_vay_lan_dig"), UI.GREEN)
+				_say("dig", "rule_vay_lan_dig", UI.GREEN)
 		if run.army:
 			var n := 0
 			for a in run.army.allies:
@@ -155,7 +156,7 @@ func update(delta: float) -> void:
 		var before := dug / total
 		dug = minf(total, dug + rate * delta)
 		if before < 0.5 and dug / total >= 0.5:
-			_say("half", _s("rule_vay_lan_half"), UI.GOLD)
+			_say("half", "rule_vay_lan_half", UI.GOLD)
 		if digging:
 			_dirt_t -= delta
 			if _dirt_t <= 0.0:
@@ -166,8 +167,7 @@ func update(delta: float) -> void:
 			if run.bot:
 				print("BOT vay_lan trench reached A1 t=%.1f" % run.time_total)
 			Sfx.play("horn", 0.9, 1.1)
-			run._float_text(head(), _s("rule_vay_lan_reached_short"), UI.GOLD)
-			_say("done", _s("rule_vay_lan_done") if run.boss_cycle else _s("rule_vay_lan_done_early"), UI.GREEN)
+			_say("done", "rule_vay_lan_done" if run.boss_cycle else "rule_vay_lan_done_early", UI.GREEN)
 	# the last wave (A1 and its escort) waits until the trench reaches the hill
 	if run.boss_cycle and not done:
 		run.spawn_timer = maxf(run.spawn_timer, 0.4)
@@ -262,6 +262,14 @@ func hud_text() -> String:
 	return line + "\n" + where
 
 
+func hud_icon() -> String:
+	return "shield"
+
+
+func hud_ratio() -> float:
+	return clampf(dug / total, 0.0, 1.0)
+
+
 ## UI string: Loc first; if Loc does not merge src/data/ui/*.json yet, read our own file
 func _s(key: String) -> String:
 	var v := Loc.t(key)
@@ -276,12 +284,12 @@ func _s(key: String) -> String:
 	return Loc.pick(_own.get(key, key))
 
 
-func _say(id: String, text: String, col: Color) -> void:
+func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id):
 		return
 	_said[id] = true
 	if Fx.main:
-		Fx.main.toast(text, col)
+		Say.tell(run, key, col)
 
 
 # ---------------------------------------------------------------- drawing

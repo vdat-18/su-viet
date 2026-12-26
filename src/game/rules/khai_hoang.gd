@@ -1,5 +1,6 @@
 extends Node2D
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const Say := preload("res://src/game/battle_say.gd")
 ## Episode rule "khai_hoang" (ep19c, opening the south, 1558-1757).
 ##
 ## The history lesson (docs/research/ep19c_namtien.md, codex c19c_luudan, c19c_dattruoc, c19c_sulieu):
@@ -51,7 +52,7 @@ func _say(id: String, key: String, col: Color) -> void:
 	if _said.has(id) or run.bot or not Fx.main:
 		return
 	_said[id] = true
-	Fx.main.toast(_s(key), col)
+	Say.tell(run, key, col)
 
 
 func on_wave_start(cycle: int) -> void:
@@ -127,6 +128,14 @@ func bot_goal() -> Vector2:
 
 func hud_text() -> String:
 	return _s("khaihoang_hud") % [cleared, patches.size()]
+
+
+func hud_icon() -> String:
+	return "sprout"
+
+
+func hud_ratio() -> float:
+	return float(cleared) / float(maxi(patches.size(), 1))
 
 
 # ---------------------------------------------------------------- drawing

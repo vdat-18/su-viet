@@ -21,9 +21,13 @@
   "vi": "Nhử hạm đội Xiêm vào đoạn sông phục kích và hạ chủ tướng Chiêu Tăng!",
   "en": "Lure the Siamese fleet into the ambush stretch of river and defeat their commander Chieu Tang!"
  },
+ "order": {
+  "vi": "Nhử hạm đội Xiêm vào ổ phục kích!",
+  "en": "Lure the Siamese fleet into the ambush!"
+ },
  "art": {
   "bg": "ep06_lynamde_bg",
-  "card": "ep20_taysonraygam_card"
+  "card": "sc20_marsh"
  },
  "mode": {
   "type": "waves",
@@ -63,7 +67,7 @@
  },
  "intro": [
   {
-   "art": "ep20_taysonraygam_b1",
+   "art": "sc20_marsh",
    "who": "ong_su",
    "unlock": [
     "c20_background"
@@ -74,7 +78,7 @@
    }
   },
   {
-   "art": "ep20_taysonraygam_b2",
+   "art": "sc18_mountains",
    "who": "ong_su",
    "unlock": [
     "c20_brothers"
@@ -85,7 +89,7 @@
    }
   },
   {
-   "art": "ep20_taysonraygam_b3",
+   "art": "sc18_mountains",
    "who": "ong_su",
    "unlock": [
     "c20_rise"
@@ -96,7 +100,7 @@
    }
   },
   {
-   "art": "ep20_taysonraygam_b4",
+   "art": "sc20_marsh",
    "who": "ong_su",
    "unlock": [
     "c20_nguyen_anh",
@@ -108,7 +112,7 @@
    }
   },
   {
-   "art": "ep20_taysonraygam_b5",
+   "art": "sc20_marsh",
    "who": "ong_su",
    "unlock": [
     "c20_nguyen_hue"
@@ -119,7 +123,7 @@
    }
   },
   {
-   "art": "ep20_taysonraygam_b6",
+   "art": "sc20_marsh",
    "who": "ong_su",
    "unlock": [
     "c20_terrain"
@@ -132,7 +136,7 @@
  ],
  "outro": [
   {
-   "art": "ep20_taysonraygam_b7",
+   "art": "sc20_night",
    "who": "ong_su",
    "unlock": [
     "c20_ambush"
@@ -143,7 +147,7 @@
    }
   },
   {
-   "art": "ep20_taysonraygam_b8",
+   "art": "sc20_far",
    "who": "ong_su",
    "unlock": [
     "c20_numbers"
@@ -154,7 +158,7 @@
    }
   },
   {
-   "art": "ep20_taysonraygam_b9",
+   "art": "sc20_marsh",
    "who": "ong_su",
    "text": {
     "vi": "Năm 1786, Nguyễn Huệ tiến ra Bắc, lật đổ chính quyền chúa Trịnh. Năm 1788, ông lên ngôi hoàng đế, hiệu Quang Trung. Một trang sử mới của Tây Sơn đang chờ em phía trước.",
@@ -162,7 +166,7 @@
    }
   },
   {
-   "art": "ep20_taysonraygam_b10",
+   "art": "sc20_marsh",
    "who": "ong_su",
    "unlock": [
     "c20_game_fiction"
@@ -173,7 +177,7 @@
    }
   },
   {
-   "art": "ep20_taysonraygam_b10",
+   "art": "sc20_night",
    "who": "co_be_cheo_do",
    "name": {
     "vi": "Cô bé chèo đò",

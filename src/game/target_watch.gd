@@ -12,6 +12,7 @@ const ALERT_T := 2.5        # the edge arrow stays this long after the last hit
 const MARGIN := 70.0        # arrow distance from the screen edge (clear of the HUD)
 const BAR := Vector2(140.0, 14.0)
 const RIM := 2.0
+const WORDS_T := 10.0       # the words stand over the bar this long; later the bar alone says it
 const FONT_PX := 18
 const FONT_PX_TOUCH := 23   # a phone shows the canvas at about half size
 const VIEW := Vector2(1280.0, 720.0)
@@ -23,6 +24,7 @@ var _since := 100.0         # seconds since the last warning
 var _alert := 0.0
 var _arrow := Vector2.INF   # world position of the edge arrow, INF when not shown
 var _label := ""
+var _words := 0.0           # seconds of play with the words up
 var _track: StyleBox
 var _fills: Array[StyleBox] = []  # healthy, half, low
 var _pal := ""
@@ -72,7 +74,10 @@ func _process(delta: float) -> void:
 	if arrow != _arrow and (arrow == Vector2.INF or _arrow == Vector2.INF or arrow.distance_squared_to(_arrow) > 1.0):
 		_arrow = arrow
 		changed = true
-	var label := Loc.t("goal_watch_label")
+	if str(run.state) == "play":
+		_words = minf(_words + delta, WORDS_T)
+	# back again when half is lost: then it is the thing to do
+	var label := Loc.t("goal_watch_label") if _words < WORDS_T or hp <= t.max_hp * 0.5 else ""
 	if label != _label:
 		_label = label
 		changed = true
@@ -104,11 +109,11 @@ func _draw() -> void:
 	draw_style_box(_fills[0 if frac > 0.5 else (1 if frac > 0.25 else 2)], Rect2(top, Vector2(maxf(BAR.x * frac, 10.0), BAR.y)))
 	for k: float in [0.25, 0.5]:  # where the warnings come
 		draw_rect(Rect2(top + Vector2(BAR.x * k - 1.0, BAR.y - 5.0), Vector2(2.0, 5.0)), UI.INK)
-	var text := "%s %d%%" % [_label, ceili(frac * 100.0)]
-	var at := top + Vector2(-50.0, -7.0)
-	var px := FONT_PX_TOUCH if run.get("hud_touchy") == true else FONT_PX
-	draw_string_outline(UI.FONT_STRONG, at, text, HORIZONTAL_ALIGNMENT_CENTER, BAR.x + 100.0, px, 6, UI.INK)
-	draw_string(UI.FONT_STRONG, at, text, HORIZONTAL_ALIGNMENT_CENTER, BAR.x + 100.0, px, UI.PAPER)
+	if _label != "":
+		var at := top + Vector2(-50.0, -7.0)
+		var px := FONT_PX_TOUCH if run.get("hud_touchy") == true else FONT_PX
+		draw_string_outline(UI.FONT_STRONG, at, _label, HORIZONTAL_ALIGNMENT_CENTER, BAR.x + 100.0, px, 6, UI.INK)
+		draw_string(UI.FONT_STRONG, at, _label, HORIZONTAL_ALIGNMENT_CENTER, BAR.x + 100.0, px, UI.PAPER)
 	if _arrow != Vector2.INF:
 		var dir: Vector2 = (t.position - _arrow).normalized()
 		var side := dir.orthogonal()

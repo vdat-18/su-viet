@@ -1,7 +1,9 @@
 extends Control
 ## End-of-run summary with a short "what you just played, in history" recap.
 ## In classroom mode it also shows the result code the student gives to the teacher.
-## "Chơi thôi" (docs/ui/17-hai-che-do.md): the history stands folded behind one line, "The true story behind this battle".
+## Few words at first sight: the award print, what was won (medals), ONE next goal, the next step. "Chơi và học" adds one
+## history card and the title of the next chapter. Everything else stands folded behind one line, "The true story behind
+## this battle" (docs/ui/17-hai-che-do.md); inside a lesson it is open from the start.
 
 const StoryBridge := preload("res://src/core/story_bridge.gd")
 const CL := preload("res://src/ui/classroom.gd")
@@ -25,6 +27,12 @@ const NOT_COMPANIONS := ["ong_su", "ngo_quyen", "hoang_thao"]
 const WIDE := 1500.0  # canvas width from which the next steps get a column of their own (phones in landscape)
 const NEXT_W := 280.0
 const TEXT_W := 640.0
+const ShortText := preload("res://src/core/short_text.gd")
+const SCENE_MIN := 88.0  # a lower strip of picture is not worth showing
+const FEEDBACK_EVERY := 3  # battles between two questions to the player
+const FACE := 40.0
+const MEDAL := 52.0
+const MEDALS_SHOWN := 5
 const CUE_R := 13.0  # half size of the "more below" mark
 
 var args: Dictionary = {}
@@ -34,6 +42,7 @@ var _body: HBoxContainer
 var _right: VBoxContainer
 var _next: Container  # the next-step buttons: a row under the text, or a column beside it
 var _steps: Array[Button] = []  # the first one is the main action
+var _small: Container  # wide canvas: the picture-only steps, side by side under the others
 var _keep: Array[Button] = []  # web only, save picture and share: at the end of the title row, or last in the column
 var _head: Container
 var _play := false  # this battle was fought in "Chơi thôi"
@@ -85,8 +94,9 @@ func _ready() -> void:
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	content.add_child(_body)
 	var who := companion(ep)
+	var news := _news(mastered)
 	_print = ResultPrint.make({"win": win, "stars": int(args.get("stars", 0)), "rows": _rows(), "extras": _extras(),
-		"who": str(who["who"]), "who_name": Loc.pick(who["name"]), "wide": _is_wide()})
+		"who": str(who["who"]), "who_name": "" if _play else Loc.pick(who["name"]), "wide": _is_wide()})
 	_body.add_child(_print)
 	_right = VBoxContainer.new()
 	_right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -98,18 +108,6 @@ func _ready() -> void:
 	_right.add_child(rp)
 	# classroom: one result code per finished battle of a lesson episode
 	var entry := CL.result_for_run(args) if args.has("quiz_total") else {}
-	var teaser_card: Control = null
-	var next_story := StoryBridge.next(str(ep.get("id", ""))) if win else ""
-	if next_story != "":
-		var teaser := UI.rich("[b][color=#%s]%s:[/color][/b] %s" % [UI.INDIGO.to_html(false), Loc.t("sl_next"), next_story], UI.T_BODY)
-		teaser.custom_minimum_size = Vector2(TEXT_W, 0)
-		teaser.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var strip := UI.card(teaser, "indigo")  # opaque: the page's picture must not run through the line
-		strip.name = "Teaser"
-		if entry.is_empty() and not _play:  # under the scrolling recap, so the link to the next lesson is seen without scrolling
-			_right.add_child(strip)
-		else:  # the class code takes that place; both would squeeze the text and shrink a page with large text; just play folds it away
-			teaser_card = strip
 	var sc := ScrollContainer.new()
 	rp.add_child(sc)
 	var rv := VBoxContainer.new()
@@ -119,35 +117,33 @@ func _ready() -> void:
 	inset.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for side: Array in [["top", 6], ["right", 6], ["bottom", UI.S4]]:
 		inset.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	inset.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	inset.add_child(rv)
 	sc.add_child(inset)
 	rp.add_child(_more_cue(sc))
 	sc.custom_minimum_size = Vector2(0, 96)  # the goals stay readable even with the class code under them
-	var more: VBoxContainer = rv  # where the history goes: the sheet itself, or the folded part of it
-	if _play:
-		more = VBoxContainer.new()
-		more.name = "TrueStory"
-		more.add_theme_constant_override("separation", UI.S3)
-	var shop_in_goals := false
-	if win:  # what was just earned comes first
-		_add_news(rv, mastered)
-	var voice := _fate_block(ep) if win else _loss_block(ep)
-	if voice != null:  # inside the scroller, so the buttons never move
-		(more if win else rv).add_child(voice)
-	if not goals.is_empty():  # first thing above the recap; it scrolls with it, so the buttons never move
-		rv.add_child(_goals_block(goals))
-		shop_in_goals = goals.any(func(g): return g["action"] == "shop")
-	var again_block := _look_again(args.get("missed", []))
+	var more := VBoxContainer.new()  # the folded part of the sheet
+	more.name = "TrueStory"
+	more.add_theme_constant_override("separation", UI.S3)
+	if not news.is_empty():  # what was just earned comes first
+		rv.add_child(_news_card(news))
+	var shown := pick_goals(goals)
+	if not shown.is_empty():
+		rv.add_child(_goals_block(shown, null if win else _more_tips(ep)))
+	if not _play:
+		_add_learning(rv, ep, win)
+	var on: Dictionary = Data.next_episode(str(ep.get("id", ""))) if win else ep
+	rv.add_child(_scene_picture(str((on if not on.is_empty() else ep).get("id", "")), more))
+	_add_facts(more, args.get("facts_kept", []))
+	_add_points(more, "recap_title", ep.get("recap", []), UI.T_H2, UI.RED if win else UI.INDIGO)
 	if win:
-		_add_points(more, "recap_title", ep.get("recap", []), UI.T_H2, UI.RED)
+		var fate := _fate_block(ep)
+		if fate != null:
+			more.add_child(fate)
+	if _play:
+		var again_block := _look_again(args.get("missed", []))
 		if again_block != null:
 			more.add_child(again_block)
-	else:  # what helps the next try comes before the lesson; red is kept for the one main button
-		_add_points(rv, "tips_title", ep.get("tips", []), UI.T_H3, UI.INDIGO)
-		if again_block != null:
-			more.add_child(again_block)
-		_add_news(rv, mastered)
-		_add_points(more, "recap_title", ep.get("recap", []), UI.T_H2, UI.INDIGO)
 	_add_learned(more, args.get("scrolls", []))
 	var cards: Array = []
 	for c in ep.get("codex", []):
@@ -156,14 +152,14 @@ func _ready() -> void:
 	more.add_child(UI.label("%s: %d/%d" % [Loc.t("codex_unlocked"), cards.size(), (ep.get("codex", []) as Array).size()], UI.T_BODY, UI.GREEN))
 	if args.has("quiz_total"):  # real runs only: one more verbatim card sentence to leave with
 		more.add_child(preload("res://src/ui/tip_card.gd").make())
-	if teaser_card != null:
-		more.add_child(teaser_card)
-	if _play:
-		_right.add_child(_fold(rv, more, sc, ep))
+	var next_story := StoryBridge.next(str(ep.get("id", ""))) if win else ""
+	if next_story != "":
+		more.add_child(_teaser("[b][color=#%s]%s:[/color][/b] %s" % [UI.INDIGO.to_html(false), Loc.t("sl_next"), next_story]))
+	_right.add_child(_fold(rv, more, sc, ep))
 	_pass_drags(inset)
 	if not entry.is_empty():
 		_right.add_child(CL.code_panel(entry))
-	if counted:
+	if counted and _feedback_due():
 		_right.add_child(_feedback_row(str(args.get("episode", ""))))
 	# One obvious next step: after a win the next lesson, after a loss another try.
 	var nxt: Dictionary = Data.next_episode(str(ep["id"])) if win else {}
@@ -174,19 +170,22 @@ func _ready() -> void:
 	var played := str(args.get("difficulty", ""))
 	if played != "" and played != Diff.current():  # started from a "try Hard" button: retry the same way
 		again["difficulty"] = played
-	_step("replay", "btn_retry", func(): Fx.goto("run", again), 150 if not nxt.is_empty() else 240)
+	if nxt.is_empty():
+		_step("replay", "btn_retry", func(): Fx.goto("run", again), 240)
+	else:
+		_icon_step("replay", "btn_retry", func(): Fx.goto("run", again))
 	var main_btn := UI.primary(_steps[0])
 	main_btn.add_theme_font_size_override("font_size", maxi(UI.T_H2, UI.fs(UI.T_BODY)))
 	main_btn.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))
-	if args.has("quiz_total") and not shop_in_goals and Goals.shop_offer(Data.perms, _snapshot()).get("affordable", false):
+	if args.has("quiz_total") and Goals.shop_offer(Data.perms, _snapshot()).get("affordable", false):
 		_step("", "btn_shop", func(): Fx.goto("shop"), 120)
 	if _play:
 		pass  # the chronicle opens from the folded story
 	elif win:
-		_step("book", "btn_codex", func(): Fx.goto("codex", {"back": "timeline", "episode": ep["id"]}), 130)
+		_icon_step("book", "btn_codex", func(): Fx.goto("codex", {"back": "timeline", "episode": ep["id"]}))
 	else:
 		_step("lantern", "btn_tutor", func(): Fx.goto("tutor", {"back": "timeline"}), 180)
-	_outline(_step("", "btn_timeline", func(): Fx.goto("timeline"), 150))
+	_icon_step("map", "btn_timeline", func(): Fx.goto("timeline"))
 	if WebShare.available():  # web only: keep a picture of this result
 		_keep.append(_outline(UI.button(Loc.t("wg_shot_btn"), func():
 			if preload("res://src/core/webshot.gd").save_png_web():
@@ -210,7 +209,7 @@ func _just_play() -> bool:
 	return not v if v is bool else not Learn.on(args)
 
 
-## Just play: puts the history at the end of the sheet, closed, and returns the line that opens and closes it.
+## Puts the history at the end of the sheet, closed, and returns the line that opens and closes it.
 func _fold(rv: Control, more: Control, sc: ScrollContainer, ep: Dictionary) -> Button:
 	var src := _sources(ep)
 	if not src.is_empty():
@@ -218,15 +217,12 @@ func _fold(rv: Control, more: Control, sc: ScrollContainer, ep: Dictionary) -> B
 	var book := UI.button_icon("book", Loc.t("btn_codex"), func(): Fx.goto("codex", {"back": "timeline", "episode": str(ep.get("id", ""))}))
 	book.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	more.add_child(book)
-	more.visible = rv.get_child_count() == 0
+	more.visible = Learn.locked(args)  # a lesson is there to be read
 	rv.add_child(more)
 	var line := _outline(UI.button_icon("scroll", Loc.t("learn_true_story"), func(): pass))
 	line.name = "TrueStoryLine"
 	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	line.draw.connect(func():  # down: there is more here; up: folds it again
-		var way := -5.0 if more.visible else 5.0
-		var at := Vector2(line.size.x - 28.0, line.size.y * 0.5)
-		line.draw_polyline(PackedVector2Array([at + Vector2(-9, -way), at + Vector2(0, way), at + Vector2(9, -way)]), UI.INK, 3.0, true))
+	_draw_arrow(line, more)
 	line.pressed.connect(func():
 		more.visible = not more.visible
 		line.queue_redraw()
@@ -256,14 +252,48 @@ func _is_wide() -> bool:
 
 ## One next-step button; "w" is its width in the row under the text.
 func _step(icon: String, key: String, cb: Callable, w: float) -> Button:
-	var b := UI.button_icon(icon, Loc.t(key), cb)
+	var b := UI.button_icon(icon, Loc.t(key) if key != "" else "", cb)
 	b.set_meta("w", w)
 	_steps.append(b)
 	return b
 
 
+## The place the next step leads to, printed on whatever room the sheet has left; gone while the history is open.
+func _scene_picture(ep_id: String, more: Control) -> Control:
+	var c := Control.new()
+	c.name = "Scene"
+	c.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var art := Fx.tex(ep_id + "_card")
+	c.draw.connect(func():
+		if art == null or more.visible or c.size.y < SCENE_MIN:
+			return
+		var whole := Rect2(Vector2.ZERO, art.get_size())
+		var part := whole.grow_individual(-whole.size.x * 0.04, -whole.size.y * 0.06, -whole.size.x * 0.04, -whole.size.y * 0.06)  # without the painted frame
+		var to := Rect2(Vector2(1, 1), c.size - Vector2(2, 2))
+		var want := Vector2(minf(part.size.x, part.size.y * to.size.aspect()), minf(part.size.y, part.size.x / to.size.aspect()))
+		part = Rect2(part.position + (part.size - want) * Vector2(0.5, 0.4), want)
+		c.draw_texture_rect_region(art, to, part)
+		c.draw_rect(to, UI.INK, false, 2.0))
+	more.visibility_changed.connect(c.queue_redraw)
+	return c
+
+
+## A step told by its picture; the words are its hint.
+func _icon_step(icon: String, key: String, cb: Callable) -> Button:
+	var b := _outline(_step(icon, "", cb, 72))
+	b.name = "Icon_" + key
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.accessibility_name = Loc.t(key)
+	b.set_meta("tip", Loc.t(key))
+	b.set_meta("small", true)
+	return b
+
+
 ## Row under the text on a 16:9 canvas, column beside it on a wide one, so the text keeps the full height there.
 func _place_steps() -> void:
+	if not is_inside_tree():   # the next battle widens the canvas while this page leaves
+		return
 	var wide := _is_wide()
 	if _next != null and (_next is VBoxContainer) == wide:
 		return
@@ -277,16 +307,28 @@ func _place_steps() -> void:
 	else:
 		_next.add_theme_constant_override("h_separation", 10)
 		_next.add_theme_constant_override("v_separation", 8)
+	_small = null
+	if wide and _steps.any(func(b): return b.has_meta("small")):
+		_small = HBoxContainer.new()
+		_small.add_theme_constant_override("separation", UI.S3)
 	for b in _steps:
-		if old != null:
-			old.remove_child(b)
+		if b.get_parent() != null:
+			b.get_parent().remove_child(b)
 		var main := b == _steps[0]
+		if wide and b.has_meta("small"):
+			b.custom_minimum_size = Vector2(72, 64)
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			_small.add_child(b)
+			continue
+		b.size_flags_horizontal = Control.SIZE_FILL
 		if wide:
 			b.custom_minimum_size = Vector2(NEXT_W, 84 if main else 56)
 		else:
 			b.custom_minimum_size = Vector2(float(b.get_meta("w")), 64 if main else 56)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wide else TextServer.AUTOWRAP_OFF
 		_next.add_child(b)
+	if _small != null:
+		_next.add_child(_small)
 	for b in _keep:
 		if b.get_parent() != null:
 			b.get_parent().remove_child(b)
@@ -348,56 +390,149 @@ func _rows() -> Array:
 	var right := int(args.get("quiz_right", 0))
 	var asked := int(args.get("quiz_total", 0))
 	var secs := int(args.get("time", 0))
-	for r: Array in [["res_kills", int(args.get("kills", 0)), "%d", ""], ["res_stuck", int(args.get("stuck_kills", 0)), "%d", ""]]:
+	for r: Array in [["res_t_kills", int(args.get("kills", 0)), "blade"], ["res_t_stuck", int(args.get("stuck_kills", 0)), "stake"]]:
 		if r[1] > 0:
-			out.append([Loc.t(r[0]), r[2] % r[1], r[3]])
-	if _play:
-		pass  # no quizzes in this mode
-	elif right > 0 or (asked > 0 and bool(args.get("win", false))):
-		out.append([Loc.t("res_quiz"), "%d/%d" % [right, asked], ""])
-	if _play and int(args.get("best_combo", 0)) > 1:  # the record that stands where the quiz row was
-		out.append([Loc.t("mst_combo").get_slice(":", 0), "%d" % int(args["best_combo"]), ""])
+			out.append([Loc.t(r[0]), "%d" % r[1], r[2]])
+	if not _play and (right > 0 or (asked > 0 and bool(args.get("win", false)))):
+		out.append([Loc.t("res_t_quiz"), "%d/%d" % [right, asked], "book"])
+	if _play and int(args.get("best_combo", 0)) > 1:  # no quizzes in this mode: the record stands in that place
+		out.append([Loc.t("res_t_combo"), "%d" % int(args["best_combo"]), "flame"])
 	if int(args.get("merit", 0)) > 0:
 		out.append([Loc.t("hud_merit"), "+%d" % int(args["merit"]), "coin"])
 	if secs > 0:
-		out.append([Loc.t("res_time"), "%d:%02d" % [secs / 60, secs % 60], ""])
+		out.append([Loc.t("res_time"), "%d:%02d" % [secs / 60, secs % 60], "clock"])
 	return out
 
 
 func _extras() -> Array:
 	var out: Array = []
 	if bool(args.get("bonus", false)):  # side objective done (run.gd: won battle + side.done())
-		out.append(["%s: %s ✓" % [Loc.t("res_side_done"), str(args.get("side", ""))], UI.GREEN, UI.T_BODY])
-	# a won skill goal leaves a permanent mark for this episode
-	if bool(args.get("bonus", false)) and args.has("quiz_total") and Objectives.add_mark(str(args.get("episode", "")), Objectives.last_skill):
-		Save.save()
-		out.append(["★ " + Loc.t("skg_mark_new"), UI.RED, UI.T_BODY])
+		out.append(["✓ " + str(args.get("side", "")), UI.GREEN, UI.T_BODY])
 	if bool(args.get("helper", false)):  # adaptive help was on (src/game/run.gd); shown so it is never silent
 		out.append([Loc.t("helper_used"), UI.INDIGO, UI.T_CAPTION])
 	return out
 
 
-## New badges and weapon marks, one line each, on a gold card.
-func _add_news(rv: Control, mastered: Array) -> void:
-	var lines := PackedStringArray()
-	if args.has("quiz_total"):  # real runs only: announce badges once
+## New badges, weapon marks and the skill mark as [name, what it is for]; each is announced once.
+func _news(mastered: Array) -> Array:
+	var out: Array = []
+	if args.has("quiz_total"):  # real runs only
 		Badges.ensure_strings()
 		for id in Badges.take_new():
-			lines.append("★ %s %s - %s" % [Loc.t("album_new_badge"), Loc.t("badge_" + id), Loc.t("badge_%s_d" % id)])
+			out.append([Loc.t("badge_" + id), Loc.t("badge_%s_d" % id)])
 	for id: String in mastered:
-		lines.append("★ " + Loc.t("mst_new") % [Loc.t("w_" + _weapon()), Loc.t("mst_m_" + id)])
-	if lines.is_empty():
-		return
+		out.append([Loc.t("mst_m_" + id), Loc.t("w_" + _weapon())])
+	# a won skill goal leaves a permanent mark for this episode
+	if bool(args.get("bonus", false)) and args.has("quiz_total") and Objectives.add_mark(str(args.get("episode", "")), Objectives.last_skill):
+		Save.save()
+		out.append([Loc.t("skg_mark_new"), ""])
+	return out
+
+
+## Gold card: one medal for each thing earned and their number. Pressing it names them.
+func _news_card(news: Array) -> Control:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 6)
 	vb.custom_minimum_size = Vector2(TEXT_W, 0)
-	for line in lines:
-		var l := UI.label(line, UI.T_BODY, UI.RED_DEEP)
+	var names := VBoxContainer.new()
+	names.name = "MedalNames"
+	names.visible = false
+	for n: Array in news:
+		var l := UI.label("★ %s%s" % [n[0], " - " + str(n[1]) if str(n[1]) != "" else ""], UI.T_BODY, UI.RED_DEEP)
 		l.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))
-		vb.add_child(l)
+		names.add_child(l)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", UI.S2)
+	for i in mini(news.size(), MEDALS_SHOWN):
+		var m := _medal(i)
+		row.add_child(m)
+		UI.enter(m, "pop", 0.25 + 0.12 * i)
+	var words := ", ".join(news.map(func(n: Array) -> String: return str(n[0])))
+	var open := _toggle("+%d" % news.size(), names)
+	open.name = "MedalsLine"
+	open.accessibility_name = words
+	open.set_meta("tip", words)
+	open.size_flags_horizontal = Control.SIZE_SHRINK_END | Control.SIZE_EXPAND
+	open.custom_minimum_size.x = 110
+	row.add_child(open)
+	vb.add_child(row)
+	vb.add_child(names)
 	var card := UI.card(vb, "gold")
 	card.name = "NewsCard"
-	rv.add_child(card)
+	return card
+
+
+## Medal on a two-colour ribbon, drawn once.
+static func _medal(i: int) -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(MEDAL, 60)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var band: Color = [UI.RED, UI.INDIGO, UI.GREEN][i % 3]
+	c.draw.connect(func():
+		var mid := Vector2(MEDAL * 0.5, 37)
+		for dir: float in [-1.0, 1.0]:
+			c.draw_colored_polygon(PackedVector2Array([Vector2(mid.x + dir * 17.0, 2), Vector2(mid.x + dir * 5.0, 2), mid + Vector2(dir * -4.0, -12), mid + Vector2(dir * 8.0, -12)]), band)
+		c.draw_circle(mid, 21.0, UI.INK, true, -1.0, true)
+		c.draw_circle(mid, 19.0, UI.GOLD, true, -1.0, true)
+		c.draw_circle(mid, 14.0, UI.GOLD_LIGHT, true, -1.0, true)
+		CardFace.draw_emblem(c, "drum", Rect2(mid - Vector2(11, 11), Vector2(22, 22)), UI.RED, UI.RED, UI.GOLD_LIGHT))
+	return c
+
+
+## A quiet button that opens and closes `what`; its arrow points down while there is more to see.
+func _toggle(text: String, what: Control, icon := "") -> Button:
+	var b := _outline(UI.button_icon(icon, text, func(): pass) if icon != "" else UI.button(text, func(): pass))
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT  # the arrow stands at the right
+	_draw_arrow(b, what)
+	b.pressed.connect(func():
+		what.visible = not what.visible
+		b.queue_redraw())
+	return b
+
+
+func _draw_arrow(b: Button, what: Control) -> void:
+	b.draw.connect(func():
+		var way := -5.0 if what.visible else 5.0
+		var at := Vector2(b.size.x - 26.0, b.size.y * 0.5)
+		b.draw_polyline(PackedVector2Array([at + Vector2(-8, -way), at + Vector2(0, way), at + Vector2(8, -way)]), UI.INK, 3.0, true))
+
+
+## "Chơi và học": the questions to look at again, one history card, the title of the next chapter.
+func _add_learning(rv: Control, ep: Dictionary, win: bool) -> void:
+	var again := _look_again(args.get("missed", []))
+	if again != null:
+		var asked := (args.get("missed", []) as Array).size()
+		again.visible = false
+		rv.add_child(_toggle("%s (%d)" % [Loc.t("lm_look_again"), asked], again, "book"))
+		rv.add_child(again)
+	var card := _fate_card(ep) if win else null
+	var recap: Array = ep.get("recap", [])
+	if card == null and not recap.is_empty():
+		card = _fact_card("scroll", "", recap[0])
+	if card != null:
+		rv.add_child(card)
+	var nxt: Dictionary = Data.next_episode(str(ep.get("id", ""))) if win else {}
+	if not nxt.is_empty():
+		var strip := _teaser("[b][color=#%s]%s:[/color][/b] %s" % [UI.INDIGO.to_html(false), Loc.t("sl_next"), Loc.pick(nxt.get("title", ""))])
+		strip.name = "Teaser"
+		rv.add_child(strip)
+
+
+func _teaser(bbcode: String) -> Control:
+	return UI.card(_text(bbcode), "indigo")
+
+
+## Notes kept out of the fight (run.gd keep_fact): they carry their own "legend" wording.
+func _add_facts(more: Control, facts: Array) -> void:
+	var seen: Array = []
+	for f in facts:
+		var text := str(f).strip_edges()
+		if text == "" or seen.has(text):
+			continue
+		if seen.is_empty():
+			more.add_child(UI.heading(Loc.t("learn_facts"), UI.T_H3, UI.INDIGO))
+		seen.append(text)
+		more.add_child(_text("• " + text.replace("[", "[lb]")))
 
 
 ## A section head and its bullets.
@@ -476,28 +611,69 @@ static func loss_key(cause: String, n: int) -> String:
 	return "lv_%s_%d" % [c, posmod(n, LOSS_LINES) + 1]
 
 
-## After a win: what happened to the commander, word for word from commanders.json; null without an entry.
+## After a win: what happened to the commander, word for word from commanders.json; {} without an entry.
+func _fate(ep: Dictionary) -> Dictionary:
+	var c: Dictionary = {} if ep.is_empty() else Mastery.commander(ep, Mastery.facts())
+	return c if not c.is_empty() and not (c["fate"] as Dictionary).is_empty() else {}
+
+
+func _fate_head(c: Dictionary) -> String:
+	return "[b]%s: %s[/b]  %s\n" % [Loc.t("lv_fate"), Loc.pick(c["name"]), UI.kind_badge(str(c["fate_kind"]))]
+
+
 func _fate_block(ep: Dictionary) -> Control:
-	if ep.is_empty():
-		return null
-	var c := Mastery.commander(ep, Mastery.facts())
-	if c.is_empty() or (c["fate"] as Dictionary).is_empty():
-		return null
-	return _voice_panel("scroll", "[b]%s: %s[/b]  %s\n%s" % [Loc.t("lv_fate"), Loc.pick(c["name"]),
-		UI.kind_badge(str(c["fate_kind"])), Loc.both(c["fate"])])
+	var c := _fate(ep)
+	return null if c.is_empty() or not _play else _voice_panel("scroll", _fate_head(c) + Loc.both(c["fate"]))
 
 
-## After a loss: one line from the companion, marked as game dialogue (no history, no blame).
-func _loss_block(ep: Dictionary) -> Control:
+func _fate_card(ep: Dictionary) -> Control:
+	var c := _fate(ep)
+	return null if c.is_empty() else _fact_card("scroll", _fate_head(c), c["fate"])
+
+
+## One piece of history at first sight: its first sentence. "Read more" puts the whole text there, in both languages
+## when the player reads both.
+func _fact_card(icon: String, head: String, text: Variant) -> Control:
+	var short := ShortText.opening(Loc.pick(text))
+	var whole := Loc.both(text)
+	var card := _voice_panel(icon, head + short)
+	if short == whole:
+		return card
+	var rt: RichTextLabel = card.find_children("*", "RichTextLabel", true, false)[0]
+	var row := rt.get_parent()
+	var b := _outline(UI.button(Loc.t("learn_read_more"), func(): pass))
+	b.name = "ReadMore"
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.pressed.connect(func():
+		rt.text = _inked(head + whole)
+		b.visible = false
+		_steps[0].grab_focus())
+	row.add_child(b)
+	return card
+
+
+## After a loss, closed at first: one line from the companion, marked as game dialogue (no history, no blame), and the
+## episode's own tips.
+func _more_tips(ep: Dictionary) -> Control:
 	if ep.is_empty():
 		return null
+	var vb := VBoxContainer.new()
+	vb.name = "MoreTips"
+	vb.add_theme_constant_override("separation", UI.S2)
+	for p in ep.get("tips", []):
+		vb.add_child(_text("• " + Loc.both(p)))
 	var who := companion(ep)
 	var key := loss_key(str(args.get("cause", "")), int(Save.get_v("deaths", 0)))  # run.gd counts each loss
-	return _voice_panel("", "[b]%s[/b]  %s · %s\n%s" % [Loc.pick(who["name"]),
-		UI.kind_badge("fiction"), Loc.t("lv_game_line"), Loc.both(Loc._ui.get(key, {}))])
+	vb.add_child(_text(_inked("[b]%s[/b]  %s · %s\n%s" % [Loc.pick(who["name"]),
+		UI.kind_badge("fiction"), Loc.t("lv_game_line"), Loc.both(Loc._ui.get(key, {}))])))
+	return vb
 
 
-## Card with one voice; the first line is its heading. After a loss the speaker's picture is on the print already.
+static func _inked(text: String) -> String:
+	return text.replace("[b]", "[b][color=#%s]" % UI.INDIGO.to_html(false)).replace("[/b]", "[/color][/b]")
+
+
+## Card with one voice; the first line is its heading.
 func _voice_panel(icon: String, text: String) -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", UI.S3)
@@ -511,8 +687,7 @@ func _voice_panel(icon: String, text: String) -> Control:
 		pic.custom_minimum_size = Vector2(40, 40)
 		pic.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		row.add_child(pic)
-	var ink := "[color=#%s]" % UI.INDIGO.to_html(false)
-	var rt := UI.rich(text.replace("[b]", "[b]" + ink).replace("[/b]", "[/color][/b]"), UI.T_BODY)
+	var rt := UI.rich(_inked(text), UI.T_BODY)
 	rt.add_theme_font_size_override("bold_font_size", UI.fs(UI.T_H3))
 	rt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(rt)
@@ -558,17 +733,43 @@ func _mastery() -> Array:
 	return out["new"]
 
 
-func _goals_block(goals: Array) -> Control:
+## What stands on the screen of the ranked goals: after a win the first that can be reached in the next battle, with one
+## line; after a loss why it was lost, and Easy when it is offered. The shop has its own button, once something can be paid.
+static func pick_goals(goals: Array) -> Array:
+	var out: Array = []
+	for g: Dictionary in goals:
+		var type := str(g["type"])
+		if type == "perm" or (type == "time" and str(g["lines"][0][0]) != "goal_best_beat"):
+			continue
+		if type == "cause" or type == "easy":
+			out.append(g)
+		elif out.is_empty():
+			var one := g.duplicate()
+			one["lines"] = (g["lines"] as Array).slice(0, 1)
+			return [one]
+	return out
+
+
+## [how far the last battle came, what it takes] for a goal that counts; [] for the others.
+static func goal_progress(line: Array) -> Array:
+	var v: Array = line[1]
+	match str(line[0]):
+		"learn_star_combo", "learn_star_side": return [int(v[1]), int(v[0])]
+		"goal_star_hp": return [int(v[0]), roundi(Goals.HP_STAR * 100.0)]
+		"goal_star_quiz": return [int(v[0]), maxi(1, ceili(int(v[1]) * Goals.QUIZ_STAR))]
+	return []
+
+
+func _goals_block(goals: Array, tips: Control) -> Control:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 10)
 	vb.custom_minimum_size = Vector2(TEXT_W, 0)
-	vb.add_child(UI.heading(Loc.t("goal_title"), UI.T_H3, UI.INDIGO))
-	var inset := StyleBoxEmpty.new()  # follow-up lines stand under the words, not under the bullet
-	inset.content_margin_left = UI.S4
 	for g: Dictionary in goals:
 		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 12)
+		row.add_theme_constant_override("separation", UI.S3)
 		vb.add_child(row)
+		var cause: bool = g["type"] == "cause"
+		row.add_child(_goal_mark("heart" if cause else "star"))
 		var texts := VBoxContainer.new()
 		texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		texts.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -579,91 +780,101 @@ func _goals_block(goals: Array) -> Control:
 			var text := Loc.t(str(lines[i][0]))
 			if not vals.is_empty():
 				text = text % vals
-			var cause: bool = g["type"] == "cause" and i == 0
-			var line := UI.label(("• " if i == 0 else "") + text, UI.T_BODY, UI.INDIGO if cause else UI.INK)
-			if i > 0:
-				line.add_theme_stylebox_override("normal", inset)
-			if cause:
+			var line := UI.label(text, UI.T_H3 if i == 0 else UI.T_BODY, UI.INDIGO if i == 0 else UI.INK)
+			if i == 0:
 				line.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))
 			texts.add_child(line)
-		if g["action"] == "shop":
-			row.add_child(UI.button(Loc.t("btn_shop"), func(): Fx.goto("shop"), Vector2(190, 56)))
-		elif g["action"] == "difficulty":
+			var far := goal_progress(lines[i])
+			if not far.is_empty():
+				var bar := UI.bar("gold", 16)
+				bar.max_value = far[1]
+				bar.value = far[0]
+				texts.add_child(bar)
+		if g["action"] == "difficulty":
 			var d := str(g["difficulty"])
 			var run_args := {"episode": str(args.get("episode", "")), "difficulty": d}
-			row.add_child(UI.button(Loc.t("goal_btn_" + d), func(): Fx.goto("run", run_args), Vector2(190, 56)))
+			row.add_child(UI.button(Loc.t("goal_btn_" + d), func(): Fx.goto("run", run_args), Vector2(150, 56)))
+	if tips != null:
+		tips.visible = false
+		var more := _toggle(Loc.t("goal_more_tips"), tips, "lantern")
+		more.name = "MoreTipsLine"
+		more.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		more.custom_minimum_size.x = 240
+		vb.add_child(more)
+		vb.add_child(tips)
 	var card := UI.card(vb)
 	card.name = "GoalsCard"
 	return card
 
 
-## Optional, skippable feedback for the teacher's playtest data: difficulty (3 buttons) and fun (2 buttons).
-## One row with the question in front when it fits, so the reading sheet keeps the height; else the question above.
+## Picture in front of a goal: the star still to win, or the heart that ran out.
+static func _goal_mark(kind: String) -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(MEDAL, MEDAL)
+	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if kind == "star":
+		var tex := UI.icon_tex("star", int(MEDAL), UI.GOLD)
+		var back := UI.icon_tex("star", int(MEDAL) + 8, UI.INK)
+		c.draw.connect(func():
+			if tex != null and back != null:
+				c.draw_texture_rect(back, Rect2(Vector2.ZERO, c.size).grow(2), false)
+				c.draw_texture_rect(tex, Rect2(Vector2.ZERO, c.size).grow(-4), false))
+	else:
+		c.draw.connect(func(): CardFace.draw_emblem(c, kind, Rect2(Vector2.ZERO, c.size).grow(-4), UI.INDIGO, UI.INK, UI.PAPER_LIGHT))
+	return c
+
+
+## One question after every third battle, difficulty and fun in turn, so nobody is asked each time.
+func _feedback_due() -> bool:
+	return _battles() % FEEDBACK_EVERY == 0
+
+
+func _battles() -> int:
+	var n := 0
+	for d: Dictionary in PT.load_all().values():
+		n += int(d["attempts"])
+	return n
+
+
+## Optional, skippable feedback for the teacher's playtest data: three faces for how hard it was, two for how much fun.
 func _feedback_row(ep_id: String) -> Control:
-	var ask := UI.label(Loc.t("plt_ask"), UI.T_CAPTION, UI.INK_SOFT)
-	ask.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ask.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var tick := UI.mark("ok", 20)
-	tick.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var thanks := UI.label(Loc.t("plt_thanks"), UI.T_CAPTION, UI.GREEN)
-	thanks.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	thanks.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var cell := HBoxContainer.new()  # the thanks take the place of the question: nothing moves
-	cell.add_theme_constant_override("separation", UI.S2)
-	cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	for c: Control in [ask, tick, thanks]:
-		c.visible = c == ask
-		cell.add_child(c)
-	var groups := {"diff": [], "fun": []}
-	var pick := func(kind: String, i: int, v: String):
-		var mine: Button = groups[kind][i]
-		if mine.has_meta("voted") or not PT.vote(ep_id, kind, v):
-			return
-		mine.set_meta("voted", true)
-		for b: Button in groups[kind]:
-			b.disabled = b != mine
-		UI.selected(mine)
-		mine.icon = null  # the tick stands beside the thanks; in the button it would push the row about
-		(mine.get_parent() as Container).queue_sort()
-		ask.visible = false
-		tick.visible = true
-		thanks.visible = true
-	var font: Font = UI.ACCESS.font(UI.FONT_STRONG, "strong")
-	var px := UI.fs(UI.BASE_FONT)
+	var fun := _battles() % (FEEDBACK_EVERY * 2) == 0
+	var kind := "fun" if fun else "diff"
+	var row := HBoxContainer.new()
+	row.name = "FeedbackRow"
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", UI.S3)
+	var thanks := HBoxContainer.new()  # takes the place of the faces not chosen
+	thanks.visible = false
+	thanks.add_child(UI.mark("ok", 24))
+	var words := UI.label(Loc.t("plt_thanks"), UI.T_BODY, UI.GREEN, HORIZONTAL_ALIGNMENT_LEFT, false)
+	thanks.add_child(words)
 	var all: Array[Button] = []
-	var taken := 0.0
-	for spec: Array in [["diff", PT.DIFFS, 96.0], ["fun", PT.FUNS, 88.0]]:
-		for v: String in spec[1]:
-			var kind := str(spec[0])
-			var i: int = groups[kind].size()
-			var words := Loc.t("plt_%s_%s" % [kind, v])
-			var w := maxf(spec[2], font.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 34.0)
-			var b := _outline(UI.button(words, func(): pick.call(kind, i, v), Vector2(ceilf(w), 56)))
-			groups[kind].append(b)
-			all.append(b)
-			taken += ceilf(w) + UI.S2
-	var space := get_viewport_rect().size.x - 80.0
-	space = (space - NEXT_W - UI.S5 * 2.0) * 750.0 / 1150.0 if _is_wide() else space - 380.0 - UI.S5
-	var gap := Control.new()  # between the two questions
-	gap.custom_minimum_size = Vector2(UI.S2, 0)
-	if space - taken - UI.S4 >= 170.0 * UI.fs(UI.T_CAPTION) / UI.T_CAPTION:
-		var line := HBoxContainer.new()
-		line.add_theme_constant_override("separation", UI.S2)
-		line.add_child(cell)
-		for b in all:
-			if b == groups["fun"][0]:
-				line.add_child(gap)
-			line.add_child(b)
-		return line
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 6)
-	box.add_child(cell)
-	var row := HFlowContainer.new()
-	row.add_theme_constant_override("h_separation", UI.S2)
-	row.add_theme_constant_override("v_separation", UI.S2)
-	box.add_child(row)
-	for b in all:
-		if b == groups["fun"][0]:
-			row.add_child(gap)
+	for v: String in (PT.FUNS if fun else PT.DIFFS):
+		var b := _outline(UI.button(Loc.t("plt_%s_%s" % [kind, v]), func(): pass, Vector2(150, 60)))
+		b.name = "Face_" + v
+		b.icon = _face(v)
+		b.accessibility_name = "%s %s" % [Loc.t("plt_ask"), b.text]
+		b.set_meta("tip", Loc.t("plt_ask"))
+		b.add_theme_constant_override("h_separation", UI.S2)
+		b.pressed.connect(func():
+			if b.has_meta("voted") or not PT.vote(ep_id, kind, v):
+				return
+			b.set_meta("voted", true)
+			for o in all:
+				o.visible = o == b
+			thanks.visible = true)
+		all.append(b)
 		row.add_child(b)
-	return box
+	row.add_child(thanks)
+	return row
+
+
+## A face for each answer; the word beside it says the same.
+static func _face(v: String) -> Texture2D:
+	var mouth: String = {"easy": "M13 26H27", "ok": "M11 23Q20 34 29 23", "hard": "M12 28Q16 22 20 27T28 26", "boring": "M12 29Q20 21 28 29", "good": "M10 22Q20 38 30 22Z"}[v]
+	var eyes: String = {"easy": "M10 17H16M24 17H30", "hard": "M10 13L16 17M30 13L24 17", "boring": "M10 17H16M24 17H30"}.get(v, "M13 14V18M27 14V18")
+	var ink := "#" + UI.INK.to_html(false)
+	return UI.SKIN._bake("face|" + v, int(FACE), int(FACE), "<circle cx='20' cy='20' r='18' fill='#%s' stroke='%s' stroke-width='2.5'/><path d='%s' fill='none' stroke='%s' stroke-width='3' stroke-linecap='round'/><path d='%s' fill='%s' stroke='%s' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/>" % [
+		UI.GOLD_LIGHT.to_html(false), ink, eyes, ink, mouth, "#" + UI.RED.to_html(false) if v == "good" else "none", ink], true)

@@ -21,6 +21,10 @@
   "vi": "Công phá thành của một sứ quân và đánh bại tướng giữ thành!",
   "en": "Storm a warlord's fortress and defeat its commander!"
  },
+ "order": {
+  "vi": "Phá thành, hạ sứ quân!",
+  "en": "Storm the fort, beat the warlord!"
+ },
  "art": {
   "bg": "ep12_dinhbolinh_bg",
   "card": "ep12_dinhbolinh_card"

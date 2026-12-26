@@ -101,21 +101,14 @@ func _button(n: Node, label: String) -> Button:
 func test_pickup() -> void:
 	var r: Node = await _make_run()
 	var c := _card(r)
-	var body: String = _loc.pick(c["body"]).split(". ")[0]
 	r._spawn("light", r.player.position + Vector2(400, 0))
-	r._read_scroll(str(c["id"]))
-	_check(r.bark_text.text.contains(_loc.pick(c["title"])) and r.bark_text.text.contains(_loc.t("kind_" + str(c.get("kind", "true")))), "title and badge in a fight")
-	_check(not r.bark_text.text.contains(body) and is_equal_approx(r.bark_t, 3.0), "no body in a fight, 3 s")
-	_check(r.held_cards == [str(c["id"])], "the card is held")
-	r.held_cards.clear()
-	r.phase = "prep"
-	r._read_scroll(str(c["id"]))
-	_check(r.bark_text.text.contains(body) and r.bark_t == 7.0 and r.held_cards.is_empty(), "prep is unchanged")
-	r.phase = "high"
-	r._remove_enemy(r.enemies[0], false)
-	r.wave_queue.clear()
-	r._read_scroll(str(c["id"]))
-	_check(r.bark_text.text.contains(body) and r.held_cards.is_empty(), "nobody alive or coming: unchanged")
+	for phase: String in ["high", "prep"]:
+		r.clear_say()
+		r.phase = phase
+		r._read_scroll(str(c["id"]))
+		_check(not r.bark_panel.visible and not _text(r.ui).contains(_loc.pick(c["title"])), phase + ": nothing to read in a fight")
+	_check(r.held_cards.has(str(c["id"])) and r.scrolls_read.has(str(c["id"])), "the card is held")
+	_check(r.hud_scrolls_box.visible and r.hud_scrolls.text == "2", "the counter shows it")
 	await _free(r)
 
 
@@ -123,12 +116,18 @@ func test_after_wave() -> void:
 	var r: Node = await _make_run()
 	var c := _card(r)
 	var body: String = _loc.pick(c["body"])
+	var opening: String = load("res://src/core/short_text.gd").opening(body)
 	r._spawn("light", r.player.position + Vector2(400, 0))
 	r._read_scroll(str(c["id"]))
-	_check(not _text(r.ui).contains(body), "no body anywhere during combat")
+	_check(not _text(r.ui).contains(opening), "no body anywhere during combat")
 	r._cycle_done()
 	_check(r.state == "card" and r.modal != null and r.cycle == 0, "the wave waits on the card")
-	_check(_text(r.ui).count(body) == 1, "the body is shown once")
+	var seen := _text(r.modal)
+	_check(seen.contains(_loc.pick(c["title"])) and seen.contains(_loc.t("kind_" + str(c.get("kind", "true")))), "title and truth label")
+	_check(seen.count(opening) == 1 and (opening == body or not seen.contains(body)), "its first sentence, once")
+	if opening != body:
+		_button(r.modal, _loc.t("learn_read_more")).pressed.emit()
+		_check(_text(r.modal).count(body) == 1, "Read more opens the rest")
 	var b := _button(r.modal, _loc.t("btn_continue"))
 	_check(b != null, "a Continue button")
 	if b != null:
@@ -136,7 +135,7 @@ func test_after_wave() -> void:
 		b.pressed.emit()
 		await _frames(2)
 		_check(r.state == "quiz" and r.cycle == 1 and r.modal != null, "Continue goes on to the quiz, once (%s %d)" % [r.state, r.cycle])
-		_check(not _text(r.ui).contains(body) and r.held_cards.is_empty(), "not shown twice")
+		_check(not _text(r.ui).contains(opening) and r.held_cards.is_empty(), "not shown twice")
 	await _free(r)
 
 

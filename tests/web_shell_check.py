@@ -68,7 +68,7 @@ for needle, why in (("webglcontextlost", "WebGL context-loss handler"), ("naviga
 check(shell.index("class Tracked extends Native") < shell.index('<script src="$GODOT_URL">'),
       "AudioContext tracker must run before the engine script")
 # persist must not be requested at load: only inside the input handler
-body = shell.split("function persistLater()", 1)[1].split("\n	}\n", 1)[0]
+body = shell.split("function persistLater()", 1)[1].split("\n}\n", 1)[0]
 check("onInput" in body and body.index("st.persist()") > body.index("function onInput"),
       "persist() must only be called from the input handler")
 check(len(shell.encode("utf-8")) < 20 * 1024 * 2, "shell template is unexpectedly large")
@@ -94,6 +94,8 @@ node = shutil.which("node")
 if node:
     r = subprocess.run([node, str(ROOT / "tests" / "web_shell_sw_test.js")], capture_output=True, text=True)
     check(r.returncode == 0 and "SW_TEST PASS" in r.stdout, "service worker behaviour test failed:\n" + r.stdout + r.stderr)
+    r = subprocess.run([node, str(ROOT / "tests" / "web_telex_test.js")], capture_output=True, text=True, encoding="utf-8")
+    check(r.returncode == 0 and "TELEX_TEST PASS" in r.stdout, "Vietnamese typing filter test failed:\n" + r.stdout + r.stderr)
 else:
     warns.append("node not found: service worker behaviour test skipped")
 

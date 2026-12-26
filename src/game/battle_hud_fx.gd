@@ -369,10 +369,10 @@ func banner(title: String, sub: String = "") -> void:
 	_band_tw.tween_callback(title_lbl.hide)
 
 
-## Below whatever plate hangs at the top centre (touch hint, tutorial, tide gauge).
+## Below whatever plate hangs at the top centre (practice, tide gauge).
 func _band_top() -> float:
 	var top := BAND_TOP
-	for m: String in ["hud_hint_plate", "tut_box", "hud_tb"]:
+	for m: String in ["tut_box", "hud_tb"]:
 		var c := _ctl(m)
 		if c != null and c.is_visible_in_tree() and c.position.y < H * 0.4:
 			top = maxf(top, c.position.y + c.size.y + 10.0)
@@ -431,7 +431,7 @@ static func _fit(font: Font, text: String, size: int, least: int, width: float) 
 
 # ---------------------------------------------------------------- C: wave seal
 ## Stamps a cleared wave. Returns how long the battle should wait before the next panel; `seal_off()` skips it.
-func seal(top: String, bottom: String, caption: String = "") -> float:
+func seal(top: String, bottom: String = "") -> float:
 	seal_clear()
 	var still := _still()
 	seal_box = Control.new()
@@ -469,16 +469,6 @@ func seal(top: String, bottom: String, caption: String = "") -> float:
 		face.add_child(l)
 		l.size = Vector2(SEAL, lh)
 		l.position = Vector2(0, (SEAL - lh * lines.size()) * 0.5 + lh * i)
-	if caption != "":
-		var c := UI.label(caption, 22, UI.PAPER_LIGHT, HORIZONTAL_ALIGNMENT_CENTER, false)
-		c.name = "Caption"
-		c.add_theme_font_override("font", UI.FONT_STRONG)
-		c.add_theme_color_override("font_outline_color", UI.INK)
-		c.add_theme_constant_override("outline_size", 6)
-		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		seal_box.add_child(c)
-		c.size = Vector2(600, 34)
-		c.position = Vector2(-300, SEAL * 0.5 + 12.0)
 	var hold := SEAL_HOLD_STILL if still else SEAL_HOLD
 	_seal_tw = create_tween()
 	if still:

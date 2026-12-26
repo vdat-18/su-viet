@@ -192,6 +192,7 @@ func test_end_hold() -> void:
 
 func test_barks() -> void:
 	var r: Node = await _make_run()
+	r.clear_say()   # the opening banner is gone: a line does not wait for it
 	var line := func(s: String, after := "") -> Dictionary:
 		var d := {"who": "ngo_quyen", "name": {"vi": "A", "en": "A"}, "text": {"vi": s, "en": s}}
 		if after != "":
