@@ -6,6 +6,26 @@ Cách ghi: đánh dấu ngay sau câu nếu cần sửa. Nhãn là một trong: 
 
 Không nằm trong bảng này: chữ của các trò bài chòi, cờ gánh, truyện tranh, ghép ba, nhập vai, nối từ (đang được làm riêng).
 
+## Tranh minh họa sai thời đại (soát ngày 2026-12-26)
+
+Đã xem 193 tranh vẽ chi tiết ở cỡ thu nhỏ. Chưa có giáo viên xem lại.
+
+Đã sửa:
+
+- `s3_stakes` (Bạch Đằng 938): mũ cối, quân phục xanh và quân hàm hiện đại, thay bằng nón lá và áo nâu.
+- ep05 trang 1 (Đông Ngô, thế kỷ 3): tranh có cờ Pháp và lính châu Âu, thay bằng tranh quan cai trị `ep04_haibatrung_b1`.
+- ep08 trang 8 (Nam Hán, năm 930): tranh có lính Pháp, thay bằng tranh đạo thủy quân `ep04_haibatrung_b7`.
+- ep08 trang 6: bỏ ống nhòm.
+- ep12 trang 1 và ep03 trang 4, 6: bỏ bản đồ hình nước Việt Nam ngày nay (sai lãnh thổ thời đó).
+- ep15 trang 2: đèn dầu có bóng thủy tinh, thay bằng đèn dầu lửa trần.
+
+Nhờ giáo viên xem:
+
+- Bổ tử (ô thêu vuông trước ngực) và mũ cánh chuồn trên áo quan ở ep03, ep04, ep05, ep08: kiểu của đời sau.
+- `ep06_lynamde_b10`: cờ đỏ sao vàng trong tranh kết bài Vạn Xuân; người trong tranh mặc đồ xưa.
+- `ep01_hongbang_b8`: ngôi đền đá trên đồi, không giống đền Hùng.
+- Gốm hoa lam và nhà mái ngói đỏ xuất hiện trong tranh các thời rất sớm.
+
 ## Đã sửa trong đợt soát này
 
 - ep17, câu nhắc trận 938: bỏ ý "Ô Mã Nhi dẫn thuyền vào" (năm 1288 hạm đội Nguyên đang rút ra).
