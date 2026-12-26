@@ -5,7 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Phiếu bài tập: Khởi nghĩa Yên Thế — Sử Việt</title>
-<meta name="description" content="">
+<meta name="description" content="Game hành động miễn phí về lịch sử Việt Nam, có tiếng Việt và tiếng Anh.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sử Việt">
+<meta property="og:title" content="Phiếu bài tập: Khởi nghĩa Yên Thế — Sử Việt">
+<meta property="og:description" content="Game hành động miễn phí về lịch sử Việt Nam, có tiếng Việt và tiếng Anh.">
+<meta property="og:url" content="https://vdat-18.github.io/su-viet/worksheets/ep23a_yenthe.html">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://vdat-18.github.io/su-viet/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cảnh trong game Sử Việt: thuyền nhỏ trên sông, cọc nhọn nhô lên mặt nước, đoàn thuyền chiến phía xa.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Phiếu bài tập: Khởi nghĩa Yên Thế — Sử Việt">
+<meta name="twitter:description" content="Game hành động miễn phí về lịch sử Việt Nam, có tiếng Việt và tiếng Anh.">
+<meta name="twitter:image" content="https://vdat-18.github.io/su-viet/share.jpg">
+<meta name="twitter:image:alt" content="Cảnh trong game Sử Việt: thuyền nhỏ trên sông, cọc nhọn nhô lên mặt nước, đoàn thuyền chiến phía xa.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
 </head>
@@ -73,6 +90,12 @@
 // Language toggle without cookies or storage: the choice lives in the URL (#en) and is carried by internal links.
 (function () {
   var root = document.documentElement;
+  // The landing page has two addresses (index.html, en.html) so that a shared link shows a card in its own language.
+  var homeEn = root.getAttribute('data-home') === 'en', isHome = root.hasAttribute('data-home');
+  function setUrl(en) {
+    var url = isHome ? (en ? 'en.html' : 'index.html') : (en ? '#en' : location.pathname + location.search);
+    try { history.replaceState(null, '', url); } catch (e) { /* opened as a local file */ }
+  }
   function apply(en) {
     root.classList.toggle('lang-en', en);
     root.lang = en ? 'en' : 'vi';
@@ -82,11 +105,12 @@
       links[i].setAttribute('href', en ? h + '#en' : h);
     }
   }
-  apply(location.hash === '#en');
+  apply(homeEn || location.hash === '#en');
+  if (isHome && location.hash === '#en') setUrl(true);
   var b = document.getElementById('lang');
   if (b) b.addEventListener('click', function () {
     var en = !root.classList.contains('lang-en');
-    history.replaceState(null, '', en ? '#en' : location.pathname + location.search);
+    setUrl(en);
     apply(en);
   });
 })();

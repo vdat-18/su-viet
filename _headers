@@ -8,3 +8,5 @@
   Content-Type: application/wasm
 /img/*
   Cache-Control: public, max-age=86400
+/shots/*
+  Cache-Control: public, max-age=86400
