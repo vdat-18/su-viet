@@ -150,10 +150,10 @@ func test_walk() -> void:
 	_check(first == _by_text(r, "btn_resume"), "Resume has the focus")
 	var seen := {}
 	var at := first
-	for i in 7:
+	for i in 8:
 		seen[at] = true
 		at = at.find_valid_focus_neighbor(SIDE_BOTTOM)
-	_check(seen.size() == 7 and at == first, "down visits all 7 controls and comes round (%d)" % seen.size())
+	_check(seen.size() == 8 and at == first, "down visits all 8 controls and comes round (%d)" % seen.size())
 	r._pause_back.call()
 	_done += 1
 	await _free(r)

@@ -9,6 +9,7 @@ const WebShare := preload("res://src/core/webshare.gd")
 const Warmup := preload("res://src/core/warmup.gd")
 const Certificate := preload("res://src/ui/certificate.gd")
 const TitleScene := preload("res://src/ui/title_scene.gd")
+const Learn := preload("res://src/core/learn.gd")
 
 const SIDE := 60.0
 const TOP := 22.0
@@ -21,6 +22,10 @@ const PLAY_TALL := 100.0  # with the next lesson as a second line
 const PLAY_ICON := 34
 const PASS := 0.18  # seconds between two printing passes
 const PULSE_WAIT := 6.0
+const RIGHT_MIN := 420.0
+const MODE_CARD := Vector2(340, 300)
+const NOTICE_WAIT := 1.0  # the one-time notice comes after the opening, never over a quick press on Play
+const NOTICE_GUARD := 350  # ms: a press meant for the screen under it does not answer it
 
 static var _printed := false  # the three-pass opening plays once per launch
 static var _last_rank := []  # [save file, rank key] of the last visit
@@ -31,6 +36,8 @@ var _rank_key := "rank_0"
 var _logo: Label
 var _seal: Control
 var _play_btn: Button
+var _mode_btn: Button
+var _sheet: Control
 var _pulse: Timer
 var _pulse_tw: Tween
 
@@ -61,12 +68,13 @@ func _ready() -> void:
 	var right := _column(top)
 	right.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_rank_key = Certificate.rank_key((Save.get_v("done") as Dictionary).size(), Data.episodes.size())
+	var room := get_viewport_rect().size.x - 2.0 * SIDE - ins.x - ins.z
 	_build_logo(left)
+	_build_mode(left, room - UI.S5 - RIGHT_MIN)
 	var nav := _build_nav(left)
 	_build_play(left, clampf(ceilf(nav.get_combined_minimum_size().x), PLAY.x, PLAY_WIDEST))
 	left.move_child(nav, -1)
-	var room := get_viewport_rect().size.x - 2.0 * SIDE - ins.x - ins.z
-	var right_w := clampf(room - left.get_combined_minimum_size().x - UI.S5, 420.0, 560.0)
+	var right_w := clampf(room - left.get_combined_minimum_size().x - UI.S5, RIGHT_MIN, 560.0)
 	right.custom_minimum_size.x = right_w
 	_build_utilities(right)
 	_build_rank(right, right_w)
@@ -74,6 +82,8 @@ func _ready() -> void:
 	_link_focus()
 	_play_btn.grab_focus.call_deferred()  # keyboard / gamepad start on the one obvious button
 	_enter()
+	if Learn.notice_due():
+		get_tree().create_timer(NOTICE_WAIT).timeout.connect(_open_notice)
 	Warmup.start(self)  # idle time: pre-load the battle and a few big screens on a loader thread
 
 
@@ -117,6 +127,28 @@ func _build_logo(left: VBoxContainer) -> void:
 	sub.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	left.add_child(sub)
 	_gap(left, 12)
+
+
+## The way to play, as a small tag beside the board, right above Play. It says "Mode:" when there is room for it.
+func _build_mode(left: VBoxContainer, widest: float) -> void:
+	var sub := left.find_child("Subtitle", true, false) as Control
+	var row := HBoxContainer.new()
+	row.name = "ModeRow"
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 12)
+	left.add_child(row)
+	left.move_child(row, sub.get_index())
+	sub.reparent(row, false)
+	sub.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var word := Loc.t("learn_study" if Learn.on(args) else "learn_play")
+	_mode_btn = UI.button_icon("down", Loc.pick({"vi": "Chế độ: %s", "en": "Mode: %s"}) % word, _open_modes)
+	_mode_btn.name = "ModeTag"
+	_mode_btn.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_mode_btn.add_theme_font_size_override("font_size", UI.fs(UI.T_CAPTION))
+	_mode_btn.set_meta("tip", Loc.t("learn_set_note"))
+	row.add_child(_mode_btn)
+	if row.get_combined_minimum_size().x > widest:
+		_mode_btn.text = word
 
 
 ## One obvious thing to press; the rest is quieter. Teacher / class tools live under Explore > For adults.
@@ -389,13 +421,16 @@ func _pad(p: PanelContainer, h: float, v: float) -> StyleBoxFlat:
 	return sb
 
 
-## Arrow keys: Play > entries > tray, and Play > tools on the right. The strip chains its own cards.
+## Arrow keys: mode tag < Play > entries > tray, and Play > tools on the right. The strip chains its own cards.
 func _link_focus() -> void:
 	var nav := find_child("Nav", true, false).get_children()
 	var tools := find_child("Utilities", true, false).get_children()
 	var cards := find_child("HomeStrip", true, false).get_child(0).get_children()
 	_play_btn.focus_neighbor_bottom = _play_btn.get_path_to(nav[0])
 	_play_btn.focus_neighbor_right = _play_btn.get_path_to(tools[0])
+	_play_btn.focus_neighbor_top = _play_btn.get_path_to(_mode_btn)
+	_mode_btn.focus_neighbor_bottom = _mode_btn.get_path_to(_play_btn)
+	_mode_btn.focus_neighbor_right = _mode_btn.get_path_to(tools[0])
 	tools[0].focus_neighbor_left = tools[0].get_path_to(_play_btn)
 	for b: Control in nav:
 		b.focus_neighbor_top = b.get_path_to(_play_btn)
@@ -428,7 +463,7 @@ func _enter() -> void:
 			_seal.modulate.a = 1.0
 			UI.stamp(_seal))
 		var delay := 0.12
-		for n: String in ["Subtitle", "Play", "Nav", "Utilities", "System", "RankChip", "Today", "More"]:
+		for n: String in ["ModeRow", "Play", "Nav", "Utilities", "System", "RankChip", "Today", "More"]:
 			var c := find_child(n, true, false) as Control
 			if c != null:
 				UI.enter(c, "rise", delay)
@@ -486,9 +521,160 @@ func _fullscreen() -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if full else DisplayServer.WINDOW_MODE_FULLSCREEN)
 
 
-## One press = into the next lesson. First time: a short prologue (skippable), then lesson 1.
+## One press = into the next lesson, the way the player likes to play (learn.gd): with its story, or straight to the battle.
 func _play() -> void:
-	if Save.mark_seen("prologue"):
-		Fx.goto("story", {"beats": "prologue", "then": "play_next"})
-	else:
-		Fx.goto("story", {"episode": str(Data.next_episode()["id"]), "beats": "intro", "then": "run"})
+	Learn.play_next(args)
+
+
+# ---- the two ways to play ------------------------------------------------------------------------
+
+## The choice: two equal cards, the current one marked. In a class it only says why the mode stays.
+func _open_modes() -> void:
+	if Learn.locked(args):
+		var ok := UI.button(Loc.t("gallery_close"), _close_sheet, Vector2(180, 56))
+		_open_sheet(Loc.t("learn_set"), Loc.t("learn_locked"), [ok], _close_sheet)
+		return
+	var on := Learn.on(args)
+	var list := [_mode_card(false, not on), _mode_card(true, on)]
+	_open_sheet(Loc.t("learn_q"), Loc.t("learn_set_note"), list, _keep_mode, list[1 if on else 0])
+
+
+## The same picture card as on the first-run ticket (first_run.gd); the current way is ticked.
+func _mode_card(study: bool, current: bool) -> Button:
+	var key := "learn_study" if study else "learn_play"
+	var first_run: GDScript = load("res://src/ui/first_run.gd")
+	var b := UI.button("", _choose.bind(study), MODE_CARD)
+	b.name = "Study" if study else "JustPlay"
+	var faces: Dictionary = UI._button_boxes()
+	for k: String in faces:
+		b.add_theme_stylebox_override(k, faces[k])
+	UI.tone(b, "jade" if study else "red")
+	UI.selected(b, current)
+	b.text = ("✔ " if current else "") + Loc.t(key)
+	b.icon = first_run.painting(str(first_run.ART[key]))
+	b.expand_icon = true
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+	b.add_theme_font_override("font", UI.title_font())
+	b.add_theme_font_size_override("font_size", UI.fs(UI.T_H2))
+	var note := UI.label(Loc.t(key + "_d"), UI.T_CAPTION, UI.INK, HORIZONTAL_ALIGNMENT_CENTER)
+	note.name = "Sub"
+	note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	note.offset_transform_enabled = true
+	var px := UI.fs(UI.T_CAPTION)
+	var h := ceilf(note.get_theme_font("font").get_multiline_string_size(note.text, HORIZONTAL_ALIGNMENT_CENTER, MODE_CARD.x - 24.0, px).y) + 6.0
+	b.set_meta("room", Vector2(4, h))
+	first_run.pad_faces(b)
+	b.add_child(note)
+	note.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	note.offset_left = 12.0
+	note.offset_right = -12.0
+	note.offset_top = -h - 12.0
+	note.offset_bottom = -12.0
+	b.draw.connect(first_run.follow.bind(b, note, UI.INK, UI.PAPER_LIGHT))
+	return b
+
+
+## Shown once to a player who knew the game before there was a choice.
+func _open_notice() -> void:
+	if _sheet != null or not is_inside_tree() or not Learn.notice_due():
+		return
+	var keep := UI.button(Loc.t("learn_notice_keep"), _keep_mode, Vector2(220, 56))
+	var try := UI.button(Loc.t("learn_notice_try"), _choose.bind(false), Vector2(220, 56))
+	keep.name = "Keep"
+	try.name = "Try"
+	_open_sheet(Loc.t("learn_notice_title"), Loc.t("learn_notice"), [keep, try], _keep_mode)
+	_sheet.set_meta("from", Time.get_ticks_msec() + NOTICE_GUARD)
+
+
+func _open_sheet(title: String, text: String, btns: Array, cancel: Callable, first: Button = null) -> void:
+	if _sheet != null:
+		return
+	var sheet := Sheet.new()
+	sheet.name = "ModeSheet"
+	sheet.color = UI.SCRIM
+	sheet.cancel = cancel
+	_sheet = sheet
+	var mid := CenterContainer.new()
+	mid.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sheet.add_child(mid)
+	UI.full(mid)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S4)
+	var pad := MarginContainer.new()
+	for side: String in ["left", "top", "right", "bottom"]:
+		pad.add_theme_constant_override("margin_" + side, UI.S4 if side != "top" else UI.S1)
+	pad.add_child(vb)
+	mid.add_child(UI.panel(pad))
+	vb.add_child(UI.heading(title))
+	var row := HBoxContainer.new()
+	row.name = "Choices"
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", UI.S4)
+	for b: Button in btns:
+		row.add_child(b)
+	var note := UI.label(text, UI.T_BODY)
+	note.custom_minimum_size.x = maxf(560.0, row.get_combined_minimum_size().x)
+	vb.add_child(note)
+	vb.add_child(row)
+	add_child(sheet)
+	UI.full(sheet)
+	if _pulse != null:
+		_pulse.stop()
+	for i in btns.size():  # arrows, Tab and the stick stay in the sheet
+		var b: Button = btns[i]
+		b.focus_neighbor_left = b.get_path_to(btns[maxi(i - 1, 0)])
+		b.focus_neighbor_right = b.get_path_to(btns[mini(i + 1, btns.size() - 1)])
+		b.focus_neighbor_top = NodePath(".")
+		b.focus_neighbor_bottom = NodePath(".")
+		b.focus_next = b.get_path_to(btns[(i + 1) % btns.size()])
+		b.focus_previous = b.get_path_to(btns[(i - 1 + btns.size()) % btns.size()])
+	(first if first != null else btns[0] as Button).grab_focus()
+	UI.enter(sheet, "fade")
+
+
+func _too_early() -> bool:
+	return _sheet != null and Time.get_ticks_msec() < int(_sheet.get_meta("from", 0))
+
+
+func _close_sheet() -> void:
+	if _sheet == null:
+		return
+	_sheet.queue_free()
+	_sheet = null
+	_mode_btn.grab_focus()
+
+
+## Closed without a change. The notice, if it was still to come, is not needed any more.
+func _keep_mode() -> void:
+	if _too_early():
+		return
+	if Learn.notice_due():
+		Learn.notice_done()
+	_close_sheet()
+
+
+## The screen is built again for the other way to play: tag, Play and the tray.
+func _choose(study: bool) -> void:
+	if _too_early():
+		return
+	var same := Learn.on(args) == study
+	Learn.set_on(study)
+	_close_sheet()
+	if not same:
+		Fx.goto("menu")
+
+
+## The dark layer under a sheet. A tap beside the sheet, Esc or B closes it.
+class Sheet extends ColorRect:
+	var cancel: Callable
+
+	func _gui_input(e: InputEvent) -> void:
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			accept_event()
+			cancel.call()
+
+	func _input(e: InputEvent) -> void:
+		if e.is_action_pressed("ui_cancel"):
+			get_viewport().set_input_as_handled()
+			cancel.call()

@@ -11,6 +11,7 @@ const Transfer := preload("res://src/core/transfer.gd")
 const Access := preload("res://src/core/access.gd")
 const Keymap := preload("res://src/core/keymap.gd")
 const Diff := preload("res://src/core/difficulty.gd")
+const Learn := preload("res://src/core/learn.gd")
 const CoopLogic := preload("res://src/core/coop_logic.gd")
 
 const TABS := [["text", "set_sec_lang", "book"], ["sound", "set_sec_sound", "sound_on"], ["play", "set_sec_play", "play"],
@@ -163,6 +164,7 @@ func _tab_text() -> void:
 		Loc.set_language(l)
 		Save.set_v("lang", l)
 		_again(func(): Fx.goto("settings", args)), "Language"))
+	_play_mode()
 	_switch(Loc.t("set_bilingual"), "bilingual", false, func(v: bool): Loc.bilingual = v)
 	var cur := Access.text_scale()
 	_rows.add_child(SR.choice(Loc.t("acc_text_size"), Access.SCALES.map(func(s: int) -> Array: return [s, Loc.t("acc_size_%d" % s)]),
@@ -171,6 +173,25 @@ func _tab_text() -> void:
 			Save.set_v("big_text", false)
 			_again(Access.apply), "TextSize"))
 	_switch(Loc.t("acc_dyslexia"), "dyslexia", false, func(_v: bool): _again(Access.apply))
+
+
+## Just play, or play and learn (src/core/learn.gd). In a class it is fixed: the row says so and has no choices.
+func _play_mode() -> void:
+	if Learn.locked(args):
+		var fixed := UI.label("%s: %s" % [Loc.t("learn_set"), Loc.t("learn_study")], UI.T_BODY)
+		fixed.name = "PlayModeFixed"
+		_rows.add_child(fixed)
+		_rows.add_child(SR.note(Loc.t("learn_locked")))
+		return
+	var words := func(on: bool) -> String:
+		return "%s.\n%s" % [Loc.t("learn_study_d" if on else "learn_play_d"), Loc.t("learn_set_note")]
+	var about := SR.note(words.call(Learn.on(args)))
+	about.name = "PlayModeAbout"
+	_rows.add_child(SR.choice(Loc.t("learn_set"), [[false, Loc.t("learn_play")], [true, Loc.t("learn_study")]], Learn.on(args), func(on: bool):
+		Learn.set_on(on)
+		about.text = words.call(on)
+		_saved(), "PlayMode"))
+	_rows.add_child(about)
 
 
 func _tab_sound() -> void:

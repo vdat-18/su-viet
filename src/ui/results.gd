@@ -1,6 +1,7 @@
 extends Control
 ## End-of-run summary with a short "what you just played, in history" recap.
 ## In classroom mode it also shows the result code the student gives to the teacher.
+## "Chơi thôi" (docs/ui/17-hai-che-do.md): the history stands folded behind one line, "The true story behind this battle".
 
 const StoryBridge := preload("res://src/core/story_bridge.gd")
 const CL := preload("res://src/ui/classroom.gd")
@@ -13,6 +14,7 @@ const Mastery := preload("res://src/core/mastery_logic.gd")
 const Objectives := preload("res://src/game/objectives.gd")
 const ResultPrint := preload("res://src/ui/result_print.gd")
 const Pal := preload("res://src/core/palette.gd")
+const Learn := preload("res://src/core/learn.gd")
 
 const GUARD_MS := 900  # Space is also the dash key: a player still dashing must not skip this screen
 const REPRESS_MS := 400
@@ -34,6 +36,7 @@ var _next: Container  # the next-step buttons: a row under the text, or a column
 var _steps: Array[Button] = []  # the first one is the main action
 var _keep: Array[Button] = []  # web only, save picture and share: at the end of the title row, or last in the column
 var _head: Container
+var _play := false  # this battle was fought in "Chơi thôi"
 
 static var _faces := {}  # outline face -> the same on paper
 
@@ -63,6 +66,7 @@ func _ready() -> void:
 		CL.demo_state(self)
 		args = {"episode": Data.episodes[2]["id"], "win": true, "stars": 3, "kills": 40, "quiz_right": 3, "quiz_total": 3,
 			"merit": 120, "time": 300, "bonus": true, "side": "(demo)"}
+	_play = _just_play()
 	var win: bool = bool(args.get("win", false))
 	# classroom playtest: one finished real battle = one attempt (own file, see core/playtest.gd); not for the dev demo
 	var counted: bool = args.has("quiz_total") and str(args.get("side", "")) != "(demo)" and Data.episode(str(args.get("episode", ""))).size() > 0
@@ -102,9 +106,9 @@ func _ready() -> void:
 		teaser.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var strip := UI.card(teaser, "indigo")  # opaque: the page's picture must not run through the line
 		strip.name = "Teaser"
-		if entry.is_empty():  # under the scrolling recap, so the link to the next lesson is seen without scrolling
+		if entry.is_empty() and not _play:  # under the scrolling recap, so the link to the next lesson is seen without scrolling
 			_right.add_child(strip)
-		else:  # the class code takes that place; both would squeeze the text and shrink a page with large text
+		else:  # the class code takes that place; both would squeeze the text and shrink a page with large text; just play folds it away
 			teaser_card = strip
 	var sc := ScrollContainer.new()
 	rp.add_child(sc)
@@ -119,36 +123,43 @@ func _ready() -> void:
 	sc.add_child(inset)
 	rp.add_child(_more_cue(sc))
 	sc.custom_minimum_size = Vector2(0, 96)  # the goals stay readable even with the class code under them
+	var more: VBoxContainer = rv  # where the history goes: the sheet itself, or the folded part of it
+	if _play:
+		more = VBoxContainer.new()
+		more.name = "TrueStory"
+		more.add_theme_constant_override("separation", UI.S3)
 	var shop_in_goals := false
 	if win:  # what was just earned comes first
 		_add_news(rv, mastered)
 	var voice := _fate_block(ep) if win else _loss_block(ep)
 	if voice != null:  # inside the scroller, so the buttons never move
-		rv.add_child(voice)
+		(more if win else rv).add_child(voice)
 	if not goals.is_empty():  # first thing above the recap; it scrolls with it, so the buttons never move
 		rv.add_child(_goals_block(goals))
 		shop_in_goals = goals.any(func(g): return g["action"] == "shop")
 	var again_block := _look_again(args.get("missed", []))
 	if win:
-		_add_points(rv, "recap_title", ep.get("recap", []), UI.T_H2, UI.RED)
+		_add_points(more, "recap_title", ep.get("recap", []), UI.T_H2, UI.RED)
 		if again_block != null:
-			rv.add_child(again_block)
+			more.add_child(again_block)
 	else:  # what helps the next try comes before the lesson; red is kept for the one main button
 		_add_points(rv, "tips_title", ep.get("tips", []), UI.T_H3, UI.INDIGO)
 		if again_block != null:
-			rv.add_child(again_block)
+			more.add_child(again_block)
 		_add_news(rv, mastered)
-		_add_points(rv, "recap_title", ep.get("recap", []), UI.T_H2, UI.INDIGO)
-	_add_learned(rv, args.get("scrolls", []))
+		_add_points(more, "recap_title", ep.get("recap", []), UI.T_H2, UI.INDIGO)
+	_add_learned(more, args.get("scrolls", []))
 	var cards: Array = []
 	for c in ep.get("codex", []):
 		if Save.has_codex(c["id"]):
 			cards.append(c)
-	rv.add_child(UI.label("%s: %d/%d" % [Loc.t("codex_unlocked"), cards.size(), (ep.get("codex", []) as Array).size()], UI.T_BODY, UI.GREEN))
+	more.add_child(UI.label("%s: %d/%d" % [Loc.t("codex_unlocked"), cards.size(), (ep.get("codex", []) as Array).size()], UI.T_BODY, UI.GREEN))
 	if args.has("quiz_total"):  # real runs only: one more verbatim card sentence to leave with
-		rv.add_child(preload("res://src/ui/tip_card.gd").make())
+		more.add_child(preload("res://src/ui/tip_card.gd").make())
 	if teaser_card != null:
-		rv.add_child(teaser_card)
+		more.add_child(teaser_card)
+	if _play:
+		_right.add_child(_fold(rv, more, sc, ep))
 	_pass_drags(inset)
 	if not entry.is_empty():
 		_right.add_child(CL.code_panel(entry))
@@ -157,7 +168,7 @@ func _ready() -> void:
 	# One obvious next step: after a win the next lesson, after a loss another try.
 	var nxt: Dictionary = Data.next_episode(str(ep["id"])) if win else {}
 	if not nxt.is_empty():
-		var go := _step("next", "btn_next_ep", func(): Fx.goto("story", {"episode": str(nxt["id"]), "beats": "intro", "then": "run"}), 240)
+		var go := _step("next", "btn_next_ep", func(): Learn.start(str(nxt["id"]), args), 240)
 		go.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var again := {"episode": ep["id"]}
 	var played := str(args.get("difficulty", ""))
@@ -169,7 +180,9 @@ func _ready() -> void:
 	main_btn.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))
 	if args.has("quiz_total") and not shop_in_goals and Goals.shop_offer(Data.perms, _snapshot()).get("affordable", false):
 		_step("", "btn_shop", func(): Fx.goto("shop"), 120)
-	if win:
+	if _play:
+		pass  # the chronicle opens from the folded story
+	elif win:
 		_step("book", "btn_codex", func(): Fx.goto("codex", {"back": "timeline", "episode": ep["id"]}), 130)
 	else:
 		_step("lantern", "btn_tutor", func(): Fx.goto("tutor", {"back": "timeline"}), 180)
@@ -187,6 +200,54 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_place_steps)  # a phone turned on its side gets a wider canvas
 	# the main action holds the first focus (after keynav's own deferred pick)
 	main_btn.grab_focus.call_deferred()
+
+
+## How this battle was fought (run.gd puts "learn" in the result); a lesson always counts as "Chơi và học".
+func _just_play() -> bool:
+	if Learn.locked(args):
+		return false
+	var v: Variant = args.get("learn")
+	return not v if v is bool else not Learn.on(args)
+
+
+## Just play: puts the history at the end of the sheet, closed, and returns the line that opens and closes it.
+func _fold(rv: Control, more: Control, sc: ScrollContainer, ep: Dictionary) -> Button:
+	var src := _sources(ep)
+	if not src.is_empty():
+		more.add_child(UI.label(Loc.t("source") + ": " + "; ".join(src), UI.T_CAPTION, UI.INK_SOFT))
+	var book := UI.button_icon("book", Loc.t("btn_codex"), func(): Fx.goto("codex", {"back": "timeline", "episode": str(ep.get("id", ""))}))
+	book.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	more.add_child(book)
+	more.visible = rv.get_child_count() == 0
+	rv.add_child(more)
+	var line := _outline(UI.button_icon("scroll", Loc.t("learn_true_story"), func(): pass))
+	line.name = "TrueStoryLine"
+	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	line.draw.connect(func():  # down: there is more here; up: folds it again
+		var way := -5.0 if more.visible else 5.0
+		var at := Vector2(line.size.x - 28.0, line.size.y * 0.5)
+		line.draw_polyline(PackedVector2Array([at + Vector2(-9, -way), at + Vector2(0, way), at + Vector2(9, -way)]), UI.INK, 3.0, true))
+	line.pressed.connect(func():
+		more.visible = not more.visible
+		line.queue_redraw()
+		await get_tree().process_frame  # the sheet has its new height only then
+		if is_inside_tree():
+			sc.scroll_vertical = int(more.position.y) if more.visible else 0)
+	return line
+
+
+## Every source named on this battle's cards and on the cards picked up in it, once each.
+func _sources(ep: Dictionary) -> PackedStringArray:
+	var out := PackedStringArray()
+	var cards: Array = (ep.get("codex", []) as Array).duplicate()
+	for id in args.get("scrolls", []):
+		cards.append(Data.codex.get(str(id), {}))
+	for c: Dictionary in cards:
+		for part in str(c.get("source", "")).split(";", false):
+			var one := part.strip_edges()
+			if one != "" and not out.has(one):
+				out.append(one)
+	return out
 
 
 func _is_wide() -> bool:
@@ -290,8 +351,12 @@ func _rows() -> Array:
 	for r: Array in [["res_kills", int(args.get("kills", 0)), "%d", ""], ["res_stuck", int(args.get("stuck_kills", 0)), "%d", ""]]:
 		if r[1] > 0:
 			out.append([Loc.t(r[0]), r[2] % r[1], r[3]])
-	if right > 0 or (asked > 0 and bool(args.get("win", false))):
+	if _play:
+		pass  # no quizzes in this mode
+	elif right > 0 or (asked > 0 and bool(args.get("win", false))):
 		out.append([Loc.t("res_quiz"), "%d/%d" % [right, asked], ""])
+	if _play and int(args.get("best_combo", 0)) > 1:  # the record that stands where the quiz row was
+		out.append([Loc.t("mst_combo").get_slice(":", 0), "%d" % int(args["best_combo"]), ""])
 	if int(args.get("merit", 0)) > 0:
 		out.append([Loc.t("hud_merit"), "+%d" % int(args["merit"]), "coin"])
 	if secs > 0:

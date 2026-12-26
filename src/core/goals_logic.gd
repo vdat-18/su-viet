@@ -3,7 +3,8 @@ extends RefCounted
 ## Pure: no autoloads, no save access; results.gd passes a snapshot in and stores what comes back.
 ##
 ## compute(res, snap, perms) -> {"goals": Array (at most MAX_GOALS, ranked), "seals": Dictionary}
-##   res    the results args of run.gd (every field may be missing)
+##   res    the results args of run.gd (every field may be missing); "learn" false = played in "Chơi thôi";
+##          "third" = the third star was earned, by the rule of either mode when the battle had both
 ##   snap   {merit: int, perm: {id: level}, unlocks: [weapon], seals: {episode: seal},
 ##          losses: losses in a row on this episode, this one included}
 ##   perms  the "perms" list of src/data/upgrades.json
@@ -17,6 +18,7 @@ const CAUSES := ["hero", "target", "line", "rule"]
 const HP_STAR := 0.5
 const EASY_AFTER := 2  # losses in a row before Easy is offered
 const QUIZ_STAR := 0.66
+const COMBO_STAR := 40  # just play: about half of the bot battles measured on six episodes reach it
 const TOAST_GAP := 8.0
 
 
@@ -51,10 +53,13 @@ static func compute(res: Dictionary, snap: Dictionary, perms: Array) -> Dictiona
 		var stars: Array = []
 		if res.has("hp_frac") and float(res["hp_frac"]) < HP_STAR:
 			stars.append(["goal_star_hp", [clampi(floori(float(res["hp_frac"]) * 100.0), 0, 49)]])
-		var total := int(res.get("quiz_total", 0))
-		var right := int(res.get("quiz_right", 0))
-		if total > 0 and float(right) / float(total) < QUIZ_STAR:
-			stars.append(["goal_star_quiz", [right, total]])
+		var third := bool(res.get("third", third_star(res)))
+		if not bool(res.get("learn", true)):
+			if not third:
+				var key := "learn_star_side" if str(res.get("side", "")) != "" else "learn_star_combo"
+				stars.append([key, [COMBO_STAR, int(res.get("best_combo", 0))]])
+		elif int(res.get("quiz_total", 0)) > 0 and not third:
+			stars.append(["goal_star_quiz", [int(res.get("quiz_right", 0)), int(res["quiz_total"])]])
 		if not stars.is_empty():
 			goals.append(_goal("stars", stars))
 		if str(res.get("side", "")) != "" and not bool(res.get("bonus", false)):
@@ -76,6 +81,15 @@ static func compute(res: Dictionary, snap: Dictionary, perms: Array) -> Dictiona
 		else:
 			goals.append(_goal("time", [["goal_best_new", [time]]]))
 	return {"goals": goals.slice(0, MAX_GOALS), "seals": seals}
+
+
+## The star beside "won" and "half health left". Learn: two thirds of the quiz. Just play (res.learn false) has no
+## quiz: the side objective (res.bonus) or a long combo, so three stars are possible in every episode.
+static func third_star(res: Dictionary) -> bool:
+	var total := int(res.get("quiz_total", 0))
+	if total > 0 and float(res.get("quiz_right", 0)) / float(total) >= QUIZ_STAR:
+		return true
+	return not bool(res.get("learn", true)) and (bool(res.get("bonus", false)) or int(res.get("best_combo", 0)) >= COMBO_STAR)
 
 
 ## The step after a won battle: normal -> hard -> hero, skipping what a seal shows is already beaten.

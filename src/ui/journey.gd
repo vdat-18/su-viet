@@ -7,6 +7,7 @@ extends Control
 const ACCESS := preload("res://src/core/access.gd")
 const HUB := preload("res://src/ui/hub_parts.gd")  # rounded prints in an ink frame
 const THUMBS := preload("res://src/ui/thumbs.gd")
+const LEARN := preload("res://src/core/learn.gd")
 
 const STEP := 216.0  # horizontal distance between nodes
 const EDGE := 130.0  # first / last node centre from the road's ends
@@ -862,13 +863,29 @@ func _select(i: int, from_press: bool = false) -> void:
 	var acts: Array[Button] = []
 	if state != "locked":
 		var play := UI.primary(UI.button_icon("play", Loc.t("jr_replay" if state == "done" else "jr_play"), func():
-			Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "run"}), cta))
+			LEARN.start(str(ep["id"]), args), cta))
 		play.add_theme_font_size_override("font_size", 30)
 		acts.append(play)
+		if not LEARN.on(args):  # Play goes straight to battle; the story stays one quiet button away
+			var to := LEARN.story_route(str(ep["id"]))
+			var hear := UI.quiet(UI.button(Loc.t("learn_hear"), func(): Fx.goto(to[0], to[1]), Vector2(0, 56)))
+			hear.name = "HearStory"
+			acts.append(hear)
 	if _next >= 0 and i != _next:
 		acts.append(UI.button(Loc.t("jr_goto_next") % (_next + 1), _goto_next, Vector2(cta.x, 56)))
-	for a in acts:
-		col.add_child(a)
+	if acts.size() > 2:  # three do not fit above each other: the two small ones share a line
+		var pair := HBoxContainer.new()
+		pair.add_theme_constant_override("separation", 10)
+		for a: Button in acts.slice(1):
+			a.custom_minimum_size.x = 0.0
+			a.add_theme_font_size_override("font_size", mini(UI.fs(UI.T_CAPTION), 20))
+			a.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			pair.add_child(a)
+		col.add_child(acts[0])
+		col.add_child(pair)
+	else:
+		for a in acts:
+			col.add_child(a)
 
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -877,7 +894,8 @@ func _select(i: int, from_press: bool = false) -> void:
 	hb.add_child(vb)
 	hb.move_child(vb, 1)
 	var text_w := wide - 80.0 - 36.0 - PIC.x - 40.0 - col.get_combined_minimum_size().x
-	vb.add_child(_title(Loc.pick(ep.get("title", "")), text_w, 44.0 if state == "locked" else 76.0))
+	var title_h := 60.0 if acts.size() > 2 and text_w < 480.0 else 76.0  # wide buttons leave narrow text: the caption takes two lines
+	vb.add_child(_title(Loc.pick(ep.get("title", "")), text_w, 44.0 if state == "locked" else title_h))
 	if state == "locked":
 		vb.add_child(_locked_reason(i, text_w))
 	else:

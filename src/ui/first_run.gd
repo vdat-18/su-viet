@@ -1,10 +1,12 @@
 extends Control
-## One-time first screen, "the three-seal ticket" (docs/ui/03-lan-dau.md): language (one or both), play style, device,
-## one question at a time over the title painting. Every confirmed answer stamps a seal; Skip leaves at once.
+## One-time first screen, "the three-seal ticket" (docs/ui/03-lan-dau.md): language (one or both), way to play
+## (docs/ui/17-hai-che-do.md), device, one question at a time over the title painting. Every confirmed answer stamps a
+## seal; Skip leaves at once. On step 2 a tap on a picture card is the answer: "Just play" goes straight to the battle.
 ## Shown once (Save "seen" has "first_run"). args.step (1-3) opens at that step.
 
 const ACCESS := preload("res://src/core/access.gd")
 const SAFE := preload("res://src/core/safe_area.gd")
+const Learn := preload("res://src/core/learn.gd")
 const STEPS := 3
 const SLOT := 56.0
 const SHEET_H := 640.0
@@ -14,19 +16,21 @@ const PICTURE := 124
 const INNER := Vector2(10, 10)  # keeps everything off the red rule of the sheet
 const GREETING := 58
 const NOTE := 20
+const NOTE_ART := 18  # under a painting: one line in most cases
 const GO_ICON := 30.0
 # one short line under the big words, so a newcomer knows what the answer does
 const NOTES := {
-	"fr_easy": {"vi": "Tự đánh, địch chậm hơn", "en": "Auto-attack, slower enemies"},
-	"fr_normal": {"vi": "Em tự ra đòn", "en": "You make every attack yourself"},
 	"fr_touch": {"vi": "Có nút bấm trên màn hình", "en": "Play with on-screen buttons"},
 	"fr_keys": {"vi": "Chơi trên máy tính", "en": "Play on a computer"},
 }
+const ART := {"learn_play": "s4_tide", "learn_study": "ep01_hongbang_b1"}  # the paintings on the two cards of step 2
+const ART_W := 440
 const LATER := {"vi": "Sau này đổi được trong Cài đặt.", "en": "You can change this later in Settings."}
 
 var args: Dictionary = {}
 var _style_easy := false
 var _touch := false
+var _mode := -1  # way to play: -1 = not answered (nothing is preselected), 0 = just play, 1 = play and learn
 var _both := -1  # -1 = not picked: one language on touch screens, both elsewhere
 var _step := 1
 var _gone := false
@@ -113,6 +117,7 @@ func _build() -> void:
 	_later.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	foot.add_child(_later)
 	var gap := Control.new()
+	gap.name = "Gap"
 	gap.custom_minimum_size.x = UI.S4
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	gap.size_flags_stretch_ratio = 0.01
@@ -128,7 +133,10 @@ func _build() -> void:
 		UI.enter(_sheet, "rise")
 	# before keynav looks: it would pick Skip, the first button in the tree
 	var target: Control = _body.find_child(held, true, false) as Control if held != "" else null
-	(target if target else _go_btn).grab_focus()
+	if target:
+		target.grab_focus()
+	else:
+		_first_focus()
 	UI.add_keynav(_root)
 
 
@@ -170,6 +178,10 @@ func _insets() -> Vector4:
 	return SAFE.insets(get_viewport_rect().size)
 
 
+func _sheet_w() -> float:
+	return clampf(get_viewport_rect().size.x * 0.5, 640.0, 760.0)
+
+
 ## Right-hand sheet: half the canvas, within limits.
 func _place() -> void:
 	if _sheet == null:
@@ -182,7 +194,7 @@ func _place() -> void:
 	_sheet.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_sheet.grow_vertical = Control.GROW_DIRECTION_BOTH
 	_sheet.offset_right = -right
-	_sheet.offset_left = -right - clampf(get_viewport_rect().size.x * 0.5, 640.0, 760.0)
+	_sheet.offset_left = -right - _sheet_w()
 	_sheet.offset_top = -SHEET_H * 0.5
 	_sheet.offset_bottom = SHEET_H * 0.5
 
@@ -196,7 +208,7 @@ func _fill_step() -> void:
 	for n in range(1, STEPS + 1):
 		_fill_slot(n)
 	# the seal above already carries the number
-	var q := UI.heading(Loc.t(["fr_q_lang", "fr_q_style", "fr_q_device"][_step - 1]).trim_prefix("%d. " % _step), 32)
+	var q := UI.heading(Loc.t(["fr_q_lang", "learn_q", "fr_q_device"][_step - 1]).trim_prefix("%d. " % _step), 32)
 	q.name = "Question"
 	q.custom_minimum_size.y = 50
 	q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -216,23 +228,39 @@ func _fill_step() -> void:
 			_pairs[2] = [two, one]
 			_row("Pair", [one, two])
 		2:
-			var easy := _choice("ChoiceA", "fr_easy", _style_easy, func(): _pick(0, true), "kite")
-			var normal := _choice("ChoiceB", "fr_normal", not _style_easy, func(): _pick(0, false), "drum")
+			var play := _choice("ChoiceA", "learn_play", _mode == 0, func(): _choose(false))
+			var study := _choice("ChoiceB", "learn_study", _mode == 1, func(): _choose(true))
+			_pairs[3] = [study, play]
+			_row("Choices", [play, study])
+			var easy := _choice("PairEasy", "fr_easy", _style_easy, func(): _pick(0, true))
+			var normal := _choice("PairNormal", "fr_normal", not _style_easy, func(): _pick(0, false))
 			_pairs[0] = [easy, normal]
-			_row("Choices", [easy, normal])
+			_row("Pair", [easy, normal])
 		3:
 			var hand := _choice("ChoiceA", "fr_touch", _touch, func(): _pick(1, true), "hand")
 			var keys := _choice("ChoiceB", "fr_keys", not _touch, func(): _pick(1, false), "keys")
 			_pairs[1] = [hand, keys]
 			_row("Choices", [hand, keys])
 	_back.visible = _step > 1
-	_later.visible = _step == 1
+	_go_btn.visible = _step != 2 or _mode >= 0  # step 2: the cards themselves are the way on until one is picked
+	(_go_btn.get_parent().get_node("Gap") as Control).visible = _go_btn.visible
+	_later.visible = _step == 1 or not _go_btn.visible
+	_later.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if _step == 1 else HORIZONTAL_ALIGNMENT_RIGHT
 	# across the gap the arrow keys would miss it
 	_go_btn.focus_neighbor_left = _go_btn.get_path_to(_back) if _step > 1 else NodePath()
 	var last := _step == STEPS
 	_go_btn.text = Loc.t("fr_start" if last else "btn_continue")
 	_go_icon = UI.icon_tex("play" if last else "next", int(GO_ICON), Color.WHITE)
 	_go_btn.queue_redraw()
+
+
+## Continue. While the cards of step 2 wait for an answer it is the ticked button of the small pair: a second press of
+## the same key changes nothing there, and no card looks chosen.
+func _first_focus() -> void:
+	if _go_btn.visible:
+		_go_btn.grab_focus()
+	else:
+		(_pairs[0][0 if _style_easy else 1] as Button).grab_focus()
 
 
 ## Right beside the words (before "play", after "continue"); the button's own icon would stand at the far edge.
@@ -272,10 +300,15 @@ func _choice(node_name: String, key: String, on: bool, cb: Callable, icon := "")
 		var faces: Dictionary = UI._button_boxes("default", UI.fs(UI.BASE_FONT) != UI.BASE_FONT)
 		for k: String in faces:
 			b.add_theme_stylebox_override(k, faces[k])
-		UI.tone(b, "jade" if node_name == "ChoiceA" else "red")
+		UI.tone(b, "jade" if (node_name == "ChoiceA") != ART.has(key) else "red")  # games are red, learning is jade
 		_second_line(b, key)
-	if icon != "":
+	if ART.has(key):
+		b.set_meta("picture", painting(str(ART[key])))
+		b.expand_icon = true  # as large as the card leaves room for
+		b.add_theme_font_override("font", UI.title_font())
+	elif icon != "":
 		b.set_meta("picture", UI.icon_tex(icon, PICTURE, Color.WHITE))
+	if b.has_meta("picture"):
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 		b.add_theme_font_size_override("font_size", UI.fs(UI.T_H2))
@@ -287,13 +320,28 @@ func _choice(node_name: String, key: String, on: bool, cb: Callable, icon := "")
 	return b
 
 
+## A small copy of a painting with an ink edge, as printed on the card.
+static func painting(art: String) -> Texture2D:
+	var t: Texture2D = Fx.tex_thumb(art, ART_W)
+	var img := t.get_image() if t else null
+	if img == null or img.is_compressed():
+		return t
+	img = img.duplicate()
+	var w := img.get_width()
+	var h := img.get_height()
+	for edge: Rect2i in [Rect2i(0, 0, w, 5), Rect2i(0, h - 5, w, 5), Rect2i(0, 0, 5, h), Rect2i(w - 5, 0, 5, h)]:
+		img.fill_rect(edge, UI.INK)
+	img.generate_mipmaps()
+	return ImageTexture.create_from_image(img)
+
+
 ## Shows one answer as chosen or not, in place.
 func _mark(b: Button, on: bool) -> void:
 	UI.selected(b, on)
 	b.text = ("✔ " if on else "") + Loc.t(str(b.get_meta("key")))
 	b.icon = b.get_meta("picture") if b.has_meta("picture") else null  # the tick is in the text, not a second one as icon
 	if b.has_meta("room"):
-		_pad_faces(b)
+		pad_faces(b)
 
 
 ## Language cards say hello above their name; the others explain themselves below.
@@ -309,23 +357,33 @@ func _second_line(b: Button, key: String) -> void:
 		l.offset_bottom = 44.0 + h
 		b.set_meta("room", Vector2(44.0 + h - 16.0, 24.0))
 	else:
-		l = UI.label(Loc.pick(NOTES[key]), NOTE, UI.INK, HORIZONTAL_ALIGNMENT_CENTER)
-		var h := ceilf(l.get_theme_font("font").get_height(UI.fs(NOTE))) * 2.0 + 8.0
+		var art := ART.has(key)
+		var px := NOTE_ART if art else NOTE
+		var side := 6.0 if art else 16.0
+		var foot := 8.0 if art else 16.0
+		l = UI.label(Loc.t(key + "_d") if art else Loc.pick(NOTES[key]), px, UI.INK, HORIZONTAL_ALIGNMENT_CENTER)
+		var f := l.get_theme_font("font")
+		var lines := 2.0
+		var note_w := (_sheet_w() - 74.0) * 0.5 - 2.0 * side - 6.0  # one of two cards on the sheet
+		if art and ART.keys().all(func(k: String) -> bool:
+				return f.get_string_size(Loc.t(k + "_d"), HORIZONTAL_ALIGNMENT_LEFT, -1, UI.fs(px)).x < note_w):
+			lines = 1.0  # both notes, so the two cards stay alike; the room goes to the paintings
+		var h := ceilf(f.get_height(UI.fs(px))) * lines + 8.0
 		l.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-		l.offset_left = 16.0
-		l.offset_right = -16.0
-		l.offset_top = -h - 16.0
-		l.offset_bottom = -16.0
-		b.set_meta("room", Vector2(36.0 if _step == 2 else 12.0, h))
+		l.offset_left = side
+		l.offset_right = -side
+		l.offset_top = -h - foot
+		l.offset_bottom = -foot
+		b.set_meta("room", Vector2(3.0 if art else 12.0, h))
 	l.name = "Second"
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l.offset_transform_enabled = true
 	b.add_child(l)
-	b.draw.connect(_follow.bind(b, l, l.get_theme_color("font_color"), UI.GOLD_LIGHT if hello != "" else UI.PAPER_LIGHT))
+	b.draw.connect(follow.bind(b, l, l.get_theme_color("font_color"), UI.GOLD_LIGHT if hello != "" else UI.PAPER_LIGHT))
 
 
 ## The second line sinks and turns light together with the face.
-func _follow(b: Button, l: Label, ink: Color, light: Color) -> void:
+static func follow(b: Button, l: Label, ink: Color, light: Color) -> void:
 	var down := b.has_meta("sel_prev") or b.get_draw_mode() in [BaseButton.DRAW_PRESSED, BaseButton.DRAW_HOVER_PRESSED]
 	if l.has_meta("down") and l.get_meta("down") == down:
 		return
@@ -335,7 +393,7 @@ func _follow(b: Button, l: Label, ink: Color, light: Color) -> void:
 
 
 ## Room above and below for the second line and the picture. Works on copies: the kit's boxes are shared.
-func _pad_faces(b: Button) -> void:
+static func pad_faces(b: Button) -> void:
 	var room: Vector2 = b.get_meta("room")
 	for k: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
 		if not b.has_theme_stylebox_override(k):
@@ -403,7 +461,7 @@ func _next() -> void:
 	_step += 1
 	_fill_step()
 	_stamp(_step - 1)
-	_go_btn.grab_focus()
+	_first_focus()
 
 
 func _prev() -> void:
@@ -411,7 +469,7 @@ func _prev() -> void:
 		return
 	_step -= 1
 	_fill_step()
-	_go_btn.grab_focus()
+	_first_focus()
 
 
 ## Esc / pad B: the step before. On step 1 nothing, so Android back still leaves the app.
@@ -425,6 +483,21 @@ func _set_lang(l: String) -> void:
 	Loc.set_language(l)
 	Save.set_v("lang", l)
 	_build.call_deferred()
+
+
+## A card of step 2. "Just play" is in the battle at once (the device is the one detected); the other goes on to step 3.
+func _choose(learn: bool) -> void:
+	if _gone:
+		return
+	_mode = int(learn)
+	if learn:
+		_next()
+		return
+	_mark(_pairs[3][0], false)
+	_mark(_pairs[3][1], true)
+	_stamp(2)
+	_stamp(3)
+	_go(true)
 
 
 ## which: 0 = easy play, 1 = touch, 2 = both languages.
@@ -459,9 +532,7 @@ func _go(chosen: bool) -> void:
 	Save.set_v("auto_attack", _style_easy)
 	Save.set_v("touch", _touch)
 	Save.mark_seen("first_run")
+	if _mode >= 0:
+		Learn.set_on(_mode == 1)
 	Save.save()
-	if Save.mark_seen("prologue"):
-		Save.save()
-		Fx.goto("story", {"beats": "prologue", "then": "play_next"})
-	else:
-		Fx.goto("story", {"episode": str(Data.next_episode()["id"]), "beats": "intro", "then": "run"})
+	Learn.play_next(args)

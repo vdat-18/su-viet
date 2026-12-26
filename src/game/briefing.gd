@@ -23,6 +23,15 @@ const SKIN := preload("res://src/ui/ui_skin.gd")
 const ART := preload("res://src/game/briefing_art.gd")
 const BriefingMap := preload("res://src/game/briefing_map.gd")
 const CHOICES := ["follow", "line", "ambush"]
+const Learn := preload("res://src/core/learn.gd")
+## Just play opens with one sentence of the episode's own blurb: which one, counted from 0; the first when not
+## listed. It is the one about this battle, or the one that says the level stands for something else.
+const CONTEXT_AT := {"ep01_hongbang": 1, "ep06_lynamde": 1, "ep11_bachdang938": 1, "ep13_lehoan981": 1,
+	"ep14_lythaito1010": 1, "ep15_lythuongkiet1077": 1, "ep17_bachdang1288": 1, "ep17b_nhaho1400": 2,
+	"ep18_lamson1418": 1, "ep19_lethanhtong": 1, "ep19b_trinhnguyen": 2, "ep19c_namtien": 2, "ep20_taysonraygam": 1,
+	"ep21_quangtrung1789": 1, "ep21b_nhanguyen1802": 1, "ep22_phapxamluoc1858": 1, "ep23_yeunuoc_dautranh": 1,
+	"ep23b_1930": 3, "ep24_cachmang1945": 2, "ep24b_khangchien1946": 3, "ep25b_1954_1973": 1, "ep26_thongnhat1975": 1,
+	"ep26b_1976_1989": 2, "ep27_doimoi1986": 1}
 ## must match army.gd: it looks for a hiding place in rings up to this far from the hero
 const AMBUSH_SEARCH := 720.0
 const SHEET_PAD := 36.0  # left + right margin of the paper sheet
@@ -116,7 +125,10 @@ func _build() -> void:
 		fret.custom_minimum_size.x = floorf(_content / fret.texture.get_width()) * fret.texture.get_width()
 		fret.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	root.add_child(fret)
-	var before := "" if simple else StoryBridge.previous(str(run.ep.get("id", "")))
+	var plain := not Learn.on(run.args)
+	if plain:
+		_build_context(root)
+	var before := "" if simple or plain else StoryBridge.previous(str(run.ep.get("id", "")))
 	if before != "":
 		root.add_child(UI.label(Loc.t("sl_previous") + ": " + before, UI.T_CAPTION, UI.INDIGO))
 
@@ -176,6 +188,50 @@ func _picture(least: Vector2) -> Control:
 		return null
 	_pictured = true
 	return ART.print_of(tex, least)
+
+
+## Just play: what this battle is about, and the way to the whole story for who wants it.
+func _build_context(root: VBoxContainer) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", UI.S4)
+	root.add_child(row)
+	var line := UI.label(context(run.ep), UI.T_BODY, UI.INK)
+	line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	line.resized.connect(_even_lines.bind(line))
+	row.add_child(line)
+	if simple or run.args.has("mutators"):  # the first battle has one button; the story would drop the challenge
+		return
+	if str(run.args.get("difficulty", Diff.current())) != Diff.current():  # one battle on another difficulty: the story would drop that
+		return
+	var to := Learn.story_route(str(run.ep.get("id", "")))
+	var hear := UI.quiet(UI.button_icon("book", _t("learn_hear"), func(): Fx.goto(to[0], to[1]), Vector2(0, 56)))
+	hear.name = "HearStory"
+	hear.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(hear)
+
+
+## A sentence a little too long for one line breaks near its middle, not before the last word.
+func _even_lines(l: Label) -> void:
+	var w := l.get_theme_font("font").get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x
+	if l.text.contains("\n") or w <= l.size.x or w > l.size.x * 1.5:
+		return
+	var at := l.text.find(" ", l.text.length() / 2)
+	if at > 0:
+		l.text = l.text.substr(0, at) + "\n" + l.text.substr(at + 1)
+
+
+## The sentence CONTEXT_AT picks from the blurb, in the current language.
+static func context(ep: Dictionary) -> String:
+	var parts: Array[String] = []
+	var text := Loc.pick(ep.get("blurb", ""))
+	var from := 0
+	for i in range(1, text.length()):
+		if text[i] == " " and text[i - 1] in [".", "!", "?"]:
+			parts.append(text.substr(from, i - from))
+			from = i + 1
+	parts.append(text.substr(from))
+	return parts[clampi(int(CONTEXT_AT.get(str(ep.get("id", "")), 0)), 0, parts.size() - 1)]
 
 
 ## Size of the place we are shown in, also before the first layout.

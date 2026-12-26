@@ -44,6 +44,13 @@ const CL := preload("res://src/core/combat_logic.gd")
 const Keymap := preload("res://src/core/keymap.gd")
 const DidYouKnow := preload("res://src/core/didyouknow.gd")
 const Warmup := preload("res://src/core/warmup.gd")
+const Learn := preload("res://src/core/learn.gd")
+const Goals := preload("res://src/core/goals_logic.gd")
+## Just play ("Chơi thôi") keeps the lines that name the boss or say what changes in the fight: he arrives, he
+## turns angrier, he is stuck on a stake, the tide turns. It leaves out "win", and what Ông Sử tells at the tide
+## (PLAY_TIDE): those lines retell the sources, and another speaker has already said what to do.
+const PLAY_BARKS := ["boss", "boss2", "boss3", "snag", "prep", "rise", "high", "ebb"]
+const PLAY_TIDE := ["prep", "rise", "high", "ebb"]
 const LOW_HP := 0.3             # below this share the health bar pulses
 const SEAL_SKIP := 0.3          # seconds before a press may cut the wave seal short
 const MAX_STEP := 0.1           # longest battle step in seconds: a hitch never skips a warning or a hit
@@ -74,6 +81,9 @@ var watch = null              # target_watch.gd: shows the health of the defend 
 var elites = null             # elites.gd (optional): champion enemies
 var events = null             # events.gd (optional): mid-battle events
 var secrets = null            # secrets.gd (optional): hidden evidence caches
+var learn := true             # the play mode of the running wave (learn.gd); a change in the pause sheet waits for the wave's end
+var plain_waves := false      # part of this battle was fought in just play
+var _gift := {}               # the stand-in for a quiz, said once the cards are gone
 var _bark_next := {}          # bark key -> index of the line to show next
 # combat feel (rules: src/core/combat_logic.gd)
 var chain := 0                # attacks in the current finisher chain
@@ -505,6 +515,7 @@ func _ready() -> void:
 	defend = mode.get("objective", "boss") == "defend"
 	line_rule = str(mode.get("rule", "")) == "line"
 	endless = bool(args.get("endless", false)) or OS.get_cmdline_user_args().has("--endless")
+	_read_mode()
 	cycles = int(mode.get("cycles", mode.get("waves", []).size() if not tide_mode else 3))
 	if not tide_mode:
 		cycles = (mode.get("waves", []) as Array).size()
@@ -699,7 +710,8 @@ func _attach_combat_modules() -> void:
 		boons = _attach("res://src/game/boons.gd")
 		elites = _attach("res://src/game/elites.gd")
 		events = _attach("res://src/game/events.gd")
-		secrets = _attach("res://src/game/secrets.gd")
+		if learn:  # the cache asks a question about a history card
+			secrets = _attach("res://src/game/secrets.gd")
 	if mode.has("boss"):
 		bossctl = _attach("res://src/game/flagship_boss.gd")
 		if bossctl != null and not (bossctl.has_method("active") and bool(bossctl.active())):
@@ -1071,7 +1083,6 @@ func _make_target() -> void:
 	layer_units.add_child(target)
 
 
-
 # ---------------------------------------------------------------- test bot (--bot)
 func _bot_move() -> Vector2:
 	bot_stake = false
@@ -1149,6 +1160,11 @@ func _begin_cycle() -> void:
 		bold_won = false
 		if Fx.main != null:
 			Fx.main.toast(Loc.t("risk_won") % BOLD_MERIT, UI.GOLD)
+	if not _gift.is_empty():
+		if Fx.main != null:
+			Fx.main.toast(Loc.t("learn_wave_gift") % [int(_gift["hp"]), int(_gift["merit"])], Pal.pick("ok", UI.GREEN))
+		_gift = {}
+	_read_mode()
 	if events != null and events.has_method("say_held"):
 		events.say_held()
 	if touch:
@@ -1189,7 +1205,7 @@ func _drop_scroll(at: Vector2) -> void:
 		else:
 			pos = Vector2(randf_range(420.0, W - 260.0), randf_range(_bank_top() + 90.0, minf(_bank_bot() - 90.0, H * 0.62)) if not land else randf_range(140.0, H * 0.62))
 	scrolls.append({"p": pos, "id": str(c["id"]), "t": 0.0})
-	if not bot and Save.mark_seen("tip_scroll"):
+	if learn and not bot and Save.mark_seen("tip_scroll"):  # it promises something to read
 		Fx.main.toast(Loc.t("tip_scroll"), UI.GREEN)
 
 
@@ -1206,7 +1222,11 @@ func _read_scroll(id: String) -> void:
 	var c: Dictionary = Data.codex.get(id, {})
 	if c.is_empty():
 		return
-	Save.unlock_codex(id)
+	if learn:
+		Save.unlock_codex(id)
+	else:  # told below in one line, not in two
+		Learn.keep_card(id)
+		Save.save()
 	scrolls_got += 1
 	scrolls_read.append(id)
 	if bot:
@@ -1214,6 +1234,11 @@ func _read_scroll(id: String) -> void:
 	run_merit += 3
 	Sfx.play("upgrade")
 	_float_text(player.position, "+3 " + Loc.t("hud_merit"), UI.GOLD)
+	if not learn:  # its name, and its truth label below; the card itself waits in the album
+		var kind := str(c.get("kind", "true"))
+		if Fx.main != null:
+			Fx.main.toast(Loc.t("learn_card") % Loc.pick(c.get("title", "")) + "\n● " + Loc.t("kind_" + kind), UI.GOLD)
+		return
 	bark_pic.texture = Fx.tex("p_ong_su")
 	var title := "[b]" + Loc.t("scroll_found") + ": " + Loc.pick(c.get("title", "")) + "[/b]"
 	var badge := UI.kind_badge(str(c.get("kind", "true")))
@@ -1416,6 +1441,7 @@ func _cycle_done() -> void:
 		rare_next = true
 		run_merit += BOLD_MERIT
 		bold_won = true
+	_read_mode()
 	_hook("on_cycle_done", [cycle])
 	if state == "end":
 		return
@@ -1461,6 +1487,18 @@ func _after_wave() -> void:
 	Music.prewarm(["win", "lose"])   # behind the panel, not in the fight
 	state = "quiz"
 	_open_quiz()
+
+
+## The play mode, asked anew between waves: what follows a wave (quiz or not, cards to read) is already the new one.
+func _read_mode() -> void:
+	learn = Learn.on(args)
+	if learn:
+		return
+	plain_waves = true
+	held_cards.clear()
+	if secrets != null:
+		secrets.queue_free()
+		secrets = null
 
 
 ## Endless mode: pay for the wave, heal a little, a quiz every third wave and a card after every wave.
@@ -3272,7 +3310,7 @@ func _first_event(ev: String) -> void:
 	if hints.has(ev):
 		var h: Dictionary = hints[ev]
 		if h.has("tip"):
-			Fx.main.toast(Loc.t("tip") + ": " + Loc.pick(h["tip"]), UI.GREEN)
+			Fx.main.toast((Loc.t("tip") + ": " if learn else "") + Loc.pick(h["tip"]), UI.GREEN)  # says how it really ended
 		if h.has("codex"):
 			Save.unlock_codex(str(h["codex"]))
 
@@ -4513,9 +4551,13 @@ func _show_boss_kind() -> void:
 ## The lines of one bark key in the order they are said. A line with "after": <episode id> is hidden until that
 ## episode is done, then comes before the others.
 func _bark_lines(key: String) -> Array:
+	if not learn and not PLAY_BARKS.has(key):
+		return []
 	var first: Array = []
 	var rest: Array = []
 	for b: Dictionary in (ep.get("barks", {}) as Dictionary).get(key, []):
+		if not learn and PLAY_TIDE.has(key) and str(b.get("who", "")) == "ong_su":
+			continue
 		if not b.has("after"):
 			rest.append(b)
 		elif Save.episode_done(str(b["after"])):
@@ -4602,6 +4644,29 @@ func _open_pause() -> void:
 			UI.selected(hb, helper))
 		right.add_child(hb)
 	right.add_child(_pause_controls())
+	var pair: Array[Button] = []  # just play | play and learn
+	if Learn.locked(args):
+		vb.add_child(UI.label(Loc.t("learn_locked"), UI.T_CAPTION, UI.INK_SOFT))
+	elif not short and not boss_only:  # those have no next wave
+		var mode_row := HBoxContainer.new()
+		mode_row.add_theme_constant_override("separation", UI.S3)
+		vb.add_child(mode_row)
+		var words := VBoxContainer.new()
+		words.add_theme_constant_override("separation", 0)
+		words.alignment = BoxContainer.ALIGNMENT_CENTER
+		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		words.add_child(UI.label(Loc.t("learn_set"), UI.T_BODY))
+		words.add_child(UI.label(Loc.t("learn_pause_note"), UI.T_CAPTION, UI.INK_SOFT))
+		mode_row.add_child(words)
+		for on: bool in [false, true]:
+			var b := UI.button(Loc.t("learn_study" if on else "learn_play"), func():
+				Learn.set_on(on)
+				UI.selected(pair[0], not on)
+				UI.selected(pair[1], on))
+			b.custom_minimum_size.x = b.get_combined_minimum_size().x + 24.0 + UI.S2  # room for the tick: nothing moves
+			UI.selected(b, on == Learn.on(args))
+			pair.append(b)
+			mode_row.add_child(b)
 	var ring: Array[Control] = []  # up / down walk the left column, then the right one, and round again
 	for b: Control in left.get_children() + right.find_children("*", "HSlider", true, false) + right.find_children("*", "Button", false, false):
 		ring.append(b)
@@ -4620,6 +4685,14 @@ func _open_pause() -> void:
 	for i in ring.size():
 		ring[i].focus_neighbor_bottom = ring[i].get_path_to(ring[(i + 1) % ring.size()])
 		ring[i].focus_neighbor_top = ring[i].get_path_to(ring[i - 1])
+	if not pair.is_empty():  # one more stop below the columns; left / right walk along the two blocks
+		pair[0].focus_neighbor_right = pair[0].get_path_to(pair[1])
+		pair[1].focus_neighbor_left = pair[1].get_path_to(pair[0])
+		for b: Button in pair:
+			b.focus_neighbor_top = b.get_path_to(ring[-1])
+			b.focus_neighbor_bottom = b.get_path_to(ring[0])
+		ring[-1].focus_neighbor_bottom = ring[-1].get_path_to(pair[0])
+		ring[0].focus_neighbor_top = ring[0].get_path_to(pair[0])
 	modal = m
 	_pause_menu = m
 	resume_btn.grab_focus()  # without a focused button a gamepad cannot move in the menu
@@ -4760,6 +4833,13 @@ func _pause_controls() -> PanelContainer:
 
 func _open_quiz() -> void:
 	var qs: Array = Data.questions_for(str(ep["id"]))
+	if not learn:
+		if not qs.is_empty():
+			_gift = Learn.wave_gift()
+			player.hp = minf(player.max_hp, player.hp + float(_gift["hp"]))
+			run_merit += int(_gift["merit"])
+		_open_upgrades()
+		return
 	var qlog: Array = Save.get_v("qlog", [])
 	var seen: Array = qlog.map(func(x): return x["q"])
 	var last_ok := {}
@@ -4798,8 +4878,16 @@ func _open_quiz() -> void:
 	modal = panel
 	if bot:
 		get_tree().create_timer(0.4).timeout.connect(func():
-			panel._pick(int(q["answer"]))
+			panel._pick(int(q["answer"]) if _bot_knows() else (int(q["answer"]) + 1) % (q["choices"] as Array).size())
 			get_tree().create_timer(0.3).timeout.connect(func(): panel.closed.emit()))
+
+
+## Bot / QA: --quiz-right=0.6 answers that share of the quizzes right, as learn.gd assumes; without it, all of them.
+func _bot_knows() -> bool:
+	for a in OS.get_cmdline_user_args():
+		if str(a).begins_with("--quiz-right="):
+			return randf() < float(str(a).get_slice("=", 1))
+	return true
 
 
 func _open_upgrades() -> void:
@@ -4902,12 +4990,14 @@ func _end_run(win: bool) -> void:
 		_end_short(win)
 		return
 	_adapt_record(win)
+	bonus = win and side != null and side.has_method("done") and bool(side.done())
+	var third := {"quiz_right": quiz_right, "quiz_total": quiz_total, "bonus": bonus, "best_combo": best_combo, "learn": not plain_waves and Learn.on(args)}
 	var stars := 0
 	if win:
 		stars = 1
 		if player.hp >= player.max_hp * 0.5:
 			stars += 1
-		if quiz_total > 0 and float(quiz_right) / float(quiz_total) >= 0.66:
+		if Goals.third_star(third):  # a battle fought partly in each mode may earn it either way
 			stars += 1
 		Save.set_v("wins", int(Save.get_v("wins", 0)) + 1)
 		Save.mark_done(str(ep["id"]), stars)
@@ -4915,7 +5005,6 @@ func _end_run(win: bool) -> void:
 		Save.set_v("deaths", int(Save.get_v("deaths", 0)) + 1)
 	Journal.touch("battle")  # a lost battle is still a day of learning
 	Save.set_v("kills", int(Save.get_v("kills", 0)) + kills)
-	bonus = win and side != null and side.has_method("done") and bool(side.done())
 	if bonus:
 		run_merit += 15
 	var gain := int(round(float(run_merit) * (1.0 if win else 0.6)))
@@ -4932,14 +5021,12 @@ func _end_run(win: bool) -> void:
 		"quiz_right": quiz_right, "quiz_total": quiz_total, "time": int(time_total), "upgrades": taken, "scrolls": scrolls_read, "missed": missed_q,
 		"hp_frac": clampf(player.hp / maxf(player.max_hp, 1.0), 0.0, 1.0), "cause": "" if win else _lose_cause(),
 		"boss_hp_frac": _boss_hp_frac(), "best_combo": best_combo, "perfect_dodges": perfect_dodges, "coop": coop != null,
-		"helper": helper, "bonus": bonus, "side": (side.title() if side != null and side.has_method("title") else ""), "formation": briefing_choice}
+		"helper": helper, "bonus": bonus, "side": (side.title() if side != null and side.has_method("title") else ""), "formation": briefing_choice,
+		"learn": Learn.on(args), "third": Goals.third_star(third)}
 	if bot:
 		print("BOT bonus=%s side=%s" % [bonus, res["side"]])
 	var go := func():
-		if win:
-			Fx.goto("story", {"episode": ep["id"], "beats": "outro", "then": "results", "results": res})
-		else:
-			Fx.goto("results", res)
+		Learn.finish(res, args)
 	if win and bool(_boss_q("hold_end", false, [go])):
 		return  # the boss module holds the moment and calls go() itself
 	get_tree().create_timer(1.6).timeout.connect(go)

@@ -1,0 +1,17 @@
+{
+ "ft_look": {"vi": "Thuyền họ to quá. Bắn thử xem!", "en": "Their ship is huge. Try an arrow!"},
+ "ft_bounce": {"vi": "Tên bật ra hết! Chèo đi, nhử nó!", "en": "Arrows bounce off! Row, lure it!"},
+ "ft_lure": {"vi": "Chèo đi, nhử nó theo mình!", "en": "Row away, make it follow us!"},
+ "ft_bump": {"vi": "Ối! Né mũi thuyền nhé!", "en": "Ouch! Stay clear of its bow!"},
+ "ft_glide": {"vi": "Nó lướt qua cọc! Nước còn sâu quá.", "en": "Right over the stakes! Water's too deep."},
+ "ft_hush": {"vi": "Suỵt... nước đang rút.", "en": "Shh... the water is falling."},
+ "ft_low": {"vi": "Cọc nhô lên rồi! Nhử nó lại!", "en": "The stakes are showing! Lure it back!"},
+ "ft_again": {"vi": "Ối! Nước lên lại. Thử nữa nhé!", "en": "Ouch! Water's back up. Try again!"},
+ "ft_stuck": {"vi": "Mắc cọc rồi! Bắn đi!", "en": "It's caught! Shoot now!"},
+ "ft_broke": {"vi": "Thuyền vỡ rồi!", "en": "It broke apart!"},
+ "ft_page_title": {"vi": "Bạch Đằng, 938", "en": "Bach Dang, 938"},
+ "ft_page_true": {"vi": "Ngô Quyền giấu cọc dưới nước, chờ triều rút mới đánh.", "en": "Ngo Quyen hid stakes under the water and waited for the tide to fall before he struck."},
+ "ft_page_fiction": {"vi": "Hà, bức tranh và trận nhỏ này do game dựng.", "en": "Ha, the picture and this small fight were made for the game."},
+ "ft_page_ask": {"vi": "Cọc năm ấy giờ còn ở đâu?", "en": "Where are those stakes now?"},
+ "ft_fight": {"vi": "Vào trận", "en": "To battle"}
+}

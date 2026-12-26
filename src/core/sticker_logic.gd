@@ -1,10 +1,11 @@
 extends RefCounted
-## Sticker book rules. Pure functions only (no autoloads): preload or load this file.
+## Sticker book rules. Pure functions; only catalog() looks at the play mode (learn.gd). Preload or load this file.
 ## A sticker: {id, need, n, art, shape}. `art` is a file in assets/art; "" means `shape` is drawn by code.
 ## Episode stickers are {id: "ep_<episode id>", need: "ep", ep: <episode id>, art: card art}.
 ## Save keys: "stickers_got" (ids already earned; they stay, even if a streak later breaks) and
 ## "stickers_placed" (strings "<id>@<x>@<y>", x / y = 0..1000 on the picture; later = on top).
 
+const Learn := preload("res://src/core/learn.gd")
 const GOT_KEY := "stickers_got"
 const PLACED_KEY := "stickers_placed"
 const MAX_PLACED := 60
@@ -21,12 +22,19 @@ const DEFS: Array = [
 	["lantern", "season", 1, "", "lantern"], ["blossom", "season", 3, "", "blossom"],
 ]
 
+## "Chơi thôi": days with a battle that earn the stickers which otherwise need the daily or holiday questions.
+const PLAY_DAYS := {"sun": 1, "bamboo": 3, "lantern": 5, "blossom": 7}
+
 
 ## Every sticker in book order. `episodes`: [{id, art: {card}}] as in Data.episodes.
 static func catalog(episodes: Array = []) -> Array:
 	var out: Array = []
+	var play := not Learn.on()
 	for d: Array in DEFS:
-		out.append({"id": d[0], "need": d[1], "n": d[2], "art": d[3], "shape": d[4]})
+		var s := {"id": d[0], "need": d[1], "n": d[2], "art": d[3], "shape": d[4]}
+		if play and PLAY_DAYS.has(d[0]):
+			s.merge({"need": "days", "n": PLAY_DAYS[d[0]], "or": s.duplicate()}, true)  # the first way still counts
+		out.append(s)
 	for ep: Dictionary in episodes:
 		var card := str((ep.get("art", {}) as Dictionary).get("card", ""))
 		var id := str(ep.get("id", ""))
@@ -63,6 +71,9 @@ static func meets(s: Dictionary, save: Dictionary) -> bool:
 			return maxi(_num(save.get("daily_total")), _num(save.get("daily_streak"))) >= n
 		"streak":
 			return _num(save.get("daily_streak")) >= n
+		"days":
+			var days := _dict(_dict(save.get("journal")).get("days")).values()
+			return meets(s["or"], save) or days.filter(func(e): return _dict(e).has("battle")).size() >= n
 		"season":
 			var a: Variant = save.get("seasons_done")
 			return a is Array and (a as Array).size() >= n

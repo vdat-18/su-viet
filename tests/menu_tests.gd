@@ -27,7 +27,7 @@ func _initialize() -> void:
 	var saved_path: String = str(_save.path)
 	var saved_lang: String = str(_loc.lang)
 	_save.path = "user://_menu_tests_save.json"
-	var tests: Array[Callable] = [test_layout, test_no_shade_one_red, test_language, test_progress_line, test_opening, test_new_rank, test_reduced, test_plain, test_focus_links, test_safe_area]
+	var tests: Array[Callable] = [test_layout, test_no_shade_one_red, test_language, test_progress_line, test_opening, test_new_rank, test_reduced, test_plain, test_focus_links, test_safe_area, test_mode_tag, test_mode_sheet, test_mode_notice, test_mode_locked]
 	for t in tests:
 		_fresh()
 		var errs: Array = await t.call()
@@ -305,4 +305,125 @@ func test_safe_area() -> Array:
 			if r.position.x < 119.0 or r.end.x > size.x - 119.0 or r.end.y > size.y - 20.0:
 				e.append("%d: %s %s" % [size.x, n, r])
 		await _close(m)
+	return e
+
+
+# ---- the two ways to play (docs/ui/17-hai-che-do.md) ----
+
+func _choices(m: Control) -> Array:
+	var row := _part(m, "Choices")
+	return row.get_children() if row != null else []
+
+
+func test_mode_tag() -> Array:
+	var e: Array = []
+	for lang: String in ["vi", "en"]:
+		for on: bool in [true, false]:
+			for pct: int in [100, 130]:
+				_fresh()
+				_full()
+				_loc.lang = lang
+				_save.d["learn"] = on
+				_save.d["learn_seen"] = true
+				_save.d["text_scale"] = pct
+				var m := await _open(SIZES[0])
+				var tag := _part(m, "ModeTag") as Button
+				if not tag.text.contains(_loc.t("learn_study" if on else "learn_play")):
+					e.append("tag says '%s'" % tag.text)
+				if tag.size.y < 56.0 or _rect(tag).intersects(_rect(_part(m, "Play"))) or _rect(tag).intersects(_rect(_part(m, "Utilities"))):
+					e.append("%s %d: tag at %s" % [lang, pct, _rect(tag)])
+				if _part(m, "Play").find_valid_focus_neighbor(SIDE_TOP) != tag or tag.find_valid_focus_neighbor(SIDE_BOTTOM) != _part(m, "Play"):
+					e.append("the keyboard does not reach the tag")
+				await _close(m)
+	return e
+
+
+func test_mode_sheet() -> Array:
+	var e: Array = []
+	_save.d["learn_seen"] = true
+	for pct: int in [100, 130]:
+		_save.d["text_scale"] = pct
+		_save.d["learn"] = true
+		var m := await _open(SIZES[0])
+		var tag := _part(m, "ModeTag") as Button
+		tag.pressed.emit()
+		await process_frame
+		await process_frame
+		var c := _choices(m)
+		if c.size() != 2:
+			return ["%d cards" % c.size()]
+		if not is_equal_approx(c[0].size.x, c[1].size.x) or not is_equal_approx(c[0].size.y, c[1].size.y):
+			e.append("the two cards are not equal: %s %s" % [c[0].size, c[1].size])
+		for b: Button in c:
+			if not Rect2(Vector2.ZERO, Vector2(SIZES[0])).encloses(_rect(b)):
+				e.append("card off screen")
+			if (b.get_node("Sub") as Label).get_line_count() > 2:
+				e.append("cut text")
+		if m.get_viewport().gui_get_focus_owner() != c[1]:
+			e.append("the current mode has no focus")
+		if c[0].find_valid_focus_neighbor(SIDE_RIGHT) != c[1] or c[1].find_valid_focus_neighbor(SIDE_BOTTOM) != c[1]:
+			e.append("arrows leave the sheet")
+		var esc := InputEventAction.new()
+		esc.action = "ui_cancel"
+		esc.pressed = true
+		_part(m, "ModeSheet")._input(esc)
+		await process_frame
+		if _part(m, "ModeSheet") != null or m.get_viewport().gui_get_focus_owner() != tag or _save.d["learn"] != true:
+			e.append("Esc does not just close the sheet")
+		tag.pressed.emit()
+		(_choices(m)[0] as Button).pressed.emit()
+		await process_frame
+		if _save.d["learn"] != false or _part(m, "ModeSheet") != null:
+			e.append("just play was not chosen")
+		await _close(m)
+	return e
+
+
+## Told once, after the opening; it keeps the mode unless the player says otherwise.
+func test_mode_notice() -> Array:
+	var e: Array = []
+	for pick: String in ["Keep", "Try"]:
+		_fresh()
+		_save.d["runs"] = 3
+		var m := await _open(SIZES[0])
+		if _part(m, "ModeSheet") != null:
+			e.append("the notice does not wait for the opening")
+		await create_timer(1.1).timeout
+		var b := _part(m, pick) as Button
+		if b == null:
+			return ["no notice"]
+		b.pressed.emit()
+		if _part(m, "ModeSheet") == null or _save.d.get("learn_seen", false):
+			e.append("a press meant for the screen below answered the notice")
+		await create_timer(0.4).timeout
+		b.pressed.emit()
+		await process_frame
+		if _save.d.get("learn", true) != (pick == "Keep") or _save.d.get("learn_seen") != true or _part(m, "ModeSheet") != null:
+			e.append(pick + ": wrong mode kept")
+		await _close(m)
+		m = await _open(SIZES[0])
+		await create_timer(1.1).timeout
+		if _part(m, "ModeSheet") != null:
+			e.append("told twice")
+		await _close(m)
+	return e
+
+
+func test_mode_locked() -> Array:
+	var e: Array = []
+	_save.d["runs"] = 3
+	_save.d["learn"] = false
+	_save.d["class_code"] = "ABC"
+	var m := await _open(SIZES[0])
+	var tag := _part(m, "ModeTag") as Button
+	if not tag.text.contains(_loc.t("learn_study")):
+		e.append("a class plays '%s'" % tag.text)
+	tag.pressed.emit()
+	var c := _choices(m)
+	if c.size() != 1:
+		e.append("the mode can be changed in a class")
+	(c[0] as Button).pressed.emit()
+	if _save.d["learn"] != false or _save.d.get("learn_seen", false):
+		e.append("the choice from before the class is lost")
+	await _close(m)
 	return e

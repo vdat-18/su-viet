@@ -4,6 +4,16 @@ extends SceneTree
 
 const SIZES := [Vector2i(1280, 720), Vector2i(1558, 720)]
 
+
+## Stands in for main.gd: remembers where a button wanted to go.
+class FakeMain extends Node:
+	var ui: Control
+	var current: Node
+	var went: Array = []
+
+	func goto(scene: String, a: Dictionary = {}) -> void:
+		went.append([scene, a.duplicate(true)])
+
 var _save: Node
 var _loc: Node
 var _data: Node
@@ -21,7 +31,7 @@ func _initialize() -> void:
 	var saved: Dictionary = (_save.d as Dictionary).duplicate(true)
 	var saved_path := str(_save.path)
 	_save.path = "user://_timeline_cards_tests_save.json"
-	for t: Callable in [t_selected_card, t_seal_and_locked, t_layout, t_era_words, t_no_motion]:
+	for t: Callable in [t_selected_card, t_seal_and_locked, t_layout, t_era_words, t_no_motion, t_two_modes, t_layout_just_play]:
 		_save.d = _save._defaults()
 		_save.set_v("voice", false)
 		_loc.lang = "vi"
@@ -166,6 +176,50 @@ func t_era_words() -> Array:
 						e.append("%s %d%%: '%s' is %.0f wide in %.0f" % [lang, scale, word, w, l.size.x])
 			await _close(t)
 	return e
+
+
+## The red button follows the mode; in just play the story is one quiet button away.
+func t_two_modes() -> Array:
+	var e: Array = []
+	var fx := root.get_node("Fx")
+	var was: Variant = fx.main
+	var main := FakeMain.new()
+	root.add_child(main)
+	fx.main = main
+	var id := str(_data.episodes[0]["id"])
+	var story := ["story", {"episode": id, "beats": "intro", "then": "run"}]
+	for learn: bool in [true, false]:
+		_save.set_v("learn", learn)
+		var t := await _open()
+		main.went = []
+		var texts := {}
+		for b: Button in t._detail.find_children("*", "Button", true, false):
+			texts[b.text] = b
+		var play: Button = texts.get(_loc.t("btn_story_play" if learn else "jr_play"))
+		var hear := t._detail.find_child("HearStory", true, false) as Button
+		if texts.size() != 3 or play == null or not texts.has(_loc.t("btn_watch")):
+			e.append("learn %s: buttons %s" % [learn, texts.keys()])
+		if (hear == null) != learn or texts.has(_loc.t("btn_skip_story")) != learn:
+			e.append("learn %s: wrong story buttons %s" % [learn, texts.keys()])
+		if play != null:
+			play.pressed.emit()
+			var to: Array = story if learn else ["run", {"episode": id}]
+			if main.went != [to]:
+				e.append("learn %s: Play went to %s" % [learn, main.went])
+		if hear != null:
+			main.went = []
+			hear.pressed.emit()
+			if main.went != [story]:
+				e.append("Hear the story went to %s" % [main.went])
+		await _close(t)
+	fx.main = was
+	main.free()
+	return e
+
+
+func t_layout_just_play() -> Array:
+	_save.set_v("learn", false)
+	return await t_layout()
 
 
 func t_no_motion() -> Array:

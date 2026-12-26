@@ -6,6 +6,7 @@ const SCENES := {
 	"timeline": "res://src/ui/timeline.gd",
 	"story": "res://src/ui/story.gd",
 	"run": "res://src/game/run.gd",
+	"first_tide": "res://src/game/first_tide.gd",
 	"results": "res://src/ui/results.gd",
 	"mastery": "res://src/ui/mastery.gd",
 	"codex": "res://src/ui/codex.gd",

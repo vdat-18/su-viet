@@ -12,6 +12,16 @@ var _scr: GDScript
 var _view: SubViewport
 
 
+## Stands in for main.gd: remembers where a button wanted to go.
+class FakeMain extends Node:
+	var ui: Control
+	var current: Node
+	var went: Array = []
+
+	func goto(scene: String, a: Dictionary = {}) -> void:
+		went.append([scene, a.duplicate(true)])
+
+
 func _check(ok: bool, what: String) -> void:
 	if ok:
 		_pass += 1
@@ -36,7 +46,9 @@ func _initialize() -> void:
 	await _t_skip()
 	await _t_reduced()
 	await _t_asked()
+	await _t_two_modes()
 	await _t_fits()
+	await _t_fits(false)
 	_save.d = saved
 	_save.path = saved_path
 	print("---- %d passed, %d failed" % [_pass, _fail])
@@ -228,20 +240,55 @@ func _t_asked() -> void:
 	_save.path = "user://journey_map_test.json"
 
 
+## The red button follows the mode; in just play the story is one quiet button away.
+func _t_two_modes() -> void:
+	var fx := root.get_node("Fx")
+	var was: Variant = fx.main
+	var main := FakeMain.new()
+	root.add_child(main)
+	fx.main = main
+	for learn: bool in [true, false]:
+		_forget()
+		_reset(2)
+		_save.set_v("learn", learn)
+		var j := await _open()
+		for i in [2, 0]:  # the next lesson, a finished one
+			j._select(i, true)
+			var id := str(_data.episodes[i]["id"])
+			var story := ["story", {"episode": id, "beats": "intro", "then": "run"}]
+			var to: Array = story if learn else ["run", {"episode": id}]
+			main.went = []
+			_button(j, _loc.t("jr_replay" if i == 0 else "jr_play")).pressed.emit()
+			_check(main.went == [to], "learn %s, lesson %d: Play went to %s" % [learn, i + 1, main.went])
+			var hear := _button(j, _loc.t("learn_hear"))
+			_check((hear == null) == learn, "learn %s, lesson %d: 'Hear the story' only in just play" % [learn, i + 1])
+			if hear != null:
+				main.went = []
+				hear.pressed.emit()
+				_check(main.went == [story], "Hear the story went to %s" % [main.went])
+		_check(_button(j, _loc.t("jr_goto_next") % 3) != null, "learn %s: the way to the next lesson is still there" % learn)
+		j._select(5, true)
+		_check(_button(j, _loc.t("learn_hear")) == null, "a locked lesson has no story button")
+		await _close()
+	fx.main = was
+	main.free()
+
+
 ## Every lesson's sheet fits its height, and every plate its text, in both languages and at the largest text size.
-func _t_fits() -> void:
+func _t_fits(learn := true) -> void:
 	for cfg: Array in [["vi", 100, false], ["en", 115, false], ["vi", 130, false], ["en", 130, false], ["en", 130, true]]:
 		for width: int in [1280, 1558]:
 			for full: bool in [false, true]:
 				_forget()
 				_reset(_data.episodes.size() - 1 if full else 3)
 				_loc.lang = cfg[0]
+				_save.set_v("learn", learn)
 				_save.set_v("text_scale", cfg[1])
 				_save.set_v("dyslexia", cfg[2])
 				for ep: Dictionary in _data.episodes:
 					_save.d["seals"] = _save.d.get("seals", {})
 					_save.d["seals"][str(ep["id"])] = {"best_diff": "hard", "side": true, "best_time": 1221}
-				var tag := "%s %d%% %d%s" % [cfg[0], cfg[1], width, " easy-read" if cfg[2] else ""]
+				var tag := "%s %d%% %d%s" % [cfg[0], cfg[1], width, (" easy-read" if cfg[2] else "") + ("" if learn else " just play")]
 				var j := await _open({}, width)
 				var tall := 0.0
 				var broad := 0.0

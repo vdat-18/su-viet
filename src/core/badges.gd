@@ -5,6 +5,9 @@ extends RefCounted
 
 const STRINGS := "res://src/data/ui/album.json"
 const SEEN_KEY := "badges"
+const Learn := preload("res://src/core/learn.gd")
+## Need quiz answers: left out in "Chơi thôi" unless already earned (a holiday event ends with a question too).
+const QUIZ_IDS := ["quiz10", "quiz50", "streak5", "comeback", "festival", "festival3"]
 ## [id, goal]. Names and descriptions are "badge_<id>" / "badge_<id>_d" in album.json.
 const DEFS: Array = [
 	["first_card", 1], ["cards25", 25], ["cards100", 100], ["cards_all", 0],
@@ -32,11 +35,14 @@ static func all() -> Array:
 	var s := _stats()
 	var seen: Array = Save.get_v(SEEN_KEY, [])
 	var out: Array = []
+	var play := not Learn.on()
 	for def in DEFS:
 		var id: String = def[0]
 		var goal: int = def[1] if def[1] > 0 else maxi(1, Data.codex.size())
 		var have := mini(int(s.get(id, 0)), goal)
 		var earned := have >= goal or seen.has(id)
+		if play and not earned and QUIZ_IDS.has(id):
+			continue
 		out.append({"id": id, "have": goal if earned else have, "goal": goal, "earned": earned})
 	return out
 

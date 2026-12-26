@@ -1,7 +1,7 @@
 extends Control
 ## Hub for everything beyond "play", laid out as a print stall (docs/ui/04-hub-kham-pha.md): today's pick and the recent
 ## activities, twelve favourites in three colour columns, then eight picture shelves that open in place.
-## Learn = jade, play = red, discover = indigo everywhere. The parts are built in hub_parts.gd.
+## Learn = jade, play = red, discover = indigo everywhere; "Chơi thôi" puts play first and learn last. The parts are built in hub_parts.gd.
 ## Args: back, more (bool: come back to the shelf that was open), open (shelf id), find (search text to start with).
 
 var args: Dictionary = {}
@@ -9,6 +9,7 @@ var args: Dictionary = {}
 const Features := preload("res://src/core/features.gd")
 const EL := preload("res://src/core/explore_logic.gd")
 const HP := preload("res://src/ui/hub_parts.gd")
+const Learn := preload("res://src/core/learn.gd")
 const SCHOOL_ROUTES := ["grade", "classroom", "teacher", "classquiz"]
 const WIDE := 1500.0  # canvas width from which phones get bigger pictures and two recent columns
 const EDGE := 6       # room for focus rings inside the scroll clip
@@ -49,6 +50,8 @@ var _entries: Array = []
 var _tones := {}     # route -> tone
 var _tried: Array = []
 var _wide := false
+var _learn := true   # the mode (learn.gd): order of colours and shelves, and where today's pick comes from
+var _cols: Array = COLUMNS
 var _stamp := ""     # route that gets the seal in this build
 var _seal: Control
 var _total_label: Label
@@ -67,6 +70,8 @@ func _ready() -> void:
 		_group = args["open"]
 		_open = true
 	_wide = get_viewport_rect().size.x >= WIDE
+	_learn = Learn.on(args)
+	_cols = EL.columns(COLUMNS, _learn)
 	_entries = _all_entries()
 	_tones = EL.tone_map(MAIN, MORE)
 	_tried = EL.mark_tried(Save.get_v(EL.TRIED_KEY, []), "")
@@ -145,7 +150,7 @@ func _pinned_row() -> Control:
 	_find.add_child(glass)
 	_find.text_changed.connect(_on_find)
 	row.add_child(_find)
-	for c: Array in [["", "hub_f_all"]] + COLUMNS:
+	for c: Array in [["", "hub_f_all"]] + _cols:
 		var tone: String = c[0]
 		var chip: Button = HP.chip(HP.TONE_ICONS.get(tone, ""), Loc.t(c[1]), tone, _set_tone.bind(tone), tone == _tone)
 		chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -172,7 +177,10 @@ func _build() -> void:
 
 ## Today's pick with the newest activities beside it.
 func _today_row() -> void:
-	var item: Dictionary = EL.featured(_entries.filter(_in_tone), load("res://src/core/picker_logic.gd").catalog(),
+	var from := _entries.filter(_in_tone)
+	if not _learn and _tone in ["", "red"]:
+		from = EL.play_pool(from)
+	var item: Dictionary = EL.featured(from, load("res://src/core/picker_logic.gd").catalog(),
 		load("res://src/core/srs.gd").day_number(), _tried)
 	var rec: Array = EL.recent_entries(Save.get_v(EL.RECENT_KEY, []), _entries)
 	var row := HBoxContainer.new()
@@ -206,7 +214,7 @@ func _today_row() -> void:
 
 ## Three colour columns of four tiles; a filter leaves one colour in two columns.
 func _favourites() -> void:
-	var cols := COLUMNS.filter(func(c: Array) -> bool: return _tone == "" or c[0] == _tone)
+	var cols := _cols.filter(func(c: Array) -> bool: return _tone == "" or c[0] == _tone)
 	var grid: GridContainer
 	if cols.size() == 1:
 		_browse.add_child(HP.column_head(Loc.t(cols[0][1]), _tone))
@@ -237,7 +245,7 @@ func _favourites() -> void:
 
 ## Eight picture cards in pairs; the tray of an open one sits right under its pair.
 func _shelves() -> void:
-	var ids: Array = EL.shelf_ids().filter(func(id: String) -> bool:
+	var ids: Array = EL.shelf_ids(_learn).filter(func(id: String) -> bool:
 		return (_tone == "" or EL.TONES[id] == _tone) and not _shelf_entries(id).is_empty())
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", UI.S3)

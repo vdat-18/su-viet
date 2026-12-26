@@ -39,7 +39,7 @@ const LATER := [
 	["res://src/core/didyouknow.gd", 40], ["res://src/ui/results.gd", 250], ["res://src/ui/certificate.gd", 70],
 	["res://src/ui/title_scene.gd", 70], ["res://src/ui/menu.gd", 200], ["res://src/ui/timeline.gd", 201],
 	["res://src/ui/journey.gd", 254], ["res://src/core/explore_logic.gd", 80], ["res://src/ui/explore.gd", 120],
-	["res://src/core/transfer.gd", 130], ["res://src/ui/settings.gd", 130],
+	["res://src/core/transfer.gd", 130], ["res://src/ui/settings.gd", 130], ["res://src/game/first_tide.gd", 60],
 ]
 ## From the end of a battle to the results: run.gd takes one a frame while the fallen are still in view. story.gd plays
 ## the closing scene after a win.

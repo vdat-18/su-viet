@@ -2,6 +2,7 @@ extends Control
 ## The history timeline: one card per episode, in chronological order.
 
 const THUMBS := preload("res://src/ui/thumbs.gd")
+const LEARN := preload("res://src/core/learn.gd")
 
 var args: Dictionary = {}
 var _detail: PanelContainer
@@ -508,11 +509,18 @@ func _select(ep: Dictionary) -> void:
 		btns.add_theme_constant_override("h_separation", 12)
 		btns.add_theme_constant_override("v_separation", 10)
 		side.add_child(btns)
-		var play := UI.primary(UI.button_icon("play", Loc.t("btn_story_play"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "run"}), Vector2(210, 56)))
+		var learn := LEARN.on(args)
+		var play := UI.primary(UI.button_icon("play", Loc.t("btn_story_play" if learn else "jr_play"), func(): LEARN.start(str(ep["id"]), args), Vector2(210, 56)))
 		btns.add_child(play)
 		if first:  # Enter or gamepad A starts the lesson straight away
 			play.grab_focus()
-		btns.add_child(UI.button(Loc.t("btn_skip_story"), func(): Fx.goto("run", {"episode": ep["id"]}), Vector2(150, 56)))
+		if learn:
+			btns.add_child(UI.button(Loc.t("btn_skip_story"), func(): Fx.goto("run", {"episode": ep["id"]}), Vector2(150, 56)))
+		else:  # Play goes straight to battle; the story stays one quiet button away
+			var to := LEARN.story_route(str(ep["id"]))
+			var hear := UI.quiet(UI.button(Loc.t("learn_hear"), func(): Fx.goto(to[0], to[1]), Vector2(150, 56)))
+			hear.name = "HearStory"
+			btns.add_child(hear)
 		btns.add_child(UI.quiet(UI.button(Loc.t("btn_watch"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "watch"}), Vector2(150, 56))))
 	else:
 		var why := HBoxContainer.new()

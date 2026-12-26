@@ -12,6 +12,7 @@ extends RefCounted
 ## All logic takes an optional save dictionary (`sv`, default = the live Save) so it can be unit tested.
 
 const SRS := preload("res://src/core/srs.gd")
+const Learn := preload("res://src/core/learn.gd")
 const KEY := "journal"
 const MAX_DAYS := 400
 ## Stamp priority = order here (the first kind a day has gives the stamp its picture).
@@ -156,29 +157,31 @@ static func week_start(day: int) -> int:
 	return day - weekday(day)
 
 
-## {days: revising days so far, cards: new cards read, eps: episodes passed} for the week of `day`.
+## {days: revising days so far (in "Chơi thôi" days with a battle count too), cards: new cards read, eps: episodes passed} for the week of `day`.
 static func week_progress(day: int, sv: Variant = null) -> Dictionary:
 	var e := entries(sv)
 	var start := week_start(day)
 	var out := {"days": 0, "cards": 0, "eps": 0}
+	var kinds := REVISE if Learn.on({}, sv) else REVISE + ["battle"]
 	for d in range(start, start + 7):
 		if not e.has(d):
 			continue
 		var en: Dictionary = e[d]
-		if REVISE.any(func(k): return en.has(k)):
+		if kinds.any(func(k): return en.has(k)):
 			out["days"] += 1
 		out["cards"] += int(en.get("card", 0))
 		out["eps"] += int(en.get("ep", 0))
 	return out
 
 
+## In "Chơi thôi" the first goal is "play_days", which battles fill, instead of "days" (revising).
 ## Goals of the week: [{id, have (capped at goal), goal, done}] in a fixed order.
 static func week_goals(day: int, sv: Variant = null) -> Array:
 	var p := week_progress(day, sv)
 	var out: Array = []
 	for g in [["days", GOAL_DAYS], ["cards", GOAL_CARDS], ["eps", GOAL_EPS]]:
 		var have := int(p[g[0]])
-		out.append({"id": g[0], "have": mini(have, int(g[1])), "goal": int(g[1]), "done": have >= int(g[1])})
+		out.append({"id": "play_days" if g[0] == "days" and not Learn.on({}, sv) else g[0], "have": mini(have, int(g[1])), "goal": int(g[1]), "done": have >= int(g[1])})
 	return out
 
 

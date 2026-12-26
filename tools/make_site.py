@@ -1,6 +1,7 @@
 """Build the public static website in build/site/ from the game data and docs.
 
-Pages: index.html (landing, VI first with an EN toggle), teacher.html, privacy.html, credits.html, 404.html,
+Pages: index.html (landing, VI first with an EN toggle), en.html (the same page opened in English, so a shared English link
+has an English preview card), teacher.html, privacy.html, credits.html, 404.html,
 worksheets/index.html and worksheets/<episode>.html (printable A4, answer key on its own page).
 If build/web/ holds a Godot web export it is copied to build/site/play/; otherwise play/ gets a short notice page.
 No cookies, no trackers, no external fonts/scripts: everything is local files.
@@ -35,6 +36,11 @@ STATIC = ROOT / "site"
 DOCS = ROOT / "docs"
 BASE = os.environ.get("SITE_BASE", "/su-viet/")
 SITE_URL = "https://vdat-18.github.io/su-viet/"
+SHARE = "share.jpg"  # 1200x630 link preview (Zalo, Facebook, X ...): the game's title picture, from site/
+SHARE_ALT = {"vi": "Cảnh trong game Sử Việt: thuyền nhỏ trên sông, cọc nhọn nhô lên mặt nước, đoàn thuyền chiến phía xa.",
+             "en": "A scene from the game Sử Việt: a small boat on a river, sharp stakes above the water, a war fleet far away."}
+SITE_DESC = {"vi": "Game hành động miễn phí về lịch sử Việt Nam, có tiếng Việt và tiếng Anh.",
+             "en": "A free action game about Vietnamese history, in Vietnamese and English."}
 
 UI = json.loads((ROOT / "src" / "data" / "ui.json").read_text(encoding="utf-8"))
 KIND_LABEL = {k: UI.get("kind_" + k, {"vi": k, "en": k}) for k in ("true", "legend", "fiction")}
@@ -70,6 +76,12 @@ LANG_JS = """<script>
 // Language toggle without cookies or storage: the choice lives in the URL (#en) and is carried by internal links.
 (function () {
   var root = document.documentElement;
+  // The landing page has two addresses (index.html, en.html) so that a shared link shows a card in its own language.
+  var homeEn = root.getAttribute('data-home') === 'en', isHome = root.hasAttribute('data-home');
+  function setUrl(en) {
+    var url = isHome ? (en ? 'en.html' : 'index.html') : (en ? '#en' : location.pathname + location.search);
+    try { history.replaceState(null, '', url); } catch (e) { /* opened as a local file */ }
+  }
   function apply(en) {
     root.classList.toggle('lang-en', en);
     root.lang = en ? 'en' : 'vi';
@@ -79,11 +91,12 @@ LANG_JS = """<script>
       links[i].setAttribute('href', en ? h + '#en' : h);
     }
   }
-  apply(location.hash === '#en');
+  apply(homeEn || location.hash === '#en');
+  if (isHome && location.hash === '#en') setUrl(true);
   var b = document.getElementById('lang');
   if (b) b.addEventListener('click', function () {
     var en = !root.classList.contains('lang-en');
-    history.replaceState(null, '', en ? '#en' : location.pathname + location.search);
+    setUrl(en);
     apply(en);
   });
 })();
@@ -114,8 +127,30 @@ SCHOOL_SECTION = """<section id="giao-vien">
 """
 
 
-def page(title, body, depth=0, desc=""):
-    """Full HTML page. depth = folder depth below the site root, for relative links."""
+def share_tags(title, desc, lang="vi"):
+    """Open Graph and Twitter card tags. Crawlers need absolute URLs; write() puts the page's own address at @@URL@@."""
+    tags = [("property", "og:type", "website"), ("property", "og:site_name", "Sử Việt"),
+            ("property", "og:title", title), ("property", "og:description", desc),
+            ("property", "og:url", "@@URL@@"),
+            ("property", "og:locale", "en_US" if lang == "en" else "vi_VN"),
+            ("property", "og:locale:alternate", "vi_VN" if lang == "en" else "en_US"),
+            ("property", "og:image", SITE_URL + SHARE), ("property", "og:image:type", "image/jpeg"),
+            ("property", "og:image:width", "1200"), ("property", "og:image:height", "630"),
+            ("property", "og:image:alt", SHARE_ALT[lang]),
+            ("name", "twitter:card", "summary_large_image"), ("name", "twitter:title", title),
+            ("name", "twitter:description", desc), ("name", "twitter:image", SITE_URL + SHARE),
+            ("name", "twitter:image:alt", SHARE_ALT[lang])]
+    return "\n".join('<meta %s="%s" content="%s">' % (k, n, esc(v)) for k, n, v in tags)
+
+
+def page(title, body, depth=0, desc="", lang="vi", home=False):
+    """Full HTML page. depth = folder depth below the site root, for relative links. home = the landing page, which
+    exists once per language (index.html, en.html)."""
+    desc = desc or SITE_DESC[lang]
+    head = share_tags(title, desc, lang)
+    if home:
+        head += ('\n<link rel="canonical" href="@@URL@@">\n<link rel="alternate" hreflang="vi" href="%s">'
+                 '\n<link rel="alternate" hreflang="en" href="%sen.html">' % (SITE_URL, SITE_URL))
     up = "../" * depth
     nav = " ".join([
         link(up + "index.html", bi("Trang chủ", "Home")),
@@ -129,13 +164,14 @@ def page(title, body, depth=0, desc=""):
         link(up + "credits.html", bi("Ghi công và giấy phép", "Credits and licenses")),
     ])
     return """<!DOCTYPE html>
-<html lang="vi">
+<html lang="{lang}"{root}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+{head}
 <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{up}style.css">
 </head>
@@ -155,6 +191,8 @@ def page(title, body, depth=0, desc=""):
 </body>
 </html>
 """.format(title=esc(title), desc=esc(desc), up=up, nav=nav, foot=foot, body=body, js=LANG_JS,
+           lang=lang, head=head,
+           root=(' class="lang-en"' if lang == "en" else "") + (' data-home="%s"' % lang if home else ""),
            lic=bi("Mã nguồn: MIT. Nội dung gốc: CC BY 4.0. Miễn phí, không quảng cáo, không cookie.",
                   "Code: MIT. Original content: CC BY 4.0. Free, no ads, no cookies."))
 
@@ -311,21 +349,40 @@ def eras(episodes):
 
 # ---------- pages ----------
 
+# First sentence of the landing page and of the link preview. Must stay exact: the chronicles credit Ngô Quyền with stakes hidden
+# in the river and an attack at ebb tide (cards c938_stakes, c938_tide); it says nothing about where the stakes are today.
+HOOK = ("Năm 938, Ngô Quyền giấu cọc nhọn dưới sông Bạch Đằng: ông chờ điều gì rồi mới đánh?",
+        "In 938, Ngô Quyền hid sharp stakes under the Bạch Đằng River: what was he waiting for before he struck?")
+
+
 def build_index(episodes):
     n = len(episodes)
+    # The title picture (light: about 100 KB, about 40 KB on a phone); the page also works without Pillow.
     hero_img = ""
-    flagship = next((e for e in episodes if e.get("status") == "flagship"), episodes[0])
-    src = art_file(str(flagship.get("art", {}).get("card", "")))
+    src = art_file("title")
     if src is not None:
         try:
             from PIL import Image
             with Image.open(src) as im:
                 im = im.convert("RGB")
-                im.thumbnail((900, 600))
-                im.save(OUT / "img" / "hero.webp", "WEBP", quality=78)
-            hero_img = '<img src="img/hero.webp" alt="" width="900" height="600">'
-        except Exception:
-            hero_img = ""
+                w, h = im.size
+                im.save(OUT / "img" / "hero.webp", "WEBP", quality=70, method=6)
+                im.resize((640, round(h * 640 / w)), Image.LANCZOS).save(OUT / "img" / "hero_s.webp", "WEBP", quality=66, method=6)
+            hero_img = ('<img src="img/hero.webp" srcset="img/hero_s.webp 640w, img/hero.webp %dw" sizes="(max-width: 720px) 60vw, 660px" '
+                        'alt="" width="%d" height="%d" fetchpriority="high">' % (w, w, h))
+        except Exception as e:
+            print("  (no hero picture: %s)" % e)
+
+    # Real screenshots of the game, one set per language (site/shots/); the hidden language is never downloaded.
+    shots = []
+    for name, vi, en in (
+            ("tide", "Nhử thuyền lớn qua bãi cọc trên sông Bạch Đằng", "Lure the big ship across the stakes on the Bạch Đằng River"),
+            ("land", "Chỉ huy quân giữ thành Cổ Loa", "Lead your troops and hold Cổ Loa citadel"),
+            ("quiz", "Trả lời câu hỏi của Ông Sử giữa trận", "Answer Ông Sử's questions between waves"),
+            ("map", "Đi từng bài theo dòng lịch sử", "Travel through history, one episode at a time")):
+        pics = "".join('<img class="{0}" src="shots/{1}_{0}.webp" alt="{2}" width="720" height="405" loading="lazy">'.format(
+            lg, name, esc(alt)) for lg, alt in (("vi", "Ảnh chụp trong game: " + vi), ("en", "Screenshot from the game: " + en)))
+        shots.append("<figure>%s<figcaption>%s</figcaption></figure>" % (pics, bi(esc(vi), esc(en))))
 
     ep_html = []
     for era, eps in eras(episodes):
@@ -343,13 +400,19 @@ def build_index(episodes):
 
     body = """
 <section class="hero">
-<div>
+<div class="pic">{img}</div>
+<div class="say">
 <h1>Sử Việt</h1>
+<p class="hook">{hook}</p>
 <p class="tagline">{tag}</p>
 <a class="play" href="play/index.html" data-in>{play}</a>
 <p class="small">{play_note}</p>
 </div>
-<div>{img}</div>
+</section>
+
+<section aria-label="{shots_label}">
+<div class="shots">{shots}</div>
+<p class="small shots-note">{shots_note}</p>
 </section>
 
 <section class="cards3">
@@ -365,14 +428,19 @@ def build_index(episodes):
 {eps}
 </section>
 """.format(
-        tag=bi("Game hành động miễn phí về lịch sử Việt Nam, cho mọi người muốn tìm hiểu lịch sử nước nhà. "
-               "Có tiếng Việt và tiếng Anh. Đi qua %d tập, từ thời Hùng Vương đến thời Đổi Mới." % n,
-               "A free action game about Vietnamese history for anyone curious about it, in Vietnamese and English. "
-               "%d episodes, from the Hùng kings to Đổi Mới." % n),
+        hook=bi(*HOOK),
+        shots="\n".join(shots),
+        shots_label="Ảnh trong game / Pictures from the game",
+        shots_note=bi("Ảnh chụp từ game. Chiêu thức và diễn biến từng trận là thiết kế của trò chơi.",
+                      "Pictures from the game. Moves and the course of each battle are game design."),
+        tag=bi("Game hành động miễn phí, đi qua %d tập từ thời Hùng Vương đến thời Đổi Mới. "
+               "Có tiếng Việt và tiếng Anh, cho mọi lứa tuổi." % n,
+               "A free action game: %d episodes from the Hùng kings to Đổi Mới, "
+               "in Vietnamese and English, for all ages." % n),
         play=bi("▶ Chơi ngay", "▶ Play now"),
-        play_note=bi("Chơi trên trình duyệt máy tính hoặc máy tính bảng. Không cần cài đặt, không cần tài khoản. "
+        play_note=bi("Chơi trên trình duyệt máy tính, máy tính bảng hoặc điện thoại. Không cần cài đặt, không cần tài khoản. "
                      "Lần đầu tải hơi lâu.",
-                     "Runs in a computer or tablet browser. No install, no account. The first load takes a moment."),
+                     "Runs in the browser on a computer, tablet or phone. No install, no account. The first load takes a moment."),
         img=hero_img,
         f1h=bi("Nghe truyện, vào trận", "Story, then battle"),
         f1=bi("Mỗi tập có truyện mở đầu, một màn chơi và phần kết. Em có thể chọn chỉ xem truyện.",
@@ -410,8 +478,8 @@ def build_index(episodes):
         eh=bi("Các tập theo dòng thời gian", "Episodes on the timeline"),
         eps="\n".join(ep_html),
     )
-    write("index.html", page("Sử Việt — game lịch sử Việt Nam", body, 0,
-                             "Game miễn phí về lịch sử Việt Nam cho học sinh, có tiếng Việt và tiếng Anh."))
+    write("index.html", page("Sử Việt — game lịch sử Việt Nam", body, 0, HOOK[0] + " " + SITE_DESC["vi"], "vi", True))
+    write("en.html", page("Sử Việt — a game of Vietnamese history", body, 0, HOOK[1] + " " + SITE_DESC["en"], "en", True))
 
 
 def build_doc(md_name, out_name, title):
@@ -603,6 +671,8 @@ HEADERS = """/*
   Content-Type: application/wasm
 /img/*
   Cache-Control: public, max-age=86400
+/shots/*
+  Cache-Control: public, max-age=86400
 """
 
 
@@ -648,6 +718,7 @@ def check_pwa(play):
 def write(rel, text):
     p = OUT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
+    text = text.replace("@@URL@@", SITE_URL + ("" if rel == "index.html" else rel))
     p.write_text(text, encoding="utf-8", newline="\n")
 
 
@@ -659,6 +730,10 @@ def check_links():
         if f.parent.name == "play" and (WEB / "index.html").exists() and f.name == "index.html" and f.parent == OUT / "play":
             continue  # Godot's own shell page
         text = f.read_text(encoding="utf-8")
+        # share cards use absolute addresses of our own site: they must exist too
+        for url in re.findall(r'(?:href|content)="(%s[^"]*)"' % re.escape(SITE_URL), text):
+            if not (OUT / (url[len(SITE_URL):] or "index.html")).is_file():
+                bad.append((f, url))
         for url in re.findall(r'(?:href|src)="([^"]+)"', text):
             if re.match(r"^(https?:|mailto:|#|data:)", url):
                 continue
@@ -693,6 +768,7 @@ def main():
         # skip .gdignore and any Godot .import side files
         if f.is_file() and not f.name.startswith(".") and f.suffix != ".import" and f.name != "web_shell.html":  # Godot export template, not a page
             shutil.copy2(f, OUT / f.name)
+    shutil.copytree(STATIC / "shots", OUT / "shots", ignore=shutil.ignore_patterns("*.import"))
     (OUT / ".nojekyll").write_text("", encoding="utf-8")  # GitHub Pages: serve files as they are
     (OUT / "_headers").write_text(HEADERS, encoding="utf-8", newline="\n")
 

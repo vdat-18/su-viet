@@ -9,6 +9,8 @@ extends RefCounted
 ## Cards: Continue (next lesson) | Streak | Today's word guess | Today in history | What to play today?
 ## Tray cards: Season (near a festival) | Today's tip | Word guess | Today in history (first and wide on an event day) |
 ##             What to play today? | Surprise me
+## Tray in "Chơi thôi" (learn.gd): today's game | Boss arena | Surprise me | Season | Word guess | Today in history.
+## The Continue card opens "story" or "run", as learn.gd decides.
 ## Only reads Save (plus the ps_ streak keys written by record_play). No _process, nothing animated.
 
 const SL := preload("res://src/core/streak_logic.gd")
@@ -18,6 +20,8 @@ const WG := preload("res://src/core/word_guess_logic.gd")
 const TODAY := preload("res://src/core/today.gd")
 const SUGGEST := preload("res://src/core/suggest.gd")
 const SEASON_CARD := preload("res://src/ui/season_card.gd")
+const Learn := preload("res://src/core/learn.gd")
+const EL := preload("res://src/core/explore_logic.gd")
 
 const STRIP_H := 128.0
 const CARD_W := 232.0
@@ -109,14 +113,11 @@ static func _strip_cards(row: HBoxContainer) -> void:
 		var nx: Dictionary = Data.next_episode()
 		_card(row, _s("hs_cont"), _s("hs_cont_sub") % Loc.pick(nx.get("title", "")), func():
 			record_play()
-			Fx.goto("story", {"episode": str(nx.get("id", "")), "beats": "intro", "then": "run"}))
+			Learn.start(str(nx.get("id", ""))))
 	else:
 		_card(row, _s("hs_cont_new"), _s("hs_cont_new_sub"), func():
 			record_play()
-			if Save.mark_seen("prologue"):
-				Fx.goto("story", {"beats": "prologue", "then": "play_next"})
-			else:
-				Fx.goto("story", {"episode": str(Data.next_episode().get("id", "")), "beats": "intro", "then": "run"}))
+			Learn.play_next())
 	# 2. Streak (display only; tapping opens the daily challenge page for a quick win)
 	var st := SL.live(sv, day)
 	var head := _s("hs_streak") % st if st > 0 else _s("hs_streak0")
@@ -143,17 +144,41 @@ static func _tray_cards(sc: ScrollContainer, row: HBoxContainer, date: Dictionar
 	room.content_margin_top = 4.0
 	sc.add_theme_stylebox_override("panel", room)
 	var evs := TODAY.events_on(int(date["d"]), int(date["m"]))
+	if not Learn.on():
+		_play_cards(row, date, evs)
+		return
 	if not evs.is_empty():
 		_today_card(row, TODAY.banner_text(evs), "gold", WIDE_W)  # the one card that is new every day
 	_season_card(row, date)
 	_tip_card(row)
+	_word_card(row)
+	if evs.is_empty():
+		_today_card(row, _s("hs_today_sub"), "indigo", CARD_W)
+	_tray_card(row, "drum", "red", _s("hs_pick"), _s("hs_pick_sub"), "game_picker", {"back": "menu"})
+	_surprise_card(row)
+
+
+## "Chơi thôi": something to play first, the word and the day in history after it.
+static func _play_cards(row: HBoxContainer, date: Dictionary, evs: Array) -> void:
+	var pool := EL.play_pool(EL.all_group_entries()).filter(func(it: Array) -> bool: return it[1] != "boss_rush")
+	var game: Dictionary = EL.featured(pool, (load("res://src/core/picker_logic.gd") as GDScript).catalog(), SRS.day_number(), Save.get_v(EL.TRIED_KEY, []))
+	if not game.is_empty():
+		_tray_card(row, "drum", "red", Loc.pick({"vi": "Trò hôm nay", "en": "Today's game"}), _s(game["label_key"]), game["route"], {"back": "menu"})
+	_tray_card(row, "star", "red", _s("br_title"), Loc.pick({"vi": "Đấu lại các thủ lĩnh", "en": "Face the bosses again"}), "boss_rush", {"back": "menu"})
+	_surprise_card(row)
+	_season_card(row, date)
+	_word_card(row)
+	_today_card(row, _s("hs_today_sub") if evs.is_empty() else TODAY.banner_text(evs), "indigo", CARD_W if evs.is_empty() else WIDE_W)
+
+
+static func _word_card(row: HBoxContainer) -> void:
 	var done := word_done(Save.d, WG.today_days())
 	# the drawn icon says done / not done here, so the text mark in front of the words is dropped
 	var word_sub := _s("hs_word_done").trim_prefix("✓ ") if done else _s("hs_word_todo").trim_prefix("○ ")
 	_tray_card(row, "check" if done else "book", "red", _s("hs_word"), word_sub, "word_guess", {"back": "menu"})
-	if evs.is_empty():
-		_today_card(row, _s("hs_today_sub"), "indigo", CARD_W)
-	_tray_card(row, "drum", "red", _s("hs_pick"), _s("hs_pick_sub"), "game_picker", {"back": "menu"})
+
+
+static func _surprise_card(row: HBoxContainer) -> void:
 	_tray_card(row, "replay", "indigo", _s("sp_title"), Loc.pick({"vi": "Một chạm, game chọn trò giúp em", "en": "One tap and the game picks for you"}), "surprise", {"back": "menu"})
 
 

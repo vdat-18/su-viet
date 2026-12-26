@@ -6,6 +6,8 @@ extends Control
 ## Screens here: "join" (type the lesson code + nickname), "class" (the lesson's episodes) and
 ## "mine" (the student's result codes). The teacher side lives in teacher.gd and uses the codec below.
 
+const Learn := preload("res://src/core/learn.gd")
+
 const ALPHABET := "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 const LESSON_VER := 1
 const RESULT_VER := 1
@@ -451,10 +453,20 @@ func _join() -> void:
 		Fx.goto("classroom", {"mode": "class"})
 	code_le.text_submitted.connect(func(_t): nick_le.grab_focus())
 	nick_le.text_submitted.connect(func(_t): go.call())
+	_mode_line(vb)
 	vb.add_child(UI.button(Loc.t("cl_enter"), go, Vector2(0, 64)))
 	vb.add_child(UI.label(Loc.t("cl_privacy"), 17, Color(UI.INK, 0.65), HORIZONTAL_ALIGNMENT_CENTER))
 	if not (Save.get_v("class_results", []) as Array).is_empty():  # codes stay reachable after leaving a class
 		vb.add_child(UI.button(Loc.t("cl_my_results"), func(): Fx.goto("classroom", {"mode": "mine"}), Vector2(0, 50)))
+
+
+## Lessons are always "Chơi và học" (learn.gd locks it). Told in one line to someone who normally just plays.
+func _mode_line(box: Control) -> void:
+	if Learn.on({}, {Learn.KEY: Save.get_v(Learn.KEY, true)}):  # their own choice, without the class lock
+		return
+	var l := UI.label(Loc.t("learn_locked"), 20, UI.GREEN)
+	l.name = "ModeLine"
+	box.add_child(l)
 
 
 func _big_edit(placeholder: String, max_len: int) -> LineEdit:
@@ -483,6 +495,7 @@ func _class_view() -> void:
 	bar.add_child(UI.button(Loc.t("cl_my_results"), func(): Fx.goto("classroom", {"mode": "mine"}), Vector2(220, 52)))
 	bar.add_child(UI.button(Loc.t("cl_leave"), _leave, Vector2(170, 52)))
 	content.add_child(UI.label(Loc.t("cl_intro"), 20))
+	_mode_line(content)
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

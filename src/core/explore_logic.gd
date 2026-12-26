@@ -21,6 +21,14 @@ const GROUPS := [
 	["lookup", "hub_g_lookup", [["scr__btn", "script_story"], ["ldo_btn", "map_legend_reader"], ["mtr_btn", "map_trail"], ["prh_btn", "proverb_hist"], ["hcm_btn", "ho_chi_minh"], ["hp_btn", "heritage_passport"], ["vw_btn", "vn_world"], ["qe_btn", "home_province"], ["wm_btn", "women_history"], ["eth_btn", "ethnic_groups"], ["sea_btn", "sea_islands"], ["jr_title", "journey"], ["gallery_btn", "gallery"], ["explore_people_btn", "people"], ["yl_title", "yearline"], ["td_title", "today"], ["cmp_title", "compare"], ["st_title", "stats"], ["cert_title", "certificate"], ["hr_menu", "heritage"], ["rl_title", "relations"], ["cm_title", "campaign_maps"], ["ltr_title", "letters"], ["mst_btn", "mastery"], ["btn_timeline", "timeline"]]],
 ]
 
+## "Chơi thôi" (learn.gd): the same shelves and colours in another order, games first and learning last.
+const PLAY_SHELVES := ["action", "puzzle", "folk", "creative", "quiz", "story", "lookup", "hub_learn"]
+const PLAY_TONES := ["red", "indigo", "jade"]
+## Battles that live outside the action shelf.
+const PLAY_BATTLES := ["endless", "mutators"]
+## On the action shelf, but it stops at question gates: never the pick of the day in just play.
+const PLAY_ASKS := ["era_runner"]
+
 ## Shelf id -> tone: learn = jade, play = red, discover = indigo.
 const TONES := {
 	"hub_learn": "jade",
@@ -123,9 +131,30 @@ static func push_recent(saved: Variant, route: String) -> Array:
 
 # ---- shelves, tones, "tried" progress, today's pick (docs/ui/04-hub-kham-pha.md) ----
 
-## The 8 shelves in display order: Learn, then the Play groups.
-static func shelf_ids() -> Array:
-	return ["hub_learn"] + group_ids()
+## The 8 shelves in display order: Learn, then the Play groups. Just play: games first, Learn last.
+static func shelf_ids(learn := true) -> Array:
+	return ["hub_learn"] + group_ids() if learn else PLAY_SHELVES.duplicate()
+
+
+## explore.gd COLUMNS in the order of the mode.
+static func columns(cols: Array, learn: bool) -> Array:
+	if learn:
+		return cols
+	var out := cols.duplicate()
+	out.sort_custom(func(a: Array, b: Array) -> bool: return PLAY_TONES.find(a[0]) < PLAY_TONES.find(b[0]))
+	return out
+
+
+static func all_group_entries() -> Array:
+	var out: Array = []
+	for g in GROUPS:
+		out.append_array(g[2])
+	return out
+
+
+## Battles and action games among `entries`: where just play takes its pick of the day from.
+static func play_pool(entries: Array) -> Array:
+	return entries.filter(func(it: Array) -> bool: return (group_of(it[1]) == "action" and not PLAY_ASKS.has(it[1])) or PLAY_BATTLES.has(it[1]))
 
 
 ## Route -> tone for every favourite and shelf entry. `main` and `more` have the shape of explore.gd MAIN and MORE.

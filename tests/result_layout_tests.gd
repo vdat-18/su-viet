@@ -38,6 +38,13 @@ func _initialize() -> void:
 							await _case(lang, win, code, size, scale, full)
 	for scale: int in SCALES:
 		await _turned(scale)
+	for lang: String in ["vi", "en"]:
+		for win: bool in [true, false]:
+			for size: Vector2i in SIZES:
+				for scale: int in SCALES:
+					for full: bool in [false, true]:
+						await _play_case(lang, win, size, scale, full)
+	await _play_in_class()
 	_check(_cases == 96, "only %d of 96 cases ran" % _cases)
 	var da := DirAccess.open(DIR)
 	for f in da.get_files():
@@ -53,7 +60,7 @@ func _check(ok: bool, what: String) -> void:
 		print("FAIL  ", what)
 
 
-func _open(lang: String, win: bool, code: bool, size: Vector2i, scale: int, full: bool) -> Array:
+func _open(lang: String, win: bool, code: bool, size: Vector2i, scale: int, full: bool, play := false) -> Array:
 	_loc.lang = lang
 	_loc.bilingual = true
 	_save.d = _save._defaults()
@@ -64,6 +71,9 @@ func _open(lang: String, win: bool, code: bool, size: Vector2i, scale: int, full
 		_save.d["class_nick"] = "LAN3"
 	var args := {"episode": EP, "win": win, "stars": 3 if win else 0, "quiz_total": 3, "quiz_right": 1, "time": 95,
 		"kills": 12, "merit": 20, "cause": "" if win else "target"}
+	if play:  # what run.gd sends from a battle in "Chơi thôi"
+		_save.d["learn"] = false
+		args.merge({"learn": false, "quiz_total": 0, "quiz_right": 0, "best_combo": 23}, true)
 	if full:
 		var missed: Array = _data.quiz.slice(0, 2).map(func(q): return str(q["id"]))
 		args.merge({"kills": 188, "stuck_kills": 46, "merit": 1240, "time": 1295, "helper": true, "bonus": win,
@@ -122,6 +132,82 @@ func _case(lang: String, win: bool, code: bool, size: Vector2i, scale: int, full
 			_check(_contrast(main.get_theme_color(state), face.bg_color) >= 4.5, "%s: main label pale (%s)" % [tag, state])
 	s[0].queue_free()
 	await process_frame
+
+
+## "Chơi thôi": the same layout rules, no quiz row, the history closed behind one line and whole once opened.
+func _play_case(lang: String, win: bool, size: Vector2i, scale: int, full: bool) -> void:
+	var tag := "play %s %s %d %d%% %s" % [lang, "win" if win else "loss", size.x, scale, "full" if full else "short"]
+	var s: Array = await _open(lang, win, false, size, scale, full, true)
+	var c: Control = s[1]
+	_layout(c, size, tag)
+	var ep: Dictionary = _data.episode(EP)
+	_check(not _shows(c, _loc.t("res_quiz")) and not _shows(c, "0/0"), tag + ": a quiz row")
+	_check(_shows(c, "23"), tag + ": best combo not in the ledger")
+	_check(c._steps[0].text == _loc.t("btn_next_ep" if win else "btn_retry"), tag + ": wrong main action")
+	_check(s[0].gui_get_focus_owner() == c._steps[0], tag + ": main action has no focus")
+	_check(not c._steps.any(func(b): return b.text in [_loc.t("btn_codex"), _loc.t("btn_tutor")]), tag + ": lessons among the next steps")
+	var line: Button = c.find_child("TrueStoryLine", true, false)
+	var more: Control = c.find_child("TrueStory", true, false)
+	if line == null or more == null:
+		_check(false, tag + ": no true story line")
+	else:
+		var fact: String = _loc.pick(ep["recap"][0])
+		_check(line.text == _loc.t("learn_true_story") and line.is_visible_in_tree(), tag + ": the line is not shown")
+		_check(not more.visible and not _shows(c, fact) and not _shows(c, _loc.t("recap_title")), tag + ": history not folded")
+		line.pressed.emit()
+		await _settle()
+		_layout(c, size, tag + " open")
+		_check(_shows(c, _loc.t("recap_title")), tag + ": no recap when opened")
+		for p: Dictionary in ep["recap"]:
+			_check(_shows(c, _loc.pick(p)), tag + ": a recap line is missing")
+		var source := str(ep["codex"][0]["source"]).get_slice(";", 0).strip_edges()
+		_check(source != "" and _shows(c, source), tag + ": no source")
+		if win:
+			_check(_shows(c, _loc.t("lv_fate")) and _shows(c, _loc.t("kind_true")), tag + ": fate or its label missing")
+		var sc: ScrollContainer = c.find_child("ReadSheet", true, false).get_child(0)
+		_check(absf(more.global_position.y - sc.global_position.y) <= 24.0, "%s: opened %.0f px off" % [tag, more.global_position.y - sc.global_position.y])
+		line.pressed.emit()
+		await _settle()
+		_check(not more.visible and sc.scroll_vertical == 0, tag + ": does not close")
+	s[0].queue_free()
+	await process_frame
+
+
+## A lesson of someone who normally just plays is a learning lesson, and the class pages say so.
+func _play_in_class() -> void:
+	var s: Array = await _open("vi", true, true, SIZES[0], 100, false, true)
+	_check(s[1].find_child("TrueStoryLine", true, false) == null and _shows(s[1], _loc.t("recap_title")), "class: history folded")
+	s[0].queue_free()
+	for learn: bool in [true, false]:
+		for mode: String in ["join", "class"]:
+			for scale: int in SCALES:
+				_save.d["learn"] = learn
+				_save.d["text_scale"] = scale
+				var vp := SubViewport.new()
+				vp.size = SIZES[0]
+				root.add_child(vp)
+				var c: Control = _results.CL.new()
+				c.set("args", {"mode": mode})
+				c.theme = _ui.make_theme()
+				vp.add_child(c)
+				c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+				await _settle()
+				var line: Control = c.find_child("ModeLine", true, false)
+				_check((line == null) == learn, "%s, learn=%s: wrong mode line" % [mode, learn])
+				if line != null:
+					_check(line.get("text") == _loc.t("learn_locked"), mode + ": wrong words")
+					_check(Rect2(Vector2.ZERO, Vector2(SIZES[0])).encloses(line.get_global_rect()), "%s %d%%: mode line off the page" % [mode, scale])
+				vp.queue_free()
+				await process_frame
+
+
+## Is this text on the screen (scrolled away counts, folded does not)?
+func _shows(c: Control, text: String) -> bool:
+	for l: Control in c.find_children("*", "Label", true, false) + c.find_children("*", "RichTextLabel", true, false):
+		var has: String = l.get_parsed_text() if l is RichTextLabel else l.text
+		if l.is_visible_in_tree() and has.contains(text):
+			return true
+	return false
 
 
 ## A phone turned with the screen open: the buttons move between row and column, focus stays.

@@ -18,7 +18,7 @@ func _initialize() -> void:
 	var saved_path: String = str(_save.path)
 	_save.path = "user://_hs_tests_save.json"
 	_save.d = _save._defaults()
-	var tests: Array[Callable] = [test_basic, test_freeze, test_reset_keeps_best, test_clock_back, test_simulation, test_milestones_once, test_strip, test_routes, test_tray, test_tray_event_day, test_tray_states]
+	var tests: Array[Callable] = [test_basic, test_freeze, test_reset_keeps_best, test_clock_back, test_simulation, test_milestones_once, test_strip, test_routes, test_tray, test_tray_event_day, test_tray_states, test_tray_just_play]
 	for t in tests:
 		var errs: Array = await t.call()
 		for m in errs:
@@ -281,4 +281,30 @@ func test_tray_states() -> Array:
 	(t[0] as Node).queue_free()
 	await process_frame
 	_save.d = _save._defaults()
+	return e
+
+
+## "Chơi thôi": battles and games first, no quiz of the day, the learning card last.
+func test_tray_just_play() -> Array:
+	var e: Array = []
+	var el: GDScript = load("res://src/core/explore_logic.gd")
+	_save.d["learn"] = false
+	for lang in ["vi", "en"]:
+		root.get_node("Loc").lang = lang
+		for pct in [100, 130]:
+			_save.d["text_scale"] = pct
+			for date: Dictionary in [_quiet_day(), _event_day(false), _event_day(true)]:
+				var t: Array = await _tray(date)
+				var routes: Array = (t[2] as Array).map(func(b: Button) -> String: return str(b.get_meta("route")))
+				if el.play_pool([["", routes[0]]]).is_empty() or routes[1] != "boss_rush": e.append("first cards %s" % [routes])
+				if routes.has("daily") or routes.has("review") or routes[-1] != "today": e.append("order %s" % [routes])
+				if routes.size() < 5 or routes.size() > 7: e.append("%d cards" % routes.size())
+				for b: Button in t[2]:
+					var sub := b.get_node("Sub") as Label
+					if b.icon == null: e.append("no icon on " + b.text)
+					if not str(b.get_meta("route")) in ["today", "season"] and sub.get_line_count() > 2: e.append("cut text '%s'" % sub.text)
+				(t[0] as Node).queue_free()
+	await process_frame
+	_save.d = _save._defaults()
+	root.get_node("Loc").lang = "vi"
 	return e

@@ -1,5 +1,8 @@
 # 03 - Lần đầu / First run and onboarding: "Tờ vé ba dấu triện" (the three-seal ticket)
 
+**Later change:** step 2 now asks for the way to play ("Chơi thôi" / "Chơi và học", see `17-hai-che-do.md`): two picture cards,
+nothing preselected, a tap on a card is the answer; easy / normal is the small pair below. "Chơi thôi" skips step 3.
+
 Scope: `src/ui/first_run.gd` (the one-time setup screen) and the controls-practice prompt in `src/game/run.gd`
 (`tut_box`) with its touch ring in `src/game/touch_controls.gd`. Follows `00-huong-thiet-ke.md`: its tokens, type
 scale, recipes and Layer B helpers (`seal`, `stamp`, `band`, `heading`, `misprint`, `lacquer`, `well`, `selected`, `quiet`,

@@ -17,7 +17,7 @@ func _initialize() -> void:
 	SearchIndex = load("res://src/core/search_index.gd")
 	Loc = root.get_node("Loc")
 	Save = root.get_node("Save")
-	var tests: Array[Callable] = [t_each_route_once, t_coverage, t_strings, t_filter, t_recent, t_screens, t_hub_v2, t_tried, t_one_red]
+	var tests: Array[Callable] = [t_each_route_once, t_coverage, t_strings, t_filter, t_recent, t_screens, t_hub_v2, t_tried, t_one_red, t_just_play]
 	for t in tests:
 		var errs: Array = await t.call()
 		for m in errs:
@@ -26,7 +26,7 @@ func _initialize() -> void:
 		if errs.is_empty():
 			_pass += 1
 			print("PASS  %s" % t.get_method())
-	print("---- %d passed, %d fail" % [_pass, _fail])
+	print("---- %d passed, %d failed" % [_pass, _fail])
 	quit(0 if _fail == 0 else 1)
 
 
@@ -396,5 +396,34 @@ func t_one_red() -> Array:
 			if seals < 1 or seals > 2:
 				e.append(tag + "%d seals" % seals)
 			node.free()
+	_reset_hub()
+	return e
+
+
+## "Chơi thôi": the same places in another order, battles and games first, nothing lost.
+func t_just_play() -> Array:
+	var e: Array = []
+	var a: Array = EL.shelf_ids(true)
+	var b: Array = EL.shelf_ids(false)
+	if b[0] != "action" or b[-1] != "hub_learn" or b.size() != a.size() or not a.all(func(id: String) -> bool: return b.has(id)):
+		e.append("shelves %s" % [b])
+	for it in EL.play_pool(EL.all_group_entries()):
+		if EL.TONES[EL.group_of(it[1])] != "red":
+			e.append("not a game: " + it[1])
+		if it[1] == "era_runner":
+			e.append("a game with question gates")
+	_reset_hub()
+	Save.set_v("learn", false)
+	var node: Control = await _open_hub({"back": "menu"})
+	if _tones_of(_blocks(node, "tile")) != ["red", "indigo", "jade"]:
+		e.append("columns %s" % [_tones_of(_blocks(node, "tile"))])
+	if _blocks(node, "tile").size() != 12 or _blocks(node, "shelf").size() != 8 or node.get("_chips").keys() != ["", "red", "indigo", "jade"]:
+		e.append("something is missing from the hub")
+	node.get("_chips")["jade"].pressed.emit()
+	await process_frame
+	if node.get("_cta") == null or _tones_of(_blocks(node, "tile")) != ["jade"]:
+		e.append("the Learn filter is empty")
+	node.free()
+	Save.set_v("learn", true)
 	_reset_hub()
 	return e

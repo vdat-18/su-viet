@@ -43,7 +43,7 @@ func _initialize() -> void:
 	root.add_child(_main)
 	_fx.main = _main
 	var tests: Array[Callable] = [test_tabs, test_switch_tab, test_no_lost_setting, test_bilingual, test_language,
-		test_access_apply, test_return_tab, test_sliders, test_difficulty, test_reduce_motion, test_fields, test_fit]
+		test_access_apply, test_return_tab, test_sliders, test_difficulty, test_reduce_motion, test_fields, test_play_mode, test_play_mode_class, test_fit]
 	for t in tests:
 		_save.d = _save._defaults()
 		_loc.lang = "vi"
@@ -150,7 +150,7 @@ func test_switch_tab() -> void:
 
 ## Every setting of the old one-scroll page is still on some tab.
 func test_no_lost_setting() -> void:
-	var need := ["Language", "TextSize", "Difficulty", "Set_bilingual", "Set_dyslexia", "Set_voice", "Set_read_aloud",
+	var need := ["Language", "PlayMode", "TextSize", "Difficulty", "Set_bilingual", "Set_dyslexia", "Set_voice", "Set_read_aloud",
 		"Set_auto_attack", "Set_touch", "Set_cfw_on", "Set_high_contrast", "Set_cb_marks", "Set_reduce_motion", "Set_shake",
 		"Set_low_fx", "Set_motion", "Set_ai_enabled", "Field_proxy_url", "Field_nickname", "Field_class_code", "Link_keymap",
 		"Link_access_panel", "Link_data_saver", "Link_transfer", "Link_profiles", "Link_parent", "Link_privacy_page"]
@@ -262,6 +262,34 @@ func test_fields() -> void:
 	f.text_changed.emit("Lan")
 	f.grab_focus()
 	_close()
+
+
+## One row with two equal choices in the first tab; it stores the mode and nothing else moves.
+func test_play_mode() -> void:
+	await _open({})
+	var btns := _node("PlayMode").find_children("*", "Button", true, false)
+	ok(btns.map(func(b: Button) -> String: return b.text) == [_loc.t("learn_play"), _loc.t("learn_study")], "wrong choices")
+	ok((btns[1] as Button).button_pressed and not (btns[0] as Button).button_pressed, "does not start on play and learn")
+	var about := _node("PlayModeAbout") as Label
+	ok(about.text.contains(_loc.t("learn_study_d")) and about.text.contains(_loc.t("learn_set_note")), "the note is wrong: " + about.text)
+	(btns[0] as Button).pressed.emit()
+	ok(_save.get_v("learn") == false and _save.get_v("learn_seen") == true, "just play is not stored")
+	ok(about.text.contains(_loc.t("learn_play_d")), "the note did not follow")
+	ok(_seal_shown() and _main.went.is_empty(), "no seal, or the page was rebuilt")
+	await _open({})
+	btns = _node("PlayMode").find_children("*", "Button", true, false)
+	ok((btns[0] as Button).button_pressed, "just play is not marked on the next visit")
+	(btns[1] as Button).pressed.emit()
+	ok(_save.get_v("learn") == true, "play and learn is not stored")
+
+
+func test_play_mode_class() -> void:
+	_save.set_v("learn", false)
+	_save.set_v("class_code", "A1-2026")
+	await _open({})
+	ok(_node("PlayMode") == null, "a class can change the mode")
+	ok(_node("PlayModeFixed") != null and (_node("PlayModeFixed") as Label).text.contains(_loc.t("learn_study")), "a class is not told its mode")
+	ok(_save.get_v("learn") == false, "the player's own choice was lost")
 
 
 ## The page is not shrunk, and rail, rows and proof are inside the sheet at every text size.

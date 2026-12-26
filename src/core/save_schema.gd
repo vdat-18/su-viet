@@ -25,7 +25,7 @@ const BOOLS := [
 	"cb_marks", "cbt_assist", "cbt_seen_help", "cfw_on", "coop", "cou_easy", "cou_help_seen", "cwk_easy",
 	"det_easy", "ds_voice", "dyslexia", "env_assist", "env_seen_help", "erun_easy", "erun_short", "haptics",
 	"hc_assist", "hc_seen", "high_contrast", "hl_light", "hl_seen", "itd_slow", "kq_assist", "kq_seen_help",
-	"low_fx", "ltr_all", "m3_easy", "march_easy", "mge_easy", "mil_easy", "motion", "mute", "muted", "ohi_save",
+	"learn", "learn_seen", "low_fx", "ltr_all", "m3_easy", "march_easy", "mge_easy", "mil_easy", "motion", "mute", "muted", "ohi_save",
 	"oq_assist", "oq_seen_help", "pot_easy", "read_aloud", "reduce_motion", "sc_hide_name", "tg_easy",
 	"tide_easy", "tp_assist", "tun_assist", "tutorial_off",
 ]
