@@ -8,7 +8,12 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]  # every suite runs once, spread over four machines
     env:
+      SHARD: ${{ matrix.shard }}/4
       GODOT_VERSION: "4.7.2"
     steps:
       - uses: actions/checkout@v4

@@ -9,6 +9,8 @@ func _initialize() -> void:
 	await process_frame
 	var data: Node = root.get_node("Data")
 	var loc: Node = root.get_node("Loc")
+	var save: Node = root.get_node("Save")
+	save.d = save._defaults()  # "Previously..." is hidden once the episode before is done
 	# 844x390 under canvas_items + expand is a 1558x720 logical screen
 	var screens := [Vector2(1280, 720), Vector2(720.0 * 844.0 / 390.0, 720)]
 	var badged := 0
