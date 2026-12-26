@@ -1,89 +1,88 @@
 <!DOCTYPE html>
 <html lang="vi">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-		<!-- Everything comes from this origin. 'unsafe-eval' is needed by the engine's JavaScriptBridge.eval; wasm-unsafe-eval
-		     by WebAssembly. 8787 is the optional local AI helper (never used by the public site). No framing rules here: a
-		     <meta> cannot carry frame-ancestors. -->
-		<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https: http:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-		<meta name="theme-color" content="#2a1a0f">
-		<meta name="mobile-web-app-capable" content="yes">
-		<meta name="apple-mobile-web-app-capable" content="yes">
-		<meta name="apple-mobile-web-app-title" content="Sử Việt">
-		<title>Sử Việt: Bạch Đằng 938</title>
-		<style>
-html, body, #canvas { margin: 0; padding: 0; border: 0; }
-body { color: #f5e6c4; background-color: #2a1a0f; overflow: hidden; touch-action: manipulation; font-family: 'Noto Sans', 'Segoe UI', Arial, sans-serif; }
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- unsafe-eval: JavaScriptBridge.eval; http(s): the optional AI helper -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https: http:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="theme-color" content="#2a1a0f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sử Việt">
+<title>Sử Việt: Bạch Đằng 938</title>
+<style>
+html,body,#canvas{margin:0;padding:0;border:0}
+body{color:#f5e6c4;background-color:#2a1a0f;overflow:hidden;touch-action:manipulation;font-family:'Noto Sans','Segoe UI',Arial,sans-serif}
 #canvas { display: block; touch-action: none; }
-#canvas:focus { outline: none; }
-#status { position: absolute; inset: 0; background: #2a1a0f; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; visibility: hidden; text-align: center; padding: 0 24px; }
-#status h1 { margin: 0; font-size: clamp(34px, 8vw, 64px); letter-spacing: 2px; color: #f5e6c4; text-shadow: 0 3px 0 #7a1f12; }
-#status p { margin: 0; font-size: clamp(16px, 3.4vw, 22px); color: #e0b64a; }
-#bar { width: min(420px, 80vw); height: 14px; border: 3px solid #f5e6c4; border-radius: 10px; overflow: hidden; background: #3b2416; }
-#bar > div { height: 100%; width: 0%; background: #c0392b; transition: width .2s; }
-#pct { font-size: 18px; min-height: 1.3em; }
-#hint { font-size: 15px; opacity: .8; max-width: 480px; }
-/* transform-only animation: keeps moving while the engine start-up blocks the page */
-#spin { width: 34px; height: 34px; border: 5px solid #5a3a22; border-top-color: #e0b64a; border-radius: 50%; animation: spin 1s linear infinite; will-change: transform; }
-@keyframes spin { to { transform: rotate(360deg); } }
-#rotate { display: none; position: fixed; inset: 0; z-index: 10; background: #2a1a0f; flex-direction: column; justify-content: center; align-items: center; gap: 16px; padding: 24px; text-align: center; }
-#rotate .phone { width: 46px; height: 82px; border: 5px solid #f5e6c4; border-radius: 10px; animation: tilt 2.4s ease-in-out infinite; margin-bottom: 18px; }
-@keyframes tilt { 0%, 20% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
-#rotate b { font-size: 24px; }
-#rotate button { font: inherit; font-size: 16px; min-height: 48px; padding: 8px 20px; margin-top: 12px; color: #f5e6c4; background: none; border: 2px solid #e0b64a; border-radius: 10px; }
-@media (orientation: portrait) and (pointer: coarse) and (max-width: 600px) { #rotate:not(.off) { display: flex; } }
-@media (prefers-reduced-motion: reduce) { #rotate .phone { animation: none; transform: rotate(-90deg); } }
-#reload { display: none; font: inherit; font-size: 18px; min-height: 56px; padding: 8px 28px; color: #f5e6c4; background: #7a1f12; border: 2px solid #e0b64a; border-radius: 10px; cursor: pointer; }
-#update { display: none; position: fixed; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 20; max-width: min(560px, 94vw); align-items: center; gap: 10px; padding: 8px 12px; background: #2a1a0f; color: #f5e6c4; border: 2px solid #e0b64a; border-radius: 12px; font-size: 15px; line-height: 1.3; }
-#update.on { display: flex; }
-#update button { font: inherit; min-height: 48px; min-width: 56px; padding: 6px 14px; color: #f5e6c4; background: #7a1f12; border: 2px solid #e0b64a; border-radius: 10px; cursor: pointer; }
-#update button.quiet { background: none; }
-#status-notice { display: none; background: #5b3943; border: 1px solid #9b3943; border-radius: .5rem; color: #fff; line-height: 1.4; margin: 0 1rem; padding: 1rem; max-width: 520px; }
-		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
-		<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+#canvas:focus{outline:none}
+#status{position:absolute;inset:0;background:#2a1a0f;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;visibility:hidden;text-align:center;padding:0 24px}
+#status h1{margin:0;font-size:clamp(34px,8vw,64px);letter-spacing:2px;color:#f5e6c4;text-shadow:0 3px 0 #7a1f12}
+#status p{margin:0;font-size:clamp(16px,3.4vw,22px);color:#e0b64a}
+#bar{width:min(420px,80vw);height:14px;border:3px solid #f5e6c4;border-radius:10px;overflow:hidden;background:#3b2416}
+#bar > div{height:100%;width:0%;background:#c0392b;transition:width .2s}
+#pct{font-size:18px;min-height:1.3em}
+#hint{font-size:15px;opacity:.8;max-width:480px}
+#spin{width:34px;height:34px;border:5px solid #5a3a22;border-top-color:#e0b64a;border-radius:50%;animation:spin 1s linear infinite;will-change:transform}
+@keyframes spin{to{transform:rotate(360deg)}}
+#rotate{display:none;position:fixed;inset:0;z-index:10;background:#2a1a0f;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:24px;text-align:center}
+#rotate .phone{width:46px;height:82px;border:5px solid #f5e6c4;border-radius:10px;animation:tilt 2.4s ease-in-out infinite;margin-bottom:18px}
+@keyframes tilt{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+#rotate b{font-size:24px}
+#rotate button{font-size:16px;min-height:48px;padding:8px 20px;margin-top:12px;background:none}
+@media (orientation:portrait) and (pointer:coarse) and (max-width:600px){#rotate:not(.off){display:flex}}
+@media (prefers-reduced-motion:reduce){#rotate .phone{animation:none;transform:rotate(-90deg)}}
+button{font:inherit;color:#f5e6c4;background:#7a1f12;border:2px solid #e0b64a;border-radius:10px;cursor:pointer}
+#reload{display:none;font-size:18px;min-height:56px;padding:8px 28px}
+#update,#ime{display:none;position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;max-width:min(560px,94vw);align-items:center;gap:10px;padding:8px 12px;background:#2a1a0f;color:#f5e6c4;border:2px solid #e0b64a;border-radius:12px;font-size:15px;line-height:1.3}
+#update.on,#ime.on{display:flex}
+#update button,#ime button{min-height:48px;min-width:56px;padding:6px 14px}
+button.quiet{background:none}
+#status-notice{display:none;background:#5b3943;border:1px solid #9b3943;border-radius:.5rem;color:#fff;line-height:1.4;padding:1rem;max-width:520px}
+</style>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <link rel="manifest" href="index.manifest.json">
 
-	</head>
-	<body>
-		<canvas id="canvas">Trình duyệt của bạn không hỗ trợ canvas. / Your browser does not support canvas.</canvas>
-		<noscript>Cần bật JavaScript để chơi. / Please turn on JavaScript to play.</noscript>
-
-		<div id="status">
-			<h1>SỬ VIỆT</h1>
-			<p>Cuốn sử ký xuyên thời gian</p>
-			<div id="spin" aria-hidden="true"></div>
-			<div id="bar" role="progressbar" aria-label="Đang tải / Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
-			<div id="pct" role="status" aria-live="polite">Đang tải… / Loading…</div>
-			<div id="hint">Lần đầu hơi lâu một chút, những lần sau sẽ nhanh hơn. <br>First load takes a moment; next time is faster.</div>
-			<div id="status-notice" role="alert"></div>
-			<button id="reload" type="button" onclick="window.location.reload()">Tải lại trang / Reload</button>
-		</div>
-
-		<div id="rotate">
-			<div class="phone" aria-hidden="true"></div>
-			<b>Xoay ngang điện thoại nhé!</b>
-			<span lang="en">Please turn your phone sideways.</span>
-			<button type="button" onclick="this.parentNode.className = 'off'">Vẫn chơi dọc / Play upright</button>
-		</div>
-
-		<div id="update" role="status" aria-live="polite">
-			<span id="update-text"></span>
-			<button id="update-go" type="button">Tải lại / Reload</button>
-			<button id="update-no" class="quiet" type="button" aria-label="Để sau / Later">&times;</button>
-		</div>
-
-		<script>
-/* gl-scissor-shim (tools/web_page.py fails the build without it): the engine asks gl.getParameter(SCISSOR_TEST) every
-   frame, and in Chrome that query waits for the GPU process (5-10 ms). Answer it from what the page itself enabled. */
+</head>
+<body>
+<canvas id="canvas">Trình duyệt của bạn không hỗ trợ canvas. / Your browser does not support canvas.</canvas>
+<noscript>Cần bật JavaScript để chơi. / Please turn on JavaScript to play.</noscript>
+<div id="status">
+<h1>SỬ VIỆT</h1>
+<p>Cuốn sử ký xuyên thời gian</p>
+<div id="spin" aria-hidden="true"></div>
+<div id="bar" role="progressbar" aria-label="Đang tải / Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
+<div id="pct" role="status" aria-live="polite">Đang tải… / Loading…</div>
+<div id="hint">Lần đầu hơi lâu, lần sau sẽ nhanh hơn.<br>First load takes a moment; next time is faster.</div>
+<div id="status-notice" role="alert"></div>
+<button id="reload" type="button" onclick="location.reload()">Tải lại trang / Reload</button>
+</div>
+<div id="rotate">
+<div class="phone" aria-hidden="true"></div>
+<b>Xoay ngang điện thoại nhé!</b>
+<span lang="en">Please turn your phone sideways.</span>
+<button type="button" onclick="this.parentNode.className = 'off'">Vẫn chơi dọc / Play upright</button>
+</div>
+<div id="update" role="status" aria-live="polite">
+<span id="update-text"></span>
+<button id="update-go" type="button">Tải lại / Reload</button>
+<button id="update-no" class="quiet" type="button" aria-label="Để sau / Later">&times;</button>
+</div>
+<div id="ime" role="status">
+<span>Đang bật gõ tiếng Việt: Ctrl+Shift để tắt, hoặc dùng phím mũi tên.<br><span lang="en">Vietnamese typing is on: Ctrl+Shift to turn it off, or use the arrow keys.</span></span>
+<button class="quiet" type="button" aria-label="Đóng / Close">&times;</button>
+</div>
+<script>
+const $id = (id) => document.getElementById(id);
+/* gl-scissor-shim (tools/web_page.py checks it): the engine asks for SCISSOR_TEST every frame, which in Chrome waits 5-10 ms
+   for the GPU process. Answer it from what the page itself enabled. */
 (function () {
 	const P = window.WebGL2RenderingContext && WebGL2RenderingContext.prototype;
 	if (!P) { return; }
 	const S = 3089, on = P.enable, off = P.disable, get = P.getParameter;
-	const flag = new WeakMap();  // context -> {v: is SCISSOR_TEST on}
+	const flag = new WeakMap();
 	function of(gl) {
 		let f = flag.get(gl);
 		if (!f) {
@@ -96,297 +95,332 @@ body { color: #f5e6c4; background-color: #2a1a0f; overflow: hidden; touch-action
 	P.disable = function (c) { if (c === S) { of(this).v = false; } off.call(this, c); };
 	P.getParameter = function (p) { return p === S ? of(this).v : get.call(this, p); };
 }());
-
-// Remember every AudioContext the engine creates, so the tab can silence them when it is hidden (phone locked, tab
-// switched) without any game code: a suspended context stops the mixer and the sound. Must run before the engine.
+// Silence the engine's sound while the tab is hidden: a suspended context stops the mixer. Must run before the engine.
 (function () {
 	const Native = window.AudioContext || window.webkitAudioContext;
 	if (!Native) { return; }
-	const all = [];
-	const mine = new WeakSet();  // contexts that WE suspended (never resume one the engine or the user stopped)
-	class Tracked extends Native { constructor(o) { super(o); all.push(this); } }
-	window.AudioContext = Tracked;
-	window.webkitAudioContext = Tracked;
-	function pause() {
+	const all = [], mine = new WeakSet();  // mine: stopped here, so started again here
+	window.AudioContext = window.webkitAudioContext = class Tracked extends Native { constructor(o) { super(o); all.push(this); } };
+	function hush(on) {
 		for (const c of all) {
-			if (c.state === 'running') { mine.add(c); c.suspend().catch(() => {}); }
+			if (on && c.state === 'running') { mine.add(c); c.suspend().catch(() => {}); }
+			if (!on && mine.delete(c) && c.state !== 'closed') { c.resume().catch(() => {}); }
 		}
 	}
-	function resume() {
-		for (const c of all) {
-			if (mine.has(c)) { mine.delete(c); if (c.state !== 'closed') { c.resume().catch(() => {}); } }
-		}
-	}
-	document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); } else { resume(); } });
-	window.addEventListener('pagehide', pause);
-	window.addEventListener('pageshow', () => { if (!document.hidden) { resume(); } });
-	window.__audioContexts = all;
+	document.addEventListener('visibilitychange', () => hush(document.hidden));
+	window.addEventListener('pagehide', () => hush(true));
+	window.addEventListener('pageshow', () => hush(document.hidden));
 }());
-		</script>
-		<script src="index.js"></script>
-		<script>
-// keep the browser's "install app" offer so the game's own button can open it later
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.__installEv = e; });
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":36765316,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
-const GODOT_THREADS_ENABLED = false;
-
+/* telex-filter: UniKey sends text instead of W, S, D...: press the key that made it. Explained in tests/web_telex_test.js */
 (function () {
-	const overlay = document.getElementById('status');
-	const fill = document.getElementById('fill');
-	const pct = document.getElementById('pct');
-	const notice = document.getElementById('status-notice');
-	const bar = document.getElementById('bar');
-	const spin = document.getElementById('spin');
-	let initializing = true;
-	let stall = 0;
-	let seen = 0;
-
-	const reloadBtn = document.getElementById('reload');
-	let swReg = null;
-
-	function show() { overlay.style.display = ''; overlay.style.visibility = 'visible'; }
-
-	function fail(text) {
-		console.error(text);
-		clearTimeout(stall);
-		spin.style.display = 'none';
-		bar.style.display = 'none';
-		pct.style.display = 'none';
-		notice.style.display = 'block';
-		notice.textContent = text;
-		reloadBtn.style.display = 'inline-block';
-		initializing = false;
-		show();
-	}
-
-	function friendly(err) {
-		const msg = (err instanceof Error) ? err.message : String(err);
-		return 'Không tải được game. Hãy thử tải lại trang, hoặc dùng Chrome / Edge / Safari bản mới.\n' +
-			'Could not load the game. Reload the page, or use a recent Chrome / Edge / Safari.\n\n(' + msg + ')';
-	}
-
-	const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
-	if (missing.length !== 0) {
-		fail('Trình duyệt này quá cũ hoặc đang tắt WebGL, nên chưa chơi được. Hãy dùng Chrome, Edge, Firefox hoặc Safari bản mới.\n' +
-			'This browser is too old or has WebGL turned off. Please use a recent Chrome, Edge, Firefox or Safari.\n\n' + missing.join(', '));
+const cv = $id('canvas'), box = $id('ime');
+const MARK = { '\u0300': 'f', '\u0301': 's', '\u0309': 'r', '\u0303': 'x', '\u0323': 'j', '\u0306': 'w', '\u031b': 'w' };
+const held = new Set(), real = new Set();
+let text = '', old = null, last = '', skip = 0, wait = 0, guard = 0, blind = false, fed = false;
+const letter = (e) => e.code === 'Space' ? ' ' : e.code.startsWith('Key') ? e.code[3].toLowerCase() : '';
+const packet = (e) => e.keyCode === 231 || (!e.code && e.key.length === 1);
+const stop = (e) => { e.preventDefault(); e.stopImmediatePropagation(); };
+// "ứ" -> u w s; m: a mark on the letter before
+function typed(t) {
+	let base = '';
+	return [...t.replace(/đ/g, 'd\u0302').normalize('NFD')].map((c) => {
+		const k = c === '\u0302' ? base : MARK[c];
+		if (!k) { base = c; }
+		return { k: k || c, m: !!k };
+	});
+}
+function keyOf(before, now) {
+	const left = typed(before).map((x) => x.k), all = typed(now), end = all[all.length - 1];
+	const more = all.filter((x) => { const i = left.indexOf(x.k); if (i >= 0) { left.splice(i, 1); } return i < 0; });
+	if (end.k === ' ' || (!end.m && more.includes(end))) { return end.k; }
+	if (more.length) { return (more.filter((x) => x.m).pop() || more.pop()).k; }
+	return left.length && end.k !== 'w' ? 'z' : end.k;
+}
+function send(type, k) {
+	const code = k === ' ' ? 'Space' : k.length > 1 ? k : 'Key' + k.toUpperCase();
+	cv.dispatchEvent(new KeyboardEvent(type, { key: k, code, bubbles: true }));
+}
+const up = (k) => { if (held.delete(k)) { send('keyup', k); } };
+function letGo() { [...held].forEach(up); real.clear(); text = ''; old = null; skip = 0; }
+function watch() {  // the last key repeats: silence = keyup lost
+	clearTimeout(guard);
+	if (held.size) { guard = setTimeout(letGo, held.has(last) ? 1600 : 15000); }
+}
+function flush() {
+	clearTimeout(wait);
+	if (old === null) { return; }
+	const was = old, cut = was.startsWith(text);
+	old = null;
+	if (cut) {  // a real one
+		send('keydown', 'Backspace');
+		if (!skip) { send('keyup', 'Backspace'); }
+		skip = 0;
 		return;
 	}
-	// The service worker is registered beside the downloads, never in front of them. Only when a new version is already
-	// waiting does the page switch to it first (while nothing is running), for at most 4 s.
-	let swWork = Promise.resolve();
-	function prepareOffline() {
-		const sw = navigator.serviceWorker;
-		if (!sw || !GODOT_CONFIG.serviceWorker) { return Promise.resolve(); }
-		swWork = sw.register(GODOT_CONFIG.serviceWorker, { updateViaCache: 'none' }).then((reg) => { swReg = reg; })
-			.catch((e) => console.warn('offline play unavailable', e));
-		if (!sw.controller) { return Promise.resolve(); }
-		let started = false;
-		const update = sw.getRegistration().then((reg) => {  // local lookup, no network
-			if (!reg || !reg.waiting) { return undefined; }
-			return new Promise(() => {
-				sw.addEventListener('controllerchange', () => { if (!started) { window.location.reload(); } }, { once: true });
-				swWork.then(() => reg.waiting && reg.waiting.postMessage('update'));  // Chrome only hands over after register()
-			});
-		});
-		const limit = new Promise((resolve) => setTimeout(resolve, 4000));
-		return Promise.race([update, limit]).catch(() => {}).then(() => { started = true; });
+	const k = keyOf(was, text), plain = text.startsWith(was) && /[a-z ]$/.test(text);
+	if (!/^[a-z ]$/.test(k)) { return; }
+	if (k === ' ') { text = ''; }
+	last = k;
+	if (!held.has(k) && !real.has(k)) {
+		held.add(k);
+		send('keydown', k);
+		if (plain) { setTimeout(up, 120, k); }  // on-screen keyboard: no keyup
 	}
-
-	// First visit: the big files came straight from the network, so let the worker store them for offline play. It
-	// revalidates them, so they are copied from the browser's own cache (304), not downloaded twice.
-	function storeBig() {
-		const sw = navigator.serviceWorker;
-		if (!swReg || (navigator.connection && navigator.connection.saveData)) { return; }
-		sw.ready.then((reg) => reg.active && reg.active.postMessage({ type: 'fetch-big' })).catch(() => {});
-	}
-
-	// Chrome on Windows needs 9-10 s to compile two 3D shaders of the engine, once per browser, with the page frozen.
-	// site/warm/ compiles the same sources during the download instead. Only a hint: any failure is ignored.
-	function warmShaders() {
-		if (!/Windows.*Chrome\//.test(navigator.userAgent)) { return Promise.resolve(); }
-		return new Promise((resolve) => {
-			const s = document.createElement('script');
-			s.src = 'warm_shaders.js';
-			s.onerror = resolve;
-			s.onload = () => resolve(window.__warmShaders && window.__warmShaders());
-			document.head.appendChild(s);
-			setTimeout(resolve, 15000);
-		}).catch(() => {});
-	}
-
-	// window.__gameReady(false): the game is still preparing, keep this screen (for 20 s after the last such call);
-	// window.__gameReady(): show the game. A game that says nothing is shown once its frames run smoothly (3 s at most).
-	let hold = 0;
-	function reveal() {
-		clearTimeout(hold);
-		if (initializing) { overlay.style.display = 'none'; initializing = false; }  // kept (not removed): fail() can bring it back
-	}
-	const afterPaint = (f) => {  // two frames, or 300 ms in a hidden tab
-		let done = false;
-		const go = () => { if (!done) { done = true; f(); } };
-		requestAnimationFrame(() => requestAnimationFrame(go));
-		setTimeout(go, 300);
-	};
-	window.__gameReady = function (state) {
-		clearTimeout(hold);
-		if (state === false) { hold = setTimeout(reveal, 20000); } else { hold = -1; afterPaint(reveal); }
-	};
-	function revealWhenSmooth() {
-		const t0 = performance.now();
-		let last = t0;
-		let calm = 0;
-		(function frame() {
-			if (hold || !initializing) { return; }
-			const t = performance.now();
-			calm = t - last < 50 ? calm + 1 : 0;
-			last = t;
-			if (calm > 10 || t - t0 > 3000) { reveal(); } else { requestAnimationFrame(frame); }
-		}());
-	}
-
-	// ---- after the game is running ------------------------------------------------------------------------
-
-	// A lost WebGL context cannot be revived by the engine: say so and offer a reload (progress is saved on focus-out).
-	document.getElementById('canvas').addEventListener('webglcontextlost', (e) => {
-		e.preventDefault();
-		fail('Màn hình đồ họa của trình duyệt bị ngắt (máy hết bộ nhớ hoặc vừa khóa màn hình). Tải lại trang để chơi tiếp, tiến trình đã được lưu.\n' +
-			'The browser\'s graphics were reset (low memory or screen lock). Reload the page to continue; your progress is saved.');
-	}, false);
-
-	// Ask the browser to keep this site's data (offline copy and save) when storage runs low. Not at page load:
-	// only after the game has run for a while and the player touches it again.
-	window.__storagePersisted = null;
-	window.__storageEstimate = function () {
-		const st = navigator.storage;
-		if (!st || !st.estimate) { return Promise.resolve(null); }
-		return st.estimate().then((e) => ({ usage: e.usage || 0, quota: e.quota || 0, persisted: window.__storagePersisted }))
-			.catch(() => null);
-	};
-	function persistLater() {
-		const st = navigator.storage;
-		if (!st || !st.persist) { return; }
-		const evs = ['pointerdown', 'keydown'];
-		const t0 = Date.now();
-		function onInput() {
-			if (Date.now() - t0 < 30000) { return; }
-			evs.forEach((n) => window.removeEventListener(n, onInput, true));
-			(st.persisted ? st.persisted() : Promise.resolve(false))
-				.then((already) => already || st.persist())
-				.then((ok) => { window.__storagePersisted = !!ok; })
-				.catch(() => {});
+	if (!plain) { hint(); }
+	watch();
+}
+function edit(t, ms) {
+	if (old === null) { old = text; }
+	text = t;
+	clearTimeout(wait);
+	wait = setTimeout(flush, ms);
+}
+const feed = (c) => { fed = c !== '\u202f'; edit(text + c.toLowerCase(), 12); };
+const on = (type, f) => window.addEventListener(type, (e) => { if (e.isTrusted && e.target === cv) { f(e); } }, true);
+on('keydown', (e) => {
+	const k = e.key.toLowerCase();
+	blind = false;
+	if (packet(e)) {
+		if (k.length === 1) { stop(e); feed(k); } else { blind = true; e.stopImmediatePropagation(); }
+	} else if (k === 'backspace' && (text || old !== null) && !e.repeat) {
+		stop(e);
+		if (fed) { fed = false; flush(); }
+		skip++;
+		edit(text.slice(0, -1), 40);
+	} else if (!/^(shift|control|alt|meta|capslock)$/.test(k)) {
+		const c = letter(e);
+		if (c && c !== ' ') { flush(); text = (text + k).slice(-40); } else {
+			if (/[^ -~]/.test(text)) { flush(); }
+			clearTimeout(wait); old = null; text = '';
 		}
-		evs.forEach((n) => window.addEventListener(n, onInput, true));
+		last = c;
+		if (held.has(c)) { stop(e); } else if (c) { real.add(c); }
+		watch();
 	}
-
-	// Ask the service worker something (status of the offline copy, fetch the big files). Resolves null if no worker.
-	window.__swMessage = function (msg, ms) {
-		return new Promise((resolve) => {
-			const target = navigator.serviceWorker && navigator.serviceWorker.controller;
-			if (!target) { resolve(null); return; }
-			const ch = new MessageChannel();
-			const t = setTimeout(() => resolve(null), ms || 5000);
-			ch.port1.onmessage = (e) => { clearTimeout(t); resolve(e.data); };
-			target.postMessage(msg, [ch.port2]);
-		});
-	};
-	window.__swStatus = () => window.__swMessage({ type: 'status' });          // {ok, version, big, cached, missing, failed}
-	window.__swFetchBig = () => window.__swMessage({ type: 'fetch-big' }, 900000);
-
-	// "New version ready" hint and periodic update checks for long sessions.
-	window.__swWaiting = false;
-	function watchUpdates() {
-		const sw = navigator.serviceWorker;
-		const reg = swReg;
-		if (!sw || !reg) { return; }
-		const box = document.getElementById('update');
-		const text = document.getElementById('update-text');
-		const go = document.getElementById('update-go');
-		const no = document.getElementById('update-no');
-		let dismissed = false;
-		function offer() {
-			window.__swWaiting = true;
-			if (dismissed) { return; }
-			text.textContent = 'Có bản mới. Tải lại để dùng. / A new version is ready. Reload to use it.';
-			box.className = 'on';
-		}
-		go.onclick = () => {
-			if (!reg.waiting) { window.location.reload(); return; }
-			sw.addEventListener('controllerchange', () => window.location.reload(), { once: true });
-			reg.waiting.postMessage('update');
-			setTimeout(() => {  // the worker waits while another tab still plays the old version
-				text.textContent = 'Hãy đóng các tab khác của game rồi mở lại. / Close the other tabs of the game, then reopen.';
-				go.style.display = 'none';
-			}, 2500);
-		};
-		no.onclick = () => { dismissed = true; box.className = ''; };
-		function follow() {
-			const w = reg.installing;
-			if (!w) { return; }
-			w.addEventListener('statechange', () => { if (w.state === 'installed' && sw.controller) { offer(); } });
-		}
-		reg.addEventListener('updatefound', follow);
-		follow();  // an update may have been found while the game was starting
-		if (reg.waiting && sw.controller) { offer(); }
-		let last = Date.now();
-		function poll() {
-			if (document.hidden || Date.now() - last < 3600000) { return; }
-			last = Date.now();
-			reg.update().catch(() => {});
-		}
-		document.addEventListener('visibilitychange', poll);
-		setInterval(poll, 900000);
-	}
-
-	function waitMessage() {
-		clearTimeout(stall);
-		stall = setTimeout(() => {
-			if (initializing) { pct.textContent = 'Mạng hơi chậm, vẫn đang tải… / Slow network, still loading…'; }
-		}, 15000);
-	}
-
-	function opening() {
-		clearTimeout(stall);
-		seen = Infinity;
-		fill.style.width = '100%';
-		bar.setAttribute('aria-valuenow', '100');
-		pct.textContent = 'Đang mở sách… / Opening the book…';
-	}
-
-	show();
-	prepareOffline().then(() => {
-		waitMessage();
-		// Same steps as engine.startGame(), taken apart so the text can change, and be painted, before the page blocks.
-		const pack = GODOT_CONFIG.mainPack || GODOT_CONFIG.executable + '.pck';
-		const engine = new Engine(Object.assign({}, GODOT_CONFIG, {
-			'args': ['--main-pack', pack].concat(GODOT_CONFIG.args || []),
-			'onProgress': function (current, total) {
-				if (current <= seen) { return; }  // called every frame: only react to new bytes
-				seen = current;
-				const mb = (current / 1048576).toFixed(0);
-				if (total > 0 && current >= total) { opening(); return; }
-				waitMessage();
-				if (total > 0) {
-					const p = Math.round(current / total * 100);
-					fill.style.width = p + '%';
-					bar.setAttribute('aria-valuenow', String(p));
-					pct.textContent = p + '%  (' + mb + ' / ' + (total / 1048576).toFixed(0) + ' MB)';
-				} else {
-					pct.textContent = mb + ' MB…';
-				}
-			},
-		}));
-		const warm = warmShaders();
-		return Promise.all([engine.init(GODOT_CONFIG.executable), engine.preloadFile(pack, pack)])
-			.then(() => { opening(); return warm; })
-			.then(() => new Promise(afterPaint))
-			.then(() => engine.start());
-	}).then(() => {
-		revealWhenSmooth();
-		persistLater();
-		swWork.then(() => { watchUpdates(); setTimeout(storeBig, 1500); });
-	}).catch((err) => fail(friendly(err)));
+});
+on('keypress', (e) => { if (blind) { stop(e); feed(e.key); } });
+on('keyup', (e) => {
+	if (packet(e)) { stop(e); return; }
+	if (e.key === 'Backspace') { if (skip) { skip--; stop(e); } return; }
+	const c = letter(e);
+	if (!c) { return; }
+	flush();
+	if (!held.delete(c) && !real.delete(c)) { up([...held].pop()); }  // taken for another key
+	if (last === c) { last = ''; }
+	watch();
+});
+window.addEventListener('blur', letGo);
+cv.addEventListener('blur', letGo);
+let hint = () => {
+	hint = () => {};
+	try { if (localStorage.imeHint) { return; } localStorage.imeHint = 1; } catch (e) { /* no storage */ }
+	const hide = () => { box.className = ''; };
+	box.className = 'on';
+	box.onmousedown = (e) => e.preventDefault();  // focus stays
+	box.lastElementChild.onclick = hide;
+	setTimeout(hide, 12000);
+};
 }());
-		</script>
-	</body>
+</script>
+<script src="index.js"></script>
+<script>
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.__installEv = e; });
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":43155688,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+(function () {
+const overlay = $id('status'), notice = $id('status-notice'), bar = $id('bar'), fill = $id('fill'), pct = $id('pct');
+let initializing = true, stall = 0, seen = 0, swReg = null;
+function show() { overlay.style.cssText = 'visibility:visible'; }
+function fail(text) {
+	console.error(text);
+	clearTimeout(stall);
+	for (const n of [$id('spin'), bar, pct]) { n.style.display = 'none'; }
+	notice.style.display = 'block';
+	notice.textContent = text;
+	$id('reload').style.display = 'inline-block';
+	initializing = false;
+	show();
+}
+function friendly(err) {
+	const msg = err.message || err;
+	return 'Không tải được game. Hãy thử tải lại trang, hoặc dùng Chrome / Edge / Safari bản mới.\n' +
+		'Could not load the game. Reload the page, or use a recent Chrome / Edge / Safari.\n\n(' + msg + ')';
+}
+const missing = Engine.getMissingFeatures({ threads: false });
+if (missing.length !== 0) {
+	fail('Trình duyệt này quá cũ hoặc đang tắt WebGL, nên chưa chơi được. Hãy dùng Chrome, Edge, Firefox hoặc Safari bản mới.\n' +
+		'This browser is too old or has WebGL turned off. Please use a recent Chrome, Edge, Firefox or Safari.\n\n' + missing.join(', '));
+	return;
+}
+// waits (4 s at most) only for a new version
+let swWork = Promise.resolve();
+function prepareOffline() {
+	const sw = navigator.serviceWorker;
+	if (!sw || !GODOT_CONFIG.serviceWorker) { return Promise.resolve(); }
+	swWork = sw.register(GODOT_CONFIG.serviceWorker, { updateViaCache: 'none' }).then((reg) => { swReg = reg; })
+		.catch((e) => console.warn('offline play unavailable', e));
+	if (!sw.controller) { return Promise.resolve(); }
+	let started = false;
+	const update = sw.getRegistration().then((reg) => {
+		if (!reg || !reg.waiting) { return; }
+		return new Promise(() => {
+			sw.addEventListener('controllerchange', () => { if (!started) { location.reload(); } }, { once: true });
+			swWork.then(() => reg.waiting && reg.waiting.postMessage('update'));
+		});
+	});
+	const limit = new Promise((resolve) => setTimeout(resolve, 4000));
+	return Promise.race([update, limit]).catch(() => {}).then(() => { started = true; });
+}
+// first visit: the worker stores the big files for offline play (from the browser's cache)
+function storeBig() {
+	const sw = navigator.serviceWorker;
+	if (!swReg || (navigator.connection && navigator.connection.saveData)) { return; }
+	sw.ready.then((reg) => reg.active && reg.active.postMessage({ type: 'fetch-big' })).catch(() => {});
+}
+// Chrome on Windows compiles two 3D shaders for 10 s, page frozen: do it during the download (a hint, may fail)
+function warmShaders() {
+	if (!/Windows.*Chrome\//.test(navigator.userAgent)) { return Promise.resolve(); }
+	return new Promise((resolve) => {
+		const s = document.createElement('script');
+		s.src = 'warm_shaders.js';
+		s.onerror = resolve;
+		s.onload = () => resolve(window.__warmShaders && window.__warmShaders());
+		document.head.appendChild(s);
+		setTimeout(resolve, 15000);
+	}).catch(() => {});
+}
+// __gameReady(false): still preparing (20 s at most); __gameReady(): show the game; silent: once frames run smoothly
+let hold = 0;
+function reveal() {
+	clearTimeout(hold);
+	if (initializing) { overlay.style.display = 'none'; initializing = false; }
+}
+const afterPaint = (f) => {
+	let done = false;
+	const go = () => { if (!done) { done = true; f(); } };
+	requestAnimationFrame(() => requestAnimationFrame(go));
+	setTimeout(go, 300);
+};
+window.__gameReady = function (state) {
+	clearTimeout(hold);
+	if (state === false) { hold = setTimeout(reveal, 20000); } else { hold = -1; afterPaint(reveal); }
+};
+function revealWhenSmooth() {
+	const t0 = performance.now();
+	let last = t0, calm = 0;
+	(function frame() {
+		if (hold || !initializing) { return; }
+		const t = performance.now();
+		calm = t - last < 50 ? calm + 1 : 0;
+		last = t;
+		if (calm > 10 || t - t0 > 3000) { reveal(); } else { requestAnimationFrame(frame); }
+	}());
+}
+$id('canvas').addEventListener('webglcontextlost', (e) => {
+	e.preventDefault();
+	fail('Đồ họa của trình duyệt bị ngắt (hết bộ nhớ hoặc khóa màn hình). Tải lại trang để chơi tiếp, tiến trình đã được lưu.\n' +
+		'The graphics were reset (low memory or screen lock). Reload to continue; your progress is saved.');
+}, false);
+// keep the save when storage runs low: asked only after 30 s of play
+function persistLater() {
+	const st = navigator.storage;
+	if (!st || !st.persist) { return; }
+	const evs = ['pointerdown', 'keydown'], t0 = Date.now();
+	function onInput() {
+		if (Date.now() - t0 < 30000) { return; }
+		evs.forEach((n) => window.removeEventListener(n, onInput, true));
+		st.persist().catch(() => {});
+	}
+	evs.forEach((n) => window.addEventListener(n, onInput, true));
+}
+// ask the worker for {ok, version, big, cached, missing, failed}; null without one
+window.__swStatus = () => new Promise((resolve) => {
+	const target = navigator.serviceWorker && navigator.serviceWorker.controller;
+	if (!target) { resolve(null); return; }
+	const ch = new MessageChannel();
+	ch.port1.onmessage = (e) => resolve(e.data);
+	setTimeout(resolve, 5000, null);
+	target.postMessage({ type: 'status' }, [ch.port2]);
+});
+window.__swWaiting = false;
+function watchUpdates() {
+	const sw = navigator.serviceWorker, reg = swReg;
+	if (!sw || !reg) { return; }
+	const box = $id('update'), text = $id('update-text'), go = $id('update-go');
+	let dismissed = false;
+	function offer() {
+		window.__swWaiting = true;
+		if (dismissed) { return; }
+		text.textContent = 'Có bản mới. Tải lại để dùng. / A new version is ready. Reload to use it.';
+		box.className = 'on';
+	}
+	go.onclick = () => {
+		if (!reg.waiting) { location.reload(); return; }
+		sw.addEventListener('controllerchange', () => location.reload(), { once: true });
+		reg.waiting.postMessage('update');
+		setTimeout(() => {
+			text.textContent = 'Hãy đóng các tab khác của game rồi mở lại. / Close the other tabs of the game, then reopen.';
+			go.style.display = 'none';
+		}, 2500);
+	};
+	$id('update-no').onclick = () => { dismissed = true; box.className = ''; };
+	function follow() {
+		const w = reg.installing;
+		if (!w) { return; }
+		w.addEventListener('statechange', () => { if (w.state === 'installed' && sw.controller) { offer(); } });
+	}
+	reg.addEventListener('updatefound', follow);
+	follow();
+	if (reg.waiting && sw.controller) { offer(); }
+	let last = Date.now();
+	function poll() {
+		if (document.hidden || Date.now() - last < 3600000) { return; }
+		last = Date.now();
+		reg.update().catch(() => {});
+	}
+	document.addEventListener('visibilitychange', poll);
+	setInterval(poll, 900000);
+}
+function progress(p) { fill.style.width = p + '%'; bar.ariaValueNow = p; }
+function waitMessage() {
+	clearTimeout(stall);
+	stall = setTimeout(() => {
+		if (initializing) { pct.textContent = 'Mạng hơi chậm, vẫn đang tải… / Slow network, still loading…'; }
+	}, 15000);
+}
+function opening() {
+	clearTimeout(stall);
+	seen = Infinity;
+	progress(100);
+	pct.textContent = 'Đang mở sách… / Opening the book…';
+}
+show();
+prepareOffline().then(() => {
+	waitMessage();
+	const pack = GODOT_CONFIG.mainPack || GODOT_CONFIG.executable + '.pck';
+	const engine = new Engine(Object.assign({}, GODOT_CONFIG, {
+		'args': ['--main-pack', pack].concat(GODOT_CONFIG.args || []),
+		'onProgress': function (current, total) {
+			if (current <= seen) { return; }
+			seen = current;
+			const mb = (current / 1048576).toFixed(0);
+			if (total > 0 && current >= total) { opening(); return; }
+			waitMessage();
+			if (total > 0) { progress(Math.round(current / total * 100)); }
+			pct.textContent = total > 0 ? bar.ariaValueNow + '%  (' + mb + ' / ' + (total / 1048576).toFixed(0) + ' MB)' : mb + ' MB…';
+		},
+	}));
+	const warm = warmShaders();
+	return Promise.all([engine.init(GODOT_CONFIG.executable), engine.preloadFile(pack, pack)])
+		.then(() => { opening(); return warm; })
+		.then(() => new Promise(afterPaint))
+		.then(() => engine.start());
+}).then(() => {
+	revealWhenSmooth();
+	persistLater();
+	swWork.then(() => { watchUpdates(); setTimeout(storeBig, 1500); });
+}).catch((err) => fail(friendly(err)));
+}());
+</script>
+</body>
 </html>
 
