@@ -543,7 +543,9 @@ def check_ui():
     # keys the scripts ask for: Loc.t("key"), Loc.t("prefix_" + x) and Loc.t(variable)
     used, prefixes, dynamic = {}, {}, {}     # key -> "file:line"
     variables = {}                           # (file, variable passed to Loc.t) -> "file:line"
-    assigned = {}                            # (file or None, variable) -> [(literal, "file:line")]
+    # A local variable counts only inside its own function (0 = member or not declared there).
+    assigned = {}                            # (file or None, function line, variable) -> [(literal, "file:line")]
+    assigned_pre = {}                        # the same for `"prefix_" + x`
     texts = {}
     for f in sorted(SRC.rglob("*.gd")):
         try:
@@ -552,26 +554,39 @@ def check_ui():
             warn(where, "engine", "cannot read %s" % rel(f))
     call = re.compile(r'''\bLoc\.t\(\s*(?:(?:"([^"]*)"|'([^']*)')\s*([)+])|([A-Za-z_]\w*)\s*\))''')
     for f, lines in texts.items():
+        func, own = 0, set()     # line of the top-level function we are in, and the variables it declares
         for n, line in enumerate(lines, 1):
             if line.lstrip().startswith("#"):
                 continue
+            if re.match(r"(?:static\s+)?func\s", line):
+                func, own = n, set()
+            m = re.match(r"\s+(?:var|const)\s+(\w+)", line)
+            if m and func:
+                own.add(m.group(1))
             at = "%s:%d" % (rel(f), n)
             for m in call.finditer(line):
                 if m.group(4):
-                    variables.setdefault((f, m.group(4)), at)
+                    variables.setdefault((f, func if m.group(4) in own else 0, m.group(4)), at)
                 else:
                     key = m.group(1) if m.group(1) is not None else m.group(2)
                     (used if m.group(3) == ")" else prefixes).setdefault(key, at)
             # `var title_key := "quiz_title"`, `msg = "a" if x else "b"` (same file as the Loc.t call)
             m = re.match(r'\s*(?:var\s+|const\s+)?([A-Za-z_]\w*)\s*(?::\s*\w+\s*)?:?=(?!=)(.*)$', line)
             if m:
-                assigned.setdefault((f, m.group(1)), []).extend((k, at) for k in value_literals(m.group(2)))
+                scope = (f, func if m.group(1) in own else 0, m.group(1))
+                lead = re.match(r'"([^"]+_)"\s*\+', m.group(2).strip())
+                if lead:     # `var key := "prefix_" + id`: checked as a prefix
+                    assigned_pre.setdefault(scope, []).append((lead.group(1), at))
+                else:
+                    assigned.setdefault(scope, []).extend((k, at) for k in value_literals(m.group(2)))
             # `panel.set("title_key", "a" if x else "b")` (sets a member of another script)
             m = re.search(r'\.set\(\s*"(\w+)"\s*,(.*)$', line)
             if m:
-                assigned.setdefault((None, m.group(1)), []).extend((k, at) for k in value_literals(m.group(2)))
-    for (f, var), _at in variables.items():
-        for key, at in assigned.get((f, var), []) + assigned.get((None, var), []):
+                assigned.setdefault((None, 0, m.group(1)), []).extend((k, at) for k in value_literals(m.group(2)))
+    for (f, func, var), _at in variables.items():
+        for pre, at in assigned_pre.get((f, func, var), []):
+            prefixes.setdefault(pre, at)
+        for key, at in assigned.get((f, func, var), []) + assigned.get((None, 0, var), []):
             dynamic.setdefault(key, at)
             # numbered families such as rank_0 .. rank_4 picked from a table in the same file
             m = re.match(r"(.*_)\d+$", key)

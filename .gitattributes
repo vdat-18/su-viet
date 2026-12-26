@@ -1,0 +1,2 @@
+# copied byte for byte into the website, and its size is checked: same line endings everywhere
+site/web_shell.html text eol=lf
