@@ -1,0 +1,12 @@
+{
+	"ck_locked_n": {"vi": "Còn %d thẻ đang chờ", "en": "%d more cards waiting"},
+	"ck_locked_n_1": {"vi": "Còn %d thẻ đang chờ", "en": "%d more card waiting"},
+	"ck_new_n": {"vi": "%d tem mới", "en": "%d new stamps"},
+	"ck_new_n_1": {"vi": "%d tem mới", "en": "%d new stamp"},
+	"ck_new": {"vi": "Mới", "en": "New"},
+	"ck_more_cmd": {"vi": "Còn %d vị tướng trên dòng thời gian", "en": "%d more commanders on the timeline"},
+	"ck_more_cmd_1": {"vi": "Còn %d vị tướng trên dòng thời gian", "en": "%d more commander on the timeline"},
+	"ck_master": {"vi": "Tinh thông", "en": "Master"},
+	"ck_replay": {"vi": "Xem lại", "en": "Replay"},
+	"ck_era_pos": {"vi": "Thời %d/%d", "en": "Era %d of %d"}
+}

@@ -5,11 +5,13 @@ extends Control
 ## Progress (Save, per pupil profile): mmu_museum = {theme, items, rooms, mistakes} of the last finished museum.
 ## Args: back (default "explore"), mode ("view" opens the saved card), seed (int, fixed shortlist for tests).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const MM := preload("res://src/core/mini_museum.gd")
 const Palette := preload("res://src/core/palette.gd")
 
 var args: Dictionary = {}
 var _body: VBoxContainer
+var _count: Label           # header plaque: exhibits picked
 var _seed := 0
 var _ids: Array = []        # episode ids that have an illustration
 var _short: Array = []      # shortlist
@@ -24,7 +26,8 @@ const LOCK_SEC := 0.5
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("mmu_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("mmu_title"), str(args.get("back", "explore")), {"help": Shell.steps([Loc.t("mmu_intro")])})
+	_count = Shell.stat(content, "picked")
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -125,20 +128,17 @@ func _art_box(id: String) -> Control:
 
 func show_home() -> void:
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("mmu_intro"), 22, UI.INK))
-	var first: Button = null
+	var spec := {"steps": Shell.steps([Loc.t("mmu_intro")]), "note": Loc.t("mmu_note"),
+		"start_text": Loc.t("mmu_btn_new"), "start": start_new}
 	var saved := saved_museum()
 	if not saved.is_empty():
-		vb.add_child(UI.label(Loc.t("mmu_saved_line") % [Loc.t("mmu_theme_" + str(saved["theme"])), "%d/3" % MM.stars(saved)], 21, UI.INDIGO))
-		first = _btn(Loc.t("mmu_btn_view"), func(): show_card(saved, false))
-		vb.add_child(first)
-	var nb := _btn(Loc.t("mmu_btn_new"), func(): start_new())
-	vb.add_child(nb)
-	if first == null:
-		first = nb
-	vb.add_child(UI.label(Loc.t("mmu_note"), 18, Color(UI.INK, 0.7)))
-	_focus.call_deferred(first)
+		var st := MM.stars(saved)
+		var mine := VBoxContainer.new()
+		mine.add_theme_constant_override("separation", UI.S3)
+		mine.add_child(UI.label(Loc.t("mmu_saved_line") % [Loc.t("mmu_theme_" + str(saved["theme"])), "%d/3" % st], UI.T_BODY, UI.INDIGO))
+		mine.add_child(_btn(Loc.t("mmu_btn_view"), func(): show_card(saved, false), 64))
+		spec.merge({"extra": mine, "stars": st, "seal": Shell.tier(true, false, st, 3)})
+	Shell.intro(_body, spec)
 
 
 func start_new() -> void:
@@ -147,8 +147,13 @@ func start_new() -> void:
 	_idx = 0
 	_state = {}
 	_msg = ""
+	_tally()
 	_short = MM.candidates(_seed, _ids, _unlocked())
 	show_themes()
+
+
+func _tally() -> void:
+	_count.text = Loc.t("mmu_pick_count") % [_picked.size(), MM.PICK]
 
 
 # ---- theme ---------------------------------------------------------------------------------------
@@ -179,7 +184,6 @@ func show_pick() -> void:
 	_clear()
 	var id: String = str(_short[_idx])
 	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("mmu_pick_count") % [_picked.size(), MM.PICK], 22, UI.INDIGO))
 	vb.add_child(UI.label(Loc.t("mmu_pick_item") % [_idx + 1, _short.size(), _title(id)], 26, UI.RED))
 	vb.add_child(_art_box(id))
 	vb.add_child(UI.label(Loc.t("mmu_when") % _year(id), 21, UI.INK))
@@ -195,13 +199,13 @@ func show_pick() -> void:
 	var nav := HBoxContainer.new()
 	nav.add_theme_constant_override("separation", 12)
 	vb.add_child(nav)
-	nav.add_child(_btn("< " + Loc.t("mmu_btn_prev"), func(): step(-1)))
-	nav.add_child(_btn(Loc.t("mmu_btn_next") + " >", func(): step(1)))
+	nav.add_child(_btn(Loc.t("mmu_btn_prev"), func(): step(-1)))
+	nav.add_child(_btn(Loc.t("mmu_btn_next"), func(): step(1)))
 	var done := _btn(Loc.t("mmu_btn_done_pick"), func(): start_place())
 	done.disabled = _picked.size() != MM.PICK
 	vb.add_child(done)
 	if _picked.size() != MM.PICK:
-		vb.add_child(UI.label(Loc.t("mmu_pick_need"), 18, Color(UI.INK, 0.7)))
+		vb.add_child(UI.label(Loc.t("mmu_pick_need"), 18, UI.INK_SOFT))
 	_focus.call_deferred(done if _picked.size() == MM.PICK else tb)
 
 
@@ -215,6 +219,8 @@ func toggle_pick(id: String) -> void:
 		_picked.erase(id)
 	elif _picked.size() < MM.PICK:
 		_picked.append(id)
+		Shell.bump(_count)
+	_tally()
 	show_pick()
 
 
@@ -289,20 +295,16 @@ func finish() -> void:
 
 func show_card(m: Dictionary, fresh: bool) -> void:
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("mmu_card_h"), 24, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("mmu_theme_" + str(m["theme"])), 32, UI.RED))
-	vb.add_child(UI.label(Loc.t("mmu_card_curator"), 20, Color(UI.INK, 0.8)))
-	vb.add_child(UI.label(Loc.t("mmu_card_stars") % [MM.stars(m), int(m["mistakes"])], 21, UI.GOLD_TEXT))
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S2)
 	for r in MM.ROOM_COUNT:
 		vb.add_child(UI.label(Loc.t("mmu_room_%d" % r), 23, UI.INDIGO))
 		var items := MM.room_items(m, r)
 		if items.is_empty():
-			vb.add_child(UI.label(Loc.t("mmu_card_empty"), 19, Color(UI.INK, 0.6)))
+			vb.add_child(UI.label(Loc.t("mmu_card_empty"), 19, UI.INK_SOFT))
 		for id in items:
 			vb.add_child(UI.label("%s  (%s)" % [_title(str(id)), _year(str(id))], 20, UI.INK))
-	vb.add_child(UI.label(Loc.t("mmu_note"), 17, Color(UI.INK, 0.7)))
-	var again := _btn(Loc.t("mmu_btn_again"), func(): start_new())
-	vb.add_child(again)
-	vb.add_child(_btn(Loc.t("mmu_btn_home"), func(): show_home()))
-	_focus.call_deferred(again)
+	Shell.finish(_body, {"won": fresh, "head": Loc.t("mmu_theme_" + str(m["theme"])), "stars": MM.stars(m),
+		"stats": [Loc.t("mmu_card_h"), Loc.t("mmu_card_curator"), Loc.t("mmu_card_stars") % [MM.stars(m), int(m["mistakes"])]],
+		"body": UI.card(vb), "note": Loc.t("mmu_note"),
+		"buttons": [[Loc.t("mmu_btn_home"), show_home, "quiet"], [Loc.t("mmu_btn_again"), start_new, "primary"]]})

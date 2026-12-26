@@ -9,6 +9,8 @@ extends Control
 const Platform := preload("res://src/core/platform.gd")
 const Logic = preload("res://src/core/courier_logic.gd")
 
+const Shell := preload("res://src/ui/game_shell.gd")
+
 const DATA := "res://src/data/courier.json"
 const SAVE_STARS := "cou_stars"
 const SAVE_TIME := "cou_time"
@@ -38,7 +40,7 @@ var args: Dictionary = {}
 var _levels: Array = []
 var _idx := 0
 var _scr := SCR_MENU
-var _help_return := SCR_MENU
+var _help_return := SCR_READY
 var _sim: RefCounted = null
 var _acc := 0.0
 var _crouch := false
@@ -47,7 +49,8 @@ var _stick_on := false
 var _result: Dictionary = {}
 
 var _page_root: Control
-var _menu_vb: VBoxContainer
+var _menu: VBoxContainer
+var _end: MarginContainer     # holds the shell end card over the map
 var _game: Control
 var _canvas: Control
 var _time_l: Label
@@ -66,16 +69,11 @@ var _card_btns: GridContainer
 
 func _ready() -> void:
 	_levels = _load_levels()
-	var content := UI.page(self, Loc.t("cou_title"), str(args.get("back", "minigames")))
-	_page_root = content.get_parent().get_parent() as Control
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	content.add_child(scroll)
-	_menu_vb = VBoxContainer.new()
-	_menu_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_menu_vb.add_theme_constant_override("separation", 10)
-	scroll.add_child(_menu_vb)
+	var help: Array = Array(Loc.t("cou_help_text").split("\n\n"))
+	if not Platform.show_keys():
+		help.append(Loc.t("cou_touch"))
+	_menu = Shell.open(self, Loc.t("cou_title"), str(args.get("back", "minigames")), {"help": help, "keys": Loc.t("cou_keys")})
+	_page_root = _menu.get_parent().get_parent() as Control
 	_build_game()
 	_show_menu()
 
@@ -101,75 +99,78 @@ func _stars_of(id: String) -> int:
 func _show_menu() -> void:
 	_scr = SCR_MENU
 	_card.visible = false
+	_drop_end()
 	_game.visible = false
 	_page_root.visible = true
 	_fill_menu()
-	var focus: Array = _first_buttons()
-	if not focus.is_empty():
-		_focus_later.call_deferred(focus[0])
-
-
-func _first_buttons() -> Array:
-	var out: Array = []
-	for c in _menu_vb.find_children("*", "Button", true, false):
-		out.append(c)
-	return out
 
 
 func _fill_menu() -> void:
-	for c in _menu_vb.get_children():
+	for c in _menu.get_children():
+		_menu.remove_child(c)
 		c.queue_free()
-		_menu_vb.remove_child(c)
-	var intro := UI.label(Loc.t("cou_intro"), 20)
-	_menu_vb.add_child(intro)
-	_menu_vb.add_child(UI.label(Loc.t("cou_fiction"), 17, UI.INK.lightened(0.25)))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	_menu_vb.add_child(row)
-	var easy_btn := UI.button(Loc.t("cou_easy_on") if _easy() else Loc.t("cou_easy_off"), _toggle_easy, Vector2(250, 56))
-	row.add_child(easy_btn)
-	row.add_child(UI.button(Loc.t("cou_howto"), _open_help_from_menu, Vector2(180, 56)))
+	var list := VBoxContainer.new()
+	list.custom_minimum_size.x = 600
+	list.add_theme_constant_override("separation", UI.S3)
 	var total := 0
-	for lv: Dictionary in _levels:
-		total += _stars_of(str(lv["id"]))
-	_menu_vb.add_child(UI.label(Loc.t("cou_stars_total") % [total, _levels.size() * 3], 20, UI.RED))
-	_menu_vb.add_child(UI.label(Loc.t("cou_legend"), 17))
 	var best_t: Dictionary = {}
 	var bt: Variant = Save.get_v(SAVE_TIME, {})
 	if bt is Dictionary:
 		best_t = bt
+	var next: Button = null   # the first level without a star
+	var first: Button = null
 	for setting in range(1, 4):
-		_menu_vb.add_child(UI.label(Loc.t("cou_s%d_name" % setting), 28, UI.RED))
-		_menu_vb.add_child(UI.label(Loc.t("cou_s%d_text" % setting), 17))
+		list.add_child(UI.heading(Loc.t("cou_s%d_name" % setting)))
+		list.add_child(UI.label(Loc.t("cou_s%d_text" % setting), UI.T_CAPTION, UI.INK_SOFT))
 		var grid := GridContainer.new()
 		grid.columns = 2
-		grid.add_theme_constant_override("h_separation", 10)
-		grid.add_theme_constant_override("v_separation", 10)
+		grid.add_theme_constant_override("h_separation", UI.S3)
+		grid.add_theme_constant_override("v_separation", UI.S3)
 		grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		_menu_vb.add_child(grid)
+		list.add_child(grid)
 		for i in _levels.size():
 			var lv: Dictionary = _levels[i]
 			if int(lv["setting"]) != setting:
 				continue
 			var id := str(lv["id"])
 			var stars := _stars_of(id)
+			total += stars
 			var sub := Loc.t("cou_best") % [stars, int(best_t.get(id, 0))] if stars > 0 else Loc.t("cou_new")
-			var b := UI.button(Loc.t("cou_level") % [i + 1, Loc.t("cou_l%d_name" % (i + 1))] + "\n" + sub, _begin.bind(i), Vector2(0, 68))
+			var b := UI.button(Loc.t("cou_level") % [i + 1, Loc.t("cou_l%d_name" % (i + 1))] + "\n" + sub, _begin.bind(i), Vector2(0, 72))
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			if stars > 0:
+				UI.tone(b, "gold" if stars >= 3 else "jade")
 			grid.add_child(b)
+			if first == null:
+				first = b
+			if next == null and stars == 0:
+				next = b
+	var room := MarginContainer.new()  # for the focus ring and the lower edge of the buttons
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	room.add_child(list)
+	var aside := VBoxContainer.new()
+	aside.add_theme_constant_override("separation", UI.S3)
+	var easy_btn := UI.button(Loc.t("cou_easy_on") if _easy() else Loc.t("cou_easy_off"), func(): pass, Vector2(0, 56))
+	easy_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	easy_btn.pressed.connect(_toggle_easy.bind(easy_btn))
+	aside.add_child(UI.selected(easy_btn, _easy()))
+	aside.add_child(UI.label(Loc.t("cou_legend"), UI.T_CAPTION, UI.INK_SOFT))
+	var most := _levels.size() * 3
+	Shell.intro(_menu, {"lead": Loc.t("cou_stars_total") % [total, most], "steps": Shell.steps([Loc.t("cou_intro")]), "extra": room,
+		"aside": aside, "wide": true, "note": Loc.t("cou_fiction"), "seal": "best" if total >= most and most > 0 else ""})
+	if next == null:
+		next = first
+	if next != null and next.is_visible_in_tree():
+		next.grab_focus()
 
 
-func _toggle_easy() -> void:
+func _toggle_easy(b: Button) -> void:
 	Save.set_v(SAVE_EASY, not _easy())
 	Save.save()
-	_fill_menu()
-
-
-func _open_help_from_menu() -> void:
-	_help_return = SCR_MENU
-	_page_root.visible = false
-	_game.visible = true
-	_show_help()
+	b.text = Loc.t("cou_easy_on") if _easy() else Loc.t("cou_easy_off")
+	UI.selected(b, _easy())
 
 
 # ---------------------------------------------------------------- game layer
@@ -294,6 +295,13 @@ func _hide_card() -> void:
 	_set_hud_enabled(true)
 
 
+func _drop_end() -> void:
+	if _end != null:
+		_game.remove_child(_end)
+		_end.queue_free()
+		_end = null
+
+
 func _set_hud_enabled(on: bool) -> void:
 	for b: Button in [_btn_throw, _btn_crouch, _btn_pause]:
 		b.disabled = not on
@@ -316,6 +324,7 @@ func _begin(i: int) -> void:
 
 
 func _new_attempt() -> void:
+	_drop_end()
 	var lv: Dictionary = _levels[_idx]
 	_sim = Logic.new_sim(lv, _easy())
 	_acc = 0.0
@@ -344,9 +353,7 @@ func _show_help() -> void:
 func _close_help() -> void:
 	Save.set_v(SAVE_HELP, true)
 	Save.save()
-	if _help_return == SCR_MENU:
-		_show_menu()
-	elif _help_return == SCR_PAUSE:
+	if _help_return == SCR_PAUSE:
 		_pause()
 	else:
 		_new_attempt()
@@ -385,27 +392,38 @@ func _finish() -> void:
 	var st: int = _sim.state
 	var secs := int(ceil(float(_sim.tick) / float(Logic.TPS)))
 	var par: int = int(lv.get("par", 60))
+	var end := {}
 	if st == Logic.WON:
 		var stars := Logic.stars_for(true, _sim.peak, _sim.tick, par * Logic.TPS)
+		var record := stars > _stars_of(str(lv["id"]))
 		_save_result(str(lv["id"]), stars, secs)
 		Sfx.play("good")
-		var lines: Array[String] = [Loc.t("cou_won_text") % secs, "- " + Loc.t("cou_star1")]
+		var lines: Array = [Loc.t("cou_won_text") % secs, "- " + Loc.t("cou_star1")]
 		if stars >= 2:
 			lines.append("- " + Loc.t("cou_star2"))
 		if stars >= 3:
 			lines.append("- " + Loc.t("cou_star3") % par)
-		var btns: Array = []
+		var btns: Array = [[Loc.t("cou_to_menu"), _show_menu, "quiet"], [Loc.t("cou_retry"), _new_attempt, ""]]
 		if _idx + 1 < _levels.size():
-			btns.append([Loc.t("cou_next"), _next_level])
+			btns.append([Loc.t("cou_next"), _next_level, "primary", "Next"])
 		else:
 			lines.append(Loc.t("cou_last"))
-		btns.append([Loc.t("cou_retry"), _new_attempt])
-		btns.append([Loc.t("cou_to_menu"), _show_menu])
-		_show_card(Loc.t("cou_won"), "\n".join(lines), btns, stars)
+		end = {"won": true, "head": Loc.t("cou_won"), "stars": stars, "new_best": record, "stats": lines, "buttons": btns}
 	else:
 		Sfx.play("bad", 0.6)
 		var key := "cou_caught" if st == Logic.CAUGHT else "cou_timeout"
-		_show_card(Loc.t(key), Loc.t(key + "_text"), [[Loc.t("cou_retry"), _new_attempt], [Loc.t("cou_to_menu"), _show_menu]])
+		end = {"won": false, "head": Loc.t(key), "stats": [Loc.t(key + "_text")],
+			"buttons": [[Loc.t("cou_to_menu"), _show_menu, "quiet"], [Loc.t("cou_retry"), _new_attempt, "primary"]]}
+	_card.visible = false
+	_set_hud_enabled(false)
+	_drop_end()
+	_end = MarginContainer.new()
+	_end.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI.full(_end)
+	for m: String in ["left", "right", "top", "bottom"]:
+		_end.add_theme_constant_override("margin_" + m, 40 if m == "left" or m == "right" else UI.S5)
+	_game.add_child(_end)
+	Shell.finish(_end, end)
 	_canvas.queue_redraw()
 
 

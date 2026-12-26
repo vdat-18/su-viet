@@ -126,12 +126,20 @@ func cache_stats() -> Dictionary:
 
 ## Hit-stop budget: however many blows land, the picture stands still for at most STOP_BANK real seconds in any
 ## one second, so a crowd fight never turns into a stutter. A stop shorter than about a frame is not worth making.
-const STOP_BANK := 0.30
+## Only strong blows stop the picture at all: callers ask for more than STOP_ORDINARY for a finisher (0.07), a stake
+## impaling (0.08) or a boss going down (0.25). Ordinary hits, kills and hurts ask for 0.035-0.06 and get none: their
+## flash, knock-back, number, shake and sound carry them. When frames are already slow a stop only adds to the lag.
+const STOP_BANK := 0.15
 const STOP_MIN := 0.016
+const STOP_ORDINARY := 0.06
+const SLOW_FRAME := 0.025              # recent real frame time (s) above which no hit-stop is made
+const FRAME_CAP := 0.1                 # one long hitch counts as no more than this in the average
 const SHAKE_MAX := 16.0
 const FLASHES_PER_SEC := 3
 var _stops: Array[Vector2] = []        # freezes of the last second: x = when it ends (real s), y = its length
 var _flashes: PackedFloat64Array = []  # when the last flashes were allowed (real s)
+var _frame_avg := 1.0 / 60.0           # recent real frame time (s), whatever the game speed
+var _frame_last := 0.0
 var _ts_owner := 0                     # only the newest hit-stop or slow motion may put the speed back
 
 
@@ -150,9 +158,10 @@ func _stop_left(now: float) -> float:
 	return maxf(left, 0.0)
 
 
-## Freeze for a moment on a blow. Shortened or skipped when the budget is used up; half as long under low effects.
+## Freeze for a moment on a strong blow. Ignored at STOP_ORDINARY or less and while frames are slow, shortened or
+## skipped when the budget is used up; half as long under low effects.
 func hitstop(seconds: float) -> void:
-	if Engine.time_scale < base_ts * 0.5:
+	if seconds <= STOP_ORDINARY or _frame_avg > SLOW_FRAME or Engine.time_scale < base_ts * 0.5:
 		return
 	var now := _now()
 	var want := seconds * (0.5 if Save.get_v("low_fx", false) else 1.0)
@@ -201,6 +210,10 @@ func flash_ok() -> bool:
 
 
 func _process(delta: float) -> void:
+	var now := _now()
+	if _frame_last > 0.0:
+		_frame_avg = lerpf(_frame_avg, minf(now - _frame_last, FRAME_CAP), 0.1)
+	_frame_last = now
 	shake_amount = move_toward(shake_amount, 0.0, delta * 40.0)
 
 

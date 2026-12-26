@@ -187,6 +187,11 @@ func hud_text() -> String:
 
 
 # ---------------------------------------------------------------- drawing
+## Something quick is on the ground: draw_world runs 30 times a second instead of 20.
+func world_fast() -> bool:
+	return charging or not trail.is_empty() or (charge_cd <= 0.0 and morale >= MORALE_NEED)
+
+
 func draw_world(c: Node2D) -> void:
 	for t in trail:
 		var a := 1.0 - float(t["age"]) / 0.5
@@ -205,20 +210,18 @@ func _elephant(c: Node2D, p: Vector2, v: Vector2) -> void:
 	DrawKit.disc(c, body, 44.0, Color(UI.INK, 0.35))
 	DrawKit.disc(c, body, 40.0, Color(ELEPHANT, 0.55))
 	DrawKit.disc(c, body + dir * 38.0, 22.0, Color(ELEPHANT, 0.6))
-	c.draw_line(body + dir * 50.0, body + dir * 78.0 + side * 8.0, Color(ELEPHANT, 0.7), 9.0)
-	c.draw_line(body + dir * 50.0 + side * 12.0, body + dir * 70.0 + side * 18.0, Color("f1e4bc"), 4.0)
-	c.draw_line(body + dir * 50.0 - side * 12.0, body + dir * 70.0 - side * 18.0, Color("f1e4bc"), 4.0)
+	DrawKit.line(c, body + dir * 50.0, body + dir * 78.0 + side * 8.0, Color(ELEPHANT, 0.7), 9.0)
+	DrawKit.line(c, body + dir * 50.0 + side * 12.0, body + dir * 70.0 + side * 18.0, Color("f1e4bc"), 4.0)
+	DrawKit.line(c, body + dir * 50.0 - side * 12.0, body + dir * 70.0 - side * 18.0, Color("f1e4bc"), 4.0)
 	DrawKit.circle_line(c, body, 40.0, Color(GOLD_ROBE, 0.8), 3.0, 32)
 
 
-func draw_overlay(o: Node2D) -> void:
-	var view := Rect2(Vector2.ZERO, Vector2(run.W, run.H))
-	if run.cam:
-		view = Rect2(run.cam.get_screen_center_position() - Vector2(run.W, run.H) * 0.5, Vector2(run.W, run.H))
+func draw_edge(o: Node2D) -> void:
+	var view: Rect2 = run.view_rect()
 	# morale bar, bottom centre: a mark shows the level at which the elephant can charge
 	var w := 260.0
 	var pos := view.position + Vector2(view.size.x * 0.5 - w * 0.5, view.size.y - 26.0)
-	o.draw_rect(Rect2(pos - Vector2(3, 3), Vector2(w + 6, 14)), UI.INK)
+	DrawKit.rect(o, Rect2(pos - Vector2(3, 3), Vector2(w + 6, 14)), UI.INK)
 	var col := UI.GOLD if morale >= MORALE_NEED else UI.GREEN
-	o.draw_rect(Rect2(pos, Vector2(w * morale / 100.0, 8)), col)
-	o.draw_line(pos + Vector2(w * MORALE_NEED / 100.0, -4), pos + Vector2(w * MORALE_NEED / 100.0, 12), UI.PAPER, 2.0)
+	DrawKit.rect(o, Rect2(pos, Vector2(w * morale / 100.0, 8)), col)
+	DrawKit.line(o, pos + Vector2(w * MORALE_NEED / 100.0, -4), pos + Vector2(w * MORALE_NEED / 100.0, 12), UI.PAPER, 2.0)

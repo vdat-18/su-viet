@@ -8,6 +8,7 @@ extends Control
 ## Args: back (default "menu"), playlist (id: start it now), keep (bool: force keep-awake, for tests).
 
 const Platform := preload("res://src/core/platform.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 const BL := preload("res://src/core/bedtime_logic.gd")
 const VO_DIR := "res://assets/audio/vo/"
 const BG := Color(0.03, 0.04, 0.08)
@@ -142,7 +143,7 @@ func _show_home() -> void:
 	in_player = false
 	playing = false
 	_clear()
-	var content := UI.page(self, Loc.t("bt_title"), _back)
+	var content := Shell.open(self, Loc.t("bt_title"), _back, {"help": Shell.steps([Loc.t("bt_intro")])})
 	content.add_child(UI.label(Loc.t("bt_intro"), 20, UI.INK))
 	var sp := saved_pos()
 	if not sp.is_empty():
@@ -158,12 +159,9 @@ func _show_home() -> void:
 	for k in BL.TIMERS.size():
 		var m: int = BL.TIMERS[k]
 		var txt := (Loc.t("bt_timer_min") % m) if m > 0 else Loc.t("bt_timer_end")
-		if k == timer_idx:
-			txt = "✓ " + txt
 		var b := UI.button(txt, func(): _pick_timer(k), Vector2(0, 56))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		if k == timer_idx:
-			UI.primary(b)
+		UI.selected(b, k == timer_idx)
 		tr.add_child(b)
 		_buttons.append(b)
 	content.add_child(UI.label(Loc.t("bt_sets"), 22, UI.RED))

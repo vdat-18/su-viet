@@ -3,6 +3,7 @@ extends Control
 ## Args: back (scene), place (place id to preselect).
 ## The other explore screens preload this script for `s()`, `read_json()`, `episode_links()` and `MapView`.
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const STRINGS := "res://src/data/ui/explore.json"
 const PLACES := "res://src/data/places.json"
 
@@ -216,14 +217,14 @@ var _sel := ""
 
 func _ready() -> void:
 	Sfx.music("story")
-	var content := UI.page(self, s("map_title"), str(args.get("back", "menu")))
+	var content := Shell.open(self, s("map_title"), str(args.get("back", "menu")), {"help": Shell.steps([s("map_hint")])})
 	content.add_theme_constant_override("separation", 8)
 	_places = read_json(PLACES).get("places", [])
 	var tabs := HBoxContainer.new()
 	tabs.add_theme_constant_override("separation", 10)
 	content.add_child(tabs)
 	for v: String in MapView.VIEWS:
-		var b := UI.button("", func(): _set_view(v), Vector2(180, 48))
+		var b := UI.button(s("map_" + v), func(): _set_view(v), Vector2(180, 56))
 		tabs.add_child(b)
 		_tabs[v] = b
 	var hb := HBoxContainer.new()
@@ -237,8 +238,8 @@ func _ready() -> void:
 	_inset = MapView.new()
 	_inset.custom_minimum_size = Vector2(160, 180)
 	side_inset.add_child(_inset)
-	side_inset.add_child(UI.label(s("map_inset"), 15))
-	side_inset.add_child(UI.label("%s\n%s" % [s("map_hoang_sa"), s("map_truong_sa")], 15))
+	side_inset.add_child(UI.label(s("map_inset"), UI.T_CAPTION))
+	side_inset.add_child(UI.label("%s\n%s" % [s("map_hoang_sa"), s("map_truong_sa")], UI.T_CAPTION))
 	_map = MapView.new()
 	_map.custom_minimum_size = Vector2(540, 380)
 	_map.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -260,7 +261,7 @@ func _ready() -> void:
 	_side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_side.add_theme_constant_override("separation", 8)
 	_side_scroll.add_child(_side)
-	content.add_child(UI.panel(UI.label(s("map_note"), 15)))
+	content.add_child(UI.panel(UI.label(s("map_note"), UI.T_CAPTION)))
 	_set_view("all")
 	if str(args.get("place", "")) != "":
 		_select(str(args["place"]))
@@ -272,7 +273,7 @@ func _set_view(v: String) -> void:
 	_inset_panel.visible = v != "all"
 	_inset.queue_redraw()
 	for k: String in _tabs:
-		(_tabs[k] as Button).text = ("▶ " if k == v else "") + s("map_" + k)
+		UI.selected(_tabs[k], k == v)
 	_select("")
 
 
@@ -295,12 +296,12 @@ func _fill_side() -> void:
 		_side.add_child(UI.button("< " + s("map_list"), func(): _select(""), Vector2(0, 48)))
 		_side.add_child(UI.label("%d. %s" % [i + 1, Loc.pick(p["name"])], 28, UI.RED))
 		if p.get("uncertain", false):
-			_side.add_child(UI.label(s("map_rough"), 17))
+			_side.add_child(UI.label(s("map_rough"), UI.T_CAPTION))
 		_side.add_child(UI.rich(Loc.both(p["clue"]), 21))
 		for ep_id: String in p["episodes"]:
 			episode_links(_side, ep_id, "vnmap")
 		return
-	_side.add_child(UI.label(s("map_hint"), 17))
+	_side.add_child(UI.label(s("map_hint"), UI.T_CAPTION))
 	for i in _places.size():
 		var p: Dictionary = _places[i]
 		if not MapView.inside(_map.view, p):

@@ -2,23 +2,25 @@ extends Control
 ## "Canh nuoc Bach Dang" (watch the tide): a timing game. At low tide plant stakes in the river; at high tide
 ## the enemy ships advance over the hidden stakes; when the water falls, ships standing on stakes run aground.
 ## Home = mode (easy / normal) + 5 levels. Play = one drawn board (_draw, redrawn at 10 Hz when the logic ticks)
-## and a side column with Pause / Play again / Quit. After a game: stars, score, best and the "You just learned" facts.
+## and a side column with the goal, Pause / Play again / Quit. After a game: stars, score, best and the "You just learned"
+## facts. Header, home card and result card: game_shell.gd.
 ## Logic: src/core/tide_logic.gd. Data: src/data/tide_game.json (AI draft, needs a teacher's review).
 ## Save keys: tide_stars {"n_l1": 0-3, "e_l1": ...}, tide_best {same keys: score}, tide_easy (bool).
 ## Keys: arrows move the cursor, Enter / Space plant, P pauses, R restarts.
 ## Args: back (scene to return to, default "explore"), level (int: start that level), easy (bool).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const TG := preload("res://src/core/tide_logic.gd")
 const TICK := 0.1
 
-const C_BED := Color("c8a56a")
-const C_BED_DARK := Color("a58247")
+const C_BED := Color("e2c792")
+const C_BED_DARK := Color("b8925a")
 const C_BANK := Color("6f9d4a")
-const C_WATER := Color(0.2, 0.5, 0.85)
+const C_WATER := Color("3a78bd")
 const C_STAKE := Color("4a2b14")
 const C_IRON := Color("9aa3ab")
-const C_HULL := Color("8e1f17")
-const C_SAIL := Color("f3e7cf")
+const C_HULL := UI.RED_DEEP
+const C_SAIL := UI.PAPER_LIGHT
 
 ## The drawn, tappable board. Emits cell_tapped(lane, col).
 class Board extends Control:
@@ -29,6 +31,7 @@ class Board extends Control:
 	var msg := ""
 	var _curve := PackedVector2Array()
 	var _curve_key := ""
+	static var _plate: StyleBoxFlat
 
 	func _init() -> void:
 		focus_mode = Control.FOCUS_ALL
@@ -156,37 +159,38 @@ class Board extends Control:
 		var ch := (h - top) / lanes
 		var u := minf(cw * 0.95, ch * 1.05)
 		var level := int(s["level"])
-		var font := get_theme_default_font()
-		# --- tide strip: the whole cycle as a curve, hatched where stakes can be planted, wavy where ships move
-		draw_rect(Rect2(0, 0, w, sh), Color(0.93, 0.89, 0.78))
+		# --- tide strip: the whole cycle as a curve, hatched where stakes can be planted, blue where ships move
+		draw_rect(Rect2(0, 0, w, sh), UI.PAPER_LIGHT)
 		var key := "%d_%d_%d" % [int(s["low"]), int(w), int(sh)]
 		if key != _curve_key:
 			_build_curve(w, sh)
 		var y_plant := sh - 3.0 - (sh - 8.0) * 3.0 / 9.0   # level 4
 		var y_flow := sh - 3.0 - (sh - 8.0) * 5.0 / 9.0    # level 6
-		draw_rect(Rect2(0, y_plant, w, sh - y_plant), Color(0.45, 0.65, 0.3, 0.3))
-		draw_rect(Rect2(0, 0, w, y_flow), Color(0.3, 0.55, 0.9, 0.3))
+		draw_rect(Rect2(0, y_plant, w, sh - y_plant), UI.WASH_JADE)
+		draw_rect(Rect2(0, 0, w, y_flow), Color("bcd3ea"))
 		var hatch := PackedVector2Array()
 		var x := 0.0
 		while x < w:
 			hatch.append(Vector2(x, sh))
 			hatch.append(Vector2(x + (sh - y_plant), y_plant))
 			x += 10.0
-		draw_multiline(hatch, Color(0.25, 0.45, 0.15, 0.5), 1.0)
-		draw_polyline(_curve, Color(0.1, 0.25, 0.5), 3.0)
+		draw_multiline(hatch, Color(UI.GREEN, 0.55), 1.0)
+		draw_polyline(_curve, UI.INDIGO, 3.0)
 		var mx := w * (float(int(s["t"]) % int(s["P"])) + 0.5) / int(s["P"])
 		var my := sh - 3.0 - (sh - 8.0) * (level - 1) / 9.0
-		draw_line(Vector2(mx, 0), Vector2(mx, sh), Color(0.7, 0.1, 0.1), 2.0)
-		draw_circle(Vector2(mx, my), 6.0, Color(0.7, 0.1, 0.1))
-		draw_rect(Rect2(0, 0, w, sh), Color(0.2, 0.12, 0.05, 0.7), false, 2.0)
+		draw_line(Vector2(mx, 0), Vector2(mx, sh), UI.RED, 2.0)
+		draw_circle(Vector2(mx, my), 8.0, UI.INK)
+		draw_circle(Vector2(mx, my), 6.0, UI.GOLD)
+		draw_rect(Rect2(0, 0, w, sh), UI.INK, false, 2.0)
 		# --- lanes
 		var frac := 0.3 + 0.07 * level
 		var plant_now := level <= TG.PLANT_MAX and int(s["hand"]) > 0 and int(s["cd"]) == 0 and not bool(s["finished"])
 		var plus := PackedVector2Array()
 		var stakes: Array = s["stakes"]
+		var phase := 0.0 if UI.ACCESS.reduce_motion() else float(int(s["t"]) % 63) * 0.2   # 63 ticks = two whole waves
 		for lane in lanes:
 			var y0 := top + lane * ch
-			draw_rect(Rect2(cw, y0, w - cw, ch), C_BED)
+			draw_rect(Rect2(cw, y0, w - cw, ch), C_BED if lane % 2 == 0 else C_BED.darkened(0.05))
 			draw_rect(Rect2(cw, y0 + ch * 0.86, w - cw, ch * 0.14), C_BED_DARK)
 			# stakes (under the water)
 			for col in range(1, TG.W):
@@ -205,23 +209,40 @@ class Board extends Control:
 					plus.append(Vector2(cxp, cyp + 6))
 			# water: its surface follows the tide
 			var wy := y0 + ch * (1.0 - frac)
-			draw_rect(Rect2(cw, wy, w - cw, y0 + ch - wy), Color(C_WATER, 0.35 + 0.04 * level))
-			draw_line(Vector2(cw, wy), Vector2(w, wy), Color(1, 1, 1, 0.7), 2.0)
+			draw_rect(Rect2(cw, wy, w - cw, y0 + ch - wy), Color(C_WATER, 0.6 + 0.02 * level))
+			var crest := PackedVector2Array()
+			var swell := PackedVector2Array()
+			for k in TG.W * 4 - 3:
+				var px := cw + k * cw * 0.25
+				crest.append(Vector2(px, wy + sin(k * 1.1 + phase + lane) * 2.0))
+				if k % 4 != 3 and k < TG.W * 4 - 4:
+					swell.append(Vector2(px, wy + ch * 0.17 + sin(k * 1.1 - phase + lane) * 2.0))
+					swell.append(Vector2(px + cw * 0.25, wy + ch * 0.17 + sin((k + 1) * 1.1 - phase + lane) * 2.0))
+			draw_polyline(crest, UI.INDIGO, 4.0)
+			draw_polyline(crest, Color.WHITE, 2.0)
+			draw_multiline(swell, Color(1, 1, 1, 0.35), 1.5)
 			if level >= TG.SAFE:
 				for col in range(1, TG.W):
 					var n2 := int(stakes[lane * TG.W + col])
 					for k in n2:
 						_stake_outline((col + 0.5) * cw + (k - (n2 - 1) * 0.5) * 0.26 * cw, y0 + ch * 0.93, ch * 0.55, minf(cw * 0.22, 16.0))
-			draw_line(Vector2(0, y0), Vector2(w, y0), Color(0.2, 0.12, 0.05, 0.5), 1.0)
+			draw_line(Vector2(cw, y0), Vector2(w, y0), Color(UI.INK, 0.6), 1.5)
 		if plus.size() > 0:
-			draw_multiline(plus, Color(0.15, 0.3, 0.1, 0.45), 2.0)
+			draw_multiline(plus, UI.PAPER_LIGHT, 5.0)
+			draw_multiline(plus, UI.GREEN_DEEP, 2.5)
 		# --- our bank (column 0) with a flag in every lane
 		draw_rect(Rect2(0, top, cw, h - top), C_BANK)
+		draw_rect(Rect2(cw * 0.88, top, cw * 0.12, h - top), C_BANK.darkened(0.25))
 		for lane in lanes:
 			var y0 := top + lane * ch
-			draw_line(Vector2(cw * 0.35, y0 + ch * 0.85), Vector2(cw * 0.35, y0 + ch * 0.2), Color(0.3, 0.2, 0.1), 3.0)
-			draw_colored_polygon(PackedVector2Array([Vector2(cw * 0.35, y0 + ch * 0.2), Vector2(cw * 0.35, y0 + ch * 0.5), Vector2(cw * 0.8, y0 + ch * 0.35)]), Color("c92d2d"))
-		draw_line(Vector2(cw, top), Vector2(cw, h), Color(0.2, 0.12, 0.05), 3.0)
+			var pole := cw * 0.3
+			draw_line(Vector2(pole, y0 + ch * 0.88), Vector2(pole, y0 + ch * 0.12), UI.INK, 4.0)
+			var cloth := PackedVector2Array([Vector2(pole, y0 + ch * 0.16), Vector2(cw * 0.82, y0 + ch * 0.32), Vector2(pole, y0 + ch * 0.5)])
+			draw_colored_polygon(cloth, UI.RED)
+			cloth.append(cloth[0])
+			draw_polyline(cloth, UI.INK, 2.0)
+			draw_circle(Vector2(lerpf(pole, cw * 0.82, 0.32), y0 + ch * 0.325), minf(cw, ch) * 0.07, UI.GOLD)
+		draw_line(Vector2(cw, top), Vector2(cw, h), UI.INK, 3.0)
 		# --- ships (and, if asked, the faint ship where each one will stop)
 		var resting := level < TG.SAFE
 		var ghost_on := bool(s["ghost"]) and resting
@@ -244,26 +265,32 @@ class Board extends Control:
 					var bx := cw * 0.5
 					draw_line(Vector2(bx - 8, y0 + ch * 0.55 - 8), Vector2(bx + 8, y0 + ch * 0.55 + 8), Color("8e1f17"), 4.0)
 					draw_line(Vector2(bx + 8, y0 + ch * 0.55 - 8), Vector2(bx - 8, y0 + ch * 0.55 + 8), Color("8e1f17"), 4.0)
-		# --- cursor
+		# --- cursor, frame
 		if has_focus() and not bool(s["finished"]):
 			var cr := Rect2(cursor.y * cw, top + cursor.x * ch, cw, ch)
-			draw_rect(cr.grow(-2.0), Color("d9a12b"), false, 4.0)
+			draw_rect(cr.grow(-3.0), UI.INK, false, 7.0)
+			draw_rect(cr.grow(-3.0), UI.GOLD, false, 4.0)
+		draw_rect(Rect2(0, top, w, h - top), UI.INK, false, 3.0)
 		# --- banner message and pause cover
 		if paused:
-			draw_rect(Rect2(0, top, w, h - top), Color(0.1, 0.1, 0.15, 0.55))
-			_banner(font, tr_paused(), Vector2(w * 0.5, top + (h - top) * 0.5), 40)
+			draw_rect(Rect2(0, top, w, h - top), Color(UI.INK, 0.55))
+			_banner(tr_paused(), Vector2(w * 0.5, top + (h - top) * 0.5), 40)
 		elif msg != "":
-			_banner(font, msg, Vector2(w * 0.5, top + 20.0), 22)
+			_banner(msg, Vector2(w * 0.5, top + 26.0), UI.fs(UI.T_BODY))
 
 	func tr_paused() -> String:
 		return Loc.t("tide_paused")
 
-	func _banner(font: Font, text: String, center: Vector2, fsz: int) -> void:
+	func _banner(text: String, center: Vector2, fsz: int) -> void:
+		var font: Font = UI.ACCESS.font(UI.FONT_STRONG, "strong")
+		while fsz > UI.T_MICRO and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz).x > size.x - 40.0:
+			fsz -= 1
 		var tw := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz)
-		var r := Rect2(center.x - tw.x * 0.5 - 14, center.y - tw.y * 0.5 - 6, tw.x + 28, tw.y + 12)
-		draw_rect(r, Color(0.12, 0.08, 0.04, 0.88))
-		draw_rect(r, Color("d9a12b"), false, 2.0)
-		draw_string(font, Vector2(r.position.x + 14, r.position.y + 6 + font.get_ascent(fsz)), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz, Color.WHITE)
+		if _plate == null:
+			_plate = UI.box(UI.LACQUER, UI.GOLD, UI.R_M, 2, 0)
+		var r := Rect2(center.x - tw.x * 0.5 - 16, center.y - tw.y * 0.5 - 6, tw.x + 32, tw.y + 12)
+		draw_style_box(_plate, r)
+		draw_string(font, Vector2(r.position.x + 16, r.position.y + 6 + font.get_ascent(fsz)), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz, UI.PAPER_LIGHT)
 
 
 var args: Dictionary = {}
@@ -273,13 +300,18 @@ var easy := false
 var _body: VBoxContainer
 var _board: Board
 var _timer: Timer
-var _hud: Label
+var _hud: Label                # ships sunk, first in the header plaque
+var _stakes_lbl: Label
+var _leak_lbl: Label
+var _goal_bar: ProgressBar
 var _zone: Label
 var _pause_btn: Button
 var _paused := false
+var _help_paused := false      # paused by the open help sheet
 var _over := false
 var _msg_ticks := 0
 var _seed := 0
+var _sunk_shown := 0
 var _zone_text := ""
 var _hud_text := ""
 var _rng := RandomNumberGenerator.new()
@@ -289,11 +321,16 @@ func _ready() -> void:
 	Sfx.music("story")
 	_rng.randomize()
 	easy = bool(args["easy"]) if args.has("easy") else bool(Save.get_v("tide_easy", false))
-	var content := UI.page(self, Loc.t("tide_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("tide_title"), str(args.get("back", "explore")), {
+		"help": Shell.steps([Loc.t("tide_intro"), Loc.t("tide_intro2"), Loc.t("tide_legend")]),
+		"keys": Loc.t("tide_keys"), "on_help": _on_help})
+	_hud = Shell.stat(content, "sunk")
+	_stakes_lbl = Shell.stat(content, "stakes", "stake")
+	_leak_lbl = Shell.stat(content, "leaks", "shield")
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 8)
+	_body.add_theme_constant_override("separation", UI.S2)
 	content.add_child(_body)
 	_timer = Timer.new()
 	_timer.wait_time = TICK
@@ -302,12 +339,24 @@ func _ready() -> void:
 	_timer.timeout.connect(_tick)
 	add_child(_timer)
 	if TG.level_count() == 0:
-		_body.add_child(UI.label(Loc.t("tide_empty"), 26, UI.RED))
+		Shell.intro(_body, {"steps": [Loc.t("tide_empty")]})
 		return
 	if args.has("level"):
 		open_level(int(args["level"]))
 	else:
 		_show_home()
+
+
+## The river stands still while the rules are open.
+func _on_help(open: bool) -> void:
+	if open:
+		_help_paused = _board != null and not _over and not _paused
+		if _help_paused:
+			toggle_pause()
+	elif _help_paused:
+		_help_paused = false
+		if _paused:
+			toggle_pause()
 
 
 func _unhandled_key_input(e: InputEvent) -> void:
@@ -330,7 +379,7 @@ func _notification(what: int) -> void:
 func _clear() -> void:
 	_timer.stop()
 	_board = null
-	_hud = null
+	_goal_bar = null
 	_zone = null
 	_pause_btn = null
 	for ch in _body.get_children():
@@ -367,59 +416,107 @@ func unlocked(i: int) -> bool:
 func _show_home() -> void:
 	_clear()
 	_over = false
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	sc.add_child(vb)
-	vb.add_child(UI.label(Loc.t("tide_intro"), 22, UI.INK))
-	vb.add_child(UI.label(Loc.t("tide_intro2"), 20, Color(UI.INK, 0.85)))
-	vb.add_child(UI.label(Loc.t("tide_mode"), 22, UI.INDIGO))
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", UI.S3)
+	list.custom_minimum_size.x = 600
 	var mrow := HBoxContainer.new()
-	mrow.add_theme_constant_override("separation", 10)
-	vb.add_child(mrow)
+	mrow.add_theme_constant_override("separation", UI.S3)
+	list.add_child(mrow)
 	for m in [true, false]:
 		var mode_easy: bool = m
-		var txt := Loc.t("tide_mode_easy" if mode_easy else "tide_mode_normal")
-		var sel := easy == mode_easy
-		var mb := UI.button(("[x] " if sel else "[ ] ") + txt, func(): _set_mode(mode_easy), Vector2(0, 60))
+		var mb := UI.button(Loc.t("tide_mode_easy" if mode_easy else "tide_mode_normal"), func(): _set_mode(mode_easy), Vector2(200, 60))
 		mb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		mb.size_flags_stretch_ratio = 2.0 if mode_easy else 1.0
 		mb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		mb.modulate = Color(1.0, 0.88, 0.45) if sel else Color.WHITE
-		mrow.add_child(mb)
+		mrow.add_child(UI.selected(mb, easy == mode_easy))
 	var n := TG.level_count()
 	var cleared := 0
 	var total := 0
+	var newest: Button = null
 	for i in n:
 		var st := maxi(stars_of(i, false), stars_of(i, true))
 		total += st
 		if st >= 1:
 			cleared += 1
-	vb.add_child(UI.label(Loc.t("tide_progress") % [cleared, n, total], 20, UI.INDIGO))
-	var first: Button = null
-	for i in n:
-		var lv: Dictionary = TG.levels()[i]
-		var txt2: String
+		var b := _level_button(i)
+		list.add_child(b)
 		if unlocked(i):
-			var g := TG.new_game(i, easy, 1)
-			var st2 := stars_of(i, easy)
-			var tail := (Loc.t("tide_level_stars") % [st2, best_of(i, easy)]) if _map("tide_stars").has(("e_" if easy else "n_") + _lid(i)) else Loc.t("tide_level_new")
-			txt2 = "%s  (%s)\n%s" % [Loc.t("tide_level_btn") % [i + 1, Loc.pick(lv["name"])], tail, Loc.t("tide_level_goal") % [int(g["goal"]), int(g["limit"])]]
-		else:
-			txt2 = Loc.t("tide_level_locked") % (i + 1)
-		var b := UI.button(txt2, func(): open_level(i), Vector2(0, 72))
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.disabled = not unlocked(i)
-		vb.add_child(b)
-		if unlocked(i) and (first == null or not unlocked(i + 1) if i + 1 < n else true):
-			first = b   # focus the newest open level
-	vb.add_child(UI.label(Loc.t("tide_draft"), 16, Color(UI.INK, 0.7)))
-	if first:
-		first.grab_focus()
+			newest = b
+	var room := MarginContainer.new()  # for the focus ring and the lower edge of the buttons
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	room.add_child(list)
+	Shell.intro(_body, {"lead": Loc.t("tide_progress") % [cleared, n, total], "steps": Shell.steps([Loc.t("tide_intro"), Loc.t("tide_intro2")]),
+		"extra": room, "wide": true, "note": Loc.t("tide_draft"),
+		"seal": "best" if total >= n * 3 else ("good" if cleared >= n else "")})
+	if newest:
+		newest.grab_focus()
+
+
+## One level: number coin, name, goal, stars won. The record is in its tooltip.
+func _level_button(i: int) -> Button:
+	var open := unlocked(i)
+	var b := UI.button("", func(): open_level(i), Vector2(260, 76))
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.disabled = not open
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", UI.S3)
+	var coin := Control.new()
+	coin.custom_minimum_size = Vector2(40, 40)
+	coin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	coin.draw.connect(_draw_coin.bind(coin, i + 1, open))
+	row.add_child(coin)
+	var words := VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	words.add_theme_constant_override("separation", 0)
+	row.add_child(words)
+	if open:
+		var g := TG.new_game(i, easy, 1)
+		var name := Loc.pick(TG.levels()[i]["name"])
+		var goal := Loc.t("tide_level_goal") % [int(g["goal"]), int(g["limit"])]
+		var played := _map("tide_stars").has(("e_" if easy else "n_") + _lid(i))
+		words.add_child(UI.heading(name, UI.T_BODY, UI.INK))
+		words.add_child(UI.label(goal, UI.T_CAPTION, UI.INK_SOFT))
+		var won := UI.stars(stars_of(i, easy), 24.0)
+		won.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(won)
+		var tail := (Loc.t("tide_level_stars") % [stars_of(i, easy), best_of(i, easy)]) if played else Loc.t("tide_level_new")
+		b.set_meta("tip", "%s (%s)\n%s" % [Loc.t("tide_level_btn") % [i + 1, name], tail, goal])
+		if not played:
+			UI.tone(b, "gold")
+	else:
+		words.add_child(UI.label(Shell.lock_line(Loc.t("tide_level_locked") % (i + 1), unlocked(i - 1)), UI.T_CAPTION, UI.INK_SOFT))
+	var box := MarginContainer.new()
+	UI.full(box)
+	for side: Array in [["left", 14], ["right", 14], ["top", 8], ["bottom", 12]]:
+		box.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	box.add_child(row)
+	b.add_child(box)
+	_let_through(box)
+	box.minimum_size_changed.connect(func(): b.custom_minimum_size.y = maxf(76.0, box.get_combined_minimum_size().y))
+	return b
+
+
+## The button under the words takes the press.
+func _let_through(n: Node) -> void:
+	if n is Control:
+		(n as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for c in n.get_children():
+		_let_through(c)
+
+
+func _draw_coin(c: Control, n: int, open: bool) -> void:
+	var font: Font = UI.ACCESS.font(UI.FONT_STRONG, "strong")
+	c.draw_circle(Vector2(20, 20), 20.0, UI.INK if open else UI.INK_SOFT, true, -1.0, true)
+	c.draw_circle(Vector2(20, 20), 17.5, UI.GOLD if open else UI.PAPER_SHADE, true, -1.0, true)
+	if not open:
+		var lock := UI.icon_tex("lock", 24, UI.INK)
+		if lock:
+			c.draw_texture_rect(lock, Rect2(8, 8, 24, 24), false)
+		return
+	c.draw_arc(Vector2(20, 20), 14.5, 0.0, TAU, 28, Color(UI.INK, 0.45), 1.0, true)
+	c.draw_string(font, Vector2(0, 20.0 + (font.get_ascent(20) - font.get_descent(20)) * 0.5), str(n), HORIZONTAL_ALIGNMENT_CENTER, 40, 20, UI.INK)
 
 
 func _set_mode(mode_easy: bool) -> void:
@@ -473,30 +570,50 @@ func restart() -> void:
 
 func _build_play() -> void:
 	_clear()
-	var top := HBoxContainer.new()
-	top.add_theme_constant_override("separation", 12)
-	_body.add_child(top)
-	_hud = UI.label("", 20, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false)
-	_hud.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(_hud)
-	_zone = UI.label("", 20, UI.INDIGO, HORIZONTAL_ALIGNMENT_RIGHT, false)
-	top.add_child(_zone)
+	_hud_text = ""
+	_zone_text = ""
+	_sunk_shown = 0
+	var low := get_viewport_rect().size.y < 600.0
+	_zone = UI.heading("", UI.T_CAPTION if low else UI.T_H3, UI.INDIGO)
+	_zone.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var row := HBoxContainer.new()
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	row.add_theme_constant_override("separation", 12)
+	row.add_theme_constant_override("separation", UI.S4)
 	_body.add_child(row)
+	var river := VBoxContainer.new()
+	river.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	river.add_theme_constant_override("separation", UI.S1 if low else UI.S3)
+	row.add_child(river)
+	river.add_child(_zone if low else UI.well(_zone))
 	_board = Board.new()
 	_board.cell_tapped.connect(func(lane: int, col: int): tap(lane, col))
-	row.add_child(_board)
+	river.add_child(_board)
 	var side := VBoxContainer.new()
-	side.custom_minimum_size = Vector2(170, 0)
-	side.add_theme_constant_override("separation", 8)
+	side.custom_minimum_size = Vector2(180 if low else 260, 0)
+	side.alignment = BoxContainer.ALIGNMENT_CENTER
+	side.add_theme_constant_override("separation", UI.S2 if low else UI.S3)
 	row.add_child(side)
-	_pause_btn = UI.button(Loc.t("tide_pause"), toggle_pause, Vector2(0, 56))
+	if not low:
+		side.add_child(_goal_card())
+	_pause_btn = UI.button(Loc.t("tide_pause"), toggle_pause, Vector2(0, 60))
 	side.add_child(_pause_btn)
-	side.add_child(UI.button(Loc.t("tide_restart"), restart, Vector2(0, 56)))
-	side.add_child(UI.button(Loc.t("tide_exit"), _show_home, Vector2(0, 56)))
+	side.add_child(UI.button_icon("replay", Loc.t("tide_restart"), restart, Vector2(0, 60)))
+	side.add_child(UI.quiet(UI.button(Loc.t("tide_exit"), _show_home, Vector2(0, 56))))
 	_board.grab_focus()
+
+
+## Level name, the goal with its bar, and what the marks on the ships mean.
+func _goal_card() -> Control:
+	var g := TG.new_game(li, easy, 1)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S3)
+	vb.add_child(UI.heading(Loc.t("tide_level_btn") % [li + 1, Loc.pick(TG.levels()[li]["name"])], UI.T_H3))
+	vb.add_child(UI.label(Loc.t("tide_goal_line") % [int(g["goal"]), int(g["limit"])], UI.T_CAPTION, UI.INK))
+	_goal_bar = UI.bar("jade", 18)
+	_goal_bar.max_value = int(g["goal"])
+	vb.add_child(_goal_bar)
+	vb.add_child(UI.label(Loc.t("tide_legend"), UI.T_MICRO, UI.INK_SOFT))
+	return UI.card(vb)
 
 
 func toggle_pause() -> void:
@@ -566,10 +683,19 @@ func _tick() -> void:
 func _refresh() -> void:
 	if s.is_empty() or _board == null:
 		return
-	var ht := Loc.t("tide_hud") % [int(s["hand"]), int(s["sunk"]), int(s["goal"]), int(s["leaked"]), int(s["limit"])]
+	var sunk := int(s["sunk"])
+	var ht := Loc.t("tide_hud") % [int(s["hand"]), sunk, int(s["goal"]), int(s["leaked"]), int(s["limit"])]
 	if ht != _hud_text:
 		_hud_text = ht
-		_hud.text = ht
+		var parts := ht.split(" · ")   # stakes, ships sunk, ships let through
+		_stakes_lbl.text = parts[0]
+		_hud.text = parts[1]
+		_leak_lbl.text = parts[2]
+		if _goal_bar != null:
+			_goal_bar.value = sunk
+		if sunk > _sunk_shown:
+			Shell.bump(_hud)
+		_sunk_shown = sunk
 	var ph := TG.phase(s)
 	var dir := "up" if (ph == "low" or ph == "rise") else ("down" if ph == "fall" else "high")
 	var z := TG.zone(int(s["level"]))
@@ -577,6 +703,7 @@ func _refresh() -> void:
 	if zt != _zone_text:
 		_zone_text = zt
 		_zone.text = zt
+		_zone.add_theme_color_override("font_color", {"plant": UI.GREEN_DEEP, "flow": UI.RED_DEEP}.get(z, UI.INDIGO))
 	_board.queue_redraw()
 
 
@@ -602,58 +729,22 @@ func _finish() -> void:
 
 
 func _show_result(new_best: bool) -> void:
-	for ch in _body.get_children():
-		_body.remove_child(ch)
-		ch.queue_free()
-	_board = null
+	_clear()
 	var won := bool(s["won"])
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 8)
-	sc.add_child(vb)
-	vb.add_child(UI.label(Loc.t("tide_win" if won else "tide_lose"), 34, UI.GREEN if won else UI.RED))
+	var stats: Array = []
 	if not won and str(s["why"]) != "":
-		vb.add_child(UI.label(Loc.t("tide_lose_" + str(s["why"])), 22, UI.INK))
-	var star_row := UI.stars(TG.stars(s), 36.0)
-	star_row.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	vb.add_child(star_row)
-	var best := _map("tide_best")
-	var line := Loc.t("tide_score") % TG.score(s)
-	line += " · " + Loc.t("tide_best_line") % int(best.get(TG.key(s), 0))
-	if new_best:
-		line += " · " + Loc.t("tide_new_best")
-	vb.add_child(UI.label(line, 24, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("tide_stats") % [int(s["sunk"]), int(s["leaked"]), int(s["hand"])], 20, Color(UI.INK, 0.85)))
+		stats.append(Loc.t("tide_lose_" + str(s["why"])))
+	stats.append(Loc.t("tide_stats") % [int(s["sunk"]), int(s["leaked"]), int(s["hand"])])
 	if not won:
-		vb.add_child(UI.label(Loc.t("tide_tip"), 20, UI.INK))
-	var learn := VBoxContainer.new()
-	learn.add_theme_constant_override("separation", 6)
-	learn.add_child(UI.label(Loc.t("tide_learned"), 24, UI.RED))
-	for f: Dictionary in TG.facts(li):
-		learn.add_child(UI.label(Loc.pick(f), 22, UI.INK))
-	learn.add_child(UI.label(Loc.t("tide_draft"), 15, Color(UI.INK, 0.65)))
-	vb.add_child(UI.panel(learn))
-	# buttons stay outside the scroll area: they are always on screen
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 10)
-	_body.add_child(hb)
-	var again := UI.button(Loc.t("tide_restart"), restart, Vector2(0, 56))
-	again.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(again)
+		stats.append(Loc.t("tide_tip"))
+	var best := int(_map("tide_best").get(TG.key(s), 0))
+	var buttons: Array = [[Loc.t("tide_exit"), _show_home, "quiet"], [Loc.t("tide_restart"), restart, ""]]
 	if won and li + 1 < TG.level_count():
-		var nx := UI.primary(UI.button(Loc.t("tide_next"), func(): open_level(li + 1), Vector2(0, 56)))
-		nx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		hb.add_child(nx)
-		nx.grab_focus()
-	else:
-		again.grab_focus()
-	var ex := UI.button(Loc.t("tide_exit"), _show_home, Vector2(0, 56))
-	ex.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(ex)
+		buttons.append([Loc.t("tide_next"), func(): open_level(li + 1), "primary"])
+	Shell.finish(_body, {"won": won, "head": Loc.t("tide_win" if won else "tide_lose"), "score": TG.score(s), "new_best": new_best,
+		"best": Loc.t("tide_new_best") if new_best else (Loc.t("tide_best_line") % best if best > 0 else ""),
+		"stars": TG.stars(s), "stats": stats, "learn_title": Loc.t("tide_learned"), "learn": TG.facts(li),
+		"note": Loc.t("tide_draft"), "buttons": buttons})
 
 
 ## Platform pace hook: true while nothing animates, so the engine may redraw only on change (web: no busy loop).

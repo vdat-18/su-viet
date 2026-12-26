@@ -5,9 +5,11 @@ extends Control
 ## official quiz / exam banks, grades or progress. Save keys: qm_items (the questions), qm_best (best percent),
 ## qm_runs (rounds played). Text is typed in LineEdit / TextEdit, so a Vietnamese IME works; keys 1-4 answer
 ## only while a question is shown and nothing is being typed.
+## Header, score plaque and end card: game_shell.gd.
 ## Args: back (scene to return to, default "explore"), seed (int, tests).
 
 const QP := preload("res://src/core/quiz_pack.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 
 var args: Dictionary = {}
 var items: Array = []
@@ -19,6 +21,12 @@ var wrong: Array = []          # rounds answered wrongly (for the review)
 var answered := false
 var finished := false
 var _body: VBoxContainer
+var _page: VBoxContainer
+var _list: ScrollContainer
+var _end: Control              # the end card, in the place of the list
+var _plaque_on := true
+var _score_lbl: Label
+var _round_lbl: Label
 var _opts: Array[Button] = []
 var _del := -1                 # item waiting for a delete confirmation
 var _edit_idx := -1
@@ -35,13 +43,16 @@ var _confirm: VBoxContainer
 
 func _ready() -> void:
 	Sfx.music("story")
-	var content := UI.page(self, Loc.t("qm_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("qm_title"), str(args.get("back", "explore")), {
+		"help": Shell.steps([Loc.t("qm_intro"), Loc.t("qm_pick_help"), Loc.t("qm_share_intro")])})
+	_page = content
 	content.add_theme_constant_override("separation", 8)
 	var warn := UI.label(Loc.t("qm_notice"), 19, UI.RED)
 	var wp := UI.panel(warn)
 	wp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content.add_child(wp)
 	var sc := ScrollContainer.new()
+	_list = sc
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	content.add_child(sc)
@@ -54,6 +65,13 @@ func _ready() -> void:
 
 
 func _clear() -> void:
+	if _end != null:
+		_page.remove_child(_end)
+		_end.queue_free()
+		_end = null
+	_list.visible = true
+	_list.scroll_vertical = 0
+	_readouts(false)
 	_opts.clear()
 	_a_in.clear()
 	_c_btns.clear()
@@ -66,6 +84,13 @@ func _clear() -> void:
 	for ch in _body.get_children():
 		_body.remove_child(ch)
 		ch.queue_free()
+
+
+## The plaque belongs to a round; a list or a card to read has none.
+func _readouts(on: bool) -> void:
+	if on != _plaque_on:
+		_plaque_on = on
+		_page.get_meta("shell").on_card(-1 if on else 1)
 
 
 func _persist() -> void:
@@ -303,12 +328,11 @@ func start_play(seed_value: int) -> void:
 
 
 func _head() -> void:
-	var head := HBoxContainer.new()
-	_body.add_child(head)
-	var l1 := UI.label(Loc.t("qm_round") % [idx + 1, rounds.size()], 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
-	l1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(l1)
-	head.add_child(UI.label(Loc.t("qm_score") % score, 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT, false))
+	_score_lbl = Shell.stat(_page, "score", "coin")
+	_round_lbl = Shell.stat(_page, "round")
+	_score_lbl.text = Loc.t("qm_score") % score
+	_round_lbl.text = Loc.t("qm_round") % [idx + 1, rounds.size()]
+	_readouts(true)
 
 
 func _show_round() -> void:
@@ -316,7 +340,9 @@ func _show_round() -> void:
 	answered = false
 	var r: Dictionary = rounds[idx]
 	_head()
-	_body.add_child(UI.label(str(r["q"]), 28, UI.RED))
+	var ask := UI.heading(str(r["q"]), UI.T_H2, UI.INK)
+	ask.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_body.add_child(UI.panel(ask))
 	var opts: Array = r["opts"]
 	for i in opts.size():
 		var b := _btn("%d. %s" % [i + 1, opts[i]], func(): choose(i), 64)
@@ -336,6 +362,8 @@ func choose(n: int) -> bool:
 	var ok: bool = n == int(r["ok"])
 	if ok:
 		score += 1
+		_score_lbl.text = Loc.t("qm_score") % score
+		Shell.bump(_score_lbl)
 	else:
 		wrong.append(r)
 	Sfx.play("good" if ok else "bad")
@@ -347,7 +375,11 @@ func choose(n: int) -> bool:
 			_opts[i].modulate = Color(1.0, 0.6, 0.55)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 6)
-	vb.add_child(UI.label(Loc.t("qm_right") if ok else Loc.t("qm_wrong"), 26, UI.GREEN if ok else UI.RED))
+	var said := HBoxContainer.new()
+	said.add_theme_constant_override("separation", UI.S3)
+	said.add_child(UI.mark("ok" if ok else "bad"))
+	said.add_child(UI.label(Loc.t("qm_right") if ok else Loc.t("qm_wrong"), 26, UI.GREEN if ok else UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false))
+	vb.add_child(said)
 	if not ok:
 		vb.add_child(UI.label(Loc.t("qm_answer") % r["opts"][r["ok"]], 21, UI.INK))
 	if str(r["e"]) != "":
@@ -382,32 +414,24 @@ func _show_results() -> void:
 	Save.set_v("qm_best", maxi(int(Save.get_v("qm_best", -1)), pct))
 	Save.save()
 	_clear()
-	Sfx.play("win" if score * 2 >= rounds.size() else "lose")
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 8)
-	vb.add_child(UI.label(Loc.t("qm_result") % [score, rounds.size()], 32, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("qm_unverified_short"), 18, Color(UI.INK, 0.75), HORIZONTAL_ALIGNMENT_CENTER))
-	var pn := UI.panel(vb)
-	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_child(pn)
-	if wrong.is_empty():
-		_body.add_child(UI.label(Loc.t("qm_all_right"), 22, UI.GREEN))
-	else:
-		_body.add_child(UI.label(Loc.t("qm_review") % wrong.size(), 24, UI.INDIGO))
-		for r in wrong:
-			var rv := VBoxContainer.new()
-			rv.add_theme_constant_override("separation", 4)
-			rv.add_child(UI.label(str(r["q"]), 20, UI.INK))
-			rv.add_child(UI.label(Loc.t("qm_answer") % r["opts"][r["ok"]], 19, UI.GREEN))
-			if str(r["e"]) != "":
-				rv.add_child(UI.label(str(r["e"]), 18, Color(UI.INK, 0.8)))
-			var rp := UI.panel(rv)
-			rp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			_body.add_child(rp)
-	var again := UI.primary(_btn(Loc.t("qm_again"), func(): start_play(Time.get_ticks_usec())))
-	_body.add_child(again)
-	_body.add_child(_btn(Loc.t("qm_home"), show_home))
-	again.grab_focus()
+	_list.visible = false
+	var won := score * 2 >= rounds.size()
+	Sfx.play("win" if won else "lose")
+	var learn: Array = []
+	for r: Dictionary in wrong:
+		var line := "%s\n[color=#%s]%s[/color]" % [_plain(r["q"]), UI.GREEN.to_html(false), _plain(Loc.t("qm_answer") % r["opts"][r["ok"]])]
+		learn.append(line + ("\n" + _plain(r["e"]) if str(r["e"]) != "" else ""))
+	_end = Shell.finish(_page, {"won": won, "head": Loc.t("qm_result") % [score, rounds.size()], "score": score,
+		"score_fmt": "%d/" + str(rounds.size()), "best": Loc.t("qm_best") % int(Save.get_v("qm_best", 0)),
+		"seal": Shell.tier(won, false, score, rounds.size()), "stats": [Loc.t("qm_all_right")] if wrong.is_empty() else [],
+		"learn_title": Loc.t("qm_review") % wrong.size(), "learn": learn, "note": Loc.t("qm_unverified_short"),
+		"buttons": [[Loc.t("qm_home"), show_home, "quiet"],
+			[Loc.t("qm_again"), func(): start_play(Time.get_ticks_usec()), "primary"]]}).get_parent()
+
+
+## A player's own words, safe inside BBCode.
+func _plain(v: Variant) -> String:
+	return str(v).replace("[", "[lb]")
 
 
 # ---- share -----------------------------------------------------------------------------------------------

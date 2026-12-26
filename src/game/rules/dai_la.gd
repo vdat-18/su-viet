@@ -190,22 +190,22 @@ func draw_world(c: Node2D) -> void:
 			DrawKit.disc(c, p, GATE_R, Color(UI.RED, 0.07))
 			DrawKit.circle_line(c, p, GATE_R, Color(UI.RED, 0.35 + 0.3 * pulse), 4.0, 40)
 			if pr > 0.0:
-				c.draw_arc(p, GATE_R - 8.0, -PI * 0.5, -PI * 0.5 + TAU * pr, 40, UI.GREEN, 7.0)
+				DrawKit.arc(c, p, GATE_R - 8.0, -PI * 0.5, -PI * 0.5 + TAU * pr, 40, UI.GREEN, 7.0)
 			_tower(c, p, t, 0.45)
 
 
 func _tower(c: Node2D, p: Vector2, t: float, k: float) -> void:
 	# a small gate tower: two stone posts, a lintel, and a banner on top
 	for sx in [-34.0, 34.0]:
-		c.draw_rect(Rect2(p + Vector2(sx - 9.0, -34.0), Vector2(18.0, 44.0)), UI.INK)
-		c.draw_rect(Rect2(p + Vector2(sx - 6.5, -31.0), Vector2(13.0, 39.0)), Color(STONE, 0.5 + 0.5 * k))
-	c.draw_rect(Rect2(p + Vector2(-43.0, -46.0), Vector2(86.0, 14.0)), UI.INK)
-	c.draw_rect(Rect2(p + Vector2(-40.0, -43.0), Vector2(80.0, 8.0)), Color(POLE, 0.5 + 0.5 * k))
+		DrawKit.rect(c, Rect2(p + Vector2(sx - 9.0, -34.0), Vector2(18.0, 44.0)), UI.INK)
+		DrawKit.rect(c, Rect2(p + Vector2(sx - 6.5, -31.0), Vector2(13.0, 39.0)), Color(STONE, 0.5 + 0.5 * k))
+	DrawKit.rect(c, Rect2(p + Vector2(-43.0, -46.0), Vector2(86.0, 14.0)), UI.INK)
+	DrawKit.rect(c, Rect2(p + Vector2(-40.0, -43.0), Vector2(80.0, 8.0)), Color(POLE, 0.5 + 0.5 * k))
 	var top := p + Vector2(0, -92)
-	c.draw_line(p + Vector2(0, -46), top, UI.INK, 6.0)
+	DrawKit.line(c, p + Vector2(0, -46), top, UI.INK, 6.0)
 	var w := 6.0 * sin(t * 3.0)
 	var cloth := PackedVector2Array([top, top + Vector2(38, 6 + w), top + Vector2(32, 20 + w), top + Vector2(0, 26)])
-	c.draw_colored_polygon(cloth, Color(FLAG if k > 0.9 else Color("5a5a5a"), 0.5 + 0.5 * k))
+	DrawKit.poly(c, cloth, Color(FLAG if k > 0.9 else Color("5a5a5a"), 0.5 + 0.5 * k))
 	var edge := cloth.duplicate()
 	edge.append(edge[0])
-	c.draw_polyline(edge, UI.INK, 2.5)
+	DrawKit.pline(c, edge, UI.INK, 2.5)

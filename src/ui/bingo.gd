@@ -4,6 +4,7 @@ extends Control
 ## claimed card by its number. Everything is deterministic per game code (seed). Logic: src/core/bingo_gen.gd.
 ## Args: back (scene to return to, default "explore").
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const BG := preload("res://src/core/bingo_gen.gd")
 const WG := preload("res://src/core/worksheet_gen.gd")
 
@@ -30,7 +31,8 @@ var _game_seed := 0
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("bg_title"), str(args.get("back", "explore")), args.get("back_args", {}))
+	var content := Shell.open(self, Loc.t("bg_title"), str(args.get("back", "explore")),
+		{"help": Shell.steps([Loc.t("bg_intro")]), "back_args": args.get("back_args", {})})
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -57,6 +59,7 @@ func _check(text: String, on: bool) -> CheckBox:
 	cb.text = text
 	cb.button_pressed = on
 	cb.custom_minimum_size = Vector2(0, 56)
+	cb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # two long titles side by side stay on the screen
 	cb.add_theme_font_size_override("font_size", UI.fs(19))
 	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
 		cb.add_theme_color_override(k, UI.INK)
@@ -131,7 +134,7 @@ func _build(vb: VBoxContainer) -> void:
 func _set_lang(l: String) -> void:
 	_lang = l
 	for k in _lang_btns:
-		(_lang_btns[k] as Button).disabled = k == l
+		UI.selected(_lang_btns[k], k == l)
 
 
 func _set_all(on: bool) -> void:
@@ -167,10 +170,11 @@ func _print() -> void:
 # ---------------------------------------------------------------- projector / calling
 
 func _start() -> void:
-	_pool = BG.pool(_ids())
-	if _pool.size() < BG.NEED:
+	var pool := BG.pool(_ids())
+	if pool.size() < BG.NEED:  # a game that is being called keeps its own questions
 		_show_pool()
 		return
+	_pool = pool
 	_game_seed = int(_seed.value)
 	_order = BG.call_order(_pool, _game_seed)
 	_pos = -1

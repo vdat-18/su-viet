@@ -75,8 +75,8 @@ func is_hazard(ep_id: String) -> bool:
 
 
 func _process(_delta: float) -> void:
-	# a standing unit is not redrawn (unit.gd), so keep the boss's idle motion going at 30 Hz
-	if run == null or (Engine.get_process_frames() & 1) != 0:
+	# a standing unit is not redrawn (unit.gd), so keep the boss's idle motion going at 30 Hz (15 under low effects)
+	if run == null or (Engine.get_process_frames() & (3 if DrawKit.low else 1)) != 0:
 		return
 	var b = run.boss
 	if b != null and is_instance_valid(b) and active(str(run.ep.get("id", ""))):

@@ -30,7 +30,7 @@ const NAME_MIN := 18
 const LAG_WAIT := 0.35
 const LAG_RATE := 0.45        # share of max health a second
 const SEAL := 148.0
-const SEAL_AT := Vector2(640, 250)
+const SEAL_Y := 250.0
 const SEAL_HOLD := 0.9
 const SEAL_HOLD_STILL := 0.6
 
@@ -65,6 +65,7 @@ var _boss_tw: Tween
 var _hit_tw: Tween
 var _hiding := false
 var _off := 0.0
+var _w := W                   # width of the canvas (set_width): wider than W on a wide screen
 var _x0 := W * 0.5 - 300.0
 var _x1 := W * 0.5 + 300.0
 var _lag_wait := 0.0
@@ -175,11 +176,29 @@ func _process(delta: float) -> void:
 		set_process(false)
 
 
+## The canvas has another width: frame, band and seal follow (the boss plate is placed by run.gd).
+func set_width(w: float) -> void:
+	if is_equal_approx(w, _w):
+		return
+	_x0 += (w - _w) * 0.5
+	_x1 += (w - _w) * 0.5
+	_w = w
+	if frame != null:
+		frame.size.x = _w
+		for p: Control in frame.get_children():
+			p.size.x = _w - p.position.x * 2.0
+	if band != null and band.visible:
+		band.size.x = _w
+		_band_text(0.0)
+	if seal_box != null:
+		seal_box.position.x = _w * 0.5
+
+
 # ---------------------------------------------------------------- A: danger frame
 func _build_frame() -> void:
 	frame = Control.new()
 	frame.name = "DangerFrame"
-	frame.size = Vector2(W, H)
+	frame.size = Vector2(_w, H)
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frame.z_index = -1  # under the HUD plates, over the battle (another canvas)
 	frame.visible = false
@@ -190,7 +209,7 @@ func _build_frame() -> void:
 		var p := Panel.new()
 		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		p.position = Vector2(spec[0], spec[0])
-		p.size = Vector2(W, H) - Vector2(spec[0], spec[0]) * 2.0
+		p.size = Vector2(_w, H) - Vector2(spec[0], spec[0]) * 2.0
 		p.add_theme_stylebox_override("panel", spec[1])
 		frame.add_child(p)
 
@@ -339,7 +358,7 @@ func banner(title: String, sub: String = "") -> void:
 	_band_tw = create_tween()
 	if _still():
 		_band_text(0.0)
-		band.size = Vector2(W, _band_h)
+		band.size = Vector2(_w, _band_h)
 		_band_alpha(0.0)
 		_band_tw.tween_method(_band_alpha, 0.0, 1.0, 0.12)
 	else:
@@ -369,15 +388,15 @@ func _band_room() -> float:
 
 
 func _band_wipe(k: float) -> void:
-	band.size = Vector2(maxf(W * k, 1.0), _band_h)
+	band.size = Vector2(maxf(_w * k, 1.0), _band_h)
 	title_lbl.modulate.a = k
 	sub_lbl.modulate.a = k
 	_band_text(12.0 * (1.0 - k))
 
 
 func _band_text(dy: float) -> void:
-	title_lbl.position = Vector2((W - title_lbl.size.x) * 0.5, band.position.y + 11.0 + dy)
-	sub_lbl.position = Vector2((W - sub_lbl.size.x) * 0.5, band.position.y + 13.0 + title_lbl.size.y + dy)
+	title_lbl.position = Vector2((_w - title_lbl.size.x) * 0.5, band.position.y + 11.0 + dy)
+	sub_lbl.position = Vector2((_w - sub_lbl.size.x) * 0.5, band.position.y + 13.0 + title_lbl.size.y + dy)
 
 
 func _band_alpha(a: float) -> void:
@@ -417,7 +436,7 @@ func seal(top: String, bottom: String, caption: String = "") -> float:
 	var still := _still()
 	seal_box = Control.new()
 	seal_box.name = "WaveSeal"
-	seal_box.position = SEAL_AT
+	seal_box.position = Vector2(_w * 0.5, SEAL_Y)
 	seal_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(seal_box)
 	move_child(chips, -1)
@@ -501,7 +520,7 @@ func _seal_land(still: bool) -> void:
 	if still:
 		return
 	Fx.shake(3.0)
-	chips.fire(SEAL_AT, UI.RED, 12, 130.0)
+	chips.fire(Vector2(_w * 0.5, SEAL_Y), UI.RED, 12, 130.0)
 	if _ui != null and is_instance_valid(_ui):  # the plates feel the blow
 		if _jump_tw:
 			_jump_tw.kill()

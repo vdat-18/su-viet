@@ -10,7 +10,7 @@ const TEXT := {"true": UI.PAPER_LIGHT, "legend": UI.INK, "fiction": UI.PAPER_LIG
 
 const TICK: PackedVector2Array = [Vector2(6, 10), Vector2(9, 13), Vector2(14, 6)]
 const SQUARE: PackedVector2Array = [Vector2(2, 2), Vector2(18, 2), Vector2(18, 18), Vector2(2, 18), Vector2(2, 2)]
-const GROUND: PackedVector2Array = [Vector2(1, 16), Vector2(19, 16)]
+const GROUND: PackedVector2Array = [Vector2(4.5, 16), Vector2(15.5, 16)]
 const HANDLE: PackedVector2Array = [Vector2(15, 3), Vector2(9, 9)]
 const TIP: PackedVector2Array = [Vector2(7, 9), Vector2(11, 13), Vector2(3, 17)]
 
@@ -52,10 +52,11 @@ static func _paint(l: Label, kind: String) -> void:
 		"true":
 			_stroke(l, SQUARE, c, STROKE)
 			_stroke(l, TICK, c, STROKE)
-		"legend":  # a cloud curl resting on its base line
+		"legend":  # a drifting cloud: three puffs on a flat base
 			_stroke(l, GROUND, c, STROKE)
-			l.draw_arc(Vector2(10, 10), 5.0, PI * 0.5, TAU, 20, c, STROKE, true)
-			l.draw_circle(Vector2(15, 10), STROKE * 0.5, c)
+			l.draw_arc(Vector2(4.5, 12.5), 3.5, PI * 0.5, PI * 1.55, 12, c, STROKE, true)
+			l.draw_arc(Vector2(9.5, 8.5), 5.0, PI * 1.0, PI * 1.93, 16, c, STROKE, true)
+			l.draw_arc(Vector2(15.5, 12), 4.0, -PI * 0.65, PI * 0.5, 14, c, STROKE, true)
 		"fiction":
 			_stroke(l, HANDLE, c, 3.0)
 			l.draw_colored_polygon(TIP, c)

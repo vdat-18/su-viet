@@ -131,14 +131,14 @@ func draw_world(c: Node2D) -> void:
 		DrawKit.disc(c, p, POST_R, Color(col, 0.08 if fin or not opened else 0.14))
 		DrawKit.circle_line(c, p, POST_R, Color(col, 0.35 if fin or not opened else 0.35 + 0.3 * a), 3.0, 36)
 		# survey pole with a cloth flag
-		c.draw_line(p + Vector2(0, 18), p + Vector2(0, -44), INK, 6.0)
-		c.draw_line(p + Vector2(0, 18), p + Vector2(0, -44), Color("7a4a26"), 3.0)
+		DrawKit.line(c, p + Vector2(0, 18), p + Vector2(0, -44), INK, 6.0)
+		DrawKit.line(c, p + Vector2(0, 18), p + Vector2(0, -44), Color("7a4a26"), 3.0)
 		var flag := PackedVector2Array([p + Vector2(2, -44), p + Vector2(36, -34), p + Vector2(2, -22)])
-		c.draw_colored_polygon(flag, col if opened else Color(0.6, 0.6, 0.6, 0.7))
-		c.draw_polyline(PackedVector2Array([flag[0], flag[1], flag[2], flag[0]]), INK, 2.0)
+		DrawKit.poly(c, flag, col if opened else Color(0.6, 0.6, 0.6, 0.7))
+		DrawKit.pline(c, PackedVector2Array([flag[0], flag[1], flag[2], flag[0]]), INK, 2.0)
 
 
-func draw_overlay(o: Node2D) -> void:
+func draw_spot(o: Node2D) -> void:
 	for i in pts.size():
 		if not _open(i) or prog[i] <= 0.0:
 			continue
@@ -146,5 +146,5 @@ func draw_overlay(o: Node2D) -> void:
 		var w := 80.0
 		var r := clampf(float(prog[i]) / SURVEY_T, 0.0, 1.0)
 		var at := p + Vector2(-w * 0.5, -66.0)
-		o.draw_rect(Rect2(at - Vector2(2, 2), Vector2(w + 4, 14)), INK)
-		o.draw_rect(Rect2(at, Vector2(w * r, 10)), UI.GOLD)
+		DrawKit.rect(o, Rect2(at - Vector2(2, 2), Vector2(w + 4, 14)), INK)
+		DrawKit.rect(o, Rect2(at, Vector2(w * r, 10)), UI.GOLD)

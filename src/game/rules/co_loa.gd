@@ -145,8 +145,8 @@ func draw_world(c: Node2D) -> void:
 	for i in 5:
 		var o := Vector2(-34 + i * 17, 6 - (i % 2) * 14)
 		_arrowhead(c, store + o, 1.0)
-	c.draw_rect(Rect2(store + Vector2(-46, 18), Vector2(92, 12)), INK)
-	c.draw_rect(Rect2(store + Vector2(-43, 20), Vector2(86, 8)), WOOD)
+	DrawKit.rect(c, Rect2(store + Vector2(-46, 18), Vector2(92, 12)), INK)
+	DrawKit.rect(c, Rect2(store + Vector2(-43, 20), Vector2(86, 8)), WOOD)
 	# crossbow emplacement: a wooden platform and a big bow
 	DrawKit.disc(c, tower, 54.0, INK)
 	DrawKit.disc(c, tower, 50.0, Color(WOOD, 0.95))
@@ -160,11 +160,11 @@ func draw_world(c: Node2D) -> void:
 	for k in 9:
 		var u := float(k) / 8.0 * 2.0 - 1.0
 		bow.append(tower + aim * (26.0 - 20.0 * u * u) + side * (44.0 * u))
-	c.draw_polyline(bow, INK, 9.0)
-	c.draw_polyline(bow, BRONZE, 5.0)
-	c.draw_line(bow[0], bow[8], INK, 3.0)
-	c.draw_line(tower - aim * 12.0, tower + aim * 40.0, INK, 7.0)
-	c.draw_line(tower - aim * 12.0, tower + aim * 40.0, WOOD.lightened(0.2), 4.0)
+	DrawKit.pline(c, bow, INK, 9.0)
+	DrawKit.pline(c, bow, BRONZE, 5.0)
+	DrawKit.line(c, bow[0], bow[8], INK, 3.0)
+	DrawKit.line(c, tower - aim * 12.0, tower + aim * 40.0, INK, 7.0)
+	DrawKit.line(c, tower - aim * 12.0, tower + aim * 40.0, WOOD.lightened(0.2), 4.0)
 
 
 func _nearest_for_aim():
@@ -182,19 +182,26 @@ func _nearest_for_aim():
 func _arrowhead(c: Node2D, p: Vector2, k: float) -> void:
 	# a three-edged bronze arrowhead (the real find), drawn as a small triangle
 	var pts := PackedVector2Array([p + Vector2(0, -12) * k, p + Vector2(7, 6) * k, p + Vector2(-7, 6) * k])
-	c.draw_colored_polygon(pts, BRONZE)
+	DrawKit.poly(c, pts, BRONZE)
 	var edge := pts.duplicate()
 	edge.append(edge[0])
-	c.draw_polyline(edge, INK, 2.0)
+	DrawKit.pline(c, edge, INK, 2.0)
+
+
+func overlay_active() -> bool:
+	return not bolts.is_empty()
 
 
 func draw_overlay(o: Node2D) -> void:
 	for b in bolts:
 		var k := 1.0 - float(b["age"]) / 0.18
-		o.draw_line(b["a"], b["b"], Color(BRONZE.lightened(0.3), k), 3.0)
-	# ammo bar above the tower
+		DrawKit.line(o, b["a"], b["b"], Color(BRONZE.lightened(0.3), k), 3.0)
+
+
+## Ammo bar above the tower.
+func draw_spot(o: Node2D) -> void:
 	var w := 90.0
 	var r := clampf(ammo / MAX_AMMO, 0.0, 1.0)
 	var at := tower + Vector2(-w * 0.5, -72.0)
-	o.draw_rect(Rect2(at - Vector2(2, 2), Vector2(w + 4, 14)), INK)
-	o.draw_rect(Rect2(at, Vector2(w * r, 10)), UI.GOLD if ammo >= 4.0 else UI.RED)
+	DrawKit.rect(o, Rect2(at - Vector2(2, 2), Vector2(w + 4, 14)), INK)
+	DrawKit.rect(o, Rect2(at, Vector2(w * r, 10)), UI.GOLD if ammo >= 4.0 else UI.RED)

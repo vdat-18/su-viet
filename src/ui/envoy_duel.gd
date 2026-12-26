@@ -8,6 +8,7 @@ extends Control
 ## env_assist (bool), env_seen_help (bool).
 ## Args: back (scene to return to, default "explore"), scenario (int, open that scenario directly).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const EV := preload("res://src/core/envoy_duel_logic.gd")
 
 ## Two bars: face (pips) and prestige (progress).
@@ -40,7 +41,8 @@ var s: Dictionary = {}
 var si := -1
 var _body: VBoxContainer
 var _bar: Bar
-var _face_l: Label
+var _content: VBoxContainer
+var _face_l: Label          # both in the score plaque
 var _pres_l: Label
 var _dossier_box: Control
 var _dossier_btn: Button
@@ -54,12 +56,12 @@ var _result_shown := false
 
 func _ready() -> void:
 	Sfx.music("story")
-	var content := UI.page(self, Loc.t("env_title"), str(args.get("back", "explore")))
+	_content = Shell.open(self, Loc.t("env_title"), str(args.get("back", "explore")), {"help": _help_steps(), "keys": Loc.t("env_keys")})
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_body.add_theme_constant_override("separation", 10)
-	content.add_child(_body)
+	_content.add_child(_body)
 	if args.has("scenario"):
 		open_scenario(int(args["scenario"]))
 	else:
@@ -84,7 +86,10 @@ func _scroll() -> VBoxContainer:
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
+	var sheet := UI.panel(sc)
+	sheet.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_body.add_child(sheet)
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 10)
@@ -116,16 +121,16 @@ func assist_on() -> bool:
 func _label_text(label: String) -> String:
 	match label:
 		"true": return "[color=#3f6b3a]" + Loc.t("env_label_true") + "[/color]"
-		"anecdote": return "[color=#a8761a]" + Loc.t("env_label_anecdote") + "[/color]"
+		"anecdote": return "[color=#705314]" + Loc.t("env_label_anecdote") + "[/color]"
 		"legend": return "[color=#2b3a67]" + Loc.t("env_label_legend") + "[/color]"
-		"disputed": return "[color=#a8761a]" + Loc.t("env_label_disputed") + "[/color]"
+		"disputed": return "[color=#705314]" + Loc.t("env_label_disputed") + "[/color]"
 	return label
 
 
 func _bi(vb: Control, d: Variant, size: int, col: Color) -> void:
 	vb.add_child(UI.label(Loc.pick(d), size, col))
 	if Loc.bilingual:
-		vb.add_child(UI.label(Loc.pick(d, Loc.other()), maxi(size - 3, 14), Color(UI.INK, 0.65)))
+		vb.add_child(UI.label(Loc.pick(d, Loc.other()), maxi(size - 3, 14), UI.INK_SOFT))
 
 
 # ---- home ----------------------------------------------------------------------------------------
@@ -133,29 +138,23 @@ func _bi(vb: Control, d: Variant, size: int, col: Color) -> void:
 func _show_home() -> void:
 	_clear()
 	_stage = "home"
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("env_intro"), 21, UI.INK))
 	var n := EV.count()
 	if n == 0:
-		vb.add_child(UI.label(Loc.t("env_empty"), 24, UI.RED))
+		_body.add_child(UI.label(Loc.t("env_empty"), 24, UI.RED))
 		return
-	if not bool(Save.get_v("env_seen_help", false)):
-		vb.add_child(_help_panel())
+	if not bool(Save.get_v("env_seen_help", false)):   # first visit: the rules alone, then the list
+		Shell.intro(_body, {"lead": Loc.t("env_help_title"), "steps": _help_steps(), "keys": Loc.t("env_keys"),
+			"start_text": Loc.t("env_help_ok"), "start": dismiss_help})
+		return
 	var cleared := 0
 	var total := 0
 	for i in n:
 		total += stars_of(i)
 		if stars_of(i) >= 1:
 			cleared += 1
-	vb.add_child(UI.label(Loc.t("env_progress") % [cleared, n, total], 20, UI.INDIGO))
-	if cleared == n:
-		vb.add_child(UI.label(Loc.t("env_all_done"), 22, UI.GREEN))
-	var cb := CheckButton.new()
-	cb.text = Loc.t("env_assist")
-	cb.button_pressed = assist_on()
-	cb.custom_minimum_size = Vector2(0, 56)
-	cb.toggled.connect(func(on: bool): set_assist(on))
-	vb.add_child(cb)
+	var list := VBoxContainer.new()
+	list.custom_minimum_size.x = 420.0
+	list.add_theme_constant_override("separation", UI.S3)
 	var first: Button = null
 	for i in n:
 		var sc: Dictionary = EV.scenario(i)
@@ -164,40 +163,58 @@ func _show_home() -> void:
 			var tail := Loc.t("env_level_stars") % stars_of(i) if _map("env_stars").has(_sid(i)) else Loc.t("env_level_new")
 			txt = Loc.t("env_level_btn") % [i + 1, Loc.pick(sc["name"]), tail]
 		else:
-			txt = Loc.t("env_level_locked") % (i + 1)
-		var b := UI.button(txt, func(): open_scenario(i), Vector2(0, 60))
+			txt = Loc.t("env_level_locked") % (i + 1) if unlocked(i - 1) else str(i + 1)
+		var b := UI.button(txt, func(): open_scenario(i), Vector2(0, 60)) if unlocked(i) \
+			else UI.button_icon("lock", txt, func(): open_scenario(i), Vector2(0, 60))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.disabled = not unlocked(i)
-		vb.add_child(b)
+		list.add_child(b)
 		if first == null and not b.disabled:
 			first = b
 		if unlocked(i) and (i == n - 1 or not unlocked(i + 1)):
 			first = b
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 10)
-	hb.add_child(UI.button(Loc.t("env_couplet_btn"), func(): _show_couplet(), Vector2(0, 56)))
-	hb.add_child(UI.button(Loc.t("env_help_btn"), func(): _show_help(), Vector2(0, 56)))
-	vb.add_child(hb)
-	vb.add_child(UI.label(Loc.t("env_note"), 17, Color(UI.INK, 0.7)))
+	var more := VBoxContainer.new()
+	more.add_theme_constant_override("separation", UI.S3)
+	if cleared == n:
+		more.add_child(UI.label(Loc.t("env_all_done"), UI.T_BODY, UI.GREEN))
+	var cb := CheckButton.new()
+	cb.text = Loc.t("env_assist")
+	cb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	cb.button_pressed = assist_on()
+	cb.custom_minimum_size = Vector2(0, 56)
+	cb.toggled.connect(func(on: bool): set_assist(on))
+	more.add_child(cb)
+	more.add_child(UI.button(Loc.t("env_couplet_btn"), func(): _show_couplet(), Vector2(0, 56)))
+	Shell.intro(_body, {"lead": Loc.t("env_progress") % [cleared, n, total], "steps": Shell.steps([Loc.t("env_intro")]),
+		"extra": _ring_room(list), "aside": _ring_room(more), "wide": true, "note": Loc.t("env_note"),
+		"seal": "best" if total >= n * 3 else ("good" if cleared >= n else "")})
 	if first:
 		first.grab_focus()
+
+
+## The numbered lines of the help text; the shell's coins carry the numbers.
+func _help_steps() -> Array:
+	var out: Array = []
+	for line: String in Loc.t("env_help_body").split("\n", false):
+		var words := line.trim_prefix("%d. " % (out.size() + 1))
+		if words != Loc.t("env_keys"):   # the shell shows the keys on their own line
+			out.append(words)
+	return out
+
+
+## Room for the focus ring and the lower edge of buttons inside a card.
+func _ring_room(c: Control) -> MarginContainer:
+	var m := MarginContainer.new()
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		m.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	m.add_child(c)
+	return m
 
 
 func set_assist(on: bool) -> void:
 	Save.set_v("env_assist", on)
 	Save.save()
-
-
-func _help_panel() -> Control:
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
-	v.add_child(UI.label(Loc.t("env_help_title"), 22, UI.INDIGO))
-	v.add_child(UI.label(Loc.t("env_help_body"), 18, UI.INK))
-	v.add_child(UI.primary(UI.button(Loc.t("env_help_ok"), func(): dismiss_help(), Vector2(200, 56))))
-	var pn := UI.panel(v)
-	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	return pn
 
 
 func dismiss_help() -> void:
@@ -206,25 +223,12 @@ func dismiss_help() -> void:
 	_show_home()
 
 
-func _show_help() -> void:
-	Save.set_v("env_seen_help", false)
-	_show_home()
-
-
 func _show_couplet() -> void:
 	_clear()
 	_stage = "couplet"
-	var vb := _scroll()
 	var c: Dictionary = EV.couplet()
-	vb.add_child(UI.label(Loc.pick(c.get("title", {})), 28, UI.INDIGO))
-	var k := 1
-	for st in c.get("steps", []):
-		_bi(vb, st, 20, UI.INK)
-		k += 1
-	vb.add_child(UI.label(Loc.pick(c.get("note", {})), 18, UI.RED))
-	var b := UI.primary(UI.button(Loc.t("env_couplet_back"), func(): _show_home(), Vector2(220, 60)))
-	vb.add_child(b)
-	b.grab_focus()
+	Shell.finish(_body, {"head": c.get("title", {}), "stats": c.get("steps", []), "body": UI.label(Loc.pick(c.get("note", {})), UI.T_CAPTION, UI.RED),
+		"buttons": [[Loc.t("env_couplet_back"), _show_home, "primary"]]})
 
 
 # ---- play ----------------------------------------------------------------------------------------
@@ -236,6 +240,9 @@ func open_scenario(i: int) -> void:
 	si = i
 	s = EV.new_run(i, assist_on())
 	_result_shown = false
+	_face_l = Shell.stat(_content, "face", "heart")
+	_pres_l = Shell.stat(_content, "pres", "star")
+	_refresh()
 	_show_brief()
 
 
@@ -252,7 +259,7 @@ func _dossier(include_note: bool) -> Control:
 	if g >= 0 and include_note:
 		_bi(v, sc["gather"]["options"][g]["note"], 18, UI.INK)
 	else:
-		v.add_child(UI.label(Loc.t("env_brief_none"), 18, Color(UI.INK, 0.6)))
+		v.add_child(UI.label(Loc.t("env_brief_none"), 18, UI.INK_SOFT))
 	var pn := UI.panel(v)
 	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return pn
@@ -268,7 +275,7 @@ func _show_brief() -> void:
 	_bi(vb, sc["setting"], 20, UI.INK)
 	vb.add_child(UI.label(Loc.t("env_brief_title"), 22, UI.INDIGO))
 	vb.add_child(_dossier(false))
-	vb.add_child(UI.label(Loc.t("env_note"), 16, Color(UI.INK, 0.7)))
+	vb.add_child(UI.label(Loc.t("env_note"), 16, UI.INK_SOFT))
 	var b := UI.primary(UI.button(Loc.t("env_start"), func(): _show_gather(), Vector2(320, 60)))
 	vb.add_child(b)
 	b.grab_focus()
@@ -281,7 +288,7 @@ func _show_gather() -> void:
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("env_gather_title"), 26, UI.INDIGO))
 	_bi(vb, sc["gather"]["prompt"], 21, UI.INK)
-	vb.add_child(UI.label(Loc.t("env_gather_pick"), 17, Color(UI.INK, 0.7)))
+	vb.add_child(UI.label(Loc.t("env_gather_pick"), 17, UI.INK_SOFT))
 	var opts: Array = sc["gather"]["options"]
 	for i in opts.size():
 		var o: Dictionary = opts[i]
@@ -290,7 +297,7 @@ func _show_gather() -> void:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		vb.add_child(b)
 		_src_btns.append(b)
-	vb.add_child(UI.label(Loc.t("env_keys"), 16, Color(UI.INK, 0.7)))
+	vb.add_child(UI.label(Loc.t("env_keys"), 16, UI.INK_SOFT))
 	if _src_btns.size() > 0:
 		(_src_btns[0] as Button).grab_focus()
 
@@ -310,6 +317,9 @@ func do_gather(i: int) -> String:
 	vb.add_child(UI.label(Loc.t("env_gather_got") % Loc.pick(o["text"]), 22, UI.INDIGO))
 	_bi(vb, o["note"], 21, UI.INK)
 	var key := bool(o["key"])
+	_refresh()
+	if key:
+		Shell.bump(_pres_l)
 	vb.add_child(UI.label(Loc.t("env_gather_key") if key else Loc.t("env_gather_off"), 20, UI.GREEN if key else UI.RED))
 	Sfx.play("good" if key else "bad")
 	var b := UI.primary(UI.button(Loc.t("env_go"), func(): _show_round(), Vector2(260, 60)))
@@ -330,10 +340,6 @@ func _show_round() -> void:
 	_bar = Bar.new()
 	_bar.face_max = EV.face_start(si, bool(s["assist"]))
 	vb.add_child(_bar)
-	_face_l = UI.label("", 19, UI.RED)
-	vb.add_child(_face_l)
-	_pres_l = UI.label("", 19, UI.GOLD_TEXT)
-	vb.add_child(_pres_l)
 	_dossier_btn = UI.button(Loc.t("env_dossier"), func(): _toggle_dossier(), Vector2(0, 52))
 	vb.add_child(_dossier_btn)
 	_dossier_box = _dossier(true)
@@ -355,7 +361,7 @@ func _show_round() -> void:
 	_feedback = VBoxContainer.new()
 	(_feedback as VBoxContainer).add_theme_constant_override("separation", 6)
 	vb.add_child(_feedback)
-	vb.add_child(UI.label(Loc.t("env_keys"), 16, Color(UI.INK, 0.7)))
+	vb.add_child(UI.label(Loc.t("env_keys"), 16, UI.INK_SOFT))
 	_refresh()
 	if _reply_btns.size() > 0:
 		(_reply_btns[0] as Button).grab_focus()
@@ -369,14 +375,14 @@ func _toggle_dossier() -> void:
 
 
 func _refresh() -> void:
+	_face_l.text = Loc.t("env_face") % int(s["face"])
+	_pres_l.text = Loc.t("env_pres") % [int(s["pres"]), EV.max_pres(si)]
 	if _bar == null:
 		return
 	_bar.face = maxi(int(s["face"]), 0)
 	_bar.pres = int(s["pres"])
 	_bar.pres_max = EV.max_pres(si)
 	_bar.queue_redraw()
-	_face_l.text = Loc.t("env_face") % int(s["face"])
-	_pres_l.text = Loc.t("env_pres") % [int(s["pres"]), EV.max_pres(si)]
 
 
 ## Choose reply i of the current round. Returns the round result ({} when refused).
@@ -391,8 +397,10 @@ func pick(i: int) -> Dictionary:
 	var rd: Dictionary = sc["rounds"][int(res["round"])]
 	for b in _reply_btns:
 		(b as Button).disabled = true
-	(_reply_btns[i] as Button).modulate = Color(1.0, 0.85, 0.35)
+	UI.selected(_reply_btns[i])
 	_refresh()
+	if int(res["pres_d"]) > 0:
+		Shell.bump(_pres_l)
 	var g := str(res["grade"])
 	var msg := ""
 	var col := UI.GREEN
@@ -413,7 +421,7 @@ func pick(i: int) -> Dictionary:
 		fb.add_child(UI.label(Loc.t("env_best_was") % (int(res["best"]) + 1), 18, UI.INK))
 	fb.add_child(UI.label(Loc.t("env_why") % Loc.pick(rd["why"]), 19, UI.INK))
 	if Loc.bilingual:
-		fb.add_child(UI.label(Loc.pick(rd["why"], Loc.other()), 16, Color(UI.INK, 0.65)))
+		fb.add_child(UI.label(Loc.pick(rd["why"], Loc.other()), 16, UI.INK_SOFT))
 	var last := bool(s["finished"])
 	_next_btn = UI.primary(UI.button(Loc.t("env_finish") if last else Loc.t("env_next"), func(): advance(), Vector2(260, 60)))
 	fb.add_child(_next_btn)
@@ -454,38 +462,21 @@ func _show_result(sc: int, st: int) -> void:
 	_stage = "result"
 	var scn: Dictionary = EV.scenario(si)
 	var won := bool(s["won"])
-	var vb := _scroll()
 	Sfx.play("win" if won else "lose")
-	vb.add_child(UI.label(Loc.t("env_win") if won else Loc.t("env_lose"), 30, UI.GREEN if won else UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("env_stars") % st, 26, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("env_score") % [sc, EV.max_pres(si), maxi(int(s["face"]), 0)], 19, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
 	var db: Dictionary = scn["debrief"]
-	var fb := VBoxContainer.new()
-	fb.add_theme_constant_override("separation", 6)
-	fb.add_child(UI.label(Loc.t("env_debrief"), 22, UI.INDIGO))
-	fb.add_child(UI.rich(_label_text(str(scn["label"])), 20))
-	fb.add_child(UI.label(Loc.t("env_debrief_real") % Loc.pick(db["real"]), 19, UI.INK))
-	fb.add_child(UI.label(Loc.t("env_debrief_trad") % Loc.pick(db["trad"]), 19, UI.INK))
-	if Loc.bilingual:
-		fb.add_child(UI.label(Loc.pick(db["real"], Loc.other()), 16, Color(UI.INK, 0.65)))
-		fb.add_child(UI.label(Loc.pick(db["trad"], Loc.other()), 16, Color(UI.INK, 0.65)))
-	fb.add_child(UI.label(Loc.t("env_sources") % "; ".join(PackedStringArray(db["sources"])), 15, Color(UI.INK, 0.7)))
-	var pn := UI.panel(fb)
-	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_child(pn)
-	var hb := HBoxContainer.new()
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 12)
-	vb.add_child(hb)
-	var focus_btn: Button = null
+	var learn: Array = [_label_text(str(scn["label"]))]
+	for k: Array in [["env_debrief_real", "real"], ["env_debrief_trad", "trad"]]:
+		var line: String = Loc.t(k[0]) % Loc.pick(db[k[1]])
+		if Loc.bilingual:
+			line += "\n[i]" + Loc.pick(db[k[1]], Loc.other()) + "[/i]"
+		learn.append(line)
+	var buttons: Array = [[Loc.t("env_levels"), _show_home, "quiet"], [Loc.t("env_retry"), func(): open_scenario(si), "", "Again"]]
 	if st >= 1 and si + 1 < EV.count():
-		var nb := UI.primary(UI.button(Loc.t("env_next_scn"), func(): open_scenario(si + 1), Vector2(240, 60)))
-		hb.add_child(nb)
-		focus_btn = nb
-	var rb := UI.button(Loc.t("env_retry"), func(): open_scenario(si), Vector2(200, 60))
-	hb.add_child(rb)
-	hb.add_child(UI.button(Loc.t("env_levels"), func(): _show_home(), Vector2(240, 60)))
-	(focus_btn if focus_btn else rb).grab_focus()
+		buttons.append([Loc.t("env_next_scn"), func(): open_scenario(si + 1), "primary"])
+	Shell.finish(_body, {"won": won, "head": Loc.t("env_win") if won else Loc.t("env_lose"), "stars": st,
+		"score": sc, "score_fmt": "%d/" + str(EV.max_pres(si)), "stats": [Loc.t("env_score") % [sc, EV.max_pres(si), maxi(int(s["face"]), 0)]],
+		"learn_title": Loc.t("env_debrief"), "learn": learn,
+		"note": Loc.t("env_sources") % "; ".join(PackedStringArray(db["sources"])), "buttons": buttons})
 
 
 func _unhandled_key_input(e: InputEvent) -> void:

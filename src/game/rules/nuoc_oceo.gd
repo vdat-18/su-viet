@@ -129,11 +129,11 @@ func hud_text() -> String:
 func draw_world(c: Node2D) -> void:
 	if _flood:
 		var view := Rect2(Vector2.ZERO, Vector2(run.WW, run.WH))
-		c.draw_rect(view, Color(0.15, 0.35, 0.55, 0.22))
+		DrawKit.rect(c, view, Color(0.15, 0.35, 0.55, 0.22))
 		for i in 14:
 			var x := fmod(float(i) * 131.0 + _t * 14.0, run.WW)
 			var y := fmod(float(i) * 97.0, run.WH)
-			c.draw_line(Vector2(x, y), Vector2(x + 26.0, y), Color(1, 1, 1, 0.22), 2.0)
+			DrawKit.line(c, Vector2(x, y), Vector2(x + 26.0, y), Color(1, 1, 1, 0.22), 2.0)
 	for y in yards:
 		DrawKit.disc(c, y, YARD_R, Color(0.55, 0.42, 0.22, 0.28))
 		DrawKit.circle_line(c, y, YARD_R, Color(UI.GOLD, 0.5 if _flood else 0.28), 4.0, 48)
@@ -144,10 +144,10 @@ func _house(c: Node2D, p: Vector2) -> void:
 	# a stilt house: posts, floor, roof
 	for k in 4:
 		var x := -34.0 + 22.0 * k
-		c.draw_line(p + Vector2(x, 8), p + Vector2(x, 36), UI.INK, 7.0)
-		c.draw_line(p + Vector2(x, 8), p + Vector2(x, 36), Color("7a4a26"), 4.0)
-	c.draw_rect(Rect2(p + Vector2(-44, -6), Vector2(88, 14)), UI.INK)
-	c.draw_rect(Rect2(p + Vector2(-41, -3), Vector2(82, 8)), Color("b08a50"))
+		DrawKit.line(c, p + Vector2(x, 8), p + Vector2(x, 36), UI.INK, 7.0)
+		DrawKit.line(c, p + Vector2(x, 8), p + Vector2(x, 36), Color("7a4a26"), 4.0)
+	DrawKit.rect(c, Rect2(p + Vector2(-44, -6), Vector2(88, 14)), UI.INK)
+	DrawKit.rect(c, Rect2(p + Vector2(-41, -3), Vector2(82, 8)), Color("b08a50"))
 	var roof := PackedVector2Array([p + Vector2(-54, -6), p + Vector2(0, -48), p + Vector2(54, -6)])
-	c.draw_colored_polygon(roof, Color("c7a96a"))
-	c.draw_polyline(PackedVector2Array([roof[0], roof[1], roof[2], roof[0]]), UI.INK, 3.0)
+	DrawKit.poly(c, roof, Color("c7a96a"))
+	DrawKit.pline(c, PackedVector2Array([roof[0], roof[1], roof[2], roof[0]]), UI.INK, 3.0)

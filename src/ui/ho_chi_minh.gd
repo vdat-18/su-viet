@@ -8,6 +8,7 @@ extends Control
 ##       seed (int, fixed rounds for tests).
 
 const HCM := preload("res://src/core/ho_chi_minh.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 
 const COL_TRUE := "#3f6b3a"
 const COL_DISPUTED := "#a8761a"
@@ -15,6 +16,7 @@ const COL_DISPUTED := "#a8761a"
 var args: Dictionary = {}
 var _body: VBoxContainer
 var _seed := 0
+var _hud: Label          # header readout: cards read, quiz points or events placed
 # quiz state
 var _quiz: Array = []
 var _qi := 0
@@ -28,13 +30,10 @@ var _owrong := 0
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("hcm_title"), str(args.get("back", "menu")))
-	_body = VBoxContainer.new()
-	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 10)
-	content.add_child(_body)
+	_body = Shell.open(self, Loc.t("hcm_title"), str(args.get("back", "menu")),
+		{"help": Shell.steps([Loc.t("hcm_intro"), Loc.t("hcm_o_intro")])})
 	_seed = int(args.get("seed", int(Time.get_ticks_msec()) + randi()))
+	_hud = Shell.stat(_body, "main")
 	if HCM.count() == 0:
 		_body.add_child(UI.label(Loc.t("hcm_empty"), 24, UI.RED))
 		return
@@ -65,9 +64,10 @@ func _scroll() -> VBoxContainer:
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_body.add_child(sc)
 	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 10)
-	sc.add_child(vb)
+	var sheet := UI.panel(vb)
+	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(sheet)
 	return vb
 
 
@@ -83,7 +83,7 @@ func _bi(vb: VBoxContainer, d: Variant, size: int, col: Color) -> void:
 	if Loc.bilingual:
 		var o := Loc.pick(d, Loc.other())
 		if o != "" and o != Loc.pick(d):
-			vb.add_child(UI.label(o, maxi(size - 3, 15), Color(UI.INK, 0.65)))
+			vb.add_child(UI.label(o, maxi(size - 3, 15), UI.INK_SOFT))
 
 
 # ---- progress ------------------------------------------------------------------------------------
@@ -117,15 +117,15 @@ func show_home() -> void:
 	_clear()
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("hcm_intro"), 22, UI.INK))
-	vb.add_child(UI.label(Loc.t("hcm_names_note"), 19, Color(UI.INK, 0.8)))
+	vb.add_child(UI.label(Loc.t("hcm_names_note"), 19, UI.INK_SOFT))
 	var seen := seen_count()
 	var total := HCM.count()
-	vb.add_child(UI.label(Loc.t("hcm_progress") % [seen, total], 21, UI.INDIGO))
+	_hud.text = Loc.t("hcm_progress") % [seen, total]
 	vb.add_child(UI.label(Loc.t("hcm_badge_line") % Loc.t("hcm_badge_%d" % HCM.badge_level(seen, total)), 20, UI.GOLD_TEXT))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	vb.add_child(row)
-	var first: Button = _btn(Loc.t("hcm_btn_quiz"), func(): start_quiz())
+	var first: Button = UI.primary(_btn(Loc.t("hcm_btn_quiz"), func(): start_quiz()))
 	row.add_child(first)
 	row.add_child(_btn(Loc.t("hcm_btn_order"), func(): start_order()))
 	var seen_map := _map("hcm_seen")
@@ -137,7 +137,7 @@ func show_home() -> void:
 			if seen_map.has(cid):
 				txt += "  " + Loc.t("hcm_seen")
 			vb.add_child(_btn(txt, func(): show_card(cid), 64))
-	vb.add_child(UI.label(Loc.t("hcm_note"), 18, Color(UI.INK, 0.7)))
+	vb.add_child(UI.label(Loc.t("hcm_note"), 18, UI.INK_SOFT))
 	_focus.call_deferred(first)
 
 
@@ -158,13 +158,14 @@ func show_card(id: String) -> void:
 		show_home()
 		return
 	_mark_seen(id)
+	_hud.text = Loc.t("hcm_progress") % [seen_count(), HCM.count()]
 	_clear()
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.pick(c["title"]), 30, UI.RED))
 	vb.add_child(UI.rich(_label_bbcode(str(c["label"])), 21))
 	vb.add_child(UI.label(Loc.t("hcm_year_line") % Loc.pick(c["year_label"]), 21, UI.INDIGO))
 	vb.add_child(UI.label(Loc.t("hcm_place_line") % Loc.pick(c["place"]), 21, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("hcm_name_line") % Loc.pick(c["name_used"]), 19, Color(UI.INK, 0.8)))
+	vb.add_child(UI.label(Loc.t("hcm_name_line") % Loc.pick(c["name_used"]), 19, UI.INK_SOFT))
 	vb.add_child(UI.label(Loc.t("hcm_what_h"), 22, UI.INDIGO))
 	_bi(vb, c["what"], 21, UI.INK)
 	if c.has("quote"):
@@ -175,8 +176,8 @@ func show_card(id: String) -> void:
 	if c.has("note"):
 		vb.add_child(UI.label(Loc.t("hcm_note_h"), 20, UI.GOLD_TEXT))
 		_bi(vb, c["note"], 19, UI.INK)
-	vb.add_child(UI.label(Loc.t("hcm_sources") % "; ".join(PackedStringArray(c["sources"])), 16, Color(UI.INK, 0.7)))
-	vb.add_child(UI.label(Loc.t("hcm_note"), 16, Color(UI.INK, 0.7)))
+	vb.add_child(UI.label(Loc.t("hcm_sources") % "; ".join(PackedStringArray(c["sources"])), 16, UI.INK_SOFT))
+	vb.add_child(UI.label(Loc.t("hcm_note"), 16, UI.INK_SOFT))
 	var idx := HCM.ids().find(id)
 	var n := HCM.count()
 	var focus_btn: Button = null
@@ -218,22 +219,27 @@ func _render_question(feedback: String) -> void:
 	var q: Dictionary = _quiz[_qi]
 	var c := HCM.find(str(q["id"]))
 	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("hcm_q_title"), 28, UI.RED))
-	vb.add_child(UI.label(Loc.t("hcm_q_num") % [_qi + 1, _quiz.size()], 20, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("hcm_q_score") % _qscore, 20, UI.GOLD_TEXT))
+	_hud.text = Loc.t("hcm_q_score") % _qscore
+	vb.add_child(UI.badge(Loc.t("hcm_q_num") % [_qi + 1, _quiz.size()]))
 	var qt: Variant = c["qtitle"] if c.has("qtitle") else c["title"]
-	vb.add_child(UI.label(Loc.pick(qt), 24, UI.INK))
+	vb.add_child(UI.heading(Loc.pick(qt), UI.T_H3, UI.INK))
 	vb.add_child(UI.label(Loc.t("hcm_q_" + str(q["kind"])), 21, UI.INDIGO))
 	var first_opt: Button = null
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", UI.S3)
+	grid.add_theme_constant_override("v_separation", UI.S3)
+	vb.add_child(grid)
 	for i in (q["options"] as Array).size():
 		var b := _btn(_option_text(q, q["options"][i]), func(): _answer(i))
 		b.disabled = _answered
-		vb.add_child(b)
+		grid.add_child(b)
 		if first_opt == null:
 			first_opt = b
 	var focus_btn: Button = first_opt
 	if feedback != "":
-		vb.add_child(UI.label(feedback, 22, UI.GREEN if _last_right else UI.RED))
+		vb.add_child(_verdict(_last_right, feedback))
 	if _answered:
 		vb.add_child(_btn(Loc.t("hcm_q_read"), func(): show_card(str(q["id"]))))
 		var last := _qi + 1 >= _quiz.size()
@@ -242,6 +248,19 @@ func _render_question(feedback: String) -> void:
 		focus_btn = nb
 	if focus_btn:
 		_focus.call_deferred(focus_btn)
+
+
+## Tick or cross with its sentence.
+func _verdict(good: bool, text: String) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", UI.S3)
+	var m := UI.mark("ok" if good else "bad")
+	m.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(m)
+	var l := UI.heading(text, UI.T_H3, UI.GREEN if good else UI.RED)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(l)
+	return row
 
 
 func _answer(i: int) -> void:
@@ -259,6 +278,8 @@ func _answer(i: int) -> void:
 		Sfx.play("lose")
 		fb = Loc.t("hcm_q_no") % _option_text(q, q["options"][int(q["answer"])])
 	_render_question(fb)
+	if _last_right:
+		Shell.bump(_hud)
 
 
 func _next_question() -> void:
@@ -271,19 +292,15 @@ func _next_question() -> void:
 
 
 func _quiz_result() -> void:
-	var best := maxi(int(Save.get_v("hcm_quiz_best", 0)), _qscore)
+	var prev := int(Save.get_v("hcm_quiz_best", 0))
+	var best := maxi(prev, _qscore)
 	Save.set_v("hcm_quiz_best", best)
 	Save.set_v("hcm_quiz_runs", int(Save.get_v("hcm_quiz_runs", 0)) + 1)
 	Save.save()
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("hcm_q_title"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("hcm_q_result") % [_qscore, _quiz.size()], 26, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("hcm_q_best") % best, 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
-	var again := UI.primary(_btn(Loc.t("hcm_q_again"), func(): start_quiz()))
-	vb.add_child(again)
-	vb.add_child(_btn(Loc.t("hcm_to_list"), func(): show_home()))
-	_focus.call_deferred(again)
+	Shell.finish(_body, {"won": _qscore > 0, "head": Loc.t("hcm_q_title"), "score": _qscore, "score_fmt": "%%d / %d" % _quiz.size(),
+		"best": Loc.t("hcm_q_best") % best if best > 0 else "", "new_best": _qscore > prev,
+		"buttons": [[Loc.t("hcm_to_list"), show_home, "quiet"], [Loc.t("hcm_q_again"), start_quiz, "primary"]]})
 
 
 # ---- ordering game -------------------------------------------------------------------------------
@@ -299,18 +316,18 @@ func start_order() -> void:
 func _render_order(feedback: String) -> void:
 	_clear()
 	var total: int = (_order["sorted"] as Array).size()
+	_hud.text = Loc.t("hcm_o_progress") % [_placed, total]
+	if _placed >= total:
+		_order_done()
+		return
 	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("hcm_o_title"), 28, UI.RED))
+	vb.add_child(UI.heading(Loc.t("hcm_o_title")))
 	vb.add_child(UI.label(Loc.t("hcm_o_intro"), 20, UI.INK))
-	vb.add_child(UI.label(Loc.t("hcm_o_progress") % [_placed, total], 20, UI.INDIGO))
 	for k in _placed:
 		var pc := HCM.find(str(_order["sorted"][k]))
 		vb.add_child(UI.label(Loc.t("hcm_o_placed") % [str(int(pc["year"])), Loc.pick(pc["title"])], 19, UI.GREEN))
 	if feedback != "":
-		vb.add_child(UI.label(feedback, 21, UI.GREEN if feedback == Loc.t("hcm_o_ok") else UI.RED))
-	if _placed >= total:
-		_order_done(vb)
-		return
+		vb.add_child(_verdict(feedback == Loc.t("hcm_o_ok"), feedback))
 	var focus_btn: Button = null
 	for id in _order["ids"]:
 		var cid := str(id)
@@ -332,21 +349,23 @@ func _pick_order(id: String) -> void:
 		_placed += 1
 		Sfx.play("win")
 		_render_order(Loc.t("hcm_o_ok"))
+		Shell.bump(_hud)
 	else:
 		_owrong += 1
 		Sfx.play("lose")
 		_render_order(Loc.t("hcm_o_no"))
 
 
-func _order_done(vb: VBoxContainer) -> void:
+func _order_done() -> void:
 	var prev: int = int(Save.get_v("hcm_order_best", -1))
 	var best := _owrong if prev < 0 else mini(prev, _owrong)
 	Save.set_v("hcm_order_best", best)
 	Save.set_v("hcm_order_runs", int(Save.get_v("hcm_order_runs", 0)) + 1)
 	Save.save()
-	vb.add_child(UI.label(Loc.t("hcm_o_done") % _owrong, 26, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("hcm_o_best") % best, 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
-	var again := UI.primary(_btn(Loc.t("hcm_o_again"), func(): start_order()))
-	vb.add_child(again)
-	vb.add_child(_btn(Loc.t("hcm_to_list"), func(): show_home()))
-	_focus.call_deferred(again)
+	var line: Array = []
+	for id in _order["sorted"]:
+		var c := HCM.find(str(id))
+		line.append(Loc.t("hcm_o_placed") % [_short_year(c), Loc.pick(c["title"])])
+	Shell.finish(_body, {"won": true, "head": Loc.t("hcm_o_done") % _owrong, "best": Loc.t("hcm_o_best") % best,
+		"new_best": _owrong == 0 or (prev >= 0 and _owrong < prev), "learn_title": Loc.t("hcm_o_title"), "learn": line,
+		"buttons": [[Loc.t("hcm_to_list"), show_home, "quiet"], [Loc.t("hcm_o_again"), start_order, "primary"]]})

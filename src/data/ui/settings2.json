@@ -22,5 +22,9 @@
   "set_sec_me": {
     "vi": "Hồ sơ và dữ liệu",
     "en": "Profile and data"
+  },
+  "set_tab_adult": {
+    "vi": "Người lớn",
+    "en": "Grown-ups"
   }
 }

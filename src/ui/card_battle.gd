@@ -8,6 +8,7 @@ extends Control
 ## Args: back (scene to return to, default "explore"), battle (int, open the briefing of that battle directly).
 
 const CB := preload("res://src/core/card_battle_logic.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 
 const C_TYPE := {"tuong": Color("8a4fa0"), "quan": Color("3f6b3a"), "ke": Color("2b3a67"), "dia": Color("8a6a2a")}
 const C_MINE := Color("dbe9c9")
@@ -201,6 +202,7 @@ var _log: Label
 var _foe_l: Label
 var _lu_l: Label
 var _turn_l: Label
+var _page: VBoxContainer
 var _hp_me: ProgressBar
 var _hp_foe: ProgressBar
 var _hp_me_l: Label
@@ -212,7 +214,8 @@ var _done := false
 
 func _ready() -> void:
 	Sfx.music("story")
-	var content := UI.page(self, Loc.t("cbt_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("cbt_title"), str(args.get("back", "explore")), {"help": _rules(), "keys": Loc.t("cbt_keys")})
+	_page = content
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -270,15 +273,20 @@ func _clear() -> void:
 		ch.queue_free()
 
 
-func _scroll() -> VBoxContainer:
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
+func _rules() -> Array:
+	return range(1, 9).map(func(i: int): return Loc.t("cbt_help_%d" % i))
+
+
+## Column of rows for a shell card, with room for the focus ring and the lower edge of buttons.
+func _list(width := 0) -> VBoxContainer:
+	var room := MarginContainer.new()
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(side[0]), side[1])
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	sc.add_child(vb)
+	vb.custom_minimum_size.x = width
+	vb.add_theme_constant_override("separation", UI.S3)
+	room.add_child(vb)
 	return vb
 
 
@@ -333,63 +341,65 @@ func card_line(id: String) -> String:
 
 func _show_home() -> void:
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("cbt_intro"), 21, UI.INK))
 	var cleared := 0
 	for i in CB.battle_count():
 		if wins_of(i) >= 1:
 			cleared += 1
-	vb.add_child(UI.label(Loc.t("cbt_progress") % [cleared, CB.battle_count()], 20, UI.INDIGO))
-	var first := _btn(vb, Loc.t("cbt_btn_campaign"), func(): _show_map(), true)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S3)
 	_btn(vb, Loc.t("cbt_btn_deck"), func(): _show_deck())
 	_btn(vb, Loc.t("cbt_btn_collection"), func(): _show_collection())
-	_btn(vb, Loc.t("cbt_btn_help"), func(): _show_help(false))
 	var ab := _btn(vb, Loc.t("cbt_assist_on") if assist() else Loc.t("cbt_assist_off"), func(): pass)
+	UI.selected(ab, assist())
 	ab.pressed.connect(func():
 		Save.set_v("cbt_assist", not assist())
 		Save.save()
-		ab.text = Loc.t("cbt_assist_on") if assist() else Loc.t("cbt_assist_off"))
-	vb.add_child(UI.label(Loc.t("cbt_assist_note"), 17, Color(UI.INK, 0.75)))
-	vb.add_child(UI.label(Loc.t("cbt_note"), 17, Color(UI.INK, 0.75)))
-	first.grab_focus()
+		ab.text = Loc.t("cbt_assist_on") if assist() else Loc.t("cbt_assist_off")
+		UI.selected(ab, assist()))
+	vb.add_child(UI.label(Loc.t("cbt_assist_note"), UI.T_CAPTION, UI.INK_SOFT))
+	var total := CB.battle_count()
+	Shell.intro(_body, {"lead": Loc.t("cbt_title"), "steps": Shell.steps([Loc.t("cbt_intro")]), "extra": vb, "note": Loc.t("cbt_note"),
+		"best": Loc.t("cbt_progress") % [cleared, total], "seal": "best" if cleared >= total else "",
+		"start_text": Loc.t("cbt_btn_campaign"), "start": _show_map})
 
 
 # ---- how to play ----------------------------------------------------------------------------------------
 
 func _show_help(first_time: bool) -> void:
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("cbt_help_title"), 28, UI.RED))
-	for i in range(1, 9):
-		vb.add_child(UI.label("%d. %s" % [i, Loc.t("cbt_help_%d" % i)], 20, UI.INK))
-	var b := _btn(vb, Loc.t("cbt_help_ok") if first_time else Loc.t("cbt_back_home"), func():
+	var go := func():
 		Save.set_v("cbt_seen_help", true)
 		Save.save()
-		_show_home(), true)
-	b.grab_focus()
+		_show_home()
+	Shell.intro(_body, {"lead": Loc.t("cbt_help_title"), "steps": _rules(), "keys": Loc.t("cbt_keys"),
+		"start_text": Loc.t("cbt_help_ok") if first_time else Loc.t("cbt_back_home"), "start": go})
 
 
 # ---- campaign map ---------------------------------------------------------------------------------------
 
 func _show_map() -> void:
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("cbt_map_intro"), 20, UI.INK))
+	var vb := _list(600)
 	var focus: Button = null
 	for i in CB.battle_count():
 		var b: Dictionary = CB.battles()[i]
 		var txt: String
+		var w := wins_of(i)
 		if unlocked(i):
-			var w := wins_of(i)
 			var tail := Loc.t("cbt_map_won") % w if w > 0 else Loc.t("cbt_map_new")
 			txt = "%d. %s %s  (%s)" % [i + 1, str(b["year"]), Loc.pick(b["name"]), tail]
 		else:
 			txt = Loc.t("cbt_map_locked") % (i + 1)
 		var bt := _btn(vb, txt, func(): _show_brief(i))
 		bt.disabled = not unlocked(i)
+		if w > 0:
+			UI.tone(bt, "jade")
 		if unlocked(i) and (i == CB.battle_count() - 1 or not unlocked(i + 1)):
 			focus = bt
-	_btn(vb, Loc.t("cbt_back_home"), func(): _show_home())
+	var home := VBoxContainer.new()
+	UI.quiet(_btn(home, Loc.t("cbt_back_home"), func(): _show_home()))
+	Shell.intro(_body, {"lead": Loc.t("cbt_btn_campaign"), "steps": Shell.steps([Loc.t("cbt_map_intro")]),
+		"extra": vb.get_parent(), "aside": home, "wide": true})
 	if focus:
 		focus.grab_focus()
 
@@ -401,28 +411,23 @@ func _show_brief(i: int) -> void:
 	_clear()
 	bi = i
 	var b: Dictionary = CB.battles()[i]
-	var vb := _scroll()
-	vb.add_child(UI.label("%s  %s" % [str(b["year"]), Loc.pick(b["name"])], 28, UI.RED))
-	vb.add_child(UI.label(Loc.pick(b["intro"]), 20, UI.INK))
-	if Loc.bilingual:
-		vb.add_child(UI.label(Loc.pick(b["intro"], Loc.other()), 16, Color(UI.INK, 0.65)))
-	vb.add_child(UI.label(Loc.t("cbt_brief_foe") % [Loc.pick(b["foe"]["name"]), Loc.pick(b["foe_tip"])], 19, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("cbt_brief_tip") % Loc.pick(b["tip"]), 19, UI.GREEN))
-	vb.add_child(UI.label(Loc.t("cbt_brief_limit") % int(b["limit"]), 18, UI.INK))
-	var errs := CB.deck_errors(deck(), owned())
-	var go: Button
-	if errs.is_empty():
-		vb.add_child(UI.label(Loc.t("cbt_brief_deck") % deck().size(), 18, UI.INK))
-		go = _btn(vb, Loc.t("cbt_brief_go"), func(): start_battle(i), true)
-	else:
-		vb.add_child(UI.label(Loc.t("cbt_deck_illegal"), 19, UI.RED))
-		go = _btn(vb, Loc.t("cbt_deck_fix"), func():
-			Save.set_v("cbt_deck", CB.fix_deck(deck(), owned()))
-			Save.save()
-			_show_brief(i), true)
-	_btn(vb, Loc.t("cbt_btn_deck"), func(): _show_deck(i))
-	_btn(vb, Loc.t("cbt_back_map"), func(): _show_map())
-	go.grab_focus()
+	var about := VBoxContainer.new()
+	about.add_theme_constant_override("separation", UI.S2)
+	about.add_child(UI.label(Loc.t("cbt_brief_foe") % [Loc.pick(b["foe"]["name"]), Loc.pick(b["foe_tip"])], UI.T_BODY, UI.INDIGO))
+	about.add_child(UI.label(Loc.t("cbt_brief_tip") % Loc.pick(b["tip"]), UI.T_BODY, UI.GREEN))
+	var ready := CB.deck_errors(deck(), owned()).is_empty()
+	var facts := VBoxContainer.new()
+	facts.add_theme_constant_override("separation", UI.S3)
+	facts.add_child(UI.label(Loc.t("cbt_brief_limit") % int(b["limit"]), UI.T_BODY))
+	facts.add_child(UI.label(Loc.t("cbt_brief_deck") % deck().size() if ready else Loc.t("cbt_deck_illegal"), UI.T_BODY, UI.INK if ready else UI.RED))
+	_btn(facts, Loc.t("cbt_btn_deck"), func(): _show_deck(i))
+	UI.quiet(_btn(facts, Loc.t("cbt_back_map"), func(): _show_map()))
+	var fix := func():
+		Save.set_v("cbt_deck", CB.fix_deck(deck(), owned()))
+		Save.save()
+		_show_brief(i)
+	Shell.intro(_body, {"lead": "%s  %s" % [str(b["year"]), Loc.pick(b["name"])], "steps": [Loc.both(b["intro"])], "body": about, "extra": facts,
+		"start_text": Loc.t("cbt_brief_go") if ready else Loc.t("cbt_deck_fix"), "start": start_battle.bind(i) if ready else fix})
 
 
 # ---- battle ---------------------------------------------------------------------------------------------
@@ -458,53 +463,46 @@ func _build_battle() -> void:
 	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	side.add_theme_constant_override("separation", 6)
 	sc.add_child(side)
-	_turn_l = UI.label("", 19, UI.RED)
-	side.add_child(_turn_l)
-	_lu_l = UI.label("", 22, UI.GOLD_TEXT)
-	side.add_child(_lu_l)
+	side.add_child(UI.heading(Loc.pick(CB.battles()[bi]["name"]), UI.T_H3))
+	_lu_l = Shell.stat(_page, "supply", "coin")
+	_turn_l = Shell.stat(_page, "turn", "clock")
 	_hp_me_l = UI.label("", 16, UI.GREEN)
 	side.add_child(_hp_me_l)
-	_hp_me = _bar(side, Color("3f6b3a"))
+	_hp_me = UI.bar("jade", 16)
+	side.add_child(_hp_me)
 	_hp_foe_l = UI.label("", 16, UI.RED)
 	side.add_child(_hp_foe_l)
-	_hp_foe = _bar(side, Color("b8321f"))
+	_hp_foe = UI.bar("bad", 16)
+	side.add_child(_hp_foe)
 	_end_btn = UI.primary(UI.button(Loc.t("cbt_end_turn"), func(): end_turn_ui(), Vector2(0, 58)))
 	_end_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_end_btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	side.add_child(_end_btn)
 	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 6)
+	hb.add_theme_constant_override("separation", UI.S2)
 	side.add_child(hb)
 	var hbtn := UI.button(Loc.t("cbt_hint"), func(): show_hint(), Vector2(0, 56))
 	hbtn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.add_child(hbtn)
 	var qb := UI.button(Loc.t("cbt_quit"), func(): _show_map(), Vector2(0, 56))
+	UI.quiet(qb)
 	qb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.add_child(qb)
 	_info = UI.label(Loc.t("cbt_pick"), 16, UI.INK)
 	side.add_child(_info)
 	_foe_l = UI.label("", 15, UI.INDIGO)
 	side.add_child(_foe_l)
-	_log = UI.label("", 15, Color(UI.INK, 0.85))
+	_log = UI.label("", 15, UI.INK_SOFT)
 	side.add_child(_log)
-	side.add_child(UI.label(Loc.t("cbt_keys"), 14, Color(UI.INK, 0.65)))
+	side.add_child(UI.label(Loc.t("cbt_keys"), 14, UI.INK_SOFT))
 	_refresh()
 	_arena.grab_focus()
-
-
-func _bar(parent: Control, col: Color) -> ProgressBar:
-	var p := ProgressBar.new()
-	p.custom_minimum_size = Vector2(0, 16)
-	p.show_percentage = false
-	p.add_theme_stylebox_override("fill", UI.box(col, col, 4, 0, 0))
-	parent.add_child(p)
-	return p
 
 
 func _refresh() -> void:
 	if s.is_empty() or _arena == null:
 		return
-	_turn_l.text = "%s  %s" % [Loc.pick(CB.battles()[bi]["name"]), Loc.t("cbt_turn") % [mini(int(s["turn"]), int(s["limit"])), int(s["limit"])]]
+	_turn_l.text = Loc.t("cbt_turn") % [mini(int(s["turn"]), int(s["limit"])), int(s["limit"])]
 	_lu_l.text = Loc.t("cbt_lu") % int(s["lu"][0])
 	_hp_me.max_value = int(s["max"][0])
 	_hp_me.value = maxi(0, int(s["hp"][0]))
@@ -671,45 +669,45 @@ func _show_result(offers: Array) -> void:
 	_clear()
 	var b: Dictionary = CB.battles()[bi]
 	var won: bool = bool(last_result["won"])
-	var vb := _scroll()
 	Sfx.play("win" if won else "lose")
-	vb.add_child(UI.label(Loc.t("cbt_win") if won else Loc.t("cbt_lose_" + str(last_result["why"])), 30, UI.GREEN if won else UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
+	var body: VBoxContainer = null
+	var first: Button = null
 	if won:
-		vb.add_child(UI.label(Loc.t("cbt_win_stats") % [int(last_result["turns"]), int(last_result["hp"])], 19, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
+		body = _list()
 		var d: Dictionary = b["debrief"]
 		var fb := VBoxContainer.new()
-		fb.add_theme_constant_override("separation", 6)
-		fb.add_child(UI.label(Loc.t("cbt_debrief"), 22, UI.INDIGO))
-		fb.add_child(UI.rich(_label_bb(str(d["label"])), 19))
-		fb.add_child(UI.label(Loc.pick(d), 19, UI.INK))
+		fb.add_theme_constant_override("separation", UI.S2)
+		fb.add_child(UI.heading(Loc.t("cbt_debrief"), UI.T_H3))
+		fb.add_child(UI.rich(_label_bb(str(d["label"])), UI.T_CAPTION))
+		fb.add_child(UI.label(Loc.pick(d), UI.T_BODY))
 		if Loc.bilingual:
-			fb.add_child(UI.label(Loc.pick(d, Loc.other()), 16, Color(UI.INK, 0.65)))
-		fb.add_child(UI.label(Loc.t("cbt_caveat") + " " + Loc.pick(d["caveat"]), 17, Color(UI.INK, 0.85)))
-		fb.add_child(UI.label(Loc.t("cbt_sources") % "; ".join(PackedStringArray(d["sources"])), 14, Color(UI.INK, 0.7)))
-		var pn := UI.panel(fb)
-		pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		vb.add_child(pn)
+			fb.add_child(UI.label(Loc.pick(d, Loc.other()), UI.T_CAPTION, UI.INK_SOFT))
+		fb.add_child(UI.label(Loc.t("cbt_caveat") + " " + Loc.pick(d["caveat"]), UI.T_CAPTION, UI.INK_SOFT))
+		fb.add_child(UI.label(Loc.t("cbt_sources") % "; ".join(PackedStringArray(d["sources"])), UI.T_MICRO, UI.INK_SOFT))
+		body.add_child(UI.card(fb))
 		if not offers.is_empty():
-			vb.add_child(UI.label(Loc.t("cbt_reward_title"), 22, UI.RED))
+			body.add_child(UI.heading(Loc.t("cbt_reward_title"), UI.T_H3))
 			for id in offers:
 				var cid: String = id
-				var c := CB.card(cid)
-				var bt := _btn(vb, card_line(cid) + "\n" + fx_text(c), func(): pick_reward(cid))
+				var bt := UI.tone(_btn(body, card_line(cid) + "\n" + fx_text(CB.card(cid)), func(): pick_reward(cid)), "gold")
 				bt.custom_minimum_size = Vector2(0, 72)
+				if first == null:
+					first = bt
 		else:
-			vb.add_child(UI.label(Loc.t("cbt_reward_none"), 19, UI.INK))
-	else:
-		vb.add_child(UI.label(Loc.t("cbt_lose_hint"), 19, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
-	var hb := HBoxContainer.new()
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 10)
-	vb.add_child(hb)
-	var rb := UI.button(Loc.t("cbt_retry"), func(): start_battle(bi), Vector2(200, 60))
-	hb.add_child(rb)
-	hb.add_child(UI.button(Loc.t("cbt_btn_deck"), func(): _show_deck(bi), Vector2(200, 60)))
-	hb.add_child(UI.button(Loc.t("cbt_back_map"), func(): _show_map(), Vector2(200, 60)))
-	if won and offers.is_empty():
-		rb.grab_focus()
+			body.add_child(UI.label(Loc.t("cbt_reward_none"), UI.T_BODY))
+	Shell.finish(_body, {"won": won, "head": Loc.t("cbt_win") if won else Loc.t("cbt_lose_" + str(last_result["why"])),
+		"seal": "good" if not offers.is_empty() else "done",
+		"stats": [Loc.t("cbt_win_stats") % [int(last_result["turns"]), int(last_result["hp"])] if won else Loc.t("cbt_lose_hint")],
+		"body": body.get_parent() if body != null else null,
+		"buttons": [[Loc.t("cbt_back_map"), _show_map, "quiet"], [Loc.t("cbt_btn_deck"), func(): _show_deck(bi), ""],
+			[Loc.t("cbt_retry"), func(): start_battle(bi), "primary"]]})
+	if first != null:   # a new card waits: Enter must not walk past it (after the card has put the focus on its red button)
+		_focus.call_deferred(first)
+
+
+func _focus(c: Control) -> void:
+	if is_instance_valid(c) and c.is_inside_tree():
+		c.grab_focus()
 
 
 ## Take reward card `id`: owned +1; put it in the deck when there is room.
@@ -733,86 +731,87 @@ func pick_reward(id: String) -> void:
 
 func _show_collection() -> void:
 	_clear()
-	var vb := _scroll()
+	var vb := _list()
 	var o := owned()
 	var have := 0
 	for id in CB.collectible():
 		if int(o.get(id, 0)) > 0:
 			have += 1
-	vb.add_child(UI.label(Loc.t("cbt_coll_title") % [have, CB.collectible().size()], 24, UI.RED))
-	vb.add_child(UI.label(Loc.t("cbt_game_numbers"), 18, UI.INDIGO))
 	for t in ["tuong", "quan", "ke", "dia"]:
-		vb.add_child(UI.label(Loc.t("cbt_types_" + t), 22, UI.INDIGO))
+		vb.add_child(UI.heading(Loc.t("cbt_types_" + t), UI.T_H3))
 		for id in CB.collectible():
 			var c := CB.card(str(id))
 			if str(c["type"]) != t:
 				continue
 			var n := int(o.get(id, 0))
 			var fb := VBoxContainer.new()
-			fb.add_theme_constant_override("separation", 3)
+			fb.add_theme_constant_override("separation", UI.S1)
 			var head := card_line(str(id)) + "   " + (Loc.t("cbt_owned") % n if n > 0 else Loc.t("cbt_locked"))
-			fb.add_child(UI.label(head, 19, UI.INK if n > 0 else Color(UI.INK, 0.55)))
+			fb.add_child(UI.label(head, UI.T_BODY, UI.INK if n > 0 else UI.INK_SOFT))
 			var fx := fx_text(c)
 			if fx != "":
-				fb.add_child(UI.label(fx, 16, UI.GREEN))
-			fb.add_child(UI.rich(_label_bb(str(c["label"])), 16))
-			fb.add_child(UI.label(Loc.pick(c["note"]), 16, Color(UI.INK, 0.9)))
-			var pn := UI.panel(fb)
-			pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			vb.add_child(pn)
-	var b := _btn(vb, Loc.t("cbt_back_home"), func(): _show_home())
-	b.grab_focus()
+				fb.add_child(UI.label(fx, UI.T_CAPTION, UI.GREEN))
+			fb.add_child(UI.rich(_label_bb(str(c["label"])), UI.T_CAPTION))
+			fb.add_child(UI.label(Loc.pick(c["note"]), UI.T_CAPTION))
+			vb.add_child(UI.card(fb, "" if n > 0 else "locked"))
+	Shell.intro(_body, {"lead": Loc.t("cbt_coll_title") % [have, CB.collectible().size()], "steps": [Loc.t("cbt_game_numbers")],
+		"body": vb.get_parent(), "start_text": Loc.t("cbt_back_home"), "start": _show_home})
 
 
 func _show_deck(back_brief: int = -1) -> void:
 	_clear()
-	var vb := _scroll()
+	var vb := _list()
 	var o := owned()
-	var d: Array = deck()
-	var errs := CB.deck_errors(d, o)
-	vb.add_child(UI.label(Loc.t("cbt_deck_title") % [d.size(), CB.DECK_MIN, CB.DECK_MAX], 24, UI.RED))
-	vb.add_child(UI.label(Loc.t("cbt_deck_ok") if errs.is_empty() else Loc.t("cbt_deck_illegal"), 19, UI.GREEN if errs.is_empty() else UI.RED))
-	var first: Button = null
+	var state := UI.label("", UI.T_BODY)
+	vb.add_child(state)
+	var rows: Array = []   # [card id, copies owned, label, minus, plus]
+	var sync := func():    # in place, so the list keeps its scroll position and the button its focus
+		var d := deck()
+		var good := CB.deck_errors(d, o).is_empty()
+		state.text = Loc.t("cbt_deck_title") % [d.size(), CB.DECK_MIN, CB.DECK_MAX] + "\n" + (Loc.t("cbt_deck_ok") if good else Loc.t("cbt_deck_illegal"))
+		state.add_theme_color_override("font_color", UI.GREEN if good else UI.RED)
+		for r: Array in rows:
+			var inn := d.count(r[0])
+			(r[2] as Label).text = "%s   %d / %d" % [card_line(r[0]), inn, r[1]]
+			var had: bool = r[3].has_focus() or r[4].has_focus()
+			r[3].disabled = inn <= 0
+			r[4].disabled = inn >= mini(r[1], CB.max_copies(r[0])) or d.size() >= CB.DECK_MAX
+			if had and r[3].disabled != r[4].disabled:
+				(r[4] if r[3].disabled else r[3]).grab_focus()
 	for id in CB.collectible():
 		var sid: String = id
 		var have := int(o.get(sid, 0))
 		if have <= 0:
 			continue
-		var inn := d.count(sid)
 		var hb := HBoxContainer.new()
-		hb.add_theme_constant_override("separation", 8)
-		var lab := UI.label("%s   %d / %d" % [card_line(sid), inn, have], 18, UI.INK)
+		hb.add_theme_constant_override("separation", UI.S2)
+		var lab := UI.label("", UI.T_BODY)
 		lab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		lab.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		hb.add_child(lab)
-		var minus := UI.button("-", func(): _deck_change(sid, -1, back_brief), Vector2(64, 56))
-		var plus := UI.button("+", func(): _deck_change(sid, 1, back_brief), Vector2(64, 56))
-		minus.disabled = inn <= 0
-		plus.disabled = inn >= mini(have, CB.max_copies(sid)) or d.size() >= CB.DECK_MAX
+		var minus := UI.button("-", func(): _deck_change(sid, -1, sync), Vector2(64, 56))
+		var plus := UI.button("+", func(): _deck_change(sid, 1, sync), Vector2(64, 56))
 		hb.add_child(minus)
 		hb.add_child(plus)
 		vb.add_child(hb)
-		if first == null:
-			first = plus if not plus.disabled else minus
-	_btn(vb, Loc.t("cbt_deck_fix"), func():
+		rows.append([sid, have, lab, minus, plus])
+	sync.call()
+	var tools := VBoxContainer.new()
+	tools.add_theme_constant_override("separation", UI.S3)
+	_btn(tools, Loc.t("cbt_deck_fix"), func():
 		Save.set_v("cbt_deck", CB.fix_deck(deck(), owned()))
 		Save.save()
-		_show_deck(back_brief))
-	_btn(vb, Loc.t("cbt_deck_reset"), func():
+		sync.call())
+	UI.quiet(_btn(tools, Loc.t("cbt_deck_reset"), func():
 		Save.set_v("cbt_deck", CB.fix_deck(CB.starter_deck(), owned()))
 		Save.save()
-		_show_deck(back_brief))
-	var bk := _btn(vb, Loc.t("cbt_back_home") if back_brief < 0 else Loc.t("cbt_back_brief"), func():
-		if back_brief < 0:
-			_show_home()
-		else:
-			_show_brief(back_brief), true)
-	if first:
-		first.grab_focus()
-	else:
-		bk.grab_focus()
+		sync.call()))
+	Shell.intro(_body, {"lead": Loc.t("cbt_btn_deck"), "body": vb.get_parent(), "extra": tools,
+		"start_text": Loc.t("cbt_back_home") if back_brief < 0 else Loc.t("cbt_back_brief"),
+		"start": _show_home if back_brief < 0 else _show_brief.bind(back_brief)})
 
 
-func _deck_change(id: String, delta: int, back_brief: int) -> void:
+func _deck_change(id: String, delta: int, sync: Callable) -> void:
 	var d: Array = deck().duplicate()
 	if delta > 0:
 		d.append(id)
@@ -820,7 +819,7 @@ func _deck_change(id: String, delta: int, back_brief: int) -> void:
 		d.erase(id)
 	Save.set_v("cbt_deck", d)
 	Save.save()
-	_show_deck(back_brief)
+	sync.call()
 
 
 func _unhandled_key_input(e: InputEvent) -> void:

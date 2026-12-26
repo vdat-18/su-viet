@@ -292,16 +292,9 @@ func on_impale(_e, _stake) -> void:
 
 
 ## run.gd skips the overlay redraw while nothing wants it.
-func overlay_active() -> bool:
-	return kind == "rescue"
-
-
-func draw_overlay(o) -> void:
+func draw_spot(o) -> void:
 	if kind != "rescue":
 		return
-	var view := _view_rect()
-	var nearest := Vector2.INF
-	var any_seen := false
 	for f in folk:
 		var a := 1.0
 		if f["saved"]:
@@ -309,13 +302,22 @@ func draw_overlay(o) -> void:
 			if a <= 0.0:
 				continue
 		_draw_villager(o, f["p"], f["ph"], f["saved"], a)
-		if not f["saved"] and view.has_point(f["p"]):
-			any_seen = true
-		elif not f["saved"]:
-			if nearest == Vector2.INF or run.player.position.distance_to(f["p"]) < run.player.position.distance_to(nearest):
-				nearest = f["p"]
-	# point to the nearest waiting villager only when none is already on screen
-	if not any_seen and nearest != Vector2.INF and view.size.x > 0.0:
+
+
+## Points to the nearest waiting villager, only when none is already on screen.
+func draw_edge(o) -> void:
+	if kind != "rescue":
+		return
+	var view := _view_rect()
+	var nearest := Vector2.INF
+	for f in folk:
+		if f["saved"]:
+			continue
+		if view.has_point(f["p"]):
+			return
+		if nearest == Vector2.INF or run.player.position.distance_to(f["p"]) < run.player.position.distance_to(nearest):
+			nearest = f["p"]
+	if nearest != Vector2.INF and view.size.x > 0.0:
 		_edge_arrow(o, view, nearest)
 
 
@@ -323,6 +325,8 @@ func draw_overlay(o) -> void:
 func _view_rect() -> Rect2:
 	if run.cam == null:
 		return Rect2(Vector2.ZERO, Vector2(run.WW, run.WH))
+	if run.has_method("view_rect"):
+		return run.view_rect()
 	var c: Vector2 = run.cam.get_screen_center_position()
 	return Rect2(c - Vector2(640, 360), Vector2(1280, 720))
 
@@ -332,24 +336,24 @@ func _draw_villager(o, p: Vector2, ph: float, saved: bool, a: float) -> void:
 	var c := p + Vector2(0, bob)
 	if not run.land:
 		# a small bamboo raft on water levels
-		o.draw_rect(Rect2(c + Vector2(-26, 10), Vector2(52, 12)), Color(0.48, 0.29, 0.15, a))
+		DrawKit.rect(o, Rect2(c + Vector2(-26, 10), Vector2(52, 12)), Color(0.48, 0.29, 0.15, a))
 		for i in 4:
-			o.draw_line(c + Vector2(-26 + i * 13, 10), c + Vector2(-26 + i * 13, 22), Color(0.23, 0.14, 0.09, a), 1.5)
+			DrawKit.line(o, c + Vector2(-26 + i * 13, 10), c + Vector2(-26 + i * 13, 22), Color(0.23, 0.14, 0.09, a), 1.5)
 	if not saved:
 		# pulsing gold ring = "come and help me"
 		var r := 34.0 + sin(_time * 4.0 + ph) * 4.0
 		DrawKit.circle_line(o, c, r, Color(UI.GOLD, 0.85 * a), 3.0, 32)
 	var ink := Color(UI.INK, a)
-	o.draw_line(c + Vector2(-5, 10), c + Vector2(-7, 18), ink, 3.0)
-	o.draw_line(c + Vector2(5, 10), c + Vector2(7, 18), ink, 3.0)
-	o.draw_rect(Rect2(c + Vector2(-8, -6), Vector2(16, 17)), Color(UI.INDIGO, a))
+	DrawKit.line(o, c + Vector2(-5, 10), c + Vector2(-7, 18), ink, 3.0)
+	DrawKit.line(o, c + Vector2(5, 10), c + Vector2(7, 18), ink, 3.0)
+	DrawKit.rect(o, Rect2(c + Vector2(-8, -6), Vector2(16, 17)), Color(UI.INDIGO, a))
 	var arm_up := -14.0 if not saved and fmod(_time * 2.0 + ph, 2.0) < 1.0 else -2.0  # waving
-	o.draw_line(c + Vector2(7, -3), c + Vector2(15, arm_up), ink, 3.0)
-	o.draw_line(c + Vector2(-7, -3), c + Vector2(-13, 4), ink, 3.0)
+	DrawKit.line(o, c + Vector2(7, -3), c + Vector2(15, arm_up), ink, 3.0)
+	DrawKit.line(o, c + Vector2(-7, -3), c + Vector2(-13, 4), ink, 3.0)
 	DrawKit.disc(o, c + Vector2(0, -11), 6.0, Color(0.93, 0.78, 0.6, a))
 	# conical hat
-	DrawKit.tri(o, c + Vector2(-13, -12), c + Vector2(13, -12), c + Vector2(0, -25), Color(0.93, 0.84, 0.6, a))
-	o.draw_polyline(PackedVector2Array([c + Vector2(-13, -12), c + Vector2(13, -12), c + Vector2(0, -25), c + Vector2(-13, -12)]), ink, 1.5)
+	DrawKit.tri_q(o, c + Vector2(-13, -12), c + Vector2(13, -12), c + Vector2(0, -25), Color(0.93, 0.84, 0.6, a))
+	DrawKit.pline(o, PackedVector2Array([c + Vector2(-13, -12), c + Vector2(13, -12), c + Vector2(0, -25), c + Vector2(-13, -12)]), ink, 1.5)
 
 
 func _edge_arrow(o, view: Rect2, to: Vector2) -> void:
@@ -363,7 +367,7 @@ func _edge_arrow(o, view: Rect2, to: Vector2) -> void:
 	var s := d.orthogonal()
 	DrawKit.disc(o, p, 20.0, Color(UI.PAPER, 0.9))
 	DrawKit.circle_line(o, p, 20.0, UI.GOLD, 3.0, 24)
-	o.draw_colored_polygon(PackedVector2Array([p + d * 14.0, p - d * 8.0 + s * 9.0, p - d * 8.0 - s * 9.0]), UI.GREEN)
+	DrawKit.poly(o, PackedVector2Array([p + d * 14.0, p - d * 8.0 + s * 9.0, p - d * 8.0 - s * 9.0]), UI.GREEN)
 
 
 # ---------------------------------------------------------------- results

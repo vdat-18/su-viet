@@ -166,7 +166,7 @@ func hud_text() -> String:
 # ---------------------------------------------------------------- drawing
 func draw_world(c: Node2D) -> void:
 	var r := Rect2(center - Vector2(HALF, HALF), Vector2(HALF, HALF) * 2.0)
-	c.draw_rect(r, Color(0.78, 0.74, 0.66, 0.16))
+	DrawKit.rect(c, r, Color(0.78, 0.74, 0.66, 0.16))
 	# stone blocks along each side
 	var stone := Color("b9b3a3")
 	var edge := Color("6f6a5e")
@@ -176,8 +176,8 @@ func draw_world(c: Node2D) -> void:
 		var o := -HALF + step * float(i)
 		for q in [Vector2(o, -HALF), Vector2(o, HALF), Vector2(-HALF, o), Vector2(HALF, o)]:
 			var rc := Rect2(center + (q as Vector2) - Vector2(23, 13), Vector2(46, 26))
-			c.draw_rect(rc, stone)
-			c.draw_rect(rc, edge, false, 2.0)
+			DrawKit.rect(c, rc, stone)
+			DrawKit.rect(c, rc, edge, false, 2.0)
 	for g in guns:
 		_draw_gun(c, g)
 
@@ -190,14 +190,18 @@ func _draw_gun(c: Node2D, g: Dictionary) -> void:
 	DrawKit.disc(c, p, 17.0, UI.INK)
 	DrawKit.disc(c, p, 13.0, Color("5b5148"))
 	var dir := (p - center).normalized()
-	c.draw_line(p, p + dir * 34.0, UI.INK, 11.0)
-	c.draw_line(p, p + dir * 34.0, Color("7a6e60"), 7.0)
+	DrawKit.line(c, p, p + dir * 34.0, UI.INK, 11.0)
+	DrawKit.line(c, p, p + dir * 34.0, Color("7a6e60"), 7.0)
 	if float(g["load"]) > 0.0 and ready:
-		c.draw_arc(p, GUN_R - 8.0, -PI * 0.5, -PI * 0.5 + TAU * float(g["load"]), 32, UI.RED, 6.0)
+		DrawKit.arc(c, p, GUN_R - 8.0, -PI * 0.5, -PI * 0.5 + TAU * float(g["load"]), 32, UI.RED, 6.0)
 	if float(g["flash"]) > 0.0:
 		DrawKit.disc(c, p + dir * 40.0, 16.0, Color(1.0, 0.7, 0.2, 0.8))
 
 
+func overlay_active() -> bool:
+	return not shots.is_empty()
+
+
 func draw_overlay(o: Node2D) -> void:
 	for s in shots:
-		o.draw_line(s["a"], s["b"], Color(1.0, 0.8, 0.3, 0.8 * (1.0 - float(s["t"]) / 0.25)), 3.0)
+		DrawKit.line(o, s["a"], s["b"], Color(1.0, 0.8, 0.3, 0.8 * (1.0 - float(s["t"]) / 0.25)), 3.0)

@@ -7,6 +7,7 @@ extends Control
 ## Static screens, no per-frame work. Save keys: hp_seen {id: true}, hp_home (id), hp_best {id: 0-5}.
 ## Args: back (scene, default "explore"), mode ("map"|"profile"|"quiz"|""), prov (province id), seed (int, tests).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const HP := preload("res://src/core/home_province.gd")
 const VN := preload("res://src/ui/vnmap.gd")
 
@@ -18,6 +19,10 @@ var qi := 0
 var score := 0
 var answered := false
 var _body: VBoxContainer
+var _host: VBoxContainer     # page content: the scroller, or the end card
+var _main: ScrollContainer
+var _end: Control
+var _missed: Array = []      # [question, right answer] of this round
 var _opts: Array[Button] = []
 var _next_btn: Button
 var _fb: Label
@@ -25,11 +30,13 @@ var _fb: Label
 
 func _ready() -> void:
 	Sfx.music("story")
-	var content := UI.page(self, Loc.t("qe_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("qe_title"), str(args.get("back", "explore")), {"help": Shell.steps([Loc.t("qe_intro"), Loc.t("qe_map_tip")])})
+	_host = content
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	content.add_child(sc)
+	_main = sc
 	_body = VBoxContainer.new()
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_body.add_theme_constant_override("separation", 12)
@@ -42,7 +49,17 @@ func _ready() -> void:
 		_: show_home()
 
 
+## The end card stands in place of the screen's own scroller.
+func _drop_end() -> void:
+	if _end != null:
+		_host.remove_child(_end)
+		_end.queue_free()
+		_end = null
+	_main.visible = true
+
+
 func _clear() -> void:
+	_drop_end()
 	_opts.clear()
 	_next_btn = null
 	_fb = null
@@ -111,7 +128,7 @@ func show_home() -> void:
 			var b := UI.button(("* " if seen.get(pid, false) else "") + _pname(p), func(): show_profile(pid), Vector2(210, 56))
 			b.name = "P_" + pid
 			fl.add_child(b)
-	_body.add_child(_wrap(Loc.t("qe_draft"), 18, Color(UI.INK, 0.7)))
+	_body.add_child(_wrap(Loc.t("qe_draft"), 18, UI.INK_SOFT))
 
 
 # ---- profile -------------------------------------------------------------------------------------
@@ -159,7 +176,7 @@ func show_profile(pid: String) -> void:
 	_body.add_child(mark)
 	var best: int = int(_map_of("hp_best").get(pid, 0))
 	if best > 0:
-		_body.add_child(_wrap(Loc.t("qe_best") % best, 19, Color(UI.INK, 0.75)))
+		_body.add_child(_wrap(Loc.t("qe_best") % best, 19, UI.INK_SOFT))
 	if HP.count_of(pid) == 0:
 		_body.add_child(_wrap(Loc.t("qe_empty"), 24, UI.RED))
 	var her := HP.heritage_of(pid)
@@ -167,21 +184,21 @@ func show_profile(pid: String) -> void:
 		var v := _section(Loc.t("qe_sec_heritage"))
 		for s: Dictionary in her:
 			_line(v, "%s  (%s)" % [Loc.pick(s["name"]), Loc.pick(s["era_text"])], 22)
-			_line(v, Loc.pick(s["what"]), 19, Color(UI.INK, 0.85))
+			_line(v, Loc.pick(s["what"]), 19, UI.INK_SOFT)
 	var ppl := HP.people_of(pid)
 	if ppl.size() > 0:
 		var v := _section(Loc.t("qe_sec_people"))
 		for x: Dictionary in ppl:
 			_line(v, _pname(x), 22)
 			var tmpl := "qe_born" if x["rel"] == "born" else "qe_home"
-			_line(v, Loc.t(tmpl) % Loc.pick(x["born"]), 19, Color(UI.INK, 0.85))
+			_line(v, Loc.t(tmpl) % Loc.pick(x["born"]), 19, UI.INK_SOFT)
 	var evs := HP.events_of(pid)
 	if evs.size() > 0:
 		var v := _section(Loc.t("qe_sec_events"))
 		for e: Dictionary in evs:
 			var pl: Dictionary = e["place"]
 			_line(v, Loc.pick(pl["name"]), 22)
-			_line(v, Loc.pick(pl["clue"]), 19, Color(UI.INK, 0.85))
+			_line(v, Loc.pick(pl["clue"]), 19, UI.INK_SOFT)
 			var titles: Array = []
 			for ep: Dictionary in e["episodes"]:
 				if ep["title"] is Dictionary:
@@ -198,8 +215,8 @@ func show_profile(pid: String) -> void:
 		var v := _section(Loc.t("qe_sec_facts"))
 		for f: Dictionary in facts:
 			_line(v, Loc.pick(f), 21)
-			_line(v, Loc.t("qe_sources") % "; ".join(PackedStringArray(f["sources"])), 16, Color(UI.INK, 0.6))
-	_body.add_child(_wrap(Loc.t("qe_draft"), 18, Color(UI.INK, 0.7)))
+			_line(v, Loc.t("qe_sources") % "; ".join(PackedStringArray(f["sources"])), 16, UI.INK_SOFT)
+	_body.add_child(_wrap(Loc.t("qe_draft"), 18, UI.INK_SOFT))
 
 
 # ---- map -----------------------------------------------------------------------------------------
@@ -208,7 +225,7 @@ func show_map(selected: String = "") -> void:
 	_clear()
 	mode = "map"
 	_body.add_child(_wrap(Loc.t("qe_map_title"), 24))
-	_body.add_child(_wrap(Loc.t("qe_map_tip"), 18, Color(UI.INK, 0.75)))
+	_body.add_child(_wrap(Loc.t("qe_map_tip"), 18, UI.INK_SOFT))
 	_top_buttons()
 	var m := VN.MapView.new()
 	m.view = "all"
@@ -231,7 +248,7 @@ func show_map(selected: String = "") -> void:
 	if selected != "":
 		var p := HP.province(selected)
 		_body.add_child(_wrap("%s: %s" % [_pname(p), Loc.t("qe_map_pos") % [p["lat"], p["lon"]]], 20, UI.INDIGO))
-	_body.add_child(_wrap("  ".join(PackedStringArray(legend)), 17, Color(UI.INK, 0.8)))
+	_body.add_child(_wrap("  ".join(PackedStringArray(legend)), 17, UI.INK_SOFT))
 	m.rebuild.call_deferred()
 
 
@@ -242,6 +259,7 @@ func start_quiz(pid: String, seed_value: int) -> void:
 	qs = HP.quiz(pid, seed_value)
 	qi = 0
 	score = 0
+	_missed.clear()
 	_show_question()
 
 
@@ -254,13 +272,7 @@ func _show_question() -> void:
 		return
 	var q: Dictionary = qs[qi]
 	_body.add_child(_wrap(Loc.t("qe_quiz_head") % [qi + 1, qs.size()], 22, UI.INDIGO))
-	var p := HP.province(prov)
-	var stem := ""
-	if q["kind"] == "where":
-		stem = Loc.t("qe_q_where") % Loc.pick(q["stem"])
-	else:
-		stem = Loc.t("qe_q_which") % _pname(p)
-	_body.add_child(_wrap(stem, 28))
+	_body.add_child(_wrap(_stem(q), 28))
 	for i in q["options"].size():
 		var o: Dictionary = q["options"][i]
 		var b := _btn("%d. %s" % [i + 1, Loc.pick(o["text"])], func(): answer(i))
@@ -277,6 +289,12 @@ func _show_question() -> void:
 	_opts[0].grab_focus.call_deferred()
 
 
+func _stem(q: Dictionary) -> String:
+	if q["kind"] == "where":
+		return Loc.t("qe_q_where") % Loc.pick(q["stem"])
+	return Loc.t("qe_q_which") % _pname(HP.province(prov))
+
+
 func answer(i: int) -> bool:
 	if answered or mode != "quiz" or qi >= qs.size():
 		return false
@@ -286,6 +304,8 @@ func answer(i: int) -> bool:
 	if ok:
 		score += 1
 	var right: Dictionary = q["options"][q["answer"]]
+	if not ok:
+		_missed.append("%s %s" % [_stem(q), Loc.pick(right["text"])])
 	_fb.text = Loc.t("qe_right") if ok else Loc.t("qe_wrong") % Loc.pick(right["text"])
 	_fb.add_theme_color_override("font_color", UI.GREEN if ok else UI.RED)
 	for b in _opts:
@@ -298,9 +318,14 @@ func answer(i: int) -> bool:
 func _finish() -> void:
 	mode = "done"
 	var best := _map_of("hp_best").duplicate()
-	if score > int(best.get(prov, 0)):
+	var fresh := score > int(best.get(prov, 0))
+	if fresh:
 		best[prov] = score
 		Save.set_v("hp_best", best)
-	_body.add_child(_wrap(Loc.t("qe_score") % [score, qs.size()], 30, UI.RED))
-	_body.add_child(UI.primary(_btn(Loc.t("qe_btn_again"), func(): start_quiz(prov, Time.get_ticks_usec()))))
-	_body.add_child(_btn(Loc.t("qe_btn_profile"), func(): show_profile(prov)))
+	var top := int(best.get(prov, 0))
+	_main.visible = false
+	_end = Shell.finish(_host, {"won": score * 2 > qs.size(), "head": _pname(HP.province(prov)),
+		"score": score, "score_fmt": "%d/" + str(qs.size()), "best": Loc.t("qe_best") % top if top > 0 else "", "new_best": fresh,
+		"stats": [Loc.t("qe_score") % [score, qs.size()]], "learn": _missed, "note": Loc.t("qe_draft"),
+		"buttons": [[Loc.t("qe_btn_profile"), func(): show_profile(prov), "quiet"],
+			[Loc.t("qe_btn_again"), func(): start_quiz(prov, Time.get_ticks_usec()), "primary"]]}).get_parent()

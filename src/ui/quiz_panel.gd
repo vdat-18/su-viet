@@ -11,6 +11,7 @@ const Journal := preload("res://src/core/journal.gd")
 const Haptics := preload("res://src/core/haptics.gd")
 const CL := preload("res://src/core/confidence_logic.gd")
 const Pal := preload("res://src/core/palette.gd")
+const THUMBS := preload("res://src/ui/thumbs.gd")
 const VO_DIR := "res://assets/audio/vo/quiz/"
 const LETTERS := "ABCDEFGH"
 const OWN_UI := "res://src/data/ui/read_aloud.json"
@@ -25,6 +26,8 @@ const TAIL_Y := 28.0
 const DIM := 0.72  # deeper than a page's scrim: the battle's plates and toasts must not compete with the question
 const PAD_V := 7  # between the sheet's rule and what stands inside it
 const MAT_PAD := 10
+const WATER_FOOT := 4.0  # room under the water for its line
+const STROKE := 2.4  # reads like the 2 wide smooth lines of the engine
 const STAR_ROOM := 26  # what the drawn stars add to the top margin of a confidence button
 
 var question: Dictionary = {}
@@ -51,6 +54,7 @@ var _cancel_down := false
 var _guard_until := 0  # 0 once Enter / Space / gamepad may press the focused button
 
 static var _own_ui: Dictionary = {}
+static var _speakers: Dictionary = {}  # px -> ImageTexture
 static var _boxes: Dictionary = {}  # key -> StyleBox, shared by every panel (read-only)
 
 
@@ -95,6 +99,8 @@ static func text(key: String) -> String:
 
 ## Small speaker drawn in code: emoji are missing from the web build's font.
 static func speaker_icon(px: int) -> ImageTexture:
+	if _speakers.has(px):
+		return _speakers[px]
 	var img := Image.create(px, px, false, Image.FORMAT_RGBA8)
 	var ink := UI.INK
 	var c := Vector2(px * 0.3, px * 0.5)
@@ -116,7 +122,8 @@ static func speaker_icon(px: int) -> ImageTexture:
 					on = true
 			if on:
 				img.set_pixel(x, y, ink)
-	return ImageTexture.create_from_image(img)
+	_speakers[px] = ImageTexture.create_from_image(img)
+	return _speakers[px]
 
 
 func _ready() -> void:
@@ -299,7 +306,7 @@ func _portrait_card(side: float) -> PanelContainer:
 	card.custom_minimum_size = Vector2(side, side)
 	card.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	var pic := UI.tex_rect("p_" + npc)
-	var small: Texture2D = Fx.tex_thumb("p_" + npc, 256 if side < 200.0 else 448)  # the 640 original breaks up when it is drawn this small
+	var small: Texture2D = THUMBS.texture("p_" + npc, 256 if side < 200.0 else 448)  # the 640 original breaks up when it is drawn this small
 	if small != null:
 		pic.texture = small
 	card.add_child(pic)
@@ -340,27 +347,67 @@ func _draw_mat(mat: Control, column: Control) -> void:
 			top = maxf(top, column.position.y + c.position.y + c.size.y)
 	var free := mat.size.y - top - 5.0  # clear of the plate's round corners
 	var across := mat.size.x - 12.0
-	var step := across / roundf(across / 36.0)
-	var rows := mini(3, floori((free - 14.0) / 16.0))
-	for r in maxi(rows, 0):  # sóng nước: scales of water, the near row over the far one
-		var base := mat.size.y - 5.0 - 16.0 * (rows - 1 - r)
-		var shift := step * 0.5 if r % 2 == 1 else 0.0
-		for i in range(0, roundi(across / step) + (1 if shift > 0.0 else 0)):
-			var mid := Vector2(6.0 + step * (i + 0.5) - shift, base)
-			for ring: Array in [[0.5, UI.INDIGO], [0.29, Color(UI.WASH_INDIGO, 0.5)]]:
-				var pts := PackedVector2Array()
-				for k in 13:
-					var p := mid + Vector2.from_angle(PI + PI * k / 12.0) * step * float(ring[0])
-					pts.append(Vector2(clampf(p.x, 6.0, mat.size.x - 6.0), p.y))
-				if ring[0] == 0.5:
-					mat.draw_colored_polygon(pts, ring[1])
-				mat.draw_polyline(pts, Color(UI.WASH_INDIGO, 0.5), 2.0, true)
-	var sky := free - 16.0 * maxi(rows, 0) - step * 0.5
+	var step := across / maxf(roundf(across / 36.0), 1.0)
+	var rows := maxi(mini(3, floori((free - 14.0) / 16.0)), 0)
+	if rows > 0:
+		var water := _water(roundi(mat.size.x), rows)
+		if water != null:
+			mat.draw_texture_rect(water, Rect2(Vector2(0, mat.size.y - 5.0 + WATER_FOOT - water.get_height()), water.get_size()), false)
+	var sky := free - 16.0 * rows - step * 0.5
 	var sun := minf(sky - 28.0, mat.size.x * 0.5)
 	if sun >= 44.0:
-		var at := Vector2(mat.size.x * 0.5, top + sky * 0.5)
-		mat.draw_arc(at, sun * 0.5 + 7.0, 0.0, TAU, 48, Color(UI.GOLD, 0.6), 2.0, true)
-		CardFace.draw_emblem(mat, "drum", Rect2(at - Vector2(sun, sun) * 0.5, Vector2(sun, sun)), UI.GOLD, UI.INK, UI.INDIGO)
+		var art := _sun(roundi(sun / 16.0) * 16)
+		if art != null:
+			var at := Vector2(mat.size.x * 0.5, top + sky * 0.5)
+			var px := art.get_size() * sun / (roundi(sun / 16.0) * 16)
+			mat.draw_texture_rect(art, Rect2(at - px * 0.5, px), false)
+
+
+## The motifs of the plate are baked: drawn live they were some 90 smooth shapes, made anew in every pass of the
+## layout, which held up each quiz and each answer for a tenth of a second in a browser.
+## Sóng nước: scales of water, the near row over the far one. Its lowest row stands WATER_FOOT above the foot.
+static func _water(w: int, rows: int) -> Texture2D:
+	var across := w - 12.0
+	var n := maxi(roundi(across / 36.0), 1)
+	var step := across / n
+	var h := ceili(step * 0.5 + 16.0 * (rows - 1) + WATER_FOOT * 2.0)
+	var body := ""
+	for r in rows:
+		var base := h - WATER_FOOT - 16.0 * (rows - 1 - r)
+		var shift := step * 0.5 if r % 2 == 1 else 0.0
+		for i in n + (1 if shift > 0.0 else 0):
+			var mid := Vector2(6.0 + step * (i + 0.5) - shift, base)
+			for ring: float in [0.5, 0.29]:
+				var pts := PackedVector2Array()
+				for k in 13:
+					var p := mid + Vector2.from_angle(PI + PI * k / 12.0) * step * ring
+					pts.append(Vector2(clampf(p.x, 6.0, w - 6.0), p.y))
+				body += _svg_path(pts, UI.INDIGO if ring == 0.5 else Color.TRANSPARENT, Color(UI.WASH_INDIGO, 0.5))
+	return UI.SKIN._bake("quiz_water|%d|%d" % [w, rows], w, h, body, true)
+
+
+## Printed drum sun `side` units across, in a thin gold ring.
+static func _sun(side: int) -> Texture2D:
+	var full := side + 20
+	var mid := Vector2(full, full) * 0.5
+	var body := "<circle cx='%f' cy='%f' r='%f' fill='none' stroke='#%s' stroke-opacity='0.6' stroke-width='%f'/>" % [mid.x, mid.y, side * 0.5 + 7.0, UI.GOLD.to_html(false), STROKE]
+	for part: Array in CardFace.unit_parts("drum"):
+		var pts := PackedVector2Array()
+		for p: Vector2 in part[0]:
+			pts.append(mid + (p - Vector2(0.5, 0.5)) * side)
+		pts.append(pts[0])
+		body += _svg_path(pts, UI.GOLD, UI.INK) if part[1] == CardFace.FILL else _svg_path(pts, UI.INDIGO, Color.TRANSPARENT)
+	return UI.SKIN._bake("quiz_sun|%d" % side, full, full, body, true)
+
+
+static func _svg_path(pts: PackedVector2Array, fill: Color, line: Color) -> String:
+	var d := ""
+	for p in pts:
+		d += "%s%.2f %.2f" % ["M" if d == "" else "L", p.x, p.y]
+	var s := "<path d='%s' fill='%s'" % [d, "none" if fill.a == 0.0 else "#" + fill.to_html(false)]
+	if line.a > 0.0:
+		s += " stroke='#%s' stroke-opacity='%.2f' stroke-width='%.2f'" % [line.to_html(false), line.a, STROKE]
+	return s + "/>"
 
 
 ## Speech tail of the prompt card, pointing at the portrait.

@@ -5,6 +5,7 @@ extends Control
 ## Game numbers are for play only. The drawn drum is a game picture, not a copy of any real drum.
 
 const Platform := preload("res://src/core/platform.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 const Logic = preload("res://src/core/bronze_cast_logic.gd")
 const Access = preload("res://src/core/access.gd")
 
@@ -46,6 +47,7 @@ var _total := 0.0
 var _stage_done := false
 
 var _content: VBoxContainer
+var _stage_lbl: Label
 var _body: VBoxContainer
 var _view: Control
 var _cont_btn: Button
@@ -58,7 +60,8 @@ var _tap_label: Label
 func _ready() -> void:
 	_relaxed = bool(Save.get_v("bc_relaxed", false))
 	_seed = int(Time.get_ticks_msec()) % 100000
-	_content = UI.page(self, Loc.t("bc_title"), str(args.get("back", "minigames")))
+	_content = Shell.open(self, Loc.t("bc_title"), str(args.get("back", "minigames")), {"help": _help_steps(), "on_help": _on_help})
+	_stage_lbl = Shell.stat(_content, "stage")
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.add_theme_constant_override("separation", 10)
@@ -68,8 +71,24 @@ func _ready() -> void:
 
 # ---------------------------------------------------------------- helpers
 
+func _help_steps() -> Array:
+	var out: Array = []
+	for i in range(1, 6):
+		out.append(Loc.t("bc_help_%d" % i).trim_prefix("%d. " % i))  # the shell's coins carry the numbers
+	return out
+
+
+## The rules cover the screen: the fire, the pour and the beat wait.
+func _on_help(open: bool) -> void:
+	set_process(not open)
+	_blow = false
+	_nudge_l = false
+	_nudge_r = false
+
+
 func _clear() -> void:
 	for c in _body.get_children():
+		_body.remove_child(c)
 		c.queue_free()
 	_view = null
 	_cont_btn = null
@@ -105,10 +124,8 @@ func _text(vb: Control, key_or_text: String, size: int = 20, color: Color = UI.I
 	return l
 
 
-func _stage_head(vb: Control, idx: int, key: String) -> void:
-	var l := UI.label(Loc.t("bc_stage_n") % [idx, 5, Loc.t(key)], 26, UI.RED)
-	l.custom_minimum_size = Vector2(280, 0)
-	vb.add_child(l)
+func _stage_head(idx: int, key: String) -> void:
+	_stage_lbl.text = Loc.t("bc_stage_n") % [idx, 5, Loc.t(key)]
 
 
 func _view_ctl(min_size: Vector2, drawer: Callable) -> Control:
@@ -153,85 +170,74 @@ func _mname(id: String) -> String:
 func _show_menu() -> void:
 	_stage = Stage.MENU
 	_clear()
-	var hb := HBoxContainer.new()
-	hb.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	hb.add_theme_constant_override("separation", 16)
-	_body.add_child(hb)
-	var left := _scroll_box(hb, 320.0)
-	_text(left, "bc_intro", 20)
-	var note := _text(left, "bc_note", 18, UI.RED)
-	note.custom_minimum_size = Vector2(300, 0)
 	var stars: Dictionary = Save.get_v("bc_stars", {})
 	var easy: Dictionary = Save.get_v("bc_easy", {})
+	var levels := VBoxContainer.new()
+	levels.custom_minimum_size = Vector2(460, 0)
+	levels.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	levels.add_theme_constant_override("separation", UI.S2)
+	var next: Button = null
+	var full := 0
 	for n in range(1, Logic.MAX_LEVEL + 1):
 		var best := int(stars.get(str(n), 0))
 		var eb := int(easy.get(str(n), 0))
-		var txt := Loc.t("bc_level_btn") % [n, Loc.t("bc_size_%d" % n), best, eb]
-		var b := UI.button(txt, _start_level.bind(n), Vector2(300, 56))
-		if n == 1:
-			b = UI.primary(b)
-		left.add_child(b)
-		if n == 1:
-			b.grab_focus.call_deferred()
-	var relax := UI.button("", func(): pass, Vector2(300, 56))
+		full += int(best >= 3)
+		var b := UI.button((Loc.t("bc_level_btn") % [n, Loc.t("bc_size_%d" % n), best, eb]).replace("   (", "\n("), _start_level.bind(n), Vector2(300, 64))
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		if next == null and maxi(best, eb) == 0:
+			next = UI.primary(b)
+		levels.add_child(b)
+	if next == null:
+		next = UI.primary(levels.get_child(0))
+	var relax := UI.button(Loc.t("bc_relaxed_on") if _relaxed else Loc.t("bc_relaxed_off"), func(): pass, Vector2(300, 56))
 	relax.toggle_mode = true
 	relax.button_pressed = _relaxed
-	relax.text = Loc.t("bc_relaxed_on") if _relaxed else Loc.t("bc_relaxed_off")
 	relax.toggled.connect(func(on: bool) -> void:
 		_relaxed = on
 		Save.set_v("bc_relaxed", on)
 		Save.save()
 		relax.text = Loc.t("bc_relaxed_on") if on else Loc.t("bc_relaxed_off"))
-	left.add_child(relax)
-	_text(left, "bc_relaxed_hint", 17)
-	left.add_child(UI.button(Loc.t("bc_help_btn"), _show_help, Vector2(300, 56)))
-	var right := _scroll_box(hb, 320.0)
-	_text(right, "bc_gallery_t", 24, UI.RED)
+	var side := VBoxContainer.new()
+	side.add_theme_constant_override("separation", UI.S2)
+	side.add_child(relax)
+	side.add_child(UI.label(Loc.t("bc_relaxed_hint"), UI.T_CAPTION, UI.INK_SOFT))
+	side.add_child(UI.heading(Loc.t("bc_gallery_t"), UI.T_H3))
 	var gal: Array = Save.get_v("bc_gallery", [])
 	if gal.is_empty():
-		_text(right, "bc_gallery_empty", 19)
+		side.add_child(UI.label(Loc.t("bc_gallery_empty"), UI.T_CAPTION, UI.INK))
 	else:
 		var flow := HFlowContainer.new()
-		flow.add_theme_constant_override("h_separation", 8)
-		flow.add_theme_constant_override("v_separation", 8)
-		right.add_child(flow)
-		var shown := gal.slice(maxi(0, gal.size() - 8))
-		for g: Dictionary in shown:
+		flow.add_theme_constant_override("h_separation", UI.S2)
+		flow.add_theme_constant_override("v_separation", UI.S2)
+		side.add_child(flow)
+		for g: Dictionary in gal.slice(maxi(0, gal.size() - 8)):
 			var slots: Array = g.get("motifs", [])
+			var cell := VBoxContainer.new()
+			cell.add_theme_constant_override("separation", UI.S1)
 			var thumb := Control.new()
-			thumb.custom_minimum_size = Vector2(110, 110)
-			thumb.draw.connect(func() -> void:
-				draw_drum(thumb, Vector2(55, 55), 50.0, slots, 1.0)
-				thumb.draw_string(UI.FONT_STRONG, Vector2(0, 108), "%d/3" % int(g.get("stars", 0)), HORIZONTAL_ALIGNMENT_CENTER, 110, 18, UI.INK))
-			flow.add_child(thumb)
-	_text(right, "", 18).text = Loc.t("bc_runs_n") % int(Save.get_v("bc_runs", 0))
-	if Save.mark_seen("bc_help"):
+			thumb.custom_minimum_size = Vector2(108, 108)
+			thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			thumb.draw.connect(func() -> void: draw_drum(thumb, Vector2(54, 54), 50.0, slots, 1.0))
+			cell.add_child(thumb)
+			var won := UI.stars(int(g.get("stars", 0)), 22.0, 3)
+			won.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			cell.add_child(won)
+			flow.add_child(cell)
+	side.add_child(UI.label(Loc.t("bc_runs_n") % int(Save.get_v("bc_runs", 0)), UI.T_CAPTION, UI.INK_SOFT))
+	var steps: Array = Shell.steps([Loc.t("bc_intro")])
+	if Save.mark_seen("bc_help"):  # first visit: the rules of all five stages, later they are behind the header's help
 		Save.save()
-		_show_help()
+		steps = _help_steps()
+	var room := MarginContainer.new()  # for the focus ring and the lower edge of the buttons
+	for side_px: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(side_px[0]), side_px[1])
+	room.add_child(levels)
+	Shell.intro(_body, {"steps": steps, "extra": room, "aside": side, "wide": true, "note": Loc.t("bc_note"),
+		"seal": "best" if full == Logic.MAX_LEVEL else ""})
+	next.grab_focus()
 
 
-func _show_help() -> void:
-	var dim := ColorRect.new()
-	dim.color = Color(0, 0, 0, 0.55)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(dim)
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", UI.box(UI.PAPER, UI.INK, 16, 4, 16))
-	panel.set_anchors_preset(Control.PRESET_CENTER)
-	panel.custom_minimum_size = Vector2(640, 300)
-	dim.add_child(panel)
-	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_KEEP_SIZE)
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 8)
-	panel.add_child(vb)
-	vb.add_child(UI.label(Loc.t("bc_help_t"), 26, UI.RED))
-	for k in ["bc_help_1", "bc_help_2", "bc_help_3", "bc_help_4", "bc_help_5"]:
-		var l := UI.label(Loc.t(k), 18)
-		l.custom_minimum_size = Vector2(600, 0)
-		vb.add_child(l)
-	var ok := UI.primary(UI.button(Loc.t("bc_help_ok"), func(): dim.queue_free(), Vector2(200, 56)))
-	vb.add_child(ok)
-	ok.grab_focus.call_deferred()
+
 
 
 func _start_level(n: int) -> void:
@@ -255,7 +261,7 @@ func _show_alloy() -> void:
 	_stage = Stage.ALLOY
 	_clear()
 	var vb := _two_cols(Vector2(420, 300), _draw_alloy)
-	_stage_head(vb, 1, "bc_s1")
+	_stage_head(1, "bc_s1")
 	_text(vb, "bc_s1_help", 19)
 	_alloy_row(vb, "bc_tin", 0, Logic.TIN_MAX, _tin, func(v: float) -> void:
 		_tin = int(v)
@@ -336,7 +342,7 @@ func _show_mould() -> void:
 	_taps = []
 	_gclock = 0.0
 	var vb := _two_cols(Vector2(380, 380), _draw_mould)
-	_stage_head(vb, 2, "bc_s2")
+	_stage_head(2, "bc_s2")
 	_text(vb, "bc_s2_help", 18)
 	_text(vb, "bc_debate", 16, UI.INDIGO)
 	_tap_label = _text(vb, "", 20, UI.RED)
@@ -491,7 +497,7 @@ func _show_stage_intro(st: Stage) -> void:
 	var k: String = keys[st]
 	var drawer: Callable = {Stage.FURNACE: _draw_furnace, Stage.POUR: _draw_pour, Stage.TUNE: _draw_tune}[st]
 	var vb := _two_cols(Vector2(420, 360), drawer)
-	_stage_head(vb, idx, "bc_s%d" % idx)
+	_stage_head(idx, "bc_s%d" % idx)
 	_text(vb, "bc_%s_help" % k, 19)
 	_info = _text(vb, "", 20, UI.INDIGO)
 	var start := UI.primary(UI.button(Loc.t("bc_start"), _begin_stage, Vector2(220, 60)))
@@ -684,53 +690,46 @@ func _show_result() -> void:
 	_clear()
 	_total = Logic.total(_scores)
 	_stars = Logic.stars(_total, _relaxed)
+	var before := int((Save.get_v("bc_easy" if _relaxed else "bc_stars", {}) as Dictionary).get(str(_lv_n), 0))
 	var upd: Dictionary = Logic.record({"bc_stars": Save.get_v("bc_stars", {}), "bc_easy": Save.get_v("bc_easy", {}),
 		"bc_gallery": Save.get_v("bc_gallery", []), "bc_runs": Save.get_v("bc_runs", 0)}, _lv_n, _stars, _slots, _relaxed)
 	for k: String in upd:
 		Save.set_v(k, upd[k])
 	Save.save()
 	Sfx.play("win" if _stars > 0 else "lose")
-	var vb := _two_cols(Vector2(400, 400), _draw_result)
-	var head := UI.label(Loc.t("bc_result_ok") if _stars > 0 else Loc.t("bc_result_fail"), 28, UI.RED if _stars == 0 else UI.GREEN)
-	head.custom_minimum_size = Vector2(280, 0)
-	vb.add_child(head)
-	_text(vb, Loc.t("bc_stars_n") % [_stars, 3], 24, UI.INK)
-	for k in ["alloy", "mould", "furnace", "pour", "tune"]:
-		_text(vb, "%s: %d%%" % [Loc.t("bc_sc_" + k), int(round(float(_scores.get(k, 0.0)) * 100.0))], 18)
+	var parts: Array[String] = []
+	for k: String in ["alloy", "mould", "furnace", "pour", "tune"]:
+		parts.append("%s: %d%%" % [Loc.t("bc_sc_" + k), int(round(float(_scores.get(k, 0.0)) * 100.0))])
+	var stats: Array = [Loc.t("bc_stars_n") % [_stars, 3], "  ·  ".join(parts)]
 	if _stars == 0:
-		_text(vb, "bc_fail_hint", 18, UI.INDIGO)
-	_text(vb, "bc_card_head", 22, UI.RED)
+		stats.append(Loc.t("bc_fail_hint"))
 	var cards: Array = Logic.data()["cards"]
-	var ci := (int(Save.get_v("bc_runs", 1)) + _lv_n) % cards.size()
-	var cid := str(cards[ci])
-	_text(vb, "bc_%s_t" % cid, 20, UI.INK)
-	_text(vb, "bc_%s_b" % cid, 18)
-	_text(vb, "bc_gameonly", 16, UI.RED)
-	var row := HFlowContainer.new()
-	row.add_theme_constant_override("h_separation", 8)
-	row.add_theme_constant_override("v_separation", 8)
-	vb.add_child(row)
-	var again := UI.primary(UI.button(Loc.t("bc_again"), _start_level.bind(_lv_n), Vector2(200, 56)))
-	row.add_child(again)
+	var cid := str(cards[(int(Save.get_v("bc_runs", 1)) + _lv_n) % cards.size()])
+	var drum := Control.new()
+	drum.custom_minimum_size = Vector2(190, 190)
+	drum.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	drum.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	drum.draw.connect(func() -> void: _draw_result(drum))
+	var words := VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.add_theme_constant_override("separation", UI.S1)
+	words.add_child(UI.heading(Loc.t("bc_card_head"), UI.T_H3))
+	words.add_child(UI.label(Loc.t("bc_%s_t" % cid), UI.T_BODY, UI.INDIGO))
+	words.add_child(UI.label(Loc.t("bc_%s_b" % cid), UI.T_CAPTION, UI.INK))
+	var museum := HBoxContainer.new()  # the drum just cast stands beside a real one's story
+	museum.add_theme_constant_override("separation", UI.S4)
+	museum.add_child(drum)
+	museum.add_child(words)
+	var buttons: Array = [[Loc.t("bc_to_menu"), _show_menu, "quiet"], [Loc.t("bc_again"), _start_level.bind(_lv_n), ""]]
 	if _stars > 0 and _lv_n < Logic.MAX_LEVEL:
-		row.add_child(UI.button(Loc.t("bc_next"), _start_level.bind(_lv_n + 1), Vector2(200, 56)))
-	row.add_child(UI.button(Loc.t("bc_to_menu"), _show_menu, Vector2(200, 56)))
-	again.grab_focus.call_deferred()
+		buttons.append([Loc.t("bc_next"), _start_level.bind(_lv_n + 1), "primary"])
+	Shell.finish(_body, {"won": _stars > 0, "head": Loc.t("bc_result_ok") if _stars > 0 else Loc.t("bc_result_fail"), "stars": _stars,
+		"new_best": _stars > before, "stats": stats, "body": UI.card(museum), "note": Loc.t("bc_gameonly"), "buttons": buttons})
 
 
 func _draw_result(c: Control) -> void:
-	var ctr := c.size * 0.5
 	var r := minf(c.size.x, c.size.y) * 0.46 * (0.6 + 0.4 * float(_lv["drum_r"]))
-	draw_drum(c, ctr, r, _slots, clampf(_total, 0.0, 1.0))
-	# stars drawn as polygons (no font symbols)
-	for i in 3:
-		var sc := Vector2(ctr.x + (i - 1) * 54.0, 30.0)
-		var pts := PackedVector2Array()
-		for k in 10:
-			pts.append(sc + Vector2.from_angle(-PI * 0.5 + TAU * k / 10.0) * (22.0 if k % 2 == 0 else 9.0))
-		c.draw_colored_polygon(pts, UI.GOLD if i < _stars else UI.PAPER_DARK)
-		pts.append(pts[0])
-		c.draw_polyline(pts, UI.INK, 2.0, true)
+	draw_drum(c, c.size * 0.5, r, _slots, clampf(_total, 0.0, 1.0))
 
 
 # ---------------------------------------------------------------- the procedural drum

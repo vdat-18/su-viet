@@ -4,29 +4,56 @@ extends Control
 ## banks (see src/core/party_logic.gd); answers are NOT written to the personal schedule (SRS), the quiz
 ## log or merit. Save keys (lightweight): py_games (games finished), py_best (best single score).
 ## Keys while a question is open: 1-4 or A-D answer, 5 = 50/50, 6 = skip; arrows move focus, Enter picks.
+## Header, setup card and podium card: game_shell.gd.
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const PL := preload("res://src/core/party_logic.gd")
-const Platform := preload("res://src/core/platform.gd")
 const STRINGS := "res://src/data/ui/party.json"
 const SPARE := 4
+const P_COLS: Array[Color] = [UI.RED, UI.INDIGO, UI.GREEN, UI.GOLD]
 
 
 ## Circular countdown: the arc shrinks as time runs out, the number sits in the middle.
 class Ring extends Control:
 	var frac := 1.0
 	var text := ""
-	var color := Color("2f6f3a")
+	var color := UI.GREEN
 
 	func _draw() -> void:
 		var c := size / 2.0
-		var r := minf(size.x, size.y) / 2.0 - 5.0
-		draw_arc(c, r, 0.0, TAU, 48, Color(0, 0, 0, 0.15), 6.0, true)
+		var r := minf(size.x, size.y) / 2.0 - 7.0
+		draw_circle(c, r + 6.0, UI.INK, true, -1.0, true)
+		draw_circle(c, r + 4.0, UI.PAPER_LIGHT, true, -1.0, true)
+		draw_arc(c, r, 0.0, TAU, 48, UI.PAPER_SHADE, 7.0, true)
 		if frac > 0.0:
-			draw_arc(c, r, -PI / 2.0, -PI / 2.0 + TAU * frac, 48, color, 6.0, true)
-		var f := get_theme_default_font()
-		var fs := int(r * 0.9)
-		var w := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
-		draw_string(f, Vector2(c.x - w.x / 2.0, c.y + fs * 0.35), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("2a1d12"))
+			draw_arc(c, r, -PI / 2.0, -PI / 2.0 + TAU * frac, 48, color, 7.0, true)
+		var f: Font = UI.ACCESS.font(UI.FONT_STRONG, "strong")
+		var fs := int(r * 0.85)
+		draw_string(f, Vector2(0, c.y + (f.get_ascent(fs) - f.get_descent(fs)) * 0.5), text, HORIZONTAL_ALIGNMENT_CENTER, size.x, fs, color.darkened(0.15))
+
+
+## A player's playing piece: own colour and own number.
+class Token extends Control:
+	var n := 0
+
+	func _init(player: int, px: float) -> void:
+		n = player
+		custom_minimum_size = Vector2(px, px)
+		size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		var r := custom_minimum_size.x * 0.5
+		var c := Vector2(r, r)
+		var col: Color = P_COLS[n % 4]
+		var ink := UI.INK if col == UI.GOLD else UI.PAPER_LIGHT
+		draw_circle(c, r, UI.INK, true, -1.0, true)
+		draw_circle(c, r * 0.92, col, true, -1.0, true)
+		draw_arc(c, r * 0.76, 0.0, TAU, 36, Color(ink, 0.7), maxf(1.0, r * 0.05), true)
+		var f: Font = UI.ACCESS.font(UI.FONT_STRONG, "strong")
+		var fs := int(r * 0.95)
+		draw_string(f, Vector2(0, r + (f.get_ascent(fs) - f.get_descent(fs)) * 0.5), str(n + 1), HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, fs, ink)
 
 
 var args: Dictionary = {}
@@ -62,6 +89,8 @@ var _own_res: Dictionary = {}
 var _owner_choice := -1
 var _left := 0.0
 var _active := false
+var _paused := false          # the help sheet is open
+var _turn_lbl: Label          # header plaque
 var _buttons: Array = []
 var _ring: Ring
 var _half_btn: Button
@@ -76,16 +105,20 @@ func _ready() -> void:
 	_eras = PL.FG.eras()
 	_era_from = 0
 	_era_to = maxi(_eras.size() - 1, 0)
-	var content := UI.page(self, s("py_title"), str(args.get("back", "explore")))
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	content.add_child(sc)
+	var content := Shell.open(self, s("py_title"), str(args.get("back", "explore")), {
+		"help": Shell.steps([s("py_intro")]), "keys": s("py_keys"), "on_help": _on_help})
+	_turn_lbl = Shell.stat(content, "turn")
 	_body = VBoxContainer.new()
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 8 if _compact else 12)
-	sc.add_child(_body)
+	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content.add_child(_body)
 	_setup()
+
+
+## The clock stands still while the rules are open, and an open question is out of sight.
+func _on_help(open: bool) -> void:
+	_paused = open
+	_body.visible = not (open and _active)
 
 
 ## UI text: Loc merges src/data/ui/*.json; the file is read directly as a fallback.
@@ -120,12 +153,35 @@ func _focus(c: Variant) -> void:
 		(c as Control).grab_focus()
 
 
-## Heading in the normal font (names are free text); brackets escaped so a name cannot inject BBCode.
-func _big(text: String, size: int, color: Color, align := HORIZONTAL_ALIGNMENT_CENTER) -> Control:
-	var r := UI.rich("[b]" + _esc(text) + "[/b]", size)
-	r.add_theme_color_override("default_color", color)
-	r.horizontal_alignment = align as HorizontalAlignment
-	return r
+## One paper sheet in the middle of the page; it scrolls when it is taller than the window.
+func _sheet(width := 940.0) -> VBoxContainer:
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.follow_focus = true
+	_body.add_child(sc)
+	var mid := CenterContainer.new()
+	mid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.add_child(mid)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S2 if _compact else UI.S4)
+	var inset := MarginContainer.new()
+	for m: Array in [["left", 12], ["right", 12], ["top", 0 if _compact else 10], ["bottom", 0 if _compact else 12]]:
+		inset.add_theme_constant_override("margin_" + str(m[0]), m[1])
+	inset.add_child(vb)
+	var card := UI.panel(inset)
+	card.custom_minimum_size.x = minf(width, get_viewport_rect().size.x - 92.0)
+	mid.add_child(card)
+	UI.enter(card)
+	return vb
+
+
+## Large line in the body font: names are free text and the title font lacks some letters.
+func _big(text: String, size: int, color: Color) -> Label:
+	var l := UI.label(text, size, color, HORIZONTAL_ALIGNMENT_CENTER)
+	l.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))
+	return l
 
 
 func _esc(t: String) -> String:
@@ -149,80 +205,140 @@ func _name(p: int) -> String:
 	return str(_st["players"][p]["name"])
 
 
+## Everybody's piece, name and score; `who` is lit up.
+func _score_row(who: int) -> Control:
+	var row := HFlowContainer.new()
+	row.alignment = FlowContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("h_separation", UI.S3)
+	row.add_theme_constant_override("v_separation", UI.S2)
+	for p in _st["players"].size():
+		var pl: Dictionary = _st["players"][p]
+		var hb := HBoxContainer.new()
+		hb.add_theme_constant_override("separation", UI.S2)
+		hb.add_child(Token.new(p, 32.0))
+		hb.add_child(UI.label(str(pl["name"]), UI.T_CAPTION, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false))
+		var pts := UI.heading(str(int(pl["score"])), UI.T_BODY, UI.INDIGO)
+		pts.autowrap_mode = TextServer.AUTOWRAP_OFF
+		hb.add_child(pts)
+		row.add_child(UI.card(hb, "gold" if p == who else ""))
+	return row
+
+
 # ---------------------------------------------------------------- setup
+
+## One line of the form: what it is about on the left, the choices on the right.
+func _form_row(form: Control, title: String, extra: Control = null) -> VBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", UI.S3)
+	form.add_child(row)
+	var left := VBoxContainer.new()
+	left.custom_minimum_size.x = 112
+	left.alignment = BoxContainer.ALIGNMENT_CENTER
+	left.add_child(UI.heading(title, UI.T_CAPTION, UI.RED))
+	if extra != null:
+		left.add_child(extra)
+	row.add_child(left)
+	var right := VBoxContainer.new()
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.add_theme_constant_override("separation", UI.S2)
+	row.add_child(right)
+	return right
+
+
+func _choices(into: Control) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", UI.S2)
+	into.add_child(row)
+	return row
+
+
+func _choice(row: Control, text: String, cb: Callable) -> Button:
+	var b := UI.button(text, cb, Vector2(80, 60))
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.add_theme_font_size_override("font_size", UI.fs(UI.T_CAPTION))
+	row.add_child(b)
+	return b
+
 
 func _setup() -> void:
 	_clear()
-	_body.add_child(UI.label(s("py_intro"), _fsz(20, 17), UI.INDIGO))
-	_body.add_child(UI.label(s("py_players"), _fsz(20, 18)))
-	var pr := HBoxContainer.new()
-	pr.add_theme_constant_override("separation", 10)
-	_body.add_child(pr)
+	var form := VBoxContainer.new()
+	form.custom_minimum_size.x = 628
+	form.add_theme_constant_override("separation", UI.S3)
+	var people := _form_row(form, s("py_players"))
+	var pr := _choices(people)
 	for k in range(PL.MIN_PLAYERS, PL.MAX_PLAYERS + 1):
-		var b := UI.button("", func(): _set_players(k), Vector2(120, 56))
+		var b := _choice(pr, s("py_players_n") % k, func(): _set_players(k))
 		b.set_meta("n", k)
-		pr.add_child(b)
 		_round_btns.append(b)
 	_name_row = GridContainer.new()
 	_name_row.columns = 2
-	_name_row.add_theme_constant_override("h_separation", 12)
-	_name_row.add_theme_constant_override("v_separation", 6)
-	_body.add_child(_name_row)
+	_name_row.add_theme_constant_override("h_separation", UI.S3)
+	_name_row.add_theme_constant_override("v_separation", UI.S2)
+	people.add_child(_name_row)
 	for i in PL.MAX_PLAYERS:
+		var seat := HBoxContainer.new()
+		seat.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		seat.add_theme_constant_override("separation", UI.S2)
+		seat.add_child(Token.new(i, 36.0))
 		var le := LineEdit.new()
 		le.max_length = 16
 		le.text = str(_names[i])
 		le.placeholder_text = s("py_name_n") % (i + 1)
 		le.custom_minimum_size = Vector2(0, 56)
 		le.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		le.add_theme_font_size_override("font_size", UI.fs(20))
+		le.add_theme_font_size_override("font_size", UI.fs(UI.T_CAPTION))
 		le.text_changed.connect(func(t: String): _names[i] = t)
-		_name_row.add_child(le)
+		seat.add_child(le)
+		_name_row.add_child(seat)
 		_edits.append(le)
-	_body.add_child(UI.label(s("py_eras"), _fsz(20, 18)))
+	var all := UI.quiet(UI.button(s("py_era_all"), _era_all, Vector2(0, 56)))
+	all.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	all.add_theme_font_size_override("font_size", UI.fs(UI.T_CAPTION))
+	var eras := _form_row(form, s("py_eras"), all)
 	for which in 2:
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 8)
-		_body.add_child(row)
-		var cap := UI.label(s("py_era_from") if which == 0 else s("py_era_to"), 18, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
-		cap.custom_minimum_size = Vector2(70, 0)
+		var row := _choices(eras)
+		var cap := UI.label(s("py_era_from") if which == 0 else s("py_era_to"), UI.T_CAPTION, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_LEFT, false)
+		cap.custom_minimum_size = Vector2(44, 0)
+		cap.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		row.add_child(cap)
-		row.add_child(UI.button("<", func(): _step_era(which, -1), Vector2(64, 56)))
-		var l := UI.label("", 20, UI.INK, HORIZONTAL_ALIGNMENT_CENTER)
-		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(l)
+		row.add_child(_step_button("back", which, -1))
+		var l := UI.heading("", UI.T_CAPTION, UI.INK)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		var well := UI.well(l)
+		well.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(well)
 		_era_lbl.append(l)
-		row.add_child(UI.button(">", func(): _step_era(which, 1), Vector2(64, 56)))
-		if which == 1:
-			row.add_child(UI.button(s("py_era_all"), func(): _era_all(), Vector2(0, 56)))
-	_body.add_child(UI.label(s("py_rounds"), _fsz(20, 18)))
-	var rr := HBoxContainer.new()
-	rr.add_theme_constant_override("separation", 10)
-	_body.add_child(rr)
+		row.add_child(_step_button("next", which, 1))
+	var rr := _choices(_form_row(form, s("py_rounds")))
 	for n: int in PL.ROUND_CHOICES:
-		var b := UI.button("", func(): _set_rounds(n), Vector2(0, 56))
+		var b := _choice(rr, s("py_rounds_btn") % n, func(): _set_rounds(n))
 		b.set_meta("rounds", n)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		rr.add_child(b)
 		_round_btns.append(b)
-	_body.add_child(UI.label(s("py_diff"), _fsz(20, 18)))
-	var dr := HBoxContainer.new()
-	dr.add_theme_constant_override("separation", 10)
-	_body.add_child(dr)
+	var dr := _choices(_form_row(form, s("py_diff")))
 	for d: String in PL.DIFFS:
-		var b := UI.button("", func(): _set_diff(d), Vector2(0, 56))
+		var b := _choice(dr, (s("py_diff_" + d) % int(PL.timer_for(d))).replace(" (", "\n("), func(): _set_diff(d))
 		b.set_meta("diff", d)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		dr.add_child(b)
 		_diff_btns.append(b)
-	_pool_lbl = UI.label("", 18, UI.INDIGO)
-	_body.add_child(_pool_lbl)
-	if Platform.show_keys():
-		_body.add_child(UI.label(s("py_keys"), 17, UI.INDIGO))
-	_start_btn = UI.primary(UI.button(s("py_start"), _begin, Vector2(300, 60)))
-	_center(_start_btn)
-	_body.add_child(_start_btn)
+	_pool_lbl = UI.label("", UI.T_CAPTION, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER)
+	form.add_child(_pool_lbl)
+	var room := MarginContainer.new()  # for focus rings and the lower edge of blocks
+	for m: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(m[0]), m[1])
+	room.add_child(form)
+	var card := Shell.intro(_body, {"steps": Shell.steps([s("py_intro")]), "keys": s("py_keys"), "extra": room, "wide": true,
+		"note": s("py_disclaimer"), "start_text": s("py_start"), "start": _begin})
+	_start_btn = card.find_child("ShellStart", true, false)
 	_refresh()
+
+
+func _step_button(kind: String, which: int, d: int) -> Button:
+	var b := UI.button_icon(kind, "", func(): _step_era(which, d), Vector2(60, 56))
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.set_meta("tip", s("py_era_from" if which == 0 else "py_era_to"))
+	return b
 
 
 func _era_all() -> void:
@@ -269,20 +385,11 @@ func _scope_ids() -> Array:
 
 func _refresh() -> void:
 	for i in _edits.size():
-		(_edits[i] as LineEdit).visible = i < _n
+		((_edits[i] as LineEdit).get_parent() as Control).visible = i < _n
 	for b: Button in _round_btns:
-		if b.has_meta("n"):
-			var k: int = b.get_meta("n")
-			b.text = ("✔ " if k == _n else "") + s("py_players_n") % k
-			b.modulate = Color.WHITE if k == _n else Color(1, 1, 1, 0.75)
-		elif b.has_meta("rounds"):
-			var r: int = b.get_meta("rounds")
-			b.text = ("✔ " if r == _rounds else "") + s("py_rounds_btn") % r
-			b.modulate = Color.WHITE if r == _rounds else Color(1, 1, 1, 0.75)
+		UI.selected(b, b.get_meta("n") == _n if b.has_meta("n") else b.get_meta("rounds") == _rounds)
 	for b: Button in _diff_btns:
-		var d: String = b.get_meta("diff")
-		b.text = ("✔ " if d == _diff else "") + s("py_diff_" + d) % int(PL.timer_for(d))
-		b.modulate = Color.WHITE if d == _diff else Color(1, 1, 1, 0.75)
+		UI.selected(b, b.get_meta("diff") == _diff)
 	if _era_lbl.size() == 2:
 		(_era_lbl[0] as Label).text = _era_name(_era_from)
 		(_era_lbl[1] as Label).text = _era_name(_era_to)
@@ -330,13 +437,6 @@ func _owner() -> int:
 	return PL.owner_of(_turn, _st["players"].size())
 
 
-func _scores_text() -> String:
-	var parts: Array = []
-	for p in _st["players"]:
-		parts.append(s("py_scores_line") % [p["name"], p["score"]])
-	return "   ".join(parts)
-
-
 func _hand_over() -> void:
 	_clear()
 	var p := _owner()
@@ -345,14 +445,15 @@ func _hand_over() -> void:
 	_hidden = []
 	_removed = -1
 	var pn := _name(p)
-	_body.add_child(UI.label(s("py_turn_no") % [_turn + 1, _total()], 18, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
-	_body.add_child(_big(s("py_get_ready") % pn, _fsz(44, 32), UI.RED))
-	_body.add_child(UI.label(s("py_hand_over") % pn, _fsz(24, 18), UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
-	_body.add_child(UI.label(s("py_scores_label"), 16, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
-	_body.add_child(_big(_scores_text(), _fsz(26, 20), UI.INK))
-	var b := UI.primary(UI.button(s("py_ready") % pn, _ask, Vector2(380, 68)))
+	_turn_lbl.text = s("py_turn_no") % [_turn + 1, _total()]
+	var vb := _sheet(820.0)
+	vb.add_child(Token.new(p, 64.0 if _compact else 120.0))
+	vb.add_child(_big(s("py_get_ready") % pn, _fsz(38, 28), UI.RED))
+	vb.add_child(UI.label(s("py_hand_over") % pn, _fsz(22, 18), UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(_score_row(p))
+	var b := UI.primary(UI.button(s("py_ready") % pn, _ask, Vector2(380, 72)))
 	_center(b)
-	_body.add_child(b)
+	vb.add_child(b)
 	_focus.call_deferred(b)
 
 
@@ -366,39 +467,32 @@ func _ask() -> void:
 	var q: Dictionary = _qs[_turn]
 	var p := _cur_p
 	var choices: Array = q["choices"]
+	var vb := _sheet(1080.0)
 	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 12)
-	_body.add_child(head)
-	_ring = Ring.new()
-	var rs := 56 if _compact else 76
-	_ring.custom_minimum_size = Vector2(rs, rs)
-	head.add_child(_ring)
+	head.add_theme_constant_override("separation", UI.S3)
+	vb.add_child(head)
+	head.add_child(Token.new(p, 48.0 if _compact else 64.0))
 	var tvb := VBoxContainer.new()
 	tvb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tvb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	tvb.add_theme_constant_override("separation", UI.S1)
 	head.add_child(tvb)
-	var who := s("py_q_head") % _name(p) if _phase == "own" else s("py_steal_head") % _name(p)
-	var hl := UI.label(who, _fsz(24, 20), UI.RED)
-	tvb.add_child(hl)
-	tvb.add_child(UI.label("%s  |  %s" % [s("py_turn_no") % [_turn + 1, _total()], s("py_kind_" + str(q["kind"]))], 16, UI.INDIGO))
-	if _phase == "own":
-		var pw := HBoxContainer.new()
-		pw.add_theme_constant_override("separation", 8)
-		head.add_child(pw)
-		_half_btn = UI.button(_power_text("half"), func(): _power("half"), Vector2(110, 56))
-		_skip_btn = UI.button(_power_text("skip"), func(): _power("skip"), Vector2(110, 56))
-		pw.add_child(_half_btn)
-		pw.add_child(_skip_btn)
-		_update_power()
-	var qr := UI.rich(Loc.both(q["q"]), _fsz(26, 20))
-	_body.add_child(qr)
+	tvb.add_child(UI.heading(s("py_q_head" if _phase == "own" else "py_steal_head") % _name(p), UI.T_H3))
+	tvb.add_child(UI.badge(s("py_kind_" + str(q["kind"])), "indigo"))
+	_ring = Ring.new()
+	var rs := 64 if _compact else 88
+	_ring.custom_minimum_size = Vector2(rs, rs)
+	_ring.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(_ring)
+	vb.add_child(UI.rich("[b]" + Loc.both(q["q"]) + "[/b]", _fsz(26, 20)))
 	var grid := GridContainer.new()
 	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 10)
-	grid.add_theme_constant_override("v_separation", 8)
-	_body.add_child(grid)
+	grid.add_theme_constant_override("h_separation", UI.S3)
+	grid.add_theme_constant_override("v_separation", UI.S3)
+	vb.add_child(grid)
 	for i in choices.size():
 		var txt := "%s.  %s" % ["ABCD"[i], _plain(choices[i]) if not _compact else Loc.pick(choices[i])]
-		var b := UI.button(txt, func(): _pick(i), Vector2(0, 56 if _compact else 64))
+		var b := UI.button(txt, func(): _pick(i), Vector2(0, 56 if _compact else 76))
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -407,6 +501,16 @@ func _ask() -> void:
 			b.disabled = true
 		grid.add_child(b)
 		_buttons.append(b)
+	if _phase == "own":
+		var pw := HBoxContainer.new()
+		pw.alignment = BoxContainer.ALIGNMENT_CENTER
+		pw.add_theme_constant_override("separation", UI.S3)
+		vb.add_child(pw)
+		_half_btn = UI.tone(UI.button(_power_text("half"), func(): _power("half"), Vector2(180, 56)), "gold")
+		_skip_btn = UI.tone(UI.button(_power_text("skip"), func(): _power("skip"), Vector2(180, 56)), "gold")
+		pw.add_child(_half_btn)
+		pw.add_child(_skip_btn)
+		_update_power()
 	_left = float(_st["timer"])
 	_active = true
 	_tick_ui()
@@ -457,8 +561,9 @@ func _power(kind: String) -> void:
 func _no_spare_skip() -> void:
 	_active = false
 	_clear()
-	_body.add_child(_big(s("py_skipped_none") % _name(_cur_p), _fsz(28, 20), UI.INDIGO))
-	_next_button()
+	var vb := _sheet(820.0)
+	vb.add_child(_big(s("py_skipped_none") % _name(_cur_p), _fsz(26, 20), UI.INDIGO))
+	_next_button(vb)
 
 
 func _tick_ui() -> void:
@@ -467,12 +572,12 @@ func _tick_ui() -> void:
 	var total := float(_st["timer"])
 	_ring.frac = clampf(_left / total, 0.0, 1.0)
 	_ring.text = s("py_seconds") % ceili(maxf(_left, 0.0))
-	_ring.color = UI.RED if _left <= 5.0 else Color("2f6f3a")
+	_ring.color = UI.RED if _left <= 5.0 else UI.GREEN
 	_ring.queue_redraw()
 
 
 func _process(delta: float) -> void:
-	if not _active:
+	if not _active or _paused:
 		return
 	_left -= delta
 	if _left <= 0.0:
@@ -483,7 +588,7 @@ func _process(delta: float) -> void:
 
 
 func _input(e: InputEvent) -> void:
-	if not _active or not (e is InputEventKey) or not e.pressed or e.echo:
+	if not _active or _paused or not (e is InputEventKey) or not e.pressed or e.echo:
 		return
 	var k := (e as InputEventKey).keycode
 	var idx := -1
@@ -507,7 +612,7 @@ func _input(e: InputEvent) -> void:
 
 ## choice = index, or -1 when the timer ran out.
 func _pick(choice: int) -> void:
-	if not _active:
+	if not _active or _paused:
 		return
 	_active = false
 	var left := maxf(_left, 0.0)
@@ -530,15 +635,17 @@ func _steal_offer() -> void:
 	Sfx.play("bad")
 	var owner := _owner()
 	var thief := PL.stealer_of(owner, _st["players"].size())
-	_body.add_child(_big(s("py_timeout") if bool(_own_res["timeout"]) else s("py_wrong"), _fsz(40, 28), UI.RED))
-	_body.add_child(UI.label(s("py_steal_offer") % [_name(owner), _name(thief)], _fsz(22, 18), UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
+	var vb := _sheet(820.0)
+	vb.add_child(_verdict(false, s("py_timeout") if bool(_own_res["timeout"]) else s("py_wrong"), owner))
+	vb.add_child(UI.label(s("py_steal_offer") % [_name(owner), _name(thief)], _fsz(22, 18), UI.INK))
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 14)
-	_body.add_child(row)
-	var go := UI.primary(UI.button(s("py_steal_go") % _name(thief), func(): _steal_go(thief), Vector2(320, 64)))
+	row.add_theme_constant_override("separation", UI.S3)
+	vb.add_child(row)
+	row.add_child(Token.new(thief, 56.0))
+	var go := UI.primary(UI.button(s("py_steal_go") % _name(thief), func(): _steal_go(thief), Vector2(320, 68)))
 	row.add_child(go)
-	row.add_child(UI.button(s("py_steal_no"), func(): _reveal({"declined": true}), Vector2(200, 64)))
+	row.add_child(UI.quiet(UI.button(s("py_steal_no"), func(): _reveal({"declined": true}), Vector2(180, 68))))
 	_focus.call_deferred(go)
 
 
@@ -549,42 +656,65 @@ func _steal_go(thief: int) -> void:
 	_ask()
 
 
+## Right or wrong in one line: marker, whose answer it was, the word, and the points under it.
+func _verdict(good: bool, word: String, p: int, detail := "") -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", UI.S3)
+	row.add_child(Token.new(p, 48.0))
+	var words := VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	words.add_theme_constant_override("separation", 0)
+	row.add_child(words)
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override("separation", UI.S2)
+	words.add_child(line)
+	line.add_child(UI.mark("ok" if good else "bad"))
+	var l := UI.heading("%s  %s" % [_name(p), word], UI.T_H3, UI.GREEN if good else UI.RED)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(l)
+	if detail != "":
+		words.add_child(UI.label(detail, UI.T_CAPTION, UI.INK))
+	return row
+
+
 func _reveal(steal: Dictionary) -> void:
 	_clear()
 	var q: Dictionary = _qs[_turn]
 	var owner := _owner()
 	var ans := int(q["answer"])
-	var own_ok := bool(_own_res.get("ok", false))
-	var lines: Array = []
-	if own_ok:
+	var lucky := -1
+	var vb := _sheet(980.0)
+	if bool(_own_res.get("ok", false)):
 		Sfx.play("good")
-		lines.append("[b][color=#3f6b3a]✔ %s[/color][/b]  %s" % [s("py_right"), _esc(_name(owner))])
-		lines.append(s("py_pts") % int(_own_res["pts"]) + "  (" + s("py_pts_detail") % [_own_res["base"], _own_res["speed"], _own_res["streak"]] + ")")
+		lucky = owner
+		vb.add_child(_verdict(true, s("py_right"), owner,
+			s("py_pts") % int(_own_res["pts"]) + "  (" + s("py_pts_detail") % [_own_res["base"], _own_res["speed"], _own_res["streak"]] + ")"))
 	else:
-		var word := s("py_timeout") if bool(_own_res.get("timeout", false)) else s("py_wrong")
-		lines.append("[b][color=#b8321f]✘ %s[/color][/b]  %s" % [word, _esc(_name(owner))])
-		lines.append(s("py_no_pts"))
+		vb.add_child(_verdict(false, s("py_timeout") if bool(_own_res.get("timeout", false)) else s("py_wrong"), owner, s("py_no_pts")))
 		if steal.has("pts") or steal.has("ok"):
-			var thief := _cur_p
 			if bool(steal["ok"]):
 				Sfx.play("good")
-				lines.append("[b][color=#3f6b3a]✔ %s[/color][/b]  %s" % [s("py_steal_pts") % int(steal["pts"]), _esc(_name(thief))])
+				lucky = _cur_p
+				vb.add_child(_verdict(true, s("py_steal_pts") % int(steal["pts"]), _cur_p))
 			else:
-				lines.append("[color=#b8321f]✘ %s[/color]  %s" % [s("py_steal_wrong"), _esc(_name(thief))])
-	_body.add_child(UI.rich("\n".join(lines), _fsz(24, 18)))
-	_body.add_child(UI.rich("[b]✔ " + _esc(s("py_correct_is") % _plain(q["choices"][ans]).replace("\n", "  ")) + "[/b]", _fsz(24, 19)))
+				vb.add_child(_verdict(false, s("py_steal_wrong"), _cur_p))
+	var truth := VBoxContainer.new()
+	truth.add_theme_constant_override("separation", UI.S2)
+	truth.add_child(UI.rich("[b]" + _esc(s("py_correct_is") % _plain(q["choices"][ans]).replace("\n", "  ")) + "[/b]", _fsz(24, 19)))
 	var ex: Variant = q.get("explain", "")
 	if not (ex is String and ex == ""):
-		_body.add_child(UI.rich(Loc.both(ex), _fsz(20, 16)))
-	_body.add_child(UI.label(_scores_text(), _fsz(20, 17), UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
-	_next_button()
+		truth.add_child(UI.rich(Loc.both(ex), _fsz(20, 18)))
+	vb.add_child(UI.card(truth, "jade"))
+	vb.add_child(_score_row(lucky))
+	_next_button(vb)
 
 
-func _next_button() -> void:
+func _next_button(vb: Control) -> void:
 	var last := _turn + 1 >= _total()
-	var nb := UI.primary(UI.button(s("py_see_podium") if last else s("py_next"), _after, Vector2(320, 60)))
+	var nb := UI.primary(UI.button(s("py_see_podium") if last else s("py_next"), _after, Vector2(320, 64)))
 	_center(nb)
-	_body.add_child(nb)
+	vb.add_child(nb)
 	_focus.call_deferred(nb)
 
 
@@ -605,53 +735,79 @@ func _finish() -> void:
 	var order := PL.standings(players)
 	var ranks := PL.ranks(players)
 	var top := int(players[order[0]]["score"])
+	var best := top > int(Save.get_v("py_best", 0))
 	Save.set_v("py_games", int(Save.get_v("py_games", 0)) + 1)
 	Save.set_v("py_best", maxi(int(Save.get_v("py_best", 0)), top))
 	Save.save()
-	_body.add_child(UI.label(s("py_podium"), 18, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
 	var winners: Array = []
 	for i in players.size():
 		if ranks[i] == 1:
 			winners.append(str(players[i]["name"]))
-	if winners.size() > 1:
-		_body.add_child(_big(s("py_tie") + "  " + " + ".join(winners), _fsz(36, 26), UI.RED))
-	else:
-		_body.add_child(_big(s("py_winner") % winners[0], _fsz(40, 28), UI.RED))
+	var head := s("py_tie") + "  " + " + ".join(winners) if winners.size() > 1 else s("py_winner") % winners[0]
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S3)
+	vb.add_child(_podium(players, order, ranks))
+	for i: int in order:
+		vb.add_child(_stat_card(players[i], i, ranks[i]))
+	Shell.finish(_body, {"won": true, "head": head, "new_best": best, "body": vb, "note": s("py_disclaimer"),
+		"buttons": [[s("py_leave"), func(): Fx.goto(str(args.get("back", "explore")), {}), "quiet"], [s("py_new_game"), _setup, ""],
+			[s("py_rematch").get_slice(" (", 0), func(): _start_game(int(_st["rounds"])), "primary"]]})
+
+
+## Steps for the players, the winner in the middle; equal ranks stand equally high.
+func _podium(players: Array, order: Array, ranks: Array) -> Control:
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 12)
-	_body.add_child(row)
-	var again := UI.primary(UI.button(s("py_rematch"), func(): _start_game(int(_st["rounds"])), Vector2(0, 56)))
-	again.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(again)
-	var ns := UI.button(s("py_new_game"), _setup, Vector2(0, 56))
-	ns.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(ns)
-	var lv := UI.button(s("py_leave"), func(): Fx.goto(str(args.get("back", "explore")), {}), Vector2(0, 56))
-	lv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(lv)
-	for pos in order.size():
+	row.add_theme_constant_override("separation", UI.S1)
+	for pos: int in [1, 0, 2, 3]:
+		if pos >= order.size():
+			continue
 		var i: int = order[pos]
-		var pl: Dictionary = players[i]
-		var vb := VBoxContainer.new()
-		vb.add_theme_constant_override("separation", 2)
-		var h := HBoxContainer.new()
 		var rank: int = ranks[i]
-		var tl := UI.label("%d. %s" % [rank, s(PL.title_key(rank))], _fsz(24, 19), UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false)
-		h.add_child(tl)
-		var nm := UI.label("  " + str(pl["name"]), _fsz(24, 19), UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
-		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var col := VBoxContainer.new()
+		col.alignment = BoxContainer.ALIGNMENT_END
+		col.custom_minimum_size.x = 148
+		col.add_theme_constant_override("separation", UI.S1)
+		row.add_child(col)
+		col.add_child(Token.new(i, 64.0 if rank == 1 else 48.0))
+		var nm := _big(str(players[i]["name"]), UI.T_CAPTION, UI.INK)
+		nm.autowrap_mode = TextServer.AUTOWRAP_OFF
 		nm.clip_text = true
-		h.add_child(nm)
-		h.add_child(UI.label(s("py_score_pts") % int(pl["score"]), _fsz(24, 19), UI.INK, HORIZONTAL_ALIGNMENT_RIGHT, false))
-		vb.add_child(h)
-		var fast := s("py_secs") % float(pl["fastest"]) if float(pl["fastest"]) >= 0.0 else s("py_fastest_none")
-		vb.add_child(UI.label(s("py_stat_line") % [PL.accuracy(pl), pl["right"], pl["asked"], fast, pl["best_streak"], pl["steals"]], _fsz(18, 15), UI.INDIGO))
-		_body.add_child(UI.panel(vb))
-	_body.add_child(UI.label(s("py_disclaimer"), 15, UI.INDIGO))
-	_focus.call_deferred(again)
+		nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		col.add_child(nm)
+		var step := PanelContainer.new()
+		step.custom_minimum_size.y = [104.0, 80.0, 60.0, 48.0][rank - 1]
+		step.add_theme_stylebox_override("panel", UI.box([UI.GOLD, UI.PAPER_SHADE, UI.PAPER_DARK, UI.PAPER_LIGHT][rank - 1], UI.INK, UI.R_S, 3, 4))
+		var num := UI.heading(str(rank), UI.T_H1 if rank < 3 else UI.T_H2, UI.INK)
+		num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		num.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		step.add_child(num)
+		col.add_child(step)
+	return row
+
+
+func _stat_card(pl: Dictionary, p: int, rank: int) -> Control:
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", UI.S3)
+	hb.add_child(Token.new(p, 40.0))
+	var vb := VBoxContainer.new()
+	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vb.add_theme_constant_override("separation", 2)
+	hb.add_child(vb)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", UI.S3)
+	vb.add_child(h)
+	var nm := UI.heading("%s · %s" % [pl["name"], s(PL.title_key(rank))], UI.T_BODY, UI.RED if rank == 1 else UI.INK)
+	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(nm)
+	var pts := UI.heading(s("py_score_pts") % int(pl["score"]), UI.T_BODY, UI.INDIGO)
+	pts.autowrap_mode = TextServer.AUTOWRAP_OFF
+	h.add_child(pts)
+	var fast := s("py_secs") % float(pl["fastest"]) if float(pl["fastest"]) >= 0.0 else s("py_fastest_none")
+	vb.add_child(UI.label(s("py_stat_line") % [PL.accuracy(pl), pl["right"], pl["asked"], fast, pl["best_streak"], pl["steals"]], UI.T_MICRO, UI.INK_SOFT))
+	return UI.card(hb, "gold" if rank == 1 else "")
 
 
 ## Platform pace hook: true while nothing animates, so the engine may redraw only on change (web: no busy loop).
 func platform_idle() -> bool:
-	return not _active
+	return not _active or _paused

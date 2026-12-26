@@ -1,7 +1,8 @@
 // Service worker of the published game. tools/make_site.py fills in FILES (name -> content hash) and writes the
 // result over Godot's own index.service.worker.js in build/site/play/.
-//  - first visit: only the small shell is stored up front; wasm and index.pck (BIG, the core) are stored as the page
-//    downloads them (site/web_shell.html starts the game only once this worker is in control: no second download).
+//  - first visit: only the small shell is stored up front. The page does not wait for this worker, so wasm and index.pck
+//    (BIG, the core) come from the network; once the game runs the page sends 'fetch-big' and they are stored from the
+//    browser's own cache (revalidated, no second download). Later visits: stored as the page asks for them.
 //  - narration packs (voice_<episode>.pck, voice.pck: LAZY) are never fetched at install: each is stored when the
 //    game asks for it (cache first, then network), so a played episode works offline and nothing else is downloaded.
 //    On an update an unchanged pack is carried over from the old cache; a changed one is dropped and fetched again

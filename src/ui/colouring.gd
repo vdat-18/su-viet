@@ -5,7 +5,15 @@ extends Control
 ## Args: back (default "minigames"), picture (id from colour_logic PICTURES).
 
 const LOGIC := preload("res://src/core/colour_logic.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 const SIDE_W := 372.0
+const HELP := [
+	{"vi": "Chọn một màu ở bên phải.", "en": "Pick a colour on the right."},
+	{"vi": "Chạm vào một phần của bức tranh để tô.", "en": "Tap a part of the picture to fill it."},
+	{"vi": "Tô nhầm thì bấm Hoàn tác.", "en": "Made a mistake? Press Undo."},
+]
+const KEYS := {"vi": "Phím: mũi tên để chọn phần tranh, Enter để tô, 1-9 và 0 để chọn màu, Ctrl+Z để hoàn tác.",
+	"en": "Keys: arrows choose a part, Enter fills it, 1-9 and 0 pick a colour, Ctrl+Z undoes."}
 
 ## picture id -> {state, history}
 static var _kept: Dictionary = {}
@@ -100,7 +108,7 @@ var _clear: Button
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("tm_title"), str(args.get("back", "minigames")))
+	var content := Shell.open(self, Loc.t("tm_title"), str(args.get("back", "minigames")), {"help": HELP, "keys": Loc.pick(KEYS)})
 	var hb := HBoxContainer.new()
 	hb.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	hb.add_theme_constant_override("separation", 18)

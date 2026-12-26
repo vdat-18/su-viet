@@ -3,11 +3,13 @@ extends Control
 ## Home = mode (easy / normal) + 5 orders + the pottery shelf. Steps: shape -> glaze + pattern -> kiln (stop the heat bar in the
 ## green zone) -> result with the "You just learned" facts. Finished vases (>= 1 star) go on the shelf (up to 12).
 ## One drawn Control per step (_draw only, redrawn on input / on the 20 Hz kiln Timer); no _process.
+## Header, plaque, order card and result card: game_shell.gd.
 ## Logic: src/core/pottery_logic.gd. Data: src/data/pottery.json (AI draft, needs a teacher's review).
 ## Save keys: pot_stars {"n_t1": 0-3, "e_t1": ...}, pot_best {same keys: score}, pot_easy (bool), pot_shelf [ {tpl, pts[12], glaze, pat, score, stars} ].
 ## Args: back (scene to return to, default "explore"), order (int: open that order directly), easy (bool).
 
 const PL := preload("res://src/core/pottery_logic.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 const TICK := 0.05
 const CLAY := Color("c98f62")
 const C_PAPER := Color(0.96, 0.9, 0.78)
@@ -333,6 +335,11 @@ var pat_id := ""
 var res: Dictionary = {}
 var _undo: Array = []
 var _body: VBoxContainer
+var _page: VBoxContainer
+var _plaque_on := true
+var _match_lbl: Label
+var _stars_lbl: Label
+var _shape_stars := 0
 var _stage: Stage
 var _timer: Timer
 var _hud: Label
@@ -351,7 +358,9 @@ var _step := "home"
 func _ready() -> void:
 	Sfx.music("story")
 	easy = bool(args["easy"]) if args.has("easy") else bool(Save.get_v("pot_easy", false))
-	var content := UI.page(self, Loc.t("pot_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("pot_title"), str(args.get("back", "explore")), {
+		"help": [Loc.t("pot_intro"), Loc.t("pot_intro2"), Loc.t("pot_fire_hint")], "on_help": _on_help})
+	_page = content
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -388,6 +397,21 @@ func _clear() -> void:
 		ch.queue_free()
 
 
+## The plaque belongs to a round; a list or a card to read has none.
+func _readouts(on: bool) -> void:
+	if on != _plaque_on:
+		_plaque_on = on
+		_page.get_meta("shell").on_card(-1 if on else 1)
+
+
+## The fire waits while the rules are open.
+func _on_help(open: bool) -> void:
+	if open:
+		_timer.stop()
+	elif _fire_on:
+		_timer.start()
+
+
 func _map(k: String) -> Dictionary:
 	var d: Variant = Save.get_v(k, {})
 	return d if d is Dictionary else {}
@@ -413,66 +437,100 @@ func _buttons_ok() -> bool:
 	return true
 
 
-func _scroll() -> VBoxContainer:
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	sc.add_child(vb)
-	return vb
-
-
 # ---- home ----------------------------------------------------------------------------------------
 
 func _show_home() -> void:
 	_clear()
 	_step = "home"
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("pot_intro"), 22, UI.INK))
-	vb.add_child(UI.label(Loc.t("pot_intro2"), 20, Color(UI.INK, 0.85)))
-	vb.add_child(UI.label(Loc.t("pot_mode"), 22, UI.INDIGO))
+	var list := VBoxContainer.new()
+	# fixed width: words that wrap by the scrollbar's coming and going would make the card resize for ever
+	list.custom_minimum_size.x = 612
+	list.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	list.add_theme_constant_override("separation", UI.S3)
 	var mrow := HBoxContainer.new()
-	mrow.add_theme_constant_override("separation", 10)
-	vb.add_child(mrow)
+	mrow.add_theme_constant_override("separation", UI.S3)
+	list.add_child(mrow)
 	for m in [true, false]:
 		var mode_easy: bool = m
-		var sel := easy == mode_easy
-		var mb := UI.button(("[x] " if sel else "[ ] ") + Loc.t("pot_mode_easy" if mode_easy else "pot_mode_normal"), func(): _set_mode(mode_easy), Vector2(0, 60))
+		var mb := UI.button(Loc.t("pot_mode_easy" if mode_easy else "pot_mode_normal"), func(): _set_mode(mode_easy), Vector2(0, 60))
 		mb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		mb.size_flags_stretch_ratio = 2.2 if mode_easy else 1.0
 		mb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		mb.modulate = Color(1.0, 0.88, 0.45) if sel else Color.WHITE
-		mrow.add_child(mb)
+		mrow.add_child(UI.selected(mb, easy == mode_easy))
 	var n := PL.count()
 	var done := 0
 	var total := 0
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", UI.S3)
+	grid.add_theme_constant_override("v_separation", UI.S3)
+	list.add_child(grid)
+	var first: Button = null
 	for i in n:
 		var st := maxi(stars_of(i, false), stars_of(i, true))
 		total += st
 		if st >= 1:
 			done += 1
-	vb.add_child(UI.label(Loc.t("pot_progress") % [done, n, total], 20, UI.INDIGO))
-	var first: Button = null
-	for i in n:
-		var t: Dictionary = PL.templates()[i]
-		var k := PL.key(i, easy)
-		var tail := (Loc.t("pot_order_stars") % [stars_of(i, easy), best_of(i, easy)]) if _map("pot_stars").has(k) else Loc.t("pot_order_new")
-		var txt := "%s  (%s)\n%s" % [Loc.t("pot_order_btn") % [i + 1, Loc.pick(t["name"])], tail, Loc.pick(t["wish"])]
-		var b := UI.button(txt, func(): open_order(i), Vector2(0, 72))
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		vb.add_child(b)
+		var b := _order_button(i)
+		grid.add_child(b)
 		if first == null:
 			first = b
 	var sb := UI.button(Loc.t("pot_shelf_btn") % [_shelf().size(), PL.SHELF_MAX], _show_shelf, Vector2(0, 60))
 	sb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_child(sb)
-	vb.add_child(UI.label(Loc.t("pot_draft"), 16, Color(UI.INK, 0.7)))
+	sb.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	(grid if n % 2 == 1 else list).add_child(UI.tone(sb, "gold"))
+	var room := MarginContainer.new()  # for the focus ring and the lower edge of the buttons
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	room.add_child(list)
+	Shell.intro(_body, {"lead": Loc.t("pot_progress") % [done, n, total], "steps": Shell.steps([Loc.t("pot_intro")]), "extra": room,
+		"wide": true, "note": Loc.t("pot_draft"), "seal": "best" if total >= n * 3 else ("good" if done >= n else "")})
 	if first:
 		first.grab_focus()
+
+
+## One order: the vase to make, its name, what the customer wants, stars won.
+func _order_button(i: int) -> Button:
+	var t: Dictionary = PL.templates()[i]
+	var played := _map("pot_stars").has(PL.key(i, easy))
+	var tail := (Loc.t("pot_order_stars") % [stars_of(i, easy), best_of(i, easy)]) if played else Loc.t("pot_order_new")
+	var b := UI.button("", func(): open_order(i), Vector2(260, 112))
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.set_meta("tip", "%s (%s)\n%s" % [Loc.t("pot_order_btn") % [i + 1, Loc.pick(t["name"])], tail, Loc.pick(t["wish"])])
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", UI.S3)
+	var pic := Control.new()
+	pic.custom_minimum_size = Vector2(72, 84)
+	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	pic.draw.connect(func(): Paint.vessel(pic, Rect2(Vector2.ZERO, pic.size), PL.tpl_pts(i), CLAY, C_INK, "", false))
+	row.add_child(pic)
+	var words := VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	words.add_theme_constant_override("separation", UI.S1)
+	row.add_child(words)
+	words.add_child(UI.heading(Loc.pick(t["name"]), UI.T_BODY, UI.INK))
+	words.add_child(UI.label(Loc.pick(t["wish"]), UI.T_MICRO, UI.INK_SOFT))
+	var won := UI.stars(stars_of(i, easy), 20.0)
+	won.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	words.add_child(won)
+	var box := MarginContainer.new()
+	UI.full(box)
+	for side: Array in [["left", 14], ["right", 14], ["top", 8], ["bottom", 12]]:
+		box.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	box.add_child(row)
+	b.add_child(box)
+	_let_through(box)
+	box.minimum_size_changed.connect(func(): b.custom_minimum_size.y = maxf(112.0, box.get_combined_minimum_size().y))
+	return b
+
+
+## The button under the words takes the press.
+func _let_through(n: Node) -> void:
+	if n is Control:
+		(n as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for c in n.get_children():
+		_let_through(c)
 
 
 func _set_mode(mode_easy: bool) -> void:
@@ -510,7 +568,8 @@ func _side() -> VBoxContainer:
 
 func _frame(head_key: String) -> void:
 	_clear()
-	_hud = UI.label(Loc.t(head_key), 20, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false)
+	_readouts(true)
+	_hud = UI.heading(Loc.t(head_key), UI.T_H3)
 	_hud_text = ""
 	_body.add_child(_hud)
 	var row := HBoxContainer.new()
@@ -524,6 +583,9 @@ func _frame(head_key: String) -> void:
 
 func _build_shape() -> void:
 	_step = "shape"
+	_match_lbl = Shell.stat(_page, "match")
+	_stars_lbl = Shell.stat(_page, "stars", "star", 36)
+	_shape_stars = 3   # only a rise from here on is cheered
 	_frame("pot_shape_head")
 	_stage.pts = pts
 	_stage.target = PL.tpl_pts(li)
@@ -596,10 +658,15 @@ func _refresh_hud() -> void:
 	if _hud == null or _step != "shape":
 		return
 	var m := current_match()
-	var t := Loc.t("pot_hud_shape") % [roundi(m), PL.shape_stars(m)]
+	var st: int = PL.shape_stars(m)
+	var t := "%d %d" % [roundi(m), st]
 	if t != _hud_text:
 		_hud_text = t
-		_hud.text = t
+		_match_lbl.text = Loc.t("pot_match_line") % roundi(m)
+		_stars_lbl.text = "%d/3" % st
+		if st > _shape_stars:
+			Shell.bump(_stars_lbl)
+		_shape_stars = st
 
 
 # ---- step 2: glaze and pattern -------------------------------------------------------------------
@@ -617,14 +684,14 @@ func to_deco() -> void:
 	side.add_child(UI.label(Loc.t("pot_glaze"), 20, UI.RED))
 	for g: Dictionary in PL.glazes():
 		var gid := str(g["id"])
-		var b := UI.button("", func(): pick_glaze(gid), Vector2(0, 56))
+		var b := UI.button(Loc.pick(g["name"]), func(): pick_glaze(gid), Vector2(0, 56))
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_glaze_btns[gid] = b
 		side.add_child(b)
 	side.add_child(UI.label(Loc.t("pot_pattern"), 20, UI.RED))
 	for p: Dictionary in PL.patterns():
 		var pid := str(p["id"])
-		var b2 := UI.button("", func(): pick_pattern(pid), Vector2(0, 56))
+		var b2 := UI.button(Loc.pick(p["name"]), func(): pick_pattern(pid), Vector2(0, 56))
 		b2.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_pat_btns[pid] = b2
 		side.add_child(b2)
@@ -656,11 +723,9 @@ func _apply_deco() -> void:
 		_stage.pat = pat_id
 		_stage.queue_redraw()
 	for k in _glaze_btns:
-		(_glaze_btns[k] as Button).text = ("[x] " if k == glaze_id else "[ ] ") + Loc.pick(PL.glaze(str(k))["name"])
-		(_glaze_btns[k] as Button).modulate = Color(1.0, 0.88, 0.45) if k == glaze_id else Color.WHITE
+		UI.selected(_glaze_btns[k], k == glaze_id)
 	for k in _pat_btns:
-		(_pat_btns[k] as Button).text = ("[x] " if k == pat_id else "[ ] ") + Loc.pick(PL.pattern(str(k))["name"])
-		(_pat_btns[k] as Button).modulate = Color(1.0, 0.88, 0.45) if k == pat_id else Color.WHITE
+		UI.selected(_pat_btns[k], k == pat_id)
 	if _hud:
 		_hud.text = Loc.t("pot_deco_head") + " · " + Loc.pick(p["note"])
 
@@ -759,63 +824,43 @@ func _finish(heat: int) -> void:
 func _show_result(new_best: bool, saved: bool) -> void:
 	_clear()
 	_step = "result"
-	var row := HBoxContainer.new()
-	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	row.add_theme_constant_override("separation", 12)
-	_body.add_child(row)
 	_stage = Stage.new()
-	_stage.custom_minimum_size = Vector2(200, 150)
+	_stage.focus_mode = Control.FOCUS_NONE
 	_stage.pts = pts
 	_stage.glow = 1.0
 	var g := PL.glaze(glaze_id)
 	_stage.body = Color(str(g["body"]))
 	_stage.ink = Color(str(g["ink"]))
 	_stage.pat = pat_id
-	row.add_child(_stage)
-	var sc := ScrollContainer.new()
-	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	row.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 8)
-	sc.add_child(vb)
+	var place: Control = _body
+	var beside := get_viewport_rect().size.x >= 1180.0   # the vase stands next to the card, or inside it when narrow
+	if beside:
+		var row := HBoxContainer.new()
+		row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		row.add_theme_constant_override("separation", UI.S5)
+		_body.add_child(row)
+		_stage.custom_minimum_size = Vector2(260, 200)
+		row.add_child(_stage)
+		place = VBoxContainer.new()
+		place.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		place.size_flags_stretch_ratio = 2.6
+		row.add_child(place)
+	else:
+		_stage.custom_minimum_size = Vector2(200, 180)
 	var st := int(res["stars"])
-	vb.add_child(UI.label(Loc.t("pot_res_%d" % st), 30, UI.GREEN if st >= 1 else UI.RED))
-	var star_row := UI.stars(st, 34.0)
-	star_row.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	vb.add_child(star_row)
-	vb.add_child(UI.label(Loc.t("pot_match_line") % roundi(float(res["match"])), 22, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("pot_q_" + str(res["quality"])), 20, UI.INK))
-	vb.add_child(UI.label(Loc.t("pot_wish_glaze_ok" if bool(res["wish_glaze"]) else "pot_wish_glaze_no"), 18, Color(UI.INK, 0.85)))
-	vb.add_child(UI.label(Loc.t("pot_wish_pat_ok" if bool(res["wish_pattern"]) else "pot_wish_pat_no"), 18, Color(UI.INK, 0.85)))
-	var line := Loc.t("pot_score") % int(res["score"]) + " · " + Loc.t("pot_best_line") % best_of(li, easy)
-	if new_best:
-		line += " · " + Loc.t("pot_new_best")
-	vb.add_child(UI.label(line, 22, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("pot_saved" if saved else "pot_not_saved"), 18, Color(UI.INK, 0.85)))
-	var learn := VBoxContainer.new()
-	learn.add_theme_constant_override("separation", 6)
-	learn.add_child(UI.label(Loc.t("pot_learned"), 24, UI.RED))
+	var learn: Array = []
 	for f: Dictionary in PL.facts(li):
-		learn.add_child(UI.label(Loc.pick(f), 20, UI.INK))
-	learn.add_child(UI.label(Loc.pick(PL.pattern(pat_id).get("note", "")), 18, Color(UI.INK, 0.85)))
-	learn.add_child(UI.label(Loc.t("pot_draft"), 15, Color(UI.INK, 0.65)))
-	vb.add_child(UI.panel(learn))
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 10)
-	_body.add_child(hb)
-	var again := UI.primary(UI.button(Loc.t("pot_again"), func(): open_order(li), Vector2(0, 56)))
-	again.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(again)
-	var sh := UI.button(Loc.t("pot_shelf_open"), _show_shelf, Vector2(0, 56))
-	sh.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(sh)
-	var ex := UI.button(Loc.t("pot_home"), _show_home, Vector2(0, 56))
-	ex.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(ex)
-	again.grab_focus()
+		learn.append(Loc.pick(f))
+	learn.append(Loc.pick(PL.pattern(pat_id).get("note", "")))
+	Shell.finish(place, {"won": st >= 1, "head": Loc.t("pot_res_%d" % st), "score": int(res["score"]), "stars": st, "new_best": new_best,
+		"best": Loc.t("pot_new_best") if new_best else Loc.t("pot_best_line") % best_of(li, easy),
+		"stats": [Loc.t("pot_match_line") % roundi(float(res["match"])), Loc.t("pot_q_" + str(res["quality"])),
+			Loc.t("pot_wish_glaze_ok" if bool(res["wish_glaze"]) else "pot_wish_glaze_no"),
+			Loc.t("pot_wish_pat_ok" if bool(res["wish_pattern"]) else "pot_wish_pat_no"),
+			Loc.t("pot_saved" if saved else "pot_not_saved")],
+		"learn_title": Loc.t("pot_learned"), "learn": learn, "body": null if beside else _stage, "note": Loc.t("pot_draft"),
+		"buttons": [[Loc.t("pot_home"), _show_home, "quiet"], [Loc.t("pot_shelf_open"), _show_shelf, ""],
+			[Loc.t("pot_again"), func(): open_order(li), "primary"]]})
 
 
 # ---- shelf ---------------------------------------------------------------------------------------
@@ -823,6 +868,7 @@ func _show_result(new_best: bool, saved: bool) -> void:
 func _show_shelf() -> void:
 	_clear()
 	_step = "shelf"
+	_readouts(false)
 	var items := _shelf()
 	_body.add_child(UI.label(Loc.t("pot_shelf_title"), 26, UI.RED))
 	if items.is_empty():

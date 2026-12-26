@@ -5,7 +5,9 @@ extends SceneTree
 ## to it (headless keeps a 64x64 window whatever --resolution says). Under 500 px high, text starts at the phone default.
 ## cfg: vi | en | bi | big | lowfx  (language / bilingual / big_text / low_fx).
 ## A case can name a setup method: it brings the opened route to the wanted state (a wave under way, a panel over the
-## battle) and returns the node to audit. Names: run_play, run_tide, panel_cards, panel_risk, panel_quiz, panel_quiz_done.
+## battle) and returns the node to audit. Names: run_play, run_tide, panel_cards, panel_risk, panel_quiz, panel_quiz_done,
+## story_ribbon, story_badge, story_card_badge, story_long, blitz_play, blitz_end, match_three_play, match_three_end,
+## spotdiff_won. A story case has a fifth item, the beat to show.
 ## Output lines (stdout, parsed by smoke_ui.sh):  UIW|<kind>|<route>|<detail>
 ##   kinds: OFFSCREEN CLIPPED RAWKEY BBCODE SMALLTARGET NOFOCUS UNREACHABLE NOKEYS MOUSEONLY BACK VIETTEXT OPENED
 ## Nothing in src/ is edited: raw keys are found by scanning visible text, not by hooking _loc.
@@ -98,12 +100,17 @@ func _cases() -> Array:
 	var ep1: String = str(eps[0]["id"]) if eps.size() > 0 else "ep01_hongbang"
 	var ep2: String = str(eps[1]["id"]) if eps.size() > 1 else ep1
 	var b := {"back": "settings"}
+	var long := _longest_beat()
 	var c: Array = [
 		["menu", {}, ""],
 		["timeline", {}, ""],
 		["journey", {}, ""],
 		["story", {"episode": ep1, "beats": "intro", "then": "run"}, "intro"],
 		["story", {"beats": "prologue", "then": "timeline"}, "prologue"],
+		["story", {"episode": LAND_EP, "beats": "intro", "then": "run"}, "ribbon", "_set_beat", 0],
+		["story", {"episode": "ep04_haibatrung", "beats": "outro", "then": "timeline"}, "badge", "_set_beat", -1],  # labelled by the beat
+		["story", {"episode": "ep04_haibatrung", "beats": "outro", "then": "timeline"}, "card_badge", "_set_beat", 0],  # by its card
+		["story", {"episode": long[0], "beats": long[1], "then": "run"}, "long", "_set_beat", long[2]],
 		["run", {"episode": ep1}, "brief"],
 		["run", {"episode": ep2, "short": true, "back": "settings"}, "short"],
 		["run", _battle(LAND_EP), "play", "_set_play"],
@@ -120,6 +127,14 @@ func _cases() -> Array:
 		["codex", b.duplicate(), ""],
 		["tutor", b.duplicate(), ""],
 		["settings", {"back": "menu"}, ""],
+		["settings", {"back": "menu", "tab": "text"}, "text"],
+		["settings", {"back": "menu", "tab": "sound"}, "sound"],
+		["settings", {"back": "menu", "tab": "play"}, "play"],
+		["settings", {"back": "menu", "tab": "see"}, "see"],
+		["settings", {"back": "menu", "tab": "save"}, "save"],
+		["settings", {"back": "menu", "tab": "adult"}, "adult"],
+		["access_panel", b.duplicate(), ""],
+		["keymap", b.duplicate(), ""],
 		["teacher", {}, "pin"],
 		["teacher", {"ok": true}, "ok"],
 		["shop", {}, ""],
@@ -134,6 +149,10 @@ func _cases() -> Array:
 		["explore", {"back": "settings", "find": "tr"}, "find"],
 		["daily", b.duplicate(), ""],
 		["album", b.duplicate(), ""],
+		["album", {"back": "settings", "tab": "badges"}, "badges"],
+		["mastery", b.duplicate(), ""],
+		["mastery", {"back": "settings", "tab": "weapons"}, "weapons"],
+		["vo_duong", b.duplicate(), ""],
 		["vnmap", b.duplicate(), ""],
 		["minigames", b.duplicate(), ""],
 		["minigames", {"back": "settings", "game": "who"}, "who"],
@@ -149,6 +168,14 @@ func _cases() -> Array:
 		["minigames2", b.duplicate(), ""],
 		["minigames2", {"back": "settings", "game": "cause"}, "cause"],
 		["minigames2", {"back": "settings", "game": "era"}, "era"],
+		["blitz", b.duplicate(), "auto"],
+		["blitz", b.duplicate(), "play", "_set_blitz_play"],
+		["blitz", b.duplicate(), "end", "_set_blitz_end"],
+		["match_three", b.duplicate(), "auto"],
+		["match_three", {"back": "settings", "level": 5, "fast": true}, "play"],
+		["match_three", {"back": "settings", "level": 5, "fast": true}, "end", "_set_match_end"],
+		["spotdiff", b.duplicate(), "auto"],
+		["spotdiff", {"back": "settings", "seed": 3}, "won", "_set_spot_won"],
 	]
 	# every SCENES route must be covered (catches routes added later)
 	var have := {}
@@ -158,6 +185,71 @@ func _cases() -> Array:
 		if not have.has(k):
 			c.append([k, b.duplicate(), "auto"])
 	return c
+
+
+## [episode, "intro" or "outro", beat] with the most text in the two languages together.
+func _longest_beat() -> Array:
+	var best := ["", "intro", 0]
+	var most := 0
+	for ep: Dictionary in _data.episodes:
+		for part: String in ["intro", "outro"]:
+			var beats: Array = ep.get(part, [])
+			for i in beats.size():
+				var words: Dictionary = beats[i].get("text", {})
+				var n := str(words.get("vi", "")).length() + str(words.get("en", "")).length()
+				if n > most:
+					most = n
+					best = [str(ep["id"]), part, i]
+	return best
+
+
+## One beat with the scroll open and every letter written.
+func _set_beat(beat: int) -> Node:
+	var s: Node = main.current
+	s._show(posmod(beat, s._beats.size()))
+	await create_timer(1.0).timeout  # the unroll
+	s._snap_sheet()
+	if s._text.visible_characters < s._full_chars:
+		s._finish_line()
+	await create_timer(0.3).timeout
+	return s
+
+
+## A question on the table, the clock standing still so the shot is the same each time.
+func _set_blitz_play() -> Node:
+	var g: Node = main.current
+	g._start()
+	g._paused = true
+	await create_timer(0.5).timeout
+	return g
+
+
+func _set_blitz_end() -> Node:
+	var g: Node = main.current
+	g._start()
+	for right: bool in [true, true, false]:
+		var at: int = (g._opts as Array).find(int(g._cur["answer"]))
+		g._answer(at if right else 1 - at)
+	g._end()
+	await create_timer(1.4).timeout  # stars, score and seal
+	return g
+
+
+func _set_match_end() -> Node:
+	var g: Node = main.current
+	g.s["won"] = true
+	g.s["finished"] = true
+	g._finish()
+	await create_timer(1.4).timeout
+	return g
+
+
+func _set_spot_won() -> Node:
+	var g: Node = main.current
+	for i in g._spots.size():
+		g.tap(g._centre(i))
+	await create_timer(1.0).timeout
+	return g
 
 
 func _battle(episode: String) -> Dictionary:
@@ -271,7 +363,7 @@ func _run() -> void:
 		print("UIW|OPENED|%s|%s" % [name, main.current.get_script().resource_path])
 		var scr: Node = main.current
 		if cs.size() > 3:
-			scr = await call(cs[3])
+			scr = await callv(cs[3], cs.slice(4))
 			await _wait(4)
 		_audit(name, scr)
 		if shots:

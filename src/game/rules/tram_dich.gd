@@ -126,23 +126,23 @@ func draw_world(c: Node2D) -> void:
 		else:
 			DrawKit.circle_line(c, p, OPEN_R, Color(UI.PAPER, 0.35 + 0.3 * pulse), 4.0, 48)
 			if float(s["prog"]) > 0.0:
-				c.draw_arc(p, OPEN_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * float(s["prog"]) / OPEN_TIME, 40, UI.GREEN, 8.0)
+				DrawKit.arc(c, p, OPEN_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * float(s["prog"]) / OPEN_TIME, 40, UI.GREEN, 8.0)
 		_station(c, p, on)
 
 
 func _station(c: Node2D, p: Vector2, on: bool) -> void:
 	# a small post house with a flag
-	c.draw_rect(Rect2(p + Vector2(-38, -10), Vector2(76, 40)), INK, true)
-	c.draw_rect(Rect2(p + Vector2(-34, -6), Vector2(68, 32)), Color("a8743c"), true)
+	DrawKit.rect(c, Rect2(p + Vector2(-38, -10), Vector2(76, 40)), INK, true)
+	DrawKit.rect(c, Rect2(p + Vector2(-34, -6), Vector2(68, 32)), Color("a8743c"), true)
 	var roof := PackedVector2Array([p + Vector2(-48, -8), p + Vector2(48, -8), p + Vector2(0, -42)])
-	c.draw_colored_polygon(roof, Color("5a3a1e"))
-	c.draw_polyline(PackedVector2Array([roof[0], roof[1], roof[2], roof[0]]), INK, 3.0)
-	c.draw_line(p + Vector2(46, 30), p + Vector2(46, -50), INK, 6.0)
+	DrawKit.poly(c, roof, Color("5a3a1e"))
+	DrawKit.pline(c, PackedVector2Array([roof[0], roof[1], roof[2], roof[0]]), INK, 3.0)
+	DrawKit.line(c, p + Vector2(46, 30), p + Vector2(46, -50), INK, 6.0)
 	var top := p + Vector2(46, -50)
 	var wave := sin(_t * 5.0 + p.x) * 4.0
 	var cloth := PackedVector2Array([top, top + Vector2(34, 7 + wave), top + Vector2(0, 22)])
-	c.draw_colored_polygon(cloth, UI.GREEN if on else UI.RED)
-	c.draw_polyline(PackedVector2Array([cloth[0], cloth[1], cloth[2], cloth[0]]), INK, 2.0)
+	DrawKit.poly(c, cloth, UI.GREEN if on else UI.RED)
+	DrawKit.pline(c, PackedVector2Array([cloth[0], cloth[1], cloth[2], cloth[0]]), INK, 2.0)
 	var title := _s("tdi_name")
 	var f: Font = UI.FONT_STRONG
 	var at := p + Vector2(-150, 62)
@@ -150,7 +150,7 @@ func _station(c: Node2D, p: Vector2, on: bool) -> void:
 	c.draw_string(f, at, title, HORIZONTAL_ALIGNMENT_CENTER, 300.0, 22, UI.PAPER)
 
 
-func draw_overlay(o: Node2D) -> void:
+func draw_near(o: Node2D) -> void:
 	if run.player == null:
 		return
 	var g := bot_goal()
@@ -161,5 +161,5 @@ func draw_overlay(o: Node2D) -> void:
 		var dir: Vector2 = (g - pp).normalized()
 		var base: Vector2 = pp + dir * 78.0
 		var tri := PackedVector2Array([base + dir * 22.0, base + dir.orthogonal() * 13.0, base - dir.orthogonal() * 13.0])
-		o.draw_colored_polygon(tri, Color(UI.GOLD, 0.9))
-		o.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), INK, 2.5)
+		DrawKit.poly(o, tri, Color(UI.GOLD, 0.9))
+		DrawKit.pline(o, PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), INK, 2.5)

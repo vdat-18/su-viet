@@ -17,6 +17,7 @@ const DATA_PATH := "res://src/data/festival.json"
 const PCOL: Array[Color] = [Color("b8321f"), Color("2b3a67")]
 const WATER := Color("5d8fb8")
 const GRASS := Color("9bb868")
+const Shell := preload("res://src/ui/game_shell.gd")
 const SKY := Color("bfdcea")
 const EARTH := Color("b98f55")
 const AI_ORDER: Array[String] = ["easy", "medium", "hard"]
@@ -45,7 +46,8 @@ var _axis: Array = [{}, {}]
 var _fx: Array = [{"t": "", "left": 0}, {"t": "", "left": 0}]
 var _prev: Dictionary = {}    # counters of the last tick, to play sounds on changes
 var _canvas: Control
-var _status_text := ""
+var _help: Array = []         # steps of the help sheet; the shell keeps this very array
+var _help_paused := false     # the help sheet stopped the round
 var _pause_btn: Button
 var _rng := RandomNumberGenerator.new()
 
@@ -55,13 +57,29 @@ func _ready() -> void:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
 	if parsed is Dictionary:
 		_data = parsed
-	_body = UI.page(self, Loc.t("hl_title"), str(args.get("back", "minigames")))
+	_set_help(Shell.steps([Loc.t("hl_intro")]))
+	_body = Shell.open(self, Loc.t("hl_title"), str(args.get("back", "minigames")),
+		{"help": _help, "keys": Loc.t("hl_keys_all"), "on_help": _on_help})
 	_show_home()
 
 
-func _focus(b: Control) -> void:
-	if is_instance_valid(b) and b.is_inside_tree():
-		b.grab_focus()
+## The help sheet tells about the game on screen.
+func _set_help(steps: Array) -> void:
+	_help.assign(steps)
+
+
+## Nothing moves while the rules are open, and no key stays held down behind them.
+func _on_help(open: bool) -> void:
+	if open and _scr == S.PLAY and not _paused:
+		_toggle_pause()
+		_help_paused = true
+	elif not open and _help_paused:
+		_help_paused = false
+		if _paused:
+			_toggle_pause()
+	_held = [{}, {}]
+	_edge = [{}, {}]
+	_axis = [{}, {}]
 
 
 func _g(game: String) -> Dictionary:
@@ -89,36 +107,22 @@ func _clear() -> void:
 	_pause_btn = null
 
 
-func _note_labels(into: Control) -> void:
-	for key: String in ["hl_note_num", "hl_note_draft"]:
-		var l := UI.label(Loc.t(key), 16, UI.INK)
-		into.add_child(l)
-
-
 # ================================================================ home
 
 func _show_home() -> void:
 	_scr = S.HOME
 	_clear()
 	_in_tour = false
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(scroll)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	scroll.add_child(vb)
-	vb.add_child(UI.label(Loc.t("hl_intro"), 20, UI.INK))
+	_set_help(Shell.steps([Loc.t("hl_intro")]))
+	var steps := Shell.steps([Loc.t("hl_intro")])
 	if not bool(Save.get_v("hl_seen", false)):
-		vb.add_child(UI.label(Loc.t("hl_first"), 19, UI.RED))
-	_note_labels(vb)
+		steps.append(Loc.t("hl_first"))
 
-	var opts := HFlowContainer.new()
-	opts.add_theme_constant_override("h_separation", 12)
-	opts.add_theme_constant_override("v_separation", 8)
-	vb.add_child(opts)
-	var light_b := UI.button("", func() -> void: pass, Vector2(210, 56))
+	var aside := VBoxContainer.new()
+	aside.add_theme_constant_override("separation", UI.S3)
+	var tours := int(Save.get_v("hl_tours", 0))
+	aside.add_child(UI.label(Loc.t("hl_tour_stat") % [tours, int(Save.get_v("hl_tour_best", 0))], UI.T_CAPTION, UI.INDIGO))
+	var light_b := UI.button("", func() -> void: pass, Vector2(0, 56))
 	light_b.toggle_mode = true
 	light_b.button_pressed = _light()
 	light_b.text = Loc.t("hl_light_on") if _light() else Loc.t("hl_light_off")
@@ -126,8 +130,8 @@ func _show_home() -> void:
 		Save.set_v("hl_light", on)
 		Save.save()
 		light_b.text = Loc.t("hl_light_on") if on else Loc.t("hl_light_off"))
-	opts.add_child(light_b)
-	var ai_b := UI.button("", func() -> void: pass, Vector2(210, 56))
+	aside.add_child(light_b)
+	var ai_b := UI.button("", func() -> void: pass, Vector2(0, 56))
 	ai_b.text = Loc.t("hl_ai_" + str(Save.get_v("hl_ai", "medium")))
 	ai_b.pressed.connect(func() -> void:
 		var i := AI_ORDER.find(str(Save.get_v("hl_ai", "medium")))
@@ -135,8 +139,8 @@ func _show_home() -> void:
 		Save.set_v("hl_ai", nxt)
 		Save.save()
 		ai_b.text = Loc.t("hl_ai_" + nxt))
-	opts.add_child(ai_b)
-	var rounds_b := UI.button("", func() -> void: pass, Vector2(210, 56))
+	aside.add_child(ai_b)
+	var rounds_b := UI.button("", func() -> void: pass, Vector2(0, 56))
 	rounds_b.text = Loc.t("hl_rounds") % int(Save.get_v("hl_rounds", 3))
 	rounds_b.pressed.connect(func() -> void:
 		var r := int(Save.get_v("hl_rounds", 3))
@@ -144,21 +148,29 @@ func _show_home() -> void:
 		Save.set_v("hl_rounds", r)
 		Save.save()
 		rounds_b.text = Loc.t("hl_rounds") % r)
-	opts.add_child(rounds_b)
+	aside.add_child(rounds_b)
 
-	var tour_row := HFlowContainer.new()
-	tour_row.add_theme_constant_override("h_separation", 12)
-	tour_row.add_theme_constant_override("v_separation", 8)
-	vb.add_child(tour_row)
-	tour_row.add_child(UI.primary(UI.button(Loc.t("hl_tour_ai"), _start_tour.bind("ai"), Vector2(280, 60))))
-	tour_row.add_child(UI.primary(UI.button(Loc.t("hl_tour_two"), _start_tour.bind("two"), Vector2(280, 60))))
-	var tours := int(Save.get_v("hl_tours", 0))
-	vb.add_child(UI.label(Loc.t("hl_tour_stat") % [tours, int(Save.get_v("hl_tour_best", 0))], 17, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("hl_keys_all") if _show_keys() else Loc.t("hl_touch_all"), 17, UI.INK))
-
+	var games := VBoxContainer.new()
+	games.custom_minimum_size.x = 600
+	games.add_theme_constant_override("separation", UI.S3)
+	var tour_row := HBoxContainer.new()
+	tour_row.add_theme_constant_override("separation", UI.S3)
+	games.add_child(tour_row)
+	for it: Array in [["hl_tour_ai", "ai"], ["hl_tour_two", "two"]]:
+		var tb := UI.button(Loc.t(it[0]), _start_tour.bind(it[1]), Vector2(200, 64))
+		tb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		tour_row.add_child(UI.primary(tb) if it[1] == "ai" else tb)
 	for g: String in Logic.GAMES:
-		vb.add_child(_game_card(g))
-	vb.add_child(UI.label(Loc.t("hl_scoreboard_note"), 16, UI.INK))
+		games.add_child(_game_card(g))
+	var room := MarginContainer.new()  # for the second plate of the cards
+	room.add_theme_constant_override("margin_left", UI.S2)
+	room.add_theme_constant_override("margin_top", UI.S2)
+	room.add_theme_constant_override("margin_right", UI.S2)
+	room.add_theme_constant_override("margin_bottom", UI.S2)
+	room.add_child(games)
+	Shell.intro(_body, {"lead": Loc.t("hl_title"), "steps": steps, "aside": aside, "extra": room, "wide": true,
+		"note": "\n".join([Loc.t("hl_note_num"), Loc.t("hl_note_draft"), Loc.t("hl_scoreboard_note")])})
 
 
 func _show_keys() -> bool:
@@ -166,11 +178,9 @@ func _show_keys() -> bool:
 
 
 func _game_card(g: String) -> Control:
-	var panel := PanelContainer.new()
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 6)
-	panel.add_child(vb)
-	vb.add_child(UI.label(_gt(g, "name"), 28, UI.RED))
+	vb.add_child(UI.heading(_gt(g, "name"), UI.T_H2))
 	vb.add_child(UI.label(_gt(g, "blurb"), 19, UI.INK))
 	var bkey := "hl_best_light" if _light() else "hl_best"
 	var best := int((Save.get_v(bkey, {}) as Dictionary).get(g, 0))
@@ -181,11 +191,11 @@ func _game_card(g: String) -> Control:
 	row.add_theme_constant_override("h_separation", 10)
 	row.add_theme_constant_override("v_separation", 8)
 	vb.add_child(row)
-	row.add_child(UI.button(Loc.t("hl_practice"), _open.bind(g, "practice"), Vector2(150, 56)))
-	row.add_child(UI.primary(UI.button(Loc.t("hl_play_ai"), _open.bind(g, "ai"), Vector2(180, 56))))
-	row.add_child(UI.button(Loc.t("hl_play_two"), _open.bind(g, "two"), Vector2(150, 56)))
-	row.add_child(UI.button(Loc.t("hl_about"), _show_culture.bind(g), Vector2(180, 56)))
-	return panel
+	row.add_child(UI.button(Loc.t("hl_practice"), _open.bind(g, "practice"), Vector2(110, 56)))
+	row.add_child(UI.tone(UI.button(Loc.t("hl_play_ai"), _open.bind(g, "ai"), Vector2(120, 56)), "gold"))
+	row.add_child(UI.button(Loc.t("hl_play_two"), _open.bind(g, "two"), Vector2(90, 56)))
+	row.add_child(UI.quiet(UI.button(Loc.t("hl_about"), _show_culture.bind(g), Vector2(120, 56))))
+	return UI.card(vb)
 
 
 func _open(g: String, mode: String) -> void:
@@ -229,38 +239,26 @@ func _controls_text() -> String:
 func _show_howto() -> void:
 	_scr = S.HOWTO
 	_clear()
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(scroll)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	scroll.add_child(vb)
-	vb.add_child(UI.label(_gt(_game, "name"), 32, UI.RED))
-	var head := Loc.t("hl_mode_" + _mode)
+	var steps := Shell.steps([_gt(_game, "howto")])
+	steps.append(Loc.t("hl_tip") + " " + _gt(_game, "tip"))
+	if not _show_keys():
+		steps.append_array(Array(_controls_text().split("\n")) if _mode == "two" else [Loc.t("hl_touch_hint")])
+	_set_help(steps)
+	var aside := VBoxContainer.new()
+	aside.add_theme_constant_override("separation", UI.S2)
+	aside.add_child(UI.heading(Loc.t("hl_mode_" + _mode), UI.T_H3, UI.INDIGO))
 	if _in_tour:
-		head += "  -  " + Loc.t("hl_tour_step") % [Logic.GAMES.size() - _tour.size(), Logic.GAMES.size()]
-	vb.add_child(UI.label(head, 20, UI.INDIGO))
-	vb.add_child(UI.label(_gt(_game, "howto"), 21, UI.INK))
-	vb.add_child(UI.label(Loc.t("hl_tip") + " " + _gt(_game, "tip"), 19, UI.GREEN))
-	if _show_keys() or _mode == "two":
-		vb.add_child(UI.label(_controls_text(), 18, UI.INK))
-	else:
-		vb.add_child(UI.label(Loc.t("hl_touch_hint"), 18, UI.INK))
+		aside.add_child(UI.badge(Loc.t("hl_tour_step") % [Logic.GAMES.size() - _tour.size(), Logic.GAMES.size()], "gold"))
 	if _mode == "ai":
-		vb.add_child(UI.label(Loc.t("hl_vs_ai") % Loc.t("hl_ai_" + str(Save.get_v("hl_ai", "medium"))), 18, UI.INK))
+		aside.add_child(UI.label(Loc.t("hl_vs_ai") % Loc.t("hl_ai_" + str(Save.get_v("hl_ai", "medium"))), UI.T_CAPTION, UI.INK))
 	if _light():
-		vb.add_child(UI.label(Loc.t("hl_light_note"), 18, UI.INK))
-	var row := HFlowContainer.new()
-	row.add_theme_constant_override("h_separation", 10)
-	row.add_theme_constant_override("v_separation", 8)
-	vb.add_child(row)
-	var go := UI.primary(UI.button(Loc.t("hl_start"), _begin, Vector2(220, 60)))
-	row.add_child(go)
-	row.add_child(UI.button(Loc.t("hl_about"), _show_culture.bind(_game), Vector2(200, 56)))
-	row.add_child(UI.button(Loc.t("hl_to_home"), _show_home, Vector2(200, 56)))
-	_focus.call_deferred(go)
+		aside.add_child(UI.label(Loc.t("hl_light_note"), UI.T_CAPTION, UI.INK))
+	var more := VBoxContainer.new()
+	more.add_theme_constant_override("separation", UI.S3)
+	more.add_child(UI.button(Loc.t("hl_about"), _show_culture.bind(_game), Vector2(0, 56)))
+	more.add_child(UI.quiet(UI.button(Loc.t("hl_to_home"), _show_home, Vector2(0, 56))))
+	Shell.intro(_body, {"lead": _gt(_game, "name"), "steps": steps, "keys": _controls_text(), "aside": aside, "extra": more,
+		"wide": true, "start_text": Loc.t("hl_start"), "start": _begin})
 
 
 # ================================================================ culture card
@@ -269,31 +267,22 @@ func _show_culture(g: String) -> void:
 	_scr = S.CULTURE
 	_clear()
 	var c: Dictionary = (_g(g).get("culture", {}) as Dictionary)
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(scroll)
 	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 10)
-	scroll.add_child(vb)
-	vb.add_child(UI.label(_gt(g, "name"), 28, UI.RED))
-	vb.add_child(UI.label(Loc.pick(c.get("title", "")), 22, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("hl_kind_" + str(c.get("kind", "tradition"))), 17, UI.GREEN))
-	vb.add_child(UI.label(Loc.pick(c.get("body", "")), 19, UI.INK))
-	vb.add_child(UI.label(Loc.t("hl_region") + " " + Loc.pick(c.get("region", "")), 18, UI.INK))
-	vb.add_child(UI.label(Loc.pick(c.get("note", "")), 17, UI.INK))
-	vb.add_child(UI.label(Loc.t("hl_sources"), 18, UI.RED))
+	vb.add_child(UI.heading(Loc.pick(c.get("title", "")), UI.T_H3, UI.INDIGO))
+	vb.add_child(UI.label(Loc.t("hl_kind_" + str(c.get("kind", "tradition"))), UI.T_CAPTION, UI.GREEN))
+	vb.add_child(UI.label(Loc.pick(c.get("body", "")), 20, UI.INK))
+	vb.add_child(UI.label(Loc.t("hl_region") + " " + Loc.pick(c.get("region", "")), UI.T_CAPTION, UI.INK))
+	vb.add_child(UI.label(Loc.pick(c.get("note", "")), UI.T_CAPTION, UI.INK))
+	vb.add_child(UI.label(Loc.t("hl_sources"), UI.T_CAPTION, UI.RED))
 	for s: Variant in c.get("sources", []):
 		if s is Dictionary:
-			vb.add_child(UI.label("- %s\n  %s" % [str(s.get("name", "")), str(s.get("url", ""))], 15, UI.INK))
+			var l := UI.label("- %s\n  %s" % [str(s.get("name", "")), str(s.get("url", ""))], 15, UI.INK)
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # long addresses break inside
+			vb.add_child(l)
 	vb.add_child(UI.label(Loc.t("hl_note_draft"), 16, UI.RED))
-	var row := HFlowContainer.new()
-	row.add_theme_constant_override("h_separation", 10)
-	vb.add_child(row)
-	var back := UI.primary(UI.button(Loc.t("hl_back_games"), _show_home, Vector2(240, 56)))
-	row.add_child(back)
-	_focus.call_deferred(back)
+	Shell.intro(_body, {"lead": _gt(g, "name"), "body": vb,
+		"start_text": Loc.t("hl_back_games"), "start": _show_home})
 
 
 # ================================================================ playing
@@ -322,6 +311,7 @@ func _start_round() -> void:
 	_count = Logic.HZ * 3
 	_acc = 0.0
 	_paused = false
+	_help_paused = false
 	_held = [{}, {}]
 	_edge = [{}, {}]
 	_axis = [{}, {}]
@@ -533,7 +523,6 @@ func _tick() -> void:
 	for p in 2:
 		if int(_fx[p]["left"]) > 0:
 			_fx[p]["left"] = int(_fx[p]["left"]) - 1
-	_update_status()
 	if bool(_st["done"]):
 		_finish_round()
 
@@ -589,12 +578,17 @@ func _events() -> void:
 	_snapshot()
 
 
+## The header's readouts. Practice has no rounds and no wins.
 func _update_status() -> void:
-	var s := Loc.t("hl_status_game") % _gt(_game, "name")
-	if _mode != "practice":
-		s += "   " + Loc.t("hl_status_round") % [int(_match.get("played", 0)) + 1, int(_match.get("rounds", 1))]
-		s += "   " + Loc.t("hl_status_wins") % [int(_match["wins"][0]), int(_match["wins"][1])]
-	_status_text = s
+	var solo := _mode == "practice"
+	var a := Shell.stat(_body, "wins", "star")
+	var b := Shell.stat(_body, "round")
+	var wins := Loc.t("hl_practice") if solo else Loc.t("hl_status_wins") % [int(_match["wins"][0]), int(_match["wins"][1])]
+	var round_text := _gt(_game, "name") if solo else Loc.t("hl_status_round") % [int(_match.get("played", 0)) + 1, int(_match.get("rounds", 1))]
+	if a.text != wins:
+		a.text = wins
+	if b.text != round_text:
+		b.text = round_text
 
 
 # ================================================================ round / match flow
@@ -637,40 +631,28 @@ func _name_of(p: int) -> String:
 func _show_round_result(res: Dictionary, match_w: int) -> void:
 	_scr = S.ROUND
 	_clear()
-	var vb := VBoxContainer.new()
-	vb.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 12)
-	_body.add_child(vb)
-	vb.add_child(UI.label(_gt(_game, "name"), 28, UI.RED))
 	var w: int = res["winner"]
 	var head := Loc.t("hl_draw") if w < 0 else (Loc.t("hl_round_win") % _name_of(w))
+	var stats: Array = [_score_text(res)]
+	var buttons: Array = []
 	if _mode == "practice":
 		head = Loc.t("hl_practice_done")
-	vb.add_child(UI.label(head, 30, UI.INDIGO))
-	vb.add_child(UI.label(_score_text(res), 24, UI.INK))
-	if _mode == "practice":
-		vb.add_child(UI.label(Loc.t("hl_practice_note"), 18, UI.INK))
+		stats.append(Loc.t("hl_practice_note"))
+		buttons = [[Loc.t("hl_to_home"), _show_home, "quiet"], [Loc.t("hl_about"), _show_culture.bind(_game), ""], [Loc.t("hl_again"), _begin, "primary"]]
 	else:
-		vb.add_child(UI.label(Loc.t("hl_match_now") % [_name_of(0), _match["wins"][0], _match["wins"][1], _name_of(1)], 20, UI.INK))
-	vb.add_child(UI.label(Loc.t("hl_note_num"), 15, UI.INK))
-	var row := HFlowContainer.new()
-	row.add_theme_constant_override("h_separation", 10)
-	row.add_theme_constant_override("v_separation", 8)
-	vb.add_child(row)
-	var first: Button
-	if _mode == "practice":
-		first = UI.primary(UI.button(Loc.t("hl_again"), _begin, Vector2(220, 60)))
-		row.add_child(first)
-		row.add_child(UI.button(Loc.t("hl_about"), _show_culture.bind(_game), Vector2(200, 56)))
-		row.add_child(UI.button(Loc.t("hl_to_home"), _show_home, Vector2(200, 56)))
-	elif match_w == -1:
-		first = UI.primary(UI.button(Loc.t("hl_next_round"), _start_round, Vector2(240, 60)))
-		row.add_child(first)
-		row.add_child(UI.button(Loc.t("hl_to_home"), _show_home, Vector2(200, 56)))
-	else:
-		first = UI.primary(UI.button(Loc.t("hl_see_match"), _show_match_end.bind(match_w), Vector2(240, 60)))
-		row.add_child(first)
-	_focus.call_deferred(first)
+		stats.append(_match_line(_match["wins"]))
+		if match_w == -1:
+			buttons = [[Loc.t("hl_to_home"), _show_home, "quiet"], [Loc.t("hl_next_round"), _start_round, "primary"]]
+		else:
+			buttons = [[Loc.t("hl_see_match"), _show_match_end.bind(match_w), "primary"]]
+	Shell.finish(_body, {"won": _mode == "practice" or w == 0 or (w == 1 and _mode == "two"), "head": "%s: %s" % [_gt(_game, "name"), head],
+		"seal": "", "score": roundi(float(res["scores"][0]) / Logic.HZ) if _game == "tha_dieu" else int(res["scores"][0]),
+		"score_fmt": "%d s" if _game == "tha_dieu" else "%d", "stats": stats, "note": Loc.t("hl_note_num"), "buttons": buttons})
+
+
+## "You 2 - 1 Computer"
+func _match_line(wins: Array) -> String:
+	return Loc.t("hl_match_now") % [_name_of(0), wins[0], wins[1], _name_of(1)]
 
 
 func _show_match_end(match_w: int) -> void:
@@ -695,51 +677,28 @@ func _show_match_end(match_w: int) -> void:
 		Save.save()
 	if _in_tour and (match_w == 0 or match_w == 1):
 		_tour_wins[match_w] = int(_tour_wins[match_w]) + 1
-	var vb := VBoxContainer.new()
-	vb.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 12)
-	_body.add_child(vb)
-	vb.add_child(UI.label(_gt(_game, "name"), 28, UI.RED))
 	var head := Loc.t("hl_match_shared") if match_w == 2 else (Loc.t("hl_match_win") % _name_of(match_w))
-	vb.add_child(UI.label(head, 32, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("hl_match_now") % [_name_of(0), _match["wins"][0], _match["wins"][1], _name_of(1)], 22, UI.INK))
-	var row := HFlowContainer.new()
-	row.add_theme_constant_override("h_separation", 10)
-	row.add_theme_constant_override("v_separation", 8)
-	vb.add_child(row)
-	var first: Button
-	if _in_tour:
-		first = UI.primary(UI.button(Loc.t("hl_tour_next") if not _tour.is_empty() else Loc.t("hl_tour_result"), _next_tour_game, Vector2(260, 60)))
-		row.add_child(first)
-	else:
-		first = UI.primary(UI.button(Loc.t("hl_again"), _begin, Vector2(220, 60)))
-		row.add_child(first)
-		row.add_child(UI.button(Loc.t("hl_about"), _show_culture.bind(_game), Vector2(200, 56)))
-		row.add_child(UI.button(Loc.t("hl_to_home"), _show_home, Vector2(200, 56)))
-	_focus.call_deferred(first)
+	var buttons: Array = [[Loc.t("hl_tour_next") if not _tour.is_empty() else Loc.t("hl_tour_result"), _next_tour_game, "primary"]]
+	if not _in_tour:
+		buttons = [[Loc.t("hl_to_home"), _show_home, "quiet"], [Loc.t("hl_about"), _show_culture.bind(_game), ""], [Loc.t("hl_again"), _begin, "primary"]]
+	Shell.finish(_body, {"won": match_w != 1 or _mode == "two", "head": "%s: %s" % [_gt(_game, "name"), head],
+		"stats": [_match_line(_match["wins"])], "buttons": buttons})
 
 
 func _show_tour_end() -> void:
 	_scr = S.TOUR
 	_clear()
 	Save.set_v("hl_tours", int(Save.get_v("hl_tours", 0)) + 1)
-	if _mode == "ai" and int(_tour_wins[0]) > int(Save.get_v("hl_tour_best", 0)):
+	var is_best := _mode == "ai" and int(_tour_wins[0]) > int(Save.get_v("hl_tour_best", 0))
+	if is_best:
 		Save.set_v("hl_tour_best", int(_tour_wins[0]))
 	Save.save()
-	var vb := VBoxContainer.new()
-	vb.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 12)
-	_body.add_child(vb)
-	vb.add_child(UI.label(Loc.t("hl_tour_done"), 32, UI.RED))
 	var w0: int = _tour_wins[0]
 	var w1: int = _tour_wins[1]
 	var head := Loc.t("hl_tour_tie") if w0 == w1 else (Loc.t("hl_tour_champ") % _name_of(0 if w0 > w1 else 1))
-	vb.add_child(UI.label(head, 28, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("hl_match_now") % [_name_of(0), w0, w1, _name_of(1)], 22, UI.INK))
-	vb.add_child(UI.label(Loc.t("hl_note_num"), 15, UI.INK))
-	var b := UI.primary(UI.button(Loc.t("hl_to_home"), _show_home, Vector2(240, 60)))
-	vb.add_child(b)
-	_focus.call_deferred(b)
+	Shell.finish(_body, {"won": w0 >= w1 or _mode == "two", "head": Loc.t("hl_tour_done"), "stars": w0 if _mode == "ai" else -1,
+		"stars_total": Logic.GAMES.size(), "new_best": is_best, "stats": [head, _match_line(_tour_wins)], "note": Loc.t("hl_note_num"),
+		"buttons": [[Loc.t("hl_to_home"), _show_home, "primary"]]})
 
 
 # ================================================================ drawing
@@ -761,17 +720,13 @@ func _draw_game() -> void:
 		return
 	var full := Rect2(Vector2.ZERO, _canvas.size)
 	_canvas.draw_rect(full, UI.PAPER_DARK)
-	_txt(Vector2(6, 17), _status_text, 14, UI.INK, full.size.x - 12.0)
-	var r := Rect2(Vector2.ZERO, Vector2(full.size.x, full.size.y - 24.0))
-	_canvas.draw_set_transform(Vector2(0, 24))
+	var r := full
 	match _game:
 		"keo_co": _draw_tug(r)
 		"dap_nieu": _draw_pot(r)
 		"dua_ghe": _draw_boat(r)
 		"tha_dieu": _draw_kite(r)
 		"nem_con": _draw_con(r)
-	_canvas.draw_set_transform(Vector2.ZERO)
-	r = full
 	if _count > 0:
 		var n := int(ceil(float(_count) / Logic.HZ))
 		_canvas.draw_rect(r, Color(UI.INK, 0.35))

@@ -3,6 +3,7 @@ extends Node2D
 ## Boon damage goes through run._damage_enemy as a hero hit tagged src "boon": no combo, no meter, no procs.
 
 const Logic := preload("res://src/core/boon_logic.gd")
+const DrawKit := preload("res://src/game/draw_kit.gd")
 const RINGS_MAX := 6
 const SHOCK_R := 170.0
 const DART_DMG := 12.0
@@ -366,9 +367,9 @@ func draw_world(c: CanvasItem) -> void:
 	for id in burns:
 		var e: Variant = burns[id]["e"]
 		if is_instance_valid(e):
-			c.draw_arc(e.position, e.radius + 5.0, 0.0, TAU, 16, Color(1.0, 0.5, 0.05, 0.85), 3.0)
+			DrawKit.circle_line(c, e.position, e.radius + 5.0, Color(1.0, 0.5, 0.05, 0.85), 3.0, 16)
 	for r in rings:
 		var k: float = 1.0 - float(r["t"]) / 0.25
-		c.draw_arc(r["p"], float(r["r"]) * (0.4 + 0.6 * k), 0.0, TAU, 32, Color(r["c"], 1.0 - k * 0.7), 5.0)
+		DrawKit.arc(c, r["p"], float(r["r"]) * (0.4 + 0.6 * k), 0.0, TAU, 32, Color(r["c"], 1.0 - k * 0.7), 5.0)
 	for d in darts:
-		c.draw_line(d["p"] - (d["v"] as Vector2) * 0.035, d["p"], Color(0.25, 0.15, 0.45, 0.9), 4.0)
+		DrawKit.line(c, d["p"] - (d["v"] as Vector2) * 0.035, d["p"], Color(0.25, 0.15, 0.45, 0.9), 4.0)

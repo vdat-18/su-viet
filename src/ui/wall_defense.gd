@@ -9,6 +9,8 @@ extends Control
 
 const K := preload("res://src/core/wall_defense_logic.gd")
 
+const Shell := preload("res://src/ui/game_shell.gd")
+
 const C_LANE_A := Color("d8c08a")
 const C_LANE_B := Color("cdb27a")
 const C_WALL := Color("9a9183")
@@ -274,7 +276,8 @@ var _mode_btns: Dictionary = {}
 func _ready() -> void:
 	_rng.randomize()
 	Sfx.music("story")
-	var content := UI.page(self, Loc.t("wd_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("wd_title"), str(args.get("back", "explore")),
+		{"help": Shell.steps([Loc.t("wd_howto")])})
 	_vb = content.get_parent() as VBoxContainer
 	_header = _vb.get_child(0) as Control
 	_margin = _vb.get_parent() as MarginContainer
@@ -314,41 +317,29 @@ func _chrome(play: bool) -> void:
 	_margin.add_theme_constant_override("margin_right", 14 if play else 40)
 
 
-func _scroll_box() -> VBoxContainer:
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 8)
-	sc.add_child(vb)
-	return vb
-
-
 ## Text in the chosen language, and the other beneath it in bilingual mode.
 func _add_text(into: Control, d: Dictionary, size: int, col: Color = UI.INK) -> void:
 	into.add_child(UI.label(Loc.pick(d), size, col))
 	if Loc.bilingual and Loc.pick(d, Loc.other()) != "":
-		into.add_child(UI.label(Loc.pick(d, Loc.other()), maxi(size - 3, 15), Color(UI.INK, 0.7)))
+		into.add_child(UI.label(Loc.pick(d, Loc.other()), maxi(size - 3, 15), UI.INK_SOFT))
 
 
 # ---- difficulty row ----------------------------------------------------------------------------------
 
-func _mode_row() -> HBoxContainer:
+func _mode_row() -> VBoxContainer:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", UI.S1)
+	box.add_child(UI.label(Loc.t("wd_mode_label"), UI.T_BODY, UI.INDIGO))
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	var l := UI.label(Loc.t("wd_mode_label"), 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
-	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(l)
+	row.add_theme_constant_override("separation", UI.S3)
+	box.add_child(row)
 	for m: String in K.MODES:
-		var b := UI.button(Loc.t("wd_mode_" + m), set_mode.bind(m), Vector2(120, 56))
-		b.toggle_mode = true
-		b.button_pressed = m == _mode
+		var b := UI.button(Loc.t("wd_mode_" + m), set_mode.bind(m), Vector2(120, 60))
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.name = "Mode_" + m
-		row.add_child(b)
+		row.add_child(UI.selected(b, m == _mode))
 		_mode_btns[m] = b
-	return row
+	return box
 
 
 func set_mode(m: String) -> void:
@@ -357,7 +348,7 @@ func set_mode(m: String) -> void:
 	_mode = m
 	K.set_mode(Save, m)
 	for k: String in _mode_btns:
-		(_mode_btns[k] as Button).set_pressed_no_signal(k == m)
+		UI.selected(_mode_btns[k], k == m)
 
 
 # ---- home ---------------------------------------------------------------------------------------------
@@ -366,10 +357,13 @@ func show_home() -> void:
 	_clear()
 	_chrome(false)
 	_paused = false
-	_body.add_child(UI.label(Loc.t("wd_intro"), 20, UI.INK))
-	_body.add_child(_mode_row())
-	var vb := _scroll_box()
-	vb.add_child(UI.label(Loc.t("wd_progress") % [K.total_stars(Save), K.stage_count() * 3], 19, UI.INDIGO))
+	var room := MarginContainer.new()  # for the focus ring and the lower edge of the buttons
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	var vb := VBoxContainer.new()
+	vb.custom_minimum_size.x = 400.0
+	vb.add_theme_constant_override("separation", UI.S3)
+	room.add_child(vb)
 	var first: Button = null
 	for i in K.stage_count():
 		var s := K.stage(i)
@@ -383,19 +377,25 @@ func show_home() -> void:
 			var tail := Loc.t("wd_stage_best") % K.best_of(Save, id) if K.has_best(Save, id) else Loc.t("wd_stage_new")
 			txt = "%s\n%s - %s" % [Loc.t("wd_stage_btn") % [i + 1, Loc.pick(s["name"])], Loc.pick(s["year"]), tail]
 		else:
-			txt = Loc.t("wd_stage_locked") % (i + 1)
-		var b := UI.button(txt, show_briefing.bind(i), Vector2(0, 68))
+			txt = Shell.lock_line(Loc.t("wd_stage_locked") % (i + 1), K.unlocked(Save, i - 1))
+		var b := UI.button(txt, show_briefing.bind(i), Vector2(0, 80)) if open \
+			else UI.button_icon("lock", txt, show_briefing.bind(i), Vector2(0, 80))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.disabled = not open
 		b.name = "Stage%d" % i
 		row.add_child(b)
-		row.add_child(UI.stars(K.stars_of(Save, id), 26.0))
+		var won := UI.stars(K.stars_of(Save, id), 26.0)
+		won.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(won)
 		if open and (first == null or K.stars_of(Save, id) == 0 or i == 0):
 			if first == null or K.stars_of(Save, K.stage_id(i - 1)) >= 1:
 				first = b
-	vb.add_child(UI.label(Loc.t("wd_draft"), 16, Color(UI.INK, 0.65)))
+	var total := K.total_stars(Save)
+	Shell.intro(_body, {"lead": Loc.t("wd_progress") % [total, K.stage_count() * 3], "steps": Shell.steps([Loc.t("wd_intro")]),
+		"extra": room, "aside": _mode_row(), "wide": true, "note": Loc.t("wd_draft"),
+		"seal": "best" if total >= K.stage_count() * 3 else ("good" if K.stars_of(Save, K.stage_id(K.stage_count() - 1)) > 0 else "")})
 	if first:
 		first.grab_focus()
 
@@ -411,29 +411,22 @@ func show_briefing(i: int) -> void:
 	_stage = i
 	_mode = K.get_mode(Save)
 	var s := K.stage(i)
-	var vb := _scroll_box()
-	vb.add_child(UI.label(Loc.t("wd_stage_btn") % [i + 1, Loc.pick(s["name"])], 30, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false))
-	vb.add_child(UI.label(Loc.pick(s["year"]), 20, UI.INDIGO))
-	_add_text(vb, s["brief"], 21)
-	vb.add_child(UI.label(Loc.t("wd_enemy") % Loc.pick(s["who"]), 20, UI.RED))
-	vb.add_child(UI.label(Loc.t("wd_units_head"), 22, UI.INDIGO))
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S2)
+	vb.add_child(UI.label(Loc.pick(s["year"]), UI.T_CAPTION, UI.INDIGO))
+	_add_text(vb, s["brief"], UI.T_BODY)
+	vb.add_child(UI.label(Loc.t("wd_enemy") % Loc.pick(s["who"]), UI.T_BODY, UI.RED))
+	vb.add_child(UI.heading(Loc.t("wd_units_head"), UI.T_H3))
 	for u in s["units"]:
-		vb.add_child(UI.label(Loc.t("wd_unit_line") % [Loc.t("wd_u_" + str(u)), K.cost(str(u)), Loc.t("wd_u_%s_d" % u)], 18, UI.INK))
-	vb.add_child(UI.label(Loc.t("wd_howto"), 18, Color(UI.INK, 0.8)))
-	vb.add_child(UI.label(Loc.t("wd_draft"), 15, Color(UI.INK, 0.65)))
-	_body.add_child(UI.label(Loc.t("wd_mode_" + _mode + "_d"), 17, Color(UI.INK, 0.8)) if false else Control.new())
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	_body.add_child(row)
-	var mr := _mode_row()
-	row.add_child(mr)
-	var go := UI.primary(UI.button(Loc.t("wd_start"), func(): start_battle(_stage, _mode, _rng.randi()), Vector2(0, 56)))
-	go.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	go.name = "Start"
-	row.add_child(go)
-	var back := UI.button(Loc.t("wd_to_list"), show_home, Vector2(0, 56))
-	row.add_child(back)
-	go.grab_focus()
+		vb.add_child(UI.label(Loc.t("wd_unit_line") % [Loc.t("wd_u_" + str(u)), K.cost(str(u)), Loc.t("wd_u_%s_d" % u)], UI.T_CAPTION, UI.INK))
+	vb.add_child(UI.label(Loc.t("wd_howto"), UI.T_CAPTION, UI.INK_SOFT))
+	var side := VBoxContainer.new()
+	side.add_theme_constant_override("separation", UI.S3)
+	side.add_child(_mode_row())
+	side.add_child(UI.quiet(UI.button(Loc.t("wd_to_list"), show_home, Vector2(0, 56))))
+	Shell.intro(_body, {"lead": Loc.t("wd_stage_btn") % [i + 1, Loc.pick(s["name"])], "body": vb, "extra": side, "wide": true,
+		"stars": K.stars_of(Save, K.stage_id(i)), "best": Loc.t("wd_stage_best") % K.best_of(Save, K.stage_id(i)) if K.has_best(Save, K.stage_id(i)) else "",
+		"note": Loc.t("wd_draft"), "start_text": Loc.t("wd_start"), "start": func(): start_battle(_stage, _mode, _rng.randi())})
 
 
 # ---- battle -------------------------------------------------------------------------------------------
@@ -473,12 +466,16 @@ func _build_battle() -> void:
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hud.add_child(sp)
-	_wall_l = UI.label("", 22, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false)
-	_luong_l = UI.label("", 22, Color("8a5a10"), HORIZONTAL_ALIGNMENT_LEFT, false)
-	_wave_l = UI.label("", 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
+	# the page header is hidden in battle, so its plaque is built here, in the same dress
+	var stats := HBoxContainer.new()
+	stats.add_theme_constant_override("separation", UI.S5)
+	_wall_l = UI.label("", UI.T_BODY, UI.GOLD_LIGHT, HORIZONTAL_ALIGNMENT_LEFT, false)
+	_luong_l = UI.label("", UI.T_BODY, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
+	_wave_l = UI.label("", UI.T_BODY, UI.PAPER, HORIZONTAL_ALIGNMENT_LEFT, false)
 	for l: Label in [_wall_l, _luong_l, _wave_l]:
 		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		hud.add_child(l)
+		stats.add_child(l)
+	hud.add_child(UI.lacquer(stats))
 	_board = Board.new()
 	_board.g = g
 	_board.pause_text = Loc.t("wd_paused")
@@ -644,46 +641,16 @@ func _show_result(won: bool, fresh: bool) -> void:
 	var s := K.stage(_stage)
 	_clear()
 	_chrome(false)
-	var vb := _scroll_box()
-	vb.add_child(UI.label(Loc.t("wd_win") if won else Loc.t("wd_lose"), 32, UI.GREEN if won else UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	vb.add_child(row)
-	row.add_child(UI.stars(g.stars(), 36.0))
-	var st := UI.label(Loc.t("wd_stars") % g.stars(), 24, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
-	st.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(st)
-	vb.add_child(UI.label(Loc.t("wd_score") % [g.score(), g.wall, g.kills], 20, UI.INK))
-	if fresh:
-		vb.add_child(UI.label(Loc.t("wd_record"), 24, UI.GREEN))
-	vb.add_child(UI.label(Loc.t("wd_best_line") % K.best_of(Save, K.stage_id(_stage)), 18, Color(UI.INK, 0.8)))
+	var best := K.best_of(Save, K.stage_id(_stage))
+	var stats: Array = [Loc.t("wd_score") % [g.score(), g.wall, g.kills]]
 	if not won:
-		vb.add_child(UI.label(Loc.t("wd_tip_lose"), 20, UI.INDIGO))
-	var box := PanelContainer.new()
-	box.add_theme_stylebox_override("panel", UI.box(Color(UI.PAPER_DARK, 0.5), UI.INDIGO, 12, 3, 12))
-	vb.add_child(box)
-	var lv := VBoxContainer.new()
-	lv.add_theme_constant_override("separation", 6)
-	box.add_child(lv)
-	lv.add_child(UI.label(Loc.t("wd_learned"), 24, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false))
-	_add_text(lv, s["learn"], 20)
-	lv.add_child(UI.label(Loc.t("wd_draft"), 15, Color(UI.INK, 0.65)))
-	var br := HBoxContainer.new()
-	br.add_theme_constant_override("separation", 10)
-	_body.add_child(br)
-	var again := UI.primary(UI.button(Loc.t("wd_restart"), restart, Vector2(0, 56)))
-	again.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	again.name = "Again"
-	br.add_child(again)
+		stats.push_front(Loc.t("wd_tip_lose"))
+	var buttons: Array = [[Loc.t("wd_to_list"), show_home, "quiet"], [Loc.t("wd_restart"), restart, "", "Again"]]
 	if won and _stage + 1 < K.stage_count():
-		var nx := UI.button(Loc.t("wd_next"), show_briefing.bind(_stage + 1), Vector2(0, 56))
-		nx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		nx.name = "Next"
-		br.add_child(nx)
-	var lb := UI.button(Loc.t("wd_to_list"), show_home, Vector2(0, 56))
-	lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	br.add_child(lb)
-	again.grab_focus()
+		buttons.append([Loc.t("wd_next"), show_briefing.bind(_stage + 1), "primary", "Next"])
+	Shell.finish(_body, {"won": won, "head": Loc.t("wd_win" if won else "wd_lose"), "score": g.score(),
+		"best": Loc.t("wd_record") if fresh else (Loc.t("wd_best_line") % best if best > 0 else ""), "new_best": fresh, "stars": g.stars(),
+		"stats": stats, "learn_title": Loc.t("wd_learned"), "learn": [s["learn"]], "note": Loc.t("wd_draft"), "buttons": buttons})
 
 
 ## Platform pace hook: true while nothing animates, so the engine may redraw only on change (web: no busy loop).

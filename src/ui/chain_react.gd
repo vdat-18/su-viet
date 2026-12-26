@@ -7,6 +7,8 @@ extends Control
 
 const CR := preload("res://src/core/chain_react.gd")
 const Palette := preload("res://src/core/palette.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
+const LEARN_MAX := 3         ## chains missed in this session that the end card reads aloud again
 
 var args: Dictionary = {}
 var _body: VBoxContainer
@@ -20,10 +22,14 @@ var _before_ok := false
 var _after_ok := false
 var _score := 0
 var _perfect := 0
+var _missed: Array = []   ## chains with a wrong step in this session
+var _score_lbl: Label
+var _round_lbl: Label
+var _step_lbl: Label
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("chr_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("chr_title"), str(args.get("back", "explore")), {"help": Shell.steps([Loc.t("chr_intro")])})
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -31,7 +37,7 @@ func _ready() -> void:
 	content.add_child(_body)
 	_seed = int(args.get("seed", int(Time.get_ticks_msec()) + randi()))
 	if CR.count() == 0:
-		_body.add_child(UI.label(Loc.t("chr_empty"), 24, Palette.color("bad")))
+		Shell.intro(_body, {"steps": [Loc.t("chr_empty")]})
 		return
 	if args.has("id") and not CR.find(str(args["id"])).is_empty():
 		start_one(str(args["id"]))
@@ -84,7 +90,7 @@ func _bi(vb: VBoxContainer, d: Variant, size: int, col: Color) -> void:
 	if Loc.bilingual:
 		var o := Loc.pick(d, Loc.other())
 		if o != "" and o != Loc.pick(d):
-			vb.add_child(UI.label(o, maxi(size - 3, 15), Color(UI.INK, 0.65)))
+			vb.add_child(UI.label(o, maxi(size - 3, 15), UI.INK_SOFT))
 
 
 # ---- progress ------------------------------------------------------------------------------------
@@ -107,27 +113,32 @@ func done_count() -> int:
 
 func show_home() -> void:
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("chr_intro"), 22, UI.INK))
-	vb.add_child(UI.label(Loc.t("chr_progress") % [done_count(), CR.count()], 21, UI.INDIGO))
-	var best := int(Save.get_v("chr_best", 0))
-	if best > 0:
-		vb.add_child(UI.label(Loc.t("chr_best") % best, 20, UI.GOLD_TEXT))
-	var start := UI.primary(_btn(Loc.t("chr_btn_start") % mini(CR.SESSION_LEN, CR.count()), func(): start_session()))
-	vb.add_child(start)
-	vb.add_child(UI.label(Loc.t("chr_links_h"), 24, UI.RED))
-	for k in CR.LINKS:
-		vb.add_child(UI.label(Loc.t("chr_link_%s_note" % k), 20, UI.INK))
-	vb.add_child(UI.label(Loc.t("chr_practice_h"), 24, UI.RED))
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", UI.S3)
+	list.custom_minimum_size.x = 600
+	list.add_child(UI.heading(Loc.t("chr_practice_h"), UI.T_H3))
 	var done := _done_map()
 	for c in CR.chains():
 		var cid := str(c["id"])
 		var t := Loc.pick(c["pivot"])
+		var b := _btn(t + ("  " + Loc.t("chr_mark_ok") if done.has(cid) else ""), func(): start_one(cid), 60)
 		if done.has(cid):
-			t += "  " + Loc.t("chr_mark_ok")
-		vb.add_child(_btn(t, func(): start_one(cid), 60))
-	vb.add_child(UI.label(Loc.t("chr_note"), 17, Color(UI.INK, 0.7)))
-	_focus.call_deferred(start)
+			UI.tone(b, "jade")
+		list.add_child(b)
+	var room := MarginContainer.new()   # for the focus ring and the lower edge of the buttons
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	room.add_child(list)
+	var links := VBoxContainer.new()
+	links.add_theme_constant_override("separation", UI.S1)
+	links.add_child(UI.label(Loc.t("chr_progress") % [done_count(), CR.count()], UI.T_BODY, UI.INDIGO))
+	links.add_child(UI.heading(Loc.t("chr_links_h"), UI.T_H3))
+	for k in CR.LINKS:
+		links.add_child(UI.label(Loc.t("chr_link_%s_note" % k), UI.T_CAPTION, UI.INK))
+	var best := int(Save.get_v("chr_best", 0))
+	Shell.intro(_body, {"steps": Shell.steps([Loc.t("chr_intro")]), "extra": room, "aside": links, "wide": true, "note": Loc.t("chr_note"),
+		"best": Loc.t("chr_best") % best if best > 0 else "", "seal": "best" if done_count() >= CR.count() else "",
+		"start_text": Loc.t("chr_btn_start") % mini(CR.SESSION_LEN, CR.count()), "start": start_session})
 
 
 # ---- session -------------------------------------------------------------------------------------
@@ -147,6 +158,7 @@ func _begin(session: Array) -> void:
 	_ri = 0
 	_score = 0
 	_perfect = 0
+	_missed.clear()
 	_start_round()
 
 
@@ -170,12 +182,17 @@ func _render() -> void:
 	var slot := _slot_name()
 	var sl: Dictionary = r[slot]
 	var vb := _scroll()
-	vb.add_child(UI.label("%s   %s   %s" % [Loc.t("chr_round") % [_ri + 1, _session.size()], Loc.t("chr_step") % (_step + 1), Loc.t("chr_score") % _score], 20, UI.INDIGO))
+	_score_lbl = Shell.stat(_body.get_parent(), "score", "coin")
+	_score_lbl.text = Loc.t("chr_score") % _score
+	_round_lbl = Shell.stat(_body.get_parent(), "round")
+	_round_lbl.text = Loc.t("chr_round") % [_ri + 1, _session.size()]
+	_step_lbl = Shell.stat(_body.get_parent(), "step")
+	_step_lbl.text = Loc.t("chr_step") % (_step + 1)
 	vb.add_child(UI.label(Loc.t("chr_pivot_h"), 22, UI.GOLD_TEXT))
 	var pv := VBoxContainer.new()
 	pv.add_theme_constant_override("separation", 4)
 	_bi(pv, c["pivot"], 26, UI.INK)
-	vb.add_child(UI.panel(pv))
+	vb.add_child(UI.card(pv, "gold"))
 	vb.add_child(UI.label(Loc.t("chr_q_before") if _step == 0 else Loc.t("chr_q_after"), 23, UI.RED))
 	var first: Button = null
 	var order: Array = sl["order"]
@@ -185,13 +202,13 @@ func _render() -> void:
 		var is_right := int(order[pos]) == 0
 		if _answered:
 			text += "  " + (Loc.t("chr_mark_ok") if is_right else Loc.t("chr_mark_bad"))
-		var b := _btn(text, func(): answer(pos))
+		var b := _btn(text, func(): answer(pos), 84.0 if get_viewport_rect().size.x >= 1100.0 else 64.0)
 		if _answered:
 			b.disabled = true
 			if is_right:
-				b.add_theme_color_override("font_disabled_color", Palette.color("ok"))
+				_mark(b, "ok")
 			elif pos == _picked:
-				b.add_theme_color_override("font_disabled_color", Palette.color("bad"))
+				_mark(b, "bad")
 		vb.add_child(b)
 		if first == null:
 			first = b
@@ -206,9 +223,16 @@ func _render() -> void:
 		var nb := UI.primary(_btn(label, func(): next()))
 		vb.add_child(nb)
 		focus_btn = nb
-	vb.add_child(UI.label(Loc.t("chr_note"), 16, Color(UI.INK, 0.7)))
+	vb.add_child(UI.label(Loc.t("chr_note"), 16, UI.INK_SOFT))
 	if focus_btn:
 		_focus.call_deferred(focus_btn)
+
+
+## The right option, or the wrong one that was picked: pale face with a green or red edge (the words say it too).
+func _mark(b: Button, role: String) -> void:
+	var ok := role == "ok"
+	b.add_theme_stylebox_override("disabled", UI.box(Palette.pale(role, Color("d9e8c4") if ok else Color("f3cfc2")), Palette.pick(role, UI.GREEN if ok else UI.RED), UI.R_S, 3, 14))
+	b.add_theme_color_override("font_disabled_color", UI.INK)
 
 
 ## What the pupil sees once a choice is locked: right or wrong (with the "wrong because" line), and after
@@ -225,7 +249,7 @@ func _feedback(vb: VBoxContainer, c: Dictionary, sl: Dictionary) -> void:
 		vb.add_child(UI.label(Loc.t("chr_you_picked") % Loc.pick(picked), 20, UI.INK))
 		vb.add_child(UI.label(Loc.t("chr_wrong_because") % Loc.pick(picked["why"]), 21, Palette.color("bad")))
 		if Loc.bilingual:
-			vb.add_child(UI.label(Loc.pick(picked["why"], Loc.other()), 17, Color(UI.INK, 0.65)))
+			vb.add_child(UI.label(Loc.pick(picked["why"], Loc.other()), 17, UI.INK_SOFT))
 		vb.add_child(UI.label(Loc.t("chr_right_is") % Loc.pick(CR.right(c, slot)), 20, Palette.color("ok")))
 	if _step == 1:
 		vb.add_child(UI.label(Loc.t("chr_sentence_h"), 22, UI.RED))
@@ -234,7 +258,7 @@ func _feedback(vb: VBoxContainer, c: Dictionary, sl: Dictionary) -> void:
 		vb.add_child(UI.label(Loc.t("chr_why_h"), 22, UI.RED))
 		_bi(vb, c["explain"], 20, UI.INK)
 		vb.add_child(UI.label("%s.  %s" % [Loc.t("chr_label_" + str(c["label"])), Loc.t("chr_conf") % Loc.t("chr_conf_" + str(c.get("confidence", "medium")))], 18, UI.GOLD_TEXT))
-		vb.add_child(UI.label(Loc.t("chr_sources") % sources_text(c), 15, Color(UI.INK, 0.7)))
+		vb.add_child(UI.label(Loc.t("chr_sources") % sources_text(c), 15, UI.INK_SOFT))
 
 
 ## "<cause> helped lead to <pivot>" or "<pivot> and then came <result>", worded from the link kind of the data.
@@ -272,6 +296,8 @@ func answer(pos: int) -> void:
 	_score += 1 if ok else 0
 	Sfx.play("win" if ok else "lose")
 	_render()
+	if ok:
+		Shell.bump(_score_lbl)
 
 
 func next() -> void:
@@ -288,6 +314,8 @@ func next() -> void:
 		var done := _done_map()
 		done[str(_session[_ri]["id"])] = true
 		Save.set_v("chr_done", done)
+	else:
+		_missed.append(CR.find(str(_session[_ri]["id"])))
 	_ri += 1
 	if _ri >= _session.size():
 		_result()
@@ -296,16 +324,16 @@ func next() -> void:
 
 
 func _result() -> void:
-	var best := maxi(int(Save.get_v("chr_best", 0)), _score)
+	var before := int(Save.get_v("chr_best", 0))
+	var best := maxi(before, _score)
 	Save.set_v("chr_best", best)
 	Save.set_v("chr_runs", int(Save.get_v("chr_runs", 0)) + 1)
 	Save.save()
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("chr_title"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("chr_result") % [_score, CR.session_max(_session.size()), _perfect, _session.size()], 25, Palette.color("ok"), HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("chr_best") % best, 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
-	var again := UI.primary(_btn(Loc.t("chr_again"), func(): start_session()))
-	vb.add_child(again)
-	vb.add_child(_btn(Loc.t("chr_to_home"), func(): show_home()))
-	_focus.call_deferred(again)
+	var most := CR.session_max(_session.size())
+	var learn: Array = []
+	for c: Dictionary in _missed.slice(0, LEARN_MAX):
+		learn.append("%s\n%s\n%s" % [sentence(c, "before"), sentence(c, "after"), Loc.t("chr_label_" + str(c["label"]))])
+	Shell.finish(_body, {"won": _score * 2 >= most, "head": Loc.t("chr_title"), "score": _score, "new_best": _score > before,
+		"best": Loc.t("chr_best") % best, "stats": [Loc.t("chr_result") % [_score, most, _perfect, _session.size()]], "learn": learn,
+		"buttons": [[Loc.t("chr_to_home"), show_home, "quiet"], [Loc.t("chr_again"), start_session, "primary", "Again"]]})

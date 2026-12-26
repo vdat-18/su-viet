@@ -177,12 +177,12 @@ func test_screen() -> Array:
 				if row == null or row.get_child_count() != 3:
 					e.append("no palette selector")
 				else:
-					var off := 0
+					var on := 0
 					for b in row.get_children():
-						if (b as Button).disabled:
-							off += 1
-					if off != 1:
-						e.append("selected mode not shown (disabled): %d" % off)
+						if (b as Button).button_pressed:
+							on += 1
+					if on != 1 or not (row.get_child(P.MODES.find(m)) as Button).button_pressed:
+						e.append("selected mode not shown (pressed): %d" % on)
 				var sw := n.find_child("PaletteSwatches", true, false)
 				if sw == null or sw.get_child_count() != P.ROLES.size():
 					e.append("no swatches")

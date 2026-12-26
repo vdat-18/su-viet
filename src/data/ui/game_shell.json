@@ -1,0 +1,9 @@
+{
+ "shell_help": {"vi": "Cách chơi", "en": "How to play"},
+ "shell_got_it": {"vi": "Đã hiểu", "en": "Got it"},
+ "shell_learned": {"vi": "Điều em vừa học", "en": "What you learned"},
+ "shell_seal_done": {"vi": "Xong", "en": "Done"},
+ "shell_seal_good": {"vi": "Giỏi", "en": "Good"},
+ "shell_seal_best": {"vi": "Nhất", "en": "Best"},
+ "tip_shell_help": {"vi": "Xem lại luật chơi. Đóng lại là chơi tiếp.", "en": "Read the rules again. Close it to go on playing."}
+}

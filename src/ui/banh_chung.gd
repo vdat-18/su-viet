@@ -5,26 +5,23 @@ extends Control
 ## The Lang Lieu story is a LEGEND (low historical evidence) and the game says so. Logic: src/core/banh_chung_logic.gd.
 ## Data: src/data/banh_chung.json (AI draft, needs a teacher's review). Strings: src/data/ui/banh_chung.json (keys bchung_*).
 ## One drawn board (_draw) redrawn only when something changes; a 10 Hz Timer runs only while a meter, the fire or the
-## customers' clock is running. Nothing runs in _process.
+## customers' clock is running. Nothing runs in _process. Header, rules, plaque and end card come from game_shell.gd.
 ## Save keys: banhchung_stars {"n_l1": 0-3, "e_l1": ...}, banhchung_best {same keys: score}, banhchung_easy (bool).
 ## Keys: arrows pick a cell / move the bar, Enter or Space do the main action, P pauses, R restarts.
 ## Args: back (scene to return to, default "explore"), level (int: start that level), easy (bool).
 
 const BC := preload("res://src/core/banh_chung_logic.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
+const Lists := preload("res://src/ui/detective.gd")  # its static level-list helpers
 const TICK := 0.1
-const STRIP := 30.0
 
-const C_PAPER := Color(0.98, 0.94, 0.84)
 const C_LEAF := Color("3f8a3a")
 const C_LEAF_D := Color("2c6228")
 const C_RICE := Color("f3ead2")
 const C_BEAN := Color("c9b04a")
 const C_MEAT := Color("e0a090")
-const C_GOLD := Color("d9a12b")
 const C_BROWN := Color("5a3a1c")
-const C_RED := Color("b0302a")
-const C_OKZ := Color(0.30, 0.65, 0.30, 0.55)
-const C_NEARZ := Color(0.85, 0.75, 0.30, 0.35)
+const C_NEARZ := Color(0.85, 0.63, 0.17, 0.4)
 const ITEM_COL := {
 	"nep": Color("f3ead2"), "dau": Color("c9b04a"), "thit": Color("e0a090"), "la": Color("3f8a3a"), "lat": Color("c8a56a"),
 	"gao_te": Color("e6e0cc"), "ot": Color("d63a2a"), "keo": Color("e86fa8"), "ca_rot": Color("e8892a"), "bisc": Color("c99a5a"),
@@ -43,6 +40,7 @@ class Board extends Control:
 	var msg := ""
 	var status := ""
 	var _drag := false
+	static var _boxes := {}
 
 	func _init() -> void:
 		focus_mode = Control.FOCUS_ALL
@@ -54,22 +52,33 @@ class Board extends Control:
 		return "" if s.is_empty() else str(s["stage"])
 
 	# ---- geometry ----------------------------------------------------------------------------------
+	## Everything on the board grows with it.
+	func _u() -> float:
+		return clampf(minf(size.y / 300.0, size.x / 720.0), 0.8, 1.7)
+
+	func _strip() -> float:
+		return 32.0 * _u()
+
+	## As few empty places in the last row as the width allows.
 	func _pick_cols() -> int:
-		return clampi(int(size.x / 118.0), 3, 6)
+		var n := (s["pile"] as Array).size()
+		var most := clampi(int(size.x / 118.0), 3, 6)
+		return most if n <= most else clampi(ceili(n / 2.0), 3, most)
 
 	func _pick_cell(p: Vector2) -> int:
 		var n := (s["pile"] as Array).size()
 		var cols := _pick_cols()
 		var rows := int(ceil(float(n) / cols))
-		var top := STRIP + 4.0
+		var top := _strip() + 4.0
 		if p.y < top:
 			return -1
 		var i := int((p.y - top) / ((size.y - top) / rows)) * cols + int(p.x / (size.x / cols))
 		return i if i >= 0 and i < n and p.x < size.x else -1
 
 	func _leaf_box() -> Rect2:
-		var q := minf(size.y - STRIP - 8.0, size.x * 0.5)
-		return Rect2((size.x - q) * 0.5, STRIP + 4.0, q, q)
+		var room := size.y - _strip()
+		var q := minf(room - 12.0, size.x * 0.5)
+		return Rect2((size.x - q) * 0.5, _strip() + (room - q) * 0.5, q, q)
 
 	func _leaf_cell(p: Vector2) -> int:
 		var r := _leaf_box()
@@ -77,11 +86,25 @@ class Board extends Control:
 			return -1
 		return (1 if p.x > r.position.x + r.size.x * 0.5 else 0) + (2 if p.y > r.position.y + r.size.y * 0.5 else 0)
 
-	func _wrap_bar() -> Rect2:
-		return Rect2(size.x * 0.46, STRIP + 44.0, size.x * 0.5, 26.0)
+	## The cake (or the pot) on the left.
+	func _pic_box() -> Rect2:
+		var room := size.y - _strip()
+		var q := minf(room - 14.0 * _u(), size.x * 0.34)
+		return Rect2(size.x * 0.05, _strip() + (room - q) * 0.5, q, q)
+
+	## Room for words and gauges to the right of it.
+	func _side() -> Rect2:
+		var x := _pic_box().end.x + 36.0 * _u()
+		return Rect2(x, _strip(), size.x - x - 24.0 * _u(), size.y - _strip())
+
+	## The meter to stop or the bar to drag, in the middle of that room.
+	func _lane() -> Rect2:
+		var u := _u()
+		var r := _side()
+		return Rect2(r.position.x, r.position.y + maxf(52.0 * u, r.size.y * 0.5 - 14.0 * u), r.size.x, 32.0 * u)
 
 	func _wrap_val(x: float) -> int:
-		var r := _wrap_bar()
+		var r := _lane()
 		return clampi(roundi((x - r.position.x) / r.size.x * 100.0), 0, 100)
 
 	# ---- input -------------------------------------------------------------------------------------
@@ -154,73 +177,236 @@ class Board extends Control:
 			queue_redraw()
 
 	# ---- drawing helpers ----------------------------------------------------------------------------
-	func _t(text: String, x: float, y: float, sz: int, col: Color = Color("2b1d10"), maxw: float = -1.0, al: int = HORIZONTAL_ALIGNMENT_LEFT) -> void:
-		var f := get_theme_default_font()
+	func _t(text: String, x: float, y: float, px: float, col: Color = UI.INK, maxw: float = -1.0, al: int = HORIZONTAL_ALIGNMENT_LEFT, strong := false) -> void:
+		var f: Font = UI.ACCESS.font(UI.FONT_STRONG, "strong") if strong else get_theme_default_font()
+		var sz := int(px * _u())
+		if maxw > 0.0:
+			var tw := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x
+			if tw > maxw:
+				sz = maxi(11, int(sz * maxw / tw))
 		draw_string(f, Vector2(x, y + f.get_ascent(sz)), text, al as HorizontalAlignment, maxw, sz, col)
 
+	static func _box(face: Color, edge: Color, radius: int, bw: int) -> StyleBoxFlat:
+		var k := "%s|%s|%d|%d" % [face.to_html(), edge.to_html(), radius, bw]
+		if not _boxes.has(k):
+			_boxes[k] = UI.box(face, edge, radius, bw, 0)
+		return _boxes[k]
+
+	func _plate(r: Rect2, face: Color, edge: Color = UI.INK, radius := 10, bw := 2) -> void:
+		draw_style_box(_box(face, edge, radius, bw), r)
+
+	## A block with a misregistered second plate behind it.
+	func _raised(r: Rect2, face: Color, edge: Color = UI.INK, radius := 10) -> void:
+		_plate(Rect2(r.position + Vector2(3, 4), r.size), Color(UI.INK, 0.28), Color(UI.INK, 0.0), radius, 0)
+		_plate(r, face, edge, radius)
+
 	func _check(c: Vector2, r: float, col: Color) -> void:
-		draw_polyline(PackedVector2Array([c + Vector2(-r, 0), c + Vector2(-r * 0.3, r * 0.7), c + Vector2(r, -r * 0.8)]), col, maxf(2.5, r * 0.35))
+		draw_polyline(PackedVector2Array([c + Vector2(-r, 0), c + Vector2(-r * 0.3, r * 0.7), c + Vector2(r, -r * 0.8)]), col, maxf(2.5, r * 0.35), true)
 
 	func _cross(c: Vector2, r: float, col: Color) -> void:
-		draw_line(c + Vector2(-r, -r), c + Vector2(r, r), col, maxf(2.5, r * 0.35))
-		draw_line(c + Vector2(r, -r), c + Vector2(-r, r), col, maxf(2.5, r * 0.35))
+		draw_line(c + Vector2(-r, -r), c + Vector2(r, r), col, maxf(2.5, r * 0.35), true)
+		draw_line(c + Vector2(r, -r), c + Vector2(-r, r), col, maxf(2.5, r * 0.35), true)
+
+	## The red pointer over a bar.
+	func _needle(x: float, r: Rect2) -> void:
+		var u := _u()
+		draw_line(Vector2(x, r.position.y - 5.0 * u), Vector2(x, r.end.y + 5.0 * u), UI.INK, 9.0 * u)
+		draw_line(Vector2(x, r.position.y - 3.0 * u), Vector2(x, r.end.y + 3.0 * u), UI.RED, 5.0 * u)
+		var tip := PackedVector2Array([Vector2(x - 10.0 * u, r.end.y + 17.0 * u), Vector2(x + 10.0 * u, r.end.y + 17.0 * u), Vector2(x, r.end.y + 4.0 * u)])
+		draw_colored_polygon(tip, UI.RED)
+		tip.append(tip[0])
+		draw_polyline(tip, UI.INK, 2.0, true)
+
+	## The green stretch of a bar, with its name on top.
+	func _zone(r: Rect2, from: float, to: float, words: String) -> void:
+		var u := _u()
+		var z := Rect2(r.position.x + r.size.x * from, r.position.y, r.size.x * (to - from), r.size.y)
+		draw_rect(z, UI.JADE)
+		draw_rect(z, UI.GREEN_DEEP, false, 3.0)
+		if words != "":
+			_t(words, z.get_center().x - 70.0 * u, r.position.y - 25.0 * u, 16, UI.GREEN_DEEP, 140.0 * u, HORIZONTAL_ALIGNMENT_CENTER, true)
+
+	func _ends(r: Rect2, lo_t: String, hi_t: String) -> void:
+		var y := r.end.y + 19.0 * _u()
+		_t(lo_t, r.position.x, y, 16, UI.INK_SOFT)
+		_t(hi_t, r.position.x, y, 16, UI.INK_SOFT, r.size.x, HORIZONTAL_ALIGNMENT_RIGHT)
 
 	func _meter(r: Rect2, lo_t: String, hi_t: String, good_t: String) -> void:
-		draw_rect(r, Color(1, 1, 1, 0.85))
-		var cw := r.size.x / (BC.M + 1)
-		var mc := int(s["mc"])
-		var hw := int(s["mhw"])
+		_plate(r, UI.PAPER_LIGHT if bool(s["mon"]) else UI.PAPER_SHADE, UI.INK, 6)
 		if bool(s["mon"]):
+			var n := float(BC.M + 1)
+			var mc := int(s["mc"])
+			var hw := int(s["mhw"])
 			var n0 := maxi(0, mc - hw - 2)
 			var n1 := mini(BC.M, mc + hw + 2)
-			draw_rect(Rect2(r.position.x + n0 * cw, r.position.y, (n1 - n0 + 1) * cw, r.size.y), C_NEARZ)
-			var z := Rect2(r.position.x + (mc - hw) * cw, r.position.y, (hw * 2 + 1) * cw, r.size.y)
-			draw_rect(z, C_OKZ)
-			draw_rect(z, Color("2c6228"), false, 2.0)
-			_t(good_t, z.position.x - 30, r.position.y - 19, 16, Color("2c6228"), z.size.x + 60, HORIZONTAL_ALIGNMENT_CENTER)
-			var mx := r.position.x + (int(s["mpos"]) + 0.5) * cw
-			draw_line(Vector2(mx, r.position.y - 3), Vector2(mx, r.end.y + 3), C_RED, 4.0)
-			draw_colored_polygon(PackedVector2Array([Vector2(mx - 8, r.end.y + 12), Vector2(mx + 8, r.end.y + 12), Vector2(mx, r.end.y + 2)]), C_RED)
-		else:
-			draw_rect(r, Color(0.5, 0.5, 0.5, 0.18))
-		draw_rect(r, C_BROWN, false, 2.0)
-		_t(lo_t, r.position.x, r.end.y + 6, 15, Color(C_BROWN, 0.9))
-		_t(hi_t, r.position.x, r.end.y + 6, 15, Color(C_BROWN, 0.9), r.size.x, HORIZONTAL_ALIGNMENT_RIGHT)
+			draw_rect(Rect2(r.position.x + r.size.x * n0 / n, r.position.y + 2.0, r.size.x * (n1 - n0 + 1) / n, r.size.y - 4.0), C_NEARZ)
+			_zone(r, (mc - hw) / n, (mc + hw + 1) / n, good_t)
+			_plate(r, Color(UI.INK, 0.0), UI.INK, 6)
+			_needle(r.position.x + r.size.x * (int(s["mpos"]) + 0.5) / n, r)
+		_ends(r, lo_t, hi_t)
 
 	func _bar(r: Rect2, frac: float, col: Color, band_lo: float = -1.0, band_hi: float = -1.0, band_t: String = "") -> void:
-		draw_rect(r, Color(1, 1, 1, 0.85))
-		draw_rect(Rect2(r.position, Vector2(r.size.x * clampf(frac, 0.0, 1.0), r.size.y)), Color(col, 0.55))
+		_plate(r, UI.PAPER_LIGHT, UI.INK, 6)
 		if band_lo >= 0.0:
-			var br := Rect2(r.position.x + r.size.x * band_lo, r.position.y, r.size.x * (band_hi - band_lo), r.size.y)
-			draw_rect(br, Color(0.3, 0.65, 0.3, 0.30))
-			draw_rect(br, Color("2c6228"), false, 2.0)
-			if band_t != "":
-				_t(band_t, br.position.x - 30, r.position.y - 17, 15, Color("2c6228"), br.size.x + 60, HORIZONTAL_ALIGNMENT_CENTER)
-		var mx := r.position.x + r.size.x * clampf(frac, 0.0, 1.0)
-		draw_line(Vector2(mx, r.position.y - 3), Vector2(mx, r.end.y + 3), C_RED, 4.0)
-		draw_rect(r, C_BROWN, false, 2.0)
+			_zone(r, band_lo, band_hi, band_t)
+		draw_rect(Rect2(r.position + Vector2(2, r.size.y * 0.24), Vector2((r.size.x - 4.0) * clampf(frac, 0.0, 1.0), r.size.y * 0.52)), col)
+		_plate(r, Color(UI.INK, 0.0), UI.INK, 6)
+		var x := r.position.x + r.size.x * clampf(frac, 0.0, 1.0)
+		draw_line(Vector2(x, r.position.y - 3.0), Vector2(x, r.end.y + 3.0), UI.INK, 7.0)
+		draw_line(Vector2(x, r.position.y - 2.0), Vector2(x, r.end.y + 2.0), UI.RED, 4.0)
+
+	## A dong leaf: pointed at both ends, with a rib and veins.
+	func _leaf(c: Vector2, half: Vector2, col: Color) -> void:
+		var pts := PackedVector2Array()
+		for k in 13:
+			var t := k / 12.0
+			pts.append(c + Vector2(-half.x + 2.0 * half.x * t, -half.y * sin(PI * t)))
+		for k in range(11, 0, -1):
+			var t := k / 12.0
+			pts.append(c + Vector2(-half.x + 2.0 * half.x * t, half.y * sin(PI * t)))
+		draw_colored_polygon(pts, col)
+		var veins := PackedVector2Array([c - Vector2(half.x * 0.96, 0), c + Vector2(half.x * 0.96, 0)])
+		for k in 4:
+			var x := c.x + half.x * (-0.6 + 0.34 * k)
+			for side: float in [-1.0, 1.0]:
+				veins.append(Vector2(x, c.y))
+				veins.append(Vector2(x + half.x * 0.24, c.y + side * half.y * 0.62))
+		draw_multiline(veins, col.darkened(0.32), maxf(1.5, half.y * 0.07))
+		pts.append(pts[0])
+		draw_polyline(pts, UI.INK, 2.0, true)
+
+	## Small heap of grains in a bowl.
+	func _bowl(c: Vector2, r: float, fill: Color) -> void:
+		draw_circle(c + Vector2(0, -r * 0.02), r * 0.72, UI.INK, true, -1.0, true)
+		draw_circle(c + Vector2(0, -r * 0.02), r * 0.72 - 2.0, fill, true, -1.0, true)
+		for g: Vector2 in [Vector2(-0.3, -0.35), Vector2(0.12, -0.5), Vector2(0.38, -0.25), Vector2(-0.05, -0.2)]:
+			draw_circle(c + g * r, r * 0.07, fill.darkened(0.3), true, -1.0, true)
+		var bowl := PackedVector2Array([c + Vector2(-r, 0)])
+		for k in 9:
+			bowl.append(c + Vector2.from_angle(PI - PI * k / 8.0) * Vector2(r, r * 0.86))
+		draw_colored_polygon(bowl, UI.INDIGO)
+		draw_line(c + Vector2(-r * 0.8, r * 0.3), c + Vector2(r * 0.8, r * 0.3), UI.PAPER_LIGHT, maxf(2.0, r * 0.09))
+		bowl.append(bowl[0])
+		draw_polyline(bowl, UI.INK, 2.0, true)
+
+	func _slab(c: Vector2, half: Vector2, col: Color, radius := 6) -> Rect2:
+		var r := Rect2(c - half, half * 2.0)
+		_plate(r, col, UI.INK, radius)
+		return r
+
+	## One thing from the pile, about `r` around `c`.
+	func _item(id: String, c: Vector2, r: float) -> void:
+		var col: Color = ITEM_COL.get(id, Color.GRAY)
+		var thin := maxf(1.5, r * 0.07)
+		match id:
+			"nep", "dau":
+				_bowl(c, r, col)
+			"gao_te":  # a sack, not a bowl
+				_slab(c + Vector2(0, r * 0.15), Vector2(r * 0.7, r * 0.75), col, 10)
+				draw_line(c + Vector2(-r * 0.45, -r * 0.55), c + Vector2(r * 0.45, -r * 0.55), UI.INK, r * 0.2)
+				for g: Vector2 in [Vector2(-0.25, 0.1), Vector2(0.2, 0.2), Vector2(-0.05, 0.45)]:
+					draw_line(c + g * r, c + (g + Vector2(0.12, -0.12)) * r, UI.INK_SOFT, thin)
+			"thit":
+				var m := _slab(c, Vector2(r, r * 0.62), col, 10)
+				draw_rect(Rect2(m.position + Vector2(4, m.size.y * 0.24), Vector2(m.size.x - 8.0, m.size.y * 0.16)), Color("fbe9df"))
+				draw_rect(Rect2(m.position + Vector2(4, m.size.y * 0.62), Vector2(m.size.x - 8.0, m.size.y * 0.16)), Color("b8574a"))
+			"la":
+				_leaf(c + Vector2(0, -r * 0.24), Vector2(r * 1.15, r * 0.42), col.darkened(0.12))
+				_leaf(c + Vector2(0, r * 0.3), Vector2(r * 1.15, r * 0.42), col)
+			"lat":
+				for k in 5:
+					var y := c.y + r * (-0.6 + 0.3 * k)
+					draw_line(Vector2(c.x - r, y), Vector2(c.x + r, y - r * 0.12), UI.INK, r * 0.2)
+					draw_line(Vector2(c.x - r + 1.0, y), Vector2(c.x + r - 1.0, y - r * 0.12), col, r * 0.12)
+				draw_line(c + Vector2(0, -r * 0.8), c + Vector2(0, r * 0.75), UI.RED, r * 0.16)
+			"ot":
+				var ch := PackedVector2Array([c + Vector2(-0.75, -0.45) * r, c + Vector2(-0.2, -0.5) * r, c + Vector2(0.45, -0.1) * r, c + Vector2(0.95, 0.65) * r,
+					c + Vector2(0.2, 0.4) * r, c + Vector2(-0.5, 0.05) * r])
+				_shape(ch, col)
+				draw_line(c + Vector2(-0.7, -0.35) * r, c + Vector2(-1.0, -0.75) * r, C_LEAF_D, r * 0.16)
+			"keo":
+				_shape(PackedVector2Array([c + Vector2(-1.0, -0.45) * r, c + Vector2(-0.4, 0) * r, c + Vector2(-1.0, 0.45) * r]), col.darkened(0.15))
+				_shape(PackedVector2Array([c + Vector2(1.0, -0.45) * r, c + Vector2(0.4, 0) * r, c + Vector2(1.0, 0.45) * r]), col.darkened(0.15))
+				draw_circle(c, r * 0.56, UI.INK, true, -1.0, true)
+				draw_circle(c, r * 0.56 - 2.0, col, true, -1.0, true)
+				draw_arc(c, r * 0.3, 0.3, 4.4, 14, UI.PAPER_LIGHT, r * 0.12, true)
+			"ca_rot":
+				_shape(PackedVector2Array([c + Vector2(-0.42, -0.4) * r, c + Vector2(0.42, -0.4) * r, c + Vector2(0.1, 0.95) * r, c + Vector2(-0.1, 0.95) * r]), col)
+				for k in 3:
+					draw_line(c + Vector2(0, -r * 0.4), c + Vector2((k - 1) * 0.36, -0.98) * r, C_LEAF, r * 0.15)
+				draw_line(c + Vector2(-0.25, 0.05) * r, c + Vector2(0.05, 0.05) * r, UI.INK_SOFT, thin)
+				draw_line(c + Vector2(0.0, 0.4) * r, c + Vector2(0.2, 0.4) * r, UI.INK_SOFT, thin)
+			"bisc":
+				_slab(c, Vector2(r * 0.88, r * 0.62), col, 6)
+				for k in 6:
+					draw_circle(c + Vector2((k % 3 - 1) * 0.5, -0.24 + 0.48 * (k / 3)) * r, r * 0.08, UI.INK_SOFT, true, -1.0, true)
+			"bao":
+				var p := _slab(c, Vector2(r * 0.72, r * 0.86), UI.PAPER_LIGHT, 3)
+				draw_rect(Rect2(p.position + Vector2(r * 0.18, r * 0.2), Vector2(r * 1.08, r * 0.24)), UI.INK)
+				for k in 4:
+					var y := p.position.y + r * (0.68 + 0.24 * k)
+					draw_line(Vector2(p.position.x + r * 0.18, y), Vector2(p.end.x - r * 0.18, y), UI.INK_SOFT, thin)
+			"khoai":
+				var ov := PackedVector2Array()
+				for k in 16:
+					ov.append(c + Vector2.from_angle(TAU * k / 16.0) * Vector2(r * 0.95, r * (0.62 if k % 5 else 0.7)))
+				_shape(ov, col)
+				for g: Vector2 in [Vector2(-0.4, -0.1), Vector2(0.15, 0.2), Vector2(0.45, -0.2)]:
+					draw_circle(c + g * r, r * 0.07, UI.INK_SOFT, true, -1.0, true)
+			"sua":
+				_shape(PackedVector2Array([c + Vector2(-0.66, -0.5) * r, c + Vector2(0.66, -0.5) * r, c + Vector2(0.46, 0.85) * r, c + Vector2(-0.46, 0.85) * r]), col)
+				draw_rect(Rect2(c + Vector2(-0.52, 0.0) * r, Vector2(1.04, 0.34) * r), UI.INDIGO)
+				draw_line(c + Vector2(-0.8, -0.56) * r, c + Vector2(0.8, -0.56) * r, UI.INK, r * 0.2)
+			_:
+				draw_circle(c, r * 0.8, UI.INK, true, -1.0, true)
+				draw_circle(c, r * 0.8 - 2.0, col, true, -1.0, true)
+
+	func _shape(pts: PackedVector2Array, col: Color) -> void:
+		draw_colored_polygon(pts, col)
+		pts.append(pts[0])
+		draw_polyline(pts, UI.INK, 2.0, true)
 
 	func _square(r: Rect2, layers: Array, cur: int) -> void:
 		# cake cross-section: layers from the bottom up
-		draw_rect(r, C_LEAF)
+		_raised(r, C_LEAF, UI.INK, 8)
 		var inner := r.grow(-r.size.x * 0.08)
+		draw_rect(inner, C_LEAF_D)
 		var lh := inner.size.y / BC.LAYERS.size()
 		for i in BC.LAYERS.size():
 			var y := inner.end.y - (i + 1) * lh
 			var lr := Rect2(inner.position.x, y, inner.size.x, lh)
 			if i < layers.size():
 				var id := str(BC.LAYERS[i])
-				draw_rect(lr, C_RICE if id == "nep" else (C_BEAN if id == "dau" else C_MEAT))
-				var q := int(layers[i])
-				if q < 2:
-					draw_line(lr.position + Vector2(3, lh * 0.5), lr.end - Vector2(3, lh * 0.5), Color(C_BROWN, 0.6), 2.0)   # a wobbly layer
-				draw_rect(lr, Color(C_BROWN, 0.5), false, 1.0)
+				var col := C_RICE if id == "nep" else (C_BEAN if id == "dau" else C_MEAT)
+				draw_rect(lr, col)
+				var dots := col.darkened(0.16)
+				for k in 9:
+					draw_circle(lr.position + Vector2(lr.size.x * (0.06 + 0.11 * k), lh * (0.3 if k % 2 == 0 else 0.68)), maxf(1.5, lh * 0.07), dots, true, -1.0, true)
+				if int(layers[i]) < 2:   # a wobbly layer
+					var wave := PackedVector2Array()
+					for k in 13:
+						wave.append(lr.position + Vector2(3.0 + (lr.size.x - 6.0) * k / 12.0, lh * (0.5 + (0.12 if k % 2 == 0 else -0.12))))
+					draw_polyline(wave, C_BROWN, 2.5, true)
+				draw_line(lr.position, lr.position + Vector2(lr.size.x, 0), Color(C_BROWN, 0.6), 2.0)
 			elif i == cur:
-				draw_rect(lr, Color(1, 1, 1, 0.35))
-				draw_rect(lr, C_GOLD, false, 3.0)
-			else:
-				draw_rect(lr, Color(0, 0, 0, 0.12))
-		draw_rect(r, C_LEAF_D, false, 3.0)
+				draw_rect(lr, Color(UI.PAPER_LIGHT, 0.5))
+				draw_rect(lr.grow(-1.5), UI.GOLD, false, 4.0)
+		_plate(r, Color(UI.INK, 0.0), UI.INK, 8, 3)
+
+	## The folded parcel, tied so far with `ties` crossed strips.
+	func _parcel(r: Rect2, ties: int) -> void:
+		var q := r.size.x
+		_raised(r, C_LEAF, UI.INK, 8)
+		var folds := PackedVector2Array([r.position, r.get_center(), Vector2(r.end.x, r.position.y), r.get_center(), r.end, r.get_center(),
+			Vector2(r.position.x, r.end.y), r.get_center()])
+		draw_rect(r.grow(-q * 0.13), Color(C_LEAF_D, 0.45))
+		draw_multiline(folds, Color(C_LEAF_D, 0.8), 3.0)
+		_plate(r, Color(UI.INK, 0.0), UI.INK, 8, 3)
+		for k in ties:
+			var at := 0.33 + 0.34 * k
+			for w: Array in [[UI.INK, q * 0.045 + 3.0], [UI.GOLD_LIGHT, q * 0.045]]:
+				draw_line(Vector2(r.position.x, r.position.y + r.size.y * at), Vector2(r.end.x, r.position.y + r.size.y * at), w[0], w[1])
+				draw_line(Vector2(r.position.x + q * at, r.position.y), Vector2(r.position.x + q * at, r.end.y), w[0], w[1])
 
 	# ---- main draw ---------------------------------------------------------------------------------
 	func _draw() -> void:
@@ -228,40 +414,44 @@ class Board extends Control:
 			return
 		var w := size.x
 		var h := size.y
-		draw_rect(Rect2(0, 0, w, h), C_PAPER)
-		draw_rect(Rect2(0, 0, w, STRIP), Color(0.93, 0.87, 0.70))
 		var st := stage()
+		_plate(Rect2(0, 0, w, h), UI.PAPER, UI.INK, 14, 3)
+		_plate(Rect2(3, 3, w - 6.0, _strip()), UI.PAPER_DARK, UI.PAPER_DARK, 11, 0)
+		draw_line(Vector2(3, _strip() + 2.0), Vector2(w - 3.0, _strip() + 2.0), Color(UI.RED, 0.55), 2.0)
 		match st:
 			"pick":
 				_draw_pick(w, h)
 			"leaf":
-				_draw_leaf(w, h)
+				_draw_leaf()
 			"fill":
-				_draw_fill(w, h)
+				_draw_fill()
 			"wrap":
-				_draw_wrap(w, h)
+				_draw_wrap()
 			"fire":
-				_draw_fire(w, h)
+				_draw_fire()
 			"press":
-				_draw_press(w, h)
+				_draw_press()
 		if st != "pick":
-			_t(status, 10, 3, 18, Color("2b1d10"), w - 20)
-		draw_rect(Rect2(0, 0, w, h), C_BROWN, false, 2.0)
+			_t(status, 14, 4.0 * _u(), 18, UI.INK, w - 28.0, HORIZONTAL_ALIGNMENT_CENTER, true)
 		if paused:
-			draw_rect(Rect2(0, STRIP, w, h - STRIP), Color(0.1, 0.1, 0.15, 0.55))
+			_plate(Rect2(3, 3, w - 6.0, h - 6.0), UI.SCRIM, UI.SCRIM, 11, 0)
 			_banner(Loc.t("bchung_paused"), Vector2(w * 0.5, h * 0.5), 34)
 		elif msg != "":
-			_banner(msg, Vector2(w * 0.5, STRIP + 24.0), 20)
+			_banner(msg, Vector2(w * 0.5, _strip() + 28.0 * _u()), 20)
 
-	func _banner(text: String, center: Vector2, fsz: int) -> void:
-		var f := get_theme_default_font()
+	func _banner(text: String, center: Vector2, px: float) -> void:
+		var f: Font = UI.ACCESS.font(UI.FONT_STRONG, "strong")
+		var fsz := int(px * _u())
+		var wide := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz).x
+		if wide > size.x - 50.0:
+			fsz = maxi(12, int(fsz * (size.x - 50.0) / wide))
 		var tw := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz)
-		var r := Rect2(center.x - tw.x * 0.5 - 14, center.y - tw.y * 0.5 - 6, tw.x + 28, tw.y + 12)
-		draw_rect(r, Color(0.12, 0.08, 0.04, 0.9))
-		draw_rect(r, C_GOLD, false, 2.0)
-		draw_string(f, Vector2(r.position.x + 14, r.position.y + 6 + f.get_ascent(fsz)), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz, Color.WHITE)
+		var r := Rect2(center.x - tw.x * 0.5 - 18, center.y - tw.y * 0.5 - 7, tw.x + 36, tw.y + 14)
+		_plate(r, UI.LACQUER, UI.GOLD, 12)
+		draw_string(f, Vector2(r.position.x + 18, r.position.y + 7 + f.get_ascent(fsz)), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz, UI.PAPER_LIGHT)
 
 	func _draw_pick(w: float, h: float) -> void:
+		var u := _u()
 		var pile: Array = s["pile"]
 		var picked: Array = s["picked"]
 		# strip: the five things we need, each with a tick box
@@ -269,148 +459,165 @@ class Board extends Control:
 		for it: Dictionary in BC.items():
 			if bool(it["ok"]):
 				need_ids.append(str(it["id"]))
-		var cw5 := w / need_ids.size()
+		var cw5 := (w - 20.0) / need_ids.size()
+		var b := 20.0 * u
 		for k in need_ids.size():
 			var got := false
 			for i in pile.size():
 				if bool(picked[i]) and str(BC.pile_item(s, i)["id"]) == need_ids[k]:
 					got = true
-			var bx := k * cw5 + 6.0
-			draw_rect(Rect2(bx, 6, 18, 18), Color.WHITE)
-			draw_rect(Rect2(bx, 6, 18, 18), C_BROWN, false, 2.0)
+			var box := Rect2(k * cw5 + 14.0, (_strip() - b) * 0.5 + 2.0, b, b)
+			_plate(box, UI.WASH_JADE if got else UI.PAPER_LIGHT, UI.INK, 5)
 			if got:
-				_check(Vector2(bx + 9, 15), 7.0, C_LEAF_D)
-			_t(Loc.pick(BC.item_name(need_ids[k])), bx + 24, 4, 16, Color("2b1d10") if not got else Color(C_BROWN, 0.55), cw5 - 30)
+				_check(box.get_center(), b * 0.34, UI.GREEN)
+			_t(Loc.pick(BC.item_name(need_ids[k])), box.end.x + 8.0, 5.0 * u, 16, UI.INK if not got else UI.INK_SOFT, cw5 - b - 18.0, HORIZONTAL_ALIGNMENT_LEFT, not got)
 		var n := pile.size()
 		var cols := _pick_cols()
 		var rows := int(ceil(float(n) / cols))
-		var top := STRIP + 4.0
+		var top := _strip() + 4.0
 		var cw := w / cols
 		var ch := (h - top) / rows
 		for i in n:
-			var r := Rect2((i % cols) * cw + 3, top + (i / cols) * ch + 3, cw - 6, ch - 6)
+			var r := Rect2((i % cols) * cw + 7.0, top + (i / cols) * ch + 5.0, cw - 14.0, ch - 12.0)
 			var it: Dictionary = BC.pile_item(s, i)
 			var got2 := bool(picked[i])
-			draw_rect(r, Color(0.85, 0.92, 0.80) if got2 else Color(1, 1, 1, 0.92))
-			draw_rect(r, C_BROWN, false, 2.0)
-			var rad := minf(ch * 0.22, 15.0)
-			draw_circle(Vector2(r.position.x + r.size.x * 0.5, r.position.y + rad + 5), rad, ITEM_COL.get(str(it["id"]), Color.GRAY))
-			draw_arc(Vector2(r.position.x + r.size.x * 0.5, r.position.y + rad + 5), rad, 0, TAU, 20, C_BROWN, 1.5)
-			_t(Loc.pick(it["name"]), r.position.x + 2, r.position.y + rad * 2 + 8, 17, Color("2b1d10"), r.size.x - 4, HORIZONTAL_ALIGNMENT_CENTER)
-			if got2:
-				_check(Vector2(r.end.x - 16, r.position.y + 16), 9.0, C_LEAF_D)
-			if i == int(s["bad_tap"]):
-				draw_rect(r, Color(C_RED, 0.22))
-				_cross(Vector2(r.end.x - 16, r.position.y + 16), 8.0, C_RED)
+			var bad := i == int(s["bad_tap"])
+			_raised(r, UI.WASH_JADE if got2 else (UI.WASH_RED if bad else UI.PAPER_LIGHT))
+			var words := 25.0 * u
+			var rad := minf((r.size.y - words - 8.0) * 0.42, r.size.x * 0.24)
+			_item(str(it["id"]), Vector2(r.get_center().x, r.position.y + (r.size.y - words) * 0.5 + 2.0), rad)
+			_t(Loc.pick(it["name"]), r.position.x + 6.0, r.end.y - words - 2.0, 17, UI.INK, r.size.x - 12.0, HORIZONTAL_ALIGNMENT_CENTER, true)
+			var mk := 11.0 * u
+			var at := Vector2(r.end.x - mk - 8.0, r.position.y + mk + 8.0)
+			if got2 or bad:
+				draw_circle(at, mk + 2.0, UI.INK, true, -1.0, true)
+				draw_circle(at, mk, UI.GREEN if got2 else UI.RED, true, -1.0, true)
+				if got2:
+					_check(at, mk * 0.55, UI.PAPER_LIGHT)
+				else:
+					_cross(at, mk * 0.42, UI.PAPER_LIGHT)
 			if has_focus() and i == cursor:
-				draw_rect(r.grow(-1), C_GOLD, false, 4.0)
+				_plate(r.grow(3.0), Color(UI.GOLD, 0.0), UI.GOLD, 12, 4)
 
-	func _draw_leaf(w: float, h: float) -> void:
+	func _draw_leaf() -> void:
 		var r := _leaf_box()
 		var nums: Array = s["leaf_nums"]
 		var done: Array = s["leaf_done"]
-		draw_rect(r, Color(0.88, 0.80, 0.62))
+		_raised(r, UI.PAPER_SHADE, UI.INK, 12)
 		for q in 4:
-			var qr := Rect2(r.position.x + (q % 2) * r.size.x * 0.5, r.position.y + (q / 2) * r.size.y * 0.5, r.size.x * 0.5, r.size.y * 0.5)
-			var d := bool(done[q])
-			draw_rect(qr.grow(-3), C_LEAF if d else Color(1, 1, 1, 0.55))
-			draw_rect(qr.grow(-3), C_LEAF_D if d else C_BROWN, false, 2.0)
-			if d:
-				draw_line(qr.position + Vector2(8, qr.size.y * 0.5), qr.end - Vector2(8, qr.size.y * 0.5), C_LEAF_D, 2.0)
-				_check(qr.get_center(), minf(qr.size.x, qr.size.y) * 0.2, Color.WHITE)
+			var qr := Rect2(r.position.x + (q % 2) * r.size.x * 0.5, r.position.y + (q / 2) * r.size.y * 0.5, r.size.x * 0.5, r.size.y * 0.5).grow(-6.0)
+			var c := qr.get_center()
+			if bool(done[q]):
+				_plate(qr, UI.WASH_JADE, C_LEAF_D, 8)
+				_leaf(c, qr.size * Vector2(0.47, 0.33), C_LEAF)
+				_check(c, qr.size.y * 0.16, UI.PAPER_LIGHT)
 			else:
-				_t(str(int(nums[q])), qr.position.x, qr.get_center().y - 16, 32, C_BROWN, qr.size.x, HORIZONTAL_ALIGNMENT_CENTER)
+				_plate(qr, UI.PAPER_LIGHT, UI.INK_SOFT, 8)
+				_leaf(c, qr.size * Vector2(0.47, 0.33), Color(UI.PAPER_SHADE, 0.55))
+				var rad := qr.size.y * 0.2
+				draw_circle(c, rad, UI.INK, true, -1.0, true)
+				draw_circle(c, rad - 2.5, UI.GOLD, true, -1.0, true)
+				var f: Font = UI.ACCESS.font(UI.FONT_STRONG, "strong")
+				var fsz := maxi(14, int(rad * 1.2))
+				draw_string(f, Vector2(c.x - rad, c.y + (f.get_ascent(fsz) - f.get_descent(fsz)) * 0.5), str(int(nums[q])), HORIZONTAL_ALIGNMENT_CENTER, rad * 2.0, fsz, UI.INK)
 			if has_focus() and q == cursor:
-				draw_rect(qr.grow(-1), C_GOLD, false, 4.0)
-		draw_rect(r, C_BROWN, false, 3.0)
+				_plate(qr.grow(3.0), Color(UI.GOLD, 0.0), UI.GOLD, 10, 4)
 
-	func _draw_fill(w: float, h: float) -> void:
-		var q := minf(h - STRIP - 10.0, w * 0.34)
-		var sq := Rect2(w * 0.04, STRIP + 6.0, q, q)
-		_square(sq, s["fill_q"], int(s["layer"]))
-		var mx := sq.end.x + 24.0
-		var mr := Rect2(mx, STRIP + 46.0, w - mx - 16.0, 24.0)
+	func _draw_fill() -> void:
+		var u := _u()
+		_square(_pic_box(), s["fill_q"], int(s["layer"]))
+		var lane := _lane()
 		var layer := int(s["layer"])
+		var need := BC.layer_need(s)
 		var head := ""
 		if str(s["fphase"]) == "choose":
-			head = Loc.t("bchung_fill_choose") % [layer + 1, BC.LAYERS.size(), Loc.pick(BC.item_name(BC.layer_need(s)))]
+			head = Loc.t("bchung_fill_choose") % [layer + 1, BC.LAYERS.size(), Loc.pick(BC.item_name(need))]
 		else:
-			head = Loc.t("bchung_fill_stop") % [Loc.pick(BC.item_name(BC.layer_need(s)))]
-		if bool(s["many"]) and BC.layer_need(s) == "thit":
+			head = Loc.t("bchung_fill_stop") % [Loc.pick(BC.item_name(need))]
+		if bool(s["many"]) and need == "thit":
 			head += " (" + Loc.t("bchung_ask_" + str(s["ask"])) + ")"
-		_t(head, mx, STRIP + 8, 18, C_BROWN, w - mx - 8)
-		_meter(mr, Loc.t("bchung_less"), Loc.t("bchung_more"), Loc.t("bchung_just_right"))
+		_t(head, lane.position.x, lane.position.y - 50.0 * u, 18, UI.INK, lane.size.x, HORIZONTAL_ALIGNMENT_LEFT, true)
+		_meter(lane, Loc.t("bchung_less"), Loc.t("bchung_more"), Loc.t("bchung_just_right"))
+		var above := lane.position.y - 58.0 * u - _strip()
+		if above > 70.0:
+			_item(need, Vector2(lane.position.x + above * 0.42, _strip() + above * 0.52), above * 0.34)
 
-	func _draw_wrap(w: float, h: float) -> void:
-		var q := minf(h - STRIP - 10.0, w * 0.34)
-		var sq := Rect2(w * 0.05, STRIP + 6.0, q, q)
-		draw_rect(sq, C_LEAF)
-		draw_rect(sq.grow(-q * 0.12), Color(C_LEAF_D, 0.8))
-		draw_rect(sq, C_LEAF_D, false, 3.0)
+	func _draw_wrap() -> void:
+		var u := _u()
 		var done := (s["wq"] as Array).size()
 		var tot := int(s["ties_total"])
-		for k in done:
-			var pos := 0.33 + 0.34 * k
-			draw_line(Vector2(sq.position.x, sq.position.y + q * pos), Vector2(sq.end.x, sq.position.y + q * pos), C_GOLD, 5.0)
-			draw_line(Vector2(sq.position.x + q * pos, sq.position.y), Vector2(sq.position.x + q * pos, sq.end.y), C_GOLD, 5.0)
-		_t(Loc.t("bchung_wrap_count") % [mini(done + 1, tot), tot], w * 0.46, STRIP + 8, 19, C_BROWN, w * 0.5)
-		var br := _wrap_bar()
+		_parcel(_pic_box(), done)
+		var br := _lane()
+		_t(Loc.t("bchung_wrap_count") % [mini(done + 1, tot), tot], br.position.x, br.position.y - 50.0 * u, 18, UI.INK, br.size.x, HORIZONTAL_ALIGNMENT_LEFT, true)
 		var wc := float(s["wc"]) / 100.0
 		var hw := float(s["whw"]) / 100.0
-		draw_rect(br, Color(1, 1, 1, 0.85))
-		draw_rect(Rect2(br.position.x + br.size.x * (wc - hw * 2.0), br.position.y, br.size.x * hw * 4.0, br.size.y), C_NEARZ)
-		var zr := Rect2(br.position.x + br.size.x * (wc - hw), br.position.y, br.size.x * hw * 2.0, br.size.y)
-		draw_rect(zr, C_OKZ)
-		draw_rect(zr, Color("2c6228"), false, 2.0)
-		_t(Loc.t("bchung_just_right"), zr.position.x - 30, br.position.y - 18, 15, Color("2c6228"), zr.size.x + 60, HORIZONTAL_ALIGNMENT_CENTER)
-		var vx := br.position.x + br.size.x * float(s["wval"]) / 100.0
-		draw_line(Vector2(vx, br.position.y - 4), Vector2(vx, br.end.y + 4), C_RED, 5.0)
-		draw_colored_polygon(PackedVector2Array([Vector2(vx - 9, br.end.y + 14), Vector2(vx + 9, br.end.y + 14), Vector2(vx, br.end.y + 3)]), C_RED)
-		draw_rect(br, C_BROWN, false, 2.0)
-		_t(Loc.t("bchung_loose"), br.position.x, br.end.y + 18, 15, Color(C_BROWN, 0.9))
-		_t(Loc.t("bchung_tight"), br.position.x, br.end.y + 18, 15, Color(C_BROWN, 0.9), br.size.x, HORIZONTAL_ALIGNMENT_RIGHT)
+		_plate(br, UI.PAPER_LIGHT, UI.INK, 6)
+		draw_rect(Rect2(br.position.x + br.size.x * maxf(wc - hw * 2.0, 0.0), br.position.y + 2.0, br.size.x * (minf(wc + hw * 2.0, 1.0) - maxf(wc - hw * 2.0, 0.0)), br.size.y - 4.0), C_NEARZ)
+		_zone(br, wc - hw, wc + hw, Loc.t("bchung_just_right"))
+		_plate(br, Color(UI.INK, 0.0), UI.INK, 6)
+		_needle(br.position.x + br.size.x * float(s["wval"]) / 100.0, br)
+		_ends(br, Loc.t("bchung_loose"), Loc.t("bchung_tight"))
 
-	func _draw_fire(w: float, h: float) -> void:
-		var fire := int(s["fire"])
-		var water := int(s["water"])
-		# the pot
-		var pw := minf(w * 0.28, h - STRIP - 14.0)
-		var px := w * 0.05
-		var py := STRIP + 8.0
-		var pot := Rect2(px, py + pw * 0.1, pw, pw * 0.55)
-		draw_rect(pot, Color("3a3a42"))
-		var wl := pot.size.y * float(water) / BC.WATER_MAX
-		draw_rect(Rect2(pot.position.x + 3, pot.end.y - wl, pot.size.x - 6, wl), Color(0.3, 0.55, 0.9, 0.55))
-		draw_rect(Rect2(pot.position.x - 4, pot.position.y - 5, pot.size.x + 8, 8), Color("55555d"))
-		draw_rect(Rect2(pot.position.x + 6, pot.position.y + pot.size.y * 0.15, pot.size.x - 12, pot.size.y * 0.22), Color(C_LEAF, 0.0))
-		# flames grow with the fire
-		var fh := (pw * 0.34) * float(fire) / BC.FIRE_MAX
+	func _draw_fire() -> void:
+		var u := _u()
+		var fire := float(s["fire"]) / BC.FIRE_MAX
+		var water := float(s["water"]) / BC.WATER_MAX
+		var pic := _pic_box()
+		var pw := pic.size.x
+		var base := pic.end.y - pw * 0.04
+		var pot := Rect2(pic.position.x + pw * 0.08, pic.position.y + pw * 0.14, pw * 0.84, pw * 0.52)
+		# logs, then flames that grow with the fire
 		for k in 3:
-			var fx := pot.position.x + pot.size.x * (0.2 + 0.3 * k)
-			draw_colored_polygon(PackedVector2Array([Vector2(fx - 9, pot.end.y + pw * 0.3), Vector2(fx + 9, pot.end.y + pw * 0.3), Vector2(fx, pot.end.y + pw * 0.3 - maxf(4.0, fh))]), Color("e8622a") if fire > 0 else Color(0.5, 0.5, 0.5, 0.4))
-		draw_rect(Rect2(pot.position.x, pot.end.y + pw * 0.3, pot.size.x, 6), C_BROWN)
+			var ly := base - pw * 0.05 * (1 if k == 1 else 0)
+			var lx := pic.position.x + pw * (0.16 + 0.24 * k)
+			draw_line(Vector2(lx, ly), Vector2(lx + pw * 0.22, ly - pw * 0.03), UI.INK, pw * 0.085)
+			draw_line(Vector2(lx + 2.0, ly), Vector2(lx + pw * 0.22 - 2.0, ly - pw * 0.03), C_BROWN, pw * 0.085 - 5.0)
+		if fire > 0.0:
+			var fh := pw * (0.12 + 0.34 * fire)
+			var sway := 0.0 if UI.ACCESS.reduce_motion() else sin(float(int(s["t"])) * 0.9) * pw * 0.02
+			for k in 5:
+				var tall := fh * (1.0 if k % 2 == 0 else 0.74)
+				var foot := Vector2(pic.position.x + pw * (0.2 + 0.15 * k), base - pw * 0.04)
+				_flame(foot, tall, pw * 0.085, sway, Color("e8622a"))
+				_flame(foot, tall * 0.55, pw * 0.045, sway * 0.6, Color("f6c445"))
+		_raised(pot, Color("3a3a42"), UI.INK, 14)
+		var wl := (pot.size.y - 10.0) * water
+		_plate(Rect2(pot.position.x + 5.0, pot.end.y - 5.0 - wl, pot.size.x - 10.0, wl), Color("5b8fc4") if water * BC.WATER_MAX >= BC.WATER_MIN else Color("a8b7c4"), Color("5b8fc4"), 9, 0)
+		for k in 2:   # the cakes in the water
+			var cr := Rect2(pot.position.x + pot.size.x * (0.14 + 0.4 * k), pot.end.y - pot.size.y * 0.62, pot.size.x * 0.32, pot.size.y * 0.5)
+			_plate(cr, C_LEAF, UI.INK, 5)
+			draw_line(Vector2(cr.get_center().x, cr.position.y + 2.0), Vector2(cr.get_center().x, cr.end.y - 2.0), UI.GOLD_LIGHT, 3.0)
+			draw_line(Vector2(cr.position.x + 2.0, cr.get_center().y), Vector2(cr.end.x - 2.0, cr.get_center().y), UI.GOLD_LIGHT, 3.0)
+		_plate(Rect2(pot.position.x - pw * 0.04, pot.position.y - pw * 0.05, pot.size.x + pw * 0.08, pw * 0.08), Color("6a6a74"), UI.INK, 6)
 		# gauges
-		var gx := px + pw + 28.0
-		var gw := w - gx - 16.0
+		var r := _side()
 		var lo := float(s["lo"]) / BC.FIRE_MAX
 		var hi := float(s["hi"]) / BC.FIRE_MAX
-		_t(Loc.t("bchung_gauge_fire"), gx, STRIP + 4, 16, C_BROWN, gw)
-		_bar(Rect2(gx, STRIP + 36.0, gw, 22.0), float(fire) / BC.FIRE_MAX, Color("e8622a"), lo, hi, Loc.t("bchung_just_right"))
-		_t(Loc.t("bchung_gauge_water"), gx, STRIP + 62, 16, C_BROWN, gw)
-		_bar(Rect2(gx, STRIP + 82.0, gw, 14.0), float(water) / BC.WATER_MAX, Color("3a7fd0"), float(BC.WATER_MIN) / BC.WATER_MAX, 1.0, "")
-		if h > STRIP + 150.0:
-			_bar(Rect2(gx, STRIP + 112.0, gw, 12.0), float(int(s["ft"])) / maxi(1, int(s["D"])), C_LEAF)
+		var clock := r.size.y > 172.0 * u
+		var y := r.position.y + maxf(2.0, (r.size.y - (172.0 if clock else 124.0) * u) * 0.5)
+		_t(Loc.t("bchung_gauge_fire"), r.position.x, y, 16, UI.INK, r.size.x, HORIZONTAL_ALIGNMENT_LEFT, true)
+		_bar(Rect2(r.position.x, y + 28.0 * u, r.size.x, 28.0 * u), fire, Color("e8622a"), lo, hi, Loc.t("bchung_just_right"))
+		_t(Loc.t("bchung_gauge_water"), r.position.x, y + 66.0 * u, 16, UI.INK, r.size.x, HORIZONTAL_ALIGNMENT_LEFT, true)
+		_bar(Rect2(r.position.x, y + 92.0 * u, r.size.x, 22.0 * u), water, Color("3a7fd0"), float(BC.WATER_MIN) / BC.WATER_MAX, 1.0, "")
+		if clock:
+			var cr := Rect2(r.position.x, y + 140.0 * u, r.size.x, 18.0 * u)
+			_plate(cr, UI.PAPER_LIGHT, UI.INK, 6)
+			_plate(Rect2(cr.position, Vector2(maxf(cr.size.x * clampf(float(int(s["ft"])) / maxi(1, int(s["D"])), 0.0, 1.0), 8.0), cr.size.y)), UI.GOLD, UI.INK, 6)
 
-	func _draw_press(w: float, h: float) -> void:
-		var q := minf(h - STRIP - 10.0, w * 0.34)
-		var sq := Rect2(w * 0.05, STRIP + 6.0 + q * 0.12, q, q * 0.88)
-		draw_rect(sq, C_LEAF)
-		draw_rect(sq.grow(-q * 0.1), Color(C_LEAF_D, 0.8))
-		draw_rect(sq, C_LEAF_D, false, 3.0)
-		draw_rect(Rect2(sq.position.x - 6, sq.position.y - q * 0.1, sq.size.x + 12, q * 0.1), C_BROWN)
-		var mx := sq.end.x + 24.0
-		_t(Loc.t("bchung_press_hint"), mx, STRIP + 8, 19, C_BROWN, w - mx - 8)
-		_meter(Rect2(mx, STRIP + 46.0, w - mx - 16.0, 24.0), Loc.t("bchung_soft"), Loc.t("bchung_hard"), Loc.t("bchung_just_right"))
+	func _flame(foot: Vector2, tall: float, half: float, sway: float, col: Color) -> void:
+		draw_colored_polygon(PackedVector2Array([foot + Vector2(-half * 0.6, 0), foot + Vector2(-half, -tall * 0.3), foot + Vector2(-half * 0.4 + sway * 0.4, -tall * 0.62),
+			foot + Vector2(sway, -tall), foot + Vector2(half * 0.55 + sway * 0.4, -tall * 0.55), foot + Vector2(half, -tall * 0.26), foot + Vector2(half * 0.6, 0)]), col)
+
+	func _draw_press() -> void:
+		var u := _u()
+		var pic := _pic_box()
+		var q := pic.size.x
+		_parcel(Rect2(pic.position.x + q * 0.06, pic.position.y + q * 0.2, q * 0.88, q * 0.7), 2)
+		_raised(Rect2(pic.position.x, pic.position.y + q * 0.08, q, q * 0.13), Color("a8763a"), UI.INK, 5)
+		_raised(Rect2(pic.position.x, pic.position.y + q * 0.88, q, q * 0.1), Color("a8763a"), UI.INK, 5)
+		var lane := _lane()
+		_t(Loc.t("bchung_press_hint"), lane.position.x, lane.position.y - 50.0 * u, 18, UI.INK, lane.size.x, HORIZONTAL_ALIGNMENT_LEFT, true)
+		_meter(lane, Loc.t("bchung_soft"), Loc.t("bchung_hard"), Loc.t("bchung_just_right"))
 
 
 var args: Dictionary = {}
@@ -419,10 +626,14 @@ var li := -1
 var easy := false
 var _body: VBoxContainer
 var _board: Board
-var _hud: Label
+var _hud: Label                # what this step asks
+var _guest: Label              # who it is for (level "Many cakes")
+var _time_lbl: Label
+var _step_lbl: Label
 var _ctl: HBoxContainer
 var _timer: Timer
 var _paused := false
+var _held := false              # paused by the help sheet
 var _over := false
 var _seed := 0
 var _serial := 0
@@ -440,12 +651,9 @@ func _ready() -> void:
 	Sfx.music("story")
 	_rng.randomize()
 	easy = bool(args["easy"]) if args.has("easy") else bool(Save.get_v("banhchung_easy", false))
-	var content := UI.page(self, Loc.t("bchung_title"), str(args.get("back", "explore")))
-	_body = VBoxContainer.new()
-	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 8)
-	content.add_child(_body)
+	_body = Shell.open(self, Loc.t("bchung_title"), str(args.get("back", "explore")), {
+		"help": Shell.steps([Loc.t("bchung_intro"), Loc.t("bchung_tip")]), "on_help": _on_help})
+	_step_lbl = Shell.stat(_body, "step", "scroll", 44)
 	_timer = Timer.new()
 	_timer.wait_time = TICK
 	_timer.one_shot = false
@@ -453,7 +661,7 @@ func _ready() -> void:
 	_timer.timeout.connect(_tick)
 	add_child(_timer)
 	if BC.level_count() == 0:
-		_body.add_child(UI.label(Loc.t("bchung_empty"), 26, UI.RED))
+		Shell.intro(_body, {"steps": [Loc.t("bchung_empty")]})
 		return
 	if args.has("level"):
 		open_level(int(args["level"]))
@@ -478,11 +686,24 @@ func _notification(what: int) -> void:
 		toggle_pause()   # never lose a boil because the tab or app went to the background
 
 
+## The fire and the customers wait while the rules are open.
+func _on_help(open: bool) -> void:
+	if open and _board != null and not _over and not _paused:
+		_held = true
+		toggle_pause()
+	elif not open and _held:
+		_held = false
+		if _paused:
+			toggle_pause()
+
+
 func _clear() -> void:
 	if _timer:
 		_timer.stop()
 	_board = null
 	_hud = null
+	_guest = null
+	_time_lbl = null
 	_ctl = null
 	_stop_btn = null
 	_tie_btn = null
@@ -525,56 +746,35 @@ func _show_home() -> void:
 	_over = false
 	s = {}
 	li = -1
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	sc.add_child(vb)
-	vb.add_child(UI.label(Loc.t("bchung_intro"), 22, UI.INK))
-	vb.add_child(UI.label(Loc.t("bchung_legend_note"), 19, Color(UI.INK, 0.85)))
-	vb.add_child(UI.label(Loc.t("bchung_mode"), 22, UI.INDIGO))
-	var mrow := HBoxContainer.new()
-	mrow.add_theme_constant_override("separation", 10)
-	vb.add_child(mrow)
-	for m in [true, false]:
-		var mode_easy: bool = m
-		var sel := easy == mode_easy
-		var mb := UI.button(("[x] " if sel else "[ ] ") + Loc.t("bchung_mode_easy" if mode_easy else "bchung_mode_normal"), func(): _set_mode(mode_easy), Vector2(0, 60))
-		mb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		mb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		mb.modulate = Color(1.0, 0.88, 0.45) if sel else Color.WHITE
-		mrow.add_child(mb)
 	var n := BC.level_count()
 	var cleared := 0
 	var total := 0
+	var cards: Array = []
+	var first: Button = null   # the newest open level
 	for i in n:
 		var st := maxi(stars_of(i, false), stars_of(i, true))
 		total += st
 		if st >= 1:
 			cleared += 1
-	vb.add_child(UI.label(Loc.t("bchung_progress") % [cleared, n, total], 20, UI.INDIGO))
-	var first: Button = null
-	for i in n:
 		var lv: Dictionary = BC.levels()[i]
-		var txt: String
-		if unlocked(i):
-			var key := ("e_" if easy else "n_") + _lid(i)
-			var tail := (Loc.t("bchung_level_stars") % [stars_of(i, easy), best_of(i, easy)]) if _map("banhchung_stars").has(key) else Loc.t("bchung_level_new")
-			var goal := Loc.t("bchung_level_goal_many") if str(lv.get("mode", "single")) == "many" else Loc.t("bchung_level_goal")
-			txt = "%s  (%s)\n%s" % [Loc.t("bchung_level_btn") % [i + 1, Loc.pick(lv["name"])], tail, goal]
-		else:
-			txt = Loc.t("bchung_level_locked") % (i + 1)
-		var b := UI.button(txt, func(): open_level(i), Vector2(0, 72))
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.disabled = not unlocked(i)
-		vb.add_child(b)
-		if unlocked(i) and (i + 1 >= n or not unlocked(i + 1)):
-			first = b   # focus the newest open level
-	vb.add_child(UI.label(Loc.t("bchung_draft"), 16, Color(UI.INK, 0.7)))
+		var open := unlocked(i)
+		var name := Loc.t("bchung_level_btn") % [i + 1, Loc.pick(lv["name"])] if open else Shell.lock_line(Loc.t("bchung_level_locked") % (i + 1), unlocked(i - 1))
+		var played := _map("banhchung_stars").has(("e_" if easy else "n_") + _lid(i))
+		var tail := (Loc.t("bchung_level_stars") % [stars_of(i, easy), best_of(i, easy)]) if played else Loc.t("bchung_level_new")
+		var goal := Loc.t("bchung_level_goal_many") if str(lv.get("mode", "single")) == "many" else Loc.t("bchung_level_goal")
+		var b := Lists.level_card(i + 1, Loc.pick(lv["name"]) if open else name, goal, "%s (%s)\n%s" % [name, tail, goal] if open else name,
+			stars_of(i, easy), open, played, open_level.bind(i))
+		cards.append(b)
+		if open:
+			first = b
+	var modes := Lists.mode_row([Loc.t("bchung_mode_easy"), Loc.t("bchung_mode_normal")], 0 if easy else 1, func(i: int): _set_mode(i == 0))
+	var tale := VBoxContainer.new()
+	tale.add_theme_constant_override("separation", UI.S2)
+	tale.add_child(UI.badge(Loc.t("kind_legend"), "gold"))
+	tale.add_child(UI.label(Loc.t("bchung_legend_note"), UI.T_CAPTION, UI.INK))
+	Shell.intro(_body, {"lead": Loc.t("bchung_progress") % [cleared, n, total], "steps": Shell.steps([Loc.t("bchung_intro")]),
+		"extra": Lists.level_list(modes, cards), "aside": UI.well(tale), "wide": true, "note": Loc.t("bchung_draft"),
+		"seal": "best" if total >= n * 3 else ("good" if cleared >= n else "")})
 	if first:
 		first.grab_focus()
 
@@ -618,11 +818,24 @@ func _build_play() -> void:
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 12)
 	_body.add_child(top)
-	_hud = UI.label("", 19, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, true)
-	_hud.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_hud.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	top.add_child(_hud)
-	top.add_child(UI.button(Loc.t("bchung_exit"), _show_home, Vector2(110, 56)))
+	var words := VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	words.add_theme_constant_override("separation", 0)
+	top.add_child(words)
+	var many := str(BC.levels()[li].get("mode", "single")) == "many"
+	_hud = UI.heading("", UI.T_BODY if many else UI.T_H3)
+	words.add_child(_hud)
+	if many:
+		_guest = UI.label("", UI.T_CAPTION, UI.INK)
+		words.add_child(_guest)
+		_time_lbl = UI.label("", UI.T_BODY, UI.GOLD_LIGHT, HORIZONTAL_ALIGNMENT_CENTER, false)
+		_time_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_time_lbl.custom_minimum_size.x = 130
+		var plate := UI.lacquer(_time_lbl)
+		plate.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		top.add_child(plate)
+	top.add_child(UI.quiet(UI.button(Loc.t("bchung_exit"), _show_home, Vector2(120, 56))))
 	_board = Board.new()
 	_board.cell_tapped.connect(_on_cell)
 	_board.wrap_moved.connect(func(v: int): wrap_to(v))
@@ -637,6 +850,7 @@ func _new_game() -> void:
 	s = BC.new_game(li, easy, _seed)
 	_over = false
 	_paused = false
+	_held = false
 	_hud_text = ""
 	_status = ""
 	_stage_key = ""
@@ -664,6 +878,11 @@ func _on_activate() -> void:
 			wood()
 
 
+## The buttons under the board: lower on a very low canvas.
+func _ctl_h() -> float:
+	return 56.0 if get_viewport_rect().size.y < 600.0 else 68.0
+
+
 ## Rebuild the control row when the stage (or the cake) changes.
 func _build_controls() -> void:
 	for ch in _ctl.get_children():
@@ -677,29 +896,29 @@ func _build_controls() -> void:
 		"fill":
 			for id in ["nep", "dau", "thit"]:
 				var ing: String = id
-				var b := UI.button(Loc.pick(BC.item_name(ing)), func(): choose(ing), Vector2(0, 56))
+				var b := UI.tone(UI.button(Loc.pick(BC.item_name(ing)), choose.bind(ing), Vector2(0, _ctl_h())), {"nep": "", "dau": "gold", "thit": "red"}[ing])
 				b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				_ctl.add_child(b)
 				_ing_btns[ing] = b
-			_stop_btn = UI.primary(UI.button(Loc.t("bchung_pour"), stop, Vector2(0, 56)))
+			_stop_btn = UI.primary(UI.button(Loc.t("bchung_pour"), stop, Vector2(0, _ctl_h())))
 			_stop_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			_ctl.add_child(_stop_btn)
 		"wrap":
-			_tie_btn = UI.primary(UI.button(Loc.t("bchung_tie"), tie, Vector2(0, 56)))
+			_tie_btn = UI.primary(UI.button(Loc.t("bchung_tie"), tie, Vector2(0, _ctl_h())))
 			_tie_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			_ctl.add_child(_tie_btn)
 		"fire":
-			var wb := UI.primary(UI.button(Loc.t("bchung_wood"), wood, Vector2(0, 56)))
+			var wb := UI.primary(UI.button(Loc.t("bchung_wood"), wood, Vector2(0, _ctl_h())))
 			wb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			_ctl.add_child(wb)
-			var wa := UI.button(Loc.t("bchung_water"), water, Vector2(0, 56))
+			var wa := UI.tone(UI.button(Loc.t("bchung_water"), water, Vector2(0, _ctl_h())), "indigo")
 			wa.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			_ctl.add_child(wa)
-			_pause_btn = UI.button(Loc.t("bchung_pause"), toggle_pause, Vector2(0, 56))
+			_pause_btn = UI.quiet(UI.button(Loc.t("bchung_pause"), toggle_pause, Vector2(0, _ctl_h())))
 			_pause_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			_ctl.add_child(_pause_btn)
 		"press":
-			_stop_btn = UI.primary(UI.button(Loc.t("bchung_press"), stop, Vector2(0, 56)))
+			_stop_btn = UI.primary(UI.button(Loc.t("bchung_press"), stop, Vector2(0, _ctl_h())))
 			_stop_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			_ctl.add_child(_stop_btn)
 	_ctl.visible = _ctl.get_child_count() > 0
@@ -909,13 +1128,12 @@ func _tick() -> void:
 # ---- texts ------------------------------------------------------------------------------------------
 
 func _hud_string() -> String:
-	var st := str(s["stage"])
-	var plan: Array = s["plan"]
-	var t := Loc.t("bchung_step") % [int(s["pi"]) + 1, plan.size(), Loc.t("bchung_st_" + st)]
-	if bool(s["many"]):
-		var c := BC.customer(str((s["orders"] as Array)[mini(int(s["cake"]), int(s["cakes_total"]) - 1)]))
-		t = Loc.t("bchung_customer") % [int(s["cake"]) + 1, int(s["cakes_total"]), Loc.pick(c.get("who", {})), Loc.pick(c.get("line", {}))] + "\n" + t
-	return t
+	return Loc.t("bchung_st_" + str(s["stage"]))
+
+
+func _guest_string() -> String:
+	var c := BC.customer(str((s["orders"] as Array)[mini(int(s["cake"]), int(s["cakes_total"]) - 1)]))
+	return Loc.t("bchung_customer") % [int(s["cake"]) + 1, int(s["cakes_total"]), Loc.pick(c.get("who", {})), Loc.pick(c.get("line", {}))]
 
 
 func _status_string() -> String:
@@ -936,8 +1154,6 @@ func _status_string() -> String:
 			t = (Loc.t("bchung_leaf_next") % int(s["leaf_next"])) if int(s["leaf_next"]) <= 4 else ""
 		"press":
 			t = Loc.t("bchung_squash")
-	if bool(s["many"]):
-		t = (Loc.t("bchung_time") % BC.seconds_left(s)) + ((" · " + t) if t != "" else "")
 	return t
 
 
@@ -948,9 +1164,19 @@ func _refresh() -> void:
 	if ht != _hud_text:
 		_hud_text = ht
 		_hud.text = ht
+	_set_text(_step_lbl, "%d/%d" % [mini(int(s["pi"]) + 1, (s["plan"] as Array).size()), (s["plan"] as Array).size()])
+	if _guest:
+		_set_text(_guest, _guest_string())
+		_set_text(_time_lbl, Loc.t("bchung_time") % BC.seconds_left(s))
 	var stt := _status_string()
 	_board.status = stt
 	_board.queue_redraw()
+
+
+## Runs ten times a second: a text is only set when it changes.
+func _set_text(l: Label, words: String) -> void:
+	if l.text != words:
+		l.text = words
 
 
 # ---- result --------------------------------------------------------------------------------------
@@ -977,67 +1203,28 @@ func _finish() -> void:
 
 
 func _show_result(new_best: bool) -> void:
-	for ch in _body.get_children():
-		_body.remove_child(ch)
-		ch.queue_free()
-	_board = null
-	_hud = null
-	_ctl = null
+	_clear()
 	var won := bool(s["won"])
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 8)
-	sc.add_child(vb)
-	vb.add_child(UI.label(Loc.t("bchung_win" if won else "bchung_lose"), 34, UI.GREEN if won else UI.RED))
+	var best := int(_map("banhchung_best").get(BC.key(s), 0))
+	var stats: Array = []
 	if not won and str(s["why"]) != "":
-		vb.add_child(UI.label(Loc.t("bchung_lose_" + str(s["why"])), 22, UI.INK))
-	var star_row := UI.stars(BC.stars(s), 36.0)
-	star_row.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	vb.add_child(star_row)
-	var best := _map("banhchung_best")
-	var line := Loc.t("bchung_score") % BC.score(s)
-	line += " · " + Loc.t("bchung_best_line") % int(best.get(BC.key(s), 0))
-	if new_best:
-		line += " · " + Loc.t("bchung_new_best")
-	vb.add_child(UI.label(line, 24, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("bchung_square") % int(s["sq"]), 22, UI.INK))
+		stats.append(Loc.t("bchung_lose_" + str(s["why"])))
+	stats.append(Loc.t("bchung_square") % int(s["sq"]))
 	if bool(s["many"]):
+		var served: Array = s["cake_scores"]
 		var parts: Array = []
-		var orders: Array = s["orders"]
-		for i in (s["cake_scores"] as Array).size():
-			parts.append("%s: %d" % [Loc.pick(BC.customer(str(orders[i])).get("who", {})), int(s["cake_scores"][i])])
-		vb.add_child(UI.label(Loc.t("bchung_served") % [(s["cake_scores"] as Array).size(), int(s["cakes_total"])] + (" (" + ", ".join(parts) + ")" if parts.size() > 0 else ""), 20, Color(UI.INK, 0.85)))
+		for i in served.size():
+			parts.append("%s: %d" % [Loc.pick(BC.customer(str((s["orders"] as Array)[i])).get("who", {})), int(served[i])])
+		stats.append(Loc.t("bchung_served") % [served.size(), int(s["cakes_total"])] + (" (" + ", ".join(parts) + ")" if parts.size() > 0 else ""))
 	else:
 		var p := BC.parts(s)
 		var mx: Dictionary = p["max"]
-		vb.add_child(UI.label(Loc.t("bchung_parts") % [int(p["ingr"]), int(mx["ingr"]), int(p["leaf"]), int(mx["leaf"]), int(p["fill"]), int(mx["fill"]), int(p["wrap"]), int(mx["wrap"]), int(p["fire"]), int(mx["fire"]), int(p["press"]), int(mx["press"])], 19, Color(UI.INK, 0.85)))
+		stats.append(Loc.t("bchung_parts") % [int(p["ingr"]), int(mx["ingr"]), int(p["leaf"]), int(mx["leaf"]), int(p["fill"]), int(mx["fill"]), int(p["wrap"]), int(mx["wrap"]), int(p["fire"]), int(mx["fire"]), int(p["press"]), int(mx["press"])])
 	if not won:
-		vb.add_child(UI.label(Loc.t("bchung_tip"), 20, UI.INK))
-	var learn := VBoxContainer.new()
-	learn.add_theme_constant_override("separation", 6)
-	learn.add_child(UI.label(Loc.t("bchung_learned"), 24, UI.RED))
-	for f: Dictionary in BC.facts(li):
-		learn.add_child(UI.label(Loc.pick(f), 22, UI.INK))
-	learn.add_child(UI.label(Loc.t("bchung_draft"), 15, Color(UI.INK, 0.65)))
-	vb.add_child(UI.panel(learn))
-	# buttons stay outside the scroll area: they are always on screen
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 10)
-	_body.add_child(hb)
-	var again := UI.button(Loc.t("bchung_restart"), restart, Vector2(0, 56))
-	again.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(again)
+		stats.append(Loc.t("bchung_tip"))
+	var buttons: Array = [[Loc.t("bchung_exit"), _show_home, "quiet"], [Loc.t("bchung_restart"), restart, ""]]
 	if won and li + 1 < BC.level_count():
-		var nx := UI.primary(UI.button(Loc.t("bchung_next"), func(): open_level(li + 1), Vector2(0, 56)))
-		nx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		hb.add_child(nx)
-		nx.grab_focus()
-	else:
-		again.grab_focus()
-	var ex := UI.button(Loc.t("bchung_exit"), _show_home, Vector2(0, 56))
-	ex.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(ex)
+		buttons.append([Loc.t("bchung_next"), open_level.bind(li + 1), "primary"])
+	Shell.finish(_body, {"won": won, "head": Loc.t("bchung_win" if won else "bchung_lose"), "score": BC.score(s), "stars": BC.stars(s),
+		"best": Loc.t("bchung_new_best") if new_best else (Loc.t("bchung_best_line") % best if best > 0 else ""), "new_best": new_best,
+		"stats": stats, "learn_title": Loc.t("bchung_learned"), "learn": BC.facts(li), "note": Loc.t("bchung_draft"), "buttons": buttons})

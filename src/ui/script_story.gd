@@ -7,11 +7,15 @@ extends Control
 ## Progress (Save): scr_stamps (Array of finished room ids), scr_best (best score).
 ## Args: back (scene to return to, default "menu"), room (open a room directly), seed (int, fixed order for tests).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const SS := preload("res://src/core/script_story.gd")
 const PAL := preload("res://src/core/palette.gd")
 
 var args: Dictionary = {}
 var _body: VBoxContainer
+var _score_lbl: Label
+var _page_lbl: Label
+var _shown_score := -1
 var _seed := 0
 var _state: Dictionary = {}
 var _room := ""
@@ -30,7 +34,8 @@ const LOCK_MS := 500
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("scr__title"), str(args.get("back", "menu")))
+	var content := Shell.open(self, Loc.t("scr__title"), str(args.get("back", "menu")), {
+		"help": Shell.steps([Loc.t("scr__intro")])})
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -49,6 +54,8 @@ func _ready() -> void:
 	if not SS.playable():
 		_body.add_child(UI.label(Loc.t("scr__empty"), 24, UI.RED))
 		return
+	_score_lbl = Shell.stat(content, "score", "coin")
+	_page_lbl = Shell.stat(content, "page")
 	var r := str(args.get("room", ""))
 	if SS.ROOMS.has(r):
 		open_room(r)
@@ -152,26 +159,32 @@ func _save_progress() -> int:
 
 func show_hub() -> void:
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("scr__intro"), 22, UI.INK))
-	vb.add_child(UI.label(Loc.t("scr__draft"), 18, PAL.text_color("warn")))
-	vb.add_child(UI.label(Loc.t("scr__score") % [int(_state["score"]), SS.max_score()], 20, UI.GOLD_TEXT))
+	_shown_score = -1
+	var rooms := VBoxContainer.new()
+	rooms.custom_minimum_size = Vector2(480, 0)
+	rooms.add_theme_constant_override("separation", UI.S2)
 	var first: Button = null
+	var todo: Button = null
 	for r in SS.ROOMS:
 		var rr: String = r
 		var stamped := SS.has_stamp(_state, rr)
-		var t := Loc.t("scr__room_" + rr)
-		var b := _btn(("✓ " if stamped else "") + t, func(): if not _locked(): open_room(rr))
+		var t := Loc.t("scr__room_" + rr) + "\n" + Loc.t("scr__room_%s_d" % rr)
+		var cb := func(): if not _locked(): open_room(rr)
+		var b := UI.button_icon("check", t, cb, Vector2(0, 76)) if stamped else UI.button(t, cb, Vector2(0, 76))
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		if stamped:
-			_tint(b, "ok")
-		vb.add_child(b)
-		vb.add_child(UI.label(Loc.t("scr__room_%s_d" % rr), 18, Color(UI.INK, 0.75)))
+			UI.tone(b, "jade")
+		elif todo == null:
+			todo = b
+		rooms.add_child(b)
 		if first == null:
 			first = b
-	if SS.finished(_state):
-		vb.add_child(UI.label(Loc.t("scr__all_stamps"), 22, PAL.text_color("ok")))
-	vb.add_child(UI.label(Loc.t("scr__no_glyph"), 17, Color(UI.INK, 0.7)))
-	_focus.call_deferred(first)
+	var all := SS.finished(_state)
+	Shell.intro(_body, {"steps": Shell.steps([Loc.t("scr__intro")]), "wide": true, "extra": rooms,
+		"best": Loc.t("scr__score") % [int(_state["score"]), SS.max_score()], "seal": "best" if all else "",
+		"aside": UI.label(Loc.t("scr__all_stamps"), 20, PAL.text_color("ok")) if all else null,
+		"note": Loc.t("scr__draft") + "\n" + Loc.t("scr__no_glyph")})
+	(todo if todo != null else first).grab_focus()
 
 
 func open_room(room: String) -> void:
@@ -179,6 +192,19 @@ func open_room(room: String) -> void:
 	_pages = SS.pages(room, _seed)
 	_pi = 0
 	_render()
+
+
+## Room name on the page; score and page number on the plaque.
+func _page_head() -> VBoxContainer:
+	var vb := _scroll()
+	vb.add_child(UI.heading(Loc.t("scr__room_" + _room)))
+	var score := int(_state["score"])
+	_score_lbl.text = Loc.t("scr__score") % [score, SS.max_score()]
+	_page_lbl.text = Loc.t("scr__page") % [_pi + 1, _pages.size()]
+	if _shown_score >= 0 and score > _shown_score:
+		Shell.bump(_score_lbl)
+	_shown_score = score
+	return vb
 
 
 # ---- pages ------------------------------------------------------------------------------------------
@@ -191,9 +217,7 @@ func _render() -> void:
 	_meaning_pick = -1
 	_taken = []
 	var pg: Dictionary = _pages[_pi]
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("scr__room_" + _room), 28, UI.RED))
-	vb.add_child(UI.label(Loc.t("scr__page") % [_pi + 1, _pages.size()], 19, UI.INDIGO))
+	var vb := _page_head()
 	match str(pg["kind"]):
 		"fact": _draw_fact(vb, str(pg["id"]))
 		"nom": _draw_nom(vb, str(pg["id"]))
@@ -319,9 +343,7 @@ func _redraw_nom(id: String) -> void:
 	_answered = keep_answered
 	_sound_pick = sp
 	_meaning_pick = mp
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("scr__room_" + _room), 28, UI.RED))
-	vb.add_child(UI.label(Loc.t("scr__page") % [_pi + 1, _pages.size()], 19, UI.INDIGO))
+	var vb := _page_head()
 	_draw_nom(vb, id)
 
 
@@ -397,9 +419,7 @@ func tap_order(step: String, idx: int) -> bool:
 	if not ok:
 		Sfx.play("lose")
 		_fb = UI.label("✗ " + Loc.t("scr__tn_no"), 21, PAL.text_color("warn"))
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("scr__room_" + _room), 28, UI.RED))
-	vb.add_child(UI.label(Loc.t("scr__page") % [_pi + 1, _pages.size()], 19, UI.INDIGO))
+	var vb := _page_head()
 	_draw_order(vb, step)
 	return ok
 
@@ -457,9 +477,7 @@ func answer_sorter(id: String, pick: String) -> void:
 	var keep := true
 	_clear()
 	_answered = keep
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("scr__room_" + _room), 28, UI.RED))
-	vb.add_child(UI.label(Loc.t("scr__page") % [_pi + 1, _pages.size()], 19, UI.INDIGO))
+	var vb := _page_head()
 	_draw_sorter(vb, id)
 
 
@@ -479,11 +497,7 @@ func _room_done() -> void:
 	var best := _save_progress()
 	_lock()
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("scr__room_" + _room), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("scr__stamp") , 28, PAL.text_color("ok"), HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("scr__score") % [int(_state["score"]), SS.max_score()], 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("scr__best") % [best, SS.max_score()], 19, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
-	var back := UI.primary(_btn(Loc.t("scr__to_hub"), func(): if not _locked(): show_hub()))
-	vb.add_child(back)
-	_focus.call_deferred(back)
+	Shell.finish(_body, {"won": true, "head": Loc.t("scr__room_" + _room), "seal": "best" if SS.finished(_state) else "done",
+		"score": int(_state["score"]), "score_fmt": "%d/" + str(SS.max_score()), "best": Loc.t("scr__best") % [best, SS.max_score()],
+		"stats": [Loc.t("scr__stamp")] + ([Loc.t("scr__all_stamps")] if SS.finished(_state) else []),
+		"buttons": [[Loc.t("scr__to_hub"), func(): if not _locked(): show_hub(), "primary"]]})

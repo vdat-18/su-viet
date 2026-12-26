@@ -614,7 +614,7 @@ static func _is_word_char(c: String) -> bool:
 	return c.to_upper() != c.to_lower() or c.is_valid_int()
 
 
-static func _tip_build() -> void:
+static func _tip_build(any := false) -> void:
 	_tip_lang = Loc.lang
 	_tip_map = {}
 	_any_map = {}
@@ -625,8 +625,10 @@ static func _tip_build() -> void:
 	for k: String in table:
 		if k.begins_with("tip_"):
 			continue
-		var txt := Loc.t(k)
 		var tipped := table.has("tip_" + k)
+		if not tipped and not any:
+			continue   # most of the table: only audits ask for keys without a tip
+		var txt := Loc.t(k)
 		var pct := txt.find("%")
 		if pct >= 0:
 			var pre := _tip_norm(txt.substr(0, pct))
@@ -643,7 +645,7 @@ static func _tip_build() -> void:
 		var n := _tip_norm(txt)
 		if n == "":
 			continue
-		if not _any_map.has(n):
+		if any and not _any_map.has(n):
 			_any_map[n] = k
 		if tipped and (not _tip_map.has(n)):
 			_tip_map[n] = k
@@ -655,8 +657,8 @@ static func _tip_reset() -> void:
 
 ## Loc key behind a button label ("" if unknown). `any` also returns keys without a tip (audits).
 static func hint_key(text: String, any: bool = false) -> String:
-	if _tip_lang != Loc.lang or _tip_map.is_empty():
-		_tip_build()
+	if _tip_lang != Loc.lang or _tip_map.is_empty() or (any and _any_map.is_empty()):
+		_tip_build(any)
 	var n := _tip_norm(text)
 	if n == "":
 		return ""
@@ -841,8 +843,8 @@ static func tex_rect(name: String, expand: int = TextureRect.EXPAND_IGNORE_SIZE,
 
 ## Canvas shape. Screens are laid out on a 1280x720 base. Wide windows (16:9 up to ~21:9) get a canvas that is wider
 ## than 1280 (height stays 720) so phones use the whole screen; wider than MAX_ASPECT letterboxes at that cap,
-## narrower than 16:9 (4:3, portrait) keeps the old letterboxed 1280x720. Battle is hard-coded to 1280x720
-## (camera, bounds, HUD), so it always uses the letterboxed canvas: a wider view would show extra map.
+## narrower than 16:9 (4:3, portrait) keeps the old letterboxed 1280x720. `battle`: letterbox to 1280x720 until the
+## battle is up; run.gd then asks for the wide canvas itself (run.VW, view_rect()).
 const MAX_ASPECT := 2.4
 static var _wide_ok := true
 

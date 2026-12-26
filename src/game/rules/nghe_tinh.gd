@@ -188,7 +188,7 @@ func draw_world(c: Node2D) -> void:
 		if st == "ready":
 			DrawKit.circle_line(c, p, CALL_R, Color(UI.PAPER, 0.35 + 0.3 * pulse), 4.0, 40)
 			if float(h["prog"]) > 0.0:
-				c.draw_arc(p, CALL_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * float(h["prog"]) / CALL_TIME, 36, UI.GREEN, 8.0)
+				DrawKit.arc(c, p, CALL_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * float(h["prog"]) / CALL_TIME, 36, UI.GREEN, 8.0)
 		_label(c, p + Vector2(0, 74), _s("nt_rule_hamlet"), UI.PAPER if st == "ready" else Color(UI.PAPER, 0.5))
 	for g in groups:
 		var gp: Vector2 = g["pos"]
@@ -202,7 +202,7 @@ func draw_world(c: Node2D) -> void:
 		_person(c, y + Vector2(cos(a), sin(a)) * ring)
 
 
-func draw_overlay(o: Node2D) -> void:
+func draw_near(o: Node2D) -> void:
 	if run.player == null:
 		return
 	var pp: Vector2 = run.player.position
@@ -212,8 +212,8 @@ func draw_overlay(o: Node2D) -> void:
 	var dir: Vector2 = (g - pp).normalized()
 	var base: Vector2 = pp + dir * 78.0
 	var tri := PackedVector2Array([base + dir * 20.0, base + dir.orthogonal() * 12.0, base - dir.orthogonal() * 12.0])
-	o.draw_colored_polygon(tri, Color(UI.GREEN, 0.85))
-	o.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), INK, 2.5)
+	DrawKit.poly(o, tri, Color(UI.GREEN, 0.85))
+	DrawKit.pline(o, PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), INK, 2.5)
 
 
 func _person(c: Node2D, q: Vector2) -> void:
@@ -223,16 +223,16 @@ func _person(c: Node2D, q: Vector2) -> void:
 
 
 func _hut(c: Node2D, p: Vector2) -> void:
-	c.draw_rect(Rect2(p + Vector2(-30, -6), Vector2(60, 36)), INK)
-	c.draw_rect(Rect2(p + Vector2(-26, -2), Vector2(52, 28)), Color("c8a46a"))
+	DrawKit.rect(c, Rect2(p + Vector2(-30, -6), Vector2(60, 36)), INK)
+	DrawKit.rect(c, Rect2(p + Vector2(-26, -2), Vector2(52, 28)), Color("c8a46a"))
 	var roof := PackedVector2Array([p + Vector2(-40, -4), p + Vector2(0, -38), p + Vector2(40, -4)])
-	c.draw_colored_polygon(roof, Color("8a5a30"))
-	c.draw_polyline(PackedVector2Array([roof[0], roof[1], roof[2], roof[0]]), INK, 3.0)
+	DrawKit.poly(c, roof, Color("8a5a30"))
+	DrawKit.pline(c, PackedVector2Array([roof[0], roof[1], roof[2], roof[0]]), INK, 3.0)
 
 
 func _lantern(c: Node2D, p: Vector2, on: bool) -> void:
-	c.draw_line(p + Vector2(0, 20), p + Vector2(0, -30), INK, 7.0)
-	c.draw_line(p + Vector2(0, 20), p + Vector2(0, -30), Color("7a4a26"), 4.0)
+	DrawKit.line(c, p + Vector2(0, 20), p + Vector2(0, -30), INK, 7.0)
+	DrawKit.line(c, p + Vector2(0, 20), p + Vector2(0, -30), Color("7a4a26"), 4.0)
 	var col: Color = UI.GOLD if on else Color("8c8c8c")
 	DrawKit.disc(c, p + Vector2(0, -38), 11.0, INK)
 	DrawKit.disc(c, p + Vector2(0, -38), 8.0, col)

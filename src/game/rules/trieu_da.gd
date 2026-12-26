@@ -143,14 +143,14 @@ func draw_world(c: Node2D) -> void:
 	DrawKit.disc(c, post, POST_R, Color(UI.GREEN, 0.14 if at_post else 0.06))
 	DrawKit.circle_line(c, post, POST_R, ring, 4.0, 48)
 	var tent := PackedVector2Array([post + Vector2(-46, 26), post + Vector2(0, -34), post + Vector2(46, 26)])
-	c.draw_colored_polygon(tent, Color("c9b27a"))
-	c.draw_polyline(PackedVector2Array([tent[0], tent[1], tent[2], tent[0]]), INK, 3.0)
+	DrawKit.poly(c, tent, Color("c9b27a"))
+	DrawKit.pline(c, PackedVector2Array([tent[0], tent[1], tent[2], tent[0]]), INK, 3.0)
 	var top := post + Vector2(0, -34)
-	c.draw_line(top, top + Vector2(0, -34), INK, 5.0)
+	DrawKit.line(c, top, top + Vector2(0, -34), INK, 5.0)
 	var wave := sin(_t * 5.0) * 4.0
 	var cloth := PackedVector2Array([top + Vector2(0, -34), top + Vector2(30, -28 + wave), top + Vector2(0, -20)])
-	c.draw_colored_polygon(cloth, UI.GREEN)
-	c.draw_polyline(PackedVector2Array([cloth[0], cloth[1], cloth[2], cloth[0]]), INK, 2.0)
+	DrawKit.poly(c, cloth, UI.GREEN)
+	DrawKit.pline(c, PackedVector2Array([cloth[0], cloth[1], cloth[2], cloth[0]]), INK, 2.0)
 	var f: Font = UI.FONT_STRONG
 	var title := _s("tdd_rule_post")
 	var at := post + Vector2(-150, 62)
@@ -158,7 +158,7 @@ func draw_world(c: Node2D) -> void:
 	c.draw_string(f, at, title, HORIZONTAL_ALIGNMENT_CENTER, 300.0, 24, UI.PAPER)
 
 
-func draw_overlay(o: Node2D) -> void:
+func draw_near(o: Node2D) -> void:
 	if run.player == null:
 		return
 	var pp: Vector2 = run.player.position
@@ -166,12 +166,12 @@ func draw_overlay(o: Node2D) -> void:
 	var base := pp + Vector2(-w * 0.5, -70.0)
 	var frac := clampf(tension / 100.0, 0.0, 1.0)
 	var col := UI.GREEN if state == "calm" else (UI.RED if state == "tense" else UI.GOLD)
-	o.draw_rect(Rect2(base - Vector2(2, 2), Vector2(w + 4, 12)), INK)
-	o.draw_rect(Rect2(base, Vector2(w, 8)), Color(UI.PAPER, 0.9))
-	o.draw_rect(Rect2(base, Vector2(w * frac, 8)), col)
+	DrawKit.rect(o, Rect2(base - Vector2(2, 2), Vector2(w + 4, 12)), INK)
+	DrawKit.rect(o, Rect2(base, Vector2(w, 8)), Color(UI.PAPER, 0.9))
+	DrawKit.rect(o, Rect2(base, Vector2(w * frac, 8)), col)
 	if tension >= 50.0 and pp.distance_to(post) > POST_R * 1.6:
 		var dir: Vector2 = (post - pp).normalized()
 		var b: Vector2 = pp + dir * 78.0
 		var tri := PackedVector2Array([b + dir * 22.0, b + dir.orthogonal() * 13.0, b - dir.orthogonal() * 13.0])
-		o.draw_colored_polygon(tri, Color(UI.GREEN, 0.9))
-		o.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), INK, 2.5)
+		DrawKit.poly(o, tri, Color(UI.GREEN, 0.9))
+		DrawKit.pline(o, PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), INK, 2.5)

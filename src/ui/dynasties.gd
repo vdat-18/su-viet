@@ -5,11 +5,12 @@ extends Control
 ## Args: back (scene to return to, default "explore"), id (period id to open first).
 ## The quiz never writes to the SRS or quiz log. Data is an AI draft: see docs/research/dynasties.md.
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const DATA_FILE := "res://src/data/dynasties.json"
 const PEOPLE_FILE := "res://src/data/people.json"
 const QUIZ_LEN := 8
 const OPTIONS := 4
-const CARD_W := 520
+const CARD_W := 320
 
 var args: Dictionary = {}
 var periods: Array = []                 # entries of dynasties.json, in chart order
@@ -34,12 +35,18 @@ var _in_quiz := false
 var _opt_btns: Array[Button] = []
 var _feedback: Label
 var _go_next: Button
+var _content: VBoxContainer
+var _main: Control                      # chart and cards; steps aside for the end card
+var _end: Control
+var _score_lbl: Label                   # in the plaque
+var _plaque_on := true
 
 
 func _ready() -> void:
 	load_data()
 	var back: String = str(args.get("back", "explore"))
-	var content := UI.page(self, Loc.t("dyn_title"), back)
+	var content := Shell.open(self, Loc.t("dyn_title"), back, {"help": Shell.steps([Loc.t("dyn_pick")])})
+	_content = content
 	content.add_theme_constant_override("separation", 8)
 	if periods.is_empty():
 		content.add_child(UI.label(Loc.t("dyn_empty"), 26, UI.RED))
@@ -48,6 +55,7 @@ func _ready() -> void:
 	hb.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	hb.add_theme_constant_override("separation", 16)
 	content.add_child(hb)
+	_main = hb
 	_build_list(hb)
 	_build_detail(hb)
 	var first := str(args.get("id", ""))
@@ -80,13 +88,13 @@ func load_data() -> void:
 
 func _build_list(hb: HBoxContainer) -> void:
 	var lp := PanelContainer.new()
-	lp.custom_minimum_size = Vector2(430, 0)
+	lp.custom_minimum_size = Vector2(430 if get_viewport_rect().size.x >= 1000.0 else 300, 0)
 	hb.add_child(lp)
 	var lv := VBoxContainer.new()
 	lv.add_theme_constant_override("separation", 6)
 	lp.add_child(lv)
-	lv.add_child(UI.button(Loc.t("dyn_quiz_btn"), start_quiz, Vector2(0, 54)))
-	lv.add_child(UI.label(Loc.t("dyn_chart"), 19, Color(UI.INK, 0.7), HORIZONTAL_ALIGNMENT_CENTER))
+	lv.add_child(UI.button(Loc.t("dyn_quiz_btn"), start_quiz, Vector2(0, 56)))
+	lv.add_child(UI.label(Loc.t("dyn_chart"), 19, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER))
 	_list_scroll = ScrollContainer.new()
 	_list_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_list_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -133,16 +141,30 @@ func _build_detail(hb: HBoxContainer) -> void:
 	_foot = HBoxContainer.new()
 	_foot.add_theme_constant_override("separation", 10)
 	rv.add_child(_foot)
-	_prev = UI.button("< " + Loc.t("dyn_prev"), func(): _step(-1), Vector2(0, 44))
+	_prev = UI.button("< " + Loc.t("dyn_prev"), func(): _step(-1), Vector2(0, 56))
 	_foot.add_child(_prev)
-	_pos = UI.label("", 19, Color(UI.INK, 0.7), HORIZONTAL_ALIGNMENT_CENTER, false)
+	_pos = UI.label("", 19, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER, false)
 	_pos.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_foot.add_child(_pos)
-	_next = UI.button(Loc.t("dyn_next") + " >", func(): _step(1), Vector2(0, 44))
+	_next = UI.button(Loc.t("dyn_next") + " >", func(): _step(1), Vector2(0, 56))
 	_foot.add_child(_next)
 
 
+## The score plaque belongs to the quiz: reading pages go without it.
+func _show_plaque(on: bool) -> void:
+	if on == _plaque_on:
+		return
+	_plaque_on = on
+	_content.get_meta("shell").on_card(-1 if on else 1)
+
+
 func _clear_detail() -> void:
+	if _end != null:
+		_content.remove_child(_end)
+		_end.queue_free()
+		_end = null
+	_main.visible = true
+	_show_plaque(_in_quiz)
 	for ch in _detail.get_children():
 		_detail.remove_child(ch)
 		ch.queue_free()
@@ -168,13 +190,14 @@ func _show_intro() -> void:
 	_clear_detail()
 	_foot.visible = false
 	_detail.add_child(UI.label(Loc.t("dyn_pick"), 24, UI.INK))
+	if get_viewport_rect().size.x >= 1100.0:
+		_detail.add_child(Shell.picture(["ep14_lythaito1010_card", 0.5], Vector2(0, 420)))
 	_mark("")
 
 
 func _mark(id: String) -> void:
 	for k: String in _btns:
-		var p: Dictionary = by_id[k]
-		(_btns[k] as Button).text = ("▶ " if k == id else "") + _row_text(p)
+		UI.selected(_btns[k], k == id)
 
 
 func _step(d: int) -> void:
@@ -214,12 +237,12 @@ func _show(id: String) -> void:
 	if Loc.bilingual:
 		var other := Loc.pick(p["name"], Loc.other())
 		if other != Loc.pick(p["name"]):
-			_detail.add_child(UI.label(other, 20, Color(UI.INK, 0.65)))
+			_detail.add_child(UI.label(other, 20, UI.INK_SOFT))
 	_detail.add_child(UI.label(_kind_text(p), 20, _kind_color(p)))
 	if int(p.get("level", 0)) > 0:
 		var parent := _parent_of(i)
 		if parent != "":
-			_detail.add_child(UI.label(Loc.t("dyn_phase") % Loc.pick(by_id[parent]["name"]), 18, Color(UI.INK, 0.7)))
+			_detail.add_child(UI.label(Loc.t("dyn_phase") % Loc.pick(by_id[parent]["name"]), 18, UI.INK_SOFT))
 	_detail.add_child(_head("dyn_years"))
 	_detail.add_child(_rich(p["years"], 26))
 	_detail.add_child(_head("dyn_capital"))
@@ -243,7 +266,7 @@ func _show(id: String) -> void:
 		_detail.add_child(box)
 	_add_links(p)
 	if _draft:
-		_detail.add_child(UI.label(Loc.t("dyn_draft"), 16, Color(UI.INK, 0.6)))
+		_detail.add_child(UI.label(Loc.t("dyn_draft"), 16, UI.INK_SOFT))
 
 
 func _parent_of(i: int) -> String:
@@ -279,7 +302,7 @@ func _add_links(p: Dictionary) -> void:
 		var fl := _flow()
 		for ep: Dictionary in eps:
 			var eid: String = str(ep["id"])
-			fl.add_child(UI.button(Loc.pick(ep["title"]), func(): Fx.goto("codex", {"back": "dynasties", "episode": eid}), Vector2(0, 46)))
+			fl.add_child(UI.button(Loc.pick(ep["title"]), func(): Fx.goto("codex", {"back": "dynasties", "episode": eid}), Vector2(0, 56)))
 	var ppl: Array = []
 	for pid in p.get("people", []):
 		if _people.has(str(pid)):
@@ -289,7 +312,7 @@ func _add_links(p: Dictionary) -> void:
 		var fl2 := _flow()
 		for person: Dictionary in ppl:
 			var pid2: String = str(person["id"])
-			fl2.add_child(UI.button(Loc.pick(person["name"]), func(): Fx.goto("people", {"back": "dynasties", "person": pid2}), Vector2(0, 46)))
+			fl2.add_child(UI.button(Loc.pick(person["name"]), func(): Fx.goto("people", {"back": "dynasties", "person": pid2}), Vector2(0, 56)))
 	var Glossary: GDScript = load("res://src/core/glossary.gd")
 	var terms: Array = []
 	for t in p.get("terms", []):
@@ -301,7 +324,7 @@ func _add_links(p: Dictionary) -> void:
 		var fl3 := _flow()
 		for e3: Dictionary in terms:
 			var tid: String = str(e3["id"])
-			fl3.add_child(UI.button(Loc.pick(e3), func(): Fx.goto("glossary", {"back": "dynasties", "term": tid}), Vector2(0, 46)))
+			fl3.add_child(UI.button(Loc.pick(e3), func(): Fx.goto("glossary", {"back": "dynasties", "term": tid}), Vector2(0, 56)))
 
 
 func _flow() -> HFlowContainer:
@@ -363,6 +386,8 @@ func start_quiz() -> void:
 	_qs = build_quiz()
 	_qi = 0
 	_score = 0
+	_score_lbl = Shell.stat(_content, "score", "coin")
+	_score_lbl.text = "0/%d" % _qs.size()
 	_show_question()
 
 
@@ -377,7 +402,7 @@ func _show_question() -> void:
 		_show_result()
 		return
 	var q: Dictionary = _qs[_qi]
-	_detail.add_child(UI.label(Loc.t("dyn_q_head") % [_qi + 1, _qs.size()], 20, Color(UI.INK, 0.7)))
+	_detail.add_child(UI.label(Loc.t("dyn_q_head") % [_qi + 1, _qs.size()], 20, UI.INK_SOFT))
 	var qt := UI.label(Loc.t("dyn_q_text") % Loc.pick(by_id[q["from"]]["name"]), 28, UI.INK)
 	qt.custom_minimum_size = Vector2(CARD_W, 0)
 	_detail.add_child(qt)
@@ -393,10 +418,10 @@ func _show_question() -> void:
 	_feedback.custom_minimum_size = Vector2(CARD_W, 0)
 	_detail.add_child(_feedback)
 	var last := _qi + 1 >= _qs.size()
-	_go_next = UI.button(Loc.t("dyn_q_done" if last else "dyn_q_next"), _after_answer, Vector2(0, 52))
+	_go_next = UI.button(Loc.t("dyn_q_done" if last else "dyn_q_next"), _after_answer, Vector2(0, 56))
 	_go_next.visible = false
 	_detail.add_child(_go_next)
-	_detail.add_child(UI.label(Loc.t("dyn_quiz_note"), 16, Color(UI.INK, 0.55)))
+	_detail.add_child(UI.label(Loc.t("dyn_quiz_note"), 16, UI.INK_SOFT))
 	if _opt_btns.size() > 0 and is_inside_tree():
 		_focus.call_deferred(_opt_btns[0])
 
@@ -409,6 +434,8 @@ func _answer(oid: String) -> void:
 	var ok := oid == str(q["answer"])
 	if ok:
 		_score += 1
+		_score_lbl.text = "%d/%d" % [_score, _qs.size()]
+		Shell.bump(_score_lbl)
 		_feedback.text = Loc.t("dyn_right")
 		_feedback.add_theme_color_override("font_color", UI.GREEN)
 	else:
@@ -432,16 +459,12 @@ func _after_answer() -> void:
 
 
 func _show_result() -> void:
-	_detail.add_child(UI.label(Loc.t("dyn_result") % [_score, _qs.size()], 32, UI.RED))
 	var good := _score * 4 >= _qs.size() * 3
-	var msg := UI.label(Loc.t("dyn_result_good" if good else "dyn_result_try"), 24, UI.INK)
-	msg.custom_minimum_size = Vector2(CARD_W, 0)
-	_detail.add_child(msg)
-	var again := UI.button(Loc.t("dyn_again"), start_quiz, Vector2(0, 54))
-	_detail.add_child(again)
-	_detail.add_child(UI.button(Loc.t("dyn_to_chart"), _show_intro, Vector2(0, 54)))
-	if is_inside_tree():
-		_focus.call_deferred(again)
+	_main.visible = false
+	_end = Shell.finish(_content, {"won": good, "head": Loc.t("dyn_result") % [_score, _qs.size()],
+		"score": _score, "score_fmt": "%d/" + str(_qs.size()), "stats": [Loc.t("dyn_result_good" if good else "dyn_result_try")],
+		"note": Loc.t("dyn_quiz_note"),
+		"buttons": [[Loc.t("dyn_to_chart"), _show_intro, "quiet"], [Loc.t("dyn_again"), start_quiz, "primary", "Again"]]}).get_parent()
 
 
 ## Keys 1-4 pick an answer while a question is open.

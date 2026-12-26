@@ -10,6 +10,8 @@ extends Control
 ## Args: back (scene to return to, default "explore"), mode ("chain" | "why" | "" = home), seed (int, tests), n (rounds).
 
 const CE := preload("res://src/core/cause_effect.gd")
+const Pal := preload("res://src/core/palette.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 
 var args: Dictionary = {}
 var mode := ""
@@ -20,6 +22,7 @@ var mistakes := 0            # mistakes in the current round
 var total_mistakes := 0
 var answered := false
 var finished := false
+var _page: VBoxContainer       # holds a shell card, or the scroller of the round
 var _body: VBoxContainer
 var _next_btn: Button
 var _opts: Array[Button] = []
@@ -28,19 +31,14 @@ var _e_btns: Dictionary = {}   # event idx -> effect button
 var _sel := {}                 # {"side": "c" | "e", "idx": int}
 var _matched := 0
 var _status: Label
+var _round_lbl: Label
+var _miss_lbl: Label
 
 
 func _ready() -> void:
 	Sfx.music("story")
-	var content := UI.page(self, Loc.t("ce_title"), str(args.get("back", "explore")))
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	content.add_child(sc)
-	_body = VBoxContainer.new()
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 12)
-	sc.add_child(_body)
+	_page = Shell.open(self, Loc.t("ce_title"), str(args.get("back", "explore")), {
+		"help": Shell.steps([Loc.t("ce_intro"), Loc.t("ce_link_help"), Loc.t("ce_missing_help"), Loc.t("ce_why_help")])})
 	var m := str(args.get("mode", ""))
 	if m == "chain":
 		start_chain(int(args.get("seed", Time.get_ticks_usec())), int(args.get("n", 6)))
@@ -50,6 +48,7 @@ func _ready() -> void:
 		_show_home()
 
 
+## Empties the page. A shell card goes straight into `_page`; a round is written into `_body`, see _open_round().
 func _clear() -> void:
 	_opts.clear()
 	_c_btns.clear()
@@ -57,9 +56,31 @@ func _clear() -> void:
 	_sel = {}
 	_next_btn = null
 	_status = null
-	for ch in _body.get_children():
-		_body.remove_child(ch)
+	_body = null
+	for ch in _page.get_children():
+		_page.remove_child(ch)
 		ch.queue_free()
+
+
+func _open_round() -> void:
+	_clear()
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.follow_focus = true
+	_page.add_child(sc)
+	_body = VBoxContainer.new()
+	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_body.add_theme_constant_override("separation", UI.S3)
+	sc.add_child(_body)
+	_round_lbl = Shell.stat(_page, "round")
+	_miss_lbl = Shell.stat(_page, "miss")
+	_tally()
+
+
+func _tally() -> void:
+	_round_lbl.text = Loc.t("ce_round") % [idx + 1, rounds.size()]
+	_miss_lbl.text = Loc.t("ce_mistakes") % (total_mistakes + (0 if answered else mistakes))
 
 
 func _done_map(key: String) -> Dictionary:
@@ -74,7 +95,7 @@ func _mark(key: String, id: String) -> void:
 
 
 func _text_btn(text: String, cb: Callable) -> Button:
-	var b := UI.button(text, cb, Vector2(0, 64))
+	var b := UI.button(text, cb, Vector2(0, 80 if get_viewport_rect().size.x >= 1100.0 else 64))
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return b
@@ -86,19 +107,21 @@ func _show_home() -> void:
 	_clear()
 	mode = ""
 	finished = false
-	var intro := UI.label(Loc.t("ce_intro"), 24, UI.INK)
-	_body.add_child(intro)
 	var nc := CE.chains().size()
 	var nw := CE.reasons().size()
-	var prog := Loc.t("ce_progress") % [_done_map("ce_done").size(), nc, _done_map("ce_why").size(), nw]
-	_body.add_child(UI.label(prog, 20, UI.INDIGO))
 	if nc == 0:
-		_body.add_child(UI.label(Loc.t("ce_empty"), 24, UI.RED))
+		Shell.intro(_page, {"steps": [Loc.t("ce_empty")]})
 		return
+	var modes := VBoxContainer.new()
+	modes.add_theme_constant_override("separation", UI.S3)
 	var b1 := UI.primary(_text_btn(Loc.t("ce_start_chain"), func(): start_chain(Time.get_ticks_usec(), 6)))
-	_body.add_child(b1)
-	_body.add_child(_text_btn(Loc.t("ce_start_why"), func(): start_why(Time.get_ticks_usec(), 6)))
-	_body.add_child(UI.label(Loc.t("ce_note"), 18, Color(UI.INK, 0.7)))
+	modes.add_child(b1)
+	modes.add_child(_text_btn(Loc.t("ce_start_why"), func(): start_why(Time.get_ticks_usec(), 6)))
+	var chains := _done_map("ce_done").size()
+	var whys := _done_map("ce_why").size()
+	Shell.intro(_page, {"steps": Shell.steps([Loc.t("ce_intro")]), "extra": modes, "note": Loc.t("ce_note"),
+		"best": Loc.t("ce_progress") % [chains, nc, whys, nw] if chains + whys > 0 else "",
+		"seal": "best" if chains >= nc and whys >= nw else ""})
 	b1.grab_focus()
 
 
@@ -126,28 +149,17 @@ func _begin() -> void:
 	answered = false
 	if rounds.is_empty():
 		_clear()
-		_body.add_child(UI.label(Loc.t("ce_empty"), 26, UI.INK))
+		Shell.intro(_page, {"steps": [Loc.t("ce_empty")]})
 		return
 	_show_round()
 
 
-func _head() -> void:
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 20)
-	_body.add_child(head)
-	var l1 := UI.label(Loc.t("ce_round") % [idx + 1, rounds.size()], 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
-	l1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(l1)
-	head.add_child(UI.label(Loc.t("ce_mistakes") % (total_mistakes + mistakes), 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT, false))
-
-
 func _show_round() -> void:
-	_clear()
 	answered = false
 	mistakes = 0
 	_matched = 0
 	var r: Dictionary = rounds[idx]
-	_head()
+	_open_round()
 	match str(r["type"]):
 		"link": _build_link(r)
 		"missing": _build_missing(r)
@@ -158,7 +170,7 @@ func _show_round() -> void:
 
 func _build_link(r: Dictionary) -> void:
 	var ev: Array = r["chain"]["events"]
-	_body.add_child(UI.label(Loc.t("ce_link_help"), 20, Color(UI.INK, 0.85)))
+	_body.add_child(UI.label(Loc.t("ce_link_help"), 20, UI.INK_SOFT))
 	var cols := HBoxContainer.new()
 	cols.add_theme_constant_override("separation", 14)
 	_body.add_child(cols)
@@ -199,7 +211,7 @@ func pick(side: String, i: int) -> bool:
 	if _sel.is_empty() or _sel["side"] == side:
 		_clear_sel()
 		_sel = {"side": side, "idx": i}
-		btn.modulate = Color(1.0, 0.85, 0.35)
+		UI.selected(btn)
 		_status.text = Loc.t("ce_pick_effect") if side == "c" else Loc.t("ce_pick_cause")
 		return false
 	var ci: int = int(_sel["idx"]) if side == "e" else i
@@ -207,8 +219,7 @@ func pick(side: String, i: int) -> bool:
 	_clear_sel()
 	if CE.is_pair(ci, ei):
 		for b: Button in [_c_btns[ci], _e_btns[ei]]:
-			b.disabled = true
-			b.modulate = Color(0.55, 0.9, 0.55)
+			_settle(b, "ok")
 		_matched += 1
 		Sfx.play("good")
 		_status.text = Loc.t("ce_pair_ok")
@@ -216,15 +227,28 @@ func pick(side: String, i: int) -> bool:
 			_round_done()
 		return true
 	mistakes += 1
+	_tally()
+	Shell.bump(_miss_lbl)
 	Sfx.play("bad")
 	_status.text = Loc.t("ce_pair_no")
 	return false
 
 
+## A decided card keeps its answer on its face: tick or cross, with a green or red edge.
+func _settle(b: Button, role: String) -> void:
+	b.disabled = true
+	if role == "":
+		return
+	var ok := role == "ok"
+	b.text = ("✔  " if ok else "✘  ") + b.text
+	b.add_theme_stylebox_override("disabled", UI.box(Pal.pale(role, Color("d9e8c4") if ok else Color("f3cfc2")), Pal.pick(role, UI.GREEN if ok else UI.RED), UI.R_S, 3, 14))
+	b.add_theme_color_override("font_disabled_color", UI.INK)
+
+
 func _clear_sel() -> void:
 	for b: Variant in _c_btns.values() + _e_btns.values():
 		if is_instance_valid(b) and not (b as Button).disabled:
-			(b as Button).modulate = Color.WHITE
+			UI.selected(b, false)
 	_sel = {}
 
 
@@ -232,7 +256,7 @@ func _clear_sel() -> void:
 
 func _build_missing(r: Dictionary) -> void:
 	var ev: Array = r["chain"]["events"]
-	_body.add_child(UI.label(Loc.t("ce_missing_help"), 20, Color(UI.INK, 0.85)))
+	_body.add_child(UI.label(Loc.t("ce_missing_help"), 20, UI.INK_SOFT))
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 8)
 	for i in ev.size():
@@ -270,11 +294,7 @@ func choose(n: int) -> bool:
 		mistakes += 1
 	Sfx.play("good" if ok else "bad")
 	for i in _opts.size():
-		_opts[i].disabled = true
-		if opts[i]["ok"]:
-			_opts[i].modulate = Color(0.55, 0.9, 0.55)
-		elif i == n:
-			_opts[i].modulate = Color(1.0, 0.6, 0.55)
+		_settle(_opts[i], "ok" if opts[i]["ok"] else ("bad" if i == n else ""))
 	_round_done()
 	return ok
 
@@ -288,8 +308,8 @@ func _build_why(r: Dictionary) -> void:
 	var t := UI.label(Loc.pick(rs["event"]), 30, UI.RED)
 	_body.add_child(t)
 	if Loc.bilingual:
-		_body.add_child(UI.label(Loc.pick(rs["event"], Loc.other()), 19, Color(UI.INK, 0.65)))
-	_body.add_child(UI.label(Loc.t("ce_why_help"), 20, Color(UI.INK, 0.85)))
+		_body.add_child(UI.label(Loc.pick(rs["event"], Loc.other()), 19, UI.INK_SOFT))
+	_body.add_child(UI.label(Loc.t("ce_why_help"), 20, UI.INK_SOFT))
 	_add_options(r["options"])
 
 
@@ -332,8 +352,7 @@ func _show_card(r: Dictionary, ok: bool) -> void:
 	await get_tree().process_frame
 	if not is_inside_tree() or finished or idx >= rounds.size() or rounds[idx] != r:
 		return
-	_clear()
-	_head()
+	_open_round()
 	var src: Dictionary = r["reason"] if str(r["type"]) == "why" else r["chain"]
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 8)
@@ -349,8 +368,8 @@ func _show_card(r: Dictionary, ok: bool) -> void:
 	vb.add_child(UI.rich(_label_badge(str(src["label"])), 20))
 	vb.add_child(UI.label(Loc.pick(src["why"]), 21, UI.INK))
 	if Loc.bilingual:
-		vb.add_child(UI.label(Loc.pick(src["why"], Loc.other()), 18, Color(UI.INK, 0.65)))
-	vb.add_child(UI.label(Loc.t("ce_sources") % _source_names(src["sources"]), 17, Color(UI.INK, 0.7)))
+		vb.add_child(UI.label(Loc.pick(src["why"], Loc.other()), 18, UI.INK_SOFT))
+	vb.add_child(UI.label(Loc.t("ce_sources") % _source_names(src["sources"]), 17, UI.INK_SOFT))
 	var pn := UI.panel(vb)
 	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_body.add_child(pn)
@@ -378,24 +397,12 @@ func _show_results() -> void:
 	Save.set_v("ce_runs", int(Save.get_v("ce_runs", 0)) + 1)
 	Save.save()
 	_clear()
-	Sfx.play("win" if clean * 2 >= rounds.size() else "lose")
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 10)
-	vb.add_child(UI.label(Loc.t("ce_done") % [clean, rounds.size()], 34, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	var msg := Loc.t("ce_all_clean") if clean == rounds.size() else Loc.t("ce_some_missed")
-	vb.add_child(UI.label(msg, 22, UI.GREEN if clean == rounds.size() else UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("ce_closing"), 20, UI.INK))
-	var pn := UI.panel(vb)
-	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_child(pn)
-	var hb := HBoxContainer.new()
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 12)
-	_body.add_child(hb)
-	var again := UI.primary(UI.button(Loc.t("ce_again"), func(): _restart(), Vector2(240, 60)))
-	hb.add_child(again)
-	hb.add_child(UI.button(Loc.t("ce_home"), func(): _show_home(), Vector2(240, 60)))
-	again.grab_focus()
+	var won := clean * 2 >= rounds.size()
+	var all := clean == rounds.size()
+	Sfx.play("win" if won else "lose")
+	Shell.finish(_page, {"won": won, "head": Loc.t("ce_done") % [clean, rounds.size()], "stars": clean, "stars_total": rounds.size(),
+		"stats": [Loc.t("ce_all_clean") if all else Loc.t("ce_some_missed")], "learn": [Loc.t("ce_closing")],
+		"buttons": [[Loc.t("ce_home"), _show_home, "quiet"], [Loc.t("ce_again"), _restart, "primary", "Again"]]})
 
 
 func _restart() -> void:

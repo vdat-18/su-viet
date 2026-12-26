@@ -7,12 +7,14 @@ extends Control
 
 const Journal := preload("res://src/core/journal.gd")
 const SRS := preload("res://src/core/srs.gd")  # only for is_vocab() / day_number(): read-only helpers
+const Shell := preload("res://src/ui/game_shell.gd")
 const ROUND_CHOICES := [5, 8, 10]
 const TIMER_SECS := 20
 const PART_MERIT := 3
 const WIN_MERIT := 2
 const DAY_CAP := 12
 const LETTERS := "ABCD"
+const INKS: Array[Color] = [UI.RED, UI.INDIGO]  # one colour per player, always beside the name
 
 var args: Dictionary = {}
 var _body: VBoxContainer
@@ -34,7 +36,10 @@ var _buttons: Array = []
 var _answered := false
 var _left := 0.0
 var _timer_label: Label
-var _fb: RichTextLabel
+var _time_bar: ProgressBar
+var _shown_sec := -1
+var _paused := false               # the rules are open
+var _fb: Control
 var _static_ui: Dictionary = {}
 
 
@@ -47,16 +52,15 @@ func _ready() -> void:
 		any = any or _sel[id]
 	if not any and Data.episodes.size() > 0:
 		_sel[str(Data.episodes[0]["id"])] = true
-	var content := UI.page(self, s("duel_title"), str(args.get("back", "menu")))
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	content.add_child(sc)
-	_body = VBoxContainer.new()
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 12)
-	sc.add_child(_body)
+	_body = Shell.open(self, s("duel_title"), str(args.get("back", "menu")),
+		{"help": Shell.steps([s("duel_intro")]), "on_help": _on_help})
 	_setup()
+
+
+## The clock stands still while the rules are open, and the question is out of sight.
+func _on_help(open: bool) -> void:
+	_paused = open
+	_body.visible = not (open and _timer_label != null and not _answered)
 
 
 ## UI text; Loc merges src/data/ui/*.json, the file is read directly as a fallback.
@@ -79,6 +83,7 @@ func _clear() -> void:
 	_ep_btns.clear()
 	_round_btns.clear()
 	_timer_label = null
+	_time_bar = null
 	_fb = null
 
 
@@ -87,18 +92,48 @@ func _focus(c: Variant) -> void:  # Variant: the control may already be freed wh
 		(c as Control).grab_focus()
 
 
-## Large heading drawn with the normal font: the title font lacks some Vietnamese capitals, and
-## nicknames are free text. Square brackets are escaped so a nickname cannot inject BBCode.
-func _big(text: String, size: int, color: Color, align := HORIZONTAL_ALIGNMENT_LEFT) -> Control:
-	var r := UI.rich("[b]" + text.replace("[", "[lb]") + "[/b]", size)
-	r.add_theme_color_override("default_color", color)
-	r.horizontal_alignment = align as HorizontalAlignment
-	return r
+## Large line in the body typeface: the title font lacks some Vietnamese capitals, and nicknames are free text.
+## A Label, so a nickname cannot inject BBCode.
+func _big(text: String, size: int, color: Color, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
+	var l := UI.label(text, size, color, align)
+	l.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))
+	return l
 
 
-func _center(c: Control) -> Control:
-	c.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	return c
+## Both players side by side: name, score and an optional line; `lit` = whose card stands out (-1 = nobody's).
+func _score_board(lit: int, notes: Array = []) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", UI.S4)
+	for p in 2:
+		var vb := VBoxContainer.new()
+		vb.add_theme_constant_override("separation", 0)
+		vb.add_child(_big(str(_names[p]), UI.T_H3, INKS[p], HORIZONTAL_ALIGNMENT_CENTER))
+		vb.add_child(UI.misprint(UI.label(str(_scores[p]), 56, INKS[p], HORIZONTAL_ALIGNMENT_CENTER, false)))
+		if p < notes.size() and str(notes[p]) != "":
+			vb.add_child(UI.label(notes[p], UI.T_BODY, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
+		var card := UI.card(vb, "gold" if p == lit else "")
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(card)
+	return row
+
+
+## A sheet in the middle of the page; it scrolls when the text is long. Returns the column inside.
+func _sheet(width: float) -> VBoxContainer:
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_body.add_child(sc)
+	var cc := CenterContainer.new()
+	cc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.add_child(cc)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S4)
+	var sheet := UI.panel(vb)
+	sheet.custom_minimum_size.x = minf(width, get_viewport_rect().size.x - 104.0)
+	cc.add_child(sheet)
+	UI.enter(sheet)
+	return vb
 
 
 # ---------------------------------------------------------------- setup
@@ -106,65 +141,78 @@ func _center(c: Control) -> Control:
 func _setup() -> void:
 	_clear()
 	_timed = false
-	_body.add_child(UI.label(s("duel_intro"), 20, UI.INDIGO))
+	# left: the episodes
+	var eps := VBoxContainer.new()
+	eps.add_theme_constant_override("separation", UI.S3)
+	eps.add_child(UI.label(s("duel_intro"), UI.T_CAPTION, UI.INK_SOFT))
+	var quick := HBoxContainer.new()
+	quick.add_theme_constant_override("separation", UI.S3)
+	eps.add_child(quick)
+	for it: Array in [["duel_eps_reached", func(): _set_eps(true)], ["duel_eps_all", func(): _set_eps(false, true)],
+			["duel_eps_none", func(): _set_eps(false, false, true)]]:
+		var b := UI.quiet(UI.button(s(it[0]), it[1], Vector2(130, 56)))
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		quick.add_child(b)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", UI.S3)
+	grid.add_theme_constant_override("v_separation", UI.S3)
+	eps.add_child(grid)
+	for ep: Dictionary in Data.episodes:
+		var id := str(ep["id"])
+		var b := UI.button(Loc.pick(ep.get("title", id)), func(): _toggle_ep(id), Vector2(200, 72))
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # long English titles wrap instead of being cut
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		grid.add_child(b)
+		_ep_btns[id] = b
+	# right: who plays, how long
+	var who := VBoxContainer.new()
+	who.add_theme_constant_override("separation", UI.S2)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 16)
-	_body.add_child(row)
+	row.add_theme_constant_override("separation", UI.S3)
+	who.add_child(row)
 	_edits.clear()
 	for i in 2:
 		var vb := VBoxContainer.new()
 		vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		vb.add_child(UI.label(s("duel_name%d" % (i + 1)), 20))
+		vb.add_theme_constant_override("separation", UI.S1)
+		vb.add_child(_big(s("duel_name%d" % (i + 1)), UI.T_CAPTION, INKS[i]))
 		var le := LineEdit.new()
 		le.max_length = 16
 		le.text = str(_names[i])
-		le.placeholder_text = s("duel_name_hint")
+		le.placeholder_text = s("duel_default%d" % (i + 1))
+		le.tooltip_text = s("duel_name_hint")
 		le.custom_minimum_size = Vector2(0, 56)
-		le.add_theme_font_size_override("font_size", UI.fs(22))
+		le.add_theme_font_size_override("font_size", UI.fs(UI.T_BODY))
 		vb.add_child(le)
 		row.add_child(vb)
 		_edits.append(le)
-	_body.add_child(UI.label(s("duel_eps"), 20))
-	var quick := HBoxContainer.new()
-	quick.add_theme_constant_override("separation", 10)
-	_body.add_child(quick)
-	quick.add_child(UI.button(s("duel_eps_reached"), func(): _set_eps(true), Vector2(190, 52)))
-	quick.add_child(UI.button(s("duel_eps_all"), func(): _set_eps(false, true), Vector2(150, 52)))
-	quick.add_child(UI.button(s("duel_eps_none"), func(): _set_eps(false, false, true), Vector2(150, 52)))
-	var grid := GridContainer.new()
-	grid.columns = 3
-	grid.add_theme_constant_override("h_separation", 10)
-	grid.add_theme_constant_override("v_separation", 8)
-	_body.add_child(grid)
-	for ep: Dictionary in Data.episodes:
-		var id := str(ep["id"])
-		var b := UI.button("", func(): _toggle_ep(id), Vector2(0, 56))
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.clip_text = true
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		grid.add_child(b)
-		_ep_btns[id] = b
-	_body.add_child(UI.label(s("duel_rounds"), 20))
+	who.add_child(UI.label(s("duel_name_hint"), UI.T_MICRO, UI.INK_SOFT))
+	who.add_child(_big(s("duel_rounds"), UI.T_CAPTION, UI.INK))
 	var rr := HBoxContainer.new()
-	rr.add_theme_constant_override("separation", 10)
-	_body.add_child(rr)
+	rr.add_theme_constant_override("separation", UI.S2)
+	who.add_child(rr)
 	for n: int in ROUND_CHOICES:
-		var b := UI.button("", func(): _set_rounds(n), Vector2(150, 56))
+		var b := UI.button(str(n), func(): _set_rounds(n), Vector2(0, 56))
+		b.tooltip_text = s("duel_rounds_btn") % n
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		rr.add_child(b)
 		_round_btns.append([n, b])
 	var cb := CheckBox.new()
 	cb.text = s("duel_timer") % TIMER_SECS
 	cb.button_pressed = false  # no time pressure by default
-	cb.add_theme_font_size_override("font_size", UI.fs(20))
+	cb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	cb.add_theme_font_size_override("font_size", UI.fs(UI.T_CAPTION))
 	cb.add_theme_color_override("font_color", UI.INK)
-	cb.custom_minimum_size = Vector2(0, 52)
+	cb.custom_minimum_size = Vector2(0, 56)
 	cb.toggled.connect(func(v: bool): _timed = v)
-	_body.add_child(cb)
-	_pool_label = UI.label("", 19, UI.INDIGO)
-	_body.add_child(_pool_label)
-	_start_btn = UI.primary(UI.button(s("duel_start"), _begin, Vector2(320, 64)))
-	_center(_start_btn)
-	_body.add_child(_start_btn)
+	who.add_child(cb)
+	_pool_label = _big("", UI.T_CAPTION, UI.INDIGO)
+	who.add_child(_pool_label)
+	var card := Shell.intro(_body, {"lead": s("duel_eps"), "extra": eps, "wide": true, "aside": who,
+		"start_text": s("duel_start"), "start": _begin})
+	_start_btn = card.find_child("ShellStart", true, false)
 	_refresh_setup()
 
 
@@ -198,15 +246,9 @@ func _refresh_setup() -> void:
 	for ep: Dictionary in Data.episodes:
 		var id := str(ep["id"])
 		var on := bool(_sel.get(id, false))
-		var b: Button = _ep_btns[id]
-		b.text = ("✔ " if on else "☐ ") + Loc.pick(ep.get("title", id))
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # long English titles wrap instead of being cut
-		b.modulate = Color.WHITE if on else Color(1, 1, 1, 0.65)
+		UI.selected(_ep_btns[id], on)
 	for pair in _round_btns:
-		var b: Button = pair[1]
-		var n: int = pair[0]
-		b.text = ("✔ " if n == _rounds else "") + s("duel_rounds_btn") % n
-		b.modulate = Color.WHITE if n == _rounds else Color(1, 1, 1, 0.75)
+		UI.selected(pair[1], pair[0] == _rounds)
 	var mx := _max_rounds()
 	if mx < 1:
 		_pool_label.text = s("duel_pool_none")
@@ -248,14 +290,15 @@ func _hand_over() -> void:
 	_clear()
 	var p := _t % 2
 	var pn := str(_names[p])
-	_body.add_child(UI.label(s("duel_turn_no") % [_t + 1, _total()], 20, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
-	_body.add_child(_big(s("duel_turn_of") % pn, 44, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	_body.add_child(UI.label(s("duel_hand_over") % pn, 24, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
-	_body.add_child(UI.label(s("duel_scores_label"), 18, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
-	_body.add_child(_big(_score_line(), 28, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
+	var vb := _sheet(820.0)
+	vb.add_child(UI.label(s("duel_turn_no") % [_t + 1, _total()], UI.T_BODY, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(_big(s("duel_turn_of") % pn, 44, INKS[p], HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(s("duel_hand_over") % pn, UI.T_BODY_L, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(s("duel_scores_label"), UI.T_CAPTION, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(_score_board(p))
 	var b := UI.primary(UI.button(s("duel_ready") % pn, _question, Vector2(420, 80)))
-	_center(b)
-	_body.add_child(b)
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	vb.add_child(b)
 	_focus.call_deferred(b)
 
 
@@ -271,43 +314,61 @@ func _question() -> void:
 	var choices: Array = q.get("choices", [])
 	_order = range(choices.size())
 	_order.shuffle()
-	var pn := PanelContainer.new()
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 10)
-	pn.add_child(vb)
-	_body.add_child(pn)
+	_tally()
+	var vb := _sheet(1080.0)
 	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", UI.S4)
 	vb.add_child(head)
-	var hl := UI.label(s("duel_q_head") % [_names[p], _t + 1, _total()], 24, UI.RED)
+	var hl := _big(s("duel_q_head") % [_names[p], _t + 1, _total()], UI.T_H3, INKS[p])
 	hl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(hl)
 	if _timed:
 		_left = float(TIMER_SECS)
-		_timer_label = UI.label(s("duel_seconds") % TIMER_SECS, 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_RIGHT, false)
+		_shown_sec = TIMER_SECS
+		_timer_label = _big(s("duel_seconds") % TIMER_SECS, UI.T_BODY, UI.INDIGO, HORIZONTAL_ALIGNMENT_RIGHT)
+		_timer_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 		head.add_child(_timer_label)
-	vb.add_child(UI.rich(Loc.both(q.get("q", "")), 26))
+		_time_bar = UI.bar("gold", 14)
+		_time_bar.max_value = TIMER_SECS
+		_time_bar.value = TIMER_SECS
+		vb.add_child(_time_bar)
+	vb.add_child(UI.rich(Loc.both(q.get("q", "")), UI.T_H2))
+	var grid := GridContainer.new()
+	grid.columns = 2 if get_viewport_rect().size.x >= 700.0 else 1
+	grid.add_theme_constant_override("h_separation", UI.S4)
+	grid.add_theme_constant_override("v_separation", UI.S4)
+	vb.add_child(grid)
 	for slot in _order.size():
 		var i: int = _order[slot]
 		var label := "%s.  %s" % [LETTERS[slot], Loc.both(choices[i]).replace("[i]", "").replace("[/i]", "")]
-		var b := UI.button(label, func(): _pick(i), Vector2(0, 60))
+		var b := UI.button(label, func(): _pick(i), Vector2(0, 84))
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		vb.add_child(b)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_child(b)
 		_buttons.append([i, b])
-	_fb = UI.rich("", 21)
+	_fb = VBoxContainer.new()  # filled by _pick()
 	_fb.visible = false
 	vb.add_child(_fb)
 	_focus.call_deferred(_buttons[0][1])
 
 
+## Header readout, seen while a question is up.
+func _tally() -> void:
+	Shell.stat(_body, "score", "coin").text = _score_line()
+
+
 func _process(delta: float) -> void:
-	if _timer_label == null or _answered:
+	if _timer_label == null or _answered or _paused:
 		return
 	_left -= delta
 	if _left <= 0.0:
 		_pick(-1)
-	else:
-		_timer_label.text = s("duel_seconds") % ceili(_left)
+	elif ceili(_left) != _shown_sec:
+		_shown_sec = ceili(_left)
+		_timer_label.text = s("duel_seconds") % _shown_sec
+		_timer_label.add_theme_color_override("font_color", UI.RED if _shown_sec <= 5 else UI.INDIGO)
+		_time_bar.value = _shown_sec
 
 
 ## i = chosen choice index, -1 when the timer ran out.
@@ -323,29 +384,63 @@ func _pick(i: int) -> void:
 		var b: Button = pair[1]
 		b.disabled = true
 		if pair[0] == ans:
-			b.add_theme_stylebox_override("disabled", UI.box(Color("bfe0a8"), UI.GREEN, 14, 4, 16))
-			b.text = "✔ " + b.text
+			_show_as(b, "check", UI.WASH_JADE, UI.GREEN_DEEP)
 		elif pair[0] == i:
-			b.add_theme_stylebox_override("disabled", UI.box(Color("f0b4a8"), UI.RED, 14, 4, 16))
-			b.text = "✘ " + b.text
+			_show_as(b, "cross", UI.WASH_RED, UI.RED_DEEP)
 	if ok:
 		_scores[p] = int(_scores[p]) + 1
 	else:
 		_misses.append({"p": p, "q": q})
-	var head := ""
-	if ok:
-		head = "[b][color=#3f6b3a]✔ " + s("duel_right") + "[/color][/b]"
-	else:
-		var word := s("duel_timeout") if i < 0 else s("duel_wrong")
-		head = "[b][color=#b8321f]✘ " + word + "[/color][/b]  " + s("duel_correct_is") % _choice_text(q, ans)
-	_fb.visible = true
-	_fb.text = head + "\n" + Loc.both(q.get("explain", ""))
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", UI.S3)
+	var m := UI.mark("ok" if ok else "bad", 32.0)
+	m.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(m)
+	var word := s("duel_right") if ok else (s("duel_timeout") if i < 0 else s("duel_wrong")) + "  " + s("duel_correct_is") % _choice_text(q, ans)
+	var said := _big(word, UI.T_BODY_L, UI.GREEN if ok else UI.RED)
+	said.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(said)
+	var words := VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.add_child(head)
+	words.add_child(UI.rich(Loc.both(q.get("explain", "")), UI.T_BODY))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", UI.S5)
+	row.add_child(words)
 	Sfx.play("good" if ok else "bad")
+	_tally()
+	if ok:
+		Shell.bump(Shell.stat(_body, "score", "coin"))
 	var last := _t + 1 >= _total()
-	var nb := UI.primary(UI.button(s("duel_see_result") if last else s("duel_next"), _after_answer, Vector2(300, 60)))
-	_center(nb)
-	(_fb.get_parent() as Control).add_child(nb)
+	var nb := UI.primary(UI.button_icon("next", s("duel_see_result") if last else s("duel_next"), _after_answer, Vector2(230, 72)))
+	nb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(nb)
+	var card := UI.card(row)
+	_fb.add_child(card)
+	_fb.visible = true
+	UI.enter(card)
 	_focus.call_deferred(nb)
+	_reveal.call_deferred(nb)
+
+
+## A long answer may start below the fold: bring the button into view.
+func _reveal(c: Variant) -> void:
+	await get_tree().process_frame
+	if not is_instance_valid(c):
+		return
+	var up: Node = c
+	while up != null and not up is ScrollContainer:
+		up = up.get_parent()
+	if up != null:
+		(up as ScrollContainer).ensure_control_visible(c)
+
+
+## An answered choice: its own colour and a sign, readable although the button is off.
+func _show_as(b: Button, sign: String, face: Color, ink: Color) -> void:
+	b.add_theme_stylebox_override("disabled", UI.box(face, ink, UI.R_L, 4, 14))
+	b.add_theme_color_override("font_disabled_color", UI.INK)
+	b.add_theme_color_override("icon_disabled_color", Color.WHITE)
+	b.icon = UI.icon_tex(sign, 28, ink)
 
 
 func _after_answer() -> void:
@@ -395,36 +490,36 @@ func _finish() -> void:
 		winner = 0 if int(_scores[0]) > int(_scores[1]) else 1
 	var gain := _award(winner)
 	Sfx.play("win")
-	if winner < 0:
-		_body.add_child(_big(s("duel_draw"), 44, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	else:
-		_body.add_child(_big(s("duel_win") % _names[winner], 44, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-		_body.add_child(UI.label(s("duel_win_kind"), 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
-	_body.add_child(_big(s("duel_final") % _score_line(), 30, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
+	var head := s("duel_draw") if winner < 0 else s("duel_win") % _names[winner]
 	var total_gain: int = int(gain[0]) + int(gain[1])
 	var want_total := PART_MERIT * 2 + (WIN_MERIT if winner >= 0 else 0)
+	var stats: Array = []
+	if winner >= 0:
+		stats.append(s("duel_win_kind"))
+	var notes := ["", ""]
 	if total_gain == 0:
-		_body.add_child(UI.label(s("duel_merit_capped"), 20, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
+		stats.append(s("duel_merit_capped"))
 	else:
 		for p in 2:
-			_body.add_child(UI.label(s("duel_merit_line") % [_names[p], gain[p]], 22, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
+			notes[p] = (s("duel_merit_line") % ["", gain[p]]).trim_prefix(": ")
 		if total_gain < want_total:
-			_body.add_child(UI.label(s("duel_merit_part"), 18, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
-	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 16)
-	_body.add_child(row)
-	var again := UI.primary(UI.button(s("duel_again"), _setup, Vector2(240, 60)))
-	row.add_child(again)
-	row.add_child(UI.button(s("duel_leave"), func(): Fx.goto(str(args.get("back", "menu")), {}), Vector2(240, 60)))
-	_body.add_child(_big(s("duel_recap"), 28, UI.RED))
+			stats.append(s("duel_merit_part"))
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", UI.S3)
+	body.add_child(_score_board(winner, notes))
+	body.add_child(UI.heading(s("duel_recap"), UI.T_H3))
 	if _misses.is_empty():
-		_body.add_child(UI.label(s("duel_recap_none"), 22, UI.GREEN))
+		body.add_child(UI.label(s("duel_recap_none"), UI.T_BODY, UI.GREEN))
 	for m: Dictionary in _misses:
 		var q: Dictionary = m["q"]
 		var box := VBoxContainer.new()
-		box.add_theme_constant_override("separation", 4)
-		box.add_child(UI.label(s("duel_recap_who") % _names[int(m["p"])], 18, UI.INDIGO))
-		box.add_child(UI.rich(Loc.both(q.get("q", "")), 21))
-		box.add_child(UI.rich("[b]✔ " + s("duel_correct_is") % _choice_text(q, int(q.get("answer", 0))) + "[/b]\n" + Loc.both(q.get("explain", "")), 19))
-		_body.add_child(UI.panel(box))
+		box.add_theme_constant_override("separation", UI.S1)
+		box.add_child(_big(s("duel_recap_who") % _names[int(m["p"])], UI.T_CAPTION, INKS[int(m["p"])]))
+		box.add_child(UI.rich(Loc.both(q.get("q", "")), UI.T_BODY))
+		box.add_child(_big(s("duel_correct_is") % _choice_text(q, int(q.get("answer", 0))), UI.T_BODY, UI.GREEN))
+		box.add_child(UI.rich(Loc.both(q.get("explain", "")), UI.T_CAPTION))
+		body.add_child(UI.card(box))
+	var card := Shell.finish(_body, {"won": true, "head": head, "seal": Shell.tier(true, false, -1, 0), "stats": stats, "body": body,
+		"buttons": [[s("duel_leave"), func(): Fx.goto(str(args.get("back", "menu")), {}), "quiet"], [s("duel_again"), _setup, "primary", "Again"]]})
+	for l: Label in card.find_child("ShellHead", true, false).find_children("*", "Label", true, false):
+		l.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))  # the head carries a nickname, see _big()

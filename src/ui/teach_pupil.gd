@@ -8,6 +8,7 @@ extends Control
 ## Args: back (scene to return to, default "explore"), lesson (lesson id, open that lesson directly).
 ## Draws only on change (map and face), no per-frame work.
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const TL := preload("res://src/core/teach_logic.gd")
 
 const C_CARD := Color("fff6dc")
@@ -112,12 +113,7 @@ var _card_btns: Dictionary = {}
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("tch_title"), str(args.get("back", "explore")))
-	_body = VBoxContainer.new()
-	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 10)
-	content.add_child(_body)
+	_body = Shell.open(self, Loc.t("tch_title"), str(args.get("back", "explore")), {"help": Shell.steps([Loc.t("tch_intro")])})
 	if args.has("lesson") and not TL.lesson_by_id(str(args["lesson"])).is_empty():
 		open_lesson(str(args["lesson"]))
 	else:
@@ -161,14 +157,13 @@ func best_of(id: String) -> int:
 func _show_home() -> void:
 	_clear()
 	lesson = {}
-	var vb := _scroll()
 	var ls := TL.lessons()
 	if ls.is_empty():
-		vb.add_child(UI.label(Loc.t("tch_empty"), 24, UI.RED))
+		Shell.intro(_body, {"steps": [Loc.t("tch_empty")]})
 		return
-	vb.add_child(UI.label(Loc.t("tch_intro"), 22, UI.INK))
 	var best := _best_map()
-	vb.add_child(UI.label(Loc.t("tch_progress") % [TL.mastered_count(best), ls.size()], 20, UI.INDIGO))
+	var list := _list()
+	var grid := _grid(list)
 	var first: Button = null
 	for l in ls:
 		var id := str(l["id"])
@@ -178,16 +173,52 @@ func _show_home() -> void:
 			tail = Loc.t("tch_best_n") % [b_, TL.QUIZ_N]
 		if TL.mastered(best, id):
 			tail += " · " + Loc.t("tch_badge")
-		var txt := "%s  (%s)" % [Loc.pick(l["era"]), tail]
-		var b := UI.button(txt, func(): open_lesson(id), Vector2(0, 60))
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		vb.add_child(b)
+		var b := _pick_button("%s\n%s" % [Loc.pick(l["era"]), tail], func(): open_lesson(id), true, b_ < 0, TL.mastered(best, id))
+		grid.add_child(b)
 		if first == null:
 			first = b
-	vb.add_child(UI.label(Loc.t("tch_note"), 18, Color(UI.INK, 0.7)))
+	var got := TL.mastered_count(best)
+	Shell.intro(_body, {"lead": Loc.t("tch_progress") % [got, ls.size()], "steps": Shell.steps([Loc.t("tch_intro")]), "extra": _room(list),
+		"wide": true, "note": Loc.t("tch_note"), "seal": "best" if got == ls.size() else ""})
 	if first:
 		first.grab_focus()
+
+
+## Room for the focus ring and the lower edge of the buttons inside the card's scroller.
+func _room(c: Control) -> MarginContainer:
+	var m := MarginContainer.new()
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		m.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	m.add_child(c)
+	return m
+
+
+func _grid(into: Control) -> GridContainer:
+	var g := GridContainer.new()
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", UI.S3)
+	g.add_theme_constant_override("v_separation", UI.S3)
+	into.add_child(g)
+	return g
+
+
+## One entry of the list: a lock while closed, gold while new, a star once won.
+func _pick_button(text: String, cb: Callable, open: bool, fresh: bool, won: bool) -> Button:
+	var b := UI.button_icon("lock", text, cb, Vector2(280, 76)) if not open else (UI.button_icon("star", text, cb, Vector2(280, 76)) if won
+		else UI.button(text, cb, Vector2(280, 76)))
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.disabled = not open
+	if open and fresh:
+		UI.tone(b, "gold")
+	return b
+
+
+func _list() -> VBoxContainer:
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", UI.S3)
+	list.custom_minimum_size.x = 600  # wide enough for the broad column of the card
+	return list
 
 
 # ---- teach ---------------------------------------------------------------------------------------
@@ -263,7 +294,7 @@ func _show_teach() -> void:
 	var other := UI.button(Loc.t("tch_other"), _show_home, Vector2(0, 56))
 	other.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_child(other)
-	vb.add_child(UI.label(Loc.t("tch_note"), 18, Color(UI.INK, 0.7)))
+	vb.add_child(UI.label(Loc.t("tch_note"), 18, UI.INK_SOFT))
 	_refresh()
 	if sel_pid == "":
 		(_person_btns[str(lesson["people"][0]["id"])] as Button).grab_focus()
@@ -357,53 +388,43 @@ func trace_text(q: Dictionary, tr: Dictionary) -> String:
 
 func _show_result() -> void:
 	_clear()
-	var vb := _scroll()
 	var score := int(last["score"])
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", UI.S3)
 	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 14)
-	vb.add_child(head)
+	head.add_theme_constant_override("separation", UI.S3)
+	body.add_child(head)
 	_face = Face.new()
 	_face.mood = 2 if score == TL.QUIZ_N else (1 if score >= 3 else 0)
 	head.add_child(_face)
-	var col := VBoxContainer.new()
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(col)
-	col.add_child(UI.label(Loc.t("tch_grade") % [score, quiz.size()], 30, UI.RED))
-	col.add_child(UI.label(Loc.t("tch_comment_" + ("full" if score == TL.QUIZ_N else ("good" if score >= 3 else "low"))), 20, UI.INK))
-	var line := Loc.t("tch_best_n") % [best_of(str(lesson["id"])), TL.QUIZ_N]
-	if bool(last.get("new_best", false)):
-		line += " · " + Loc.t("tch_new_best")
-	col.add_child(UI.label(line, 20, UI.INDIGO))
-	if TL.mastered(_best_map(), str(lesson["id"])):
-		col.add_child(UI.label(Loc.t("tch_badge_earned") % Loc.pick(lesson["era"]), 20, UI.GREEN))
+	var said := UI.label(Loc.t("tch_comment_" + ("full" if score == TL.QUIZ_N else ("good" if score >= 3 else "low"))), UI.T_BODY, UI.INK)
+	said.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	said.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(said)
 	for i in quiz.size():
 		var q: Dictionary = quiz[i]
 		var r: Dictionary = last["results"][i]
-		var pc := PanelContainer.new()
-		pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var inner := VBoxContainer.new()
-		inner.add_theme_constant_override("separation", 4)
-		pc.add_child(inner)
-		inner.add_child(UI.label("%d. %s" % [i + 1, _q_text(q)], 21, UI.INK))
+		inner.add_theme_constant_override("separation", UI.S1)
+		inner.add_child(UI.label("%d. %s" % [i + 1, _q_text(q)], UI.T_BODY, UI.INK))
 		var given := str(r["given"])
 		var ans := Loc.t("tch_ans") % _opt_text(q, given) if given != "" else Loc.t("tch_ans_blank")
-		inner.add_child(UI.label(ans + " - " + Loc.t("tch_right" if bool(r["ok"]) else "tch_wrong"), 19, UI.GREEN if bool(r["ok"]) else UI.RED))
+		inner.add_child(UI.label(ans + " - " + Loc.t("tch_right" if bool(r["ok"]) else "tch_wrong"), 20, UI.GREEN if bool(r["ok"]) else UI.RED))
 		if not bool(r["ok"]):
-			inner.add_child(UI.label(trace_text(q, r["trace"]), 19, UI.INDIGO))
-		vb.add_child(pc)
-	var retry := UI.button(Loc.t("tch_retry"), _show_teach, Vector2(0, 60))
-	retry.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	if score < TL.QUIZ_N:
-		UI.primary(retry)
-	vb.add_child(retry)
-	var again := UI.button(Loc.t("tch_new_quiz"), new_quiz, Vector2(0, 56))
-	again.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_child(again)
-	var home := UI.button(Loc.t("tch_other"), _show_home, Vector2(0, 56))
-	home.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_child(home)
-	vb.add_child(UI.label(Loc.t("tch_note"), 18, Color(UI.INK, 0.7)))
-	retry.grab_focus()
+			inner.add_child(UI.label(trace_text(q, r["trace"]), 20, UI.INDIGO))
+		body.add_child(UI.well(inner))
+	var is_new := bool(last.get("new_best", false))
+	var line := Loc.t("tch_best_n") % [best_of(str(lesson["id"])), TL.QUIZ_N]
+	if is_new:
+		line += " · " + Loc.t("tch_new_best")
+	var stats: Array = []
+	if TL.mastered(_best_map(), str(lesson["id"])):
+		stats.append(Loc.t("tch_badge_earned") % Loc.pick(lesson["era"]))
+	var full := score == TL.QUIZ_N
+	Shell.finish(_body, {"won": score >= 3, "head": Loc.t("tch_grade") % [score, quiz.size()], "stars": score, "stars_total": quiz.size(),
+		"new_best": is_new, "best": line, "stats": stats, "body": body, "note": Loc.t("tch_note"),
+		"buttons": [[Loc.t("tch_other"), _show_home, "quiet"], [Loc.t("tch_new_quiz"), new_quiz, "primary" if full else ""],
+			[Loc.t("tch_retry"), _show_teach, "" if full else "primary"]]})
 
 
 ## A different 5 questions about the same lesson, graded at once from what the pupil already knows.

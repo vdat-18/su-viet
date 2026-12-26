@@ -23,6 +23,10 @@
   "vi": "Chọn đội hình cho %d quân ta (phím 1, 2, 3):",
   "en": "Choose a formation for your %d troops (keys 1, 2, 3):"
  },
+ "brief_pick_touch": {
+  "vi": "Chọn đội hình cho %d quân ta:",
+  "en": "Choose a formation for your %d troops:"
+ },
  "brief_ambush": {
   "vi": "Mai phục",
   "en": "Ambush"
@@ -54,6 +58,10 @@
  "brief_start": {
   "vi": "Vào trận! (Enter)",
   "en": "To battle! (Enter)"
+ },
+ "brief_start_touch": {
+  "vi": "Vào trận!",
+  "en": "To battle!"
  },
  "brief_lg_hero": {
   "vi": "Em",

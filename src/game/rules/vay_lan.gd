@@ -285,6 +285,11 @@ func _say(id: String, text: String, col: Color) -> void:
 
 
 # ---------------------------------------------------------------- drawing
+## Something quick is on the ground: draw_world runs 30 times a second instead of 20.
+func world_fast() -> bool:
+	return not (shells.is_empty() and booms.is_empty())
+
+
 func draw_world(c: Node2D) -> void:
 	_draw_hill(c)
 	# planned route: a faint dashed line from the head to Hill A1
@@ -294,8 +299,8 @@ func draw_world(c: Node2D) -> void:
 		while d < total:
 			var nd := minf(d + 18.0, total)
 			if on:
-				c.draw_line(point_at(d), point_at(nd), Color(UI.INK, 0.55), 6.0)
-				c.draw_line(point_at(d), point_at(nd), Color(UI.GOLD, 0.75), 3.0)
+				DrawKit.line(c, point_at(d), point_at(nd), Color(UI.INK, 0.55), 6.0)
+				DrawKit.line(c, point_at(d), point_at(nd), Color(UI.GOLD, 0.75), 3.0)
 			on = not on
 			d = nd
 	# dug trench: earth rim, dark channel with ink outline, sandbag dots on both lips;
@@ -310,7 +315,7 @@ func draw_world(c: Node2D) -> void:
 			for i in range(1, dp.size()):
 				var dir := (dp[i] - dp[i - 1]).normalized()
 				var n := Vector2(-dir.y, dir.x) * 10.0
-				c.draw_line(dp[i] - n, dp[i] + n, UI.INK, 2.0)
+				DrawKit.line(c, dp[i] - n, dp[i] + n, UI.INK, 2.0)
 			continue
 		c.draw_polyline(dp, Color(EARTH, 0.55), HALF_W * 2.2, true)
 		c.draw_polyline(dp, UI.INK, HALF_W * 1.05 + 4.0, true)
@@ -339,8 +344,8 @@ func draw_world(c: Node2D) -> void:
 		var k := clampf(1.0 - float(s["t"]) / 1.5, 0.0, 1.0)
 		DrawKit.disc(c, p, SHELL_R * k, Color(UI.RED, 0.22))
 		DrawKit.circle_line(c, p, SHELL_R, Color(UI.RED, 0.8), 3.0, 32)
-		c.draw_line(p + Vector2(-10, -10), p + Vector2(10, 10), Color(UI.RED, 0.8), 3.0)
-		c.draw_line(p + Vector2(-10, 10), p + Vector2(10, -10), Color(UI.RED, 0.8), 3.0)
+		DrawKit.line(c, p + Vector2(-10, -10), p + Vector2(10, 10), Color(UI.RED, 0.8), 3.0)
+		DrawKit.line(c, p + Vector2(-10, 10), p + Vector2(10, -10), Color(UI.RED, 0.8), 3.0)
 	for b in booms:
 		var a := float(b["age"]) / 0.45
 		DrawKit.disc(c, b["p"], SHELL_R * (0.6 + 0.5 * a), Color(0.95, 0.85, 0.6, 0.5 * (1.0 - a)))
@@ -374,13 +379,13 @@ func _draw_hill(c: Node2D) -> void:
 	for i in 24:
 		var a := TAU * float(i) / 24.0
 		mound.append(a1 + Vector2(cos(a) * 150.0, sin(a) * 120.0 + 10.0))
-	c.draw_colored_polygon(mound, Color(OLIVE, 0.5))
+	DrawKit.poly(c, mound, Color(OLIVE, 0.5))
 	mound.append(mound[0])
-	c.draw_polyline(mound, Color(UI.INK, 0.6), 3.0)
+	DrawKit.pline(c, mound, Color(UI.INK, 0.6), 3.0)
 	var r := Rect2(a1 + Vector2(-46, -68), Vector2(92, 40))
-	c.draw_rect(r, STONE)
-	c.draw_rect(r, UI.INK, false, 3.0)
-	c.draw_rect(Rect2(r.position + Vector2(18, 14), Vector2(56, 8)), DARK)
+	DrawKit.rect(c, r, STONE)
+	DrawKit.rect(c, r, UI.INK, false, 3.0)
+	DrawKit.rect(c, Rect2(r.position + Vector2(18, 14), Vector2(56, 8)), DARK)
 	# a gold ring around the hill once the trench has reached it: time for the assault
 	if done and run.boss and is_instance_valid(run.boss) and run.boss.hp > 0.0:
 		DrawKit.circle_line(c, a1, 200.0 + 8.0 * sin(_t * 5.0), Color(UI.GOLD, 0.7), 5.0, 48)
@@ -391,16 +396,16 @@ func _draw_shovel(c: Node2D, p: Vector2, busy: bool) -> void:
 	var dir := Vector2.from_angle(ang - PI * 0.5)
 	var top := p - dir * 26.0
 	var tip := p + dir * 14.0
-	c.draw_line(top, tip, UI.INK, 7.0)
-	c.draw_line(top, tip, Color("7a4a26"), 4.0)
+	DrawKit.line(c, top, tip, UI.INK, 7.0)
+	DrawKit.line(c, top, tip, Color("7a4a26"), 4.0)
 	var blade := PackedVector2Array([tip + dir.orthogonal() * 9.0, tip + dir * 18.0 + dir.orthogonal() * 5.0,
 		tip + dir * 22.0, tip + dir * 18.0 - dir.orthogonal() * 5.0, tip - dir.orthogonal() * 9.0])
-	c.draw_colored_polygon(blade, STONE.lightened(0.2))
+	DrawKit.poly(c, blade, STONE.lightened(0.2))
 	blade.append(blade[0])
-	c.draw_polyline(blade, UI.INK, 2.5)
+	DrawKit.pline(c, blade, UI.INK, 2.5)
 
 
-func draw_overlay(o: Node2D) -> void:
+func draw_near(o: Node2D) -> void:
 	# a small sandbag badge over the hero while inside the trench
 	if not in_trench:
 		return

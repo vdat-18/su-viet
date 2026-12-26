@@ -7,6 +7,7 @@ extends Control
 ## Save keys: tdn_best {set: cards}, tdn_wins {set: n}, tdn_endings {ending id: 1}.
 ## Args: back (scene to return to, default "explore"), set (set id: start that reign directly), seed (int).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const CT := preload("res://src/core/court_logic.gd")
 const SWIPE_FRAC := 0.28
 const C_PAPER := Color(0.97, 0.92, 0.8)
@@ -37,7 +38,7 @@ class Meters extends Control:
 			var fill := clampf(float(v) / 100.0, 0.0, 1.0)
 			draw_rect(Rect2(r.position, Vector2(r.size.x * fill, r.size.y)), UI.RED if danger else UI.GREEN)
 			draw_rect(r, UI.INK, false, 2.0)
-			draw_line(Vector2(r.position.x + r.size.x * 0.5, r.position.y), Vector2(r.position.x + r.size.x * 0.5, r.end.y), Color(UI.INK, 0.5), 1.0)
+			draw_line(Vector2(r.position.x + r.size.x * 0.5, r.position.y), Vector2(r.position.x + r.size.x * 0.5, r.end.y), UI.INK_SOFT, 1.0)
 			var nm := str(names[i]) if i < names.size() else ""
 			draw_string(UI.FONT_STRONG, Vector2(x + 6.0, 18.0), nm + (" !" if danger else ""), HORIZONTAL_ALIGNMENT_LEFT, w - 12.0, 18, UI.RED if danger else UI.INK)
 			var n := absi(int(fx[i]))
@@ -57,7 +58,8 @@ var _tag: Label
 var _who: Label
 var _txt: Label
 var _hint: Label
-var _turn: Label
+var _content: VBoxContainer
+var _turn: Label          # in the score plaque
 var _btn_l: Button
 var _btn_r: Button
 var _dx := 0.0
@@ -67,12 +69,13 @@ var _busy := false
 
 func _ready() -> void:
 	Sfx.music("story")
-	var content := UI.page(self, Loc.t("tdn_title"), str(args.get("back", "explore")))
+	_content = Shell.open(self, Loc.t("tdn_title"), str(args.get("back", "explore")), {
+		"help": Shell.steps([Loc.t("tdn_intro"), Loc.t("tdn_intro2")])})
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_body.add_theme_constant_override("separation", 8)
-	content.add_child(_body)
+	_content.add_child(_body)
 	if CT.settings().is_empty():
 		_body.add_child(UI.label(Loc.t("tdn_empty"), 26, UI.RED))
 		return
@@ -105,21 +108,20 @@ func _buttons_ok() -> bool:
 	return true
 
 
-func _scroll() -> VBoxContainer:
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
+func _button_column(min_w: float) -> VBoxContainer:
 	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	sc.add_child(vb)
+	vb.custom_minimum_size.x = min_w
+	vb.add_theme_constant_override("separation", UI.S3)
 	return vb
 
 
-func _dim(t: String, size: int = 16) -> Label:
-	return UI.label(t, size, Color(UI.INK, 0.75))
+## Room for the focus ring and the lower edge of buttons inside a card.
+func _ring_room(c: Control) -> MarginContainer:
+	var m := MarginContainer.new()
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		m.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	m.add_child(c)
+	return m
 
 
 # ---- home ------------------------------------------------------------------------------------------
@@ -127,25 +129,29 @@ func _dim(t: String, size: int = 16) -> Label:
 func _show_home() -> void:
 	mode = "home"
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("tdn_intro"), 21, UI.INK))
-	vb.add_child(UI.label(Loc.t("tdn_intro2"), 19, Color(UI.INK, 0.85)))
-	vb.add_child(UI.label(Loc.t("tdn_pick"), 22, UI.INDIGO))
+	var list := _button_column(420.0)
+	list.add_child(UI.heading(Loc.t("tdn_pick"), UI.T_H3, UI.INDIGO))
 	var best := _map("tdn_best")
 	var wins := _map("tdn_wins")
+	var won_all := true
 	for sd: Dictionary in CT.settings():
 		var id := str(sd["id"])
+		won_all = won_all and int(wins.get(id, 0)) > 0
 		var txt: String = Loc.t("tdn_set_line") % [Loc.pick(sd["name"]), str(sd["period"]), int(best.get(id, 0)), CT.TARGET, int(wins.get(id, 0))]
 		var b := UI.button(txt + "\n" + Loc.pick(sd["intro"]), func(): start_reign(id, int(Time.get_ticks_msec())), Vector2(0, 80))
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		vb.add_child(b)
+		list.add_child(b)
+	var more := _button_column(0.0)
 	var found := _map("tdn_endings").size()
-	vb.add_child(UI.button(Loc.t("tdn_gallery_btn") % [found, CT.endings().size()], _show_gallery, Vector2(0, 60)))
+	var gb := UI.button(Loc.t("tdn_gallery_btn") % [found, CT.endings().size()], _show_gallery, Vector2(0, 60))
 	var open := CT.lesson_unlocked(wins)
 	var lb := UI.button(Loc.t("tdn_lesson_btn" if open else "tdn_lesson_locked"), _show_lesson, Vector2(0, 60))
 	lb.disabled = not open
-	vb.add_child(lb)
-	vb.add_child(_dim(Loc.t("tdn_draft")))
+	for b: Button in [gb, lb]:
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		more.add_child(b)
+	Shell.intro(_body, {"steps": Shell.steps([Loc.t("tdn_intro"), Loc.t("tdn_intro2")]), "extra": _ring_room(list), "aside": _ring_room(more),
+		"wide": true, "note": Loc.t("tdn_draft"), "seal": "best" if won_all else ("done" if open else "")})
 
 
 # ---- playing ---------------------------------------------------------------------------------------
@@ -186,21 +192,23 @@ func _build_play() -> void:
 	_card = PanelContainer.new()
 	_card.mouse_filter = Control.MOUSE_FILTER_STOP
 	_card.gui_input.connect(_card_input)
+	_card.minimum_size_changed.connect(_layout, CONNECT_DEFERRED)   # texts wrap only once they have a width
 	_stage.add_child(_card)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 4)
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_card.add_child(vb)
-	_tag = UI.label("", 15, Color(UI.INK, 0.7))
-	_who = UI.label("", 19, UI.RED)
-	_txt = UI.label("", 21, UI.INK)
+	_tag = UI.label("", UI.T_CAPTION, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER)
+	_who = UI.heading("", UI.T_H3)
+	_who.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_txt = UI.label("", UI.T_BODY_L, UI.INK, HORIZONTAL_ALIGNMENT_CENTER)
+	_txt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_txt.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_hint = UI.label(" ", 18, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER)
+	_hint = UI.label(" ", UI.T_BODY, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER)
 	for l in [_tag, _who, _txt, _hint]:
 		(l as Label).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		vb.add_child(l)
-	_turn = UI.label("", 16, Color(UI.INK, 0.8), HORIZONTAL_ALIGNMENT_CENTER)
-	_body.add_child(_turn)
+	_turn = Shell.stat(_content, "turn", "coin")
 	_layout()
 
 
@@ -246,6 +254,7 @@ func choose(side: String) -> void:
 	else:
 		Sfx.play("click")
 		_show_card()
+		Shell.bump(_turn)
 
 
 func _card_input(e: InputEvent) -> void:
@@ -319,47 +328,38 @@ func _show_result(new_best: bool, new_end: bool) -> void:
 	_clear()
 	var sd := CT.setting(set_id)
 	var win := bool(s["win"])
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("tdn_win" if win else "tdn_lose"), 32, UI.GREEN if win else UI.RED))
-	vb.add_child(UI.label(Loc.pick(sd["name"]), 22, UI.INDIGO))
+	var turns := int(s["turn"])
 	var best := int(_map("tdn_best").get(set_id, 0))
-	var line: String = Loc.t("tdn_result_line") % [int(s["turn"]), CT.TARGET, best]
-	if new_best:
-		line += " · " + Loc.t("tdn_new_best")
-	vb.add_child(UI.label(line, 21, UI.INK))
-	var panel := VBoxContainer.new()
-	panel.add_theme_constant_override("separation", 6)
+	var lines: Array = [Loc.pick(sd["name"]) + ": " + Loc.t("tdn_result_line") % [turns, CT.TARGET, best]]
 	if win:
-		panel.add_child(UI.label(Loc.t("tdn_win_text"), 20, UI.INK))
+		lines.append(Loc.t("tdn_win_text"))
 	else:
 		var en := CT.ending(str(s["end_id"]))
-		var meter: int = int(en.get("meter", 0))
-		var hi := str(en.get("dir", "lo")) == "hi"
-		var mname := Loc.pick(CT.data()["meters"][meter])
-		panel.add_child(UI.label(Loc.t("tdn_dir_hi" if hi else "tdn_dir_lo") % mname, 24, UI.RED))
-		panel.add_child(UI.label(Loc.t("tdn_epi_game") + ": " + Loc.pick(en), 20, UI.INK))
-	panel.add_child(UI.label(Loc.t("tdn_epi_real") + ": " + Loc.pick(sd["end_real"]), 20, UI.INDIGO))
+		var mname := Loc.pick(CT.data()["meters"][int(en.get("meter", 0))])
+		lines.append(Loc.t("tdn_dir_hi" if str(en.get("dir", "lo")) == "hi" else "tdn_dir_lo") % mname)
+		lines.append(Loc.t("tdn_epi_game") + ": " + Loc.pick(en))
+	lines.append(Loc.t("tdn_epi_real") + ": " + Loc.pick(sd["end_real"]))
 	if new_end:
-		panel.add_child(UI.label(Loc.t("tdn_new_end"), 18, UI.GREEN))
-	vb.add_child(UI.panel(panel))
-	var facts := CT.facts_sorted(CT.reign_facts(s))
+		lines.append(Loc.t("tdn_new_end"))
 	var real: Array = []
-	var ill: Array = []
-	for f in facts:
-		(ill if bool(f["illus"]) else real).append(f)
-	var fp := VBoxContainer.new()
-	fp.add_theme_constant_override("separation", 6)
-	fp.add_child(UI.label(Loc.t("tdn_facts"), 24, UI.RED))
-	for f in real:
-		fp.add_child(UI.label("- " + Loc.pick(f["fact"]), 18, UI.INK))
-	if not ill.is_empty():
-		fp.add_child(UI.label(Loc.t("tdn_facts_ill"), 19, UI.INDIGO))
-		for f in ill:
-			fp.add_child(UI.label("- " + Loc.pick(f["fact"]), 17, Color(UI.INK, 0.85)))
-	fp.add_child(_dim(Loc.t("tdn_draft"), 15))
-	vb.add_child(UI.panel(fp))
-	vb.add_child(UI.primary(UI.button(Loc.t("tdn_again"), func(): start_reign(set_id, int(Time.get_ticks_msec())), Vector2(0, 60))))
-	vb.add_child(UI.button(Loc.t("tdn_home"), _show_home, Vector2(0, 60)))
+	var made_up := VBoxContainer.new()   # what the game imagined stays apart from what happened
+	made_up.add_theme_constant_override("separation", UI.S2)
+	made_up.add_child(UI.heading(Loc.t("tdn_facts_ill"), UI.T_H3, UI.INDIGO))
+	for f: Dictionary in CT.facts_sorted(CT.reign_facts(s)):
+		if bool(f["illus"]):
+			made_up.add_child(UI.label(Loc.pick(f["fact"]), UI.T_CAPTION, UI.INK_SOFT))
+		else:
+			real.append(f["fact"])
+	var spec := {"won": win, "head": Loc.t("tdn_win" if win else "tdn_lose"), "score": turns, "score_fmt": "%d/" + str(CT.TARGET),
+		"new_best": new_best, "best": Loc.t("tdn_new_best") if new_best else "", "stats": lines,
+		"learn_title": Loc.t("tdn_facts"), "learn": real, "note": Loc.t("tdn_draft"),
+		"buttons": [[Loc.t("tdn_home"), _show_home, "quiet"],
+			[Loc.t("tdn_again"), func(): start_reign(set_id, int(Time.get_ticks_msec())), "primary", "Again"]]}
+	if made_up.get_child_count() > 1:
+		spec["body"] = UI.card(made_up)
+	else:
+		made_up.free()
+	Shell.finish(_body, spec)
 
 
 # ---- gallery of endings, lessons --------------------------------------------------------------------
@@ -367,33 +367,36 @@ func _show_result(new_best: bool, new_end: bool) -> void:
 func _show_gallery() -> void:
 	mode = "gallery"
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("tdn_gallery_title"), 28, UI.RED))
-	vb.add_child(_dim(Loc.t("tdn_gallery_hint"), 17))
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S3)
+	vb.add_child(UI.label(Loc.t("tdn_gallery_hint"), UI.T_CAPTION, UI.INK_SOFT))
 	var found := _map("tdn_endings")
 	for sd: Dictionary in CT.settings():
-		vb.add_child(UI.label(Loc.pick(sd["name"]), 22, UI.INDIGO))
+		vb.add_child(UI.heading(Loc.pick(sd["name"]), UI.T_H3, UI.INDIGO))
 		for k in 8:
 			var id := CT.ending_id(str(sd["id"]), k / 2, k % 2 == 1)
 			var mname := Loc.pick(CT.data()["meters"][k / 2])
 			var head: String = Loc.t("tdn_dir_hi" if k % 2 == 1 else "tdn_dir_lo") % mname
 			if found.has(id):
-				vb.add_child(UI.label(head + ": " + Loc.pick(CT.ending(id)), 17, UI.INK))
+				vb.add_child(UI.label(head + ": " + Loc.pick(CT.ending(id)), UI.T_CAPTION, UI.INK))
 			else:
-				vb.add_child(UI.label(head + ": " + Loc.t("tdn_unknown"), 17, Color(UI.INK, 0.5)))
-	vb.add_child(UI.primary(UI.button(Loc.t("tdn_home"), _show_home, Vector2(0, 60))))
+				vb.add_child(UI.label(head + ": " + Loc.t("tdn_unknown"), UI.T_CAPTION, UI.INK_SOFT))
+	_reading_card(Loc.t("tdn_gallery_title"), vb, "")
+
+
+func _reading_card(head: String, page: Control, note: String) -> void:
+	Shell.finish(_body, {"head": head, "body": page, "note": note, "buttons": [[Loc.t("tdn_home"), _show_home, "primary"]]})
 
 
 func _show_lesson() -> void:
 	mode = "lesson"
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("tdn_lesson_title"), 28, UI.RED))
-	vb.add_child(UI.label(Loc.t("tdn_lesson_intro"), 19, UI.INK))
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S3)
+	vb.add_child(UI.label(Loc.t("tdn_lesson_intro"), UI.T_BODY, UI.INK))
 	for sd: Dictionary in CT.settings():
-		vb.add_child(UI.label(Loc.pick(sd["name"]) + " (" + str(sd["period"]) + ")", 22, UI.INDIGO))
-		vb.add_child(UI.label(Loc.t("tdn_lesson_end") + ": " + Loc.pick(sd["end_real"]), 18, UI.INK))
+		vb.add_child(UI.heading(Loc.pick(sd["name"]) + " (" + str(sd["period"]) + ")", UI.T_H3, UI.INDIGO))
+		vb.add_child(UI.label(Loc.t("tdn_lesson_end") + ": " + Loc.pick(sd["end_real"]), UI.T_BODY, UI.INK))
 		for f in sd["facts"]:
-			vb.add_child(UI.label("- " + Loc.pick(f), 17, UI.INK))
-	vb.add_child(_dim(Loc.t("tdn_draft"), 15))
-	vb.add_child(UI.primary(UI.button(Loc.t("tdn_home"), _show_home, Vector2(0, 60))))
+			vb.add_child(UI.label("- " + Loc.pick(f), UI.T_CAPTION, UI.INK))
+	_reading_card(Loc.t("tdn_lesson_title"), vb, Loc.t("tdn_draft"))

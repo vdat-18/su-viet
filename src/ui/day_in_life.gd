@@ -6,6 +6,7 @@ extends Control
 ## Progress (Save): dil_done {role_id: true}, dil_runs (int).
 ## Args: back (scene to return to, default "explore"), role (open that role directly), seed (int, fixed order for tests).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const DIL := preload("res://src/core/day_in_life.gd")
 const Palette := preload("res://src/core/palette.gd")
 
@@ -18,7 +19,8 @@ var _picks: Array = []
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("dil_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("dil_title"), str(args.get("back", "explore")), {
+		"help": Shell.steps([Loc.t("dil_intro")])})
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -49,7 +51,10 @@ func _scroll() -> VBoxContainer:
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
+	var sheet := UI.panel(sc)
+	sheet.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_body.add_child(sheet)
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 10)
@@ -71,7 +76,7 @@ func _bi(vb: VBoxContainer, vi: String, en: String, size: int, col: Color) -> vo
 	if Loc.bilingual:
 		var other := en if Loc.lang == "vi" else vi
 		if other != "" and other != main:
-			vb.add_child(UI.label(other, maxi(size - 3, 15), Color(UI.INK, 0.65)))
+			vb.add_child(UI.label(other, maxi(size - 3, 15), UI.INK_SOFT))
 
 
 func _conf_color(c: String) -> Color:
@@ -116,23 +121,24 @@ func _mark_done(id: String) -> void:
 func show_home() -> void:
 	_clear()
 	_role = ""
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("dil_intro"), 22, UI.INK))
-	vb.add_child(UI.label(Loc.t("dil_progress") % [done_count(), DIL.count()], 21, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("dil_pick_role"), 24, UI.RED))
+	var list := VBoxContainer.new()
+	list.custom_minimum_size.x = 420.0
+	list.add_theme_constant_override("separation", UI.S3)
+	list.add_child(UI.heading(Loc.t("dil_pick_role"), UI.T_H3, UI.INDIGO))
 	var done := _done_map()
-	var first: Button = null
 	for r in DIL.roles():
 		var rid := str(r["id"])
 		var txt := "%s  (%s)" % [Loc.pick(r["name"]), Loc.pick(r["years"])]
 		if done.has(rid):
 			txt += "  " + Loc.t("dil_done_mark")
-		var b := _btn(txt, func(): start_role(rid), 72)
-		vb.add_child(b)
-		if first == null:
-			first = b
-	vb.add_child(UI.label(Loc.t("dil_note"), 18, Color(UI.INK, 0.7)))
-	_focus.call_deferred(first)
+		list.add_child(_btn(txt, func(): start_role(rid), 72))
+	var room := MarginContainer.new()  # for the focus ring and the lower edge of the buttons
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	room.add_child(list)
+	var n := done_count()
+	Shell.intro(_body, {"steps": Shell.steps([Loc.t("dil_intro")]), "best": Loc.t("dil_progress") % [n, DIL.count()] if n > 0 else "",
+		"extra": room, "wide": true, "note": Loc.t("dil_note"), "seal": "best" if n >= DIL.count() else ""})
 
 
 # ---- the walk ------------------------------------------------------------------------------------
@@ -148,11 +154,13 @@ func start_role(id: String) -> void:
 	vb.add_child(UI.label(Loc.pick(r["years"]), 21, UI.INDIGO))
 	vb.add_child(UI.label(Loc.pick(r["intro"]), 22, UI.INK))
 	if Loc.bilingual:
-		vb.add_child(UI.label(Loc.pick(r["intro"], Loc.other()), 18, Color(UI.INK, 0.65)))
+		vb.add_child(UI.label(Loc.pick(r["intro"], Loc.other()), 18, UI.INK_SOFT))
 	vb.add_child(UI.label(Loc.t("dil_scene_note"), 19, UI.GOLD_TEXT))
 	var go := UI.primary(_btn(Loc.t("dil_begin"), func(): show_moment()))
 	vb.add_child(go)
 	vb.add_child(_btn(Loc.t("dil_to_roles"), func(): show_home(), 60))
+	if get_viewport_rect().size.x >= 1100.0:
+		vb.add_child(Shell.picture(["bg_hub", 0.42], Vector2(0, 208)))
 	_focus.call_deferred(go)
 
 
@@ -203,7 +211,7 @@ func _show_reveal() -> void:
 			continue
 		var o := DIL.choice(_role, _mi, ci)
 		vb.add_child(UI.label("- " + Loc.pick(o), 20, UI.INK))
-		var w := UI.label(Loc.pick({"vi": o["why_vi"], "en": o["why_en"]}), 18, Color(UI.INK, 0.8))
+		var w := UI.label(Loc.pick({"vi": o["why_vi"], "en": o["why_en"]}), 18, UI.INK_SOFT)
 		vb.add_child(w)
 		vb.add_child(_conf_label(str(o["conf"])))
 	var last := _mi + 1 >= DIL.MOMENTS
@@ -224,22 +232,18 @@ func show_summary() -> void:
 	_mark_done(_role)
 	_clear()
 	var r := DIL.find(_role)
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("dil_sum_title"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.pick(r["name"]), 24, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
-	var s := DIL.summary(_role, _picks)
-	vb.add_child(UI.label(Loc.t("dil_sum_counts") % [s["true"], s["disputed"], s["recon"]], 21, UI.INK))
-	vb.add_child(UI.label(Loc.t("dil_sum_hint"), 19, Color(UI.INK, 0.75)))
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S2)
 	for mi in _picks.size():
 		var m := DIL.moment(_role, mi)
 		var c := DIL.choice(_role, mi, int(_picks[mi]))
-		vb.add_child(UI.label("%s: %s" % [Loc.pick(m["time"]), Loc.pick(c)], 21, UI.INK))
+		vb.add_child(UI.label("%s: %s" % [Loc.pick(m["time"]), Loc.pick(c)], UI.T_BODY, UI.INK))
 		vb.add_child(_conf_label(str(c["conf"])))
 		var cd := DIL.card(str(c["card"]))
 		if not cd.is_empty():
-			vb.add_child(UI.label(Loc.t("dil_sum_today") % Loc.pick({"vi": cd.get("now_vi", ""), "en": cd.get("now_en", "")}), 18, Color(UI.INK, 0.8)))
-	vb.add_child(UI.label(Loc.t("dil_note"), 18, Color(UI.INK, 0.7)))
-	var again := UI.primary(_btn(Loc.t("dil_again"), func(): _seed += 1; start_role(_role)))
-	vb.add_child(again)
-	vb.add_child(_btn(Loc.t("dil_to_roles"), func(): show_home(), 60))
-	_focus.call_deferred(again)
+			vb.add_child(UI.label(Loc.t("dil_sum_today") % Loc.pick({"vi": cd.get("now_vi", ""), "en": cd.get("now_en", "")}), UI.T_CAPTION, UI.INK_SOFT))
+	var s := DIL.summary(_role, _picks)
+	Shell.finish(_body, {"won": true, "seal": "done", "head": Loc.t("dil_sum_title") + ": " + Loc.pick(r["name"]),
+		"stats": [Loc.t("dil_sum_counts") % [s["true"], s["disputed"], s["recon"]], Loc.t("dil_sum_hint")],
+		"body": UI.card(vb), "note": Loc.t("dil_note"),
+		"buttons": [[Loc.t("dil_to_roles"), show_home, "quiet"], [Loc.t("dil_again"), func(): _seed += 1; start_role(_role), "primary", "Again"]]})

@@ -13,6 +13,8 @@ extends Control
 
 const WT := preload("res://src/core/world_time.gd")
 
+const Shell := preload("res://src/ui/game_shell.gd")
+
 var args: Dictionary = {}
 var mode := ""
 var rounds: Array = []
@@ -23,6 +25,10 @@ var total_mistakes := 0
 var answered := false
 var finished := false
 var detail_id := ""            # id of the event whose details are showing ("" = none)
+var _page: VBoxContainer
+var _playing := true
+var _num_lbl: Label
+var _miss_lbl: Label
 var _sc: ScrollContainer
 var _body: VBoxContainer
 var _next_btn: Button
@@ -32,13 +38,16 @@ var _tl_scroll := 0
 
 func _ready() -> void:
 	Sfx.music("story")
-	var content := UI.page(self, Loc.t("wt_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("wt_title"), str(args.get("back", "explore")),
+		{"help": Shell.steps([Loc.t("wt_intro"), Loc.t("wt_tl_help")])})
+	_page = content
 	_sc = ScrollContainer.new()
 	_sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	content.add_child(_sc)
 	_body = VBoxContainer.new()
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.add_theme_constant_override("separation", 12)
 	_sc.add_child(_body)
 	var seed_value := int(args.get("seed", Time.get_ticks_usec()))
@@ -55,6 +64,14 @@ func _clear() -> void:
 	for ch in _body.get_children():
 		_body.remove_child(ch)
 		ch.queue_free()
+
+
+## The score plaque belongs to the games, not to the reading pages.
+func _play(on: bool) -> void:
+	if on == _playing:
+		return
+	_playing = on
+	_page.get_meta("shell").on_card(-1 if on else 1)
 
 
 func _map(key: String) -> Dictionary:
@@ -78,7 +95,7 @@ func _text_btn(text: String, cb: Callable) -> Button:
 func _both(d: Dictionary, lbl_size: int, color: Color = UI.INK) -> Array:
 	var out: Array = [UI.label(Loc.pick(d), lbl_size, color)]
 	if Loc.bilingual:
-		out.append(UI.label(Loc.pick(d, Loc.other()), maxi(lbl_size - 3, 15), Color(UI.INK, 0.65)))
+		out.append(UI.label(Loc.pick(d, Loc.other()), maxi(lbl_size - 3, 15), UI.INK_SOFT))
 	return out
 
 
@@ -120,28 +137,29 @@ func _show_home() -> void:
 	mode = ""
 	finished = false
 	detail_id = ""
-	_body.add_child(UI.label(Loc.t("wt_intro"), 24, UI.INK))
+	_play(false)
 	var ne := WT.events().size()
 	if ne == 0:
-		_body.add_child(UI.label(Loc.t("wt_empty"), 24, UI.RED))
+		_body.add_child(UI.label(Loc.t("wt_empty"), UI.T_BODY_L, UI.RED))
 		return
-	_body.add_child(UI.label(Loc.t("wt_progress") % [_map("wt_done").size(), ne, _map("wt_seen").size(), ne], 20, UI.INDIGO))
-	var b1 := UI.primary(_text_btn(Loc.t("wt_start_timeline"), func(): show_timeline()))
-	_body.add_child(b1)
-	_body.add_child(_text_btn(Loc.t("wt_start_quiz"), func(): start_quiz(Time.get_ticks_usec(), 6)))
-	_body.add_child(_text_btn(Loc.t("wt_start_order"), func(): start_order(Time.get_ticks_usec(), 8)))
-	_body.add_child(UI.label(Loc.t("wt_note"), 18, Color(UI.INK, 0.7)))
-	b1.grab_focus()
+	var games := VBoxContainer.new()
+	games.add_theme_constant_override("separation", UI.S3)
+	games.add_child(UI.label(Loc.t("wt_progress") % [_map("wt_done").size(), ne, _map("wt_seen").size(), ne], UI.T_CAPTION, UI.INDIGO))
+	games.add_child(UI.tone(_text_btn(Loc.t("wt_start_quiz"), func(): start_quiz(Time.get_ticks_usec(), 6)), "gold"))
+	games.add_child(UI.tone(_text_btn(Loc.t("wt_start_order"), func(): start_order(Time.get_ticks_usec(), 8)), "gold"))
+	Shell.intro(_body, {"steps": Shell.steps([Loc.t("wt_intro")]), "extra": games, "note": Loc.t("wt_note"),
+		"start_text": Loc.t("wt_start_timeline"), "start": show_timeline})
 
 
 # ---- timeline ------------------------------------------------------------------------------------
 
 func show_timeline() -> void:
 	_clear()
+	_play(false)
 	mode = "timeline"
 	detail_id = ""
 	finished = false
-	_body.add_child(UI.label(Loc.t("wt_tl_help"), 20, Color(UI.INK, 0.85)))
+	_body.add_child(UI.label(Loc.t("wt_tl_help"), 20, UI.INK_SOFT))
 	var heads := HBoxContainer.new()
 	heads.add_theme_constant_override("separation", 14)
 	_body.add_child(heads)
@@ -173,9 +191,9 @@ func show_timeline() -> void:
 			var id := str(w["id"])
 			right.add_child(_text_btn("%s\n%s" % [_year(int(w["year"]), bool(w["approx"])), Loc.pick(w)], func(): show_detail("world", id)))
 		if lv.is_empty():
-			left.add_child(UI.label(Loc.t("wt_lane_none"), 17, Color(UI.INK, 0.5), HORIZONTAL_ALIGNMENT_CENTER))
+			left.add_child(UI.label(Loc.t("wt_lane_none"), 17, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER))
 		if lw.is_empty():
-			right.add_child(UI.label(Loc.t("wt_lane_none"), 17, Color(UI.INK, 0.5), HORIZONTAL_ALIGNMENT_CENTER))
+			right.add_child(UI.label(Loc.t("wt_lane_none"), 17, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER))
 	_restore_scroll.call_deferred()
 	if first:
 		first.grab_focus()
@@ -204,6 +222,7 @@ func show_detail(kind: String, id: String) -> void:
 	if mode == "timeline" and detail_id == "":
 		_tl_scroll = _sc.scroll_vertical
 	_clear()
+	_play(false)
 	mode = "timeline"
 	detail_id = id
 	if kind == "vn":
@@ -221,7 +240,7 @@ func show_detail(kind: String, id: String) -> void:
 		vb.add_child(UI.label(Loc.t("wt_detail_why"), 22, UI.INDIGO))
 		for l in _both(e["why"], 21):
 			vb.add_child(l)
-		vb.add_child(UI.label(Loc.t("wt_episode") % _episode_name(str(e["episode"])), 17, Color(UI.INK, 0.7)))
+		vb.add_child(UI.label(Loc.t("wt_episode") % _episode_name(str(e["episode"])), 17, UI.INK_SOFT))
 	var pn := UI.panel(vb)
 	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_body.add_child(pn)
@@ -285,13 +304,12 @@ func _begin() -> void:
 
 
 func _head() -> void:
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 20)
-	_body.add_child(head)
-	var l1 := UI.label(Loc.t("wt_round") % [idx + 1, rounds.size()], 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
-	l1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(l1)
-	head.add_child(UI.label(Loc.t("wt_mistakes") % (total_mistakes + mistakes), 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT, false))
+	if _num_lbl == null:
+		_num_lbl = Shell.stat(_page, "num")
+		_miss_lbl = Shell.stat(_page, "miss")
+	_play(true)
+	_num_lbl.text = Loc.t("wt_round") % [idx + 1, rounds.size()]
+	_miss_lbl.text = Loc.t("wt_mistakes") % (total_mistakes + mistakes)
 
 
 func _show_round() -> void:
@@ -324,7 +342,7 @@ func _build_quiz(r: Dictionary) -> void:
 	var pn := UI.panel(vb)
 	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_body.add_child(pn)
-	_body.add_child(UI.label(Loc.t("wt_quiz_q"), 20, Color(UI.INK, 0.85)))
+	_body.add_child(UI.label(Loc.t("wt_quiz_q"), 20, UI.INK_SOFT))
 	var opts: Array = r["options"]
 	for i in opts.size():
 		_add_opt(Loc.pick(opts[i]["w"]), i)
@@ -409,7 +427,7 @@ func _show_card(r: Dictionary, ok: bool) -> void:
 		vb.add_child(UI.rich(_label_badge(str(ev["label"])), 20))
 		for l in _both(ev["why"], 21):
 			vb.add_child(l)
-		vb.add_child(UI.label(Loc.t("wt_episode") % _episode_name(str(ev["episode"])), 17, Color(UI.INK, 0.7)))
+		vb.add_child(UI.label(Loc.t("wt_episode") % _episode_name(str(ev["episode"])), 17, UI.INK_SOFT))
 	else:
 		var first: Dictionary = r["a"] if str(r["earlier"]) == "a" else r["b"]
 		var second: Dictionary = r["b"] if str(r["earlier"]) == "a" else r["a"]
@@ -443,28 +461,17 @@ func _show_results() -> void:
 	finished = true
 	answered = false
 	Save.set_v("wt_runs", int(Save.get_v("wt_runs", 0)) + 1)
-	if mode == "order" and clean > int(Save.get_v("wt_order_best", 0)):
+	var record := mode == "order" and clean > int(Save.get_v("wt_order_best", 0))
+	if record:
 		Save.set_v("wt_order_best", clean)
 	Save.save()
 	_clear()
-	Sfx.play("win" if clean * 2 >= rounds.size() else "lose")
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 10)
-	vb.add_child(UI.label(Loc.t("wt_done") % [clean, rounds.size()], 34, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	var msg := Loc.t("wt_all_clean") if clean == rounds.size() else Loc.t("wt_some_missed")
-	vb.add_child(UI.label(msg, 22, UI.GREEN if clean == rounds.size() else UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("wt_closing"), 20, UI.INK))
-	var pn := UI.panel(vb)
-	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_child(pn)
-	var hb := HBoxContainer.new()
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 12)
-	_body.add_child(hb)
-	var again := UI.primary(UI.button(Loc.t("wt_again"), func(): _restart(), Vector2(240, 60)))
-	hb.add_child(again)
-	hb.add_child(UI.button(Loc.t("wt_home"), func(): _show_home(), Vector2(240, 60)))
-	again.grab_focus()
+	var won := clean * 2 >= rounds.size()
+	Sfx.play("win" if won else "lose")
+	Shell.finish(_body, {"won": won, "head": Loc.t("wt_done") % [clean, rounds.size()], "score": clean, "score_fmt": "%%d/%d" % rounds.size(),
+		"new_best": record or clean == rounds.size(),
+		"stats": [Loc.t("wt_all_clean" if clean == rounds.size() else "wt_some_missed"), Loc.t("wt_closing")],
+		"buttons": [[Loc.t("wt_home"), _show_home, "quiet"], [Loc.t("wt_again"), _restart, "primary"]]})
 
 
 func _restart() -> void:

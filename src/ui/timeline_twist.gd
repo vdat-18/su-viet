@@ -6,6 +6,7 @@ extends Control
 ## Args: back (scene to return to, default "menu"), mode ("solo" / "duo"), level ("easy" / "normal" / "hard"),
 ##       seed (int, fixed deck for tests). With mode set the setup screen is skipped.
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const TT := preload("res://src/core/timeline_twist.gd")
 
 var args: Dictionary = {}
@@ -22,12 +23,7 @@ var _continue_btn: Button
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("tt_title"), str(args.get("back", "menu")))
-	_body = VBoxContainer.new()
-	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 8)
-	content.add_child(_body)
+	_body = Shell.open(self, Loc.t("tt_title"), str(args.get("back", "menu")), {"help": Shell.steps([Loc.t("tt_howto"), Loc.t("tt_note_draft")])})
 	_compact = get_viewport_rect().size.y < 520.0
 	_seed = int(args.get("seed", int(Time.get_ticks_msec()) + randi()))
 	if str(args.get("mode", "")) in [TT.MODE_SOLO, TT.MODE_DUO]:
@@ -52,18 +48,6 @@ func _clear() -> void:
 		ch.queue_free()
 
 
-func _scroll() -> VBoxContainer:
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	sc.add_child(vb)
-	return vb
-
-
 func _btn(text: String, cb: Callable, h: float = 60.0) -> Button:
 	var b := UI.button(text, cb, Vector2(0, h))
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -86,28 +70,37 @@ func _name(p: int) -> String:
 func show_setup() -> void:
 	_phase = "setup"
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("tt_howto"), 22 if not _compact else 19, UI.INK))
-	vb.add_child(UI.label(Loc.t("tt_note_draft"), 17, UI.INDIGO))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	vb.add_child(row)
-	row.add_child(_choice(Loc.t("tt_mode_solo"), _mode == TT.MODE_SOLO, func(): _mode = TT.MODE_SOLO; show_setup()))
-	row.add_child(_choice(Loc.t("tt_mode_duo"), _mode == TT.MODE_DUO, func(): _mode = TT.MODE_DUO; show_setup()))
-	if _mode == TT.MODE_SOLO:
-		vb.add_child(UI.label(Loc.t("tt_level_label"), 21, UI.INDIGO))
-		var lr := HBoxContainer.new()
-		lr.add_theme_constant_override("separation", 12)
-		vb.add_child(lr)
-		for lv in TT.LEVELS:
-			lr.add_child(_choice(Loc.t("tt_level_" + lv), _level == lv, func(): _level = lv; show_setup()))
-		vb.add_child(UI.label(Loc.t("tt_level_help_" + _level), 18, UI.INK))
-	vb.add_child(_btn(Loc.t("tt_start"), start_game, 64))
-
-
-func _choice(text: String, on: bool, cb: Callable) -> Button:
-	var b := _btn(("> %s <" % text) if on else text, cb)
-	return b
+	var opts := VBoxContainer.new()
+	opts.add_theme_constant_override("separation", UI.S4)
+	var modes := HBoxContainer.new()
+	modes.add_theme_constant_override("separation", UI.S3)
+	opts.add_child(modes)
+	var levels := VBoxContainer.new()   # only against the bot
+	levels.add_theme_constant_override("separation", UI.S3)
+	opts.add_child(levels)
+	levels.add_child(UI.label(Loc.t("tt_level_label"), UI.T_BODY, UI.INDIGO))
+	var lr := HFlowContainer.new()   # narrow column with large text: wrap the row, not the words
+	lr.add_theme_constant_override("h_separation", UI.S2)
+	lr.add_theme_constant_override("v_separation", UI.S2)
+	levels.add_child(lr)
+	var about := UI.label("", UI.T_CAPTION, UI.INK_SOFT)
+	levels.add_child(about)
+	var picks: Dictionary = {}   # mode or level -> button
+	var sync := func():
+		for k: String in picks:
+			UI.selected(picks[k], k == _mode or k == _level)
+		levels.visible = _mode == TT.MODE_SOLO
+		about.text = Loc.t("tt_level_help_" + _level)
+	for m: String in [TT.MODE_SOLO, TT.MODE_DUO]:
+		picks[m] = _btn(Loc.t("tt_mode_" + m), func(): _mode = m; sync.call(), 64)
+		modes.add_child(picks[m])
+	for lv: String in TT.LEVELS:
+		picks[lv] = _btn(Loc.t("tt_level_" + lv), func(): _level = lv; sync.call(), 64)
+		(picks[lv] as Button).autowrap_mode = TextServer.AUTOWRAP_OFF
+		lr.add_child(picks[lv])
+	sync.call()
+	Shell.intro(_body, {"steps": Shell.steps([Loc.t("tt_howto")]), "extra": opts, "wide": true, "note": Loc.t("tt_note_draft"),
+		"start_text": Loc.t("tt_start"), "start": start_game})
 
 
 # ---- play ----------------------------------------------------------------------------------------
@@ -123,7 +116,7 @@ func start_game() -> void:
 
 func show_empty() -> void:
 	_clear()
-	_body.add_child(UI.label(Loc.t("tt_empty"), 24, UI.RED))
+	Shell.intro(_body, {"steps": [Loc.t("tt_empty")]})
 
 
 func _begin_turn() -> void:
@@ -165,13 +158,15 @@ func _render() -> void:
 	var st := HBoxContainer.new()
 	st.add_theme_constant_override("separation", 14)
 	_body.add_child(st)
-	var who := Loc.t("tt_turn") % _name(cur)
+	var who := Loc.t("tt_turn_you") if _mode == TT.MODE_SOLO and cur == 0 else Loc.t("tt_turn") % _name(cur)
 	var l1 := UI.label(who, 24 if not _compact else 20, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false)
 	st.add_child(l1)
-	var l2 := UI.label(Loc.t("tt_counts") % [_name(0), TT.hand_size(_s, 0), _name(1), TT.hand_size(_s, 1), (_s["deck"] as Array).size()],
-		19 if not _compact else 16, UI.INDIGO, HORIZONTAL_ALIGNMENT_RIGHT, false)
+	var counts := (Loc.t("tt_counts") % [_name(0), TT.hand_size(_s, 0), _name(1), TT.hand_size(_s, 1), (_s["deck"] as Array).size()]).split(" | ")
+	var l2 := UI.label(counts[2], 19 if not _compact else 16, UI.INDIGO, HORIZONTAL_ALIGNMENT_RIGHT, false)
 	l2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	st.add_child(l2)
+	for p in 2:   # cards left in each hand
+		Shell.stat(_body, "p%d" % p, "").text = counts[p]
 	# card / result panel
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 12)
@@ -194,7 +189,7 @@ func _render() -> void:
 		pv.add_child(UI.label("%s: %s" % [Loc.pick(c["title"]), fmt_year(int(_res["year"]))], 22 if not _compact else 18, UI.INK))
 		if not bool(_res["ok"]):
 			pv.add_child(UI.label(Loc.t("tt_back_to_deck"), 17 if not _compact else 15, UI.INDIGO))
-		_continue_btn = UI.button(Loc.t("tt_continue"), _continue, Vector2(190, 64))
+		_continue_btn = UI.primary(UI.button(Loc.t("tt_continue"), _continue, Vector2(190, 64)))
 		top.add_child(_continue_btn)
 	_body.add_child(_row_scroll())
 	if _phase == "result":
@@ -212,16 +207,20 @@ func _row_scroll() -> ScrollContainer:
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 6)
+	hb.alignment = BoxContainer.ALIGNMENT_CENTER
+	hb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hb.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.add_child(hb)
 	var row: Array = _s["row"]
 	var placed := -1
 	if _phase == "result" and bool(_res["ok"]):
 		placed = int(_res["gap"])
-	var h := 104.0 if _compact else 150.0
+	var h := 104.0 if _compact else 240.0
 	for i in row.size() + 1:
 		if _phase == "place":
 			var gb := UI.button("+", place_at.bind(i), Vector2(60, h))
 			gb.tooltip_text = Loc.t("tt_gap_here")
+			gb.add_theme_font_size_override("font_size", UI.fs(34))
 			gb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			hb.add_child(gb)
 			_gap_btns.append(gb)
@@ -236,15 +235,16 @@ func _row_scroll() -> ScrollContainer:
 
 func _card_view(c: Dictionary, hot: bool, h: float) -> Control:
 	var p := PanelContainer.new()
-	p.custom_minimum_size = Vector2(170, h)
+	p.custom_minimum_size = Vector2(170 if _compact else 210, h)
 	p.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	p.add_theme_stylebox_override("panel", UI.box(UI.PAPER_DARK if not hot else UI.PAPER, UI.GOLD if hot else UI.INK, 10, 4 if hot else 2, 8))
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 2)
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 2 if _compact else UI.S3)
 	p.add_child(v)
-	v.add_child(UI.label(fmt_year(int(c["year"])), 22 if not _compact else 18, UI.RED, HORIZONTAL_ALIGNMENT_CENTER, false))
-	var t := UI.label(Loc.pick(c["title"]), 17 if not _compact else 14, UI.INK, HORIZONTAL_ALIGNMENT_CENTER)
-	t.custom_minimum_size = Vector2(150, 0)
+	v.add_child(UI.label(fmt_year(int(c["year"])), 26 if not _compact else 18, UI.RED, HORIZONTAL_ALIGNMENT_CENTER, false))
+	var t := UI.label(Loc.pick(c["title"]), 20 if not _compact else 14, UI.INK, HORIZONTAL_ALIGNMENT_CENTER)
+	t.custom_minimum_size = Vector2(150 if _compact else 186, 0)
 	v.add_child(t)
 	return p
 
@@ -255,24 +255,15 @@ func show_summary() -> void:
 	_phase = "summary"
 	_clear()
 	var w := TT.winner(_s)
+	var solo := _mode == TT.MODE_SOLO
 	var msg := Loc.t("tt_draw") if w < 0 else (Loc.t("tt_win") % _name(w))
-	if _mode == TT.MODE_SOLO and w == 0:
+	if solo and w == 0:
 		msg = Loc.t("tt_win_you")
-	_body.add_child(UI.label(msg, 30 if not _compact else 24, UI.RED))
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("tt_summary_intro"), 20 if not _compact else 17, UI.INDIGO))
+	var learn: Array = []
 	for c in TT.revealed(_s):
-		var p := PanelContainer.new()
-		p.add_theme_stylebox_override("panel", UI.box(UI.PAPER_DARK, UI.INK, 10, 2, 8))
-		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var v := VBoxContainer.new()
-		v.add_theme_constant_override("separation", 2)
-		p.add_child(v)
-		v.add_child(UI.label("%s - %s" % [fmt_year(int(c["year"])), Loc.pick(c["title"])], 22 if not _compact else 18, UI.RED))
-		v.add_child(UI.label(Loc.t("tt_why") + " " + Loc.pick(c["why"]), 18 if not _compact else 15, UI.INK))
-		vb.add_child(p)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	vb.add_child(row)
-	row.add_child(_btn(Loc.t("tt_again"), func(): _seed = int(Time.get_ticks_msec()) + randi(); show_setup()))
-	row.add_child(_btn(Loc.t("tt_menu"), func(): Fx.goto(str(args.get("back", "menu")), {})))
+		learn.append("[color=#%s]%s - %s[/color]\n%s %s" % [UI.RED.to_html(false), fmt_year(int(c["year"])), Loc.pick(c["title"]).replace("[", "[lb]"),
+			Loc.t("tt_why"), Loc.pick(c["why"]).replace("[", "[lb]")])
+	Shell.finish(_body, {"won": w == 0 if solo else w >= 0, "head": msg, "learn_title": Loc.t("tt_summary_intro"), "learn": learn,
+		"note": Loc.t("tt_note_draft"),
+		"buttons": [[Loc.t("tt_menu"), func(): Fx.goto(str(args.get("back", "menu")), {}), "quiet"],
+			[Loc.t("tt_again"), func(): _seed = int(Time.get_ticks_msec()) + randi(); show_setup(), "primary"]]})

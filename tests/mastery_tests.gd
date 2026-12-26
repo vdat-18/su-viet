@@ -24,6 +24,10 @@ func _swipe_blockers(screen: Node) -> Array:
 	return out
 
 
+func _labels(screen: Node) -> Array:
+	return screen.find_children("*", "Label", true, false).map(func(l): return l.text)
+
+
 func _initialize() -> void:
 	await process_frame
 	var M: GDScript = load("res://src/core/mastery_logic.gd")
@@ -71,6 +75,8 @@ func _initialize() -> void:
 		save.d["stars"][id] = 1
 	save.d["stars"][ids[0]] = 0  # only watched: not beaten
 	save.d["mastery"] = b["data"]
+	save.d["mastery"]["giao"] = {"wins": 5, "combo": 20, "dodges": 10}
+	var loc: Node = root.get_node("Loc")
 	for size in [Vector2i(1280, 720), Vector2i(1558, 720)]:
 		for tab: String in ["cmd", "weapons"]:
 			var vp := SubViewport.new()
@@ -89,6 +95,18 @@ func _initialize() -> void:
 				_ok(n.get_global_rect().end.x <= size.x and n.size.y >= 56 and n.focus_mode != Control.FOCUS_NONE, "%s button fits %s" % [tab, n.text])
 			for n: Control in s.find_children("*", "PanelContainer", true, false):
 				_ok(n.get_global_rect().end.x <= size.x, "%s panel fits %s" % [tab, size])
+			for n: Control in s.find_children("*", "PanelContainer", true, false):
+				_ok(n.has_theme_stylebox_override("panel"), "%s: a card or a well, never an ornate sheet" % tab)
+			if tab == "cmd":
+				_ok(s.find_children("*", "Button", true, false).filter(func(x): return x.get_global_rect().position.x > size.x * 0.5).size() >= (ids.size() - 1) / 2, "commanders stand in two columns")
+				_ok(_labels(s).has(loc.t("ck_more_cmd_1") % 1), "the one not beaten is only counted")
+				for c: Dictionary in list.slice(1):
+					_ok(_labels(s).has(loc.t("kind_" + c["kind"])), "truth label shown: " + c["kind"])
+			else:
+				var widths: Array = s.find_children("*", "PanelContainer", true, false).filter(func(x): return x.get_parent() is HBoxContainer).map(func(x): return x.size.x)
+				_ok(widths.size() == 3 and widths.max() - widths.min() <= 1.0, "three equal weapon cards: %s" % [widths])
+				_ok(s.find_children("MasterSeal*", "Control", true, false).size() == 1, "only the weapon with every mark wears the seal")
+				_ok(_labels(s).filter(func(x): return x.contains("%")).is_empty(), "no raw placeholders")
 			_ok(_swipe_blockers(s).is_empty(), "%s swipes reach the scroller: %s" % [tab, _swipe_blockers(s)])
 			vp.queue_free()
 	# results after a loss with a missed question: nothing but a button stops a swipe on the recap

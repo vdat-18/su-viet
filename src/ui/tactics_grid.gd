@@ -9,6 +9,7 @@ extends Control
 ## difficulty), tg_runs.
 ## Args: back (scene to return to, default "explore"), level (int, open that battle), easy (bool).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const TG := preload("res://src/core/tactics_grid_logic.gd")
 
 const C_PLAIN := Color("dcc89a")
@@ -276,6 +277,7 @@ var _body: VBoxContainer
 var _board: Board
 var _status: Label
 var _info: Label
+var _turn: Label
 var _goal: Label
 var _tide: Label
 var _undo_btn: Button
@@ -287,12 +289,8 @@ var _result_shown := false
 func _ready() -> void:
 	Sfx.music("story")
 	easy = bool(args.get("easy", Save.get_v("tg_easy", false)))
-	var content := UI.page(self, Loc.t("tg_title"), str(args.get("back", "explore")))
-	_body = VBoxContainer.new()
-	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 10)
-	content.add_child(_body)
+	_body = Shell.open(self, Loc.t("tg_title"), str(args.get("back", "explore")), {
+		"help": Shell.steps([Loc.t("tg_intro"), Loc.t("tg_help")]) + [Loc.t("tg_legend")], "keys": Loc.t("tg_keys")})
 	if args.has("level"):
 		start_level(int(args["level"]), easy)
 	else:
@@ -332,61 +330,85 @@ func unlocked(i: int) -> bool:
 
 func _show_home() -> void:
 	_clear()
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	sc.add_child(vb)
-	vb.add_child(UI.label(Loc.t("tg_intro"), 21, UI.INK))
 	var n: int = TG.level_count()
 	if n == 0:
-		vb.add_child(UI.label(Loc.t("tg_empty"), 24, UI.RED))
+		Shell.intro(_body, {"steps": [Loc.t("tg_empty")]})
 		return
+	var list := _list()
 	var mh := HBoxContainer.new()
-	mh.add_theme_constant_override("separation", 10)
-	vb.add_child(mh)
-	var ml := UI.label(Loc.t("tg_mode"), 22, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
+	mh.add_theme_constant_override("separation", UI.S3)
+	list.add_child(mh)
+	var ml := UI.label(Loc.t("tg_mode"), UI.T_BODY, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
 	ml.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	mh.add_child(ml)
-	var be := UI.button(Loc.t("tg_easy"), func(): _set_easy(true), Vector2(130, 56))
-	var bn := UI.button(Loc.t("tg_normal"), func(): _set_easy(false), Vector2(130, 56))
-	UI.primary(be if easy else bn)
-	mh.add_child(be)
-	mh.add_child(bn)
-	vb.add_child(UI.label(Loc.t("tg_mode_easy_note") if easy else Loc.t("tg_mode_normal_note"), 17, Color(UI.INK, 0.75)))
+	for e: bool in [true, false]:
+		var mb := UI.button(Loc.t("tg_easy" if e else "tg_normal"), func(): _set_easy(e), Vector2(130, 60))
+		mb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		mh.add_child(UI.selected(mb, easy == e))
+	list.add_child(UI.label(Loc.t("tg_mode_easy_note") if easy else Loc.t("tg_mode_normal_note"), UI.T_CAPTION, UI.INK_SOFT))
+	var grid := _grid(list)
 	var cleared := 0
 	var total := 0
+	var first: Button = null   # the newest open level
 	for i in n:
 		var best := maxi(stars_of(i, false), stars_of(i, true))
 		total += best
 		if best >= 1:
 			cleared += 1
-	vb.add_child(UI.label(Loc.t("tg_progress") % [cleared, n, total], 20, UI.INDIGO))
-	if cleared == n:
-		vb.add_child(UI.label(Loc.t("tg_all_done"), 21, UI.GREEN))
-	var first: Button = null
-	for i in n:
 		var lv: Dictionary = TG.levels()[i]
-		var txt: String
-		if unlocked(i):
-			var key := _key(i, easy)
-			var tail := Loc.t("tg_level_stars") % stars_of(i, easy) if _map("tg_stars").has(key) else Loc.t("tg_level_new")
-			txt = "%s  (%s)" % [Loc.t("tg_level_btn") % [i + 1, Loc.pick(lv["name"])], tail]
-		else:
-			txt = Loc.t("tg_level_locked") % (i + 1)
-		var b := UI.button(txt, func(): open_level(i), Vector2(0, 60))
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.disabled = not unlocked(i)
-		vb.add_child(b)
-		if unlocked(i) and (first == null or not unlocked(i + 1) or i == n - 1):
+		var open := unlocked(i)
+		var played := _map("tg_stars").has(_key(i, easy))
+		var txt := Shell.lock_line(Loc.t("tg_level_locked") % (i + 1), i == 0 or unlocked(i - 1))
+		if open:
+			txt = "%s\n%s" % [Loc.t("tg_level_btn") % [i + 1, Loc.pick(lv["name"])], Loc.t("tg_level_stars") % stars_of(i, easy) if played else Loc.t("tg_level_new")]
+		var b := _pick_button(txt, func(): open_level(i), open, not played, played)
+		grid.add_child(b)
+		if open:
 			first = b
-	vb.add_child(UI.label(Loc.t("tg_note"), 17, Color(UI.INK, 0.7)))
+	var steps: Array = Shell.steps([Loc.t("tg_intro")])
+	if cleared == n:
+		steps = [Loc.t("tg_all_done")]
+	Shell.intro(_body, {"lead": Loc.t("tg_progress") % [cleared, n, total], "steps": steps, "extra": _room(list), "wide": true,
+		"note": Loc.t("tg_note"), "seal": "best" if total >= n * 3 else ("good" if cleared == n else "")})
 	if first:
 		first.grab_focus()
+
+
+## Room for the focus ring and the lower edge of the buttons inside the card's scroller.
+func _room(c: Control) -> MarginContainer:
+	var m := MarginContainer.new()
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		m.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	m.add_child(c)
+	return m
+
+
+func _grid(into: Control) -> GridContainer:
+	var g := GridContainer.new()
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", UI.S3)
+	g.add_theme_constant_override("v_separation", UI.S3)
+	into.add_child(g)
+	return g
+
+
+## One entry of the list: a lock while closed, gold while new, a star once won.
+func _pick_button(text: String, cb: Callable, open: bool, fresh: bool, won: bool) -> Button:
+	var b := UI.button_icon("lock", text, cb, Vector2(280, 76)) if not open else (UI.button_icon("star", text, cb, Vector2(280, 76)) if won
+		else UI.button(text, cb, Vector2(280, 76)))
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.disabled = not open
+	if open and fresh:
+		UI.tone(b, "gold")
+	return b
+
+
+func _list() -> VBoxContainer:
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", UI.S3)
+	list.custom_minimum_size.x = 600  # wide enough for the broad column of the card
+	return list
 
 
 func _set_easy(e: bool) -> void:
@@ -404,32 +426,15 @@ func open_level(i: int) -> void:
 		return
 	_clear()
 	var lv: Dictionary = TG.levels()[i]
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	sc.add_child(vb)
-	vb.add_child(UI.label("%s · %s" % [Loc.pick(lv["year"]), Loc.pick(lv["name"])], 30, UI.RED))
-	vb.add_child(UI.label(Loc.pick(lv["intro"]), 21, UI.INK))
-	if Loc.bilingual:
-		vb.add_child(UI.label(Loc.pick(lv["intro"], Loc.other()), 17, Color(UI.INK, 0.65)))
 	var tb := VBoxContainer.new()
-	tb.add_theme_constant_override("separation", 6)
-	tb.add_child(UI.label(Loc.t("tg_tip_title"), 21, UI.INDIGO))
-	tb.add_child(UI.label(Loc.pick(lv["tip"]), 20, UI.INK))
-	tb.add_child(UI.label(Loc.t("tg_goal_" + str(lv["objective"])), 20, UI.GREEN))
-	vb.add_child(UI.panel(tb))
-	var hb := HBoxContainer.new()
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 12)
-	vb.add_child(hb)
-	var go := UI.primary(UI.button(Loc.t("tg_start"), func(): start_level(i, easy), Vector2(220, 60)))
-	hb.add_child(go)
-	hb.add_child(UI.button(Loc.t("tg_levels"), func(): _show_home(), Vector2(220, 60)))
-	go.grab_focus()
+	tb.add_theme_constant_override("separation", UI.S2)
+	tb.add_child(UI.label(Loc.t("tg_goal_" + str(lv["objective"])), UI.T_BODY, UI.GREEN))
+	tb.add_child(UI.heading(Loc.t("tg_tip_title"), UI.T_H3, UI.INDIGO))
+	tb.add_child(UI.label(Loc.pick(lv["tip"]), UI.T_BODY, UI.INK))
+	Shell.intro(_body, {"lead": "%s · %s" % [Loc.pick(lv["year"]), Loc.pick(lv["name"])], "steps": [lv["intro"]], "body": UI.well(tb),
+		"stars": stars_of(i, easy) if _map("tg_stars").has(_key(i, easy)) else -1,
+		"extra": UI.quiet(UI.button(Loc.t("tg_levels"), func(): _show_home(), Vector2(220, 60))),
+		"wide": true, "start_text": Loc.t("tg_start"), "start": func(): start_level(i, easy)})
 
 
 # ---- play -----------------------------------------------------------------------------------------
@@ -470,12 +475,13 @@ func _build_play() -> void:
 	sc.custom_minimum_size = Vector2(300, 0)
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	row.add_child(sc)
+	row.add_child(UI.panel(sc))
 	var side := VBoxContainer.new()
 	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	side.add_theme_constant_override("separation", 6)
 	sc.add_child(side)
-	_info = UI.label("", 22, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, true)
+	_turn = Shell.stat(_body, "turn", "clock")
+	_info = UI.heading("", UI.T_H3)
 	side.add_child(_info)
 	_goal = UI.label("", 18, UI.INDIGO)
 	side.add_child(_goal)
@@ -496,9 +502,7 @@ func _build_play() -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		grid.add_child(b)
-	side.add_child(UI.label(Loc.t("tg_legend"), 15, Color(UI.INK, 0.75)))
-	side.add_child(UI.label(Loc.t("tg_help_title") + ": " + Loc.t("tg_help"), 15, Color(UI.INK, 0.75)))
-	side.add_child(UI.label(Loc.t("tg_keys"), 15, Color(UI.INK, 0.6)))
+	side.add_child(UI.label(Loc.t("tg_legend"), UI.T_MICRO, UI.INK_SOFT))
 	_board.grab_focus()
 
 
@@ -510,7 +514,8 @@ func _refresh() -> void:
 	if s.is_empty() or _board == null:
 		return
 	var lv: Dictionary = TG.levels()[li]
-	_info.text = "%s\n%s" % [Loc.pick(lv["name"]), Loc.t("tg_turn") % [mini(int(s["turn"]), g.limit), g.limit]]
+	_info.text = Loc.pick(lv["name"])
+	_turn.text = Loc.t("tg_turn") % [mini(int(s["turn"]), g.limit), g.limit]
 	_goal.text = Loc.t("tg_goal_" + g.objective)
 	if g.tide != "":
 		var now: String = g.tide_at(int(s["turn"]))
@@ -784,19 +789,11 @@ func _show_result() -> void:
 	_clear()
 	var lv: Dictionary = TG.levels()[li]
 	var win: bool = last_result["win"]
-	var sv := ScrollContainer.new()
-	sv.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sv.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sv)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 8)
-	sv.add_child(vb)
 	Sfx.play("win" if win else "lose")
-	vb.add_child(UI.label(Loc.t("tg_result_win") if win else Loc.t("tg_result_lose"), 32, UI.GREEN if win else UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
+	var stats: Array = []
 	if win:
-		vb.add_child(UI.label(Loc.t("tg_result_stars") % int(last_result["stars"]), 28, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
-		vb.add_child(UI.label(Loc.t("tg_result_score") % [int(last_result["score"]), int(last_result["best"])] + ("  " + Loc.t("tg_new_best") if last_result["new_best"] else ""), 20, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
+		if not last_result["new_best"]:
+			stats.append(Loc.t("tg_result_score") % [int(last_result["score"]), int(last_result["best"])])
 	else:
 		var why := "tg_why_turns"
 		var mg: int = g.general_of(s, 0)
@@ -804,37 +801,22 @@ func _show_result() -> void:
 			why = "tg_why_general"
 		elif g.objective == "hold":
 			why = "tg_why_camp"
-		vb.add_child(UI.label(Loc.t(why), 22, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("tg_result_stats") % [mini(int(s["turn"]), g.limit), g.limit, int(s["lost"])], 19, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("tg_star_rule") % [g.par, g.par], 16, Color(UI.INK, 0.7), HORIZONTAL_ALIGNMENT_CENTER))
+		stats.append(Loc.t(why))
+	stats.append(Loc.t("tg_result_stats") % [mini(int(s["turn"]), g.limit), g.limit, int(s["lost"])])
+	stats.append(Loc.t("tg_star_rule") % [g.par, g.par])
 	var f: Dictionary = lv["fact"]
-	var fb := VBoxContainer.new()
-	fb.add_theme_constant_override("separation", 6)
-	fb.add_child(UI.label(Loc.t("tg_learn_title"), 22, UI.INDIGO))
-	fb.add_child(UI.label("● " + Loc.t("tg_label_" + str(f["label"])), 18, Color("3f6b3a")))
-	fb.add_child(UI.label(Loc.pick(f), 20, UI.INK))
-	if Loc.bilingual:
-		fb.add_child(UI.label(Loc.pick(f, Loc.other()), 16, Color(UI.INK, 0.65)))
-	fb.add_child(UI.label(Loc.t("tg_sources") % "; ".join(PackedStringArray(lv["sources"])), 14, Color(UI.INK, 0.7)))
-	var pn := UI.panel(fb)
-	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_child(pn)
-	var hb := HBoxContainer.new()
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 10)
-	vb.add_child(hb)
-	var focus_btn: Button = null
-	if win and li + 1 < TG.level_count():
-		var nb := UI.primary(UI.button(Loc.t("tg_next"), func(): open_level(li + 1), Vector2(200, 60)))
-		hb.add_child(nb)
-		focus_btn = nb
+	var buttons: Array = [[Loc.t("tg_levels"), func(): _show_home(), "quiet"]]
 	if not win and undo_left > 0 and hist.size() > 0:
-		var ub := UI.button(Loc.t("tg_undo") % undo_left, func(): undo(), Vector2(200, 60))
-		hb.add_child(ub)
-	var rb := UI.button(Loc.t("tg_restart"), func(): start_level(li, easy), Vector2(200, 60))
-	hb.add_child(rb)
-	hb.add_child(UI.button(Loc.t("tg_levels"), func(): _show_home(), Vector2(200, 60)))
-	(focus_btn if focus_btn else rb).grab_focus()
+		buttons.append([Loc.t("tg_undo") % undo_left, func(): undo(), ""])
+	buttons.append([Loc.t("tg_restart"), func(): start_level(li, easy), ""])
+	if win and li + 1 < TG.level_count():
+		buttons.append([Loc.t("tg_next"), func(): open_level(li + 1), "primary"])
+	Shell.finish(_body, {"won": win, "head": Loc.t("tg_result_win") if win else Loc.t("tg_result_lose"),
+		"score": int(last_result["score"]) if win else -1, "new_best": last_result["new_best"],
+		"best": Loc.t("tg_new_best") if last_result["new_best"] else "", "stars": int(last_result["stars"]) if win else -1, "stats": stats,
+		"learn_title": Loc.t("tg_learn_title"),
+		"learn": ["[color=#3f6b3a]● %s[/color]" % Loc.t("tg_label_" + str(f["label"])), f],
+		"note": Loc.t("tg_sources") % "; ".join(PackedStringArray(lv["sources"])), "buttons": buttons})
 
 
 func _unhandled_key_input(e: InputEvent) -> void:

@@ -30,6 +30,7 @@ var _rout: Dictionary = {}     # unit instance id -> {"u": Unit, "dir": Vector2,
 var _t := 0.0
 var _prune_t := 0.0
 var _was_visible := true
+var _flags: Array[Flag] = []
 var _auto_gid := -1            # ids for enemies spawned without a "group" meta
 
 
@@ -149,7 +150,7 @@ func update(delta: float) -> void:
 		for id in _sq_of.keys():
 			if instance_from_id(id) == null:
 				_sq_of.erase(id)
-	var visible_now := not _rout.is_empty()   # white flags
+	var visible_now := false   # link lines; the flags are nodes of their own
 	for sq in squads.duplicate():
 		var before: int = sq["members"].size()
 		var alive: Array = []
@@ -165,8 +166,6 @@ func update(delta: float) -> void:
 				_by_gid.erase(sq["gid"])
 			continue
 		var off = sq["officer"]
-		if off != null and is_instance_valid(off):
-			visible_now = true   # banner
 		if off != null and is_instance_valid(off) and not sq["routing"]:
 			sq["morale"] = minf(1.0, float(sq["morale"]) + RECOVER * delta)
 		if _t - float(sq["born"]) < LINK_TIME:
@@ -182,8 +181,9 @@ func update(delta: float) -> void:
 		if float(r["t"]) > ROUT_FAILSAFE and run.enemies.has(u) and run.has_method("_remove_enemy"):
 			_rout.erase(id)
 			run._remove_enemy(u, false)
-	if visible_now or _was_visible or not _rout.is_empty():
-		queue_redraw()   # nothing to draw (no banner, flag or link line): leave the node alone
+	_place_flags(delta)
+	if visible_now or _was_visible:
+		queue_redraw()   # no link line to draw: leave the node alone
 	_was_visible = visible_now
 
 
@@ -447,61 +447,106 @@ func _draw() -> void:
 			var a := 0.5 * (1.0 - age / LINK_TIME)
 			for m in sq["members"]:
 				if m != lead and is_instance_valid(m):
-					draw_line(lead.position, m.position, Color(1.0, 0.92, 0.6, a), 2.0)
+					DrawKit.line(self, lead.position, m.position, Color(1.0, 0.92, 0.6, a), 2.0)
+
+
+## A flag node for every officer and every routing soldier; spare ones are hidden and used again.
+func _place_flags(delta: float) -> void:
+	var n := 0
+	for sq in squads:
 		var off = sq["officer"]
 		if off != null and is_instance_valid(off) and not _rout.has(off.get_instance_id()):
-			_draw_banner(off)
+			_flag(n).show_for(off, false, _t, delta)
+			n += 1
 	for r in _rout.values():
-		var u = r["u"]
-		if is_instance_valid(u):
-			_draw_white_flag(u)
+		if is_instance_valid(r["u"]):
+			_flag(n).show_for(r["u"], true, _t, delta)
+			n += 1
+	for i in range(n, _flags.size()):
+		_flags[i].visible = false
 
 
-func _draw_banner(u) -> void:
-	var a: float = u.fog_alpha
-	var x: float = u.radius * 0.6
-	var base: Vector2 = u.position + Vector2(x, -u.tex_h * 0.4)
-	var top: Vector2 = u.position + Vector2(x, -u.tex_h * 0.5 - 50.0)
-	draw_line(base, top, Color(0.25, 0.16, 0.07, a), 3.0)
-	DrawKit.disc(self, top, 3.5, Color(0.85, 0.7, 0.2, a))
-	var ph: float = _t * 6.0 + float(u.get_instance_id() % 7)
-	var length := 42.0
-	var hh := 26.0
-	var pts := PackedVector2Array()
-	var band := PackedVector2Array()
-	for i in 7:
-		var s := float(i) / 6.0
-		var w := sin(ph - s * 3.0) * 4.0 * s
-		pts.append(top + Vector2(s * length, s * hh * 0.5 + w + 2.0))
-	for i in range(5, -1, -1):
-		var s := float(i) / 6.0
-		var w := sin(ph - s * 3.0) * 4.0 * s
-		pts.append(top + Vector2(s * length, hh - s * hh * 0.5 + w + 2.0))
-	# black pennant with a red band and red trim (allied pennants are plain red)
-	draw_colored_polygon(pts, Color(0.09, 0.07, 0.06, a))
-	for i in 3:
-		var s := float(i) / 6.0 * 0.6
-		var w := sin(ph - s * 3.0) * 4.0 * s
-		band.append(top + Vector2(s * length, s * hh * 0.5 + w + 2.0))
-	for i in range(2, -1, -1):
-		var s := float(i) / 6.0 * 0.6
-		var w := sin(ph - s * 3.0) * 4.0 * s
-		band.append(top + Vector2(s * length, hh - s * hh * 0.5 + w + 2.0))
-	draw_colored_polygon(band, Color(0.8, 0.1, 0.07, a))
-	pts.append(pts[0])
-	draw_polyline(pts, Color(0.8, 0.1, 0.07, a), 2.0)
+func _flag(i: int) -> Flag:
+	while _flags.size() <= i:
+		var f := Flag.new()
+		add_child(f)
+		_flags.append(f)
+	return _flags[i]
 
 
-func _draw_white_flag(u) -> void:
-	var a: float = u.fog_alpha
-	var x: float = -u.radius * 0.4
-	var base: Vector2 = u.position + Vector2(x, -u.tex_h * 0.3)
-	var top: Vector2 = u.position + Vector2(x, -u.tex_h * 0.5 - 22.0)
-	draw_line(base, top, Color(0.3, 0.2, 0.1, a), 2.0)
-	var ph: float = _t * 9.0 + float(u.get_instance_id() % 5)
-	var w1 := sin(ph) * 2.5
-	var w2 := sin(ph - 1.5) * 2.5
-	var pts := PackedVector2Array([top, top + Vector2(16.0, w1), top + Vector2(16.0, 11.0 + w2), top + Vector2(0.0, 11.0)])
-	draw_colored_polygon(pts, Color(0.97, 0.97, 0.94, a))
-	pts.append(top)
-	draw_polyline(pts, Color(0.2, 0.2, 0.2, a * 0.8), 1.0)
+## One pennant or white flag: its own node that follows its bearer, so only the cloth is drawn again, FLAG_HZ times a
+## second, instead of every flag on every frame.
+class Flag extends Node2D:
+	const FLAG_HZ := 15.0
+	var u = null
+	var white := false
+	var t := 0.0          # squads clock
+	var _wait := 0.0
+
+	func _process(_delta: float) -> void:
+		if visible and not is_instance_valid(u):   # the wave was cleared while the battle stands still (a freed u == null)
+			u = null
+			visible = false
+
+	func show_for(unit, is_white: bool, clock: float, delta: float) -> void:
+		_wait -= delta
+		if u != unit or white != is_white:
+			u = unit
+			white = is_white
+			_wait = 0.0
+		t = clock
+		position = u.position
+		modulate.a = u.modulate.a   # its bearer fades past the edge of the map (run._update_enemies)
+		visible = true
+		if _wait <= 0.0:
+			_wait = 1.0 / (FLAG_HZ * (0.5 if DrawKit.low else 1.0))
+			queue_redraw()
+
+	func _draw() -> void:
+		if u == null or not is_instance_valid(u):
+			return
+		if white:
+			_draw_white()
+		else:
+			_draw_pennant()
+
+	func _draw_pennant() -> void:
+		var a: float = u.fog_alpha
+		var x: float = u.radius * 0.6
+		var base := Vector2(x, -u.tex_h * 0.4)
+		var top := Vector2(x, -u.tex_h * 0.5 - 50.0)
+		DrawKit.line(self, base, top, Color(0.25, 0.16, 0.07, a), 3.0)
+		DrawKit.disc(self, top, 3.5, Color(0.85, 0.7, 0.2, a))
+		var ph: float = t * 6.0 + float(u.get_instance_id() % 7)
+		# black pennant with a red band and red trim (allied pennants are plain red)
+		var pts := _cloth(top, ph, 6, 1.0)
+		DrawKit.strip(self, pts, Color(0.09, 0.07, 0.06, a))
+		DrawKit.strip(self, _cloth(top, ph, 2, 0.6), Color(0.8, 0.1, 0.07, a))
+		pts.remove_at(7)   # the tip belongs to both sides; the trim passes it once
+		pts.append(pts[0])
+		DrawKit.pline(self, pts, Color(0.8, 0.1, 0.07, a), 2.0)
+
+	## The upper edge out to step `n`, then the lower edge back.
+	func _cloth(top: Vector2, ph: float, n: int, part: float) -> PackedVector2Array:
+		var out := PackedVector2Array()
+		out.resize(n * 2 + 2)
+		for i in n + 1:
+			var s := float(i) / 6.0 * part
+			var w := sin(ph - s * 3.0) * 4.0 * s + 2.0
+			out[i] = top + Vector2(s * 42.0, s * 13.0 + w)
+			out[n * 2 + 1 - i] = top + Vector2(s * 42.0, 26.0 - s * 13.0 + w)
+		return out
+
+	func _draw_white() -> void:
+		var a: float = u.fog_alpha
+		var x: float = -u.radius * 0.4
+		var base := Vector2(x, -u.tex_h * 0.3)
+		var top := Vector2(x, -u.tex_h * 0.5 - 22.0)
+		DrawKit.line(self, base, top, Color(0.3, 0.2, 0.1, a), 2.0)
+		var ph: float = t * 9.0 + float(u.get_instance_id() % 5)
+		var w1 := sin(ph) * 2.5
+		var w2 := sin(ph - 1.5) * 2.5
+		var pts := PackedVector2Array([top, top + Vector2(16.0, w1), top + Vector2(16.0, 11.0 + w2), top + Vector2(0.0, 11.0)])
+		DrawKit.poly(self, pts, Color(0.97, 0.97, 0.94, a))
+		pts.append(top)
+		DrawKit.pline(self, pts, Color(0.2, 0.2, 0.2, a * 0.8), 1.0)

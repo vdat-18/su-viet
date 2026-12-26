@@ -45,8 +45,9 @@ func _ready() -> void:
 	_scroll.add_child(_log)
 	_say(Loc.t("tutor_hello"), false)
 	# suggestions
-	var chips := HBoxContainer.new()
-	chips.add_theme_constant_override("separation", 8)
+	var chips := HFlowContainer.new()  # long English titles take a second line
+	chips.add_theme_constant_override("h_separation", 8)
+	chips.add_theme_constant_override("v_separation", 8)
 	right.add_child(chips)
 	var ids: Array = []
 	for id in Data.codex:

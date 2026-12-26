@@ -3,6 +3,7 @@ extends Control
 ## Args: back (scene), person (person id to preselect).
 
 const Map := preload("res://src/ui/vnmap.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 const PEOPLE := "res://src/data/people.json"
 
 var args: Dictionary = {}
@@ -14,7 +15,7 @@ var _detail_scroll: ScrollContainer
 
 func _ready() -> void:
 	Sfx.music("story")
-	var content := UI.page(self, Map.s("people_title"), str(args.get("back", "menu")))
+	var content := Shell.open(self, Map.s("people_title"), str(args.get("back", "menu")))
 	_people = Map.read_json(PEOPLE).get("people", [])
 	var hb := HBoxContainer.new()
 	hb.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -59,7 +60,7 @@ func _show(i: int) -> void:
 		ch.queue_free()
 	_detail_scroll.scroll_vertical = 0
 	for k in _buttons.size():
-		_buttons[k].text = ("▶ " if k == i else "") + Loc.pick(_people[k]["name"])
+		UI.selected(_buttons[k], k == i)
 	var p: Dictionary = _people[i]
 	_detail.add_child(UI.label(Loc.pick(p["name"]), 34, UI.RED))
 	var years: Variant = p.get("years")

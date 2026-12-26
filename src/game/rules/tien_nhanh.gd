@@ -174,10 +174,9 @@ func draw_world(c: Node2D) -> void:
 		_post(c, f, i)
 
 
-func draw_overlay(o: Node2D) -> void:
-	if pts.is_empty() or run.player == null:
+func draw_spot(o: Node2D) -> void:
+	if pts.is_empty():
 		return
-	var pp: Vector2 = run.player.position
 	for i in POSTS.size():
 		if not opened[i] or joined[i]:
 			continue
@@ -185,10 +184,16 @@ func draw_overlay(o: Node2D) -> void:
 		var cp: Vector2 = pts[i] + Vector2(0, -140)
 		var frac := clampf(clock[i] / float(TIMES[i]), 0.0, 1.0)
 		DrawKit.disc(o, cp, 28.0, Color(UI.PAPER, 0.92))
-		o.draw_arc(cp, 22.0, -PI * 0.5, -PI * 0.5 + TAU * frac, 32, UI.GREEN.lerp(UI.RED, 1.0 - frac), 8.0)
+		DrawKit.arc(o, cp, 22.0, -PI * 0.5, -PI * 0.5 + TAU * frac, 32, UI.GREEN.lerp(UI.RED, 1.0 - frac), 8.0)
 		DrawKit.circle_line(o, cp, 28.0, UI.INK, 3.0, 32)
 		o.draw_string(UI.FONT_STRONG, cp + Vector2(-28, 8), str(int(ceil(maxf(clock[i], 0.0)))), HORIZONTAL_ALIGNMENT_CENTER, 56, 20, UI.INK)
-		# guide arrow to the nearest open post
+
+
+## Guide arrow to the nearest open post.
+func draw_near(o: Node2D) -> void:
+	if pts.is_empty() or run.player == null:
+		return
+	var pp: Vector2 = run.player.position
 	var best := -1
 	for i in POSTS.size():
 		if opened[i] and not joined[i] and (best < 0 or pp.distance_to(pts[i]) < pp.distance_to(pts[best])):
@@ -197,8 +202,8 @@ func draw_overlay(o: Node2D) -> void:
 		var dir: Vector2 = (pts[best] - pp).normalized()
 		var base: Vector2 = pp + dir * 78.0
 		var tri := PackedVector2Array([base + dir * 22.0, base + dir.orthogonal() * 13.0, base - dir.orthogonal() * 13.0])
-		o.draw_colored_polygon(tri, Color(UI.GOLD, 0.9))
-		o.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), UI.INK, 2.5)
+		DrawKit.poly(o, tri, Color(UI.GOLD, 0.9))
+		DrawKit.pline(o, PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), UI.INK, 2.5)
 
 
 func _post(c: Node2D, f: Font, i: int) -> void:
@@ -208,31 +213,31 @@ func _post(c: Node2D, f: Font, i: int) -> void:
 		var pulse := 0.5 + 0.5 * sin(_t * 4.0)
 		DrawKit.circle_line(c, p, CAP_R, Color(UI.GOLD, 0.25 + 0.35 * pulse), 5.0, 64)
 		if cap[i] > 0.0:
-			c.draw_arc(p, CAP_R - 14.0, -PI * 0.5, -PI * 0.5 + TAU * cap[i] / CAP_TIME, 48, UI.GREEN, 8.0)
+			DrawKit.arc(c, p, CAP_R - 14.0, -PI * 0.5, -PI * 0.5 + TAU * cap[i] / CAP_TIME, 48, UI.GREEN, 8.0)
 	# a wooden signpost with a flag: gold when connected, grey when still closed
 	var flag := UI.GOLD if joined[i] else (UI.RED if opened[i] else Color(0.55, 0.55, 0.55))
-	c.draw_line(p + Vector2(0, 30), p + Vector2(0, -60), UI.INK, 9.0)
-	c.draw_line(p + Vector2(0, 30), p + Vector2(0, -60), Color("7a4a26"), 5.0)
+	DrawKit.line(c, p + Vector2(0, 30), p + Vector2(0, -60), UI.INK, 9.0)
+	DrawKit.line(c, p + Vector2(0, 30), p + Vector2(0, -60), Color("7a4a26"), 5.0)
 	var top := p + Vector2(0, -60)
 	var wave := sin(_t * 5.0 + p.x) * 4.0
 	var cloth := PackedVector2Array([top, top + Vector2(46, 9 + wave), top + Vector2(0, 28)])
-	c.draw_colored_polygon(cloth, flag)
-	c.draw_polyline(PackedVector2Array([cloth[0], cloth[1], cloth[2], cloth[0]]), UI.INK, 2.5)
+	DrawKit.poly(c, cloth, flag)
+	DrawKit.pline(c, PackedVector2Array([cloth[0], cloth[1], cloth[2], cloth[0]]), UI.INK, 2.5)
 	if joined[i]:
-		c.draw_polyline(PackedVector2Array([p + Vector2(-22, -20), p + Vector2(-12, -8), p + Vector2(8, -34)]), UI.INK, 5.0)
+		DrawKit.pline(c, PackedVector2Array([p + Vector2(-22, -20), p + Vector2(-12, -8), p + Vector2(8, -34)]), UI.INK, 5.0)
 	_label(c, f, p + Vector2(0, 62), _s("tn_name") % (i + 1), UI.PAPER)
 
 
 func _bridge(c: Node2D) -> void:
 	var wood := Color("7a4a26")
 	var body := Rect2(bridge + Vector2(-120, -26), Vector2(240, 52))
-	c.draw_rect(body, wood)
-	c.draw_rect(body, UI.INK, false, 4.0)
+	DrawKit.rect(c, body, wood)
+	DrawKit.rect(c, body, UI.INK, false, 4.0)
 	for k in 7:
 		var x := -100.0 + k * 33.0
-		c.draw_line(bridge + Vector2(x, -24), bridge + Vector2(x, 24), Color(UI.INK, 0.6), 2.0)
-	c.draw_line(bridge + Vector2(-120, -26), bridge + Vector2(120, -26), UI.INK, 6.0)
-	c.draw_line(bridge + Vector2(-120, 26), bridge + Vector2(120, 26), UI.INK, 6.0)
+		DrawKit.line(c, bridge + Vector2(x, -24), bridge + Vector2(x, 24), Color(UI.INK, 0.6), 2.0)
+	DrawKit.line(c, bridge + Vector2(-120, -26), bridge + Vector2(120, -26), UI.INK, 6.0)
+	DrawKit.line(c, bridge + Vector2(-120, 26), bridge + Vector2(120, 26), UI.INK, 6.0)
 
 
 func _dashes(c: Node2D, a: Vector2, b: Vector2, col: Color) -> void:
@@ -240,7 +245,7 @@ func _dashes(c: Node2D, a: Vector2, b: Vector2, col: Color) -> void:
 	var dir := (b - a) / maxf(L, 0.001)
 	var s := 0.0
 	while s < L:
-		c.draw_line(a + dir * s, a + dir * minf(s + 24.0, L), col, 5.0)
+		DrawKit.line(c, a + dir * s, a + dir * minf(s + 24.0, L), col, 5.0)
 		s += 50.0
 
 

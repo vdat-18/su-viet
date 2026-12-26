@@ -6,6 +6,7 @@ extends Control
 
 const ACCESS := preload("res://src/core/access.gd")
 const HUB := preload("res://src/ui/hub_parts.gd")  # rounded prints in an ink frame
+const THUMBS := preload("res://src/ui/thumbs.gd")
 
 const STEP := 216.0  # horizontal distance between nodes
 const EDGE := 130.0  # first / last node centre from the road's ends
@@ -61,6 +62,8 @@ var _settled := false
 var _art_jobs: Array = []        # node indexes still waiting for their picture, nearest first
 var _pts := PackedVector2Array()   # the road
 var _dash := PackedVector2Array()  # its centre dashes, as line pairs
+var _dashes: Strokes               # the same as one mesh, inked twice: plain, and over the gold
+var _posters: Array[Array] = []  # per node the parts still hidden because it was never near the view
 var _eras: Array[Label] = []  # names on the plates; meta "ink" = printed width
 var _hill_i := PackedInt32Array()  # two ranges of hills behind the road, as one mesh
 var _hill_p := PackedVector2Array()
@@ -129,6 +132,7 @@ func _ready() -> void:
 	content.add_child(_card)
 
 	var start := _next if _next >= 0 else _nodes.size() - 1
+	_show_near(maxf(0.0, _centre(start).x - get_viewport_rect().size.x * 0.5), get_viewport_rect().size.x)
 	_select(start)
 	if won >= 0:
 		_hold(won)
@@ -143,12 +147,19 @@ func _ready() -> void:
 	if won >= 0 and absi(start - won) <= 1:
 		mid = (mid + _centre(won).x) * 0.5
 	_scroll.get_h_scroll_bar().value_changed.connect(_slide_names)
+	_scroll.resized.connect(func(): _slide_names(_scroll.scroll_horizontal))
 	_scroll.scroll_horizontal = _scroll_for(mid)
 	_slide_names(_scroll.scroll_horizontal)
 	if won >= 0:
 		_celebrate(won)
 	_art_jobs.sort_custom(func(a: int, b: int) -> bool: return absi(a - start) < absi(b - start))
-	_fill_art()
+	await _fill_art()
+	for d in _nodes.size():  # then the lessons far from the view, two a frame, so that scrolling never waits for them
+		if not is_inside_tree():
+			return
+		_show_node(start - d)
+		_show_node(start + d)
+		await get_tree().process_frame
 
 
 # ---- facts ---------------------------------------------------------------------------------------
@@ -233,6 +244,38 @@ func _build_road() -> void:
 			if left <= 0.001:
 				left = 10.0
 				on = not on
+	_dashes = Strokes.new()
+	for i in range(0, _dash.size(), 2):
+		_dashes.line(_dash[i], _dash[i + 1], 3.0)
+
+
+## Many smooth lines as one mesh with the same soft edge. The engine keeps a mesh on the graphics card, but sends
+## each of its own smooth lines again in every drawn frame: 3 MB a frame for the dashes of this road.
+class Strokes:
+	const SOFT := 1.25  # how far the engine lets a smooth edge fade out
+	var idx := PackedInt32Array()
+	var pts := PackedVector2Array()
+
+	func line(a: Vector2, b: Vector2, width: float) -> void:
+		var k := pts.size()
+		var along := a.direction_to(b)
+		var side := along.orthogonal() * width * 0.5
+		var s2 := side.normalized() * SOFT
+		var a2 := along * SOFT
+		pts.append_array([a + side, b + side, b - side, a - side,
+			a + side + s2 - a2, b + side + s2 + a2, b - side - s2 + a2, a - side - s2 - a2])
+		idx.append_array([k, k + 1, k + 2, k, k + 2, k + 3,
+			k, k + 4, k + 5, k, k + 5, k + 1, k + 1, k + 5, k + 6, k + 1, k + 6, k + 2,
+			k + 2, k + 6, k + 7, k + 2, k + 7, k + 3, k + 3, k + 7, k + 4, k + 3, k + 4, k])
+
+	func draw(on: CanvasItem, ink: Color) -> void:
+		var clear := Color(ink, 0.0)
+		var one := PackedColorArray([ink, ink, ink, ink, clear, clear, clear, clear])
+		var cols := PackedColorArray()
+		for n in pts.size() / 8:
+			cols.append_array(one)
+		if not idx.is_empty():
+			RenderingServer.canvas_item_add_triangle_array(on.get_canvas_item(), idx, pts, cols)
 
 
 ## Folk-print hills between the rail and the road: far ones indigo, near ones green.
@@ -275,7 +318,7 @@ func _draw_road() -> void:
 	_road.draw_line(Vector2(0, foot), Vector2(w, foot), UI.INK, 3.0)
 	_road.draw_polyline(_pts, UI.INK, 30.0, true)
 	_road.draw_polyline(_pts, UI.PAPER_SHADE, 24.0, true)
-	_road.draw_multiline(_dash, UI.INK_SOFT, 3.0, true)
+	_dashes.draw(_road, UI.INK_SOFT)
 
 
 ## Gold over the plain road, up to the lesson that comes next. The copy is painted once; the clip does the rest.
@@ -290,7 +333,7 @@ func _add_walked() -> void:
 	ink.draw.connect(func():
 		ink.draw_polyline(_pts, UI.INK, 30.0, true)
 		ink.draw_polyline(_pts, UI.GOLD, 24.0, true)
-		ink.draw_multiline(_dash, UI.INK, 3.0, true))
+		_dashes.draw(ink, UI.INK))
 	_walked.add_child(ink)
 	_road.add_child(_walked)
 
@@ -345,22 +388,43 @@ func _add_banners() -> void:
 	var gems := Control.new()  # over both roads, whatever the gold has reached
 	gems.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	gems.size = _road.custom_minimum_size  # the engine skips a control whose own rect is off screen
+	var rims := Strokes.new()
+	for g in _posts:
+		for k in 4:
+			rims.line(g[k], g[(k + 1) % 4], 2.5)
 	gems.draw.connect(func():
 		for g in _posts:
 			gems.draw_colored_polygon(g, UI.GOLD)
-			for k in 4:
-				gems.draw_line(g[k], g[(k + 1) % 4], UI.INK, 2.5, true))
+		rims.draw(gems, UI.INK))
 	_road.add_child(gems)
 
 
 ## The name of a long era keeps to the part of its plate that is on screen.
 func _slide_names(at: float) -> void:
+	_show_near(at, _scroll.size.x)
 	for l in _eras:
 		var p: Control = l.get_parent()
 		var mid := p.position.x + p.size.x * 0.5
 		var seen := (maxf(p.position.x, at) + minf(p.position.x + p.size.x, at + _scroll.size.x)) * 0.5
 		var room := maxf(0.0, (p.size.x - 24.0 - float(l.get_meta("ink"))) * 0.5)
 		l.offset_transform_position.x = clampf(seen - mid, -room, room)
+
+
+## A lesson is painted when it first comes near the view: a finished map has some forty of them. The buttons are there
+## from the start, so the keyboard walks the whole road.
+func _show_near(at: float, w: float) -> void:
+	for i in _posters.size():
+		var x := _centre(i).x
+		if x > at - STEP and x < at + w + STEP:
+			_show_node(i)
+
+
+func _show_node(i: int) -> void:
+	if i < 0 or i >= _posters.size():
+		return
+	for c: Control in _posters[i]:
+		c.show()
+	_posters[i] = []
 
 
 ## Misregistered second plate, low-right.
@@ -524,6 +588,9 @@ func _add_node(i: int) -> void:
 	tag.reset_size()
 	tag.position = top - Vector2(tag.size.x * 0.5, 0)
 	_tags.append(tag)
+	_posters.append([icon, tag])
+	icon.hide()
+	tag.hide()
 
 	if state == "next":  # its flag already says so
 		return
@@ -542,6 +609,8 @@ func _add_node(i: int) -> void:
 		under.position = top + Vector2(-STEP * 0.5, tag.size.y)
 	under.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_road.add_child(under)
+	_posters[i].append(under)
+	under.hide()
 
 
 ## Gold ring with ink on both sides, round the disc and its side band.
@@ -659,16 +728,13 @@ func _fill_art() -> void:
 			t0 = Time.get_ticks_msec()
 
 
-## A small copy made in halving steps: one big bilinear jump from the full picture leaves speckles. Shares its first
-## step with the sheet's print.
+## A small copy made in halving steps: one big bilinear jump leaves speckles.
 static func _small(art: String) -> Texture2D:
 	if _round_pics.has(art):
 		return _round_pics[art]
-	var src: Texture2D = Fx.tex_thumb(art, HUB.SRC_W)
-	var img: Image = src.get_image() if src != null else null
-	if img == null or img.is_empty() or (img.is_compressed() and img.decompress() != OK):
-		return src
-	img = img.duplicate()
+	var img: Image = THUMBS.image(art, ART_PX * 2)
+	if img == null:
+		return null
 	img.convert(Image.FORMAT_RGB8)
 	while img.get_width() >= ART_PX * 2:
 		img.resize(img.get_width() / 2, img.get_height() / 2, Image.INTERPOLATE_BILINEAR)

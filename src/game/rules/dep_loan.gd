@@ -144,15 +144,15 @@ func draw_world(c: Node2D) -> void:
 		# camp: a palisade square with a flag (red while rival, gold once won)
 		var flag := UI.GOLD if is_won else RED
 		var r := Rect2(p + Vector2(-44, -30), Vector2(88, 60))
-		c.draw_rect(r, Color("a88858"))
-		c.draw_rect(r, UI.INK, false, 3.0)
-		c.draw_line(p + Vector2(0, -30), p + Vector2(0, -80), UI.INK, 4.0)
-		c.draw_colored_polygon(PackedVector2Array([p + Vector2(0, -80), p + Vector2(38, -68), p + Vector2(0, -56)]), flag)
+		DrawKit.rect(c, r, Color("a88858"))
+		DrawKit.rect(c, r, UI.INK, false, 3.0)
+		DrawKit.line(c, p + Vector2(0, -30), p + Vector2(0, -80), UI.INK, 4.0)
+		DrawKit.poly(c, PackedVector2Array([p + Vector2(0, -80), p + Vector2(38, -68), p + Vector2(0, -56)]), flag)
 		if not is_won:
 			DrawKit.circle_line(c, p, RING, Color(UI.GOLD, 0.4 + 0.3 * pulse), 4.0, 40)
 			DrawKit.disc(c, p, RING, Color(UI.GOLD, 0.07))
 			# progress arc around the camp
-			c.draw_arc(p, RING - 10.0, -PI * 0.5, -PI * 0.5 + TAU * float(prog[i]), 40, UI.GREEN, 6.0)
+			DrawKit.arc(c, p, RING - 10.0, -PI * 0.5, -PI * 0.5 + TAU * float(prog[i]), 40, UI.GREEN, 6.0)
 	# the fortress: closed (red ring) until every camp is won
 	var col := Color(UI.GOLD, 0.5 + 0.3 * sin(_t * 4.0)) if open else Color(RED, 0.6)
 	DrawKit.circle_line(c, fort, 190.0, col, 5.0, 48)

@@ -1,11 +1,12 @@
 extends Control
 ## "Cau noi, cau chuyen": match famous sayings to the person or event they belong to (3 per round), then read
 ## the context. Logic: src/core/proverb_hist.gd. Data: src/data/proverb_hist.json (AI draft, needs teacher review).
-## Static screens, no per-frame work.
+## Header, plaque, home card and end cards: game_shell.gd. Static screens, no per-frame work.
 ## Save: prh_read {id: true}, prh_perfect (rounds with no mistake), prh_runs.
 ## Args: back (default "explore"), id (open that saying's card), mode ("play"), seed (int, fixed rounds for tests).
 
 const PH := preload("res://src/core/proverb_hist.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 
 const COL_TRUE := "#3f6b3a"
 const COL_DISPUTED := "#a8761a"
@@ -14,6 +15,11 @@ const COL_LEGEND := "#7a3b6b"
 
 var args: Dictionary = {}
 var _body: VBoxContainer
+var _page: VBoxContainer
+var _plaque_on := true
+var _score_lbl: Label
+var _wrong_lbl: Label
+var _round_lbl: Label
 var _seed := 0
 var _session: Array = []
 var _ri := 0
@@ -25,7 +31,8 @@ var _total_stars := 0
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("prh_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("prh_title"), str(args.get("back", "explore")), {"help": Shell.steps([Loc.t("prh_intro")])})
+	_page = content
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -52,6 +59,13 @@ func _clear() -> void:
 	for ch in _body.get_children():
 		_body.remove_child(ch)
 		ch.queue_free()
+
+
+## The plaque belongs to a round; a list or a card to read has none.
+func _readouts(on: bool) -> void:
+	if on != _plaque_on:
+		_plaque_on = on
+		_page.get_meta("shell").on_card(-1 if on else 1)
 
 
 func _scroll() -> VBoxContainer:
@@ -130,23 +144,28 @@ func _short(s: String, n: int = 46) -> String:
 
 func show_home() -> void:
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("prh_intro"), 22, UI.INK))
-	vb.add_child(UI.label(Loc.t("prh_progress") % [read_count(), PH.count()], 21, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("prh_best") % _int_v("prh_perfect"), 20, UI.GOLD_TEXT))
-	var first: Button = UI.primary(_btn(Loc.t("prh_start"), func(): start_play()))
-	vb.add_child(first)
-	vb.add_child(UI.label(Loc.t("prh_list_h"), 24, UI.RED))
+	var list := VBoxContainer.new()
+	# fixed width: words that wrap by the scrollbar's coming and going would make the card resize for ever
+	list.custom_minimum_size.x = 612
+	list.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	list.add_theme_constant_override("separation", UI.S2)
+	list.add_child(UI.heading(Loc.t("prh_list_h"), UI.T_H3))
 	var seen := _map("prh_read")
 	for id in PH.ids():
 		var iid: String = id
-		var it := PH.find(iid)
-		var txt := _short(Loc.pick(it["saying"]))
+		var b := _btn(_short(Loc.pick(PH.find(iid)["saying"]), 60), func(): show_card(iid, ""))
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		if seen.has(iid):
-			txt += "  (+)"
-		vb.add_child(_btn(txt, func(): show_card(iid, "")))
-	vb.add_child(UI.label(Loc.t("prh_note"), 18, Color(UI.INK, 0.7)))
-	_focus.call_deferred(first)
+			b.icon = UI.icon_tex("check", 24, UI.GREEN)
+		list.add_child(b)
+	var room := MarginContainer.new()  # for the focus ring and the lower edge of the buttons
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	room.add_child(list)
+	var best := _int_v("prh_perfect")
+	Shell.intro(_body, {"lead": Loc.t("prh_progress") % [read_count(), PH.count()], "steps": Shell.steps([Loc.t("prh_intro")]),
+		"body": UI.label(Loc.t("prh_best") % best, UI.T_CAPTION, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_LEFT, false), "seal": "done" if best > 0 else "",
+		"extra": room, "wide": true, "note": Loc.t("prh_note"), "start_text": Loc.t("prh_start"), "start": start_play})
 
 
 # ---- card ----------------------------------------------------------------------------------------
@@ -182,8 +201,12 @@ func show_card(id: String, _from: String) -> void:
 		return
 	_mark_read(id)
 	_clear()
+	_readouts(false)
 	var vb := _scroll()
-	_add_card(vb, id)
+	var words := VBoxContainer.new()
+	words.add_theme_constant_override("separation", UI.S3)
+	_add_card(words, id)
+	vb.add_child(UI.panel(words))
 	vb.add_child(UI.label(Loc.t("prh_note"), 16, Color(UI.INK, 0.7)))
 	var back := _btn(Loc.t("prh_to_list"), func(): show_home())
 	vb.add_child(back)
@@ -212,36 +235,47 @@ func _render_round(feedback: String) -> void:
 	_clear()
 	var r: Dictionary = _session[_ri]
 	var sayings: Array = r["sayings"]
+	_readouts(true)
+	_score_lbl = Shell.stat(_page, "score", "star", 28)
+	_round_lbl = Shell.stat(_page, "round")
+	_wrong_lbl = Shell.stat(_page, "wrong")
+	_score_lbl.text = str(_total_stars)
+	_round_lbl.text = Loc.t("prh_round") % [_ri + 1, _session.size()]
+	_wrong_lbl.text = Loc.t("prh_wrong") % _wrong
 	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("prh_title"), 28, UI.RED))
-	vb.add_child(UI.label(Loc.t("prh_round") % [_ri + 1, _session.size()], 20, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("prh_wrong") % _wrong, 20, UI.GOLD_TEXT))
 	if _sel != "":
 		vb.add_child(UI.label(Loc.t("prh_pick") % _short(Loc.pick(PH.find(_sel)["saying"]), 60), 20, UI.GOLD_TEXT))
 	if feedback != "":
 		vb.add_child(UI.label(feedback, 21, UI.GREEN if feedback == Loc.t("prh_ok") else UI.RED))
+	var both := BoxContainer.new()  # sayings beside the people, one above the other when narrow
+	both.vertical = get_viewport_rect().size.x < 1000.0
+	both.add_theme_constant_override("separation", UI.S5)
+	vb.add_child(both)
 	var cols := VBoxContainer.new()
-	cols.add_theme_constant_override("separation", 8)
-	vb.add_child(cols)
-	cols.add_child(UI.label(Loc.t("prh_h_say"), 21, UI.INDIGO))
+	var people := VBoxContainer.new()
+	for c: VBoxContainer in [cols, people]:
+		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		c.add_theme_constant_override("separation", UI.S3)
+		both.add_child(c)
+	cols.add_child(UI.heading(Loc.t("prh_h_say"), UI.T_H3, UI.RED))
 	var focus_btn: Button = null
 	for id in sayings:
 		var sid := str(id)
 		var done := _matched.has(sid)
-		var b := _btn(Loc.pick(PH.find(sid)["saying"]), func(): pick_saying(sid), 72)
+		var b := _btn(Loc.pick(PH.find(sid)["saying"]), func(): pick_saying(sid), 92)
 		if _sel == sid:
-			b.text = "> " + b.text
+			UI.selected(b)
 		b.disabled = done
 		cols.add_child(b)
 		if focus_btn == null and not done and _sel == "":
 			focus_btn = b
-	cols.add_child(UI.label(Loc.t("prh_h_who"), 21, UI.INDIGO))
+	people.add_child(UI.heading(Loc.t("prh_h_who"), UI.T_H3, UI.INDIGO))
 	for id in r["whos"]:
 		var wid := str(id)
 		var done2 := _matched.has(wid)
-		var b2 := _btn(Loc.pick(PH.find(wid)["who"]), func(): pick_who(wid), 64)
+		var b2 := _btn(Loc.pick(PH.find(wid)["who"]), func(): pick_who(wid), 92)
 		b2.disabled = done2
-		cols.add_child(b2)
+		people.add_child(b2)
 		if _sel != "" and focus_btn == null and not done2:
 			focus_btn = b2
 	if focus_btn:
@@ -283,16 +317,17 @@ func _round_done() -> void:
 		_mark_read(str(id))
 	Save.save()
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("prh_round_done") % [_ri + 1, st, _wrong], 24, UI.GREEN))
-	vb.add_child(UI.label(Loc.t("prh_read_h"), 26, UI.RED))
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S4)
+	vb.add_child(UI.heading(Loc.t("prh_read_h"), UI.T_H3))
 	for id in ids:
-		_add_card(vb, str(id))
-		vb.add_child(HSeparator.new())
+		var words := VBoxContainer.new()
+		words.add_theme_constant_override("separation", UI.S2)
+		_add_card(words, str(id))
+		vb.add_child(UI.card(words))
 	var last := _ri + 1 >= _session.size()
-	var nb: Button = UI.primary(_btn(Loc.t("prh_finish") if last else Loc.t("prh_next"), func(): _after_round()))
-	vb.add_child(nb)
-	_focus.call_deferred(nb)
+	Shell.finish(_body, {"won": true, "seal": "", "head": Loc.t("prh_round_done") % [_ri + 1, st, _wrong], "stars": st, "body": vb,
+		"buttons": [[Loc.t("prh_finish") if last else Loc.t("prh_next"), _after_round, "primary"]]})
 
 
 func _after_round() -> void:
@@ -307,10 +342,6 @@ func _session_result() -> void:
 	Save.set_v("prh_runs", _int_v("prh_runs") + 1)
 	Save.save()
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("prh_title"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("prh_result") % [_total_stars, _session.size() * 3, _total_wrong], 26, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
-	var again: Button = UI.primary(_btn(Loc.t("prh_again"), func(): start_play()))
-	vb.add_child(again)
-	vb.add_child(_btn(Loc.t("prh_to_list"), func(): show_home()))
-	_focus.call_deferred(again)
+	Shell.finish(_body, {"won": true, "head": Loc.t("prh_result") % [_total_stars, _session.size() * 3, _total_wrong],
+		"stars": _total_stars, "stars_total": _session.size() * 3,
+		"buttons": [[Loc.t("prh_to_list"), show_home, "quiet"], [Loc.t("prh_again"), start_play, "primary"]]})

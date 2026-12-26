@@ -2,19 +2,20 @@ extends Control
 ## "Doan chu Su Viet" (history word guess), a Wordle-style game with one secret word a day.
 ## Home = Today (once a day, saved) / Play more (random) / Easy (4-5 letters, 7 guesses, first letter given).
 ## Play = one drawn board (Board, redrawn only when something changes: no _process) and a 3-row on-screen keyboard.
+## Header, help, home card and result card come from game_shell.gd; the finished board stays beside the result.
 ## Every result tile has a shape as well as a colour: tick = right place, dot = wrong place, X = not in the word.
 ## Logic: src/core/word_guess_logic.gd. Data: src/data/word_guess.json (AI draft, needs a teacher's review).
 ## Save keys: wg_streak (int), wg_last_day (int), wg_stats (Dictionary), wg_daily ({day, guesses[]}: today's game, so it cannot be replayed).
 ## Keys: letters a-z, Enter, Backspace. Args: back (scene, default "explore"), mode ("daily" | "free" | "easy"), idx (int: that word).
 
 const WG := preload("res://src/core/word_guess_logic.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 const WEBSHARE := preload("res://src/core/webshare.gd")
 
-const C_OK := Color("3f8f4f")
-const C_NEAR := Color("d9a12b")
-const C_NO := Color("8a8a8a")
-const C_TILE := Color("fbf4e2")
-const C_LINE := Color("5a4a36")
+## Tile and key faces by result: 2 right place, 1 wrong place, 0 not in the word; -1 empty, -2 typed, -3 next to type.
+const FACE := {2: UI.GREEN, 1: UI.GOLD, 0: Color("6b645d"), -1: UI.PAPER, -2: UI.PAPER_LIGHT, -3: UI.PAPER_LIGHT}
+const INKS := {2: UI.PAPER_LIGHT, 1: UI.INK, 0: UI.PAPER_LIGHT, -1: UI.INK, -2: UI.INK, -3: UI.INK}
+const BOARD_MIN := 240.0  # the result card stands alone where the board would get less than this
 
 const ROWS_KB: Array[String] = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
 
@@ -22,6 +23,42 @@ const ROWS_KB: Array[String] = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
 ## The drawn guess grid.
 class Board extends Control:
 	var s: Dictionary = {}
+	static var _faces := {}
+
+	static func face(state: int) -> StyleBoxFlat:
+		if not _faces.has(state):
+			var b := UI.box(FACE[state], UI.RED if state == -3 else (UI.INK if state != -1 else Color(UI.INK, 0.35)), UI.R_S, 3 if state == -3 else 2, 2)
+			if state >= 0 or state == -2:  # printed tiles stand off the paper
+				b.shadow_color = (FACE[state] as Color).darkened(0.45) if state >= 0 else UI.PAPER_SHADE
+				b.shadow_size = 1
+				b.shadow_offset = Vector2(0, 3)
+			_faces[state] = b
+		return _faces[state]
+
+	## Tick, dot or X: the result never rests on colour alone.
+	static func draw_mark(on: CanvasItem, kind: int, c: Vector2, r: float) -> void:
+		var col: Color = INKS[kind]
+		var w := maxf(2.0, r * 0.45)
+		if kind == 2:
+			on.draw_polyline(PackedVector2Array([c + Vector2(-r, 0), c + Vector2(-r * 0.3, r * 0.7), c + Vector2(r, -r * 0.7)]), col, w, true)
+		elif kind == 1:
+			on.draw_circle(c, r * 0.65, col, true, -1.0, true)
+		elif kind == 0:
+			on.draw_line(c + Vector2(-r * 0.8, -r * 0.8), c + Vector2(r * 0.8, r * 0.8), col, w, true)
+			on.draw_line(c + Vector2(r * 0.8, -r * 0.8), c + Vector2(-r * 0.8, r * 0.8), col, w, true)
+
+	static func draw_tile(on: CanvasItem, rect: Rect2, ch: String, state: int) -> void:
+		on.draw_style_box(face(state), rect)
+		var t := rect.size.x
+		if state >= 0:
+			draw_mark(on, state, rect.position + Vector2(t * 0.82, t * 0.2), t * 0.1)
+		if ch != "":
+			var font := UI.title_font()
+			var px := int(t * 0.58)
+			var up := ch.to_upper()
+			var w := font.get_string_size(up, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+			on.draw_string(font, rect.position + Vector2((t - w) * 0.5, (rect.size.y + font.get_ascent(px) - font.get_descent(px)) * 0.5), up,
+				HORIZONTAL_ALIGNMENT_LEFT, -1, px, INKS[state])
 
 	func _init() -> void:
 		focus_mode = Control.FOCUS_NONE
@@ -33,70 +70,52 @@ class Board extends Control:
 		if what == NOTIFICATION_RESIZED:
 			queue_redraw()
 
-	func _mark(kind: int, c: Vector2, r: float) -> void:
-		var col := Color.WHITE
-		if kind == 2:   # tick
-			draw_polyline(PackedVector2Array([c + Vector2(-r, 0), c + Vector2(-r * 0.3, r * 0.7), c + Vector2(r, -r * 0.7)]), col, 2.5)
-		elif kind == 1:   # dot
-			draw_circle(c, r * 0.65, col)
-		else:   # X
-			draw_line(c + Vector2(-r * 0.8, -r * 0.8), c + Vector2(r * 0.8, r * 0.8), col, 2.5)
-			draw_line(c + Vector2(r * 0.8, -r * 0.8), c + Vector2(-r * 0.8, r * 0.8), col, 2.5)
-
 	func _draw() -> void:
 		if s.is_empty():
 			return
 		var n := WG.word_len(s)
 		var rows := int(s["max"])
-		var gap := 4.0
-		var t := minf((size.x - gap * (n - 1)) / n, (size.y - gap * (rows - 1)) / rows)
-		t = maxf(t, 8.0)
-		var gw := t * n + gap * (n - 1)
-		var gh := t * rows + gap * (rows - 1)
-		var ox := (size.x - gw) * 0.5
-		var oy := (size.y - gh) * 0.5
-		var font := get_theme_default_font()
-		var fsz := int(t * 0.55)
+		var gap := 6.0
+		var t := minf((size.x - gap * (n - 1)) / n, (size.y - 4.0 - gap * (rows - 1)) / rows)
+		t = clampf(t, 8.0, 84.0)
+		var at := Vector2(size.x - t * n - gap * (n - 1), size.y - 4.0 - t * rows - gap * (rows - 1)) * 0.5
 		var guesses: Array = s["guesses"]
 		var results: Array = s["results"]
 		var cur := str(s["cur"])
+		var playing := str(s["status"]) == "play"
 		for r in rows:
 			for c in n:
-				var rect := Rect2(ox + c * (t + gap), oy + r * (t + gap), t, t)
+				var rect := Rect2(at + Vector2(c, r) * (t + gap), Vector2(t, t))
 				var ch := ""
 				var state := -1
 				if r < guesses.size():
 					ch = str(guesses[r])[c]
 					state = int((results[r] as Array)[c])
-				elif r == guesses.size() and str(s["status"]) == "play" and c < cur.length():
-					ch = cur[c]
-				if state >= 0:
-					draw_rect(rect, C_OK if state == 2 else (C_NEAR if state == 1 else C_NO))
-					_mark(state, rect.position + Vector2(t * 0.82, t * 0.2), t * 0.1)
-				else:
-					draw_rect(rect, C_TILE)
-					draw_rect(rect, C_LINE if ch != "" else Color(C_LINE, 0.35), false, 2.0 if ch != "" else 1.5)
-				if ch != "":
-					var up := ch.to_upper()
-					var tw := font.get_string_size(up, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz)
-					var col := Color.WHITE if state >= 0 else Color("2a1d10")
-					draw_string(font, Vector2(rect.position.x + (t - tw.x) * 0.5, rect.position.y + (t + font.get_ascent(fsz) - font.get_descent(fsz)) * 0.5), up, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz, col)
+				elif r == guesses.size() and playing:
+					if c < cur.length():
+						ch = cur[c]
+						state = -2
+					elif c == cur.length():
+						state = -3
+				draw_tile(self, rect, ch, state)
 
 
 var args: Dictionary = {}
 var s: Dictionary = {}
-var _body: Control
+var _body: VBoxContainer
 var _board: Board
 var _status: Label
 var _row_line: Label
 var _hint: Label
 var _msg: Label
-var _right: VBoxContainer
+var _left_lbl: Label          # guesses left, in the header
 var _keys: Dictionary = {}
+var _key_state: Dictionary = {}  # letter -> 2 / 1 / 0
+var _slims: Dictionary = {}   # style box -> the same with less side padding
 var _rng := RandomNumberGenerator.new()
 var _today := 0
 var _used_card := false
-var _share := ""
+var _record := false          # the day streak just became the longest one
 var _compact := false
 
 
@@ -105,14 +124,11 @@ func _ready() -> void:
 	_rng.randomize()
 	_today = WG.today_days()
 	_compact = get_viewport_rect().size.y < 560.0
-	var content := UI.page(self, Loc.t("wgs_title_short" if get_viewport_rect().size.x < 600.0 else "wgs_title"), str(args.get("back", "explore")))
-	_body = VBoxContainer.new()
-	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	(_body as VBoxContainer).add_theme_constant_override("separation", 8)
-	content.add_child(_body)
+	_body = Shell.open(self, Loc.t("wgs_title_short" if get_viewport_rect().size.x < 600.0 else "wgs_title"), str(args.get("back", "explore")),
+		{"help": Shell.steps([Loc.t("wgs_intro")]) + Array(Loc.t("wgs_legend").split(" · "))})
+	_body.add_theme_constant_override("separation", UI.S2)
 	if WG.word_count() == 0:
-		_body.add_child(UI.label(Loc.t("wgs_empty"), 26, UI.RED))
+		Shell.intro(_body, {"steps": [Loc.t("wgs_empty")]})
 		return
 	if args.has("mode"):
 		_start(str(args["mode"]), int(args.get("idx", -1)))
@@ -126,8 +142,8 @@ func _clear() -> void:
 	_row_line = null
 	_hint = null
 	_msg = null
-	_right = null
 	_keys = {}
+	_key_state = {}
 	for ch in _body.get_children():
 		_body.remove_child(ch)
 		ch.queue_free()
@@ -158,43 +174,68 @@ func daily_done() -> bool:
 
 # ---- home --------------------------------------------------------------------------------------
 
-func _mode_button(parent: Control, title: String, sub: String, cb: Callable) -> Button:
-	var b := UI.button(title + "\n" + sub, cb, Vector2(0, 72))
-	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+func _mode_button(parent: Control, icon: String, title: String, sub: String, cb: Callable) -> Button:
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S3)
+	var b := UI.button_icon(icon, title, cb, Vector2(0, 64))
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	parent.add_child(b)
+	vb.add_child(b)
+	vb.add_child(UI.label(sub, UI.T_CAPTION, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER))
+	parent.add_child(vb)
 	return b
+
+
+## The three kinds of result tile, each with its words.
+func _legend() -> Control:
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S2)
+	var words := Loc.t("wgs_legend").split(" · ")
+	for i in words.size():
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", UI.S3)
+		var tile := Control.new()
+		tile.custom_minimum_size = Vector2(40, 43)
+		tile.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		tile.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tile.draw.connect(func(): Board.draw_tile(tile, Rect2(0, 0, 40, 40), "SVN"[mini(i, 2)], maxi(2 - i, 0)))
+		row.add_child(tile)
+		var l := UI.label(words[i].rstrip("."), UI.T_CAPTION, UI.INK)
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(l)
+		vb.add_child(row)
+	return UI.well(vb)
 
 
 func _show_home() -> void:
 	_clear()
 	s = {}
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	sc.add_child(vb)
-	vb.add_child(UI.label(Loc.t("wgs_intro"), 22, UI.INK))
-	vb.add_child(UI.label(Loc.t("wgs_legend"), 18, Color(UI.INK, 0.85)))
 	var st := _stats()
 	var cur := _streak_now()
-	vb.add_child(UI.label(Loc.t("wgs_streak") % [cur, int(st.get("best", 0))], 22, UI.INDIGO))
-	var card_ok := WG.card_free(st, _today - 1)
-	vb.add_child(UI.label(Loc.t("wgs_card_ready" if card_ok else "wgs_card_used"), 18, Color(UI.INK, 0.85)))
-	if int(st.get("played", 0)) > 0:
-		vb.add_child(UI.label(Loc.t("wgs_stats") % [int(st["played"]), int(st.get("won", 0))], 18, Color(UI.INK, 0.85)))
+	var modes := VBoxContainer.new()
+	modes.add_theme_constant_override("separation", UI.S3)
 	var first: Button
 	if daily_done():
-		first = _mode_button(vb, Loc.t("wgs_mode_daily_done"), Loc.t("wgs_streak_now") % cur, func(): _start("daily"))
+		first = _mode_button(modes, "check", Loc.t("wgs_mode_daily_done"), Loc.t("wgs_streak_now") % cur, func(): _start("daily"))
 	else:
-		first = _mode_button(vb, Loc.t("wgs_mode_daily"), Loc.t("wgs_mode_daily_sub"), func(): _start("daily"))
+		first = _mode_button(modes, "star", Loc.t("wgs_mode_daily"), Loc.t("wgs_mode_daily_sub"), func(): _start("daily"))
 	UI.primary(first)
-	_mode_button(vb, Loc.t("wgs_mode_free"), Loc.t("wgs_mode_free_sub"), func(): _start("free"))
-	_mode_button(vb, Loc.t("wgs_mode_easy"), Loc.t("wgs_mode_easy_sub"), func(): _start("easy"))
-	vb.add_child(UI.label(Loc.t("wgs_draft"), 16, Color(UI.INK, 0.7)))
+	_mode_button(modes, "replay", Loc.t("wgs_mode_free"), Loc.t("wgs_mode_free_sub"), func(): _start("free"))
+	_mode_button(modes, "kite", Loc.t("wgs_mode_easy"), Loc.t("wgs_mode_easy_sub"), func(): _start("easy"))
+	var room := MarginContainer.new()  # focus rings
+	for side in ["left", "right", "top", "bottom"]:
+		room.add_theme_constant_override("margin_" + str(side), 6)
+	room.custom_minimum_size.x = minf(480.0, get_viewport_rect().size.x - 170.0)
+	room.add_child(modes)
+	var aside := VBoxContainer.new()
+	aside.add_theme_constant_override("separation", UI.S2)
+	aside.add_child(_legend())
+	aside.add_child(UI.label(Loc.t("wgs_card_ready" if WG.card_free(st, _today - 1) else "wgs_card_used"), UI.T_CAPTION, UI.INK_SOFT))
+	if int(st.get("played", 0)) > 0:
+		aside.add_child(UI.label(Loc.t("wgs_stats") % [int(st["played"]), int(st.get("won", 0))], UI.T_CAPTION, UI.INK_SOFT))
+	var best := int(st.get("best", 0))
+	Shell.intro(_body, {"steps": Shell.steps([Loc.t("wgs_intro")]), "extra": room, "aside": aside, "wide": true, "note": Loc.t("wgs_draft"),
+		"best": Loc.t("wgs_streak") % [cur, best] if best > 0 else "", "seal": "done" if daily_done() else ""})
 	first.grab_focus()
 
 
@@ -203,6 +244,7 @@ func _show_home() -> void:
 ## mode "daily" | "free" | "easy"; idx >= 0 forces that word (tests, and the daily word itself).
 func _start(mode: String, idx: int = -1) -> void:
 	_used_card = false
+	_record = false
 	if mode == "daily":
 		var d := _daily_save()
 		var di := WG.daily_index(_today)
@@ -220,8 +262,9 @@ func _start(mode: String, idx: int = -1) -> void:
 	else:
 		var i := idx if idx >= 0 else _rng.randi_range(0, WG.word_count() - 1)
 		s = WG.new_game(i, mode == "easy", mode)
-	_build_play()
-	if str(s["status"]) != "play":
+	if str(s["status"]) == "play":
+		_build_play()
+	else:
 		_show_result()
 
 
@@ -229,87 +272,111 @@ func _build_play() -> void:
 	_clear()
 	var vs := get_viewport_rect().size
 	var wide := vs.x >= vs.y * 1.15
+	_left_lbl = Shell.stat(_body, "left", "heart", 28)
 	var root_box: BoxContainer = HBoxContainer.new() if wide else VBoxContainer.new()
 	root_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	root_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	root_box.add_theme_constant_override("separation", 12)
+	root_box.add_theme_constant_override("separation", UI.S3 if _compact else UI.S5)
 	_body.add_child(root_box)
-	var left := VBoxContainer.new()
-	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	left.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	left.add_theme_constant_override("separation", 4)
-	root_box.add_child(left)
-	_status = UI.label("", 20 if not _compact else 18, UI.INDIGO)
-	left.add_child(_status)
+	var left := _column(root_box)
+	var right := _column(root_box)
+	_status = UI.heading("", UI.T_CAPTION if _compact else UI.T_H3, UI.INDIGO)
+	_row_line = UI.label("", UI.T_MICRO if _compact else UI.T_CAPTION, UI.INK_SOFT)
+	_hint = UI.label("", UI.T_MICRO if _compact else UI.T_BODY, UI.INK)
 	_board = Board.new()
-	left.add_child(_board)
-	_row_line = UI.label("", 16, Color(UI.INK, 0.85))
-	left.add_child(_row_line)
-	_hint = UI.label("", 16 if _compact else 18, UI.INK)
-	left.add_child(_hint)
-	_right = VBoxContainer.new()
-	_right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_right.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_right.add_theme_constant_override("separation", 6)
-	root_box.add_child(_right)
-	_build_keyboard()
+	if _compact or not wide:  # a low screen: words stay with the board, the keys get their own side
+		left.add_child(_status)
+		left.add_child(_board)
+		left.add_child(_row_line)
+		left.add_child(_hint)
+	else:
+		left.add_child(_board)
+		right.add_child(_status)
+		right.add_child(_row_line)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", UI.S3)
+		var pic := TextureRect.new()
+		pic.texture = UI.icon_tex("lantern", 32, UI.RED)
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.custom_minimum_size = Vector2(32, 32)
+		row.add_child(pic)
+		_hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(_hint)
+		right.add_child(UI.card(row))
+	_build_keyboard(right)
 	_board.s = s
 	_refresh()
+
+
+func _column(parent: Control) -> VBoxContainer:
+	var vb := VBoxContainer.new()
+	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vb.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	vb.add_theme_constant_override("separation", UI.S1 if _compact else UI.S2)
+	parent.add_child(vb)
+	return vb
 
 
 func _key_height() -> float:
 	return 44.0 if _compact else 56.0
 
 
-func _build_keyboard() -> void:
+func _build_keyboard(right: VBoxContainer) -> void:
 	_keys = {}
-	var kh := _key_height()
+	var kh := _key_height() if _compact else 66.0
 	var sp := Control.new()
 	sp.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_right.add_child(sp)
-	_msg = UI.label("", 18, UI.RED, HORIZONTAL_ALIGNMENT_CENTER)
-	_right.add_child(_msg)
+	right.add_child(sp)
+	_msg = UI.label("", UI.T_CAPTION, UI.RED, HORIZONTAL_ALIGNMENT_CENTER)
+	right.add_child(_msg)
 	for ri in ROWS_KB.size():
 		var row := HBoxContainer.new()
 		row.alignment = BoxContainer.ALIGNMENT_CENTER
-		row.add_theme_constant_override("separation", 3)
-		_right.add_child(row)
+		row.add_theme_constant_override("separation", 4)
+		right.add_child(row)
 		if ri == 2:
-			row.add_child(_action_key(Loc.t("wgs_enter"), kh, func(): enter()))
+			_action_key(row, Loc.t("wgs_enter"), kh, enter)
 		for ch in ROWS_KB[ri]:
 			var l: String = ch
 			var b := UI.button(l.to_upper(), func(): press(l), Vector2(0, kh))
 			b.custom_minimum_size = Vector2(24, kh)
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			b.focus_mode = Control.FOCUS_NONE
-			b.add_theme_font_size_override("font_size", 20)
-			_slim(b)
+			b.add_theme_font_size_override("font_size", UI.T_BODY if _compact else UI.fs(UI.T_BODY))
 			row.add_child(b)
+			_slim(b)  # in the tree, where the theme is known
 			_keys[l] = b
+			b.draw.connect(func():
+				var v := int(_key_state.get(l, -1))
+				if v >= 0:
+					Board.draw_mark(b, v, Vector2(b.size.x - 10.0, 11.0), 5.0))
 		if ri == 2:
-			row.add_child(_action_key(Loc.t("wgs_del"), kh, func(): erase()))
+			_action_key(row, Loc.t("wgs_del"), kh, erase)
 
 
-func _action_key(text: String, kh: float, cb: Callable) -> Button:
+func _action_key(row: Control, text: String, kh: float, cb: Callable) -> void:
 	var b := UI.button(text, cb, Vector2(0, kh))
 	b.custom_minimum_size = Vector2(48, kh)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.size_flags_stretch_ratio = 1.6
 	b.focus_mode = Control.FOCUS_NONE
-	b.add_theme_font_size_override("font_size", 18)
+	b.add_theme_font_size_override("font_size", UI.T_CAPTION)
+	row.add_child(b)
 	_slim(b)
-	return b
 
 
 ## Keys keep the touch height but give up side padding so ten of them fit on a phone held upright.
 func _slim(b: Button) -> void:
 	for k in ["normal", "hover", "pressed", "disabled", "focus"]:
 		var sb := b.get_theme_stylebox(k)
-		if sb != null:
+		if sb == null:
+			continue
+		if not _slims.has(sb):
 			var c := sb.duplicate() as StyleBox
 			c.content_margin_left = 2.0
 			c.content_margin_right = 2.0
-			b.add_theme_stylebox_override(k, c)
+			_slims[sb] = c
+		b.add_theme_stylebox_override(k, _slims[sb])
 
 
 # ---- input --------------------------------------------------------------------------------------
@@ -357,9 +424,11 @@ func enter() -> void:
 	if str(s["mode"]) == "daily":
 		Save.set_v("wg_daily", {"day": _today, "guesses": (s["guesses"] as Array).duplicate()})
 	_say("")
-	_refresh()
 	if str(s["status"]) != "play":
 		_finish()
+	else:
+		_refresh()
+		UI.enter(_row_line)
 
 
 func _say(t: String) -> void:
@@ -372,6 +441,7 @@ func _refresh() -> void:
 		return
 	_board.queue_redraw()
 	var n := (s["guesses"] as Array).size()
+	_left_lbl.text = str(int(s["max"]) - n)
 	var shown := mini(n + 1, int(s["max"]))
 	_status.text = Loc.t("wgs_status") % [shown, int(s["max"]), WG.word_len(s)] + " · " + Loc.t("wgs_mode_line_" + str(s["mode"]))
 	if n > 0:
@@ -382,21 +452,16 @@ func _refresh() -> void:
 	_hint.text = hint_text()
 	var st := WG.letter_states(s["guesses"], s["results"])
 	for l: String in _keys:
-		var b: Button = _keys[l]
 		var v := int(st.get(l, -1))
-		match v:
-			2:
-				b.text = "[%s]" % l.to_upper()
-				b.modulate = Color(0.6, 1.0, 0.65)
-			1:
-				b.text = "(%s)" % l.to_upper()
-				b.modulate = Color(1.0, 0.9, 0.5)
-			0:
-				b.text = l.to_upper()
-				b.modulate = Color(0.55, 0.55, 0.55, 0.8)
-			_:
-				b.text = l.to_upper()
-				b.modulate = Color.WHITE
+		if v < 0 or int(_key_state.get(l, -1)) == v:
+			continue
+		_key_state[l] = v
+		var b: Button = _keys[l]
+		for k in ["normal", "hover"]:
+			b.add_theme_stylebox_override(k, Board.face(v))
+		for k in ["font_color", "font_hover_color"]:
+			b.add_theme_color_override(k, INKS[v])
+		b.queue_redraw()
 
 
 func hint_text() -> String:
@@ -431,11 +496,13 @@ func _finish() -> void:
 	Sfx.play("win" if str(s["status"]) == "won" else "lose")
 	if str(s["mode"]) == "daily" and int(Save.get_v("wg_last_day", -1)) != _today:
 		var won := str(s["status"]) == "won"
+		var old_best := int(_stats().get("best", 0))
 		var r := WG.finish_daily(int(Save.get_v("wg_streak", 0)), int(Save.get_v("wg_last_day", -1)), _today, _stats(), won, (s["guesses"] as Array).size())
 		Save.set_v("wg_streak", int(r["streak"]))
 		Save.set_v("wg_last_day", int(r["last_day"]))
 		Save.set_v("wg_stats", r["stats"])
 		_used_card = bool(r["used_card"])
+		_record = int(r["streak"]) > 1 and int(r["streak"]) > old_best
 	_show_result()
 
 
@@ -450,62 +517,39 @@ func share_string() -> String:
 	return WG.share_text(s, Loc.t("wgs_share_title"), _label_for_share())
 
 
+## The result card, with the finished board beside it where there is room.
 func _show_result() -> void:
-	if _right == null:
-		_build_play()
-	for ch in _right.get_children():
-		_right.remove_child(ch)
-		ch.queue_free()
-	_keys = {}
-	_hint.text = ""
-	_row_line.text = ""
+	_clear()
 	var won := str(s["status"]) == "won"
-	_status.text = Loc.t("wgs_mode_line_" + str(s["mode"]))
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_right.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 6)
-	sc.add_child(vb)
-	vb.add_child(UI.label(Loc.t("wgs_win" if won else "wgs_lose"), 28, UI.GREEN if won else UI.RED))
-	var e := WG.entry(int(s["idx"]))
-	vb.add_child(UI.label(Loc.t("wgs_answer") % Loc.pick(e), 24, UI.INDIGO))
+	var row := HBoxContainer.new()
+	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	row.add_theme_constant_override("separation", UI.S5)
+	_body.add_child(row)
+	var room := get_viewport_rect().size.x - 80.0
+	var card_w := Shell.CARD_W_WIDE if room + 80.0 >= Shell.WIDE else Shell.CARD_W
+	if room - card_w - UI.S5 >= BOARD_MIN:
+		_board = Board.new()
+		_board.s = s
+		_board.size_flags_horizontal = Control.SIZE_FILL
+		_board.custom_minimum_size.x = room - card_w - UI.S5
+		row.add_child(_board)
+	var right := _column(row)
+	var stats: Array = [Loc.t("wgs_answer") % Loc.pick(WG.entry(int(s["idx"])))]
 	if won:
-		vb.add_child(UI.label(Loc.t("wgs_win_in") % (s["guesses"] as Array).size(), 20, UI.INK))
+		stats.append(Loc.t("wgs_win_in") % (s["guesses"] as Array).size())
 	if str(s["mode"]) == "daily":
-		vb.add_child(UI.label(Loc.t("wgs_streak_now") % _streak_now(), 20, UI.INDIGO))
+		stats.append(Loc.t("wgs_streak_now") % _streak_now())
 		if _used_card:
-			vb.add_child(UI.label(Loc.t("wgs_card_just"), 18, UI.INK))
-	var learn := VBoxContainer.new()
-	learn.add_theme_constant_override("separation", 4)
-	learn.add_child(UI.label(Loc.t("wgs_learned"), 22, UI.RED))
-	learn.add_child(UI.label(Loc.pick(WG.learned(s)), 20, UI.INK))
-	learn.add_child(UI.label(Loc.t("wgs_draft"), 14, Color(UI.INK, 0.65)))
-	vb.add_child(UI.panel(learn))
-	_msg = UI.label("", 18, UI.GREEN, HORIZONTAL_ALIGNMENT_LEFT, false)
-	vb.add_child(_msg)
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 8)
-	_right.add_child(hb)
+			stats.append(Loc.t("wgs_card_just"))
+	var buttons: Array = [[Loc.t("wgs_home"), _show_home, "quiet"]]
 	if WEBSHARE.available():
-		var sh := UI.button(Loc.t("wgs_share"), do_share, Vector2(0, 56))
-		sh.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		hb.add_child(sh)
-	var cp := UI.button(Loc.t("wgs_copy"), do_copy, Vector2(0, 56))
-	cp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(cp)
-	var hb2 := HBoxContainer.new()
-	hb2.add_theme_constant_override("separation", 8)
-	_right.add_child(hb2)
-	var again := UI.primary(UI.button(Loc.t("wgs_again"), func(): _start("free"), Vector2(0, 56)))
-	again.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb2.add_child(again)
-	var home := UI.button(Loc.t("wgs_home"), _show_home, Vector2(0, 56))
-	home.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb2.add_child(home)
-	again.grab_focus()
+		buttons.append([Loc.t("wgs_share"), do_share, ""])
+	buttons.append([Loc.t("wgs_copy"), do_copy, ""])
+	buttons.append([Loc.t("wgs_again"), func(): _start("free"), "primary", "Again"])
+	Shell.finish(right, {"won": won, "head": Loc.t("wgs_win" if won else "wgs_lose"), "new_best": _record, "stats": stats,
+		"learn_title": Loc.t("wgs_learned"), "learn": [WG.learned(s)], "note": Loc.t("wgs_draft"), "buttons": buttons})
+	_msg = UI.label("", UI.T_CAPTION, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER)
+	right.add_child(_msg)
 
 
 func do_share() -> void:

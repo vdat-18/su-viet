@@ -7,6 +7,7 @@ extends Control
 ## step was reached}), cm_runs (int, quizzes finished).
 ## Args: back (scene to return to, default "explore"), id (campaign id to open directly), seed (int, tests).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const CM := preload("res://src/core/campaign_maps.gd")
 const ACCESS := preload("res://src/core/access.gd")
 const ANIM := 1.6        # seconds a step takes to animate at speed 1
@@ -26,7 +27,10 @@ var qi := 0
 var score := 0
 var answered := false
 var finished := false
+var _page: VBoxContainer
+var _scroll: ScrollContainer
 var _body: VBoxContainer
+var _stat: Label
 var _canvas: Control
 var _step_lbl: Label
 var _cap_lbl: Label
@@ -214,11 +218,14 @@ class MapCanvas extends Control:
 func _ready() -> void:
 	Sfx.music("story")
 	_seed = int(args.get("seed", Time.get_ticks_usec()))
-	var content := UI.page(self, Loc.t("cm_title"), str(args.get("back", "explore")))
+	_page = Shell.open(self, Loc.t("cm_title"), str(args.get("back", "explore")), {"help": Shell.steps([Loc.t("cm_intro")]),
+		"keys": Loc.t("cm_keys"), "on_help": func(open: bool): set_process(not open)})
+	_stat = Shell.stat(_page, "step")
 	var sc := ScrollContainer.new()
+	_scroll = sc
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	content.add_child(sc)
+	_page.add_child(sc)
 	_body = VBoxContainer.new()
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_body.add_theme_constant_override("separation", 10)
@@ -248,6 +255,12 @@ func _clear() -> void:
 	for ch in _body.get_children():
 		_body.remove_child(ch)
 		ch.queue_free()
+	for ch in _page.get_children():  # a shell card stands in for the scroller
+		if ch != _scroll:
+			_page.remove_child(ch)
+			ch.queue_free()
+	_scroll.show()
+	_scroll.scroll_vertical = 0
 
 
 func _map(key: String) -> Dictionary:
@@ -276,26 +289,33 @@ func _show_list() -> void:
 	mode = "list"
 	playing = false
 	finished = false
-	_body.add_child(UI.label(Loc.t("cm_intro"), 24, UI.INK))
 	var cs := CM.campaigns()
 	if cs.is_empty():
 		_body.add_child(UI.label(Loc.t("cm_empty"), 24, UI.RED))
 		return
 	var done := _map("cm_done")
-	_body.add_child(UI.label(Loc.t("cm_progress") % [done.size(), cs.size()], 20, UI.INDIGO))
+	var list := VBoxContainer.new()
+	list.custom_minimum_size = Vector2(460, 0)
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", UI.S2)
 	var first: Button = null
 	for c in cs:
 		var cid := str(c["id"])
-		var txt := "%s  (%s)" % [Loc.pick(c["title"]), Loc.pick(c["year"])]
-		if done.get(cid, false):
-			txt += "  " + Loc.t("cm_perfect")
-		var b := _btn(txt, func(): open(cid))
-		_body.add_child(b)
-		if first == null:
+		var won := bool(done.get(cid, false))
+		var b := _btn("%s  (%s)" % [Loc.pick(c["title"]), Loc.pick(c["year"])] + ("  " + Loc.t("cm_perfect") if won else ""), func(): open(cid))
+		list.add_child(b)
+		if first == null and not won:
 			first = b
-	_body.add_child(UI.label(Loc.t("cm_note"), 18, Color(UI.INK, 0.7)))
-	if first:
-		first.grab_focus()
+	if first == null:
+		first = list.get_child(0)
+	_scroll.hide()
+	var room := MarginContainer.new()  # for the focus ring and the lower edge of the buttons
+	for side_px: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(side_px[0]), side_px[1])
+	room.add_child(list)
+	Shell.intro(_page, {"steps": Shell.steps([Loc.t("cm_intro")]), "best": Loc.t("cm_progress") % [done.size(), cs.size()],
+		"extra": room, "wide": true, "note": Loc.t("cm_note"), "seal": "best" if done.size() >= cs.size() else ""})
+	first.grab_focus()
 
 
 # ---- viewer --------------------------------------------------------------------------------------
@@ -323,27 +343,45 @@ func open(id: String) -> void:
 	cv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_canvas = cv
-	_body.add_child(cv)
-	_body.add_child(UI.label(Loc.t("cm_schematic"), 18, Color(UI.INK, 0.8), HORIZONTAL_ALIGNMENT_CENTER))
+	var side := _body
+	var map := _body
+	var roomy := get_viewport_rect().size.x >= 1100.0
+	if roomy:
+		var cols := HBoxContainer.new()
+		cols.add_theme_constant_override("separation", UI.S5)
+		_body.add_child(cols)
+		map = VBoxContainer.new()
+		map.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		map.size_flags_stretch_ratio = 1.75
+		map.add_theme_constant_override("separation", UI.S2)
+		cols.add_child(map)
+		side = VBoxContainer.new()
+		side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		side.add_theme_constant_override("separation", UI.S3)
+		cols.add_child(side)
+		cv.custom_minimum_size.y = clampf(get_viewport_rect().size.y - 330.0, 300.0, 420.0)
+	map.add_child(cv)
+	map.add_child(UI.label(Loc.t("cm_schematic"), 18, Color(UI.INK, 0.8), HORIZONTAL_ALIGNMENT_CENTER))
 	_step_lbl = UI.label("", 24, UI.INDIGO)
-	_body.add_child(_step_lbl)
+	side.add_child(_step_lbl)
 	_cap_lbl = UI.label("", 24, UI.INK)
 	var pn := UI.panel(_cap_lbl)
 	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_child(pn)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	_body.add_child(row)
+	side.add_child(pn)
+	var row := GridContainer.new()
+	row.columns = 2 if roomy else 4
+	row.add_theme_constant_override("h_separation", 8)
+	row.add_theme_constant_override("v_separation", 8)
+	side.add_child(row)
 	_prev_btn = _btn(Loc.t("cm_prev"), prev_step)
 	_play_btn = _btn(Loc.t("cm_play"), toggle_play)
 	_next_btn = _btn(Loc.t("cm_next"), next_step)
 	_speed_btn = _btn("", cycle_speed)
-	for b in [_prev_btn, _play_btn, _next_btn, _speed_btn]:
+	for b in ([_prev_btn, _next_btn, _play_btn, _speed_btn] if roomy else [_prev_btn, _play_btn, _next_btn, _speed_btn]):
 		row.add_child(b)
 	_quiz_btn = UI.primary(_btn(Loc.t("cm_quiz"), start_quiz))
-	_body.add_child(_quiz_btn)
+	side.add_child(_quiz_btn)
 	_body.add_child(UI.label(Loc.t("cm_legend"), 17, Color(UI.INK, 0.75)))
-	_body.add_child(UI.label(Loc.t("cm_keys"), 17, Color(UI.INK, 0.75)))
 	_body.add_child(_btn(Loc.t("cm_list"), _show_list))
 	_refresh()
 	_play_btn.grab_focus()
@@ -424,7 +462,8 @@ func _refresh() -> void:
 	if mode != "view" or _canvas == null:
 		return
 	var s: Dictionary = camp["steps"][step]
-	_step_lbl.text = "%s  -  %s" % [Loc.t("cm_step") % [step + 1, steps_count()], Loc.pick(s["date"])]
+	_stat.text = Loc.t("cm_step") % [step + 1, steps_count()]
+	_step_lbl.text = Loc.pick(s["date"])
 	var cap := Loc.pick(s["caption"])
 	if Loc.bilingual:
 		cap += "\n" + Loc.pick(s["caption"], Loc.other())
@@ -458,7 +497,7 @@ func _show_question() -> void:
 	answered = false
 	var q: Dictionary = quiz_qs[qi]
 	_body.add_child(UI.label(Loc.pick(camp["title"]), 22, UI.INDIGO))
-	_body.add_child(UI.label(Loc.t("cm_q") % [qi + 1, quiz_qs.size()], 22, UI.GOLD_TEXT))
+	_stat.text = Loc.t("cm_q") % [qi + 1, quiz_qs.size()]
 	_body.add_child(UI.label(Loc.pick(q["q"]), 28, UI.RED))
 	if Loc.bilingual:
 		_body.add_child(UI.label(Loc.pick(q["q"], Loc.other()), 19, Color(UI.INK, 0.65)))
@@ -485,10 +524,14 @@ func answer(n: int) -> bool:
 	Sfx.play("good" if ok else "bad")
 	for i in _opts.size():
 		_opts[i].disabled = true
-		if opts[i]["ok"]:
-			_opts[i].modulate = Color(0.55, 0.9, 0.55)
-		elif i == n:
-			_opts[i].modulate = Color(1.0, 0.6, 0.55)
+		if opts[i]["ok"] or i == n:
+			var m := UI.mark("ok" if opts[i]["ok"] else "bad", 32.0)
+			m.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
+			m.offset_left = -48.0
+			m.offset_right = -16.0
+			m.offset_top = -16.0
+			m.offset_bottom = 16.0
+			_opts[i].add_child(m)
 	_body.add_child(UI.label(Loc.t("cm_right") if ok else Loc.t("cm_wrong"), 26, UI.GREEN if ok else UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
 	var why := Loc.pick(q["why"])
 	if Loc.bilingual:
@@ -522,18 +565,12 @@ func _show_result() -> void:
 	Save.save()
 	_clear()
 	Sfx.play("win" if score * 2 >= quiz_qs.size() else "lose")
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 10)
-	vb.add_child(UI.label(Loc.t("cm_result") % [score, quiz_qs.size()], 34, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
 	var all := score == quiz_qs.size()
-	vb.add_child(UI.label(Loc.t("cm_all") if all else Loc.t("cm_some"), 22, UI.GREEN if all else UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
-	var pn := UI.panel(vb)
-	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_child(pn)
-	var again := UI.primary(_btn(Loc.t("cm_replay"), func(): open(str(camp["id"]))))
-	_body.add_child(again)
-	_body.add_child(_btn(Loc.t("cm_list"), _show_list))
-	again.grab_focus()
+	_scroll.hide()
+	Shell.finish(_page, {"won": score * 2 >= quiz_qs.size(), "head": Loc.t("cm_result") % [score, quiz_qs.size()],
+		"seal": "best" if all else "done", "stats": [Loc.t("cm_all") if all else Loc.t("cm_some")],
+		"learn": quiz_qs.map(func(q: Dictionary) -> Variant: return q["why"]), "note": Loc.t("cm_note"),
+		"buttons": [[Loc.t("cm_list"), _show_list, "quiet"], [Loc.t("cm_replay"), func(): open(str(camp["id"])), "primary"]]})
 
 
 func _unhandled_key_input(e: InputEvent) -> void:

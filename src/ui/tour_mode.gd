@@ -5,6 +5,7 @@ extends Control
 ## Args: back (scene to return to, default "explore"), ep (open that tour directly), stop (first stop index),
 ##       mode ("quiz" opens the quiz of `ep` directly), seed (int, fixed quiz for tests).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const TM := preload("res://src/core/tour_mode.gd")
 
 ## Static route sketch: one dot per stop, the current one larger. Drawn once per change, never per frame.
@@ -26,7 +27,7 @@ class Strip extends Control:
 		draw_line(Vector2(20, y), Vector2(20 + w, y), Color(UI.INK, 0.35), 3.0)
 		for i in count:
 			var x := 20.0 + (w * float(i) / float(maxi(1, count - 1)))
-			var col := UI.RED if i == at else (UI.INDIGO if i < at else Color(UI.INK, 0.35))
+			var col := UI.RED if i == at else (UI.INDIGO if i < at else UI.INK_SOFT)
 			draw_circle(Vector2(x, y), 10.0 if i == at else 6.0, col)
 
 var args: Dictionary = {}
@@ -44,16 +45,11 @@ var _last_right := false
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("tm_t_title"), str(args.get("back", "explore")))
-	_body = VBoxContainer.new()
-	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 10)
-	content.add_child(_body)
+	_body = Shell.open(self, Loc.t("tm_t_title"), str(args.get("back", "explore")), {"help": Shell.steps([Loc.t("tm_t_intro")])})
 	_seed = int(args.get("seed", int(Time.get_ticks_msec()) + randi()))
 	var ep := str(args.get("ep", ""))
 	if TM.tour_ids().is_empty():
-		_body.add_child(UI.label(Loc.t("tm_t_empty"), 24, UI.RED))
+		Shell.intro(_body, {"steps": [Loc.t("tm_t_empty")]})
 		return
 	if ep != "" and not TM.stops(ep).is_empty():
 		if str(args.get("mode", "")) == "quiz":
@@ -76,14 +72,16 @@ func _clear() -> void:
 		ch.queue_free()
 
 
+## A sheet of paper filling the page, whose middle scrolls.
 func _scroll() -> VBoxContainer:
 	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
+	var pn := UI.panel(sc)
+	pn.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_body.add_child(pn)
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
+	vb.add_theme_constant_override("separation", UI.S3)
 	sc.add_child(vb)
 	return vb
 
@@ -101,7 +99,7 @@ func _bi(vb: VBoxContainer, d: Variant, size: int, col: Color) -> void:
 	if Loc.bilingual:
 		var o := Loc.pick(d, Loc.other())
 		if o != "" and o != Loc.pick(d):
-			vb.add_child(UI.label(o, maxi(size - 3, 15), Color(UI.INK, 0.65)))
+			vb.add_child(UI.label(o, maxi(size - 3, 15), UI.INK_SOFT))
 
 
 # ---- progress ------------------------------------------------------------------------------------
@@ -125,34 +123,68 @@ func done_count() -> int:
 func show_home() -> void:
 	_view = "home"
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("tm_t_intro"), 22, UI.INK))
 	var total := TM.tour_ids().size()
 	var done := done_count()
-	vb.add_child(UI.label(Loc.t("tm_t_progress") % [done, total], 21, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("tm_t_badge_line") % Loc.t("tm_t_badge_%d" % TM.badge_level(done, total)), 20, UI.GOLD_TEXT))
 	var done_map := _map("tm_tour_done")
 	var first: Button = null
+	var list := _list()
 	for g in TM.eras():
-		vb.add_child(UI.label(Loc.pick(g["era"]), 25, UI.RED))
-		var grid := GridContainer.new()
-		grid.columns = 2
-		grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		grid.add_theme_constant_override("h_separation", 10)
-		grid.add_theme_constant_override("v_separation", 8)
-		vb.add_child(grid)
+		list.add_child(UI.heading(Loc.pick(g["era"]), UI.T_H3))
+		var grid := _grid(list)
 		for id in g["ids"]:
 			var eid := str(id)
 			var ep: Dictionary = Data.episode(eid)
+			var been := done_map.has(eid)
 			var txt := "%s  (%s)" % [Loc.pick(ep["title"]), Loc.pick(ep["year"])]
-			if done_map.has(eid):
+			if been:
 				txt += "  " + Loc.t("tm_t_done_mark")
-			var b := _btn(txt, func(): start_tour(eid, 0))
+			var b := _pick_button(txt, func(): start_tour(eid, 0), true, false, been)
 			grid.add_child(b)
 			if first == null:
 				first = b
-	vb.add_child(UI.label(Loc.t("tm_t_note"), 18, Color(UI.INK, 0.7)))
-	_focus.call_deferred(first)
+	var level: int = TM.badge_level(done, total)
+	Shell.intro(_body, {"lead": Loc.t("tm_t_progress") % [done, total], "steps": Shell.steps([Loc.t("tm_t_intro")]),
+		"best": Loc.t("tm_t_badge_line") % Loc.t("tm_t_badge_%d" % level), "extra": _room(list), "wide": true,
+		"note": Loc.t("tm_t_note"), "seal": "best" if total > 0 and done >= total else ""})
+	if first:
+		first.grab_focus()
+
+
+## Room for the focus ring and the lower edge of the buttons inside the card's scroller.
+func _room(c: Control) -> MarginContainer:
+	var m := MarginContainer.new()
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		m.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	m.add_child(c)
+	return m
+
+
+func _grid(into: Control) -> GridContainer:
+	var g := GridContainer.new()
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", UI.S3)
+	g.add_theme_constant_override("v_separation", UI.S3)
+	into.add_child(g)
+	return g
+
+
+## One entry of the list: a lock while closed, gold while new, a star once won.
+func _pick_button(text: String, cb: Callable, open: bool, fresh: bool, won: bool) -> Button:
+	var b := UI.button_icon("lock", text, cb, Vector2(280, 76)) if not open else (UI.button_icon("star", text, cb, Vector2(280, 76)) if won
+		else UI.button(text, cb, Vector2(280, 76)))
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.disabled = not open
+	if open and fresh:
+		UI.tone(b, "gold")
+	return b
+
+
+func _list() -> VBoxContainer:
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", UI.S3)
+	list.custom_minimum_size.x = 600  # wide enough for the broad column of the card
+	return list
 
 
 # ---- the tour ------------------------------------------------------------------------------------
@@ -176,7 +208,7 @@ func show_stop(i: int) -> void:
 	strip.set_at(_si, _stops.size())
 	_body.add_child(strip)
 	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("tm_t_stop_of") % [_si + 1, _stops.size()], 20, UI.INDIGO))
+	Shell.stat(_body, "step").text = Loc.t("tm_t_stop_of") % [_si + 1, _stops.size()]
 	vb.add_child(UI.label(Loc.t("tm_t_type_" + str(s["type"])), 21, UI.GOLD_TEXT))
 	var art := str(s.get("art", ""))
 	if art != "":
@@ -200,10 +232,10 @@ func show_stop(i: int) -> void:
 	if str(s["type"]) == "open" and not extra.is_empty():
 		vb.add_child(UI.label(Loc.t("tm_t_objective") % Loc.pick(extra), 20, UI.INDIGO))
 	if str(s["type"]) == "card" and not extra.is_empty():
-		vb.add_child(UI.label(Loc.t("tm_t_vocab") % Loc.pick(extra), 18, Color(UI.INK, 0.75)))
+		vb.add_child(UI.label(Loc.t("tm_t_vocab") % Loc.pick(extra), 18, UI.INK_SOFT))
 	if bool(s.get("uncertain", false)):
 		vb.add_child(UI.label(Loc.t("tm_t_uncertain"), 18, UI.GOLD_TEXT))
-	vb.add_child(UI.label(Loc.t("tm_t_note"), 16, Color(UI.INK, 0.7)))
+	vb.add_child(UI.label(Loc.t("tm_t_note"), 16, UI.INK_SOFT))
 	# navigation stays outside the scroll area, so it is always on screen
 	var nav := HBoxContainer.new()
 	nav.add_theme_constant_override("separation", 12)
@@ -214,8 +246,8 @@ func show_stop(i: int) -> void:
 	var last := _si >= _stops.size() - 1
 	var nxt := UI.primary(_btn(Loc.t("tm_t_to_quiz") if last else Loc.t("tm_t_next"), func(): _forward()))
 	nav.add_child(nxt)
-	var list := _btn(Loc.t("tm_t_to_list"), func(): show_home(), 56)
-	_body.add_child(list)
+	nav.add_child(UI.quiet(_btn(Loc.t("tm_t_to_list"), func(): show_home())))
+	nav.move_child(nav.get_child(-1), 0)
 	_focus.call_deferred(nxt)
 
 
@@ -256,7 +288,7 @@ func _render_question(feedback: String) -> void:
 	var q: Dictionary = _quiz[_qi]
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("tm_t_q_title"), 28, UI.RED))
-	vb.add_child(UI.label(Loc.t("tm_t_q_num") % [_qi + 1, _quiz.size()], 20, UI.INDIGO))
+	Shell.stat(_body, "step").text = Loc.t("tm_t_q_num") % [_qi + 1, _quiz.size()]
 	vb.add_child(UI.label(Loc.t("tm_t_q_" + str(q["kind"])) % Loc.pick(q["prompt"]), 22, UI.INK))
 	var first_opt: Button = null
 	for i in (q["options"] as Array).size():
@@ -317,20 +349,21 @@ func _finish() -> void:
 	Save.set_v("tm_tour_best", best)
 	Save.save()
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("tm_t_r_title"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	if _quiz.is_empty():
-		vb.add_child(UI.label(Loc.t("tm_t_q_none"), 24, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
-	else:
-		vb.add_child(UI.label(Loc.t("tm_t_r_score") % [_qcorrect, _quiz.size()], 26, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
-		vb.add_child(UI.label(Loc.t("tm_t_r_t%d" % TM.tier(_qcorrect, _quiz.size())), 22, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
-		vb.add_child(UI.label(Loc.t("tm_t_r_best") % int(best[_ep]), 20, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	var total := TM.tour_ids().size()
-	var n := done_count()
-	vb.add_child(UI.label(Loc.t("tm_t_badge_line") % Loc.t("tm_t_badge_%d" % TM.badge_level(n, total)), 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
-	var again := UI.primary(_btn(Loc.t("tm_t_r_again"), func(): start_tour(_ep, 0)))
-	vb.add_child(again)
+	var stats: Array = []
+	var learn: Array = []
+	if _quiz.is_empty():
+		stats.append(Loc.t("tm_t_q_none"))
+	else:
+		stats.append(Loc.t("tm_t_r_score") % [_qcorrect, _quiz.size()])
+		stats.append(Loc.t("tm_t_r_t%d" % TM.tier(_qcorrect, _quiz.size())))
+	for q: Dictionary in _quiz:
+		if Loc.pick(q["explain"]) != "":
+			learn.append(q["explain"])
+	stats.append(Loc.t("tm_t_badge_line") % Loc.t("tm_t_badge_%d" % TM.badge_level(done_count(), total)))
 	var ep := _ep
-	vb.add_child(_btn(Loc.t("tm_t_r_story"), func(): Fx.goto("story", {"episode": ep, "beats": "intro", "then": "watch"})))
-	vb.add_child(_btn(Loc.t("tm_t_to_list"), func(): show_home()))
-	_focus.call_deferred(again)
+	Shell.finish(_body, {"won": true, "head": Loc.t("tm_t_r_title"), "stars": -1 if _quiz.is_empty() else _qcorrect, "stars_total": _quiz.size(),
+		"best": "" if _quiz.is_empty() else Loc.t("tm_t_r_best") % int(best[_ep]), "stats": stats, "learn": learn, "note": Loc.t("tm_t_note"),
+		"buttons": [[Loc.t("tm_t_to_list"), func(): show_home(), "quiet"],
+			[Loc.t("tm_t_r_story"), func(): Fx.goto("story", {"episode": ep, "beats": "intro", "then": "watch"}), ""],
+			[Loc.t("tm_t_r_again"), func(): start_tour(ep, 0), "primary"]]})

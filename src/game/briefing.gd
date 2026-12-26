@@ -1,8 +1,9 @@
 extends Control
 ## Pre-battle briefing: episode title, objective, side objective, a small map of the
 ## battlefield (terrain, hero start, place to defend, where the enemy comes from) and a
-## formation choice for the allied troops. run.gd adds it to its HUD layer while
-## run.state == "intro" (nothing moves), and starts the battle when done() fires.
+## formation choice for the allied troops, laid out as a war-council table (docs/ui/07).
+## run.gd adds it to its HUD layer while run.state == "intro" (nothing moves), and starts the
+## battle when done() fires.
 ##
 ## While the controls practice is still ahead, only the goal, the map, a short legend and Start show,
 ## and the hotkeys of the hidden buttons do nothing.
@@ -16,17 +17,17 @@ signal done(choice: String)
 const StoryBridge := preload("res://src/core/story_bridge.gd")
 const Diff := preload("res://src/core/difficulty.gd")
 const CoopLogic := preload("res://src/core/coop_logic.gd")
+const Platform := preload("res://src/core/platform.gd")
+const ACCESS := preload("res://src/core/access.gd")
+const SKIN := preload("res://src/ui/ui_skin.gd")
+const ART := preload("res://src/game/briefing_art.gd")
+const BriefingMap := preload("res://src/game/briefing_map.gd")
 const CHOICES := ["follow", "line", "ambush"]
 ## must match army.gd: it looks for a hiding place in rings up to this far from the hero
 const AMBUSH_SEARCH := 720.0
-## map colours per terrain zone (close to terrain.gd, a bit stronger so they read when small)
-const ZONE_COL := {
-	"forest": Color("3f7a5f"), "reeds": Color("a39a4a"), "grass": Color("6f8f3a"),
-	"marsh": Color("4f5a2e"), "river": Color("4f8f9a"), "sandbar": Color("ecd59a"),
-	"stakes": Color("7a4a26"), "trench": Color("a86a3c"), "road": Color("d9b77a"),
-}
-const SOLID_COL := {"wall": Color("6b5a4a"), "palisade": Color("7a4a26"), "rampart": Color("8a6a4a"),
-	"rock": Color("7d8fa6"), "hut": Color("8a5a32"), "tree": Color("2f5233")}
+const SHEET_PAD := 36.0  # left + right margin of the paper sheet
+const GAP := 24.0        # between the orders and the map
+const DIP := 0.12        # the description fades in after a change
 
 var run
 var choice := "follow"
@@ -37,107 +38,16 @@ var hide_spot := Vector2.INF       # nearest hidden spot (forest / reeds / tall 
 var face := Vector2.RIGHT          # where the enemy comes from, seen from the hero's start
 var _go: Button = null
 var _btns: Dictionary = {}         # choice -> Button
-var _desc: Label
-var _map: Control
+var _desc: Label                   # what the chosen formation does
+var _keys: Label                   # in-battle order keys; null without a keyboard
+var _map: Control                  # briefing_map.gd
 var _pan: Control
 var _closed := false
 var _goal_btns: Dictionary = {}    # offered goal kind ("dodge", ... or the episode goal) -> Button
-var _legend_text: RichTextLabel = null
-
-
-class MapView extends Control:
-	## Draws the whole battlefield scaled into this control.
-	var b                          # the briefing node
-	var t := 0.0
-
-	func _process(delta: float) -> void:
-		t += delta
-		queue_redraw()
-
-	func _draw() -> void:
-		var run = b.run
-		var k := minf(size.x / run.WW, size.y / run.WH)
-		var sz := Vector2(run.WW, run.WH) * k
-		var off := (size - sz) * 0.5
-		draw_set_transform(off, 0.0, Vector2.ONE)
-		var paper := Color("ecd9ae") if run.land else Color("e6d6a8")
-		draw_rect(Rect2(Vector2.ZERO, sz), paper)
-		if not run.land:
-			# open water between the two banks
-			var y0 := 82.0
-			var y1: float = run.WH - 82.0
-			if run.has_method("_bank_top"):
-				y0 = float(run._bank_top())
-				y1 = float(run._bank_bot())
-			draw_rect(Rect2(Vector2(0, y0 * k), Vector2(sz.x, (y1 - y0) * k)), Color("7fb0b5"))
-		var ter = run.terrain
-		if ter != null:
-			for z in ter.zones:
-				_zone(z, k)
-			for s in ter.solids:
-				var col: Color = SOLID_COL.get(str(s["t"]), Color("6b5a4a"))
-				if str(s["t"]) == "hut":
-					var hr := maxf(3.0, float(s["r"]) * k * 0.8)
-					draw_rect(Rect2(s["a"] * k - Vector2(hr, hr), Vector2(hr, hr) * 2.0), col)
-				elif int(s["kind"]) == 0:
-					draw_circle(s["a"] * k, maxf(2.0, float(s["r"]) * k), col)
-				else:
-					draw_line(s["a"] * k, s["b"] * k, col, maxf(2.0, float(s["r"]) * 2.0 * k))
-		# enemy directions
-		for e in b.enemy_dirs():
-			var tip: Vector2 = e[0] * k
-			tip = tip.clamp(Vector2(40, 40), sz - Vector2(40, 40))  # keep the whole arrow inside the map
-			_arrow(tip, e[1], Color("b8321f"))
-		# rescue villagers of the side objective
-		if not b.simple and run.side != null and str(run.side.get("kind")) == "rescue":
-			for f in run.side.folk:
-				# a little conical hat, so villagers do not look like the hero
-				var p: Vector2 = f["p"] * k
-				var tri := PackedVector2Array([p + Vector2(-8, 5), p + Vector2(8, 5), p + Vector2(0, -8)])
-				draw_colored_polygon(tri, UI.PAPER)
-				tri.append(tri[0])
-				draw_polyline(tri, UI.INK, 1.5)
-		# defended place
-		if run.target != null:
-			var tp: Vector2 = run.target.position * k
-			draw_rect(Rect2(tp - Vector2(9, 9), Vector2(18, 18)), UI.INDIGO)
-			draw_rect(Rect2(tp - Vector2(9, 9), Vector2(18, 18)), UI.PAPER, false, 2.0)
-		# formation preview
-		var pulse := 0.6 + 0.4 * sin(t * 4.0)
-		for p in b.preview_spots():
-			draw_circle(p * k, 4.5, Color(0.15, 0.55, 0.2, pulse))
-			draw_arc(p * k, 4.5, 0.0, TAU, 10, UI.INK, 1.0)
-		if b.choice == "ambush" and b.hide_spot != Vector2.INF:
-			draw_arc(b.hide_spot * k, 22.0 + 3.0 * sin(t * 4.0), 0.0, TAU, 28, Color(UI.GOLD, 0.95), 2.5)
-		# the hero
-		var hp: Vector2 = run.player.position * k
-		draw_circle(hp, 8.0, UI.GOLD)
-		draw_arc(hp, 8.0, 0.0, TAU, 16, UI.INK, 2.0)
-		var font := get_theme_default_font()
-		draw_string_outline(font, hp + Vector2(12, 6), b._t("brief_lg_hero"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 4, UI.PAPER)
-		draw_string(font, hp + Vector2(12, 6), b._t("brief_lg_hero"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UI.INK)
-		draw_rect(Rect2(Vector2.ZERO, sz), UI.INK, false, 3.0)
-
-	func _zone(z: Dictionary, k: float) -> void:
-		var col: Color = ZONE_COL.get(str(z["t"]), Color("a86a3c"))
-		if z["kind"] == "ell":
-			var pts := PackedVector2Array()
-			for i in 20:
-				var a := TAU * i / 20.0
-				pts.append((z["c"] + Vector2(cos(a) * float(z["rx"]), sin(a) * float(z["ry"]))) * k)
-			draw_colored_polygon(pts, Color(col, 0.75))
-		else:
-			var pts := PackedVector2Array()
-			for p in z["pts"]:
-				pts.append(p * k)
-			if pts.size() >= 2:
-				draw_polyline(pts, Color(col, 0.75), maxf(2.0, float(z["hw"]) * 2.0 * k))
-
-	func _arrow(tip: Vector2, d: Vector2, col: Color) -> void:
-		var s := d.orthogonal()
-		var tail := tip - d * 30.0
-		draw_line(tail, tip - d * 8.0, col, 5.0)
-		draw_colored_polygon(PackedVector2Array([tip, tip - d * 13.0 + s * 9.0, tip - d * 13.0 - s * 9.0]), col)
+var _legend_box: Container = null
+var _legend_wraps := false         # a narrow key beside the map: long names go on a second line
+var _pictured := false             # the episode's picture is on the sheet already
+var _content := 0.0                # width inside the sheet
 
 
 func open(run_node) -> void:
@@ -153,10 +63,11 @@ func open(run_node) -> void:
 	theme = UI.make_theme()  # the HUD CanvasLayer does not inherit the main UI theme
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_build()
-	_select(choice)
-	# build the battle music here, one loop per frame, while this still screen is up (each loop costs
-	# 80-100 ms to synthesise; doing it after "Start" made the first seconds of the battle stutter)
-	Music.prewarm([Music.mood_for_episode(str(run.ep.get("id", ""))), "boss", "win", "lose"])
+	_paint_choice()
+	_map.refresh(true)  # arrows grow, allies walk out to their posts
+	# load the battle music here, one loop per frame, while this still screen is up (10-50 ms a loop on the web, which
+	# would show as a stutter in the fight); win and lose wait for the first panel (run.gd)
+	Music.prewarm([Music.mood_for_episode(str(run.ep.get("id", ""))), "boss"])
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--brief="):
 			get_tree().create_timer(1.2).timeout.connect(_auto_pick.bind(a.substr(8)))
@@ -170,15 +81,26 @@ func _auto_pick(want: String) -> void:
 
 
 # ---------------------------------------------------------------- layout
+## Orders on the left, map with the formation tablets on the right, what the choice means and Start below.
+## Tree order is focus order: chips, side goals, formations, Start.
 func _build() -> void:
 	var dim := ColorRect.new()
-	dim.color = Color(0.1, 0.05, 0.02, 0.72)
+	dim.color = UI.SCRIM
 	UI.full(dim)
 	add_child(dim)
+	UI.enter(dim, "fade")
+	# Phones play battles on the same 1280 x 720 canvas; the wide sheet is for hosts that give the whole screen.
+	var wide := _room().x >= 1500.0
+	var sheet := 1440.0 if wide else 1240.0
+	_content = sheet - SHEET_PAD
+	var plain_type := UI.fs(UI.T_CAPTION) <= UI.T_CAPTION and not ACCESS.dyslexia()  # larger words need wider goal rows
+	var left_w := 660.0 if wide else (500.0 if plain_type else 540.0)
+	var right_w := _content - GAP - left_w
+
 	var root := VBoxContainer.new()
-	root.add_theme_constant_override("separation", 8)
+	root.add_theme_constant_override("separation", UI.S2)
 	var pan := UI.panel(root)
-	pan.custom_minimum_size = Vector2(1120, 0)
+	pan.custom_minimum_size = Vector2(sheet, 0)
 	add_child(pan)
 	pan.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	pan.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -188,132 +110,334 @@ func _build() -> void:
 	pan.resized.connect(_fit)
 	resized.connect(_fit)
 
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 16)
-	head.add_child(UI.label(Loc.pick(run.ep.get("title", "")), 34, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false))
-	var yr := UI.label(Loc.pick(run.ep.get("year", "")), 20, Color(UI.INK, 0.75), HORIZONTAL_ALIGNMENT_LEFT, false)
-	yr.size_flags_vertical = Control.SIZE_SHRINK_END
-	head.add_child(yr)
-	root.add_child(head)
-	if not simple:
-		_build_chips(head)
-		var before := UI.label(Loc.t("sl_previous") + ": " + StoryBridge.previous(str(run.ep.get("id", ""))), 18, UI.INDIGO)
-		before.custom_minimum_size = Vector2(1140, 0)
-		root.add_child(before)
+	_build_head(root)
+	var fret := UI.band("fret", UI.RED, 16)
+	if fret.texture != null:  # whole tiles only: a cut one looks like a mistake
+		fret.custom_minimum_size.x = floorf(_content / fret.texture.get_width()) * fret.texture.get_width()
+		fret.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	root.add_child(fret)
+	var before := "" if simple else StoryBridge.previous(str(run.ep.get("id", "")))
+	if before != "":
+		root.add_child(UI.label(Loc.t("sl_previous") + ": " + before, UI.T_CAPTION, UI.INDIGO))
 
 	var mid := HBoxContainer.new()
-	mid.add_theme_constant_override("separation", 20)
+	mid.add_theme_constant_override("separation", int(GAP))
 	root.add_child(mid)
+	if simple:
+		root.add_theme_constant_override("separation", UI.S4)
+		_build_poster(root, mid, left_w, right_w)
+		_build_foot(root, wide)
+		UI.enter(pan, "rise")
+		return
 	var left := VBoxContainer.new()
-	left.custom_minimum_size = Vector2(560, 0)
-	left.add_theme_constant_override("separation", 6)
+	left.custom_minimum_size = Vector2(left_w, 0)
+	left.add_theme_constant_override("separation", UI.S3)
 	mid.add_child(left)
-	left.add_child(UI.label(_t("brief_goal"), 20, UI.RED))
-	left.add_child(UI.label(Loc.pick(run.ep.get("objective", "")), 22))
-	var side_t := ""
-	if run.side != null and run.side.has_method("title"):
-		side_t = str(run.side.title())
-	var offered: Array = run.side.offers() if run.side != null and run.side.has_method("offers") and not simple else []
-	if not offered.is_empty():
-		_build_goals(left, offered)
-	elif side_t != "" and not simple:
-		left.add_child(UI.label(_t("brief_side"), 20, UI.RED))
-		left.add_child(UI.label(side_t, 21, UI.GREEN))
-		left.add_child(UI.label(_t("brief_side_note"), 16, Color(UI.INK, 0.7)))
-	if run.tide_mode and not simple:
-		left.add_child(UI.label(_t("brief_tide"), 18, Color(UI.INK, 0.85)))
-
 	var right := VBoxContainer.new()
-	right.add_theme_constant_override("separation", 4)
+	right.custom_minimum_size = Vector2(right_w, 0)
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.add_theme_constant_override("separation", UI.S2)
 	mid.add_child(right)
-	var mv := MapView.new()
-	mv.b = self
-	var mw := 580.0
-	mv.custom_minimum_size = Vector2(mw, clampf(mw * run.WH / run.WW, 180.0, 330.0))
-	mv.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	mv.clip_contents = true
-	right.add_child(mv)
-	_map = mv
-	_legend_text = UI.rich(_legend(), 16)
-	right.add_child(_legend_text)
+	_build_map(right, right_w)
+	_build_orders(left, left_w - UI.PARTS.CARD_PAD * 2.0)
+	if has_army:
+		_build_formations(right)
+	_build_foot(root, wide)
+	UI.enter(pan, "rise")
 
-	if has_army and not simple:
-		root.add_child(UI.label(_t("brief_pick") % int(run.army.alive_count()), 20, UI.RED))
+
+## The first battle: the picture and the map side by side, then one sentence in large type, then Start.
+func _build_poster(root: VBoxContainer, mid: HBoxContainer, left_w: float, right_w: float) -> void:
+	var pic := _picture(Vector2(left_w, 180))
+	if pic != null:
+		mid.add_child(pic)
+	var right := VBoxContainer.new()
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.add_theme_constant_override("separation", UI.S2)
+	mid.add_child(right)
+	_build_map(right, right_w if pic != null else _content)
+	var goal := VBoxContainer.new()
+	goal.add_theme_constant_override("separation", UI.S1)
+	var name_l := UI.heading(_t("brief_goal"), UI.T_BODY)
+	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	goal.add_child(name_l)
+	var text := UI.heading(Loc.pick(run.ep.get("objective", "")), UI.T_H3, UI.INK)
+	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	text.add_theme_font_size_override("font_size", 30)
+	goal.add_child(text)
+	root.add_child(UI.card(goal))
+
+
+## The episode's painting as a print in the same frame as the map, or null when there is none.
+func _picture(least: Vector2) -> Control:
+	var art: Variant = run.ep.get("art", {})
+	var tex: Texture2D = Fx.tex_thumb(str(art.get("card", "")), 640) if art is Dictionary else null
+	if tex == null:
+		return null
+	_pictured = true
+	return ART.print_of(tex, least)
+
+
+## Size of the place we are shown in, also before the first layout.
+func _room() -> Vector2:
+	return size if size.x > 0.0 else get_viewport_rect().size
+
+
+## Title and year, chips on the right. The title gives way in steps (smaller, year below, two lines), never cut.
+func _build_head(root: VBoxContainer) -> void:
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", UI.S4)
+	root.add_child(head)
+	var title := Loc.pick(run.ep.get("title", ""))
+	var yr := UI.label(Loc.pick(run.ep.get("year", "")), UI.T_CAPTION, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_LEFT, false)
+	var chips := HBoxContainer.new()
+	head.add_child(chips)  # in the tree first: widths are only true with the theme's fonts
+	chips.add_theme_constant_override("separation", UI.S3)
+	if not simple:
+		_build_chips(chips)
+	var free := _content
+	if chips.get_child_count() > 0:
+		free -= chips.get_combined_minimum_size().x + UI.S4
+	var h1 := UI.heading(title, UI.T_H1)
+	var big_w := _text_w(h1, h1.get_theme_font("font"))
+	var side := _text_w(yr, ACCESS.font(UI.FONT_BODY, "body")) + UI.S4
+	var name_l := h1
+	if big_w + side > free:
+		name_l = UI.heading(title, UI.T_H2)
+		h1.free()
+	var name_w := _text_w(name_l, name_l.get_theme_font("font"))
+	if name_w > free:
+		name_l.add_theme_font_size_override("font_size", UI.T_H3)
+		name_w = _text_w(name_l, name_l.get_theme_font("font"))
+	var one_row := name_w + side <= free
+	UI.misprint(name_l)
+	name_l.autowrap_mode = TextServer.AUTOWRAP_OFF if name_w <= free else TextServer.AUTOWRAP_WORD_SMART
+	var names: BoxContainer = HBoxContainer.new() if one_row else VBoxContainer.new()
+	names.add_theme_constant_override("separation", UI.S4 if one_row else 0)
+	names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	names.alignment = BoxContainer.ALIGNMENT_BEGIN if one_row else BoxContainer.ALIGNMENT_CENTER
+	names.add_child(name_l)
+	names.add_child(yr)
+	if one_row:
+		name_l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		yr.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(names)
+	head.move_child(names, 0)
+	chips.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+
+static func _text_w(l: Label, font: Font) -> float:
+	return font.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x
+
+
+## Heading in the first of these sizes that needs no more than `lines` lines in width `w`; the last one may wrap on.
+static func _heading(text: String, sizes: Array, color: Color, w: float, lines: int) -> Label:
+	var font := ACCESS.font(UI.FONT_STRONG, "strong")
+	for token: int in sizes:
+		var fs := UI.fs(token)
+		var h := font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, w - 2.0, fs).y
+		if token == sizes[-1] or h < font.get_height(fs) * (lines + 0.5):
+			return UI.heading(text, token, color)
+	return null
+
+
+func _build_orders(left: VBoxContainer, w: float) -> void:
+	var offered: Array = run.side.offers() if run.side != null and run.side.has_method("offers") else []
+	var goal := VBoxContainer.new()
+	goal.add_theme_constant_override("separation", UI.S1)
+	goal.alignment = BoxContainer.ALIGNMENT_CENTER
+	if offered.is_empty() and not _pictured and UI.fs(UI.T_CAPTION) <= 21:  # with no list of goals there is room for a picture
+		var pic := _picture(Vector2(0, 104))
+		if pic != null:
+			pic.size_flags_vertical = Control.SIZE_EXPAND_FILL
+			goal.add_child(pic)
+	goal.add_child(UI.heading(_t("brief_goal"), UI.T_BODY))
+	goal.add_child(_heading(Loc.pick(run.ep.get("objective", "")), [UI.T_H3, UI.T_BODY], UI.INK, w, 2))
+	var goal_card := UI.card(goal)
+	goal_card.size_flags_vertical = Control.SIZE_EXPAND_FILL  # the two columns end on one line
+	left.add_child(goal_card)
+	var side_t := str(run.side.title()) if run.side != null and run.side.has_method("title") else ""
+	if offered.is_empty() and side_t == "":
+		return
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", UI.S2)
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	left.add_child(UI.card(box))
+	if not offered.is_empty():
+		_build_goals(box, offered, w)
+		return
+	box.add_child(UI.heading(_t("brief_side"), UI.T_BODY))
+	box.add_child(UI.label(side_t, UI.T_BODY, UI.GREEN))
+	box.add_child(UI.label(_t("brief_side_note"), UI.T_CAPTION, UI.INK_SOFT))
+
+
+func _build_map(right: VBoxContainer, w: float) -> void:
+	var m: Control = BriefingMap.new()
+	m.b = self
+	_map = m
+	var plate := BriefingMap.PLATE
+	var shape: float = float(run.WW) / float(run.WH)
+	var narrowest := 6.5 * UI.fs(UI.T_CAPTION) + ART.SWATCH + 6.0
+	for tall: float in [288.0, 264.0]:  # the key beside the map leaves the map more height
+		var side_w := w - tall * shape - plate - UI.S4
+		if side_w < narrowest or simple or not has_army:
+			continue
 		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 14)
-		for i in CHOICES.size():
-			var c: String = CHOICES[i]
-			var b := UI.button("%d  %s" % [i + 1, _t("brief_" + c)], func(): _select(c); _after_click(), Vector2(372, 62))
-			if c == "ambush" and not can_ambush:
-				b.disabled = true
-			row.add_child(b)
-			_btns[c] = b
-		root.add_child(row)
-		_desc = UI.label("", 18)
-		_desc.custom_minimum_size = Vector2(1140, 50)
-		root.add_child(_desc)
-	elif not run.tide_mode and not simple:
-		root.add_child(UI.label(_t("brief_no_army"), 18, Color(UI.INK, 0.8)))
+		row.add_theme_constant_override("separation", UI.S4)
+		row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		right.add_child(row)
+		m.custom_minimum_size = Vector2(roundf(tall * shape), tall) + Vector2(plate, plate)
+		m.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		row.add_child(m)
+		var side := VBoxContainer.new()
+		side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		side.add_theme_constant_override("separation", UI.S3)
+		row.add_child(side)
+		var pic: Control = _picture(Vector2(0, 120)) if side_w >= 320.0 else null  # a tall, thin battlefield
+		if pic != null:
+			pic.size_flags_vertical = Control.SIZE_EXPAND_FILL
+			side.add_child(pic)
+		_legend_wraps = side_w < 320.0
+		_add_legend(side)
+		return
+	# nothing under the map: it may use that room
+	var most := 264.0 if has_army and not simple else 330.0
+	m.custom_minimum_size = Vector2(w, clampf((w - plate) / shape, 180.0, most) + plate)
+	right.add_child(m)
+	_add_legend(right)
 
-	# the one button that matters: big, red, centred (formation is optional, "follow" is already chosen)
-	var go := UI.primary(UI.button(_t("brief_start"), func(): _finish(), Vector2(440, 76)))
+
+func _add_legend(to: VBoxContainer) -> void:
+	if _legend_wraps:
+		_legend_box = VBoxContainer.new()
+		_legend_box.add_theme_constant_override("separation", 6)
+	else:
+		_legend_box = HFlowContainer.new()
+		_legend_box.add_theme_constant_override("h_separation", 20)
+		_legend_box.add_theme_constant_override("v_separation", UI.S1)
+	to.add_child(_legend_box)
+	_refresh_legend()
+
+
+func _build_formations(right: VBoxContainer) -> void:
+	var keys := Platform.show_keys()
+	right.add_child(UI.heading(_t("brief_pick" if keys else "brief_pick_touch") % int(run.army.alive_count()), UI.T_BODY))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", UI.S3)
+	right.add_child(row)
+	for i in CHOICES.size():
+		var c: String = CHOICES[i]
+		var words := _t("brief_" + c)
+		var b := UI.button("%d %s" % [i + 1, words] if keys else words, func(): _select(c); _after_click(), Vector2(0, 72))
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.add_theme_constant_override("h_separation", 6)
+		b.icon = ART.formation_tex(c, false)
+		b.disabled = c == "ambush" and not can_ambush
+		row.add_child(b)
+		_btns[c] = b
+
+
+## What the formation does (or why there is none), then the one button that matters: big, red, bottom right.
+## The first battle has only Start, in the middle.
+func _build_foot(root: VBoxContainer, wide: bool) -> void:
+	var foot := HBoxContainer.new()
+	foot.add_theme_constant_override("separation", int(GAP))
+	foot.alignment = BoxContainer.ALIGNMENT_CENTER
+	if simple:  # the gold ring around Start keeps clear of the sheet's red rule
+		var air := MarginContainer.new()
+		air.add_theme_constant_override("margin_bottom", UI.S3)
+		air.add_child(foot)
+		root.add_child(air)
+	else:
+		root.add_child(foot)
+	if not simple:
+		var words := VBoxContainer.new()
+		words.alignment = BoxContainer.ALIGNMENT_CENTER
+		words.add_theme_constant_override("separation", 2)
+		var well := UI.well(words)
+		well.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		foot.add_child(well)
+		if has_army:
+			_desc = UI.label("", UI.T_BODY)
+			words.add_child(_desc)
+			_desc.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			# always room for two lines, so Start does not move under the finger
+			var line := _desc.get_theme_font("font").get_height(_desc.get_theme_font_size("font_size"))
+			_desc.custom_minimum_size.y = ceilf(line * 2.0 + _desc.get_theme_constant("line_spacing"))
+			if Platform.show_keys():
+				_keys = UI.label(_t("brief_keys_note"), UI.T_CAPTION, UI.INK_SOFT)
+				words.add_child(_keys)
+		else:
+			var note := HBoxContainer.new()
+			note.add_theme_constant_override("separation", UI.S3)
+			var pic := TextureRect.new()
+			pic.texture = UI.icon_tex("people", 32, UI.INK_SOFT)
+			pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+			note.add_child(pic)
+			var why := UI.label(_t("brief_tide" if run.tide_mode else "brief_no_army"), UI.T_CAPTION, UI.INK_SOFT)
+			why.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			why.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			note.add_child(why)
+			words.add_child(note)
+	var go_w := 440.0 if simple else (400.0 if wide else 360.0)
+	var go := UI.primary(UI.button(_t("brief_start" if Platform.show_keys() else "brief_start_touch"), func(): _finish(), Vector2(go_w, 76)))
 	go.add_theme_font_size_override("font_size", UI.fs(30))
-	go.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	root.add_child(go)
+	go.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	foot.add_child(go)
 	_go = go
 	go.grab_focus.call_deferred()  # keyboard / gamepad: Enter or A starts at once
 
 
 func _build_chips(head: HBoxContainer) -> void:
-	var gap := Control.new()  # one-tap difficulty chip (key T; D moves right), saved like the settings selector
-	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(gap)
-	_chip = UI.button("", func(): _cycle_difficulty(); _after_click(), Vector2(260, 56))
-	_chip.add_theme_font_size_override("font_size", 18)
+	# one-tap difficulty chip (key T; D moves right), saved like the settings selector
+	_chip = UI.button_icon("gear", "", func(): _cycle_difficulty(); _after_click(), Vector2(240, 56))
 	head.add_child(_chip)
 	_refresh_chip()
 	if run.has_method("set_coop") and not run.endless and not run.boss_only and not run.args.has("mutators") \
 			and not CoopLogic.here_touch_only():
 		# two-player battle chip (key P); hidden on phones / tablets (src/game/coop.gd, strings coop.json)
-		_coop_chip = UI.button("", func(): _toggle_coop(); _after_click(), Vector2(240, 56))
-		_coop_chip.add_theme_font_size_override("font_size", 18)
+		_coop_chip = UI.tone(UI.button_icon("people", "", func(): _toggle_coop(); _after_click(), Vector2(240, 56)), "indigo")
 		head.add_child(_coop_chip)
 		_refresh_coop_chip()
 
 
 ## One side goal per battle: the episode goal (already chosen) or one of two skill goals. A star marks a
 ## skill goal already won in this episode.
-func _build_goals(box: VBoxContainer, offered: Array) -> void:
-	box.add_child(UI.label(_t("skg_pick"), 20, UI.RED))
+func _build_goals(box: VBoxContainer, offered: Array, w := 512.0) -> void:
+	box.add_child(_heading(_t("skg_pick"), [UI.T_BODY, 20, UI.T_CAPTION], UI.RED, w, 1))
 	for k: String in offered:
 		var text := str(run.side.offer_title(k))
 		if run.side.has_mark(str(run.ep.get("id", "")), k):
 			text = "★ " + text
-		var btn := UI.button(text, func(): _pick_goal(k); _after_click(), Vector2(560, 56))
-		btn.add_theme_font_size_override("font_size", UI.fs(17))
+		var btn := UI.button(text, func(): _pick_goal(k); _after_click(), Vector2(0, 56))
+		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		btn.add_theme_constant_override("h_separation", UI.S3)
+		btn.icon = SKIN.check_box(false, 24)  # as wide as the tick, so choosing never re-wraps the row
 		box.add_child(btn)
 		_goal_btns[k] = btn
-	box.add_child(UI.label(_t("skg_note"), 15, Color(UI.INK, 0.7)))
+	box.add_child(UI.label(_t("skg_note"), UI.T_CAPTION, UI.INK_SOFT))
 	_paint_goals(str(run.side.kind))
 
 
 func _pick_goal(k: String) -> void:
 	run.side.pick(k)
 	_paint_goals(k)
-	if _legend_text != null:  # the villagers leave the map with the rescue goal
-		_legend_text.text = _legend()
-	Sfx.play("click")
+	if _map != null:  # the villagers leave the map with the rescue goal
+		_map.refresh(false)
+	_refresh_legend()
 
 
 func _paint_goals(sel: String) -> void:
 	for k: String in _goal_btns:
-		var btn: Button = _goal_btns[k]
-		for s: String in ["normal", "hover"]:
-			if k == sel:
-				btn.add_theme_stylebox_override(s, UI.box(Color("f0d890"), UI.RED, 14, 4, 8))
-			else:
-				btn.remove_theme_stylebox_override(s)
+		_mark(_goal_btns[k], k == sel, SKIN.check_box(true, 24))
+
+
+## Sunken indigo face on or off; `lit` is the picture for the dark face, the plain one comes back by itself.
+static func _mark(b: Button, on: bool, lit: Texture2D) -> void:
+	UI.selected(b, on)
+	if on and lit != null:
+		b.icon = lit
 
 
 ## Shrink the whole panel (around its centre) when it does not fit on the screen.
@@ -321,7 +445,7 @@ func _paint_goals(sel: String) -> void:
 func _fit() -> void:
 	if _pan == null:
 		return
-	var avail := size if size.x > 0.0 else get_viewport_rect().size
+	var avail := _room()
 	var need := _pan.size
 	var k := 1.0
 	if need.x > 0.0 and need.y > 0.0:
@@ -330,43 +454,64 @@ func _fit() -> void:
 	_pan.scale = Vector2(k, k)
 
 
-func _legend() -> String:
-	var parts: Array = ["[color=#d9a12b]●[/color] " + _t("brief_lg_hero"),
-		"[color=#b8321f]➜[/color] " + _t("brief_lg_enemy")]
+## The key of the map: only what is on it now.
+func _refresh_legend() -> void:
+	if _legend_box == null:
+		return
+	for c in _legend_box.get_children():
+		c.free()
+	var kinds: Array[String] = ["hero", "enemy"]
 	if run.target != null:
-		parts.append("[color=#2b3a67]■[/color] " + _t("brief_lg_target"))
-	if simple:
-		return _join_legend(parts)
-	if has_army:
-		parts.append("[color=#3f8f3a]●[/color] " + _t("brief_lg_allies"))
-	if run.side != null and str(run.side.get("kind")) == "rescue":
-		parts.append("[color=#3b2416]△[/color] " + _t("brief_lg_folk"))
-	if has_army:
-		parts.append("[color=#3f7a5f]■[/color] " + _t("brief_lg_hide"))
-	return _join_legend(parts)
-
-
-func _join_legend(parts: Array) -> String:
-	# no-break spaces inside an item, so a line only wraps between items
-	return "   ".join(parts.map(func(x): return str(x).replace(" ", "\u00a0")))
+		kinds.append("target")
+	if not simple:
+		if has_army:
+			kinds.append("ally")
+		if run.side != null and str(run.side.get("kind")) == "rescue":
+			kinds.append("folk")
+		if has_army:
+			kinds.append("hide")
+	for k in kinds:
+		var item := HBoxContainer.new()
+		item.add_theme_constant_override("separation", 6)
+		var pic: Control = ART.swatch(k)
+		item.add_child(pic)
+		var words := UI.label(_t("brief_lg_" + {"ally": "allies"}.get(k, k)), UI.T_CAPTION, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, _legend_wraps)
+		item.add_child(words)
+		if _legend_wraps:
+			pic.size_flags_vertical = Control.SIZE_SHRINK_BEGIN  # beside the first line
+			words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			words.add_theme_constant_override("line_spacing", 0)
+		_legend_box.add_child(item)
 
 
 # ---------------------------------------------------------------- choice
-func _select(c: String) -> void:
+## `sound`: for the hotkeys; a tapped tablet already clicks.
+func _select(c: String, sound := false) -> void:
 	if not has_army or not _btns.has(c) or (_btns[c] as Button).disabled:
 		return
+	if sound:
+		Sfx.play("click")
+	if c == choice:
+		return
 	choice = c
-	for k in _btns:
-		var b: Button = _btns[k]
-		if k == c:
-			b.add_theme_stylebox_override("normal", UI.box(Color("f0d890"), UI.RED, 14, 4, 16))
-			b.add_theme_stylebox_override("hover", UI.box(Color("f0d890"), UI.RED, 14, 4, 16))
-		else:
-			b.remove_theme_stylebox_override("normal")
-			b.remove_theme_stylebox_override("hover")
-	if _desc:
-		_desc.text = _t("brief_" + c + "_desc") + "  " + _t("brief_keys_note")
-	Sfx.play("click")
+	_paint_choice()
+	_map.refresh(true)
+	if _desc != null and not ACCESS.reduce_motion():
+		if _dip != null:
+			_dip.kill()
+		_desc.modulate.a = 0.0
+		_dip = create_tween()
+		_dip.tween_property(_desc, "modulate:a", 1.0, DIP)
+
+
+var _dip: Tween = null
+
+
+func _paint_choice() -> void:
+	for k: String in _btns:
+		_mark(_btns[k], k == choice, ART.formation_tex(k, true))
+	if _desc != null:
+		_desc.text = _t("brief_" + choice + "_desc")
 
 
 ## A mouse / touch click leaves focus on the clicked chip; hand it back to Start so Enter / Space starts
@@ -389,11 +534,11 @@ func _input(event: InputEvent) -> void:
 	var k: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
 	match k:
 		KEY_1, KEY_KP_1:
-			_select(CHOICES[0])
+			_select(CHOICES[0], true)
 		KEY_2, KEY_KP_2:
-			_select(CHOICES[1])
+			_select(CHOICES[1], true)
 		KEY_3, KEY_KP_3:
-			_select(CHOICES[2])
+			_select(CHOICES[2], true)
 		KEY_T when not simple:  # not a movement key: a player still holding WASD on a retry must not change the difficulty
 			_cycle_difficulty()
 		KEY_P:
@@ -416,7 +561,7 @@ var _chip: Button = null
 
 func _refresh_chip() -> void:
 	_chip.text = Diff.text("dfc_chip") % Diff.text("dfc_" + str(run.diff))
-	_chip.modulate = Color(1.0, 0.9, 0.55) if Diff.is_hard(str(run.diff)) else Color.WHITE
+	UI.tone(_chip, "gold" if Diff.is_hard(str(run.diff)) else "indigo")
 
 
 var _coop_chip: Button = null
@@ -424,7 +569,7 @@ var _coop_chip: Button = null
 
 func _refresh_coop_chip() -> void:
 	_coop_chip.text = Loc.t("cp_chip") % Loc.t("cp_on" if run.coop != null else "cp_off")
-	_coop_chip.modulate = Color(0.6, 0.85, 1.0) if run.coop != null else Color.WHITE
+	UI.selected(_coop_chip, run.coop != null)
 
 
 func _toggle_coop() -> void:

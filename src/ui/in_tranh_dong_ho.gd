@@ -8,6 +8,7 @@ extends Control
 ## Progress (Save): itd_stars {design: 0..3}, itd_best {design: percent}, itd_gallery [records], itd_slow (bool), itd_runs (int).
 ## Args: back (default "menu"), design (id, start a print at once), date ([y, m, d], fixes the commission), slow (bool).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const ITD := preload("res://src/core/in_tranh_dong_ho.gd")
 const PAL := preload("res://src/core/palette.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
@@ -30,6 +31,7 @@ var _lock_ms := 500
 var _cursor := Vector2i(0, 0)
 var _t := 0.0
 var _slow := false
+var _paused := false          ## the help sheet is open
 var _date := [2025, 1, 1]
 var _board: Control = null
 var _side: VBoxContainer = null
@@ -88,7 +90,8 @@ class Swatch:
 # ---- setup -------------------------------------------------------------------------------------------
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("itd__title"), str(args.get("back", "menu")))
+	var content := Shell.open(self, Loc.t("itd__title"), str(args.get("back", "menu")), {
+		"help": [Loc.t("itd__intro"), Loc.t("itd__ink_help"), Loc.t("itd__swing_help")], "on_help": _on_help})
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -105,6 +108,13 @@ func _ready() -> void:
 		start_print(want)
 	else:
 		show_home()
+
+
+## The block stands still while the rules are open, then swings again from its starting point.
+func _on_help(open: bool) -> void:
+	_paused = open
+	if not open and _stage == Stage.SWING:
+		_t = _swing_start()
 
 
 func platform_idle() -> bool:
@@ -168,7 +178,7 @@ func _bi(vb: Control, d: Variant, size: int, col: Color) -> void:
 	if Loc.bilingual and d is Dictionary:
 		var o := Loc.pick(d, Loc.other())
 		if o != "" and o != Loc.pick(d):
-			vb.add_child(UI.label(o, maxi(size - 3, 15), Color(UI.INK, 0.65)))
+			vb.add_child(UI.label(o, maxi(size - 3, 15), UI.INK_SOFT))
 
 
 func _layer_name(id: String) -> String:
@@ -231,12 +241,12 @@ func show_home() -> void:
 	vb.add_child(UI.label(Loc.t("itd__intro"), 22, UI.INK))
 	_bi(vb, ITD.data()["origin"]["text"], 19, UI.INDIGO)
 	vb.add_child(UI.label(Loc.t("itd__lab_tradition") + " | " + Loc.t("itd__origin_conf"), 17, PAL.text_color("warn")))
-	vb.add_child(UI.label(Loc.t("itd__materials"), 18, Color(UI.INK, 0.8)))
-	vb.add_child(UI.label(Loc.t("itd__original"), 18, Color(UI.INK, 0.8)))
+	vb.add_child(UI.label(Loc.t("itd__materials"), 18, UI.INK_SOFT))
+	vb.add_child(UI.label(Loc.t("itd__original"), 18, UI.INK_SOFT))
 	var tot := ITD.total_stars(star_map())
 	var rk := ITD.rank_for(tot, ITD.max_stars())
 	vb.add_child(UI.label(Loc.t("itd__rank_line") % [Loc.t("itd__rank_%d" % rk), tot, ITD.max_stars()], 24, UI.GOLD_TEXT))
-	vb.add_child(UI.label(Loc.t("itd__order_note"), 18, Color(UI.INK, 0.75)))
+	vb.add_child(UI.label(Loc.t("itd__order_note"), 18, UI.INK_SOFT))
 	var cid := commission_id()
 	var first: Button = null
 	vb.add_child(UI.label(Loc.t("itd__designs"), 24, UI.RED))
@@ -258,7 +268,7 @@ func show_home() -> void:
 		vb.add_child(cb)
 	vb.add_child(_btn(Loc.t("itd__gallery_btn") % _gallery().size(), show_gallery))
 	vb.add_child(_btn(Loc.t("itd__slow_on") if _slow else Loc.t("itd__slow_off"), _toggle_slow, 56))
-	vb.add_child(UI.label(Loc.t("itd__slow_note"), 17, Color(UI.INK, 0.7)))
+	vb.add_child(UI.label(Loc.t("itd__slow_note"), 17, UI.INK_SOFT))
 	_focus.call_deferred(first)
 
 
@@ -286,9 +296,9 @@ func show_card(id: String) -> void:
 		vb.add_child(UI.label(Loc.t("itd__disputed_note"), 18, PAL.text_color("warn")))
 	vb.add_child(UI.label(Loc.t("itd__src_head"), 19, UI.INDIGO))
 	for s in c["source"]:
-		vb.add_child(UI.label("- " + str(s), 17, Color(UI.INK, 0.8)))
-	vb.add_child(UI.label(Loc.t("itd__src_note"), 17, Color(UI.INK, 0.7)))
-	vb.add_child(UI.label(Loc.t("itd__original"), 17, Color(UI.INK, 0.7)))
+		vb.add_child(UI.label("- " + str(s), 17, UI.INK_SOFT))
+	vb.add_child(UI.label(Loc.t("itd__src_note"), 17, UI.INK_SOFT))
+	vb.add_child(UI.label(Loc.t("itd__original"), 17, UI.INK_SOFT))
 	var back := _btn(Loc.t("itd__back"), show_home)
 	vb.add_child(back)
 	_focus.call_deferred(back)
@@ -444,7 +454,7 @@ func _to_ink() -> void:
 	_side_clear()
 	_head()
 	_side.add_child(UI.label(Loc.t("itd__ink_head") % _layer_name(_cur), 21, UI.INK))
-	_side.add_child(UI.label(Loc.t("itd__ink_help"), 18, Color(UI.INK, 0.8)))
+	_side.add_child(UI.label(Loc.t("itd__ink_help"), 18, UI.INK_SOFT))
 	_cover_lbl = UI.label("", 22, UI.GOLD_TEXT)
 	_side.add_child(_cover_lbl)
 	_update_cover()
@@ -492,19 +502,24 @@ func _to_swing() -> void:
 			_msg.text = "! " + Loc.t("itd__ink_more") % [int(round(ITD.MIN_COVER * 100.0)), int(round(cov * 100.0))]
 		return
 	_stage = Stage.SWING
-	_t = ITD.swing_period(layer_index(), _slow) * 0.25   # start away from the aligned moment
+	_t = _swing_start()
 	_side_clear()
 	_head()
 	_side.add_child(UI.label(Loc.t("itd__swing_head") % _layer_name(_cur), 21, UI.INK))
-	_side.add_child(UI.label(Loc.t("itd__swing_help"), 18, Color(UI.INK, 0.8)))
+	_side.add_child(UI.label(Loc.t("itd__swing_help"), 18, UI.INK_SOFT))
 	var press := _btn(Loc.t("itd__press"), press_now, 84)
 	_side.add_child(press)
 	_board.queue_redraw()
 	_focus.call_deferred(press)
 
 
+## Away from the aligned moment.
+func _swing_start() -> float:
+	return ITD.swing_period(layer_index(), _slow) * 0.25
+
+
 func _process(dt: float) -> void:
-	if _stage == Stage.SWING:
+	if _stage == Stage.SWING and not _paused:
 		_t += dt
 		if is_instance_valid(_board):
 			_board.queue_redraw()
@@ -549,6 +564,8 @@ func _finish() -> void:
 	_side_clear()
 	_fill_done(false)
 	_board.queue_redraw()
+	var st := int(_result["stars"])
+	Shell.cheer(self, _board, Shell.tier(st > 0, false, st, 3))
 
 
 func _fill_done(viewing: bool) -> void:
@@ -558,16 +575,16 @@ func _fill_done(viewing: bool) -> void:
 	_side.add_child(UI.label(Loc.t("itd__result") % [_star_text(int(_result["stars"])), int(round(q * 100.0))], 24, UI.GOLD_TEXT))
 	for i in _done.size():
 		var r: Dictionary = _done[i]
-		_side.add_child(UI.label(Loc.t("itd__last") % [_layer_name(str(r["id"])), int(round(float(r["cov"]) * 100.0)), int(round(ITD.layer_reg(_done, i) * 100.0))], 17, Color(UI.INK, 0.85)))
+		_side.add_child(UI.label(Loc.t("itd__last") % [_layer_name(str(r["id"])), int(round(float(r["cov"]) * 100.0)), int(round(ITD.layer_reg(_done, i) * 100.0))], 17, UI.INK_SOFT))
 	if not viewing:
 		var tot := ITD.total_stars(star_map())
 		_side.add_child(UI.label(Loc.t("itd__rank_line") % [Loc.t("itd__rank_%d" % ITD.rank_for(tot, ITD.max_stars())), tot, ITD.max_stars()], 20, UI.INDIGO))
 		if bool(_result["unlocked"]):
 			_side.add_child(UI.label(Loc.t("itd__card_new"), 20, PAL.text_color("ok")))
-		_side.add_child(UI.label(Loc.t("itd__saved"), 18, Color(UI.INK, 0.8)))
+		_side.add_child(UI.label(Loc.t("itd__saved"), 18, UI.INK_SOFT))
 	var ex := _btn(Loc.t("itd__export"), do_export)
 	_side.add_child(ex)
-	_status = UI.label("", 17, Color(UI.INK, 0.8))
+	_status = UI.label("", 17, UI.INK_SOFT)
 	_side.add_child(_status)
 	if not viewing:
 		_side.add_child(_btn(Loc.t("itd__again"), func(): start_print(str(_design["id"]))))

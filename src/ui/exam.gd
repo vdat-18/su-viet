@@ -4,6 +4,7 @@ extends Control
 ## .txt. Generation lives in src/core/exam_gen.gd. Never touches the save, SRS or quiz log.
 ## Args: back (scene to return to, default "explore").
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const EG := preload("res://src/core/exam_gen.gd")
 
 var args: Dictionary = {}
@@ -20,7 +21,8 @@ var _status: Label
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("exm_title"), str(args.get("back", "explore")), args.get("back_args", {}))
+	var content := Shell.open(self, Loc.t("exm_title"), str(args.get("back", "explore")), {
+		"help": Shell.steps([Loc.t("exm_help")]), "back_args": args.get("back_args", {})})
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -38,6 +40,7 @@ func _ready() -> void:
 func _check(text: String, on: bool) -> CheckBox:
 	var cb := CheckBox.new()
 	cb.text = text
+	cb.custom_minimum_size.y = 56.0
 	cb.button_pressed = on
 	cb.add_theme_font_size_override("font_size", UI.fs(19))
 	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
@@ -50,7 +53,7 @@ func _check(text: String, on: bool) -> CheckBox:
 
 
 func _row(vb: VBoxContainer, title: String) -> HFlowContainer:
-	var t := UI.label(title, 24, UI.INDIGO)
+	var t := UI.heading(title, UI.T_H3, UI.INDIGO)
 	vb.add_child(t)
 	var row := HFlowContainer.new()
 	row.add_theme_constant_override("h_separation", 10)
@@ -68,7 +71,7 @@ func _build(vb: VBoxContainer) -> void:
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 16)
 	vb.add_child(top)
-	top.add_child(UI.button(Loc.t("exm_make"), _make, Vector2(300, 58)))
+	top.add_child(UI.primary(UI.button(Loc.t("exm_make"), _make, Vector2(300, 64))))
 	_status = UI.label("", 18, UI.GREEN)
 	_status.custom_minimum_size = Vector2(300, 0)
 	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -76,7 +79,7 @@ func _build(vb: VBoxContainer) -> void:
 
 	var r1 := _row(vb, Loc.t("exm_nq"))
 	for n in [10, 20]:
-		var b := UI.button(str(n), _set_nq.bind(n), Vector2(110, 46))
+		var b := UI.button(str(n), _set_nq.bind(n), Vector2(110, 56))
 		_nq_btns[n] = b
 		r1.add_child(b)
 	_set_nq(10)
@@ -93,18 +96,18 @@ func _build(vb: VBoxContainer) -> void:
 	_seed.max_value = 999999
 	_seed.value = 1
 	r3.add_child(_seed)
-	r3.add_child(UI.button(Loc.t("exm_seed_new"), _new_seed, Vector2(160, 46)))
+	r3.add_child(UI.button(Loc.t("exm_seed_new"), _new_seed, Vector2(160, 56)))
 
 	var r4 := _row(vb, Loc.t("exm_version"))
 	for v in ["A", "B", "AB"]:
-		var b := UI.button(Loc.t("exm_ver_" + v.to_lower()), _set_ver.bind(v), Vector2(150, 46))
+		var b := UI.button(Loc.t("exm_ver_" + v.to_lower()), _set_ver.bind(v), Vector2(150, 56))
 		_ver_btns[v] = b
 		r4.add_child(b)
 	_set_ver("A")
 
 	var r5 := _row(vb, Loc.t("exm_lang"))
 	for l in ["vi", "en", "both"]:
-		var b := UI.button(Loc.t("exm_lang_" + l), _set_lang.bind(l), Vector2(150, 46))
+		var b := UI.button(Loc.t("exm_lang_" + l), _set_lang.bind(l), Vector2(150, 56))
 		_lang_btns[l] = b
 		r5.add_child(b)
 	_set_lang(_lang)
@@ -115,8 +118,8 @@ func _build(vb: VBoxContainer) -> void:
 	var t := UI.label(Loc.t("exm_pick_eps"), 24, UI.INDIGO)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(t)
-	head.add_child(UI.button(Loc.t("exm_all"), func(): _set_all(true), Vector2(150, 44)))
-	head.add_child(UI.button(Loc.t("exm_none"), func(): _set_all(false), Vector2(150, 44)))
+	head.add_child(UI.button(Loc.t("exm_all"), func(): _set_all(true), Vector2(150, 56)))
+	head.add_child(UI.button(Loc.t("exm_none"), func(): _set_all(false), Vector2(150, 56)))
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 14)
@@ -125,6 +128,7 @@ func _build(vb: VBoxContainer) -> void:
 	for ep in Data.episodes:
 		var cb := _check("%s  -  %s" % [Loc.pick(ep.get("year", "")), Loc.pick(ep.get("title", ""))], false)
 		cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		cb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # long titles must not push the page wider than the screen
 		_checks[str(ep["id"])] = cb
 		grid.add_child(cb)
 
@@ -132,19 +136,19 @@ func _build(vb: VBoxContainer) -> void:
 func _set_nq(n: int) -> void:
 	_nq = n
 	for k in _nq_btns:
-		(_nq_btns[k] as Button).disabled = k == n
+		UI.selected(_nq_btns[k], k == n)
 
 
 func _set_ver(v: String) -> void:
 	_ver = v
 	for k in _ver_btns:
-		(_ver_btns[k] as Button).disabled = k == v
+		UI.selected(_ver_btns[k], k == v)
 
 
 func _set_lang(l: String) -> void:
 	_lang = l
 	for k in _lang_btns:
-		(_lang_btns[k] as Button).disabled = k == l
+		UI.selected(_lang_btns[k], k == l)
 
 
 func _new_seed() -> void:

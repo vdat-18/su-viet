@@ -188,7 +188,7 @@ func draw_world(c: Node2D) -> void:
 		else:
 			DrawKit.circle_line(c, p, CAP_R, Color(UI.PAPER, 0.35 + 0.3 * pulse), 4.0, 48)
 			if float(cap[i]) > 0.0:
-				c.draw_arc(p, CAP_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * float(cap[i]) / CAP_TIME, 40, UI.GREEN, 8.0)
+				DrawKit.arc(c, p, CAP_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * float(cap[i]) / CAP_TIME, 40, UI.GREEN, 8.0)
 		if i == 0:
 			_stakes(c, p)
 		else:
@@ -197,52 +197,56 @@ func draw_world(c: Node2D) -> void:
 		_label(c, p + Vector2(0, 66), _s("lh_name_river" if i == 0 else "lh_name_land"), UI.PAPER)
 
 
-func draw_overlay(o: Node2D) -> void:
-	if pts.is_empty() or run.player == null:
+func draw_spot(o: Node2D) -> void:
+	if pts.is_empty():
 		return
 	var pr := _prepared()
 	if pr >= 0:
 		var cp: Vector2 = pts[pr] + Vector2(0, -120)
 		var frac := clampf(float(left[pr]) / GROUND_TIME, 0.0, 1.0)
 		DrawKit.disc(o, cp, 26.0, Color(UI.PAPER, 0.92))
-		o.draw_arc(cp, 20.0, -PI * 0.5, -PI * 0.5 + TAU * frac, 32, UI.GREEN.lerp(UI.RED, 1.0 - frac), 7.0)
+		DrawKit.arc(o, cp, 20.0, -PI * 0.5, -PI * 0.5 + TAU * frac, 32, UI.GREEN.lerp(UI.RED, 1.0 - frac), 7.0)
 		DrawKit.circle_line(o, cp, 26.0, INK, 3.0, 32)
+
+
+## Nothing prepared: arrow to the nearest flag.
+func draw_near(o: Node2D) -> void:
+	if pts.is_empty() or run.player == null or _prepared() >= 0:
 		return
-	# nothing prepared: arrow to the nearest flag
 	var pp: Vector2 = run.player.position
 	var best := 0 if pp.distance_to(pts[0]) <= pp.distance_to(pts[1]) else 1
 	if pp.distance_to(pts[best]) > CAP_R * 1.6:
 		var dir: Vector2 = (pts[best] - pp).normalized()
 		var base: Vector2 = pp + dir * 78.0
 		var tri := PackedVector2Array([base + dir * 22.0, base + dir.orthogonal() * 13.0, base - dir.orthogonal() * 13.0])
-		o.draw_colored_polygon(tri, Color(UI.GOLD, 0.9))
-		o.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), INK, 2.5)
+		DrawKit.poly(o, tri, Color(UI.GOLD, 0.9))
+		DrawKit.pline(o, PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), INK, 2.5)
 
 
 func _stakes(c: Node2D, p: Vector2) -> void:
 	# a few wooden stakes in the water (the river front)
 	for k in 5:
 		var q := p + Vector2(-80.0 + k * 40.0, 30.0 + (k % 2) * 14.0)
-		c.draw_line(q + Vector2(0, 16), q + Vector2(0, -22), INK, 8.0)
-		c.draw_line(q + Vector2(0, 16), q + Vector2(0, -22), Color("7a4a26"), 4.0)
+		DrawKit.line(c, q + Vector2(0, 16), q + Vector2(0, -22), INK, 8.0)
+		DrawKit.line(c, q + Vector2(0, 16), q + Vector2(0, -22), Color("7a4a26"), 4.0)
 
 
 func _fence(c: Node2D, p: Vector2) -> void:
 	# a log barricade on the road (the land front)
 	for k in 3:
 		var y := 26.0 + k * 12.0
-		c.draw_line(p + Vector2(-90, y), p + Vector2(90, y), INK, 11.0)
-		c.draw_line(p + Vector2(-90, y), p + Vector2(90, y), Color("8a5a30"), 6.0)
+		DrawKit.line(c, p + Vector2(-90, y), p + Vector2(90, y), INK, 11.0)
+		DrawKit.line(c, p + Vector2(-90, y), p + Vector2(90, y), Color("8a5a30"), 6.0)
 
 
 func _flag(c: Node2D, p: Vector2, on: bool) -> void:
-	c.draw_line(p + Vector2(0, 14), p + Vector2(0, -60), INK, 9.0)
-	c.draw_line(p + Vector2(0, 14), p + Vector2(0, -60), Color("7a4a26"), 5.0)
+	DrawKit.line(c, p + Vector2(0, 14), p + Vector2(0, -60), INK, 9.0)
+	DrawKit.line(c, p + Vector2(0, 14), p + Vector2(0, -60), Color("7a4a26"), 5.0)
 	var top := p + Vector2(0, -60)
 	var wave := sin(_t * 5.0 + p.y) * 4.0
 	var cloth := PackedVector2Array([top, top + Vector2(46, 9 + wave), top + Vector2(0, 28)])
-	c.draw_colored_polygon(cloth, UI.GOLD if on else UI.RED)
-	c.draw_polyline(PackedVector2Array([cloth[0], cloth[1], cloth[2], cloth[0]]), INK, 2.5)
+	DrawKit.poly(c, cloth, UI.GOLD if on else UI.RED)
+	DrawKit.pline(c, PackedVector2Array([cloth[0], cloth[1], cloth[2], cloth[0]]), INK, 2.5)
 
 
 func _label(c: Node2D, at: Vector2, title: String, col: Color) -> void:

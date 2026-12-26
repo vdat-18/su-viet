@@ -3,6 +3,7 @@ extends Control
 ## reached show how they follow from the one before; locked pages show only their date and title.
 ## args.back: route of the Back button (default "explore").
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const Bridge := preload("res://src/core/story_bridge.gd")
 
 var args: Dictionary = {}
@@ -10,7 +11,7 @@ var _scroll: ScrollContainer
 
 
 func _ready() -> void:
-	var body := UI.page(self, Loc.t("sl_title"), str(args.get("back", "explore")))
+	var body := Shell.open(self, Loc.t("sl_title"), str(args.get("back", "explore")))
 	var done := 0
 	var here := ""
 	for ep in Data.episodes:
@@ -18,7 +19,7 @@ func _ready() -> void:
 			done += 1
 		elif here == "" and Data.is_unlocked(ep):
 			here = str(ep["id"])
-	body.add_child(UI.label(Loc.t("sl_progress") % [done, Data.episodes.size()], 24, UI.INK))
+	Shell.stat(body, "done", "star").text = Loc.t("sl_progress") % [done, Data.episodes.size()]
 	_scroll = ScrollContainer.new()
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

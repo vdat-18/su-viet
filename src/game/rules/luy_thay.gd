@@ -229,13 +229,13 @@ func draw_world(c: Node2D) -> void:
 	for sg in segs:
 		var a := float(sg[0])
 		var b := float(sg[1])
-		c.draw_rect(Rect2(wx - HALF - 6.0, a, HALF * 2.0 + 12.0, b - a), Color(0.2, 0.14, 0.08, 0.35))
-		c.draw_rect(Rect2(wx - HALF, a, HALF * 2.0, b - a), EARTH)
-		c.draw_rect(Rect2(wx - HALF * 0.45, a, HALF * 0.9, b - a), EARTH_TOP)
-		c.draw_rect(Rect2(wx - HALF, a, HALF * 2.0, b - a), INK, false, 2.5)
+		DrawKit.rect(c, Rect2(wx - HALF - 6.0, a, HALF * 2.0 + 12.0, b - a), Color(0.2, 0.14, 0.08, 0.35))
+		DrawKit.rect(c, Rect2(wx - HALF, a, HALF * 2.0, b - a), EARTH)
+		DrawKit.rect(c, Rect2(wx - HALF * 0.45, a, HALF * 0.9, b - a), EARTH_TOP)
+		DrawKit.rect(c, Rect2(wx - HALF, a, HALF * 2.0, b - a), INK, false, 2.5)
 		var y := a + 30.0
 		while y < b - 10.0:
-			c.draw_line(Vector2(wx - HALF - 4.0, y), Vector2(wx - HALF - 4.0, y - 22.0), Color("5a3b1e"), 4.0)
+			DrawKit.line(c, Vector2(wx - HALF - 4.0, y), Vector2(wx - HALF - 4.0, y - 22.0), Color("5a3b1e"), 4.0)
 			y += 46.0
 	for i in GATES.size():
 		_draw_gate(c, i)
@@ -247,14 +247,14 @@ func _draw_gate(c: Node2D, i: int) -> void:
 	var col := UI.GREEN if s > 0.5 else (UI.GOLD if s > 0.0 else UI.RED)
 	for sy in [-1.0, 1.0]:
 		var p := gp + Vector2(0.0, sy * GAP * 0.5)
-		c.draw_rect(Rect2(p.x - 14.0, p.y - 16.0, 28.0, 32.0), Color("5a3b1e"))
-		c.draw_rect(Rect2(p.x - 14.0, p.y - 16.0, 28.0, 32.0), INK, false, 2.5)
+		DrawKit.rect(c, Rect2(p.x - 14.0, p.y - 16.0, 28.0, 32.0), Color("5a3b1e"))
+		DrawKit.rect(c, Rect2(p.x - 14.0, p.y - 16.0, 28.0, 32.0), INK, false, 2.5)
 	var k := 0.5 + 0.5 * sin(_t * 3.0)
 	DrawKit.circle_line(c, gp, MEND_R, Color(col, 0.18 + 0.12 * k), 4.0, 40)
 	var bw := 90.0
 	var bp := gp + Vector2(-bw * 0.5, -GAP * 0.5 - 44.0)
-	c.draw_rect(Rect2(bp, Vector2(bw, 12.0)), Color(INK, 0.8))
-	c.draw_rect(Rect2(bp + Vector2(2, 2), Vector2((bw - 4.0) * s, 8.0)), col)
+	DrawKit.rect(c, Rect2(bp, Vector2(bw, 12.0)), Color(INK, 0.8))
+	DrawKit.rect(c, Rect2(bp + Vector2(2, 2), Vector2((bw - 4.0) * s, 8.0)), col)
 	if breached[i]:
 		for j in 5:
 			var q := gp + Vector2(-20.0 + 10.0 * j, -8.0 + 6.0 * float(j % 2))

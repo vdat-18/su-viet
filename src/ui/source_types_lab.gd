@@ -7,11 +7,14 @@ extends Control
 ## Progress (Save): srt_best (best stars), srt_runs (int).
 ## Args: back (scene to return to, default "menu"), seed (int, fixed round for tests), players (1 or 2, hot-seat).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const STL := preload("res://src/core/source_types_lab.gd")
 const PAL := preload("res://src/core/palette.gd")
 
 var args: Dictionary = {}
 var _body: VBoxContainer
+var _pts_lbl: Label
+var _shown_pts := 0
 var _seed := 0
 var _players := 1
 var _phase := "home"
@@ -40,7 +43,8 @@ var _lock_until := 0               ## ms tick: taps that change the page are ign
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("srt__title"), str(args.get("back", "menu")))
+	var content := Shell.open(self, Loc.t("srt__title"), str(args.get("back", "menu")), {
+		"help": Shell.steps([Loc.t("srt__intro"), Loc.t("srt__sort_hint")])})
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -51,6 +55,7 @@ func _ready() -> void:
 	if not STL.playable():
 		_body.add_child(UI.label(Loc.t("srt__empty"), 24, UI.RED))
 		return
+	_pts_lbl = Shell.stat(content, "points", "coin")
 	show_home()
 
 
@@ -71,6 +76,16 @@ func _clear() -> void:
 	for ch in _body.get_children():
 		_body.remove_child(ch)
 		ch.queue_free()
+	_hud()
+
+
+## Every page starts with _clear(), so the points are written there.
+func _hud() -> void:
+	var now := total_points()
+	_pts_lbl.text = Loc.t("srt__res_points") % [now, max_points()]
+	if now > _shown_pts and _phase != "result":
+		Shell.bump(_pts_lbl)
+	_shown_pts = now
 
 
 ## True when the page was built more than ~0.5 s ago: a double tap on a button that rebuilds the page under the same
@@ -200,17 +215,15 @@ func _player() -> int:
 func show_home() -> void:
 	_phase = "home"
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("srt__intro"), 22, UI.INK))
-	vb.add_child(UI.label(Loc.t("srt__rules"), 20, UI.INDIGO))
+	var bins := VBoxContainer.new()
+	bins.add_theme_constant_override("separation", UI.S1)
 	for b in STL.BINS:
-		vb.add_child(UI.label("%s: %s" % [Loc.t("srt__bin_" + b), Loc.t("srt__bind_" + b)], 19, UI.INK))
-	var pl := _btn(Loc.t("srt__players_2") if _players == 2 else Loc.t("srt__players_1"), func(): _toggle_players(), 56)
-	vb.add_child(pl)
-	var go := UI.primary(_btn(Loc.t("srt__start"), func(): if _tap_ok(): start()))
-	vb.add_child(go)
-	vb.add_child(UI.label(Loc.t("srt__note"), 18, Color(UI.INK, 0.7)))
-	_focus.call_deferred(go)
+		bins.add_child(UI.label("%s: %s" % [Loc.t("srt__bin_" + b), Loc.t("srt__bind_" + b)], 19, UI.INK))
+	Shell.intro(_body, {"steps": Shell.steps([Loc.t("srt__intro")]), "body": UI.well(bins), "wide": true,
+		"stars": best_stars() if best_stars() > 0 else -1, "seal": "best" if best_stars() >= 3 else "",
+		"extra": _btn(Loc.t("srt__players_2") if _players == 2 else Loc.t("srt__players_1"), _toggle_players, 56),
+		"note": Loc.t("srt__rules") + "\n" + Loc.t("srt__note"),
+		"start_text": Loc.t("srt__start"), "start": func(): if _tap_ok(): start()})
 
 
 func _toggle_players() -> void:
@@ -559,18 +572,14 @@ func _result() -> void:
 	_phase = "result"
 	var total := total_points()
 	var st := STL.stars(total, max_points())
+	var old := best_stars()
 	var best := _save_result(st)
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("srt__res_h"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("srt__res_points") % [total, max_points()], 28, PAL.text_color("ok"), HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("srt__res_stars") % st, 26, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
+	var stats: Array = []
 	if _players == 2:
 		for p in 2:
-			vb.add_child(UI.label(Loc.t("srt__res_player") % [p + 1, int(_pts[p])], 21, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
-		vb.add_child(UI.label(Loc.t("srt__res_ladder") % _lad_pts, 21, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("srt__res_best") % best, 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
-	var again := UI.primary(_btn(Loc.t("srt__again"), func(): if _tap_ok(): start()))
-	vb.add_child(again)
-	vb.add_child(_btn(Loc.t("srt__to_menu"), func(): show_home()))
-	_focus.call_deferred(again)
+			stats.append(Loc.t("srt__res_player") % [p + 1, int(_pts[p])])
+		stats.append(Loc.t("srt__res_ladder") % _lad_pts)
+	Shell.finish(_body, {"won": st > 0, "head": Loc.t("srt__res_h"), "score": total, "score_fmt": "%d/" + str(max_points()),
+		"stars": st, "new_best": st > old, "best": Loc.t("srt__res_best") % best, "stats": stats, "learn": [Loc.t("srt__lad_lesson")],
+		"buttons": [[Loc.t("srt__to_menu"), show_home, "quiet"], [Loc.t("srt__again"), func(): if _tap_ok(): start(), "primary"]]})

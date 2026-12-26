@@ -167,19 +167,24 @@ const SCENES := {
 }
 const Playtime := preload("res://src/core/playtime.gd")
 const Keymap := preload("res://src/core/keymap.gd")
+const Warmup := preload("res://src/core/warmup.gd")
 
 const Pal := preload("res://src/core/palette.gd")
 const TOAST_MARK := 28.0
 const TOAST_MAX := 3
 const TOAST_MAX_BATTLE := 2  # they hang over the fight
 const TOAST_DROP := 12.0
+const FADE_OUT := 0.10
+const FADE_IN := 0.14
 
 var ui: Control
 var holder: Control
 var fade: ColorRect
 var toast_box: VBoxContainer
 var current: Node = null
-var _busy := false
+var _busy := false        # a screen change is on its way: further ones are ignored until the new screen is in
+var _fade_tw: Tween
+var _opening: Control     # the "opening" card, on top of the fade; made when first needed
 var _toast_w := 600.0
 var _shots: Array = []
 var _frame := 0
@@ -237,7 +242,36 @@ func _ready() -> void:
 	add_child(Playtime.new())
 	add_child(preload("res://src/core/webguard.gd").new())  # pause on tab switch, slow-device hint
 	add_child(preload("res://src/core/voicepack.gd").new())  # web: narration arrives after start
+	if Warmup.staged_here(forced):
+		_boot(start)
+	else:
+		_swap(start, _args_from_cmdline())
+		_tell_page(true)
+
+
+## Web: compile the battle while the loading page still covers the canvas, then show the first screen. The canvas holds
+## the opening card meanwhile, in case the page uncovers it early.
+func _boot(start: String) -> void:
+	_tell_page(false)
+	_busy = true
+	fade.color.a = 1.0
+	_show_opening({"vi": "Đang mở sách…", "en": "Opening the book…"})
+	var primer := Warmup.Primer.new()
+	holder.add_child(primer)  # under the fade
+	await get_tree().process_frame
+	await get_tree().process_frame  # drawn by now
+	primer.queue_free()
+	await Warmup.warm_battle(get_tree())
 	_swap(start, _args_from_cmdline())
+	await _reveal()
+	add_child(Warmup.Idle.new(Warmup.BATTLE + Warmup.LATER))
+	_tell_page(true)
+
+
+## The web page keeps its loading cover until the game says it is ready; false = still preparing (site/web_shell.html).
+func _tell_page(ready: bool) -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("typeof window.__gameReady === 'function' && window.__gameReady(%s)" % ("true" if ready else "false"), true)
 
 
 func _process(_delta: float) -> void:
@@ -283,14 +317,74 @@ func goto(scene: String, args: Dictionary = {}) -> void:
 	if _busy:
 		return
 	_busy = true
-	var tw := create_tween()
-	tw.tween_property(fade, "color:a", 1.0, 0.18)
-	await tw.finished
+	if _fade_tw != null:
+		_fade_tw.kill()
+	if _opening != null:
+		_opening.hide()
+	_fade_tw = create_tween()
+	_fade_tw.tween_property(fade, "color:a", 1.0, FADE_OUT)
+	await _fade_tw.finished
+	if Warmup.is_cold(SCENES.get(scene, SCENES["menu"])):  # the swap will hold the picture still: say so first
+		_show_opening({"vi": "Đang vào trận…", "en": "Entering the battle…"} if scene == "run" else {"vi": "Đang mở…", "en": "Opening…"})
+		await get_tree().process_frame
+		await get_tree().process_frame  # drawn by now
 	_swap(scene, args)
-	var tw2 := create_tween()
-	tw2.tween_property(fade, "color:a", 0.0, 0.22)
-	await tw2.finished
+	await _reveal()
+
+
+## After a swap: take the cover off. The next screen change is free after one frame (taps made while nothing could be
+## seen are dropped); the fade starts a frame later, so the long frame that built the screen does not eat it.
+func _reveal() -> void:
+	await get_tree().process_frame
 	_busy = false
+	await get_tree().process_frame
+	if _busy:
+		return  # already on the way to another screen
+	_fade_tw = create_tween()
+	_fade_tw.tween_property(fade, "color:a", 0.0, FADE_IN)
+	if _opening != null and _opening.visible:
+		_fade_tw.parallel().tween_property(_opening, "modulate:a", 0.0, FADE_IN)
+		_fade_tw.tween_callback(_opening.hide)
+
+
+## A small lacquer plate in the middle of the covered screen: drum, words, fret band.
+func _show_opening(words: Dictionary) -> void:
+	if _opening == null:
+		_opening = CenterContainer.new()
+		_opening.name = "Opening"
+		_opening.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_opening.theme = ui.theme
+		var col := VBoxContainer.new()
+		col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		col.add_theme_constant_override("separation", UI.S3)
+		var row := HBoxContainer.new()
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.alignment = BoxContainer.ALIGNMENT_CENTER
+		row.add_theme_constant_override("separation", UI.S4)
+		var drum := TextureRect.new()
+		drum.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		drum.texture = UI.icon_tex("drum", 44, UI.GOLD)
+		drum.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		row.add_child(drum)
+		var l := UI.label("", UI.T_H2, UI.GOLD_LIGHT, HORIZONTAL_ALIGNMENT_CENTER, false)
+		l.name = "Words"
+		row.add_child(l)
+		col.add_child(row)
+		col.add_child(UI.band("fret", UI.GOLD, 14))
+		var plate := MarginContainer.new()
+		plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		for side in ["left", "right"]:
+			plate.add_theme_constant_override("margin_" + side, UI.S5)
+		for side in ["top", "bottom"]:
+			plate.add_theme_constant_override("margin_" + side, UI.S3)
+		plate.add_child(col)
+		_opening.add_child(UI.lacquer(plate))
+		UI.full(_opening)
+		ui.add_child(_opening)
+		ui.move_child(_opening, fade.get_index() + 1)
+	(_opening.find_child("Words", true, false) as Label).text = Loc.pick(words)
+	_opening.modulate.a = 1.0
+	_opening.show()
 
 
 func _swap(scene: String, args: Dictionary) -> void:

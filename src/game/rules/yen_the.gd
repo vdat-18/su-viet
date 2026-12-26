@@ -154,7 +154,7 @@ func draw_world(c: Node2D) -> void:
 	else:
 		DrawKit.circle_line(c, base, DIG_R, Color(UI.PAPER, 0.3 + 0.3 * pulse), 4.0, 48)
 		if dig > 0.0:
-			c.draw_arc(base, DIG_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * dig / DIG_TIME, 40, UI.GREEN, 8.0)
+			DrawKit.arc(c, base, DIG_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * dig / DIG_TIME, 40, UI.GREEN, 8.0)
 	var f: Font = UI.FONT_STRONG
 	var title := _s("yt_base")
 	var at := base + Vector2(-150, DIG_R + 34)
@@ -163,12 +163,12 @@ func draw_world(c: Node2D) -> void:
 
 
 func _tree(c: Node2D, p: Vector2) -> void:
-	c.draw_line(p + Vector2(0, 18), p + Vector2(0, -4), INK, 8.0)
+	DrawKit.line(c, p + Vector2(0, 18), p + Vector2(0, -4), INK, 8.0)
 	DrawKit.disc(c, p + Vector2(0, -22), 24.0, INK)
 	DrawKit.disc(c, p + Vector2(0, -22), 20.0, Color("2f7a3a"))
 
 
-func draw_overlay(o: Node2D) -> void:
+func draw_near(o: Node2D) -> void:
 	if run.player == null or ditch > 0.0:
 		return
 	var pp: Vector2 = run.player.position
@@ -176,5 +176,5 @@ func draw_overlay(o: Node2D) -> void:
 		var dir: Vector2 = (base - pp).normalized()
 		var b: Vector2 = pp + dir * 78.0
 		var tri := PackedVector2Array([b + dir * 22.0, b + dir.orthogonal() * 13.0, b - dir.orthogonal() * 13.0])
-		o.draw_colored_polygon(tri, Color(UI.GOLD, 0.9))
-		o.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), INK, 2.5)
+		DrawKit.poly(o, tri, Color(UI.GOLD, 0.9))
+		DrawKit.pline(o, PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), INK, 2.5)

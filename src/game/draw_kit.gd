@@ -4,6 +4,7 @@ extends RefCounted
 ## primitives are plain batched quads.
 
 const SIZE := 32
+static var low := false        # the low-effects setting; run.gd keeps it up to date (this file must not need the autoloads)
 static var _dot: ImageTexture
 
 
@@ -24,10 +25,9 @@ static func disc(ci: CanvasItem, p: Vector2, r: float, col: Color) -> void:
 	oval(ci, p, r, r, col)
 
 
+## A primitive like everything below, so discs batch with the lines and rects around them.
 static func oval(ci: CanvasItem, p: Vector2, rx: float, ry: float, col: Color) -> void:
-	var k := SIZE / (SIZE - 2.0)  # the dot has a 1 px clear margin
-	var h := Vector2(rx, ry) * k
-	ci.draw_texture_rect(dot(), Rect2(p - h, h * 2.0), false, col)
+	oval_q(ci, p, rx, ry, col)
 
 
 # ---- textured primitives: lines, rects, ovals, triangles and quads that all use the dot texture, so
@@ -52,15 +52,28 @@ static func _quad(ci: CanvasItem, a: Vector2, b: Vector2, c: Vector2, d: Vector2
 	ci.draw_primitive(_qp, _qc, _qu, dot())
 
 
+static var _um := PackedVector2Array([_MID, _MID, _MID, _MID])
+
+
+## One colour all over: the common case, with less to write.
+static func _flat(ci: CanvasItem, a: Vector2, b: Vector2, c: Vector2, d: Vector2, col: Color) -> void:
+	_qp[0] = a
+	_qp[1] = b
+	_qp[2] = c
+	_qp[3] = d
+	_qc[0] = col
+	ci.draw_primitive(_qp, _qc, _um, _dot if _dot != null else dot())
+
+
 ## Same look as ci.draw_line(a, b, col, width) (butt ends, no antialiasing).
 static func line_q(ci: CanvasItem, a: Vector2, b: Vector2, width: float, col: Color) -> void:
 	var n := (b - a).orthogonal().normalized() * (width * 0.5)
-	_quad(ci, a + n, b + n, b - n, a - n, col, _MID, _MID, _MID, _MID)
+	_flat(ci, a + n, b + n, b - n, a - n, col)
 
 
 ## Same look as a filled ci.draw_rect(r, col).
 static func rect_q(ci: CanvasItem, r: Rect2, col: Color) -> void:
-	_quad(ci, r.position, r.position + Vector2(r.size.x, 0), r.position + r.size, r.position + Vector2(0, r.size.y), col, _MID, _MID, _MID, _MID)
+	_flat(ci, r.position, r.position + Vector2(r.size.x, 0), r.position + r.size, r.position + Vector2(0, r.size.y), col)
 
 
 ## Same look as oval(), as a primitive.
@@ -77,15 +90,110 @@ static func dome_q(ci: CanvasItem, p: Vector2, r: float, col: Color) -> void:
 
 
 static func tri_q(ci: CanvasItem, a: Vector2, b: Vector2, c: Vector2, col: Color) -> void:
-	_quad(ci, a, b, c, c, col, _MID, _MID, _MID, _MID)
+	_flat(ci, a, b, c, c, col)
 
 
 ## A convex four-point polygon (the order goes round its outline).
 static func poly_q(ci: CanvasItem, pts: PackedVector2Array, col: Color) -> void:
 	if pts.size() == 4:
-		_quad(ci, pts[0], pts[1], pts[2], pts[3], col, _MID, _MID, _MID, _MID)
+		_flat(ci, pts[0], pts[1], pts[2], pts[3], col)
 	else:
 		ci.draw_colored_polygon(pts, col)
+
+
+# ---- the same shapes with the argument order of the CanvasItem calls they replace, for rule and overlay code:
+# line = draw_line, rect = draw_rect, poly = draw_colored_polygon, pline = draw_polyline, arc = draw_arc.
+static func line(ci: CanvasItem, a: Vector2, b: Vector2, col: Color, width := 1.0) -> void:
+	line_q(ci, a, b, width, col)
+
+
+static func rect(ci: CanvasItem, r: Rect2, col: Color, filled := true, width := 1.0) -> void:
+	if filled:
+		rect_q(ci, r, col)
+		return
+	var h := Vector2(width, width) * 0.5   # four strips that do not overlap: a see-through frame has even corners
+	var o := Rect2(r.position - h, r.size + h * 2.0)
+	var tall := maxf(0.0, o.size.y - width * 2.0)
+	rect_q(ci, Rect2(o.position, Vector2(o.size.x, width)), col)
+	rect_q(ci, Rect2(o.position.x, o.end.y - width, o.size.x, width), col)
+	rect_q(ci, Rect2(o.position.x, o.position.y + width, width, tall), col)
+	rect_q(ci, Rect2(o.end.x - width, o.position.y + width, width, tall), col)
+
+
+## A filled CONVEX polygon (a fan of quads). For a waving cloth use strip().
+static func poly(ci: CanvasItem, pts: PackedVector2Array, col: Color) -> void:
+	var n := pts.size()
+	var i := 1
+	while i < n - 1:
+		_flat(ci, pts[0], pts[i], pts[i + 1], pts[mini(i + 2, n - 1)], col)
+		i += 2
+
+
+## A filled band: the first half of `pts` runs along one long side, the second half comes back along the other
+## (the way a waving flag is built).
+static func strip(ci: CanvasItem, pts: PackedVector2Array, col: Color) -> void:
+	var n := pts.size() / 2
+	for i in n - 1:
+		_flat(ci, pts[i], pts[i + 1], pts[n * 2 - 2 - i], pts[n * 2 - 1 - i], col)
+
+
+## A line through `pts` with mitred corners; closed when the last point repeats the first. Neighbouring pieces share
+## their edge, so a see-through line has no darker joints.
+static func pline(ci: CanvasItem, pts: PackedVector2Array, col: Color, width := 1.0) -> void:
+	var n := pts.size()
+	if n < 2:
+		return
+	var half := width * 0.5
+	var closed := n > 2 and pts[0].is_equal_approx(pts[n - 1])
+	var before := (pts[n - 1] - pts[n - 2]).orthogonal().normalized() if closed else Vector2.ZERO
+	var after := (pts[1] - pts[0]).orthogonal().normalized()
+	var off := _miter(before, after, half)
+	for i in range(1, n):
+		before = after
+		if i < n - 1:
+			after = (pts[i + 1] - pts[i]).orthogonal().normalized()
+		else:
+			after = (pts[1] - pts[0]).orthogonal().normalized() if closed else Vector2.ZERO
+		var next := _miter(before, after, half)
+		_flat(ci, pts[i - 1] + off, pts[i] + next, pts[i] - next, pts[i - 1] - off, col)
+		off = next
+
+
+static func _miter(a: Vector2, b: Vector2, half: float) -> Vector2:
+	if a == Vector2.ZERO or b == Vector2.ZERO:
+		return (a + b) * half
+	var m := a + b
+	var l := m.length_squared()
+	return m * (2.0 * half / l) if l > 0.6 else m.normalized() * half * 2.5   # a very sharp corner is cut short
+
+
+## Same look as ci.draw_arc(). Whole circles are cheaper with circle_line().
+static func arc(ci: CanvasItem, p: Vector2, r: float, a0: float, a1: float, pts: int, col: Color, width := 1.0) -> void:
+	if width <= 0.0 or a0 == a1:
+		return
+	var n := maxi(1, pts - 1)
+	var u := Vector2.from_angle(a0)
+	for i in n:
+		var v := Vector2.from_angle(lerpf(a0, a1, float(i + 1) / n))
+		_band(ci, p, u, v, r, width, col)
+		u = v
+
+
+static func dashed(ci: CanvasItem, a: Vector2, b: Vector2, col: Color, width: float, dash: float) -> void:
+	var l := a.distance_to(b)
+	if l < 1.0:
+		return
+	var d := (b - a) / l
+	var at := 0.0
+	while at < l:
+		line_q(ci, a + d * at, a + d * minf(at + dash, l), width, col)
+		at += dash * 2.0
+
+
+## A see-through ground shade from `c0` on one side to `c1` on the other (left to right, or top to bottom).
+static func shade(ci: CanvasItem, r: Rect2, c0: Color, c1: Color, down := false) -> void:
+	var q := PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)])
+	ci.draw_primitive(q, PackedColorArray([c0, c0, c1, c1] if down else [c0, c1, c1, c0]), PackedVector2Array())
 
 
 static var _rings := {}
@@ -143,7 +251,7 @@ static func circle_line(ci: CanvasItem, p: Vector2, r: float, col: Color, width:
 	ring(ci, p, outer, outer, (r - half) / outer, col)
 
 
-## A filled triangle as a quad primitive, so it batches with draw_line.
+## A filled triangle without a texture: it batches with draw_line, not with the *_q shapes.
 static func tri(ci: CanvasItem, a: Vector2, b: Vector2, c: Vector2, col: Color) -> void:
 	ci.draw_primitive(PackedVector2Array([a, b, c, c]), PackedColorArray([col]), PackedVector2Array())
 
@@ -165,7 +273,7 @@ static func flash_light(flash: float, calm: bool) -> float:
 
 
 static func lozenge_q(ci: CanvasItem, p: Vector2, r: float, col: Color) -> void:
-	_quad(ci, p + Vector2(0, -r), p + Vector2(r, 0), p + Vector2(0, r), p + Vector2(-r, 0), col, _MID, _MID, _MID, _MID)
+	_flat(ci, p + Vector2(0, -r), p + Vector2(r, 0), p + Vector2(0, r), p + Vector2(-r, 0), col)
 
 
 ## A line with an ink edge of 1.5 on each side.
@@ -216,8 +324,8 @@ static func warn_arc(ci: CanvasItem, p: Vector2, r: float, a0: float, a1: float,
 			var v := Vector2.from_angle(a0 + step * (i + 1))
 			match layer:
 				0:
-					_quad(ci, p + u * inner, p + u * r, p + v * r, p + v * inner, Color(tone, 0.22 * tone.a), _MID, _MID, _MID, _MID)
-					_quad(ci, p + u * inner, p + u * mid, p + v * mid, p + v * inner, Color(tone, 0.34 * tone.a), _MID, _MID, _MID, _MID)
+					_flat(ci, p + u * inner, p + u * r, p + v * r, p + v * inner, Color(tone, 0.22 * tone.a))
+					_flat(ci, p + u * inner, p + u * mid, p + v * mid, p + v * inner, Color(tone, 0.34 * tone.a))
 				1:
 					_band(ci, p, u, v, r, 8.0 if locked else 6.0, Color(INK, 0.8 * tone.a))
 				2:
@@ -232,7 +340,7 @@ static func warn_arc(ci: CanvasItem, p: Vector2, r: float, a0: float, a1: float,
 static func _band(ci: CanvasItem, p: Vector2, u: Vector2, v: Vector2, r: float, width: float, col: Color) -> void:
 	var lo := r - width * 0.5
 	var hi := r + width * 0.5
-	_quad(ci, p + u * lo, p + u * hi, p + v * hi, p + v * lo, col, _MID, _MID, _MID, _MID)
+	_flat(ci, p + u * lo, p + u * hi, p + v * hi, p + v * lo, col)
 
 
 ## Danger lane: a charge or a volley along `dir`. Three chevrons at the far end show which way it comes.
@@ -297,11 +405,18 @@ static func good_ring(ci: CanvasItem, p: Vector2, r: float, tone: Color) -> void
 
 
 ## First child of the unit layer: every ground shadow in one batch, under all the units, so the
-## sprites that follow can batch with each other.
+## sprites that follow can batch with each other. Off under low effects.
 class Shadows extends Node2D:
 	var _sig := PackedFloat32Array()   # what the shadows depend on, as last drawn: a standing crowd is not redrawn
+	static var off := false            # run.gd: true under low effects
+	var _off := false
 
 	func _process(_delta: float) -> void:
+		if off != _off:
+			_off = off
+			queue_redraw()
+		if _off:
+			return
 		var kids := get_parent().get_children()
 		var n := kids.size() * 4
 		var changed := _sig.size() != n
@@ -309,10 +424,9 @@ class Shadows extends Node2D:
 			_sig.resize(n)
 		var i := 0
 		for u in kids:
-			if u != self and u.has_method("draw_shadow"):
+			if u != self and u is Node2D and "fog_alpha" in u:
 				var p: Vector2 = u.position
-				var v := 1.0 if u.visible else 0.0
-				var f: float = float(u.fog_alpha) * u.modulate.a * v
+				var f: float = float(u.fog_alpha) * u.modulate.a if u.visible else 0.0
 				var h: float = float(u.tex_h) if u.tex != null else -1.0
 				if _sig[i] != p.x or _sig[i + 1] != p.y or _sig[i + 2] != f or _sig[i + 3] != h:
 					changed = true
@@ -325,6 +439,8 @@ class Shadows extends Node2D:
 			queue_redraw()
 
 	func _draw() -> void:
+		if _off:
+			return
 		for u in get_parent().get_children():
 			if u != self and u.visible and u.has_method("draw_shadow"):
 				u.draw_shadow(self)

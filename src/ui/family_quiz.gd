@@ -7,6 +7,7 @@ extends Control
 
 const FQ := preload("res://src/core/family_quiz.gd")
 const Pal := preload("res://src/core/palette.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 
 var args: Dictionary = {}
 var _body: VBoxContainer
@@ -23,12 +24,8 @@ const LOCK_SEC := 0.5
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("fam_title"), str(args.get("back", "explore")))
-	_body = VBoxContainer.new()
-	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 10)
-	content.add_child(_body)
+	_body = Shell.open(self, Loc.t("fam_title"), str(args.get("back", "explore")),
+		{"help": Shell.steps([Loc.t("fam_intro"), Loc.t("fam_rules")])})
 	_seed = int(args.get("seed", int(Time.get_ticks_msec()) + randi()))
 	if FQ.pick_questions(Data.quiz, 1, 2).is_empty():
 		_body.add_child(UI.label(Loc.t("fam_empty"), 24, Pal.color("bad")))
@@ -56,9 +53,10 @@ func _scroll() -> VBoxContainer:
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_body.add_child(sc)
 	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 10)
-	sc.add_child(vb)
+	var sheet := UI.panel(vb)
+	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(sheet)
 	return vb
 
 
@@ -83,19 +81,15 @@ func player_name(p: int) -> String:
 
 func show_setup() -> void:
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("fam_intro"), 22, UI.INK))
-	vb.add_child(UI.label(Loc.t("fam_rules"), 21, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("fam_nodiff"), 19, Color(UI.INK, 0.75)))
-	vb.add_child(UI.label(Loc.t("fam_mode_h"), 26, UI.RED))
-	var first: Button = UI.primary(_btn(Loc.t("fam_mode_adult"), func(): start("adult")))
-	vb.add_child(first)
-	vb.add_child(_btn(Loc.t("fam_mode_kids"), func(): start("kids")))
+	var modes := VBoxContainer.new()
+	modes.add_theme_constant_override("separation", UI.S3)
+	modes.add_child(UI.heading(Loc.t("fam_mode_h"), UI.T_H3))
+	modes.add_child(UI.primary(_btn(Loc.t("fam_mode_adult"), func(): start("adult"), 72)))
+	modes.add_child(_btn(Loc.t("fam_mode_kids"), func(): start("kids"), 72))
 	var best := int(Save.get_v("fam_best", 0))
-	if best > 0:
-		vb.add_child(UI.label(Loc.t("fam_end_best") % best, 20, UI.GOLD_TEXT))
-	vb.add_child(UI.label(Loc.t("fam_draft"), 16, Color(UI.INK, 0.7)))
-	_focus.call_deferred(first)
+	Shell.intro(_body, {"steps": Shell.steps([Loc.t("fam_intro"), Loc.t("fam_rules")]), "extra": modes, "wide": true,
+		"best": Loc.t("fam_end_best") % best if best > 0 else "", "seal": "done" if best > 0 else "",
+		"note": Loc.t("fam_nodiff") + "\n" + Loc.t("fam_draft")})
 
 
 func start(mode: String) -> void:
@@ -115,25 +109,26 @@ func _show_handover() -> void:
 	_hint_used = false
 	_answered = false
 	var who := player_name(int(_round[_ti]["player"]))
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("fam_q_num") % [_ti + 1, _round.size()], 22, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("fam_team") % _score, 22, UI.GOLD_TEXT))
-	vb.add_child(UI.label(Loc.t("fam_pass") % who, 34, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("fam_pass_sub") % who, 22, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
-	var go := UI.primary(_btn(Loc.t("fam_ready"), func(): _show_question(""), 72))
-	vb.add_child(go)
-	_focus.call_deferred(go)
+	var where := UI.label(Loc.t("fam_q_num") % [_ti + 1, _round.size()], UI.T_BODY, UI.INDIGO)
+	Shell.intro(_body, {"lead": Loc.t("fam_pass") % who, "steps": [Loc.t("fam_pass_sub") % who], "aside": where,
+		"best": Loc.t("fam_team") % _score, "start_text": Loc.t("fam_ready"), "start": func(): _show_question("")})
+
+
+## The header's readouts: the family's points and which question this is.
+func _hud() -> void:
+	var pts := Shell.stat(_body, "score", "coin")
+	pts.text = Loc.t("fam_team") % _score
+	Shell.stat(_body, "question").text = Loc.t("fam_q_num") % [_ti + 1, _round.size()]
 
 
 func _show_question(feedback: String) -> void:
 	_clear()
 	var turn: Dictionary = _round[_ti]
 	var q: Dictionary = turn["q"]
+	_hud()
 	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("fam_q_num") % [_ti + 1, _round.size()], 20, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("fam_turn") % player_name(int(turn["player"])), 28, UI.RED))
-	vb.add_child(UI.label(Loc.t("fam_team") % _score, 20, UI.GOLD_TEXT))
-	vb.add_child(UI.label(_txt(q["q"]), 26, UI.INK))
+	vb.add_child(UI.badge(Loc.t("fam_turn") % player_name(int(turn["player"])), "indigo" if int(turn["player"]) == 0 else "red"))
+	vb.add_child(UI.heading(_txt(q["q"]), UI.T_H3, UI.INK))
 	var right := FQ.right_slot(turn)
 	var picked := -1
 	if _answered:
@@ -170,15 +165,28 @@ func _show_question(feedback: String) -> void:
 		return
 	var last: Dictionary = _results[_results.size() - 1]
 	if bool(last["ok"]):
-		vb.add_child(UI.label(Loc.t("fam_ok") % FQ.points(true, bool(last["hint"])), 24, Pal.color("ok")))
+		vb.add_child(_verdict("ok", Loc.t("fam_ok") % FQ.points(true, bool(last["hint"]))))
 	else:
 		var cd: Variant = q["choices"][q["answer"]]
-		vb.add_child(UI.label(Loc.t("fam_no") % _txt(cd), 24, Pal.color("bad")))
+		vb.add_child(_verdict("bad", Loc.t("fam_no") % _txt(cd)))
 	vb.add_child(UI.label(_txt(q["explain"]), 21, UI.INK))
 	var is_last := _ti + 1 >= _round.size()
 	var nb := UI.primary(_btn(Loc.t("fam_finish") if is_last else Loc.t("fam_next"), func(): next_turn(), 64))
 	vb.add_child(nb)
 	_focus.call_deferred(nb)
+
+
+## Tick or cross with its sentence.
+func _verdict(kind: String, text: String) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", UI.S3)
+	var m := UI.mark(kind)
+	m.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(m)
+	var l := UI.heading(text, UI.T_H3, Pal.color(kind))
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(l)
+	return row
 
 
 func show_hint() -> void:
@@ -205,6 +213,8 @@ func answer(slot: int) -> void:
 	_score += FQ.points(ok, _hint_used)
 	Sfx.play("win" if ok else "lose")
 	_show_question("")
+	if ok:
+		Shell.bump(Shell.stat(_body, "score", "coin"))
 
 
 func next_turn() -> void:
@@ -227,13 +237,23 @@ func _show_results() -> void:
 	Save.set_v("fam_best", best)
 	Save.set_v("fam_runs", int(Save.get_v("fam_runs", 0)) + 1)
 	Save.save()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("fam_end_title"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("fam_end_team") % [s["score"], s["max"]], 28, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("fam_end_best") % best, 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
+	var stats: Array = []
 	for p in 2:
-		vb.add_child(UI.label(Loc.t("fam_end_player") % [player_name(p), s["correct"][p], s["asked"][p]], 23, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("fam_review_h"), 26, UI.RED))
+		stats.append(Loc.t("fam_end_player") % [player_name(p), s["correct"][p], s["asked"][p]])
+	var misses: Array = s["misses"]
+	if misses.is_empty():
+		stats.append(Loc.t("fam_miss_none"))
+	var learn: Array = []
+	for r in misses:
+		var q: Dictionary = {}
+		for t in _round:
+			if str(t["q"]["id"]) == str(r["qid"]):
+				q = t["q"]
+		learn.append("%s\n[color=#%s]%s[/color]\n%s" % [_safe(q["q"]), UI.GREEN.to_html(false),
+			Loc.t("fam_miss_line") % _safe(q["choices"][q["answer"]]), _safe(q["explain"])])
+	var review := VBoxContainer.new()
+	review.add_theme_constant_override("separation", UI.S2)
+	review.add_child(UI.heading(Loc.t("fam_review_h"), UI.T_H3))
 	for i in _results.size():
 		var r: Dictionary = _results[i]
 		var turn: Dictionary = _round[i]
@@ -242,21 +262,15 @@ func _show_results() -> void:
 		var mark := Loc.t("fam_row_bad")
 		if bool(r["ok"]):
 			mark = Loc.t("fam_row_hint") if bool(r["hint"]) else Loc.t("fam_row_ok")
-		vb.add_child(UI.label(Loc.pick(q["q"]), 18, Color(UI.INK, 0.75)))
-		vb.add_child(UI.label(Loc.t("fam_row") % [i + 1, player_name(int(r["player"])), Loc.pick(q["choices"][ci]), mark], 20, Pal.color("ok") if bool(r["ok"]) else Pal.color("bad")))
-	vb.add_child(UI.label(Loc.t("fam_miss_h"), 26, UI.RED))
-	var misses: Array = s["misses"]
-	if misses.is_empty():
-		vb.add_child(UI.label(Loc.t("fam_miss_none"), 22, Pal.color("ok")))
-	for r in misses:
-		var q: Dictionary = {}
-		for t in _round:
-			if str(t["q"]["id"]) == str(r["qid"]):
-				q = t["q"]
-		vb.add_child(UI.label(Loc.pick(q["q"]), 20, UI.INK))
-		vb.add_child(UI.label(Loc.t("fam_miss_line") % Loc.pick(q["choices"][q["answer"]]), 20, Pal.color("ok")))
-		vb.add_child(UI.label(Loc.pick(q["explain"]), 19, UI.INK))
-	vb.add_child(UI.label(Loc.t("fam_draft"), 16, Color(UI.INK, 0.7)))
-	var again := UI.primary(_btn(Loc.t("fam_again"), func(): start(_mode)))
-	vb.add_child(again)
-	_focus.call_deferred(again)
+		review.add_child(UI.label(Loc.pick(q["q"]), UI.T_CAPTION, UI.INK_SOFT))
+		review.add_child(UI.label(Loc.t("fam_row") % [i + 1, player_name(int(r["player"])), Loc.pick(q["choices"][ci]), mark], 20, Pal.color("ok") if bool(r["ok"]) else Pal.color("bad")))
+	Shell.finish(_body, {"won": int(s["score"]) > 0, "head": Loc.t("fam_end_title"), "score": int(s["score"]),
+		"score_fmt": "%%d / %d" % int(s["max"]), "best": Loc.t("fam_end_best") % best if best > 0 else "",
+		"new_best": int(s["score"]) > prev, "stats": stats, "learn_title": Loc.t("fam_miss_h"), "learn": learn,
+		"body": UI.card(review), "note": Loc.t("fam_draft"),
+		"buttons": [[Loc.t("fam_again"), func(): start(_mode), "primary"]]})
+
+
+## A text from the question bank, for a line with colour markup.
+func _safe(d: Variant) -> String:
+	return Loc.pick(d).replace("[i]", "").replace("[/i]", "").replace("[", "[lb]")

@@ -9,6 +9,8 @@ extends Control
 ## tun_assist (bool, easy mode), tun_help (bool, help already shown).
 ## Args: back (scene to return to, default "explore"), level (int, open that level directly).
 
+const Platform := preload("res://src/core/platform.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 const TN := preload("res://src/core/tunnels_logic.gd")
 
 const C_ROCK := Color("3b2a20")
@@ -191,6 +193,9 @@ var _body: VBoxContainer
 var _board: Board
 var _status: Label
 var _info: Label
+var _air: Label
+var _oil: Label
+var _steps: Label
 var _hud: Label
 var _turn_l: Label
 var _undo_btn: Button
@@ -200,12 +205,7 @@ var _result_shown := false
 
 func _ready() -> void:
 	Sfx.music("story")
-	var content := UI.page(self, Loc.t("tun_title"), str(args.get("back", "explore")))
-	_body = VBoxContainer.new()
-	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 10)
-	content.add_child(_body)
+	_body = Shell.open(self, Loc.t("tun_title"), str(args.get("back", "explore")), {"help": _help_steps(), "keys": Loc.t("tun_keys")})
 	if args.has("level"):
 		open_level(int(args["level"]))
 	else:
@@ -241,74 +241,92 @@ func assist_on() -> bool:
 	return bool(Save.get_v("tun_assist", false))
 
 
-func _scroll_vbox() -> VBoxContainer:
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	sc.add_child(vb)
-	return vb
-
-
 # ---- home ----------------------------------------------------------------------------------------
 
 func _show_home() -> void:
 	_clear()
-	var vb := _scroll_vbox()
-	vb.add_child(UI.label(Loc.t("tun_intro"), 22, UI.INK))
-	vb.add_child(UI.label(Loc.t("tun_fiction"), 18, UI.INDIGO))
 	var n := TN.level_count()
 	if n == 0:
+		Shell.intro(_body, {"steps": [Loc.t("tun_intro")]})
 		return
-	var cleared := 0
-	var total := 0
-	for i in n:
-		var st := stars_of(i)
-		total += st
-		if st >= 1:
-			cleared += 1
-	vb.add_child(UI.label(Loc.t("tun_progress") % [cleared, n, total], 20, UI.INDIGO))
-	if cleared == n:
-		vb.add_child(UI.label(Loc.t("tun_all_done"), 22, UI.GREEN))
+	var list := _list()
 	var ab := UI.button(Loc.t("tun_assist_on") if assist_on() else Loc.t("tun_assist_off"), func(): toggle_assist(), Vector2(0, 60))
 	ab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ab.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	vb.add_child(ab)
-	var first: Button = null
+	list.add_child(UI.selected(ab, assist_on()))
+	var cleared := 0
+	var total := 0
+	var first: Button = null   # the newest open level
 	var last_sector := -1
+	var grid: GridContainer
 	for i in n:
 		var lv: Dictionary = TN.levels()[i]
 		var sec := int(lv.get("sector", 0))
 		if sec != last_sector:
 			last_sector = sec
 			var sd: Variant = TN.sectors()[sec] if sec < TN.sectors().size() else {}
-			vb.add_child(UI.label(Loc.t("tun_sector") % [sec + 1, Loc.pick(sd)], 22, UI.RED))
-		var txt: String
+			list.add_child(UI.heading(Loc.t("tun_sector") % [sec + 1, Loc.pick(sd)], UI.T_H3))
+			grid = _grid(list)
+		var st := stars_of(i)
+		total += st
+		if st >= 1:
+			cleared += 1
+		var played := _map("tun_stars").has(_lid(i))
+		var txt := Shell.lock_line(Loc.t("tun_level_locked") % (i + 1), i == 0 or unlocked(i - 1))
 		if unlocked(i):
-			var st := stars_of(i)
-			var tail := Loc.t("tun_level_stars") % st if _map("tun_stars").has(_lid(i)) else Loc.t("tun_level_new")
-			txt = "%s  (%s)" % [Loc.t("tun_level_btn") % [i + 1, Loc.pick(lv["name"])], tail]
-		else:
-			txt = Loc.t("tun_level_locked") % (i + 1)
-		var b := UI.button(txt, func(): open_level(i), Vector2(0, 60))
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.disabled = not unlocked(i)
-		vb.add_child(b)
-		if first == null and not b.disabled:
+			txt = "%s\n%s" % [Loc.t("tun_level_btn") % [i + 1, Loc.pick(lv["name"])], Loc.t("tun_level_stars") % st if played else Loc.t("tun_level_new")]
+		var b := _pick_button(txt, func(): open_level(i), unlocked(i), not played, st >= 1)
+		grid.add_child(b)
+		if unlocked(i):
 			first = b
-		if unlocked(i) and (i == n - 1 or not unlocked(i + 1)):
-			first = b   # focus the newest open level
-	var cb := UI.button(Loc.t("tun_cards_btn") % [cleared, n], func(): _show_cards(), Vector2(0, 60))
+	var cb := UI.button_icon("book", Loc.t("tun_cards_btn") % [cleared, n], func(): _show_cards(), Vector2(0, 60))
 	cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	vb.add_child(cb)
-	vb.add_child(UI.label(Loc.t("tun_note"), 18, Color(UI.INK, 0.7)))
+	list.add_child(cb)
+	var steps: Array = Shell.steps([Loc.t("tun_intro")]) + [Loc.t("tun_fiction")]
+	if cleared == n:
+		steps.push_front(Loc.t("tun_all_done"))
+	Shell.intro(_body, {"lead": Loc.t("tun_progress") % [cleared, n, total], "steps": steps, "extra": _room(list), "wide": true,
+		"note": Loc.t("tun_note"), "seal": "best" if total >= n * 3 else ("good" if cleared == n else "")})
 	if first:
 		first.grab_focus()
+
+
+## Room for the focus ring and the lower edge of the buttons inside the card's scroller.
+func _room(c: Control) -> MarginContainer:
+	var m := MarginContainer.new()
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		m.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	m.add_child(c)
+	return m
+
+
+func _grid(into: Control) -> GridContainer:
+	var g := GridContainer.new()
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", UI.S3)
+	g.add_theme_constant_override("v_separation", UI.S3)
+	into.add_child(g)
+	return g
+
+
+## One entry of the list: a lock while closed, gold while new, a star once won.
+func _pick_button(text: String, cb: Callable, open: bool, fresh: bool, won: bool) -> Button:
+	var b := UI.button_icon("lock", text, cb, Vector2(280, 76)) if not open else (UI.button_icon("star", text, cb, Vector2(280, 76)) if won
+		else UI.button(text, cb, Vector2(280, 76)))
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.disabled = not open
+	if open and fresh:
+		UI.tone(b, "gold")
+	return b
+
+
+func _list() -> VBoxContainer:
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", UI.S3)
+	list.custom_minimum_size.x = 600  # wide enough for the broad column of the card
+	return list
 
 
 func toggle_assist() -> void:
@@ -319,18 +337,14 @@ func toggle_assist() -> void:
 
 func _show_cards() -> void:
 	_clear()
-	var vb := _scroll_vbox()
-	vb.add_child(UI.label(Loc.t("tun_cards_title"), 28, UI.INDIGO))
-	var any := false
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S3)
 	for i in TN.level_count():
 		if stars_of(i) >= 1:
-			any = true
 			vb.add_child(_fact_panel(TN.levels()[i]["fact"]))
-	if not any:
-		vb.add_child(UI.label(Loc.t("tun_cards_none"), 22, UI.INK))
-	var back := UI.primary(UI.button(Loc.t("tun_back_home"), func(): _show_home(), Vector2(260, 60)))
-	vb.add_child(back)
-	back.grab_focus()
+	var none := vb.get_child_count() == 0
+	Shell.intro(_body, {"lead": Loc.t("tun_cards_title"), "steps": [Loc.t("tun_cards_none")] if none else [], "body": vb,
+		"start_text": Loc.t("tun_back_home"), "start": func(): _show_home()})
 
 
 # ---- play ----------------------------------------------------------------------------------------
@@ -359,15 +373,18 @@ func _start() -> void:
 	_refresh()
 
 
+## The help text carries its own numbers; the card numbers its steps itself.
+func _help_steps() -> Array:
+	var out: Array = []
+	for line: String in Loc.t("tun_help_body").split("\n"):
+		out.append(line.trim_prefix("%d. " % (out.size() + 1)))
+	return out + [Loc.t("tun_legend")]
+
+
 func _show_help(then_start: bool) -> void:
 	_clear()
-	var vb := _scroll_vbox()
-	vb.add_child(UI.label(Loc.t("tun_help_title"), 28, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("tun_help_body"), 21, UI.INK))
-	vb.add_child(UI.label(Loc.t("tun_legend"), 18, Color(UI.INK, 0.75)))
-	var ok := UI.primary(UI.button(Loc.t("tun_help_ok"), func(): _help_done(then_start), Vector2(300, 64)))
-	vb.add_child(ok)
-	ok.grab_focus()
+	Shell.intro(_body, {"lead": Loc.t("tun_help_title"), "steps": _help_steps(), "keys": Loc.t("tun_keys"),
+		"start_text": Loc.t("tun_help_ok"), "start": func(): _help_done(then_start)})
 
 
 func _help_done(then_start: bool) -> void:
@@ -385,7 +402,10 @@ func _help_done(then_start: bool) -> void:
 func _build_play() -> void:
 	_clear()
 	_in_play = true
-	_info = UI.label("", 22, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false)
+	_air = Shell.stat(_body, "air")
+	_oil = Shell.stat(_body, "oil")
+	_steps = Shell.stat(_body, "steps", "clock")
+	_info = UI.heading("", UI.T_H3)
 	_body.add_child(_info)
 	var row := HBoxContainer.new()
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -399,7 +419,7 @@ func _build_play() -> void:
 	sc.custom_minimum_size = Vector2(300, 0)
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	row.add_child(sc)
+	row.add_child(UI.panel(sc))
 	var side := VBoxContainer.new()
 	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	side.add_theme_constant_override("separation", 8)
@@ -419,13 +439,12 @@ func _build_play() -> void:
 	rb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hb.add_child(rb)
-	var hp := UI.button(Loc.t("tun_help_btn"), func(): _show_help(false), Vector2(0, 58))
-	side.add_child(hp)
 	_status = UI.label(Loc.t("tun_status_start"), 19, UI.INK)
 	side.add_child(_status)
-	side.add_child(UI.label(Loc.t("tun_legend"), 16, Color(UI.INK, 0.7)))
-	side.add_child(UI.label(Loc.t("tun_keys"), 16, Color(UI.INK, 0.7)))
-	side.add_child(UI.label(Loc.t("tun_note"), 16, Color(UI.INK, 0.7)))
+	side.add_child(UI.label(Loc.t("tun_legend"), 16, UI.INK_SOFT))
+	if Platform.show_keys():
+		side.add_child(UI.label(Loc.t("tun_keys"), UI.T_MICRO, UI.INK_SOFT))
+	side.add_child(UI.label(Loc.t("tun_note"), 16, UI.INK_SOFT))
 	_board.grab_focus()
 
 
@@ -465,11 +484,14 @@ func _refresh() -> void:
 	var lv: Dictionary = TN.levels()[li]
 	_info.text = "%s · %s" % [Loc.t("tun_level_btn") % [li + 1, Loc.pick(lv["name"])], Loc.pick(TN.sectors()[int(lv.get("sector", 0))])]
 	var air := int(s["air"])
-	var txt := Loc.t("tun_hud_air") % [maxi(0, air), int(s["air_max"])]
-	txt += "\n" + Loc.t("tun_hud_oil") % int(s["oil"])
+	_air.text = Loc.t("tun_hud_air") % [maxi(0, air), int(s["air_max"])]
+	_oil.text = Loc.t("tun_hud_oil") % int(s["oil"])
+	_steps.text = "%d/%d" % [int(s["steps"]), int(s["limit"])]
+	var txt := Loc.t("tun_hud_carry") % [int(s["need_total"]) - int(s["need_left"]), int(s["need_total"]), int(s["bucket"])]
 	if int(s["oil"]) <= 0:
 		txt += "\n" + Loc.t("tun_hud_dark")
-	txt += "\n" + Loc.t("tun_hud_carry") % [int(s["need_total"]) - int(s["need_left"]), int(s["need_total"]), int(s["bucket"])]
+	if air <= 2:   # the red warning beside the board
+		txt += "\n" + _air.text
 	_hud.text = txt
 	_hud.add_theme_color_override("font_color", UI.RED if air <= 2 or int(s["oil"]) <= 0 else UI.INDIGO)
 	var par := int(lv.get("par", 0))
@@ -565,16 +587,13 @@ func _label_text(label: String) -> String:
 
 func _fact_panel(f: Dictionary) -> PanelContainer:
 	var fb := VBoxContainer.new()
-	fb.add_theme_constant_override("separation", 6)
-	fb.add_child(UI.label(Loc.t("tun_fact_title"), 22, UI.INDIGO))
+	fb.add_theme_constant_override("separation", UI.S1)
 	fb.add_child(UI.rich(_label_text(str(f["label"])), 20))
 	fb.add_child(UI.label(Loc.pick(f), 20, UI.INK))
 	if Loc.bilingual:
-		fb.add_child(UI.label(Loc.pick(f, Loc.other()), 17, Color(UI.INK, 0.65)))
-	fb.add_child(UI.label(Loc.t("tun_sources") % "; ".join(PackedStringArray(f["sources"])), 15, Color(UI.INK, 0.7)))
-	var pn := UI.panel(fb)
-	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	return pn
+		fb.add_child(UI.label(Loc.pick(f, Loc.other()), UI.T_CAPTION, UI.INK_SOFT))
+	fb.add_child(UI.label(Loc.t("tun_sources") % "; ".join(PackedStringArray(f["sources"])), UI.T_MICRO, UI.INK_SOFT))
+	return UI.well(fb)
 
 
 func _show_result(st: int) -> void:
@@ -582,31 +601,21 @@ func _show_result(st: int) -> void:
 	_in_play = false
 	_clear()
 	var lv: Dictionary = TN.levels()[li]
-	var vb := _scroll_vbox()
 	var win := TN.won(s)
 	Sfx.play("win" if win else "lose")
-	vb.add_child(UI.label(Loc.t("tun_result_win") if win else Loc.t("tun_result_lose"), 32, UI.GREEN if win else UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	if win:
-		var par := int(lv.get("par", 0))
-		vb.add_child(UI.label(Loc.t("tun_result_stars") % st, 28, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
-		vb.add_child(UI.label(Loc.t("tun_result_steps") % [int(s["steps"]), par, TN.three_star_limit(par)], 19, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
-		vb.add_child(_fact_panel(lv["fact"]))
-	else:
-		var why := "tun_lose_air" if str(s["status"]) == "lost_air" else "tun_lose_time"
-		vb.add_child(UI.label(Loc.t(why), 21, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
-	var hb := HBoxContainer.new()
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 12)
-	vb.add_child(hb)
-	var focus_btn: Button = null
+	var buttons: Array = [[Loc.t("tun_levels"), func(): _show_home(), "quiet"], [Loc.t("tun_retry"), func(): open_level(li), ""]]
 	if win and li + 1 < TN.level_count():
-		var nb := UI.primary(UI.button(Loc.t("tun_next"), func(): open_level(li + 1), Vector2(220, 60)))
-		hb.add_child(nb)
-		focus_btn = nb
-	var rb := UI.button(Loc.t("tun_retry"), func(): open_level(li), Vector2(220, 60))
-	hb.add_child(rb)
-	hb.add_child(UI.button(Loc.t("tun_levels"), func(): _show_home(), Vector2(220, 60)))
-	(focus_btn if focus_btn else rb).grab_focus()
+		buttons.append([Loc.t("tun_next"), func(): open_level(li + 1), "primary"])
+	if not win:
+		Shell.finish(_body, {"won": false, "head": Loc.t("tun_result_lose"),
+			"stats": [Loc.t("tun_lose_air" if str(s["status"]) == "lost_air" else "tun_lose_time")], "buttons": buttons})
+		return
+	var par := int(lv.get("par", 0))
+	var f: Dictionary = lv["fact"]
+	Shell.finish(_body, {"won": true, "head": Loc.t("tun_result_win"), "stars": st,
+		"stats": [Loc.t("tun_result_steps") % [int(s["steps"]), par, TN.three_star_limit(par)]],
+		"learn_title": Loc.t("tun_fact_title"), "learn": [_label_text(str(f["label"])), f],
+		"note": Loc.t("tun_sources") % "; ".join(PackedStringArray(f["sources"])), "buttons": buttons})
 
 
 func _unhandled_key_input(e: InputEvent) -> void:

@@ -9,6 +9,7 @@ extends Control
 ## tv_primer (best primer quiz score), tv_runs (finished sessions).
 ## Args: back (scene to return to, default "explore"), case (case id, tests), mode ("session" | "primer" | ""), seed, n.
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const TV := preload("res://src/core/two_views.gd")
 
 var args: Dictionary = {}
@@ -24,7 +25,11 @@ var step_mistake := false
 var session_points := 0
 var finished := false
 var _seed := 0
+var _page: VBoxContainer
+var _scroller: ScrollContainer
 var _body: VBoxContainer
+var _step_l: Label              # readouts of the header
+var _points_l: Label
 var _step_box: VBoxContainer
 var _opts: Array[Button] = []
 var _next_btn: Button
@@ -39,13 +44,15 @@ var _pq_opts: Array = []
 
 func _ready() -> void:
 	Sfx.music("story")
-	var content := UI.page(self, Loc.t("tv_title"), str(args.get("back", "explore")))
+	_page = Shell.open(self, Loc.t("tv_title"), str(args.get("back", "explore")), {"help": Shell.steps([Loc.t("tv_intro")])})
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	content.add_child(sc)
+	_page.add_child(sc)
+	_scroller = sc
 	_body = VBoxContainer.new()
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL   # a card gets the whole page
 	_body.add_theme_constant_override("separation", 12)
 	sc.add_child(_body)
 	_seed = int(args.get("seed", Time.get_ticks_usec()))
@@ -69,6 +76,21 @@ func _clear() -> void:
 	for ch in _body.get_children():
 		_body.remove_child(ch)
 		ch.queue_free()
+	_scroller.scroll_vertical = 0
+
+
+func _readout(step: String, points: int) -> void:
+	_step_l = Shell.stat(_page, "step")
+	_points_l = Shell.stat(_page, "points", "star", 28)
+	_step_l.text = step
+	_set_points(points)
+
+
+func _set_points(points: int) -> void:
+	var rose := _points_l.text != "" and points > int(_points_l.text)
+	_points_l.text = str(points)
+	if rose:
+		Shell.bump(_points_l)
 
 
 func _done_map() -> Dictionary:
@@ -90,7 +112,7 @@ func _year_text(y: int) -> String:
 func _bi(parent: Control, d: Dictionary, size: int, col: Color) -> void:
 	parent.add_child(UI.label(Loc.pick(d), size, col))
 	if Loc.bilingual:
-		parent.add_child(UI.label(Loc.pick(d, Loc.other()), maxi(size - 3, 16), Color(UI.INK, 0.65)))
+		parent.add_child(UI.label(Loc.pick(d, Loc.other()), maxi(size - 3, 16), UI.INK_SOFT))
 
 
 # ---- home ----------------------------------------------------------------------------------------
@@ -99,23 +121,36 @@ func _show_home() -> void:
 	_clear()
 	mode = ""
 	finished = false
-	_body.add_child(UI.label(Loc.t("tv_intro"), 24, UI.INK))
-	var done := _done_map()
-	var prog := Loc.t("tv_progress") % [TV.points_total(done), TV.points_max(), Loc.t("tv_rank_%d" % TV.rank_index(done))]
-	_body.add_child(UI.label(prog, 20, UI.INDIGO))
 	if TV.topics().is_empty():
-		_body.add_child(UI.label(Loc.t("tv_empty"), 24, UI.RED))
+		Shell.intro(_body, {"steps": [Loc.t("tv_empty")]})
 		return
-	var b1 := UI.primary(_text_btn(Loc.t("tv_session_btn"), func(): start_session(Time.get_ticks_usec(), 5)))
-	_body.add_child(b1)
-	_body.add_child(_text_btn(Loc.t("tv_primer_btn"), func(): show_primer()))
-	_body.add_child(UI.label(Loc.t("tv_cases_head"), 22, UI.INDIGO))
+	var done := _done_map()
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", UI.S3)
+	list.custom_minimum_size.x = 600   # wide enough for the broad column of the card
+	var primer := UI.button_icon("book", Loc.t("tv_primer_btn"), func(): show_primer(), Vector2(0, 64))
+	primer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_child(primer)
+	list.add_child(UI.heading(Loc.t("tv_cases_head"), UI.T_H3))
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", UI.S3)
+	grid.add_theme_constant_override("v_separation", UI.S3)
+	list.add_child(grid)
 	for t in TV.topics():
 		var tid := str(t["id"])
 		var pts := clampi(int(done.get(tid, 0)), 0, TV.POINTS_PER_CASE)
-		_body.add_child(_text_btn(Loc.t("tv_case_btn") % [Loc.pick(t["title"]), pts], func(): start_cases([TV.topic(tid)])))
-	_body.add_child(UI.label(Loc.t("tv_note"), 18, Color(UI.INK, 0.7)))
-	b1.grab_focus()
+		var b := _text_btn(Loc.t("tv_case_btn") % [Loc.pick(t["title"]), pts], func(): start_cases([TV.topic(tid)]))
+		b.custom_minimum_size = Vector2(280, 76)
+		grid.add_child(b if done.has(tid) else UI.tone(b, "gold"))
+	var room := MarginContainer.new()   # for the focus ring and the lower edge of the buttons
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	room.add_child(list)
+	Shell.intro(_body, {"lead": Loc.t("tv_progress") % [TV.points_total(done), TV.points_max(), Loc.t("tv_rank_%d" % TV.rank_index(done))],
+		"steps": Shell.steps([Loc.t("tv_intro")]), "extra": room, "wide": true, "note": Loc.t("tv_note"),
+		"seal": "best" if TV.points_total(done) >= TV.points_max() else "",
+		"start_text": Loc.t("tv_session_btn"), "start": func(): start_session(Time.get_ticks_usec(), 5)})
 
 
 # ---- primer --------------------------------------------------------------------------------------
@@ -138,6 +173,7 @@ func _primer_card() -> void:
 		_body.add_child(UI.label(Loc.t("tv_empty"), 24, UI.RED))
 		return
 	var c: Dictionary = cards[_pcard]
+	_readout("%d/%d" % [_pcard + 1, cards.size()], 0)
 	_body.add_child(UI.label(Loc.t("tv_primer_title") % [_pcard + 1, cards.size()], 22, UI.INDIGO))
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 8)
@@ -169,7 +205,7 @@ func _primer_quiz() -> void:
 	_clear()
 	var quiz: Array = TV.primer_quiz()
 	var q: Dictionary = quiz[_pq]
-	_body.add_child(UI.label(Loc.t("tv_primer_q") % [_pq + 1, quiz.size()], 22, UI.INDIGO))
+	_readout(Loc.t("tv_primer_q") % [_pq + 1, quiz.size()], _pscore)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 8)
 	_bi(vb, q["q"], 26, UI.RED)
@@ -195,6 +231,7 @@ func primer_choose(n: int) -> bool:
 	var ok: bool = _pq_opts[n]["ok"]
 	if ok:
 		_pscore += 1
+		_set_points(_pscore)
 	Sfx.play("good" if ok else "bad")
 	_mark_opts(_pq_opts, n)
 	phase = "fb"
@@ -227,17 +264,10 @@ func _primer_done() -> void:
 	Save.save()
 	_clear()
 	Sfx.play("win" if _pscore * 2 >= total else "lose")
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 10)
-	vb.add_child(UI.label(Loc.t("tv_primer_done") % [_pscore, total], 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("tv_closing"), 21, UI.INK))
-	var pn := UI.panel(vb)
-	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_child(pn)
-	var b := UI.primary(_text_btn(Loc.t("tv_session_btn"), func(): start_session(Time.get_ticks_usec(), 5)))
-	_body.add_child(b)
-	_body.add_child(_text_btn(Loc.t("tv_home"), func(): _show_home()))
-	b.grab_focus()
+	Shell.finish(_body, {"won": _pscore * 2 >= total, "head": Loc.t("tv_primer_done") % [_pscore, total], "stars": _pscore, "stars_total": total,
+		"stats": [Loc.t("tv_closing")],
+		"buttons": [[Loc.t("tv_home"), func(): _show_home(), "quiet"],
+			[Loc.t("tv_session_btn"), func(): start_session(Time.get_ticks_usec(), 5), "primary"]]})
 
 
 # ---- sessions ------------------------------------------------------------------------------------
@@ -268,16 +298,15 @@ func _open_case() -> void:
 	case_points = 0
 	step_mistake = false
 	_clear()
-	var head := HBoxContainer.new()
-	_body.add_child(head)
-	var l1 := UI.label(Loc.t("tv_case_head") % [ci + 1, cases.size()], 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
-	l1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(l1)
-	head.add_child(UI.label(Loc.pick(cur["era"]), 20, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT, false))
-	_body.add_child(UI.label(Loc.pick(cur["title"]), 32, UI.RED))
+	_readout(Loc.t("tv_case_head") % [ci + 1, cases.size()], session_points)
+	var head := VBoxContainer.new()
+	head.add_theme_constant_override("separation", UI.S1)
+	head.add_child(UI.label(Loc.pick(cur["era"]), 20, UI.GOLD_TEXT))
+	head.add_child(UI.heading(Loc.pick(cur["title"])))
 	if Loc.bilingual:
-		_body.add_child(UI.label(Loc.pick(cur["title"], Loc.other()), 20, Color(UI.INK, 0.65)))
-	_bi(_body, cur["question"], 21, UI.INK)
+		head.add_child(UI.label(Loc.pick(cur["title"], Loc.other()), 20, UI.INK_SOFT))
+	_bi(head, cur["question"], 21, UI.INK)
+	_body.add_child(UI.card(head, "gold"))
 	for a in cur["accounts"]:
 		_body.add_child(_account_panel(a))
 	_step_box = VBoxContainer.new()
@@ -292,16 +321,16 @@ func _account_panel(a: Dictionary) -> Control:
 	var letter := str(a["id"]).to_upper()
 	vb.add_child(UI.label("%s. %s" % [letter, Loc.pick(a["source"])], 23, UI.INDIGO))
 	vb.add_child(UI.label(Loc.t("tv_kind_" + str(a["kind"])), 18, UI.GOLD_TEXT))
-	vb.add_child(UI.label(Loc.t("tv_acc_by") % Loc.pick(a["author"]), 18, Color(UI.INK, 0.8)))
+	vb.add_child(UI.label(Loc.t("tv_acc_by") % Loc.pick(a["author"]), 18, UI.INK_SOFT))
 	var y := int(a.get("year", 0))
 	if y == 0:
-		vb.add_child(UI.label(Loc.t("tv_acc_undated"), 18, Color(UI.INK, 0.8)))
+		vb.add_child(UI.label(Loc.t("tv_acc_undated"), 18, UI.INK_SOFT))
 	else:
 		var line := Loc.t("tv_acc_written") % _year_text(y)
 		var g := TV.gap(cur, a)
 		if g >= 0:
 			line += " · " + Loc.t("tv_acc_gap") % g + " (" + Loc.t("tv_gap_" + TV.gap_band(g)) + ")"
-		vb.add_child(UI.label(line, 18, Color(UI.INK, 0.8)))
+		vb.add_child(UI.label(line, 18, UI.INK_SOFT))
 	_bi(vb, a["says"], 21, UI.INK)
 	var pn := UI.panel(vb)
 	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -361,6 +390,7 @@ func choose(n: int) -> bool:
 	var ok: bool = opts[n]["ok"]
 	if ok:
 		case_points += 1
+		_set_points(session_points + case_points)
 	Sfx.play("good" if ok else "bad")
 	_mark_opts(opts, n)
 	phase = "fb"
@@ -425,8 +455,8 @@ func _show_reveal() -> void:
 	var names: Array = []
 	for s in cur["sources"]:
 		names.append(str(s))
-	vb.add_child(UI.label(Loc.t("tv_sources") % ", ".join(names), 17, Color(UI.INK, 0.7)))
-	vb.add_child(UI.label(Loc.t("tv_review") % Loc.pick(cur["review"]), 17, Color(UI.INK, 0.7)))
+	vb.add_child(UI.label(Loc.t("tv_sources") % ", ".join(names), 17, UI.INK_SOFT))
+	vb.add_child(UI.label(Loc.t("tv_review") % Loc.pick(cur["review"]), 17, UI.INK_SOFT))
 	vb.add_child(UI.label(Loc.t("tv_points") % case_points, 22, UI.GOLD_TEXT))
 	var pn := UI.panel(vb)
 	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -446,25 +476,18 @@ func _show_results() -> void:
 	_clear()
 	var mx := cases.size() * TV.POINTS_PER_CASE
 	Sfx.play("win" if session_points * 2 >= mx else "lose")
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 10)
-	vb.add_child(UI.label(Loc.t("tv_result") % [session_points, mx], 34, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
 	var perfect := session_points == mx
-	vb.add_child(UI.label(Loc.t("tv_all_clean") if perfect else Loc.t("tv_some_missed"), 22, UI.GREEN if perfect else UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
 	var done := _done_map()
-	vb.add_child(UI.label(Loc.t("tv_progress") % [TV.points_total(done), TV.points_max(), Loc.t("tv_rank_%d" % TV.rank_index(done))], 20, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("tv_closing"), 20, UI.INK))
-	var pn := UI.panel(vb)
-	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_child(pn)
-	var hb := HBoxContainer.new()
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 12)
-	_body.add_child(hb)
-	var again := UI.primary(UI.button(Loc.t("tv_again"), func(): start_session(Time.get_ticks_usec(), 5), Vector2(240, 60)))
-	hb.add_child(again)
-	hb.add_child(UI.button(Loc.t("tv_home"), func(): _show_home(), Vector2(240, 60)))
-	again.grab_focus()
+	var learn: Array = []
+	for t: Dictionary in cases:   # how each case is judged, with its truth label
+		learn.append("%s\n%s" % [Loc.pick(t["title"]).replace("[", "[lb]"), _label_badge(str(t["label"]))])
+	Shell.finish(_body, {"won": session_points * 2 >= mx, "head": Loc.t("tv_result") % [session_points, mx],
+		"stars": session_points if cases.size() == 1 else -1, "stars_total": TV.POINTS_PER_CASE,
+		"score": -1 if cases.size() == 1 else session_points, "seal": Shell.tier(session_points * 2 >= mx, false, session_points, mx),
+		"stats": [Loc.t("tv_all_clean") if perfect else Loc.t("tv_some_missed"),
+			Loc.t("tv_progress") % [TV.points_total(done), TV.points_max(), Loc.t("tv_rank_%d" % TV.rank_index(done))], Loc.t("tv_closing")],
+		"learn": learn, "buttons": [[Loc.t("tv_home"), func(): _show_home(), "quiet"],
+			[Loc.t("tv_again"), func(): start_session(Time.get_ticks_usec(), 5), "primary"]]})
 
 
 func _unhandled_key_input(e: InputEvent) -> void:

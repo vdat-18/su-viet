@@ -1,7 +1,8 @@
 extends Node
-## Procedural period music. No audio files: every loop is synthesised once, in code, into a
-## 16-bit mono AudioStreamWAV (no threads, no AudioStreamGenerator callbacks, so it is web-safe
-## and costs nothing per frame while playing). Pentatonic modes evoke the Vietnamese sound world:
+## Procedural period music. Every loop is written as code (mood table + synthesis below) and rendered ahead of
+## time by tools/bake_music.gd to assets/audio/loop_<mood>.res; the game loads those files. Synthesis on the main
+## thread (0.2-0.75 s a loop on the web) is only the fallback for a missing or outdated file: run the tool again
+## after changing the table or the synthesis. Pentatonic modes evoke the Vietnamese sound world:
 ## bronze-drum rhythm (ancient), sparse flute + zither (Ly-Tran), fast pulse (resistance), calm (modern).
 ##
 ## API (add as an autoload named Music, or let Sfx.music() forward to it, see sfx.gd):
@@ -13,6 +14,9 @@ extends Node
 ## Reads Save "music" (0..1) and optional Save "mute"; ignores low_fx / reduce-motion on purpose.
 
 const SR := 12000
+## The loop's first sample is repeated after loop_end, because the mixer reads one sample past it at the join (a
+## click otherwise). Keep it at one: browsers play the whole buffer and start over, so a longer tail would be heard.
+const TAIL := 1
 const FADE := 1.3          # seconds to cross-fade
 const MASTER := 0.6        # same scaling as Sfx music volume
 const SC_MAJ: Array[int] = [0, 2, 4, 7, 9]
@@ -75,8 +79,11 @@ func refresh_volume() -> void:
 		_start_current()
 
 
-## Build loops in the background, one per frame (a hitch of at most one loop build, see report), so play() is instant later.
+## Load loops ahead of time, one per frame, so play() is instant later. Does nothing while the music is off:
+## play() loads what it needs when the volume comes back.
 func prewarm(moods: Array) -> void:
+	if _vol() <= 0.0:
+		return
 	for m in moods:
 		if _specs().has(m) and not _cache.has(m) and not _warm.has(m):
 			_warm.append(m)
@@ -103,12 +110,31 @@ func mood_for_episode(ep_id: String) -> String:
 	return "resist"
 
 
-## Build (and cache) the loop for a mood. Public so tests can time it.
+func loop_path(mood: String) -> String:
+	return "res://assets/audio/loop_%s.res" % mood
+
+
+## Identifies the notes a file was baked from; an edited mood table no longer matches it.
+func _stamp(mood: String) -> int:
+	return var_to_str([SR, TAIL, _specs()[mood]]).hash()
+
+
+func _load_loop(mood: String) -> AudioStreamWAV:
+	var path := loop_path(mood)
+	if not ResourceLoader.exists(path):
+		return null
+	var w := load(path) as AudioStreamWAV
+	return w if w != null and int(w.get_meta("stamp", 0)) == _stamp(mood) else null
+
+
+## Load (or, without a baked file, synthesise) and cache the loop for a mood. Public so tests can time it.
 func build_stream(mood: String) -> AudioStreamWAV:
 	if _cache.has(mood):
 		return _cache[mood]
 	var t0 := Time.get_ticks_usec()
-	var s := _synth(_specs()[mood] as Dictionary, mood)
+	var s := _load_loop(mood)
+	if s == null:
+		s = _synth(_specs()[mood] as Dictionary, mood)
 	_last_build_ms = (Time.get_ticks_usec() - t0) / 1000.0
 	_cache[mood] = s
 	return s
@@ -154,7 +180,10 @@ func _start_current() -> void:
 
 func _process(delta: float) -> void:
 	if not _warm.is_empty():
-		build_stream(str(_warm.pop_front()))
+		var s := build_stream(str(_warm.pop_front()))
+		# browsers play music as registered samples; doing that here spares the first play() 25-90 ms
+		if OS.has_feature("web") and not AudioServer.is_stream_registered_as_sample(s):
+			AudioServer.register_stream_as_sample(s)
 	var vol := _vol()
 	var step := delta / maxf(Engine.time_scale, 0.01) / FADE
 	for i in _players.size():
@@ -275,9 +304,9 @@ func _synth(spec: Dictionary, mood: String) -> AudioStreamWAV:
 		peak = maxf(peak, absf(buf[i]))
 	var k := 0.82 / peak
 	var bytes := PackedByteArray()
-	bytes.resize(n * 2)
-	for i in n:
-		bytes.encode_s16(i * 2, int(clampf(buf[i] * k, -1.0, 1.0) * 32000.0))
+	bytes.resize((n + TAIL) * 2)
+	for i in n + TAIL:
+		bytes.encode_s16(i * 2, int(clampf(buf[i % n] * k, -1.0, 1.0) * 32000.0))
 	var w := AudioStreamWAV.new()
 	w.format = AudioStreamWAV.FORMAT_16_BITS
 	w.mix_rate = SR

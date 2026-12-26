@@ -4,6 +4,7 @@ extends Control
 ## one-question "which kế is this?" check. Data: src/data/tactics_codex.json (AI draft, check:true).
 ## Args: back (scene to return to, default "menu"), item (item id to open), quiz (true = start the quiz).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const DATA_PATH := "res://src/data/tactics_codex.json"
 const QUIZ_LEN := 6
 
@@ -25,24 +26,29 @@ var _answered := false
 var _single := false             # one-question check opened from an item
 var _feedback: Label
 var _next_btn: Button
+var _page: VBoxContainer
+var _columns: Control            # list and detail; steps aside for the end card
+var _end: Control                # the end card while it shows
 
 
 func _ready() -> void:
 	load_data()
 	_rng.randomize()
-	var content := UI.page(self, Loc.t("tc_title"), str(args.get("back", "menu")))
+	var content := Shell.open(self, Loc.t("tc_title"), str(args.get("back", "menu")))
+	_page = content
 	content.add_theme_constant_override("separation", 8)
 	var hb := HBoxContainer.new()
 	hb.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	hb.add_theme_constant_override("separation", 16)
 	content.add_child(hb)
+	_columns = hb
 	var lp := PanelContainer.new()
 	lp.custom_minimum_size = Vector2(380, 0)
 	hb.add_child(lp)
 	var lv := VBoxContainer.new()
 	lv.add_theme_constant_override("separation", 6)
 	lp.add_child(lv)
-	lv.add_child(UI.button(Loc.t("tc_quiz_all"), func(): start_quiz(), Vector2(0, 52)))
+	lv.add_child(UI.button(Loc.t("tc_quiz_all"), func(): start_quiz(), Vector2(0, 56)))
 	var ls := ScrollContainer.new()
 	ls.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	ls.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -51,7 +57,7 @@ func _ready() -> void:
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_list.add_theme_constant_override("separation", 6)
 	ls.add_child(_list)
-	lv.add_child(UI.label(Loc.t("tc_count") % _items.size(), 17, Color(UI.INK, 0.7), HORIZONTAL_ALIGNMENT_CENTER))
+	lv.add_child(UI.label(Loc.t("tc_count") % _items.size(), 17, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER))
 	var rp := PanelContainer.new()
 	rp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.add_child(rp)
@@ -230,7 +236,7 @@ func _build_list() -> void:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.toggle_mode = true
 		b.button_group = grp
-		b.custom_minimum_size = Vector2(0, 50)
+		b.custom_minimum_size = Vector2(0, 56)
 		b.add_theme_font_size_override("font_size", UI.fs(21))
 		b.pressed.connect(func():
 			Sfx.play("click")
@@ -240,6 +246,11 @@ func _build_list() -> void:
 
 
 func _clear_detail() -> void:
+	if _end != null:
+		_page.remove_child(_end)
+		_end.queue_free()
+		_end = null
+	_columns.show()
 	for ch in _detail.get_children():
 		_detail.remove_child(ch)
 		ch.queue_free()
@@ -266,12 +277,12 @@ func show_item(id: String) -> void:
 		(_btns[id] as Button).button_pressed = true
 	_detail.add_child(_wrapped(Loc.pick(it["name"]), 34, UI.RED))
 	if Loc.lang == "en" or Loc.bilingual:
-		_detail.add_child(_wrapped(Loc.pick(it["name"], Loc.other()), 22, Color(UI.INK, 0.75)))
+		_detail.add_child(_wrapped(Loc.pick(it["name"], Loc.other()), 22, UI.INK_SOFT))
 	_detail.add_child(_heading("tc_h_def"))
 	_detail.add_child(_wrapped(Loc.both(it["def"]).replace("[i]", "").replace("[/i]", ""), 24))
 	if it.has("gloss"):
 		var gid := str(it["gloss"])
-		_detail.add_child(UI.button(Loc.t("tc_gloss"), func(): Fx.goto("glossary", {"back": "tactics_codex", "term": gid}), Vector2(300, 46)))
+		_detail.add_child(UI.button(Loc.t("tc_gloss"), func(): Fx.goto("glossary", {"back": "tactics_codex", "term": gid}), Vector2(300, 56)))
 	_detail.add_child(_heading("tc_h_uses"))
 	for u in it.get("uses", []):
 		_add_use(u)
@@ -280,12 +291,12 @@ func show_item(id: String) -> void:
 	_detail.add_child(_wrapped("%s  |  %s" % [Loc.pick(ex["year"]), _ep_title(str(ex["ep"]))], 20, UI.GREEN))
 	_detail.add_child(_wrapped(Loc.pick(ex["text"]), 22))
 	if it.has("caveat"):
-		_detail.add_child(_wrapped(Loc.t("tc_caveat") + " " + Loc.pick(it["caveat"]), 18, Color(UI.INK, 0.75)))
+		_detail.add_child(_wrapped(Loc.t("tc_caveat") + " " + Loc.pick(it["caveat"]), 18, UI.INK_SOFT))
 	if bool(it.get("same_idea", false)) and not _same.is_empty():
 		_add_same_idea()
-	_detail.add_child(UI.button(Loc.t("tc_try"), func(): start_quiz([id]), Vector2(300, 52)))
+	_detail.add_child(UI.button(Loc.t("tc_try"), func(): start_quiz([id]), Vector2(300, 56)))
 	if it.get("check", false):
-		_detail.add_child(_wrapped(Loc.t("tc_draft"), 16, Color(UI.INK, 0.6)))
+		_detail.add_child(_wrapped(Loc.t("tc_draft"), 16, UI.INK_SOFT))
 
 
 func _ep_title(ep_id: String) -> String:
@@ -318,19 +329,19 @@ func _add_use(u: Dictionary) -> void:
 	var ep: Dictionary = Data.episode(ep_id)
 	if not ep.is_empty():
 		if Data.is_unlocked(ep):
-			row.add_child(UI.button(Loc.t("tc_open_ep"), func(): Fx.goto("story", {"episode": ep_id, "beats": "intro", "then": "run"}), Vector2(240, 44)))
+			row.add_child(UI.button(Loc.t("tc_open_ep"), func(): Fx.goto("story", {"episode": ep_id, "beats": "intro", "then": "run"}), Vector2(240, 56)))
 		else:
-			row.add_child(_wrapped(Loc.t("tc_locked"), 17, Color(UI.INK, 0.6)))
+			row.add_child(_wrapped(Loc.t("tc_locked"), 17, UI.INK_SOFT))
 
 
 func _add_same_idea() -> void:
 	_detail.add_child(_heading("tc_h_same"))
 	_detail.add_child(_wrapped(Loc.pick(_same["title"]), 22, UI.RED))
 	_detail.add_child(_wrapped(Loc.pick(_same["text"]), 21))
-	_detail.add_child(_wrapped(Loc.t("tc_caveat") + " " + Loc.pick(_same["caveat"]), 18, Color(UI.INK, 0.75)))
+	_detail.add_child(_wrapped(Loc.t("tc_caveat") + " " + Loc.pick(_same["caveat"]), 18, UI.INK_SOFT))
 	var a := str(_same["a"])
 	var b := str(_same["b"])
-	_detail.add_child(UI.button(Loc.t("tc_compare"), func(): Fx.goto("compare", {"back": "tactics_codex", "a": a, "b": b}), Vector2(360, 46)))
+	_detail.add_child(UI.button(Loc.t("tc_compare"), func(): Fx.goto("compare", {"back": "tactics_codex", "a": a, "b": b}), Vector2(360, 56)))
 
 
 # ---------- quiz ----------
@@ -350,21 +361,21 @@ func _show_question() -> void:
 	var q := question_for(str(_quiz[_qi]))
 	_detail.add_child(UI.label(Loc.t("tc_quiz_title"), 28, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false))
 	if not _single:
-		_detail.add_child(UI.label(Loc.t("tc_q_of") % [_qi + 1, _quiz.size()], 18, Color(UI.INK, 0.7), HORIZONTAL_ALIGNMENT_LEFT, false))
+		_detail.add_child(UI.label(Loc.t("tc_q_of") % [_qi + 1, _quiz.size()], 18, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_LEFT, false))
 	_detail.add_child(_wrapped(Loc.pick(q["clue"]), 25))
 	_detail.add_child(_wrapped(Loc.t("tc_which"), 22, UI.RED))
 	for c in q["choices"]:
 		var cid := str(c)
-		var b := UI.button(Loc.pick(item(cid)["name"]), func(): _answer(cid), Vector2(0, 52))
+		var b := UI.button(Loc.pick(item(cid)["name"]), func(): _answer(cid), Vector2(0, 56))
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_detail.add_child(b)
 	_feedback = UI.label("", 21, UI.GREEN)
 	_feedback.custom_minimum_size = Vector2(520, 0)
 	_detail.add_child(_feedback)
-	_next_btn = UI.button(Loc.t("tc_finish") if _qi == _quiz.size() - 1 else Loc.t("tc_next"), _on_next, Vector2(0, 52))
+	_next_btn = UI.button(Loc.t("tc_finish") if _qi == _quiz.size() - 1 else Loc.t("tc_next"), _on_next, Vector2(0, 56))
 	_next_btn.visible = false
 	_detail.add_child(_next_btn)
-	_detail.add_child(UI.button(Loc.t("tc_to_list"), func(): show_item(_cur if _by_id.has(_cur) else str(_items[0]["id"])), Vector2(0, 46)))
+	_detail.add_child(UI.button(Loc.t("tc_to_list"), func(): show_item(_cur if _by_id.has(_cur) else str(_items[0]["id"])), Vector2(0, 56)))
 
 
 ## Returns true when the pick was right. Ignored after the first answer of a question.
@@ -393,9 +404,19 @@ func _on_next() -> void:
 
 func _show_score() -> void:
 	_clear_detail()
-	_detail.add_child(UI.label(Loc.t("tc_quiz_title"), 28, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false))
-	_detail.add_child(UI.label(Loc.t("tc_score") % [_score, _quiz.size()], 26, UI.GREEN, HORIZONTAL_ALIGNMENT_LEFT, false))
-	if not _single:
-		_detail.add_child(UI.button(Loc.t("tc_again"), func(): start_quiz(), Vector2(0, 52)))
 	var last := str(_quiz[0]) if _single else (_cur if _by_id.has(_cur) else str(_items[0]["id"]))
-	_detail.add_child(UI.button(Loc.t("tc_to_list"), func(): show_item(last), Vector2(0, 46)))
+	var learn: Array = []
+	for id: String in _quiz:
+		var it := item(id)
+		var line := {}
+		for lang: String in ["vi", "en"]:
+			line[lang] = "%s: %s" % [Loc.pick(it["name"], lang), Loc.pick(it["def"], lang)]
+		learn.append(line)
+	var buttons: Array = [[Loc.t("tc_to_list"), func(): show_item(last), "quiet"]]
+	if not _single:
+		buttons.append([Loc.t("tc_again"), func(): start_quiz(), "primary"])
+	_columns.hide()
+	Shell.finish(_page, {"won": _score > 0, "head": Loc.t("tc_score") % [_score, _quiz.size()], "stars": _score, "stars_total": _quiz.size(),
+		"seal": "done" if _single else Shell.tier(_score > 0, false, _score, _quiz.size()), "learn": learn, "note": Loc.t("tc_draft"),
+		"buttons": buttons})
+	_end = _page.get_child(-1)

@@ -314,15 +314,15 @@ func _draw() -> void:
 	match id:
 		"cart":
 			DrawKit.circle_line(self, goal, 30.0, UI.GOLD, 3.0, 24)
-			draw_line(goal + Vector2(0, 8), goal + Vector2(0, -44), ink, 4.0)
-			DrawKit.tri(self, goal + Vector2(2, -44), goal + Vector2(34, -34), goal + Vector2(2, -24), UI.GOLD)
+			DrawKit.line(self, goal + Vector2(0, 8), goal + Vector2(0, -44), ink, 4.0)
+			DrawKit.tri_q(self, goal + Vector2(2, -44), goal + Vector2(34, -34), goal + Vector2(2, -24), UI.GOLD)
 			_draw_cart()
 		"free":
 			DrawKit.circle_line(self, pos, FREE_R, Color(UI.GOLD, 0.8), 3.0, 32)
 			DrawKit.disc(self, pos, FREE_R * clampf(hold / FREE_HOLD, 0.0, 1.0), Color(UI.GREEN, 0.3))
-			draw_rect(Rect2(pos + Vector2(-9, -6), Vector2(18, 20)), UI.INDIGO)
+			DrawKit.rect(self, Rect2(pos + Vector2(-9, -6), Vector2(18, 20)), UI.INDIGO)
 			DrawKit.disc(self, pos + Vector2(0, -13), 7.0, Color(0.93, 0.78, 0.6))
-			DrawKit.tri(self, pos + Vector2(-14, -15), pos + Vector2(14, -15), pos + Vector2(0, -29), Color(0.93, 0.84, 0.6))
+			DrawKit.tri_q(self, pos + Vector2(-14, -15), pos + Vector2(14, -15), pos + Vector2(0, -29), Color(0.93, 0.84, 0.6))
 		"flank":
 			DrawKit.disc(self, pos.clamp(Vector2(40, 40), Vector2(run.WW - 40, run.WH - 40)), 22.0, Color(UI.RED, 0.85))
 	_draw_label(pos.clamp(Vector2(160, 110), Vector2(run.WW - 160, run.WH - 40)))
@@ -333,15 +333,15 @@ func _draw() -> void:
 func _draw_cart() -> void:
 	var wood := Color(0.55, 0.34, 0.17)
 	if _water:
-		draw_rect(Rect2(pos + Vector2(-28, -8), Vector2(56, 22)), wood)
+		DrawKit.rect(self, Rect2(pos + Vector2(-28, -8), Vector2(56, 22)), wood)
 		for x in [-18.0, 18.0]:
-			draw_line(pos + Vector2(x - 14, 18), pos + Vector2(x + 14, 18), UI.INK, 5.0)
+			DrawKit.line(self, pos + Vector2(x - 14, 18), pos + Vector2(x + 14, 18), UI.INK, 5.0)
 	else:
 		for x in [-32.0, 32.0]:
-			draw_rect(Rect2(pos + Vector2(x - 7, -6), Vector2(14, 20)), UI.INDIGO)
+			DrawKit.rect(self, Rect2(pos + Vector2(x - 7, -6), Vector2(14, 20)), UI.INDIGO)
 			DrawKit.disc(self, pos + Vector2(x, -13), 7.0, Color(0.93, 0.78, 0.6))
-			DrawKit.tri(self, pos + Vector2(x - 12, -15), pos + Vector2(x + 12, -15), pos + Vector2(x, -27), Color(0.93, 0.84, 0.6))
-		draw_line(pos + Vector2(-32, -4), pos + Vector2(32, -4), wood, 5.0)
+			DrawKit.tri_q(self, pos + Vector2(x - 12, -15), pos + Vector2(x + 12, -15), pos + Vector2(x, -27), Color(0.93, 0.84, 0.6))
+		DrawKit.line(self, pos + Vector2(-32, -4), pos + Vector2(32, -4), wood, 5.0)
 	for i in 3:  # sacks of rice
 		DrawKit.disc(self, pos + Vector2(-16 + i * 16, -12 if _water else 8), 10.0, Color(0.9, 0.82, 0.6))
 
@@ -351,8 +351,8 @@ func _draw_label(at: Vector2) -> void:
 	var f: Font = ThemeDB.fallback_font
 	_text(f, at + Vector2(0, -92), _tag, 16, UI.PAPER)
 	_text(f, at + Vector2(0, -70), _title, 22, UI.GOLD)
-	draw_rect(Rect2(at + Vector2(-60, -60), Vector2(120, 7)), Color(0.1, 0.05, 0.02, 0.8))
-	draw_rect(Rect2(at + Vector2(-59, -59), Vector2(118.0 * clampf(t / limit, 0.0, 1.0), 5)), UI.GOLD)
+	DrawKit.rect(self, Rect2(at + Vector2(-60, -60), Vector2(120, 7)), Color(0.1, 0.05, 0.02, 0.8))
+	DrawKit.rect(self, Rect2(at + Vector2(-59, -59), Vector2(118.0 * clampf(t / limit, 0.0, 1.0), 5)), UI.GOLD)
 
 
 func _text(f: Font, at: Vector2, s: String, size: int, color: Color) -> void:
@@ -366,10 +366,11 @@ func _draw_arrow(to: Vector2) -> void:
 	if run.cam == null:
 		return
 	var c: Vector2 = run.cam.get_screen_center_position()
-	if Rect2(c - Vector2(640, 360), Vector2(1280, 720)).has_point(to):
+	var half := maxf(640.0, float(run.get("VW") if run.get("VW") != null else 0.0) * 0.5)
+	if Rect2(c - Vector2(half, 360), Vector2(half * 2.0, 720)).has_point(to):
 		return
 	var d := (to - c).normalized()
-	var p := c + d * minf(560.0 / maxf(absf(d.x), 0.001), 290.0 / maxf(absf(d.y), 0.001))
+	var p := c + d * minf((half - 80.0) / maxf(absf(d.x), 0.001), 290.0 / maxf(absf(d.y), 0.001))
 	var s := d.orthogonal()
 	DrawKit.disc(self, p, 22.0, Color(UI.PAPER, 0.9))
-	DrawKit.tri(self, p + d * 16.0, p - d * 9.0 + s * 11.0, p - d * 9.0 - s * 11.0, UI.RED)
+	DrawKit.tri_q(self, p + d * 16.0, p - d * 9.0 + s * 11.0, p - d * 9.0 - s * 11.0, UI.RED)

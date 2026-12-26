@@ -52,6 +52,9 @@ var stagger_t := 0.0           # no moving, no attacking
 var recover_t := 0.0           # heavy: standing still after a slam
 var pin_at := Vector2.ZERO    # run._wade: where it last made headway ...
 var pin_t := 0.0              # ... how long it has walked without any since
+var idle_t := 0.0              # walking but getting nowhere, for this long
+var nudge_t := 0.0            # sidestepping an obstacle for this long ...
+var nudge_s := -1.0           # ... to this side (turned over before each sidestep)
 var wade_t := 0.0             # pinned too long: straight through for this long
 var slam_cd := 0.0
 var foe := ""                  # "shield" / "charger" (combat_logic): a special soldier; "" = none
@@ -73,6 +76,34 @@ var _d_radius := -1.0
 var _d_moving := false
 var _d_wind := 0.0
 var _d_open := 0               # guard broken / charger open, as last drawn
+var _d_marks := false
+var _d_stuck := false
+
+# A figure that is one sprite lives in its own canvas item under this node: walking, turning, a hit flash and the fog
+# only move or tint that item, so the sprite is sent to the renderer once. The health bar is an item of the layer above
+# all units (`bars`, set by run.gd), moved with the unit and rebuilt only when it changes.
+const TURN := 0.05             # radians a shield or a self-drawn boat may turn before its marks are drawn again
+var drawn_look := false        # draws its own body in _draw() (army.gd people and animals)
+var bars: Node2D = null        # null: the bar is part of _draw()
+var _body := RID()
+var _body_on := false
+var _b_tex: Texture2D = null
+var _b_tex_h := -1.0
+var _b_xf := Transform2D()
+var _b_col := Color(-1, -1, -1, -1)
+var _bar := RID()
+var _bar_on := false
+var _bar_sig := Vector4(-1, -1, -1, -1)
+var _bar_at := Vector2.INF
+var _bar_a := 1.0
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		if _body.is_valid():
+			RenderingServer.free_rid(_body)
+		if _bar.is_valid():
+			RenderingServer.free_rid(_bar)
 
 
 func _process(delta: float) -> void:
@@ -80,14 +111,37 @@ func _process(delta: float) -> void:
 		bar_from = _d_hp if flash > 0.0 and _d_hp > hp else hp
 	elif _d_hp > bar_from:
 		bar_from = _d_hp
-	var animating := flash > 0.0 or stuck_t > 0.0 or wind_t > 0.0 or squash_t > 0.0   # these change every frame
+	var animating := stuck_t > 0.0 or wind_t > 0.0 or ((flash > 0.0 or squash_t > 0.0) and not _body_on)   # these change every frame
 	squash_t = maxf(0.0, squash_t - delta)
 	flash = maxf(0.0, flash - delta * 4.0)
-	var moving := land and vel.length_squared() > 625.0   # walking bob / step is Time-based: 30 Hz is plenty
+	if bars != null and (_bar_on or hp < max_hp):
+		_sync_bar()
+	var own := tex != null and art == null and kind != "player" and not drawn_look
+	if own != _body_on:
+		_body_on = own
+		_d_head = 1e9   # draw once more, with or without the body
+		if not own and _body.is_valid():
+			RenderingServer.canvas_item_set_visible(_body, false)
+	if own:
+		_sync_body()
+		var marks := stuck_t > 0.0 or wind_t > 0.0 or foe != ""
+		if not marks and not _d_marks and (bars != null or (hp >= max_hp and _d_hp >= _d_max_hp)) and _d_head < 1e8:
+			_d_hp = hp
+			_d_max_hp = max_hp
+			return   # nothing but the sprite
+		_d_marks = marks
+	var beat := 3 if DrawKit.low else 1
+	var tick := ((Engine.get_process_frames() + get_index()) & beat) == 0
+	var moving := land and not own and vel.length_squared() > 625.0   # walking bob / step is Time-based: 30 Hz is plenty
 	var open := int(guard_t > 0.0) + 2 * int(foe == "charger" and recover_t > 0.0)
-	var dirty := animating or open != _d_open or moving != _d_moving or (moving and (Engine.get_process_frames() & 1) == 0) \
-			or hp != _d_hp or max_hp != _d_max_hp or fog_alpha != _d_fog or heading != _d_head \
+	var turned := absf(heading - _d_head) > TURN
+	if land and tex != null and foe != "shield" and art == null and _d_head < 1e8:   # upright art only looks left or right
+		turned = absf(cos(heading)) > 0.15 and (cos(heading) < 0.0) != (face < 0.0)
+	var dirty := animating or (stuck_t > 0.0) != _d_stuck or open != _d_open or moving != _d_moving or (moving and tick) \
+			or hp != _d_hp or max_hp != _d_max_hp or absf(fog_alpha - _d_fog) > 0.02 or turned \
 			or tex != _d_tex or tex_h != _d_tex_h or radius != _d_radius or tint != _d_tint or wind_t != _d_wind
+	if not dirty and tick:   # settle the small steps skipped above
+		dirty = fog_alpha != _d_fog or (heading != _d_head and not (land and tex != null and foe != "shield" and art == null))
 	if not dirty:
 		return
 	_d_hp = hp
@@ -101,7 +155,73 @@ func _process(delta: float) -> void:
 	_d_moving = moving
 	_d_wind = wind_t
 	_d_open = open
+	_d_stuck = stuck_t > 0.0
 	queue_redraw()
+
+
+## The sprite of a plain figure: built once per picture, afterwards only its transform and colour are written.
+func _sync_body() -> void:
+	if not _body.is_valid():
+		_body = RenderingServer.canvas_item_create()
+		RenderingServer.canvas_item_set_parent(_body, get_canvas_item())
+		RenderingServer.canvas_item_set_draw_behind_parent(_body, true)   # under this node's own marks
+	elif _d_head > 1e8:
+		RenderingServer.canvas_item_set_visible(_body, true)
+	if tex != _b_tex or tex_h != _b_tex_h:
+		_b_tex = tex
+		_b_tex_h = tex_h
+		RenderingServer.canvas_item_clear(_body)
+		var sz := tex.get_size() * (tex_h / float(tex.get_height()))
+		tex.draw_rect(_body, Rect2(-sz * 0.5, sz), false)
+	var col := Color(tint, fog_alpha)
+	var sq := Vector2.ONE
+	if flash > 0.0 or squash_t > 0.0:
+		var calm := Access.reduce_motion()
+		var light := DrawKit.flash_light(flash, calm)
+		if light > 1.0:
+			col = Color(col.r * light, col.g * light, col.b * light, fog_alpha)
+		if squash_t > 0.0 and not calm:
+			sq = Vector2(1.18, 0.85)
+	if col != _b_col:
+		_b_col = col
+		RenderingServer.canvas_item_set_self_modulate(_body, col)
+	var tilt := sin(Time.get_ticks_msec() * 0.03) * 0.06 if stuck_t > 0.0 else 0.0
+	var xf: Transform2D
+	if land:
+		var c := cos(heading)
+		if absf(c) > 0.15:
+			face = -1.0 if c < 0.0 else 1.0
+		var bob := absf(sin(Time.get_ticks_msec() * 0.014)) * 4.0 if vel.length_squared() > 625.0 else 0.0
+		xf = Transform2D(tilt, Vector2(face * sq.x, sq.y), 0.0, Vector2(0, -bob))
+	else:
+		xf = Transform2D(heading + PI * 0.5 + tilt, sq, 0.0, Vector2.ZERO)
+	if xf != _b_xf:
+		_b_xf = xf
+		RenderingServer.canvas_item_set_transform(_body, xf)
+
+
+func _sync_bar() -> void:
+	var on := hp < max_hp and fog_alpha > 0.5 and is_visible_in_tree()
+	if on != _bar_on:
+		_bar_on = on
+		if on and not _bar.is_valid():
+			_bar = RenderingServer.canvas_item_create()
+			RenderingServer.canvas_item_set_parent(_bar, bars.get_canvas_item())
+		RenderingServer.canvas_item_set_visible(_bar, on)
+	if not on:
+		return
+	if modulate.a != _bar_a:
+		_bar_a = modulate.a
+		RenderingServer.canvas_item_set_modulate(_bar, Color(1, 1, 1, _bar_a))
+	if position != _bar_at:
+		_bar_at = position
+		RenderingServer.canvas_item_set_transform(_bar, Transform2D(0.0, position))
+	var sig := Vector4(hp / max_hp, bar_from / max_hp if flash > 0.0 and bar_from > hp else 0.0, tex_h, radius + (1000.0 if has_meta("champion") else 0.0))
+	if sig != _bar_sig:
+		_bar_sig = sig
+		RenderingServer.canvas_item_clear(_bar)
+		for q: Array in _bar_parts():
+			RenderingServer.canvas_item_add_rect(_bar, q[0], q[1])
 
 
 func is_stuck() -> bool:
@@ -115,11 +235,15 @@ func draw_shadow(ci: CanvasItem) -> void:
 
 
 func _shadow_oval(ci: CanvasItem, r: float) -> void:
-	DrawKit.oval(ci, position + Vector2(0, tex_h * 0.46), r, r * 0.32, Color(0.1, 0.06, 0.02, 0.28 * fog_alpha * modulate.a))
+	var h := Vector2(r, r * 0.32) * 1.067   # the dot has a clear margin (DrawKit.oval)
+	ci.draw_texture_rect(DrawKit.dot(), Rect2(position + Vector2(0, tex_h * 0.46) - h, h * 2.0), false, Color(0.1, 0.06, 0.02, 0.28 * fog_alpha * modulate.a))
 
 
 func _draw() -> void:
 	var a := fog_alpha
+	if _body_on:   # the sprite is its own canvas item (_sync_body)
+		_draw_marks(a)
+		return
 	var rot := heading + PI * 0.5
 	var col := tint
 	col.a = a
@@ -152,8 +276,13 @@ func _draw() -> void:
 			Cosmetic.draw_on(self, tex, tex_h, land, a)  # cosmetic hero options (decoration only)
 	else:
 		DrawKit.disc(self, Vector2.ZERO, radius, Color(tint, a))
-		draw_line(Vector2.ZERO, Vector2(0, -radius * 1.4), Color(0, 0, 0, a), 3.0)
+		DrawKit.line(self, Vector2.ZERO, Vector2(0, -radius * 1.4), Color(0, 0, 0, a), 3.0)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	_draw_marks(a)
+
+
+## Everything over the figure: guard, openings, telegraphs, the stuck ring and (without a bar layer) the health bar.
+func _draw_marks(a: float) -> void:
 	if foe == "shield":
 		_draw_guard(a)
 	elif foe == "charger" and recover_t > 0.0:  # open: takes more damage
@@ -165,20 +294,26 @@ func _draw() -> void:
 		for i in 3:
 			var ph := Time.get_ticks_msec() * 0.004 + i * 2.0
 			DrawKit.disc(self, Vector2(sin(ph) * 14.0, -radius - 8.0 - fmod(ph * 6.0, 18.0)), 4.0, Color(1, 1, 1, 0.5 * a))
-	if hp < max_hp and a > 0.5:
+	if bars == null and hp < max_hp and a > 0.5:
 		_draw_bar()
 
 
-## Health bar: keyline (gold on a champion), dark track, the chunk just lost, what is left.
 func _draw_bar() -> void:
+	for q: Array in _bar_parts():
+		DrawKit.rect_q(self, q[0], q[1])
+
+
+## Health bar as [rect, colour]: keyline (gold on a champion), dark track, the chunk just lost, what is left.
+func _bar_parts() -> Array:
 	var w := maxf(radius * 2.0, 44.0)
 	var at := Vector2(-w * 0.5, -tex_h * 0.5 - 14.0)
 	var left := clampf(hp / max_hp, 0.0, 1.0)
-	DrawKit.rect_q(self, Rect2(at - Vector2(2, 2), Vector2(w + 4.0, 12.0)), UI.GOLD if has_meta("champion") else UI.INK)
-	DrawKit.rect_q(self, Rect2(at, Vector2(w, 8.0)), Color("2a1f1a"))   # opaque: the keyline is a filled plate below it
+	var out := [[Rect2(at - Vector2(2, 2), Vector2(w + 4.0, 12.0)), UI.GOLD if has_meta("champion") else UI.INK],
+		[Rect2(at, Vector2(w, 8.0)), Color("2a1f1a")]]   # opaque: the keyline is a filled plate below it
 	if flash > 0.0 and bar_from > hp:
-		DrawKit.rect_q(self, Rect2(at + Vector2(w * left, 0), Vector2(w * (clampf(bar_from / max_hp, 0.0, 1.0) - left), 8.0)), UI.PAPER_LIGHT)
-	DrawKit.rect_q(self, Rect2(at, Vector2(w * left, 8.0)), Pal.pick("bad", Color(0.85, 0.2, 0.15)) if team == 1 else Pal.pick("ok", UI.JADE))
+		out.append([Rect2(at + Vector2(w * left, 0), Vector2(w * (clampf(bar_from / max_hp, 0.0, 1.0) - left), 8.0)), UI.PAPER_LIGHT])
+	out.append([Rect2(at, Vector2(w * left, 8.0)), Pal.pick("bad", Color(0.85, 0.2, 0.15)) if team == 1 else Pal.pick("ok", UI.JADE)])
+	return out
 
 
 ## The guarded arc in front of a shield bearer: thick while up, two thin stubs while broken.

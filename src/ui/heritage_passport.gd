@@ -7,6 +7,7 @@ extends Control
 ## Args: back (scene to return to, default "explore"), id (open that site), prov (province filter id).
 
 const HP := preload("res://src/core/heritage_passport.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 
 var args: Dictionary = {}
 var _body: VBoxContainer
@@ -49,15 +50,11 @@ class StampMark extends Control:
 
 func _ready() -> void:
 	_back = str(args.get("back", "explore"))
-	var content := UI.page(self, Loc.t("hp_title"), _back)
-	_body = VBoxContainer.new()
-	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 10)
-	content.add_child(_body)
+	_body = Shell.open(self, Loc.t("hp_title"), _back, {"help": Shell.steps([Loc.t("hp_intro"), Loc.t("hp_privacy")])})
 	if HP.count() == 0:
 		_body.add_child(UI.label(Loc.t("hp_empty"), 24, UI.RED))
 		return
+	_count_stamps()
 	var p := str(args.get("prov", Save.get_v("hp_prov", "")))
 	_prov = p if p == "" or not HP.province(p).is_empty() else ""
 	if args.has("id") and HP.has_site(str(args["id"])):
@@ -89,9 +86,10 @@ func _scroll() -> VBoxContainer:
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_body.add_child(sc)
 	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 10)
-	sc.add_child(vb)
+	var sheet := UI.panel(vb)
+	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(sheet)
 	return vb
 
 
@@ -107,7 +105,7 @@ func _bi(vb: VBoxContainer, d: Variant, size: int, col: Color) -> void:
 	if Loc.bilingual:
 		var o := Loc.pick(d, Loc.other())
 		if o != "" and o != Loc.pick(d):
-			vb.add_child(UI.label(o, maxi(size - 3, 15), Color(UI.INK, 0.65)))
+			vb.add_child(UI.label(o, maxi(size - 3, 15), UI.INK_SOFT))
 
 
 # ---- progress (a damaged save value never crashes) -----------------------------------------------
@@ -119,6 +117,11 @@ func _map(key: String) -> Dictionary:
 
 func stamp_count() -> int:
 	return HP.stamp_count(Save.get_v("hp_visited", {}))
+
+
+## The number of stamps in the header.
+func _count_stamps() -> void:
+	Shell.stat(_body, "stamps", "star", 40).text = "%d / %d" % [stamp_count(), HP.count()]
 
 
 func is_visited(id: String) -> bool:
@@ -177,7 +180,7 @@ func show_home() -> void:
 	_clear()
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("hp_intro"), 22, UI.INK))
-	vb.add_child(UI.label(Loc.t("hp_privacy"), 18, Color(UI.INK, 0.75)))
+	vb.add_child(UI.label(Loc.t("hp_privacy"), 18, UI.INK_SOFT))
 	var total := HP.count()
 	var got := stamp_count()
 	vb.add_child(UI.label(Loc.t("hp_progress") % [got, total], 22, UI.INDIGO))
@@ -185,7 +188,7 @@ func show_home() -> void:
 	var sites := HP.sites_in(_prov)
 	var fb := _btn(Loc.t("hp_filter") % [_prov_name(_prov), sites.size()], func(): _next_province(), 60)
 	vb.add_child(fb)
-	vb.add_child(UI.label(Loc.t("hp_filter_hint"), 16, Color(UI.INK, 0.65)))
+	vb.add_child(UI.label(Loc.t("hp_filter_hint"), 16, UI.INK_SOFT))
 	if sites.is_empty():
 		vb.add_child(UI.label(Loc.t("hp_no_sites"), 21, UI.RED))
 	var grid := GridContainer.new()
@@ -198,8 +201,11 @@ func show_home() -> void:
 	for id in sites:
 		var sid: String = id
 		var mark := Loc.t("hp_stamped") if visited.get(sid, false) == true else Loc.t("hp_unstamped")
-		grid.add_child(_btn("%s\n%s" % [_name_of(sid), mark], func(): show_site(sid), 72))
-	vb.add_child(UI.label(Loc.t("hp_note"), 17, Color(UI.INK, 0.7)))
+		var b := _btn("%s\n%s" % [_name_of(sid), mark], func(): show_site(sid), 72)
+		if visited.get(sid, false) == true:
+			UI.tone(b, "gold")
+		grid.add_child(b)
+	vb.add_child(UI.label(Loc.t("hp_note"), 17, UI.INK_SOFT))
 	_focus.call_deferred(fb)
 
 
@@ -227,8 +233,8 @@ func show_site(id: String) -> void:
 	var pn: Array[String] = []
 	for p in x.get("provinces", []):
 		pn.append(_prov_name(str(p)))
-	vb.add_child(UI.label(Loc.t("hp_provinces") % ", ".join(PackedStringArray(pn)), 18, Color(UI.INK, 0.8)))
-	vb.add_child(UI.label(Loc.t("hp_era") % Loc.pick(h.get("era_text", {})), 18, Color(UI.INK, 0.8)))
+	vb.add_child(UI.label(Loc.t("hp_provinces") % ", ".join(PackedStringArray(pn)), 18, UI.INK_SOFT))
+	vb.add_child(UI.label(Loc.t("hp_era") % Loc.pick(h.get("era_text", {})), 18, UI.INK_SOFT))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
 	vb.add_child(row)
@@ -253,9 +259,9 @@ func show_site(id: String) -> void:
 	_bi(vb, h.get("what", {}), 20, UI.INK)
 	vb.add_child(UI.label(Loc.t("hp_know_h"), 22, UI.INDIGO))
 	_bi(vb, x.get("know", {}), 20, UI.INK)
-	vb.add_child(UI.label(Loc.t("hp_know_hours"), 17, Color(UI.INK, 0.7)))
+	vb.add_child(UI.label(Loc.t("hp_know_hours"), 17, UI.INK_SOFT))
 	vb.add_child(UI.label(Loc.t("hp_q_h"), 24, UI.RED))
-	vb.add_child(UI.label(Loc.t("hp_q_tip"), 17, Color(UI.INK, 0.7)))
+	vb.add_child(UI.label(Loc.t("hp_q_tip"), 17, UI.INK_SOFT))
 	var qs: Array = x.get("questions", [])
 	for i in qs.size():
 		_question_block(vb, i, qs[i])
@@ -270,7 +276,7 @@ func show_site(id: String) -> void:
 	_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_edit.text_submitted.connect(func(_t: String): _save_note())
 	vb.add_child(_edit)
-	vb.add_child(UI.label(Loc.t("hp_note_limit") % HP.NOTE_MAX, 16, Color(UI.INK, 0.65)))
+	vb.add_child(UI.label(Loc.t("hp_note_limit") % HP.NOTE_MAX, 16, UI.INK_SOFT))
 	var nrow := HBoxContainer.new()
 	nrow.add_theme_constant_override("separation", 12)
 	vb.add_child(nrow)
@@ -278,8 +284,8 @@ func show_site(id: String) -> void:
 	_saved_lbl = UI.label("", 18, UI.GREEN)
 	nrow.add_child(_saved_lbl)
 	vb.add_child(_btn(Loc.t("hp_map_btn"), func(): _commit_note(); Fx.goto("heritage", {"site": id, "back": "heritage_passport"}), 60))
-	vb.add_child(UI.label(Loc.t("hp_sources") % "; ".join(PackedStringArray(x.get("sources", []))), 14, Color(UI.INK, 0.6)))
-	vb.add_child(UI.label(Loc.t("hp_note"), 16, Color(UI.INK, 0.7)))
+	vb.add_child(UI.label(Loc.t("hp_sources") % "; ".join(PackedStringArray(x.get("sources", []))), 14, UI.INK_SOFT))
+	vb.add_child(UI.label(Loc.t("hp_note"), 16, UI.INK_SOFT))
 	var ids := HP.sites_in(_prov)
 	if not ids.has(id):
 		ids = HP.ids()
@@ -319,7 +325,7 @@ func _fill_answer(holder: VBoxContainer, i: int, q: Dictionary) -> void:
 		if Loc.bilingual:
 			var o := Loc.pick(q.get("a", {}), Loc.other())
 			if o != "" and o != Loc.pick(q.get("a", {})):
-				holder.add_child(UI.label(o, 17, Color(UI.INK, 0.65)))
+				holder.add_child(UI.label(o, 17, UI.INK_SOFT))
 
 
 var _visit_btn: Button = null
@@ -328,12 +334,14 @@ var _visit_btn: Button = null
 func _toggle_visit(id: String, stamp: StampMark, status: Label, btn: Button) -> void:
 	var on := not is_visited(id)
 	set_visited(id, on)
+	_count_stamps()
 	stamp.set_on(on)
 	status.text = Loc.t("hp_status_yes") if on else Loc.t("hp_status_no")
 	status.add_theme_color_override("font_color", UI.GREEN if on else UI.INK)
 	btn.text = Loc.t("hp_unvisit_btn") if on else Loc.t("hp_visit_btn")
 	if on:
 		Sfx.play("win")
+		Shell.bump(Shell.stat(_body, "stamps"))
 
 
 func _save_note() -> void:

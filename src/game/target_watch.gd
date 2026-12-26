@@ -4,6 +4,7 @@ extends Node2D
 ## arrow at the screen edge while it is being hit out of view. Reads run.target, run.cam and run.state.
 ## Attached by run.gd only when a defend target exists; redraws only when something it shows changes.
 
+const DrawKit := preload("res://src/game/draw_kit.gd")
 const Goals := preload("res://src/core/goals_logic.gd")
 const HudSkin := preload("res://src/game/hud_skin.gd")
 const Pal := preload("res://src/core/palette.gd")
@@ -67,7 +68,7 @@ func _process(delta: float) -> void:
 				Fx.main.toast(Loc.t(["goal_watch_hit", "goal_watch_half", "goal_watch_low"][lv - 1]), UI.RED)
 	var arrow := Vector2.INF
 	if _alert > 0.0 and run.cam != null:
-		arrow = edge_point(run.cam.get_screen_center_position(), t.position)
+		arrow = edge_point(run.cam.get_screen_center_position(), t.position, Vector2(maxf(VIEW.x, float(run.get("VW") if run.get("VW") != null else 0.0)), VIEW.y))
 	if arrow != _arrow and (arrow == Vector2.INF or _arrow == Vector2.INF or arrow.distance_squared_to(_arrow) > 1.0):
 		_arrow = arrow
 		changed = true
@@ -80,9 +81,9 @@ func _process(delta: float) -> void:
 
 
 ## Where the arrow goes for a target at `at` seen by a camera centred on `centre`; INF while it is on screen.
-static func edge_point(centre: Vector2, at: Vector2) -> Vector2:
+static func edge_point(centre: Vector2, at: Vector2, view := VIEW) -> Vector2:
 	var d := at - centre
-	var half := VIEW * 0.5
+	var half := view * 0.5
 	if absf(d.x) <= half.x and absf(d.y) <= half.y:
 		return Vector2.INF
 	var inner := half - Vector2(MARGIN, MARGIN)
@@ -112,7 +113,7 @@ func _draw() -> void:
 		var dir: Vector2 = (t.position - _arrow).normalized()
 		var side := dir.orthogonal()
 		var pts := PackedVector2Array([_arrow + dir * 30.0, _arrow - dir * 14.0 + side * 22.0, _arrow - dir * 4.0, _arrow - dir * 14.0 - side * 22.0])
-		draw_colored_polygon(pts, UI.JADE_LIGHT)
+		DrawKit.tri_q(self, pts[0], pts[1], pts[2], UI.JADE_LIGHT)
+		DrawKit.tri_q(self, pts[0], pts[2], pts[3], UI.JADE_LIGHT)
 		pts.append(pts[0])
-		pts.append(pts[1])  # closes the corner at the tip
-		draw_polyline(pts, UI.INK, 3.0)
+		DrawKit.pline(self, pts, UI.INK, 3.0)

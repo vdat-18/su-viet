@@ -9,6 +9,7 @@ extends Control
 ## Args: back (scene to return to, default "menu"), mode ("ai"|"local"|"lesson"), level (0..2), fast (tests: no delays).
 
 const OQ := preload("res://src/core/oan_quan_logic.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 
 const LEVEL_KEYS: Array[String] = ["easy", "medium", "hard"]
 const C_BOARD := Color("c9a66b")
@@ -162,7 +163,9 @@ var sel := -1
 var _body: VBoxContainer
 var _board: Board
 var _status: Label
-var _score: Label
+var _score: Label             # in the header: your side, then the other
+var _score2: Label
+var _held_back := false       # the rules are open: no sowing and no move by the computer
 var _hand_l: Label
 var _btn_l: Button
 var _btn_r: Button
@@ -178,12 +181,7 @@ func _ready() -> void:
 	Sfx.music("story")
 	rng.randomize()
 	fast = bool(args.get("fast", false))
-	var content := UI.page(self, Loc.t("oq_title"), str(args.get("back", "menu")))
-	_body = VBoxContainer.new()
-	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 10)
-	content.add_child(_body)
+	_body = Shell.open(self, Loc.t("oq_title"), str(args.get("back", "menu")), {"help": _rules(), "on_help": func(open: bool): _held_back = open})
 	if args.has("mode"):
 		mode = str(args["mode"])
 		level = clampi(int(args.get("level", 0)), 0, 2)
@@ -193,6 +191,13 @@ func _ready() -> void:
 			start_game(mode, level)
 	else:
 		_show_home()
+
+
+func _rules() -> Array:
+	var out: Array = []
+	for i in range(1, 10):
+		out.append(Loc.t("oq_rule%d" % i))
+	return out
 
 
 func _clear() -> void:
@@ -218,76 +223,59 @@ func assist() -> bool:
 
 func _show_home() -> void:
 	_clear()
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	sc.add_child(vb)
-	vb.add_child(UI.label(Loc.t("oq_intro"), 22, UI.INK))
-	if not bool(Save.get_v("oq_seen_help", false)):
-		var hb0 := VBoxContainer.new()
-		hb0.add_theme_constant_override("separation", 6)
-		hb0.add_child(UI.label(Loc.t("oq_help_first"), 20, UI.INDIGO))
-		hb0.add_child(UI.button(Loc.t("oq_help_ok"), func():
-			Save.set_v("oq_seen_help", true)
-			Save.save()
-			_show_home(), Vector2(0, 56)))
-		vb.add_child(UI.panel(hb0))
-	var first: Button = null
 	var wins := _map("oq_wins")
 	var streak := _map("oq_streak")
 	var best := _map("oq_best_streak")
-	var b_les := UI.primary(UI.button(Loc.t("oq_mode_lesson"), func(): start_lesson(0), Vector2(0, 60)))
-	b_les.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_child(b_les)
-	first = b_les
+	var modes := VBoxContainer.new()
+	modes.custom_minimum_size.x = 560
+	modes.add_theme_constant_override("separation", UI.S3)
+	modes.add_child(UI.primary(UI.button(Loc.t("oq_mode_lesson"), func(): start_lesson(0), Vector2(0, 68))))
 	for lv in 3:
 		var k: String = LEVEL_KEYS[lv]
 		var txt := Loc.t("oq_mode_ai") % [Loc.t("oq_level_" + k), int(wins.get(k, 0)), int(streak.get(k, 0)), int(best.get(k, 0))]
-		var b := UI.button(txt, func(): start_game("ai", lv), Vector2(0, 60))
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var b := UI.button(txt, func(): start_game("ai", lv), Vector2(0, 68))
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		vb.add_child(b)
-	var bl := UI.button(Loc.t("oq_mode_local"), func(): start_game("local", 0), Vector2(0, 60))
-	bl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_child(bl)
+		modes.add_child(b)
+	modes.add_child(UI.button(Loc.t("oq_mode_local"), func(): start_game("local", 0), Vector2(0, 68)))
+	var room := MarginContainer.new()  # for the focus ring and the lower edge of the buttons
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	room.add_child(modes)
+	var aside := VBoxContainer.new()
+	aside.add_theme_constant_override("separation", UI.S3)
+	if not bool(Save.get_v("oq_seen_help", false)):
+		var tip := VBoxContainer.new()
+		tip.add_theme_constant_override("separation", UI.S2)
+		tip.add_child(UI.label(Loc.t("oq_help_first"), UI.T_CAPTION, UI.INDIGO))
+		tip.add_child(UI.button(Loc.t("oq_help_ok"), func():
+			Save.set_v("oq_seen_help", true)
+			Save.save()
+			_show_home(), Vector2(0, 56)))
+		aside.add_child(UI.card(tip))
 	var ba := UI.button(Loc.t("oq_assist_on") if assist() else Loc.t("oq_assist_off"), func():
 		Save.set_v("oq_assist", not assist())
 		Save.save()
 		_show_home(), Vector2(0, 56))
-	ba.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_child(ba)
-	var bh := UI.button(Loc.t("oq_howto_btn"), func(): _show_howto(), Vector2(0, 56))
-	bh.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_child(bh)
-	vb.add_child(UI.label(Loc.t("oq_ai_note"), 18, Color(UI.INK, 0.7)))
-	first.grab_focus()
+	ba.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	aside.add_child(UI.selected(ba, assist()))
+	aside.add_child(UI.button(Loc.t("oq_howto_btn"), func(): _show_howto(), Vector2(0, 56)))
+	Shell.intro(_body, {"lead": Loc.t("oq_btn"), "steps": Shell.steps([Loc.t("oq_intro")]), "extra": room, "aside": aside,
+		"wide": true, "note": Loc.t("oq_ai_note")})
+	(modes.get_child(0) as Button).grab_focus()
 
 
 func _show_howto() -> void:
 	_clear()
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
 	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 8)
-	sc.add_child(vb)
-	vb.add_child(UI.label(Loc.t("oq_rules_title"), 26, UI.RED))
-	for i in range(1, 10):
-		vb.add_child(UI.label("%d. %s" % [i, Loc.t("oq_rule%d" % i)], 20, UI.INK))
-	vb.add_child(UI.label(Loc.t("oq_variants_title"), 24, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("oq_variants"), 19, UI.INK))
-	vb.add_child(UI.label(Loc.t("oq_culture_title"), 24, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("oq_culture"), 19, UI.INK))
-	vb.add_child(UI.label(Loc.t("oq_note"), 17, Color(UI.INK, 0.7)))
-	var b := UI.primary(UI.button(Loc.t("oq_menu"), func(): _show_home(), Vector2(260, 60)))
-	vb.add_child(b)
-	b.grab_focus()
+	vb.add_theme_constant_override("separation", UI.S3)
+	for part: String in ["oq_variants", "oq_culture"]:
+		var one := VBoxContainer.new()
+		one.add_theme_constant_override("separation", UI.S2)
+		one.add_child(UI.heading(Loc.t(part + "_title"), UI.T_H3, UI.INDIGO))
+		one.add_child(UI.label(Loc.t(part), 20, UI.INK))
+		vb.add_child(UI.card(one))
+	Shell.intro(_body, {"lead": Loc.t("oq_rules_title"), "steps": _rules(), "body": vb, "note": Loc.t("oq_note"),
+		"start_text": Loc.t("oq_menu"), "start": _show_home})
 
 
 # ---- game ----------------------------------------------------------------------------------------
@@ -330,18 +318,20 @@ func _begin_play() -> void:
 	scr.custom_minimum_size = Vector2(260, 0)
 	scr.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scr.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	row.add_child(scr)
+	row.add_child(UI.panel(scr))
 	var side := VBoxContainer.new()
 	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	side.add_theme_constant_override("separation", 6)
 	scr.add_child(side)
 	_lesson_box = UI.label("", 19, UI.INDIGO)
 	side.add_child(_lesson_box)
-	_score = UI.label("", 18, UI.GOLD_TEXT)
-	side.add_child(_score)
+	_score = Shell.stat(_body, "me", "coin")
+	_score2 = Shell.stat(_body, "foe")
+	_score.text = ""
+	_score2.text = ""
 	_status = UI.label("", 20, UI.INK)
 	side.add_child(_status)
-	_hand_l = UI.label("", 17, Color(UI.INK, 0.8))
+	_hand_l = UI.label("", 17, UI.INK_SOFT)
 	side.add_child(_hand_l)
 	_btn_l = UI.button(Loc.t("oq_sow_left"), func(): choose_dir("left"), Vector2(0, 60))
 	_btn_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -360,7 +350,7 @@ func _begin_play() -> void:
 	bm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	side.add_child(bm)
 	if mode == "local":
-		side.add_child(UI.label(Loc.t("oq_local_note"), 16, Color(UI.INK, 0.7)))
+		side.add_child(UI.label(Loc.t("oq_local_note"), 16, UI.INK_SOFT))
 	_lesson_box.visible = mode == "lesson"
 	_refresh()
 	_board.grab_focus()
@@ -405,17 +395,31 @@ func _refresh() -> void:
 	if not mv.is_empty() and not mv.has(_board.cursor):
 		_board.cursor = mv[0]
 	_board.queue_redraw()
-	_score.text = "%s: %d   %s: %d" % [_name_of(0), OQ.total(ds, 0), _name_of(1), OQ.total(ds, 1)]
+	_show_score(OQ.total(ds, 0), OQ.total(ds, 1))
 	_hand_l.text = (Loc.t("oq_hand") % int(ds.get("hand", 0))) if busy else ""
 	var showdir := can and sel >= 0
 	_btn_l.disabled = not showdir
 	_btn_r.disabled = not showdir
-	_btn_l.modulate = Color.WHITE
-	_btn_r.modulate = Color.WHITE
+	var glow: Button = null
 	if showdir and mode == "lesson" and LESSONS[lesson]["hint"] != null:
 		var d := int(LESSONS[lesson]["hint"][1])
-		(_btn_l if _dir_of("left") == d else _btn_r).modulate = Color(1.0, 0.85, 0.35)
+		glow = _btn_l if _dir_of("left") == d else _btn_r
+	UI.selected(_btn_l, glow == _btn_l)
+	UI.selected(_btn_r, glow == _btn_r)
 	_skip.disabled = not busy
+
+
+## Runs every frame while the stones are sown: a text is only set when it changes.
+func _show_score(a: int, b: int) -> void:
+	for it: Array in [[_score, 0, a], [_score2, 1, b]]:
+		var l: Label = it[0]
+		var t := "%s: %d" % [_name_of(int(it[1])), int(it[2])]
+		if l.text != t:
+			var rose := l.text != "" and int(it[2]) > int(l.get_meta("n", 0))
+			l.text = t
+			l.set_meta("n", int(it[2]))
+			if rose:
+				Shell.bump(l)
 
 
 ## Direction in cell numbering for a visual side ("left"/"right") for the player to move.
@@ -513,7 +517,7 @@ func _step() -> void:
 
 
 func _process(delta: float) -> void:
-	if not _in_game:
+	if not _in_game or _held_back:
 		return
 	if busy:
 		step_t += delta
@@ -574,6 +578,7 @@ func _on_end() -> void:
 	var w: int = s["winner"]
 	var t0 := OQ.total(s, 0)
 	var t1 := OQ.total(s, 1)
+	var improved := false
 	var msg: String
 	if w < 0:
 		msg = Loc.t("oq_draw")
@@ -590,6 +595,7 @@ func _on_end() -> void:
 		if w == 0:
 			wins[k] = int(wins.get(k, 0)) + 1
 			streak[k] = int(streak.get(k, 0)) + 1
+			improved = int(streak[k]) > maxi(1, int(best.get(k, 0)))
 			best[k] = maxi(int(best.get(k, 0)), int(streak[k]))
 		elif w == 1:
 			streak[k] = 0
@@ -610,13 +616,14 @@ func _on_end() -> void:
 		_board.hinted = []
 		_board.st = ds
 		_board.queue_redraw()
-	_score.text = "%s: %d   %s: %d" % [_name_of(0), t0, _name_of(1), t1]
+	_show_score(t0, t1)
 	_btn_l.disabled = true
 	_btn_r.disabled = true
 	_skip.visible = false
 	_next_btn.text = Loc.t("oq_again")
 	_next_btn.visible = true
 	_next_btn.grab_focus()
+	Shell.cheer(self, _board, Shell.tier(w == 0 or (w == 1 and mode == "local"), improved, -1, 0))
 
 
 func _key(a: String) -> void:

@@ -3,6 +3,7 @@ extends Control
 ## args: back (scene to return to, default "shop"). Choices are stored in Save key "cosmetic".
 
 const Cosmetic := preload("res://src/game/cosmetic.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 const CARD := Vector2(236, 108)
 
 var args: Dictionary = {}
@@ -18,16 +19,10 @@ func _ready() -> void:
 	var Badges := load("res://src/core/badges.gd")
 	Badges.ensure_strings()
 	_earned = Cosmetic.earned_badge_ids()
-	var content := UI.page(self, Loc.t("wardrobe_title"), str(args.get("back", "shop")), {})
-	content.add_theme_constant_override("separation", 6)
-	var top := HBoxContainer.new()
-	top.add_theme_constant_override("separation", 20)
-	content.add_child(top)
-	_merit_lbl = UI.label("", 26, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false)
-	top.add_child(_merit_lbl)
-	var note := UI.label(Loc.t("wardrobe_note"), 17, Color(UI.INK, 0.85))
-	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(note)
+	var content := Shell.open(self, Loc.t("wardrobe_title"), str(args.get("back", "shop")))
+	content.add_theme_constant_override("separation", UI.S2)
+	_merit_lbl = Shell.stat(content, "merit", "coin")
+	content.add_child(UI.label(Loc.t("wardrobe_note"), UI.T_CAPTION, UI.INK_SOFT))
 	var row := HBoxContainer.new()
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	row.add_theme_constant_override("separation", 20)
@@ -78,9 +73,10 @@ func _refresh() -> void:
 	for c in _list.get_children():
 		c.queue_free()
 	for slot in Cosmetic.SLOTS:
-		_list.add_child(UI.label(Loc.t("slot_" + slot), 26, UI.RED))
+		_list.add_child(UI.heading(Loc.t("slot_" + slot), UI.T_H3))
 		var grid := GridContainer.new()
 		grid.columns = 3
+		grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grid.add_theme_constant_override("h_separation", 8)
 		grid.add_theme_constant_override("v_separation", 8)
 		_list.add_child(grid)
@@ -106,7 +102,7 @@ func _status(slot: String, o: Dictionary) -> Array:
 	var cond := _cond_text(o)
 	if cond != "":
 		txt += "\n" + cond
-	return [txt, int(Save.get_v("merit", 0)) >= cost, UI.INK if int(Save.get_v("merit", 0)) >= cost else Color(UI.INK, 0.6)]
+	return [txt, int(Save.get_v("merit", 0)) >= cost, UI.INK if int(Save.get_v("merit", 0)) >= cost else UI.INK_SOFT]
 
 
 func _cond_text(o: Dictionary) -> String:
@@ -123,6 +119,9 @@ func _card(slot: String, o: Dictionary) -> Control:
 	var b := UI.button("", func(): _pick(slot, o), CARD)
 	b.disabled = not st[1]
 	b.clip_contents = true
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if Cosmetic.chosen(slot)["id"] == o["id"]:
+		UI.tone(b, "gold")
 	var hb := HBoxContainer.new()
 	hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 8)
 	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -145,7 +144,7 @@ func _card(slot: String, o: Dictionary) -> Control:
 	var nm := UI.label(Loc.t("cos_" + str(o["id"])), 18, UI.INK)
 	nm.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(nm)
-	var sl := UI.label(str(st[0]), 15, st[2])
+	var sl := UI.label(str(st[0]), UI.T_MICRO, st[2])
 	sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(sl)
 	return b

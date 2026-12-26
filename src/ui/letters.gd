@@ -8,6 +8,7 @@ extends Control
 ## Keys in the reading view: PageUp / PageDown = previous / next letter.
 ## Args: back (scene to return to, default "explore"), open (letter id or index to open directly, tests).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const LT := preload("res://src/core/letters.gd")
 
 var args: Dictionary = {}
@@ -20,7 +21,7 @@ var _first: Button
 
 func _ready() -> void:
 	Sfx.music("story")
-	var content := UI.page(self, Loc.t("ltr_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("ltr_title"), str(args.get("back", "explore")), {"help": Shell.steps([Loc.t("ltr_intro")])})
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -108,9 +109,16 @@ func _show_list() -> void:
 		_body.add_child(b)
 		if _first == null:
 			_first = b
-	_body.add_child(UI.label(Loc.t("ltr_note"), 18, Color(UI.INK, 0.7)))
+	_body.add_child(UI.label(Loc.t("ltr_note"), 18, UI.INK_SOFT))
 	if _first:
 		_first.grab_focus.call_deferred()
+		get_tree().process_frame.connect(_to_top, CONNECT_ONE_SHOT)
+
+
+## The first focus is taken before the texts have their final height and would leave the list scrolled to its end.
+func _to_top() -> void:
+	if idx < 0:
+		(_body.get_parent() as ScrollContainer).set_deferred("scroll_vertical", 0)
 
 
 func toggle_open_all() -> void:
@@ -186,7 +194,7 @@ func open_letter(i: int) -> void:
 	var l: Dictionary = all[i]
 	var opened := is_open(i)
 	_body.add_child(UI.label(Loc.t("ltr_pos") % [i + 1, all.size()], 20, UI.INDIGO))
-	_body.add_child(UI.label(Loc.t("ltr_episode") % _ep_title(str(l["ep"])), 20, Color(UI.INK, 0.8)))
+	_body.add_child(UI.label(Loc.t("ltr_episode") % _ep_title(str(l["ep"])), 20, UI.INK_SOFT))
 	if not opened:
 		_build_locked(l)
 	else:
@@ -236,13 +244,13 @@ func _build_letter(l: Dictionary) -> void:
 	_body.add_child(UI.label(Loc.t("ltr_fiction"), 21, UI.INDIGO))
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 8)
-	vb.add_child(UI.label(Loc.t("ltr_when") % Loc.pick(l["when"]), 18, Color(UI.INK, 0.75)))
-	vb.add_child(UI.label(Loc.t("ltr_from") % Loc.pick(l["writer"]), 18, Color(UI.INK, 0.75)))
+	vb.add_child(UI.label(Loc.t("ltr_when") % Loc.pick(l["when"]), 18, UI.INK_SOFT))
+	vb.add_child(UI.label(Loc.t("ltr_from") % Loc.pick(l["writer"]), 18, UI.INK_SOFT))
 	vb.add_child(UI.label(Loc.pick(l["to"]), 22, UI.RED))
 	vb.add_child(UI.label(Loc.pick(l["body"]), 23, UI.INK))
 	if Loc.bilingual:
-		vb.add_child(UI.label(Loc.pick(l["to"], Loc.other()), 18, Color(UI.INK, 0.65)))
-		vb.add_child(UI.label(Loc.pick(l["body"], Loc.other()), 19, Color(UI.INK, 0.7)))
+		vb.add_child(UI.label(Loc.pick(l["to"], Loc.other()), 18, UI.INK_SOFT))
+		vb.add_child(UI.label(Loc.pick(l["body"], Loc.other()), 19, UI.INK_SOFT))
 	var pn := PanelContainer.new()
 	pn.add_theme_stylebox_override("panel", _parchment())
 	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -258,12 +266,12 @@ func _build_letter(l: Dictionary) -> void:
 		rb.add_child(UI.rich(badge, 18))
 		rb.add_child(UI.label(Loc.pick(f), 21, UI.INK))
 		if Loc.bilingual:
-			rb.add_child(UI.label(Loc.pick(f, Loc.other()), 18, Color(UI.INK, 0.65)))
-		rb.add_child(UI.label(Loc.t("ltr_source") % str(f["src"]), 16, Color(UI.INK, 0.65)))
+			rb.add_child(UI.label(Loc.pick(f, Loc.other()), 18, UI.INK_SOFT))
+		rb.add_child(UI.label(Loc.t("ltr_source") % str(f["src"]), 16, UI.INK_SOFT))
 	rb.add_child(UI.label(Loc.t("ltr_think"), 22, UI.INDIGO))
 	rb.add_child(UI.label(Loc.pick(l["q"]), 21, UI.INK))
 	if Loc.bilingual:
-		rb.add_child(UI.label(Loc.pick(l["q"], Loc.other()), 18, Color(UI.INK, 0.65)))
+		rb.add_child(UI.label(Loc.pick(l["q"], Loc.other()), 18, UI.INK_SOFT))
 	_answer_lbl = UI.label(Loc.t("ltr_answer") % Loc.pick(l["a"]), 21, UI.GREEN)
 	_answer_lbl.visible = false
 	_answer_btn = UI.button(Loc.t("ltr_show_answer"), show_answer, Vector2(300, 60))

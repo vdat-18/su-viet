@@ -8,6 +8,7 @@ extends Control
 ## quiz (true = start the quiz).
 
 const Core := preload("res://src/core/street_names.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 const ACCENTS := {"person": UI.RED, "event": UI.INDIGO, "place": UI.GREEN, "legend": Color("a8761a")}
 const SYMBOLS := {"person": "●", "event": "◆", "place": "▲", "legend": "◇"}
 
@@ -27,12 +28,16 @@ var _answered := false
 var _choice_btns: Array[Button] = []
 var _feedback: Label
 var _next_btn: Button
+var _page: VBoxContainer
+var _columns: Control   # list and detail; steps aside for the end card
+var _end: Control       # the end card while it shows
 
 
 func _ready() -> void:
 	_rng.randomize()
 	_d = Core.load_all()
-	var content := UI.page(self, Loc.t("sn_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("sn_title"), str(args.get("back", "explore")), {"help": Shell.steps([Loc.t("sn_intro")])})
+	_page = content
 	content.add_theme_constant_override("separation", 8)
 	if Core.items(_d).is_empty():
 		content.add_child(UI.label(Loc.t("sn_empty"), 26, UI.RED))
@@ -41,6 +46,7 @@ func _ready() -> void:
 	hb.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	hb.add_theme_constant_override("separation", 14)
 	content.add_child(hb)
+	_columns = hb
 	_build_left(hb)
 	var rp := PanelContainer.new()
 	rp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -102,7 +108,7 @@ func _build_left(hb: HBoxContainer) -> void:
 	_list.add_theme_constant_override("separation", 6)
 	sc.add_child(_list)
 	search_text("")
-	_seen_lbl = UI.label("", 16, Color(UI.INK, 0.7), HORIZONTAL_ALIGNMENT_CENTER)
+	_seen_lbl = UI.label("", 16, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER)
 	lv.add_child(_seen_lbl)
 	_refresh_seen()
 
@@ -129,7 +135,7 @@ func search_text(text: String) -> void:
 	_clear_list()
 	var q := text.strip_edges()
 	if q == "":
-		_list.add_child(UI.label(Loc.t("sn_suggest"), 18, Color(UI.INK, 0.75)))
+		_list.add_child(UI.label(Loc.t("sn_suggest"), 18, UI.INK_SOFT))
 		var flow := HFlowContainer.new()
 		flow.add_theme_constant_override("h_separation", 6)
 		flow.add_theme_constant_override("v_separation", 6)
@@ -159,6 +165,11 @@ func _name_button(it: Dictionary, min_size: Vector2) -> Button:
 # ---- detail ---------------------------------------------------------------------------------------
 
 func _clear() -> void:
+	if _end != null:
+		_page.remove_child(_end)
+		_end.queue_free()
+		_end = null
+	_columns.show()
 	for c in _detail.get_children():
 		_detail.remove_child(c)
 		c.queue_free()
@@ -170,7 +181,9 @@ func _show_welcome() -> void:
 	_cur = ""
 	_clear()
 	_detail.add_child(UI.label(Loc.t("sn_intro"), 24, UI.INK))
-	_detail.add_child(UI.label(Loc.t("sn_draft"), 16, Color(UI.INK, 0.65)))
+	_detail.add_child(UI.label(Loc.t("sn_draft"), 16, UI.INK_SOFT))
+	if get_viewport_rect().size.x >= 1100.0:
+		_detail.add_child(Shell.picture(["ep04_haibatrung_card", 0.5], Vector2(0, 380)))
 
 
 ## Text in the chosen language, and the other one beneath it in bilingual mode.
@@ -178,7 +191,7 @@ func _add_text(into: Control, vi: String, en: String, size: int) -> void:
 	var d := {"vi": vi, "en": en}
 	into.add_child(UI.label(Loc.pick(d), size))
 	if Loc.bilingual and Loc.pick(d, Loc.other()) != "":
-		into.add_child(UI.label(Loc.pick(d, Loc.other()), maxi(size - 3, 15), Color(UI.INK, 0.7)))
+		into.add_child(UI.label(Loc.pick(d, Loc.other()), maxi(size - 3, 15), UI.INK_SOFT))
 
 
 func show_item(id: String) -> void:
@@ -189,7 +202,7 @@ func show_item(id: String) -> void:
 	_clear()
 	var kind := str(it["k"])
 	var accent: Color = ACCENTS.get(kind, UI.RED)
-	_detail.add_child(UI.label(Loc.t("sn_head"), 18, Color(UI.INK, 0.7)))
+	_detail.add_child(UI.label(Loc.t("sn_head"), 18, UI.INK_SOFT))
 	var box := PanelContainer.new()
 	box.add_theme_stylebox_override("panel", UI.box(Color(UI.PAPER_DARK, 0.5), accent, 12, 3, 12))
 	_detail.add_child(box)
@@ -198,7 +211,7 @@ func show_item(id: String) -> void:
 	box.add_child(v)
 	v.add_child(UI.label(Core.name_of(it, Loc.lang), 32, accent, HORIZONTAL_ALIGNMENT_LEFT, false))
 	if Loc.bilingual and Core.name_of(it, Loc.other()) != Core.name_of(it, Loc.lang):
-		v.add_child(UI.label(Core.name_of(it, Loc.other()), 19, Color(UI.INK, 0.7)))
+		v.add_child(UI.label(Core.name_of(it, Loc.other()), 19, UI.INK_SOFT))
 	v.add_child(UI.label("%s %s" % [SYMBOLS.get(kind, "●"), Loc.t("sn_kind_" + kind)], 18, accent, HORIZONTAL_ALIGNMENT_LEFT, false))
 	v.add_child(UI.label("%s: %s" % [Loc.t("sn_years"), Core.years_of(it, Loc.lang)], 22))
 	v.add_child(UI.label(Core.tag_of(it, Loc.lang), 22, UI.INDIGO))
@@ -210,7 +223,7 @@ func show_item(id: String) -> void:
 		var eb := UI.button(Loc.t("sn_open_lesson"), _open_codex.bind(ep), Vector2(0, 60))
 		eb.name = "OpenLesson"
 		_detail.add_child(UI.primary(eb))
-	_detail.add_child(UI.label(Loc.t("sn_draft"), 16, Color(UI.INK, 0.65)))
+	_detail.add_child(UI.label(Loc.t("sn_draft"), 16, UI.INK_SOFT))
 	if Core.mark_seen(Save, id):
 		_refresh_seen()
 	if _list != null and _input != null and _input.text.strip_edges() == "":
@@ -256,7 +269,7 @@ func _show_question() -> void:
 	_next_btn.name = "QNext"
 	_next_btn.visible = false
 	_detail.add_child(_next_btn)
-	_detail.add_child(UI.label(Loc.t("sn_draft"), 16, Color(UI.INK, 0.65)))
+	_detail.add_child(UI.label(Loc.t("sn_draft"), 16, UI.INK_SOFT))
 
 
 func answer(i: int) -> void:
@@ -292,9 +305,18 @@ func _on_next() -> void:
 func _show_result() -> void:
 	_clear()
 	var fresh := Core.record_score(Save, _score)
-	_detail.add_child(UI.label(Loc.t("sn_result") % [_score, _qs.size()], 30, UI.RED))
-	if fresh:
-		_detail.add_child(UI.label(Loc.t("sn_new_best"), 24, UI.GREEN))
-	_detail.add_child(UI.label(Loc.t("sn_best") % [Core.best(Save), Core.QUIZ_LEN], 20, Color(UI.INK, 0.8)))
-	_detail.add_child(UI.primary(UI.button(Loc.t("sn_again"), start_quiz, Vector2(0, 60))))
-	_detail.add_child(UI.button(Loc.t("sn_to_lookup"), _show_welcome, Vector2(0, 56)))
+	var learn: Array = []
+	for q: Dictionary in _qs:
+		var it := Core.item(_d, str(q["id"]))
+		var line := {}
+		for lang: String in ["vi", "en"]:
+			line[lang] = "%s: %s" % [Core.name_of(it, lang), Core.tag_of(it, lang)]
+			if str(it["k"]) == "legend":  # the truth label travels with the name
+				line[lang] += " (%s)" % Loc.pick(Loc._ui["sn_kind_legend"], lang)
+		learn.append(line)
+	_columns.hide()
+	Shell.finish(_page, {"won": _score > 0, "head": Loc.t("sn_result") % [_score, _qs.size()], "stars": _score, "stars_total": _qs.size(),
+		"new_best": fresh, "best": Loc.t("sn_new_best") if fresh else Loc.t("sn_best") % [Core.best(Save), Core.QUIZ_LEN],
+		"learn": learn, "note": Loc.t("sn_draft"),
+		"buttons": [[Loc.t("sn_to_lookup"), _show_welcome, "quiet"], [Loc.t("sn_again"), start_quiz, "primary"]]})
+	_end = _page.get_child(-1)

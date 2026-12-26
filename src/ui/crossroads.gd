@@ -5,34 +5,30 @@ extends Control
 ## on the choice they made when it differs. Invented alternatives are labelled "game design, not history".
 ## Data: src/data/crossroads.json (scenarios with "uncertain": true are skipped in play).
 ## Strings: src/data/ui/crossroads.json (merged by Loc).
+## Header, list card and result card come from game_shell.gd.
 ## Args: back (scene), scenario (id, optional; empty shows the list).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const DATA := "res://src/data/crossroads.json"
 const SAVE_KEY := "crossroads_done"
 const MERIT_FIRST := 4
 const MERIT_AGAIN := 1
 const LETTERS := "ABC"
+const WIDE := 1180.0         # canvas width from which story and choices stand side by side
 
 var args: Dictionary = {}
 var _all: Array = []
-var _content: VBoxContainer
-var _scroll: ScrollContainer
 var _body: VBoxContainer
+var _done_lbl: Label
 var _last_id := ""
 
 
 func _ready() -> void:
 	Sfx.music("story")
 	_all = _load()
-	_content = UI.page(self, Loc.t("cr_title"), str(args.get("back", "menu")))
-	_scroll = ScrollContainer.new()
-	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_content.add_child(_scroll)
-	_body = VBoxContainer.new()
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 12)
-	_scroll.add_child(_body)
+	_body = Shell.open(self, Loc.t("cr_title"), str(args.get("back", "menu")), {"help": Shell.steps([Loc.t("cr_help")])})
+	_done_lbl = Shell.stat(_body, "done", "check", 52)
+	_tally()
 	var sc := _find(str(args.get("scenario", "")))
 	if sc.is_empty():
 		_list()
@@ -116,10 +112,10 @@ func _clear() -> void:
 		ch.queue_free()
 
 
-func _to_top() -> void:
-	await get_tree().process_frame
-	if is_instance_valid(_scroll):
-		_scroll.scroll_vertical = 0
+## Crossroads already taken, of all there are.
+func _tally() -> void:
+	var done := _done()
+	_done_lbl.text = "%d/%d" % [_all.filter(func(s): return done.has(str(s["id"]))).size(), _all.size()]
 
 
 ## Plain (non-BBCode) text for buttons; adds the other language on a second line in bilingual mode.
@@ -132,55 +128,79 @@ func _plain(d: Variant) -> String:
 	return a
 
 
-## A paper plate with a tag line (symbol + words, never colour alone) and body text.
-func _block(tag: String, tag_color: Color, body_bbcode: String, size: int = 21) -> PanelContainer:
+## A paper card with a tag line (symbol + words, never colour alone) and body text.
+func _block(tag: String, tag_color: Color, body_bbcode: String, tone := "", size: int = UI.T_BODY) -> PanelContainer:
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 6)
+	vb.add_theme_constant_override("separation", UI.S2)
 	if tag != "":
-		vb.add_child(UI.label(tag, 18, tag_color))
+		vb.add_child(UI.heading(tag, UI.T_H3, tag_color))
 	vb.add_child(UI.rich(body_bbcode, size))
-	var p := UI.panel(vb)
+	var p := UI.card(vb, tone)
 	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return p
 
 
-func _top_bar() -> void:
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 12)
-	hb.add_child(UI.button(Loc.t("cr_list"), func(): _list(), Vector2(260, 52)))
-	_body.add_child(hb)
+func _random() -> void:
+	var s := _pick_random()
+	if not s.is_empty():
+		_choose(s)
 
 
-func _header(sc: Dictionary) -> void:
-	_body.add_child(UI.label("%s  ·  %s" % [Loc.pick(sc["year"]), Loc.pick(sc["title"])], 30, UI.RED))
-	_body.add_child(UI.label(Loc.t("cr_from") % _ep_title(str(sc["episode"])), 18, UI.INDIGO))
+func _column(sep: int) -> VBoxContainer:
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", sep)
+	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return vb
+
+
+## The lesson's own illustration on a paper mat; null when there is none.
+func _print_of(ep_id: String, height: float) -> Control:
+	var tex := Fx.tex(str(Data.episode(ep_id).get("art", {}).get("card", "")))
+	if tex == null:
+		return null
+	var pic := TextureRect.new()
+	pic.texture = tex
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	pic.custom_minimum_size = Vector2(0, height)
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mat := PanelContainer.new()
+	mat.add_theme_stylebox_override("panel", UI.box(UI.PAPER_LIGHT, UI.INK, 4, 3, 7))
+	mat.mouse_filter = Control.MOUSE_FILTER_PASS
+	mat.add_child(pic)
+	return mat
 
 
 # ---------------------------------------------------------------- list
 
 func _list() -> void:
 	_clear()
-	_body.add_child(_block("", UI.INK, Loc.t("cr_help"), 21))
 	if _all.is_empty():
-		_body.add_child(UI.label(Loc.t("cr_empty"), 24, UI.INDIGO))
+		Shell.intro(_body, {"lead": Loc.t("cr_title"), "steps": [Loc.t("cr_empty")]})
 		return
-	var rb := UI.primary(UI.button(Loc.t("cr_random"), func():
-		var s := _pick_random()
-		if not s.is_empty():
-			_choose(s), Vector2(420, 64)))
-	rb.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_body.add_child(rb)
 	var done := _done()
+	var list := _column(UI.S3)
+	list.custom_minimum_size.x = 400.0
 	for s: Dictionary in _ordered():
-		var status := Loc.t("cr_st_learned" if _reached(str(s["episode"])) else "cr_st_new")
-		if done.has(str(s["id"])):
+		var learned := _reached(str(s["episode"]))
+		var taken := done.has(str(s["id"]))
+		var status := Loc.t("cr_st_learned" if learned else "cr_st_new")
+		if taken:
 			status += "   " + Loc.t("cr_st_done")
-		var b := UI.button("%s  ·  %s\n%s" % [Loc.pick(s["year"]), _plain(s["title"]), status], func(): _choose(s), Vector2(0, 92))
+		var b := UI.button_icon("check" if taken else ("star" if learned else "scroll"),
+			"%s  ·  %s\n%s" % [Loc.pick(s["year"]), _plain(s["title"]), status], func(): _choose(s), Vector2(0, 88))
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		_body.add_child(b)
-	_to_top()
+		if taken or learned:
+			UI.tone(b, "jade" if taken else "gold")
+		list.add_child(b)
+	var room := MarginContainer.new()  # for the focus ring and the lower edge of the buttons
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	room.add_child(list)
+	Shell.intro(_body, {"lead": Loc.t("cr_list"), "steps": Shell.steps([Loc.t("cr_help")]), "extra": room, "wide": true,
+		"start_text": Loc.t("cr_random"), "start": _random})
 
 
 # ---------------------------------------------------------------- play
@@ -188,21 +208,93 @@ func _list() -> void:
 func _choose(sc: Dictionary) -> void:
 	_clear()
 	_last_id = str(sc["id"])
-	_top_bar()
-	_header(sc)
-	_body.add_child(_block(Loc.t("cr_situation"), UI.INDIGO, Loc.both(sc["situation"])))
-	_body.add_child(UI.panel(UI.rich("[b]" + Loc.both(sc["question"]) + "[/b]", 24)))
-	_body.add_child(_block("", UI.INK, Loc.t("cr_hint"), 18))
+	var size := get_viewport_rect().size
+	var wide := size.x >= WIDE
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_body.add_child(scroll)
+	var room := MarginContainer.new()
+	room.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for side: Array in [["left", 5], ["right", 8], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	scroll.add_child(room)
+	var cols := BoxContainer.new()
+	cols.vertical = not wide
+	cols.add_theme_constant_override("separation", UI.S5 if wide else UI.S4)
+	room.add_child(cols)
+	# the story, on the one sheet of the screen
+	var story := _column(UI.S3)
+	var pic := _print_of(str(sc["episode"]), 200.0) if wide else null
+	if pic != null:
+		story.add_child(pic)
+	story.add_child(UI.heading("%s  ·  %s" % [Loc.pick(sc["year"]), Loc.pick(sc["title"])], UI.T_H2))
+	story.add_child(UI.label(Loc.t("cr_from") % _ep_title(str(sc["episode"])), UI.T_CAPTION, UI.INK_SOFT))
+	story.add_child(UI.heading(Loc.t("cr_situation"), UI.T_H3, UI.INDIGO))
+	story.add_child(UI.rich(Loc.both(sc["situation"]), UI.T_BODY))
+	var inset := MarginContainer.new()
+	for side: Array in [["left", 10], ["right", 10], ["top", 8], ["bottom", 8]]:
+		inset.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	inset.add_child(story)
+	var sheet := UI.panel(inset)
+	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sheet.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	cols.add_child(sheet)
+	# the question and the ways to go
+	var ask := _column(UI.S3)
+	cols.add_child(ask)
+	ask.add_child(UI.card(UI.rich("[b]" + Loc.both(sc["question"]) + "[/b]", UI.T_H3), "indigo"))
+	ask.add_child(UI.well(UI.label(Loc.t("cr_hint"), UI.T_CAPTION)))
 	var shown: Array = (sc["options"] as Array).duplicate()
 	shown.shuffle()
+	var first: Button = null
 	for k in shown.size():
 		var o: Dictionary = shown[k]
-		var b := UI.button("%s.  %s" % [LETTERS[k], _plain(o["text"])], func(): _result(sc, shown, k), Vector2(0, 96))
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", UI.S3)
+		row.add_child(_letter(LETTERS[k]))
+		var b := UI.button(_plain(o["text"]), func(): _result(sc, shown, k), Vector2(0, 88))
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		_body.add_child(b)
-	_to_top()
+		row.add_child(b)
+		ask.add_child(row)
+		UI.enter(row, "rise", 0.04 * (k + 1))
+		if first == null:
+			first = b
+	var back := UI.quiet(UI.button_icon("map", Loc.t("cr_list"), _list, Vector2(260, 56)))
+	back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	ask.add_child(back)
+	_pass_drags(room)
+	UI.enter(sheet)
+	first.grab_focus()
+	await get_tree().process_frame
+	if is_instance_valid(scroll):
+		scroll.scroll_vertical = 0
+
+
+## A finger that starts on a sheet or a text must still scroll the page.
+func _pass_drags(n: Node) -> void:
+	if (n is PanelContainer or n is RichTextLabel) and (n as Control).mouse_filter == Control.MOUSE_FILTER_STOP:
+		(n as Control).mouse_filter = Control.MOUSE_FILTER_PASS
+	for c in n.get_children():
+		_pass_drags(c)
+
+
+## The letter of a choice on an old coin.
+func _letter(ch: String) -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(48, 48)
+	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var font: Font = UI.ACCESS.font(UI.FONT_STRONG, "strong")
+	c.draw.connect(func():
+		var mid := Vector2(24, 24)
+		c.draw_circle(mid, 23.0, UI.INK, true, -1.0, true)
+		c.draw_circle(mid, 20.5, UI.GOLD, true, -1.0, true)
+		c.draw_arc(mid, 17.0, 0.0, TAU, 32, Color(UI.INK, 0.45), 1.5, true)
+		c.draw_string(font, Vector2(0, 24.0 + (font.get_ascent(24) - font.get_descent(24)) * 0.5), ch, HORIZONTAL_ALIGNMENT_CENTER, 48, 24, UI.INK))
+	return c
 
 
 func _alt_text(o: Dictionary) -> String:
@@ -214,55 +306,49 @@ func _alt_tag(o: Dictionary) -> String:
 	return Loc.t("cr_tag_game") if o.get("hypothetical", true) else Loc.t("cr_tag_hist")
 
 
+## Everything the records say, on one card. No choice is right or wrong, so every pupil gets the same tick.
 func _result(sc: Dictionary, shown: Array, k: int) -> void:
 	var mine: Dictionary = shown[k]
 	var merit := _award(str(sc["id"]))
 	Sfx.play("good")
 	_clear()
-	_top_bar()
-	_header(sc)
-	_body.add_child(_block(Loc.t("cr_situation"), UI.INDIGO, Loc.both(sc["situation"])))
+	_tally()
+	var vb := _column(UI.S4)
 	# what the pupil chose
-	var chosen_txt := "[b]%s.[/b]  %s" % [LETTERS[k], Loc.both(mine["text"])]
-	_body.add_child(_block(Loc.t("cr_chosen"), UI.INK, chosen_txt))
+	var chosen := _column(UI.S2)
+	chosen.add_child(UI.heading(Loc.t("cr_chosen"), UI.T_H3, UI.INDIGO))
+	chosen.add_child(UI.rich("[b]%s.[/b]  %s" % [LETTERS[k], Loc.both(mine["text"])], UI.T_BODY))
+	vb.add_child(UI.card(chosen, "indigo"))
 	if mine["actual"]:
-		_body.add_child(_block(Loc.t("cr_tag_hist"), UI.GREEN, "[b]" + Loc.t("cr_same") + "[/b]"))
+		vb.add_child(_block(Loc.t("cr_tag_hist"), UI.GREEN_DEEP, "[b]" + Loc.t("cr_same") + "[/b]", "jade"))
 	else:
-		_body.add_child(_block(_alt_tag(mine), UI.GOLD.darkened(0.45), _alt_text(mine)))
+		vb.add_child(_block(_alt_tag(mine), UI.GOLD_TEXT, _alt_text(mine), "gold"))
 	# what really happened
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 8)
-	vb.add_child(UI.label(Loc.t("cr_did"), 20, UI.GREEN))
-	vb.add_child(UI.rich(Loc.both(sc["did"]), 21))
-	vb.add_child(UI.label(Loc.t("cr_why"), 18, UI.INDIGO))
-	vb.add_child(UI.rich(Loc.both(sc["why"]), 21))
-	vb.add_child(UI.label(Loc.t("cr_after"), 18, UI.INDIGO))
-	vb.add_child(UI.rich(Loc.both(sc["after"]), 21))
-	_body.add_child(UI.panel(vb))
+	var real := _column(UI.S2)
+	var pic := _print_of(str(sc["episode"]), 170.0) if get_viewport_rect().size.y >= 600.0 else null
+	if pic != null:
+		real.add_child(pic)
+	for part: Array in [["cr_did", "did", UI.GREEN_DEEP], ["cr_why", "why", UI.INDIGO], ["cr_after", "after", UI.INDIGO]]:
+		real.add_child(UI.heading(Loc.t(part[0]), UI.T_H3, part[2]))
+		real.add_child(UI.rich(Loc.both(sc[part[1]]), UI.T_BODY))
+	vb.add_child(UI.card(real))
 	# the other ideas
 	var others: Array = []
 	for j in shown.size():
 		if j != k and not shown[j]["actual"]:
 			others.append(j)
 	if not others.is_empty():
-		_body.add_child(_block("", UI.INDIGO, "[b]" + Loc.t("cr_others") + "[/b]", 22))
+		vb.add_child(UI.heading(Loc.t("cr_others"), UI.T_H3, UI.RED))
 		for j: int in others:
 			var o: Dictionary = shown[j]
-			_body.add_child(_block(_alt_tag(o), UI.GOLD.darkened(0.45),
-				"[b]%s.[/b]  %s\n%s" % [LETTERS[j], Loc.both(o["text"]), _alt_text(o)]))
-	_sources(sc)
-	# reward + navigation
-	_body.add_child(UI.label(Loc.t("cr_merit_again" if merit == MERIT_AGAIN else "cr_merit_first") % merit, 26, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	var hb := HBoxContainer.new()
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 16)
-	hb.add_child(UI.primary(UI.button(Loc.t("cr_next"), func():
-		var s := _pick_random()
-		if not s.is_empty():
-			_choose(s), Vector2(300, 60))))
-	hb.add_child(UI.button(Loc.t("cr_list"), func(): _list(), Vector2(300, 60)))
-	_body.add_child(hb)
-	_to_top()
+			vb.add_child(_block(_alt_tag(o), UI.GOLD_TEXT,
+				"[b]%s.[/b]  %s\n%s" % [LETTERS[j], Loc.both(o["text"]), _alt_text(o)], "gold"))
+	vb.add_child(_block(Loc.t("cr_situation"), UI.INDIGO, Loc.both(sc["situation"])))
+	vb.add_child(_sources(sc))
+	Shell.finish(_body, {"won": true, "head": "%s  ·  %s" % [Loc.pick(sc["year"]), Loc.pick(sc["title"])],
+		"seal": "done", "body": vb,
+		"best": Loc.t("cr_merit_again" if merit == MERIT_AGAIN else "cr_merit_first") % merit,
+		"buttons": [[Loc.t("cr_list"), _list, ""], [Loc.t("cr_next"), _random, "primary", "Next"]]})
 
 
 ## First time through a scenario pays more; no choice is scored right or wrong.
@@ -276,14 +362,13 @@ func _award(id: String) -> int:
 	return merit
 
 
-func _sources(sc: Dictionary) -> void:
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 8)
-	vb.add_child(UI.label(Loc.t("cr_src") % _ep_title(str(sc["episode"])), 18, UI.INDIGO))
+func _sources(sc: Dictionary) -> PanelContainer:
+	var vb := _column(UI.S2)
+	vb.add_child(UI.label(Loc.t("cr_src") % _ep_title(str(sc["episode"])), UI.T_CAPTION, UI.INDIGO))
 	for s: Dictionary in sc.get("sources", []):
-		vb.add_child(UI.rich(_quoted(s), 19))
-		vb.add_child(UI.label("— " + _where(str(s.get("episode", sc["episode"])), str(s.get("where", ""))), 15, Color(UI.INK, 0.75)))
-	_body.add_child(UI.panel(vb))
+		vb.add_child(UI.rich(_quoted(s), UI.T_CAPTION))
+		vb.add_child(UI.label("— " + _where(str(s.get("episode", sc["episode"])), str(s.get("where", ""))), UI.T_MICRO, UI.INK_SOFT))
+	return UI.well(vb)
 
 
 ## A source sentence in quotation marks, each language closed on its own (bilingual mode adds the second line).

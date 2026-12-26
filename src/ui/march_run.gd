@@ -1,49 +1,71 @@
 extends Control
 ## "Hanh quan" (The March): a short roguelite on a node map, 10 stages from A to B. Static UI (no _process):
 ## every tap runs one logic step and the page is rebuilt. Logic: src/core/march_run_logic.gd (seeded, bot-tested).
+## Header, start card, pause card and result card: game_shell.gd.
 ## Data: src/data/march_run.json (AI draft, check: true; a simulation, not exact history).
 ## Save keys: march_best, march_stars, march_runs, march_wins, march_xp, march_badges, march_won_routes, march_easy.
 ## Keys: 1-9 pick the numbered option, P pauses. Args: back (scene to return to, default "explore"),
 ## route (route id), easy (bool), seed (int, fixed seed for tests), start (true = begin a run at once).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const L := preload("res://src/core/march_run_logic.gd")
-const KIND_MARK := {"battle": "X", "event": "?", "rest": "Z", "market": "$", "boss": "!"}
+## Route -> [picture, top of the strip shown, as a part of its height].
+const ROUTE_ART := {"lamson": ["ep18_lamson1418_card", 0.47], "baidang": ["s2_meet", 0.08], "quangtrung": ["ep21_quangtrung1789_card", 0.47]}
+const KIND_ICON := {"battle": "drum", "event": "scroll", "rest": "lantern", "market": "people", "boss": "star"}
 
-## Row of 10 stage markers: finished = filled, current = big ring, coming = outline. Drawn once per rebuild.
+
+## The road: one milestone per stage. Finished = coin with a tick, now = large red one, coming = plain stone, last = star.
 class Strip extends Control:
 	var done := 0
 	var total := 10
-	var kind_now := ""
 
 	func _init() -> void:
-		custom_minimum_size = Vector2(0, 34)
+		custom_minimum_size = Vector2(0, 52)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
+	func _notification(what: int) -> void:
+		if what == NOTIFICATION_RESIZED:
+			queue_redraw()
+
+	func _at(i: float) -> Vector2:
+		return Vector2(size.x / total * (i + 0.5), size.y * 0.5 + sin(i * PI * 0.5 + 0.6) * 7.0)
+
 	func _draw() -> void:
-		var font := ThemeDB.fallback_font
-		var step := size.x / total
-		var r := minf(step * 0.36, 15.0)
-		var cy := size.y * 0.5
-		draw_line(Vector2(step * 0.5, cy), Vector2(size.x - step * 0.5, cy), Color(UI.INK, 0.4), 3.0)
+		var font: Font = UI.ACCESS.font(UI.FONT_STRONG, "strong")
+		var r := minf(size.x / total * 0.32, 16.0)
+		var road := PackedVector2Array()
+		for i in (total - 1) * 4 + 1:
+			road.append(_at(i * 0.25))
+		draw_polyline(road, UI.INK, 12.0, true)
+		draw_polyline(road, UI.PAPER_SHADE, 8.0, true)
+		if done > 0:
+			draw_polyline(road.slice(0, mini(done, total - 1) * 4 + 1), UI.GOLD, 8.0, true)
 		for i in total:
-			var c := Vector2(step * (i + 0.5), cy)
+			var c := _at(i)
+			var now := i == done
+			var rad := r * 1.3 if now else r
+			draw_circle(c, rad, UI.INK, true, -1.0, true)
+			draw_circle(c, rad - 2.5, UI.GOLD if i < done else (UI.RED if now else UI.PAPER_LIGHT), true, -1.0, true)
 			if i < done:
-				draw_circle(c, r, UI.GREEN)
-				draw_string(font, c + Vector2(-r * 0.5, r * 0.4), "v", HORIZONTAL_ALIGNMENT_LEFT, -1, int(r * 1.3), UI.PAPER)
-			elif i == done:
-				draw_circle(c, r * 1.12, UI.GOLD)
-				draw_arc(c, r * 1.12, 0.0, TAU, 24, UI.RED, 3.0)
-				draw_string(font, c + Vector2(-r * 0.4, r * 0.4), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, int(r * 1.2), UI.INK)
-			else:
-				draw_circle(c, r * 0.8, UI.PAPER)
-				draw_arc(c, r * 0.8, 0.0, TAU, 20, Color(UI.INK, 0.7), 2.0)
-				draw_string(font, c + Vector2(-r * 0.35, r * 0.35), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, int(r * 1.0), Color(UI.INK, 0.7))
+				draw_polyline(PackedVector2Array([c + Vector2(-0.4, 0.0) * r, c + Vector2(-0.1, 0.35) * r, c + Vector2(0.42, -0.32) * r]), UI.INK, 3.0, true)
+				continue
+			var ink := UI.PAPER_LIGHT if now else UI.INK
+			if i == total - 1:
+				var star := UI.icon_tex("star", 24, ink)
+				if star != null:
+					draw_texture_rect(star, Rect2(c - Vector2.ONE * rad * 0.68, Vector2.ONE * rad * 1.36), false)
+					continue
+			var px := int(rad * 1.1)
+			draw_string(font, Vector2(c.x - rad, c.y + (font.get_ascent(px) - font.get_descent(px)) * 0.5), str(i + 1), HORIZONTAL_ALIGNMENT_CENTER, rad * 2.0, px, ink)
+
 
 var args: Dictionary = {}
 var st: Dictionary = {}
 var route_id := "lamson"
 var easy := true
 var _body: VBoxContainer
+var _stats: Array[Label] = []  # header plaque: food, morale, troops
+var _stat_was := [0, 0, 0]
 var _opt_btns: Array[Button] = []
 var _in_run := false
 var _recorded := false
@@ -54,14 +76,16 @@ var _runs_started := 0
 
 func _ready() -> void:
 	Sfx.music("story")
-	var content := UI.page(self, Loc.t("mr_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("mr_title"), str(args.get("back", "explore")), {
+		"help": Shell.steps([Loc.t("mr_intro")]), "keys": Loc.t("mr_keys")})
+	_stats = [Shell.stat(content, "food", "coin"), Shell.stat(content, "morale", "heart"), Shell.stat(content, "troops", "shield")]
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 8)
+	_body.add_theme_constant_override("separation", UI.S2)
 	content.add_child(_body)
 	if L.routes().is_empty():
-		_body.add_child(UI.label(Loc.t("mr_empty"), 26, UI.RED))
+		Shell.intro(_body, {"steps": [Loc.t("mr_empty")]})
 		return
 	route_id = str(args.get("route", "lamson"))
 	if L.route(route_id).is_empty():
@@ -98,49 +122,48 @@ func _clear() -> void:
 		ch.queue_free()
 
 
-func _scroll(parent: Control, expand_h: bool = true) -> VBoxContainer:
+func _scroll(parent: Control) -> VBoxContainer:
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	if expand_h:
-		sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.follow_focus = true
 	parent.add_child(sc)
+	var room := MarginContainer.new()  # for focus rings and the lower edge of blocks
+	room.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for m: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(m[0]), m[1])
+	sc.add_child(room)
 	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 8)
-	sc.add_child(vb)
+	vb.add_theme_constant_override("separation", UI.S3)
+	room.add_child(vb)
 	return vb
 
 
-func _btn(text: String, cb: Callable, parent: Control, numbered: bool = false) -> Button:
-	if numbered:
-		text = Loc.t("mr_opt_btn") % [_opt_btns.size() + 1, text]
-	var b := UI.button(text, cb, Vector2(0, 58))
+## An answer the player can pick; numbered from 1, the same number is its key.
+func _btn(text: String, cb: Callable, parent: Control, icon := "") -> Button:
+	var b := UI.button_icon(icon, Loc.t("mr_opt_btn") % [_opt_btns.size() + 1, text], cb, Vector2(0, 76))
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	parent.add_child(b)
-	if numbered:
-		_opt_btns.append(b)
+	_opt_btns.append(b)
 	return b
 
 
-func _two_columns() -> Array:
-	var hb := HBoxContainer.new()
-	hb.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	hb.add_theme_constant_override("separation", 14)
-	_body.add_child(hb)
-	var l := VBoxContainer.new()
-	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	l.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	l.size_flags_stretch_ratio = 1.0
-	l.add_theme_constant_override("separation", 6)
-	hb.add_child(l)
-	var r := VBoxContainer.new()
-	r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	r.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	r.add_theme_constant_override("separation", 8)
-	hb.add_child(r)
-	return [l, r]
+## Dark disc with the picture of what is happening here.
+func _emblem(kind: String) -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(72, 72)
+	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var pic := UI.icon_tex(str(KIND_ICON.get(kind, "map")), 44, UI.GOLD_LIGHT)
+	c.draw.connect(func():
+		c.draw_circle(Vector2(36, 36), 36.0, UI.INK, true, -1.0, true)
+		c.draw_circle(Vector2(36, 36), 33.0, UI.GOLD, true, -1.0, true)
+		c.draw_circle(Vector2(36, 36), 30.0, UI.RED_DEEP if kind == "boss" else UI.LACQUER, true, -1.0, true)
+		if pic != null:
+			c.draw_texture_rect(pic, Rect2(14, 14, 44, 44), false))
+	return c
 
 
 func _int_map_arr(key: String) -> Array:
@@ -182,42 +205,69 @@ func place_name(layer: int) -> String:
 func show_start() -> void:
 	_in_run = false
 	_clear()
-	var cols := _two_columns()
-	var lv := _scroll(cols[0])
-	lv.add_child(UI.label(Loc.t("mr_intro"), 20, UI.INK))
-	lv.add_child(UI.label(Loc.t("mr_note"), 16, Color(UI.INK, 0.75)))
-	var runs := int(Save.get_v("march_runs", 0))
-	if runs > 0:
-		lv.add_child(UI.label(Loc.t("mr_best") % [int(Save.get_v("march_best", 0)), int(Save.get_v("march_stars", 0)), int(Save.get_v("march_wins", 0))], 20, UI.INDIGO))
-		lv.add_child(UI.label(Loc.t("mr_xp_total") % int(Save.get_v("march_xp", 0)), 18, UI.INDIGO))
-	else:
-		lv.add_child(UI.label(Loc.t("mr_best_none"), 20, UI.INDIGO))
-	var have := _int_map_arr("march_badges")
-	lv.add_child(UI.label(Loc.t("mr_badges_head") % [have.size(), L.BADGES.size()], 22, UI.RED))
-	for b: String in L.BADGES:
-		var on := have.has(b)
-		lv.add_child(UI.label(Loc.t("mr_badge_line_on" if on else "mr_badge_line_off") % [Loc.t("mr_badge_" + b), Loc.t("mr_badge_%s_d" % b)], 16, UI.INK if on else Color(UI.INK, 0.7)))
-	var rv := _scroll(cols[1])
-	rv.add_child(UI.label(Loc.t("mr_routes_head"), 22, UI.RED))
+	var list := VBoxContainer.new()
+	list.custom_minimum_size.x = 600
+	list.add_theme_constant_override("separation", UI.S3)
+	list.add_child(UI.heading(Loc.t("mr_routes_head"), UI.T_H3))
 	var open := L.unlocked_routes(Save)
 	if not open.has(route_id):
 		route_id = "lamson"
 	for r: Dictionary in L.routes():
 		var id := str(r["id"])
 		var label := Loc.t("mr_route_btn") % [Loc.pick(r["name"]), Loc.pick(r["years"])]
-		var b: Button
-		if open.has(id):
-			b = _btn(("> " if id == route_id else "") + label, _pick_route.bind(id), rv)
+		var here := open.has(id)
+		var b := UI.button_icon("map" if here else "lock", label if here else "%s\n%s" % [label, Loc.t("mr_route_locked") % int(r.get("need_wins", 0))],
+			_pick_route.bind(id), Vector2(0, 64))
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.disabled = not here
+		list.add_child(b)
+		if here:
+			UI.selected(b, id == route_id)
 			if id == route_id:
-				UI.primary(b)
-		else:
-			b = _btn("%s\n%s" % [label, Loc.t("mr_route_locked") % int(r.get("need_wins", 0))], Callable(), rv)
-			b.disabled = true
-	var blurb := Loc.pick(L.route(route_id).get("blurb", {}))
-	rv.add_child(UI.label(blurb, 17, Color(UI.INK, 0.85)))
-	_btn(Loc.t("mr_mode_easy" if easy else "mr_mode_normal"), _toggle_easy, rv)
-	var go := _btn(Loc.t("mr_start"), start_run, rv)
-	UI.primary(go)
+				list.add_child(UI.well(UI.label(Loc.pick(L.route(id).get("blurb", {})), UI.T_CAPTION, UI.INK)))
+	var modes := HBoxContainer.new()
+	modes.add_theme_constant_override("separation", UI.S3)
+	list.add_child(modes)
+	for m: bool in [true, false]:
+		var mb := UI.button(Loc.t("mr_mode_easy" if m else "mr_mode_normal"), _set_easy.bind(m), Vector2(200, 64))
+		mb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		mb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		modes.add_child(UI.selected(mb, easy == m))
+	var room := MarginContainer.new()
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	room.add_child(list)
+	var runs := int(Save.get_v("march_runs", 0))
+	var stars := int(Save.get_v("march_stars", 0))
+	Shell.intro(_body, {"steps": Shell.steps([Loc.t("mr_intro")]), "extra": room, "aside": _record(runs), "wide": true,
+		"note": Loc.t("mr_note"), "seal": Shell.tier(int(Save.get_v("march_wins", 0)) > 0, false, stars, 3),
+		"start_text": Loc.t("mr_start"), "start": start_run})
+
+
+## Best run and the badges won so far.
+func _record(runs: int) -> Control:
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S2)
+	if runs > 0:
+		vb.add_child(UI.label(Loc.t("mr_best") % [int(Save.get_v("march_best", 0)), int(Save.get_v("march_stars", 0)), int(Save.get_v("march_wins", 0))], UI.T_BODY, UI.INDIGO))
+		vb.add_child(UI.label(Loc.t("mr_xp_total") % int(Save.get_v("march_xp", 0)), UI.T_CAPTION, UI.INK_SOFT))
+	else:
+		vb.add_child(UI.label(Loc.t("mr_best_none"), UI.T_CAPTION, UI.INDIGO))
+	var have := _int_map_arr("march_badges")
+	vb.add_child(UI.heading(Loc.t("mr_badges_head") % [have.size(), L.BADGES.size()], UI.T_BODY, UI.INK))
+	for id: String in L.BADGES:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", UI.S2)
+		var star := UI.stars(1 if have.has(id) else 0, 22.0, 1)
+		star.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		row.add_child(star)
+		var words := UI.label("%s: %s" % [Loc.t("mr_badge_" + id), Loc.t("mr_badge_%s_d" % id)], UI.T_CAPTION, UI.INK if have.has(id) else UI.INK_SOFT)
+		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(words)
+		vb.add_child(row)
+	return UI.card(vb)
 
 
 func _pick_route(id: String) -> void:
@@ -226,7 +276,11 @@ func _pick_route(id: String) -> void:
 
 
 func _toggle_easy() -> void:
-	easy = not easy
+	_set_easy(not easy)
+
+
+func _set_easy(on: bool) -> void:
+	easy = on
 	Save.set_v("march_easy", easy)
 	show_start()
 
@@ -240,6 +294,7 @@ func start_run() -> void:
 	_recorded = false
 	_result = {}
 	_in_run = true
+	_stat_was = [int(st["food"]), int(st["morale"]), int(st["troops"])]
 	show_run()
 
 
@@ -251,49 +306,63 @@ func quit_game() -> void:
 	Fx.goto(str(args.get("back", "explore")), {})
 
 
-func _head_buttons(parent: Control) -> void:
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 8)
-	parent.add_child(hb)
-	for pair: Array in [[Loc.t("mr_pause"), show_pause], [Loc.t("mr_restart"), restart]]:
-		var b := UI.button(pair[0], pair[1], Vector2(0, 56))
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		hb.add_child(b)
+func _show_stats() -> void:
+	var now := [int(st["food"]), int(st["morale"]), int(st["troops"])]
+	var words := (Loc.t("mr_stats") % now).split(" · ")
+	for i in 3:
+		_stats[i].text = words[i]
+		if int(now[i]) > int(_stat_was[i]):
+			Shell.bump(_stats[i])
+	_stat_was = now
 
 
 func show_run() -> void:
 	_clear()
+	_show_stats()
 	if bool(st["finished"]) and (st["report"] as Dictionary).is_empty():
 		show_result()
 		return
-	var cols := _two_columns()
-	var left: VBoxContainer = cols[0]
-	var right: VBoxContainer = cols[1]
-	var stats := Loc.t("mr_stats") % [int(st["food"]), int(st["morale"]), int(st["troops"])]
-	if int(st["edge"]) > 0:
-		stats += Loc.t("mr_edge") % int(st["edge"])
-	left.add_child(UI.label(stats, 20, UI.INDIGO))
 	var strip := Strip.new()
 	strip.done = mini(int(st["layer"]), L.LAYERS)
 	strip.total = L.LAYERS
-	left.add_child(strip)
-	_head_buttons(right)
-	var lt := _scroll(left)
-	var ro := _scroll(right)
+	_body.add_child(strip)
+	var hb := HBoxContainer.new()
+	hb.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	hb.add_theme_constant_override("separation", UI.S4)
+	_body.add_child(hb)
+	var cols: Array[VBoxContainer] = []
+	for i in 2:
+		var col := VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_theme_constant_override("separation", UI.S2)
+		hb.add_child(col)
+		cols.append(col)
+	var lt := VBoxContainer.new()
+	lt.add_theme_constant_override("separation", UI.S3)
+	var inset := MarginContainer.new()
+	for m: Array in [["left", 12], ["right", 12], ["top", 6], ["bottom", 6]]:
+		inset.add_theme_constant_override("margin_" + str(m[0]), m[1])
+	inset.add_child(lt)
+	_scroll(cols[0]).add_child(UI.panel(inset))
+	var ro := _scroll(cols[1])
+	var foot := HBoxContainer.new()
+	foot.add_theme_constant_override("separation", UI.S3)
+	cols[1].add_child(foot)
+	for pair: Array in [[Loc.t("mr_pause"), show_pause], [Loc.t("mr_restart"), restart]]:
+		var b := UI.quiet(UI.button(pair[0], pair[1], Vector2(0, 56)))
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		foot.add_child(b)
 	if not (st["report"] as Dictionary).is_empty() and str(st["report"]["kind"]) != "buy":
 		_show_report(lt, ro)
 		return
+	_picture(lt)
 	var phase := str(st["phase"])
 	var layer := int(st["layer"])
-	lt.add_child(UI.label(Loc.t("mr_stage") % [mini(layer + 1, L.LAYERS), L.LAYERS, place_name(layer)], 24, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, true))
-	var hungry: bool = bool((st["travel"] as Dictionary).get("hunger", false)) and phase != "map"
-	if hungry:
-		lt.add_child(UI.label(Loc.t("mr_hunger"), 18, UI.RED))
+	var stage := Loc.t("mr_stage") % [mini(layer + 1, L.LAYERS), L.LAYERS, place_name(layer)]
 	var opts := L.options(st)
 	match phase:
 		"map":
-			lt.add_child(UI.label(Loc.t("mr_pick_node"), 20, UI.INK))
-			_relic_line(lt)
+			_scene(lt, "map", stage, Loc.t("mr_pick_node"))
 			for i in opts.size():
 				var o: Dictionary = opts[i]
 				var k := str(o["kind"])
@@ -302,23 +371,20 @@ func show_run() -> void:
 					txt = Loc.t("mr_node_battle") % Loc.t("mr_stance_%d" % int(o["stance"]))
 				elif k == "boss":
 					txt = Loc.t("mr_node_boss") % Loc.pick(L.route(str(st["route"]))["boss"])
-				_btn("[%s] %s" % [KIND_MARK[k], txt], _act.bind(i), ro, true)
+				_btn(txt, _act.bind(i), ro, str(KIND_ICON.get(k, "")))
 		"battle":
 			var cur: Dictionary = st["cur"]
 			var boss := str(cur["kind"]) == "boss"
-			var foe := Loc.pick(L.route(str(st["route"]))["boss"]) if boss else Loc.pick(L.route(str(st["route"]))["foe"])
-			lt.add_child(UI.label(Loc.t("mr_battle_head") % foe, 22, UI.INK))
-			lt.add_child(UI.label(Loc.t("mr_battle_hint") % Loc.t("mr_stance_%d" % int(cur["stance"])), 20, UI.INK))
-			_relic_line(lt)
+			_scene(lt, "boss" if boss else "battle", stage, Loc.t("mr_battle_head") % _foe(boss),
+				Loc.t("mr_battle_hint") % Loc.t("mr_stance_%d" % int(cur["stance"])))
 			for i in opts.size():
 				var p: float = opts[i]["chance"]
-				var txt := "%s\n%s" % [Loc.t("mr_tac_%d" % i), Loc.t("mr_chance") % [Loc.t("mr_chance_" + L.chance_word(p)), int(round(p * 100.0))]]
-				_btn(txt, _act.bind(i), ro, true)
+				var word := L.chance_word(p)
+				var b := _btn("%s\n%s" % [Loc.t("mr_tac_%d" % i), Loc.t("mr_chance") % [Loc.t("mr_chance_" + word), int(round(p * 100.0))]], _act.bind(i), ro)
+				UI.tone(b, {"high": "jade", "mid": "gold"}.get(word, "red"))
 		"event":
 			var ev := L.event(str((st["cur"] as Dictionary)["event"]))
-			lt.add_child(UI.label(Loc.pick(ev["title"]), 22, UI.INK))
-			lt.add_child(UI.label(Loc.pick(ev["text"]), 20, UI.INK))
-			_relic_line(lt)
+			_scene(lt, "event", stage, Loc.pick(ev["title"]), Loc.pick(ev["text"]))
 			for i in opts.size():
 				var o: Dictionary = opts[i]
 				var sub: String
@@ -327,21 +393,16 @@ func show_run() -> void:
 					sub = Loc.t("mr_risk") % [int(rk["p"]), fx_text(rk["ok"]), fx_text(rk["bad"])]
 				else:
 					sub = fx_text(o.get("fx", {}))
-				_btn("%s\n%s" % [Loc.pick(o), sub], _act.bind(i), ro, true)
+				_btn("%s\n%s" % [Loc.pick(o), sub], _act.bind(i), ro)
 		"rest":
-			lt.add_child(UI.label(Loc.t("mr_kind_rest"), 22, UI.INK))
-			lt.add_child(UI.label(Loc.t("mr_rest_text"), 20, UI.INK))
-			_relic_line(lt)
-			_btn(Loc.t("mr_rest_rest"), _act.bind(0), ro, true)
-			_btn(Loc.t("mr_rest_drill"), _act.bind(1), ro, true)
+			_scene(lt, "rest", stage, Loc.t("mr_kind_rest"), Loc.t("mr_rest_text"))
+			_btn(Loc.t("mr_rest_rest"), _act.bind(0), ro, "lantern")
+			_btn(Loc.t("mr_rest_drill"), _act.bind(1), ro, "drum")
 		"market":
-			lt.add_child(UI.label(Loc.t("mr_kind_market"), 22, UI.INK))
-			lt.add_child(UI.label(Loc.t("mr_market_text") % int(st["food"]), 20, UI.INK))
+			_scene(lt, "market", stage, Loc.t("mr_kind_market"), Loc.t("mr_market_text") % int(st["food"]))
 			var rep: Dictionary = st["report"]
 			if str(rep.get("kind", "")) == "buy":
-				var what := fx_text(rep.get("fx", {}))
-				lt.add_child(UI.label(Loc.t("mr_bought") % what, 18, UI.GREEN))
-			_relic_line(lt)
+				lt.add_child(UI.label(Loc.t("mr_bought") % fx_text(rep.get("fx", {})), UI.T_BODY, UI.GREEN))
 			for i in opts.size():
 				var o: Dictionary = opts[i]
 				var txt: String
@@ -355,23 +416,85 @@ func show_run() -> void:
 						txt = Loc.t("mr_recruit") % [int(o["troops"]), int(o["price"])]
 					_:
 						txt = Loc.t("mr_leave")
-				if opts[i].has("ok") and not bool(o["ok"]):
+				var short := o.has("ok") and not bool(o["ok"])
+				if short:
 					txt += Loc.t("mr_cannot")
-				var b := _btn(txt, _act.bind(i), ro, true)
-				if o.has("ok") and not bool(o["ok"]):
-					b.disabled = true
-	if not _opt_btns.is_empty():
-		_opt_btns[0].grab_focus.call_deferred()
+				_btn(txt, _act.bind(i), ro).disabled = short
+	if phase != "map" and bool((st["travel"] as Dictionary).get("hunger", false)):
+		_warn(lt, Loc.t("mr_hunger"))
+	_baggage(lt)
+	for b in _opt_btns:
+		if not b.disabled:
+			b.grab_focus.call_deferred()
+			break
 
 
-func _relic_line(parent: Control) -> void:
-	var rs: Array = st["relics"]
-	if rs.is_empty():
+## The country the army marches through; left out where the window is low.
+func _picture(parent: Control) -> void:
+	var art: Array = ROUTE_ART.get(str(st["route"]), [])
+	if art.is_empty() or get_viewport_rect().size.y < 600.0:
 		return
+	var tex := Fx.tex(art[0])
+	if tex == null:
+		return
+	var pic := TextureRect.new()
+	var part := AtlasTexture.new()  # without the frame painted round the picture
+	part.atlas = tex
+	part.region = Rect2(Vector2(tex.get_size()) * Vector2(0.03, float(art[1])), Vector2(tex.get_size()) * Vector2(0.94, 0.47))
+	pic.texture = part
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	pic.custom_minimum_size.y = 190
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pic.draw.connect(func(): pic.draw_rect(Rect2(Vector2.ZERO, pic.size), UI.INK, false, 3.0))
+	parent.add_child(pic)
+
+
+func _foe(boss: bool) -> String:
+	return Loc.pick(L.route(str(st["route"]))["boss" if boss else "foe"])
+
+
+## Where the army is and what happens there.
+func _scene(parent: Control, kind: String, stage: String, head: String, text := "", ink: Color = UI.RED) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", UI.S4)
+	parent.add_child(row)
+	row.add_child(_emblem(kind))
+	var words := VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	words.add_theme_constant_override("separation", 2)
+	row.add_child(words)
+	words.add_child(UI.label(stage, UI.T_CAPTION, UI.INK_SOFT))
+	words.add_child(UI.heading(head, UI.T_H3, ink))
+	if text != "":
+		parent.add_child(UI.label(text, UI.T_BODY, UI.INK))
+
+
+func _warn(parent: Control, text: String) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", UI.S2)
+	var m := UI.mark("warn")
+	m.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(m)
+	var l := UI.label(text, UI.T_CAPTION, UI.RED)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(l)
+	parent.add_child(row)
+
+
+## Treasures carried, and extra force for the next battle.
+func _baggage(parent: Control) -> void:
+	var lines: PackedStringArray = []
 	var names: PackedStringArray = []
-	for id: String in rs:
+	for id: String in st["relics"]:
 		names.append(relic_name(id))
-	parent.add_child(UI.label(Loc.t("mr_relics_short") % ", ".join(names), 16, Color(UI.INK, 0.85)))
+	if not names.is_empty():
+		lines.append(Loc.t("mr_relics_short") % ", ".join(names))
+	if int(st["edge"]) > 0:
+		lines.append((Loc.t("mr_edge") % int(st["edge"])).trim_prefix(" · "))
+	if not lines.is_empty():
+		parent.add_child(UI.well(UI.label("\n".join(lines), UI.T_CAPTION, UI.INK)))
 
 
 func _act(i: int) -> void:
@@ -394,26 +517,43 @@ func _act(i: int) -> void:
 func _show_report(lt: VBoxContainer, ro: VBoxContainer) -> void:
 	var rep: Dictionary = st["report"]
 	var kind := str(rep["kind"])
-	var fx: Dictionary = rep.get("fx", {})
+	var stage := Loc.t("mr_stage") % [mini(int(st["layer"]) + 1, L.LAYERS), L.LAYERS, place_name(int(st["layer"]))]
 	match kind:
 		"battle", "boss":
 			var win: bool = rep["win"]
 			var d: Array = rep["dice"]
-			lt.add_child(UI.label(Loc.t("mr_rep_win" if win else "mr_rep_lose") % [float(rep["me"]) - d[0], float(rep["foe"]) - d[1], d[0], d[1]], 22, UI.GREEN if win else UI.RED))
-			lt.add_child(UI.label(Loc.t("mr_tac_%d" % int(rep["tactic"])).split(" (")[0], 20, UI.INK))
-			lt.add_child(UI.label(Loc.t("mr_rep_match" if bool(rep["match"]) else "mr_rep_nomatch"), 20, UI.INK))
+			_scene(lt, kind, Loc.t("mr_battle_head") % _foe(kind == "boss"),
+				Loc.t("mr_rep_win" if win else "mr_rep_lose") % [float(rep["me"]) - d[0], float(rep["foe"]) - d[1], d[0], d[1]], "", UI.GREEN if win else UI.RED)
+			var most := maxf(maxf(float(rep["me"]), float(rep["foe"])), 1.0)
+			for side: Array in [[Loc.t("mr_troops"), rep["me"], "jade"], [_foe(kind == "boss"), rep["foe"], "bad"]]:
+				var row := HBoxContainer.new()
+				row.add_theme_constant_override("separation", UI.S3)
+				var who := UI.label(side[0], UI.T_CAPTION, UI.INK)
+				who.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				row.add_child(who)
+				var bar := UI.bar(side[2], 20)
+				bar.max_value = most
+				bar.step = 0.1
+				bar.value = float(side[1])
+				bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+				bar.size_flags_stretch_ratio = 1.6
+				row.add_child(bar)
+				lt.add_child(row)
+			var good := bool(rep["match"])
+			lt.add_child(UI.label(Loc.t("mr_tac_%d" % int(rep["tactic"])).split(" (")[0] + ": " + Loc.t("mr_rep_match" if good else "mr_rep_nomatch"), UI.T_BODY, UI.INK))
 		"event":
 			var ev := L.event(str(rep["event"]))
-			lt.add_child(UI.label(Loc.pick(ev["title"]), 22, UI.INK))
+			_scene(lt, "event", stage, Loc.pick(ev["title"]))
 			if bool(rep["risk"]):
-				lt.add_child(UI.label(Loc.t("mr_ev_ok" if bool(rep["ok"]) else "mr_ev_bad"), 22, UI.GREEN if bool(rep["ok"]) else UI.RED))
+				lt.add_child(UI.heading(Loc.t("mr_ev_ok" if bool(rep["ok"]) else "mr_ev_bad"), UI.T_H3, UI.GREEN if bool(rep["ok"]) else UI.RED))
 		"rest":
-			lt.add_child(UI.label(Loc.t("mr_kind_rest"), 22, UI.INK))
-	lt.add_child(UI.label(Loc.t("mr_result_line") % fx_text(fx), 20, UI.INDIGO))
+			_scene(lt, "rest", stage, Loc.t("mr_kind_rest"))
+	lt.add_child(UI.card(UI.label(Loc.t("mr_result_line") % fx_text(rep.get("fx", {})), UI.T_BODY, UI.INK), "gold"))
 	if bool((st["travel"] as Dictionary).get("hunger", false)):
-		lt.add_child(UI.label(Loc.t("mr_hunger"), 18, UI.RED))
-	var b := _btn(Loc.t("mr_continue"), _continue, ro, true)
-	UI.primary(b)
+		_warn(lt, Loc.t("mr_hunger"))
+	var b := UI.primary(_btn(Loc.t("mr_continue"), _continue, ro))
+	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	b.grab_focus.call_deferred()
 
 
@@ -426,24 +566,15 @@ func _continue() -> void:
 
 func show_pause() -> void:
 	_clear()
-	var cols := _two_columns()
-	var lv := _scroll(cols[0])
-	lv.add_child(UI.label(Loc.t("mr_pause_head"), 28, UI.RED))
-	lv.add_child(UI.label(Loc.t("mr_intro"), 18, UI.INK))
-	lv.add_child(UI.label(Loc.t("mr_keys"), 16, Color(UI.INK, 0.75)))
-	var rv := _scroll(cols[1])
-	var go := _btn(Loc.t("mr_resume"), show_run, rv)
-	UI.primary(go)
-	_btn(Loc.t("mr_restart"), restart, rv)
-	_btn(Loc.t("mr_quit"), quit_game, rv)
-	rv.add_child(UI.label(Loc.t("mr_relics_head"), 22, UI.RED))
-	var rs: Array = st.get("relics", [])
-	if rs.is_empty():
-		rv.add_child(UI.label(Loc.t("mr_relics_none"), 18, UI.INK))
-	for id: String in rs:
+	var lines: Array = []
+	for id: String in st.get("relics", []):
 		var r := L.relic(id)
-		rv.add_child(UI.label(Loc.t("mr_relic_line") % [Loc.pick(r["name"]), Loc.pick(r["desc"])], 17, UI.INK))
-	go.grab_focus.call_deferred()
+		lines.append(Loc.t("mr_relic_line") % [Loc.pick(r["name"]), Loc.pick(r["desc"])])
+	if lines.is_empty():
+		lines.append(Loc.t("mr_relics_none"))
+	Shell.finish(_body, {"won": false, "head": Loc.t("mr_pause_head"),
+		"stats": Shell.steps([Loc.t("mr_intro")]), "learn_title": Loc.t("mr_relics_head"), "learn": lines,
+		"buttons": [[Loc.t("mr_quit"), quit_game, "quiet"], [Loc.t("mr_restart"), restart, ""], [Loc.t("mr_resume"), show_run, "primary"]]})
 
 
 # ---- result ----------------------------------------------------------------------------------------
@@ -456,36 +587,22 @@ func show_result() -> void:
 		_result = L.record(Save, st)
 		Save.save()
 		Sfx.play("win" if bool(st["won"]) else "lose")
-	var cols := _two_columns()
-	var lv := _scroll(cols[0])
 	var won := bool(st["won"])
 	var head: String = {"win": "mr_end_win", "beaten": "mr_end_beaten", "dispersed": "mr_end_dispersed"}.get(str(st["end"]), "mr_end_beaten")
-	lv.add_child(UI.label(Loc.t(head), 30, UI.GREEN if won else UI.RED, HORIZONTAL_ALIGNMENT_LEFT, true))
-	lv.add_child(UI.stars(int(_result["stars"])))
-	lv.add_child(UI.label(Loc.t("mr_score") % int(_result["score"]), 24, UI.INK))
-	if bool(_result["new_best"]):
-		lv.add_child(UI.label(Loc.t("mr_new_best"), 22, UI.RED))
-	lv.add_child(UI.label(Loc.t("mr_xp_gain") % int(_result["xp"]), 20, UI.INDIGO))
+	var stats: Array = [Loc.t("mr_xp_gain") % int(_result["xp"])]
 	for b: String in _result["badges"]:
-		lv.add_child(UI.label(Loc.t("mr_new_badge") % Loc.t("mr_badge_" + b), 20, UI.RED))
+		stats.append(Loc.t("mr_new_badge") % Loc.t("mr_badge_" + b))
 	for r: String in _result["routes"]:
-		lv.add_child(UI.label(Loc.t("mr_new_route") % Loc.pick(L.route(r)["name"]), 20, UI.RED))
+		stats.append(Loc.t("mr_new_route") % Loc.pick(L.route(r)["name"]))
 	if not won:
-		lv.add_child(UI.label(Loc.t("mr_end_lose_hint"), 18, UI.INK))
-	var learn := VBoxContainer.new()
-	learn.add_theme_constant_override("separation", 6)
-	learn.add_child(UI.label(Loc.t("mr_learn_head"), 22, UI.RED))
-	learn.add_child(UI.label(Loc.pick(L.route(str(st["route"]))["history"]), 18, UI.INK))
+		stats.append(Loc.t("mr_end_lose_hint"))
+	var learn: Array = [L.route(str(st["route"]))["history"]]
 	var rs: Array = st["relics"]
 	if not rs.is_empty():
 		var r := L.relic(str(rs[0]))
-		var f := Loc.pick(r["fact"])
-		learn.add_child(UI.label("%s: %s" % [Loc.pick(r["name"]), f], 17, UI.INK))
-	learn.add_child(UI.label(Loc.t("mr_learn_note"), 15, Color(UI.INK, 0.7)))
-	lv.add_child(UI.panel(learn))
-	var rv := _scroll(cols[1])
-	var again := _btn(Loc.t("mr_restart"), restart, rv)
-	UI.primary(again)
-	_btn(Loc.t("mr_to_routes"), show_start, rv)
-	_btn(Loc.t("mr_quit"), quit_game, rv)
-	again.grab_focus.call_deferred()
+		learn.append("%s: %s" % [Loc.pick(r["name"]), Loc.pick(r["fact"])])
+	var new_best := bool(_result["new_best"])
+	Shell.finish(_body, {"won": won, "head": Loc.t(head), "score": int(_result["score"]), "new_best": new_best,
+		"best": Loc.t("mr_new_best") if new_best else "", "stars": int(_result["stars"]), "stats": stats,
+		"learn_title": Loc.t("mr_learn_head"), "learn": learn, "note": Loc.t("mr_learn_note"),
+		"buttons": [[Loc.t("mr_quit"), quit_game, "quiet"], [Loc.t("mr_to_routes"), show_start, ""], [Loc.t("mr_restart"), restart, "primary"]]})

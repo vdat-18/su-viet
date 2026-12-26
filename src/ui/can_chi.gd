@@ -4,12 +4,16 @@ extends Control
 ## Kids tool "Em sinh năm con gì?" and a 5-question quiz. Logic: src/core/can_chi.gd, data: src/data/can_chi.json.
 ## Args: back (scene to return to, default "explore"), year (int, optional).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const Core := preload("res://src/core/can_chi.gd")
 
 var args: Dictionary = {}
 var _d: Dictionary = {}
 var _events: Array = []
 var _y := 2000
+var _page: VBoxContainer
+var _scroll: ScrollContainer
+var _stat: Label
 var _host: VBoxContainer
 var _edit: LineEdit
 var _big: Label
@@ -29,12 +33,14 @@ var _qbtns: Array[Button] = []
 func _ready() -> void:
 	_d = Core.load_all()
 	_events = Core.build_events(Data.episodes, Core.load_yearline())
-	var content := UI.page(self, Loc.t("cc_title"), str(args.get("back", "explore")))
-	content.add_theme_constant_override("separation", 8)
+	_page = Shell.open(self, Loc.t("cc_title"), str(args.get("back", "explore")), {"help": Shell.steps([Loc.t("cc_desc")])})
+	_page.add_theme_constant_override("separation", 8)
+	_stat = Shell.stat(_page, "now")
 	var sc := ScrollContainer.new()
+	_scroll = sc
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	content.add_child(sc)
+	_page.add_child(sc)
 	_host = VBoxContainer.new()
 	_host.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_host.add_theme_constant_override("separation", 10)
@@ -47,6 +53,12 @@ func _clear() -> void:
 	for c in _host.get_children():
 		c.queue_free()
 		_host.remove_child(c)
+	for c in _page.get_children():  # the end card stands in for the scroller
+		if c != _scroll:
+			_page.remove_child(c)
+			c.queue_free()
+	_scroll.show()
+	_scroll.scroll_vertical = 0
 	_qbtns.clear()
 
 
@@ -79,7 +91,8 @@ func show_tool() -> void:
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(sp)
-	row.add_child(UI.button(Loc.t("cc_quiz_btn"), start_quiz, Vector2(170, 56)))
+	var quiz := UI.primary(UI.button(Loc.t("cc_quiz_btn"), start_quiz, Vector2(170, 56)))
+	row.add_child(quiz)
 	var pc := PanelContainer.new()
 	_host.add_child(pc)
 	var rv := VBoxContainer.new()
@@ -107,6 +120,7 @@ func show_tool() -> void:
 	_host.add_child(UI.label(Loc.t("cc_kids_tet"), 18, UI.INDIGO))
 	_host.add_child(UI.label(Loc.t("cc_draft") % Core.max_year(_d), 16, Color(UI.INK, 0.8)))
 	_refresh()
+	quiz.grab_focus()
 
 
 func step(delta: int) -> void:
@@ -131,6 +145,7 @@ func _refresh() -> void:
 		return
 	_edit.text = str(_y)
 	_big.text = Core.name_of(_d, _y, Loc.lang)
+	_stat.text = _big.text  # stays in sight while the events scroll
 	_animal_l.text = Loc.t("cc_animal") % Core.animal(_d, _y, Loc.lang)
 	_elem_l.text = Loc.t("cc_element") % Core.element(_d, _y, Loc.lang)
 	var r := Core.reign(_d, _y)
@@ -174,13 +189,11 @@ func _show_question() -> void:
 		_host.add_child(UI.button(Loc.t("cc_to_tool"), show_tool, Vector2(220, 56)))
 		return
 	if _qi >= _qs.size():
-		_host.add_child(UI.label(Loc.t("cc_score") % [_score, _qs.size()], 36, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-		_host.add_child(UI.button(Loc.t("cc_again"), start_quiz, Vector2(220, 56)))
-		_host.add_child(UI.button(Loc.t("cc_to_tool"), show_tool, Vector2(220, 56)))
+		_show_result()
 		return
 	var q: Dictionary = _qs[_qi]
 	_answered = false
-	_host.add_child(UI.label(Loc.t("cc_q_count") % [_qi + 1, _qs.size()], 20, UI.INDIGO))
+	_stat.text = Loc.t("cc_q_count") % [_qi + 1, _qs.size()]
 	var key := "cc_q_canchi" if q["kind"] == "canchi" else "cc_q_animal"
 	_host.add_child(UI.label(Loc.t(key) % [q["year"], Loc.pick(q["title"])], 26))
 	var grid := GridContainer.new()
@@ -193,13 +206,25 @@ func _show_question() -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grid.add_child(b)
 		_qbtns.append(b)
+	_qbtns[0].grab_focus()
 	_qfeed = UI.label("", 24, UI.INK)
 	_host.add_child(_qfeed)
 	var last := _qi == _qs.size() - 1
 	_qnext = UI.button(Loc.t("cc_finish") if last else Loc.t("cc_next"), func(): _qi += 1; _show_question(), Vector2(220, 56))
+	UI.primary(_qnext)
 	_qnext.name = "QNext"
 	_qnext.visible = false
 	_host.add_child(_qnext)
+
+
+func _show_result() -> void:
+	_scroll.hide()
+	var learn: Array = []
+	for q: Dictionary in _qs:
+		learn.append("%d (%s): %s" % [q["year"], Loc.pick(q["title"]), _choice_text(q, int(q["choices"][int(q["answer"])]))])
+	Shell.finish(_page, {"won": _score * 2 >= _qs.size(), "head": Loc.t("cc_score") % [_score, _qs.size()],
+		"seal": "best" if _score == _qs.size() else "done", "learn": learn, "note": Loc.t("cc_draft") % Core.max_year(_d),
+		"buttons": [[Loc.t("cc_to_tool"), show_tool, "quiet"], [Loc.t("cc_again"), start_quiz, "primary"]]})
 
 
 func answer(i: int) -> void:
@@ -216,3 +241,4 @@ func answer(i: int) -> void:
 	for b in _qbtns:
 		b.disabled = true
 	_qnext.visible = true
+	_qnext.grab_focus()

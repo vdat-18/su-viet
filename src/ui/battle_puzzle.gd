@@ -8,7 +8,9 @@ extends Control
 ## Args: back (scene to return to, default "explore"), puzzle (id: open it straight away).
 
 const BP := preload("res://src/core/battle_puzzle.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 const STEP_SEC := 1.7
+const MAT := 9.0             # paper edge around the map
 const TERRAIN := {
 	"sea": Color("8fb8c8"), "water": Color("a9c8d6"), "land": Color("e2d3a4"), "hill": Color("c4a878"),
 	"forest": Color("9db87a"), "marsh": Color("a8b890"), "wall": Color("9a8a78"),
@@ -29,7 +31,7 @@ var _body: VBoxContainer
 var _map: Control
 var _right: VBoxContainer
 var _right_scroll: ScrollContainer
-var _bar: HFlowContainer
+var _bar: HBoxContainer
 var _status: Label
 var _hint_label: Label
 var _tray: Dictionary = {}   # piece id -> Button
@@ -44,11 +46,9 @@ var _marks: Dictionary = {}  # zone id -> true / false (step result shown on the
 
 func _ready() -> void:
 	Sfx.music("story")
-	var content := UI.page(self, Loc.t("bpz_title"), str(args.get("back", "explore")))
-	_body = VBoxContainer.new()
-	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 10)
-	content.add_child(_body)
+	_body = Shell.open(self, Loc.t("bpz_title"), str(args.get("back", "explore")),
+		{"help": Shell.steps([Loc.t("bpz_intro")]) + [Loc.t("bpz_pick")] + Shell.steps([Loc.t("bpz_star_rule")]),
+			"on_help": func(open: bool): _timer.paused = open})  # the battle report waits
 	_timer = Timer.new()
 	_timer.one_shot = true
 	_timer.timeout.connect(_reveal_next)
@@ -62,6 +62,7 @@ func _ready() -> void:
 
 
 func _clear_body() -> void:
+	Shell.cheer(self, null, "")
 	_tray.clear()
 	_zone_btns.clear()
 	_status = null
@@ -86,36 +87,38 @@ func show_list() -> void:
 	_clear_body()
 	var ps: Array = BP.puzzles()
 	if ps.is_empty():
-		_body.add_child(UI.label(Loc.t("bpz_empty"), 24, UI.INK))
+		Shell.intro(_body, {"steps": [Loc.t("bpz_empty")]})
 		return
-	_body.add_child(UI.label(Loc.t("bpz_intro"), 20, Color(UI.INK, 0.85)))
-	_body.add_child(UI.label(Loc.t("bpz_total") % [BP.total_stars(), ps.size() * 3], 20, UI.GOLD_TEXT))
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	sc.follow_focus = true
-	_body.add_child(sc)
 	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 8)
-	sc.add_child(vb)
-	var first: Button = null
+	vb.add_theme_constant_override("separation", UI.S2)
+	var next: Button = null
 	for p in ps:
 		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 12)
+		row.add_theme_constant_override("separation", UI.S3)
 		vb.add_child(row)
 		var pid := str(p["id"])
+		var got := BP.stars_of(pid)
 		var txt: String = Loc.t("bpz_row") % [Loc.pick(p["title"]), str(p["year"]), Loc.t("bpz_diff_%d" % int(p["diff"]))]
-		var b := UI.button(txt, open.bind(pid), Vector2(0, 64))
+		if Loc.pick(p["title"]).contains(str(p["year"])):  # the title says it already
+			txt = txt.replace(" (%s)" % str(p["year"]), "")
+		var b := UI.button(txt, open.bind(pid), Vector2(400, 58))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		UI.tone(b, ["jade", "gold", "red"][clampi(int(p["diff"]) - 1, 0, 2)])
 		row.add_child(b)
-		row.add_child(UI.stars(BP.stars_of(pid), 26))
-		if first == null:
-			first = b
-	if first:
-		first.grab_focus()
+		var st := UI.stars(got, 28)
+		st.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(st)
+		if next == null and got == 0:
+			next = b
+	if next == null:
+		next = vb.get_child(0).get_child(0)
+	var total := BP.total_stars()
+	Shell.intro(_body, {"steps": Shell.steps([Loc.t("bpz_intro")]), "extra": vb, "wide": true, "note": Loc.t("bpz_draft"),
+		"best": Loc.t("bpz_total") % [total, ps.size() * 3] if total > 0 else "",
+		"seal": "" if total == 0 else ("best" if total >= ps.size() * 3 else "done")})
+	next.grab_focus()
 
 
 # ---------------------------------------------------------------- one puzzle
@@ -140,9 +143,10 @@ func _enter_plan() -> void:
 	_prog_tgt = 0.0
 	_tide = 0.5
 	_clear_body()
+	_tally()
 	var main := HBoxContainer.new()
 	main.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	main.add_theme_constant_override("separation", 12)
+	main.add_theme_constant_override("separation", UI.S4)
 	_body.add_child(main)
 	_map = Control.new()
 	_map.custom_minimum_size = Vector2(300, 190)
@@ -156,26 +160,33 @@ func _enter_plan() -> void:
 	for z in puzzle["zones"]:
 		var zid := str(z["id"])
 		var b := UI.button("", _on_zone.bind(zid), Vector2(90, 56))
-		b.add_theme_font_size_override("font_size", 15)
+		b.add_theme_font_size_override("font_size", UI.fs(UI.T_MICRO))
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.focus_entered.connect(_zone_info.bind(zid))
 		b.mouse_entered.connect(_zone_info.bind(zid))
 		_map.add_child(b)
+		b.draw.connect(_draw_zone.bind(b, zid))
 		_zone_btns[zid] = b
 	_right_scroll = ScrollContainer.new()
-	_right_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_right_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_right_scroll.size_flags_stretch_ratio = 2.0
-	_right_scroll.custom_minimum_size = Vector2(250, 0)
 	_right_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_right_scroll.follow_focus = true
-	main.add_child(_right_scroll)
 	_right = VBoxContainer.new()
 	_right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_right.add_theme_constant_override("separation", 8)
-	_right_scroll.add_child(_right)
-	_bar = HFlowContainer.new()
-	_bar.add_theme_constant_override("h_separation", 10)
-	_bar.add_theme_constant_override("v_separation", 6)
+	_right.add_theme_constant_override("separation", UI.S3)
+	var room := MarginContainer.new()  # focus rings and lower edges
+	room.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for side: Array in [["left", 5], ["right", 7], ["top", 4], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	room.add_child(_right)
+	_right_scroll.add_child(room)
+	var sheet := UI.panel(_right_scroll)
+	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sheet.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sheet.size_flags_stretch_ratio = 2.0
+	sheet.custom_minimum_size = Vector2(300, 0)
+	main.add_child(sheet)
+	_bar = HBoxContainer.new()
+	_bar.add_theme_constant_override("separation", UI.S3)
 	_body.add_child(_bar)
 	_build_plan_panel()
 	_build_plan_bar()
@@ -187,6 +198,9 @@ func _enter_plan() -> void:
 		first_btn = _tray.values()[0]
 	if first_btn:
 		first_btn.grab_focus()
+	await get_tree().process_frame
+	if is_instance_valid(_right_scroll):  # the first focus must not scroll the title away
+		_right_scroll.scroll_vertical = 0
 
 
 func _bi_label(d: Variant, size: int, color: Color = UI.INK) -> Control:
@@ -196,48 +210,81 @@ func _bi_label(d: Variant, size: int, color: Color = UI.INK) -> Control:
 	if Loc.bilingual:
 		var other := Loc.pick(d, Loc.other())
 		if other != "" and other != Loc.pick(d):
-			vb.add_child(UI.label(other, maxi(size - 3, 14), Color(color, 0.65)))
+			vb.add_child(UI.label(other, maxi(size - 3, 14), UI.INK_SOFT))
 	return vb
 
 
+## Header readout: stars of this battle.
+func _tally() -> void:
+	Shell.stat(_body, "stars", "star").text = "%d/3" % BP.stars_of(str(puzzle["id"]))
+
+
 func _head(parent: Control) -> void:
-	parent.add_child(UI.label(Loc.pick(puzzle["title"]) + " (" + str(puzzle["year"]) + ")", 24, UI.RED))
-	parent.add_child(UI.rich(UI.kind_badge(str(puzzle["label"])), 18))
+	parent.add_child(UI.heading(Loc.pick(puzzle["title"]) + ("" if Loc.pick(puzzle["title"]).contains(str(puzzle["year"])) else " (%s)" % str(puzzle["year"])), UI.T_H3))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", UI.S3)
+	parent.add_child(row)
+	var kind := UI.rich(UI.kind_badge(str(puzzle["label"])), UI.T_CAPTION)
+	kind.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(kind)
 	if bool(puzzle.get("draft", false)):
-		parent.add_child(UI.label(Loc.t("bpz_draft_tag"), 15, Color(UI.INK, 0.7)))
+		var tag := UI.label(Loc.t("bpz_draft_tag"), UI.T_MICRO, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_RIGHT)
+		tag.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tag.size_flags_stretch_ratio = 2.0
+		row.add_child(tag)
 
 
 func _build_plan_panel() -> void:
 	_head(_right)
-	_status = UI.label("", 17, UI.INDIGO)
-	_right.add_child(_status)
-	_right.add_child(UI.label(Loc.t("bpz_pick"), 16, Color(UI.INK, 0.8)))
-	var tray := HFlowContainer.new()
-	tray.add_theme_constant_override("h_separation", 8)
-	tray.add_theme_constant_override("v_separation", 6)
+	_right.add_child(UI.label(Loc.t("bpz_goal") % Loc.pick(puzzle["goal"]), UI.T_CAPTION, UI.INK))
+	if Loc.bilingual:
+		_right.add_child(UI.label(Loc.pick(puzzle["goal"], Loc.other()), UI.T_MICRO, UI.INK_SOFT))
+	_hint_label = UI.heading("", UI.T_CAPTION, UI.GREEN)
+	var tip := UI.card(_hint_label, "gold")
+	tip.visible = false
+	_right.add_child(tip)
+	var tray := GridContainer.new()
+	tray.columns = 2
+	tray.add_theme_constant_override("h_separation", UI.S2)
+	tray.add_theme_constant_override("v_separation", UI.S2)
 	_right.add_child(tray)
 	var defs: Dictionary = BP.piece_defs()
 	for t in BP.supply(puzzle):
-		var b := UI.button("", _select.bind(str(t)), Vector2(110, 56))
-		b.add_theme_font_size_override("font_size", 17)
+		var b := UI.button("", _select.bind(str(t)), Vector2(130, 64))
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.add_theme_font_size_override("font_size", UI.fs(17))
 		b.tooltip_text = Loc.pick(defs[t]["name"])
+		b.draw.connect(_draw_tray.bind(b, str(t)))
 		tray.add_child(b)
 		_tray[str(t)] = b
-	_hint_label = UI.label("", 17, UI.GREEN)
-	_hint_label.visible = false
-	_right.add_child(_hint_label)
-	_right.add_child(UI.label(Loc.t("bpz_goal") % Loc.pick(puzzle["goal"]), 17, UI.INK))
-	if Loc.bilingual:
-		_right.add_child(UI.label(Loc.pick(puzzle["goal"], Loc.other()), 15, Color(UI.INK, 0.65)))
-	_right.add_child(UI.label(Loc.t("bpz_enemy") % Loc.pick(puzzle["map"]["enemy"]), 16, Color(UI.INK, 0.75)))
-	_right.add_child(UI.label(Loc.t("bpz_draft"), 14, Color(UI.INK, 0.65)))
+	_right.add_child(UI.label(Loc.t("bpz_enemy") % Loc.pick(puzzle["map"]["enemy"]), UI.T_CAPTION, UI.RED))
+	_right.add_child(UI.label(Loc.t("bpz_draft"), UI.T_MICRO, UI.INK_SOFT))
+
+
+## The strip under the map: a line of text at the left, the buttons at the right, the red one last.
+func _fill_bar(words: String, buttons: Array[Button]) -> Label:
+	for ch in _bar.get_children():
+		_bar.remove_child(ch)
+		ch.queue_free()
+	var l := UI.heading(words, UI.T_CAPTION, UI.INDIGO)
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.max_lines_visible = 3
+	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var well := UI.card(l)
+	well.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_bar.add_child(well)
+	for b in buttons:
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		_bar.add_child(b)
+	return l
 
 
 func _build_plan_bar() -> void:
-	var go := UI.primary(UI.button(Loc.t("bpz_start"), start, Vector2(190, 60)))
-	_bar.add_child(go)
-	_bar.add_child(UI.button(Loc.t("bpz_hint"), show_hint, Vector2(140, 60)))
-	_bar.add_child(UI.button(Loc.t("bpz_reset"), reset_plan, Vector2(140, 60)))
+	_status = _fill_bar(Loc.t("bpz_pick"), [
+		UI.quiet(UI.button_icon("replay", Loc.t("bpz_reset"), reset_plan, Vector2(140, 64))),
+		UI.button_icon("lantern", Loc.t("bpz_hint"), show_hint, Vector2(140, 64)),
+		UI.primary(UI.button_icon("play", Loc.t("bpz_start"), start, Vector2(190, 64)))])
 
 
 func _piece_name(t: String, key: String = "short") -> String:
@@ -255,25 +302,32 @@ func _refresh_plan() -> void:
 	for t in _tray:
 		i += 1
 		var b: Button = _tray[t]
-		var mark := "> " if t == selected else ""
-		b.text = "%d. %s%s\n%s" % [i, mark, _piece_name(t), Loc.t("bpz_left") % int(left.get(t, 0))]
+		b.text = "%d. %s\n%s" % [i, _piece_name(t), Loc.t("bpz_left") % int(left.get(t, 0))]
 		b.disabled = phase != "plan"
-		b.modulate = Color(1, 1, 1, 1.0 if int(left.get(t, 0)) > 0 else 0.55)
+		UI.selected(b, t == selected)
+		if t == selected:
+			b.icon = null  # the tick sits on the piece, see _draw_tray()
+		b.queue_redraw()
 	for z in puzzle["zones"]:
 		var zid := str(z["id"])
 		var b: Button = _zone_btns[zid]
 		var held := str(plan.get(zid, ""))
-		var line2 := _piece_name(held) if held != "" else "-"
-		var m := ""
+		b.text = Loc.pick(z["name"]) + "\n" + (_piece_name(held) if held != "" else "-")
+		var face := UI.PAPER_LIGHT
+		var edge := UI.INK
 		if _marks.has(zid):
-			m = " [v]" if bool(_marks[zid]) else " [x]"
-		b.text = Loc.pick(z["name"]) + "\n" + line2 + m
-		if _marks.has(zid):
-			b.self_modulate = Color("9fd49a") if bool(_marks[zid]) else Color("e89a8f")
+			face = UI.WASH_JADE if bool(_marks[zid]) else UI.WASH_RED
+			edge = UI.GREEN_DEEP if bool(_marks[zid]) else UI.RED
 		elif held != "":
-			b.self_modulate = _piece_color(held).lerp(Color.WHITE, 0.5)
-		else:
-			b.self_modulate = Color.WHITE
+			face = UI.GOLD_LIGHT
+		var key := [face, edge]
+		if b.get_meta("face", []) != key:
+			b.set_meta("face", key)
+			var sb := UI.box(face, edge, UI.R_M, 4 if _marks.has(zid) else 3, 6)
+			for state: String in ["normal", "disabled"]:
+				b.add_theme_stylebox_override(state, sb)
+			b.add_theme_color_override("font_disabled_color", UI.INK)
+		b.queue_redraw()
 	if _map:
 		_map.queue_redraw()
 
@@ -368,7 +422,10 @@ func show_hint() -> void:
 	_hint_label.text = Loc.t("bpz_hint_title") + " " + Loc.pick(puzzle["hint"])
 	if Loc.bilingual:
 		_hint_label.text += "\n" + Loc.pick(puzzle["hint"], Loc.other())
-	_hint_label.visible = true
+	var tip := _hint_label.get_parent()
+	while not tip is PanelContainer:
+		tip = tip.get_parent()
+	(tip as Control).visible = true
 
 
 func reset_plan() -> void:
@@ -406,30 +463,36 @@ func start() -> void:
 	_hint_label = null
 	_status = null
 	_head(_right)
-	_right.add_child(UI.label(Loc.t("bpz_playing"), 20, UI.INDIGO))
+	_right.add_child(UI.heading(Loc.t("bpz_playing"), UI.T_BODY, UI.INDIGO))
 	_log = VBoxContainer.new()
 	_log.add_theme_constant_override("separation", 8)
 	_log.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_right.add_child(_log)
-	for ch in _bar.get_children():
-		_bar.remove_child(ch)
-		ch.queue_free()
-	var skip := UI.primary(UI.button(Loc.t("bpz_skip"), skip_playback, Vector2(260, 60)))
-	_bar.add_child(skip)
+	var skip := UI.primary(UI.button_icon("next", Loc.t("bpz_skip"), skip_playback, Vector2(280, 64)))
+	_fill_bar(Loc.t("bpz_enemy") % Loc.pick(puzzle["map"]["enemy"]), [skip])
 	skip.grab_focus()
 	_reveal_next()
 
 
 func _step_row(s: Dictionary) -> Control:
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 2)
-	var head := "[v] " if bool(s["ok"]) else "[x] "
-	var word := Loc.t("bpz_ok") if bool(s["ok"]) else Loc.t("bpz_bad")
+	var ok := bool(s["ok"])
+	var word := Loc.t("bpz_ok") if ok else Loc.t("bpz_bad")
 	if not bool(s["critical"]):
 		word = Loc.t("bpz_bonus") + ": " + word
-	vb.add_child(UI.label(head + word, 16, UI.GREEN if bool(s["ok"]) else UI.RED))
-	vb.add_child(_bi_label(s["text"], 17))
-	return vb
+	var vb := VBoxContainer.new()
+	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vb.add_theme_constant_override("separation", 2)
+	vb.add_child(UI.heading(word, UI.T_CAPTION, UI.GREEN if ok else UI.RED))
+	vb.add_child(_bi_label(s["text"], UI.T_CAPTION))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", UI.S3)
+	var m := UI.mark("ok" if ok else "bad", 28.0)
+	m.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	row.add_child(m)
+	row.add_child(vb)
+	var card := UI.card(row, "jade" if ok else "red")
+	UI.enter(card)
+	return card
 
 
 func _reveal_next() -> void:
@@ -482,51 +545,50 @@ func _finish() -> void:
 	var win: bool = bool(res["win"])
 	last_stars = BP.stars_for(res, hints_used, lost_before)
 	var best := BP.stars_of(str(puzzle["id"]))
+	var improved := last_stars > best
 	if win:
 		best = BP.record(str(puzzle["id"]), last_stars)
 	else:
 		lost_before += 1
 	Sfx.play("win" if win else "lose")
 	_refresh_plan()
+	_tally()
 	_build_result(win, best)
+	Shell.cheer(self, _map, Shell.tier(win, improved, last_stars, 3))
+	if win and improved:
+		Shell.bump(Shell.stat(_body, "stars", "star"))
 
 
+## The map stays in view with its seal; verdict, what happened and the real history stand beside it.
 func _build_result(win: bool, best: int) -> void:
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 8)
-	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_right.add_child(box)
-	box.add_child(UI.label(Loc.t("bpz_win") if win else Loc.t("bpz_lose"), 26, UI.GREEN if win else UI.RED))
+	var top := VBoxContainer.new()
+	top.add_theme_constant_override("separation", UI.S2)
+	top.add_child(UI.heading(Loc.t("bpz_win") if win else Loc.t("bpz_lose"), UI.T_H2 if win else UI.T_H3, UI.GREEN if win else UI.RED))
 	if win:
-		box.add_child(UI.stars(last_stars, 30))
-		box.add_child(UI.label(Loc.t("bpz_stars_got") % [last_stars, best], 17, UI.GOLD_TEXT))
-		box.add_child(UI.label(Loc.t("bpz_star_rule"), 14, Color(UI.INK, 0.7)))
+		top.add_child(UI.stars(last_stars, 44))
+		top.add_child(UI.heading(Loc.t("bpz_stars_got") % [last_stars, best], UI.T_CAPTION, UI.GOLD_TEXT))
+	var verdict := UI.card(top, "gold" if win else "")
+	_right.add_child(verdict)
+	_right.move_child(verdict, 0)
+	UI.enter(verdict)
 	var card := VBoxContainer.new()
-	card.add_theme_constant_override("separation", 6)
-	card.add_child(UI.label(Loc.t("bpz_real"), 22, UI.INDIGO))
-	card.add_child(UI.rich(UI.kind_badge(str(puzzle["label"])), 18))
-	card.add_child(_bi_label(puzzle["history"], 17))
-	card.add_child(UI.label(Loc.t("bpz_disputed"), 19, Color("a8761a")))
-	card.add_child(_bi_label(puzzle["disputed"], 16))
-	card.add_child(UI.label(Loc.t("bpz_source") % str(puzzle["source"]), 14, Color(UI.INK, 0.7)))
-	card.add_child(UI.label(Loc.t("bpz_game_note"), 14, Color(UI.INK, 0.7)))
-	card.add_child(UI.label(Loc.t("bpz_draft"), 14, Color(UI.INK, 0.7)))
-	var pn := UI.panel(card)
-	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	box.add_child(pn)
-	for ch in _bar.get_children():
-		_bar.remove_child(ch)
-		ch.queue_free()
-	var primary: Button
-	if win:
-		primary = UI.primary(UI.button(Loc.t("bpz_next"), next_puzzle, Vector2(200, 60)))
-		_bar.add_child(primary)
-		_bar.add_child(UI.button(Loc.t("bpz_again"), play_again, Vector2(160, 60)))
-	else:
-		primary = UI.primary(UI.button(Loc.t("bpz_edit"), edit_plan, Vector2(220, 60)))
-		_bar.add_child(primary)
-		_bar.add_child(UI.button(Loc.t("bpz_again"), play_again, Vector2(160, 60)))
-	_bar.add_child(UI.button(Loc.t("bpz_list"), show_list, Vector2(200, 60)))
+	card.add_theme_constant_override("separation", UI.S2)
+	card.add_child(UI.heading(Loc.t("bpz_real"), UI.T_H3, UI.INDIGO))
+	card.add_child(UI.rich(UI.kind_badge(str(puzzle["label"])), UI.T_CAPTION))
+	card.add_child(_bi_label(puzzle["history"], UI.T_CAPTION))
+	card.add_child(UI.heading(Loc.t("bpz_disputed"), UI.T_BODY, UI.GOLD_TEXT))
+	card.add_child(_bi_label(puzzle["disputed"], UI.T_CAPTION))
+	card.add_child(UI.label(Loc.t("bpz_source") % str(puzzle["source"]), UI.T_MICRO, UI.INK_SOFT))
+	card.add_child(UI.label(Loc.t("bpz_game_note"), UI.T_MICRO, UI.INK_SOFT))
+	card.add_child(UI.label(Loc.t("bpz_draft"), UI.T_MICRO, UI.INK_SOFT))
+	var history := UI.card(card)
+	_right.add_child(history)
+	if win:  # after a win the true story comes first, after a loss the step that failed
+		_right.move_child(history, 1)
+	var primary := UI.primary(UI.button_icon("next", Loc.t("bpz_next"), next_puzzle, Vector2(220, 64)) if win \
+		else UI.button_icon("map", Loc.t("bpz_edit"), edit_plan, Vector2(230, 64)))
+	_fill_bar(Loc.t("bpz_star_rule"), [UI.quiet(UI.button(Loc.t("bpz_list"), show_list, Vector2(180, 64))),
+		UI.button_icon("replay", Loc.t("bpz_again"), play_again, Vector2(150, 64)), primary])
 	primary.grab_focus()
 	await get_tree().process_frame
 	if _right_scroll and is_instance_valid(_right_scroll):
@@ -560,18 +622,24 @@ func next_puzzle() -> void:
 
 # ---------------------------------------------------------------- map drawing
 
+## The printed part of the map, inside its paper edge.
+func _area() -> Rect2:
+	return Rect2(Vector2(MAT, MAT), _map.size - Vector2(MAT, MAT) * 2.0)
+
+
 func _layout_zones() -> void:
 	if _map == null:
 		return
-	var cw := _map.size.x / BP.COLS
-	var ch := _map.size.y / BP.ROWS
+	var a := _area()
+	var cw := a.size.x / BP.COLS
+	var ch := a.size.y / BP.ROWS
 	for z in puzzle.get("zones", []):
 		var b: Button = _zone_btns.get(str(z["id"]))
 		if b == null:
 			continue
-		var sz := Vector2(clampf(cw - 12.0, 90.0, 160.0), clampf(ch - 6.0, 56.0, 76.0))
+		var sz := Vector2(clampf(cw - 16.0, 86.0, 170.0), clampf(ch - 10.0, 56.0, 84.0))
 		b.size = sz
-		b.position = Vector2((int(z["c"]) + 0.5) * cw, (int(z["r"]) + 0.5) * ch) - sz * 0.5
+		b.position = a.position + Vector2((int(z["c"]) + 0.5) * cw, (int(z["r"]) + 0.5) * ch) - sz * 0.5
 
 
 func _process(delta: float) -> void:
@@ -602,7 +670,11 @@ func _draw_map() -> void:
 	if _map == null or puzzle.is_empty():
 		return
 	var c := _map
-	var sz := c.size
+	var a := _area()
+	var sz := a.size
+	c.draw_rect(Rect2(Vector2.ZERO, c.size), UI.INK)  # a print on its paper edge
+	c.draw_rect(Rect2(Vector2(3, 3), c.size - Vector2(6, 6)), UI.PAPER_LIGHT)
+	c.draw_set_transform(a.position)
 	c.draw_rect(Rect2(Vector2.ZERO, sz), UI.PAPER_DARK)
 	var m: Dictionary = puzzle["map"]
 	var tide_on: bool = bool(m.get("tide", false))
@@ -613,28 +685,147 @@ func _draw_map() -> void:
 		if tide_on and (kind == "water" or kind == "sea"):
 			col = col.lerp(Color("5f8fae"), _tide * 0.6)
 		c.draw_rect(rc, col)
-		c.draw_rect(rc, Color(UI.INK, 0.25), false, 2.0)
+		c.draw_rect(rc, Color(UI.INK, 0.45), false, 2.0)
 		_draw_texture(c, rc, kind)
-	var font: Font = UI.FONT_BODY
-	for lb in m["labels"]:
-		c.draw_string(font, Vector2(float(lb[0]) * sz.x - 90.0, float(lb[1]) * sz.y), Loc.pick(lb[2]), HORIZONTAL_ALIGNMENT_CENTER, 180.0, 15, Color(UI.INK, 0.8))
+	c.draw_rect(Rect2(Vector2.ZERO, sz), UI.INK, false, 3.0)
 	var pts: Array = m["path"]
 	var scaled := PackedVector2Array()
 	for p in pts:
 		scaled.append(Vector2(p[0], p[1]) * sz)
 	for i in range(1, scaled.size()):
-		c.draw_dashed_line(scaled[i - 1], scaled[i], Color(UI.RED, 0.7), 3.0, 10.0)
+		c.draw_dashed_line(scaled[i - 1], scaled[i], UI.PAPER_LIGHT, 8.0, 12.0)
+		c.draw_dashed_line(scaled[i - 1], scaled[i], UI.RED, 4.0, 12.0)
 	if scaled.size() >= 2:
 		var tip := scaled[scaled.size() - 1]
 		var dir := (tip - scaled[scaled.size() - 2]).normalized()
 		var side := Vector2(-dir.y, dir.x)
-		c.draw_colored_polygon(PackedVector2Array([tip, tip - dir * 16.0 + side * 8.0, tip - dir * 16.0 - side * 8.0]), Color(UI.RED, 0.8))
+		c.draw_colored_polygon(PackedVector2Array([tip + dir * 5.0, tip - dir * 22.0 + side * 14.0, tip - dir * 22.0 - side * 14.0]), UI.PAPER_LIGHT)
+		c.draw_colored_polygon(PackedVector2Array([tip, tip - dir * 18.0 + side * 10.0, tip - dir * 18.0 - side * 10.0]), UI.RED)
+	var font: Font = UI.FONT_STRONG
+	var fsz := UI.fs(17)
+	for lb in m["labels"]:
+		var half := font.get_string_size(Loc.pick(lb[2]), HORIZONTAL_ALIGNMENT_LEFT, -1, fsz).x * 0.5 + 8.0
+		var at_l := Vector2(clampf(float(lb[0]) * sz.x, half, maxf(sz.x - half, half)) - 90.0, float(lb[1]) * sz.y)
+		c.draw_style_box(UI.box(UI.PAPER_LIGHT, Color(UI.INK, 0.5), UI.R_S, 1, 0), Rect2(at_l + Vector2(98.0 - half, -fsz - 1.0), Vector2(half * 2.0 - 16.0, fsz + 8.0)).grow_individual(5, 0, 5, 0))
+		c.draw_string(font, at_l, Loc.pick(lb[2]), HORIZONTAL_ALIGNMENT_CENTER, 180.0, fsz, UI.INK)
+	# the enemy: a red war banner on a round base
 	var at := _path_pos(pts, _prog_cur, sz)
-	c.draw_circle(at, 13.0, UI.RED)
-	c.draw_arc(at, 13.0, 0.0, TAU, 24, Color.WHITE, 2.0)
-	if phase == "result" and bool(res.get("win", false)):
-		c.draw_line(at + Vector2(-8, -8), at + Vector2(8, 8), Color.WHITE, 3.0)
-		c.draw_line(at + Vector2(-8, 8), at + Vector2(8, -8), Color.WHITE, 3.0)
+	var beaten := phase == "result" and bool(res.get("win", false))
+	c.draw_circle(at, 19.0, UI.INK, true, -1.0, true)
+	c.draw_circle(at, 16.0, UI.INK_SOFT if beaten else UI.RED, true, -1.0, true)
+	c.draw_line(at + Vector2(-6, 11), at + Vector2(-6, -11), UI.PAPER_LIGHT, 3.0, true)
+	c.draw_colored_polygon(PackedVector2Array([at + Vector2(-5, -11), at + Vector2(11, -6), at + Vector2(-5, 0)]), UI.PAPER_LIGHT)
+	if beaten:
+		for d: Vector2 in [Vector2(1, 1), Vector2(1, -1)]:
+			c.draw_line(at - d * 15.0, at + d * 15.0, UI.INK, 8.0, true)
+			c.draw_line(at - d * 14.0, at + d * 14.0, UI.GOLD, 4.0, true)
+	c.draw_set_transform(Vector2.ZERO)
+
+
+## The piece standing on a zone, and the sign of its step once the battle has reached it.
+func _draw_zone(b: Button, zid: String) -> void:
+	var held := str(plan.get(zid, ""))
+	if held != "":
+		_token(b, Vector2(4, b.size.y * 0.5), 20.0, held)
+	if _marks.has(zid):
+		var ok := bool(_marks[zid])
+		var at := Vector2(b.size.x - 6.0, 6.0)
+		b.draw_circle(at, 15.0, UI.PAPER_LIGHT, true, -1.0, true)
+		b.draw_circle(at, 13.0, UI.GREEN if ok else UI.RED, true, -1.0, true)
+		if ok:
+			b.draw_polyline(PackedVector2Array([at + Vector2(-6, 0), at + Vector2(-2, 5), at + Vector2(6, -5)]), UI.PAPER_LIGHT, 3.0, true)
+		else:
+			b.draw_line(at + Vector2(-5, -5), at + Vector2(5, 5), UI.PAPER_LIGHT, 3.0, true)
+			b.draw_line(at + Vector2(-5, 5), at + Vector2(5, -5), UI.PAPER_LIGHT, 3.0, true)
+
+
+func _draw_tray(b: Button, t: String) -> void:
+	var at := Vector2(b.size.x - 32.0, b.size.y * 0.5)
+	_token(b, at, 20.0, t, int(BP.remaining(puzzle, plan).get(t, 0)) <= 0)
+	if t == selected:
+		at += Vector2(15, -15)
+		b.draw_circle(at, 11.0, UI.INK, true, -1.0, true)
+		b.draw_circle(at, 9.0, UI.GOLD, true, -1.0, true)
+		b.draw_polyline(PackedVector2Array([at + Vector2(-5, 0), at + Vector2(-1, 4), at + Vector2(5, -4)]), UI.INK, 2.5, true)
+
+
+## A wooden game piece: coloured disc with a small white picture. `used`: none left, only an outline.
+func _token(c: CanvasItem, at: Vector2, r: float, t: String, used := false) -> void:
+	c.draw_circle(at, r, UI.INK, true, -1.0, true)
+	c.draw_circle(at, r - 2.0, UI.PAPER_LIGHT, true, -1.0, true)
+	c.draw_circle(at, r - 4.0, UI.PAPER_SHADE if used else _piece_color(t).darkened(0.12), true, -1.0, true)
+	var ink := UI.INK_SOFT if used else UI.PAPER_LIGHT
+	var line := func(list: Array, w := 2.4) -> void:
+		var pts := PackedVector2Array()
+		for p: Array in list:
+			pts.append(at + Vector2(p[0], p[1]) * r / 20.0)
+		c.draw_polyline(pts, ink, w, true)
+	var dot := func(x: float, y: float, k: float) -> void:
+		c.draw_circle(at + Vector2(x, y) * r / 20.0, k * r / 20.0, ink, true, -1.0, true)
+	match t:
+		"stake":
+			for x in [-7, 0, 7]:
+				line.call([[x, 9], [x, -5], [x - 2, -5], [x, -10], [x + 2, -5], [x, -5]])
+		"bait", "navy":
+			line.call([[-11, 3], [-7, 8], [7, 8], [11, 3], [-11, 3]])
+			line.call([[0, 3], [0, -10], [8, 0], [0, 0]])
+			if t == "navy":
+				line.call([[-3, 0], [-3, -8], [-9, 0], [-3, 0]])
+		"ambush":
+			for p in [[-6, 2], [6, 2], [0, -5]]:
+				dot.call(p[0], p[1], 5.5)
+			line.call([[-10, 9], [10, 9]])
+		"army", "recruit", "porter":
+			dot.call(-2 if t == "army" else 0, -6, 4.0)
+			line.call([[-8, 9], [-6, 1], [3, 1], [5, 9], [-8, 9]] if t == "army" else [[-6, 9], [-5, 1], [5, 1], [6, 9], [-6, 9]])
+			if t == "army":
+				line.call([[9, 10], [9, -11]])
+			elif t == "porter":
+				line.call([[-11, 5], [-11, -1], [11, -1], [11, 5]])
+			else:
+				line.call([[7, -7], [13, -7]])
+				line.call([[10, -10], [10, -4]])
+		"rampart":
+			for x in [-9, -3, 3, 9]:
+				line.call([[x, 9], [x, -8]])
+			line.call([[-11, 0], [11, 0]])
+		"cannon":
+			line.call([[-3, 2], [10, -7]], 6.0)
+			dot.call(-4, 5, 5.0)
+		"envoy", "peace":
+			line.call([[-6, 11], [-6, -10], [9, -5], [-6, 0]])
+		"shield":
+			line.call([[-8, -9], [8, -9], [8, 2], [0, 11], [-8, 2], [-8, -9]])
+			line.call([[0, -9], [0, 10]])
+		"elephant":
+			dot.call(2, -1, 7.5)
+			dot.call(-6, -3, 5.0)
+			line.call([[-10, -2], [-11, 5], [-8, 8]], 3.0)
+			line.call([[-2, 4], [-2, 10]], 3.5)
+			line.call([[7, 4], [7, 10]], 3.5)
+		"raid":
+			dot.call(0, 0, 9.0)
+			c.draw_circle(at + Vector2(4.5, -3) * r / 20.0, 8.0 * r / 20.0, UI.PAPER_SHADE if used else _piece_color(t).darkened(0.12), true, -1.0, true)
+		"supply":
+			dot.call(0, 3, 7.5)
+			line.call([[-4, -9], [0, -4], [4, -9]])
+		"go_low", "go_high":
+			line.call([[-11, 8], [-6, 5], [-1, 8], [4, 5], [9, 8]])
+			line.call([[0, -10], [0, 1]])
+			line.call([[-4, -3], [0, 1], [4, -3]] if t == "go_low" else [[-4, -6], [0, -10], [4, -6]])
+		"chase", "plan_fast":
+			line.call([[-8, -7], [-1, 0], [-8, 7]], 3.0)
+			line.call([[1, -7], [8, 0], [1, 7]], 3.0)
+		"trench":
+			line.call([[-11, -4], [-5, 5], [0, -4], [5, 5], [11, -4]], 3.0)
+		"bicycle":
+			for x in [-6, 6]:
+				c.draw_arc(at + Vector2(x, 4) * r / 20.0, 5.0 * r / 20.0, 0.0, TAU, 20, ink, 2.0, true)
+			line.call([[-6, 4], [-2, -4], [5, -4], [6, 4], [0, 4], [-2, -4]], 2.0)
+		"plan_steady":
+			line.call([[-10, 8], [-4, 8], [-4, 2], [2, 2], [2, -4], [8, -4], [8, -9]], 3.0)
+		_:
+			line.call([[0, -8], [8, 0], [0, 8], [-8, 0], [0, -8]])
 
 
 func _draw_texture(c: Control, rc: Rect2, kind: String) -> void:

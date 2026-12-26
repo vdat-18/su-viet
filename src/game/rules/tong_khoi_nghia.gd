@@ -190,7 +190,7 @@ func hud_text() -> String:
 
 
 # ---------------------------------------------------------------- drawing
-func draw_overlay(o: Node2D) -> void:
+func draw_spot(o: Node2D) -> void:
 	if run == null:
 		return
 	for i in PLACES.size():
@@ -207,12 +207,12 @@ func _draw_place(o: Node2D, i: int) -> void:
 		DrawKit.disc(o, c, RING_R, Color(UI.GOLD, 0.08 + 0.05 * pulse))
 		DrawKit.circle_line(o, c, RING_R, Color(UI.GOLD, 0.6 + 0.3 * pulse), 4.0, 48)
 		# progress arc just inside the ring
-		o.draw_arc(c, RING_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * float(prog[i]), 48, UI.GREEN, 7.0)
+		DrawKit.arc(o, c, RING_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * float(prog[i]), 48, UI.GREEN, 7.0)
 	# flag on a pole; raised once the place has risen
 	var base := c + Vector2(0.0, 16.0)
 	var top := base + Vector2(0.0, -80.0)
-	o.draw_line(base, top, INK, 6.0)
-	o.draw_line(base, top, Color("7a4a26"), 3.0)
+	DrawKit.line(o, base, top, INK, 6.0)
+	DrawKit.line(o, base, top, Color("7a4a26"), 3.0)
 	var fy := 6.0 if done_i else 40.0
 	var pts := PackedVector2Array()
 	for k in 7:
@@ -221,9 +221,9 @@ func _draw_place(o: Node2D, i: int) -> void:
 	for k in range(6, -1, -1):
 		var x := 50.0 * k / 6.0
 		pts.append(top + Vector2(x, fy + 32.0 + sin(_time * 5.0 - x * 0.1) * 4.0 * x / 50.0))
-	o.draw_colored_polygon(pts, Color(RED, alpha))
+	DrawKit.strip(o, pts, Color(RED, alpha))
 	pts.append(pts[0])
-	o.draw_polyline(pts, Color(INK, alpha), 2.5)
+	DrawKit.pline(o, pts, Color(INK, alpha), 2.5)
 	if done_i or lit:
 		DrawKit.disc(o, top + Vector2(25.0, fy + 16.0), 6.0, Color(UI.GOLD, alpha))
 	# name and date label
@@ -231,6 +231,6 @@ func _draw_place(o: Node2D, i: int) -> void:
 	var txt := _s(PLACES[i][2])
 	var w := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
 	var tp := base + Vector2(-w * 0.5, 32.0)
-	o.draw_rect(Rect2(tp + Vector2(-8.0, -20.0), Vector2(w + 16.0, 28.0)), Color(0.96, 0.9, 0.74, alpha))
-	o.draw_rect(Rect2(tp + Vector2(-8.0, -20.0), Vector2(w + 16.0, 28.0)), Color(INK, alpha), false, 2.0)
+	DrawKit.rect(o, Rect2(tp + Vector2(-8.0, -20.0), Vector2(w + 16.0, 28.0)), Color(0.96, 0.9, 0.74, alpha))
+	DrawKit.rect(o, Rect2(tp + Vector2(-8.0, -20.0), Vector2(w + 16.0, 28.0)), Color(INK, alpha), false, 2.0)
 	o.draw_string(f, tp, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, INK)

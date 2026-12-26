@@ -305,21 +305,28 @@ func _update_flee(delta: float) -> void:
 # ---------------------------------------------------------------- drawing
 # Everything is drawn in draw_overlay: the terrain node is drawn over run._draw (draw_world),
 # so marks drawn there would be hidden under the forest and the marsh.
-func draw_overlay(o: Node2D) -> void:
+func draw_spot(o: Node2D) -> void:
 	var before := state in ["wait", "march"]
 	if before:
 		_draw_route(o)
 	_draw_trap(o, before)
 	for a in ambushers:
 		_draw_ambusher(o, a, before)
+
+
+func overlay_active() -> bool:
+	return not shots.is_empty()
+
+
+func draw_overlay(o: Node2D) -> void:
 	for sh in shots:
 		var k: float = float(sh["t"]) / 0.3
 		var a: Vector2 = sh["a"]
 		var b: Vector2 = sh["b"]
 		var d := (b - a).normalized()
 		var p := a.lerp(b, k)
-		o.draw_line(p - d * 26.0, p, INK, 3.0)
-		o.draw_colored_polygon(PackedVector2Array([p + d * 9.0, p + d.orthogonal() * 5.0, p - d.orthogonal() * 5.0]), Color("e8e2d0"))
+		DrawKit.line(o, p - d * 26.0, p, INK, 3.0)
+		DrawKit.poly(o, PackedVector2Array([p + d * 9.0, p + d.orthogonal() * 5.0, p - d.orthogonal() * 5.0]), Color("e8e2d0"))
 
 
 func _draw_route(o: Node2D) -> void:
@@ -336,7 +343,7 @@ func _draw_route(o: Node2D) -> void:
 		var s := off
 		while s < l:
 			var p := a + d * s
-			o.draw_polyline(PackedVector2Array([p - d * 10.0 + n * 12.0, p + d * 6.0, p - d * 10.0 - n * 12.0]), Color(0.96, 0.9, 0.74, 0.55), 5.0)
+			DrawKit.pline(o, PackedVector2Array([p - d * 10.0 + n * 12.0, p + d * 6.0, p - d * 10.0 - n * 12.0]), Color(0.96, 0.9, 0.74, 0.55), 5.0)
 			s += step
 
 
@@ -348,12 +355,12 @@ func _draw_trap(o: Node2D, before: bool) -> void:
 	for i in segs:
 		if i % 2 == 0:
 			var a0 := TAU * i / segs + _time * 0.3
-			o.draw_arc(c, r, a0, a0 + TAU / segs, 6, Color(RED, alpha), 4.0)
+			DrawKit.arc(o, c, r, a0, a0 + TAU / segs, 6, Color(RED, alpha), 4.0)
 	# flag on a pole
 	var base := c + Vector2(0.0, 20.0)
 	var top := base + Vector2(0.0, -88.0)
-	o.draw_line(base, top, INK, 6.0)
-	o.draw_line(base, top, Color("7a4a26"), 3.0)
+	DrawKit.line(o, base, top, INK, 6.0)
+	DrawKit.line(o, base, top, Color("7a4a26"), 3.0)
 	var pts := PackedVector2Array()
 	for i in 7:
 		var x := 54.0 * i / 6.0
@@ -361,16 +368,16 @@ func _draw_trap(o: Node2D, before: bool) -> void:
 	for i in range(6, -1, -1):
 		var x := 54.0 * i / 6.0
 		pts.append(top + Vector2(x, 34.0 + sin(_time * 5.0 - x * 0.1) * 4.0 * x / 54.0))
-	o.draw_colored_polygon(pts, Color(RED, alpha))
+	DrawKit.strip(o, pts, Color(RED, alpha))
 	pts.append(pts[0])
-	o.draw_polyline(pts, Color(INK, alpha), 2.5)
+	DrawKit.pline(o, pts, Color(INK, alpha), 2.5)
 	if before:
 		var f: Font = UI.FONT_STRONG  # the game font: full Vietnamese diacritics, same look as the HUD
 		var txt := _s("chl_flag")
 		var w := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
 		var tp := base + Vector2(-w * 0.5, 30.0)
-		o.draw_rect(Rect2(tp + Vector2(-8.0, -20.0), Vector2(w + 16.0, 28.0)), Color(0.96, 0.9, 0.74, 0.85))
-		o.draw_rect(Rect2(tp + Vector2(-8.0, -20.0), Vector2(w + 16.0, 28.0)), INK, false, 2.0)
+		DrawKit.rect(o, Rect2(tp + Vector2(-8.0, -20.0), Vector2(w + 16.0, 28.0)), Color(0.96, 0.9, 0.74, 0.85))
+		DrawKit.rect(o, Rect2(tp + Vector2(-8.0, -20.0), Vector2(w + 16.0, 28.0)), INK, false, 2.0)
 		o.draw_string(f, tp, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, INK)
 
 
@@ -380,12 +387,12 @@ func _draw_ambusher(o: Node2D, p: Vector2, before: bool) -> void:
 	if not before:
 		bob = -6.0 + sin(_time * 12.0 + p.x) * 2.0  # up and shouting once the ambush is sprung
 	var h := p + Vector2(0.0, -14.0 + bob)
-	o.draw_line(h + Vector2(10.0, 4.0), h + Vector2(16.0, -34.0), INK, 3.0)
-	o.draw_colored_polygon(PackedVector2Array([h + Vector2(16.0, -44.0), h + Vector2(19.0, -33.0), h + Vector2(13.0, -34.0)]), Color("e8e2d0"))
-	o.draw_colored_polygon(PackedVector2Array([h + Vector2(15.0, -30.0), h + Vector2(27.0, -27.0), h + Vector2(15.0, -23.0)]), RED)
+	DrawKit.line(o, h + Vector2(10.0, 4.0), h + Vector2(16.0, -34.0), INK, 3.0)
+	DrawKit.poly(o, PackedVector2Array([h + Vector2(16.0, -44.0), h + Vector2(19.0, -33.0), h + Vector2(13.0, -34.0)]), Color("e8e2d0"))
+	DrawKit.poly(o, PackedVector2Array([h + Vector2(15.0, -30.0), h + Vector2(27.0, -27.0), h + Vector2(15.0, -23.0)]), RED)
 	DrawKit.disc(o, h, 10.0, Color("c7963f"))
 	DrawKit.circle_line(o, h, 10.0, INK, 2.0, 16)
 	for k in 3:
 		var bp := p + Vector2(-14.0 + k * 14.0, 2.0)
 		DrawKit.disc(o, bp, 12.0, LEAF)
-		o.draw_arc(bp, 12.0, PI * 1.05, TAU * 0.98, 10, INK, 2.0)
+		DrawKit.arc(o, bp, 12.0, PI * 1.05, TAU * 0.98, 10, INK, 2.0)

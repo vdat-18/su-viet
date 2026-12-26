@@ -2,11 +2,12 @@ extends Control
 ## "Dap de giu lang" (hold the dike): turn-based puzzle on a small grid. Logic: src/core/dike_logic.gd.
 ## Home = level list (12 levels, unlocked one after another). Play = the board (drawn with _draw, tap or
 ## arrow keys + Enter) and a side panel with the forecast, resources, jobs, undo and "end turn".
-## After a level: result with stars and a history card (src/data/dike.json "facts", AI draft).
+## After a level: result with stars and a history card (src/data/dike.json "facts", AI draft). Header and cards: game_shell.gd.
 ## Keys: arrows move the cursor, Enter/Space place, 1-4 pick a job, E ends the turn, U undoes.
 ## Progress (Save): dk_stars {level id: best stars}, dk_best {level id: best score}, dk_runs (int).
 ## Args: back (scene to return to, default "explore"), level (int, open that level directly).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const DK := preload("res://src/core/dike_logic.gd")
 
 const C_RIVER := Color("3f78b5")
@@ -15,6 +16,8 @@ const C_FIELD := Color("8fb25a")
 const C_VILLAGE := Color("e0c48a")
 const C_WET := Color(0.2, 0.5, 0.95, 0.5)
 const C_PREVIEW := Color(0.45, 0.7, 1.0, 0.32)
+
+const FRAME := 6.0             # ink and gold rim around the grid
 
 ## The drawn, tappable grid. Emits cell_chosen(index) on tap / Enter.
 class Board extends Control:
@@ -33,7 +36,7 @@ class Board extends Control:
 	func geom() -> Dictionary:
 		var w := int(st.get("w", 1))
 		var h := int(st.get("h", 1))
-		var cs := minf(size.x / w, size.y / h)
+		var cs := minf((size.x - 2.0 * FRAME) / w, (size.y - 2.0 * FRAME) / h)
 		var org := Vector2((size.x - cs * w) / 2.0, (size.y - cs * h) / 2.0)
 		return {"cs": cs, "org": org, "w": w, "h": h}
 
@@ -95,15 +98,20 @@ class Board extends Control:
 		var cs: float = g["cs"]
 		var org: Vector2 = g["org"]
 		var w: int = g["w"]
-		var font := ThemeDB.fallback_font
-		var fsz := int(clampf(cs * 0.34, 11.0, 28.0))
+		var font: Font = UI.ACCESS.font(UI.FONT_STRONG, "strong")
+		var fsz := int(clampf(cs * 0.24, 13.0, 24.0))
 		var n := (st["kind"] as PackedInt32Array).size()
+		var grid := Rect2(org, Vector2(cs * w, cs * int(g["h"])))
+		draw_rect(grid.grow(FRAME), UI.INK)
+		draw_rect(grid.grow(FRAME - 2.0), UI.GOLD)
+		draw_rect(grid.grow(2.0), UI.INK)
+		var thin := maxf(1.5, cs * 0.03)
 		for i in n:
 			var x := i % w
 			var y := i / w
-			var r := Rect2(org + Vector2(x, y) * cs, Vector2(cs, cs))
+			var at := org + Vector2(x, y) * cs
+			var r := Rect2(at, Vector2(cs, cs))
 			var k := int(st["kind"][i])
-			var lost := int(st["lost"][i])
 			var col := C_LAND
 			if k == DK.RIVER:
 				col = C_RIVER
@@ -111,47 +119,119 @@ class Board extends Control:
 				col = C_FIELD
 			elif k == DK.VILLAGE:
 				col = C_VILLAGE
-			draw_rect(r, col)
+			draw_rect(r, col if (x + y) % 2 == 0 else col.darkened(0.05))
 			if k == DK.RIVER:
-				for j in 3:
-					var yy := r.position.y + cs * (0.25 + 0.25 * j)
-					draw_line(Vector2(r.position.x + cs * 0.15, yy), Vector2(r.end.x - cs * 0.15, yy), Color(1, 1, 1, 0.45), 2.0)
-			elif k == DK.FIELD:
-				for j in 3:
-					var xx := r.position.x + cs * (0.25 + 0.25 * j)
-					draw_line(Vector2(xx, r.position.y + cs * 0.12), Vector2(xx, r.end.y - cs * 0.12), Color(0.2, 0.4, 0.15, 0.7), 2.0)
-			elif k == DK.VILLAGE:
-				var body := Rect2(r.position + Vector2(cs * 0.22, cs * 0.45), Vector2(cs * 0.56, cs * 0.35))
-				draw_rect(body, Color("7a4b2a"))
-				draw_colored_polygon(PackedVector2Array([
-					r.position + Vector2(cs * 0.14, cs * 0.47), r.position + Vector2(cs * 0.5, cs * 0.14), r.position + Vector2(cs * 0.86, cs * 0.47)]), Color("b8321f"))
-			# dike block: a darker bar whose thickness grows with its height
+				_waves(at, cs, Color(1, 1, 1, 0.75), thin, 3)
+			elif k == DK.FIELD:   # tufts of rice
+				var rice := PackedVector2Array()
+				for j in 9:
+					var foot := at + Vector2(0.24 + 0.26 * (j % 3), 0.42 + 0.24 * (j / 3)) * cs
+					for lean: float in [-0.06, 0.0, 0.06]:
+						rice.append(foot)
+						rice.append(foot + Vector2(lean, -0.14 if lean == 0.0 else -0.1) * cs)
+				draw_multiline(rice, UI.GREEN_DEEP, thin)
+			elif k == DK.VILLAGE:   # house with a tiled roof
+				var body := Rect2(at + Vector2(0.24, 0.5) * cs, Vector2(0.52, 0.32) * cs)
+				draw_rect(body, UI.PAPER_LIGHT)
+				draw_rect(Rect2(at + Vector2(0.44, 0.6) * cs, Vector2(0.13, 0.22) * cs), UI.INK)
+				draw_rect(body, UI.INK, false, thin)
+				var roof := PackedVector2Array([at + Vector2(0.12, 0.52) * cs, at + Vector2(0.3, 0.24) * cs, at + Vector2(0.7, 0.24) * cs, at + Vector2(0.88, 0.52) * cs])
+				draw_colored_polygon(roof, UI.RED)
+				roof.append(roof[0])
+				draw_polyline(roof, UI.INK, thin)
+			# dike: one course of earth for every step of its height, grass on top
 			var dk := int(st["dike"][i])
 			if dk > 0 and k == DK.LAND:
-				draw_rect(Rect2(r.position + Vector2(cs * 0.08, cs * (0.86 - 0.17 * dk)), Vector2(cs * 0.84, cs * 0.17 * dk)), Color("6b4a2b"))
-			if int(st["sink"][i]) == 1 and k != DK.RIVER:
-				draw_rect(r.grow(-cs * 0.08), Color(0.25, 0.55, 0.85, 0.9))
-				for j in 2:
-					var yy := r.position.y + cs * (0.38 + 0.24 * j)
-					draw_line(Vector2(r.position.x + cs * 0.2, yy), Vector2(r.end.x - cs * 0.2, yy), Color.WHITE, 2.0)
-			if int(st["evac"][i]) == 1:
-				draw_rect(Rect2(r.position + Vector2(cs * 0.62, cs * 0.04), Vector2(cs * 0.3, cs * 0.2)), Color("2b3a67"))
-			# water overlays
+				for j in dk:
+					var inset := 0.06 + 0.05 * j
+					var course := Rect2(at + Vector2(inset, 0.78 - 0.17 * j) * cs, Vector2(1.0 - 2.0 * inset, 0.17) * cs)
+					draw_rect(course, Color("7a5530") if j % 2 == 0 else Color("8a6338"))
+					draw_rect(course, UI.INK, false, thin)
+				var crown := at + Vector2(0.06 + 0.05 * (dk - 1), 0.95 - 0.17 * dk) * cs
+				draw_line(crown, Vector2(at.x + at.x + cs - crown.x, crown.y), UI.GREEN, thin * 2.5)
+			if int(st["sink"][i]) == 1 and k != DK.RIVER:   # canal
+				var ditch := r.grow(-cs * 0.1)
+				draw_rect(ditch, C_RIVER)
+				draw_rect(ditch, UI.INK, false, thin)
+				_waves(at, cs, Color.WHITE, thin, 2)
+			if int(st["evac"][i]) == 1:   # flag: the villagers have left
+				var pole := at + Vector2(0.84, 0.44) * cs
+				draw_line(pole, pole - Vector2(0, 0.38) * cs, UI.INK, thin * 1.5)
+				var cloth := PackedVector2Array([pole - Vector2(0, 0.38) * cs, pole - Vector2(0.28, 0.28) * cs, pole - Vector2(0, 0.18) * cs])
+				draw_colored_polygon(cloth, UI.INDIGO)
+			# water: hatched where it will come, solid with waves where it stands
 			if preview.size() == n and preview[i] == 1 and k != DK.RIVER:
 				draw_rect(r, C_PREVIEW)
+				var hatch := PackedVector2Array()
+				for j in 3:
+					var d := cs * (0.35 + 0.3 * j)
+					hatch.append(at + Vector2(maxf(0.0, d - cs), minf(d, cs)))
+					hatch.append(at + Vector2(minf(d, cs), maxf(0.0, d - cs)))
+				draw_multiline(hatch, Color(UI.INDIGO, 0.5), thin)
 			if wet.has(i):
 				draw_rect(r, C_WET)
-			# height number
+				_waves(at, cs, Color.WHITE, thin * 1.5, 2)
+			# height on a paper tag
 			if k != DK.RIVER:
-				var hv := DK.height(st, i)
-				draw_string(font, r.position + Vector2(cs * 0.06, cs * 0.3), str(hv), HORIZONTAL_ALIGNMENT_LEFT, -1, fsz, Color(0.15, 0.08, 0.04))
+				var t := str(DK.height(st, i))
+				var tag := Vector2(maxf(fsz * 1.25, font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz).x + 8.0), fsz * 1.25)
+				var box := Rect2(at + Vector2(3, 3), tag)
+				draw_rect(box, UI.PAPER_LIGHT)
+				draw_rect(box, UI.INK, false, 1.5)
+				draw_string(font, Vector2(box.position.x, box.get_center().y + (font.get_ascent(fsz) - font.get_descent(fsz)) * 0.5), t, HORIZONTAL_ALIGNMENT_CENTER, tag.x, fsz, UI.INK)
 			# losses
-			if lost == 1:
-				draw_line(r.position + Vector2(cs * 0.12, cs * 0.12), r.end - Vector2(cs * 0.12, cs * 0.12), Color("b8321f"), 4.0)
-				draw_line(Vector2(r.end.x - cs * 0.12, r.position.y + cs * 0.12), Vector2(r.position.x + cs * 0.12, r.end.y - cs * 0.12), Color("b8321f"), 4.0)
-			draw_rect(r, Color(0.2, 0.12, 0.05, 0.35), false, 1.0)
-		var cr := Rect2(org + Vector2(cursor % w, cursor / w) * cs, Vector2(cs, cs))
-		draw_rect(cr.grow(-1.5), Color("d9a12b") if has_focus() else Color(0.85, 0.65, 0.17, 0.6), false, 4.0 if has_focus() else 2.0)
+			if int(st["lost"][i]) == 1:
+				for pass_i in 2:
+					var ink := UI.INK if pass_i == 0 else UI.RED
+					var wide := maxf(4.0, cs * 0.08) + (4.0 if pass_i == 0 else 0.0)
+					draw_line(at + Vector2(0.2, 0.2) * cs, at + Vector2(0.8, 0.8) * cs, ink, wide)
+					draw_line(at + Vector2(0.8, 0.2) * cs, at + Vector2(0.2, 0.8) * cs, ink, wide)
+			draw_rect(r, Color(UI.INK, 0.35), false, 1.0)
+		var cr := Rect2(org + Vector2(cursor % w, cursor / w) * cs, Vector2(cs, cs)).grow(-2.0)
+		draw_rect(cr, UI.INK, false, 7.0 if has_focus() else 4.0)
+		draw_rect(cr, UI.GOLD_LIGHT, false, 4.0 if has_focus() else 2.0)
+
+	func _waves(at: Vector2, cs: float, ink: Color, wide: float, rows: int) -> void:
+		for j in rows:
+			var line := PackedVector2Array()
+			for k in 9:
+				line.append(at + Vector2(0.14 + 0.09 * k, float(j + 1) / (rows + 1) + sin(k * PI * 0.5) * 0.035) * cs)
+			draw_polyline(line, ink, wide)
+
+
+## The whole flood season: one column of water per turn, its height in thuoc on top, this turn in gold.
+class Gauge extends Control:
+	var levels: Array = []
+	var now := 0
+
+	func _init() -> void:
+		custom_minimum_size = Vector2(0, 84)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _notification(what: int) -> void:
+		if what == NOTIFICATION_RESIZED:
+			queue_redraw()
+
+	func _draw() -> void:
+		if levels.is_empty():
+			return
+		var font: Font = UI.ACCESS.font(UI.FONT_STRONG, "strong")
+		var step := size.x / levels.size()
+		var bw := minf(step - 8.0, 44.0)
+		var most := maxf(float(levels.max()), 1.0)
+		var base := size.y - 2.0
+		for i in levels.size():
+			var v := int(levels[i])
+			var hgt := maxf(3.0, (base - 26.0) * v / most)
+			var r := Rect2((i + 0.5) * step - bw * 0.5, base - hgt, bw, hgt)
+			var past := i < now
+			draw_rect(r, UI.PAPER_SHADE if past else C_RIVER)
+			draw_rect(r, UI.INK_SOFT if past else UI.INK, false, 2.0)
+			if i == now:
+				draw_rect(r.grow(2.0), UI.INK, false, 5.0)
+				draw_rect(r.grow(2.0), UI.GOLD, false, 3.0)
+			draw_string(font, Vector2(r.position.x - 10.0, r.position.y - 6.0), str(v), HORIZONTAL_ALIGNMENT_CENTER, bw + 20.0, 18, UI.INK_SOFT if past else UI.INK)
+		draw_line(Vector2(0, base), Vector2(size.x, base), UI.INK, 2.0)
 
 
 var args: Dictionary = {}
@@ -164,10 +244,12 @@ var _body: VBoxContainer
 var _board: Board
 var _status: Label
 var _info: Label
-var _res: Label
+var _labour: Label             # header plaque: labourers, material, points still safe
+var _stock: Label
+var _kept: Label
+var _gauge: Gauge
 var _fore: Label
 var _after: Label
-var _score_l: Label
 var _tool_btns: Dictionary = {}
 var _end_btn: Button
 var _undo_btn: Button
@@ -177,7 +259,11 @@ var _result_shown := false
 
 func _ready() -> void:
 	Sfx.music("story")
-	var content := UI.page(self, Loc.t("dk_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("dk_title"), str(args.get("back", "explore")), {
+		"help": Shell.steps([Loc.t("dk_intro"), Loc.t("dk_legend")]), "keys": Loc.t("dk_keys")})
+	_labour = Shell.stat(content, "labour")
+	_stock = Shell.stat(content, "stock", "stake")
+	_kept = Shell.stat(content, "kept", "shield")
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -219,51 +305,103 @@ func unlocked(i: int) -> bool:
 
 func _show_home() -> void:
 	_clear()
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	sc.add_child(vb)
-	vb.add_child(UI.label(Loc.t("dk_intro"), 22, UI.INK))
 	var n := DK.level_count()
 	if n == 0:
-		vb.add_child(UI.label(Loc.t("dk_empty"), 24, UI.RED))
+		Shell.intro(_body, {"steps": [Loc.t("dk_empty")]})
 		return
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.custom_minimum_size.x = 600
+	grid.add_theme_constant_override("h_separation", UI.S3)
+	grid.add_theme_constant_override("v_separation", UI.S3)
 	var cleared := 0
 	var total := 0
+	var newest: Button = null
 	for i in n:
 		var st := stars_of(i)
 		total += st
 		if st >= 1:
 			cleared += 1
-	vb.add_child(UI.label(Loc.t("dk_progress") % [cleared, n, total], 20, UI.INDIGO))
-	if cleared == n:
-		vb.add_child(UI.label(Loc.t("dk_all_done"), 22, UI.GREEN))
-	var first: Button = null
-	for i in n:
-		var lv: Dictionary = DK.levels()[i]
-		var txt: String
+		var b := _level_button(i)
+		grid.add_child(b)
 		if unlocked(i):
-			var st := stars_of(i)
-			var tail := Loc.t("dk_level_stars") % st if _map("dk_stars").has(_lid(i)) else Loc.t("dk_level_new")
-			txt = "%s  (%s)" % [Loc.t("dk_level_btn") % [i + 1, Loc.pick(lv["name"])], tail]
-		else:
-			txt = Loc.t("dk_level_locked") % (i + 1)
-		var b := UI.button(txt, func(): open_level(i), Vector2(0, 60))
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.disabled = not unlocked(i)
-		vb.add_child(b)
-		if first == null and not b.disabled:
-			first = b
-		if unlocked(i) and (i == n - 1 or not unlocked(i + 1)):
-			first = b   # focus the newest open level
-	vb.add_child(UI.label(Loc.t("dk_note"), 18, Color(UI.INK, 0.7)))
-	if first:
-		first.grab_focus()
+			newest = b
+	var room := MarginContainer.new()  # for the focus ring and the lower edge of the buttons
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	room.add_child(grid)
+	var spec := {"lead": Loc.t("dk_progress") % [cleared, n, total], "steps": Shell.steps([Loc.t("dk_intro")]),
+		"extra": room, "wide": true, "note": Loc.t("dk_note"),
+		"seal": "best" if total >= n * 3 else ("good" if cleared >= n else "")}
+	if cleared == n:
+		spec["aside"] = UI.card(UI.label(Loc.t("dk_all_done"), UI.T_BODY, UI.INK), "gold")
+	Shell.intro(_body, spec)
+	if newest:
+		newest.grab_focus()
+
+
+## One level: number coin, name, stars won.
+func _level_button(i: int) -> Button:
+	var open := unlocked(i)
+	var b := UI.button("", func(): open_level(i), Vector2(260, 76))
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.disabled = not open
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", UI.S3)
+	var coin := Control.new()
+	coin.custom_minimum_size = Vector2(40, 40)
+	coin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	coin.draw.connect(_draw_coin.bind(coin, i + 1, open))
+	row.add_child(coin)
+	var words := VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	words.add_theme_constant_override("separation", 2)
+	row.add_child(words)
+	if open:
+		var name := Loc.pick(DK.levels()[i]["name"])
+		var played := _map("dk_stars").has(_lid(i))
+		var title := UI.label(name, UI.T_CAPTION, UI.INK)
+		title.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))
+		words.add_child(title)
+		var won := UI.stars(stars_of(i), 20.0)
+		won.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		words.add_child(won)
+		b.set_meta("tip", "%s (%s)" % [Loc.t("dk_level_btn") % [i + 1, name], Loc.t("dk_level_stars") % stars_of(i) if played else Loc.t("dk_level_new")])
+		if not played:
+			UI.tone(b, "gold")
+	else:
+		words.add_child(UI.label(Shell.lock_line(Loc.t("dk_level_locked") % (i + 1), unlocked(i - 1)), UI.T_CAPTION, UI.INK_SOFT))
+	var box := MarginContainer.new()
+	UI.full(box)
+	for side: Array in [["left", 14], ["right", 14], ["top", 8], ["bottom", 12]]:
+		box.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	box.add_child(row)
+	b.add_child(box)
+	_let_through(box)
+	box.minimum_size_changed.connect(func(): b.custom_minimum_size.y = maxf(76.0, box.get_combined_minimum_size().y))
+	return b
+
+
+## The button under the words takes the press.
+func _let_through(n: Node) -> void:
+	if n is Control:
+		(n as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for c in n.get_children():
+		_let_through(c)
+
+
+func _draw_coin(c: Control, n: int, open: bool) -> void:
+	var font: Font = UI.ACCESS.font(UI.FONT_STRONG, "strong")
+	c.draw_circle(Vector2(20, 20), 20.0, UI.INK if open else UI.INK_SOFT, true, -1.0, true)
+	c.draw_circle(Vector2(20, 20), 17.5, UI.GOLD if open else UI.PAPER_SHADE, true, -1.0, true)
+	if not open:
+		var lock := UI.icon_tex("lock", 24, UI.INK)
+		if lock:
+			c.draw_texture_rect(lock, Rect2(8, 8, 24, 24), false)
+		return
+	c.draw_arc(Vector2(20, 20), 14.5, 0.0, TAU, 28, Color(UI.INK, 0.45), 1.0, true)
+	c.draw_string(font, Vector2(0, 20.0 + (font.get_ascent(20) - font.get_descent(20)) * 0.5), str(n), HORIZONTAL_ALIGNMENT_CENTER, 40, 20, UI.INK)
 
 
 # ---- play ----------------------------------------------------------------------------------------
@@ -295,33 +433,53 @@ func _tool_available(t: String) -> bool:
 func _build_play() -> void:
 	_clear()
 	_in_play = true
-	var lv: Dictionary = DK.levels()[li]
-	_info = UI.label("", 24, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false)
-	_body.add_child(_info)
+	var low := get_viewport_rect().size.y < 600.0
 	var row := HBoxContainer.new()
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	row.add_theme_constant_override("separation", 14)
+	row.add_theme_constant_override("separation", UI.S4)
 	_body.add_child(row)
+	var field := VBoxContainer.new()
+	field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	field.add_theme_constant_override("separation", UI.S1 if low else UI.S3)
+	row.add_child(field)
+	# room for two lines at once: the board must not move under the finger when the words change
+	_status = UI.heading("", UI.T_CAPTION, UI.INK)
+	_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_status.custom_minimum_size.y = 2.0 * _status.get_theme_font("font").get_height(UI.fs(UI.T_CAPTION)) + 4.0
+	field.add_child(_status if low else UI.well(_status))
 	_board = Board.new()
 	_board.cell_chosen.connect(func(c: int): act(c))
-	row.add_child(_board)
+	field.add_child(_board)
+	var side := VBoxContainer.new()
+	side.custom_minimum_size = Vector2(340 if low else 390, 0)
+	side.add_theme_constant_override("separation", UI.S2)
+	row.add_child(side)
 	var sc := ScrollContainer.new()
-	sc.custom_minimum_size = Vector2(340, 0)
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	row.add_child(sc)
-	var side := VBoxContainer.new()
-	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	side.add_theme_constant_override("separation", 8)
-	sc.add_child(side)
-	_fore = UI.label("", 22, UI.INDIGO)
-	side.add_child(_fore)
-	_after = UI.label("", 18, Color(UI.INK, 0.8))
-	side.add_child(_after)
-	_res = UI.label("", 21, UI.GOLD_TEXT)
-	side.add_child(_res)
-	_score_l = UI.label("", 18, UI.GREEN)
-	side.add_child(_score_l)
+	sc.follow_focus = true
+	side.add_child(sc)
+	var room := MarginContainer.new()
+	room.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for m: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(m[0]), m[1])
+	sc.add_child(room)
+	var jobs := VBoxContainer.new()
+	jobs.add_theme_constant_override("separation", UI.S2)
+	room.add_child(jobs)
+	var news := VBoxContainer.new()
+	news.add_theme_constant_override("separation", UI.S1)
+	_info = UI.heading("", UI.T_H3)
+	news.add_child(_info)
+	_gauge = Gauge.new()
+	_gauge.levels = (s["flood"] as Array).duplicate()
+	news.add_child(_gauge)
+	_fore = UI.heading("", UI.T_BODY, UI.INDIGO)
+	news.add_child(_fore)
+	_after = UI.label("", UI.T_CAPTION, UI.INK_SOFT)
+	news.add_child(_after)
+	jobs.add_child(UI.card(news))
 	for t in DK.TYPES:
 		if not _tool_available(t):
 			continue
@@ -329,25 +487,36 @@ func _build_play() -> void:
 		var b := UI.button(Loc.t("dk_tool_" + tt), func(): select_tool(tt), Vector2(0, 58))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		side.add_child(b)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.add_theme_font_size_override("font_size", UI.fs(UI.T_CAPTION))
+		jobs.add_child(b)
 		_tool_btns[tt] = b
+	# these two never scroll away
 	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 8)
+	hb.add_theme_constant_override("separation", UI.S3)
 	side.add_child(hb)
-	_undo_btn = UI.button(Loc.t("dk_undo"), func(): undo(), Vector2(0, 58))
+	_undo_btn = UI.button_icon("replay", Loc.t("dk_undo"), func(): undo(), Vector2(0, 60))
 	_undo_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_undo_btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_undo_btn.add_theme_font_size_override("font_size", UI.fs(UI.T_CAPTION))
 	hb.add_child(_undo_btn)
-	_end_btn = UI.primary(UI.button(Loc.t("dk_end"), func(): end_turn_ui(), Vector2(0, 58)))
+	_end_btn = UI.primary(UI.button(Loc.t("dk_end"), func(): end_turn_ui(), Vector2(0, 60)))
 	_end_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_end_btn.size_flags_stretch_ratio = 1.4
 	_end_btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_end_btn.add_theme_font_size_override("font_size", UI.fs(20))
 	hb.add_child(_end_btn)
-	_status = UI.label(Loc.t("dk_status_start"), 19, UI.INK)
-	side.add_child(_status)
-	side.add_child(UI.label(Loc.t("dk_legend"), 16, Color(UI.INK, 0.7)))
-	side.add_child(UI.label(Loc.t("dk_keys"), 16, Color(UI.INK, 0.7)))
+	_say(Loc.t("dk_status_start"))
 	select_tool("dike")
 	_refresh()
 	_board.grab_focus()
+
+
+## The line above the board.
+func _say(text: String, ink: Color = UI.INK) -> void:
+	if _status:
+		_status.text = text
+		_status.add_theme_color_override("font_color", ink)
 
 
 func select_tool(t: String) -> void:
@@ -355,7 +524,7 @@ func select_tool(t: String) -> void:
 		return
 	tool = t
 	for k in _tool_btns:
-		(_tool_btns[k] as Button).modulate = Color(1.0, 0.85, 0.35) if k == tool else Color.WHITE
+		UI.selected(_tool_btns[k], k == tool)
 
 
 func _refresh() -> void:
@@ -372,11 +541,16 @@ func _refresh() -> void:
 		var rest := DK.forecast(s, t + 1)
 		var parts: Array = []
 		for v in rest:
-			parts.append(str(v))
+			parts.append(str(int(v)))
 		_after.text = (Loc.t("dk_after") % ", ".join(parts)) if not parts.is_empty() else Loc.t("dk_after_none")
+		_gauge.now = t
+		_gauge.queue_redraw()
 		_board.preview = DK.flood_map(s, eff)
-	_res.text = Loc.t("dk_res") % [int(s["labour"]), int(s["stock"])]
-	_score_l.text = Loc.t("dk_score_now") % [DK.score(s), DK.max_score(s)]
+	var res := (Loc.t("dk_res") % [int(s["labour"]), int(s["stock"])]).split(" · ")
+	_labour.text = res[0]
+	_stock.text = res[1]
+	_kept.text = "%d/%d" % [DK.score(s), DK.max_score(s)]
+	_kept.tooltip_text = Loc.t("dk_score_now") % [DK.score(s), DK.max_score(s)]
 	_board.st = s
 	_board.queue_redraw()
 	_undo_btn.disabled = undo_stack.is_empty()
@@ -388,7 +562,7 @@ func act(i: int) -> String:
 		return "done"
 	var why := DK.can_do(s, tool, i)
 	if why != "":
-		_status.text = Loc.t("dk_err_" + why)
+		_say(Loc.t("dk_err_" + why), UI.RED_DEEP)
 		Sfx.play("bad")
 		return why
 	undo_stack.append(s.duplicate(true))
@@ -396,9 +570,9 @@ func act(i: int) -> String:
 	_board.wet = []
 	Sfx.play("good")
 	if tool == "dike":
-		_status.text = Loc.t("dk_ok_dike") % DK.height(s, i)
+		_say(Loc.t("dk_ok_dike") % DK.height(s, i), UI.GREEN_DEEP)
 	else:
-		_status.text = Loc.t("dk_ok_" + tool)
+		_say(Loc.t("dk_ok_" + tool), UI.GREEN_DEEP)
 	_refresh()
 	return ""
 
@@ -410,12 +584,12 @@ func tap(x: int, y: int) -> String:
 
 func undo() -> bool:
 	if undo_stack.is_empty() or _result_shown:
-		if _status:
-			_status.text = Loc.t("dk_nothing_undo")
+		if _in_play:
+			_say(Loc.t("dk_nothing_undo"))
 		return false
 	s = undo_stack.pop_back()
 	_board.wet = []
-	_status.text = Loc.t("dk_undone")
+	_say(Loc.t("dk_undone"))
 	_refresh()
 	return true
 
@@ -433,7 +607,7 @@ func end_turn_ui() -> Dictionary:
 		_finish()
 		return rep
 	_board.wet = rep["wet"]
-	_status.text = Loc.t("dk_report") % [int(rep["turn"]) + 1, int(rep["level"]), int(rep["lost_villages"]), int(rep["saved_villages"]), int(rep["lost_fields"])]
+	_say(Loc.t("dk_report") % [int(rep["turn"]) + 1, int(rep["level"]), int(rep["lost_villages"]), int(rep["saved_villages"]), int(rep["lost_fields"])], UI.RED_DEEP if bad else UI.GREEN_DEEP)
 	_refresh()
 	return rep
 
@@ -457,57 +631,31 @@ func _finish() -> void:
 
 func _label_text(label: String) -> String:
 	match label:
-		"true": return "[color=#3f6b3a]" + Loc.t("dk_label_true") + "[/color]"
+		"true": return "[color=#2f5a2e]" + Loc.t("dk_label_true") + "[/color]"
 		"legend": return "[color=#2b3a67]" + Loc.t("dk_label_legend") + "[/color]"
-		"disputed": return "[color=#a8761a]" + Loc.t("dk_label_disputed") + "[/color]"
+		"disputed": return "[color=#705314]" + Loc.t("dk_label_disputed") + "[/color]"
 	return "[color=#555555]" + Loc.t("dk_label_game") + "[/color]"
 
 
-func _show_result(sc: int, st: int, rep: Dictionary) -> void:
+func _show_result(sc: int, st: int, _rep: Dictionary) -> void:
 	_result_shown = true
-	_in_play = false
 	_clear()
-	var lv: Dictionary = DK.levels()[li]
-	var star_t: Array = lv["stars"]
-	var sv := ScrollContainer.new()
-	sv.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sv.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sv)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	sv.add_child(vb)
+	var star_t: Array = DK.levels()[li]["stars"]
 	Sfx.play("win" if st >= 1 else "lose")
-	vb.add_child(UI.label(Loc.t("dk_result_win") if st >= 1 else Loc.t("dk_result_lose"), 32, UI.GREEN if st >= 1 else UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("dk_result_stars") % st, 28, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("dk_result_score") % [sc, DK.max_score(s), int(star_t[0]), int(star_t[1]), int(star_t[2])], 19, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
+	var spec := {"won": st >= 1, "head": Loc.t("dk_result_win" if st >= 1 else "dk_result_lose"), "score": sc,
+		"score_fmt": "%d/" + str(DK.max_score(s)), "stars": st,
+		"stats": [Loc.t("dk_result_score") % [sc, DK.max_score(s), int(star_t[0]), int(star_t[1]), int(star_t[2])]]}
 	var facts := DK.facts()
 	if li < facts.size():
 		var f: Dictionary = facts[li]
-		var fb := VBoxContainer.new()
-		fb.add_theme_constant_override("separation", 6)
-		fb.add_child(UI.label(Loc.t("dk_fact_title"), 22, UI.INDIGO))
-		fb.add_child(UI.rich(_label_text(str(f["label"])), 20))
-		fb.add_child(UI.label(Loc.pick(f), 20, UI.INK))
-		if Loc.bilingual:
-			fb.add_child(UI.label(Loc.pick(f, Loc.other()), 17, Color(UI.INK, 0.65)))
-		fb.add_child(UI.label(Loc.t("dk_sources") % "; ".join(PackedStringArray(f["sources"])), 15, Color(UI.INK, 0.7)))
-		var pn := UI.panel(fb)
-		pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		vb.add_child(pn)
-	var hb := HBoxContainer.new()
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 12)
-	vb.add_child(hb)
-	var focus_btn: Button = null
+		spec["learn_title"] = Loc.t("dk_fact_title")
+		spec["learn"] = ["[b]%s[/b]" % _label_text(str(f["label"])), {"vi": f["vi"], "en": f["en"]}]
+		spec["note"] = Loc.t("dk_sources") % "; ".join(PackedStringArray(f["sources"]))
+	var buttons: Array = [[Loc.t("dk_levels"), _show_home, "quiet"], [Loc.t("dk_retry"), func(): open_level(li), ""]]
 	if st >= 1 and li + 1 < DK.level_count():
-		var nb := UI.primary(UI.button(Loc.t("dk_next"), func(): open_level(li + 1), Vector2(220, 60)))
-		hb.add_child(nb)
-		focus_btn = nb
-	var rb := UI.button(Loc.t("dk_retry"), func(): open_level(li), Vector2(220, 60))
-	hb.add_child(rb)
-	hb.add_child(UI.button(Loc.t("dk_levels"), func(): _show_home(), Vector2(220, 60)))
-	(focus_btn if focus_btn else rb).grab_focus()
+		buttons.append([Loc.t("dk_next"), func(): open_level(li + 1), "primary"])
+	spec["buttons"] = buttons
+	Shell.finish(_body, spec)
 
 
 func _unhandled_key_input(e: InputEvent) -> void:

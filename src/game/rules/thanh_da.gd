@@ -286,7 +286,7 @@ func _draw_granary(c: Node2D, g: Dictionary) -> void:
 		DrawKit.disc(c, p, USE_R, Color(UI.GOLD, 0.12))
 		for i in 16:
 			var a := TAU * i / 16.0 + _t * 0.4
-			c.draw_arc(p, USE_R, a, a + TAU / 32.0, 4, Color(UI.GOLD, pulse), 4.0)
+			DrawKit.arc(c, p, USE_R, a, a + TAU / 32.0, 4, Color(UI.GOLD, pulse), 4.0)
 	# shadow
 	c.draw_set_transform(p + Vector2(8, 34), 0.0, Vector2(1.0, 0.35))
 	DrawKit.disc(c, Vector2.ZERO, 62.0, Color(ink, 0.28))
@@ -294,53 +294,53 @@ func _draw_granary(c: Node2D, g: Dictionary) -> void:
 	# stilts (a raised village granary)
 	var wood := Color("8a5a33")
 	for x in [-38.0, -13.0, 13.0, 38.0]:
-		c.draw_line(p + Vector2(x, 0), p + Vector2(x, 34), ink, 7.0)
-		c.draw_line(p + Vector2(x, 0), p + Vector2(x, 34), wood, 4.0)
+		DrawKit.line(c, p + Vector2(x, 0), p + Vector2(x, 34), ink, 7.0)
+		DrawKit.line(c, p + Vector2(x, 0), p + Vector2(x, 34), wood, 4.0)
 	# floor and walls
 	var body := Rect2(p + Vector2(-46, -34), Vector2(92, 36))
-	c.draw_rect(body, wood.lightened(0.15) if st != "taken" else wood.darkened(0.15))
+	DrawKit.rect(c, body, wood.lightened(0.15) if st != "taken" else wood.darkened(0.15))
 	for i in 4:
 		var x := body.position.x + 18.0 + i * 19.0
-		c.draw_line(Vector2(x, body.position.y + 2), Vector2(x, body.end.y - 2), Color(ink, 0.35), 2.0)
-	c.draw_rect(body, ink, false, 3.0)
+		DrawKit.line(c, Vector2(x, body.position.y + 2), Vector2(x, body.end.y - 2), Color(ink, 0.35), 2.0)
+	DrawKit.rect(c, body, ink, false, 3.0)
 	# doorway: dark when emptied (nothing left inside)
 	var door := Rect2(p + Vector2(-11, -26), Vector2(22, 28))
-	c.draw_rect(door, Color("2a1a10") if st == "empty" else Color("c8963c"))
-	c.draw_rect(door, ink, false, 2.0)
+	DrawKit.rect(c, door, Color("2a1a10") if st == "empty" else Color("c8963c"))
+	DrawKit.rect(c, door, ink, false, 2.0)
 	# thatch roof
 	var thatch := Color("d7b25a") if st != "taken" else Color("a88a48")
 	var roof := PackedVector2Array([p + Vector2(-60, -30), p + Vector2(0, -84), p + Vector2(60, -30)])
-	c.draw_colored_polygon(roof, thatch)
-	c.draw_polyline(PackedVector2Array([roof[0], roof[1], roof[2], roof[0]]), ink, 3.0)
+	DrawKit.poly(c, roof, thatch)
+	DrawKit.pline(c, PackedVector2Array([roof[0], roof[1], roof[2], roof[0]]), ink, 3.0)
 	for i in 5:
 		var k := (float(i) + 0.5) / 5.0
 		var a := roof[0].lerp(roof[2], k)
-		c.draw_line(a, a.lerp(roof[1], 0.65), Color(ink, 0.3), 1.5)
+		DrawKit.line(c, a, a.lerp(roof[1], 0.65), Color(ink, 0.3), 1.5)
 	# rice sacks beside it: fewer as the rice is carried away
 	var sacks := int(ceil(float(g["stock"]) * 3.0)) if full else 0
 	for i in sacks:
 		var sp := p + Vector2(58 + (i % 2) * 18, 24 - int(i / 2.0) * 16 - (i % 2) * 4)
 		DrawKit.disc(c, sp, 12.0, ink)
 		DrawKit.disc(c, sp, 9.5, Color("efe0b8"))
-		c.draw_line(sp + Vector2(-4, -9), sp + Vector2(4, -9), ink, 2.0)
+		DrawKit.line(c, sp + Vector2(-4, -9), sp + Vector2(4, -9), ink, 2.0)
 	# little flag on top: green tick = saved, red = seized by the enemy
 	if st != "full":
 		var top := p + Vector2(0, -84)
 		var col := UI.GREEN if st == "empty" else UI.RED
 		var bounce := float(g["t"]) * 10.0
-		c.draw_line(top, top + Vector2(0, -42 - bounce), ink, 3.0)
+		DrawKit.line(c, top, top + Vector2(0, -42 - bounce), ink, 3.0)
 		var fl := PackedVector2Array([top + Vector2(1, -42 - bounce), top + Vector2(30, -34 - bounce), top + Vector2(1, -24 - bounce)])
-		c.draw_colored_polygon(fl, col)
-		c.draw_polyline(PackedVector2Array([fl[0], fl[1], fl[2]]), ink, 2.0)
+		DrawKit.poly(c, fl, col)
+		DrawKit.pline(c, PackedVector2Array([fl[0], fl[1], fl[2]]), ink, 2.0)
 	# progress ring while the hero carries the rice out
 	if full and float(g["stock"]) < 1.0:
 		var done := 1.0 - float(g["stock"])
-		c.draw_arc(p + Vector2(0, -20), 74.0, -PI * 0.5, -PI * 0.5 + TAU * done, 40, ink, 11.0)
-		c.draw_arc(p + Vector2(0, -20), 74.0, -PI * 0.5, -PI * 0.5 + TAU * done, 40, UI.GREEN, 7.0)
+		DrawKit.arc(c, p + Vector2(0, -20), 74.0, -PI * 0.5, -PI * 0.5 + TAU * done, 40, ink, 11.0)
+		DrawKit.arc(c, p + Vector2(0, -20), 74.0, -PI * 0.5, -PI * 0.5 + TAU * done, 40, UI.GREEN, 7.0)
 	# red ring while enemy soldiers loot it
 	if full and float(g["loot"]) > 0.0:
-		c.draw_arc(p + Vector2(0, -20), 88.0, -PI * 0.5, -PI * 0.5 - TAU * float(g["loot"]), 40, ink, 11.0)
-		c.draw_arc(p + Vector2(0, -20), 88.0, -PI * 0.5, -PI * 0.5 - TAU * float(g["loot"]), 40, UI.RED, 7.0)
+		DrawKit.arc(c, p + Vector2(0, -20), 88.0, -PI * 0.5, -PI * 0.5 - TAU * float(g["loot"]), 40, ink, 11.0)
+		DrawKit.arc(c, p + Vector2(0, -20), 88.0, -PI * 0.5, -PI * 0.5 - TAU * float(g["loot"]), 40, UI.RED, 7.0)
 	# label
 	var f: Font = UI.FONT_STRONG  # the game font: full Vietnamese diacritics, same look as the HUD
 	var txt := _s("td_label") if full else (_s("td_label_empty") if st == "empty" else _s("td_label_taken"))
@@ -351,11 +351,10 @@ func _draw_granary(c: Node2D, g: Dictionary) -> void:
 
 
 ## Gold arrows at the screen edge point to granaries that still hold rice.
-func draw_overlay(o: Node2D) -> void:
+func draw_edge(o: Node2D) -> void:
 	if run.cam == null:
 		return
-	var vs := o.get_viewport_rect().size
-	var view := Rect2(run.cam.get_screen_center_position() - vs * 0.5, vs)
+	var view: Rect2 = run.view_rect()
 	var inner := view.grow(-60.0)
 	var cc := inner.get_center()
 	for g in granaries:
@@ -367,8 +366,8 @@ func draw_overlay(o: Node2D) -> void:
 		var dn := d.normalized()
 		var sz := 22.0 + 3.0 * sin(_t * 5.0)
 		var tri := PackedVector2Array([ap + dn * sz, ap - dn * sz * 0.6 + dn.orthogonal() * sz * 0.75, ap - dn * sz * 0.6 - dn.orthogonal() * sz * 0.75])
-		o.draw_colored_polygon(tri, UI.GOLD)
-		o.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), UI.INK, 3.0)
+		DrawKit.poly(o, tri, UI.GOLD)
+		DrawKit.pline(o, PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), UI.INK, 3.0)
 		# a tiny rice sack next to the arrow so it reads as "granary", not "enemy"
 		var sp := ap - dn * sz * 1.5
 		DrawKit.disc(o, sp, 9.0, UI.INK)

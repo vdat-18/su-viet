@@ -3,6 +3,7 @@ extends Control
 ## rice / labour / morale / dike. NORTHERN RED RIVER DELTA only. Logic: src/core/nong_lich.gd. Data: src/data/nong_lich.json.
 ## Strings: src/data/ui/nong_lich.json (prefix nlc_). AI draft, needs teacher review: docs/research/nong_lich.md.
 ## Static screen: no _process, no timer, no tween; it is rebuilt only when the player acts (the idle detector lets it rest).
+## Header, home card, turn plaque and year-end card: game_shell.gd (no help button: the tests count the buttons of a turn).
 ## Layout: containers and anchors only (the canvas width varies); the page scrolls, so 844x390 fits.
 ## Progress (Save): nlc_best / nlc_best_fast (int, best score per mode), nlc_runs (int), nlc_stamps (Array of ids), nlc_codex (Array of ids).
 ##   Replays cannot farm: only the best score is kept and stamps / cards are earned once.
@@ -10,9 +11,13 @@ extends Control
 
 const NL := preload("res://src/core/nong_lich.gd")
 const PAL := preload("res://src/core/palette.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 
 var args: Dictionary = {}
 var _body: VBoxContainer
+var _page: VBoxContainer
+var _plaque_on := true
+var _turn_lbl: Label
 var _s: Dictionary = {}
 var _seed := 0
 var _fast := false
@@ -26,7 +31,8 @@ var _new: Dictionary = {}     ## what the finished year just earned {best, stamp
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("nlc_title"), str(args.get("back", "menu")))
+	var content := Shell.open(self, Loc.t("nlc_title"), str(args.get("back", "menu")))
+	_page = content
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -64,6 +70,13 @@ func _clear() -> void:
 		ch.queue_free()
 
 
+## The plaque belongs to a round; a list or a card to read has none.
+func _readouts(on: bool) -> void:
+	if on != _plaque_on:
+		_plaque_on = on
+		_page.get_meta("shell").on_card(-1 if on else 1)
+
+
 func _scroll() -> VBoxContainer:
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -89,8 +102,19 @@ func _small(vb: Control, text: String, role: String = "") -> void:
 	vb.add_child(UI.label(text, 18, col))
 
 
-func _lv(v: int) -> String:
-	return "*".repeat(v + 1) + "-".repeat(NL.MAXL - v)   ## a text meter as well as the word, never colour alone
+## One store of the farm: name, coins for the level, and the level in words (never colour alone).
+func _meter(name: String, v: int) -> Control:
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S1)
+	vb.add_child(UI.label(name, UI.T_CAPTION, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", UI.S2)
+	row.add_child(UI.pips(v + 1, NL.MAXL + 1, 20))
+	row.add_child(UI.label(Loc.t("nlc_lv_" + NL.level_name(v)), UI.T_CAPTION, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false))
+	vb.add_child(row)
+	var c := UI.card(vb)
+	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return c
 
 
 func _term_name(i: int) -> String:
@@ -150,21 +174,28 @@ func show_home() -> void:
 	_stage = "home"
 	_clear()
 	_arm()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("nlc_region"), 22, UI.RED))
-	vb.add_child(UI.label(Loc.t("nlc_intro"), 21, UI.INK))
-	_small(vb, Loc.t("nlc_abstract"))
-	_small(vb, Loc.t("nlc_draft"), "warn")
-	var first := _btn(Loc.t("nlc_mode_full"), func(): _tap_start(false))
-	UI.primary(first)
-	vb.add_child(first)
-	vb.add_child(_btn(Loc.t("nlc_mode_fast"), func(): _tap_start(true)))
-	_small(vb, Loc.t("nlc_mode_d_fast"))
-	vb.add_child(UI.label(Loc.t("nlc_best") % [best(false), NL.SCORE_MAX], 20, UI.GOLD_TEXT))
-	vb.add_child(UI.label(Loc.t("nlc_best_fast") % [best(true), NL.SCORE_MAX], 20, UI.GOLD_TEXT))
-	vb.add_child(UI.label(Loc.t("nlc_runs") % int(Save.get_v("nlc_runs", 0)), 18, Color(UI.INK, 0.7)))
-	vb.add_child(_btn(Loc.t("nlc_codex_btn") % [_arr("nlc_codex").size(), NL.codex().size()], _tap_codex, 56))
-	_focus.call_deferred(first)
+	var about := VBoxContainer.new()
+	# fixed width: words that wrap by the scrollbar's coming and going would make the card resize for ever
+	about.custom_minimum_size.x = 600
+	about.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	about.add_theme_constant_override("separation", UI.S2)
+	about.add_child(UI.label(Loc.t("nlc_region"), UI.T_BODY, UI.RED))
+	_small(about, Loc.t("nlc_abstract"))
+	_small(about, Loc.t("nlc_draft"), "warn")
+	var ways := VBoxContainer.new()
+	ways.custom_minimum_size.x = 350
+	ways.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	ways.add_theme_constant_override("separation", UI.S3)
+	var first := UI.primary(_btn(Loc.t("nlc_mode_full"), func(): _tap_start(false), 84))
+	ways.add_child(first)
+	ways.add_child(_btn(Loc.t("nlc_mode_fast"), func(): _tap_start(true), 64))
+	_small(ways, Loc.t("nlc_mode_d_fast"))
+	ways.add_child(_btn(Loc.t("nlc_codex_btn") % [_arr("nlc_codex").size(), NL.codex().size()], _tap_codex))
+	ways.add_child(UI.label(Loc.t("nlc_best") % [best(false), NL.SCORE_MAX], UI.T_CAPTION, UI.GOLD_TEXT))
+	ways.add_child(UI.label(Loc.t("nlc_best_fast") % [best(true), NL.SCORE_MAX], UI.T_CAPTION, UI.GOLD_TEXT))
+	Shell.intro(_body, {"steps": Shell.steps([Loc.t("nlc_intro")]), "body": about, "extra": ways, "wide": true,
+		"seal": "done" if maxi(best(false), best(true)) > 0 else "", "note": Loc.t("nlc_runs") % int(Save.get_v("nlc_runs", 0))})
+	_focus(first)
 
 
 func _tap_start(fast: bool) -> void:
@@ -203,6 +234,7 @@ func start(fast: bool) -> void:
 func show_codex() -> void:
 	_stage = "codex"
 	_clear()
+	_readouts(false)
 	_arm()
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("nlc_codex_h"), 28, UI.RED))
@@ -233,17 +265,19 @@ func _status(vb: Control, after_result: bool = false) -> void:
 		var total := NL.TURNS / 2 if bool(_s["fast"]) else NL.TURNS
 		var num := mini(t / 2 + 1, total) if bool(_s["fast"]) else mini(t + 1, total)
 		if after_result:
-			vb.add_child(UI.label(Loc.t("nlc_next_h"), 20, UI.INDIGO))
-		vb.add_child(UI.label(Loc.t("nlc_turn") % [num, total], 20, UI.INDIGO))
+			vb.add_child(UI.label(Loc.t("nlc_next_h") + " " + Loc.t("nlc_turn") % [num, total], 20, UI.INDIGO))
+		else:
+			_turn_lbl = Shell.stat(_page, "turn")
+			_turn_lbl.text = Loc.t("nlc_turn") % [num, total]
+			_readouts(true)
 		vb.add_child(UI.label(Loc.t("nlc_term_line") % [str(term["vi"]), str(term["en"]), int(term["day"]), int(term["month"])], 26, UI.RED))
 	var fl := HFlowContainer.new()
 	fl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	fl.add_theme_constant_override("h_separation", 18)
-	fl.add_theme_constant_override("v_separation", 2)
+	fl.add_theme_constant_override("h_separation", UI.S2)
+	fl.add_theme_constant_override("v_separation", UI.S2)
 	vb.add_child(fl)
 	for r in [["rice", "nlc_res_rice"], ["labour", "nlc_res_labour"], ["morale", "nlc_res_morale"], ["dike", "nlc_res_dike"]]:
-		var v := int(_s[r[0]])
-		fl.add_child(UI.label(Loc.t("nlc_res_line") % [Loc.t(str(r[1])), _lv(v), Loc.t("nlc_lv_" + NL.level_name(v))], 19, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false))
+		fl.add_child(_meter(Loc.t(str(r[1])), int(_s[r[0]])))
 	for c in NL.CROPS:
 		var cr: Dictionary = NL.crop(_s, c)
 		var st := Loc.t("nlc_st_%d" % int(cr["stage"]))
@@ -393,33 +427,26 @@ func _show_report() -> void:
 	_stage = "report"
 	_clear()
 	_arm()
-	var vb := _scroll()
 	var sc := NL.score(_s)
-	vb.add_child(UI.label(Loc.t("nlc_rep_h"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("nlc_score") % [sc, NL.SCORE_MAX], 26, PAL.text_color("ok"), HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.stars(NL.stars(sc)))
-	if bool(_new.get("best", false)):
-		vb.add_child(UI.label(Loc.t("nlc_new_best"), 20, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
-	else:
-		vb.add_child(UI.label(Loc.t("nlc_not_best") % best(_fast), 18, Color(UI.INK, 0.75), HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("nlc_rep_sub"), 22, UI.INDIGO))
+	var st := NL.stars(sc)
+	var fresh_best := bool(_new.get("best", false))
+	var why: Array = []
 	for ln in NL.report(_s):
-		vb.add_child(UI.label(report_text(ln), 20, UI.INK))
-	vb.add_child(UI.label(Loc.t("nlc_stamps_h"), 22, UI.INDIGO))
+		why.append(report_text(ln))
+	var won: Array = []
 	for id in NL.stamps(_s):
-		var fresh: bool = (_new.get("stamps", []) as Array).has(id)
 		var nm := Loc.t("nlc_stamp_" + str(id))
-		vb.add_child(UI.label("* " + (Loc.t("nlc_stamp_new") % nm if fresh else nm + " (" + Loc.t("nlc_stamp_have") + ")"), 20,
-			PAL.text_color("ok") if fresh else UI.INK))
+		won.append(Loc.t("nlc_stamp_new") % nm if (_new.get("stamps", []) as Array).has(id) else nm + " (" + Loc.t("nlc_stamp_have") + ")")
+	if not won.is_empty():
+		won.push_front(Loc.t("nlc_stamps_h") + ":")
 	for id in (_new.get("codex", []) as Array):
 		for e in NL.codex():
 			if str(e["id"]) == str(id):
-				vb.add_child(UI.label(Loc.t("nlc_codex_new") % Loc.pick(e["title"]), 20, UI.GOLD_TEXT))
-	_small(vb, Loc.t("nlc_ai_review"), "warn")
-	var again := UI.primary(_btn(Loc.t("nlc_again"), _tap_again))
-	vb.add_child(again)
-	vb.add_child(_btn(Loc.t("nlc_to_home"), _tap_home, 56))
-	_focus.call_deferred(again)
+				won.append(Loc.t("nlc_codex_new") % Loc.pick(e["title"]))
+	Shell.finish(_body, {"won": st > 0, "head": Loc.t("nlc_rep_h"), "score": sc, "score_fmt": "%d/" + str(NL.SCORE_MAX), "stars": st,
+		"new_best": fresh_best, "best": Loc.t("nlc_new_best") if fresh_best else Loc.t("nlc_not_best") % best(_fast),
+		"stats": won, "learn_title": Loc.t("nlc_rep_sub"), "learn": why, "note": Loc.t("nlc_ai_review"),
+		"buttons": [[Loc.t("nlc_to_home"), _tap_home, "quiet"], [Loc.t("nlc_again"), _tap_again, "primary"]]})
 
 
 ## The text of one report line (see NL.report): crop name first, then the tiet khi name.

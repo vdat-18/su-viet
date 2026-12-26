@@ -6,6 +6,7 @@ extends Control
 
 const Pal := preload("res://src/core/palette.gd")
 const SRS := preload("res://src/core/srs.gd")  # only for is_vocab(): read-only helper
+const Shell := preload("res://src/ui/game_shell.gd")
 const COUNT_CHOICES := [5, 10]
 const CS := preload("res://src/core/classquiz_score.gd")  # team scoring, in memory only
 const LETTERS := "ABCD"
@@ -50,6 +51,7 @@ var _tally_label: Label
 var _mark_row: HBoxContainer
 var _action_btn: Button
 var _mode := "setup"
+var _paused := false               # the help sheet is open: the answer clock stands still
 var _static_ui: Dictionary = {}
 
 
@@ -61,7 +63,8 @@ func _ready() -> void:
 		_sel[id] = pre.has(id) if not pre.is_empty() else Save.episode_done(id)
 	if not _sel.values().has(true) and Data.episodes.size() > 0:
 		_sel[str(Data.episodes[0]["id"])] = true
-	var content := UI.page(self, s("cq_title"), str(args.get("back", "menu")))
+	var content := Shell.open(self, s("cq_title"), str(args.get("back", "menu")), {
+		"help": Shell.steps([s("cq_intro"), s("cq2_mode_hint")]), "keys": s("cq_keys"), "on_help": func(open: bool): _paused = open})
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -300,30 +303,30 @@ func _refresh_setup() -> void:
 		var id := str(ep["id"])
 		var on := bool(_sel.get(id, false))
 		var b: Button = _ep_btns[id]
-		b.text = ("✔ " if on else "☐ ") + Loc.pick(ep.get("title", id))
+		b.text = Loc.pick(ep.get("title", id))
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # long English titles wrap instead of being cut
-		b.modulate = Color.WHITE if on else Color(1, 1, 1, 0.65)
+		UI.selected(b, on)
 	for pair in _count_btns:
 		var b: Button = pair[1]
 		var n: int = pair[0]
-		b.text = ("✔ " if n == _count else "") + s("cq_count_btn") % n
-		b.modulate = Color.WHITE if n == _count else Color(1, 1, 1, 0.75)
+		b.text = s("cq_count_btn") % n
+		UI.selected(b, n == _count)
 	for pair in _team_btns:
 		var tb: Button = pair[1]
 		var tn: int = pair[0]
-		tb.text = ("✔ " if tn == _team_n else "") + (s("cq2_mode_class") if tn == 1 else s("cq2_mode_teams") % tn)
-		tb.modulate = Color.WHITE if tn == _team_n else Color(1, 1, 1, 0.75)
+		tb.text = s("cq2_mode_class") if tn == 1 else s("cq2_mode_teams") % tn
+		UI.selected(tb, tn == _team_n)
 	for pair in _timer_btns:
 		var rb: Button = pair[1]
 		var secs: int = pair[0]
-		rb.text = ("✔ " if secs == _timer_secs else "") + (s("cq2_timer_off") if secs == 0 else s("cq_seconds") % secs)
-		rb.modulate = Color.WHITE if secs == _timer_secs else Color(1, 1, 1, 0.75)
+		rb.text = s("cq2_timer_off") if secs == 0 else s("cq_seconds") % secs
+		UI.selected(rb, secs == _timer_secs)
 	for pair in _era_btns:
 		var eb: Button = pair[1]
 		var era: Dictionary = pair[0]
 		var all := CS.all_selected(era["ids"], _sel)
-		eb.text = ("✔ " if all else "☐ ") + Loc.pick(era)
-		eb.modulate = Color.WHITE if all else Color(1, 1, 1, 0.65)
+		eb.text = Loc.pick(era)
+		UI.selected(eb, all)
 	if _names_box != null and _names_box.get_child_count() == 0 and _team_n > 1:
 		_rebuild_names()
 	_names_box.visible = _team_n > 1
@@ -454,7 +457,7 @@ func _mark(v: int) -> void:
 
 
 func _process(delta: float) -> void:
-	if _timer_label == null or _revealed or _mode != "question":
+	if _timer_label == null or _revealed or _paused or _mode != "question":
 		return
 	_left -= delta
 	if _left <= 0.0:

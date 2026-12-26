@@ -4,11 +4,13 @@ extends Control
 ## Args: back (default "minigames"), episode (id), art (art key), seed (int).
 ## Reads Save only; never writes it.
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const Gen := preload("res://src/core/spotdiff_gen.gd")
 const Gallery := preload("res://src/core/gallery_index.gd")
 const PIC_W := 592           # on-screen width of one picture; the art is scaled to this before editing
 const MIN_HIT := 44.0        # smallest tap radius in logical pixels (about 48 px across on a 844x390 phone)
 const HIT_SLACK := 1.25
+const MAT := 8.0             # paper edge around a picture
 const STEP := 24.0           # image pixels per arrow press, under the smallest hit radius
 
 
@@ -32,7 +34,7 @@ class Pic:
 		if tex == null:
 			return Rect2()
 		var s := tex.get_size()
-		var k := minf(size.x / s.x, size.y / s.y)
+		var k := maxf(minf((size.x - 2.0 * MAT) / s.x, (size.y - 2.0 * MAT) / s.y), 0.0)
 		return Rect2((size - s * k) * 0.5, s * k)
 
 	signal aimed(at: Vector2)
@@ -77,8 +79,11 @@ class Pic:
 			return
 		var a := area()
 		var k := a.size.x / tex.get_width()
+		draw_rect(Rect2(a.position + Vector2(MAT, MAT) * 0.5, a.size + Vector2(MAT, MAT)), Color(UI.RED, 0.45))  # a print on its mat, red plate behind
+		draw_rect(a.grow(MAT), UI.PAPER_LIGHT)
+		draw_rect(a.grow(MAT), UI.INK, false, 3.0)
 		draw_texture_rect(tex, a, false)
-		draw_rect(a, UI.INK, false, 3.0)
+		draw_rect(a, UI.INK, false, 2.0)
 		for m: Dictionary in marks:
 			var p: Vector2 = a.position + (m["pos"] as Vector2) * k
 			var r: float = float(m["r"]) * k + 4.0
@@ -110,7 +115,11 @@ var _rng := RandomNumberGenerator.new()
 var _pics: Array[Pic] = []
 var _count: Label
 var _msg: Label
+var _msg_ok: Control
+var _story: ScrollContainer  # holds _caption; shown when the picture is solved
 var _hint_btn: Button
+var _new_btn: Button
+var _next_btn: Button        # the same as _new_btn, in red, once the picture is solved
 var _caption: VBoxContainer
 var _spots: Array = []
 var _found: Array = []       # indexes into _spots, in the order found
@@ -121,29 +130,19 @@ var _art := ""
 
 func _ready() -> void:
 	_rng.randomize()
-	var content := UI.page(self, Loc.t("sd_title"), str(args.get("back", "minigames")))
-	content.add_theme_constant_override("separation", 8)
-	var bar := HBoxContainer.new()
-	bar.add_theme_constant_override("separation", 12)
-	content.add_child(bar)
-	_count = UI.label("", 30, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false)
-	_count.custom_minimum_size = Vector2(80, 0)
-	bar.add_child(_count)
-	_msg = UI.label("", 20)
-	_msg.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_msg.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	bar.add_child(_msg)
-	_hint_btn = UI.button(Loc.t("sd_hint"), func(): give_hint(), Vector2(140, 60))
-	bar.add_child(_hint_btn)
-	bar.add_child(UI.primary(UI.button(Loc.t("sd_new"), func(): new_game(), Vector2(170, 60))))
+	var content := Shell.open(self, Loc.t("sd_title"), str(args.get("back", "minigames")), {"help": Shell.steps([Loc.t("sd_intro")])})
+	_count = Shell.stat(content, "count", "search", 48)
 
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 16)
+	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	row.size_flags_stretch_ratio = 3.0
 	content.add_child(row)
 	for i in 2:
 		var p := Pic.new()
 		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		p.custom_minimum_size = Vector2(0, PIC_W * 2.0 / 3.0)
+		p.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		p.custom_minimum_size = Vector2(0, PIC_W * 2.0 / 3.0 - 40.0 if get_viewport_rect().size.y >= 600.0 else 110.0)
 		p.tapped.connect(tap)
 		p.focus_mode = Control.FOCUS_ALL
 		p.aimed.connect(func(at: Vector2):  # the aim shows on both pictures, like the marks
@@ -153,13 +152,44 @@ func _ready() -> void:
 		row.add_child(p)
 		_pics.append(p)
 
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	content.add_child(scroll)
+	# under the pictures: what to do, then what the picture shows; the buttons stand to the right
+	var foot := HBoxContainer.new()
+	foot.add_theme_constant_override("separation", UI.S4)
+	foot.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content.add_child(foot)
+	var words := VBoxContainer.new()
+	words.add_theme_constant_override("separation", UI.S1)
+	words.alignment = BoxContainer.ALIGNMENT_CENTER
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override("separation", UI.S2)
+	words.add_child(line)
+	_msg_ok = UI.mark("ok")
+	_msg_ok.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(_msg_ok)
+	_msg = UI.heading("", UI.T_BODY, UI.INK)
+	_msg.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(_msg)
+	_story = ScrollContainer.new()
+	_story.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_story.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	words.add_child(_story)
 	_caption = VBoxContainer.new()
 	_caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(_caption)
+	_caption.add_theme_constant_override("separation", 2)
+	_story.add_child(_caption)
+	var card := UI.card(words)
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	foot.add_child(card)
+	var acts := VBoxContainer.new()
+	acts.add_theme_constant_override("separation", UI.S2)
+	acts.alignment = BoxContainer.ALIGNMENT_CENTER
+	foot.add_child(acts)
+	_hint_btn = UI.button_icon("search", Loc.t("sd_hint"), func(): give_hint(), Vector2(210, 60))
+	acts.add_child(_hint_btn)
+	_new_btn = UI.button_icon("replay", Loc.t("sd_new"), func(): new_game(), Vector2(210, 60))
+	acts.add_child(_new_btn)
+	_next_btn = UI.primary(UI.button_icon("next", Loc.t("sd_new"), func(): new_game(), Vector2(210, 60)))
+	acts.add_child(_next_btn)
 	new_game(true)
 
 
@@ -232,6 +262,11 @@ func new_game(first: bool = false) -> void:
 	_pics[1].tex = ImageTexture.create_from_image(made["image"]) if img else null
 	_msg.text = Loc.t("sd_intro") if img else Loc.t("sd_empty")
 	_hint_btn.disabled = _spots.is_empty()
+	var from_next := _next_btn.has_focus()
+	_solved(false)
+	if from_next:
+		_new_btn.grab_focus()
+	Shell.cheer(self, null, "")
 	_refresh()
 
 
@@ -266,6 +301,7 @@ func tap(at: Vector2) -> bool:
 	_msg.text = Loc.t("sd_found")
 	Sfx.play("good")
 	_refresh()
+	Shell.bump(_count)
 	if _found.size() >= _spots.size():
 		_win()
 	return true
@@ -295,11 +331,25 @@ func _refresh() -> void:
 	_count.text = "%d/%d" % [_found.size(), _spots.size()]
 
 
+## Playing: Hint and a quiet way to another picture. Solved: the next picture is the one red button.
+func _solved(on: bool) -> void:
+	_msg_ok.visible = on
+	_story.visible = on
+	_msg.add_theme_color_override("font_color", UI.GREEN if on else UI.INK)
+	_new_btn.visible = not on
+	_next_btn.visible = on
+
+
 func _win() -> void:
 	_msg.text = Loc.t("sd_win") % _spots.size()
 	_hint_btn.disabled = true
+	_solved(true)
+	if is_inside_tree():
+		_next_btn.grab_focus()
 	Sfx.play("win")
-	_caption.add_child(UI.label(Loc.pick(_ep.get("title", "")), 22, UI.RED))
-	var body := UI.rich(Loc.both(_ep.get("blurb", {})), 18)
+	_caption.add_child(UI.heading(Loc.pick(_ep.get("title", "")), UI.T_H3))
+	var body := UI.rich(Loc.both(_ep.get("blurb", {})), UI.T_CAPTION)
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.mouse_filter = Control.MOUSE_FILTER_PASS  # a finger on the words scrolls them
 	_caption.add_child(body)
+	Shell.cheer(self, _pics[1], Shell.tier(true, false, -1, 0))

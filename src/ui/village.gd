@@ -5,6 +5,7 @@ extends Control
 ## Args: back (default "minigames"). Writes only Save "village" and "village_merit_peak".
 
 const LOGIC := preload("res://src/core/village_logic.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 const SIDE_W := 400.0
 
 var args: Dictionary = {}
@@ -288,7 +289,9 @@ class Board:
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("vl_title"), str(args.get("back", "minigames")))
+	var content := Shell.open(self, Loc.t("vl_title"), str(args.get("back", "minigames")),
+		{"help": Shell.steps([Loc.t("vl_start")])})
+	_rice = Shell.stat(content, "rice")
 	_village = LOGIC.parse(Save.get_v(LOGIC.KEY))
 	var peak := LOGIC.peak(Save.d)
 	if peak != int(Save.get_v(LOGIC.PEAK_KEY, 0)):
@@ -330,9 +333,9 @@ func _build_card(left: VBoxContainer) -> void:
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_theme_constant_override("separation", 2)
 	row.add_child(v)
-	_title = UI.label("", 22, UI.RED)
+	_title = UI.label("", UI.T_BODY, UI.RED)
 	v.add_child(_title)
-	_fact = UI.label("", 19)
+	_fact = UI.label("", UI.T_CAPTION)
 	v.add_child(_fact)
 	_remove = UI.button(Loc.t("vl_remove"), func(): _take_away(_shown), Vector2(150, 72))
 	_remove.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -344,8 +347,6 @@ func _build_shop(hb: HBoxContainer) -> void:
 	side.custom_minimum_size = Vector2(SIDE_W, 0)
 	side.add_theme_constant_override("separation", 8)
 	hb.add_child(side)
-	_rice = UI.label("", 28, UI.RED, HORIZONTAL_ALIGNMENT_CENTER)
-	side.add_child(UI.panel(_rice))
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -392,7 +393,7 @@ func _tile(id: String) -> Button:
 	v.add_theme_constant_override("separation", 0)
 	row.add_child(v)
 	v.add_child(UI.label(Loc.t("vl_n_" + id), 19))
-	var cost := UI.label("", 17, UI.INDIGO)
+	var cost := UI.label("", UI.T_CAPTION, UI.INDIGO)
 	v.add_child(cost)
 	_shop[id] = {"button": b, "cost": cost}
 	return b

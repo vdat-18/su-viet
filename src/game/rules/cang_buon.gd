@@ -158,22 +158,22 @@ func draw_world(c: Node2D) -> void:
 		# wooden quay
 		for k in 4:
 			var y := -30.0 + k * 20.0
-			c.draw_line(p + Vector2(-70, y), p + Vector2(70, y), UI.INK, 13.0)
-			c.draw_line(p + Vector2(-70, y), p + Vector2(70, y), Color("8a5a30"), 8.0)
+			DrawKit.line(c, p + Vector2(-70, y), p + Vector2(70, y), UI.INK, 13.0)
+			DrawKit.line(c, p + Vector2(-70, y), p + Vector2(70, y), Color("8a5a30"), 8.0)
 		if float(q["ship"]) > 0.0:
 			var pulse := 0.5 + 0.5 * sin(_t * 4.0)
 			DrawKit.circle_line(c, p, CAP_R, Color(UI.GOLD, 0.4 + 0.3 * pulse), 4.0, 48)
 			if float(q["cap"]) > 0.0:
-				c.draw_arc(p, CAP_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * float(q["cap"]) / CAP_TIME, 40, UI.GREEN, 8.0)
+				DrawKit.arc(c, p, CAP_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * float(q["cap"]) / CAP_TIME, 40, UI.GREEN, 8.0)
 			_ship(c, p + Vector2(-20.0, -64.0 + sin(_t * 2.0 + p.y) * 4.0), GOODS_COL[int(q["good"])])
 
 
 func _ship(c: Node2D, p: Vector2, cargo: Color) -> void:
 	var hull := PackedVector2Array([p + Vector2(-60, 0), p + Vector2(60, 0), p + Vector2(42, 24), p + Vector2(-42, 24)])
-	c.draw_colored_polygon(hull, Color("6b4a2a"))
-	c.draw_polyline(PackedVector2Array([hull[0], hull[1], hull[2], hull[3], hull[0]]), UI.INK, 3.0)
-	c.draw_line(p + Vector2(0, 0), p + Vector2(0, -52), UI.INK, 5.0)
-	c.draw_colored_polygon(PackedVector2Array([p + Vector2(0, -50), p + Vector2(40, -20), p + Vector2(0, -8)]), Color("f1e4bc"))
+	DrawKit.poly(c, hull, Color("6b4a2a"))
+	DrawKit.pline(c, PackedVector2Array([hull[0], hull[1], hull[2], hull[3], hull[0]]), UI.INK, 3.0)
+	DrawKit.line(c, p + Vector2(0, 0), p + Vector2(0, -52), UI.INK, 5.0)
+	DrawKit.poly(c, PackedVector2Array([p + Vector2(0, -50), p + Vector2(40, -20), p + Vector2(0, -8)]), Color("f1e4bc"))
 	for i in 3:
 		DrawKit.disc(c, p + Vector2(-26.0 + 26.0 * i, -6.0), 9.0, cargo)
 		DrawKit.circle_line(c, p + Vector2(-26.0 + 26.0 * i, -6.0), 9.0, UI.INK, 2.0, 16)

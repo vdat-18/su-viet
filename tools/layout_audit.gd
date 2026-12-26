@@ -1,11 +1,13 @@
 extends SceneTree
 ## Layout audit of every route in src/main.gd SCENES, inside a SubViewport of an exact size
 ## (a headless root window cannot be resized, a SubViewport can).
-## Run: bash tools/godot.sh --headless --path . -s res://tools/layout_audit.gd -- --size=844x390 --cfg=vi [--mode=raw|keep] [--routes=a,b]
+## Run: bash tools/godot.sh --headless --path . -s res://tools/layout_audit.gd -- --size=844x390 --cfg=vi [--mode=raw|keep|expand] [--routes=a,b]
 ##   mode=raw  (default): the UI is laid out at exactly --size (what you get with no stretch).
 ##   mode=keep: the project's real setting (canvas_items + keep, 1280x720 design): the logical canvas stays 1280x720,
 ##              it is scaled by min(w/1280, h/720); SMALLTARGET then uses the physical (scaled) button height.
-## Lines: LA|<KIND>|<route>|<detail>   kinds: OFFSCREEN CLIPPED COLLAPSED SMALLTARGET BUTTON_OVERLAP OPENED SUMMARY
+##   mode=expand: what menus and stories really get on a wide phone (UI.fit_canvas): 720 high, as wide as the screen's shape.
+## Story cases also check that recap, handscroll and portrait keep apart (TOUCHING).
+## Lines: LA|<KIND>|<route>|<detail>   kinds: OFFSCREEN CLIPPED COLLAPSED SMALLTARGET BUTTON_OVERLAP TOUCHING OPENED SUMMARY
 const MIN_TARGET := 44.0
 const DESIGN := Vector2(1280, 720)
 
@@ -67,10 +69,32 @@ func _cases(scenes: Dictionary) -> Array:
 		["parent", {"ok": true}, "ok"],
 		["classroom", {"mode": "join"}, "join"],
 	]
+	# story: a fourth item is the beat to jump to
+	c.append(["story", {"episode": "ep02_aduongvuong", "beats": "intro", "then": "run"}, "ribbon"])
+	c.append(["story", {"episode": "ep04_haibatrung", "beats": "outro", "then": "timeline"}, "badge", -1])  # labelled by the beat
+	c.append(["story", {"episode": "ep04_haibatrung", "beats": "outro", "then": "timeline"}, "card_badge", 0])  # by its card
+	var long := _longest_beat()
+	c.append(["story", {"episode": long[0], "beats": long[1], "then": "run"}, "long", long[2]])
 	for k in scenes:
 		if not ["story", "run", "results"].has(k):
 			c.append([k, b.duplicate(), ""])
 	return c
+
+
+## [episode, "intro" or "outro", beat] with the most text in the two languages together.
+func _longest_beat() -> Array:
+	var best := ["", "", 0]
+	var most := 0
+	for ep: Dictionary in _data.episodes:
+		for part: String in ["intro", "outro"]:
+			var beats: Array = ep.get(part, [])
+			for i in beats.size():
+				var words: Dictionary = beats[i].get("text", {})
+				var n := str(words.get("vi", "")).length() + str(words.get("en", "")).length()
+				if n > most:
+					most = n
+					best = [str(ep["id"]), part, i]
+	return best
 
 
 func _run() -> void:
@@ -82,6 +106,12 @@ func _run() -> void:
 		sv.size_2d_override_stretch = true
 		logical = DESIGN
 		scale_f = minf(size.x / DESIGN.x, size.y / DESIGN.y)
+	elif mode == "expand":
+		var shape := clampf(float(size.x) / size.y, DESIGN.x / DESIGN.y, 2.4)  # 2.4 = UI.MAX_ASPECT
+		logical = Vector2(roundf(DESIGN.y * shape), DESIGN.y)
+		sv.size_2d_override = Vector2i(logical)
+		sv.size_2d_override_stretch = true
+		scale_f = size.y / DESIGN.y
 	else:
 		logical = Vector2(size)
 		scale_f = 1.0
@@ -98,13 +128,20 @@ func _run() -> void:
 		if not only.is_empty() and not (only.has(route) or only.has(name)):
 			continue
 		_apply_cfg()
+		if name == "story_long":
+			_loc.bilingual = true
 		main._swap(route, (cs[1] as Dictionary).duplicate(true))
 		await _wait(25)
 		if not is_instance_valid(main.current):
 			print("LA|OPENED|%s|MISSING" % name)
 			continue
+		if cs.size() > 3:
+			main.current._show(posmod(int(cs[3]), main.current._beats.size()))
+			await _wait(10)
 		counts = {}
 		_audit(name, main.current)
+		if route == "story":
+			_audit_story(name, main.current)
 		var parts := []
 		for k in counts:
 			parts.append("%s=%d" % [k, counts[k]])
@@ -159,6 +196,18 @@ func _visible_rect(c: Control, stop: Node) -> Rect2:
 			r = r.intersection((p as Control).get_global_rect())
 		p = p.get_parent()
 	return r
+
+
+func _audit_story(name: String, scr: Node) -> void:
+	var sheet: Rect2 = scr._sheet.get_global_rect()
+	if absf(sheet.end.y - (logical.y - 26.0)) > 1.0 and _bump("OFFSCREEN") > 0:
+		print("LA|OFFSCREEN|%s|handscroll %s" % [name, str(sheet)])
+	var ribbon: Control = scr._ribbon
+	if ribbon == null or not ribbon.is_visible_in_tree():
+		return
+	for other: Rect2 in [sheet.grow(14.0), scr._card.get_global_rect()]:  # 14: the rollers stand out this far
+		if ribbon.get_global_rect().intersects(other) and _bump("TOUCHING") > 0:
+			print("LA|TOUCHING|%s|recap %s on %s" % [name, str(ribbon.get_global_rect()), str(other)])
 
 
 func _audit(name: String, scr: Node) -> void:

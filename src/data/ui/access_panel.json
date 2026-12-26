@@ -11,6 +11,18 @@
   "vi": "Chỉnh chữ to, màu rõ, bớt rung và bớt chuyển động, đọc to. Xem thử ngay.",
   "en": "Bigger text, clearer colours, less shaking and motion, read aloud. See it live."
  },
+ "ac_grp_see": {
+  "vi": "Nhìn rõ",
+  "en": "See clearly"
+ },
+ "ac_grp_move": {
+  "vi": "Chuyển động và âm thanh",
+  "en": "Motion and sound"
+ },
+ "ac_grp_kid": {
+  "vi": "Cho bé nhỏ",
+  "en": "For little ones"
+ },
  "ac_size": {
   "vi": "Cỡ chữ",
   "en": "Text size"

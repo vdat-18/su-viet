@@ -4,6 +4,7 @@ extends Control
 ## Every shape is drawn once on its own node; during play only node transforms change.
 ## Args: back (default "minigames"). Writes Save "river_best".
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const Logic = preload("res://src/core/river_logic.gd")
 const Access = preload("res://src/core/access.gd")
 const Haptics = preload("res://src/core/haptics.gd")
@@ -47,10 +48,7 @@ var _sub: Label
 var _score: Label
 var _clock: Label
 var _pause_btn: Button
-var _card: PanelContainer
-var _card_title: Label
-var _card_text: Label
-var _go: Button
+var _card: Control  # the shell card over the river: start, pause or end
 var _shown_score := -1
 var _shown_time := -1
 var _boat_y := 0.0
@@ -61,34 +59,25 @@ var _stick_dir := 0
 
 func _ready() -> void:
 	Sfx.music("story")
-	var content := UI.page(self, Loc.t("rv_title"), str(args.get("back", "minigames")))
+	_pause_btn = UI.button(Loc.t("rv_pause"), pause, Vector2(140, 56))
+	_pause_btn.focus_mode = Control.FOCUS_NONE  # the arrows steer
+	var content := Shell.open(self, Loc.t("rv_title"), str(args.get("back", "minigames")), {
+		"help": Shell.steps([Loc.t("rv_intro")]), "keys": Loc.t("rv_keys"), "on_help": _on_help, "action": _pause_btn})
 	content.add_theme_constant_override("separation", 8)
+	_score = Shell.stat(content, "score", "coin")
+	_clock = Shell.stat(content, "time", "clock")
 
-	var top := HBoxContainer.new()
-	top.add_theme_constant_override("separation", 12)
-	content.add_child(top)
 	var words := VBoxContainer.new()
 	words.add_theme_constant_override("separation", 0)
 	words.alignment = BoxContainer.ALIGNMENT_CENTER
 	var banner := UI.panel(words)
-	banner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	banner.custom_minimum_size = Vector2(0, 132)
-	top.add_child(banner)
+	banner.custom_minimum_size = Vector2(0, 116)
+	content.add_child(banner)
 	_head = UI.label("", 28, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER)
 	_sub = UI.label("", 18, UI.INK, HORIZONTAL_ALIGNMENT_CENTER)
 	_sub.max_lines_visible = 2
 	words.add_child(_head)
 	words.add_child(_sub)
-	var side := VBoxContainer.new()
-	side.custom_minimum_size = Vector2(190, 0)
-	top.add_child(side)
-	_score = UI.label("", 24, UI.RED, HORIZONTAL_ALIGNMENT_CENTER, false)
-	_clock = UI.label("", 18, UI.INK, HORIZONTAL_ALIGNMENT_CENTER, false)
-	_pause_btn = UI.button(Loc.t("rv_pause"), pause, Vector2(190, 56))
-	_pause_btn.focus_mode = Control.FOCUS_NONE  # the arrows steer
-	side.add_child(_score)
-	side.add_child(_clock)
-	side.add_child(_pause_btn)
 
 	_field = Control.new()
 	_field.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -117,10 +106,12 @@ func _ready() -> void:
 		_rocks.append(rock)
 	_boat = _sprite(_field)
 	_boat.draw.connect(_draw_boat)
-	_build_card()
 	_field.resized.connect(_layout)
 	reset()
-	_show_card("rv_title", Loc.t("rv_intro"), "rv_start")
+	var best := int(Save.get_v(SAVE_KEY, 0))
+	_show_card(Shell.intro(_field, {"steps": Shell.steps([Loc.t("rv_intro")]), "keys": Loc.t("rv_keys"),
+		"best": Loc.t("rv_best") % best if best > 0 else "", "seal": "done" if best > 0 else "",
+		"start_text": Loc.t("rv_start"), "start": _on_go}))
 
 
 func _sprite(parent: Control) -> Control:
@@ -130,32 +121,27 @@ func _sprite(parent: Control) -> Control:
 	return c
 
 
-func _build_card() -> void:
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 12)
-	_card = UI.panel(v)
-	_card_title = UI.label("", 34, UI.RED, HORIZONTAL_ALIGNMENT_CENTER)
-	_card_text = UI.label("", 22, UI.INK, HORIZONTAL_ALIGNMENT_CENTER)
-	_card_text.custom_minimum_size = Vector2(600, 0)
-	_go = UI.primary(UI.button("", _on_go, Vector2(260, 60)))
-	_go.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	v.add_child(_card_title)
-	v.add_child(_card_text)
-	v.add_child(_go)
-	var center := CenterContainer.new()
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UI.full(center)
-	center.add_child(_card)
-	_field.add_child(center)
+## Keeps one card at a time over the river; null takes it away.
+func _show_card(card: Control) -> void:
+	if _card != null:
+		_field.remove_child(_card)
+		_card.queue_free()
+	_card = card.get_parent() if card != null else null  # the box that places the sheet
+	_pause_btn.disabled = card != null
 
 
-func _show_card(title_key: String, text: String, button_key: String) -> void:
-	_card_title.text = Loc.t(title_key)
-	_card_text.text = text
-	_go.text = Loc.t(button_key)
-	_card.visible = true
-	_pause_btn.disabled = true
-	_go.grab_focus.call_deferred()
+## The boat waits while the rules are open.
+func _on_help(open: bool) -> void:
+	if open and _state == State.PLAY:
+		_state = State.PAUSED
+		_drag_from = Vector2.INF
+	elif not open and _state == State.PAUSED and _card == null:
+		_pause_card()
+
+
+func _pause_card() -> void:
+	_show_card(Shell.intro(_field, {"lead": Loc.t("rv_paused"), "steps": [Loc.t("rv_paused_text")],
+		"start_text": Loc.t("rv_resume"), "start": _on_go}))
 
 
 # ---------------------------------------------------------------- game
@@ -185,9 +171,7 @@ func start() -> void:
 	if _state == State.READY:
 		_say(Loc.t("rv_rocks"), "")
 	_state = State.PLAY
-	_card.visible = false
-	_pause_btn.disabled = false
-	_go.release_focus()
+	_show_card(null)
 
 
 func pause() -> void:
@@ -195,7 +179,7 @@ func pause() -> void:
 		return
 	_state = State.PAUSED
 	_drag_from = Vector2.INF
-	_show_card("rv_paused", Loc.t("rv_paused_text"), "rv_resume")
+	_pause_card()
 
 
 func _on_go() -> void:
@@ -278,14 +262,17 @@ func _finish() -> void:
 	Sfx.play("win")
 	logic.safe = 0.0  # the boat comes to rest upright
 	_place()
-	var text := "%s\n%s\n%s" % [Loc.t("rv_score") % logic.score, Loc.t("rv_gates") % [logic.right, logic.gates],
-		Loc.t("rv_new_best") if improved else Loc.t("rv_best") % best]
 	_say(Loc.t("rv_done"), "")
-	_show_card("rv_done", text, "rv_again")
+	_show_card(Shell.finish(_field, {"won": true, "head": Loc.t("rv_done"), "score": logic.score, "new_best": improved,
+		"best": Loc.t("rv_new_best") if improved else Loc.t("rv_best") % best,
+		"stats": [Loc.t("rv_gates") % [logic.right, logic.gates]],
+		"buttons": [[Loc.t("rv_again"), _on_go, "primary"]]}))
 
 
 func _update_hud() -> void:
 	if logic.score != _shown_score:
+		if _shown_score >= 0 and logic.score > _shown_score:
+			Shell.bump(_score)
 		_shown_score = logic.score
 		_score.text = Loc.t("rv_score") % _shown_score
 	var left := maxi(0, ceili(Logic.RUN_TIME - logic.time))

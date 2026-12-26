@@ -6,12 +6,13 @@ extends Control
 ## Args: back (scene to return to, default "explore").
 
 const Core := preload("res://src/core/hero_match.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
+const Map := preload("res://src/ui/vnmap.gd")  # strings of the people page
 const WebShare := preload("res://src/core/webshare.gd")
 
 var args: Dictionary = {}
 var _d: Dictionary = {}
 var _box: VBoxContainer
-var _scroll: ScrollContainer
 var _answers: Array = []
 var _msg: Label
 var _last_result: Dictionary = {}
@@ -19,19 +20,11 @@ var _last_result: Dictionary = {}
 
 func _ready() -> void:
 	_d = Core.load_all()
-	var content := UI.page(self, Loc.t("hm_title"), str(args.get("back", "explore")))
-	content.add_theme_constant_override("separation", 8)
+	_box = Shell.open(self, Loc.t("hm_title"), str(args.get("back", "explore")),
+		{"help": Shell.steps([Loc.t("hm_intro"), Loc.t("hm_fun")])})
 	if Core.questions(_d).is_empty() or Core.heroes(_d).is_empty():
-		content.add_child(UI.label(Loc.t("hm_empty"), 26, UI.RED))
+		Shell.intro(_box, {"steps": [Loc.t("hm_empty")]})
 		return
-	_scroll = ScrollContainer.new()
-	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	content.add_child(_scroll)
-	_box = VBoxContainer.new()
-	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_box.add_theme_constant_override("separation", 12)
-	_scroll.add_child(_box)
 	show_intro()
 
 
@@ -43,15 +36,7 @@ func _clear() -> void:
 	for c in _box.get_children():
 		_box.remove_child(c)
 		c.queue_free()
-	_scroll.scroll_vertical = 0
 	_msg = null
-
-
-## Text in the chosen language, and the other one beneath it in bilingual mode.
-func _add_text(into: Control, d: Dictionary, size: int, col: Color = UI.INK) -> void:
-	into.add_child(UI.label(Loc.pick(d), size, col))
-	if Loc.bilingual and Loc.pick(d, Loc.other()) != "":
-		into.add_child(UI.label(Loc.pick(d, Loc.other()), maxi(size - 4, 15), Color(UI.INK, 0.7)))
 
 
 func _name(id: String) -> String:
@@ -63,16 +48,18 @@ func _name(id: String) -> String:
 func show_intro() -> void:
 	_clear()
 	_answers = []
-	_box.add_child(UI.label(Loc.t("hm_intro"), 22))
-	var sv := Core.saved(Save)
-	var last := Core.hero(_d, str(sv.get("last", "")))
+	var met := Core.found(Save).size()
+	var all := Core.heroes(_d).size()
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S2)
+	var last := Core.hero(_d, str(Core.saved(Save).get("last", "")))
 	if not last.is_empty():
-		_box.add_child(UI.label(Loc.t("hm_last") % Loc.pick(last), 20, UI.INDIGO))
-	_box.add_child(UI.label(Loc.t("hm_met") % [Core.found(Save).size(), Core.heroes(_d).size()], 18, Color(UI.INK, 0.7)))
-	var b := UI.primary(UI.button(Loc.t("hm_start"), start, Vector2(0, 68)))
-	b.name = "Start"
-	_box.add_child(b)
-	_box.add_child(UI.label(Loc.t("hm_draft"), 16, Color(UI.INK, 0.65)))
+		vb.add_child(UI.heading(Loc.t("hm_last") % Loc.pick(last), UI.T_BODY, UI.INDIGO))
+	vb.add_child(UI.label(Loc.t("hm_met") % [met, all], UI.T_CAPTION, UI.INK))
+	vb.add_child(UI.pips(met, all, 24))
+	Shell.intro(_box, {"steps": Shell.steps([Loc.t("hm_intro")]), "body": UI.card(vb, "gold" if met > 0 else ""),
+		"seal": "" if met == 0 else ("best" if met >= all else "done"), "note": Loc.t("hm_draft"),
+		"start_text": Loc.t("hm_start"), "start": start})
 
 
 # ---- questions --------------------------------------------------------------------------------------
@@ -87,33 +74,52 @@ func _show_question() -> void:
 	var qs := Core.questions(_d)
 	var i := _answers.size()
 	var q: Dictionary = qs[i]
-	_box.add_child(UI.label(Loc.t("hm_q_head") % [i + 1, qs.size()], 22, UI.RED))
-	var bar := ProgressBar.new()
-	bar.name = "Progress"
-	bar.min_value = 0
-	bar.max_value = qs.size()
-	bar.value = i + 1
-	bar.show_percentage = false
-	bar.custom_minimum_size = Vector2(0, 16)
-	_box.add_child(bar)
-	_add_text(_box, q, 26, UI.INDIGO)
+	Shell.stat(_box, "question", "people").text = Loc.t("hm_q_head") % [i + 1, qs.size()]
+	var wide := _wide()
+	var low := get_viewport_rect().size.y < 600.0
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_box.add_child(sc)
+	var cc := CenterContainer.new()
+	cc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.add_child(cc)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S3 if low else UI.S5)
+	var sheet := UI.panel(vb)
+	sheet.custom_minimum_size.x = minf(1040.0, get_viewport_rect().size.x - 104.0)
+	cc.add_child(sheet)
+	var steps := UI.pips(i + 1, qs.size(), 26)
+	steps.name = "Progress"
+	steps.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	vb.add_child(steps)
+	var ask := UI.heading(Loc.pick(q), UI.T_H2, UI.INDIGO)
+	ask.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vb.add_child(ask)
+	if Loc.bilingual and Loc.pick(q, Loc.other()) != "":
+		vb.add_child(UI.label(Loc.pick(q, Loc.other()), UI.T_BODY, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER))
 	var grid := GridContainer.new()
-	grid.columns = 2 if _wide() else 1
+	grid.columns = 2 if wide else 1
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	grid.add_theme_constant_override("h_separation", 10)
-	grid.add_theme_constant_override("v_separation", 10)
-	_box.add_child(grid)
+	grid.add_theme_constant_override("h_separation", UI.S4)
+	grid.add_theme_constant_override("v_separation", UI.S4)
+	vb.add_child(grid)
 	var opts: Array = q["answers"]
 	for k in opts.size():
 		var o: Dictionary = opts[k]
 		var txt := Loc.pick(o)
 		if Loc.bilingual and Loc.pick(o, Loc.other()) != "":
 			txt += "\n" + Loc.pick(o, Loc.other())
-		var b := UI.button(txt, answer.bind(k), Vector2(0, 72))
+		var b := UI.button(txt, answer.bind(k), Vector2(0, 72 if low else 116))
 		b.name = "Answer%d" % k
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		UI.tone(b, ["gold", "jade", "red", "indigo"][k % 4])
 		grid.add_child(b)
+		if k == 0:
+			b.grab_focus()
+	UI.enter(sheet)
 
 
 func answer(k: int) -> void:
@@ -135,47 +141,76 @@ func _show_result() -> void:
 	_last_result = r
 	var h := Core.hero(_d, str(r["hero"]))
 	var fresh := Core.record(Save, str(r["hero"]), str(r["second"]))
-	_box.add_child(UI.label(Loc.t("hm_result_head"), 22, UI.RED))
-	var card := PanelContainer.new()
-	card.add_theme_stylebox_override("panel", UI.box(Color(UI.PAPER_DARK, 0.5), UI.RED, 12, 3, 14))
-	_box.add_child(card)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", UI.S5)
+	var art := _episode_art(str(h.get("person", "")))
+	if art != null:
+		row.add_child(art)
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 8)
-	card.add_child(v)
-	var nm := UI.label(Loc.pick(h), 36, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, true)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_theme_constant_override("separation", UI.S2)
+	row.add_child(v)
+	var nm := UI.heading(Loc.pick(h), UI.T_H1)
 	nm.name = "HeroName"
 	v.add_child(nm)
 	if Loc.bilingual:
-		v.add_child(UI.label(Loc.pick(h, Loc.other()), 22, Color(UI.INK, 0.7)))
+		v.add_child(UI.label(Loc.pick(h, Loc.other()), UI.T_BODY, UI.INK_SOFT))
 	if fresh:
-		v.add_child(UI.label("* " + Loc.t("hm_new"), 18, UI.GREEN))
-	v.add_child(UI.label(_why_text(r["why"]), 20, UI.INDIGO))
-	v.add_child(UI.label(Core.text(h, "facts", Loc.lang), 20))
+		var tag := UI.badge(Loc.t("hm_new"), "green")
+		tag.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		v.add_child(tag)
+	v.add_child(UI.heading(_why_text(r["why"]), UI.T_BODY, UI.INDIGO))
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", UI.S3)
+	_msg = UI.heading("", UI.T_BODY, UI.GREEN)
+	_msg.visible = false
+	body.add_child(_msg)
+	body.add_child(row)
+	var facts := VBoxContainer.new()
+	facts.add_child(UI.label(Core.text(h, "facts", Loc.lang), UI.T_BODY))
 	if Loc.bilingual:
-		v.add_child(UI.label(Core.text(h, "facts", Loc.other()), 17, Color(UI.INK, 0.7)))
+		facts.add_child(UI.label(Core.text(h, "facts", Loc.other()), UI.T_CAPTION, UI.INK_SOFT))
+	body.add_child(UI.card(facts))
 	var second := Core.hero(_d, str(r["second"]))
 	if not second.is_empty():
-		var s := UI.label(Loc.t("hm_second") % Loc.pick(second), 20, Color(UI.INK, 0.85))
+		var s := UI.label(Loc.t("hm_second") % Loc.pick(second), UI.T_BODY, UI.INK)
 		s.name = "Second"
-		_box.add_child(s)
-	var row := HFlowContainer.new()
-	row.add_theme_constant_override("h_separation", 10)
-	row.add_theme_constant_override("v_separation", 10)
-	_box.add_child(row)
+		body.add_child(s)
+	var buttons: Array = []
 	if str(h.get("person", "")) != "":
-		var ob := UI.button(Loc.t("hm_open"), _open_person.bind(str(h["person"])), Vector2(220, 60))
-		ob.name = "Open"
-		row.add_child(ob)
-	var sb := UI.button(Loc.t("hm_share"), _share, Vector2(220, 60))
-	sb.name = "Share"
-	row.add_child(sb)
-	var ab := UI.primary(UI.button(Loc.t("hm_again"), start, Vector2(220, 60)))
-	ab.name = "Again"
-	row.add_child(ab)
-	_msg = UI.label("", 18, UI.GREEN)
-	_box.add_child(_msg)
-	_box.add_child(UI.label(Loc.t("hm_fun"), 18, Color(UI.INK, 0.85)))
-	_box.add_child(UI.label(Loc.t("hm_draft"), 16, Color(UI.INK, 0.65)))
+		buttons.append([Loc.t("hm_open"), _open_person.bind(str(h["person"])), "quiet", "Open"])
+	buttons.append([Loc.t("hm_share"), _share, "", "Share"])
+	buttons.append([Loc.t("hm_again"), start, "primary", "Again"])
+	Shell.finish(_box, {"won": true, "head": Loc.t("hm_result_head"), "seal": "good" if fresh else "done", "body": body,
+		"note": Loc.t("hm_fun") + " " + Loc.t("hm_draft"), "buttons": buttons})
+
+
+## Picture of the figure's episode, with the note that it is not a portrait; null when there is none.
+func _episode_art(pid: String) -> Control:
+	if pid == "":
+		return null
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://src/data/people.json"))
+	var ep := ""
+	for p: Dictionary in (parsed.get("people", []) if parsed is Dictionary else []):
+		if str(p["id"]) == pid:
+			ep = str(p["episode"])
+	var key := str((Data.episode(ep).get("art", {}) as Dictionary).get("card", ""))
+	var tex: Texture2D = Fx.tex_thumb(key, 512) if key != "" else null
+	if tex == null:
+		return null
+	var mat := PanelContainer.new()
+	mat.add_theme_stylebox_override("panel", UI.box(UI.PAPER_LIGHT, UI.INK, 4, 3, 9))
+	mat.custom_minimum_size = Vector2(270, 180)
+	var pic := TextureRect.new()
+	pic.texture = tex
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	mat.add_child(pic)
+	var vb := VBoxContainer.new()
+	vb.add_child(mat)
+	vb.add_child(UI.label(Map.s("people_art"), UI.T_MICRO, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.custom_minimum_size.x = 270
+	return vb
 
 
 func _why_text(ids: Array) -> String:
@@ -197,5 +232,13 @@ func _share() -> void:
 	if r == "":
 		DisplayServer.clipboard_set(text)
 		r = "copied"
-	if _msg != null:
-		_msg.text = Loc.t("hm_share_done") if r == "shared" else Loc.t("hm_share_copied")
+	if _msg == null:
+		return
+	_msg.text = Loc.t("hm_share_done") if r == "shared" else Loc.t("hm_share_copied")
+	_msg.visible = true
+	await get_tree().process_frame
+	var up: Node = _msg
+	while up != null and not up is ScrollContainer:
+		up = up.get_parent()
+	if up != null:
+		(up as ScrollContainer).ensure_control_visible(_msg)

@@ -4,25 +4,31 @@ extends Control
 ## and one codex sentence (verbatim, with its trust label and source). 8 rounds; merit is added once at the
 ## end, like order_game. Right and wrong are shown with a mark AND words, never colour alone.
 ## Route "picquiz". Args: back (scene to return to, default "menu"), seed (int, tests), rounds (default 8).
+## Header, help and end card come from game_shell.gd.
 ## Nothing is invented: pictures, titles, blurbs and facts are all existing episode data.
 
 const DYK := preload("res://src/core/didyouknow.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 const TIP_CARD := preload("res://src/ui/tip_card.gd")
 const ROUNDS := 8
 const OPTIONS := 4
 const CROP := Vector2(0.62, 0.55)   # share of the picture that is shown before the answer
 
 var args: Dictionary = {}
-var rounds: Array = []     # [{ep, art, region, options:Array of episode dicts, answer:int, fact:Dictionary}]
+var rounds: Array = []     # [{ep, art, region (shares of the picture), options:Array of episode dicts, answer:int, fact:Dictionary}]
 var idx := 0
 var right := 0
 var answered := false
 var finished := false
 var merit_given := 0
 var _rng := RandomNumberGenerator.new()
-var _content: VBoxContainer
+var _missed: Array = []    # episodes guessed wrong, shown again on the end card
 var _body: VBoxContainer
+var _round_lbl: Label
+var _right_lbl: Label
 var _pic: TextureRect
+var _caption: Label          # title and year of the picture, after the answer
+var _ask: HBoxContainer      # the question, then the verdict
 var _opts: Array[Button] = []
 var _feedback: VBoxContainer
 var _next: Button
@@ -30,11 +36,7 @@ var _next: Button
 
 func _ready() -> void:
 	Sfx.music("story")
-	_content = UI.page(self, Loc.t("pq_title"), str(args.get("back", "menu")))
-	_body = VBoxContainer.new()
-	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 10)
-	_content.add_child(_body)
+	_body = Shell.open(self, Loc.t("pq_title"), str(args.get("back", "menu")), {"help": Shell.steps([Loc.t("pq_help")])})
 	start(int(args.get("seed", Time.get_ticks_usec())), int(args.get("rounds", ROUNDS)))
 
 
@@ -155,13 +157,7 @@ func build(seed_value: int, n: int) -> Array:
 		r["options"] = opts
 		r["answer"] = opts.find(ep)
 		r["fact"] = fact_for(ep)
-		var size := Vector2(1280, 853)
-		var t: Texture2D = Fx.tex(str(r["art"]))
-		if t:
-			size = t.get_size()
-		var cw := size.x * CROP.x
-		var ch := size.y * CROP.y
-		r["region"] = Rect2(_rng.randf() * (size.x - cw), _rng.randf() * (size.y - ch), cw, ch)
+		r["region"] = Rect2(_rng.randf() * (1.0 - CROP.x), _rng.randf() * (1.0 - CROP.y), CROP.x, CROP.y)
 	return out
 
 
@@ -175,67 +171,127 @@ func _shuffle(a: Array) -> void:
 
 # ---- flow ----------------------------------------------------------------------------------------
 
-func start(seed_value: int, n: int = ROUNDS) -> void:
+func _clear() -> void:
 	for ch in _body.get_children():
 		_body.remove_child(ch)
 		ch.queue_free()
+
+
+func start(seed_value: int, n: int = ROUNDS) -> void:
+	_clear()
 	idx = 0
 	right = 0
 	finished = false
 	merit_given = 0
+	_missed.clear()
 	rounds = build(seed_value, n)
 	if rounds.is_empty():
-		_body.add_child(UI.label(Loc.t("pq_need"), 24, UI.INDIGO))
+		Shell.intro(_body, {"steps": [Loc.t("pq_need")]})
 		return
+	_round_lbl = Shell.stat(_body, "round", "", 96)
+	_right_lbl = Shell.stat(_body, "right", "star", 28)
 	_show_round()
 
 
+## The picture keeps the 3:2 shape of the art and leaves room for its title below.
+func _pic_size() -> Vector2:
+	var vs := get_viewport_rect().size
+	var h := clampf(minf(vs.y - 264.0, vs.x * (0.53 if vs.y >= 600.0 else 0.48) / 1.5), 100.0, 456.0)
+	return Vector2(roundf(h * 1.5), h)
+
+
 func _show_round() -> void:
-	for ch in _body.get_children():
-		_body.remove_child(ch)
-		ch.queue_free()
+	_clear()
 	_opts.clear()
 	answered = false
 	var r: Dictionary = rounds[idx]
-	_body.add_child(UI.label("%s   -   %s" % [Loc.t("pq_round") % [idx + 1, rounds.size()], Loc.t("pq_help")], 22, UI.INDIGO))
-	var top := HBoxContainer.new()
-	top.add_theme_constant_override("separation", 20)
-	_body.add_child(top)
-	var frame := UI.panel()
-	frame.custom_minimum_size = Vector2(540, 250)
-	top.add_child(frame)
+	_round_lbl.text = Loc.t("pq_round") % [idx + 1, rounds.size()]
+	_right_lbl.text = str(right)
+	var row := HBoxContainer.new()
+	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	row.add_theme_constant_override("separation", UI.S5)
+	var low := get_viewport_rect().size.y < 600.0  # the whole round scrolls
+	if low:
+		var sc := ScrollContainer.new()
+		sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sc.add_child(row)
+		_body.add_child(sc)
+	else:
+		_body.add_child(row)
+	var px := _pic_size()
+	var left := VBoxContainer.new()
+	left.add_theme_constant_override("separation", UI.S2)
+	row.add_child(left)
 	_pic = TextureRect.new()
-	_pic.custom_minimum_size = Vector2(520, 230)
+	_pic.custom_minimum_size = px
 	_pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_pic.clip_contents = true
 	var at := AtlasTexture.new()
-	at.atlas = Fx.tex(str(r["art"]))
-	at.region = r["region"]
+	at.atlas = Fx.tex(str(r["art"]))  # each picture is read when its round comes
+	if at.atlas != null:
+		var cut: Rect2 = r["region"]
+		at.region = Rect2(cut.position * at.atlas.get_size(), cut.size * at.atlas.get_size())
 	_pic.texture = at
-	frame.add_child(_pic)
+	var frame := UI.panel(_pic)
+	left.add_child(frame)
+	_caption = UI.heading("", UI.T_H3, UI.INDIGO)
+	_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_caption.custom_minimum_size.x = px.x
+	left.add_child(_caption)
 	var col := VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	col.add_theme_constant_override("separation", 8)
-	top.add_child(col)
-	var i := 0
-	for e in r["options"]:
-		var k := i
-		var b := UI.button("%d.  %s" % [i + 1, Loc.pick(e["title"])], func(): choose(k), Vector2(0, 58))
+	col.add_theme_constant_override("separation", UI.S3)
+	row.add_child(col)
+	_ask = HBoxContainer.new()
+	_ask.add_theme_constant_override("separation", UI.S3)
+	col.add_child(_ask)
+	_ask_line(Loc.t("pq_help"), UI.INDIGO)
+	for i in (r["options"] as Array).size():
+		var b := UI.button("%d.  %s" % [i + 1, Loc.pick(r["options"][i]["title"])], choose.bind(i), Vector2(0, 84 if not low else 72))
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		col.add_child(b)
 		_opts.append(b)
-		i += 1
+		UI.enter(b, "rise", 0.03 * i)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(scroll)
+	scroll.custom_minimum_size.y = 150.0 if low else 0.0
+	col.add_child(scroll)
 	_feedback = VBoxContainer.new()
 	_feedback.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_feedback.add_theme_constant_override("separation", 8)
+	_feedback.add_theme_constant_override("separation", UI.S2)
 	scroll.add_child(_feedback)
-	_next = null
+	var last := idx + 1 >= rounds.size()
+	_next = UI.primary(UI.button(Loc.t("pq_finish") if last else Loc.t("pq_next"), _advance, Vector2(260, 64)))
+	_next.size_flags_horizontal = Control.SIZE_SHRINK_END
+	_next.visible = false
+	col.add_child(_next)
+	UI.enter(frame)
+	if is_inside_tree():
+		_focus.call_deferred(_opts[0])
+
+
+## Later in the frame, unless the screen has moved on by then.
+func _focus(b: Control) -> void:
+	if is_instance_valid(b) and b.is_inside_tree() and b.focus_mode != Control.FOCUS_NONE:
+		b.grab_focus()
+
+
+func _ask_line(text: String, ink: Color, mark := "") -> void:
+	for ch in _ask.get_children():
+		_ask.remove_child(ch)
+		ch.queue_free()
+	if mark != "":
+		var m := UI.mark(mark, 32.0)
+		m.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		_ask.add_child(m)
+	var l := UI.heading(text, UI.T_H3, ink)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_ask.add_child(l)
 
 
 ## Pick option k (button or key 1-4).
@@ -244,56 +300,71 @@ func choose(k: int) -> void:
 		return
 	answered = true
 	var r: Dictionary = rounds[idx]
+	var ep: Dictionary = r["ep"]
 	var ans: int = r["answer"]
 	var ok := k == ans
 	if ok:
 		right += 1
+		_right_lbl.text = str(right)
+		Shell.bump(_right_lbl)
+	else:
+		_missed.append(ep)
 	Sfx.play("good" if ok else "bad")
+	# the right title and the one that was picked stay; the others make room for the story
 	for j in _opts.size():
 		var b := _opts[j]
 		var title := Loc.pick((r["options"][j] as Dictionary)["title"])
-		b.disabled = true
+		b.focus_mode = Control.FOCUS_NONE
+		b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.visible = j == ans or j == k
 		if j == ans:
 			b.text = "✔  " + title
-			b.add_theme_color_override("font_disabled_color", UI.GREEN)
+			UI.tone(b, "jade")
 		elif j == k:
 			b.text = "✘  " + title
-			b.add_theme_color_override("font_disabled_color", UI.RED)
-		else:
-			b.text = "    " + title
+			UI.tone(b, "red")
 	# reveal the whole picture
 	_pic.texture = Fx.tex(str(r["art"]))
 	_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	var ep: Dictionary = r["ep"]
+	UI.enter(_pic, "fade")
 	var verdict := Loc.t("pq_right") if ok else Loc.t("pq_wrong") % Loc.pick(ep["title"])
-	var vcol := "#3f6b3a" if ok else "#b8321f"
-	_feedback.add_child(UI.rich("[color=%s][b]%s[/b][/color]" % [vcol, verdict], 24))
-	_feedback.add_child(UI.rich("[b]%s[/b] (%s): %s" % [Loc.pick(ep["title"]), Loc.pick(ep["year"]), Loc.pick(ep.get("blurb", ""))], 20))
+	_ask_line(verdict.trim_prefix("✔ ").trim_prefix("✘ "), UI.GREEN if ok else UI.RED, "ok" if ok else "bad")
+	_caption.text = "%s (%s)" % [Loc.pick(ep["title"]), Loc.pick(ep["year"])]
+	UI.enter(_caption, "rise", 0.06)
+	_tell(UI.label(Loc.pick(ep.get("blurb", "")), UI.T_BODY, UI.INK), "", 0.06)
 	var f: Dictionary = r["fact"]
 	if not f.is_empty():
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 10)
-		row.add_child(UI.label(Loc.t("pq_fact_head"), 20, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false))
-		row.add_child(TIP_CARD.badge(str(f["kind"])))
-		_feedback.add_child(row)
-		_feedback.add_child(UI.label(Loc.pick(f["text"]), 20, UI.INK))
-		_feedback.add_child(UI.label(Loc.t("pq_source") % str(f["source"]), 16, UI.INDIGO))
-	var last := idx + 1 >= rounds.size()
-	_next = UI.button(Loc.t("pq_finish") if last else Loc.t("pq_next"), _advance, Vector2(240, 58))
-	var hb := HBoxContainer.new()
-	hb.alignment = BoxContainer.ALIGNMENT_END
-	hb.add_child(_next)
-	_content.add_child(hb)
-	hb.name = "NextRow"
+		var vb := VBoxContainer.new()
+		vb.add_theme_constant_override("separation", UI.S2)
+		var head := HFlowContainer.new()
+		head.add_theme_constant_override("h_separation", UI.S3)
+		var t := UI.heading(Loc.t("pq_fact_head"), UI.T_H3, UI.RED)
+		t.autowrap_mode = TextServer.AUTOWRAP_OFF
+		head.add_child(t)
+		head.add_child(TIP_CARD.badge(str(f["kind"])))
+		vb.add_child(head)
+		vb.add_child(UI.label(Loc.pick(f["text"]), UI.T_BODY, UI.INK))
+		vb.add_child(UI.label(Loc.t("pq_source") % str(f["source"]), UI.T_CAPTION, UI.INK_SOFT))
+		_tell(vb, "gold", 0.12)
+	_next.visible = true
+	_next.grab_focus()
+
+
+## One card of the story told after the answer.
+func _tell(c: Control, tone: String, delay: float) -> void:
+	var room := MarginContainer.new()  # for the card's second plate
+	room.add_theme_constant_override("margin_right", UI.S1)
+	room.add_theme_constant_override("margin_bottom", UI.S1)
+	room.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var card := UI.card(c, tone)
+	room.add_child(card)
+	_feedback.add_child(room)
+	UI.enter(card, "rise", delay)
 
 
 func _advance() -> void:
 	if not answered or finished:
 		return
-	var row := _content.get_node_or_null("NextRow")
-	if row:
-		_content.remove_child(row)
-		row.queue_free()
 	idx += 1
 	if idx >= rounds.size():
 		_finish()
@@ -309,17 +380,15 @@ func _finish() -> void:
 		Save.add_merit(merit)
 		Save.save()
 	Sfx.play("win")
-	for ch in _body.get_children():
-		_body.remove_child(ch)
-		ch.queue_free()
+	_clear()
+	var learn: Array = []
+	for ep: Dictionary in _missed:
+		learn.append("[b]%s[/b] (%s): %s" % [Loc.pick(ep["title"]), Loc.pick(ep["year"]), Loc.pick(ep.get("blurb", ""))])
 	var txt: String = Loc.t("pq_perfect") if right == rounds.size() else Loc.t("pq_done")
-	_body.add_child(UI.label("%s   +%d %s" % [txt % [right, rounds.size()], merit, Loc.t("hud_merit")], 28, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	var hb := HBoxContainer.new()
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 16)
-	hb.add_child(UI.button(Loc.t("pq_again"), func(): Fx.goto("picquiz", args), Vector2(220, 58)))
-	hb.add_child(UI.button(Loc.t("btn_back"), func(): Fx.goto(str(args.get("back", "menu"))), Vector2(220, 58)))
-	_body.add_child(hb)
+	Shell.finish(_body, {"won": right > 0, "head": txt % [right, rounds.size()], "stars": right, "stars_total": rounds.size(),
+		"score": merit, "score_fmt": "%d " + Loc.t("hud_merit"), "learn": learn,
+		"buttons": [[Loc.t("btn_back"), func(): Fx.goto(str(args.get("back", "menu"))), "quiet"],
+			[Loc.t("pq_again"), func(): Fx.goto("picquiz", args), "primary", "Again"]]})
 
 
 func _unhandled_input(ev: InputEvent) -> void:

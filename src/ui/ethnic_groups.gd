@@ -6,6 +6,7 @@ extends Control
 ## Progress (Save): eth_seen {community id: true}, eth_best {"who": n, "fest": n}, eth_round {"who": n, "fest": n}.
 ## Args: back (scene to return to, default "explore"), group (open one community directly).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const EG := preload("res://src/core/ethnic_groups.gd")
 
 const C_BOX := Color("e6d2a5")
@@ -87,24 +88,36 @@ var _next: Button
 var _opt_btns: Array = []
 var _map: RegionMap
 var _right: VBoxContainer
+var _content: VBoxContainer
+var _score_lbl: Label       # in the plaque
+var _plaque_on := true
 var _view := ""             # which list screen the detail page returns to
 
 
 func _ready() -> void:
 	Sfx.music("story")
-	var content := UI.page(self, Loc.t("eth_title"), str(args.get("back", "explore")))
+	_content = Shell.open(self, Loc.t("eth_title"), str(args.get("back", "explore")), {"help": Shell.steps([Loc.t("eth_intro")])})
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_body.add_theme_constant_override("separation", 10)
-	content.add_child(_body)
+	_content.add_child(_body)
 	if args.has("group") and not EG.group(str(args["group"])).is_empty():
 		_show_detail(str(args["group"]), "home")
 	else:
 		_show_home()
 
 
+## The score plaque belongs to the quiz: reading pages go without it.
+func _show_plaque(on: bool) -> void:
+	if on == _plaque_on:
+		return
+	_plaque_on = on
+	_content.get_meta("shell").on_card(-1 if on else 1)
+
+
 func _clear() -> void:
+	_show_plaque(false)
 	_map = null
 	_right = null
 	_opt_btns.clear()
@@ -149,16 +162,15 @@ func _mark_seen(gid: String) -> void:
 	Save.save()
 
 
-func _title_row(text: String, size: int = 24, color: Color = UI.INDIGO) -> Label:
-	return UI.label(text, size, color)
-
-
 func _scroll() -> VBoxContainer:
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
+	var sheet := UI.panel(sc)
+	sheet.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_body.add_child(sheet)
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 10)
@@ -168,6 +180,7 @@ func _scroll() -> VBoxContainer:
 
 func _back_btn(parent: Control, cb: Callable, key: String = "eth_home") -> void:
 	var b := UI.button(Loc.t(key), cb, Vector2(0, 56))
+	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	parent.add_child(b)
 
 
@@ -176,12 +189,13 @@ func _back_btn(parent: Control, cb: Callable, key: String = "eth_home") -> void:
 func _show_home() -> void:
 	_clear()
 	_view = "home"
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("eth_intro"), 22, UI.INK))
 	var c := _counts()
-	vb.add_child(UI.label(Loc.t("eth_progress") % [c["seen"], EG.groups().size(), c["prof"], EG.profiles().size()], 20, UI.INDIGO))
 	var lvl := EG.badge_level(int(c["seen"]), int(c["prof"]), _best("who"), _best("fest"))
-	vb.add_child(UI.label(Loc.t("eth_badge_line") % Loc.t("eth_badge_%d" % lvl), 20, UI.GREEN if lvl > 0 else Color(UI.INK, 0.7)))
+	var badge: String = Loc.t("eth_badge_line") % Loc.t("eth_badge_%d" % lvl)
+	var menu := VBoxContainer.new()
+	menu.add_theme_constant_override("separation", UI.S3)
+	if lvl == 0:
+		menu.add_child(UI.label(badge, UI.T_CAPTION, UI.INK_SOFT))
 	var items: Array = [
 		[Loc.t("eth_menu_map"), _show_map],
 		[Loc.t("eth_menu_list"), _show_list],
@@ -192,8 +206,11 @@ func _show_home() -> void:
 	for it in items:
 		var b := UI.button(str(it[0]), it[1], Vector2(0, 60))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		vb.add_child(b)
-	vb.add_child(UI.label(Loc.t("eth_note"), 18, Color(UI.INK, 0.7)))
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		menu.add_child(b)
+	Shell.intro(_body, {"lead": Loc.t("eth_progress") % [c["seen"], EG.groups().size(), c["prof"], EG.profiles().size()],
+		"steps": Shell.steps([Loc.t("eth_intro")]), "best": badge if lvl > 0 else "", "seal": ["", "done", "good", "best"][clampi(lvl, 0, 3)],
+		"extra": menu, "wide": true, "note": Loc.t("eth_note")})
 
 
 # ---- region map ----------------------------------------------------------------------------------------------
@@ -215,7 +232,7 @@ func _show_map() -> void:
 	_map = RegionMap.new()
 	_map.region_chosen.connect(_on_region)
 	left.add_child(_map)
-	left.add_child(UI.label(Loc.t("eth_map_schematic"), 16, Color(UI.INK, 0.7)))
+	left.add_child(UI.label(Loc.t("eth_map_schematic"), 16, UI.INK_SOFT))
 	var sc := ScrollContainer.new()
 	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -338,7 +355,7 @@ func _show_detail(gid: String, from: String) -> void:
 	vb.add_child(UI.label(Loc.t("eth_regions") % ", ".join(regs), 20, UI.INK))
 	var p := EG.profile(gid)
 	if p.is_empty():
-		vb.add_child(UI.label(Loc.t("eth_no_profile"), 20, Color(UI.INK, 0.8)))
+		vb.add_child(UI.label(Loc.t("eth_no_profile"), 20, UI.INK_SOFT))
 		return
 	vb.add_child(UI.label(Loc.pick(p["intro"]), 22, UI.INK))
 	if not (p["festivals"] as Array).is_empty():
@@ -355,17 +372,17 @@ func _show_detail(gid: String, from: String) -> void:
 		vb.add_child(UI.label("[%s] %s" % [Loc.t("eth_label_" + str(h["label"])), Loc.pick(h["text"])], 20, UI.INK))
 		var ep: Dictionary = Data.episode(str(h.get("ep", "")))
 		if ep.is_empty():
-			vb.add_child(UI.label(Loc.t("eth_no_ep"), 18, Color(UI.INK, 0.7)))
+			vb.add_child(UI.label(Loc.t("eth_no_ep"), 18, UI.INK_SOFT))
 		else:
 			vb.add_child(UI.label(Loc.t("eth_ep") % Loc.pick(ep.get("title", "")), 18, UI.INDIGO))
 	if p.get("note") != null:
-		vb.add_child(UI.label(Loc.pick(p["note"]), 18, Color(UI.INK, 0.7)))
+		vb.add_child(UI.label(Loc.pick(p["note"]), 18, UI.INK_SOFT))
 	_section(vb, "eth_sec_sources")
 	var names: Array = []
 	for s in p["sources"]:
 		names.append(str(s["t"]))
-	vb.add_child(UI.label("; ".join(names), 16, Color(UI.INK, 0.75)))
-	vb.add_child(UI.label(Loc.t("eth_note"), 16, Color(UI.INK, 0.7)))
+	vb.add_child(UI.label("; ".join(names), 16, UI.INK_SOFT))
+	vb.add_child(UI.label(Loc.t("eth_note"), 16, UI.INK_SOFT))
 
 
 func _section(vb: VBoxContainer, key: String) -> void:
@@ -385,19 +402,23 @@ func _start_quiz(mode: String) -> void:
 	_quiz = EG.new_quiz(mode, int(rd.get(mode, 0)))
 	_qi = 0
 	_score = 0
+	_score_lbl = Shell.stat(_content, "score", "coin")
+	_score_lbl.text = "0/%d" % _quiz.size()
 	_show_question()
 
 
 func _show_question() -> void:
 	_clear()
 	_view = "quiz"
+	_show_plaque(true)
 	_back_btn(_body, _show_home)
 	if _quiz.is_empty():
 		_body.add_child(UI.label(Loc.t("eth_quiz_empty"), 22, UI.RED))
 		return
 	var q: Dictionary = _quiz[_qi]
 	_answered = false
-	_body.add_child(UI.label(Loc.t("eth_q_num") % [_qi + 1, _quiz.size()], 20, UI.INDIGO))
+	var vb := _scroll()
+	vb.add_child(UI.label(Loc.t("eth_q_num") % [_qi + 1, _quiz.size()], 20, UI.INDIGO))
 	var head := Loc.t("eth_q_who")
 	var text: String
 	if _mode == "who":
@@ -405,21 +426,22 @@ func _show_question() -> void:
 	else:
 		head = Loc.t("eth_q_fest_head")
 		text = Loc.t("eth_q_fest") % str(q["prompt"]["gname"])
-	_body.add_child(UI.label(head, 26, UI.RED))
-	_body.add_child(UI.label(text, 22, UI.INK))
+	vb.add_child(UI.label(head, 26, UI.RED))
+	vb.add_child(UI.label(text, 22, UI.INK))
 	_opt_btns.clear()
 	for i in 4:
 		var idx := i
 		var b := UI.button(Loc.pick(q["options"][i]["text"]), func(): _answer(idx), Vector2(0, 60))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_body.add_child(b)
+		vb.add_child(b)
 		_opt_btns.append(b)
+	(_opt_btns[0] as Button).grab_focus()
 	_fb = UI.label("", 22, UI.GREEN)
-	_body.add_child(_fb)
+	vb.add_child(_fb)
 	_next = UI.button(Loc.t("eth_finish") if _qi == _quiz.size() - 1 else Loc.t("eth_next"), _advance, Vector2(0, 60))
 	_next.visible = false
-	_body.add_child(_next)
+	vb.add_child(_next)
 
 
 func _answer(i: int) -> void:
@@ -430,6 +452,8 @@ func _answer(i: int) -> void:
 	var ok := i == int(q["answer"])
 	if ok:
 		_score += 1
+		_score_lbl.text = "%d/%d" % [_score, _quiz.size()]
+		Shell.bump(_score_lbl)
 		_fb.text = Loc.t("eth_right")
 		_fb.add_theme_color_override("font_color", UI.GREEN)
 	else:
@@ -452,6 +476,7 @@ func _advance() -> void:
 func _show_result() -> void:
 	var best_d: Variant = Save.get_v("eth_best", {})
 	var best: Dictionary = best_d if best_d is Dictionary else {}
+	var fresh := _score > int(best.get(_mode, 0))
 	best[_mode] = maxi(int(best.get(_mode, 0)), _score)
 	Save.set_v("eth_best", best)
 	var rd := _rounds()
@@ -459,13 +484,10 @@ func _show_result() -> void:
 	Save.set_v("eth_round", rd)
 	Save.save()
 	_clear()
-	_back_btn(_body, _show_home)
-	_body.add_child(UI.label(Loc.t("eth_result") % [_score, _quiz.size()], 30, UI.RED))
-	_body.add_child(UI.label(Loc.t("eth_best") % [int(best[_mode]), EG.QUIZ_LEN], 22, UI.INDIGO))
 	var c := _counts()
 	var lvl := EG.badge_level(int(c["seen"]), int(c["prof"]), _best("who"), _best("fest"))
-	_body.add_child(UI.label(Loc.t("eth_badge_line") % Loc.t("eth_badge_%d" % lvl), 22, UI.GREEN if lvl > 0 else Color(UI.INK, 0.7)))
 	var md := _mode
-	var again := UI.button(Loc.t("eth_again"), func(): _start_quiz(md), Vector2(0, 60))
-	_body.add_child(again)
-	again.grab_focus()
+	Shell.finish(_body, {"won": _score * 2 >= _quiz.size(), "head": Loc.t("eth_result") % [_score, _quiz.size()],
+		"score": _score, "score_fmt": "%d/" + str(_quiz.size()), "new_best": fresh, "best": Loc.t("eth_best") % [int(best[_mode]), EG.QUIZ_LEN],
+		"stats": [Loc.t("eth_badge_line") % Loc.t("eth_badge_%d" % lvl)],
+		"buttons": [[Loc.t("eth_home"), _show_home, "quiet"], [Loc.t("eth_again"), func(): _start_quiz(md), "primary", "Again"]]})

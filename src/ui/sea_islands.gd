@@ -7,7 +7,10 @@ extends Control
 ## sea_runs (int, finished quiz rounds).
 ## Args: back (scene to return to, default "explore").
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const SEA := preload("res://src/core/sea_islands.gd")
+
+const LEARN_MAX := 3  # missed questions shown again on the end card
 
 const C_SEA := Color("cfe3ef")
 const C_LAND := Color("d9c79a")
@@ -92,6 +95,7 @@ var _body: VBoxContainer
 var _round: Array = []
 var _qi := 0
 var _right := 0
+var _missed: Array = []  # question numbers answered wrong in this round
 var _locked := false
 var _opt_btns: Array = []
 var _fb: VBoxContainer
@@ -103,7 +107,8 @@ var _def_box: Label
 
 func _ready() -> void:
 	Sfx.music("story")
-	var content := UI.page(self, Loc.t("sea_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("sea_title"), str(args.get("back", "explore")), {
+		"help": [Loc.t("sea_intro"), Loc.t("sea_note")]})
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -169,8 +174,6 @@ func _mark(key: String, id: String) -> void:
 
 func _home() -> void:
 	_clear()
-	var vb := _column()
-	vb.add_child(UI.label(Loc.t("sea_intro"), 22, UI.INK))
 	var total := SEA.statements().size()
 	var seen := 0
 	for s in SEA.statements():
@@ -182,13 +185,16 @@ func _home() -> void:
 		if _map("sea_known").has(str(t["id"])):
 			known += 1
 	var qn := mini(SEA.QUIZ_LEN, SEA.quiz().size())
-	vb.add_child(UI.label(Loc.t("sea_progress") % [seen, total, known, tn, mini(int(Save.get_v("sea_best", 0)), qn), qn], 19, UI.INDIGO))
+	var vb := VBoxContainer.new()
+	vb.custom_minimum_size = Vector2(480, 0)
+	vb.add_theme_constant_override("separation", UI.S3)
 	var first := _btn(vb, Loc.t("sea_m_path"), _topics)
 	_btn(vb, Loc.t("sea_m_docs"), _docs)
 	_btn(vb, Loc.t("sea_m_cards"), _cards_start)
 	_btn(vb, Loc.t("sea_m_quiz"), _quiz_start)
 	_btn(vb, Loc.t("sea_m_map"), _diagram)
-	vb.add_child(UI.label(Loc.t("sea_note"), 18, Color(UI.INK, 0.8)))
+	Shell.intro(_body, {"lead": Loc.t("sea_title"), "steps": [Loc.t("sea_intro")], "extra": vb, "wide": true, "note": Loc.t("sea_note"),
+		"aside": UI.label(Loc.t("sea_progress") % [seen, total, known, tn, mini(int(Save.get_v("sea_best", 0)), qn), qn], 19, UI.INDIGO)})
 	first.grab_focus()
 
 
@@ -334,6 +340,7 @@ func _quiz_start() -> void:
 	_round = SEA.make_round(SEA.QUIZ_LEN, int(Time.get_ticks_msec()) + 17 * int(Save.get_v("sea_runs", 0)))
 	_qi = 0
 	_right = 0
+	_missed.clear()
 	_quiz_q()
 
 
@@ -374,15 +381,17 @@ func _answer(pos: int) -> void:
 	var ok := SEA.is_right(e, pos)
 	if ok:
 		_right += 1
+	else:
+		_missed.append(int(e["q"]))
 	Sfx.play("good" if ok else "bad")
 	var rp := SEA.right_pos(e)
 	for i in _opt_btns.size():
 		var b: Button = _opt_btns[i]
 		b.disabled = true
 		if i == rp:
-			b.modulate = Color(0.6, 1.0, 0.6)
+			UI.tone(b, "jade")
 		elif i == pos:
-			b.modulate = Color(1.0, 0.65, 0.6)
+			UI.tone(b, "red")
 	if ok:
 		_fb.add_child(UI.label(Loc.t("sea_quiz_right"), 24, UI.GREEN))
 	else:
@@ -404,19 +413,23 @@ func _next_q() -> void:
 
 
 func _quiz_result() -> void:
-	var vb := _sub_page(Loc.t("sea_m_quiz"), _home)
+	_clear()
 	var n := _round.size()
-	var best := maxi(int(Save.get_v("sea_best", 0)), _right)
+	var old := int(Save.get_v("sea_best", 0))
+	var best := maxi(old, _right)
 	Save.set_v("sea_best", best)
 	Save.set_v("sea_runs", int(Save.get_v("sea_runs", 0)) + 1)
 	Save.save()
-	vb.add_child(UI.label(Loc.t("sea_quiz_result") % [_right, n], 32, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.stars(SEA.stars(_right, n)))
-	vb.add_child(UI.label(Loc.t("sea_quiz_best") % [mini(best, n), n], 20, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
-	var again := UI.primary(UI.button(Loc.t("sea_quiz_again"), _quiz_start, Vector2(0, 60)))
-	again.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_child(again)
-	again.grab_focus()
+	var learn: Array = []
+	for qi: int in _missed.slice(0, LEARN_MAX):
+		var q: Dictionary = SEA.quiz()[qi]
+		var right := Loc.pick((q["opts"] as Array)[int(q["ans"])]).replace("[", "[lb]")
+		learn.append("%s\n%s\n[color=#%s]%s[/color]" % [_label_bbcode(str(SEA.statement(str(q["stmt"]))["label"])),
+			Loc.pick(q["q"]).replace("[", "[lb]"), UI.GREEN.to_html(false), right])
+	var stars := SEA.stars(_right, n)
+	Shell.finish(_body, {"won": stars > 0, "head": Loc.t("sea_quiz_result") % [_right, n], "stars": stars,
+		"new_best": _right > old, "best": Loc.t("sea_quiz_best") % [mini(best, n), n], "learn": learn,
+		"buttons": [[Loc.t("sea_home"), _home, "quiet"], [Loc.t("sea_quiz_again"), _quiz_start, "primary"]]})
 
 
 # ---- schematic diagrams --------------------------------------------------------------------------

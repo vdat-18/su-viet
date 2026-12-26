@@ -29,6 +29,8 @@ func _initialize() -> void:
 	var screens := [["menu", {}], ["explore", {}], ["explore", {"open": "puzzle"}], ["explore", {"open": "hub_learn"}],
 		["journey", {"back": "menu"}], ["timeline", {"back": "menu"}], ["mastery", {}], ["mastery", {"tab": "weapons"}],
 		["vo_duong", {}], ["vo_duong", {"weapon": "cheo", "topic": "stake"}], ["settings", {"back": "menu"}],
+		["settings", {"tab": "text"}], ["settings", {"tab": "sound"}], ["settings", {"tab": "play"}],
+		["settings", {"tab": "see"}], ["settings", {"tab": "save"}], ["settings", {"tab": "adult"}],
 		["codex", {"back": "menu"}], ["codex", {"back": "menu", "episode": ep1}], ["first_run", {}], ["first_run", {"step": 2}], ["first_run", {"step": 3}]]
 	# fresh save, then everything unlocked: the lists and cards differ
 	for full: bool in [false, true]:

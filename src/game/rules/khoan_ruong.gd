@@ -128,16 +128,16 @@ func draw_world(c: Node2D) -> void:
 		var p: Vector2 = pl["p"]
 		var on: bool = float(pl["left"]) > 0.0
 		var rect := Rect2(p + Vector2(-64, -44), Vector2(128, 88))
-		c.draw_rect(rect, INK, true)
-		c.draw_rect(rect.grow(-4.0), Color("5fa83e") if on else Color("b59a52"), true)
+		DrawKit.rect(c, rect, INK, true)
+		DrawKit.rect(c, rect.grow(-4.0), Color("5fa83e") if on else Color("b59a52"), true)
 		for k in 4:
 			var x := -48.0 + k * 32.0
-			c.draw_line(p + Vector2(x, -34), p + Vector2(x, 34), Color("3d7a28") if on else Color("8c733a"), 3.0)
+			DrawKit.line(c, p + Vector2(x, -34), p + Vector2(x, 34), Color("3d7a28") if on else Color("8c733a"), 3.0)
 		if not on:
 			var pulse := 0.5 + 0.5 * sin(_t * 4.0)
 			DrawKit.circle_line(c, p, TEND_R, Color(UI.PAPER, 0.3 + 0.3 * pulse), 4.0, 48)
 			if float(pl["prog"]) > 0.0:
-				c.draw_arc(p, TEND_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * float(pl["prog"]) / TEND_TIME, 40, UI.GREEN, 8.0)
+				DrawKit.arc(c, p, TEND_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * float(pl["prog"]) / TEND_TIME, 40, UI.GREEN, 8.0)
 		var f: Font = UI.FONT_STRONG
 		var title := _s("kr_name")
 		var at := p + Vector2(-150, 74)
@@ -145,7 +145,7 @@ func draw_world(c: Node2D) -> void:
 		c.draw_string(f, at, title, HORIZONTAL_ALIGNMENT_CENTER, 300.0, 22, UI.GREEN if on else UI.PAPER)
 
 
-func draw_overlay(o: Node2D) -> void:
+func draw_near(o: Node2D) -> void:
 	if run.player == null:
 		return
 	var g := bot_goal()
@@ -156,5 +156,5 @@ func draw_overlay(o: Node2D) -> void:
 		var dir: Vector2 = (g - pp).normalized()
 		var b: Vector2 = pp + dir * 78.0
 		var tri := PackedVector2Array([b + dir * 22.0, b + dir.orthogonal() * 13.0, b - dir.orthogonal() * 13.0])
-		o.draw_colored_polygon(tri, Color(UI.GOLD, 0.9))
-		o.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), INK, 2.5)
+		DrawKit.poly(o, tri, Color(UI.GOLD, 0.9))
+		DrawKit.pline(o, PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), INK, 2.5)

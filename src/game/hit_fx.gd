@@ -472,8 +472,10 @@ func _in_view(at: Vector2, w: float) -> Vector2:
 	if cam is Camera2D and (cam as Camera2D).is_inside_tree():
 		centre = (cam as Camera2D).get_screen_center_position()
 	var orders: Variant = run.get("hud_cmd") if run != null else null
-	var right := 632.0 - (200.0 if orders is Array and not (orders as Array).is_empty() else 0.0)
-	return Vector2(clampf(at.x, centre.x - 632.0 + w * 0.5, centre.x + right - w * 0.5), maxf(at.y, centre.y - 360.0 + WORD_TOP))
+	var wide: Variant = run.get("VW") if run != null else null   # the canvas is wider than 1280 on some screens
+	var half := maxf(1280.0, float(wide) if wide != null else 0.0) * 0.5 - 8.0
+	var right := half - (200.0 if orders is Array and not (orders as Array).is_empty() else 0.0)
+	return Vector2(clampf(at.x, centre.x - half + w * 0.5, centre.x + right - w * 0.5), maxf(at.y, centre.y - 360.0 + WORD_TOP))
 
 
 func _place_word(at: Vector2, text: String, tone: Color, w: float) -> void:

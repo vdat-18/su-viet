@@ -199,18 +199,18 @@ func draw_world(c: Node2D) -> void:
 	if level > 0.0:
 		var x0 := minf(fx, _far)
 		var w := absf(_far - fx)
-		c.draw_rect(Rect2(Vector2(x0, 0), Vector2(w, run.WH)), Color(BLUE, 0.3))
+		DrawKit.rect(c, Rect2(Vector2(x0, 0), Vector2(w, run.WH)), Color(BLUE, 0.3))
 		# wavy front line and a few ripples inside the water
 		var edge := PackedVector2Array()
 		for i in 25:
 			var y: float = float(run.WH) * i / 24.0
 			edge.append(Vector2(fx + sin(_t * 2.0 + y * 0.03) * 8.0, y))
-		c.draw_polyline(edge, Color(BLUE.lightened(0.35), 0.9), 5.0)
+		DrawKit.pline(c, edge, Color(BLUE.lightened(0.35), 0.9), 5.0)
 		for i in 7:
 			var ry: float = float(run.WH) * (i + 0.5) / 7.0
 			var off := fmod(_t * 18.0 + i * 97.0, maxf(w - 80.0, 1.0))
 			var rx := fx + _side * (60.0 + off)
-			c.draw_line(Vector2(rx - 18, ry), Vector2(rx + 18, ry), Color(1, 1, 1, 0.18), 3.0)
+			DrawKit.line(c, Vector2(rx - 18, ry), Vector2(rx + 18, ry), Color(1, 1, 1, 0.18), 3.0)
 	for s in sites:
 		_draw_site(c, s, ink)
 	if level > 0.05:
@@ -232,27 +232,27 @@ func _draw_site(c: Node2D, s: Dictionary, ink: Color) -> void:
 		DrawKit.disc(c, p, USE_R, Color(UI.GOLD, 0.1))
 		for i in 14:
 			var a := TAU * i / 14.0 + _t * 0.4
-			c.draw_arc(p, USE_R, a, a + TAU / 28.0, 4, Color(UI.GOLD, pulse), 4.0)
+			DrawKit.arc(c, p, USE_R, a, a + TAU / 28.0, 4, Color(UI.GOLD, pulse), 4.0)
 	# the earth mound grows with every time it is raised
 	var h := 26.0 + 8.0 * minf(float(s["built"]), 4.0) + float(s["t"]) * 8.0
 	c.draw_set_transform(p + Vector2(6, 22), 0.0, Vector2(1.0, 0.35))
 	DrawKit.disc(c, Vector2.ZERO, 56.0, Color(ink, 0.28))
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	var mound := PackedVector2Array([p + Vector2(-54, 20), p + Vector2(-26, 20 - h * 0.8), p + Vector2(0, 20 - h), p + Vector2(26, 20 - h * 0.8), p + Vector2(54, 20)])
-	c.draw_colored_polygon(mound, EARTH if ready else EARTH.darkened(0.2))
-	c.draw_polyline(mound, ink, 3.0)
+	DrawKit.poly(c, mound, EARTH if ready else EARTH.darkened(0.2))
+	DrawKit.pline(c, mound, ink, 3.0)
 	for i in 3:
-		c.draw_line(p + Vector2(-20 + i * 20, 14), p + Vector2(-14 + i * 20, 20 - h * 0.6), Color(ink, 0.25), 2.0)
+		DrawKit.line(c, p + Vector2(-20 + i * 20, 14), p + Vector2(-14 + i * 20, 20 - h * 0.6), Color(ink, 0.25), 2.0)
 	# progress while the hero raises earth; rest clock afterwards
 	var pr := clampf(float(s["prog"]), 0.0, 1.0)
 	if pr > 0.0:
-		c.draw_arc(p + Vector2(0, -10), 70.0, -PI * 0.5, -PI * 0.5 + TAU * pr, 40, ink, 11.0)
-		c.draw_arc(p + Vector2(0, -10), 70.0, -PI * 0.5, -PI * 0.5 + TAU * pr, 40, UI.GREEN, 7.0)
+		DrawKit.arc(c, p + Vector2(0, -10), 70.0, -PI * 0.5, -PI * 0.5 + TAU * pr, 40, ink, 11.0)
+		DrawKit.arc(c, p + Vector2(0, -10), 70.0, -PI * 0.5, -PI * 0.5 + TAU * pr, 40, UI.GREEN, 7.0)
 	var rest := float(s["rest"])
 	if rest > 0.0:
 		var k := 1.0 - rest / REST_TIME
-		c.draw_arc(p + Vector2(0, -10), 70.0, -PI * 0.5, -PI * 0.5 + TAU * k, 40, ink, 9.0)
-		c.draw_arc(p + Vector2(0, -10), 70.0, -PI * 0.5, -PI * 0.5 + TAU * k, 40, Color(0.7, 0.7, 0.7), 5.0)
+		DrawKit.arc(c, p + Vector2(0, -10), 70.0, -PI * 0.5, -PI * 0.5 + TAU * k, 40, ink, 9.0)
+		DrawKit.arc(c, p + Vector2(0, -10), 70.0, -PI * 0.5, -PI * 0.5 + TAU * k, 40, Color(0.7, 0.7, 0.7), 5.0)
 	var f: Font = UI.FONT_STRONG
 	var txt := _s("hb_rule_site") if ready else _s("hb_rule_site_rest")
 	var w := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x
@@ -261,12 +261,12 @@ func _draw_site(c: Node2D, s: Dictionary, ink: Color) -> void:
 	c.draw_string(f, lp, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, UI.GOLD if ready else Color("c9c3b4"))
 
 
-func draw_overlay(o: Node2D) -> void:
+func draw_spot(o: Node2D) -> void:
 	if run.target == null:
 		return
 	# flood meter above the village
 	var w := 110.0
 	var at := _village + Vector2(-w * 0.5, -96.0)
 	var r := clampf(level, 0.0, 1.0)
-	o.draw_rect(Rect2(at - Vector2(2, 2), Vector2(w + 4, 14)), UI.INK)
-	o.draw_rect(Rect2(at, Vector2(w * r, 10)), Color("4a9ac0") if r < 0.8 else UI.RED)
+	DrawKit.rect(o, Rect2(at - Vector2(2, 2), Vector2(w + 4, 14)), UI.INK)
+	DrawKit.rect(o, Rect2(at, Vector2(w * r, 10)), Color("4a9ac0") if r < 0.8 else UI.RED)

@@ -197,8 +197,8 @@ func _draw_island(c: Node2D) -> void:
 		var r := ISLAND_R * (0.25 + 0.7 * fmod(float(i) * 0.37, 1.0))
 		var q := p + Vector2(cos(a), sin(a)) * r
 		var sway := sin(_t * 1.8 + float(i)) * 5.0
-		c.draw_line(q, q + Vector2(sway, -30.0 - float(i % 4) * 6.0), Color("a39a4a"), 3.0)
-		c.draw_line(q + Vector2(0.0, -26.0), q + Vector2(sway * 1.2, -42.0), Color("f1e4bc"), 5.0)
+		DrawKit.line(c, q, q + Vector2(sway, -30.0 - float(i % 4) * 6.0), Color("a39a4a"), 3.0)
+		DrawKit.line(c, q + Vector2(0.0, -26.0), q + Vector2(sway * 1.2, -42.0), Color("f1e4bc"), 5.0)
 
 
 func _draw_camp(c: Node2D, cp: Dictionary) -> void:
@@ -216,29 +216,27 @@ func _draw_camp(c: Node2D, cp: Dictionary) -> void:
 	DrawKit.disc(c, p, RAID_R, Color(ring, 0.06))
 	DrawKit.circle_line(c, p, RAID_R, ring, 4.0, 40)
 	if pr > 0.0:
-		c.draw_arc(p, RAID_R - 8.0, -PI * 0.5, -PI * 0.5 + TAU * pr, 40, UI.RED, 7.0)
+		DrawKit.arc(c, p, RAID_R - 8.0, -PI * 0.5, -PI * 0.5 + TAU * pr, 40, UI.RED, 7.0)
 	# tent and supply sacks
 	var tent := PackedVector2Array([p + Vector2(-34, 14), p + Vector2(0, -34), p + Vector2(34, 14)])
-	c.draw_colored_polygon(tent, Color("c7a96a"))
+	DrawKit.poly(c, tent, Color("c7a96a"))
 	var edge := tent.duplicate()
 	edge.append(edge[0])
-	c.draw_polyline(edge, UI.INK, 2.5)
+	DrawKit.pline(c, edge, UI.INK, 2.5)
 	for i in 3:
 		var q := p + Vector2(-44.0 + 20.0 * i, 30.0)
 		DrawKit.disc(c, q, 11.0, UI.INK)
 		DrawKit.disc(c, q, 8.5, Color("d9b774"))
-	c.draw_line(p + Vector2(40, 14), p + Vector2(40, -40), UI.INK, 4.0)
-	c.draw_colored_polygon(PackedVector2Array([p + Vector2(40, -40), p + Vector2(66, -32), p + Vector2(40, -22)]), Color("2d5aa0"))
+	DrawKit.line(c, p + Vector2(40, 14), p + Vector2(40, -40), UI.INK, 4.0)
+	DrawKit.poly(c, PackedVector2Array([p + Vector2(40, -40), p + Vector2(66, -32), p + Vector2(40, -22)]), Color("2d5aa0"))
 
 
-func draw_overlay(o: Node2D) -> void:
+func draw_edge(o: Node2D) -> void:
 	if not _night:
 		return
 	var low := bool(Save.get_v("low_fx", false))
-	var view := Rect2(Vector2.ZERO, Vector2(run.W, run.H))
-	if run.cam:
-		view = Rect2(run.cam.get_screen_center_position() - Vector2(run.W, run.H) * 0.5, Vector2(run.W, run.H))
-	o.draw_rect(view.grow(20.0), Color(0.04, 0.07, 0.2, 0.2 if low else 0.27))
+	var view: Rect2 = run.view_rect()
+	DrawKit.rect(o, view.grow(20.0), Color(0.04, 0.07, 0.2, 0.2 if low else 0.27))
 	# small moon, bottom-left of the view
 	var m := view.position + Vector2(46.0, view.size.y - 150.0)
 	DrawKit.disc(o, m, 15.0, Color("f1e4bc"))

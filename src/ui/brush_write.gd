@@ -9,6 +9,7 @@ extends Control
 ## Args: back (scene to return to, default "explore"), watch (char index), write (char index), guess (bool), easy (bool).
 ## Nothing runs per frame: one Timer ticks only while a stroke animation plays.
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const BW := preload("res://src/core/brush_logic.gd")
 const TICK := 0.05
 
@@ -169,7 +170,6 @@ var _ci := -1
 var _answered := false
 var _opt_btns: Array = []
 var _fb_row: Control = null
-var _watch_label: Label = null
 var _rng := RandomNumberGenerator.new()
 
 
@@ -177,7 +177,9 @@ func _ready() -> void:
 	Sfx.music("story")
 	_rng.randomize()
 	easy = bool(args["easy"]) if args.has("easy") else bool(Save.get_v("brush_easy", false))
-	var content := UI.page(self, Loc.t("bw_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("bw_title"), str(args.get("back", "explore")),
+		{"help": Shell.steps([Loc.t("bw_intro2"), Loc.t("bw_trace_help")]), "on_help": func(open: bool): _timer.paused = open})
+	_status = Shell.stat(content, "step")
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -205,10 +207,8 @@ func _ready() -> void:
 func _clear() -> void:
 	_timer.stop()
 	_glyph = null
-	_status = null
 	_msg = null
 	_fb_row = null
-	_watch_label = null
 	_opt_btns = []
 	for ch in _body.get_children():
 		_body.remove_child(ch)
@@ -240,17 +240,7 @@ func _buttons_ok() -> bool:
 	return true
 
 
-func _scroll_box() -> VBoxContainer:
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 8)
-	sc.add_child(vb)
-	return vb
+
 
 
 func _mk_glyph(ci: int, shown_all: bool) -> Glyph:
@@ -265,46 +255,35 @@ func _mk_glyph(ci: int, shown_all: bool) -> Glyph:
 func _show_home() -> void:
 	_clear()
 	mode = "home"
-	var vb := _scroll_box()
-	vb.add_child(UI.label(Loc.t("bw_intro"), 22, UI.INK))
-	vb.add_child(UI.label(Loc.t("bw_intro2"), 20, Color(UI.INK, 0.85)))
-	vb.add_child(UI.label(Loc.t("bw_mode"), 22, UI.INDIGO))
-	var mrow := HBoxContainer.new()
-	mrow.add_theme_constant_override("separation", 10)
-	vb.add_child(mrow)
-	for m in [true, false]:
-		var mode_easy: bool = m
-		var sel := easy == mode_easy
-		var mb := UI.button(("[x] " if sel else "[ ] ") + Loc.t("bw_mode_easy" if mode_easy else "bw_mode_normal"), func(): _set_mode(mode_easy), Vector2(0, 60))
+	var n := BW.count()
+	var side := VBoxContainer.new()
+	side.add_theme_constant_override("separation", UI.S2)
+	side.add_child(UI.heading(Loc.t("bw_mode"), UI.T_H3, UI.INDIGO))
+	for mode_easy: bool in [true, false]:
+		var mb := UI.button(Loc.t("bw_mode_easy" if mode_easy else "bw_mode_normal"), func(): _set_mode(mode_easy), Vector2(0, 60))
 		mb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		mb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		mb.modulate = Color(1.0, 0.88, 0.45) if sel else Color.WHITE
-		mrow.add_child(mb)
-	var n := BW.count()
-	var done := 0
-	var total := 0
-	for i in n:
-		total += stars_of(i)
-		if stars_of(i) >= 1:
-			done += 1
-	vb.add_child(UI.label(Loc.t("bw_progress") % [done, n, total], 20, UI.INDIGO))
+		side.add_child(UI.selected(mb, easy == mode_easy))
 	# guess quiz
-	var grow := HBoxContainer.new()
-	grow.add_theme_constant_override("separation", 10)
-	vb.add_child(grow)
-	var gb := UI.primary(UI.button(Loc.t("bw_guess"), open_guess, Vector2(150, 60)))
-	grow.add_child(gb)
+	side.add_child(UI.primary(UI.button(Loc.t("bw_guess"), open_guess, Vector2(150, 60))))
 	var gl := Loc.t("bw_guess_new")
 	if int(Save.get_v("brush_guess_best", 0)) > 0 or int(Save.get_v("brush_guess_stars", 0)) > 0:
 		gl = Loc.t("bw_guess_row") % [int(Save.get_v("brush_guess_stars", 0)), int(Save.get_v("brush_guess_best", 0)), mini(BW.GUESS_Q, n)]
-	var gtxt := UI.label(gl, 20, UI.INK)
-	gtxt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	grow.add_child(gtxt)
+	side.add_child(UI.label(gl, UI.T_CAPTION, UI.INK_SOFT))
+	var list := VBoxContainer.new()
+	list.custom_minimum_size = Vector2(500, 0)
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", UI.S2)
+	var done := 0
+	var total := 0
 	var first: Button = null
 	for i in n:
+		var st := stars_of(i)
+		total += st
+		done += int(st >= 1)
 		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 10)
-		vb.add_child(row)
+		row.add_theme_constant_override("separation", UI.S3)
+		list.add_child(UI.card(row))
 		var ic := _mk_glyph(i, true)
 		ic.custom_minimum_size = Vector2(64, 64)
 		ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -313,19 +292,21 @@ func _show_home() -> void:
 		var ch: Dictionary = BW.char_at(i)
 		var info := VBoxContainer.new()
 		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		info.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		info.add_theme_constant_override("separation", 2)
 		row.add_child(info)
-		info.add_child(UI.label(Loc.t("bw_row_info") % [str(ch["hv"]), Loc.pick(ch["meaning"])], 22, UI.INK))
-		var st := stars_of(i)
-		var tail := (Loc.t("bw_row_stars") % [st, best_of(i)]) if _map("brush_stars").has(_cid(i)) else Loc.t("bw_row_new")
-		info.add_child(UI.label(tail, 18, Color(UI.INK, 0.8)))
-		var wb := UI.button(Loc.t("bw_watch"), func(): open_watch(i), Vector2(110, 56))
-		row.add_child(wb)
-		var tb := UI.button(Loc.t("bw_write"), func(): open_trace(i), Vector2(110, 56))
-		row.add_child(tb)
-		if first == null and not _map("brush_stars").has(_cid(i)):
-			first = tb
-	vb.add_child(UI.label(Loc.t("bw_draft"), 16, Color(UI.INK, 0.7)))
+		info.add_child(UI.label(Loc.t("bw_row_info") % [str(ch["hv"]), Loc.pick(ch["meaning"])], UI.T_BODY, UI.INK))
+		var played := _map("brush_stars").has(_cid(i))
+		info.add_child(UI.label((Loc.t("bw_row_stars") % [st, best_of(i)]) if played else Loc.t("bw_row_new"), UI.T_CAPTION, UI.INK_SOFT))
+		for act: Array in [["bw_watch", open_watch], ["bw_write", open_trace]]:
+			var b := UI.button(Loc.t(act[0]), (act[1] as Callable).bind(i), Vector2(110, 56))
+			b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			row.add_child(b)
+			if first == null and not played and act[0] == "bw_write":
+				first = b
+	Shell.intro(_body, {"lead": Loc.t("bw_progress") % [done, n, total], "steps": [Loc.t("bw_intro2")],
+		"body": UI.label(Loc.t("bw_intro"), UI.T_CAPTION, UI.INK_SOFT), "extra": list, "aside": side, "wide": true,
+		"note": Loc.t("bw_draft"), "seal": "best" if total >= n * 3 else ("good" if done >= n else "")})
 	if first:
 		first.grab_focus()
 
@@ -349,10 +330,9 @@ func _tick() -> void:
 			_glyph.part = 0.0
 			if _glyph.shown >= _glyph.strokes.size():
 				_timer.stop()
-				if _watch_label:
-					_watch_label.text = Loc.t("bw_watch_done") % _glyph.strokes.size()
-			elif _watch_label:
-				_watch_label.text = Loc.t("bw_watching") % [_glyph.shown + 1, _glyph.strokes.size()]
+				_status.text = Loc.t("bw_watch_done") % _glyph.strokes.size()
+			else:
+				_status.text = Loc.t("bw_watching") % [_glyph.shown + 1, _glyph.strokes.size()]
 		_glyph.queue_redraw()
 	elif mode == "trace":
 		_glyph.hint_part += 0.1
@@ -407,8 +387,7 @@ func open_watch(ci: int) -> void:
 	row.add_child(_glyph)
 	var side := _side_column(row)
 	_info_block(side, ci)
-	_watch_label = UI.label(Loc.t("bw_watching") % [1, _glyph.strokes.size()], 20, UI.INDIGO)
-	side.add_child(_watch_label)
+	_status.text = Loc.t("bw_watching") % [1, _glyph.strokes.size()]
 	side.add_child(UI.button(Loc.t("bw_replay"), func(): open_watch(ci), Vector2(0, 56)))
 	var pb := UI.primary(UI.button(Loc.t("bw_practice"), func(): open_trace(ci), Vector2(0, 56)))
 	side.add_child(pb)
@@ -445,8 +424,6 @@ func open_trace(ci: int) -> void:
 	var side := _side_column(row)
 	var ch: Dictionary = BW.char_at(ci)
 	side.add_child(UI.label("%s: %s" % [str(ch["hv"]), Loc.pick(ch["meaning"])], 24, UI.RED))
-	_status = UI.label("", 20, UI.INDIGO)
-	side.add_child(_status)
 	_msg = UI.label(Loc.t("bw_trace_help"), 20, UI.INK)
 	side.add_child(_msg)
 	side.add_child(UI.button(Loc.t("bw_hint"), show_hint, Vector2(0, 56)))
@@ -456,7 +433,7 @@ func open_trace(ci: int) -> void:
 
 
 func _update_status() -> void:
-	if _status and not _tr.is_empty():
+	if not _tr.is_empty():
 		_status.text = Loc.t("bw_stroke_of") % [mini(int(_tr["i"]) + 1, int(_tr["n"])), int(_tr["n"])]
 
 
@@ -515,42 +492,31 @@ func _save_trace() -> void:
 func show_trace_result() -> void:
 	_clear()
 	mode = "result"
-	var vb := _scroll_box()
-	vb.add_child(UI.label(Loc.t("bw_done_title"), 34, UI.GREEN))
-	var star_row := UI.stars(BW.trace_stars(_tr), 36.0)
-	star_row.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	vb.add_child(star_row)
-	var line := Loc.t("bw_acc") % BW.trace_percent(_tr)
-	line += " · " + Loc.t("bw_best_line") % best_of(_ci)
-	if bool(_tr.get("new_best", false)):
-		line += " · " + Loc.t("bw_new_best")
-	vb.add_child(UI.label(line, 24, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("bw_wrong_strokes") % int(_tr["wrong"]), 20, Color(UI.INK, 0.85)))
-	if BW.trace_stars(_tr) < 3:
-		vb.add_child(UI.label(Loc.t("bw_tip"), 20, UI.INK))
-	var learn := VBoxContainer.new()
-	learn.add_theme_constant_override("separation", 6)
-	learn.add_child(UI.label(Loc.t("bw_learned"), 24, UI.RED))
-	_info_block(learn, _ci)
-	_story_block(learn, _ci)
-	learn.add_child(UI.label(Loc.t("bw_draft"), 15, Color(UI.INK, 0.65)))
-	vb.add_child(UI.panel(learn))
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 10)
-	_body.add_child(hb)
-	var again := UI.button(Loc.t("bw_again"), func(): open_trace(_ci), Vector2(0, 56))
-	again.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(again)
+	var stars := BW.trace_stars(_tr)
+	var record := bool(_tr.get("new_best", false))
+	var stats: Array = [Loc.t("bw_acc") % BW.trace_percent(_tr), Loc.t("bw_wrong_strokes") % int(_tr["wrong"])]
+	if stars < 3:
+		stats.append(Loc.t("bw_tip"))
+	var pic := _mk_glyph(_ci, true)
+	pic.custom_minimum_size = Vector2(120, 120)
+	pic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var words := VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.add_theme_constant_override("separation", UI.S1)
+	words.add_child(UI.heading(Loc.t("bw_learned"), UI.T_H3))
+	_info_block(words, _ci)
+	_story_block(words, _ci)
+	var learn := HBoxContainer.new()
+	learn.add_theme_constant_override("separation", UI.S4)
+	learn.add_child(pic)
+	learn.add_child(words)
+	var buttons: Array = [[Loc.t("bw_home"), _show_home, "quiet"], [Loc.t("bw_again"), func(): open_trace(_ci), ""]]
 	if _ci + 1 < BW.count():
-		var nx := UI.primary(UI.button(Loc.t("bw_next_char"), func(): open_trace(_ci + 1), Vector2(0, 56)))
-		nx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		hb.add_child(nx)
-		nx.grab_focus()
-	else:
-		again.grab_focus()
-	var ex := UI.button(Loc.t("bw_home"), _show_home, Vector2(0, 56))
-	ex.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(ex)
+		buttons.append([Loc.t("bw_next_char"), func(): open_trace(_ci + 1), "primary"])
+	Shell.finish(_body, {"won": true, "head": Loc.t("bw_done_title"), "stars": stars, "new_best": record,
+		"best": Loc.t("bw_new_best") if record else Loc.t("bw_best_line") % best_of(_ci), "stats": stats,
+		"body": UI.card(learn), "note": Loc.t("bw_draft"), "buttons": buttons})
 
 
 # ---- guess ---------------------------------------------------------------------------------------
@@ -567,7 +533,7 @@ func _show_question() -> void:
 	_answered = false
 	var q: Dictionary = (_gs["qs"] as Array)[int(_gs["i"])]
 	var ans: Dictionary = BW.char_at(int(q["ans"]))
-	_body.add_child(UI.label(Loc.t("bw_q_progress") % [int(_gs["i"]) + 1, int(_gs["n"]), int(_gs["right"])], 20, UI.INDIGO))
+	_status.text = Loc.t("bw_q_progress") % [int(_gs["i"]) + 1, int(_gs["n"]), int(_gs["right"])]
 	var qt: String = (Loc.t("bw_q_meaning") % Loc.pick(ans["meaning"])) if int(q["kind"]) == 0 else (Loc.t("bw_q_reading") % str(ans["hv"]))
 	_body.add_child(UI.label(qt, 26, UI.INK))
 	if bool(_gs["easy"]) and int(q["kind"]) == 0:
@@ -599,6 +565,7 @@ func _show_question() -> void:
 	nb.visible = false
 	fb.add_child(nb)
 	fb.set_meta("next", nb)
+	(_opt_btns[0] as Button).grab_focus()
 	var ex := UI.button(Loc.t("bw_exit"), _show_home, Vector2(110, 56))
 	fb.add_child(ex)
 
@@ -612,6 +579,9 @@ func answer(slot: int) -> bool:
 	var correct_slot := (q["opts"] as Array).find(int(q["ans"]))
 	var ok := BW.answer(_gs, slot)
 	Sfx.play("good" if ok else "bad")
+	if ok:
+		_status.text = Loc.t("bw_q_progress") % [int(_gs["i"]), int(_gs["n"]), int(_gs["right"])]  # `i` already counts this answer
+		Shell.bump(_status)
 	if _msg:
 		_msg.text = Loc.t("bw_right") if ok else Loc.t("bw_wrong") % (correct_slot + 1)
 	for k in _opt_btns.size():
@@ -652,21 +622,10 @@ func show_guess_result() -> void:
 	_clear()
 	mode = "result"
 	var st := BW.guess_stars(_gs)
-	var vb := _scroll_box()
-	vb.add_child(UI.label(Loc.t("bw_guess_win" if st >= 1 else "bw_guess_lose"), 34, UI.GREEN if st >= 1 else UI.RED))
-	var star_row := UI.stars(st, 36.0)
-	star_row.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	vb.add_child(star_row)
-	var line := Loc.t("bw_guess_score") % [int(_gs["right"]), int(_gs["n"])]
-	line += " · " + Loc.t("bw_guess_best") % int(Save.get_v("brush_guess_best", 0))
-	if bool(_gs.get("new_best", false)):
-		line += " · " + Loc.t("bw_new_best")
-	vb.add_child(UI.label(line, 24, UI.INDIGO))
-	if st < 1:
-		vb.add_child(UI.label(Loc.t("bw_tip"), 20, UI.INK))
+	var record := bool(_gs.get("new_best", false))
 	var learn := VBoxContainer.new()
 	learn.add_theme_constant_override("separation", 6)
-	learn.add_child(UI.label(Loc.t("bw_learned"), 24, UI.RED))
+	learn.add_child(UI.heading(Loc.t("bw_learned"), UI.T_H3))
 	for c: int in BW.guess_learned(_gs):
 		var lr := HBoxContainer.new()
 		lr.add_theme_constant_override("separation", 10)
@@ -684,15 +643,8 @@ func show_guess_result() -> void:
 			var f: Dictionary = fs[0]
 			tb.add_child(UI.label("[%s] %s" % [Loc.t("bw_kind_" + str(f.get("kind", "history"))), Loc.pick(f)], 20, UI.INK))
 		learn.add_child(lr)
-	learn.add_child(UI.label(Loc.t("bw_draft"), 15, Color(UI.INK, 0.65)))
-	vb.add_child(UI.panel(learn))
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 10)
-	_body.add_child(hb)
-	var again := UI.primary(UI.button(Loc.t("bw_play_again"), open_guess, Vector2(0, 56)))
-	again.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(again)
-	again.grab_focus()
-	var ex := UI.button(Loc.t("bw_home"), _show_home, Vector2(0, 56))
-	ex.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(ex)
+	Shell.finish(_body, {"won": st >= 1, "head": Loc.t("bw_guess_win" if st >= 1 else "bw_guess_lose"), "score": int(_gs["right"]),
+		"score_fmt": "%d/" + str(int(_gs["n"])), "stars": st, "new_best": record,
+		"best": Loc.t("bw_new_best") if record else Loc.t("bw_guess_best") % int(Save.get_v("brush_guess_best", 0)),
+		"stats": [Loc.t("bw_tip")] if st < 1 else [], "body": UI.card(learn), "note": Loc.t("bw_draft"),
+		"buttons": [[Loc.t("bw_home"), _show_home, "quiet"], [Loc.t("bw_play_again"), open_guess, "primary"]]})

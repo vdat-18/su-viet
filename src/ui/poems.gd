@@ -2,12 +2,19 @@ extends Control
 ## "Tho van xua": reader for short public-domain Vietnamese historical texts, with hard-word cards,
 ## a fill-the-gap quiz (3 choices) and an order-the-lines game (4-line texts).
 ## Args: back (scene to return to, default "menu"), id (text to open at once), seed (int, for tests).
+## Header, score plaque and end cards: game_shell.gd.
 ## Save keys: pm_read (ids read), pm_fill (id -> best correct count), pm_order (ids put in order).
 
 const Poems := preload("res://src/core/poems.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 
 var args: Dictionary = {}
 var _body: VBoxContainer
+var _page: VBoxContainer
+var _end: Control          # the end card, in the place of the text
+var _plaque_on := true
+var _score_lbl: Label
+var _missed: Array = []    # gaps filled wrong in this round
 var _scroll: ScrollContainer
 var _cur := ""
 var _seed := 0
@@ -22,7 +29,9 @@ var _tapped: Array = []
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("pm_title"), str(args.get("back", "menu")))
+	var content := Shell.open(self, Loc.t("pm_title"), str(args.get("back", "menu")), {
+		"help": Shell.steps([Loc.t("pm_intro"), Loc.t("pm_order_help")])})
+	_page = content
 	_seed = int(args.get("seed", Time.get_ticks_usec() % 100000))
 	_scroll = ScrollContainer.new()
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -40,10 +49,31 @@ func _ready() -> void:
 
 
 func _clear() -> void:
+	if _end != null:
+		_page.remove_child(_end)
+		_end.queue_free()
+		_end = null
+	_scroll.visible = true
+	_readouts(false)
 	for ch in _body.get_children():
 		_body.remove_child(ch)
 		ch.queue_free()
 	_scroll.scroll_vertical = 0
+
+
+## The plaque belongs to a round; a list or a card to read has none.
+func _readouts(on: bool) -> void:
+	if on != _plaque_on:
+		_plaque_on = on
+		_page.get_meta("shell").on_card(-1 if on else 1)
+
+
+## End card of either game; the reading page stays one press away.
+func _finish(spec: Dictionary, again: Array) -> void:
+	_clear()
+	_scroll.visible = false
+	spec["buttons"] = [[Loc.t("pm_back_list"), show_list, "quiet"], [Loc.t("pm_tab_read"), show_read, ""], again]
+	_end = Shell.finish(_page, spec).get_parent()
 
 
 func _read_ids() -> Array:
@@ -109,7 +139,7 @@ func _header(tab: String) -> void:
 	for t in tabs:
 		var b := UI.button(Loc.t(str(t[1])), t[2], Vector2(120, 56))
 		if str(t[0]) == tab:
-			b.disabled = true
+			UI.selected(b)
 		else:
 			first = first if first else b
 		row.add_child(b)
@@ -167,11 +197,15 @@ func _section(title: String, text: String, size: int) -> void:
 func start_fill() -> void:
 	_qn = 0
 	_right = 0
+	_missed.clear()
+	_score_lbl = Shell.stat(_page, "score", "star", 28)
 	_show_question()
 
 
 func _show_question() -> void:
 	_header("fill")
+	_readouts(true)
+	_score_lbl.text = str(_right)
 	_answered = false
 	var total := Poems.question_count(_cur)
 	var q := Poems.question(_cur, _qn, _seed)
@@ -188,7 +222,7 @@ func _show_question() -> void:
 	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_body.add_child(pn)
 	var fb := UI.label("", 22, UI.INK)
-	var nb := UI.button(Loc.t("pm_next") if _qn + 1 < total else Loc.t("pm_finish"), _after_question, Vector2(0, 60))
+	var nb := UI.primary(UI.button(Loc.t("pm_next") if _qn + 1 < total else Loc.t("pm_finish"), _after_question, Vector2(0, 60)))
 	nb.visible = false
 	var opts: Array[Button] = []
 	for i in (q["choices"] as Array).size():
@@ -201,10 +235,13 @@ func _show_question() -> void:
 			var ok: bool = idx == int(q["answer"])
 			if ok:
 				_right += 1
+				_score_lbl.text = str(_right)
+				Shell.bump(_score_lbl)
 				Sfx.play("good")
 				fb.text = Loc.t("pm_right")
 				fb.add_theme_color_override("font_color", UI.GREEN)
 			else:
+				_missed.append(q)
 				Sfx.play("bad")
 				fb.text = Loc.t("pm_wrong") % str(q["word"])
 				fb.add_theme_color_override("font_color", UI.RED)
@@ -230,9 +267,13 @@ func _after_question() -> void:
 		var d: Dictionary = Save.get_v("pm_fill", {}) if Save.get_v("pm_fill", {}) is Dictionary else {}
 		d[_cur] = _right
 		Save.set_v("pm_fill", d)
-	_header("fill")
-	_body.add_child(UI.label(Loc.t("pm_score") % [_right, Poems.question_count(_cur)], 30, UI.GREEN))
-	_body.add_child(UI.button(Loc.t("pm_again"), start_fill, Vector2(220, 60)))
+	var total := Poems.question_count(_cur)
+	var won := _right * 2 >= total
+	var learn: Array = []
+	for q: Dictionary in _missed:
+		learn.append("%s\n[color=#%s]%s[/color]" % [str(q["lines"][int(q["line"])]), UI.GREEN.to_html(false), str(q["word"])])
+	_finish({"won": won, "head": Loc.t("pm_score") % [_right, total], "score": _right, "score_fmt": "%d/" + str(total),
+		"seal": Shell.tier(won, _right > best, _right, total), "learn": learn}, [Loc.t("pm_again"), start_fill, "primary"])
 
 
 # ---- order the lines ----
@@ -247,14 +288,14 @@ func start_order() -> void:
 
 
 func _show_order() -> void:
-	_header("order")
 	var e := Poems.get_text(_cur)
-	var done := _next_line >= _perm.size()
-	if done:
-		_body.add_child(UI.label(Loc.t("pm_order_done"), 26, UI.GREEN))
-	else:
-		_body.add_child(UI.label(Loc.t("pm_order_help"), 20, Color(UI.INK, 0.85)))
-		_body.add_child(UI.label(Loc.t("pm_order_next") % (_next_line + 1), 22, UI.INDIGO))
+	if _next_line >= _perm.size():  # the reward is the whole text, in its right order
+		_finish({"won": true, "head": Loc.t("pm_order_done"), "learn_title": Loc.pick(e["title"]), "learn": e["lines"]},
+			[Loc.t("pm_shuffle"), start_order, "primary"])
+		return
+	_header("order")
+	_body.add_child(UI.label(Loc.t("pm_order_help"), 20, Color(UI.INK, 0.85)))
+	_body.add_child(UI.label(Loc.t("pm_order_next") % (_next_line + 1), 22, UI.INDIGO))
 	var first: Button = null
 	for slot in _perm.size():
 		var li: int = _perm[slot]
@@ -267,9 +308,7 @@ func _show_order() -> void:
 		_body.add_child(b)
 		if not placed and first == null:
 			first = b
-	if done:
-		_body.add_child(UI.button(Loc.t("pm_shuffle"), start_order, Vector2(240, 60)))
-	elif first:
+	if first:
 		_focus.call_deferred(first)
 
 

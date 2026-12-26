@@ -12,6 +12,7 @@ extends Control
 const HB := preload("res://src/core/hai_nua_ban_do.gd")
 const PAL := preload("res://src/core/palette.gd")
 const VN := preload("res://src/ui/vnmap.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 
 const GUARD_MS := 500
 const NARROW := 760.0
@@ -30,6 +31,7 @@ var _seed := 0
 var _lock_until := 0
 var _body: VBoxContainer
 var _panels: BoxContainer
+var _page: ScrollContainer
 var _pad: Pad
 var _confirm: Button
 
@@ -112,7 +114,7 @@ class Pad extends Control:
 		_draw_inset()
 		if truth != Vector2.INF:
 			var tp := _at(truth)
-			draw_arc(tp, HBC.km_to_px(radius_km, size), 0.0, TAU, 48, Color(UI.INK, 0.6), 2.0, true)
+			draw_arc(tp, HBC.km_to_px(radius_km, size), 0.0, TAU, 48, UI.INK_SOFT, 2.0, true)
 			if pin != Vector2.INF:
 				draw_dashed_line(_at(pin), tp, UI.INK, 2.0, 8.0)
 			var d := PackedVector2Array([tp + Vector2(0, -15), tp + Vector2(12, 0), tp + Vector2(0, 15), tp + Vector2(-12, 0)])
@@ -150,12 +152,8 @@ class Pad extends Control:
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("hnb_title"), str(args.get("back", "explore")))
-	_body = VBoxContainer.new()
-	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 10)
-	content.add_child(_body)
+	_body = Shell.open(self, Loc.t("hnb_title"), str(args.get("back", "explore")),
+		{"help": Shell.steps([Loc.t("hnb_intro"), Loc.t("hnb_rules")])})
 	_seed = int(args.get("seed", int(Time.get_ticks_msec()) + randi()))
 	_stars_override = int(args.get("stars", -1))
 	solo = bool(args.get("solo", false))
@@ -213,21 +211,10 @@ func _bi(vb: Control, d: Variant, size: int, col: Color = UI.INK) -> void:
 	if Loc.bilingual and d is Dictionary:
 		var o := Loc.pick(d, Loc.other())
 		if o != "" and o != Loc.pick(d):
-			vb.add_child(_wrap(o, maxi(size - 3, 18), Color(UI.INK, 0.8)))
+			vb.add_child(_wrap(o, maxi(size - 3, 18), UI.INK_SOFT))
 
 
-func _scroll(parent: Control) -> VBoxContainer:
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.follow_focus = true
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	parent.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	sc.add_child(vb)
-	return vb
+
 
 
 func _seat(s: String) -> String:
@@ -289,22 +276,22 @@ func show_home() -> void:
 	phase = "home"
 	_arm()
 	_clear()
-	var vb := _scroll(_body)
-	vb.add_child(_wrap(Loc.t("hnb_intro"), 22))
-	vb.add_child(_wrap(Loc.t("hnb_rules"), 20, UI.INDIGO))
-	var first := _btn(Loc.t("hnb_mode_pass"), func(): _start_mode(false))
-	vb.add_child(first)
-	vb.add_child(_wrap(Loc.t("hnb_mode_pass_d"), 18, Color(UI.INK, 0.75)))
-	vb.add_child(_btn(Loc.t("hnb_mode_solo"), func(): _start_mode(true)))
-	vb.add_child(_wrap(Loc.t("hnb_mode_solo_d"), 18, Color(UI.INK, 0.75)))
-	_chart(vb)
-	vb.add_child(_wrap(Loc.t("hnb_note"), 18, Color(UI.INK, 0.7)))
-	_focus.call_deferred(first)
+	var modes := VBoxContainer.new()
+	modes.add_theme_constant_override("separation", UI.S2)
+	modes.add_child(UI.primary(_btn(Loc.t("hnb_mode_pass"), func(): _start_mode(false), 68)))
+	modes.add_child(_wrap(Loc.t("hnb_mode_pass_d"), UI.T_CAPTION, UI.INK_SOFT))
+	modes.add_child(_btn(Loc.t("hnb_mode_solo"), func(): _start_mode(true), 68))
+	modes.add_child(_wrap(Loc.t("hnb_mode_solo_d"), UI.T_CAPTION, UI.INK_SOFT))
+	var chart := VBoxContainer.new()
+	chart.add_theme_constant_override("separation", UI.S2)
+	_chart(chart)
+	Shell.intro(_body, {"steps": Shell.steps([Loc.t("hnb_intro"), Loc.t("hnb_rules")]), "extra": modes, "wide": true,
+		"body": UI.card(chart), "note": Loc.t("hnb_note")})
 
 
 func _chart(vb: VBoxContainer) -> void:
 	var stars := team_stars()
-	vb.add_child(_wrap(Loc.t("hnb_chart_h") % stars, 24, UI.GOLD_TEXT))
+	vb.add_child(UI.heading(Loc.t("hnb_chart_h") % stars, UI.T_H3, UI.GOLD_TEXT))
 	var rs := region_stars()
 	for r: Dictionary in HB.chart(stars):
 		var rid := str(r["id"])
@@ -314,7 +301,7 @@ func _chart(vb: VBoxContainer) -> void:
 			line = Loc.t("hnb_chart_open") % [name, int(rs.get(rid, 0))]
 		else:
 			line = Loc.t("hnb_chart_locked") % [name, int(r["need"]) - stars]
-		vb.add_child(_wrap(line, 19, PAL.text_color("ok") if bool(r["open"]) else Color(UI.INK, 0.8)))
+		vb.add_child(_wrap(line, 19, PAL.text_color("ok") if bool(r["open"]) else UI.INK_SOFT))
 
 
 func _start_mode(is_solo: bool) -> void:
@@ -403,6 +390,12 @@ func _render() -> void:
 	if phase.begins_with("cover_"):
 		_draw_cover()
 		return
+	var stars := Shell.stat(_body, "stars", "star")
+	var had := stars.text.to_int()
+	stars.text = "%d / %d" % [HB.round_points(results), HB.max_points()]
+	if HB.round_points(results) > had:
+		Shell.bump(stars)
+	Shell.stat(_body, "pin", "search", 40).text = "%d / %d" % [pin_i + 1, ids.size()]
 	var seat := HB.seats(round_idx)
 	var head := _wrap(Loc.t("hnb_head") % [round_idx + 1, pin_i + 1, ids.size(), _seat(seat["placer"]), _seat(seat["describer"])], 20, UI.INDIGO)
 	_body.add_child(head)
@@ -423,7 +416,17 @@ func _render() -> void:
 	_panels.resized.connect(_set_orientation)
 	_fill_left(left)
 	_fill_right(right)
-	_focus.call_deferred(_confirm if phase == "place" and _confirm != null and not _confirm.disabled else null)
+	if phase == "place" and _confirm != null and not _confirm.disabled:
+		_focus.call_deferred(_confirm)
+	_page = sc
+	if not get_tree().process_frame.is_connected(_to_top):
+		get_tree().process_frame.connect(_to_top, CONNECT_ONE_SHOT)
+
+
+## The first focus comes before the texts have their height, and would scroll the verdict away.
+func _to_top() -> void:
+	if is_instance_valid(_page):
+		_page.scroll_vertical = 0
 
 
 func _set_orientation() -> void:
@@ -463,19 +466,19 @@ func _fill_left(vb: VBoxContainer) -> void:
 			var sym := {"in_region": "✓✓", "neighbour": "≈", "miss": "✗"}
 			vb.add_child(_wrap("%s %s" % [sym[res], Loc.t("hnb_res_" + res)], 26, PAL.text_color("ok") if res == "in_region" else (PAL.text_color("warn") if res == "neighbour" else PAL.text_color("bad"))))
 			vb.add_child(_wrap(Loc.t("hnb_pts") % int(HB.POINTS[res]), 20, UI.GOLD_TEXT))
+			var last := pin_i + 1 >= ids.size()
+			var nb := UI.primary(_btn(Loc.t("hnb_finish") if last else Loc.t("hnb_next"), func(): _step()))
+			vb.add_child(nb)   ## near the top: its focus must not scroll the verdict away
+			_focus.call_deferred(nb)
 			_bi(vb, c["name"], 26, UI.RED)
 			_bi(vb, c["fact"], 21, UI.INK)
 			vb.add_child(_wrap(Loc.t("hnb_region_is") % Loc.pick(HB.region(str(c["region"]))["name"]), 20, UI.INDIGO))
 			vb.add_child(_wrap(_label_text(c), 20, _label_col(c)))
 			if not _checked(c):
 				vb.add_child(_wrap(Loc.t("hnb_unsure_note"), 20, PAL.text_color("warn")))
-			vb.add_child(_wrap(Loc.t("hnb_source") % Loc.pick(c["source"]), 20, Color(UI.INK, 0.9)))
-			vb.add_child(_wrap(Loc.t("hnb_modern") % _modern(c), 20, Color(UI.INK, 0.9)))
-			vb.add_child(_wrap(Loc.t("hnb_modern_note"), 20, Color(UI.INK, 0.85)))
-			var last := pin_i + 1 >= ids.size()
-			var nb := UI.primary(_btn(Loc.t("hnb_finish") if last else Loc.t("hnb_next"), func(): _step()))
-			vb.add_child(nb)
-			_focus.call_deferred(nb)
+			vb.add_child(_wrap(Loc.t("hnb_source") % Loc.pick(c["source"]), 20, UI.INK_SOFT))
+			vb.add_child(_wrap(Loc.t("hnb_modern") % _modern(c), 20, UI.INK_SOFT))
+			vb.add_child(_wrap(Loc.t("hnb_modern_note"), 20, UI.INK_SOFT))
 
 
 ## The pad takes every drag (to move the pin), so on a touch screen the page could not be scrolled from it.
@@ -488,7 +491,7 @@ func _scroll_strip() -> Control:
 	strip.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	strip.mouse_filter = Control.MOUSE_FILTER_PASS
 	strip.add_theme_font_size_override("font_size", 16)
-	strip.add_theme_color_override("font_color", Color(UI.INK, 0.6))
+	strip.add_theme_color_override("font_color", UI.INK_SOFT)
 	return strip
 
 
@@ -502,7 +505,7 @@ func _fill_right(vb: VBoxContainer) -> void:
 	_pad.moved.connect(func(ll: Vector2): place_pin(ll.x, ll.y))
 	match phase:
 		"describe":
-			vb.add_child(_wrap(Loc.t("hnb_wait") % _seat(seat["placer"]), 21, Color(UI.INK, 0.8)))
+			vb.add_child(_wrap(Loc.t("hnb_wait") % _seat(seat["placer"]), 21, UI.INK_SOFT))
 			vb.add_child(_pad)
 			vb.add_child(_scroll_strip())
 			_pad.set_state(Vector2.INF, Vector2.INF, 0.0, false)
@@ -516,7 +519,7 @@ func _fill_right(vb: VBoxContainer) -> void:
 			_pad.set_state(pin, Vector2.INF, 0.0, true)
 		"reveal":
 			var c := current_card()
-			vb.add_child(_wrap(Loc.t("hnb_legend_map"), 19, Color(UI.INK, 0.8)))
+			vb.add_child(_wrap(Loc.t("hnb_legend_map"), 19, UI.INK_SOFT))
 			vb.add_child(_pad)
 			vb.add_child(_scroll_strip())
 			_pad.set_state(pin, Vector2(float(c["lat"]), float(c["lon"])), float(c["radius_km"]), false)
@@ -526,13 +529,10 @@ func _draw_cover() -> void:
 	var seat := HB.seats(round_idx)
 	var describer := phase == "cover_describer"
 	var who := _seat(seat["describer"] if describer else seat["placer"])
-	var vb := _scroll(_body)   ## fills the width (no fixed minimum), scrolls on short screens
-	vb.add_child(_wrap(Loc.t("hnb_head") % [round_idx + 1, pin_i + 1, ids.size(), _seat(seat["placer"]), _seat(seat["describer"])], 20, UI.INDIGO))
-	vb.add_child(_wrap(Loc.t("hnb_cover_pass") % who, 30, UI.RED))
-	vb.add_child(_wrap(Loc.t("hnb_cover_describer") if describer else Loc.t("hnb_cover_placer"), 21))
-	var b := UI.primary(_btn(Loc.t("hnb_reveal_card") if describer else Loc.t("hnb_reveal_map"), func(): _step(), 72))
-	vb.add_child(b)
-	_focus.call_deferred(b)
+	var where := _wrap(Loc.t("hnb_head") % [round_idx + 1, pin_i + 1, ids.size(), _seat(seat["placer"]), _seat(seat["describer"])], 20, UI.INDIGO)
+	Shell.intro(_body, {"lead": Loc.t("hnb_cover_pass") % who,
+		"steps": [Loc.t("hnb_cover_describer") if describer else Loc.t("hnb_cover_placer")], "aside": where,
+		"start_text": Loc.t("hnb_reveal_card") if describer else Loc.t("hnb_reveal_map"), "start": _step})
 
 
 # ---- end of round -----------------------------------------------------------------------------------
@@ -549,21 +549,16 @@ func _round_end() -> void:
 	phase = "round_end"
 	_arm()
 	_clear()
-	var vb := _scroll(_body)
-	vb.add_child(UI.label(Loc.t("hnb_round_done") % (round_idx + 1), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("hnb_round_pts") % [pts, HB.max_points()], 28, PAL.text_color("ok"), HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("hnb_team_stars") % after, 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
+	var stats: Array = [Loc.t("hnb_round_pts") % [pts, HB.max_points()], Loc.t("hnb_team_stars") % after]
 	for id in fresh:
-		vb.add_child(UI.label(Loc.t("hnb_unlocked") % Loc.pick(HB.region(str(id))["name"]), 22, PAL.text_color("ok"), HORIZONTAL_ALIGNMENT_CENTER))
+		stats.append(Loc.t("hnb_unlocked") % Loc.pick(HB.region(str(id))["name"]))
 	var goal := HB.next_goal(after)
 	if not goal.is_empty():
-		vb.add_child(UI.label(Loc.t("hnb_next_goal") % [Loc.pick(HB.region(str(goal["id"]))["name"]), int(goal["need"]) - after], 20, Color(UI.INK, 0.8), HORIZONTAL_ALIGNMENT_CENTER))
+		stats.append(Loc.t("hnb_next_goal") % [Loc.pick(HB.region(str(goal["id"]))["name"]), int(goal["need"]) - after])
 	var seat := HB.seats(round_idx + 1)
-	vb.add_child(UI.label(Loc.t("hnb_swap") % [_seat(seat["placer"]), _seat(seat["describer"])], 21, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
-	var again := UI.primary(_btn(Loc.t("hnb_again"), func(): _next_round()))
-	vb.add_child(again)
-	vb.add_child(_btn(Loc.t("hnb_to_home"), func(): _home_guarded()))
-	_focus.call_deferred(again)
+	Shell.finish(_body, {"won": pts > 0, "head": Loc.t("hnb_round_done") % (round_idx + 1), "stars": pts, "stars_total": HB.max_points(),
+		"stats": stats, "body": UI.heading(Loc.t("hnb_swap") % [_seat(seat["placer"]), _seat(seat["describer"])], UI.T_H3, UI.INDIGO),
+		"buttons": [[Loc.t("hnb_to_home"), _home_guarded, "quiet"], [Loc.t("hnb_again"), _next_round, "primary"]]})
 
 
 func _home_guarded() -> void:

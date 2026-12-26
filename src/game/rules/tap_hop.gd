@@ -174,19 +174,19 @@ func draw_world(c: Node2D) -> void:
 			DrawKit.disc(c, p, RALLY_R, Color(UI.GOLD, 0.07))
 			DrawKit.circle_line(c, p, RALLY_R, Color(UI.GOLD, 0.35 + 0.3 * pulse), 4.0, 40)
 			if pr > 0.0:
-				c.draw_arc(p, RALLY_R - 8.0, -PI * 0.5, -PI * 0.5 + TAU * pr, 40, UI.GREEN, 7.0)
+				DrawKit.arc(c, p, RALLY_R - 8.0, -PI * 0.5, -PI * 0.5 + TAU * pr, 40, UI.GREEN, 7.0)
 			_flag(c, p, t, 0.45)
 
 
 func _flag(c: Node2D, p: Vector2, t: float, k: float) -> void:
 	var top := p + Vector2(0, -64)
-	c.draw_line(p + Vector2(0, 8), top, UI.INK, 7.0)
-	c.draw_line(p + Vector2(0, 8), top, POLE, 4.0)
+	DrawKit.line(c, p + Vector2(0, 8), top, UI.INK, 7.0)
+	DrawKit.line(c, p + Vector2(0, 8), top, POLE, 4.0)
 	var w := 6.0 * sin(t * 3.0)
 	var cloth := PackedVector2Array([top, top + Vector2(40, 6 + w), top + Vector2(34, 22 + w), top + Vector2(0, 28)])
-	c.draw_colored_polygon(cloth, Color(CLOTH, 0.45 + 0.55 * k))
+	DrawKit.poly(c, cloth, Color(CLOTH, 0.45 + 0.55 * k))
 	var edge := cloth.duplicate()
 	edge.append(edge[0])
-	c.draw_polyline(edge, UI.INK, 2.5)
+	DrawKit.pline(c, edge, UI.INK, 2.5)
 	DrawKit.disc(c, p + Vector2(0, 8), 8.0, UI.INK)
 	DrawKit.disc(c, p + Vector2(0, 8), 5.5, Color(POLE, 0.9))

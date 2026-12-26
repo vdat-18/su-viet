@@ -6,6 +6,7 @@ extends Control
 const Platform := preload("res://src/core/platform.gd")
 const FG := preload("res://src/core/flashcard_gen.gd")
 const WG := preload("res://src/core/worksheet_gen.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 
 var args: Dictionary = {}
 var _checks: Dictionary = {}    # episode id -> CheckBox
@@ -25,7 +26,8 @@ var _flip_btn: Button
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("fl_title"), str(args.get("back", "explore")), args.get("back_args", {}))
+	var content := Shell.open(self, Loc.t("fl_title"), str(args.get("back", "explore")), {
+		"back_args": args.get("back_args", {}), "help": Shell.steps([Loc.t("fl_intro")]), "keys": Loc.t("fl_keys")})
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -68,7 +70,7 @@ func _build(vb: VBoxContainer) -> void:
 	top.add_theme_constant_override("v_separation", 8)
 	vb.add_child(top)
 	top.add_child(UI.button(Loc.t("fl_make"), _make, Vector2(260, 58)))
-	top.add_child(UI.button(Loc.t("fl_practice"), _start_practice, Vector2(260, 58)))
+	top.add_child(UI.primary(UI.button(Loc.t("fl_practice"), _start_practice, Vector2(260, 58))))
 	_status = UI.label("", 18, UI.GREEN)
 	_status.custom_minimum_size = Vector2(600, 0)
 	vb.add_child(_status)
@@ -106,12 +108,14 @@ func _build(vb: VBoxContainer) -> void:
 	head.add_child(UI.button(Loc.t("fl_none_btn"), func(): _set_all(false), Vector2(150, 56)))
 	var grid := GridContainer.new()
 	grid.columns = 2
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grid.add_theme_constant_override("h_separation", 14)
 	grid.add_theme_constant_override("v_separation", 4)
 	vb.add_child(grid)
 	for ep in Data.episodes:
 		var cb := _check("%s  -  %s" % [Loc.pick(ep.get("year", "")), Loc.pick(ep.get("title", ""))], false)
 		cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		cb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # two columns always fit the page
 		_checks[str(ep["id"])] = cb
 		grid.add_child(cb)
 
@@ -142,11 +146,11 @@ func _build_practice() -> Control:
 	nav.add_theme_constant_override("h_separation", 12)
 	vb.add_child(nav)
 	nav.add_child(UI.button(Loc.t("fl_prev"), func(): _go(-1), Vector2(170, 58)))
-	_flip_btn = UI.button(Loc.t("fl_flip"), _flip, Vector2(220, 58))
+	_flip_btn = UI.primary(UI.button(Loc.t("fl_flip"), _flip, Vector2(220, 58)))
 	nav.add_child(_flip_btn)
 	nav.add_child(UI.button(Loc.t("fl_next"), func(): _go(1), Vector2(170, 58)))
 	nav.add_child(UI.button(Loc.t("fl_shuffle"), _shuffle, Vector2(170, 58)))
-	nav.add_child(UI.button(Loc.t("fl_back_setup"), _end_practice, Vector2(220, 58)))
+	nav.add_child(UI.quiet(UI.button(Loc.t("fl_back_setup"), _end_practice, Vector2(220, 58))))
 	var hint := UI.label(Loc.t("fl_keys"), 16, UI.INK, HORIZONTAL_ALIGNMENT_CENTER)
 	hint.visible = Platform.show_keys()
 	hint.custom_minimum_size = Vector2(400, 0)
@@ -157,7 +161,7 @@ func _build_practice() -> Control:
 func _set_lang(l: String) -> void:
 	_lang = l
 	for k in _lang_btns:
-		(_lang_btns[k] as Button).disabled = k == l
+		UI.selected(_lang_btns[k], k == l)
 
 
 func _set_all(on: bool) -> void:

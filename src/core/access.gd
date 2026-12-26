@@ -3,9 +3,10 @@ extends RefCounted
 ## Save keys: text_scale (100 / 115 / 130), dyslexia (bool), cb_marks (bool, default on),
 ## reduce_motion (bool), pal_mode ("default" / "deuteranopia" / "tritanopia", see palette.gd; marks use it). The older "big_text" switch still works (read as 118% when text_scale is 100).
 ## Other code asks:  Access.text_scale()  Access.reduce_motion()  Access.mark(kind)  Access.plain_panel(child)
-## Settings mounts the controls with one line:  Access.build_section(vb)
+## Settings mounts the rows with  Access.build_text_rows(vb)  and  Access.build_see_rows(vb)
 
 const Palette := preload("res://src/core/palette.gd")
+const SR := preload("res://src/ui/setting_row.gd")
 const STRINGS := "res://src/data/ui/access.json"
 const SCALES := [100, 115, 130]
 const LEGACY_BIG := 118
@@ -89,7 +90,7 @@ static func mark(kind: String, size: float = 28.0) -> Control:
 
 
 static func _draw_mark(c: Control, kind: String, size: float) -> void:
-	var ink := Color("2b1d14")
+	var ink := UI.INK
 	var w := maxf(2.0, size * 0.1)
 	var fill := Palette.color("ok")
 	var pts := PackedVector2Array()
@@ -107,7 +108,7 @@ static func _draw_mark(c: Control, kind: String, size: float) -> void:
 	var ring := pts.duplicate()
 	ring.append(pts[0])
 	c.draw_polyline(ring, ink, maxf(1.5, size * 0.07), true)
-	var pale := Color("f4e6c8")
+	var pale := UI.PAPER_LIGHT
 	match kind:
 		"ok":
 			c.draw_polyline(_scaled([Vector2(0.27, 0.52), Vector2(0.43, 0.68), Vector2(0.74, 0.32)], size), pale, w, true)
@@ -201,63 +202,69 @@ static func set_reduce_motion(on: bool) -> void:
 		Save.d.erase(PREV_KEY)
 
 
-# ---- settings section
+# ---- settings rows (src/ui/setting_row.gd). Changes persist through Save and apply at once.
 
-## Adds the whole accessibility block (heading, text size, switches, live sample) to `parent`.
-## Every target is at least 56px tall. Changes persist through Save and apply at once.
+## Heading, both groups of rows and a line of sample text, for a page without a proof card.
 static func build_section(parent: Control) -> void:
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 10)
+	box.add_theme_constant_override("separation", SR.ROW_GAP)
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(box)
-	box.add_child(UI.label(text("acc_title"), 28, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	var l := UI.label(text("acc_text_size"), 22, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
-	l.custom_minimum_size = Vector2(200, 0)
-	row.add_child(l)
-	var cur := text_scale()
+	box.add_child(UI.heading(text("acc_title")))
+	build_text_rows(box)
+	box.add_child(plain_panel(UI.label(text("acc_sample"), UI.T_BODY)))
+	build_see_rows(box)
+
+
+## Text size and easy-read. `on_saved` (no arguments, optional) runs after the save and before apply() rebuilds the
+## open screen, so a page can leave a note in its args for the next build.
+static func build_text_rows(parent: Control, on_saved := Callable()) -> void:
+	var sizes: Array = []
 	for s: int in SCALES:
-		var b := UI.button(text("acc_size_%d" % s), func():
-			Save.set_v("text_scale", s)
-			Save.set_v("big_text", false)
-			apply(), Vector2(110, MIN_TARGET))
-		b.disabled = cur == s
-		row.add_child(b)
-	box.add_child(row)
-	var sample := UI.label(text("acc_sample"), 22)
-	sample.custom_minimum_size = Vector2(320, 0)
-	sample.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	box.add_child(plain_panel(sample))
-	box.add_child(_check(text("acc_dyslexia"), dyslexia(), func(v):
+		sizes.append([s, text("acc_size_%d" % s), 110])
+	var cur := text_scale()
+	parent.add_child(SR.choice(text("acc_text_size"), sizes, 115 if cur == LEGACY_BIG else cur, func(s: int):
+		Save.set_v("text_scale", s)
+		Save.set_v("big_text", false)
+		_saved(on_saved, true), "TextSizeRow"))
+	parent.add_child(SR.switch(text("acc_dyslexia"), dyslexia(), func(v: bool):
 		Save.set_v("dyslexia", v)
-		apply()))
-	box.add_child(_check(text("acc_contrast"), high_contrast(), func(v):
+		_saved(on_saved, true)))
+
+
+## High contrast, shape marks with their legend, reduce motion. `on_saved` as in build_text_rows(); reduce motion does
+## not rebuild the screen, so a page that also shows shake / motion switches refreshes them there.
+static func build_see_rows(parent: Control, on_saved := Callable()) -> void:
+	parent.add_child(SR.switch(text("acc_contrast"), high_contrast(), func(v: bool):
 		Save.set_v("high_contrast", v)
-		apply()))
-	box.add_child(_check(text("acc_marks"), marks_on(), func(v):
+		_saved(on_saved, true)))
+	parent.add_child(SR.switch(text("acc_marks"), marks_on(), func(v: bool):
 		Save.set_v("cb_marks", v)
-		apply()))
-	var marks := HBoxContainer.new()
-	marks.add_theme_constant_override("separation", 14)
-	for k in ["ok", "bad", "warn"]:
-		marks.add_child(mark(k, 32.0))
-		marks.add_child(UI.label(text("acc_mark_" + k), 20, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false))
-	box.add_child(marks)
-	box.add_child(_check(text("acc_reduce_motion"), bool(Save.get_v("reduce_motion", false)), func(v):
-		set_reduce_motion(v)))
+		_saved(on_saved, true)))
+	var legend := HFlowContainer.new()
+	legend.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	legend.add_theme_constant_override("h_separation", UI.S5)
+	legend.add_theme_constant_override("v_separation", UI.S1)
+	for k: String in ["ok", "bad", "warn"]:
+		var item := HBoxContainer.new()
+		item.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		item.add_theme_constant_override("separation", UI.S2)
+		var m := mark(k, 32.0)
+		m.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		item.add_child(m)
+		item.add_child(UI.label(text("acc_mark_" + k), UI.T_CAPTION, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false))
+		legend.add_child(item)
+	parent.add_child(legend)
+	parent.add_child(SR.switch(text("acc_reduce_motion"), bool(Save.get_v("reduce_motion", false)), func(v: bool):
+		set_reduce_motion(v)
+		_saved(on_saved, false)))
 
 
-static func _check(label: String, on: bool, cb: Callable) -> CheckButton:
-	var c := CheckButton.new()
-	c.text = label
-	c.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	c.custom_minimum_size = Vector2(320, MIN_TARGET)
-	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	c.button_pressed = on
-	c.add_theme_font_size_override("font_size", UI.fs(22))
-	c.toggled.connect(func(v): cb.call(v))
-	return c
+static func _saved(on_saved: Callable, rebuild: bool) -> void:
+	if on_saved.is_valid():
+		on_saved.call()
+	if rebuild:
+		apply()
 
 
 static func _scaled(unit: Array, size: float) -> PackedVector2Array:

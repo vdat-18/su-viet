@@ -6,6 +6,7 @@ extends Control
 ## Args: back (scene to return to, default "explore"), instrument (id to open first), quiz (true = start the quiz).
 ## Static screen: nothing runs per frame.
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const Core := preload("res://src/core/instruments.gd")
 const ACCENTS: Array[Color] = [UI.RED, UI.INDIGO, UI.GREEN, Color("a8761a")]
 
@@ -28,6 +29,10 @@ var _choice_btns: Array[Button] = []
 var _feedback: Label
 var _next_btn: Button
 var _status: Label
+var _host: VBoxContainer     # page content: list and cards, or the end card
+var _main: Control
+var _end: Control
+var _missed: Array = []      # clues of the instruments not recognised in this round
 
 
 func _ready() -> void:
@@ -35,7 +40,8 @@ func _ready() -> void:
 	_d = Core.load_all()
 	_player = AudioStreamPlayer.new()
 	add_child(_player)
-	var content := UI.page(self, Loc.t("ins_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("ins_title"), str(args.get("back", "explore")), {"help": Shell.steps([Loc.t("ins_intro"), Loc.t("ins_keys_note")])})
+	_host = content
 	content.add_theme_constant_override("separation", 8)
 	if Core.instruments(_d).is_empty():
 		content.add_child(UI.label(Loc.t("ins_empty"), 26, UI.RED))
@@ -44,6 +50,7 @@ func _ready() -> void:
 	hb.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	hb.add_theme_constant_override("separation", 14)
 	content.add_child(hb)
+	_main = hb
 	_build_list(hb)
 	var rp := PanelContainer.new()
 	rp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -89,7 +96,7 @@ func _build_list(hb: HBoxContainer) -> void:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		list.add_child(b)
 		_list_btns[id] = b
-	_seen_lbl = UI.label("", 16, Color(UI.INK, 0.7), HORIZONTAL_ALIGNMENT_CENTER)
+	_seen_lbl = UI.label("", 16, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER)
 	lv.add_child(_seen_lbl)
 	_refresh_seen()
 
@@ -102,11 +109,20 @@ func _mark_list() -> void:
 	for id: String in _list_btns:
 		var on: bool = id == _id and not _in_quiz
 		var b: Button = _list_btns[id]
-		b.add_theme_color_override("font_color", UI.RED if on else UI.INK)
-		b.text = ("> " if on else "") + Loc.pick(Core.inst(_d, id))
+		UI.selected(b, on)
+
+
+## The end card stands in place of the screen's own scroller.
+func _drop_end() -> void:
+	if _end != null:
+		_host.remove_child(_end)
+		_end.queue_free()
+		_end = null
+	_main.visible = true
 
 
 func _clear() -> void:
+	_drop_end()
 	for c in _detail.get_children():
 		_detail.remove_child(c)
 		c.queue_free()
@@ -185,15 +201,15 @@ func show_instrument(id: String) -> void:
 	tv.add_child(UI.label("%s: %s" % [Loc.t("ins_people"), Core.text(i, "people", Loc.lang)], 19, UI.INDIGO))
 	tv.add_child(UI.label("%s: %s" % [Loc.t("ins_era"), Core.text(i, "era", Loc.lang)], 19, UI.INDIGO))
 	_add_text(v, Core.text(i, "desc", "vi"), Core.text(i, "desc", "en"), 21)
-	v.add_child(UI.label("%s: %s" % [Loc.t("ins_source"), str(i.get("src", ""))], 15, Color(UI.INK, 0.65)))
+	v.add_child(UI.label("%s: %s" % [Loc.t("ins_source"), str(i.get("src", ""))], 15, UI.INK_SOFT))
 	var lb := UI.primary(UI.button(Loc.t("ins_listen"), play_lick.bind(id), Vector2(0, 60)))
 	lb.name = "ListenBtn"
 	_detail.add_child(lb)
-	_status = UI.label("", 17, Color(UI.INK, 0.8))
+	_status = UI.label("", 17, UI.INK_SOFT)
 	_detail.add_child(_status)
 	if Core.has_keys(i):
 		_add_keys(i)
-	_detail.add_child(UI.label(Loc.t("ins_draft"), 16, Color(UI.INK, 0.65)))
+	_detail.add_child(UI.label(Loc.t("ins_draft"), 16, UI.INK_SOFT))
 
 
 func _add_keys(i: Dictionary) -> void:
@@ -207,7 +223,7 @@ func _add_keys(i: Dictionary) -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.clip_text = false
 		row.add_child(b)
-	_detail.add_child(UI.label(Loc.t("ins_keys_note"), 15, Color(UI.INK, 0.65)))
+	_detail.add_child(UI.label(Loc.t("ins_keys_note"), 15, UI.INK_SOFT))
 
 
 ## Text in the chosen language, and the other one beneath it in bilingual mode.
@@ -215,7 +231,7 @@ func _add_text(into: Control, vi: String, en: String, size: int) -> void:
 	var d := {"vi": vi, "en": en}
 	into.add_child(UI.label(Loc.pick(d), size))
 	if Loc.bilingual and Loc.pick(d, Loc.other()) != "":
-		into.add_child(UI.label(Loc.pick(d, Loc.other()), maxi(size - 3, 15), Color(UI.INK, 0.7)))
+		into.add_child(UI.label(Loc.pick(d, Loc.other()), maxi(size - 3, 15), UI.INK_SOFT))
 
 
 # ---- quiz -----------------------------------------------------------------------------------------------
@@ -225,6 +241,7 @@ func start_quiz() -> void:
 	_qs = Core.quiz(_d, _rng)
 	_qi = 0
 	_score = 0
+	_missed.clear()
 	_mark_list()
 	_show_question()
 
@@ -243,7 +260,7 @@ func _show_question() -> void:
 	tv.add_theme_constant_override("separation", 6)
 	box.add_child(tv)
 	_add_text(tv, Core.text(i, "clue", "vi"), Core.text(i, "clue", "en"), 21)
-	_status = UI.label("", 17, Color(UI.INK, 0.8))
+	_status = UI.label("", 17, UI.INK_SOFT)
 	var lb := UI.button(Loc.t("ins_listen"), play_lick.bind(str(q["id"])), Vector2(0, 56))
 	lb.name = "QListen"
 	_detail.add_child(lb)
@@ -260,7 +277,7 @@ func _show_question() -> void:
 	_next_btn.name = "QNext"
 	_next_btn.visible = false
 	_detail.add_child(_next_btn)
-	_detail.add_child(UI.label(Loc.t("ins_draft"), 16, Color(UI.INK, 0.65)))
+	_detail.add_child(UI.label(Loc.t("ins_draft"), 16, UI.INK_SOFT))
 
 
 func answer(k: int) -> void:
@@ -273,6 +290,8 @@ func answer(k: int) -> void:
 		_feedback.text = Loc.t("ins_right")
 		_feedback.add_theme_color_override("font_color", UI.GREEN)
 	else:
+		var i := Core.inst(_d, str(q["id"]))
+		_missed.append({"vi": "%s: %s" % [i["vi"], Core.text(i, "clue", "vi")], "en": "%s: %s" % [i["en"], Core.text(i, "clue", "en")]})
 		_feedback.text = Loc.t("ins_wrong") % Loc.pick(Core.inst(_d, str(q["id"])))
 		_feedback.add_theme_color_override("font_color", UI.RED)
 	for b in _choice_btns:
@@ -292,12 +311,13 @@ func _on_next() -> void:
 func _show_result() -> void:
 	_clear()
 	var fresh := Core.record_score(Save, _score)
-	_detail.add_child(UI.label(Loc.t("ins_result") % [_score, _qs.size()], 30, UI.RED))
-	if fresh:
-		_detail.add_child(UI.label(Loc.t("ins_new_best"), 24, UI.GREEN))
-	_detail.add_child(UI.label(Loc.t("ins_best") % [Core.best(Save), Core.QUIZ_LEN], 20, Color(UI.INK, 0.8)))
-	_detail.add_child(UI.primary(UI.button(Loc.t("ins_again"), start_quiz, Vector2(0, 60))))
-	_detail.add_child(UI.button(Loc.t("ins_to_cards"), show_instrument.bind(_id if _id != "" else str(Core.instruments(_d)[0]["id"])), Vector2(0, 56)))
+	_main.visible = false
+	_end = Shell.finish(_host, {"won": _score * 2 >= _qs.size(), "head": Loc.t("ins_result") % [_score, _qs.size()],
+		"score": _score, "score_fmt": "%d/" + str(_qs.size()), "new_best": fresh,
+		"best": Loc.t("ins_new_best") if fresh else Loc.t("ins_best") % [Core.best(Save), Core.QUIZ_LEN],
+		"learn": _missed, "note": Loc.t("ins_draft"),
+		"buttons": [[Loc.t("ins_to_cards"), show_instrument.bind(_id if _id != "" else str(Core.instruments(_d)[0]["id"])), "quiet"],
+			[Loc.t("ins_again"), start_quiz, "primary"]]}).get_parent()
 
 
 # ---- icons (drawn once) ---------------------------------------------------------------------------------

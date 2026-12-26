@@ -117,18 +117,23 @@ func hud_text() -> String:
 	return _s("rule_ven_bien_hud_in") if cov else _s("rule_ven_bien_hud_out")
 
 
+## Something quick is on the ground: draw_world runs 30 times a second instead of 20.
+func world_fast() -> bool:
+	return not (shells.is_empty() and booms.is_empty())
+
+
 func draw_world(c: Node2D) -> void:
 	var w: float = run.WW
 	var h: float = run.WH * SEA_H
-	c.draw_rect(Rect2(0, 0, w, h), Color(SEA, 0.55))
-	c.draw_line(Vector2(0, h), Vector2(w, h), Color(FOAM, 0.8), 5.0)
+	DrawKit.rect(c, Rect2(0, 0, w, h), Color(SEA, 0.55))
+	DrawKit.line(c, Vector2(0, h), Vector2(w, h), Color(FOAM, 0.8), 5.0)
 	for i in ships.size():
 		var p := Vector2(float(ships[i]) * w, h * 0.5)
 		var hull := PackedVector2Array([p + Vector2(-60, -8), p + Vector2(60, -8), p + Vector2(40, 22), p + Vector2(-44, 22)])
-		c.draw_colored_polygon(hull, Color("3b3b44"))
-		c.draw_polyline(PackedVector2Array([hull[0], hull[1], hull[2], hull[3], hull[0]]), INK, 3.0)
-		c.draw_line(p + Vector2(0, -8), p + Vector2(0, -50), INK, 4.0)
-		c.draw_colored_polygon(PackedVector2Array([p + Vector2(2, -48), p + Vector2(34, -34), p + Vector2(2, -20)]), Color("e8e0cc"))
+		DrawKit.poly(c, hull, Color("3b3b44"))
+		DrawKit.pline(c, PackedVector2Array([hull[0], hull[1], hull[2], hull[3], hull[0]]), INK, 3.0)
+		DrawKit.line(c, p + Vector2(0, -8), p + Vector2(0, -50), INK, 4.0)
+		DrawKit.poly(c, PackedVector2Array([p + Vector2(2, -48), p + Vector2(34, -34), p + Vector2(2, -20)]), Color("e8e0cc"))
 		if flash.has(i):
 			DrawKit.disc(c, p + Vector2(0, 28), 16.0, Color(1.0, 0.85, 0.4, 0.8))
 	for s in shells:
@@ -136,8 +141,8 @@ func draw_world(c: Node2D) -> void:
 		var k := clampf(1.0 - float(s["t"]) / SHELL_WARN, 0.0, 1.0)
 		DrawKit.disc(c, q, SHELL_R * k, Color(UI.RED, 0.22))
 		DrawKit.circle_line(c, q, SHELL_R, Color(UI.RED, 0.8), 3.0, 32)
-		c.draw_line(q + Vector2(-10, -10), q + Vector2(10, 10), Color(UI.RED, 0.8), 3.0)
-		c.draw_line(q + Vector2(-10, 10), q + Vector2(10, -10), Color(UI.RED, 0.8), 3.0)
+		DrawKit.line(c, q + Vector2(-10, -10), q + Vector2(10, 10), Color(UI.RED, 0.8), 3.0)
+		DrawKit.line(c, q + Vector2(-10, 10), q + Vector2(10, -10), Color(UI.RED, 0.8), 3.0)
 	for b in booms:
 		var a := float(b["age"]) / 0.45
 		DrawKit.disc(c, b["p"], SHELL_R * (0.6 + 0.5 * a), Color(0.95, 0.85, 0.6, 0.5 * (1.0 - a)))

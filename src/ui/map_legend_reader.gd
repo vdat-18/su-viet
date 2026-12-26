@@ -7,6 +7,7 @@ extends Control
 ## Progress (Save): ldo_best (correct answers of the best round), ldo_runs, ldo_legend_done.
 ## Args: back (scene, default "explore"), seed (int, fixed rounds for tests), mode ("quiz" / "legend").
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const ML := preload("res://src/core/map_legend_reader.gd")
 const Palette := preload("res://src/core/palette.gd")
 
@@ -24,6 +25,8 @@ var _seed := 0
 var _round: Array = []
 var _qi := 0
 var _score := 0
+var _hud: Label
+var _missed: Array = []      # explanations of the questions answered wrong
 var _answered := false
 var _map: MapSketch
 var _fb: VBoxContainer
@@ -35,6 +38,7 @@ var _leg_wrong := 0
 var _sym_btns: Dictionary = {}
 var _line_btns: Dictionary = {}
 var _leg_msg: Label
+var _leg_board: Control
 
 
 class Sym:
@@ -131,12 +135,15 @@ class MapSketch extends Control:
 				b.position = pos(b.lat, b.lon) - b.size * 0.5
 		queue_redraw()
 
-	func _label(at: Vector2, text: String) -> void:
+	func _label(at: Vector2, text: String, gap: float) -> void:
 		var fsize := UI.fs(15)
 		var w := UI.FONT_STRONG.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x
-		var x := at.x + 20.0
+		var x := at.x + gap
 		if x + w > size.x - 4.0:
-			x = at.x - 20.0 - w
+			x = at.x - gap - w
+		if x < 4.0 and gap > 30.0:  # no room on either side of the button: under it
+			at.y += 44.0 if at.y + 60.0 < size.y else -34.0
+			x = at.x - w * 0.5
 		x = clampf(x, 4.0, maxf(4.0, size.x - w - 4.0))
 		draw_rect(Rect2(Vector2(x - 3, at.y - fsize + 1), Vector2(w + 6, fsize + 6)), Color(UI.PAPER, 0.85))
 		draw_string(UI.FONT_STRONG, Vector2(x, at.y + 2), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize, UI.INK)
@@ -173,7 +180,7 @@ class MapSketch extends Control:
 			var t := str(m["label"])
 			if bool(m["unc"]):
 				t += " (%s)" % Loc.t("ldo_unsure")
-			_label(at, t)
+			_label(at, t, 38.0 if bool(m.get("btn", false)) else 20.0)  # clear of the button plate
 		if compass:
 			_draw_compass(Vector2(size.x - 52.0, size.y - 54.0), 38.0)
 		draw_rect(Rect2(Vector2.ZERO, size), UI.INK, false, 3.0)
@@ -197,7 +204,9 @@ class MapSketch extends Control:
 # ---- screen --------------------------------------------------------------------------------------
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("ldo_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("ldo_title"), str(args.get("back", "explore")), {
+		"help": Shell.steps([Loc.t("ldo_intro"), Loc.t("ldo_leg_how")])})
+	_hud = Shell.stat(content, "score", "star")
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -292,23 +301,21 @@ class SymIcon extends Control:
 
 func show_home() -> void:
 	_clear()
-	var vb := VBoxContainer.new()
-	vb.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	_body.add_child(vb)
-	vb.add_child(UI.label(Loc.t("ldo_intro"), 22, UI.INK))
 	var n := ML.ROUND_LEN
-	vb.add_child(UI.label(Loc.t("ldo_best") % [mini(best(), n), n], 21, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("ldo_badge_line") % Loc.t("ldo_badge_%d" % ML.badge_level(best(), n)), 20, UI.GOLD_TEXT))
-	vb.add_child(_legend_box(ML.LEGEND_KINDS))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	vb.add_child(row)
-	var first: Button = _btn(Loc.t("ldo_btn_quiz"), func(): start_quiz())
-	row.add_child(first)
-	row.add_child(_btn(Loc.t("ldo_btn_legend"), func(): start_legend()))
-	vb.add_child(UI.label(Loc.t("ldo_note"), 18, Color(UI.INK, 0.7)))
-	_focus.call_deferred(first)
+	var level := ML.badge_level(best(), n)
+	var side := VBoxContainer.new()
+	side.add_theme_constant_override("separation", UI.S3)
+	side.add_child(UI.label(Loc.t("ldo_badge_line") % Loc.t("ldo_badge_%d" % level), UI.T_BODY, UI.GOLD_TEXT))
+	side.add_child(_legend_box(ML.LEGEND_KINDS))
+	Shell.intro(_body, {"steps": Shell.steps([Loc.t("ldo_intro")]), "aside": side, "wide": true, "seal": _seal_of(level),
+		"best": Loc.t("ldo_best") % [mini(best(), n), n] if best() > 0 else "",
+		"extra": _btn(Loc.t("ldo_btn_legend"), func(): start_legend(), 64),
+		"start_text": Loc.t("ldo_btn_quiz"), "start": start_quiz, "note": Loc.t("ldo_note")})
+
+
+## The badge level (0 to 3) as a seal.
+func _seal_of(level: int) -> String:
+	return ["", "done", "good", "best"][clampi(level, 0, 3)]
 
 
 # ---- quiz ----------------------------------------------------------------------------------------
@@ -318,6 +325,8 @@ func start_quiz() -> void:
 	_seed += 1
 	_qi = 0
 	_score = 0
+	_missed.clear()
+	_hud.text = "0/%d" % _round.size()
 	if _round.is_empty():
 		show_home()
 		return
@@ -401,7 +410,7 @@ func _compass_grid() -> Control:
 	# rows: NW N NE / W . E / SW S SE  (indices into ML.DIRS)
 	for i in [7, 0, 1, 6, -1, 2, 5, 4, 3]:
 		if i < 0:
-			var c := UI.label(Loc.t("ldo_compass"), 20, Color(UI.INK, 0.7), HORIZONTAL_ALIGNMENT_CENTER)
+			var c := UI.label(Loc.t("ldo_compass"), 20, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER)
 			c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			g.add_child(c)
@@ -423,6 +432,10 @@ func _answer(picked: Variant) -> void:
 	var ok := _fix_ok(q, picked)
 	if ok:
 		_score += 1
+		_hud.text = "%d/%d" % [_score, _round.size()]
+		Shell.bump(_hud)
+	else:
+		_missed.append(" ".join(PackedStringArray(explain(q))))
 	var good := Palette.color("ok")
 	var bad := Palette.color("bad")
 	var ans_id := ""
@@ -503,20 +516,17 @@ func _next() -> void:
 
 func _finish() -> void:
 	var total := _round.size()
-	if _score > best():
+	var fresh := _score > best()
+	if fresh:
 		Save.set_v("ldo_best", _score)
 	Save.set_v("ldo_runs", int(Save.get_v("ldo_runs", 0)) + 1)
 	Save.save()
 	_clear()
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 14)
-	_body.add_child(vb)
-	vb.add_child(UI.label(Loc.t("ldo_result") % [_score, total], 34, UI.RED))
-	vb.add_child(UI.label(Loc.t("ldo_badge_line") % Loc.t("ldo_badge_%d" % ML.badge_level(_score, total)), 24, UI.GOLD_TEXT))
-	var again: Button = _btn(Loc.t("ldo_again"), func(): start_quiz())
-	vb.add_child(again)
-	vb.add_child(_btn(Loc.t("ldo_home"), func(): show_home()))
-	_focus.call_deferred(again)
+	var level := ML.badge_level(_score, total)
+	Shell.finish(_body, {"won": level > 0, "head": Loc.t("ldo_result") % [_score, total], "score": _score, "score_fmt": "%d/" + str(total),
+		"best": Loc.t("ldo_best") % [mini(best(), total), total] if best() > 0 else "", "new_best": fresh, "seal": _seal_of(level),
+		"stats": [Loc.t("ldo_badge_line") % Loc.t("ldo_badge_%d" % level)], "learn": _missed.slice(0, 3), "note": Loc.t("ldo_note"),
+		"buttons": [[Loc.t("ldo_home"), show_home, "quiet"], [Loc.t("ldo_again"), start_quiz, "primary"]]})
 
 
 # ---- build the legend ----------------------------------------------------------------------------
@@ -530,10 +540,12 @@ func start_legend() -> void:
 	_sym_btns = {}
 	_line_btns = {}
 	_clear()
+	_hud.text = "0/%d" % ML.LEGEND_KINDS.size()
 	_body.add_child(UI.label(Loc.t("ldo_leg_how"), 22, UI.INK))
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 24)
-	_body.add_child(_scrolled(hb))
+	_leg_board = _scrolled(hb)
+	_body.add_child(_leg_board)
 	var left := VBoxContainer.new()
 	left.add_theme_constant_override("separation", 10)
 	hb.add_child(left)
@@ -580,6 +592,8 @@ func pick_line(kind: String) -> void:
 		return
 	if kind == _sel_sym:
 		_matched[kind] = true
+		_hud.text = "%d/%d" % [_matched.size(), ML.LEGEND_KINDS.size()]
+		Shell.bump(_hud)
 		(_line_btns[kind] as Button).disabled = true
 		(_line_btns[kind] as Button).text = "%s  -  %s" % [_sym_text(kind), Loc.t("ldo_leg_ok")]
 		var done_btn: SymBtn = _sym_btns[kind]
@@ -594,6 +608,7 @@ func pick_line(kind: String) -> void:
 			Save.set_v("ldo_legend_done", int(Save.get_v("ldo_legend_done", 0)) + 1)
 			Save.save()
 			_leg_msg.text = Loc.t("ldo_leg_done") % _leg_wrong
+			Shell.cheer(self, _leg_board, Shell.tier(true, _leg_wrong == 0, -1, 0))
 	else:
 		_leg_wrong += 1
 		_leg_msg.add_theme_color_override("font_color", Palette.color("bad"))

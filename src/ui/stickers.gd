@@ -4,6 +4,7 @@ extends Control
 ## Keyboard / gamepad: pick a sticker, arrows move, Enter sticks / picks up, Delete removes.
 ## Args: back (default "explore"). Writes Save "stickers_got" and "stickers_placed".
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const LOGIC := preload("res://src/core/sticker_logic.gd")
 const CELL := 84.0
 const COLS := 3
@@ -39,7 +40,7 @@ var _clear: Button
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("sk_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("sk_title"), str(args.get("back", "explore")), {"help": Shell.steps([Loc.t("sk_intro")])})
 	_load()
 	var hb := HBoxContainer.new()
 	hb.size_flags_vertical = Control.SIZE_EXPAND_FILL

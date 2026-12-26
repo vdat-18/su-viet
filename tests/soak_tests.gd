@@ -56,6 +56,7 @@ func _frames(n: int) -> void:
 
 ## Hit-stop budget, flash limit and shake cap (Fx), before any battle uses them.
 func _freeze_bank() -> void:
+	await _frames(5)  # the long first frame after loading would end the first freeze at once and use up the bank
 	for low: bool in [false, true]:
 		_save.set_v("low_fx", low)
 		_fx._stops.clear()
@@ -64,6 +65,7 @@ func _freeze_bank() -> void:
 		var t0 := Time.get_ticks_usec()
 		var last := t0
 		while last - t0 < 1000000:
+			_fx._frame_avg = 0.016  # a busy test machine must not switch the freezes off here
 			if calls < 10 and last - t0 >= calls * 100000:
 				calls += 1
 				_fx.hitstop(0.1)
@@ -76,17 +78,37 @@ func _freeze_bank() -> void:
 			last = now
 		# the timer ends on a frame, so each freeze may run one frame long
 		_check(calls == 10, "freeze bank: %d calls made" % calls)
-		_check(frozen > 0.1 and frozen <= 0.30 + 0.05, "freeze bank (low_fx %s): %.3f s frozen in one second" % [low, frozen])
+		_check(frozen > 0.1 and frozen <= 0.15 + 0.05, "freeze bank (low_fx %s): %.3f s frozen in one second" % [low, frozen])
 		var booked := 0.0
 		for s: Vector2 in _fx._stops:
 			booked += s.y
-		_check(booked <= 0.3001, "freeze bank: %.3f s booked" % booked)
+		_check(booked <= 0.1501, "freeze bank: %.3f s booked" % booked)
 		await create_timer(0.15, true, false, true).timeout
 		_check(is_equal_approx(Engine.time_scale, _fx.base_ts), "freeze bank: time_scale %f" % Engine.time_scale)
 	_save.set_v("low_fx", false)
+	# ordinary hits, kills and hurts never freeze; a finisher does, but not while frames are slow
+	_fx._stops.clear()
+	_fx._frame_avg = 0.016
+	for weak: float in [0.035, 0.05, 0.06]:
+		_fx.hitstop(weak)
+		_check(is_equal_approx(Engine.time_scale, _fx.base_ts), "an ordinary hit (%.3f) froze the picture" % weak)
+	_fx._frame_avg = 0.026
+	_fx.hitstop(0.25)
+	_check(is_equal_approx(Engine.time_scale, _fx.base_ts), "a freeze was made while frames were slow")
+	_fx._frame_avg = 0.016
+	_fx.hitstop(0.07)
+	_check(Engine.time_scale < _fx.base_ts * 0.5, "a finisher did not freeze the picture")
+	await create_timer(0.2, true, false, true).timeout
+	_check(is_equal_approx(Engine.time_scale, _fx.base_ts), "finisher: time_scale %f" % Engine.time_scale)
+	_fx._frame_avg = 0.016
+	for i in 40:
+		OS.delay_msec(35)
+		await process_frame
+	_check(_fx._frame_avg > 0.025, "slow frames not noticed: %.4f s" % _fx._frame_avg)
 	# overlapping: a leftover timer must not cut a newer slow motion short, and the speed always comes back
 	_fx._stops.clear()
-	_fx.hitstop(0.05)
+	_fx._frame_avg = 0.016
+	_fx.hitstop(0.08)
 	Engine.time_scale = _fx.base_ts  # what a screen change does
 	_fx.slowmo(0.4, 0.2)
 	_fx.hitstop(0.1)

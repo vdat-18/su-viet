@@ -8,6 +8,7 @@ extends Control
 ## era (era id), seed (int, tests), n (scenes in random mode).
 
 const AN := preload("res://src/core/anachron.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 
 var args: Dictionary = {}
 var mode := ""
@@ -27,19 +28,12 @@ var _body: VBoxContainer
 var _btns: Array[Button] = []
 var _status: Label
 var _next_btn: Button
+var _score_lbl: Label
 
 
 func _ready() -> void:
 	Sfx.music("story")
-	var content := UI.page(self, Loc.t("an_title"), str(args.get("back", "explore")))
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	content.add_child(sc)
-	_body = VBoxContainer.new()
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 12)
-	sc.add_child(_body)
+	_body = Shell.open(self, Loc.t("an_title"), str(args.get("back", "explore")), {"help": Shell.steps([Loc.t("an_intro")])})
 	var m := str(args.get("mode", ""))
 	var sd := int(args.get("seed", Time.get_ticks_usec()))
 	if m == "random":
@@ -73,31 +67,85 @@ func _text_btn(text: String, cb: Callable) -> Button:
 	return b
 
 
+## A column that scrolls when it must, with room for focus rings.
+func _column(into: Control, ratio := 1.0) -> VBoxContainer:
+	var sc := ScrollContainer.new()
+	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.size_flags_stretch_ratio = ratio
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.follow_focus = true
+	into.add_child(sc)
+	var room := MarginContainer.new()
+	room.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	room.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	for side: Array in [["left", 5], ["right", 7], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	sc.add_child(room)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S3)
+	room.add_child(vb)
+	return vb
+
+
+## The scene on its sheet at the left, the things in it at the right. Returns [left, right, foot of the sheet].
+func _two_columns() -> Array:
+	var row := HBoxContainer.new()
+	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	row.add_theme_constant_override("separation", UI.S4)
+	_body.add_child(row)
+	var sheet := VBoxContainer.new()
+	sheet.add_theme_constant_override("separation", UI.S3)
+	var card := UI.panel(sheet)
+	card.custom_minimum_size.x = clampf(get_viewport_rect().size.x * 0.36, 280.0, 480.0)
+	row.add_child(card)
+	var left := _column(sheet)
+	left.add_child(UI.rich(UI.kind_badge(str(scene["kind"])), UI.T_CAPTION))
+	left.add_child(UI.heading(Loc.pick(scene["title"]), UI.T_H2))
+	var foot := VBoxContainer.new()
+	foot.add_theme_constant_override("separation", UI.S2)
+	sheet.add_child(foot)
+	UI.enter(card)
+	return [left, _column(row), foot]
+
+
 # ---- home ----------------------------------------------------------------------------------------
 
 func _show_home() -> void:
 	_clear()
 	mode = ""
 	finished = false
-	_body.add_child(UI.label(Loc.t("an_intro"), 24, UI.INK))
 	if AN.scenes().is_empty():
-		_body.add_child(UI.label(Loc.t("an_empty"), 24, UI.RED))
+		Shell.intro(_body, {"steps": [Loc.t("an_empty")]})
 		return
-	var prog := Loc.t("an_progress") % [_done_map().size(), AN.scenes().size(),
+	var solved := _done_map().size()
+	var prog := Loc.t("an_progress") % [solved, AN.scenes().size(),
 		int(Save.get_v("an_best_streak", 0)), int(Save.get_v("an_best_random", 0))]
-	_body.add_child(UI.label(prog, 20, UI.INDIGO))
-	var b1 := UI.primary(_text_btn(Loc.t("an_mode_random"), func(): start_random(Time.get_ticks_usec(), 6)))
-	_body.add_child(b1)
-	_body.add_child(_text_btn(Loc.t("an_mode_era"), func(): _show_eras()))
-	_body.add_child(_text_btn(Loc.t("an_mode_streak"), func(): start_streak(Time.get_ticks_usec())))
-	_body.add_child(UI.label(Loc.t("an_note"), 18, Color(UI.INK, 0.7)))
-	b1.grab_focus()
+	var row := VBoxContainer.new()  # stands beside the rules
+	row.add_theme_constant_override("separation", UI.S3)
+	for m: Array in [["play", "an_mode_random", func(): start_random(Time.get_ticks_usec(), 6), ""],
+			["scroll", "an_mode_era", func(): _show_eras(), "gold"],
+			["replay", "an_mode_streak", func(): start_streak(Time.get_ticks_usec()), "jade"]]:
+		var b := UI.button_icon("" if UI.fs(UI.T_BODY) > 26 else m[0], Loc.t(m[1]), m[2], Vector2(300, 84 if m[3] == "" else 68))
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		if m[3] == "":
+			UI.primary(b)
+		else:
+			UI.tone(b, m[3])
+		row.add_child(b)
+	var well := UI.well(UI.heading(prog, UI.T_BODY, UI.INDIGO))
+	Shell.intro(_body, {"steps": Shell.steps([Loc.t("an_intro")]), "body": well, "extra": row, "note": Loc.t("an_note"),
+		"seal": "" if solved == 0 else ("best" if solved >= AN.scenes().size() else "done")})
 
 
 func _show_eras() -> void:
 	_clear()
 	mode = ""
-	_body.add_child(UI.label(Loc.t("an_pick_era"), 24, UI.INK))
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", UI.S3)
+	grid.add_theme_constant_override("v_separation", UI.S3)
 	var first: Button = null
 	for e in AN.eras():
 		var eid := str(e["id"])
@@ -109,11 +157,16 @@ func _show_eras() -> void:
 			if not _done_map().get(str(s["id"]), false):
 				done = false
 		var txt := Loc.pick(e["name"]) + ("  " + Loc.t("an_era_done") if done else "")
-		var b := _text_btn(txt, func(): start_era(eid, Time.get_ticks_usec()))
-		_body.add_child(b)
+		var b := UI.button_icon("check" if done else "scroll", txt, func(): start_era(eid, Time.get_ticks_usec()), Vector2(250, 72))
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		UI.tone(b, "jade" if done else "gold")
+		grid.add_child(b)
 		if first == null:
 			first = b
-	_body.add_child(_text_btn(Loc.t("an_home"), func(): _show_home()))
+	Shell.intro(_body, {"lead": Loc.t("an_pick_era"), "steps": Shell.steps([Loc.t("an_intro")]), "extra": grid, "wide": true,
+		"aside": UI.quiet(_text_btn(Loc.t("an_home"), func(): _show_home()))})
 	if first:
 		first.grab_focus()
 
@@ -152,21 +205,17 @@ func _begin() -> void:
 	answered = false
 	if scene_ids.is_empty():
 		_clear()
-		_body.add_child(UI.label(Loc.t("an_empty"), 26, UI.INK))
+		Shell.intro(_body, {"steps": [Loc.t("an_empty")]})
 		return
 	_show_scene()
 
 
+## Header readouts: the score, and the scene or the streak.
 func _head() -> void:
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 20)
-	_body.add_child(head)
-	var left := Loc.t("an_scene_n") % [idx + 1, scene_ids.size()] if mode != "streak" else Loc.t("an_streak_n") % [streak, score]
-	var l1 := UI.label(left, 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
-	l1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(l1)
-	if mode != "streak":
-		head.add_child(UI.label(Loc.t("an_score_n") % score, 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT, false))
+	_score_lbl = Shell.stat(_body, "score", "coin")
+	_score_lbl.text = Loc.t("an_score_n") % score
+	var at := Loc.t("an_scene_n") % [idx + 1, scene_ids.size()] if mode != "streak" else (Loc.t("an_streak_n") % [streak, score]).get_slice(" · ", 0)
+	Shell.stat(_body, "scene", "scroll").text = at
 
 
 func _show_scene() -> void:
@@ -176,30 +225,34 @@ func _show_scene() -> void:
 	scene = AN.scene_by_id(str(scene_ids[idx]))
 	order = AN.item_order(scene, _seed + idx * 7919)
 	_head()
-	_body.add_child(UI.rich(UI.kind_badge(str(scene["kind"])), 20))
-	_body.add_child(UI.label(Loc.pick(scene["title"]), 30, UI.RED))
-	var d := UI.label(Loc.pick(scene["desc"]), 21, UI.INK)
-	_body.add_child(d)
+	var cols := _two_columns()
+	var left: VBoxContainer = cols[0]
+	left.add_child(UI.label(Loc.pick(scene["desc"]), UI.T_BODY, UI.INK))
 	if Loc.bilingual:
-		_body.add_child(UI.label(Loc.pick(scene["desc"], Loc.other()), 18, Color(UI.INK, 0.65)))
-	_body.add_child(UI.label(Loc.t("an_find") % AN.bad_count(scene), 20, Color(UI.INK, 0.85)))
+		left.add_child(UI.label(Loc.pick(scene["desc"], Loc.other()), UI.T_CAPTION, UI.INK_SOFT))
+	var find := UI.heading(Loc.t("an_find") % AN.bad_count(scene), UI.T_CAPTION, UI.INDIGO)
+	left.add_child(UI.card(find, "gold"))
 	var grid := GridContainer.new()
 	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 10)
-	grid.add_theme_constant_override("v_separation", 10)
+	grid.add_theme_constant_override("h_separation", UI.S3)
+	grid.add_theme_constant_override("v_separation", UI.S3)
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_child(grid)
+	grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	(cols[1] as VBoxContainer).add_child(grid)
 	for pos in order.size():
 		var p: int = pos
 		var b := _text_btn("", func(): toggle(p))
+		b.custom_minimum_size.y = 72
+		b.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		grid.add_child(b)
 		_btns.append(b)
 		_refresh_btn(p)
-	_status = UI.label(Loc.t("an_selected") % 0, 20, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER)
-	_body.add_child(_status)
-	var sb := UI.primary(UI.button(Loc.t("an_submit"), func(): submit(), Vector2(300, 64)))
-	sb.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_body.add_child(sb)
+	var foot: VBoxContainer = cols[2]
+	_status = UI.heading(Loc.t("an_selected") % 0, UI.T_BODY, UI.INDIGO)
+	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	foot.add_child(_status)
+	foot.add_child(UI.primary(UI.button_icon("search", Loc.t("an_submit"), func(): submit(), Vector2(0, 68))))
 	if not _btns.is_empty():
 		_btns[0].grab_focus()
 
@@ -207,8 +260,8 @@ func _show_scene() -> void:
 func _refresh_btn(pos: int) -> void:
 	var item: Dictionary = scene["items"][order[pos]]
 	var on: bool = picked.has(int(order[pos]))
-	_btns[pos].text = "%d. %s %s" % [pos + 1, "[x]" if on else "[ ]", Loc.pick(item["text"])]
-	_btns[pos].modulate = Color(1.0, 0.85, 0.35) if on else Color.WHITE
+	_btns[pos].text = "%d. %s" % [pos + 1, Loc.pick(item["text"])]
+	UI.selected(_btns[pos], on)
 
 
 ## Toggle the item shown at display position pos. Returns the new state (true = selected).
@@ -223,6 +276,7 @@ func toggle(pos: int) -> bool:
 	_refresh_btn(pos)
 	if _status:
 		_status.text = Loc.t("an_selected") % picked.size()
+		_status.add_theme_color_override("font_color", UI.INDIGO)
 	return picked.has(i)
 
 
@@ -233,6 +287,7 @@ func submit() -> Dictionary:
 	if picked.is_empty():
 		if _status:
 			_status.text = Loc.t("an_need_pick")
+			_status.add_theme_color_override("font_color", UI.RED)
 		return {}
 	answered = true
 	var r := AN.grade(scene, picked.keys())
@@ -254,10 +309,22 @@ func submit() -> Dictionary:
 func _show_card(r: Dictionary) -> void:
 	_clear()
 	_head()
-	_body.add_child(UI.label(Loc.pick(scene["title"]), 26, UI.RED))
+	if int(r["points"]) > 0:
+		Shell.bump(_score_lbl)
 	var ok: bool = r["perfect"]
-	_body.add_child(UI.label(Loc.t("an_perfect") if ok else Loc.t("an_not_perfect"), 24, UI.GREEN if ok else UI.RED))
-	_body.add_child(UI.label(Loc.t("an_summary") % [r["hits"], r["wrong"], r["missed"], r["points"]], 20, UI.INDIGO))
+	var cols := _two_columns()
+	var left: VBoxContainer = cols[0]
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override("separation", UI.S3)
+	var sign := UI.mark("ok" if ok else "bad", 40.0)
+	sign.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(sign)
+	var verdict := UI.heading(Loc.t("an_perfect") if ok else Loc.t("an_not_perfect"), UI.T_H3, UI.GREEN if ok else UI.RED)
+	verdict.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(verdict)
+	left.add_child(line)
+	left.add_child(UI.card(UI.label(Loc.t("an_summary") % [r["hits"], r["wrong"], r["missed"], r["points"]], UI.T_BODY, UI.INDIGO), "jade" if ok else ""))
+	left.add_child(UI.label(Loc.pick(scene["desc"]), UI.T_CAPTION, UI.INK_SOFT))
 	# anachronisms first, then the items that fit
 	var rows: Array = []
 	for i in (scene["items"] as Array).size():
@@ -271,23 +338,31 @@ func _show_card(r: Dictionary) -> void:
 		var bad: bool = item["bad"]
 		var vb := VBoxContainer.new()
 		vb.add_theme_constant_override("separation", 4)
-		var tag := Loc.t("an_tag_bad") if bad else Loc.t("an_tag_ok")
 		var tapped: bool = picked.has(i)
 		var who := Loc.t("an_you") if tapped else Loc.t("an_you_not")
 		var right := (bad and tapped) or (not bad and not tapped)
-		vb.add_child(UI.label("%s: %s  (%s)" % [tag, Loc.pick(item["text"]), who], 21, UI.RED if bad else UI.GREEN))
-		vb.add_child(UI.label(Loc.pick(item["why"]), 20, UI.INK if right else UI.GOLD_TEXT))
+		var top := HFlowContainer.new()
+		top.add_theme_constant_override("h_separation", UI.S3)
+		top.add_child(UI.badge(Loc.t("an_tag_bad") if bad else Loc.t("an_tag_ok"), "red" if bad else "green"))
+		top.add_child(UI.label("(%s)" % who, UI.T_CAPTION, UI.INK_SOFT if right else UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false))
+		vb.add_child(top)
+		vb.add_child(UI.heading(Loc.pick(item["text"]), UI.T_BODY, UI.INK))
+		vb.add_child(UI.label(Loc.pick(item["why"]), UI.T_CAPTION, UI.INK))
 		if Loc.bilingual:
-			vb.add_child(UI.label(Loc.pick(item["why"], Loc.other()), 17, Color(UI.INK, 0.65)))
-		var pn := UI.panel(vb)
-		pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		_body.add_child(pn)
+			vb.add_child(UI.label(Loc.pick(item["why"], Loc.other()), UI.T_MICRO, UI.INK_SOFT))
+		vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", UI.S3)
+		var m := UI.mark("ok" if right else "bad", 32.0)
+		m.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		row.add_child(m)
+		row.add_child(vb)
+		(cols[1] as VBoxContainer).add_child(UI.card(row, "gold" if bad else ""))
 	var stop := mode == "streak" and not ok
 	var last := idx >= scene_ids.size() - 1
 	var txt := Loc.t("an_finish") if (last or stop) else Loc.t("an_next")
-	_next_btn = UI.primary(UI.button(txt, advance, Vector2(300, 64)))
-	_next_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_body.add_child(_next_btn)
+	_next_btn = UI.primary(UI.button_icon("next", txt, advance, Vector2(0, 68)))
+	(cols[2] as VBoxContainer).add_child(_next_btn)
 	_next_btn.grab_focus()
 
 
@@ -318,29 +393,20 @@ func _show_results() -> void:
 	Save.set_v("an_runs", int(Save.get_v("an_runs", 0)) + 1)
 	Save.save()
 	_clear()
-	Sfx.play("win" if perfect_count * 2 >= maxi(1, idx + (0 if mode == "streak" else 1)) else "lose")
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 10)
+	var won := perfect_count * 2 >= maxi(1, idx + (0 if mode == "streak" else 1))
+	Sfx.play("win" if won else "lose")
 	var head := ""
 	match mode:
 		"streak": head = Loc.t("an_result_streak") % [streak, score]
 		"era": head = Loc.t("an_result_era") % score
 		_: head = Loc.t("an_result_random") % [perfect_count, scene_ids.size(), score]
-	vb.add_child(UI.label(head, 32, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	if new_best:
-		vb.add_child(UI.label(Loc.t("an_new_best"), 24, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("an_closing"), 20, UI.INK))
-	var pn := UI.panel(vb)
-	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_child(pn)
-	var hb := HBoxContainer.new()
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 12)
-	_body.add_child(hb)
-	var again := UI.primary(UI.button(Loc.t("an_again"), func(): _restart(), Vector2(240, 60)))
-	hb.add_child(again)
-	hb.add_child(UI.button(Loc.t("an_home"), func(): _show_home(), Vector2(240, 60)))
-	again.grab_focus()
+	var spec := {"won": won, "head": head.get_slice(" · ", 0), "score": score, "score_fmt": Loc.t("an_score_n"), "new_best": new_best,
+		"best": Loc.t("an_new_best") if new_best else "", "learn": [Loc.t("an_closing")],
+		"buttons": [[Loc.t("an_home"), func(): _show_home(), "quiet"], [Loc.t("an_again"), func(): _restart(), "primary", "Again"]]}
+	if mode == "random":
+		spec["stars"] = perfect_count
+		spec["stars_total"] = scene_ids.size()
+	Shell.finish(_body, spec)
 
 
 func _restart() -> void:

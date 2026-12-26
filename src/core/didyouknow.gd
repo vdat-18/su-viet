@@ -13,6 +13,11 @@ const HISTORY := 10
 const MIN_LEN := 30
 
 static var _recent: Array = []
+static var _stop: RegEx
+static var _all: Array = []       # every tip of the deck, never changed
+static var _left: Array = []      # cards still to cut
+static var _deck: Dictionary = {}
+static var _deck_size := -1
 
 
 static func _d(d: Variant, lang: String) -> String:
@@ -27,26 +32,31 @@ static func sentences(s: String) -> Array:
 	var out: Array = []
 	s = s.strip_edges()
 	var start := 0
-	var i := 0
-	while i < s.length() - 2:
-		var c := s[i]
-		if (c == "." or c == "?" or c == "!") and s[i + 1] == " ":
-			var nx := s[i + 2]
-			if nx != nx.to_lower():
-				out.append(s.substr(start, i + 1 - start).strip_edges())
-				start = i + 2
-		i += 1
+	if _stop == null:
+		_stop = RegEx.create_from_string("[.?!] ")
+	for m in _stop.search_all(s):   # letter by letter in script this held up the results screen for half a second on the web
+		var next := m.get_end()
+		if next < s.length() and s[next] != s[next].to_lower():
+			out.append(s.substr(start, next - 1 - start).strip_edges())
+			start = next
 	var tail := s.substr(start).strip_edges()
 	if tail != "":
 		out.append(tail)
 	return out
 
 
-## One tip, or {} if there is nothing to show.
-static func random_tip(rng: RandomNumberGenerator = null) -> Dictionary:
-	var all: Array = []
-	var seen: Array = []
-	for id in Data.codex:
+## Cut the cards into tips, for at most about `budget_ms` a call; true when all are done. Done once per session: run.gd
+## does it bit by bit at the end of a battle, so that the results screen does not wait for it.
+static func prepare(budget_ms: float = INF) -> bool:
+	if not is_same(_deck, Data.codex) or _deck_size != Data.codex.size():
+		_deck = Data.codex
+		_deck_size = _deck.size()
+		_all = []
+		_left = _deck.keys()
+		_left.reverse()   # taken from the end
+	var t0 := Time.get_ticks_usec()
+	while not _left.is_empty() and Time.get_ticks_usec() - t0 < budget_ms * 1000.0:
+		var id: Variant = _left.pop_back()
 		var card: Dictionary = Data.codex[id]
 		var vi := sentences(_d(card.get("body", ""), "vi"))
 		var en := sentences(_d(card.get("body", ""), "en"))
@@ -61,9 +71,19 @@ static func random_tip(rng: RandomNumberGenerator = null) -> Dictionary:
 				continue
 			var t := {"text": {"vi": v, "en": e}, "source": str(card["source"]), "episode": str(card.get("episode", "")),
 					"kind": str(card.get("kind", "true")), "card": str(id), "key": "%s#%d" % [id, k]}
-			all.append(t)
-			if Save.has_codex(str(id)):
-				seen.append(t)
+			_all.append(t)
+	return _left.is_empty()
+
+
+## One tip, or {} if there is nothing to show.
+static func random_tip(rng: RandomNumberGenerator = null) -> Dictionary:
+	prepare()
+	var all := _all
+	var own := {}   # card -> unlocked
+	for t: Dictionary in all:
+		if not own.has(t["card"]):
+			own[t["card"]] = Save.has_codex(t["card"])
+	var seen: Array = all.filter(func(t): return own[t["card"]])
 	var pools: Array = [seen, all]
 	for pool in pools:
 		var fresh: Array = pool.filter(func(t): return not _recent.has(t["key"]))

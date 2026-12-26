@@ -159,12 +159,12 @@ func draw_world(c: Node2D) -> void:
 		else:
 			DrawKit.circle_line(c, p, CAP_R, Color(UI.PAPER, 0.35 + 0.3 * pulse), 4.0, 48)
 			if float(cap[i]) > 0.0:
-				c.draw_arc(p, CAP_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * float(cap[i]) / CAP_TIME, 40, UI.GREEN, 8.0)
+				DrawKit.arc(c, p, CAP_R - 12.0, -PI * 0.5, -PI * 0.5 + TAU * float(cap[i]) / CAP_TIME, 40, UI.GREEN, 8.0)
 		# logs laid across the road
 		for k in 3:
 			var y := -30.0 + k * 22.0
-			c.draw_line(p + Vector2(-26, y), p + Vector2(26, y + 6), INK, 12.0)
-			c.draw_line(p + Vector2(-26, y), p + Vector2(26, y + 6), Color("8a5a30"), 7.0)
+			DrawKit.line(c, p + Vector2(-26, y), p + Vector2(26, y + 6), INK, 12.0)
+			DrawKit.line(c, p + Vector2(-26, y), p + Vector2(26, y + 6), Color("8a5a30"), 7.0)
 		var f: Font = UI.FONT_STRONG
 		var title := _s("d4_name_w" if i == 0 else "d4_name_e")
 		var at := p + Vector2(-150, 78)
@@ -172,7 +172,7 @@ func draw_world(c: Node2D) -> void:
 		c.draw_string(f, at, title, HORIZONTAL_ALIGNMENT_CENTER, 300.0, 22, UI.GOLD if on else UI.PAPER)
 
 
-func draw_overlay(o: Node2D) -> void:
+func draw_near(o: Node2D) -> void:
 	if pts.is_empty() or run.player == null:
 		return
 	var g := bot_goal()
@@ -184,5 +184,5 @@ func draw_overlay(o: Node2D) -> void:
 		var dir: Vector2 = (g - pp).normalized()
 		var b: Vector2 = pp + dir * 78.0
 		var tri := PackedVector2Array([b + dir * 22.0, b + dir.orthogonal() * 13.0, b - dir.orthogonal() * 13.0])
-		o.draw_colored_polygon(tri, Color(UI.GOLD, 0.9))
-		o.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), INK, 2.5)
+		DrawKit.poly(o, tri, Color(UI.GOLD, 0.9))
+		DrawKit.pline(o, PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), INK, 2.5)

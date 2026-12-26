@@ -8,6 +8,7 @@ extends Control
 ## Playback speed is deliberately absent: AudioStreamPlayer.pitch_scale would change the voice's pitch.
 ## Listening never marks an episode done and never unlocks anything.
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const Platform := preload("res://src/core/platform.gd")
 const ST := preload("res://src/ui/story.gd")
 const VO_DIR := "res://assets/audio/vo/"
@@ -180,7 +181,7 @@ func _show_picker() -> void:
 	in_player = false
 	playing = false
 	_clear()
-	var content := UI.page(self, Loc.t("ls_title"), _back)
+	var content := Shell.open(self, Loc.t("ls_title"), _back, {"help": Shell.steps([Loc.t("ls_intro")]), "keys": Loc.t("ls_keys")})
 	content.add_child(UI.label(Loc.t("ls_intro"), 22, UI.INK))
 	if entries.is_empty():
 		content.add_child(UI.label(Loc.t("ls_empty"), 24, UI.INK))
@@ -232,7 +233,7 @@ func _entry_card(k: int) -> Control:
 		tag = Loc.t("ls_voiced")
 	else:
 		tag = Loc.t("ls_text_only")
-	vb.add_child(UI.label(tag, 16, Color(UI.INK, 0.75)))
+	vb.add_child(UI.label(tag, 16, UI.INK_SOFT))
 	var b := UI.button(Loc.t("locked") if locked else Loc.t("ls_listen"), func(): play_entry(k), Vector2(120, 56))
 	b.disabled = locked
 	if locked:
@@ -331,7 +332,7 @@ func _build_player() -> void:
 	_text_l = UI.rich("", 23)
 	_text_l.custom_minimum_size = Vector2(500, 84)
 	cv.add_child(_text_l)
-	_count_l = UI.label("", 18, Color(UI.INK, 0.8), HORIZONTAL_ALIGNMENT_RIGHT, false)
+	_count_l = UI.label("", 18, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_RIGHT, false)
 	_count_l.size_flags_vertical = Control.SIZE_SHRINK_END
 	ch.add_child(_count_l)
 	_bar = ProgressBar.new()

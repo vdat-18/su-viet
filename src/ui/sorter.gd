@@ -3,11 +3,14 @@ extends Control
 ## a bin: real history / legend or disputed / fiction made for the game. Then the card's own reason and
 ## source are shown. Keys 1, 2, 3 choose a bin, Enter or Space goes on. Wrong cards put a related quiz
 ## question on the review list (SRS.record, the same call quiz_panel.gd and review.gd use).
+## Header, feedback card and end card come from game_shell.gd.
 ## Args: back (scene to return to, default "menu"), seed (int, for tests), n (cards, default 10).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const SG := preload("res://src/core/sorter_gen.gd")
 const SRS := preload("res://src/core/srs.gd")
 const WHY_CARD := "c17_contrast"   # existing codex card that shows why the label matters
+const LOOK := {"true": ["jade", "scroll"], "legend": ["gold", "lantern"], "fiction": ["indigo", "kite"]}  # bin -> tone, icon
 
 var args: Dictionary = {}
 var cards: Array = []
@@ -19,19 +22,18 @@ var answered := false
 var finished := false
 var missed: Array = []        # cards answered wrongly
 var review_ids: Array = []    # quiz ids put on the review list
-var _content: VBoxContainer
 var _body: VBoxContainer
+var _card_lbl: Label
+var _streak_lbl: Label
 var _bins: Array[Button] = []
 var _next_btn: Button
 
 
 func _ready() -> void:
 	Sfx.music("story")
-	_content = UI.page(self, Loc.t("so_title"), str(args.get("back", "menu")))
-	_body = VBoxContainer.new()
-	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 12)
-	_content.add_child(_body)
+	_body = Shell.open(self, Loc.t("so_title"), str(args.get("back", "menu")), {"help": Shell.steps([Loc.t("so_intro")])})
+	_card_lbl = Shell.stat(_body, "card", "scroll")
+	_streak_lbl = Shell.stat(_body, "streak", "star")
 	start(int(args.get("seed", Time.get_ticks_usec())), int(args.get("n", 10)))
 
 
@@ -48,7 +50,7 @@ func start(seed_value: int, n: int = 10) -> void:
 	review_ids.clear()
 	if cards.is_empty():
 		_clear()
-		_body.add_child(UI.label(Loc.t("so_empty"), 26, UI.INK))
+		Shell.intro(_body, {"lead": Loc.t("so_title"), "steps": [Loc.t("so_empty")]})
 		return
 	_show_card()
 
@@ -65,45 +67,85 @@ func _kind_name(kind: String) -> String:
 	return Loc.t("kind_" + kind)
 
 
+func _hud() -> void:
+	_card_lbl.text = Loc.t("so_card") % [idx + 1, cards.size()]
+	_streak_lbl.text = Loc.t("so_streak") % streak
+
+
+## The lesson's own illustration on a paper mat; null when there is none.
+func _print_of(ep_id: String) -> Control:
+	var tex := Fx.tex(str(Data.episode(ep_id).get("art", {}).get("card", "")))
+	if tex == null:
+		return null
+	var pic := TextureRect.new()
+	pic.texture = tex
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	pic.custom_minimum_size = Vector2(378, 252)
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mat := PanelContainer.new()
+	mat.add_theme_stylebox_override("panel", UI.box(UI.PAPER_LIGHT, UI.INK, 4, 3, 7))
+	mat.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	mat.add_child(pic)
+	return mat
+
+
 func _show_card() -> void:
 	_clear()
 	answered = false
+	_hud()
 	var c: Dictionary = cards[idx]
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 20)
-	_body.add_child(head)
-	var l1 := UI.label(Loc.t("so_card") % [idx + 1, cards.size()], 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
-	l1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(l1)
-	head.add_child(UI.label(Loc.t("so_streak") % streak, 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT, false))
-	_body.add_child(UI.label(Loc.t("so_intro"), 20, Color(UI.INK, 0.8)))
+	var room := get_viewport_rect().size
+	var low := room.y < 600.0
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 10)
-	var t := UI.label(Loc.pick(c["title"]), 38, UI.RED, HORIZONTAL_ALIGNMENT_CENTER)
-	t.custom_minimum_size = Vector2(760, 0)
-	vb.add_child(t)
+	vb.add_theme_constant_override("separation", UI.S2 if low else UI.S3)
+	vb.alignment = BoxContainer.ALIGNMENT_CENTER
+	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var coins := UI.pips(idx, cards.size(), 18)
+	coins.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	vb.add_child(coins)
+	vb.add_child(UI.heading(Loc.pick(c["title"]), UI.T_H2 if low else UI.T_H1, UI.RED))
 	if Loc.bilingual:
-		var t2 := UI.label(Loc.pick(c["title"], Loc.other()), 22, Color(UI.INK, 0.65), HORIZONTAL_ALIGNMENT_CENTER)
-		t2.custom_minimum_size = Vector2(760, 0)
-		vb.add_child(t2)
-	var f := UI.label(Loc.t("so_from") % [Loc.pick(c["year"]), Loc.pick(c["ep_title"])], 19, Color(UI.INK, 0.7), HORIZONTAL_ALIGNMENT_CENTER)
-	f.custom_minimum_size = Vector2(760, 0)
-	vb.add_child(f)
-	var pn := UI.panel(vb)
-	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_child(pn)
+		vb.add_child(UI.label(Loc.pick(c["title"], Loc.other()), UI.T_BODY, UI.INK_SOFT))
+	vb.add_child(UI.label(Loc.t("so_from") % [Loc.pick(c["year"]), Loc.pick(c["ep_title"])], UI.T_CAPTION, UI.INK_SOFT))
+	for l in vb.get_children():
+		if l is Label:
+			(l as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 14)
-	_body.add_child(row)
+	row.add_theme_constant_override("separation", UI.S5)
+	var pic := _print_of(str(c["ep"])) if not low else null
+	if pic != null:
+		row.add_child(pic)
+	row.add_child(vb)
+	var inset := MarginContainer.new()
+	for side: String in ["left", "right", "top", "bottom"]:
+		inset.add_theme_constant_override("margin_" + side, 2 if low else 10)
+	inset.add_child(row)
+	var sheet := UI.panel(inset)
+	sheet.custom_minimum_size.x = minf(1040.0, room.x - 80.0)
+	var cc := CenterContainer.new()
+	cc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	cc.add_child(sheet)
+	_body.add_child(cc)
+	var ask := UI.label(Loc.t("so_intro"), UI.T_CAPTION if low else UI.T_BODY, UI.INK, HORIZONTAL_ALIGNMENT_CENTER)
+	ask.custom_minimum_size.x = minf(860.0, room.x - 80.0)  # two even lines
+	ask.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_body.add_child(ask)
+	var bins := HBoxContainer.new()
+	bins.add_theme_constant_override("separation", UI.S4)
+	_body.add_child(bins)
 	for i in SG.KINDS.size():
 		var kind: String = SG.KINDS[i]
-		var b := UI.button("%d. %s" % [i + 1, _kind_name(kind)], func(): choose(kind), Vector2(0, 96))
+		var b := UI.button_icon(LOOK[kind][1], "%d. %s" % [i + 1, _kind_name(kind)], func(): choose(kind), Vector2(120, 64 if low else 124))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		row.add_child(b)
+		b.add_theme_font_size_override("font_size", UI.fs(UI.T_CAPTION if low else UI.T_H3))
+		UI.tone(b, LOOK[kind][0])
+		bins.add_child(b)
 		_bins.append(b)
 	if not _bins.is_empty():
 		_bins[0].grab_focus()
+	UI.enter(sheet)
 
 
 ## Player picks a bin (kind = "true" | "legend" | "fiction"). Returns true when correct. Ignored when
@@ -127,58 +169,49 @@ func choose(kind: String) -> bool:
 			if not review_ids.has(str(q)):
 				review_ids.append(str(q))
 		Sfx.play("bad")
-	_show_feedback(c, kind, ok)
+	_show_feedback(c, ok)
+	_hud()
+	if ok:
+		Shell.bump(_streak_lbl)
 	return ok
 
 
-func _show_feedback(c: Dictionary, picked: String, ok: bool) -> void:
+func _show_feedback(c: Dictionary, ok: bool) -> void:
 	_clear()
-	var head := HBoxContainer.new()
-	_body.add_child(head)
-	var l1 := UI.label(Loc.t("so_card") % [idx + 1, cards.size()], 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
-	l1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(l1)
-	head.add_child(UI.label(Loc.t("so_streak") % streak, 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT, false))
+	var kind := str(c["kind"])
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 10)
-	var res := UI.label(Loc.t("so_right") if ok else Loc.t("so_wrong") % _kind_name(str(c["kind"])), 30, UI.GREEN if ok else UI.RED, HORIZONTAL_ALIGNMENT_CENTER)
-	res.custom_minimum_size = Vector2(760, 0)
-	vb.add_child(res)
-	vb.add_child(UI.rich(UI.kind_badge(str(c["kind"])), 22))
-	var ttl := UI.label(Loc.pick(c["title"]), 26, UI.INK)
-	ttl.custom_minimum_size = Vector2(760, 0)
-	vb.add_child(ttl)
-	var why := UI.label(Loc.t("so_reason") % Loc.pick(c["reason"]), 22, UI.INK)
-	why.custom_minimum_size = Vector2(760, 0)
-	vb.add_child(why)
+	vb.add_theme_constant_override("separation", UI.S3)
+	var top := VBoxContainer.new()
+	top.add_theme_constant_override("separation", UI.S1)
+	top.add_child(UI.rich("[b]" + UI.kind_badge(kind) + "[/b]", UI.T_BODY))
+	top.add_child(UI.heading(Loc.pick(c["title"]), UI.T_H2, UI.INK))
+	vb.add_child(UI.card(top, LOOK[kind][0]))
+	vb.add_child(UI.label(Loc.t("so_reason") % Loc.pick(c["reason"]), UI.T_BODY))
 	if Loc.bilingual:
-		var why2 := UI.label(Loc.pick(c["reason"], Loc.other()), 19, Color(UI.INK, 0.65))
-		why2.custom_minimum_size = Vector2(760, 0)
-		vb.add_child(why2)
+		vb.add_child(UI.label(Loc.pick(c["reason"], Loc.other()), UI.T_CAPTION, UI.INK_SOFT))
 	if str(c["src"]) != "":
-		var src := UI.label(Loc.t("so_source") % str(c["src"]), 18, Color(UI.INK, 0.7))
-		src.custom_minimum_size = Vector2(760, 0)
-		vb.add_child(src)
-	var full := UI.label(Loc.pick(c["body"]), 20, UI.INK)
-	full.custom_minimum_size = Vector2(760, 0)
+		vb.add_child(UI.well(UI.label(Loc.t("so_source") % str(c["src"]), UI.T_CAPTION)))
+	var full := UI.label(Loc.pick(c["body"]), UI.T_BODY)
 	full.visible = false
-	var more := UI.button(Loc.t("so_more"), func(): pass, Vector2(260, 46))
+	var more := UI.quiet(UI.button_icon("book", Loc.t("so_more"), func(): pass, Vector2(260, 56)))
+	more.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	more.pressed.connect(func():
 		full.visible = true
-		more.visible = false)
+		more.visible = false
+		if _next_btn != null:
+			_next_btn.grab_focus())
 	vb.add_child(more)
 	vb.add_child(full)
-	var pn := UI.panel(vb)
-	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	sc.add_child(pn)
-	_body.add_child(sc)
 	var last := idx >= cards.size() - 1
-	_next_btn = UI.primary(UI.button(Loc.t("so_finish") if last else Loc.t("so_next"), advance, Vector2(320, 64)))
-	_next_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_body.add_child(_next_btn)
+	var card := Shell.finish(_body, {"won": false, "body": vb,  # the seal and the green head are for the end of the round
+		"head": Loc.t("so_right") if ok else Loc.t("so_wrong") % _kind_name(kind),
+		"buttons": [[Loc.t("so_finish") if last else Loc.t("so_next"), advance, "primary", "Next"]]})
+	var head := card.find_child("ShellHead", true, false)
+	head.add_child(UI.mark("ok" if ok else "bad", 36.0))
+	head.move_child(head.get_child(-1), 0)
+	if ok:
+		(head.find_children("*", "Label", true, false)[0] as Label).add_theme_color_override("font_color", UI.GREEN)
+	_next_btn = card.find_child("Next", true, false)
 	_next_btn.grab_focus()
 
 
@@ -199,47 +232,29 @@ func _show_results() -> void:
 	if not review_ids.is_empty():
 		Save.save()
 	_clear()
-	Sfx.play("win" if right * 2 >= cards.size() else "lose")
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 10)
-	vb.add_child(UI.label(Loc.t("so_done") % [right, cards.size()], 34, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("so_best") % best, 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
+	var won := right * 2 >= cards.size()
+	Sfx.play("win" if won else "lose")
+	var stats: Array = [Loc.t("so_best") % best]
+	var learn: Array = []
+	var note := ""
 	if missed.is_empty():
-		vb.add_child(UI.label(Loc.t("so_all_right"), 22, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
+		stats.append(Loc.t("so_all_right"))
 	else:
-		vb.add_child(UI.label(Loc.t("so_missed"), 22, UI.INDIGO))
 		for c in missed:
-			var r := UI.label(Loc.t("so_missed_row") % [Loc.pick(c["title"]), _kind_name(str(c["kind"]))], 19, UI.INK)
-			r.custom_minimum_size = Vector2(760, 0)
-			vb.add_child(r)
-		var rv := Loc.t("so_review_added") % review_ids.size() if not review_ids.is_empty() else Loc.t("so_review_none")
-		var rl := UI.label(rv, 19, UI.GREEN)
-		rl.custom_minimum_size = Vector2(760, 0)
-		vb.add_child(rl)
-	vb.add_child(UI.label(Loc.t("so_why_title"), 24, UI.INDIGO))
-	var w1 := UI.label(Loc.t("so_why_1"), 20, UI.INK)
-	w1.custom_minimum_size = Vector2(760, 0)
-	vb.add_child(w1)
+			learn.append(Loc.t("so_missed_row") % [Loc.pick(c["title"]), _kind_name(str(c["kind"]))])
+		note = Loc.t("so_review_added") % review_ids.size() if not review_ids.is_empty() else Loc.t("so_review_none")
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S2)
+	vb.add_child(UI.heading(Loc.t("so_why_title"), UI.T_H3, UI.INDIGO))
+	vb.add_child(UI.label(Loc.t("so_why_1"), UI.T_BODY))
 	if Data.codex.has(WHY_CARD):
 		var wc: Dictionary = Data.codex[WHY_CARD]
-		var w2 := UI.label(Loc.t("so_why_ex") % [Loc.pick(wc["title"]), Loc.pick(wc["body"])], 20, UI.INK)
-		w2.custom_minimum_size = Vector2(760, 0)
-		vb.add_child(w2)
-	var pn := UI.panel(vb)
-	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	sc.add_child(pn)
-	_body.add_child(sc)
-	var hb := HBoxContainer.new()
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 12)
-	_body.add_child(hb)
-	var again := UI.primary(UI.button(Loc.t("so_again"), func(): Fx.goto("sorter", args), Vector2(240, 60)))
-	hb.add_child(again)
-	hb.add_child(UI.button(Loc.t("so_codex"), func(): Fx.goto("codex", {"back": "sorter"}), Vector2(240, 60)))
-	again.grab_focus()
+		vb.add_child(UI.label(Loc.t("so_why_ex") % [Loc.pick(wc["title"]), Loc.pick(wc["body"])], UI.T_CAPTION))
+	Shell.finish(_body, {"won": won, "seal": Shell.tier(won, false, right, cards.size()),
+		"head": Loc.t("so_done") % [right, cards.size()], "score": right, "score_fmt": "%d/" + str(cards.size()),
+		"stats": stats, "learn_title": Loc.t("so_missed"), "learn": learn, "body": UI.card(vb, "indigo"), "note": note,
+		"buttons": [[Loc.t("so_codex"), func(): Fx.goto("codex", {"back": "sorter"}), ""],
+			[Loc.t("so_again"), func(): Fx.goto("sorter", args), "primary", "Again"]]})
 
 
 func _unhandled_key_input(e: InputEvent) -> void:

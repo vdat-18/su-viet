@@ -5,6 +5,7 @@ extends RefCounted
 
 const ACCESS := preload("res://src/core/access.gd")
 const SAVER := preload("res://src/core/data_saver.gd")
+const THUMBS := preload("res://src/ui/thumbs.gd")  # the pictures are cut from these small copies
 
 const PORTRAIT := Vector2(-1, -1)  # focus value: full width, from 5% down (heads stay whole)
 const WHOLE := Vector2(-2, -2)     # focus value: the whole scene
@@ -31,7 +32,6 @@ const TONE_ICONS := {"jade": "book", "red": "drum", "indigo": "map"}
 const FACES := {"jade": UI.WASH_JADE, "red": UI.WASH_RED, "indigo": UI.WASH_INDIGO}
 const RULES := {"jade": UI.JADE, "red": UI.RED, "indigo": UI.INDIGO}
 
-const SRC_W := 512        # pictures are cut from a thumbnail this wide
 const CROP_W := 0.62      # share of a scene's width shown on a card
 const COIN := 18.0
 const FADE := 0.12
@@ -54,18 +54,15 @@ static func art_tex(name: String, w: int, h: int, focus: Vector2 = WHOLE) -> Tex
 	var key := _art_key(name, w, h, focus)
 	if _art.has(key):
 		return _art[key]
-	var src: Texture2D = Fx.tex_thumb(name, SRC_W)
-	if src == null:
-		return null
-	var img := src.get_image()
-	if img == null or img.is_empty():
-		return null
-	if img.is_compressed() and img.decompress() != OK:
+	var fine := minf(k, maxf(DisplayServer.window_get_size().y / 720.0, 1.0))  # no finer than the screen shows
+	var img: Image = THUMBS.image(name, ceili(w * fine / (1.0 if focus.x < 0.0 else CROP_W)))
+	if img == null:
 		return null
 	img = img.get_region(crop(img.get_size(), float(w) / h, focus))
 	img.convert(Image.FORMAT_RGBA8)
 	while img.get_width() >= w * k * 2.0 and img.get_height() >= h * k * 2.0:  # halving steps: one big jump leaves speckles
 		img.resize(img.get_width() / 2, img.get_height() / 2, Image.INTERPOLATE_BILINEAR)
+	k = minf(k, img.get_width() / float(w))  # never blown up here
 	img.resize(maxi(1, roundi(w * k)), maxi(1, roundi(h * k)), Image.INTERPOLATE_BILINEAR)
 	_round(img, UI.R_S * k)
 	var t := ImageTexture.create_from_image(img)

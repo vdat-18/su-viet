@@ -289,7 +289,7 @@ func draw_world(c: Node2D) -> void:
 	_label(c, f, CITY + Vector2(0, 100), _s("tt_name_tl"), _s("tt_date_tl"))
 
 
-func draw_overlay(o: Node2D) -> void:
+func draw_spot(o: Node2D) -> void:
 	if leg < 0 or taken[leg] or run.player == null:
 		return
 	var post: Vector2 = POSTS[leg]["p"]
@@ -299,19 +299,25 @@ func draw_overlay(o: Node2D) -> void:
 		var cp := post + Vector2(0, -150)
 		var col := UI.GREEN.lerp(UI.RED, 1.0 - frac)
 		DrawKit.disc(o, cp, 30.0, Color(UI.PAPER, 0.92))
-		o.draw_arc(cp, 24.0, -PI * 0.5, -PI * 0.5 + TAU * frac, 32, col, 9.0)
+		DrawKit.arc(o, cp, 24.0, -PI * 0.5, -PI * 0.5 + TAU * frac, 32, col, 9.0)
 		DrawKit.circle_line(o, cp, 30.0, UI.INK, 3.0, 32)
 		var f: Font = UI.FONT_STRONG
 		var txt := str(int(ceil(maxf(clock, 0.0))))
 		o.draw_string(f, cp + Vector2(-30, 8), txt, HORIZONTAL_ALIGNMENT_CENTER, 60, 22, UI.INK)
-	# guide arrow next to the hero pointing at the fort
+
+
+## Guide arrow next to the hero pointing at the fort.
+func draw_near(o: Node2D) -> void:
+	if leg < 0 or taken[leg] or run.player == null:
+		return
+	var post: Vector2 = POSTS[leg]["p"]
 	var d: Vector2 = post - run.player.position
 	if not arrived and d.length() > ARRIVE_R:
 		var dir := d.normalized()
 		var base: Vector2 = run.player.position + dir * 78.0
 		var tri := PackedVector2Array([base + dir * 22.0, base + dir.orthogonal() * 13.0, base - dir.orthogonal() * 13.0])
-		o.draw_colored_polygon(tri, Color(UI.GOLD, 0.9))
-		o.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), UI.INK, 2.5)
+		DrawKit.poly(o, tri, Color(UI.GOLD, 0.9))
+		DrawKit.pline(o, PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), UI.INK, 2.5)
 
 
 func _dashes(c: Node2D, a: Vector2, b: Vector2, col: Color) -> void:
@@ -319,7 +325,7 @@ func _dashes(c: Node2D, a: Vector2, b: Vector2, col: Color) -> void:
 	var dir := (b - a) / maxf(L, 0.001)
 	var s := 0.0
 	while s < L:
-		c.draw_line(a + dir * s, a + dir * minf(s + 26.0, L), col, 6.0)
+		DrawKit.line(c, a + dir * s, a + dir * minf(s + 26.0, L), col, 6.0)
 		s += 52.0
 
 
@@ -328,42 +334,42 @@ func _tower(c: Node2D, p: Vector2, won: bool) -> void:
 	var wood := Color("7a4a26")
 	var thatch := Color("c7963f")
 	for x in [-26.0, 26.0]:
-		c.draw_line(p + Vector2(x, 40), p + Vector2(x * 0.7, -30), UI.INK, 9.0)
-		c.draw_line(p + Vector2(x, 40), p + Vector2(x * 0.7, -30), wood, 5.0)
-	c.draw_line(p + Vector2(-24, 20), p + Vector2(22, -12), wood, 4.0)
+		DrawKit.line(c, p + Vector2(x, 40), p + Vector2(x * 0.7, -30), UI.INK, 9.0)
+		DrawKit.line(c, p + Vector2(x, 40), p + Vector2(x * 0.7, -30), wood, 5.0)
+	DrawKit.line(c, p + Vector2(-24, 20), p + Vector2(22, -12), wood, 4.0)
 	var deck := Rect2(p + Vector2(-34, -40), Vector2(68, 14))
-	c.draw_rect(deck, wood)
-	c.draw_rect(deck, UI.INK, false, 3.0)
+	DrawKit.rect(c, deck, wood)
+	DrawKit.rect(c, deck, UI.INK, false, 3.0)
 	var roof := PackedVector2Array([p + Vector2(-42, -40), p + Vector2(0, -78), p + Vector2(42, -40)])
-	c.draw_colored_polygon(roof, thatch)
-	c.draw_polyline(PackedVector2Array([roof[0], roof[1], roof[2], roof[0]]), UI.INK, 3.0)
+	DrawKit.poly(c, roof, thatch)
+	DrawKit.pline(c, PackedVector2Array([roof[0], roof[1], roof[2], roof[0]]), UI.INK, 3.0)
 	# enemy fort: their colour; taken: a gold flag with a tick
 	var fc: Color = Color.from_string(str(run.mode.get("faction_color", "#2f5d8a")), UI.INDIGO) if not won else UI.GOLD
 	_flag(c, p + Vector2(0, -78), fc)
 	if won:
-		c.draw_polyline(PackedVector2Array([p + Vector2(8, -116), p + Vector2(15, -108), p + Vector2(30, -124)]), UI.INK, 4.0)
+		DrawKit.pline(c, PackedVector2Array([p + Vector2(8, -116), p + Vector2(15, -108), p + Vector2(30, -124)]), UI.INK, 4.0)
 
 
 func _flag(c: Node2D, foot: Vector2, col: Color) -> void:
 	var top := foot + Vector2(0, -56)
-	c.draw_line(foot, top, UI.INK, 4.0)
+	DrawKit.line(c, foot, top, UI.INK, 4.0)
 	var wave := sin(_t * 5.0 + foot.x) * 4.0
 	var cloth := PackedVector2Array([top, top + Vector2(40, 8 + wave), top + Vector2(0, 24)])
-	c.draw_colored_polygon(cloth, col)
-	c.draw_polyline(PackedVector2Array([cloth[0], cloth[1], cloth[2]]), UI.INK, 2.5)
+	DrawKit.poly(c, cloth, col)
+	DrawKit.pline(c, PackedVector2Array([cloth[0], cloth[1], cloth[2]]), UI.INK, 2.5)
 
 
 ## Thăng Long gate house over the gap in the wall
 func _gate(c: Node2D, p: Vector2) -> void:
 	var brick := Color("b8562f")
 	var body := Rect2(p + Vector2(-110, -20), Vector2(220, 70))
-	c.draw_rect(body, brick)
-	c.draw_rect(body, UI.INK, false, 4.0)
+	DrawKit.rect(c, body, brick)
+	DrawKit.rect(c, body, UI.INK, false, 4.0)
 	var arch := Rect2(p + Vector2(-34, 4), Vector2(68, 46))
-	c.draw_rect(arch, Color("3b2416"))
+	DrawKit.rect(c, arch, Color("3b2416"))
 	var roof := PackedVector2Array([p + Vector2(-130, -20), p + Vector2(-90, -62), p + Vector2(90, -62), p + Vector2(130, -20)])
-	c.draw_colored_polygon(roof, Color("7d8fa6"))
-	c.draw_polyline(PackedVector2Array([roof[0], roof[1], roof[2], roof[3], roof[0]]), UI.INK, 4.0)
+	DrawKit.poly(c, roof, Color("7d8fa6"))
+	DrawKit.pline(c, PackedVector2Array([roof[0], roof[1], roof[2], roof[3], roof[0]]), UI.INK, 4.0)
 
 
 func _label(c: Node2D, f: Font, at: Vector2, title: String, sub: String) -> void:

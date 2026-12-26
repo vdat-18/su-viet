@@ -4,6 +4,7 @@ extends Control
 ## and the drum, so it is fully playable muted. Drum sounds are synthesised in code (AudioStreamWAV).
 ## Args: back (scene to return to, default "minigames"). Writes Save "drum_best" (highest level cleared).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const Platform := preload("res://src/core/platform.gd")
 const Logic = preload("res://src/core/drum_logic.gd")
 const Access = preload("res://src/core/access.gd")
@@ -18,7 +19,7 @@ const FLASH := 0.34
 const LEAD_IN := 0.8
 const PAUSE_AFTER := 1.3
 const STAGE := 600.0
-const PAD := Vector2(164, 150)
+const PAD := Vector2(168, 152)
 ## pad order = keys 1..4 = up, right, down, left
 const COLORS: Array[Color] = [Color("b8321f"), Color("2b3a67"), Color("3f6b3a"), Color("d9a12b")]
 const SHAPES: Array[String] = ["circle", "square", "triangle", "diamond"]
@@ -39,6 +40,7 @@ var _input_seq: Array = []
 var _misses := 0
 var _clock := 0.0
 var _step := 0
+var _paused := false     # the help sheet is open: the drum waits
 var _next_new := false   # after WAIT: build the next level (true) or replay (false)
 var _lit := -1
 var _lit_left := 0.0
@@ -50,14 +52,20 @@ var _pads: Array[Button] = []
 var _players: Array[AudioStreamPlayer] = []
 var _level_label: Label
 var _best_label: Label
+var _best_box: Control
+var _beats: HBoxContainer  # one mark per beat of the pattern
+var _lit_boxes := {}
 var _msg: Label
 var _start_btn: Button
+var _restart_btn: Button
 var _replay_btn: Button
 
 
 func _ready() -> void:
 	_rng.randomize()
-	var content := UI.page(self, Loc.t("dr_title"), str(args.get("back", "minigames")))
+	var content := Shell.open(self, Loc.t("dr_title"), str(args.get("back", "minigames")), {
+		"help": Shell.steps([Loc.t("dr_intro")]), "keys": Loc.t("dr_keys"), "on_help": func(open: bool): _paused = open})
+	_level_label = Shell.stat(content, "level", "drum")
 	var hb := HBoxContainer.new()
 	hb.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	hb.add_theme_constant_override("separation", 20)
@@ -77,38 +85,45 @@ func _ready() -> void:
 	_stage.resized.connect(_layout_pads)
 	_layout_pads()
 
-	var side := PanelContainer.new()
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", UI.S4)
+	var side := UI.panel(col)
 	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.add_child(side)
+	_msg = UI.heading(Loc.t("dr_ready"), UI.T_H2, UI.INDIGO)
+	_msg.custom_minimum_size = Vector2(300, 76)
+	_msg.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	col.add_child(_msg)
+	_beats = HBoxContainer.new()
+	_beats.custom_minimum_size.y = 24
+	col.add_child(_beats)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", UI.S3)
+	col.add_child(row)
+	_start_btn = UI.primary(UI.button_icon("play", Loc.t("dr_start"), start_game, Vector2(150, 64)))
+	_restart_btn = UI.quiet(UI.button(Loc.t("dr_restart"), start_game, Vector2(150, 64)))
+	_restart_btn.visible = false
+	_replay_btn = UI.button_icon("sound_on", Loc.t("dr_replay"), replay, Vector2(150, 64))
+	_replay_btn.disabled = true
+	for b: Button in [_start_btn, _replay_btn, _restart_btn]:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(b)
+	_best_box = UI.badge("", "gold")
+	_best_label = _best_box.get_child(0)
+	col.add_child(_best_box)
 	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	side.add_child(scroll)
+	col.add_child(scroll)
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
+	vb.add_theme_constant_override("separation", UI.S3)
 	scroll.add_child(vb)
-	_level_label = UI.label("", 32, UI.RED)
-	vb.add_child(_level_label)
-	_best_label = UI.label("", 20)
-	vb.add_child(_best_label)
-	_msg = UI.label(Loc.t("dr_ready"), 24, UI.INDIGO)
-	_msg.custom_minimum_size = Vector2(300, 68)
-	vb.add_child(_msg)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	vb.add_child(row)
-	_start_btn = UI.primary(UI.button(Loc.t("dr_start"), start_game, Vector2(150, 56)))
-	row.add_child(_start_btn)
-	_replay_btn = UI.button(Loc.t("dr_replay"), replay, Vector2(150, 56))
-	_replay_btn.disabled = true
-	row.add_child(_replay_btn)
-	for key: String in ["dr_intro", "dr_keys", "dr_note"]:
-		if key == "dr_keys" and not Platform.show_keys():
-			continue
-		var l := UI.label(Loc.t(key), 18)
-		l.custom_minimum_size = Vector2(300, 0)
-		vb.add_child(l)
+	vb.add_child(UI.label(Loc.t("dr_intro"), UI.T_BODY))
+	if Platform.show_keys():
+		vb.add_child(UI.well(UI.label(Loc.t("dr_keys"), UI.T_CAPTION)))
 	_add_fact(vb)
+	vb.add_child(UI.label(Loc.t("dr_note"), UI.T_MICRO, UI.INK_SOFT))
 	_update_labels()
 	_start_btn.grab_focus.call_deferred()  # after keynav, so Enter starts instead of hitting a pad
 
@@ -122,13 +137,18 @@ func _add_fact(vb: VBoxContainer) -> void:
 	var first := {}
 	for lang: String in body:
 		first[lang] = str(body[lang]).get_slice(". ", 0).trim_suffix(".") + "."
-	vb.add_child(UI.label(Loc.t("dr_fact"), 20, UI.RED))
-	var text := UI.rich(Loc.both(first), 19)
-	text.custom_minimum_size = Vector2(300, 0)
-	vb.add_child(text)
-	var badge := UI.rich(UI.kind_badge(str(card.get("kind", ""))), 17)
-	badge.custom_minimum_size = Vector2(300, 0)
-	vb.add_child(badge)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", UI.S1)
+	box.add_child(UI.heading(Loc.t("dr_fact"), UI.T_H3, UI.RED_DEEP))
+	box.add_child(UI.rich(Loc.both(first), UI.T_BODY))
+	box.add_child(UI.rich(UI.kind_badge(str(card.get("kind", ""))), UI.T_CAPTION))
+	for c: Control in box.get_children():
+		c.mouse_filter = Control.MOUSE_FILTER_IGNORE  # a finger on the words scrolls them
+	var room := MarginContainer.new()  # the second plate of the card
+	room.add_theme_constant_override("margin_right", UI.S1)
+	room.add_theme_constant_override("margin_bottom", UI.S1)
+	room.add_child(UI.card(box, "gold"))
+	vb.add_child(room)
 
 
 # ---------------------------------------------------------------- drawing
@@ -149,9 +169,10 @@ func _make_pad(i: int) -> Button:
 	b.custom_minimum_size = PAD
 	b.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 	b.tooltip_text = "%d  %s" % [i + 1, Loc.t("dr_pad_%d" % i)]
-	for st: String in ["normal", "hover", "pressed", "disabled"]:
-		b.add_theme_stylebox_override(st, UI.box(UI.PAPER, UI.INK, 22, 3, 8))
-	b.add_theme_stylebox_override("focus", UI.box(Color(0, 0, 0, 0), UI.GOLD, 22, 5, 8))
+	for st: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		var face: StyleBox = UI.SKIN.block(UI.GOLD_LIGHT if st == "hover" else UI.PAPER_LIGHT, COLORS[i])  # the side shows the pad's colour
+		b.add_theme_stylebox_override(st, face if face != null else UI.box(UI.PAPER_LIGHT, UI.INK, UI.R_L, 3, 8))
+	_lit_boxes[i] = UI.box(COLORS[i], UI.INK, UI.R_L, 8, 8)
 	b.pressed.connect(tap.bind(i))
 	b.draw.connect(_draw_pad.bind(b, i))
 	return b
@@ -163,7 +184,7 @@ func _draw_pad(b: Button, i: int) -> void:
 	var col := COLORS[i]
 	var c := Vector2(b.size.x * 0.5, 62.0)
 	if lit:
-		b.draw_style_box(UI.box(col, UI.INK, 22, 8, 8), Rect2(Vector2.ZERO, b.size))
+		b.draw_style_box(_lit_boxes[i], Rect2(Vector2.ZERO, b.size))
 	var fill := UI.PAPER if lit else col
 	var r := 40.0 if lit and not Access.reduce_motion() else 34.0
 	var pts := PackedVector2Array()
@@ -198,8 +219,12 @@ func _draw_drum() -> void:
 	var c := _stage.size * 0.5
 	var r := minf(_stage.size.x, _stage.size.y) * 0.34
 	var s := _stage
-	s.draw_circle(c, r + 8.0, UI.INK)
-	s.draw_circle(c, r, BRONZE)
+	s.draw_circle(c + Vector2(6, 10), r + 8.0, Color(UI.INK, 0.25), true, -1.0, true)
+	s.draw_circle(c, r + 8.0, UI.INK, true, -1.0, true)
+	s.draw_circle(c, r, BRONZE_DARK, true, -1.0, true)
+	for k in 6:  # light from the upper left, step by step like layers of a print
+		var q := k / 6.0
+		s.draw_circle(c - Vector2(r, r) * 0.05 * q, r * (0.98 - 0.13 * k), BRONZE.lerp(BRONZE_LIGHT, q * 0.45), true, -1.0, true)
 	if _lit >= 0:
 		s.draw_circle(c, r, Color(COLORS[_lit], 0.30))
 	# concentric rings with simple tooth and dot bands (a drawing, not a copy of any real drum)
@@ -232,9 +257,12 @@ func _draw_drum() -> void:
 func start_game() -> void:
 	_level = 1
 	_pattern = Logic.make_pattern(_level, _rng)
-	_start_btn.text = Loc.t("dr_restart")
 	_misses = 0
+	if _start_btn.visible:
+		_start_btn.visible = false
+		_restart_btn.visible = true
 	replay()
+	_replay_btn.grab_focus()  # Enter hears it again; it must not start over
 
 
 func replay() -> void:
@@ -245,18 +273,21 @@ func replay() -> void:
 	_step = 0
 	_clock = LEAD_IN
 	_replay_btn.disabled = true
-	_msg.text = Loc.t("dr_listen")
+	_say(Loc.t("dr_listen"))
+	_show_beats(0)
+	Shell.cheer(self, null, "")
 	_update_labels()
 
 
 func tap(i: int) -> void:
-	if _state == State.CALL or _state == State.WAIT:
+	if _paused or _state == State.CALL or _state == State.WAIT:
 		return  # the drum is still talking
 	_beat(i)
 	Haptics.tap()
 	if _state != State.ANSWER:
 		return  # before Start the pads are free to try
 	_input_seq.append(i)
+	_show_beats(_input_seq.size())
 	match Logic.judge(_pattern, _input_seq):
 		Logic.MORE:
 			_msg.text = Loc.t("dr_turn") % [_input_seq.size(), _pattern.size()]
@@ -268,11 +299,16 @@ func tap(i: int) -> void:
 
 
 func _cleared() -> void:
-	if _level > int(Save.get_v(SAVE_KEY, 0)):
+	var record := _level > int(Save.get_v(SAVE_KEY, 0))
+	if record:
 		Save.set_v(SAVE_KEY, _level)
 		Save.save()
 	Haptics.good()
 	_wait(true, "dr_good" if _pattern.size() < Logic.MAX_LEN else "dr_good_more")
+	_say(_msg.text, UI.GREEN)
+	Shell.bump(_level_label)
+	if record:  # a level never cleared before
+		Shell.cheer(self, _stage, "good")
 	_update_labels()
 
 
@@ -281,7 +317,21 @@ func _wait(next_level: bool, key: String) -> void:
 	_next_new = next_level
 	_clock = PAUSE_AFTER
 	_replay_btn.disabled = true
-	_msg.text = Loc.t(key)
+	_say(Loc.t(key))
+
+
+func _say(text: String, ink := UI.INDIGO) -> void:
+	_msg.text = text
+	_msg.add_theme_color_override("font_color", ink)
+
+
+## Beats heard or tapped so far, out of the pattern's length.
+func _show_beats(done: int) -> void:
+	for ch in _beats.get_children():
+		_beats.remove_child(ch)
+		ch.queue_free()
+	if not _pattern.is_empty():
+		_beats.add_child(UI.pips(done, _pattern.size(), 22))
 
 
 func _beat(i: int) -> void:
@@ -304,7 +354,7 @@ func _process(delta: float) -> void:
 		if _lit_left <= 0.0:
 			_lit = -1
 			_redraw()
-	if _state != State.CALL and _state != State.WAIT:
+	if _paused or (_state != State.CALL and _state != State.WAIT):
 		return
 	_clock -= delta
 	if _clock > 0.0:
@@ -319,11 +369,13 @@ func _process(delta: float) -> void:
 		var i: int = _pattern[_step]
 		_step += 1
 		_msg.text = Loc.t("dr_beat") % [_step, _pattern.size(), Loc.t("dr_pad_%d" % i)]
+		_show_beats(_step)
 		_beat(i)
 		_clock = SLOW_BEAT if _misses >= 2 else BEAT
 	else:
 		_state = State.ANSWER
 		_replay_btn.disabled = false
+		_show_beats(0)
 		_msg.text = Loc.t("dr_turn") % [0, _pattern.size()]
 
 
@@ -378,7 +430,9 @@ func _redraw() -> void:
 
 func _update_labels() -> void:
 	_level_label.text = Loc.t("dr_level") % _level
-	_best_label.text = Loc.t("dr_best") % int(Save.get_v(SAVE_KEY, 0))
+	var best := int(Save.get_v(SAVE_KEY, 0))
+	_best_box.visible = best > 0
+	_best_label.text = Loc.t("dr_best") % best
 
 
 # ---------------------------------------------------------------- sound

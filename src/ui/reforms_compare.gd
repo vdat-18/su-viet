@@ -2,13 +2,14 @@ extends Control
 ## "So sanh ba cuoc cai cach": Ho Quy Ly, Le Thanh Tong, Minh Mang side by side. Comparison table (one axis per
 ## page, three columns), a "Which reform?" quiz, a timeline sorting game and attributed historians' views.
 ## Logic: src/core/reforms_compare.gd. Data: src/data/reforms_compare.json (AI draft, needs teacher review).
-## Static screens, no per-frame work.
+## Header, plaque, home card and end cards: game_shell.gd. Static screens, no per-frame work.
 ## Progress (Save): rf_axes_seen {axis id: true}, rf_views_seen {view id: true}, rf_quiz_best (int), rf_quiz_runs,
 ##   rf_order_best (fewest mistakes, -1 none), rf_order_runs.
 ## Args: back (scene to return to, default "explore"), mode ("table" / "quiz" / "order" / "views"),
 ##       axis (int, first axis page), seed (int, fixed rounds for tests).
 
 const RC := preload("res://src/core/reforms_compare.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 
 const COLS := {"hq": "#7a3b6b", "lt": "#2b3a67", "mm": "#3f6b3a"}
 const COL_TRUE := "#3f6b3a"
@@ -16,6 +17,11 @@ const COL_DISPUTED := "#a8761a"
 
 var args: Dictionary = {}
 var _body: VBoxContainer
+var _page: VBoxContainer
+var _plaque_on := true
+var _score_lbl: Label
+var _round_lbl: Label
+var _missed: Array = []      # quiz cells answered wrong in this round
 var _seed := 0
 var _axis := 0
 var _who := "hq"
@@ -34,7 +40,9 @@ var _ofeed := ""
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("rf_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("rf_title"), str(args.get("back", "explore")), {
+		"help": [Loc.t("rf_blurb"), Loc.t("rf_q_intro"), Loc.t("rf_o_intro")]})
+	_page = content
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -61,6 +69,22 @@ func _clear() -> void:
 	for ch in _body.get_children():
 		_body.remove_child(ch)
 		ch.queue_free()
+
+
+## The plaque belongs to a round; a list or a card to read has none.
+func _readouts(on: bool) -> void:
+	if on != _plaque_on:
+		_plaque_on = on
+		_page.get_meta("shell").on_card(-1 if on else 1)
+
+
+## Score and place in the round, in the header.
+func _tally(score: String, place: String) -> void:
+	_score_lbl = Shell.stat(_page, "score", "star", 28)
+	_round_lbl = Shell.stat(_page, "round")
+	_score_lbl.text = score
+	_round_lbl.text = place
+	_readouts(true)
 
 
 func _scroll() -> VBoxContainer:
@@ -139,23 +163,31 @@ func _mark(key: String, id: String) -> void:
 
 func show_home() -> void:
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("rf_intro"), 22, UI.INK))
 	var views_total := RC.all_views().size()
-	vb.add_child(UI.label(Loc.t("rf_progress") % [axes_seen(), RC.axis_count(), views_seen(), views_total], 21, UI.INDIGO))
 	var lvl := RC.badge_level(axes_seen(), RC.axis_count(), views_seen(), views_total)
-	vb.add_child(UI.label(Loc.t("rf_badge_line") % Loc.t("rf_badge_%d" % lvl), 20, UI.GOLD_TEXT))
 	var ob := int(Save.get_v("rf_order_best", -1))
-	vb.add_child(UI.label(Loc.t("rf_best_line") % [int(Save.get_v("rf_quiz_best", 0)), (str(ob) if ob >= 0 else Loc.t("rf_none"))], 19, UI.INK))
+	var about := VBoxContainer.new()
+	# fixed width: words that wrap by the scrollbar's coming and going would make the card resize for ever
+	about.custom_minimum_size.x = 600
+	about.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	about.add_theme_constant_override("separation", UI.S2)
 	for r in RC.reformers():
-		vb.add_child(UI.label("%s  (%s)" % [Loc.pick(r["name"]), Loc.pick(r["years"])], 22, Color(COLS.get(str(r["id"]), "#000000"))))
-	var first: Button = _btn(Loc.t("rf_btn_table"), func(): show_table(0))
-	vb.add_child(first)
-	vb.add_child(_btn(Loc.t("rf_btn_quiz"), func(): start_quiz()))
-	vb.add_child(_btn(Loc.t("rf_btn_order"), func(): start_order()))
-	vb.add_child(_btn(Loc.t("rf_btn_views"), func(): show_views("hq")))
-	vb.add_child(UI.label(Loc.t("rf_note"), 18, Color(UI.INK, 0.7)))
-	_focus.call_deferred(first)
+		about.add_child(UI.label("%s  (%s)" % [Loc.pick(r["name"]), Loc.pick(r["years"])], UI.T_H3, Color(COLS.get(str(r["id"]), "#000000"))))
+	about.add_child(UI.label(Loc.t("rf_progress") % [axes_seen(), RC.axis_count(), views_seen(), views_total], UI.T_CAPTION, UI.INDIGO))
+	about.add_child(UI.label(Loc.t("rf_badge_line") % Loc.t("rf_badge_%d" % lvl), UI.T_CAPTION, UI.GOLD_TEXT))
+	about.add_child(UI.label(Loc.t("rf_best_line") % [int(Save.get_v("rf_quiz_best", 0)), (str(ob) if ob >= 0 else Loc.t("rf_none"))], UI.T_CAPTION, UI.INK))
+	var ways := VBoxContainer.new()
+	ways.custom_minimum_size.x = 350
+	ways.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	ways.add_theme_constant_override("separation", UI.S3)
+	var first := UI.primary(_btn(Loc.t("rf_btn_table"), func(): show_table(0), 72))
+	ways.add_child(first)
+	ways.add_child(_btn(Loc.t("rf_btn_quiz"), start_quiz, 64))
+	ways.add_child(_btn(Loc.t("rf_btn_order"), start_order, 64))
+	ways.add_child(_btn(Loc.t("rf_btn_views"), func(): show_views("hq"), 64))
+	Shell.intro(_body, {"lead": Loc.t("rf_title"), "steps": [Loc.t("rf_intro")], "body": about, "extra": ways, "wide": true,
+		"seal": ["", "done", "good", "best"][clampi(lvl, 0, 3)], "note": Loc.t("rf_note")})
+	_focus(first)
 
 
 # ---- comparison table: one axis per page, three columns -----------------------------------------
@@ -165,8 +197,9 @@ func show_table(axis_i: int) -> void:
 	var ax := RC.axis(_axis)
 	_mark("rf_axes_seen", str(ax["id"]))
 	_clear()
+	_readouts(false)
+	_body.add_child(UI.heading(Loc.t("rf_t_axis") % [_axis + 1, RC.axis_count(), Loc.pick(ax["name"])], UI.T_H2))  # stays above the scrolling part
 	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("rf_t_axis") % [_axis + 1, RC.axis_count(), Loc.pick(ax["name"])], 26, UI.RED))
 	var wide := get_viewport_rect().size.x >= 640.0
 	var holder: Container = HBoxContainer.new() if wide else VBoxContainer.new()
 	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -178,7 +211,9 @@ func show_table(axis_i: int) -> void:
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		col.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		col.add_theme_constant_override("separation", 6)
-		holder.add_child(col)
+		var sheet := UI.card(col)
+		sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		holder.add_child(sheet)
 		col.add_child(UI.label(Loc.pick(r["name"]), 24, Color(COLS.get(rid, "#000000"))))
 		var cl := RC.cell(rid, str(ax["id"]))
 		if cl.is_empty():
@@ -199,7 +234,8 @@ func show_table(axis_i: int) -> void:
 		var idx := i
 		var b := UI.button(str(i + 1), func(): show_table(idx), Vector2(56, 56))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.disabled = i == _axis
+		if i == _axis:
+			UI.selected(b)
 		row.add_child(b)
 	var nav := HBoxContainer.new()
 	nav.add_theme_constant_override("separation", 12)
@@ -215,6 +251,16 @@ func show_table(axis_i: int) -> void:
 	vb.add_child(home)
 	cur = nxt if not nxt.disabled else (prev if not prev.disabled else home)
 	_focus.call_deferred(cur)
+	_from_top(vb.get_parent())
+
+
+## The first focus is at the foot of the page; the names over the columns must not scroll away for it.
+func _from_top(sc: ScrollContainer) -> void:
+	for i in 2:
+		await get_tree().process_frame
+		if not is_instance_valid(sc) or not is_inside_tree():
+			return
+		sc.scroll_vertical = 0
 
 
 # ---- quiz: Cai cach nao? ------------------------------------------------------------------------
@@ -224,6 +270,7 @@ func start_quiz() -> void:
 	_quiz = RC.make_quiz(_seed, RC.QUIZ_LEN)
 	_qi = 0
 	_qscore = 0
+	_missed.clear()
 	_answered = false
 	_render_question("")
 
@@ -232,12 +279,13 @@ func _render_question(feedback: String) -> void:
 	_clear()
 	var q: Dictionary = _quiz[_qi]
 	var cl := RC.cell_by_id(str(q["id"]))
+	_tally(str(_qscore), Loc.t("rf_q_num") % [_qi + 1, _quiz.size()])
 	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("rf_q_title"), 28, UI.RED))
-	vb.add_child(UI.label(Loc.t("rf_q_num") % [_qi + 1, _quiz.size()], 20, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("rf_q_score") % _qscore, 20, UI.GOLD_TEXT))
-	vb.add_child(UI.label(Loc.t("rf_q_intro"), 20, Color(UI.INK, 0.8)))
-	_bi(vb, cl["text"], 22, UI.INK)
+	var ask := VBoxContainer.new()
+	ask.add_theme_constant_override("separation", UI.S2)
+	ask.add_child(UI.heading(Loc.t("rf_q_intro"), UI.T_H3))
+	_bi(ask, cl["text"], UI.T_BODY_L, UI.INK)
+	vb.add_child(UI.panel(ask))
 	var first_opt: Button = null
 	for i in (q["options"] as Array).size():
 		var oid := str(q["options"][i])
@@ -248,7 +296,13 @@ func _render_question(feedback: String) -> void:
 			first_opt = b
 	var focus_btn: Button = first_opt
 	if feedback != "":
-		vb.add_child(UI.label(feedback, 22, UI.GREEN if _last_right else UI.RED))
+		var said := HBoxContainer.new()
+		said.add_theme_constant_override("separation", UI.S3)
+		said.add_child(UI.mark("ok" if _last_right else "bad"))
+		var words := UI.label(feedback, 22, UI.GREEN if _last_right else UI.RED)
+		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		said.add_child(words)
+		vb.add_child(said)
 		vb.add_child(UI.label(Loc.t("rf_q_axis") % [Loc.pick(_axis_of(str(cl["axis"]))), Loc.pick(cl["year"])], 18, UI.INDIGO))
 		if cl.has("note"):
 			vb.add_child(UI.label(Loc.t("rf_t_note") + " " + Loc.pick(cl["note"]), 16, UI.GOLD_TEXT))
@@ -280,9 +334,12 @@ func _answer(i: int) -> void:
 		Sfx.play("win")
 		fb = Loc.t("rf_q_ok")
 	else:
+		_missed.append(RC.cell_by_id(str(q["id"])).merged({"right": str(q["options"][int(q["answer"])])}))
 		Sfx.play("lose")
 		fb = Loc.t("rf_q_no") % _rname(str(q["options"][int(q["answer"])]))
 	_render_question(fb)
+	if _last_right:
+		Shell.bump(_score_lbl)
 
 
 func _next_question() -> void:
@@ -295,19 +352,20 @@ func _next_question() -> void:
 
 
 func _quiz_result() -> void:
-	var best := maxi(int(Save.get_v("rf_quiz_best", 0)), _qscore)
+	var prev := int(Save.get_v("rf_quiz_best", 0))
+	var best := maxi(prev, _qscore)
 	Save.set_v("rf_quiz_best", best)
 	Save.set_v("rf_quiz_runs", int(Save.get_v("rf_quiz_runs", 0)) + 1)
 	Save.save()
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("rf_q_title"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("rf_q_result") % [_qscore, _quiz.size()], 26, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("rf_q_best") % best, 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
-	var again := UI.primary(_btn(Loc.t("rf_q_again"), func(): start_quiz()))
-	vb.add_child(again)
-	vb.add_child(_btn(Loc.t("rf_to_home"), func(): show_home()))
-	_focus.call_deferred(again)
+	var n := _quiz.size()
+	var won := _qscore * 2 >= n
+	var learn: Array = []
+	for cl: Dictionary in _missed:
+		learn.append("%s\n[color=%s]%s[/color]  %s" % [Loc.pick(cl["text"]), COLS.get(str(cl["right"]), COL_TRUE), _rname(str(cl["right"])), _label_bbcode(str(cl["label"]))])
+	Shell.finish(_body, {"won": won, "head": Loc.t("rf_q_result") % [_qscore, n], "score": _qscore, "score_fmt": "%d/" + str(n),
+		"best": Loc.t("rf_q_best") % best, "seal": Shell.tier(won, _qscore > prev, _qscore, n), "learn": learn,
+		"buttons": [[Loc.t("rf_to_home"), show_home, "quiet"], [Loc.t("rf_q_again"), start_quiz, "primary"]]})
 
 
 # ---- timeline game ------------------------------------------------------------------------------
@@ -324,21 +382,27 @@ func start_order() -> void:
 
 func _render_order() -> void:
 	_clear()
+	if _remaining.is_empty():
+		_order_done()
+		return
 	var total: int = (_round["ids"] as Array).size()
+	_readouts(false)
 	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("rf_o_title"), 28, UI.RED))
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", UI.S4)
+	vb.add_child(head)
+	var title := UI.heading(Loc.t("rf_o_title"), UI.T_H2)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	head.add_child(UI.label(Loc.t("rf_o_progress") % [_placed.size(), total, _mistakes], 20, UI.INDIGO, HORIZONTAL_ALIGNMENT_RIGHT, false))
+	head.add_child(UI.pips(_placed.size(), total, 24))
 	vb.add_child(UI.label(Loc.t("rf_o_intro"), 20, UI.INK))
-	vb.add_child(UI.label(Loc.t("rf_o_progress") % [_placed.size(), total, _mistakes], 20, UI.INDIGO))
 	if _ofeed != "":
 		vb.add_child(UI.label(_ofeed, 21, UI.GREEN if _ofeed == Loc.t("rf_o_ok") else UI.RED))
 	if not _placed.is_empty():
 		vb.add_child(UI.label(Loc.t("rf_o_placed"), 21, UI.INDIGO))
 		for id in _placed:
-			var ev := RC.event(str(id))
-			vb.add_child(UI.label("%s: %s (%s)" % [Loc.pick(ev["year"]), Loc.pick(_ev_text(ev)), _rname(str(ev["who"]))], 19, UI.INK))
-	if _remaining.is_empty():
-		_order_done(vb)
-		return
+			vb.add_child(UI.label(_ev_line(str(id)), 19, UI.INK))
 	vb.add_child(UI.label(Loc.t("rf_o_left"), 21, UI.INDIGO))
 	var focus_btn: Button = null
 	for id in _remaining:
@@ -349,6 +413,11 @@ func _render_order() -> void:
 			focus_btn = b
 	if focus_btn:
 		_focus.call_deferred(focus_btn)
+
+
+func _ev_line(id: String) -> String:
+	var ev := RC.event(id)
+	return "%s: %s (%s)" % [Loc.pick(ev["year"]), Loc.pick(_ev_text(ev)), _rname(str(ev["who"]))]
 
 
 func _ev_text(ev: Dictionary) -> Dictionary:
@@ -370,18 +439,16 @@ func _pick_event(id: String) -> void:
 	_render_order()
 
 
-func _order_done(vb: VBoxContainer) -> void:
+func _order_done() -> void:
 	var prev := int(Save.get_v("rf_order_best", -1))
 	var best := _mistakes if prev < 0 else mini(prev, _mistakes)
 	Save.set_v("rf_order_best", best)
 	Save.set_v("rf_order_runs", int(Save.get_v("rf_order_runs", 0)) + 1)
 	Save.save()
-	vb.add_child(UI.label(Loc.t("rf_o_done") % _mistakes, 26, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("rf_o_best") % best, 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
-	var again := UI.primary(_btn(Loc.t("rf_o_again"), func(): start_order()))
-	vb.add_child(again)
-	vb.add_child(_btn(Loc.t("rf_to_home"), func(): show_home()))
-	_focus.call_deferred(again)
+	var n := _placed.size()
+	Shell.finish(_body, {"won": true, "head": Loc.t("rf_o_done") % _mistakes, "best": Loc.t("rf_o_best") % best,
+		"seal": Shell.tier(true, prev < 0 or _mistakes < prev, maxi(n - _mistakes, 0), n), "learn": _placed.map(_ev_line),
+		"buttons": [[Loc.t("rf_to_home"), show_home, "quiet"], [Loc.t("rf_o_again"), start_order, "primary"]]})
 
 
 # ---- historians' views ---------------------------------------------------------------------------
@@ -391,6 +458,7 @@ func show_views(who: String) -> void:
 		who = "hq"
 	_who = who
 	_clear()
+	_readouts(false)
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.t("rf_v_title"), 28, UI.RED))
 	vb.add_child(UI.label(Loc.t("rf_v_note"), 18, Color(UI.INK, 0.8)))
@@ -401,13 +469,14 @@ func show_views(who: String) -> void:
 	for r in RC.reformers():
 		var rid := str(r["id"])
 		var b := _btn(Loc.pick(r["name"]), func(): show_views(rid), 56)
-		b.disabled = rid == _who
+		if rid == _who:
+			UI.selected(b)
 		row.add_child(b)
 	for v in RC.views(_who):
 		_mark("rf_views_seen", str(v["id"]))
 		var card := VBoxContainer.new()
 		card.add_theme_constant_override("separation", 3)
-		vb.add_child(card)
+		vb.add_child(UI.card(card))
 		card.add_child(UI.label(Loc.t("rf_v_by") % [str(v["by"]), str(v["work"])], 19, Color(COLS.get(_who, "#000000"))))
 		_bi(card, {"vi": v["vi"], "en": v["en"]}, 20, UI.INK)
 		card.add_child(UI.label(Loc.t("rf_v_src") % "; ".join(PackedStringArray(v["src"])), 14, Color(UI.INK, 0.7)))
@@ -421,7 +490,7 @@ func show_views(who: String) -> void:
 	var home := _btn(Loc.t("rf_to_home"), func(): show_home(), 56)
 	vb.add_child(home)
 	for ch in row.get_children():
-		if ch is Button and not (ch as Button).disabled:
+		if ch is Button and not ch.has_meta("sel_prev"):
 			cur = ch
 			break
 	_focus.call_deferred(cur if cur else home)

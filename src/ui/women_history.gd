@@ -8,13 +8,20 @@ extends Control
 
 const WH := preload("res://src/core/women_history.gd")
 
+const Shell := preload("res://src/ui/game_shell.gd")
+
 const COL_TRUE := "#3f6b3a"
 const COL_DISPUTED := "#a8761a"
 const COL_TRADITION := "#2b3a67"
 const COL_LEGEND := "#7a3b6b"
 
 var args: Dictionary = {}
+var _page: VBoxContainer
 var _body: VBoxContainer
+var _playing := true
+var _score_lbl: Label
+var _num_lbl: Label
+var _chosen := -1
 var _seed := 0
 # quiz state
 var _quiz: Array = []
@@ -31,7 +38,9 @@ var _wrong := 0
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("wm_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("wm_title"), str(args.get("back", "explore")),
+		{"help": [Loc.t("wm_intro"), Loc.t("wm_q_intro"), Loc.t("wm_m_intro")]})
+	_page = content
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -74,11 +83,67 @@ func _scroll() -> VBoxContainer:
 	return vb
 
 
+## The score plaque belongs to the games, not to the reading pages.
+func _play(on: bool) -> void:
+	if on == _playing:
+		return
+	_playing = on
+	_page.get_meta("shell").on_card(-1 if on else 1)
+
+
+## Sheet for one question, in the middle of the page; scrolls when it is taller than the screen.
+func _sheet() -> VBoxContainer:
+	var out := _scroll()
+	out.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	out.alignment = BoxContainer.ALIGNMENT_CENTER
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S3)
+	var room := MarginContainer.new()
+	for side: Array in [["left", 12], ["right", 12], ["top", 6], ["bottom", 6]]:
+		room.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	room.add_child(vb)
+	var sheet := UI.panel(room)
+	sheet.mouse_filter = Control.MOUSE_FILTER_PASS
+	sheet.custom_minimum_size.x = minf(980.0, get_viewport_rect().size.x - 100.0)
+	sheet.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	out.add_child(sheet)
+	UI.enter(sheet, "fade")
+	return vb
+
+
+## Room for the focus ring and the lower edge of buttons in a scrolling column.
+func _room(c: Control) -> MarginContainer:
+	var m := MarginContainer.new()
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		m.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	m.add_child(c)
+	return m
+
+
+## After the answer: the right option turns jade, a wrong choice red.
+func _verdict(b: Button, i: int, right: int) -> void:
+	if not _answered or (i != right and i != _chosen):
+		return
+	UI.tone(b, "jade" if i == right else "red")
+	b.add_theme_stylebox_override("disabled", b.get_theme_stylebox("normal"))
+	b.add_theme_color_override("font_disabled_color", UI.INK)
+
+
 func _btn(text: String, cb: Callable, h: float = 60.0) -> Button:
 	var b := UI.button(text, cb, Vector2(0, h))
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return b
+
+
+## Two readouts, shared by the quiz and the match-up.
+func _stats(first: String, second: String) -> void:
+	if _score_lbl == null:
+		_score_lbl = Shell.stat(_page, "score", "star")
+		_num_lbl = Shell.stat(_page, "num")
+	_play(true)
+	_score_lbl.text = first
+	_num_lbl.text = second
 
 
 # ---- progress ------------------------------------------------------------------------------------
@@ -110,38 +175,37 @@ func _mark_seen(id: String) -> void:
 
 func show_home() -> void:
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("wm_intro"), 22, UI.INK))
+	_play(false)
 	var seen := seen_count()
 	var total := WH.count()
-	vb.add_child(UI.label(Loc.t("wm_progress") % [seen, total], 21, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("wm_badge_line") % Loc.t("wm_badge_%d" % WH.badge_level(seen, total)), 20, UI.GOLD_TEXT))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	vb.add_child(row)
-	var first: Button = _btn(Loc.t("wm_btn_quiz"), func(): start_quiz())
-	row.add_child(first)
-	row.add_child(_btn(Loc.t("wm_btn_match"), func(): start_match()))
+	var list := VBoxContainer.new()
+	list.custom_minimum_size.x = 400.0
+	list.add_theme_constant_override("separation", UI.S3)
 	var seen_map := _map("wm_seen")
 	for er in WH.eras():
 		var ew := WH.era_women(str(er["id"]))
 		if ew.is_empty():
 			continue
-		vb.add_child(UI.label("%s  (%s)" % [Loc.pick(er["name"]), Loc.pick(er["span"])], 25, UI.RED))
+		list.add_child(UI.heading("%s  (%s)" % [Loc.pick(er["name"]), Loc.pick(er["span"])], UI.T_H3))
 		var grid := GridContainer.new()
 		grid.columns = 2
 		grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		grid.add_theme_constant_override("h_separation", 10)
-		grid.add_theme_constant_override("v_separation", 8)
-		vb.add_child(grid)
+		grid.add_theme_constant_override("h_separation", UI.S3)
+		grid.add_theme_constant_override("v_separation", UI.S3)
+		list.add_child(grid)
 		for w in ew:
 			var wid := str(w["id"])
 			var txt := Loc.pick(w["name"])
 			if seen_map.has(wid):
 				txt += "  " + Loc.t("wm_seen")
 			grid.add_child(_btn(txt, func(): show_profile(wid)))
-	vb.add_child(UI.label(Loc.t("wm_note"), 18, Color(UI.INK, 0.7)))
-	_focus.call_deferred(first)
+	var more := VBoxContainer.new()
+	more.add_theme_constant_override("separation", UI.S3)
+	more.add_child(UI.label(Loc.t("wm_badge_line") % Loc.t("wm_badge_%d" % WH.badge_level(seen, total)), UI.T_CAPTION, UI.GOLD_TEXT))
+	more.add_child(UI.tone(_btn(Loc.t("wm_btn_match"), func(): start_match(), 64), "gold"))
+	Shell.intro(_body, {"lead": Loc.t("wm_progress") % [seen, total], "steps": Shell.steps([Loc.t("wm_intro")]), "extra": _room(list), "aside": _room(more),
+		"wide": true, "note": Loc.t("wm_note"), "seal": "best" if total > 0 and seen >= total else "",
+		"start_text": Loc.t("wm_btn_quiz"), "start": func(): start_quiz()})
 
 
 # ---- profile -------------------------------------------------------------------------------------
@@ -167,7 +231,7 @@ func _bi(vb: VBoxContainer, d: Variant, size: int, col: Color) -> void:
 	if Loc.bilingual:
 		var o := Loc.pick(d, Loc.other())
 		if o != "" and o != Loc.pick(d):
-			vb.add_child(UI.label(o, maxi(size - 3, 15), Color(UI.INK, 0.65)))
+			vb.add_child(UI.label(o, maxi(size - 3, 15), UI.INK_SOFT))
 
 
 func show_profile(id: String) -> void:
@@ -177,11 +241,12 @@ func show_profile(id: String) -> void:
 		return
 	_mark_seen(id)
 	_clear()
+	_play(false)
 	var vb := _scroll()
 	vb.add_child(UI.label(Loc.pick(w["name"]), 32, UI.RED))
 	vb.add_child(UI.rich(_label_bbcode(str(w["label"])), 21))
 	vb.add_child(UI.label(Loc.t("wm_when") % Loc.pick(w["years"]), 21, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("wm_era_line") % _era_name(str(w["era"])), 18, Color(UI.INK, 0.75)))
+	vb.add_child(UI.label(Loc.t("wm_era_line") % _era_name(str(w["era"])), 18, UI.INK_SOFT))
 	vb.add_child(UI.label(Loc.t("wm_who_h"), 22, UI.INDIGO))
 	_bi(vb, w["who"], 21, UI.INK)
 	vb.add_child(UI.label(Loc.t("wm_why_h"), 22, UI.INDIGO))
@@ -189,10 +254,10 @@ func show_profile(id: String) -> void:
 	if w.has("note"):
 		vb.add_child(UI.label(Loc.t("wm_note_h"), 20, UI.GOLD_TEXT))
 		_bi(vb, w["note"], 19, UI.INK)
-	vb.add_child(UI.label(Loc.t("wm_sources") % "; ".join(PackedStringArray(w["sources"])), 16, Color(UI.INK, 0.7)))
+	vb.add_child(UI.label(Loc.t("wm_sources") % "; ".join(PackedStringArray(w["sources"])), 16, UI.INK_SOFT))
 	if str(w.get("person", "")) != "":
-		vb.add_child(UI.label(Loc.t("wm_related_person") % str(w["person"]).replace("_", " "), 16, Color(UI.INK, 0.7)))
-	vb.add_child(UI.label(Loc.t("wm_note"), 16, Color(UI.INK, 0.7)))
+		vb.add_child(UI.label(Loc.t("wm_related_person") % str(w["person"]).replace("_", " "), 16, UI.INK_SOFT))
+	vb.add_child(UI.label(Loc.t("wm_note"), 16, UI.INK_SOFT))
 	var idx := WH.ids().find(id)
 	var n := WH.count()
 	var focus_btn: Button = null
@@ -234,10 +299,9 @@ func _render_question(feedback: String) -> void:
 	_clear()
 	var q: Dictionary = _quiz[_qi]
 	var w := WH.find(str(q["id"]))
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("wm_q_title"), 28, UI.RED))
-	vb.add_child(UI.label(Loc.t("wm_q_num") % [_qi + 1, _quiz.size()], 20, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("wm_q_score") % _qscore, 20, UI.GOLD_TEXT))
+	_stats(Loc.t("wm_q_score") % _qscore, Loc.t("wm_q_num") % [_qi + 1, _quiz.size()])
+	var vb := _sheet()
+	vb.add_child(UI.heading(Loc.t("wm_q_title")))
 	for i in _clues:
 		vb.add_child(UI.label(Loc.t("wm_q_clue") % [i + 1, Loc.pick(w["clues"][i])], 22, UI.INK))
 	var first_opt: Button = null
@@ -245,6 +309,7 @@ func _render_question(feedback: String) -> void:
 		var oid := str(q["options"][i])
 		var b := _btn(Loc.pick(WH.find(oid)["name"]), func(): _answer(i))
 		b.disabled = _answered
+		_verdict(b, i, int(q["answer"]))
 		vb.add_child(b)
 		if first_opt == null:
 			first_opt = b
@@ -279,6 +344,7 @@ func _answer(i: int) -> void:
 		return
 	var q: Dictionary = _quiz[_qi]
 	_answered = true
+	_chosen = i
 	_last_right = i == int(q["answer"])
 	var fb := ""
 	if _last_right:
@@ -291,6 +357,8 @@ func _answer(i: int) -> void:
 		Sfx.play("lose")
 		fb = Loc.t("wm_q_no") % Loc.pick(WH.find(str(q["id"]))["name"])
 	_render_question(fb)
+	if _last_right:
+		Shell.bump(_score_lbl)
 
 
 func _next_question() -> void:
@@ -302,19 +370,16 @@ func _next_question() -> void:
 
 
 func _quiz_result() -> void:
-	var best := maxi(int(Save.get_v("wm_quiz_best", 0)), _qscore)
+	var prev := int(Save.get_v("wm_quiz_best", 0))
+	var best := maxi(prev, _qscore)
 	Save.set_v("wm_quiz_best", best)
 	Save.set_v("wm_quiz_runs", int(Save.get_v("wm_quiz_runs", 0)) + 1)
 	Save.save()
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("wm_q_title"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("wm_q_result") % [_qscore, WH.quiz_max(_quiz.size()), _qcorrect, _quiz.size()], 26, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("wm_q_best") % best, 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
-	var again := UI.primary(_btn(Loc.t("wm_q_again"), func(): start_quiz()))
-	vb.add_child(again)
-	vb.add_child(_btn(Loc.t("wm_to_list"), func(): show_home()))
-	_focus.call_deferred(again)
+	Shell.finish(_body, {"won": _qcorrect * 2 >= _quiz.size(), "head": Loc.t("wm_q_title"), "score": _qscore,
+		"best": Loc.t("wm_q_best") % best if best > 0 else "", "new_best": _qscore > prev,
+		"stats": [Loc.t("wm_q_result") % [_qscore, WH.quiz_max(_quiz.size()), _qcorrect, _quiz.size()]],
+		"buttons": [[Loc.t("wm_to_list"), show_home, "quiet"], [Loc.t("wm_q_again"), start_quiz, "primary"]]})
 
 
 # ---- match: woman <-> deed -----------------------------------------------------------------------
@@ -331,17 +396,17 @@ func start_match() -> void:
 func _render_match(feedback: String) -> void:
 	_clear()
 	var ids: Array = _match["women"]
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("wm_m_title"), 28, UI.RED))
-	vb.add_child(UI.label(Loc.t("wm_m_intro"), 20, UI.INK))
-	vb.add_child(UI.label(Loc.t("wm_m_progress") % [_matched.size(), ids.size()], 20, UI.INDIGO))
+	if _matched.size() >= ids.size():
+		_match_done()
+		return
+	_stats(Loc.t("wm_m_progress") % [_matched.size(), ids.size()], Loc.t("wt_mistakes") % _wrong)
+	var vb := _sheet()
+	vb.add_child(UI.heading(Loc.t("wm_m_title")))
+	vb.add_child(UI.label(Loc.t("wm_m_intro"), UI.T_CAPTION, UI.INK_SOFT))
 	if _sel != "":
 		vb.add_child(UI.label(Loc.t("wm_m_pick") % Loc.pick(WH.find(_sel)["name"]), 20, UI.GOLD_TEXT))
 	if feedback != "":
 		vb.add_child(UI.label(feedback, 21, UI.GREEN if feedback == Loc.t("wm_m_ok") else UI.RED))
-	if _matched.size() >= ids.size():
-		_match_done(vb)
-		return
 	var cols := HBoxContainer.new()
 	cols.add_theme_constant_override("separation", 14)
 	cols.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -359,8 +424,7 @@ func _render_match(feedback: String) -> void:
 		var wid := str(id)
 		var done := _matched.has(wid)
 		var b := _btn(Loc.pick(WH.find(wid)["name"]), func(): _pick_woman(wid), 64)
-		if _sel == wid:
-			b.text = "> " + b.text
+		UI.selected(b, _sel == wid)
 		b.disabled = done
 		lc.add_child(b)
 		if focus_btn == null and not done and _sel == "":
@@ -392,21 +456,19 @@ func _pick_deed(id: String) -> void:
 		_sel = ""
 		Sfx.play("win")
 		_render_match(Loc.t("wm_m_ok"))
+		Shell.bump(_score_lbl)
 	else:
 		_wrong += 1
 		Sfx.play("lose")
 		_render_match(Loc.t("wm_m_no"))
 
 
-func _match_done(vb: VBoxContainer) -> void:
+func _match_done() -> void:
 	var prev: int = int(Save.get_v("wm_match_best", -1))
 	var best := _wrong if prev < 0 else mini(prev, _wrong)
 	Save.set_v("wm_match_best", best)
 	Save.set_v("wm_match_runs", int(Save.get_v("wm_match_runs", 0)) + 1)
 	Save.save()
-	vb.add_child(UI.label(Loc.t("wm_m_done") % _wrong, 26, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("wm_m_best") % best, 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
-	var again := UI.primary(_btn(Loc.t("wm_m_again"), func(): start_match()))
-	vb.add_child(again)
-	vb.add_child(_btn(Loc.t("wm_to_list"), func(): show_home()))
-	_focus.call_deferred(again)
+	Shell.finish(_body, {"won": true, "head": Loc.t("wm_m_done") % _wrong, "best": Loc.t("wm_m_best") % best,
+		"new_best": _wrong == 0 or _wrong < prev,
+		"buttons": [[Loc.t("wm_to_list"), show_home, "quiet"], [Loc.t("wm_m_again"), start_match, "primary"]]})

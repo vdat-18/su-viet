@@ -9,6 +9,7 @@ extends Control
 ## Args: back (scene to return to, default "explore"), level (int, open that level directly).
 
 const KQ := preload("res://src/core/excavation_logic.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 
 const C_FLAG := Color("b8321f")
 const C_FOUND := Color("d9a12b")
@@ -163,6 +164,9 @@ var _status: Label
 var _info: Label
 var _left: Label
 var _score_l: Label
+var _time_l: Label      # in the header: time left, finds left, points
+var _finds_l: Label
+var _points_l: Label
 var _tool_btns: Dictionary = {}
 var _in_play := false
 var _result_shown := false
@@ -171,16 +175,20 @@ var _new_notes := 0
 
 func _ready() -> void:
 	Sfx.music("story")
-	var content := UI.page(self, Loc.t("kq_title"), str(args.get("back", "explore")))
-	_body = VBoxContainer.new()
-	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 10)
-	content.add_child(_body)
+	_body = Shell.open(self, Loc.t("kq_title"), str(args.get("back", "explore")), {"help": _rules(), "keys": Loc.t("kq_keys")})
 	if args.has("level"):
 		open_level(int(args["level"]))
 	else:
 		_show_home()
+
+
+## The five rules without their own numbers: the shell counts them.
+func _rules() -> Array:
+	var out: Array = []
+	for k: String in ["kq_help_1", "kq_help_2", "kq_help_3", "kq_help_4", "kq_help_5"]:
+		var t := Loc.t(k)
+		out.append(t.substr(t.find(" ") + 1))
+	return out
 
 
 func _clear() -> void:
@@ -213,118 +221,130 @@ func assist_on() -> bool:
 	return bool(Save.get_v("kq_assist", false))
 
 
-func _scroll() -> VBoxContainer:
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	sc.add_child(vb)
-	return vb
-
-
 # ---- home ----------------------------------------------------------------------------------------
 
 func _show_home() -> void:
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("kq_intro"), 22, UI.INK))
 	var n := KQ.level_count()
 	var cleared := 0
 	var total := 0
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.custom_minimum_size.x = 600
+	grid.add_theme_constant_override("h_separation", UI.S3)
+	grid.add_theme_constant_override("v_separation", UI.S3)
+	var first: Button = null
 	for i in n:
 		var st := stars_of(i)
 		total += st
 		if st >= 1:
 			cleared += 1
-	vb.add_child(UI.label(Loc.t("kq_progress") % [cleared, n, total], 20, UI.INDIGO))
+		var b := _level_button(i)
+		grid.add_child(b)
+		if unlocked(i):
+			first = b
+	var room := MarginContainer.new()  # for the focus ring and the lower edge of the buttons
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	room.add_child(grid)
+	var aside := VBoxContainer.new()
+	aside.add_theme_constant_override("separation", UI.S3)
 	if cleared == n:
-		vb.add_child(UI.label(Loc.t("kq_all_done"), 22, UI.GREEN))
+		aside.add_child(UI.label(Loc.t("kq_all_done"), UI.T_BODY, UI.GREEN))
+	var nb := UI.button(Loc.t("kq_notebook"), func(): _show_notebook(), Vector2(0, 60))
+	aside.add_child(nb)
 	var ck := CheckButton.new()
 	ck.text = Loc.t("kq_assist")
+	ck.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ck.button_pressed = assist_on()
 	ck.custom_minimum_size = Vector2(0, 56)
-	ck.add_theme_font_size_override("font_size", 20)
+	ck.add_theme_font_size_override("font_size", UI.fs(UI.T_CAPTION))
 	ck.toggled.connect(func(v: bool): Save.set_v("kq_assist", v); Save.save())
-	vb.add_child(ck)
-	var first: Button = null
-	for i in n:
-		var lv: Dictionary = KQ.level(i)
-		var txt: String
-		if unlocked(i):
-			var st := stars_of(i)
-			var tail := Loc.t("kq_level_stars") % st if _map("kq_stars").has(_lid(i)) else Loc.t("kq_level_new")
-			txt = "%s  (%s)" % [Loc.t("kq_level_btn") % [i + 1, Loc.pick(lv["name"])], tail]
-		else:
-			txt = Loc.t("kq_level_locked") % (i + 1)
-		var b := UI.button(txt, func(): open_level(i), Vector2(0, 60))
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.disabled = not unlocked(i)
-		vb.add_child(b)
-		if unlocked(i) and (i == n - 1 or not unlocked(i + 1)):
-			first = b
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 10)
-	vb.add_child(hb)
-	var nb := UI.button(Loc.t("kq_notebook"), func(): _show_notebook(), Vector2(0, 60))
-	nb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(nb)
-	var hp := UI.button(Loc.t("kq_help_btn"), func(): _show_help(func(): _show_home()), Vector2(0, 60))
-	hp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(hp)
-	vb.add_child(UI.label(Loc.t("kq_note"), 18, Color(UI.INK, 0.7)))
+	aside.add_child(ck)
+	Shell.intro(_body, {"lead": Loc.t("kq_progress") % [cleared, n, total], "steps": Shell.steps([Loc.t("kq_intro")]),
+		"extra": room, "aside": aside, "wide": true, "note": Loc.t("kq_note"),
+		"seal": "best" if total >= n * 3 else ("good" if cleared >= n else "")})
 	if first:
 		first.grab_focus()
 
 
+## One site: its number, its name and the stars won there.
+func _level_button(i: int) -> Button:
+	var open := unlocked(i)
+	var b := UI.button("", func(): open_level(i), Vector2(260, 84))
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.disabled = not open
+	var words := VBoxContainer.new()
+	words.alignment = BoxContainer.ALIGNMENT_CENTER
+	words.add_theme_constant_override("separation", UI.S1)
+	if open:
+		var played := _map("kq_stars").has(_lid(i))
+		var name := UI.label(Loc.t("kq_level_btn") % [i + 1, Loc.pick(KQ.level(i)["name"])], UI.T_CAPTION, UI.INK)
+		name.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))
+		words.add_child(name)
+		if played:
+			var won := UI.stars(stars_of(i), 22.0)
+			won.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			words.add_child(won)
+		else:
+			words.add_child(UI.label(Loc.t("kq_level_new"), UI.T_CAPTION, UI.INK))
+			UI.tone(b, "gold")
+	else:
+		var line := HBoxContainer.new()
+		line.add_theme_constant_override("separation", UI.S3)
+		var lock := TextureRect.new()
+		lock.texture = UI.icon_tex("lock", 28, UI.INK_SOFT)
+		lock.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		lock.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		line.add_child(lock)
+		var name := UI.label(Shell.lock_line(Loc.t("kq_level_locked") % (i + 1), unlocked(i - 1)), UI.T_CAPTION, UI.INK_SOFT)
+		name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		line.add_child(name)
+		words.add_child(line)
+	var box := MarginContainer.new()
+	UI.full(box)
+	for side: Array in [["left", 16], ["right", 14], ["top", 8], ["bottom", 12]]:
+		box.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	box.add_child(words)
+	b.add_child(box)
+	for c: Control in [box, words] + words.get_children():  # the button under the words takes the press
+		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.minimum_size_changed.connect(func(): b.custom_minimum_size.y = maxf(84.0, box.get_combined_minimum_size().y))
+	return b
+
+
 func _show_help(back: Callable) -> void:
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("kq_help_title"), 28, UI.RED))
-	for k in ["kq_help_1", "kq_help_2", "kq_help_3", "kq_help_4", "kq_help_5"]:
-		vb.add_child(UI.label(Loc.t(k), 20, UI.INK))
-	var ok := UI.primary(UI.button(Loc.t("kq_help_ok"), func():
-		Save.set_v("kq_seen_help", true)
-		Save.save()
-		back.call(), Vector2(260, 60)))
-	vb.add_child(ok)
-	ok.grab_focus()
+	Shell.intro(_body, {"lead": Loc.t("kq_help_title"), "steps": _rules(), "keys": Loc.t("kq_keys"),
+		"start_text": Loc.t("kq_help_ok"), "start": func():
+			Save.set_v("kq_seen_help", true)
+			Save.save()
+			back.call()})
 
 
 func _show_notebook() -> void:
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("kq_notebook"), 28, UI.RED))
-	vb.add_child(UI.label(Loc.t("kq_notebook_intro"), 19, Color(UI.INK, 0.8)))
 	var nbk := _map("kq_notebook")
 	var got := 0
 	var all := 0
+	var pages := VBoxContainer.new()
+	pages.add_theme_constant_override("separation", UI.S3)
 	for i in KQ.level_count():
 		var lv: Dictionary = KQ.level(i)
+		var box := VBoxContainer.new()
+		box.add_theme_constant_override("separation", UI.S1)
+		box.add_child(UI.heading(Loc.pick(lv["name"]), UI.T_H3, UI.INDIGO))
 		for f in lv["finds"]:
 			all += 1
 			if nbk.has(str(f["id"])):
 				got += 1
-	vb.add_child(UI.label(Loc.t("kq_notebook_count") % [got, all], 20, UI.INDIGO))
-	for i in KQ.level_count():
-		var lv: Dictionary = KQ.level(i)
-		var box := VBoxContainer.new()
-		box.add_theme_constant_override("separation", 4)
-		box.add_child(UI.label(Loc.pick(lv["name"]), 22, UI.INDIGO))
-		for f in lv["finds"]:
-			if nbk.has(str(f["id"])):
-				box.add_child(UI.label("- %s (%s)" % [Loc.pick(f["name"]), Loc.pick(f["date"])], 18, UI.INK))
+				box.add_child(UI.label("- %s (%s)" % [Loc.pick(f["name"]), Loc.pick(f["date"])], UI.T_CAPTION, UI.INK))
 			else:
-				box.add_child(UI.label("- ???", 18, Color(UI.INK, 0.5)))
-		var pn := UI.panel(box)
-		pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		vb.add_child(pn)
-	var back := UI.button(Loc.t("kq_levels"), func(): _show_home(), Vector2(260, 60))
-	vb.add_child(back)
-	back.grab_focus()
+				box.add_child(UI.label("- ???", UI.T_CAPTION, UI.INK_SOFT))
+		pages.add_child(UI.card(box))
+	Shell.intro(_body, {"lead": Loc.t("kq_notebook"), "steps": [Loc.t("kq_notebook_intro")], "body": pages,
+		"best": Loc.t("kq_notebook_count") % [got, all], "start_text": Loc.t("kq_levels"), "start": _show_home})
 
 
 # ---- play ----------------------------------------------------------------------------------------
@@ -348,6 +368,9 @@ func open_level(i: int) -> void:
 func _build_play() -> void:
 	_clear()
 	_in_play = true
+	_time_l = Shell.stat(_body, "time", "clock", 40)
+	_finds_l = Shell.stat(_body, "finds", "search", 40)
+	_points_l = Shell.stat(_body, "score", "coin", 40)
 	_info = UI.label("", 22, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false)
 	_body.add_child(_info)
 	var row := HBoxContainer.new()
@@ -359,10 +382,10 @@ func _build_play() -> void:
 	_board.tool_cycle.connect(func(d: int): cycle_tool(d))
 	row.add_child(_board)
 	var sc := ScrollContainer.new()
-	sc.custom_minimum_size = Vector2(300, 0)
+	sc.custom_minimum_size = Vector2(340, 0)
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	row.add_child(sc)
+	row.add_child(UI.panel(sc))
 	var side := VBoxContainer.new()
 	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	side.add_theme_constant_override("separation", 8)
@@ -384,20 +407,14 @@ func _build_play() -> void:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		grid.add_child(b)
 		_tool_btns[tt] = b
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 8)
-	side.add_child(hb)
-	var hp := UI.button(Loc.t("kq_help_btn"), func(): _show_help(func(): _build_play()), Vector2(0, 58))
-	hp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(hp)
 	var fin := UI.primary(UI.button(Loc.t("kq_finish"), func(): finish_ui(), Vector2(0, 58)))
 	fin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fin.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hb.add_child(fin)
+	side.add_child(fin)
 	_status = UI.label(str(KQ.level(li)["hint"][Loc.lang]), 19, UI.INK)
 	side.add_child(_status)
-	side.add_child(UI.label(Loc.t("kq_legend"), 16, Color(UI.INK, 0.75)))
-	side.add_child(UI.label(Loc.t("kq_keys"), 16, Color(UI.INK, 0.7)))
+	side.add_child(UI.label(Loc.t("kq_legend"), 16, UI.INK_SOFT))
+	side.add_child(UI.label(Loc.t("kq_keys"), 16, UI.INK_SOFT))
 	select_tool("trowel")
 	_refresh()
 	_board.grab_focus()
@@ -408,7 +425,7 @@ func select_tool(t: String) -> void:
 		return
 	tool = t
 	for k in _tool_btns:
-		(_tool_btns[k] as Button).modulate = Color(1.0, 0.85, 0.35) if k == tool else Color.WHITE
+		UI.selected(_tool_btns[k], k == tool)
 
 
 func cycle_tool(d: int) -> void:
@@ -423,6 +440,13 @@ func _refresh() -> void:
 	_info.text = "%s · %s" % [Loc.pick(lv["name"]), Loc.pick(lv["period"])]
 	_left.text = Loc.t("kq_left") % [int(s["time"]), KQ.remaining_finds(s), int(s["sieve_left"])]
 	_score_l.text = Loc.t("kq_score_now") % [KQ.score(s), int((lv["stars"] as Array)[0]), int((lv["stars"] as Array)[1]), int((lv["stars"] as Array)[2])]
+	_time_l.text = str(int(s["time"]))
+	_finds_l.text = str(KQ.remaining_finds(s))
+	var pts := str(KQ.score(s))
+	var rose := pts.to_int() > _points_l.text.to_int()
+	_points_l.text = pts
+	if rose:
+		Shell.bump(_points_l)
 	_board.st = s
 	_board.queue_redraw()
 
@@ -493,6 +517,7 @@ func _finish() -> void:
 	var id := _lid(li)
 	var stars_d: Dictionary = _map("kq_stars").duplicate()
 	var best_d: Dictionary = _map("kq_best").duplicate()
+	var improved := best_d.has(id) and int(best_d[id]) < sc
 	if int(stars_d.get(id, -1)) < st:
 		stars_d[id] = st
 	if int(best_d.get(id, -1)) < sc:
@@ -501,7 +526,7 @@ func _finish() -> void:
 	Save.set_v("kq_best", best_d)
 	Save.set_v("kq_runs", int(Save.get_v("kq_runs", 0)) + 1)
 	Save.save()
-	_show_result(sc, st)
+	_show_result(sc, st, improved)
 
 
 func _label_text(label: String) -> String:
@@ -511,25 +536,20 @@ func _label_text(label: String) -> String:
 	return "[color=#555555]" + Loc.t("kq_label_illus") + "[/color]"
 
 
-func _show_result(sc: int, st: int) -> void:
+func _show_result(sc: int, st: int, improved := false) -> void:
 	_result_shown = true
 	_in_play = false
 	_clear()
 	var lv: Dictionary = KQ.level(li)
 	var star_t: Array = lv["stars"]
-	var vb := _scroll()
 	Sfx.play("win" if st >= 1 else "lose")
-	vb.add_child(UI.label(Loc.t("kq_result_win") if st >= 1 else Loc.t("kq_result_lose"), 32, UI.GREEN if st >= 1 else UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("kq_result_stars") % st, 28, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("kq_result_score") % [sc, int(star_t[0]), int(star_t[1]), int(star_t[2])], 19, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("kq_result_counts") % [int(s["rec"]), int(s["broken"]), KQ.remaining_finds(s), _new_notes], 19, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
 	# the story card: oldest (deepest) first
 	var card := VBoxContainer.new()
-	card.add_theme_constant_override("separation", 6)
-	card.add_child(UI.label(Loc.t("kq_card_title") % Loc.pick(lv["name"]), 24, UI.INDIGO))
+	card.add_theme_constant_override("separation", UI.S2)
+	card.add_child(UI.heading(Loc.t("kq_card_title") % Loc.pick(lv["name"]), UI.T_H3, UI.INDIGO))
 	card.add_child(UI.rich(_label_text(str(lv["label"])), 19))
 	card.add_child(UI.label(Loc.pick(lv["story"]), 20, UI.INK))
-	card.add_child(UI.label(Loc.t("kq_card_order"), 17, Color(UI.INK, 0.7)))
+	card.add_child(UI.label(Loc.t("kq_card_order"), UI.T_CAPTION, UI.INK_SOFT))
 	for e in KQ.story(s):
 		var d: Dictionary = e["def"]
 		var line: String
@@ -540,32 +560,17 @@ func _show_result(sc: int, st: int) -> void:
 				line = "L%d  %s" % [int(e["layer"]), Loc.t("kq_gap_broken") % Loc.pick(d["name"])]
 			_:
 				line = "L%d  %s" % [int(e["layer"]), Loc.t("kq_gap_missing")]
-		card.add_child(UI.label(line, 18, UI.INK if str(e["status"]) == "found" else UI.RED))
-	var pn := UI.panel(card)
-	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_child(pn)
-	var ls := VBoxContainer.new()
-	ls.add_theme_constant_override("separation", 6)
-	ls.add_child(UI.label(Loc.t("kq_lesson_title"), 22, UI.INDIGO))
-	ls.add_child(UI.label(Loc.pick(lv["concept"]), 20, UI.INK))
-	ls.add_child(UI.label(Loc.t("kq_sources") % "; ".join(PackedStringArray(lv["sources"])), 15, Color(UI.INK, 0.7)))
-	ls.add_child(UI.label(Loc.t("kq_note"), 15, Color(UI.INK, 0.7)))
-	var pn2 := UI.panel(ls)
-	pn2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_child(pn2)
-	var hb := HBoxContainer.new()
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 12)
-	vb.add_child(hb)
-	var focus_btn: Button = null
+		card.add_child(UI.label(line, UI.T_CAPTION, UI.INK if str(e["status"]) == "found" else UI.RED))
+	var buttons: Array = [[Loc.t("kq_levels"), _show_home, "quiet"], [Loc.t("kq_retry"), func(): open_level(li), ""]]
 	if st >= 1 and li + 1 < KQ.level_count():
-		var nb := UI.primary(UI.button(Loc.t("kq_next"), func(): open_level(li + 1), Vector2(220, 60)))
-		hb.add_child(nb)
-		focus_btn = nb
-	var rb := UI.button(Loc.t("kq_retry"), func(): open_level(li), Vector2(220, 60))
-	hb.add_child(rb)
-	hb.add_child(UI.button(Loc.t("kq_levels"), func(): _show_home(), Vector2(220, 60)))
-	(focus_btn if focus_btn else rb).grab_focus()
+		buttons.append([Loc.t("kq_next"), func(): open_level(li + 1), "primary"])
+	Shell.finish(_body, {"won": st >= 1, "head": Loc.t("kq_result_win") if st >= 1 else Loc.t("kq_result_lose"),
+		"score": sc, "stars": st, "new_best": improved,
+		"stats": [Loc.t("kq_result_counts") % [int(s["rec"]), int(s["broken"]), KQ.remaining_finds(s), _new_notes],
+			Loc.t("kq_result_score") % [sc, int(star_t[0]), int(star_t[1]), int(star_t[2])]],
+		"learn_title": Loc.t("kq_lesson_title"), "learn": [Loc.pick(lv["concept"])], "body": UI.card(card),
+		"note": Loc.t("kq_sources") % "; ".join(PackedStringArray(lv["sources"])) + "\n" + Loc.t("kq_note"),
+		"buttons": buttons})
 
 
 func _unhandled_key_input(e: InputEvent) -> void:

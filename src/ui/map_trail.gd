@@ -7,6 +7,7 @@ extends Control
 ## Progress (Save): mtr_best {route id: best stars}, mtr_runs (int, trails finished).
 ## Args: back (scene to return to, default "explore"), route (route id to open directly), seed (int, tests).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const MT := preload("res://src/core/map_trail.gd")
 const VN := preload("res://src/ui/vnmap.gd")
 const Platform := preload("res://src/core/platform.gd")
@@ -29,6 +30,9 @@ var _body: VBoxContainer
 var _map: VN.MapView
 var _layer: RouteLayer
 var _side: VBoxContainer
+var _score_lbl: Label
+var _step_lbl: Label
+var _seen_points := 0
 var _opt_btns: Array[Button] = []
 var _cand_state: Array = []     ## per option: "open" | "wrong" | "right"
 
@@ -71,7 +75,10 @@ class RouteLayer extends Control:
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("mtr_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("mtr_title"), str(args.get("back", "explore")), {
+		"help": Shell.steps([Loc.t("mtr_intro")]), "keys": Loc.t("mtr_keys")})
+	_score_lbl = Shell.stat(content, "score", "coin")
+	_step_lbl = Shell.stat(content, "step")
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -149,38 +156,40 @@ func show_home() -> void:
 	_clear()
 	finished = false
 	route_id = ""
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
 	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	sc.add_child(vb)
-	vb.add_child(_wrap(Loc.t("mtr_intro"), 22))
-	vb.add_child(_wrap(Loc.t("mtr_progress") % [done_count(), MT.count()], 21, UI.INDIGO))
-	vb.add_child(_wrap(Loc.t("mtr_badge_line") % Loc.t("mtr_badge_%d" % MT.badge_level(best_map())), 20, UI.GOLD_TEXT))
+	vb.custom_minimum_size.x = minf(560.0, get_viewport_rect().size.x - 200.0)
+	vb.add_theme_constant_override("separation", UI.S3)
 	var first: Button = null
 	for r: Dictionary in MT.routes():
 		var rid := str(r["id"])
-		var box := PanelContainer.new()
-		vb.add_child(box)
 		var v := VBoxContainer.new()
 		v.add_theme_constant_override("separation", 6)
-		box.add_child(v)
+		vb.add_child(UI.card(v))
 		v.add_child(_wrap(Loc.pick(r["title"]), 26, UI.RED))
 		v.add_child(_chip(str(r["label"])))
 		v.add_child(_wrap(Loc.pick(r["intro"]), 20))
 		var bs := best_stars(rid)
 		var info := Loc.t("mtr_stops") % (r["stops"] as Array).size()
 		info += "   " + (Loc.t("mtr_best") % bs if bs > 0 else Loc.t("mtr_not_done"))
-		v.add_child(_wrap(info, 19, Color(UI.INK, 0.8)))
+		var line := HBoxContainer.new()
+		line.add_theme_constant_override("separation", UI.S3)
+		line.add_child(_wrap(info, 19, UI.INK_SOFT))
+		line.add_child(UI.stars(bs, 26))
+		v.add_child(line)
 		var b := _btn(Loc.t("mtr_start"), func(): start_route(rid))
 		v.add_child(b)
 		if first == null:
 			first = b
-	vb.add_child(_wrap(Loc.t("mtr_note"), 17, Color(UI.INK, 0.7)))
-	_focus.call_deferred(first)
+	var badge := MT.badge_level(best_map())
+	var room := MarginContainer.new()  # for the focus ring and the lower plate of the cards
+	for side: String in ["left", "right", "top", "bottom"]:
+		room.add_theme_constant_override("margin_" + side, 6)
+	room.add_child(vb)
+	Shell.intro(_body, {"lead": Loc.t("mtr_progress") % [done_count(), MT.count()], "steps": Shell.steps([Loc.t("mtr_intro")]),
+		"extra": room, "wide": true, "aside": _wrap(Loc.t("mtr_badge_line") % Loc.t("mtr_badge_%d" % badge), UI.T_BODY, UI.GOLD_TEXT),
+		"seal": ["", "done", "good", "best"][clampi(badge, 0, 3)], "note": Loc.t("mtr_note")})
+	if first:
+		first.grab_focus()
 
 
 # ---- play ----------------------------------------------------------------------------------------
@@ -197,6 +206,7 @@ func start_route(rid: String, seed: int = -1) -> bool:
 	cur_wrong = 0
 	answered = false
 	finished = false
+	_seen_points = 0
 	_build_play()
 	_open_question()
 	return true
@@ -252,13 +262,12 @@ func _refresh() -> void:
 	var stops: Array = r["stops"]
 	_side.add_child(_wrap(Loc.pick(r["title"]), 24, UI.RED))
 	_side.add_child(_chip(str(r["label"])))
-	var head := HBoxContainer.new()
-	_side.add_child(head)
 	var shown := mini(revealed, stops.size())
-	var l1 := UI.label(Loc.t("mtr_step") % [shown, stops.size()], 21, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
-	l1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(l1)
-	head.add_child(UI.label(Loc.t("mtr_score") % points(), 21, UI.INDIGO, HORIZONTAL_ALIGNMENT_RIGHT, false))
+	_step_lbl.text = Loc.t("mtr_step") % [shown, stops.size()]
+	_score_lbl.text = Loc.t("mtr_score") % points()
+	if points() > _seen_points:
+		Shell.bump(_score_lbl)
+	_seen_points = points()
 	var focus_btn: Control = null
 	if finished:
 		pass
@@ -278,12 +287,12 @@ func _refresh() -> void:
 		if cur_wrong > 0:
 			_side.add_child(_wrap(Loc.t("mtr_wrong_1"), 20, UI.RED))
 		if Platform.show_keys():
-			_side.add_child(_wrap(Loc.t("mtr_keys"), 16, Color(UI.INK, 0.65)))
+			_side.add_child(_wrap(Loc.t("mtr_keys"), 16, UI.INK_SOFT))
 	else:
 		var msg := "mtr_right_1" if cur_wrong == 0 else ("mtr_right_2" if cur_wrong < MT.MAX_WRONG else "mtr_wrong_2")
 		_side.add_child(_wrap(Loc.t(msg), 22, UI.GREEN if cur_wrong < MT.MAX_WRONG else UI.RED))
 		if cur_wrong >= MT.MAX_WRONG:
-			_side.add_child(_wrap(Loc.t("mtr_missed"), 18, Color(UI.INK, 0.75)))
+			_side.add_child(_wrap(Loc.t("mtr_missed"), 18, UI.INK_SOFT))
 		var last := revealed >= stops.size()
 		var nb := UI.primary(_btn(Loc.t("mtr_finish") if last else Loc.t("mtr_next"), next_stop, 64.0))
 		_side.add_child(nb)
@@ -291,7 +300,7 @@ func _refresh() -> void:
 	_side.add_child(UI.label(Loc.t("mtr_so_far"), 22, UI.INDIGO))
 	for i in range(shown - 1, -1, -1):
 		_stop_block(_side, i, stops[i])
-	_side.add_child(_wrap(Loc.t("mtr_note"), 16, Color(UI.INK, 0.7)))
+	_side.add_child(_wrap(Loc.t("mtr_note"), 16, UI.INK_SOFT))
 	_update_layer()
 	if focus_btn:
 		_focus.call_deferred(focus_btn)
@@ -382,33 +391,20 @@ func _show_result() -> void:
 	var r := MT.find(route_id)
 	var st := MT.stars(points(), MT.max_points(route_id))
 	var best := best_map()
+	var had := best_stars(route_id)
 	best[route_id] = maxi(int(best.get(route_id, 0)), st)
 	Save.set_v("mtr_best", best)
 	Save.set_v("mtr_runs", int(Save.get_v("mtr_runs", 0)) + 1)
 	Save.save()
 	_clear()
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
 	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 8)
-	sc.add_child(vb)
-	vb.add_child(_wrap(Loc.t("mtr_done"), 34, UI.RED))
+	vb.add_theme_constant_override("separation", UI.S2)
 	vb.add_child(_wrap(Loc.pick(r["title"]), 24, UI.INDIGO))
-	vb.add_child(UI.stars(st, 36))
-	vb.add_child(_wrap(Loc.t("mtr_result") % [points(), MT.max_points(route_id)], 24, UI.INDIGO))
 	vb.add_child(_chip(str(r["label"])))
 	var stops: Array = r["stops"]
 	for i in stops.size():
 		_stop_block(vb, i, stops[i])
-	vb.add_child(_wrap(Loc.t("mtr_sources") % "; ".join(PackedStringArray(r["sources"])), 16, Color(UI.INK, 0.7)))
-	vb.add_child(_wrap(Loc.t("mtr_note"), 16, Color(UI.INK, 0.7)))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	_body.add_child(row)
-	var again := UI.primary(_btn(Loc.t("mtr_again"), func(): start_route(route_id, _seed + 1)))
-	row.add_child(again)
-	row.add_child(_btn(Loc.t("mtr_other"), show_home))
-	_focus.call_deferred(again)
+	vb.add_child(_wrap(Loc.t("mtr_sources") % "; ".join(PackedStringArray(r["sources"])), 16, UI.INK_SOFT))
+	Shell.finish(_body, {"won": st > 0, "head": Loc.t("mtr_done"), "stars": st, "score": points(), "new_best": st > had,
+		"stats": [Loc.t("mtr_result") % [points(), MT.max_points(route_id)]], "body": UI.card(vb), "note": Loc.t("mtr_note"),
+		"buttons": [[Loc.t("mtr_other"), show_home, "quiet"], [Loc.t("mtr_again"), func(): start_route(route_id, _seed + 1), "primary"]]})

@@ -6,6 +6,7 @@ extends Control
 ## review; see docs/research/daily_life.md). Save keys: dl_seen, dl_best.
 ## Args: back (scene to return to, default "explore"), period (period id to open first), quiz (true = start the quiz).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const Core := preload("res://src/core/daily_life.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
 const ACCENTS: Array[Color] = [UI.RED, UI.INDIGO, UI.GREEN, Color("a8761a")]
@@ -17,6 +18,11 @@ var _pid := ""
 var _theme := ""
 var _list_btns: Dictionary = {}   # period id -> button
 var _seen_lbl: Label
+var _content: VBoxContainer
+var _main: Control              # list and cards; steps aside for the end card
+var _end: Control
+var _score_lbl: Label           # in the plaque
+var _plaque_on := true
 var _scroll: ScrollContainer
 var _detail: VBoxContainer
 var _in_quiz := false
@@ -33,7 +39,8 @@ var _next_btn: Button
 func _ready() -> void:
 	_rng.randomize()
 	_d = Core.load_all()
-	var content := UI.page(self, Loc.t("dlife_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("dlife_title"), str(args.get("back", "explore")), {"help": Shell.steps([Loc.t("dlife_intro")])})
+	_content = content
 	content.add_theme_constant_override("separation", 8)
 	if Core.cards(_d).is_empty():
 		content.add_child(UI.label(Loc.t("dlife_empty"), 26, UI.RED))
@@ -42,6 +49,7 @@ func _ready() -> void:
 	hb.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	hb.add_theme_constant_override("separation", 14)
 	content.add_child(hb)
+	_main = hb
 	_build_list(hb)
 	var rp := PanelContainer.new()
 	rp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -89,7 +97,7 @@ func _build_list(hb: HBoxContainer) -> void:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		list.add_child(b)
 		_list_btns[id] = b
-	_seen_lbl = UI.label("", 16, Color(UI.INK, 0.7), HORIZONTAL_ALIGNMENT_CENTER)
+	_seen_lbl = UI.label("", 16, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER)
 	lv.add_child(_seen_lbl)
 	_refresh_seen()
 
@@ -101,11 +109,27 @@ func _refresh_seen() -> void:
 func _mark_list() -> void:
 	for id: String in _list_btns:
 		var b: Button = _list_btns[id]
-		b.modulate = Color(1, 1, 1) if (id == _pid and not _in_quiz) else Color(1, 1, 1, 0.85)
-		b.add_theme_color_override("font_color", UI.RED if (id == _pid and not _in_quiz) else UI.INK)
+		UI.selected(b, id == _pid and not _in_quiz)
+
+
+## The score plaque belongs to the quiz: reading pages go without it.
+func _show_plaque(on: bool) -> void:
+	if on == _plaque_on:
+		return
+	_plaque_on = on
+	_content.get_meta("shell").on_card(-1 if on else 1)
+
+
+func _drop_end() -> void:
+	if _end != null:
+		_content.remove_child(_end)
+		_end.queue_free()
+		_end = null
+	_main.visible = true
 
 
 func _clear() -> void:
+	_drop_end()
 	for c in _detail.get_children():
 		_detail.remove_child(c)
 		c.queue_free()
@@ -125,13 +149,14 @@ func show_period(id: String, theme: String = "") -> void:
 		theme = str(cs[0]["t"])
 	_theme = theme
 	_clear()
+	_show_plaque(false)
 	_mark_list()
 	var p := Core.period(_d, id)
 	var idx := Core.periods(_d).find(p)
 	var accent: Color = ACCENTS[idx % ACCENTS.size()]
 	var head := UI.label(Loc.pick(p), 32, accent, HORIZONTAL_ALIGNMENT_LEFT, false)
 	_detail.add_child(head)
-	_detail.add_child(UI.label(Loc.pick({"vi": p.get("years_vi", ""), "en": p.get("years_en", "")}), 19, Color(UI.INK, 0.75)))
+	_detail.add_child(UI.label(Loc.pick({"vi": p.get("years_vi", ""), "en": p.get("years_en", "")}), 19, UI.INK_SOFT))
 	var tabs := HFlowContainer.new()
 	tabs.add_theme_constant_override("h_separation", 6)
 	tabs.add_theme_constant_override("v_separation", 6)
@@ -140,7 +165,7 @@ func show_period(id: String, theme: String = "") -> void:
 		var t := str(c["t"])
 		var b := UI.button(Loc.t("dlife_theme_" + t), show_period.bind(id, t), Vector2(110, 56))
 		if t == theme:
-			UI.primary(b)
+			UI.selected(b)
 		tabs.add_child(b)
 	var cur := Core.card(_d, "%s_%s" % [id, theme])
 	_add_card(cur, accent)
@@ -156,7 +181,7 @@ func show_period(id: String, theme: String = "") -> void:
 	var nb := UI.button(Loc.t("dlife_next") + " >", show_period.bind(id, next_t), Vector2(0, 56))
 	nb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nav.add_child(nb)
-	_detail.add_child(UI.label(Loc.t("dlife_draft"), 16, Color(UI.INK, 0.65)))
+	_detail.add_child(UI.label(Loc.t("dlife_draft"), 16, UI.INK_SOFT))
 	if Core.mark_seen(Save, str(cur["id"])):
 		_refresh_seen()
 
@@ -181,7 +206,7 @@ func _add_card(c: Dictionary, accent: Color) -> void:
 	_add_text(tv, Core.text(c, "vi"), Core.text(c, "en"), 21)
 	if bool(c.get("thin", false)):
 		tv.add_child(UI.label(Loc.t("dlife_thin"), 17, UI.RED))
-	var src := UI.label("%s: %s" % [Loc.t("dlife_source"), str(c.get("src", ""))], 15, Color(UI.INK, 0.65))
+	var src := UI.label("%s: %s" % [Loc.t("dlife_source"), str(c.get("src", ""))], 15, UI.INK_SOFT)
 	v.add_child(src)
 	# Then vs now
 	var pair: BoxContainer = VBoxContainer.new() if _narrow() else HBoxContainer.new()
@@ -214,7 +239,7 @@ func _add_text(into: Control, vi: String, en: String, size: int) -> void:
 	var d := {"vi": vi, "en": en}
 	into.add_child(UI.label(Loc.pick(d), size))
 	if Loc.bilingual and Loc.pick(d, Loc.other()) != "":
-		into.add_child(UI.label(Loc.pick(d, Loc.other()), maxi(size - 3, 15), Color(UI.INK, 0.7)))
+		into.add_child(UI.label(Loc.pick(d, Loc.other()), maxi(size - 3, 15), UI.INK_SOFT))
 
 
 func _kind_label(kind: String) -> Label:
@@ -237,6 +262,9 @@ func start_quiz() -> void:
 	_qs = Core.quiz(_d, _rng)
 	_qi = 0
 	_score = 0
+	_score_lbl = Shell.stat(_content, "score", "coin")
+	_score_lbl.text = "0/%d" % _qs.size()
+	_show_plaque(true)
 	_mark_list()
 	_show_question()
 
@@ -268,13 +296,15 @@ func _show_question() -> void:
 		b.name = "Choice%d" % i
 		_detail.add_child(b)
 		_choice_btns.append(b)
+	if not _choice_btns.is_empty() and is_inside_tree():
+		_choice_btns[0].grab_focus()
 	_feedback = UI.label("", 20, UI.INK)
 	_detail.add_child(_feedback)
 	_next_btn = UI.button(Loc.t("dlife_q_next") if _qi + 1 < _qs.size() else Loc.t("dlife_q_finish"), _on_next, Vector2(0, 56))
 	_next_btn.name = "QNext"
 	_next_btn.visible = false
 	_detail.add_child(_next_btn)
-	_detail.add_child(UI.label(Loc.t("dlife_draft"), 16, Color(UI.INK, 0.65)))
+	_detail.add_child(UI.label(Loc.t("dlife_draft"), 16, UI.INK_SOFT))
 
 
 func answer(i: int) -> void:
@@ -285,6 +315,8 @@ func answer(i: int) -> void:
 	var ok := i == int(q["answer"])
 	if ok:
 		_score += 1
+		_score_lbl.text = "%d/%d" % [_score, _qs.size()]
+		Shell.bump(_score_lbl)
 		_feedback.text = Loc.t("dlife_right")
 		_feedback.add_theme_color_override("font_color", UI.GREEN)
 	else:
@@ -308,12 +340,12 @@ func _on_next() -> void:
 func _show_result() -> void:
 	_clear()
 	var fresh := Core.record_score(Save, _score)
-	_detail.add_child(UI.label(Loc.t("dlife_result") % [_score, _qs.size()], 30, UI.RED))
-	if fresh:
-		_detail.add_child(UI.label(Loc.t("dlife_new_best"), 24, UI.GREEN))
-	_detail.add_child(UI.label(Loc.t("dlife_best") % [Core.best(Save), Core.QUIZ_LEN], 20, Color(UI.INK, 0.8)))
-	_detail.add_child(UI.primary(UI.button(Loc.t("dlife_again"), start_quiz, Vector2(0, 60))))
-	_detail.add_child(UI.button(Loc.t("dlife_to_cards"), show_period.bind(_pid if _pid != "" else str(Core.periods(_d)[0]["id"])), Vector2(0, 56)))
+	var home := _pid if _pid != "" else str(Core.periods(_d)[0]["id"])
+	_main.visible = false
+	_end = Shell.finish(_content, {"won": _score * 2 >= _qs.size(), "head": Loc.t("dlife_result") % [_score, _qs.size()],
+		"score": _score, "score_fmt": "%d/" + str(_qs.size()), "new_best": fresh,
+		"best": Loc.t("dlife_new_best") if fresh else Loc.t("dlife_best") % [Core.best(Save), Core.QUIZ_LEN], "note": Loc.t("dlife_draft"),
+		"buttons": [[Loc.t("dlife_to_cards"), show_period.bind(home), "quiet"], [Loc.t("dlife_again"), start_quiz, "primary", "Again"]]}).get_parent()
 
 
 # ---- icons ----------------------------------------------------------------------------------------

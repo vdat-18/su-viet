@@ -251,7 +251,7 @@ func draw_world(c: Node2D) -> void:
 	for x in [_x0(), _x1()]:
 		var y := top
 		while y < bot:
-			c.draw_line(Vector2(x, y), Vector2(x, minf(y + 16.0, bot)), Color(UI.GOLD, 0.45), 3.0)
+			DrawKit.line(c, Vector2(x, y), Vector2(x, minf(y + 16.0, bot)), Color(UI.GOLD, 0.45), 3.0)
 			y += 30.0
 	_inlet(c, _gate_a(), -1.0, _s("rg_gate_a"))
 	_inlet(c, _gate_b(), 1.0, _s("rg_gate_b"))
@@ -266,12 +266,12 @@ func draw_world(c: Node2D) -> void:
 	DrawKit.disc(c, rp, RING_R, Color(col, 0.08 + (0.1 * pulse if ready_now else 0.0)))
 	DrawKit.circle_line(c, rp, RING_R, Color(col, 0.4 + 0.4 * pulse if ready_now else 0.45), 4.0, 40)
 	if ring_prog > 0.0 and not sprung:
-		c.draw_arc(rp, RING_R - 8.0, -PI * 0.5, -PI * 0.5 + TAU * clampf(ring_prog, 0.0, 1.0), 40, UI.GREEN, 7.0)
+		DrawKit.arc(c, rp, RING_R - 8.0, -PI * 0.5, -PI * 0.5 + TAU * clampf(ring_prog, 0.0, 1.0), 40, UI.GREEN, 7.0)
 	# small watch tower
-	c.draw_line(rp + Vector2(-12, 14), rp + Vector2(-8, -18), INK, 5.0)
-	c.draw_line(rp + Vector2(12, 14), rp + Vector2(8, -18), INK, 5.0)
-	c.draw_rect(Rect2(rp + Vector2(-18, -28), Vector2(36, 12)), Color("7a4a26"))
-	c.draw_rect(Rect2(rp + Vector2(-18, -28), Vector2(36, 12)), INK, false, 2.5)
+	DrawKit.line(c, rp + Vector2(-12, 14), rp + Vector2(-8, -18), INK, 5.0)
+	DrawKit.line(c, rp + Vector2(12, 14), rp + Vector2(8, -18), INK, 5.0)
+	DrawKit.rect(c, Rect2(rp + Vector2(-18, -28), Vector2(36, 12)), Color("7a4a26"))
+	DrawKit.rect(c, Rect2(rp + Vector2(-18, -28), Vector2(36, 12)), INK, false, 2.5)
 	_label(c, rp + Vector2(-110, RING_R + 26.0), _s("rg_lookout"), 16, UI.PAPER)
 	# the two wings rushing out
 	if sprung and not wings.is_empty():
@@ -289,16 +289,16 @@ func draw_world(c: Node2D) -> void:
 func _inlet(c: Node2D, g: Vector2, dir: float, label: String) -> void:
 	var depth := 42.0 * dir
 	var bank := PackedVector2Array([g + Vector2(-34, 0), g + Vector2(34, 0), g + Vector2(24, depth), g + Vector2(-24, depth)])
-	c.draw_colored_polygon(bank, Color("3f7f8c", 0.9))
+	DrawKit.poly(c, bank, Color("3f7f8c", 0.9))
 	var edge := bank.duplicate()
 	edge.append(edge[0])
-	c.draw_polyline(edge, INK, 2.5)
+	DrawKit.pline(c, edge, INK, 2.5)
 	if not sprung:
 		# reed tufts hide the waiting boats
 		for i in 5:
 			var rx := g.x - 30.0 + i * 15.0
 			var base := g + Vector2(rx - g.x, depth * 0.3)
-			c.draw_line(base, base + Vector2(sin(_t * 2.0 + i) * 4.0, -24.0), Color("5c7a3a"), 4.0)
+			DrawKit.line(c, base, base + Vector2(sin(_t * 2.0 + i) * 4.0, -24.0), Color("5c7a3a"), 4.0)
 	var ty := g.y + (-70.0 if dir < 0.0 else 84.0)
 	_label(c, Vector2(g.x - 110.0, ty), label, 18, UI.PAPER)
 
@@ -307,25 +307,32 @@ func _boat(c: Node2D, p: Vector2, ang: float, alpha: float) -> void:
 	var f := Vector2.from_angle(ang)
 	var s := f.orthogonal()
 	var hull := PackedVector2Array([p + f * 30.0, p + f * 10.0 + s * 12.0, p - f * 26.0 + s * 10.0, p - f * 26.0 - s * 10.0, p + f * 10.0 - s * 12.0])
-	c.draw_colored_polygon(hull, Color(UI.GOLD.darkened(0.2), alpha))
+	DrawKit.poly(c, hull, Color(UI.GOLD.darkened(0.2), alpha))
 	var edge := hull.duplicate()
 	edge.append(edge[0])
-	c.draw_polyline(edge, Color(INK, alpha), 2.5)
-	c.draw_line(p, p + Vector2(0, -22), Color(INK, alpha), 3.0)
-	c.draw_colored_polygon(PackedVector2Array([p + Vector2(0, -22), p + Vector2(18, -15), p + Vector2(0, -8)]), Color(UI.RED, alpha))
+	DrawKit.pline(c, edge, Color(INK, alpha), 2.5)
+	DrawKit.line(c, p, p + Vector2(0, -22), Color(INK, alpha), 3.0)
+	DrawKit.poly(c, PackedVector2Array([p + Vector2(0, -22), p + Vector2(18, -15), p + Vector2(0, -8)]), Color(UI.RED, alpha))
 
 
-func draw_overlay(o: Node2D) -> void:
+func draw_spot(o: Node2D) -> void:
 	# fleet meter just under the top bank, along the stretch
 	if not sprung:
 		var w := _x1() - _x0()
 		var r := Rect2(_x0(), run._bank_top() + 46.0, w, 14.0)
-		o.draw_rect(r, Color(INK, 0.55))
-		o.draw_rect(Rect2(r.position, Vector2(w * clampf(meter, 0.0, 1.0), r.size.y)), Color(UI.GREEN if meter >= READY else UI.GOLD, 0.9))
+		DrawKit.rect(o, r, Color(INK, 0.55))
+		DrawKit.rect(o, Rect2(r.position, Vector2(w * clampf(meter, 0.0, 1.0), r.size.y)), Color(UI.GREEN if meter >= READY else UI.GOLD, 0.9))
 		var sweet := r.position.x + w * READY
-		o.draw_rect(Rect2(sweet, r.position.y - 4.0, r.end.x - sweet, r.size.y + 8.0), Color(UI.GREEN, 0.25))
-		o.draw_line(Vector2(sweet, r.position.y - 6.0), Vector2(sweet, r.end.y + 6.0), UI.PAPER, 3.0)
-		o.draw_rect(r, INK, false, 2.5)
+		DrawKit.rect(o, Rect2(sweet, r.position.y - 4.0, r.end.x - sweet, r.size.y + 8.0), Color(UI.GREEN, 0.25))
+		DrawKit.line(o, Vector2(sweet, r.position.y - 6.0), Vector2(sweet, r.end.y + 6.0), UI.PAPER, 3.0)
+		DrawKit.rect(o, r, INK, false, 2.5)
+
+
+func overlay_active() -> bool:
+	return not burning.is_empty() or not splashes.is_empty()
+
+
+func draw_overlay(o: Node2D) -> void:
 	# fire on the hit boats
 	for id in burning:
 		var u: Variant = burning[id]["u"]
@@ -337,8 +344,8 @@ func draw_overlay(o: Node2D) -> void:
 			var ph := _t * 7.0 + j * 1.7 + float(int(id) % 7)
 			var fp := up + Vector2((j - 1.5) * rad * 0.35, -rad * 0.2 - 8.0 * absf(sin(ph)))
 			var hgt := 14.0 + 8.0 * sin(ph * 1.3)
-			o.draw_colored_polygon(PackedVector2Array([fp + Vector2(-6, 0), fp + Vector2(6, 0), fp + Vector2(0, -hgt)]), Color(1.0, 0.45, 0.12, 0.85))
-			o.draw_colored_polygon(PackedVector2Array([fp + Vector2(-3, 0), fp + Vector2(3, 0), fp + Vector2(0, -hgt * 0.55)]), Color(1.0, 0.85, 0.3, 0.9))
+			DrawKit.poly(o, PackedVector2Array([fp + Vector2(-6, 0), fp + Vector2(6, 0), fp + Vector2(0, -hgt)]), Color(1.0, 0.45, 0.12, 0.85))
+			DrawKit.poly(o, PackedVector2Array([fp + Vector2(-3, 0), fp + Vector2(3, 0), fp + Vector2(0, -hgt * 0.55)]), Color(1.0, 0.85, 0.3, 0.9))
 	for s in splashes:
 		var a := float(s["age"]) / 0.6
 		var rr := 30.0 + 60.0 * a

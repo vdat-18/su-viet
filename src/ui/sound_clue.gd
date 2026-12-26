@@ -7,11 +7,17 @@ extends Control
 ## Args: back (scene for the Back button, default "explore"), seed (int, fixed round for tests),
 ##       text (bool, force the mode).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const SC := preload("res://src/core/sound_clue.gd")
 const Palette := preload("res://src/core/palette.gd")
 
+const LEARN_MAX := 3  # missed sounds explained again on the end card
+
 var args: Dictionary = {}
 var _body: VBoxContainer
+var _score_lbl: Label
+var _num_lbl: Label
+var _missed: Array = []  # ids of the sounds guessed wrong in this round
 var _seed := 0
 var _quiz: Array = []
 var _qi := 0
@@ -25,7 +31,8 @@ var _auto_text := false
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("snd_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("snd_title"), str(args.get("back", "explore")), {
+		"help": Shell.steps([Loc.t("snd_intro"), Loc.t("snd_sound_note")])})
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -40,6 +47,8 @@ func _ready() -> void:
 	if SC.count() == 0:
 		_body.add_child(UI.label(Loc.t("snd_empty"), 24, UI.RED))
 		return
+	_score_lbl = Shell.stat(content, "score", "coin")
+	_num_lbl = Shell.stat(content, "question")
 	show_home()
 
 
@@ -99,19 +108,14 @@ func play_item(it: Dictionary) -> void:
 func show_home() -> void:
 	_clear()
 	_quiz = []
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("snd_intro"), 22, UI.INK))
-	if _auto_text and Save.get_v("snd_text", null) == null:
-		vb.add_child(UI.label(Loc.t("snd_auto_note"), 19, UI.INDIGO))
-	var start := UI.primary(_btn(Loc.t("snd_start"), func(): start_quiz()))
-	vb.add_child(start)
-	vb.add_child(_btn(_mode_text(), func(): _toggle_mode()))
 	var best := int(Save.get_v("snd_best", 0))
-	if best > 0:
-		vb.add_child(UI.label(Loc.t("snd_best") % best, 20, UI.GOLD_TEXT))
-	vb.add_child(UI.label(Loc.t("snd_sound_note"), 16, Color(UI.INK, 0.7)))
-	vb.add_child(UI.label(Loc.t("snd_draft"), 16, Color(UI.INK, 0.7)))
-	_focus.call_deferred(start)
+	var warn: Control = null
+	if _auto_text and Save.get_v("snd_text", null) == null:
+		warn = UI.label(Loc.t("snd_auto_note"), 19, UI.INDIGO)
+	Shell.intro(_body, {"steps": Shell.steps([Loc.t("snd_intro")]), "body": warn,
+		"best": Loc.t("snd_best") % best if best > 0 else "", "seal": "done" if best > 0 else "",
+		"extra": _btn(_mode_text(), _toggle_mode), "note": Loc.t("snd_sound_note") + "\n" + Loc.t("snd_draft"),
+		"start_text": Loc.t("snd_start"), "start": start_quiz})
 
 
 # ---- quiz ----------------------------------------------------------------------------------------
@@ -122,6 +126,7 @@ func start_quiz() -> void:
 	_qi = 0
 	_score = 0
 	_correct = 0
+	_missed.clear()
 	_answered = false
 	_last_fb = ""
 	_render_question("")
@@ -132,8 +137,8 @@ func _render_question(feedback: String) -> void:
 	var q: Dictionary = _quiz[_qi]
 	var it := SC.find(str(q["id"]))
 	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("snd_q_num") % [_qi + 1, _quiz.size()], 20, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("snd_q_score") % _score, 20, UI.GOLD_TEXT))
+	_num_lbl.text = Loc.t("snd_q_num") % [_qi + 1, _quiz.size()]
+	_score_lbl.text = Loc.t("snd_q_score") % _score
 	vb.add_child(UI.label(Loc.t("snd_q_read") if _text else Loc.t("snd_q_listen"), 24, UI.INK))
 	var play: Button = null
 	if _text:
@@ -184,10 +189,13 @@ func answer(i: int) -> void:
 		Sfx.play("win")
 		fb = Loc.t("snd_ok")
 	else:
+		_missed.append(str(q["id"]))
 		Sfx.play("lose")
 		fb = Loc.t("snd_no") % Loc.t(SC.key(str(q["id"]), "name"))
 	_last_fb = fb
 	_render_question(fb)
+	if _last_right:
+		Shell.bump(_score_lbl)
 
 
 func _next() -> void:
@@ -201,16 +209,15 @@ func _next() -> void:
 
 
 func _result() -> void:
-	var best := maxi(int(Save.get_v("snd_best", 0)), _score)
+	var old := int(Save.get_v("snd_best", 0))
+	var best := maxi(old, _score)
 	Save.set_v("snd_best", best)
 	Save.set_v("snd_runs", int(Save.get_v("snd_runs", 0)) + 1)
 	Save.save()
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("snd_title"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("snd_result") % [_correct, _quiz.size()], 26, Palette.color("ok"), HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("snd_best") % best, 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
-	var again := UI.primary(_btn(Loc.t("snd_again"), func(): start_quiz()))
-	vb.add_child(again)
-	vb.add_child(_btn(Loc.t("snd_start"), func(): show_home()))
-	_focus.call_deferred(again)
+	var learn: Array = []
+	for id: String in _missed.slice(0, LEARN_MAX):
+		learn.append("%s\n%s  [%s]" % [Loc.t(SC.key(id, "name")), Loc.t(SC.key(id, "fact")), Loc.t("snd_label_" + str(SC.find(id)["label"]))])
+	Shell.finish(_body, {"won": _correct * 2 >= _quiz.size(), "head": Loc.t("snd_result") % [_correct, _quiz.size()],
+		"score": _score, "new_best": _score > old, "best": Loc.t("snd_best") % best, "learn": learn,
+		"buttons": [[Loc.t("snd_start"), show_home, "quiet"], [Loc.t("snd_again"), start_quiz, "primary"]]})

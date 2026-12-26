@@ -10,6 +10,7 @@ extends Control
 ## one is refused. Static screen: no _process, no timer; layout is anchors and containers (nothing assumes a fixed canvas width).
 ## Args: back (default "explore"), era (open this era directly), no_lock (tests: no double-tap guard), out_dir (tests: PNG folder).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const OH := preload("res://src/core/hoi_chuyen_ong_ba.gd")
 const SC := preload("res://src/core/share_card_logic.gd")
 const PAL := preload("res://src/core/palette.gd")
@@ -31,7 +32,8 @@ var _status: Label = null
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("ohi_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("ohi_title"), str(args.get("back", "explore")), {
+		"help": Shell.steps([Loc.t("ohi_intro"), Loc.t("ohi_ask_first")])})
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -102,7 +104,7 @@ func _bi(vb: Control, d: Variant, size: int, col: Color) -> void:
 	if Loc.bilingual and d is Dictionary:
 		var o := Loc.pick(d, Loc.other())
 		if o != "" and o != Loc.pick(d):
-			vb.add_child(_lbl(o, maxi(size - 3, MIN_FONT), Color(UI.INK, 0.65)))
+			vb.add_child(_lbl(o, maxi(size - 3, MIN_FONT), UI.INK_SOFT))
 
 
 # ---- saving ---------------------------------------------------------------------------------------------
@@ -195,16 +197,16 @@ func show_home() -> void:
 		if first == null:
 			first = b
 		vb.add_child(b)
-		vb.add_child(_lbl(Loc.pick(e["blurb"]), 18, Color(UI.INK, 0.75)))
+		vb.add_child(_lbl(Loc.pick(e["blurb"]), 18, UI.INK_SOFT))
 	vb.add_child(_lbl(Loc.t("ohi_stamps_line") % [got.size(), OH.eras().size()], 19, UI.GOLD_TEXT))
-	vb.add_child(_btn(("[x] " if save_on() else "[ ] ") + Loc.t("ohi_save_toggle"), toggle_saving, 56))
-	vb.add_child(_lbl(_save_note(), 20, Color(UI.INK, 0.75)))
+	vb.add_child(UI.selected(_btn(("[x] " if save_on() else "[ ] ") + Loc.t("ohi_save_toggle"), toggle_saving, 56), save_on()))
+	vb.add_child(_lbl(_save_note(), 20, UI.INK_SOFT))
 	var d: Variant = Save.get_v("ohi_data", {})
 	if d is Dictionary and not (d as Dictionary).is_empty():
 		if _del_armed:
 			vb.add_child(_lbl(Loc.t("ohi_delete_sure"), 20, UI.RED))
 		vb.add_child(_btn(Loc.t("ohi_delete_yes") if _del_armed else Loc.t("ohi_delete"), delete_saved, 56))
-	vb.add_child(_lbl(Loc.t("ohi_draft"), 17, Color(UI.INK, 0.7)))
+	vb.add_child(_lbl(Loc.t("ohi_draft"), 17, UI.INK_SOFT))
 	_focus.call_deferred(first)
 
 
@@ -237,7 +239,7 @@ func show_prompt() -> void:
 	vb.add_child(_lbl(Loc.pick(OH.era(_era)["title"]), 20, UI.INDIGO))
 	vb.add_child(_lbl(Loc.t("ohi_q_num") % [_pi + 1, OH.prompts(_era).size()] + "  -  " + Loc.pick(p["theme"]), 22, UI.GOLD_TEXT))
 	_bi(vb, p["q"], 26, UI.INK)
-	vb.add_child(_lbl(Loc.t("ohi_pick_hint"), 18, Color(UI.INK, 0.75)))
+	vb.add_child(_lbl(Loc.t("ohi_pick_hint"), 18, UI.INK_SOFT))
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -250,6 +252,7 @@ func show_prompt() -> void:
 	for i in (p["choices"] as Array).size():
 		var idx: int = i
 		var b := _btn(_choice_text(p, idx, ticked.has(idx)), func(): pick(pid, idx), 60)
+		UI.selected(b, ticked.has(idx))
 		_pick_btns.append(b)
 		grid.add_child(b)
 		if first == null:
@@ -264,7 +267,7 @@ func show_prompt() -> void:
 	_note.text = str(OH.answer(st, pid)["t"])
 	_note.text_changed.connect(func(): _on_note(pid))
 	vb.add_child(_note)
-	_count = _lbl(Loc.t("ohi_note_count") % [_note.text.length(), OH.NOTE_MAX], 20, Color(UI.INK, 0.75))
+	_count = _lbl(Loc.t("ohi_note_count") % [_note.text.length(), OH.NOTE_MAX], 20, UI.INK_SOFT)
 	vb.add_child(_count)
 	_warn = _lbl(Loc.t("ohi_note_private"), 18, PAL.text_color("bad"))
 	_warn.visible = false
@@ -295,6 +298,7 @@ func pick(pid: String, idx: int) -> void:
 	for i in _pick_btns.size():
 		if is_instance_valid(_pick_btns[i]):
 			(_pick_btns[i] as Button).text = _choice_text(_prompt(), i, ticked.has(i))
+			UI.selected(_pick_btns[i], ticked.has(i))
 	_persist()
 
 
@@ -367,17 +371,17 @@ func show_fact(teach: bool = false) -> void:
 	box.add_theme_constant_override("separation", 6)
 	box.add_child(_lbl(Loc.t("ohi_lbl_" + lbl), 21, lcol))
 	_bi(box, fact["text"], 22, UI.INK)
-	box.add_child(_lbl(Loc.t("ohi_source") % str(fact.get("source_name", "")), 20, Color(UI.INK, 0.8)))
+	box.add_child(_lbl(Loc.t("ohi_source") % str(fact.get("source_name", "")), 20, UI.INK_SOFT))
 	if bool(fact.get("check", false)):
 		box.add_child(_lbl(Loc.t("ohi_check"), 20, UI.RED))
-	var det := _lbl(str(fact["source"]), 20, Color(UI.INK, 0.8))
+	var det := _lbl(str(fact["source"]), 20, UI.INK_SOFT)
 	det.visible = false
 	det.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY   # long URLs wrap anywhere
 	var det_b := _btn(Loc.t("ohi_teacher_details"), func(): det.visible = not det.visible, 56)
 	box.add_child(det_b)
 	box.add_child(det)
 	vb.add_child(UI.panel(box))
-	vb.add_child(_lbl(Loc.t("ohi_neutral"), 17, Color(UI.INK, 0.75)))
+	vb.add_child(_lbl(Loc.t("ohi_neutral"), 17, UI.INK_SOFT))
 	var cmp_q := Loc.t("ohi_cmp_q_self") if _era == "mine" else Loc.t("ohi_cmp_q")
 	vb.add_child(_lbl(cmp_q, 23, UI.INDIGO))
 	var cur := str(OH.answer(st, pid)["cmp"])
@@ -388,7 +392,7 @@ func show_fact(teach: bool = false) -> void:
 	for v in OH.COMPARE:
 		var vv: String = v
 		var b := _btn(("[x] " if cur == vv else "[ ] ") + Loc.t("ohi_cmp_" + vv), func(): compare(vv), 60)
-		row.add_child(b)
+		row.add_child(UI.selected(b, cur == vv))
 		if first == null:
 			first = b
 	if cur != "":
@@ -460,7 +464,7 @@ func show_done() -> void:
 	if stamped:
 		vb.add_child(_lbl(Loc.t("ohi_stamp_got") % Loc.pick(OH.era(_era)["title"]), 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	else:
-		vb.add_child(_lbl(Loc.t("ohi_stamp_none"), 19, Color(UI.INK, 0.75), HORIZONTAL_ALIGNMENT_CENTER))
+		vb.add_child(_lbl(Loc.t("ohi_stamp_none"), 19, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(_lbl(Loc.t("ohi_thanks"), 20, UI.INDIGO))
 	var mk := UI.primary(_btn(Loc.t("ohi_make_card"), make_card, 64))
 	vb.add_child(mk)
@@ -488,7 +492,7 @@ func make_card() -> void:
 	vb.add_child(view)
 	_status = _lbl(Loc.t("ohi_card_ready") if view.texture != null else Loc.t("ohi_save_fail"), 18, UI.INDIGO)
 	vb.add_child(_status)
-	vb.add_child(_lbl(Loc.t("ohi_card_local"), 17, Color(UI.INK, 0.8)))
+	vb.add_child(_lbl(Loc.t("ohi_card_local"), 17, UI.INK_SOFT))
 	var save_b := UI.primary(_btn(Loc.t("ohi_card_save"), do_save, 60))
 	vb.add_child(save_b)
 	vb.add_child(_btn(Loc.t("ohi_card_share"), do_share, 60))

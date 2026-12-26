@@ -83,6 +83,10 @@
   "vi": "Lượt của %s",
   "en": "%s's turn"
  },
+ "tt_turn_you": {
+  "vi": "Lượt của bạn",
+  "en": "Your turn"
+ },
  "tt_counts": {
   "vi": "%s: còn %d thẻ | %s: còn %d thẻ | Bộ bài: %d",
   "en": "%s: %d cards left | %s: %d cards left | Deck: %d"

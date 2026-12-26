@@ -2,21 +2,22 @@ extends Control
 ## "Ghep ba Su Viet" (history match-three). A 7 x 7 board of six historic tiles drawn with simple shapes
 ## (each has its own shape AND colour). Swap two neighbours (tap-tap, drag, or keys) to line up 3+; 4 makes an
 ## arrow tile, 5 a rainbow tile. Every few moves a history card (true/false, from the quiz data) can win 2 moves.
-## Home = mode (easy / normal) + 12 levels. Play = one drawn board (_draw, redrawn only while a tween runs or
-## after input; no _process) and a side column with the numbers, Hint and Back. After a game: stars, score,
-## best and the "You just learned" facts.
+## Home = mode (easy / normal) + 12 levels. Play = goals on the left, one drawn board (_draw, redrawn only while a
+## tween runs or after input; no _process), Hint and Back on the right; moves and score in the header plaque. After a
+## game: stars, score, best and the "You just learned" facts. Header and cards (home, history card, result): game_shell.gd.
 ## Logic: src/core/match_logic.gd. Data: src/data/match_three.json (AI draft, needs a teacher's review).
 ## Save keys: m3_stars {"n_l1": 0-3, "e_l1": ...}, m3_best {same keys: score}, m3_easy (bool).
 ## Keys: arrows move the cursor (or swap the selected tile), Enter / Space select, H hint, R restart.
 ## Args: back (scene to return to, default "explore"), level (int: start that level), easy (bool).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const MT := preload("res://src/core/match_logic.gd")
 
 const COLS: Array[Color] = [Color("c58b1e"), Color("2b7bbf"), Color("3c9a52"), Color("7f8a98"), Color("c04b2d"), Color("8b57b8")]
 const C_DARK := Color(0.16, 0.1, 0.05)
 const C_GOLD := Color("d9a12b")
 const C_TILE := Color("f4ead3")
-const C_TRAY := Color("d9c9a3")
+const FRAME := 8.0             # lacquer rim around the tiles
 
 
 ## Tile shapes, shared by the board and the legend on the home screen.
@@ -95,10 +96,12 @@ class Tiles extends RefCounted:
 			ci.draw_arc(c, r * 1.12, 0, TAU, 28, Color(C_GOLD, a), maxf(2.0, r * 0.12))
 
 
-## The six tiles with their names, for the home screen.
+## The six tiles with their names, for the home screen: two rows of three.
 class Legend extends Control:
+	const ROW := 82.0
+
 	func _init() -> void:
-		custom_minimum_size = Vector2(280, 78)
+		custom_minimum_size = Vector2(280, ROW * 2.0)
 		size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
@@ -107,16 +110,17 @@ class Legend extends Control:
 			queue_redraw()
 
 	func _draw() -> void:
-		var font := get_theme_default_font()
-		var cw := size.x / 6.0
-		var r := minf(cw * 0.34, 22.0)
+		var font: Font = UI.ACCESS.font(UI.FONT_BODY, "body")
+		var cw := size.x / 3.0
 		for i in 6:
-			var cx := (i + 0.5) * cw
-			Tiles.draw_tile(self, Vector2(cx, 4.0 + r + 2.0), r, i, 0)
+			var at := Vector2((i % 3 + 0.5) * cw, (i / 3) * ROW)
+			Tiles.draw_tile(self, at + Vector2(0, 26), 22.0, i, 0)
 			var name := Loc.t("m3_tile_" + str(i))
-			var fs := 15
-			var tw := font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
-			draw_string(font, Vector2(cx - tw.x * 0.5, 4.0 + 2.0 * r + 22.0), name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, C_DARK)
+			var fs := UI.fs(UI.T_CAPTION)
+			while fs > UI.T_MICRO and font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > cw - 4.0:
+				fs -= 1
+			var tw := font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			draw_string(font, at + Vector2(-tw * 0.5, 72), name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UI.INK)
 
 
 ## The drawn, tappable board. Emits swap_asked(a, b).
@@ -146,6 +150,7 @@ class Board extends Control:
 		set(v):
 			swt = v
 			queue_redraw()
+	static var _tray: StyleBoxFlat
 	var _press := -1
 	var _press_pos := Vector2.ZERO
 	var _dragged := false
@@ -156,14 +161,15 @@ class Board extends Control:
 		size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		size_flags_vertical = Control.SIZE_EXPAND_FILL
 
-	func strip_h() -> float:
-		return 34.0
-
 	func geom() -> Dictionary:
-		var avail := size.y - strip_h()
-		var cell := floorf(minf(size.x / MT.W, avail / MT.H))
-		cell = maxf(cell, 8.0)
-		return {"cell": cell, "ox": (size.x - cell * MT.W) * 0.5, "oy": strip_h() + (avail - cell * MT.H) * 0.5}
+		var cell := maxf(floorf(minf((size.x - 2.0 * FRAME) / MT.W, (size.y - 2.0 * FRAME) / MT.H)), 8.0)
+		return {"cell": cell, "ox": floorf((size.x - cell * MT.W) * 0.5), "oy": floorf((size.y - cell * MT.H) * 0.5)}
+
+	## Outline of one cell in two inks, so it reads on every tile.
+	func _ring(at: Vector2, side: float, col: Color, w: float) -> void:
+		var r := Rect2(at, Vector2(side, side)).grow(-3.0)
+		draw_rect(r, C_DARK, false, w + 4.0)
+		draw_rect(r, col, false, w)
 
 	func cell_at(p: Vector2) -> int:
 		var g := geom()
@@ -265,36 +271,10 @@ class Board extends Control:
 		var oy: float = g["oy"]
 		var t: Array = gt if use_anim else s["t"]
 		var sp: Array = gsp if use_anim else s["sp"]
-		# --- goals strip
-		var sh := strip_h()
-		draw_rect(Rect2(0, 0, size.x, sh), Color(0.93, 0.89, 0.78))
-		draw_rect(Rect2(0, 0, size.x, sh), Color(0.2, 0.12, 0.05, 0.7), false, 2.0)
-		var gx := 10.0
-		for gl: Dictionary in s["goals"]:
-			var have := MT.progress(s, gl)
-			var need := int(gl["n"])
-			var done := have >= need
-			var label := "%d/%d" % [mini(have, need), need]
-			if str(gl["kind"]) == "score":
-				label = "%d/%d" % [mini(have, need), need]
-				# a star marks the points goal
-				var sc := PackedVector2Array()
-				for k in 10:
-					sc.append(Vector2(gx + 11, sh * 0.5) + Vector2.from_angle(-PI * 0.5 + k * PI / 5.0) * (11.0 if k % 2 == 0 else 5.0))
-				draw_colored_polygon(sc, C_GOLD)
-				draw_polyline(PackedVector2Array([sc[0], sc[1], sc[2], sc[3], sc[4], sc[5], sc[6], sc[7], sc[8], sc[9], sc[0]]), C_DARK, 1.0)
-			else:
-				Tiles.draw_tile(self, Vector2(gx + 11, sh * 0.5), 11.0, int(gl["t"]), 0)
-			var tw := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 18)
-			draw_string(font, Vector2(gx + 28, sh * 0.5 + 6.5), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, C_DARK)
-			if done:
-				var cx := gx + 28 + tw.x + 8
-				draw_polyline(PackedVector2Array([Vector2(cx, sh * 0.5), Vector2(cx + 5, sh * 0.5 + 6), Vector2(cx + 14, sh * 0.5 - 7)]), Color("2e8b3d"), 3.0)
-				gx = cx + 22
-			else:
-				gx += 28 + tw.x + 16
-		# --- tray and tiles
-		draw_rect(Rect2(ox - 3, oy - 3, cell * MT.W + 6, cell * MT.H + 6), C_TRAY)
+		# --- lacquer tray and tiles
+		if _tray == null:
+			_tray = UI.box(UI.LACQUER, UI.GOLD, UI.R_L, 2, 0)
+		draw_style_box(_tray, Rect2(ox, oy, cell * MT.W, cell * MT.H).grow(FRAME))
 		for i in MT.W * MT.H:
 			var x := i % MT.W
 			var y := i / MT.W
@@ -323,21 +303,22 @@ class Board extends Control:
 		# --- selection, hint, keyboard cursor
 		if not hint.is_empty():
 			for hi: int in hint:
-				draw_rect(Rect2(ox + (hi % MT.W) * cell + 2, oy + (hi / MT.W) * cell + 2, cell - 4, cell - 4), C_GOLD, false, 4.0)
+				_ring(Vector2(ox + (hi % MT.W) * cell, oy + (hi / MT.W) * cell), cell, C_GOLD, 4.0)
 			var h0 := Vector2(ox + (int(hint[0]) % MT.W + 0.5) * cell, oy + (int(hint[0]) / MT.W + 0.5) * cell)
 			var h1 := Vector2(ox + (int(hint[1]) % MT.W + 0.5) * cell, oy + (int(hint[1]) / MT.W + 0.5) * cell)
+			draw_line(h0, h1, C_DARK, 9.0)
 			draw_line(h0, h1, C_GOLD, 5.0)
 		if sel >= 0:
-			draw_rect(Rect2(ox + (sel % MT.W) * cell + 1, oy + (sel / MT.W) * cell + 1, cell - 2, cell - 2), Color("d6452f"), false, 4.0)
+			_ring(Vector2(ox + (sel % MT.W) * cell, oy + (sel / MT.W) * cell), cell, UI.RED, 5.0)
 		if has_focus():
-			draw_rect(Rect2(ox + (cursor % MT.W) * cell + 3, oy + (cursor / MT.W) * cell + 3, cell - 6, cell - 6), Color("2b6cb0"), false, 2.0)
+			draw_rect(Rect2(ox + (cursor % MT.W) * cell + 3, oy + (cursor / MT.W) * cell + 3, cell - 6, cell - 6), UI.INDIGO, false, 3.0)
 		if msg != "":
-			var fsz := 22
+			var fsz := UI.fs(UI.T_BODY)
+			font = UI.ACCESS.font(UI.FONT_STRONG, "strong")
 			var tw2 := font.get_string_size(msg, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz)
 			var rr := Rect2(size.x * 0.5 - tw2.x * 0.5 - 14, oy + cell * MT.H * 0.45 - tw2.y * 0.5 - 6, tw2.x + 28, tw2.y + 12)
-			draw_rect(rr, Color(0.12, 0.08, 0.04, 0.88))
-			draw_rect(rr, C_GOLD, false, 2.0)
-			draw_string(font, Vector2(rr.position.x + 14, rr.position.y + 6 + font.get_ascent(fsz)), msg, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz, Color.WHITE)
+			draw_style_box(_tray, rr)
+			draw_string(font, Vector2(rr.position.x + 14, rr.position.y + 6 + font.get_ascent(fsz)), msg, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz, UI.PAPER_LIGHT)
 
 
 var args: Dictionary = {}
@@ -348,8 +329,10 @@ var fast := false              # tests: no animation
 var _body: VBoxContainer
 var _row: HBoxContainer
 var _board: Board
-var _hud: Label
+var _moves_lbl: Label
+var _score_lbl: Label
 var _next_lbl: Label
+var _goal_rows: Array = []      # {goal, bar, count, tick}
 var _hint_btn: Button
 var _card_panel: Control
 var _card: Dictionary = {}
@@ -358,7 +341,7 @@ var _card_total := 0
 var _busy := false
 var _over := false
 var _seed := 0
-var _hud_text := ""
+var _seen := [0, 0]             # moves and score last shown
 var _msg_token := 0
 var _pool: Array = []
 var _used: Dictionary = {}
@@ -371,7 +354,10 @@ func _ready() -> void:
 	_pool = MT.card_pool(Data.quiz)
 	easy = bool(args["easy"]) if args.has("easy") else bool(Save.get_v("m3_easy", false))
 	fast = bool(args.get("fast", false))
-	var content := UI.page(self, Loc.t("m3_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("m3_title"), str(args.get("back", "explore")), {
+		"help": Shell.steps([Loc.t("m3_intro"), Loc.t("m3_intro2")])})
+	_moves_lbl = Shell.stat(content, "moves")
+	_score_lbl = Shell.stat(content, "score", "coin")
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -400,7 +386,7 @@ func _unhandled_key_input(e: InputEvent) -> void:
 
 func _clear() -> void:
 	_board = null
-	_hud = null
+	_goal_rows.clear()
 	_next_lbl = null
 	_hint_btn = null
 	_card_panel = null
@@ -446,64 +432,143 @@ func _show_home() -> void:
 	_clear()
 	_over = false
 	s = {}
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	sc.add_child(vb)
-	vb.add_child(UI.label(Loc.t("m3_intro"), 22, UI.INK))
-	vb.add_child(UI.label(Loc.t("m3_intro2"), 20, Color(UI.INK, 0.85)))
-	vb.add_child(UI.label(Loc.t("m3_legend"), 20, UI.INDIGO))
-	vb.add_child(Legend.new())
-	vb.add_child(UI.label(Loc.t("m3_mode"), 22, UI.INDIGO))
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", UI.S3)
+	list.custom_minimum_size.x = 600
 	var mrow := HBoxContainer.new()
-	mrow.add_theme_constant_override("separation", 10)
-	vb.add_child(mrow)
+	mrow.add_theme_constant_override("separation", UI.S3)
+	list.add_child(mrow)
 	for m in [true, false]:
 		var mode_easy: bool = m
-		var txt := Loc.t("m3_mode_easy" if mode_easy else "m3_mode_normal")
-		var sel := easy == mode_easy
-		var mb := UI.button(("[x] " if sel else "[ ] ") + txt, func(): _set_mode(mode_easy), Vector2(0, 60))
+		var mb := UI.button(Loc.t("m3_mode_easy" if mode_easy else "m3_mode_normal"), func(): _set_mode(mode_easy), Vector2(200, 60))
 		mb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		mb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		mb.modulate = Color(1.0, 0.88, 0.45) if sel else Color.WHITE
-		mrow.add_child(mb)
+		mrow.add_child(UI.selected(mb, easy == mode_easy))
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", UI.S3)
+	grid.add_theme_constant_override("v_separation", UI.S3)
+	list.add_child(grid)
 	var n := MT.level_count()
 	var cleared := 0
 	var total := 0
+	var first: Button = null   # the newest open level
 	for i in n:
 		var st := maxi(stars_of(i, false), stars_of(i, true))
 		total += st
 		if st >= 1:
 			cleared += 1
-	vb.add_child(UI.label(Loc.t("m3_progress") % [cleared, n, total], 20, UI.INDIGO))
-	var first: Button = null
-	for i in n:
-		var lv: Dictionary = MT.levels()[i]
-		var txt2: String
+		var b := _level_button(i)
+		grid.add_child(b)
 		if unlocked(i):
-			var g := MT.new_game(i, easy, 1)
-			var key := ("e_" if easy else "n_") + _lid(i)
-			var tail := (Loc.t("m3_level_stars") % [stars_of(i, easy), best_of(i, easy)]) if _map("m3_stars").has(key) else Loc.t("m3_level_new")
-			var goals: Array = []
-			for gl: Dictionary in g["goals"]:
-				goals.append(_goal_text(gl))
-			txt2 = "%s  (%s)\n%s · %s" % [Loc.t("m3_level_btn") % [i + 1, Loc.pick(lv["name"])], tail, " + ".join(goals), Loc.t("m3_level_moves") % int(g["moves_total"])]
-		else:
-			txt2 = Loc.t("m3_level_locked") % (i + 1)
-		var b := UI.button(txt2, func(): open_level(i), Vector2(0, 72))
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.disabled = not unlocked(i)
-		vb.add_child(b)
-		if unlocked(i) and (first == null or not unlocked(i + 1) if i + 1 < n else true):
-			first = b   # focus the newest open level
-	vb.add_child(UI.label(Loc.t("m3_draft"), 16, Color(UI.INK, 0.7)))
+			first = b
+	var pictures := VBoxContainer.new()
+	pictures.add_theme_constant_override("separation", UI.S1)
+	pictures.add_child(UI.label(Loc.t("m3_legend"), UI.T_CAPTION, UI.INK_SOFT))
+	pictures.add_child(Legend.new())
+	var room := MarginContainer.new()  # for the focus ring and the lower edge of the buttons
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	room.add_child(list)
+	Shell.intro(_body, {"lead": Loc.t("m3_progress") % [cleared, n, total], "steps": Shell.steps([Loc.t("m3_intro")]),
+		"extra": room, "aside": pictures, "wide": true, "note": Loc.t("m3_draft"),
+		"seal": "best" if total >= n * 3 else ("good" if cleared >= n else "")})
 	if first:
 		first.grab_focus()
+
+
+## One level: number coin, name, what to collect, stars won. All the numbers in words are in its tooltip.
+func _level_button(i: int) -> Button:
+	var lv: Dictionary = MT.levels()[i]
+	var open := unlocked(i)
+	var key := ("e_" if easy else "n_") + _lid(i)
+	var played := _map("m3_stars").has(key)
+	var b := UI.button("", func(): open_level(i), Vector2(260, 84))
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.disabled = not open
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", UI.S3)
+	var coin := Control.new()
+	coin.custom_minimum_size = Vector2(40, 40)
+	coin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	coin.draw.connect(_draw_coin.bind(coin, i + 1, open))
+	row.add_child(coin)
+	var words := VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	words.add_theme_constant_override("separation", UI.S1)
+	row.add_child(words)
+	if open:
+		var g := MT.new_game(i, easy, 1)
+		var name := UI.label(Loc.pick(lv["name"]), UI.T_CAPTION, UI.INK)
+		name.add_theme_font_override("font", UI.ACCESS.font(UI.FONT_STRONG, "strong"))
+		words.add_child(name)
+		var line := HBoxContainer.new()
+		line.add_theme_constant_override("separation", UI.S1)
+		words.add_child(line)
+		var goals: Array = []
+		for gl: Dictionary in g["goals"]:
+			goals.append(_goal_text(gl))
+			line.add_child(_goal_pic(gl, 24.0))
+			var need := UI.label(str(int(gl["n"])), UI.T_CAPTION, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
+			line.add_child(need)
+		var gap := Control.new()
+		gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		line.add_child(gap)
+		var won := UI.stars(stars_of(i, easy), 20.0)
+		won.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		line.add_child(won)
+		var tail := (Loc.t("m3_level_stars") % [stars_of(i, easy), best_of(i, easy)]) if played else Loc.t("m3_level_new")
+		b.set_meta("tip", "%s (%s)\n%s · %s" % [Loc.t("m3_level_btn") % [i + 1, Loc.pick(lv["name"])], tail, " + ".join(goals),
+			Loc.t("m3_level_moves") % int(g["moves_total"])])
+		if not played:
+			UI.tone(b, "gold")
+	else:
+		words.add_child(UI.label(Loc.t("m3_level_locked") % (i + 1), UI.T_CAPTION, UI.INK_SOFT))
+	var box := MarginContainer.new()
+	UI.full(box)
+	for side: Array in [["left", 14], ["right", 14], ["top", 8], ["bottom", 12]]:
+		box.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	box.add_child(row)
+	b.add_child(box)
+	_let_through(box)
+	box.minimum_size_changed.connect(func(): b.custom_minimum_size.y = maxf(84.0, box.get_combined_minimum_size().y))
+	return b
+
+
+## The button under the words takes the press.
+func _let_through(n: Node) -> void:
+	if n is Control:
+		(n as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for c in n.get_children():
+		_let_through(c)
+
+
+func _draw_coin(c: Control, n: int, open: bool) -> void:
+	var font: Font = UI.ACCESS.font(UI.FONT_STRONG, "strong")
+	c.draw_circle(Vector2(20, 20), 20.0, UI.INK if open else UI.INK_SOFT, true, -1.0, true)
+	c.draw_circle(Vector2(20, 20), 17.5, UI.GOLD if open else UI.PAPER_SHADE, true, -1.0, true)
+	if not open:
+		var lock := UI.icon_tex("lock", 24, UI.INK)
+		if lock:
+			c.draw_texture_rect(lock, Rect2(8, 8, 24, 24), false)
+		return
+	c.draw_arc(Vector2(20, 20), 14.5, 0.0, TAU, 28, Color(UI.INK, 0.45), 1.0, true)
+	c.draw_string(font, Vector2(0, 20.0 + (font.get_ascent(20) - font.get_descent(20)) * 0.5), str(n), HORIZONTAL_ALIGNMENT_CENTER, 40, 20, UI.INK)
+
+
+## What a goal asks for: the tile itself, or a star for points.
+func _goal_pic(g: Dictionary, px: float) -> Control:
+	var c: Control
+	if str(g["kind"]) == "score":
+		c = UI.stars(1, px, 1)
+	else:
+		c = Control.new()
+		c.custom_minimum_size = Vector2(px, px)
+		c.draw.connect(func(): Tiles.draw_tile(c, Vector2(px, px) * 0.5, px * 0.44, int(g["t"]), 0))
+	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return c
 
 
 func _set_mode(mode_easy: bool) -> void:
@@ -559,25 +624,71 @@ func restart() -> void:
 
 func _build_play() -> void:
 	_clear()
+	var low := get_viewport_rect().size.y < 600.0
 	_row = HBoxContainer.new()
 	_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_row.add_theme_constant_override("separation", 12)
+	_row.add_theme_constant_override("separation", UI.S4)
 	_body.add_child(_row)
+	_row.add_child(_goal_card(low))
 	_board = Board.new()
 	_board.swap_asked.connect(func(a: int, b: int): try_swap(a, b))
 	_row.add_child(_board)
 	var side := VBoxContainer.new()
-	side.custom_minimum_size = Vector2(170, 0)
-	side.add_theme_constant_override("separation", 8)
+	side.custom_minimum_size = Vector2(180 if low else 230, 0)
+	side.alignment = BoxContainer.ALIGNMENT_CENTER
+	side.add_theme_constant_override("separation", UI.S3)
 	_row.add_child(side)
-	_hud = UI.label("", 20, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, true)
-	side.add_child(_hud)
-	_next_lbl = UI.label("", 16, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, true)
-	side.add_child(_next_lbl)
-	_hint_btn = UI.button(Loc.t("m3_hint"), show_hint, Vector2(0, 56))
+	_hint_btn = UI.button_icon("search", Loc.t("m3_hint"), show_hint, Vector2(0, 64))
 	side.add_child(_hint_btn)
-	side.add_child(UI.button(Loc.t("m3_exit"), _show_home, Vector2(0, 56)))
+	side.add_child(UI.quiet(UI.button(Loc.t("m3_exit"), _show_home, Vector2(0, 56))))
 	_board.grab_focus()
+
+
+## Level name, one bar per goal, and how long until the next history card.
+func _goal_card(low: bool) -> Control:
+	var g := MT.new_game(li, easy, 1)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", UI.S1 if low else UI.S3)
+	if not low:
+		vb.add_child(UI.heading(Loc.t("m3_level_btn") % [li + 1, Loc.pick(MT.levels()[li]["name"])], UI.T_H3))
+	for gl: Dictionary in g["goals"]:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", UI.S3)
+		row.add_child(_goal_pic(gl, 28.0 if low else 44.0))
+		var words := VBoxContainer.new()
+		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		words.add_theme_constant_override("separation", UI.S1)
+		row.add_child(words)
+		if not low:
+			words.add_child(UI.label(_goal_text(gl), UI.T_CAPTION, UI.INK))
+		var bar := UI.bar("jade", 16)
+		bar.max_value = int(gl["n"])
+		words.add_child(bar)
+		var line := HBoxContainer.new()
+		line.add_theme_constant_override("separation", UI.S2)
+		words.add_child(line)
+		var count := UI.heading("", UI.T_CAPTION, UI.INK)
+		count.autowrap_mode = TextServer.AUTOWRAP_OFF
+		line.add_child(count)
+		var tick := UI.mark("ok", 22.0)
+		tick.visible = false
+		line.add_child(tick)
+		vb.add_child(row)
+		_goal_rows.append({"goal": gl, "bar": bar, "count": count, "tick": tick})
+	var next := HBoxContainer.new()
+	next.add_theme_constant_override("separation", UI.S2)
+	var pic := TextureRect.new()
+	pic.texture = UI.icon_tex("scroll", 24, UI.INDIGO)
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	next.add_child(pic)
+	_next_lbl = UI.label("", UI.T_MICRO if low else UI.T_CAPTION, UI.INDIGO)
+	_next_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	next.add_child(_next_lbl)
+	vb.add_child(UI.well(next))
+	var card := UI.card(vb)
+	card.custom_minimum_size.x = 200 if low else 260
+	card.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return card
 
 
 func _say(text: String, secs: float = 1.4) -> void:
@@ -735,10 +846,21 @@ func _after_anim() -> void:
 func _refresh() -> void:
 	if s.is_empty() or _board == null:
 		return
-	var ht := Loc.t("m3_hud") % [int(s["moves_left"]), int(s["score"])]
-	if ht != _hud_text:
-		_hud_text = ht
-		_hud.text = ht
+	var now := [int(s["moves_left"]), int(s["score"])]
+	_moves_lbl.text = Loc.t("m3_level_moves") % now[0]
+	_score_lbl.text = Loc.t("m3_score") % now[1]
+	if int(s["moves_used"]) > 0:
+		if now[0] > _seen[0]:
+			Shell.bump(_moves_lbl)
+		if now[1] > _seen[1]:
+			Shell.bump(_score_lbl)
+	_seen = now
+	for r: Dictionary in _goal_rows:
+		var need := int(r["goal"]["n"])
+		var have := mini(MT.progress(s, r["goal"]), need)
+		(r["bar"] as ProgressBar).value = have
+		(r["count"] as Label).text = "%d/%d" % [have, need]
+		(r["tick"] as Control).visible = have >= need
 	var ev := int(s["card_every"])
 	if ev > 0 and not bool(s["finished"]):
 		_next_lbl.text = Loc.t("m3_card_next") % (ev - int(s["moves_used"]) % ev)
@@ -763,32 +885,28 @@ func _show_card() -> void:
 	_card = MT.make_card(q, _rng.randi() % 2 == 0, _rng.randi())
 	_card_total += 1
 	_board.visible = false
-	var sc := ScrollContainer.new()
-	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 8)
-	vb.add_child(UI.label(Loc.t("m3_card_title"), 26, UI.RED))
-	vb.add_child(UI.label(Loc.t("m3_card_rescue" if bool(s["rescue"]) else "m3_card_bonus"), 18, UI.INDIGO))
-	vb.add_child(UI.label(Loc.pick(_card["q"]), 22, UI.INK))
-	vb.add_child(UI.label(Loc.t("m3_card_claim") % Loc.pick(_card["claim"]), 24, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("m3_card_ask"), 20, UI.INK))
+	_row.visible = false
+	var ask := VBoxContainer.new()
+	ask.add_theme_constant_override("separation", UI.S3)
+	ask.add_child(UI.well(UI.heading(Loc.t("m3_card_claim") % Loc.pick(_card["claim"]), UI.T_H3, UI.INDIGO)))
+	ask.add_child(UI.label(Loc.t("m3_card_ask"), UI.T_BODY, UI.INK))
 	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 10)
-	var yes := UI.button(Loc.t("m3_card_true"), func(): answer_card(true), Vector2(0, 60))
-	yes.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var no := UI.button(Loc.t("m3_card_false"), func(): answer_card(false), Vector2(0, 60))
-	no.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(yes)
-	hb.add_child(no)
-	vb.add_child(hb)
-	sc.add_child(vb)
-	_card_panel = sc
-	_row.add_child(sc)
-	_row.move_child(sc, 0)
-	yes.grab_focus()
+	hb.add_theme_constant_override("separation", UI.S3)
+	for v: Array in [["check", "m3_card_true", true, "jade"], ["cross", "m3_card_false", false, "red"]]:
+		var yes: bool = v[2]
+		var b := UI.tone(UI.button_icon(v[0], Loc.t(v[1]), func(): answer_card(yes), Vector2(120, 72)), v[3])
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		hb.add_child(b)
+	_card_panel = Shell.intro(_body, {"lead": Loc.t("m3_card_title"), "steps": [_card["q"]],
+		"body": ask, "best": Loc.t("m3_card_rescue" if bool(s["rescue"]) else "m3_card_bonus"), "extra": hb})
+
+
+func _drop_card() -> void:
+	if _card_panel != null:
+		var box := _card_panel.get_parent()
+		_body.remove_child(box)
+		box.queue_free()
+		_card_panel = null
 
 
 ## The player says the card's answer is right (true) or wrong (false). Returns whether that was correct.
@@ -803,30 +921,19 @@ func answer_card(says_true: bool) -> bool:
 	else:
 		Sfx.play("bad")
 	if _card_panel != null:
-		var vb := (_card_panel as ScrollContainer).get_child(0) as VBoxContainer
-		for ch in vb.get_children():
-			vb.remove_child(ch)
-			ch.queue_free()
-		vb.add_child(UI.label(Loc.t("m3_card_title"), 26, UI.RED))
-		if correct:
-			vb.add_child(UI.label(Loc.t("m3_card_good"), 24, UI.GREEN))
-		else:
-			vb.add_child(UI.label(Loc.t("m3_card_bad") % Loc.pick(_card["right"]), 22, UI.RED))
-		vb.add_child(UI.label(Loc.pick(_card["explain"]), 20, UI.INK))
-		var go := UI.primary(UI.button(Loc.t("m3_card_go"), close_card, Vector2(0, 60)))
-		go.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		vb.add_child(go)
-		go.grab_focus()
+		_drop_card()
+		_card_panel = Shell.finish(_body, {"won": correct, "seal": "",
+			"head": Loc.t("m3_card_good") if correct else Loc.t("m3_card_bad") % Loc.pick(_card["right"]),
+			"learn_title": Loc.t("m3_card_title"), "learn": [_card["explain"]],
+			"buttons": [[Loc.t("m3_card_go"), close_card, "primary"]]})
 	_card = {}
 	return correct
 
 
 func close_card() -> void:
-	if _card_panel != null:
-		_row.remove_child(_card_panel)
-		_card_panel.queue_free()
-		_card_panel = null
+	_drop_card()
 	if _board != null:
+		_row.visible = true
 		_board.visible = true
 		_board.grab_focus()
 	_refresh()
@@ -857,50 +964,13 @@ func _finish() -> void:
 func _show_result(new_best: bool) -> void:
 	_clear()
 	var won := bool(s["won"])
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 8)
-	sc.add_child(vb)
-	vb.add_child(UI.label(Loc.t("m3_win" if won else "m3_lose"), 34, UI.GREEN if won else UI.RED))
+	var best := int(_map("m3_best").get(MT.key(s), 0))
+	var stats: Array = [Loc.t("m3_stats") % [_card_right, _card_total, int(s["best_chain"])]]
 	if not won:
-		vb.add_child(UI.label(Loc.t("m3_lose_moves"), 22, UI.INK))
-	var star_row := UI.stars(MT.stars(s), 36.0)
-	star_row.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	vb.add_child(star_row)
-	var best := _map("m3_best")
-	var line := Loc.t("m3_score") % MT.final_score(s)
-	line += " · " + Loc.t("m3_best_line") % int(best.get(MT.key(s), 0))
-	if new_best:
-		line += " · " + Loc.t("m3_new_best")
-	vb.add_child(UI.label(line, 24, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("m3_stats") % [_card_right, _card_total, int(s["best_chain"])], 20, Color(UI.INK, 0.85)))
-	if not won:
-		vb.add_child(UI.label(Loc.t("m3_tip"), 20, UI.INK))
-	var learn := VBoxContainer.new()
-	learn.add_theme_constant_override("separation", 6)
-	learn.add_child(UI.label(Loc.t("m3_learned"), 24, UI.RED))
-	for f: Dictionary in MT.facts(li):
-		learn.add_child(UI.label(Loc.pick(f), 22, UI.INK))
-	learn.add_child(UI.label(Loc.t("m3_draft"), 15, Color(UI.INK, 0.65)))
-	vb.add_child(UI.panel(learn))
-	# buttons stay outside the scroll area: they are always on screen
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 10)
-	_body.add_child(hb)
-	var again := UI.button(Loc.t("m3_restart"), restart, Vector2(0, 56))
-	again.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(again)
+		stats = [Loc.t("m3_lose_moves"), stats[0], Loc.t("m3_tip")]
+	var buttons: Array = [[Loc.t("m3_exit"), _show_home, "quiet"], [Loc.t("m3_restart"), restart, ""]]
 	if won and li + 1 < MT.level_count():
-		var nx := UI.primary(UI.button(Loc.t("m3_next"), func(): open_level(li + 1), Vector2(0, 56)))
-		nx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		hb.add_child(nx)
-		nx.grab_focus()
-	else:
-		again.grab_focus()
-	var ex := UI.button(Loc.t("m3_exit"), _show_home, Vector2(0, 56))
-	ex.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(ex)
+		buttons.append([Loc.t("m3_next"), func(): open_level(li + 1), "primary"])
+	Shell.finish(_body, {"won": won, "head": Loc.t("m3_win" if won else "m3_lose"), "score": MT.final_score(s),
+		"best": Loc.t("m3_new_best") if new_best else (Loc.t("m3_best_line") % best if best > 0 else ""), "new_best": new_best, "stars": MT.stars(s),
+		"stats": stats, "learn_title": Loc.t("m3_learned"), "learn": MT.facts(li), "note": Loc.t("m3_draft"), "buttons": buttons})

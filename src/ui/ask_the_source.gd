@@ -6,6 +6,7 @@ extends Control
 ## Save: hqs_notebook (Array of "card|question"). Args: back (default "menu"), seed (fixed deck for tests).
 
 const AS := preload("res://src/core/ask_the_source.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 const PAL := preload("res://src/core/palette.gd")
 
 var args: Dictionary = {}
@@ -20,7 +21,8 @@ var _noted := ""                 ## question chosen on the current card ("" unti
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("hqs_title"), str(args.get("back", "menu")))
+	var content := Shell.open(self, Loc.t("hqs_title"), str(args.get("back", "menu")),
+		{"help": Shell.steps([Loc.t("hqs_intro")])})
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -80,13 +82,8 @@ func _card() -> Dictionary:
 
 func show_intro() -> void:
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("hqs_intro"), 22, UI.INK))
-	vb.add_child(UI.label(Loc.t("hqs_book_count") % _book_size(), 20, UI.INDIGO))
-	var go := UI.primary(_btn(Loc.t("hqs_start"), func(): start()))
-	vb.add_child(go)
-	vb.add_child(UI.label(Loc.t("hqs_note"), 17, Color(UI.INK, 0.7)))
-	_focus.call_deferred(go)
+	Shell.intro(_body, {"steps": Shell.steps([Loc.t("hqs_intro")]), "best": Loc.t("hqs_book_count") % _book_size(),
+		"start_text": Loc.t("hqs_start"), "start": start, "note": Loc.t("hqs_note")})
 
 
 func _book_size() -> int:
@@ -146,7 +143,7 @@ func show_sort() -> void:
 		vb.add_child(grid)
 		for q in unplaced:
 			var qq := q
-			var b := _btn(("> " if _sel == q else "") + _qtext(q), func(): pick(qq), 64)
+			var b := UI.selected(_btn(_qtext(q), func(): pick(qq), 64), _sel == q)
 			grid.add_child(b)
 			if first == null or _sel == q:
 				first = b
@@ -284,7 +281,7 @@ func show_ask() -> void:
 		var t := _qtext(q)
 		if not bool(an[q]["ok"]):
 			t += "  " + Loc.t("hqs_ask_open")
-		var b := _btn(("> " if _noted == q else "") + t, func(): choose(qq), 64)
+		var b := UI.selected(_btn(t, func(): choose(qq), 64), _noted == q)
 		b.disabled = _noted != ""
 		vb.add_child(b)
 		if first == null:
@@ -325,20 +322,12 @@ func next_card() -> void:
 
 func show_notebook() -> void:
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("hqs_done_h"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	if _session.is_empty():
-		vb.add_child(UI.label(Loc.t("hqs_session_none"), 21, UI.INK))
-	else:
-		vb.add_child(UI.label(Loc.t("hqs_session_h"), 22, UI.INDIGO))
-	for key in _session:
+	var lines: Array = []
+	for key: Variant in _session:
 		var parts := str(key).split("|")
 		var c := AS.find(parts[0])
-		if c.is_empty():
-			continue
-		vb.add_child(UI.label("- " + Loc.t("hqs_note_line") % [_qtext(parts[1]), Loc.pick(c["title"])], 21, UI.INK))
-	vb.add_child(UI.label(Loc.t("hqs_book_total") % _book_size(), 20, UI.GOLD_TEXT))
-	vb.add_child(UI.label(Loc.t("hqs_note"), 17, Color(UI.INK, 0.7)))
-	var again := UI.primary(_btn(Loc.t("hqs_again"), func(): start(), 64))
-	vb.add_child(again)
-	_focus.call_deferred(again)
+		if not c.is_empty():
+			lines.append(Loc.t("hqs_note_line") % [_qtext(parts[1]), Loc.pick(c["title"])])
+	Shell.finish(_body, {"won": not lines.is_empty(), "head": Loc.t("hqs_done_h"), "best": Loc.t("hqs_book_total") % _book_size(),
+		"stats": [Loc.t("hqs_session_none")] if lines.is_empty() else [], "learn_title": Loc.t("hqs_session_h"), "learn": lines,
+		"note": Loc.t("hqs_note"), "buttons": [[Loc.t("hqs_again"), start, "primary"]]})

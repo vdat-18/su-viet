@@ -8,6 +8,7 @@ extends Control
 
 const VN := preload("res://src/ui/vnmap.gd")
 const HG := preload("res://src/core/heritage.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 const MG := preload("res://src/core/mapquiz_gen.gd")
 const Platform := preload("res://src/core/platform.gd")
 const STEP := 6.0
@@ -48,6 +49,7 @@ var _sel := ""
 var _map: HMap
 var _scroll: ScrollContainer
 var _side: VBoxContainer
+var _hud: Label                    # header readout: places opened, or the points of the quiz
 var _btns: Dictionary = {}         # focus key -> Button
 var _focus_key := ""
 # quiz state
@@ -74,7 +76,10 @@ func _ready() -> void:
 	var all: Array = HG.sites(_d)
 	for i in all.size():
 		_num[all[i]["id"]] = str(i + 1)
-	_content = UI.page(self, Loc.t("hr_title"), str(args.get("back", "explore")))
+	_content = Shell.open(self, Loc.t("hr_title"), str(args.get("back", "explore")), {
+		"help": Shell.steps([Loc.t("hr_hint"), Loc.t("hr_legend")]) + [Loc.t("hr_quiz_btn") + " " + Loc.t("hr_q_intro")],
+		"keys": Loc.t("hr_q_keys")})
+	_hud = Shell.stat(_content, "main")
 	_content.add_theme_constant_override("separation", 8)
 	_show_browse()
 	if str(args.get("site", "")) != "":
@@ -138,6 +143,7 @@ func _show_browse() -> void:
 	_side.add_theme_constant_override("separation", 8)
 	_scroll.add_child(_side)
 	_apply()
+	_hud.text = Loc.t("hr_count") % [HG.visited_count(_d, _done(), _unlock_all()), HG.sites(_d).size()]
 
 
 ## Put the filtered sites on the map and rebuild the side panel.
@@ -218,26 +224,26 @@ func _refocus() -> void:
 func _fill_list() -> void:
 	var total: int = HG.sites(_d).size()
 	var have := HG.visited_count(_d, _done(), _unlock_all())
-	_side.add_child(_wrap(Loc.t("hr_count") % [have, total], 24, UI.INDIGO))
+	_hud.text = Loc.t("hr_count") % [have, total]
 	_side.add_child(UI.primary(_btn("quiz", Loc.t("hr_quiz_btn"), start_quiz)))
-	_side.add_child(_wrap(Loc.t("hr_hint"), 17, Color(UI.INK, 0.8)))
+	_side.add_child(_wrap(Loc.t("hr_hint"), 17, UI.INK_SOFT))
 	var views := HFlowContainer.new()
 	views.add_theme_constant_override("h_separation", 8)
 	views.add_theme_constant_override("v_separation", 8)
 	_side.add_child(views)
 	for v in VIEW_KEYS:
 		var vv: String = v
-		views.add_child(_btn("v:" + vv, ("▶ " if vv == _view else "") + Loc.t("hr_view_" + vv), func(): _set_view(vv)))
+		views.add_child(UI.selected(_btn("v:" + vv, Loc.t("hr_view_" + vv), func(): _set_view(vv)), vv == _view))
 	var eras := HFlowContainer.new()
 	eras.add_theme_constant_override("h_separation", 8)
 	eras.add_theme_constant_override("v_separation", 8)
 	_side.add_child(eras)
-	eras.add_child(_btn("e:", ("▶ " if _era == "" else "") + Loc.t("hr_era_all"), func(): _set_era("")))
+	eras.add_child(UI.selected(_btn("e:", Loc.t("hr_era_all"), func(): _set_era("")), _era == ""))
 	for e: Dictionary in HG.eras(_d):
 		var id: String = e["id"]
-		eras.add_child(_btn("e:" + id, ("▶ " if _era == id else "") + Loc.pick(e["name"]), func(): _set_era(id)))
-	_side.add_child(_btn("only", ("▶ " if _only_open else "") + Loc.t("hr_only_open"), _toggle_open))
-	_side.add_child(_wrap(Loc.t("hr_legend"), 16, Color(UI.INK, 0.8)))
+		eras.add_child(UI.selected(_btn("e:" + id, Loc.pick(e["name"]), func(): _set_era(id)), _era == id))
+	_side.add_child(UI.selected(_btn("only", Loc.t("hr_only_open"), _toggle_open), _only_open))
+	_side.add_child(_wrap(Loc.t("hr_legend"), 16, UI.INK_SOFT))
 	var shown := 0
 	for s: Dictionary in HG.filtered(_d, _era, _only_open, _done(), _unlock_all()):
 		if not VN.MapView.inside(_view, s):
@@ -251,7 +257,7 @@ func _fill_list() -> void:
 		_side.add_child(b)
 	if shown == 0:
 		_side.add_child(_wrap(Loc.t("hr_empty"), 20))
-	_side.add_child(_wrap(Loc.t("hr_draft"), 15, Color(UI.INK, 0.7)))
+	_side.add_child(_wrap(Loc.t("hr_draft"), 15, UI.INK_SOFT))
 
 
 func _label_color(label: String) -> Color:
@@ -277,8 +283,8 @@ func _fill_card(s: Dictionary) -> void:
 		_side.add_child(UI.panel(_wrap(Loc.t("hr_locked_note") % title, 20)))
 	for ep_id in s["eps"]:
 		VN.episode_links(_side, str(ep_id), "heritage")
-	_side.add_child(_wrap(Loc.t("hr_source") % str(s["source"]), 14, Color(UI.INK, 0.7)))
-	_side.add_child(_wrap(Loc.t("hr_draft"), 15, Color(UI.INK, 0.7)))
+	_side.add_child(_wrap(Loc.t("hr_source") % str(s["source"]), 14, UI.INK_SOFT))
+	_side.add_child(_wrap(Loc.t("hr_draft"), 15, UI.INK_SOFT))
 
 
 # ---- quiz: "Where is it?" -----------------------------------------------------------------------------
@@ -302,12 +308,7 @@ func _show_round() -> void:
 	q_answered = false
 	q_pin = Vector2(-1, -1)
 	var r: Dictionary = q_rounds[q_idx]
-	var head := HBoxContainer.new()
-	_content.add_child(head)
-	var l1 := UI.label(Loc.t("hr_q_round") % [q_idx + 1, q_rounds.size()], 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
-	l1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(l1)
-	head.add_child(UI.label(Loc.t("hr_q_score") % q_points, 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_RIGHT, false))
+	_hud.text = Loc.t("hr_q_score") % q_points
 	var row := HBoxContainer.new()
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	row.add_theme_constant_override("separation", 12)
@@ -338,15 +339,16 @@ func _show_round() -> void:
 	_qside.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_qside.add_theme_constant_override("separation", 8)
 	_qscroll.add_child(_qside)
+	_qside.add_child(UI.badge(Loc.t("hr_q_round") % [q_idx + 1, q_rounds.size()]))
 	_qside.add_child(_wrap(Loc.t("hr_q_find") % Loc.pick(r["name"]), 26, UI.RED))
 	_qside.add_child(_wrap(Loc.t("hr_q_clue") % Loc.pick(r["clue"]), 20))
-	_qhint = _wrap(Loc.t("hr_q_tap"), 18, Color(UI.INK, 0.8))
+	_qhint = _wrap(Loc.t("hr_q_tap"), 18, UI.INK_SOFT)
 	_qside.add_child(_qhint)
 	_qconfirm = UI.primary(UI.button(Loc.t("hr_q_confirm"), confirm, Vector2(0, 56)))
 	_qconfirm.disabled = true
 	_qside.add_child(_qconfirm)
 	if Platform.show_keys():
-		_qside.add_child(_wrap(Loc.t("hr_q_keys"), 15, Color(UI.INK, 0.7)))
+		_qside.add_child(_wrap(Loc.t("hr_q_keys"), 15, UI.INK_SOFT))
 	_qside.add_child(UI.button(Loc.t("hr_q_quit"), _show_browse, Vector2(0, 56)))
 	_focus.call_deferred(_qlayer)
 
@@ -413,6 +415,9 @@ func confirm() -> Dictionary:
 	var res := HG.grade(r, q_pin, _qlayer.size)
 	res["id"] = r["id"]
 	q_points += int(res["points"])
+	_hud.text = Loc.t("hr_q_score") % q_points
+	if int(res["points"]) > 0:
+		Shell.bump(_hud)
 	q_results.append(res)
 	if int(res["stars"]) > 0:
 		q_close += 1
@@ -431,7 +436,7 @@ func _show_feedback(r: Dictionary, res: Dictionary) -> void:
 	var key := "hr_q_great" if st == 3 else ("hr_q_good" if st == 2 else ("hr_q_ok" if st == 1 else "hr_q_miss"))
 	var panel := PanelContainer.new()
 	_qside.add_child(panel)
-	_qside.move_child(panel, 2)
+	_qside.move_child(panel, 3)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
 	panel.add_child(v)
@@ -439,11 +444,11 @@ func _show_feedback(r: Dictionary, res: Dictionary) -> void:
 	v.add_child(_wrap(Loc.t(key) % int(round(res["km"])), 20, UI.GREEN if st > 0 else UI.RED))
 	v.add_child(_wrap(Loc.t("hr_q_where") % [Loc.pick(r["name"]), Loc.pick(r["where"])], 18))
 	if HG.uncertain(r):
-		v.add_child(_wrap(Loc.t("hr_q_uncertain"), 16, Color(UI.INK, 0.75)))
+		v.add_child(_wrap(Loc.t("hr_q_uncertain"), 16, UI.INK_SOFT))
 	var last := q_idx + 1 >= q_rounds.size()
 	var nb := UI.primary(UI.button(Loc.t("hr_q_finish") if last else Loc.t("hr_q_next"), next, Vector2(0, 56)))
 	_qside.add_child(nb)
-	_qside.move_child(nb, 3)
+	_qside.move_child(nb, 4)
 	_qscroll.scroll_vertical = 0
 	_focus.call_deferred(nb)
 
@@ -464,36 +469,22 @@ func _show_result() -> void:
 	var is_best := HG.record_quiz(q_points)
 	Save.save()
 	_clear_content()
-	_content.add_child(_wrap(Loc.t("hr_q_done"), 32, UI.RED))
-	_content.add_child(_wrap(Loc.t("hr_q_total") % [q_points, q_rounds.size() * 100, q_close, q_rounds.size()], 22, UI.INDIGO))
-	_content.add_child(_wrap(Loc.t("hr_q_best") % HG.best() + ("  " + Loc.t("hr_q_new_best") if is_best else ""), 20, UI.GREEN))
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_content.add_child(scroll)
 	var list := VBoxContainer.new()
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 6)
-	scroll.add_child(list)
+	list.add_theme_constant_override("separation", UI.S2)
 	for i in q_rounds.size():
 		var r: Dictionary = q_rounds[i]
 		var res: Dictionary = q_results[i]
 		var line := HBoxContainer.new()
 		line.add_theme_constant_override("separation", 10)
 		list.add_child(line)
-		line.add_child(UI.stars(int(res["stars"]), 22))
-		var t := _wrap("%s – %d km" % [Loc.pick(r["name"]), int(round(res["km"]))], 19)
-		line.add_child(t)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	_content.add_child(row)
-	var again := UI.primary(UI.button(Loc.t("hr_q_again"), start_quiz, Vector2(0, 56)))
-	again.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(again)
-	var back := UI.button(Loc.t("hr_q_to_map"), _show_browse, Vector2(0, 56))
-	back.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(back)
-	_focus.call_deferred(again)
+		var got := UI.stars(int(res["stars"]), 22)
+		got.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		line.add_child(got)
+		line.add_child(_wrap("%s – %d km" % [Loc.pick(r["name"]), int(round(res["km"]))], 19))
+	Shell.finish(_content, {"won": q_points > 0, "head": Loc.t("hr_q_done"), "score": q_points, "new_best": is_best,
+		"best": Loc.t("hr_q_new_best") if is_best else (Loc.t("hr_q_best") % HG.best() if HG.best() > 0 else ""),
+		"stats": [Loc.t("hr_q_total") % [q_points, q_rounds.size() * 100, q_close, q_rounds.size()]], "body": UI.card(list),
+		"buttons": [[Loc.t("hr_q_to_map"), _show_browse, "quiet"], [Loc.t("hr_q_again"), start_quiz, "primary"]]})
 
 
 func _draw_layer() -> void:

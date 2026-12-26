@@ -6,13 +6,14 @@ extends Node2D
 ## in a grid baked at setup; collisions (push_out / blocks) test only the few solids
 ## registered in the bucket under the point. On big worlds the ground and every static
 ## shape are painted once into a texture that run.gd draws (draw_ground); on small worlds
-## the shapes are drawn once in _draw() over the episode picture. Reeds sway in a small
-## child layer redrawn ~12 times a second.
+## the shapes are drawn once in _draw() over the episode picture. Reeds and grass are
+## one mesh in a small child layer, swayed by a vertex shader: built once, never redrawn.
 ##
 ## Layouts: src/data/maps.json (fractions of the world size), else a preset generated
 ## deterministically from the episode id. Water levels keep the river open; tide and
 ## "line" levels get no solids at all.
 
+const DrawKit := preload("res://src/game/draw_kit.gd")
 const MAPS_PATH := "res://src/data/maps.json"
 const CELL := 20.0          # area grid (speed / cover / hidden) and reachability check
 const NAV := 40.0           # flow-field grid for path_dir()
@@ -86,24 +87,65 @@ var _baked := false           # true on big worlds (see draw_ground)
 var _vp: SubViewport
 var _painter: Node2D
 var _pal: Dictionary = {}    # ground colours: base, light, dark, grass, dirt, water, road
+# The map of an episode is the same every time, and working it out in script takes a third of a second on the web:
+# the searches keep their results, so a replay does not wait for them again. Only read: never change a stored array.
+static var _memo := {}
+const MEMO_MAX := 24
 var _edge := ""              # maps.json "edge": "palisade" draws a post ring on the world edge
 
 
 class Sway extends Node2D:
-	## reeds and tall grass, gently swaying (cheap: two batched multiline calls)
-	var terrain
+	## Reeds and tall grass, gently swaying: one mesh for the whole map, drawn once. Only the shader's phase
+	## moves (~12 times a second), so no blade is rebuilt or sent to the GPU again. Still under reduced motion / low effects.
+	const TICK := 0.08
+	const WARM_FRAMES := 3
+	const CODE := "shader_type canvas_item;
+uniform float phase = 0.0;
+void vertex() {
+	VERTEX.x += sin(phase + UV.x) * UV.y;
+}
+"
+	static var _shader: Shader = null   # kept for the session, so only the first battle compiles it
+	var mesh: ArrayMesh = null
+	var bounds := Rect2()
 	var t := 0.0
 	var acc := 0.0
+	var warm := 0
+
+	func _init() -> void:
+		if _shader == null:
+			_shader = Shader.new()
+			_shader.code = CODE
+		var m := ShaderMaterial.new()
+		m.shader = _shader
+		m.set_shader_parameter("phase", 0.0)
+		material = m
+
+	func setup(new_mesh: ArrayMesh, box: Rect2, whole_world: Rect2) -> void:
+		mesh = new_mesh
+		bounds = box
+		# the driver compiles a shader the first time it draws: for the first frames count as on screen even when
+		# no reed is, so that this happens while the level opens and not when the hero first walks up to the reeds
+		warm = WARM_FRAMES
+		RenderingServer.canvas_item_set_custom_rect(get_canvas_item(), true, whole_world.merge(box))
+		queue_redraw()
 
 	func _process(delta: float) -> void:
-		t += delta
+		if warm > 0:
+			warm -= 1
+			if warm == 0:
+				RenderingServer.canvas_item_set_custom_rect(get_canvas_item(), true, bounds)
 		acc += delta
-		if acc >= 0.08:
-			acc = 0.0
-			queue_redraw()
+		if acc < TICK:
+			return
+		if not (bool(Save.get_v("reduce_motion", false)) or bool(Save.get_v("low_fx", false))):  # same rule as Access.reduce_motion()
+			t += acc
+			(material as ShaderMaterial).set_shader_parameter("phase", fmod(t * 1.7, TAU))
+		acc = 0.0
 
 	func _draw() -> void:
-		terrain.draw_clumps(self, t)
+		if mesh != null:
+			draw_mesh(mesh, null)
 
 
 class Icon extends Node2D:
@@ -716,7 +758,27 @@ func _key_points(defend: bool) -> Array:
 	return keys
 
 
+## What was worked out before for this map: `what` and everything the result depends on.
+func _known(what: String, on: Array) -> Variant:
+	return _memo.get([what, ep_id, is_land, world, on].hash())
+
+
+func _learn(what: String, on: Array, result: Variant) -> void:
+	if _memo.size() >= MEMO_MAX:
+		_memo.erase(_memo.keys()[0])   # the oldest
+	_memo[[what, ep_id, is_land, world, on].hash()] = result
+
+
 func _block_grid(cell: float, clear: float) -> PackedByteArray:
+	var on := [cell, clear, solids]
+	var known: Variant = _known("grid", on)
+	if known == null:
+		known = _make_grid(cell, clear)
+		_learn("grid", on, known)
+	return known
+
+
+func _make_grid(cell: float, clear: float) -> PackedByteArray:
 	var w := int(ceil(world.x / cell))
 	var h := int(ceil(world.y / cell))
 	var b := PackedByteArray()
@@ -772,6 +834,8 @@ func _ensure_reachable(defend: bool) -> void:
 	if solids.is_empty():
 		return
 	var keys := _key_points(defend)
+	if _known("reach", [keys, solids]) != null:
+		return
 	var w := int(ceil(world.x / CELL))
 	var h := int(ceil(world.y / CELL))
 	for it in 12:
@@ -793,6 +857,7 @@ func _ensure_reachable(defend: bool) -> void:
 					why = "enclosed pocket at %s" % str(bad.round())
 					break
 		if bad == Vector2.INF:
+			_learn("reach", [keys, solids], true)
 			return
 		var removed := _carve(keys[0], bad)
 		push_warning("terrain %s: %s was cut off, removed %d obstacle(s)" % [ep_id, why, removed])
@@ -843,6 +908,12 @@ func _bucket_solids() -> void:
 func _bake() -> void:
 	gw = int(ceil(world.x / CELL))
 	gh = int(ceil(world.y / CELL))
+	var known: Variant = _known("bake", [zones, solids])
+	if known != null:
+		g_speed = known[0]
+		g_cover = known[1]
+		g_hidden = known[2]
+		return
 	var n := gw * gh
 	var slow := PackedFloat32Array()
 	var soft := PackedFloat32Array()
@@ -897,6 +968,7 @@ func _bake() -> void:
 		g_speed[c] = 1.15 if on_road else slow[c]
 		g_cover[c] = minf(0.6, maxf(hard[c], 0.0 if on_road else soft[c]))
 		g_hidden[c] = 0 if on_road else hid[c]
+	_learn("bake", [zones, solids], [g_speed, g_cover, g_hidden])
 
 
 func _build_nav() -> void:
@@ -969,7 +1041,6 @@ func _on_solid(p: Vector2, pad: float) -> bool:
 func _make_children() -> void:
 	if sway == null:
 		var s := Sway.new()
-		s.terrain = self
 		sway = s
 		add_child(sway)
 	if icon == null:
@@ -980,7 +1051,7 @@ func _make_children() -> void:
 		add_child(icon)
 	sway.visible = not clumps.is_empty()
 	sway.set_process(not clumps.is_empty())
-	sway.queue_redraw()
+	_build_sway()
 	# the cover icon only matters where there is cover to find
 	icon.set_process(not zones.is_empty() or not solids.is_empty())
 	icon.visible = false
@@ -1059,6 +1130,9 @@ func _art_average(ep: Dictionary) -> Color:
 	var art: Variant = ep.get("art", {})
 	if not art is Dictionary or str((art as Dictionary).get("bg", "")) == "":
 		return fallback
+	var known: Variant = _averages.get(str(art["bg"]))
+	if known != null:
+		return known
 	var tex: Texture2D = Fx.tex(str(art["bg"]))
 	if tex == null:
 		return fallback
@@ -1079,7 +1153,11 @@ func _art_average(ep: Dictionary) -> Color:
 	if n == 0:
 		return fallback
 	sum /= float(n)
-	return Color(sum.x, sum.y, sum.z)
+	_averages[str(art["bg"])] = Color(sum.x, sum.y, sum.z)
+	return _averages[str(art["bg"])]
+
+
+static var _averages := {}   # picture -> its average colour (reading a picture back from the graphics card is slow)
 
 
 class Painter extends Node2D:
@@ -1170,14 +1248,14 @@ func _paint_specks(R: RandomNumberGenerator, rect: Rect2, n: int) -> void:
 			continue
 		if R.randf() < 0.45:
 			var r := R.randf_range(2.2, 4.5)
-			_cv.draw_circle(p + Vector2(1, 1.5), r + 1.2, Color(INK, 0.45))
-			_cv.draw_circle(p, r, Color("b9b2a0").lerp(_pal["base"], 0.3))
-			_cv.draw_circle(p + Vector2(-r * 0.3, -r * 0.3), r * 0.4, Color(1, 1, 1, 0.35))
+			_disc(p + Vector2(1, 1.5), r + 1.2, Color(INK, 0.45))
+			_disc(p, r, Color("b9b2a0").lerp(_pal["base"], 0.3))
+			_disc(p + Vector2(-r * 0.3, -r * 0.3), r * 0.4, Color(1, 1, 1, 0.35))
 		else:
 			var col: Color = flowers[R.randi() % flowers.size()]
 			for k in 4:
-				_cv.draw_circle(p + Vector2.from_angle(k * PI * 0.5 + 0.4) * 2.6, 2.1, col)
-			_cv.draw_circle(p, 1.4, Color(OCHRE.darkened(0.3)))
+				_disc(p + Vector2.from_angle(k * PI * 0.5 + 0.4) * 2.6, 2.1, col)
+			_disc(p, 1.4, Color(OCHRE.darkened(0.3)))
 
 
 ## not on a road / river / marsh and not under a rock, wall or hut (decor only)
@@ -1223,11 +1301,11 @@ func _bush(p: Vector2, r: float, R: RandomNumberGenerator) -> void:
 	var col: Color = [MOSS, JADE, LEAF.darkened(0.1)][R.randi() % 3]
 	var lobes := [Vector2(-r * 0.55, r * 0.1), Vector2(r * 0.55, r * 0.15), Vector2(0, -r * 0.25)]
 	for o in lobes:
-		_cv.draw_circle(p + o, r * 0.7 + 3.0, INK)
+		_disc(p + o, r * 0.7 + 3.0, INK)
 	for o in lobes:
-		_cv.draw_circle(p + o, r * 0.7, col)
+		_disc(p + o, r * 0.7, col)
 	for o in lobes:
-		_cv.draw_circle(p + o + Vector2(-r * 0.15, -r * 0.2), r * 0.3, Color(col.lightened(0.25), 0.7))
+		_disc(p + o + Vector2(-r * 0.15, -r * 0.2), r * 0.3, Color(col.lightened(0.25), 0.7))
 
 
 ## an earth bank along the world edge (maps.json "edge": "rampart"): for walls that were
@@ -1272,12 +1350,12 @@ func _paint_edge_palisade() -> void:
 		posts.append(Vector2(world.x - inset, y))
 		y += step
 	for p in posts:
-		_cv.draw_circle(p + Vector2(4, 6), 9.0, Color(INK, 0.25))
+		_disc(p + Vector2(4, 6), 9.0, Color(INK, 0.25))
 	for p in posts:
-		_cv.draw_circle(p, 9.0, INK)
+		_disc(p, 9.0, INK)
 	for p in posts:
-		_cv.draw_circle(p, 7.0, WOOD.lightened(0.18))
-		_cv.draw_circle(p + Vector2(-1.5, -1.5), 2.8, Color(SAND, 0.9))
+		_disc(p, 7.0, WOOD.lightened(0.18))
+		_disc(p + Vector2(-1.5, -1.5), 2.8, Color(SAND, 0.9))
 
 
 ## water levels: open river in the middle, earth banks along the top and bottom edges
@@ -1350,6 +1428,15 @@ func _band(a: PackedVector2Array, b: PackedVector2Array, col: Color) -> void:
 	for i in range(b.size() - 1, -1, -1):
 		poly.append(b[i])
 	_cv.draw_colored_polygon(poly, col)
+
+
+## A dot on the ground. Hundreds of them make up a field, and every draw_circle is a mesh and a draw call of its own (a
+## third of a second for the graphics card when a battle opens); small ones are quads that go out together.
+func _disc(p: Vector2, r: float, col: Color) -> void:
+	if r <= 24.0:
+		DrawKit.disc(_cv, p, r, col)
+	else:
+		_cv.draw_circle(p, r, col)
 
 
 # ================================================================ drawing (zones and solids)
@@ -1490,12 +1577,12 @@ func _draw_zone(z: Dictionary) -> void:
 					var p := Vector2(x + R.randf_range(-8, 8), y + R.randf_range(-8, 8))
 					if _inside_shrunk(z, p, 0.92):
 						var a := R.randf_range(-0.4, 0.4)
-						_cv.draw_circle(p + Vector2(4, 6), 6.0, Color(INK, 0.18))
+						_disc(p + Vector2(4, 6), 6.0, Color(INK, 0.18))
 						for k in 2:
 							var d := Vector2.from_angle(a + PI * 0.25 + k * PI * 0.5) * 11.0
 							_cv.draw_line(p - d, p + d, INK, 5.0)
 							_cv.draw_line(p - d, p + d, WOOD.lightened(0.15), 2.5)
-						_cv.draw_circle(p, 2.5, INK)
+						_disc(p, 2.5, INK)
 					x += 34.0
 				y += 30.0
 		"trench":
@@ -1521,7 +1608,7 @@ func _draw_zone(z: Dictionary) -> void:
 				for i in int(float(z["rx"]) * float(z["ry"]) / 900.0):
 					var a := R.randf() * TAU
 					var p: Vector2 = z["c"] + Vector2(cos(a) * float(z["rx"]), sin(a) * float(z["ry"])) * sqrt(R.randf()) * 0.95
-					_cv.draw_circle(p, R.randf_range(1.5, 3.0), Color(OCHRE.darkened(0.2), 0.5))
+					_disc(p, R.randf_range(1.5, 3.0), Color(OCHRE.darkened(0.2), 0.5))
 		"reeds", "grass":
 			var col := Color(MARSH.lerp(WATER, 0.3), 0.4) if t == "reeds" else Color(_pal.get("grass", GRASS), 0.55)
 			if line:
@@ -1576,8 +1663,8 @@ func _road_stones(pts: PackedVector2Array, hw: float, sd: int) -> void:
 		var side := 1.0 if R.randf() < 0.5 else -1.0
 		var p := pts[i] + Vector2(-d.y, d.x) * side * (hw + R.randf_range(2.0, 9.0))
 		var r := R.randf_range(3.0, 5.5)
-		_cv.draw_circle(p, r + 1.5, Color(INK, 0.55))
-		_cv.draw_circle(p, r, Color("c9c0aa"))
+		_disc(p, r + 1.5, Color(INK, 0.55))
+		_disc(p, r, Color("c9c0aa"))
 
 
 func _dashes(pts: PackedVector2Array, every: float, col: Color, size: float, off: float) -> void:
@@ -1596,7 +1683,7 @@ func _dashes(pts: PackedVector2Array, every: float, col: Color, size: float, off
 			if off == 0.0:
 				_cv.draw_line(p - d * size, p + d * size, col, size * 0.7)
 			else:
-				_cv.draw_circle(p, size, col)
+				_disc(p, size, col)
 				_cv.draw_arc(p, size, 0.0, TAU, 10, Color(INK, 0.6), 1.5)
 			s += every
 		carry = s - l
@@ -1626,12 +1713,12 @@ func _draw_wall(s: Dictionary, pass_i: int) -> void:
 		0:  # ground shadow + ink outline
 			_cv.draw_line(a + Vector2(5, 9), b + Vector2(5, 9), Color(INK, 0.2), r * 2.0)
 			_cv.draw_line(a, b, INK, r * 2.0 + 6.0)
-			_cv.draw_circle(a, r + 3.0, INK)
-			_cv.draw_circle(b, r + 3.0, INK)
+			_disc(a, r + 3.0, INK)
+			_disc(b, r + 3.0, INK)
 		1:  # body
 			_cv.draw_line(a, b, fill, r * 2.0)
-			_cv.draw_circle(a, r, fill)
-			_cv.draw_circle(b, r, fill)
+			_disc(a, r, fill)
+			_disc(b, r, fill)
 		2:  # top: walkway / brick band
 			if t == "rampart":
 				_cv.draw_line(a, b, SAND.darkened(0.05), r * 0.6)
@@ -1657,9 +1744,9 @@ func _draw_wall(s: Dictionary, pass_i: int) -> void:
 					var sr := maxf(5.0, r * 0.85)
 					while k <= l:
 						var p := a + d * k
-						_cv.draw_circle(p, sr + 1.5, INK)
-						_cv.draw_circle(p, sr, WOOD.lightened(0.18))
-						_cv.draw_circle(p + Vector2(-1, -1), sr * 0.4, Color(SAND, 0.9))
+						_disc(p, sr + 1.5, INK)
+						_disc(p, sr, WOOD.lightened(0.18))
+						_disc(p + Vector2(-1, -1), sr * 0.4, Color(SAND, 0.9))
 						k += sr * 1.8
 
 
@@ -1726,7 +1813,7 @@ func _draw_big_tree(s: Dictionary) -> void:
 	var R := RandomNumberGenerator.new()
 	R.seed = int(s["seed"])
 	var cr := r * 2.1
-	_cv.draw_circle(c + Vector2(8, 12), cr, Color(INK, 0.25))
+	_disc(c + Vector2(8, 12), cr, Color(INK, 0.25))
 	# trunk and roots peeking out under the crown
 	for i in 5:
 		var a := PI * 0.15 + PI * 0.7 * float(i) / 4.0
@@ -1738,11 +1825,11 @@ func _draw_big_tree(s: Dictionary) -> void:
 		lobes.append({"p": c + Vector2.from_angle(a) * cr * 0.55 + Vector2(0, -r * 0.3), "r": cr * R.randf_range(0.5, 0.62)})
 	lobes.append({"p": c + Vector2(0, -r * 0.3), "r": cr * 0.6})
 	for l in lobes:
-		_cv.draw_circle(l["p"], float(l["r"]) + 3.0, INK)
+		_disc(l["p"], float(l["r"]) + 3.0, INK)
 	for l in lobes:
-		_cv.draw_circle(l["p"], float(l["r"]), DEEP.lerp(MOSS, 0.55))
+		_disc(l["p"], float(l["r"]), DEEP.lerp(MOSS, 0.55))
 	for l in lobes:
-		_cv.draw_circle((l["p"] as Vector2) + Vector2(-5, -6), float(l["r"]) * 0.45, Color(LEAF, 0.7))
+		_disc((l["p"] as Vector2) + Vector2(-5, -6), float(l["r"]) * 0.45, Color(LEAF, 0.7))
 
 
 ## forest trees, back to front: ground shadows first, then per tree a trunk and a crown of
@@ -1753,7 +1840,7 @@ func _draw_crowns() -> void:
 	for t in trees:
 		var r: float = t["r"]
 		_cv.draw_set_transform((t["p"] as Vector2) + Vector2(r * 0.35, r * 0.85), 0.0, Vector2(1.0, 0.42))
-		_cv.draw_circle(Vector2.ZERO, r * 1.15, Color(INK, 0.22))
+		_disc(Vector2.ZERO, r * 1.15, Color(INK, 0.22))
 	_cv.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	for t in trees:
 		var p: Vector2 = t["p"]
@@ -1772,14 +1859,14 @@ func _draw_crowns() -> void:
 			[Vector2(0, r * 0.1), r * 0.66],
 		]
 		for l in lobes:
-			_cv.draw_circle(p + (l[0] as Vector2), float(l[1]) + 3.0, INK)
+			_disc(p + (l[0] as Vector2), float(l[1]) + 3.0, INK)
 		for l in lobes:
-			_cv.draw_circle(p + (l[0] as Vector2), float(l[1]), col)
+			_disc(p + (l[0] as Vector2), float(l[1]), col)
 		# shaded underside, then light on the upper left
 		_cv.draw_arc(p + Vector2(0, r * 0.12), r * 0.58, 0.35, PI - 0.35, 10, Color(col.darkened(0.3), 0.8), r * 0.16)
 		for l in lobes:
 			var lp: Vector2 = p + (l[0] as Vector2) + Vector2(-float(l[1]) * 0.25, -float(l[1]) * 0.3)
-			_cv.draw_circle(lp, float(l[1]) * 0.42, Color(col.lightened(0.22), 0.75))
+			_disc(lp, float(l[1]) * 0.42, Color(col.lightened(0.22), 0.75))
 		# a few leaf marks
 		for k in 3:
 			var a := 0.6 + k * 1.7 + float(sd % 5) * 0.3
@@ -1787,46 +1874,82 @@ func _draw_crowns() -> void:
 			_cv.draw_arc(q, r * 0.16, PI * 1.1, PI * 1.9, 5, Color(INK, 0.35), 1.6)
 
 
-## called by the Sway child: reed / grass clumps with swaying tips
-func draw_clumps(ci: CanvasItem, t: float) -> void:
+## Reed / grass clumps as one mesh for the Sway child: every blade is a quad with its colour in the vertices.
+## UV.x = phase of the clump, UV.y = how far this end swings (px); the foot of a blade stays put.
+## Four layers, back to front: ink outline, blade, dark plume, light plume.
+func _build_sway() -> void:
 	if clumps.is_empty():
+		sway.setup(null, Rect2(), Rect2())
 		return
-	var outl := PackedVector2Array()
-	var reed := PackedVector2Array()
-	var grass := PackedVector2Array()
-	var tips: Array = []
+	var quads := 0
 	for c in clumps:
-		var p: Vector2 = c["p"]
 		var n: int = c["n"]
-		var ln: float = c["len"]
-		var sw := sin(t * 1.7 + float(c["ph"]) + p.x * 0.004) * ln * 0.09
-		for i in n:
-			var a := -PI * 0.5 + (float(i) - float(n - 1) * 0.5) * 0.2
-			var l := ln * (0.75 + 0.25 * sin(float(i) * 2.3 + float(c["ph"])))
-			var tip := p + Vector2.from_angle(a) * l + Vector2(sw, 0)
-			outl.append(p)
-			outl.append(tip)
-			if c["reed"]:
-				reed.append(p)
-				reed.append(tip)
-				if i % 2 == 0:
-					tips.append(tip)
-			else:
-				grass.append(p)
-				grass.append(tip)
-	ci.draw_multiline(outl, Color(INK, 0.75), 4.5)
-	if not reed.is_empty():
-		ci.draw_multiline(reed, REED, 2.2)
-	if not grass.is_empty():
-		ci.draw_multiline(grass, GRASS.lightened(0.1), 2.2)
-	# one batched call per colour: two draw_circle calls per tip meant hundreds of draw calls a frame
-	var dark := PackedVector2Array()
-	var light := PackedVector2Array()
-	for tp: Vector2 in tips:
-		dark.append(tp + Vector2(0, -3.0))
-		dark.append(tp + Vector2(0, 3.0))
-		light.append(tp + Vector2(0, -1.8))
-		light.append(tp + Vector2(0, 1.8))
-	if not tips.is_empty():
-		ci.draw_multiline(dark, Color(INK, 0.6), 7.2)
-		ci.draw_multiline(light, PLUME, 5.2)
+		quads += n * 2 + (((n + 1) >> 1) * 2 if c["reed"] else 0)
+	var pos := PackedVector2Array()
+	var col := PackedColorArray()
+	var uv := PackedVector2Array()
+	var idx := PackedInt32Array()
+	pos.resize(quads * 4)
+	col.resize(quads * 4)
+	uv.resize(quads * 4)
+	idx.resize(quads * 6)
+	var outline := Color(INK, 0.75)
+	var grass := GRASS.lightened(0.1)
+	var plume_dark := Color(INK, 0.6)
+	var lo := Vector2.INF
+	var hi := -Vector2.INF
+	var v := 0
+	for layer in 4:
+		for c in clumps:
+			var reed: bool = c["reed"]
+			if layer >= 2 and not reed:
+				continue
+			var p: Vector2 = c["p"]
+			var n: int = c["n"]
+			var ln: float = c["len"]
+			var ph: float = c["ph"]
+			var still := Vector2(ph + p.x * 0.004, 0.0)
+			var swing := Vector2(still.x, ln * 0.09)
+			var tint: Color = [outline, REED if reed else grass, plume_dark, PLUME][layer]
+			var half: float = [2.25, 1.1, 3.6, 2.6][layer]
+			for i in range(0, n, 1 if layer < 2 else 2):
+				var ang := -PI * 0.5 + (float(i) - float(n - 1) * 0.5) * 0.2
+				var a := p
+				var b := p + Vector2.from_angle(ang) * ln * (0.75 + 0.25 * sin(float(i) * 2.3 + ph))
+				var side := Vector2(half, 0.0)
+				if layer < 2:
+					side = Vector2.from_angle(ang + PI * 0.5) * half
+				else:
+					var h := Vector2(0, 3.0 if layer == 2 else 1.8)
+					a = b - h
+					b += h
+				pos[v] = a + side
+				pos[v + 1] = b + side
+				pos[v + 2] = b - side
+				pos[v + 3] = a - side
+				var foot := still if layer < 2 else swing
+				uv[v] = foot
+				uv[v + 1] = swing
+				uv[v + 2] = swing
+				uv[v + 3] = foot
+				for k in 4:
+					col[v + k] = tint
+				var q := (v >> 2) * 6
+				idx[q] = v
+				idx[q + 1] = v + 1
+				idx[q + 2] = v + 2
+				idx[q + 3] = v
+				idx[q + 4] = v + 2
+				idx[q + 5] = v + 3
+				v += 4
+				lo = lo.min(a).min(b)
+				hi = hi.max(a).max(b)
+	var arr := []
+	arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = pos
+	arr[Mesh.ARRAY_COLOR] = col
+	arr[Mesh.ARRAY_TEX_UV] = uv
+	arr[Mesh.ARRAY_INDEX] = idx
+	var m := ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	sway.setup(m, Rect2(lo, hi - lo).grow(8.0), Rect2(Vector2.ZERO, world))  # 8 px: swing (at most 3.3) + line width

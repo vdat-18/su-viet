@@ -1,6 +1,8 @@
 extends Control
 ## The history timeline: one card per episode, in chronological order.
 
+const THUMBS := preload("res://src/ui/thumbs.gd")
+
 var args: Dictionary = {}
 var _detail: PanelContainer
 var _top: ScrollContainer   # toolbar and cards
@@ -19,7 +21,7 @@ const HANG := 16           # room above the cards for the string
 const STRING_Y := 5.0
 const PEG_X := 40.0        # from either side of a card
 const STAGGER := 8
-const ART_PX := 400    # card pictures are small copies (Fx.tex_thumb): a full 1024 px picture is about 2.8 MB
+const ART_PX := 400    # card pictures are small copies: a full 1024 px picture is about 2.8 MB
 const ART_BUDGET_MS := 8   # pictures are decoded a few at a time so the first frame is not held up
 var _art_jobs: Array = []  # [TextureRect, art name, order]; order -1 = the detail picture (first)
 var _cards_made := 0
@@ -222,7 +224,7 @@ func _art_rect(art_name: String, order: int = -1) -> TextureRect:
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	if _art_live:
-		r.texture = Fx.tex_thumb(art_name, ART_PX)
+		r.texture = THUMBS.texture(art_name, ART_PX)
 	elif order < 0:  # the sheet's picture goes first, also when a card is chosen while the others still load
 		_art_jobs.push_front([r, art_name, order])
 	else:
@@ -235,7 +237,7 @@ func _fill_art() -> void:
 	while not _art_jobs.is_empty():
 		var job: Array = _art_jobs.pop_front()
 		if is_instance_valid(job[0]):
-			(job[0] as TextureRect).texture = Fx.tex_thumb(str(job[1]), ART_PX)
+			(job[0] as TextureRect).texture = THUMBS.texture(str(job[1]), ART_PX)
 		if Time.get_ticks_msec() - t0 >= ART_BUDGET_MS and not _art_jobs.is_empty():
 			await get_tree().process_frame
 			if not is_inside_tree():

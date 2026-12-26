@@ -6,6 +6,7 @@ extends Control
 ## Args: back (scene to return to, default "menu"), a, b (episode ids to start with).
 
 const CG := preload("res://src/core/compare_gen.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 const COL_W := 330.0
 const LABEL_W := 170.0
 
@@ -17,6 +18,10 @@ var _ids: Array[String] = []
 var _pick_a: OptionButton
 var _pick_b: OptionButton
 var _body: VBoxContainer
+var _content: VBoxContainer
+var _pickers: Control
+var _scroll: ScrollContainer
+var _end: Control            # box of the shell card after the quiz
 var _qs: Array = []
 var _qi := 0
 var _score := 0
@@ -28,7 +33,7 @@ var _choice_btns: Array[Button] = []
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("cmp_title"), str(args.get("back", "menu")))
+	_content = Shell.open(self, Loc.t("cmp_title"), str(args.get("back", "menu")))
 	_ids = CG.episode_ids()
 	var dp := CG.default_pair()
 	a_id = str(args.get("a", dp[0]))
@@ -37,11 +42,13 @@ func _ready() -> void:
 		a_id = dp[0]
 	if not _ids.has(b_id):
 		b_id = dp[1]
-	_build_pickers(content)
+	_build_pickers(_content)
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	content.add_child(sc)
+	_content.add_child(sc)
+	sc.follow_focus = true
+	_scroll = sc
 	_body = VBoxContainer.new()
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_body.add_theme_constant_override("separation", 12)
@@ -60,6 +67,7 @@ func _build_pickers(content: VBoxContainer) -> void:
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 14)
 	content.add_child(hb)
+	_pickers = hb
 	_pick_a = _make_picker(hb, "cmp_pick_a", a_id, func(i: int): _on_pick(true, i))
 	_pick_b = _make_picker(hb, "cmp_pick_b", b_id, func(i: int): _on_pick(false, i))
 
@@ -68,9 +76,9 @@ func _make_picker(parent: Control, label_key: String, current: String, cb: Calla
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(vb)
-	vb.add_child(UI.label(Loc.t(label_key), 17, Color(UI.INK, 0.7), HORIZONTAL_ALIGNMENT_LEFT, false))
+	vb.add_child(UI.label(Loc.t(label_key), 17, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_LEFT, false))
 	var ob := OptionButton.new()
-	ob.custom_minimum_size = Vector2(0, 48)
+	ob.custom_minimum_size = Vector2(0, 56)
 	ob.add_theme_font_size_override("font_size", UI.fs(19))
 	ob.fit_to_longest_item = false
 	ob.clip_text = true
@@ -109,6 +117,9 @@ func _sync_pickers() -> void:
 
 
 func _clear() -> void:
+	for ob: Control in [_pick_a, _pick_b]:
+		if ob != null:
+			ob.focus_neighbor_bottom = NodePath()  # it led to the button that goes now
 	for c in _body.get_children():
 		_body.remove_child(c)
 		c.queue_free()
@@ -116,6 +127,12 @@ func _clear() -> void:
 
 func _render() -> void:
 	_clear()
+	if _end != null:
+		_content.remove_child(_end)
+		_end.queue_free()
+		_end = null
+	_pickers.visible = mode != "result"
+	_scroll.visible = mode != "result"
 	match mode:
 		"quiz":
 			_render_quiz()
@@ -128,12 +145,11 @@ func _render() -> void:
 # ---------------------------------------------------------------- table
 
 func _cell(text: String, bold: bool = false, w: float = COL_W) -> PanelContainer:
-	var p := PanelContainer.new()
-	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var l := UI.label(text, 19 if not bold else 21, UI.RED if bold else UI.INK)
 	l.custom_minimum_size = Vector2(w, 0)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	p.add_child(l)
+	var p := UI.card(l, "gold" if bold else "")
+	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return p
 
 
@@ -154,7 +170,7 @@ func _render_table() -> void:
 		grid.add_child(_cell(Loc.t("cmp_row_" + str(r["id"])), true, LABEL_W))
 		grid.add_child(_cell(Loc.pick(r["a"])))
 		grid.add_child(_cell(Loc.pick(r["b"])))
-	_body.add_child(UI.label(Loc.t("cmp_note"), 17, Color(UI.INK, 0.7)))
+	_body.add_child(UI.label(Loc.t("cmp_note"), 17, UI.INK_SOFT))
 	_body.add_child(UI.label(Loc.t("cmp_sum_title"), 28, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false))
 	var pair: Dictionary = CG.pair_text(a_id, b_id)
 	if pair.is_empty():
@@ -162,8 +178,12 @@ func _render_table() -> void:
 	else:
 		_add_lines("cmp_same", pair.get("same", []), UI.GREEN)
 		_add_lines("cmp_diff", pair.get("diff", []), UI.RED)
-		_body.add_child(UI.label(Loc.t("cmp_draft"), 17, Color(UI.INK, 0.7)))
-	_body.add_child(UI.button(Loc.t("cmp_quiz_btn"), start_quiz, Vector2(0, 56)))
+		_body.add_child(UI.label(Loc.t("cmp_draft"), 17, UI.INK_SOFT))
+	var quiz := UI.primary(UI.button(Loc.t("cmp_quiz_btn"), start_quiz, Vector2(0, 56)))
+	_body.add_child(quiz)
+	for ob: Control in [_pick_a, _pick_b]:   # the table between them has nothing to focus
+		ob.focus_neighbor_bottom = ob.get_path_to(quiz)
+	quiz.focus_neighbor_top = quiz.get_path_to(_pick_a)
 
 
 func _add_lines(head_key: String, lines: Array, color: Color) -> void:
@@ -203,7 +223,7 @@ func _render_quiz() -> void:
 		return
 	var q: Dictionary = _qs[_qi]
 	_body.add_child(UI.label(Loc.t("cmp_quiz_title"), 28, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false))
-	_body.add_child(UI.label(Loc.t("cmp_q_of") % [_qi + 1, _qs.size()], 18, Color(UI.INK, 0.7), HORIZONTAL_ALIGNMENT_LEFT, false))
+	_body.add_child(UI.label(Loc.t("cmp_q_of") % [_qi + 1, _qs.size()], 18, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_LEFT, false))
 	var ql := UI.label(Loc.pick(q["q"]), 24)
 	ql.custom_minimum_size = Vector2(600, 0)
 	_body.add_child(ql)
@@ -215,10 +235,10 @@ func _render_quiz() -> void:
 	_feedback = UI.label("", 22, UI.INK)
 	_feedback.custom_minimum_size = Vector2(600, 0)
 	_body.add_child(_feedback)
-	_next_btn = UI.button(Loc.t("cmp_finish") if _qi == _qs.size() - 1 else Loc.t("cmp_next"), _on_next, Vector2(0, 52))
+	_next_btn = UI.button(Loc.t("cmp_finish") if _qi == _qs.size() - 1 else Loc.t("cmp_next"), _on_next, Vector2(0, 56))
 	_next_btn.visible = false
 	_body.add_child(_next_btn)
-	_body.add_child(UI.button(Loc.t("cmp_to_table"), _to_table, Vector2(0, 48)))
+	_body.add_child(UI.button(Loc.t("cmp_to_table"), _to_table, Vector2(0, 56)))
 
 
 ## Answer the current question with "a", "b" or "both". Returns true when correct.
@@ -255,9 +275,7 @@ func _to_table() -> void:
 
 
 func _render_result() -> void:
-	_body.add_child(UI.label(Loc.t("cmp_quiz_title"), 28, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false))
-	_body.add_child(UI.label(Loc.t("cmp_score") % [_score, _qs.size()], 26, UI.GREEN))
-	if _qs.size() < CG.MAX_Q:
-		_body.add_child(UI.label(Loc.t("cmp_quiz_few"), 18, Color(UI.INK, 0.7)))
-	_body.add_child(UI.button(Loc.t("cmp_again"), start_quiz, Vector2(0, 56)))
-	_body.add_child(UI.button(Loc.t("cmp_to_table"), _to_table, Vector2(0, 52)))
+	var n := _qs.size()
+	_end = Shell.finish(_content, {"won": _score * 2 >= n, "head": Loc.t("cmp_quiz_title"), "stars": _score, "stars_total": n,
+		"stats": [Loc.t("cmp_score") % [_score, n]], "note": Loc.t("cmp_quiz_few") if n < CG.MAX_Q else "",
+		"buttons": [[Loc.t("cmp_to_table"), _to_table, "quiet"], [Loc.t("cmp_again"), start_quiz, "primary", "Again"]]}).get_parent()

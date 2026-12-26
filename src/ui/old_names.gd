@@ -4,6 +4,7 @@ extends Control
 ##   quiz    "where is this old name today?" with 4 choices (keys 1-4), then the card
 ##   match   pair old names with today's places (tap one, then the other)
 ##   pin     tap the place on the sketch map (reuses places.json coordinates and the mapquiz scoring)
+## Header, plaque, home card and end cards: game_shell.gd.
 ## "Today" is the structure in force since 1 July 2025; cards show the pre-2025 province where it is still common.
 ## Progress: Save keys on_known ({item id: true, answered right first time}), on_pin ({item id: true}),
 ## on_runs (int). Args: back (scene, default "explore"), mode ("browse"|"quiz"|"match"|"pin"|"" = home),
@@ -12,6 +13,7 @@ extends Control
 const ON := preload("res://src/core/old_names.gd")
 const MG := preload("res://src/core/mapquiz_gen.gd")
 const VN := preload("res://src/ui/vnmap.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 const STEP := 6.0
 
 var args: Dictionary = {}
@@ -29,6 +31,13 @@ var close_count := 0
 var pin := Vector2(-1, -1)
 var mset: Dictionary = {}
 var _body: VBoxContainer
+var _page: VBoxContainer
+var _list: ScrollContainer
+var _end: Control            # a shell card, in the place of the list
+var _plaque_on := true
+var _score_lbl: Label
+var _round_lbl: Label
+var _missed: Array = []      # names answered wrong in this round
 var _opts: Array[Button] = []
 var _next_btn: Button
 var _l_btns: Dictionary = {}
@@ -47,8 +56,11 @@ var _era_btns: Dictionary = {}
 func _ready() -> void:
 	Sfx.music("story")
 	era = str(args.get("era", ""))
-	var content := UI.page(self, Loc.t("on_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("on_title"), str(args.get("back", "explore")), {
+		"help": [Loc.t("on_btn_quiz"), Loc.t("on_match_help"), Loc.t("on_pin_tap"), Loc.t("on_asof")]})
+	_page = content
 	var sc := ScrollContainer.new()
+	_list = sc
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	content.add_child(sc)
@@ -66,6 +78,12 @@ func _ready() -> void:
 
 
 func _clear() -> void:
+	if _end != null:
+		_page.remove_child(_end)
+		_end.queue_free()
+		_end = null
+	_list.visible = true
+	_list.scroll_vertical = 0
 	_opts.clear()
 	_l_btns.clear()
 	_r_btns.clear()
@@ -79,6 +97,34 @@ func _clear() -> void:
 	for ch in _body.get_children():
 		_body.remove_child(ch)
 		ch.queue_free()
+
+
+## The plaque belongs to a round; a list or a card to read has none.
+func _readouts(on: bool) -> void:
+	if on != _plaque_on:
+		_plaque_on = on
+		_page.get_meta("shell").on_card(-1 if on else 1)
+
+
+## Score and place in the round, in the header.
+func _tally(score: String, place: String) -> void:
+	_score_lbl = Shell.stat(_page, "score", "star", 28)
+	_round_lbl = Shell.stat(_page, "round")
+	_score_lbl.text = score
+	_round_lbl.text = place
+	_readouts(true)
+
+
+func _finish(spec: Dictionary) -> void:
+	_clear()
+	_list.visible = false
+	spec["buttons"] = [[Loc.t("on_back_home"), _show_home, "quiet"], [Loc.t("on_again"), _restart, "primary"]]
+	_end = Shell.finish(_page, spec).get_parent()
+
+
+## "old name / where it is today", for the end cards.
+func _pair(it: Dictionary) -> String:
+	return "%s\n[color=#%s]%s[/color]" % [Loc.pick(it["old"]), UI.GREEN.to_html(false), _now_label(it)]
 
 
 func _map_of(key: String) -> Dictionary:
@@ -118,33 +164,42 @@ func _show_home() -> void:
 	_clear()
 	mode = ""
 	finished = false
-	_body.add_child(_wrap(Loc.t("on_intro"), 24))
-	_body.add_child(_wrap(Loc.t("on_asof"), 19, UI.INDIGO))
 	var n_all: int = ON.items().size()
 	if n_all == 0:
 		_body.add_child(UI.label(Loc.t("on_empty"), 24, UI.RED))
 		return
-	_body.add_child(_wrap(Loc.t("on_progress") % [_map_of("on_known").size(), ON.quizzable().size()], 20, UI.INDIGO))
-	_body.add_child(_wrap(Loc.t("on_era_pick"), 20))
-	_add_era_buttons(false)
+	_list.visible = false
+	var about := VBoxContainer.new()
+	# fixed width: words that wrap by the scrollbar's coming and going would make the card resize for ever
+	about.custom_minimum_size.x = 600
+	about.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	about.add_theme_constant_override("separation", UI.S3)
+	about.add_child(_wrap(Loc.t("on_progress") % [_map_of("on_known").size(), ON.quizzable().size()], UI.T_BODY, UI.INDIGO))
+	about.add_child(UI.heading(Loc.t("on_era_pick"), UI.T_H3))
+	_add_era_buttons(about, false)
+	var ways := VBoxContainer.new()
+	ways.custom_minimum_size.x = 350
+	ways.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	ways.add_theme_constant_override("separation", UI.S3)
 	var seed_value := Time.get_ticks_usec()
 	var b1 := UI.primary(_text_btn(Loc.t("on_btn_browse") % ON.of_era(era).size(), show_browse))
-	_body.add_child(b1)
-	_body.add_child(_text_btn(Loc.t("on_btn_quiz"), func(): start_quiz(seed_value, 8)))
-	_body.add_child(_text_btn(Loc.t("on_btn_match"), func(): start_match(seed_value, 5)))
+	ways.add_child(b1)
+	ways.add_child(_text_btn(Loc.t("on_btn_quiz"), func(): start_quiz(seed_value, 8)))
+	ways.add_child(_text_btn(Loc.t("on_btn_match"), func(): start_match(seed_value, 5)))
 	var pins := ON.pin_pool().size()
 	if pins > 0:
-		_body.add_child(_text_btn(Loc.t("on_btn_pin") % pins, func(): start_pin(seed_value, 6)))
-	_body.add_child(_wrap(Loc.t("on_note"), 18, Color(UI.INK, 0.7)))
+		ways.add_child(_text_btn(Loc.t("on_btn_pin") % pins, func(): start_pin(seed_value, 6)))
+	_end = Shell.intro(_page, {"lead": Loc.t("on_title"), "steps": [Loc.t("on_intro") + " " + Loc.t("on_asof")], "body": about,
+		"extra": ways, "wide": true, "note": Loc.t("on_note")}).get_parent()
 	b1.grab_focus()
 
 
 ## A row of era buttons ("" = all). `relist` re-draws the browse list instead of the home screen.
-func _add_era_buttons(relist: bool) -> void:
+func _add_era_buttons(into: Control, relist: bool) -> void:
 	var fl := HFlowContainer.new()
 	fl.add_theme_constant_override("h_separation", 8)
 	fl.add_theme_constant_override("v_separation", 8)
-	_body.add_child(fl)
+	into.add_child(fl)
 	var ids: Array = [""]
 	for e: Dictionary in ON.eras():
 		ids.append(str(e["id"]))
@@ -152,7 +207,7 @@ func _add_era_buttons(relist: bool) -> void:
 		var e_id: String = id
 		var b := UI.button(_era_name(e_id), func(): set_era(e_id, relist), Vector2(0, 56))
 		if e_id == era:
-			b.modulate = Color(1.0, 0.85, 0.35)
+			UI.selected(b)
 		fl.add_child(b)
 		_era_btns[e_id] = b
 
@@ -171,9 +226,10 @@ func set_era(id: String, relist: bool = false) -> void:
 func show_browse() -> void:
 	_clear()
 	mode = "browse"
+	_readouts(false)
 	var list := ON.of_era(era)
 	_body.add_child(_wrap(Loc.t("on_asof"), 18, UI.INDIGO))
-	_add_era_buttons(true)
+	_add_era_buttons(_body, true)
 	_body.add_child(UI.label(Loc.t("on_count") % list.size(), 20, UI.INDIGO))
 	var first: Button = null
 	for it: Dictionary in list:
@@ -241,22 +297,14 @@ func _begin() -> void:
 	close_count = 0
 	finished = false
 	answered = false
+	_missed.clear()
 	if rounds.is_empty():
 		_clear()
+		_readouts(false)
 		_body.add_child(UI.label(Loc.t("on_empty"), 26, UI.INK))
 		_body.add_child(UI.button(Loc.t("on_back_home"), func(): _show_home(), Vector2(0, 56)))
 		return
 	_show_round()
-
-
-func _head(label_key: String, score_text: String) -> void:
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 20)
-	_body.add_child(head)
-	var l1 := UI.label(Loc.t(label_key) % [idx + 1, rounds.size()], 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
-	l1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(l1)
-	head.add_child(UI.label(score_text, 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT, false))
 
 
 func _show_round() -> void:
@@ -264,7 +312,7 @@ func _show_round() -> void:
 	answered = false
 	mistakes = 0
 	var r: Dictionary = rounds[idx]
-	_head("on_round", Loc.t("on_mistakes") % total_mistakes)
+	_tally(str(clean), Loc.t("on_round") % [idx + 1, rounds.size()])
 	var it: Dictionary = r["item"]
 	_body.add_child(UI.label(Loc.t("on_q"), 20, Color(UI.INK, 0.85)))
 	_body.add_child(UI.label(Loc.pick(it["old"]), 38, UI.RED))
@@ -302,6 +350,10 @@ func choose(n: int) -> bool:
 	if ok:
 		clean += 1
 		_mark("on_known", str(r["item"]["id"]))
+		_score_lbl.text = str(clean)
+		Shell.bump(_score_lbl)
+	else:
+		_missed.append(r["item"])
 	total_mistakes += mistakes
 	_show_card(r["item"], ok)
 	return ok
@@ -312,8 +364,13 @@ func _show_card(it: Dictionary, ok: bool) -> void:
 	if not is_inside_tree() or finished or idx >= rounds.size() or rounds[idx].get("item", {}) != it:
 		return
 	_clear()
-	_head("on_round", Loc.t("on_mistakes") % total_mistakes)
-	_body.add_child(UI.label(Loc.t("on_right") if ok else Loc.t("on_wrong"), 28, UI.GREEN if ok else UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
+	_tally(str(clean), Loc.t("on_round") % [idx + 1, rounds.size()])
+	var said := HBoxContainer.new()
+	said.alignment = BoxContainer.ALIGNMENT_CENTER
+	said.add_theme_constant_override("separation", UI.S3)
+	said.add_child(UI.mark("ok" if ok else "bad", 32.0))
+	said.add_child(UI.label(Loc.t("on_right") if ok else Loc.t("on_wrong"), 28, UI.GREEN if ok else UI.RED, HORIZONTAL_ALIGNMENT_CENTER, false))
+	_body.add_child(said)
 	_body.add_child(UI.label(Loc.pick(it["old"]), 32, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
 	_body.add_child(_card(it))
 	_add_next(idx >= rounds.size() - 1, advance)
@@ -341,24 +398,12 @@ func _show_results() -> void:
 	answered = false
 	Save.set_v("on_runs", int(Save.get_v("on_runs", 0)) + 1)
 	Save.save()
-	_clear()
-	Sfx.play("win" if clean * 2 >= rounds.size() else "lose")
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 10)
-	vb.add_child(UI.label(Loc.t("on_done") % [clean, rounds.size()], 34, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	var all := clean == rounds.size()
-	vb.add_child(UI.label(Loc.t("on_all_clean") if all else Loc.t("on_some_missed"), 22, UI.GREEN if all else UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
-	var pn := UI.panel(vb)
-	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_child(pn)
-	var hb := HBoxContainer.new()
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 12)
-	_body.add_child(hb)
-	var again := UI.primary(UI.button(Loc.t("on_again"), func(): _restart(), Vector2(240, 60)))
-	hb.add_child(again)
-	hb.add_child(UI.button(Loc.t("on_back_home"), func(): _show_home(), Vector2(240, 60)))
-	again.grab_focus()
+	var n := rounds.size()
+	var won := clean * 2 >= n
+	Sfx.play("win" if won else "lose")
+	_finish({"won": won, "head": Loc.t("on_done") % [clean, n], "score": clean, "score_fmt": "%d/" + str(n),
+		"seal": Shell.tier(won, false, clean, n), "stats": [Loc.t("on_all_clean") if clean == n else Loc.t("on_some_missed")],
+		"learn": _missed.map(_pair)})
 
 
 func _restart() -> void:
@@ -385,7 +430,7 @@ func start_match(seed_value: int, n: int = 5) -> void:
 	mistakes = 0
 	_matched = 0
 	_clear()
-	_head_plain()
+	_tally("0/%d" % (mset["items"] as Array).size(), Loc.t("on_mistakes") % 0)
 	_body.add_child(UI.label(Loc.t("on_match_help"), 20, Color(UI.INK, 0.85)))
 	var cols := HBoxContainer.new()
 	cols.add_theme_constant_override("separation", 14)
@@ -416,12 +461,6 @@ func start_match(seed_value: int, n: int = 5) -> void:
 	(_l_btns[mset["left"][0]] as Button).grab_focus()
 
 
-func _head_plain() -> void:
-	var head := HBoxContainer.new()
-	_body.add_child(head)
-	head.add_child(UI.label(Loc.t("on_btn_match"), 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false))
-
-
 ## Tap a card. side "l" = old name, "r" = today's place (item idx). True when this tap completed a right pair.
 func pick(side: String, i: int) -> bool:
 	if finished or mode != "match" or mset.is_empty():
@@ -432,7 +471,7 @@ func pick(side: String, i: int) -> bool:
 	if _sel.is_empty() or _sel["side"] == side:
 		_clear_sel()
 		_sel = {"side": side, "idx": i}
-		btn.modulate = Color(1.0, 0.85, 0.35)
+		UI.selected(btn)
 		_status.text = Loc.t("on_match_pick")
 		return false
 	var li: int = int(_sel["idx"]) if side == "r" else i
@@ -443,12 +482,15 @@ func pick(side: String, i: int) -> bool:
 			b.disabled = true
 			b.modulate = Color(0.55, 0.9, 0.55)
 		_matched += 1
+		_score_lbl.text = "%d/%d" % [_matched, (mset["items"] as Array).size()]
+		Shell.bump(_score_lbl)
 		Sfx.play("good")
 		_status.text = Loc.t("on_match_ok")
 		if _matched >= (mset["items"] as Array).size():
 			_match_done()
 		return true
 	mistakes += 1
+	_round_lbl.text = Loc.t("on_mistakes") % mistakes
 	Sfx.play("bad")
 	_status.text = Loc.t("on_match_no")
 	return false
@@ -457,7 +499,7 @@ func pick(side: String, i: int) -> bool:
 func _clear_sel() -> void:
 	for b: Variant in _l_btns.values() + _r_btns.values():
 		if is_instance_valid(b) and not (b as Button).disabled:
-			(b as Button).modulate = Color.WHITE
+			UI.selected(b, false)
 	_sel = {}
 
 
@@ -469,15 +511,9 @@ func _match_done() -> void:
 	Save.set_v("on_runs", int(Save.get_v("on_runs", 0)) + 1)
 	Save.save()
 	Sfx.play("win" if mistakes <= 2 else "lose")
-	_status.text = Loc.t("on_match_done") % mistakes
-	var hb := HBoxContainer.new()
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 12)
-	_body.add_child(hb)
-	var again := UI.primary(UI.button(Loc.t("on_again"), func(): _restart(), Vector2(240, 60)))
-	hb.add_child(again)
-	hb.add_child(UI.button(Loc.t("on_back_home"), func(): _show_home(), Vector2(240, 60)))
-	again.grab_focus()
+	var its: Array = mset["items"]
+	_finish({"won": mistakes <= 2, "head": Loc.t("on_match_done") % mistakes,
+		"seal": Shell.tier(mistakes <= 2, false, maxi(its.size() - mistakes, 0), its.size()), "learn": its.map(_pair)})
 
 
 # ---- map pins ------------------------------------------------------------------------------------
@@ -496,6 +532,7 @@ func _begin_pin() -> void:
 	answered = false
 	if rounds.is_empty():
 		_clear()
+		_readouts(false)
 		_body.add_child(UI.label(Loc.t("on_pin_none"), 26, UI.INK))
 		_body.add_child(UI.button(Loc.t("on_back_home"), func(): _show_home(), Vector2(0, 56)))
 		return
@@ -507,7 +544,7 @@ func _show_pin_round() -> void:
 	answered = false
 	pin = Vector2(-1, -1)
 	var r: Dictionary = rounds[idx]
-	_head("on_pin_round", Loc.t("on_pin_score") % total_points)
+	_tally(Loc.t("on_pin_score") % total_points, Loc.t("on_pin_round") % [idx + 1, rounds.size()])
 	var row := HBoxContainer.new()
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	row.add_theme_constant_override("separation", 16)
@@ -611,6 +648,9 @@ func confirm() -> Dictionary:
 	var st := MG.stars(dist, r["uncertain"])
 	var pts := MG.points(dist, r["uncertain"])
 	total_points += pts
+	_score_lbl.text = Loc.t("on_pin_score") % total_points
+	if pts > 0:
+		Shell.bump(_score_lbl)
 	if st > 0:
 		close_count += 1
 		_mark("on_pin", str(r["id"]))
@@ -659,15 +699,11 @@ func _show_pin_result() -> void:
 	finished = true
 	Save.set_v("on_runs", int(Save.get_v("on_runs", 0)) + 1)
 	Save.save()
-	_clear()
-	_body.add_child(UI.label(Loc.t("on_pin_total") % [total_points, rounds.size() * 100, close_count, rounds.size()], 28, UI.INDIGO))
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 12)
-	_body.add_child(hb)
-	var again := UI.primary(UI.button(Loc.t("on_again"), func(): _restart(), Vector2(240, 60)))
-	hb.add_child(again)
-	hb.add_child(UI.button(Loc.t("on_back_home"), func(): _show_home(), Vector2(240, 60)))
-	again.grab_focus()
+	var n := rounds.size()
+	var won := close_count * 2 >= n
+	_finish({"won": won, "head": Loc.t("on_pin_score") % total_points, "score": total_points, "score_fmt": "%d/" + str(n * 100),
+		"seal": Shell.tier(won, false, close_count, n), "stats": [Loc.t("on_pin_total") % [total_points, n * 100, close_count, n]],
+		"learn": rounds.map(func(r: Dictionary) -> String: return _pair(r["item"]))})
 
 
 func _draw_layer() -> void:

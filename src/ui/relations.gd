@@ -8,7 +8,10 @@ extends Control
 ## Args: back (scene to return to, default "menu"), mode ("rel" | "path" | "" = graph), seed (int), n (rounds),
 ## focus (person id), era (era id).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const RL := preload("res://src/core/relations.gd")
+
+const LEARN_MAX := 3  # missed questions shown again on the end card
 
 const TYPE_COLORS := {
 	"parent": Color("2b3a67"), "spouse": Color("b8321f"), "sibling": Color("3f6b3a"), "kin": Color("7a4a8a"),
@@ -100,6 +103,8 @@ var mistakes := 0
 var total_mistakes := 0
 var answered := false
 var finished := false
+var _missed: Array = []  # questions answered wrong in this round
+var _info: Label  # plaque: people seen (graph) or question and mistakes (quiz)
 var _top: HBoxContainer
 var _main: VBoxContainer
 var _era_opt: OptionButton
@@ -112,7 +117,9 @@ var _era_ids: Array = [""]
 
 func _ready() -> void:
 	Sfx.music("story")
-	var content := UI.page(self, Loc.t("rl_title"), str(args.get("back", "menu")))
+	var content := Shell.open(self, Loc.t("rl_title"), str(args.get("back", "menu")), {
+		"help": Shell.steps([Loc.t("rl_intro"), Loc.t("rl_note")]), "keys": Loc.t("rl_keys")})
+	_info = Shell.stat(content, "info", "search")
 	_top = HBoxContainer.new()
 	_top.add_theme_constant_override("separation", 10)
 	content.add_child(_top)
@@ -271,10 +278,9 @@ func _refresh_panel() -> void:
 	_graph.focus = focus_id
 	_graph.neighbours = {}
 	_graph.seen = _done_map("rl_seen")
+	_info.text = Loc.t("rl_seen") % [_graph.seen.size(), RL.people().size()]
 	if focus_id == "":
 		_panel.add_child(UI.label(Loc.t("rl_intro"), 20, UI.INK))
-		_panel.add_child(UI.label(Loc.t("rl_seen") % [_done_map("rl_seen").size(), RL.people().size()], 18, UI.INDIGO))
-		_panel.add_child(UI.label(Loc.t("rl_keys"), 16, Color(UI.INK, 0.7)))
 	else:
 		var p := RL.person(focus_id)
 		_panel.add_child(UI.label(_name(focus_id), 28, UI.RED))
@@ -326,22 +332,18 @@ func _begin() -> void:
 	idx = 0
 	clean = 0
 	total_mistakes = 0
+	_missed.clear()
 	finished = false
 	answered = false
 	if rounds.is_empty():
 		_clear_main()
-		_main.add_child(UI.label(Loc.t("rl_empty"), 26, UI.INK))
+		Shell.intro(_main, {"steps": [Loc.t("rl_empty")]})
 		return
 	_show_round()
 
 
-func _head(vb: Control) -> void:
-	var head := HBoxContainer.new()
-	var l1 := UI.label(Loc.t("rl_round") % [idx + 1, rounds.size()], 22, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
-	l1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(l1)
-	head.add_child(UI.label(Loc.t("rl_mistakes") % (total_mistakes + mistakes), 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_RIGHT, false))
-	vb.add_child(head)
+func _head() -> void:
+	_info.text = "%s  ·  %s" % [Loc.t("rl_round") % [idx + 1, rounds.size()], Loc.t("rl_mistakes") % total_mistakes]
 
 
 func _scroll_body() -> VBoxContainer:
@@ -361,7 +363,7 @@ func _show_round() -> void:
 	answered = false
 	mistakes = 0
 	var vb := _scroll_body()
-	_head(vb)
+	_head()
 	var r: Dictionary = rounds[idx]
 	if str(r["type"]) == "rel":
 		var l: Dictionary = r["link"]
@@ -401,13 +403,14 @@ func choose(n: int) -> bool:
 	var ok := _is_ok(r, n)
 	if not ok:
 		mistakes += 1
+		_missed.append(r)
 	Sfx.play("good" if ok else "bad")
 	for i in _opts.size():
 		_opts[i].disabled = true
 		if _is_ok(r, i):
-			_opts[i].modulate = Color(0.55, 0.9, 0.55)
+			UI.tone(_opts[i], "jade")
 		elif i == n:
-			_opts[i].modulate = Color(1.0, 0.6, 0.55)
+			UI.tone(_opts[i], "red")
 	answered = true
 	if ok and mistakes == 0:
 		clean += 1
@@ -422,7 +425,7 @@ func _show_card(r: Dictionary, ok: bool) -> void:
 	if not is_inside_tree() or finished or idx >= rounds.size() or rounds[idx] != r:
 		return
 	var vb := _scroll_body()
-	_head(vb)
+	_head()
 	var card := VBoxContainer.new()
 	card.add_theme_constant_override("separation", 8)
 	card.add_child(UI.label(Loc.t("rl_right") if ok else Loc.t("rl_wrong"), 28, UI.GREEN if ok else UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
@@ -439,8 +442,7 @@ func _show_card(r: Dictionary, ok: bool) -> void:
 		var mid := str(r["mid"])
 		card.add_child(UI.label(Loc.t("rl_answer") % _name(mid), 22, UI.INK))
 		for pair in [[a, mid], [mid, b]]:
-			var l2 := RL.link_between(str(pair[0]), str(pair[1]))
-			card.add_child(UI.label("%s - %s (%s): %s" % [_name(str(pair[0])), _name(str(pair[1])), Loc.t("rl_type_" + str(l2["type"])), Loc.pick(l2["text"])], 19, UI.INK))
+			card.add_child(UI.label(_link_line(str(pair[0]), str(pair[1])), 19, UI.INK))
 	card.add_child(UI.label(Loc.t("rl_note"), 16, Color(UI.INK, 0.7)))
 	var pn := UI.panel(card)
 	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -450,6 +452,14 @@ func _show_card(r: Dictionary, ok: bool) -> void:
 	_next_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	vb.add_child(_next_btn)
 	_next_btn.grab_focus()
+
+
+func _link_line(a: String, b: String) -> String:
+	var l := RL.link_between(a, b)
+	var kind := Loc.t("rl_type_" + str(l["type"]))
+	if str(l["label"]) == "disputed":
+		kind += ", " + Loc.t("rl_label_disputed")
+	return "%s - %s (%s): %s" % [_name(a), _name(b), kind, Loc.pick(l["text"])]
 
 
 func advance() -> void:
@@ -467,24 +477,20 @@ func _show_results() -> void:
 	answered = false
 	Save.set_v("rl_runs", int(Save.get_v("rl_runs", 0)) + 1)
 	Save.save()
-	var vb := _scroll_body()
-	Sfx.play("win" if clean * 2 >= rounds.size() else "lose")
-	var card := VBoxContainer.new()
-	card.add_theme_constant_override("separation", 10)
-	card.add_child(UI.label(Loc.t("rl_result") % [clean, rounds.size()], 34, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
+	var won := clean * 2 >= rounds.size()
 	var all := clean == rounds.size()
-	card.add_child(UI.label(Loc.t("rl_all_clean") if all else Loc.t("rl_some_missed"), 22, UI.GREEN if all else UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
-	var pn := UI.panel(card)
-	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_child(pn)
-	var hb := HBoxContainer.new()
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 12)
-	vb.add_child(hb)
-	var again := UI.primary(UI.button(Loc.t("rl_again"), func(): _restart(), Vector2(240, 60)))
-	hb.add_child(again)
-	hb.add_child(UI.button(Loc.t("rl_home"), func(): show_graph(focus_id), Vector2(240, 60)))
-	again.grab_focus()
+	Sfx.play("win" if won else "lose")
+	_clear_main()
+	var learn: Array = []
+	for r: Dictionary in _missed.slice(0, LEARN_MAX):
+		if str(r["type"]) == "rel":
+			learn.append(_link_line(str(r["link"]["a"]), str(r["link"]["b"])))
+		else:
+			learn.append(_link_line(str(r["a"]), str(r["mid"])) + "\n" + _link_line(str(r["mid"]), str(r["b"])))
+	Shell.finish(_main, {"won": won, "head": Loc.t("rl_all_clean") if all else Loc.t("rl_some_missed"),
+		"score": clean, "score_fmt": "%d/" + str(rounds.size()), "seal": "best" if all else "done",
+		"stats": [Loc.t("rl_result") % [clean, rounds.size()]], "learn": learn,
+		"buttons": [[Loc.t("rl_home"), func(): show_graph(focus_id), "quiet"], [Loc.t("rl_again"), _restart, "primary"]]})
 
 
 func _restart() -> void:

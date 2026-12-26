@@ -42,6 +42,8 @@ const BossRush := preload("res://src/core/boss_rush_logic.gd")
 const CoopLogic := preload("res://src/core/coop_logic.gd")
 const CL := preload("res://src/core/combat_logic.gd")
 const Keymap := preload("res://src/core/keymap.gd")
+const DidYouKnow := preload("res://src/core/didyouknow.gd")
+const Warmup := preload("res://src/core/warmup.gd")
 const LOW_HP := 0.3             # below this share the health bar pulses
 const SEAL_SKIP := 0.3          # seconds before a press may cut the wave seal short
 const MAX_STEP := 0.1           # longest battle step in seconds: a hitch never skips a warning or a hit
@@ -56,6 +58,7 @@ var line_rule := false       # mode.rule == "line": enemies try to cross a rampa
 var line_hp := 10
 var WW := 1280.0              # world size: land and river battles are bigger than the screen and the camera follows the hero
 var WH := 720.0
+var VW := 1280.0              # width of the canvas on this screen (wider than W on phones): HUD and view, never a rule
 var cam: Camera2D
 var army = null               # army.gd: allied troops the player commands (follow / hold / charge)
 var terrain = null            # terrain.gd: forests, marsh, walls, chokepoints
@@ -227,8 +230,16 @@ var layer_stakes: Node2D
 var layer_units: Node2D
 var layer_proj: Node2D
 var overlay: Node2D
-var world_deco: Node2D        # rule decoration (draw_world), 30 Hz, drawn above the ground and below everything else
-var world_top: Node2D         # guide line, tide banks, waves, dash ghosts, swing: drawn only while there is something to show
+var world_deco: Node2D        # rule decoration (draw_world), 20-30 Hz, drawn above the ground and below everything else
+var world_water: Node2D       # guide line, tide tint, banks and waves, 20 Hz
+var world_top: Node2D         # corpses, dash ghosts and ring, swing: drawn only while there is something to show
+var bar_layer: Node2D         # every health bar, above all units (unit.gd fills it)
+var ov_spot: SlowLayer        # overlay parts that stand on the ground (scrolls, clocks, meters): under the hit marks
+var ov_near: SlowLayer        # ... that go with the hero (combo, guide arrows)
+var ov_edge: SlowLayer        # ... that go with the screen (edge arrows, entry mark)
+var ov_ring: SlowLayer        # the coach's ring round an officer
+var ov_tag: SlowLayer         # name of the hero ally
+var fog_rim: Node2D           # dark rings round the hero in fog levels: drawn once, then only moved
 var goal_for_id := 0
 var goal_for_pos := Vector2.ZERO
 var _hud_hp_i := -99999
@@ -337,8 +348,7 @@ class Minimap extends Control:
 		HudSkin.fill_rect(self, Rect2(Vector2.ZERO, sz), Color(UI.PAPER, 0.92))
 		HudSkin.frame_rect(self, Rect2(Vector2.ZERO, sz), UI.INK, 2.0)
 		if run.cam:
-			var c: Vector2 = run.cam.get_screen_center_position()
-			HudSkin.frame_rect(self, Rect2((c - Vector2(640, 360)) * k, Vector2(1280, 720) * k), UI.INK, 2.0)
+			HudSkin.frame_rect(self, _view(k), UI.INK, 2.0)
 		if run.target and run.target.hp > 0.0:
 			HudSkin.fill_rect(self, Rect2(run.target.position * k - Vector2(5, 5), Vector2(10, 10)), UI.INDIGO)
 		for sc in run.scrolls:
@@ -354,14 +364,17 @@ class Minimap extends Control:
 		HudSkin.disc(self, run.player.position * k, 5.25, UI.INK)
 		HudSkin.disc(self, run.player.position * k, 3.75, UI.GOLD)
 
+	func _view(k: Vector2) -> Rect2:
+		var v: Rect2 = run.view_rect().intersection(Rect2(0, 0, run.WW, run.WH))
+		return Rect2(v.position * k, v.size * k)
+
 	func _draw_plain(sz: Vector2, k: Vector2) -> void:
 		var ally: Color = Pal.pick("ally", UI.JADE)
 		var foe: Color = Pal.pick("bad", UI.RED)
 		draw_rect(Rect2(Vector2.ZERO, sz), Color(UI.PAPER, 0.85))
 		draw_rect(Rect2(Vector2.ZERO, sz), UI.INK, false, 2.0)
 		if run.cam:
-			var c: Vector2 = run.cam.get_screen_center_position()
-			draw_rect(Rect2((c - Vector2(640, 360)) * k, Vector2(1280, 720) * k), UI.INK, false, 2.0)
+			draw_rect(_view(k), UI.INK, false, 2.0)
 		if run.target and run.target.hp > 0.0:
 			draw_rect(Rect2(run.target.position * k - Vector2(5, 5), Vector2(10, 10)), UI.INDIGO)
 		for sc in run.scrolls:
@@ -418,19 +431,60 @@ class Overlay extends Node2D:
 		run.draw_overlay(self)
 
 
-## Two thin layers between the ground (run._draw) and the terrain/units, so the per-frame parts redraw only what they own.
+## Thin layers between the ground (run._draw) and the terrain/units, so each part is drawn again only as often as it changes.
 class WorldLayer extends Node2D:
-	var run: Node2D
-	var top := false
+	var paint: Callable
+
+	func _init(what := Callable()) -> void:
+		paint = what
 
 	func _draw() -> void:
-		if top:
-			run._draw_top(self)
+		if paint.is_valid():
+			paint.call(self)
+
+
+## A part of the overlay that does not need every frame: painted `every` seconds in world coordinates, and moved with
+## `follow` (the hero, the view) in between, so it never lags behind what it belongs to.
+class SlowLayer extends Node2D:
+	var paint: Callable
+	var follow: Callable
+	var on := false:           # something to show; the first frame paints at once, the last one clears
+		set(v):
+			if v != on:
+				on = v
+				_wait = 0.0
+				queue_redraw()
+	var every := 0.05
+	var _wait := 0.0
+	var _at := Vector2.ZERO
+
+	func _init(what := Callable(), anchor := Callable()) -> void:
+		paint = what
+		follow = anchor
+		process_priority = 50   # after the camera, or an edge arrow would trail the view by a frame
+
+	func _process(delta: float) -> void:
+		if not on:
+			return
+		_wait -= delta / maxf(Engine.time_scale, 0.01)
+		if _wait <= 0.0:
+			refresh()
 		else:
-			run._draw_deco(self)
+			position = (follow.call() if follow.is_valid() else Vector2.ZERO) - _at
+
+	func refresh() -> void:
+		_wait = every
+		_at = follow.call() if follow.is_valid() else Vector2.ZERO
+		position = Vector2.ZERO
+		queue_redraw()
+
+	func _draw() -> void:
+		if on:
+			paint.call(self)
 
 
 func _exit_tree() -> void:
+	_fade_tips(1.0)
 	if is_instance_valid(hud_tide) and hud_tide.get_parent() == null:  # only parented in tide levels; never-added node would be an orphan
 		hud_tide.free()
 	# two players pinned the special trigger to gamepad 0: give it back to the menus (children, so coop.gd, exit first)
@@ -490,6 +544,9 @@ func _ready() -> void:
 			if rule.has_method("configure"):
 				rule.configure(self)  # may change WW / WH before the terrain is laid out
 	_setup_inputs()
+	UI.fit_canvas(get_window())   # the battle fills a wide screen: more ground at the sides, HUD at the real corners
+	VW = maxf(W, get_viewport_rect().size.x)
+	_read_low_fx()
 
 	hitfx.setup(self)
 	_make_world_layers()  # before the terrain, so they draw under it
@@ -502,7 +559,12 @@ func _ready() -> void:
 	add_child(layer_stakes)
 	layer_units = Node2D.new()
 	add_child(layer_units)
+	bar_layer = Node2D.new()
+	layer_units.child_entered_tree.connect(func(n: Node):
+		if n is Unit:
+			(n as Unit).bars = bar_layer)
 	layer_units.add_child(DrawKit.Shadows.new())  # must stay the first child
+	add_child(bar_layer)
 	layer_proj = Node2D.new()
 	add_child(layer_proj)
 	squads = _module("res://src/game/squads.gd")
@@ -510,10 +572,7 @@ func _ready() -> void:
 		squads.set("run", self)
 		add_child(squads)
 		squads.setup(self)
-	var ov := Overlay.new()
-	ov.run = self
-	overlay = ov
-	add_child(overlay)
+	_make_overlay()
 	_make_player()
 	if boss_only and float(args.get("carry_hp", 0.0)) > 0.0:  # boss chain: the hero arrives with the health he had left
 		player.hp = maxf(player.max_hp * 0.25, player.max_hp * clampf(float(args["carry_hp"]), 0.0, 1.0))
@@ -536,9 +595,8 @@ func _ready() -> void:
 			args["mutators"] = str(a).get_slice("=", 1).split(",")
 	mut = _attach("res://src/game/mutators.gd") if args.has("mutators") and not endless and not short else null
 	cam = Camera2D.new()
-	cam.limit_left = 0
+	_limit_cam()
 	cam.limit_top = 0
-	cam.limit_right = int(WW)
 	cam.limit_bottom = int(WH)
 	cam.position_smoothing_enabled = true
 	cam.position_smoothing_speed = 7.0 / maxf(1.0, Fx.base_ts)  # fast-forwarded bot runs: smoothing must not overshoot
@@ -557,7 +615,9 @@ func _ready() -> void:
 			coop.hp_label.z_index = 1
 	_attach_combat_modules()
 	Music.play(Music.mood_for_episode(str(ep.get("id", ""))))
-	Music.prewarm(["boss", "win", "lose"])
+	if mode.has("boss"):
+		Music.prewarm(["boss"])   # win and lose wait for the first panel (_open_quiz, _open_upgrades)
+	_plan_warm()
 	state = "intro"
 	_adapt_setup()
 	var brief = _module("res://src/game/briefing.gd") if not bot and not endless and not short and not boss_only and not args.has("no_brief") else null
@@ -573,6 +633,46 @@ func _ready() -> void:
 		brief.open(self)
 	else:
 		_start_intro()
+
+
+var _warm_list: Array = []     # what this battle will need, loaded one piece a frame while nothing is at stake
+var _warm_kept: Array = []
+
+
+## Pictures and ring textures otherwise load (3-20 ms each on the web) the first time they are drawn: in mid-fight.
+func _plan_warm() -> void:
+	for panel in ["quiz_panel", "card_face", "upgrade_panel"]:   # open in mid-battle; the idle warm-up may not have come this far
+		_warm_list.append("res://src/ui/%s.gd" % panel)
+	var names: Array[String] = []
+	for k: String in KINDS:
+		names.append(("spr_land_" + k) if land else ("spr_enemy_big" if k == "heavy" else "spr_enemy_small"))
+	if tide_mode:
+		names.append("spr_stake")
+	for key: String in ep.get("barks", {}):
+		for b: Dictionary in ep["barks"][key]:
+			names.append("p_" + str(b.get("who", "ngo_quyen")))
+	if mode.has("boss"):
+		names.append_array(["spr_boss_" + str(ep.get("id", "")), "spr_land_boss" if land else "spr_boss"])
+		_warm_list.append("res://src/game/boss_art.gd")
+	for n in names:
+		if not _warm_list.has(n):
+			_warm_list.append(n)
+	for key: int in [46, 50, 55, 58, 59, 60, 56, 57, 54, 53, 52, 51, 49, 48, 61, 62]:   # ring thickness in 1/64 (DrawKit.ring_tex)
+		_warm_list.append(key)
+
+
+func _warm_step() -> void:
+	if _warm_list.is_empty():
+		if state == "end":
+			DidYouKnow.prepare(4.0)   # the results screen shows a tip
+		return
+	var it: Variant = _warm_list.pop_front()
+	if it is int:
+		DrawKit.ring_tex(int(it) / 64.0)
+	elif str(it).begins_with("res://"):
+		Warmup.take(str(it))   # kept for the session: the next battle does not compile it again
+	else:
+		_warm_kept.append(Fx.tex(str(it)))
 
 
 func _start_intro() -> void:
@@ -698,52 +798,131 @@ func _input(event: InputEvent) -> void:
 
 
 func _make_world_layers() -> void:
-	world_deco = WorldLayer.new()
-	world_deco.set("run", self)
-	world_top = WorldLayer.new()
-	world_top.set("run", self)
-	world_top.set("top", true)
-	add_child(world_deco)
-	add_child(world_top)
+	world_deco = WorldLayer.new(_draw_deco)
+	world_water = WorldLayer.new(_draw_water)
+	world_top = WorldLayer.new(_draw_top)
+	for n: Node2D in [world_deco, world_water, world_top, WorldLayer.new(_draw_rim)]:
+		add_child(n)
+
+
+func _make_overlay() -> void:
+	var hero := func() -> Vector2: return player.position if is_instance_valid(player) else Vector2.ZERO
+	ov_spot = SlowLayer.new(_draw_spots)
+	var ov := Overlay.new()
+	ov.run = self
+	overlay = ov
+	fog_rim = WorldLayer.new(func(c: Node2D):
+		for i in 9:   # the last three only show at the sides of a wide screen
+			c.draw_arc(Vector2.ZERO, 330.0 + i * 70.0, 0.0, TAU, 48, Color(0.1, 0.1, 0.15, 0.10 + mini(i, 5) * 0.07), 70.0))
+	fog_rim.visible = false
+	ov_near = SlowLayer.new(_draw_near, hero)
+	ov_edge = SlowLayer.new(_draw_edge, func() -> Vector2: return view_rect().position)
+	ov_ring = SlowLayer.new(func(o: Node2D): coach.draw_overlay(o),
+		func() -> Vector2: return coach._focus.position if coach != null and is_instance_valid(coach._focus) else Vector2.ZERO)
+	ov_tag = SlowLayer.new(func(o: Node2D): hero_ally.draw_tag(o),
+		func() -> Vector2: return hero_ally.unit.position if hero_ally != null and is_instance_valid(hero_ally.unit) else Vector2.ZERO)
+	for n: Node2D in [ov_spot, overlay, fog_rim, ov_near, ov_edge, ov_ring, ov_tag]:
+		add_child(n)
+
+
+func _read_low_fx() -> void:
+	DrawKit.low = bool(Save.get_v("low_fx", false))
+	DrawKit.Shadows.off = DrawKit.low
+
+
+## The part of the world on screen (co-op may zoom out).
+func view_rect() -> Rect2:
+	if cam == null:
+		return Rect2(Vector2.ZERO, Vector2(VW, H))
+	var sz := Vector2(VW, H) / cam.zoom.x
+	return Rect2(cam.get_screen_center_position() - sz * 0.5, sz)
 
 
 var _shaken := false          # the camera / world offset was last set by a shake
 var _ov_was := true           # the overlay had something to show last frame (one more redraw clears it)
+var _ov_mods: Array = []      # the modules, as last asked what they draw ...
+var _ov_frame: Array = []     # ... [module, has overlay_active] of those that draw in the overlay
+var _ov_has := [false, false, false]   # ... and whether any draws on the ground, near the hero, at the edge
+var _deco_wait := 0.0
+var _water_wait := 0.0
+var _low_wait := 0.0
 
 
-## The overlay (scroll glows, particles, floating text, tags, rule markers) is only redrawn while it has something to show.
-func _redraw_overlay() -> void:
-	var busy: bool = not scrolls.is_empty() or hitfx.active() or combo >= 3 or _paper_f > 0 or fog or entry_mark_t > 0.0 \
-			or (hero_ally != null and hero_ally.tag_dirty()) or coop != null
+## What moves by itself or warns (hit marks, charge lanes, shots of a rule) is redrawn every frame, low effects or not,
+## and only while there is some of it. The rest of the overlay lives in SlowLayers: 20 Hz, 15 under low effects.
+func _redraw_overlay(delta: float) -> void:
+	var real := delta / maxf(Engine.time_scale, 0.01)
+	_low_wait -= real
+	if _low_wait <= 0.0:
+		_low_wait = 0.5
+		_read_low_fx()
+	var busy: bool = hitfx.active() or _paper_f > 0 or coop != null
 	if not busy:
-		var arrows := (WW > W or WH > H) and not enemies.is_empty()
-		var view := Rect2(Vector2.ZERO, Vector2(W, H))
-		if cam and arrows:
-			view = Rect2(cam.get_screen_center_position() - Vector2(W, H) * 0.5, Vector2(W, H))
 		for e in enemies:
-			if is_instance_valid(e) and (e.charge_t > 0.7 or (arrows and not view.has_point(e.position) and not (fog and e.fog_alpha < 0.5))):
-				busy = true   # a charge line, or an arrow at the screen edge for an enemy that is off screen
-				break
-	if not busy:
-		for m in _modules():
-			if m != null and m.has_method("draw_overlay") and (not m.has_method("overlay_active") or m.overlay_active()):
+			if is_instance_valid(e) and e.charge_t > 0.7:
 				busy = true
 				break
+	var spot := not scrolls.is_empty()
+	var near := combo >= 3
+	var edge := entry_mark_t > 0.0 or ((WW > W or WH > H) and not enemies.is_empty())
+	if _ov_mods != _modules():   # who draws what does not change: ask once
+		_ov_mods = _modules()
+		_ov_frame.clear()
+		_ov_has = [false, false, false]
+		for m in _ov_mods:
+			if m == null:
+				continue
+			if m != coach and m.has_method("draw_overlay"):
+				_ov_frame.append([m, m.has_method("overlay_active")])
+			for i in 3:
+				_ov_has[i] = _ov_has[i] or m.has_method(["draw_spot", "draw_near", "draw_edge"][i])
+	if not busy:
+		for m: Array in _ov_frame:
+			if not m[1] or m[0].overlay_active():
+				busy = true
+				break
+	spot = spot or _ov_has[0]
+	near = near or _ov_has[1]
+	edge = edge or _ov_has[2]
 	if busy or _ov_was:
 		overlay.queue_redraw()
 	_ov_was = busy
+	var every := 1.0 / 15.0 if DrawKit.low else 0.05
+	for l: SlowLayer in [ov_spot, ov_near, ov_edge, ov_ring]:
+		l.every = every
+	ov_spot.on = spot
+	ov_near.on = near
+	if near and combo != _combo_n:
+		ov_near._wait = 0.0   # a new count shows at once
+	ov_edge.on = edge
+	ov_ring.on = coach != null and coach.overlay_active()
+	ov_tag.on = hero_ally != null and hero_ally.unit != null
+	if ov_tag.on:
+		ov_tag.every = every if float(hero_ally.get("_fx_t")) > 0.0 else 0.5
+	fog_rim.visible = fog and is_instance_valid(player)
+	if fog_rim.visible:
+		fog_rim.position = player.position
 
 
 ## Called wherever the whole battlefield used to be redrawn each frame.
-func _redraw_world() -> void:
+func _redraw_world(delta: float) -> void:
+	var real := delta / maxf(Engine.time_scale, 0.01)
 	if _deco_on < 0:  # side/coach/mut are attached after the layers are made: look once, at the first redraw
 		_deco_on = 0
 		for m in _modules():
 			if m != null and m.has_method("draw_world"):
 				_deco_on = 1
-	if _deco_on == 1 and (Engine.get_process_frames() & 1) == 0:
+	_deco_wait -= real
+	if _deco_on == 1 and _deco_wait <= 0.004:
+		var fast: bool = boons != null and not (boons.burns.is_empty() and boons.rings.is_empty() and boons.darts.is_empty())
+		fast = fast or (rule != null and rule.has_method("world_fast") and rule.world_fast())
+		_deco_wait = 1.0 / (30.0 if fast else (15.0 if DrawKit.low else 20.0))   # darts and falling shells move, flags only sway
 		world_deco.queue_redraw()
-	var active := line_rule or not land or dash_cd_t > 0.0 or swing_t > 0.0 or not ghosts.is_empty() or not corpses.is_empty()
+	_water_wait -= real
+	if (line_rule or not land) and _water_wait <= 0.004:
+		_water_wait = 0.1 if DrawKit.low else 0.05
+		world_water.queue_redraw()
+	var active := dash_cd_t > 0.0 or swing_t > 0.0 or not ghosts.is_empty() or not corpses.is_empty()
 	if active or _top_was:
 		world_top.queue_redraw()
 	_top_was = active
@@ -1189,11 +1368,45 @@ func _follow_cam(delta: float) -> void:
 		return
 	if coop:
 		coop.camera(delta)  # frames both heroes
+		if WW > W or WH > H:   # a wide screen may not zoom out past the map
+			var least := maxf(VW / WW, H / WH)
+			if cam.zoom.x < least:
+				cam.zoom = Vector2(least, least)
 	else:
 		cam.position = player.position
+		_room_at_top(delta)
 	if cam.is_inside_tree() and (not cam.is_current() or cam.get_screen_center_position() == Vector2.ZERO):
 		cam.make_current()  # a camera that never took over (seen once in the web build) left the hero off centre
 		cam.force_update_scroll()
+
+
+## Left and right end of the camera: the map, or a strip of ground on both sides when the screen is wider than the map.
+func _limit_cam() -> void:
+	var over := ceili(maxf(0.0, VW - WW) * 0.5)
+	cam.limit_left = -over
+	cam.limit_right = int(WW) + over
+
+
+const TOP_ROOM := 150.0       # how far the camera may look past the top edge of the map
+const TOP_CLEAR := 118.0      # height of the plates at the top of the screen, and a health bar
+var _room := 0.0
+
+
+## The plates cover the top of the screen, so a fighter at the top edge of the map would stand under them: the camera
+## goes a little past the edge (ground is painted there, see _draw). For the boss as well, unless the hero is far down.
+func _room_at_top(delta: float) -> void:
+	var y := minf(player.position.y, WH - H * 0.5)
+	var want := clampf(TOP_CLEAR + player.tex_h * 0.5 - player.position.y, 0.0, TOP_ROOM)
+	if boss != null and is_instance_valid(boss) and boss.hp > 0.0 and absf(boss.position.x - player.position.x) < VW:
+		var for_boss := clampf(TOP_CLEAR + boss.tex_h * 0.5 - boss.position.y, 0.0, TOP_ROOM)
+		if for_boss > 0.0:
+			want = maxf(want, for_boss)
+			y = lerpf(y, minf(y, H * 0.5 - for_boss), clampf((H - 160.0 - player.position.y) / 200.0, 0.0, 1.0))
+	_room = move_toward(_room, want, 240.0 * delta)
+	cam.position.y = y
+	var top := -ceili(_room)
+	if cam.limit_top != top:
+		cam.limit_top = top
 
 
 func _cycle_done() -> void:
@@ -1245,6 +1458,7 @@ func _after_wave() -> void:
 	if cycle == 1 and str(ep.get("id", "")) == str(Data.episodes[0]["id"]):
 		_open_upgrades()  # first battle: keep the pace, the first quiz comes after wave 2
 		return
+	Music.prewarm(["win", "lose"])   # behind the panel, not in the fight
 	state = "quiz"
 	_open_quiz()
 
@@ -1371,10 +1585,8 @@ func _process(delta: float) -> void:
 	_update_enemies(delta)
 	_update_projs(delta)
 	_update_stuck(delta)
-	_update_fx(delta)
 	_update_hud()
-	_redraw_world()
-	_redraw_overlay()
+	_update_fx(delta)   # last: it also asks for the redraws
 	_check_end(delta)
 
 
@@ -1493,7 +1705,7 @@ func _fill_tut_keys() -> void:
 
 ## Under the phase plate on touch; low on the screen elsewhere, moved up when big text makes the card taller.
 func _place_tut() -> void:
-	tut_box.position = Vector2(W * 0.5 - 330, 136.0 if hud_touchy else minf(H * 0.68, H - 12.0 - tut_box.size.y))
+	tut_box.position = Vector2(VW * 0.5 - 330, 136.0 if hud_touchy else minf(H * 0.68, H - 12.0 - tut_box.size.y))
 
 
 func _update_phase(delta: float) -> void:
@@ -2069,11 +2281,12 @@ func _clamp_to_water(u: Unit) -> void:
 		if u.team == 1 and not u.has_meta("entered") and u.position.x > 30.0 and u.position.x < WW - 30.0 and u.position.y > 40.0 and u.position.y < WH - 40.0:
 			u.set_meta("entered", true)
 		var out := 60.0 if (u.team == 1 and (not u.has_meta("entered") or (squads and squads.is_routing(u)))) else 0.0
-		u.position.x = clampf(u.position.x, 30.0 - out, WW - 30.0 + out)
-		u.position.y = clampf(u.position.y, 40.0 - out, WH - 40.0 + out)
+		var p := Vector2(clampf(u.position.x, 30.0 - out, WW - 30.0 + out), clampf(u.position.y, 40.0 - out, WH - 40.0 + out))
+		if p != u.position:   # every write of a position goes through the whole engine
+			u.position = p
 		return
-	u.position.x = clampf(u.position.x, 30.0, WW + 140.0 if u.team == 1 else WW - 30.0)
-	u.position.y = clampf(u.position.y, _bank_top() + u.radius, _bank_bot() - u.radius)
+	u.position = Vector2(clampf(u.position.x, 30.0, WW + 140.0 if u.team == 1 else WW - 30.0),
+		clampf(u.position.y, _bank_top() + u.radius, _bank_bot() - u.radius))
 
 
 func _bank_top() -> float:
@@ -2251,6 +2464,40 @@ func _goal_for(e: Unit) -> Node2D:
 	return player
 
 
+var _flow_frame := -1         # frame of the last new flow field ...
+var _flow_key := 0            # ... and its key in terrain.flows
+
+
+## terrain.path_dir, but at most one new flow field (a search over the whole map) a frame: whoever needs a second one
+## walks by the nearest field there is and gets its own a frame later.
+func _path_dir(from: Vector2, to: Vector2, key: int) -> Vector2:
+	var flows: Dictionary = terrain.flows
+	var frame := Engine.get_process_frames()
+	if _flow_frame != frame:
+		var had := flows.size()
+		var dir: Vector2 = terrain.path_dir(from, to, key)
+		if flows.size() != had or had > 5:   # it made a new one (a full store drops an old one for it)
+			var newest: int = flows.keys()[-1]
+			if newest != _flow_key:
+				_flow_key = newest
+				_flow_frame = frame
+		return dir
+	if terrain._los_cached(key, from, to):
+		return (to - from).normalized()
+	var now := Time.get_ticks_msec()
+	var gc: Vector2i = terrain._nav_cell(to)
+	var near := Vector2.INF
+	for k in flows:   # the same test as in path_dir
+		var fl: Dictionary = flows[k]
+		var g: Vector2 = fl["g"]
+		var d := g.distance_to(to)
+		if d < 110.0 and (now - int(fl["t"]) < 1500 or fl["c"] == gc):
+			return terrain.path_dir(from, to, key)
+		if near == Vector2.INF or d < near.distance_to(to):
+			near = g
+	return terrain.path_dir(from, near)
+
+
 func _update_enemies(delta: float) -> void:
 	var wind_archers := 0  # attack tokens: only a few wind up at once
 	var wind_heavies := 0
@@ -2263,9 +2510,13 @@ func _update_enemies(delta: float) -> void:
 				wind_heavies += 1
 			else:
 				wind_archers += 1
-	for e in enemies.duplicate():
-		if not is_instance_valid(e):
+	var rule_steers: bool = rule != null and rule.has_method("enemy_desired")
+	var rule_slows: bool = rule != null and rule.has_method("enemy_speed_mul")
+	var big := WW > W or WH > H
+	for each in enemies.duplicate():
+		if not is_instance_valid(each):
 			continue
+		var e: Unit = each   # typed: this is the longest loop of the game
 		e.spawn_t = maxf(0.0, e.spawn_t - delta)
 		e.hurt_cd = maxf(0.0, e.hurt_cd - delta)
 		e.immune_t = maxf(0.0, e.immune_t - delta)
@@ -2277,12 +2528,12 @@ func _update_enemies(delta: float) -> void:
 		goal_for_id = e.get_instance_id()   # squads.steer asks for the same goal a moment later: hand it over instead of searching again
 		goal_for_pos = goal.position
 		var routing: bool = squads != null and squads.is_routing(e)
-		var unseen: bool = terrain != null and (WW > W or WH > H) and goal == player and terrain.is_hidden(player.position) and e.position.distance_to(player.position) > 240.0
+		var unseen: bool = terrain != null and big and goal == player and terrain.is_hidden(player.position) and e.position.distance_to(player.position) > 240.0
 		var to: Vector2 = goal.position - e.position
 		var dist := to.length()
 		var dir := to / maxf(dist, 0.001)
-		if terrain and (WW > W or WH > H) and dist > 90.0:
-			dir = terrain.path_dir(e.position, goal.position, e.get_instance_id())  # go round walls through their gates
+		if big and dist > 90.0 and terrain:
+			dir = _path_dir(e.position, goal.position, e.get_instance_id())  # go round walls through their gates
 		var desired := Vector2.ZERO
 		var owned: bool = e.is_boss and _boss_owns(e) and bossctl.has_method("think")
 		var held: bool = e.stagger_t > 0.0
@@ -2387,7 +2638,7 @@ func _update_enemies(delta: float) -> void:
 				desired *= 0.35  # lost sight of the hero in the forest / reeds: they hesitate
 			if squads and (routing or e.foe != "charger"):  # a charger breaks ranks to reach lunge range
 				desired = squads.steer(e, desired, delta)
-			if rule and rule.has_method("enemy_desired"):
+			if rule_steers:
 				desired = rule.enemy_desired(e, desired, delta)
 			if e.lunge_t > 0.0:
 				desired = e.charge_dir * CL.CHARGE_SPEED  # past squads and rules: the warned line is kept
@@ -2417,7 +2668,7 @@ func _update_enemies(delta: float) -> void:
 		if wading:
 			e.vel = to / maxf(dist, 0.001) * e.speed * float(dm["speed"])
 		var smul: float = terrain.speed_mul(e.position) if terrain else 1.0
-		if rule and rule.has_method("enemy_speed_mul"):
+		if rule_slows:
 			smul *= float(rule.enemy_speed_mul(e))
 		if e.lunge_t > 0.0:
 			smul = 1.0  # the lunge covers exactly the warned line, whatever the ground
@@ -2430,27 +2681,26 @@ func _update_enemies(delta: float) -> void:
 		if not routing and not owned and not leaping and not wading and not e.is_stuck() and not e.retreating and dist > 120.0 and desired.length() > 20.0 and e.charge_t <= 0.0 and e.lunge_t <= 0.0:
 			# stuck detector: a soldier pushing straight into a rock slides nowhere. After ~1.5 s without
 			# progress it sidesteps (alternating side) for a moment, which gets it round the obstacle.
-			var nudge_t: float = float(e.get_meta("nudge_t", 0.0))
-			if nudge_t > 0.0:
-				nudge_t -= delta
-				e.position += desired.normalized().orthogonal() * float(e.get_meta("nudge_s", 1.0)) * e.speed * 0.9 * delta
+			if e.nudge_t > 0.0:
+				e.nudge_t -= delta
+				e.position += desired.normalized().orthogonal() * e.nudge_s * e.speed * 0.9 * delta
 				if terrain:
 					e.position = terrain.push_out(e.position, e.radius * 0.8)
-				e.set_meta("nudge_t", nudge_t)
 			else:
-				var idle: float = float(e.get_meta("idle_t", 0.0))
-				idle = idle + delta if e.position.distance_to(pos_before) < 15.0 * delta else 0.0
-				if idle > 1.5:
-					idle = 0.0
-					e.set_meta("nudge_t", 1.2)
-					e.set_meta("nudge_s", -float(e.get_meta("nudge_s", -1.0)))
-				e.set_meta("idle_t", idle)
+				e.idle_t = e.idle_t + delta if e.position.distance_to(pos_before) < 15.0 * delta else 0.0
+				if e.idle_t > 1.5:
+					e.idle_t = 0.0
+					e.nudge_t = 1.2
+					e.nudge_s = -e.nudge_s
 		if e.foe == "shield" and not routing and not e.retreating:
 			if not held and not e.is_stuck():  # faces its goal, turning slowly enough to be flanked
 				e.heading = rotate_toward(e.heading, to.angle(), CL.SHIELD_TURN * delta)
 		elif e.vel.length() > 10.0:
 			e.heading = lerp_angle(e.heading, e.vel.angle(), clampf(delta * 5.0, 0.0, 1.0))
 		_clamp_to_water(e)
+		var past := maxf(maxf(-e.position.x, e.position.x - WW), maxf(-e.position.y, e.position.y - WH))
+		if past > 0.0 or e.modulate.a < 1.0:   # the ground goes on past the edge on wide screens: come and go by fading
+			e.modulate.a = clampf(1.0 - (past - 4.0) / 44.0, 0.0, 1.0)
 		if e.retreating and e.position.x > WW + 70.0:
 			_escape(e)
 			continue
@@ -2479,26 +2729,36 @@ func _update_enemies(delta: float) -> void:
 				_float_text(target.position, "-%d" % int(td), UI.RED)
 	# separation (same pair order and results as before: squared distance first, sqrt only on overlap)
 	var en := enemies.size()
+	_sep_p.resize(en)
+	_sep_r.resize(en)
 	for i in en:
-		var a: Unit = enemies[i]
-		var pa := a.position
-		var ra := a.radius
+		var u: Unit = enemies[i]
+		_sep_p[i] = u.position
+		_sep_r[i] = u.radius
+	for i in en:
+		var pa := _sep_p[i]
+		var ra := _sep_r[i]
 		for j in range(i + 1, en):
-			var b: Unit = enemies[j]
-			var pb := b.position
-			var minimum := (ra + b.radius) * 0.8
-			var dv := pa - pb
+			var minimum := (ra + _sep_r[j]) * 0.8
+			var dv := pa - _sep_p[j]
 			var d2 := dv.length_squared()
 			if d2 >= minimum * minimum:
 				continue
 			var d := sqrt(d2)
 			if d > 0.01:
+				var a: Unit = enemies[i]
+				var b: Unit = enemies[j]
 				var push := dv / d * (minimum - d) * 0.5
 				if not a.is_stuck():
-					a.position += push
-					pa = a.position
+					pa += push
+					a.position = pa
 				if not b.is_stuck():
-					b.position -= push
+					_sep_p[j] -= push
+					b.position = _sep_p[j]
+
+
+var _sep_p := PackedVector2Array()   # places and sizes for the separation above (pairs: too many to ask every unit)
+var _sep_r := PackedFloat64Array()
 
 
 ## True while a boss that could not get closer to its goal is leaping over the walls. Keeps every run finishable.
@@ -3049,53 +3309,70 @@ func _update_fx(delta: float) -> void:
 			bark_panel.visible = false
 	if bark_panel != null and bark_panel.visible:
 		_place_bark()
-	_redraw_world()
-	_redraw_overlay()
+	if state != "play" and _tips_a < 1.0:   # nobody checks behind the tips now: no faded message over a quiz or a menu
+		_tips_clear = 1.0
+		_fade_tips(1.0)
+	_warm_step()
+	_redraw_world(delta)
+	_redraw_overlay(delta)
+
+
+const PAST := 240.0           # ground painted past the edges of the map: wide screens and the room at the top show it
 
 
 func _draw() -> void:
 	var bgname: String = str(ep.get("art", {}).get("bg", "bg_arena"))
 	var bg := Fx.tex(bgname)
 	if terrain and terrain.has_method("draw_ground") and terrain.draw_ground(self, bg):
-		pass  # the terrain painted its own ground for the big world
-	elif bg and WW <= W and WH <= H:
-		draw_texture_rect(bg, Rect2(0, 0, W, H), false)
-	elif bg and absf(WW / WH - W / H) < 0.01:
-		# same 16:9 shape: scale the picture over the whole world so terrain layouts line up with the painted walls and rivers
-		draw_texture_rect(bg, Rect2(0, 0, WW, WH), false)
+		var baked: Texture2D = terrain.ground_texture()  # the terrain painted its own ground for the big world
+		if baked != null:
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, -1.0))   # the same ground, mirrored, above the top edge
+			draw_texture_rect_region(baked, Rect2(0, 0, WW, PAST), Rect2(0, 0, baked.get_width(), PAST * baked.get_height() / WH))
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	elif bg:
-		# world bigger than the picture: mirror-tile it so the seams match
-		var ty := 0
-		while ty * H < WH:
-			var tx := 0
-			while tx * W < WW:
-				var fx := -1.0 if tx % 2 == 1 else 1.0
-				var fy := -1.0 if ty % 2 == 1 else 1.0
-				draw_set_transform(Vector2(tx * W + (W if fx < 0 else 0.0), ty * H + (H if fy < 0 else 0.0)), 0.0, Vector2(fx, fy))
-				draw_texture_rect(bg, Rect2(0, 0, W, H), false)
-				tx += 1
-			ty += 1
+		# one picture over the whole world when it has its 16:9 shape (terrain layouts line up with the painted walls and
+		# rivers); else, and past the edges, mirrored tiles so the seams match
+		var tile := Vector2(WW, WH) if absf(WW / WH - W / H) < 0.01 else Vector2(W, H)
+		for ty in range(-1, ceili(WH / tile.y)):
+			for tx in range(-1, ceili(WW / tile.x) + 1):
+				var fx := -1.0 if posmod(tx, 2) == 1 else 1.0
+				var fy := -1.0 if posmod(ty, 2) == 1 else 1.0
+				draw_set_transform(Vector2(tx, ty) * tile + Vector2(tile.x if fx < 0.0 else 0.0, tile.y if fy < 0.0 else 0.0), 0.0, Vector2(fx, fy))
+				draw_texture_rect(bg, Rect2(Vector2.ZERO, tile), false)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	else:
-		draw_rect(Rect2(0, 0, WW, WH), Color("6fa8b5"))
+		draw_rect(Rect2(-PAST, -PAST, WW + PAST * 2.0, WH + PAST), Color("6fa8b5"))
 
 
-## Static decoration of the rules (routes, towers, hills): its own node, redrawn at 30 Hz, under everything drawn by _draw_top.
+## The ground past the edges gets darker with the distance: nobody can walk there.
+func _draw_rim(c: Node2D) -> void:
+	var near := Color(0.1, 0.06, 0.03, 0.0)   # no step at the edge: it would read as a wall
+	var far := Color(0.1, 0.06, 0.03, 0.62)
+	DrawKit.shade(c, Rect2(-PAST, -PAST, WW + PAST * 2.0, PAST), far, near, true)
+	DrawKit.shade(c, Rect2(-PAST, 0, PAST, WH), far, near)
+	DrawKit.shade(c, Rect2(WW, 0, PAST, WH), near, far)
+
+
+## Static decoration of the rules (routes, towers, hills): its own node, redrawn at 20 Hz (30 with darts or burns), under everything drawn by _draw_top.
 func _draw_deco(c: Node2D) -> void:
 	_hook("draw_world", [c])
 
 
-## Guide line, tide banks, water waves, dash afterimages and the melee swing: the parts of the old _draw that came after draw_world.
-func _draw_top(c: Node2D) -> void:
+## Guide line, tide banks and water waves: they change slowly, 20 Hz is plenty.
+func _draw_water(c: Node2D) -> void:
 	if line_rule:
 		# guide line along the south-bank rampart that is painted in the level art
 		var weak := line_hp <= 3
-		c.draw_line(Vector2(0, LINE_Y), Vector2(W, LINE_Y), Color(0.85, 0.15, 0.1, 0.5 + 0.4 * sin(time_total * 8.0)) if weak else Color(1, 1, 1, 0.35), 4.0)
+		c.draw_line(Vector2(-PAST, LINE_Y), Vector2(WW + PAST, LINE_Y), Color(0.85, 0.15, 0.1, 0.5 + 0.4 * sin(time_total * 8.0)) if weak else Color(1, 1, 1, 0.35), 4.0)
 	if tide_mode and not land:
-		c.draw_rect(Rect2(0, 0, W, H), Color(0.08, 0.2, 0.45, 0.06 + tide * 0.30))
+		c.draw_rect(Rect2(-PAST, -PAST, W + PAST * 2.0, H + PAST), Color(0.08, 0.2, 0.45, 0.06 + tide * 0.30))
 		_draw_banks(c)
 	if not land:
 		_draw_waves(c)
+
+
+## Fallen units, dash afterimages and ring, the melee swing.
+func _draw_top(c: Node2D) -> void:
 	# fallen units: tilt and fade
 	for d in corpses:
 		var k := clampf(float(d["age"]) / CL.CORPSE_TIME, 0.0, 1.0)
@@ -3128,30 +3405,30 @@ func _draw_top(c: Node2D) -> void:
 	if is_instance_valid(player) and dash_cd_t > 0.0:
 		var full := 1.1 * float(mods["dash_cd"])
 		var frac := 1.0 - clampf(dash_cd_t / full, 0.0, 1.0)
-		c.draw_arc(player.position, player.radius + 14.0, -PI * 0.5, -PI * 0.5 + TAU * frac, 32, Color(0.7, 0.9, 1.0, 0.55), 4.0)
+		DrawKit.arc(c, player.position, player.radius + 14.0, -PI * 0.5, -PI * 0.5 + TAU * frac, 32, Color(0.7, 0.9, 1.0, 0.55), 4.0)
 	# melee swing: a filled, fading crescent
 	if swing_t > 0.0 and is_instance_valid(player):
 		var a := swing_dir.angle()
 		var r := swing_r
 		var k := swing_t / 0.18
 		if swing_full:  # finisher / sweep: the whole circle (a closed ring polygon cannot be triangulated)
-			c.draw_arc(player.position, r * 0.775, 0.0, TAU, 40, Color(1.0, 0.85, 0.45, 0.35 * k), r * 0.45)
-			c.draw_arc(player.position, r, 0.0, TAU, 40, Color(1, 1, 1, k), 6.0)
+			DrawKit.arc(c, player.position, r * 0.775, 0.0, TAU, 40, Color(1.0, 0.85, 0.45, 0.35 * k), r * 0.45)
+			DrawKit.arc(c, player.position, r, 0.0, TAU, 40, Color(1, 1, 1, k), 6.0)
 			return
 		var pts := PackedVector2Array()
 		for i in 17:
 			pts.append(player.position + Vector2.from_angle(a - deg_to_rad(80) + deg_to_rad(160) * i / 16.0) * r)
 		for i in range(16, -1, -1):
 			pts.append(player.position + Vector2.from_angle(a - deg_to_rad(80) + deg_to_rad(160) * i / 16.0) * r * 0.55)
-		c.draw_colored_polygon(pts, Color(1.0, 0.95, 0.8, 0.35 * k))
-		c.draw_arc(player.position, r, a - deg_to_rad(80), a + deg_to_rad(80), 20, Color(1, 1, 1, k), 6.0)
+		DrawKit.strip(c, pts, Color(1.0, 0.95, 0.8, 0.35 * k))
+		DrawKit.arc(c, player.position, r, a - deg_to_rad(80), a + deg_to_rad(80), 20, Color(1, 1, 1, k), 6.0)
 
 
 ## Bank outlines: the x-only sine offsets are computed once, only the bank heights follow the tide.
 func _draw_banks(c: Node2D) -> void:
 	if _bank_x.is_empty():
-		var x := 0.0
-		while x <= W + 40.0:
+		var x := -PAST
+		while x <= W + PAST:
 			_bank_x.append(x)
 			_bank_dt.append(sin(x * 0.02 + 1.0) * 8.0 + sin(x * 0.05) * 4.0)
 			_bank_db.append(sin(x * 0.021) * 8.0 + sin(x * 0.047 + 2.0) * 4.0)
@@ -3166,13 +3443,13 @@ func _draw_banks(c: Node2D) -> void:
 		var pb := PackedVector2Array()
 		pt.resize(n + 2)
 		pb.resize(n + 2)
-		pt[0] = Vector2(0, 0)
-		pb[0] = Vector2(0, H)
+		pt[0] = Vector2(-PAST, -PAST)
+		pb[0] = Vector2(-PAST, H)
 		for i in n:
 			pt[i + 1] = Vector2(_bank_x[i], top + _bank_dt[i])
 			pb[i + 1] = Vector2(_bank_x[i], bank_b - _bank_db[i])
-		pt[n + 1] = Vector2(W + 40, 0)
-		pb[n + 1] = Vector2(W + 40, H)
+		pt[n + 1] = Vector2(W + PAST, -PAST)
+		pb[n + 1] = Vector2(W + PAST, H)
 		_bank_pt = pt
 		_bank_pb = pb
 		_bank_lt = pt.slice(1, n + 1)
@@ -3189,58 +3466,78 @@ func _draw_banks(c: Node2D) -> void:
 	c.draw_multiline(_bank_segs, wet, 6.0)
 
 
-## Nine faint wave lines. The wave moves 0.07 rad per 20 Hz step, so the polylines are rebuilt every third frame only.
+## Nine faint wave lines (nothing else in their layer moves faster than its 20 Hz).
 func _draw_waves(c: Node2D) -> void:
-	if _waves.is_empty() or Engine.get_process_frames() % 3 == 0:
-		var tt := Time.get_ticks_msec() * 0.001
-		var cols := int(WW / 40.0) + 2
-		_waves.resize(9 * (cols - 1) * 2)   # segment endpoints: nine lines as ONE draw_multiline (nine polylines were nine draws)
-		var n := 0
-		for i in 9:
-			var y := 120.0 + i * 62.0
-			var prev := Vector2(0.0, y + sin(tt * 1.4 + i) * 6.0)
-			for k in range(1, cols):
-				var xx := k * 40.0
-				var cur := Vector2(xx, y + sin(xx * 0.02 + tt * 1.4 + i) * 6.0)
-				_waves[n] = prev
-				_waves[n + 1] = cur
-				n += 2
-				prev = cur
+	var tt := Time.get_ticks_msec() * 0.001
+	var x0 := -PAST if VW > WW else 0.0
+	var cols := int((WW - x0 * 2.0) / 40.0) + 2
+	_waves.resize(9 * (cols - 1) * 2)   # segment endpoints: nine lines as ONE draw_multiline (nine polylines were nine draws)
+	var n := 0
+	for i in 9:
+		var y := 120.0 + i * 62.0
+		var prev := Vector2(x0, y + sin(x0 * 0.02 + tt * 1.4 + i) * 6.0)
+		for k in range(1, cols):
+			var xx := x0 + k * 40.0
+			var cur := Vector2(xx, y + sin(xx * 0.02 + tt * 1.4 + i) * 6.0)
+			_waves[n] = prev
+			_waves[n + 1] = cur
+			n += 2
+			prev = cur
 	c.draw_multiline(_waves, Color(1, 1, 1, 0.10), 3.0)
 
 
+## The part of the overlay that is drawn every frame.
 func draw_overlay(o: Node2D) -> void:
-	for sc in scrolls:
-		var p: Vector2 = sc["p"] + Vector2(0, sin(float(sc["t"]) * 3.0) * 6.0)
-		var glow := 0.45 + 0.3 * sin(float(sc["t"]) * 5.0)
-		DrawKit.disc(o, p, 50.0, Color(1.0, 0.85, 0.3, glow * 0.45))
-		DrawKit.circle_line(o, p, 46.0, Color(1.0, 0.9, 0.4, glow), 3.0, 40)
-		o.draw_rect(Rect2(p + Vector2(-26, -17), Vector2(52, 34)), Color(0.96, 0.9, 0.74))
-		o.draw_rect(Rect2(p + Vector2(-26, -17), Vector2(52, 34)), Color(0.25, 0.15, 0.1), false, 2.5)
-		o.draw_rect(Rect2(p + Vector2(-33, -21), Vector2(8, 42)), Color(0.7, 0.17, 0.15))
-		o.draw_rect(Rect2(p + Vector2(25, -21), Vector2(8, 42)), Color(0.7, 0.17, 0.15))
-		for i in 3:
-			o.draw_line(p + Vector2(-17, -8 + i * 8), p + Vector2(17, -8 + i * 8), Color(0.3, 0.2, 0.15, 0.7), 2.0)
-		var lp := p + Vector2(-80, -34)
-		var px := 24 if hud_touchy else 20
-		o.draw_string_outline(UI.FONT_STRONG, lp, Loc.t("scroll_found"), HORIZONTAL_ALIGNMENT_CENTER, 160, px, 6, UI.INK)
-		o.draw_string(UI.FONT_STRONG, lp, Loc.t("scroll_found"), HORIZONTAL_ALIGNMENT_CENTER, 160, px, UI.GOLD_LIGHT)
 	for e in enemies:
 		if is_instance_valid(e) and e.charge_t > 0.7:   # 0.8 s of warning, then 0.7 s at 560
 			DrawKit.warn_lane(o, e.position, e.charge_dir, 392.0 + e.radius, e.radius * 1.6, 1.0 - (e.charge_t - 0.7) / 0.8,
 				Pal.pick("bad", UI.RED), e.charge_t <= 0.7 + CL.AIM_LOCK)
 	hitfx.draw(o)
-	if fog and is_instance_valid(player):
-		for i in 6:
-			var r := 330.0 + i * 70.0
-			DrawKit.circle_line(o, player.position, r, Color(0.1, 0.1, 0.15, 0.10 + i * 0.07), 70.0, 48)
-	if combo >= 3 and is_instance_valid(player):
-		_draw_combo(o)
-	var view := Rect2(Vector2.ZERO, Vector2(W, H))
-	if cam:
-		view = Rect2(cam.get_screen_center_position() - Vector2(W, H) * 0.5, Vector2(W, H))
+	if combo >= 3 and combo != _combo_n:   # the combo shows with the blow that made it
+		ov_near.on = true
+		ov_near.refresh()
 	if _paper_f > 0:
-		o.draw_rect(view.grow(20.0), Color(UI.PAPER_LIGHT, 0.5))
+		DrawKit.rect(o, view_rect().grow(20.0), Color(UI.PAPER_LIGHT, 0.5))
+	if coop:
+		coop.draw_tag(o)
+	for m in _modules():
+		if m != null and m != coach and m.has_method("draw_overlay") and (not m.has_method("overlay_active") or m.overlay_active()):
+			m.draw_overlay(o)
+
+
+## Slow parts of the overlay. Modules join in with draw_spot (stands on the ground), draw_near (goes with the hero) and
+## draw_edge (goes with the screen); all three draw in world coordinates.
+func _draw_spots(o: Node2D) -> void:
+	for sc in scrolls:
+		var p: Vector2 = sc["p"] + Vector2(0, sin(float(sc["t"]) * 3.0) * 6.0)
+		var glow := 0.45 + 0.3 * sin(float(sc["t"]) * 5.0)
+		DrawKit.disc(o, p, 50.0, Color(1.0, 0.85, 0.3, glow * 0.45))
+		DrawKit.circle_line(o, p, 46.0, Color(1.0, 0.9, 0.4, glow), 3.0, 40)
+		DrawKit.rect(o, Rect2(p + Vector2(-26, -17), Vector2(52, 34)), Color(0.96, 0.9, 0.74))
+		DrawKit.rect(o, Rect2(p + Vector2(-26, -17), Vector2(52, 34)), Color(0.25, 0.15, 0.1), false, 2.5)
+		DrawKit.rect(o, Rect2(p + Vector2(-33, -21), Vector2(8, 42)), Color(0.7, 0.17, 0.15))
+		DrawKit.rect(o, Rect2(p + Vector2(25, -21), Vector2(8, 42)), Color(0.7, 0.17, 0.15))
+		for i in 3:
+			DrawKit.line(o, p + Vector2(-17, -8 + i * 8), p + Vector2(17, -8 + i * 8), Color(0.3, 0.2, 0.15, 0.7), 2.0)
+		var lp := p + Vector2(-80, -34)
+		var px := 24 if hud_touchy else 20
+		o.draw_string_outline(UI.FONT_STRONG, lp, Loc.t("scroll_found"), HORIZONTAL_ALIGNMENT_CENTER, 160, px, 6, UI.INK)
+		o.draw_string(UI.FONT_STRONG, lp, Loc.t("scroll_found"), HORIZONTAL_ALIGNMENT_CENTER, 160, px, UI.GOLD_LIGHT)
+	_hook("draw_spot", [o])
+
+
+func _draw_near(o: Node2D) -> void:
+	if not is_instance_valid(player):
+		return
+	if combo >= 3:
+		_draw_combo(o)
+	else:
+		_combo_n = combo
+	_hook("draw_near", [o])
+
+
+func _draw_edge(o: Node2D) -> void:
+	var view := view_rect()
 	if WW > W or WH > H:
 		# arrows at the screen edge point to enemies you cannot see yet
 		var inner := view.grow(-34.0)
@@ -3260,11 +3557,7 @@ func draw_overlay(o: Node2D) -> void:
 			DrawKit.tri_q(o, ap + dirn * sz, ap - dirn * sz * 0.6 + wing, ap - dirn * sz * 0.6 - wing, col)
 	if entry_mark_t > 0.0:
 		_draw_entry_mark(o, view)
-	if hero_ally:
-		hero_ally.draw_tag(o)
-	if coop:
-		coop.draw_tag(o)
-	_hook("draw_overlay", [o])
+	_hook("draw_edge", [o])
 
 
 ## The combo under the hero: a step bigger every ten blows, over a bar of the time left to keep it.
@@ -3292,8 +3585,8 @@ func _draw_entry_mark(o: Node2D, view: Rect2) -> void:
 	at = _clear_of_hud(at - view.position, dirn) + view.position
 	var side := dirn.orthogonal()
 	var sz := 30.0 if Access.reduce_motion() else 30.0 + 5.0 * sin(time_total * 8.0)
-	DrawKit.tri(o, at + dirn * (sz + 7.0), at - dirn * (sz * 0.6 + 5.0) + side * (sz * 0.8 + 6.0), at - dirn * (sz * 0.6 + 5.0) - side * (sz * 0.8 + 6.0), Color(0.1, 0.05, 0.02, 0.85))
-	DrawKit.tri(o, at + dirn * sz, at - dirn * sz * 0.6 + side * sz * 0.8, at - dirn * sz * 0.6 - side * sz * 0.8, Color(0.9, 0.15, 0.1, 0.95))
+	DrawKit.tri_q(o, at + dirn * (sz + 7.0), at - dirn * (sz * 0.6 + 5.0) + side * (sz * 0.8 + 6.0), at - dirn * (sz * 0.6 + 5.0) - side * (sz * 0.8 + 6.0), Color(0.1, 0.05, 0.02, 0.85))
+	DrawKit.tri_q(o, at + dirn * sz, at - dirn * sz * 0.6 + side * sz * 0.8, at - dirn * sz * 0.6 - side * sz * 0.8, Color(0.9, 0.15, 0.1, 0.95))
 
 
 ## An edge arrow under a plate or a button tells nothing: it slides in towards the middle until it is free.
@@ -3330,12 +3623,12 @@ func _note_hud_rects() -> void:
 ## Touch screens: the dialogue box sits between the movement stick and the thumb buttons.
 func _touch_layout() -> void:
 	var dash: Vector3 = touch.call("_btn", "dash")
-	var left := dash.x < W * 0.5  # left-handed: buttons on the left, stick on the right
+	var left := dash.x < VW * 0.5  # left-handed: buttons on the left, stick on the right
 	var edge := dash.x + (dash.z + 8.0 if left else -dash.z - 8.0)
-	var width := clampf(W - 260.0 - edge if left else edge - 260.0, 420.0, 580.0)
+	var width := clampf(VW - 260.0 - edge if left else edge - 260.0, 420.0, 580.0)
 	bark_panel.custom_minimum_size = Vector2(width, 110)
 	bark_text.custom_minimum_size = Vector2(width - 184.0, 0)  # portrait, gap and the panel's margins
-	bark_panel.position.x = W - 260.0 - width if left else 260.0
+	bark_panel.position.x = VW - 260.0 - width if left else 260.0
 
 
 ## Keep the dialogue box above the boss bar.
@@ -3351,11 +3644,11 @@ func _place_bark() -> void:
 
 ## Left and right ends of the boss bar; on touch screens it stops short of the thumb buttons.
 func _boss_span() -> Vector2:
-	var x0 := W * 0.5 - 300.0
-	var x1 := W * 0.5 + 300.0
+	var x0 := VW * 0.5 - 300.0
+	var x1 := VW * 0.5 + 300.0
 	if touch:
 		var dash: Vector3 = touch.call("_btn", "dash")
-		if dash.x > W * 0.5:
+		if dash.x > VW * 0.5:
 			x1 = minf(x1, dash.x - dash.z - 16.0)
 		else:
 			x0 = maxf(x0, dash.x + dash.z + 16.0)
@@ -3378,7 +3671,7 @@ func _build_hud() -> void:
 	_build_phase_plate()
 	tut_box = PanelContainer.new()
 	tut_box.add_theme_stylebox_override("panel", HudSkin.box(Color(UI.HUD_BG, 0.82), Color(UI.GOLD, 0.85), 12, 2, 16))
-	tut_box.position = Vector2(W * 0.5 - 330, 136.0 if touchy else H * 0.68)  # touch: the bottom belongs to the thumbs
+	tut_box.position = Vector2(VW * 0.5 - 330, 136.0 if touchy else H * 0.68)  # touch: the bottom belongs to the thumbs
 	tut_box.custom_minimum_size = Vector2(660, 0)
 	tut_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tut_box.resized.connect(_place_tut)
@@ -3446,7 +3739,6 @@ func _build_hud() -> void:
 				_set_phase("rise"), Vector2(210, 72 if touchy else 56))
 		# on touch screens the bottom belongs to the thumbs and the dialogue box, so the button sits under the phase panel
 		HudSkin.button(ready_btn, "primary")
-		ready_btn.position = Vector2(W * 0.5 - 105, 96) if touchy else Vector2(W - 222, H - 68)
 		ready_btn.visible = false
 		ui.add_child(ready_btn)
 	# touch controls
@@ -3480,7 +3772,6 @@ func _build_hud() -> void:
 	# pause button
 	hud_pause = UI.button("II", func(): _open_pause(), Vector2(72, 64) if touchy else Vector2(56, 56))
 	HudSkin.button(hud_pause, "block")
-	hud_pause.position = Vector2(W - 84, 8) if touchy else Vector2(W - 68, 8)
 	ui.add_child(hud_pause)
 	# All HUD texts share z 1: they sit after every plate, icon and bar, so the glyph quads of the whole HUD batch into one or two draws
 	# instead of being split by each plate and icon between them.
@@ -3491,6 +3782,39 @@ func _build_hud() -> void:
 	hudfx = HudFx.new()
 	hud.add_child(hudfx)
 	hudfx.setup(self)
+	_layout_hud()
+	ui.resized.connect(_on_canvas_resized)
+
+
+## The window changed shape (a phone turned, a browser resized): the plates go back to the corners.
+func _on_canvas_resized() -> void:
+	var w := maxf(W, get_viewport_rect().size.x)
+	if is_equal_approx(w, VW):
+		return
+	VW = w
+	if cam != null:
+		_limit_cam()
+	_layout_hud()
+
+
+## Everything placed by the width of the canvas that does not place itself.
+func _layout_hud() -> void:
+	hud_tb.position.x = VW * 0.5 - 232.0
+	hud_pause.position = Vector2(VW - 84, 8) if hud_touchy else Vector2(VW - 68, 8)
+	hud_info.position.x = VW - (92.0 if hud_touchy else 76.0) - hud_info.size.x
+	if not hud_cmd.is_empty():
+		var orders := hud_cmd[0].get_parent() as Control
+		orders.position.x = VW - 12.0 - maxf(orders.size.x, 180.0)
+	if ready_btn:
+		ready_btn.position = Vector2(VW * 0.5 - 105, 96) if hud_touchy else Vector2(VW - 222, H - 68)
+	if touch:
+		_touch_layout()
+	if hud_boss.visible:
+		var span := _boss_span()
+		hudfx.boss_place(span.x, span.y)
+	_place_tut()
+	_hint_fit = ""   # the hint strip fits itself again
+	hudfx.set_width(VW)
 
 
 func _strong() -> Font:
@@ -3649,7 +3973,7 @@ func _build_phase_plate() -> void:
 	row.add_child(hud_pips)
 	tb.add_child(row)
 	hud_tb = HudSkin.plate(tb, "rim")
-	hud_tb.position = Vector2(W * 0.5 - 232, 8)
+	hud_tb.position = Vector2(VW * 0.5 - 232, 8)
 	if not (Access.high_contrast() or Access.dyslexia()):
 		hud_tb.draw.connect(func():  # two gold studs on the rim
 			for x: float in [0.0, hud_tb.size.x]:
@@ -3685,7 +4009,7 @@ func _build_goal_plate() -> void:
 	side_row.visible = false
 	info.add_child(side_row)
 	hud_info = HudSkin.plate(info, "rim")
-	hud_info.position = Vector2(W - 76.0 - 180.0, 8)
+	hud_info.position = Vector2(VW - 76.0 - 180.0, 8)
 	hud_info.custom_minimum_size = Vector2(180, 0)
 	ui.add_child(hud_info)
 
@@ -3694,7 +4018,7 @@ func _build_goal_plate() -> void:
 func _build_orders() -> void:
 	var cr := VBoxContainer.new()
 	cr.add_theme_constant_override("separation", 12 if hud_touchy else 8)
-	cr.position = Vector2(W - 192, 96)
+	cr.position = Vector2(VW - 192, 96)
 	cr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var font := _strong()
 	var size := UI.fs(20)
@@ -3717,7 +4041,7 @@ func _build_orders() -> void:
 		b.focus_mode = Control.FOCUS_NONE
 		cr.add_child(b)
 		hud_cmd.append(b)
-	cr.resized.connect(func(): cr.position.x = W - 12.0 - cr.size.x)
+	cr.resized.connect(func(): cr.position.x = VW - 12.0 - cr.size.x)
 	ui.add_child(cr)
 	_refresh_cmd_buttons()
 
@@ -3788,7 +4112,7 @@ func _update_goals() -> void:
 			_stamp(hud_side_pip)
 	hud_info.visible = rt != "" or st != "" or hud_allies != null
 	hud_info.size = hud_info.get_combined_minimum_size()  # fit the new text before aligning it
-	hud_info.position.x = W - (92.0 if hud_touchy else 76.0) - hud_info.size.x
+	hud_info.position.x = VW - (92.0 if hud_touchy else 76.0) - hud_info.size.x
 	if not hud_cmd.is_empty():  # the order buttons move down under a tall objective panel
 		(hud_cmd[0].get_parent() as Control).position.y = maxf(96.0, hud_info.position.y + hud_info.size.y + 8.0)
 		if str(army.get("mode")) != _cmd_mode:  # the army changed its order by itself
@@ -3931,6 +4255,9 @@ func _update_hud() -> void:
 		if hudfx.band != null and hudfx.band.visible:
 			under = maxf(under, hudfx.band.position.y + hudfx.band.size.y)
 		(Fx.main.toast_box as Control).offset_top = maxf(96.0, under + 8.0)
+		_tips_clear = 0.4 if _fighter_under_tips() else 1.0
+	if _tips_a != _tips_clear:
+		_fade_tips(move_toward(_tips_a, _tips_clear, get_process_delta_time() * 4.0))
 	var hint_key := ""
 	if tut >= 0:
 		var card := (tut * 10 + maxi(0, 3 - tut_atk)) * 2 + int(pad_last)
@@ -3939,7 +4266,8 @@ func _update_hud() -> void:
 		hud_hint.text = ""
 	elif tide_mode and phase == "prep":
 		hint_key = "prep"
-		hud_hint.text = Loc.t("hint_prep_t" if hud_touchy else "hint_prep") + "  (%ds)" % int(ceil(phase_dur - phase_t))
+		if texts_due or _hint_key != hint_key:
+			hud_hint.text = Loc.t("hint_prep_t" if hud_touchy else "hint_prep") + "  (%ds)" % int(ceil(phase_dur - phase_t))
 	elif tide_mode and phase == "rise":
 		hint_key = "rise"
 		hud_hint.text = Loc.t("hint_rise")
@@ -3948,7 +4276,8 @@ func _update_hud() -> void:
 		hud_hint.text = Loc.t("hint_high")
 	elif tide_mode and phase == "ebb":
 		hint_key = "ebb"
-		hud_hint.text = Loc.t("hint_ebb") + "  (%ds)" % int(ceil(phase_dur - phase_t))
+		if texts_due or _hint_key != hint_key:
+			hud_hint.text = Loc.t("hint_ebb") + "  (%ds)" % int(ceil(phase_dur - phase_t))
 	elif wave_hint and cycle == 0 and not _toast_up():  # a message takes its place, so the fight is not covered twice
 		hint_key = "waves"
 		if texts_due or _hint_key != "waves":
@@ -3964,6 +4293,39 @@ func _update_hud() -> void:
 		if shown:
 			hud_hint_plate.modulate.a = 0.0
 			_hud_tween(hud_hint_plate).tween_property(hud_hint_plate, "modulate:a", 1.0, 0.12)
+
+
+var _tips_a := 1.0
+var _tips_clear := 1.0
+
+
+## The tip card and the hint strip turn see-through while the hero, the boss or a fighter stands behind them.
+func _fade_tips(a: float) -> void:
+	_tips_a = a
+	if hud_hint != null and is_instance_valid(hud_hint):
+		hud_hint_plate.self_modulate.a = a
+	if Fx.main != null and Fx.main.get("toast_box") != null:
+		(Fx.main.toast_box as Control).modulate.a = a
+
+
+func _fighter_under_tips() -> bool:
+	var spots: Array[Rect2] = []
+	if _toast_up():
+		spots.append((Fx.main.toast_box as Control).get_global_rect())
+	if hud_hint_plate.visible:
+		spots.append(hud_hint_plate.get_global_rect())
+	if spots.is_empty():
+		return false
+	var to_screen := get_viewport().get_canvas_transform()
+	for u: Unit in ([player] as Array[Unit]) + enemies:
+		if not is_instance_valid(u):
+			continue
+		var half := Vector2(u.radius, u.tex_h * 0.5)
+		var box := to_screen * Rect2(u.position - half, half * 2.0)
+		for r in spots:
+			if r.intersects(box):
+				return true
+	return false
 
 
 func _toast_up() -> bool:
@@ -3983,14 +4345,14 @@ func _place_hint() -> void:
 	var rooms: Array[float] = []
 	for top in tops:
 		var x0 := 252.0
-		var x1 := W - 204.0
+		var x1 := VW - 204.0
 		if hud_top.position.y + plate.y > top:
 			x0 = maxf(x0, hud_top.position.x + plate.x + 8.0)
 		if hud_info.visible and hud_info.position.y + hud_info.size.y > top:
 			x1 = minf(x1, hud_info.position.x - 8.0)
 		if not hud_cmd.is_empty():
 			x1 = minf(x1, (hud_cmd[0].get_parent() as Control).position.x - 8.0)
-		rooms.append(minf(640.0 if hud_touchy else 560.0, 2.0 * minf(W * 0.5 - x0, x1 - W * 0.5)) - 24.0)   # 24: the plate's margins
+		rooms.append(minf(640.0 if hud_touchy else 560.0, 2.0 * minf(VW * 0.5 - x0, x1 - VW * 0.5)) - 24.0)   # 24: the plate's margins
 	var key := "%s|%s|%s" % [text, tops, rooms]
 	if key == _hint_fit:
 		return
@@ -4016,7 +4378,7 @@ func _place_hint() -> void:
 	hud_hint.get_line_count()            # shape now: a label not yet laid out would report one letter per line
 	hud_hint.update_minimum_size()
 	hud_hint_plate.size = Vector2.ZERO
-	hud_hint_plate.position = Vector2(W * 0.5 - (width + 24.0) * 0.5, pick[0])
+	hud_hint_plate.position = Vector2(VW * 0.5 - (width + 24.0) * 0.5, pick[0])
 
 
 ## Lines `text` takes at `width`; a word wider than that counts as no fit at all.
@@ -4562,6 +4924,8 @@ func _end_run(win: bool) -> void:
 	Save.add_merit(gain)
 	Save.save()
 	Sfx.play("win" if win else "lose")
+	Music.prewarm(["win" if win else "lose"])
+	_warm_list = Warmup.RESULTS.duplicate()   # in the moment before the screen changes
 	if dfc_bonus > 0 and not bot:
 		Fx.main.toast(Loc.t("dfc_bonus") % dfc_bonus, UI.GOLD)
 	var res := {"difficulty": diff, "episode": ep["id"], "win": win, "stars": stars, "merit": gain, "kills": kills, "stuck_kills": stuck_kills,

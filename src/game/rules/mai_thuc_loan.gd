@@ -132,18 +132,18 @@ func draw_world(c: Node2D) -> void:
 	var ctr := Vector2(run.WW, run.WH) * CITADEL
 	var wall := Color("8d7b5c")
 	var r := Rect2(ctr - Vector2(130, 95), Vector2(260, 190))
-	c.draw_rect(r, Color(wall, 0.55))
-	c.draw_rect(r, UI.INK, false, 5.0)
+	DrawKit.rect(c, r, Color(wall, 0.55))
+	DrawKit.rect(c, r, UI.INK, false, 5.0)
 	# battlements
 	for i in 9:
-		c.draw_rect(Rect2(r.position + Vector2(8 + i * 28.0, -12), Vector2(16, 14)), Color(wall, 0.9))
+		DrawKit.rect(c, Rect2(r.position + Vector2(8 + i * 28.0, -12), Vector2(16, 14)), Color(wall, 0.9))
 	# gate
 	var g := _gate()
-	c.draw_rect(Rect2(g + Vector2(-26, -14), Vector2(52, 20)), Color("3a2a1a"))
-	c.draw_rect(Rect2(g + Vector2(-26, -14), Vector2(52, 20)), UI.INK, false, 3.0)
+	DrawKit.rect(c, Rect2(g + Vector2(-26, -14), Vector2(52, 20)), Color("3a2a1a"))
+	DrawKit.rect(c, Rect2(g + Vector2(-26, -14), Vector2(52, 20)), UI.INK, false, 3.0)
 	# flag of the garrison
-	c.draw_line(ctr + Vector2(0, -20), ctr + Vector2(0, -90), UI.INK, 5.0)
-	c.draw_colored_polygon(PackedVector2Array([ctr + Vector2(2, -90), ctr + Vector2(46, -76), ctr + Vector2(2, -62)]), Color("3b5a8c"))
+	DrawKit.line(c, ctr + Vector2(0, -20), ctr + Vector2(0, -90), UI.INK, 5.0)
+	DrawKit.poly(c, PackedVector2Array([ctr + Vector2(2, -90), ctr + Vector2(46, -76), ctr + Vector2(2, -62)]), Color("3b5a8c"))
 	# siege ring: tighter with every convoy cut
 	var rad := 330.0 - 26.0 * minf(cut, MAX_CUT)
 	DrawKit.circle_line(c, ctr, rad, Color(UI.GOLD, 0.35), 3.0, 72)
@@ -158,8 +158,8 @@ func draw_world(c: Node2D) -> void:
 		var pulse := 0.5 + 0.5 * sin(_t * 5.0)
 		DrawKit.disc(c, p, CATCH_R, Color(UI.GOLD, 0.08))
 		DrawKit.circle_line(c, p, CATCH_R, Color(UI.GOLD, 0.4 + 0.4 * pulse), 4.0, 36)
-		c.draw_rect(Rect2(p + Vector2(-20, -10), Vector2(40, 20)), Color("8a5a2b"))
-		c.draw_rect(Rect2(p + Vector2(-20, -10), Vector2(40, 20)), UI.INK, false, 3.0)
+		DrawKit.rect(c, Rect2(p + Vector2(-20, -10), Vector2(40, 20)), Color("8a5a2b"))
+		DrawKit.rect(c, Rect2(p + Vector2(-20, -10), Vector2(40, 20)), UI.INK, false, 3.0)
 		DrawKit.disc(c, p + Vector2(-12, 12), 6.0, UI.INK)
 		DrawKit.disc(c, p + Vector2(12, 12), 6.0, UI.INK)
 		DrawKit.disc(c, p + Vector2(-6, -16), 8.0, Color("d9c27a"))

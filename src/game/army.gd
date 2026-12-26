@@ -113,11 +113,16 @@ class Ally extends Unit:
 			_:
 				_draw_person(a, step)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-		if hp < max_hp and a > 0.5:
-			var w := maxf(radius * 2.0, 40.0)
-			var y := -tex_h * 0.5 - 12.0
-			draw_rect(Rect2(-w * 0.5, y, w, 6.0), Color(0, 0, 0, 0.6))
-			draw_rect(Rect2(-w * 0.5, y, w * clampf(hp / max_hp, 0.0, 1.0), 6.0), PaletteSet.pick("ok", Color(0.3, 0.7, 0.3)))
+		if bars == null and hp < max_hp and a > 0.5:
+			_draw_bar()
+
+	func _bar_parts() -> Array:
+		if not drawn_look:
+			return super()
+		var w := maxf(radius * 2.0, 40.0)
+		var y := -tex_h * 0.5 - 12.0
+		return [[Rect2(-w * 0.5, y, w, 6.0), Color(0, 0, 0, 0.6)],
+			[Rect2(-w * 0.5, y, w * clampf(hp / max_hp, 0.0, 1.0), 6.0), PaletteSet.pick("ok", Color(0.3, 0.7, 0.3))]]
 
 	func _c(col: Color, a: float) -> Color:
 		var o := col.lerp(Color.WHITE, flash) if flash > 0.0 else col
@@ -248,14 +253,14 @@ class Shot extends Proj:
 	func _draw() -> void:
 		match style:
 			"bullet":
-				draw_line(Vector2(-12, 0), Vector2(3, 0), Color(1.0, 0.9, 0.55, 0.45), 3.0)
+				DrawKit.line(self, Vector2(-12, 0), Vector2(3, 0), Color(1.0, 0.9, 0.55, 0.45), 3.0)
 				DrawKit.disc(self, Vector2(4, 0), 3.0, Color(1.0, 0.95, 0.7))
 			"light":
 				DrawKit.disc(self, Vector2.ZERO, 11.0, Color(1.0, 0.88, 0.4, 0.3))
 				DrawKit.disc(self, Vector2.ZERO, 5.5, Color(1.0, 0.97, 0.75))
 			"sack":
 				DrawKit.disc(self, Vector2.ZERO, 8.0, Color("b08a55"))
-				draw_line(Vector2(-4, -7), Vector2(4, -7), Color("6b4a26"), 3.0)
+				DrawKit.line(self, Vector2(-4, -7), Vector2(4, -7), Color("6b4a26"), 3.0)
 			_:
 				super()
 
@@ -584,6 +589,7 @@ func _spawn_ally(type_id: String, at: Vector2) -> Ally:
 	a.kind = "ally"
 	a.land = bool(run.land)
 	a.look = str(t.get("look", "sprite")) if a.land else "sprite"
+	a.drawn_look = a.land and a.look != "sprite"
 	a.mark = str(t.get("mark", ""))
 	a.hat = str(t.get("hat", ""))
 	a.item = str(t.get("item", ""))
@@ -1084,16 +1090,29 @@ func _hit_enemy(e: Unit, dmg: float, amb: bool) -> void:
 # ---------------------------------------------------------------- physics
 ## Contact damage from enemies, and allies body-block enemies (a spear wall holds a road).
 func _contacts() -> void:
+	var foes: Array = run.enemies
+	var n := foes.size()
+	_foe_p.resize(n)
+	_foe_r.resize(n)
+	for i in n:   # places and reach first: asking every enemy for every ally was most of the cost
+		_foe_p[i] = Vector2.INF
+		if is_instance_valid(foes[i]):
+			var u: Unit = foes[i]
+			_foe_p[i] = u.position
+			_foe_r[i] = u.radius * 0.8
 	for a in allies.duplicate():
 		if not is_instance_valid(a) or a.hp <= 0.0:
 			continue
-		for e in run.enemies:
-			if not is_instance_valid(e):
-				continue
-			var dv: Vector2 = a.position - e.position
-			var m: float = a.radius + e.radius * 0.8
+		var ap: Vector2 = a.position
+		var ar: float = a.radius
+		for i in n:
+			var dv := ap - _foe_p[i]
+			var m := ar + _foe_r[i]
 			var d2 := dv.length_squared()
-			if d2 >= m * m or e.hp <= 0.0 or bool(e.get_meta("routing", false)):
+			if d2 >= m * m:
+				continue
+			var e: Unit = foes[i]
+			if e.hp <= 0.0 or bool(e.get_meta("routing", false)):
 				continue
 			var d := sqrt(d2)
 			if e.spawn_t <= 0.0 and a.hurt_cd <= 0.0:
@@ -1112,8 +1131,14 @@ func _contacts() -> void:
 				ew = 0.4 if e.kind == "heavy" else 0.8  # an elephant pushes soldiers aside
 			elif e.kind == "heavy":
 				ew = 0.15
-			a.position += push * (1.0 - ew)
-			e.position -= push * ew
+			ap += push * (1.0 - ew)
+			a.position = ap
+			_foe_p[i] -= push * ew
+			e.position = _foe_p[i]
+
+
+var _foe_p := PackedVector2Array()
+var _foe_r := PackedFloat64Array()
 
 
 func _separate(pl: Unit) -> void:
@@ -1148,8 +1173,9 @@ func _clamp(a: Unit) -> void:
 		a.position = ter.push_out(a.position, a.radius)
 	if not bool(run.land) and run.has_method("_clamp_to_water"):
 		run._clamp_to_water(a)  # river banks
-	a.position.x = clampf(a.position.x, 30.0, _ww - 30.0)
-	a.position.y = clampf(a.position.y, 30.0, _wh - 30.0)
+	var p := Vector2(clampf(a.position.x, 30.0, _ww - 30.0), clampf(a.position.y, 30.0, _wh - 30.0))
+	if p != a.position:
+		a.position = p
 
 
 func _world_size() -> void:
@@ -1172,7 +1198,7 @@ func _draw() -> void:
 	var is_land := bool(run.land)
 	if mode == "hold" and _has_banner:
 		if is_instance_valid(pl):
-			draw_dashed_line(pl.position, _banner, Color(1.0, 0.85, 0.3, 0.35), 3.0, 14.0)
+			DrawKit.dashed(self, pl.position, _banner, Color(1.0, 0.85, 0.3, 0.35), 3.0, 14.0)
 		DrawKit.circle_line(self, _banner, HOLD_CHASE + 40.0, Color(0.95, 0.25, 0.15, 0.18), 4.0, 48)
 		_draw_banner(_banner)
 	if mode == "ambush":
@@ -1180,7 +1206,7 @@ func _draw() -> void:
 		var pulse := 0.12 + 0.06 * sin(_time * 3.0)
 		DrawKit.circle_line(self, _amb_spot, AMBUSH_TRIGGER, Color(1.0, 0.85, 0.3, pulse), 3.0, 64)
 		if is_instance_valid(pl):
-			draw_dashed_line(pl.position, _amb_spot, Color(0.7, 1.0, 0.6, 0.3), 3.0, 14.0)
+			DrawKit.dashed(self, pl.position, _amb_spot, Color(0.7, 1.0, 0.6, 0.3), 3.0, 14.0)
 	var ring := Color(PaletteSet.color("ally"), 0.8)  # default = the old green; colour-blind modes change it
 	var fade := 0.55 if mode == "ambush" else 1.0
 	# rings first, then the pennants: alternating textured quads and lines would end the batch for every ally
@@ -1206,8 +1232,8 @@ func _draw() -> void:
 		if a.mark == "bow":
 			# small bow mark so children can tell archers from spearmen
 			var bp: Vector2 = a.position + Vector2(-a.tex_h * 0.38, -a.tex_h * 0.38)
-			draw_arc(bp, 9.0, -PI * 0.5 - 1.0, -PI * 0.5 + 1.0, 10, Color(0.35, 0.22, 0.1), 3.0)
-			draw_line(bp + Vector2.from_angle(-PI * 0.5 - 1.0) * 9.0, bp + Vector2.from_angle(-PI * 0.5 + 1.0) * 9.0, Color(0.95, 0.95, 0.9), 1.5)
+			DrawKit.arc(self, bp, 9.0, -PI * 0.5 - 1.0, -PI * 0.5 + 1.0, 10, Color(0.35, 0.22, 0.1), 3.0)
+			DrawKit.line(self, bp + Vector2.from_angle(-PI * 0.5 - 1.0) * 9.0, bp + Vector2.from_angle(-PI * 0.5 + 1.0) * 9.0, Color(0.95, 0.95, 0.9), 1.5)
 		if a.swing_t > 0.0:
 			_draw_swing(a)
 		if mode == "charge" and _charge_t > 0.0 and int(_time * 8.0) % 2 == 0:
@@ -1220,14 +1246,14 @@ func _draw_swing(a: Ally) -> void:
 	var d := a.swing_dir
 	if a.look == "sprite":
 		var tip: Vector2 = a.position + d * (20.0 + 30.0 * sin(k * PI))
-		draw_line(a.position + d * 6.0, tip, Color(0.45, 0.28, 0.12), 4.0)
-		draw_colored_polygon(PackedVector2Array([tip + d * 10.0, tip + d.orthogonal() * 5.0, tip - d.orthogonal() * 5.0]), Color(0.85, 0.85, 0.8))
+		DrawKit.line(self, a.position + d * 6.0, tip, Color(0.45, 0.28, 0.12), 4.0)
+		DrawKit.poly(self, PackedVector2Array([tip + d * 10.0, tip + d.orthogonal() * 5.0, tip - d.orthogonal() * 5.0]), Color(0.85, 0.85, 0.8))
 	elif a.look == "elephant" or a.look == "horse":
 		var c: Vector2 = a.position + d * (a.radius + 10.0) + Vector2(0, a.tex_h * 0.3)
-		draw_arc(c, 14.0 + 26.0 * k, d.angle() - 1.2, d.angle() + 1.2, 14, Color(0.85, 0.75, 0.55, 0.8 * (1.0 - k)), 5.0)
+		DrawKit.arc(self, c, 14.0 + 26.0 * k, d.angle() - 1.2, d.angle() + 1.2, 14, Color(0.85, 0.75, 0.55, 0.8 * (1.0 - k)), 5.0)
 	else:
 		var c2: Vector2 = a.position + d * (24.0 + 10.0 * k)
-		draw_arc(c2, 12.0, d.angle() - 0.9, d.angle() + 0.9, 10, Color(1.0, 1.0, 0.95, 0.8 * (1.0 - k)), 4.0)
+		DrawKit.arc(self, c2, 12.0, d.angle() - 0.9, d.angle() + 0.9, 10, Color(1.0, 1.0, 0.95, 0.8 * (1.0 - k)), 4.0)
 
 
 func _draw_banner(p: Vector2) -> void:
@@ -1236,8 +1262,8 @@ func _draw_banner(p: Vector2) -> void:
 	draw_set_transform(p, 0.0, Vector2(1.0, 0.35))
 	DrawKit.disc(self, Vector2.ZERO, 20.0, Color(0.1, 0.06, 0.02, 0.35))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-	draw_line(p, top + Vector2(0, -6), Color(0.15, 0.08, 0.03), 9.0)
-	draw_line(p, top + Vector2(0, -6), Color(0.5, 0.32, 0.14), 5.0)
+	DrawKit.line(self, p, top + Vector2(0, -6), Color(0.15, 0.08, 0.03), 9.0)
+	DrawKit.line(self, p, top + Vector2(0, -6), Color(0.5, 0.32, 0.14), 5.0)
 	DrawKit.disc(self, top + Vector2(0, -8), 6.0, Color(1.0, 0.82, 0.3))
 	# waving red flag
 	var w := 66.0
@@ -1250,10 +1276,10 @@ func _draw_banner(p: Vector2) -> void:
 	for i in range(n, -1, -1):
 		var x := w * i / float(n)
 		pts.append(top + Vector2(x, h + sin(_time * 6.0 - x * 0.09) * 5.0 * (x / w)))
-	draw_colored_polygon(pts, Color(0.86, 0.12, 0.1))
+	DrawKit.strip(self, pts, Color(0.86, 0.12, 0.1))
 	var outline := pts.duplicate()
 	outline.append(pts[0])
-	draw_polyline(outline, Color(1.0, 0.82, 0.3), 3.0)
+	DrawKit.pline(self, outline, Color(1.0, 0.82, 0.3), 3.0)
 	# a gold disc in the middle of the flag
 	var mid := top + Vector2(w * 0.5, h * 0.5 + sin(_time * 6.0 - w * 0.045) * 2.5)
 	DrawKit.disc(self, mid, 9.0, Color(1.0, 0.82, 0.3))

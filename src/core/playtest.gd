@@ -31,9 +31,10 @@ static func _blank() -> Dictionary:
 ## All stored data: episode id -> record (every field present and sane).
 static func load_all() -> Dictionary:
 	var out := {}
-	if not FileAccess.file_exists(path()):
+	var at := path()   # asks the profiles file every time
+	if not FileAccess.file_exists(at):
 		return out
-	var p: Variant = JSON.parse_string(FileAccess.get_file_as_string(path()))
+	var p: Variant = JSON.parse_string(FileAccess.get_file_as_string(at))
 	if not (p is Dictionary and p.get("eps") is Dictionary):
 		return out
 	for id in (p["eps"] as Dictionary):

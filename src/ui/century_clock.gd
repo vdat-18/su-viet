@@ -9,6 +9,7 @@ extends Control
 
 const CC := preload("res://src/core/century_clock.gd")
 const PAL := preload("res://src/core/palette.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 
 var args: Dictionary = {}
 var _body: VBoxContainer
@@ -22,6 +23,8 @@ var _answered := false
 var _picked: Variant = null    ## century cell key "n|bce" or option / group index
 var _last_right := false
 var _now := CC.NOW
+var _score_lbl: Label
+var _q_lbl: Label
 var _fb: Label = null          ## feedback line of the answered question
 
 
@@ -31,7 +34,8 @@ static func sane_year(y: int) -> int:
 
 
 func _ready() -> void:
-	var content := UI.page(self, Loc.t("tky_title"), str(args.get("back", "menu")))
+	var content := Shell.open(self, Loc.t("tky_title"), str(args.get("back", "menu")), {
+		"help": Shell.steps([Loc.t("tky_intro"), Loc.t("tky_rules"), Loc.t("tky_trap")])})
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -41,7 +45,7 @@ func _ready() -> void:
 	_legend = bool(args.get("legend", false))
 	_now = int(args.get("now", sane_year(int(Time.get_date_dict_from_system()["year"]))))
 	if not CC.playable(false):
-		_body.add_child(UI.label(Loc.t("tky_empty"), 24, UI.RED))
+		Shell.intro(_body, {"steps": [Loc.t("tky_empty")]})
 		return
 	var m := str(args.get("mode", ""))
 	if CC.TYPES.has(m):
@@ -108,7 +112,7 @@ func _bi(vb: VBoxContainer, d: Variant, size: int, col: Color) -> void:
 	if Loc.bilingual and d is Dictionary:
 		var o := Loc.pick(d, Loc.other())
 		if o != "" and o != Loc.pick(d):
-			vb.add_child(UI.label(o, maxi(size - 3, 15), Color(UI.INK, 0.65)))
+			vb.add_child(UI.label(o, maxi(size - 3, 15), UI.INK_SOFT))
 
 
 # ---- progress ---------------------------------------------------------------------------------------
@@ -139,30 +143,36 @@ func _save_result() -> int:
 
 func show_home() -> void:
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("tky_intro"), 22, UI.INK))
-	vb.add_child(UI.label(Loc.t("tky_rules"), 20, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("tky_trap"), 20, UI.GOLD_TEXT))
+	var modes := VBoxContainer.new()
+	modes.add_theme_constant_override("separation", UI.S2)
+	modes.custom_minimum_size.x = 600
 	var first: Button = null
 	for t in CC.TYPES:
 		var tt: String = t
 		var b := _btn(Loc.t("tky_h_" + tt), func(): start(tt))
+		b.add_theme_font_size_override("font_size", UI.fs(UI.T_H3))
 		if first == null:
-			first = b
-		vb.add_child(b)
-		vb.add_child(UI.label(Loc.t("tky_d_" + tt), 18, Color(UI.INK, 0.75)))
-	var lg := _btn(Loc.t("tky_legend_on") if _legend else Loc.t("tky_legend_off"), func(): _toggle_legend(), 56)
-	vb.add_child(lg)
-	vb.add_child(UI.label(Loc.t("tky_legend_note"), 18, Color(UI.INK, 0.75)))
+			first = UI.primary(b)
+		modes.add_child(b)
+		modes.add_child(UI.label(Loc.t("tky_d_" + tt), UI.T_CAPTION, UI.INK_SOFT))
+	var lg := UI.selected(_btn(Loc.t("tky_legend_on") if _legend else Loc.t("tky_legend_off"), func(): _toggle_legend(), 56), _legend)
+	lg.name = "Legend"
+	modes.add_child(lg)
+	modes.add_child(UI.label(Loc.t("tky_legend_note"), UI.T_CAPTION, UI.INK_SOFT))
 	if not _legend:
-		vb.add_child(UI.label(Loc.t("tky_bce_limit") % CC.roman(int(CC.bar_sizes(false)["bce"])), 18, PAL.text_color("warn")))
-	vb.add_child(UI.label(Loc.t("tky_note"), 18, Color(UI.INK, 0.7)))
-	_focus.call_deferred(first)
+		modes.add_child(UI.label(Loc.t("tky_bce_limit") % CC.roman(int(CC.bar_sizes(false)["bce"])), UI.T_CAPTION, PAL.text_color("warn")))
+	var room := MarginContainer.new()   # for the focus ring and the lower edge of the buttons
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	room.add_child(modes)
+	Shell.intro(_body, {"steps": Shell.steps([Loc.t("tky_intro"), Loc.t("tky_rules")]), "extra": room, "wide": true, "note": Loc.t("tky_note")})
+	first.grab_focus()
 
 
 func _toggle_legend() -> void:
 	_legend = not _legend
 	show_home()
+	_focus(_body.find_child("Legend", true, false))
 
 
 # ---- round ------------------------------------------------------------------------------------------
@@ -186,9 +196,11 @@ func _render(keep_state: bool = false) -> void:
 		_picked = null
 	var q: Dictionary = _round[_qi]
 	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("tky_h_" + _type), 28, UI.RED))
-	vb.add_child(UI.label(Loc.t("tky_q_num") % [_qi + 1, _round.size()], 20, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("tky_score") % _score, 20, UI.GOLD_TEXT))
+	vb.add_child(UI.heading(Loc.t("tky_h_" + _type)))
+	_score_lbl = Shell.stat(_body.get_parent(), "score", "coin")
+	_score_lbl.text = Loc.t("tky_score") % _score
+	_q_lbl = Shell.stat(_body.get_parent(), "question")
+	_q_lbl.text = Loc.t("tky_q_num") % [_qi + 1, _round.size()]
 	match _type:
 		"century": _draw_century(vb, q)
 		"ago": _draw_ago(vb, q)
@@ -213,7 +225,7 @@ func _event(vb: VBoxContainer, id: String, show_year: bool, head: String = "") -
 		vb.add_child(UI.label(Loc.t("tky_label_disputed"), 18, PAL.text_color("warn")))
 		vb.add_child(UI.label(Loc.t("tky_disputed_note"), 18, PAL.text_color("warn")))
 		if ev["why"] is Dictionary and not (ev["why"] as Dictionary).is_empty():
-			_bi(vb, ev["why"], 18, Color(UI.INK, 0.8))
+			_bi(vb, ev["why"], 18, UI.INK_SOFT)
 
 
 # -- century bar --
@@ -441,6 +453,8 @@ func _after_answer() -> void:
 	else:
 		Sfx.play("lose")
 	_render(true)
+	if _last_right:
+		Shell.bump(_score_lbl)
 
 
 func _next() -> void:
@@ -452,13 +466,9 @@ func _next() -> void:
 
 
 func _result() -> void:
+	var before := best_score()
 	var best := _save_result()
 	_clear()
-	var vb := _scroll()
-	vb.add_child(UI.label(Loc.t("tky_h_" + _type), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("tky_result") % [_score, _round.size()], 28, PAL.text_color("ok"), HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("tky_best") % [best, _round.size()], 21, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
-	var again := UI.primary(_btn(Loc.t("tky_again"), func(): start(_type)))
-	vb.add_child(again)
-	vb.add_child(_btn(Loc.t("tky_to_menu"), func(): show_home()))
-	_focus.call_deferred(again)
+	Shell.finish(_body, {"won": _score * 2 >= _round.size(), "head": Loc.t("tky_h_" + _type), "score": _score, "new_best": _score > before,
+		"best": Loc.t("tky_best") % [best, _round.size()], "stats": [Loc.t("tky_result") % [_score, _round.size()]],
+		"buttons": [[Loc.t("tky_to_menu"), show_home, "quiet"], [Loc.t("tky_again"), start.bind(_type), "primary", "Again"]]})

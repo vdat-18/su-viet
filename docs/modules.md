@@ -24,8 +24,11 @@ Modules should `extends Node2D` (rule, side, coach) and can draw through the hoo
 | `on_wave_start(cycle)` | start of each wave | |
 | `on_cycle_done(cycle)` | when a wave is cleared, before the quiz | may call `run._end_run(win)` |
 | `on_spawn(u)` / `on_kill(e, from_ally)` | | |
-| `draw_world(canvas)` | in run `_draw`, above the background, below units | draw with `canvas.draw_*` in world coordinates |
-| `draw_overlay(o)` | on top of units | world coordinates |
+| `draw_world(canvas)` | 20 times a second (30 with burns or darts, or while the rule's optional `world_fast() -> bool` is true: falling shells, something that goes with the hero), above the background, below units | world coordinates |
+| `draw_overlay(o)` | on top of units, **every frame** | world coordinates; only for what moves fast (shots, warnings). Add `overlay_active() -> bool`, so nothing is redrawn while there is none |
+| `draw_spot(o)` | on top of units, 20 times a second | things that stand on the ground (clocks, meters); world coordinates |
+| `draw_near(o)` | on top of units, 20 times a second, moved with the hero in between | things that go with the hero (guide arrows); world coordinates |
+| `draw_edge(o)` | on top of units, 20 times a second, moved with the view in between | things that go with the screen (edge arrows); world coordinates, use `run.view_rect()` |
 | `hud_text() -> String` | every frame | rule and side only; shown top-right in gold |
 | `end_check() -> int` | rule only, every frame | `1` win now, `-1` lose now, `0` keep playing |
 | `entry_point() -> Vector2` | rule only | where the next enemy squad enters; `Vector2.INF` = default |
@@ -112,6 +115,8 @@ The battle step is at most 0.1 s (`run.MAX_STEP`, times `--ts`); shots are teste
 ## Useful run.gd state
 
 `run.player`, `run.enemies`, `run.army` (`allies`, `command()`), `run.terrain` (`is_hidden(p)`, `cover(p)`, `push_out(p, r)`, `entry_points()`), `run.squads`, `run.boss`, `run.target`, `run.cycle`, `run.cycles`, `run.time_total`, `run.WW/WH`, `run.bot`, `run.land`, `run.fog`. Helpers: `run._float_text(p, text, color)`, `run._particle(p, color, n)`, `run._spawn(kind, at)`, `run._kill(e)`, `run._end_run(win)`, `Fx.main.toast(text, color)`, `Sfx.play(name)`, `UI.GOLD / UI.RED / UI.GREEN / UI.PAPER / UI.INK`.
+
+Draw with `DrawKit.line / rect / poly / strip / pline / arc / disc / circle_line` instead of `canvas.draw_*`: they share one texture, so they batch (`draw_circle`, `draw_colored_polygon`, `draw_arc` and `draw_polyline` each make new GPU buffers on the web). A script that `run.gd` loads by path must be listed in `Warmup.BATTLE` or `Warmup.LATER` (`src/core/warmup.gd`; `tests/warmup_tests.gd` checks); what the results screen needs is in `Warmup.RESULTS`, loaded in the last moment of a battle.
 
 ## Strings
 

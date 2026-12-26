@@ -9,6 +9,7 @@ extends Control
 ## Args: back (scene to return to, default "explore"), easy (bool).
 
 const CW := preload("res://src/core/citadel_logic.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 const STEP_TIME := 0.13
 
 const C_FLOOR := Color("e3d3a8")
@@ -214,7 +215,9 @@ func _ready() -> void:
 	Sfx.music("story")
 	_quizzes = Data.quiz
 	easy = bool(args["easy"]) if args.has("easy") else bool(Save.get_v("cwk_easy", false))
-	var content := UI.page(self, Loc.t("cwk_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("cwk_title"), str(args.get("back", "explore")), {
+		"help": Shell.steps([Loc.t("cwk_intro"), Loc.t("cwk_intro2")]),
+		"on_help": func(open: bool): _timer.paused = open})
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -285,39 +288,34 @@ func _buttons_ok() -> bool:
 
 func _show_home() -> void:
 	_clear()
-	var vb := _scroll_column()
-	vb.add_child(UI.label(Loc.t("cwk_intro"), 22, UI.INK))
-	vb.add_child(UI.label(Loc.t("cwk_intro2"), 20, Color(UI.INK, 0.85)))
-	vb.add_child(UI.label(Loc.t("cwk_mode"), 22, UI.INDIGO))
-	var mrow := HBoxContainer.new()
-	mrow.add_theme_constant_override("separation", 10)
-	vb.add_child(mrow)
+	var opts := VBoxContainer.new()
+	opts.add_theme_constant_override("separation", UI.S3)
+	opts.custom_minimum_size.x = 400
+	opts.add_child(UI.heading(Loc.t("cwk_mode"), UI.T_H3))
 	for m in [true, false]:
 		var mode_easy: bool = m
-		var sel := easy == mode_easy
-		var mb := UI.button(("[x] " if sel else "[ ] ") + Loc.t("cwk_mode_easy" if mode_easy else "cwk_mode_normal"), func(): _set_mode(mode_easy), Vector2(0, 60))
+		var mb := UI.button(Loc.t("cwk_mode_easy" if mode_easy else "cwk_mode_normal"), func(): _set_mode(mode_easy), Vector2(0, 60))
 		mb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		mb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		mb.modulate = Color(1.0, 0.88, 0.45) if sel else Color.WHITE
-		mrow.add_child(mb)
+		opts.add_child(UI.selected(mb, easy == mode_easy))
+	var going := _in_progress()
+	if going:
+		opts.add_child(UI.label(Loc.t("cwk_progress") % [CW.pieces(s), CW.npcs().size()], UI.T_BODY, UI.INDIGO))
+		var again := UI.quiet(UI.button(Loc.t("cwk_restart"), _new_game, Vector2(0, 60)))
+		again.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		opts.add_child(again)
+	var room := MarginContainer.new()   # for the focus ring and the lower edge of the buttons
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		room.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	room.add_child(opts)
 	var key := "e" if easy else "n"
 	var st := int(_map("cwk_stars").get(key, 0))
 	var best := int(_map("cwk_best").get(key, 0))
-	if st > 0:
-		vb.add_child(UI.label(Loc.t("cwk_best_line") % [st, best], 20, UI.INDIGO))
-	var first: Button = null
-	if _in_progress():
-		vb.add_child(UI.label(Loc.t("cwk_progress") % [CW.pieces(s), CW.npcs().size()], 20, UI.INDIGO))
-		first = UI.primary(UI.button(Loc.t("cwk_continue"), _play, Vector2(0, 60)))
-		vb.add_child(first)
-		vb.add_child(UI.button(Loc.t("cwk_restart"), _new_game, Vector2(0, 60)))
-	else:
-		first = UI.primary(UI.button(Loc.t("cwk_start"), _new_game, Vector2(0, 60)))
-		vb.add_child(first)
-	vb.add_child(UI.label(Loc.t("cwk_note_fiction"), 17, Color(UI.INK, 0.8)))
-	vb.add_child(UI.label(Loc.t("cwk_note_map"), 17, Color(UI.INK, 0.8)))
-	vb.add_child(UI.label(Loc.t("cwk_draft"), 16, Color(UI.INK, 0.7)))
-	first.grab_focus()
+	Shell.intro(_body, {"steps": Shell.steps([Loc.t("cwk_intro"), Loc.t("cwk_intro2")]), "extra": room, "wide": true,
+		"stars": st if st > 0 else -1, "best": Loc.t("cwk_best_line") % [st, best] if st > 0 else "",
+		"seal": Shell.tier(st > 0, false, st, 3),
+		"note": "\n".join([Loc.t("cwk_note_fiction"), Loc.t("cwk_note_map"), Loc.t("cwk_draft")]),
+		"start_text": Loc.t("cwk_continue" if going else "cwk_start"), "start": _play if going else _new_game})
 
 
 func _set_mode(mode_easy: bool) -> void:
@@ -340,9 +338,8 @@ func _play() -> void:
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 12)
 	_body.add_child(top)
-	_hud = UI.label("", 20, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false)
-	top.add_child(_hud)
-	_msg = UI.label("", 20, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
+	_hud = Shell.stat(_body.get_parent(), "pieces")
+	_msg = UI.label("", UI.T_BODY, UI.INDIGO, HORIZONTAL_ALIGNMENT_LEFT, false)
 	_msg.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_msg.clip_text = true
 	top.add_child(_msg)
@@ -377,13 +374,17 @@ func _say(t: String) -> void:
 func _refresh() -> void:
 	if _board == null:
 		return
-	_hud.text = Loc.t("cwk_hud") % [CW.pieces(s), CW.npcs().size(), int(s["steps"])]
+	_hud.text = _hud_text()
 	_board.hint.clear()
 	if easy or _hint_on:
 		var g := CW.next_goal(s)
 		if str(g["kind"]) != "":
 			_board.hint = CW.goal_path(s, g)
 	_board.queue_redraw()
+
+
+func _hud_text() -> String:
+	return Loc.t("cwk_hud") % [CW.pieces(s), CW.npcs().size(), int(s["steps"])]
 
 
 func show_hint() -> void:
@@ -514,14 +515,14 @@ func _show_dialog(id: String, res: Dictionary, wrong: Array = [], note: String =
 				vb.add_child(UI.label(Loc.pick(n["thanks"]), 24, UI.GREEN))
 				piece_shown = true
 			else:
-				vb.add_child(UI.label(Loc.pick(n["hello"]), 22, Color(UI.INK, 0.9)))
+				vb.add_child(UI.label(Loc.pick(n["hello"]), 22, UI.INK_SOFT))
 				_quiz_choices(vb, id, wrong, note)
 				close_text = Loc.t("cwk_leave")
 	if piece_shown:
 		_piece_panel(vb, id)
 		var q := CW.quiz_of(id, _quizzes)
 		if kind == "quiz" and not q.is_empty() and q.has("explain"):
-			vb.add_child(UI.label(Loc.pick(q["explain"]), 20, Color(UI.INK, 0.85)))
+			vb.add_child(UI.label(Loc.pick(q["explain"]), 20, UI.INK_SOFT))
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 10)
 	_body.add_child(hb)
@@ -530,6 +531,9 @@ func _show_dialog(id: String, res: Dictionary, wrong: Array = [], note: String =
 	hb.add_child(b)
 	if piece_shown and kind != "done":
 		Sfx.play("win")
+		_hud = Shell.stat(_body.get_parent(), "pieces")
+		_hud.text = _hud_text()
+		Shell.bump(_hud)
 	if b.get_parent():
 		b.grab_focus()
 
@@ -594,7 +598,7 @@ func _after_dialog() -> void:
 func _show_file() -> void:
 	_clear()
 	var vb := _scroll_column()
-	vb.add_child(UI.label(Loc.t("cwk_file_title") + "  " + (Loc.t("cwk_hud") % [CW.pieces(s), CW.npcs().size(), int(s["steps"])]), 24, UI.RED))
+	vb.add_child(UI.label(Loc.t("cwk_file_title"), 24, UI.RED))
 	for n: Dictionary in CW.npcs():
 		var id := str(n["id"])
 		var box := VBoxContainer.new()
@@ -602,9 +606,9 @@ func _show_file() -> void:
 			var p: Dictionary = n["piece"]
 			box.add_child(UI.label("[%s] %s" % [Loc.t("cwk_kind_" + str(p["kind"])), Loc.pick(p)], 21, UI.INK))
 		else:
-			box.add_child(UI.label(Loc.t("cwk_locked") % Loc.pick(n["role"]), 21, Color(UI.INK, 0.65)))
+			box.add_child(UI.label(Loc.t("cwk_locked") % Loc.pick(n["role"]), 21, UI.INK_SOFT))
 		vb.add_child(UI.panel(box))
-	vb.add_child(UI.label(Loc.t("cwk_draft"), 15, Color(UI.INK, 0.65)))
+	vb.add_child(UI.label(Loc.t("cwk_draft"), 15, UI.INK_SOFT))
 	var b := UI.button(Loc.t("cwk_back_map"), _play, Vector2(0, 56))
 	_body.add_child(b)
 	b.grab_focus()
@@ -618,40 +622,20 @@ func _finish() -> void:
 	if int(stars.get(key, 0)) < st:
 		stars[key] = st
 	var steps := int(s["steps"])
-	if not best.has(key) or steps < int(best[key]):
+	var new_best: bool = not best.has(key) or steps < int(best[key])
+	if new_best:
 		best[key] = steps
 	Save.set_v("cwk_stars", stars)
 	Save.set_v("cwk_best", best)
 	_save_state()
 	Sfx.play("win")
-	_show_result()
+	_show_result(new_best)
 
 
-func _show_result() -> void:
+func _show_result(new_best := false) -> void:
 	_clear()
-	var vb := _scroll_column()
-	vb.add_child(UI.label(Loc.t("cwk_win"), 32, UI.GREEN))
-	var star_row := UI.stars(CW.stars(s), 36.0)
-	star_row.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	vb.add_child(star_row)
-	vb.add_child(UI.label(Loc.t("cwk_stats") % [int(s["steps"]), int(s["wrong"])], 22, UI.INDIGO))
-	var learn := VBoxContainer.new()
-	learn.add_theme_constant_override("separation", 6)
-	learn.add_child(UI.label(Loc.t("cwk_learned"), 24, UI.RED))
-	for f: Dictionary in CW.data().get("learned", []):
-		learn.add_child(UI.label(Loc.pick(f), 21, UI.INK))
-	learn.add_child(UI.label(Loc.t("cwk_draft"), 15, Color(UI.INK, 0.65)))
-	vb.add_child(UI.panel(learn))
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 10)
-	_body.add_child(hb)
-	var again := UI.primary(UI.button(Loc.t("cwk_again"), _new_game, Vector2(0, 56)))
-	again.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(again)
-	var fb := UI.button(Loc.t("cwk_file"), _show_file, Vector2(0, 56))
-	fb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(fb)
-	var ex := UI.button(Loc.t("cwk_exit"), _show_home, Vector2(0, 56))
-	ex.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(ex)
-	again.grab_focus()
+	var learned: Array = CW.data().get("learned", [])
+	Shell.finish(_body, {"won": true, "head": Loc.t("cwk_win"), "stars": CW.stars(s), "new_best": new_best,
+		"stats": [Loc.t("cwk_stats") % [int(s["steps"]), int(s["wrong"])]],
+		"learn_title": Loc.t("cwk_learned"), "learn": learned.map(func(d: Dictionary): return Loc.both(d)), "note": Loc.t("cwk_draft"),
+		"buttons": [[Loc.t("cwk_exit"), _show_home, "quiet"], [Loc.t("cwk_file"), _show_file, ""], [Loc.t("cwk_again"), _new_game, "primary", "Again"]]})

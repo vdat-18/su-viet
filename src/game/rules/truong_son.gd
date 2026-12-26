@@ -327,6 +327,11 @@ func hud_text() -> String:
 
 
 # ---------------------------------------------------------------- drawing
+## Something quick is on the ground: draw_world runs 30 times a second instead of 20.
+func world_fast() -> bool:
+	return warn > 0.0 or after > 0.0
+
+
 func draw_world(c: Node2D) -> void:
 	if pts.is_empty():
 		return
@@ -334,13 +339,13 @@ func draw_world(c: Node2D) -> void:
 	var y: float = run.WH * PARALLEL_Y
 	var x := 0.0
 	while x < run.WW:
-		c.draw_line(Vector2(x, y), Vector2(minf(x + 36.0, run.WW), y), Color(INK, 0.45), 3.0)
+		DrawKit.line(c, Vector2(x, y), Vector2(minf(x + 36.0, run.WW), y), Color(INK, 0.45), 3.0)
 		x += 64.0
 	_label(c, Vector2(run.WW * 0.8, y - 10.0), _s("ts_rule_parallel"), UI.PAPER, 560.0, 20)
 	# the road
 	for i in range(1, pts.size()):
-		c.draw_line(pts[i - 1], pts[i], Color(INK, 0.8), 22.0)
-		c.draw_line(pts[i - 1], pts[i], Color("a9824f"), 14.0)
+		DrawKit.line(c, pts[i - 1], pts[i], Color(INK, 0.8), 22.0)
+		DrawKit.line(c, pts[i - 1], pts[i], Color("a9824f"), 14.0)
 	for p in pts:
 		DrawKit.disc(c, p, 12.0, INK)
 		DrawKit.disc(c, p, 8.0, Color("a9824f"))
@@ -371,13 +376,13 @@ func _draw_block(c: Node2D, b: Dictionary) -> void:
 		DrawKit.disc(c, p, 54.0, Color(0.2, 0.45, 0.75, 0.55))
 		for k in 3:
 			var q := p + Vector2(-30.0, -14.0 + k * 16.0)
-			c.draw_polyline(PackedVector2Array([q, q + Vector2(15, -7), q + Vector2(30, 0), q + Vector2(45, -7), q + Vector2(60, 0)]), Color(0.85, 0.93, 1.0), 3.0)
+			DrawKit.pline(c, PackedVector2Array([q, q + Vector2(15, -7), q + Vector2(30, 0), q + Vector2(45, -7), q + Vector2(60, 0)]), Color(0.85, 0.93, 1.0), 3.0)
 	else:
 		DrawKit.disc(c, p, 40.0, INK)
 		DrawKit.disc(c, p, 34.0, Color("4a3a2c"))
 	var frac := clampf(float(b.prog) / CLEAR_TIME, 0.0, 1.0)
 	if frac > 0.0:
-		c.draw_arc(p, 62.0, -PI * 0.5, -PI * 0.5 + TAU * frac, 36, UI.GREEN, 8.0)
+		DrawKit.arc(c, p, 62.0, -PI * 0.5, -PI * 0.5 + TAU * frac, 36, UI.GREEN, 8.0)
 	else:
 		var pulse := 0.5 + 0.5 * sin(_t * 4.0)
 		DrawKit.circle_line(c, p, CLEAR_R, Color(UI.PAPER, 0.3 + 0.3 * pulse), 4.0, 40)
@@ -388,8 +393,8 @@ func _draw_carrier(c: Node2D, cr: Dictionary) -> void:
 	var cover: bool = cr.st == "cover"
 	var body := Color("3d4a30") if cover else Color("5d6b45")
 	DrawKit.disc(c, p + Vector2(0, 14), 16.0, Color(0, 0, 0, 0.25))
-	c.draw_rect(Rect2(p + Vector2(-13, -24), Vector2(26, 28)), INK)          # load on the back
-	c.draw_rect(Rect2(p + Vector2(-10, -21), Vector2(20, 22)), Color("c8a560"))
+	DrawKit.rect(c, Rect2(p + Vector2(-13, -24), Vector2(26, 28)), INK)          # load on the back
+	DrawKit.rect(c, Rect2(p + Vector2(-10, -21), Vector2(20, 22)), Color("c8a560"))
 	DrawKit.disc(c, p + Vector2(0, 4), 14.0, INK)
 	DrawKit.disc(c, p + Vector2(0, 4), 11.0, body)
 	DrawKit.disc(c, p + Vector2(0, -6), 7.0, Color("e8c9a0"))
@@ -398,7 +403,7 @@ func _draw_carrier(c: Node2D, cr: Dictionary) -> void:
 		DrawKit.circle_line(c, p + Vector2(0, -2), 28.0, INK, 3.0, 28)
 
 
-func draw_overlay(o: Node2D) -> void:
+func draw_near(o: Node2D) -> void:
 	if pts.is_empty() or run.player == null:
 		return
 	var pp: Vector2 = run.player.position
@@ -413,8 +418,8 @@ func draw_overlay(o: Node2D) -> void:
 		var dir: Vector2 = (target - pp).normalized()
 		var base: Vector2 = pp + dir * 80.0
 		var tri := PackedVector2Array([base + dir * 22.0, base + dir.orthogonal() * 13.0, base - dir.orthogonal() * 13.0])
-		o.draw_colored_polygon(tri, Color(col, 0.9))
-		o.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), INK, 2.5)
+		DrawKit.poly(o, tri, Color(col, 0.9))
+		DrawKit.pline(o, PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), INK, 2.5)
 	if warn > 0.0:   # escort range while a raid is coming
 		DrawKit.circle_line(o, pp, ESCORT_R, Color(UI.GREEN, 0.35), 3.0, 56)
 

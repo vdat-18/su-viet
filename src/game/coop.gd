@@ -482,7 +482,7 @@ func draw_tag(o: Node2D) -> void:
 	_tag(o, f, unit, Loc.t("cp_p2"), RING, p2_down(), rev2)
 	if swing_t > 0.0:
 		var a := swing_dir.angle()
-		o.draw_arc(unit.position, 70.0, a - deg_to_rad(70.0), a + deg_to_rad(70.0), 16, Color(0.7, 0.9, 1.0, swing_t * 4.0), 8.0)
+		DrawKit.arc(o, unit.position, 70.0, a - deg_to_rad(70.0), a + deg_to_rad(70.0), 16, Color(0.7, 0.9, 1.0, swing_t * 4.0), 8.0)
 
 
 func _tag(o: Node2D, f: Font, u: Unit, name: String, col: Color, down: bool, rev: float) -> void:
@@ -493,4 +493,4 @@ func _tag(o: Node2D, f: Font, u: Unit, name: String, col: Color, down: bool, rev
 	if down:
 		DrawKit.circle_line(o, u.position, Logic.REVIVE_RANGE, Color(Pal.pick("ok", Color(0.5, 1.0, 0.6)), 0.5), 3.0, 40)
 		if rev > 0.0:
-			o.draw_arc(u.position, u.radius + 18.0, -PI * 0.5, -PI * 0.5 + TAU * clampf(rev / Logic.REVIVE_TIME, 0.0, 1.0), 32, Pal.pick("ok", Color(0.5, 1.0, 0.6)), 7.0)
+			DrawKit.arc(o, u.position, u.radius + 18.0, -PI * 0.5, -PI * 0.5 + TAU * clampf(rev / Logic.REVIVE_TIME, 0.0, 1.0), 32, Pal.pick("ok", Color(0.5, 1.0, 0.6)), 7.0)

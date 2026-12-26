@@ -8,6 +8,8 @@ extends Control
 ## tp_runs_era {era id: int}. First-play help is remembered with Save.mark_seen("tp_help").
 ## Args: back (scene to return to, default "explore"), era (int, open that era directly), seed (int).
 
+const Platform := preload("res://src/core/platform.gd")
+const Shell := preload("res://src/ui/game_shell.gd")
 const TL := preload("res://src/core/trade_logic.gd")
 
 const C_SEA := Color("9cc4d8")
@@ -151,6 +153,8 @@ var sel := -1                   # chosen destination
 var _body: VBoxContainer
 var _chart: Chart
 var _info: Label
+var _gold: Label
+var _turn: Label
 var _wind_l: Label
 var _hold_l: Label
 var _news: VBoxContainer
@@ -166,12 +170,7 @@ var _result_shown := false
 
 func _ready() -> void:
 	Sfx.music("story")
-	var content := UI.page(self, Loc.t("tp_title"), str(args.get("back", "explore")))
-	_body = VBoxContainer.new()
-	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 10)
-	content.add_child(_body)
+	_body = Shell.open(self, Loc.t("tp_title"), str(args.get("back", "explore")), {"help": _help_steps()})
 	if args.has("era"):
 		open_era(int(args["era"]), int(args.get("seed", -1)))
 	else:
@@ -218,18 +217,6 @@ func _short(e: Dictionary, i: int) -> String:
 	return n.substr(0, k) if k > 0 else n
 
 
-func _scroll_vb(parent: Control) -> VBoxContainer:
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	parent.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	sc.add_child(vb)
-	return vb
-
-
 func _label_text(label: String) -> String:
 	match label:
 		"true": return "[color=#3f6b3a]" + Loc.t("tp_label_true") + "[/color]"
@@ -241,40 +228,70 @@ func _label_text(label: String) -> String:
 
 func _show_home() -> void:
 	_clear()
-	var vb := _scroll_vb(_body)
-	vb.add_child(UI.label(Loc.t("tp_intro"), 22, UI.INK))
 	var n := TL.era_count()
 	var done := 0
+	var first: Button = null
+	var list := _list()
+	var grid := _grid(list)
 	for i in n:
 		if cleared(i):
 			done += 1
-	vb.add_child(UI.label(Loc.t("tp_progress") % [done, n], 20, UI.INDIGO))
-	var first: Button = null
-	for i in n:
 		var e: Dictionary = TL.era(i)
-		var txt: String
+		var txt := Shell.lock_line(Loc.t("tp_era_locked") % (i + 1), i == 0 or unlocked(i - 1))
+		var best: Variant = _map("tp_best").get(_eid(i), null)
 		if unlocked(i):
-			var best: Variant = _map("tp_best").get(_eid(i), null)
-			var tail := (Loc.t("tp_era_best") % int(best)) if best != null else Loc.t("tp_era_new")
-			txt = "%s  (%s, %s)  -  %s" % [Loc.t("tp_era_btn") % [i + 1, Loc.pick(e["name"])], Loc.pick(e["years"]), Loc.t("tp_goal") % int(e["target"]), tail]
-		else:
-			txt = Loc.t("tp_era_locked") % (i + 1)
-		var b := UI.button(txt, func(): open_era(i), Vector2(0, 64))
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.disabled = not unlocked(i)
-		vb.add_child(b)
+			txt = "%s\n(%s)\n%s - %s" % [Loc.t("tp_era_btn") % [i + 1, Loc.pick(e["name"])], Loc.pick(e["years"]), Loc.t("tp_goal") % int(e["target"]),
+				(Loc.t("tp_era_best") % int(best)) if best != null else Loc.t("tp_era_new")]
+		var b := _pick_button(txt, func(): open_era(i), unlocked(i), best == null, cleared(i))
+		grid.add_child(b)
 		if unlocked(i) and (i == n - 1 or not unlocked(i + 1)):
 			first = b
 	var ab := UI.button(Loc.t("tp_assist_on") if assist_on() else Loc.t("tp_assist_off"), func(): _toggle_assist(), Vector2(0, 60))
 	ab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ab.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	vb.add_child(ab)
-	vb.add_child(UI.label(Loc.t("tp_assist_note"), 17, Color(UI.INK, 0.7)))
-	vb.add_child(UI.button(Loc.t("tp_help_btn"), func(): _show_help(false), Vector2(0, 60)))
-	vb.add_child(UI.label(Loc.t("tp_note"), 18, Color(UI.INK, 0.7)))
+	list.add_child(UI.selected(ab, assist_on()))
+	list.add_child(UI.label(Loc.t("tp_assist_note"), UI.T_CAPTION, UI.INK_SOFT))
+	Shell.intro(_body, {"lead": Loc.t("tp_progress") % [done, n], "steps": Shell.steps([Loc.t("tp_intro")]), "extra": _room(list), "wide": true,
+		"note": Loc.t("tp_note"), "seal": "best" if done == n else ""})
 	if first:
 		first.grab_focus()
+
+
+## Room for the focus ring and the lower edge of the buttons inside the card's scroller.
+func _room(c: Control) -> MarginContainer:
+	var m := MarginContainer.new()
+	for side: Array in [["left", 5], ["right", 5], ["top", 5], ["bottom", 8]]:
+		m.add_theme_constant_override("margin_" + str(side[0]), side[1])
+	m.add_child(c)
+	return m
+
+
+func _grid(into: Control) -> GridContainer:
+	var g := GridContainer.new()
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", UI.S3)
+	g.add_theme_constant_override("v_separation", UI.S3)
+	into.add_child(g)
+	return g
+
+
+## One entry of the list: a lock while closed, gold while new, a star once won.
+func _pick_button(text: String, cb: Callable, open: bool, fresh: bool, won: bool) -> Button:
+	var b := UI.button_icon("lock", text, cb, Vector2(280, 76)) if not open else (UI.button_icon("star", text, cb, Vector2(280, 76)) if won
+		else UI.button(text, cb, Vector2(280, 76)))
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.disabled = not open
+	if open and fresh:
+		UI.tone(b, "gold")
+	return b
+
+
+func _list() -> VBoxContainer:
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", UI.S3)
+	list.custom_minimum_size.x = 600  # wide enough for the broad column of the card
+	return list
 
 
 func _toggle_assist() -> void:
@@ -283,16 +300,19 @@ func _toggle_assist() -> void:
 	_show_home()
 
 
+## The help texts carry their own numbers; the card numbers its steps itself.
+func _help_steps() -> Array:
+	var out: Array = []
+	for i in range(1, 6):
+		out.append(Loc.t("tp_help_%d" % i).trim_prefix("%d. " % i))
+	return out
+
+
 func _show_help(to_play: bool) -> void:
 	var was_play := to_play and not s.is_empty() and not _result_shown
 	_clear()
-	var vb := _scroll_vb(_body)
-	vb.add_child(UI.label(Loc.t("tp_help_title"), 28, UI.RED))
-	for k in ["tp_help_1", "tp_help_2", "tp_help_3", "tp_help_4", "tp_help_5"]:
-		vb.add_child(UI.label(Loc.t(k), 20, UI.INK))
-	var cb := UI.primary(UI.button(Loc.t("tp_help_close"), func(): (_build_play() if was_play else _show_home()), Vector2(260, 60)))
-	vb.add_child(cb)
-	cb.grab_focus()
+	Shell.intro(_body, {"lead": Loc.t("tp_help_title"), "steps": _help_steps(), "start_text": Loc.t("tp_help_close"),
+		"start": func(): (_build_play() if was_play else _show_home())})
 
 
 # ---- play ----------------------------------------------------------------------------------------
@@ -329,7 +349,9 @@ func _build_play() -> void:
 	_clear()
 	_in_play = true
 	var e: Dictionary = TL.era(ei)
-	_info = UI.label("", 22, UI.RED, HORIZONTAL_ALIGNMENT_LEFT, false)
+	_gold = Shell.stat(_body, "gold", "coin")
+	_turn = Shell.stat(_body, "turn", "clock")
+	_info = UI.heading("", UI.T_H3)
 	_body.add_child(_info)
 	var row := HBoxContainer.new()
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -354,7 +376,7 @@ func _build_play() -> void:
 	sc.custom_minimum_size = Vector2(380, 0)
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	row.add_child(sc)
+	row.add_child(UI.panel(sc))
 	var side := VBoxContainer.new()
 	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	side.add_theme_constant_override("separation", 8)
@@ -414,7 +436,7 @@ func _build_play() -> void:
 			(b as Button).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			bh.add_child(b)
 		_rows[g] = {"label": lab, "buy1": b1, "buymax": bm, "sell1": s1, "sellall": sa}
-	side.add_child(UI.label(Loc.t("tp_support_note"), 16, Color(UI.INK, 0.7)))
+	side.add_child(UI.label(Loc.t("tp_support_note"), 16, UI.INK_SOFT))
 	side.add_child(UI.label(Loc.t("tp_news"), 22, UI.INDIGO))
 	_news = VBoxContainer.new()
 	_news.add_theme_constant_override("separation", 6)
@@ -422,14 +444,15 @@ func _build_play() -> void:
 	var hb4 := HBoxContainer.new()
 	hb4.add_theme_constant_override("separation", 8)
 	side.add_child(hb4)
-	for pair in [["tp_card_btn", "card"], ["tp_hint_btn", "hint"], ["tp_help_btn2", "help"], ["tp_finish", "finish"]]:
+	for pair in [["tp_card_btn", "card"], ["tp_hint_btn", "hint"], ["tp_finish", "finish"]]:
 		var act: String = pair[1]
 		var b := UI.button(Loc.t(pair[0]), func(): _side_action(act), Vector2(0, 58))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		hb4.add_child(b)
-	side.add_child(UI.label(Loc.t("tp_keys"), 16, Color(UI.INK, 0.7)))
-	side.add_child(UI.label(Loc.t("tp_game_numbers"), 16, Color(UI.INK, 0.7)))
+	if Platform.show_keys():
+		side.add_child(UI.label(Loc.t("tp_keys"), UI.T_MICRO, UI.INK_SOFT))
+	side.add_child(UI.label(Loc.t("tp_game_numbers"), 16, UI.INK_SOFT))
 	_refresh()
 	_chart.grab_focus()
 
@@ -438,7 +461,6 @@ func _side_action(act: String) -> void:
 	match act:
 		"card": _show_card(int(s["at"]) if sel < 0 else sel)
 		"hint": show_hint()
-		"help": _show_help(true)
 		"finish": finish_ui()
 
 
@@ -470,7 +492,12 @@ func _refresh() -> void:
 		return
 	var e: Dictionary = TL.era(ei)
 	var here := int(s["at"])
-	_info.text = "%s  -  %s  -  %s" % [Loc.pick(e["name"]), _month_name(int(s["month"])), Loc.t("tp_turn") % [mini(int(s["turn"]) + 1, int(e["turns"])), int(e["turns"])]]
+	_info.text = "%s  -  %s" % [Loc.pick(e["name"]), _month_name(int(s["month"]))]
+	_turn.text = Loc.t("tp_turn") % [mini(int(s["turn"]) + 1, int(e["turns"])), int(e["turns"])]
+	var had := int(_gold.text) if _gold.text != "" else int(s["gold"])
+	_gold.text = str(int(s["gold"]))
+	if int(s["gold"]) > had:
+		Shell.bump(_gold)
 	var w := TL.wind_of(int(s["month"]))
 	_wind_l.text = Loc.t("tp_wind_steam") if bool(e.get("steam", false)) else Loc.t("tp_wind_" + w)
 	_hold_l.text = Loc.t("tp_hold") % [int(s["gold"]), TL.profit(s), TL.target(s), TL.cargo_count(s), TL.capacity(s), _port_name(e, here)]
@@ -526,9 +553,9 @@ func _rebuild_news() -> void:
 			any = true
 			_news.add_child(UI.rich(_label_text(str(ev["label"])), 17))
 			_news.add_child(UI.label(Loc.pick(ev), 18, UI.INK))
-			_news.add_child(UI.label(Loc.pick(ev["context"]), 16, Color(UI.INK, 0.75)))
+			_news.add_child(UI.label(Loc.pick(ev["context"]), 16, UI.INK_SOFT))
 	if not any:
-		_news.add_child(UI.label(Loc.t("tp_news_none"), 17, Color(UI.INK, 0.7)))
+		_news.add_child(UI.label(Loc.t("tp_news_none"), 17, UI.INK_SOFT))
 
 
 ## Actions return "" on success, else the refusal code (also shown).
@@ -642,7 +669,8 @@ func finish_ui() -> int:
 	var best_d: Dictionary = _map("tp_best").duplicate()
 	var clr_d: Dictionary = _map("tp_cleared").duplicate()
 	var runs_d: Dictionary = _map("tp_runs_era").duplicate()
-	if not best_d.has(id) or int(best_d[id]) < p:
+	var new_best := not best_d.has(id) or int(best_d[id]) < p
+	if new_best:
 		best_d[id] = p
 	if bool(s["won"]):
 		clr_d[id] = true
@@ -652,7 +680,7 @@ func finish_ui() -> int:
 	Save.set_v("tp_runs_era", runs_d)
 	Save.set_v("tp_runs", int(Save.get_v("tp_runs", 0)) + 1)
 	Save.save()
-	_show_result(p)
+	_show_result(p, new_best)
 	return p
 
 
@@ -662,66 +690,46 @@ func _show_card(pi: int) -> void:
 	var e: Dictionary = TL.era(ei)
 	var back_play := not s.is_empty() and not _result_shown
 	_clear()
-	var vb := _scroll_vb(_body)
 	var port: Dictionary = e["ports"][pi]
-	vb.add_child(UI.label(Loc.t("tp_card_title") % _port_name(e, pi), 28, UI.RED))
 	var card: Dictionary = port["card"]
-	vb.add_child(UI.rich(_label_text(str(card["label"])), 20))
-	vb.add_child(UI.label(Loc.pick(card), 21, UI.INK))
-	if Loc.bilingual:
-		vb.add_child(UI.label(Loc.pick(card, Loc.other()), 17, Color(UI.INK, 0.65)))
 	var srcs: Array = card.get("sources", [])
-	vb.add_child(UI.label(Loc.t("tp_sources") % ("; ".join(PackedStringArray(srcs)) if not srcs.is_empty() else Loc.t("tp_no_sources")), 16, Color(UI.INK, 0.7)))
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 10)
-	vb.add_child(hb)
 	var n := (e["ports"] as Array).size()
-	hb.add_child(UI.button("<", func(): _show_card(posmod(pi - 1, n)), Vector2(70, 60)))
-	hb.add_child(UI.button(">", func(): _show_card(posmod(pi + 1, n)), Vector2(70, 60)))
-	var cb := UI.primary(UI.button(Loc.t("tp_card_close"), func(): (_build_play() if back_play else _show_home()), Vector2(240, 60)))
-	hb.add_child(cb)
-	cb.grab_focus()
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", UI.S3)
+	for d: int in [-1, 1]:
+		var b := UI.button("<" if d < 0 else ">", func(): _show_card(posmod(pi + d, n)), Vector2(70, 60))
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		hb.add_child(b)
+	Shell.intro(_body, {"lead": Loc.t("tp_card_title") % _port_name(e, pi), "steps": [_label_text(str(card["label"])) + "\n" + _plain(card)],
+		"note": Loc.t("tp_sources") % ("; ".join(PackedStringArray(srcs)) if not srcs.is_empty() else Loc.t("tp_no_sources")), "extra": hb, "wide": true,
+		"start_text": Loc.t("tp_card_close"), "start": func(): (_build_play() if back_play else _show_home())})
 
 
-func _show_result(p: int) -> void:
+## History text for a line with BBCode; the other language goes under it in bilingual mode.
+func _plain(d: Dictionary) -> String:
+	var out := Loc.pick(d).replace("[", "[lb]")
+	if Loc.bilingual:
+		out += "\n[i]" + Loc.pick(d, Loc.other()).replace("[", "[lb]") + "[/i]"
+	return out
+
+
+func _show_result(p: int, new_best := false) -> void:
 	_result_shown = true
 	_in_play = false
 	_clear()
 	var e: Dictionary = TL.era(ei)
 	var won := bool(s["won"])
-	var vb := _scroll_vb(_body)
 	Sfx.play("win" if won else "lose")
-	vb.add_child(UI.label(Loc.t("tp_result_win") if won else Loc.t("tp_result_lose"), 32, UI.GREEN if won else UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("tp_result_profit") % [p, int(e["target"])], 24, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	var best: Variant = _map("tp_best").get(_eid(ei), p)
-	vb.add_child(UI.label(Loc.t("tp_result_best") % int(best), 19, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("tp_result_lost") % int(s["lost_total"]), 18, Color(UI.INK, 0.8), HORIZONTAL_ALIGNMENT_CENTER))
 	var st: Dictionary = e["story"]
-	var fb := VBoxContainer.new()
-	fb.add_theme_constant_override("separation", 6)
-	fb.add_child(UI.label(Loc.t("tp_story_title"), 22, UI.INDIGO))
-	fb.add_child(UI.rich(_label_text(str(st["label"])), 20))
-	fb.add_child(UI.label(Loc.pick(st), 20, UI.INK))
-	if Loc.bilingual:
-		fb.add_child(UI.label(Loc.pick(st, Loc.other()), 17, Color(UI.INK, 0.65)))
-	fb.add_child(UI.label(Loc.t("tp_sources") % "; ".join(PackedStringArray(st["sources"])), 15, Color(UI.INK, 0.7)))
-	var pn := UI.panel(fb)
-	pn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_child(pn)
-	vb.add_child(UI.label(Loc.t("tp_game_numbers"), 16, Color(UI.INK, 0.7)))
-	var hb := HBoxContainer.new()
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 12)
-	vb.add_child(hb)
-	var focus_btn: Button = null
+	var buttons: Array = [[Loc.t("tp_eras"), func(): _show_home(), "quiet"], [Loc.t("tp_retry"), func(): open_era(ei), ""]]
 	if won and ei + 1 < TL.era_count():
-		var nb := UI.primary(UI.button(Loc.t("tp_next"), func(): open_era(ei + 1), Vector2(220, 60)))
-		hb.add_child(nb)
-		focus_btn = nb
-	var rb := UI.button(Loc.t("tp_retry"), func(): open_era(ei), Vector2(220, 60))
-	hb.add_child(rb)
-	hb.add_child(UI.button(Loc.t("tp_eras"), func(): _show_home(), Vector2(220, 60)))
-	(focus_btn if focus_btn else rb).grab_focus()
+		buttons.append([Loc.t("tp_next"), func(): open_era(ei + 1), "primary"])
+	Shell.finish(_body, {"won": won, "head": Loc.t("tp_result_win") if won else Loc.t("tp_result_lose"), "score": p if p > 0 else -1, "new_best": new_best,
+		"best": Loc.t("tp_result_best") % int(best),
+		"stats": [Loc.t("tp_result_profit") % [p, int(e["target"])], Loc.t("tp_result_lost") % int(s["lost_total"])],
+		"learn_title": Loc.t("tp_story_title"), "learn": [_label_text(str(st["label"])), st],
+		"note": Loc.t("tp_sources") % "; ".join(PackedStringArray(st["sources"])) + "\n" + Loc.t("tp_game_numbers"), "buttons": buttons})
 
 
 func _unhandled_key_input(e: InputEvent) -> void:

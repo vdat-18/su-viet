@@ -8,6 +8,7 @@ extends Control
 ## Keys: arrows move the cursor, 1/2/3 pick a block, Enter / Space place it, Z undoes, R restarts.
 ## Args: back (scene to return to, default "explore"), mode ("n" | "e" | "d"), play (bool: start at once).
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const BL := preload("res://src/core/block_logic.gd")
 
 const TILE_COL := [Color("b5532f"), Color("8f9690"), Color("c9a24a")]
@@ -327,14 +328,11 @@ class Board extends Control:
 		var score := int(s["score"])
 		var open := BL.cards_open(score)
 		var cards: Array = BL.milestones()
-		# text lines
-		draw_string(font, cr.position + Vector2(0, 26), Loc.t("bb_score") % score, HORIZONTAL_ALIGNMENT_LEFT, cr.size.x, 26, Color("2b2b6b"))
-		draw_string(font, cr.position + Vector2(0, 46), Loc.t("bb_best_short") % maxi(best, score), HORIZONTAL_ALIGNMENT_LEFT, cr.size.x, 16, Color(TILE_DARK, 0.8))
-		var pic := Rect2(cr.position.x, cr.position.y + 54.0, cr.size.x, maxf(cr.size.y - 54.0 - 62.0, 50.0))
+		var pic := Rect2(cr.position.x, cr.position.y, cr.size.x, maxf(cr.size.y - 62.0, 50.0))
 		_u = minf(pic.size.x / 100.0, pic.size.y / 60.0)
 		_o = pic.position + (pic.size - Vector2(100, 60) * _u) * 0.5
 		draw_rect(pic, Color("d7ebf2"))
-		_r(0, 48, 100, 60, Color("7aa05a"))
+		draw_rect(Rect2(pic.position.x, _p(0, 48).y, pic.size.x, pic.end.y - _p(0, 48).y), Color("7aa05a"))
 		match open:
 			0:
 				_r(36, 40, 48, 48, TILE_COL[0])
@@ -385,7 +383,6 @@ class Board extends Control:
 		var gt := Loc.t("bb_goal_done") if goal == 0 else Loc.t("bb_goal") % goal
 		draw_string(font, Vector2(cr.position.x, bar.end.y + 16.0), gt, HORIZONTAL_ALIGNMENT_LEFT, cr.size.x, 14, Color(TILE_DARK, 0.85))
 
-	var best := 0
 
 
 var args: Dictionary = {}
@@ -393,6 +390,8 @@ var s: Dictionary = {}
 var mode := "n"
 var _body: VBoxContainer
 var _board: Board
+var _score_lbl: Label
+var _best_lbl: Label
 var _undo_btn: Button
 var _over := false
 var _seed := 0
@@ -406,7 +405,10 @@ func _ready() -> void:
 	mode = str(args["mode"]) if args.has("mode") else str(Save.get_v("bb_mode", "n"))
 	if not ["n", "e", "d"].has(mode):
 		mode = "n"
-	var content := UI.page(self, Loc.t("bb_title"), str(args.get("back", "explore")))
+	var content := Shell.open(self, Loc.t("bb_title"), str(args.get("back", "explore")),
+		{"help": Shell.steps([Loc.t("bb_intro"), Loc.t("bb_intro2")]), "keys": Loc.t("bb_keys")})
+	_score_lbl = Shell.stat(content, "score", "coin")
+	_best_lbl = Shell.stat(content, "best")
 	_body = VBoxContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -501,53 +503,39 @@ func _show_home() -> void:
 	s = {}
 	_clear()
 	_over = false
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(sc)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 10)
-	sc.add_child(vb)
-	vb.add_child(UI.label(Loc.t("bb_intro"), 22, UI.INK))
-	vb.add_child(UI.label(Loc.t("bb_intro2"), 20, Color(UI.INK, 0.85)))
-	vb.add_child(UI.label(Loc.t("bb_mode"), 22, UI.INDIGO))
-	var mrow := VBoxContainer.new()
-	mrow.add_theme_constant_override("separation", 8)
-	vb.add_child(mrow)
-	for m in ["n", "e", "d"]:
-		var md: String = m
-		var sel := mode == md
-		var txt := Loc.t("bb_mode_" + md)
+	var modes := VBoxContainer.new()
+	modes.add_theme_constant_override("separation", UI.S2)
+	modes.add_child(UI.heading(Loc.t("bb_mode"), UI.T_H3, UI.INDIGO))
+	for md: String in ["n", "e", "d"]:
 		var best_txt := (Loc.t("bb_best_daily") % daily_best()) if md == "d" else (Loc.t("bb_best_line") % best_of(md))
-		var mb := UI.button(("[x] " if sel else "[ ] ") + txt + "  (" + best_txt + ")", func(): _set_mode(md), Vector2(0, 60))
+		var mb := UI.button(Loc.t("bb_mode_" + md) + "  (" + best_txt + ")", func(): _set_mode(md), Vector2(0, 60))
 		mb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		mb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		mb.modulate = Color(1.0, 0.88, 0.45) if sel else Color.WHITE
-		mrow.add_child(mb)
-	var play := UI.primary(UI.button(Loc.t("bb_play"), func(): start(mode), Vector2(0, 64)))
-	play.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_child(play)
+		modes.add_child(UI.selected(mb, mode == md))
 	var cards: Array = BL.milestones()
 	var have := owned()
+	var album := VBoxContainer.new()
+	album.add_theme_constant_override("separation", UI.S2)
 	var cnt := 0
 	for c: Dictionary in cards:
-		if have.has(str(c["id"])):
-			cnt += 1
-	vb.add_child(UI.label(Loc.t("bb_cards_h") % [cnt, cards.size()], 22, UI.INDIGO))
-	for c2: Dictionary in cards:
-		var got := have.has(str(c2["id"]))
+		var got := have.has(str(c["id"]))
+		cnt += int(got)
 		var box := VBoxContainer.new()
-		box.add_theme_constant_override("separation", 4)
-		var head := "%s · %s" % [Loc.pick(c2["name"]), Loc.pick(c2["when"])] if got else "? " + Loc.t("bb_card_locked") % int(c2["score"])
-		box.add_child(UI.label(("[v] " if got else "[ ] ") + head, 22, UI.GREEN if got else Color(UI.INK, 0.7)))
+		box.add_theme_constant_override("separation", UI.S1)
 		if got:
-			for f: Dictionary in c2["facts"]:
-				box.add_child(UI.label(Loc.pick(f), 19, UI.INK))
-		vb.add_child(UI.panel(box))
-	vb.add_child(UI.label(Loc.t("bb_keys"), 16, Color(UI.INK, 0.65)))
-	vb.add_child(UI.label(Loc.t("bb_draft"), 16, Color(UI.INK, 0.7)))
-	play.grab_focus()
+			box.add_child(UI.label("%s · %s" % [Loc.pick(c["name"]), Loc.pick(c["when"])], UI.T_BODY, UI.GREEN))
+			for fact: Dictionary in c["facts"]:
+				box.add_child(UI.label(Loc.pick(fact), UI.T_CAPTION, UI.INK))
+			album.add_child(UI.card(box, "gold"))
+		else:
+			box.add_child(UI.label("? " + Loc.t("bb_card_locked") % int(c["score"]), UI.T_CAPTION, UI.INK_SOFT))
+			album.add_child(UI.well(box))
+	var head := UI.heading(Loc.t("bb_cards_h") % [cnt, cards.size()], UI.T_H3, UI.INDIGO)
+	album.add_child(head)
+	album.move_child(head, 0)
+	Shell.intro(_body, {"steps": Shell.steps([Loc.t("bb_intro"), Loc.t("bb_intro2")]), "keys": Loc.t("bb_keys"),
+		"body": album, "extra": modes, "wide": true, "note": Loc.t("bb_draft"), "seal": "best" if cnt == cards.size() else "",
+		"start_text": Loc.t("bb_play"), "start": func(): start(mode)})
 
 
 func _set_mode(m: String) -> void:
@@ -594,7 +582,6 @@ func _new_game() -> void:
 	_over = false
 	_opened_before = 0
 	_board.s = s
-	_board.best = best_of(mode)
 	_board.sel = -1
 	_board.msg = ""
 	_refresh_buttons()
@@ -624,6 +611,10 @@ func _build_play() -> void:
 
 
 func _refresh_buttons() -> void:
+	if not s.is_empty():
+		var sc := int(s["score"])
+		_score_lbl.text = str(sc)
+		_best_lbl.text = Loc.t("bb_best_short") % maxi(best_of(mode), sc)
 	if _undo_btn != null and not s.is_empty():
 		_undo_btn.text = Loc.t("bb_undo") % int(s["undos"])
 		_undo_btn.disabled = not BL.can_undo(s)
@@ -694,6 +685,7 @@ func place(slot: int, r: int, c: int) -> String:
 		_commit()
 		_say(Loc.t("bb_card_new") % Loc.pick((BL.milestones()[now - 1] as Dictionary)["name"]), 2.4)
 	_refresh_buttons()
+	Shell.bump(_score_lbl)
 	_board.queue_redraw()
 	if bool(s["over"]):
 		_finish()
@@ -722,52 +714,21 @@ func _finish() -> void:
 
 
 func _show_result(new_best: bool) -> void:
+	_clear()
 	var sc := int(s["score"])
 	var cards: Array = BL.milestones()
 	var open := BL.cards_open(sc)
-	for ch in _body.get_children():
-		_body.remove_child(ch)
-		ch.queue_free()
-	_board = null
-	_undo_btn = null
-	var scr := ScrollContainer.new()
-	scr.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scr.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body.add_child(scr)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 8)
-	scr.add_child(vb)
-	vb.add_child(UI.label(Loc.t("bb_over"), 34, UI.RED))
-	var star_row := UI.stars(BL.stars(sc), 36.0)
-	star_row.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	vb.add_child(star_row)
-	var line := Loc.t("bb_score_line") % sc + " · " + Loc.t("bb_best_line") % best_of(mode)
-	if new_best:
-		line += " · " + Loc.t("bb_new_best")
-	vb.add_child(UI.label(line, 24, UI.INDIGO))
-	vb.add_child(UI.label(Loc.t("bb_stats") % [int(s["moves"]), int(s["lines"])], 20, Color(UI.INK, 0.85)))
-	vb.add_child(UI.label(Loc.t("bb_cards_h") % [open, cards.size()], 20, UI.INDIGO))
+	var stats: Array = [Loc.t("bb_stats") % [int(s["moves"]), int(s["lines"])], Loc.t("bb_cards_h") % [open, cards.size()]]
+	var learn: Array = []
 	if open == 0:
-		vb.add_child(UI.label(Loc.t("bb_tip"), 20, UI.INK))
-		vb.add_child(UI.label(Loc.t("bb_card_locked") % int((cards[0] as Dictionary)["score"]), 20, UI.INK))
+		stats.append(Loc.t("bb_tip"))
+		stats.append(Loc.t("bb_card_locked") % int((cards[0] as Dictionary)["score"]))
 	else:
-		var learn := VBoxContainer.new()
-		learn.add_theme_constant_override("separation", 6)
-		learn.add_child(UI.label(Loc.t("bb_learned"), 24, UI.RED))
 		var card: Dictionary = cards[open - 1]
-		learn.add_child(UI.label("%s · %s" % [Loc.pick(card["name"]), Loc.pick(card["when"])], 22, UI.INDIGO))
-		for f: Dictionary in card["facts"]:
-			learn.add_child(UI.label(Loc.pick(f), 21, UI.INK))
-		learn.add_child(UI.label(Loc.t("bb_draft"), 15, Color(UI.INK, 0.65)))
-		vb.add_child(UI.panel(learn))
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 10)
-	_body.add_child(hb)
-	var again := UI.primary(UI.button(Loc.t("bb_restart"), restart, Vector2(0, 56)))
-	again.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(again)
-	var ex := UI.button(Loc.t("bb_menu"), _show_home, Vector2(0, 56))
-	ex.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(ex)
-	again.grab_focus()
+		learn.append("%s · %s" % [Loc.pick(card["name"]), Loc.pick(card["when"])])
+		learn.append_array(card["facts"])
+	var stars := BL.stars(sc)
+	Shell.finish(_body, {"won": stars >= 1, "head": Loc.t("bb_over"), "score": sc, "stars": stars, "new_best": new_best,
+		"best": Loc.t("bb_new_best") if new_best else Loc.t("bb_best_line") % best_of(mode), "stats": stats,
+		"learn_title": Loc.t("bb_learned"), "learn": learn, "note": Loc.t("bb_draft"),
+		"buttons": [[Loc.t("bb_menu"), _show_home, "quiet"], [Loc.t("bb_restart"), restart, "primary"]]})

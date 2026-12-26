@@ -2,6 +2,7 @@ extends Control
 ## "Thi Hương" review: 10 questions from episodes the player has reached.
 ## Questions due today (src/core/srs.gd) come first, then other misses; every answer shows an explanation.
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const SRS := preload("res://src/core/srs.gd")
 const Journal := preload("res://src/core/journal.gd")
 const Daily := preload("res://src/ui/daily.gd")
@@ -12,6 +13,8 @@ var _i := 0
 var _right := 0
 var _content: VBoxContainer
 var _status: Label
+var _right_lbl: Label
+var _scope_lbl: Label
 var _scope: Array = []      # episode ids to review; empty = every reached episode
 var _picker: Control
 var _tally: Dictionary = {}  # episode id -> [right, asked]
@@ -22,8 +25,7 @@ const N := 10
 func _ready() -> void:
 	Daily.ensure_strings()
 	Sfx.music("story")
-	_content = UI.page(self, Loc.t("review_title"), str(args.get("back", "menu")))
-	_content.add_child(UI.label(Loc.t("daily_due") % SRS.due_count(), 22, UI.RED))
+	_content = Shell.open(self, Loc.t("review_title"), str(args.get("back", "menu")))
 	_scope = _scope_from_args()
 	if _scope.is_empty() and not _reached_episodes().is_empty():
 		_show_picker()
@@ -45,6 +47,7 @@ func _scope_from_args() -> Array:
 
 func _start() -> void:
 	if _picker != null:
+		_content.remove_child(_picker)
 		_picker.queue_free()
 		_picker = null
 	if not _scope.is_empty():
@@ -54,15 +57,19 @@ func _start() -> void:
 		var txt: String = names[0] if names.size() == 1 else Loc.t("rv2_scope_many") % names.size()
 		if args.has("era_name"):
 			txt = str(args["era_name"])
-		_content.add_child(UI.label(Loc.t("rv2_scope") % txt, 20, UI.INDIGO))
+		_scope_lbl = UI.label(Loc.t("rv2_scope") % txt, 20, UI.INDIGO)
+		_content.add_child(_scope_lbl)
 	_qs = _pick_questions()
-	_status = UI.label("", 22, UI.INDIGO)  # made here, not in _ready: the era picker never shows it (it would leak)
-	_content.add_child(_status)
 	if _qs.is_empty():
-		_status.text = Loc.t("review_empty" if _scope.is_empty() else "rv2_empty_scope")
+		var spec := {"steps": [Loc.t("review_empty" if _scope.is_empty() else "rv2_empty_scope")], "best": Loc.t("daily_due") % SRS.due_count()}
 		if args.get("back", "") == "notebook":
-			_content.add_child(UI.button(Loc.t("rv2_notebook"), func(): Fx.goto("notebook", {}), Vector2(260, 54)))
+			spec["start_text"] = Loc.t("rv2_notebook")
+			spec["start"] = func(): Fx.goto("notebook", {})
+		Shell.intro(_content, spec)
 		return
+	# made here, not in _ready: the era picker has no score to show
+	_status = Shell.stat(_content, "question")
+	_right_lbl = Shell.stat(_content, "right", "star")
 	_next()
 
 
@@ -79,44 +86,33 @@ func _show_picker() -> void:
 			by_key[key] = {"name": Loc.pick(e.get("era", "")), "ids": []}
 			eras.append(by_key[key])
 		by_key[key]["ids"].append(str(e["id"]))
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 12)
-	var pn := UI.panel(vb)
-	var cc := CenterContainer.new()
-	cc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	cc.add_child(pn)
-	_picker = cc
-	_content.add_child(cc)
-	vb.add_child(UI.label(Loc.t("rv2_pick_title"), 30, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("rv2_pick_hint"), 20, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
 	var fl := HFlowContainer.new()
-	fl.alignment = FlowContainer.ALIGNMENT_CENTER
 	fl.add_theme_constant_override("h_separation", 10)
 	fl.add_theme_constant_override("v_separation", 10)
-	fl.custom_minimum_size = Vector2(760, 0)
-	vb.add_child(fl)
-	var group := ButtonGroup.new()
+	fl.custom_minimum_size = Vector2(600, 0)
 	var choice := {"ids": [], "name": ""}
 	var chips: Array = [{"name": Loc.t("rv2_all"), "ids": []}] + eras
+	var buttons: Array[Button] = []
 	for i in chips.size():
 		var c: Dictionary = chips[i]
-		var b := UI.button(str(c["name"]), func(): pass, Vector2(0, 50))
-		b.toggle_mode = true
-		b.button_group = group
-		b.button_pressed = i == 0
+		var b := UI.button(str(c["name"]), func(): pass, Vector2(0, 56))
 		b.pressed.connect(func():
 			choice["ids"] = c["ids"]
-			choice["name"] = c["name"] if not (c["ids"] as Array).is_empty() else "")
+			choice["name"] = c["name"] if not (c["ids"] as Array).is_empty() else ""
+			for o in buttons:
+				UI.selected(o, o == b))
+		buttons.append(b)
 		fl.add_child(b)
-	var go := UI.primary(UI.button(Loc.t("rv2_start"), func():
+	UI.selected(buttons[0])
+	var start := func():
 		_scope = (choice["ids"] as Array).duplicate()
 		if not _scope.is_empty():
 			args = args.duplicate()
 			args["episodes"] = _scope
 			args["era_name"] = choice["name"]
-		_start(), Vector2(260, 56)))
-	go.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	vb.add_child(go)
+		_start()
+	_picker = Shell.intro(_content, {"lead": Loc.t("rv2_pick_title"), "steps": [Loc.t("rv2_pick_hint")],
+		"best": Loc.t("daily_due") % SRS.due_count(), "extra": fl, "start_text": Loc.t("rv2_start"), "start": start}).get_parent()
 
 
 func _reached_episodes() -> Array:
@@ -165,7 +161,8 @@ func _next() -> void:
 	if _i >= _qs.size():
 		_finish()
 		return
-	_status.text = "%s %d/%d   •   %s: %d" % [Loc.t("review_q"), _i + 1, _qs.size(), Loc.t("quiz_right"), _right]
+	_status.text = "%s %d/%d" % [Loc.t("review_q"), _i + 1, _qs.size()]
+	_right_lbl.text = str(_right)
 	var q: Dictionary = _qs[_i]
 	var panel: Control = load("res://src/ui/quiz_panel.gd").new()
 	panel.set("question", q)
@@ -191,17 +188,10 @@ func _finish() -> void:
 	var merit := _right * 2
 	Save.add_merit(merit)
 	Save.save()
-	Sfx.play("win" if _right * 2 >= _qs.size() else "lose")
-	_status.text = ""
-	var pn := UI.panel()
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 12)
-	pn.add_child(vb)
-	vb.add_child(UI.label(Loc.t("review_done") % [_right, _qs.size()], 34, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label("+%d %s" % [merit, Loc.t("hud_merit")], 26, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
+	var won := _right * 2 >= _qs.size()
+	Sfx.play("win" if won else "lose")
 	var msg := "review_great" if _right >= _qs.size() * 0.8 else ("review_ok" if _right >= _qs.size() * 0.5 else "review_try")
-	vb.add_child(UI.label(Loc.t(msg), 22, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("rv2_encourage"), 20, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER))
+	var stats: Array = ["+%d %s" % [merit, Loc.t("hud_merit")], Loc.t(msg), Loc.t("rv2_encourage")]
 	# episodes that need more: under 70% right in this round, weakest first
 	var weak: Array = []
 	for id in _tally:
@@ -210,26 +200,26 @@ func _finish() -> void:
 			weak.append(id)
 	weak.sort_custom(func(a, b): return float(_tally[a][0]) / _tally[a][1] < float(_tally[b][0]) / _tally[b][1])
 	if weak.is_empty():
-		vb.add_child(UI.label(Loc.t("rv2_all_solid"), 20, UI.GREEN, HORIZONTAL_ALIGNMENT_CENTER))
-	else:
-		vb.add_child(UI.label(Loc.t("rv2_need_more"), 20, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-		for id in weak.slice(0, 4):
-			var ttl := Loc.pick(Data.episode(id).get("title", id))
-			vb.add_child(UI.label(Loc.t("rv2_need_row") % [ttl, _tally[id][0], _tally[id][1]], 19, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
-	var hb := HBoxContainer.new()
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 12)
-	vb.add_child(hb)
+		stats.append(Loc.t("rv2_all_solid"))
+	stats.append(Loc.t("daily_due") % SRS.due_count())
+	var more: Array = []
+	for id in weak.slice(0, 4):
+		var ttl := Loc.pick(Data.episode(id).get("title", id))
+		more.append(Loc.t("rv2_need_row") % [ttl, _tally[id][0], _tally[id][1]])
+	var note := ""
+	if _scope_lbl != null:
+		note = _scope_lbl.text
+		_scope_lbl.queue_free()
+		_scope_lbl = null
+	var buttons: Array = [[Loc.t("btn_codex"), func(): Fx.goto("codex", {"back": "menu"}), "quiet"],
+		[Loc.t("rv2_notebook"), func(): Fx.goto("notebook", {}), "quiet"],
+		[Loc.t("review_again"), func(): Fx.goto("review", args), ""]]
 	if not weak.is_empty():
 		var wa := args.duplicate()
 		wa["episodes"] = weak
 		wa.erase("episode")
 		wa.erase("era_name")
-		hb.add_child(UI.primary(UI.button(Loc.t("rv2_retry"), func(): Fx.goto("review", wa), Vector2(240, 54))))
-	hb.add_child(UI.button(Loc.t("review_again"), func(): Fx.goto("review", args), Vector2(220, 54)))
-	hb.add_child(UI.button(Loc.t("rv2_notebook"), func(): Fx.goto("notebook", {}), Vector2(220, 54)))
-	hb.add_child(UI.button(Loc.t("btn_codex"), func(): Fx.goto("codex", {"back": "menu"}), Vector2(180, 54)))
-	var cc := CenterContainer.new()
-	cc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	cc.add_child(pn)
-	_content.add_child(cc)
+		buttons.append([Loc.t("rv2_retry"), func(): Fx.goto("review", wa), "primary"])
+	Shell.finish(_content, {"won": won, "head": Loc.t("review_done") % [_right, _qs.size()],
+		"score": _right, "score_fmt": "%d/" + str(_qs.size()), "seal": "best" if _right == _qs.size() else "done",
+		"stats": stats, "learn_title": Loc.t("rv2_need_more"), "learn": more, "note": note, "buttons": buttons})

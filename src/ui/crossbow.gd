@@ -9,6 +9,7 @@ extends Control
 ## Save keys: crossbow_best {easy, normal: best score}, crossbow_stars {easy, normal: best stars}, crossbow_runs,
 ## crossbow_wins, crossbow_mode ("easy" | "normal"). Args: back (scene to return to, default "explore").
 
+const Shell := preload("res://src/ui/game_shell.gd")
 const CB := preload("res://src/core/crossbow_logic.gd")
 const SafeArea := preload("res://src/core/safe_area.gd")
 const Haptics := preload("res://src/core/haptics.gd")
@@ -212,17 +213,17 @@ class Field extends Control:
 		# HUD (screen space, not shaken)
 		var pad := 12.0
 		var hx := pad
-		draw_rect(Rect2(Vector2(hx, pad), Vector2(300, 108)), C_PLATE)
-		draw_rect(Rect2(Vector2(hx, pad), Vector2(300, 108)), Color("d9a12b"), false, 2.0)
+		draw_rect(Rect2(Vector2(hx, pad), Vector2(344, 108)), C_PLATE)
+		draw_rect(Rect2(Vector2(hx, pad), Vector2(344, 108)), Color("d9a12b"), false, 2.0)
 		_txt(font, s_wave, Vector2(hx + 14, pad + 30), 24, Color("f4e6c8"))
-		_txt(font, s_score, Vector2(hx + 150, pad + 30), 24, Color("f4e6c8"))
+		_txt(font, s_score, Vector2(hx + 14, pad + 30), 24, Color("f4e6c8"), false, HORIZONTAL_ALIGNMENT_RIGHT, 316.0)
 		var ratio := clampf(float(g.wall_hp) / maxf(float(g.wall_max), 1.0), 0.0, 1.0)
-		draw_rect(Rect2(Vector2(hx + 14, pad + 42), Vector2(272, 22)), Color(1, 1, 1, 0.18))
+		draw_rect(Rect2(Vector2(hx + 14, pad + 42), Vector2(316, 22)), Color(1, 1, 1, 0.18))
 		var wc := Color("5fae5a") if ratio > 0.5 else (Color("e0a82e") if ratio > 0.25 else Color("e0583a"))
-		draw_rect(Rect2(Vector2(hx + 14, pad + 42), Vector2(272.0 * ratio, 22)), wc)
-		draw_rect(Rect2(Vector2(hx + 14, pad + 42), Vector2(272, 22)), Color("f4e6c8"), false, 2.0)
+		draw_rect(Rect2(Vector2(hx + 14, pad + 42), Vector2(316.0 * ratio, 22)), wc)
+		draw_rect(Rect2(Vector2(hx + 14, pad + 42), Vector2(316, 22)), Color("f4e6c8"), false, 2.0)
 		_txt(font, s_wall, Vector2(hx + 14, pad + 90), 22, Color("f4e6c8"))
-		_txt(font, s_ready if rdy else s_string, Vector2(hx + 150, pad + 90), 20, Color("e8c24a") if rdy else Color("f4e6c8"))
+		_txt(font, s_ready if rdy else s_string, Vector2(hx + 14, pad + 90), 20, Color("e8c24a") if rdy else Color("f4e6c8"), false, HORIZONTAL_ALIGNMENT_RIGHT, 316.0)
 		# banner and hint
 		if g.phase == "banner":
 			var cx := size.x * 0.5
@@ -330,6 +331,7 @@ var _up_buttons: Array[Button] = []
 var _best_new := false
 var _mode_btns: Array[Button] = []
 var _mode_desc: Label = null
+var _mode_best: Label = null
 
 
 func _ready() -> void:
@@ -364,75 +366,51 @@ func _show_home() -> void:
 	_state = "home"
 	g = null
 	Sfx.music("story")
-	var content := UI.page(self, Loc.t("cb_title"), _back())
+	var rules: Array = []
+	for i in 3:
+		rules.append(Loc.t("cb_rule%d" % (i + 1)).trim_prefix("%d. " % (i + 1)))   # the coins carry the numbers
+	var content := Shell.open(self, Loc.t("cb_title"), _back(), {"help": rules, "keys": Loc.t("cb_keys")})
 	var last: Variant = Save.get_v("crossbow_mode", "")
 	if str(last) == "easy" or str(last) == "normal":
 		easy = str(last) == "easy"
 	else:
 		easy = true   # a first game starts on easy
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	content.add_child(sc)
-	var row := HBoxContainer.new()
-	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_theme_constant_override("separation", 22)
-	sc.add_child(row)
-	var left := VBoxContainer.new()
-	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	left.add_theme_constant_override("separation", 10)
-	row.add_child(left)
-	left.add_child(UI.label(Loc.t("cb_intro"), 22, UI.INK))
-	var rules := VBoxContainer.new()
-	rules.add_theme_constant_override("separation", 6)
-	for k in ["cb_rule1", "cb_rule2", "cb_rule3"]:
-		rules.add_child(UI.label(Loc.t(k), 20, UI.INK))
-	left.add_child(UI.panel(rules))
-	left.add_child(UI.label(Loc.t("cb_keys"), 17, Color(UI.INK, 0.75)))
-	var right := VBoxContainer.new()
-	right.custom_minimum_size = Vector2(380, 0)
-	right.add_theme_constant_override("separation", 10)
-	row.add_child(right)
-	right.add_child(UI.label(Loc.t("cb_mode"), 22, UI.INDIGO))
-	_mode_desc = UI.label("", 19, UI.INK)
+	var pick := VBoxContainer.new()
+	pick.add_theme_constant_override("separation", UI.S3)
+	pick.add_child(UI.heading(Loc.t("cb_mode"), UI.T_H3, UI.INDIGO))
 	_mode_btns.clear()
 	var mb := HBoxContainer.new()
-	mb.add_theme_constant_override("separation", 10)
+	mb.add_theme_constant_override("separation", UI.S3)
+	pick.add_child(mb)
 	for m in [true, false]:
 		var want: bool = m
-		var b := UI.button("", func(): _set_mode(want), Vector2(0, 60))
+		var b := UI.button(Loc.t("cb_mode_easy" if want else "cb_mode_normal"), func(): _set_mode(want), Vector2(0, 60))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		mb.add_child(b)
 		_mode_btns.append(b)
-	right.add_child(mb)
-	right.add_child(_mode_desc)
+	_mode_desc = UI.label("", UI.T_CAPTION, UI.INK)
+	pick.add_child(_mode_desc)
+	_mode_best = UI.label("", UI.T_CAPTION, UI.INDIGO)
+	pick.add_child(_mode_best)
 	_set_mode(easy)
-	var best: Dictionary = _map("crossbow_best")
-	var stars: Dictionary = _map("crossbow_stars")
-	if best.is_empty():
-		right.add_child(UI.label(Loc.t("cb_best_none"), 20, UI.INDIGO))
-	else:
-		for m in ["easy", "normal"]:
-			if best.has(m):
-				right.add_child(UI.label("%s: %s" % [Loc.t("cb_mode_" + m), Loc.t("cb_best") % [int(best[m]), int(stars.get(m, 0))]], 20, UI.INDIGO))
-	var go := UI.primary(UI.button(Loc.t("cb_start"), func(): start_game(int(Time.get_ticks_usec() % 1000000007), easy), Vector2(0, 72)))
-	go.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	right.add_child(go)
-	right.add_child(UI.label(Loc.t("cb_fiction"), 17, Color(UI.INK, 0.75)))
-	right.add_child(UI.label(Loc.t("cb_draft"), 17, Color(UI.INK, 0.75)))
-	go.grab_focus()
+	var top := 0
+	for v: Variant in _map("crossbow_stars").values():
+		top = maxi(top, int(v))
+	Shell.intro(content, {"steps": [Loc.t("cb_intro")] + rules, "keys": Loc.t("cb_keys"), "extra": pick, "wide": true,
+		"seal": Shell.tier(top > 0, false, top, 3), "note": Loc.t("cb_fiction") + " " + Loc.t("cb_draft"), "start_text": Loc.t("cb_start"),
+		"start": func(): start_game(int(Time.get_ticks_usec() % 1000000007), easy)})
 
 
 func _set_mode(is_easy: bool) -> void:
 	easy = is_easy
 	if _mode_btns.size() < 2:
 		return
-	var names := [Loc.t("cb_mode_easy"), Loc.t("cb_mode_normal")]
 	for i in 2:
-		var on: bool = (i == 0) == easy
-		_mode_btns[i].text = names[i] + ("  " + Loc.t("cb_picked") if on else "")
-		_mode_btns[i].modulate = Color(1.0, 0.85, 0.35) if on else Color.WHITE
+		UI.selected(_mode_btns[i], (i == 0) == easy)
 	_mode_desc.text = Loc.t("cb_mode_easy_d") if easy else Loc.t("cb_mode_normal_d")
+	var best := _map("crossbow_best")
+	var key := "easy" if easy else "normal"
+	_mode_best.text = Loc.t("cb_best") % [int(best[key]), int(_map("crossbow_stars").get(key, 0))] if best.has(key) else Loc.t("cb_best_none")
 
 
 # ---- play ----------------------------------------------------------------------------------------
@@ -626,7 +604,7 @@ func _pause() -> void:
 	_field.aiming = false
 	var vb := _overlay(false)
 	vb.add_child(UI.label(Loc.t("cb_paused"), 34, UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("cb_keys"), 18, Color(UI.INK, 0.8), HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("cb_keys"), 18, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER))
 	var res := UI.primary(UI.button(Loc.t("cb_resume"), _resume, Vector2(0, 64)))
 	vb.add_child(res)
 	vb.add_child(UI.button(Loc.t("cb_restart"), restart, Vector2(0, 60)))
@@ -659,8 +637,8 @@ func _close_overlay() -> void:
 	_up_buttons.clear()
 
 
-## Dim the field and return the VBox of a centred panel. Leaves the top bar (pause / restart / exit) free.
-func _overlay(wide: bool) -> VBoxContainer:
+## Dim the field and return the room under the top bar (pause / restart / exit stay free).
+func _overlay_room() -> MarginContainer:
 	_close_overlay()
 	var dim := ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.5)
@@ -675,6 +653,12 @@ func _overlay(wide: bool) -> VBoxContainer:
 	m.add_theme_constant_override("margin_left", 24)
 	m.add_theme_constant_override("margin_right", 24)
 	_over.add_child(m)
+	return m
+
+
+## A centred panel over the dimmed field; returns its VBox.
+func _overlay(wide: bool) -> VBoxContainer:
+	var m := _overlay_room()
 	var c := CenterContainer.new()
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	m.add_child(c)
@@ -711,7 +695,7 @@ func _show_upgrade() -> void:
 		row.add_child(b)
 		_up_buttons.append(b)
 		i += 1
-	vb.add_child(UI.label(Loc.t("cb_up_now") % [g.volley, g.pierce, g.cd_len, g.wall_hp, g.wall_max], 18, Color(UI.INK, 0.8), HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(UI.label(Loc.t("cb_up_now") % [g.volley, g.pierce, g.cd_len, g.wall_hp, g.wall_max], 18, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER))
 	if not _up_buttons.is_empty():
 		_up_buttons[0].grab_focus()
 
@@ -760,47 +744,26 @@ func _finish() -> void:
 	_labels()
 	_field.queue_redraw()
 	Sfx.play("win" if res["won"] else "lose")
-	var vb := _overlay(true)
-	vb.add_child(UI.label(Loc.t("cb_win") if res["won"] else Loc.t("cb_lose"), 36, UI.GREEN if res["won"] else UI.RED, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(UI.label(Loc.t("cb_win_sub") if res["won"] else Loc.t("cb_lose_sub") % int(res["wave"]), 20, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
-	var sr := HBoxContainer.new()
-	sr.alignment = BoxContainer.ALIGNMENT_CENTER
-	sr.add_theme_constant_override("separation", 14)
-	sr.add_child(UI.stars(int(res["stars"]), 34.0))
-	sr.add_child(UI.label(Loc.t("cb_stars") % int(res["stars"]), 22, UI.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER, false))
-	sr.add_child(UI.label(Loc.t("cb_result_score") % int(res["score"]) + ("  " + Loc.t("cb_new_best") if _best_new else ""), 24, UI.INDIGO, HORIZONTAL_ALIGNMENT_CENTER, false))
-	vb.add_child(sr)
+	var won := bool(res["won"])
 	var acc := roundi(100.0 * float(res["hits"]) / maxf(float(res["arrows"]), 1.0))
-	vb.add_child(UI.label(Loc.t("cb_stats") % [int(res["kills"]), int(res["heads"]), acc, int(res["wall"]), int(res["wall_max"])], 17, Color(UI.INK, 0.8), HORIZONTAL_ALIGNMENT_CENTER))
-	var sv := ScrollContainer.new()
-	sv.custom_minimum_size = Vector2(0, 190)
-	sv.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sv.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	vb.add_child(sv)
-	var fb := VBoxContainer.new()
-	fb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	fb.add_theme_constant_override("separation", 8)
-	sv.add_child(fb)
-	fb.add_child(UI.label(Loc.t("cb_learned"), 22, UI.INDIGO))
-	for f: Dictionary in _facts_for(bool(res["won"])):
-		var card := VBoxContainer.new()
-		card.add_theme_constant_override("separation", 4)
-		card.add_child(UI.label(Loc.t("cb_kind_" + str(f["kind"])), 19, UI.INDIGO if str(f["kind"]) == "legend" else UI.GREEN))
-		card.add_child(UI.label(Loc.pick(f), 20, UI.INK))
-		if Loc.bilingual:
-			card.add_child(UI.label(Loc.pick(f, Loc.other()), 16, Color(UI.INK, 0.65)))
-		card.add_child(UI.label(Loc.t("cb_sources") % str(f.get("source", "")), 14, Color(UI.INK, 0.65)))
-		fb.add_child(UI.panel(card))
-	fb.add_child(UI.label(Loc.t("cb_draft"), 15, Color(UI.INK, 0.65)))
-	var hb := HBoxContainer.new()
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 12)
-	vb.add_child(hb)
-	var again := UI.primary(UI.button(Loc.t("cb_restart"), restart, Vector2(220, 64)))
-	hb.add_child(again)
-	hb.add_child(UI.button(Loc.t("cb_menu"), func(): _show_home(), Vector2(220, 64)))
-	hb.add_child(UI.button(Loc.t("cb_quit"), _quit, Vector2(180, 64)))
-	again.grab_focus()
+	var best_line := Loc.t("cb_new_best") if _best_new else ""
+	if not _best_new and _map("crossbow_best").has(key):
+		best_line = Loc.t("cb_best") % [int(_map("crossbow_best")[key]), int(_map("crossbow_stars").get(key, 0))]
+	Shell.finish(_overlay_room(), {"won": won, "head": Loc.t("cb_win") if won else Loc.t("cb_lose"),
+		"score": int(res["score"]), "stars": int(res["stars"]), "new_best": _best_new, "best": best_line,
+		"stats": [Loc.t("cb_win_sub") if won else Loc.t("cb_lose_sub") % int(res["wave"]),
+			Loc.t("cb_stats") % [int(res["kills"]), int(res["heads"]), acc, int(res["wall"]), int(res["wall_max"])]],
+		"learn_title": Loc.t("cb_learned"), "learn": _facts_for(won).map(_fact_text), "note": Loc.t("cb_draft"),
+		"buttons": [[Loc.t("cb_quit"), _quit, "quiet"], [Loc.t("cb_menu"), _show_home, ""], [Loc.t("cb_restart"), restart, "primary", "Again"]]})
+
+
+## One fact for the end card: its truth label, the text, and the source in small type.
+func _fact_text(f: Dictionary) -> String:
+	var ink := UI.INDIGO if str(f["kind"]) == "legend" else UI.GREEN
+	var out := "[color=#%s]%s[/color]\n%s" % [ink.to_html(false), Loc.t("cb_kind_" + str(f["kind"])), Loc.pick(f).replace("[", "[lb]")]
+	if Loc.bilingual:
+		out += "\n" + Loc.pick(f, Loc.other()).replace("[", "[lb]")
+	return out + "\n[i]" + Loc.t("cb_sources") % str(f.get("source", "")) + "[/i]"
 
 
 ## Two cards: one archaeological fact picked with the seed, then a legend (or the disputed history note).

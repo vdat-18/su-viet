@@ -422,7 +422,7 @@ func _build_card() -> void:
 	var fate := str(cfg.get("fate", ""))
 	_card = VBoxContainer.new()
 	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_card.position = Vector2(run.W * 0.5 - 500.0, 24.0)
+	_card.position = Vector2(run.VW * 0.5 - 500.0, 24.0)
 	_card.custom_minimum_size = Vector2(1000, 0)
 	for row: Array in [[Loc.t("bm_" + fate), 44, UI.GOLD], [Loc.t(str(cfg.get("sub", ""))), 30, UI.PAPER], [Loc.t("bm_skip"), UI.fs(22), UI.PAPER]]:
 		var l := UI.label(row[0], row[1], row[2], HORIZONTAL_ALIGNMENT_CENTER)
@@ -435,7 +435,7 @@ func _build_card() -> void:
 	run.ui.add_child(_card)
 	var title_w := UI.title_font().get_string_size(Loc.t("bm_" + fate), HORIZONTAL_ALIGNMENT_LEFT, -1, 44).x
 	var sub_w := UI.title_font().get_string_size(Loc.t(str(cfg.get("sub", ""))), HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x
-	_seal_x = minf(run.W * 0.5 + minf(maxf(title_w, sub_w), 1000.0) * 0.5 + 24.0, run.W - SEAL_SIZE - 16.0)
+	_seal_x = minf(run.VW * 0.5 + minf(maxf(title_w, sub_w), 1000.0) * 0.5 + 24.0, run.VW - SEAL_SIZE - 16.0)
 
 
 ## The same stamp that closes a wave, right of the fate.

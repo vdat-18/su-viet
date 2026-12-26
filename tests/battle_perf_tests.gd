@@ -18,7 +18,7 @@ func _initialize() -> void:
 	_save.path = "user://_battle_perf_tests_save.json"
 	_save.d = _save._defaults()
 	for t in [test_los_cache, test_unit_redraw_gating, test_coop_downed_corpse_does_not_soak_shots, test_coop_difficulty_rescales_p2,
-			test_separation_pushes_apart, test_free_leaves_no_orphan]:
+			test_separation_pushes_apart, test_marks_and_bars_clear, test_warnings_every_frame, test_map_memo_is_exact, test_free_leaves_no_orphan]:
 		var errs: Array = []
 		await t.call(errs)
 		for m in errs:
@@ -105,6 +105,106 @@ func test_unit_redraw_gating(errs: Array) -> void:
 		errs.append("a heading change did not redraw")
 	for u in [still, walker, hurt]:
 		u.queue_free()
+
+
+## The sprite and the bar are canvas items of their own: whatever was drawn over them must still go away.
+func test_marks_and_bars_clear(errs: Array) -> void:
+	var layer := Node2D.new()
+	root.add_child(layer)
+	for plain: bool in [true, false]:
+		var u = load("res://src/game/unit.gd").new()
+		if plain:
+			u.tex = root.get_node("Fx").tex("spr_enemy_small")
+		u.bars = layer
+		root.add_child(u)
+		var last := {"ring": false, "wind": false}
+		u.draw.connect(func():
+			last["ring"] = u.stuck_t > 0.0
+			last["wind"] = u.wind_t > 0.0)
+		await _frames(4)
+		for what: String in ["stuck_t", "wind_t"]:
+			u.set(what, 1.0)
+			await _frames(4)
+			_eq(errs, last["ring"] or last["wind"], true, "%s is drawn (sprite %s)" % [what, plain])
+			u.set(what, 0.0)
+			await _frames(3)
+			_eq(errs, last["ring"] or last["wind"], false, "%s is wiped when it ends (sprite %s)" % [what, plain])
+		u.hp = u.max_hp * 0.5
+		await _frames(2)
+		_eq(errs, u._bar_on, true, "a hurt unit has a bar")
+		u.visible = false
+		await _frames(2)
+		_eq(errs, u._bar_on, false, "a hidden unit has none")
+		u.visible = true
+		u.hp = u.max_hp
+		await _frames(2)
+		_eq(errs, u._bar_on, false, "a healed unit has none")
+		u.queue_free()
+	layer.queue_free()
+
+
+## Warnings and hit marks are drawn in every frame, under low effects too.
+func test_warnings_every_frame(errs: Array) -> void:
+	var save: Node = root.get_node("Save")
+	for low: bool in [false, true]:
+		save.set_v("low_fx", low)
+		var r: Node = await _make_run(false)
+		_count_draws(r.overlay)
+		r._spawn(r.KINDS.keys()[0], Vector2(700, 360))
+		var e = r.enemies[-1]
+		e.charge_dir = Vector2.RIGHT
+		e.charge_t = 1.4
+		var from: int = _draws[r.overlay]
+		for i in 10:
+			e.charge_t = 1.4
+			r._redraw_overlay(1.0 / 60.0)
+			await process_frame
+		var got: int = int(_draws[r.overlay]) - from
+		if got < 9:
+			errs.append("low_fx %s: the warning lane was drawn %d times in 10 frames" % [low, got])
+		e.charge_t = 0.0
+		r.hitfx.update(10.0)
+		for i in 3:
+			r._redraw_overlay(1.0 / 60.0)
+			await process_frame
+		_eq(errs, r._ov_was, false, "nothing left to warn of")
+		r.queue_free()
+		await _frames(2)
+	save.set_v("low_fx", false)
+
+
+## A replay takes the map from the first visit: the same grids, and none of another map or of a changed one.
+func test_map_memo_is_exact(errs: Array) -> void:
+	var T: GDScript = load("res://src/game/terrain.gd")
+	var world := Vector2(2240, 1260)
+	var grids := ["g_speed", "g_cover", "g_hidden", "nav_block"]
+	var checked := 0
+	for ep: Dictionary in root.get_node("Data").episodes:
+		T._memo.clear()
+		var fresh = T.new()
+		root.add_child(fresh)
+		fresh.setup(null, ep, world)
+		if fresh.solids.is_empty():
+			fresh.free()
+			continue
+		checked += 1
+		var again = T.new()
+		root.add_child(again)
+		again.setup(null, ep, world)
+		for g: String in grids:
+			_eq(errs, again.get(g) == fresh.get(g) and not fresh.get(g).is_empty(), true, "%s: %s on a replay" % [ep["id"], g])
+		again.solids.remove_at(0)   # what a rule may do to its map
+		again.g_speed = PackedFloat32Array()
+		again._bake()
+		again._build_nav()
+		var warm: Array = grids.map(func(g): return again.get(g))
+		T._memo.clear()
+		again._bake()
+		again._build_nav()
+		_eq(errs, warm == grids.map(func(g): return again.get(g)), true, "%s: a changed map is worked out again" % ep["id"])
+		fresh.free()
+		again.free()
+	_eq(errs, checked > 5, true, "maps with walls were compared")
 
 
 func _make_run(coop_on: bool) -> Node:
