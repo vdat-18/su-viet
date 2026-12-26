@@ -515,7 +515,7 @@ func _select(ep: Dictionary) -> void:
 		if first:  # Enter or gamepad A starts the lesson straight away
 			play.grab_focus()
 		if learn:
-			btns.add_child(UI.button(Loc.t("btn_skip_story"), func(): Fx.goto("run", {"episode": ep["id"]}), Vector2(150, 56)))
+			btns.add_child(UI.button(Loc.t("btn_skip_story"), func(): LEARN.battle(str(ep["id"]), args), Vector2(150, 56)))
 		else:  # Play goes straight to battle; the story stays one quiet button away
 			var to := LEARN.story_route(str(ep["id"]))
 			var hear := UI.quiet(UI.button(Loc.t("learn_hear"), func(): Fx.goto(to[0], to[1]), Vector2(150, 56)))

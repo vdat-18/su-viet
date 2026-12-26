@@ -198,7 +198,7 @@ func show_item(id: String) -> void:
 			var ep: Dictionary = Data.episode_by_id.get(str(e), {})
 			if ep.is_empty():
 				continue
-			var b := UI.button(Loc.pick(ep.get("title", str(e))), func(): Fx.goto("story", {"episode": str(e), "beats": "intro", "then": "run"}), Vector2(0, 56))
+			var b := UI.button(Loc.pick(ep.get("title", str(e))), func(): load("res://src/core/learn.gd").start(str(e)), Vector2(0, 56))
 			b.name = "Lesson_" + str(e)
 			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			v.add_child(b)

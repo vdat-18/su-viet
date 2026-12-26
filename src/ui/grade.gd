@@ -117,4 +117,4 @@ func _title(id: String) -> String:
 
 
 func _play(id: String) -> void:
-	Fx.goto("story", {"episode": id, "beats": "intro", "then": "run"})
+	load("res://src/core/learn.gd").start(id)

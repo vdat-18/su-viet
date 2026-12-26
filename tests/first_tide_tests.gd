@@ -16,6 +16,7 @@ var _fx: Node
 
 class Router extends Node:
 	var went: Array = []
+	var _busy := false
 	func goto(scene: String, a: Dictionary) -> void:
 		went.append([scene, a])
 
@@ -32,7 +33,7 @@ func _initialize() -> void:
 	var saved_lang: String = _loc.lang
 	_save.path = "user://_first_tide_tests_save.json"
 	var tests: Array[Callable] = [test_strings, test_shooter_sees_every_beat, test_nobody_plays, test_hostile_players,
-		test_rammed, test_only_caught_when_low, test_no_way_through, test_ram_grace, test_finger_is_no_mouse, test_skip_anywhere, test_then_args, test_keys, test_mouse_and_pad,
+		test_rammed, test_only_caught_when_low, test_no_way_through, test_ram_grace, test_finger_is_no_mouse, test_skip_anywhere, test_skip_too_early, test_pauses, test_then_args, test_keys, test_mouse_and_pad,
 		test_touch, test_few_words, test_fits, test_reduced_motion, test_page, test_resize, test_step_is_cheap]
 	for c in tests:
 		_save.d = _save._defaults()
@@ -346,6 +347,34 @@ func test_skip_anywhere() -> Array:
 		r.free()
 		_fx.main = null
 	return e
+
+
+## Esc while the screen change still runs: main drops that change, so the press must not use up the exit.
+func test_skip_too_early() -> Array:
+	var e: Array = []
+	var r := Router.new()
+	_fx.main = r
+	var s := await _open()
+	r._busy = true
+	s.leave()
+	if s._left or not r.went.is_empty() or (_save.d["seen"] as Array).has("first_tide"):
+		e.append("left during the screen change")
+	r._busy = false
+	s.leave()
+	if r.went.size() != 1:
+		e.append("the next press does not leave: %s" % [r.went])
+	_close(s)
+	r.free()
+	_fx.main = null
+	return e
+
+
+## The play-time reminder pauses the tree; main itself never pauses.
+func test_pauses() -> Array:
+	var s := await _open()
+	var ok: bool = s.process_mode == Node.PROCESS_MODE_PAUSABLE
+	_close(s)
+	return [] if ok else ["keeps running under the play-time reminder"]
 
 
 func test_then_args() -> Array:

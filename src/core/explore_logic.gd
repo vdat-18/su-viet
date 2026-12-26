@@ -44,7 +44,7 @@ const MAIN_TONES := {
 
 ## Scene routes that are deliberately NOT a button in the hub (reason in the comment).
 const EXCLUDED := {
-	"menu": "main menu", "explore": "this hub", "story": "opened from the episode list", "run": "the run itself, started from the menu",
+	"menu": "main menu", "explore": "this hub", "story": "opened from the episode list", "run": "the run itself, started from the menu", "first_tide": "opens once before the Bach Dang 938 battle",
 	"results": "end-of-run screen", "settings": "opened from the menu", "shop": "opened from the menu", "parent": "parent area, behind a gate",
 	"transfer": "save transfer, inside settings", "wardrobe": "opened from the home strip", "profiles": "opened from the menu",
 	"worksheet": "teacher area", "exam": "teacher area", "lesson": "a lesson opened from a grade", "playtest": "developer tool",

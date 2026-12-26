@@ -718,7 +718,7 @@ func _skip_story() -> void:
 		Fx.main.toast(Loc.t("story_skip_note"), UI.INDIGO)
 	Sfx.stop_voice()
 	var id := _ep_id if str(args.get("then", "")) == "run" else next_id
-	Fx.goto("run", {"episode": id})
+	load("res://src/core/learn.gd").battle(id)
 
 
 func _finish() -> void:
@@ -730,7 +730,7 @@ func _finish() -> void:
 		"results":
 			Fx.goto("results", args.get("results", {}))
 		"play_next":  # after the prologue: straight into the first unfinished episode
-			Fx.goto("story", {"episode": str(Data.next_episode()["id"]), "beats": "intro", "then": "run"})
+			load("res://src/core/learn.gd").start(str(Data.next_episode()["id"]))
 		"watch":  # story-only mode: intro, then outro, no battle
 			Fx.goto("story", {"episode": _ep_id, "beats": "outro", "then": "watched"})
 		"watched":

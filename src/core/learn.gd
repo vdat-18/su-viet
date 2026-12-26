@@ -89,10 +89,19 @@ static func story_route(ep_id: String) -> Array:
 static func start(ep_id: String, args: Dictionary = {}) -> void:
 	if not on(args):
 		unlock_beats(ep_id, "intro")
-	var to := route(ep_id, args)
+	_go(with_tide(ep_id, route(ep_id, args), args))
+
+
+## Straight to the battle, the story skipped.
+static func battle(ep_id: String, args: Dictionary = {}) -> void:
+	_go(with_tide(ep_id, ["run", {"episode": ep_id}], args))
+
+
+## The First Tide opens Bach Dang 938 once, never in a class.
+static func with_tide(ep_id: String, to: Array, args: Dictionary = {}) -> Array:
 	if ep_id == "ep11_bachdang938" and not locked(args) and not (Save.d["seen"] as Array).has("first_tide"):
-		to = ["first_tide", {"then": to[0], "then_args": to[1]}]
-	_go(to)
+		return ["first_tide", {"then": to[0], "then_args": to[1]}]
+	return to
 
 
 ## The big Play button: the next episode. In learn mode the prologue comes once before it; just play leaves it

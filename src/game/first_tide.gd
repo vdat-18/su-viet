@@ -138,6 +138,7 @@ var _ship_tex: Texture2D
 
 func _ready() -> void:
 	UI.full(self)
+	process_mode = Node.PROCESS_MODE_PAUSABLE  # main keeps running when paused; the play-time reminder must stop this
 	clip_contents = true
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_calm = Access.reduce_motion()
@@ -1185,7 +1186,7 @@ func _open_page() -> void:
 	page = sheet
 	if not _calm:
 		UI.enter(sheet, "rise")
-	get_tree().create_timer(0.7).timeout.connect(_ready_to_go)
+	get_tree().create_timer(0.7, false).timeout.connect(_ready_to_go)
 
 
 func _ready_to_go() -> void:
@@ -1201,6 +1202,8 @@ func _next_scene() -> String:
 ## Skip and the button of the page end here.
 func leave() -> void:
 	if _left:
+		return
+	if Fx.main != null and Fx.main.get("_busy") == true:  # still coming in: main would drop the change and we would be stuck
 		return
 	_left = true
 	if Save.mark_seen(SEEN):

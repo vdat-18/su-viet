@@ -329,7 +329,7 @@ func _add_use(u: Dictionary) -> void:
 	var ep: Dictionary = Data.episode(ep_id)
 	if not ep.is_empty():
 		if Data.is_unlocked(ep):
-			row.add_child(UI.button(Loc.t("tc_open_ep"), func(): Fx.goto("story", {"episode": ep_id, "beats": "intro", "then": "run"}), Vector2(240, 56)))
+			row.add_child(UI.button(Loc.t("tc_open_ep"), func(): load("res://src/core/learn.gd").start(ep_id), Vector2(240, 56)))
 		else:
 			row.add_child(_wrapped(Loc.t("tc_locked"), 17, UI.INK_SOFT))
 

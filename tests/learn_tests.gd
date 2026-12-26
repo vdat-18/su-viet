@@ -121,6 +121,16 @@ func t_routes() -> void:
 	L.play_next()
 	_eq((_save.d["seen"] as Array).has("prologue"), true, "learn plays the prologue once")
 	_eq(L.finish_route({"episode": "e", "win": false})[0], "results", "a loss")
+	var bd := "ep11_bachdang938"
+	(_save.d["seen"] as Array).erase("first_tide")
+	_eq(L.with_tide("e", ["run", {}]), ["run", {}], "other battles have no opening")
+	_eq(L.with_tide(bd, ["run", {"episode": bd}]), ["first_tide", {"then": "run", "then_args": {"episode": bd}}], "the opening comes first")
+	_eq(L.with_tide(bd, ["run", {}], {"back": "classroom"}), ["run", {}], "never in a class")
+	(_save.d["seen"] as Array).append("first_tide")
+	_eq(L.with_tide(bd, ["run", {}]), ["run", {}], "only once")
+	for f: String in ["grade", "tactics_codex", "names_capitals"]:
+		var code := FileAccess.get_file_as_string("res://src/ui/%s.gd" % f)
+		_eq(code.contains("learn.gd\").start(") and not code.contains("\"then\": \"run\""), true, f + " starts lessons the chosen way")
 
 
 func t_cards() -> void:
@@ -139,7 +149,7 @@ func t_cards() -> void:
 
 ## The stand-in is an average answer: it never beats a learner who earns the quiz star.
 func t_gift() -> void:
-	var src := FileAccess.get_file_as_string("res://src/game/run.gd")
+	var src := FileAccess.get_file_as_string("res://src/game/run.gd").replace("\r\n", "\n")
 	_eq(src.contains("player.hp + %.1f)" % L.QUIZ_HP) and src.contains("run_merit += %d\n" % L.QUIZ_MERIT), true, "same rule as run.gd")
 	_eq(L.wave_gift(), {"hp": 15.0, "merit": 6}, "gift")
 	_eq(L.ANSWER_RATE >= 0.5 and L.ANSWER_RATE < G.QUIZ_STAR, true, "rate between struggling and the star")
