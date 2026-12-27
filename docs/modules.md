@@ -13,6 +13,7 @@ The first part is the contract of the battle modules (hooks in `src/game/run.gd`
 | Coach (tactical tips) | `src/game/coach.gd` | always, except in bot runs |
 | Champions, events, caches | `src/game/elites.gd`, `events.gd`, `secrets.gd` | optional; not in `boss_only` or a mutator challenge. Caches only in play and learn, because they ask a question. Attached after the HUD (`run.elites` / `run.events` / `run.secrets`, `setup(run)`). The module decides for itself about difficulty, endless, short, wave number and map size |
 | Things left by kills | `src/game/drops.gd` | not in `boss_only` battles; `run.drops`; under the units, `on_kill(unit)` for the hero's own kills, `update(delta)` |
+| Stones at a hero who stays in one place | `src/game/zero_in.gd` | not in `boss_only` battles; `run.zero_in`; `update(delta)`, `clear()` when a wave ends; does nothing on easy, with two players or in the first wave of the game; `way_out()` for the bot |
 | Mutators (challenge) | `src/game/mutators.gd` | only when `args` has `mutators` (an Array of ids) or the bot gets `--mutators=a,b`; never in endless or short battles |
 | Briefing screen | `src/game/briefing.gd` | before battle; not in bot runs, endless, short or `boss_only` battles, nor with `args.no_brief`; must be a `Control` with `signal done(choice: String)` and `func open(run)` |
 
@@ -225,6 +226,7 @@ Actions are made in `Fx._setup_input()` (not in project.godot) and rebound by `k
 - `cosmetic`: headband and sash colours; no effect on the fight
 - `draw_kit`: drawing that batches; use it instead of `draw_circle` and the like
 - `drops`: drums and rice left by kills
+- `zero_in`: stones at a hero who stays in one place
 - `elites`: one champion enemy per wave from wave 2
 - `eras`: which upgrade cards fit which battle; dynasties of endless mode
 - `events`: at most one mid-battle event

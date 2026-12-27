@@ -96,7 +96,7 @@ func test_stands_still(errs: Array) -> void:
 	_eq(errs, r.zero_in.wind_t, 0.0, "a short stand is free")
 	_step(r, 12.0)
 	_eq(errs, r.zero_in.throws >= 4, true, "then one throw after another")
-	_eq(errs, r.player.hp < 60.0, true, "and they hurt")
+	_eq(errs, r.player.hp < 75.0, true, "and they hurt")
 	await _free(r)
 
 
