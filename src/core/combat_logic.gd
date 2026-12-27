@@ -230,7 +230,6 @@ static func pounce_tokens(diff: String, first_wave: bool, camping := false) -> i
 	return 1 if first_wave else tokens(diff) + (2 if camping and diff != "easy" else 0)
 
 
-
 # ---- zero in: stones at the place where the hero keeps standing (src/game/zero_in.gd). Never on easy.
 const ZERO_STAY := 70.0             # within this of one spot counts as standing there: a wobble does not help, two steps do
 const ZERO_AFTER := 3.0             # stands there this long: the first throw ...
@@ -243,6 +242,7 @@ const ZERO_MORE := 2.0
 const ZERO_DMG_MOST := 13.0
 const ZERO_FAR := 900.0             # nobody throws from further away
 const ZERO_ARC := 170.0
+const HIDDEN_SEE := 240.0           # reeds and forest on a big field hide the hero from everyone further away than this
 
 
 static func zeroes_in(diff: String, first_wave: bool) -> bool:
@@ -256,6 +256,7 @@ static func zero_wind(gentle: bool) -> float:
 ## Of the n-th throw at the same place (1 = first).
 static func zero_damage(n: int) -> float:
 	return minf(ZERO_DMG_MOST, ZERO_DMG + ZERO_MORE * (n - 1))
+
 
 # ---- shield bearer and charger (game roles on light soldiers, no era-specific look), one kind per wave from wave 2
 const SHIELD_ARC_DEG := 60.0        # guarded arc: this far either side of where it faces

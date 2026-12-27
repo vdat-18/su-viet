@@ -201,6 +201,11 @@ func enemy_desired(e, desired: Vector2, _delta: float) -> Vector2:
 	return to.normalized() * e.speed * 0.5
 
 
+## zero_in.gd: a garrison that has not noticed anybody throws nothing.
+func unaware(e) -> bool:
+	return not alerted and e.has_meta("tt_leg") and int(e.get_meta("tt_leg")) == leg
+
+
 func enemy_speed_mul(e) -> float:
 	if daze_t > 0.0 and e.has_meta("tt_leg") and int(e.get_meta("tt_leg")) == leg:
 		return DAZE_MUL

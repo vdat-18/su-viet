@@ -17,7 +17,8 @@ func _initialize() -> void:
 	var before := JSON.stringify(save.d)
 	save.set_v("difficulty", "normal")
 	for t: Callable in [test_numbers, test_stands_still, test_warned_in_time, test_walks_out, test_wobble, test_dash, test_harder,
-			test_easy, test_help, test_nobody_near, test_first_wave, test_wave_over, test_two_players, test_boss_duel]:
+			test_easy, test_help, test_nobody_near, test_first_wave, test_wave_over, test_two_players, test_boss_duel,
+			test_left_in_time, test_reeds, test_unaware, test_hazard_boss, test_battle_over]:
 		var errs: Array = []
 		await t.call(errs)
 		for m in errs:
@@ -211,4 +212,90 @@ func test_two_players(errs: Array) -> void:
 func test_boss_duel(errs: Array) -> void:
 	var r: Node = await _make_run({"boss_only": true})
 	_eq(errs, r.zero_in, null, "boss duels keep their recorded times")
+	await _free(r)
+
+
+## He walks off while the stones are in the air: they count for the old place, not for the new one.
+func test_left_in_time(errs: Array) -> void:
+	var r: Node = await _make_run()
+	_step(r, 9.0, Vector2.ZERO, true)
+	_step(r, 0.5, Vector2(0, -r.player.speed))
+	_step(r, 0.7)
+	_eq(errs, [r.zero_in.wind_t, r.zero_in.throws, r.player.hp], [0.0, 0, 100.0], "landed behind him, nothing counted")
+	_step(r, 9.0, Vector2.ZERO, true)
+	_step(r, 1.1)
+	_eq(errs, 100.0 - r.player.hp, C.ZERO_DMG, "at the new place the first blow is the soft one again")
+	await _free(r)
+
+
+## Reeds hide him from those far off, as in run.gd, until he strikes; those close by see him anyway.
+func test_reeds(errs: Array) -> void:
+	var r: Node = await _make_run()
+	var spot := Vector2.INF
+	for x in range(100, int(r.WW) - 100, 24):
+		for y in range(100, int(r.WH) - 100, 24):
+			if spot == Vector2.INF and r.terrain.is_hidden(Vector2(x, y)):
+				spot = Vector2(x, y)
+	_eq(errs, spot != Vector2.INF and r.WW > r.W, true, "a big field with a wood")
+	r.player.position = spot
+	r.enemies[0].position = spot + Vector2(C.HIDDEN_SEE + 100.0, 0)
+	r.combo_t = 0.0
+	_step(r, 8.0)
+	_eq(errs, r.zero_in.throws, 0, "waiting in hiding is free")
+	r.combo_t = 1.8
+	_step(r, 2.0)
+	_eq(errs, r.zero_in.throws, 1, "he struck from there: now they know")
+	r.combo_t = 0.0
+	r.zero_in.clear()
+	r.enemies[0].position = spot + Vector2(C.HIDDEN_SEE - 40.0, 0)
+	_step(r, 9.0)
+	_eq(errs, r.zero_in.throws >= 1, true, "a soldier close by sees him")
+	await _free(r)
+
+
+## A garrison asleep in its fort, a column on the march and a stunned one throw nothing.
+func test_unaware(errs: Array) -> void:
+	var r: Node = await _make_run({"episode": "ep21_quangtrung1789"})
+	var e: Node2D = r.enemies[0]
+	r.rule.alerted = false
+	e.set_meta("tt_leg", r.rule.leg)
+	_step(r, 8.0)
+	_eq(errs, r.zero_in.throws, 0, "the garrison has not noticed him")
+	r.rule.alerted = true
+	_step(r, 4.5)
+	_eq(errs, r.zero_in.throws >= 1, true, "now it has")
+	await _free(r)
+	r = await _make_run({"episode": "ep18_lamson1418"})
+	e = r.enemies[0]
+	e.set_meta("group", 77)
+	r.rule.lured.clear()
+	r.rule.state = "march"
+	_step(r, 8.0)
+	_eq(errs, r.zero_in.throws, 0, "the column marches on")
+	r.rule.lured[77] = true
+	_step(r, 4.5)
+	_eq(errs, r.zero_in.throws >= 1, true, "a squad that chases him throws")
+	r.rule.state = "sprung"
+	r.rule.dazed[e.get_instance_id()] = 3.0
+	_eq(errs, r.zero_in._thrower(r.player.position, C.ZERO_FAR), null, "nobody stunned throws")
+	await _free(r)
+
+
+## A tiger or a storm has no hands: the circle warns, no stones fly.
+func test_hazard_boss(errs: Array) -> void:
+	var r: Node = await _make_run()
+	_step(r, 9.0, Vector2.ZERO, true)
+	_eq(errs, r.zero_in._stones, true, "a soldier throws stones")
+	r.zero_in.clear()
+	r.enemies[0].set_meta("hazard", true)
+	_step(r, 9.0, Vector2.ZERO, true)
+	_eq(errs, [r.zero_in.wind_t > 0.0, r.zero_in._stones], [true, false], "a circle without stones")
+	await _free(r)
+
+
+func test_battle_over(errs: Array) -> void:
+	var r: Node = await _make_run({"short": true})
+	_step(r, 9.0, Vector2.ZERO, true)
+	r._end_run(false)
+	_eq(errs, r.zero_in.wind_t, 0.0, "no circle left under the results")
 	await _free(r)

@@ -153,6 +153,11 @@ func enemy_desired(e, desired: Vector2, _delta: float) -> Vector2:
 	return dir * minf(e.speed, MARCH_MAX)
 
 
+## zero_in.gd: a column on the march has not seen the hero, a stunned soldier cannot throw.
+func unaware(e) -> bool:
+	return (state == "march" and not _alerted(e)) or dazed.has(e.get_instance_id())
+
+
 func enemy_speed_mul(e) -> float:
 	return 0.3 if dazed.has(e.get_instance_id()) else 1.0
 

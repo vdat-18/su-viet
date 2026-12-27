@@ -3004,7 +3004,7 @@ func _update_enemies(delta: float) -> void:
 		goal_for_id = e.get_instance_id()   # squads.steer asks for the same goal a moment later: hand it over instead of searching again
 		goal_for_pos = goal.position
 		var routing: bool = squads != null and squads.is_routing(e)
-		var unseen: bool = terrain != null and big and goal == player and terrain.is_hidden(player.position) and e.position.distance_to(player.position) > 240.0
+		var unseen: bool = terrain != null and big and goal == player and terrain.is_hidden(player.position) and e.position.distance_to(player.position) > CL.HIDDEN_SEE
 		var to: Vector2 = goal.position - e.position
 		var dist := to.length()
 		var dir := to / maxf(dist, 0.001)
@@ -5779,6 +5779,8 @@ func _end_run(win: bool) -> void:
 			get_tree().create_timer(1.0, true, false, true).timeout.connect(get_tree().quit)  # bound to the tree: survives this node
 	state = "end"
 	_seal_t = 0.0
+	if zero_in != null:
+		zero_in.clear()   # no circle left under the results
 	if win and boss_dead:   # the line of his fate stays readable; his plate is leaving by itself
 		hudfx.set_low(false)
 	else:

@@ -3,6 +3,7 @@ extends Node2D
 ## moment they land everything of the hero's inside the circle is hit. Two steps aside, or a dash, and they hit nothing.
 ## Each throw at the same place is a little harder than the last; leaving it starts the count over. Attached by run.gd
 ## (`run.zero_in`), one-hero battles only: never on easy, in a boss duel, or in the first wave of the game.
+## Nobody throws who has not noticed the hero (rule.unaware). A hazard boss (tiger, storm, flood) has no stones: circle only.
 ## Rules and numbers: src/core/combat_logic.gd ("zero in"). A game mechanic, not history.
 ##   zero_in.update(delta)  every battle step;  clear()  the wave is over
 ## For the test bot: way_out() is the way off the marked place (ZERO = nothing coming).
@@ -20,6 +21,8 @@ var throws := 0             # already thrown at this place
 var _spot := Vector2.INF    # where the hero has been standing ...
 var _still_t := 0.0         # ... and for how long
 var _from := Vector2.ZERO
+var _aimed := Vector2.INF   # _spot when the throw began: another one by the time it lands = he has left the place
+var _stones := true         # false: a hazard boss, nothing in the air
 var _shown := false
 var _air: Node2D            # the stones: above the fighters
 
@@ -58,14 +61,16 @@ func update(delta: float) -> void:
 		_still_t = 0.0
 		return
 	_still_t += delta
-	if _still_t < CL.ZERO_AFTER or (run.terrain != null and run.terrain.is_hidden(here)):
+	if _still_t < CL.ZERO_AFTER:
 		return
-	var by := _thrower(here)
+	var by := _thrower(here, CL.HIDDEN_SEE if _hidden(here) else CL.ZERO_FAR)
 	if by == null:
 		_still_t = CL.ZERO_AFTER - 0.5   # nobody near: look again in half a second, not every frame
 		return
 	at = here
 	_from = by.position
+	_aimed = _spot
+	_stones = not by.has_meta("hazard")
 	wind_max = CL.zero_wind(run.helper or run.auto_attack)
 	wind_t = wind_max
 	_still_t = CL.ZERO_AFTER - CL.ZERO_GAP
@@ -73,13 +78,20 @@ func update(delta: float) -> void:
 	_show()
 
 
+## Reeds and forest on a big field hide him from those far off, until he strikes from there: then everybody knows.
+func _hidden(here: Vector2) -> bool:
+	return run.combo_t <= 0.0 and run.terrain != null and (run.WW > run.W or run.WH > run.H) and run.terrain.is_hidden(here)
+
+
 ## The nearest enemy who could throw. Asked once a throw.
-func _thrower(here: Vector2) -> Unit:
+func _thrower(here: Vector2, far: float) -> Unit:
 	var best: Unit = null
-	var near := CL.ZERO_FAR * CL.ZERO_FAR
+	var near := far * far
+	var asks: bool = run.rule != null and run.rule.has_method("unaware")
 	for e: Unit in run.enemies:
 		var d := e.position.distance_squared_to(here)
-		if d < near and e.spawn_t <= 0.0 and not e.retreating and not e.is_stuck() and not (run.squads != null and run.squads.is_routing(e)):
+		if d < near and e.spawn_t <= 0.0 and not e.retreating and not e.is_stuck() and not (run.squads != null and run.squads.is_routing(e)) \
+				and not (asks and run.rule.unaware(e)):
 			near = d
 			best = e
 	return best
@@ -91,6 +103,8 @@ func _land() -> void:
 	Sfx.play("boom", 0.4, 1.3)
 	if run.player.position.distance_to(at) <= CL.ZERO_R + run.player.radius * 0.5:
 		run._hurt_player(CL.zero_damage(throws) * float(run.dm["damage"]) * (run.HELPER_DMG if run.helper else 1.0))
+	if _spot != _aimed:
+		throws = 0   # it was thrown at the place he left: the new one starts from nothing
 
 
 func way_out() -> Vector2:
@@ -116,7 +130,7 @@ func _draw() -> void:
 
 ## Three stones in an arc from the thrower to the circle.
 func _draw_stones() -> void:
-	if wind_t <= 0.0:
+	if wind_t <= 0.0 or not _stones:
 		return
 	var k := 1.0 - wind_t / wind_max
 	for s in STONES:
