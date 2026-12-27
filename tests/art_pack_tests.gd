@@ -69,18 +69,68 @@ func _initialize() -> void:
 	check(tries == A.loader.MAX_TRIES, "a missing pack is tried %d times (%d)" % [A.loader.MAX_TRIES, tries])
 	check(fx.tex(FACE) == face and face.get_width() == 640, "the stand-in stays when the pack never comes")
 
-	# nobody shows it: the entry goes
+	check(A._pack_of(FACE) == "people", "one pack only: that one")
+	A.pics[FACE][4] = ["people", "ep13"]
+	check(A._pack_of(FACE) == "ep13", "a picture whose first pack failed for good is taken from its other pack")
+
+	# a screen that is being built already says which episode it is about
 	_reset()
-	fx.tex(BEAT)
-	check(A._out.size() == 1, "one stand-in is out")
+	var stage := Stage.new()
+	stage.holder = Node.new()
+	stage.add_child(stage.holder)
+	var built := Hint.new()
+	built.args = {"episode": "ep13_lehoan981"}
+	stage.holder.add_child(built)
+	var main_was: Variant = fx.main
+	fx.main = stage
+	A.pics[FACE][4] = ["people", "ep13"]
+	check(A._pack_of(FACE) == "ep13", "a picture of two packs: the one of the episode being opened")
+	fx.main = main_was
+	stage.free()
+
+	# drawn by hand, nobody refers to it: it stays (its texture would turn white), and becomes the picture
+	_reset()
+	var drawn: WeakRef = weakref(fx.tex(BEAT))
 	A._poll()
-	check(A._out.is_empty(), "a stand-in nobody holds is dropped")
+	check(drawn.get_ref() != null and A._out.size() == 1, "a stand-in that is only drawn stays")
+	_deliver(true)
+	check(not A.away(BEAT) and fx.tex(BEAT) == drawn.get_ref(), "between the pack and its turn: no second texture")
+	var ears := Ears.new()
+	root.add_child(ears)
+	ears.add_to_group("art_listeners")
+	for i in 6:
+		await process_frame
+	check(drawn.get_ref() != null and fx.tex(BEAT) == drawn.get_ref() and A._out.is_empty(), "it became the picture")
+	check(ears.heard == ["ep13"] and ears.waiting == 0, "listeners are called once, after the pictures are in place")
+	ears.free()
+	_reset()
+	var used: Texture2D = A.stand_in(BEAT, 899)
+	for i in 60:
+		A.stand_in(BEAT, 900 + i)
+	A._poll()
+	check(A._out.size() < 60 and A._out.has("%s@959" % BEAT) and not A._out.has("%s@900" % BEAT), "too many unused ones: the oldest go (%d left)" % A._out.size())
+	check(A.stand_in(BEAT, 899) == used, "one that is shown never goes")
+
+	# a print cut from a copy: not kept while the picture is away, cut again when it is here
+	_reset()
+	var hub: GDScript = load("res://src/ui/hub_parts.gd")
+	var frame: Control = hub.art_frame(Vector2(300, 200), [BEAT, hub.WHOLE])
+	root.add_child(frame)
+	hub.load_art(frame)
+	var first: Texture2D = frame.tex
+	check(first != null and hub._art.is_empty(), "a print of a blurred copy is not kept")
+	_deliver(true)
+	for i in 6:
+		await process_frame
+	check(frame.tex != null and frame.tex != first and hub._art.size() == 1, "the print is cut again from the picture")
+	frame.free()
 
 	# data saver: tiles are not worth a download, the picture on the whole screen is
 	root.get_node("Save").d["ds_mode"] = "on"
 	_reset()
 	var small: Texture2D = fx.tex_thumb(BEAT, 440)
 	check(small != null and asked.is_empty(), "data saver: no download for a tile")
+	check(load("res://src/ui/thumbs.gd").image(BEAT, 400) != null and asked.is_empty(), "nor for a small copy")
 	A._age = 100.0
 	A._poll()
 	check(asked.is_empty(), "data saver: nothing ahead")
@@ -101,6 +151,10 @@ func _initialize() -> void:
 	scene.args = {"episode": "ep14_lythaito1010"}
 	check(A._episode_of(scene) == "ep14", "so does the briefing")
 	scene.free()
+	var walk := Walk.new()
+	walk._selected = 1
+	check(A._episode_of(walk) == A.VoicePack.code_of(str(root.get_node("Data").episodes[1]["id"])), "and the stop on the journey map")
+	walk.free()
 
 	for n in ["title", "spr_player", "p_ong_su"]:
 		check(A.picture(n) != null, "picture() reads " + n)
@@ -114,6 +168,28 @@ func _initialize() -> void:
 class Hint extends Node:
 	var _selected := ""
 	var args := {}
+
+
+class Stage extends Node:
+	var current: Node
+	var holder: Node
+
+
+class Walk extends Node:
+	var _selected := -1
+	var _nodes: Array = []
+
+
+class Ears extends Node:
+	var heard: Array = []
+	var waiting := -1
+
+	func art_ready(code: String) -> void:
+		heard.append(code)
+		waiting = root_out()
+
+	func root_out() -> int:
+		return get_tree().root.get_node("ArtPack")._out.size()
 
 
 func _reset() -> void:

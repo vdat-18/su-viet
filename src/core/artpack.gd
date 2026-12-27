@@ -6,7 +6,8 @@ extends Node
 ## in the game, and this node does nothing.
 ##  - Fx.tex(name) of a picture that is not here yet gives a stand-in of the same size: the baked card (Thumbs) or the
 ##    tiny copy, blurred. Its pack is fetched and the real picture is put into the same texture, one per frame, so a
-##    screen has nothing to do. One that made its own copy of a picture joins the group "art_listeners": art_ready(code).
+##    screen has nothing to do. One that made its own copy of a picture joins the group "art_listeners": art_ready(code),
+##    called when the stand-ins of that pack are pictures.
 ##  - Packs are asked for by the open screen's episode (briefing, story, the chosen card on the timeline), by the pictures
 ##    on screen, and one ahead for the next lesson when nothing else is loading. Data saver: only for full-size pictures.
 ## First in the autoload list: the other autoloads read their .json files when they start.
@@ -16,12 +17,14 @@ const INDEX := "res://art_packs.json"
 const TINY := "res://art_tiny.bin"
 const DATA := "res://data.zip"
 const GROUP := "art_listeners"
+const DONE := "!"
 const POLL_S := 0.5
 const RETRY_S := 8.0
 const TIMEOUT_S := 240.0
 const AHEAD_S := 12.0     # after the start: the page itself is still being stored
 const SMALL := 520        # up to this width a picture is a tile: not worth a download in data-saver mode
 const ENOUGH := 0.75      # a baked card at least this share of the wanted width will do
+const UNUSED_BUDGET := 32 * 1024 * 1024  # stand-ins nobody refers to: one drawn in a _draw() looks like that too
 
 static var pics := {}     # name -> [width, height, first byte and length in art_tiny.bin, [pack codes]]
 static var packs := {}    # code -> {name, bytes}
@@ -29,7 +32,7 @@ static var packs := {}    # code -> {name, bytes}
 var loader: VoicePack.Loader
 var _here := {}           # code -> true: pack mounted
 var _out := {}            # "name@width" -> {name, tex, w, h, ask}: stand-ins on screen
-var _fill: Array[String] = []
+var _fill: Array[String] = []  # keys of _out whose picture is here, then DONE + the pack's code
 var _hint := ""           # episode code the open screen showed at the last look
 var _wait := 0.0
 var _age := 0.0
@@ -83,6 +86,12 @@ func away(pic: String) -> bool:
 	return true
 
 
+## Is a stand-in what everybody should show? Also true for the moment between the arrival of the pack and the turn of this
+## picture: a second texture of it would push out the one already drawn.
+func due(pic: String, width: int = 0) -> bool:
+	return away(pic) or (not _out.is_empty() and _out.has("%s@%d" % [pic, width]))
+
+
 ## The texture to show until the picture is here, and that becomes the picture then. `width` 0 = full size.
 func stand_in(pic: String, width: int = 0) -> Texture2D:
 	var p: Array = pics[pic]
@@ -94,6 +103,10 @@ func stand_in(pic: String, width: int = 0) -> Texture2D:
 		var will_do := baked != null and baked.get_width() >= w * ENOUGH
 		var tex := ImageTexture.create_from_image(enlarge(baked if baked != null else tiny(pic), w, h))
 		_out[key] = {"name": pic, "tex": tex, "w": w, "h": h, "width": width, "will_do": will_do}
+	else:
+		var e: Dictionary = _out[key]
+		_out.erase(key)  # re-insert: the first key is the oldest
+		_out[key] = e
 	if _asks(_out[key]):
 		loader.need(_pack_of(pic), true)
 	return _out[key]["tex"]
@@ -103,7 +116,8 @@ func stand_in(pic: String, width: int = 0) -> Texture2D:
 func rough(pic: String, w: int) -> Image:
 	var p: Array = pics[pic]
 	var baked: Image = load("res://src/ui/thumbs.gd").baked(pic)
-	loader.need(_pack_of(pic), true)
+	if w > SMALL or not _saving():
+		loader.need(_pack_of(pic), true)
 	return enlarge(baked if baked != null else tiny(pic), w, maxi(1, roundi(float(p[1]) * w / float(p[0]))))
 
 
@@ -141,23 +155,31 @@ func _process(delta: float) -> void:
 
 func _poll() -> void:
 	loader.tick(Time.get_ticks_msec() / 1000.0)
-	for key: String in _out.keys():
-		if not _held(_out[key]):
-			_out.erase(key)  # nobody shows it any more
-		elif _asks(_out[key]):
+	_drop_unused()
+	for key: String in _out:
+		if _asks(_out[key]):
 			loader.need(_pack_of(_out[key]["name"]))
+	var scene := _scene()
+	var code := _episode_of(scene)
+	var stays := code == _hint
+	_hint = code
 	if _saving():
 		return
-	var scene: Object = Fx.main.get("current") if Fx.main != null else null
-	var code := _episode_of(scene)
-	if code != "" and code == _hint:  # looked at for a moment, not only passed by
-		if loader.state_of(code) == "failed" and int(loader.tries.get(code, 0)) >= loader.MAX_TRIES:
-			pass
-		else:
-			loader.need(code)
-	_hint = code
+	if code != "" and stays:  # looked at for a moment, not only passed by
+		loader.need(code)
 	if _age > AHEAD_S and loader.active == "" and loader.queue.is_empty() and not _in_battle(scene):
 		loader.need(_next_pack())
+
+
+## The open screen, or the one being built: it asks for its pictures before main.gd calls it `current`.
+static func _scene() -> Object:
+	if Fx.main == null:
+		return null
+	var now: Variant = Fx.main.get("current")
+	var holder: Variant = Fx.main.get("holder")
+	if not is_instance_valid(now) and holder is Node and (holder as Node).get_child_count() > 0:
+		return (holder as Node).get_child(-1)
+	return now if is_instance_valid(now) else null
 
 
 static func _in_battle(scene: Object) -> bool:
@@ -171,6 +193,8 @@ static func _episode_of(scene: Object) -> String:
 	var chosen: Variant = scene.get("_selected")
 	if chosen is String and (chosen as String).begins_with("ep"):
 		return VoicePack.code_of(chosen)
+	if chosen is int and scene.get("_nodes") is Array and int(chosen) >= 0 and int(chosen) < Data.episodes.size():  # journey.gd
+		return VoicePack.code_of(str(Data.episodes[int(chosen)]["id"]))
 	var codes := VoicePack.episodes_of_scene(scene)
 	return codes[0] if not codes.is_empty() else ""
 
@@ -191,25 +215,41 @@ func _saving() -> bool:
 	return DataSaver.decide_skip_voice(DataSaver.mode(), true, DataSaver.is_save_data(), DataSaver.is_slow_network())
 
 
-## Does anyone but this list still use the stand-in? (A reference count also counts the script's own temporaries.)
+## A picture drawn by hand has no owner to ask, and without its texture it turns white: only the oldest ones beyond the
+## budget go.
+func _drop_unused() -> void:
+	var keys := _out.keys()
+	keys.reverse()
+	var total := 0
+	for key: String in keys:
+		if not _held(_out[key]):
+			total += int(_out[key]["w"]) * int(_out[key]["h"]) * 3
+			if total > UNUSED_BUDGET:
+				_out.erase(key)
+
+
+## Does anyone but this list still use the stand-in?
 static func _held(e: Dictionary) -> bool:
-	var w: WeakRef = weakref(e["tex"])
-	e["tex"] = null
-	e["tex"] = w.get_ref()
-	return e["tex"] != null
+	var t: Texture2D = e["tex"]
+	return t.get_reference_count() > 2  # the entry + this variable
 
 
 func _asks(e: Dictionary) -> bool:
 	return not bool(e["will_do"]) and not (int(e["w"]) <= SMALL and _saving())
 
 
-## A picture can lie in several packs: one already on its way, then the open episode's, then the first.
+## A picture can lie in several packs: one already on its way, then the open episode's, then the first that
+## has not failed for good.
 func _pack_of(pic: String) -> String:
 	var codes: Array = pics[pic][4]
 	for c: String in codes:
 		if loader.state_of(c) == "loading" or loader.state_of(c) == "queued":
 			return c
-	return _hint if codes.has(_hint) else str(codes[0])
+	var open: Array = codes.filter(func(c: String) -> bool: return int(loader.tries.get(c, 0)) < loader.MAX_TRIES)
+	if open.is_empty():
+		return str(codes[0])
+	var here := _episode_of(_scene())
+	return here if open.has(here) else str(open[0])
 
 
 func _fetch(file: String, done: Callable) -> void:
@@ -233,20 +273,22 @@ func _on_pack(code: String) -> void:
 	for key: String in _out:
 		if (pics[_out[key]["name"]][4] as Array).has(code) and not _fill.has(key):
 			_fill.append(key)
-	get_tree().call_group(GROUP, "art_ready", code)
+	_fill.append(DONE + code)
 
 
 func _fill_one(key: String) -> void:
+	if key.begins_with(DONE):
+		get_tree().call_group(GROUP, "art_ready", key.trim_prefix(DONE))
+		return
 	var e: Dictionary = _out.get(key, {})
 	_out.erase(key)
-	if e.is_empty() or not _held(e):
+	if e.is_empty():
 		return
 	var img := picture(e["name"])
-	if img == null:
-		return
-	if img.get_width() != int(e["w"]) or img.get_height() != int(e["h"]):
-		img.resize(int(e["w"]), int(e["h"]), Image.INTERPOLATE_BILINEAR)
-	(e["tex"] as ImageTexture).set_image(img)
+	if img != null:
+		if img.get_width() != int(e["w"]) or img.get_height() != int(e["h"]):
+			img.resize(int(e["w"]), int(e["h"]), Image.INTERPOLATE_BILINEAR)
+		(e["tex"] as ImageTexture).set_image(img)
 	Fx.keep(e["name"], int(e["width"]), e["tex"])
 
 

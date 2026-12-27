@@ -4,7 +4,7 @@
   python tools/split_art.py build/web     rewrite index.pck and write art_<code>.<hash>.pck next to it
 
 Runs on the exported pack (tools/build_web.sh), so the project and the Windows / Android builds are not touched. In
-index.pck stay the pictures every player meets at once (core_names: battle sprites, title, menu backgrounds and the
+index.pck stay the pictures every player meets at once (core_names: battle sprites, title, menu and Explore pictures, the
 opening episodes FIRST), plus three new files read by src/core/artpack.gd:
   art_packs.json  {"version": 1, "packs": {code: {name, bytes}}, "pics": {picture: [w, h, offset, length, [codes]]}}
   art_tiny.bin    a 64 px WebP copy of the pictures that left (offset and length above), shown while its pack comes
@@ -63,6 +63,11 @@ def core_names(names, by_episode):
     if not shown:
         raise SystemExit("ERROR: split_art: the pictures of first_run.gd (const ART) were not found")
     keep = set(re.findall(r': "(\w+)"', shown.group(1))) | {"title", "p_ong_su", "p_ong_thay"}
+    hub = (ROOT / "src" / "ui" / "hub_parts.gd").read_text(encoding="utf-8")
+    shelves = re.findall(r"^const (?:TONE_)?ART := \{(.*?)\}", hub, re.M | re.S)
+    if len(shelves) != 2:
+        raise SystemExit("ERROR: split_art: the pictures of hub_parts.gd (const ART, TONE_ART) were not found")
+    keep |= set(re.findall(r'\["(\w+)"', "".join(shelves)))
     for code in FIRST:
         keep |= by_episode[code]
     return {n for n in names if n in keep or n.startswith(("spr_", "bg_"))}

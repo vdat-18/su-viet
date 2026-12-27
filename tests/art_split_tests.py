@@ -40,7 +40,7 @@ by_ep = S.episode_pictures()
 core, packs = S.plan(names, by_ep)
 away = set().union(*map(set, packs.values()))
 check(core | away == names and not core & away, "every picture is in the core or in a pack, never both")
-check({"title", "bg_arena", "s4_tide", "p_ong_su", "ep01_hongbang_b1", "sc00_forest"} <= core, "the opening pictures stay")
+check({"title", "bg_arena", "s4_tide", "p_ong_su", "ep01_hongbang_b1", "sc00_forest", "p_ba_lai", "p_be_ti"} <= core, "the opening pictures stay")
 check(all(n in core for n in names if n.startswith("spr_")), "battle sprites stay")
 check(all(n in packs["people"] for n in away if n.startswith("p_")), "every portrait that left is in the portraits' pack")
 for f in sorted((ROOT / "src/data/episodes").glob("ep*.json")):

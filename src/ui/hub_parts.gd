@@ -67,7 +67,8 @@ static func art_tex(name: String, w: int, h: int, focus: Vector2 = WHOLE) -> Tex
 	_round(img, UI.R_S * k)
 	var t := ImageTexture.create_from_image(img)
 	t.set_size_override(Vector2i(w, h))
-	_art[key] = t
+	if not ArtPack.away(name):  # web: a cut of the blurred copy is not kept, the frame asks again (ArtFrame.art_ready)
+		_art[key] = t
 	return t
 
 
@@ -144,6 +145,15 @@ class ArtFrame extends Control:
 		else:
 			_fade(1.0)
 
+	## Web: a pack of pictures came (core/artpack.gd).
+	func art_ready(_code: String) -> void:
+		if ArtPack.away(art):
+			return
+		remove_from_group("art_listeners")
+		var t: Texture2D = load("res://src/ui/hub_parts.gd").art_tex(art, int(custom_minimum_size.x), int(custom_minimum_size.y), focus)
+		if t != null:
+			show_tex(t, false)
+
 	func _fade(v: float) -> void:
 		_a = v
 		queue_redraw()
@@ -175,6 +185,8 @@ static func art_frame(size: Vector2, art: Array = [], tone := "") -> ArtFrame:
 static func load_art(f: ArtFrame) -> void:
 	if f.tex != null or f.art == "":
 		return
+	if ArtPack.away(f.art):
+		f.add_to_group("art_listeners")
 	var t := art_tex(f.art, int(f.custom_minimum_size.x), int(f.custom_minimum_size.y), f.focus)
 	if t != null:
 		f.show_tex(t)

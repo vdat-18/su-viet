@@ -251,9 +251,9 @@ func new_game(first: bool = false) -> void:
 	var pick: Array = choices[_rng.randi_range(0, choices.size() - 1)] if not choices.is_empty() else [{}, ""]
 	_ep = pick[0]
 	_art = pick[1]
-	_rough = ArtPack.away(_art)
 	if first and args.has("art"):
 		_art = str(args["art"])
+	_rough = ArtPack.due(_art)
 	var seed_value: int = int(args["seed"]) if first and args.has("seed") else int(_rng.randi())
 	_spots = []
 	_found = []
@@ -281,7 +281,7 @@ func new_game(first: bool = false) -> void:
 
 ## Web: a pack of pictures came (core/artpack.gd). A round on the blurred copy starts again with the real picture.
 func art_ready(_code: String) -> void:
-	if _rough and _found.is_empty() and not ArtPack.away(_art):
+	if _rough and _found.is_empty() and not ArtPack.due(_art):
 		_again = [_ep, _art]
 		new_game()
 		_again = []

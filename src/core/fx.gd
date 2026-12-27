@@ -42,7 +42,7 @@ func tex(name: String) -> Texture2D:
 		return hit
 	if _missing.has(name):
 		return null
-	if ArtPack.away(name):
+	if ArtPack.due(name):
 		return ArtPack.stand_in(name)  # web: becomes the picture when its pack arrives
 	var t: Texture2D = null
 	for ext in ["webp", "png"]:
@@ -67,7 +67,7 @@ func tex_thumb(name: String, width: int) -> Texture2D:
 		_thumbs.erase(key)
 		_thumbs[key] = hit
 		return hit
-	if ArtPack.away(name):
+	if ArtPack.due(name, width):
 		return ArtPack.stand_in(name, width)
 	var cached := _tex.has(name)
 	var full: Texture2D = tex(name)
