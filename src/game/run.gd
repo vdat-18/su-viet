@@ -700,7 +700,8 @@ func _build() -> void:
 		if drops != null:
 			move_child(drops, layer_units.get_index())   # above the ground and the stakes, under everyone
 		zero_in = _attach("res://src/game/zero_in.gd")
-		move_child(zero_in, layer_units.get_index())
+		if zero_in != null:
+			move_child(zero_in, layer_units.get_index())
 	Music.play(Music.mood_for_episode(str(ep.get("id", ""))))
 	if mode.has("boss"):
 		Music.prewarm(["boss"])   # win and lose wait for the first panel (_open_quiz, _open_upgrades)
@@ -1766,7 +1767,7 @@ func _process(delta: float) -> void:
 	_update_scrolls(delta)
 	if drops != null:
 		drops.update(delta)
-	if zero_in != null and coop == null:   # two players: one may have to stand by the other
+	if zero_in != null:
 		zero_in.update(delta)
 	_update_enemies(delta)
 	_update_projs(delta)

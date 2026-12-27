@@ -24,13 +24,13 @@ const PATHS: Array[String] = [
 const BATTLE := [
 	["res://src/game/eras.gd", 14], ["res://src/game/draw_kit.gd", 14], ["res://src/game/hud_skin.gd", 47],
 	["res://src/game/hit_fx.gd", 43], ["res://src/game/battle_hud_fx.gd", 69], ["res://src/core/combat_logic.gd", 4],
-	["res://src/game/battle_say.gd", 2],   # estimated, as is drops.gd
+	["res://src/game/battle_say.gd", 2],   # estimated, as are drops.gd and zero_in.gd
 	["res://src/game/unit.gd", 62], ["res://src/game/run.gd", 770], ["res://src/game/terrain.gd", 112],
 	["res://src/game/squads.gd", 42], ["res://src/game/army.gd", 105], ["res://src/game/briefing.gd", 113],
 	["res://src/game/flagship_boss.gd", 124], ["res://src/game/hero_ally.gd", 53], ["res://src/game/objectives.gd", 42],
 	["res://src/game/coach.gd", 37], ["res://src/game/boons.gd", 24], ["res://src/game/elites.gd", 38],
 	["res://src/game/events.gd", 70], ["res://src/game/secrets.gd", 84], ["res://src/game/target_watch.gd", 40],
-	["res://src/game/drops.gd", 15],
+	["res://src/game/drops.gd", 15], ["res://src/game/zero_in.gd", 8],
 ]
 ## Idle menu time: what a new player opens next, then what opens in the middle of a fight, then the big screens, their larger parts on their own.
 const LATER := [
