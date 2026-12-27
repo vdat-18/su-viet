@@ -88,6 +88,7 @@ func _initialize() -> void:
 	await _poster()
 	await _poster_goals()
 	await _toggle()
+	await _keys_reach()
 	_loc.lang = lang
 	_save.d = saved
 	_save.path = saved_path
@@ -385,3 +386,81 @@ func _press(b: Control, code: Key) -> void:
 	ev.keycode = code
 	ev.pressed = true
 	b._input(ev)
+
+
+## Real D-pad and arrow presses reach every button of both forms; A or Enter on "i" opens and closes the details.
+func _keys_reach() -> void:
+	var main: Node = load("res://src/main.tscn").instantiate()
+	root.add_child(main)   # it owns what gamepad A does
+	for i in 5:
+		await process_frame
+	var kinds: Array = ["rescue", ""]
+	for pad: bool in [false, true]:
+		for learn: bool in [false, true]:
+			for kind: String in kinds:
+				var tag := "%s, learn %s, side goal '%s': " % ["gamepad" if pad else "keyboard", learn, kind]
+				_reset("vi", {"learn": learn})
+				main._pad_menu_keys(false)   # as in a battle
+				var run := FakeRun.new()
+				run.side.kind = kind
+				run.side.many = kind != ""
+				var b := await _open(run, "ep01_hongbang", DESK, false)
+				await _reach_all(b, tag + "poster")
+				b._go.grab_focus()
+				for i in 1 if kind == "" else 2:
+					await _tap(pad, KEY_UP, JOY_BUTTON_DPAD_UP)
+				_ok(b._more.has_focus(), tag + "up from Start reaches i")
+				_ok(b._more.get_theme_stylebox("focus").get_minimum_size() != Vector2.ZERO, tag + "i has a ring")
+				await _tap(pad, KEY_ENTER, JOY_BUTTON_A)
+				_ok(b.details and b._more.has_focus(), tag + "i opens the details and keeps the ring")
+				_ok(not b._more.get_theme_stylebox("focus") is StyleBoxEmpty, tag + "i has a ring while it is on")
+				await _reach_all(b, tag + "details")
+				await _tap(pad, KEY_ENTER, JOY_BUTTON_A)
+				_ok(not b.details and b._more.has_focus(), tag + "i closes them")
+				if kind != "":
+					await _tap(pad, KEY_DOWN, JOY_BUTTON_DPAD_DOWN)
+					await _tap(pad, KEY_ENTER, JOY_BUTTON_A)
+					_ok(b.details and (b._goal_btns[kind] as Button).has_focus(), tag + "the side goal leads to its row")
+				var got: Array = []
+				b.done.connect(func(c: String): got.append(c))
+				b._go.grab_focus()
+				await _tap(pad, KEY_ENTER, JOY_BUTTON_A)
+				_ok(got.size() == 1, tag + "Start starts")
+				var a := InputEventJoypadButton.new()
+				a.button_index = JOY_BUTTON_A
+				_ok(not a.is_action("ui_accept"), tag + "in the battle A is only the dash again")
+				run.get_parent().free()
+	main.free()
+
+
+func _tap(pad: bool, code: Key, button: JoyButton) -> void:
+	for down: bool in [true, false]:
+		if pad:
+			var j := InputEventJoypadButton.new()
+			j.button_index = button
+			j.pressed = down
+			Input.parse_input_event(j)
+		else:
+			var k := InputEventKey.new()
+			k.keycode = code
+			k.physical_keycode = code
+			k.pressed = down
+			Input.parse_input_event(k)
+		for i in 3:
+			await process_frame
+
+
+func _reach_all(b: Control, what: String) -> void:
+	await process_frame
+	var vis := {b._go: true}
+	var todo: Array = [b._go]
+	while not todo.is_empty():
+		var c: Control = todo.pop_back()
+		for side in 4:
+			var n := c.find_valid_focus_neighbor(side)
+			if n != null and b.is_ancestor_of(n) and not vis.has(n):
+				vis[n] = true
+				todo.append(n)
+	for x: Button in _of(b, "Button"):
+		if x.is_visible_in_tree() and not x.disabled:
+			_ok(vis.has(x), what + ": '%s' is out of reach" % x.text)

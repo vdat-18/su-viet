@@ -169,6 +169,7 @@ const SCENES := {
 const Playtime := preload("res://src/core/playtime.gd")
 const Keymap := preload("res://src/core/keymap.gd")
 const Warmup := preload("res://src/core/warmup.gd")
+const Telex := preload("res://src/core/telex.gd")
 
 const Pal := preload("res://src/core/palette.gd")
 const TOAST_MARK := 28.0
@@ -248,6 +249,8 @@ func _ready() -> void:
 		start = "first_run"
 	get_window().size_changed.connect(func(): UI.fit_canvas(get_window(), not UI._wide_ok))
 	add_child(Playtime.new())
+	if Telex.wanted():
+		add_child(Telex.new())  # after the screens in the tree, so it sees every key before they do
 	add_child(preload("res://src/core/webguard.gd").new())  # pause on tab switch, slow-device hint
 	add_child(preload("res://src/core/voicepack.gd").new())  # web: narration arrives after start
 	if Warmup.staged_here(forced):

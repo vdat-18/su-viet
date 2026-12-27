@@ -10,6 +10,7 @@ extends Control
 ## players, the choice of side goals) is one tap away behind "i", see show_details(). While the controls practice is
 ## still ahead there is only the poster without side goal and "i". The hotkeys of hidden buttons do nothing.
 ## Keys: 1 / 2 / 3 pick a formation, I turns the details on and off, Enter or Space starts. Buttons are big for touch.
+## Arrows, Tab, the D-pad and the stick move between all buttons; Enter or gamepad A presses the one with the ring.
 ## The order (follow, line, ambush) matches the in-battle order keys 1 Follow / 2 Hold, so a
 ## key means the same thing before and during the battle.
 ## Dev: --brief=<ambush|line|follow> picks that formation by itself after a moment.
@@ -103,7 +104,32 @@ func _build() -> void:
 	add_child(dim)
 	UI.enter(dim, "fade")
 	resized.connect(_fit)
+	_pad_keys(true)
 	_build_sheet()
+
+
+## Gamepad A presses buttons here. main.gd takes that away for a battle, where A is the dash.
+func _pad_keys(on: bool) -> void:
+	if Fx.main != null and Fx.main.has_method("_pad_menu_keys"):
+		Fx.main._pad_menu_keys(on)
+
+
+## "i" pressed. A keyboard or gamepad player stays on it, to close the details the same way.
+func _toggle_details() -> void:
+	var stay := not _last_pointer and _more.has_focus()
+	show_details(not details)
+	if stay:
+		_more.grab_focus.call_deferred()   # after the new sheet has given it to Start
+	else:
+		_after_click()
+
+
+## The side goal on the poster pressed: on to the list of goals.
+func _open_goals() -> void:
+	show_details(true)
+	var row: Button = _goal_btns.get(str(run.side.get("kind")))
+	if row != null and not _last_pointer:
+		row.grab_focus.call_deferred()
 
 
 ## Poster or long form. The choices made so far stay; only the sheet is laid out again.
@@ -237,6 +263,20 @@ func _build_poster(root: VBoxContainer, left_w: float, right_w: float) -> void:
 		_add_go(foot, 340.0)
 	else:
 		_add_go(foot, 440.0)
+	# one column for up / down: "i", the side goal if there is one, the bottom row
+	var above: Button = side if side != null else _more
+	if above == null:
+		return
+	if side != null:
+		_link(_more, side)
+	for b: Button in _btns.values() + [_go]:
+		b.focus_neighbor_top = b.get_path_to(above)
+	_link(above, _go)
+
+
+static func _link(upper: Button, lower: Button) -> void:
+	upper.focus_neighbor_bottom = upper.get_path_to(lower)
+	lower.focus_neighbor_top = lower.get_path_to(upper)
 
 
 ## The side goal on the poster: its picture, how many, and the merit it is worth. A tap opens the details, where it is
@@ -245,7 +285,7 @@ func _side_chip() -> Button:
 	if simple or run.side == null or str(run.side.get("kind")) == "":
 		return null
 	var kind := str(run.side.get("kind"))
-	var b := UI.quiet(UI.button("", func(): show_details(true), Vector2(0, 64)))
+	var b := UI.quiet(UI.button("", _open_goals, Vector2(0, 64)))
 	b.name = "SideGoal"
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.set_meta("tip", str(run.side.title()) if run.side.has_method("title") else "")
@@ -360,7 +400,7 @@ func _build_head(root: VBoxContainer) -> void:
 	if details:
 		_build_chips(chips)
 	if not simple:
-		_more = UI.button("i", func(): show_details(not details); _after_click(), Vector2(56, 56))
+		_more = UI.button("i", _toggle_details, Vector2(56, 56))
 		_more.name = "Details"
 		_more.add_theme_font_override("font", ACCESS.font(UI.FONT_STRONG, "strong"))  # the title face would make it a Roman one
 		_more.add_theme_font_size_override("font_size", UI.fs(UI.T_H2))
@@ -773,6 +813,7 @@ func _finish() -> void:
 	if _closed:
 		return
 	_closed = true
+	_pad_keys(false)
 	done.emit(choice if has_army else "follow")
 	queue_free()
 
