@@ -21,7 +21,7 @@
  "sc_today_none": {"vi": "Hôm nay chưa có sự kiện nào trong sách. Mở lại vào ngày khác nhé!", "en": "No event is listed for today. Come back on another day!"},
  "sc_today_legend": {"vi": "Ngày này theo quy ước hoặc còn tranh luận", "en": "This date is by convention or still debated"},
  "sc_today_by": {"vi": "%s · đã chơi %d/%d bài", "en": "%s · played %d of %d lessons"},
- "sc_caption": {"vi": "Bạn đã chơi %d/%d bài và có %d sao trong Sử Việt!", "en": "I played %d of %d lessons and earned %d stars in Su Viet!"},
+ "sc_caption": {"vi": "Mình đã chơi %d/%d bài và có %d sao trong Sử Việt!", "en": "I played %d of %d lessons and earned %d stars in Su Viet!"},
  "sc_intro": {"vi": "Chọn kiểu thẻ, rồi lưu ảnh hoặc chia sẻ. Thẻ chỉ có số liệu học tập, không có thông tin liên lạc.", "en": "Pick a card style, then save the picture or share it. The card shows learning numbers only, no contact details."},
  "sc_pick": {"vi": "Kiểu thẻ", "en": "Card style"},
  "sc_name_show": {"vi": "Đang hiện tên: bấm để ẩn", "en": "Name shown: tap to hide"},

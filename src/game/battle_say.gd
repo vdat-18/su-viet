@@ -1,16 +1,18 @@
 extends RefCounted
 ## What the episode rules, side goal and events say during a battle. Static only:
 ##   const Say := preload("res://src/game/battle_say.gd")
-## One message has up to two parts in its strings file (src/data/ui/*.json):
+## One message has up to three parts in its strings file (src/data/ui/*.json):
 ##   "<key>"       the order: at most 8 words in each language, shown at once (toast);
 ##   "<key>_note"  the fact, legend, lesson or longer game rule, with its truth label: never shown in the fight,
-##                 kept by run.keep_fact() for the pause screen and the results.
-## Either part may be missing. tests/battle_words_tests.gd checks the lengths.
+##                 kept by run.keep_fact() for the pause screen and the results;
+##   "<key>_card"  a long note in at most 40 words, for the card after the wave (its "Read more" opens the note).
+## Any part may be missing. tests/battle_words_tests.gd checks the lengths.
 ##
 ## The rules and the side goal also offer hud_text() (at most 8 words), hud_icon() (one of ICONS) and
 ## hud_ratio() (0 to 1 for a bar, -1 = no bar).
 
 const NOTE := "_note"
+const CARD := "_card"
 const MAX_WORDS := 8
 const ICONS: Array[String] = ["arrow", "boat", "cart", "clock", "elephant", "flag", "gate", "gun", "person",
 	"rice", "scroll", "shield", "sprout", "stake", "sword", "tower", "wave"]
@@ -31,7 +33,10 @@ static func note(run, key: String) -> void:
 		return
 	var kept: Variant = run.get("facts_kept")
 	if not (kept is Array and (kept as Array).has(s)):
-		run.keep_fact(s)
+		if Loc.t(key + CARD) != key + CARD:
+			run.keep_fact(s, Loc.t(key + CARD))
+		else:
+			run.keep_fact(s)
 
 
 ## Words a reader has to read: signs such as "·" do not count, a number does.

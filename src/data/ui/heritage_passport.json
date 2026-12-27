@@ -16,7 +16,7 @@
   "en": "Visit sites with your family, answer questions on the spot and collect stamps."
  },
  "hp_intro": {
-  "vi": "Hộ chiếu dành cho những chuyến đi thật. Khi bạn đến một di tích, hãy nhấn Bạn đã đến để nhận dấu, trả lời hai câu hỏi bằng cách nhìn quanh và viết một ghi chú nhỏ.",
+  "vi": "Hộ chiếu dành cho những chuyến đi thật. Khi bạn đến một di tích, hãy nhấn Mình đã đến để nhận dấu, trả lời hai câu hỏi bằng cách nhìn quanh và viết một ghi chú nhỏ.",
   "en": "A passport for real trips. When you reach a site, tap I was here to earn its stamp, answer two questions by looking around and write a short note."
  },
  "hp_privacy": {
@@ -128,7 +128,7 @@
   "en": "Think first, then check. The signs on site may word things a little differently."
  },
  "hp_visit_btn": {
-  "vi": "Bạn đã đến",
+  "vi": "Mình đã đến",
   "en": "I was here"
  },
  "hp_unvisit_btn": {

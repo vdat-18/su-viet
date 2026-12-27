@@ -87,6 +87,7 @@ var plain_waves := false      # part of this battle was fought in just play
 var _gift := {}               # {hp, merit} earned while a panel was open: they fly to their counters once it is gone
 var facts_kept: Array[String] = []   # notes of this battle (keep_fact): pause screen and results
 var _facts_new: Array[String] = []   # ... not yet shown on the card after a wave (play and learn)
+var _facts_card := {}   # a long note -> its text for that card, 40 words at most
 var _banner_next := []        # [title, sub] of a banner that waits for a warning to end
 var _line_next := {}          # the spoken line that waits for its turn: {who, name, text, t}
 var _floated := {}            # words that have floated over the field in this battle
@@ -3861,10 +3862,12 @@ func _float_text(pos: Vector2, text: String, color: Color, big := false) -> void
 # ---------------------------------------------------------------- what is said (docs: main.gd, "messages in a battle")
 ## A fact, a legend's note or a longer rule, with its label. Never shown in the fight: it waits on the pause screen and
 ## in the results, and with play and learn on the card after the wave.
-func keep_fact(text: String) -> void:
+func keep_fact(text: String, card := "") -> void:
 	if text.strip_edges() == "" or facts_kept.has(text):
 		return
 	facts_kept.append(text)
+	if card != "":
+		_facts_card[text] = card
 	if learn:
 		_facts_new.append(text)
 
@@ -6078,6 +6081,7 @@ func _open_held_cards() -> void:
 		pic = "scroll"
 	else:
 		full = _facts_new.pop_front()
+		written = _facts_card.get(full, "")
 	held_cards.clear()
 	var short_text := written if written != "" else ShortText.brief(full)
 	var m := Control.new()

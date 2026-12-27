@@ -19,6 +19,7 @@ var _fail := 0
 func _init() -> void:
 	_shorts()
 	_player()
+	_own_voice()
 	print("PLAYER WORDS: %d ok, %d fail" % [_ok, _fail])
 	quit(1 if _fail > 0 else 0)
 
@@ -57,6 +58,19 @@ func _shorts() -> void:
 				if str(c["kind"]) != "true":
 					_check((HEDGES[lang] as Array).any(func(w: String): return s.to_lower().contains(w)), where + "no word says that it is not plain fact")
 	_check(n > 0, "no short texts found")
+
+
+## A button or a shared line that the player says ("I", "my" in English) is "mình", not "bạn"; "đội bạn" is the other team.
+func _own_voice() -> void:
+	for at: Array in [["parent", "pt_rest"], ["grade", "gr_all"], ["share_card", "sc_caption"], ["crossroads", "cr_random"], ["heritage_passport", "hp_visit_btn"], ["home_province", "qe_btn_mark"]]:
+		var s := str(_json("res://src/data/ui/%s.json" % at[0])[at[1]]["vi"])
+		_check(s.to_lower().contains("mình") and not s.to_lower().contains("bạn"), "%s is said by the player: %s" % [at[1], s])
+	var hp: Dictionary = _json("res://src/data/ui/heritage_passport.json")
+	_check(str(hp["hp_intro"]["vi"]).contains(str(hp["hp_visit_btn"]["vi"])), "the passport names its button")
+	var team := RegEx.create_from_string("(?i)đội bạn(?![\\p{L}])")
+	for f: String in ["res://src/data/hero_match.json", "res://src/data/ui.json"]:
+		_check(team.search(FileAccess.get_file_as_string(f)) == null, f + ": 'đội bạn' reads as the other team")
+	_check(not str(_json("res://src/data/ui.json")["tutor_rules"]["vi"]).contains("đã duyệt"), "no card is approved yet")
 
 
 ## The interface says "bạn" to everyone.

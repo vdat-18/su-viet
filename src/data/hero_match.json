@@ -17,7 +17,7 @@
    "answers": [
     {"vi": "Rủ các bạn ngồi lại, mỗi người nói một ý rồi cùng chọn.", "en": "Get everyone to sit down, share one idea each and choose together.", "pts": {"u": 2, "k": 1}},
     {"vi": "Nghĩ ra một cách vui để ai cũng thấy hợp lý.", "en": "Think of a fun idea that feels fair to everyone.", "pts": {"w": 2, "u": 1}},
-    {"vi": "Dám đứng lên nói thẳng điều bạn cho là đúng.", "en": "Stand up and say bravely what you think is right.", "pts": {"c": 2, "g": 1}},
+    {"vi": "Dám đứng lên nói thẳng điều mình cho là đúng.", "en": "Stand up and say bravely what you think is right.", "pts": {"c": 2, "g": 1}},
     {"vi": "Hỏi thầy cô hoặc tra sách xem ai đúng.", "en": "Ask the teacher or check a book to see who is right.", "pts": {"s": 2, "w": 1}}
    ]
   },
@@ -45,7 +45,7 @@
   },
   {
    "id": "q4",
-   "vi": "Đội bạn đang thua trong trận kéo co. Bạn làm gì?",
+   "vi": "Đội của bạn đang thua trong trận kéo co. Bạn làm gì?",
    "en": "Your team is losing the tug of war. What do you do?",
    "answers": [
     {"vi": "Xông lên đầu hàng, không sợ gì cả.", "en": "Rush to the front of the rope and fear nothing.", "pts": {"c": 2, "g": 1}},
@@ -67,7 +67,7 @@
   },
   {
    "id": "q6",
-   "vi": "Nhóm bạn được giao làm một dự án. Bạn thích nhận việc nào?",
+   "vi": "Nhóm của bạn được giao làm một dự án. Bạn thích nhận việc nào?",
    "en": "Your group has a project. Which job do you pick?",
    "answers": [
     {"vi": "Lập kế hoạch và chia việc cho mọi người.", "en": "Make the plan and share the jobs.", "pts": {"w": 2, "u": 1}},

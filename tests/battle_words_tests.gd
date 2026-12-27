@@ -3,7 +3,7 @@ extends SceneTree
 ## in each language, and facts, legends and lessons are kept for the pause screen with their truth label.
 ## Run:  bash tools/godot.sh --headless --path . -s res://tests/battle_words_tests.gd --quit-after 3000
 
-## Strings files that are only shown in a fight; every key counts except "_note" and "_long" ones.
+## Strings files that are only shown in a fight; every key counts except "_note", "_card" and "_long" ones.
 const FILES := ["coach", "foes", "events", "elites", "objectives"]
 ## In-fight strings that may be longer, and why.
 const EXCEPT := {
@@ -103,7 +103,7 @@ func _strings() -> void:
 			for l in ["vi", "en"]:
 				var s := str(d[k].get(l, ""))
 				_ok(s != "", "%s lacks %s" % [k, l])
-				if not (k.ends_with("_note") or k.ends_with("_long") or EXCEPT.has(k)):
+				if not (k.ends_with("_note") or k.ends_with("_card") or k.ends_with("_long") or EXCEPT.has(k)):
 					_short(s, "%s.%s %s" % [f, k, l])
 	for k: String in EXCEPT:
 		_ok(_all.has(k), "stale exception " + k)

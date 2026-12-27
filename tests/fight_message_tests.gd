@@ -23,7 +23,7 @@ func _initialize() -> void:
 	_main = load("res://src/main.tscn").instantiate()
 	root.add_child(_main)
 	await _frames(3)
-	for t: Callable in [test_order, test_long, test_long_danger, test_notice, test_banner_waits, test_swap, test_panels, test_notes, test_card_teaches, test_card_brief, test_card_short, test_phone_view, test_eras, test_strings]:
+	for t: Callable in [test_order, test_long, test_long_danger, test_notice, test_banner_waits, test_swap, test_panels, test_notes, test_card_teaches, test_card_brief, test_card_short, test_card_note, test_phone_view, test_eras, test_strings]:
 		var before := _fail
 		await t.call()
 		print("%s  %s" % ["PASS" if _fail == before else "FAIL", t.get_method()])
@@ -251,6 +251,42 @@ func test_card_short() -> void:
 			x.pressed.emit()
 	await _frames(2)
 	_check(_reads(r.modal, full), "read more shows the whole record")
+
+
+## The same card can show a note of the episode rule: 40 words at most too, with the whole note behind "Read more".
+func test_card_note() -> void:
+	var T: GDScript = load("res://src/core/short_text.gd")
+	var num := RegEx.create_from_string("[0-9]+")
+	for f: String in DirAccess.get_files_at("res://src/data/ui"):
+		if not f.ends_with(".json"):
+			continue
+		var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://src/data/ui/" + f))
+		for k: String in d:
+			if not k.ends_with("_note") or not d[k] is Dictionary:
+				continue
+			for lang: String in ["vi", "en"]:
+				var full := str(d[k][lang])
+				if not T.teaches(full):
+					continue
+				var card := str((d.get(k.trim_suffix("_note") + Say.CARD, {}) as Dictionary).get(lang, ""))
+				var shown: String = card if card != "" else T.brief(full)
+				_check(shown.split(" ", false).size() <= 40, "%s.%s: %d words after a wave" % [k, lang, shown.split(" ", false).size()])
+				for m: RegExMatch in num.search_all(card):
+					_check(full.contains(m.get_string()), "%s.%s: %s is not in the note" % [k, lang, m.get_string()])
+	var r := await _battle(true, "ep17b_nhaho1400")
+	r.held_cards.clear()
+	r._facts_new.clear()
+	r.facts_kept.clear()
+	Say.note(r, "td_rule_lesson_support")
+	r._open_held_cards()
+	await _frames(2)
+	_check(_reads(r.modal, _loc.t("td_rule_lesson_support_card")), "the short note comes first")
+	for x: Button in r.modal.find_children("*", "Button", true, false):
+		if x.text == _loc.t("learn_read_more"):
+			x.pressed.emit()
+	await _frames(2)
+	_check(_reads(r.modal, _loc.t("td_rule_lesson_support_note")), "read more shows the whole note")
+	_check(r.facts_kept == [_loc.t("td_rule_lesson_support_note")], "the pause screen keeps the whole note")
 
 
 func _reads(n: Node, text: String) -> bool:

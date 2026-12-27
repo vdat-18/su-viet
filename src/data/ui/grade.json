@@ -2,7 +2,7 @@
  "gr_title": {"vi": "Học theo lớp", "en": "Learn by grade"},
  "gr_ask": {"vi": "Bạn đang học lớp mấy?", "en": "Which grade are you in?"},
  "gr_grade": {"vi": "Lớp %s", "en": "Grade %s"},
- "gr_all": {"vi": "Bạn thích xem hết", "en": "I want to see everything"},
+ "gr_all": {"vi": "Mình thích xem hết", "en": "I want to see everything"},
  "gr_all_head": {"vi": "Tất cả các bài", "en": "All lessons"},
  "gr_change": {"vi": "Đổi lớp", "en": "Change grade"},
  "gr_progress": {"vi": "Đã học %d / %d bài", "en": "%d of %d lessons done"},

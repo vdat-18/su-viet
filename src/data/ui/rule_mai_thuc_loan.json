@@ -7,6 +7,10 @@
   "vi": "Sử chép Phùng Hưng vây phủ đô hộ ở Tống Bình (có thật). Trong game, các đoàn xe lương tiến về cổng thành: chặn được thì thành bị cô lập hơn, để lọt thì quân canh mạnh thêm. (Đoàn xe lương là thiết kế trò chơi, không phải sử liệu.)",
   "en": "The records say Phung Hung besieged the protectorate seat at Tong Binh (true). In the game, supply convoys head for the gate: each one stopped cuts the citadel off more, each one that gets through makes the garrison stronger. (The convoys are game design, not a source.)"
  },
+ "mt_rule_intro_card": {
+  "vi": "Sử chép Phùng Hưng vây phủ đô hộ ở Tống Bình (có thật). Trong game, chặn xe lương thì thành cô lập hơn, để lọt thì quân canh mạnh thêm. (Xe lương do game đặt ra, không phải sử liệu.)",
+  "en": "The records say Phung Hung besieged the protectorate seat at Tong Binh (true). In the game, stopping supply convoys cuts the citadel off; letting them through strengthens the garrison. (The convoys are game design, not a source.)"
+ },
  "mt_rule_cut": {
   "vi": "Chặn được xe lương!",
   "en": "Convoy stopped!"

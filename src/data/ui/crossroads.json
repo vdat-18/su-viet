@@ -1,7 +1,7 @@
 {
  "cr_title": {"vi": "Ngã rẽ lịch sử", "en": "History crossroads"},
  "cr_help": {"vi": "Mỗi ngã rẽ là một lúc nhân vật lịch sử phải đưa ra quyết định. Bạn chọn trước, rồi xem sử ghi họ đã làm gì, vì sao và chuyện gì xảy ra sau đó.", "en": "Each crossroads is a moment when a figure from history had to decide. You choose first, then see what the records say they did, why, and what followed."},
- "cr_random": {"vi": "Chọn một ngã rẽ cho bạn", "en": "Pick a crossroads for me"},
+ "cr_random": {"vi": "Chọn giúp mình một ngã rẽ", "en": "Pick a crossroads for me"},
  "cr_list": {"vi": "Danh sách ngã rẽ", "en": "All crossroads"},
  "cr_empty": {"vi": "Chưa có ngã rẽ nào để chơi.", "en": "No crossroads to play yet."},
  "cr_st_learned": {"vi": "★ Bạn đã học bài này", "en": "★ You have studied this lesson"},
