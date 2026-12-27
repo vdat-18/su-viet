@@ -767,7 +767,7 @@ static func _hint_input(e: InputEvent, b: Button) -> void:
 			b.set_meta("hold_pos", mb.global_position)
 			b.set_meta("hold_fired", false)
 			if mb.device == InputEvent.DEVICE_ID_EMULATION and b.is_inside_tree():
-				b.get_tree().create_timer(HOLD_SEC, true, false, true).timeout.connect(_hold_fire.bind(b, _hold_serial))
+				b.get_tree().create_timer(HOLD_SEC, true, false, true).timeout.connect(_hold_fire.bind(b.get_instance_id(), _hold_serial))
 		else:
 			b.set_meta("hold_id", 0)
 			if b.get_meta("hold_fired", false):
@@ -780,8 +780,10 @@ static func _hint_input(e: InputEvent, b: Button) -> void:
 			b.set_meta("hold_id", 0)  # a drag (scrolling) is not a hold
 
 
-static func _hold_fire(b: Button, id: int) -> void:
-	if not is_instance_valid(b) or not b.is_inside_tree() or int(b.get_meta("hold_id", 0)) != id:
+## The button comes as an id: a tap often removes it before the time is up, and a freed object cannot be passed on.
+static func _hold_fire(which: int, id: int) -> void:
+	var b := instance_from_id(which) as Button
+	if b == null or not b.is_inside_tree() or int(b.get_meta("hold_id", 0)) != id:
 		return
 	var tip := hint_for(b)
 	if tip == "":

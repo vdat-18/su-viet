@@ -25,6 +25,7 @@ func _initialize() -> void:
 	_shared()
 	await _motion()
 	_labels()
+	await _tapped_away()
 	await _page()
 	if FileAccess.file_exists(_save.path):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(_save.path))
@@ -176,6 +177,29 @@ func _labels() -> void:
 	_check(is_equal_approx(red.get_theme_color("font_color").a, 0.5), "other colours keep their alpha")
 	red.free()
 	_check(not UIS.kind_badge("legend").contains("a8761a"), "legend badge uses the readable gold")
+
+
+class Errors extends Logger:
+	var seen: Array[String] = []
+	func _log_error(_function: String, _file: String, _line: int, code: String, rationale: String, _editor_notify: bool, _error_type: int, _script_backtraces: Array[ScriptBacktrace]) -> void:
+		seen.append(code + " " + rationale)
+
+
+## A finger taps a button and its screen closes before the press could count as a hold: no script error.
+func _tapped_away() -> void:
+	var b: Button = UIS.button("x", func(): pass)
+	root.add_child(b)
+	var down := InputEventMouseButton.new()
+	down.button_index = MOUSE_BUTTON_LEFT
+	down.pressed = true
+	down.device = InputEvent.DEVICE_ID_EMULATION
+	var log := Errors.new()
+	OS.add_logger(log)
+	UIS._hint_input(down, b)
+	b.free()
+	await create_timer(UIS.HOLD_SEC + 0.2, true, false, true).timeout
+	OS.remove_logger(log)
+	_check(log.seen.is_empty(), "a tap that removes its button leaves no error: " + str(log.seen))
 
 
 func _page() -> void:
