@@ -193,7 +193,7 @@ on('keydown', (e) => {
 		last = c;
 		if (held.has(c)) { stop(e); } else if (c) { real.add(c); }
 		watch();
-	}
+	} else { last = ''; watch(); }
 });
 on('keypress', (e) => { if (blind) { stop(e); feed(e.key); } });
 on('keyup', (e) => {

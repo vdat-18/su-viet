@@ -125,6 +125,12 @@ const tests = {
 		rewrite(0, 'ư'); log(); run(300); real('A'); run(300); lift('A'); log(); run(6000); assert.strictEqual(log(), '');
 		lift('W'); assert.strictEqual(log(), '-KeyW');
 	},
+	'a dash with Shift does not stop a held W'() {
+		rewrite(0, 'ư'); log(); run(300); fire('keydown', { code: 'ShiftLeft', key: 'Shift', keyCode: 16 });
+		fire('keyup', { code: 'ShiftLeft', key: 'Shift', keyCode: 16 }); log(); run(6000); assert.strictEqual(log(), '');
+		lift('W'); assert.strictEqual(log(), '-KeyW');
+		rewrite(0, 'ư'); fire('keydown', { code: 'ShiftLeft', key: 'Shift' }); log(); run(16000); assert.strictEqual(log(), '-KeyW', 'a lost keyup still ends');
+	},
 	'two keys within the 12 ms of one burst'() {
 		packet('ư'); run(5); back(); rewrite(0, 'ứ'); assert.strictEqual(log(), '+KeyW +KeyS');
 		env = make(); packet('ư'); run(5); fire('keydown', { code: 'Space', key: ' ' }); assert.strictEqual(log(), '+KeyW +Space');
