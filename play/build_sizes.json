@@ -2,13 +2,16 @@
  "voice_packs": 39,
  "voice_packs_total": 39201204,
  "voice_pack_max": 1641496,
+ "art_packs": 38,
+ "art_packs_total": 34858360,
+ "art_pack_max": 2371560,
  "voice_legacy": 0,
- "first_visit": 82670442,
+ "first_visit": 53383326,
  "manifest": 3231,
  "wasm": 39514754,
  "wasm_gzip": 10114291,
- "pck": 43155688,
+ "pck": 13868572,
  "voice": 39201204,
- "shell": 20362,
- "total": 122424263
+ "shell": 20391,
+ "total": 127995536
 }
