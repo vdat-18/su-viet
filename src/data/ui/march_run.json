@@ -106,7 +106,7 @@
  "mr_xp_gain": {"vi": "Kinh nghiệm +%d", "en": "Experience +%d"},
  "mr_new_badge": {"vi": "Huy hiệu mới: %s", "en": "New badge: %s"},
  "mr_new_route": {"vi": "Mở khóa tuyến đường: %s", "en": "Route unlocked: %s"},
- "mr_learn_head": {"vi": "Em vừa học", "en": "What you just learned"},
+ "mr_learn_head": {"vi": "Bạn vừa học", "en": "What you just learned"},
  "mr_learn_note": {"vi": "Bản nháp AI cần giáo viên duyệt.", "en": "AI draft, needs a teacher's review."},
  "mr_keys": {"vi": "Phím: 1-5 để chọn, P tạm dừng.", "en": "Keys: 1-5 to choose, P to pause."},
  "mr_empty": {"vi": "Chưa có dữ liệu.", "en": "No data yet."}

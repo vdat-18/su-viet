@@ -1,6 +1,6 @@
 {
  "gp_d_codex": {
-  "vi": "Đọc các thẻ lịch sử em đã mở.",
+  "vi": "Đọc các thẻ lịch sử bạn đã mở.",
   "en": "Read the history cards you have unlocked."
  },
  "gp_d_review": {
@@ -20,7 +20,7 @@
   "en": "Quick games: who is who, places, true or false."
  },
  "gp_d_album": {
-  "vi": "Xem bộ sưu tập thẻ của em.",
+  "vi": "Xem bộ sưu tập thẻ của bạn.",
   "en": "Look through your card collection."
  },
  "gp_d_vnmap": {
@@ -32,7 +32,7 @@
   "en": "See how one story leads to the next."
  },
  "gp_d_tutor": {
-  "vi": "Hỏi Ông Sử điều em thắc mắc.",
+  "vi": "Hỏi Ông Sử điều bạn thắc mắc.",
   "en": "Ask Ong Su what you wonder about."
  },
  "gp_d_vocab": {
@@ -76,7 +76,7 @@
   "en": "Country names and capitals through time."
  },
  "gp_d_street_names": {
-  "vi": "Tìm hiểu người đứng sau tên đường quê em.",
+  "vi": "Tìm hiểu người đứng sau tên đường quê bạn.",
   "en": "Find who your street names remember."
  },
  "gp_d_two_views": {
@@ -188,7 +188,7 @@
   "en": "Write your own quiz and share it."
  },
  "gp_d_hero_match": {
-  "vi": "Trả lời vui để xem em giống nhân vật nào.",
+  "vi": "Trả lời vui để xem bạn giống nhân vật nào.",
   "en": "A fun quiz to see which figure you resemble."
  },
  "gp_d_instruments": {
@@ -344,19 +344,19 @@
   "en": "What to play today?"
  },
  "gp_desc": {
-  "vi": "Trả lời 3 câu, nhận 3 gợi ý hợp với em.",
+  "vi": "Trả lời 3 câu, nhận 3 gợi ý hợp với bạn.",
   "en": "Answer 3 quick questions, get 3 picks for you."
  },
  "gp_q_time": {
-  "vi": "Em có bao lâu?",
+  "vi": "Bạn có bao lâu?",
   "en": "How much time do you have?"
  },
  "gp_q_mood": {
-  "vi": "Em muốn chơi kiểu nào?",
+  "vi": "Bạn muốn chơi kiểu nào?",
   "en": "What mood are you in?"
  },
  "gp_q_who": {
-  "vi": "Em chơi với ai?",
+  "vi": "Bạn chơi với ai?",
   "en": "Who is playing?"
  },
  "gp_t2": {
@@ -416,7 +416,7 @@
   "en": "Start over"
  },
  "gp_result": {
-  "vi": "Gợi ý cho em hôm nay",
+  "vi": "Gợi ý cho bạn hôm nay",
   "en": "Picks for you today"
  },
  "gp_step": {
@@ -444,7 +444,7 @@
   "en": "Play together"
  },
  "gp_note": {
-  "vi": "Gợi ý chỉ là ước chừng. Em chọn trò nào cũng được.",
+  "vi": "Gợi ý chỉ là ước chừng. Bạn chọn trò nào cũng được.",
   "en": "These are only guesses. Pick whatever you like."
  }
 }

@@ -216,6 +216,10 @@
     "vi": "Bà được gọi là Bà Triệu, Triệu Thị Trinh hay Triệu Ẩu. Tên riêng thật của bà không rõ. Nhiều sách chép bà sinh khoảng năm 226 và mất lúc 21–23 tuổi, nhưng đây là con số không chắc chắn. Quê bà được cho là ở Cửu Chân, Thanh Hóa ngày nay.",
     "en": "She is called Lady Trieu, Trieu Thi Trinh or Trieu Au. Her real given name is unknown. Many books say she was born around 226 and died at 21 to 23, but these figures are uncertain. Her home is said to be in Cuu Chan, modern Thanh Hoa."
    },
+   "short": {
+    "vi": "Bà được gọi là Bà Triệu, Triệu Thị Trinh hay Triệu Ẩu; tên thật không rõ. Nhiều sách chép bà sinh khoảng năm 226, mất lúc 21–23 tuổi, nhưng con số này không chắc chắn.",
+    "en": "She is called Lady Trieu, Trieu Thi Trinh or Trieu Au; her real name is unknown. Many books say she was born around 226 and died at 21 to 23, but these figures are uncertain."
+   },
    "source": "Wikipedia en: Lady Triệu; Bảo tàng Lịch sử quốc gia; Quân đội nhân dân",
    "vocab": [
     {"en": "heroine", "vi": "nữ anh hùng"},
@@ -272,6 +276,10 @@
     "vi": "Hình ảnh bà cưỡi voi, mặc áo vàng ra trận, và những chuyện lạ về vóc dáng của bà chỉ có trong sách và truyện kể về sau. Các nhà sử học coi đó là truyền thuyết. Nó thể hiện lòng ngưỡng mộ của người đời sau.",
     "en": "The images of her riding an elephant into battle in a golden robe, and the strange tales about her build, appear only in later books and stories. Historians treat them as legend. They show the admiration of later generations."
    },
+   "short": {
+    "vi": "Chuyện bà cưỡi voi, mặc áo vàng ra trận và vóc dáng lạ kỳ của bà chỉ có trong sách và truyện kể về sau. Các nhà sử học coi đó là truyền thuyết.",
+    "en": "The stories of her riding an elephant into battle in a golden robe, and of her strange build, appear only in later books and tales. Historians treat them as legend."
+   },
    "source": "Wikipedia en: Lady Triệu; Bảo tàng Lịch sử quốc gia",
    "vocab": [
     {"en": "elephant", "vi": "con voi"},
@@ -285,6 +293,10 @@
    "body": {
     "vi": "Sách cũ kể bà từng nói muốn cưỡi cơn gió mạnh, đạp sóng dữ, chém cá kình ở biển Đông. Từng chữ được chép khác nhau, chưa chắc là lời bà nói thật. Vì vậy trong game, nhân vật lịch sử không có lời thoại tự bịa.",
     "en": "Later books say she once declared she wished to ride the great winds, tread the fierce waves and slay the sea whales. The wording differs between books, and it may not be her real words. That is why historical figures have no invented lines in the game."
+   },
+   "short": {
+    "vi": "Sách cũ kể bà từng nói muốn cưỡi cơn gió mạnh, đạp sóng dữ, chém cá kình ở biển Đông. Từng chữ được chép khác nhau, chưa chắc là lời bà nói thật.",
+    "en": "Later books say she once declared she wished to ride the great winds, tread the fierce waves and slay the sea whales. The wording differs between books, and it may not be her real words."
    },
    "source": "Wikipedia en: Lady Triệu (các dị bản)",
    "vocab": [
@@ -300,6 +312,10 @@
     "vi": "Các sách chép khác nhau: có sách nói bà bị giết, có sách nói bà tự vẫn, và nơi an táng không rõ. Truyền thống Việt Nam kể bà hy sinh ở núi Tùng, Hậu Lộc, Thanh Hóa. Ngày mất cũng được ghi khác nhau.",
     "en": "Books differ: some say she was put to death, others that she took her own life, and her burial place is unknown. Vietnamese tradition says she died on Tung Mountain, Hau Loc, Thanh Hoa. The date of her death is also given differently."
    },
+   "short": {
+    "vi": "Các sách chép khác nhau: có sách nói bà bị giết, có sách nói bà tự vẫn. Truyền thống Việt Nam kể bà hy sinh ở núi Tùng, Hậu Lộc, Thanh Hóa. Nơi an táng không rõ.",
+    "en": "Books differ: some say she was put to death, others that she took her own life. Vietnamese tradition says she died on Tung Mountain, Hau Loc, Thanh Hoa. Her burial place is unknown."
+   },
    "source": "Wikipedia en: Lady Triệu; Bảo tàng Lịch sử quốc gia; Quân đội nhân dân",
    "vocab": [
     {"en": "fate", "vi": "số phận"},
@@ -313,6 +329,10 @@
    "body": {
     "vi": "Dù nổi dậy thất bại, Bà Triệu được người Việt nhớ đến như một nữ anh hùng chống Bắc thuộc. Sách sử và truyện dân gian nhiều đời đều tôn vinh bà. Cách kể về bà thay đổi theo thời gian, nên cần phân biệt sử liệu với truyền thuyết.",
     "en": "Although the revolt failed, Lady Trieu is remembered by the Viet as a heroine against the Northern Domination. Histories and folk tales across many eras honour her. How she is told changes over time, so we should separate records from legend."
+   },
+   "short": {
+    "vi": "Dù nổi dậy thất bại, Bà Triệu được nhớ đến như một nữ anh hùng chống Bắc thuộc. Cách kể về bà thay đổi theo thời gian, nên cần phân biệt sử liệu với truyền thuyết.",
+    "en": "Although the revolt failed, Lady Trieu is remembered as a heroine against the Northern Domination. How she is told changes over time, so we should separate records from legend."
    },
    "source": "Bảo tàng Lịch sử quốc gia; Wikipedia en: Lady Triệu",
    "vocab": [

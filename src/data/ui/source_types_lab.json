@@ -16,7 +16,7 @@
   "en": "Sort sources into objects, writing, spoken tales and pictures. Ask who made them, when, and what they can prove."
  },
  "srt__intro": {
-  "vi": "Mỗi thẻ là một nguồn sử liệu. Em xếp thẻ vào đúng loại, trả lời 3 câu hỏi về vài thẻ, rồi xếp 3 nguồn cùng nói về một sự kiện theo thứ tự gần thời điểm xảy ra nhất. Không có giới hạn thời gian.",
+  "vi": "Mỗi thẻ là một nguồn sử liệu. Bạn xếp thẻ vào đúng loại, trả lời 3 câu hỏi về vài thẻ, rồi xếp 3 nguồn cùng nói về một sự kiện theo thứ tự gần thời điểm xảy ra nhất. Không có giới hạn thời gian.",
   "en": "Each card is a source. Sort cards into the right kind, answer 3 questions on a few cards, then put 3 sources about one event in order, closest in time first. No time limit."
  },
  "srt__rules": {
@@ -232,11 +232,11 @@
   "en": "Check the order"
  },
  "srt__lad_ok": {
-  "vi": "Đúng thứ tự. Em được %d trên 3 điểm.",
+  "vi": "Đúng thứ tự. Bạn được %d trên 3 điểm.",
   "en": "Right order. You scored %d of 3 points."
  },
  "srt__lad_no": {
-  "vi": "Chưa đúng hết. Em được %d trên 3 điểm. Thứ tự đúng ở dưới.",
+  "vi": "Chưa đúng hết. Bạn được %d trên 3 điểm. Thứ tự đúng ở dưới.",
   "en": "Not all right. You scored %d of 3 points. The right order is below."
  },
  "srt__lad_row": {
@@ -272,7 +272,7 @@
   "en": "Ladder: %d points"
  },
  "srt__res_best": {
-  "vi": "Số sao cao nhất của em: %d",
+  "vi": "Số sao cao nhất của bạn: %d",
   "en": "Your best stars: %d"
  },
  "srt__again": {

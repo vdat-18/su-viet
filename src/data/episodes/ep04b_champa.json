@@ -227,7 +227,7 @@
  ],
  "tips": [
   {
-   "vi": "Khi có thuyền buôn cập bến, đứng ở bến cho tới khi vòng đầy: em được hồi sức và thêm lính giữ cảng.",
+   "vi": "Khi có thuyền buôn cập bến, đứng ở bến cho tới khi vòng đầy: bạn được hồi sức và thêm lính giữ cảng.",
    "en": "When a merchant ship docks, stand at the quay until the ring fills: you recover strength and gain a harbour guard."
   },
   {
@@ -567,6 +567,10 @@
     "vi": "Truyền thuyết kể rằng Po Nagar là nữ thần xuất hiện từ biển hoặc từ mây, dạy dân trồng lúa và dệt vải. Người Việt gọi bà là Thiên Y A Na. Đây là truyền thuyết và tín ngưỡng, không phải sự kiện lịch sử có ngày tháng.",
     "en": "Legend says Po Nagar was a goddess who appeared from the sea or the clouds and taught people to grow rice and weave cloth. The Viet call her Thien Y A Na. It is a legend and a belief, not a historical event with a date."
    },
+   "short": {
+    "vi": "Truyền thuyết kể nữ thần Po Nagar hiện ra từ biển hoặc từ mây, dạy dân trồng lúa, dệt vải. Người Việt gọi bà là Thiên Y A Na. Đây là tín ngưỡng, không phải sự kiện lịch sử.",
+    "en": "Legend says the goddess Po Nagar appeared from the sea or the clouds and taught people to grow rice and weave. The Viet call her Thien Y A Na. This is a belief, not a historical event."
+   },
    "source": "Wikipedia vi: Tháp Bà Ponagar; truyền thuyết dân gian qua nguồn thứ cấp",
    "vocab": [
     {
@@ -589,6 +593,10 @@
    "body": {
     "vi": "Dara là nhân vật do trò chơi tạo ra. Toán cướp biển và trận giữ bến cũng là hư cấu, không phải kẻ thù có thật nào và càng không phải một dân tộc nào. Các vua, năm tháng và địa danh trong bài là thật.",
     "en": "Dara is a character created by the game. The pirates and the harbour fight are fiction as well, not any real enemy and certainly not any people. The kings, years and places in this episode are real."
+   },
+   "short": {
+    "vi": "Dara, toán cướp biển và trận giữ bến là hư cấu; bọn cướp không phải một dân tộc nào. Các vua, năm tháng và địa danh trong bài là thật.",
+    "en": "Dara, the pirates and the harbour fight are fiction; the pirates do not stand for any people. The kings, years and places in this episode are real."
    },
    "source": "Game",
    "vocab": [

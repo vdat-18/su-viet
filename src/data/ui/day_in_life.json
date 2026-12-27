@@ -1,18 +1,18 @@
 {
  "dil_title": {
-  "vi": "Một ngày của em ở thời xưa",
+  "vi": "Một ngày của bạn ở thời xưa",
   "en": "A Day of Your Own in the Past"
  },
  "dil_btn": {
-  "vi": "Một ngày của em ở thời xưa",
+  "vi": "Một ngày của bạn ở thời xưa",
   "en": "A Day of Your Own in the Past"
  },
  "dil_menu_title": {
-  "vi": "Một ngày của em ở thời xưa",
+  "vi": "Một ngày của bạn ở thời xưa",
   "en": "A Day of Your Own in the Past"
  },
  "dil_blurb": {
-  "vi": "Chọn một vai, sống thử năm khoảnh khắc của một ngày thời xưa và xem em khác ngày nay ở đâu.",
+  "vi": "Chọn một vai, sống thử năm khoảnh khắc của một ngày thời xưa và xem bạn khác ngày nay ở đâu.",
   "en": "Pick a role, live five moments of an ordinary day long ago and see how it differs from today."
  },
  "dil_empty": {
@@ -20,7 +20,7 @@
   "en": "No data yet."
  },
  "dil_intro": {
-  "vi": "Chọn một vai rồi đi qua năm khoảnh khắc của một ngày. Ở mỗi khoảnh khắc em chọn một việc. Không có đúng hay sai: sau mỗi lựa chọn, em sẽ thấy sử sách và khảo cổ nói gì, điều nào chắc chắn, điều nào còn tranh luận, điều nào là phỏng dựng.",
+  "vi": "Chọn một vai rồi đi qua năm khoảnh khắc của một ngày. Ở mỗi khoảnh khắc bạn chọn một việc. Không có đúng hay sai: sau mỗi lựa chọn, bạn sẽ thấy sử sách và khảo cổ nói gì, điều nào chắc chắn, điều nào còn tranh luận, điều nào là phỏng dựng.",
   "en": "Pick a role and walk through five moments of one day. At each moment you choose an action. There is no right or wrong: after each choice you see what history and archaeology say, what is certain, what is debated and what is reconstructed."
  },
  "dil_progress": {
@@ -28,7 +28,7 @@
   "en": "Finished %d of %d roles"
  },
  "dil_pick_role": {
-  "vi": "Em muốn là ai?",
+  "vi": "Bạn muốn là ai?",
   "en": "Who do you want to be?"
  },
  "dil_done_mark": {
@@ -56,11 +56,11 @@
   "en": "Moment %d of %d"
  },
  "dil_what_do": {
-  "vi": "Em làm gì?",
+  "vi": "Bạn làm gì?",
   "en": "What do you do?"
  },
  "dil_you_chose": {
-  "vi": "Em chọn: %s",
+  "vi": "Bạn chọn: %s",
   "en": "You chose: %s"
  },
  "dil_then_h": {
@@ -84,7 +84,7 @@
   "en": "End the day"
  },
  "dil_sum_title": {
-  "vi": "Ngày của em",
+  "vi": "Ngày của bạn",
   "en": "Your day"
  },
  "dil_sum_counts": {
@@ -92,7 +92,7 @@
   "en": "In this day: %d verified, %d debated or thinly sourced, %d reconstructed."
  },
  "dil_sum_hint": {
-  "vi": "Nhớ rằng phỏng dựng nghĩa là sử gia chưa biết chắc. Em có thể đi lại và chọn khác.",
+  "vi": "Nhớ rằng phỏng dựng nghĩa là sử gia chưa biết chắc. Bạn có thể đi lại và chọn khác.",
   "en": "Reconstructed means historians do not know for sure. You can go again and choose differently."
  },
  "dil_sum_today": {

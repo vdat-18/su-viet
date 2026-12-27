@@ -191,7 +191,7 @@
    "en": "Stand at the trench head (gold ring) to dig faster. Allies nearby help too."
   },
   {
-   "vi": "Ở trong hào, em ít bị trúng đạn hơn. Vòng đỏ là chỗ đạn địch sắp rơi (luật của trò chơi).",
+   "vi": "Ở trong hào, bạn ít bị trúng đạn hơn. Vòng đỏ là chỗ đạn địch sắp rơi (luật của trò chơi).",
    "en": "Inside the trench you are hit less. A red circle shows where enemy fire will land (a game rule)."
   },
   {
@@ -251,7 +251,7 @@
      "en": "The Storyteller"
     },
     "text": {
-     "vi": "Ngọn cờ đã tung bay trên đồi A1. Em đã làm rất tốt!",
+     "vi": "Ngọn cờ đã tung bay trên đồi A1. Bạn đã làm rất tốt!",
      "en": "The flag now flies over Hill A1. You did very well!"
     }
    }
@@ -415,6 +415,10 @@
    "body": {
     "vi": "Hội nghị Giơ-ne-vơ họp từ 26/4 đến 21/7/1954. Hiệp định về Việt Nam được ký ngày 20/7, Tuyên bố cuối cùng ngày 21/7; sách giáo khoa thường ghi 21/7. Pháp công nhận độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ Việt Nam.",
     "en": "The Geneva Conference ran from 26 April to 21 July 1954. The agreement on Viet Nam was signed on 20 July and the Final Declaration on 21 July; textbooks usually give 21 July. France recognised Viet Nam's independence, sovereignty, unity and territorial integrity."
+   },
+   "short": {
+    "vi": "Hội nghị Giơ-ne-vơ họp từ 26/4 đến 21/7/1954. Hiệp định về Việt Nam ký ngày 20/7; sách giáo khoa thường ghi 21/7. Pháp công nhận độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ Việt Nam.",
+    "en": "The Geneva Conference ran from 26 April to 21 July 1954. The agreement on Viet Nam was signed on 20 July; textbooks usually give 21 July. France recognised Viet Nam's independence, sovereignty, unity and territorial integrity."
    },
    "source": "Wikipedia: 1954 Geneva Conference; nhandan.vn (Hiệp định Geneva); chinhphu.vn; Britannica: Geneva Accords",
    "vocab": [

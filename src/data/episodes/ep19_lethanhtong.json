@@ -319,6 +319,10 @@
     "vi": "Lê Thánh Tông bỏ các chức tể tướng cũ, lập Lục bộ, Lục khoa và Ngự sử đài, chia cả nước thành 13 thừa tuyên (có thêm Quảng Nam năm 1471). Các sách chép năm hoàn thành việc chia khác nhau, khoảng 1469–1471.",
     "en": "Le Thanh Tong abolished the old chief-minister posts, set up the Six Ministries, Six Offices and an Inspectorate, and divided the country into 13 provinces (with Quang Nam added in 1471). Books date the completion of the division differently, around 1469-1471."
    },
+   "short": {
+    "vi": "Lê Thánh Tông bỏ các chức tể tướng cũ, lập Lục bộ, Lục khoa, Ngự sử đài, chia nước thành 13 thừa tuyên. Năm hoàn thành các sách chép khác nhau, khoảng 1469–1471.",
+    "en": "Le Thanh Tong abolished the old chief-minister posts, set up the Six Ministries, Six Offices and an Inspectorate, and divided the country into 13 provinces. Books date the completion differently, around 1469-1471."
+   },
    "source": "Wikipedia vi/en: Lê Thánh Tông; VnDoc: Lịch sử 11 bài 10",
    "vocab": [
     {
@@ -502,6 +506,10 @@
    "body": {
     "vi": "Toán đạo tặc, tên thủ lĩnh và cậu học trò là nhân vật hư cấu của trò chơi. Thời Hồng Đức chủ yếu là thời bình; màn chơi chiến đấu chỉ là cách chơi mô phỏng, không phải trận đánh trong sử sách.",
     "en": "The raiders, their chief and the young student are fictional characters from the game. The Hong Duc era was mostly a time of peace; the combat level is only a gameplay abstraction, not a battle from history books."
+   },
+   "short": {
+    "vi": "Toán đạo tặc, tên thủ lĩnh và cậu học trò là hư cấu. Thời Hồng Đức chủ yếu là thời bình; trận trong màn chơi không phải trận đánh trong sử sách.",
+    "en": "The raiders, their chief and the young student are fiction. The Hong Duc era was mostly a time of peace; the fight in this level is not a battle from history books."
    },
    "source": "Game",
    "vocab": [

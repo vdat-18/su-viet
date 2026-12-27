@@ -29,6 +29,8 @@
 ## Kỹ thuật
 - Một khoá lưu `learn` (bool, mặc định true) và một hàm hỏi chung, ví dụ `Learn.on(args)`; không rải `Save.get_v` khắp nơi.
 - Điểm chạm: `first_run.gd`, `menu.gd`, `settings.gd`, `journey.gd`, `timeline.gd`, `results.gd`, `run.gd` (`_after_wave`, `_endless_next`, `_open_quiz`, `_bark`, lúc nhặt thẻ), `save_schema.gd`, `classroom.gd`.
+- Thẻ sau đợt đánh: tối đa 40 chữ mỗi thứ tiếng. Thẻ dài có mục `short` {vi, en} viết tay trong JSON bài; nút "Đọc thêm" mở thẻ đủ (`body`). Giữ mọi chữ rào đón (truyền thuyết, còn tranh luận, sách chép khác nhau).
+- Gọi người chơi là "bạn"; "em" chỉ cho anh chị em, trẻ em, lời nhân vật và tài liệu lớp học. `tests/player_words_tests.gd` kiểm cả hai việc.
 - Rà mọi mục tiêu, huy hiệu, sao cần câu trả lời đúng (`goals_logic.gd`): không được đòi thứ mà "Chơi thôi" không có.
 
 ## Kiểm tra

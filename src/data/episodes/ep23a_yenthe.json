@@ -219,7 +219,7 @@
    "en": "Enemy archers hurt a lot. Take them out first."
   },
   {
-   "vi": "Lính nặng chậm nhưng chắc. Đừng để chúng vây em.",
+   "vi": "Lính nặng chậm nhưng chắc. Đừng để chúng vây bạn.",
    "en": "Heavy troops are slow but tough. Do not let them surround you."
   }
  ],
@@ -344,6 +344,10 @@
     "vi": "Hoàng Hoa Thám, thường gọi là Đề Thám, là thủ lĩnh nổi tiếng nhất của Yên Thế. Dân gian gọi ông là Hùm thiêng Yên Thế. Ông bị giết hại năm 1913. Năm sinh của ông được các sách chép rất khác nhau (1858 là con số hay gặp nhất, nhưng có thuyết nói 1836 hoặc khác) nên game không nêu.",
     "en": "Hoang Hoa Tham, usually called De Tham, was the best-known leader of Yen The. Folk memory calls him the Sacred Tiger of Yen The. He was killed in 1913. Books give his birth year very differently (1858 is the most common figure, but some say 1836 or other years), so the game leaves it out."
    },
+   "short": {
+    "vi": "Hoàng Hoa Thám, thường gọi là Đề Thám, là thủ lĩnh nổi tiếng nhất của Yên Thế, dân gian gọi là Hùm thiêng Yên Thế. Ông bị giết hại năm 1913. Năm sinh các sách chép rất khác nhau.",
+    "en": "Hoang Hoa Tham, usually called De Tham, was the best-known leader of Yen The; folk memory calls him the Sacred Tiger. He was killed in 1913. Books give his birth year very differently."
+   },
    "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; Wikipedia en: Yên Thế Insurrection; Britannica: De Tham",
    "vocab": [
     {
@@ -366,6 +370,10 @@
    "body": {
     "vi": "Tháng 10 năm 1894 hai bên giảng hòa tạm thời; theo một số sách, Pháp để Đề Thám cai quản bốn tổng quanh Yên Thế một thời gian. Năm 1895 chiến sự lại nổ ra, và tháng 12 năm 1897 có lần hòa hoãn thứ hai, kéo dài đến đầu năm 1909. Trong thời gian này nghĩa quân giữ vùng đất của mình và chuẩn bị lực lượng. Các sách chép chi tiết thỏa thuận và ngày tháng hơi khác nhau.",
     "en": "In October 1894 the two sides made a temporary peace; according to some books, the French let De Tham govern four cantons around Yen The for a while. Fighting broke out again in 1895, and in December 1897 came a second truce, lasting until early 1909. In this time the fighters held their land and prepared their forces. Books give the terms and exact dates slightly differently."
+   },
+   "short": {
+    "vi": "Hai bên hòa hoãn hai lần: tháng 10 năm 1894, rồi từ tháng 12 năm 1897 đến đầu năm 1909. Nghĩa quân dùng thời gian này để giữ đất và chuẩn bị. Chi tiết các sách chép hơi khác nhau.",
+    "en": "The two sides made two truces: in October 1894, then from December 1897 to early 1909. The fighters used the time to hold their land and prepare. Books give the details slightly differently."
    },
    "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; Wikipedia en: Yên Thế Insurrection; Britannica: De Tham",
    "vocab": [
@@ -436,6 +444,10 @@
     "vi": "Tháng 6 năm 1908, một số binh lính Pháp ở Hà Nội bị đầu độc (vụ Hà Thành đầu độc). Pháp cho rằng có liên quan đến Yên Thế và dùng đó làm cớ để mở các chiến dịch càn quét lớn. Nhiều sách nói Đề Thám có ủng hộ kế hoạch, nhưng mức độ liên quan thực sự còn được bàn luận.",
     "en": "In June 1908 some French soldiers in Hanoi were poisoned (the Hanoi poisoning plot). The French believed Yen The was involved and used this as a reason for large sweeping campaigns. Many books say De Tham backed the plan, but how far he was really involved is still discussed."
    },
+   "short": {
+    "vi": "Tháng 6 năm 1908, một số lính Pháp ở Hà Nội bị đầu độc. Pháp cho là liên quan đến Yên Thế và lấy cớ càn quét lớn. Đề Thám liên quan đến mức nào còn được bàn luận.",
+    "en": "In June 1908 some French soldiers in Hanoi were poisoned. The French believed Yen The was involved and used this as a reason for large sweeps. How far De Tham was involved is still discussed."
+   },
    "source": "Wikipedia vi: Khởi nghĩa Yên Thế; Wikipedia vi: Hoàng Hoa Thám; Wikipedia en: Yên Thế Insurrection; Britannica: De Tham",
    "vocab": [
     {
@@ -502,7 +514,7 @@
     "en": "Folk tales about De Tham"
    },
    "body": {
-    "vi": "Dân gian kể rất nhiều chuyện về tài mưu trí và sức khỏe của Đề Thám. Nhiều chuyện chưa có tài liệu kiểm chứng nên xếp vào truyền thuyết, em chỉ nên xem như chuyện kể.",
+    "vi": "Dân gian kể rất nhiều chuyện về tài mưu trí và sức khỏe của Đề Thám. Nhiều chuyện chưa có tài liệu kiểm chứng nên xếp vào truyền thuyết, bạn chỉ nên xem như chuyện kể.",
     "en": "Folk tradition tells many stories about De Tham's cleverness and strength. Many have no checked records, so they are listed as legend: treat them as tales."
    },
    "source": "Truyền miệng dân gian vùng Yên Thế qua nguồn thứ cấp; Wikipedia vi: Hoàng Hoa Thám",

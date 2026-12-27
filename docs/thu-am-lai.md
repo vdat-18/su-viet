@@ -75,3 +75,86 @@ Nhân vật và lời thoại đều hư cấu (nhãn fiction), thêm vào cuố
 - `ep19b_trinhnguyen_outro4.mp3` (Cô bé trong làng): Em là cô bé trong làng, người vừa gọi bạn giúp giữ thóc đấy. Cảm ơn bạn, tạm biệt nhé! / I am the village girl who asked you to help save our rice. Thank you, and goodbye!
 - `ep20_taysonraygam_outro4.mp3` (Cô bé chèo đò): Lúc nãy đánh gấp quá, em chưa kịp chào. Em là cô bé chèo đò trong câu chuyện này. Tạm biệt bạn nhé! / The battle was so hurried that I never said hello. I am the young boat girl in this story. Goodbye, friend!
 - `ep21_quangtrung1789_outro4.mp3` (Cậu bé dắt voi): Mình là cậu bé dắt voi, người cứ giục bạn nhanh lên đấy. Giờ mình đưa voi đi nghỉ đây. Tạm biệt bạn! / I am the young elephant keeper, the one who kept telling you to hurry. Now I am taking the elephants to rest. Goodbye!
+
+## Cách gọi người chơi: "em" trong lời kể đã thu (2026-12-27)
+
+Giao diện nay gọi người chơi là "bạn". 74 đoạn lời kể dưới đây đã thu âm với chữ "em", nên chữ trên màn hình **giữ nguyên** để khớp giọng đọc. Khi thu lại, đổi "em" thành "bạn" trong các câu này rồi sửa chữ trong JSON cùng lúc. Không có câu đố đã thu âm nào gọi người chơi là "em".
+
+Ba đoạn đã thu khác cũng có chữ "em" nhưng đúng, không cần đổi: `ep07_maithucloan_phunghung_intro3` (em của Phùng Hưng), `ep25_dienbienphu1954_intro3` và `ep25b_1954_1973_intro3` (Hạnh tự xưng).
+
+| Tệp | Câu có chữ "em" |
+|---|---|
+| `ep00_tiensu_dongson_intro0.mp3` | Chào em! |
+| `ep00_tiensu_dongson_intro6.mp3` | Giờ đến lượt em! |
+| `ep01_hongbang_intro0.mp3` | Chào em! (...) Em vừa mở trang đầu tiên: thời Hồng Bàng, câu chuyện xa xưa nhất của người Việt. |
+| `ep01_hongbang_intro4.mp3` | Đến lượt em giữ làng nhé! |
+| `ep02_aduongvuong_intro4.mp3` | Trong game, em hãy dùng cung nỏ giữ thành nhé! |
+| `ep02_aduongvuong_outro0.mp3` | Trong game, em đã giữ được thành. |
+| `ep03_trieuda_intro4.mp3` | Trong game, em hãy chặn một đội quân tiên phong hư cấu giữa màn sương núi. |
+| `ep04_haibatrung_intro4.mp3` | Em hãy giúp quân khởi nghĩa đánh bại các đợt lính của thái thú và hạ chính Tô Định. |
+| `ep04_haibatrung_outro3.mp3` | Em đã viết thêm một trang sử rồi đấy! |
+| `ep04b_champa_intro5.mp3` | Đó là truyền thuyết, em hãy xem thẻ truyền thuyết để phân biệt với chuyện có thật. |
+| `ep04b_champa_intro7.mp3` | Em hãy giúp Dara giữ bến và đánh bại thủ lĩnh chúng! |
+| `ep04c_phunam_oceo_intro6.mp3` | Đến lượt em! (...) Chúc em may mắn! |
+| `ep04c_phunam_oceo_outro0.mp3` | Đây chỉ là trò chơi, nhưng nó cho em thấy một thương cảng cần được bảo vệ để việc buôn bán diễn ra yên ổn. |
+| `ep04c_phunam_oceo_outro2.mp3` | Đó là truyền thuyết ghi trong sử Trung Hoa, em đừng tin như sự thật chắc chắn nhé! |
+| `ep06_lynamde_intro5.mp3` | Đến lượt em! (...) Chúc em may mắn! |
+| `ep07_maithucloan_phunghung_intro5.mp3` | Đến lượt em! (...) Chúc em may mắn! |
+| `ep07_maithucloan_phunghung_outro2.mp3` | Em hãy xem thẻ ghi chú để biết các cách chép nhé! |
+| `ep08_khuc_intro5.mp3` | Đến lượt em! (...) Chúc em may mắn! |
+| `ep10_duongdinhnghe931_intro3.mp3` | Con số ấy khó kiểm chứng, nên em hãy xem thẻ truyền thuyết nhé! |
+| `ep10_duongdinhnghe931_intro5.mp3` | Đến lượt em! (...) Chúc em may mắn! |
+| `ep11_bachdang938_intro5.mp3` | Đến lượt em! (...) Chúc em may mắn! |
+| `ep11_bachdang938_outro3.mp3` | Em đã viết xong một trang sử. |
+| `ep12_dinhbolinh_intro5.mp3` | Đến lượt em! (...) Chúc em may mắn! |
+| `ep12_dinhbolinh_outro3.mp3` | Đó là chuyện còn đáng ngờ, nên em hãy xem thẻ truyền thuyết nhé! |
+| `ep13_lehoan981_intro5.mp3` | Đến lượt em! (...) Chúc em may mắn! |
+| `ep13_lehoan981_outro3.mp3` | Điều này chưa chắc chắn, nên em hãy xem thẻ ghi chú nhé! |
+| `ep14_lythaito1010_intro5.mp3` | Đến lượt em bảo vệ đoàn người dời đô! |
+| `ep14_lythaito1010_outro3.mp3` | Em đã hoàn thành màn mở đầu thời Lý! |
+| `ep15_lythuongkiet1077_outro3.mp3` | Em đã giữ vững sông Như Nguyệt! |
+| `ep16_diephong_mongnguyen_intro5.mp3` | Đến lượt em! |
+| `ep16_diephong_mongnguyen_outro3.mp3` | Em đã giữ vững Thăng Long cùng quân dân nhà Trần! |
+| `ep17_bachdang1288_intro5.mp3` | Đến lượt em! |
+| `ep17_bachdang1288_outro1.mp3` | Em có nhận ra không? |
+| `ep17_bachdang1288_outro3.mp3` | Em đã viết thêm một trang sử rực rỡ. |
+| `ep17b_nhaho1400_intro5.mp3` | Đến lượt em: hãy thử giữ cổng thành! |
+| `ep17b_nhaho1400_outro0.mp3` | Em giữ cổng thành rất giỏi! |
+| `ep17b_nhaho1400_outro3.mp3` | Hẹn em ở màn sau! |
+| `ep18_lamson1418_intro5.mp3` | Đến lượt em! |
+| `ep18_lamson1418_outro3.mp3` | Em đã giúp viết nên một trang sử gian khổ mà vẻ vang! |
+| `ep19_lethanhtong_intro5.mp3` | Trong màn chơi này, em hãy bảo vệ kinh thành trước một toán đạo tặc hư cấu. |
+| `ep19_lethanhtong_outro3.mp3` | Em đã học được rất nhiều rồi đấy! |
+| `ep19b_trinhnguyen_intro5.mp3` | Đây là cuộc chiến giữa người Việt với nhau, nên trong màn chơi này em không đứng về phe nào. (...) Em sẽ bảo vệ một ngôi làng ven sông trước toán cướp thừa lúc loạn lạc. |
+| `ep19b_trinhnguyen_outro3.mp3` | Hẹn em ở bài sau! |
+| `ep19c_namtien_intro6.mp3` | Em sẽ giúp họ giữ vững nơi dựng làng trước lũ cướp rừng và thú dữ, những kẻ thù cũng hư cấu. |
+| `ep19c_namtien_outro4.mp3` | Hẹn em ở bài sau! |
+| `ep20_taysonraygam_intro5.mp3` | Đến lượt em! |
+| `ep20_taysonraygam_outro2.mp3` | Một trang sử mới của Tây Sơn đang chờ em phía trước. |
+| `ep20_taysonraygam_outro3.mp3` | Em đã làm tốt lắm! |
+| `ep21_quangtrung1789_intro5.mp3` | Đến lượt em! |
+| `ep21_quangtrung1789_outro3.mp3` | Em đã hoàn thành chiến dịch mùa xuân Kỷ Dậu! |
+| `ep21b_nhanguyen1802_intro2.mp3` | Sách sử chép hơi khác nhau về tên nước trong những năm đầu, nên em nhớ mốc 1804 là chắc nhất. |
+| `ep21b_nhanguyen1802_intro3.mp3` | Dân gian kể chuyện chọn đất theo phong thủy, em xem thẻ truyền thuyết nhé! |
+| `ep21b_nhanguyen1802_intro7.mp3` | Đến lượt em! |
+| `ep21b_nhanguyen1802_outro1.mp3` | Ngày nay quần đảo này còn có tranh chấp giữa các nước, nên em xem kỹ thẻ nhé. |
+| `ep21b_nhanguyen1802_outro5.mp3` | Trước khi đi tiếp, em hãy xem thẻ nhìn lại triều Nguyễn: có cả điểm được khen lẫn điểm bị phê phán. (...) Em đã hoàn thành màn đường thiên lý! |
+| `ep22_phapxamluoc1858_intro5.mp3` | Nhiệm vụ của em: giữ vững bờ biển Đà Nẵng và hạ soái hạm dẫn đầu. |
+| `ep22_phapxamluoc1858_outro3.mp3` | Các phong trào yêu nước vẫn nối tiếp nhau, em sẽ gặp họ ở màn sau! |
+| `ep23_yeunuoc_dautranh_intro5.mp3` | Nhiệm vụ của em: giữ ngọn đèn lớp học sáng suốt đêm giông. |
+| `ep23_yeunuoc_dautranh_outro3.mp3` | Chuyện của em còn nhiều trang phía trước! |
+| `ep23a_yenthe_intro3.mp3` | Cháu xin dẫn em đi! |
+| `ep23a_yenthe_intro5.mp3` | Đến lượt em! |
+| `ep23a_yenthe_outro4.mp3` | Em hãy xem thẻ ý nghĩa nhé! |
+| `ep23b_1930_intro8.mp3` | Nhiệm vụ của em: giữ bếp lửa sân đình cháy qua trận mưa giông. |
+| `ep24_cachmang1945_intro4.mp3` | Nhiệm vụ của em: đưa lá cờ đến Ba Đình qua những cơn lốc. |
+| `ep24_cachmang1945_outro3.mp3` | Còn nhiều thử thách phía trước, nhưng em đã chứng kiến một trang sử lớn! |
+| `ep24b_khangchien1946_intro9.mp3` | Nhiệm vụ của em: giúp bộ đội chiếm cứ điểm Đông Khê. |
+| `ep25_dienbienphu1954_intro4.mp3` | Nhiệm vụ của em: mở đường cho đoàn dân công và chiếm cứ điểm Đồi A1. |
+| `ep25b_1954_1973_intro4.mp3` | Nhiệm vụ của em: bảo vệ đoàn vận tải qua mưa lũ và đá lở để con đường thông suốt. |
+| `ep26_thongnhat1975_intro4.mp3` | Nhiệm vụ của em: giữ vững chiếc cầu trước những đợt sạt lở để con đường thông suốt. |
+| `ep26b_1976_1989_intro8.mp3` | Đến lượt em! |
+| `ep27_doimoi1986_intro4.mp3` | Nhiệm vụ của em: bảo vệ vụ mùa và phiên chợ khỏi những đợt bão lũ. |
+| `ep27_doimoi1986_outro3.mp3` | Em hãy nhớ các mốc chính và tiếp tục tò mò nhé! |
+| `guide_prologue0.mp3` | Chào em! |
+| `guide_prologue2.mp3` | Nếu em thất bại, cuốn sách chỉ tua lại để em học thêm, không có gì đáng sợ cả. |

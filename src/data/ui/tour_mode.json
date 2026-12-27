@@ -16,7 +16,7 @@
   "en": "A relaxed walk through each episode with no timer and no losing. A 3-question quiz at the end."
  },
  "tm_t_intro": {
-  "vi": "Chọn một thời kỳ để đi tham quan. Em sẽ ghé từng điểm dừng: nơi chốn, con người và những điều đáng nhớ. Không có đồng hồ, không có thua. Đi xong là có 3 câu đố vui để nhớ lại.",
+  "vi": "Chọn một thời kỳ để đi tham quan. Bạn sẽ ghé từng điểm dừng: nơi chốn, con người và những điều đáng nhớ. Không có đồng hồ, không có thua. Đi xong là có 3 câu đố vui để nhớ lại.",
   "en": "Pick an episode to tour. You will visit its stops: places, people and things worth remembering. There is no timer and no way to lose. Afterwards a short 3-question quiz helps you remember."
  },
  "tm_t_progress": {
@@ -160,7 +160,7 @@
   "en": "See the result"
  },
  "tm_t_q_none": {
-  "vi": "Tập này chưa có đủ câu đố. Chúc mừng em đã đi hết chuyến tham quan!",
+  "vi": "Tập này chưa có đủ câu đố. Chúc mừng bạn đã đi hết chuyến tham quan!",
   "en": "This episode has no quiz yet. Well done for finishing the tour!"
  },
  "tm_t_r_title": {
@@ -168,23 +168,23 @@
   "en": "Tour complete"
  },
  "tm_t_r_score": {
-  "vi": "Em trả lời đúng %d / %d câu",
+  "vi": "Bạn trả lời đúng %d / %d câu",
   "en": "You answered %d of %d correctly"
  },
  "tm_t_r_t0": {
-  "vi": "Chuyến đi thật thú vị! Em thử đi lại một lần nữa để nhớ rõ hơn nhé.",
+  "vi": "Chuyến đi thật thú vị! Bạn thử đi lại một lần nữa để nhớ rõ hơn nhé.",
   "en": "What a trip! Walk it again to remember even more."
  },
  "tm_t_r_t1": {
-  "vi": "Giỏi lắm! Em đã nhớ được nhiều điều về chuyến đi này.",
+  "vi": "Giỏi lắm! Bạn đã nhớ được nhiều điều về chuyến đi này.",
   "en": "Great job! You remembered a lot from this tour."
  },
  "tm_t_r_t2": {
-  "vi": "Tuyệt vời! Em nhớ hết mọi điều rồi.",
+  "vi": "Tuyệt vời! Bạn nhớ hết mọi điều rồi.",
   "en": "Wonderful! You remembered everything."
  },
  "tm_t_r_best": {
-  "vi": "Kết quả tốt nhất của em ở tập này: %d",
+  "vi": "Kết quả tốt nhất của bạn ở tập này: %d",
   "en": "Your best for this episode: %d"
  },
  "tm_t_r_again": {

@@ -19,7 +19,7 @@
     "en": "about 7th c. BC - 1st c. AD"
    },
    "intro": {
-    "vi": "Em sống trong một làng bên sông thời Đông Sơn. Em hầu như không có chữ viết để đọc, chỉ có trống đồng và di vật khảo cổ kể lại.",
+    "vi": "Bạn sống trong một làng bên sông thời Đông Sơn. Bạn hầu như không có chữ viết để đọc, chỉ có trống đồng và di vật khảo cổ kể lại.",
     "en": "You live in a riverside village of the Dong Son era. There is almost no writing to read, only bronze drums and finds from digs."
    },
    "moments": [
@@ -30,7 +30,7 @@
       "en": "Morning"
      },
      "scene": {
-      "vi": "Trời vừa sáng, cả làng đã thức dậy. Bụng em cồn cào.",
+      "vi": "Trời vừa sáng, cả làng đã thức dậy. Bụng bạn cồn cào.",
       "en": "Day breaks and the village is awake. Your stomach is rumbling."
      },
      "choices": [
@@ -67,7 +67,7 @@
       "en": "Midday"
      },
      "scene": {
-      "vi": "Nắng gắt. Em muốn tìm một chỗ mát để nghỉ.",
+      "vi": "Nắng gắt. Bạn muốn tìm một chỗ mát để nghỉ.",
       "en": "The sun is fierce. You look for a cool place to rest."
      },
      "choices": [
@@ -90,7 +90,7 @@
       {
        "vi": "Chạy ra xem trẻ trong làng chơi",
        "en": "Run out to see the village children play",
-       "why_vi": "Nguồn của em không nói về điều này; đây là phỏng dựng.",
+       "why_vi": "Nguồn của trò chơi không nói về điều này; đây là phỏng dựng.",
        "why_en": "The sources in this game do not say; this is a reconstruction.",
        "card": "dongson_house",
        "conf": "recon"
@@ -164,7 +164,7 @@
       {
        "vi": "Đi bộ về làng theo đường đất",
        "en": "Walk home along a dirt path",
-       "why_vi": "Nguồn của em không nói về điều này; đây là phỏng dựng.",
+       "why_vi": "Nguồn của trò chơi không nói về điều này; đây là phỏng dựng.",
        "why_en": "The sources in this game do not say; this is a reconstruction.",
        "card": "dongson_travel",
        "conf": "recon"
@@ -222,7 +222,7 @@
     "en": "about the year 1080, Ly era"
    },
    "intro": {
-    "vi": "Em là một học trò ở Thăng Long, kinh đô của nhà Lý, vào khoảng năm 1080. Hôm nay em đi qua phố, làng nghề và ngày hội.",
+    "vi": "Bạn là một học trò ở Thăng Long, kinh đô của nhà Lý, vào khoảng năm 1080. Hôm nay bạn đi qua phố, làng nghề và ngày hội.",
     "en": "You are a student in Thang Long, capital of the Ly dynasty, around the year 1080. Today you pass streets, craft villages and a festival."
    },
    "moments": [
@@ -256,7 +256,7 @@
       {
        "vi": "Đi dạo qua các phố trong kinh thành",
        "en": "Stroll through the streets of the capital",
-       "why_vi": "Nguồn của em không tả phố xá Thăng Long thời Lý; đây là phỏng dựng.",
+       "why_vi": "Nguồn của trò chơi không tả phố xá Thăng Long thời Lý; đây là phỏng dựng.",
        "why_en": "The sources in this game do not describe Ly-era Thang Long streets; this is a reconstruction.",
        "card": "ly_house",
        "conf": "recon"
@@ -270,7 +270,7 @@
       "en": "Midday"
      },
      "scene": {
-      "vi": "Em đi ngang một làng nghề.",
+      "vi": "Bạn đi ngang một làng nghề.",
       "en": "You walk past a craft village."
      },
      "choices": [
@@ -293,7 +293,7 @@
       {
        "vi": "Thử mặc một tấm áo mới",
        "en": "Try on a new garment",
-       "why_vi": "Nguồn của em không tả áo quần thường ngày thời Lý; đây là phỏng dựng.",
+       "why_vi": "Nguồn của trò chơi không tả áo quần thường ngày thời Lý; đây là phỏng dựng.",
        "why_en": "The sources do not describe everyday Ly clothes; this is a reconstruction.",
        "card": "ly_clothing",
        "conf": "recon"
@@ -307,7 +307,7 @@
       "en": "Afternoon"
      },
      "scene": {
-      "vi": "Chiều đến, em thấy nhiều người đang làm việc.",
+      "vi": "Chiều đến, bạn thấy nhiều người đang làm việc.",
       "en": "In the afternoon you see many people at work."
      },
      "choices": [
@@ -344,7 +344,7 @@
       "en": "Evening"
      },
      "scene": {
-      "vi": "Tối đến, em mở sách ra học.",
+      "vi": "Tối đến, bạn mở sách ra học.",
       "en": "In the evening you open your books to study."
      },
      "choices": [
@@ -367,7 +367,7 @@
       {
        "vi": "Cầu may trước kỳ thi",
        "en": "Pray for luck before an exam",
-       "why_vi": "Nguồn của em không nói người thời Lý cầu may trước kỳ thi. Việc này ngày nay vẫn có, nên đây là phỏng dựng.",
+       "why_vi": "Nguồn của trò chơi không nói người thời Lý cầu may trước kỳ thi. Việc này ngày nay vẫn có, nên đây là phỏng dựng.",
        "why_en": "The sources do not say Ly people prayed before exams. It happens today, so this is a reconstruction.",
        "card": "ly_school",
        "conf": "recon"
@@ -425,7 +425,7 @@
     "en": "1225 - 1400"
    },
    "intro": {
-    "vi": "Em sống ở một làng ven sông Hồng thời Trần. Làng gắn với ruộng, sông và những lần đắp đê.",
+    "vi": "Bạn sống ở một làng ven sông Hồng thời Trần. Làng gắn với ruộng, sông và những lần đắp đê.",
     "en": "You live in a village by the Red River in the Tran era. Life is tied to fields, the river and dyke-building."
    },
    "moments": [
@@ -436,7 +436,7 @@
       "en": "Morning"
      },
      "scene": {
-      "vi": "Mùa gặt đến, nhà em chuẩn bị nộp thuế.",
+      "vi": "Mùa gặt đến, nhà bạn chuẩn bị nộp thuế.",
       "en": "The harvest has come and your family prepares its taxes."
      },
      "choices": [
@@ -459,7 +459,7 @@
       {
        "vi": "Nhóm bếp nấu cơm",
        "en": "Light the stove to cook rice",
-       "why_vi": "Nguồn của em không tả bữa ăn thường ngày thời Trần; đây là phỏng dựng.",
+       "why_vi": "Nguồn của trò chơi không tả bữa ăn thường ngày thời Trần; đây là phỏng dựng.",
        "why_en": "The sources do not describe everyday Tran meals; this is a reconstruction.",
        "card": "tran_food",
        "conf": "recon"
@@ -496,7 +496,7 @@
       {
        "vi": "Mang nước ra cho người đắp đê",
        "en": "Bring water to the dyke builders",
-       "why_vi": "Nguồn của em không nói về điều này; đây là phỏng dựng.",
+       "why_vi": "Nguồn của trò chơi không nói về điều này; đây là phỏng dựng.",
        "why_en": "The sources in this game do not say; this is a reconstruction.",
        "card": "tran_work",
        "conf": "recon"
@@ -607,7 +607,7 @@
       {
        "vi": "Chèo xuồng nhỏ trên sông về nhà",
        "en": "Paddle a small boat home on the river",
-       "why_vi": "Nguồn của em không nói về điều này; đây là phỏng dựng.",
+       "why_vi": "Nguồn của trò chơi không nói về điều này; đây là phỏng dựng.",
        "why_en": "The sources in this game do not say; this is a reconstruction.",
        "card": "tran_travel",
        "conf": "recon"
@@ -628,7 +628,7 @@
     "en": "19th century, Nguyen dynasty"
    },
    "intro": {
-    "vi": "Em là một cậu học trò ở vùng kinh đô Huế. Hôm nay em đi học, đi chợ và nghe người lớn bàn chuyện triều đình.",
+    "vi": "Bạn là một cậu học trò ở vùng kinh đô Huế. Hôm nay bạn đi học, đi chợ và nghe người lớn bàn chuyện triều đình.",
     "en": "You are a schoolboy near the capital, Hue. Today you go to class, pass the market and hear adults talk of the court."
    },
    "moments": [
@@ -639,7 +639,7 @@
       "en": "Morning"
      },
      "scene": {
-      "vi": "Sáng sớm ở Huế, em chuẩn bị đến lớp.",
+      "vi": "Sáng sớm ở Huế, bạn chuẩn bị đến lớp.",
       "en": "Early morning in Hue, you get ready for class."
      },
      "choices": [
@@ -662,7 +662,7 @@
       {
        "vi": "Buộc gọn tóc rồi ra khỏi nhà",
        "en": "Tie back your hair and leave home",
-       "why_vi": "Nguồn của em không nói về điều này; đây là phỏng dựng.",
+       "why_vi": "Nguồn của trò chơi không nói về điều này; đây là phỏng dựng.",
        "why_en": "The sources in this game do not say; this is a reconstruction.",
        "card": "taysonnguyen_clothing",
        "conf": "recon"
@@ -713,7 +713,7 @@
       "en": "Afternoon"
      },
      "scene": {
-      "vi": "Chiều về, cha em bàn chuyện ruộng đất với hàng xóm.",
+      "vi": "Chiều về, cha bạn bàn chuyện ruộng đất với hàng xóm.",
       "en": "Back home, your father talks about land with a neighbour."
      },
      "choices": [
@@ -736,7 +736,7 @@
       {
        "vi": "Ngồi vào mâm cơm cùng gia đình",
        "en": "Sit down to a family meal",
-       "why_vi": "Nguồn của em chưa có thông tin chắc về món ăn thời này; đây là phỏng dựng.",
+       "why_vi": "Nguồn của trò chơi chưa có thông tin chắc về món ăn thời này; đây là phỏng dựng.",
        "why_en": "The sources have no reliable detail on food of this time; this is a reconstruction.",
        "card": "taysonnguyen_food",
        "conf": "recon"
@@ -750,7 +750,7 @@
       "en": "Evening"
      },
      "scene": {
-      "vi": "Tối đến, em ngồi học bài.",
+      "vi": "Tối đến, bạn ngồi học bài.",
       "en": "In the evening you sit down to study."
      },
      "choices": [
@@ -787,7 +787,7 @@
       "en": "End of the day"
      },
      "scene": {
-      "vi": "Trên đường về, em đi ngang bờ sông và khu chợ.",
+      "vi": "Trên đường về, bạn đi ngang bờ sông và khu chợ.",
       "en": "On the way home you pass the riverbank and a market."
      },
      "choices": [

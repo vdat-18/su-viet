@@ -7,7 +7,7 @@
  "gl_count": {"vi": "%d từ", "en": "%d words"},
  "gl_none": {"vi": "Không tìm thấy từ nào. Thử gõ ít chữ hơn nhé!", "en": "No word found. Try typing fewer letters!"},
  "gl_pick": {"vi": "Chọn một từ ở bên trái để xem giải nghĩa.", "en": "Pick a word on the left to see what it means."},
- "gl_where": {"vi": "Em gặp từ này ở", "en": "You meet this word in"},
+ "gl_where": {"vi": "Bạn gặp từ này ở", "en": "You meet this word in"},
  "gl_more": {"vi": "và %d tập khác: %s", "en": "and %d more: %s"},
  "gl_prev": {"vi": "Từ trước", "en": "Previous word"},
  "gl_next": {"vi": "Từ sau", "en": "Next word"},

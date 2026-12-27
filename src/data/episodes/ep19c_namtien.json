@@ -14,7 +14,7 @@
   "en": "Opening the South"
  },
  "blurb": {
-  "vi": "Từ năm 1558, các chúa Nguyễn và dân cư Đàng Trong mở đất dần về phía nam: Phú Yên (1611), Khánh Hòa (1653), phủ Gia Định (1698), Hà Tiên (1708), đến khoảng năm 1757 là vùng Tây Nam Bộ. Người Việt, người Hoa, người Chăm, người Khmer cùng khai khẩn. Trong màn chơi, em bảo vệ một đoàn khẩn hoang hư cấu trước toán cướp rừng và thú dữ hư cấu.",
+  "vi": "Từ năm 1558, các chúa Nguyễn và dân cư Đàng Trong mở đất dần về phía nam: Phú Yên (1611), Khánh Hòa (1653), phủ Gia Định (1698), Hà Tiên (1708), đến khoảng năm 1757 là vùng Tây Nam Bộ. Người Việt, người Hoa, người Chăm, người Khmer cùng khai khẩn. Trong màn chơi, bạn bảo vệ một đoàn khẩn hoang hư cấu trước toán cướp rừng và thú dữ hư cấu.",
   "en": "From 1558 the Nguyen lords and the people of Dang Trong opened land step by step to the south: Phu Yen (1611), Khanh Hoa (1653), Gia Dinh prefecture (1698), Ha Tien (1708), and by about 1757 the Southwest. Vietnamese, Chinese, Cham and Khmer people cleared land together. In the level you defend a fictional band of settlers from fictional forest bandits and wild beasts."
  },
  "objective": {
@@ -227,7 +227,7 @@
  ],
  "tips": [
   {
-   "vi": "Đứng trong mảnh rừng hoang (không có địch gần) cho tới khi vòng đầy để dọn đất: mỗi mảnh xong, em được hồi sức và thêm một người giúp.",
+   "vi": "Đứng trong mảnh rừng hoang (không có địch gần) cho tới khi vòng đầy để dọn đất: mỗi mảnh xong, bạn được hồi sức và thêm một người giúp.",
    "en": "Stand in a patch of wild forest (with no enemy near) until the ring fills to clear it: each cleared patch heals you and brings a helper."
   },
   {
@@ -383,6 +383,10 @@
     "vi": "Năm 1653, theo sử Việt, quân Champa đánh vào Phú Yên; quân chúa Nguyễn Phúc Tần đáp trả, tiến đến vùng Khánh Hòa ngày nay và lập dinh Thái Khang, lấy sông Phan Rang làm ranh giới (đất phía tây vẫn thuộc Champa). Phần đất Champa còn lại nhỏ hẹp dần qua các thập kỷ sau và cuối cùng bị sáp nhập hẳn vào Việt Nam vào năm 1832, đầu thế kỷ 19. Tháp Chàm Po Nagar ở Nha Trang và các cộng đồng người Chăm ở Ninh Thuận, Bình Thuận vẫn còn đến nay.",
     "en": "In 1653, according to Viet records, Cham troops attacked Phu Yen; the army of Lord Nguyen Phuc Tan answered, advanced into what is now Khanh Hoa and set up Thai Khang district, with the Phan Rang River as the border (land to the west stayed Cham). The remaining Champa lands shrank over the following decades and were finally joined to Vietnam in 1832, in the early 19th century. The Po Nagar Cham towers in Nha Trang and the Cham communities in Ninh Thuan and Binh Thuan still exist today."
    },
+   "short": {
+    "vi": "Theo sử Việt, năm 1653 quân Champa đánh Phú Yên; chúa Nguyễn Phúc Tần đáp trả, lập dinh Thái Khang ở vùng Khánh Hòa. Phần đất Champa còn lại bị sáp nhập hẳn vào Việt Nam năm 1832.",
+    "en": "According to Viet records, in 1653 Cham troops attacked Phu Yen; Lord Nguyen Phuc Tan answered and set up Thai Khang district in the Khanh Hoa area. The remaining Champa lands were finally joined to Vietnam in 1832."
+   },
    "source": "Wikipedia vi: Khánh Hòa, Lịch sử Champa; Wikipedia en: Champa, Nguyễn lords; SGK Lịch sử và Địa lí 8 (tóm tắt trên loigiaihay.com)",
    "vocab": [
     {
@@ -521,6 +525,10 @@
     "vi": "Có chuyện kể rằng Mạc Cửu thường thấy tiên hiện trên sông, nên đặt tên vùng đất là Hà Tiên, nghĩa là \"sông tiên\". Chuyện này chỉ lưu truyền trong dân gian, có nhiều cách kể, nên là truyền thuyết, chưa chắc có thật.",
     "en": "A story says that Mac Cuu often saw fairies appear on the river, so he named the land Ha Tien, meaning \"the fairy river\". The tale was only passed down by word of mouth in several versions, so it is a legend, not a sure fact."
    },
+   "short": {
+    "vi": "Có chuyện kể Mạc Cửu thường thấy tiên hiện trên sông, nên đặt tên đất là Hà Tiên, nghĩa là \"sông tiên\". Đây là truyền thuyết dân gian, có nhiều cách kể, chưa chắc có thật.",
+    "en": "A story says Mac Cuu often saw fairies appear on the river, so he named the land Ha Tien, \"the fairy river\". This is a folk legend with several versions, not a sure fact."
+   },
    "source": "Wikipedia vi: Hà Tiên (ghi dị bản về tên gọi); truyện kể dân gian vùng Hà Tiên",
    "vocab": [
     {
@@ -543,6 +551,10 @@
    "body": {
     "vi": "Trong khoảng 1750 đến 1757, Chân Lạp và Mạc Thiên Tứ lần lượt dâng đất cho chúa Nguyễn, chúa Nguyễn Phúc Khoát đặt thêm các đạo như Đông Khẩu, Tân Châu, Châu Đốc, và cho Long Xuyên, Kiên Giang thuộc Hà Tiên. Từ đó phần lớn vùng đồng bằng sông Cửu Long, tới Cà Mau, thuộc Đàng Trong. Khi đó Chân Lạp suy yếu vì tranh chấp nội bộ và sức ép bên ngoài, và sử Campuchia nhìn việc này như một sự mất đất của họ. Các mốc cụ thể mỗi sách ghi hơi khác nhau, vì vậy người ta nói chung là \"khoảng năm 1757\".",
     "en": "Between about 1750 and 1757, Chan Lap and Mac Thien Tu offered lands to the Nguyen lord, and Lord Nguyen Phuc Khoat set up additional districts such as Dong Khau, Tan Chau and Chau Doc, and attached Long Xuyen and Kien Giang to Ha Tien. From then, most of the Mekong Delta down to Ca Mau belonged to Dang Trong. Chan Lap was then weak from internal disputes and outside pressure, and Cambodian history sees this as a loss of its land. Books give slightly different dates, so people usually say \"about 1757\"."
+   },
+   "short": {
+    "vi": "Khoảng 1750 đến 1757, Chân Lạp và Mạc Thiên Tứ dâng đất cho chúa Nguyễn; phần lớn đồng bằng sông Cửu Long từ đó thuộc Đàng Trong. Sử Campuchia coi là mất đất. Mốc năm mỗi sách hơi khác nhau.",
+    "en": "Between about 1750 and 1757, Chan Lap and Mac Thien Tu offered lands to the Nguyen lord; most of the Mekong Delta then belonged to Dang Trong. Cambodian history sees a loss of its land. Dates differ slightly between books."
    },
    "source": "Wikipedia vi: Nam tiến, Nguyễn Phúc Khoát, Châu Đốc, Đồng bằng sông Cửu Long; SGK Lịch sử và Địa lí 8: bài Công cuộc khai phá vùng đất phía Nam; Wikipedia en: Nguyễn lords",
    "vocab": [
@@ -567,6 +579,10 @@
     "vi": "Theo Phủ biên tạp lục (Lê Quý Đôn, 1776) và các sách khác, chúa Nguyễn lập đội Hoàng Sa gồm dân binh ở Quảng Ngãi, mỗi năm ra khơi vào mùa biển lặng, nhặt hải vật và đồ của tàu đắm trên các đảo Hoàng Sa. Đội Bắc Hải cũng hoạt động ở những vùng đảo xa khác; một số nhà nghiên cứu cho rằng đội này cũng ra vùng Trường Sa. Năm lập đội và nhiều chi tiết còn được các nhà sử học bàn. Chủ quyền ngày nay là chuyện luật pháp và ngoại giao; thẻ này chỉ kể tư liệu lịch sử.",
     "en": "According to Phu bien tap luc (Le Quy Don, 1776) and other books, the Nguyen lords set up the Hoang Sa team of militia from Quang Ngai, who sailed out each year in the calm season to gather sea goods and shipwreck cargo on the Hoang Sa islands. The Bac Hai team also worked in other far islands; some researchers say it also went to the Truong Sa area. The year the team began and many details are still discussed by historians. Present-day sovereignty is a matter of law and diplomacy; this card only tells the historical records."
    },
+   "short": {
+    "vi": "Theo Phủ biên tạp lục (Lê Quý Đôn, 1776), chúa Nguyễn lập đội Hoàng Sa gồm dân binh Quảng Ngãi, mỗi năm ra các đảo Hoàng Sa. Năm lập đội và nhiều chi tiết còn được bàn.",
+    "en": "According to Phu bien tap luc (Le Quy Don, 1776), the Nguyen lords set up the Hoang Sa team of Quang Ngai militia, who sailed to the islands each year. Its first year and other details are still discussed."
+   },
    "source": "Lê Quý Đôn, Phủ biên tạp lục (1776, qua Wikipedia vi: Đội Hoàng Sa); Wikipedia vi: Hoàng Sa, Trường Sa, Đội Bắc Hải; Đại Nam thực lục; Wikipedia en: Paracel Islands, Spratly Islands",
    "vocab": [
     {
@@ -589,6 +605,10 @@
    "body": {
     "vi": "Nhiều chi tiết trong bài này còn được các nhà sử học bàn: năm cưới của công chúa Ngọc Vạn, năm đúng của một số việc lập dinh, phủ, năm lập đội Hoàng Sa và phạm vi hoạt động của nó. Từ \"Nam tiến\" cũng được các nhà nghiên cứu dùng với nhiều cách hiểu khác nhau; nhiều người thích nói \"mở đất\" hoặc \"khai phá\" vì đó là công sức của nhiều dân tộc. Sử Việt Nam, sử Campuchia và sử Chăm có nhiều cách nhìn khác nhau về giai đoạn này.",
     "en": "Many details in this episode are still discussed by historians: the year Princess Ngoc Van married, the exact years of some districts and prefectures, the year the Hoang Sa team began, and how far it went. The term \"Nam tien\" (the southward march) is also used in different ways; many scholars prefer \"opening land\" or \"settling\" because it was the work of many peoples. Vietnamese, Cambodian and Cham histories see this period in different ways."
+   },
+   "short": {
+    "vi": "Nhiều chi tiết trong bài còn được các nhà sử học bàn, như năm cưới của công chúa Ngọc Vạn, năm lập đội Hoàng Sa. Sử Việt Nam, sử Campuchia và sử Chăm nhìn giai đoạn này khác nhau.",
+    "en": "Many details here are still discussed by historians, such as the year Princess Ngoc Van married and the year the Hoang Sa team began. Vietnamese, Cambodian and Cham histories see this period in different ways."
    },
    "source": "Wikipedia vi/en: Nam tiến; Wikipedia en: History of Cambodia, Nguyễn lords; SGK Lịch sử và Địa lí 8 (tóm tắt trên loigiaihay.com); các tài liệu nghiên cứu Hoàng Sa của nhiều nhà sử học",
    "vocab": [

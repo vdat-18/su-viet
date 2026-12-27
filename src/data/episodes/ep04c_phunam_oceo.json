@@ -208,7 +208,7 @@
  ],
  "tips": [
   {
-   "vi": "Khi nước dâng, kẻ địch lội chậm; đứng trong sân nhà sàn em được che chắn và hồi sức.",
+   "vi": "Khi nước dâng, kẻ địch lội chậm; đứng trong sân nhà sàn bạn được che chắn và hồi sức.",
    "en": "When the water rises raiders wade slowly; in a stilt-house yard you are sheltered and recover."
   },
   {
@@ -216,7 +216,7 @@
    "en": "Archers shooting from afar hurt a lot. Take them out first."
   },
   {
-   "vi": "Lính nặng chậm nhưng chắc. Đừng để chúng bao vây em.",
+   "vi": "Lính nặng chậm nhưng chắc. Đừng để chúng bao vây bạn.",
    "en": "Heavy troops are slow but tough. Do not let them surround you."
   }
  ],
@@ -387,6 +387,10 @@
     "vi": "Ở Óc Eo người ta tìm thấy tiền, hạt chuỗi, đồ trang sức, con dấu và một huy chương vàng La Mã (mang hình hoàng đế Antoninus Pius, thế kỷ 2). Những vật này cho thấy Phù Nam có quan hệ buôn bán rộng với Ấn Độ và nhiều nơi khác, trong đó có Trung Hoa, tuy đường đi chính xác của từng món hàng còn được bàn thêm.",
     "en": "At Oc Eo people found coins, beads, jewellery, seals and a Roman gold medal (with the emperor Antoninus Pius, 2nd century). These show that Funan had wide trade links with India and many other places, including China, though the exact route of each item is still debated."
    },
+   "short": {
+    "vi": "Ở Óc Eo người ta tìm thấy tiền, hạt chuỗi, con dấu và một huy chương vàng La Mã thế kỷ 2. Phù Nam buôn bán rộng với nhiều nơi; đường đi từng món còn được bàn thêm.",
+    "en": "At Oc Eo people found coins, beads, seals and a Roman gold medal of the 2nd century. Funan traded widely with many places; the exact route of each item is still debated."
+   },
    "source": "Wikipedia vi: Văn hóa Óc Eo; Wikipedia en: Oc Eo; Funan",
    "vocab": [
     {
@@ -502,6 +506,10 @@
     "vi": "Sử Trung Hoa như Lương thư và Tấn thư kể rằng người lập nước là Hỗn Điền, một người từ nơi khác đến, lấy nữ chúa Liễu Diệp. Đây là truyền thuyết do sử Trung Hoa ghi lại, không phải sử liệu chắc chắn, và nhiều chi tiết còn tranh cãi.",
     "en": "Chinese histories such as the Book of Liang and the Book of Jin say the founder was Hun Tian, a man from elsewhere, who married the queen Liu Ye. This is a legend recorded in Chinese texts, not firm history, and many details are disputed."
    },
+   "short": {
+    "vi": "Sử Trung Hoa kể người lập nước là Hỗn Điền, từ nơi khác đến, lấy nữ chúa Liễu Diệp. Đây là truyền thuyết được ghi lại, không phải sử liệu chắc chắn; nhiều chi tiết còn tranh cãi.",
+    "en": "Chinese histories say the founder was Hun Tian, a man from elsewhere, who married the queen Liu Ye. This is a recorded legend, not firm history, and many details are disputed."
+   },
    "source": "Wikipedia vi: Phù Nam; Wikipedia en: Funan (truyền thuyết trong sử Trung Hoa)",
    "vocab": [
     {
@@ -524,6 +532,10 @@
    "body": {
     "vi": "Hà là nhân vật do trò chơi tạo ra. Trận giữ cảng chống cướp biển và thủ lĩnh cướp biển là hư cấu, chỉ để minh họa việc buôn bán đường biển cần được bảo vệ. Trò chơi không dựa vào một trận đánh có thật.",
     "en": "Ha is a character created by the game. The fight to defend the port against pirates, and the pirate chief, are fiction, made only to show that sea trade needs protecting. It is not based on a real battle."
+   },
+   "short": {
+    "vi": "Hà, thủ lĩnh cướp biển và trận giữ cảng là hư cấu, chỉ để minh họa việc buôn bán đường biển cần được bảo vệ. Không có trận đánh thật nào như vậy.",
+    "en": "Ha, the pirate chief and the fight for the port are fiction, made only to show that sea trade needs protecting. They are not based on a real battle."
    },
    "source": "Game",
    "vocab": [

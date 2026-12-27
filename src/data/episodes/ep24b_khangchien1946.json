@@ -252,7 +252,7 @@
    "en": "A close formation is safer when advancing."
   },
   {
-   "vi": "Lính nặng chậm nhưng chắc. Đừng để chúng bao vây em.",
+   "vi": "Lính nặng chậm nhưng chắc. Đừng để chúng bao vây bạn.",
    "en": "Heavy troops are slow but tough. Do not let them surround you."
   }
  ],
@@ -330,6 +330,10 @@
    "body": {
     "vi": "Sau 2/9/1945, nước ta gặp ba khó khăn lớn, thường gọi là giặc đói, giặc dốt và giặc ngoại xâm. Nạn đói cuối năm 1944 – giữa năm 1945 ở miền Bắc làm rất nhiều người chết; các ước tính khác nhau, từ khoảng 400.000 đến 2 triệu người. Phần lớn người dân chưa biết chữ.",
     "en": "After 2 September 1945 the country faced three great troubles, often called the enemies of hunger, illiteracy and foreign invasion. The famine of late 1944 to mid-1945 in the North killed very many people; estimates differ, from about 400,000 to 2 million. Most people could not yet read."
+   },
+   "short": {
+    "vi": "Sau 2/9/1945, nước ta gặp giặc đói, giặc dốt và giặc ngoại xâm. Nạn đói 1944 – 1945 ở miền Bắc làm rất nhiều người chết; các ước tính khác nhau, từ khoảng 400.000 đến 2 triệu.",
+    "en": "After 2 September 1945 the country faced hunger, illiteracy and foreign invasion. The famine of 1944 - 1945 in the North killed very many people; estimates differ, from about 400,000 to 2 million."
    },
    "source": "Wikipedia vi: Việt Nam Dân chủ Cộng hòa (1945–1976); Wikipedia en: Vietnamese famine of 1945; Đề cương tuyên truyền 80 năm CMT8 & Quốc khánh",
    "vocab": [
@@ -469,6 +473,10 @@
     "vi": "Cuối năm 1946, cả hai bên đều có người muốn tránh chiến tranh và có người cho rằng không thể tránh. Ngày 20–23/11, ở Hải Phòng, xung đột về thuế quan dẫn tới việc tàu Pháp bắn vào các khu phố của người Việt; số người chết được các nguồn ước tính rất khác nhau, từ vài trăm đến vài nghìn. Ngày 17–18/12 xảy ra xung đột ở Hà Nội và Pháp gửi tối hậu thư. Chính phủ Việt Nam quyết định kháng chiến ngày 19/12. Các nhà sử học vẫn bàn về trách nhiệm: nhiều sách Việt Nam nhấn mạnh việc Pháp chủ động gây xung đột; một số nhà nghiên cứu nước ngoài cho rằng chiến tranh vẫn có thể tránh được và cả hai phía đều có phần trách nhiệm. Game chỉ kể các sự kiện có ngày tháng rõ.",
     "en": "In late 1946 both sides had people who wanted to avoid war and people who thought it could not be avoided. On 20-23 November in Hai Phong a dispute over customs led to French ships firing on Vietnamese districts of the city; sources estimate the number killed very differently, from a few hundred to several thousand. On 17-18 December there was fighting in Hanoi and the French sent an ultimatum. The Vietnamese government decided to resist on 19 December. Historians still debate responsibility: many Vietnamese books stress that France deliberately provoked the clashes; some foreign researchers say the war could still have been avoided and that both sides share part of the responsibility. The game only tells the events with clear dates."
    },
+   "short": {
+    "vi": "Cuối năm 1946, xung đột nổ ra ở Hải Phòng rồi Hà Nội; ngày 19/12 ta quyết định kháng chiến. Do Pháp chủ động gây ra hay cả hai phía có trách nhiệm, các nhà sử học còn tranh luận.",
+    "en": "In late 1946 fighting broke out in Hai Phong, then Hanoi; on 19 December Viet Nam decided to resist. Whether France deliberately provoked it or both sides share responsibility, historians still debate."
+   },
    "source": "Wikipedia en: Haiphong incident; Wikipedia vi: Toàn quốc kháng chiến; Tønnesson, Vietnam 1946: How the War Began (University of California Press, 2010), qua mô tả của PRIO và các bài điểm sách",
    "vocab": [
     {
@@ -606,6 +614,10 @@
    "body": {
     "vi": "Bình là nhân vật do trò chơi tạo ra, không có trong sử sách; lời thoại của Bình là hư cấu. Trận chiếm cứ điểm trong game chỉ lấy cảm hứng từ chiến dịch Biên giới, không phải mô tả đúng từng diễn biến. Tên người, ngày tháng và địa danh trong bài là có thật.",
     "en": "Binh is a character created by the game, not in the history books; Binh's lines are fiction. The strongpoint fight in the game is only inspired by the Border Campaign and is not an exact account of events. The names, dates and places in the lesson are real."
+   },
+   "short": {
+    "vi": "Bình và lời thoại của Bình là hư cấu, không có trong sử sách. Trận chiếm cứ điểm chỉ lấy cảm hứng từ chiến dịch Biên giới. Tên người khác, ngày tháng và địa danh trong bài là có thật.",
+    "en": "Binh and Binh's lines are fiction, not in the history books. The strongpoint fight is only inspired by the Border Campaign. The other names, the dates and the places in the lesson are real."
    },
    "source": "Game",
    "vocab": [

@@ -12,7 +12,7 @@
   "en": "Be the ruler or chief minister: swipe a card left or right to decide, and keep four meters balanced."
  },
  "tdn_intro": {
-  "vi": "Mỗi lượt, một quan hoặc sứ giả dâng một việc lên triều. Em chọn chấp thuận hoặc từ chối. Bốn thang đo: Dân, Quân, Kho, Uy. Thang nào về 0 hoặc đầy tràn thì triều đại sụp đổ.",
+  "vi": "Mỗi lượt, một quan hoặc sứ giả dâng một việc lên triều. Bạn chọn chấp thuận hoặc từ chối. Bốn thang đo: Dân, Quân, Kho, Uy. Thang nào về 0 hoặc đầy tràn thì triều đại sụp đổ.",
   "en": "Each turn a minister or envoy brings a matter to court. You accept or decline. Four meters: People, Army, Treasury, Authority. If any meter hits zero or overflows, the reign collapses."
  },
  "tdn_intro2": {
@@ -56,7 +56,7 @@
   "en": "Lessons of the dynasties"
  },
  "tdn_lesson_intro": {
-  "vi": "Vì sao các triều đại sụp đổ? Dưới đây là cách mỗi triều thật sự kết thúc và những điều có thật em đã học.",
+  "vi": "Vì sao các triều đại sụp đổ? Dưới đây là cách mỗi triều thật sự kết thúc và những điều có thật bạn đã học.",
   "en": "Why did dynasties fall? Here is how each one really ended, and the real facts to remember."
  },
  "tdn_lesson_end": {
@@ -84,7 +84,7 @@
   "en": "Swipe the card, press a button, or use the left/right arrow keys"
  },
  "tdn_win": {
-  "vi": "Em giữ được ngôi báu!",
+  "vi": "Bạn giữ được ngôi báu!",
   "en": "You held the throne!"
  },
  "tdn_lose": {
@@ -92,7 +92,7 @@
   "en": "The reign collapses"
  },
  "tdn_win_text": {
-  "vi": "Em đã qua đủ 40 thẻ mà bốn thang đo vẫn cân bằng. Bài học triều đại đã mở.",
+  "vi": "Bạn đã qua đủ 40 thẻ mà bốn thang đo vẫn cân bằng. Bài học triều đại đã mở.",
   "en": "You made it through all 40 cards with the four meters in balance. The lessons are unlocked."
  },
  "tdn_result_line": {

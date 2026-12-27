@@ -15,7 +15,7 @@
  "cw_hint": {"vi": "Chọn một gợi ý rồi gõ chữ. Gõ không dấu, không cách (ví dụ: BATRIEU).", "en": "Pick a clue, then type. Vietnamese answers have no accents and no spaces (e.g. BATRIEU)."},
  "cw_empty": {"vi": "Chưa đủ từ để làm ô chữ cho thời kỳ này.", "en": "Not enough words for a crossword in this era."},
  "cw_checked": {"vi": "Sai %d chữ, còn %d ô trống.", "en": "%d wrong letters, %d empty squares."},
- "cw_done": {"vi": "Giỏi lắm! Em đã giải xong ô chữ.", "en": "Well done! You solved the crossword."},
+ "cw_done": {"vi": "Giỏi lắm! Bạn đã giải xong ô chữ.", "en": "Well done! You solved the crossword."},
  "cw_gaveup": {"vi": "Đáp án đã hiện ra. Đọc lại các gợi ý nhé.", "en": "The answers are shown. Read the clues again."},
  "cw_kind_true": {"vi": "sử thật", "en": "true history"},
  "cw_kind_legend": {"vi": "truyền thuyết", "en": "legend"},

@@ -37,7 +37,7 @@
  "mil_locked": {"vi": "Đã chốt đáp án %s...", "en": "Answer %s locked in..."},
  "mil_ok": {"vi": "✓ Đúng rồi! +%s vàng", "en": "✓ Correct! +%s gold"},
  "mil_bad": {"vi": "✗ Chưa đúng. Đáp án là %s.", "en": "✗ Not quite. The answer is %s."},
- "mil_learned": {"vi": "Em vừa học", "en": "You just learned"},
+ "mil_learned": {"vi": "Bạn vừa học", "en": "You just learned"},
  "mil_next": {"vi": "Câu tiếp theo", "en": "Next question"},
  "mil_see_result": {"vi": "Xem kết quả", "en": "See the result"},
  "mil_safe_mark": {"vi": "Mốc an toàn", "en": "Safe mark"},

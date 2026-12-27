@@ -12,7 +12,7 @@
   "en": "Side goals are game challenges, not historical events."
  },
  "brief_tide": {
-  "vi": "Màn này em lái thuyền nhử một mình, không có quân đi theo (cách chơi của trò chơi).",
+  "vi": "Màn này bạn lái thuyền nhử một mình, không có quân đi theo (cách chơi của trò chơi).",
   "en": "In this level you steer the lure boat alone, with no troops (game rule)."
  },
  "brief_no_army": {
@@ -44,15 +44,15 @@
   "en": "Your troops hide in the nearest forest, reeds or tall grass and hold there. They strike by surprise when the enemy passes."
  },
  "brief_line_desc": {
-  "vi": "Quân ta đứng thành một hàng ở phía trước em để chặn đường địch.",
+  "vi": "Quân ta đứng thành một hàng ở phía trước bạn để chặn đường địch.",
   "en": "Your troops stand in a line in front of you to block the enemy."
  },
  "brief_follow_desc": {
-  "vi": "Quân ta đi theo em khắp nơi.",
+  "vi": "Quân ta đi theo bạn khắp nơi.",
   "en": "Your troops follow you everywhere."
  },
  "brief_keys_note": {
-  "vi": "Khi đánh, em vẫn ra lệnh được: phím 1 Theo ta, 2 Giữ trận, 3 Xung phong.",
+  "vi": "Khi đánh, bạn vẫn ra lệnh được: phím 1 Theo ta, 2 Giữ trận, 3 Xung phong.",
   "en": "During battle you can still give orders: key 1 Follow, 2 Hold, 3 Charge."
  },
  "brief_start": {
@@ -76,7 +76,7 @@
   "en": "Battle details, difficulty, two players"
  },
  "brief_lg_hero": {
-  "vi": "Em",
+  "vi": "Bạn",
   "en": "You"
  },
  "brief_lg_enemy": {

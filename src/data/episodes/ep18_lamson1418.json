@@ -214,7 +214,7 @@
    "en": "Do not strike too soon! Hide in the forest and wait for the Ming column to reach the red flag by the marsh. Then the troops hidden on both sides charge out together."
   },
   {
-   "vi": "Nếu địch thấy em, hãy giả thua: chạy về phía đầm lầy để nhử chúng vào bẫy. Ở Chi Lăng, quân ta cũng giả thua để nhử quân Minh vào đầm lầy.",
+   "vi": "Nếu địch thấy bạn, hãy giả thua: chạy về phía đầm lầy để nhử chúng vào bẫy. Ở Chi Lăng, quân ta cũng giả thua để nhử quân Minh vào đầm lầy.",
    "en": "If the enemy sees you, pretend to flee: run toward the marsh to lure them into the trap. At Chi Lang our forces also feigned retreat to draw the Ming into the marshes."
   },
   {
@@ -493,6 +493,10 @@
    "body": {
     "vi": "Truyền thuyết kể Lê Lợi nhận được gươm thần, sau chiến thắng trả gươm cho Rùa Vàng ở hồ Hoàn Kiếm. Đây là truyền thuyết, không phải sử liệu có kiểm chứng. Truyện nói lên ước mong hòa bình của dân ta.",
     "en": "A legend says Le Loi received a magic sword and, after victory, returned it to the Golden Turtle in Hoan Kiem lake. This is a legend, not verified history. The tale expresses our people's wish for peace."
+   },
+   "short": {
+    "vi": "Truyền thuyết kể Lê Lợi nhận được gươm thần, sau chiến thắng trả gươm cho Rùa Vàng ở hồ Hoàn Kiếm. Truyện nói lên ước mong hòa bình của dân ta, không phải sử liệu có kiểm chứng.",
+    "en": "A legend says Le Loi received a magic sword and, after victory, returned it to the Golden Turtle in Hoan Kiem lake. It expresses our people's wish for peace; it is not verified history."
    },
    "source": "Wikipedia en: Lê Lợi (marks it as legend)",
    "vocab": [

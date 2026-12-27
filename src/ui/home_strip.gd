@@ -179,7 +179,7 @@ static func _word_card(row: HBoxContainer) -> void:
 
 
 static func _surprise_card(row: HBoxContainer) -> void:
-	_tray_card(row, "replay", "indigo", _s("sp_title"), Loc.pick({"vi": "Một chạm, game chọn trò giúp em", "en": "One tap and the game picks for you"}), "surprise", {"back": "menu"})
+	_tray_card(row, "replay", "indigo", _s("sp_title"), Loc.pick({"vi": "Một chạm, game chọn trò giúp bạn", "en": "One tap and the game picks for you"}), "surprise", {"back": "menu"})
 
 
 static func _today_card(row: HBoxContainer, sub: String, tone: String, w: float) -> void:

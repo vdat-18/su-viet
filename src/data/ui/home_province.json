@@ -1,18 +1,18 @@
 {
  "qe_title": {
-  "vi": "Quê em",
+  "vi": "Quê bạn",
   "en": "My Home Province"
  },
  "qe_btn": {
-  "vi": "Quê em",
+  "vi": "Quê bạn",
   "en": "My Home Province"
  },
  "qe_blurb": {
-  "vi": "Chọn tỉnh, thành của em để xem hồ sơ quê hương: di tích, nhân vật, sự kiện và tên xưa.",
+  "vi": "Chọn tỉnh, thành của bạn để xem hồ sơ quê hương: di tích, nhân vật, sự kiện và tên xưa.",
   "en": "Pick your province or city to see its home file: heritage, people, events and old names."
  },
  "qe_intro": {
-  "vi": "Em quê ở đâu? Chạm vào tên tỉnh, thành của em. Cả nước hiện có 34 tỉnh, thành phố (từ 1/7/2025).",
+  "vi": "Bạn quê ở đâu? Chạm vào tên tỉnh, thành của bạn. Cả nước hiện có 34 tỉnh, thành phố (từ 1/7/2025).",
   "en": "Where are you from? Tap your province or city. Vietnam now has 34 provincial units (since 1 July 2025)."
  },
  "qe_badge": {
@@ -36,7 +36,7 @@
   "en": "List"
  },
  "qe_btn_quiz": {
-  "vi": "Thử tài quê em",
+  "vi": "Thử tài quê bạn",
   "en": "Test your knowledge"
  },
  "qe_btn_next": {
@@ -52,19 +52,19 @@
   "en": "Home file"
  },
  "qe_btn_mark": {
-  "vi": "Đây là quê em",
+  "vi": "Đây là quê bạn",
   "en": "This is my home"
  },
  "qe_home_is": {
-  "vi": "Quê em: %s",
+  "vi": "Quê bạn: %s",
   "en": "My home: %s"
  },
  "qe_mark_ok": {
-  "vi": "Đã ghi nhớ quê em.",
+  "vi": "Đã ghi nhớ quê bạn.",
   "en": "Saved as your home."
  },
  "qe_marked": {
-  "vi": "Quê của em",
+  "vi": "Quê của bạn",
   "en": "Your home"
  },
  "qe_region_north": {
@@ -128,7 +128,7 @@
   "en": "Old names of this place"
  },
  "qe_sec_facts": {
-  "vi": "Em có biết?",
+  "vi": "Bạn có biết?",
   "en": "Did you know?"
  },
  "qe_born": {
@@ -148,7 +148,7 @@
   "en": "Sources: %s"
  },
  "qe_empty": {
-  "vi": "Chưa có dữ liệu cho quê em, mời bạn đóng góp! Hãy hỏi thầy cô hoặc người lớn ở địa phương, rồi ghi lại.",
+  "vi": "Chưa có dữ liệu cho quê bạn, mời bạn đóng góp! Hãy hỏi thầy cô hoặc người lớn ở địa phương, rồi ghi lại.",
   "en": "No data for this place yet. Please contribute: ask a teacher or an elder from the area and write it down."
  },
  "qe_empty_sec": {
@@ -176,7 +176,7 @@
   "en": "Not quite. Answer: %s"
  },
  "qe_score": {
-  "vi": "Em đúng %d/%d câu.",
+  "vi": "Bạn đúng %d/%d câu.",
   "en": "You got %d of %d right."
  },
  "qe_best": {

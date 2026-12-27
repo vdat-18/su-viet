@@ -4,7 +4,7 @@
   "en": "Hidden: strike now for ×2 damage!"
  },
  "coach_cover_long": {
-  "vi": "Em đang nấp kín (trong rừng, bụi lau hay cỏ cao)! Giặc ở xa khó thấy em. Đánh ngay từ chỗ nấp: sát thương ×2 (phục kích).",
+  "vi": "Bạn đang nấp kín (trong rừng, bụi lau hay cỏ cao)! Giặc ở xa khó thấy bạn. Đánh ngay từ chỗ nấp: sát thương ×2 (phục kích).",
   "en": "You are hidden (in forest, reeds or tall grass)! Far-away enemies can hardly see you. Strike from cover: ×2 damage (ambush)."
  },
  "coach_officer": {
@@ -16,7 +16,7 @@
   "en": "The soldier with the banner leads his squad. Take him down and the whole squad loses heart and may flee."
  },
  "coach_allies_long": {
-  "vi": "Quân ta đi cùng em! Dùng các nút lệnh bên phải (hoặc phím 1, 2, 3): Giữ trận để chặn giặc, Xung phong khi giặc đã yếu, Theo ta để gọi quân về.",
+  "vi": "Quân ta đi cùng bạn! Dùng các nút lệnh bên phải (hoặc phím 1, 2, 3): Giữ trận để chặn giặc, Xung phong khi giặc đã yếu, Theo ta để gọi quân về.",
   "en": "Your troops are with you! Use the order buttons on the right (or keys 1, 2, 3): Hold to block the enemy, Charge when the enemy is weak, Follow to call them back."
  },
  "coach_low_hp_army": {
@@ -24,7 +24,7 @@
   "en": "Low health! Get behind your troops."
  },
  "coach_low_hp_army_long": {
-  "vi": "Em sắp hết máu! Lùi về phía sau quân ta, để đồng đội che cho em.",
+  "vi": "Bạn sắp hết máu! Lùi về phía sau quân ta, để đồng đội che cho bạn.",
   "en": "Your health is low! Step back behind your troops and let them shield you."
  },
  "coach_low_hp": {
@@ -32,7 +32,7 @@
   "en": "Low health! Back off and dash."
  },
  "coach_low_hp_long": {
-  "vi": "Em sắp hết máu! Lùi ra xa giặc, dùng Lướt (phím Space hoặc nút Lướt) để né tên.",
+  "vi": "Bạn sắp hết máu! Lùi ra xa giặc, dùng Lướt (phím Space hoặc nút Lướt) để né tên.",
   "en": "Your health is low! Back away from the enemy and Dash (Space key or the Dash button) to dodge arrows."
  },
  "coach_rout": {
@@ -56,7 +56,7 @@
   "en": "Use rocks as cover from arrows!"
  },
  "coach_shelter_long": {
-  "vi": "Giặc có cung thủ. Đứng sau đá, tường hay trong rừng thì tên bắn trúng em sẽ đau ít hơn.",
+  "vi": "Giặc có cung thủ. Đứng sau đá, tường hay trong rừng thì tên bắn trúng bạn sẽ đau ít hơn.",
   "en": "The enemy has archers. Behind rocks or walls, or in the forest, their arrows hurt you less."
  },
  "coach_road": {

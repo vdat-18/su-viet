@@ -226,7 +226,7 @@
    "en": "The last wave brings a fierce tiger and its pack. Save your strength for it."
   },
   {
-   "vi": "Đừng để bầy thú vây em. Hãy lùi về phía đồng đội khi bị đông.",
+   "vi": "Đừng để bầy thú vây bạn. Hãy lùi về phía đồng đội khi bị đông.",
    "en": "Do not let the pack surround you. Fall back towards your friends when outnumbered."
   }
  ],
@@ -362,6 +362,10 @@
    "body": {
     "vi": "Văn hóa Hòa Bình được đặt tên theo nơi tìm thấy ở tỉnh Hòa Bình và được nhà khảo cổ Pháp Madeleine Colani nghiên cứu từ những năm 1920. Người xưa sống trong hang động, dùng công cụ đá cuội ghè, săn bắt và hái lượm. Một số nhà nghiên cứu cho rằng họ đã bắt đầu trồng một vài loại cây, nhưng điều này còn được bàn luận. Sách giáo khoa thường ghi khoảng 12.000 đến 10.000 năm trước; nhiều nhà nghiên cứu cho rằng văn hóa này kéo dài lâu hơn và lan rộng ở Đông Nam Á, nên số năm chỉ là ước chừng.",
     "en": "The Hoa Binh culture is named after Hoa Binh province, where it was found, and was studied by the French archaeologist Madeleine Colani from the 1920s. People lived in caves, used chipped pebble tools, and hunted and gathered. Some researchers think they began to grow a few plants, but this is still debated. Textbooks usually give about 12,000 to 10,000 years ago; many researchers think the culture lasted longer and spread across Southeast Asia, so the years are only rough."
+   },
+   "short": {
+    "vi": "Văn hóa Hòa Bình mang tên tỉnh nơi tìm thấy. Người xưa sống trong hang, dùng đá cuội ghè, săn bắt, hái lượm. Sách thường ghi khoảng 12.000 đến 10.000 năm trước; số năm chỉ là ước chừng.",
+    "en": "The Hoa Binh culture is named after the province where it was found. People lived in caves, used chipped pebble tools, hunted and gathered. Textbooks usually give about 12,000 to 10,000 years ago; the years are only rough."
    },
    "source": "Wikipedia vi: Văn hóa Hòa Bình; Wikipedia en: Hoabinhian; Sách giáo khoa Lịch sử 6",
    "vocab": [

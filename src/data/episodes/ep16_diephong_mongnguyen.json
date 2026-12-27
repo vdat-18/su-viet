@@ -387,6 +387,10 @@
     "vi": "Cuối năm 1284, Thượng hoàng Trần Thánh Tông mời các bô lão trong nước họp ở thềm điện Diên Hồng để hỏi nên hòa hay đánh. Theo Toàn thư, các bô lão đều nói: đánh. Một số sách ghi sự kiện vào đầu năm 1285.",
     "en": "In late 1284 retired King Tran Thanh Tong invited elders from across the country to the Dien Hong hall to ask whether to make peace or fight. According to the Toan thu, the elders all said: fight. Some books place the event in early 1285."
    },
+   "short": {
+    "vi": "Cuối năm 1284, Thượng hoàng Trần Thánh Tông mời các bô lão đến điện Diên Hồng hỏi nên hòa hay đánh. Theo Toàn thư, tất cả đều nói: đánh. Một số sách ghi đầu năm 1285.",
+    "en": "In late 1284 retired King Tran Thanh Tong invited elders to the Dien Hong hall to ask: peace or war? According to the Toan thu, all said: fight. Some books place this in early 1285."
+   },
    "source": "Wikipedia tiếng Việt: Hội nghị Diên Hồng; namdinh.ninhbinh.gov.vn; kinhtedothi.vn",
    "vocab": [
     {
@@ -433,6 +437,10 @@
     "vi": "Năm 1285 quân Nguyên do Thoát Hoan chỉ huy vào từ phía bắc, còn Toa Đô tiến lên từ phía nam, phía Chăm Pa. Quân Nguyên chiếm Thăng Long. Sau đó thiếu lương, bị phản công và đến tháng 6 phải rút. Số quân các sách ghi khác nhau.",
     "en": "In 1285 the Yuan army under Toghon came from the north while Sogetu advanced from the south, from Champa. The Yuan army took Thang Long. Short of food and under counterattack, it had to retreat by June. Books give different troop numbers."
    },
+   "short": {
+    "vi": "Năm 1285 quân Nguyên của Thoát Hoan vào từ phía bắc, Toa Đô lên từ phía nam, chiếm Thăng Long. Thiếu lương, bị phản công, họ phải rút vào tháng 6. Số quân các sách ghi khác nhau.",
+    "en": "In 1285 the Yuan army under Toghon came from the north and Sogetu from the south, taking Thang Long. Short of food and under counterattack, it retreated by June. Books give different troop numbers."
+   },
    "source": "Wikipedia: Mongol invasions of Vietnam; Wikipedia tiếng Việt: Chiến tranh Nguyên Mông – Đại Việt lần 2; danviet.vn",
    "vocab": [
     {
@@ -455,6 +463,10 @@
    "body": {
     "vi": "Mùa hè 1285, quân Trần thắng ở Tây Kết, Hàm Tử và Chương Dương rồi tiến về Thăng Long. Trần Quang Khải cùng Phạm Ngũ Lão đánh ở Chương Dương. Trần Nhật Duật được sách ghi công ở Hàm Tử. Ngày chính xác các sách ghi khác nhau, thường là tháng 5 hoặc 6.",
     "en": "In summer 1285 the Tran army won at Tay Ket, Ham Tu and Chuong Duong and advanced on Thang Long. Tran Quang Khai and Pham Ngu Lao fought at Chuong Duong. Books credit Tran Nhat Duat at Ham Tu. Exact dates differ, usually May or June."
+   },
+   "short": {
+    "vi": "Mùa hè 1285, quân Trần thắng ở Tây Kết, Hàm Tử và Chương Dương rồi tiến về Thăng Long. Ngày chính xác các sách ghi khác nhau, thường là tháng 5 hoặc 6.",
+    "en": "In summer 1285 the Tran army won at Tay Ket, Ham Tu and Chuong Duong and advanced on Thang Long. Books give different exact dates, usually May or June."
    },
    "source": "Wikipedia: Battle of Chương Dương; giaoduc.net.vn; baotanglichsu.vn",
    "vocab": [
@@ -502,6 +514,10 @@
     "vi": "Toa Đô (Sogetu) là tướng Nguyên chỉ huy cánh quân từ phía nam. Ông bị tiêu diệt năm 1285. Toàn thư ghi ông bị chém ở Tây Kết, còn một số sách tiếng Anh ghi ở Chương Dương. Chỗ chết còn khác nhau giữa các nguồn.",
     "en": "Sogetu was the Yuan general commanding the southern wing. He was killed in 1285. The Toan thu records him as killed at Tay Ket, while some English sources say Chuong Duong. The place of his death differs between sources."
    },
+   "short": {
+    "vi": "Toa Đô chỉ huy cánh quân Nguyên từ phía nam, bị giết năm 1285. Nơi ông chết các nguồn ghi khác nhau: Toàn thư ghi Tây Kết, một số sách tiếng Anh ghi Chương Dương.",
+    "en": "Sogetu commanded the southern wing of the Yuan army and was killed in 1285. Sources differ on where: the Toan thu says Tay Ket, some English sources say Chuong Duong."
+   },
    "source": "Wikipedia tiếng Việt: Toa Đô; Wikipedia: Mongol invasions of Vietnam; danviet.vn",
    "vocab": [
     {
@@ -547,6 +563,10 @@
    "body": {
     "vi": "Lúa là nhân vật do trò chơi tạo ra, không có trong sử sách. Lời thoại và hình dáng quân lính là hư cấu lấy cảm hứng từ tranh dân gian. Các trận thủ thành trong màn này là cách trò chơi thể hiện cuộc phản công, không phải tái hiện từng trận.",
     "en": "Lua is a character created by the game and is not in the history books. The dialogue and soldiers' looks are fiction inspired by folk art. The defence battles in this level are the game's way of showing the counteroffensive, not a reenactment of each battle."
+   },
+   "short": {
+    "vi": "Lúa là nhân vật hư cấu, không có trong sử sách. Lời thoại và hình dáng quân lính cũng là hư cấu. Các trận thủ thành chỉ thể hiện cuộc phản công, không tái hiện từng trận.",
+    "en": "Lua is a fictional character and is not in the history books. The dialogue and soldiers' looks are fiction too. The defence battles only suggest the counteroffensive; they do not reenact each battle."
    },
    "source": "Game",
    "vocab": [

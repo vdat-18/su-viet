@@ -217,11 +217,11 @@
    "id": "mine",
    "years": "1990-2025",
    "title": {"vi": "Tuổi thơ của chính mình (từ thập niên 1990)", "en": "My own childhood (from the 1990s)"},
-   "blurb": {"vi": "Dành cho tuổi thơ của em, hoặc của cha mẹ, cô chú lớn lên từ thập niên 1990 đến nay.", "en": "For your own childhood, or that of a parent, aunt or uncle who grew up from the 1990s on."},
+   "blurb": {"vi": "Dành cho tuổi thơ của bạn, hoặc của cha mẹ, cô chú lớn lên từ thập niên 1990 đến nay.", "en": "For your own childhood, or that of a parent, aunt or uncle who grew up from the 1990s on."},
    "prompts": [
     {
      "id": "mine_school", "theme": {"vi": "Trường học", "en": "School"},
-     "q": {"vi": "Trường học của em (hoặc người kể) thế nào? Có điều gì em nhớ nhất?", "en": "What was school like for you (or the person telling)? What do you remember most?"},
+     "q": {"vi": "Trường học của bạn (hoặc người kể) thế nào? Có điều gì bạn nhớ nhất?", "en": "What was school like for you (or the person telling)? What do you remember most?"},
      "choices": [
       {"vi": "Cô thầy và bạn bè", "en": "Teachers and friends"},
       {"vi": "Giờ ra chơi", "en": "Break time"},
@@ -237,7 +237,7 @@
     },
     {
      "id": "mine_tet", "theme": {"vi": "Tết", "en": "Tet"},
-     "q": {"vi": "Tết của em có món gì đặc biệt? Ai cùng nấu, ai cùng ăn?", "en": "What is special at your Tet? Who cooks and eats together?"},
+     "q": {"vi": "Tết của bạn có món gì đặc biệt? Ai cùng nấu, ai cùng ăn?", "en": "What is special at your Tet? Who cooks and eats together?"},
      "choices": [
       {"vi": "Bánh chưng hoặc bánh tét", "en": "Banh chung or banh tet"},
       {"vi": "Mứt và bánh kẹo", "en": "Candied fruit and sweets"},
@@ -253,7 +253,7 @@
     },
     {
      "id": "mine_light", "theme": {"vi": "Buổi tối", "en": "Evenings"},
-     "q": {"vi": "Buổi tối ở nhà em làm gì? Xem ti vi, học bài hay chơi cùng gia đình?", "en": "What do you do at home in the evening? Watch TV, study, or play with family?"},
+     "q": {"vi": "Buổi tối ở nhà bạn làm gì? Xem ti vi, học bài hay chơi cùng gia đình?", "en": "What do you do at home in the evening? Watch TV, study, or play with family?"},
      "choices": [
       {"vi": "Xem ti vi cùng gia đình", "en": "Watch TV with the family"},
       {"vi": "Làm bài tập", "en": "Do homework"},
@@ -269,7 +269,7 @@
     },
     {
      "id": "mine_happy", "theme": {"vi": "Ngày vui nhất", "en": "Happiest day"},
-     "q": {"vi": "Ngày vui nhất của em (hoặc người kể) là ngày nào?", "en": "Which was your happiest day (or the teller's)?"},
+     "q": {"vi": "Ngày vui nhất của bạn (hoặc người kể) là ngày nào?", "en": "Which was your happiest day (or the teller's)?"},
      "choices": [
       {"vi": "Một chuyến đi chơi", "en": "A trip"},
       {"vi": "Sinh nhật", "en": "A birthday"},
@@ -285,13 +285,13 @@
     },
     {
      "id": "mine_hard", "theme": {"vi": "Ngày khó khăn", "en": "A hard day"},
-     "q": {"vi": "Có ngày nào em thấy khó khăn hoặc lo lắng không? Chỉ kể nếu em muốn, bỏ qua cũng được.", "en": "Was there a day that felt hard or worrying? Only tell it if you want to; skipping is fine."},
+     "q": {"vi": "Có ngày nào bạn thấy khó khăn hoặc lo lắng không? Chỉ kể nếu bạn muốn, bỏ qua cũng được.", "en": "Was there a day that felt hard or worrying? Only tell it if you want to; skipping is fine."},
      "choices": [
       {"vi": "Một cơn bão hoặc trận lụt", "en": "A storm or flood"},
       {"vi": "Ốm hoặc phải nghỉ học", "en": "Being ill or missing school"},
       {"vi": "Lo lắng về bài kiểm tra", "en": "Worry about a test"},
       {"vi": "Xa người thân", "en": "Far from loved ones"},
-      {"vi": "Em không muốn kể", "en": "I prefer not to say", "none": true}
+      {"vi": "Mình không muốn kể", "en": "I prefer not to say", "none": true}
      ],
      "fact": {
       "label": "true",
@@ -302,7 +302,7 @@
     },
     {
      "id": "mine_things", "theme": {"vi": "Vật kỷ niệm", "en": "Kept objects"},
-     "q": {"vi": "Em (hoặc người kể) còn giữ món đồ nào từ hồi nhỏ? Vì sao giữ?", "en": "Do you (or the teller) still keep something from childhood? Why?"},
+     "q": {"vi": "Bạn (hoặc người kể) còn giữ món đồ nào từ hồi nhỏ? Vì sao giữ?", "en": "Do you (or the teller) still keep something from childhood? Why?"},
      "choices": [
       {"vi": "Một món đồ chơi", "en": "A toy"},
       {"vi": "Một tấm ảnh", "en": "A photo"},

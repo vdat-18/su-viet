@@ -189,7 +189,7 @@
    "en": "In 1406–1407 the Ming army under Zhang Fu and Mu Sheng invaded. Da Bang fortress fell in January 1407. In June 1407 Ho Quy Ly and his son were captured. Our country was ruled by the Ming for about twenty years."
   },
   {
-   "vi": "Trong game em giữ được cổng thành, nhưng trong lịch sử cuộc phòng thủ đã thất bại. Thắng màn chơi không có nghĩa là nhà Hồ thắng cuộc chiến. Cảnh giữ cổng và trận đấu với tướng Trương Phụ là hư cấu.",
+   "vi": "Trong game bạn giữ được cổng thành, nhưng trong lịch sử cuộc phòng thủ đã thất bại. Thắng màn chơi không có nghĩa là nhà Hồ thắng cuộc chiến. Cảnh giữ cổng và trận đấu với tướng Trương Phụ là hư cấu.",
    "en": "In the game you held the gate, but in history the defence failed. Winning the level does not mean the Ho won the war. The gate scene and the fight with Zhang Fu are fiction."
   }
  ],
@@ -255,7 +255,7 @@
      "en": "The Storyteller"
     },
     "text": {
-     "vi": "Em đã giữ được cổng thành trong màn chơi. Giờ hãy nghe lịch sử thật đã diễn ra thế nào.",
+     "vi": "Bạn đã giữ được cổng thành trong màn chơi. Giờ hãy nghe lịch sử thật đã diễn ra thế nào.",
      "en": "You held the gate in the game. Now hear what really happened in history."
     }
    }
@@ -371,7 +371,7 @@
     "en": "Usurper or reformer? Two views"
    },
    "body": {
-    "vi": "Người xưa và người nay đánh giá Hồ Quý Ly khác nhau. Các sử gia thời Lê như Ngô Sĩ Liên chê ông rất nặng vì đã lấy ngôi nhà Trần và trừ bỏ người chống đối. Nhiều nhà sử học ngày nay coi ông là nhà cải cách táo bạo, nhưng cũng nhận xét ông làm quá gấp, chưa triệt để và để mất lòng dân. Em hãy đọc cả hai cách nhìn rồi tự suy nghĩ.",
+    "vi": "Người xưa và người nay đánh giá Hồ Quý Ly khác nhau. Các sử gia thời Lê như Ngô Sĩ Liên chê ông rất nặng vì đã lấy ngôi nhà Trần và trừ bỏ người chống đối. Nhiều nhà sử học ngày nay coi ông là nhà cải cách táo bạo, nhưng cũng nhận xét ông làm quá gấp, chưa triệt để và để mất lòng dân. Bạn hãy đọc cả hai cách nhìn rồi tự suy nghĩ.",
     "en": "People in the past and today judge Ho Quy Ly differently. Le-dynasty historians such as Ngo Si Lien blamed him harshly for taking the Tran throne and removing his opponents. Many historians today see him as a bold reformer, but also say he moved too fast, left things unfinished and lost the people's support. Read both views and think for yourself."
    },
    "source": "Người Kể Sử: Hồ Quý Ly (dẫn Ngô Sĩ Liên, Trần Trọng Kim, Viện Sử học); Wikipedia en: Hồ Quý Ly; SGK Lịch sử 11 (qua vietjack.com); Vietnam Law Magazine",
@@ -396,6 +396,10 @@
    "body": {
     "vi": "Hồ Nguyên Trừng là con cả của Hồ Quý Ly, giữ chức Tả tướng quốc. Đại Việt sử ký toàn thư chép rằng năm 1405, khi triều đình bàn nên đánh hay hòa với nhà Minh, ông nói: “Thần không sợ đánh, chỉ sợ lòng dân không theo.” Câu gốc viết bằng chữ Hán nên các bản dịch khác nhau đôi chút. Ông giỏi chế súng. Sau khi bị bắt, ông làm quan chế tạo súng cho nhà Minh.",
     "en": "Ho Nguyen Trung was Ho Quy Ly's eldest son and Left Chancellor. The Dai Viet su ky toan thu records that in 1405, when the court discussed whether to fight or make peace with the Ming, he said: “I do not fear fighting; I only fear the people will not follow.” The original is in classical Chinese, so translations differ a little. He was skilled at making guns and, after his capture, made them for the Ming."
+   },
+   "short": {
+    "vi": "Đại Việt sử ký toàn thư chép năm 1405, khi triều đình bàn đánh hay hòa với nhà Minh, Hồ Nguyên Trừng nói: “Thần không sợ đánh, chỉ sợ lòng dân không theo.” Các bản dịch khác nhau đôi chút.",
+    "en": "The Dai Viet su ky toan thu records that in 1405, discussing war or peace with the Ming, Ho Nguyen Trung said: “I do not fear fighting; I only fear the people will not follow.” Translations differ a little."
    },
    "source": "Đại Việt sử ký toàn thư (bản dịch 1993, tr. 303–305, dẫn qua Wikipedia vi và Wikiquote vi: Hồ Nguyên Trừng); danviet.vn; sknc.qdnd.vn",
    "vocab": [

@@ -307,6 +307,10 @@
     "vi": "Vua Lê Long Đĩnh của nhà Tiền Lê mất vào tháng 11 năm 1009. Triều đình tôn Lý Công Uẩn lên ngôi, lập ra nhà Lý. Các sách ghi ngày lên ngôi hơi khác nhau, thường là 20 hoặc 21 tháng 11.",
     "en": "King Le Long Dinh of the Early Le dynasty died in November 1009. The court enthroned Ly Cong Uan, founding the Ly dynasty. Books give slightly different dates for the accession, usually 20 or 21 November."
    },
+   "short": {
+    "vi": "Vua Lê Long Đĩnh mất tháng 11 năm 1009. Triều đình tôn Lý Công Uẩn lên ngôi, lập ra nhà Lý. Ngày lên ngôi các sách ghi hơi khác nhau, thường là 20 hoặc 21 tháng 11.",
+    "en": "King Le Long Dinh died in November 1009. The court enthroned Ly Cong Uan, founding the Ly dynasty. Books give slightly different accession dates, usually 20 or 21 November."
+   },
    "source": "Wikipedia: Lý Thái Tổ; Lý dynasty; Hoàng thành Thăng Long",
    "vocab": [
     {
@@ -352,6 +356,10 @@
    "body": {
     "vi": "Nhiều truyền thuyết kể về lúc Lý Công Uẩn ra đời: điềm báo, ánh hào quang, dấu hiệu trên tay, lời tiên đoán về nhà Lý. Các sách chia những chuyện này vào mục truyền thuyết, không phải sử liệu chắc chắn.",
     "en": "Many legends surround the birth of Ly Cong Uan: omens, a glowing light, marks on his hands, prophecies about the Ly rise. Books class these among legends, not firm history."
+   },
+   "short": {
+    "vi": "Nhiều truyền thuyết kể về lúc Lý Công Uẩn ra đời: điềm báo, ánh hào quang, dấu hiệu trên tay, lời tiên đoán. Đây không phải sử liệu chắc chắn.",
+    "en": "Many legends surround the birth of Ly Cong Uan: omens, a glowing light, marks on his hands, prophecies. They are not firm history."
    },
    "source": "Wikipedia: Lý Thái Tổ; Hoàng thành Thăng Long",
    "vocab": [
@@ -422,6 +430,10 @@
     "vi": "Theo Đại Việt sử ký toàn thư, nhà vua dời đô vào tháng 7 năm Canh Tuất (1010). Đại La nằm ở vị trí Hà Nội ngày nay, bên sông Hồng. Các nguồn ghi ngày soạn chiếu khác nhau: có nơi ghi 1009, có nơi ghi mùa thu 1010.",
     "en": "According to the Dai Viet su ky toan thu, the king moved the capital in the seventh lunar month of Canh Tuat (1010). Dai La lies where Ha Noi stands today, beside the Red River. Sources give different dates for writing the edict: 1009 in some, autumn 1010 in others."
    },
+   "short": {
+    "vi": "Theo Đại Việt sử ký toàn thư, nhà vua dời đô về Đại La, vị trí Hà Nội ngày nay, vào tháng 7 năm Canh Tuất (1010). Ngày soạn chiếu các nguồn ghi khác nhau: 1009 hoặc 1010.",
+    "en": "According to the Dai Viet su ky toan thu, the king moved the capital to Dai La, where Ha Noi stands today, in the seventh lunar month of 1010. Sources differ on when the edict was written: 1009 or 1010."
+   },
    "source": "Hoàng thành Thăng Long; thanglong.chinhphu.vn; Wikipedia: Edict on the Transfer of the Capital",
    "vocab": [
     {
@@ -444,6 +456,10 @@
    "body": {
     "vi": "Sử cũ kể khi vua đến Đại La, có rồng vàng bay lên nên đặt tên Thăng Long, nghĩa là rồng bay lên. Các sách hiện đại xem đây là truyền thuyết. Điều chắc chắn là Đại La được đổi tên thành Thăng Long.",
     "en": "Old chronicles tell that a golden dragon rose as the king reached Dai La, so he named it Thang Long, meaning Ascending Dragon. Modern books treat this as a legend. What is certain is that Dai La was renamed Thang Long."
+   },
+   "short": {
+    "vi": "Sử cũ kể khi vua đến Đại La có rồng vàng bay lên, nên đặt tên Thăng Long. Các sách hiện đại xem đây là truyền thuyết. Điều chắc chắn là Đại La được đổi tên thành Thăng Long.",
+    "en": "Old chronicles tell that a golden dragon rose as the king reached Dai La, so he named it Thang Long. Modern books treat this as a legend. What is certain is that Dai La was renamed Thang Long."
    },
    "source": "Wikipedia: Lý Thái Tổ; Hoàng thành Thăng Long; hanoionline.vn",
    "vocab": [

@@ -40,7 +40,7 @@
   "en": "On: always saving; narration is not downloaded."
  },
  "ds_off_desc": {
-  "vi": "Tắt: chơi đầy đủ, giọng đọc tải nếu em muốn.",
+  "vi": "Tắt: chơi đầy đủ, giọng đọc tải nếu bạn muốn.",
   "en": "Off: full game; narration downloads if you want it."
  },
  "ds_voice_head": {
@@ -88,7 +88,7 @@
   "en": "Fewer effects, so slow phones run smoother."
  },
  "ds_check_head": {
-  "vi": "Máy và mạng của em",
+  "vi": "Máy và mạng của bạn",
   "en": "Your phone and network"
  },
  "ds_net_saver": {

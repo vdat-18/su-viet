@@ -23,7 +23,7 @@
   "tc_wrong": {"vi": "Chưa đúng. Đáp án: %s", "en": "Not quite. The answer: %s"},
   "tc_next": {"vi": "Câu tiếp", "en": "Next"},
   "tc_finish": {"vi": "Xem kết quả", "en": "See the score"},
-  "tc_score": {"vi": "Em đúng %d / %d câu.", "en": "You got %d of %d."},
+  "tc_score": {"vi": "Bạn đúng %d / %d câu.", "en": "You got %d of %d."},
   "tc_again": {"vi": "Đố lại", "en": "Quiz again"},
   "tc_to_list": {"vi": "Về danh sách kế", "en": "Back to the list"}
 }

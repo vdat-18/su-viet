@@ -23,7 +23,7 @@ func _initialize() -> void:
 	_main = load("res://src/main.tscn").instantiate()
 	root.add_child(_main)
 	await _frames(3)
-	for t: Callable in [test_order, test_long, test_long_danger, test_notice, test_banner_waits, test_swap, test_panels, test_notes, test_card_teaches, test_card_brief, test_phone_view, test_eras, test_strings]:
+	for t: Callable in [test_order, test_long, test_long_danger, test_notice, test_banner_waits, test_swap, test_panels, test_notes, test_card_teaches, test_card_brief, test_card_short, test_phone_view, test_eras, test_strings]:
 		var before := _fail
 		await t.call()
 		print("%s  %s" % ["PASS" if _fail == before else "FAIL", t.get_method()])
@@ -229,9 +229,32 @@ func test_card_brief() -> void:
 			for w: String in T.LABELS:
 				_check(low.contains(w) or T.opening(full) != full or not full.to_lower().contains(w), "%s.%s: '%s' was cut" % [id, lang, w])
 			long += int(T.opening(full).split(" ", false).size() > 40)
-			most += int(got.split(" ", false).size() > 40)
+			var written := str((root.get_node("Data").codex[id].get("short", {}) as Dictionary).get(lang, ""))
+			var shown := written if written != "" else got
+			_check(shown.split(" ", false).size() <= 40, "%s.%s: %d words after a wave" % [id, lang, shown.split(" ", false).size()])
+			most += int(shown.split(" ", false).size() > 40)
 	print("      cards over 40 words: %d before, %d now" % [long, most])
-	_check(most < long, "no card became shorter")
+
+
+## A record with a written short text shows that one first; "Read more" still opens the whole record.
+func test_card_short() -> void:
+	var r := await _battle(true, "ep26b_1976_1989")
+	var card: Dictionary = root.get_node("Data").codex["c26b_campuchia"]
+	r.held_cards.append("c26b_campuchia")
+	r._open_held_cards()
+	await _frames(2)
+	var short := str(card["short"][_loc.lang])
+	var full := str(card["body"][_loc.lang])
+	_check(_reads(r.modal, short) and not _reads(r.modal, full), "the short text comes first")
+	for x: Button in r.modal.find_children("*", "Button", true, false):
+		if x.text == _loc.t("learn_read_more"):
+			x.pressed.emit()
+	await _frames(2)
+	_check(_reads(r.modal, full), "read more shows the whole record")
+
+
+func _reads(n: Node, text: String) -> bool:
+	return n.find_children("*", "RichTextLabel", true, false).any(func(l: RichTextLabel): return l.is_visible_in_tree() and l.text.contains(text))
 
 
 ## A screen wider than the river: with touch buttons most of the spare ground lies under them, on either hand.

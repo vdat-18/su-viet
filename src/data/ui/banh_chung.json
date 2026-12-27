@@ -272,7 +272,7 @@
   "en": "This does not go in a banh chung."
  },
  "bchung_err_dup": {
-  "vi": "Em đã lấy cái này rồi.",
+  "vi": "Bạn đã lấy cái này rồi.",
   "en": "You already took this."
  },
  "bchung_err_leaf": {
@@ -352,7 +352,7 @@
   "en": "Ingredients %d/%d · Leaves %d/%d · Layers %d/%d · Tying %d/%d · Fire %d/%d · Press %d/%d"
  },
  "bchung_learned": {
-  "vi": "Em vừa học",
+  "vi": "Bạn vừa học",
   "en": "You just learned"
  },
  "bchung_next": {

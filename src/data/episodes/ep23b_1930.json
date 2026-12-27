@@ -281,7 +281,7 @@
      "en": "The Storyteller"
     },
     "text": {
-     "vi": "Mưa tạnh rồi, than vẫn hồng. Cảm ơn em!",
+     "vi": "Mưa tạnh rồi, than vẫn hồng. Cảm ơn bạn!",
      "en": "The rain has stopped and the embers still glow. Thank you!"
     }
    }
@@ -330,6 +330,10 @@
    "body": {
     "vi": "Hội nghị họp nhiều ngày. Tài liệu ghi các đại biểu họp từ 6/1 và về nước ngày 8/2/1930; có sách viết hội nghị kết thúc ngày 7/2. Năm 1960, Đại hội III của Đảng quyết định lấy ngày 3/2 làm ngày kỷ niệm. Ngôi nhà họp ở Cửu Long cũng chưa được xác định chắc chắn.",
     "en": "The conference lasted many days. Documents say the delegates met from 6 January and went home on 8 February 1930; some books end the conference on 7 February. In 1960 the Party's Third Congress chose 3 February as the anniversary. The exact house in Kowloon is also not known for certain."
+   },
+   "short": {
+    "vi": "Tài liệu ghi các đại biểu họp từ 6/1 và về nước ngày 8/2/1930; có sách viết hội nghị kết thúc ngày 7/2. Năm 1960, Đại hội III của Đảng chọn ngày 3/2 làm ngày kỷ niệm.",
+    "en": "Documents say the delegates met from 6 January and went home on 8 February 1930; some books end the conference on 7 February. In 1960 the Party's Third Congress chose 3 February as the anniversary."
    },
    "source": "Wikipedia tiếng Việt: Hội nghị thành lập ĐCSVN (6/1 – 7/2); tóm tắt SGK Lịch sử trên loigiaihay.com (6/1 – 8/2; Đại hội III chọn ngày 3/2); moit.gov.vn (Hành trình xác định nơi thành lập Đảng); special.nhandan.vn",
    "vocab": [
@@ -423,6 +427,10 @@
     "vi": "Câu 'Không thành công cũng thành nhân' thường được gắn với Nguyễn Thái Học và khởi nghĩa Yên Bái, ý nói dù không thắng vẫn thành người xứng đáng. Sách báo chép lời hơi khác nhau ('thì' hoặc 'cũng') và không thống nhất câu được nói lúc nào. Vì vậy game không coi đây là lời nguyên văn của ông.",
     "en": "The saying 'Khong thanh cong cung thanh nhan', roughly 'if we do not succeed, we still become worthy people', is often linked to Nguyen Thai Hoc and the Yen Bai uprising. Books and newspapers give slightly different wording and do not agree on when it was said. So the game does not treat it as his exact words."
    },
+   "short": {
+    "vi": "Câu 'Không thành công cũng thành nhân' thường gắn với Nguyễn Thái Học và khởi nghĩa Yên Bái. Sách báo chép lời và lúc nói khác nhau, nên chưa chắc là lời nguyên văn.",
+    "en": "'Khong thanh cong cung thanh nhan' ('if we do not succeed, we still become worthy people') is often linked to Nguyen Thai Hoc and Yen Bai. Books differ on wording and moment, so it may not be exactly his."
+   },
    "source": "baolaocai.vn (95 năm khởi nghĩa Yên Bái); Wikipedia: Yên Bái mutiny (dẫn Hoàng Văn Đào); baomoi.com / Tri thức & Cuộc sống. Chưa tìm được nguồn gốc trực tiếp.",
    "vocab": [
     {
@@ -445,6 +453,10 @@
    "body": {
     "vi": "Mở đầu là cuộc biểu tình ngày 1/5/1930 của công nhân, nông dân vùng Vinh – Bến Thủy. Phong trào lên cao nhất từ tháng 9/1930. Ngày 12/9/1930, nông dân Hưng Nguyên biểu tình và bị máy bay Pháp ném bom, rất nhiều người thiệt mạng. Ngày 12/9 nay là ngày kỷ niệm Xô viết Nghệ Tĩnh.",
     "en": "It opened with the demonstration of workers and peasants around Vinh - Ben Thuy on 1 May 1930. The movement was at its height from September 1930. On 12 September 1930 peasants of Hung Nguyen demonstrated and were bombed by French aircraft; very many people died. 12 September is now the day of remembrance of the Nghe-Tinh Soviets."
+   },
+   "short": {
+    "vi": "Phong trào mở đầu ngày 1/5/1930 ở vùng Vinh – Bến Thủy. Ngày 12/9/1930, nông dân Hưng Nguyên biểu tình bị máy bay Pháp ném bom, rất nhiều người chết; nay là ngày kỷ niệm Xô viết Nghệ Tĩnh.",
+    "en": "The movement opened on 1 May 1930 around Vinh - Ben Thuy. On 12 September 1930 French aircraft bombed demonstrating peasants of Hung Nguyen and very many died; it is now the day of remembrance of the Nghe-Tinh Soviets."
    },
    "source": "Bảo tàng Lịch sử Quốc gia (Thông báo Khoa học 2015, Nguyễn Sỹ Nam); Wikipedia: Nghệ-Tĩnh Soviets; Wikipedia tiếng Việt: Xô viết Nghệ Tĩnh; baonghean.vn",
    "vocab": [
@@ -514,6 +526,10 @@
    "body": {
     "vi": "Bếp lửa giữa sân đình, những đợt mưa và trận mưa giông trong màn chơi là do trò chơi tạo ra. Đó là phép ẩn dụ cho việc giữ gìn bài học của những năm 1930 – 1931, không phải một trận đánh có thật. Lời thoại của Minh cũng là hư cấu.",
     "en": "The fire in the village yard, the bursts of rain and the rainstorm in the level are created by the game. They are a metaphor for keeping alive the lessons of 1930 - 1931, not a real battle. Minh's lines are fiction too."
+   },
+   "short": {
+    "vi": "Bếp lửa sân đình, các đợt mưa trong màn chơi và lời thoại của Minh là hư cấu. Đó là phép ẩn dụ cho việc giữ gìn bài học 1930 – 1931, không phải trận đánh có thật.",
+    "en": "The fire in the village yard, the rain in the level and Minh's lines are fiction. They are a metaphor for keeping alive the lessons of 1930 - 1931, not a real battle."
    },
    "source": "Game",
    "vocab": [

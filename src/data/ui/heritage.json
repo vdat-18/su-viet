@@ -80,7 +80,7 @@
   "en": "What happened here"
  },
  "hr_fun": {
-  "vi": "Em có biết?",
+  "vi": "Bạn có biết?",
   "en": "Fun fact"
  },
  "hr_locked_note": {
@@ -164,7 +164,7 @@
   "en": "That is %s (%s)."
  },
  "hr_q_uncertain": {
-  "vi": "Vị trí chính xác chỉ biết gần đúng, nên em được tính rộng hơn.",
+  "vi": "Vị trí chính xác chỉ biết gần đúng, nên bạn được tính rộng hơn.",
   "en": "The exact spot is only roughly known, so the scoring is more generous."
  },
  "hr_q_done": {
@@ -172,11 +172,11 @@
   "en": "All done!"
  },
  "hr_q_total": {
-  "vi": "Em được %d/%d điểm. Có %d/%d câu gần đúng.",
+  "vi": "Bạn được %d/%d điểm. Có %d/%d câu gần đúng.",
   "en": "You scored %d of %d points. %d of %d answers were close."
  },
  "hr_q_best": {
-  "vi": "Điểm cao nhất của em: %d",
+  "vi": "Điểm cao nhất của bạn: %d",
   "en": "Your best score: %d"
  },
  "hr_q_new_best": {
@@ -196,7 +196,7 @@
   "en": "Leave the quiz"
  },
  "hr_q_intro": {
-  "vi": "Em được 6 nơi. Bản đồ không ghi tên: hãy bấm vào nơi em nghĩ di tích nằm. Chỉ cần gần đúng là được điểm!",
+  "vi": "Bạn được 6 nơi. Bản đồ không ghi tên: hãy bấm vào nơi bạn nghĩ di tích nằm. Chỉ cần gần đúng là được điểm!",
   "en": "You get 6 sites. The map has no names: tap where you think the site is. Close is good enough to score!"
  }
 }

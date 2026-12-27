@@ -259,6 +259,10 @@
     "vi": "Triệu Đà chia vùng Âu Lạc thành hai quận: Giao Chỉ ở đồng bằng sông Hồng và Cửu Chân ở vùng sông Mã, sông Cả. Mỗi quận có quan của nhà Triệu trông coi, nhưng chế độ Lạc tướng của người Việt vẫn được giữ.",
     "en": "Trieu Da divided the Au Lac region into two commanderies: Giao Chi in the Red River plain and Cuu Chan along the Ma and Ca rivers. Each had an official of the Trieu state, but the local Lac lord system was kept."
    },
+   "short": {
+    "vi": "Triệu Đà chia vùng Âu Lạc thành hai quận: Giao Chỉ ở đồng bằng sông Hồng, Cửu Chân ở vùng sông Mã, sông Cả. Chế độ Lạc tướng của người Việt vẫn được giữ.",
+    "en": "Trieu Da divided the Au Lac region into two commanderies: Giao Chi in the Red River plain and Cuu Chan along the Ma and Ca rivers. The local Lac lord system was kept."
+   },
    "source": "Wikipedia vi: Thời kỳ Bắc thuộc lần thứ nhất; Wikipedia en: Âu Lạc, Nanyue",
    "vocab": [
     {"en": "to oversee", "vi": "trông coi"},

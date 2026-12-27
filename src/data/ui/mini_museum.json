@@ -1,18 +1,18 @@
 {
  "mmu_title": {
-  "vi": "Bảo tàng của em",
+  "vi": "Bảo tàng của bạn",
   "en": "My Little Museum"
  },
  "mmu_btn": {
-  "vi": "Bảo tàng của em",
+  "vi": "Bảo tàng của bạn",
   "en": "My Little Museum"
  },
  "mmu_menu_title": {
-  "vi": "Bảo tàng của em",
+  "vi": "Bảo tàng của bạn",
   "en": "My Little Museum"
  },
  "mmu_blurb": {
-  "vi": "Chọn 6 hiện vật, xếp vào 3 phòng theo thời kỳ và đặt tên cho bảo tàng của em.",
+  "vi": "Chọn 6 hiện vật, xếp vào 3 phòng theo thời kỳ và đặt tên cho bảo tàng của bạn.",
   "en": "Pick 6 exhibits, place them in 3 era rooms and give your museum a name."
  },
  "mmu_note": {
@@ -20,7 +20,7 @@
   "en": "Draft, needs a teacher's review. Each exhibit is the illustration of one episode in the game."
  },
  "mmu_intro": {
-  "vi": "Em là người phụ trách bảo tàng nhỏ của mình. Chọn tên, chọn 6 hiện vật, rồi xếp mỗi hiện vật vào đúng phòng thời kỳ.",
+  "vi": "Bạn là người phụ trách bảo tàng nhỏ của mình. Chọn tên, chọn 6 hiện vật, rồi xếp mỗi hiện vật vào đúng phòng thời kỳ.",
   "en": "You are the curator of your own little museum. Choose a name, pick 6 exhibits, then place each one in the right era room."
  },
  "mmu_btn_new": {
@@ -148,7 +148,7 @@
   "en": "Museum summary card"
  },
  "mmu_card_curator": {
-  "vi": "Người phụ trách: em",
+  "vi": "Người phụ trách: bạn",
   "en": "Curator: you"
  },
  "mmu_card_stars": {

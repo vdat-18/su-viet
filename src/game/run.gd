@@ -117,6 +117,7 @@ var cam_kick := Vector2.ZERO
 var swing_full := false
 var swing_r := 105.0
 var drops = null               # drops.gd: what the hero's kills leave on the ground
+var zero_in = null             # zero_in.gd: stones at a hero who stays in one place
 var corpses: Array = []       # fading copies of dead units (cosmetic): {p, tex, h, r, rot, face, c, age}
 var hud_meter: ProgressBar
 var hud_ready: Label          # "special ready [key]", on the meter while it is full
@@ -698,6 +699,8 @@ func _build() -> void:
 		drops = _attach("res://src/game/drops.gd")
 		if drops != null:
 			move_child(drops, layer_units.get_index())   # above the ground and the stakes, under everyone
+		zero_in = _attach("res://src/game/zero_in.gd")
+		move_child(zero_in, layer_units.get_index())
 	Music.play(Music.mood_for_episode(str(ep.get("id", ""))))
 	if mode.has("boss"):
 		Music.prewarm(["boss"])   # win and lose wait for the first panel (_open_quiz, _open_upgrades)
@@ -1180,6 +1183,8 @@ func _bot_move() -> Vector2:
 			var wide: float = way.orthogonal().dot(off)
 			if off.dot(way) > -10.0 and off.dot(way) < e.lunge_len + 40.0 and absf(wide) < e.radius + player.radius + 12.0:
 				return way.orthogonal() * (1.0 if wide >= 0.0 else -1.0)
+	if zero_in != null and zero_in.way_out() != Vector2.ZERO:   # stones are coming down here
+		return zero_in.way_out()
 	if phase == "prep" and tide_mode:
 		var tgt := Vector2(640.0 + (_bot_i % 2) * 70.0 + (_bot_i / 8 % 3) * 150.0, 150.0 + (_bot_i % 8) * 62.0)
 		if player.position.distance_to(tgt) < 26.0:
@@ -1670,6 +1675,8 @@ func projs_clear() -> void:
 		if is_instance_valid(p):
 			p.queue_free()
 	projs.clear()
+	if zero_in != null:
+		zero_in.clear()
 
 
 # ---------------------------------------------------------------- main loop
@@ -1759,6 +1766,8 @@ func _process(delta: float) -> void:
 	_update_scrolls(delta)
 	if drops != null:
 		drops.update(delta)
+	if zero_in != null and coop == null:   # two players: one may have to stand by the other
+		zero_in.update(delta)
 	_update_enemies(delta)
 	_update_projs(delta)
 	_update_stuck(delta)
@@ -6057,17 +6066,19 @@ func _open_held_cards() -> void:
 	var title := Loc.t("learn_facts")
 	var badge := ""
 	var full := ""
+	var written := ""   # a long record has its own short text, 40 words at most
 	var pic := "flag"
 	if not held_cards.is_empty():
 		var cd: Dictionary = Data.codex.get(held_cards[0], {})
 		title = Loc.pick(cd.get("title", ""))
 		badge = UI.kind_badge(str(cd.get("kind", "true")))
 		full = Loc.pick(cd.get("body", ""))
+		written = Loc.pick(cd.get("short", ""))
 		pic = "scroll"
 	else:
 		full = _facts_new.pop_front()
 	held_cards.clear()
-	var short_text := ShortText.brief(full)
+	var short_text := written if written != "" else ShortText.brief(full)
 	var m := Control.new()
 	UI.full(m)
 	var dim := ColorRect.new()

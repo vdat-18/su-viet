@@ -16,7 +16,7 @@
   "en": "Tap the map to walk (or use the arrow keys, WASD or swipe). Tap a villager to talk. Each one has a small task: find an object or answer a question."
  },
  "cwk_intro2": {
-  "vi": "Làm xong cả 6 việc, em sẽ có đủ 6 mảnh sử để mở Hồ sơ Thăng Long. Không có kẻ địch, em cứ đi thong thả.",
+  "vi": "Làm xong cả 6 việc, bạn sẽ có đủ 6 mảnh sử để mở Hồ sơ Thăng Long. Không có kẻ địch, bạn cứ đi thong thả.",
   "en": "Finish all 6 tasks to collect 6 history pieces for the Thang Long file. There are no enemies, so take your time."
  },
  "cwk_mode": {
@@ -96,7 +96,7 @@
   "en": "You can't walk there."
  },
  "cwk_picked": {
-  "vi": "Em nhặt được: %s",
+  "vi": "Bạn nhặt được: %s",
   "en": "You found: %s"
  },
  "cwk_fiction_tag": {
@@ -116,7 +116,7 @@
   "en": "Still missing: %s"
  },
  "cwk_already": {
-  "vi": "Em đã giúp mình xong rồi, cảm ơn nhé!",
+  "vi": "Bạn đã giúp mình xong rồi, cảm ơn nhé!",
   "en": "You already helped me, thank you!"
  },
  "cwk_leave": {
@@ -128,7 +128,7 @@
   "en": "No question yet."
  },
  "cwk_try_again": {
-  "vi": "Chưa đúng, em thử lại nhé!",
+  "vi": "Chưa đúng, bạn thử lại nhé!",
   "en": "Not quite, try again!"
  },
  "cwk_new_piece": {
@@ -164,7 +164,7 @@
   "en": "%d steps · %d wrong answers"
  },
  "cwk_learned": {
-  "vi": "Em vừa học",
+  "vi": "Bạn vừa học",
   "en": "You just learned"
  },
  "cwk_again": {

@@ -168,7 +168,7 @@
   "en": "Result: %d of %d points, %d of %d correct"
  },
  "wm_q_best": {
-  "vi": "Điểm cao nhất của em: %d",
+  "vi": "Điểm cao nhất của bạn: %d",
   "en": "Your best score: %d"
  },
  "wm_q_again": {
@@ -216,7 +216,7 @@
   "en": "Done! Wrong tries: %d"
  },
  "wm_m_best": {
-  "vi": "Ít lần sai nhất của em: %d",
+  "vi": "Ít lần sai nhất của bạn: %d",
   "en": "Your fewest mistakes: %d"
  },
  "wm_m_again": {

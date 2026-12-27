@@ -360,6 +360,10 @@
     "vi": "Trong thời bao cấp, nhà nước quản lý và phân phối nhiều hàng hóa như gạo, vải, đường, thịt theo định lượng, bằng tem phiếu và sổ gạo. Hàng thiếu, giá chợ cao, nhiều gia đình ăn độn khoai, sắn. Giữa thập niên 1980 giá cả tăng rất nhanh (vài trăm phần trăm một năm theo nhiều ước tính) và cải cách giá – lương – tiền năm 1985 không kiềm chế được. Cách làm bao cấp đã có ở miền Bắc từ trước và được mở rộng cả nước sau 1975.",
     "en": "In the subsidy period the state ran and shared out many goods such as rice, cloth, sugar and meat in fixed amounts, using coupons and rice books. Goods were short, market prices were high, and many families stretched rice with sweet potato and cassava. In the mid-1980s prices rose very fast (several hundred percent a year by many estimates) and the 1985 price-wage-money reform failed to bring them under control. The subsidy system existed in the North earlier and was extended nationwide after 1975."
    },
+   "short": {
+    "vi": "Thời bao cấp, nhà nước phân phối gạo, vải, đường, thịt theo định lượng, bằng tem phiếu và sổ gạo. Hàng thiếu. Giữa thập niên 1980 giá tăng rất nhanh, ước tính vài trăm phần trăm một năm.",
+    "en": "In the subsidy period the state shared out rice, cloth, sugar and meat in fixed amounts, using coupons and rice books. Goods were short. In the mid-1980s prices rose very fast, by many estimates several hundred percent a year."
+   },
    "source": "Wikipedia vi: Bao cấp; Wikipedia en: Bao cap; nvsk.vnanet.vn (Đổi mới 1986-1995); ERIA: Transition to Social Oriented Market Economy; Wikipedia en: Đổi Mới",
    "vocab": [
     {
@@ -406,6 +410,10 @@
     "vi": "Từ 1977, quân Khmer Đỏ (chính quyền Pol Pot) nhiều lần tấn công các làng biên giới Tây Nam của Việt Nam. Chế độ này cũng gây ra tội ác diệt chủng với chính người dân Campuchia, ước tính hàng triệu người đã chết. Cuối tháng 12/1978, quân Việt Nam cùng lực lượng Campuchia chống Pol Pot tiến vào Campuchia, và ngày 7/1/1979 họ vào Phnom Penh, chấm dứt chế độ đó; sau đó quân Việt Nam còn ở lại 10 năm. Việt Nam nói đó là giúp nhân dân Campuchia thoát họa diệt chủng. Nhiều nước, trong đó có Trung Quốc, Hoa Kỳ và các nước ASEAN, phản đối và gọi đó là cuộc xâm lược. Hai cách nhìn này còn tồn tại đến nay.",
     "en": "From 1977 Khmer Rouge forces (the Pol Pot government) attacked Vietnamese border villages in the southwest several times. That regime also committed genocide against its own Cambodian people, with estimates of millions of deaths. In late December 1978 Vietnamese troops, together with Cambodian forces opposed to Pol Pot, advanced into Cambodia, and on 7 January 1979 they entered Phnom Penh and ended that regime; Vietnamese troops then stayed for ten years. Viet Nam said it was helping the Cambodian people escape genocide. Many countries, including China, the United States and the ASEAN states, objected and called it an invasion. Both views still exist today."
    },
+   "short": {
+    "vi": "Khmer Đỏ đánh nhiều làng biên giới Việt Nam và gây tội ác diệt chủng ở Campuchia. Ngày 7/1/1979 quân Việt Nam vào Phnom Penh. Việt Nam nói là giúp dân thoát diệt chủng; nhiều nước gọi là xâm lược.",
+    "en": "The Khmer Rouge attacked Vietnamese border villages and committed genocide in Cambodia. On 7 January 1979 Vietnamese troops entered Phnom Penh. Viet Nam said it was helping people escape genocide; many countries called it an invasion."
+   },
    "source": "Wikipedia vi: Chiến tranh biên giới Tây Nam; Wikipedia en: Cambodian-Vietnamese War; Wikipedia en: Cambodian genocide",
    "vocab": [
     {
@@ -428,6 +436,10 @@
    "body": {
     "vi": "Ngày 17/2/1979, quân Trung Quốc tiến vào các tỉnh biên giới phía Bắc của Việt Nam. Cuộc chiến kéo dài đến giữa tháng 3/1979, khi Trung Quốc rút quân. Sau đó, căng thẳng và các cuộc đụng độ ở biên giới còn nhiều năm. Quan hệ hai nước được bình thường hóa năm 1991. Hai bên có cách gọi và đánh giá khác nhau về cuộc chiến này, và cả hai phía đều có thương vong lớn.",
     "en": "On 17 February 1979 Chinese forces entered Viet Nam's northern border provinces. The fighting lasted until mid-March 1979, when China withdrew its troops. Tension and clashes along the border continued for years afterwards. Relations between the two countries were normalised in 1991. The two sides call and judge this war differently, and both suffered heavy losses."
+   },
+   "short": {
+    "vi": "Ngày 17/2/1979, quân Trung Quốc tiến vào các tỉnh biên giới phía Bắc, đến giữa tháng 3 thì rút. Hai phía đều thương vong lớn, đánh giá cuộc chiến khác nhau. Quan hệ được bình thường hóa năm 1991.",
+    "en": "On 17 February 1979 Chinese forces entered the northern border provinces, withdrawing in mid-March. Both sides suffered heavy losses and judge the war differently. Relations were normalised in 1991."
    },
    "source": "Wikipedia vi: Chiến tranh biên giới Việt–Trung 1979; Wikipedia en: Sino-Vietnamese War",
    "vocab": [
@@ -567,6 +579,10 @@
     "vi": "Quân tình nguyện Việt Nam ở lại Campuchia đến năm 1989. Việt Nam tuyên bố hoàn thành việc rút quân vào tháng 9/1989. Năm 1991, Hiệp định Paris về Campuchia được ký, mở đường cho hòa bình ở nước láng giềng.",
     "en": "Vietnamese volunteer troops stayed in Cambodia until 1989. Viet Nam announced the completion of its withdrawal in September 1989. In 1991 the Paris Agreements on Cambodia were signed, opening the way to peace in the neighbouring country."
    },
+   "short": {
+    "vi": "Quân tình nguyện Việt Nam ở lại Campuchia đến tháng 9/1989 thì tuyên bố rút hết. Năm 1991, Hiệp định Paris về Campuchia được ký, mở đường cho hòa bình.",
+    "en": "Vietnamese volunteer troops stayed in Cambodia until 1989; Viet Nam announced the completion of its withdrawal in September. In 1991 the Paris Agreements on Cambodia were signed, opening the way to peace."
+   },
    "source": "Wikipedia en: Vietnamese occupation of Cambodia; Wikipedia en: Paris Peace Agreements (1991)",
    "vocab": [
     {
@@ -612,6 +628,10 @@
    "body": {
     "vi": "Hà là nhân vật do trò chơi tạo ra, không có trong sử sách. Màn bảo vệ ruộng lúa khỏi bão và sâu bệnh chỉ là phép ẩn dụ cho những mùa gặt khó khăn, không phải một trận đánh có thật.",
     "en": "Ha is a character created by the game and is not in the history books. The level of protecting a rice field from storms and pests is only a metaphor for hard harvests, not a real battle."
+   },
+   "short": {
+    "vi": "Hà là nhân vật hư cấu, không có trong sử sách. Màn bảo vệ ruộng lúa khỏi bão và sâu bệnh là phép ẩn dụ cho những mùa gặt khó khăn, không phải trận đánh có thật.",
+    "en": "Ha is a fictional character and is not in the history books. The level of protecting a rice field from storms and pests is a metaphor for hard harvests, not a real battle."
    },
    "source": "Game",
    "vocab": [

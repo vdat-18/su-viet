@@ -169,7 +169,7 @@
    "questions": [
     {
      "q": {
-      "vi": "Nhìn các tảng đá quanh núi. Em thử tìm một mảnh đá có cạnh sắc và đoán xem người xưa tạo ra cạnh ấy bằng cách nào?",
+      "vi": "Nhìn các tảng đá quanh núi. Bạn thử tìm một mảnh đá có cạnh sắc và đoán xem người xưa tạo ra cạnh ấy bằng cách nào?",
       "en": "Look at the rocks around the hill. Can you find a stone with a sharp edge and guess how people long ago made that edge?"
      },
      "a": {
@@ -205,7 +205,7 @@
    "questions": [
     {
      "q": {
-      "vi": "Em đi qua mấy ngôi đền trên núi Nghĩa Lĩnh? Đền nào nằm cao nhất?",
+      "vi": "Bạn đi qua mấy ngôi đền trên núi Nghĩa Lĩnh? Đền nào nằm cao nhất?",
       "en": "How many temples do you pass on Nghia Linh mountain? Which one stands highest?"
      },
      "a": {
@@ -242,7 +242,7 @@
    "questions": [
     {
      "q": {
-      "vi": "Em đứng trên hoặc cạnh một đoạn bờ đất cao. Thành Cổ Loa có mấy vòng thành? Thử đoán vì sao người ta gọi là Loa Thành.",
+      "vi": "Bạn đứng trên hoặc cạnh một đoạn bờ đất cao. Thành Cổ Loa có mấy vòng thành? Thử đoán vì sao người ta gọi là Loa Thành.",
       "en": "Stand by or near a stretch of the high earth bank. How many ramparts does Co Loa have? Guess why it is called the Snail Citadel."
      },
      "a": {
@@ -279,7 +279,7 @@
    "questions": [
     {
      "q": {
-      "vi": "Tìm bàn thờ hoặc tượng của Hai Bà Trưng. Em đếm được mấy vị và hai chị em tên là gì?",
+      "vi": "Tìm bàn thờ hoặc tượng của Hai Bà Trưng. Bạn đếm được mấy vị và hai chị em tên là gì?",
       "en": "Find the altar or statue of the Trung sisters. How many figures do you count and what are the sisters' names?"
      },
      "a": {
@@ -353,7 +353,7 @@
    "questions": [
     {
      "q": {
-      "vi": "Đây là nơi gắn với Bà Triệu. Hỏi người lớn: trong thành phố của em có đường nào mang tên Bà Triệu không?",
+      "vi": "Đây là nơi gắn với Bà Triệu. Hỏi người lớn: trong thành phố của bạn có đường nào mang tên Bà Triệu không?",
       "en": "This place is linked to Lady Trieu. Ask a grown-up: is there a street called Ba Trieu in your city?"
      },
      "a": {
@@ -400,7 +400,7 @@
     },
     {
      "q": {
-      "vi": "Em thấy tháp nào bị hư hại nặng? Hãy đoán nguyên nhân rồi đọc bảng chỉ dẫn.",
+      "vi": "Bạn thấy tháp nào bị hư hại nặng? Hãy đoán nguyên nhân rồi đọc bảng chỉ dẫn.",
       "en": "Which towers look badly damaged? Guess why, then read the sign."
      },
      "a": {
@@ -437,7 +437,7 @@
     },
     {
      "q": {
-      "vi": "Em có thấy người đến thắp hương hoặc cầu nguyện không? Họ thờ vị nữ thần nào?",
+      "vi": "Bạn có thấy người đến thắp hương hoặc cầu nguyện không? Họ thờ vị nữ thần nào?",
       "en": "Do you see people lighting incense or praying? Which goddess do they honour?"
      },
      "a": {
@@ -511,7 +511,7 @@
     },
     {
      "q": {
-      "vi": "Làng được nhớ là quê của hai vị vua. Em đoán xem đó là ai?",
+      "vi": "Làng được nhớ là quê của hai vị vua. Bạn đoán xem đó là ai?",
       "en": "The village is remembered as the home of two kings. Can you guess who?"
      },
      "a": {
@@ -686,7 +686,7 @@
    "questions": [
     {
      "q": {
-      "vi": "Nhìn mực nước sông. Em nghĩ nước có lên xuống theo ngày không? Vì sao điều đó quan trọng với trận thủy chiến xưa?",
+      "vi": "Nhìn mực nước sông. Bạn nghĩ nước có lên xuống theo ngày không? Vì sao điều đó quan trọng với trận thủy chiến xưa?",
       "en": "Look at the river level. Do you think it rises and falls during the day? Why did that matter in the old naval battles?"
      },
      "a": {
@@ -723,7 +723,7 @@
    "questions": [
     {
      "q": {
-      "vi": "Nhìn ra biển: em thấy có những hòn đảo nhỏ nào không? Vân Đồn là một đảo hay một nhóm đảo?",
+      "vi": "Nhìn ra biển: bạn thấy có những hòn đảo nhỏ nào không? Vân Đồn là một đảo hay một nhóm đảo?",
       "en": "Look out to sea: do you see small islands? Is Van Don one island or a group?"
      },
      "a": {
@@ -733,7 +733,7 @@
     },
     {
      "q": {
-      "vi": "Từ năm 1149 nơi này đón thuyền buôn nước ngoài. Em đoán tàu thuyền ngày xưa buôn bán những gì?",
+      "vi": "Từ năm 1149 nơi này đón thuyền buôn nước ngoài. Bạn đoán tàu thuyền ngày xưa buôn bán những gì?",
       "en": "From 1149 this place welcomed foreign trading ships. What do you think the ships traded?"
      },
      "a": {
@@ -797,7 +797,7 @@
    "questions": [
     {
      "q": {
-      "vi": "Nhìn bức tường thành: nó được xây bằng gì và các khối to cỡ nào so với em?",
+      "vi": "Nhìn bức tường thành: nó được xây bằng gì và các khối to cỡ nào so với bạn?",
       "en": "Look at the citadel wall: what is it made of and how big are the blocks compared with you?"
      },
      "a": {
@@ -1167,7 +1167,7 @@
    "questions": [
     {
      "q": {
-      "vi": "Nhìn vùng đồi quanh em. Vì sao nghĩa quân vừa làm ruộng vừa đánh giặc lại thuận lợi ở một vùng đồi như vậy?",
+      "vi": "Nhìn vùng đồi quanh bạn. Vì sao nghĩa quân vừa làm ruộng vừa đánh giặc lại thuận lợi ở một vùng đồi như vậy?",
       "en": "Look at the hills around you. Why was a hilly area handy for fighters who farmed and fought at the same time?"
      },
      "a": {
@@ -1463,7 +1463,7 @@
    "questions": [
     {
      "q": {
-      "vi": "Đi vào đường hầm cùng người dẫn: hầm có mấy tầng? Em thấy những gì dành cho cuộc sống như giếng nước, chỗ ở?",
+      "vi": "Đi vào đường hầm cùng người dẫn: hầm có mấy tầng? Bạn thấy những gì dành cho cuộc sống như giếng nước, chỗ ở?",
       "en": "Walk into the tunnel with the guide: how many levels does it have? What do you see for daily life, such as wells and living spaces?"
      },
      "a": {
@@ -1574,7 +1574,7 @@
    "questions": [
     {
      "q": {
-      "vi": "Nhìn quanh: em có thấy cây cà phê hoặc quán cà phê không? Vì sao thành phố có biệt danh gắn với cà phê?",
+      "vi": "Nhìn quanh: bạn có thấy cây cà phê hoặc quán cà phê không? Vì sao thành phố có biệt danh gắn với cà phê?",
       "en": "Look around: do you see coffee plants or coffee shops? Why does the city have a nickname tied to coffee?"
      },
      "a": {

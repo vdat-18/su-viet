@@ -11,7 +11,7 @@
    "name": {"vi": "Thầy Chu Văn An", "en": "Teacher Chu Van An"},
    "role": {"vi": "thầy giáo nổi tiếng thời Trần", "en": "a famous teacher of the Tran era"},
    "sure": {"vi": "Bài này thầy từng giảng. Đáp án %s!", "en": "I once taught this lesson. It's %s!"},
-   "unsure": {"vi": "Thầy hơi lấn cấn, nghiêng về %s. Em cân nhắc nhé.", "en": "I'm a bit unsure, leaning to %s. Think it over."}},
+   "unsure": {"vi": "Thầy hơi lấn cấn, nghiêng về %s. Cân nhắc thêm nhé.", "en": "I'm a bit unsure, leaning to %s. Think it over."}},
   {"id": "luongthevinh", "acc": -0.02,
    "name": {"vi": "Trạng Lương Thế Vinh", "en": "Scholar Luong The Vinh"},
    "role": {"vi": "Trạng nguyên năm 1463, giỏi toán", "en": "top scholar in 1463, good at maths"},
@@ -21,6 +21,6 @@
    "name": {"vi": "Nhà bác học Lê Quý Đôn", "en": "Scholar Le Quy Don"},
    "role": {"vi": "học giả thế kỷ 18, hay chép sách", "en": "an 18th-century scholar who wrote many books"},
    "sure": {"vi": "Trong sách ta có ghi: %s.", "en": "My books say so: %s."},
-   "unsure": {"vi": "Ta mang máng là %s, em kiểm tra thêm nhé.", "en": "I vaguely recall %s; please double-check."}}
+   "unsure": {"vi": "Ta mang máng là %s, kiểm tra thêm nhé.", "en": "I vaguely recall %s; please double-check."}}
  ]
 }

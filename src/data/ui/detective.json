@@ -57,7 +57,7 @@
  "det_best_line": {"vi": "Kỷ lục: %d", "en": "Best: %d"},
  "det_new_best": {"vi": "Kỷ lục mới!", "en": "New best!"},
  "det_stats": {"vi": "Đoán sai %d · Đánh dấu đúng %d/%d manh mối", "en": "Wrong guesses %d · Marked right %d of %d clues"},
- "det_learned": {"vi": "Em vừa học", "en": "You just learned"},
+ "det_learned": {"vi": "Bạn vừa học", "en": "You just learned"},
  "det_learned_rule": {"vi": "Sử liệu có nguồn mới là bằng chứng; truyền thuyết và chuyện hư cấu chỉ là chuyện kể.", "en": "Sources are evidence; legends and made-up stories are just stories."},
  "det_tip": {"vi": "Mẹo: mở thêm manh mối và đọc kỹ nhãn nguồn trước khi buộc tội.", "en": "Tip: open more clues and read the source line carefully before you accuse."}
 }

@@ -351,6 +351,10 @@
     "vi": "Sử đời Đường ghi năm 722, nhiều học giả theo mốc này. Một số sách Việt (như Việt điện u linh) và sách giáo khoa ghi năm 713. Mốc kết thúc thường là 722 hoặc 723. Chưa có kết luận chắc chắn.",
     "en": "Tang histories say 722 and many scholars follow it. Some Vietnamese books (such as Viet dien u linh) and school textbooks say 713. The end is usually given as 722 or 723. There is no firm answer."
    },
+   "short": {
+    "vi": "Sử đời Đường ghi năm 722, nhiều học giả theo mốc này. Một số sách Việt và sách giáo khoa ghi năm 713. Chưa có kết luận chắc chắn.",
+    "en": "Tang histories say 722 and many scholars follow it. Some Vietnamese books and school textbooks say 713. There is no firm answer."
+   },
    "source": "Wikipedia vi: Mai Hắc Đế; Cambridge JRAS; SGK Lịch sử 6",
    "vocab": [
     {
@@ -373,6 +377,10 @@
    "body": {
     "vi": "Truyền thuyết kể ông dẫn dân phu gánh vải tiến vua Đường rồi nổi dậy. Các nhà sử học nghi ngờ chuyện này, vì việc cống vải cho nhà Đường nổi tiếng là vải từ miền nam Trung Hoa, không phải từ Hoan Châu.",
     "en": "A legend says he led porters carrying lychees to the Tang court and then rebelled. Historians doubt this, because the famous lychee tribute to the Tang came from southern China, not from Hoan Chau."
+   },
+   "short": {
+    "vi": "Truyền thuyết kể ông dẫn dân phu gánh vải tiến vua Đường rồi nổi dậy. Các nhà sử học nghi ngờ, vì vải cống nhà Đường nổi tiếng là từ miền nam Trung Hoa.",
+    "en": "A legend says he led porters carrying lychees to the Tang court and then rebelled. Historians doubt this, because the famous lychee tribute came from southern China."
    },
    "source": "Wikipedia vi: Mai Hắc Đế (nêu là truyền thuyết)",
    "vocab": [
@@ -442,6 +450,10 @@
    "body": {
     "vi": "Sách giáo khoa ghi khởi nghĩa khoảng 776–791. Một số nguồn ghi 766–791 hoặc 782; Đại Việt sử ký toàn thư chép cả việc vây phủ và việc Phùng An quy phục vào năm 791; về năm mất, có sách ghi 802. Phùng An quy phục năm 791 hoặc 803. Các sách chưa thống nhất.",
     "en": "Textbooks give about 776 to 791. Some sources say 766 to 791 or 782; the Dai Viet su ky toan thu puts both the siege and Phung An's surrender in 791; for his death, some books say 802. Phung An submitted in 791 or 803. Books do not agree."
+   },
+   "short": {
+    "vi": "Sách giáo khoa ghi khởi nghĩa khoảng 776–791; một số nguồn ghi 766–791 hoặc 782. Phùng An quy phục năm 791 hoặc 803. Các sách chưa thống nhất.",
+    "en": "Textbooks date the uprising to about 776 to 791; some sources say 766 to 791 or 782. Phung An submitted in 791 or 803. Books do not agree."
    },
    "source": "SGK Lịch sử 6; Wikipedia en: Phùng Hưng; Người Kể Sử; Cambridge JRAS",
    "vocab": [

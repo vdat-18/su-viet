@@ -16,11 +16,11 @@
   "en": "No data for this page yet."
  },
  "ohi_intro": {
-  "vi": "Đây là cuộc trò chuyện với một người thật (ông bà, cô bác, người lớn tuổi), không phải bài đố: không có câu trả lời đúng hay sai. Em hỏi, lắng nghe và ghi lại điều người kể muốn chia sẻ.",
+  "vi": "Đây là cuộc trò chuyện với một người thật (ông bà, cô bác, người lớn tuổi), không phải bài đố: không có câu trả lời đúng hay sai. Bạn hỏi, lắng nghe và ghi lại điều người kể muốn chia sẻ.",
   "en": "This is a talk with a real person (a grandparent, an aunt or uncle, an older neighbour), not a quiz: there are no right or wrong answers. You ask, listen and note down what they want to share."
  },
  "ohi_distinct": {
-  "vi": "Khác với Đố vui gia đình, Nhật ký và Sổ tay: ở đây nguồn tin là người kể, và em so sánh với điều sử gia viết.",
+  "vi": "Khác với Đố vui gia đình, Nhật ký và Sổ tay: ở đây nguồn tin là người kể, và bạn so sánh với điều sử gia viết.",
   "en": "Unlike the family quiz, the journal and the notebook: here the source is the teller, and you compare it with what historians write."
  },
  "ohi_ask_first": {
@@ -44,11 +44,11 @@
   "en": "Save my answers on this device"
  },
  "ohi_save_off_note": {
-  "vi": "Đang TẮT: câu trả lời chỉ nằm trong bộ nhớ khi em đang dùng màn hình này và mất khi thoát. Không gửi đi đâu.",
+  "vi": "Đang TẮT: câu trả lời chỉ nằm trong bộ nhớ khi bạn đang dùng màn hình này và mất khi thoát. Không gửi đi đâu.",
   "en": "Currently OFF: answers stay in memory while this screen is open and are lost when you leave. Nothing is sent anywhere."
  },
  "ohi_save_on_note": {
-  "vi": "Đang BẬT: câu trả lời được lưu trên máy này, không gửi đi đâu. Em có thể xóa bất cứ lúc nào.",
+  "vi": "Đang BẬT: câu trả lời được lưu trên máy này, không gửi đi đâu. Bạn có thể xóa bất cứ lúc nào.",
   "en": "Currently ON: answers are kept on this device only and are never sent anywhere. You can delete them at any time."
  },
  "ohi_delete_sure": {
@@ -124,7 +124,7 @@
   "en": "Did your elder mention this, or remember something like it?"
  },
  "ohi_cmp_q_self": {
-  "vi": "Sự kiện này em có nghe nhắc tới, hay nhớ chuyện tương tự không?",
+  "vi": "Sự kiện này bạn có nghe nhắc tới, hay nhớ chuyện tương tự không?",
   "en": "Have you heard of this, or remember something like it?"
  },
  "ohi_cmp_same": {
@@ -180,15 +180,15 @@
   "en": "Finish"
  },
  "ohi_done_h": {
-  "vi": "Cảm ơn em và người kể!",
+  "vi": "Cảm ơn bạn và người kể!",
   "en": "Thank you, and thank your elder!"
  },
  "ohi_done_sum": {
-  "vi": "Em đã ghi %d câu và bỏ qua %d câu.",
+  "vi": "Bạn đã ghi %d câu và bỏ qua %d câu.",
   "en": "You noted %d questions and skipped %d."
  },
  "ohi_stamp_got": {
-  "vi": "Em nhận được tem Hỏi chuyện ông bà: %s",
+  "vi": "Bạn nhận được tem Hỏi chuyện ông bà: %s",
   "en": "You earned the Ask-an-Elder stamp: %s"
  },
  "ohi_stamp_none": {
@@ -236,7 +236,7 @@
   "en": "The card is ready. Save the picture and print it for the family."
  },
  "ohi_card_local": {
-  "vi": "Thẻ chỉ có các lựa chọn nhanh, không có ghi chú tự do. Ảnh được tạo ngay trên máy và chỉ rời máy khi em bấm Chia sẻ.",
+  "vi": "Thẻ chỉ có các lựa chọn nhanh, không có ghi chú tự do. Ảnh được tạo ngay trên máy và chỉ rời máy khi bạn bấm Chia sẻ.",
   "en": "The card shows quick choices only, no free-text notes. The picture is made on this device and only leaves it if you tap Share."
  },
  "ohi_card_save": {
@@ -272,7 +272,7 @@
   "en": "Privacy page"
  },
  "ohi_save_off_old": {
-  "vi": "Đang TẮT, nhưng câu trả lời đã lưu trước đó vẫn còn trên máy này cho đến khi em bấm xóa.",
+  "vi": "Đang TẮT, nhưng câu trả lời đã lưu trước đó vẫn còn trên máy này cho đến khi bạn bấm xóa.",
   "en": "Currently OFF, but earlier saved answers are still on this device until you delete them."
  },
  "ohi_prev": {

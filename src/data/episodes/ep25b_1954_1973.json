@@ -247,7 +247,7 @@
      "en": "The Storyteller"
     },
     "text": {
-     "vi": "Đoàn vận tải đã qua an toàn. Em đã làm rất tốt!",
+     "vi": "Đoàn vận tải đã qua an toàn. Bạn đã làm rất tốt!",
      "en": "The convoy has passed safely. You did very well!"
     }
    }
@@ -389,6 +389,10 @@
     "vi": "Bệnh viện Bạch Mai bị trúng bom ngày 22/12/1972; các nguồn Việt Nam ghi 28 thầy thuốc và nhân viên thiệt mạng. Đêm 26/12, phố Khâm Thiên bị trúng bom; các nguồn ghi từ 278 đến 287 người dân thiệt mạng. Tổng số dân thường thiệt mạng được ghi khác nhau: 1.624 người (số liệu miền Bắc lúc đó, sách báo tiếng Anh hay dẫn) hoặc 2.368 người (một cuốn sách của Việt Nam). Hai nơi nay có đài tưởng niệm.",
     "en": "Bach Mai Hospital was hit by bombs on 22 December 1972; Vietnamese sources record 28 doctors and staff killed. On the night of 26 December Kham Thien Street was hit; sources record between 278 and 287 civilians killed. The total number of civilians killed is recorded differently: 1,624 (North Vietnamese figures of the time, often quoted in English-language books) or 2,368 (a book published in Viet Nam). Both places have memorials today."
    },
+   "short": {
+    "vi": "Tháng 12/1972, bom trúng Bệnh viện Bạch Mai và phố Khâm Thiên, nhiều thầy thuốc và người dân thiệt mạng. Tổng số dân thường thiệt mạng được ghi khác nhau: 1.624 hoặc 2.368 người.",
+    "en": "In December 1972 bombs hit Bach Mai Hospital and Kham Thien Street, killing many medical staff and residents. The total number of civilians killed is recorded differently: 1,624 or 2,368."
+   },
    "source": "nhandan.vn (50 năm ký ức Khâm Thiên; lễ kỷ niệm tại Bệnh viện Bạch Mai); vov.vn; Wikipedia: Operation Linebacker II; Wikipedia: Bạch Mai Hospital",
    "vocab": [
     {
@@ -458,6 +462,10 @@
     "vi": "Ở Việt Nam, 12 ngày đêm tháng 12/1972 được gọi là chiến thắng 'Hà Nội – Điện Biên Phủ trên không'. Tài liệu Mỹ gọi là Chiến dịch Linebacker II, báo chí phương Tây hay gọi là 'Christmas bombing'. Các bên và các nhà sử học đánh giá khác nhau về ảnh hưởng của sự kiện này tới Hiệp định Paris, nên game chỉ nêu sự việc.",
     "en": "In Viet Nam the 12 days and nights of December 1972 are called the 'Hanoi - Dien Bien Phu in the air' victory. US documents call them Operation Linebacker II, and Western newspapers often say the 'Christmas bombing'. The parties and historians judge differently how this event affected the Paris Accords, so the game only states the facts."
    },
+   "short": {
+    "vi": "Việt Nam gọi 12 ngày đêm tháng 12/1972 là 'Hà Nội – Điện Biên Phủ trên không'; tài liệu Mỹ gọi là Chiến dịch Linebacker II. Ảnh hưởng tới Hiệp định Paris được đánh giá khác nhau.",
+    "en": "Viet Nam calls the 12 days and nights of December 1972 'Hanoi - Dien Bien Phu in the air'; US documents say Operation Linebacker II. Historians judge its effect on the Paris Accords differently."
+   },
    "source": "Wikipedia: Operation Linebacker II; vietnamplus.vn (Significance of 'Dien Bien Phu in the air' term); english.vov.vn; nhandan.vn",
    "vocab": [
     {
@@ -480,6 +488,10 @@
    "body": {
     "vi": "Hạnh là nhân vật do trò chơi tạo ra, đã xuất hiện ở màn Điện Biên Phủ. Ở màn này, trò chơi tưởng tượng Hạnh vài năm sau đi cùng một đoàn vận tải trên đường Trường Sơn. Hạnh không có trong sử sách, các lời thoại của Hạnh là hư cấu. Đoàn vận tải, đá lở và trận lũ trong màn chơi là phép ẩn dụ, không phải một trận đánh có thật.",
     "en": "Hanh is a character created by the game, first seen in the Dien Bien Phu episode. Here the game imagines her some years later walking with a supply convoy on the Truong Son road. She is not in the history books, and her lines are fiction. The convoy, the rockslides and the flood in the level are a metaphor, not a real battle."
+   },
+   "short": {
+    "vi": "Hạnh là nhân vật hư cấu, đã xuất hiện ở màn Điện Biên Phủ. Đoàn vận tải, đá lở và trận lũ trong màn chơi là phép ẩn dụ, không phải một trận đánh có thật.",
+    "en": "Hanh is a fictional character, first seen in the Dien Bien Phu episode. The convoy, the rockslides and the flood in the level are a metaphor, not a real battle."
    },
    "source": "Game",
    "vocab": [

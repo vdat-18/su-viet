@@ -265,7 +265,7 @@
      "en": "The Storyteller"
     },
     "text": {
-     "vi": "Đà Nẵng giữ vững! Nhưng cuộc chiến còn dài, em nhé.",
+     "vi": "Đà Nẵng giữ vững! Nhưng cuộc chiến còn dài, bạn nhé.",
      "en": "Da Nang holds! But the struggle is long, remember."
     }
    },
@@ -394,6 +394,10 @@
    "body": {
     "vi": "Ngày 5/6/1862, triều đình ký với Pháp Hiệp ước Nhâm Tuất: nhượng ba tỉnh Gia Định, Định Tường, Biên Hòa và đảo Côn Lôn, mở ba cửa biển Đà Nẵng, Ba Lạt, Quảng Yên, cho tự do truyền đạo.",
     "en": "On 5 June 1862 the court signed the Treaty of Nham Tuat: it ceded the provinces of Gia Dinh, Dinh Tuong and Bien Hoa and Con Lon island, opened the ports of Da Nang, Ba Lat and Quang Yen, and allowed missionary work."
+   },
+   "short": {
+    "vi": "Ngày 5/6/1862, triều đình ký với Pháp Hiệp ước Nhâm Tuất: nhượng Gia Định, Định Tường, Biên Hòa và đảo Côn Lôn, mở ba cửa biển, cho tự do truyền đạo.",
+    "en": "On 5 June 1862 the court signed the Treaty of Nham Tuat with France: it ceded Gia Dinh, Dinh Tuong, Bien Hoa and Con Lon island, opened three ports and allowed missionary work."
    },
    "source": "SGK Lịch sử 8; Wikipedia: Treaty of Saigon (1862) / Cochinchina campaign",
    "vocab": [

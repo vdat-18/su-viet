@@ -342,6 +342,10 @@
     "vi": "Các lời thoại, đội hình và trận đánh với Tô Định trong game được dựng để minh họa, không phải lời nói hay trận đánh có thật. Sử sách chỉ ghi vắn tắt diễn biến cuộc khởi nghĩa. Ông Sử và Minh là nhân vật hư cấu.",
     "en": "The dialogue, formations and the battle with To Dinh in the game are made up to illustrate the story, not real words or real battles. The records give only brief outlines of the uprising. Ong Su and Minh are fictional characters."
    },
+   "short": {
+    "vi": "Lời thoại, đội hình và trận đánh với Tô Định trong game là hư cấu để minh họa. Sử sách chỉ ghi vắn tắt cuộc khởi nghĩa. Ông Sử và Minh là nhân vật hư cấu.",
+    "en": "The dialogue, formations and battle with To Dinh in the game are fiction, made to illustrate. The records give only brief outlines of the uprising. Ong Su and Minh are fictional characters."
+   },
    "source": "Game",
    "vocab": [
     {"en": "to illustrate", "vi": "minh họa"},

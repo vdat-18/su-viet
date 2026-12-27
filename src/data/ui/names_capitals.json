@@ -28,7 +28,7 @@
   "en": "Tap a card to see the details."
  },
  "ncap_seen": {
-  "vi": "Em đã xem %d / %d thẻ",
+  "vi": "Bạn đã xem %d / %d thẻ",
   "en": "You have opened %d of %d cards"
  },
  "ncap_kind_true": {
@@ -120,7 +120,7 @@
   "en": "See result"
  },
  "ncap_result": {
-  "vi": "Em trả lời đúng %d / %d câu",
+  "vi": "Bạn trả lời đúng %d / %d câu",
   "en": "You got %d of %d right"
  },
  "ncap_new_best": {

@@ -17,7 +17,7 @@
     "en": "In late 1009 the court raised Ly Cong Uan to the throne and the Ly dynasty began. The capital was then at Hoa Lu, a rocky mountain area in Ninh Binh, chosen by the Dinh and Early Le dynasties."
    },
    "question": {
-    "vi": "Nếu em là nhà vua, em sẽ đặt kinh đô ở đâu?",
+    "vi": "Nếu bạn là nhà vua, bạn sẽ đặt kinh đô ở đâu?",
     "en": "If you were the king, where would you put the capital?"
    },
    "options": [
@@ -158,7 +158,7 @@
      "actual": false,
      "hypothetical": true,
      "note": {
-      "vi": "Tránh chiến tranh bằng lời nói là điều ai cũng mong, và nếu thành công thì dân đỡ khổ. Cân nhắc ấy rất có lý. Các tư liệu của trò chơi không nhắc đến việc nhà Lý đã thử cách này hay chưa, nên đây chỉ là một ý để em suy nghĩ.",
+      "vi": "Tránh chiến tranh bằng lời nói là điều ai cũng mong, và nếu thành công thì dân đỡ khổ. Cân nhắc ấy rất có lý. Các tư liệu của trò chơi không nhắc đến việc nhà Lý đã thử cách này hay chưa, nên đây chỉ là một ý để bạn suy nghĩ.",
       "en": "Avoiding war with words is what everyone hopes for, and if it worked the people would suffer less. That is a very reasonable thought. The game's sources do not say whether the Ly tried this, so it is only an idea to think about."
      }
     }
@@ -320,7 +320,7 @@
     "en": "In early 1258 a Mongol army from Yunnan entered Dai Viet and took Thang Long. The Tran army counterattacked at the Dong Bo Dau landing beside the Red River. The Mongols lost and withdrew. In late 1284 the Yuan were preparing to attack us again."
    },
    "question": {
-    "vi": "Thượng hoàng Trần Thánh Tông mời các bô lão cả nước họp ở thềm điện Diên Hồng để hỏi: nên hòa hay nên đánh? Nếu em là một bô lão, em sẽ nói gì?",
+    "vi": "Thượng hoàng Trần Thánh Tông mời các bô lão cả nước họp ở thềm điện Diên Hồng để hỏi: nên hòa hay nên đánh? Nếu bạn là một bô lão, bạn sẽ nói gì?",
     "en": "Retired king Tran Thanh Tong invited elders from across the country to the Dien Hong hall and asked: make peace, or fight? If you were an elder, what would you say?"
    },
    "options": [
@@ -666,7 +666,7 @@
     "en": "In late 1427 the Ming relief army was ambushed at Chi Lang Pass in Lang Son. Our forces feigned retreat and drew cavalry into marshes. Liu Sheng was killed."
    },
    "why": {
-    "vi": "Các sách chép cách đánh (giả thua, đầm lầy) chứ không ghi lời bàn của Lê Lợi, nên em hãy xem đây là điều sử cho biết về cách nghĩa quân đã làm.",
+    "vi": "Các sách chép cách đánh (giả thua, đầm lầy) chứ không ghi lời bàn của Lê Lợi, nên bạn hãy xem đây là điều sử cho biết về cách nghĩa quân đã làm.",
     "en": "The books record the method (feigned retreat, marshes) but not Le Loi's own discussion, so treat this as what the sources tell us about what the rebels did."
    },
    "after": {
@@ -1037,7 +1037,7 @@
     "en": "In 1954 the resistance to French colonial rule entered its decisive stage. The French set up a fortified base in the Dien Bien valley. General Vo Nguyen Giap commanded the campaign on the Vietnamese side."
    },
    "question": {
-    "vi": "Bộ chỉ huy phải chọn cách đánh. Theo em, nên chọn cách nào?",
+    "vi": "Bộ chỉ huy phải chọn cách đánh. Theo bạn, nên chọn cách nào?",
     "en": "The command must choose how to fight. Which would you choose?"
    },
    "options": [

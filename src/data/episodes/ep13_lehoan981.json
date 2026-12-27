@@ -403,6 +403,10 @@
     "vi": "Đại Việt sử ký toàn thư và nhiều sách phổ thông nhắc đến Chi Lăng, ải ở vùng Lạng Sơn, như nơi quân ta phục kích quân Tống trên đường bộ. Một số nhà nghiên cứu cho rằng địa danh bị hiểu sai. Đây là điểm còn tranh luận.",
     "en": "The Dai Viet su ky toan thu and many popular books mention Chi Lang, a pass in the Lang Son area, as where our forces ambushed the Song on the land route. Some researchers think the place name was misread. This is still debated."
    },
+   "short": {
+    "vi": "Toàn thư và nhiều sách phổ thông nhắc đến ải Chi Lăng, vùng Lạng Sơn, nơi quân ta phục kích quân Tống. Một số nhà nghiên cứu cho rằng địa danh bị hiểu sai; điều này còn tranh luận.",
+    "en": "The Toan thu and many popular books mention Chi Lang pass, in the Lang Son area, as where our forces ambushed the Song. Some researchers think the place name was misread; this is still debated."
+   },
    "source": "Wikipedia vi: Chiến tranh Tống–Đại Cồ Việt; Wikipedia en: Song–Đại Cồ Việt war; Người Kể Sử",
    "vocab": [
     {
@@ -425,6 +429,10 @@
    "body": {
     "vi": "Hầu Nhân Bảo là chủ tướng quân Tống và bị giết trong cuộc kháng chiến này. Các sách chép nơi ông chết khác nhau: Chi Lăng theo sử cũ, Bạch Đằng theo nhiều nghiên cứu mới. Sử cũ chép Lê Hoàn cho người giả vờ xin hàng để lừa quân Tống.",
     "en": "Hou Renbao was the Song chief commander and was killed in this war. Books differ on where he died: Chi Lang in older histories, Bach Dang in many newer studies. Old histories record that Le Hoan had men feign surrender to trick the Song."
+   },
+   "short": {
+    "vi": "Hầu Nhân Bảo, chủ tướng quân Tống, bị giết trong cuộc kháng chiến này. Nơi ông chết các sách chép khác nhau: Chi Lăng theo sử cũ, Bạch Đằng theo nhiều nghiên cứu mới.",
+    "en": "Hou Renbao, the Song chief commander, was killed in this war. Books differ on where he died: Chi Lang in older histories, Bach Dang in many newer studies."
    },
    "source": "Wikipedia en: Song–Đại Cồ Việt war; Khoa Lịch sử ĐH KHXH&NV; Wikipedia vi: Chiến tranh Tống–Đại Cồ Việt",
    "vocab": [
@@ -494,6 +502,10 @@
    "body": {
     "vi": "Tép là nhân vật do trò chơi tạo ra, không có trong sử sách. Trận đánh trên sông trong game là sự đơn giản hóa; thuyền, vũ khí và đội hình lấy cảm hứng từ tranh dân gian chứ không phải bản tái hiện chính xác.",
     "en": "Tep is a character created by the game and is not in the history books. The river battle in the game is a simplification; the boats, weapons and formations are inspired by folk art, not an accurate reconstruction."
+   },
+   "short": {
+    "vi": "Tép là nhân vật hư cấu, không có trong sử sách. Trận đánh trên sông trong game đã được đơn giản hóa; thuyền, vũ khí, đội hình lấy cảm hứng từ tranh dân gian.",
+    "en": "Tep is a fictional character and is not in the history books. The river battle in the game is simplified; the boats, weapons and formations are inspired by folk art."
    },
    "source": "Game",
    "vocab": [

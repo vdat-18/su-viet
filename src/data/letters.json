@@ -117,7 +117,7 @@
     {"label": "true", "vi": "Các bãi cọc năm 1288 đã được khai quật ở Yên Giang, Đồng Vạn Muối, Đồng Má Ngựa; cọc phần nhiều là gỗ lim, táu, dài khoảng 1,5–3 m.", "en": "Stake fields of 1288 have been excavated at Yen Giang, Dong Van Muoi and Dong Ma Ngua; the stakes are mostly ironwood, about 1.5-3 m long.", "src": "Bảo tàng Lịch sử Quốc gia; Wikipedia tiếng Việt: Khu di tích lịch sử Bạch Đằng"},
     {"label": "true", "vi": "Cùng một sông, cùng một kế dùng thủy triều và cọc, cách nhau khoảng 350 năm (938 và 1288).", "en": "Same river, same trick of tide and stakes, about 350 years apart (938 and 1288).", "src": "Đại Việt sử ký toàn thư; Wikipedia: Battle of Bach Dang (1288)"}
    ],
-   "q": {"vi": "Em có bằng chứng thật nào cho biết trận 1288 dùng cọc?", "en": "What real evidence shows the 1288 battle used stakes?"},
+   "q": {"vi": "Bạn có bằng chứng thật nào cho biết trận 1288 dùng cọc?", "en": "What real evidence shows the 1288 battle used stakes?"},
    "a": {"vi": "Các bãi cọc gỗ đã được khai quật dưới lòng sông, cùng ghi chép trong sử cũ.", "en": "Wooden stake fields have been dug up from the river bed, plus the old chronicles."}
   },
   {
@@ -134,7 +134,7 @@
     {"label": "true", "vi": "Khi dời đô về Tây Đô, Thăng Long được gọi là Đông Đô.", "en": "When the capital moved to Tay Do, Thang Long was called Dong Do.", "src": "Wikipedia: Ho Quy Ly; Đại Việt sử ký toàn thư"},
     {"label": "true", "vi": "UNESCO công nhận Thành nhà Hồ là Di sản thế giới ngày 27/6/2011.", "en": "UNESCO inscribed the Ho Citadel as a World Heritage Site on 27 June 2011.", "src": "UNESCO: Citadel of the Ho Dynasty (no. 1358)"}
    ],
-   "q": {"vi": "Em thấy gì đặc biệt ở vật liệu xây Thành nhà Hồ?", "en": "What is special about the material of the Ho Citadel?"},
+   "q": {"vi": "Bạn thấy gì đặc biệt ở vật liệu xây Thành nhà Hồ?", "en": "What is special about the material of the Ho Citadel?"},
    "a": {"vi": "Tường thành xây bằng những khối đá vôi rất lớn, xếp rất khít.", "en": "The walls are built of very large limestone blocks fitted closely together."}
   },
   {
@@ -217,7 +217,7 @@
    "facts": [
     {"label": "true", "vi": "Quang Trung lên ngôi ở Phú Xuân khoảng 22/12/1788 rồi kéo quân ra Bắc; đến Tam Điệp giữa tháng 1/1789.", "en": "Quang Trung was proclaimed at Phu Xuan around 22 Dec 1788 and marched north; he reached Tam Diep in mid-January 1789.", "src": "Wikipedia: Quang Trung; Wikipedia tiếng Việt: Quang Trung"},
     {"label": "true", "vi": "Mùng 5 Tết (30/1/1789) quân Tây Sơn phá đồn Ngọc Hồi và đánh tan quân Thanh ở Đống Đa; có dùng voi chiến.", "en": "On the fifth day of Tet (30 Jan 1789) the Tay Son broke Ngoc Hoi fort and crushed the Qing at Dong Da, using war elephants.", "src": "Wikipedia: Battle of Ngoc Hoi-Dong Da; Đại Nam chính biên liệt truyện"},
-    {"label": "disputed", "vi": "Số quân Thanh được ghi từ vài vạn đến vài chục vạn tùy sách, nên em đừng tin vào một con số.", "en": "The size of the Qing army is given as tens of thousands up to hundreds of thousands, so do not trust any single figure.", "src": "Wikipedia: Battle of Ngoc Hoi-Dong Da"}
+    {"label": "disputed", "vi": "Số quân Thanh được ghi từ vài vạn đến vài chục vạn tùy sách, nên bạn đừng tin vào một con số.", "en": "The size of the Qing army is given as tens of thousands up to hundreds of thousands, so do not trust any single figure.", "src": "Wikipedia: Battle of Ngoc Hoi-Dong Da"}
    ],
    "q": {"vi": "Vì sao cuộc hành quân của Quang Trung được gọi là \"thần tốc\"?", "en": "Why is Quang Trung's march called \"lightning fast\"?"},
    "a": {"vi": "Vì quân đi từ Phú Xuân ra Thăng Long chỉ trong khoảng 40 ngày, kể cả thời gian nghỉ tuyển quân ở Nghệ An.", "en": "The army went from Phu Xuan to Thang Long in about 40 days, including a rest to recruit in Nghe An."}
@@ -319,7 +319,7 @@
    "facts": [
     {"label": "true", "vi": "Ngày 2/9/1945, lúc 14 giờ, tại Quảng trường Ba Đình (Hà Nội) Hồ Chí Minh đọc Tuyên ngôn Độc lập, lập nước Việt Nam Dân chủ Cộng hòa.", "en": "On 2 Sept 1945 at 14:00 in Ba Dinh Square (Ha Noi) Ho Chi Minh read the Declaration of Independence, founding the Democratic Republic of Viet Nam.", "src": "Nhân Dân: Tuyên ngôn Độc lập; Wikipedia: National Day (Vietnam)"},
     {"label": "true", "vi": "Tổng khởi nghĩa tháng Tám: Hà Nội 19/8, Huế 23/8, Sài Gòn 25/8; Bảo Đại thoái vị ngày 30/8 ở Ngọ Môn, Huế.", "en": "The August uprising: Hanoi on 19 Aug, Hue on 23 Aug, Saigon on 25 Aug; Bao Dai abdicated on 30 Aug at Ngo Mon, Hue.", "src": "chinhphu.vn; Nhân Dân: Nhật ký Cách mạng Tháng Tám"},
-    {"label": "disputed", "vi": "Số người dự lễ ở Ba Đình được ghi từ \"hàng nghìn\" đến \"hàng chục vạn\"; em không nên tin một con số.", "en": "The crowd at Ba Dinh is given from \"thousands\" to \"hundreds of thousands\"; do not trust one figure.", "src": "Nhiều nguồn báo chí và sách sử"}
+    {"label": "disputed", "vi": "Số người dự lễ ở Ba Đình được ghi từ \"hàng nghìn\" đến \"hàng chục vạn\"; bạn không nên tin một con số.", "en": "The crowd at Ba Dinh is given from \"thousands\" to \"hundreds of thousands\"; do not trust one figure.", "src": "Nhiều nguồn báo chí và sách sử"}
    ],
    "q": {"vi": "Ngày 2/9 ngày nay được gọi là ngày gì?", "en": "What is 2 September called today?"},
    "a": {"vi": "Quốc khánh nước Việt Nam.", "en": "Viet Nam's National Day."}

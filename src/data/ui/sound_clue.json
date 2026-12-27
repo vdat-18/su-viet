@@ -8,7 +8,7 @@
   "en": "Listen and Guess"
  },
  "snd_intro": {
-  "vi": "Nghe một âm thanh ngắn rồi đoán xem đó là gì. Em có thể bật chế độ chữ: mỗi âm thanh đều có lời tả để em đọc thay cho nghe.",
+  "vi": "Nghe một âm thanh ngắn rồi đoán xem đó là gì. Bạn có thể bật chế độ chữ: mỗi âm thanh đều có lời tả để bạn đọc thay cho nghe.",
   "en": "Hear a short sound and guess what it is. You can switch on text mode: every sound has a written description to read instead of listening."
  },
  "snd_start": {
@@ -24,7 +24,7 @@
   "en": "Mode: listen to the sound"
  },
  "snd_auto_note": {
-  "vi": "Âm lượng nhạc hoặc hiệu ứng đang bằng 0 (hoặc máy tắt tiếng, trình duyệt chưa mở âm thanh), nên có âm thanh em sẽ không nghe được. Chế độ chữ được bật sẵn; em có thể đổi lại.",
+  "vi": "Âm lượng nhạc hoặc hiệu ứng đang bằng 0 (hoặc máy tắt tiếng, trình duyệt chưa mở âm thanh), nên có âm thanh bạn sẽ không nghe được. Chế độ chữ được bật sẵn; bạn có thể đổi lại.",
   "en": "The music or effects volume is 0 (or the device is muted or the browser has not unlocked audio), so some sounds cannot be heard. Text mode is on by default; you can change it."
  },
  "snd_q_num": {
@@ -68,7 +68,7 @@
   "en": "Not quite. The answer: %s"
  },
  "snd_fact_h": {
-  "vi": "Em có biết?",
+  "vi": "Bạn có biết?",
   "en": "Did you know?"
  },
  "snd_label_true": {
@@ -88,7 +88,7 @@
   "en": "See result"
  },
  "snd_result": {
-  "vi": "Em đúng %d/%d câu.",
+  "vi": "Bạn đúng %d/%d câu.",
   "en": "You got %d of %d right."
  },
  "snd_best": {
@@ -108,7 +108,7 @@
   "en": "No sounds to play yet."
  },
  "snd_sound_note": {
-  "vi": "Đây là các hiệu ứng âm thanh của chính trò chơi, không phải ghi âm thật. Em hãy ghép mỗi âm thanh với ý nghĩa có vẻ đúng nhất.",
+  "vi": "Đây là các hiệu ứng âm thanh của chính trò chơi, không phải ghi âm thật. Bạn hãy ghép mỗi âm thanh với ý nghĩa có vẻ đúng nhất.",
   "en": "These are the game's own sound effects, not real recordings. Match each sound to the meaning that seems most likely."
  },
  "snd_drum_name": {

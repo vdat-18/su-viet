@@ -28,7 +28,7 @@
       },
       "uses": [
         {"ep": "ep17_bachdang1288", "label": "true", "card": "c17_why", "note": {"vi": "Quân Nguyên chiếm Thăng Long khi thành đã trống và nhanh chóng thiếu lương thực.", "en": "The Yuan army took Thang Long while it stood empty and soon ran short of food."}},
-        {"ep": "ep16_diephong_mongnguyen", "label": "game", "note": {"vi": "Trong màn chơi, em chạy tới kho lương gần giặc nhất trước để giặc không có gì ăn.", "en": "In the level you run to the granary closest to the enemy first so the enemy cannot feed on it."}}
+        {"ep": "ep16_diephong_mongnguyen", "label": "game", "note": {"vi": "Trong màn chơi, bạn chạy tới kho lương gần giặc nhất trước để giặc không có gì ăn.", "en": "In the level you run to the granary closest to the enemy first so the enemy cannot feed on it."}}
       ],
       "example": {
         "ep": "ep17_bachdang1288", "card": "c17_why",
@@ -219,7 +219,7 @@
         "en": "Instead of a quick strike, dig trenches around the enemy, haul guns onto the hillsides and advance step by step toward the strongpoints."
       },
       "uses": [
-        {"ep": "ep25_dienbienphu1954", "label": "true", "card": "c25_strategy", "note": {"vi": "Bộ chỉ huy chuyển từ đánh nhanh thắng nhanh sang đánh chắc tiến chắc. Trong màn chơi, em đào hào để tiến tới Đồi A1.", "en": "The command changed from a quick strike to steady attack, steady advance. In the level you dig trenches to reach Hill A1."}}
+        {"ep": "ep25_dienbienphu1954", "label": "true", "card": "c25_strategy", "note": {"vi": "Bộ chỉ huy chuyển từ đánh nhanh thắng nhanh sang đánh chắc tiến chắc. Trong màn chơi, bạn đào hào để tiến tới Đồi A1.", "en": "The command changed from a quick strike to steady attack, steady advance. In the level you dig trenches to reach Hill A1."}}
       ],
       "example": {
         "ep": "ep25_dienbienphu1954", "card": "c25_strategy",

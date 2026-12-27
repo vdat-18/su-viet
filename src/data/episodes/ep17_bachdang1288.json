@@ -272,7 +272,7 @@
      "en": "The Storyteller"
     },
     "text": {
-     "vi": "Thuyền Ô Mã Nhi tới rồi! Em nhớ trận 938 mình đã đánh chứ? Cũng sông này, cũng kế triều và cọc.",
+     "vi": "Thuyền Ô Mã Nhi tới rồi! Bạn nhớ trận 938 mình đã đánh chứ? Cũng sông này, cũng kế triều và cọc.",
      "en": "Omar's ships are here! Remember your battle of 938? The same river, the same trick of tide and stakes."
     },
     "after": "ep11_bachdang938"
@@ -424,7 +424,7 @@
   },
   "first_stake": {
    "tip": {
-    "vi": "Năm 1288, Hưng Đạo Vương cho cắm cọc từ trước và phủ cỏ che đi. Em cũng hãy cắm cọc lúc nước kiệt.",
+    "vi": "Năm 1288, Hưng Đạo Vương cho cắm cọc từ trước và phủ cỏ che đi. Bạn cũng hãy cắm cọc lúc nước kiệt.",
     "en": "In 1288 Prince Hung Dao had stakes planted beforehand and covered with grass. Plant yours at low tide too."
    }
   },
@@ -653,6 +653,10 @@
    "body": {
     "vi": "Sậy là nhân vật do trò chơi tạo ra, không có trong sử sách. Lời thoại, hình dáng thuyền, vũ khí, trang phục là hư cấu hoặc lấy cảm hứng từ tranh dân gian. Cảnh đánh ở cuối là cách trò chơi thể hiện trận Bạch Đằng, không phải tái hiện chính xác.",
     "en": "Say is a character created by the game and is not in the history books. The dialogue, boats, weapons and clothing are fiction or inspired by folk art. The final fight is the game's way of showing the Bach Dang battle, not an exact reconstruction."
+   },
+   "short": {
+    "vi": "Sậy là nhân vật hư cấu, không có trong sử sách. Lời thoại, thuyền, vũ khí, trang phục là hư cấu hoặc lấy cảm hứng từ tranh dân gian. Cảnh đánh cuối không tái hiện chính xác trận Bạch Đằng.",
+    "en": "Say is a fictional character and is not in the history books. The dialogue, boats, weapons and clothing are fiction or inspired by folk art. The final fight is not an exact reconstruction of Bach Dang."
    },
    "source": "Game",
    "vocab": [

@@ -215,6 +215,10 @@
     "vi": "Theo sử cũ, Thục Phán, thủ lĩnh người Âu Việt, đánh bại vua Hùng cuối cùng khoảng 258–257 TCN, xưng An Dương Vương, hợp hai vùng Âu Việt và Lạc Việt thành nước Âu Lạc, đóng đô ở Cổ Loa. Đây là truyền thống, tư liệu còn mỏng.",
     "en": "Old histories say Thuc Phan, leader of the Au Viet, defeated the last Hung King around 258-257 BCE, took the title An Duong Vuong, joined the Au Viet and Lac Viet lands into Au Lac, and made Co Loa his capital. This is tradition, and records are thin."
    },
+   "short": {
+    "vi": "Theo sử cũ, khoảng 258–257 TCN Thục Phán đánh bại vua Hùng cuối cùng, xưng An Dương Vương, lập nước Âu Lạc, đóng đô ở Cổ Loa. Đây là truyền thống, tư liệu còn mỏng.",
+    "en": "Old histories say that around 258-257 BCE Thuc Phan defeated the last Hung King, became An Duong Vuong and founded Au Lac, with its capital at Co Loa. This is tradition, and records are thin."
+   },
    "source": "Wikipedia: Âu Lạc, An Dương Vương; Việt sử lược (qua nguồn thứ cấp)",
    "vocab": [
     {"en": "kingdom", "vi": "vương quốc"},
@@ -285,6 +289,10 @@
     "vi": "Ở Cổ Loa đã tìm thấy hàng vạn mũi tên đồng ba cạnh và khuôn đúc, ví dụ một kho hơn mười nghìn mũi tên ở Cầu Vực năm 1959. Chúng cho thấy người xưa có nghề đúc đồng rất giỏi và sản xuất vũ khí với số lượng lớn.",
     "en": "Tens of thousands of three-edged bronze arrowheads and casting moulds have been found at Co Loa, including a hoard of over ten thousand at Cau Vuc in 1959. They show that people then were skilled bronze casters and made weapons in great numbers."
    },
+   "short": {
+    "vi": "Ở Cổ Loa đã tìm thấy hàng vạn mũi tên đồng ba cạnh và khuôn đúc; riêng Cầu Vực năm 1959 có hơn mười nghìn chiếc. Người xưa đúc đồng rất giỏi.",
+    "en": "Tens of thousands of three-edged bronze arrowheads and casting moulds have been found at Co Loa, over ten thousand of them at Cau Vuc in 1959. People then were skilled bronze casters."
+   },
    "source": "VnExpress: Mũi tên ba cạnh của nỏ thần; Wikipedia: Citadel of Cổ Loa",
    "vocab": [
     {"en": "arrowhead", "vi": "mũi tên"},
@@ -298,6 +306,10 @@
    "body": {
     "vi": "Truyền thuyết kể Trọng Thủy, con Triệu Đà, kết hôn với công chúa Mỵ Châu rồi làm hỏng nỏ thần, giúp cha đánh thắng. Các bản kể khác nhau về cách làm hỏng nỏ và kết cục của các nhân vật. Đây là truyện dân gian, không phải sử liệu.",
     "en": "Legend says Trong Thuy, son of Trieu Da, married Princess My Chau and spoiled the magic crossbow, helping his father win. Versions differ on how the crossbow was spoiled and on the characters' fates. This is a folk story, not a historical record."
+   },
+   "short": {
+    "vi": "Truyền thuyết kể Trọng Thủy, con Triệu Đà, cưới công chúa Mỵ Châu rồi làm hỏng nỏ thần, giúp cha đánh thắng. Các bản kể khác nhau. Đây là truyện dân gian, không phải sử liệu.",
+    "en": "Legend says Trong Thuy, son of Trieu Da, married Princess My Chau and spoiled the magic crossbow, helping his father win. Versions differ. This is a folk story, not a historical record."
    },
    "source": "Wikipedia: Mỵ Châu, An Dương Vương, Âu Lạc; Hoàng thành Thăng Long; Wikisource",
    "vocab": [
@@ -326,6 +338,10 @@
    "body": {
     "vi": "Viên tướng Nam Việt làm trùm màn chơi và lời thoại của ông là hư cấu, không có trong sử sách. Trận phòng thủ Cổ Loa trong game chỉ lấy cảm hứng từ truyền thuyết, không tái hiện một trận đánh có thật.",
     "en": "The Nam Viet commander who is this level's boss and his dialogue are fiction and not in the history books. The defence of Co Loa in the game is inspired by legend and does not recreate a real battle."
+   },
+   "short": {
+    "vi": "Viên tướng Nam Việt trong màn chơi và lời thoại của ông là hư cấu. Trận giữ Cổ Loa lấy cảm hứng từ truyền thuyết, không tái hiện một trận đánh có thật.",
+    "en": "The Nam Viet commander in this level and his dialogue are fiction. The defence of Co Loa is inspired by legend and does not recreate a real battle."
    },
    "source": "Game",
    "vocab": [

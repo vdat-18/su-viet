@@ -21,7 +21,7 @@
  "ltr_label_true": {"vi": "có thật", "en": "true"},
  "ltr_label_disputed": {"vi": "còn bàn cãi / truyền thuyết", "en": "disputed / legend"},
  "ltr_source": {"vi": "Nguồn: %s", "en": "Sources: %s"},
- "ltr_think": {"vi": "Em nghĩ sao?", "en": "What do you think?"},
+ "ltr_think": {"vi": "Bạn nghĩ sao?", "en": "What do you think?"},
  "ltr_show_answer": {"vi": "Xem gợi ý trả lời", "en": "Show a short answer"},
  "ltr_answer": {"vi": "Gợi ý: %s", "en": "Short answer: %s"},
  "ltr_episode": {"vi": "Bài học: %s", "en": "Episode: %s"},

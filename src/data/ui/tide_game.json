@@ -54,6 +54,6 @@
  "tide_best_line": {"vi": "Kỷ lục: %d", "en": "Best: %d"},
  "tide_new_best": {"vi": "Kỷ lục mới!", "en": "New best!"},
  "tide_stats": {"vi": "Chìm %d · Lọt %d · Cọc còn %d", "en": "Sunk %d · Leaked %d · Stakes left %d"},
- "tide_learned": {"vi": "Em vừa học", "en": "You just learned"},
+ "tide_learned": {"vi": "Bạn vừa học", "en": "You just learned"},
  "tide_next": {"vi": "Màn tiếp theo", "en": "Next level"}
 }

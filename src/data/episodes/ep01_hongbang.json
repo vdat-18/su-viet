@@ -234,6 +234,10 @@
     "vi": "Truyền thuyết kể Lạc Long Quân kết duyên cùng Âu Cơ; bà sinh một bọc trăm trứng nở ra trăm con. Họ chia nhau, năm mươi con xuống biển, năm mươi con lên núi. Các sách chép khác nhau ở chi tiết, ví dụ về dòng dõi của Âu Cơ.",
     "en": "Legend says Lac Long Quan married Au Co, who bore a sac of one hundred eggs that hatched into one hundred children. They split up, fifty going to the sea and fifty to the mountains. Books differ on details, such as Au Co's parentage."
    },
+   "short": {
+    "vi": "Truyền thuyết kể Lạc Long Quân lấy Âu Cơ; bà sinh bọc trăm trứng nở trăm con. Năm mươi con xuống biển, năm mươi con lên núi. Các sách chép khác nhau ở chi tiết.",
+    "en": "Legend says Lac Long Quan married Au Co, who bore a sac of one hundred eggs that became one hundred children. Fifty went to the sea, fifty to the mountains. Books differ on details."
+   },
    "source": "Lĩnh Nam chích quái; Đại Việt sử ký toàn thư; Wikipedia: Lạc Long Quân",
    "vocab": [
     {"en": "egg", "vi": "trứng"},
@@ -247,6 +251,10 @@
    "body": {
     "vi": "Theo truyền thuyết, người con trưởng lên làm vua, hiệu Hùng Vương, lập nước Văn Lang, kinh đô Phong Châu (Phú Thọ ngày nay). Sách chép có 18 đời vua Hùng, nhưng vị trí các bộ và danh sách vua còn nhiều tranh luận.",
     "en": "In the legend, the eldest child became king with the title Hung Vuong and founded Van Lang, with its capital at Phong Chau (modern Phu Tho). Books list 18 generations of Hung Kings, but the regions and the king list are much debated."
+   },
+   "short": {
+    "vi": "Theo truyền thuyết, người con trưởng làm vua, hiệu Hùng Vương, lập nước Văn Lang, đóng đô ở Phong Châu. Sách chép 18 đời vua Hùng, nhưng danh sách này còn nhiều tranh luận.",
+    "en": "In the legend, the eldest child became king as Hung Vuong and founded Van Lang, with its capital at Phong Chau. Books list 18 generations of Hung Kings, but the list is much debated."
    },
    "source": "Việt sử lược; Đại Việt sử ký toàn thư; Wikipedia vi và en: Hồng Bàng",
    "vocab": [
@@ -290,6 +298,10 @@
    "body": {
     "vi": "Khảo cổ chứng minh một xã hội đồ đồng phát triển ở Bắc Bộ. Nhưng đồ vật không ghi tên vua, nên chưa xác nhận được danh sách 18 đời vua Hùng hay các niên đại trong sách cổ. Truyền thuyết và khảo cổ cần được đặt cạnh nhau, không nên trộn lẫn.",
     "en": "Archaeology proves a developed Bronze Age society in northern Vietnam. But objects do not record kings' names, so the list of 18 Hung Kings and the dates in old books are not confirmed. Legend and archaeology should be set side by side, not mixed up."
+   },
+   "short": {
+    "vi": "Khảo cổ chứng minh một xã hội đồ đồng phát triển ở Bắc Bộ. Nhưng đồ vật không ghi tên vua, nên chưa xác nhận được 18 đời vua Hùng hay các niên đại trong sách cổ.",
+    "en": "Archaeology proves a developed Bronze Age society in northern Vietnam. But objects do not record kings' names, so the 18 Hung Kings and the dates in old books are not confirmed."
    },
    "source": "Wikipedia vi và en: Hồng Bàng; nghiencuulichsu.com",
    "vocab": [

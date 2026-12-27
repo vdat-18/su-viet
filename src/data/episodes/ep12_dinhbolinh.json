@@ -209,7 +209,7 @@
    "en": "Archers on the wall hurt a lot. Take them out first."
   },
   {
-   "vi": "Lính nặng chậm nhưng chắc. Đừng để chúng bao vây em.",
+   "vi": "Lính nặng chậm nhưng chắc. Đừng để chúng bao vây bạn.",
    "en": "Heavy troops are slow but tough. Do not let them surround you."
   }
  ],
@@ -310,6 +310,10 @@
    "body": {
     "vi": "Sứ quân là các thủ lĩnh địa phương chiếm giữ từng vùng như Đỗ Cảnh Thạc, Kiều Công Hãn, Ngô Xương Xí, Phạm Bạch Hổ, Trần Lãm. Con số 12 là cách gọi chung, có sách cho rằng không đúng cho mọi thời điểm.",
     "en": "Su quan were local leaders holding their own regions, such as Do Canh Thac, Kieu Cong Han, Ngo Xuong Xi, Pham Bach Ho and Tran Lam. The number 12 is a common label; some books say it did not hold at every moment."
+   },
+   "short": {
+    "vi": "Sứ quân là các thủ lĩnh giữ từng vùng, như Đỗ Cảnh Thạc, Kiều Công Hãn, Phạm Bạch Hổ, Trần Lãm. Con số 12 là cách gọi chung; có sách cho rằng không đúng cho mọi thời điểm.",
+    "en": "Su quan were local leaders holding their own regions, such as Do Canh Thac, Kieu Cong Han, Pham Bach Ho and Tran Lam. The number 12 is a common label; some books say it did not always hold."
    },
    "source": "Wikipedia vi: Loạn 12 sứ quân; Wikipedia en: Anarchy of the 12 Warlords",
    "vocab": [
@@ -471,6 +475,10 @@
    "body": {
     "vi": "Một số sử cũ chép ông đặt vạc dầu lớn và cũi hổ ở sân triều để răn người phạm tội. Chuyện này khó kiểm chứng và các nhà nghiên cứu xem rất thận trọng, nên ở đây xếp vào truyền thuyết.",
     "en": "Some old chronicles say he placed a large oil cauldron and a tiger cage in the court to warn wrongdoers. It is hard to verify and researchers treat it with caution, so it is listed here as a legend."
+   },
+   "short": {
+    "vi": "Một số sử cũ chép ông đặt vạc dầu và cũi hổ ở sân triều để răn người phạm tội. Chuyện này khó kiểm chứng, nên ở đây xếp vào truyền thuyết.",
+    "en": "Some old chronicles say he placed an oil cauldron and a tiger cage in the court to warn wrongdoers. It is hard to verify, so it is listed here as a legend."
    },
    "source": "Wikipedia vi: Đinh Tiên Hoàng; sử cũ qua nguồn thứ cấp",
    "vocab": [

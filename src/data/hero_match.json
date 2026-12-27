@@ -12,18 +12,18 @@
  "questions": [
   {
    "id": "q1",
-   "vi": "Cả lớp đang tranh cãi ầm ĩ, em làm gì?",
+   "vi": "Cả lớp đang tranh cãi ầm ĩ, bạn làm gì?",
    "en": "The whole class is arguing loudly. What do you do?",
    "answers": [
     {"vi": "Rủ các bạn ngồi lại, mỗi người nói một ý rồi cùng chọn.", "en": "Get everyone to sit down, share one idea each and choose together.", "pts": {"u": 2, "k": 1}},
     {"vi": "Nghĩ ra một cách vui để ai cũng thấy hợp lý.", "en": "Think of a fun idea that feels fair to everyone.", "pts": {"w": 2, "u": 1}},
-    {"vi": "Dám đứng lên nói thẳng điều em cho là đúng.", "en": "Stand up and say bravely what you think is right.", "pts": {"c": 2, "g": 1}},
+    {"vi": "Dám đứng lên nói thẳng điều bạn cho là đúng.", "en": "Stand up and say bravely what you think is right.", "pts": {"c": 2, "g": 1}},
     {"vi": "Hỏi thầy cô hoặc tra sách xem ai đúng.", "en": "Ask the teacher or check a book to see who is right.", "pts": {"s": 2, "w": 1}}
    ]
   },
   {
    "id": "q2",
-   "vi": "Em gặp một bài toán khó, mãi chưa giải ra. Em sẽ...",
+   "vi": "Bạn gặp một bài toán khó, mãi chưa giải ra. Bạn sẽ...",
    "en": "You meet a hard maths problem and cannot solve it. You...",
    "answers": [
     {"vi": "Làm đi làm lại cho tới khi ra mới thôi.", "en": "Try again and again until it works.", "pts": {"g": 2, "s": 1}},
@@ -34,7 +34,7 @@
   },
   {
    "id": "q3",
-   "vi": "Lớp có bạn mới chuyển đến, bạn ngồi một mình. Em...",
+   "vi": "Lớp có người mới chuyển đến, đang ngồi một mình. Bạn...",
    "en": "A new classmate sits alone. You...",
    "answers": [
     {"vi": "Đến làm quen ngay và mời bạn vào nhóm.", "en": "Go and say hello, then invite them to your group.", "pts": {"k": 2, "c": 1}},
@@ -45,7 +45,7 @@
   },
   {
    "id": "q4",
-   "vi": "Đội em đang thua trong trận kéo co. Em làm gì?",
+   "vi": "Đội bạn đang thua trong trận kéo co. Bạn làm gì?",
    "en": "Your team is losing the tug of war. What do you do?",
    "answers": [
     {"vi": "Xông lên đầu hàng, không sợ gì cả.", "en": "Rush to the front of the rope and fear nothing.", "pts": {"c": 2, "g": 1}},
@@ -56,7 +56,7 @@
   },
   {
    "id": "q5",
-   "vi": "Em thấy một bạn bị trêu chọc, bắt nạt. Em...",
+   "vi": "Bạn thấy có người bị trêu chọc, bắt nạt. Bạn...",
    "en": "You see a classmate being teased or bullied. You...",
    "answers": [
     {"vi": "Bước ra đứng cạnh bạn và bảo họ dừng lại.", "en": "Step up next to them and tell the others to stop.", "pts": {"c": 2, "k": 1}},
@@ -67,7 +67,7 @@
   },
   {
    "id": "q6",
-   "vi": "Nhóm em được giao làm một dự án. Em thích nhận việc nào?",
+   "vi": "Nhóm bạn được giao làm một dự án. Bạn thích nhận việc nào?",
    "en": "Your group has a project. Which job do you pick?",
    "answers": [
     {"vi": "Lập kế hoạch và chia việc cho mọi người.", "en": "Make the plan and share the jobs.", "pts": {"w": 2, "u": 1}},
@@ -78,7 +78,7 @@
   },
   {
    "id": "q7",
-   "vi": "Cuối tuần được nghỉ, em thích làm gì nhất?",
+   "vi": "Cuối tuần được nghỉ, bạn thích làm gì nhất?",
    "en": "It is the weekend. What do you like doing most?",
    "answers": [
     {"vi": "Đọc sách, viết hoặc vẽ một mình.", "en": "Read, write or draw quietly.", "pts": {"s": 2, "k": 1}},
@@ -89,7 +89,7 @@
   },
   {
    "id": "q8",
-   "vi": "Em lỡ mắc lỗi hoặc bị điểm kém. Em sẽ...",
+   "vi": "Bạn lỡ mắc lỗi hoặc bị điểm kém. Bạn sẽ...",
    "en": "You make a mistake or get a low mark. You...",
    "answers": [
     {"vi": "Nhận lỗi ngay, không né tránh.", "en": "Own up at once and not hide.", "pts": {"c": 2, "k": 1}},

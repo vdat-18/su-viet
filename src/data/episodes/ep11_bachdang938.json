@@ -677,6 +677,10 @@
     "vi": "Lưu Hoằng Tháo là con vua Nam Hán, chỉ huy hạm đội sang đánh. Ông chết trong trận Bạch Đằng. Sách chép khác nhau: Toàn thư ghi ông bị bắt rồi bị giết, còn Tư trị thông giám chỉ ghi ông chết.",
     "en": "Liu Hongcao was a son of the Southern Han king and commanded the invasion fleet. He died at the Battle of Bach Dang. Sources differ: the Toan thu says he was captured and then killed, while the Zizhi Tongjian only records that he died."
    },
+   "short": {
+    "vi": "Lưu Hoằng Tháo là con vua Nam Hán, chết trong trận Bạch Đằng. Sách chép khác nhau: Toàn thư ghi ông bị bắt rồi bị giết, Tư trị thông giám chỉ ghi ông chết.",
+    "en": "Liu Hongcao was a son of the Southern Han king and died at Bach Dang. Sources differ: the Toan thu says he was captured, then killed; the Zizhi Tongjian only records that he died."
+   },
    "source": "Đại Việt sử ký toàn thư, Ngoại kỷ q.5; Tư trị thông giám q.281; Wikipedia",
    "vocab": [
     {
@@ -768,6 +772,10 @@
    "body": {
     "vi": "Các bãi cọc đã khai quật ở Yên Giang, Vạn Muối, Má Ngựa chủ yếu thuộc trận Bạch Đằng năm 1288 thời Trần. Bãi cọc của năm 938 chưa được xác nhận chắc chắn. Bãi cọc Cao Quỳ (Hải Phòng) từng được hỏi có liên quan năm 938 không, nhưng nhiều chuyên gia nghiêng về trận 1288; vấn đề còn tranh luận.",
     "en": "The stake fields excavated at Yen Giang, Van Muoi and Ma Ngua mostly date from the 1288 Battle of Bach Dang under the Tran dynasty. Stakes from 938 have not been firmly confirmed. People have asked whether the Cao Quy stake field (Hai Phong) belongs to 938, but many experts lean towards the 1288 battle; this is still debated."
+   },
+   "short": {
+    "vi": "Các bãi cọc Yên Giang, Vạn Muối, Má Ngựa chủ yếu thuộc trận năm 1288. Bãi cọc năm 938 chưa được xác nhận chắc chắn; bãi Cao Quỳ thuộc trận nào còn tranh luận.",
+    "en": "The stake fields at Yen Giang, Van Muoi and Ma Ngua mostly date from the battle of 1288. Stakes from 938 have not been firmly confirmed; which battle the Cao Quy field belongs to is still debated."
    },
    "source": "Lao Động; Tiền Phong; Wikipedia",
    "vocab": [

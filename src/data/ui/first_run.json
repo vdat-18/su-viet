@@ -1,8 +1,8 @@
 {
-	"fr_title": {"vi": "Em muốn chơi thế nào?", "en": "How would you like to play?"},
+	"fr_title": {"vi": "Bạn muốn chơi thế nào?", "en": "How would you like to play?"},
 	"fr_q_lang": {"vi": "Chọn ngôn ngữ", "en": "Choose your language"},
 	"fr_q_style": {"vi": "Cách chơi", "en": "Play style"},
-	"fr_q_device": {"vi": "Em chơi bằng gì?", "en": "What are you playing on?"},
+	"fr_q_device": {"vi": "Bạn chơi bằng gì?", "en": "What are you playing on?"},
 	"fr_lang_vi": {"vi": "Tiếng Việt", "en": "Tiếng Việt"},
 	"fr_lang_en": {"vi": "English", "en": "English"},
 	"fr_lang_one": {"vi": "Một thứ tiếng", "en": "One language"},

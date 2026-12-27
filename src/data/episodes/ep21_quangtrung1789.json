@@ -208,7 +208,7 @@
  ],
  "tips": [
   {
-   "vi": "Mỗi đồn có một đồng hồ. Đến đồn trước khi hết giờ thì địch chưa kịp có thêm quân. Đây là luật chơi, giúp em hiểu vì sao đi nhanh lại có lợi.",
+   "vi": "Mỗi đồn có một đồng hồ. Đến đồn trước khi hết giờ thì địch chưa kịp có thêm quân. Đây là luật chơi, giúp bạn hiểu vì sao đi nhanh lại có lợi.",
    "en": "Each fort has a clock. Reach it before time runs out and the enemy has no time to bring more troops. This is a game rule that shows why speed helps."
   },
   {
@@ -354,6 +354,10 @@
     "vi": "Nguyễn Huệ lên ngôi hoàng đế ở Phú Xuân, hiệu Quang Trung, ngày 25 tháng 11 âm lịch năm Mậu Thân, khoảng 22/12/1788, rồi xuất quân ra Bắc. Một số nguồn ghi ngày lên ngôi hơi khác nhau.",
     "en": "Nguyen Hue proclaimed himself emperor at Phu Xuan with the reign name Quang Trung on the 25th of the 11th lunar month of Mau Than, around 22 December 1788, then set out north. Some sources give the date a little differently."
    },
+   "short": {
+    "vi": "Nguyễn Huệ lên ngôi hoàng đế ở Phú Xuân, hiệu Quang Trung, khoảng ngày 22/12/1788, rồi xuất quân ra Bắc. Một số nguồn ghi ngày lên ngôi hơi khác nhau.",
+    "en": "Nguyen Hue proclaimed himself emperor at Phu Xuan, with the reign name Quang Trung, around 22 December 1788, then set out north. Sources differ slightly on the date."
+   },
    "source": "Wikipedia vi: Trận Ngọc Hồi – Đống Đa; Wikipedia en: Battle of Ngọc Hồi–Đống Đa",
    "vocab": [
     {
@@ -376,6 +380,10 @@
    "body": {
     "vi": "Từ khoảng 22/12/1788, quân Tây Sơn đến Nghệ An (29/11 âm lịch), nghỉ hơn 10 ngày để tuyển quân, đến Tam Điệp ngày 15/1/1789. Chặng thần tốc là từ đêm 30 Tết (25/1) đến mùng 5 (30/1): khoảng năm ngày. Cả chiến dịch kéo dài khoảng 39 ngày.",
     "en": "From about 22 December 1788 the Tay Son reached Nghe An (29th of the 11th lunar month), rested over 10 days to recruit, and reached Tam Diep on 15 January 1789. The lightning stretch ran from the night of 30 Tet (25 January) to the 5th (30 January): about five days. The whole campaign took about 39 days."
+   },
+   "short": {
+    "vi": "Quân Tây Sơn xuất quân khoảng 22/12/1788, nghỉ hơn 10 ngày ở Nghệ An, đến Tam Điệp ngày 15/1/1789. Chặng thần tốc từ đêm 25/1 đến 30/1, khoảng năm ngày; cả chiến dịch khoảng 39 ngày.",
+    "en": "The Tay Son army set out about 22 December 1788, rested over 10 days in Nghe An and reached Tam Diep on 15 January 1789. The lightning stretch, 25 to 30 January, took about five days; the campaign about 39."
    },
    "source": "Wikipedia vi: Trận Ngọc Hồi – Đống Đa; Người Kể Sử; Wikipedia en",
    "vocab": [
@@ -514,6 +522,10 @@
    "body": {
     "vi": "Cậu bé dắt voi là nhân vật do trò chơi tạo ra, không có trong sử sách. Số lính, đường đi và các chi tiết trong màn chơi chỉ là mô phỏng, không phải tái hiện chính xác; việc đấu với Tôn Sĩ Nghị ở đồn Ngọc Hồi cũng do trò chơi tạo ra.",
     "en": "The young elephant keeper is a character created by the game and is not in the history books. The soldier numbers, routes and details in the level are only a simulation, not an exact reconstruction; the fight with Sun Shiyi at Ngoc Hoi is also invented by the game."
+   },
+   "short": {
+    "vi": "Cậu bé dắt voi là nhân vật hư cấu. Số lính, đường đi trong màn chơi chỉ là mô phỏng; việc đấu với Tôn Sĩ Nghị ở đồn Ngọc Hồi cũng do trò chơi tạo ra.",
+    "en": "The young elephant keeper is fictional. The soldier numbers and routes in the level are only a simulation; the fight with Sun Shiyi at Ngoc Hoi is also invented by the game."
    },
    "source": "Game",
    "vocab": [

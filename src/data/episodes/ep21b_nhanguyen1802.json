@@ -248,7 +248,7 @@
  ],
  "tips": [
   {
-   "vi": "Giữ gần đoàn của em: đội hình sát nhau sẽ an toàn hơn trên đường dài.",
+   "vi": "Giữ gần đoàn của bạn: đội hình sát nhau sẽ an toàn hơn trên đường dài.",
    "en": "Stay close to your party: a tight formation is safer on a long road."
   },
   {
@@ -256,7 +256,7 @@
    "en": "Archers shoot from afar and hurt a lot. Take them out first."
   },
   {
-   "vi": "Lính nặng chậm nhưng chắc. Đừng để chúng bao vây em.",
+   "vi": "Lính nặng chậm nhưng chắc. Đừng để chúng bao vây bạn.",
    "en": "Heavy troops are slow but tough. Do not let them surround you."
   }
  ],
@@ -357,6 +357,10 @@
    "body": {
     "vi": "Năm 1804 Gia Long xin nhà Thanh phong vương với tên nước là Nam Việt; vua Gia Khánh nhà Thanh không đồng ý và chọn Việt Nam. Từ đó quốc hiệu Việt Nam được chính thức đặt. Sách sử chép khác nhau về tên nước trong vài năm đầu nên game chỉ nêu mốc 1804.",
     "en": "In 1804 Gia Long asked the Qing court to recognise the name Nam Viet; the Qing Jiaqing Emperor refused and chose Viet Nam instead. From then the name Viet Nam was officially adopted. The books differ on the country's name in the first few years, so the game gives only the 1804 date."
+   },
+   "short": {
+    "vi": "Năm 1804 Gia Long xin nhà Thanh phong vương với tên nước Nam Việt; vua Gia Khánh không đồng ý và chọn Việt Nam. Tên nước vài năm đầu các sách chép khác nhau.",
+    "en": "In 1804 Gia Long asked the Qing court to recognise the name Nam Viet; the Jiaqing Emperor refused and chose Viet Nam. Books differ on the country's name in the first few years."
    },
    "source": "Wikipedia: Gia Long; vjol.info.vn (Khoa học xã hội Việt Nam)",
    "vocab": [
@@ -473,6 +477,10 @@
     "vi": "Vua Minh Mạng đổi quốc hiệu thành Đại Nam; sách Việt thường ghi năm 1838, một số sách ghi đầu năm 1839. Tên này được dùng cho đến cuối thời Nguyễn, trong đó có bộ sách địa lý Đại Nam nhất thống chí.",
     "en": "Emperor Minh Mang changed the country's name to Dai Nam; Vietnamese books usually say 1838, and some say early 1839. The name was used until the end of the Nguyen era, including in the geography book Dai Nam nhat thong chi."
    },
+   "short": {
+    "vi": "Vua Minh Mạng đổi quốc hiệu thành Đại Nam; sách Việt thường ghi năm 1838, một số sách ghi đầu năm 1839. Tên này được dùng đến cuối thời Nguyễn.",
+    "en": "Emperor Minh Mang changed the country's name to Dai Nam; Vietnamese books usually say 1838, some say early 1839. The name was used until the end of the Nguyen era."
+   },
    "source": "Wikipedia vi: Minh Mạng; Wikipedia vi: Đại Nam nhất thống chí",
    "vocab": [
     {
@@ -495,6 +503,10 @@
    "body": {
     "vi": "Sử triều Nguyễn (Đại Nam thực lục) ghi năm 1816 vua Gia Long sai thủy quân ra Hoàng Sa khảo sát đường biển. Thời Minh Mạng, sử cũng ghi nhiều lần cử thuyền ra đo đạc, vẽ bản đồ, dựng đền và bia. Các bản đồ Đại Nam thời đó vẽ Hoàng Sa trong biển của nước ta. Trung Quốc cũng tuyên bố chủ quyền quần đảo này (Trung Quốc gọi là Tây Sa) và hai bên hiểu các tài liệu cũ khác nhau. Thẻ này chỉ kể những gì sử triều Nguyễn ghi.",
     "en": "The Nguyen records (Dai Nam thuc luc) say that in 1816 Emperor Gia Long sent naval men to survey the sea routes at Hoang Sa. Under Minh Mang the records also say boats were sent several times to measure, map and build a shrine and stele. Dai Nam maps of the time draw Hoang Sa within the realm's waters. China also claims the islands (it calls them Xisha) and the two sides read the old documents differently. This card only reports what the Nguyen records say."
+   },
+   "short": {
+    "vi": "Đại Nam thực lục ghi năm 1816 vua Gia Long sai thủy quân ra Hoàng Sa khảo sát đường biển. Trung Quốc cũng tuyên bố chủ quyền quần đảo này; hai bên hiểu các tài liệu cũ khác nhau.",
+    "en": "The Dai Nam thuc luc says that in 1816 Emperor Gia Long sent naval men to survey the sea routes at Hoang Sa. China also claims the islands; the two sides read the old documents differently."
    },
    "source": "Wikipedia vi: Hoàng Sa; Đại Nam thực lục (qua Bộ Ngoại giao Việt Nam, nguồn của một bên); Wikipedia en: Paracel Islands (cho quan điểm của các bên)",
    "vocab": [
@@ -542,6 +554,10 @@
     "vi": "Gia Long còn khoan dung với giáo sĩ Công giáo vì từng được người Pháp giúp. Đến năm 1825 vua Minh Mạng cấm giáo sĩ nước ngoài vào nước; từ năm 1833 có chỉ dụ cấm đạo Thiên Chúa, và nhiều giáo sĩ cùng giáo dân bị xử tử trong những năm sau; các vua sau tiếp tục, có lúc rất gắt. Triều đình lo giáo sĩ phương Tây gắn với ảnh hưởng chính trị. Triều đình cũng hạn chế tàu buôn phương Tây, chỉ cho vào một số cửa biển như Đà Nẵng. Nhiều nhà sử học cho rằng các chính sách này làm nước ta ít giao lưu và chậm đổi mới, nhưng đây là điều còn được bàn.",
     "en": "Gia Long was tolerant of Catholic missionaries because the French had helped him. In 1825 Emperor Minh Mang barred foreign missionaries from entering; from 1833 there were edicts banning Christianity, and in the following years many missionaries and Vietnamese Christians were executed; later emperors continued, sometimes very harshly. The court feared that Western missionaries went with political influence. It also limited Western trading ships to a few ports such as Da Nang. Many historians say these policies left the country less connected and slower to change, though this is still discussed."
    },
+   "short": {
+    "vi": "Từ năm 1833 vua Minh Mạng ra chỉ dụ cấm đạo Thiên Chúa; nhiều giáo sĩ, giáo dân bị xử tử. Tàu buôn phương Tây cũng bị hạn chế. Ảnh hưởng tới việc đổi mới còn được bàn.",
+    "en": "From 1833 Emperor Minh Mang issued edicts banning Christianity; many missionaries and Vietnamese Christians were executed. Western trading ships were limited too. How far this slowed change is still discussed."
+   },
    "source": "Wikipedia en: Gia Long; Wikipedia en: Minh Mạng; Wikipedia vi: Tự Đức; Wikipedia en: Nguyễn dynasty",
    "vocab": [
     {
@@ -565,6 +581,10 @@
     "vi": "Ngày 15 tháng 4 năm 1847, thời vua Thiệu Trị (1841–1847), hai tàu chiến Pháp đến Đà Nẵng để đòi thả một giáo sĩ bị bắt. Họ bắn vào các tàu của triều đình và đánh chìm một số chiếc; các sách ghi số tàu khác nhau. Sự kiện này cho thấy nguy cơ từ phương Tây đã đến gần, mười một năm trước trận Đà Nẵng 1858.",
     "en": "On 15 April 1847, under Emperor Thieu Tri (1841-1847), two French warships came to Da Nang to press for the release of an imprisoned missionary. They fired on the court's ships and sank some of them; books give different numbers of ships. It showed the danger from the West was close, eleven years before the Da Nang battle of 1858."
    },
+   "short": {
+    "vi": "Ngày 15/4/1847, hai tàu chiến Pháp đến Đà Nẵng đòi thả một giáo sĩ, rồi bắn chìm một số tàu của triều đình; số tàu các sách ghi khác nhau. Mười một năm sau là trận Đà Nẵng 1858.",
+    "en": "On 15 April 1847 two French warships came to Da Nang to demand a missionary's release and sank some of the court's ships; books give different numbers. Eleven years later came the Da Nang battle of 1858."
+   },
    "source": "Wikipedia en: Bombardment of Tourane (1847); Wikipedia vi: Thiệu Trị; Wikipedia vi: Pháp xâm lược Việt Nam",
    "vocab": [
     {
@@ -585,8 +605,12 @@
     "en": "Looking back at the Nguyen: praise and criticism"
    },
    "body": {
-    "vi": "Các nhà sử học đánh giá triều Nguyễn khác nhau. Điểm thường được nêu là: thống nhất đất nước với lãnh thổ rộng nhất từ trước đến lúc đó, tổ chức bộ máy hành chính tập trung, có luật lệ, đường sá và kinh thành Huế (nay là di sản thế giới). Điểm bị phê phán là: tư tưởng Nho giáo bảo thủ, chính sách đóng cửa, thuế và lao dịch nặng, nhiều cuộc nổi dậy (một số sách kể khoảng 200 vụ thời Minh Mạng) và chậm canh tân. Em nên xem cả hai mặt và nhớ rằng cách đánh giá còn được bàn.",
+    "vi": "Các nhà sử học đánh giá triều Nguyễn khác nhau. Điểm thường được nêu là: thống nhất đất nước với lãnh thổ rộng nhất từ trước đến lúc đó, tổ chức bộ máy hành chính tập trung, có luật lệ, đường sá và kinh thành Huế (nay là di sản thế giới). Điểm bị phê phán là: tư tưởng Nho giáo bảo thủ, chính sách đóng cửa, thuế và lao dịch nặng, nhiều cuộc nổi dậy (một số sách kể khoảng 200 vụ thời Minh Mạng) và chậm canh tân. Bạn nên xem cả hai mặt và nhớ rằng cách đánh giá còn được bàn.",
     "en": "Historians judge the Nguyen differently. Points often praised: unifying the land over its largest territory until then, a centralised administration, laws, roads and the Hue citadel (now a World Heritage site). Points criticised: conservative Confucian thinking, closed-door policies, heavy taxes and labour service, many uprisings (some books count about 200 under Minh Mang) and slow modernisation. Look at both sides and remember the judgement is still debated."
+   },
+   "short": {
+    "vi": "Các nhà sử học đánh giá triều Nguyễn khác nhau. Khen: thống nhất đất nước, có luật lệ, đường sá, kinh thành Huế. Chê: bảo thủ, đóng cửa, thuế nặng, chậm canh tân. Cách đánh giá còn được bàn.",
+    "en": "Historians judge the Nguyen differently. Praised: unifying the land, laws, roads, the Hue citadel. Criticised: conservatism, closed doors, heavy taxes, slow modernisation. The judgement is still debated."
    },
    "source": "Wikipedia en: Gia Long; Wikipedia en: Minh Mạng; Wikipedia en: Nguyễn dynasty; UNESCO: Complex of Hué Monuments",
    "vocab": [
@@ -611,6 +635,10 @@
     "vi": "Dân gian kể rằng khi chọn đất xây kinh thành, người ta tính theo phong thủy: sông Hương chảy phía trước, núi Ngự Bình như tấm bình phong. Cách kể này đã trở thành truyền thuyết quen thuộc, nhưng mức độ phong thủy quyết định việc chọn đất thì chưa chắc chắn.",
     "en": "Folk tradition says the capital's site was chosen by geomancy: the Perfume River flowing in front and Ngu Binh Mountain like a screen. This is a familiar legend, but how far geomancy decided the choice is not certain."
    },
+   "short": {
+    "vi": "Dân gian kể kinh thành được chọn đất theo phong thủy: sông Hương chảy phía trước, núi Ngự Bình như bình phong. Đây là truyền thuyết quen thuộc; phong thủy quyết định đến mức nào thì chưa chắc chắn.",
+    "en": "Folk tradition says the capital's site was chosen by geomancy: the Perfume River in front, Ngu Binh Mountain like a screen. This is a familiar legend; how far geomancy decided the choice is not certain."
+   },
    "source": "Wikipedia vi: Kinh thành Huế; Wikipedia vi: Núi Ngự Bình",
    "vocab": [
     {
@@ -633,6 +661,10 @@
    "body": {
     "vi": "Hà là nhân vật do trò chơi tạo ra. Tên đầu lĩnh cướp đường và trận bảo vệ đoàn đo đạc là hư cấu, chỉ để minh họa việc đi lại khó khăn trên đường dài, không phải trận đánh có thật. Tên các vua và năm tháng là có thật.",
     "en": "Ha is a character created by the game. The bandit chief and the battle to protect the survey party are fiction, only showing how hard travel could be on long roads, not a real battle. The emperors' names and the dates are real."
+   },
+   "short": {
+    "vi": "Hà, tên đầu lĩnh cướp đường và trận bảo vệ đoàn đo đạc là hư cấu, chỉ để minh họa việc đi lại khó khăn. Tên các vua và năm tháng là có thật.",
+    "en": "Ha, the bandit chief and the battle to protect the survey party are fiction, only showing how hard travel was. The emperors' names and the dates are real."
    },
    "source": "Game",
    "vocab": [

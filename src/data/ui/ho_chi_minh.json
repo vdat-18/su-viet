@@ -168,7 +168,7 @@
   "en": "Result: %d of %d correct"
  },
  "hcm_q_best": {
-  "vi": "Số câu đúng nhiều nhất của em: %d",
+  "vi": "Số câu đúng nhiều nhất của bạn: %d",
   "en": "Your best number of correct answers: %d"
  },
  "hcm_q_again": {
@@ -204,7 +204,7 @@
   "en": "Done! Mistakes: %d"
  },
  "hcm_o_best": {
-  "vi": "Ít lần sai nhất của em: %d",
+  "vi": "Ít lần sai nhất của bạn: %d",
   "en": "Your fewest mistakes: %d"
  },
  "hcm_o_again": {

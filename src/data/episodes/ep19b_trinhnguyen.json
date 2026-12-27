@@ -14,11 +14,11 @@
   "en": "A Country Divided: Trinh and Nguyen"
  },
  "blurb": {
-  "vi": "Từ năm 1527, đất nước rơi vào nội chiến: trước là Nam – Bắc triều, sau là Trịnh – Nguyễn (1627–1672). Sông Gianh chia đôi Đàng Ngoài và Đàng Trong. Lưu ý: màn chơi không đứng về bên nào; em bảo vệ một ngôi làng hư cấu trước toán cướp hư cấu.",
+  "vi": "Từ năm 1527, đất nước rơi vào nội chiến: trước là Nam – Bắc triều, sau là Trịnh – Nguyễn (1627–1672). Sông Gianh chia đôi Đàng Ngoài và Đàng Trong. Lưu ý: màn chơi không đứng về bên nào; bạn bảo vệ một ngôi làng hư cấu trước toán cướp hư cấu.",
   "en": "From 1527 the country fell into civil war: first the Southern and Northern courts, then the Trinh and Nguyen lords (1627-1672). The Gianh River split the land into Dang Ngoai and Dang Trong. Note: the level takes no side; you protect a fictional village from fictional bandits."
  },
  "objective": {
-  "vi": "Bảo vệ dân làng trước toán cướp hư cấu thừa lúc loạn lạc. Em không đánh cho chúa nào cả!",
+  "vi": "Bảo vệ dân làng trước toán cướp hư cấu thừa lúc loạn lạc. Bạn không đánh cho chúa nào cả!",
   "en": "Protect the villagers from fictional bandits who strike during the wars. You do not fight for either lord!"
  },
  "order": {
@@ -366,6 +366,10 @@
     "vi": "Tương truyền, trước khi vào Nam, Nguyễn Hoàng cho người hỏi ý kiến Nguyễn Bỉnh Khiêm và được khuyên rằng dải Hoành Sơn có thể là nơi nương thân lâu dài (\"Hoành Sơn nhất đái, vạn đại dung thân\"). Câu này có nhiều dị bản và chỉ được chép trong sách đời sau, nên là truyền thuyết, chưa chắc có thật.",
     "en": "Tradition says that before going south Nguyen Hoang sent someone to ask the scholar Nguyen Binh Khiem, who advised that the Hoanh Son range could be a lasting refuge (\"Hoanh Son nhat dai, van dai dung than\"). The line has several versions and was only written down in later books, so it is a legend, not a sure fact."
    },
+   "short": {
+    "vi": "Tương truyền Nguyễn Bỉnh Khiêm khuyên Nguyễn Hoàng rằng dải Hoành Sơn có thể là nơi nương thân lâu dài. Câu này có nhiều dị bản, chỉ chép trong sách đời sau: đây là truyền thuyết, chưa chắc có thật.",
+    "en": "Tradition says Nguyen Binh Khiem advised Nguyen Hoang that the Hoanh Son range could be a lasting refuge. The line has several versions and appears only in later books: a legend, not a sure fact."
+   },
    "source": "Wikipedia vi: Nguyễn Bỉnh Khiêm (ghi \"tương truyền\", có dị bản), Nguyễn Hoàng (dẫn Đại Nam thực lục, sử nhà Nguyễn viết đời sau); Báo Đại biểu Nhân dân: Việt sử giai thoại",
    "vocab": [
     {
@@ -501,7 +505,7 @@
     "en": "The village and the bandits (fiction)"
    },
    "body": {
-    "vi": "Ngôi làng ven sông, cô bé trong làng, toán cướp và tên đầu lĩnh đều là hư cấu của trò chơi, không có trong sử sách. Trò chơi không cho em đánh giúp chúa Trịnh hay chúa Nguyễn, vì đây là nội chiến giữa người Việt với nhau. Màn chơi chỉ nhắc rằng trong chiến tranh, dân thường luôn cần được bảo vệ.",
+    "vi": "Ngôi làng ven sông, cô bé trong làng, toán cướp và tên đầu lĩnh đều là hư cấu của trò chơi, không có trong sử sách. Trò chơi không cho bạn đánh giúp chúa Trịnh hay chúa Nguyễn, vì đây là nội chiến giữa người Việt với nhau. Màn chơi chỉ nhắc rằng trong chiến tranh, dân thường luôn cần được bảo vệ.",
     "en": "The riverside village, the village girl, the bandits and their chief are all invented by the game and are not in the history books. The game does not let you fight for the Trinh or the Nguyen lords, because this was a civil war among Vietnamese. The level is only a reminder that in war, ordinary people always need protecting."
    },
    "source": "Game",
