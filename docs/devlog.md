@@ -259,7 +259,7 @@
 
 ## Standing still no longer wins
 - Measured first, Normal, 38 battles with 3 seeds each: a hero who never moves but keeps striking won 83 of 114 runs (29 of 38 battles); the ordinary bot won 114 of 114. ep24 and ep25b were never lost by it: the older probe counted a win only when the boss fell, and these two can be won by their own rule (the ceremony, five loads).
-- Why it worked: only a few soldiers may strike at once, the aim and the special go by themselves, and nothing made the place itself dangerous.
+- Why it worked: only a few soldiers may strike at once, key and touch attacks aim by themselves, killing from the spot also routs squads, and nothing made the place itself dangerous (read from the code, not measured one by one).
 - Now (`zero_in.gd`, game mechanic): after 3 seconds within 70 px of one spot the nearest enemy throws stones at it. A red circle and three stones in the air show it 1 second ahead (1.5 with Ong Su's help or automatic attack). 5 damage, 2 more for each throw at the same place, 13 at most; two steps start the count over. Not on Easy, in the first wave of the game, in boss duels, with two players, or while hidden in reeds.
 - After: standing still wins 16 of 114 runs (5 of 38 battles). The ordinary bot still wins 114 of 114; 477 throws, 8 hits. The same bot without any dodging of the stones: 37 of 38, 120 hits; the one left (ep10) was not lost but stuck.
 - Seen on the way, not fixed: in that ep10 run the last heavy circled with an ally 1,200 px from the hero for over four minutes while the hero stood waiting; walking up to it ends it.
