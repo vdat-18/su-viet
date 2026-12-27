@@ -30,13 +30,12 @@ const JOINED := {0x300: "f2", 0x301: "s1", 0x309: "r3", 0x303: "x4", 0x323: "j5"
 static var _table := {}   # letter -> [base, shape Telex + VNI or "", tone index or -1]
 
 var vni := false          # which keys the marks stand for; learnt from the releases
-var _held := {}           # key -> true: pressed here, the real press was swallowed
+var _held := {}           # key pressed here, the real press was swallowed -> the key it is if the marks were read the wrong way, or ""
 var _real := {}           # key -> true: pressed by itself
 var _text := ""
 var _old := ""
 var _open := false        # a burst is running, _old is the text before it
 var _last := ""           # the key that should be repeating
-var _guess := false       # the last key was read from a mark
 var _skip := 0            # synthetic Backspaces whose release is still to come
 var _fed := false
 var _wait_at := -1
@@ -124,6 +123,8 @@ func take(e: InputEventKey, now: int) -> bool:
 
 func _press(e: InputEventKey, code: Key, c: String) -> bool:
 	if code in [KEY_SHIFT, KEY_CTRL, KEY_ALT, KEY_META, KEY_CAPSLOCK]:
+		_last = ""   # Shift is a dash key: from now on it repeats, not the letter still held
+		_watch()
 		return false
 	if c != "" and c != " " and not c.is_valid_int() and not (e.ctrl_pressed or e.alt_pressed or e.meta_pressed):
 		_flush()
@@ -140,6 +141,8 @@ func _press(e: InputEventKey, code: Key, c: String) -> bool:
 	if _held.has(c):   # the repeats of a key the tool let through again
 		return true
 	if c != "":
+		if e.echo and not _real.has(c):
+			_misread(c)   # it repeats, but was never seen pressed
 		_real[c] = true
 	return false
 
@@ -158,10 +161,7 @@ func _release(c: String) -> bool:
 			_send(c, false)
 	elif _real.has(c):
 		_real.erase(c)
-	elif _guess and not _held.is_empty():   # the mark was read as another key
-		vni = c.is_valid_int()
-		_guess = false
-		_up(str(_held.keys().back()))
+	elif _misread(c) or _drop_guess():
 		_send(c, true)
 		_send(c, false)
 		ours = true
@@ -169,6 +169,25 @@ func _release(c: String) -> bool:
 		_last = ""
 	_watch()
 	return ours
+
+
+## Is `c` the true name of a key pressed here? Then the marks are read the other way from now on, and that key is let go.
+func _misread(c: String) -> bool:
+	for k: String in _held:
+		if _held[k] == c:
+			vni = c.is_valid_int()
+			_up(k)
+			return true
+	return false
+
+
+## A key was let go that was never seen pressed, and no key here has its name: one read from a mark must be it.
+func _drop_guess() -> bool:
+	for k: String in _held:
+		if _held[k] != "":
+			_up(k)
+			return true
+	return false
 
 
 ## Forget everything and let go of what was pressed here.
@@ -179,7 +198,6 @@ func let_go() -> void:
 	_close()
 	_text = ""
 	_skip = 0
-	_guess = false
 	_fed = false
 	_last = ""
 	_guard_at = -1
@@ -223,12 +241,16 @@ func _flush() -> void:
 	if k.length() != 1 or not (k == " " or k.is_valid_int() or (k >= "a" and k <= "z")):
 		return
 	var plain := _text.begins_with(_old) and _text.unicode_at(_text.length() - 1) < 127
+	var other: String = key_between(_old, _text, not vni)[0]
 	if k == " ":
 		_text = ""
+	if (k == "6" or k == "9") and other == _last and _real.has(other):
+		return   # D held rather than D and 9: a letter repeats
+	if other == k:
+		_misread(k)   # its repeat took the mark back and shows the key itself: "á" -> "a1"
 	_last = k
-	_guess = got[1]
 	if not _held.has(k) and not _real.has(k):
-		_held[k] = true
+		_held[k] = other if other != k else ""
 		_send(k, true)
 		if plain:
 			_taps[k] = _now + TAP
@@ -258,6 +280,12 @@ static func key_between(before: String, after: String, use_vni: bool) -> Array:
 			if more[i][1]:
 				return more[i]
 		return more.back()
+	for x: Array in _typed(before, use_vni):   # a mark taken back leaves its key as a letter, maybe not the last one: "ấ" -> "aá"
+		if not x[1]:
+			all.erase(x)
+	for i in range(all.size() - 1, -1, -1):
+		if not all[i][1]:
+			return all[i]
 	if not left.is_empty() and end[0] != "w":
 		return ["0" if use_vni else "z", true]
 	return end

@@ -244,6 +244,7 @@ Actions are made in `Fx._setup_input()` (not in project.godot) and rebound by `k
 - `terrain`: forest, marsh, roads, rocks, walls
 - `touch_controls`: stick and buttons on phones
 - `unit`: a boat or a soldier
+- `zero_in`: stones thrown at a hero who stays in one place
 
 ## `src/game/rules`: one per episode
 

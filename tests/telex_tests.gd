@@ -196,6 +196,10 @@ func test_doubles() -> void:
 	_is(p.got(), "-d", "D let go")
 
 
+	for x: Array in [["ấ", "aá", "a"], ["ậ", "ạa", "a"], ["kdưế", "kdưeé", "e"], ["êá", "eaé", "e"], ["ấ", "âs", "s"], ["ắ", "áw", "w"]]:
+		_is(p.key_between(x[0], x[1], false)[0], x[2], "a mark taken back: %s to %s" % [x[0], x[1]])
+
+
 func test_words() -> void:
 	_write(0, "ư")
 	_down("A")
@@ -250,6 +254,47 @@ func test_vni() -> void:
 	_write(1, "á")
 	_lift("S")
 	_is(p.got(), "+1 -1 +s -s", "switched back to Telex")
+	_again()
+	_down("A")
+	_write(1, "á")
+	_write(1, "a1")
+	_is(p.got(), "+a +s -s +1", "the first digit held: its repeat shows it, S does not stay down")
+	_lift("1")
+	_is(p.got(), "-1", "and it is let go")
+	_again()
+	_down("A")
+	_write(1, "á")
+	p.got()
+	for e: InputEventKey in burst(1, "a1") + [key(KEY_1, true, true)]:   # both repeats in one slow frame
+		p.feed(e)
+	p.run(32)
+	_is(p.got(), "-s +1", "the same in one slow frame")
+	_again()
+	for k: String in "ASJ":
+		_down(k)
+		_lift(k)
+	p.got()
+	_write(3, "ásj")
+	_lift("1")
+	_is(p.got(), "+s -s +1 -1", "a first digit after a typed S: S does not stay down")
+	_down("D")
+	_lift("D")
+	_down("Space")
+	_lift("Space")
+	_down("D")
+	p.got()
+	_write(1, "đ")
+	_lift("D")
+	p.run(500)
+	_is(p.got(), "-d", "digits read, then Telex: the repeats of D are not a 9")
+	_again()
+	_down("A")
+	_write(1, "á")
+	_write(1, "à")
+	_lift("1")
+	_lift("2")
+	_lift("A")
+	_is(p.got(), "+a +s +f -s +1 -1 -f +2 -2 -a", "two first digits at once: none stays down")
 
 
 func test_release() -> void:
@@ -276,6 +321,11 @@ func test_release() -> void:
 	p.got()
 	p.run(6000)
 	_is(p.got(), "", "W stays while J comes and goes")
+	_down("Shift")
+	_lift("Shift")
+	p.got()
+	p.run(6000)
+	_is(p.got(), "", "W stays after a dash with Shift, which ends its repeats")
 	_lift("W")
 	_is(p.got(), "-w", "W let go")
 
@@ -331,6 +381,12 @@ func test_input() -> void:
 	_is(ear.heard.any(func(e: InputEventKey) -> bool: return e.keycode in [KEY_BACKSPACE, KEY_UNKNOWN]), false, "no Backspace and no packet reaches the game")
 	await _send_all(burst(0, "ư") + [key(KEY_W, false)])
 	_is(Input.is_action_pressed("move_up") or Input.is_physical_key_pressed(KEY_W), false, "press and release in one frame do not stick")
+	await _send_all(burst(0, "ư"))
+	t.let_go()   # what a long hitch does; the repeats go on
+	await _send_all([key(KEY_W, true, true)])
+	_is(Input.is_action_pressed("move_up"), true, "a key let go too early comes back with its next repeat")
+	await _send_all([key(KEY_W, false)])
+	_is(Input.is_action_pressed("move_up"), false, "and goes with its release")
 	await _send_all(burst(0, "ư"))
 	t.notification(Node.NOTIFICATION_WM_WINDOW_FOCUS_OUT)
 	await create_timer(0.05).timeout
