@@ -39,15 +39,24 @@ func _start_legacy() -> void:
 	if load("res://src/core/data_saver.gd").should_skip_voice_download():  # data-saver mode: skip the voice pack
 		return
 	var http := HTTPRequest.new()
-	http.download_file = TARGET
 	http.accept_gzip = false  # the browser has already unpacked the response; a second pass fails
 	add_child(http)
-	http.request_completed.connect(func(result: int, code: int, _headers: PackedStringArray, _body: PackedByteArray):
+	http.request_completed.connect(func(result: int, code: int, _headers: PackedStringArray, body: PackedByteArray):
 		if result == HTTPRequest.RESULT_SUCCESS and code == 200:
-			if mount(TARGET):
+			if keep(TARGET, body) and mount(TARGET):
 				get_tree().call_group(GROUP, "voice_ready")  # screens that listed the recordings
 		http.queue_free())
 	http.request(_url("voice.pck"))
+
+
+## Writes a downloaded pack where load_resource_pack can read it. HTTPRequest.download_file is no use on the web: in
+## Godot 4.7 it deletes the finished file whenever the browser does not tell the length of the answer.
+static func keep(path: String, body: PackedByteArray) -> bool:
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if f == null or body.is_empty():
+		return false
+	f.store_buffer(body)
+	return f.get_error() == OK
 
 
 static func mount(path: String) -> bool:
@@ -117,13 +126,12 @@ func _voice_allowed() -> bool:
 func _fetch_pack(name: String, done: Callable) -> void:
 	var http := HTTPRequest.new()
 	var path := TMP_DIR + name
-	http.download_file = path
 	http.accept_gzip = false
 	http.timeout = 90.0
 	add_child(http)
-	http.request_completed.connect(func(result: int, code: int, _h: PackedStringArray, _b: PackedByteArray):
+	http.request_completed.connect(func(result: int, code: int, _h: PackedStringArray, body: PackedByteArray):
 		http.queue_free()
-		done.call(result == HTTPRequest.RESULT_SUCCESS and code == 200, path))
+		done.call(result == HTTPRequest.RESULT_SUCCESS and code == 200 and keep(path, body), path))
 	if http.request(_url(name)) != OK:
 		http.queue_free()
 		done.call(false, path)
@@ -235,6 +243,8 @@ class Loader extends RefCounted:
 	var queue: Array[String] = []
 	var active := ""
 	var now := 0.0
+	var retry_s := RETRY_S
+	var counted := true        # report what is left to unloaded_mb(); the picture packs (artpack.gd) do not
 	var fetch: Callable        # (name: String, done: Callable(ok: bool, path: String))
 	var mount: Callable        # (path: String) -> bool
 	var allowed: Callable      # () -> bool: voice wanted and not in data-saver mode
@@ -274,10 +284,14 @@ class Loader extends RefCounted:
 
 	## Make sure a group's pack is coming. Returns its state: idle (no such group), queued, loading, ready, failed,
 	## or "skipped" when narration is not wanted (nothing is fetched).
-	func need(code: String) -> String:
+	## `first`: before the others that wait.
+	func need(code: String, first := false) -> String:
 		if not groups.has(code):
 			return "idle"
 		var s := state_of(code)
+		if s == "queued" and first:
+			queue.erase(code)
+			queue.push_front(code)
 		if s == "ready" or s == "loading" or s == "queued":
 			return s
 		if s == "failed" and (int(tries.get(code, 0)) >= MAX_TRIES or now < float(retry_at.get(code, 0.0))):
@@ -285,7 +299,10 @@ class Loader extends RefCounted:
 		if allowed.is_valid() and not bool(allowed.call()):
 			return "skipped"
 		state[code] = "queued"
-		queue.append(code)
+		if first:
+			queue.push_front(code)
+		else:
+			queue.append(code)
 		_pump()
 		return state_of(code)
 
@@ -300,13 +317,14 @@ class Loader extends RefCounted:
 		active = ""
 		if ok and mount.call(path):
 			state[code] = "ready"
-			load("res://src/core/voicepack.gd")._set_unloaded(unloaded_bytes())
+			if counted:
+				load("res://src/core/voicepack.gd")._set_unloaded(unloaded_bytes())
 			if on_ready.is_valid():
 				on_ready.call(code)
 		else:
 			state[code] = "failed"
 			tries[code] = int(tries.get(code, 0)) + 1
-			retry_at[code] = now + RETRY_S
+			retry_at[code] = now + retry_s
 		_pump()
 
 	func loaded_bytes() -> int:

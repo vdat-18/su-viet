@@ -248,3 +248,10 @@
 - Still open in smoke: two Explore captions cut to two lines; on the phone size some worksheet buttons are narrower than their text; one control each on Journey, People, Transfer and Glossary is out of reach by arrow keys (Tab works).
 - String checkers still report errors: 42 in `check_ui_strings.py`, all bai_choi (another session's); `check_data.py` adds 7 for names built at run time (such as `shell_seal_`), which it cannot follow.
 - Not verified: a visible browser window, a real phone or finger, a physical gamepad, sound and the loop joins, Safari and Firefox, playing offline, hand play of the battles, English at phone size, the new screens at 130% or high contrast on the final build.
+
+### Smaller first web visit (27 Dec)
+
+- `tools/split_art.py` takes 547 of 583 pictures out of the exported `index.pck` (43.2 -> 13.8 MB) into 38 `art_<episode>.<hash>.pck` files, fetched when an episode is chosen or a picture is on screen (`src/core/artpack.gd`, first autoload); the `.json` data goes into `data.zip` in the pack. First visit on the wire (pck + gzipped wasm): 53.3 -> 23.9 MB. Desktop and Android builds are untouched: the split runs only on the web export.
+- A picture still to come is a blurred copy of the same size (64 px, or the baked 400 px card); the real one is put into the same texture, one per frame.
+- Found on the way: the narration packs were downloaded but never mounted on the web. In Godot 4.7 `HTTPRequest.download_file` deletes the finished file when the length of the answer is unknown. The game now writes the body itself.
+- Checked in headless Chrome: first visit, briefing and battle of ep11, story of ep15 at full speed and at 1.2 MB/s, offline after one visit, and every picture pack missing (404: three tries, blurred picture stays, no script error).

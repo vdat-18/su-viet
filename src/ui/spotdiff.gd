@@ -126,9 +126,12 @@ var _found: Array = []       # indexes into _spots, in the order found
 var _hinted := -1
 var _ep: Dictionary = {}
 var _art := ""
+var _rough := false          # web: the round is on the blurred copy of a picture still to come
+var _again: Array = []       # [episode, picture] to play once more
 
 
 func _ready() -> void:
+	add_to_group("art_listeners")
 	_rng.randomize()
 	var content := Shell.open(self, Loc.t("sd_title"), str(args.get("back", "minigames")), {"help": Shell.steps([Loc.t("sd_intro")])})
 	_count = Shell.stat(content, "count", "search", 48)
@@ -240,9 +243,15 @@ func new_game(first: bool = false) -> void:
 		choices = art_keys(wanted).map(func(k): return [wanted, k])
 	if choices.size() > 1:
 		choices = choices.filter(func(c): return c[1] != _art)
+	var near := choices.filter(func(c): return not ArtPack.away(c[1]))  # web: pictures that are already here first
+	if not near.is_empty():
+		choices = near
+	if not _again.is_empty():
+		choices = [_again]
 	var pick: Array = choices[_rng.randi_range(0, choices.size() - 1)] if not choices.is_empty() else [{}, ""]
 	_ep = pick[0]
 	_art = pick[1]
+	_rough = ArtPack.away(_art)
 	if first and args.has("art"):
 		_art = str(args["art"])
 	var seed_value: int = int(args["seed"]) if first and args.has("seed") else int(_rng.randi())
@@ -268,6 +277,14 @@ func new_game(first: bool = false) -> void:
 		_new_btn.grab_focus()
 	Shell.cheer(self, null, "")
 	_refresh()
+
+
+## Web: a pack of pictures came (core/artpack.gd). A round on the blurred copy starts again with the real picture.
+func art_ready(_code: String) -> void:
+	if _rough and _found.is_empty() and not ArtPack.away(_art):
+		_again = [_ep, _art]
+		new_game()
+		_again = []
 
 
 ## A tap at `at` (image pixels) on either picture. Returns true when it marked a new difference.

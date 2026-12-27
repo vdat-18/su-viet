@@ -9,7 +9,7 @@ const MODES := ["auto", "on", "off"]
 const VOICE_MB := 39    # all narration (voice_<ep>.pck packs, total), fetched per episode on demand on the web
 const VOICE_PACKS := 39       # number of per-episode packs
 const VOICE_PACK_MAX_MB := 3  # the biggest single pack: what one episode can cost
-const CORE_MB := 35     # index.pck, always needed
+const CORE_MB := 14     # index.pck, always needed (pictures of the episodes come later: artpack.gd)
 const VOICE_SAMPLE := "res://assets/audio/vo/ep01_hongbang_intro0.mp3"  # present once voice.pck is mounted
 const SLOW_TYPES := ["slow-2g", "2g", "3g"]
 

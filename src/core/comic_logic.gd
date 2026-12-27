@@ -74,7 +74,7 @@ static func phrase(id: String) -> Dictionary:
 
 
 static func tex_exists(name: String) -> bool:
-	return name != "" and (ResourceLoader.exists("res://assets/art/%s.webp" % name) or ResourceLoader.exists("res://assets/art/%s.png" % name))
+	return ArtPack.has(name)
 
 
 ## Every scene a pupil may use: the generic pictures, then the background of each unlocked lesson (all lessons

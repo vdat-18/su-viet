@@ -472,10 +472,12 @@ func _on_resized() -> void:
 
 ## The speaker's portrait at the size it is seen: shrunk well once, not roughly on every frame.
 func _print_of(who: String) -> Texture2D:
+	var px := int(ceilf(PRINT * maxf(get_viewport().get_screen_transform().get_scale().y, 0.1) / 40.0)) * 40
+	if ArtPack.away("p_" + who):  # web: no copy of it yet
+		return ArtPack.stand_in("p_" + who, px)
 	var full: Texture2D = Fx.tex("p_" + who)
 	if full == null:
 		return null
-	var px := int(ceilf(PRINT * maxf(get_viewport().get_screen_transform().get_scale().y, 0.1) / 40.0)) * 40
 	if full.get_width() < px * 1.5:
 		return full
 	var key := "%s@%d" % [who, px]

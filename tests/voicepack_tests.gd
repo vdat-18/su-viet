@@ -12,7 +12,7 @@ func _initialize() -> void:
 	await process_frame
 	VP = load("res://src/core/voicepack.gd")
 	var tests: Array[Callable] = [test_manifest, test_codes, test_episode_codes_match_files, test_loader, test_retry, test_skip,
-			test_scene_probe, test_not_web, test_manifest_action]
+			test_scene_probe, test_not_web, test_manifest_action, test_keep]
 	for t in tests:
 		var errs: Array = t.call()
 		for m in errs:
@@ -50,6 +50,22 @@ func test_manifest() -> Array:
 	var m: Dictionary = VP.Loader.parse_manifest(mixed)
 	if m.keys() != ["d"]:
 		e.append("only the valid entry must survive, got %s" % str(m.keys()))
+	return e
+
+
+## A downloaded pack is written by the game itself (HTTPRequest.download_file loses it on the web).
+func test_keep() -> Array:
+	var e: Array = []
+	var path := "user://keep_test.bin"
+	var body := PackedByteArray([1, 2, 3, 250])
+	if not VP.keep(path, body) or FileAccess.get_file_as_bytes(path) != body:
+		e.append("the body was not written")
+	DirAccess.remove_absolute(path)
+	if VP.keep(path, PackedByteArray()) or VP.keep("user://no_such_folder/x", body):
+		e.append("an empty body or a bad path must not count as kept")
+	for p in ["res://src/core/voicepack.gd", "res://src/core/artpack.gd"]:
+		if FileAccess.get_file_as_string(p).contains(".download_file ="):
+			e.append("%s uses download_file" % p)
 	return e
 
 

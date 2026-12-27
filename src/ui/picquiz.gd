@@ -58,7 +58,7 @@ static var _exists: Dictionary = {}   # art name -> bool; a file check only (Fx.
 
 static func _art_exists(a: String) -> bool:
 	if not _exists.has(a):
-		_exists[a] = ResourceLoader.exists("res://assets/art/%s.webp" % a) or ResourceLoader.exists("res://assets/art/%s.png" % a)
+		_exists[a] = ArtPack.has(a)
 	return bool(_exists[a])
 
 

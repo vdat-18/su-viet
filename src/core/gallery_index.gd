@@ -3,7 +3,6 @@ extends RefCounted
 ## as an art file, with a caption taken from the episode's own text. Nothing here loads a texture.
 ## Item: {ep, ep_title, art, caption {vi,en}, unlocked, voice (path or "")}.
 
-const ART_DIR := "res://assets/art/"
 const VO_DIR := "res://assets/audio/vo/"
 const MAX_SENTENCES := 2
 const MAX_CHARS := 230
@@ -18,7 +17,7 @@ static func has_art(key: String) -> bool:
 	if key == "":
 		return false
 	if not _exists.has(key):
-		_exists[key] = ResourceLoader.exists(ART_DIR + key + ".webp") or ResourceLoader.exists(ART_DIR + key + ".png")
+		_exists[key] = ArtPack.has(key)
 	return _exists[key]
 
 

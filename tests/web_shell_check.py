@@ -108,10 +108,10 @@ with tempfile.TemporaryDirectory() as d:
     files = size_report.measure(p)
     check(files["index.wasm"]["gzip"] < 200 and files["index.pck"]["gzip"] is None, "size_report gzip measurement")
     check(size_report.check_budgets(files) == [], "size_report: small build must pass the budgets")
-    files["index.pck"]["raw"] = 46 * 1048576
+    files["index.pck"]["raw"] = 15 * 1048576
     files["index.html"]["raw"] = 21 * 1024
     check(len(size_report.check_budgets(files)) == 2, "size_report: budgets must catch a big pck and shell")
-    check(size_report.summary(files)["pck"] == 46 * 1048576, "size_report summary")
+    check(size_report.summary(files)["pck"] == 15 * 1048576, "size_report summary")
 
 # ---------- narration packs: size_report numbers and the split ----------
 with tempfile.TemporaryDirectory() as d:
@@ -119,9 +119,11 @@ with tempfile.TemporaryDirectory() as d:
     for n, size in (("index.wasm", 5000), ("index.pck", 3000), ("voice_ep01.pck", 700), ("voice_ep02.pck", 900)):
         (p / n).write_bytes(b"\0" * size)
     (p / "voice_manifest.json").write_bytes(b"{}")
+    (p / "art_ep02.0000abcd.pck").write_bytes(b"\0" * 800)
     sm = size_report.summary(size_report.measure(p))
     check(sm["first_visit"] == 8000, "first visit with a manifest = wasm + index.pck only (got %s)" % sm["first_visit"])
     check(sm["voice"] == 1600 and sm["voice_packs"] == 2 and sm["voice_pack_max"] == 900, "size_report voice pack numbers")
+    check(sm["art_packs"] == 1 and sm["art_pack_max"] == 800, "size_report picture pack numbers")
     (p / "voice_big.pck").write_bytes(b"\0" * (5 * 1048576))
     check(any("voice_big.pck" in b for b in size_report.check_budgets(size_report.measure(p))), "a 5 MiB voice pack must miss its budget")
     (p / "voice_big.pck").unlink()
@@ -150,6 +152,7 @@ if (play / "index.service.worker.js").exists():
               "worker FILES lacks core files")
         check(sorted(json.loads(big.group(1))) == ["index.pck", "index.wasm"],
               "worker BIG should hold exactly the core: index.wasm and index.pck (narration packs are lazy)")
+        check(any(n.startswith("art_") for n in listed), "worker FILES lacks the picture packs (tools/split_art.py)")
         check("/*" not in gen.split("'use strict'", 1)[1].split("const PREFIX", 1)[0], "worker marker left unfilled")
     mf = json.loads((play / "index.manifest.json").read_text(encoding="utf-8"))
     for k in ("name", "start_url", "display", "icons", "scope", "id", "lang", "theme_color"):

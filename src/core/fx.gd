@@ -42,6 +42,8 @@ func tex(name: String) -> Texture2D:
 		return hit
 	if _missing.has(name):
 		return null
+	if ArtPack.away(name):
+		return ArtPack.stand_in(name)  # web: becomes the picture when its pack arrives
 	var t: Texture2D = null
 	for ext in ["webp", "png"]:
 		var path := "res://assets/art/%s.%s" % [name, ext]
@@ -65,6 +67,8 @@ func tex_thumb(name: String, width: int) -> Texture2D:
 		_thumbs.erase(key)
 		_thumbs[key] = hit
 		return hit
+	if ArtPack.away(name):
+		return ArtPack.stand_in(name, width)
 	var cached := _tex.has(name)
 	var full: Texture2D = tex(name)
 	if full == null:
@@ -83,6 +87,16 @@ func tex_thumb(name: String, width: int) -> Texture2D:
 	if not cached:
 		_tex.erase(name)  # a thumbnail request must not leave the big original cached
 	return out
+
+
+## A stand-in that has become its picture (artpack.gd): kept like any other. `width` 0 = full size.
+func keep(name: String, width: int, t: Texture2D) -> void:
+	if width > 0:
+		_thumbs["%s@%d" % [name, width]] = t
+		_trim(_thumbs, THUMB_BUDGET)
+	else:
+		_tex[name] = t
+		_trim(_tex, _tex_budget())
 
 
 func _tex_budget() -> int:

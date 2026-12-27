@@ -52,7 +52,7 @@ func exhibit_ids() -> Array:
 	for ep in Data.episodes:
 		var art: Dictionary = ep.get("art", {})
 		var card := str(art.get("card", ""))
-		if card != "" and (ResourceLoader.exists("res://assets/art/%s.webp" % card) or ResourceLoader.exists("res://assets/art/%s.png" % card)):
+		if ArtPack.has(card):
 			out.append(str(ep["id"]))
 	return out
 

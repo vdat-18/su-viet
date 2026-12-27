@@ -6,8 +6,8 @@ Usage:  python tools/size_report.py [folder] [--json out.json] [--no-fail] [--al
   --json    also write {wasm, pck, voice, ...} sizes (bytes) for docs and for tests/web_shell_check.py
   --no-fail print budget misses as warnings and exit 0
   --all     also gzip the .pck files (slow, they hardly shrink; skipped by default)
-Budgets (audit r17): wasm gzip under 12 MiB, index.pck under 45 MiB, page shell (index.html) under 20 KiB,
-each narration pack voice_<episode>.pck under 4 MiB (they are fetched on demand, not on the first visit).
+Budgets (audit r17): wasm gzip under 12 MiB, index.pck under 14 MiB, page shell (index.html) under 20 KiB,
+each narration pack voice_<episode>.pck under 4 MiB, each picture pack art_<episode>.<hash>.pck under 2.5 MiB (they are fetched on demand, not on the first visit).
 Exit code 1 when a budget is missed.
 
   python tools/size_report.py --pck build/web/index.pck [...]  what is inside a .pck, by folder and by file
@@ -26,17 +26,23 @@ ROOT = Path(__file__).resolve().parent.parent
 MIB = 1048576
 BUDGETS = (  # (label, file name, which size, limit in bytes)
     ("index.wasm gzip", "index.wasm", "gzip", 12 * MIB),
-    ("index.pck", "index.pck", "raw", 45 * MIB),
+    ("index.pck", "index.pck", "raw", 14 * MIB),
     ("index.html (page shell)", "index.html", "raw", 20 * 1024),
 )
 
 
 VOICE_PACK_BUDGET = 4 * MIB
+ART_PACK_BUDGET = 5 * MIB // 2
 
 
 def is_voice_pack(name):
     """voice_<episode>.pck (per-episode narration), not the legacy single voice.pck."""
     return name.startswith("voice_") and name.endswith(".pck")
+
+
+def is_art_pack(name):
+    """art_<episode>.<hash>.pck (tools/split_art.py)."""
+    return name.startswith("art_") and name.endswith(".pck")
 
 
 def gzip_size(path):
@@ -67,11 +73,13 @@ def summary(files):
     def raw(n):
         return files.get(n, {}).get("raw", 0)
     packs = [v["raw"] for n, v in files.items() if is_voice_pack(n)]
+    art = [v["raw"] for n, v in files.items() if is_art_pack(n)]
     legacy = raw("voice.pck")
     has_manifest = "voice_manifest.json" in files
     # first visit: wasm + index.pck; the narration only if the game has no manifest and falls back to voice.pck
     first_voice = legacy if (legacy and not (has_manifest and packs)) else 0
     return {"voice_packs": len(packs), "voice_packs_total": sum(packs), "voice_pack_max": max(packs, default=0),
+            "art_packs": len(art), "art_packs_total": sum(art), "art_pack_max": max(art, default=0),
             "voice_legacy": legacy, "first_visit": raw("index.wasm") + raw("index.pck") + first_voice,
             "manifest": raw("voice_manifest.json"),
             "wasm": raw("index.wasm"), "wasm_gzip": files.get("index.wasm", {}).get("gzip") or 0,
@@ -90,6 +98,8 @@ def check_budgets(files):
     for n, v in files.items():
         if is_voice_pack(n) and v["raw"] > VOICE_PACK_BUDGET:
             bad.append("%s is %.1f MiB (budget %.1f MiB per narration pack)" % (n, v["raw"] / MIB, VOICE_PACK_BUDGET / MIB))
+        if is_art_pack(n) and v["raw"] > ART_PACK_BUDGET:
+            bad.append("%s is %.1f MiB (budget %.1f MiB per picture pack)" % (n, v["raw"] / MIB, ART_PACK_BUDGET / MIB))
     return bad
 
 
@@ -210,6 +220,9 @@ def main(argv):
     if s["voice_packs"]:
         print("  narration: %d packs fetched on demand, %s in all, largest %s" % (
             s["voice_packs"], fmt(s["voice_packs_total"]), fmt(s["voice_pack_max"])))
+    if s["art_packs"]:
+        print("  pictures: %d packs fetched on demand, %s in all, largest %s" % (
+            s["art_packs"], fmt(s["art_packs_total"]), fmt(s["art_pack_max"])))
     if jpath:
         Path(jpath).write_text(json.dumps(s, indent=1), encoding="utf-8")
     bad = check_budgets(files)

@@ -707,6 +707,8 @@ class Print extends Control:
 		var px := size.x * maxf(DisplayServer.window_get_size().y / 720.0, 1.0)
 		if px <= Thumbs.CARD_W * 1.3 or bool(Save.get_v("low_fx", false)):
 			tex = Thumbs.texture(pic, Thumbs.CARD_W)
+		elif ArtPack.away(pic):
+			tex = ArtPack.stand_in(pic)
 		elif ResourceLoader.exists("res://assets/art/%s.webp" % pic):
 			tex = load("res://assets/art/%s.webp" % pic)
 		if UI.ACCESS.reduce_motion():

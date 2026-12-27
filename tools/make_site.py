@@ -632,6 +632,8 @@ def write_sizes(play):
     (tests/web_shell_check.py). Written before write_pwa so the service worker lists it."""
     s = size_report.summary(size_report.measure(play))
     (play / "build_sizes.json").write_text(json.dumps(s, indent=1), encoding="utf-8", newline="\n")
+    print("  sizes: pictures %.1f MB in %d on-demand packs (largest %.1f MB)" % (
+        s["art_packs_total"] / 1e6, s["art_packs"], s["art_pack_max"] / 1e6))
     print("  sizes: wasm %.1f MB (gzip %.1f), index.pck %.1f MB, narration %.1f MB in %d on-demand packs (largest %.1f MB), "
           "first visit %.1f MB (1 MB = 10^6 bytes)" % (
               s["wasm"] / 1e6, s["wasm_gzip"] / 1e6, s["pck"] / 1e6, s["voice"] / 1e6, s["voice_packs"],
@@ -670,8 +672,8 @@ def write_pwa(play):
     for f in sorted(play.iterdir()):
         if f.is_file() and f.name != "index.service.worker.js":
             files[f.name] = hashlib.sha256(f.read_bytes()).hexdigest()[:16]
-    # core = wasm + index.pck, stored on the first visit; voice_*.pck / voice.pck are LAZY in the worker (see sw_template.js)
-    big = [n for n in files if n.endswith((".wasm", ".pck")) and not re.match(r"^voice[\w.-]*\.pck$", n)]
+    # core = wasm + index.pck, stored on the first visit; voice_*.pck / voice.pck / art_*.pck are LAZY in the worker (see sw_template.js)
+    big = [n for n in files if n.endswith((".wasm", ".pck")) and not re.match(r"^(voice|art)[\w.-]*\.pck$", n)]
     sw = (ROOT / "tools" / "sw_template.js").read_text(encoding="utf-8")
     version = hashlib.sha256((sw + json.dumps(files, sort_keys=True)).encode("utf-8")).hexdigest()[:16]
     for mark, value in (("/*FILES*/{}", json.dumps(files)), ("/*BIG*/[]", json.dumps(big)),

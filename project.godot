@@ -12,6 +12,7 @@ config/quit_on_go_back=false
 
 [autoload]
 
+ArtPack="*res://src/core/artpack.gd"
 Loc="*res://src/core/loc.gd"
 Data="*res://src/core/data.gd"
 Save="*res://src/core/save.gd"

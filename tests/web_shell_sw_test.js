@@ -6,7 +6,7 @@ const path = require('path');
 const assert = require('assert');
 
 const src0 = fs.readFileSync(path.join(__dirname, '..', 'tools', 'sw_template.js'), 'utf8');
-const FILES = { 'index.html': 'h1', 'index.offline.html': 'h2', 'x.js': 'h3', 'big.pck': 'h4', 'voice_manifest.json': 'h5', 'voice_ep01.pck': 'h6', 'voice.pck': 'h7' };
+const FILES = { 'index.html': 'h1', 'index.offline.html': 'h2', 'x.js': 'h3', 'big.pck': 'h4', 'voice_manifest.json': 'h5', 'voice_ep01.pck': 'h6', 'voice.pck': 'h7', 'art_ep02.0000abcd.pck': 'h8' };
 
 function makeEnv(failing) {
 	// failing: {name: number of failures left, Infinity = always}
@@ -100,6 +100,10 @@ async function run(listeners, type, extra) {
 	const ask = async (n) => { let r; const ev = { request: { url: 'http://t/' + n, method: 'GET', mode: 'cors' }, respondWith(p) { r = p; }, waitUntil(p) { ev.w = p; } }; e.listeners.fetch(ev); const res = await r; if (ev.w) { await ev.w; } return res; };
 	await ask('voice_ep01.pck');
 	assert.strictEqual(e.calls['voice_ep01.pck'], 1);
+	assert.strictEqual(e.calls['art_ep02.0000abcd.pck'], undefined, 'picture packs are not fetched ahead');
+	await ask('art_ep02.0000abcd.pck');
+	await ask('art_ep02.0000abcd.pck');
+	assert.strictEqual(e.calls['art_ep02.0000abcd.pck'], 1, 'a fetched picture pack is served from the cache');
 	await ask('voice_ep01.pck');
 	assert.strictEqual(e.calls['voice_ep01.pck'], 1, 'a played episode is served from the cache (offline play)');
 

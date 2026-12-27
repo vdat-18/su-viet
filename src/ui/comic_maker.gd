@@ -87,6 +87,7 @@ var _toast_serial := 0
 
 
 func _ready() -> void:
+	add_to_group("art_listeners")
 	Sfx.music("story")
 	var content := UI.page(self, Loc.t("cmk_title"), str(args.get("back", "explore")))
 	_body = VBoxContainer.new()
@@ -739,6 +740,11 @@ func open_preview() -> void:
 
 func back_to_edit() -> void:
 	_show_edit()
+
+
+## Web: a pack of pictures came (core/artpack.gd). The screen shows them by itself, the exported image is drawn anew.
+func art_ready(_code: String) -> void:
+	_img = null
 
 
 func _ensure() -> bool:

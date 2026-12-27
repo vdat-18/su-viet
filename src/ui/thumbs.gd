@@ -17,14 +17,11 @@ static var _tex := {}  # "name@width" -> Texture2D
 ## The picture at `need` px wide or more (less when the original is smaller). A new Image each time, so the caller may
 ## edit it. Null when there is no such picture.
 static func image(name: String, need: int) -> Image:
-	if not _read:
-		_read = true
-		if ResourceLoader.exists(FILE):
-			_pics = load(FILE).get_meta("pics", {})
-	if _pics.has(name):
-		var img := Image.new()
-		if img.load_webp_from_buffer(_pics[name]) == OK and img.get_width() >= need:
-			return img
+	var img := baked(name)
+	if img != null and img.get_width() >= need:
+		return img
+	if ArtPack.away(name):
+		return ArtPack.rough(name, need)
 	var path := "res://assets/art/%s.webp" % name
 	if not ResourceLoader.exists(path):
 		return null
@@ -33,6 +30,16 @@ static func image(name: String, need: int) -> Image:
 	if raw == null or raw.is_empty() or (raw.is_compressed() and raw.decompress() != OK):
 		return null
 	return shrink(raw, maxi(need, LARGE))
+
+
+## The copy in the file, a new Image each time; null when there is none.
+static func baked(name: String) -> Image:
+	if not _read:
+		_read = true
+		if ResourceLoader.exists(FILE):
+			_pics = load(FILE).get_meta("pics", {})
+	var img := Image.new()
+	return img if _pics.has(name) and img.load_webp_from_buffer(_pics[name]) == OK else null
 
 
 static func shrink(img: Image, width: int) -> Image:
@@ -46,6 +53,8 @@ static func texture(name: String, width: int) -> Texture2D:
 	var key := "%s@%d" % [name, width]
 	if _tex.has(key):
 		return _tex[key]
+	if ArtPack.away(name):
+		return ArtPack.stand_in(name, width)
 	var img := image(name, width)
 	if img == null:
 		return null

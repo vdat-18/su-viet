@@ -159,6 +159,8 @@ static func stamp_print(index: int, face := "") -> Control:
 
 ## The print the stamps of one shelf share; null when there is no such picture. Not cached: the stamps hold it.
 static func print_tex(art: String) -> Texture2D:
+	if ArtPack.away(art):
+		return ArtPack.stand_in(art, PRINT_PX)
 	var img := Thumbs.image(art, PRINT_PX)
 	return ImageTexture.create_from_image(Thumbs.shrink(img, PRINT_PX)) if img else null
 
