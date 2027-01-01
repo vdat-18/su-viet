@@ -67,7 +67,7 @@ static func spec(scene: Dictionary, kind: String, land: bool) -> Dictionary:
 		as_ = "fort"
 	return {"m": m.get_slice("/", 0), "v": int(m.get_slice("/", 1)) if m.contains("/") else -1, "boat": str(d.get("boat", "")), "ride": str(d.get("ride", "")),
 		"size": float(d.get("size", 1.0)), "tint": Color(str(d.get("tint", OURS if kind == "target" and m.begins_with("flag/") else "#ffffff"))), "as": as_,
-		"turn": float(d.get("turn", 0.0 if m.begins_with("drum_flag") else 180.0))}
+		"turn": float(d.get("turn", 0.0 if m.begins_with("drum_flag") else 180.0)), "worn": d.get("worn", [])}
 
 
 ## "model/variant" of a spec; a hero without a variant shows the weapon in his hand.
@@ -119,7 +119,7 @@ static func cast_keys(scene: Dictionary, run) -> Array[String]:
 		kinds.append("hero_ally")
 	for k in kinds:
 		var s := spec(scene, k, run.land)
-		for m: String in [key(s, run.weapon), s["boat"], s["ride"]]:
+		for m: String in [key(s, run.weapon), s["boat"], s["ride"]] + (s["worn"] as Array):
 			if m != "" and not out.has(m):
 				out.append(m)
 	return out

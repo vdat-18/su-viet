@@ -40,7 +40,7 @@ func setup(view) -> void:
 ## By mode.rule, not run.rule: "line" (1077) lives in run.gd itself. Short, endless and boss-only battles have no rule.
 static func connector(r):
 	var name := str(r.mode.get("rule", ""))
-	if name == "" and not r.land and r.tide_mode:   # no rule module: the scene file may name a connector for things of its own (ep17)
+	if name == "" and (r.tide_mode or r.land or r.target != null):   # no rule module: the scene file may name a connector for things of its own (ep17, ep23, ep27)
 		name = str(Scenes.of(str(r.ep.get("id", ""))).get("rule", ""))
 		return load(RULES + name + ".gd").new() if name != "" and ResourceLoader.exists(RULES + name + ".gd") else null
 	if name == "" or (r.rule == null and not (name == "line" and r.line_rule)):
