@@ -6,7 +6,7 @@ extends RefCounted
 const Kit := preload("res://src/view3d/rules_kit.gd")
 const Coords := preload("res://src/view3d/coords.gd")
 const PERSON := 2.45
-const NIGHT := Color("8590b4")
+const NIGHT := Color("9aa6ca")
 const AFTER := Color(1.26, 1.1, 0.88)   # past white: the change is slow and the battle ends a few seconds later
 const LOOKS := ["people_new/0", "people_new/1", "people_new/3"]
 
@@ -36,6 +36,7 @@ func step(v, run, delta: float, calm: bool) -> void:
 	v.land_.want_day = AFTER if _seen_boss and not is_instance_valid(run.boss) else NIGHT
 	if _seen_boss and not is_instance_valid(run.boss) and v.field.air.rain > 0.0:   # the rain stops, the embers glow
 		v.field.air.weather({"rain": maxf(0.0, v.field.air.rain - delta * 0.4), "embers": 0.5})
+	v.lamp(run.player.position, 8.0, 0.4)   # he is found at once in the dark, and the wind near him is seen
 	_hamlets(v, r, calm)
 	_groups(v, r, delta, calm)
 	_yard(v, run, r, calm)

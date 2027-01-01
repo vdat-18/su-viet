@@ -14,9 +14,10 @@
  },
  "as": {"light": "cloud", "archer": "cloud", "heavy": "cloud", "boss": "cloud"},
  "end": "calm",
- "ground": {"grass": "#7d9060", "grass2": "#687d52", "earth": "#a5805c", "road": "#b48f68", "day": "#8590b4", "mist": "#2b3650"},
+ "ground": {"grass": "#7d9060", "grass2": "#687d52", "earth": "#a5805c", "road": "#b48f68", "day": "#9aa6ca", "mist": "#2b3650"},
  "features": {"hut": "hut/0", "palisade": "wall/6"},
  "border": {"north": ["tree/1", "tree/0", "tree/1"], "south": ["reeds/1"], "every": 54},
+ "clear": [[0.4, 0.2, 9], [0.395, 0.3, 7.5]],
  "patches": [{"kind": "trodden", "at": [0.1, 0.5], "r": [17, 14]}],
  "props": [
   {"m": "hall/0", "at": [-0.035, 0.5], "turn": 90},
