@@ -248,6 +248,12 @@ Actions are made in `Fx._setup_input()` (not in project.godot) and rebound by `k
 - `unit`: a boat or a soldier
 - `zero_in`: stones thrown at a hero who stays in one place
 
+## `src/view3d`: the 3D picture of a battle (only with `args.view == "3d"`)
+Reads `run`, never changes it. Everything about it, for model makers too: `docs/ui/18-ban-3d.md`. Strings `v3_*` in `src/data/ui/view3d.json`, tests `tests/view3d_tests.gd`, pictures `tools/shot3d.sh`.
+- `view3d`, `coords`, `batch`, `labels`, `ground_canvas`, `fx3d`, `world/land`, `world/water`: the picture
+- `mesh_kit`, `figure_kit`, `models`, `models/*`: meshes built in code
+- `model_room` (route `model_room`), `dev_stage` (`--stage=`): for looking and measuring
+
 ## `src/game/rules`: one per episode
 
 - `ba_trieu` (ep05): forest guerrilla, morale, elephant charge

@@ -127,6 +127,11 @@ func test_models(errs: Array) -> void:
 				errs.append("%s/%d is %d surfaces, one is allowed" % [id, v, m.get_surface_count()])
 			if n > file.TRIS:
 				errs.append("%s/%d has %d triangles, budget %d" % [id, v, n, file.TRIS])
+			if id != "drum_flag" or v == 0:   # its banners have a size of their own
+				var full: Vector3 = file.SIZE_FLAG if id == "big_ship" and v == 1 else file.SIZE
+				var got := m.get_aabb().size
+				if got.z > full.z * 1.3:   # only the length: SIZE leaves out oars, weapons and the crew
+					errs.append("%s/%d is %.1f m long, SIZE says %.1f" % [id, v, got.z, full.z])
 			if m != Models.mesh(id, v):
 				errs.append("%s/%d is not cached" % [id, v])
 	print("      all models: %d triangles in %.0f ms" % [sum, (Time.get_ticks_usec() - t0) / 1000.0])
