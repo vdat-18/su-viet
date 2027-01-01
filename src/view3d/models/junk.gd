@@ -17,7 +17,7 @@ const TEAL := Color("1f7a6d")
 const WOOD := Color("7d5630")
 const DARK := Color("3b2416")
 const MAT := Color("c7963f")
-const LOOK := {"skin": Color("d9a873"), "coat": TEAL, "legs": Color("2c2a2a"), "hem": 0.42, "sash": Color("c8922a"), "hat": "helmet", "hat_tone": Color("6a6763"), "tuft": Color("b8321f"), "held": "spear"}
+const LOOK := {"skin": Color("d9a873"), "coat": Color("2f6591"), "legs": Color("2c2a2a"), "hem": 0.38, "sash": Color("c9892f"), "hat": "fur", "hat_tone": Color("7d5232"), "held": "spear"}
 
 
 static func build(k: MeshKit, variant := 0) -> void:

@@ -17,12 +17,12 @@ static func build(k: MeshKit, variant := 0) -> void:
 		var a := i * 2.4 + variant
 		var r := sqrt((i + 0.4) / many)
 		var out := Vector3(cos(a), 0, sin(a))
-		var foot: Vector3 = out * r * [0.7, 0.9, 0.85][variant] + Vector3(0, -0.4, 0)
+		var foot: Vector3 = out * r * [0.95, 1.05, 0.95][variant] + Vector3(0, -0.4, 0)
 		var h: float = [2.5, 1.9, 1.15][variant] * (1.0 - 0.22 * r + 0.14 * sin(i * 1.7))
-		var tip: Vector3 = out * r * [1.15, 1.35, 1.45][variant] + Vector3(0, h, 0)
+		var tip: Vector3 = out * r * [1.45, 1.5, 1.55][variant] + Vector3(0, h, 0)
 		k.tone = tones[i % 3]
-		Nature.blade(k, foot, tip, [0.34, 0.36, 0.3][variant], 0.13 * h)
+		Nature.blade(k, foot, tip, [0.46, 0.44, 0.38][variant], 0.13 * h)
 		if variant == 0 and i % 3 == 0:
 			k.tone = Color("f1e4bc")
-			Nature.spindle(k, tip + Vector3(0, -0.5, 0) - out * 0.06, tip + Vector3(0, 0.75, 0) + out * 0.3, 0.36, 0.13 * h)
+			Nature.spindle(k, tip + Vector3(0, -0.5, 0) - out * 0.06, tip + Vector3(0, 0.75, 0) + out * 0.3, 0.46, 0.13 * h)
 	k.part(MeshKit.P_BODY)

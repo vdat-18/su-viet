@@ -1,7 +1,7 @@
 extends RefCounted
 ## Bamboo rafts of the Song crossing the Nhu Nguyet, 1077 (docs/research/3d-trung-dai.md, ep15).
 ## Sure: they crossed on rafts, many men to each. Inferred: lashed bamboo, the mat screen, coats of iron plates on lacing.
-## Invented: the colour of their coats (b83a2e, the colour of this battle), the parasol. No writing, no cannon.
+## Invented: the colour of their coats (a8402c, as soldier_song.gd), the parasol. No writing, no cannon.
 ## The commander (general.gd) stands on BOSS_AT of variant 3.
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Ship := preload("res://src/view3d/ship_kit.gd")
@@ -12,8 +12,8 @@ const TRIS := 1800    # with its men
 const VARIANTS := 4   # 0 = spears, 1 = crossbows behind a screen, 2 = large, six men in armour, 3 = the commander's
 const BOSS_AT := Vector3(0.0, 1.35, 1.9)
 const BAMBOO := [Color("a8a04a"), Color("bdb25c"), Color("8f8c40")]
-const RED := Color("b83a2e")
-const LIGHT := {"skin": Color("dcae80"), "coat": RED, "legs": Color("3a2c26"), "hem": 0.5, "sash": Color("2a1c1c"), "hat": "cap", "hat_tone": Color("2a1c1c"), "held": "spear"}
+const RED := Color("a8402c")
+const LIGHT := {"skin": Color("dcae80"), "coat": RED, "legs": Color("3a2c26"), "hem": 0.5, "sash": Color("2a1c1c"), "hat": "felt", "hat_tone": Color("efe0bd"), "held": "spear"}
 const HEAVY := {"skin": Color("dcae80"), "coat": RED, "plates": Color("8f8a7d"), "legs": Color("3a2c26"), "hem": 0.42, "sleeve": Color("77736a"), "hat": "helmet", "hat_tone": Color("a29d90"), "tuft": Color("d8452c"), "held": "spear"}
 
 
@@ -65,7 +65,7 @@ static func _with(look: Dictionary, more: Dictionary) -> Dictionary:
 
 
 static func _poler(k: MeshKit, at: Vector3) -> void:
-	Nature.crew(k, [[at.x, at.y, at.z, 0, _with(LIGHT, {"coat": Color("8a5a3c"), "held": "pole"})]], 1.35)
+	Nature.crew(k, [[at.x, at.y, at.z, 0, _with(LIGHT, {"coat": Color("8a5a3c"), "hat": "band", "hat_tone": Color("2a1c1c"), "held": "pole"})]], 1.35)
 
 
 ## Bamboo lashed to cross poles, uneven at the ends; every stem in two lengths that part at z = 0.

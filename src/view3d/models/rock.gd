@@ -17,26 +17,44 @@ static func build(k: MeshKit, variant := 0) -> void:
 	match variant:
 		0:
 			k.tone = Color("a9a392")
-			Nature.boulder(k, Vector3.ZERO, PackedVector2Array([Vector2(R, -0.3), Vector2(2.75, 1.5), Vector2(1.5, 2.9)]), 7, 0.4)
+			_rough(k, Vector3.ZERO, [[2.95, -0.3], [2.75, 1.25], [1.7, 2.75]], 7, 0.4)
 			k.tone = MOSS
-			Nature.boulder(k, Vector3(-0.2, 0, -0.15), PackedVector2Array([Vector2(1.95, 2.5), Vector2(0.95, 3.2)]), 5, 1.1)
+			_rough(k, Vector3(-0.25, 0, -0.25), [[1.75, 2.45], [1.0, 3.05]], 5, 1.0)
 		1:
 			k.tone = Color("9c9788")
-			Nature.boulder(k, Vector3(-0.3, 0, -0.2), PackedVector2Array([Vector2(2.65, -0.3), Vector2(2.3, 2.2), Vector2(0.95, 4.3)]), 6, 2.2, Vector3(0.12, 0, 0.0))
+			_rough(k, Vector3(-0.35, 0, -0.3), [[2.6, -0.3], [2.1, 2.3], [1.0, 4.2]], 6, 2.2, Vector3(0.14, 0, 0.0))
 			k.tone = Color("b9b3a3")
-			Nature.boulder(k, Vector3(1.55, 0, 1.3), PackedVector2Array([Vector2(0.95, -0.2), Vector2(0.55, 1.1)]), 5, 0.8)
+			_rough(k, Vector3(1.5, 0, 1.45), [[0.95, -0.2], [0.6, 1.2]], 5, 0.8)
 		2:
 			k.tone = Color("b0aa99")
-			Nature.boulder(k, Vector3(-0.75, 0, -0.35), PackedVector2Array([Vector2(2.2, -0.3), Vector2(2.0, 1.7), Vector2(1.0, 2.6)]), 6, 3.3)
+			_rough(k, Vector3(-0.8, 0, -0.5), [[2.15, -0.3], [1.9, 1.9], [0.9, 2.9]], 6, 3.3)
 			k.tone = Color("958f80")
-			Nature.boulder(k, Vector3(1.35, 0, 0.9), PackedVector2Array([Vector2(1.35, -0.3), Vector2(0.8, 1.45)]), 6, 1.5)
+			_rough(k, Vector3(1.25, 0, 1.15), [[1.3, -0.3], [0.85, 1.5]], 6, 1.5, Vector3(0.15, 0, 0))
 		3:
 			k.tone = Color("dcb25c")
-			Nature.boulder(k, Vector3.ZERO, PackedVector2Array([Vector2(2.7, 0.0), Vector2(R, 1.3), Vector2(1.9, 3.0), Vector2(0.35, 3.9)]), 6, 0.7)
+			k.lathe(PackedVector2Array([Vector2(2.55, 0.0), Vector2(R, 1.35), Vector2(0.45, 4.1)]), 8)
 			k.tone = Color("7a5230")
-			k.beam(Vector3(0, 3.5, 0), Vector3(0.05, 4.9, 0), 0.18, 0.18)
+			k.beam(Vector3(0, 3.7, 0), Vector3(0.05, 5.1, 0), 0.2, 0.2)
 		4:
 			_cliff(k)
+
+
+## Broken, not round: corners and hollows in turn, the top cut off at a slant. `rings` = [radius, height] from below.
+static func _rough(k: MeshKit, at: Vector3, rings: Array, sides: int, salt: float, lean := Vector3.ZERO) -> void:
+	var ribs := []
+	for j in rings.size():
+		var ring := PackedVector3Array()
+		var r: float = rings[j][0]
+		var y: float = rings[j][1]
+		for i in sides:
+			var a := TAU * (i + 0.22 * sin(i * 3.7 + salt)) / sides + salt + 0.12 * j
+			var w := r * (0.9 + 0.1 * sin(i * 2.6 + salt * 2.0 + j * 1.4))
+			var p := Vector3(cos(a) * w, y, sin(a) * w)
+			if j > 0:
+				p.y += r * (0.20 * sin(a - salt) + 0.10 * sin(i * 2.1 + j))
+			ring.append(at + lean * y + p)
+		ribs.append(ring)
+	k.loft(ribs)
 
 
 static func _cliff(k: MeshKit) -> void:

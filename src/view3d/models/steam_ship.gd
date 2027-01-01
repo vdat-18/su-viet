@@ -17,7 +17,7 @@ const BAND := Color("efe7d2")
 const WOOD := Color("a9743a")
 const SPAR := Color("c08a4a")
 const CANVAS := Color("f0e6cc")
-const SAILOR := {"skin": Color("dcae80"), "coat": Color("2a3350"), "legs": Color("e8e0cc"), "hat": "cone", "hat_tone": Color("d9b15a")}
+const SAILOR := {"skin": Color("dcae80"), "coat": Color("2a3350"), "legs": Color("e8e0cc"), "hat": "boater", "hat_tone": Color("d9b15a")}
 
 
 static func build(k: MeshKit, variant := 0) -> void:
@@ -54,8 +54,9 @@ static func _hull(k: MeshKit, s: Ship, f: bool) -> void:
 	for z: float in ports:
 		for d: float in [-1.0, 1.0]:
 			s.patch(Color("17161a"), s.side(z - 0.27, 0.665, d), s.side(z + 0.27, 0.665, d), s.side(z + 0.27, 0.835, d), s.side(z - 0.27, 0.835, d), Vector3(d, 0, 0), 0.07)
-	s.planks(-6.6, -0.05, 0.5, Color("c99a5b"), Color("dcb478"))
-	s.planks(0.05, 7.6, 0.5, Color("c99a5b"), Color("dcb478"))
+	Nature.floor_(s, -6.9, 7.7, Color("bd9056"))
+	s.planks(-6.6, -0.05, 0.5, Color("cfa468"), Color("dcb478"))
+	s.planks(0.05, 7.6, 0.5, Color("cfa468"), Color("dcb478"))
 	for x: float in [-0.95, -0.25, 0.45]:   # windows of the captain's cabin, a gilded beam under them
 		s.patch(Color("e8c46a"), Vector3(x, 2.45, 7.9), Vector3(x + 0.5, 2.45, 7.9), Vector3(x + 0.5, 2.95, 7.9), Vector3(x, 2.95, 7.9), Vector3.BACK, 0.05)
 	s.patch(Color("c8922a"), Vector3(-1.2, 2.15, 7.9), Vector3(1.2, 2.15, 7.9), Vector3(1.2, 2.3, 7.9), Vector3(-1.2, 2.3, 7.9), Vector3.BACK, 0.05)

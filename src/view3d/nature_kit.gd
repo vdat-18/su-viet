@@ -16,8 +16,8 @@ const CREW := 1.45   # people are drawn larger than life on boats
 # ---------------------------------------------------------------- people
 
 ## look, all optional: {skin, coat, legs: Color, hem: 0.62, plates: Color (armour over the chest), sash: Color, sleeve: Color,
-##   hat: "band" | "helmet" | "cap" | "cone" | "flat" | "kepi" | "bare", hat_tone, tuft: Color,
-##   held: "spear" | "bow" | "crossbow" | "musket" | "oar" | "drum" | "none" (rows), shield: Color}
+##   hat: "band" | "helmet" | "cap" | "four" | "felt" | "fur" | "cone" | "leaf" | "kepi" | "boater" | "bare", hat_tone, tuft: Color,
+##   held: "spear" | "bow" | "crossbow" | "musket" | "pole" | "oar" | "none" (rows), shield: Color}
 static func man(k: MeshKit, look: Dictionary) -> void:
 	var skin: Color = look.get("skin", Color("cf9257"))
 	var coat: Color = look.get("coat", skin)
@@ -76,9 +76,21 @@ static func _hat(k: MeshKit, kind: String, tone: Color, tuft: Variant) -> void:
 			k.lathe(PackedVector2Array([Vector2(0.34, 1.76), Vector2(0.28, 2.08)]), 6)
 			k.tone = INK
 			k.box(Vector3(0.42, 0.05, 0.2), Vector3(0, 1.79, -0.36))
+		"felt":     # a round hat with a narrow brim
+			k.lathe(PackedVector2Array([Vector2(0.5, 1.76), Vector2(0.47, 1.84)]), 7)
+			k.lathe(PackedVector2Array([Vector2(0.33, 1.82), Vector2(0.22, 2.1)]), 6)
+		"fur":      # a round iron or felt cap in a brim of fur
+			k.lathe(PackedVector2Array([Vector2(0.42, 1.7), Vector2(0.42, 1.88)]), 6)
+			k.tone = Color("3c4650")
+			k.lathe(PackedVector2Array([Vector2(0.32, 1.86), Vector2(0.06, 2.22)]), 6)
+		"boater":   # a sailor's straw hat: flat brim, low flat crown, black band
+			k.lathe(PackedVector2Array([Vector2(0.52, 1.78), Vector2(0.52, 1.84)]), 7)
+			k.lathe(PackedVector2Array([Vector2(0.32, 1.84), Vector2(0.3, 2.06)]), 5)
+			k.tone = INK
+			k.lathe(PackedVector2Array([Vector2(0.36, 1.83), Vector2(0.355, 1.93)]), 5)
 		_:          # short hair
 			k.tone = INK
-			k.lathe(PackedVector2Array([Vector2(0.33, 1.72), Vector2(0.3, 1.94), Vector2(0.16, 2.04)]), 6)
+			k.lathe(PackedVector2Array([Vector2(0.32, 1.74), Vector2(0.29, 1.9), Vector2(0.15, 1.98)]), 6)
 	if tuft is Color:
 		k.tone = tuft
 		k.lathe(PackedVector2Array([Vector2(0.13, 2.1), Vector2(0.04, 2.42)]), 4)
@@ -146,6 +158,25 @@ static func oar(k: MeshKit, lock: Vector3, s: float, long: float, phase := 0.0) 
 
 
 # ---------------------------------------------------------------- ships
+
+## One colour over the whole deck, so that the planks do not lie on the black of the hull.
+static func floor_(s: Ship, z0: float, z1: float, tone: Color) -> void:
+	for a: Array in s.pieces(z0, z1):
+		var p := s.rib(a[0])
+		var q := s.rib(a[1])
+		s.patch(tone, Vector3(-p[1] + 0.12, p[2] - s.deck, a[0]), Vector3(p[1] - 0.12, p[2] - s.deck, a[0]), Vector3(q[1] - 0.12, q[2] - s.deck, a[1]), Vector3(-q[1] + 0.12, q[2] - s.deck, a[1]), Vector3.UP, 0.01)
+
+
+## A flat fin from `at` towards `to`, narrow at the root, `w` wide and cut slantwise at the end.
+static func fin(k: MeshKit, at: Vector3, to: Vector3, w: float, thick := 0.14) -> void:
+	var d := (to - at).normalized()
+	var up := Vector3.RIGHT.cross(d).normalized()
+	var x := Vector3.RIGHT * thick * 0.5
+	var ribs := []
+	for q: Array in [[at, 0.25, 0.25], [at.lerp(to, 0.6), 0.42, 0.42], [to, 0.5, 0.12]]:
+		var c: Vector3 = q[0]
+		ribs.append(PackedVector3Array([c - x - up * w * q[2], c + x - up * w * q[2], c + x + up * w * q[1], c - x + up * w * q[1]]))
+	k.loft(ribs)
 
 ## A pennant on a pole: `wide` along +Z, `tall` down.
 static func pennant(k: MeshKit, at: Vector3, h: float, tone: Color, wide: float, tall: float, phase := 0.0) -> void:

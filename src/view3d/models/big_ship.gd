@@ -11,7 +11,8 @@ const Drum := preload("res://src/view3d/models/drum_flag.gd")
 const SIZE := Vector3(5.2, 11.5, 15.5)
 const SIZE_FLAG := Vector3(7.0, 15.0, 22.0)
 const TRIS := 9000   # with its crew
-const VARIANTS := 2     # 0 = war ship, 1 = flagship
+const VARIANTS := 6     # 0 = war ship, 1 = flagship; the same pair for 2-3 Liang (ep06), 4-5 Song (ep13): their colours and men.
+                        # Inferred: the hull, four centuries early for Liang; no picture of theirs was found.
 const CREW := 1.45
 const BOSS_AT := Vector3(0.0, 5.0, 4.9)   # flagship: where the commander (boss.gd) stands
 const ST := [[-7.6, 1.95, 2.6, 1.6, 0.9], [-6.0, 2.3, 2.15, 1.85, -0.3], [-3.0, 2.4, 1.85, 2.0, -0.8], [0.0, 2.45, 1.8, 2.05, -0.9],
@@ -20,16 +21,45 @@ const ST := [[-7.6, 1.95, 2.6, 1.6, 0.9], [-6.0, 2.3, 2.15, 1.85, -0.3], [-3.0, 
 const WOOD := Color("6b4524")
 const DARK := Color("3b2416")
 const PALE := Color("a9743a")
-const RED := Color("8e1f17")
-const GOLD := Color("d9a12b")
-const BRIGHT := Color("b8321f")
+static var RED := Color("8e1f17")
+static var GOLD := Color("d9a12b")
+static var BRIGHT := Color("b8321f")
 const STRAW := Color("e6d2a5")
 const WEAVE := Color("cfae72")
 const ROPE := Color("c9ae7c")
+static var TRIM := Color("c8922a")     # thin gold lines
+static var TRIM_DARK := Color("a8761a")
+static var ROOM := Color("a3281a")
+## What build() puts into the six above: 938, Liang (indigo and bronze), Song (bare wood, brick red, cream).
+const ERAS := [[Color("8e1f17"), Color("d9a12b"), Color("b8321f"), Color("c8922a"), Color("a8761a"), Color("a3281a")],
+	[Color("3d5573"), Color("c0904a"), Color("2d5aa0"), Color("b98a52"), Color("8a6238"), Color("5b7389")],
+	[Color("8a5430"), Color("e6d2a5"), Color("b83a2e"), Color("dcc08a"), Color("b98a52"), Color("9a5a34")]]
 
 
-static func build(k: MeshKit, variant := 0) -> void:
-	var f := variant == 1
+static func build(k: MeshKit, kind := 0) -> void:
+	_dye(ERAS[kind / 2])
+	_ship(k, kind % 2 == 1, kind / 2)
+	_dye(ERAS[0])
+
+
+static func _dye(c: Array) -> void:
+	RED = c[0]
+	GOLD = c[1]
+	BRIGHT = c[2]
+	TRIM = c[3]
+	TRIM_DARK = c[4]
+	ROOM = c[5]
+
+
+## The crew's places, filled with the soldiers of that army.
+static func _man(era: int, which: int) -> Callable:
+	match era:
+		1: return (load("res://src/view3d/models/soldier_north.gd") as GDScript).build.bind([9, 9, 10, 11][which])
+		2: return (load("res://src/view3d/models/soldier_song.gd") as GDScript).build.bind([0, 0, 1, 2][which])
+	return Soldier.build.bind(which)
+
+
+static func _ship(k: MeshKit, f: bool, era: int) -> void:
 	var was := k.xf
 	if f:
 		k.xf = was * Transform3D(Basis.from_scale(Vector3(1.3, 1.2, 1.42)), Vector3.ZERO)
@@ -49,14 +79,14 @@ static func build(k: MeshKit, variant := 0) -> void:
 	var up := 1.2 if f else 1.0
 	var far := 1.42 if f else 1.0
 	for p: Array in [[-1.0, 1.35, -5.4, 2, 0], [1.1, 1.35, -5.0, 2, 7], [-1.45, 1.3, -3.2, 1, 1], [1.45, 1.3, -3.2, 3, 6]]:
-		k.place(Soldier.build.bind(int(p[3])), Vector3(p[0] * (1.3 if f else 1.0), p[1] * up, p[2] * far), CREW, int(p[4]), 0.13 * int(p[4]))
+		k.place(_man(era, int(p[3])), Vector3(p[0] * (1.3 if f else 1.0), p[1] * up, p[2] * far), CREW, int(p[4]), 0.13 * int(p[4]))
 	if f:
 		k.place(Drum.build.bind(0), Vector3(0, 2.6, -9.2), 1.25)
 		for d: float in [-1.0, 1.0]:
-			k.place(Soldier.build.bind(1), Vector3(2.2 * d, 1.6, 1.2), CREW, 2 if d < 0.0 else 6, 0.3)
+			k.place(_man(era, 1), Vector3(2.2 * d, 1.6, 1.2), CREW, 2 if d < 0.0 else 6, 0.3)
 	else:
-		k.place(Soldier.build.bind(2), Vector3(-0.75, 3.02, 1.0), CREW, 1, 0.5)
-		k.place(Officer.build.bind(0), Vector3(0.7, 3.02, 2.1), CREW)
+		k.place(_man(era, 2), Vector3(-0.75, 3.02, 1.0), CREW, 1, 0.5)
+		k.place(Officer.build.bind(0) if era == 0 else _man(era, 3), Vector3(0.7, 3.02, 2.1), CREW)
 
 
 static func _hull(k: MeshKit, s: Ship, f: bool) -> void:
@@ -81,7 +111,7 @@ static func _hull(k: MeshKit, s: Ship, f: bool) -> void:
 		var n: float = e[1]
 		k.tone = RED if not f else BRIGHT
 		k.box(Vector3(e[2] * 2.0 + 0.25, 1.15, 0.24), Vector3(0, e[3] + 0.1, z + 0.05 * n))
-		k.tone = GOLD if f else Color("a8761a")
+		k.tone = GOLD if f else TRIM_DARK
 		k.box(Vector3(e[2] * 2.0 + 0.5, 0.2, 0.34), Vector3(0, e[3] + 0.75, z + 0.05 * n))
 		for i in 2:
 			var y: float = lerpf(e[5], e[3], 0.22 + 0.3 * i)
@@ -94,7 +124,7 @@ static func _hull(k: MeshKit, s: Ship, f: bool) -> void:
 static func _wall(k: MeshKit, s: Ship, f: bool) -> void:
 	k.tone = BRIGHT if f else RED
 	s.rail(-6.6, 6.5, 0.2, 0.72, 0.36)
-	k.tone = GOLD if f else Color("a8761a")
+	k.tone = GOLD if f else TRIM_DARK
 	var i := 0
 	for z: float in [-5.8, -4.1, -2.4, -0.8, 0.8, 2.4, 4.1, 5.7]:
 		for d: float in [-1.0, 1.0]:
@@ -104,7 +134,7 @@ static func _wall(k: MeshKit, s: Ship, f: bool) -> void:
 			var a := s.gun(z - 0.5, d, 1.43)
 			var b := s.gun(z + 0.5, d, 1.43)
 			var w := Vector3(0.18, 0, 0)
-			s.patch(GOLD if f else Color("c8922a"), a - w, a + w, b + w, b - w, Vector3.UP, 0.02)
+			s.patch(GOLD if f else TRIM, a - w, a + w, b + w, b - w, Vector3.UP, 0.02)
 			if i % 2 == 1:
 				s.shield(s.gun(z, d, 0.66, -0.07), Vector3(d, 0.1, 0), 0.58, GOLD if (i % 4 == 1) != f else STRAW, RED if not f else DARK)
 			else:
@@ -114,7 +144,7 @@ static func _wall(k: MeshKit, s: Ship, f: bool) -> void:
 	# a pale line along the foot of the wall
 	for a: Array in s.pieces(-6.6, 6.5):
 		for d: float in [-1.0, 1.0]:
-			s.patch(GOLD if f else Color("c8922a"), s.gun(a[0], d, 0.02, -0.055), s.gun(a[1], d, 0.02, -0.055), s.gun(a[1], d, 0.13, -0.055), s.gun(a[0], d, 0.13, -0.055), Vector3(d, 0, 0), 0.02)
+			s.patch(GOLD if f else TRIM, s.gun(a[0], d, 0.02, -0.055), s.gun(a[1], d, 0.02, -0.055), s.gun(a[1], d, 0.13, -0.055), s.gun(a[0], d, 0.13, -0.055), Vector3(d, 0, 0), 0.02)
 	s.flush()
 
 
@@ -130,7 +160,7 @@ static func _castle(k: MeshKit, s: Ship) -> void:
 		k.box(Vector3(0.16, 0.5, 3.3), Vector3(1.5 * d, 3.2, 1.75))
 		for i in 3:
 			k.box(Vector3(0.18, 0.36, 0.55), Vector3(1.5 * d, 3.6, 0.45 + 1.25 * i))
-			s.patch(Color("c8922a"), Vector3(1.5 * d - 0.09, 3.78, 0.17 + 1.25 * i), Vector3(1.5 * d + 0.09, 3.78, 0.17 + 1.25 * i), Vector3(1.5 * d + 0.09, 3.78, 0.73 + 1.25 * i), Vector3(1.5 * d - 0.09, 3.78, 0.73 + 1.25 * i), Vector3.UP, 0.02)
+			s.patch(TRIM, Vector3(1.5 * d - 0.09, 3.78, 0.17 + 1.25 * i), Vector3(1.5 * d + 0.09, 3.78, 0.17 + 1.25 * i), Vector3(1.5 * d + 0.09, 3.78, 0.73 + 1.25 * i), Vector3(1.5 * d - 0.09, 3.78, 0.73 + 1.25 * i), Vector3.UP, 0.02)
 	for d: float in [-1.0, 1.0]:   # doors and posts under the deck
 		for i in 3:
 			s.patch(Color("2b1d14"), Vector3(1.55 * d, 1.4, 0.35 + 1.05 * i), Vector3(1.55 * d, 1.4, 1.0 + 1.05 * i), Vector3(1.55 * d, 2.6, 1.0 + 1.05 * i), Vector3(1.55 * d, 2.6, 0.35 + 1.05 * i), Vector3(d, 0, 0))
@@ -149,7 +179,7 @@ static func _castle(k: MeshKit, s: Ship) -> void:
 	k.tone = BRIGHT   # ridge and eaves
 	k.beam(Vector3(0, 4.42, 3.62), Vector3(0, 4.42, 6.83), 0.26, 0.16)
 	for d: float in [-1.0, 1.0]:
-		s.patch(Color("c8922a"), Vector3(1.96 * d, 3.6, 3.7), Vector3(1.96 * d, 3.6, 6.75), Vector3(1.9 * d, 3.8, 6.75), Vector3(1.9 * d, 3.8, 3.7), Vector3(d, 0.3, 0))
+		s.patch(TRIM, Vector3(1.96 * d, 3.6, 3.7), Vector3(1.96 * d, 3.6, 6.75), Vector3(1.9 * d, 3.8, 6.75), Vector3(1.9 * d, 3.8, 3.7), Vector3(d, 0.3, 0))
 	s.flush()
 	_pennon(k, Vector3(-1.6, 3.2, 7.2), 4.2, BRIGHT, GOLD, 0.0)
 	_pennon(k, Vector3(1.6, 3.2, 7.2), 4.2, BRIGHT, GOLD, 0.4)
@@ -179,7 +209,7 @@ static func _tower(k: MeshKit) -> void:
 		k.tone = GOLD
 		for i in 4:
 			k.box(Vector3(0.24, 0.4, 0.7), Vector3(2.6 * d, 5.65, 2.9 + 1.3 * i))
-	k.tone = Color("a3281a")   # the upper room
+	k.tone = ROOM   # the upper room
 	k.box(Vector3(3.6, 2.1, 2.4), Vector3(0, 6.0, 8.3))
 	for d: float in [-1.0, 1.0]:
 		s.patch(Color("2b1d14"), Vector3(1.8 * d, 5.9, 7.7), Vector3(1.8 * d, 5.9, 8.9), Vector3(1.8 * d, 6.6, 8.9), Vector3(1.8 * d, 6.6, 7.7), Vector3(d, 0, 0), 0.03)

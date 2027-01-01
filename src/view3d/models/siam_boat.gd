@@ -67,9 +67,9 @@ static func _paint(s: Ship, z0: float, z1: float) -> void:
 ## Two lobes, one up and one back: what the boats are known by.
 static func _tail(k: MeshKit, at: Vector3, size: float) -> void:
 	k.tone = RED
-	k.beam(at - Vector3(0, 0.5, 0.3) * size, at + Vector3(0, 1.5, 0.75) * size, 0.16 * size, 0.62 * size, Vector3.RIGHT)
+	Nature.fin(k, at - Vector3(0, 0.5, 0.3) * size, at + Vector3(0, 1.75, 0.85) * size, 0.95 * size)
 	k.tone = GOLD
-	k.beam(at - Vector3(0, 0.3, 0.3) * size, at + Vector3(0, 0.35, 1.25) * size, 0.14 * size, 0.5 * size, Vector3.RIGHT)
+	Nature.fin(k, at - Vector3(0, 0.35, 0.3) * size, at + Vector3(0, 0.3, 1.5) * size, -0.8 * size, 0.18)
 
 
 ## A bronze gun on a block, its mouth over the bow.

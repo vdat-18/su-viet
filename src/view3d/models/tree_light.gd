@@ -20,7 +20,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 			k.tone = Color("47703a")
 			Nature.boulder(k, Vector3(0, 2.8, 0), PackedVector2Array([Vector2(2.4, 0), Vector2(2.3, 1.6), Vector2(1.1, 3.0)]), 7, 0.3)
 			k.tone = Color("7f9a48")
-			Nature.boulder(k, Vector3(-0.35, 2.8, 0.25), PackedVector2Array([Vector2(1.55, 2.4), Vector2(0.7, 3.5)]), 5, 1.3)
+			Nature.boulder(k, Vector3(-0.35, 2.8, 0.25), PackedVector2Array([Vector2(1.6, 2.35), Vector2(0.85, 3.2)]), 5, 1.3)
 			k.tone = Color("587f3c")
 			Nature.boulder(k, Vector3(1.35, 2.5, 1.0), PackedVector2Array([Vector2(1.25, 0), Vector2(0.75, 1.7)]), 5, 2.0)
 		1:
@@ -30,10 +30,13 @@ static func build(k: MeshKit, variant := 0) -> void:
 				var out := Vector3(cos(a), 0, sin(a))
 				var tall := 6.6 - 0.4 * i
 				var top := out * (1.0 + 0.12 * i) + Vector3(0, tall, 0)
-				k.tone = Color("b0a552") if i % 2 == 0 else Color("8c9440")
-				Nature.blade(k, out * 0.45, top, 0.42, 0.0)
-				k.tone = [Color("7fa048"), Color("5d8439"), Color("93ad55")][i % 3]
-				Nature.spindle(k, top + out * 1.5 - Vector3(0, 1.6, 0), top - out * 0.8 - Vector3(0, 0.5, 0) + Vector3(0, 0.9, 0), 1.9, 0.0, 0.5)
+				k.tone = Color("c2b45c") if i % 2 == 0 else Color("94984a")
+				Nature.blade(k, out * 0.45, top + Vector3(0, 0.3, 0), 0.5, 0.0)
+				k.tone = [Color("7fa048"), Color("527a36"), Color("93ad55")][i % 3]   # one long plume of leaves, hanging out at its tip
+				Nature.spindle(k, out * 0.75 + Vector3(0, tall * 0.42, 0), top + out * 0.9 + Vector3(0, 0.25, 0), 1.5, 0.0, 0.62)
+				if i < 3:
+					k.tone = Color("a5ba62")
+					Nature.spindle(k, top + Vector3(0, 0.5, 0), top + out * 1.9 - Vector3(0, 1.3, 0), 0.95, 0.0, 0.45)
 		2:
 			k.tone = Color("6a5644")
 			k.tube(PackedVector3Array([Vector3(0, -0.3, 0), Vector3(0.18, 2.6, 0), Vector3(-0.1, 5.2, 0.1)]), 0.42, 0.2, 5)

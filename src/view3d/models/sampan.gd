@@ -107,16 +107,16 @@ static func _landing(k: MeshKit) -> void:
 	s.hull(Color("e8e0cc"))
 	s.strake(Color("2b2b30"), 0.78, 0.99, -3.9, 3.9)
 	s.strake(Color("7a4630"), 0.0, 0.34, -3.5, 3.8)
-	s.planks(-3.0, -0.05, 0.6, Color("b98a52"), Color("d2a468"))
-	s.planks(0.05, 3.5, 0.6, Color("b98a52"), Color("d2a468"))
+	Nature.floor_(s, -3.4, 3.8, Color("a87742"))
+	s.planks(-3.0, -0.05, 0.9, Color("b98a52"), Color("d2a468"))
+	s.planks(0.05, 3.5, 0.9, Color("b98a52"), Color("d2a468"))
 	s.flush()
 	k.tone = Color("8a5a30")
 	for z: float in [-1.75, 0.55, 1.95]:
 		k.box(Vector3(s.rib(z)[1] * 2.0 - 0.1, 0.1, 0.3), Vector3(0, s.rib(z)[2] - 0.04, z))
-	var sailor := {"skin": Color("dcae80"), "coat": Color("f0e8d4"), "legs": Color("f0e8d4"), "sash": Color("2a3350"), "hat": "cone", "hat_tone": Color("d9b15a")}
+	var sailor := {"skin": Color("dcae80"), "coat": Color("f0e8d4"), "legs": Color("f0e8d4"), "sash": Color("2a3350"), "hat": "boater", "hat_tone": Color("d9b15a")}
 	var marine := {"skin": Color("dcae80"), "coat": Color("2a3350"), "legs": Color("d9d2bd"), "hem": 0.5, "sash": Color("f0e8d4"), "hat": "kepi", "hat_tone": Color("f4eedd"), "held": "musket"}
 	Nature.rowers(k, s, [-1.2, 1.1, 2.5], sailor, 0.38, 1.9)
 	Nature.crew(k, [[0.0, 0.4, -2.6, 0, marine], [0.45, 0.4, -0.35, 7, marine], [-0.45, 0.4, 0.4, 1, marine]], 1.3)
-	k.tone = Color("8a5a30")   # the tiller
-	k.beam(Vector3(0, 1.3, 3.2), Vector3(0, 1.25, 4.1), 0.1, 0.1)
+	k.tone = Color("8a5a30")   # the rudder
 	k.box(Vector3(0.1, 1.5, 0.45), Vector3(0, 0.55, 4.2))

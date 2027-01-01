@@ -92,22 +92,22 @@ static func _funan(k: MeshKit) -> void:
 	s.planks(0.05, 5.2, 0.6, Color("b98a52"), Color("d2a468"))
 	# the head of a fish, mouth a little open
 	k.tone = Color("9a5f34")
-	k.loft([_oval(-6.7, 0.42, 1.15, 0.62), _oval(-7.6, 0.5, 1.65, 0.62), _oval(-8.6, 0.16, 2.3, 0.2)])
+	k.loft([_oval(-6.5, 0.46, 1.1, 0.6), _oval(-7.6, 0.66, 1.75, 0.8), _oval(-9.0, 0.24, 2.6, 0.24)])
 	k.tone = Color("d9a84a")
-	k.beam(Vector3(0, 1.05, -7.3), Vector3(0, 1.55, -8.5), 0.36, 0.18)
+	k.beam(Vector3(0, 1.0, -7.3), Vector3(0, 1.75, -8.9), 0.44, 0.2)
 	for d: float in [-1.0, 1.0]:
 		k.tone = Color("f4ead0")
-		k.ball(0.2, Vector3(0.42 * d, 1.95, -7.65), 6, 3)
-		s.patch(Color("2b1d14"), Vector3(0.56 * d, 1.85, -7.75), Vector3(0.56 * d, 1.85, -7.58), Vector3(0.56 * d, 2.03, -7.58), Vector3(0.56 * d, 2.03, -7.75), Vector3(d, 0, 0), 0.07)
+		k.ball(0.28, Vector3(0.52 * d, 2.1, -7.8), 6, 3)
+		s.patch(Color("2b1d14"), Vector3(0.74 * d, 1.97, -7.93), Vector3(0.74 * d, 1.97, -7.67), Vector3(0.74 * d, 2.23, -7.67), Vector3(0.74 * d, 2.23, -7.93), Vector3(d, 0, 0), 0.07)
 	s.flush()
 	# its tail, two lobes standing up behind
 	k.tone = Color("9a5f34")
 	k.loft([_oval(6.7, 0.36, 1.2, 0.5), _oval(7.5, 0.22, 1.8, 0.4)])
-	for e: Array in [[Vector3(0, 3.3, 8.5), Color("c0552c")], [Vector3(0, 1.3, 8.7), Color("d9a84a")]]:
+	for e: Array in [[Vector3(0, 3.9, 8.5), Color("c0552c"), 1.25], [Vector3(0, 1.5, 9.1), Color("d9a84a"), -1.1]]:
 		k.tone = e[1]
-		k.beam(Vector3(0, 1.75, 7.2), e[0], 0.16, 0.75, Vector3.RIGHT)
+		Nature.fin(k, Vector3(0, 1.6, 7.0), e[0], e[2], 0.2)
 	var paddler := {"skin": Color("b87a44"), "legs": Color("b87a44"), "sash": Color("f0e2bd"), "hat": "bare"}
-	Nature.rowers(k, s, [-3.6, -1.2, 1.3, 3.7], paddler, 0.35, 1.5)
+	Nature.rowers(k, s, [-3.4, -0.6, 2.4], paddler, 0.35, 1.5)
 	paddler["held"] = "pole"
 	Nature.crew(k, [[0, 0.5, 5.3, 0, paddler]], 1.35)
 
