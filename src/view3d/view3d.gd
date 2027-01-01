@@ -468,7 +468,7 @@ func _weigh(delta: float) -> void:
 	_zoom = lerpf(_zoom, remap(clampf(_far, 16.0, 46.0), 16.0, 46.0, 0.92, 1.18), 1.0 - exp(-0.7 * delta))
 	var lean := (_mid * 0.42).limit_length(170.0 if not run.hud_touchy else 130.0)   # _with_hero keeps him in the picture
 	if _goal != Vector2.ZERO:
-		lean = (_goal * 0.6).limit_length(230.0 if not run.hud_touchy else 150.0)
+		lean = (_goal * 0.6).limit_length(185.0 if not run.hud_touchy else 150.0)
 	if is_instance_valid(run.player) and not run.enemies.is_empty() and run.coop == null:
 		lean += Vector2.from_angle(run.player.heading) * 18.0
 	_lead = _lead.lerp(lean, 1.0 - exp(-1.2 * delta))

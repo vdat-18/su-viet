@@ -137,6 +137,6 @@ func edges(run) -> Array:
 	return [{"p": run.rule._w(run.rule.TRAP), "color": UI.RED}] if run.rule.state in ["wait", "march"] else []
 
 
-## The flag where the ambush springs: the hero waits far from it.
+## The flag where the ambush springs: the hero waits far from it, and with nobody near him the fight is there too.
 func look(run) -> Vector2:
-	return run.rule._w(run.rule.TRAP) if run.rule.state in ["wait", "march"] else Vector2.INF
+	return run.rule._w(run.rule.TRAP)
