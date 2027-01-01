@@ -96,6 +96,34 @@ func words(run) -> Array:
 ```
 Vòng dưới đất luôn đúng bằng bán kính của luật (lấy hằng của luật, không chép số). Không chỉ dựa vào màu: cờ kèm dấu ✓ hoặc thanh.
 
+### Mặt đất, nước, thời tiết của một cảnh
+`world/field.gd` tự dựng mọi thứ bản đồ 2D có, đúng chỗ, chân rộng đúng bằng vòng chặn của luật. **Không cần liệt kê lại trong `props`.**
+
+| 2D | 3D mặc định | Đổi bằng `features` |
+|---|---|---|
+| `rock`, `hut`, `tree` | `rock/0–2`, `hut/0`, `tree/3` | `"hut": "hut/3"`; `scale` ở đây chỉ là **chiều cao** |
+| `palisade`, `rampart`, `wall` | `wall/0`, `wall/1`, `wall/3`, khúc ~4 m ghép khít | `"palisade": "wall/2"` |
+| `forest`, `reeds`, `grass`, `marsh`, `stakes` | `tree_light/0`, `reeds/0`, `reeds/1`, `reeds/2`, `stake/2` | `"forest": {"m": "tree_light/1", "scale": 1.1}` |
+| đường, suối, lầy, hào, cồn, nền rừng, nền lau | một lưới dẹt, màu từ `ground.road`, `water.tone`, `ground.earth`, `ground.mud` | – |
+| rìa bản đồ | lũy hay rào nếu 2D có, rồi cây ba lớp phía bắc, hai bên, cỏ thấp phía nam; chừa chỗ đường, suối và lối địch vào | `border`: `{"north": ["tree_light/1"], "south": ["reeds/0"], "every": 60}` hoặc `"none"` |
+
+- Trận trên sông: `border.north` là bờ xa, `border.south` là bờ gần; `water.sea` là phía cửa sông mở ra; `water.still` 0..1 = nước đứng (đầm).
+- Cây, đá, tường đứng trước mặt người chơi tự thưa thành chấm. Vật trong `props` nằm trong vùng đi được cũng vậy.
+- Sương: trận có `run.fog` tự có vòng sương quanh người chơi, màu `ground.mist`.
+- Đêm, chiều: `ground.day` là màu ánh sáng (trắng = trưa, `#8f9ccc` = đêm trăng). Luật đổi dần bằng `v.land_.want_day = Color(...)`.
+- Lũ: `v.water_level = 0.05 .. 0.5` (m, `NAN` = khô). Nước dâng từ chỗ trũng rồi nối lại, chạy cả trên trận bộ.
+- Gò đi được: `"mounds": [{"at": [0.7, 0.4], "r": 12, "h": 2}]`, kéo dài thành lũy thì thêm `"to": [x, y]`; tối đa 4. Người, bóng, vòng cảnh báo đều lên theo gò.
+- Động tác mới của lính: 8 = buông vũ khí, quỳ, tan; 9 = đi rồi tan. Thú bốn chân: `beast_kit.gd`.
+
+Ví dụ, Chi Lăng (rừng, suối, lầy, đá đều tự có; tệp cảnh chỉ thêm màu và vách núi xa):
+```json
+"ground": {"grass": "#6f8a45", "grass2": "#56723a", "earth": "#a8804e", "road": "#b8905c", "day": "#f4f0e0", "mist": "#c9d2cc"},
+"water": {"tone": "#6f8f88"},
+"features": {"rock": {"m": "rock/1", "scale": 1.1}},
+"props": [{"m": "rock/4", "at": [0.25, -0.17], "s": 2, "turn": 60, "haze": 0.35}]
+```
+Canh bằng `tests/view3d_field_tests.gd`: thứ gì chặn đường mà không thấy trong 3D thì báo lỗi; in số vật và số tam giác của từng trận.
+
 ## Trục và đơn vị
 - 1 đơn vị = 1 mét = 10 px của trận (`Coords.M = 0.1`). Trận `(x, y)` thành `(x*0.1, cao, y*0.1)`: Đông là +X, Nam là +Z, lên là +Y.
 - Mô hình **nhìn về -Z**, bên trái là -X. `y = 0` là mặt đất, hoặc mớn nước của thuyền. Riêng cọc: `y = 0` là mực nước ở `STAKE_LINE`; mũi cọc cao hơn 1,05 m (`stake.TIP`) nên ló ra từ triều 0,66, trước lúc thuyền lớn bắt đầu mắc (đo: 0,61).

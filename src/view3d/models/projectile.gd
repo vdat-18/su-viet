@@ -5,7 +5,7 @@ extends RefCounted
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const SIZE := Vector3(0.7, 0.5, 4.0)
 const TRIS := 80
-const VARIANTS := 4   # 0 = arrow (ours), 1 = javelin (ours), 2 = enemy bolt, 3 = stone
+const VARIANTS := 7   # 0 = arrow (ours), 1 = javelin (ours), 2 = enemy bolt, 3 = stone, 4 = bullet, 5 = sack of earth, 6 = a spark of light
 
 const PALE := Color("f3f0e2")
 const RED := Color("d23c22")
@@ -43,6 +43,35 @@ static func build(k: MeshKit, variant := 0) -> void:
 			k.tone = Color("a39c8e")
 			k.xf = k.xf * Transform3D(Basis(Vector3(1.0, 0.15, 0.0), Vector3(-0.2, 0.86, 0.1), Vector3(0.0, 0.1, 1.12)), Vector3.ZERO)
 			k.lathe(PackedVector2Array([Vector2(0.22, -0.56), Vector2(0.56, -0.24), Vector2(0.62, 0.16), Vector2(0.3, 0.56)]), 7)
+		4:   # a bullet is a stroke, pale at the tip: seen, and plainly not an arrow
+			k.tone = Color("ffe7a0")
+			k.lathe(PackedVector2Array([Vector2(0.05, -1.1), Vector2(0.17, 0.0), Vector2(0.13, 0.55), Vector2(0.01, 0.8)]), 5, Vector3.ZERO, Basis(Vector3.RIGHT, -PI * 0.5))
+			k.tone = Color("c9622c")
+			k.box(Vector3(0.36, 0.36, 0.16), Vector3(0, 0, 0.1))
+		5:   # straw sack, tied at the neck
+			k.tone = Color("c8a468")
+			k.loft([_sack(-0.75, 0.24, 0.16), _sack(-0.5, 0.5, 0.34), _sack(0.35, 0.54, 0.36), _sack(0.72, 0.16, 0.14), _sack(0.95, 0.3, 0.2)])
+			k.tone = Color("7a4a26")
+			k.box(Vector3(0.4, 0.32, 0.12), Vector3(0, 0, 0.72))
+		6:   # a lantern's light: a twelve-pointed star, like the sun of the bronze drum
+			k.line = 0.6
+			k.tone = Color("ffcf4a")
+			for turn: float in [0.0, PI * 0.25]:
+				var b := Basis(Vector3.UP, turn)
+				k.solid(PackedVector3Array([b * Vector3(0, 0, -0.95), b * Vector3(0.24, 0, -0.24), b * Vector3(0.95, 0, 0), b * Vector3(0.24, 0, 0.24), b * Vector3(0, 0, 0.95), b * Vector3(-0.24, 0, 0.24), b * Vector3(-0.95, 0, 0), b * Vector3(-0.24, 0, -0.24), Vector3(0, 0.3, 0), Vector3(0, -0.3, 0)]), _star())
+			k.tone = Color("fff6d0")
+			k.ball(0.34, Vector3(0, 0.12, 0), 6, 4)
+
+
+static func _sack(z: float, w: float, h: float) -> PackedVector3Array:
+	return PackedVector3Array([Vector3(-w, -h * 0.5, z), Vector3(0, -h, z), Vector3(w, -h * 0.5, z), Vector3(w, h * 0.5, z), Vector3(0, h, z), Vector3(-w, h * 0.5, z)])
+
+
+static func _star() -> PackedInt32Array:
+	var t := PackedInt32Array()
+	for i in 8:
+		t.append_array([i, (i + 1) % 8, 8, (i + 1) % 8, i, 9])
+	return t
 
 
 ## A flat leaf of iron from `z` forward, `long` metres.

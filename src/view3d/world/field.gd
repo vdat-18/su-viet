@@ -1,6 +1,6 @@
 extends MeshInstance3D
 ## What the map of a battle has besides flat ground. Reads the 2D terrain (src/game/terrain.gd) ONCE and never writes to it:
-## whatever blocks or hides there stands here, in the same place and as wide. docs/ui/18-ban-3d.md, "Một cảnh mới".
+## whatever blocks or hides there stands here, in the same place and as wide. docs/ui/18-ban-3d.md, "Viết một cảnh".
 ##   setup(run, scene)   colours and one mesh for everything flat: roads, streams, marsh, trenches, sandbanks, shade, hills
 ##   props()             rows like land.props(): rocks, walls, huts, woods, reeds, stakes, the belt round the map, scene.props
 ##   step(v, dt, calm)   the water runs, the fog and the thinned-out crowns follow the hero, weather
@@ -10,6 +10,7 @@ extends MeshInstance3D
 const Coords := preload("res://src/view3d/coords.gd")
 const Models := preload("res://src/view3d/models.gd")
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
+const Air := preload("res://src/view3d/world/air.gd")
 const M := Coords.M
 enum { GROUND, ROAD, STREAM, MARSH, TRENCH, SANDBANK, WOOD, REEDS, TRODDEN }   # land.gdshader, UV2.x
 const ORDER := {"river": STREAM, "sandbar": SANDBANK, "marsh": MARSH, "forest": WOOD, "reeds": REEDS, "grass": REEDS, "stakes": TRODDEN, "road": ROAD, "trench": TRENCH}
@@ -27,10 +28,12 @@ var terrain
 var flat := true
 var size := Vector2(2240, 1260)
 var mounds: Array = []        # [a, b (battle px), r (m), h (m)]
+var air: Air                  # weather, fire, shells (world/air.gd)
 var ground_mat: ShaderMaterial
 var counts := {}              # kind -> how many, for tests and tuning
 var _v: Node
 var _clock := 0.0
+var _draped := false
 var _out: Array = []
 
 var _pos := PackedVector3Array()
@@ -55,7 +58,11 @@ func setup(r, scene_: Dictionary) -> void:
 	if land != null:
 		ground_mat = land.mat
 		_colour(ground_mat)
-	_drape()
+	air = Air.new()
+	add_child(air)
+	air.weather(scene.get("fx", {}))
+	if _v != null and _v.get("fx") != null and "air" in _v.fx:
+		_v.fx.air = air      # view3d and the rules ask fx3d.gd for a fire or a shell
 	_lay()
 
 
@@ -86,11 +93,25 @@ func _colour(m: ShaderMaterial) -> void:
 		m.set_shader_parameter("stream", Color(str(w["tone"])))
 
 
-## The sheet with the warnings and the shadows follow the same hills (flat.gdshader).
-func _drape() -> void:
-	var g = _v.get("ground") if _v != null else null
-	if g != null and g.has_method("drape"):
-		g.drape(mounds)
+## The sheet with the warnings and every shadow follow the same hills (flat.gdshader), so a circle still covers what it hits.
+func _drape(v) -> void:
+	_draped = true
+	if mounds.is_empty() or v.get("ground") == null or v.fx == null:
+		return
+	var at: Array[Vector4] = []
+	var big := PackedVector2Array()
+	for m: Array in mounds.slice(0, 4):
+		at.append(Vector4(m[0].x * M, m[0].y * M, m[1].x * M, m[1].y * M))
+		big.append(Vector2(m[2], m[3]))
+	while at.size() < 4:
+		at.append(Vector4.ZERO)
+		big.append(Vector2(1, 0))
+	var sheet: PlaneMesh = v.ground.multimesh.mesh
+	sheet.subdivide_width = 71
+	sheet.subdivide_depth = 47
+	for m: ShaderMaterial in [sheet.material, (v.fx.flats.multimesh.mesh as PlaneMesh).material, (air.quads.multimesh.mesh as PlaneMesh).material]:
+		m.set_shader_parameter("mound_at", at)
+		m.set_shader_parameter("mound_size", big)
 
 
 func lift(p: Vector2) -> float:
@@ -164,6 +185,17 @@ func _strip(line: PackedVector2Array, w: float, kind: int, y: float) -> void:
 			pts.append(p)
 	if pts.size() < 2:
 		return
+	var beyond := PackedFloat32Array()   # metres past the end of the line: a road that stops on the field gets a round end
+	beyond.resize(pts.size())
+	if flat and kind != TRENCH:
+		for last: bool in [true, false]:
+			var end := pts[-1] if last else pts[0]
+			var way := (end - (pts[-2] if last else pts[1])).normalized()
+			var out := not Rect2(Vector2.ONE * 30.0, size - Vector2.ONE * 60.0).has_point(end)
+			for k: float in ([70.0] if out else [w * 0.5, w, w + 1.4]):   # one that leaves the map runs on out of the picture
+				var p := end + way * k / M
+				pts.insert(pts.size() if last else 0, p)
+				beyond.insert(beyond.size() if last else 0, 0.0 if out else k)
 	var margin: float = {STREAM: 2.2, ROAD: 0.8, TRENCH: 0.0}.get(kind, 1.2)
 	# distance across, height
 	var across: Array = [[-w - margin, 0.0], [0.0, 0.0], [w + margin, 0.0]]
@@ -178,7 +210,7 @@ func _strip(line: PackedVector2Array, w: float, kind: int, y: float) -> void:
 		if i > 0:
 			far += pts[i].distance_to(pts[i - 1]) * M
 		for q: Array in across:
-			_corner(pts[i] + side * float(q[0]) / M, y + float(q[1]), Vector2(far, q[0]), kind, w - absf(q[0]) if kind != TRENCH else w + 1.1 - absf(q[0]))
+			_corner(pts[i] + side * float(q[0]) / M, y + float(q[1]), Vector2(far, q[0]), kind, w - Vector2(q[0], beyond[i]).length() if kind != TRENCH else w + 1.1 - absf(q[0]))
 	for i in pts.size() - 1:
 		for j in n - 1:
 			var a := first + i * n + j
@@ -291,8 +323,12 @@ func _pick(key: String) -> Array:
 	return [id, n if n < Models.variants(id) else 0]
 
 
-func _span(id: String) -> Vector3:
-	return Models.file(id).SIZE if exists(id) else Vector3(4, 2, 4)
+## Size of a model; SIZES, where a file has it, gives each of its kinds its own.
+func _span(id: String, variant := 0) -> Vector3:
+	if not exists(id):
+		return Vector3(4, 2, 4)
+	var each: Array = Models.file(id).get_script_constant_map().get("SIZES", [])
+	return each[variant] if variant < each.size() else Models.file(id).SIZE
 
 
 func _put(what: Array, p: Vector2, scale_: Vector3, turn: float, tint := Color.WHITE, haze := 0.0, extra := false, thin := 0.0, y := 0.0) -> void:
@@ -316,7 +352,7 @@ func _stone(s: Dictionary) -> void:
 		return
 	var what := _pick(key)
 	var r := float(s["r"]) * M
-	var span := _span(what[0])
+	var span := _span(what[0], what[1])
 	var up := _feature(t, "scale", 1.0)
 	counts[t] = int(counts.get(t, 0)) + 1
 	var tone := lerpf(0.92, 1.05, odd)
@@ -337,9 +373,10 @@ func _wall(t: String, a: Vector2, b: Vector2, r: float, extra := false) -> void:
 	if key == "":
 		return
 	var what := _pick(key)
-	var span := _span(what[0])
-	var piece := maxf(span.x, span.z)
-	var thick := minf(span.x, span.z)
+	var span := _span(what[0], what[1])
+	var level: bool = span.x >= span.z or (exists(what[0]) and Models.file(what[0]).get_script_constant_map().has("STEP"))   # lies along X
+	var piece := span.x if level else span.z
+	var thick := span.z if level else span.x
 	var d := (b - a).normalized()
 	a -= d * r * 0.6          # the rounded ends of what blocks
 	b += d * r * 0.6
@@ -348,8 +385,8 @@ func _wall(t: String, a: Vector2, b: Vector2, r: float, extra := false) -> void:
 	var along := long / n / piece
 	var wide := clampf(r * 2.0 * M / thick, 0.6, 2.4)
 	var high := minf(lerpf(1.0, wide, 0.5), TALLEST / span.y) * _feature(t, "scale", 1.0)
-	var turn := -d.angle() + (0.0 if span.x >= span.z else PI * 0.5)
-	var sc := Vector3(along, high, wide) if span.x >= span.z else Vector3(wide, high, along)
+	var turn := -d.angle() + (0.0 if level else PI * 0.5)
+	var sc := Vector3(along, high, wide) if level else Vector3(wide, high, along)
 	for i in n:
 		_put(what, a.lerp(b, (i + 0.5) / n), sc, turn, Color.WHITE, 0.0, extra, THIN)
 	counts[t] = int(counts.get(t, 0)) + n
@@ -360,7 +397,7 @@ func _wood() -> void:
 	if key == "" or terrain.trees.is_empty():
 		return
 	var what := _pick(key)
-	var wide := maxf(_span(what[0]).x, _span(what[0]).z)
+	var wide := maxf(_span(what[0], what[1]).x, _span(what[0], what[1]).z)
 	var k := _feature("forest", "scale", 1.0)
 	var i := 0
 	for t: Dictionary in terrain.trees:
@@ -448,10 +485,10 @@ func _rim() -> void:
 	var border = scene.get("border", {})
 	if border is String:
 		return
-	var usual := "tree_light/0" if terrain.trees.size() > 0 else "tree/0"
-	var north: Array = border.get("north", [usual, "tree/2", usual, usual])
+	var usual := "tree_light/0"
+	var north: Array = border.get("north", [usual, "tree_light/1", usual, usual, usual, "tree/0"])
 	var south: Array = border.get("south", ["reeds/1", "reeds/1", "reeds/0"])
-	var every := float(border.get("every", 54.0))
+	var every := float(border.get("every", 54.0)) * maxf(1.0, sqrt((w + h) / 3600.0))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(str(terrain.ep_id) + "rim")
 	var n := 0
@@ -518,6 +555,8 @@ func _dress() -> void:
 # ---------------------------------------------------------------- frame
 
 func step(v, delta: float, calm: bool) -> void:
+	if not _draped:
+		_drape(v)
 	if not calm:
 		_clock = fposmod(_clock + delta, 3600.0)
 	var at := Vector3.ZERO
@@ -531,6 +570,9 @@ func step(v, delta: float, calm: bool) -> void:
 		m.set_shader_parameter("fog_ring", ring)
 	var chest := at + Vector3(0, v.level + 2.2, 0)   # things that stand before him open up there
 	MeshKit.material().set_shader_parameter("hero", Vector4(chest.x, chest.y, chest.z, 1.0 if is_instance_valid(run.player) else 0.0))
+	air.low = v.low
+	air.calm = calm
+	air.step(delta, v.eye, v.focus, v.dist, v.level)
 
 
 func _exit_tree() -> void:
