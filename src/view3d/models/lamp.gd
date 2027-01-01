@@ -70,15 +70,15 @@ static func _fire(k: MeshKit, h: Hazard) -> void:
 		k.tone = DARK if i % 2 == 0 else Color("6b4524")
 		k.beam(Vector3(cos(a) * 1.35, 0.18, sin(a) * 1.35), Vector3(-cos(a) * 0.22, 1.45, -sin(a) * 0.22), 0.28, 0.28)
 	h.drift(0.1, 0.0)
-	_flame(k, Vector3(0, 0.35, 0), 1.1, 3.7, Color("e5562a"), 6, 0.45)
+	_flame(k, Vector3(0, 0.35, 0), 1.1, 3.7, Color("e5562a"), 6, 0.35)
 	h.drift(0.14, 0.4)
-	_flame(k, Vector3(0.75, 0.35, 0.1), 0.66, 2.5, FIRE, 5, 0.9)
+	_flame(k, Vector3(0.75, 0.35, 0.1), 0.66, 2.5, FIRE, 5, 0.5)
 	h.drift(0.14, 0.7)
-	_flame(k, Vector3(-0.75, 0.35, -0.1), 0.66, 2.9, FIRE, 5, -0.8)
+	_flame(k, Vector3(-0.75, 0.35, -0.1), 0.66, 2.9, FIRE, 5, -0.45)
 	h.drift(0.08, 0.2)
-	_flame(k, Vector3(0.02, 0.35, -0.85), 0.55, 1.8, LIGHT, 5, 0.6)
+	_flame(k, Vector3(0.02, 0.35, -0.85), 0.55, 1.8, LIGHT, 5, 0.35)
 	h.drift(0.08, 0.55)
-	_flame(k, Vector3(0.05, 0.35, 0.85), 0.55, 1.8, LIGHT, 5, -0.6)
+	_flame(k, Vector3(0.05, 0.35, 0.85), 0.55, 1.8, LIGHT, 5, -0.35)
 
 
 static func _table(k: MeshKit, h: Hazard) -> void:

@@ -170,8 +170,7 @@ static func _typhoon(k: MeshKit, h: Hazard) -> void:
 	h.bolt(Vector3(-3.6, 11.4, -3.4), Vector3(-4.6, 2.4, -4.2), 1.8, GOLD)
 	h.bolt(Vector3(4.6, 11.8, -2.2), Vector3(6.0, 5.0, -2.8), 1.3, GOLD)
 	_streaks(k, h, 11, 8.6, 11.0, Vector3(-2.2, -3.6, 0), 0.19, Color("c9dbe2"))
-	for i in 3:   # the sea it whips up, three curls round its foot
-		var a := TAU * i / 3.0 + 0.9
-		h.drift(0.35, 0.33 * i)
-		h.breaker(Vector3(cos(a) * 2.6, -0.1, sin(a) * 2.2), Vector3(4.2, 2.6, 2.6), Color("4f8f9a"), 3, 1, 0, Hazard.FOAM, -a + PI * 0.15)
+	for i in 2:   # the sea it whips up: two breakers that turn round its foot
+		h.drift(0.35, 0.5 * i)
+		h.breaker(Vector3(0.9 if i == 0 else -0.9, -0.15, -1.7 if i == 0 else 1.7), Vector3(6.4, 2.6, 3.0), Color("4f8f9a"), 4, 2, 0, Hazard.FOAM, 0.15 + PI * i)
 	h.still()

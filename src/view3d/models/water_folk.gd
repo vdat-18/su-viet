@@ -15,7 +15,7 @@ const SEA := Color("2f6f8f")
 static func build(k: MeshKit, variant := 0) -> void:
 	var h := Hazard.new(k)
 	match variant:
-		0: _carp(k, h)
+		0: h.larger(_carp, 1.3)
 		1: _turtle(k, h)
 		_: _crocodile(k, h)
 	h.still()

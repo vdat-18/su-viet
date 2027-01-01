@@ -20,7 +20,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 	match variant:
 		0: _ox_cart(k, h)
 		1: _raft(k, h)
-		_: _bicycle(k, h)
+		_: h.larger(_bicycle, 1.25)
 
 
 static func _ox_cart(k: MeshKit, h: Hazard) -> void:

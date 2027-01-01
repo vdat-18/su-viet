@@ -17,6 +17,15 @@ var _from := 0
 var _sway := 0.0
 
 
+## Everything drawn by `draw` (a Callable(kit, hazard)) `size` times as large, standing on the same ground.
+func larger(draw: Callable, size: float) -> void:
+	var was := k.xf
+	k.xf = was * Transform3D(Basis.from_scale(Vector3.ONE * size), Vector3.ZERO)
+	draw.call(k, self)
+	still()
+	k.xf = was
+
+
 func _init(kit: MeshKit) -> void:
 	k = kit
 
@@ -268,7 +277,7 @@ func scowl(at: Vector3, r: Vector3, size: float, eye: Color, tilt := 0.35) -> vo
 ## The cut of a breaking wave as the prints draw it, (z, y) for a wave 1 m high: up its back, over, down its hollow front.
 const CUT := [Vector2(0.9, 0.0), Vector2(0.54, 0.36), Vector2(0.32, 0.74), Vector2(0.12, 0.98), Vector2(-0.12, 1.05), Vector2(-0.36, 0.98),
 	Vector2(-0.34, 0.84), Vector2(-0.12, 0.7), Vector2(-0.03, 0.42), Vector2(-0.2, 0.14), Vector2(-0.52, 0.0)]
-const LIP := [Vector2(-0.24, 1.07), Vector2(-0.4, 1.02), Vector2(-0.46, 0.8), Vector2(-0.26, 0.88)]
+const LIP := [Vector2(-0.24, 1.07), Vector2(-0.4, 1.02), Vector2(-0.45, 0.88), Vector2(-0.3, 0.93)]
 
 
 ## A whole breaker, `size` = width, height, length: water, a foam lip, pale brush strokes that run up its back and over the
@@ -292,8 +301,8 @@ func breaker(at: Vector3, size: Vector3, tone: Color, n := 5, strokes := 4, bead
 		run(side, ribs, [10.0, 9.0, 8.0, 7.2], clampf(u + 0.1, 0.0, n - 1.001), wide, foam if i % 2 == 0 else tone.lightened(0.35))
 	for i in beads:
 		var u := (n - 1) * (i + 0.5) / beads
-		var r := size.y * (0.1 if i % 2 == 0 else 0.07)
-		blob(on_wave(lip, ribs, 1.8, u), Vector3(r * 1.1, r * 1.6, r), foam, 5, 3)
+		var r := size.y * (0.1 if i % 2 == 0 else 0.075)
+		blob(on_wave(lip, ribs, 1.9, u), Vector3(r * 1.1, r * 1.6, r), foam, 5, 3)
 	k.xf = was
 
 
@@ -368,7 +377,7 @@ func sack(at: Vector3, r: Vector3, tone: Color, turn := 0.0) -> void:
 	var was := k.xf
 	k.xf = was * Transform3D(Basis(Vector3.UP, turn), at)
 	var q := 1.3   # four corners on a circle: this makes the flat sides reach r
-	body([[Vector3(0, 0, r.z), r.x * 0.75, r.y * 0.3], [Vector3(0, 0, r.z * 0.62), r.x * q, r.y * q], [Vector3(0, 0, -r.z * 0.62), r.x * q, r.y * q], [Vector3(0, 0, -r.z), r.x * 0.75, r.y * 0.3]], tone, 4)
+	body([[Vector3(0, 0, r.z), r.x * 1.15, r.y * 0.14], [Vector3(0, 0, r.z * 0.55), r.x * q, r.y * q], [Vector3(0, 0, -r.z * 0.55), r.x * q, r.y * q], [Vector3(0, 0, -r.z), r.x * 1.15, r.y * 0.14]], tone, 4)
 	k.xf = was
 
 

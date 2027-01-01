@@ -17,8 +17,8 @@ const WHITE := Color("fbf3d6")
 static func build(k: MeshKit, variant := 0) -> void:
 	var h := Hazard.new(k)
 	match variant:
-		0: _hopper(k, h)
-		1: _bug(k, h)
+		0: h.larger(_hopper, 1.4)
+		1: h.larger(_bug, 1.25)
 		2: _worm(k, h)
 		_: _swarm(k, h)
 	h.still()
@@ -76,8 +76,7 @@ static func _worm(k: MeshKit, h: Hazard) -> void:
 
 static func _swarm(k: MeshKit, h: Hazard) -> void:
 	var was := k.xf
-	h.drift(0.35, 0.0)
-	h.still()   # the great one rides in the middle, looking down at the field
+	# the great one rides in the middle, looking down at the field
 	k.xf = was * Transform3D(Basis(Vector3.RIGHT, -0.18).scaled(Vector3.ONE * 3.1), Vector3(0, 4.2, 0.3))
 	_hopper(k, h)
 	for s: float in [-1.0, 1.0]:   # it is angry

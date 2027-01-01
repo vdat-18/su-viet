@@ -22,8 +22,8 @@ static func build(k: MeshKit, variant := 0) -> void:
 	var h := Hazard.new(k)
 	match variant:
 		0: _crossbow(k, h)
-		1: _bronze(k, h)
-		2: _shore(k, h)
+		1: h.larger(_bronze, 1.35)
+		2: h.larger(_shore, 1.45)
 		_: _thrower(k, h)
 
 

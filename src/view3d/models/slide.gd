@@ -69,6 +69,8 @@ static func _slope(k: MeshKit, h: Hazard) -> void:
 	h.wave(PackedVector2Array(TURF), ribs, Color("7d9f45"))
 	for p: Array in [[0.7, 1.5, 2.6, RED_EARTH], [1.55, 1.0, 1.5, DARK], [2.35, 1.6, 3.4, RED_EARTH], [3.3, 1.1, 1.8, DARK], [4.1, 1.5, 3.0, RED_EARTH], [5.2, 1.3, 2.4, RED_EARTH]]:
 		h.run(side, ribs, [3.25, 4.0, 5.0, 6.0, 7.0, 7.8], p[0], p[1], p[3], p[2])   # raw earth running down
+	for u: float in [1.2, 2.8, 4.5]:   # its back, should one see it
+		h.run(side, ribs, [0.2, 1.0, 1.7], u, 2.2, DARK, 1.0)
 	var n := 0
 	for p: Array in [[-8.4, 1.6, -5.2, 2.2], [-4.6, 1.3, -8.2, 1.7], [0.2, 1.9, -7.9, 2.5], [5.4, 1.5, -7.2, 1.9], [9.6, 1.4, -4.0, 1.9], [-3.2, 8.4, -3.2, 1.4], [6.6, 7.2, -3.6, 1.6]]:   # boulders before it and on it
 		h.drift(0.2, 0.17 * n)
