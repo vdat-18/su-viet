@@ -16,7 +16,7 @@ const BROWN := Color("7c4a2a")
 const INDIGO := Color("2f4468")
 const VEST := Color("566b34")
 const PADDED := Color("4f6338")
-const NET := Color("8c7a42")
+const NET := Color("7d6c3a")
 const DARK := Color("3b2c20")
 
 
@@ -25,7 +25,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 	match variant:
 		0:
 			_vest(k, BROWN, INDIGO)
-			_head(k, 5)
+			_head(k, 3)
 			Modern.rifle(k, "spear", 1.05, 0.88, 0.45, Modern.WOOD, true)
 		1:
 			_vest(k, Color("35507a"), BROWN)
@@ -61,13 +61,10 @@ static func _vest(k: MeshKit, shirt: Color, trousers: Color) -> void:
 	_legs(k, trousers)
 	Troop.arms(k, shirt, shirt, SKIN)
 	Troop.chest(k, VEST, PackedVector2Array([Vector2(0.37, 0.7), Vector2(0.325, 0.94), Vector2(0.385, 1.3), Vector2(0.2, 1.52)]))
-	k.tone = Color("dccf96")
-	for z: float in [-1.0, 1.0]:
-		for i in 3:
-			var x := -0.16 + 0.16 * i
-			var out := Vector3(0, 0, z)
-			for s: float in [-1.0, 1.0]:
-				Modern.mark(k, Vector3(x - 0.13 * s, 0.98, z * 0.262), Vector3(x + 0.13 * s, 1.34, z * 0.285), 0.035, out, 0.05)
+	k.tone = Color("dccf96")   # the lozenges show in front, where the chest is flat
+	for i in 2:
+		for s: float in [-1.0, 1.0]:
+			Modern.mark(k, Vector3(-0.14 * s, 0.97 + 0.17 * i, -0.262 - 0.022 * i), Vector3(0.14 * s, 1.14 + 0.17 * i, -0.284 - 0.022 * i), 0.045, Vector3.FORWARD, 0.03)
 	_belt(k)
 
 
@@ -76,18 +73,18 @@ static func _jacket(k: MeshKit, rolled := false) -> void:
 	var trousers := PADDED.darkened(0.12)
 	_legs(k, trousers)
 	Troop.arms(k, PADDED, SKIN if rolled else PADDED.lightened(0.08), SKIN, 0.235)
-	Troop.chest(k, PADDED, PackedVector2Array([Vector2(0.385, 0.64), Vector2(0.325, 0.92), Vector2(0.385, 1.3), Vector2(0.2, 1.53)]))
+	Troop.chest(k, PADDED, PackedVector2Array([Vector2(0.385, 0.64), Vector2(0.325, 0.92), Vector2(0.385, 1.3), Vector2(0.2, 1.53)]), 7)
 	k.tone = PADDED.darkened(0.4)
 	for z: float in [-1.0, 1.0]:
-		for i in 4:
-			var x := -0.24 + 0.16 * i
-			Modern.mark(k, Vector3(x, 0.97, z * 0.265), Vector3(x, 1.38, z * 0.27), 0.04, Vector3(0, 0, z), 0.05)
+		for i in 3:
+			var x := -0.2 + 0.2 * i
+			Modern.mark(k, Vector3(x, 0.97, z * 0.265), Vector3(x, 1.38, z * 0.27), 0.05, Vector3(0, 0, z), 0.08)
 	_belt(k)
 
 
 ## Belt, and the cloth tube of rice across his chest: the line that tells him from the other side.
 static func _belt(k: MeshKit) -> void:
 	k.tone = DARK
-	k.lathe(PackedVector2Array([Vector2(0.335, 0.85), Vector2(0.335, 0.95)]), 6, Vector3.ZERO, Basis.from_scale(Figure.WIDE))
-	k.tone = Color("c9a566")
-	k.tube(PackedVector3Array([Vector3(-0.3, 0.92, -0.2), Vector3(-0.02, 1.18, -0.38), Vector3(0.27, 1.5, -0.1), Vector3(0.05, 1.2, 0.38), Vector3(-0.3, 0.9, 0.2)]), 0.085, 0.085, 5)
+	k.lathe(PackedVector2Array([Vector2(0.36, 0.85), Vector2(0.36, 0.95)]), 6, Vector3.ZERO, Basis.from_scale(Figure.WIDE))
+	k.tone = Color("d8b878")
+	k.tube(PackedVector3Array([Vector3(-0.3, 0.92, -0.22), Vector3(-0.02, 1.18, -0.38), Vector3(0.27, 1.5, -0.1), Vector3(0.05, 1.2, 0.38), Vector3(-0.3, 0.9, 0.22)]), 0.085, 0.085, 4)

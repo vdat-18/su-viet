@@ -48,7 +48,7 @@ static func on_chest(y: float, turn: float, r: float) -> Vector3:
 # ---------------------------------------------------------------- hats (the head part must be in hand: after Troop.head)
 
 ## Rings of a hat from the brim up: [radius, height, how much higher at the sides, how much lower in front and behind].
-static func hat(k: MeshKit, rings: Array, sides := 10, deep := 1.0) -> void:
+static func hat(k: MeshKit, rings: Array, sides := 8, deep := 1.0) -> void:
 	var out := []
 	for r: Array in rings:
 		var ring := PackedVector3Array()
@@ -60,15 +60,16 @@ static func hat(k: MeshKit, rings: Array, sides := 10, deep := 1.0) -> void:
 	k.loft(out)
 
 
-## The palm-leaf cone of the countryside, wide and low enough to leave the face free.
-static func cone_hat(k: MeshKit, tone := Color("ecd9a0"), r := 0.6) -> void:
+## The palm-leaf cone of the countryside, wide and low enough to leave the face free; `ring` = the hoop inside shows through.
+static func cone_hat(k: MeshKit, tone := Color("ecd9a0"), r := 0.6, ring := true) -> void:
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(r, 1.79), Vector2(r * 0.5, 2.03), Vector2(0.02, 2.26)]), 10)
-	k.tone = tone.darkened(0.28)
-	var was := k.line
-	k.line = 0.0
-	k.lathe(PackedVector2Array([Vector2(r * 0.66, 1.972), Vector2(r * 0.6, 2.005)]), 10)
-	k.line = was
+	k.lathe(PackedVector2Array([Vector2(r, 1.79), Vector2(r * 0.5, 2.03), Vector2(0.02, 2.26)]), 8)
+	if ring:
+		k.tone = tone.darkened(0.28)
+		var was := k.line
+		k.line = 0.0
+		k.lathe(PackedVector2Array([Vector2(r * 0.68, 1.965), Vector2(r * 0.6, 2.005)]), 8)
+		k.line = was
 
 
 ## Campaign cap of 1858: round, with a peak, under a white cover that falls on the neck.
@@ -87,23 +88,23 @@ static func _bar(half: float, y: float, z: float, t: float) -> PackedVector3Arra
 ## A sailor's straw hat: flat crown, flat brim, black ribbon with its two ends behind.
 static func straw_hat(k: MeshKit) -> void:
 	k.tone = Color("ecd48c")
-	hat(k, [[0.54, 1.84], [0.53, 1.9], [0.31, 1.91], [0.29, 2.09]], 10)
+	hat(k, [[0.54, 1.84], [0.53, 1.9], [0.31, 1.91], [0.29, 2.09]], 8)
 	k.tone = INK
-	k.lathe(PackedVector2Array([Vector2(0.325, 1.9), Vector2(0.318, 1.99)]), 10)
+	k.lathe(PackedVector2Array([Vector2(0.33, 1.9), Vector2(0.32, 1.99)]), 8)
 	k.box(Vector3(0.16, 0.34, 0.04), Vector3(0.05, 1.72, 0.44))
 
 
 ## Headcloth wound over the knot of hair, and on it the small flat lacquered hat of the native riflemen, 1884-1912.
 static func flat_hat(k: MeshKit) -> void:
 	k.tone = INK
-	k.lathe(PackedVector2Array([Vector2(0.325, 1.77), Vector2(0.34, 1.86), Vector2(0.26, 1.95)]), 8)
-	k.ball(0.13, Vector3(0, 1.72, 0.34), 5, 3)
+	k.lathe(PackedVector2Array([Vector2(0.325, 1.77), Vector2(0.34, 1.86), Vector2(0.26, 1.95)]), 7)
+	k.box(Vector3(0.24, 0.2, 0.16), Vector3(0, 1.7, 0.36))
 	k.tone = Color("dda23c")
-	k.lathe(PackedVector2Array([Vector2(0.43, 1.94), Vector2(0.43, 1.99), Vector2(0.1, 2.08)]), 10)
+	k.lathe(PackedVector2Array([Vector2(0.43, 1.94), Vector2(0.43, 1.99), Vector2(0.1, 2.08)]), 9)
 	k.tone = Color("f2d37a")
 	k.cone(0.07, 0.12, Vector3(0, 2.06, 0), 4)
 	k.tone = Color("c8351f")   # its ribbons, tied behind
-	k.box(Vector3(0.2, 0.3, 0.05), Vector3(0, 1.6, 0.4))
+	k.box(Vector3(0.2, 0.3, 0.05), Vector3(0, 1.52, 0.38))
 
 
 ## Sun helmet of cork and cloth: high crown, a brim that slopes, longest behind.
@@ -111,12 +112,11 @@ static func sun_helmet(k: MeshKit, tone: Color, band: Color) -> void:
 	var was := k.xf
 	k.xf = k.xf * Transform3D(Basis(Vector3.RIGHT, 0.06), Vector3(0, -0.02, 0.03))
 	k.tone = tone
-	hat(k, [[0.49, 1.76, 0.0, 0.05], [0.36, 1.88], [0.325, 2.04], [0.2, 2.18]], 10, 1.16)
-	k.cone(0.06, 0.1, Vector3(0, 2.17, 0), 5)
+	hat(k, [[0.49, 1.76, 0.0, 0.05], [0.36, 1.88], [0.325, 2.04], [0.17, 2.2]], 8, 1.16)
 	k.tone = band
 	var ink := k.line
 	k.line = 0.0
-	hat(k, [[0.385, 1.865], [0.36, 1.95]], 10, 1.16)
+	hat(k, [[0.39, 1.865], [0.365, 1.95]], 8, 1.16)
 	k.line = ink
 	k.xf = was
 
@@ -124,48 +124,48 @@ static func sun_helmet(k: MeshKit, tone: Color, band: Color) -> void:
 ## Cotton bush hat of 1949: wide soft brim, turned up at the sides, creased crown.
 static func bush_hat(k: MeshKit, tone: Color, up := 0.14) -> void:
 	k.tone = tone
-	hat(k, [[0.56, 1.8, up, 0.03], [0.33, 1.88], [0.3, 2.07], [0.19, 2.1]], 10)
-	k.tone = tone.darkened(0.35)
-	var was := k.line
-	k.line = 0.0
-	hat(k, [[0.345, 1.89], [0.33, 1.95]], 10)
-	k.line = was
+	hat(k, [[0.34, 1.82], [0.58, 1.8, up, 0.03], [0.36, 1.9]], 9)
+	k.tone = tone.darkened(0.14)
+	hat(k, [[0.335, 1.86], [0.3, 2.07], [0.16, 2.1]], 8)
 
 
-## The small soft hat with a floppy brim of the southern roads and the youth volunteers.
+## The small cotton hat with a floppy brim of the southern roads and the youth volunteers: low flat crown, brim in waves.
 static func floppy_hat(k: MeshKit, tone: Color) -> void:
 	k.tone = tone
-	hat(k, [[0.49, 1.74, -0.02, 0.0], [0.34, 1.89], [0.3, 2.04], [0.17, 2.1]], 9)
+	var brim := PackedVector3Array()
+	var top := PackedVector3Array()
+	for i in 8:
+		var a := TAU * (i + 0.5) / 8.0
+		brim.append(Vector3(cos(a) * 0.53, 1.8 if i % 2 == 0 else 1.7, sin(a) * 0.53))
+		top.append(Vector3(cos(a) * 0.34, 1.9, sin(a) * 0.34))
+	k.loft([brim, top])
+	k.tone = tone.darkened(0.16)
+	hat(k, [[0.33, 1.86], [0.32, 2.04]], 7)
 
 
 ## American M1 steel helmet: deep round shell with a short lip, chin strap hanging.
 static func steel_helmet(k: MeshKit, tone: Color) -> void:
 	k.tone = tone
-	hat(k, [[0.4, 1.72, -0.02, -0.03], [0.375, 1.86], [0.29, 2.07], [0.1, 2.18]], 9, 1.12)
-	k.tone = tone.lightened(0.22)
-	var was := k.line
-	k.line = 0.0
+	hat(k, [[0.4, 1.72, -0.02, -0.03], [0.375, 1.86], [0.29, 2.07], [0.1, 2.18]], 8, 1.12)
+	k.tone = tone.lightened(0.35)
 	for s: float in [-1.0, 1.0]:
-		k.beam(Vector3(0.3 * s, 1.74, -0.1), Vector3(0.2 * s, 1.5, -0.2), 0.05, 0.04, Vector3.FORWARD)
-	k.line = was
+		mark(k, Vector3(0.3 * s, 1.76, -0.1), Vector3(0.2 * s, 1.47, -0.2), 0.07, Vector3(s, 0, -0.6).normalized(), 0.05)
 
 
-## The woven bamboo helmet of the Viet Minh under cloth and net, twigs stuck into it, small round red badge.
-static func woven_helmet(k: MeshKit, tone: Color, leaves: int, green := Color("5f8a3a")) -> void:
+## The woven bamboo helmet of the Viet Minh under cloth and net: cut leaves lie on it and a few stand up.
+static func woven_helmet(k: MeshKit, tone: Color, leaves: int, green := Color("5f9a3a")) -> void:
 	k.tone = tone
-	hat(k, [[0.45, 1.77], [0.355, 1.86], [0.31, 2.02], [0.13, 2.13]], 9, 1.06)
-	for i in 6:   # the net: threads from the crown to the brim
-		var a := TAU * (i + 0.25) / 6.0
-		var d := Vector3(cos(a), 0, sin(a))
-		k.tone = Color("e6d2a5")
-		mark(k, d * 0.14 + Vector3(0, 2.135, 0), d * 0.35 + Vector3(0, 1.9, 0), 0.045, (d + Vector3.UP).normalized(), 0.07)
+	hat(k, [[0.47, 1.77], [0.36, 1.86], [0.31, 2.02], [0.13, 2.13]], 7, 1.06)
 	k.tone = Color("c8281e")
-	Troop.chip(k, Vector3(0, 1.94, -0.36), 0.13, 0.14)
+	k.lathe(PackedVector2Array([Vector2(0.075, 0.0), Vector2(0.06, 0.05)]), 4, Vector3(0, 1.94, -0.32), Basis(Vector3.RIGHT, -PI * 0.5 + 0.3))
 	for i in leaves:
-		var a := 0.5 + TAU * i / leaves
-		var d := Vector3(cos(a), 0, sin(a))
-		k.tone = green if i % 2 == 0 else green.darkened(0.22)
-		leaf(k, d * 0.2 + Vector3(0, 1.98, 0), d * (0.6 + 0.08 * (i % 3)) + Vector3(0, 2.16 + 0.1 * (i % 2), 0), 0.24)
+		var a := 0.9 + 4.5 * i / leaves + 0.35 * (i % 2)   # none over the brow
+		var d := Vector3(cos(a - 0.9), 0, sin(a - 0.9))
+		k.tone = green if i % 2 == 0 else green.darkened(0.25)
+		if i % 3 == 2:
+			leaf(k, d * 0.1 + Vector3(0, 2.06, 0), d * 0.34 + Vector3(0, 2.44, 0), 0.24)
+		else:
+			leaf(k, d * 0.1 + Vector3(0, 2.14, 0), d * 0.58 + Vector3(0, 1.9, 0), 0.34)
 
 
 # ---------------------------------------------------------------- on the body
@@ -174,7 +174,7 @@ static func woven_helmet(k: MeshKit, tone: Color, leaves: int, green := Color("5
 static func webbing(k: MeshKit, tone: Color, braces := true, pouches := 2) -> void:
 	k.part(MeshKit.P_TORSO, Figure.HIP)
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(0.325, 0.85), Vector2(0.325, 0.95)]), 6, Vector3.ZERO, Basis.from_scale(Figure.WIDE))
+	k.lathe(PackedVector2Array([Vector2(0.345, 0.85), Vector2(0.345, 0.95)]), 6, Vector3.ZERO, Basis.from_scale(Figure.WIDE))
 	for i in pouches:
 		var s := -1.0 if i % 2 == 0 else 1.0
 		k.box(Vector3(0.17, 0.17, 0.1), Vector3(0.18 * s, 0.9, -0.3))
@@ -193,16 +193,16 @@ static func sash(k: MeshKit, tone: Color, s := 1.0, w := 0.12) -> void:
 	k.tone = tone
 	var was := k.line
 	k.line = 0.0
-	for z: float in [-1.0, 1.0]:
-		k.beam(Vector3(0.24 * s, 1.47, 0.12 * z), Vector3(0.06 * s, 1.22, 0.315 * z), w, 0.05, Vector3(0, 0, z))
-		k.beam(Vector3(0.06 * s, 1.22, 0.315 * z), Vector3(-0.3 * s, 0.9, 0.2 * z), w, 0.05, Vector3(0, 0, z))
+	k.beam(Vector3(0.24 * s, 1.47, -0.12), Vector3(0.06 * s, 1.22, -0.315), w, 0.05, Vector3.FORWARD)
+	k.beam(Vector3(0.06 * s, 1.22, -0.315), Vector3(-0.3 * s, 0.9, -0.2), w, 0.05, Vector3.FORWARD)
+	k.beam(Vector3(0.24 * s, 1.49, 0.14), Vector3(-0.27 * s, 0.9, 0.27), w, 0.13, Vector3.BACK)
 	k.line = was
 
 
 static func pack(k: MeshKit, tone: Color, roll: Variant = null, size := Vector3(0.48, 0.5, 0.22)) -> void:
 	k.part(MeshKit.P_TORSO, Figure.HIP)
 	k.tone = tone
-	k.box(size, Vector3(0, 1.18, 0.3 + size.z * 0.5), 0.05)
+	k.box(size, Vector3(0, 1.18, 0.3 + size.z * 0.5))
 	if roll is Color:
 		k.tone = roll
 		k.beam(Vector3(-0.34, 1.5, 0.38), Vector3(0.34, 1.5, 0.38), 0.17, 0.17)
@@ -210,15 +210,11 @@ static func pack(k: MeshKit, tone: Color, roll: Variant = null, size := Vector3(
 
 ## Foot wraps or leggings are the shins of Troop.legs; sandals cut from a tyre leave the foot bare.
 static func sandals(k: MeshKit, skin: Color) -> void:
-	var was := k.line
 	for s: float in [-1.0, 1.0]:
 		k.part(MeshKit.P_LEG_L if s < 0.0 else MeshKit.P_LEG_R, Vector3(0.15 * s, 0.85, 0.0))
 		k.tone = INK
 		k.box(Vector3(0.24, 0.05, 0.44), Vector3(0.17 * s, 0.025, -0.07))
-		k.line = 0.0
-		k.tone = INK
-		k.box(Vector3(0.215, 0.05, 0.06), Vector3(0.17 * s, 0.11, -0.12))
-		k.line = was
+		mark(k, Vector3(0.05 * s, 0.1, -0.1), Vector3(0.29 * s, 0.1, -0.16), 0.11, Vector3.UP, 0.06)
 	k.tone = skin
 
 
@@ -240,7 +236,6 @@ static func rifle(k: MeshKit, stance: String, long := 1.1, fore := 0.85, bayonet
 	var was := k.line
 	k.line = 0.0
 	k.box(Vector3(0.18, 0.05, 0.05), h + Vector3(0.1, 0.0, 0.06))      # the bolt, or the lock
-	k.beam(h + Vector3(-0.055, fore * 0.55, -0.06), h + Vector3(-0.055, fore * 0.62, 0.06), 0.02, 0.1, Vector3.FORWARD)
 	k.line = was
 	if bayonet > 0.0:
 		k.tone = BRIGHT
@@ -260,11 +255,7 @@ static func mat49(k: MeshKit) -> void:
 	k.box(Vector3(0.12, 0.46, 0.13), h + Vector3(0, 0.16, 0.03))
 	k.beam(h + Vector3(0, 0.36, 0.03), h + Vector3(0, 0.68, 0.03), 0.07, 0.07, Vector3.FORWARD)
 	k.beam(h + Vector3(0, 0.3, 0.0), h + Vector3(0, 0.27, -0.42), 0.085, 0.1, Vector3.UP)
-	k.beam(h + Vector3(0, -0.02, 0.0), h + Vector3(0, -0.1, -0.2), 0.08, 0.1, Vector3.UP)
-	k.line = 0.6
-	k.beam(h + Vector3(0, -0.06, 0.05), h + Vector3(0, -0.5, 0.03), 0.09, 0.035, Vector3.FORWARD)
-	k.beam(h + Vector3(0, -0.47, 0.05), h + Vector3(0, -0.5, -0.2), 0.11, 0.04, Vector3.UP)
-	k.line = 1.0
+	k.beam(h + Vector3(0, -0.06, 0.05), h + Vector3(0, -0.5, 0.0), 0.09, 0.05, Vector3.FORWARD)
 
 
 ## The Soviet and Chinese submachine gun with its drum: wooden stock, pierced jacket round the barrel.
@@ -274,7 +265,7 @@ static func drum_gun(k: MeshKit) -> void:
 	k.loft([_slab(h, -0.56, -0.19, 0.0, 0.1), _slab(h, -0.14, -0.07, 0.04, 0.09), _slab(h, 0.26, -0.05, 0.03, 0.09)])
 	k.tone = STEEL
 	k.box(Vector3(0.1, 0.84, 0.1), h + Vector3(0, 0.34, 0.06))
-	k.lathe(PackedVector2Array([Vector2(0.17, 0.22), Vector2(0.17, 0.33)]), 9, h + Vector3(0, 0, -0.17))
+	k.lathe(PackedVector2Array([Vector2(0.18, 0.2), Vector2(0.18, 0.33)]), 7, h + Vector3(0, 0, -0.17))
 
 
 ## Light machine gun of 1924-29: wooden butt, magazine standing on top, two legs under the muzzle.
@@ -286,7 +277,6 @@ static func machine_gun(k: MeshKit) -> void:
 	k.tone = STEEL
 	k.box(Vector3(0.13, 0.52, 0.17), h + Vector3(0, 0.1, 0.02))
 	k.beam(h + Vector3(0, 0.34, 0.03), h + Vector3(0, 1.28, 0.03), 0.075, 0.075, Vector3.FORWARD)
-	k.cone(0.07, 0.14, h + Vector3(0, 1.22, 0.03), 5)
 	k.tone = INK.lightened(0.1)
 	k.beam(h + Vector3(0, 0.2, 0.08), h + Vector3(0, 0.26, 0.42), 0.085, 0.17, Vector3.UP)
 	k.tone = STEEL

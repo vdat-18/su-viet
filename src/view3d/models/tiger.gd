@@ -25,7 +25,7 @@ static func build(k: MeshKit, _variant := 0) -> void:
 		var hip := Vector3(0.2 * s, 0.82, -0.6 if i < 2 else 0.62)
 		k.part(MeshKit.P_LEG_L if s < 0.0 else MeshKit.P_LEG_R, hip, 0.5 if i >= 2 else 0.0)
 		k.tone = BLACK
-		for y: float in [0.5, 0.66]:
+		for y: float in [0.52]:
 			Modern.mark(k, hip * Vector3(1, 0, 1) + Vector3(0.13 * s, y, -0.15), hip * Vector3(1, 0, 1) + Vector3(0.13 * s, y + 0.03, 0.15), 0.07, Vector3(s, 0, 0), 0.06)
 	Beast.body(k, 0.82)
 	k.tone = FUR
@@ -41,7 +41,9 @@ static func build(k: MeshKit, _variant := 0) -> void:
 		if i < 6:
 			for c: int in [2, 6]:
 				Beast.stripe(k, BODY, z + 0.1, c, 0.85, 0.09, 0.05 if c == 2 else -0.05)
-	# ---- head
+	# ---- head: larger than life, as in the prints
+	var was := k.xf
+	k.xf = k.xf * Transform3D(Basis.from_scale(Vector3.ONE * 1.2), Vector3(0, -0.2, 0.2))
 	Beast.head(k, Vector3(0, 1.05, -0.8))
 	k.tone = FUR
 	Beast.trunk(k, SKULL)
@@ -49,7 +51,7 @@ static func build(k: MeshKit, _variant := 0) -> void:
 	for s: float in [-1.0, 1.0]:   # cheeks in points, like a ruff
 		k.loft([PackedVector3Array([Vector3(0.14 * s, 1.02, -1.36), Vector3(0.3 * s, 1.2, -1.28), Vector3(0.3 * s, 0.9, -1.24)]),
 			PackedVector3Array([Vector3(0.2 * s, 1.0, -1.1), Vector3(0.48 * s, 1.16, -1.02), Vector3(0.43 * s, 0.82, -1.02)])])
-		k.ball(0.115, Vector3(0.085 * s, 1.03, -1.46), 6, 3, 0.85)
+		k.ball(0.12, Vector3(0.09 * s, 1.03, -1.46), 6, 2, 0.9)
 	k.box(Vector3(0.2, 0.1, 0.2), Vector3(0, 0.9, -1.36))
 	k.tone = Color("c8402a")
 	k.line = 0.0
@@ -61,30 +63,30 @@ static func build(k: MeshKit, _variant := 0) -> void:
 	k.tone = BLACK
 	k.loft([PackedVector3Array([Vector3(-0.07, 1.14, -1.56), Vector3(0.07, 1.14, -1.56), Vector3(0, 1.07, -1.56)]), PackedVector3Array([Vector3(-0.07, 1.16, -1.42), Vector3(0.07, 1.16, -1.42), Vector3(0, 1.07, -1.42)])])
 	for s: float in [-1.0, 1.0]:
-		k.tone = PALE
+		k.line = 0.6
+		k.tone = Color("ffd83a")
+		k.lathe(PackedVector2Array([Vector2(0.095, 0.0), Vector2(0.07, 0.06)]), 7, Vector3(0.15 * s, 1.28, -1.32), Basis(Vector3.UP, -0.45 * s) * Basis(Vector3.RIGHT, -PI * 0.5 + 0.25))
 		k.line = 0.0
-		k.ball(0.1, Vector3(0.15 * s, 1.3, -1.3), 6, 3)
-		k.tone = Color("f6c52c")
-		k.ball(0.078, Vector3(0.15 * s, 1.27, -1.365), 6, 3)
 		k.tone = BLACK
-		k.ball(0.04, Vector3(0.15 * s, 1.27, -1.43), 4, 2)
+		Beast._dot(k, Vector3(0.16 * s, 1.285, -1.385), 0.055, Vector3(0.3 * s, 0.1, -1).normalized())
 		Modern.mark(k, Vector3(0.05 * s, 1.35, -1.36), Vector3(0.27 * s, 1.45, -1.2), 0.07, Vector3(0, 0.6, -0.8), 0.05)
 		k.line = 1.0
 		k.tone = FUR
-		k.ball(0.12, Vector3(0.24 * s, 1.47, -0.98), 6, 3)
+		k.lathe(PackedVector2Array([Vector2(0.14, 0.0), Vector2(0.12, 0.08)]), 7, Vector3(0.25 * s, 1.47, -0.98), Basis(Vector3.RIGHT, -PI * 0.5))
 		k.line = 0.0
 		k.tone = BLACK
-		k.ball(0.07, Vector3(0.245 * s, 1.49, -1.06), 5, 3)
+		Beast._dot(k, Vector3(0.25 * s, 1.47, -1.07), 0.085, Vector3(0, 0.2, -1).normalized())
 		k.line = 1.0
 	k.tone = BLACK
 	for z: float in [-1.2, -1.06, -0.92]:
 		Beast.stripe(k, SKULL, z, 0, 0.9, 0.075)
 	for c: int in [2, 6]:
 		Beast.stripe(k, SKULL, -0.98, c, 0.8, 0.07)
+	k.xf = was
 	# ---- tail: up and over in the S of the prints
-	Beast.loose(k, Vector3(0, 0.95, 0.9))
+	k.part(Beast.TAIL, Vector3(0, 0.95, 0.9))
 	var path := [Vector3(0, 0.95, 0.88), Vector3(0, 0.9, 1.18), Vector3(0.03, 1.08, 1.42), Vector3(0.05, 1.38, 1.42), Vector3(0.03, 1.58, 1.24), Vector3(0, 1.62, 1.02)]
 	for i in 5:
 		k.tone = FUR if i % 2 == 0 and i < 4 else BLACK
-		k.tube(PackedVector3Array([path[i], path[i + 1]]), 0.075, 0.072, 5)
+		k.tube(PackedVector3Array([path[i], path[i + 1]]), 0.08, 0.077, 4)
 	k.part(MeshKit.P_BODY)
