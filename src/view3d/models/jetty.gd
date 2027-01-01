@@ -52,13 +52,17 @@ static func _creek(k: MeshKit) -> void:
 			var w: float = q[2]
 			ribs.append(PackedVector3Array([Vector3((x - 0.25) * d, -0.8, q[0]), Vector3((x + w + 0.3) * d, -0.8, q[0]), Vector3((x + w) * d, q[3], q[0]), Vector3((x + 0.45) * d, q[3], q[0])]))
 		k.loft(ribs)
+		k.tone = Color("7c8244")   # grass on its back
+		k.line = 0.0
+		k.loft([_sod(4.9 * d, 1.1, -2.0, 0.68), _sod(5.15 * d, 1.45, 1.5, 0.9), _sod(5.2 * d, 1.5, 4.0, 0.95)])
+		k.line = 1.0
 		k.part(MeshKit.P_SAIL)
 		k.line = 0.6
 		for i in 17:
 			var t := i / 16.0
 			var x := (3.75 + 2.6 * fposmod(i * 0.618, 1.0) * (0.5 + 0.5 * t)) * d
 			var foot := Vector3(x, 0.3, lerpf(-3.1, 3.7, t))
-			var h := 2.4 + 0.5 * sin(i * 1.9)
+			var h := 2.5 + 0.5 * sin(i * 1.9)
 			var tip := foot + Vector3(-0.35 * d + 0.3 * sin(i * 2.4), h, 0.3 * cos(i * 2.4))
 			k.tone = [Color("a39a4a"), Color("7f8a3c"), Color("b8ae5c")][i % 3]
 			Nature.blade(k, foot, tip, 0.5, 0.25)
@@ -67,3 +71,7 @@ static func _creek(k: MeshKit) -> void:
 				Nature.spindle(k, tip - Vector3(0, 0.5, 0), tip + Vector3(0.1, 0.8, 0), 0.4, 0.25)
 		k.line = 1.0
 		k.part(MeshKit.P_BODY)
+
+
+static func _sod(x: float, w: float, z: float, y: float) -> PackedVector3Array:
+	return PackedVector3Array([Vector3(x - w, y, z), Vector3(x + w, y, z), Vector3(x, y + 0.22, z)])

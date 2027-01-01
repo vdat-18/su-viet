@@ -112,7 +112,7 @@ static func _landing(k: MeshKit) -> void:
 	s.planks(0.05, 3.5, 0.9, Color("b98a52"), Color("d2a468"))
 	s.flush()
 	k.tone = Color("8a5a30")
-	for z: float in [-1.75, 0.55, 1.95]:
+	for z: float in [-1.75, 1.95]:
 		k.box(Vector3(s.rib(z)[1] * 2.0 - 0.1, 0.1, 0.3), Vector3(0, s.rib(z)[2] - 0.04, z))
 	var sailor := {"skin": Color("dcae80"), "coat": Color("f0e8d4"), "legs": Color("f0e8d4"), "sash": Color("2a3350"), "hat": "boater", "hat_tone": Color("d9b15a")}
 	var marine := {"skin": Color("dcae80"), "coat": Color("2a3350"), "legs": Color("d9d2bd"), "hem": 0.5, "sash": Color("f0e8d4"), "hat": "kepi", "hat_tone": Color("f4eedd"), "held": "musket"}
