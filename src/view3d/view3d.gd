@@ -923,10 +923,12 @@ func unit_left(e: Unit, killed: bool) -> void:
 	if fallen.size() >= 14:
 		fallen.pop_front()
 	var how := _way_out(e, a)
-	var d := {"key": a.key, "x": Transform3D(Basis(Vector3.UP, a.yaw).scaled(Vector3.ONE * a.size), Coords.to3(e.position, foot(e.position))), "how": how, "t": 0.0,
+	var yaw := a.yaw if not a.faces else PI + clampf(angle_difference(PI, a.yaw), -0.55, 0.55)   # as he was drawn: a cloud does not show us its back now
+	var d := {"key": a.key, "x": Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * a.size), Coords.to3(e.position, foot(e.position))), "how": how, "t": 0.0,
 		"chief": e.is_boss, "cracks": 0,
 		"life": {"fall": 1.1, "wreck": SINK if not e.is_boss else 3.4, "leave": 1.6, "yield": 3.4, "caught": 4.5, "flee": 4.0, "calm": 2.6, "silent": 6.0}[how],
-		"who": a.who, "at": a.at, "big": CHIEF_SIZE if a.afloat else 1.0, "afloat": a.afloat, "side": 1.0 if a.seed > 0.5 else -1.0, "beat": a.beat, "seed": a.seed}
+		"who": a.who, "at": a.at, "big": CHIEF_SIZE if a.afloat else 1.0, "afloat": a.afloat, "side": 1.0 if a.seed > 0.5 else -1.0, "beat": a.beat, "seed": a.seed,
+		"through": SEE_THROUGH if e.is_boss and not a.afloat else 0.0, "shrink": 0.3 if a.spec["as"] == "cloud" else 0.0}
 	if a.spec["as"] == "fort":
 		d["x"] = Transform3D(Basis(Vector3.UP, PI).scaled(Vector3.ONE * a.size), d["x"].origin)
 	fallen.append(d)
@@ -988,8 +990,9 @@ func _draw_fallen(delta: float) -> void:
 				act = 0.0 if k < 0.85 else LEAVE + minf((k - 0.85) * 6.5, 0.98)
 			_:         # "leave", "calm"
 				act = LEAVE + minf(k, 0.98)
+				x.basis = x.basis.scaled(Vector3.ONE * (1.0 - float(d["shrink"]) * k))
 		var beat := fposmod(float(d["beat"]) + (float(d["t"]) if how == "flee" else 0.0), 1.0)
-		_batch(d["key"]).add(x, tone, Color(beat, act, 0.0, d["seed"] + (10.0 if how == "wreck" else 0.0)))
+		_batch(d["key"]).add(x, tone, Color(beat, act, d["through"], d["seed"] + (10.0 if how == "wreck" else 0.0)))
 		if d["who"] != "" and how != "wreck":   # a wreck has nobody on deck: they jumped
 			_batch(d["who"]).add(x * Transform3D(Basis.from_scale(Vector3.ONE * float(d["big"])), d["at"]), tone, Color(0.0, act, 0.0, d["seed"]))
 

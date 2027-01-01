@@ -29,9 +29,22 @@
   {"m": "tree/0", "at": [0.3, -0.05]},
   {"m": "hill/0", "at": [0.52, -0.22], "s": 2.2, "turn": 70, "haze": 0.42},
   {"m": "hill/1", "at": [0.88, -0.19], "s": 2.0, "turn": 200, "haze": 0.34, "extra": true},
-  {"m": "hut/0", "at": [0.1, -0.07], "turn": 10},
-  {"m": "hut/0", "at": [0.45, -0.08], "turn": -12},
-  {"m": "hut/0", "at": [0.64, -0.07], "turn": 6, "extra": true}
+  {"m": "hut/0", "at": [0.1, -0.034], "turn": 10},
+  {"m": "hut/0", "at": [0.45, -0.034], "turn": -12},
+  {"m": "hut/0", "at": [0.64, -0.034], "turn": 6, "extra": true},
+  {"m": "field/2", "at": [0.05, 0.66], "thin": false},
+  {"m": "field/3", "at": [0.097, 0.66], "thin": false},
+  {"m": "field/3", "at": [0.05, 0.722], "thin": false},
+  {"m": "field/2", "at": [0.097, 0.722], "thin": false},
+  {"m": "field/2", "at": [0.05, 0.16], "thin": false},
+  {"m": "field/3", "at": [0.097, 0.16], "thin": false},
+  {"m": "sampan/1", "at": [0.186, 0.13], "turn": 4, "thin": false},
+  {"m": "sampan/0", "at": [0.213, 0.72], "turn": 176, "thin": false},
+  {"m": "tree/2", "at": [0.03, 0.5], "s": 0.9},
+  {"m": "tree/1", "at": [0.245, -0.045]},
+  {"m": "hut/0", "at": [0.055, -0.035], "turn": 6},
+  {"m": "hut/0", "at": [0.36, -0.034], "turn": -6},
+  {"m": "hut/0", "at": [0.74, -0.034], "turn": 5, "extra": true}
  ],
  "shot": {"enemy": "projectile/3"}
 }
