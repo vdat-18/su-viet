@@ -94,7 +94,7 @@ func words(run) -> Array:
 	var out := []
 	for i in 2:
 		var on: bool = float(r.left[i]) > 0.0
-		out.append(Kit.word(r.pts[i] + Vector2(0, 74 if i == 0 else 84), r._s("lh_name_river" if i == 0 else "lh_name_land"), ("✓ " + r._s("lh_state_on") % int(ceil(float(r.left[i])))) if on else "", -1.0, 1.0, UI.GOLD_LIGHT if on else UI.PAPER))
+		out.append(Kit.word(r.pts[i] + Vector2(0, (176 if on else 106) if i == 0 else 84), r._s("lh_name_river" if i == 0 else "lh_name_land"), ("✓ " + r._s("lh_state_on") % int(ceil(float(r.left[i])))) if on else "", -1.0, 1.0, UI.GOLD_LIGHT if on else UI.PAPER))
 	return out
 
 

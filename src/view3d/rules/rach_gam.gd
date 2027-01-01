@@ -86,7 +86,7 @@ func marks(c: Node2D, run) -> void:
 	var r = run.rule
 	var top: float = run._bank_top()
 	for x: float in [r._x0(), r._x1()]:
-		DrawKit.dashed(c, Vector2(x, top), Vector2(x, run._bank_bot()), Color(UI.GOLD, 0.6), 5.0, 18.0)
+		DrawKit.dashed(c, Vector2(x, top), Vector2(x, run._bank_bot()), Color(Kit.BRIGHT, 0.75), 6.0, 18.0)
 	var ready: bool = not r.sprung and r.in_count >= r.MIN_IN and r.meter >= r.READY
 	Kit.ring(c, r._ring(), r.RING_R, -1.0 if r.sprung else r.ring_prog, UI.JADE if ready else (Color(UI.GOLD, 0.4) if r.sprung else UI.GOLD), ready)
 	for s: Dictionary in r.splashes:
