@@ -9,9 +9,12 @@ const Coords := preload("res://src/view3d/coords.gd")
 const Batch := preload("res://src/view3d/batch.gd")
 const Fx3D := preload("res://src/view3d/fx3d.gd")
 const PUFFS := 90
-const RAIN := 320          # streaks at rain 1
+const RAIN := 260          # streaks at rain 1
 const LEAVES := 40         # at wind 1
 const SPARKS := 60         # at embers 1
+const PALE := Color(0.93, 0.96, 0.95, 0.75)   # strokes of rain
+const DARK := Color(0.26, 0.36, 0.42, 0.6)
+const PLAIN := Color(0, 0, 0, 0)
 const EARTH := Color("7a5a38")
 
 var rain := 0.0
@@ -27,6 +30,7 @@ var _rng := RandomNumberGenerator.new()
 var _fires: Array = []     # [at, size] of this frame
 var _glints: Array = []
 var _live: Array = []      # puffs: {p, v, t, life, s, grow, tone, fall}
+var _seeds := PackedVector3Array()   # where each streak of rain has its place
 var _spots: Array = []     # {p, r, t}
 
 
@@ -157,16 +161,24 @@ func _fall(eye: Transform3D, focus: Vector3, dist: float, level: float) -> void:
 	var part := 0.35 if low else 1.0
 	var n := int(RAIN * rain * part)
 	var slant := 0.10 + 0.75 * wind
+	if n > 0 and _seeds.size() < RAIN:
+		for j in RAIN:
+			_seeds.append(Vector3(_h(j, 1.0), _h(j, 2.0), _h(j, 3.0)))
+	var way := Vector3(-slant, 1.0, 0.0).normalized()   # three lengths of stroke, worked out once: this is the longest loop here
+	var west := focus.x - box.x * 0.5
+	var north := focus.z - box.z * 0.62
+	var drift := _t * 34.0 * slant - west
+	var strokes: Array[Basis] = []
+	for k in 3:
+		strokes.append(Basis(eye.basis.x * 0.085, eye.basis.z, way * (2.2 + k * 0.8)))
 	for j in n:
-		var h := Vector3(_h(j, 1.0), _h(j, 2.0), _h(j, 3.0))
-		var p := _cell(Vector3(h.x * box.x + _t * 34.0 * slant, h.y * box.y - _t * 34.0, h.z * box.z), box, focus)
-		p.y = level + fposmod(h.y * box.y - _t * (32.0 + 6.0 * h.x), box.y)
-		var way := Vector3(-slant, 1.0, 0.0).normalized()
-		quads.add(Transform3D(eye.basis.x * 0.085, eye.basis.z, way * (2.2 + h.x * 1.6), p), Color(0.93, 0.96, 0.95, 0.75) if j % 3 == 0 else Color(0.26, 0.36, 0.42, 0.6), Color(0, 0, 0, 0))
-		if j % 4 == 0:   # where one has come down
-			var k := fposmod(_t * 2.2 + h.z, 1.0)
-			var q := _cell(Vector3(_h(j, 5.0 + floorf(_t * 2.2 + h.z)) * box.x, 0, _h(j, 7.0 + floorf(_t * 2.2 + h.z)) * box.z), box, focus)
-			quads.lay(q.x, level + 0.08, q.z, 0.15 + 0.55 * k, 0.15 + 0.55 * k, 0.0, Color(0.9, 0.92, 0.86, 0.5 * (1.0 - k)), 1.0, 0.72)
+		var h := _seeds[j]
+		var p := Vector3(west + fposmod(h.x * box.x + drift, box.x), level + fposmod(h.y * box.y - _t * (32.0 + 6.0 * h.x), box.y), north + fposmod(h.z * box.z - north, box.z))
+		quads.add(Transform3D(strokes[j % 3], p), PALE if j % 3 == 0 else DARK, PLAIN)
+		if j % 6 == 0:   # where one has come down
+			var beat := _t * 2.2 + h.z
+			var k := fposmod(beat, 1.0)
+			quads.lay(west + fposmod(_h(j, 5.0 + floorf(beat)) * box.x - west, box.x), level + 0.08, north + fposmod(_h(j, 7.0 + floorf(beat)) * box.z - north, box.z), 0.15 + 0.55 * k, 0.15 + 0.55 * k, 0.0, Color(0.9, 0.92, 0.86, 0.5 * (1.0 - k)), 1.0, 0.72)
 	for j in int(LEAVES * wind * part):
 		var h := Vector3(_h(j, 11.0), _h(j, 12.0), _h(j, 13.0))
 		var fast := 7.0 + 13.0 * wind * (0.6 + h.y)
