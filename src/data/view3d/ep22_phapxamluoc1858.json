@@ -9,7 +9,8 @@
   "hero": {"m": "hero_young", "boat": "sampan/1"},
   "ally:spear": {"m": "soldier_dai/11", "boat": "sampan/1"},
   "ally:archer": {"m": "soldier_dai/12", "boat": "sampan/1"},
-  "hero_ally": {"m": "hero_friend/12", "boat": "sampan/1"}
+  "hero_ally": {"m": "hero_friend/12", "boat": "sampan/1"},
+  "folk": "people_new/0"
  },
  "end": "flee",
  "ground": {"grass": "#a8a45c", "grass2": "#7f8a4a", "earth": "#ecd59a", "day": "#fff8e6", "mist": "#dce8ea"},
@@ -17,5 +18,6 @@
  "props": [
   {"m": "hill/1", "at": [0.3, -0.3], "s": 2.6, "haze": 0.35},
   {"m": "hill/1", "at": [0.55, -0.34], "s": 2.8, "turn": 120, "haze": 0.4}
- ]
+ ],
+ "shot": {"enemy": "projectile/4"}
 }

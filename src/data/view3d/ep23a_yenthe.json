@@ -8,7 +8,8 @@
   "boss": "soldier_west/12",
   "hero": "hero_young",
   "ally:spear": "soldier_dai/13",
-  "ally:archer": "soldier_dai/14"
+  "ally:archer": "soldier_dai/14",
+  "folk": "people_new/0"
  },
  "end": "yield",
  "ground": {"grass": "#5f7a44", "grass2": "#4a6a3c", "earth": "#9a4f2e", "road": "#a86040", "day": "#f4f0e2", "mist": "#d8dcd0"},
@@ -19,5 +20,7 @@
   {"m": "hill/1", "at": [0.88, -0.17], "s": 2.0, "turn": 200, "haze": 0.45, "extra": true},
   {"m": "hut/5", "at": [0.3, -0.05]},
   {"m": "hut/5", "at": [0.36, -0.06], "turn": 10}
- ]
+ ],
+ "shot": {"enemy": "projectile/4"},
+ "fall": "leave"
 }

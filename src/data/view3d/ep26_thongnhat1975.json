@@ -10,7 +10,8 @@
   "ally:volunteer": "people_new/6",
   "ally:villager": "people_new/0",
   "ally:sandbag": "people_new/7",
-  "target": "bridge/1"
+  "target": "bridge/1",
+  "folk": "people_new/0"
  },
  "as": {"light": "cloud", "archer": "cloud", "heavy": "cloud", "boss": "cloud"},
  "end": "calm",
@@ -25,5 +26,5 @@
   {"m": "hut/0", "at": [0.27, -0.075], "turn": -12},
   {"m": "hut/0", "at": [0.34, -0.06], "turn": 6, "extra": true}
  ],
- "shot": {"ally:sandbag": "projectile/5"}
+ "shot": {"enemy": "projectile/3"}
 }

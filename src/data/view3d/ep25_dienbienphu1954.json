@@ -8,7 +8,8 @@
   "boss": "fort/1",
   "hero": "hero_young",
   "ally:soldier": "soldier_vm/2",
-  "ally:rifleman": "soldier_vm/3"
+  "ally:rifleman": "soldier_vm/3",
+  "folk": "people_new/0"
  },
  "as": {"boss": "fort"},
  "end": "silent",
@@ -20,5 +21,6 @@
   {"m": "hill/0", "at": [0.52, -0.2], "s": 2.2, "turn": 70, "haze": 0.6},
   {"m": "hill/1", "at": [0.88, -0.17], "s": 2.0, "turn": 200, "haze": 0.55, "extra": true}
  ],
- "shot": {"ally:rifleman": "projectile/4", "archer": "projectile/4", "boss": "projectile/4"}
+ "shot": {"enemy": "projectile/4"},
+ "fall": "leave"
 }

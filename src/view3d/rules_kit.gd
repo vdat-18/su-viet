@@ -1,0 +1,39 @@
+extends RefCounted
+## The three pieces nearly every rule of a battle draws (docs/ui/18-ban-3d.md, "Viết một cảnh"): a ring on the ground with
+## the progress round it, a flag that changes hands, and words over a spot. For src/view3d/rules/*.gd.
+
+const DrawKit := preload("res://src/game/draw_kit.gd")
+const Pal := preload("res://src/core/palette.gd")
+const Access := preload("res://src/core/access.gd")
+
+
+## For marks(): a soft ring of `r` battle pixels; `frac` 0..1 fills the arc round it (< 0 = none); `beat` = asks to be entered.
+static func ring(c: CanvasItem, p: Vector2, r: float, frac := -1.0, col := UI.GOLD, beat := true) -> void:
+	var t := 0.5 if Access.reduce_motion() or not beat else 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.004)
+	DrawKit.disc(c, p, r, Color(col, 0.10))
+	DrawKit.circle_line(c, p, r, Color(UI.INK, 0.45), 7.0, 40)
+	DrawKit.circle_line(c, p, r, Color(col, 0.55 + 0.35 * t), 4.0, 40)
+	if frac > 0.0:
+		DrawKit.arc(c, p, r - 9.0, -PI * 0.5, -PI * 0.5 + TAU, 40, Color(UI.INK, 0.35), 10.0)
+		DrawKit.arc(c, p, r - 9.0, -PI * 0.5, -PI * 0.5 + TAU * minf(frac, 1.0), 40, UI.GREEN, 7.0)
+
+
+## For step(): `mine` 0 = theirs .. 1 = ours: brown, gold while it is being won, then our red. Not by colour alone: add a
+## word() with "✓" when it is ours, and it grows a little.
+static func flag(v, p: Vector2, mine: float, size := 1.0, model := "flag/0") -> void:
+	var tone := Color("5c5348")
+	if mine >= 1.0:
+		tone = Pal.pick("ally", UI.RED)
+	elif mine > 0.0:
+		tone = UI.GOLD
+	v.put(model, p, 0.0, size * (0.85 + 0.15 * clampf(mine, 0.0, 1.0)), tone)
+
+
+## For words(): one line over `p`, a smaller one under it, and a bar if `bar` is 0..1. `up` = metres above the ground.
+static func word(p: Vector2, text: String, sub := "", bar := -1.0, up := 6.0, col := UI.GOLD_LIGHT) -> Dictionary:
+	return {"p": p, "up": up, "text": text, "sub": sub, "col": col, "bar": bar}
+
+
+## For key(): the sheet of the marks is painted again only when this number changes. Use it while a ring beats.
+static func beat(times_a_second := 15) -> int:
+	return 0 if Access.reduce_motion() else Time.get_ticks_msec() * times_a_second / 1000

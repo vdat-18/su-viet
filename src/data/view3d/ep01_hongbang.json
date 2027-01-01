@@ -21,5 +21,6 @@
   {"m": "hut/1", "at": [0.27, -0.075], "turn": -12},
   {"m": "hut/1", "at": [0.34, -0.06], "turn": 6, "extra": true}
  ],
- "fx": {"rain": 0.4, "wind": 0.5}
+ "fx": {"rain": 0.4, "wind": 0.5},
+ "shot": {"enemy": "projectile/3"}
 }

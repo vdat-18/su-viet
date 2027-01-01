@@ -30,7 +30,8 @@ static var missing: Array[String] = []    # asked for and not there
 ## The script of a model, null if there is none.
 static func file(id: String) -> GDScript:
 	if not _src.has(id):
-		_src[id] = load(DIR + id + ".gd") if id != "" and ResourceLoader.exists(DIR + id + ".gd") else null
+		var f: GDScript = load(DIR + id + ".gd") if id != "" and ResourceLoader.exists(DIR + id + ".gd") else null
+		_src[id] = f if f != null and f.can_instantiate() else null   # one that does not compile counts as missing
 	return _src[id]
 
 

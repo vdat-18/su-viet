@@ -9,7 +9,8 @@
   "hero": "hero_young",
   "ally:villager": "people_new/0",
   "ally:sandbag": "people_new/1",
-  "target": "hall/0"
+  "target": "hall/0",
+  "folk": "people_new/0"
  },
  "as": {"light": "cloud", "archer": "cloud", "heavy": "cloud", "boss": "cloud"},
  "end": "calm",
@@ -24,5 +25,5 @@
   {"m": "tree/2", "at": [0.58, -0.065]},
   {"m": "tree/1", "at": [0.75, -0.06]}
  ],
- "shot": {"ally:sandbag": "projectile/5"}
+ "shot": {"enemy": "projectile/3"}
 }
