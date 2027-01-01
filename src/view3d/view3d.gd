@@ -346,13 +346,14 @@ func _look(delta: float) -> void:
 	if not _calm and run.coop == null and run._ahead.dot(_mid) < 0.0:   # he draws back before them: still look at them
 		at -= run._ahead * 0.85
 	var want := Coords.to3(at)
-	want.z -= (2.0 if run.hud_touchy else 3.5) + _north   # the plates cover the top: the fight stands a little below the middle
+	var up := _north * clampf((run.WH * Coords.M * 0.88 - want.z) / (run.WH * Coords.M * 0.35), 0.0, 1.0)   # less and less towards the south shore
+	want.z -= (2.0 if run.hud_touchy else 3.5) + up   # the plates cover the top: the fight stands a little below the middle
 	var half := dist * tan(Coords.FOV * 0.5) * canvas.x / canvas.y
 	want.x = _keep(want.x, half - 9.0, run.WW * Coords.M - half + 9.0)
 	var probe := Coords.camera_at(Vector3.ZERO, dist)
 	var north := -Coords.ground(probe, canvas, Vector2(canvas.x * 0.5, 0.0)).y * Coords.M
 	var south := Coords.ground(probe, canvas, Vector2(canvas.x * 0.5, canvas.y)).y * Coords.M
-	want.z = _keep(want.z, north - 15.0 - _north, run.WH * Coords.M - south - 5.0)   # the south bank is empty: little of it
+	want.z = _keep(want.z, north - 15.0 - up, run.WH * Coords.M - south - 5.0)   # the south bank is empty: little of it
 	focus = focus.lerp(want, 1.0 - exp(-7.0 * delta))
 	eye = _opening(delta) if _sweep >= 0.0 else _with_hero(_leaning(delta))
 	_inv = eye.affine_inverse()
