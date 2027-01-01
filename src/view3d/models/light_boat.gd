@@ -47,7 +47,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 	k.box(Vector3(0.12, 0.62, 0.95), s.gun(-2.0, 1.0, 0.1, -0.08), 0.0, s.turn(-2.0, 1.0))
 	k.box(Vector3(0.12, 0.62, 0.95), s.gun(-2.0, -1.0, 0.1, -0.08), 0.0, s.turn(-2.0, -1.0))
 	for i in 2:
-		k.place(Soldier.build.bind(0), Vector3(0.0, 0.34, 1.2 + 1.5 * i), CREW, 0, 0.1 * i)
+		k.place(Soldier.build.bind([0, 4][i]), Vector3(0.0, 0.34, 1.2 + 1.5 * i), CREW, 0, 0.1 * i)
 		for d: float in [-1.0, 1.0]:
 			oar(k, s.gun(0.6 + 1.5 * i, d, 0.04), d, 2.0, 0.1 * i)
 	if variant == 1:

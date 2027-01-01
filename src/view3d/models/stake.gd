@@ -3,7 +3,7 @@ extends RefCounted
 ## water of run.STAKE_LINE, so most of it is below: the view moves only the water. They lean towards -X: the view turns
 ## that up the river, against the ebb, so that the ships of the falling tide run onto the points.
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
-const SIZE := Vector3(3.0, 5.0, 1.8)
+const SIZE := Vector3(3.0, 5.0, 1.9)
 const TRIS := 120
 const VARIANTS := 4   # 0 = plain, 1 = with fire at the tip, 2 = no iron, hidden under cut grass (ep17), 3 = low bamboo spikes on dry ground (y = 0 is the ground)
 const TIP := 1.05     # height of the point above y = 0
