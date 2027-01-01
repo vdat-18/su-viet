@@ -162,6 +162,8 @@ func _lay() -> void:
 					_blob(s["a"], float(s["r"]) * M + 0.7, float(s["r"]) * M + 0.7, TRODDEN, layer * 0.008 + 0.01, int(s["seed"]))
 				else:
 					_strip(PackedVector2Array([s["a"], (s["a"] + s["b"]) * 0.5, s["b"]]), float(s["r"]) * M + 0.5, TRODDEN, layer * 0.008 + 0.01)
+	for q: Dictionary in scene.get("paint", []):
+		_paint(q)
 	if _idx.is_empty():
 		mesh = null
 		return
@@ -175,6 +177,20 @@ func _lay() -> void:
 	a.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
 	mesh = a
 	material_override = ground_mat
+
+
+## scene.paint: water, a road, sand ... that only this picture has; the rules know nothing of it, so nothing deep or steep.
+## {"t": a kind of ORDER, "pts": [[x, y], ...], "w": metres to each side} or {"t", "at": [x, y], "r": [metres, metres]}
+func _paint(q: Dictionary) -> void:
+	var kind: int = ORDER.get(str(q.get("t", "road")), ROAD)
+	var y := float(q.get("y", 0.005))
+	if q.has("pts"):
+		var curve := Curve2D.new()
+		for a: Array in q["pts"]:
+			curve.add_point(_at(a))
+		_strip(curve.get_baked_points() if q["pts"].size() > 1 else PackedVector2Array(), float(q.get("w", 5.0)), kind, y)
+	else:
+		_blob(_at(q["at"]), float(q["r"][0]), float(q["r"][1]), kind, y, int(q.get("seed", 7)))
 
 
 func _corner(p: Vector2, y: float, run_: Vector2, kind: int, e: float) -> void:
