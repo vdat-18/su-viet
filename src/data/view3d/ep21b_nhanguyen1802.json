@@ -17,13 +17,44 @@
   {"m": "hill/0", "at": [0.52, -0.2], "s": 2.2, "turn": 70, "haze": 0.5},
   {"m": "hill/1", "at": [0.88, -0.17], "s": 2.0, "turn": 200, "haze": 0.45, "extra": true},
   {"m": "tree/0", "at": [0.3, -0.05]},
-  {"m": "tree/0", "at": [0.7, -0.05], "s": 1.1}
+  {"m": "tree/0", "at": [0.7, -0.05], "s": 1.1},
+  {"m": "hut/0", "at": [0.08, -0.034], "turn": 8},
+  {"m": "tree/2", "at": [0.135, -0.05]},
+  {"m": "hut/0", "at": [0.42, -0.034], "turn": -8},
+  {"m": "tree/1", "at": [0.475, -0.05]},
+  {"m": "hut/0", "at": [0.6, -0.034], "turn": 6, "extra": true},
+  {"m": "tree/2", "at": [0.8, -0.05]},
+  {"m": "hut/0", "at": [0.9, -0.034], "turn": -6, "extra": true},
+  {"m": "field/3", "at": [0.07, 0.76], "thin": false},
+  {"m": "field/2", "at": [0.117, 0.76], "thin": false},
+  {"m": "field/2", "at": [0.164, 0.76], "thin": false, "extra": true},
+  {"m": "field/3", "at": [0.07, 0.82], "thin": false},
+  {"m": "field/3", "at": [0.117, 0.82], "thin": false},
+  {"m": "field/2", "at": [0.164, 0.82], "thin": false, "extra": true},
+  {"m": "field/2", "at": [0.395, 0.07], "thin": false},
+  {"m": "field/3", "at": [0.442, 0.07], "thin": false},
+  {"m": "field/2", "at": [0.489, 0.07], "thin": false},
+  {"m": "field/3", "at": [0.84, 0.09], "thin": false},
+  {"m": "field/3", "at": [0.887, 0.09], "thin": false},
+  {"m": "field/2", "at": [0.934, 0.09], "thin": false, "extra": true},
+  {"m": "field/2", "at": [0.84, 0.15], "thin": false},
+  {"m": "field/3", "at": [0.887, 0.15], "thin": false},
+  {"m": "field/2", "at": [0.934, 0.15], "thin": false, "extra": true},
+  {"m": "field/2", "at": [0.62, 0.88], "thin": false},
+  {"m": "field/3", "at": [0.667, 0.88], "thin": false},
+  {"m": "tree/3", "at": [0.985, 0.33], "s": 0.8},
+  {"m": "tree/2", "at": [0.02, 0.3]}
+ ],
+ "patches": [
+  {"kind": "trodden", "at": [0.3, 0.3], "r": [15, 10]},
+  {"kind": "trodden", "at": [0.5, 0.66], "r": [15, 10]},
+  {"kind": "trodden", "at": [0.72, 0.36], "r": [15, 10]}
  ],
  "features": {
   "hut": "hut/0",
   "rock": {"m": "rock/0", "scale": 1.15},
   "forest": "tree_light/0"
  },
- "clear": [[0.3, 0.245, 9.5], [0.3, 0.31, 8]],
+ "clear": [[0.3, 0.245, 10.5], [0.3, 0.31, 10.5], [0.352, 0.28, 7]],
  "view": {"north": 5}
 }

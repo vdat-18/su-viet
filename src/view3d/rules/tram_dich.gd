@@ -8,6 +8,7 @@ const Coords := preload("res://src/view3d/coords.gd")
 const HOUSE := Vector2(0, -84)      # the middle of the ring stays free
 const RUNNER := "people_new/10"
 const RIDER := "horse/2"
+const BRIGHT := Color("ffd24d")      # UI.GOLD on ink reads as brown on straw-coloured ground
 const PACE := 150.0                 # battle pixels a second
 
 var _ways := {}                     # "0-1" -> [points, lengths]
@@ -31,8 +32,29 @@ func still(run) -> Array:
 	var out := []
 	for s: Dictionary in run.rule.st:
 		var p: Vector2 = s["p"]
-		out.append(["hut", 4, Transform3D(Basis().scaled(Vector3.ONE * 1.2), Coords.to3(p + HOUSE)), Color.WHITE, 0.0, false, -1.0])
-		out.append(["goods", 0, Transform3D(Basis(Vector3.UP, 0.4), Coords.to3(p + Vector2(-78 * _yard(run, p), -40))), Color.WHITE, 0.0, true, 0.0])
+		out.append(["hut", 4, Transform3D(Basis().scaled(Vector3.ONE * 1.2), Coords.to3(p + HOUSE + Vector2(24 * _yard(run, p), 0))), Color.WHITE, 0.0, false, -1.0])
+		out.append(["goods", 0, Transform3D(Basis(Vector3.UP, 0.4), Coords.to3(p + Vector2(-64 * _yard(run, p), -36))), Color.WHITE, 0.0, true, 0.0])
+	return out
+
+
+## A beaten way from every house down to the road: one sees where the road is and that the three belong to it.
+func lay(run) -> Array:
+	var out := []
+	if run.terrain == null:
+		return out
+	for s: Dictionary in run.rule.st:
+		var p: Vector2 = s["p"]
+		var near := Vector2.INF
+		for z: Dictionary in run.terrain.zones:
+			if str(z["t"]) == "road" and z["kind"] == "line":
+				for q: Vector2 in z["pts"]:
+					if q.distance_to(p) < near.distance_to(p):
+						near = q
+		if near != Vector2.INF:
+			var on := PackedVector2Array()
+			for k in 7:
+				on.append((p + Vector2(0, -20)).lerp(near, k / 6.0) + Vector2(14.0 * sin(k * 1.1), 0))
+			out.append({"t": "road", "pts": on, "hw": 17.0})
 	return out
 
 
@@ -43,12 +65,12 @@ func step(v, run, _delta: float, calm: bool) -> void:
 		var s: Dictionary = r.st[i]
 		var p: Vector2 = s["p"]
 		var side := _yard(run, p)
-		Kit.flag(v, p + Vector2(84 * side, -30), 1.0 if s["open"] else float(s["prog"]) / r.OPEN_TIME * 0.9, 1.05)
-		v.put("horse/0", p + Vector2(74 * side, -72), 1.1 * side, 2.0, Color.WHITE, Color(0.0 if calm else fposmod(r._t * 0.25 + i * 0.3, 1.0), 0, 0, 0.3 * i))
+		Kit.flag(v, p + Vector2(112 * side, -22), 1.0 if s["open"] else float(s["prog"]) / r.OPEN_TIME * 0.9, 1.05)
+		v.put("horse/0", p + Vector2(112 * side, -74), 1.1 * side, 2.0, Color.WHITE, Color(0.0 if calm else fposmod(r._t * 0.25 + i * 0.3, 1.0), 0, 0, 0.3 * i))
 		if s["open"]:
 			open.append(i)
 		if not s["open"] or r.opened < 2:
-			v.put(RUNNER, p + Vector2(-46 * side, -40), PI + 0.4, 2.4, Color.WHITE, Color(0.0 if calm else fposmod(r._t * 0.4, 1.0), 0, 0, 0.4))
+			v.put(RUNNER, p + Vector2(-30 * side, -32), PI + 0.4, 2.4, Color.WHITE, Color(0.0 if calm else fposmod(r._t * 0.4, 1.0), 0, 0, 0.4))
 	for n in open.size() - 1:
 		var way := _way(run, open[n], open[n + 1])
 		for who in 2:
@@ -100,7 +122,7 @@ func marks(c: Node2D, run) -> void:
 		if s["open"]:
 			Kit.ring(c, s["p"], r.AURA_R, -1.0, Color(UI.JADE_LIGHT, 0.7), false)
 		else:
-			Kit.ring(c, s["p"], r.OPEN_R, float(s["prog"]) / r.OPEN_TIME, UI.GOLD)
+			Kit.ring(c, s["p"], r.OPEN_R, float(s["prog"]) / r.OPEN_TIME, BRIGHT)
 
 
 func key(run) -> int:
@@ -111,7 +133,7 @@ func words(run) -> Array:
 	var r = run.rule
 	var out := []
 	for s: Dictionary in r.st:
-		out.append(Kit.word((s["p"] as Vector2) + HOUSE, r._s("tdi_name"), "✓" if s["open"] else "", float(s["prog"]) / r.OPEN_TIME if not s["open"] and float(s["prog"]) > 0.0 else -1.0, 9.5, UI.PAPER if s["open"] else UI.GOLD_LIGHT))
+		out.append(Kit.word((s["p"] as Vector2) + HOUSE + Vector2(24 * _yard(run, s["p"]), 0), r._s("tdi_name"), "✓" if s["open"] else "", float(s["prog"]) / r.OPEN_TIME if not s["open"] and float(s["prog"]) > 0.0 else -1.0, 9.5, UI.PAPER if s["open"] else UI.GOLD_LIGHT))
 	return out
 
 
