@@ -44,7 +44,7 @@ static func _trunk(k: MeshKit, foot: Vector3, tip: Vector3, r: float, sides: int
 
 ## Split bamboo cut slantwise, in a patch 3 m wide, leaning towards -X like the trunks; no higher than a man's hip.
 static func _spikes(k: MeshKit) -> void:
-	for i in 8:
+	for i in 7:
 		var a := i * 2.4
 		var r := 1.35 * sqrt((i + 0.3) / 8.0)
 		var foot := Vector3(cos(a) * r, -0.15, sin(a) * r * 0.62)
@@ -52,4 +52,4 @@ static func _spikes(k: MeshKit) -> void:
 		k.tone = Color("a8a04a") if i % 2 == 0 else Color("c7a050")
 		k.tube(PackedVector3Array([foot, foot.lerp(tip, 0.62)]), 0.12, 0.11, 3)
 		k.tone = Color("efe0b0")
-		k.cone(0.11, tip.y - lerpf(foot.y, tip.y, 0.62) + 0.06, foot.lerp(tip, 0.62) - Vector3(0, 0.03, 0), 3)
+		k.tube(PackedVector3Array([foot.lerp(tip, 0.6), tip + (tip - foot) * 0.12]), 0.14, 0.01, 3)

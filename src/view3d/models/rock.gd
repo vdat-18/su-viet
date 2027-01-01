@@ -32,7 +32,11 @@ static func build(k: MeshKit, variant := 0) -> void:
 			_rough(k, Vector3(1.25, 0, 1.15), [[1.3, -0.3], [0.85, 1.5]], 6, 1.5, Vector3(0.15, 0, 0))
 		3:
 			k.tone = Color("dcb25c")
-			k.lathe(PackedVector2Array([Vector2(2.55, 0.0), Vector2(R, 1.35), Vector2(0.45, 4.1)]), 8)
+			k.lathe(PackedVector2Array([Vector2(2.35, 0.0), Vector2(2.75, 1.3), Vector2(2.3, 1.9)]), 9)
+			k.tone = Color("c0913f")   # laid in courses, each hanging over the one below
+			k.lathe(PackedVector2Array([Vector2(2.95, 1.35), Vector2(1.75, 2.75)]), 9, Vector3.ZERO, Basis(Vector3.UP, 0.3))
+			k.tone = Color("ecc978")
+			k.lathe(PackedVector2Array([Vector2(2.35, 2.35), Vector2(0.3, 4.3)]), 9, Vector3.ZERO, Basis(Vector3.UP, 0.3))
 			k.tone = Color("7a5230")
 			k.beam(Vector3(0, 3.7, 0), Vector3(0.05, 5.1, 0), 0.2, 0.2)
 		4:

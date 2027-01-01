@@ -84,7 +84,7 @@ static func _bird(k: MeshKit) -> void:
 	k.tone = Color("c08a4a")
 	Nature.fin(k, Vector3(0, 1.0, -4.0), Vector3(0, 2.25, -4.95), 0.75, 0.3)
 	k.tone = Color("a4472f")
-	Nature.spindle(k, Vector3(0, 2.3, -4.6), Vector3(0, 1.75, -6.1), 0.42, 0.0, 0.2)
+	Nature.spindle(k, Vector3(0, 2.3, -4.6), Vector3(0, 1.8, -5.65), 0.42, 0.0, 0.2)
 	k.tone = Color("f4ead0")
 	for d: float in [-1.0, 1.0]:
 		k.box(Vector3(0.06, 0.2, 0.2), Vector3(0.17 * d, 2.1, -4.72))

@@ -100,6 +100,10 @@ static func _funan(k: MeshKit) -> void:
 		k.ball(0.28, Vector3(0.52 * d, 2.1, -7.8), 6, 3)
 		s.patch(Color("2b1d14"), Vector3(0.74 * d, 1.97, -7.93), Vector3(0.74 * d, 1.97, -7.67), Vector3(0.74 * d, 2.23, -7.67), Vector3(0.74 * d, 2.23, -7.93), Vector3(d, 0, 0), 0.07)
 	s.flush()
+	k.tone = Color("c0552c")   # the fins are what says fish from above
+	Nature.fin(k, Vector3(0, 2.1, -8.0), Vector3(0, 3.3, -6.3), 1.0, 0.16)
+	for d: float in [-1.0, 1.0]:
+		k.beam(Vector3(0.5 * d, 1.5, -7.1), Vector3(1.75 * d, 1.75, -6.1), 0.85, 0.1)
 	# its tail, two lobes standing up behind
 	k.tone = Color("9a5f34")
 	k.loft([_oval(6.7, 0.36, 1.2, 0.5), _oval(7.5, 0.22, 1.8, 0.4)])
