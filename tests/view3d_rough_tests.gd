@@ -203,5 +203,11 @@ func test_leave(errs: Array) -> void:
 	if flat.view3d != null or not flat.visible or flat.hitfx.sink != null or flat.player.in_3d or root.get_camera_3d() != null:
 		errs.append("something of the 3D battle is left in the next one")
 	await _close(flat)
+	var night := await _open("ep23b_1930", {"view": "3d"})   # dark blue mist on the models they all share
+	await _frames(night, 2)
+	await _close(night)
+	var mat: ShaderMaterial = load("res://src/view3d/mesh_kit.gd").material()
+	if mat.get_shader_parameter("mist") != null or mat.get_shader_parameter("lamps") != 0 or (mat.get_shader_parameter("fog_ring") as Vector4).w != 0.0:
+		errs.append("the night of 1930 is left on the models: mist %s" % mat.get_shader_parameter("mist"))
 	for h in ears.heard.slice(0, 5):
 		errs.append(h)

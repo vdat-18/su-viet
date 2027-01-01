@@ -653,3 +653,4 @@ func _exit_tree() -> void:
 	MeshKit.material().set_shader_parameter("hero", Vector4.ZERO)
 	MeshKit.material().set_shader_parameter("fog_ring", Vector4.ZERO)
 	MeshKit.material().set_shader_parameter("lamps", 0)
+	MeshKit.material().set_shader_parameter("mist", null)   # a battle that names no mist (938) had that of the night before
