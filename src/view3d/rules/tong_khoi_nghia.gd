@@ -12,6 +12,7 @@ const LAST := 20           # ... and at Ba Dinh
 const POLE := 9.0          # models/ba_dinh.gd
 const FAR := 620.0         # battle pixels from the hero: beyond it nobody sees them
 
+const ROOM := 54.0         # battle pixels kept free round the hero
 const STREET := 150.0      # battle pixels from one small flag on the road to the next
 
 var _up := [0.0, 0.0, 0.0, 0.0]
@@ -84,11 +85,11 @@ func step(v, run, delta: float, calm: bool) -> void:
 		if float(_up[i]) > 0.01:
 			v.put("ba_dinh/3", c + _pole(i), 0.0, 1.0, Color.WHITE, Color(wind, 0.0, 0.0, 0.13 * i), 3.6 + (POLE - 3.6) * smoothstep(0.0, 1.0, float(_up[i])))
 		if i <= r.idx:
-			_people(v, r, i, c, done, calm)
+			_people(v, r, i, c, done, calm, run.player.position)
 
 
 ## They come in from outside the ring one after the other, and stay. They look at the flag; once it is up, arms go up too.
-func _people(v, r, i: int, c: Vector2, done: bool, calm: bool) -> void:
+func _people(v, r, i: int, c: Vector2, done: bool, calm: bool, hero: Vector2) -> void:
 	var n := EACH if i < 3 else LAST
 	var come: float = (1.0 if done else float(r.prog[i])) * (n + 1.0)
 	for j in n:
@@ -100,6 +101,9 @@ func _people(v, r, i: int, c: Vector2, done: bool, calm: bool) -> void:
 		var at := c + Vector2(cos(a), sin(a) * 0.85) * far
 		var from := c + Vector2(cos(a), sin(a) * 0.85) * (far + 150.0)
 		var p := from.lerp(at, smoothstep(0.0, 1.0, k))
+		var off := p - hero      # they make room for the one who is played: nobody stands before him
+		if off.length() < ROOM:
+			p = hero + (off.normalized() if off.length() > 1.0 else Vector2.RIGHT) * ROOM
 		var act := 1.0 if k < 1.0 and not calm else 0.0
 		if done and not calm and fposmod(r._time * 0.35 + j * 0.31, 1.0) < 0.55:
 			act = 3.16 + 0.16 * sin(r._time * 6.0 + j)
