@@ -140,6 +140,9 @@ func _lay() -> void:
 	_idx.clear()
 	for m: Array in mounds:
 		_mound(m)
+	for q: Dictionary in scene.get("patches", []) if flat else []:   # a yard, a threshing floor: looks only, blocks nobody
+		var kind: int = {"road": ROAD, "marsh": MARSH, "sandbank": SANDBANK, "wood": WOOD}.get(str(q.get("kind", "")), TRODDEN)
+		_blob(_at(q["at"]), float(q["r"][0]), float(q["r"][1]), kind, 0.004, hash(str(q["at"])) % 1000)
 	if terrain != null:
 		var layer := 0
 		for t: String in ORDER:
