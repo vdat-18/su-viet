@@ -7,7 +7,7 @@ render_mode unshaded, cull_back, skip_vertex_transform, ambient_light_disabled, 
 // written by mesh_kit.gd:
 //   COLOR.rgb colour, COLOR.a width of the ink line (hull vertices only)
 //   CUSTOM0   smooth normal xyz of a hull vertex (0 0 0 on the body), w = part (mesh_kit.P_*), +100 on the hull
-//   CUSTOM1   pivot of the part xyz, w = facing of the figure in eighths of a turn + its place in the beat 0..1
+//   CUSTOM1   pivot of the part xyz, w = facing of the figure in eighths of a turn + 8 x stance + its place in the beat 0..1
 //   UV        x = size of the figure, or how far a cloth vertex may sway; y = height of the figure's feet
 //   UV2       x, z of the figure's feet
 // per instance (unit_batch.gd):
@@ -18,6 +18,7 @@ uniform vec3 ink : source_color = vec3(0.16, 0.09, 0.055);
 uniform vec3 paper : source_color = vec3(0.984, 0.953, 0.867);
 uniform float ink_px = 2.0;
 uniform vec3 day = vec3(1.0);   // the light of the hour (world/land.gd)
+uniform vec4 pose[36];       // how a man holds himself, troop_poses.gd
 uniform float calm = 0.0;   // 1 = reduced motion: cloth hangs still
 
 varying vec3 v_normal;
@@ -51,73 +52,130 @@ void vertex() {
 	float seed = fract(INSTANCE_CUSTOM.w);
 	float hung = floor(INSTANCE_CUSTOM.w) * 0.1;
 	float wreck = INSTANCE_CUSTOM.y >= 7.0 ? INSTANCE_CUSTOM.y - 7.0 : 0.0;
+	int act = int(INSTANCE_CUSTOM.y + 0.001);
+	float k = INSTANCE_CUSTOM.y + 0.001 - float(act);
+	if (act == 7) {                        // the crew of a ship that breaks up falls in the first second
+		act = 6;
+		k = min(wreck * 2.4, 0.98);
+	}
 
-	if (part >= 1 && part <= 7) {          // a figure
+	vec3 fling = vec3(0.0);                // in the world: where a man of a sinking ship is thrown
+	float own = fract(CUSTOM1.w);          // his place in the beat, so that a crew never moves as one
+	float beat = (INSTANCE_CUSTOM.x + own) * 6.2831853;
+	if (act == 2 || act == 0) beat += 0.35 * sin(beat);   // a stroke: quick through the water, slow on the way back
+
+	if ((part >= 1 && part <= 7) || part == 12) {   // a figure (12 = his cape, ribbons, plume), worked out life size and looking along -Z
+		float size = UV.x;
 		vec3 feet = vec3(UV2.x, UV.y, UV2.y);
 		float face = floor(CUSTOM1.w) * 0.7853982;
-		float beat = (INSTANCE_CUSTOM.x + fract(CUSTOM1.w)) * 6.2831853;
-		int act = int(INSTANCE_CUSTOM.y + 0.001);
-		float k = INSTANCE_CUSTOM.y + 0.001 - float(act);
-		if (act == 7) {                        // the crew of a breaking ship falls with it
-			act = 6;
-			k = min(wreck * 2.2, 0.98);
-		}
-		vec3 q = rot_y(p - feet, -face);
-		vec3 o = rot_y(CUSTOM1.xyz - feet, -face);
+		int st = int(CUSTOM1.w) / 8;       // what he does, MeshKit.stance: 0 sword, 1 bow, 2 spear, 3 crossbow, 4 oar, 5 drum
+		vec3 q = rot_y(p - feet, -face) / size;
+		vec3 o = rot_y(CUSTOM1.xyz - feet, -face) / size;
 		n = rot_y(n, -face);
-		float limb = 0.0, side = 0.0, lean = 0.0, twist = 0.0, lift = 0.0;
-		bool right = part == 4 || part == 7;   // the right arm and what it holds
-		if (act == 0) {                        // standing: a breath
-			lift = sin(beat) * 0.015 * (1.0 - calm);
-			limb = (part == 3 || right) ? 0.12 : 0.0;
-		} else if (act == 1) {                 // walking
-			float s = sin(beat);
-			if (part == 5) limb = s * 0.75;
-			if (part == 6) limb = -s * 0.75;
-			if (part == 3) limb = -s * 0.6;
-			if (right) limb = 0.25 + s * 0.45;
-			lift = abs(cos(beat)) * 0.07;
-			lean = 0.08;
-		} else if (act == 2) {                 // rowing, both arms on the oar
-			float s = sin(beat);
-			if (part == 3 || right) limb = 0.75 + s * 0.5;
-			lean = 0.16 + s * 0.2;
-		} else if (act == 3) {                 // taking aim: the arms come up and stay
-			float a = smoothstep(0.0, 0.35, k);
-			if (part == 3) limb = 1.5 * a;
-			if (right) limb = 1.5 * a;
-			twist = -0.35 * a;
-		} else if (act == 4) {                 // a blow: far back, then down and through
-			float a = smoothstep(0.0, 0.28, k), b = smoothstep(0.28, 0.55, k), c = smoothstep(0.65, 1.0, k);
-			if (right) limb = mix(mix(0.15, 2.6, a), 0.35, b) * (1.0 - c) + 0.15 * c;
-			if (part == 3) limb = mix(0.0, 1.0, a) * (1.0 - c);
-			twist = (mix(0.5 * a, -0.55, b)) * (1.0 - c);
-			lean = mix(-0.12 * a, 0.3, b) * (1.0 - c);
-		} else if (act == 5) {                 // hurt: thrown back
-			lean = -0.45 * sin(k * 3.1416);
-			if (part == 3 || right) limb = -0.5 * sin(k * 3.1416);
-		} else if (act == 6) {                 // falling over
-			limb = (part == 3 || right) ? 1.2 * k : 0.0;
+		float s = sin(beat), c = cos(beat);
+		bool legs = part == 5 || part == 6, held = part == 7;
+		float side = o.x > 0.0 ? 1.0 : -1.0;   // he may hold something in either hand
+		int b0 = min(st, 3) * 9, a0 = b0 + (o.x > 0.0 ? 0 : 1);
+		vec4 A = pose[a0], B = pose[b0 + 2];   // the arm on this side, the body
+		if (act == 3 || act == 4) {        // drawn back slowly (or at once, if it was not aimed), then the blow, then home
+			float a = act == 3 ? smoothstep(0.0, 0.45, k) : smoothstep(0.0, 0.25, k) * (1.0 - smoothstep(0.6, 1.0, k));
+			float b = act == 4 ? smoothstep(0.25, 0.40, k) : 0.0;
+			A = mix(A, mix(pose[a0 + 3], pose[a0 + 6], b), a);
+			B = mix(B, mix(pose[b0 + 5], pose[b0 + 8], b), a);
 		}
-		if (part >= 3) {
-			q = rot_x(q - o, limb) + o;
-			n = rot_x(n, limb);
+		if (st == 4) {                     // on the thwart: pushes the oar away as the blade goes aft
+			A = vec4(0.8 + 0.30 * s, 0.0, 0.75 - 0.55 * s, 0.0);
+			B = vec4(0.22 + 0.30 * s, 0.0, 0.0, 0.0);
+		} else if (st == 5) {              // drummer: one stick after the other
+			float t = TIME * 7.0 * (1.0 - calm) + own * 6.28, hit = sin(t);
+			A = vec4(0.75 + 0.55 * hit * side, -0.25 * side, 0.9, -1.35 + 0.7 * sin(t - 0.5) * side);
+			B = vec4(0.10, 0.10 * hit, 0.20, 0.0);
 		}
-		if (part != 5 && part != 6) {          // everything above the hips
-			vec3 hip = vec3(0.0, 0.85 * UV.x, 0.0);
-			q = rot_y(rot_x(q - hip, -lean), twist) + hip;
-			n = rot_y(rot_x(n, -lean), twist);
-			q.y += lift * UV.x;
+		bool seat = st == 4 && act != 6;
+		float nod = -0.5 * B.x, look = -0.85 * B.y, lift = 0.0;
+		float thigh = B.z - side * B.w, knee = 2.0 * B.z + 0.15 * abs(B.w) * (1.0 + side);
+		float low = 0.42 * B.z * B.z + 0.3 * B.w * B.w;   // how far the hips come down with it
+		if (act == 1) {                    // walking: knees up, arms against the legs, a spring in the step
+			thigh = -side * s * 0.7 + 0.12;
+			knee = 0.15 + 1.1 * max(0.0, -side * c);
+			lift = 0.09 * abs(c) - 0.03;
+			B.xy += vec2(0.08, 0.16 * s);
+			A.x += 0.35 * s * side;
+		} else if (act == 0 || act == 2) { // waiting: a breath, a look round; on a boat he rides the swell
+			if (!seat) {
+				lift = 0.018 * s;
+				B.x += (act == 2 ? 0.07 : 0.035) * s;
+				look += 0.45 * sin(beat * 0.5 + own * 17.0 + seed * 9.0) * (1.0 - calm);
+			}
+		} else if (act == 5) {             // hurt: knocked back at once, slowly upright
+			float h = smoothstep(0.0, 0.18, k) * (1.0 - smoothstep(0.35, 1.0, k));
+			B.x -= 0.6 * h;
+			nod += 0.5 * h;
+			A += vec4(0.95, -0.7 * side, 0.3, 0.5) * h;
+			thigh -= side * 0.45 * h;
+			low += 0.10 * h;
+		} else if (act == 6) {             // falling: arms up, legs kicking
+			float h = smoothstep(0.0, 0.3, k), w = 0.5 * sin(k * 17.0);
+			A = mix(A, vec4(2.3 + w * side, -0.7 * side, 0.4, 0.8), h);
+			thigh = mix(thigh, 0.5 - side * w, h);
+			knee = mix(knee, 0.8, h);
+			B.x = mix(B.x, -0.2, h);
 		}
+		if (seat) {                        // sitting low, knees up
+			thigh = 1.6;
+			knee = 1.7;
+			low = 0.42;
+		}
+		// one chain for every limb: bent at the knee or elbow, swung at the hip or shoulder, turned sideways
+		vec3 mid = vec3(0.0, -0.34, -0.03), hand = vec3(0.0, -0.60, -0.06);
+		float swing = A.x, aside = A.y, bend = A.z;
+		if (legs) {
+			mid = vec3(0.0, -0.42, 0.0);
+			swing = thigh;
+			aside = 0.0;
+			bend = -knee;
+		} else if (part == 2) {
+			swing = nod;
+			aside = look;
+		} else if (part == 1 || part == 12) {
+			swing = 0.0;
+			aside = 0.0;
+		}
+		vec3 r = held ? hand : q - o, v = vec3(0.0);
+		if (part < 3 || part == 12 || r.y > mid.y + 0.03) bend = 0.0;
+		if (part == 12) {                  // cloth on him: the farther from where it is tied, the more it moves
+			float d = length(r) * (1.0 - calm);
+			float a = TIME * 4.2 + seed * 6.28 - d * 2.5;
+			r.x += sin(a) * 0.11 * d;
+			r.z += (0.5 + 0.5 * sin(a * 0.7)) * (act == 1 ? 0.3 : 0.13) * d;
+		}
+		r = rot_y(rot_x(rot_x(r - mid, bend) + mid, swing), aside);
+		vec2 nn = vec2(swing + bend, aside);   // what the normal turns by: about x, then about y
+		if (held) {                        // it points where he fights, however chest and arm are turned
+			nn = vec2(A.w + B.x, -B.y * 0.9);
+			v = rot_y(rot_x(q - o - hand, nn.x), nn.y);
+			if (st == 1 && side > 0.0 && act == 4 && k > 0.27) v = vec3(0.0);   // the arrow has left
+		}
+		q = r + v + o;
+		vec3 hip = vec3(0.0, 0.85, 0.0);
+		float turn = legs ? 0.0 : (part == 12 && o.y > 1.5 ? B.y * 0.2 : B.y), tilt = legs ? 0.0 : -B.x;   // what hangs from his head stays with it
+		q = rot_x(rot_y(q - hip, turn), tilt) + hip;
+		q.y += (legs ? 0.0 : lift) - low;
 		if (act == 6) {
-			float a = 1.45 * k * k;
-			q = rot_x(q, a);
-			n = rot_x(n, a);
+			float a = k < 0.65 ? 3.55 * k * k : 1.5 - 0.14 * sin((k - 0.65) * 8.97), up = 0.0;   // on land: over on his back, and a last bounce
+			if (dot(feet.xz, feet.xz) > 0.0025) {   // one of a crew: thrown overboard head over heels, to the side the ship rolls to
+				float j = clamp(k * 1.25 - 0.2 * own, 0.0, 1.0);
+				vec2 over = normalize(MODEL_MATRIX[0].xz) * (seed > 0.5 ? -1.0 : 1.0) * (1.5 + 2.5 * own) * j;
+				fling = vec3(over.x, 4.0 * j - 7.0 * j * j, over.y) * size;
+				a = (own > 0.12 ? 2.6 : -2.2) * j;
+				up = 0.9;
+			}
+			q = rot_x(q - vec3(0.0, up, 0.0), a) + vec3(0.0, up, 0.0);
+			tilt += a;
 		}
-		p = rot_y(q, face) + feet;
-		n = rot_y(n, face);
+		p = rot_y(q * size, face) + feet;
+		n = rot_y(rot_x(rot_y(rot_x(n, nn.x), nn.y + turn), tilt), face);
 	} else if (part == 8 || part == 9) {   // oars: 8 on the left (port), 9 on the right
-		float beat = (INSTANCE_CUSTOM.x + fract(CUSTOM1.w)) * 6.2831853;
 		float s = part == 8 ? 1.0 : -1.0;
 		vec3 q = p - CUSTOM1.xyz;
 		q = rot_y(rot_z(q, s * 0.16 * cos(beat)), s * 0.42 * sin(beat));
@@ -160,7 +218,7 @@ void vertex() {
 		p.z += s * 1.1 * open;
 	}
 
-	vec3 world = (MODEL_MATRIX * vec4(p, 1.0)).xyz;
+	vec3 world = (MODEL_MATRIX * vec4(p, 1.0)).xyz + fling;
 	vec3 view = (VIEW_MATRIX * vec4(world, 1.0)).xyz;
 	v_normal = normalize(mat3(MODEL_MATRIX) * n);
 	if (hull) {                            // pushed out by the same width on the screen, near or far

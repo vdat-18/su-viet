@@ -13,6 +13,7 @@ extends RefCounted
 ## Solids only: every shape is closed, because the ink line is a second, slightly larger copy seen from inside.
 
 const TOON := preload("res://src/view3d/shaders/toon.gdshader")
+const Poses := preload("res://src/view3d/troop_poses.gd")
 
 ## Parts the shader moves (toon.gdshader). 1-7 make one figure; figure() says where it stands, how big and which way.
 enum { P_BODY, P_TORSO, P_HEAD, P_ARM_L, P_ARM_R, P_LEG_L, P_LEG_R, P_HELD, P_OAR_L, P_OAR_R, P_FLAG, P_SAIL,
@@ -48,6 +49,7 @@ static func material() -> ShaderMaterial:
 	if _mat == null:
 		_mat = ShaderMaterial.new()
 		_mat.shader = TOON
+		_mat.set_shader_parameter("pose", PackedVector4Array(Poses.POSE))
 	return _mat
 
 

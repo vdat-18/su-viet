@@ -29,6 +29,8 @@ Thêm trận khác: thêm mã bài vào `IN_3D` trong `src/ui/timeline.gd`, rồ
 | `batch.gd` | một `MultiMesh` = một lệnh vẽ: `begin()`, `add(xform, màu, custom)`, `flush()` |
 | `mesh_kit.gd` | dựng lưới low-poly bằng mã, tự thêm nét mực |
 | `figure_kit.gd` | một người: `person(k, look)`, `held(k, "spear")` |
+| `troop_kit.gd` | tay chân, đầu, vũ khí của lính thường hai phe (rẻ hơn `figure_kit`, cùng khớp) |
+| `troop_poses.gd` | bảng thế đứng, lấy đà, ra đòn của gươm, cung, giáo, nỏ; đổi số ở đây, không phải trong shader |
 | `models.gd` | danh sách `LIST`, `mesh(tên, kiểu)` có nhớ sẵn |
 | `models/*.gd` | mỗi mô hình một tệp |
 | `world/land.gd` | hai bờ, chiều cao đất; `props()` = cây, nhà, núi đứng ở đâu (cờ cuối = bỏ khi "hiệu ứng nhẹ"); `step()` = người trên bờ, cò bay, màu theo giờ (sáng, trưa, vàng lúc triều rút: uniform `day` của ba shader) |
@@ -58,7 +60,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 - Bộ phận cử động: `part(MeshKit.P_..., chốt_xoay, pha)`. `TORSO HEAD ARM_L ARM_R LEG_L LEG_R HELD` là người; `OAR_L OAR_R` mái chèo; `FLAG` cờ; `SAIL` buồm, lá. Xong thì trở về `P_BODY`.
 - `P_CAPE`: vải trên người (choàng, dải khăn, tua mũ); đi theo thân hoặc đầu, càng xa chốt càng bay.
 - Người: `figure_kit.person(k, look)`, các khóa của `look` ghi ngay trên hàm. Khuỷu tay thấp hơn vai 0,34 m, gối ở cao 0,43 m, vũ khí dựng đứng (+Y) tại bàn tay: shader gập và xoay ở đúng các điểm đó. `k.stance` (gươm, cung, giáo, nỏ, chèo, trống) chọn thế tay; `person` tự đặt theo `held`.
-- Shader lo chuyển động. Mỗi bản sao mang `custom = (nhịp 0..1, hành động + tiến độ, chớp trắng, hạt giống)`; hành động: 0 đứng, 1 đi, 2 chèo, 3 ngắm, 4 đánh, 5 trúng đòn, 6 ngã.
+- Shader lo chuyển động. Mỗi bản sao mang `custom = (nhịp 0..1, hành động + tiến độ, chớp trắng, hạt giống)`; hành động: 0 đứng, 1 đi, 2 chèo, 3 ngắm, 4 đánh, 5 trúng đòn, 6 ngã. Đòn bắt đầu ở tiến độ 0,25 nếu đã ngắm trước (đúng thế cuối của ngắm), ở 0,1 nếu đánh ngay. Người chèo và người đánh trống không ngừng việc khi thuyền đánh; thuyền vỡ thì cả tốp văng xuống nước.
 
 ### Thuyền (`ship_kit.gd`)
 - `Ship.new(k, trạm, sàn)`: `hull()` dựng thân làm **hai nửa** rời nhau ở `z = 0`; `strake()` dải ván theo mạn, `ribs()`, `planks()`, `rail()` tường trên mép, `patch()` mảng màu phẳng 2 tam giác không nét mực (gom lại, gọi `flush()` để vẽ), `mat()` buồm chiếu đan, `shield()`.
@@ -101,6 +103,10 @@ Nhiều người làm song song: mỗi người một tiền tố ảnh riêng; 
 Cảnh dựng sẵn, thêm `,--stage=<tên>` vào chuỗi của `shot3d.sh url` (2D cũng chạy): `low` nước cạn có cọc, `tide:55` giữ nước ở mức đó, `fall` nước rút trong 20 giây (không có địch), `ebb` thuyền mắc cọc, `marks` mọi loại cảnh báo, `crowd:45` đông quân để đo. `land:30`, `gold:30` bờ sông không HUD (số âm = bờ nam), `vista:10` cảnh mở màn đứng yên; thêm `:low` sau cùng để xem hiệu ứng nhẹ. `--boss` vào thẳng đợt Lưu Hoằng Tháo.
 
 Trong phòng mô hình (`--scene=model_room`): trái/phải đổi mô hình, lên/xuống đổi động tác, cách dừng xoay.
+
+Xem dáng người: `--scene=model_room,--model=sheet:soldier_viet.soldier_han,--turn=-35` bày mọi kiểu lính thành hàng, mỗi cột một thế (đứng, đi, đi, chèo, chèo, ngắm, vừa đánh, đánh hết tay, trúng đòn, ngã, nằm). Phím phải: xem riêng từng kiểu; lên: nhìn thấp hoặc nhìn từ trên; cách: xoay 45 độ.
+
+Kiểu lính: `soldier_viet` 0 chèo (khăn chàm), 1 giáo và khiên gỗ, 2 cung, 3 trống, 4 chèo (nón đan dẹt, chỉ một người), 5 chèo (tóc búi), 6 lao phóng. `soldier_han` 0 chèo, 1 giáo, 2 nỏ, 3 đao và khiên cao, 4 trống, 5 nỏ mặc giáp.
 
 ## Trước khi nộp
 1. `bash tools/godot.sh --headless --path . -s res://tests/view3d_tests.gd --quit-after 20000`: gồm trần tam giác, chiều dài, và **trận có 3D ra đúng kết quả như không có 3D** với cùng hạt giống.

@@ -1,6 +1,7 @@
 extends Node3D
 ## A turntable for the models (dev only, ?args=--scene=model_room). One model:  --model=big_ship/1  with --act=row and
 ## --turn=45 (degrees; else it turns by itself). Without --model: every model and variant side by side.
+## --model=sheet:soldier_viet.soldier_han : every variant in a row of poses (--act=low looks from lower down).
 ## Keys: left / right = other model, up / down = other action, space = stop turning.
 
 const Coords := preload("res://src/view3d/coords.gd")
@@ -42,6 +43,13 @@ func _ready() -> void:
 	info.size = Vector2(1200, 80)
 	layer.add_child(info)
 	var want := str(args.get("model", ""))
+	if want.begins_with("sheet:"):
+		turn = deg_to_rad(float(args.get("turn", -35.0)))
+		_sheet(want.substr(6).split("."))
+		return
+	if want != "" and not Models.LIST.has(want.get_slice("/", 0)):   # a model of some other battle
+		for v in Models.variants(want.get_slice("/", 0)):
+			keys.append("%s/%d" % [want.get_slice("/", 0), v])
 	at = -1 if want == "" else maxi(0, keys.find(want if want.contains("/") else want + "/0"))
 	act = maxi(0, ACTS.find(str(args.get("act", "idle"))))
 	if args.has("turn"):
@@ -56,6 +64,14 @@ func _exit_tree() -> void:
 
 func _unhandled_key_input(e: InputEvent) -> void:
 	if not e.is_pressed():
+		return
+	if _rows.size() > 0:   # a sheet: right = the next one alone, space = turned by an eighth, up = from above / from low
+		match (e as InputEventKey).keycode:
+			KEY_RIGHT: at = wrapi(at + 1, -1, _rows.size())
+			KEY_SPACE: turn += PI * 0.25
+			KEY_UP: args["act"] = "" if str(args.get("act", "")) == "low" else "low"
+			_: return
+		_sheet(_rows if at < 0 else PackedStringArray([_rows[at]]))
 		return
 	match (e as InputEventKey).keycode:
 		KEY_RIGHT: at = wrapi(at + 1, -1, keys.size())
@@ -79,14 +95,14 @@ func _fill() -> void:
 		focus = box.get_center()
 		size = maxf(box.size.length(), 1.0)
 		info.text = "%s   %s   %d triangles (budget %d)   %.1f x %.1f x %.1f m (w h l)" % [keys[at], ACTS[act], Models.tris(keys[at].get_slice("/", 0), int(keys[at].get_slice("/", 1))),
-			Models.LIST[keys[at].get_slice("/", 0)].TRIS, box.size.x, box.size.y, box.size.z]
+			Models.file(keys[at].get_slice("/", 0)).TRIS, box.size.x, box.size.y, box.size.z]
 	else:   # rows by size: the big ones behind
 		var x := 0.0
 		var z := 0.0
 		var deep := 0.0
 		for key in keys:
 			var small := 0.4 if key.begins_with("hill") else 1.0   # the hills would hide everything
-			var size_: Vector3 = Models.LIST[key.get_slice("/", 0)].SIZE * small
+			var size_: Vector3 = Models.file(key.get_slice("/", 0)).SIZE * small
 			var w := maxf(size_.x, size_.z * 0.55) + 1.5
 			if x + w > 46.0:
 				x = 0.0
@@ -100,6 +116,35 @@ func _fill() -> void:
 		info.text = "%d models, %s" % [keys.size(), ACTS[act]]
 	cam.transform = Transform3D(Basis(Vector3.RIGHT, -deg_to_rad(50.0 if at < 0 else 28.0)), Vector3.ZERO)
 	cam.position = focus + cam.basis.z * size * (1.65 if at < 0 else 1.75)
+
+
+## People side by side, frozen in poses: what a battle shows at a glance, and whether a movement reads.
+const POSES := [[0, 0.2, 0.0], [1, 0.25, 0.0], [1, 0.5, 0.0], [2, 0.25, 0.0], [2, 0.75, 0.0], [3, 0.2, 0.98], [4, 0.2, 0.34], [4, 0.2, 0.5], [5, 0.2, 0.2], [6, 0.2, 0.45], [6, 0.2, 0.95]]
+var _rows := PackedStringArray()
+
+func _sheet(ids: PackedStringArray) -> void:
+	set_process(false)
+	for s: Array in _shown:
+		s[0].queue_free()
+	_shown.clear()
+	var list := PackedStringArray()
+	for id in ids:
+		if id.contains("/"):
+			list.append(id)
+		else:
+			for v in Models.variants(id):
+				list.append("%s/%d" % [id, v])
+	if _rows.is_empty():
+		_rows = list
+	for r in list.size():
+		var b := _add(list[r], Vector3.ZERO)
+		b.begin()
+		for i in POSES.size():
+			b.add(Transform3D(Basis(Vector3.UP, turn), Vector3(i * 2.6, 0, r * 3.3)), Color.WHITE, Color(POSES[i][1], POSES[i][0] + POSES[i][2], 0, 0.3))
+		b.flush()
+	var low := str(args.get("act", "")) == "low"
+	cam.transform = Transform3D(Basis(Vector3.RIGHT, -deg_to_rad(18.0 if low else 50.0)), Vector3.ZERO)
+	cam.position = Vector3(13.0, 0.9, (list.size() - 1) * 1.65) + cam.basis.z * (maxf(28.0, list.size() * 5.6))
 
 
 func _box(b: Batch) -> AABB:
