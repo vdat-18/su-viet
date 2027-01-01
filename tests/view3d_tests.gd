@@ -225,7 +225,7 @@ func test_opens(errs: Array) -> void:
 	var v = r.view3d
 	if v.batches["small_ship/0"].count < 4 or v.batches["light_boat/0"].count != 1 or v.batches["hero/0"].count != 1:
 		errs.append("units are missing: %d boats" % v.batches["small_ship/0"].count)
-	if v.batches["stake/0"].count != 1 or v.batches["projectile/3"].count != 3 or v.batches["drop/0"].count != 1:
+	if v.batches["stake/0"].count != 1 + v.land_.pile.size() or v.batches["projectile/3"].count != 3 or v.batches["drop/0"].count != 1:
 		errs.append("a stake, the stones or the drum is missing")
 	if v.ground.renders == 0:
 		errs.append("the warning circle was never painted")

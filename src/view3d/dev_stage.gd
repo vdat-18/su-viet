@@ -3,6 +3,12 @@ extends Node
 ##   crowd:45   that many enemies on the field all the time, high tide, the hero cannot die (frame rate)
 ##   ebb        ships over the stakes while the water falls
 ##   low        low tide, stakes standing, no enemy
+##   tide:55    stakes standing, no enemy, the water kept at that height (percent)
+##   fall       the same, and the water falls from high to low in twenty seconds
+##   land:30    the banks without the HUD, the hero at 30 % of the map under the north bank (land:-30 the south bank)
+##   gold:30    the same while the tide falls
+##   vista:10   the opening look over the river, held at that percentage of its time
+## With ":low" behind it (gold:30:low): lighter effects.
 ##   marks      every kind of warning at once
 
 var run
@@ -10,17 +16,20 @@ var _what := ""
 var _n := 45
 var _i := 0
 var _begun := false
+var _fall := 0.95
 
 
 func setup(r) -> void:
 	run = r
 	var s := str(run.args["stage"])
+	if s.ends_with(":low"):
+		Save.d["low_fx"] = true
 	_what = s.get_slice(":", 0)
 	if s.contains(":"):
 		_n = int(s.get_slice(":", 1))
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if run.state != "play" or run.modal != null:
 		return
 	run.tut = -1
@@ -38,6 +47,39 @@ func _process(_delta: float) -> void:
 			run.phase_t = 0.0
 			run.stakes_left = 3   # the flood waits for the last stake
 			run.tide = 0.12
+		"tide":
+			run.view3d.process_priority = 1   # after this: the rules hold the water low now
+			run.phase_t = 0.0
+			run.stakes_left = 3
+			run.tide = _n * 0.01
+		"fall":
+			run.view3d.process_priority = 1
+			run.wave_queue.clear()
+			run.phase = "ebb"
+			run.phase_t = 0.0
+			run.stakes_left = 3
+			run.tide = maxf(0.1, _fall)
+			_fall -= delta * 0.0425
+		"land", "gold":
+			run.hud.visible = false
+			run.view3d.labels.visible = false
+			run.view3d.process_priority = 1
+			run.wave_queue.clear()
+			run.phase = "prep" if _what == "land" else "ebb"
+			run.phase_t = 0.0
+			run.stakes_left = 3
+			run.tide = 0.75 if _what == "land" else 0.45
+			run.player.position = Vector2(absi(_n) * 12.8, 150.0 if _n > 0 else 560.0)
+		"vista":
+			run.hud.visible = false
+			run.view3d.labels.visible = false
+			run.view3d.process_priority = 1
+			run.wave_queue.clear()
+			run.phase_t = 0.0
+			run.stakes_left = 3
+			run.tide = 0.6
+			run.state = "play"
+			run.view3d._sweep = run.view3d.SWEEP * _n * 0.01
 		"marks":
 			run.phase_t = 0.0
 			run.stakes_left = 3
@@ -55,7 +97,7 @@ func _process(_delta: float) -> void:
 
 func _begin() -> void:
 	run.wave_queue.clear()
-	if _what in ["ebb", "low", "marks"]:
+	if _what in ["ebb", "low", "marks", "tide", "fall"]:
 		var was: Vector2 = run.player.position
 		var phase_was: String = run.phase
 		run.phase = "prep"

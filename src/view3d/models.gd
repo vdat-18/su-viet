@@ -17,6 +17,8 @@ const LIST := {
 	"tree": preload("res://src/view3d/models/tree.gd"),
 	"mangrove": preload("res://src/view3d/models/mangrove.gd"),
 	"hill": preload("res://src/view3d/models/hill.gd"),
+	"sky": preload("res://src/view3d/models/sky.gd"),
+	"egret": preload("res://src/view3d/models/egret.gd"),
 	"house": preload("res://src/view3d/models/house.gd"),
 	"projectile": preload("res://src/view3d/models/projectile.gd"),
 	"drop": preload("res://src/view3d/models/drop.gd"),

@@ -98,7 +98,7 @@ func setup(r) -> void:
 	cam.far = Coords.FAR
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = UI.PAPER_DARK
+	env.background_color = Color("ecd9ab")   # the paper of the sky (models/sky.gd prints on it)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_DISABLED
 	cam.environment = env
 	add_child(cam)
@@ -162,10 +162,20 @@ func _plant(list: Array) -> void:
 			still[key] = Batch.new(Models.mesh(it[0], it[1]))
 			add_child(still[key])
 			await run._breath()
-		var at: Vector3 = it[2].origin
-		still[key].add(it[2], Color.WHITE, Color(0, 0, 0, fposmod(at.x * 0.13 + at.z * 0.07, 1.0)))
+		if it[5]:
+			continue
+		_root(still[key], it)
+	for it: Array in list:   # the ones that lighter effects leave out come last
+		if it[5]:
+			_root(still["%s/%d" % [it[0], it[1]]], it)
 	for b: Batch in still.values():
 		b.flush()
+	land_.settle(still, list, water.mat)
+
+
+func _root(b: Batch, it: Array) -> void:
+	var at: Vector3 = it[2].origin
+	b.add(it[2], it[3], Color(0, 0, it[4], fposmod(at.x * 0.13 + at.z * 0.07, 1.0)))
 
 
 ## Every mesh and shader is drawn once while the cover is still up: the browser compiles them now, not in the fight.
@@ -245,6 +255,7 @@ func _read_low() -> void:
 	run._read_low_fx()
 	low = bool(Save.get_v("low_fx", false))
 	fx.low = low
+	land_.set_low(low)
 	if ground._scale != (0.5 if low else 1.0):
 		ground.set_low(low)
 	_port.msaa_3d = Viewport.MSAA_DISABLED if low else Viewport.MSAA_2X
@@ -267,6 +278,7 @@ func _process(delta: float) -> void:
 	water.step(run, live)
 	level = water.level
 	land_.set_level(level)
+	land_.step(run, live, low, _calm)
 	fx.level = level
 	for b: Batch in batches.values():
 		b.begin()
@@ -286,6 +298,8 @@ func _process(delta: float) -> void:
 
 
 func _draw_stakes() -> void:
+	for x: Transform3D in land_.pile:
+		_batch("stake/0").add(x)
 	for s in run.stakes:
 		if not is_instance_valid(s):
 			continue

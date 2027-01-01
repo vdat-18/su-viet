@@ -17,6 +17,7 @@ uniform vec3 sun = vec3(-0.42, 0.78, 0.46);
 uniform vec3 ink : source_color = vec3(0.16, 0.09, 0.055);
 uniform vec3 paper : source_color = vec3(0.984, 0.953, 0.867);
 uniform float ink_px = 2.0;
+uniform vec3 day = vec3(1.0);   // the light of the hour (world/land.gd)
 uniform float calm = 0.0;   // 1 = reduced motion: cloth hangs still
 
 varying vec3 v_normal;
@@ -177,6 +178,6 @@ void fragment() {
 	// three blocks of colour; the shade is cooler, like a second woodblock printed over the first
 	vec3 c = v_color * mix(vec3(0.47, 0.44, 0.55), vec3(0.80, 0.77, 0.80), smoothstep(-0.02, 0.02, d));
 	c = mix(c, v_color * 1.06, smoothstep(0.44, 0.48, d));
-	c = mix(c, ink, v_flash.y);
+	c = mix(c * day, ink, v_flash.y);
 	ALBEDO = mix(c, paper, v_flash.x);
 }
