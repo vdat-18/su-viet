@@ -1926,6 +1926,18 @@ func _place_tut() -> void:
 	tut_box.position = Vector2((VW - tut_box.size.x) * 0.5, 136.0 if hud_touchy else minf(H * 0.7, H - 12.0 - tut_box.size.y))
 
 
+## 3D only: on a low map (a river, a bay) the hero stands low on the screen, where the card is: it goes under him, or over him
+## while somebody talks down there.
+func _clear_tut() -> void:
+	var y := _seen_at(player.position).y
+	if y < H * 0.62:
+		_place_tut()
+	elif bark_panel.visible:
+		tut_box.position.y = y - 130.0 - tut_box.size.y
+	else:
+		tut_box.position.y = H - 10.0 - tut_box.size.y
+
+
 ## The key caps of the practice light up under the finger.
 func _light_tut_keys() -> void:
 	for c: Control in _tut_keys.get_children():
@@ -5223,6 +5235,8 @@ func _update_hud() -> void:
 		_tut_shown = -99
 	else:
 		_light_tut_keys()
+		if view3d != null and not hud_touchy:
+			_clear_tut()
 	if touch:
 		touch.set("tut_step", tut)  # the control of the current practice step is ringed
 	# controls practice: no dialogue box or Ready button on top of the instructions (the tide waits too)
