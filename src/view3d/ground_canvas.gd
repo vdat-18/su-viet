@@ -157,6 +157,12 @@ func _all(hook: String, without_rule: bool) -> void:
 	for m in run._modules():
 		if m == null or not m.has_method(hook) or without_rule and m == run.rule:
 			continue
+		if m == run.side and str(m.kind) == "rescue":   # the people stand there themselves (extras.gd): only their ring
+			if hook == "draw_spot":
+				for f: Dictionary in m.folk:
+					if not f["saved"]:
+						DrawKit.circle_line(pen, f["p"], 36.0, Color(UI.GOLD, 0.85), 3.0, 32)
+			continue
 		if m == run.boons:   # its fires burn upright (extras.gd); rings and darts lie here
 			var fires: Array = m.patches
 			m.patches = []
