@@ -13,7 +13,7 @@
   "ally:elephant": {"m": "elephant/2", "as": "beast"}
  },
  "end": "flee",
- "ground": {"grass": "#b09a58", "grass2": "#8f8650", "earth": "#a88458", "road": "#b8946a", "day": "#ffdcb8", "mist": "#aeb0cc"},
+ "ground": {"grass": "#9a9c5a", "grass2": "#77854e", "earth": "#a88458", "road": "#b8946a", "day": "#ffdcb8", "mist": "#aeb0cc"},
  "features": {"palisade": "wall/6", "stakes": "stake/0", "hut": "hut/0", "forest": {"m": "tree_light/1", "scale": 1.15}, "marsh": {"m": "reeds/2"}},
  "props": [
   {"m": "gate/6", "at": [0.5, -0.02], "s": 1.3}

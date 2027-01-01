@@ -10,7 +10,7 @@ const DrawKit := preload("res://src/game/draw_kit.gd")
 const QING := Color("3f6ea8")
 const GOLD := Color("f0b62f")
 const SHIELD := "plank_shield/0"
-const LIGHT := ["#7f8fc4", "#a9a2c6", "#e3a98f", "#ffe0b0"]   # night of 30 Tết, before dawn, first light, morning
+const LIGHT := ["#7c97e0", "#a8acd8", "#f0b79c", "#ffe6bc"]   # night of 30 Tết, before dawn, first light, morning
 
 var _run_up := 0.0          # how far the shields have gone, battle pixels
 

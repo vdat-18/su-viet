@@ -44,25 +44,22 @@ func step(v, run, delta: float, calm: bool) -> void:
 	for i in r.pts.size():
 		var p: Vector2 = r.pts[i]
 		var won: bool = r.won[i]
-		var k: float = r.prog[i]
 		_rest[i] = move_toward(_rest[i], 1.0 if won else 0.0, delta * 1.2)
-		Kit.flag(v, p + Vector2(-34, -18), 1.0 if won else 0.0, 1.0)
+		v.put("flag/0", p + Vector2(-34, -18), 0.0, 1.0 if won else 0.85, GOLD if won else BROWN, Color(0, 0, 0, 0.3 * i))
 		var s := _rest[i] as float
 		for j in 3:
 			var at: Vector2 = p + [Vector2(20, 26), Vector2(-16, 30), Vector2(46, 8)][j]
 			if s > 0.0:      # by the fire
-				at = at.lerp(p + Vector2.from_angle([0.3, 2.2, 4.0][j]) * 26.0, s)
+				at = at.lerp(p + Vector2.from_angle([0.2, 2.4, 4.3][j]) * Vector2(38.0, 30.0), s)
 			var turn := PI + [0.3, -0.4, 0.1][j] as float
 			if s > 0.5:
 				turn = Coords.yaw((p - at).angle())
 			var act := 0.0 if s <= 0.0 else (1.0 if s < 0.6 else 8.0 + 0.55 * (s - 0.6) / 0.4)
 			v.put("soldier_lord/%d" % (1 if j == 2 else 0), at, turn, TALL, Color.WHITE, Color(fposmod(t * 0.3 + j * 0.31 + i * 0.2, 1.0), act, 0.0, 0.3 * j))
 		if won:
-			v.flame(p + Vector2(0, 2), 0.8, 0.3)
+			v.flame(p + Vector2(0, 2), 1.0, 0.3)
 		elif not calm and int(t * 1.6 + i * 0.4) != int((t - delta) * 1.6 + i * 0.4):
 			v.smoke(p, 0.7, 1.2)
-		if k > 0.0 and not won and run.player.position.distance_to(p) < r.RING:
-			pass
 	v.put("flag/0", r.fort + Vector2(0, -190), 0.0, 1.25, GOLD if r.open else BROWN, Color(0, 0, 0, 0.7))
 
 
