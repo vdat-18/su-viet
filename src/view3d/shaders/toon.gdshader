@@ -11,7 +11,8 @@ render_mode unshaded, cull_back, skip_vertex_transform, ambient_light_disabled, 
 //   UV        x = size of the figure, or how far a cloth vertex may sway; y = height of the figure's feet
 //   UV2       x, z of the figure's feet
 // per instance (unit_batch.gd):
-//   INSTANCE_CUSTOM  x = beat of walking / rowing 0..1, y = action + its progress 0..1, z = flash 0..1, w = sway seed
+//   INSTANCE_CUSTOM  x = beat of walking / rowing 0..1, y = action + its progress 0..1, z = flash 0..1, w = sway seed,
+//                    plus whole steps 0..10 of how far a ship hangs on a stake (its sail slips); action 7 = a ship breaks in two
 uniform vec3 sun = vec3(-0.42, 0.78, 0.46);
 uniform vec3 ink : source_color = vec3(0.16, 0.09, 0.055);
 uniform vec3 paper : source_color = vec3(0.984, 0.953, 0.867);
@@ -46,7 +47,9 @@ void vertex() {
 	int part = int(id + 0.5);
 	vec3 p = VERTEX;
 	vec3 n = hull ? CUSTOM0.xyz : NORMAL;
-	float seed = INSTANCE_CUSTOM.w;
+	float seed = fract(INSTANCE_CUSTOM.w);
+	float hung = floor(INSTANCE_CUSTOM.w) * 0.1;
+	float wreck = INSTANCE_CUSTOM.y >= 7.0 ? INSTANCE_CUSTOM.y - 7.0 : 0.0;
 
 	if (part >= 1 && part <= 7) {          // a figure
 		vec3 feet = vec3(UV2.x, UV.y, UV2.y);
@@ -54,6 +57,10 @@ void vertex() {
 		float beat = (INSTANCE_CUSTOM.x + fract(CUSTOM1.w)) * 6.2831853;
 		int act = int(INSTANCE_CUSTOM.y + 0.001);
 		float k = INSTANCE_CUSTOM.y + 0.001 - float(act);
+		if (act == 7) {                        // the crew of a breaking ship falls with it
+			act = 6;
+			k = min(wreck * 2.2, 0.98);
+		}
 		vec3 q = rot_y(p - feet, -face);
 		vec3 o = rot_y(CUSTOM1.xyz - feet, -face);
 		n = rot_y(n, -face);
@@ -122,6 +129,34 @@ void vertex() {
 	} else if (part == 11) {               // sails and leaves: they only breathe
 		float a = TIME * 1.3 + seed * 6.28 + CUSTOM1.w * 6.28;
 		p += vec3(sin(a), 0.0, cos(a * 0.8)) * UV.x * (1.0 - calm);
+	}
+
+	if (part == 11 && CUSTOM1.y > 4.0) {   // a sail on its mast: the yard is braced round, so it never shows us its edge
+		float yaw = atan(MODEL_MATRIX[2].x, MODEL_MATRIX[2].z);
+		float brace = -sign(yaw) * 0.95 * smoothstep(0.0, 1.3, abs(yaw)) * (1.0 - smoothstep(1.75, 2.6, abs(yaw)));
+		p = rot_y(p - CUSTOM1.xyz, brace) + CUSTOM1.xyz;
+		n = rot_y(n, brace);
+		if (!hull) n = normalize(n + vec3(0.0, 0.7, 0.0));   // light comes through matting: no hard shade on it
+	}
+	if (hung + wreck > 0.0) {              // ships only: what hangs on the mast (pivot above 4 m), and the two halves of the hull
+		bool rig = (part == 10 || part == 11) && CUSTOM1.y > 4.0;
+		float way = seed > 0.5 ? 1.0 : -1.0;
+		if (rig) {
+			if (part == 11) {              // the sail slips at its yard
+				p = rot_z(p - CUSTOM1.xyz, way * 0.38 * hung) + CUSTOM1.xyz;
+				n = rot_z(n, way * 0.38 * hung);
+			}
+			vec3 foot = vec3(CUSTOM1.x, 1.4, CUSTOM1.z);   // the mast goes over the side
+			float a = way * 1.25 * smoothstep(0.0, 0.5, wreck);
+			p = rot_z(p - foot, a) + foot;
+			n = rot_z(n, a);
+		}
+		float z = part >= 1 && part <= 7 || part == 12 ? UV2.y : (rig || part == 8 || part == 9 ? CUSTOM1.z : p.z);
+		float s = z < 0.0 ? -1.0 : 1.0;    // MeshKit solids of a ship never cross z = 0
+		float open = smoothstep(0.0, 0.55, wreck);
+		p = rot_z(rot_x(p, -s * 0.5 * open), s * way * 0.22 * open);
+		n = rot_z(rot_x(n, -s * 0.5 * open), s * way * 0.22 * open);
+		p.z += s * 1.1 * open;
 	}
 
 	vec3 world = (MODEL_MATRIX * vec4(p, 1.0)).xyz;

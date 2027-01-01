@@ -19,7 +19,7 @@ const Access := preload("res://src/core/access.gd")
 const LightBoat := preload("res://src/view3d/models/light_boat.gd")
 const BigShip := preload("res://src/view3d/models/big_ship.gd")
 
-enum { IDLE, WALK, ROW, AIM, STRIKE, HURT, FALL }   # INSTANCE_CUSTOM.y of toon.gdshader
+enum { IDLE, WALK, ROW, AIM, STRIKE, HURT, FALL, WRECK }   # INSTANCE_CUSTOM.y of toon.gdshader
 const FLY := 1.6            # metres above the water or the ground at which shots fly and the mouse aims
 const PEOPLE := 0.035       # land: size of a person for one pixel of tex_h (a 74 px soldier stands about 5 m tall)
 const HERO_SIZE := 1.95     # on his boat
@@ -403,6 +403,8 @@ func _ship_key(u: Unit, hero: bool) -> String:
 
 func _boat(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: float, delta: float) -> void:
 	a.tip = move_toward(a.tip, 1.0 if u.is_stuck() else 0.0, delta * 4.0)
+	if not hero:   # its sail slips on the stake, and by half once it is nearly beaten
+		custom.a += floorf(maxf(a.tip, 0.5 if u.hp < u.max_hp * 0.35 else 0.0) * 10.0)
 	var big := u.radius > 30.0
 	var t := Time.get_ticks_msec() * 0.001 + a.seed * 40.0
 	var swell := 0.0 if _calm else (0.5 if big else 1.0)
@@ -482,15 +484,15 @@ func _draw_fallen(delta: float) -> void:
 			fallen.remove_at(i)
 			continue
 		var x: Transform3D = d["x"]
-		var act := FALL + minf(k * 2.2, 0.98)
+		var act := FALL + minf(k * 2.2, 0.98) if run.land else WRECK + minf(k, 0.98)
 		if run.land:
 			x.origin.y -= maxf(0.0, k - 0.6) * 4.0
-		else:   # rolls over, then goes down by the bow
-			x = Transform3D(x.basis * Basis(Vector3.BACK, d["side"] * minf(k * 1.6, 1.0) * 1.1) * Basis(Vector3.RIGHT, -0.35 * k), x.origin)
+		else:   # the shader breaks it in two (ship_kit.gd); it heels over and goes down
+			x = Transform3D(x.basis * Basis(Vector3.BACK, d["side"] * minf(k * 1.6, 1.0) * 0.3) * Basis(Vector3.RIGHT, -0.12 * k), x.origin)
 			x.origin.y = level - 0.3 * k - 7.5 * k * k * k
 			if _frame % 24 == i % 24 and k < 0.8:
 				fx.mark(Coords.to2(x.origin), 0.8, 3.0, Color(UI.PAPER_LIGHT, 0.8), 0.8, 0.84)
-		_batch(d["key"]).add(x, Color.WHITE.lerp(Color(0.6, 0.55, 0.55), k), Color(d["beat"], act, 0.0, d["seed"]))
+		_batch(d["key"]).add(x, Color.WHITE.lerp(Color(0.6, 0.55, 0.55), k), Color(d["beat"], act, 0.0, d["seed"] + (0.0 if run.land else 10.0)))
 
 
 # ---------------------------------------------------------------- shots and drops

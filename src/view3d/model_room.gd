@@ -6,7 +6,7 @@ extends Node3D
 const Coords := preload("res://src/view3d/coords.gd")
 const Models := preload("res://src/view3d/models.gd")
 const Batch := preload("res://src/view3d/batch.gd")
-const ACTS := ["idle", "walk", "row", "aim", "strike", "hurt", "fall"]
+const ACTS := ["idle", "walk", "row", "aim", "strike", "hurt", "fall", "wreck"]
 
 var args: Dictionary = {}
 var cam: Camera3D
@@ -118,9 +118,9 @@ func _process(delta: float) -> void:
 	if spin:
 		turn += delta * 0.7
 	var beat := fposmod(_t * (1.0 if act == 1 or act == 2 else 0.25), 1.0)
-	var k := 0.0 if act < 3 else minf(fposmod(_t * 0.8, 1.3), 0.98)
+	var k := 0.0 if act < 3 else (float(args["at"]) if args.has("at") else minf(fposmod(_t * 0.8, 1.3), 0.98))   # --at=0.4 holds the action there
 	for s: Array in _shown:
 		var x: Transform3D = s[1]
 		s[0].begin()
-		s[0].add(Transform3D(Basis(Vector3.UP, turn) * x.basis, x.origin), Color.WHITE, Color(beat, act + k, 0.0, 0.3))
+		s[0].add(Transform3D(Basis(Vector3.UP, turn) * x.basis, x.origin), Color.WHITE, Color(beat, act + k, 0.0, 0.3 + float(args.get("hung", 0))))
 		s[0].flush()

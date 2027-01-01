@@ -31,7 +31,8 @@ Thêm trận khác: thêm mã bài vào `IN_3D` trong `src/ui/timeline.gd`, rồ
 | `figure_kit.gd` | một người: `person(k, look)`, `held(k, "spear")` |
 | `models.gd` | danh sách `LIST`, `mesh(tên, kiểu)` có nhớ sẵn |
 | `models/*.gd` | mỗi mô hình một tệp |
-| `world/land.gd` | hai bờ, chiều cao đất, `props()` = cây, nhà, núi đứng ở đâu |
+| `world/land.gd` | hai bờ, chiều cao đất; `props()` = cây, nhà, núi đứng ở đâu (cờ cuối = bỏ khi "hiệu ứng nhẹ"); `step()` = người trên bờ, cò bay, màu theo giờ (sáng, trưa, vàng lúc triều rút: uniform `day` của ba shader) |
+| `models/sky.gd` | trời, mặt trời, mây cuối sông: chỉ thấy lúc mở màn |
 | `world/water.gd` | mặt nước và mực nước |
 | `ground_canvas.gd` | vẽ các dấu cảnh báo 2D có sẵn (`draw_ground`) lên một tấm phủ sát mặt nước |
 | `labels.gd` | lớp 2D dưới HUD: thanh máu, số sát thương, tên, mũi tên chỉ địch ngoài màn hình |
@@ -58,6 +59,12 @@ static func build(k: MeshKit, variant := 0) -> void:
 - `P_CAPE`: vải trên người (choàng, dải khăn, tua mũ); đi theo thân hoặc đầu, càng xa chốt càng bay.
 - Người: `figure_kit.person(k, look)`, các khóa của `look` ghi ngay trên hàm. Khuỷu tay thấp hơn vai 0,34 m, gối ở cao 0,43 m, vũ khí dựng đứng (+Y) tại bàn tay: shader gập và xoay ở đúng các điểm đó. `k.stance` (gươm, cung, giáo, nỏ, chèo, trống) chọn thế tay; `person` tự đặt theo `held`.
 - Shader lo chuyển động. Mỗi bản sao mang `custom = (nhịp 0..1, hành động + tiến độ, chớp trắng, hạt giống)`; hành động: 0 đứng, 1 đi, 2 chèo, 3 ngắm, 4 đánh, 5 trúng đòn, 6 ngã.
+
+### Thuyền (`ship_kit.gd`)
+- `Ship.new(k, trạm, sàn)`: `hull()` dựng thân làm **hai nửa** rời nhau ở `z = 0`; `strake()` dải ván theo mạn, `ribs()`, `planks()`, `rail()` tường trên mép, `patch()` mảng màu phẳng 2 tam giác không nét mực (gom lại, gọi `flush()` để vẽ), `mat()` buồm chiếu đan, `shield()`.
+- **Không hình nào của thuyền được vắt qua `z = 0`**, trừ thứ treo trên cột buồm: động tác 7 (`WRECK`) cho shader bẻ thuyền làm đôi ở đó. Kiểm thử `test_ships_break` canh việc này.
+- Cột, dây, cờ đuôi nheo: `part(P_FLAG, đỉnh_cột)`; buồm và hai cây ngang: `part(P_SAIL, đỉnh_cột)`. Chốt xoay cao hơn 4 m nghĩa là "treo trên cột": gãy cùng cột, và buồm tự xoay để không bao giờ quay cạnh mỏng về phía người xem.
+- Phần nguyên của `custom.w` (0..10) là mức xô lệch của buồm: 10 khi mắc cọc, 5 khi còn dưới 35% máu. Xem thử: `--act=wreck,--at=0.4,--hung=10` trong phòng mô hình.
 
 ## Ngân sách
 | | Trần | Đo ngày 01/01/2027 (mô hình tạm) |
@@ -91,7 +98,7 @@ bash tools/shot3d.sh base                                 # xuất lại từ đ
 ```
 Nhiều người làm song song: mỗi người một tiền tố ảnh riêng; cổng tự chọn; dùng chung bản xuất bằng `SHOT3D_BASE=<thư mục>`. Bước `l` chỉ báo trò chơi đã vẽ, chưa phải đã vào trận: chờ thêm `w9000` trở lên. Xuất đầy đủ có thể đụng vào `assets/*.import`; trả lại bằng `git checkout -- assets`.
 
-Cảnh dựng sẵn, thêm `,--stage=<tên>` vào chuỗi của `shot3d.sh url` (2D cũng chạy): `low` nước cạn có cọc, `ebb` thuyền mắc cọc, `marks` mọi loại cảnh báo, `crowd:45` đông quân để đo. `--boss` vào thẳng đợt Lưu Hoằng Tháo.
+Cảnh dựng sẵn, thêm `,--stage=<tên>` vào chuỗi của `shot3d.sh url` (2D cũng chạy): `low` nước cạn có cọc, `ebb` thuyền mắc cọc, `marks` mọi loại cảnh báo, `crowd:45` đông quân để đo. `land:30`, `gold:30` bờ sông không HUD (số âm = bờ nam), `vista:10` cảnh mở màn đứng yên; thêm `:low` sau cùng để xem hiệu ứng nhẹ. `--boss` vào thẳng đợt Lưu Hoằng Tháo.
 
 Trong phòng mô hình (`--scene=model_room`): trái/phải đổi mô hình, lên/xuống đổi động tác, cách dừng xoay.
 

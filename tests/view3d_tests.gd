@@ -19,7 +19,7 @@ func _initialize() -> void:
 	Models = load("res://src/view3d/models.gd")
 	var save: Node = root.get_node("Save")
 	var before := JSON.stringify(save.d)
-	for t: Callable in [test_round_trip, test_camera_agrees, test_heading, test_models, test_mesh_faces_out, test_off, test_opens, test_banks,
+	for t: Callable in [test_round_trip, test_camera_agrees, test_heading, test_models, test_mesh_faces_out, test_ships_break, test_off, test_opens, test_banks,
 			test_aim, test_camera_keeps_map, test_unit_falls, test_land_battle, test_closes, test_same_battle, test_card, test_entries]:
 		var errs: Array = []
 		await t.call(errs)
@@ -159,6 +159,24 @@ func test_mesh_faces_out(errs: Array) -> void:
 				var mid := (v[i] + v[i + 1] + v[i + 2]) / 3.0
 				if mid.length() > 0.05 and n[i].dot(mid) < -0.001:
 					errs.append("a face looks inwards (mirrored %s)" % flip)
+					break
+
+
+## The shader breaks a beaten ship open at z = 0: no face of its hull may reach across, or it would stretch like a rag.
+func test_ships_break(errs: Array) -> void:
+	for id: String in ["big_ship", "small_ship", "light_boat"]:
+		for variant in 2:
+			var a: Array = Models.mesh(id, variant).surface_get_arrays(0)
+			var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+			var idx: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+			var what: PackedFloat32Array = a[Mesh.ARRAY_CUSTOM0]
+			var pivot: PackedFloat32Array = a[Mesh.ARRAY_CUSTOM1]
+			for i in range(0, idx.size(), 3):
+				var n := idx[i]
+				var part := int(what[n * 4 + 3] + 0.5) % 100
+				if part in [0, 10, 11] and not (part >= 10 and pivot[n * 4 + 1] > 4.0) \
+						and minf(v[n].z, minf(v[idx[i + 1]].z, v[idx[i + 2]].z)) < 0.0 and maxf(v[n].z, maxf(v[idx[i + 1]].z, v[idx[i + 2]].z)) >= 0.0:
+					errs.append("%s/%d: a face of part %d crosses the middle near %s" % [id, variant, part, v[n]])
 					break
 
 
