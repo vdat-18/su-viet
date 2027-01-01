@@ -44,7 +44,7 @@ func step(v, run, delta: float, calm: bool) -> void:
 	v.land_.want_day = SKY[3] if joined > 0 and run.boss_cycle and run.boss == null and run.enemies.is_empty() else SKY[mini(joined, 3)]
 	for i in r.POSTS.size():
 		var p: Vector2 = r.pts[i]
-		Kit.flag(v, p, 1.0 if r.joined[i] else 0.0, 1.15)
+		v.put("flag/0", p, 0.0, 1.15 if r.joined[i] else 1.0, UI.GOLD if r.joined[i] else Color("5c5348"))   # gold, not our red: no side wins here
 		_open[i] = move_toward(float(_open[i]), 1.0 if r.joined[i] else 0.0, delta * 0.9)
 		var heap := 1.0 - smoothstep(0.0, 1.0, float(_open[i]))
 		if heap > 0.02:   # what lies across the road, and two who dig at it as soon as the post is open

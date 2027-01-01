@@ -51,9 +51,13 @@ func _process(delta: float) -> void:
 				_put(["light", "light", "archer", "light", "heavy"][_i % 5])
 		"warp", "boss":
 			var b = run.boss if is_instance_valid(run.boss) else null
+			var at := str(run.args["stage"]).split(":")
+			if at.size() > 4:   # boss:5:20:60:stay  he waits there from the start (a battle that ends when he gets somewhere)
+				run.player.position = Vector2(run.WW * int(at[2]), run.WH * int(at[3])) * 0.01
+				if run.target != null and is_instance_valid(run.target):
+					run.target.hp = maxf(run.target.hp, run.target.max_hp * 0.5)
 			if b != null and _what == "boss":
 				_fall += delta
-				var at := str(run.args["stage"]).split(":")
 				if at.size() > 3:
 					run.player.position = Vector2(run.WW * int(at[2]), run.WH * int(at[3])) * 0.01
 				if _fall < 30.0 + _n:
