@@ -49,13 +49,13 @@ static func build(k: MeshKit, variant := 0) -> void:
 	k.line = 1.0
 
 
-## A clump: narrow at the foot, wide above, its top pulled over by the wind. Six triangles and no base (it stands in the mud).
+## A clump: narrow at the foot, three points spreading above, the middle sunk between them. Six triangles and no base (it stands in the mud).
 static func _tuft(k: MeshKit, h: Hazard, at: Vector3, w: float, high: float, tone: Color, turn: float) -> void:
 	var p := PackedVector3Array([at - Vector3(0, 0.05, 0)])
 	for i in 3:
 		var a := turn + TAU * i / 3.0
-		p.append(at + Vector3(cos(a) * w, high * (0.62 + 0.1 * i), sin(a) * w))
-	p.append(at + Vector3(0.14, high, 0.1))
+		p.append(at + Vector3(cos(a) * w, high * (0.8 + 0.1 * i), sin(a) * w))
+	p.append(at + Vector3(0.03, high * 0.52, 0.02))
 	var t := PackedInt32Array([0, 1, 2, 0, 2, 3, 0, 3, 1, 4, 2, 1, 4, 3, 2, 4, 1, 3])
 	MeshKit._outward(p, t)
 	k.tone = tone

@@ -268,7 +268,7 @@ func scowl(at: Vector3, r: Vector3, size: float, eye: Color, tilt := 0.35) -> vo
 ## The cut of a breaking wave as the prints draw it, (z, y) for a wave 1 m high: up its back, over, down its hollow front.
 const CUT := [Vector2(0.9, 0.0), Vector2(0.54, 0.36), Vector2(0.32, 0.74), Vector2(0.12, 0.98), Vector2(-0.12, 1.05), Vector2(-0.36, 0.98),
 	Vector2(-0.34, 0.84), Vector2(-0.12, 0.7), Vector2(-0.03, 0.42), Vector2(-0.2, 0.14), Vector2(-0.52, 0.0)]
-const LIP := [Vector2(-0.14, 1.09), Vector2(-0.4, 1.02), Vector2(-0.46, 0.8), Vector2(-0.26, 0.88)]
+const LIP := [Vector2(-0.24, 1.07), Vector2(-0.4, 1.02), Vector2(-0.46, 0.8), Vector2(-0.26, 0.88)]
 
 
 ## A whole breaker, `size` = width, height, length: water, a foam lip, pale brush strokes that run up its back and over the
@@ -363,26 +363,30 @@ func wheel(at: Vector3, r: float, wide: float, rim: Color, face: Color, spokes :
 			stroke(PackedVector3Array([c - d, c + d]), PackedVector3Array([Vector3(s, 0, 0)]), r * 0.2, r * 0.2, face, 0.05 + 0.006 * i)
 
 
-## A full sack lying down, tied at one end; 5 x 2 x 2 = 20 triangles and a darker band.
-func sack(at: Vector3, r: Vector3, tone: Color, turn := 0.0, sides := 5) -> void:
-	blob(at, r, tone, sides, 3, 0.75, Basis(Vector3.UP, turn))
+## A full sack lying down, pinched at both ends like a pillow; 28 triangles.
+func sack(at: Vector3, r: Vector3, tone: Color, turn := 0.0) -> void:
+	var was := k.xf
+	k.xf = was * Transform3D(Basis(Vector3.UP, turn), at)
+	var q := 1.3   # four corners on a circle: this makes the flat sides reach r
+	body([[Vector3(0, 0, r.z), r.x * 0.75, r.y * 0.3], [Vector3(0, 0, r.z * 0.62), r.x * q, r.y * q], [Vector3(0, 0, -r.z * 0.62), r.x * q, r.y * q], [Vector3(0, 0, -r.z), r.x * 0.75, r.y * 0.3]], tone, 4)
+	k.xf = was
 
 
 ## An ox that pulls: body, head with horns, four legs that walk with action 1. `at` = the ground under it, 2.9 m long.
 func ox(at: Vector3, tone: Color) -> void:
 	var was := k.xf
 	k.xf = was * Transform3D(Basis(), at)
-	body([[Vector3(0, 1.75, 1.45), 0.34, 0.4], [Vector3(0, 1.72, 0.9), 0.55, 0.62], [Vector3(0, 1.72, -0.4), 0.58, 0.64], [Vector3(0, 2.0, -0.95), 0.42, 0.5], [Vector3(0, 1.9, -1.35), 0.26, 0.34]], tone, 6)
-	body([[Vector3(0, 2.0, -1.2), 0.24, 0.28], [Vector3(0, 1.95, -1.55), 0.27, 0.27], [Vector3(0, 1.6, -2.0), 0.17, 0.17]], tone.lightened(0.08), 5)
+	body([[Vector3(0, 1.72, 1.45), 0.4, 0.42], [Vector3(0, 1.6, 0.9), 0.66, 0.72], [Vector3(0, 1.6, -0.3), 0.7, 0.76], [Vector3(0, 1.9, -0.9), 0.5, 0.72], [Vector3(0, 1.85, -1.4), 0.3, 0.42]], tone, 6)
+	body([[Vector3(0, 2.1, -1.25), 0.26, 0.3], [Vector3(0, 2.05, -1.65), 0.36, 0.34], [Vector3(0, 1.72, -2.2), 0.24, 0.22]], tone.lightened(0.08), 5)
 	k.tone = Color("efe2c0")
 	for s: float in [-1.0, 1.0]:
-		k.tube(PackedVector3Array([Vector3(0.12 * s, 2.15, -1.45), Vector3(0.55 * s, 2.75, -1.65)]), 0.12, 0.02, 3)
+		k.tube(PackedVector3Array([Vector3(0.15 * s, 2.25, -1.55), Vector3(0.8 * s, 2.75, -1.75)]), 0.15, 0.03, 3)
 	k.figure(k.xf.origin, 1.9)
 	for z: float in [-0.75, 1.05]:
 		for s: float in [-1.0, 1.0]:
 			k.part(MeshKit.P_LEG_L if s < 0.0 else MeshKit.P_LEG_R, Vector3(0.34 * s, 1.55, z), 0.0 if z < 0.0 else 0.5)
 			k.tone = tone.darkened(0.14)
-			k.beam(Vector3(0.34 * s, 1.5, z), Vector3(0.34 * s, 0.0, z), 0.27, 0.3, Vector3.FORWARD)
+			k.beam(Vector3(0.34 * s, 1.5, z), Vector3(0.34 * s, 0.0, z), 0.32, 0.36, Vector3.FORWARD)
 	k.figure()
 	k.part(MeshKit.P_BODY)
 	k.xf = was

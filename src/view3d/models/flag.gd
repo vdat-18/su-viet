@@ -86,8 +86,6 @@ static func _camp(k: MeshKit, h: Hazard) -> void:
 	h.cut(PackedVector2Array(TAIL), Vector3(0.12, 10.1, 0), Vector3(5.0, 0, 0), Vector3(0, 2.9, 0), 0.09, Color.WHITE, 1.2)
 	for s: float in [-1.0, 1.0]:
 		h.stroke(PackedVector3Array([Vector3(0.36, 10.1, 0.045 * s), Vector3(0.36, 7.2, 0.045 * s)]), PackedVector3Array([Vector3(0, 0, s)]), 0.45, 0.45, Color(0.66, 0.66, 0.66), 0.03)
-		for y: float in [0.3, 0.5, 0.7]:   # two seams
-			h.stroke(PackedVector3Array([Vector3(0.7, 10.1 - 2.9 * y, 0.045 * s), Vector3(3.5, 10.0 - 2.9 * y, 0.045 * s)]), PackedVector3Array([Vector3(0, 0, s)]), 0.07, 0.07, Color(0.8, 0.8, 0.8), 0.02)
 	k.part(MeshKit.P_BODY)
 
 

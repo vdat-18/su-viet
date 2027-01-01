@@ -7,7 +7,7 @@ const Hazard := preload("res://src/view3d/hazard_kit.gd")
 const SIZE := Vector3(3.6, 3.6, 2.8)
 const TRIS := 150
 const VARIANTS := 5
-const SACK := Color("ead8ab")
+const SACK := Color("e2c488")
 const CLAY := Color("a4572f")
 const WOOD := Color("8a5a30")
 const DARK := Color("4a2f1c")
@@ -17,8 +17,8 @@ static func build(k: MeshKit, variant := 0) -> void:
 	var h := Hazard.new(k)
 	match variant:
 		0:
-			for p: Array in [[Vector3(-0.68, 0.42, 0.3), 0.25, SACK], [Vector3(0.7, 0.42, 0.35), -0.2, Color("d9bf85")], [Vector3(0.0, 0.42, -0.65), 1.45, Color("e0ca94")], [Vector3(0.02, 1.08, 0.15), 0.8, SACK]]:
-				h.blob(p[0], Vector3(0.62, 0.48, 0.82), p[2], 6, 3, 0.85, Basis(Vector3.UP, p[1]))
+			for p: Array in [[Vector3(-0.68, 0.42, 0.3), 0.25, SACK], [Vector3(0.7, 0.42, 0.35), -0.2, Color("c9a262")], [Vector3(0.0, 0.42, -0.65), 1.45, Color("d6b473")], [Vector3(0.02, 1.13, 0.1), 0.8, SACK]]:
+				h.sack(p[0], Vector3(0.5, 0.38, 0.82), p[2], p[1])
 			k.tone = Color("c7963f")   # one stands open, full of grain
 			k.lathe(PackedVector2Array([Vector2(0.42, 0), Vector2(0.5, 0.5), Vector2(0.38, 0.85)]), 6, Vector3(1.45, 0, -0.75))
 		1:
@@ -50,5 +50,5 @@ static func build(k: MeshKit, variant := 0) -> void:
 			for i in 3:
 				h.blob(Vector3(-0.9 + 0.9 * i, 1.16, -0.1), Vector3(0.38, 0.28, 0.45), [Color("c8452a"), Color("e0a92e"), Color("5d8a42")][i], 5, 3)
 		_:
-			for p: Array in [[-1.0, 0.27, 0.0], [0.0, 0.27, 0.06], [1.0, 0.27, 0.0], [-0.5, 0.76, 0.0], [0.5, 0.76, 0.05], [0.0, 1.22, 0.0]]:
-				h.blob(Vector3(p[0], p[1], p[2]), Vector3(0.62, 0.32, 0.44), Color("c2a06a") if p[1] != 0.76 else Color("b08a55"), 6, 3, 0.9)
+			for p: Array in [[-1.05, 0.3, 0.0], [0.0, 0.3, 0.06], [1.05, 0.3, 0.0], [-0.52, 0.86, 0.0], [0.52, 0.86, 0.05]]:
+				h.sack(Vector3(p[0], p[1], p[2]), Vector3(0.36, 0.28, 0.54), Color("c8a768") if p[1] < 0.5 else Color("b08a55"), PI * 0.5 + p[2])

@@ -11,7 +11,7 @@ const VARIANTS := 3
 const WOOD := Color("8a5a30")
 const DARK := Color("4a2f1c")
 const PALE := Color("d0a15c")
-const SACK := Color("ead8ab")
+const SACK := Color("e2c488")
 const BAMBOO := Color("b5ab4e")
 
 
@@ -28,15 +28,15 @@ static func _ox_cart(k: MeshKit, h: Hazard) -> void:
 	for s: float in [-1.0, 1.0]:
 		h.wheel(Vector3(1.5 * s, 1.15, 1.9), 1.15, 0.2, DARK, PALE, 2, 8)
 		k.tone = WOOD
-		k.beam(Vector3(0.72 * s, 1.35, 3.7), Vector3(0.72 * s, 1.6, -2.6), 0.17, 0.2)
+		k.beam(Vector3(0.72 * s, 1.35, 3.7), Vector3(0.72 * s, 2.45, -3.0), 0.17, 0.2)
 		k.beam(Vector3(1.08 * s, 1.95, 0.25), Vector3(1.08 * s, 1.95, 3.65), 0.12, 0.75)
 	k.tone = WOOD
 	k.box(Vector3(2.3, 0.18, 3.5), Vector3(0, 1.5, 1.95))
 	k.tone = DARK   # the yoke
-	k.beam(Vector3(-0.95, 2.55, -2.6), Vector3(0.95, 2.55, -2.6), 0.22, 0.22)
+	k.beam(Vector3(-0.85, 2.58, -3.0), Vector3(0.85, 2.58, -3.0), 0.22, 0.22)
 	var i := 0
-	for p: Array in [[-0.5, 1.95, 1.05], [0.5, 1.95, 1.15], [-0.45, 1.95, 2.75], [0.5, 2.0, 2.7]]:
-		h.sack(Vector3(p[0], p[1], p[2]), Vector3(0.58, 0.48, 0.86), SACK if i % 2 == 0 else Color("d9bf85"), 0.2 * (i - 2))
+	for p: Array in [[0.0, 1.98, 0.95], [0.0, 1.98, 2.15], [0.05, 2.0, 3.2]]:
+		h.sack(Vector3(p[0], p[1], p[2]), Vector3(0.5, 0.42, 0.98), SACK if i % 2 == 0 else Color("c9a262"), PI * 0.5 + 0.12 * (i - 1))
 		i += 1
 
 
@@ -49,8 +49,8 @@ static func _raft(k: MeshKit, h: Hazard) -> void:
 	for z: float in [-1.9, 0.2, 2.1]:
 		k.beam(Vector3(-1.95, 0.46, z), Vector3(1.95, 0.46, z), 0.18, 0.14)
 	var i := 0
-	for p: Array in [[-0.75, 0.9, -1.2], [0.7, 0.9, -1.1], [-0.7, 0.9, 0.45], [0.75, 0.9, 0.55], [0.0, 1.55, -0.35]]:
-		h.sack(Vector3(p[0], p[1], p[2]), Vector3(0.72, 0.5, 0.85), SACK if i % 2 == 0 else Color("d9bf85"), 0.25 * (i - 2))
+	for p: Array in [[-0.75, 0.9, -1.2], [0.7, 0.9, -1.1], [-0.7, 0.9, 0.45], [0.15, 1.5, -0.35]]:
+		h.sack(Vector3(p[0], p[1], p[2]), Vector3(0.6, 0.4, 0.85), SACK if i % 2 == 0 else Color("c9a262"), 0.25 * (i - 2))
 		i += 1
 	k.tone = Color("a4472f")   # a jar
 	k.lathe(PackedVector2Array([Vector2(0.3, 0.5), Vector2(0.5, 0.95), Vector2(0.28, 1.35), Vector2(0.36, 1.5)]), 7, Vector3(0.9, 0, 1.85))
@@ -78,6 +78,5 @@ static func _bicycle(k: MeshKit, h: Hazard) -> void:
 	k.beam(Vector3(-1.25, 1.9, -0.5), Vector3(0.4, 1.9, -0.75), 0.1, 0.1)
 	k.beam(Vector3(0, 0.8, 1.0), Vector3(-0.1, 2.9, 0.95), 0.12, 0.12, Vector3.BACK)
 	for s: float in [-1.0, 1.0]:   # the load, tied across the frame on both sides
-		h.sack(Vector3(0.48 * s, 1.1, 0.45), Vector3(0.38, 0.62, 0.95), Color("c8a560"))
-		h.sack(Vector3(0.42 * s, 1.75, 0.5), Vector3(0.36, 0.42, 0.8), SACK, 0.1 * s)
+		h.sack(Vector3(0.45 * s, 1.3, 0.45), Vector3(0.32, 0.66, 0.98), Color("c8a560"))
 	h.sack(Vector3(0, 2.25, 0.35), Vector3(0.5, 0.36, 0.85), Color("8f9a5a"))

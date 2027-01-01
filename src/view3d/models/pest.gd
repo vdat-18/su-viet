@@ -86,15 +86,17 @@ static func _swarm(k: MeshKit, h: Hazard) -> void:
 	for i in 46:   # two belts of small ones, tipped against each other
 		var a := i * 2.399
 		var up := i % 2 == 0
-		var r := 5.6 + 2.6 * fposmod(i * 0.618, 1.0)
+		var r := 6.2 + 2.0 * fposmod(i * 0.618, 1.0)
 		var o := Vector3(cos(a), 0, sin(a))
 		var at := o * r + Vector3(0, 8.0 + (2.4 if up else -2.2) + 2.6 * fposmod(i * 0.37, 1.0) + (1.9 if up else -1.5) * sin(a), 0)
+		if o.z < -0.45:   # not before the face of the great one
+			at.y += 2.6 if up else -1.9
 		if i % 3 == 0:
 			h.drift(0.9, i * 0.217)
 		var go := Vector3(-o.z, 0.15, o.x) * (1.0 if up else -1.0)
 		var side := go.cross(Vector3.UP).normalized()
-		k.line = 0.7
-		h.drop(at - go * 0.75, go * 1.7, 0.36, BROWN if i % 3 != 0 else Color("6b4a1e"))
-		h.leaf(at + Vector3(0, 0.34, 0), side * 0.85, go * 0.5, WING if i % 2 == 0 else Color("c9a24a"))
+		k.line = 0.8
+		h.drop(at - go * 0.95, go * 2.1, 0.42, BROWN if i % 3 != 0 else Color("6b4a1e"))
+		h.leaf(at + Vector3(0, 0.3, 0) - go * 0.15, side * 0.62 + Vector3(0, 0.12, 0), go * 0.62, WING if i % 2 == 0 else Color("c9a24a"))
 	h.still()
 	k.line = 1.0

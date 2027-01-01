@@ -68,9 +68,9 @@ static func _man(k: MeshKit) -> void:
 		var big := 1.0 if i == 2 else 0.8
 		h.cut(hook, at, Vector3(s * big, 0, 0), Vector3(0, big, 0), 0.14, Color("3f8fbf"))
 		h.cut(PackedVector2Array([Vector2(0.13, 0.33), Vector2(0.4, 0.24), Vector2(0.33, 0.48), Vector2(0.02, 0.54)]), at, Vector3(s * big, 0, 0), Vector3(0, big, 0), 0.2, Color("f4f0e0"))
-	k.tone = Color("231a1c")   # long hair in the wind
-	Figure.ribbon(k, PackedVector3Array([Vector3(0.2, 1.72, 0.24), Vector3(0.95, 1.66, 0.48)]), 0.26, 0.1)
-	Figure.ribbon(k, PackedVector3Array([Vector3(-0.2, 1.72, 0.24), Vector3(-0.95, 1.6, 0.48)]), 0.26, 0.1)
+	k.tone = Color("231a1c")   # long hair, down his back: nothing may stick out sideways like the cap of a mandarin
+	Figure.ribbon(k, PackedVector3Array([Vector3(0.18, 1.6, 0.28), Vector3(0.48, 1.06, 0.62)]), 0.26, 0.34)
+	Figure.ribbon(k, PackedVector3Array([Vector3(-0.18, 1.6, 0.28), Vector3(-0.42, 1.0, 0.66)]), 0.26, 0.34)
 	k.part(MeshKit.P_BODY)
 
 

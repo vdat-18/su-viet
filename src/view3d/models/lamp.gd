@@ -23,9 +23,17 @@ static func build(k: MeshKit, variant := 0) -> void:
 	h.still()
 
 
-static func _flame(k: MeshKit, at: Vector3, r: float, high: float, tone: Color, sides := 6) -> void:
+## A tongue that bends as it rises; `lick` = which way its tip goes.
+static func _flame(k: MeshKit, at: Vector3, r: float, high: float, tone: Color, sides := 6, lick := 0.3) -> void:
+	var rings := []
+	for q: Array in [[0.5, 0.0, 0.0], [1.0, 0.22, -0.25], [0.66, 0.55, -0.35], [0.03, 1.0, 1.0]]:
+		var ring := PackedVector3Array()
+		for i in sides:
+			var a := TAU * i / sides
+			ring.append(at + Vector3(cos(a) * r * q[0] + lick * r * q[2] * 1.6, high * q[1], sin(a) * r * q[0]))
+		rings.append(ring)
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(r * 0.55, 0), Vector2(r, high * 0.24), Vector2(r * 0.62, high * 0.58), Vector2(0.01, high)]), sides, at, Basis(Vector3.BACK, 0.06))
+	k._rings(rings, true)
 
 
 static func _lantern(k: MeshKit, h: Hazard) -> void:
@@ -62,15 +70,15 @@ static func _fire(k: MeshKit, h: Hazard) -> void:
 		k.tone = DARK if i % 2 == 0 else Color("6b4524")
 		k.beam(Vector3(cos(a) * 1.35, 0.18, sin(a) * 1.35), Vector3(-cos(a) * 0.22, 1.45, -sin(a) * 0.22), 0.28, 0.28)
 	h.drift(0.1, 0.0)
-	_flame(k, Vector3(0, 0.35, 0), 1.05, 3.6, Color("e5562a"), 6)
+	_flame(k, Vector3(0, 0.35, 0), 1.1, 3.7, Color("e5562a"), 6, 0.45)
 	h.drift(0.14, 0.4)
-	_flame(k, Vector3(0.62, 0.35, -0.3), 0.6, 2.3, FIRE, 5)
+	_flame(k, Vector3(0.75, 0.35, 0.1), 0.66, 2.5, FIRE, 5, 0.9)
 	h.drift(0.14, 0.7)
-	_flame(k, Vector3(-0.6, 0.35, -0.35), 0.62, 2.6, FIRE, 5)
+	_flame(k, Vector3(-0.75, 0.35, -0.1), 0.66, 2.9, FIRE, 5, -0.8)
 	h.drift(0.08, 0.2)
-	_flame(k, Vector3(0.02, 0.35, -0.75), 0.58, 2.0, LIGHT, 5)
+	_flame(k, Vector3(0.02, 0.35, -0.85), 0.55, 1.8, LIGHT, 5, 0.6)
 	h.drift(0.08, 0.55)
-	_flame(k, Vector3(0.05, 0.35, 0.72), 0.58, 2.0, LIGHT, 5)
+	_flame(k, Vector3(0.05, 0.35, 0.85), 0.55, 1.8, LIGHT, 5, -0.6)
 
 
 static func _table(k: MeshKit, h: Hazard) -> void:
