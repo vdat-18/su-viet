@@ -9,6 +9,7 @@ extends RefCounted
 ##   8 Hầu Nhân Bảo, 9 Quách Quỳ of Song: laced armour down to the shin   10 Toa Đô, 11 Ô Mã Nhi of Yuan: fur, pointed iron, sabres
 ##   12 Trương Phụ, 13 Liễu Thăng of Ming   14 Tôn Sĩ Nghị: hat and beads of a Qing official; his badge is left out (its shape is
 ##   still a question for the teachers)   15 Chiêu Tăng of Siam: tall pointed court hat and brocade are a guess from later pictures.
+## 10 and 13 ride in their battles: their coats end higher.
 ## Sure by period: armour of laced plates, the two boards, the long pole blade only from the 10th century on (6, 7, 13).
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Troop := preload("res://src/view3d/troop_kit.gd")
@@ -205,8 +206,8 @@ static func _fur_helmet(k: MeshKit, iron: Color, fur: Color) -> void:
 
 
 static func _toa_do(k: MeshKit) -> void:
-	Era.lord(k, {"chest": 0.33, "coat": Color("2f6591"), "hem": 0.24, "flare": 0.55, "trim": Color("6b4428"), "moustache": true, "beard": Era.INK, "cape": Color("b8321f"), "knot": Color("6b4428"), "cuff": Color("20364f")})
-	Era.lamellar(k, Color("8c5f38"), 3, 0.66, 1.36, 0.45, 0.35, 8, 1.08, 0.24)
+	Era.lord(k, {"chest": 0.33, "coat": Color("2f6591"), "hem": 0.46, "flare": 0.5, "trim": Color("6b4428"), "moustache": true, "beard": Era.INK, "cape": Color("b8321f"), "knot": Color("6b4428"), "cuff": Color("20364f")})
+	Era.lamellar(k, Color("8c5f38"), 3, 0.7, 1.36, 0.43, 0.35, 8, 1.08, 0.24)
 	Era.girdle(k, GOLD, RED, 1.08, 0.9, 0.465)
 	Era.hips(k, Color("8c5f38"), 0.44, Color("20364f"))
 	Era.shoulders(k, Color("8c5f38"), 0.26, 0.27, 6, Color("20364f"))
@@ -243,15 +244,15 @@ static func _truong_phu(k: MeshKit) -> void:
 
 
 static func _lieu_thang(k: MeshKit) -> void:
-	Era.lord(k, {"chest": 0.33, "stance": "spear", "coat": Color("8e1f17"), "hem": 0.38, "flare": 0.52, "trim": GOLD, "moustache": true, "cape": Color("d8452c"), "knot": INDIGO, "cuff": INDIGO})
-	Era.lamellar(k, GOLD, 3, 0.66, 1.36, 0.45, 0.35, 8, 1.08, 0.2)
+	Era.lord(k, {"chest": 0.33, "stance": "spear", "coat": Color("8e1f17"), "hem": 0.5, "flare": 0.48, "trim": GOLD, "moustache": true, "cape": Color("d8452c"), "knot": INDIGO, "cuff": INDIGO})
+	Era.lamellar(k, GOLD, 3, 0.74, 1.36, 0.42, 0.35, 8, 1.08, 0.2)
 	Era.girdle(k, INDIGO, GOLD, 1.08, 0.9, 0.465)
 	Era.hips(k, GOLD, 0.5, INDIGO)
 	Era.shoulders(k, GOLD, 0.24, 0.27, 6, INDIGO)
 	Era.bowl(k, "cone", Color("8e1f17"), GOLD)
 	Era.curtain(k, INDIGO)
 	Era.brow(k, GOLD)
-	Era.plume(k, RED, 2.36, 1.25)
+	Era.plume(k, RED, 2.38, 1.12)
 	Era.glaive(k, WOOD, RED)
 
 
