@@ -10,6 +10,7 @@ extends Node
 ##    called when the stand-ins of that pack are pictures.
 ##  - Packs are asked for by the open screen's episode (briefing, story, the chosen card on the timeline), by the pictures
 ##    on screen, and one ahead for the next lesson when nothing else is loading. Data saver: only for full-size pictures.
+##  - The 3D view of the battles is such a pack as well ("view3d", src/view3d): fetch_view3d() before a battle in 3D.
 ## First in the autoload list: the other autoloads read their .json files when they start.
 
 const VoicePack := preload("res://src/core/voicepack.gd")
@@ -18,6 +19,8 @@ const TINY := "res://art_tiny.bin"
 const DATA := "res://data.zip"
 const GROUP := "art_listeners"
 const DONE := "!"
+const VIEW3D := "view3d"
+const VIEW3D_WAIT := 45.0  # seconds under the cover, no more: then the battle opens in 2D
 const POLL_S := 0.5
 const RETRY_S := 8.0
 const TIMEOUT_S := 240.0
@@ -67,6 +70,22 @@ func start(fetch: Callable, mount: Callable) -> void:
 	loader.fetch = fetch
 	loader.mount = mount
 	loader.on_ready = _on_pack
+
+
+# ---------------------------------------------------------------- the 3D view
+func view3d_away() -> bool:
+	return packs.has(VIEW3D) and not _here.has(VIEW3D)
+
+
+## Bring the scripts of the 3D battle; true as soon as they are here (at once, in a build that has them).
+func fetch_view3d() -> bool:
+	var until := Time.get_ticks_msec() + int(VIEW3D_WAIT * 1000.0)
+	while view3d_away():
+		var s: String = loader.need(VIEW3D, true)
+		if (s == "failed" and int(loader.tries.get(VIEW3D, 0)) >= loader.MAX_TRIES) or Time.get_ticks_msec() > until:
+			return false
+		await get_tree().create_timer(0.1, true, false, true).timeout
+	return true
 
 
 # ---------------------------------------------------------------- questions of the screens

@@ -169,7 +169,9 @@ static func want_3d(main: Node) -> void:
 		return
 	_wanted_3d = true
 	JavaScriptBridge.eval("window.__warm3D && void window.__warm3D()", true)
-	main.add_child(Idle.new(BATTLE + VIEW3D_IDLE))
+	_wanted_3d = not ArtPack._saving() and await ArtPack.fetch_view3d()   # data saver: fetched when the button is pressed
+	if _wanted_3d and is_instance_valid(main):
+		main.add_child(Idle.new(BATTLE + VIEW3D_IDLE))
 
 
 static var _wanted_3d := false

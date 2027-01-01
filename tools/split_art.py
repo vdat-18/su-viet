@@ -9,6 +9,7 @@ opening episodes FIRST), plus three new files read by src/core/artpack.gd:
   art_packs.json  {"version": 1, "packs": {code: {name, bytes}}, "pics": {picture: [w, h, offset, length, [codes]]}}
   art_tiny.bin    a 64 px WebP copy of the pictures that left (offset and length above), shown while its pack comes
   data.zip        the src/data .json files, compressed (a .pck is sent as it is, not gzipped)
+The 3D view of the battles (src/view3d, its scripts and shaders) leaves too, as the pack "view3d": ArtPack.fetch_view3d().
 Packs: one per episode with all the pictures it shows (one that two episodes show lies in both), "people" with every
 portrait, "more" with what no episode names. The hash of the content is in the file name: two builds never mix."""
 import collections
@@ -26,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from size_report import read_pck, write_pck  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+VIEW3D, VIEW3D_STAYS = "src/view3d/", "src/view3d/scenes.gd"   # the timeline asks scenes.gd which battles have a 3D button
 FIRST = ("ep00", "ep11")  # the first lesson, and the battle the First Tide opens
 TINY_W = 64
 CTEX = re.compile(r"^\.godot/imported/(.+)\.(?:webp|png)-[0-9a-f]{32}\.ctex$")
@@ -112,6 +114,15 @@ def zipped(entries):
     return out.getvalue()
 
 
+def pack_of(folder, code, header, version, entries):
+    tmp = folder / "art.tmp"
+    write_pck(tmp, header, version, entries)
+    blob = tmp.read_bytes()
+    name = "art_%s.%s.pck" % (code, hashlib.sha256(blob).hexdigest()[:8])
+    tmp.replace(folder / name)
+    return {"name": name, "bytes": len(blob)}
+
+
 def split(folder):
     folder = Path(folder)
     pck, page = folder / "index.pck", folder / "index.html"
@@ -138,12 +149,10 @@ def split(folder):
         old.unlink()
     index = {}
     for code, names in packs.items():
-        tmp = folder / "art.tmp"
-        write_pck(tmp, header, version, [e for n in names for e in parts[n]])
-        blob = tmp.read_bytes()
-        name = "art_%s.%s.pck" % (code, hashlib.sha256(blob).hexdigest()[:8])
-        tmp.replace(folder / name)
-        index[code] = {"name": name, "bytes": len(blob)}
+        index[code] = pack_of(folder, code, header, version, [e for n in names for e in parts[n]])
+    view = [e for e in files if path_of(e).startswith(VIEW3D) and not path_of(e).startswith(VIEW3D_STAYS)]
+    if view:
+        index["view3d"] = pack_of(folder, "view3d", header, version, view)
     pics, small = {}, bytearray()
     where = collections.defaultdict(list)
     for code, names in packs.items():
@@ -159,7 +168,7 @@ def split(folder):
         small += blob
     gone = {id(e) for n in where for e in parts[n]}
     data = [e for e in files if path_of(e).startswith("src/data/") and path_of(e).endswith(".json")]
-    gone |= {id(e) for e in data}
+    gone |= {id(e) for e in data + view}
     text = json.dumps({"version": 1, "packs": index, "pics": pics}, separators=(",", ":")).encode("utf-8")
     stay = [e for e in files if id(e) not in gone]
     stay += [[n, b, 0] for n, b in ((b"art_packs.json", text), (b"art_tiny.bin", bytes(small)), (b"data.zip", zipped(data)))]

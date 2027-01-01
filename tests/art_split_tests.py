@@ -62,7 +62,8 @@ with tempfile.TemporaryDirectory() as d:
     struct.pack_into("<5I", header, 4, 3, 4, 7, 2, 2)
     struct.pack_into("<Q", header, 24, 112)
     doc = '{"vi":"Sử Việt"}'.encode()
-    files = [[b"src/data/a.json\0", doc, 0], [b"src/b.gdc\0\0\0", b"code", 0]]
+    files = [[b"src/data/a.json\0", doc, 0], [b"src/b.gdc\0\0\0", b"code", 0],
+             [b"src/view3d/view3d.gdc\0\0\0", b"3d", 0], [b"src/view3d/scenes.gdc\0\0\0", b"who", 0]]
     for n in ("title", "ep13_lehoan981_b1", "p_le_hoan"):
         files.append([("assets/art/%s.webp.import" % n).encode(), n.encode(), 0])
         files.append([(".godot/imported/%s.webp-%s.ctex" % (n, "0" * 32)).encode(), ctex((102, 68), "red"), 0])
@@ -73,6 +74,9 @@ with tempfile.TemporaryDirectory() as d:
     got = {S.path_of(e): e[1] for e in size_report.read_pck(pck)[2]}
     index = json.loads(got["art_packs.json"])
     check("assets/art/title.webp.import" in got and "assets/art/p_le_hoan.webp.import" not in got, "the core keeps only its pictures")
+    check("src/view3d/view3d.gdc" not in got and "src/view3d/scenes.gdc" in got, "the 3D view leaves, its list of battles stays")
+    there = {S.path_of(e) for e in size_report.read_pck(d / index["packs"]["view3d"]["name"])[2]}
+    check(there == {"src/view3d/view3d.gdc"}, "the 3D view is a pack of its own")
     check("src/data/a.json" not in got and zipfile.ZipFile(io.BytesIO(got["data.zip"])).read("src/data/a.json") == doc, "data files are in data.zip")
     check(index["pics"]["p_le_hoan"][4][0] == "people" and "ep13" in index["pics"]["p_le_hoan"][4], "a speaker's portrait lies in both packs")
     w, h, at, n, codes = index["pics"]["ep13_lehoan981_b1"]

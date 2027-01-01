@@ -452,6 +452,11 @@ func _show_opening(words: Dictionary) -> void:
 
 ## Done at once, except for a screen that can build itself in parts (run.gd): under the cover that takes a few frames.
 func _swap(scene: String, args: Dictionary) -> void:
+	if (scene == "model_room" or (scene == "run" and str(args.get("view", "")) == "3d")) and ArtPack.view3d_away():
+		_show_opening({"vi": "Đang tải cảnh 3D…", "en": "Loading the 3D view…"})
+		if not await ArtPack.fetch_view3d():   # no network: the same battle in 2D
+			args = args.duplicate()
+			args.erase("view")
 	if scene != "menu" and scene != "settings" and scene != "explore" and scene != "results":  # opening a game counts for the daily streak
 		load("res://src/ui/home_strip.gd").record_play()
 	if current:

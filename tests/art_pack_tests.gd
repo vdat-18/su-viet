@@ -161,6 +161,17 @@ func _initialize() -> void:
 	check(_differ(A.picture("title"), (load("res://assets/art/title.webp") as Texture2D).get_image()) < 0.001, "picture() is the imported picture")
 	for n in [BEAT, FACE]:
 		check(_differ(A.picture(n), (load("res://assets/art/%s.webp" % n) as Texture2D).get_image()) < 0.001, "picture() of " + n)
+	# the 3D view is a pack like the others
+	check(await A.fetch_view3d(), "a build that has the 3D view waits for nothing")
+	_reset()
+	A.packs["view3d"] = _pack("view3d")
+	var came := []
+	(func(): came.append(await A.fetch_view3d())).call()
+	check(came.is_empty() and asked.size() == 1 and asked[0][0] == "art_view3d.0000abcd.pck", "the 3D view is fetched: %s" % str(asked))
+	_deliver(true)
+	await create_timer(0.3).timeout
+	check(came == [true] and not A.view3d_away(), "and the battle goes on when it is here")
+
 	print("%d ok, %d fail" % [_ok, _bad])
 	quit(0 if _bad == 0 else 1)
 
