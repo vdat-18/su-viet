@@ -190,6 +190,7 @@ func setup(r) -> void:
 	await run._breath()
 	extras = Extras.new()
 	extras.setup(self)
+	await _unroll(scene)
 	field = Field.new()
 	add_child(field)
 	field.setup(run, scene)
@@ -218,6 +219,23 @@ func setup(r) -> void:
 	_look(100.0)
 	await _rehearse()
 	_ready_all = true
+
+
+## Every model file the scene names is compiled behind the cover, a few a frame: all at once would hold the picture still.
+func _unroll(what: Variant) -> void:
+	var todo: Array = [what]
+	var t := Time.get_ticks_msec()
+	while not todo.is_empty():
+		var it: Variant = todo.pop_back()
+		if it is Dictionary:
+			todo.append_array((it as Dictionary).values())
+		elif it is Array:
+			todo.append_array(it)
+		elif it is String and (it as String).length() < 32 and not (it as String).begins_with("#"):
+			Models.file((it as String).get_slice("/", 0))
+			if Time.get_ticks_msec() - t > 24:
+				await run._breath()
+				t = Time.get_ticks_msec()
 
 
 ## The models this battle can show, so that none is built in mid-fight.
