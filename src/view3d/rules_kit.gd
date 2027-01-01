@@ -11,7 +11,7 @@ const Access := preload("res://src/core/access.gd")
 static func ring(c: CanvasItem, p: Vector2, r: float, frac := -1.0, col := UI.GOLD, beat := true) -> void:
 	var t := 0.5 if Access.reduce_motion() or not beat else 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.004)
 	DrawKit.disc(c, p, r, Color(col, 0.12 * col.a))
-	DrawKit.circle_line(c, p, r, Color(UI.INK, 0.45), 7.0, 40)
+	DrawKit.circle_line(c, p, r, Color(UI.INK, 0.45 * col.a), 7.0, 40)
 	DrawKit.circle_line(c, p, r, Color(col, (0.6 + 0.4 * t) * col.a), 4.0, 40)
 	if frac > 0.0:
 		DrawKit.arc(c, p, r - 9.0, -PI * 0.5, -PI * 0.5 + TAU, 40, Color(UI.INK, 0.35), 10.0)
