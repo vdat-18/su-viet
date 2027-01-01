@@ -225,7 +225,7 @@ static func _o_ma_nhi(k: MeshKit) -> void:
 	Era.bowl(k, "cone", Color("cfcabb"), GOLD)
 	Era.curtain(k, Color("7b776c"))
 	Era.brow(k, GOLD)
-	Era.plume(k, CREAM, 2.4, 0.9)
+	Era.tassel(k, Color("8f2f24"), 2.46, 0.2, 0.3)   # not two long white plumes: from above they read as horns
 	Era.sabre(k, 1.5)
 
 
