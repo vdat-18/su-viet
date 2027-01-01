@@ -54,6 +54,7 @@ Một trận = **một tệp JSON** (ai là ai, màu đất, vật trang trí) v
 | `features` | đổi đá, tường, chòi, rừng của bản đồ: `{"rock": {"m": "rock/2", "scale": 1.2}, "hut": "none"}`; tường, lũy thêm được `"tint"`. Chân luôn đúng chỗ luật chặn |
 | `border`, `mounds`, `fx` | cây quanh bản đồ `{"north": [...], "every": 52}`; gò `{"at", "r", "h"}` (m); `{"rain", "wind", "embers"}` 0..1 |
 | `view` | `{"north": 8}`: máy quay nhìn lên phía bắc thêm chừng ấy mét (tàu ngoài khơi, núi xa); tướng vẫn ở trong hình |
+| `fog` | trận sương mù: `{"thick": 0.5, "shapes": true}`: độ dày 0..1 (mặc định 1); `shapes` để người khuất trong sương vẫn hiện thành bóng nhạt, không có vòng đỏ (ep14, ep18) |
 | `fog` | `{"thick": 0.66}`: màu sương của trận nhạt đi (luật thấy xa bao nhiêu thì giữ nguyên) |
 | `features.hut.turn` | xoay mọi ngôi nhà của bản đồ (độ); nhà mái cong Đông Sơn phải xoay chéo khoảng 50, nhìn ngang thì giống chiếc thuyền |
 | dấu của tướng | vòng vàng viền mực dưới chân luôn có; mũi nhọn vàng trên đầu hiện khi có từ 3 người ở gần hoặc có ai che (`labels.gd`) |
@@ -75,6 +76,7 @@ Tên tệp = `mode.rule` của trận (trận Như Nguyệt: `line.gd`). Trận 
 | `key(run) -> int` | dấu dưới đất chỉ vẽ lại khi số này đổi; đang nhấp nháy thì trả `Kit.beat()` |
 | `words(run) -> Array` | `Kit.word(chỗ, chữ, dòng nhỏ, thanh 0..1, cao mấy mét)`: chữ luôn đứng thẳng. Chữ lấy từ tệp chữ của luật (`run.rule._s("...")`), không viết cứng |
 | `edges(run) -> Array` | `[{"p": chỗ, "color": màu}]`: mũi tên ở mép khi chỗ ấy ngoài màn hình |
+| `look(run) -> Vector2` | khi quanh bạn không có địch: chỗ hình nên nghiêng về (lá cờ, trại, vòng phục kích), hoặc `Vector2.INF` |
 
 Cờ của nơi phải giữ: `standard/0..5` (chàm, đỏ, vàng đất, lục, nâu đỏ, nâu) có màu vải riêng, gỗ và đá giữ màu thật; `flag/4` thì bị nhuộm cả chân. Đồ của các trận cổ trên bộ (lúa, trống đồng, kho tên, lò gốm, giếng, cây gạo, trại vây): `old_set/0..14`. Vòng dưới đất nên dùng vàng sáng `#ffd24d`, vì `UI.GOLD` nằm trên nét mực ra màu nâu.
 

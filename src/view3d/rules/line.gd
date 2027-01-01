@@ -106,6 +106,16 @@ func marks(c: Node2D, run) -> void:
 		pts.append(Vector2(x, run.LINE_Y - 30.0 + 7.0 * sin(x * 0.019) + 5.0 * sin(x * 0.047)))
 	pts.append_array([Vector2(run.WW + 240.0, 660), Vector2(-240, 660)])
 	DrawKit.poly(c, pts, Color(0.74, 0.68, 0.50, 0.26))
+	# and the mud its men stand on, a strip behind each half: without it they seem to stand on the water
+	for half: Vector2 in [Vector2(_x(0) - 62.0, _x(4) + 62.0), Vector2(_x(5) - 62.0, _x(9) + 62.0)]:
+		for k in 2:       # the wet edge, then the dry top
+			var mud := PackedVector2Array()
+			var wide := 31.0 - 7.0 * k
+			for i in 48:
+				var a := TAU * i / 48.0
+				var u := signf(cos(a)) * pow(absf(cos(a)), 0.25)
+				mud.append(Vector2(lerpf(half.x, half.y, 0.5 + 0.5 * u) - 6.0 * k * u, run.LINE_Y + 27.0 + sin(a) * wide + 3.0 * sin(i * 2.1)))
+			DrawKit.poly(c, mud, Color(0.50, 0.40, 0.27, 0.9) if k == 0 else Color(0.70, 0.58, 0.39, 1.0))
 	var y: float = run.LINE_Y - 26.0
 	var weak: bool = run.line_hp <= 3
 	DrawKit.dashed(c, Vector2(-200, y), Vector2(run.WW + 200.0, y), Color(UI.RED, 0.85) if weak else Color(UI.PAPER, 0.5), 5.0, 22.0)

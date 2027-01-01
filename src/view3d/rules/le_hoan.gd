@@ -12,7 +12,7 @@ const SHOOT := 4.0
 const ROW := 2.0
 ## Battle pixels from the flag.
 const LOGS: Array[Vector2] = [Vector2(40, -36), Vector2(58, 6), Vector2(44, 46)]
-const MEN: Array[Vector2] = [Vector2(4, -44), Vector2(18, 2), Vector2(2, 42), Vector2(-28, 22), Vector2(-26, -20)]
+const MEN: Array[Vector2] = [Vector2(16, -44), Vector2(28, 2), Vector2(14, 42)]   # behind the logs; no more, our boats crowd here too
 const BOATS: Array[Vector2] = [Vector2(-64, -52), Vector2(-104, -10)]   # back in the reeds: the fight needs the middle
 const STAKES: Array[Vector2] = [Vector2(108, -56), Vector2(126, -28), Vector2(118, 4), Vector2(130, 34), Vector2(110, 62)]
 
