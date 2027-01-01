@@ -8,12 +8,17 @@ const Coords := preload("res://src/view3d/coords.gd")
 const PERSON := 2.4
 const WIDE := 1.27         # field.gd is 10 x 7 m, a plot of the rule 12.8 x 8.8
 
+const EGRETS := [Vector2(-78, -34), Vector2(84, 30), Vector2(70, 52), Vector2(-88, 26)]   # round a plot that is green
+const SHY := 120.0
+
+var _air := {}             # bird -> how far into its flight, 0 = it stands
+
 
 func cast(_run) -> Array:
-	return ["field/1", "field/2", "field/3", "people_new/0", "people_new/1"]
+	return ["field/1", "field/2", "field/3", "people_new/0", "people_new/1", "harvest/4", "harvest/5"]
 
 
-func step(v, run, _delta: float, calm: bool) -> void:
+func step(v, run, delta: float, calm: bool) -> void:
 	var r = run.rule
 	for i in r.plots.size():
 		var q: Dictionary = r.plots[i]
@@ -22,12 +27,40 @@ func step(v, run, _delta: float, calm: bool) -> void:
 		var ripe: bool = left > 0.0 and left < r.TENDED_TIME * 0.3    # before it must be tended again it turns gold
 		var fresh: float = clampf((r.TENDED_TIME - left) * 2.0, 0.0, 1.0) if left > 0.0 else 1.0
 		v.put("field/%d" % (1 if left <= 0.0 else (3 if ripe else 2)), p, 0.0, WIDE, Color.WHITE, Color(0, 0, 0.35 * (1.0 - fresh), 0.3 * i), 0.02)
+		if left > 0.0:
+			_egrets(v, run, i, p, delta, calm)
 		for j in 2:   # man and wife: they wait at the bank, or bend over the rows and go along them
 			var t := fposmod(r._t * 0.045 + j * 0.5 + i * 0.2, 1.0)
 			var work := left > 0.0 or float(q["prog"]) > 0.0
 			var at := p + (Vector2(lerpf(-46.0, 46.0, absf(t * 2.0 - 1.0)), -18.0 + 34.0 * j) if work else Vector2(-22.0 + 44.0 * j, 52.0))
 			var turn := (PI * 0.5 if t < 0.5 else -PI * 0.5) if work else PI + 0.3 * (1 - 2 * j)
 			v.put("people_new/%d" % j, at, turn, PERSON, Color.WHITE, Color(0.2 if calm else fposmod(r._t * (0.8 if work else 0.14) + j * 0.4, 1.0), 1.0 if work and not calm else 0.0, 0.0, 0.2 + 0.4 * j))
+
+
+## Egrets stand by a plot that is tended; somebody comes near and they fly up, go round and settle again.
+func _egrets(v, run, i: int, p: Vector2, delta: float, calm: bool) -> void:
+	for j in EGRETS.size():
+		if (i + j) % 2 == 0:
+			continue
+		var at: Vector2 = p + EGRETS[j]
+		var t := float(_air.get(i * 10 + j, 0.0))
+		if t <= 0.0:
+			var near: bool = not calm and (run.player.position as Vector2).distance_to(at) < SHY
+			for e in run.enemies:
+				near = near or not calm and is_instance_valid(e) and (e.position as Vector2).distance_to(at) < SHY
+			if near:
+				t = 0.001
+		if t > 0.0:
+			t += delta / 7.0
+			t = t if t < 1.0 else 0.0
+		_air[i * 10 + j] = t
+		if t <= 0.0:
+			v.put("harvest/4", at, 0.9 * j + i, 1.0, Color.WHITE, Color(0, 0, 0, 0.2 * j))
+		else:
+			var a := TAU * t
+			var off := Vector2(sin(a), (1.0 - cos(a)) * -0.45) * (110.0 + 30.0 * j)
+			var way := Vector2(cos(a), -sin(a) * 0.45)
+			v.put("harvest/5", at + off, Coords.yaw(way.angle()), 1.0, Color.WHITE, Color(fposmod(run.rule._t * 1.6 + j * 0.3, 1.0), 0, 0, 0.2 * j), 9.0 * sin(PI * t))
 
 
 func marks(c: Node2D, run) -> void:

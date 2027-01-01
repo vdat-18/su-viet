@@ -1,13 +1,13 @@
 extends RefCounted
 ## The rice of the village, ep26b: 0 a haystack round its pole; 1, 2, 3 the common field one guards, 15 x 12 m: full of ripe
 ## rice, half eaten, nearly bare, with a scarecrow and sheaves in the middle so that it is known from afar. Invented: the
-## sizes, that one field stands for a whole village. Hand tools and straw only: no machine, no sprayer. Metres of the scene.
+## sizes, that one field stands for a whole village. 4 a white egret standing, 5 the same on the wing. Hand tools and straw only: no machine, no sprayer. Metres of the scene.
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Hazard := preload("res://src/view3d/hazard_kit.gd")
 const Plot := preload("res://src/view3d/models/field.gd")
 const SIZE := Vector3(15.4, 5.6, 12.4)
 const TRIS := 900
-const VARIANTS := 4
+const VARIANTS := 6
 const STRAW := Color("d9ab45")
 const PALE := Color("ecd07f")
 const DARK := Color("9c7433")
@@ -18,6 +18,8 @@ static func build(k: MeshKit, variant := 0) -> void:
 	var h := Hazard.new(k)
 	if variant == 0:
 		_stack(k, h)
+	elif variant >= 4:
+		_egret(k, h, variant == 5)
 	else:
 		_common(k, h, variant - 1)
 	h.still()
@@ -34,6 +36,30 @@ static func _stack(k: MeshKit, h: Hazard) -> void:
 		h.stroke(PackedVector3Array([o * 0.5 + Vector3(0, 4.35, 0), o * 1.5 + Vector3(0, 3.1, 0), o * 2.02 + Vector3(0, 2.0, 0), o * 1.9 + Vector3(0, 0.7, 0)]), PackedVector3Array([o + Vector3.UP * 0.5]), 0.1, 0.26, DARK if i % 3 == 0 else PALE, 0.1)
 	k.tone = Color("7a4a26")   # a pot over the pole keeps the rain out
 	k.lathe(PackedVector2Array([Vector2(0.42, 4.75), Vector2(0.45, 5.1), Vector2(0.2, 5.4)]), 6)
+
+
+static func _egret(k: MeshKit, h: Hazard, flies: bool) -> void:
+	var white := Color("fffaf0")
+	k.line = 0.7
+	h.blob(Vector3(0, 1.35, 0.1), Vector3(0.34, 0.36, 0.72), white, 6, 3)
+	k.tone = white
+	k.tube(PackedVector3Array([Vector3(0, 1.5, -0.45), Vector3(0, 1.95, -0.75), Vector3(0, 2.3, -0.55), Vector3(0, 2.55, -0.72)] if not flies else [Vector3(0, 1.4, -0.45), Vector3(0, 1.65, -0.95), Vector3(0, 1.85, -0.8), Vector3(0, 1.9, -1.1)]), 0.13, 0.09, 4)
+	var head := Vector3(0, 2.6, -0.8) if not flies else Vector3(0, 1.9, -1.2)
+	k.tone = Color("e8a52e")
+	k.beam(head, head + Vector3(0, -0.06, -0.55), 0.1, 0.1)
+	k.tone = Color("3b2f28")
+	for s: float in [-1.0, 1.0]:
+		if flies:
+			k.beam(Vector3(0.1 * s, 1.2, 0.5), Vector3(0.1 * s, 1.15, 1.5), 0.08, 0.08)
+		else:
+			k.beam(Vector3(0.14 * s, 0.0, 0.05), Vector3(0.14 * s, 1.1, 0.1), 0.08, 0.08, Vector3.BACK)
+	if flies:
+		for s: float in [-1.0, 1.0]:
+			h.drift(0.35, 0.25)
+			k.tone = white
+			k.beam(Vector3(0.2 * s, 1.5, 0.0), Vector3(1.1 * s, 2.05, 0.05), 0.75, 0.1)
+			k.beam(Vector3(1.05 * s, 2.05, 0.05), Vector3(1.9 * s, 1.85, 0.3), 0.55, 0.08)
+		h.still()
 
 
 static func _common(k: MeshKit, h: Hazard, eaten: int) -> void:
