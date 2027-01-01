@@ -20,6 +20,7 @@ const FOAM := Color("fbf3dd")
 var level := 0.0           # height of the water or the ground (view3d.gd)
 var water := true
 var low := false
+var lean := false   # a slow machine (pace.gd): half as many
 var calm := false          # reduced motion (view3d.gd): nothing flies
 var bits: Batch            # chips of wood and ink, planks
 var drops: Batch           # drops of water, puffs of dust
@@ -323,7 +324,7 @@ func _step_bits(delta: float) -> void:
 # ---------------------------------------------------------------- inside
 
 func _few(n: int) -> int:
-	return ceili(n / 3.0) if low else n
+	return ceili(n / 3.0) if low else (ceili(n * 0.5) if lean else n)
 
 
 func _star(at: Vector3, r: float, tone: Color) -> void:

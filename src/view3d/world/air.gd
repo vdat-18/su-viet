@@ -21,6 +21,7 @@ var rain := 0.0
 var wind := 0.0
 var embers := 0.0
 var low := false
+var lean := false   # a slow machine (pace.gd)
 var calm := false
 var light := Color.WHITE   # the hour (world/land.gd): a fire keeps its own colour in the dark
 var quads: Batch           # streaks, sparks, leaves, scorched ground
@@ -158,7 +159,7 @@ func _twinkle(eye: Transform3D) -> void:
 ## camera in whole boxes, so they do not slide with him when he runs.
 func _fall(eye: Transform3D, focus: Vector3, dist: float, level: float) -> void:
 	var box := Vector3(dist * 1.5, 26.0, dist * 1.15)
-	var part := 0.35 if low else 1.0
+	var part := 0.35 if low or lean else 1.0
 	var n := int(RAIN * rain * part)
 	var slant := 0.10 + 0.75 * wind
 	if n > 0 and _seeds.size() < RAIN:

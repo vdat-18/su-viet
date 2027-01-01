@@ -1,6 +1,7 @@
 extends Node
 ## Dev only (localhost: ?args=...,--stage=NAME): puts a battle at once into a moment worth looking at, in 2D or 3D.
 ##   crowd:45   that many enemies on the field all the time, high tide, the hero cannot die (frame rate)
+##              (crowd:45:pace lets pace.gd ease the picture, which a stage and the bot otherwise do not)
 ##   ebb        ships over the stakes while the water falls
 ##   low        low tide, stakes standing, no enemy
 ##   tide:55    stakes standing, no enemy, the water kept at that height (percent)

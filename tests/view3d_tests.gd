@@ -19,7 +19,7 @@ func _initialize() -> void:
 	Models = load("res://src/view3d/models.gd")
 	var save: Node = root.get_node("Save")
 	var before := JSON.stringify(save.d)
-	for t: Callable in [test_round_trip, test_camera_agrees, test_heading, test_models, test_mesh_faces_out, test_ships_break, test_off, test_opens, test_banks, test_water,
+	for t: Callable in [test_pace, test_round_trip, test_camera_agrees, test_heading, test_models, test_mesh_faces_out, test_ships_break, test_off, test_opens, test_banks, test_water,
 			test_aim, test_camera_keeps_map, test_unit_falls, test_land_battle, test_closes, test_same_battle, test_card, test_entries, test_sweep, test_moments, test_trial]:
 		var errs: Array = []
 		await t.call(errs)
@@ -550,3 +550,26 @@ func test_moments(errs: Array) -> void:
 	if v.ground.multimesh.get_instance_transform(0) != Transform3D():
 		errs.append("the warnings have no size")
 	await _free(r)
+
+
+## pace.gd: a machine held up by its pixels goes down until it keeps up; one held up by the rules gets its pixels back.
+func test_pace(errs: Array) -> void:
+	var Pace: GDScript = load("res://src/view3d/pace.gd")
+	var cost := {   # milliseconds of a frame at each resolution (share of the width)
+		"fast": func(_k: float) -> float: return 16.7,
+		"pixels": func(k: float) -> float: return 6.0 + 30.0 * k * k,
+		"rules": func(k: float) -> float: return 30.0 + 1.0 * k,
+		"hopeless": func(k: float) -> float: return 60.0 + 300.0 * k * k}
+	var want := {"fast": [0, false, false], "pixels": [3, false, false], "rules": [0, true, true], "hopeless": [3, true, true]}
+	for name_: String in cost:
+		Pace._last = 0
+		Pace._last_lean = false
+		var p = Pace.new()
+		p.begin()
+		for i in 3000:
+			var ms: float = cost[name_].call(Pace.SCALE[p.step])
+			p.feed(0.5 if i % 400 == 399 else ms * 0.001)   # now and then a hitch
+		if [p.step, p.lean, p.done] != want[name_]:
+			errs.append("%s ends at step %d, lean %s, done %s" % [name_, p.step, p.lean, p.done])
+	Pace._last = 0
+	Pace._last_lean = false

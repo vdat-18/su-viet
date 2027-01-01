@@ -2764,16 +2764,21 @@ func _place_stake() -> void:
 
 
 func _clamp_to_water(u: Unit) -> void:
+	var was := u.position   # every read and write of a position goes through the engine
+	var p := was
 	if land:
-		if u.team == 1 and not u.has_meta("entered") and u.position.x > 30.0 and u.position.x < WW - 30.0 and u.position.y > 40.0 and u.position.y < WH - 40.0:
+		var foe := u.team == 1
+		if foe and was.x > 30.0 and was.x < WW - 30.0 and was.y > 40.0 and was.y < WH - 40.0 and not u.has_meta("entered"):
 			u.set_meta("entered", true)
-		var out := 60.0 if (u.team == 1 and (not u.has_meta("entered") or (squads and squads.is_routing(u)))) else 0.0
-		var p := Vector2(clampf(u.position.x, 30.0 - out, WW - 30.0 + out), clampf(u.position.y, 40.0 - out, WH - 40.0 + out))
-		if p != u.position:   # every write of a position goes through the whole engine
-			u.position = p
-		return
-	u.position = Vector2(clampf(u.position.x, 30.0, WW + 140.0 if u.team == 1 else WW - 30.0),
-		clampf(u.position.y, _bank_top() + u.radius, _bank_bot() - u.radius))
+		if was.x >= 30.0 and was.x <= WW - 30.0 and was.y >= 40.0 and was.y <= WH - 40.0:   # well inside: nothing to hold back
+			return
+		var out := 60.0 if (foe and (not u.has_meta("entered") or (squads and squads.is_routing(u)))) else 0.0
+		p = Vector2(clampf(was.x, 30.0 - out, WW - 30.0 + out), clampf(was.y, 40.0 - out, WH - 40.0 + out))
+	else:
+		p = Vector2(clampf(was.x, 30.0, WW + 140.0 if u.team == 1 else WW - 30.0),
+			clampf(was.y, _bank_top() + u.radius, _bank_bot() - u.radius))
+	if p != was:
+		u.position = p
 
 
 func _bank_top() -> float:
@@ -3025,6 +3030,7 @@ func _update_enemies(delta: float) -> void:
 	var rule_slows: bool = rule != null and rule.has_method("enemy_speed_mul")
 	var big := WW > W or WH > H
 	var few: bool = enemies.size() <= CL.FEW_LEFT and terrain != null and not tide_mode and not line_rule and wave_queue.is_empty()
+	var haste := float(dm["speed"])
 	if not few and not _quiet.is_empty():
 		_quiet.clear()
 	for each in enemies.duplicate():
@@ -3034,20 +3040,23 @@ func _update_enemies(delta: float) -> void:
 		e.spawn_t = maxf(0.0, e.spawn_t - delta)
 		e.hurt_cd = maxf(0.0, e.hurt_cd - delta)
 		e.immune_t = maxf(0.0, e.immune_t - delta)
-		e.knock = e.knock.move_toward(Vector2.ZERO, 900.0 * delta)
+		if e.knock != Vector2.ZERO:
+			e.knock = e.knock.move_toward(Vector2.ZERO, 900.0 * delta)
+		var here := e.position   # every read of `position` is a call into the engine; he does not move before pos_before
+		var hero_at := player.position
 		if fog:
-			var d: float = e.position.distance_to(player.position)
+			var d: float = here.distance_to(hero_at)
 			e.fog_alpha = clampf(1.15 - (d - 260.0) / 160.0, 0.05, 1.0)
 		var goal := _goal_for(e)
 		goal_for_id = e.get_instance_id()   # squads.steer asks for the same goal a moment later: hand it over instead of searching again
 		goal_for_pos = goal.position
 		var routing: bool = squads != null and squads.is_routing(e)
-		var unseen: bool = terrain != null and big and goal == player and terrain.is_hidden(player.position) and e.position.distance_to(player.position) > CL.HIDDEN_SEE
-		var to: Vector2 = goal.position - e.position
+		var unseen: bool = terrain != null and big and goal == player and here.distance_to(hero_at) > CL.HIDDEN_SEE and terrain.is_hidden(hero_at)
+		var to: Vector2 = goal.position - here
 		var dist := to.length()
 		var dir := to / maxf(dist, 0.001)
 		if big and dist > 90.0 and terrain:
-			dir = _path_dir(e.position, goal.position, e.get_instance_id())  # go round walls through their gates
+			dir = _path_dir(here, goal.position, goal_for_id)  # go round walls through their gates
 		var desired := Vector2.ZERO
 		var owned: bool = e.is_boss and _boss_owns(e) and bossctl.has_method("think")
 		var held: bool = e.stagger_t > 0.0
@@ -3076,7 +3085,7 @@ func _update_enemies(delta: float) -> void:
 			if e.charge_t > 0.0 and e.charge_t < 0.7:
 				desired = e.charge_dir * 560.0
 		else:
-			var spd: float = e.speed * float(dm["speed"])
+			var spd: float = e.speed * haste
 			match e.foe if e.foe != "" else e.kind:
 				"shield":
 					desired = dir * spd  # walks straight at its goal behind the shield
@@ -3207,15 +3216,15 @@ func _update_enemies(delta: float) -> void:
 			e.vel = desired
 		var leaping: bool = e.is_boss and not owned and _boss_leap(e, delta, dist, desired)
 		if leaping:  # no progress for a while: break straight through whatever is in the way
-			e.vel = to / maxf(dist, 0.001) * e.speed * 1.6 * float(dm["speed"])
+			e.vel = to / maxf(dist, 0.001) * e.speed * 1.6 * haste
 		elif few and not routing and _comes_out(e, delta):
 			leaping = true
-			e.vel = e.position.direction_to(player.position) * e.speed * 1.3 * float(dm["speed"])
+			e.vel = e.position.direction_to(player.position) * e.speed * 1.3 * haste
 		var walking: bool = terrain != null and (owned or not e.is_boss) and not routing and not e.retreating and e.stuck_t <= 0.0 and e.lunge_t <= 0.0 \
 				and desired.length_squared() > 400.0 and desired.dot(dir) > 0.0
 		var wading := _wade(e, delta, dist, walking)
 		if wading:
-			e.vel = to / maxf(dist, 0.001) * e.speed * float(dm["speed"])
+			e.vel = to / maxf(dist, 0.001) * e.speed * haste
 		var smul: float = terrain.speed_mul(e.position) if terrain else 1.0
 		if rule_slows:
 			smul *= float(rule.enemy_speed_mul(e))
@@ -3224,22 +3233,23 @@ func _update_enemies(delta: float) -> void:
 		if slow_t > 0.0:
 			smul *= 0.6 if e.is_boss else 0.45
 		var pos_before: Vector2 = e.position
+		var now_at := pos_before   # written once, below: every write goes through the whole engine
 		if e.lunge_t > 0.0 or (e.wind_t > 0.0 and e.kind == "light"):   # planted or in the leap: a plain arrow does not push him off the line
-			e.position += e.vel * smul * delta
+			now_at += e.vel * smul * delta
 		else:
-			e.position += (e.vel * smul + e.knock) * delta
+			now_at += (e.vel * smul + e.knock) * delta
 		if terrain and not routing and not leaping and not wading:
-			e.position = terrain.push_out(e.position, e.radius * 0.8)
+			now_at = terrain.push_out(now_at, e.radius * 0.8)
 		if not routing and not owned and not leaping and not wading and e.stuck_t <= 0.0 and not e.retreating and dist > 120.0 and desired.length() > 20.0 and e.charge_t <= 0.0 and e.lunge_t <= 0.0:
 			# stuck detector: a soldier pushing straight into a rock slides nowhere. After ~1.5 s without
 			# progress it sidesteps (alternating side) for a moment, which gets it round the obstacle.
 			if e.nudge_t > 0.0:
 				e.nudge_t -= delta
-				e.position += desired.normalized().orthogonal() * e.nudge_s * e.speed * 0.9 * delta
+				now_at += desired.normalized().orthogonal() * e.nudge_s * e.speed * 0.9 * delta
 				if terrain:
-					e.position = terrain.push_out(e.position, e.radius * 0.8)
+					now_at = terrain.push_out(now_at, e.radius * 0.8)
 			else:
-				e.idle_t = e.idle_t + delta if e.position.distance_to(pos_before) < 15.0 * delta else 0.0
+				e.idle_t = e.idle_t + delta if now_at.distance_to(pos_before) < 15.0 * delta else 0.0
 				if e.idle_t > 1.5:
 					e.idle_t = 0.0
 					e.nudge_t = 1.2
@@ -3249,23 +3259,26 @@ func _update_enemies(delta: float) -> void:
 				e.heading = rotate_toward(e.heading, to.angle(), CL.SHIELD_TURN * delta)
 		elif e.vel.length() > 10.0:
 			e.heading = lerp_angle(e.heading, e.vel.angle(), clampf(delta * 5.0, 0.0, 1.0))
+		if now_at != pos_before:
+			e.position = now_at
 		_clamp_to_water(e)
-		var past := maxf(maxf(-e.position.x, e.position.x - WW), maxf(-e.position.y, e.position.y - WH))
+		now_at = e.position
+		var past := maxf(maxf(-now_at.x, now_at.x - WW), maxf(-now_at.y, now_at.y - WH))
 		if past > 0.0 or e.modulate.a < 1.0:   # the ground goes on past the edge on wide screens: come and go by fading
 			e.modulate.a = clampf(1.0 - (past - 4.0) / 44.0, 0.0, 1.0)
-		if e.retreating and e.position.x > WW + 70.0:
+		if e.retreating and now_at.x > WW + 70.0:
 			_escape(e)
 			continue
-		if routing and (e.position.x < 0.0 or e.position.y < 0.0 or e.position.x > WW or e.position.y > WH or (not land and e.position.x > WW - 40.0)):
+		if routing and (now_at.x < 0.0 or now_at.y < 0.0 or now_at.x > WW or now_at.y > WH or (not land and now_at.x > WW - 40.0)):
 			_rout(e)
 			continue
-		if line_rule and not e.is_boss and not routing and e.position.y > LINE_Y:
+		if line_rule and not e.is_boss and not routing and now_at.y > LINE_Y:
 			_breach(e)
 			continue
 		if routing:
 			continue
 		# contact with player
-		if player.position.distance_to(e.position) < player.radius + e.radius * 0.8 and e.spawn_t <= 0.0:
+		if player.position.distance_to(now_at) < player.radius + e.radius * 0.8 and e.spawn_t <= 0.0:
 			_hurt_player(e.contact_dmg * _lunge_hit(e) * float(dm["damage"]) * (HELPER_DMG if helper else 1.0), e)
 			if e.charge_t > 0.0:
 				e.charge_t = 0.0

@@ -71,6 +71,13 @@ func _poll() -> void:
 		return
 	if Save.get_v("low_fx", false) or (Save.get_v("seen", []) as Array).has("fps_hint_seen"):
 		return
+	var view: Variant = r.get("view3d")
+	if view != null and view.easing():   # the 3D picture still has something to save: no question yet
+		_in_battle_t = 0.0
+		_sum = 0.0
+		_n = 0
+		_win_t = 0.0
+		return
 	_sum += Engine.get_frames_per_second()
 	_n += 1
 	_win_t += delta

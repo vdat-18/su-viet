@@ -8,6 +8,7 @@ extends Node3D
 ##   unit_left(e, killed)  run._remove_enemy: it sinks, falls or is simply gone
 
 const Coords := preload("res://src/view3d/coords.gd")
+const Pace := preload("res://src/view3d/pace.gd")
 const Models := preload("res://src/view3d/models.gd")
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Batch := preload("res://src/view3d/batch.gd")
@@ -125,7 +126,9 @@ var _ally := Color.WHITE
 var _bar_foe := Color.WHITE
 var _bar_ally := Color.WHITE
 var _shadow := Color.WHITE
-var _shots_of := "projectile/2"   # scene.shot.enemy
+var pace := Pace.new()         # eases the picture on a slow machine
+var _paced := false
+var _frame_at := 0             # microseconds
 var _push := {}                # a moment the camera leans towards: {at, t, life, k}
 var _push_wait := 0.0
 var _boss_was: Object = null
@@ -207,6 +210,10 @@ func setup(r) -> void:
 	labels.setup(run, self)
 	run.hitfx.sink = fx
 	run.hitfx.place = labels.place
+	var stage := str(run.args.get("stage", ""))
+	_paced = DisplayServer.get_name() != "headless" and ((stage == "" and not run.args.get("bot", false)) or stage.ends_with(":pace"))
+	if _paced:
+		pace.begin()
 	_read_low()
 	_look(100.0)
 	await _rehearse()
@@ -540,9 +547,18 @@ func _read_low() -> void:
 	water.set_low(low)
 	if ground._scale != (0.5 if low else 1.0):
 		ground.set_low(low)
-	_port.msaa_3d = Viewport.MSAA_DISABLED if low else Viewport.MSAA_2X
+	var step := pace.step if _paced and not low else 0
+	var lean := _paced and pace.lean
+	fx.lean = lean
+	field.air.lean = lean
+	_port.msaa_3d = Viewport.MSAA_DISABLED if low or step > 1 else Viewport.MSAA_2X
 	var px := Vector2(get_window().size) if get_window() != null else canvas
-	_port.scaling_3d_scale = clampf(sqrt((SIGHT_LOW if low else SIGHT) / maxf(px.x * px.y, 1.0)), 0.4, 1.0)
+	_port.scaling_3d_scale = clampf(sqrt((SIGHT_LOW if low else SIGHT) / maxf(px.x * px.y, 1.0)), 0.4, 1.0) * Pace.SCALE[step]
+
+
+## pace.gd has not tried all it can (webguard.gd waits with its card).
+func easing() -> bool:
+	return _paced and not low and not pace.done
 
 
 # ---------------------------------------------------------------- frame
@@ -557,6 +573,11 @@ func _process(delta: float) -> void:
 	_bar_foe = run.Pal.pick("bad", Color(0.85, 0.2, 0.15))
 	_bar_ally = run.Pal.pick("ok", UI.JADE)
 	_shadow = SHADOW_LAND if run.land else SHADOW_WATER
+	if _paced and run.state == "play":
+		var now := Time.get_ticks_usec()
+		if _frame_at > 0 and run.modal == null and not get_tree().paused and pace.feed((now - _frame_at) * 0.000001):
+			_low_wait = 0.0
+		_frame_at = now
 	_low_wait -= delta
 	if _low_wait <= 0.0:
 		_low_wait = 0.5

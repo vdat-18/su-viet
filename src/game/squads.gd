@@ -74,7 +74,7 @@ func steer(e, desired: Vector2, delta: float) -> Vector2:
 		return _flee(e, _rout[id])
 	if not _sq_of.has(id):
 		return desired
-	if e.is_stuck() or e.retreating or e.charge_t > 0.0:
+	if e.stuck_t > 0.0 or e.retreating or e.charge_t > 0.0:
 		return desired
 	var sq: Dictionary = _sq_of[id]
 	var lead = sq["lead"]

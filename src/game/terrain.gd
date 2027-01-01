@@ -255,6 +255,12 @@ func setup(run_node, ep: Dictionary, world_size: Vector2) -> void:
 func push_out(p: Vector2, r: float) -> Vector2:
 	if solids.is_empty():
 		return p
+	if p.x >= 0.0 and p.y >= 0.0 and p.x < world.x and p.y < world.y and not _fine.is_empty() and not buckets.is_empty():
+		var at := int(p.y / FINE) * _fine_w + int(p.x / FINE)
+		if _fine[at] == 0:
+			_classify(at)
+		if r < _room[at]:   # nothing near
+			return p
 	var q := p
 	for it in 3:
 		var arr: Variant = buckets.get(Vector2i(floori(q.x / BUCKET), floori(q.y / BUCKET)))
@@ -339,23 +345,21 @@ const FINE := 16.0
 enum { FREE = 1, FULL = 2, ASK = 3 }
 var _fine := PackedByteArray()
 var _fine_w := 0
+var _room := PackedFloat32Array()   # pixels from anywhere in the square to the nearest solid, at least
 
 
 func _classify(i: int) -> int:
 	var c := Vector2((i % _fine_w + 0.5) * FINE, (i / _fine_w + 0.5) * FINE)
 	var half := FINE * 0.70711 + 0.05   # nobody in the square is farther from its middle
-	var k := FREE
+	var near := 72.0
 	var arr: Variant = buckets.get(Vector2i(floori(c.x / BUCKET), floori(c.y / BUCKET)))   # holds all within 72 px
 	if arr != null:
 		for q in arr:
 			var s: Dictionary = solids[q]
 			var a: Vector2 = s["a"]
-			var d := c.distance_to(a if int(s["kind"]) == 0 else Geometry2D.get_closest_point_to_segment(c, a, s["b"])) - float(s["r"])
-			if d < -half:
-				k = FULL
-				break
-			if d < half:
-				k = ASK
+			near = minf(near, c.distance_to(a if int(s["kind"]) == 0 else Geometry2D.get_closest_point_to_segment(c, a, s["b"])) - float(s["r"]))
+	_room[i] = near - half
+	var k := FREE if near > half else (FULL if near < -half else ASK)
 	_fine[i] = k
 	return k
 
@@ -992,6 +996,8 @@ func _bucket_solids() -> void:
 	_fine_w = int(ceil(world.x / FINE))
 	_fine = PackedByteArray()
 	_fine.resize(_fine_w * int(ceil(world.y / FINE)))
+	_room = PackedFloat32Array()
+	_room.resize(_fine.size())
 	for i in solids.size():
 		var box: Rect2 = (solids[i]["box"] as Rect2).grow(72.0)
 		for by in range(floori(box.position.y / BUCKET), floori(box.end.y / BUCKET) + 1):

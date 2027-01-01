@@ -309,6 +309,13 @@ func test_quick_walls_are_exact(errs: Array) -> void:
 			var p := Vector2(rng.randf_range(-60, T.world.x + 60), rng.randf_range(-60, T.world.y + 60))
 			if T.blocks(p) != _hit(T, p):
 				odd += 1
+			var wide := rng.randf_range(8, 70)
+			var quick: Vector2 = T.push_out(p, wide)
+			var map: PackedByteArray = T._fine
+			T._fine = PackedByteArray()
+			if T.push_out(p, wide) != quick:
+				odd += 1
+			T._fine = map
 		for i in 1500:
 			var a := Vector2(rng.randf_range(-20, T.world.x + 20), rng.randf_range(-20, T.world.y + 20))
 			var b := a + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(0, 900)
