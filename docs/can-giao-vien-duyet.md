@@ -1,6 +1,6 @@
 # Cần giáo viên duyệt
 
-Chữ và tranh do AI soạn nháp. Tất cả đều **chưa được giáo viên duyệt**. Cập nhật 2026-12-27.
+Chữ và tranh do AI soạn nháp. Tất cả đều **chưa được giáo viên duyệt**. Cập nhật 2027-01-02.
 
 Làm theo thứ tự từ trên xuống; hết giờ ở đâu thì dừng ở đó, phần trên quan trọng hơn phần dưới. Mỗi dòng là một mục. Đổi ☐ thành ☑ khi đúng; nếu cần sửa, ghi ngay vào cột cuối.
 
@@ -12,6 +12,7 @@ Làm theo thứ tự từ trên xuống; hết giờ ở đâu thì dừng ở �
 | 4 | Thẻ sử, lời thoại, biểu ngữ, luật chơi (4A đến 4D) | 239 |
 | 5 | Tranh minh họa | 57 tranh ghép và vài tranh cũ |
 | 6 | Đã sửa, chỉ để biết | |
+| 7 | Cảnh 3D: câu hỏi về hình vẽ | 24 |
 
 Lời kể đã thu âm có chỗ cần sửa nằm ở `docs/thu-am-lai.md`. Danh sách rủi ro tự động cho toàn bộ dữ liệu nằm ở `docs/teacher-review-pack.md` (bản đó cũ hơn dữ liệu hiện nay).
 
@@ -591,3 +592,36 @@ Dùng lại tranh cũ cho bài khác, nhờ xem có hợp không: `ep01_hongbang
 - Câu đố trận 938 (bd938), mục "Còn tranh luận": bãi cọc Cao Quỳ sửa cho khớp thẻ sử `c938_archaeology` (nhiều chuyên gia nghiêng về 1288).
 - Cách gọi người chơi (2026-12-27): giao diện, câu hỏi, mẹo và kết quả gọi người chơi là "bạn" thay cho "em". Không đổi nội dung sử. "Nguồn của em" (nguồn mà trò chơi dùng) sửa thành "Nguồn của trò chơi".
 - Màn "Hỏi Ông Sử" từng ghi trả lời theo thẻ "đã duyệt": sửa thành "trong trò chơi", vì chưa có thẻ nào được giáo viên duyệt (2026-12-27).
+
+## 7. Cảnh 3D: câu hỏi cho giáo viên
+
+Cả 38 trận nay xem được ở dạng 3D. Người, áo, mũ, thuyền, nhà do game dựng lại, chỗ thiếu tư liệu thì phỏng đoán. Lần đầu vào một trận 3D, sau màn lời dẫn, tên trận hiện kèm câu "Cảnh 3D là hình phỏng dựng" (chỉ một lần); câu giải thích dài nằm trong "Ghi chép" ở màn hình tạm dừng và trong phần kết quả. Chưa mục nào dưới đây được duyệt.
+
+| Xong | Trận | Đã vẽ gì | Vì sao | Câu hỏi |
+|---|---|---|---|---|
+| ☐ | ep00, ep01 | Áo váy, khố, khăn của người thời Đông Sơn; nhà sàn | Dựa theo hình trên trống đồng và hiện vật; màu vải là phỏng đoán | Có chi tiết nào sai hẳn không? |
+| ☐ | ep02 | Nỏ lớn trên bệ giữa thành Cổ Loa | Là nỏ của trò chơi, gợi truyền thuyết nỏ thần; có thật là mũi tên đồng, lẫy nỏ và lũy đất | Nhìn nỏ lớn, học sinh có tưởng là có thật không? |
+| ☐ | ep03 | Lều sứ giả và trận đánh trên cùng một sân | Ghép chuyện sứ nhà Hán (196 TCN) với việc chiếm Âu Lạc (khoảng 179 TCN) | Ghép như vậy có gây nhầm năm không? |
+| ☐ | ep04b | Làng, người Chăm; không có tháp | Lời kể trải từ năm 192 đến 1471, còn cảnh phỏng theo thế kỷ 7 đến 10 | Có cần ghi rõ khung thời gian trên màn hình không? |
+| ☐ | ep07 | Người cầm đầu cuộc vây Tống Bình là Phùng Hưng; Cao Chính Bình mờ đi | Theo Toàn thư. Thông giám chép người cầm đầu là Đỗ Anh Hàn. Cao Chính Bình lo sợ, phát bệnh rồi chết trong thành nên không vẽ bỏ chạy | Có cần nói thêm về Đỗ Anh Hàn? |
+| ☐ | ep10, ep16, ep18 | Trần Bảo, Toa Đô, Liễu Thăng thua thì mờ đi, không quỳ, không cảnh chết | Sử chép cả ba bị giết; cho quỳ hàng là sai. Toàn thư chép Liễu Thăng bị chém ở núi Mã Yên | Mờ đi đã đủ rõ, hay cần thêm một dòng chữ? |
+| ☐ | ep12 | Đỗ Cảnh Thạc buông vũ khí, quỳ | Mặc định của game; chúng tôi chưa tìm được nguồn chắc về kết cục của ông | Nên vẽ kết cục nào? |
+| ☐ | ep13 | Năm cọc gỗ không bịt sắt; Hầu Nhân Bảo thua trên thuyền; một trận bộ trên bãi cát | Việc đóng cọc năm 981 và nơi Hầu Nhân Bảo chết còn bàn luận | Giữ hay bỏ cọc? |
+| ☐ | ep13, ep15 | Áo giáp, màu áo lính Tống | Phỏng đoán theo tranh và sách đời Tống, không có hình của đúng đạo quân này | Màu áo có chấp nhận được không? |
+| ☐ | ep14 | Cọc đo, dây đo đất, hòm sách ở Đại La; không vẽ vua | Đồ đo đạc là do game nghĩ ra; chỉ việc dời đô và gạch xám Đại La là có cơ sở | Cách kể "đo đất dựng thành" có ổn không? |
+| ☐ | ep16 | Kho thóc là nhà sàn | Chưa thấy khảo cổ kho lương thời Trần; vẽ theo kho thóc dân gian | Có hợp không? |
+| ☐ | ep17 | Cọc phủ cỏ, không vẽ bịt sắt; thuyền Nguyên vào từ phía sông; Ô Mã Nhi bị bắt sống | Toàn thư chép cọc phủ cỏ và bắt Ô Mã Nhi. Đầu cọc có bịt sắt hay không thì chưa rõ | Ô Mã Nhi đội mũ có hai chùm lông trắng dài: có giống mũ sừng, biếm họa không? |
+| ☐ | ep17b | Thành có tường đá và cổng đá trong trận chống quân Minh | Game ghép hai nơi: tường đá Tây Đô (Thanh Hóa) và trận Đa Bang bên sông Hồng. Minh thực lục tả Đa Bang là lũy đất cao, hào cắm chông. Đã thêm câu nói rõ trong phần ghi chú | Ghi chú đủ chưa, hay nên vẽ hẳn lũy đất? |
+| ☐ | ep18 | Không vẽ voi; có bãi lầy ở Chi Lăng | Toàn thư chép quân ta phục ở Chi Lăng với năm con voi; đoạn ấy không nói tới đầm lầy | Có nên thêm voi, và có giữ bãi lầy không? |
+| ☐ | ep19 | Bia tiến sĩ đặt gần cổng thành; lính đội nón sơn đỏ | Bia thật đặt ở Văn Miếu, game kéo lại gần cho vừa sân | Có cần ghi chú? |
+| ☐ | ep20 | Áo, mũ và thuyền chỉ huy của quân Xiêm năm 1785 | Không có hình của đúng đạo quân này; phỏng đoán theo tranh Xiêm về sau | Có chi tiết nào sai hoặc thiếu tôn trọng không? |
+| ☐ | ep21 | Tôn Sĩ Nghị không có phù hiệu trên áo; lính Thanh không vẽ bím tóc | Quan văn đời Thanh thường đeo phù hiệu vuông, hình tròn thường dành cho hoàng tộc; chưa có nguồn cho riêng ông nên bỏ trống. Bỏ bím tóc để không thành trò cười | Có nên thêm phù hiệu vuông? |
+| ☐ | ep22 | Quân phục Pháp và Tây Ban Nha năm 1858; tàu không cờ | Chi tiết là phỏng đoán; không cờ theo tranh 2D | Có nên ghi chữ "Liên quân Pháp – Tây Ban Nha" cạnh tàu? |
+| ☐ | ep23a | Chỉ huy Pháp là nhân vật hư cấu, bị đánh lui rồi rút đi | Không gắn với một sĩ quan có thật | Có cần nhãn "hư cấu" ngay trên đầu nhân vật? |
+| ☐ | ep24 | Cờ đỏ sao vàng cánh mập; lễ đài Ba Đình để trống | Mẫu sao cạnh thẳng có từ cuối năm 1955; độ mập là phỏng đoán. Không vẽ lãnh tụ | Độ mập của sao có đúng với cờ năm 1945? |
+| ☐ | ep24b | Đồn địch: gò đất, lô cốt, bao cát, cờ xám trơn | Không có bản vẽ của đồn thật | Hình đồn có hợp với năm 1950 không? |
+| ☐ | ep25 | Đồi A1: lô cốt im tiếng, khói, cờ xám hạ xuống; không ghi giờ | Giờ chiếm đồi và cảnh cắm cờ còn bàn luận | Cách kết này có đủ trang trọng không? |
+| ☐ | ep25b | Vĩ tuyến 17 là một vạch chấm có nhãn "giới tuyến quân sự tạm thời" | Vẽ theo sơ đồ, không đúng địa hình | Nhãn có đủ rõ không? |
+| ☐ | ep26 | Cầu nối hai bờ, không đánh nhau, không xe tăng; phe ta là dân và người đội mũ xanh cầm xẻng; cờ trạm màu xanh ngọc khi thông đường | Cầu là ẩn dụ. Cờ vốn màu vàng, đã đổi vì năm 1975 màu vàng hoặc đỏ dễ bị hiểu là cờ của một bên | Cách kể ẩn dụ có phù hợp không? |
+
+Nguồn đã mở lại ngày 2027-01-02: [Toàn thư, Bản kỷ q.10](https://zh.wikisource.org/wiki/大越史記全書/本紀卷之十) (năm con voi ở Chi Lăng, Liễu Thăng bị chém ở Mã Yên); [Minh thực lục, tháng 12 năm Vĩnh Lạc 4, bản dịch Geoff Wade](https://epress.nus.edu.sg/msl/reign/yong-le/year-4-month-12-day-11) (thành Đa Bang). Phù hiệu quan Thanh: [Spurlock Museum](https://www.spurlock.illinois.edu/exhibits/online/MandarinSquares/history.html), mới xem qua kết quả tìm kiếm. Các nguồn khác nằm trong `docs/research/938-3d.md`, `3d-co-dai.md`, `3d-trung-dai.md`, `3d-can-hien-dai.md`.
