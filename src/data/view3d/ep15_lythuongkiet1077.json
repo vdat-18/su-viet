@@ -1,6 +1,6 @@
 {
  "note": "docs/research/3d-trung-dai.md",
- "button": false,
+ "button": true,
  "cast": {
   "light": "raft/0",
   "archer": "raft/1",

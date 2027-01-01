@@ -21,7 +21,7 @@ func cast(_run) -> Array:
 func still(run) -> Array:
 	var r = run.rule
 	var at: Vector2 = r.island
-	var out := [_row("river_set", 3, at + Vector2(-10, -26), 0.2, 1.25, 0.0, Color(0.72, 0.7, 0.5))]
+	var out := [_row("river_set", 3, at + Vector2(-12, -84), 0.12, 0.95, 0.0, Color(0.72, 0.7, 0.5))]
 	out.append(_row("hut", 5, at + Vector2(-66, -74), 0.35, 0.95, 0.15))
 	out.append(_row("hut", 5, at + Vector2(38, -92), -0.3, 0.85, 0.15))
 	for i in 34:      # the rim of reeds: thick to the north, two ways in
@@ -79,7 +79,7 @@ func step(v, run, delta: float, calm: bool) -> void:
 
 func marks(c: Node2D, run) -> void:
 	var r = run.rule
-	_shoal(c, r.island, r.ISLAND_R * 1.06, Color(MUD, 0.5))
+	_shoal(c, r.island, r.ISLAND_R * 1.06, Color(0.36, 0.42, 0.24, 0.3))   # flooded ground between the reeds: boats go in
 	var hunted: bool = r.alert > 0.0
 	Kit.ring(c, r.island, r.ISLAND_R, -1.0, Color(UI.JADE, 1.0 if hunted else 0.45), hunted)
 	for cp: Dictionary in r.camps:

@@ -1,6 +1,6 @@
 {
  "note": "docs/research/3d-can-hien-dai.md",
- "button": false,
+ "button": true,
  "cast": {
   "light": "siam_boat/0",
   "archer": "siam_boat/1",
@@ -173,6 +173,47 @@
    ],
    "turn": 75,
    "s": 0.85,
+   "extra": true
+  },
+  {
+   "m": "tree/6",
+   "at": [
+    0.4,
+    1.07
+   ],
+   "s": 1.1
+  },
+  {
+   "m": "tree/6",
+   "at": [
+    0.6,
+    1.08
+   ],
+   "s": 1.1
+  },
+  {
+   "m": "hut/0",
+   "at": [
+    0.44,
+    1.07
+   ],
+   "s": 0.85,
+   "turn": 175
+  },
+  {
+   "m": "tree/6",
+   "at": [
+    0.22,
+    1.07
+   ],
+   "extra": true
+  },
+  {
+   "m": "tree/2",
+   "at": [
+    0.8,
+    1.08
+   ],
    "extra": true
   }
  ],

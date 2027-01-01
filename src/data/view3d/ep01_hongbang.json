@@ -1,6 +1,6 @@
 {
  "note": "docs/research/3d-co-dai.md",
- "button": false,
+ "button": true,
  "cast": {
   "light": "water_folk/0",
   "archer": "water_folk/1",
@@ -134,6 +134,46 @@
    ],
    "turn": 82,
    "s": 0.85
+  },
+  {
+   "m": "tree/2",
+   "at": [
+    0.3,
+    1.07
+   ],
+   "s": 1.2
+  },
+  {
+   "m": "tree/2",
+   "at": [
+    0.55,
+    1.08
+   ],
+   "s": 1.1
+  },
+  {
+   "m": "hut/1",
+   "at": [
+    0.44,
+    1.09
+   ],
+   "turn": 172
+  },
+  {
+   "m": "tree/2",
+   "at": [
+    0.72,
+    1.07
+   ],
+   "extra": true
+  },
+  {
+   "m": "tree/2",
+   "at": [
+    0.12,
+    1.07
+   ],
+   "extra": true
   }
  ],
  "fx": {

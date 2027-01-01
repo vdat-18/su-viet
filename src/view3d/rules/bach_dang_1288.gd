@@ -5,14 +5,19 @@ extends RefCounted
 
 const Coords := preload("res://src/view3d/coords.gd")
 const POST := 400.0       # battle pixels along the bank: the drum
+const COVERED := 1.0      # metres of water over the mean tide: the points are under
+const DRIFT := 9.0        # seconds a sheaf of the cut grass stays on the water
 const MEN: Array[float] = [-150.0, -122.0, -94.0, -46.0, 52.0, 84.0, 116.0, 148.0]
+
+var _loose := {}          # id of a stake -> seconds since the flood lifted the grass off it
 
 
 func cast(_run) -> Array:
-	return ["soldier_dai/2", "soldier_dai/3", "drum_flag/0", "flag/0", "soldier_viet/3", "light_boat/7"]
+	return ["reeds/2", "soldier_dai/2", "soldier_dai/3", "drum_flag/0", "flag/0", "soldier_viet/3", "light_boat/7"]
 
 
-func step(v, run, _delta: float, calm: bool) -> void:
+func step(v, run, delta: float, calm: bool) -> void:
+	_grass(v, run, 0.0 if calm else delta)
 	var t := Time.get_ticks_msec() * 0.001
 	var hot: bool = run.phase == "ebb"
 	_on_bank(v, "drum_flag/0", POST, 46.0, 0.0, 1.7, Color(0, 0, 0, 0))
@@ -33,6 +38,26 @@ func step(v, run, _delta: float, calm: bool) -> void:
 			for s: float in [-1.0, 1.0]:
 				var p: Vector2 = at + Vector2(-60.0 * s * (1.0 - k), s * lerpf(210.0, 62.0, k))
 				v.put("light_boat/7", p, Coords.yaw(0.0) if s > 0.0 else Coords.yaw(PI), 1.0, Color.WHITE, Color(fposmod(t * 0.9 + s * 0.2, 1.0), 2.0 if k < 1.0 else 3.9, 0, 0.3 + 0.3 * s))
+
+
+## The grass laid over the points floats off when the flood covers them, upstream with the tide (the sea is in the west).
+func _grass(v, run, delta: float) -> void:
+	for s in run.stakes:
+		if not is_instance_valid(s):
+			continue
+		var id: int = s.get_instance_id()
+		if not _loose.has(id):
+			if v.level > COVERED and run.phase != "ebb":
+				_loose[id] = 0.0
+			continue
+		_loose[id] += delta
+		var t: float = _loose[id]
+		if t > DRIFT:
+			continue
+		var p: Vector2 = s.position
+		for i in 2:
+			var at := p + Vector2(9.0 * t + 12.0 * i, 9.0 * sin(t * 0.6 + p.x + i * 2.0) + 10.0 * i)
+			v.put("reeds/2", at, p.x + t * 0.25 + i, 0.5 * minf(1.0, (DRIFT - t) * 0.5), Color("d8cf7c"), Color(0, 0, 0, 0), -0.12)
 
 
 ## On the north bank, `back` pixels from the water line of the mean tide.

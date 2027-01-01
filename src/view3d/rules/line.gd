@@ -99,13 +99,13 @@ func _watch(run) -> void:
 
 
 func marks(c: Node2D, run) -> void:
-	for k in 2:      # the shallows the rampart stands in, to the south bank
-		var pts := PackedVector2Array()
-		for i in 41:
-			var x := -240.0 + i * 44.0
-			pts.append(Vector2(x, run.LINE_Y - 40.0 + 34.0 * k + 7.0 * sin(x * 0.019) + 5.0 * sin(x * 0.047)))
-		pts.append_array([Vector2(run.WW + 240.0, 660), Vector2(-240, 660)])
-		DrawKit.poly(c, pts, Color(0.66, 0.55, 0.36, 0.34))
+	# the shallows the rampart stands in, to the south bank
+	var pts := PackedVector2Array()
+	for i in 41:
+		var x := -240.0 + i * 44.0
+		pts.append(Vector2(x, run.LINE_Y - 30.0 + 7.0 * sin(x * 0.019) + 5.0 * sin(x * 0.047)))
+	pts.append_array([Vector2(run.WW + 240.0, 660), Vector2(-240, 660)])
+	DrawKit.poly(c, pts, Color(0.74, 0.68, 0.50, 0.26))
 	var y: float = run.LINE_Y - 26.0
 	var weak: bool = run.line_hp <= 3
 	DrawKit.dashed(c, Vector2(-200, y), Vector2(run.WW + 200.0, y), Color(UI.RED, 0.85) if weak else Color(UI.PAPER, 0.5), 5.0, 22.0)

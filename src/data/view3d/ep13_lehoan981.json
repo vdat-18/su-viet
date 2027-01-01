@@ -1,6 +1,6 @@
 {
  "note": "docs/research/3d-trung-dai.md",
- "button": false,
+ "button": true,
  "cast": {
   "light": "small_ship/4",
   "archer": "small_ship/5",
@@ -108,6 +108,63 @@
    ],
    "turn": 80,
    "s": 0.85
+  },
+  {
+   "m": "hut/0",
+   "at": [
+    0.3,
+    1.05
+   ],
+   "s": 0.9,
+   "turn": 170
+  },
+  {
+   "m": "tree/2",
+   "at": [
+    0.335,
+    1.06
+   ],
+   "s": 1.1
+  },
+  {
+   "m": "tree/0",
+   "at": [
+    0.5,
+    1.07
+   ]
+  },
+  {
+   "m": "tree/2",
+   "at": [
+    0.66,
+    1.06
+   ],
+   "s": 1.1
+  },
+  {
+   "m": "flag/0",
+   "at": [
+    0.57,
+    1.03
+   ],
+   "s": 0.8,
+   "tint": "#b8321f"
+  },
+  {
+   "m": "tree/0",
+   "at": [
+    0.8,
+    1.08
+   ],
+   "extra": true
+  },
+  {
+   "m": "tree/2",
+   "at": [
+    0.14,
+    1.07
+   ],
+   "extra": true
   }
  ]
 }

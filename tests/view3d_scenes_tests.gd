@@ -207,8 +207,10 @@ func test_all(errs: Array) -> void:
 ## The same seed gives the same battle with the view on and off (as tests/view3d_tests.gd does for 938). The paths of the 2D
 ## rules look at the clock on the wall (terrain.gd, 1.5 s), so on a busy machine now and then a 2D battle differs from another
 ## 2D one: a difference counts when it is there three times running.
+## SAME=ep13_lehoan981,... compares these battles instead of the sample.
 func test_same(errs: Array) -> void:
-	for id in SAMPLE:
+	var asked := OS.get_environment("SAME").split(",", false)
+	for id: String in (asked if not asked.is_empty() else PackedStringArray(SAMPLE)):
 		await _record(id, "", 60)   # the first battle of a session differs a little from all later ones: not counted
 		var found := ""
 		for again in 3:
@@ -238,8 +240,9 @@ func _record(id: String, view: String, steps: int) -> Array:
 	r.layer_units.process_mode = Node.PROCESS_MODE_DISABLED
 	r.layer_proj.process_mode = Node.PROCESS_MODE_DISABLED
 	seed(939)
+	r.line_hp = 99   # ep15: eight rafts at once would end it in four seconds; they start on their own bank
 	for i in 8:
-		r._spawn(["light", "archer", "light", "heavy"][i % 4], r.player.position + Vector2(220 + 30 * i, -120 + 35 * i))
+		r._spawn(["light", "archer", "light", "heavy"][i % 4], r.player.position + Vector2(220 + 30 * i, -120 + 35 * i) if not r.line_rule else Vector2(260 + 100 * i, 110))
 		r.enemies.back().spawn_t = 0.0
 	var out := []
 	var dt := 1.0 / 30.0

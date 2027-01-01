@@ -1,6 +1,6 @@
 {
  "note": "docs/research/3d-co-dai.md",
- "button": false,
+ "button": true,
  "cast": {
   "light": "small_ship/2",
   "archer": "small_ship/3",
