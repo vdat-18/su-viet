@@ -12,7 +12,7 @@
   "target": "flag/4",
   "hero_ally": "hero_friend/7"
  },
- "end": "yield",
+ "end": "calm",
  "ground": {"grass": "#b0a050", "grass2": "#8a9a48", "earth": "#c49a5c", "road": "#cda468", "day": "#fff0c8", "mist": "#eee0b8"},
  "water": {"tone": "#8a9a80", "deep": "#6c7c66"},
  "features": {"rock": "rock/3", "hut": "hut/0", "forest": "tree_light/1", "marsh": "none"},

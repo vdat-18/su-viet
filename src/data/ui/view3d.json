@@ -1,4 +1,6 @@
 {
+  "v3_made": {"vi": "Cảnh 3D là hình phỏng dựng", "en": "The 3D scene is a reconstruction"},
+  "v3_made_note": {"vi": "Cảnh 3D là phỏng dựng: dáng người, quần áo, thuyền và nhà được game vẽ theo tư liệu, chỗ thiếu thì phỏng đoán. Điều có thật nằm trong các thẻ sử.", "en": "The 3D scene is a reconstruction: people, clothes, boats and houses are drawn by the game from sources, and guessed where sources are missing. What is true is told in the history cards."},
   "v3_try": {"vi": "Bản 3D (thử)", "en": "3D version (trial)"},
   "v3_trial_won": {"vi": "Đây là trận chơi thử. Chơi hành trình từ đầu để mở bài này nhé!", "en": "This was a trial battle. Play the journey from the start to open this lesson!"},
   "v3_trial_lost": {"vi": "Đây là trận chơi thử, không tính vào hành trình. Thử lại nhé!", "en": "This was a trial battle. It does not count in your journey. Try again!"},

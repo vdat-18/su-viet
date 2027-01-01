@@ -1,8 +1,8 @@
 extends RefCounted
 ## ep26 in 3D: three roads that fallen earth has cut, one wooden bridge. At each post the heap of stones goes when the road is
-## joined, its flag turns gold, and people with baskets and sacks walk down the road to the bridge from then on; the sky
+## joined, its flag turns green, and people with baskets and sacks walk down the road to the bridge from then on; the sky
 ## clears a little with every road. Reads src/game/rules/tien_nhanh.gd only. All of it is a metaphor ("joining the two
-## banks"): plain flags, no army, no tank, no winner and no loser.
+## banks"): plain flags in a colour of neither side of 1975 (not red, not yellow), no army, no tank, no winner and no loser.
 
 const Kit := preload("res://src/view3d/rules_kit.gd")
 const Coords := preload("res://src/view3d/coords.gd")
@@ -44,7 +44,7 @@ func step(v, run, delta: float, calm: bool) -> void:
 	v.land_.want_day = SKY[3] if joined > 0 and run.boss_cycle and run.boss == null and run.enemies.is_empty() else SKY[mini(joined, 3)]
 	for i in r.POSTS.size():
 		var p: Vector2 = r.pts[i]
-		v.put("flag/0", p, 0.0, 1.15 if r.joined[i] else 1.0, UI.GOLD if r.joined[i] else Color("5c5348"))   # gold, not our red: no side wins here
+		v.put("flag/0", p, 0.0, 1.15 if r.joined[i] else 1.0, UI.JADE if r.joined[i] else Color("5c5348"))   # no red, no yellow: no side wins here
 		_open[i] = move_toward(float(_open[i]), 1.0 if r.joined[i] else 0.0, delta * 0.9)
 		var heap := 1.0 - smoothstep(0.0, 1.0, float(_open[i]))
 		if heap > 0.02:   # what lies across the road, and two who dig at it as soon as the post is open

@@ -14,8 +14,8 @@ const CORD := Color("e6d2a5")
 static func build(k: MeshKit, variant := 0) -> void:
 	match variant:
 		0:
-			for i in 6:   # dark and light, a hand-span each, to read heights from afar
-				k.tone = Color("b8321f") if i % 2 == 0 else Color("efe2c0")
+			for i in 6:   # dark and light wood, to read heights from afar; red and white bands are a modern surveyor's
+				k.tone = Color("5a3a22") if i % 2 == 0 else Color("efe2c0")
 				k.cylinder(0.15, 1.0, Vector3(0, i, 0), 6)
 			k.tone = WOOD
 			k.beam(Vector3(-0.9, 4.6, 0), Vector3(0.9, 4.6, 0), 0.12, 0.12)

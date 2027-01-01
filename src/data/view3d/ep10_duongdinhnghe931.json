@@ -10,7 +10,7 @@
   "ally:spear": "soldier_dai/0",
   "ally:archer": "soldier_dai/1"
  },
- "end": "yield",
+ "end": "calm",
  "ground": {"grass": "#98a05a", "grass2": "#7b8a4e", "earth": "#b8946a", "road": "#d8b884", "day": "#fbe8d2", "mist": "#d6d8d4"},
  "features": {"palisade": "wall/2", "forest": "tree_light/0"},
  "props": [

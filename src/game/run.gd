@@ -786,9 +786,13 @@ func _start_intro() -> void:
 		_open_helper_offer()
 		return
 	_hud_enter()
+	var sub := "" if _briefed else _objective()   # the briefing has just said what to do
 	if view3d != null:
 		view3d.sweep()
-	_show_banner(Loc.pick(ep.get("title", "")), "" if _briefed else _objective())   # the briefing has just said what to do
+		Say.note(self, "v3_made")   # pause screen and results: how much of the picture is known
+		if sub == "" and Save.mark_seen("v3_made"):
+			sub = Loc.t("v3_made")
+	_show_banner(Loc.pick(ep.get("title", "")), sub)
 	get_tree().create_timer(2.6).timeout.connect(func():
 		if state == "intro":
 			if _opening_pick_wanted():

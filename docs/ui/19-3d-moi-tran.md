@@ -439,12 +439,12 @@ Kết thúc của tướng, khóa `end` trong tệp trận:
 
 | `end` | Trận |
 |---|---|
-| `flee` (quay lưng, lui) | 00, 04, 05, 07, 15, 17b, 19c, 20, 21, 22 |
+| `flee` (quay lưng, lui) | 00, 04, 05, 15, 17b, 19c, 20, 21, 22, 23a |
 | `caught` (bị bắt sống) | 17 |
 | `wreck` (thuyền gãy như 938) | 06, 11, 13 |
-| `calm` (tan, hạ, rút) | 01, 23, 23b, 24, 25b, 26, 26b, 27 |
+| `calm` (tan, hạ, mờ đi; cũng cho tướng mà sử chép là **chết**: quỳ hàng thì sai sử) | 01, 07, 10, 16, 18, 23, 23b, 24, 25b, 26, 26b, 27 |
 | `silent` (đồn im, khói, hạ cờ) | 24b, 25 |
-| `yield` (buông vũ khí, quỳ, mờ dần; mặc định) | 02, 03, 04b, 04c, 08, 10, 12, 14, 16, 18, 19, 19b, 21b, 23a |
+| `yield` (buông vũ khí, quỳ, mờ dần; mặc định) | 02, 03, 04b, 04c, 08, 12, 14, 19, 19b, 21b |
 
 Không máu, không xác nằm lại, không chém. Lính là người ở 22, 23a, 24b, 25: lùi hoặc mờ như khói, không dùng động tác ngã.
 

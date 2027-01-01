@@ -11,7 +11,7 @@
   "ally:archer": "soldier_dai/14",
   "folk": "people_new/0"
  },
- "end": "yield",
+ "end": "flee",
  "ground": {
   "grass": "#6f8048",
   "grass2": "#4f6c3c",

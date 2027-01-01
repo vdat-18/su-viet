@@ -2,7 +2,7 @@
  "note": "docs/research/3d-co-dai.md: the siege of Tong Binh under Phung Hung, about 791: no storm, no ladders, the town is starved out. Early summer, high light over the rice.",
  "button": true,
  "cast": {"light": "soldier_han/1", "archer": "soldier_han/2", "heavy": "officer_han/0", "boss": "general/5", "hero": "hero_young", "ally:spear": "soldier_viet/1", "ally:archer": "soldier_viet/2", "hero_ally": "hero_friend/3"},
- "end": "flee",
+ "end": "calm",
  "ground": {"grass": "#a8bd55", "grass2": "#8aa84a", "earth": "#d9b56c", "road": "#e0c080", "day": "#fff6d8", "mist": "#f0efcf"},
  "water": {"tone": "#a8886a", "deep": "#8a6a50"},
  "features": {"rampart": "wall/1"},
