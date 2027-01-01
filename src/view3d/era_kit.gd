@@ -62,6 +62,102 @@ static func lapel(k: MeshKit, tone: Color, side := 1.0, g := 1.0) -> void:
 	k.line = was
 
 
+# ---------------------------------------------------------------- a commander
+
+## The body of a general or a chief: broader than his men, a skirt split in front, boots, face, cloak. look: {stance, skin, coat,
+##   hem (0.3), flare (0.54), girth (1.08), trim, belt, buckle, lapel, left, legs, boots, thick, sleeve, cuff, wide (sleeves of a robe),
+##   beard: Color or null, moustache, cape: Color, cape_end, knot: Color of the cloak's collar}. Ends on the head. 300-450 triangles.
+static func lord(k: MeshKit, look: Dictionary) -> void:
+	k.stance = Figure.STANCE[look.get("stance", "sword")]
+	var skin: Color = look.get("skin", Color("e6b98a"))
+	var coat: Color = look["coat"]
+	var g := float(look.get("girth", 1.08))
+	var hem := float(look.get("hem", 0.3))
+	var flare := float(look.get("flare", 0.54))
+	Troop.legs(k, look.get("legs", INK.lightened(0.12)), look.get("boots", INK.lightened(0.05)), look.get("boots", INK.lightened(0.05)), float(look.get("thick", 0.22)))
+	k.part(MeshKit.P_TORSO, Figure.HIP)
+	k.tone = coat
+	k.lathe(PackedVector2Array([Vector2(flare, hem), Vector2(0.31, 0.92), Vector2(0.37, 1.3), Vector2(0.18, 1.53)]), 8, Vector3.ZERO, wide(g))
+	if look.get("trim") is Color:
+		k.tone = look["trim"]
+		k.lathe(PackedVector2Array([Vector2(flare + 0.03, hem - 0.03), Vector2(flare - 0.018, hem + 0.09)]), 8, Vector3.ZERO, wide(g))
+	if look.get("lapel") is Color:
+		lapel(k, look["lapel"], -1.0 if look.get("left", false) else 1.0, g)
+	if look.get("cape") is Color:
+		Figure.cape(k, look["cape"], float(look.get("cape_end", 0.24)), 0.2)
+		k.tone = look["cape"]
+		if look.get("knot") is Color:
+			k.tone = look["knot"]
+		k.lathe(PackedVector2Array([Vector2(0.39, 1.35), Vector2(0.18, 1.57)]), 8, Vector3.ZERO, wide(1.06))
+		k.box(Vector3(0.18, 0.15, 0.1), Vector3(0, 1.33, -0.33 * g))
+	# arms
+	var sleeve: Color = look.get("sleeve", coat)
+	Troop.arms(k, sleeve, look.get("cuff", coat.darkened(0.25)), skin, 0.235)
+	if look.get("wide", false):
+		for s: float in [-1.0, 1.0]:
+			k.part(MeshKit.P_ARM_L if s < 0.0 else MeshKit.P_ARM_R, Figure.SHOULDER_L if s < 0.0 else Figure.SHOULDER_R)
+			k.tone = sleeve
+			k.lathe(PackedVector2Array([Vector2(0.27, -0.24), Vector2(0.13, 0.06)]), 6, (Figure.SHOULDER_L if s < 0.0 else Figure.SHOULDER_R) + Figure.ELBOW)
+	# face
+	head(k)
+	k.tone = skin
+	k.lathe(PackedVector2Array([Vector2(0.15, 1.42), Vector2(0.285, 1.57), Vector2(0.3, 1.86)]), 8)
+	Figure.face(k)
+	if look.get("beard") is Color or look.get("moustache", false):
+		beard(k, look.get("beard"), look.get("moustache", false))
+
+
+## A moustache, and a pointed beard unless `tone` is null.
+static func beard(k: MeshKit, tone: Variant, only_lip := false) -> void:
+	var was := k.line
+	k.line = 0.0
+	k.tone = tone if tone is Color else INK
+	k.box(Vector3(0.27, 0.055, 0.06), Vector3(0, 1.6, -0.28))
+	if not only_lip:
+		k.line = was * 0.5
+		k.lathe(PackedVector2Array([Vector2(0.015, 1.24), Vector2(0.11, 1.45), Vector2(0.07, 1.56)]), 4, Vector3(0, 0, -0.29))
+	k.line = was
+
+
+## The belt of a commander, with its buckle.
+static func girdle(k: MeshKit, tone: Color, buckle: Color, g := 1.08, y := 0.9) -> void:
+	k.part(MeshKit.P_TORSO, Figure.HIP)
+	k.tone = tone
+	k.lathe(PackedVector2Array([Vector2(0.37, y - 0.06), Vector2(0.37, y + 0.06)]), 8, Vector3.ZERO, wide(g))
+	k.tone = buckle
+	k.box(Vector3(0.18, 0.16, 0.08), Vector3(0, y, -0.32 * g))
+
+
+## A plate of polished metal on the chest.
+static func mirror(k: MeshKit, tone: Color, rim: Color, r := 0.16, at := Vector3(0, 1.16, -0.36)) -> void:
+	k.part(MeshKit.P_TORSO, Figure.HIP)
+	var face := Basis(Vector3.RIGHT, -PI * 0.5)
+	k.tone = rim
+	k.lathe(PackedVector2Array([Vector2(r, -0.03), Vector2(r, 0.04)]), 8, at, face)
+	k.tone = tone
+	k.lathe(PackedVector2Array([Vector2(r * 0.68, 0.03), Vector2(r * 0.4, 0.075)]), 6, at, face)
+
+
+## The badge and the two side flaps that make a general's helmet out of a bowl.
+static func brow(k: MeshKit, tone: Color, flaps: Variant = null) -> void:
+	head(k)
+	k.tone = tone
+	k.box(Vector3(0.14, 0.17, 0.08), Vector3(0, 1.97, -0.33))
+	if flaps is Color:
+		k.tone = flaps
+		for s: float in [-1.0, 1.0]:
+			k.box(Vector3(0.07, 0.32, 0.22), Vector3(0.335 * s, 1.64, -0.04))
+
+
+## The upturned hat of Qing officials and soldiers: black brim, red fringe over the crown.
+static func qing_hat(k: MeshKit, size := 1.0) -> void:
+	head(k)
+	k.tone = INK
+	k.lathe(PackedVector2Array([Vector2(0.31, 1.78), Vector2(0.5 * size, 1.98), Vector2(0.36, 1.94)]), 8)
+	k.tone = RED
+	k.lathe(PackedVector2Array([Vector2(0.375, 1.92), Vector2(0.05, 2.22)]), 7)
+
+
 # ---------------------------------------------------------------- armour
 
 ## Small plates laced in rows, from `low` up to `high`: each row laps over the one below, every other one darker.
@@ -154,12 +250,12 @@ static func bowl(k: MeshKit, kind: String, tone: Color, rim: Variant = null, sid
 	head(k)
 	k.tone = tone
 	match kind:
-		"round": k.lathe(PackedVector2Array([Vector2(0.355, 1.77), Vector2(0.325, 1.96), Vector2(0.09, 2.17)]), sides)
-		"cone": k.lathe(PackedVector2Array([Vector2(0.36, 1.77), Vector2(0.3, 2.0), Vector2(0.035, 2.42)]), sides)
-		"low": k.lathe(PackedVector2Array([Vector2(0.36, 1.77), Vector2(0.28, 1.98), Vector2(0.04, 2.12)]), sides)
+		"round": k.lathe(PackedVector2Array([Vector2(0.355, 1.8), Vector2(0.325, 1.98), Vector2(0.09, 2.18)]), sides)
+		"cone": k.lathe(PackedVector2Array([Vector2(0.36, 1.8), Vector2(0.3, 2.01), Vector2(0.035, 2.42)]), sides)
+		"low": k.lathe(PackedVector2Array([Vector2(0.36, 1.8), Vector2(0.28, 1.98), Vector2(0.04, 2.12)]), sides)
 	if rim is Color:
 		k.tone = rim
-		k.lathe(PackedVector2Array([Vector2(0.41, 1.74), Vector2(0.335, 1.89)]), sides)   # sloping, so that it shows from above
+		k.lathe(PackedVector2Array([Vector2(0.41, 1.78), Vector2(0.335, 1.92)]), sides)   # sloping, so that it shows from above
 
 
 ## A tuft standing on the helmet.
@@ -229,9 +325,9 @@ static func wrap(k: MeshKit, tone: Color, lean := 0.0, ends := true, top := 2.03
 static func square_cap(k: MeshKit, tone: Color, band: Color) -> void:
 	head(k)
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(0.455, 1.77), Vector2(0.3, 2.2)]), 4, Vector3(0, 0, 0.01))
+	k.lathe(PackedVector2Array([Vector2(0.43, 1.82), Vector2(0.27, 2.22)]), 4, Vector3(0, 0, 0.01))
 	k.tone = band
-	k.lathe(PackedVector2Array([Vector2(0.49, 1.74), Vector2(0.455, 1.84)]), 4, Vector3(0, 0, 0.01))
+	k.lathe(PackedVector2Array([Vector2(0.475, 1.78), Vector2(0.44, 1.88)]), 4, Vector3(0, 0, 0.01))
 
 
 # ---------------------------------------------------------------- in his hands
@@ -333,17 +429,16 @@ static func round_shield(k: MeshKit, r: float, tones: Array, sides := 9, at := V
 		k.lathe(PackedVector2Array([Vector2(r * t, 0.045 * i), Vector2(r * (t - 0.55 / tones.size()), 0.045 * i + 0.075)]), sides, c, face)
 
 
-## A tall board: `peak` metres of point on top, a stripe down the middle or a bar across.
-static func tall_shield(k: MeshKit, tone: Color, half := 0.34, low := -0.62, high := 0.5, peak := 0.2, mark: Variant = null, across := false) -> void:
+## A tall board, `peak` metres of point on top; `mark` = its bands: one along the top and one along the foot, or both across
+## the middle, and a round boss unless it is `plain`. Never a cross: that would tell a wrong story.
+static func tall_shield(k: MeshKit, tone: Color, half := 0.34, low := -0.62, high := 0.5, peak := 0.2, mark: Variant = null, plain := false) -> void:
 	var c := Troop.shield(k, tone, PackedVector2Array([Vector2(-half, low), Vector2(-half, high), Vector2(0.0, high + peak), Vector2(half, high), Vector2(half, low)]))
 	if mark is Color:
 		k.tone = mark
-		if across:
-			for y: float in [lerpf(low, high, 0.2), lerpf(low, high, 0.8)]:
-				k.box(Vector3(half * 2.0 + 0.04, 0.1, 0.06), c + Vector3(0, y, -0.06))
-		else:
-			k.box(Vector3(0.13, high - low + peak * 0.6, 0.06), c + Vector3(0, (high + low + peak * 0.6) * 0.5, -0.06))
-			k.box(Vector3(half * 1.3, 0.13, 0.07), c + Vector3(0, (high + low) * 0.5, -0.06))
+		for y: float in [lerpf(low, high, 0.1), lerpf(low, high, 0.9)]:
+			k.box(Vector3(half * 2.0 + 0.05, 0.1, 0.07), c + Vector3(0, y, -0.055))
+		if not plain:
+			k.lathe(PackedVector2Array([Vector2(0.17, 0.0), Vector2(0.07, 0.11)]), 6, c + Vector3(0, (low + high) * 0.5, -0.04), Basis(Vector3.RIGHT, -PI * 0.5))
 
 
 ## An oval one.

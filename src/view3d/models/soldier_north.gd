@@ -80,11 +80,11 @@ static func _han(k: MeshKit, job: int, heavy: bool) -> void:
 		_bow(k)
 	else:
 		Era.ring_sword(k)
-		Era.tall_shield(k, BLACK.lightened(0.06), 0.26, -0.42, 0.42, 0.14, Era.RED)
+		Era.tall_shield(k, BLACK.lightened(0.06), 0.28, -0.42, 0.42, 0.14, Era.RED, true)
 
 
 static func _wu(k: MeshKit, job: int, heavy: bool) -> void:
-	Era.man(k, {"stance": ["spear", "crossbow", "sword"][job], "coat": WU, "hem": 0.6, "flare": 0.43, "trim": Color("d8b15a") if not heavy else null, "lapel": Color("d8b15a"), "belt": Color("8a4a2a") if not heavy else null,
+	Era.man(k, {"stance": ["spear", "crossbow", "sword"][job], "coat": WU, "hem": 0.6, "flare": 0.43, "trim": Color("d8b15a") if not heavy else null, "lapel": Color("d8b15a") if not heavy else null, "belt": Color("8a4a2a") if not heavy else null,
 		"cuff": WU.darkened(0.25), "thigh": Color("5a4632"), "shin": Color("bfa77a"), "shoe": BLACK, "moustache": job == 0, "girth": 1.1 if heavy else 1.0})
 	if heavy:
 		Era.lamellar(k, Color("7f7a6a"), 3, 0.72, 1.4, 0.43, 0.32, 8, 1.1)

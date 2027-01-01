@@ -27,12 +27,12 @@ static func build(k: MeshKit, variant := 0) -> void:
 			_hat(k)
 			Troop.bow(k, Color("3b2416"), Color("e6d2a5"), GREEN)
 		2:
-			Era.lamellar(k, Color("9a9384"), 3, 0.62, 1.42, 0.45, 0.31, 8, 1.1)
+			Era.lamellar(k, Color("9a9384"), 3, 0.62, 1.42, 0.45, 0.31, 7, 1.1)
 			Era.bowl(k, "cone", Era.STEEL.darkened(0.12), GREEN, 7)
 			Era.curtain(k, COAT.darkened(0.2))
-			Era.tassel(k, Era.RED, 2.5, 0.17, 0.26, 5)
+			Era.tassel(k, Era.RED, 2.52, 0.21, 0.28, 7)
 			Troop.blade(k, 1.1)
-			Era.tall_shield(k, GREEN.darkened(0.15), 0.38, -0.7, 0.62, 0.0, Color("d9a12b"))
+			Era.tall_shield(k, GREEN.darkened(0.15), 0.38, -0.7, 0.62, 0.0, Color("d9a12b"), true)
 	k.part(MeshKit.P_BODY)
 
 

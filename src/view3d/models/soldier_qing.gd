@@ -20,9 +20,9 @@ const BLACK := Color("1f1a1c")
 static func build(k: MeshKit, variant := 0) -> void:
 	var heavy := variant == 2
 	Era.man(k, {"stance": ["sword", "bow", "sword"][variant], "coat": COAT, "hem": 0.36, "flare": 0.45, "sleeve": JACKET if not heavy else COAT, "cuff": COAT,
-		"thigh": BLACK, "shin": BLACK, "shoe": BLACK, "moustache": variant == 1, "girth": 1.12 if heavy else 1.0})
-	_jacket(k, JACKET if not heavy else Color("8a3a2a"), heavy)
-	_hat(k)
+		"thigh": BLACK, "shin": BLACK, "shoe": BLACK, "girth": 1.12 if heavy else 1.0})
+	_jacket(k, JACKET if not heavy else Color("8a3a2a"), heavy, variant != 1)
+	Era.qing_hat(k)
 	match variant:
 		0: Era.sabre(k, 1.1, Color("8a5a30"))
 		1: Troop.bow(k, Color("5a3020"), PALE, Era.RED)
@@ -33,24 +33,16 @@ static func build(k: MeshKit, variant := 0) -> void:
 
 
 ## The short wide jacket, open to the hips, with a pale edge.
-static func _jacket(k: MeshKit, tone: Color, heavy: bool) -> void:
+static func _jacket(k: MeshKit, tone: Color, heavy: bool, edge: bool) -> void:
 	k.part(MeshKit.P_TORSO, Figure.HIP)
 	var g := 1.1 if heavy else 1.0
-	k.tone = PALE
-	k.lathe(PackedVector2Array([Vector2(0.43, 0.8), Vector2(0.405, 0.9)]), 8, Vector3.ZERO, Era.wide(g))
+	if edge:
+		k.tone = PALE
+		k.lathe(PackedVector2Array([Vector2(0.43, 0.8), Vector2(0.405, 0.9)]), 7, Vector3.ZERO, Era.wide(g))
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(0.415, 0.87), Vector2(0.385, 1.3), Vector2(0.17, 1.53)]), 8, Vector3.ZERO, Era.wide(g))
+	k.lathe(PackedVector2Array([Vector2(0.415, 0.87), Vector2(0.385, 1.3), Vector2(0.17, 1.53)]), 7, Vector3.ZERO, Era.wide(g))
 	var was := k.line
 	k.line = 0.0
 	k.tone = PALE
 	k.beam(Vector3(0, 1.42, -0.27 * g), Vector3(0, 0.86, -0.36 * g), 0.07, 0.06, Vector3.BACK)
 	k.line = was
-
-
-## Black brim turned up all round, red fringe over the crown.
-static func _hat(k: MeshKit) -> void:
-	Era.head(k)
-	k.tone = BLACK
-	k.lathe(PackedVector2Array([Vector2(0.31, 1.78), Vector2(0.5, 1.98), Vector2(0.36, 1.95)]), 8)
-	k.tone = Era.RED
-	k.lathe(PackedVector2Array([Vector2(0.37, 1.93), Vector2(0.05, 2.22)]), 8)

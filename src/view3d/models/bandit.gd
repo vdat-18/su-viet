@@ -23,18 +23,19 @@ static func build(k: MeshKit, variant := 0) -> void:
 		0:
 			_man(k, BROWN, GREY, "sword")
 			_vest(k, HIDE, 1.0)
-			Era.wrap(k, CLOTH, 0.22)
-			Era.broad_sword(k, 0.95, 0.12)
+			Era.wrap(k, CLOTH, 0.32)
+			_patch(k)
+			Era.broad_sword(k, 1.15, 0.15)
 		1:
 			_man(k, GREY, BROWN, "bow")
 			_patch(k)
-			Era.wrap(k, CLOTH, -0.22)
+			Era.wrap(k, CLOTH, -0.32)
 			Troop.quiver(k, HIDE, Color("e6d2a5"))
 			Troop.bow(k, Color("a8a04a"), Color("e6d2a5"), CLOTH)
 		2:
 			_man(k, BROWN, GREY, "sword", 1.25)
 			_vest(k, HIDE, 1.25)
-			Era.wrap(k, CLOTH, 0.18, false)
+			Era.wrap(k, CLOTH, 0.3, false)
 			Era.club(k, Color("6b4524"))
 			Era.round_shield(k, 0.5, [Color("4a2f1c"), Color("94683a")], 8)
 		3:
@@ -62,5 +63,16 @@ static func _patch(k: MeshKit) -> void:
 
 
 static func _chief(k: MeshKit) -> void:
-	Figure.person(k, {"coat": BROWN, "hem": 0.56, "belt": CLOTH, "legs": GREY, "shins": PATCH.darkened(0.15), "shoes": Color("2a1c1c"), "skin": SKIN, "sleeve": BROWN, "cuff": HIDE,
-		"face": true, "hat_kind": "none", "cape": Color("56633f"), "cape_end": 0.34, "held": "sword", "blade": 0.01})
+	Era.lord(k, {"skin": SKIN, "coat": BROWN, "hem": 0.56, "flare": 0.43, "girth": 1.16, "legs": GREY, "boots": BROWN.darkened(0.3), "thick": 0.27, "cuff": SKIN,
+		"beard": Era.INK, "cape": Color("56633f"), "cape_end": 0.32, "knot": HIDE.darkened(0.25)})
+	# hide over his shoulders, its edge ragged; a broad belt; a strap across
+	k.part(MeshKit.P_TORSO, Figure.HIP)
+	k.tone = HIDE
+	k.lathe(PackedVector2Array([Vector2(0.4, 1.02), Vector2(0.42, 1.28), Vector2(0.24, 1.5)]), 7, Vector3.ZERO, Era.wide(1.1))
+	Era.girdle(k, CLOTH, Color("b98a45"), 1.16)
+	k.tone = PATCH
+	k.box(Vector3(0.24, 0.2, 0.06), Vector3(0.2, 0.7, -0.4))
+	Era.shoulders(k, Color("6a4526"), 0.14, 0.3, 6)
+	Era.hair(k, 0.0)
+	Era.wrap(k, CLOTH, 0.2)
+	Era.broad_sword(k, 1.35, 0.17)
