@@ -7,7 +7,7 @@ const Kit := preload("res://src/view3d/rules_kit.gd")
 const Coords := preload("res://src/view3d/coords.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
 const SIDE := PI * 0.5      # the bank runs from north to south
-const TOP := 2.25           # metres: the bank; the mounds of the scene file lift the hero over it
+const TOP := 2.2           # metres: the bank; the mounds of the scene file lift the hero over it
 const LEAF := "village_gate/%d"
 const TOWER := 0.78
 
@@ -29,8 +29,7 @@ func still(run) -> Array:
 		for i in n:
 			var at := y + (end - y) * (i + 0.5) / n
 			var long: float = (end - y) / n / 40.0
-			out.append(_piece("wall/1", r.wx, at, Vector3(long, TOP / 4.1, 1.0), 0.0))
-			out.append(_piece("wall/0", r.wx + 25.0, at, Vector3(long, 0.36, 0.8), 0.0))
+			out.append(_piece("village_gate/4", r.wx, at, Vector3(long, 1.0, 1.0), 0.0))
 		if y > 0.0:
 			out.append(_tower(r.wx, y + 26.0))
 		if end < run.WH - 1.0:

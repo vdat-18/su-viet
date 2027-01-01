@@ -50,7 +50,7 @@
  ],
  "features": {
   "rock": {"m": "rock/0", "scale": 1.0},
-  "forest": "tree_light/0"
+  "forest": {"m": "palm_light/0", "scale": 1.25}
  },
  "view": {"north": 5}
 }

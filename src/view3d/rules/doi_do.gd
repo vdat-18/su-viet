@@ -7,17 +7,24 @@ const Kit := preload("res://src/view3d/rules_kit.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
 const CORD := Color("f3e3b4")
 const STEP := 90.0          # battle pixels between two pegs
+## The legend of the golden dragon, at the wave in which the rule tells it: up from the king's boat, over the land, away.
+const FLIGHT := [Vector3(138, 1.5, 11), Vector3(118, 8, 24), Vector3(96, 9, 36), Vector3(76, 9, 27), Vector3(56, 11, 32), Vector3(36, 15, 14), Vector3(10, 22, -12), Vector3(-30, 32, -40)]
+const FLY := 11.0           # seconds
+const JOINTS := 24
+
+var _rise := -1.0
+var _path := Curve3D.new()
 
 
 func cast(_run) -> Array:
-	return ["flag/0", "survey/0", "survey/1", "villager/6", "villager/4"]
+	return ["flag/0", "survey/0", "survey/1", "villager/6", "villager/4", "dragon_cloud/0", "dragon_cloud/1", "dragon_cloud/2"]
 
 
 static func _fin(r, i: int) -> bool:
 	return float(r.prog[i]) >= r.SURVEY_T
 
 
-func step(v, run, _delta: float, calm: bool) -> void:
+func step(v, run, delta: float, calm: bool) -> void:
 	var r = run.rule
 	for i in r.pts.size():
 		var p: Vector2 = r.pts[i]
@@ -34,6 +41,36 @@ func step(v, run, _delta: float, calm: bool) -> void:
 		var n := int((l[0] as Vector2).distance_to(l[1]) / STEP)
 		for j in range(1, n):
 			v.put("survey/1", (l[0] as Vector2).lerp(l[1], float(j) / n), j * 0.7, 1.3)
+
+
+	if run.boss_cycle and _rise < FLY + 4.0:
+		_dragon(v, run, maxf(_rise, 0.0), calm)
+		_rise = maxf(_rise, 0.0) + delta
+
+
+## Battle metres of a joint `back` metres behind the head, `t` seconds into the flight.
+func _joint(t: float, back: float, calm: bool) -> Vector3:
+	if _path.point_count == 0:
+		for i in FLIGHT.size():
+			var way: Vector3 = (FLIGHT[mini(i + 1, FLIGHT.size() - 1)] - FLIGHT[maxi(i - 1, 0)]) * 0.17
+			_path.add_point(FLIGHT[i], -way, way)
+	var at: float = _path.get_baked_length() * (0.42 if calm else t / FLY) - back
+	var p := _path.sample_baked(clampf(at, 0.0, _path.get_baked_length()), true)
+	return p + Vector3(0, 1.0 * sin(back * 0.45 - (0.0 if calm else t * 3.0)), 2.1 * sin(back * 0.38 - (0.0 if calm else t * 2.2)))
+
+
+func _dragon(v, _run, t: float, calm: bool) -> void:
+	var fade := 9.0 + 0.3 + 0.28 * clampf(1.0 - t / 1.2, 0.0, 1.0) + 0.68 * clampf((t - FLY * 0.72) / (FLY * 0.28 + 2.0), 0.0, 1.0)   # thin as a cloud, thinner as it comes and goes
+	if fade >= 9.97:
+		return
+	for i in JOINTS:
+		var back := i * 1.35 + (1.2 if i > 0 else 0.0)
+		if not calm and _path.point_count > 0 and _path.get_baked_length() * t / FLY < back:
+			break          # not yet out of the water
+		var p := _joint(t, back, calm)
+		var way := _joint(t, maxf(back - 0.8, 0.0), calm) - _joint(t, back + 0.8, calm)
+		var size := 1.35 * (1.0 - 0.72 * float(i) / JOINTS)
+		v.put("dragon_cloud/%d" % (0 if i == 0 else (2 if i == JOINTS - 1 else 1)), Vector2(p.x, p.z) * 10.0, atan2(-way.x, -way.z), size, Color(1.0, 0.98, 0.92), Color(0, fade, 0.12, 0.0), maxf(p.y, 0.4))
 
 
 static func _cords(r) -> Array:
@@ -69,6 +106,9 @@ func words(run) -> Array:
 			continue
 		var done := _fin(r, i)
 		out.append(Kit.word(r.pts[i], r._s(r.NAMES[i]), "✓" if done else "", -1.0 if done or float(r.prog[i]) <= 0.0 else float(r.prog[i]) / r.SURVEY_T, 12.0, UI.PAPER if done else UI.GOLD_LIGHT))
+	if run.boss_cycle and _rise > 0.6 and _rise < FLY * 0.85:
+		var p := _joint(_rise, 6.0, Kit.Access.reduce_motion())
+		out.append(Kit.word(Vector2(p.x, p.z) * 10.0, r._s("dd_rule_legend_name"), "", -1.0, p.y + 4.0))
 	return out
 
 

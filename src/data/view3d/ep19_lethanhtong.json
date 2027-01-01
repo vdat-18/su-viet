@@ -12,7 +12,7 @@
   "target": "flag/4"
  },
  "end": "yield",
- "ground": {"grass": "#9dac5e", "grass2": "#82994f", "earth": "#d2a56c", "road": "#cfa070", "day": "#fffaea", "mist": "#f0e6cc", "mud": "#8a7a4e"},
+ "ground": {"grass": "#9dac5e", "grass2": "#82994f", "earth": "#d2a56c", "road": "#bfa27c", "day": "#fffaea", "mist": "#f0e6cc", "mud": "#8a7a4e"},
  "features": {
   "hut": "hut/3",
   "palisade": "wall/0",

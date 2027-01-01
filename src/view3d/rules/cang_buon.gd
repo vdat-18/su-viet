@@ -4,13 +4,14 @@ extends RefCounted
 
 const Kit := preload("res://src/view3d/rules_kit.gd")
 const SHIP := "trade_ship/0"
-const COME := 3.5            # seconds from the open water to the quay
-const BERTH := 92.0          # battle pixels from the quay to where she lies
+const COME := 2.6            # seconds from the open water to the quay
+const BERTH := 132.0          # battle pixels from the quay to where she lies
 const AWAY := 340.0          # ... and to where she comes from
 const WARES := ["goods/2", "survey/2", "log/0"]
 
 var _was: Array = [0.0, 0.0]
 var _gone: Array = [99.0, 99.0]
+var _far: Array = [1.0, 1.0]  # of each ship, 0 at the quay .. 1 away
 var _got: Array = []          # kinds of cargo received
 
 
@@ -35,20 +36,18 @@ func step(v, run, delta: float, calm: bool) -> void:
 		_was[i] = left
 		v.put("jetty/0", p + Vector2(0, 34.0 * side), 0.0 if side < 0.0 else PI, 1.25, Color.WHITE, Color(0, 0, 0, 0), -1.05)
 		Kit.flag(v, p + Vector2(-62, -10 * side), 0.5 if left > 0.0 else 0.0, 0.9)
-		var k := 0.0           # 0 at the quay .. 1 out of sight
-		if left > 0.0:
-			k = 1.0 - smoothstep(0.0, COME, r.SHIP_WAIT - left)
-			if left < 1.2:
-				k = 0.12 * (1.2 - left) / 1.2
-		else:
-			k = 0.12 + 0.88 * smoothstep(0.0, COME * 1.3, float(_gone[i]))
+		if left > 0.0 and float(_far[i]) >= 1.0:
+			_far[i] = 0.999
+		var to := 1.0 if left <= 0.0 and float(_gone[i]) > 1.2 else 0.0   # she casts off a moment after the last load
+		_far[i] = move_toward(float(_far[i]), to, delta / COME) if left > 0.0 or float(_far[i]) < 1.0 else 1.0
+		var k: float = smoothstep(0.0, 1.0, _far[i])   # 0 at the quay .. 1 out of sight
 		if k < 0.999:
 			var t := 0.0 if calm else float(r._t)
 			var at := p + Vector2(64.0 * k, (BERTH + (AWAY - BERTH) * k) * side)
 			var sailing := clampf(k * 4.0, 0.0, 1.0)
 			var bow := lerpf(PI * 0.5, (PI if side < 0.0 else 0.0) if left > 0.0 else (0.0 if side < 0.0 else PI), sailing)
 			v.put(SHIP, at, bow, 1.5, Color.WHITE, Color(fposmod(t * 0.3, 1.0), 0.0, 0.0, 0.35), -0.1 + 0.08 * sin(t * 1.4 + i))
-		if left > 0.0 and k < 0.05:
+		if left > 0.0 and k < 0.1:
 			v.put(WARES[int(q["good"])], p + Vector2(30, 2 * side), 0.3, 1.15)
 			v.put("villager/3", p + Vector2(-26, 8 * side), -PI * 0.5, 2.4, Color.WHITE, Color(0.0 if calm else fposmod(r._t * 0.5, 1.0), 0, 0, 0.4))
 	for n in mini(_got.size(), 8):
