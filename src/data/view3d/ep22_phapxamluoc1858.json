@@ -4,20 +4,88 @@
  "cast": {
   "light": "sampan/4",
   "archer": "sampan/4",
-  "heavy": "steam_ship/0",
+  "heavy": {
+   "m": "steam_ship/0",
+   "size": 0.72
+  },
   "boss": "steam_ship/1",
-  "hero": {"m": "hero_young", "boat": "sampan/1"},
-  "ally:spear": {"m": "soldier_dai/11", "boat": "sampan/1"},
-  "ally:archer": {"m": "soldier_dai/12", "boat": "sampan/1"},
-  "hero_ally": {"m": "hero_friend/12", "boat": "sampan/1"},
+  "hero": {
+   "m": "hero_young",
+   "boat": "sampan/1"
+  },
+  "ally:spear": {
+   "m": "soldier_dai/11",
+   "boat": "sampan/1"
+  },
+  "ally:archer": {
+   "m": "soldier_dai/12",
+   "boat": "sampan/1"
+  },
+  "hero_ally": {
+   "m": "hero_friend/12",
+   "boat": "sampan/1"
+  },
   "folk": "people_new/0"
  },
  "end": "flee",
- "ground": {"grass": "#a8a45c", "grass2": "#7f8a4a", "earth": "#ecd59a", "day": "#fff8e6", "mist": "#dce8ea"},
- "water": {"tone": "#3b6f8c", "deep": "#2c5670", "sea": "east"},
+ "ground": {
+  "grass": "#b9b264",
+  "grass2": "#8f9a4e",
+  "earth": "#e9cf92",
+  "mud": "#ecd59a",
+  "day": "#fff8e6",
+  "mist": "#dce8ea"
+ },
+ "water": {
+  "tone": "#2f86a0",
+  "deep": "#1f5f80",
+  "sea": "none",
+  "open": "north"
+ },
  "props": [
-  {"m": "hill/1", "at": [0.3, -0.3], "s": 2.6, "haze": 0.35},
-  {"m": "hill/1", "at": [0.55, -0.34], "s": 2.8, "turn": 120, "haze": 0.4}
+  {
+   "m": "headland/0",
+   "at": [
+    0.3,
+    -0.62
+   ],
+   "s": 1.25,
+   "haze": 0.35
+  },
+  {
+   "m": "headland/1",
+   "at": [
+    0.62,
+    -0.5
+   ],
+   "s": 1.2,
+   "turn": 8,
+   "haze": 0.28
+  },
+  {
+   "m": "headland/0",
+   "at": [
+    0.98,
+    -0.85
+   ],
+   "s": 1.3,
+   "turn": 180,
+   "haze": 0.5
+  }
  ],
- "shot": {"enemy": "projectile/4"}
+ "shot": {
+  "enemy": "projectile/4"
+ },
+ "view": {
+  "north": 8
+ },
+ "border": {
+  "south": [
+   "tree/5",
+   "reeds/1",
+   "mangrove/1",
+   "reeds/1"
+  ],
+  "every": 80
+ }
 }
