@@ -40,7 +40,7 @@ static func _hill(k: MeshKit, rings: Array, seed_: int, sides := 11) -> void:
 	r.seed = seed_
 	var wob := PackedFloat32Array()
 	for i in sides:
-		wob.append(r.randf_range(0.9, 1.06))
+		wob.append(r.randf_range(0.84, 1.0) if i % 2 == 0 else r.randf_range(0.97, 1.1))
 	var ribs := []
 	for q: Array in rings:
 		var rib := PackedVector3Array()
@@ -78,7 +78,7 @@ static func _pole(k: MeshKit) -> void:
 static func _dong_khe(k: MeshKit, b: Kit) -> void:
 	var from := b.mark()
 	k.tone = Color("8f8a4e")
-	_hill(k, [[13.6, 10.6, -0.1], [12.0, 9.2, 0.28], [7.6, 6.2, 0.45], [6.3, 5.0, 2.2], [5.6, 4.4, 2.5]], 24)
+	_hill(k, [[10.8, 8.8, -0.1], [9.6, 7.8, 0.3], [7.7, 6.3, 0.45], [6.3, 5.0, 2.2], [5.6, 4.4, 2.5]], 24, 13)
 	b.faces(from, func(p: Vector3, n: Vector3) -> Color: return SOIL_PALE if p.y > 2.3 and n.y > 0.5 else (SOIL if p.y > 0.6 else Color(0, 0, 0, 0)))
 	# the blockhouse: logs and earth, a low roof of earth on beams
 	k.tone = Color("94683a")
@@ -107,6 +107,8 @@ static func _dong_khe(k: MeshKit, b: Kit) -> void:
 	k.lathe(PackedVector2Array([Vector2(2.3, 8.3), Vector2(2.35, 8.5), Vector2(0.1, 9.6)]), 4, Vector3(-4.2, 0, -2.4))
 	k.tone = Color("6b4526")
 	k.beam(Vector3(-4.2, 7.0, -2.4), Vector3(-4.2, 11.0, -2.4), 0.2, 0.2, Vector3.FORWARD)
+	for q: Array in [[-1.6, 0.9], [1.2, -0.7], [3.0, 1.0]]:   # bald places in the grass of the roof
+		b.floor_patch(SOIL_PALE, Vector3(q[0], 6.5, q[1]), 1.5, 0.8, 0.03)
 	_bags(k, b, Vector3(0.6, 2.45, 0.4), Vector2(4.9, 3.6), 25, 155, 7, 2)
 	# the stockade at the edge of the walking ground is only low posts and a wire-like rail, with a gap in front
 	for i in 18:
@@ -118,7 +120,7 @@ static func _dong_khe(k: MeshKit, b: Kit) -> void:
 static func _a1(k: MeshKit, b: Kit) -> void:
 	var from := b.mark()
 	k.tone = SOIL
-	_hill(k, [[13.6, 10.6, -0.1], [11.8, 9.0, 0.3], [7.6, 6.3, 0.45], [6.0, 4.9, 2.4], [5.2, 4.0, 2.7]], 54)
+	_hill(k, [[13.2, 10.4, -0.1], [11.6, 9.0, 0.3], [7.6, 6.3, 0.45], [6.0, 4.9, 2.4], [5.2, 4.0, 2.7]], 54, 15)
 	b.faces(from, func(p: Vector3, n: Vector3) -> Color: return SOIL_PALE if p.y > 2.5 and n.y > 0.5 else (Color("93592f") if p.y > 0.6 and n.x + n.z < 0.0 else Color(0, 0, 0, 0)))
 	# a concrete bunker sunk into the top, 9.2 m wide as in 2D
 	k.tone = CONCRETE
@@ -126,8 +128,15 @@ static func _a1(k: MeshKit, b: Kit) -> void:
 		PackedVector3Array([Vector3(-4.3, 5.1, -2.35), Vector3(-4.3, 5.1, 2.35), Vector3(4.3, 5.1, 2.35), Vector3(4.3, 5.1, -2.35)])])
 	k.tone = Color("b9b2a0")   # the slab of the roof, thick, rounded at the rim
 	k.box(Vector3(9.8, 0.95, 5.8), Vector3(0, 5.5, 0), 0.3)
-	k.tone = CONCRETE_DARK
-	b.block(Vector3(3.2, 0.9, 2.4), Vector3(1.4, 5.9, -0.3), Vector2(0.75, 0.75))
+	from = b.mark()   # earth thrown over the back of it against shells, bags along its edge
+	k.tone = SOIL
+	k.loft([PackedVector3Array([Vector3(-4.3, 5.9, -2.6), Vector3(-4.0, 5.9, 0.2), Vector3(-0.5, 5.9, 0.9), Vector3(3.2, 5.9, 0.1), Vector3(4.4, 5.9, -2.6)]),
+		PackedVector3Array([Vector3(-3.5, 6.75, -2.3), Vector3(-3.1, 6.75, -0.6), Vector3(-0.5, 6.95, -0.2), Vector3(2.5, 6.75, -0.7), Vector3(3.6, 6.75, -2.3)])])
+	b.tops(from, SOIL_PALE)
+	for i in 4:
+		_bag(k, b, Vector3(-3.6 + 1.5 * i, 5.95, 2.0), 0.08 * (i % 3 - 1), i)
+	for q: Array in [[3.0, 1.9, 0.9, 0.5], [3.9, 0.9, 0.7, 0.8], [-3.9, 0.9, 0.5, 0.9]]:   # soot and chips on the slab
+		b.floor_patch(Color("958e7c"), Vector3(q[0], 5.975, q[1]), q[2], q[3], 0.03)
 	for s: float in [-1.0, 1.0]:
 		for x: float in [-2.2, 2.2]:   # two loopholes in front, stepped
 			b.quad(CONCRETE_DARK, Vector3(x - 1.35, 3.35, 2.57 * s), Vector3(x + 1.35, 3.35, 2.57 * s), Vector3(x + 1.25, 4.55, 2.42 * s), Vector3(x - 1.25, 4.55, 2.42 * s), Vector3(0, 0, s), 0.06)
@@ -143,7 +152,7 @@ static func _a1(k: MeshKit, b: Kit) -> void:
 		var a1 := a0 + deg_to_rad(36.0)
 		if i == 2:
 			continue   # the way in
-		var at := func(a: float, r: float) -> Vector3: return Vector3(cos(a) * r, 0.42 - 0.03 * (r - 8.0), sin(a) * r * 0.81)
+		var at := func(a: float, r: float) -> Vector3: return Vector3(cos(a) * r, 0.44 - 0.03 * (r - 8.0), sin(a) * r * 0.81)
 		b.quad(Color("3a2416"), at.call(a0, 8.3), at.call(a1, 8.3), at.call(a1, 9.5), at.call(a0, 9.5), Vector3.UP, 0.12)
 		b.quad(SOIL_PALE, at.call(a0, 9.5), at.call(a1, 9.5), at.call(a1, 10.2), at.call(a0, 10.2), Vector3.UP, 0.14)
 	_stump(k, Vector3(-7.0, 0.3, -2.2), 5.2, Vector3(-0.6, 0, 0.2))

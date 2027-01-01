@@ -130,7 +130,7 @@ func block(size: Vector3, at: Vector3, top := Vector2.ONE, turn := 0.0) -> void:
 ## A piece of bank or wall along X, `half` metres to each side, whose section is `shape` = [z, y] points round the outline.
 ## Beyond its ends it goes on `nose` metres and narrows to `pinch`, so that the next piece, turned a little, closes the
 ## gap in a curve, and an end that stands free is rounded. 7 x points - 4 triangles... 28 for a four-sided section.
-func bank(shape: PackedVector2Array, half := 2.0, nose := 1.2, pinch := 0.5, drop := 0.97) -> void:
+func bank(shape: PackedVector2Array, half := 2.0, nose := 1.0, pinch := 0.8, drop := 0.93) -> void:
 	var ribs := []
 	for q: Array in [[-half - nose, pinch, drop], [-half, 1.0, 1.0], [half, 1.0, 1.0], [half + nose, pinch, drop]]:
 		var rib := PackedVector3Array()
@@ -174,10 +174,15 @@ static func arch(q: Array, down := -0.3) -> PackedVector2Array:
 	var r: float = q[3]
 	if r <= 0.0:
 		return PackedVector2Array([Vector2(x - w, down), Vector2(x - w * 0.78, y), Vector2(x + w * 0.78, y), Vector2(x + w, down)])
-	return PackedVector2Array([Vector2(x - w, down), Vector2(x - w, y), Vector2(x - w * 0.72, y + r * 0.69), Vector2(x, y + r), Vector2(x + w * 0.72, y + r * 0.69), Vector2(x + w, y), Vector2(x + w, down)])
+	var o := PackedVector2Array([Vector2(x - w, down)])
+	for i in 6:   # five stretches, so that the crown is level and not a point
+		var a := PI - PI * i / 5.0
+		o.append(Vector2(x + cos(a) * w, y + sin(a) * r / 0.951))
+	o.append(Vector2(x + w, down))
+	return o
 
 
-## The ring of stones round an arch on the face that looks along `out_z`; six patches.
+## The ring of stones round an arch on the face that looks along `out_z`; seven patches.
 func ring(tone: Color, q: Array, z: float, out_z: float, wide := 0.6) -> void:
 	var a := arch(q, 0.0)
 	var mid := Vector2(q[0], q[2])
@@ -222,6 +227,53 @@ func hip(wide: float, deep: float, ridge: float, low: float, high: float, thick 
 			Vector3(w, y + up, d), Vector3(w, y, 0), Vector3(w, y + up, -d), Vector3(0, y, -d)])
 	k.loft([ring8.call(wide * 0.96, deep * 0.96, low - thick, curl), ring8.call(wide, deep, low, curl),
 		ring8.call(lerpf(wide, ridge, 0.5), deep * 0.5, lerpf(low, high, mid_y), curl * 0.12), ring8.call(ridge, 0.12, high, 0.0)])
+
+
+## Rows of tiles on the two long slopes of the hip() with the same numbers, which lie on its skin. 4 triangles a row and side.
+func hip_rows(tone: Color, n: int, wide: float, deep: float, ridge: float, low: float, high: float, curl := 0.0, mid_y := 0.38, w := 0.16, reach := 0.86) -> void:
+	var at := func(u: float, row: int, s: float) -> Vector3:
+		match row:
+			0: return Vector3(wide * u, low + curl * absf(u), deep * s)
+			1: return Vector3(lerpf(wide, ridge, 0.5) * u, lerpf(low, high, mid_y) + curl * 0.12 * absf(u), deep * 0.5 * s)
+		return Vector3(ridge * u, high, 0.12 * s)
+	for i in n:
+		var u := lerpf(-reach, reach, float(i) / (n - 1))
+		var d := Vector3(w * 0.5, 0, 0)
+		for s: float in [-1.0, 1.0]:
+			for row in 2:
+				var a: Vector3 = at.call(u, row, s)
+				var b: Vector3 = at.call(u, row + 1, s)
+				quad(tone, a - d, a + d, b + d, b - d, Vector3(0, 1, 0.3 * s), 0.07)
+
+
+## Two courses of straw and a ridge tied down: what makes a roof of thatch. 84 triangles and 8 for each seam.
+func thatch(wide: float, deep: float, low: float, high: float, tone: Color, dark: Color, seams := 4) -> void:
+	k.tone = dark
+	gable(wide, deep, low, high - 0.35, 0.4)
+	k.tone = tone
+	gable(wide * 0.95, deep * 0.76, lerpf(low, high, 0.26), high + 0.1, 0.36)
+	k.tone = dark
+	k.beam(Vector3(-wide * 0.97, high + 0.15, 0), Vector3(wide * 0.97, high + 0.15, 0), 0.85, 0.36)
+	var xs := []
+	for i in seams:
+		xs.append(lerpf(-wide * 0.8, wide * 0.8, (i + 0.5) / seams) + 0.25 * (i % 2))
+	strips(dark, xs, deep * 0.76, lerpf(low, high, 0.26), high + 0.1, 0.16, 0.2, 0.84)
+	fringe(tone, wide * 0.93, deep * 0.76, lerpf(low, high, 0.26), deep * 0.2, lerpf(low, high, 0.26) * 0.25 + low * 0.75 - lerpf(low, high, 0.26), 7)
+
+
+## Straw hanging over an edge at (z = +-deep, y): `n` teeth on each side, `run` further out and `fall` (negative) lower.
+func fringe(tone: Color, wide: float, deep: float, y: float, run: float, fall: float, n: int) -> void:
+	var w := wide * 2.0 / n
+	for s: float in [-1.0, 1.0]:
+		for i in n:
+			var x := -wide + w * i
+			var long := [1.0, 0.72, 0.9, 0.6, 1.05][(i * 2 + int(s)) % 5] as float
+			quad(tone, Vector3(x, y, deep * s), Vector3(x + w, y, deep * s), Vector3(x + w * 0.72, y + fall * long, (deep + run * long) * s), Vector3(x + w * 0.3, y + fall * long, (deep + run * long) * s), Vector3(0, 1, 0.5 * s), 0.1)
+
+
+## The gable wall that fills the triangle under a saddle roof.
+func gables(w: float, d: float, low: float, high: float) -> void:
+	k.loft([PackedVector3Array([Vector3(-w, low, -d), Vector3(-w, low, d), Vector3(-w, high, 0)]), PackedVector3Array([Vector3(w, low, -d), Vector3(w, low, d), Vector3(w, high, 0)])])
 
 
 ## Rows of tiles or bundles of straw: thin strips down both slopes of a saddle roof.

@@ -5,7 +5,6 @@ extends RefCounted
 ## The four states are the game's. Nobody burns houses here: 3 is torn and dark, not on fire.
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Kit := preload("res://src/view3d/build_kit.gd")
-const Hut := preload("res://src/view3d/models/hut.gd")
 const SIZE := Vector3(9.0, 7.5, 9.0)
 const SIZES := [Vector3(9, 7.5, 8.5), Vector3(9, 7.5, 8.5), Vector3(9, 7.5, 8.5), Vector3(9, 7.5, 8.5), Vector3(6, 6, 5)]
 const TRIS := 350
@@ -32,12 +31,13 @@ static func _store(k: MeshKit, b: Kit, state: int) -> void:
 	for x: float in [-3.2, 3.2]:
 		for z: float in [-2.2, 2.0]:
 			k.beam(Vector3(x, -0.3, z), Vector3(x, 1.5, z), 0.5, 0.5, Vector3.FORWARD)
-			k.box(Vector3(0.95, 0.16, 0.95), Vector3(x, 1.3, z))   # a board against rats
+			if z > 0.0:
+				k.box(Vector3(0.95, 0.16, 0.95), Vector3(x, 1.3, z))   # a board against rats
 	k.tone = Color("94683a")
 	k.box(Vector3(8.2, 0.32, 7.2), Vector3(0, 1.6, 0.5))
 	k.tone = Color("6f4a2a") if lost else Color("8a5a33")
 	k.box(Vector3(6.9, 2.5, 4.9), Vector3(0, 3.0, -0.3))
-	Hut.gables(k, 3.4, 2.6, 4.1, 6.5)
+	b.gables(3.4, 2.6, 4.1, 6.5)
 	for i in 6:   # planks
 		if i != 2 and i != 3:
 			b.plate(Color("5e3d22"), Vector3(-2.9 + 1.16 * i, 3.0, 2.15), 0.12, 2.4, Vector3(0, 0, 1))
@@ -56,7 +56,7 @@ static func _store(k: MeshKit, b: Kit, state: int) -> void:
 			k.box(Vector3(0.95, 2.1, 0.14), Vector3(-1.5, 2.85, 2.28))
 			k.box(Vector3(0.95, 2.1, 0.14), Vector3(1.5, 2.85, 2.28))
 	var tone := Color("a07a3c") if lost else Color("d7b25a")
-	Hut.thatch(k, b, 4.5, 3.95, 3.95, 7.1, tone, tone.darkened(0.3), 4)
+	b.thatch(4.5, 3.95, 3.95, 7.1, tone, Color("6a4c26") if lost else Color("a47a36"), 3)
 	if lost:   # holes in the straw
 		for q: Array in [[-2.0, 0.55], [1.7, 0.68]]:
 			var y := lerpf(7.2, 4.77, q[1] + 0.06)
@@ -65,12 +65,11 @@ static func _store(k: MeshKit, b: Kit, state: int) -> void:
 	k.beam(Vector3(0, -0.2, 5.6), Vector3(0, 1.6, 4.0), 1.5, 0.18)
 	match state:
 		0:
-			_sack(k, b, Vector3(-2.6, 1.76, 3.2), 0.1)
-			_sack(k, b, Vector3(2.4, 1.76, 3.2), -0.15)
-			_sack(k, b, Vector3(-2.5, 2.55, 3.15), 0.35, 0.9)
+			_sack(k, b, Vector3(-2.7, 1.76, 3.5), 0.1, 1.25)
+			_sack(k, b, Vector3(2.7, 1.76, 3.5), -0.15, 1.25)
+			_sack(k, b, Vector3(-2.3, 0.0, 5.2), 0.3, 1.25)
 		1:
-			_sack(k, b, Vector3(2.6, 1.76, 3.2), 0.2)
-			_sack(k, b, Vector3(2.2, 0.0, 5.0), -0.3)
+			_sack(k, b, Vector3(2.7, 1.76, 3.5), 0.2, 1.25)
 		3:   # spilt rice
 			k.tone = Color("ead08a")
 			k.lathe(PackedVector2Array([Vector2(1.3, 0), Vector2(0.15, 0.4)]), 6, Vector3(2.4, 0, 4.9))

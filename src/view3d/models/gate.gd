@@ -53,7 +53,9 @@ static func _bamboo(k: MeshKit, b: Kit) -> void:
 	k.tone = Kit.BAMBOO
 	k.beam(Vector3(-4.0, 5.3, 0), Vector3(4.0, 5.3, 0), 0.26, 0.26)
 	k.tone = Kit.STRAW
-	b.gable(4.1, 1.0, 5.9, 7.1, 0.3)
+	b.gable(4.2, 1.35, 5.8, 7.2, 0.34)
+	for x: float in [-3.0, -1.1, 0.9, 2.8]:
+		b.quad(Kit.STRAW_DARK, Vector3(x - 0.08, 7.1, 0.1), Vector3(x + 0.08, 7.1, 0.1), Vector3(x + 0.1, 5.85, 1.3), Vector3(x - 0.06, 5.85, 1.3), Vector3.UP, 0.12)
 
 
 static func _timber(k: MeshKit, b: Kit) -> void:
@@ -73,12 +75,7 @@ static func _timber(k: MeshKit, b: Kit) -> void:
 		k.box(Vector3(8.2, 0.9, 0.2), Vector3(0, 6.4, z))
 		for i in 5:
 			b.plate(Kit.WOOD_DARK, Vector3(-3.2 + 1.6 * i, 6.4, z * 1.05), 0.22, 0.85, Vector3(0, 0, signf(z)))
-	k.tone = Kit.STRAW_DARK
-	b.gable(4.8, 3.1, 7.6, 9.5, 0.3)
-	k.tone = Kit.STRAW
-	b.gable(4.5, 2.5, 8.2, 10.2, 0.3)
-	k.tone = Kit.STRAW_DARK
-	k.beam(Vector3(-4.6, 10.2, 0), Vector3(4.6, 10.2, 0), 0.7, 0.3)
+	b.thatch(4.9, 3.2, 7.5, 10.1, Kit.STRAW, Kit.STRAW_DARK, 4)
 
 
 static func _dai_la(k: MeshKit, b: Kit) -> void:
@@ -124,17 +121,14 @@ static func _hall(k: MeshKit, b: Kit, y: float, w: float, d: float, bays: int, t
 		b.plate(Color("5c2f22"), Vector3(w * 0.86 * s, y + 0.3 + tall * 0.55, 0), d * 1.0, tall * 0.6, Vector3(s, 0, 0))
 	k.tone = dark
 	var low := y + 0.3 + tall
-	b.hip(w + 1.25, d + 1.25, w * 0.72, low - 0.1, low + roof - 0.25, 0.35, 0.45)
+	b.hip(w + 1.3, d + 1.3, w * 0.62, low - 0.1, low + roof - 0.25, 0.35, 0.5)
 	k.tone = tile
-	b.hip(w + 0.95, d + 0.95, w * 0.72, low + 0.28, low + roof, 0.3, 0.5)
+	b.hip(w + 0.95, d + 0.95, w * 0.62, low + 0.28, low + roof, 0.3, 0.55)
 	k.tone = dark   # ridge with turned-up ends
-	k.beam(Vector3(-w * 0.78, low + roof + 0.05, 0), Vector3(w * 0.78, low + roof + 0.05, 0), 0.4, 0.4)
+	k.beam(Vector3(-w * 0.66, low + roof + 0.05, 0), Vector3(w * 0.66, low + roof + 0.05, 0), 0.4, 0.4)
 	for s: float in [-1.0, 1.0]:
-		b.post(Vector3(w * 0.78 * s, low + roof, 0), 0.95, 0.42, 0.5, Vector3(0.3 * s, 0, 0))
-		for i in 5:   # rows of tiles
-			var x := lerpf(-0.62, 0.62, i / 4.0) * w
-			b.quad(dark, Vector3(x - 0.08, low + roof - 0.08, 0.2 * s), Vector3(x + 0.08, low + roof - 0.08, 0.2 * s), Vector3(x * 1.14 + 0.08, lerpf(low + 0.28, low + roof, 0.38), (d + 0.95) * 0.5 * s), Vector3(x * 1.14 - 0.08, lerpf(low + 0.28, low + roof, 0.38), (d + 0.95) * 0.5 * s), Vector3.UP, 0.06)
-			b.quad(dark, Vector3(x * 1.14 - 0.08, lerpf(low + 0.28, low + roof, 0.38), (d + 0.95) * 0.5 * s), Vector3(x * 1.14 + 0.08, lerpf(low + 0.28, low + roof, 0.38), (d + 0.95) * 0.5 * s), Vector3(x * 1.3 + 0.08, low + 0.4, (d + 0.9) * s), Vector3(x * 1.3 - 0.08, low + 0.4, (d + 0.9) * s), Vector3.UP, 0.1)
+		b.post(Vector3(w * 0.66 * s, low + roof, 0), 0.95, 0.42, 0.5, Vector3(0.3 * s, 0, 0))
+	b.hip_rows(dark, 11, w + 0.95, d + 0.95, w * 0.62, low + 0.28, low + roof, 0.55)
 
 
 ## Walls of a masonry gate: brick marks, a pale course, parapet with low teeth on both faces.
@@ -150,17 +144,17 @@ static func _masonry(k: MeshKit, b: Kit, half: float, h: float, z: float, holes:
 		return Color(0, 0, 0, 0))
 	for s: float in [-1.0, 1.0]:
 		for q: Array in holes:
-			b.ring(pale, q, z * s, s, 0.65)
+			b.ring(pale, q, z * s, s, 0.65 if holes.size() == 1 else 0.42)
 		b.quad(pale, Vector3(-half + 0.5, h - 1.0, z * s), Vector3(half - 0.5, h - 1.0, z * s), Vector3(half - 0.5, h - 0.65, z * s), Vector3(-half + 0.5, h - 0.65, z * s), Vector3(0, 0, s))
 		# bricks that show, kept off the arches
 		var row := 0
 		var y := 0.5
 		while y < h - 1.5:
 			var x := -half + 1.2 + 0.75 * (row % 3)
-			while x < half - 1.0:
+			while x < half - 0.9:
 				var free := true
 				for q: Array in holes:
-					if absf(x - q[0]) < q[1] + 1.25 and y < q[2] + q[3] + 0.9:
+					if absf(x - q[0]) < q[1] + 1.15 and y < q[2] + q[3] + 0.75:
 						free = false
 				if free:
 					b.plate(dark if (row + int(x * 2.0)) % 3 != 0 else pale, Vector3(x, y, z * s), 0.95, 0.34, Vector3(0, 0, s))
@@ -193,12 +187,17 @@ static func _tay_do(k: MeshKit, b: Kit) -> void:
 	k.tone = tone
 	for q: Array in [[-11.8, 2.6, 0.7], [-5.5, 3.4, 0.5], [3.6, 2.8, 0.7], [11.4, 3.6, 0.55]]:
 		b.block(Vector3(q[1], q[2], 2.2), Vector3(q[0], 8.85, -2.2), Vector2(0.9, 0.9))
+	for i in 8:   # slabs, grass in the joints
+		b.floor_patch(dark, Vector3(-12.6 + 3.6 * i, 8.87, 0.9 if i % 2 == 0 else -0.6), 0.1, 6.2)
+	b.floor_patch(dark, Vector3(0, 8.87, 0.8), 29.0, 0.1)
+	for q: Array in [[-7.0, 1.6, 1.3], [1.6, 2.9, 0.9], [9.2, 0.3, 1.5], [-12.8, 3.1, 1.0], [13.0, 2.6, 0.9]]:
+		b.floor_patch(Color("8f9a55"), Vector3(q[0], 8.87, q[1]), q[2], 0.5 * q[2], 0.05)
 	for s: float in [-1.0, 1.0]:
 		var z := 4.0 * s
 		for q: Array in holes:   # wedge-shaped stones
 			b.ring(Color("d6d0bf"), q, z, s, 0.95)
 			var a := Kit.arch(q, 0.0)
-			for i in range(1, 6):
+			for i in range(1, 7):
 				var d := (a[i] - Vector2(q[0], q[2])).normalized()
 				var n := Vector2(-d.y, d.x) * 0.06
 				var e := a[i] + d * 0.95

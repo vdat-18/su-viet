@@ -21,6 +21,8 @@ static func build(k: MeshKit, variant := 0) -> void:
 	k.tone = Kit.WOOD_DARK if t else Color("7f7036")   # braces: one on each side, going round
 	var turn := [Vector3(-1, 0, 1), Vector3(1, 0, 1), Vector3(1, 0, -1), Vector3(-1, 0, -1)]
 	for i in 4:
+		if t and i == 2:
+			continue   # nobody sees the back
 		var a: Vector3 = turn[i]
 		var c: Vector3 = turn[(i + 1) % 4]
 		k.beam(a * 1.85 + Vector3(0, 0.6, 0), c * 1.6 + Vector3(0, 4.5, 0), 0.24 if t else 0.17, 0.2)
@@ -31,14 +33,13 @@ static func build(k: MeshKit, variant := 0) -> void:
 	for s: float in [-1.0, 1.0]:
 		k.box(Vector3(3.5, 1.15, 0.16), Vector3(0, 5.8, 1.6 * s))
 		k.box(Vector3(0.16, 1.15, 3.1), Vector3(1.6 * s, 5.8, 0))
-		for i in 3:
-			b.plate(Kit.WOOD_DARK if t else Color("94863a"), Vector3(-0.9 + 0.9 * i, 5.8, 1.68 * s), 0.1, 1.1, Vector3(0, 0, s))
+		b.plate(Kit.WOOD_DARK if t else Color("94863a"), Vector3(0.0, 5.8, 1.68 * s), 0.1, 1.1, Vector3(0, 0, s))
 	if t:
 		k.tone = Kit.WOOD_DARK
 		b.gable(2.6, 2.5, 7.9, 9.2, 0.28, 0.0)
 		for s: float in [-1.0, 1.0]:
-			for i in 3:
-				b.quad(Color("94683a"), Vector3(-2.5 + 1.75 * i, 9.2, 0.05 * s), Vector3(-1.2 + 1.75 * i, 9.2, 0.05 * s), Vector3(-1.2 + 1.75 * i, 7.95, 2.45 * s), Vector3(-2.5 + 1.75 * i, 7.95, 2.45 * s), Vector3.UP, 0.05)
+			for i in 2:
+				b.quad(Color("94683a"), Vector3(-2.1 + 2.4 * i, 9.2, 0.05 * s), Vector3(-0.4 + 2.4 * i, 9.2, 0.05 * s), Vector3(-0.4 + 2.4 * i, 7.95, 2.45 * s), Vector3(-2.1 + 2.4 * i, 7.95, 2.45 * s), Vector3.UP, 0.05)
 		b.flag(Vector3(1.9, 7.6, -1.6), 4.6, Color("c98a34"), 2.3, 1.3, 0.16)
 	else:
 		k.tone = Kit.STRAW_DARK
@@ -48,7 +49,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 	k.tone = Color("94683a") if t else Color("cdb965")   # ladder
 	for x: float in [-0.45, 0.45]:
 		k.beam(Vector3(x, -0.2, 3.3), Vector3(x, 5.5, 1.9), 0.14, 0.14)
-	for i in 4:
-		var y := 0.9 + 1.15 * i
+	for i in 3:
+		var y := 1.1 + 1.5 * i
 		var z := lerpf(3.3, 1.9, (y + 0.2) / 5.7)
 		b.plate(Color("94683a") if t else Color("94863a"), Vector3(0, y, z), 1.0, 0.16, Vector3(0, 0, 1), 0.03)

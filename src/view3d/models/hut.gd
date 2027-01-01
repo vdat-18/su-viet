@@ -29,25 +29,6 @@ static func build(k: MeshKit, variant := 0) -> void:
 	b.flush()
 
 
-## Two courses of straw and a ridge tied down: what makes a roof of thatch.
-static func thatch(k: MeshKit, b: Kit, wide: float, deep: float, low: float, high: float, tone: Color, dark: Color, seams := 4) -> void:
-	k.tone = dark
-	b.gable(wide, deep, low, high - 0.35, 0.4)
-	k.tone = tone
-	b.gable(wide * 0.95, deep * 0.76, lerpf(low, high, 0.26), high + 0.1, 0.36)
-	k.tone = dark
-	k.beam(Vector3(-wide * 0.97, high + 0.15, 0), Vector3(wide * 0.97, high + 0.15, 0), 0.85, 0.36)
-	var xs := []
-	for i in seams:
-		xs.append(lerpf(-wide * 0.8, wide * 0.8, (i + 0.5) / seams) + 0.25 * (i % 2))
-	b.strips(dark, xs, deep * 0.76, lerpf(low, high, 0.26), high + 0.1, 0.16, 0.2, 0.96)
-
-
-## The gable wall that fills the triangle under a saddle roof.
-static func gables(k: MeshKit, w: float, d: float, low: float, high: float) -> void:
-	k.loft([PackedVector3Array([Vector3(-w, low, -d), Vector3(-w, low, d), Vector3(-w, high, 0)]), PackedVector3Array([Vector3(w, low, -d), Vector3(w, low, d), Vector3(w, high, 0)])])
-
-
 static func _jar(k: MeshKit, at: Vector3, s := 1.0) -> void:
 	k.tone = Color("8a4a2c")
 	k.lathe(PackedVector2Array([Vector2(0.3, 0), Vector2(0.52, 0.5), Vector2(0.28, 0.95), Vector2(0.36, 1.05)]), 6, at, Basis.from_scale(Vector3.ONE * s))
@@ -58,7 +39,7 @@ static func _clay(k: MeshKit, b: Kit) -> void:
 	b.block(Vector3(7.6, 0.65, 5.6), Vector3(0, -0.3, 0.1), Vector2(0.97, 0.96))
 	k.tone = Kit.PLASTER
 	k.box(Vector3(6.4, 2.6, 4.2), Vector3(0, 1.6, 0))
-	gables(k, 3.0, 2.1, 2.8, 5.0)
+	b.gables(3.0, 2.1, 2.8, 5.0)
 	for s: float in [-1.0, 1.0]:   # the clay is darker where the rain splashes; bamboo shows at one corner
 		b.plate(Color("c79f68"), Vector3(0, 0.62, 2.1 * s), 6.3, 0.55, Vector3(0, 0, s))
 		b.plate(Color("c79f68"), Vector3(3.2 * s, 0.62, 0), 4.1, 0.55, Vector3(s, 0, 0))
@@ -69,7 +50,7 @@ static func _clay(k: MeshKit, b: Kit) -> void:
 	k.tone = Kit.WOOD   # posts of the porch
 	for x: float in [-3.1, -1.35, 0.75, 3.1]:
 		k.beam(Vector3(x, 0.2, 2.72), Vector3(x, 2.9, 2.72), 0.22, 0.22, Vector3.FORWARD)
-	thatch(k, b, 3.95, 3.35, 2.55, 5.6, Kit.STRAW, Kit.STRAW_DARK, 5)
+	b.thatch(3.95, 3.35, 2.55, 5.6, Kit.STRAW, Kit.STRAW_DARK, 5)
 	_jar(k, Vector3(3.3, 0.3, 1.6), 1.1)
 
 
@@ -94,12 +75,22 @@ static func _dong_son(k: MeshKit, b: Kit) -> void:
 	b.gable(3.7, 2.9, 3.6, 5.9, 0.34, 0.0, 1.3, 1.1)
 	k.tone = Color("c7963f")
 	b.gable(3.5, 2.3, 4.25, 6.4, 0.34, 0.0, 1.45, 1.1)
+	# bundles of straw, following the saddle
+	for i in 7:
+		var u := -0.84 + 0.28 * i
+		var up := lerpf(0.0, 0.22, absf(u) / 0.55) if absf(u) < 0.55 else lerpf(0.22, 1.0, (absf(u) - 0.55) / 0.45)
+		for s: float in [-1.0, 1.0]:
+			var a := Vector3((3.5 + 1.1 * up) * u, 6.4 + 1.45 * up, 0.0)
+			var e := Vector3(3.5 * u, 4.25 + 0.36 * up, 2.3 * s)
+			var p := a.lerp(e, 0.16)
+			var q := a.lerp(e, 0.93 - 0.1 * (i % 2))
+			b.quad(Kit.STRAW_DARK, p - Vector3(0.09, 0, 0), p + Vector3(0.09, 0, 0), q + Vector3(0.09, 0, 0), q - Vector3(0.09, 0, 0), Vector3(0, 1, 0.5 * s), 0.07)
 	# bird heads on both ends of the ridge, looking outwards
 	for s: float in [-1.0, 1.0]:
 		k.tone = Kit.WOOD
-		k.tube(PackedVector3Array([Vector3(4.3 * s, 7.6, 0), Vector3(4.75 * s, 8.5, 0), Vector3(5.1 * s, 8.65, 0)]), 0.2, 0.17, 4)
+		k.tube(PackedVector3Array([Vector3(4.3 * s, 7.6, 0), Vector3(4.65 * s, 8.4, 0), Vector3(5.15 * s, 8.62, 0)]), 0.2, 0.3, 4)
 		k.tone = Color("e6d2a5")
-		k.beam(Vector3(5.05 * s, 8.65, 0), Vector3(5.8 * s, 8.4, 0), 0.16, 0.14)
+		k.beam(Vector3(5.1 * s, 8.6, 0), Vector3(5.85 * s, 8.3, 0), 0.2, 0.2)
 	k.tone = Color("94683a")   # ladder
 	k.beam(Vector3(0, -0.2, 4.0), Vector3(0, 2.2, 2.3), 1.3, 0.16)
 	for i in 4:
@@ -120,7 +111,7 @@ static func _oc_eo(k: MeshKit, b: Kit) -> void:
 	for x: float in [-2.6, -1.9, -1.2, -0.5, 2.3]:
 		b.plate(Color("8f6434"), Vector3(x, 3.4, 1.65), 0.14, 1.8, Vector3(0, 0, 1))
 	k.tone = Color("8a7434")   # woven screens in the gables
-	gables(k, 3.2, 2.5, 4.1, 7.2)
+	b.gables(3.2, 2.5, 4.1, 7.2)
 	k.tone = Color("7a5a32")
 	b.gable(4.0, 3.4, 3.85, 7.4, 0.45)
 	k.tone = Color("b08a50")
@@ -173,7 +164,7 @@ static func _station(k: MeshKit, b: Kit) -> void:
 	k.box(Vector3(9.0, 0.6, 5.6), Vector3(0, 0.0, 0.2))
 	k.tone = Color("a8743c")
 	k.box(Vector3(5.4, 2.7, 3.4), Vector3(-1.5, 1.6, -0.6))
-	gables(k, 3.9, 2.2, 3.0, 5.0)
+	b.gables(3.9, 2.2, 3.0, 5.0)
 	k.tone = Kit.WOOD_DARK
 	for x: float in [-4.0, -1.4, 1.2, 4.0]:
 		k.beam(Vector3(x, 0.2, 2.5), Vector3(x, 3.0, 2.5), 0.28, 0.28, Vector3.FORWARD)
@@ -183,9 +174,9 @@ static func _station(k: MeshKit, b: Kit) -> void:
 		b.plate(Color("6b4526"), Vector3(x, 1.8, 1.1), 1.0, 1.2, Vector3(0, 0, 1), 0.07)
 		for i in 2:
 			b.plate(Color("c99a5b"), Vector3(x - 0.2 + 0.4 * i, 1.8, 1.1), 0.1, 1.2, Vector3(0, 0, 1), 0.1)
-	hut_roof_dark(k, b)
+	b.thatch(4.6, 3.1, 2.85, 5.5, Color("94652f"), Color("5a3a1e"), 6)
 	k.tone = Color("c99a5b")   # a blank plaque over the door
-	k.box(Vector3(1.9, 0.6, 0.14), Vector3(-1.5, 2.95, 2.62))
+	k.box(Vector3(2.0, 0.6, 0.14), Vector3(-1.5, 2.15, 2.72))
 	k.tone = Color("b0793a")   # the bronze bell in the open bay, where the runners start
 	k.lathe(PackedVector2Array([Vector2(0.55, 0), Vector2(0.48, 0.3), Vector2(0.38, 0.85), Vector2(0.12, 1.05)]), 7, Vector3(2.6, 1.3, 1.4))
 	k.tone = Kit.WOOD_DARK
@@ -196,10 +187,6 @@ static func _station(k: MeshKit, b: Kit) -> void:
 	for i in 3:
 		k.tone = Kit.BAMBOO if i != 1 else Color("b8321f")
 		k.beam(Vector3(2.1 + 0.5 * i, 0.95, -1.25), Vector3(2.1 + 0.5 * i, 0.95, -0.45), 0.24, 0.24)
-
-
-static func hut_roof_dark(k: MeshKit, b: Kit) -> void:
-	thatch(k, b, 4.6, 3.1, 2.85, 5.5, Color("94652f"), Color("5a3a1e"), 6)
 
 
 static func _shelter(k: MeshKit, b: Kit) -> void:
@@ -219,6 +206,13 @@ static func _shelter(k: MeshKit, b: Kit) -> void:
 		for j in 6:
 			var x := lerpf(-2.8, 2.8, j / 5.0) + 0.2 * (i % 2)
 			b.quad(Color("4f6128"), Vector3(x - 0.08, y0 + 0.24, z0), Vector3(x + 0.08, y0 + 0.24, z0), Vector3(x + 0.05, y0 - 1.05, z0 - 2.1), Vector3(x - 0.1, y0 - 1.05, z0 - 2.1), Vector3.UP, 0.05)
+	b.quad(Color("93984a"), Vector3(-3.1, 4.56, 2.35), Vector3(3.1, 4.56, 2.35), Vector3(3.0, 4.35, 1.95), Vector3(-3.0, 4.35, 1.95), Vector3.UP, 0.06)
+	for i in 8:   # tips of the leaves hang over the edges of the courses
+		for j in 2:
+			var x := -3.1 + 0.8 * i
+			var y := 3.02 - 1.05 * j
+			var z := 0.4 - 1.75 * j
+			b.quad([Color("7a8a3c"), Color("93984a")][j], Vector3(x, y + 0.34, z + 0.12), Vector3(x + 0.7, y + 0.34, z + 0.12), Vector3(x + 0.45, y + 0.05, z - 0.55), Vector3(x + 0.25, y + 0.05, z - 0.55), Vector3.UP, 0.1)
 	k.tone = Kit.BAMBOO   # a sleeping platform, a basket
 	k.box(Vector3(4.6, 0.2, 1.9), Vector3(-0.4, 0.75, -0.3))
 	for x: float in [-2.4, 1.6]:
@@ -240,13 +234,13 @@ static func _canal(k: MeshKit, b: Kit) -> void:
 		b.floor_patch(Color("7d5630"), Vector3(-2.9 + 1.45 * i, 1.67, 2.75), 0.1, 2.1)
 	k.tone = Color("c08e50")
 	k.box(Vector3(6.2, 2.3, 4.2), Vector3(0, 2.8, -0.7))
-	gables(k, 2.95, 2.3, 3.8, 5.7)
+	b.gables(2.95, 2.3, 3.8, 5.7)
 	b.plate(Kit.HOLE, Vector3(0.9, 2.7, 1.4), 1.5, 2.0, Vector3(0, 0, 1), 0.07)
 	b.plate(Color("4f7f86"), Vector3(-1.7, 2.9, 1.4), 1.6, 1.2, Vector3(0, 0, 1), 0.07)   # a painted shutter
 	b.plate(Color("3a6168"), Vector3(-1.7, 2.9, 1.4), 0.12, 1.2, Vector3(0, 0, 1), 0.1)
 	for x: float in [-2.9, 2.6]:
 		b.plate(Color("94683a"), Vector3(x, 2.8, 1.4), 0.14, 2.2, Vector3(0, 0, 1))
-	thatch(k, b, 3.9, 3.3, 3.55, 6.2, Color("b98f4a"), Color("7a5a32"), 5)
+	b.thatch(3.9, 3.3, 3.55, 6.2, Color("b98f4a"), Color("7a5a32"), 5)
 	k.tone = Color("7d5630")   # two posts hold the eaves over the landing, steps down to the water
 	for x: float in [-3.3, 3.3]:
 		k.beam(Vector3(x, 1.6, 2.4), Vector3(x, 3.9, 2.4), 0.2, 0.2, Vector3.FORWARD)

@@ -51,13 +51,7 @@ static func _dinh(k: MeshKit, b: Kit) -> void:
 	b.hip(8.6, 5.3, 5.0, 3.75, 8.3, 0.4, 0.95, 0.4)
 	k.tone = tile
 	b.hip(8.25, 5.0, 5.0, 4.2, 8.6, 0.3, 1.0, 0.4)
-	for s: float in [-1.0, 1.0]:
-		for i in 11:
-			var x := lerpf(-4.7, 4.7, i / 10.0)
-			var f := 1.34
-			b.quad(dark, Vector3(x - 0.07, 8.5, 0.2 * s), Vector3(x + 0.07, 8.5, 0.2 * s), Vector3(x * f + 0.07, 5.96, 2.5 * s), Vector3(x * f - 0.07, 5.96, 2.5 * s), Vector3.UP, 0.08)
-			if absf(x) < 4.0:
-				b.quad(dark, Vector3(x * f - 0.07, 5.96, 2.5 * s), Vector3(x * f + 0.07, 5.96, 2.5 * s), Vector3(x * 1.6 + 0.07, 4.28, 4.9 * s), Vector3(x * 1.6 - 0.07, 4.28, 4.9 * s), Vector3.UP, 0.2)
+	b.hip_rows(dark, 15, 8.25, 5.0, 5.0, 4.2, 8.6, 1.0, 0.4, 0.17, 0.9)
 	k.tone = dark   # hips and ridge
 	for x: float in [-1.0, 1.0]:
 		for z: float in [-1.0, 1.0]:

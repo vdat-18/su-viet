@@ -44,7 +44,7 @@ static func _posts(k: MeshKit, b: Kit) -> void:
 static func _earth(k: MeshKit, b: Kit) -> void:
 	k.tone = Kit.EARTH
 	var from := b.mark()
-	b.bank(PackedVector2Array([Vector2(-2.65, -0.3), Vector2(2.65, -0.3), Vector2(1.9, 2.3), Vector2(1.0, 4.1), Vector2(-1.0, 4.1), Vector2(-1.9, 2.3)]), 2.0, 1.3, 0.5)
+	b.bank(PackedVector2Array([Vector2(-2.65, -0.3), Vector2(2.65, -0.3), Vector2(1.9, 2.3), Vector2(1.0, 4.1), Vector2(-1.0, 4.1), Vector2(-1.9, 2.3)]), 2.0, 1.0, 0.8)
 	b.faces(from, func(p: Vector3, n: Vector3) -> Color:
 		return Kit.GRASS if n.y > 0.6 else (Color("9aa552") if p.y > 2.6 else Color(0, 0, 0, 0)))
 	# layers of beaten earth, tufts hanging over the edge
@@ -58,7 +58,7 @@ static func _earth(k: MeshKit, b: Kit) -> void:
 static func _earth_posts(k: MeshKit, b: Kit) -> void:
 	k.tone = Kit.EARTH
 	var from := b.mark()
-	b.bank(Kit.slope(2.65, 1.05, 3.1), 2.0, 1.3, 0.5)
+	b.bank(Kit.slope(2.65, 1.05, 3.1), 2.0, 1.0, 0.8)
 	b.tops(from, Kit.GRASS)
 	for s: float in [-1.0, 1.0]:
 		b.quad(Kit.EARTH_DARK, Vector3(-2, 1.1, 2.05 * s), Vector3(2, 1.1, 2.05 * s), Vector3(2, 1.32, 1.95 * s), Vector3(-2, 1.32, 1.95 * s), Vector3(0, 0.5, s))
@@ -72,7 +72,7 @@ static func _earth_posts(k: MeshKit, b: Kit) -> void:
 static func _brick(k: MeshKit, b: Kit, tone: Color, dark: Color, pale: Color) -> void:
 	k.tone = tone
 	var from := b.mark()
-	b.bank(Kit.slope(2.3, 1.95, 4.0), 2.0, 1.0, 0.55, 1.0)
+	b.bank(Kit.slope(2.3, 1.95, 4.0), 2.0, 0.9, 0.82, 0.96)
 	b.tops(from, pale)
 	k.tone = tone   # parapet with low square teeth, on the outer side only
 	k.box(Vector3(4.7, 0.6, 0.5), Vector3(0, 4.3, -1.72))
@@ -113,7 +113,7 @@ static func _bamboo(k: MeshKit, b: Kit) -> void:
 static func _loopholes(k: MeshKit, b: Kit) -> void:
 	k.tone = Color("b5713f")
 	var from := b.mark()
-	b.bank(Kit.slope(1.2, 0.62, 3.4), 2.0, 0.7, 0.5, 1.0)
+	b.bank(Kit.slope(1.2, 0.62, 3.4), 2.0, 0.5, 0.8, 0.95)
 	b.tops(from, Color("d09a5e"))
 	k.tone = Color("9a5c33")   # the steps inside, where a man stands to shoot
 	b.block(Vector3(4.3, 1.35, 1.5), Vector3(0, -0.3, 1.3))
