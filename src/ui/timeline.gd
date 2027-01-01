@@ -5,6 +5,7 @@ const THUMBS := preload("res://src/ui/thumbs.gd")
 const LEARN := preload("res://src/core/learn.gd")
 const WORDS := preload("res://src/core/brief_words.gd")
 
+const IN_3D: Array[String] = ["ep11_bachdang938"]   # battles with a 3D picture (src/view3d); the usual one stays 2D
 var args: Dictionary = {}
 var _detail: PanelContainer
 var _top: ScrollContainer   # toolbar and cards
@@ -561,6 +562,10 @@ func _select(ep: Dictionary) -> void:
 			btns.add_child(hear)
 		btns.add_child(more)
 		btns.add_child(UI.quiet(UI.button(Loc.t("btn_watch"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "watch"}), Vector2(150, 56))))
+		if str(ep["id"]) in IN_3D:
+			var deep := _try_3d(ep)   # on the picture: a fifth button in the row would push the words away
+			pic.add_child(deep)
+			deep.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 8)
 	else:
 		var why := HBoxContainer.new()
 		why.add_theme_constant_override("separation", 10)
@@ -572,9 +577,17 @@ func _select(ep: Dictionary) -> void:
 		hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		why.add_child(hint)
 		why.add_child(more)
+		if str(ep["id"]) in IN_3D:   # a trial anyone may look at, before the battles leading up to it
+			why.add_child(_try_3d(ep))
 		side.add_child(UI.well(why))
 	if not first:
 		UI.enter(hb, "fade")
+
+
+func _try_3d(ep: Dictionary) -> Button:
+	var b: Button = UI.button(Loc.t("v3_try"), func(): Fx.goto("run", {"episode": ep["id"], "view": "3d"}), Vector2(150, 56))
+	b.name = "Try3D"
+	return b
 
 
 ## The sentence gives way to the whole text; a second press folds it again.

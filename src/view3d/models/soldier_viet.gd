@@ -8,6 +8,6 @@ const VARIANTS := 3                    # 0 rower (empty hands), 1 spear, 2 bow
 
 
 static func build(k: MeshKit, variant := 0) -> void:
-	Figure.person(k, {"coat": Color("9a5f2c"), "belt": Color("b8321f"), "legs": Color("5a3d22"),
+	Figure.person(k, {"coat": Color("9a5f2c"), "belt": Color("2b3a67"), "legs": Color("5a3d22"),
 		"hat": Color("3b2416") if variant != 1 else Color("d8b56a"), "hat_kind": "scarf" if variant != 1 else "cone",
 		"held": ["none", "spear", "bow"][variant]})

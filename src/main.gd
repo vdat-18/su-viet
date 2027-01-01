@@ -345,6 +345,10 @@ func _args_from_cmdline() -> Dictionary:
 			out[a.substr(2).get_slice("=", 0)] = a.get_slice("=", 1)
 		elif a == "--bot":  # dev: the test bot plays (web too)
 			out["bot"] = true
+		elif a == "--boss":  # dev: only the commander and his guard
+			out["boss_only"] = true
+		elif a.begins_with("--stage="):  # dev: src/view3d/dev_stage.gd
+			out["stage"] = a.substr(8)
 		elif a == "--nobrief":  # dev: skip the briefing screen
 			out["no_brief"] = true
 		elif a.begins_with("--scrolls="):  # dev: preview the results screen with collected records

@@ -1,7 +1,7 @@
 // Hidden Chrome for tools/shot3d.sh:  node tools/shot3d.mjs URL OUTPREFIX WxH "steps"   (a height under 500 = a phone with touch)
 // Steps, separated by spaces:
 //   l            wait until the game is on the screen          w2000        wait 2000 ms
-//   s:name       screenshot OUTPREFIX_name.png                 f:5000       frame rate over 5000 ms (median, p95, worst)
+//   s:name       screenshot OUTPREFIX_name.png                 f:5000       frame rate, script time, draw calls over 5000 ms
 //   c640,500     click or tap                                  m640,300     move the mouse
 //   b1 / b0      left button down / up                         k:Enter      press a key
 //   h:d  u:d     hold a key down / let it go                   e:EXPR       evaluate in the page and print (no spaces)
@@ -32,14 +32,18 @@ try {
 	await send('Page.enable'); await send('Runtime.enable');
 	await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: phone });
 	if (phone) await send('Emulation.setTouchEmulationEnabled', { enabled: true });
+	// what one frame costs: time inside the page's frame callback and the number of draw calls
+	await send('Page.addScriptToEvaluateOnNewDocument', { source: `(()=>{window.__js=[];window.__dr=[];let d=0;const r=window.requestAnimationFrame.bind(window);
+window.requestAnimationFrame=f=>r(t=>{const a=performance.now();const was=d;f(t);if(d>was){window.__js.push(performance.now()-a);window.__dr.push(d-was)}});
+for(const n of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced']){const o=WebGL2RenderingContext.prototype[n];WebGL2RenderingContext.prototype[n]=function(...a){d++;return o.apply(this,a)}}})()` });
 	await send('Page.navigate', { url: URL_ });
 	for (const t of STEPS.split(' ').filter(Boolean)) {
 		const v = t.slice(1), a = v.replace(/^:/, '');
 		switch (t[0]) {
 			case 'w': await sleep(+v); break;
-			case 'l': for (let i = 0; i < 240; i++) { await sleep(250); if (await ev(`(()=>{const e=document.getElementById('status');return !!document.querySelector('canvas')&&(!e||getComputedStyle(e).display==='none'||getComputedStyle(e).visibility==='hidden')})()`)) { console.log('loaded after', i / 4, 's'); break; } } break;
+			case 'l': for (let i = 0; i < 240; i++) { await sleep(250); if (await ev(`(()=>{const e=document.getElementById('status');return (window.__dr||[]).length>5&&(!e||getComputedStyle(e).display==='none'||getComputedStyle(e).visibility==='hidden')})()`)) { console.log('loaded after', i / 4, 's'); break; } } break;
 			case 's': { const { data } = await send('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(`${OUT}_${a}.png`, Buffer.from(data, 'base64')); console.log('shot', `${OUT}_${a}.png`); break; }
-			case 'f': console.log('fps', a, 'ms:', await ev(`new Promise(r=>{const g=[];let p=performance.now();const t0=p;(function n(){requestAnimationFrame(t=>{g.push(t-p);p=t;if(t-t0<${+a})n();else{g.shift();const s=[...g].sort((x,y)=>x-y);r('frames '+g.length+'  median '+s[s.length>>1].toFixed(1)+' ms  p95 '+s[Math.floor(s.length*.95)].toFixed(1)+'  worst '+s[s.length-1].toFixed(1)+'  mean fps '+(1000*g.length/g.reduce((x,y)=>x+y,0)).toFixed(1))}})})()})`)); break;
+			case 'f': console.log('fps', a, 'ms:', await ev(`new Promise(r=>{window.__js=[];window.__dr=[];const g=[];let p=performance.now();const t0=p;(function n(){requestAnimationFrame(t=>{g.push(t-p);p=t;if(t-t0<${+a})n();else{g.shift();const s=[...g].sort((x,y)=>x-y);r('frames '+g.length+'  median '+s[s.length>>1].toFixed(1)+' ms  p95 '+s[Math.floor(s.length*.95)].toFixed(1)+'  worst '+s[s.length-1].toFixed(1)+'  mean fps '+(1000*g.length/g.reduce((x,y)=>x+y,0)).toFixed(1)+((j,q)=>'  | script median '+j[j.length>>1].toFixed(1)+' ms p95 '+j[Math.floor(j.length*.95)].toFixed(1)+', draws '+q[q.length>>1])(window.__js.sort((x,y)=>x-y),window.__dr.sort((x,y)=>x-y)))}})})()})`)); break;
 			case 'm': [mx, my] = v.split(',').map(Number); await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: mx, y: my, button: 'none' }); break;
 			case 'b': await send('Input.dispatchMouseEvent', { type: v === '1' ? 'mousePressed' : 'mouseReleased', x: mx, y: my, button: 'left', clickCount: 1 }); break;
 			case 'c': {

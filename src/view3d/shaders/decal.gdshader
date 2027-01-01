@@ -9,5 +9,5 @@ void fragment() {
 		discard;
 	}
 	ALBEDO = pow(clamp(c.rgb / c.a, 0.0, 1.0), vec3(2.2));   // a transparent viewport holds colour times alpha
-	ALPHA = c.a;
+	ALPHA = min(c.a * 1.35, 1.0);   // the water is livelier than the painted one: the warnings a little stronger
 }

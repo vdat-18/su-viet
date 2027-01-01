@@ -20,7 +20,7 @@ func _initialize() -> void:
 	var save: Node = root.get_node("Save")
 	var before := JSON.stringify(save.d)
 	for t: Callable in [test_round_trip, test_camera_agrees, test_heading, test_models, test_mesh_faces_out, test_off, test_opens, test_banks,
-			test_aim, test_camera_keeps_map, test_unit_falls, test_land_battle, test_closes, test_same_battle, test_entries]:
+			test_aim, test_camera_keeps_map, test_unit_falls, test_land_battle, test_closes, test_same_battle, test_card, test_entries]:
 		var errs: Array = []
 		await t.call(errs)
 		for m in errs:
@@ -319,6 +319,10 @@ func test_same_battle(errs: Array) -> void:
 
 
 func _record(view: String) -> Array:
+	# a sound that starts draws from the same luck, and whether it starts hangs on the clock on the wall: no sounds here
+	var sfx: Node = root.get_node("Sfx")
+	var pool: Array = sfx._pool.duplicate()
+	sfx._pool.clear()
 	seed(938)
 	var r := await _make_run(EP11, view, {"bot": true, "difficulty": "normal"})
 	r.layer_units.process_mode = Node.PROCESS_MODE_DISABLED
@@ -328,7 +332,8 @@ func _record(view: String) -> Array:
 	var out := []
 	var dt := 1.0 / 30.0
 	for i in 900:
-		seed(938 + i)   # sounds draw from the same luck and are held back by the clock on the wall: start each step anew
+		seed(938 + i)
+		r.terrain.flows.clear()   # a path is kept 1.5 s by the clock on the wall, so two runs of one battle, 2D too, may part
 		r._process(dt)
 		if r.state != "play":
 			break
@@ -348,7 +353,38 @@ func _record(view: String) -> Array:
 				line += " %s%s/%.1f" % [e.kind[0], e.position.snapped(Vector2(0.1, 0.1)), e.hp]
 			out.append(line)
 	await _free(r)
+	sfx._pool.assign(pool)
 	return out
+
+
+## The trial button stands on the card of 938, locked or not, in both languages, and on no other card.
+func test_card(errs: Array) -> void:
+	var save: Node = root.get_node("Save")
+	var data: Node = root.get_node("Data")
+	var loc: Node = root.get_node("Loc")
+	var lang: String = loc.lang
+	for l: String in ["vi", "en"]:
+		loc.lang = l
+		for open_ in [false, true]:
+			save.set_v("unlock_all", open_)
+			var t: Control = load("res://src/ui/timeline.gd").new()
+			t.size = SIZE
+			root.add_child(t)
+			for i in 3:
+				await process_frame
+			for ep: Dictionary in data.episodes:
+				if str(ep["id"]) in [EP11, str(data.episodes[0]["id"])]:
+					t._select(ep)
+					for i in 3:
+						await process_frame
+					var b := t.find_child("Try3D", true, false) as Button
+					if (b != null) != (str(ep["id"]) == EP11):
+						errs.append("%s, unlocked %s: button %s" % [ep["id"], open_, b])
+					elif b != null and not Rect2(Vector2.ZERO, SIZE).encloses(b.get_global_rect()):
+						errs.append("%s, unlocked %s: button at %s" % [l, open_, b.get_global_rect()])
+			t.queue_free()
+			await process_frame
+	loc.lang = lang
 
 
 func test_entries(errs: Array) -> void:

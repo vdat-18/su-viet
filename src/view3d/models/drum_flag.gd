@@ -3,7 +3,7 @@ extends RefCounted
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const SIZE := Vector3(2.0, 2.4, 1.6)         # variant 0; the banner is 1.9 x 6.2 x 0.4
 const TRIS := 500
-const VARIANTS := 3   # 0 = drum, 1 = Southern Han banner (indigo), 2 = Ngô Quyền's banner (red and gold)
+const VARIANTS := 3   # 0 = drum, 1 = Southern Han banner (dark red and gold), 2 = Ngô Quyền's banner (indigo and gold)
 
 
 static func build(k: MeshKit, variant := 0) -> void:
@@ -23,7 +23,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 	k.tone = Color("d9a12b")
 	k.ball(0.16, Vector3(0, 6.25, 0), 5, 3, 1.4)
 	k.part(MeshKit.P_FLAG)
-	k.tone = Color("2b3a67") if variant == 1 else Color("b8321f")
+	k.tone = Color("a3281a") if variant == 1 else Color("2b3a67")
 	k.cloth(Vector3(0.05, 6.0, 0), Vector3(1.8, 0, 0), Vector3(0, -2.5, 0), 3, 2)
 	k.line = 0.0
 	k.tone = Color("d9a12b")

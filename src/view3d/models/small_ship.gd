@@ -12,7 +12,7 @@ const CREW := 1.45
 static func build(k: MeshKit, variant := 0) -> void:
 	k.tone = Color("5d4031")
 	k.hull([[-3.8, 0.55, 1.15, 0.4, 0.45], [-2.6, 1.0, 0.9, 0.6, -0.2], [0.0, 1.2, 0.8, 0.8, -0.45], [2.6, 1.1, 0.95, 0.7, -0.2], [3.7, 0.75, 1.25, 0.5, 0.4]], 0.35)
-	k.tone = Color("35477f") if variant == 0 else Color("8a7a3a")
+	k.tone = Color("8e1f17") if variant == 0 else Color("a8761a")
 	for s: float in [-1.0, 1.0]:
 		k.beam(Vector3(1.12 * s, 0.98, -2.3), Vector3(1.24 * s, 0.94, 2.4), 0.14, 0.34)
 	k.tone = Color("b8321f")
@@ -20,7 +20,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 	k.tone = Color("6b4426")
 	k.cylinder(0.08, 3.4, Vector3(0, 0.4, 2.9), 5, 0.05)
 	k.part(MeshKit.P_FLAG)
-	k.tone = Color("2b3a67") if variant == 0 else Color("d9a12b")
+	k.tone = Color("b8321f") if variant == 0 else Color("d9a12b")
 	k.cloth(Vector3(0, 3.75, 2.95), Vector3(0, -0.1, 1.5), Vector3(0, -0.8, 0), 3, 1)
 	k.part(MeshKit.P_BODY)
 	for i in 2:

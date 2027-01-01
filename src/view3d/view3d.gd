@@ -26,6 +26,8 @@ const HERO_SIZE := 1.75     # on his boat
 const SINK := 2.2           # seconds a beaten ship takes to go down
 const SIGHT := 3.2e6        # most 3D pixels drawn (edges are drawn twice as fine on top): beyond it the picture is scaled up
 const SIGHT_LOW := 0.9e6
+const SHADOW_WATER := Color(0.07, 0.16, 0.2, 0.38)
+const SHADOW_LAND := Color(0.23, 0.14, 0.09, 0.28)
 const HEADS := {"light": 4.4, "archer": 4.4, "heavy": 6.6, "boss": 9.0, "player": 4.8}   # metres to the health bar
 
 
@@ -41,6 +43,10 @@ class Actor:
 	var wake_t := 0.0
 	var seen := 0          # the frame it was last there
 	var tip := 0.0         # 0..1, how far it hangs on a stake
+	var body: Batch        # where it is drawn
+	var size := 1.0
+	var wide := 1.0        # half sizes of its shadow, metres
+	var long := 1.0
 
 
 var run
@@ -310,13 +316,24 @@ func _actor(u: Unit) -> Actor:
 		a.yaw = Coords.yaw(u.heading)
 		a.hp = u.hp
 		actors[u.get_instance_id()] = a
+		var hero := u.kind in ["player", "player2"]
+		if run.land:
+			a.body = _batch(_figure_key(u, hero))
+			a.size = u.tex_h * PEOPLE
+			a.wide = a.size * 0.55
+			a.long = a.wide
+		else:
+			a.body = _batch(_ship_key(u, hero))
+			a.size = u.tex_h * Coords.M / BigShip.SIZE_FLAG.z if u.is_boss else 1.0
+			a.wide = u.radius * Coords.M * 0.8
+			a.long = u.tex_h * Coords.M * 0.55
 	return a
 
 
 func _draw_unit(u: Unit, delta: float) -> void:
 	var a := _actor(u)
 	a.seen = _frame
-	var hero := u.kind in ["player", "player2"]
+	var hero := u.kind == "player" or u.kind == "player2"
 	var pace := u.vel.length()
 	var heading := u.heading
 	if hero and not run.land:   # his boat goes where he steers, he looks where he strikes
@@ -357,10 +374,9 @@ func _draw_unit(u: Unit, delta: float) -> void:
 
 
 func _land_unit(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool) -> void:
-	var s := u.tex_h * PEOPLE
-	var x := Transform3D(Basis(Vector3.UP, a.yaw).scaled(Vector3.ONE * s), Coords.to3(u.position, 0.0))
-	_batch(_figure_key(u, hero)).add(x, tone, custom)
-	_flat(u.position, s * 0.55, s * 0.55, 0.0, Color(UI.INK, 0.28), 0.0, 0.0)
+	var body := _batch(_figure_key(u, true)) if hero else a.body   # the hero may change his weapon
+	body.add(Transform3D(Basis(Vector3.UP, a.yaw).scaled(Vector3.ONE * a.size), Coords.to3(u.position, 0.0)), tone, custom)
+	_flat(u.position, a.wide, a.long, 0.0, SHADOW_LAND, 0.0, 0.0)
 
 
 func _figure_key(u: Unit, hero: bool) -> String:
@@ -399,13 +415,12 @@ func _boat(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: floa
 		roll += (0.16 + (0.0 if _calm else 0.05 * sin(t * 9.0))) * a.tip * (1.0 if a.seed > 0.5 else -1.0)
 	elif u.lunge_t > 0.0 or (hero and run.dash_t > 0.0):
 		pitch += 0.12
-	var size := u.tex_h * Coords.M / BigShip.SIZE_FLAG.z if u.is_boss else 1.0
-	var x := Transform3D(Basis(Vector3.UP, a.yaw) * Basis(Vector3.RIGHT, pitch) * Basis(Vector3.BACK, roll) * Basis.from_scale(Vector3.ONE * size), Coords.to3(u.position, y))
-	var key := _ship_key(u, hero)
-	_batch(key).add(x, tone, custom)
-	var wide := u.radius * Coords.M * 0.8
-	var long := u.tex_h * Coords.M * 0.55
-	_flat(u.position, wide, long, a.yaw, Color(0.07, 0.16, 0.2, 0.38), 0.0, 0.0)
+	var turned := Basis.from_euler(Vector3(pitch, a.yaw, roll))   # turn, then pitch, then roll
+	if a.size != 1.0:
+		turned = turned.scaled(Vector3.ONE * a.size)
+	var x := Transform3D(turned, Vector3(u.position.x * Coords.M, y, u.position.y * Coords.M))
+	a.body.add(x, tone, custom)
+	_flat(u.position, a.wide, a.long, a.yaw, SHADOW_WATER, 0.0, 0.0)
 	if hero:
 		var who := "hero/%d" % ["cung", "giao", "cheo"].find(run.weapon)
 		var b := x * LightBoat.HERO_AT
@@ -426,12 +441,14 @@ func _boat(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: floa
 	a.wake_t -= delta
 	if pace > 45.0 and a.wake_t <= 0.0 and a.tip <= 0.0:
 		a.wake_t = 0.24 if not low else 0.48
-		fx.wake(u.position - u.vel.normalized() * u.tex_h * 0.12, u.vel.angle(), wide * 1.5, clampf(pace / 200.0, 0.35, 1.0))
+		fx.wake(u.position - u.vel.normalized() * u.tex_h * 0.12, u.vel.angle(), a.wide * 1.5, clampf(pace / 200.0, 0.35, 1.0))
 
 
 ## A mark flat on the water: half sizes in metres, `shape` and `inner` as in flat.gdshader.
 func _flat(p: Vector2, wide: float, long: float, yaw: float, tone: Color, shape: float, inner: float) -> void:
-	fx.flats.add(Transform3D(Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3(wide, 1.0, long)), Coords.to3(p, level + 0.03)), tone, Color(shape, inner, 0, 0))
+	var c := cos(yaw)
+	var s := sin(yaw)
+	fx.flats.add(Transform3D(Vector3(c * wide, 0.0, -s * wide), Vector3.UP, Vector3(s * long, 0.0, c * long), Vector3(p.x * Coords.M, level + 0.03, p.y * Coords.M)), tone, Color(shape, inner, 0.0, 0.0))
 
 
 # ---------------------------------------------------------------- the fallen

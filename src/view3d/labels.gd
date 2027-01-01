@@ -57,6 +57,7 @@ func _paint() -> void:
 		run.coop.draw_tag(pen)
 	_at(Vector2.ZERO)
 	_arrows(screen)
+	_mark_hero()
 	if run.entry_mark_t > 0.0:
 		for at: Vector2 in run.entry_marks:
 			run._draw_entry_mark(pen, screen, view.to_screen(at, 1.0))
@@ -86,6 +87,22 @@ func _bar(u: Unit) -> void:
 	for q: Array in u._bar_parts():
 		DrawKit.rect_q(pen, q[0], q[1])
 	_at(Vector2.ZERO)
+
+
+## A gold point over the hero while a hull in front of him may hide him.
+func _mark_hero() -> void:
+	var p: Unit = run.player
+	if not is_instance_valid(p):
+		return
+	for e: Unit in run.enemies:
+		if not is_instance_valid(e):
+			continue
+		var d := e.position - p.position
+		if d.y > -20.0 and d.y < 60.0 + e.radius * 2.2 and absf(d.x) < p.radius + e.radius * 1.8:
+			var at: Vector2 = view.head(p) + Vector2(0, -12)
+			DrawKit.tri_q(pen, at + Vector2(-18, -22), at + Vector2(18, -22), at + Vector2(0, 8), UI.INK)
+			DrawKit.tri_q(pen, at + Vector2(-12, -18), at + Vector2(12, -18), at + Vector2(0, 2), UI.GOLD)
+			return
 
 
 ## An arrow at the rim for every enemy you cannot see.

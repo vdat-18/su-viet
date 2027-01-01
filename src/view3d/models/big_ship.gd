@@ -21,13 +21,13 @@ static func build(k: MeshKit, variant := 0) -> void:
 	k.xf = was * s
 	k.tone = Color("6b2a1c") if f else Color("5a3a2a")
 	k.hull([[-7.7, 1.0, 3.0, 0.5, 1.3], [-6.0, 1.9, 2.3, 1.0, -0.2], [-2.0, 2.5, 1.9, 1.7, -0.9], [3.0, 2.5, 2.0, 1.7, -0.9], [6.4, 2.2, 2.6, 1.3, -0.3], [7.7, 1.8, 3.3, 1.0, 0.9]], 0.55)
-	k.tone = Color("d9a12b") if f else Color("35477f")
+	k.tone = Color("d9a12b") if f else Color("8e1f17")
 	for side: float in [-1.0, 1.0]:
 		k.beam(Vector3(2.35 * side, 2.15, -3.6), Vector3(2.55 * side, 2.15, 4.8), 0.2, 0.5)
-		k.tone = Color("b8321f")
+		k.tone = Color("b8321f") if f else Color("d9a12b")
 		for i in 5:
 			k.box(Vector3(0.14, 0.8, 0.7), Vector3(2.62 * side, 2.35, -2.8 + 1.7 * i), 0.05)
-		k.tone = Color("d9a12b") if f else Color("35477f")
+		k.tone = Color("d9a12b") if f else Color("8e1f17")
 	k.tone = Color("b8321f")
 	k.box(Vector3(2.0, 0.9, 0.3), Vector3(0, 2.7, -7.6), 0.1)
 	k.tone = Color("8a5a2e")   # cabin

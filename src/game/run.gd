@@ -716,6 +716,8 @@ func _build() -> void:
 	Music.play(Music.mood_for_episode(str(ep.get("id", ""))))
 	if mode.has("boss"):
 		Music.prewarm(["boss"])   # win and lose wait for the first panel (_open_quiz, _open_upgrades)
+	if args.has("stage"):
+		_attach("res://src/view3d/dev_stage.gd")
 	_plan_warm()
 	state = "intro"
 	_adapt_setup()
