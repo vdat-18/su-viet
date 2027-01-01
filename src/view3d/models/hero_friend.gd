@@ -80,7 +80,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 		9:   # the engineer of the guns; he shelters his friends behind a shield
 			_person(k, {"coat": Color("35707a"), "hem": 0.34, "trim": Color("f0dfb4"), "shoes": DARK, "pads": LEATHER})
 			Own.collar(k, Color("f0dfb4"), 0.01)
-			Own.turban(k, DARK, DARK)
+			_folds(k)
 			Own.beard(k, INK, 0.12)
 			Own.round_shield(k, Color("c9573a"), GOLD, 0.52)
 		10:  # brown cloth of the hills, green cape, the sword with the golden hilt
@@ -95,9 +95,9 @@ static func build(k: MeshKit, variant := 0) -> void:
 			k.tone = GOLD
 			k.box(Vector3(0.16, 0.15, 0.06), Vector3(0, 1.87, -0.34))
 		12:  # a mandarin of fifty-eight: long dark coat, black turban, white beard
-			_person(k, {"coat": Color("31486e"), "hem": 0.24, "trim": Color("c8a24a"), "belt": Color("31486e"), "shoes": DARK, "legs": WHITE})
+			_person(k, {"coat": Color("31486e"), "hem": 0.24, "trim": Color("c8a24a"), "belt": GOLD, "shoes": DARK, "legs": Color("31486e")})
 			Own.collar(k, WHITE, 0.01)
-			Own.turban(k, DARK, DARK)
+			_folds(k)
 			Own.beard(k, WHITE, 0.28)
 	k.part(MeshKit.P_BODY)
 
@@ -157,6 +157,15 @@ static func _banner(k: MeshKit) -> void:
 	k.loft(ribs)
 	k.tone = GOLD
 	k.lathe(PackedVector2Array([Vector2(0.03, 1.86), Vector2(0.11, 2.0), Vector2(0.01, 2.3)]), 4, h)
+
+
+## A black turban wound in many turns, one of them catching the light.
+static func _folds(k: MeshKit) -> void:
+	Own.turban(k, DARK, DARK)
+	k.line = 0.0
+	k.tone = Color("57504c")
+	k.lathe(PackedVector2Array([Vector2(0.365, 1.9), Vector2(0.325, 1.97)]), 8)
+	k.line = 1.0
 
 
 ## Black hair loose down her back, over the cape.

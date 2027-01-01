@@ -104,7 +104,7 @@ static func _child(k: MeshKit) -> void:
 
 ## Blue scholar's coat, black scarf, his books under the arm.
 static func _student(k: MeshKit) -> void:
-	Troop.legs(k, STRAW, STRAW, Color("3b2416"))
+	Troop.legs(k, Color("3f6494"), STRAW, Color("3b2416"))
 	Own.jacket(k, Color("4a74a8"), STRAW, Color("2b3a67"), 0.34)
 	Troop.arms(k, Color("4a74a8"), Color("4a74a8"), FAIR)
 	Troop.head(k, FAIR)
