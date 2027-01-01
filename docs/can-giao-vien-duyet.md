@@ -610,7 +610,7 @@ Cả 38 trận nay xem được ở dạng 3D. Người, áo, mũ, thuyền, nh�
 | ☐ | ep13, ep15 | Áo giáp, màu áo lính Tống | Phỏng đoán theo tranh và sách đời Tống, không có hình của đúng đạo quân này | Màu áo có chấp nhận được không? |
 | ☐ | ep14 | Cọc đo, dây đo đất, hòm sách ở Đại La; không vẽ vua | Đồ đo đạc là do game nghĩ ra; chỉ việc dời đô và gạch xám Đại La là có cơ sở | Cách kể "đo đất dựng thành" có ổn không? |
 | ☐ | ep16 | Kho thóc là nhà sàn | Chưa thấy khảo cổ kho lương thời Trần; vẽ theo kho thóc dân gian | Có hợp không? |
-| ☐ | ep17 | Cọc phủ cỏ, không vẽ bịt sắt; thuyền Nguyên vào từ phía sông; Ô Mã Nhi bị bắt sống | Toàn thư chép cọc phủ cỏ và bắt Ô Mã Nhi. Đầu cọc có bịt sắt hay không thì chưa rõ | Ô Mã Nhi đội mũ có hai chùm lông trắng dài: có giống mũ sừng, biếm họa không? |
+| ☐ | ep17 | Cọc phủ cỏ, không vẽ bịt sắt; thuyền Nguyên vào từ phía sông; Ô Mã Nhi bị bắt sống | Toàn thư chép cọc phủ cỏ và bắt Ô Mã Nhi. Đầu cọc có bịt sắt hay không thì chưa rõ | Ô Mã Nhi đội mũ sắt nhọn có túm tua đỏ nhỏ, mặc giáp vảy (phỏng đoán): có hợp không? |
 | ☐ | ep17b | Thành có tường đá và cổng đá trong trận chống quân Minh | Game ghép hai nơi: tường đá Tây Đô (Thanh Hóa) và trận Đa Bang bên sông Hồng. Minh thực lục tả Đa Bang là lũy đất cao, hào cắm chông. Đã thêm câu nói rõ trong phần ghi chú | Ghi chú đủ chưa, hay nên vẽ hẳn lũy đất? |
 | ☐ | ep18 | Không vẽ voi; có bãi lầy ở Chi Lăng | Toàn thư chép quân ta phục ở Chi Lăng với năm con voi; đoạn ấy không nói tới đầm lầy | Có nên thêm voi, và có giữ bãi lầy không? |
 | ☐ | ep19 | Bia tiến sĩ đặt gần cổng thành; lính đội nón sơn đỏ | Bia thật đặt ở Văn Miếu, game kéo lại gần cho vừa sân | Có cần ghi chú? |
