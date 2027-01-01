@@ -7,7 +7,7 @@ extends RefCounted
 const Kit := preload("res://src/view3d/rules_kit.gd")
 const Coords := preload("res://src/view3d/coords.gd")
 const Shells := preload("res://src/view3d/shells.gd")
-const FLEET := [["steam_ship/0", -20.0, 1.0, 1.72], ["steam_ship/0", -78.0, 1.0, -1.45], ["steam_ship/0", -40.0, 1.0, 1.5], ["steam_ship/0", -96.0, 1.0, 1.66]]   # model, row in battle pixels, size, turn
+const FLEET := [["steam_ship/0", 18.0, 1.0, 1.72], ["steam_ship/0", -26.0, 1.0, -1.45], ["steam_ship/0", 6.0, 1.0, 1.5], ["steam_ship/0", -44.0, 1.0, 1.66]]   # model, row in battle pixels, size, turn
 
 var shells := Shells.new()
 var _puff := {}              # ship -> seconds since its broadside
@@ -15,7 +15,7 @@ var _was := {}
 
 
 func cast(_run) -> Array:
-	return ["steam_ship/0", Shells.SHELL]
+	return ["steam_ship/0", Shells.SHELL, "soldier_dai/11", "soldier_dai/12"]
 
 
 func step(v, run, delta: float, calm: bool) -> void:
@@ -43,6 +43,10 @@ func step(v, run, delta: float, calm: bool) -> void:
 		if fmod(run.time_total + i * 0.55, 1.1) < delta:   # steam is up: a thread of smoke from the funnel
 			v.smoke(p + Vector2(4, 0), 0.9, 9.5)
 	_was = r.flash.duplicate()
+	for i in 24:       # those who hold the shore, behind their earthworks: out of the fight, so that one sees what it is for
+		var x: float = [0.10, 0.34, 0.58, 0.82][i % 4] * run.WW + ((i / 4) - 2.5) * 27.0
+		var t: float = 0.0 if calm else run.time_total * 0.5 + i * 0.37
+		v.put("soldier_dai/11" if i % 3 else "soldier_dai/12", Vector2(x, 706.0 + 6.0 * (i % 3)), 0.12 * sin(i * 2.0), 2.3, Color.WHITE, Color(fposmod(t, 1.0), 0.0, 0.0, fposmod(i * 0.37, 1.0)))
 	shells.step(v, r, 1.6, true)
 
 

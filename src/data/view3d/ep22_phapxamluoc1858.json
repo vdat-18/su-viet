@@ -4,27 +4,12 @@
  "cast": {
   "light": "sampan/4",
   "archer": "sampan/4",
-  "heavy": {
-   "m": "steam_ship/0",
-   "size": 0.72
-  },
+  "heavy": {"m": "steam_ship/0", "size": 0.72},
   "boss": "steam_ship/1",
-  "hero": {
-   "m": "hero_young",
-   "boat": "sampan/1"
-  },
-  "ally:spear": {
-   "m": "soldier_dai/11",
-   "boat": "sampan/1"
-  },
-  "ally:archer": {
-   "m": "soldier_dai/12",
-   "boat": "sampan/1"
-  },
-  "hero_ally": {
-   "m": "hero_friend/12",
-   "boat": "sampan/1"
-  },
+  "hero": {"m": "hero_young", "boat": "sampan/1"},
+  "ally:spear": {"m": "soldier_dai/11", "boat": "sampan/1"},
+  "ally:archer": {"m": "soldier_dai/12", "boat": "sampan/1"},
+  "hero_ally": {"m": "hero_friend/12", "boat": "sampan/1"},
   "folk": "people_new/0"
  },
  "end": "flee",
@@ -36,56 +21,66 @@
   "day": "#fff8e6",
   "mist": "#dce8ea"
  },
- "water": {
-  "tone": "#2f86a0",
-  "deep": "#1f5f80",
-  "sea": "none",
-  "open": "north"
- },
+ "water": {"tone": "#2f86a0", "deep": "#1f5f80", "sea": "none", "open": "north"},
  "props": [
-  {
-   "m": "headland/0",
-   "at": [
-    0.3,
-    -0.62
-   ],
-   "s": 1.25,
-   "haze": 0.35
-  },
-  {
-   "m": "headland/1",
-   "at": [
-    0.62,
-    -0.5
-   ],
-   "s": 1.2,
-   "turn": 8,
-   "haze": 0.28
-  },
-  {
-   "m": "headland/0",
-   "at": [
-    0.98,
-    -0.85
-   ],
-   "s": 1.3,
-   "turn": 180,
-   "haze": 0.5
-  }
+  {"m": "headland/0", "at": [0.3, -0.4], "s": 1.0, "haze": 0.22},
+  {"m": "headland/1", "at": [0.6, -0.3], "s": 1.15, "turn": 6, "haze": 0.12},
+  {"m": "headland/0", "at": [0.95, -0.55], "s": 1.1, "turn": 180, "haze": 0.4},
+  {"m": "wall/1", "tall": 0.42, "at": [0.0732, 0.95], "turn": 0},
+  {"m": "wall/1", "tall": 0.42, "at": [0.0911, 0.95], "turn": 0},
+  {"m": "wall/1", "tall": 0.42, "at": [0.1089, 0.95], "turn": 0},
+  {"m": "wall/1", "tall": 0.42, "at": [0.1268, 0.95], "turn": 0},
+  {"m": "gun/2", "at": [0.0821, 0.9306]},
+  {"m": "gun/2", "at": [0.1179, 0.9306]},
+  {"m": "goods/1", "at": [0.1446, 0.9722], "turn": 30},
+  {"m": "wall/1", "tall": 0.42, "at": [0.3132, 0.95], "turn": 0},
+  {"m": "wall/1", "tall": 0.42, "at": [0.3311, 0.95], "turn": 0},
+  {"m": "wall/1", "tall": 0.42, "at": [0.3489, 0.95], "turn": 0},
+  {"m": "wall/1", "tall": 0.42, "at": [0.3668, 0.95], "turn": 0},
+  {"m": "gun/2", "at": [0.3221, 0.9306]},
+  {"m": "gun/2", "at": [0.3579, 0.9306]},
+  {"m": "goods/1", "at": [0.3846, 0.9722], "turn": 30},
+  {"m": "wall/1", "tall": 0.42, "at": [0.5532, 0.95], "turn": 0},
+  {"m": "wall/1", "tall": 0.42, "at": [0.5711, 0.95], "turn": 0},
+  {"m": "wall/1", "tall": 0.42, "at": [0.5889, 0.95], "turn": 0},
+  {"m": "wall/1", "tall": 0.42, "at": [0.6068, 0.95], "turn": 0},
+  {"m": "gun/2", "at": [0.5621, 0.9306]},
+  {"m": "gun/2", "at": [0.5979, 0.9306]},
+  {"m": "goods/1", "at": [0.6246, 0.9722], "turn": 30},
+  {"m": "wall/1", "tall": 0.42, "at": [0.7932, 0.95], "turn": 0},
+  {"m": "wall/1", "tall": 0.42, "at": [0.8111, 0.95], "turn": 0},
+  {"m": "wall/1", "tall": 0.42, "at": [0.8289, 0.95], "turn": 0},
+  {"m": "wall/1", "tall": 0.42, "at": [0.8468, 0.95], "turn": 0},
+  {"m": "gun/2", "at": [0.8021, 0.9306]},
+  {"m": "gun/2", "at": [0.8379, 0.9306]},
+  {"m": "goods/1", "at": [0.8646, 0.9722], "turn": 30},
+  {"m": "hut/0", "at": [0.03, 1.0069], "turn": 165},
+  {"m": "hut/0", "at": [0.2, 1.0417], "turn": 180},
+  {"m": "hut/0", "at": [0.225, 1.0069], "turn": 180},
+  {"m": "hut/0", "at": [0.45, 1.0417], "turn": 165},
+  {"m": "hut/0", "at": [0.47, 1.0069], "turn": 180},
+  {"m": "hut/0", "at": [0.7, 1.0417], "turn": 180},
+  {"m": "hut/0", "at": [0.725, 1.0069], "turn": 165},
+  {"m": "hut/0", "at": [0.94, 1.0417], "turn": 180},
+  {"m": "tree/1", "at": [0.012, 0.9792], "s": 0.9, "turn": 0, "extra": false},
+  {"m": "tree/5", "at": [0.073, 1.0208], "s": 1.02, "turn": 47, "extra": true},
+  {"m": "tree/5", "at": [0.134, 1.0625], "s": 1.14, "turn": 94, "extra": false},
+  {"m": "tree/1", "at": [0.195, 0.9792], "s": 0.9, "turn": 141, "extra": false},
+  {"m": "tree/5", "at": [0.256, 1.0208], "s": 1.02, "turn": 188, "extra": true},
+  {"m": "tree/5", "at": [0.317, 1.0625], "s": 1.14, "turn": 235, "extra": false},
+  {"m": "tree/1", "at": [0.378, 0.9792], "s": 0.9, "turn": 282, "extra": false},
+  {"m": "tree/5", "at": [0.439, 1.0208], "s": 1.02, "turn": 329, "extra": true},
+  {"m": "tree/5", "at": [0.5, 1.0625], "s": 1.14, "turn": 16, "extra": false},
+  {"m": "tree/1", "at": [0.561, 0.9792], "s": 0.9, "turn": 63, "extra": false},
+  {"m": "tree/5", "at": [0.622, 1.0208], "s": 1.02, "turn": 110, "extra": true},
+  {"m": "tree/5", "at": [0.683, 1.0625], "s": 1.14, "turn": 157, "extra": false},
+  {"m": "tree/1", "at": [0.744, 0.9792], "s": 0.9, "turn": 204, "extra": false},
+  {"m": "tree/5", "at": [0.805, 1.0208], "s": 1.02, "turn": 251, "extra": true},
+  {"m": "tree/5", "at": [0.866, 1.0625], "s": 1.14, "turn": 298, "extra": false},
+  {"m": "tree/1", "at": [0.927, 0.9792], "s": 0.9, "turn": 345, "extra": false},
+  {"m": "tree/5", "at": [0.988, 1.0208], "s": 1.02, "turn": 32, "extra": true}
  ],
- "shot": {
-  "enemy": "projectile/4"
- },
- "view": {
-  "north": 8
- },
- "border": {
-  "south": [
-   "tree/5",
-   "reeds/1",
-   "mangrove/1",
-   "reeds/1"
-  ],
-  "every": 80
- }
+ "shot": {"enemy": "projectile/4"},
+ "view": {"north": 11},
+ "border": {"south": ["reeds/2", "reeds/1", "tree/5"], "every": 90}
 }

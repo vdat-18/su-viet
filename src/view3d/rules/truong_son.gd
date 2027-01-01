@@ -123,9 +123,10 @@ func key(run) -> int:
 
 func words(run) -> Array:
 	var r = run.rule
+	var line: PackedStringArray = str(r._s("ts_rule_parallel")).split(" (", true, 1)   # too long for one line: what it was goes under it
 	var out: Array = [Kit.word(r.pts[0] + Vector2(0, -62), r._s("ts_rule_north"), "", -1.0, 6.4, UI.PAPER),
 		Kit.word(r.pts[-1] + Vector2(0, -62), r._s("ts_rule_south"), "", -1.0, 6.4, UI.PAPER),
-		Kit.word(Vector2(run.WW * 0.8, run.WH * r.PARALLEL_Y - 6.0), r._s("ts_rule_parallel"), "", -1.0, 0.4, UI.PAPER_LIGHT)]
+		Kit.word(Vector2(run.WW * 0.8, run.WH * r.PARALLEL_Y - 6.0), line[0], "(" + line[1] if line.size() > 1 else "", -1.0, 0.4, UI.PAPER_LIGHT)]
 	if r.warn > 0.0:
 		out.append(Kit.word(r.zone, str(int(ceil(r.warn))), "", -1.0, 2.0, UI.PAPER_LIGHT))
 	return out

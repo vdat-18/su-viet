@@ -11,6 +11,8 @@ extends Node
 ## With ":low" behind it (gold:30:low): lighter effects.
 ##   marks      every kind of warning at once
 ##   warp:60    that many seconds of the battle at five times the speed, the hero cannot die; then as usual (with --bot)
+##   spot:83:60 the hero held at 83 % of the width and 60 % of the height of the map; the battle goes on
+##   plain      nothing but the battle, and no card about lighter effects over the picture
 ##   boss:5     the same until five seconds after the commander has come; he cannot be beaten for half a minute
 
 var run
@@ -24,6 +26,7 @@ var _fall := 0.95
 func setup(r) -> void:
 	run = r
 	var s := str(run.args["stage"])
+	(Save.d["seen"] as Array).append("fps_hint_seen")   # several hidden Chromes at once are slow: no card over the picture
 	if s.ends_with(":low"):
 		Save.d["low_fx"] = true
 	_what = s.get_slice(":", 0)
@@ -79,6 +82,8 @@ func _process(delta: float) -> void:
 			run.stakes_left = 3
 			run.tide = 0.75 if _what == "land" else 0.45
 			run.player.position = Vector2(absi(_n) * 12.8, 150.0 if _n > 0 else 560.0)
+		"spot":
+			run.player.position = Vector2(run.WW * _n, run.WH * int(str(run.args["stage"]).get_slice(":", 2))) * 0.01
 		"vista":
 			run.hud.visible = false
 			run.view3d.labels.visible = false
@@ -109,7 +114,7 @@ func _exit_tree() -> void:
 
 
 func _begin() -> void:
-	if _what in ["warp", "boss"]:
+	if _what in ["warp", "boss", "plain", "spot"]:
 		return
 	run.wave_queue.clear()
 	if _what in ["ebb", "low", "marks", "tide", "fall"]:

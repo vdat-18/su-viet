@@ -5,21 +5,38 @@
   "light": "soldier_west/6",
   "archer": "soldier_west/7",
   "heavy": "soldier_west/8",
-  "boss": "fort/0",
+  "boss": {"m": "garrison/0", "as": "group"},
   "hero": "hero_young",
   "ally:soldier": "soldier_vm/0",
   "ally:rifleman": "soldier_vm/1",
   "folk": "people_new/0"
  },
- "as": {"boss": "fort"},
- "end": "silent",
- "ground": {"grass": "#5a7440", "grass2": "#2f5233", "earth": "#a07a50", "road": "#a8845a", "day": "#eef0e8", "mist": "#ccd4cc"},
+ "end": "calm",
+ "ground": {
+  "grass": "#6a7c48",
+  "grass2": "#3c5c3c",
+  "earth": "#a07a50",
+  "road": "#b08c60",
+  "day": "#e9eee9",
+  "mist": "#c9d4d2"
+ },
  "props": [
-  {"m": "rock/4", "at": [0.1, -0.14], "s": 1.8, "haze": 0.25},
-  {"m": "rock/4", "at": [0.3, -0.17], "s": 2, "turn": 80, "haze": 0.35},
-  {"m": "rock/4", "at": [0.6, -0.15], "s": 1.9, "turn": 190, "haze": 0.3},
-  {"m": "rock/4", "at": [0.85, -0.18], "s": 2, "turn": 30, "haze": 0.4, "extra": true}
+  {"m": "fort/0", "at": [0.52, -0.07], "s": 1.0},
+  {"m": "hill/0", "at": [0.05, -0.150], "s": 1.5, "turn": 20, "haze": 0.28},
+  {"m": "hill/1", "at": [0.2, -0.200], "s": 1.7, "turn": 100, "haze": 0.4},
+  {"m": "hill/0", "at": [0.34, -0.150], "s": 1.5, "turn": 200, "haze": 0.28},
+  {"m": "hill/1", "at": [0.5, -0.190], "s": 1.8, "turn": 60, "haze": 0.42},
+  {"m": "hill/0", "at": [0.63, -0.160], "s": 1.3, "turn": 150, "haze": 0.3},
+  {"m": "hill/0", "at": [0.97, -0.140], "s": 1.7, "turn": 310, "haze": 0.3},
+  {"m": "hill/0", "at": [0.82, -0.270], "s": 2.1, "turn": 40, "haze": 0.5},
+  {"m": "house/0", "at": [0.14, 1.07], "turn": 160},
+  {"m": "house/0", "at": [0.19, 1.1], "turn": 200},
+  {"m": "field/3", "at": [0.25, 1.075]},
+  {"m": "field/3", "at": [0.295, 1.075]},
+  {"m": "field/3", "at": [0.34, 1.08], "extra": true}
  ],
+ "view": {"north": 9},
+ "border": {"north": ["tree/0", "reeds/1", "rock/1"], "south": ["tree/0", "reeds/1"], "every": 190},
  "shot": {"enemy": "projectile/4"},
  "fall": "leave"
 }
