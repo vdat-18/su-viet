@@ -5,7 +5,7 @@ extends RefCounted
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Man := preload("res://src/view3d/models/soldier_dai.gd")
 const SIZE := Vector3(16.0, 6.5, 8.0)
-const TRIS := 3400          # with its seven men
+const TRIS := 3600          # with its seven men
 const VARIANTS := 1
 const MAN := 2.5
 
@@ -31,3 +31,8 @@ static func build(k: MeshKit, _variant := 0) -> void:
 			k.tone = [Color("d7b25a"), Color("c7963f"), Color("b98a3c")][(i + j) % 3]
 			var at := foot + up * (0.5 + 1.35 * j) + Vector3(-5.9 + 2.36 * i + 0.3 * (j % 2), 0, -0.4)
 			k.beam(at, at + up * 1.5 + Vector3(0, 0, 0.1), 2.1, 0.22, Vector3.FORWARD)
+	# and hanging over the upper edge, the part one sees from behind
+	for i in 11:
+		k.tone = [Color("e6c46a"), Color("cfa048"), Color("dab457")][i % 3]
+		var top := foot + up * (4.95 + 0.12 * (i % 2)) + Vector3(-6.5 + 1.3 * i, 0, -0.25)
+		k.beam(top, top + Vector3(0.1 * (i % 3 - 1), -1.0 - 0.3 * (i % 3), 0.95), 1.24, 0.3, Vector3.UP)
