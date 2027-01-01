@@ -251,7 +251,7 @@ func _ready() -> void:
 	if not forced and wants_3d(_query("3d")):   # play/?3d=1 on any host: straight into a 3D battle, &ep=ep08 picks one
 		start = "run"
 		_start_args = {"episode": battle_3d(_query("ep")), "view": "3d"}
-	get_window().size_changed.connect(func(): UI.fit_canvas(get_window(), not UI._wide_ok))
+	get_window().size_changed.connect(func(): UI.fit_canvas(get_window(), not UI._wide_ok), CONNECT_DEFERRED)  # inside the signal, the engine puts its old margins back afterwards: a squeezed picture
 	add_child(Playtime.new())
 	if Telex.wanted():
 		add_child(Telex.new())  # after the screens in the tree, so it sees every key before they do
@@ -452,11 +452,13 @@ func _show_opening(words: Dictionary) -> void:
 
 ## Done at once, except for a screen that can build itself in parts (run.gd): under the cover that takes a few frames.
 func _swap(scene: String, args: Dictionary) -> void:
+	var flat := false  # asked for in 3D, opened in 2D
 	if (scene == "model_room" or (scene == "run" and str(args.get("view", "")) == "3d")) and ArtPack.view3d_away():
 		_show_opening({"vi": "Đang tải cảnh 3D…", "en": "Loading the 3D view…"})
 		if not await ArtPack.fetch_view3d():   # no network: the same battle in 2D
 			args = args.duplicate()
 			args.erase("view")
+			flat = true
 		if fade.color.a < 1.0:   # a first screen without a cover: nobody takes the card off later
 			_opening.hide()
 	if scene != "menu" and scene != "settings" and scene != "explore" and scene != "results":  # opening a game counts for the daily streak
@@ -488,6 +490,8 @@ func _swap(scene: String, args: Dictionary) -> void:
 	_held = null  # the screen has it now
 	if "staged" in node and not node.get("is_built"):
 		await node.get("built")
+	if flat:
+		toast(Loc.t("v3_flat"))
 
 
 ## Gamepad A / B press and leave buttons on menu screens. Removed during a battle, where

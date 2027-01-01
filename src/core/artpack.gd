@@ -21,6 +21,7 @@ const GROUP := "art_listeners"
 const DONE := "!"
 const VIEW3D := "view3d"
 const VIEW3D_WAIT := 45.0  # seconds under the cover, no more: then the battle opens in 2D
+const VIEW3D_AGAIN_S := 1.5
 const POLL_S := 0.5
 const RETRY_S := 8.0
 const TIMEOUT_S := 240.0
@@ -87,6 +88,9 @@ func fetch_view3d() -> bool:
 		var s: String = loader.need(VIEW3D, true)
 		if (s == "failed" and int(loader.tries.get(VIEW3D, 0)) >= loader.MAX_TRIES) or Time.get_ticks_msec() > until:
 			return false
+		if s == "failed":  # somebody is waiting under the cover: not the long pause of a download in the background
+			await get_tree().create_timer(VIEW3D_AGAIN_S, true, false, true).timeout
+			loader.retry_at.erase(VIEW3D)
 		await get_tree().create_timer(0.1, true, false, true).timeout
 	return true
 

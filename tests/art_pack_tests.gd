@@ -182,6 +182,18 @@ func _initialize() -> void:
 		_deliver(true)
 	await create_timer(0.3).timeout
 	check(came == [true], "and that battle is in 3D")
+	_reset()   # one dropped download while somebody waits: asked for again at once, not after the long pause
+	A.packs["view3d"] = _pack("view3d")
+	came = []
+	(func(): came.append(await A.fetch_view3d())).call()
+	_deliver(false)
+	await create_timer(A.VIEW3D_AGAIN_S + 0.6).timeout
+	check(asked.size() >= 1 and came.is_empty() and A.loader.state_of("view3d") in ["loading", "queued"], "a dropped 3D download is asked for again soon: %s %s %s" % [asked.size(), came, A.loader.state])
+	if A.loader.active != "view3d":   # a picture pack took its place meanwhile
+		_deliver(true)
+	_deliver(true)
+	await create_timer(0.3).timeout
+	check(came == [true], "and the battle is in 3D after all")
 
 	print("%d ok, %d fail" % [_ok, _bad])
 	quit(0 if _bad == 0 else 1)
