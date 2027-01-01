@@ -66,14 +66,14 @@ static func _woman(k: MeshKit) -> void:
 		k.box(Vector3(0.17, 0.12, 0.32), Vector3(0.15 * s, 0.06, -0.06))
 	Own.torso(k)
 	k.tone = DARK
-	k.lathe(PackedVector2Array([Vector2(0.4, 0.28), Vector2(0.3, 1.0)]), 8, Vector3.ZERO, Own.wide())
-	Troop.chest(k, Color("a8523a"), PackedVector2Array([Vector2(0.33, 0.8), Vector2(0.27, 1.0), Vector2(0.32, 1.3), Vector2(0.15, 1.49)]), 7)
+	k.lathe(PackedVector2Array([Vector2(0.4, 0.28), Vector2(0.315, 0.99)]), 8, Vector3.ZERO, Own.wide())
+	Troop.chest(k, Color("a8523a"), PackedVector2Array([Vector2(0.28, 0.9), Vector2(0.29, 1.0), Vector2(0.35, 1.3), Vector2(0.16, 1.5)]), 7)
 	Own.collar(k, STRAW)
 	Troop.arms(k, Color("a8523a"), FAIR, FAIR, 0.19)
 	Troop.head(k, FAIR)
 	Own.hair(k, false)
 	k.tone = STRAW
-	k.lathe(PackedVector2Array([Vector2(0.35, 1.82), Vector2(0.3, 1.94)]), 7, Vector3(0, 0, 0.03))
+	k.lathe(PackedVector2Array([Vector2(0.375, 1.81), Vector2(0.34, 1.94)]), 7, Vector3(0, 0, 0.035))
 
 
 ## Small, with a big head: shaved but for two tufts and a lock, a red bib.
@@ -84,8 +84,11 @@ static func _child(k: MeshKit) -> void:
 	Troop.legs(k, DARK, FAIR, null)
 	Troop.chest(k, FAIR, PackedVector2Array([Vector2(0.28, 0.86), Vector2(0.33, 1.28), Vector2(0.16, 1.5)]), 7)
 	k.tone = RED
-	k.box(Vector3(0.44, 0.6, 0.07), Vector3(0, 1.06, -0.3), 0.05)
-	Own.band(k, DARK, 0.33, 0.76, 0.96)
+	var bib := []   # the bib (yếm): a square standing on its corner, tied at the neck
+	for z: float in [-0.37, -0.25]:
+		bib.append(PackedVector3Array([Vector3(0, 0.72, z), Vector3(0.33, 1.1, z + 0.06), Vector3(0.09, 1.46, z + 0.1), Vector3(-0.09, 1.46, z + 0.1), Vector3(-0.33, 1.1, z + 0.06)]))
+	k.loft(bib)
+	Own.band(k, DARK, 0.33, 0.74, 0.92)
 	Troop.arms(k, FAIR, FAIR, FAIR)
 	var body := k.xf
 	k.xf = body * Transform3D(Basis.from_scale(Vector3.ONE * 1.22), Vector3(0, -0.319, 0))   # grows about the neck (1.45)

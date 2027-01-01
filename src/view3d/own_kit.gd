@@ -20,6 +20,15 @@ static func wide() -> Basis:
 	return Basis.from_scale(Figure.WIDE)
 
 
+## Gives the figure just drawn (from vertex `from` on, usually 0) another stance: Figure.person takes his from what he holds,
+## and with nothing in his hands he would sit down and row.
+static func stand(k: MeshKit, stance: String, from := 0) -> void:
+	var step := 8 * (int(Figure.STANCE[stance]) - k.stance)
+	for i in range(from * 4 + 3, k._c1.size(), 4):
+		k._c1[i] += step
+	k.stance = Figure.STANCE[stance]
+
+
 static func torso(k: MeshKit) -> void:
 	k.part(MeshKit.P_TORSO, Figure.HIP)
 
@@ -41,13 +50,13 @@ static func loincloth(k: MeshKit, skin: Color, cloth: Color, flap := 0.46) -> vo
 
 ## A cloth with a hole for the head (Hậu Hán thư: "vải chui qua đầu mà mặc"), wide at the shoulders, tied at the waist.
 static func pullover(k: MeshKit, tone: Color, edge: Color, sash: Color, skin: Color, hem := 0.6) -> void:
-	Troop.chest(k, tone, PackedVector2Array([Vector2(0.38, hem), Vector2(0.28, 0.92), Vector2(0.4, 1.33), Vector2(0.17, 1.51)]), 8)
+	Troop.chest(k, tone, PackedVector2Array([Vector2(0.38, hem), Vector2(0.28, 0.92), Vector2(0.38, 1.32), Vector2(0.17, 1.51)]), 8)
 	band(k, sash, 0.3, 0.86, 0.97)
 	k.line = 0.0
 	k.tone = edge      # the slit at the neck, and the border of the hem
-	Troop.chip(k, Vector3(0, 1.43, -0.265), 0.3, 0.34)
+	Troop.chip(k, Vector3(0, 1.4, -0.31), 0.34, 0.34)
 	k.tone = skin
-	Troop.chip(k, Vector3(0, 1.45, -0.275), 0.19, 0.22)
+	Troop.chip(k, Vector3(0, 1.43, -0.325), 0.22, 0.24)
 	k.line = 1.0
 	band(k, edge, 0.4, hem - 0.02, hem + 0.07, 0.0)
 
@@ -64,9 +73,34 @@ static func collar(k: MeshKit, edge: Color, out := 0.0) -> void:
 	torso(k)
 	k.line = 0.0
 	k.tone = edge
-	k.beam(Vector3(-0.16, 1.47, -0.19 - out), Vector3(0.15, 1.0, -0.275 - out), 0.1, 0.05, Vector3.BACK)
-	k.beam(Vector3(0.16, 1.47, -0.19 - out), Vector3(0.03, 1.26, -0.28 - out), 0.1, 0.05, Vector3.BACK)
+	strip(k, [Vector2(-0.2, 1.47), Vector2(-0.07, 1.28), Vector2(0.17, 0.97)], 0.12, out + 0.015)
+	strip(k, [Vector2(0.2, 1.47), Vector2(0.06, 1.25)], 0.12, out + 0.015)
 	k.line = 1.0
+
+
+## A flat strip lying on a chest of the usual profile, along `path` (x, height); behind = on his back.
+static func strip(k: MeshKit, path: Array, w: float, out := 0.0, behind := false) -> void:
+	var ribs := []
+	for i in path.size():
+		var d: Vector2 = (path[mini(i + 1, path.size() - 1)] - path[maxi(i - 1, 0)]).normalized().orthogonal() * w * 0.5
+		var c: Vector2 = path[i]
+		ribs.append(PackedVector3Array([_on_chest(c - d, out, behind), _on_chest(c + d, out, behind), _on_chest(c, -0.08, behind)]))
+	k.loft(ribs)
+
+
+## Where the chest of Troop.chest (waist 0.28 at 0.92, breast 0.36 at 1.3, neck 0.17 at 1.5) is at (x, height).
+static func _on_chest(p: Vector2, out: float, behind: bool) -> Vector3:
+	var r := 0.36
+	if p.y > 1.3:
+		r = lerpf(0.365, 0.17, clampf((p.y - 1.3) / 0.2, 0.0, 1.0))
+	elif p.y > 0.97:
+		r = lerpf(0.3, 0.365, (p.y - 0.97) / 0.33)
+	else:
+		r = lerpf(0.37, 0.325, clampf((p.y - 0.62) / 0.35, 0.0, 1.0))
+	var flat := r * 0.924                       # an octagon: flat in front, slanting beside
+	var z := flat - maxf(0.0, absf(p.x) / Figure.WIDE.x - r * 0.383)
+	z = (z + 0.02) * Figure.WIDE.z + out
+	return Vector3(p.x, p.y, z if behind else -z)
 
 
 static func band(k: MeshKit, tone: Color, r: float, from: float, to: float, line := 0.6) -> void:
@@ -81,10 +115,10 @@ static func band(k: MeshKit, tone: Color, r: float, from: float, to: float, line
 static func wrap(k: MeshKit, tone: Color, edge: Color, hem := 0.5, flare := 0.37) -> void:
 	torso(k)
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(flare, hem), Vector2(0.3, 1.0)]), 7, Vector3.ZERO, wide())
+	k.lathe(PackedVector2Array([Vector2(flare, hem), Vector2(0.3, 1.0)]), 6, Vector3.ZERO, wide())
 	k.line = 0.0
 	k.tone = edge
-	k.lathe(PackedVector2Array([Vector2(flare + 0.012, hem - 0.01), Vector2(flare, hem + 0.1)]), 7, Vector3.ZERO, wide())
+	k.lathe(PackedVector2Array([Vector2(flare + 0.012, hem - 0.01), Vector2(flare, hem + 0.1)]), 6, Vector3.ZERO, wide())
 	k.line = 1.0
 
 
@@ -93,8 +127,8 @@ static func sash(k: MeshKit, tone: Color) -> void:
 	torso(k)
 	k.tone = tone
 	k.line = 0.5
-	k.beam(Vector3(0.26, 1.46, -0.14), Vector3(-0.2, 0.96, -0.3), 0.14, 0.05, Vector3.BACK)
-	k.beam(Vector3(0.26, 1.46, 0.14), Vector3(-0.2, 0.96, 0.29), 0.14, 0.05, Vector3.BACK)
+	for behind: bool in [false, true]:
+		strip(k, [Vector2(0.2, 1.49), Vector2(0.06, 1.3), Vector2(-0.24, 0.94)], 0.15, 0.01, behind)
 	k.line = 1.0
 
 
@@ -102,10 +136,19 @@ static func sash(k: MeshKit, tone: Color) -> void:
 static func rattan_armour(k: MeshKit) -> void:
 	torso(k)
 	k.tone = RATTAN
-	k.lathe(PackedVector2Array([Vector2(0.38, 0.82), Vector2(0.325, 0.98), Vector2(0.395, 1.3), Vector2(0.22, 1.48)]), 7, Vector3.ZERO, wide())
+	k.lathe(PackedVector2Array([Vector2(0.38, 0.82), Vector2(0.325, 0.98), Vector2(0.395, 1.3), Vector2(0.22, 1.48)]), 8, Vector3.ZERO, wide())
 	k.line = 0.0
-	k.tone = RATTAN.darkened(0.35)
-	k.lathe(PackedVector2Array([Vector2(0.372, 1.09), Vector2(0.385, 1.17)]), 7, Vector3.ZERO, wide())
+	k.tone = Color("8f5f2a")   # a darker strand runs up and down through it
+	var ribs := []
+	for y: float in [1.06, 1.14]:
+		var rib := PackedVector3Array()
+		for i in 8:
+			var a := TAU * (i + 0.5) / 8.0
+			var up := y + (0.09 if i % 2 == 0 else -0.06)
+			var r := lerpf(0.325, 0.395, clampf((up - 0.98) / 0.32, 0.0, 1.0)) + 0.016
+			rib.append(wide() * Vector3(cos(a) * r, up, sin(a) * r))
+		ribs.append(rib)
+	k.loft(ribs)
 	k.line = 1.0
 
 
@@ -123,18 +166,18 @@ static func hair(k: MeshKit, up := true, tone := INK) -> void:
 static func headband(k: MeshKit, tone: Color, ends := true) -> void:
 	head(k)
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(0.37, 1.76), Vector2(0.325, 1.9)]), 7, Vector3(0, 0, 0.01))
+	k.lathe(PackedVector2Array([Vector2(0.375, 1.79), Vector2(0.35, 1.92)]), 7, Vector3(0, 0, 0.035))
 	if ends:
-		k.beam(Vector3(0.0, 1.84, 0.33), Vector3(0.14, 1.52, 0.47), 0.15, 0.05, Vector3.BACK)
+		k.beam(Vector3(0.0, 1.86, 0.37), Vector3(0.14, 1.52, 0.5), 0.15, 0.05, Vector3.BACK)
 
 
 ## Cloth wound round the head (khăn vấn), the hair showing above it.
 static func turban(k: MeshKit, tone: Color, top := INK) -> void:
 	head(k)
 	k.tone = top
-	k.lathe(PackedVector2Array([Vector2(0.28, 1.86), Vector2(0.14, 2.06)]), 6)
+	k.lathe(PackedVector2Array([Vector2(0.29, 1.88), Vector2(0.2, 2.1), Vector2(0.09, 2.17)]), 6)
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(0.32, 1.74), Vector2(0.385, 1.85), Vector2(0.3, 1.97)]), 8)
+	k.lathe(PackedVector2Array([Vector2(0.325, 1.78), Vector2(0.39, 1.87), Vector2(0.31, 1.98)]), 8)
 
 
 ## Cloth over the whole head, tied behind, two ends flying: the red scarf of Tây Sơn.
@@ -151,12 +194,12 @@ static func headscarf(k: MeshKit, tone: Color) -> void:
 static func leather_cap(k: MeshKit, tone: Color, edge: Color) -> void:
 	head(k)
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(0.47, 1.76), Vector2(0.35, 2.16)]), 4)
-	k.box(Vector3(0.52, 0.3, 0.09), Vector3(0, 1.64, 0.3))
+	k.lathe(PackedVector2Array([Vector2(0.455, 1.8), Vector2(0.33, 2.18)]), 4)
+	k.box(Vector3(0.5, 0.34, 0.09), Vector3(0, 1.66, 0.3))
 	k.tone = edge
-	k.lathe(PackedVector2Array([Vector2(0.505, 1.74), Vector2(0.48, 1.84)]), 4)
+	k.lathe(PackedVector2Array([Vector2(0.485, 1.79), Vector2(0.46, 1.88)]), 4)
 	k.line = 0.0
-	k.lathe(PackedVector2Array([Vector2(0.24, 2.15), Vector2(0.22, 2.18)]), 4)
+	k.lathe(PackedVector2Array([Vector2(0.23, 2.17), Vector2(0.21, 2.2)]), 4)
 	k.line = 1.0
 
 
@@ -194,11 +237,22 @@ static func leaf(k: MeshKit, from: Vector3, to: Vector3, w: float, side := Vecto
 ## Twigs stuck in the headband of a man in ambush.
 static func sprigs(k: MeshKit) -> void:
 	head(k)
-	for i in 5:
-		var a := (i - 2) * 0.62
-		k.tone = Color("7f9a45") if i % 2 == 0 else Color("4e7a35")
-		var at := Vector3(sin(a) * 0.28, 1.88, 0.1 - cos(a) * 0.12)
-		leaf(k, at, at + Vector3(sin(a) * 0.3, 0.48 - 0.05 * absf(i - 2), 0.1), 0.2, Vector3(cos(a), -sin(a) * 0.4, 0.3).normalized())
+	for i in 4:
+		var a: float = [-1.5, -0.95, -0.35, 0.7, 2.3][i]
+		var long: float = [0.34, 0.5, 0.42, 0.3, 0.38][i]
+		k.tone = Color("8fb04a") if i % 2 == 0 else Color("4e7a35")
+		var at := Vector3(sin(a) * 0.3, 1.9, 0.02 - cos(a) * 0.3)
+		leaf(k, at, at + Vector3(sin(a) * 0.3, long, 0.12 - cos(a) * 0.1), 0.24, Vector3(cos(a), 0, sin(a)))
+
+
+## Moustache and beard, black or white.
+static func beard(k: MeshKit, tone: Color, long := 0.2) -> void:
+	head(k)
+	k.line = 0.0
+	k.tone = tone
+	k.box(Vector3(0.26, 0.05, 0.06), Vector3(0, 1.59, -0.265))
+	k.lathe(PackedVector2Array([Vector2(0.01, 1.54 - long), Vector2(0.1, 1.55)]), 4, Vector3(0, 0, -0.235))
+	k.line = 1.0
 
 
 # ---------------------------------------------------------------- arms and tools, standing up from the hand like troop_kit's
@@ -257,8 +311,6 @@ static func round_shield(k: MeshKit, tone: Color, rim: Color, r := 0.46) -> void
 	k.line = 0.0
 	k.tone = tone
 	k.lathe(PackedVector2Array([Vector2(r * 0.84, 0.05), Vector2(r * 0.3, 0.17)]), 7, c, ahead)
-	k.tone = rim
-	k.lathe(PackedVector2Array([Vector2(r * 0.27, 0.16), Vector2(0.01, 0.25)]), 4, c, ahead)
 	k.line = 1.0
 
 

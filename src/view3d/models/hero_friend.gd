@@ -12,27 +12,170 @@ const RED := Color("cf3a22")
 const GOLD := Color("e9b233")
 const INDIGO := Color("2f4377")
 const GREEN := Color("3f6b3a")
-const BROWN := Color("7a4a2c")
+const FAIR := Color("efc08c")
+
+
+const INK := Color("241512")
+const WHITE := Color("e8e4d8")
+const LEATHER := Color("7a4a2c")
+const DARK := Color("2a2422")
 
 
 static func build(k: MeshKit, variant := 0) -> void:
-	var look := {"skin": Color("dfa870"), "face": true, "hat_kind": "none", "legs": Color("4a3626"), "belt": GOLD, "held": "sword", "blade": 1.25}
-	look.merge([
-		{"coat": RED, "hem": 0.4, "trim": GOLD, "held": "spear", "skin": Color("efc08c")},
-		{"coat": GOLD, "hem": 0.45, "trim": RED, "belt": RED, "cape": RED, "cape_end": 0.7, "skin": Color("efc08c")},
-		{"coat": INDIGO, "armor": GOLD, "cape": RED, "belt": RED, "held": "spear"},
-		{"coat": Color("a8482a"), "hem": 0.42, "belt": Color("4a2a1a"), "beard": true},
-		{"coat": RED, "hem": 0.42, "beard": true, "belt": INDIGO},
-		{"coat": RED, "armor": GOLD, "cape": INDIGO, "beard": true, "held": "bow"},
-		{"coat": RED, "armor": Color("8d8a80"), "cape": GREEN},
-		{"coat": Color("3a302e"), "armor": BROWN, "held": "spear", "belt": RED},
-		{"coat": Color("a8331f"), "hem": 0.3, "cape": INDIGO, "beard": true, "shoes": Color("2a2422")},
-		{"coat": Color("35707a"), "hem": 0.34, "shield": Color("8a5a2e"), "beard": true, "shoes": Color("2a2422")},
-		{"coat": Color("c98f3a"), "hem": 0.45, "cape": GREEN, "beard": true, "belt": RED},
-		{"coat": RED, "armor": BROWN, "cape": RED, "belt": INDIGO},
-		{"coat": Color("28344a"), "hem": 0.26, "beard": true, "shoes": Color("2a2422"), "belt": Color("8a5a2e")},
-	][variant], true)
-	Figure.person(k, look)
-	Own.hair(k)
-	Own.headband(k, RED)
+	match variant:
+		0:   # the clan seals and tattoos of the time are unknown; the banner and the bronze bird on her chest are ours
+			_person(k, {"coat": RED, "hem": 0.3, "trim": GOLD, "skin": FAIR, "legs": RED, "held": "none"})
+			Own.stand(k, "spear")
+			_mantle(k, GOLD, 0.39)
+			_bird(k)
+			_hair(k, true)
+			_diadem(k)
+			_banner(k)
+		1:   # golden coat and elephant are legend (15th century and later); her long hair is from her portrait
+			_person(k, {"coat": Color("f0bc3c"), "hem": 0.42, "trim": RED, "belt": RED, "skin": FAIR, "cape": RED, "cape_end": 0.62})
+			_mantle(k, RED, 0.37)
+			_hair(k, false)
+			_diadem(k)
+			_long_hair(k)
+		2:   # king of the marshes
+			_person(k, {"coat": INDIGO, "armor": GOLD, "pads": INDIGO, "belt": RED, "cape": RED, "held": "spear"})
+			_hair(k, true)
+			_scarf(k, RED)
+		3:   # "strong enough to carry an ox and fight a tiger": the biggest of them, a staff and no armour
+			var was := k.xf
+			k.xf = was * Transform3D(Basis.from_scale(Vector3(1.14, 1.07, 1.14)), Vector3.ZERO)
+			k.figure(k.xf.origin, 1.1)
+			_person(k, {"coat": Color("a8482a"), "hem": 0.44, "belt": Color("4a2a1a"), "held": "none"})
+			Own.stand(k, "spear")
+			Own.collar(k, Color("7a2c18"), 0.01)
+			_hair(k, true)
+			_scarf(k, RED)
+			Own.beard(k, INK, 0.24)
+			Own.pole(k, Color("8a5a2e"), 1.5, 0.85, 0.11)
+			k.xf = was
+			k.figure()
+		4:   # red coat with a golden edge; his banner of reeds is a tale of his childhood
+			_person(k, {"coat": RED, "hem": 0.42, "trim": GOLD, "belt": INDIGO, "pads": LEATHER, "cape": Color("b88a3a"), "cape_end": 0.5})
+			Own.collar(k, GOLD, 0.01)
+			_hair(k, true)
+			_scarf(k, RED)
+			Own.beard(k, INK)
+		5:   # general of the ten armies: the leather cap of 974, gold on it
+			_person(k, {"coat": RED, "armor": GOLD, "pads": RED, "belt": INDIGO, "cape": RED, "held": "bow"})
+			Own.leather_cap(k, Color("5e3d22"), GOLD)
+			Own.beard(k, INK)
+		6:   # nearly sixty, a eunuch: no beard. Helmets are in the books, their shape is not
+			_person(k, {"coat": RED, "hem": 0.5, "armor": Color("9a978c"), "pads": GOLD, "belt": GOLD, "cape": GREEN})
+			_helmet(k, Color("77756e"), GOLD)
+		7:   # young, from a village; the spear of the story. Trần black
+			_person(k, {"coat": Color("3a302e"), "armor": LEATHER, "belt": RED, "held": "spear"})
+			_hair(k, true)
+			_scarf(k, RED)
+			Own.sash(k, RED)
+		8:   # about sixty: green-blue cloth of an officer (Trần Phu), a white beard, a long plain coat
+			_person(k, {"coat": Color("a8331f"), "hem": 0.3, "trim": GOLD, "cape": INDIGO, "cape_end": 0.3, "shoes": DARK})
+			Own.collar(k, Color("f0dfb4"), 0.01)
+			Own.turban(k, Color("2f7480"))
+			Own.beard(k, WHITE, 0.3)
+		9:   # the engineer of the guns; he shelters his friends behind a shield
+			_person(k, {"coat": Color("35707a"), "hem": 0.34, "trim": Color("f0dfb4"), "shoes": DARK, "pads": LEATHER})
+			Own.collar(k, Color("f0dfb4"), 0.01)
+			Own.turban(k, DARK, DARK)
+			Own.beard(k, INK, 0.12)
+			Own.round_shield(k, Color("c9573a"), GOLD, 0.52)
+		10:  # brown cloth of the hills, green cape, the sword with the golden hilt
+			_person(k, {"coat": Color("8a4f2c"), "hem": 0.44, "trim": GOLD, "belt": RED, "cape": Color("4f7d3c"), "cape_end": 0.34, "blade": 1.45})
+			Own.collar(k, GOLD, 0.01)
+			_hair(k, true)
+			_scarf(k, RED)
+			Own.beard(k, INK, 0.26)
+		11:  # the red scarf of Tây Sơn over the whole head, leather on a red coat
+			_person(k, {"coat": RED, "armor": LEATHER, "pads": GOLD, "belt": INDIGO, "cape": RED, "blade": 1.4})
+			Own.headscarf(k, Color("dc3a20"))
+			k.tone = GOLD
+			k.box(Vector3(0.16, 0.15, 0.06), Vector3(0, 1.87, -0.34))
+		12:  # a mandarin of fifty-eight: long dark coat, black turban, white beard
+			_person(k, {"coat": Color("31486e"), "hem": 0.24, "trim": Color("c8a24a"), "belt": Color("31486e"), "shoes": DARK, "legs": WHITE})
+			Own.collar(k, WHITE, 0.01)
+			Own.turban(k, DARK, DARK)
+			Own.beard(k, WHITE, 0.28)
 	k.part(MeshKit.P_BODY)
+
+
+static func _person(k: MeshKit, look: Dictionary) -> void:
+	var all := {"skin": Color("dfa870"), "face": true, "hat_kind": "none", "legs": Color("4a3626"), "belt": GOLD, "held": "sword", "blade": 1.25, "cape_end": 0.4}
+	all.merge(look, true)
+	Figure.person(k, all)
+
+
+## A collar over the shoulders.
+static func _mantle(k: MeshKit, tone: Color, r: float) -> void:
+	Own.torso(k)
+	k.tone = tone
+	k.lathe(PackedVector2Array([Vector2(r, 1.33), Vector2(0.17, 1.55)]), 8, Vector3.ZERO, Own.wide())
+
+
+static func _hair(k: MeshKit, up: bool) -> void:
+	Own.hair(k, up)
+
+
+static func _scarf(k: MeshKit, tone: Color) -> void:
+	Own.headband(k, tone, false)
+	Figure.ribbon(k, PackedVector3Array([Vector3(0.05, 1.87, 0.3), Vector3(0.24, 1.9, 0.6), Vector3(0.36, 1.66, 0.9)]), 0.1, 0.24)
+	Figure.ribbon(k, PackedVector3Array([Vector3(0.0, 1.85, 0.3), Vector3(0.0, 1.5, 0.74)]), 0.1, 0.22)
+
+
+## Red band, a small gold ornament on the brow; the tall crowns of the pictures are left out.
+static func _diadem(k: MeshKit) -> void:
+	_scarf(k, RED)
+	Own.head(k)
+	k.tone = GOLD
+	k.lathe(PackedVector2Array([Vector2(0.02, 0.0), Vector2(0.15, 0.14), Vector2(0.01, 0.34)]), 4, Vector3(0, 1.82, -0.32), Basis.from_scale(Vector3(1.0, 1.0, 0.4)))
+
+
+## The bird of the bronze drums, spread on her chest.
+static func _bird(k: MeshKit) -> void:
+	Own.torso(k)
+	k.line = 0.0
+	k.tone = GOLD
+	for s: float in [-1.0, 1.0]:
+		Own.strip(k, [Vector2(0.0, 1.06), Vector2(0.13 * s, 1.2), Vector2(0.27 * s, 1.18)], 0.1, 0.03)
+	Own.strip(k, [Vector2(0.0, 0.98), Vector2(0.0, 1.27)], 0.08, 0.04)
+	k.line = 1.0
+
+
+## A plain red banner with two tails, in her right hand.
+static func _banner(k: MeshKit) -> void:
+	var h := Own.held_right(k, "spear")
+	k.tone = Color("8a5a2e")
+	k.beam(h + Vector3(0, -0.85, 0), h + Vector3(0, 1.9, 0), 0.08, 0.08, Vector3.FORWARD)
+	k.tone = Color("dc3a20")
+	var ribs := []
+	for p: Array in [[0.03, 1.8, 0.85], [0.5, 1.84, 0.95], [0.98, 1.66, 0.9], [1.35, 1.74, 1.1]]:
+		var w := 0.06 if p[0] < 1.3 else 0.02
+		ribs.append(PackedVector3Array([h + Vector3(-0.03, p[2], p[0]), h + Vector3(w, (p[1] + p[2]) * 0.5, p[0]), h + Vector3(-0.03, p[1], p[0]), h + Vector3(-w, (p[1] + p[2]) * 0.5, p[0])]))
+	k.loft(ribs)
+	k.tone = GOLD
+	k.lathe(PackedVector2Array([Vector2(0.03, 1.86), Vector2(0.11, 2.0), Vector2(0.01, 2.3)]), 4, h)
+
+
+## Black hair loose down her back, over the cape.
+static func _long_hair(k: MeshKit) -> void:
+	k.part(MeshKit.P_CAPE, Vector3(0, 1.8, 0.2))
+	k.tone = INK
+	var ribs := []
+	for p: Array in [[1.9, 0.2, 0.28], [1.5, 0.42, 0.32], [1.05, 0.56, 0.27], [0.72, 0.64, 0.08]]:
+		ribs.append(PackedVector3Array([Vector3(-p[2], p[0], p[1]), Vector3(0, p[0], p[1] + 0.14), Vector3(p[2], p[0], p[1]), Vector3(0, p[0], p[1] - 0.12)]))
+	k.loft(ribs)
+
+
+static func _helmet(k: MeshKit, iron: Color, rim: Color) -> void:
+	Own.head(k)
+	k.tone = iron
+	k.lathe(PackedVector2Array([Vector2(0.34, 1.84), Vector2(0.28, 2.05), Vector2(0.08, 2.2)]), 8)
+	k.box(Vector3(0.54, 0.38, 0.12), Vector3(0, 1.66, 0.27))
+	k.tone = rim
+	k.lathe(PackedVector2Array([Vector2(0.38, 1.78), Vector2(0.32, 1.9)]), 8)
+	k.lathe(PackedVector2Array([Vector2(0.06, 2.17), Vector2(0.01, 2.42)]), 5)
+	k.tone = RED
+	Figure.ribbon(k, PackedVector3Array([Vector3(0, 2.3, 0.02), Vector3(0, 2.28, 0.4), Vector3(0, 1.95, 0.7)]), 0.1, 0.28)

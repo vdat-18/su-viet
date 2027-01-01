@@ -46,7 +46,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 				Troop.crossbow(k, Color("a8763e"), Color("3b2416"), RED)
 		4, 5:
 			k.stance = 2 if variant == 4 else 1
-			_body(k, SKIN if variant == 4 else TAN, EARTH if variant == 4 else LEAF, STRAW, Color("6b4a2b") if variant == 4 else RED)
+			_body(k, SKIN if variant == 4 else TAN, Color("7d4428") if variant == 4 else LEAF, STRAW, Color("d9b25a") if variant == 4 else RED)
 			Own.turban(k, LEAF if variant == 4 else EARTH)
 			Own.sprigs(k)
 			if variant == 4:
@@ -82,8 +82,8 @@ static func build(k: MeshKit, variant := 0) -> void:
 				Troop.bow(k, Color("8a5a2e"), STRAW, RED)
 		13, 14:
 			k.stance = 2 if variant == 13 else 3
-			_body(k, SKIN if variant == 13 else TAN, EARTH if variant == 13 else INDIGO, STRAW, Color("5a4632"), 0.62, Color("e0cfa0") if variant == 14 else Color("4a4050"))
-			Own.turban(k, Color("6b4a2b") if variant == 13 else Color("e0cfa0"))
+			_body(k, SKIN if variant == 13 else TAN, Color("65493a") if variant == 13 else INDIGO, STRAW, Color("c9a15a") if variant == 13 else Color("5a4632"), 0.62, Color("e0cfa0") if variant == 14 else Color("4a4050"))
+			Own.turban(k, Color("a8783e") if variant == 13 else Color("e0cfa0"))
 			if variant == 13:
 				Troop.spear(k, Own.BAMBOO)
 			else:
@@ -139,16 +139,17 @@ static func _ambush(k: MeshKit) -> void:
 	k.xf = was * Transform3D(Basis(), low)
 	k.figure(was * low)
 	k.stance = 2
-	Own.jacket(k, EARTH, STRAW, LEAF)
-	Troop.arms(k, EARTH, TAN, TAN)
+	Own.jacket(k, Color("7d4428"), STRAW, LEAF)
+	Troop.arms(k, Color("7d4428"), TAN, TAN)
 	Troop.head(k, TAN)
 	Own.turban(k, LEAF)
 	Own.sprigs(k)
 	k.xf = was
 	k.figure()
 	k.part(MeshKit.P_BODY)
-	for i in 9:
-		var a := i * TAU / 9.0 + 0.2
+	for i in 15:
+		var a := i * 2.4 + 0.2   # the golden angle: no two rows
 		k.tone = [Color("5d7a3a"), Color("7f9a45"), Color("48703a")][i % 3]
-		var at := Vector3(sin(a) * 0.5, 0.0, cos(a) * 0.42 - 0.1)
-		Own.leaf(k, at, at + Vector3(sin(a) * 0.34, 0.7 + 0.16 * (i % 3), cos(a) * 0.3), 0.42, Vector3(cos(a), 0, -sin(a)))
+		var r := 0.4 + 0.02 * i
+		var at := Vector3(sin(a) * r, 0.0, cos(a) * r - 0.1)
+		Own.leaf(k, at, at + Vector3(sin(a) * 0.3, 0.55 + 0.17 * (i % 4), cos(a) * 0.3), 0.46, Vector3(cos(a), 0, -sin(a)))

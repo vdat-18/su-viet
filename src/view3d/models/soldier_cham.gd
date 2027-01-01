@@ -70,5 +70,5 @@ static func _rings(k: MeshKit) -> void:
 	k.line = 0.0
 	k.tone = Color("f0b62f")
 	for s: float in [-1.0, 1.0]:
-		k.cone(0.06, 0.12, Vector3(0.31 * s, 1.55, 0.0), 3)
+		Troop.chip(k, Vector3(0.3 * s, 1.56, -0.09), 0.13, 0.15)
 	k.line = 1.0
