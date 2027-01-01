@@ -1,5 +1,6 @@
 extends MeshInstance3D
-## The ground of a battle: banks that the tide climbs, or a flat field. Shape from the same numbers as the rules
+## The ground of a battle: banks that the tide climbs, or a flat field (what is on a field: world/field.gd). `scene` (the
+## battle's own file) says on which side the sea lies, the light, what grows on the banks. Shape from the numbers of the rules
 ## (run._bank_top / _bank_bot), so the water's edge on the picture is where a boat really stops.
 ##   settle(...) takes over what stands there;  step(...) moves the people and the hour of the day, every frame.
 ##   setup(run) builds it;  height(px) = metres above y = 0 at a battle position;  set_level(y) moves the wet edge.
@@ -20,20 +21,42 @@ var tide := false
 var flat := false
 var size := Vector2(1280, 720)
 var mat: ShaderMaterial
+var home := true          # Bạch Đằng 938: its own river mouth, camp, village and hours
+var sea := 1.0            # the river opens to the east 1, to the west -1, nowhere 0
+var scene := {}
+var want_day := Color.WHITE   # the light to go to; a rule may change it at any time (night at Dạ Trạch), it blends slowly
 
 
 func setup(run) -> void:
+	home = str(run.ep.get("id", "")) == "ep11_bachdang938"
+	var v := get_parent()
+	if v != null and v.get("scene") is Dictionary:
+		scene = v.scene
+	if not home:
+		sea = {"east": 1.0, "west": -1.0}.get(str(scene.get("water", {}).get("sea", "none")), 0.0)
+		want_day = light_of(str(scene.get("ground", {}).get("day", "#fffaf0")))
+		_day = want_day
 	tide = run.tide_mode
 	flat = run.land
 	size = Vector2(run.WW, run.WH)
 	mat = ShaderMaterial.new()
 	mat.shader = SHADER
-	mat.set_shader_parameter("east", size.x * Coords.M + 20.0)
+	mat.set_shader_parameter("east", size.x * Coords.M + (20.0 if sea > 0.0 else 400.0))
+	if not home:
+		for key: String in ["grass", "grass2", "earth", "mist", "mud"]:
+			if scene.get("ground", {}).has(key):
+				mat.set_shader_parameter(key, Color(str(scene["ground"][key])))
 	if flat:
 		mat.set_shader_parameter("turf", -1.0)
 	mesh = _sheet(func(p: Vector2) -> Vector3: return Coords.to3(p, height(p)), Callable())
 	material_override = mat
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## A light of the hour from a colour in a scene file: full strength, whatever its brightness; dark ones stay dark.
+static func light_of(hex: String) -> Color:
+	var c := Color(hex)
+	return Color(c.r, c.g, c.b) * lerpf(1.0, 1.06, smoothstep(0.6, 1.0, c.v))
 
 
 func set_level(y: float) -> void:
@@ -52,7 +75,8 @@ func south(x: float) -> float:
 
 ## Past the right end of the map the banks draw apart: there the river meets the sea.
 func _mouth(x: float) -> float:
-	return pow(maxf(0.0, x - size.x - 260.0), 1.25) * 0.05
+	var past := x - size.x if sea > 0.0 else -x
+	return pow(maxf(0.0, past - 260.0), 1.25) * 0.05 * absf(sea)
 
 
 func height(p: Vector2) -> float:
@@ -118,10 +142,9 @@ func props() -> Array:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 938
 	if flat:
-		for i in 26:   # a belt of trees round the field
-			var x := -300.0 + (size.x + 600.0) * i / 25.0
-			_add(out, "tree", [0, 2, 0, 1][i % 4], Vector2(x + rng.randf_range(-30, 30), -60.0 - rng.randf_range(0, 120)), rng.randf_range(0.8, 1.2), rng.randf() * TAU, 1.0, 0.0, i % 2 == 1)
-		return out
+		return out           # world/field.gd plants a field
+	if not home:
+		return _banks(rng)
 	var w := size.x
 	# the rocks: a headland with its foot in the water at the left end, then towers that step back and fade
 	for q: Array in [[0, -165.0, -6.0, 1.0, 0.5, 0.0], [1, -40.0, 62.0, 1.0, -0.3, 0.06], [0, 120.0, 118.0, 0.95, 2.6, 0.12], [1, 265.0, 140.0, 0.9, 0.2, 0.18],
@@ -194,6 +217,32 @@ func props() -> Array:
 	return out
 
 
+## Any other river: what scene.border names, thick on the far bank, low on the near one. Landmarks come from scene.props.
+func _banks(rng: RandomNumberGenerator) -> Array:
+	var out := []
+	var border = scene.get("border", {})
+	if border is String:
+		return out
+	rng.seed = hash(str(scene.get("note", "")) + str(size))
+	var far: Array = border.get("north", ["tree/0", "tree/2", "tree/0", "mangrove/2"])
+	var near: Array = border.get("south", ["mangrove/1", "mangrove/2"])
+	var every := float(border.get("every", 58.0))
+	for row in 3:
+		var x := -420.0
+		while x < size.x + 420.0:
+			var key := str(far[rng.randi() % far.size()])
+			var deep := 30.0 + row * 62.0 + rng.randf_range(0, 34)
+			if row > 0 or rng.randf() < 0.7:
+				_add(out, key.get_slice("/", 0), int(key.get_slice("/", 1)), Vector2(x, north(x) - deep), rng.randf_range(0.8, 1.2), rng.randf() * TAU, rng.randf_range(0.86, 1.04), 0.11 * row, rng.randf() < 0.4)
+			x += every * rng.randf_range(0.7, 1.3) * (1.0 + 0.25 * row)
+	var x := -400.0
+	while x < size.x + 400.0:
+		var key := str(near[rng.randi() % near.size()])
+		_add(out, key.get_slice("/", 0), int(key.get_slice("/", 1)), Vector2(x, south(x) + rng.randf_range(18, 44)), rng.randf_range(0.6, 0.95), rng.randf() * TAU, rng.randf_range(0.74, 0.9), 0.0, rng.randf() < 0.4)
+		x += every * rng.randf_range(0.6, 1.3)
+	return out
+
+
 func _add(out: Array, id: String, variant: int, p: Vector2, s := 1.0, turn := 0.0, tint := 1.0, haze := 0.0, extra := false) -> void:
 	var y := -0.4 if id == "hill" and height(p) < 1.0 else height(p)
 	# far things get a thinner ink line too (the tint's alpha)
@@ -231,7 +280,8 @@ func settle(batches: Dictionary, list: Array, water: ShaderMaterial) -> void:
 	_lit = [mat, MeshKit.material()]
 	if water != null:
 		_lit.append(water)
-	if flat:
+	_shine(_day)
+	if not home:
 		return
 	_sky = Batch.new(Models.mesh("sky"), 1)
 	add_child(_sky)
@@ -255,7 +305,12 @@ func set_low(low: bool) -> void:
 
 ## The hour and the people. Morning while the stakes go in, white light at high water, gold when the tide falls.
 func step(run, delta: float, low: bool, calm: bool, opening := false) -> void:
-	if flat or _folk == null:
+	if not home:
+		if not _day.is_equal_approx(want_day):
+			_day = _day.lerp(want_day, 1.0 - exp(-1.2 * delta))
+			_shine(_day)
+		return
+	if _folk == null:
 		return
 	_clock += delta
 	_sky.visible = opening

@@ -12,7 +12,9 @@ render_mode unshaded, cull_back, skip_vertex_transform, ambient_light_disabled, 
 //   UV2       x, z of the figure's feet
 // per instance (unit_batch.gd):
 //   INSTANCE_CUSTOM  x = beat of walking / rowing 0..1, y = action + its progress 0..1, z = flash 0..1, w = sway seed,
-//                    plus whole steps 0..10 of how far a ship hangs on a stake (its sail slips); action 7 = a ship breaks in two
+//                    plus whole steps 0..10 of how far a ship hangs on a stake (its sail slips); action 7 = a ship breaks in two,
+//                    8 = he gives up (drops what he holds, kneels, thins out), 9 = he leaves (walks on, thins out);
+//                    -1 = a thing of the field that opens up where it hides the hero (world/field.gd)
 uniform vec3 sun = vec3(-0.42, 0.78, 0.46);
 uniform vec3 ink : source_color = vec3(0.16, 0.09, 0.055);
 uniform vec3 paper : source_color = vec3(0.984, 0.953, 0.867);
@@ -20,10 +22,14 @@ uniform float ink_px = 2.0;
 uniform vec3 day = vec3(1.0);   // the light of the hour (world/land.gd)
 uniform vec4 pose[36];       // how a man holds himself, troop_poses.gd
 uniform float calm = 0.0;   // 1 = reduced motion: cloth hangs still
+uniform vec4 hero = vec4(0.0);   // his chest in the world; w = 1 while there is one (world/field.gd)
+uniform vec4 fog_ring = vec4(0.0);   // fog round him: x, z, clear radius in metres, strength
+uniform vec3 mist : source_color = vec3(0.90, 0.84, 0.68);
 
 varying vec3 v_normal;
 varying vec3 v_color;
 varying vec2 v_flash;   // flash, 1 on the ink hull
+varying flat vec3 v_gone;   // how much of it has thinned out 0..1, 1 = opens up before the hero, fog 0..1
 
 vec3 rot_x(vec3 p, float a) {
 	float c = cos(a), s = sin(a);
@@ -51,12 +57,16 @@ void vertex() {
 	vec3 n = hull ? CUSTOM0.xyz : NORMAL;
 	float seed = fract(INSTANCE_CUSTOM.w);
 	float hung = floor(INSTANCE_CUSTOM.w) * 0.1;
-	float wreck = INSTANCE_CUSTOM.y >= 7.0 ? INSTANCE_CUSTOM.y - 7.0 : 0.0;
+	float wreck = INSTANCE_CUSTOM.y >= 7.0 && INSTANCE_CUSTOM.y < 8.0 ? INSTANCE_CUSTOM.y - 7.0 : 0.0;
 	int act = int(INSTANCE_CUSTOM.y + 0.001);
 	float k = INSTANCE_CUSTOM.y + 0.001 - float(act);
 	if (act == 7) {                        // the crew of a ship that breaks up falls in the first second
 		act = 6;
 		k = min(wreck * 2.4, 0.98);
+	}
+	v_gone = vec3(act == 8 ? smoothstep(0.62, 1.0, k) : (act == 9 ? smoothstep(0.3, 1.0, k) : 0.0), INSTANCE_CUSTOM.y < -0.5 ? hero.w : 0.0, 0.0);
+	if (act == 9) {
+		act = 1;
 	}
 
 	vec3 fling = vec3(0.0);                // in the world: where a man of a sinking ship is thrown
@@ -64,7 +74,38 @@ void vertex() {
 	float beat = (INSTANCE_CUSTOM.x + own) * 6.2831853;
 	if (act == 2 || act == 0) beat += 0.35 * sin(beat);   // a stroke: quick through the water, slow on the way back
 
-	if ((part >= 1 && part <= 7) || part == 12) {   // a figure (12 = his cape, ribbons, plume), worked out life size and looking along -Z
+	if (part >= 1 && part <= 7 && int(CUSTOM1.w) / 8 == 6) {   // an animal on four legs (stance 6): all four are leg parts, in
+		float size = UV.x;                 // pairs half a beat apart; arms = trunk and tail, 7 = who or what it carries
+		vec3 feet = vec3(UV2.x, UV.y, UV2.y);
+		float face = floor(mod(CUSTOM1.w, 8.0)) * 0.7853982;
+		vec3 q = rot_y(p - feet, -face) / size, o = rot_y(CUSTOM1.xyz - feet, -face) / size;
+		n = rot_y(n, -face);
+		float a = 0.0, side = 0.0, rear = 0.0, sink = 0.0, s = sin(beat), c = cos(beat);
+		float go = act == 1 ? 1.0 : 0.0;
+		float hit = act == 4 ? smoothstep(0.0, 0.25, k) * (1.0 - smoothstep(0.4, 1.0, k)) : (act == 3 ? 0.5 * smoothstep(0.0, 0.5, k) : 0.0);
+		if (part == 5 || part == 6) {
+			a = 0.5 * s * go;
+			q.y += max(0.0, c) * go * 0.16 * clamp((o.y - q.y) / max(o.y, 0.1), 0.0, 1.0);
+		} else if (part == 2) {
+			a = 0.07 * sin(beat * 2.0) * go + 0.05 * s * (1.0 - go) * (1.0 - calm) + 0.35 * hit;
+			side = 0.12 * sin(beat * 0.5 + seed * 6.0) * (1.0 - go) * (1.0 - calm);
+		} else if (part == 3) {
+			a = 0.16 * s + 1.1 * hit;
+		} else if (part == 4) {
+			side = 0.45 * sin(beat * 1.5 + seed * 6.0) * (1.0 - calm);
+		}
+		q = rot_y(rot_x(q - o, a), side) + o;
+		n = rot_y(rot_x(n, a), side);
+		if (act == 5) rear = 0.16 * sin(k * 3.1416);
+		if (act == 4) rear = 0.22 * hit;
+		if (act == 6 || act == 8) sink = smoothstep(0.0, 0.45, k);
+		if (part != 5 && part != 6) q.y += 0.035 * abs(s) * go;
+		q = rot_x(q - vec3(0.0, 0.0, 0.5), rear) + vec3(0.0, 0.0, 0.5);
+		q.y *= 1.0 - 0.42 * sink;          // it lies down; the legs fold under it
+		n = rot_x(n, rear);
+		p = rot_y(q * size, face) + feet;
+		n = rot_y(n, face);
+	} else if ((part >= 1 && part <= 7) || part == 12) {   // a figure (12 = his cape, ribbons, plume), worked out life size and looking along -Z
 		float size = UV.x;
 		vec3 feet = vec3(UV2.x, UV.y, UV2.y);
 		float face = floor(CUSTOM1.w) * 0.7853982;
@@ -121,6 +162,17 @@ void vertex() {
 			knee = mix(knee, 0.8, h);
 			B.x = mix(B.x, -0.2, h);
 		}
+		float kneel = act == 8 ? smoothstep(0.08, 0.45, k) : 0.0;
+		if (kneel > 0.0) {                 // on one knee, arms down, his head bowed
+			A = mix(A, vec4(0.45, 0.0, 0.5, 0.3), kneel);
+			B.x = mix(B.x, 0.3, kneel);
+			B.y *= 1.0 - kneel;
+			nod = 0.4 * kneel;
+			look *= 1.0 - kneel;
+			thigh = mix(thigh, side > 0.0 ? 0.05 : 1.45, kneel);
+			knee = mix(knee, side > 0.0 ? 1.6 : 1.5, kneel);
+			low = mix(low, 0.40, kneel);
+		}
 		if (seat) {                        // sitting low, knees up
 			thigh = 1.6;
 			knee = 1.7;
@@ -155,6 +207,7 @@ void vertex() {
 			nn = vec2(A.w + B.x, -B.y * 0.9);
 			v = rot_y(rot_x(q - o - hand, nn.x), nn.y);
 			if (st == 1 && side > 0.0 && act == 4 && k > 0.27) v = vec3(0.0);   // the arrow has left
+			v *= 1.0 - smoothstep(0.1, 0.3, act == 8 ? k : 0.0);                // what he held is on the ground and gone
 		}
 		q = r + v + o;
 		vec3 hip = vec3(0.0, 0.85, 0.0);
@@ -225,17 +278,38 @@ void vertex() {
 		float px = -view.z * 2.0 / (abs(PROJECTION_MATRIX[1][1]) * 720.0);
 		view += mat3(VIEW_MATRIX) * v_normal * px * ink_px * COLOR.a;
 	}
+	float far = distance(MODEL_MATRIX[3].xz, fog_ring.xy) - fog_ring.z;
+	v_gone.z = fog_ring.w * (0.22 * step(0.0, far) + 0.22 * step(6.0, far) + 0.2 * step(13.0, far) + 0.16 * step(21.0, far));
 	v_color = COLOR.rgb;
 	v_flash = vec2(INSTANCE_CUSTOM.z, hull ? 1.0 : 0.0);
 	VERTEX = view;
 	NORMAL = mat3(VIEW_MATRIX) * v_normal;
 }
 
+// an ordered screen: each of 16 neighbours goes at its own moment
+float screen(vec2 at) {
+	ivec2 q = ivec2(at) % 4;
+	int a = q.x ^ q.y;
+	return (float(((a & 1) << 3) | ((q.y & 1) << 2) | (a & 2) | ((q.y & 2) >> 1)) + 0.5) / 16.0;
+}
+
 void fragment() {
+	if (v_gone.x + v_gone.y > 0.0) {
+		float gone = v_gone.x;
+		if (v_gone.y > 0.5) {              // nearer than he is, and over him in the picture
+			vec3 he = (VIEW_MATRIX * vec4(hero.xyz, 1.0)).xyz;
+			float off = length(VERTEX.xy / VERTEX.z - he.xy / he.z);
+			gone = max(gone, 0.86 * (1.0 - smoothstep(0.055, 0.115, off)) * step(he.z + 0.8, VERTEX.z));
+		}
+		if (gone > screen(FRAGCOORD.xy)) {
+			discard;
+		}
+	}
 	float d = dot(normalize(v_normal), normalize(sun));
 	// three blocks of colour; the shade is cooler, like a second woodblock printed over the first
 	vec3 c = v_color * mix(vec3(0.47, 0.44, 0.55), vec3(0.80, 0.77, 0.80), smoothstep(-0.02, 0.02, d));
 	c = mix(c, v_color * 1.06, smoothstep(0.44, 0.48, d));
 	c = mix(c * day, ink, v_flash.y);
+	c = mix(c, mist * mix(vec3(1.0), day, 0.7), v_gone.z);
 	ALBEDO = mix(c, paper, v_flash.x);
 }

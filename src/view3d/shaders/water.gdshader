@@ -16,6 +16,8 @@ uniform float clock = 0.0;   // seconds; stands still under reduced motion
 uniform float race = 0.0;    // how hard the tide runs, 0..1
 uniform float wet = -100.0;  // the height to which the banks are still wet
 uniform float rich = 1.0;    // 0 = low effects: no glints, no current lines
+uniform vec4 fog_ring = vec4(0.0);   // fog round the hero: x, z, clear radius in metres, strength (world/field.gd)
+uniform vec3 mist : source_color = vec3(0.90, 0.84, 0.68);
 varying vec3 v_at;
 varying vec2 v_ground;
 
@@ -140,4 +142,7 @@ void fragment() {
 		ALBEDO = mix(c, lit, f);
 		ALPHA = max(a, f * 0.96);
 	}
+	float off = distance(v_at.xz, fog_ring.xy) - fog_ring.z;
+	float fog = fog_ring.w * (0.22 * step(0.0, off) + 0.22 * step(6.0, off) + 0.2 * step(13.0, off) + 0.16 * step(21.0, off));
+	ALBEDO = mix(ALBEDO, mist * mix(vec3(1.0), day, 0.7), fog);
 }

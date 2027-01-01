@@ -17,6 +17,8 @@ var mat: ShaderMaterial
 var _flow := 0.0
 var _clock := 0.0
 var _was := 0.0
+var _still := 0.0         # 1 = a pond: nothing drifts
+var _land
 
 
 static func height_of(tide: float, line: float) -> float:
@@ -25,8 +27,9 @@ static func height_of(tide: float, line: float) -> float:
 
 func setup(run, land) -> void:
 	visible = not run.land
+	_land = land
 	if run.land:
-		return
+		return           # dry; a rule may still flood it (_flood)
 	mat = ShaderMaterial.new()
 	mat.shader = SHADER
 	mesh = _two_sheets(land._sheet(func(p: Vector2) -> Vector3: return Vector3(p.x * 0.1, 0.0, p.y * 0.1), func(p: Vector2) -> float: return land.height(p)))
@@ -34,17 +37,46 @@ func setup(run, land) -> void:
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_was = run.tide
 	wet = height_of(0.95, run.STAKE_LINE) - 0.5 if run.tide_mode else 0.4   # the tide before this battle was high too
+	_colour(land.scene.get("water", {}) if not land.home else {})
+
+
+## scene.water: "tone" the usual water, "deep" where it is deep; the shallows and the silt follow from them.
+func _colour(w: Dictionary) -> void:
+	if w.has("tone"):
+		var tone := Color(str(w["tone"]))
+		mat.set_shader_parameter("mid", tone)
+		mat.set_shader_parameter("shallow", tone.lerp(Color("c9c398"), 0.4))
+		mat.set_shader_parameter("deep", tone.darkened(0.3))
+		mat.set_shader_parameter("ink", tone.darkened(0.62))
+	if w.has("deep"):
+		mat.set_shader_parameter("deep", Color(str(w["deep"])))
+	_still = clampf(float(w.get("still", 0.0)), 0.0, 1.0)
+
+
+## High water over a field: a sheet whose ground is a little uneven, so that it comes up in the hollows first and runs
+## together (ep04c, ep01). Built the first time a rule asks.
+func _make_flood() -> void:
+	mat = ShaderMaterial.new()
+	mat.shader = SHADER
+	_colour(_land.scene.get("water", {}))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4
+	mesh = _two_sheets(_land._sheet(func(p: Vector2) -> Vector3: return Vector3(p.x * 0.1, 0.0, p.y * 0.1), func(_p: Vector2) -> float: return rng.randf_range(-0.35, 0.3)), false)
+	material_override = mat
+	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_land._lit.append(mat)
+	_land._shine(_land._day)
 
 
 ## The surface, and once more the part of it that lies over the slopes of the banks: the shader lays that on the ground.
-static func _two_sheets(one: ArrayMesh) -> ArrayMesh:
+static func _two_sheets(one: ArrayMesh, banks := true) -> ArrayMesh:
 	var a := one.surface_get_arrays(0)
 	var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
 	var u: PackedVector2Array = a[Mesh.ARRAY_TEX_UV2]
 	var t: PackedInt32Array = a[Mesh.ARRAY_INDEX]
 	var n := v.size()
 	var skin := PackedInt32Array()
-	for i in range(0, t.size(), 3):
+	for i in range(0, t.size() if banks else 0, 3):
 		var lo := minf(u[t[i]].x, minf(u[t[i + 1]].x, u[t[i + 2]].x))
 		var hi := maxf(u[t[i]].x, maxf(u[t[i + 1]].x, u[t[i + 2]].x))
 		if hi > -1.4 and lo < 2.8:
@@ -68,9 +100,16 @@ func set_low(low: bool) -> void:
 
 
 func step(run, delta: float) -> void:
+	var v := get_parent()
+	var told: float = v.water_level if v != null and v.get("water_level") is float else NAN   # a rule's own water
 	if run.land:
-		return
-	level = height_of(run.tide, run.STAKE_LINE) if run.tide_mode else 0.0
+		visible = not is_nan(told) and told > 0.0
+		if not visible:
+			level = 0.0
+			return
+		if mat == null:
+			_make_flood()
+	level = height_of(run.tide, run.STAKE_LINE) if run.tide_mode else (0.0 if is_nan(told) else told)
 	wet = maxf(level, wet - DRY * delta)
 	# the tide runs up the river (west) while it rises and out to sea while it falls; else a slow drift
 	if delta > 0.0:
@@ -78,7 +117,7 @@ func step(run, delta: float) -> void:
 		_was = run.tide
 	if not Access.reduce_motion():
 		_clock += delta
-		_flow = fposmod(_flow + delta * (0.5 - 3.0 * race), TURN)
+		_flow = fposmod(_flow + delta * (0.5 * (1.0 - _still) - 3.0 * race), TURN)
 	position.y = level
 	mat.set_shader_parameter("clock", _clock)
 	mat.set_shader_parameter("flow", _flow)
