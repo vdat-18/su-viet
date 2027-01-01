@@ -11,7 +11,7 @@
   "ally:archer": "soldier_dai/1"
  },
  "end": "yield",
- "ground": {"grass": "#a59a5c", "grass2": "#8c8850", "earth": "#b88a55", "road": "#c49a62", "day": "#e6eaf2", "mist": "#d6d8d4"},
+ "ground": {"grass": "#98a05a", "grass2": "#7b8a4e", "earth": "#b8946a", "road": "#d8b884", "day": "#fbe8d2", "mist": "#d6d8d4"},
  "features": {"palisade": "wall/2", "forest": "tree_light/0"},
  "props": [
   {"m": "hut/3", "at": [0.62, -0.05], "turn": 5},
@@ -21,7 +21,9 @@
   {"m": "gate/2", "at": [0.94, -0.07], "s": 0.8, "haze": 0.15}
  ],
  "patches": [
-  {"kind": "trodden", "at": [0.72, 0.5], "r": [23, 28]},
-  {"kind": "road", "at": [0.6, 0.5], "r": [7, 6]}
+  {"kind": "trodden", "at": [0.72, 0.5], "r": [24, 29]},
+  {"kind": "road", "at": [0.7, 0.5], "r": [22, 2.8]},
+  {"kind": "road", "at": [0.72, 0.5], "r": [2.9, 30]},
+  {"kind": "road", "at": [0.72, 0.5], "r": [6.5, 6]}
  ]
 }

@@ -10,13 +10,14 @@ const DrawKit := preload("res://src/game/draw_kit.gd")
 const QING := Color("3f6ea8")
 const GOLD := Color("f0b62f")
 const SHIELD := "plank_shield/0"
+const FIRES := [[-1, 130, 40], [0, -70, 70], [0, 84, 46], [1, -84, 64], [1, 74, 66], [2, -92, 70], [2, 96, 62]]   # fort (-1 = our camp), pixels
 const LIGHT := ["#7c97e0", "#a8acd8", "#f0b79c", "#ffe6bc"]   # night of 30 Tết, before dawn, first light, morning
 
 var _run_up := 0.0          # how far the shields have gone, battle pixels
 
 
 func cast(_run) -> Array:
-	return ["flag/0", SHIELD]
+	return ["flag/0", "lamp/1", SHIELD]
 
 
 func still(run) -> Array:
@@ -40,6 +41,12 @@ func step(v, run, delta: float, calm: bool) -> void:
 	if v.land_ != null:
 		var n: int = 3 if r.taken[2] or run.boss_dead else clampi(r.leg, 0, 2)
 		v.land_.want_day = v.land_.light_of(LIGHT[n])
+		for i in FIRES.size():      # watch fires: the garrisons feast and keep poor watch; they burn low by daylight
+			var f: Array = FIRES[i]
+			var at: Vector2 = (r.POSTS[f[0]]["p"] if f[0] >= 0 else r.START) + Vector2(f[1], f[2])
+			v.put("lamp/1", at, 0.5 * i, 0.62, Color.WHITE, Color(0.0 if calm else fposmod(r._t * 0.7 + 0.37 * i, 1.0), 0.0, 0.0, 0.2 * i))
+			if n < 2:
+				v.lamp(at, 17.0, (0.95 if n == 0 else 0.7) + (0.0 if calm else 0.05 * sin(r._t * 9.0 + i * 2.0)))
 	_shields(v, run, r, delta, calm)
 
 
