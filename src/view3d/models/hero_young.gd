@@ -1,0 +1,40 @@
+extends RefCounted
+## The player in every battle but Bạch Đằng 938: the nameless young volunteer of the 2D game (assets/art/spr_hero_land.png): hair in a
+## knot, red band with flying ends, red jacket edged with gold, gold sash, green cape, cream trousers, indigo boots, a short
+## straight sword on the back. INVENTED, and the same through all centuries: a storyteller, nobody of history. Never a gun,
+## never a uniform. A child's proportions: big head, wide eyes, no beard.
+const MeshKit := preload("res://src/view3d/mesh_kit.gd")
+const Figure := preload("res://src/view3d/figure_kit.gd")
+const Own := preload("res://src/view3d/own_kit.gd")
+const SIZE := Vector3(1.0, 2.3, 1.4)
+const TRIS := 700
+const VARIANTS := 3   # 0 bow (cung), 1 spear (giáo), 2 oar (chèo): the same order as hero.gd
+const RED := Color("cf3a22")
+const GOLD := Color("eab436")
+const GREEN := Color("3f7a42")
+const SKIN := Color("efbe88")
+
+
+static func build(k: MeshKit, variant := 0) -> void:
+	Figure.person(k, {"coat": RED, "hem": 0.6, "trim": GOLD, "belt": GOLD, "legs": Color("f0e0b8"), "shoes": Color("2f4377"),
+		"skin": SKIN, "sleeve": RED, "cuff": SKIN, "hat_kind": "none", "cape": GREEN, "cape_end": 0.42,
+		"held": ["bow", "spear", "oar"][variant]})
+	Own.collar(k, GOLD, 0.02)
+	k.tone = GOLD   # the sash is knotted in front, two ends hang
+	k.box(Vector3(0.17, 0.15, 0.09), Vector3(0, 0.9, -0.3))
+	k.beam(Vector3(0.03, 0.86, -0.32), Vector3(0.1, 0.46, -0.37), 0.13, 0.04, Vector3.BACK)
+	k.tone = GREEN   # the cape goes over both shoulders
+	k.lathe(PackedVector2Array([Vector2(0.37, 1.34), Vector2(0.17, 1.55)]), 7, Vector3(0, 0, 0.03), Own.wide())
+	Own.head(k)
+	k.tone = Own.INK
+	k.lathe(PackedVector2Array([Vector2(0.315, 1.66), Vector2(0.32, 1.9), Vector2(0.14, 2.07)]), 8, Vector3(0, 0, 0.04))
+	k.ball(0.17, Vector3(0, 2.2, 0.09), 6, 3, 0.95)
+	k.line = 0.0
+	for s: float in [-1.0, 1.0]:   # wide eyes, brows, a lock on the brow
+		k.box(Vector3(0.085, 0.12, 0.05), Vector3(0.105 * s, 1.665, -0.25))
+	k.line = 1.0
+	k.tone = RED
+	k.lathe(PackedVector2Array([Vector2(0.375, 1.76), Vector2(0.31, 1.95)]), 8)
+	Figure.ribbon(k, PackedVector3Array([Vector3(0.05, 1.86, 0.3), Vector3(0.3, 1.94, 0.6), Vector3(0.42, 1.78, 0.98)]), 0.1, 0.26)
+	Figure.ribbon(k, PackedVector3Array([Vector3(0.0, 1.84, 0.3), Vector3(0.05, 1.58, 0.9)]), 0.1, 0.24)
+	k.part(MeshKit.P_BODY)
