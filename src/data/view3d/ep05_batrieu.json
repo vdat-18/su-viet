@@ -1,6 +1,6 @@
 {
  "note": "docs/research/3d-co-dai.md: 248, the wooded hills of Cuu Chan (Nua): green shade, flecks of sun. The elephant is the legend and appears only as light.",
- "button": false,
+ "button": true,
  "cast": {"light": "soldier_north/6", "archer": "soldier_north/7", "heavy": "soldier_north/8", "boss": "general/3", "hero": "hero_young", "ally:spear": "soldier_lac/2", "ally:archer": "soldier_lac/3", "hero_ally": "hero_friend/1"},
  "end": "flee",
  "ground": {"grass": "#5f8a46", "grass2": "#3d6b40", "earth": "#a98a55", "road": "#b99a62", "day": "#eaf3d2", "mist": "#d3e2cc"},

@@ -1,6 +1,6 @@
 {
  "note": "docs/research/3d-co-dai.md: 196 BC on the passes of the north, talk instead of battle. Cold mist, limestone, pines; wind and a red sky when it gets tense.",
- "button": false,
+ "button": true,
  "cast": {"light": "soldier_north/0", "archer": "soldier_north/1", "heavy": "soldier_north/2", "boss": "general/1", "hero": "hero_young", "ally:spear": "soldier_lac/0", "ally:archer": "soldier_lac/1"},
  "end": "yield",
  "ground": {"grass": "#7f9a72", "grass2": "#62815f", "earth": "#b3a07c", "road": "#c4b08a", "day": "#e6efe4", "mist": "#dde5e2"},

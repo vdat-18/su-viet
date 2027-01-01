@@ -1,6 +1,6 @@
 {
  "note": "docs/research/3d-co-dai.md: spring of the year 40 on the Hat river: one mast after the other lets the red cloth fly. No elephants, no column of Ma Vien.",
- "button": false,
+ "button": true,
  "cast": {"light": "soldier_north/3", "archer": "soldier_north/4", "heavy": "soldier_north/5", "boss": "general/2", "hero": "hero_young", "ally:spear": "soldier_lac/0", "ally:archer": "soldier_lac/1", "hero_ally": "hero_friend/0"},
  "end": "flee",
  "ground": {"grass": "#93b652", "grass2": "#77a047", "earth": "#dcb673", "road": "#e2bf80", "day": "#fff6dc", "mist": "#eef0d4"},
@@ -21,6 +21,12 @@
   {"m": "hut/0", "at": [0.2, -0.1], "turn": 10, "s": 1.2},
   {"m": "hut/0", "at": [0.28, -0.12], "turn": -12, "s": 1.2},
   {"m": "hut/0", "at": [0.36, -0.095], "turn": 6, "s": 1.2, "extra": true},
+  {"m": "old_set/14", "at": [0.27, 0.168], "s": 1.1},
+  {"m": "old_set/14", "at": [0.13, 0.565], "turn": 100},
+  {"m": "old_set/14", "at": [0.645, 0.795], "s": 1.05, "turn": 200},
+  {"m": "old_set/14", "at": [0.75, 0.147], "turn": 40},
+  {"m": "old_set/14", "at": [0.21, 0.885], "turn": 60},
+  {"m": "old_set/14", "at": [0.45, -0.012], "turn": 10, "s": 1.15, "extra": true},
   {"m": "standard/5", "at": [0.64, 0.43]},
   {"m": "tent/1", "at": [0.665, 0.56], "turn": -20, "s": 0.85}
  ]

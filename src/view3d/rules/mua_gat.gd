@@ -8,13 +8,15 @@ const Coords := preload("res://src/view3d/coords.gd")
 const TUFTS := 34
 const RIPE := "old_set/0"
 const FLAT := "old_set/1"
+const BIRD := "egret/0"    # long beaks and legs in flight, like the birds on the drums
+const ROUND := 26.0        # seconds from one flight over the fields to the next
 
 var _at: Array[PackedVector2Array] = []   # where the tufts of each field stand, in the order in which they are lost
 var _down := {}              # field * 100 + tuft -> 0..1, how far it is trodden down
 
 
 func cast(_run) -> Array:
-	return [RIPE, FLAT, "old_set/2"]
+	return [RIPE, FLAT, "old_set/2", BIRD]
 
 
 func still(run) -> Array:
@@ -41,7 +43,7 @@ static func trodden(run, p: Vector2) -> bool:
 	return false
 
 
-func step(v, run, delta: float, _calm: bool) -> void:
+func step(v, run, delta: float, calm: bool) -> void:
 	for n: int in run.rule.plots.size():
 		var left := ceili(float(run.rule.plots[n]["grain"]) / run.rule.FULL * TUFTS)
 		for i in TUFTS:
@@ -54,6 +56,19 @@ func step(v, run, delta: float, _calm: bool) -> void:
 				v.put(RIPE, _at[n][i], turn, up * (1.0 - 0.7 * k), Color.WHITE, Color(0, 0, 0, float(i % 10) * 0.1))
 			if k > 0.3:
 				v.put(FLAT, _at[n][i], turn, 1.0)
+	if v.low or calm:
+		return
+	var t: float = run.time_total
+	var k := fposmod(t + 8.0, ROUND) / 15.0
+	if k >= 1.0:
+		return
+	var way := Vector2(0.94, 0.34)
+	var lead: Vector2 = Vector2(-150, 120) + way * (run.WW + 300.0) * k
+	for i: int in 5:
+		var row := float((i + 1) / 2)
+		var p: Vector2 = lead - way * row * 52.0 + way.orthogonal() * row * (34.0 if i % 2 == 0 else -34.0)
+		v.put(BIRD, p, Coords.yaw(way.angle()), 1.5, Color.WHITE, Color(fposmod(t * 1.3 + i * 0.21, 1.0), 1.0, 0, i * 0.2), 13.0 + 0.6 * sin(t + i))
+		v.fx.flats.lay(p.x * Coords.M + 2.0, 0.1, p.y * Coords.M + 3.0, 1.3, 0.7, 0.3, Color(0.23, 0.14, 0.09, 0.22), 0.0, 0.0)
 
 
 func marks(c: Node2D, run) -> void:

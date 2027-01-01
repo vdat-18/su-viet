@@ -6,6 +6,7 @@ extends RefCounted
 ##  5 a sheaf of bronze-headed arrows     6 lotus on a moat (ep02)      7 a potter's kiln, 8 a village well (ep08)
 ##  9 ferns, 10 a pine of the passes (ep03), 11 one post of the siege ring: short stockade, lances, a shelter (ep07)
 ##  12 jars drying beside the kiln (ep08)      13 the rice store of the village: a small house on posts like those on the drums (ep00)
+##  14 a silk-cotton tree (cây gạo) in flower before its leaves, as it stands by villages in the third lunar month (ep04)
 ## Sure: wet rice, drums with a star in the middle and rows of rings, three-edged bronze arrowheads by the ten thousand, pottery of
 ## Đại La. Inferred: the frame of the drum, the shelter, the shapes of kiln and well. Invented: their sizes. No writing on anything.
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
@@ -14,9 +15,9 @@ const Build := preload("res://src/view3d/build_kit.gd")
 const Nature := preload("res://src/view3d/nature_kit.gd")
 const SIZE := Vector3(25.0, 8.0, 25.0)
 const SIZES := [Vector3(3.4, 2.4, 3.4), Vector3(3.6, 0.6, 3.6), Vector3(25, 0.5, 25), Vector3(5.4, 4.6, 3.6), Vector3(9, 6.4, 6.4), Vector3(1.2, 2.4, 1.2),
-	Vector3(6, 1.2, 5), Vector3(7, 5, 6), Vector3(3.6, 3.6, 3.6), Vector3(3.2, 1.6, 3.2), Vector3(5, 10, 5), Vector3(10, 4.4, 5), Vector3(5, 1.6, 3), Vector3(10, 8.4, 8)]
-const TRIS := 700
-const VARIANTS := 14
+	Vector3(6, 1.2, 5), Vector3(7, 5, 6), Vector3(3.6, 3.6, 3.6), Vector3(3.2, 1.6, 3.2), Vector3(5, 10, 5), Vector3(10, 4.4, 5), Vector3(5, 1.6, 3), Vector3(10, 8.4, 8), Vector3(8.5, 11, 8)]
+const TRIS := 800
+const VARIANTS := 15
 const WOOD := Color("7a5230")
 const DARK := Color("4a3120")
 const PALE := Color("b5803f")
@@ -43,7 +44,8 @@ static func build(k: MeshKit, variant := 0) -> void:
 		10: _pine(k)
 		11: _post(k, h, b)
 		12: _jars(k)
-		_: _rice_store(k, b)
+		13: _rice_store(k, b)
+		_: _silk_cotton(k)
 	b.flush()
 
 
@@ -331,3 +333,31 @@ static func _rice_store(k: MeshKit, b: Build) -> void:
 		var at := Vector3(4.75 * s, 8.05, 0)
 		k.tone = Color("6f4526")
 		k.tube(PackedVector3Array([at, at + Vector3(0.35 * s, 0.6, 0), at + Vector3(1.0 * s, 0.5, 0)]), 0.2, 0.04, 4)
+
+
+## Tall grey trunk with buttresses, branches in level tiers, no leaves, red flowers.
+static func _silk_cotton(k: MeshKit) -> void:
+	k.tone = Color("9a8f7c")
+	k.tube(PackedVector3Array([Vector3(0, -0.3, 0), Vector3(0.1, 3.5, 0), Vector3(-0.05, 7.0, 0), Vector3(0.1, 10.4, 0)]), 0.62, 0.16, 6)
+	for i in 3:
+		var a := i * TAU / 3.0 + 0.5
+		k.beam(Vector3(cos(a) * 1.15, -0.2, sin(a) * 1.15), Vector3(0, 1.9, 0), 0.34, 0.3)
+	var n := 0
+	for tier in 3:
+		var y := 4.6 + 2.2 * tier
+		var far := 3.7 - 0.85 * tier
+		for i in 4:
+			var a := i * TAU / 4.0 + tier * 0.75 + 0.3
+			var out := Vector3(cos(a), 0, sin(a))
+			k.tone = Color("8a7f6e")
+			k.beam(Vector3(0, y - 0.5, 0), out * far + Vector3(0, y + 0.75, 0), 0.24, 0.2)
+			for j in 3:
+				n += 1
+				var at := out * far * (0.5 + 0.27 * j) + Vector3(0.45 * sin(n * 2.1), y + 0.45 + 0.3 * j, 0.45 * cos(n * 2.1))
+				k.tone = Color("e2452c") if n % 3 else Color("f26a3c")
+				k.cone(0.66 - 0.06 * tier, 0.72, at, 5)
+	k.tone = Color("e2452c")
+	k.cone(0.7, 0.8, Vector3(0.1, 10.2, 0), 5)
+	for i in 5:   # some have fallen
+		var a := i * 2.4
+		k.cone(0.34, 0.16, Vector3(cos(a), 0, sin(a)) * (1.7 + 0.3 * i), 5)
