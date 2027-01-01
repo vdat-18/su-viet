@@ -243,7 +243,7 @@ func hip_rows(tone: Color, n: int, wide: float, deep: float, ridge: float, low: 
 			for row in 2:
 				var a: Vector3 = at.call(u, row, s)
 				var b: Vector3 = at.call(u, row + 1, s)
-				quad(tone, a - d, a + d, b + d, b - d, Vector3(0, 1, 0.3 * s), 0.07)
+				quad(tone, a - d, a + d, b + d, b - d, Vector3(0, 1, 0.3 * s), 0.14)
 
 
 ## Two courses of straw and a ridge tied down: what makes a roof of thatch. 84 triangles and 8 for each seam.

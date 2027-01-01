@@ -108,7 +108,7 @@ static func _dong_khe(k: MeshKit, b: Kit) -> void:
 	k.tone = Color("6b4526")
 	k.beam(Vector3(-4.2, 7.0, -2.4), Vector3(-4.2, 11.0, -2.4), 0.2, 0.2, Vector3.FORWARD)
 	for q: Array in [[-1.6, 0.9], [1.2, -0.7], [3.0, 1.0]]:   # bald places in the grass of the roof
-		b.floor_patch(SOIL_PALE, Vector3(q[0], 6.5, q[1]), 1.5, 0.8, 0.03)
+		b.quad(SOIL_PALE, Vector3(q[0] - 0.9, 6.5, q[1] - 0.1), Vector3(q[0] + 0.2, 6.5, q[1] - 0.5), Vector3(q[0] + 0.95, 6.5, q[1] + 0.15), Vector3(q[0] - 0.3, 6.5, q[1] + 0.5), Vector3.UP, 0.03)
 	_bags(k, b, Vector3(0.6, 2.45, 0.4), Vector2(4.9, 3.6), 25, 155, 7, 2)
 	# the stockade at the edge of the walking ground is only low posts and a wire-like rail, with a gap in front
 	for i in 18:
