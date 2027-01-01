@@ -67,7 +67,7 @@ static func _hat(k: MeshKit, kind: String, tone: Color, tuft: Variant) -> void:
 		"cap":
 			k.lathe(PackedVector2Array([Vector2(0.34, 1.74), Vector2(0.27, 2.08)]), 6)
 		"four":     # the leather cap with four corners: wide below, narrow and flat on top
-			k.lathe(PackedVector2Array([Vector2(0.46, 1.74), Vector2(0.25, 2.14)]), 4)
+			k.lathe(PackedVector2Array([Vector2(0.43, 1.74), Vector2(0.24, 2.12)]), 4)
 		"cone":     # wide, low and blunt
 			k.lathe(PackedVector2Array([Vector2(0.58, 1.78), Vector2(0.5, 1.87), Vector2(0.16, 2.06)]), 7)
 		"leaf":     # the pointed hat of palm leaf, 19th century and later only
