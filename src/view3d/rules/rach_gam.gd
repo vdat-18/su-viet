@@ -8,7 +8,13 @@ const Coords := preload("res://src/view3d/coords.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
 const WING := "light_boat/9"
 const CREW := "soldier_dai/0"
+const GUNS: Array[Vector2] = [Vector2(0.38, 0.0), Vector2(0.62, 0.0), Vector2(0.5, 1.0), Vector2(0.72, 1.0)]   # batteries: x of the map, 0 north bank, 1 south
+const DARK := Color(0.72, 0.76, 1.0)          # an hour before the sun, and the sun on the river
+const SUN := Color(1.10, 0.93, 0.76)
 const ROWING := 2.0   # toon.gdshader: action 2 + progress
+
+
+var _shot := -1
 
 
 func cast(_run) -> Array:
@@ -29,6 +35,9 @@ func still(run) -> Array:
 ## Battle positions are the rule's own: never a second copy of the numbers here.
 func step(v, run, _delta: float, calm: bool) -> void:
 	var r = run.rule
+	# the night thins with every wave; the last one fights in the sun
+	v.land_.want_day = DARK.lerp(SUN, clampf((run.cycle + (0.5 if r.sprung else 0.0)) / maxf(run.cycles - 0.5, 1.0), 0.0, 1.0))
+	_cannon(v, run, r, calm)
 	var ready: bool = r.in_count >= r.MIN_IN and r.meter >= r.READY
 	Kit.flag(v, r._ring() - Vector2(0, r.RING_R * 0.8), 1.0 if r.sprung else (0.5 if ready else 0.0))
 	var beat := 0.0 if calm else fposmod(r._t * 0.9, 1.0)
@@ -47,6 +56,25 @@ func step(v, run, _delta: float, calm: bool) -> void:
 	for b: Dictionary in r.burning.values():
 		if is_instance_valid(b["u"]):
 			v.flame((b["u"] as Unit).position, 1.4, 1.6)
+
+
+## The batteries of both banks fire while the wings row out: smoke at the muzzles, water thrown up in the stretch.
+func _cannon(v, run, r, calm: bool) -> void:
+	if not r.sprung or r.spring_t > r.TRAVEL + 1.4:
+		_shot = -1
+		return
+	var n := int(r.spring_t / 0.28)
+	if n == _shot:
+		return
+	_shot = n
+	var g: Vector2 = GUNS[n % GUNS.size()]
+	var north := g.y < 0.5
+	var at := Vector2(g.x * run.WW, (run._bank_top() - 14.0) if north else (run._bank_bot() + 14.0))
+	for i in 3:
+		v.smoke(at + Vector2(10.0 * (i - 1), 12.0 if north else -12.0), 1.5, 3.2)
+	if not calm:
+		var x: float = lerpf(r._x0(), r._x1(), fposmod(n * 0.618 + 0.2, 1.0))
+		v.fx.splash(Coords.to3(Vector2(x, lerpf(run._bank_top() + 110.0, run._bank_bot() - 110.0, fposmod(n * 0.381 + 0.3, 1.0))), v.level), 1.7)
 
 
 func _boat(v, p: Vector2, turn: float, act: float, beat: float) -> void:

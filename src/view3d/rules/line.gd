@@ -52,10 +52,24 @@ func step(v, run, delta: float, calm: bool) -> void:
 				near = near or absf(x - _x(i)) < 110.0
 			var act := 3.0 + 0.5 + 0.48 * sin(_t * 1.3 + i) if near and not calm else (3.9 if near else 0.0)
 			v.put(MEN if i % 2 == 0 else "soldier_dai/0", Vector2(_x(i) + 14.0 * sin(i * 2.9), run.LINE_Y + 30.0), 0.15 * sin(i), 1.7, Color.WHITE, Color(beat, act if i % 2 == 0 else 0.0, 0, i * 0.13), 0.1)
+	_homeward(v, delta)
 	_smoke -= delta
 	if _smoke <= 0.0:
 		_smoke = 0.55
 		v.smoke(Vector2(934, 152), 1.1, 1.2)
+
+
+## Quach Quy gives up and goes back to his own bank, north, not along the river as view3d.gd lets others flee.
+func _homeward(v, delta: float) -> void:
+	for d: Dictionary in v.fallen:
+		if str(d["how"]) == "flee":
+			d["how"] = "north"       # any name view3d.gd does not know: he stays as he is and fades at the end
+			d["life"] = 5.0
+		if str(d["how"]) == "north":
+			var k := float(d["t"]) / float(d["life"])
+			var x: Transform3D = d["x"]
+			var b := Basis(Vector3.UP, lerp_angle(x.basis.get_euler().y, 0.0, minf(delta * 1.6, 1.0))).scaled(x.basis.get_scale())
+			d["x"] = Transform3D(b, x.origin + Vector3(0, 0, -4.6 * delta * smoothstep(0.06, 0.3, k)))
 
 
 ## Where a section goes: a raft that was at the line in the last frame is gone and points are missing.

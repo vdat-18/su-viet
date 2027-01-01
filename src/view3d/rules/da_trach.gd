@@ -6,7 +6,7 @@ extends RefCounted
 const Kit := preload("res://src/view3d/rules_kit.gd")
 const Coords := preload("res://src/view3d/coords.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
-const NIGHT := Color(0.50, 0.58, 0.86)
+const NIGHT := Color(0.40, 0.48, 0.78)
 const LIANG := Color("2d5aa0")
 const MUD := Color("7d6a45")
 
@@ -81,10 +81,10 @@ func marks(c: Node2D, run) -> void:
 	var r = run.rule
 	_shoal(c, r.island, r.ISLAND_R * 1.06, Color(MUD, 0.5))
 	var hunted: bool = r.alert > 0.0
-	Kit.ring(c, r.island, r.ISLAND_R, -1.0, UI.GREEN, hunted)
+	Kit.ring(c, r.island, r.ISLAND_R, -1.0, Color(UI.JADE, 1.0 if hunted else 0.45), hunted)
 	for cp: Dictionary in r.camps:
 		if cp["burned"]:
-			_shoal(c, cp["p"], 78.0, Color(0.16, 0.12, 0.1, 0.5))
+			_shoal(c, cp["p"], 96.0, Color(0.16, 0.12, 0.1, 0.25))
 		else:
 			Kit.ring(c, cp["p"], r.RAID_R, cp["prog"], UI.GOLD if r._night else Color(UI.PAPER, 0.35), r._night)
 
@@ -105,7 +105,7 @@ func key(run) -> int:
 
 func words(run) -> Array:
 	var r = run.rule
-	var out: Array = [Kit.word(r.island + Vector2(0, 60), r._s("dt_island"), "", -1.0, 1.0, UI.GREEN.lightened(0.45))]
+	var out: Array = [Kit.word(r.island + Vector2(0, 60), r._s("dt_island"), "", -1.0, 1.0, UI.PAPER)]
 	for c: Dictionary in r.camps:
 		if c["burned"]:
 			out.append(Kit.word(c["p"] + Vector2(0, 40), r._s("dt_raided"), "✓", -1.0, 1.0))

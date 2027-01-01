@@ -5,18 +5,222 @@
   "light": "small_ship/2",
   "archer": "small_ship/3",
   "heavy": "big_ship/2",
-  "boss": {"m": "general/4", "boat": "big_ship/3"},
-  "hero": {"m": "hero_young", "boat": "sampan/0"},
-  "ally:spear": {"m": "soldier_lac/4", "boat": "sampan/0"},
-  "ally:archer": {"m": "soldier_lac/3", "boat": "sampan/0"},
-  "hero_ally": {"m": "hero_friend/2", "boat": "sampan/0"}
+  "boss": {
+   "m": "general/4",
+   "boat": "big_ship/3"
+  },
+  "hero": {
+   "m": "hero_young",
+   "boat": "sampan/0"
+  },
+  "ally:spear": {
+   "m": "soldier_lac/4",
+   "boat": "sampan/0"
+  },
+  "ally:archer": {
+   "m": "soldier_lac/3",
+   "boat": "sampan/0"
+  },
+  "hero_ally": {
+   "m": "hero_friend/2",
+   "boat": "sampan/0"
+  }
  },
  "end": "wreck",
- "ground": {"grass": "#8f9a4a", "grass2": "#7f8a45", "earth": "#7a6a4a", "day": "#e8eeea", "mist": "#dfe6e0"},
- "water": {"tone": "#6f8f8c", "deep": "#56746f", "still": true, "sea": "none"},
- "features": {"reeds": "reeds/0"},
+ "ground": {
+  "grass": "#8a9450",
+  "grass2": "#76843f",
+  "earth": "#75664a",
+  "day": "#e8eeea",
+  "mist": "#dfe6e0"
+ },
+ "water": {
+  "tone": "#6f8f8c",
+  "deep": "#56746f",
+  "still": true,
+  "sea": "none"
+ },
+ "features": {
+  "reeds": "reeds/0"
+ },
  "props": [
-  {"m": "reeds/0", "at": [0.2, -0.02], "s": 1.6},
-  {"m": "reeds/0", "at": [0.6, -0.02], "s": 1.6}
- ]
+  {
+   "m": "reeds/0",
+   "at": [
+    0.03,
+    -0.01
+   ],
+   "s": 1.5,
+   "turn": 0
+  },
+  {
+   "m": "reeds/0",
+   "at": [
+    0.12,
+    -0.03
+   ],
+   "s": 1.7,
+   "turn": 47
+  },
+  {
+   "m": "reeds/0",
+   "at": [
+    0.2,
+    -0.02
+   ],
+   "s": 1.6,
+   "turn": 94
+  },
+  {
+   "m": "reeds/0",
+   "at": [
+    0.29,
+    -0.01
+   ],
+   "s": 1.4,
+   "turn": 141
+  },
+  {
+   "m": "reeds/0",
+   "at": [
+    0.38,
+    -0.03
+   ],
+   "s": 1.8,
+   "turn": 188
+  },
+  {
+   "m": "reeds/0",
+   "at": [
+    0.47,
+    -0.01
+   ],
+   "s": 1.5,
+   "turn": 235
+  },
+  {
+   "m": "reeds/0",
+   "at": [
+    0.6,
+    -0.02
+   ],
+   "s": 1.6,
+   "turn": 282
+  },
+  {
+   "m": "reeds/0",
+   "at": [
+    0.7,
+    -0.03
+   ],
+   "s": 1.7,
+   "turn": 329
+  },
+  {
+   "m": "reeds/0",
+   "at": [
+    0.79,
+    -0.01
+   ],
+   "s": 1.5,
+   "turn": 16
+  },
+  {
+   "m": "reeds/0",
+   "at": [
+    0.9,
+    -0.02
+   ],
+   "s": 1.7,
+   "turn": 63
+  },
+  {
+   "m": "reeds/0",
+   "at": [
+    0.99,
+    -0.01
+   ],
+   "s": 1.6,
+   "turn": 110
+  },
+  {
+   "m": "reeds/0",
+   "at": [
+    0.08,
+    1.0
+   ],
+   "s": 1.3,
+   "turn": 0
+  },
+  {
+   "m": "reeds/0",
+   "at": [
+    0.22,
+    1.01
+   ],
+   "s": 1.3,
+   "turn": 61,
+   "extra": true
+  },
+  {
+   "m": "reeds/0",
+   "at": [
+    0.36,
+    1.0
+   ],
+   "s": 1.3,
+   "turn": 122
+  },
+  {
+   "m": "reeds/0",
+   "at": [
+    0.52,
+    1.01
+   ],
+   "s": 1.3,
+   "turn": 183,
+   "extra": true
+  },
+  {
+   "m": "reeds/0",
+   "at": [
+    0.66,
+    1.0
+   ],
+   "s": 1.3,
+   "turn": 244
+  },
+  {
+   "m": "reeds/0",
+   "at": [
+    0.8,
+    1.01
+   ],
+   "s": 1.3,
+   "turn": 305,
+   "extra": true
+  },
+  {
+   "m": "reeds/0",
+   "at": [
+    0.94,
+    1.0
+   ],
+   "s": 1.3,
+   "turn": 6
+  }
+ ],
+ "border": {
+  "north": [
+   "reeds/0",
+   "reeds/1",
+   "reeds/0",
+   "tree_light/0"
+  ],
+  "south": [
+   "reeds/0",
+   "reeds/1"
+  ],
+  "every": 42
+ }
 }
