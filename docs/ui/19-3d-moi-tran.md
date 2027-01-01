@@ -391,6 +391,7 @@ Kiểm thử chung, chạy vòng qua mọi tệp trận:
 | Tờ 18 ghi cũ | ghi 50°, 32°, 88 m; mã là 43°, 38°, 62 m (chạm 54 m) | người đang giữ tờ 18 sửa |
 
 ## 10. Cần người quyết
+Chốt tạm ở mục 11.0.
 1. Trận bộ có lùi máy quay để thấy rộng như 2D không? Đổi lại lính nhỏ đi.
 2. Sông trên trận bộ: dải nước phẳng (đề xuất) hay đào lòng thật (đẹp hơn, lệch mặt đi)?
 3. Cây che vua: hạ tán hay chấm thưa? Cần xem ảnh thật ở `ep05`, `ep18`.
@@ -402,3 +403,262 @@ Kiểm thử chung, chạy vòng qua mọi tệp trận:
 - Godot, biên dịch pipeline: https://docs.godotengine.org/en/stable/tutorials/performance/pipeline_compilations.html
 - Godot, tối ưu 3D: https://docs.godotengine.org/en/stable/tutorials/performance/optimizing_3d_performance.html
 - MDN, WebGL best practices: https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices
+
+---
+
+## 11. Kế hoạch dựng (gộp bốn tờ khảo sát)
+Chỗ nào khác mục 3, 5, 6.3, 8 và 10 thì theo mục này. Phiếu sử: **CĐ** = `docs/research/3d-co-dai.md` (00–08), **TĐ** = `3d-trung-dai.md` (10–19b), **HĐ** = `3d-can-hien-dai.md` (19c–27), `938-3d.md` (11). Người dựng đọc phiếu của trận mình rồi mới làm; bảng dưới chỉ chia việc, không thay phiếu. Trần tam giác và mốc giờ là **đề xuất, chưa đo**.
+
+Chia người: **K1, K2** (khung), **M1–M6** (mô hình), **T1–T6** (trận). M và T chạy song song; nếu phải dùng chung người thì bộ nối luật viết sau lượt 1 của M.
+
+### 11.0 Chốt tạm để không ai phải chờ
+Người điều phối đổi được; chưa đổi thì làm theo.
+
+| Chỗ vướng | Làm |
+|---|---|
+| Cỡ người trên bộ | một hàm `Scenes.tall(u)`: nhẹ ~5 m, nặng ~7,5 m, tướng là người ~10 m. Hổ, sóng, giông, đồn giữ cỡ 2D. Thanh máu, ngắm, lúc ngã dùng chung hàm đó. Vòng chân vẫn đúng `radius` |
+| Máy quay trận bộ | lùi từ 62 lên ~76 m, rồi xem ảnh; lính nhỏ quá thì bớt |
+| Sông trên trận bộ | dải nước phẳng, không đào |
+| Cây che người chơi | tán quanh vua bỏ bớt điểm vẽ (chấm thưa) trong `toon`, không trong suốt |
+| Người chơi | `hero_young` ở **mọi trận trừ 11**. `hero.gd` là Ngô Quyền (HĐ ghi "DÙNG LẠI `hero`" là hiểu hình 2D). Không bao giờ cầm súng |
+| Cướp (04b 04c 08 14 19 19b 19c 21b) | một bộ `bandit`, gươm **thẳng** bản rộng; HĐ ghi đao cong: bỏ. Không mang dấu của dân tộc hay triều đại nào |
+| Voi | chỉ 05 (ảnh hiện, kèm chữ truyền thuyết), 17b, 21. **Không** ở 04, 20; 18 giữ không voi theo `army_types.json`, Toàn thư chép năm voi: hỏi giáo viên |
+| Địch ở 00 / 01 | thú / loài nước cưỡi sóng. 23, 23b, 24, 25b, 26, 26b, 27: gió, mưa, đá, sâu, sóng; **không có lính**. 19c: lính là cướp, tướng là hổ |
+| 04b | khung thế kỷ VII–X (có tháp gạch) |
+| 13 / 15 | doi cát ngập 0,2 m / lũy thấp 1,2 m có khe trên bãi ngập; không đổi luật |
+| 17 | chỉ sửa cảnh: bên phải là sông và rừng, biển ở phía trái xa; không lật trận |
+| 17b | sân và lũy theo Đa Bang; đá thấp dưới 0,8 m; cổng đá chỉ ở hậu cảnh |
+| 19b, đồi A1 (25) | hàm `lift(p)` nâng người **khi vẽ**; nếu vòng báo lệch thì hạ lũy, gò xuống dưới 0,5 m |
+| 22 | luật đang bỏ ba tuyến hào (trận nước). 3D vẽ **xuồng đổ bộ** trên nước nông, **không vẽ hào như chỗ nấp**; sửa luật 2D là việc riêng |
+| Quốc kỳ | chỉ 24, sao 1945 mập. 22 tàu không cờ; 24b, 25 đồn cờ nheo xám trơn; nơi khác cờ trơn không chữ |
+| Người thật thế kỷ 20 | không dựng. Lễ đài Ba Đình để trống |
+| Áo trong tủ đồ | chưa có trong 3D đợt này |
+| Mặc định 2D hay 3D | trận đạt mức A (11.4) mới hiện nút 3D; 2D luôn còn chọn được. Lấy 3D làm mặc định hay không: người điều phối quyết |
+
+Kết thúc của tướng, khóa `end` trong tệp trận:
+
+| `end` | Trận |
+|---|---|
+| `flee` (quay lưng, lui) | 00, 04, 05, 07, 15, 17b, 19c, 20, 21, 22 |
+| `caught` (bị bắt sống) | 17 |
+| `wreck` (thuyền gãy như 938) | 06, 11, 13 |
+| `calm` (tan, hạ, rút) | 01, 23, 23b, 24, 25b, 26, 26b, 27 |
+| `silent` (đồn im, khói, hạ cờ) | 24b, 25 |
+| `yield` (buông vũ khí, quỳ, mờ dần; mặc định) | 02, 03, 04b, 04c, 08, 10, 12, 14, 16, 18, 19, 19b, 21b, 23a |
+
+Không máu, không xác nằm lại, không chém. Lính là người ở 22, 23a, 24b, 25: lùi hoặc mờ như khói, không dùng động tác ngã.
+
+### 11.1 Thư viện chung: 54 tệp mới, 6 nhóm
+Mỗi tệp `src/view3d/models/<tên>.gd`, chỉ một nhóm được sửa. Bộ đồ nghề riêng: M2 `era_kit.gd` (mũ, giáp), M3 `modern_kit.gd` và `beast_kit.gd`, M4 `build_kit.gd`, M5 `hazard_kit.gd`; `figure_kit`, `troop_kit`, `ship_kit`, `mesh_kit` không ai sửa, thiếu gì thì viết trong bộ của mình. Số sau dấu `/` là kiểu, **đóng băng ở bước 0**.
+
+**M1 – Phe ta (6 tệp)**
+
+| Tệp | Kiểu | Trần | Trận |
+|---|---|---|---|
+| `hero_young` | 0 cung, 1 giáo, 2 chèo (cùng thứ tự `hero`) | 700 | 37 trận, trừ 11 |
+| `soldier_lac` | khố: 0 giáo–khiên, 1 nỏ; áo chui đầu: 2 giáo, 3 nỏ, 4 sào | 450 | 00–06 (trừ 04b, 04c) |
+| `soldier_cham` | giáp mây: 0 giáo–khiên, 1 nỏ; dân cảng Óc Eo: 2 giáo, 3 cung | 450 | 04b; 04c |
+| `soldier_dai` | mũ da bốn cạnh 0 giáo, 1 cung (10 12–15 17b); Trần 2 lao, 3 nỏ (16 17); Lam Sơn 4 giáo, 5 cung, 6 ngồi nấp (18); nón son 7 giáo, 8 cung (19); Tây Sơn khăn đỏ 9 giáo, 10 cung (20 21); Nguyễn áo đỏ 11 giáo, 12 cung (21b 22); Yên Thế 13 giáo, 14 súng (23a) | 450 | 10, 12–19, 20–23a |
+| `villager` | 0 nam, 1 nữ, 2 trẻ, 3 gánh, 4 gậy, 5 cung, 6 học trò | 350 | dân cần cứu 00–19b; quân ta 19b 19c |
+| `hero_friend` | 0 Trưng Trắc, 1 Bà Triệu, 2 Triệu Quang Phục, 3 Phùng Hưng, 4 Đinh Bộ Lĩnh, 5 Lê Hoàn, 6 Lý Thường Kiệt, 7 Phạm Ngũ Lão, 8 Trần Hưng Đạo, 9 Hồ Nguyên Trừng, 10 Lê Lợi, 11 Nguyễn Huệ, 12 Nguyễn Tri Phương | 800 | 04–07 12 13 15–18 20–22; làm sau cùng |
+
+**M2 – Địch tới 1789 và tướng (8 tệp)**
+
+| Tệp | Kiểu | Trần | Trận |
+|---|---|---|---|
+| `soldier_north` | mỗi đời 3 kiểu (nhẹ, nỏ, nặng): 0–2 Nam Việt, 3–5 Hán, 6–8 Ngô, 9–11 Lương | 450, nặng 550 | 02 03; 04; 05; 06 |
+| `soldier_lord` | lính sứ quân, người Việt, áo nâu đồng bộ: 0 nhẹ, 1 cung, 2 nặng | 450 | 12 |
+| `soldier_song` | 0 giáo, 1 nỏ, 2 giáp lá + khiên | 450 / 550 | 13 15 |
+| `soldier_yuan` | 0 giáo, 1 cung, 2 giáp lá | 450 / 550 | 16 17 |
+| `soldier_ming` | 0 giáo, 1 cung, 2 giáp lá + khiên | 450 / 550 | 17b 18 |
+| `soldier_qing` | 0 đao, 1 cung, 2 khiên mây | 450 / 550 | 21 |
+| `bandit` | 0 nhẹ, 1 cung, 2 nặng, 3 thủ lĩnh | 450, thủ lĩnh 900 | 04b 04c 08 14 19 19b 19c 21b |
+| `general` | 0 Nam Việt (02), 1 tiên phong (03), 2 Tô Định, 3 Lục Dận, 4 Dương Sàn, 5 Cao Chính Bình, 6 Trần Bảo, 7 Đỗ Cảnh Thạc, 8 Hầu Nhân Bảo, 9 Quách Quỳ, 10 Toa Đô, 11 Ô Mã Nhi, 12 Trương Phụ, 13 Liễu Thăng, 14 Tôn Sĩ Nghị, 15 Chiêu Tăng | 1.000 | 02–07 10 12 13 15–18 20 21 |
+
+Lính Đường (07) và Nam Hán (10): `soldier_han`, `officer_han` có sẵn. Không cánh chuồn, không ô rồng cho Tô Định, Cao Chính Bình; không đại đao cong trước ep10.
+
+**M3 – Người hiện đại và thú (7 tệp)**
+
+| Tệp | Kiểu | Trần | Trận |
+|---|---|---|---|
+| `soldier_west` | 1858: 0–2; 1909: 3 lính bản xứ nón dẹt, 4 súng, 5 nặng; 1950: 6–8; 1954: 9–11; 12 chỉ huy càn quét (boss 23a) | 500, boss 900 | 22 23a 24b 25 |
+| `soldier_vm` | 1950: 0 xung phong, 1 súng trường; 1954: 2, 3; 4 cầm xẻng | 500 | 24b 25 |
+| `people_new` | 0 nam nón lá, 1 nữ, 2 đèn lồng, 3 mo tre, 4 ngồi, 5 học trò/áo dài, 6 xẻng, 7 ném bao đất, 8 gùi, 9 gùi có lá, 10 phu trạm | 400 | 19c 21b 22 23 23b 24 24b 25 25b 26 26b 27 |
+| `elephant` | 0 không bành (05), 1 nhà Hồ, 2 Tây Sơn khăn đỏ | 900 | 05 17b 21 |
+| `horse` | 0 ngựa không, 1 có người cưỡi, 2 thồ | 600 | 16 17b 18 21b |
+| `tiger` | 0 | 800 | 00 19c |
+| `beast` | 0 lợn rừng, 1 bò tót, 2 trâu | 500 | 00; 26b |
+
+**M4 – Nhà, lũy, đồn (10 tệp)**
+
+| Tệp | Kiểu | Trần | Trận |
+|---|---|---|---|
+| `wall` | khúc 4 m: 0 rào cọc, 1 lũy đất, 2 lũy có cọc, 3 gạch xám, 4 gạch đỏ, 5 đá thấp 0,7 m, 6 rào tre làng, 7 tường đất lỗ châu mai | 80–120 | 0: 00 01 02 04 04c 08 10 12 14 17b 19 19c 21; 1, 2: 02 07 08 12 15 17b 19b 21 25; 3: 14; 4: 19; 5: 17b; 6: 19c 21 23 23b 24 26 26b; 7: 23a |
+| `gate` | 0 tre, 1 gỗ mái tranh, 2 Đại La gạch chân lầu gỗ, 3 gạch 1 vòm, 4 đá 3 vòm, 5 gạch 5 vòm lầu thấp, 6 cửa Thăng Long 1789; cánh lũy 7 chắc, 8 nứt, 9 đổ | 250; 2–6: 1.200 | 04c; 02 04 08 10; 07 08; 14; 17b; 19; 21; 19b |
+| `hut` | 0 tranh sát đất, 1 sàn Đông Sơn, 2 sàn Óc Eo, 3 ngói thấp, 4 nhà trạm, 5 lán rừng, 6 sàn bờ kênh | 350–500 | 04 08 12 14 16 17b 19b–21 22–23b 24 26 26b; 00–02; 04c; 10 14 19; 21b; 23a 25b; 27 |
+| `tent` | 0 sứ giả, 1 trại địch, 2 trại cháy | 250 | 03; 06 15 21 |
+| `tower` | 0 chòi tranh, 1 chòi gỗ có cờ | 250 | 20 21 21b; 12 19b |
+| `granary` | 0 đầy, 1 dỡ dở, 2 trống, 3 bị cướp; 4 kho nhỏ Đông Sơn | 350 | 16; 00 |
+| `hall` | 0 đình làng, 1 tháp Chăm xa | 700 | 23b 24 26b; 04b |
+| `fort` | 0 đồn Đông Khê, 1 đồn A1, 2 gò cây trụi | 900 | 24b; 25 |
+| `trench` | 0 bờ hào + bao cát, 1 đoạn chưa đào | 120 | 23a 25 |
+| `bridge` | 0 ván nhỏ; cầu gỗ 1 lành, 2 hỏng, 3 gãy | 500 | 25; 26 |
+
+**M5 – Thiên tai và đồ vật (13 tệp)**
+
+| Tệp | Kiểu | Trần | Trận |
+|---|---|---|---|
+| `storm` | boss: 0 giông đêm, 1 mưa giông, 2 lốc, 3 bão | 900 | 23; 23b; 24; 27 |
+| `gust` | 0 xoáy lá, 1 cụm mưa, 2 mây thấp, 3 sóng ngắn, 4 sóng lũ | 300 | 23 23b 24 25b(1) 26b(0) 27 |
+| `slide` | boss 0 lở núi; 1 đá lăn, 2 đá văng, 3 khối đất | 900 / 200 | 26; 25b (1, 3) |
+| `flood` | boss 0 Thủy Tinh trong sóng, 1 lũ cuốn gỗ | 1.000 | 01; 25b |
+| `water_folk` | 0 cá chép, 1 rùa, 2 cá sấu, đều trên sóng | 400 | 01 |
+| `pest` | 0 rầy, 1 bọ cánh, 2 sâu béo, 3 boss đàn sâu | 250 / 1.200 | 26b |
+| `flag` | vải trắng để nhuộm: 0 đuôi nheo, 1 vuông nhỏ (sĩ quan), 2 cờ trắng, 3 cờ cuộn, 4 trại cờ bệ gỗ (vật giữ), 5 đỏ sao 1945 | 80, bệ 400 | 02 04 07 08 10 12–14 16–19b 21 21b 23a 26 và `squads`, `army`; 5 chỉ 24 |
+| `gun` | 0 nỏ lớn, 1 súng đồng nhà Hồ trên giá gỗ, 2 thần công bờ, 3 máy bắn đá kéo dây | 500 | 02; 17b; 20 22; 15 |
+| `lamp` | 0 đèn lồng cọc, 1 bếp lửa, 2 bàn đèn lớp học | 400 | 23 23b 24 |
+| `field` | 10 x 7 m: 0 hoang, 1 khô, 2 xanh, 3 chín | 200 | 00 16 19b 19c 21 26b 27 |
+| `cart` | 0 xe bò lương, 1 bè lương, 2 xe đạp thồ | 400 | sự kiện mọi trận; 07 16 18; 25 |
+| `goods` | 0 bao, 1 chum sọt, 2 gỗ trầm ngà, 3 quầy chợ, 4 bao cát | 150 | 03 04b 04c 06–08 14 16 18 19 24b 25 25b 26 27 |
+| `log` | 0 ba khúc gỗ chắn, 1 đống đá, 2 cột bảng (chữ do `labels`) | 150 | 13 21 24b 25b 26; 21b 24 |
+
+**M6 – Cây đá và thuyền (10 tệp, thêm kiểu cho 5 tệp cũ)**
+
+| Tệp | Kiểu | Trần | Trận |
+|---|---|---|---|
+| `rock` | 0–2 tảng, 3 gò rơm (16), 4 vách đá vôi xa | 60; 4: 300 | mọi trận bộ; 4: 12 18 24b 25 25b |
+| `tree_light` | 0 rừng lá, 1 rừng tre, 2 cây trụi; không nét mực | 120 | trận có `trees` |
+| `reeds` | 0 lau, 1 cỏ cao, 2 cỏ lầy | 60 | trận có `clumps`, lầy |
+| `tree` + | 3 đa, 4 chuối, 5 cọ/thốt nốt, 6 dừa nước | 350 | 03 04 04b 04c 05 19 19b 20 23 27 |
+| `sampan` | 0 độc mộc, 1 xuồng ba lá, 2 ghe mui, 3 xuồng cứu hộ, 4 xuồng đổ bộ 1858 | 600; 3, 4: 1.500 | 01 06; 14 19 19c 20 22 27 |
+| `raft` | Tống: 0 giáo, 1 nỏ, 2 bè lớn giáp, 3 bè chỉ huy | 1.800 | 15 |
+| `junk` | Nguyên: 0 thuyền lớn, 1 chỉ huy | 2.400 | 17 |
+| `trade_ship` | 0 buôn Đông Nam Á, 1 Phù Nam đầu cá, 2 thuyền vua 1010 | 1.500 | 04b; 04c; 14 |
+| `siam_boat` | 0 thon, 1 súng mũi, 2 lớn, 3 soái thuyền | 2.000 | 20 |
+| `steam_ship` | 0 tàu hơi nước, 1 soái hạm 3 cột | 2.400 | 22 |
+| `jetty` | 0 bến gỗ, 1 miệng rạch có lau | 300 | 04b 14 16; 20 |
+| `small_ship` +, `big_ship` +, `light_boat` +, `stake` + | đổi quân và cờ: Lương (06), Tống (13), Nguyên (17, chỉ thuyền nhỏ); `light_boat`: lính Lạc, mũ da, **Trần đuôi xòe**, Tây Sơn; `stake`: phủ cỏ (17), chông thấp (02 17b 21 22) | như cũ | **chỉ làm khi người giữ 938 đã nộp**; chỉ thêm kiểu ở cuối |
+
+Trận nước 15: thuyền ta dùng `light_boat` kiểu mũ da. Trận 22: thuyền ta là `sampan/1`.
+
+### 11.2 Khung: hai người, làm trước
+**K1 – nền và chuyển động.** Giữ `world/*`, `ground_canvas.gd`, `fx3d.gd`, `shaders/*`.
+1. `world/field.gd`: đọc `terrain.zones/solids/trees/clumps` → đá, tường, nhà, rừng, lau, cọc; một lưới dải cho đường, sông, hào, lầy, cồn. Nhận `features` để thay mô hình.
+2. Màu đất, nước, `day`, `mist` theo tệp trận; cảnh sông không cố định "biển bên phải" (17), mực nước đặt được từ luật (01, 04c), đêm–ngày (06).
+3. Vòng sương quanh vua; tán thưa quanh vua; `lift(p)`.
+4. Trong `toon`: thế "bốn chân" (chân đi chéo cặp, không gập khuỷu) cho thú, thưa chấm dần khi `yield`, `calm` và lính thế kỷ 20 rút. Không thêm shader.
+5. `fx3d`: mưa, gió, khói, lửa, đạn nổ, lấp lánh của `secrets`. Đạn thêm trong `projectile`: 4 đạn, 5 bao cát, 6 đốm sáng.
+
+**K2 – chỗ nối.** Giữ `view3d.gd`, `models.gd`, `batch.gd`, `labels.gd`, `timeline.gd`, `dev_stage.gd`, `model_room.gd`, `export_presets.cfg`, kiểm thử.
+1. `models.gd` nạp theo tên; mô hình thiếu thì vẽ cục xám đúng cỡ và báo lỗi, **không** rơi về lính Hán.
+2. `scenes.gd` đọc `src/data/view3d/<bài>.json`, khóa mục 6.3 cộng `as` (`person`, `boat`, `beast`, `cloud`, `fort`: cách đặt, lắc, đổ bóng), `boat` (thuyền dưới người chơi), `shot` (đạn theo loại quân), `end`. Hiện `_boat` luôn đặt `boss/0` và `hero` lên thuyền: thay bằng `cast`.
+3. Bộ nối luật mục 6.4, tra theo **`mode.rule`** chứ không theo `run.rule`, vì `line` (15) nằm trong `run.gd`. Ba mảnh sẵn: vòng, nhãn, cờ đổi màu.
+4. `labels`: máu và mũi tên của vật giữ, mũi tên mép, dấu nấp, thanh bắt sống, chữ của luật. Cờ sĩ quan, cờ trắng, cờ quân ta; xe, bè, dân cần cứu.
+5. Tạo sẵn **đủ 38 tệp trận** bằng tên mô hình ở 11.1, rồi giao hẳn cho T. Kiểm thử lặp qua 38 tệp (mục 8), cả `run.rule == null`.
+
+K1 trả cho K2: `props()`, `step()`, `lift(p)`. Hai bên chốt ba hàm này trước khi viết.
+
+### 11.3 38 trận, 6 nhóm
+T giữ tệp trận, bộ nối luật và mô hình riêng của mình. "Còn lại" = sau khi có thư viện và khung.
+
+**T1 – Cổ, trên bộ (7).** Trận mở đường: **08**.
+
+| Trận | Còn lại |
+|---|---|
+| 08 | chỉ tệp trận; sân đất nện trong lũy, lầu xa. Giếng, lò gốm nếu dư giờ |
+| 00 | `mua_gat`: số khóm lúa theo `grain`; vật giữ là kho thóc |
+| 02 | `co_loa`: nỏ xoay, tên bay; riêng `arrow_store`; ba vòng lũy đất, không ngói đỏ |
+| 03 | `trieu_da`: lều sứ, cờ gió theo độ căng; sương |
+| 04 | `tap_hop`: cờ cuộn → bung; đồn rào cọc; nam nữ lẫn lộn |
+| 05 | `ba_trieu`: voi vàng mờ khi lướt, chữ "(truyền thuyết)"; rừng rậm, sương |
+| 07 | `mai_thuc_loan`: xe lương, năm chốt vây, cổng. Trận của Phùng Hưng |
+
+**T2 – Sông nước (7).** Mở đường: **20**.
+
+| Trận | Còn lại |
+|---|---|
+| 11 | người đang làm 938 giữ; T2 chỉ kiểm lại sau khi khung đổi |
+| 17 | tệp trận trên cảnh 11: xuân ấm, hướng sông ngược, cọc phủ cỏ, không mũ sắt to, bắt sống |
+| 13 | `le_hoan`: doi cát ngập, gỗ chắn, cọc thưa; mưa phùn |
+| 15 | `line`: lũy có khe, độ hỏng theo `line_hp`; lều Tống bờ bắc, cầu phao cháy |
+| 06 | `da_trach`: đảo lau không khói, trại cháy, đêm–ngày |
+| 01 | `hong_bang`: mép lũ chạy, riêng `mound` cao dần, rào tre; chữ "Truyền thuyết" |
+| 20 | `rach_gam`: hai miệng rạch, chòi, thuyền phục, lửa; không voi, không ghi chú triều |
+
+**T3 – Làng, bến, cướp (7).** Mở đường: **19**.
+
+| Trận | Còn lại |
+|---|---|
+| 19 | chỉ tệp trận; riêng `stele` (bia trên rùa, không chữ, không đánh hỏng), đặt ở rìa |
+| 14 | `doi_do`: riêng cọc đo; thuyền vua không có vua; cướp nâu, vàng chỉ ở khăn |
+| 19b | `luy_thay`: lũy leo được, ba cổng 3 mức; không dấu Trịnh hay Nguyễn |
+| 19c | `khai_hoang`: hoang → xanh; có nhà và ruộng cũ sẵn; không người Chăm, Khmer bên địch |
+| 21b | `tram_dich`: ba nhà trạm, cờ trơn, ngựa buộc |
+| 04b | `cang_buon`: hai vũng nước nông, thuyền cập bến; không đánh quanh tháp |
+| 04c | `nuoc_oceo`: nước lên 0,7 m, nền sân vẫn ló, kênh thẳng |
+
+**T4 – Trận bộ lớn 931–1789 (6).** Mở đường: **18**.
+
+| Trận | Còn lại |
+|---|---|
+| 18 | `chi_lang`: đoàn quân trên đường, lính nấp rồi bung, bãi lầy, vách đá phía bắc |
+| 10 | `dai_la`: ba cổng đổi cờ; nhà ngói chỉ ở rìa bắc; không tháp chùa |
+| 12 | `dep_loan`: riêng `camp`, rào thấp 0,8 m, thu phục thì ngồi nghỉ; hai bên đều người Việt, tách bằng khăn đỏ và vòng chân |
+| 16 | `thanh_da`: kho 4 trạng thái; đá thành gò rơm |
+| 17b | `tay_do`: bốn súng nguội/nạp/bắn, đá thấp, voi |
+| 21 | `than_toc`: ba đồn, cửa thành, riêng `plank_shield`; lô đứng yên chia 4 khúc; rạng sáng |
+
+**T5 – Chiến tranh 1858–1973 (5).** Mở đường: **25**.
+
+| Trận | Còn lại |
+|---|---|
+| 25 | `vay_lan`: hào dài theo `dug`, cầu ván, xẻng, vòng pháo, gò A1; không ghi giờ cắm cờ |
+| 24b | `duong_so_4`: hai chốt gỗ, đồn, núi đá vôi |
+| 22 | `ven_bien`: dải biển, tàu nhả khói, cột đất nổ; Sơn Trà xa |
+| 23a | `yen_the`: hào dài dần, rừng ẩn |
+| 25b | `truong_son`: đá, vũng, riêng `crater`; người gùi; rừng thưa quanh đường; không máy bay, bom |
+
+**T6 – Thiên tai và dựng xây 1885–2007 (6).** Mở đường: **23**.
+
+| Trận | Còn lại |
+|---|---|
+| 23 | chỉ tệp trận; đèn là vật giữ, quầng sáng nhạt theo máu |
+| 23b | `nghe_tinh`: dân đi về ngồi quanh lửa, lửa theo máu; không biểu tượng đảng |
+| 24 | `tong_khoi_nghia`: bốn cờ lên dần; riêng `stage` để trống |
+| 26 | `tien_nhanh`: đoàn người, cầu ba mức; không lính, không xe tăng |
+| 26b | `khoan_ruong`: ruộng đổi màu, sâu ngộ nghĩnh; riêng `haystack` có bù nhìn |
+| 27 | chỉ tệp trận; riêng `market_stilt`; không `big_ship`, `small_ship` |
+
+### 11.4 Thứ tự và mốc
+Đồng hồ máy lúc viết: **00:50, 02/01/2027**; hạn **07:30**. Mốc lùi từ hạn, không phải ước lượng đo được.
+
+| Trước | Xong gì |
+|---|---|
+| 01:30 | **Bước 0, hợp đồng:** M nộp mọi tệp ở dạng khối thô đúng tên, `SIZE`, `TRIS`, `VARIANTS`; K2 nộp nạp theo tên và 38 tệp trận. Từ đây không đổi số kiểu |
+| 02:45 | K: địa hình thấy được, cỡ người, máu vật giữ, mũi tên mép. M: lượt 1 (dưới). T viết bộ nối luật dựa trên 6.4 |
+| 03:15 | Sáu trận mở đường chạy được; sửa định dạng lần cuối rồi **đóng băng** |
+| 04:30 | M: lượt 2, hết thư viện trừ `hero_friend` |
+| 05:45 | **38 trận đạt mức A** |
+| 06:45 | mức B cho trận nào kịp; `hero_friend` |
+| 06:45–07:30 | chỉ sửa lỗi: cả bộ kiểm thử, xuất bản, soát `.pck` có `src/data/view3d/*.json`, chụp 38 ảnh, đo 05, 18, 21, 25 và trận đông thuyền |
+
+- **Lượt 1** (đủ mọi trận nhìn đúng thời): `hero_young`, `soldier_lac`, `soldier_dai`; `bandit`, `general`, `soldier_north`; `soldier_west`, `soldier_vm`, `people_new`; `wall`, `hut`, `gate` 0–2, `fort`; `storm`, `gust`, `slide`, `flood`, `flag`; `rock`, `tree_light`, `reeds`, `sampan`, `siam_boat`.
+- **Lượt 2:** phần còn lại; ưu tiên thứ là **địch hoặc tướng** (`water_folk`, `pest`, `tiger`, `beast`, `raft`, `junk`, `steam_ship`, lính Tống–Nguyên–Minh–Thanh), rồi vật của luật, rồi trang trí.
+
+**Mức A (bắt buộc):** quân ta, địch, tướng, vật giữ đúng thứ và đúng thời; mọi vật cản thấy được; vòng báo và mục tiêu đọc được (hình luật còn nằm phẳng vẫn đạt); không sai ở "Tránh" của phiếu; kết quả trận giống 2D; ảnh đen trắng tách được hai phe. **Mức B:** có bộ nối luật, vật riêng, trời và đất theo mùa. 01, 04c, 22 và 25 nên có bộ nối ngay ở mức A, vì hình phẳng khó nói được nước dâng, tàu bắn và hào.
+
+**Thiếu giờ thì bỏ theo thứ tự này:**
+1. xe tải 25b, cảng 27, giếng 08, chợ, trâu, cò, bia, học trò; `trade_ship/1`, `/2`; `gun/3`.
+2. `hero_friend`: dùng lính cùng thời, to hơn một chút, kèm tên.
+3. `horse`; Liễu Thăng đi bộ.
+4. nhiều mức hỏng của cổng, cầu, kho: đổi màu cờ thay.
+5. bộ nối của 03, 04, 10, 12, 14, 21b, 23a, 24b, 26b: giữ hình phẳng.
+6. `lift(p)`: hạ lũy 19b, gò A1 dưới 0,5 m.
+7. kiểu bắn xa và nặng của một đời: dùng thân kiểu nhẹ cùng đời, đổi cỡ và vũ khí.
+
+**Không được bỏ:** đá, tường, nhà chặn phải thấy được; thiên tai không thành lính; không mượn lính khác đời; cờ đúng bảng trên; kiểm thử 38 trận. Trận nào tới 06:45 chưa đạt mức A thì **ẩn nút 3D của trận đó** và báo lại, không để bản sai sử.
+
+Làm chung một cây thư mục: mỗi người chỉ `git commit -- <tệp của mình>`; không `git add -A`; không hai bản xuất web cùng lúc vào một thư mục (`SHOT3D_BASE`). Tệp của người giữ 938 (`view3d.gd`, `models.gd`, `world/*`, shader) đang có sửa chưa nộp: **K1, K2 chỉ bắt đầu trên bản họ đã nộp**, nếu họ chậm thì viết `field.gd`, `scenes.gd`, bộ nối trước.
+
+### 11.5 Còn hỏi giáo viên
+Voi ở 18; người cầm đầu cuộc vây Tống Bình (Toàn thư: Phùng Hưng, Thông giám: Đỗ Anh Hàn); phù hiệu Tôn Sĩ Nghị vuông hay tròn (3D tạm **bỏ phù hiệu**); độ mập sao 1945; khung thời gian 04b. Áo lính Xiêm 1785, quân 1858, lính Tống là phỏng đoán: ghi chú thích đầu tệp mô hình, không viết thành chữ cho học sinh.
