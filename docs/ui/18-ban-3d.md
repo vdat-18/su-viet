@@ -119,6 +119,9 @@ Vòng dưới đất luôn đúng bằng bán kính của luật (lấy hằng c
 - Cây, đá, tường đứng trước mặt người chơi tự thưa thành chấm. Vật trong `props` nằm trong vùng đi được cũng vậy.
 - Sương: trận có `run.fog` tự có vòng sương quanh người chơi, màu `ground.mist`.
 - Đêm, chiều: `ground.day` là màu ánh sáng (trắng = trưa, `#8f9ccc` = đêm trăng). Luật đổi dần bằng `v.land_.want_day = Color(...)`.
+- Đèn, lửa trong đêm: `v.lamp(chỗ, mét, 0..1)` gọi **mỗi khung** còn cháy; soi đất, người, mở sương; sáu ngọn mạnh nhất. Chỉ đáng khi `ground.day` tối, và nên để `grass`, `earth` sáng hơn bình thường (ep23, ep23b).
+- Mây có mặt quay về người chơi: hằng `FACES` của mô hình; `TURNS` xoay tròn, `ROLLS` lăn. Vật phải giữ hỏng dần: `"target": {"m": "bridge/1", "worn": ["bridge/1", "bridge/2", "bridge/3"]}`.
+- Trận không có luật riêng vẫn có bộ nối: khóa `"rule": "lop_dem"` trong tệp cảnh.
 - Lũ: `v.water_level = 0.05 .. 0.5` (m, `NAN` = khô). Nước dâng từ chỗ trũng rồi nối lại, chạy cả trên trận bộ.
 - Gò đi được: `"mounds": [{"at": [0.7, 0.4], "r": 12, "h": 2}]`, kéo dài thành lũy thì thêm `"to": [x, y]`; tối đa 4. Người, bóng, vòng cảnh báo đều lên theo gò.
 - Động tác mới của lính: 8 = buông vũ khí, quỳ, tan; 9 = đi rồi tan. Thú bốn chân: `beast_kit.gd`.
@@ -137,6 +140,11 @@ Canh bằng `tests/view3d_field_tests.gd`: thứ gì chặn đường mà không
 ## Máy quay kể chuyện
 - Mở màn: thấp trên sông nhìn ra mặt trời rồi bay về phía tướng trong 2,5 giây (`sweep()`). Bấm phím hoặc chạm thì bay nhanh hơn; tắt khi "giảm chuyển động".
 - Thuyền mắc cọc, chủ tướng địch vào hình: máy quay tới gần một nhịp (`_push_in`), cách nhau ít nhất 7 giây.
+- Chủ tướng còn trong trận thủy: máy quay nhích lên hay xuống để thuyền ông không nằm dưới bảng trên đầu và thanh máu ở đáy.
+- Chủ tướng thua: máy quay giữ ông ở giữa hình tới trang kết quả (`_push_in(..., pull 0.8)`); thuyền vỡ ba nhịp rồi chìm trong 3,4 giây.
+- Màn hình cảm ứng: trận đánh nằm lệch sang trái (`dist * 0.085`), vì nút bấm che bên phải.
+- Thuyền địch che mất tướng thì thân và buồm tự thủng thành chấm quanh ông: `SEE_THROUGH` cộng 2 vào `custom.z` (chớp trắng).
+- Lửa của bùa lợi (`boons.patches`, `boons.burns`) là ngọn lửa 3D (`extras.gd`), không còn là vòng cam dẹt. Máu chủ tướng chỉ ở bảng dưới, không có thanh thứ hai trên buồm.
 - Rung theo `Fx.shake_amount`, là hai sóng chậm; cài đặt tắt rung thì bằng 0.
 
 ## Trục và đơn vị
@@ -198,12 +206,12 @@ static func build(k: MeshKit, variant := 0) -> void:
 - Phần nguyên của `custom.w` (0..10) là mức xô lệch của buồm: 10 khi mắc cọc, 5 khi còn dưới 35% máu. Xem thử: `--act=wreck,--at=0.4,--hung=10` trong phòng mô hình.
 
 ## Ngân sách
-| | Trần | Đo ngày 01/01/2027 (mô hình tạm) |
+| | Trần | Đo ngày 02/01/2027 |
 |---|---|---|
-| Tam giác mỗi mô hình | `TRIS` trong tệp | cả bộ 16.765 |
-| Dựng cả bộ | 150 ms máy tính (không kiểm thử) | 74–111 ms, Godot headless |
-| Lệnh vẽ một khung, kể cả HUD | 90 | 44–69 |
+| Tam giác mỗi mô hình | `TRIS` trong tệp | trận 938: kiểm thử in tổng |
+| Lệnh vẽ một khung, kể cả HUD | 90 | 42–65 (2D: 73–107) |
 | Đơn vị cùng lúc | 45 | xem dưới |
+| Gói mã 3D `art_view3d.<mã>.pck` (cả 38 trận) | 2,5 MiB | 0,8 MiB, chỉ tải khi mở trận 3D |
 
 Một mô hình = một lưới, một mặt, một vật liệu. Nét mực nhân đôi số tam giác thật sự vẽ ra. Thuyền đông nhất trận nên `small_ship` là nơi tốn nhất.
 
@@ -211,10 +219,15 @@ Chrome chạy ngầm, 1280x720, máy người dựng (nóng máy thì số xấu
 
 | Cảnh | 3D | 2D |
 |---|---|---|
-| 14 địch | 60 khung/giây, mã 8,2 ms | 60, mã 6,9 ms |
-| 45 địch (gấp ba mức thường của trận này) | 60, mã 9,5–14 ms, 50–60 lệnh vẽ | 60, mã 9,1 ms |
+| Thuyền mắc cọc (`ebb`) | 60 khung/giây, mã 6,4–7,5 ms, 56–59 lệnh vẽ | 60, mã 4,3–4,5 ms, 73–75 lệnh vẽ |
+| 14 địch | 60, mã 10,8 ms (máy đang bận), 56 lệnh vẽ | – |
+| 45 địch (gấp ba mức thường của trận này) | 59–60, mã 8,7–11,9 ms, 42–45 lệnh vẽ | 60, mã 5,5–6,6 ms, 105–107 lệnh vẽ |
+
+Đo lúc nhiều Chrome khác cùng chạy thì có lần tụt còn 22–35 khung/giây; đo xen kẽ 2D và 3D trong cùng một Chrome mới so được.
 
 Chưa đo trên điện thoại thật.
+
+**Mã 3D là gói riêng.** `tools/split_art.py` lấy `src/view3d/` (trừ `scenes.gd`, Dòng thời gian cần nó) ra khỏi `index.pck` của bản web thành `art_view3d.<mã>.pck`. `ArtPack.fetch_view3d()` tải gói ấy khi thẻ có nút 3D mở ra, hoặc sau màn che khi vào trận 3D; quá 45 giây hay mất mạng thì vào đúng trận đó ở 2D. Vì vậy mã ngoài `src/view3d` **không được `preload`** tệp nào trong đó, trừ `scenes.gd`. Bản Windows, Android và `shot3d.sh` vẫn có sẵn mọi thứ trong một gói.
 
 **Dịch shader trước.** Trên Chrome và Edge ở Windows, `site/warm/warm_3d.json` cho trình duyệt dịch sẵn các shader 3D song song, lúc tải (`?3d=1`) hoặc lúc bấm nút trên thẻ. Tệp này chỉ khớp đúng bản shader đã chụp: **đổi bất kỳ shader 3D nào hoặc đổi Godot thì chụp lại**, nếu không `tools/web_page.py` bỏ tệp đó và in cảnh báo.
 ```bash
@@ -252,4 +265,5 @@ Kiểu lính: `soldier_viet` 0 chèo (khăn chàm), 1 giáo và khiên gỗ, 2 c
 - Trận có sương: chưa có viền sương 3D. Trận trên bộ: lính có mô hình, địa hình đá, tường thì còn sơ sài.
 - Các móc `draw_edge` của mô-đun nhiệm vụ chưa hiện trong 3D (Bạch Đằng 938 không cần).
 - Màn dạy chơi đầu tiên (`first_tide`) vẫn là 2D.
-- Mô hình hiện nay là bản tạm đúng cỡ, chờ thay.
+- Ba mức 45 địch chồng lên nhau: buồm thủng quanh tướng nhưng lính quanh ông vẫn rối; trong trận thường (tới 14 địch) thì rõ.
+- Băng chữ "Chủ tướng tử trận" che một phần cảnh thuyền vỡ trong 1–2 giây đầu.

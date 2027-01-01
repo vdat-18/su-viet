@@ -7,7 +7,7 @@ const Kit := preload("res://src/view3d/rules_kit.gd")
 const Coords := preload("res://src/view3d/coords.gd")
 const PERSON := 2.45
 const NIGHT := Color("8590b4")
-const AFTER := Color("ffe0b8")
+const AFTER := Color(1.26, 1.1, 0.88)   # past white: the change is slow and the battle ends a few seconds later
 const LOOKS := ["people_new/0", "people_new/1", "people_new/3"]
 
 var _seen_boss := false

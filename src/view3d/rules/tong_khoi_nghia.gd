@@ -24,12 +24,12 @@ func still(run) -> Array:
 	var r = run.rule
 	for i in r.PLACES.size():
 		out.append(["ba_dinh", 2, Transform3D(Basis(), Coords.to3(r._place(i) + _pole(i))), Color.WHITE, 0.0, false, 0.0])
-	out.append(["ba_dinh", 0, Transform3D(Basis(Vector3.UP, -0.12), Coords.to3(r._place(3) + Vector2(16, -86))), Color.WHITE, 0.0, false, -1.0])
+	out.append(["ba_dinh", 0, Transform3D(Basis(Vector3.UP, -0.12), Coords.to3(r._place(3) + Vector2(16, -122))), Color.WHITE, 0.0, false, -1.0])
 	return out
 
 
 static func _pole(i: int) -> Vector2:
-	return Vector2.ZERO if i < 3 else Vector2(-62, -62)
+	return Vector2.ZERO if i < 3 else Vector2(-66, -88)
 
 
 func step(v, run, delta: float, calm: bool) -> void:

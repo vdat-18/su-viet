@@ -7,7 +7,7 @@ extends RefCounted
 const Coords := preload("res://src/view3d/coords.gd")
 const SEATS := [Vector2(-46, 20), Vector2(-40, 46), Vector2(-14, 50), Vector2(16, 52), Vector2(42, 44), Vector2(48, 18), Vector2(-50, -8)]
 const NIGHT := Color("909dcb")
-const DAWN := Color("ffd9a8")
+const DAWN := Color(1.3, 1.1, 0.84)   # past white: the change is slow and the battle ends a few seconds later
 const PERSON := 2.4
 
 var _seen_boss := false
