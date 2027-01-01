@@ -790,6 +790,7 @@ func _start_intro() -> void:
 	if view3d != null:
 		view3d.sweep()
 		Say.note(self, "v3_made")   # pause screen and results: how much of the picture is known
+		_facts_new.erase(Loc.t("v3_made_note"))   # no reason to stop after a wave
 		if sub == "" and Save.mark_seen("v3_made"):
 			sub = Loc.t("v3_made")
 	_show_banner(Loc.pick(ep.get("title", "")), sub)
