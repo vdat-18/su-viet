@@ -20,7 +20,7 @@ const BLACK := Color("2a1c1c")
 static func build(k: MeshKit, variant := 0) -> void:
 	var heavy := variant == 2
 	Era.man(k, {"stance": ["spear", "bow", "sword"][variant], "coat": COAT, "hem": 0.36, "flare": 0.5, "belt": Color("c9892f") if not heavy else null, "lapel": Color("d9c79a") if not heavy else null,
-		"cuff": NIGHT, "thigh": BLACK, "shin": BLACK, "shoe": Color("5a3a22"), "moustache": variant == 0, "girth": 1.1 if heavy else 1.0})
+		"cuff": NIGHT, "thigh": BLACK, "shin": BLACK, "shoe": Color("5a3a22"), "moustache": variant == 0, "girth": 1.1 if heavy else 1.0, "chest": 0.31 if heavy else 0.36, "half": variant == 1})
 	match variant:
 		0:
 			_hat(k)
@@ -33,7 +33,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 			Era.shoulders(k, Color("8c6a46").darkened(0.15), 0.3, 0.26)
 			Era.bowl(k, "cone", Era.IRON.lightened(0.2), FUR, 7)
 			Era.curtain(k, NIGHT)
-			Era.tuft(k, BLACK, 2.36, 0.1, 0.3, 4)
+			Era.tuft(k, Color("efe0bd"), 2.36, 0.12, 0.36, 4)
 			Era.sabre(k, 1.25)
 	k.part(MeshKit.P_BODY)
 

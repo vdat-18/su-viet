@@ -18,7 +18,7 @@ const BLACK := Color("2a1c1c")
 static func build(k: MeshKit, variant := 0) -> void:
 	var heavy := variant == 2
 	Era.man(k, {"stance": ["spear", "bow", "sword"][variant], "coat": COAT, "hem": 0.48, "flare": 0.46, "trim": GREEN, "belt": GREEN if not heavy else null,
-		"cuff": COAT.darkened(0.25), "thigh": BLACK, "shin": Color("cdb98a"), "shoe": BLACK, "moustache": variant == 0, "girth": 1.1 if heavy else 1.0})
+		"cuff": COAT.darkened(0.25), "thigh": BLACK, "shin": Color("cdb98a"), "shoe": BLACK, "moustache": variant == 0, "girth": 1.1 if heavy else 1.0, "chest": 0.31 if heavy else 0.36})
 	match variant:
 		0:
 			_hat(k)

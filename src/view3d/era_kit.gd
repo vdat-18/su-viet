@@ -25,8 +25,8 @@ static func wide(x := 1.0) -> Basis:
 
 # ---------------------------------------------------------------- the man
 
-## look: {stance: name of Figure.STANCE, skin, coat, hem (0.48), flare (width of the hem), girth (1), trim, belt, lapel: Color of a
-##   crossed collar (`left` = it closes to the left, as the Viet wore it), thigh, shin, shoe: Color or null, thick, sleeve, cuff,
+## look: {stance: name of Figure.STANCE, skin, coat, hem (0.48), flare (width of the hem), girth (1), chest (0.36; less under armour), trim, belt, lapel: Color of a
+##   crossed collar (`left` = it closes to the left, as the Viet wore it; `half` = only its long edge), thigh, shin, shoe: Color or null, thick, sleeve, cuff,
 ##   moustache: bool}. Ends on the head, for the hat. About 300 triangles.
 static func man(k: MeshKit, look: Dictionary) -> void:
 	k.stance = Figure.STANCE[look.get("stance", "none")]
@@ -39,26 +39,27 @@ static func man(k: MeshKit, look: Dictionary) -> void:
 	Troop.legs(k, thigh, look.get("shin", thigh), look.get("shoe"), float(look.get("thick", 0.21)))
 	k.part(MeshKit.P_TORSO, Figure.HIP)
 	k.tone = coat
-	k.lathe(PackedVector2Array([Vector2(flare, hem), Vector2(0.3, 0.92), Vector2(0.36, 1.3), Vector2(0.18, 1.52)]), 8, Vector3.ZERO, wide(g))
+	k.lathe(PackedVector2Array([Vector2(flare, hem), Vector2(0.3, 0.92), Vector2(float(look.get("chest", 0.36)), 1.3), Vector2(0.18, 1.52)]), 8, Vector3.ZERO, wide(g))
 	if look.get("trim") is Color:
 		k.tone = look["trim"]
 		k.lathe(PackedVector2Array([Vector2(flare + 0.025, hem - 0.03), Vector2(flare - 0.012, hem + 0.08)]), 8, Vector3.ZERO, wide(g))
 	if look.get("belt") is Color:
 		k.tone = look["belt"]
-		k.lathe(PackedVector2Array([Vector2(0.33, 0.86), Vector2(0.33, 0.96)]), 6, Vector3.ZERO, wide(g))
+		k.lathe(PackedVector2Array([Vector2(0.345, 0.85), Vector2(0.34, 0.96)]), 8, Vector3.ZERO, wide(g))
 	if look.get("lapel") is Color:
-		lapel(k, look["lapel"], -1.0 if look.get("left", false) else 1.0, g)
+		lapel(k, look["lapel"], -1.0 if look.get("left", false) else 1.0, g, look.get("half", false))
 	Troop.arms(k, look.get("sleeve", coat), look.get("cuff", coat.darkened(0.2)), skin, 0.215 if g < 1.05 else 0.24)
 	Troop.head(k, skin, look.get("moustache", false))
 
 
 ## A crossed collar: the long edge comes from his left shoulder and closes under his right arm (side 1), or the other way.
-static func lapel(k: MeshKit, tone: Color, side := 1.0, g := 1.0) -> void:
+static func lapel(k: MeshKit, tone: Color, side := 1.0, g := 1.0, half := false) -> void:
 	var was := k.line
 	k.line = 0.0
 	k.tone = tone
 	k.beam(Vector3(-0.16 * side, 1.44, -0.24 * g), Vector3(0.15 * side, 0.98, -0.28 * g), 0.1, 0.07, Vector3.BACK)
-	k.beam(Vector3(0.16 * side, 1.44, -0.24 * g), Vector3(0.03 * side, 1.22, -0.27 * g), 0.09, 0.06, Vector3.BACK)
+	if not half:
+		k.beam(Vector3(0.16 * side, 1.44, -0.24 * g), Vector3(0.03 * side, 1.22, -0.27 * g), 0.09, 0.06, Vector3.BACK)
 	k.line = was
 
 
@@ -66,7 +67,7 @@ static func lapel(k: MeshKit, tone: Color, side := 1.0, g := 1.0) -> void:
 
 ## The body of a general or a chief: broader than his men, a skirt split in front, boots, face, cloak. look: {stance, skin, coat,
 ##   hem (0.3), flare (0.54), girth (1.08), trim, belt, buckle, lapel, left, legs, boots, thick, sleeve, cuff, wide (sleeves of a robe),
-##   beard: Color or null, moustache, cape: Color, cape_end, knot: Color of the cloak's collar}. Ends on the head. 300-450 triangles.
+##   beard: Color or null, moustache, calm (level brows), chest, cape: Color, cape_end, knot: Color of the cloak's collar}. Ends on the head. 300-450 triangles.
 static func lord(k: MeshKit, look: Dictionary) -> void:
 	k.stance = Figure.STANCE[look.get("stance", "sword")]
 	var skin: Color = look.get("skin", Color("e6b98a"))
@@ -74,10 +75,10 @@ static func lord(k: MeshKit, look: Dictionary) -> void:
 	var g := float(look.get("girth", 1.08))
 	var hem := float(look.get("hem", 0.3))
 	var flare := float(look.get("flare", 0.54))
-	Troop.legs(k, look.get("legs", INK.lightened(0.12)), look.get("boots", INK.lightened(0.05)), look.get("boots", INK.lightened(0.05)), float(look.get("thick", 0.22)))
+	Troop.legs(k, look.get("legs", INK.lightened(0.12)), look.get("shin", look.get("boots", INK.lightened(0.05))), look.get("boots", INK.lightened(0.05)), float(look.get("thick", 0.22)))
 	k.part(MeshKit.P_TORSO, Figure.HIP)
 	k.tone = coat
-	k.lathe(PackedVector2Array([Vector2(flare, hem), Vector2(0.31, 0.92), Vector2(0.37, 1.3), Vector2(0.18, 1.53)]), 8, Vector3.ZERO, wide(g))
+	k.lathe(PackedVector2Array([Vector2(flare, hem), Vector2(0.31, 0.92), Vector2(float(look.get("chest", 0.37)), 1.3), Vector2(0.18, 1.53)]), 8, Vector3.ZERO, wide(g))
 	if look.get("trim") is Color:
 		k.tone = look["trim"]
 		k.lathe(PackedVector2Array([Vector2(flare + 0.03, hem - 0.03), Vector2(flare - 0.018, hem + 0.09)]), 8, Vector3.ZERO, wide(g))
@@ -102,9 +103,19 @@ static func lord(k: MeshKit, look: Dictionary) -> void:
 	head(k)
 	k.tone = skin
 	k.lathe(PackedVector2Array([Vector2(0.15, 1.42), Vector2(0.285, 1.57), Vector2(0.3, 1.86)]), 8)
-	Figure.face(k)
+	_brows(k, 0.005 if look.get("calm", false) else 0.045)
 	if look.get("beard") is Color or look.get("moustache", false):
 		beard(k, look.get("beard"), look.get("moustache", false))
+
+
+## Eyes and brows in one stroke each; `slope` 0 = calm, more = stern.
+static func _brows(k: MeshKit, slope: float) -> void:
+	var was := k.line
+	k.line = 0.0
+	k.tone = INK
+	for s: float in [-1.0, 1.0]:
+		k.beam(Vector3(0.05 * s, 1.72 - slope, -0.28), Vector3(0.17 * s, 1.72 + slope * 0.3, -0.26), 0.055, 0.05, Vector3.BACK)
+	k.line = was
 
 
 ## A moustache, and a pointed beard unless `tone` is null.
@@ -119,13 +130,13 @@ static func beard(k: MeshKit, tone: Variant, only_lip := false) -> void:
 	k.line = was
 
 
-## The belt of a commander, with its buckle.
-static func girdle(k: MeshKit, tone: Color, buckle: Color, g := 1.08, y := 0.9) -> void:
+## The belt of a commander, with its buckle; `r` 0.47 over laced armour.
+static func girdle(k: MeshKit, tone: Color, buckle: Color, g := 1.08, y := 0.9, r := 0.37) -> void:
 	k.part(MeshKit.P_TORSO, Figure.HIP)
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(0.37, y - 0.06), Vector2(0.37, y + 0.06)]), 8, Vector3.ZERO, wide(g))
+	k.lathe(PackedVector2Array([Vector2(r, y - 0.065), Vector2(r - 0.01, y + 0.065)]), 8, Vector3.ZERO, wide(g))
 	k.tone = buckle
-	k.box(Vector3(0.18, 0.16, 0.08), Vector3(0, y, -0.32 * g))
+	k.box(Vector3(0.19, 0.18, 0.08), Vector3(0, y, -(r * 0.795 + 0.025) * g))
 
 
 ## A plate of polished metal on the chest.
@@ -189,9 +200,9 @@ static func shoulders(k: MeshKit, tone: Color, drop := 0.24, r := 0.24, sides :=
 
 
 ## Two boards, one on the chest and one on the back, hung from straps over the shoulders ("lưỡng đang", 4th-6th century).
-static func two_boards(k: MeshKit, tone: Color, strap: Color, band: Variant = null) -> void:
+static func two_boards(k: MeshKit, tone: Color, strap: Color, band: Variant = null, back := 1.0) -> void:
 	k.part(MeshKit.P_TORSO, Figure.HIP)
-	for z: float in [-1.0, 1.0]:
+	for z: float in [-1.0, back]:   # `back` under 1: closer to him, under a cloak
 		k.tone = tone
 		k.loft([_board(0.3, 0.84, 0.275 * z), _board(0.37, 1.1, 0.33 * z), _board(0.27, 1.43, 0.25 * z)])
 		if band is Color:
@@ -289,12 +300,15 @@ static func plume(k: MeshKit, tone: Color, y := 2.28, size := 1.0) -> void:
 static func feather(k: MeshKit, tone: Color, x := 0.0, y := 2.1, h := 0.75, back := 0.5) -> void:
 	k.part(MeshKit.P_CAPE, Vector3(x * 0.3, y, 0.05))
 	k.tone = tone
+	var was := k.line
+	k.line = 0.45
 	var ribs := []
 	for p: Array in [[0.0, 0.03], [0.45, 0.13], [0.8, 0.1], [1.0, 0.01]]:
 		var t: float = p[0]
 		var c := Vector3(x * (0.3 + 0.7 * t), y + h * (t - 0.28 * t * t), 0.05 + back * t * t)
 		ribs.append(PackedVector3Array([c + Vector3(-p[1], 0, 0), c + Vector3(0, 0.03, 0.03), c + Vector3(p[1], 0, 0), c + Vector3(0, -0.03, -0.03)]))
 	k.loft(ribs)
+	k.line = was
 	head(k)
 
 

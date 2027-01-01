@@ -20,7 +20,7 @@ const BLACK := Color("1f1a1c")
 static func build(k: MeshKit, variant := 0) -> void:
 	var heavy := variant == 2
 	Era.man(k, {"stance": ["sword", "bow", "sword"][variant], "coat": COAT, "hem": 0.36, "flare": 0.45, "sleeve": JACKET if not heavy else COAT, "cuff": COAT,
-		"thigh": BLACK, "shin": BLACK, "shoe": BLACK, "girth": 1.12 if heavy else 1.0})
+		"thigh": BLACK, "shin": BLACK, "shoe": BLACK, "girth": 1.12 if heavy else 1.0, "chest": 0.32})
 	_jacket(k, JACKET if not heavy else Color("8a3a2a"), heavy, variant != 1)
 	Era.qing_hat(k)
 	match variant:

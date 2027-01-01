@@ -12,14 +12,14 @@ const VARIANTS := 3   # 0 light (spear), 1 bow, 2 heavy
 
 const EARTH := Color("7a3a1a")
 const DARK := Color("3f2415")
-const HIDE := Color("54341f")
+const HIDE := Color("6e4729")
 const SKIN := Color("c98c55")
 
 
 static func build(k: MeshKit, variant := 0) -> void:
 	var heavy := variant == 2
 	Era.man(k, {"stance": ["spear", "bow", "sword"][variant], "skin": SKIN, "coat": EARTH, "hem": 0.62, "flare": 0.4, "belt": DARK if not heavy else null, "lapel": Color("b06a38") if not heavy else null, "left": true,
-		"cuff": SKIN, "thigh": DARK, "shin": SKIN, "girth": 1.12 if heavy else 1.0})
+		"cuff": SKIN, "thigh": DARK, "shin": SKIN, "girth": 1.12 if heavy else 1.0, "chest": 0.32 if heavy else 0.36})
 	match variant:
 		0:
 			Era.square_cap(k, HIDE, DARK)

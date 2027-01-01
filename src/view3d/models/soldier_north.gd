@@ -36,8 +36,8 @@ static func _bow(k: MeshKit) -> void:
 
 
 static func _nam_viet(k: MeshKit, job: int, heavy: bool) -> void:
-	Era.man(k, {"stance": ["spear", "crossbow", "sword"][job], "coat": TAN, "hem": 0.5, "lapel": PLUM, "belt": PLUM if not heavy else null,
-		"trim": PLUM, "cuff": Era.SKIN, "thigh": Color("4a3626"), "shin": Color("4a3626"), "shoe": BLACK, "moustache": job == 1, "girth": 1.1 if heavy else 1.0})
+	Era.man(k, {"stance": ["spear", "crossbow", "sword"][job], "coat": TAN, "hem": 0.5, "lapel": PLUM if not heavy else null, "belt": PLUM if not heavy else null,
+		"trim": PLUM, "cuff": Era.SKIN, "thigh": Color("4a3626"), "shin": Color("4a3626"), "shoe": BLACK, "moustache": job == 1, "girth": 1.1 if heavy else 1.0, "chest": 0.31 if heavy else 0.36})
 	if heavy:
 		Era.lamellar(k, Era.DARK_IRON.lightened(0.12), 3, 0.84, 1.4, 0.36, 0.32, 8, 1.1)
 		_leather_cap(k, Color("5a3a22"))
@@ -61,8 +61,8 @@ static func _leather_cap(k: MeshKit, tone: Color) -> void:
 
 
 static func _han(k: MeshKit, job: int, heavy: bool) -> void:
-	Era.man(k, {"stance": ["sword", "crossbow", "spear"][job], "coat": HAN, "hem": 0.46, "lapel": STRAW, "belt": BLACK if not heavy else null, "cuff": HAN.darkened(0.25),
-		"thigh": Color("3b2a20"), "shin": Color("cdb98a"), "shoe": BLACK, "moustache": not heavy, "girth": 1.1 if heavy else 1.0})
+	Era.man(k, {"stance": ["sword", "crossbow", "spear"][job], "coat": HAN, "hem": 0.46, "lapel": STRAW if not heavy else null, "belt": BLACK if not heavy else null, "cuff": HAN.darkened(0.25),
+		"thigh": Color("3b2a20"), "shin": Color("cdb98a"), "shoe": BLACK, "moustache": not heavy, "girth": 1.1 if heavy else 1.0, "chest": 0.31 if heavy else 0.36})
 	if heavy:
 		Era.lamellar(k, Era.IRON, 4, 0.66, 1.42, 0.44, 0.31, 8, 1.1)
 		Era.bowl(k, "round", Era.IRON.lightened(0.15), null, 7)
@@ -70,12 +70,12 @@ static func _han(k: MeshKit, job: int, heavy: bool) -> void:
 		Era.tuft(k, Era.RED, 2.12, 0.1, 0.24, 4)
 		Era.ji(k, Color("5e3d17"), Era.STEEL)
 		return
-	# the red-brown head-cloth of the Han: flat in front, two corners standing up behind
+	# the red-brown head-cloth of the Han: a band across the brow, a soft roof rising to the back
 	Era.head(k)
 	k.tone = Color("6f2a1a")
-	k.lathe(PackedVector2Array([Vector2(0.335, 1.76), Vector2(0.325, 1.96)]), 8)
-	k.solid(PackedVector3Array([Vector3(-0.3, 1.9, 0.02), Vector3(0.3, 1.9, 0.02), Vector3(0.3, 1.9, 0.32), Vector3(-0.3, 1.9, 0.32), Vector3(0, 1.98, 0.1), Vector3(0.27, 2.2, 0.3), Vector3(0, 2.0, 0.3), Vector3(-0.27, 2.2, 0.3)]),
-		PackedInt32Array([0, 4, 1, 1, 5, 2, 1, 4, 5, 4, 6, 5, 4, 7, 6, 0, 7, 4, 0, 3, 7, 3, 6, 7, 3, 2, 6, 2, 5, 6, 0, 1, 2, 0, 2, 3]))
+	k.lathe(PackedVector2Array([Vector2(0.34, 1.76), Vector2(0.325, 1.93)]), 8)
+	k.tone = Color("8a3a24")
+	k.loft([_edge(0.2, 1.9, 1.95, -0.27), _edge(0.27, 1.9, 2.16, 0.12), _edge(0.22, 1.9, 2.1, 0.3)])
 	if job == 1:
 		_bow(k)
 	else:
@@ -83,9 +83,13 @@ static func _han(k: MeshKit, job: int, heavy: bool) -> void:
 		Era.tall_shield(k, BLACK.lightened(0.06), 0.28, -0.42, 0.42, 0.14, Era.RED, true)
 
 
+static func _edge(w: float, low: float, high: float, z: float) -> PackedVector3Array:
+	return PackedVector3Array([Vector3(-w, low, z), Vector3(w, low, z), Vector3(w * 0.8, high, z), Vector3(-w * 0.8, high, z)])
+
+
 static func _wu(k: MeshKit, job: int, heavy: bool) -> void:
 	Era.man(k, {"stance": ["spear", "crossbow", "sword"][job], "coat": WU, "hem": 0.6, "flare": 0.43, "trim": Color("d8b15a") if not heavy else null, "lapel": Color("d8b15a") if not heavy else null, "belt": Color("8a4a2a") if not heavy else null,
-		"cuff": WU.darkened(0.25), "thigh": Color("5a4632"), "shin": Color("bfa77a"), "shoe": BLACK, "moustache": job == 0, "girth": 1.1 if heavy else 1.0})
+		"cuff": WU.darkened(0.25), "thigh": Color("5a4632"), "shin": Color("bfa77a"), "shoe": BLACK, "moustache": job == 0, "half": job == 1, "girth": 1.1 if heavy else 1.0, "chest": 0.31 if heavy else 0.36})
 	if heavy:
 		Era.lamellar(k, Color("7f7a6a"), 3, 0.72, 1.4, 0.43, 0.32, 8, 1.1)
 		Era.bowl(k, "cone", Era.IRON.lightened(0.1), Color("8a4a2a"), 7)
@@ -102,7 +106,7 @@ static func _wu(k: MeshKit, job: int, heavy: bool) -> void:
 
 static func _liang(k: MeshKit, job: int, heavy: bool) -> void:
 	Era.man(k, {"stance": ["spear", "crossbow", "sword"][job], "coat": LIANG, "hem": 0.64, "flare": 0.41, "lapel": STRAW if not heavy else null, "belt": INDIGO, "cuff": LIANG.darkened(0.2),
-		"thigh": STRAW.darkened(0.08), "shin": STRAW.darkened(0.3), "shoe": BLACK, "thick": 0.29, "moustache": job == 1, "girth": 1.1 if heavy else 1.0})
+		"thigh": STRAW.darkened(0.08), "shin": STRAW.darkened(0.3), "shoe": BLACK, "thick": 0.29, "moustache": job == 1, "girth": 1.1 if heavy else 1.0, "chest": 0.35})
 	if heavy:
 		Era.two_boards(k, Color("a9a392"), INDIGO, Color("6a675f"))
 		Era.bowl(k, "round", Era.IRON.lightened(0.12), INDIGO, 7)

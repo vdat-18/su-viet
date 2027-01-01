@@ -8,7 +8,7 @@ extends RefCounted
 ##   6 Trần Bảo of Southern Han   7 Đỗ Cảnh Thạc, a Vietnamese warlord (collar to the left, leather)
 ##   8 Hầu Nhân Bảo, 9 Quách Quỳ of Song: laced armour down to the shin   10 Toa Đô, 11 Ô Mã Nhi of Yuan: fur, pointed iron, sabres
 ##   12 Trương Phụ, 13 Liễu Thăng of Ming   14 Tôn Sĩ Nghị: hat and beads of a Qing official; his badge is left out (its shape is
-##   still a question for the teachers)   15 Chiêu Tăng of Siam: tall white court hat and brocade are a guess from later pictures.
+##   still a question for the teachers)   15 Chiêu Tăng of Siam: tall pointed court hat and brocade are a guess from later pictures.
 ## Sure by period: armour of laced plates, the two boards, the long pole blade only from the 10th century on (6, 7, 13).
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Troop := preload("res://src/view3d/troop_kit.gd")
@@ -52,9 +52,9 @@ static func build(k: MeshKit, variant := 0) -> void:
 
 
 static func _nam_viet(k: MeshKit) -> void:
-	Era.lord(k, {"stance": "spear", "coat": Color("8a5a2b"), "hem": 0.4, "flare": 0.5, "trim": GOLD, "beard": Era.INK, "cape": INDIGO, "knot": RED, "sleeve": INDIGO, "cuff": LEATHER})
+	Era.lord(k, {"chest": 0.33, "stance": "spear", "coat": Color("8a5a2b"), "hem": 0.4, "flare": 0.5, "trim": GOLD, "beard": Era.INK, "cape": INDIGO, "knot": RED, "sleeve": INDIGO, "cuff": LEATHER})
 	Era.lamellar(k, LEATHER, 3, 0.62, 1.36, 0.45, 0.35, 8, 1.08)
-	Era.girdle(k, RED, GOLD)
+	Era.girdle(k, RED, GOLD, 1.08, 0.9, 0.465)
 	Era.mirror(k, GOLD, Color("6a4a32"), 0.14)
 	Era.shoulders(k, LEATHER, 0.22, 0.27, 6, GOLD)
 	Era.bowl(k, "round", Color("6a4a32"), GOLD)
@@ -65,15 +65,15 @@ static func _nam_viet(k: MeshKit) -> void:
 
 
 static func _vanguard(k: MeshKit) -> void:
-	Era.lord(k, {"coat": Color("6b4a8a"), "hem": 0.5, "flare": 0.47, "trim": GOLD, "cape": Color("56633f"), "knot": RED, "cuff": GOLD})
+	Era.lord(k, {"chest": 0.33, "coat": Color("6b4a8a"), "hem": 0.5, "flare": 0.47, "trim": GOLD, "cape": Color("56633f"), "knot": RED, "cuff": GOLD})
 	Era.lamellar(k, Color("a0592e"), 2, 0.8, 1.36, 0.4, 0.35, 8, 1.08, 0.25)
-	Era.girdle(k, INDIGO, GOLD)
+	Era.girdle(k, INDIGO, GOLD, 1.08, 0.9, 0.45)
 	Era.shoulders(k, Color("a0592e"), 0.18, 0.26, 6, GOLD)
 	Era.bowl(k, "round", RED, GOLD)
 	Era.brow(k, GOLD, RED)
-	Era.feather(k, GOLD, -0.16, 2.08, 0.95, 0.5)
-	Era.feather(k, RED, 0.0, 2.1, 1.1, 0.7)
-	Era.feather(k, GOLD, 0.16, 2.08, 0.95, 0.5)
+	Era.feather(k, GOLD, -0.36, 2.1, 0.9, 0.42)
+	Era.feather(k, RED, 0.0, 2.12, 1.15, 0.75)
+	Era.feather(k, GOLD, 0.36, 2.1, 0.9, 0.42)
 	Troop.blade(k, 1.35)
 
 
@@ -108,9 +108,9 @@ static func _hand(k: MeshKit) -> Vector3:
 
 
 static func _luc_dan(k: MeshKit) -> void:
-	Era.lord(k, {"coat": Color("2e5a4f"), "hem": 0.34, "flare": 0.52, "trim": PALE_GOLD, "beard": Era.INK, "cape": RED, "sleeve": INDIGO, "cuff": PALE_GOLD})
+	Era.lord(k, {"calm": true, "chest": 0.33, "coat": Color("2e5a4f"), "hem": 0.34, "flare": 0.52, "trim": PALE_GOLD, "beard": Era.INK, "cape": RED, "sleeve": INDIGO, "cuff": PALE_GOLD})
 	Era.lamellar(k, PALE_GOLD, 3, 0.74, 1.36, 0.42, 0.35, 8, 1.08, 0.18)
-	Era.girdle(k, GREEN, GOLD)
+	Era.girdle(k, GREEN, GOLD, 1.08, 0.9, 0.465)
 	Era.hips(k, PALE_GOLD, 0.48, GREEN)
 	Era.shoulders(k, PALE_GOLD, 0.24, 0.26, 6, INDIGO)
 	Era.bowl(k, "round", INDIGO, GOLD)
@@ -120,8 +120,8 @@ static func _luc_dan(k: MeshKit) -> void:
 
 
 static func _duong_san(k: MeshKit) -> void:
-	Era.lord(k, {"stance": "spear", "coat": INDIGO, "hem": 0.52, "flare": 0.48, "trim": GOLD, "legs": CREAM, "thick": 0.3, "beard": Era.INK, "cape": Color("8e2a22"), "cape_end": 0.4, "cuff": Color("8e2a22")})
-	Era.two_boards(k, GOLD, RED, INDIGO)
+	Era.lord(k, {"stance": "spear", "coat": INDIGO, "hem": 0.52, "flare": 0.48, "trim": GOLD, "legs": CREAM, "shin": CREAM.darkened(0.2), "thick": 0.3, "beard": Era.INK, "cape": Color("8e2a22"), "cape_end": 0.4, "cuff": Color("8e2a22")})
+	Era.two_boards(k, GOLD, RED, INDIGO, 0.7)
 	Era.girdle(k, RED, GOLD, 1.04, 0.88)
 	Era.shoulders(k, Color("8e2a22"), 0.14, 0.25, 6)
 	Era.bowl(k, "round", INDIGO, GOLD)
@@ -135,7 +135,7 @@ static func _cao_chinh_binh(k: MeshKit) -> void:
 	var robe := Color("b32d1e")
 	Era.lord(k, {"coat": robe, "hem": 0.16, "flare": 0.56, "girth": 1.24, "trim": Color("7d1d17"), "wide": true, "cuff": CREAM, "beard": Era.INK})
 	k.tone = GREEN   # the round collar
-	k.lathe(PackedVector2Array([Vector2(0.27, 1.42), Vector2(0.17, 1.55)]), 8, Vector3.ZERO, Era.wide(1.2))
+	k.lathe(PackedVector2Array([Vector2(0.3, 1.41), Vector2(0.18, 1.57)]), 8, Vector3.ZERO, Era.wide(1.24))
 	Era.girdle(k, BLACK, GOLD, 1.24, 0.86)
 	k.tone = GOLD
 	for s: float in [-1.0, 1.0]:
@@ -152,9 +152,9 @@ static func _cao_chinh_binh(k: MeshKit) -> void:
 
 
 static func _tran_bao(k: MeshKit) -> void:
-	Era.lord(k, {"stance": "spear", "coat": Color("8b2f3c"), "hem": 0.32, "flare": 0.53, "trim": GOLD, "beard": Era.INK, "cape": INDIGO, "knot": INDIGO.lightened(0.12), "cuff": Color("4b4a52")})
+	Era.lord(k, {"chest": 0.33, "stance": "spear", "coat": Color("8b2f3c"), "hem": 0.32, "flare": 0.53, "trim": GOLD, "beard": Era.INK, "cape": INDIGO, "knot": INDIGO.lightened(0.12), "cuff": Color("4b4a52")})
 	Era.lamellar(k, Color("5c5a62"), 4, 0.58, 1.36, 0.47, 0.35, 8, 1.08, 0.28)
-	Era.girdle(k, GOLD, RED)
+	Era.girdle(k, GOLD, RED, 1.08, 0.9, 0.465)
 	Era.shoulders(k, Color("5c5a62"), 0.25, 0.27, 6, GOLD)
 	Era.bowl(k, "round", Color("4b4a52"), GOLD)
 	Era.curtain(k, Color("5c5a62"))
@@ -164,9 +164,9 @@ static func _tran_bao(k: MeshKit) -> void:
 
 
 static func _do_canh_thac(k: MeshKit) -> void:
-	Era.lord(k, {"stance": "spear", "skin": Color("d09a62"), "coat": GREEN, "hem": 0.48, "flare": 0.47, "trim": PALE_GOLD, "lapel": PALE_GOLD, "left": true, "beard": Era.INK, "cape": Color("b8321f"), "cuff": LEATHER})
+	Era.lord(k, {"chest": 0.33, "stance": "spear", "skin": Color("d09a62"), "coat": GREEN, "hem": 0.48, "flare": 0.47, "trim": PALE_GOLD, "lapel": PALE_GOLD, "left": true, "beard": Era.INK, "cape": Color("b8321f"), "cuff": LEATHER})
 	Era.lamellar(k, LEATHER, 2, 0.74, 1.24, 0.42, 0.35, 8, 1.08, 0.28)
-	Era.girdle(k, Color("3b2416"), PALE_GOLD)
+	Era.girdle(k, Color("3b2416"), PALE_GOLD, 1.08, 0.9, 0.465)
 	Era.shoulders(k, LEATHER, 0.2, 0.27, 6, Color("3b2416"))
 	Era.bowl(k, "low", Color("6a4528"), PALE_GOLD)
 	Era.curtain(k, Color("6a4528"), 1.56)
@@ -175,9 +175,9 @@ static func _do_canh_thac(k: MeshKit) -> void:
 
 
 static func _hau_nhan_bao(k: MeshKit) -> void:
-	Era.lord(k, {"coat": Color("9a2a2a"), "hem": 0.2, "flare": 0.55, "trim": INDIGO, "beard": Era.INK, "cape": Color("b8321f"), "cuff": GOLD})
+	Era.lord(k, {"calm": true, "chest": 0.33, "coat": Color("9a2a2a"), "hem": 0.2, "flare": 0.55, "trim": INDIGO, "beard": Era.INK, "cape": Color("b8321f"), "cuff": GOLD})
 	Era.lamellar(k, GOLD, 4, 0.34, 1.36, 0.52, 0.35, 8, 1.08, 0.16)
-	Era.girdle(k, INDIGO, PALE_GOLD)
+	Era.girdle(k, INDIGO, PALE_GOLD, 1.08, 0.9, 0.465)
 	Era.shoulders(k, GOLD, 0.28, 0.27, 6, INDIGO)
 	Era.bowl(k, "cone", INDIGO, GOLD)
 	Era.curtain(k, GOLD.darkened(0.12), 1.44, 1.84, 0.44)
@@ -187,9 +187,9 @@ static func _hau_nhan_bao(k: MeshKit) -> void:
 
 
 static func _quach_quy(k: MeshKit) -> void:
-	Era.lord(k, {"coat": Color("a8402c"), "hem": 0.2, "flare": 0.55, "trim": BLACK, "beard": GREY_HAIR, "cape": Color("7a2a20"), "knot": CREAM, "cuff": Color("8f8a7d")})
+	Era.lord(k, {"calm": true, "chest": 0.33, "coat": Color("a8402c"), "hem": 0.2, "flare": 0.55, "trim": BLACK, "beard": GREY_HAIR, "cape": Color("7a2a20"), "knot": CREAM, "cuff": Color("8f8a7d")})
 	Era.lamellar(k, Color("bdb8a8"), 4, 0.34, 1.36, 0.52, 0.35, 8, 1.08, 0.24)
-	Era.girdle(k, BLACK, GOLD)
+	Era.girdle(k, BLACK, GOLD, 1.08, 0.9, 0.465)
 	Era.shoulders(k, Color("bdb8a8"), 0.3, 0.27, 6, Color("a8402c"))
 	Era.bowl(k, "round", Color("c9c4b4"), Color("a8402c"))
 	Era.curtain(k, Color("a5a091"), 1.38, 1.86, 0.48, 0.35)
@@ -205,9 +205,9 @@ static func _fur_helmet(k: MeshKit, iron: Color, fur: Color) -> void:
 
 
 static func _toa_do(k: MeshKit) -> void:
-	Era.lord(k, {"coat": Color("2f6591"), "hem": 0.24, "flare": 0.55, "trim": Color("6b4428"), "moustache": true, "beard": Era.INK, "cape": Color("b8321f"), "knot": Color("6b4428"), "cuff": Color("20364f")})
+	Era.lord(k, {"chest": 0.33, "coat": Color("2f6591"), "hem": 0.24, "flare": 0.55, "trim": Color("6b4428"), "moustache": true, "beard": Era.INK, "cape": Color("b8321f"), "knot": Color("6b4428"), "cuff": Color("20364f")})
 	Era.lamellar(k, Color("8c5f38"), 3, 0.66, 1.36, 0.45, 0.35, 8, 1.08, 0.24)
-	Era.girdle(k, GOLD, RED)
+	Era.girdle(k, GOLD, RED, 1.08, 0.9, 0.465)
 	Era.hips(k, Color("8c5f38"), 0.44, Color("20364f"))
 	Era.shoulders(k, Color("8c5f38"), 0.26, 0.27, 6, Color("20364f"))
 	_fur_helmet(k, Color("b5b0a0"), Color("6b4428"))
@@ -217,9 +217,9 @@ static func _toa_do(k: MeshKit) -> void:
 
 
 static func _o_ma_nhi(k: MeshKit) -> void:
-	Era.lord(k, {"coat": Color("1f7a6d"), "hem": 0.24, "flare": 0.55, "trim": CREAM, "beard": GREY_HAIR, "cape": Color("20304f"), "knot": CREAM, "cuff": Color("14453f")})
+	Era.lord(k, {"calm": true, "chest": 0.33, "coat": Color("1f7a6d"), "hem": 0.24, "flare": 0.55, "trim": CREAM, "beard": GREY_HAIR, "cape": Color("20304f"), "knot": CREAM, "cuff": Color("14453f")})
 	Era.lamellar(k, Color("a9a595"), 3, 0.66, 1.36, 0.45, 0.35, 8, 1.08, 0.26)
-	Era.girdle(k, GOLD, Color("1f7a6d"))
+	Era.girdle(k, GOLD, Color("1f7a6d"), 1.08, 0.9, 0.465)
 	Era.shoulders(k, Color("a9a595"), 0.24, 0.27, 6, Color("14453f"))
 	Era.bowl(k, "cone", Color("cfcabb"), GOLD)
 	Era.curtain(k, Color("7b776c"))
@@ -229,9 +229,9 @@ static func _o_ma_nhi(k: MeshKit) -> void:
 
 
 static func _truong_phu(k: MeshKit) -> void:
-	Era.lord(k, {"stance": "spear", "coat": Color("a8362a"), "hem": 0.3, "flare": 0.53, "trim": Color("3f6a58"), "beard": Era.INK, "cape": INDIGO, "cuff": GOLD})
+	Era.lord(k, {"calm": true, "chest": 0.33, "stance": "spear", "coat": Color("a8362a"), "hem": 0.3, "flare": 0.53, "trim": Color("3f6a58"), "beard": Era.INK, "cape": INDIGO, "cuff": GOLD})
 	Era.lamellar(k, Color("a39d8d"), 3, 0.66, 1.36, 0.45, 0.35, 8, 1.08, 0.24)
-	Era.girdle(k, Color("3f6a58"), GOLD)
+	Era.girdle(k, Color("3f6a58"), GOLD, 1.08, 0.9, 0.465)
 	Era.mirror(k, Color("f4efdc"), GOLD, 0.19)
 	Era.hips(k, Color("a39d8d"), 0.46, GOLD)
 	Era.shoulders(k, Color("a39d8d"), 0.24, 0.27, 6, GOLD)
@@ -243,9 +243,9 @@ static func _truong_phu(k: MeshKit) -> void:
 
 
 static func _lieu_thang(k: MeshKit) -> void:
-	Era.lord(k, {"stance": "spear", "coat": Color("8e1f17"), "hem": 0.38, "flare": 0.52, "trim": GOLD, "moustache": true, "cape": Color("d8452c"), "knot": INDIGO, "cuff": INDIGO})
+	Era.lord(k, {"chest": 0.33, "stance": "spear", "coat": Color("8e1f17"), "hem": 0.38, "flare": 0.52, "trim": GOLD, "moustache": true, "cape": Color("d8452c"), "knot": INDIGO, "cuff": INDIGO})
 	Era.lamellar(k, GOLD, 3, 0.66, 1.36, 0.45, 0.35, 8, 1.08, 0.2)
-	Era.girdle(k, INDIGO, GOLD)
+	Era.girdle(k, INDIGO, GOLD, 1.08, 0.9, 0.465)
 	Era.hips(k, GOLD, 0.5, INDIGO)
 	Era.shoulders(k, GOLD, 0.24, 0.27, 6, INDIGO)
 	Era.bowl(k, "cone", Color("8e1f17"), GOLD)
@@ -257,7 +257,7 @@ static func _lieu_thang(k: MeshKit) -> void:
 
 static func _ton_si_nghi(k: MeshKit) -> void:
 	var robe := Color("3b5f8f")
-	Era.lord(k, {"coat": robe, "hem": 0.14, "flare": 0.54, "girth": 1.14, "trim": GOLD, "cuff": CREAM, "sleeve": Color("26324a"), "beard": Era.INK})
+	Era.lord(k, {"calm": true, "coat": robe, "hem": 0.14, "flare": 0.54, "girth": 1.14, "trim": GOLD, "cuff": CREAM, "sleeve": Color("26324a"), "beard": Era.INK})
 	k.part(MeshKit.P_TORSO, Figure.HIP)
 	k.tone = Color("26324a")   # the dark long jacket over the robe
 	k.lathe(PackedVector2Array([Vector2(0.48, 0.5), Vector2(0.42, 0.9), Vector2(0.4, 1.3), Vector2(0.18, 1.54)]), 8, Vector3.ZERO, Era.wide(1.14))
@@ -293,16 +293,17 @@ static func _beads(k: MeshKit) -> void:
 
 static func _chieu_tang(k: MeshKit) -> void:
 	var cloth := Color("8e1f17")
-	Era.lord(k, {"skin": Color("c98c58"), "coat": cloth, "hem": 0.62, "flare": 0.43, "trim": GOLD, "legs": Color("c4952b"), "boots": Color("c98c58"), "thick": 0.3, "moustache": true, "cape": Color("2f6b5f"), "knot": GOLD, "cuff": GOLD})
+	Era.lord(k, {"calm": true, "skin": Color("c98c58"), "coat": cloth, "hem": 0.62, "flare": 0.43, "trim": GOLD, "legs": Color("c4952b"), "boots": Color("c98c58"), "thick": 0.3, "moustache": true, "cape": Color("2f6b5f"), "knot": GOLD, "cuff": GOLD})
 	Era.girdle(k, GOLD, CREAM)
 	k.tone = GOLD   # brocade down the front
 	k.beam(Vector3(0, 1.4, -0.33), Vector3(0, 0.66, -0.45), 0.15, 0.06, Vector3.BACK)
 	Era.shoulders(k, GOLD, 0.08, 0.28, 6)
-	# the tall court hat, white with bands of gold, drawn out to a point
+	# the tall pointed court hat, of the same brocade, with bands of gold
 	Era.head(k)
-	k.tone = CREAM
-	k.lathe(PackedVector2Array([Vector2(0.33, 1.84), Vector2(0.27, 2.14), Vector2(0.13, 2.38), Vector2(0.02, 2.86)]), 8)
+	k.tone = cloth
+	k.lathe(PackedVector2Array([Vector2(0.325, 1.84), Vector2(0.25, 2.08), Vector2(0.13, 2.34)]), 8)
 	k.tone = GOLD
-	k.lathe(PackedVector2Array([Vector2(0.38, 1.76), Vector2(0.345, 1.9)]), 8)
-	k.lathe(PackedVector2Array([Vector2(0.185, 2.36), Vector2(0.115, 2.48), Vector2(0.03, 2.92)]), 8)
+	k.lathe(PackedVector2Array([Vector2(0.39, 1.77), Vector2(0.4, 1.86), Vector2(0.33, 1.93)]), 8)
+	k.lathe(PackedVector2Array([Vector2(0.29, 2.06), Vector2(0.245, 2.14)]), 8)
+	k.lathe(PackedVector2Array([Vector2(0.17, 2.3), Vector2(0.1, 2.42), Vector2(0.06, 2.55), Vector2(0.005, 2.84)]), 7)
 	Era.sabre(k, 1.35)
