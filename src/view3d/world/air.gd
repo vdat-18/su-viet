@@ -162,7 +162,7 @@ func _fall(eye: Transform3D, focus: Vector3, dist: float, level: float) -> void:
 		var p := _cell(Vector3(h.x * box.x + _t * 34.0 * slant, h.y * box.y - _t * 34.0, h.z * box.z), box, focus)
 		p.y = level + fposmod(h.y * box.y - _t * (32.0 + 6.0 * h.x), box.y)
 		var way := Vector3(-slant, 1.0, 0.0).normalized()
-		quads.add(Transform3D(eye.basis.x * 0.055, eye.basis.z, way * (1.5 + h.x * 1.2), p), Color(0.93, 0.96, 0.95, 0.75) if j % 3 == 0 else Color(0.26, 0.36, 0.42, 0.6), Color(0, 0, 0, 0))
+		quads.add(Transform3D(eye.basis.x * 0.085, eye.basis.z, way * (2.2 + h.x * 1.6), p), Color(0.93, 0.96, 0.95, 0.75) if j % 3 == 0 else Color(0.26, 0.36, 0.42, 0.6), Color(0, 0, 0, 0))
 		if j % 4 == 0:   # where one has come down
 			var k := fposmod(_t * 2.2 + h.z, 1.0)
 			var q := _cell(Vector3(_h(j, 5.0 + floorf(_t * 2.2 + h.z)) * box.x, 0, _h(j, 7.0 + floorf(_t * 2.2 + h.z)) * box.z), box, focus)
