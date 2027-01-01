@@ -12,6 +12,7 @@
   "folk": "people_new/0"
  },
  "end": "calm",
+ "fog": {"thick": 0.4, "shapes": true},
  "ground": {
   "grass": "#8a8450",
   "grass2": "#6b6f48",
