@@ -15,7 +15,8 @@ extends RefCounted
 const TOON := preload("res://src/view3d/shaders/toon.gdshader")
 
 ## Parts the shader moves (toon.gdshader). 1-7 make one figure; figure() says where it stands, how big and which way.
-enum { P_BODY, P_TORSO, P_HEAD, P_ARM_L, P_ARM_R, P_LEG_L, P_LEG_R, P_HELD, P_OAR_L, P_OAR_R, P_FLAG, P_SAIL }
+enum { P_BODY, P_TORSO, P_HEAD, P_ARM_L, P_ARM_R, P_LEG_L, P_LEG_R, P_HELD, P_OAR_L, P_OAR_R, P_FLAG, P_SAIL,
+	P_CAPE }   # cloth on a figure (cape, ribbons, plume): goes with him, sways with the distance from its pivot
 
 var tone := Color.WHITE
 var line := 1.0          # width of the ink line, times the usual 2 px; 0 = none (small things on top of others)
@@ -28,6 +29,7 @@ var _phase := 0.0
 var _feet := Vector3.ZERO
 var _size := 1.0
 var _eighth := 0
+var stance := 0          # how a figure holds his arms, figure_kit.gd STANCE; place() puts it back
 
 var _v := PackedVector3Array()
 var _n := PackedVector3Array()
@@ -70,7 +72,8 @@ func figure(feet := Vector3.ZERO, size := 1.0, eighth := 0) -> void:
 ## Another model's shapes at `at`, turned and scaled: a soldier built for himself becomes one of the crew.
 ## `draw` is a Callable(kit); `phase` shifts his beat.
 func place(draw: Callable, at: Vector3, size := 1.0, eighth := 0, phase := 0.0) -> void:
-	var was := [xf, _feet, _size, _eighth, _part, _pivot, _phase, tone, line]
+	var was := [xf, _feet, _size, _eighth, _part, _pivot, _phase, tone, line, stance]
+	stance = 0
 	xf = xf * Transform3D(Basis(Vector3.UP, TAU * eighth / 8.0).scaled(Vector3.ONE * size), at)
 	figure(xf.origin, size, eighth)
 	_shift = phase
@@ -85,6 +88,7 @@ func place(draw: Callable, at: Vector3, size := 1.0, eighth := 0, phase := 0.0) 
 	_phase = was[6]
 	tone = was[7]
 	line = was[8]
+	stance = was[9]
 
 var _shift := 0.0
 
@@ -338,7 +342,7 @@ func _grow(n: int, id: float) -> void:
 	c.resize(n)
 	c.fill(Color(tone, 1.0))
 	_c.append_array(c)
-	var fig := _part >= P_TORSO and _part <= P_HELD
+	var fig := _part >= P_TORSO and _part <= P_HELD or _part == P_CAPE
 	var u := PackedVector2Array()
 	u.resize(n)
 	u.fill(Vector2(_size, _feet.y) if fig else Vector2.ZERO)
@@ -348,7 +352,7 @@ func _grow(n: int, id: float) -> void:
 	var at := _c0.size()
 	_c0.resize(at + n * 4)
 	_c1.resize(at + n * 4)
-	var beat := fposmod(_phase + _shift, 0.99) + (_eighth if fig else 0)
+	var beat := fposmod(_phase + _shift, 0.99) + (_eighth + 8 * stance if fig else 0)
 	for i in range(at, at + n * 4, 4):
 		_c0[i + 3] = id
 		_c1[i] = _pivot.x
