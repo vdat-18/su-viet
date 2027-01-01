@@ -1,26 +1,29 @@
 {
- "note": "docs/research/3d-co-dai.md",
+ "note": "docs/research/3d-co-dai.md: a Dong Son village at harvest, a golden morning. Bronze drum, houses on stilts, wet rice. No stone age, no terraces.",
  "button": false,
- "cast": {
-  "light": "beast/0",
-  "archer": "beast/0",
-  "heavy": "beast/1",
-  "boss": "tiger/0",
-  "hero": "hero_young",
-  "ally:spear": "soldier_lac/2",
-  "ally:archer": "soldier_lac/3",
-  "target": "granary/4"
- },
+ "cast": {"light": "beast/0", "archer": "beast/0", "heavy": "beast/1", "boss": "tiger/0", "hero": "hero_young", "ally:spear": "soldier_lac/2", "ally:archer": "soldier_lac/3", "target": "granary/4"},
  "as": {"light": "beast", "archer": "beast", "heavy": "beast", "boss": "beast"},
  "end": "flee",
- "ground": {"grass": "#7f9a45", "grass2": "#6a8a3c", "earth": "#c9a866", "road": "#c9a866", "day": "#fff3d6", "mist": "#f4e6c8"},
- "features": {"hut": "hut/1", "palisade": "wall/0"},
+ "ground": {"grass": "#a5ad4a", "grass2": "#7f9a40", "earth": "#cfa962", "road": "#d8b26e", "day": "#ffedc0", "mist": "#f8e6bc"},
+ "water": {"tone": "#7fa69a", "deep": "#4f8280"},
+ "features": {"hut": "hut/1", "palisade": "wall/0", "tree": "tree/0"},
+ "border": {"north": ["tree/2", "tree_light/1", "tree/5", "tree_light/0", "tree/2"], "south": ["old_set/0", "reeds/1", "old_set/0"], "every": 58},
+ "patches": [
+  {"kind": "trodden", "at": [0.5, 0.5], "r": [20, 15]}
+ ],
  "props": [
-  {"m": "hill/1", "at": [0.16, -0.16], "s": 1.9, "turn": 20, "haze": 0.4},
-  {"m": "hill/0", "at": [0.52, -0.2], "s": 2.2, "turn": 70, "haze": 0.5},
-  {"m": "hill/1", "at": [0.88, -0.17], "s": 2.0, "turn": 200, "haze": 0.45, "extra": true},
-  {"m": "hut/1", "at": [0.2, -0.06], "turn": 10},
-  {"m": "hut/1", "at": [0.27, -0.075], "turn": -12},
-  {"m": "hut/1", "at": [0.34, -0.06], "turn": 6, "extra": true}
+  {"m": "hill/1", "at": [0.16, -0.3], "s": 1.9, "turn": 20, "haze": 0.4},
+  {"m": "hill/0", "at": [0.52, -0.34], "s": 2.2, "turn": 70, "haze": 0.5},
+  {"m": "hill/1", "at": [0.88, -0.31], "s": 2.0, "turn": 200, "haze": 0.45, "extra": true},
+  {"m": "hut/1", "at": [0.12, -0.09], "turn": 10, "s": 1.25},
+  {"m": "hut/1", "at": [0.22, -0.12], "turn": -12, "s": 1.2},
+  {"m": "hut/1", "at": [0.33, -0.085], "turn": 6, "s": 1.3},
+  {"m": "hut/1", "at": [0.62, -0.09], "turn": -8, "s": 1.3},
+  {"m": "hut/1", "at": [0.74, -0.12], "turn": 10, "s": 1.2, "extra": true},
+  {"m": "old_set/3", "at": [0.44, -0.04], "s": 1.3, "turn": 8},
+  {"m": "goods/1", "at": [0.395, -0.035]},
+  {"m": "tree/5", "at": [0.52, -0.07], "s": 1.3},
+  {"m": "tree/5", "at": [0.04, -0.07], "s": 1.2},
+  {"m": "tree/5", "at": [0.84, -0.07], "s": 1.3}
  ]
 }

@@ -1,23 +1,17 @@
 {
- "note": "docs/research/3d-co-dai.md",
+ "note": "docs/research/3d-co-dai.md: 248, the wooded hills of Cuu Chan (Nua): green shade, flecks of sun. The elephant is the legend and appears only as light.",
  "button": false,
- "cast": {
-  "light": "soldier_north/6",
-  "archer": "soldier_north/7",
-  "heavy": "soldier_north/8",
-  "boss": "general/3",
-  "hero": "hero_young",
-  "ally:spear": "soldier_lac/2",
-  "ally:archer": "soldier_lac/3",
-  "hero_ally": "hero_friend/1"
- },
+ "cast": {"light": "soldier_north/6", "archer": "soldier_north/7", "heavy": "soldier_north/8", "boss": "general/3", "hero": "hero_young", "ally:spear": "soldier_lac/2", "ally:archer": "soldier_lac/3", "hero_ally": "hero_friend/1"},
  "end": "flee",
- "ground": {"grass": "#5d7a3a", "grass2": "#2f5233", "earth": "#b9924f", "road": "#b9924f", "day": "#e8f0dc", "mist": "#dfe6da"},
- "water": {"tone": "#5f8a86", "deep": "#3f6a66"},
+ "ground": {"grass": "#5f8a46", "grass2": "#3d6b40", "earth": "#a98a55", "road": "#b99a62", "day": "#eaf3d2", "mist": "#d3e2cc"},
+ "water": {"tone": "#5f9a8c", "deep": "#35685f"},
  "features": {"forest": "tree_light/0", "tree": "tree/3"},
+ "border": {"north": ["tree_light/0", "tree_light/1", "tree_light/0"], "south": ["old_set/9", "old_set/9", "reeds/1"], "every": 72},
  "props": [
-  {"m": "hill/1", "at": [0.16, -0.16], "s": 1.9, "turn": 20, "haze": 0.45},
-  {"m": "hill/0", "at": [0.52, -0.2], "s": 2.2, "turn": 70, "haze": 0.55},
-  {"m": "hill/1", "at": [0.88, -0.17], "s": 2.0, "turn": 200, "haze": 0.5, "extra": true}
+  {"m": "hill/1", "at": [0.16, -0.3], "s": 1.9, "turn": 20, "haze": 0.45},
+  {"m": "hill/0", "at": [0.52, -0.34], "s": 2.2, "turn": 70, "haze": 0.55},
+  {"m": "hill/1", "at": [0.88, -0.31], "s": 2.0, "turn": 200, "haze": 0.5, "extra": true},
+  {"m": "tree/3", "at": [0.36, -0.08], "s": 1.5},
+  {"m": "tree/3", "at": [0.8, -0.09], "s": 1.6}
  ]
 }

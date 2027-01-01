@@ -1,22 +1,18 @@
 {
- "note": "docs/research/3d-co-dai.md",
+ "note": "docs/research/3d-co-dai.md: 196 BC on the passes of the north, talk instead of battle. Cold mist, limestone, pines; wind and a red sky when it gets tense.",
  "button": false,
- "cast": {
-  "light": "soldier_north/0",
-  "archer": "soldier_north/1",
-  "heavy": "soldier_north/2",
-  "boss": "general/1",
-  "hero": "hero_young",
-  "ally:spear": "soldier_lac/0",
-  "ally:archer": "soldier_lac/1"
- },
+ "cast": {"light": "soldier_north/0", "archer": "soldier_north/1", "heavy": "soldier_north/2", "boss": "general/1", "hero": "hero_young", "ally:spear": "soldier_lac/0", "ally:archer": "soldier_lac/1"},
  "end": "yield",
- "ground": {"grass": "#48703a", "grass2": "#3d5f36", "earth": "#b79d6e", "road": "#b79d6e", "day": "#e2ebe2", "mist": "#dfe3dc"},
+ "ground": {"grass": "#7f9a72", "grass2": "#62815f", "earth": "#b3a07c", "road": "#c4b08a", "day": "#e6efe4", "mist": "#dde5e2"},
+ "features": {"forest": "old_set/10", "tree": "old_set/10"},
+ "border": {"north": ["old_set/10", "tree_light/0", "old_set/10", "rock/1"], "south": ["old_set/9", "old_set/9", "rock/0"], "every": 64},
+ "fx": {"wind": 0.1},
  "props": [
-  {"m": "hill/1", "at": [0.16, -0.16], "s": 1.9, "turn": 20, "haze": 0.45},
-  {"m": "hill/0", "at": [0.52, -0.2], "s": 2.2, "turn": 70, "haze": 0.55},
-  {"m": "hill/1", "at": [0.88, -0.17], "s": 2.0, "turn": 200, "haze": 0.5, "extra": true},
-  {"m": "tree/5", "at": [0.4, -0.05]},
-  {"m": "tree/5", "at": [0.74, -0.06], "s": 1.1}
+  {"m": "rock/4", "at": [0.06, -0.17], "s": 1.5, "turn": 8, "haze": 0.3},
+  {"m": "rock/4", "at": [0.25, -0.2], "s": 1.7, "turn": -6, "haze": 0.42},
+  {"m": "rock/4", "at": [0.72, -0.2], "s": 1.7, "turn": 10, "haze": 0.42},
+  {"m": "rock/4", "at": [0.93, -0.17], "s": 1.5, "turn": -10, "haze": 0.3},
+  {"m": "hill/0", "at": [0.4, -0.36], "s": 1.8, "turn": 40, "haze": 0.62},
+  {"m": "hill/0", "at": [0.59, -0.38], "s": 2.0, "turn": 140, "haze": 0.66, "extra": true}
  ]
 }
