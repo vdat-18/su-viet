@@ -79,6 +79,9 @@ func view3d_away() -> bool:
 
 ## Bring the scripts of the 3D battle; true as soon as they are here (at once, in a build that has them).
 func fetch_view3d() -> bool:
+	if loader.state_of(VIEW3D) == "failed":   # asked for again, perhaps with the network back
+		loader.tries.erase(VIEW3D)
+		loader.retry_at.erase(VIEW3D)
 	var until := Time.get_ticks_msec() + int(VIEW3D_WAIT * 1000.0)
 	while view3d_away():
 		var s: String = loader.need(VIEW3D, true)

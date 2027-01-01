@@ -369,6 +369,7 @@ func _record(view: String) -> Array:
 	var r := await _make_run(EP11, view, {"bot": true, "difficulty": "normal"})
 	r.layer_units.process_mode = Node.PROCESS_MODE_DISABLED
 	r.layer_proj.process_mode = Node.PROCESS_MODE_DISABLED
+	seed(939)   # the frames that opened it may have drawn from the same luck, more or less of it by the clock on the wall
 	for i in 9:   # a full field from the start
 		_enemy(r, ["light", "archer", "light", "heavy"][i % 4], Vector2(820 + 45 * i, 200 + 37 * i))
 	var out := []

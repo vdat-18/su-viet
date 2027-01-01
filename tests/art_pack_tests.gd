@@ -171,6 +171,17 @@ func _initialize() -> void:
 	_deliver(true)
 	await create_timer(0.3).timeout
 	check(came == [true] and not A.view3d_away(), "and the battle goes on when it is here")
+	_reset()   # no network for a while: the battle opened in 2D; the button must work again once there is one
+	A.packs["view3d"] = _pack("view3d")
+	A.loader.state["view3d"] = "failed"
+	A.loader.tries["view3d"] = A.loader.MAX_TRIES
+	came = []
+	(func(): came.append(await A.fetch_view3d())).call()
+	check(asked.size() == 1, "pressed again, the 3D view is asked for again after it had failed for good: %s" % str(asked))
+	if asked.size() == 1:
+		_deliver(true)
+	await create_timer(0.3).timeout
+	check(came == [true], "and that battle is in 3D")
 
 	print("%d ok, %d fail" % [_ok, _bad])
 	quit(0 if _bad == 0 else 1)
