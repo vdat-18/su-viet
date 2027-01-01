@@ -93,7 +93,7 @@ func _wanted() -> bool:
 		return true
 	if run.events != null and (str(run.events.state) == "on" or run.events._tick_t > 0.0):
 		return true
-	if run.boons != null and not (run.boons.patches.is_empty() and run.boons.burns.is_empty() and run.boons.rings.is_empty() and run.boons.darts.is_empty()):
+	if run.boons != null and not (run.boons.burns.is_empty() and run.boons.rings.is_empty() and run.boons.darts.is_empty()):
 		return true
 	for e: Unit in run.enemies:
 		if is_instance_valid(e) and (e.charge_t > 0.7 or e.has_marks()):
@@ -155,5 +155,12 @@ func _paint() -> void:
 
 func _all(hook: String, without_rule: bool) -> void:
 	for m in run._modules():
-		if m != null and m.has_method(hook) and not (without_rule and m == run.rule):
+		if m == null or not m.has_method(hook) or without_rule and m == run.rule:
+			continue
+		if m == run.boons:   # its fires burn upright (extras.gd); rings and darts lie here
+			var fires: Array = m.patches
+			m.patches = []
 			m.call(hook, pen)
+			m.patches = fires
+			continue
+		m.call(hook, pen)

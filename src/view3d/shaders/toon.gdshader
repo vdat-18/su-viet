@@ -11,7 +11,7 @@ render_mode unshaded, cull_back, skip_vertex_transform, ambient_light_disabled, 
 //   UV        x = size of the figure, or how far a cloth vertex may sway; y = height of the figure's feet
 //   UV2       x, z of the figure's feet
 // per instance (unit_batch.gd):
-//   INSTANCE_CUSTOM  x = beat of walking / rowing 0..1, y = action + its progress 0..1, z = flash 0..1, w = sway seed,
+//   INSTANCE_CUSTOM  x = beat of walking / rowing 0..1, y = action + its progress 0..1, z = flash 0..1 (+ 2 = a hull that opens up where it hides the hero), w = sway seed,
 //                    plus whole steps 0..10 of how far a ship hangs on a stake (its sail slips); action 7 = a ship breaks in two,
 //                    8 = he gives up (drops what he holds, kneels, thins out), 9 = he leaves (walks on, thins out);
 //                    -1 = a thing of the field that opens up where it hides the hero (world/field.gd)
@@ -68,7 +68,7 @@ void vertex() {
 		act = 6;
 		k = min(wreck * 2.4, 0.98);
 	}
-	v_gone = vec3(act == 8 ? smoothstep(0.62, 1.0, k) : (act == 9 ? smoothstep(0.3, 1.0, k) : 0.0), INSTANCE_CUSTOM.y < -0.5 ? hero.w : 0.0, 0.0);
+	v_gone = vec3(act == 8 ? smoothstep(0.62, 1.0, k) : (act == 9 ? smoothstep(0.3, 1.0, k) : 0.0), INSTANCE_CUSTOM.y < -0.5 || INSTANCE_CUSTOM.z > 1.5 ? hero.w : 0.0, 0.0);
 	if (act == 9) {
 		act = 1;
 	}
@@ -291,7 +291,7 @@ void vertex() {
 	v_day = mix(day, max(day, lamplight), glow);
 	v_gone.z *= 1.0 - 0.8 * glow;
 	v_color = COLOR.rgb;
-	v_flash = vec2(INSTANCE_CUSTOM.z, hull ? 1.0 : 0.0);
+	v_flash = vec2(INSTANCE_CUSTOM.z > 1.5 ? INSTANCE_CUSTOM.z - 2.0 : INSTANCE_CUSTOM.z, hull ? 1.0 : 0.0);
 	VERTEX = view;
 	NORMAL = mat3(VIEW_MATRIX) * v_normal;
 }

@@ -34,6 +34,7 @@ const SWEEP := 2.5          # seconds of the opening look over the river (run.gd
 const SWEEP_TILT := deg_to_rad(-3.5)     # low over the water, the sun on the sea in the picture
 const SWEEP_TURN := deg_to_rad(-78.0)   # towards the sea, where they will come from
 const SHOTS := {"bullet": "projectile/4", "sack": "projectile/5", "light": "projectile/6"}   # army.Shot.style
+const SEE_THROUGH := 2.0    # added to the flash of toon.gdshader: this hull opens up where it hides the hero
 const SINK := 2.2           # seconds a beaten ship takes to go down
 const SIGHT := 3.2e6        # most 3D pixels drawn (edges are drawn twice as fine on top): beyond it the picture is scaled up
 const SIGHT_LOW := 0.9e6
@@ -346,14 +347,20 @@ func _look(delta: float) -> void:
 	if not _calm and run.coop == null and run._ahead.dot(_mid) < 0.0:   # he draws back before them: still look at them
 		at -= run._ahead * 0.85
 	var want := Coords.to3(at)
+	if run.hud_touchy and run.coop == null:   # the thumb buttons cover the right: the fight stands a little to the left
+		want.x += dist * 0.085
 	var up := _north * clampf((run.WH * Coords.M * 0.88 - want.z) / (run.WH * Coords.M * 0.35), 0.0, 1.0)   # less and less towards the south shore
 	want.z -= (2.0 if run.hud_touchy else 3.5) + up   # the plates cover the top: the fight stands a little below the middle
+	var over := 0.0
+	if is_instance_valid(run.boss) and run.coop == null and run.tide_mode:   # his masts clear of the plates at the top
+		over = 10.0
+		want.z = minf(want.z, run.boss.position.y * Coords.M + 10.0)
 	var half := dist * tan(Coords.FOV * 0.5) * canvas.x / canvas.y
-	want.x = _keep(want.x, half - 9.0, run.WW * Coords.M - half + 9.0)
+	want.x = _keep(want.x, half - 9.0, run.WW * Coords.M - half + (9.0 if not run.hud_touchy else 15.0))
 	var probe := Coords.camera_at(Vector3.ZERO, dist)
 	var north := -Coords.ground(probe, canvas, Vector2(canvas.x * 0.5, 0.0)).y * Coords.M
 	var south := Coords.ground(probe, canvas, Vector2(canvas.x * 0.5, canvas.y)).y * Coords.M
-	want.z = _keep(want.z, north - 15.0 - up, run.WH * Coords.M - south - 5.0)   # the south bank is empty: little of it
+	want.z = _keep(want.z, north - 15.0 - up - over, run.WH * Coords.M - south - 5.0)   # the south bank is empty: little of it
 	focus = focus.lerp(want, 1.0 - exp(-7.0 * delta))
 	eye = _opening(delta) if _sweep >= 0.0 else _with_hero(_leaning(delta))
 	_inv = eye.affine_inverse()
@@ -396,7 +403,7 @@ func _weigh(delta: float) -> void:
 		_lead = Vector2.ZERO
 		return
 	_zoom = lerpf(_zoom, remap(clampf(_far, 16.0, 46.0), 16.0, 46.0, 0.92, 1.18), 1.0 - exp(-0.7 * delta))
-	var lean := (_mid * 0.42).limit_length(170.0 if not run.hud_touchy else 90.0)   # _with_hero keeps him in the picture
+	var lean := (_mid * 0.42).limit_length(170.0 if not run.hud_touchy else 130.0)   # _with_hero keeps him in the picture
 	if is_instance_valid(run.player) and not run.enemies.is_empty() and run.coop == null:
 		lean += Vector2.from_angle(run.player.heading) * 18.0
 	_lead = _lead.lerp(lean, 1.0 - exp(-1.2 * delta))
@@ -415,7 +422,7 @@ func _leaning(delta: float) -> Transform3D:
 		return Coords.camera_at(focus, dist)
 	var k: float = smoothstep(0.0, 0.22, t) * smoothstep(0.0, 0.7, left) * float(_push["k"])
 	var to: Vector3 = _push["at"] - focus
-	return Coords.camera_at(focus + (to * 0.4).limit_length(13.0) * k, dist * (1.0 - 0.17 * k))
+	return Coords.camera_at(focus + (to * float(_push["pull"])).limit_length(32.0 * float(_push["pull"])) * k, dist * (1.0 - 0.17 * k))
 
 
 ## Whatever the camera looks at, the hero stays well inside the picture: clear of its edges, of the plates and the thumbs.
@@ -433,11 +440,11 @@ func _with_hero(c: Transform3D) -> Transform3D:
 
 
 ## At most one every few seconds.
-func _push_in(p: Vector2, life: float, k := 1.0, rest := 7.0) -> void:
+func _push_in(p: Vector2, life: float, k := 1.0, rest := 7.0, pull := 0.4) -> void:
 	if _calm or _push_wait > 0.0 or _sweep >= 0.0 or run.coop != null:
 		return
 	_push_wait = rest
-	_push = {"at": Coords.to3(p), "t": 0.0, "life": life, "k": k}
+	_push = {"at": Coords.to3(p), "t": 0.0, "life": life, "k": k, "pull": pull}
 
 
 func sweep() -> void:
@@ -671,7 +678,7 @@ func _draw_unit(u: Unit, delta: float) -> void:
 	if seen.x < -210.0 or seen.x > canvas.x + 210.0 or seen.y < -130.0 or seen.y > canvas.y + 260.0:   # a great ship reaches so far
 		a.held = u.is_stuck()
 		return
-	if u.hp < u.max_hp and u.fog_alpha > 0.5 and u != run.target:   # the thing we guard has a bar with words (extras.gd)
+	if u.hp < u.max_hp and u.fog_alpha > 0.5 and u != run.target and not (u == run.boss and run.hud_boss.visible):   # his plate tells it already; the thing we guard has a bar with words (extras.gd)
 		_bar(u)
 	if a.afloat:
 		_boat(u, a, custom, tone, hero, pace, delta)
@@ -707,6 +714,8 @@ func _on_foot(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: f
 	elif hero and a.who == "":   # he may change his weapon
 		body = _batch(Scenes.key(a.spec, run.weapon))
 	var x := Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * a.size), Vector3(u.position.x * Coords.M, foot(u.position), u.position.y * Coords.M))
+	if as_ == "cloud" and u.radius > 40.0:   # so large that it may stand before the hero
+		custom.b += SEE_THROUGH
 	if a.rolls > 0.0:
 		a.spun = fposmod(a.spun + delta * pace * Coords.M / (a.rolls * a.size), TAU)
 		var up := Vector3(0, a.rolls, 0)
@@ -738,6 +747,8 @@ func _dust(u: Unit) -> void:
 func _boat(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: float, delta: float) -> void:
 	a.tip = move_toward(a.tip, 1.0 if u.is_stuck() else 0.0, delta * 4.0)
 	if not hero:   # its sail slips on the stake, and by half once it is nearly beaten
+		if u.team == 1:
+			custom.b += SEE_THROUGH
 		custom.a += floorf(maxf(a.tip, 0.5 if u.hp < u.max_hp * 0.35 else 0.0) * 10.0)
 	var big := u.radius > 30.0
 	var t := Time.get_ticks_msec() * 0.001 + a.seed * 40.0
@@ -830,13 +841,17 @@ func unit_left(e: Unit, killed: bool) -> void:
 		fallen.pop_front()
 	var how := _way_out(e, a)
 	var d := {"key": a.key, "x": Transform3D(Basis(Vector3.UP, a.yaw).scaled(Vector3.ONE * a.size), Coords.to3(e.position, foot(e.position))), "how": how, "t": 0.0,
-		"life": {"fall": 1.1, "wreck": SINK, "leave": 1.6, "yield": 3.4, "caught": 4.5, "flee": 4.0, "calm": 2.6, "silent": 6.0}[how],
+		"chief": e.is_boss, "cracks": 0,
+		"life": {"fall": 1.1, "wreck": SINK if not e.is_boss else 3.4, "leave": 1.6, "yield": 3.4, "caught": 4.5, "flee": 4.0, "calm": 2.6, "silent": 6.0}[how],
 		"who": a.who, "at": a.at, "big": CHIEF_SIZE if a.afloat else 1.0, "afloat": a.afloat, "side": 1.0 if a.seed > 0.5 else -1.0, "beat": a.beat, "seed": a.seed}
 	if a.spec["as"] == "fort":
 		d["x"] = Transform3D(Basis(Vector3.UP, PI).scaled(Vector3.ONE * a.size), d["x"].origin)
 	fallen.append(d)
 	if how == "wreck":
 		fx.crash(Coords.to3(e.position, level), clampf(e.radius / 20.0, 0.8, 2.2))
+	if e.is_boss:   # the moment everybody waited for: he and his ship in the middle of the picture until the results
+		_push_wait = 0.0
+		_push_in(e.position, 9.0, 1.2, 9.0, 0.8)
 
 
 ## How he goes: an ordinary soldier falls, a boat breaks, wind and beasts thin out, soldiers of the 20th century draw back
@@ -872,6 +887,9 @@ func _draw_fallen(delta: float) -> void:
 				x = Transform3D(x.basis * Basis(Vector3.BACK, d["side"] * minf(k * 1.6, 1.0) * 0.3) * Basis(Vector3.RIGHT, -0.12 * k), x.origin)
 				x.origin.y = level - 0.3 * k - 7.5 * k * k * k
 				tone = Color.WHITE.lerp(Color(0.6, 0.55, 0.55), k)
+				if d["chief"] and not _calm and d["cracks"] < 3 and k > 0.12 + 0.17 * d["cracks"]:   # a great ship dies in several blows
+					d["cracks"] += 1
+					fx.crash(x.origin + d["x"].basis * Vector3(0, 0, [-5.0, 5.0, 0.0][d["cracks"] - 1]) + Vector3(0, 0.5, 0), 1.6)
 				if _frame % 24 == i % 24 and k < 0.8:
 					fx.mark(Coords.to2(x.origin), 0.8, 3.0, Color(UI.PAPER_LIGHT, 0.8), 0.8, 0.84)
 			"yield", "caught":   # lays the weapon down and kneels; a ship strikes and lies still
