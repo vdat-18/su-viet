@@ -1,6 +1,7 @@
 extends RefCounted
 ## The great war ship of the Southern Han (docs/research/938-3d.md, B1): flat-bottomed, square at both ends, a red wall with
-## battlements, shields, a raised fighting deck, one mast with a sail of matting, a long steering oar. Variant 1 is the
+## battlements, upright board shields, a raised fighting deck, one mast with a sail of matting, a long steering oar. No round
+## shields along the side and no striped sail: together they make a Viking ship of it. Variant 1 is the
 ## flagship (B2): longer, two storeys at the stern with the commander on top, a great drum and standing banners.
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Ship := preload("res://src/view3d/ship_kit.gd")
@@ -25,7 +26,8 @@ static var RED := Color("8e1f17")
 static var GOLD := Color("d9a12b")
 static var BRIGHT := Color("b8321f")
 const STRAW := Color("e6d2a5")
-const WEAVE := Color("cfae72")
+const WEAVE := Color("d9bf89")      # close to STRAW: a weave, not a chessboard
+const OCHRE := Color("d69b45")      # the flagship's matting, with a border of cloth above and below
 const ROPE := Color("c9ae7c")
 static var TRIM := Color("c8922a")     # thin gold lines
 static var TRIM_DARK := Color("a8761a")
@@ -136,7 +138,10 @@ static func _wall(k: MeshKit, s: Ship, f: bool) -> void:
 			var w := Vector3(0.18, 0, 0)
 			s.patch(GOLD if f else TRIM, a - w, a + w, b + w, b - w, Vector3.UP, 0.02)
 			if i % 2 == 1:
-				s.shield(s.gun(z, d, 0.66, -0.07), Vector3(d, 0.1, 0), 0.58, GOLD if (i % 4 == 1) != f else STRAW, RED if not f else DARK)
+				k.tone = GOLD if (i % 4 == 1) != f else STRAW
+				var b2 := s.gun(z, d, 0.6, -0.08)
+				k.box(Vector3(0.13, 1.16, 0.78), b2, 0.0, s.turn(z, d))
+				s.patch(RED, b2 + Vector3(0.065 * d, -0.4, -0.23), b2 + Vector3(0.065 * d, -0.4, 0.23), b2 + Vector3(0.065 * d, 0.4, 0.23), b2 + Vector3(0.065 * d, 0.4, -0.23), Vector3(d, 0, 0), 0.02)
 			else:
 				var c := s.gun(z, d, 0.5, -0.05)
 				s.patch(Color("1f130d"), c + Vector3(0, -0.25, -0.1), c + Vector3(0, -0.25, 0.1), c + Vector3(0, 0.22, 0.1), c + Vector3(0, 0.22, -0.1), Vector3(d, 0, 0), 0.03)
@@ -247,7 +252,7 @@ static func _rig(k: MeshKit, _s: Ship, f: bool) -> void:
 	k.cloth(head + Vector3(0.05, 0.1, 0), Vector3(0.7, -0.1, 2.3) * (1.0 if not f else 1.35), Vector3(0, -0.45, 0), 3, 1)
 	k.part(MeshKit.P_SAIL, head)
 	var mat := Ship.new(k, ST, 0.0)
-	mat.mat(top, across, 5.7, 0.95, STRAW, WEAVE, BRIGHT, 0.12, 4, 6, [0, 2, 4] if f else [])
+	mat.mat(top, across, 5.7, 0.95, OCHRE if f else STRAW, OCHRE.lightened(0.07) if f else WEAVE, BRIGHT, 0.12, 6, 9, [0, 8] if f else [])
 	k.tone = Color("7a5230")
 	var y := across.normalized() * 0.25
 	k.beam(top - across - y, top + across + y, 0.17, 0.17)

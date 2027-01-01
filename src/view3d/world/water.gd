@@ -8,6 +8,10 @@ const SHADER := preload("res://src/view3d/shaders/water.gdshader")
 const Access := preload("res://src/core/access.gd")
 const RANGE := 4.0        # metres between tide 0 and tide 1 (the slope of the banks in world/land.gd fits this)
 const DRY := 0.045        # metres a second that the wet mark sinks: after a whole low tide it is still to be seen
+# Bạch Đằng 938: the river carries silt (docs/research/938-3d.md, B12); [clear at high water, brown when it has run out]
+const DEEP := [Color("205874"), Color("467470")]
+const MID := [Color("37777f"), Color("658a76")]
+const SHALLOW := [Color("789e85"), Color("a89a6a")]
 const TURN := 364.0       # flow starts again here: a whole number of every cell of the shader
 
 var level := 0.0
@@ -18,6 +22,7 @@ var _flow := 0.0
 var _clock := 0.0
 var _was := 0.0
 var _still := 0.0         # 1 = a pond: nothing drifts
+var _silty := false
 var _land
 
 
@@ -37,6 +42,7 @@ func setup(run, land) -> void:
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_was = run.tide
 	wet = height_of(0.95, run.STAKE_LINE) - 0.5 if run.tide_mode else 0.4   # the tide before this battle was high too
+	_silty = land.home
 	_colour(land.scene.get("water", {}) if not land.home else {})
 
 
@@ -114,6 +120,11 @@ func step(run, delta: float) -> void:
 	if delta > 0.0:
 		race = lerpf(race, clampf((run.tide - _was) / maxf(delta, 0.001) * 25.0, -1.0, 1.0), 1.0 - exp(-2.5 * delta))
 		_was = run.tide
+	if _silty:
+		var low := 1.0 - smoothstep(-0.2, 1.9, level)
+		mat.set_shader_parameter("deep", (DEEP[0] as Color).lerp(DEEP[1], low))
+		mat.set_shader_parameter("mid", (MID[0] as Color).lerp(MID[1], low))
+		mat.set_shader_parameter("shallow", (SHALLOW[0] as Color).lerp(SHALLOW[1], low))
 	if not Access.reduce_motion():
 		_clock += delta
 		_flow = fposmod(_flow + delta * (0.5 * (1.0 - _still) - 3.0 * race), TURN)

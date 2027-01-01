@@ -12,7 +12,7 @@ Làm theo thứ tự từ trên xuống; hết giờ ở đâu thì dừng ở �
 | 4 | Thẻ sử, lời thoại, biểu ngữ, luật chơi (4A đến 4D) | 239 |
 | 5 | Tranh minh họa | 57 tranh ghép và vài tranh cũ |
 | 6 | Đã sửa, chỉ để biết | |
-| 7 | Cảnh 3D: câu hỏi về hình vẽ | 24 |
+| 7 | Cảnh 3D: câu hỏi về hình vẽ | 32 |
 
 Lời kể đã thu âm có chỗ cần sửa nằm ở `docs/thu-am-lai.md`. Danh sách rủi ro tự động cho toàn bộ dữ liệu nằm ở `docs/teacher-review-pack.md` (bản đó cũ hơn dữ liệu hiện nay).
 
@@ -605,6 +605,14 @@ Cả 38 trận nay xem được ở dạng 3D. Người, áo, mũ, thuyền, nh�
 | ☐ | ep04b | Làng, người Chăm; không có tháp | Lời kể trải từ năm 192 đến 1471, còn cảnh phỏng theo thế kỷ 7 đến 10 | Có cần ghi rõ khung thời gian trên màn hình không? |
 | ☐ | ep07 | Người cầm đầu cuộc vây Tống Bình là Phùng Hưng; Cao Chính Bình mờ đi | Theo Toàn thư. Thông giám chép người cầm đầu là Đỗ Anh Hàn. Cao Chính Bình lo sợ, phát bệnh rồi chết trong thành nên không vẽ bỏ chạy | Có cần nói thêm về Đỗ Anh Hàn? |
 | ☐ | ep10, ep16, ep18 | Trần Bảo, Toa Đô, Liễu Thăng thua thì mờ đi, không quỳ, không cảnh chết | Sử chép cả ba bị giết; cho quỳ hàng là sai. Toàn thư chép Liễu Thăng bị chém ở núi Mã Yên | Mờ đi đã đủ rõ, hay cần thêm một dòng chữ? |
+| ☐ | ep11 | Thuyền Nam Hán: thân đáy bẹt, hai đầu vuông, một cột, buồm chiếu chữ nhật, tường mạn có khiên gỗ chữ nhật; thuyền chỉ huy có hai tầng lầu | Dựa vào sách quân sự đời Đường; không có thuyền hay tranh nào của trận 938. Thuyền chỉ huy có lầu là game chọn | Học sinh có tưởng đây là đúng thuyền năm 938 không? |
+| ☐ | ep11 | Lưu Hoằng Tháo trẻ, không râu, mũ trụ chàm viền vàng, tua đỏ dài, giáp vàng. Nhãn "Sử thật" cạnh tên chỉ nói về người, không nói về hình | Hình dáng hư cấu, giữ theo chân dung của game; sử chỉ cho biết chức và cách chết | Nhãn "Sử thật" cạnh tên có làm học sinh tin cả bộ giáp là thật không? |
+| ☐ | ep11 | Ngô Quyền búi tóc, khăn đỏ, áo chàm, vai giáp vàng, khoác đỏ, đi ủng | Hư cấu; không vẽ long bào vì ông xưng vương năm 939 | Vai giáp vàng có quá sang không? |
+| ☐ | ep11 | Lính ta chân đất, khăn vải, khiên gỗ, giáo tre; quan Nam Hán đội mũ đen đỉnh phẳng thấp | Lính ta theo lời tả quân Lê Hoàn năm 990, muộn hơn 52 năm. Sách có nhắc mũ đỉnh phẳng của Nam Hán nhưng không có hình | Có chấp nhận được không? |
+| ☐ | ep11 | Cờ ta: nền chàm viền trắng ngà, đuôi nheo; cờ địch: đỏ viền vàng; không chữ | Không có nguồn về cờ của hai bên năm 938. Lá cờ ba sọc ngang cũ đã bỏ vì giống quốc kỳ ngày nay | Màu cờ có gây hiểu lầm không? |
+| ☐ | ep11 | Núi đá vôi ở đầu thượng lưu, bên trái hình, sau trại ta; cửa biển bên phải | Sông thật chảy từ bắc xuống nam, núi Tràng Kênh ở bờ tây. Sân game nằm ngang, biển ở bên phải, nên không thể khớp cả bờ núi lẫn hướng biển | Có cần ghi "bản đồ giản lược" không? |
+| ☐ | ep11 | Cọc bịt sắt hình chóp, cắm trong lòng sông, nghiêng ngược dòng rút | Sử chép cọc vót nhọn, bịt sắt ở cửa biển; hình mũ sắt, độ nghiêng, khoảng cách là phỏng đoán. Toàn thư chép cắm hai bên cửa biển | Nên thêm câu nào về vị trí cọc? |
+| ☐ | ep11 | **Tranh 2D trên màn lời dẫn** (không phải cảnh 3D) vẽ thuyền buồm nhiều nan, mắt thuyền, cờ viền răng cưa kiểu hội làng | Các nét này gần thuyền và cờ đời sau, khác thuyền trong cảnh 3D. Chưa sửa vì cần vẽ tranh mới | Có nên thay tranh này không? |
 | ☐ | ep12 | Đỗ Cảnh Thạc buông vũ khí, quỳ | Mặc định của game; chúng tôi chưa tìm được nguồn chắc về kết cục của ông | Nên vẽ kết cục nào? |
 | ☐ | ep13 | Năm cọc gỗ không bịt sắt; Hầu Nhân Bảo thua trên thuyền; một trận bộ trên bãi cát | Việc đóng cọc năm 981 và nơi Hầu Nhân Bảo chết còn bàn luận | Giữ hay bỏ cọc? |
 | ☐ | ep13, ep15 | Áo giáp, màu áo lính Tống | Phỏng đoán theo tranh và sách đời Tống, không có hình của đúng đạo quân này | Màu áo có chấp nhận được không? |

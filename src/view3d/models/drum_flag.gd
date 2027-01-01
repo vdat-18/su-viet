@@ -58,26 +58,21 @@ static func _han(k: MeshKit) -> void:
 	k.part(MeshKit.P_BODY)
 
 
-## Our side: a long swallowtail that streams in the wind, indigo with a cream middle and a red hem at the pole.
+## Our side: a long swallowtail that streams in the wind, indigo with a narrow cream hem, red at the pole. One plain field: three equal bands
+## look like the flag of a state today.
 static func _viet(k: MeshKit) -> void:
 	_pole(k, 6.4)
 	k.part(MeshKit.P_FLAG)
-	for q: Array in [[6.05, 0.62, "2b3a67"], [5.43, 0.56, "f4e6c8"], [4.87, 0.62, "2b3a67"]]:
-		k.tone = Color(q[2])
-		var mid: bool = q[2] == "f4e6c8"
-		var long := 1.7 if mid else 2.9
-		var y: float = q[0]
-		var d: float = q[1]
-		var slant := 0.0 if mid else (-0.5 if y > 5.5 else 0.5)   # the two indigo strips end in points
+	# strips: colour, upper edge at the pole and how far it has moved at the tip, the same for the lower edge; the slit opens
+	for q: Array in [["f4e6c8", 6.05, -0.5, 5.85, -0.5], ["2b3a67", 5.85, -0.5, 5.15, 0.1], ["2b3a67", 5.15, -0.1, 4.45, 0.5], ["f4e6c8", 4.45, 0.5, 4.25, 0.5]]:
+		k.tone = Color(q[0])
 		var pts := PackedVector3Array()
 		var sway := PackedFloat32Array()
 		for z: float in [0.04, -0.04]:
 			for i in 4:
 				var u := i / 3.0
-				var w := d * (1.0 if i < 3 or mid else 0.12)
-				var drop := slant * u * u * 0.9
-				var top := y + drop
-				pts.append_array([Vector3(0.05 + long * u, top, z), Vector3(0.05 + long * u, top - w, z)])
+				var x := 0.05 + 2.9 * u
+				pts.append_array([Vector3(x, q[1] + q[2] * u * u, z), Vector3(x, q[3] + q[4] * u * u, z)])
 				sway.append_array([u * 1.2, u * 1.2])
 		var t := PackedInt32Array()
 		for i in 3:

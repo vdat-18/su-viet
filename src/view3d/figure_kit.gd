@@ -144,12 +144,14 @@ static func hat(k: MeshKit, kind: String, tone: Color, tuft := Color("c8351f")) 
 			k.box(Vector3(0.5, 0.26, 0.12), Vector3(0, 1.66, 0.27))
 			k.tone = tuft
 			k.lathe(PackedVector2Array([Vector2(0.03, 2.1), Vector2(0.11, 2.2), Vector2(0.01, 2.36)]), 5)
-		"flat":        # the flat-topped cap of the Southern Han court: low in front, a high flat back, two soft ends
-			k.lathe(PackedVector2Array([Vector2(0.325, 1.78), Vector2(0.31, 1.97)]), 8)
-			k.box(Vector3(0.5, 0.24, 0.3), Vector3(0, 2.06, 0.12))
+		"flat":        # the flat-topped cap of the Southern Han court: round and low (a tall one is a top hat, a square lid a graduate), two soft ends
+			k.lathe(PackedVector2Array([Vector2(0.325, 1.76), Vector2(0.37, 2.0)]), 8)
+			k.tone = tone.lightened(0.16)   # the flat top, seen from above
+			k.lathe(PackedVector2Array([Vector2(0.3, 1.97), Vector2(0.27, 2.04)]), 6)
+			k.tone = tone
 			ribbon(k, PackedVector3Array([Vector3(0.0, 1.9, 0.3), Vector3(0.0, 1.5, 0.52)]), 0.14, 0.34)
 			k.tone = tuft
-			k.box(Vector3(0.18, 0.13, 0.05), Vector3(0, 1.88, -0.31))
+			k.box(Vector3(0.18, 0.13, 0.05), Vector3(0, 1.89, -0.36))
 		"crown":
 			k.lathe(PackedVector2Array([Vector2(0.32, 1.78), Vector2(0.33, 1.92), Vector2(0.18, 2.04)]), 8)
 			k.tone = GOLD

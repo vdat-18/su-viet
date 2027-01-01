@@ -225,16 +225,3 @@ static func on_mat(mid: Vector3, across: Vector3, down: float, belly: float, u: 
 	if out.z > 0.0:
 		out = -out
 	return mid + across * (u * 2.0 - 1.0) * (1.0 + 0.05 * v) + Vector3.DOWN * down * v + out * belly * sin(u * PI) * (0.35 + 0.65 * sin(v * PI))
-
-
-## A round shield hung on a wall: rim, face and boss.
-func shield(at: Vector3, out: Vector3, r: float, rim: Color, face: Color) -> void:
-	var lean := Basis(Quaternion(Vector3.UP, out.normalized()))
-	k.tone = rim
-	k.lathe(PackedVector2Array([Vector2(r, 0.0), Vector2(r * 0.9, 0.12)]), 7, at, lean)
-	var c := at + out.normalized() * 0.12
-	var p := PackedVector3Array()
-	for i in 6:
-		p.append(c + lean * Vector3(cos(TAU * i / 6.0), 0, sin(TAU * i / 6.0)) * r * 0.55)
-	patch(face, p[0], p[1], p[2], p[3], out, 0.03)
-	patch(face, p[3], p[4], p[5], p[0], out, 0.03)
