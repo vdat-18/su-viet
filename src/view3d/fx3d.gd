@@ -1,71 +1,77 @@
 extends Node3D
-## Things that fly and fade: water drops, wood chips, the flash of a blow, rings, dust, wakes. Cosmetic only, its own
-## random numbers. hit_fx.gd hands over its marks here (cut / chips / star / blot / ring, same arguments); the view asks
-## for splash(), wood(), dust(), wake(), mark(). Fixed pools: the oldest entry is overwritten, nothing is allocated.
+## Things that fly and fade: water drops, wood chips, drifting planks, the flash of a blow, rings, foam, arrow trails.
+## Cosmetic only, its own random numbers. hit_fx.gd hands over its marks here (cut / chips / star / blot / ring, same
+## arguments); the view asks for splash(), crash(), wood(), planks(), dust(), oar(), mark(). Pools of a fixed size: what is
+## alive stands at the front of each list, so a quiet moment costs nothing; a full pool overwrites something old.
 
 const Coords := preload("res://src/view3d/coords.gd")
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Batch := preload("res://src/view3d/batch.gd")
 const Access := preload("res://src/core/access.gd")
 const FLAT := preload("res://src/view3d/shaders/flat.gdshader")
-const BITS := 120
-const FLATS := 48
+const BITS := 200
+const FLATS := 110
 const STARS := 8
-const GRAVITY := 20.0
+const GRAVITY := 22.0
+enum { CHIP, DROP, DUST, PLANK, AFLOAT }   # what a bit is; a plank that meets the water drifts there for a while
+const WOOD := [Color("b98a4e"), Color("8f5a2b"), Color("6b4426")]
+const FOAM := Color("fbf3dd")
 
 var level := 0.0           # height of the water or the ground (view3d.gd)
 var water := true
 var low := false
-var bits: Batch            # chips of wood and ink
+var calm := false          # reduced motion (view3d.gd): nothing flies
+var bits: Batch            # chips of wood and ink, planks
 var drops: Batch           # drops of water, puffs of dust
 var stars: Batch           # the flash of a blow, turned to the camera
-var flats: Batch           # everything that lies on the water; view3d.gd adds shadows to it too
+var flats: Batch           # everything that lies on the water; view3d.gd adds shadows, wakes and trails to it too
+var bars: Batch            # health bars (view3d.gd), over everything
 var _rng := RandomNumberGenerator.new()
+var _old := 0              # where a full pool is overwritten next
 
+var _b_n := 0
 var _b_age := PackedFloat32Array()
 var _b_life := PackedFloat32Array()
 var _b_at := PackedVector3Array()
 var _b_vel := PackedVector3Array()
 var _b_size := PackedFloat32Array()
 var _b_tone := PackedColorArray()
-var _b_wet := PackedByteArray()       # 1 = a drop, 2 = dust
-var _b_next := 0
-var _b_left := 0.0
+var _b_kind := PackedByteArray()
 
+var _f_n := 0
 var _f_age := PackedFloat32Array()
 var _f_life := PackedFloat32Array()
 var _f_at := PackedVector3Array()
 var _f_span := PackedVector2Array()   # radius from, to
 var _f_tone := PackedColorArray()
 var _f_kind := PackedVector3Array()   # shape, inner radius, yaw
-var _f_next := 0
 
+var _s_n := 0
 var _s_age := PackedFloat32Array()
 var _s_at := PackedVector3Array()
 var _s_r := PackedFloat32Array()
 var _s_tone := PackedColorArray()
-var _s_next := 0
 
 
 func _init() -> void:
-	for a in [_b_age, _b_life, _b_at, _b_vel, _b_size, _b_tone, _b_wet]:
+	for a in [_b_age, _b_life, _b_at, _b_vel, _b_size, _b_tone, _b_kind]:
 		a.resize(BITS)
 	for a in [_f_age, _f_life, _f_at, _f_span, _f_tone, _f_kind]:
 		a.resize(FLATS)
 	for a in [_s_age, _s_at, _s_r, _s_tone]:
 		a.resize(STARS)
-	_b_age.fill(-1.0)
-	_f_age.fill(-1.0)
-	_s_age.fill(-1.0)
 
 
 func setup(on_water: bool) -> void:
 	water = on_water
-	bits = Batch.new(chip_mesh(), BITS)
-	drops = Batch.new(drop_mesh(), BITS)
+	bits = Batch.new(chip_mesh(), 64)
+	drops = Batch.new(drop_mesh(), 64)
 	stars = Batch.new(star_mesh(), STARS)
-	flats = Batch.new(quad_mesh(), 128)
-	for b in [bits, drops, stars, flats]:
+	flats = Batch.new(quad_mesh(), 256)
+	var over := quad_mesh()
+	(over.surface_get_material(0) as ShaderMaterial).render_priority = 5
+	bars = Batch.new(over, 64)
+	for b in [bits, drops, stars, flats, bars]:
 		add_child(b)
 
 
@@ -80,7 +86,8 @@ static func chip_mesh() -> Mesh:
 
 static func drop_mesh() -> Mesh:
 	var k := MeshKit.new()
-	k.ball(0.5, Vector3.ZERO, 5, 3)
+	k.line = 0.6
+	k.ball(0.5, Vector3.ZERO, 6, 4)
 	return k.commit()
 
 
@@ -116,9 +123,9 @@ func cut(at: Vector2, dir: Vector2, tone: Color, n := 3) -> void:
 
 
 func chips(at: Vector2, dir: Vector2, tone: Color, n: int) -> void:
-	_spray(Coords.to3(at, level + 1.2), dir, tone, _few(n), 5.0, 10.0, 0.42, 0)
+	_spray(Coords.to3(at, level + 1.2), dir, tone, _few(n), 5.0, 10.0, 0.42, CHIP)
 	if water:
-		_spray(Coords.to3(at, level + 0.2), dir, UI.PAPER_LIGHT, _few(ceili(n * 0.6)), 4.0, 8.0, 0.3, 1)
+		_spray(Coords.to3(at, level + 0.2), dir, FOAM, _few(ceili(n * 0.6)), 4.0, 8.0, 0.3, DROP)
 
 
 func star(at: Vector2, r := 54.0, tone := UI.GOLD) -> void:
@@ -133,29 +140,50 @@ func blot(at: Vector2, r := 22.0) -> void:
 
 
 func ring(at: Vector2, r0: float, r1: float, tone := UI.GOLD) -> void:
-	mark(at, r0 * Coords.M, r1 * Coords.M, tone, 0.3, 0.86)
+	mark(at, r0 * Coords.M, r1 * Coords.M, tone, 0.3, 0.92)
 
 
 # ---------------------------------------------------------------- what the view asks for (metres)
 
-## Something heavy meets the water: a crown of drops and two rings. `size` 1 = a small boat.
+## Something heavy meets the water: a crown of drops leaning outwards, a few high ones in the middle, two rings that
+## run out, and a patch of foam that stays a moment. `size` 1 = a small boat.
 func splash(at: Vector3, size := 1.0) -> void:
-	_spray(Vector3(at.x, level, at.z), Vector2.ZERO, UI.PAPER_LIGHT, _few(int(7 + 5 * size)), 3.0 * size, 8.0 * size, 0.5 * sqrt(size), 1)
-	_flat(at, 0.6 * size, 3.4 * size, Color(UI.PAPER_LIGHT, 0.9), 0.75, Vector3(1, 0.84, 0))
-	_flat(at, 0.3 * size, 2.0 * size, Color(UI.PAPER_LIGHT, 0.7), 0.95, Vector3(1, 0.8, 0))
+	var p := Vector3(at.x, level, at.z)
+	var s := sqrt(size)
+	_crown(p, _few(int(9 + 7 * size)), 0.7 * size, 3.4 * s, 8.5 * s, 0.42 * s)
+	_spray(p, Vector2.ZERO, FOAM, _few(int(3 + 4 * size)), 9.0 * s, 14.0 * s, 0.34 * s, DROP)
+	_flat(p, 0.5 * size, 1.7 * size, Color(FOAM, 0.75), 0.5, Vector3(0, 0, 0))
+	_flat(p, 0.7 * size, 3.6 * size, Color(FOAM, 0.9), 0.85, Vector3(1, 0.86, 0))
+	_flat(p, 0.3 * size, 2.3 * size, Color(FOAM, 0.7), 1.2, Vector3(1, 0.84, 0))
+
+
+## A hull is torn open on a stake or breaks: planks jump, water shoots up through it. `size` 1 = a small ship.
+func crash(at: Vector3, size := 1.0) -> void:
+	splash(at, 1.3 * size)
+	wood(at + Vector3(0, 1.0, 0), int(9 * size))
+	planks(at, int(4 * size))
 
 
 func wood(at: Vector3, n := 8) -> void:
-	_spray(at, Vector2.ZERO, Color("a8763e"), _few(n), 4.0, 11.0, 0.8, 0)
+	for i in _few(n):
+		_spray(at, Vector2.ZERO, WOOD[i % 3], 1, 5.0, 12.0, 0.75, CHIP)
+
+
+## Pieces that fall back on the water and drift with it for a few seconds.
+func planks(at: Vector3, n: int) -> void:
+	for i in _few(n):
+		_spray(at + Vector3(0, 0.8, 0), Vector2.ZERO, WOOD[i % 3], 1, 4.0, 8.0, 1.25, PLANK)
 
 
 func dust(at: Vector2, dir := Vector2.ZERO) -> void:
-	_spray(Coords.to3(at, level + 0.3), dir, UI.PAPER_LIGHT if water else Color("d8b98a"), _few(4), 1.5, 4.0, 0.6, 1 if water else 2)
+	_spray(Coords.to3(at, level + 0.3), dir, FOAM if water else Color("d8b98a"), _few(4), 1.5, 4.0, 0.6, DROP if water else DUST)
 
 
-## The two arms of foam behind a boat; called a few times a second while it moves. `width` in metres.
-func wake(at: Vector2, heading: float, width: float, strength: float) -> void:
-	_flat(Coords.to3(at, level), width, width * 1.25, Color(UI.PAPER_LIGHT, 0.55 * strength), 0.5, Vector3(2, 0.3, Coords.yaw(heading)))
+## An oar goes in beside the boat: a small ring, and a drop or two from the blade.
+func oar(at: Vector3) -> void:
+	_flat(at, 0.15, 0.95, Color(FOAM, 0.8), 0.55, Vector3(1, 0.72, 0))
+	if not low:
+		_spray(Vector3(at.x, level + 0.1, at.z), Vector2.ZERO, FOAM, 1, 2.5, 4.5, 0.26, DROP)
 
 
 ## A disc (inner 0) or ring that grows from r0 to r1 metres and fades.
@@ -167,54 +195,97 @@ func mark(at: Vector2, r0: float, r1: float, tone: Color, life: float, inner: fl
 
 ## `facing`: the camera's basis, for the flashes.
 func step(delta: float, facing: Basis) -> void:
-	bits.begin()
-	drops.begin()
-	if _b_left > 0.0:
-		_b_left -= delta
-		for i in BITS:
-			if _b_age[i] < 0.0:
-				continue
-			_b_age[i] += delta
-			var t := _b_age[i] / _b_life[i]
-			var p := _b_at[i] + _b_vel[i] * delta
-			if t >= 1.0 or (p.y < level - 0.2 and _b_wet[i] != 2):
-				_b_age[i] = -1.0
-				continue
-			_b_at[i] = p
-			_b_vel[i].y -= (GRAVITY if _b_wet[i] != 2 else 1.0) * delta
-			var s := _b_size[i] * (1.0 - t * t)
-			if _b_wet[i] > 0:
-				drops.add(Transform3D(Basis.from_scale(Vector3(s, s * 1.3, s)), p), _b_tone[i])
-			else:
-				var spin := Basis(Vector3(0.6, 0.0, 0.8), _b_age[i] * 14.0 + i).scaled(Vector3(s, s, s))
-				bits.add(Transform3D(spin, p), _b_tone[i])
-	bits.flush()
-	drops.flush()
+	_step_bits(delta)
 	stars.begin()
-	for i in STARS:
-		if _s_age[i] < 0.0:
-			continue
+	var i := 0
+	while i < _s_n:
 		_s_age[i] += delta
 		var t := _s_age[i] / 0.16
 		if t >= 1.0:
-			_s_age[i] = -1.0
+			_s_n -= 1
+			for a in [_s_age, _s_at, _s_r, _s_tone]:
+				a[i] = a[_s_n]
 			continue
 		var s := _s_r[i] * (0.55 + 0.45 * minf(t * 3.0, 1.0)) * (1.0 - maxf(0.0, t - 0.6) * 2.0)
 		stars.add(Transform3D(facing * Basis(Vector3.BACK, i * 0.3).scaled(Vector3(s, s, s)), _s_at[i]), _s_tone[i])
+		i += 1
 	stars.flush()
-	for i in FLATS:
-		if _f_age[i] < 0.0:
-			continue
+	i = 0
+	while i < _f_n:
 		_f_age[i] += delta
 		var t := _f_age[i] / _f_life[i]
 		if t >= 1.0:
-			_f_age[i] = -1.0
+			_f_n -= 1
+			_f_age[i] = _f_age[_f_n]
+			_f_life[i] = _f_life[_f_n]
+			_f_at[i] = _f_at[_f_n]
+			_f_span[i] = _f_span[_f_n]
+			_f_tone[i] = _f_tone[_f_n]
+			_f_kind[i] = _f_kind[_f_n]
 			continue
-		var r := lerpf(_f_span[i].x, _f_span[i].y, 1.0 - (1.0 - t) * (1.0 - t))
+		var span := _f_span[i]
+		var r := lerpf(span.x, span.y, 1.0 - (1.0 - t) * (1.0 - t))
 		var c := _f_tone[i]
 		c.a *= 1.0 - t * t
-		var long := r * 2.0 if _f_kind[i].x > 1.5 else r
-		flats.add(Transform3D(Basis(Vector3.UP, _f_kind[i].z).scaled_local(Vector3(r, 1, long)), Vector3(_f_at[i].x, level + 0.05, _f_at[i].z)), c, Color(_f_kind[i].x, _f_kind[i].y, 0, 0))
+		var k := _f_kind[i]
+		var at := _f_at[i]
+		flats.lay(at.x, level + 0.05, at.z, r, r, k.z, c, k.x, k.y)
+		i += 1
+
+
+func _step_bits(delta: float) -> void:
+	bits.begin()
+	drops.begin()
+	var i := 0
+	while i < _b_n:
+		var age := _b_age[i] + delta
+		var kind := _b_kind[i]
+		var p := _b_at[i] + _b_vel[i] * delta
+		if kind == PLANK and p.y < level and _b_vel[i].y < 0.0:   # it floats now
+			kind = AFLOAT
+			_b_kind[i] = AFLOAT
+			age = 0.0
+			_b_life[i] = _rng.randf_range(2.5, 4.5)
+			_b_vel[i] = Vector3(_b_vel[i].x * 0.12, 0.0, _b_vel[i].z * 0.12)
+			_flat(p, 0.2, 1.2, Color(FOAM, 0.8), 0.6, Vector3(1, 0.75, 0))
+		var t := age / _b_life[i]
+		if t >= 1.0 or (kind < DUST and p.y < level - 0.2):
+			_b_n -= 1
+			_b_age[i] = _b_age[_b_n]
+			_b_life[i] = _b_life[_b_n]
+			_b_at[i] = _b_at[_b_n]
+			_b_vel[i] = _b_vel[_b_n]
+			_b_size[i] = _b_size[_b_n]
+			_b_tone[i] = _b_tone[_b_n]
+			_b_kind[i] = _b_kind[_b_n]
+			continue
+		_b_age[i] = age
+		var size := _b_size[i]
+		match kind:
+			AFLOAT:
+				p.y = level + 0.04 + 0.06 * sin(age * 3.0 + size * 40.0) - maxf(0.0, t - 0.8) * 2.0
+				_b_at[i] = p
+				bits.add(Transform3D(Basis(Vector3.UP, size * 50.0 + age * 0.2).scaled(Vector3(size * 1.5, size * 0.7, size * 0.55)), p), _b_tone[i])
+			PLANK, CHIP:
+				_b_at[i] = p
+				_b_vel[i].y -= GRAVITY * delta
+				var s := size * (1.0 - t * t) if kind == CHIP else size
+				bits.add(Transform3D(Basis(Vector3(0.6, 0.0, 0.8), age * 12.0 + size * 30.0).scaled(Vector3(s * (1.0 if kind == CHIP else 1.5), s, s * (1.0 if kind == CHIP else 0.6))), p), _b_tone[i])
+			_:
+				_b_at[i] = p
+				_b_vel[i].y -= (GRAVITY if kind == DROP else 1.0) * delta
+				var s := size * (1.0 - t * t)
+				if kind == DROP:   # drawn out along its way
+					var v := _b_vel[i]
+					var long := v.length()
+					var y := v / maxf(long, 0.01)
+					var x := Vector3(y.y, -y.x, 0.0).normalized() if absf(y.z) < 0.95 else Vector3.RIGHT
+					drops.add(Transform3D(Basis(x * s * 0.62, y * s * (0.8 + long * 0.11), x.cross(y) * s * 0.62), p), _b_tone[i])
+				else:
+					drops.add(Transform3D(Basis.from_scale(Vector3(s, s * 0.8, s)), p), _b_tone[i])
+		i += 1
+	bits.flush()
+	drops.flush()
 
 
 # ---------------------------------------------------------------- inside
@@ -224,8 +295,12 @@ func _few(n: int) -> int:
 
 
 func _star(at: Vector3, r: float, tone: Color) -> void:
-	var i := _s_next
-	_s_next = (_s_next + 1) % STARS
+	var i := _s_n
+	if _s_n < STARS:
+		_s_n += 1
+	else:
+		_old += 1
+		i = _old % STARS
 	_s_age[i] = 0.0
 	_s_at[i] = at + Vector3(0, 1.0, 0.8)   # a little towards the camera: not inside the hull
 	_s_r[i] = r
@@ -233,8 +308,12 @@ func _star(at: Vector3, r: float, tone: Color) -> void:
 
 
 func _flat(at: Vector3, r0: float, r1: float, tone: Color, life: float, kind: Vector3) -> void:
-	var i := _f_next
-	_f_next = (_f_next + 1) % FLATS
+	var i := _f_n
+	if _f_n < FLATS:
+		_f_n += 1
+	else:
+		_old += 1
+		i = _old % FLATS
 	_f_age[i] = 0.0
 	_f_life[i] = life
 	_f_at[i] = at
@@ -243,20 +322,40 @@ func _flat(at: Vector3, r0: float, r1: float, tone: Color, life: float, kind: Ve
 	_f_kind[i] = kind
 
 
-func _spray(at: Vector3, dir: Vector2, tone: Color, n: int, slow: float, fast: float, size: float, wet: int) -> void:
-	if Access.reduce_motion() and not low:
+func _bit(at: Vector3, vel: Vector3, size: float, tone: Color, life: float, kind: int) -> void:
+	var i := _b_n
+	if _b_n < BITS:
+		_b_n += 1
+	else:
+		_old += 1
+		i = _old % BITS
+	_b_age[i] = 0.0
+	_b_life[i] = life
+	_b_at[i] = at
+	_b_vel[i] = vel
+	_b_size[i] = size
+	_b_tone[i] = Color(tone, 1.0)
+	_b_kind[i] = kind
+
+
+func _spray(at: Vector3, dir: Vector2, tone: Color, n: int, slow: float, fast: float, size: float, kind: int) -> void:
+	if calm and not low:
 		return
 	var round_ := dir.is_zero_approx()
+	var out := 0.45 if kind == DROP and slow > 8.0 else 0.7   # a fountain goes up, the rest also out
 	for k in n:
-		var i := _b_next
-		_b_next = (_b_next + 1) % BITS
 		var way := Vector2.from_angle(_rng.randf() * TAU) if round_ else dir.normalized().rotated(_rng.randf_range(-0.6, 0.6))
 		var v := _rng.randf_range(slow, fast)
-		_b_age[i] = 0.0
-		_b_life[i] = _rng.randf_range(0.45, 0.8)
-		_b_at[i] = at
-		_b_vel[i] = Vector3(way.x * v * 0.7, v * (0.35 if wet == 2 else 0.9), way.y * v * 0.7)
-		_b_size[i] = size * _rng.randf_range(0.7, 1.3)
-		_b_tone[i] = Color(tone, 1.0)
-		_b_wet[i] = wet
-		_b_left = maxf(_b_left, _b_life[i])
+		_bit(at, Vector3(way.x * v * out, v * (0.35 if kind == DUST else 0.9), way.y * v * out), size * _rng.randf_range(0.7, 1.3), tone,
+			_rng.randf_range(0.45, 0.8) if kind != PLANK else 4.0, kind)
+
+
+## Drops in a ring, all thrown outwards: reads as one shape, not as noise.
+func _crown(at: Vector3, n: int, r: float, out: float, up: float, size: float) -> void:
+	if calm and not low:
+		return
+	var a0 := _rng.randf() * TAU
+	for k in n:
+		var way := Vector2.from_angle(a0 + TAU * k / n)
+		var v := _rng.randf_range(0.85, 1.1)
+		_bit(at + Vector3(way.x * r, 0.1, way.y * r), Vector3(way.x * out * v, up * v, way.y * out * v), size * (1.15 if k % 2 == 0 else 0.7), FOAM, 0.85, DROP)

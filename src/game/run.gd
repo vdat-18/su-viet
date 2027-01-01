@@ -117,6 +117,7 @@ var boss_frac_left := -1.0    # health fraction of a boss that sailed away
 var cam_kick := Vector2.ZERO
 var swing_full := false
 var swing_r := 105.0
+var trial := false            # the 3D trial from a card that is still locked: played for itself, the story goes on where it was
 var view3d = null              # src/view3d/view3d.gd with args.view == "3d": the same battle drawn in 3D; null = the 2D picture
 var drops = null               # drops.gd: what the hero's kills leave on the ground
 var zero_in = null             # zero_in.gd: stones at a hero who stays in one place
@@ -609,7 +610,8 @@ func _build() -> void:
 			if str(a).begins_with("--weapon=") and WEAPONS.has(str(a).get_slice("=", 1)):
 				weapon = str(a).get_slice("=", 1)
 	stakes_left = _stake_cap()
-	if not short and not boss_only:
+	trial = str(args.get("view", "")) == "3d" and not endless and not short and not boss_only and not args.has("mutators") and not Data.is_unlocked(ep)
+	if not short and not boss_only and not trial:
 		Save.set_v("runs", int(Save.get_v("runs", 0)) + 1)
 	if not tide_mode and not line_rule:
 		WW = 2240.0
@@ -784,6 +786,8 @@ func _start_intro() -> void:
 		_open_helper_offer()
 		return
 	_hud_enter()
+	if view3d != null:
+		view3d.sweep()
 	_show_banner(Loc.pick(ep.get("title", "")), "" if _briefed else _objective())   # the briefing has just said what to do
 	get_tree().create_timer(2.6).timeout.connect(func():
 		if state == "intro":
@@ -5842,8 +5846,9 @@ func _end_run(win: bool) -> void:
 			stars += 1
 		if Goals.third_star(third):  # a battle fought partly in each mode may earn it either way
 			stars += 1
-		Save.set_v("wins", int(Save.get_v("wins", 0)) + 1)
-		Save.mark_done(str(ep["id"]), stars)
+		if not trial:   # else the next lesson would open before the ones leading up to it
+			Save.set_v("wins", int(Save.get_v("wins", 0)) + 1)
+			Save.mark_done(str(ep["id"]), stars)
 	else:
 		Save.set_v("deaths", int(Save.get_v("deaths", 0)) + 1)
 	Journal.touch("battle")  # a lost battle is still a day of learning
@@ -5868,10 +5873,15 @@ func _end_run(win: bool) -> void:
 		"learn": Learn.on(args), "third": Goals.third_star(third), "facts_kept": facts_kept}
 	if view3d != null:
 		res["view"] = "3d"   # "again" on the results opens the same picture
+	if trial:
+		res["trial"] = true
 	if bot:
 		print("BOT bonus=%s side=%s" % [bonus, res["side"]])
 	var go := func():
-		Learn.finish(res, args)
+		if trial:   # no closing story: its opening has not been told
+			Fx.goto("results", res)
+		else:
+			Learn.finish(res, args)
 	if win and bool(_boss_q("hold_end", false, [go])):
 		return  # the boss module holds the moment and calls go() itself
 	get_tree().create_timer(1.6).timeout.connect(go)

@@ -1,12 +1,14 @@
 shader_type spatial;
-// Flat marks that lie on the water or the ground: blob shadows, rings, wakes. One quad each, crisp edges like a print.
-// INSTANCE_CUSTOM: x = shape (0 disc, 1 ring, 2 wake, 3 foam round a stake), y = inner radius of a ring / how far a wake has spread 0..1
+// Everything see-through that is one quad: blob shadows, rings, wakes, the trail of an arrow, and the sheet with the
+// warnings (ground_canvas.gd). One program for all of them: every further shader costs half a second of loading.
+// INSTANCE_CUSTOM: x = shape (0 disc, 1 ring, 2 wake, 3 foam round a stake, 4 the warnings, 5 a trail, 6 a health bar), y = inner radius of a ring / how far a wake has spread 0..1
 render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, ambient_light_disabled, fog_disabled, shadows_disabled;
-varying flat vec2 v_what;
+uniform sampler2D canvas : filter_linear, repeat_disable;   // the warnings, colour times alpha
+varying flat vec4 v_what;
 varying vec4 v_color;
 
 void vertex() {
-	v_what = INSTANCE_CUSTOM.xy;
+	v_what = INSTANCE_CUSTOM;   // of a bar: y = what is left, z = what it was before this blow, w = a gold keyline
 	v_color = vec4(pow(COLOR.rgb, vec3(2.2)), COLOR.a);
 }
 
@@ -15,10 +17,25 @@ void fragment() {
 	float r = length(p);
 	float e = fwidth(r) + 0.001;
 	float a;
+	vec3 tone = v_color.rgb;
 	if (v_what.x < 0.5) {
 		a = 1.0 - smoothstep(1.0 - e * 2.0, 1.0, r);
 	} else if (v_what.x < 1.5) {
 		a = (1.0 - smoothstep(1.0 - e * 2.0, 1.0, r)) * smoothstep(v_what.y - e, v_what.y + e, r);
+	} else if (v_what.x > 5.5) {
+		vec2 q = vec2(UV.x * (1.0 + 2.0 * 0.05) - 0.05, UV.y * 1.5 - 0.25);   // the inside is 0..1
+		a = 1.0;
+		tone = q.x < v_what.y ? v_color.rgb : (q.x < v_what.z ? vec3(0.96, 0.90, 0.73) : vec3(0.023, 0.014, 0.01));
+		if (q.x < 0.0 || q.x > 1.0 || q.y < 0.0 || q.y > 1.0) {
+			tone = v_what.w > 0.5 ? vec3(0.69, 0.36, 0.02) : vec3(0.023, 0.008, 0.004);
+		}
+	} else if (v_what.x > 4.5) {  // thin and gone at the tail (+1), full behind the arrow
+		float back = (p.y + 1.0) * 0.5;
+		a = (1.0 - back) * (1.0 - smoothstep(0.9 - back * 0.6, 1.0 - back * 0.6, abs(p.x)));
+	} else if (v_what.x > 3.5) {
+		vec4 c = textureLod(canvas, UV, 0.0);
+		tone = pow(clamp(c.rgb / max(c.a, 0.004), 0.0, 1.0), vec3(2.2));
+		a = c.a * mix(0.62, 1.1, smoothstep(0.45, 0.8, c.a));   // a fill lets the water through, an edge is printed solid
 	} else if (v_what.x > 2.5) {  // a scalloped collar, open and torn on the side the water runs to (+1)
 		float turn = atan(p.y + 0.35, p.x);
 		float q = length(vec2(p.x, (p.y + 0.35) * (p.y > -0.35 ? 0.72 : 1.35))) + 0.05 * abs(sin(turn * 4.0 + v_what.y * 6.28));
@@ -27,13 +44,15 @@ void fragment() {
 		a = 1.0 - smoothstep(band, band + e, abs(q - 0.72));
 		a = max(a, 1.0 - smoothstep(0.05, 0.05 + e, abs(q - 0.72 + 0.34) + 0.3 * tail));
 		a *= step(0.45, fract(p.y * 1.5 - v_what.y) + 1.0 - tail);
-	} else {                     // two arms that open behind the boat; -1 = its bow
+	} else {                     // a wake: two arms torn into strokes that run back (y = how far), a churned middle; -1 = the bow
 		float back = (p.y + 1.0) * 0.5;
-		float arm = mix(0.10, 0.95, pow(back, 0.8));
-		float w = 0.10 * (1.0 - back) + 0.02;
-		a = 1.0 - smoothstep(w, w + 0.03, abs(abs(p.x) - arm));
-		a *= (1.0 - back) * step(0.35, fract(back * 5.0 - v_what.y * 5.0) + (1.0 - back));
+		float x = abs(p.x);
+		float w = mix(0.045, 0.02, back);
+		a = 1.0 - smoothstep(w, w + e, abs(x - mix(0.16, 0.9, pow(back, 0.85))));
+		a *= step(0.25 + back * 0.5, fract(back * 5.0 - v_what.y)) * step(0.1, back);
+		float churn = step(x, 0.30 * (1.0 - back) + 0.05) * step(0.42, back) * step(0.62 + 0.3 * back, fract(back * 8.0 + x * 1.4 - v_what.y * 2.0));
+		a = max(a, churn) * (1.0 - back * back);
 	}
-	ALBEDO = v_color.rgb;
-	ALPHA = v_color.a * a;
+	ALBEDO = tone;
+	ALPHA = min(v_color.a * a, 1.0);
 }

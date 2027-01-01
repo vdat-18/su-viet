@@ -3,6 +3,7 @@ extends Node3D
 ## shots, water, stakes, drops, marks. It never changes a rule and never uses the global random numbers.
 ## Attached by run.gd when args.view == "3d". How it hangs together: docs/ui/18-ban-3d.md.
 ##   setup(run)            builds everything, a part a frame while the cover is up
+##   sweep()               the opening: a low look down the river that rises to the hero; any key or tap hurries it
 ##   to_screen(p, up)      battle position -> canvas;   pointer()  what the mouse points at -> battle position
 ##   unit_left(e, killed)  run._remove_enemy: it sinks, falls or is simply gone
 
@@ -21,9 +22,13 @@ const LightBoat := preload("res://src/view3d/models/light_boat.gd")
 const BigShip := preload("res://src/view3d/models/big_ship.gd")
 
 enum { IDLE, WALK, ROW, AIM, STRIKE, HURT, FALL, WRECK }   # INSTANCE_CUSTOM.y of toon.gdshader
+const BLOW := 0.5           # seconds of a blow or a shot, with the way back (toon.gdshader, action 4)
 const FLY := 1.6            # metres above the water or the ground at which shots fly and the mouse aims
 const PEOPLE := 0.035       # land: size of a person for one pixel of tex_h (a 74 px soldier stands about 5 m tall)
 const HERO_SIZE := 1.95     # on his boat
+const SWEEP := 2.5          # seconds of the opening look over the river (run.gd starts the first wave at 2.6)
+const SWEEP_TILT := deg_to_rad(-3.5)     # low over the water, the sun on the sea in the picture
+const SWEEP_TURN := deg_to_rad(-78.0)   # towards the sea, where they will come from
 const SINK := 2.2           # seconds a beaten ship takes to go down
 const SIGHT := 3.2e6        # most 3D pixels drawn (edges are drawn twice as fine on top): beyond it the picture is scaled up
 const SIGHT_LOW := 0.9e6
@@ -39,9 +44,14 @@ class Actor:
 	var seed := 0.0
 	var hit_t := 0.0       # since the last blow it took
 	var blow_t := 9.0      # since it last struck or shot
+	var drawn := false     # it had wound up for that: the blow starts where the aim ended
 	var wound := false     # was winding up in the last frame
 	var hp := 0.0
-	var wake_t := 0.0
+	var foam := 0.0        # how far the strokes of its wake have run ...
+	var race := 0.0        # ... and how strong it is
+	var held := false      # hung on a stake in the last frame
+	var chew_t := 0.0      # until the stake tears at it again
+	var hero := false
 	var seen := 0          # the frame it was last there
 	var tip := 0.0         # 0..1, how far it hangs on a stake
 	var body: Batch        # where it is drawn
@@ -73,6 +83,18 @@ var _msaa := Viewport.MSAA_DISABLED
 var _port: Viewport
 var _shots := 0
 var _dash_was := false
+var _inv := Transform3D()      # of eye, and pixels a metre away: every label asks for them
+var _push := {}                # a moment the camera leans towards: {at, t, life, k}
+var _push_wait := 0.0
+var _boss_was: Object = null
+var _zoom := 1.0
+var _lead := Vector2.ZERO      # towards where he strikes and where they come from (battle pixels)
+var _far := 0.0                # how far off the enemies are that count, metres ...
+var _mid := Vector2.ZERO       # ... and on which side (battle pixels from the hero)
+var _far_wait := 0.0
+var _sweep := -1.0             # seconds into the opening; -1 = over
+var _hurry := false
+var _stones_t := 0.0
 
 
 func _exit_tree() -> void:
@@ -183,7 +205,7 @@ func _root(b: Batch, it: Array) -> void:
 func _rehearse() -> void:
 	if not run.staged:
 		return
-	var all: Array = batches.values() + [fx.bits, fx.drops, fx.stars, fx.flats]
+	var all: Array = batches.values() + [fx.bits, fx.drops, fx.stars, fx.flats, fx.bars]
 	for b: Batch in all:
 		b.begin()
 		b.add(Transform3D(Basis(), focus))
@@ -202,7 +224,7 @@ func _rehearse() -> void:
 # ---------------------------------------------------------------- looking
 
 func to_screen(p: Vector2, up := 0.0) -> Vector2:
-	return Coords.project(eye, canvas, Coords.to3(p, level + up))
+	return Coords.project_in(_inv, canvas, Vector3(p.x * Coords.M, level + up, p.y * Coords.M))
 
 
 ## The canvas point where a unit's health bar stands.
@@ -235,17 +257,125 @@ func aim_at(at: Vector2) -> Vector2:
 func _look(delta: float) -> void:
 	canvas = get_viewport().get_visible_rect().size
 	dist = (Coords.DIST_TOUCH if run.hud_touchy else Coords.DIST) / clampf(run.cam.zoom.x, 0.5, 1.5)
-	var want := Coords.to3(run.cam.position)
+	_weigh(delta)
+	dist *= _zoom
+	var at: Vector2 = run.cam.position + _lead
+	if not _calm and run.coop == null and run._ahead.dot(_mid) < 0.0:   # he draws back before them: still look at them
+		at -= run._ahead * 0.85
+	var want := Coords.to3(at)
+	want.z -= 2.0 if run.hud_touchy else 3.5   # the plates cover the top: the fight stands a little below the middle
 	var half := dist * tan(Coords.FOV * 0.5) * canvas.x / canvas.y
 	want.x = _keep(want.x, half - 9.0, run.WW * Coords.M - half + 9.0)
 	var probe := Coords.camera_at(Vector3.ZERO, dist)
 	var north := -Coords.ground(probe, canvas, Vector2(canvas.x * 0.5, 0.0)).y * Coords.M
 	var south := Coords.ground(probe, canvas, Vector2(canvas.x * 0.5, canvas.y)).y * Coords.M
-	want.z = _keep(want.z, north - 15.0, run.WH * Coords.M - south + 9.0)
+	want.z = _keep(want.z, north - 15.0, run.WH * Coords.M - south - 5.0)   # the south bank is empty: little of it
 	focus = focus.lerp(want, 1.0 - exp(-7.0 * delta))
-	eye = Coords.camera_at(focus, dist)
-	var shake: Vector2 = run.cam.offset * 0.05
-	cam.transform = eye.translated_local(Vector3(shake.x, -shake.y, 0.0))
+	eye = _opening(delta) if _sweep >= 0.0 else _with_hero(_leaning(delta))
+	_inv = eye.affine_inverse()
+	var jolt := 0.0 if _calm else minf(Fx.shake_amount, 12.0) * 0.028   # 0 when the player switched shaking off
+	if jolt > 0.0:   # two slow waves, not noise: a heave of the boat
+		var t := Time.get_ticks_msec() * 0.001
+		cam.transform = eye.translated_local(Vector3(sin(t * 47.0), sin(t * 61.0 + 1.0), 0.0) * jolt)
+	else:
+		cam.transform = eye
+
+
+## Who counts for the picture: the four nearest. It goes back a little while they are spread out, closer when they are on
+## him, and leans to their side. Slow on purpose: the ground must not slide away under the pointer.
+func _weigh(delta: float) -> void:
+	_far_wait -= delta
+	if _far_wait <= 0.0:
+		_far_wait = 0.2
+		_far = 16.0
+		_mid = Vector2.ZERO
+		if run.coop == null and is_instance_valid(run.player):
+			var near := [INF, INF, INF, INF]
+			var n := 0
+			for e: Unit in run.enemies:
+				if not is_instance_valid(e):
+					continue
+				var off: Vector2 = e.position - run.player.position
+				var d := off.length() * Coords.M
+				if d < near[3] and d < 60.0:
+					near[3] = d
+					near.sort()
+					n += 1
+					_mid += off.limit_length(400.0)
+			if n > 0:
+				_mid /= n
+				for d: float in near:
+					if d < INF:
+						_far = maxf(_far, d)
+	if _calm:
+		_zoom = 1.0
+		_lead = Vector2.ZERO
+		return
+	_zoom = lerpf(_zoom, remap(clampf(_far, 16.0, 46.0), 16.0, 46.0, 0.92, 1.18), 1.0 - exp(-0.7 * delta))
+	var lean := (_mid * 0.42).limit_length(170.0 if not run.hud_touchy else 90.0)   # _with_hero keeps him in the picture
+	if is_instance_valid(run.player) and not run.enemies.is_empty() and run.coop == null:
+		lean += Vector2.from_angle(run.player.heading) * 18.0
+	_lead = _lead.lerp(lean, 1.0 - exp(-1.2 * delta))
+
+
+## Towards a moment worth seeing and back again; the hero stays in the picture.
+func _leaning(delta: float) -> Transform3D:
+	_push_wait -= delta
+	if _push.is_empty():
+		return Coords.camera_at(focus, dist)
+	_push["t"] += delta
+	var t: float = _push["t"]
+	var left: float = float(_push["life"]) - t
+	if left <= 0.0:
+		_push = {}
+		return Coords.camera_at(focus, dist)
+	var k: float = smoothstep(0.0, 0.22, t) * smoothstep(0.0, 0.7, left) * float(_push["k"])
+	var to: Vector3 = _push["at"] - focus
+	return Coords.camera_at(focus + (to * 0.4).limit_length(13.0) * k, dist * (1.0 - 0.17 * k))
+
+
+## Whatever the camera looks at, the hero stays well inside the picture: clear of its edges, of the plates and the thumbs.
+func _with_hero(c: Transform3D) -> Transform3D:
+	if run.coop != null or not is_instance_valid(run.player):
+		return c
+	var hero := Coords.to3(run.player.position, level)
+	var p := Coords.project(c, canvas, hero)
+	var low := 0.72 if run.hud_touchy or is_instance_valid(run.boss) else 0.8   # the boss's bar lies there
+	var q := p.clamp(canvas * Vector2(0.16, 0.2), canvas * Vector2(0.84, low))
+	if p == Vector2.INF or p.is_equal_approx(q):
+		return c
+	c.origin += hero - Coords.to3(Coords.ground(c, canvas, q, level), level)
+	return c
+
+
+## At most one every few seconds.
+func _push_in(p: Vector2, life: float, k := 1.0, rest := 7.0) -> void:
+	if _calm or _push_wait > 0.0 or _sweep >= 0.0 or run.coop != null:
+		return
+	_push_wait = rest
+	_push = {"at": Coords.to3(p), "t": 0.0, "life": life, "k": k}
+
+
+func sweep() -> void:
+	if Access.reduce_motion() or run.land or DisplayServer.get_name() == "headless" and not run.args.has("sweep"):
+		return
+	_sweep = 0.0
+	_hurry = false
+
+
+func _opening(delta: float) -> Transform3D:
+	_sweep += delta * (6.0 if _hurry or run.state != "intro" else 1.0)
+	var t := clampf(_sweep / SWEEP, 0.0, 1.0)
+	if t >= 1.0:
+		_sweep = -1.0
+	var k := t * t * t * (t * (t * 6.0 - 15.0) + 10.0)
+	var from := Vector3(run.WW * Coords.M * 0.66, level + 13.0, run.WH * Coords.M * 0.5)
+	return Coords.camera_at(from.lerp(focus, k), lerpf(58.0, dist, k), lerpf(SWEEP_TILT, Coords.TILT, k), lerpf(SWEEP_TURN, 0.0, k))
+
+
+func _input(event: InputEvent) -> void:
+	if _sweep > 0.2 and event.is_pressed() and not event.is_echo() and not event is InputEventMouseMotion:
+		_hurry = true
 
 
 func _keep(v: float, least: float, most: float) -> float:
@@ -256,8 +386,9 @@ func _read_low() -> void:
 	run._read_low_fx()
 	low = bool(Save.get_v("low_fx", false))
 	fx.low = low
-	water.set_low(low)
+	MeshKit.material().set_shader_parameter("calm", 1.0 if Access.reduce_motion() else 0.0)
 	land_.set_low(low)
+	water.set_low(low)
 	if ground._scale != (0.5 if low else 1.0):
 		ground.set_low(low)
 	_port.msaa_3d = Viewport.MSAA_DISABLED if low else Viewport.MSAA_2X
@@ -280,19 +411,28 @@ func _process(delta: float) -> void:
 	water.step(run, live)
 	level = water.level
 	land_.set_level(level)
-	land_.step(run, live, low, _calm)
+	land_.step(run, live, low, _calm, _sweep >= 0.0)
 	fx.level = level
+	fx.calm = _calm
 	for b: Batch in batches.values():
 		b.begin()
 	fx.flats.begin()
+	fx.bars.begin()
 	_look(delta)
 	_draw_stakes()
+	if run.boss != _boss_was and not is_instance_valid(run.boss):
+		_boss_was = run.boss
+	elif run.boss != _boss_was and run.boss.position.distance_to(run.player.position) < 560.0:   # he comes from beyond the picture: when he is in it
+		_boss_was = run.boss
+		_push_wait = 0.0
+		_push_in(run.boss.position, 2.2, 1.0)
 	_draw_units(live)
 	_draw_fallen(live)
 	_draw_shots()
 	_draw_drops()
 	fx.step(live, eye.basis)
 	fx.flats.flush()
+	fx.bars.flush()
 	for b: Batch in batches.values():
 		b.flush()
 	ground.step(Coords.to2(focus), level + 0.07)
@@ -345,11 +485,12 @@ func _actor(u: Unit) -> Actor:
 	if a == null:
 		a = Actor.new()
 		a.seed = fposmod(u.get_instance_id() * 0.618034, 1.0)
+		a.hero = u.kind in ["player", "player2"]
 		a.beat = a.seed
 		a.yaw = Coords.yaw(u.heading)
 		a.hp = u.hp
 		actors[u.get_instance_id()] = a
-		var hero := u.kind in ["player", "player2"]
+		var hero := a.hero
 		if run.land:
 			a.body = _batch(_figure_key(u, hero))
 			a.size = u.tex_h * PEOPLE
@@ -366,7 +507,7 @@ func _actor(u: Unit) -> Actor:
 func _draw_unit(u: Unit, delta: float) -> void:
 	var a := _actor(u)
 	a.seen = _frame
-	var hero := u.kind == "player" or u.kind == "player2"
+	var hero := a.hero
 	var pace := u.vel.length()
 	var heading := u.heading
 	if hero and not run.land:   # his boat goes where he steers, he looks where he strikes
@@ -379,6 +520,7 @@ func _draw_unit(u: Unit, delta: float) -> void:
 	a.blow_t += delta
 	if a.wound and u.wind_t <= 0.0 or u.lunge_t > 0.0 and a.blow_t > 0.5:
 		a.blow_t = 0.0
+		a.drawn = a.wound
 	a.wound = u.wind_t > 0.0
 	if hero and u == run.player:
 		a.blow_t = minf(run.chain_idle, 9.0)
@@ -389,21 +531,38 @@ func _draw_unit(u: Unit, delta: float) -> void:
 	if u.wind_t > 0.0:
 		act = AIM
 		k = 1.0 - clampf(u.wind_t / maxf(u.wind_max, 0.01), 0.0, 1.0)
-	elif a.blow_t < 0.36:
+	elif a.blow_t < BLOW:
 		act = STRIKE
-		k = a.blow_t / 0.36
+		k = lerpf(0.25 if a.drawn else 0.1, 1.0, a.blow_t / BLOW)
 	elif a.hit_t > 0.0 and not hero:
 		act = HURT
 		k = 1.0 - a.hit_t / 0.3
-	var glow := minf(u.flash, 1.0) * (0.2 if _calm else 0.45)
+	var glow := minf(u.flash, 1.0) * (0.15 if _calm or u.radius > 30.0 else 0.4)   # a great hull hit again and again must not turn white
 	var tone := Color.WHITE if u.tint == Color.WHITE else Color.WHITE.lerp(Color(u.tint, 1.0), 0.45)
 	if hero and u.immune_t > 0.0 and not _calm:
 		glow = maxf(glow, 0.25 + 0.25 * sin(_frame * 0.5))
 	var custom := Color(a.beat, act + minf(k, 0.98), glow, a.seed)
+	var seen := Coords.project_in(_inv, canvas, Vector3(u.position.x * Coords.M, level, u.position.y * Coords.M))
+	if seen.x < -210.0 or seen.x > canvas.x + 210.0 or seen.y < -130.0 or seen.y > canvas.y + 260.0:   # a great ship reaches so far
+		a.held = u.is_stuck()
+		return
+	if u.hp < u.max_hp and u.fog_alpha > 0.5:
+		_bar(u)
 	if run.land:
 		_land_unit(u, a, custom, tone, hero)
 	else:
 		_boat(u, a, custom, tone, hero, pace, delta)
+
+
+## Halfway to the camera and half as large: looks the same and no sail stands in front of it.
+func _bar(u: Unit) -> void:
+	var up: float = u.tex_h * PEOPLE * 2.1 + 0.6 if run.land else float(HEADS.get(u.kind, 5.0))
+	var at := eye.origin.lerp(Vector3(u.position.x * Coords.M, level + up, u.position.y * Coords.M), 0.5)
+	var px := (eye.origin - at).dot(eye.basis.z) * tan(Coords.FOV * 0.5) * 2.0 / canvas.y   # metres for one pixel there
+	var x := eye.basis.x * px * (maxf(u.radius * 2.0, 44.0) * 0.5 + 2.0)
+	fx.bars.add(Transform3D(x, eye.basis.z, -eye.basis.y * px * 6.0, at),
+		run.Pal.pick("bad", Color(0.85, 0.2, 0.15)) if u.team == 1 else run.Pal.pick("ok", UI.JADE),
+		Color(6.0, clampf(u.hp / u.max_hp, 0.0, 1.0), clampf(u.bar_from / u.max_hp, 0.0, 1.0) if u.flash > 0.0 else 0.0, 1.0 if u.has_meta("champion") else 0.0))
 
 
 func _land_unit(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool) -> void:
@@ -447,7 +606,7 @@ func _boat(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: floa
 	if a.tip > 0.0:   # the stake holds the bow up while the water falls away
 		y = lerpf(y, maxf(level, 0.35), a.tip)
 		pitch += 0.15 * a.tip
-		roll += (0.16 + (0.0 if _calm else 0.05 * sin(t * 9.0))) * a.tip * (1.0 if a.seed > 0.5 else -1.0)
+		roll += (0.13 + 0.22 * (1.0 - clampf(u.hp / maxf(u.max_hp, 1.0), 0.0, 1.0)) + (0.0 if _calm else 0.05 * sin(t * 9.0))) * a.tip * (1.0 if a.seed > 0.5 else -1.0)
 	elif u.lunge_t > 0.0 or (hero and run.dash_t > 0.0):
 		pitch += 0.12
 	var turned := Basis.from_euler(Vector3(pitch, a.yaw, roll))   # turn, then pitch, then roll
@@ -473,17 +632,47 @@ func _boat(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: floa
 			_dash_was = dash
 	elif u.is_boss:
 		_batch("boss/0").add(x * Transform3D(Basis.from_scale(Vector3.ONE * 2.2), BigShip.BOSS_AT), Color.WHITE, custom)
-	a.wake_t -= delta
-	if pace > 45.0 and a.wake_t <= 0.0 and a.tip <= 0.0:
-		a.wake_t = 0.24 if not low else 0.48
-		fx.wake(u.position - u.vel.normalized() * u.tex_h * 0.12, u.vel.angle(), a.wide * 1.5, clampf(pace / 200.0, 0.35, 1.0))
+	_foam(u, a, pace, delta)
+	var was := a.beat - delta * clampf(pace / 130.0, 0.35, 2.2)
+	if pace > 20.0 and was < 0.5 and a.beat >= 0.5 and (hero or run.enemies.size() < 26) and not low:   # the blades go in
+		var side := Vector3(cos(a.yaw), 0.0, -sin(a.yaw)) * (a.wide + 1.7)
+		for s: float in [-1.0, 1.0]:
+			fx.oar(Vector3(x.origin.x, level, x.origin.z) + side * s)
+	if u.is_stuck() != a.held:
+		a.held = u.is_stuck()
+		if a.held:
+			a.chew_t = 0.5
+			fx.crash(_bow(u, a), 1.0 if not big else 1.7)
+			if u.position.distance_to(Coords.to2(focus)) < 420.0:
+				_push_in(u.position, 1.15 if not u.is_boss else 1.6)
+	if a.held and delta > 0.0:   # every wave lifts her and the stake bites again
+		a.chew_t -= delta
+		if a.chew_t <= 0.0:
+			a.chew_t = 0.7 + 0.3 * a.seed
+			fx.wood(_bow(u, a) + Vector3(0, 0.8, 0), 3)
+			fx.mark(u.position, a.wide * 0.9, a.wide * 1.9, Color(Fx3D.FOAM, 0.8), 0.7, 0.86)
+
+
+## Where the stake went in.
+func _bow(u: Unit, a: Actor) -> Vector3:
+	return Vector3(u.position.x * Coords.M - sin(a.yaw) * a.long * 0.6, level + 0.3, u.position.y * Coords.M - cos(a.yaw) * a.long * 0.6)
+
+
+## The wake: one quad from the bow back, whose strokes stand still on the water while the boat runs ahead of them.
+func _foam(u: Unit, a: Actor, pace: float, delta: float) -> void:
+	a.race = lerpf(a.race, clampf(pace / 170.0, 0.0, 1.3) if pace > 20.0 and a.tip <= 0.0 else 0.0, 1.0 - exp(-4.0 * delta))
+	if a.race < 0.06:
+		return
+	var long := a.long * (0.75 + 0.85 * a.race)
+	a.foam = fposmod(a.foam + delta * pace * Coords.M * 2.0 / long, 1.0)
+	var back := long - a.long * 0.8
+	fx.flats.lay(u.position.x * Coords.M + sin(a.yaw) * back, level + 0.04, u.position.y * Coords.M + cos(a.yaw) * back,
+		a.wide * 1.1 + long * 0.34, long, a.yaw, Color(Fx3D.FOAM, minf(0.35 + a.race * 0.6, 0.95)), 2.0, a.foam)
 
 
 ## A mark flat on the water: half sizes in metres, `shape` and `inner` as in flat.gdshader.
 func _flat(p: Vector2, wide: float, long: float, yaw: float, tone: Color, shape: float, inner: float) -> void:
-	var c := cos(yaw)
-	var s := sin(yaw)
-	fx.flats.add(Transform3D(Vector3(c * wide, 0.0, -s * wide), Vector3.UP, Vector3(s * long, 0.0, c * long), Vector3(p.x * Coords.M, level + 0.03, p.y * Coords.M)), tone, Color(shape, inner, 0.0, 0.0))
+	fx.flats.lay(p.x * Coords.M, level + 0.03, p.y * Coords.M, wide, long, yaw, tone, shape, inner)
 
 
 # ---------------------------------------------------------------- the fallen
@@ -504,8 +693,7 @@ func unit_left(e: Unit, killed: bool) -> void:
 		"t": 0.0, "side": 1.0 if a.seed > 0.5 else -1.0, "beat": a.beat, "seed": a.seed})
 	if not run.land:
 		var big := e.radius / 20.0
-		fx.splash(Coords.to3(e.position, level), clampf(big, 0.9, 2.6))
-		fx.wood(Coords.to3(e.position, level + 1.5), int(6 * big))
+		fx.crash(Coords.to3(e.position, level), clampf(big, 0.8, 2.2))
 
 
 func _draw_fallen(delta: float) -> void:
@@ -525,6 +713,10 @@ func _draw_fallen(delta: float) -> void:
 			x.origin.y = level - 0.3 * k - 7.5 * k * k * k
 			if _frame % 24 == i % 24 and k < 0.8:
 				fx.mark(Coords.to2(x.origin), 0.8, 3.0, Color(UI.PAPER_LIGHT, 0.8), 0.8, 0.84)
+			for j in 2:   # her men hit the water, one after the other
+				var at := 0.62 + 0.16 * j
+				if d["t"] >= at and d["t"] - delta < at:
+					fx.splash(x.origin + Vector3(x.basis.x.x, 0.0, x.basis.x.z) * (-d["side"] * (3.0 + j)) + x.basis.z * (1.6 - 3.4 * j), 0.45)
 		_batch(d["key"]).add(x, Color.WHITE.lerp(Color(0.6, 0.55, 0.55), k), Color(d["beat"], act, 0.0, d["seed"] + (0.0 if run.land else 10.0)))
 
 
@@ -540,9 +732,16 @@ func _draw_shots() -> void:
 		var key := ("projectile/1" if ours and p.length > 44.0 and p.length < 60.0 and run.weapon == "giao" else "projectile/0") if ours else "projectile/2"
 		var s := clampf(p.length / (52.0 if key == "projectile/1" else 34.0), 0.8, 2.0)
 		var tone := Color(1.0, 0.72, 0.4) if p.fire else (Color.WHITE if not ours or s < 1.2 else Color(1.0, 0.85, 0.35))
-		_batch(key).add(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * s), at), tone, Color(0, 0, 0.35 if not ours else 0.0, 0))
+		_batch(key).add(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * s), at), tone, Color(0, 0, 0, 0))
 		_flat(p.position, 0.3 * s, 1.5 * s, yaw, Color(0.07, 0.16, 0.2, 0.35), 0.0, 0.0)
+		var long := clampf(p.vel.length() * 0.0045, 1.2, 3.2) * s   # the stroke it leaves in the air
+		fx.flats.lay(at.x + sin(yaw) * (long + 0.6 * s), at.y, at.z + cos(yaw) * (long + 0.6 * s), (0.22 if ours else 0.28) * s, long, yaw,
+			Color("ffb35c") if p.fire else (Color(Fx3D.FOAM, 0.85) if ours else Color("f08a6a", 0.9)), 5.0, 0.0)
 	var z = run.zero_in
+	if z != null and _stones_t > 0.0 and z.wind_t <= 0.0 and _stones_t < 0.1 and z._stones:   # they are down
+		for s: Vector2 in z.STONES:
+			fx.splash(Coords.to3(z.at + s, level), 0.8)
+	_stones_t = z.wind_t if z != null else 0.0
 	if z != null and z.wind_t > 0.0 and z._stones:
 		var k: float = 1.0 - z.wind_t / z.wind_max
 		for s: Vector2 in z.STONES:

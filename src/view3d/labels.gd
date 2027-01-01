@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Everything that is read, not stood on: health bars, damage numbers, names, the combo, arrows to what is off the picture.
+## Everything that is read, not stood on: damage numbers, names, the combo, arrows to what is off the picture.
 ## Plain 2D over the 3D picture and under the HUD, placed by projection, always the same size.
 
 const Coords := preload("res://src/view3d/coords.gd")
@@ -34,14 +34,11 @@ func _wanted() -> bool:
 		return true
 	if run.hero_ally != null and run.hero_ally.unit != null:
 		return true
-	return not run.enemies.is_empty() or run.player.hp < run.player.max_hp or (run.events != null and str(run.events.state) == "on")
+	return not run.enemies.is_empty() or (run.events != null and str(run.events.state) == "on")
 
 
 func _paint() -> void:
 	var screen := Rect2(Vector2.ZERO, view.canvas)
-	for u: Node in run.layer_units.get_children():
-		if u is Unit and (u as Unit).hp < (u as Unit).max_hp and (u as Unit).fog_alpha > 0.5:
-			_bar(u)
 	if run.elites != null and is_instance_valid(run.elites.champ) and run.elites._marks.size() > 1 and is_instance_valid(run.elites._marks[1]):
 		_at(view.head(run.elites.champ) + Vector2(0, -16))
 		run.elites._marks[1].paint(pen)
@@ -79,17 +76,7 @@ func _at(p: Vector2) -> void:
 	pen.draw_set_transform(p)
 
 
-func _bar(u: Unit) -> void:
-	var top: Vector2 = view.head(u)
-	if top == Vector2.INF:
-		return
-	_at(top + Vector2(0.0, u.tex_h * 0.5))   # the unit draws it over a picture tex_h high
-	for q: Array in u._bar_parts():
-		DrawKit.rect_q(pen, q[0], q[1])
-	_at(Vector2.ZERO)
-
-
-## A gold point over the hero while a hull in front of him may hide him.
+## A gold point over the hero and his ring, through whatever stands there, while a hull in front of him may hide him.
 func _mark_hero() -> void:
 	var p: Unit = run.player
 	if not is_instance_valid(p):
@@ -99,6 +86,11 @@ func _mark_hero() -> void:
 			continue
 		var d := e.position - p.position
 		if d.y > -20.0 and d.y < 60.0 + e.radius * 2.2 and absf(d.x) < p.radius + e.radius * 1.8:
+			var c: Vector2 = view.to_screen(p.position)
+			var r: float = Coords.pixels_per_metre(view.eye, view.canvas, Coords.to3(p.position, view.level)) * (p.radius * Coords.M + 1.2)
+			pen.draw_set_transform(c, 0.0, Vector2(r, r * sin(Coords.TILT)))
+			pen.draw_arc(Vector2.ZERO, 1.0, 0.0, TAU, 40, UI.GOLD_LIGHT, 3.0 / r)
+			pen.draw_set_transform(Vector2.ZERO)
 			var at: Vector2 = view.head(p) + Vector2(0, -12)
 			DrawKit.tri_q(pen, at + Vector2(-18, -22), at + Vector2(18, -22), at + Vector2(0, 8), UI.INK)
 			DrawKit.tri_q(pen, at + Vector2(-12, -18), at + Vector2(12, -18), at + Vector2(0, 2), UI.GOLD)

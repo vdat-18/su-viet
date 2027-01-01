@@ -1,12 +1,14 @@
-extends MeshInstance3D
+extends MultiMeshInstance3D
 ## The 2D marks that belong on the ground (warning circles, charge lanes, aim lines, the dash ring, event goals), drawn by
 ## the very same painters as the 2D battle into a transparent viewport and laid flat on the water. One battle pixel is
 ## one pixel of it, so a circle covers exactly what the rules hit. It renders only while there is something to show.
+## The sheet is a batch of one, so that it needs no program of its own (flat.gdshader, shape 4).
 
 const Coords := preload("res://src/view3d/coords.gd")
-const SHADER := preload("res://src/view3d/shaders/decal.gdshader")
+const FLAT := preload("res://src/view3d/shaders/flat.gdshader")
 const DrawKit := preload("res://src/game/draw_kit.gd")
-const AREA := Vector2(1440, 960)   # battle pixels covered, round the middle of the picture
+const AREA := Vector2(1440, 960)   # battle pixels covered ...
+const NORTH := 130.0               # ... round a point so far up from the middle of the picture: one sees farther there
 
 var run
 var port: SubViewport
@@ -15,6 +17,7 @@ var busy := false
 var renders := 0                   # how often it was painted (tests, tuning)
 var _corner := Vector2.ZERO
 var _scale := 1.0
+var _turn := false
 
 
 func setup(r) -> void:
@@ -31,12 +34,20 @@ func setup(r) -> void:
 	port.add_child(pen)
 	var q := PlaneMesh.new()
 	q.size = AREA * Coords.M
-	mesh = q
 	var m := ShaderMaterial.new()
-	m.shader = SHADER
+	m.shader = FLAT
 	m.render_priority = 3
 	m.set_shader_parameter("canvas", port.get_texture())
-	material_override = m
+	q.material = m
+	multimesh = MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.use_colors = true
+	multimesh.use_custom_data = true
+	multimesh.mesh = q
+	multimesh.instance_count = 1
+	multimesh.set_instance_transform(0, Transform3D())
+	multimesh.set_instance_color(0, Color.WHITE)
+	multimesh.set_instance_custom_data(0, Color(4, 0, 0, 0))
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	set_low(false)
 
@@ -50,9 +61,12 @@ func set_low(low: bool) -> void:
 
 ## After the camera: `middle` = what it looks at (battle pixels), `y` = the height of the water or the ground.
 func step(middle: Vector2, y: float) -> void:
+	_turn = not _turn
+	if _turn and busy and run.enemies.size() > 20:   # a crowd: every other frame; the sheet stays where it was painted
+		return
 	var now := _wanted()
 	if now or busy:   # once more after the last mark, to leave it empty
-		_corner = (middle - AREA * 0.5).round()
+		_corner = (middle - AREA * 0.5 - Vector2(0.0, NORTH)).round()
 		pen.position = -_corner * _scale
 		pen.queue_redraw()
 		port.render_target_update_mode = SubViewport.UPDATE_ONCE

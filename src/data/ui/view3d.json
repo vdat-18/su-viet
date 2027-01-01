@@ -1,3 +1,6 @@
 {
-  "v3_try": {"vi": "Bản 3D (thử)", "en": "3D version (trial)"}
+  "v3_try": {"vi": "Bản 3D (thử)", "en": "3D version (trial)"},
+  "v3_trial_won": {"vi": "Đây là trận chơi thử. Chơi hành trình từ đầu để mở bài này nhé!", "en": "This was a trial battle. Play the journey from the start to open this lesson!"},
+  "v3_trial_lost": {"vi": "Đây là trận chơi thử, không tính vào hành trình. Thử lại nhé!", "en": "This was a trial battle. It does not count in your journey. Try again!"},
+  "v3_go_story": {"vi": "Vào hành trình", "en": "To the journey"}
 }

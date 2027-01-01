@@ -5,12 +5,12 @@ extends RefCounted
 ## The camera looks north: it never turns, so W / A / S / D stay straight up / left / down / right on the screen.
 
 const M := 0.1                  # metres in one battle pixel
-const TILT := deg_to_rad(50.0)  # how far the camera looks down (90 = straight from above)
-const FOV := deg_to_rad(32.0)   # vertical; narrow, so that things at the edge lean little
-const DIST := 88.0              # metres from the camera to what it looks at
-const DIST_TOUCH := 76.0        # nearer on a phone: the boats must be big enough for a small screen
-const NEAR := 20.0
-const FAR := 260.0
+const TILT := deg_to_rad(43.0)  # how far the camera looks down in the fight (90 = straight from above)
+const FOV := deg_to_rad(38.0)   # vertical: near ships loom, and far up the picture one still sees who is coming
+const DIST := 62.0              # metres from the camera to what it looks at
+const DIST_TOUCH := 54.0        # nearer on a phone: the boats must be big enough for a small screen
+const NEAR := 10.0
+const FAR := 340.0
 
 
 static func to3(p: Vector2, y := 0.0) -> Vector3:
@@ -26,15 +26,21 @@ static func yaw(heading: float) -> float:
 	return -heading - PI * 0.5
 
 
-## The camera that looks at `focus` (metres) from `dist` away.
-static func camera_at(focus: Vector3, dist := DIST) -> Transform3D:
-	var back := Vector3(0.0, sin(TILT), cos(TILT))
-	return Transform3D(Basis(Vector3.RIGHT, -TILT), focus + back * dist)
+## The camera that looks at `focus` (metres) from `dist` away. Only the opening sweep looks along the river (`turn`: about
+## the up axis, + = to the west) and lower (`tilt`); in the fight both stay as they are.
+static func camera_at(focus: Vector3, dist := DIST, tilt := TILT, turn := 0.0) -> Transform3D:
+	var b := Basis(Vector3.UP, turn) * Basis(Vector3.RIGHT, -tilt)
+	return Transform3D(b, focus + b.z * dist)
 
 
 ## Where a world point lies on a canvas of `size`. Behind the camera: INF.
 static func project(cam: Transform3D, size: Vector2, v: Vector3) -> Vector2:
-	var p := cam.affine_inverse() * v
+	return project_in(cam.affine_inverse(), size, v)
+
+
+## The same with the camera already inverted: for whoever asks many times a frame.
+static func project_in(inverse: Transform3D, size: Vector2, v: Vector3) -> Vector2:
+	var p := inverse * v
 	if p.z > -0.01:
 		return Vector2.INF
 	var k := size.y * 0.5 / tan(FOV * 0.5) / -p.z

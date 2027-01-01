@@ -20,7 +20,7 @@ func _initialize() -> void:
 	var save: Node = root.get_node("Save")
 	var before := JSON.stringify(save.d)
 	for t: Callable in [test_round_trip, test_camera_agrees, test_heading, test_models, test_mesh_faces_out, test_ships_break, test_off, test_opens, test_banks, test_water,
-			test_aim, test_camera_keeps_map, test_unit_falls, test_land_battle, test_closes, test_same_battle, test_card, test_entries]:
+			test_aim, test_camera_keeps_map, test_unit_falls, test_land_battle, test_closes, test_same_battle, test_card, test_entries, test_sweep, test_moments, test_trial]:
 		var errs: Array = []
 		await t.call(errs)
 		for m in errs:
@@ -118,7 +118,7 @@ func test_models(errs: Array) -> void:
 	var t0 := Time.get_ticks_usec()
 	var sum := 0
 	for id: String in Models.LIST:
-		var file: GDScript = Models.LIST[id]
+		var file: GDScript = Models.file(id)
 		for v in file.VARIANTS:
 			var m: ArrayMesh = Models.mesh(id, v)
 			var n: int = Models.tris(id, v)
@@ -128,7 +128,7 @@ func test_models(errs: Array) -> void:
 			if n > file.TRIS:
 				errs.append("%s/%d has %d triangles, budget %d" % [id, v, n, file.TRIS])
 			if id != "drum_flag" or v == 0:   # its banners have a size of their own
-				var full: Vector3 = file.SIZE_FLAG if id == "big_ship" and v == 1 else file.SIZE
+				var full: Vector3 = file.SIZE_FLAG if id == "big_ship" and v % 2 == 1 else file.SIZE
 				var got := m.get_aabb().size
 				if got.z > full.z * 1.3:   # only the length: SIZE leaves out oars, weapons and the crew
 					errs.append("%s/%d is %.1f m long, SIZE says %.1f" % [id, v, got.z, full.z])
@@ -444,3 +444,107 @@ func test_entries(errs: Array) -> void:
 	await process_frame
 	room.queue_free()
 	await process_frame
+
+
+## A look at 3D from a locked card: a win there opens nothing, its results lead into the story, "again" stays in 3D.
+func test_trial(errs: Array) -> void:
+	var save: Node = root.get_node("Save")
+	var data: Node = root.get_node("Data")
+	var was: Dictionary = save.d.duplicate(true)
+	save.set_v("unlock_all", false)
+	save.d["done"] = {}
+	save.d["stars"] = {}
+	for open_: bool in [false, true]:
+		if open_:
+			for ep: Dictionary in data.episodes:
+				if str(ep["id"]) == EP11:
+					break
+				save.d["done"][str(ep["id"])] = true
+		var r := await _make_run(EP11)
+		if r.trial == open_:
+			errs.append("unlocked %s, trial %s" % [open_, r.trial])
+		var count := (save.d["done"] as Dictionary).size()
+		r._end_run(true)
+		if (save.d["done"] as Dictionary).size() - count != (1 if open_ else 0):
+			errs.append("unlocked %s: %d lessons done after the win, %d before" % [open_, (save.d["done"] as Dictionary).size(), count])
+		await _free(r)
+	save.d["done"] = {}
+	for win: bool in [true, false]:
+		var p: Control = load("res://src/ui/results.gd").new()
+		p.args = {"episode": EP11, "win": win, "stars": 2, "quiz_total": 3, "quiz_right": 2, "view": "3d", "trial": true, "difficulty": "normal"}
+		p.size = SIZE
+		root.add_child(p)
+		for i in 3:
+			await process_frame
+		var loc: Node = root.get_node("Loc")
+		if p._steps[0].text != loc.t("v3_go_story" if win else "btn_retry"):
+			errs.append("trial, win %s: the main step is '%s'" % [win, p._steps[0].text])
+		if p.find_child("Teaser", true, false) != null:
+			errs.append("the results of a trial tell of the next lesson")
+		p.queue_free()
+		await process_frame
+	save.d = was
+
+
+func test_sweep(errs: Array) -> void:
+	var r := await _make_run(EP11, "3d", {"sweep": true})
+	var v = r.view3d
+	r.state = "intro"
+	v.sweep()
+	v._process(0.1)
+	if v._sweep < 0.0 or v.eye.basis.z.y > 0.3:
+		errs.append("the opening does not begin low over the river")
+	var ev := InputEventKey.new()
+	ev.pressed = true
+	v._process(0.3)
+	v._input(ev)
+	for i in 10:
+		v._process(0.05)
+	if v._sweep >= 0.0:
+		errs.append("a key does not hurry the opening")
+	v.sweep()
+	for i in 60:
+		v._process(0.05)
+	if v._sweep >= 0.0 or absf(asin(v.eye.basis.z.y) - Coords.TILT) > 0.001:
+		errs.append("the opening does not end in the camera of the fight")
+	root.get_node("Save").set_v("reduce_motion", true)
+	v.sweep()
+	if v._sweep >= 0.0:
+		errs.append("the opening runs under reduced motion")
+	root.get_node("Save").set_v("reduce_motion", false)
+	await _free(r)
+
+
+## An impaled ship, the boss: the camera leans there, the hero stays in the picture; what is far off is not drawn; the
+## sheet with the warnings lies flat under the fight.
+func test_moments(errs: Array) -> void:
+	var r := await _make_run(EP11)
+	var v = r.view3d
+	r.player.position = Vector2(500, 360)
+	r.cam.position = r.player.position
+	var e := _enemy(r, "heavy", Vector2(760, 360))
+	for i in 5:
+		v._process(0.1)
+	e.stuck_t = 5.0
+	v._process(0.016)
+	if v._push.is_empty() or v.fx._b_n == 0:
+		errs.append("nothing happens when a ship is impaled")
+	v._process(0.4)
+	if not Rect2(Vector2(40, 90), v.canvas - Vector2(80, 130)).has_point(v.to_screen(r.player.position)):
+		errs.append("the hero left the picture: %s" % v.to_screen(r.player.position))
+	for at: Vector2 in [Vector2(40, 60), Vector2(r.WW - 40, r.WH - 40), Vector2(40, r.WH - 40)]:   # however far the 2D camera lags
+		r.player.position = at
+		v._process(0.016)
+		if not Rect2(v.canvas * Vector2(0.15, 0.19), v.canvas * Vector2(0.7, 0.62)).has_point(v.to_screen(at)):
+			errs.append("the hero at %s left the picture: %s" % [at, v.to_screen(at)])
+	r.player.position = Vector2(500, 360)
+	for i in 5:
+		v._process(0.1)
+	var n: int = v.batches["big_ship/0"].count
+	e.position = Vector2(3000, 360)
+	v._process(0.016)
+	if n != 1 or v.batches["big_ship/0"].count != 0:
+		errs.append("drawn %d times in the picture and %d times far outside" % [n, v.batches["big_ship/0"].count])
+	if v.ground.multimesh.get_instance_transform(0) != Transform3D():
+		errs.append("the warnings have no size")
+	await _free(r)

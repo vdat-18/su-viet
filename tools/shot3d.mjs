@@ -5,6 +5,7 @@
 //   c640,500     click or tap                                  m640,300     move the mouse
 //   b1 / b0      left button down / up                         k:Enter      press a key
 //   h:d  u:d     hold a key down / let it go                   e:EXPR       evaluate in the page and print (no spaces)
+//   g            what loading cost: shader programs built and frames over 100 ms, with the time since the page opened
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const [, , URL_, OUT, SIZE, STEPS] = process.argv;
 const [w, h] = SIZE.split('x').map(Number), phone = h < 500;
@@ -35,7 +36,13 @@ try {
 	// what one frame costs: time inside the page's frame callback and the number of draw calls
 	await send('Page.addScriptToEvaluateOnNewDocument', { source: `(()=>{window.__js=[];window.__dr=[];let d=0;const r=window.requestAnimationFrame.bind(window);
 window.requestAnimationFrame=f=>r(t=>{const a=performance.now();const was=d;f(t);if(d>was){window.__js.push(performance.now()-a);window.__dr.push(d-was)}});
-for(const n of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced']){const o=WebGL2RenderingContext.prototype[n];WebGL2RenderingContext.prototype[n]=function(...a){d++;return o.apply(this,a)}}})()` });
+for(const n of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced']){const o=WebGL2RenderingContext.prototype[n];WebGL2RenderingContext.prototype[n]=function(...a){d++;return o.apply(this,a)}}
+window.__pg=[];window.__slow=[];let lt=0;(function tick(){r(t=>{const n=performance.now();if(lt&&n-lt>100)window.__slow.push([Math.round(lt),Math.round(n-lt)]);lt=n;tick()})})();
+const P=WebGL2RenderingContext.prototype,src=new WeakMap(),prog=new WeakMap(),ss=P.shaderSource,at=P.attachShader,gp=P.getProgramParameter,cs=P.compileShader,gs=P.getShaderParameter;let c0=0;
+P.shaderSource=function(s,x){src.set(s,x);return ss.call(this,s,x)};P.attachShader=function(p,s){prog.set(p,(prog.get(p)||'')+(src.get(s)||''));return at.call(this,p,s)};
+P.compileShader=function(s){const a=performance.now();cs.call(this,s);c0+=performance.now()-a};P.getShaderParameter=function(...a){const t=performance.now();const v=gs.apply(this,a);c0+=performance.now()-t;return v};
+P.getProgramParameter=function(p,k){const a=performance.now();const v=gp.call(this,p,k);if(k===35714){const x=prog.get(p)||'';const nm=(x.match(/m_(ink_px|deep|turf|canvas|flow)\\b/)||[])[1]||(/INSTANCE_CUSTOM|instance_custom/.test(x)?'flat?':(x.match(/#define (MODE_\\w+|USE_\\w+)/)||[])[1]||'other');
+window.__pg.push([Math.round(a),Math.round(performance.now()-a+c0),nm,x.length,(x.match(/#define \\w+/g)||[]).slice(0,14).map(q=>q.slice(8)).join(' ')]);c0=0}return v}})()` });
 	await send('Page.navigate', { url: URL_ });
 	for (const t of STEPS.split(' ').filter(Boolean)) {
 		const v = t.slice(1), a = v.replace(/^:/, '');
@@ -54,6 +61,7 @@ for(const n of ['drawElements','drawArrays','drawElementsInstanced','drawArraysI
 			case 'k': await key('rawKeyDown', a); await sleep(90); await key('keyUp', a); break;
 			case 'h': await key('rawKeyDown', a); break;
 			case 'u': await key('keyUp', a); break;
+			case 'g': { const r = await ev('({p:window.__pg,s:window.__slow,n:Math.round(performance.now())})'); console.log('programs', r.p.length, 'taking', r.p.reduce((x, y) => x + y[1], 0), 'ms; now', r.n, '\n' + r.p.filter(q => q[1] > 30).map(q => q.join(' ')).join('\n'), '\nlong frames [at, ms]:', JSON.stringify(r.s)); break; }
 			case 'e': console.log(a, '=', JSON.stringify(await ev(a))); break;
 			default: console.log('unknown step', t);
 		}

@@ -24,7 +24,7 @@ const TOAST_GAP := 8.0
 
 ## A real campaign battle: the demo, and anything that is not a battle result, leaves seals alone.
 static func is_campaign(res: Dictionary) -> bool:
-	return res.has("quiz_total") and str(res.get("side", "")) != "(demo)" and str(res.get("episode", "")) != ""
+	return res.has("quiz_total") and not res.has("trial") and str(res.get("side", "")) != "(demo)" and str(res.get("episode", "")) != ""
 
 
 static func compute(res: Dictionary, snap: Dictionary, perms: Array) -> Dictionary:

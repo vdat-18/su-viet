@@ -78,7 +78,8 @@ func _ready() -> void:
 	_play = _just_play()
 	var win: bool = bool(args.get("win", false))
 	# classroom playtest: one finished real battle = one attempt (own file, see core/playtest.gd); not for the dev demo
-	var counted: bool = args.has("quiz_total") and str(args.get("side", "")) != "(demo)" and Data.episode(str(args.get("episode", ""))).size() > 0
+	var trial := bool(args.get("trial", false))   # run.gd: a look at the 3D picture from a locked card, outside the story
+	var counted: bool = not trial and args.has("quiz_total") and str(args.get("side", "")) != "(demo)" and Data.episode(str(args.get("episode", ""))).size() > 0
 	if counted:
 		counted = PT.record_run(str(args.get("episode", "")), bool(args.get("win", false)), int(args.get("time", 0)))
 	Music.play("win" if win else "lose")
@@ -125,6 +126,8 @@ func _ready() -> void:
 	var more := VBoxContainer.new()  # the folded part of the sheet
 	more.name = "TrueStory"
 	more.add_theme_constant_override("separation", UI.S3)
+	if trial:
+		rv.add_child(_teaser(Loc.t("v3_trial_won" if win else "v3_trial_lost")))
 	if not news.is_empty():  # what was just earned comes first
 		rv.add_child(_news_card(news))
 	var shown := pick_goals(goals)
@@ -132,7 +135,7 @@ func _ready() -> void:
 		rv.add_child(_goals_block(shown, null if win else _more_tips(ep)))
 	if not _play:
 		_add_learning(rv, ep, win)
-	var on: Dictionary = Data.next_episode(str(ep.get("id", ""))) if win else ep
+	var on: Dictionary = Data.next_episode(str(ep.get("id", ""))) if win and not trial else ep
 	rv.add_child(_scene_picture(str((on if not on.is_empty() else ep).get("id", "")), more))
 	_add_facts(more, args.get("facts_kept", []))
 	_add_points(more, "recap_title", ep.get("recap", []), UI.T_H2, UI.RED if win else UI.INDIGO)
@@ -152,7 +155,7 @@ func _ready() -> void:
 	more.add_child(UI.label("%s: %d/%d" % [Loc.t("codex_unlocked"), cards.size(), (ep.get("codex", []) as Array).size()], UI.T_BODY, UI.GREEN))
 	if args.has("quiz_total"):  # real runs only: one more verbatim card sentence to leave with
 		more.add_child(preload("res://src/ui/tip_card.gd").make())
-	var next_story := StoryBridge.next(str(ep.get("id", ""))) if win else ""
+	var next_story := StoryBridge.next(str(ep.get("id", ""))) if win and not trial else ""
 	if next_story != "":
 		more.add_child(_teaser("[b][color=#%s]%s:[/color][/b] %s" % [UI.INDIGO.to_html(false), Loc.t("sl_next"), next_story]))
 	_right.add_child(_fold(rv, more, sc, ep))
@@ -162,8 +165,10 @@ func _ready() -> void:
 	if counted and _feedback_due():
 		_right.add_child(_feedback_row(str(args.get("episode", ""))))
 	# One obvious next step: after a win the next lesson, after a loss another try.
-	var nxt: Dictionary = Data.next_episode(str(ep["id"])) if win else {}
-	if not nxt.is_empty():
+	var nxt: Dictionary = Data.next_episode(str(ep["id"])) if win and not trial else {}
+	if trial and win:   # the one step that makes sense: the story, from where this player stands in it
+		_step("next", "v3_go_story", _to_story, 240).icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	elif not nxt.is_empty():
 		var go := _step("next", "btn_next_ep", func(): Learn.start(str(nxt["id"]), args), 240)
 		go.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var again := {"episode": ep["id"]}
@@ -172,7 +177,7 @@ func _ready() -> void:
 	var played := str(args.get("difficulty", ""))
 	if played != "" and played != Diff.current():  # started from a "try Hard" button: retry the same way
 		again["difficulty"] = played
-	if nxt.is_empty():
+	if _steps.is_empty():
 		_step("replay", "btn_retry", func(): Fx.goto("run", again), 240)
 	else:
 		_icon_step("replay", "btn_retry", func(): Fx.goto("run", again))
@@ -201,6 +206,14 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_place_steps)  # a phone turned on its side gets a wider canvas
 	# the main action holds the first focus (after keynav's own deferred pick)
 	main_btn.grab_focus.call_deferred()
+
+
+## From the 3D trial into the story: whoever came straight to the trial is first asked how he wants to play.
+func _to_story() -> void:
+	if not (Save.d["seen"] as Array).has("first_run") and (Save.get_v("done", {}) as Dictionary).is_empty():
+		Fx.goto("first_run")
+	else:
+		Learn.play_next(args)
 
 
 ## How this battle was fought (run.gd puts "learn" in the result); a lesson always counts as "Chơi và học".
@@ -425,7 +438,7 @@ func _news(mastered: Array) -> Array:
 	for id: String in mastered:
 		out.append([Loc.t("mst_m_" + id), Loc.t("w_" + _weapon())])
 	# a won skill goal leaves a permanent mark for this episode
-	if bool(args.get("bonus", false)) and args.has("quiz_total") and Objectives.add_mark(str(args.get("episode", "")), Objectives.last_skill):
+	if bool(args.get("bonus", false)) and args.has("quiz_total") and not args.has("trial") and Objectives.add_mark(str(args.get("episode", "")), Objectives.last_skill):
 		Save.save()
 		out.append([Loc.t("skg_mark_new"), ""])
 	return out
@@ -513,7 +526,7 @@ func _add_learning(rv: Control, ep: Dictionary, win: bool) -> void:
 		card = _fact_card("scroll", "", recap[0])
 	if card != null:
 		rv.add_child(card)
-	var nxt: Dictionary = Data.next_episode(str(ep.get("id", ""))) if win else {}
+	var nxt: Dictionary = Data.next_episode(str(ep.get("id", ""))) if win and not args.has("trial") else {}
 	if not nxt.is_empty():
 		var strip := _teaser("[b][color=#%s]%s:[/color][/b] %s" % [UI.INDIGO.to_html(false), Loc.t("sl_next"), Loc.pick(nxt.get("title", ""))])
 		strip.name = "Teaser"
@@ -707,7 +720,7 @@ func _snapshot() -> Dictionary:
 
 ## Ranked goals for this result (empty for anything that is not a real battle); keeps the episode seals.
 func _goals() -> Array:
-	if not args.has("quiz_total"):
+	if not args.has("quiz_total") or args.has("trial"):
 		return []
 	var out := Goals.compute(args, _snapshot(), Data.perms)
 	if Goals.is_campaign(args) and not Data.episode(str(args.get("episode", ""))).is_empty():

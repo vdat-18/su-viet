@@ -64,6 +64,36 @@ func add(x: Transform3D, color := Color.WHITE, custom := Color(0, 0, 0, 0)) -> v
 	_buf[i + 19] = custom.a
 
 
+## One quad of flat.gdshader, half sizes `wide` and `long` in metres, turned by `yaw`; `shape` and `inner` as there.
+func lay(x: float, y: float, z: float, wide: float, long: float, yaw: float, color: Color, shape: float, inner: float) -> void:
+	if count >= _room:
+		_grow(_room * 2)
+	var i := count * STRIDE
+	count += 1
+	var c := cos(yaw)
+	var s := sin(yaw)
+	_buf[i] = c * wide
+	_buf[i + 1] = 0.0
+	_buf[i + 2] = s * long
+	_buf[i + 3] = x
+	_buf[i + 4] = 0.0
+	_buf[i + 5] = 1.0
+	_buf[i + 6] = 0.0
+	_buf[i + 7] = y
+	_buf[i + 8] = -s * wide
+	_buf[i + 9] = 0.0
+	_buf[i + 10] = c * long
+	_buf[i + 11] = z
+	_buf[i + 12] = color.r
+	_buf[i + 13] = color.g
+	_buf[i + 14] = color.b
+	_buf[i + 15] = color.a
+	_buf[i + 16] = shape
+	_buf[i + 17] = inner
+	_buf[i + 18] = 0.0
+	_buf[i + 19] = 0.0
+
+
 func flush() -> void:
 	if count > 0:
 		multimesh.buffer = _buf

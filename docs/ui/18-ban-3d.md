@@ -124,12 +124,19 @@ Ví dụ, Chi Lăng (rừng, suối, lầy, đá đều tự có; tệp cảnh c
 ```
 Canh bằng `tests/view3d_field_tests.gd`: thứ gì chặn đường mà không thấy trong 3D thì báo lỗi; in số vật và số tam giác của từng trận.
 
+**Chơi thử từ thẻ còn khóa** (`run.trial`): thắng không tính là học xong, không mở bài sau, không cộng lượt chơi hay mục tiêu. Trang kết quả nói rõ đây là trận thử, nút chính dẫn vào hành trình, "chơi lại" vẫn là 3D.
+
+## Máy quay kể chuyện
+- Mở màn: thấp trên sông nhìn ra mặt trời rồi bay về phía tướng trong 2,5 giây (`sweep()`). Bấm phím hoặc chạm thì bay nhanh hơn; tắt khi "giảm chuyển động".
+- Thuyền mắc cọc, chủ tướng địch vào hình: máy quay tới gần một nhịp (`_push_in`), cách nhau ít nhất 7 giây.
+- Rung theo `Fx.shake_amount`, là hai sóng chậm; cài đặt tắt rung thì bằng 0.
+
 ## Trục và đơn vị
 - 1 đơn vị = 1 mét = 10 px của trận (`Coords.M = 0.1`). Trận `(x, y)` thành `(x*0.1, cao, y*0.1)`: Đông là +X, Nam là +Z, lên là +Y.
 - Mô hình **nhìn về -Z**, bên trái là -X. `y = 0` là mặt đất, hoặc mớn nước của thuyền. Riêng cọc: `y = 0` là mực nước ở `STAKE_LINE`; mũi cọc cao hơn 1,05 m (`stake.TIP`) nên ló ra từ triều 0,66, trước lúc thuyền lớn bắt đầu mắc (đo: 0,61).
 - Hướng `h` của trận (`Vector2.from_angle(h)`) đổi sang góc quay bằng `Coords.yaw(h)`.
 - Mực nước = `(tide - STAKE_LINE) * 4` m. Cọc và đất đứng yên, chỉ nước lên xuống.
-- Máy quay nghiêng 50°, góc mở 32°, cách 88 m (màn hình cảm ứng 76 m). Mọi phép đổi giữa trận và màn hình chỉ nằm ở `coords.gd`.
+- Máy quay nghiêng 43°, góc mở 38°, cách 62 m (màn hình cảm ứng 54 m), nhân 0,92–1,18 tùy bốn địch gần nhất xa hay gần, và ngả về phía địch. Tướng luôn nằm gọn trong hình (`_with_hero`). Mọi phép đổi giữa trận và màn hình chỉ nằm ở `coords.gd`.
 
 ## Các tệp
 | Tệp | Việc |
@@ -150,11 +157,11 @@ Canh bằng `tests/view3d_field_tests.gd`: thứ gì chặn đường mà không
 | `world/land.gd` | hai bờ, chiều cao đất; `props()` = cây, nhà, núi đứng ở đâu (cờ cuối = bỏ khi "hiệu ứng nhẹ"); `step()` = người trên bờ, cò bay, màu theo giờ (sáng, trưa, vàng lúc triều rút: uniform `day` của ba shader) |
 | `models/sky.gd` | trời, mặt trời, mây cuối sông: chỉ thấy lúc mở màn |
 | `world/water.gd` | mặt nước và mực nước; `race` sức nước chảy (âm = rút ra biển), `wet` bờ còn ướt tới đâu. Một lưới hai lớp: mặt sông, và lớp da bùn ướt trên bờ |
-| `ground_canvas.gd` | vẽ các dấu cảnh báo 2D có sẵn (`draw_ground`) lên một tấm phủ sát mặt nước |
-| `labels.gd` | lớp 2D dưới HUD: thanh máu, số sát thương, tên, mũi tên chỉ địch ngoài màn hình |
-| `fx3d.gd` | nước bắn, gỗ vụn, vệt nước, vòng sóng; nhận dấu đánh từ `hit_fx.gd` |
+| `ground_canvas.gd` | vẽ các dấu cảnh báo 2D có sẵn (`draw_ground`) lên một tấm phủ sát mặt nước (`flat`, kiểu 4: nền nhạt, viền rõ); trên 20 địch thì vẽ lại cách một khung |
+| `labels.gd` | lớp 2D dưới HUD: số sát thương, vòng của tướng khi bị thuyền che, tên, mũi tên chỉ địch ngoài màn hình |
+| `fx3d.gd` | nước bắn, gỗ vỡ, ván trôi, giọt từ mái chèo, vòng sóng, thanh máu; nhận dấu đánh từ `hit_fx.gd` |
 | `model_room.gd`, `dev_stage.gd` | để xem và để đo |
-| `shaders/` | `toon` (mọi mô hình), `flat` (bóng, vòng, vệt), `decal`, `water`, `land` |
+| `shaders/` | `toon` (mọi mô hình), `flat` (bóng, vòng, vệt nước, bọt cọc, cảnh báo, vệt tên, thanh máu: số đầu của `custom`), `water`, `land` |
 
 ### Giao diện của một mô hình
 ```gdscript
@@ -197,11 +204,17 @@ Chrome chạy ngầm, 1280x720, máy người dựng (nóng máy thì số xấu
 | Cảnh | 3D | 2D |
 |---|---|---|
 | 14 địch | 60 khung/giây, mã 8,2 ms | 60, mã 6,9 ms |
-| 45 địch (gấp ba mức thường của trận này) | 52–57, mã 13–18 ms | 60, mã 9,1 ms |
+| 45 địch (gấp ba mức thường của trận này) | 60, mã 9,5–14 ms, 50–60 lệnh vẽ | 60, mã 9,1 ms |
 
 Chưa đo trên điện thoại thật.
 
-**Vào trận lâu hơn 2D.** Lần đầu, sau màn che mất khoảng 3–5 giây: mỗi shader 3D mất 0,3–1,3 giây để trình duyệt dịch, kể cả khi shader gần như rỗng. Vì vậy **đừng thêm shader hay `render_mode` mới**; gộp vào năm shader đang có.
+**Dịch shader trước.** Trên Chrome và Edge ở Windows, `site/warm/warm_3d.json` cho trình duyệt dịch sẵn các shader 3D song song, lúc tải (`?3d=1`) hoặc lúc bấm nút trên thẻ. Tệp này chỉ khớp đúng bản shader đã chụp: **đổi bất kỳ shader 3D nào hoặc đổi Godot thì chụp lại**, nếu không `tools/web_page.py` bỏ tệp đó và in cảnh báo.
+```bash
+node tools/capture_warm_shaders.mjs --3d <thư mục play của bản web vừa xuất>
+```
+`depth_prepass` tắt trong `project.godot`: bớt khoảng 10 chương trình shader và không vẽ mỗi lưới hai lần. Xem chương trình nào dịch lâu: bước `g` của `shot3d.sh`.
+
+**Không có tệp đó thì vào trận lâu hơn 2D.** Lần đầu, sau màn che mất khoảng 3–5 giây: mỗi shader 3D mất 0,3–1,3 giây để trình duyệt dịch, kể cả khi shader gần như rỗng. Vì vậy **đừng thêm shader hay `render_mode` mới**; gộp vào năm shader đang có.
 
 ## Xem mô hình và chụp màn hình
 `tools/shot3d.sh` xuất web, mở máy chủ, chụp bằng Chrome chạy ngầm. Lần đầu 1–3 phút, sau đó chỉ thay mã nên chừng 20 giây.

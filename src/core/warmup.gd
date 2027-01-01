@@ -36,6 +36,9 @@ const BATTLE := [
 const VIEW3D: Array[String] = [
 	"res://src/view3d/mesh_kit.gd", "res://src/view3d/models.gd", "res://src/view3d/fx3d.gd", "res://src/view3d/view3d.gd",
 ]
+const VIEW3D_IDLE := [
+	["res://src/view3d/mesh_kit.gd", 60], ["res://src/view3d/models.gd", 250], ["res://src/view3d/fx3d.gd", 60], ["res://src/view3d/view3d.gd", 200],
+]
 ## Idle menu time: what a new player opens next, then what opens in the middle of a fight, then the big screens, their larger parts on their own.
 const LATER := [
 	["res://src/game/first_tide.gd", 60], ["res://src/ui/story.gd", 157],
@@ -157,6 +160,19 @@ static func warm_battle(tree: SceneTree, steps: Array = BATTLE, budget_ms: float
 		if fits(float(st[1]), pace(), budget_ms - float(Time.get_ticks_msec() - t0)):
 			take(st[0], float(st[1]))
 			await tree.process_frame
+
+
+## The card with the button of the 3D battle is open: its scripts compile while the player reads, and the page compiles its
+## shaders on threads of the browser (site/warm/warm_shaders.js; only Chrome on Windows needs it and has it).
+static func want_3d(main: Node) -> void:
+	if main == null or _wanted_3d or not staged_here(false):
+		return
+	_wanted_3d = true
+	JavaScriptBridge.eval("window.__warm3D && void window.__warm3D()", true)
+	main.add_child(Idle.new(BATTLE + VIEW3D_IDLE))
+
+
+static var _wanted_3d := false
 
 
 ## Drop the references (tests).

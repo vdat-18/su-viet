@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WARM = ("warm_shaders.js", "warm_shaders.json")
+WARM_3D = "warm_3d.json"   # the programs of the 3D battle (src/view3d/shaders)
 SHIM = "gl-scissor-shim"
 
 # Runs the page's own shim against a fake context: the query must never reach the real getParameter.
@@ -43,7 +44,7 @@ assert.deepStrictEqual(calls.filter((c) => c[0] !== 'get').map((c) => c.join()),
 
 
 def warm(web):
-    for n in WARM:
+    for n in WARM + (WARM_3D,):
         (web / n).unlink(missing_ok=True)
     src = ROOT / "site" / "warm"
     have = hashlib.sha256((web / "index.wasm").read_bytes()).hexdigest()[:16]
@@ -58,8 +59,26 @@ def warm(web):
         return 0
     for n in WARM:
         shutil.copyfile(src / n, web / n)
+    warm_3d(web, src, have)
     print("Shader warm-up added (%d KB)." % (sum((web / n).stat().st_size for n in WARM) // 1024))
     return 0
+
+
+def warm_3d(web, src, have):
+    h = hashlib.sha256()
+    for f in sorted((ROOT / "src" / "view3d" / "shaders").glob("*.gdshader")):
+        h.update(f.read_text(encoding="utf-8").encode("utf-8"))
+    try:
+        d = json.loads((src / WARM_3D).read_text(encoding="utf-8"))
+        fits = d["engine_wasm"] == have and d["shaders"] == h.hexdigest()[:16]
+    except (OSError, ValueError, KeyError):
+        fits = False
+    if fits:
+        shutil.copyfile(src / WARM_3D, web / WARM_3D)
+    else:
+        print("WARNING: site/warm/warm_3d.json does not belong to the 3D shaders of this tree: left out, so the 3D battle takes\n"
+              "  2-4 s longer to open the first time in Chrome on Windows. Refresh it with:\n"
+              "  node tools/capture_warm_shaders.mjs --3d %s   and build again." % web.as_posix())
 
 
 def check(web):

@@ -5,6 +5,7 @@ const THUMBS := preload("res://src/ui/thumbs.gd")
 const LEARN := preload("res://src/core/learn.gd")
 const WORDS := preload("res://src/core/brief_words.gd")
 
+const Warmup := preload("res://src/core/warmup.gd")
 const IN_3D: Array[String] = ["ep11_bachdang938"]   # battles with a 3D picture (src/view3d); the usual one stays 2D
 var args: Dictionary = {}
 var _detail: PanelContainer
@@ -587,6 +588,7 @@ func _select(ep: Dictionary) -> void:
 func _try_3d(ep: Dictionary) -> Button:
 	var b: Button = UI.button(Loc.t("v3_try"), func(): Fx.goto("run", {"episode": ep["id"], "view": "3d"}), Vector2(150, 56))
 	b.name = "Try3D"
+	Warmup.want_3d(Fx.main)
 	return b
 
 
