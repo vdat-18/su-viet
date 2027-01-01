@@ -420,7 +420,7 @@ func test_card(errs: Array) -> void:
 					for i in 3:
 						await process_frame
 					var b := t.find_child("Try3D", true, false) as Button
-					if (b != null) != (str(ep["id"]) == EP11):
+					if (b != null) != load("res://src/view3d/scenes.gd").ready(str(ep["id"])):
 						errs.append("%s, unlocked %s: button %s" % [ep["id"], open_, b])
 					elif b != null and not Rect2(Vector2.ZERO, SIZE).encloses(b.get_global_rect()):
 						errs.append("%s, unlocked %s: button at %s" % [l, open_, b.get_global_rect()])

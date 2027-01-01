@@ -17,18 +17,23 @@ const Ground := preload("res://src/view3d/ground_canvas.gd")
 const Labels := preload("res://src/view3d/labels.gd")
 const Fx3D := preload("res://src/view3d/fx3d.gd")
 const Access := preload("res://src/core/access.gd")
+const Scenes := preload("res://src/view3d/scenes.gd")
+const Extras := preload("res://src/view3d/extras.gd")
+const Field := preload("res://src/view3d/world/field.gd")
 const Stake := preload("res://src/view3d/models/stake.gd")
-const LightBoat := preload("res://src/view3d/models/light_boat.gd")
-const BigShip := preload("res://src/view3d/models/big_ship.gd")
 
-enum { IDLE, WALK, ROW, AIM, STRIKE, HURT, FALL, WRECK }   # INSTANCE_CUSTOM.y of toon.gdshader
+enum { IDLE, WALK, ROW, AIM, STRIKE, HURT, FALL, WRECK, YIELD, LEAVE }   # INSTANCE_CUSTOM.y of toon.gdshader
 const BLOW := 0.5           # seconds of a blow or a shot, with the way back (toon.gdshader, action 4)
 const FLY := 1.6            # metres above the water or the ground at which shots fly and the mouse aims
-const PEOPLE := 0.035       # land: size of a person for one pixel of tex_h (a 74 px soldier stands about 5 m tall)
-const HERO_SIZE := 1.95     # on his boat
+const HUMAN := 1.8          # metres from sole to crown of a person model: life size, drawn Scenes.tall(u) high
+const LAND_BACK := 1.22     # a land battle is wider: the camera stands so much farther off
+const HERO_SIZE := 1.95     # on his boat; the others there:
+const CHIEF_SIZE := 2.2
+const MATE_SIZE := 1.6
 const SWEEP := 2.5          # seconds of the opening look over the river (run.gd starts the first wave at 2.6)
 const SWEEP_TILT := deg_to_rad(-3.5)     # low over the water, the sun on the sea in the picture
 const SWEEP_TURN := deg_to_rad(-78.0)   # towards the sea, where they will come from
+const SHOTS := {"bullet": "projectile/4", "sack": "projectile/5", "light": "projectile/6"}   # army.Shot.style
 const SINK := 2.2           # seconds a beaten ship takes to go down
 const SIGHT := 3.2e6        # most 3D pixels drawn (edges are drawn twice as fine on top): beyond it the picture is scaled up
 const SIGHT_LOW := 0.9e6
@@ -55,6 +60,13 @@ class Actor:
 	var seen := 0          # the frame it was last there
 	var tip := 0.0         # 0..1, how far it hangs on a stake
 	var body: Batch        # where it is drawn
+	var kind := ""         # its entry of `cast` in the scene file ...
+	var spec := {}         # ... and what that says (scenes.gd spec)
+	var key := ""          # the model it is: the boat, if it is in one
+	var who := ""          # who stands on that boat or sits on that horse
+	var at := Vector3.ZERO     # where on it, metres of the boat
+	var afloat := false    # lies and rocks like a boat
+	var top := 5.0         # metres to the health bar
 	var size := 1.0
 	var wide := 1.0        # half sizes of its shadow, metres
 	var long := 1.0
@@ -73,6 +85,12 @@ var ground: Ground
 var labels: Labels
 var fx: Fx3D
 var batches := {}              # "model/variant" -> Batch
+var scene := {}                # src/data/view3d/<episode>.json (scenes.gd)
+var extras: Extras             # flags, people to rescue, words, the rule's own things
+var field: Field               # rocks, walls, woods, roads of the rules
+var water_level := NAN         # a rule connector may set it (a flood)
+var built_late: Array[String] = []   # models that had to be built in mid-fight: should stay empty (tests)
+var _ready_all := false
 var actors := {}               # instance id -> Actor
 var fallen: Array[Dictionary] = []   # {key, x (transform), t, boat, c (custom), tone}
 var low := false
@@ -126,6 +144,7 @@ func setup(r) -> void:
 	cam.environment = env
 	add_child(cam)
 	cam.make_current()
+	scene = Scenes.of(str(run.ep.get("id", "")))
 	land_ = Land.new()
 	add_child(land_)
 	land_.setup(run)
@@ -137,10 +156,19 @@ func setup(r) -> void:
 	fx.setup(not run.land)
 	add_child(fx)
 	await run._breath()
-	for key: String in _cast():
+	extras = Extras.new()
+	extras.setup(self)
+	field = Field.new()
+	add_child(field)
+	field.setup(run, scene)
+	await run._breath()
+	var cast := _cast()
+	var still: Array = land_.props() + field.props() + extras.still()
+	Models.keep(cast + still.map(func(it: Array) -> String: return "%s/%d" % [it[0], it[1]]))
+	for key: String in cast:
 		_batch(key)
 		await run._breath()
-	await _plant(land_.props())
+	await _plant(still)
 	ground = Ground.new()
 	add_child(ground)
 	ground.setup(run)
@@ -152,19 +180,27 @@ func setup(r) -> void:
 	_read_low()
 	_look(100.0)
 	await _rehearse()
+	_ready_all = true
 
 
 ## The models this battle can show, so that none is built in mid-fight.
 func _cast() -> Array[String]:
-	var out: Array[String] = ["projectile/0", "projectile/1", "projectile/2", "projectile/3", "drop/0", "drop/1", "drop/2",
-		"hero/%d" % ["cung", "giao", "cheo"].find(run.weapon)]
+	var out: Array[String] = ["projectile/0", "projectile/1", "projectile/2", "projectile/3", "drop/0", "drop/1", "drop/2"]
 	if run.tide_mode:
-		out.append_array(["stake/0", "stake/1"])
-	if run.land:
-		out.append_array(["soldier_han/1", "soldier_han/2", "soldier_han/3", "officer_han/0", "boss/0", "soldier_viet/1", "soldier_viet/2"])
-	else:
-		out.append_array(["light_boat/0", "small_ship/0", "small_ship/1", "big_ship/0", "big_ship/1", "boss/0"])
+		out.append_array([_stake_key(), "stake/1"])
+	for key: String in (scene["shot"] as Dictionary).values() + Scenes.cast_keys(scene, run) + extras.cast():
+		if not out.has(key):
+			out.append(key)
+	if run.army != null:
+		for t: Variant in run.army._pattern:
+			var key: String = SHOTS.get(str((run.army._types.get(t, {}) as Dictionary).get("shot", "")), "")
+			if key != "" and not out.has(key):
+				out.append(key)
 	return out
+
+
+func _stake_key() -> String:
+	return str((scene["cast"] as Dictionary).get("stake", "stake/0"))
 
 
 func _batch(key: String) -> Batch:
@@ -172,6 +208,8 @@ func _batch(key: String) -> Batch:
 		var b := Batch.new(Models.mesh(key.get_slice("/", 0), int(key.get_slice("/", 1))))
 		b.name = key.replace("/", "_")
 		add_child(b)
+		if _ready_all:
+			built_late.append(key)
 		batches[key] = b
 	return batches[key]
 
@@ -198,7 +236,41 @@ func _plant(list: Array) -> void:
 
 func _root(b: Batch, it: Array) -> void:
 	var at: Vector3 = it[2].origin
-	b.add(it[2], it[3], Color(0, 0, it[4], fposmod(at.x * 0.13 + at.z * 0.07, 1.0)))
+	b.add(it[2], it[3], Color(0, it[6] if it.size() > 6 else 0.0, it[4], fposmod(at.x * 0.13 + at.z * 0.07, 1.0)))
+
+
+## One more copy of "model/variant" in this frame, at a battle position: for extras.gd and src/view3d/rules/*.gd. `turn` 0 =
+## its front to the north, PI = towards us; `custom` as toon.gdshader reads it; `up` = metres above the ground or the water.
+func put(key: String, p: Vector2, turn := 0.0, size := 1.0, tint := Color.WHITE, custom := Color(0, 0, 0, 0), up := 0.0) -> void:
+	_batch(key).add(Transform3D(Basis(Vector3.UP, turn).scaled(Vector3.ONE * size), Vector3(p.x * Coords.M, foot(p) + up, p.y * Coords.M)), tint, custom)
+
+
+## Fire (ask for it every frame it burns), one puff of smoke, a shell in the ground, a twinkle: world/air.gd, at a battle position.
+func flame(p: Vector2, size := 1.0, up := 0.0) -> void:
+	field.air.flame(Vector3(p.x * Coords.M, foot(p) + up, p.y * Coords.M), size)
+
+
+func smoke(p: Vector2, size := 1.0, up := 0.0) -> void:
+	field.air.smoke(Vector3(p.x * Coords.M, foot(p) + up, p.y * Coords.M), size)
+
+
+func burst(p: Vector2, size := 1.0) -> void:
+	field.air.burst(Vector3(p.x * Coords.M, foot(p), p.y * Coords.M), size)
+
+
+func glint(p: Vector2, up := 0.6) -> void:
+	field.air.glint(Vector3(p.x * Coords.M, foot(p) + up, p.y * Coords.M))
+
+
+## The height on which somebody stands at a battle position: the water, or the ground with its few walls and mounds.
+func foot(p: Vector2) -> float:
+	return level + (field.lift(p) if field != null else 0.0)
+
+
+## Metres from there to the health bar of a unit.
+func height_of(u: Unit) -> float:
+	var a: Actor = actors.get(u.get_instance_id())
+	return a.top if a != null else float(HEADS.get(u.kind, 5.0))
 
 
 ## Every mesh and shader is drawn once while the cover is still up: the browser compiles them now, not in the fight.
@@ -224,12 +296,12 @@ func _rehearse() -> void:
 # ---------------------------------------------------------------- looking
 
 func to_screen(p: Vector2, up := 0.0) -> Vector2:
-	return Coords.project_in(_inv, canvas, Vector3(p.x * Coords.M, level + up, p.y * Coords.M))
+	return Coords.project_in(_inv, canvas, Vector3(p.x * Coords.M, foot(p) + up, p.y * Coords.M))
 
 
 ## The canvas point where a unit's health bar stands.
 func head(u: Unit) -> Vector2:
-	return to_screen(u.position, u.tex_h * PEOPLE * 2.1 + 0.6 if run.land else float(HEADS.get(u.kind, 5.0)))
+	return to_screen(u.position, height_of(u))
 
 
 func pointer() -> Vector2:
@@ -244,8 +316,7 @@ func aim_at(at: Vector2) -> Vector2:
 	for e: Unit in run.enemies:
 		if not is_instance_valid(e) or (run.fog and e.fog_alpha < 0.5):
 			continue
-		var tall := e.tex_h * PEOPLE * 1.0 if run.land else float(HEADS.get(e.kind, 5.0)) * 0.3
-		var mid := Coords.to3(e.position, level + tall)
+		var mid := Coords.to3(e.position, foot(e.position) + height_of(e) * (0.5 if run.land else 0.3))
 		var d := Coords.project(eye, canvas, mid).distance_to(at)
 		if d < best and d < maxf(e.radius * Coords.M * 1.15, 1.6) * Coords.pixels_per_metre(eye, canvas, mid):
 			best = d
@@ -258,7 +329,7 @@ func _look(delta: float) -> void:
 	canvas = get_viewport().get_visible_rect().size
 	dist = (Coords.DIST_TOUCH if run.hud_touchy else Coords.DIST) / clampf(run.cam.zoom.x, 0.5, 1.5)
 	_weigh(delta)
-	dist *= _zoom
+	dist *= _zoom * (LAND_BACK if run.land else 1.0)
 	var at: Vector2 = run.cam.position + _lead
 	if not _calm and run.coop == null and run._ahead.dot(_mid) < 0.0:   # he draws back before them: still look at them
 		at -= run._ahead * 0.85
@@ -357,7 +428,7 @@ func _push_in(p: Vector2, life: float, k := 1.0, rest := 7.0) -> void:
 
 
 func sweep() -> void:
-	if Access.reduce_motion() or run.land or DisplayServer.get_name() == "headless" and not run.args.has("sweep"):
+	if Access.reduce_motion() or not run.tide_mode or DisplayServer.get_name() == "headless" and not run.args.has("sweep"):
 		return
 	_sweep = 0.0
 	_hurry = false
@@ -412,6 +483,7 @@ func _process(delta: float) -> void:
 	level = water.level
 	land_.set_level(level)
 	land_.step(run, live, low, _calm, _sweep >= 0.0)
+	field.step(self, live, _calm)
 	fx.level = level
 	fx.calm = _calm
 	for b: Batch in batches.values():
@@ -430,6 +502,7 @@ func _process(delta: float) -> void:
 	_draw_fallen(live)
 	_draw_shots()
 	_draw_drops()
+	extras.step(live)
 	fx.step(live, eye.basis)
 	fx.flats.flush()
 	fx.bars.flush()
@@ -452,7 +525,7 @@ func _draw_stakes() -> void:
 		var p: Vector2 = s.position
 		var odd := fposmod(p.x * 0.37 + p.y * 0.21, 1.0)
 		var turn := (odd - 0.5) * 1.6
-		_batch("stake/1" if s.fire else "stake/0").add(Transform3D(Basis(Vector3.UP, turn), Coords.to3(p)), tone)
+		_batch("stake/1" if s.fire else _stake_key()).add(Transform3D(Basis(Vector3.UP, turn), Coords.to3(p)), tone)
 		var up := Stake.TIP - level                       # how much stands out of the water
 		var lean := Vector2.from_angle(-turn) * 3.5       # the trunk at the surface lies east of its point
 		if up > 0.0:   # a collar of foam, drawn out by the current
@@ -482,26 +555,55 @@ func _draw_units(delta: float) -> void:
 
 func _actor(u: Unit) -> Actor:
 	var a: Actor = actors.get(u.get_instance_id())
-	if a == null:
-		a = Actor.new()
-		a.seed = fposmod(u.get_instance_id() * 0.618034, 1.0)
-		a.hero = u.kind in ["player", "player2"]
-		a.beat = a.seed
-		a.yaw = Coords.yaw(u.heading)
-		a.hp = u.hp
-		actors[u.get_instance_id()] = a
-		var hero := a.hero
-		if run.land:
-			a.body = _batch(_figure_key(u, hero))
-			a.size = u.tex_h * PEOPLE
-			a.wide = a.size * 0.55
-			a.long = a.wide
-		else:
-			a.body = _batch(_ship_key(u, hero))
-			a.size = u.tex_h * Coords.M / BigShip.SIZE_FLAG.z if u.is_boss else 1.0
-			a.wide = u.radius * Coords.M * 0.8
-			a.long = u.tex_h * Coords.M * 0.55
+	if a != null:
+		return a
+	a = Actor.new()
+	a.seed = fposmod(u.get_instance_id() * 0.618034, 1.0)
+	a.hero = u.kind in ["player", "player2"]
+	a.beat = a.seed
+	a.yaw = Coords.yaw(u.heading)
+	a.hp = u.hp
+	actors[u.get_instance_id()] = a
+	_dress(a, u)
 	return a
+
+
+## Who he is in this battle (the scene file), how large, and what he stands on.
+func _dress(a: Actor, u: Unit) -> void:
+	a.kind = Scenes.kind_of(u, run)
+	a.spec = Scenes.spec(scene, a.kind, run.land)
+	a.key = Scenes.key(a.spec, run.weapon)
+	var k: float = a.spec["size"]
+	var as_: String = a.spec["as"]
+	var under: String = a.spec["boat"] if a.spec["boat"] != "" else a.spec["ride"]
+	if under != "":
+		a.who = a.key
+		a.key = under
+		var id := under.get_slice("/", 0)
+		a.at = Models.trait_of(id, "BOSS_AT" if u.is_boss else "RIDER_AT", Models.trait_of(id, "RIDER_AT", Models.trait_of(id, "HERO_AT", Vector3(0, 0.5, 0))))
+	a.afloat = a.spec["boat"] != "" or as_ == "boat"
+	a.body = _batch(a.key)
+	var box: AABB = a.body.multimesh.mesh.get_aabb()
+	if a.afloat:
+		a.size = k
+		if u.is_boss:   # as long as the rules draw it
+			a.size = k * u.tex_h * Coords.M / float((Models.trait_of(a.key.get_slice("/", 0), "SIZE_FLAG", box.size) as Vector3).z)
+		a.wide = u.radius * Coords.M * 0.8
+		a.long = u.tex_h * Coords.M * 0.55
+		a.top = float(HEADS.get(u.kind, 5.0)) if u.kind != "ally" else 4.4
+		return
+	match as_:
+		"person":
+			a.size = Scenes.tall(u) / HUMAN * k
+			a.top = a.size * (HUMAN + a.at.y * (1.0 if a.who != "" else 0.0)) + 0.6
+		"beast":        # however large its maker built it: as long as the rules draw it, a little less
+			a.size = u.tex_h * Coords.M * 0.8 / maxf(maxf(box.size.x, box.size.y), box.size.z) * k
+			a.top = box.end.y * a.size + 0.8
+		_:              # clouds, forts, houses: built in metres of the battle
+			a.size = k
+			a.top = minf(box.end.y * k, 13.0) + 0.8
+	a.wide = clampf(a.size * 0.55, 0.8, 4.0) if as_ == "person" else minf(box.size.x * a.size * 0.5, u.radius * Coords.M * 1.3)
+	a.long = a.wide if as_ == "person" else minf(box.size.z * a.size * 0.5, u.radius * Coords.M * 1.6)
 
 
 func _draw_unit(u: Unit, delta: float) -> void:
@@ -510,7 +612,7 @@ func _draw_unit(u: Unit, delta: float) -> void:
 	var hero := a.hero
 	var pace := u.vel.length()
 	var heading := u.heading
-	if hero and not run.land:   # his boat goes where he steers, he looks where he strikes
+	if hero and a.afloat:   # his boat goes where he steers, he looks where he strikes
 		heading = u.vel.angle() if pace > 30.0 else -a.yaw - PI * 0.5   # = as it lies
 	a.yaw = lerp_angle(a.yaw, Coords.yaw(heading), 1.0 - exp(-9.0 * delta))
 	a.hit_t = maxf(0.0, a.hit_t - delta)
@@ -526,7 +628,7 @@ func _draw_unit(u: Unit, delta: float) -> void:
 		a.blow_t = minf(run.chain_idle, 9.0)
 	var moving := pace > 20.0 and not u.is_stuck()
 	a.beat = fposmod(a.beat + delta * (clampf(pace / 130.0, 0.35, 2.2) if moving else (0.22 if not _calm else 0.0)), 1.0)
-	var act := ROW if moving and not run.land else (WALK if moving else IDLE)
+	var act := ROW if moving and a.afloat else (WALK if moving else IDLE)
 	var k := 0.0
 	if u.wind_t > 0.0:
 		act = AIM
@@ -538,7 +640,11 @@ func _draw_unit(u: Unit, delta: float) -> void:
 		act = HURT
 		k = 1.0 - a.hit_t / 0.3
 	var glow := minf(u.flash, 1.0) * (0.15 if _calm or u.radius > 30.0 else 0.4)   # a great hull hit again and again must not turn white
-	var tone := Color.WHITE if u.tint == Color.WHITE else Color.WHITE.lerp(Color(u.tint, 1.0), 0.45)
+	var tone: Color = a.spec["tint"]   # the 2D tint is for its one picture of a soldier; here each army has its own clothes
+	if u.kind == "player2":
+		tone = Color(0.8, 0.92, 1.25)
+	elif a.afloat and u.tint != Color.WHITE:
+		tone *= Color.WHITE.lerp(Color(u.tint, 1.0), 0.45)
 	if hero and u.immune_t > 0.0 and not _calm:
 		glow = maxf(glow, 0.25 + 0.25 * sin(_frame * 0.5))
 	var custom := Color(a.beat, act + minf(k, 0.98), glow, a.seed)
@@ -546,18 +652,18 @@ func _draw_unit(u: Unit, delta: float) -> void:
 	if seen.x < -210.0 or seen.x > canvas.x + 210.0 or seen.y < -130.0 or seen.y > canvas.y + 260.0:   # a great ship reaches so far
 		a.held = u.is_stuck()
 		return
-	if u.hp < u.max_hp and u.fog_alpha > 0.5:
+	if u.hp < u.max_hp and u.fog_alpha > 0.5 and u != run.target:   # the thing we guard has a bar with words (extras.gd)
 		_bar(u)
-	if run.land:
-		_land_unit(u, a, custom, tone, hero)
-	else:
+	if a.afloat:
 		_boat(u, a, custom, tone, hero, pace, delta)
+	else:
+		_on_foot(u, a, custom, tone, hero, pace, delta)
 
 
 ## Halfway to the camera and half as large: looks the same and no sail stands in front of it.
 func _bar(u: Unit) -> void:
-	var up: float = u.tex_h * PEOPLE * 2.1 + 0.6 if run.land else float(HEADS.get(u.kind, 5.0))
-	var at := eye.origin.lerp(Vector3(u.position.x * Coords.M, level + up, u.position.y * Coords.M), 0.5)
+	var up := height_of(u)
+	var at := eye.origin.lerp(Vector3(u.position.x * Coords.M, foot(u.position) + up, u.position.y * Coords.M), 0.5)
 	var px := (eye.origin - at).dot(eye.basis.z) * tan(Coords.FOV * 0.5) * 2.0 / canvas.y   # metres for one pixel there
 	var x := eye.basis.x * px * (maxf(u.radius * 2.0, 44.0) * 0.5 + 2.0)
 	fx.bars.add(Transform3D(x, eye.basis.z, -eye.basis.y * px * 6.0, at),
@@ -565,32 +671,38 @@ func _bar(u: Unit) -> void:
 		Color(6.0, clampf(u.hp / u.max_hp, 0.0, 1.0), clampf(u.bar_from / u.max_hp, 0.0, 1.0) if u.flash > 0.0 else 0.0, 1.0 if u.has_meta("champion") else 0.0))
 
 
-func _land_unit(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool) -> void:
-	var body := _batch(_figure_key(u, true)) if hero else a.body   # the hero may change his weapon
-	body.add(Transform3D(Basis(Vector3.UP, a.yaw).scaled(Vector3.ONE * a.size), Coords.to3(u.position, 0.0)), tone, custom)
-	_flat(u.position, a.wide, a.long, 0.0, SHADOW_LAND, 0.0, 0.0)
+func _on_foot(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: float, delta: float) -> void:
+	var as_: String = a.spec["as"]
+	var yaw := a.yaw
+	var body := a.body
+	if as_ == "fort":   # it does not turn about: its front to us
+		yaw = deg_to_rad(float(a.spec.get("turn", 180.0)))
+		custom.g = 0.0
+	elif hero and a.who == "":   # he may change his weapon
+		body = _batch(Scenes.key(a.spec, run.weapon))
+	var x := Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * a.size), Vector3(u.position.x * Coords.M, foot(u.position), u.position.y * Coords.M))
+	body.add(x, tone, custom)
+	if a.who != "":
+		_batch(a.who).add(x * Transform3D(Basis(), a.at), a.spec["tint"], Color(custom.r, custom.g if int(custom.g) != WALK else 0.0, custom.b, custom.a))
+	_flat(u.position, a.wide, a.long, yaw, SHADOW_LAND if run.land else SHADOW_WATER, 0.0, 0.0)
+	var r := u.radius * Coords.M + 0.5
+	if hero:            # the rings of the rules, in the colours of the sides
+		_flat(u.position, r + 0.4, r + 0.4, 0.0, Color(UI.GOLD_LIGHT, 0.9), 1.0, 0.82)
+		if u == run.player:
+			_dust(u)
+	elif u.team == 0 and u != run.target:
+		_flat(u.position, r, r, 0.0, Color(run.Pal.pick("ally", UI.JADE), 0.75), 1.0, 0.84)
+	elif u.team == 1 and as_ != "cloud":
+		_flat(u.position, r, r, 0.0, Color(run.Pal.pick("bad", Color("8e1f17")), 0.5), 1.0, 0.9)
+	if not run.land:
+		_foam(u, a, pace, delta)
 
 
-func _figure_key(u: Unit, hero: bool) -> String:
-	if hero:
-		return "hero/%d" % ["cung", "giao", "cheo"].find(run.weapon)
-	if u.is_boss:
-		return "boss/0"
-	if u.team == 0:
-		return "drum_flag/2" if u == run.target else ("soldier_viet/2" if u.shoot_rate > 0.0 else "soldier_viet/1")
-	return {"archer": "soldier_han/2", "heavy": "officer_han/0"}.get(u.kind, "soldier_han/3" if u.foe == "shield" else "soldier_han/1")
-
-
-func _ship_key(u: Unit, hero: bool) -> String:
-	if u == run.target:
-		return "drum_flag/2"
-	if hero:
-		return "light_boat/0"
-	if u.team == 0:
-		return "light_boat/1"
-	if u.is_boss:
-		return "big_ship/1"
-	return {"heavy": "big_ship/0", "archer": "small_ship/1"}.get(u.kind, "small_ship/0")
+func _dust(u: Unit) -> void:
+	var dash: bool = run.dash_t > 0.0
+	if dash and _frame % 3 == 0:
+		fx.dust(u.position, -run.dash_dir)
+	_dash_was = dash
 
 
 func _boat(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: float, delta: float) -> void:
@@ -616,8 +728,8 @@ func _boat(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: floa
 	a.body.add(x, tone, custom)
 	_flat(u.position, a.wide, a.long, a.yaw, SHADOW_WATER, 0.0, 0.0)
 	if hero:
-		var who := "hero/%d" % ["cung", "giao", "cheo"].find(run.weapon)
-		var b := x * LightBoat.HERO_AT
+		var who := Scenes.key(a.spec, run.weapon)
+		var b := x * a.at
 		var face := Coords.yaw(u.heading)
 		_batch(who).add(Transform3D(Basis(Vector3.UP, face).scaled(Vector3.ONE * HERO_SIZE), b), tone, Color(custom.r, custom.g if int(custom.g) != ROW else 0.0, custom.b, custom.a))
 		_flat(u.position, u.radius * Coords.M + 1.2, u.radius * Coords.M + 1.2, 0.0, Color(UI.GOLD_LIGHT, 0.85), 1.0, 0.9)   # his own ring: found at a glance
@@ -630,8 +742,11 @@ func _boat(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: floa
 			fx.dust(u.position, -run.dash_dir)
 		if u == run.player:
 			_dash_was = dash
-	elif u.is_boss:
-		_batch("boss/0").add(x * Transform3D(Basis.from_scale(Vector3.ONE * 2.2), BigShip.BOSS_AT), Color.WHITE, custom)
+	elif a.who != "":
+		var big_ := (CHIEF_SIZE if u.is_boss else MATE_SIZE) * float(a.spec["size"])
+		_batch(a.who).add(x * Transform3D(Basis.from_scale(Vector3.ONE * big_), a.at), a.spec["tint"], custom)
+	if not hero and u.team == 0:
+		_flat(u.position, u.radius * Coords.M + 1.0, u.radius * Coords.M + 1.0, 0.0, Color(run.Pal.pick("ally", UI.JADE), 0.6), 1.0, 0.92)
 	_foam(u, a, pace, delta)
 	var was := a.beat - delta * clampf(pace / 130.0, 0.35, 2.2)
 	if pace > 20.0 and was < 0.5 and a.beat >= 0.5 and (hero or run.enemies.size() < 26) and not low:   # the blades go in
@@ -672,7 +787,7 @@ func _foam(u: Unit, a: Actor, pace: float, delta: float) -> void:
 
 ## A mark flat on the water: half sizes in metres, `shape` and `inner` as in flat.gdshader.
 func _flat(p: Vector2, wide: float, long: float, yaw: float, tone: Color, shape: float, inner: float) -> void:
-	fx.flats.lay(p.x * Coords.M, level + 0.03, p.y * Coords.M, wide, long, yaw, tone, shape, inner)
+	fx.flats.lay(p.x * Coords.M, foot(p) + 0.03, p.y * Coords.M, wide, long, yaw, tone, shape, inner)
 
 
 # ---------------------------------------------------------------- the fallen
@@ -681,43 +796,71 @@ func unit_left(e: Unit, killed: bool) -> void:
 	if not killed or not actors.has(e.get_instance_id()):
 		return
 	var a: Actor = actors[e.get_instance_id()]
-	var size := 1.0
-	var key := _figure_key(e, false) if run.land else _ship_key(e, false)
-	if run.land:
-		size = e.tex_h * PEOPLE
-	elif e.is_boss:
-		size = e.tex_h * Coords.M / BigShip.SIZE_FLAG.z
 	if fallen.size() >= 14:
 		fallen.pop_front()
-	fallen.append({"key": key, "x": Transform3D(Basis(Vector3.UP, a.yaw).scaled(Vector3.ONE * size), Coords.to3(e.position, 0.0 if run.land else level)),
-		"t": 0.0, "side": 1.0 if a.seed > 0.5 else -1.0, "beat": a.beat, "seed": a.seed})
-	if not run.land:
-		var big := e.radius / 20.0
-		fx.crash(Coords.to3(e.position, level), clampf(big, 0.8, 2.2))
+	var how := _way_out(e, a)
+	var d := {"key": a.key, "x": Transform3D(Basis(Vector3.UP, a.yaw).scaled(Vector3.ONE * a.size), Coords.to3(e.position, foot(e.position))), "how": how, "t": 0.0,
+		"life": {"fall": 1.1, "wreck": SINK, "leave": 1.6, "yield": 3.4, "caught": 4.5, "flee": 4.0, "calm": 2.6, "silent": 6.0}[how],
+		"who": a.who, "at": a.at, "big": CHIEF_SIZE if a.afloat else 1.0, "afloat": a.afloat, "side": 1.0 if a.seed > 0.5 else -1.0, "beat": a.beat, "seed": a.seed}
+	if a.spec["as"] == "fort":
+		d["x"] = Transform3D(Basis(Vector3.UP, PI).scaled(Vector3.ONE * a.size), d["x"].origin)
+	fallen.append(d)
+	if how == "wreck":
+		fx.crash(Coords.to3(e.position, level), clampf(e.radius / 20.0, 0.8, 2.2))
+
+
+## How he goes: an ordinary soldier falls, a boat breaks, wind and beasts thin out, soldiers of the 20th century draw back
+## ("fall": "leave" in the scene file); a commander as `end` says.
+func _way_out(e: Unit, a: Actor) -> String:
+	if e.is_boss:
+		var end := str(scene.get("end", "wreck" if a.afloat else "yield"))
+		return end if end != "wreck" or a.afloat else "yield"
+	if a.afloat:
+		return "wreck"
+	return "leave" if a.spec["as"] != "person" or str(scene.get("fall", "")) == "leave" else "fall"
 
 
 func _draw_fallen(delta: float) -> void:
 	for i in range(fallen.size() - 1, -1, -1):
 		var d := fallen[i]
 		d["t"] += delta
-		var k: float = d["t"] / (SINK if not run.land else 1.1)
+		var k: float = d["t"] / float(d["life"])
 		if k >= 1.0:
 			fallen.remove_at(i)
 			continue
 		var x: Transform3D = d["x"]
-		var act := FALL + minf(k * 2.2, 0.98) if run.land else WRECK + minf(k, 0.98)
-		if run.land:
-			x.origin.y -= maxf(0.0, k - 0.6) * 4.0
-		else:   # the shader breaks it in two (ship_kit.gd); it heels over and goes down
-			x = Transform3D(x.basis * Basis(Vector3.BACK, d["side"] * minf(k * 1.6, 1.0) * 0.3) * Basis(Vector3.RIGHT, -0.12 * k), x.origin)
-			x.origin.y = level - 0.3 * k - 7.5 * k * k * k
-			if _frame % 24 == i % 24 and k < 0.8:
-				fx.mark(Coords.to2(x.origin), 0.8, 3.0, Color(UI.PAPER_LIGHT, 0.8), 0.8, 0.84)
-			for j in 2:   # her men hit the water, one after the other
-				var at := 0.62 + 0.16 * j
-				if d["t"] >= at and d["t"] - delta < at:
-					fx.splash(x.origin + Vector3(x.basis.x.x, 0.0, x.basis.x.z) * (-d["side"] * (3.0 + j)) + x.basis.z * (1.6 - 3.4 * j), 0.45)
-		_batch(d["key"]).add(x, Color.WHITE.lerp(Color(0.6, 0.55, 0.55), k), Color(d["beat"], act, 0.0, d["seed"] + (0.0 if run.land else 10.0)))
+		var how: String = d["how"]
+		var act := 0.0
+		var tone := Color.WHITE
+		match how:
+			"fall":
+				act = FALL + minf(k * 2.2, 0.98)
+				x.origin.y -= maxf(0.0, k - 0.6) * 4.0
+				tone = Color.WHITE.lerp(Color(0.6, 0.55, 0.55), k)
+			"wreck":   # the shader breaks it in two (ship_kit.gd); it heels over and goes down
+				act = WRECK + minf(k, 0.98)
+				x = Transform3D(x.basis * Basis(Vector3.BACK, d["side"] * minf(k * 1.6, 1.0) * 0.3) * Basis(Vector3.RIGHT, -0.12 * k), x.origin)
+				x.origin.y = level - 0.3 * k - 7.5 * k * k * k
+				tone = Color.WHITE.lerp(Color(0.6, 0.55, 0.55), k)
+				if _frame % 24 == i % 24 and k < 0.8:
+					fx.mark(Coords.to2(x.origin), 0.8, 3.0, Color(UI.PAPER_LIGHT, 0.8), 0.8, 0.84)
+			"yield", "caught":   # lays the weapon down and kneels; a ship strikes and lies still
+				act = YIELD + minf(k, 0.98) if not d["afloat"] else (0.0 if k < 0.6 else LEAVE + minf((k - 0.6) * 2.5, 0.98))
+			"flee":    # turns and makes off, to the side they came from
+				var away := Basis(Vector3.UP, lerp_angle(d["x"].basis.get_euler().y, -PI * 0.5, minf(k * 4.0, 1.0)))
+				x = Transform3D(away.scaled(Vector3.ONE * x.basis.get_scale().x), x.origin + Vector3(maxf(0.0, k - 0.12) * 34.0, 0, 0))
+				act = LEAVE + minf(k * k, 0.98)
+			"silent":  # the guns stop, smoke, the place stays
+				tone = Color.WHITE.lerp(Color(0.72, 0.7, 0.68), minf(k * 3.0, 1.0))
+				if _frame % 12 == 0 and delta > 0.0:
+					field.air.smoke(x.origin + Vector3(0, 3, 0), 2.0)
+				act = 0.0 if k < 0.85 else LEAVE + minf((k - 0.85) * 6.5, 0.98)
+			_:         # "leave", "calm"
+				act = LEAVE + minf(k, 0.98)
+		var beat := fposmod(float(d["beat"]) + (float(d["t"]) if how == "flee" else 0.0), 1.0)
+		_batch(d["key"]).add(x, tone, Color(beat, act, 0.0, d["seed"] + (10.0 if how == "wreck" else 0.0)))
+		if d["who"] != "" and how != "wreck":   # a wreck has nobody on deck: they jumped
+			_batch(d["who"]).add(x * Transform3D(Basis.from_scale(Vector3.ONE * float(d["big"])), d["at"]), tone, Color(0.0, act, 0.0, d["seed"]))
 
 
 # ---------------------------------------------------------------- shots and drops
@@ -726,10 +869,12 @@ func _draw_shots() -> void:
 	for p in run.projs:
 		if not is_instance_valid(p):
 			continue
-		var at := Coords.to3(p.position, level + FLY)
+		var at := Coords.to3(p.position, foot(p.position) + FLY)
 		var yaw := Coords.yaw(p.vel.angle())
 		var ours: bool = p.team == 0
-		var key := ("projectile/1" if ours and p.length > 44.0 and p.length < 60.0 and run.weapon == "giao" else "projectile/0") if ours else "projectile/2"
+		var key := ("projectile/1" if ours and p.length > 44.0 and p.length < 60.0 and run.weapon == "giao" else "projectile/0") if ours else str((scene["shot"] as Dictionary).get("enemy", "projectile/2"))
+		if "style" in p and SHOTS.has(p.style):
+			key = SHOTS[p.style]
 		var s := clampf(p.length / (52.0 if key == "projectile/1" else 34.0), 0.8, 2.0)
 		var tone := Color(1.0, 0.72, 0.4) if p.fire else (Color.WHITE if not ours or s < 1.2 else Color(1.0, 0.85, 0.35))
 		_batch(key).add(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * s), at), tone, Color(0, 0, 0, 0))
@@ -764,5 +909,5 @@ func _draw_drops() -> void:
 
 func _drop(key: String, p: Vector2, t: float, s: float) -> void:
 	var ph := p.x * 0.05
-	_batch(key).add(Transform3D(Basis(Vector3.UP, t * 1.2 + ph).scaled(Vector3.ONE * s * 1.15), Coords.to3(p, level + 0.5 + 0.25 * sin(t * 3.0 + ph))))
+	_batch(key).add(Transform3D(Basis(Vector3.UP, t * 1.2 + ph).scaled(Vector3.ONE * s * 1.15), Coords.to3(p, foot(p) + 0.5 + 0.25 * sin(t * 3.0 + ph))))
 	_flat(p, 2.0, 2.0, 0.0, Color(UI.GOLD_LIGHT, 0.75), 1.0, 0.88)

@@ -64,7 +64,14 @@ func step(middle: Vector2, y: float) -> void:
 	_turn = not _turn
 	if _turn and busy and run.enemies.size() > 20:   # a crowd: every other frame; the sheet stays where it was painted
 		return
+	var extras = get_parent().extras
+	var own: bool = extras.wants_marks()
 	var now := _wanted()
+	if own and not now:   # marks of a rule connector alone: they stay as painted until it says they changed or we moved on
+		var at := (middle - AREA * 0.5 - Vector2(0.0, NORTH)).round()
+		if visible and not extras.changed() and at.distance_to(_corner) < 48.0:
+			return
+		now = true
 	if now or busy:   # once more after the last mark, to leave it empty
 		_corner = (middle - AREA * 0.5 - Vector2(0.0, NORTH)).round()
 		pen.position = -_corner * _scale
@@ -77,7 +84,8 @@ func step(middle: Vector2, y: float) -> void:
 
 
 func _wanted() -> bool:
-	if run.dash_cd_t > 0.0 or run.swing_t > 0.0 or run.line_rule or run._mark_midstream() or run.tut >= 0:
+	var painted: bool = get_parent().extras.rule_painted()
+	if run.dash_cd_t > 0.0 or run.swing_t > 0.0 or (run.line_rule and not painted) or run._mark_midstream() or run.tut >= 0:
 		return true
 	if (run.zero_in != null and run.zero_in.wind_t > 0.0) or (run.coach != null and run.coach.overlay_active()):
 		return true
@@ -91,7 +99,7 @@ func _wanted() -> bool:
 		if is_instance_valid(e) and (e.charge_t > 0.7 or e.has_marks()):
 			return true
 	for m in run._modules():
-		if m == null or m == run.coach or m == run.boons:
+		if m == null or m == run.coach or m == run.boons or (painted and m == run.rule):
 			continue
 		if m.has_method("draw_spot") and (not "folk" in m or not m.folk.is_empty()):
 			return true
@@ -101,12 +109,15 @@ func _wanted() -> bool:
 
 
 func _paint() -> void:
-	run._hook("draw_world", [pen])
-	if run.line_rule:
+	var extras = get_parent().extras
+	var painted: bool = extras.rule_painted()   # its connector draws the rule: none of the 2D pictures of it
+	_all("draw_world", painted)
+	extras.marks(pen)
+	if run.line_rule and not painted:
 		pen.draw_line(Vector2(-240, run.LINE_Y), Vector2(run.WW + 240.0, run.LINE_Y), Color(1, 1, 1, 0.4) if run.line_hp > 3 else Color(0.85, 0.15, 0.1, 0.8), 4.0)
 	if run._mark_midstream():
 		run._draw_midstream(pen)
-	run._hook("draw_spot", [pen])
+	_all("draw_spot", painted)
 	if run.zero_in != null:
 		run.zero_in.draw_ground(pen)
 	if run.elites != null:
@@ -131,7 +142,18 @@ func _paint() -> void:
 		run._draw_hero_marks(pen)
 		if run.tut >= 0 and not run.hud_touchy:
 			run._draw_practice(pen)
-		run._hook("draw_near", [pen])
+		_all("draw_near", painted)
 	for m in run._modules():
+		if m == run.bossctl and m != null and m._cap_t > 0.0:   # the word stands upright (extras.gd)
+			DrawKit.inked_ring(pen, m._cap_pos, 84.0, UI.GOLD)
+			continue
+		if painted and m == run.rule:
+			continue
 		if m != null and m.has_method("draw_overlay") and (not m.has_method("overlay_active") or m.overlay_active()):
 			m.draw_overlay(pen)
+
+
+func _all(hook: String, without_rule: bool) -> void:
+	for m in run._modules():
+		if m != null and m.has_method(hook) and not (without_rule and m == run.rule):
+			m.call(hook, pen)

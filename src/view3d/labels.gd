@@ -32,7 +32,9 @@ func step() -> void:
 func _wanted() -> bool:
 	if run.hitfx.active() or run.combo >= 3 or run._paper_f > 0 or run.entry_mark_t > 0.0 or not run.scrolls.is_empty() or run.coop != null:
 		return true
-	if run.hero_ally != null and run.hero_ally.unit != null:
+	if run.hero_ally != null and run.hero_ally.unit != null or run.target != null or view.extras.link != null:
+		return true
+	if run.terrain != null and is_instance_valid(run.player) and run.terrain.cover(run.player.position) > 0.05:
 		return true
 	return not run.enemies.is_empty() or (run.events != null and str(run.events.state) == "on")
 
@@ -47,12 +49,13 @@ func _paint() -> void:
 		_at(Vector2(clampf(p.x, 170.0, screen.size.x - 170.0), clampf(p.y, 190.0, screen.size.y - 90.0)))
 		run.events._draw_label(pen, Vector2.ZERO)
 	if run.hero_ally != null and is_instance_valid(run.hero_ally.unit):
-		_at(view.to_screen(run.hero_ally.unit.position, 3.0) - run.hero_ally.unit.position)
+		_at(view.head(run.hero_ally.unit) - run.hero_ally.unit.position + Vector2(0, run.hero_ally.unit.tex_h * 0.5 - 4.0))
 		run.hero_ally.draw_tag(pen)
 	if run.coop != null and is_instance_valid(run.coop.unit):
-		_at(view.to_screen(run.coop.unit.position, 3.0) - run.coop.unit.position)
+		_at(view.head(run.coop.unit) - run.coop.unit.position + Vector2(0, run.coop.unit.tex_h * 0.5 - 4.0))
 		run.coop.draw_tag(pen)
 	_at(Vector2.ZERO)
+	view.extras.paint(pen, screen)
 	_arrows(screen)
 	_mark_hero()
 	if run.entry_mark_t > 0.0:
