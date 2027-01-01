@@ -94,6 +94,11 @@ static func _star(k: MeshKit, h: Hazard) -> void:
 	k.beam(Vector3.ZERO, Vector3(0, 8.3, 0), 0.24, 0.24, Vector3.BACK)
 	k.tone = Color("f2c81e")
 	k.box(Vector3(0.34, 0.34, 0.34), Vector3(0, 8.42, 0))
+	star_cloth(k)
+
+
+## The cloth of 5 alone, its upper corner at the pole at (0.1, 8.1, 0) (models/ba_dinh.gd pulls it up).
+static func star_cloth(k: MeshKit) -> void:
 	k.part(MeshKit.P_FLAG)
 	k.tone = Color("c8281e")
 	k.cloth(Vector3(0.1, 8.1, 0), Vector3(4.8, 0, 0), Vector3(0, -3.2, 0), 2, 1, Callable(), 0.55)

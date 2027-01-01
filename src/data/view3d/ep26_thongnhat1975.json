@@ -1,30 +1,37 @@
 {
- "note": "docs/research/3d-can-hien-dai.md",
+ "note": "docs/research/3d-can-hien-dai.md: joining the two banks; red earth, three cut roads, a wooden bridge; people with baskets and sacks; no tank, no soldier, no flag of a side, nobody wins over anybody",
  "button": false,
  "cast": {
   "light": "slide/1",
   "archer": "slide/2",
   "heavy": "slide/3",
-  "boss": "slide/0",
+  "boss": {"m": "slide/0", "size": 0.82},
   "hero": "hero_young",
   "ally:volunteer": "people_new/6",
   "ally:villager": "people_new/0",
   "ally:sandbag": "people_new/7",
-  "target": "bridge/1",
+  "target": {"m": "bridge/1", "worn": ["bridge/1", "bridge/2", "bridge/3"]},
   "folk": "people_new/0"
  },
  "as": {"light": "cloud", "archer": "cloud", "heavy": "cloud", "boss": "cloud"},
  "end": "calm",
- "ground": {"grass": "#7f9a48", "grass2": "#64863e", "earth": "#b8562f", "road": "#c08a58", "day": "#fff2da", "mist": "#e6e4d0"},
- "water": {"tone": "#4f8f9a", "deep": "#3a707a"},
+ "ground": {"grass": "#98b052", "grass2": "#7f9c46", "earth": "#c65f33", "road": "#dd8f5e", "day": "#cfd2cc", "mist": "#dfe2d2"},
+ "water": {"tone": "#4f9aa0", "deep": "#3a7a84"},
  "features": {"hut": "hut/0", "palisade": "wall/6"},
+ "patches": [
+  {"kind": "trodden", "at": [0.55, 0.15], "r": [17, 12]},
+  {"kind": "trodden", "at": [0.62, 0.5], "r": [17, 12]},
+  {"kind": "trodden", "at": [0.5, 0.88], "r": [17, 11]},
+  {"kind": "trodden", "at": [0.26, 0.41], "r": [13, 12]}
+ ],
  "props": [
-  {"m": "hill/1", "at": [0.16, -0.16], "s": 1.9, "turn": 20, "haze": 0.4},
-  {"m": "hill/0", "at": [0.52, -0.2], "s": 2.2, "turn": 70, "haze": 0.5},
-  {"m": "hill/1", "at": [0.88, -0.17], "s": 2.0, "turn": 200, "haze": 0.45, "extra": true},
-  {"m": "hut/0", "at": [0.2, -0.06], "turn": 10},
-  {"m": "hut/0", "at": [0.27, -0.075], "turn": -12},
-  {"m": "hut/0", "at": [0.34, -0.06], "turn": 6, "extra": true}
+  {"m": "hill/1", "at": [0.16, -0.18], "s": 1.9, "turn": 20, "haze": 0.3},
+  {"m": "tree/0", "at": [0.3, -0.05]},
+  {"m": "hill/0", "at": [0.52, -0.22], "s": 2.2, "turn": 70, "haze": 0.42},
+  {"m": "hill/1", "at": [0.88, -0.19], "s": 2.0, "turn": 200, "haze": 0.34, "extra": true},
+  {"m": "hut/0", "at": [0.1, -0.07], "turn": 10},
+  {"m": "hut/0", "at": [0.45, -0.08], "turn": -12},
+  {"m": "hut/0", "at": [0.64, -0.07], "turn": 6, "extra": true}
  ],
  "shot": {"enemy": "projectile/3"}
 }

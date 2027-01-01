@@ -1,6 +1,7 @@
 {
- "note": "docs/research/3d-can-hien-dai.md",
+ "note": "docs/research/3d-can-hien-dai.md: a night class round an oil lamp, a cold squall; thatch, bamboo, areca; no electric light, no soldier, no portrait",
  "button": false,
+ "rule": "lop_dem",
  "cast": {
   "light": "gust/0",
   "archer": "gust/1",
@@ -14,15 +15,20 @@
  },
  "as": {"light": "cloud", "archer": "cloud", "heavy": "cloud", "boss": "cloud"},
  "end": "calm",
- "ground": {"grass": "#4f5f48", "grass2": "#435240", "earth": "#4a4038", "road": "#5a4c40", "day": "#9aa6c0", "mist": "#2a3144"},
+ "ground": {"grass": "#84955c", "grass2": "#6f8350", "earth": "#a98a62", "road": "#b8986c", "day": "#909dcb", "mist": "#262f4a"},
  "features": {"hut": "hut/0", "palisade": "wall/6"},
+ "border": {"north": ["tree/0", "tree/1"], "south": ["reeds/1"], "every": 56},
+ "patches": [{"kind": "trodden", "at": [0.11, 0.5], "r": [15, 12]}],
  "props": [
-  {"m": "hut/0", "at": [0.2, -0.06], "turn": 10},
-  {"m": "hut/0", "at": [0.27, -0.075], "turn": -12},
-  {"m": "hut/0", "at": [0.34, -0.06], "turn": 6, "extra": true},
+  {"m": "hut/0", "at": [0.06, -0.09], "turn": 8, "s": 1.15},
+  {"m": "hut/0", "at": [0.16, -0.1], "turn": -10},
+  {"m": "hut/0", "at": [0.3, -0.08], "turn": 6, "extra": true},
+  {"m": "tree/0", "at": [0.11, -0.05]},
+  {"m": "tree/0", "at": [0.215, -0.045], "s": 1.12},
   {"m": "tree/2", "at": [0.5, -0.06]},
-  {"m": "tree/2", "at": [0.7, -0.06]}
+  {"m": "hut/0", "at": [0.62, -0.1], "turn": -8},
+  {"m": "tree/2", "at": [0.72, -0.06]}
  ],
- "fx": {"wind": 0.6, "dark": 0.6},
- "shot": {"enemy": "projectile/3"}
+ "fx": {"wind": 0.7},
+ "shot": {"enemy": "projectile/7"}
 }

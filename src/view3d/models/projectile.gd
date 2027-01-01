@@ -5,7 +5,8 @@ extends RefCounted
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const SIZE := Vector3(0.7, 0.5, 4.0)
 const TRIS := 80
-const VARIANTS := 7   # 0 = arrow (ours), 1 = javelin (ours), 2 = enemy bolt, 3 = stone, 4 = bullet, 5 = sack of earth, 6 = a spark of light
+const VARIANTS := 9   # 0 = arrow (ours), 1 = javelin (ours), 2 = enemy bolt, 3 = stone, 4 = bullet, 5 = sack of earth, 6 = a spark of light,
+# 7 = a cold gust with its drops (storms), 8 = what the pests spit
 
 const PALE := Color("f3f0e2")
 const RED := Color("d23c22")
@@ -61,6 +62,16 @@ static func build(k: MeshKit, variant := 0) -> void:
 				k.solid(PackedVector3Array([b * Vector3(0, 0, -0.95), b * Vector3(0.24, 0, -0.24), b * Vector3(0.95, 0, 0), b * Vector3(0.24, 0, 0.24), b * Vector3(0, 0, 0.95), b * Vector3(-0.24, 0, 0.24), b * Vector3(-0.95, 0, 0), b * Vector3(-0.24, 0, -0.24), Vector3(0, 0.3, 0), Vector3(0, -0.3, 0)]), _star())
 			k.tone = Color("fff6d0")
 			k.ball(0.34, Vector3(0, 0.12, 0), 6, 4)
+		7:   # one fat drop, white before and blue behind, and a small one after it
+			k.tone = Color("5f9fc4")
+			k.lathe(PackedVector2Array([Vector2(0.14, -0.95), Vector2(0.44, -0.55), Vector2(0.4, -0.1), Vector2(0.03, 1.3)]), 6, Vector3.ZERO, Basis(Vector3.RIGHT, PI * 0.5))
+			k.tone = Color("e8f4f4")
+			k.lathe(PackedVector2Array([Vector2(0.1, -0.35), Vector2(0.24, 0.0), Vector2(0.03, 0.5)]), 5, Vector3(0.1, 0.34, 0.0), Basis(Vector3.RIGHT, PI * 0.5))
+		8:   # a green gob with a dark seed in it
+			k.tone = Color("8fae3a")
+			k.ball(0.5, Vector3.ZERO, 6, 4, 0.85)
+			k.tone = Color("5a7a2a")
+			k.lathe(PackedVector2Array([Vector2(0.3, 0.2), Vector2(0.03, 1.2)]), 5, Vector3.ZERO, Basis(Vector3.RIGHT, PI * 0.5))
 
 
 static func _sack(z: float, w: float, h: float) -> PackedVector3Array:

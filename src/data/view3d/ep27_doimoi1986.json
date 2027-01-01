@@ -1,6 +1,7 @@
 {
- "note": "docs/research/3d-can-hien-dai.md",
+ "note": "docs/research/3d-can-hien-dai.md: a river market on stilts in the delta of the Cuu Long in a typhoon; sampans, nipa and coconut; no brand, no sign, no modern bridge or ship",
  "button": false,
+ "rule": "cho_noi",
  "cast": {
   "light": "gust/3",
   "archer": "gust/1",
@@ -9,20 +10,25 @@
   "hero": {"m": "hero_young", "boat": "sampan/1"},
   "ally:village_boat": {"m": "people_new/0", "boat": "sampan/1"},
   "ally:rescue_boat": "sampan/3",
-  "target": "hut/6",
+  "target": {"m": "market_stilt/0", "turn": 0, "worn": ["market_stilt/0", "market_stilt/1"]},
   "folk": "people_new/0"
  },
  "as": {"light": "cloud", "archer": "cloud", "heavy": "cloud", "boss": "cloud"},
  "end": "calm",
- "ground": {"grass": "#6f8f48", "grass2": "#587a40", "earth": "#8f7850", "day": "#dfe6ea", "mist": "#9fb4bf"},
- "water": {"tone": "#9a8a66", "deep": "#5f8078", "sea": "none"},
+ "ground": {"grass": "#6f9048", "grass2": "#557c40", "earth": "#97805a", "day": "#e4eaec", "mist": "#a9bcc4"},
+ "border": {"north": ["tree/6", "tree/1", "tree/6"], "south": ["reeds/1"], "every": 60},
+ "water": {"tone": "#a89870", "deep": "#648a80", "sea": "none"},
  "props": [
-  {"m": "tree/6", "at": [0.1, -0.03]},
-  {"m": "tree/6", "at": [0.3, -0.04], "s": 1.1},
-  {"m": "hut/6", "at": [0.45, -0.05]},
-  {"m": "hut/6", "at": [0.55, -0.05], "turn": 10},
-  {"m": "tree/6", "at": [0.75, -0.03], "s": 1.1}
+  {"m": "tree/6", "at": [0.05, -0.03]},
+  {"m": "hut/6", "at": [0.14, -0.045], "turn": 8},
+  {"m": "hut/6", "at": [0.24, -0.05], "turn": -6},
+  {"m": "tree/6", "at": [0.3, -0.04], "s": 1.15},
+  {"m": "hut/6", "at": [0.47, -0.05]},
+  {"m": "sampan/2", "at": [0.52, -0.012], "turn": 80, "s": 1.2},
+  {"m": "hut/6", "at": [0.58, -0.05], "turn": 10},
+  {"m": "tree/6", "at": [0.7, -0.03], "s": 1.1},
+  {"m": "hut/6", "at": [0.82, -0.05], "turn": -8, "extra": true}
  ],
- "fx": {"rain": 0.5, "wind": 0.6},
- "shot": {"enemy": "projectile/3"}
+ "fx": {"rain": 0.6, "wind": 0.7},
+ "shot": {"enemy": "projectile/7"}
 }

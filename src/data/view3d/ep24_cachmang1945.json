@@ -1,5 +1,5 @@
 {
- "note": "docs/research/3d-can-hien-dai.md",
+ "note": "docs/research/3d-can-hien-dai.md: August and September 1945 in clear autumn light; the flag with the fat star of before 1955; the platform of Ba Dinh stays empty; no leader, no soldier, no later building",
  "button": false,
  "cast": {
   "light": "gust/0",
@@ -9,20 +9,25 @@
   "hero": "hero_young",
   "ally:villager": "people_new/0",
   "ally:lantern": "people_new/2",
-  "target": "hall/0",
+  "target": "ba_dinh/1",
   "folk": "people_new/0"
  },
  "as": {"light": "cloud", "archer": "cloud", "heavy": "cloud", "boss": "cloud"},
  "end": "calm",
- "ground": {"grass": "#86a648", "grass2": "#6a903e", "earth": "#c9a062", "road": "#d2aa6c", "day": "#fff6de", "mist": "#e6d2a5"},
+ "ground": {"grass": "#94b04a", "grass2": "#789a40", "earth": "#d3a968", "road": "#dfb97c", "day": "#fff3d2", "mist": "#f0dcae"},
  "features": {"hut": "hut/0", "tree": "tree/3", "palisade": "wall/6"},
- "props": [
-  {"m": "hut/0", "at": [0.2, -0.06], "turn": 10},
-  {"m": "hut/0", "at": [0.27, -0.075], "turn": -12},
-  {"m": "hut/0", "at": [0.34, -0.06], "turn": 6, "extra": true},
-  {"m": "tree/1", "at": [0.5, -0.06]},
-  {"m": "tree/2", "at": [0.7, -0.06]}
+ "patches": [
+  {"kind": "trodden", "at": [0.88, 0.5], "r": [26, 19]}
  ],
- "fx": {"wind": 0.4},
- "shot": {"enemy": "projectile/3"}
+ "props": [
+  {"m": "hut/0", "at": [0.09, -0.08], "turn": 10},
+  {"m": "tree/0", "at": [0.14, -0.05]},
+  {"m": "hall/0", "at": [0.3, -0.12], "turn": 0},
+  {"m": "tree/0", "at": [0.245, -0.045], "s": 1.1},
+  {"m": "hut/0", "at": [0.47, -0.08], "turn": -12},
+  {"m": "tree/2", "at": [0.55, -0.06]},
+  {"m": "hut/0", "at": [0.62, -0.09], "turn": 6, "extra": true}
+ ],
+ "fx": {"wind": 0.5},
+ "shot": {"enemy": "projectile/7"}
 }
