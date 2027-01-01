@@ -57,7 +57,8 @@ func cast() -> Array[String]:
 	if run.army != null or run.events != null:
 		out.append("flag/0")
 	if run.side != null and str(run.side.kind) == "rescue" or run.events != null:
-		out.append(folk_key)
+		for i in 2:
+			out.append("%s/%d" % [folk_key.get_slice("/", 0), i])
 		if not run.land:
 			out.append("cart/1")
 	if run.events != null and run.land:

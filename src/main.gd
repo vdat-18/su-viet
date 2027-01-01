@@ -248,9 +248,9 @@ func _ready() -> void:
 	# a brand-new visitor (no progress, never saw it) is asked once how they want to play
 	if not forced and not (Save.d["seen"] as Array).has("first_run") and (Save.get_v("done") as Dictionary).is_empty() and int(Save.get_v("runs", 0)) == 0:
 		start = "first_run"
-	if not forced and wants_3d(_query("3d")):   # play/?3d=1 on any host: straight into the 3D trial battle
+	if not forced and wants_3d(_query("3d")):   # play/?3d=1 on any host: straight into a 3D battle, &ep=ep08 picks one
 		start = "run"
-		_start_args = {"episode": "ep11_bachdang938", "view": "3d"}
+		_start_args = {"episode": battle_3d(_query("ep")), "view": "3d"}
 	get_window().size_changed.connect(func(): UI.fit_canvas(get_window(), not UI._wide_ok))
 	add_child(Playtime.new())
 	if Telex.wanted():
@@ -330,6 +330,14 @@ func _query(key: String) -> String:
 ## Pure: does ?3d=... ask for the 3D trial?
 static func wants_3d(value: String) -> bool:
 	return value in ["1", "true", "yes"]
+
+
+## The battle that play/?3d=1&ep=... names, by its whole id or the part before the "_"; anything else is the first 3D battle.
+static func battle_3d(name: String) -> String:
+	for ep: Dictionary in Data.episodes:
+		if name != "" and name in [str(ep["id"]), str(ep["id"]).get_slice("_", 0)]:
+			return str(ep["id"])
+	return "ep11_bachdang938"
 
 
 func _args_from_cmdline() -> Dictionary:
