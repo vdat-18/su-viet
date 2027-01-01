@@ -25,6 +25,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 	k.beam(Vector3(0.03, 0.86, -0.32), Vector3(0.1, 0.46, -0.37), 0.13, 0.04, Vector3.BACK)
 	k.tone = GREEN   # the cape goes over both shoulders
 	k.lathe(PackedVector2Array([Vector2(0.37, 1.34), Vector2(0.17, 1.55)]), 7, Vector3(0, 0, 0.03), Own.wide())
+	_hem(k)
 	# a big head: everything on it grows about the neck
 	var was := k.xf
 	k.xf = was * Transform3D(Basis.from_scale(Vector3.ONE * 1.14), Vector3(0, -0.2, 0))
@@ -44,3 +45,17 @@ static func build(k: MeshKit, variant := 0) -> void:
 	Figure.ribbon(k, PackedVector3Array([Vector3(0.0, 1.86, 0.3), Vector3(0.05, 1.6, 0.9)]), 0.1, 0.24)
 	k.xf = was
 	k.part(MeshKit.P_BODY)
+
+
+## A golden border along the hem of the cape (its folds are those of Figure.cape), so that the green does not sink into the grass.
+static func _hem(k: MeshKit) -> void:
+	k.part(MeshKit.P_CAPE, Vector3(0, 1.42, 0.2))
+	k.line = 0.0
+	k.tone = GOLD
+	var ribs := []
+	for i in 5:
+		var u := (i - 2) / 2.0
+		var p := Vector3(0.53 * u, 0.41, 0.52 + 0.096 * (1.0 - u * u) + (0.07 if i % 2 == 0 else -0.07))
+		ribs.append(PackedVector3Array([p, p + Vector3(-0.02 * u, 0.13, -0.035), p + Vector3(0, 0.05, -0.1)]))
+	k.loft(ribs)
+	k.line = 1.0
