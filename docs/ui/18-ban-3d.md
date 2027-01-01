@@ -164,7 +164,8 @@ Canh bằng `tests/view3d_field_tests.gd`: thứ gì chặn đường mà không
 |---|---|
 | `view3d.gd` | máy quay, mỗi khung đọc `run` rồi ghi từng đơn vị vào lô của nó; thuyền chìm; chuột trỏ vào đâu (`aim_at`) |
 | `coords.gd` | phép đổi toạ độ, hàm tĩnh |
-| `batch.gd` | một `MultiMesh` = một lệnh vẽ: `begin()`, `add(xform, màu, custom)`, `flush()` |
+| `batch.gd` | một `MultiMesh` = một lệnh vẽ: `begin()`, `add(xform, màu, custom)` (hoặc `stand`, `lay` cho vật đứng thẳng và tấm nằm), `flush()`; lô không đổi thì không gửi lại. Vật đứng yên: `settle()` một lần, ngoài khung hình thì không vẽ |
+| `pace.gd` | máy chậm thì bớt dần: khử răng cưa, rồi độ phân giải 3D; xem "Máy chậm" |
 | `mesh_kit.gd` | dựng lưới low-poly bằng mã, tự thêm nét mực |
 | `figure_kit.gd` | một người: `person(k, look)`, `held(k, "spear")` |
 | `troop_kit.gd` | tay chân, đầu, vũ khí của lính thường hai phe (rẻ hơn `figure_kit`, cùng khớp) |
@@ -231,6 +232,12 @@ Chrome chạy ngầm, 1280x720, máy người dựng (nóng máy thì số xấu
 Đo lúc nhiều Chrome khác cùng chạy thì có lần tụt còn 22–35 khung/giây; đo xen kẽ 2D và 3D trong cùng một Chrome mới so được.
 
 Chưa đo trên điện thoại thật.
+
+**Cảnh vật chia mảnh.** `view3d._plant` cắt mỗi loại cây, nhà, tường thành mảnh (trên 5.000 tam giác và rộng trên 36 m thì cắt đôi), mỗi mảnh một `Batch` có khung bao thật nên máy bỏ qua mảnh ngoài hình. Đơn vị ngoài hình cũng dừng ở dòng đầu của `_draw_unit`.
+
+**Luật chơi là phần tốn nhất**, không phải hình: với 45 địch `_update_enemies`, tìm đường và tầm nhìn chiếm quá nửa mã mỗi khung, 2D cũng vậy. `terrain.gd` nhớ từng ô 16 px là trống, kín hay phải hỏi kỹ (`_fine`, `_room`); `run._separate` chỉ xét cặp đứng gần. Kết quả phải **y hệt** bản chậm: `tests/battle_perf_tests.gd` so từng cái với vòng lặp gốc. Mỗi lần đọc hay ghi `position` là một lần gọi vào engine: đọc một lần vào biến.
+
+**Máy chậm** (`pace.gd`). Đo mỗi 2 giây, dài quá 20 ms một khung thì: nếu mã chiếm trên 60 % khung thì chỉ bớt giọt nước và mưa; nếu không thì tắt khử răng cưa, trận sau vẽ 3D ở 85 %, 72 %, 60 % độ phân giải. HUD, chữ giữ nguyên. Thẻ "Game hơi giật?" chỉ hiện khi đã hết cách. Đừng đổi `scaling_3d_scale` từ 1 xuống dưới 1 giữa trận: engine phải dịch một bộ shader khác, đứng hình 2–4 giây. Xem thử: `--stage=crowd:45:pace`.
 
 **Mã 3D là gói riêng.** `tools/split_art.py` lấy `src/view3d/` (trừ `scenes.gd`, Dòng thời gian cần nó) ra khỏi `index.pck` của bản web thành `art_view3d.<mã>.pck`. `ArtPack.fetch_view3d()` tải gói ấy khi thẻ có nút 3D mở ra, hoặc sau màn che khi vào trận 3D; quá 45 giây hay mất mạng thì vào đúng trận đó ở 2D. Vì vậy mã ngoài `src/view3d` **không được `preload`** tệp nào trong đó, trừ `scenes.gd`. Bản Windows, Android và `shot3d.sh` vẫn có sẵn mọi thứ trong một gói.
 
