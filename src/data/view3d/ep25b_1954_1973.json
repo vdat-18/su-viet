@@ -1,6 +1,6 @@
 {
  "note": "docs/research/3d-can-hien-dai.md",
- "button": false,
+ "button": true,
  "cast": {
   "light": "slide/1",
   "archer": "gust/1",
