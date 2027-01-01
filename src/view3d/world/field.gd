@@ -434,11 +434,21 @@ func _wood() -> void:
 	for t: Dictionary in terrain.trees:
 		i += 1
 		var p: Vector2 = t["p"]
+		if _cleared(p):
+			continue
 		var odd := fposmod(p.x * 0.137 + p.y * 0.271, 1.0)
 		var s := float(t["r"]) * M * 2.1 / wide * k
 		var tone := lerpf(0.86, 1.06, odd)
 		_put(what, p, Vector3(s, s * lerpf(0.85, 1.12, fposmod(odd * 7.0, 1.0)), s), odd * TAU * 3.0, Color(tone, tone, tone * lerpf(0.9, 1.05, odd)), 0.0, i % 3 == 0, THIN)
 	counts["forest"] = i
+
+
+## scene.clear: [[x, y, metres], ...]: no tree of a wood is drawn there, where a rule has its own house (ep21b).
+func _cleared(p: Vector2) -> bool:
+	for c: Array in scene.get("clear", []):
+		if p.distance_to(_at(c)) * M < float(c[2]):
+			return true
+	return false
 
 
 func _reeds() -> void:
