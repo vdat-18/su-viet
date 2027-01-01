@@ -967,7 +967,7 @@ func unit_left(e: Unit, killed: bool) -> void:
 		"chief": e.is_boss, "cracks": 0,
 		"life": {"fall": 1.1, "wreck": SINK if not e.is_boss else 3.4, "leave": 1.6, "yield": 3.4, "caught": 4.5, "flee": 4.0, "calm": 2.6, "silent": 6.0}[how],
 		"who": a.who, "at": a.at, "big": CHIEF_SIZE if a.afloat else 1.0, "afloat": a.afloat, "side": 1.0 if a.seed > 0.5 else -1.0, "beat": a.beat, "seed": a.seed,
-		"through": SEE_THROUGH if e.is_boss and not a.afloat else 0.0, "shrink": 0.3 if a.spec["as"] == "cloud" else 0.0}
+		"through": SEE_THROUGH if e.is_boss else 0.0, "shrink": 0.3 if a.spec["as"] == "cloud" else 0.0}
 	if a.spec["as"] == "fort":
 		d["x"] = Transform3D(Basis(Vector3.UP, PI).scaled(Vector3.ONE * a.size), d["x"].origin)
 	fallen.append(d)

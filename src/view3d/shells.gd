@@ -9,6 +9,7 @@ const Coords := preload("res://src/view3d/coords.gd")
 const SHELL := "projectile/3"
 const DOWN := 0.5        # seconds one sees it come
 
+const HOT := Color("ff4a30")   # the red of the HUD comes out as dark wine on the ground
 var _done := {}          # places that have had their burst
 
 
@@ -35,7 +36,7 @@ func step(v, r, size := 1.5, wet := false) -> void:
 
 
 func marks(c: CanvasItem, r, radius: float, warn: float) -> void:
-	var red: Color = Pal.pick("bad", UI.RED)
+	var red: Color = Pal.pick("bad", HOT)
 	for s: Dictionary in r.shells:
 		var p: Vector2 = s["p"]
 		var k := clampf(1.0 - float(s["t"]) / warn, 0.0, 1.0)
@@ -43,6 +44,7 @@ func marks(c: CanvasItem, r, radius: float, warn: float) -> void:
 		DrawKit.disc(c, p, radius * k, Color(red, 0.34))
 		DrawKit.circle_line(c, p, radius, Color(UI.INK, 0.6), 9.0, 40)
 		DrawKit.circle_line(c, p, radius, red, 5.0, 40)
+		DrawKit.circle_line(c, p, radius - 4.5, Color(UI.PAPER_LIGHT, 0.75), 1.8, 40)   # pale inside: on dark water too
 		for d: Vector2 in [Vector2(13, 13), Vector2(13, -13)]:   # a cross as well: not by colour alone
 			DrawKit.line(c, p - d, p + d, red, 5.0)
 	for b: Dictionary in r.booms:
