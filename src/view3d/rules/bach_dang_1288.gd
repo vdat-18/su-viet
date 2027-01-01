@@ -57,7 +57,7 @@ func _grass(v, run, delta: float) -> void:
 		var p: Vector2 = s.position
 		for i in 2:
 			var at := p + Vector2(9.0 * t + 12.0 * i, 9.0 * sin(t * 0.6 + p.x + i * 2.0) + 10.0 * i)
-			v.put("reeds/2", at, p.x + t * 0.25 + i, 0.5 * minf(1.0, (DRIFT - t) * 0.5), Color("d8cf7c"), Color(0, 0, 0, 0), -0.12)
+			v.put("reeds/2", at, p.x + t * 0.25 + i, 0.85 * minf(1.0, (DRIFT - t) * 0.5), Color("d8cf7c"), Color(0, 0, 0, 0), -0.12)
 
 
 ## On the north bank, `back` pixels from the water line of the mean tide.
