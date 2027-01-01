@@ -23,6 +23,7 @@ var size := Vector2(1280, 720)
 var mat: ShaderMaterial
 var home := true          # Bạch Đằng 938: its own river mouth, camp, village and hours
 var sea := 1.0            # the river opens to the east 1, to the west -1, nowhere 0
+var open_north := false   # scene.water.open = "north"
 var scene := {}
 var want_day := Color.WHITE   # the light to go to; a rule may change it at any time (night at Dạ Trạch), it blends slowly
 
@@ -34,6 +35,7 @@ func setup(run) -> void:
 		scene = v.scene
 	if not home:
 		sea = {"east": 1.0, "west": -1.0}.get(str(scene.get("water", {}).get("sea", "none")), 0.0)
+		open_north = str(scene.get("water", {}).get("open", "")) == "north"
 		want_day = light_of(str(scene.get("ground", {}).get("day", "#fffaf0")))
 		_day = want_day
 	tide = run.tide_mode
@@ -66,6 +68,8 @@ func set_level(y: float) -> void:
 
 ## The pixel row where the north / south bank is at y = 0. Same waves as the 2D banks (run._draw_banks).
 func north(x: float) -> float:
+	if open_north:       # no bank there: the sea goes on to the horizon (ep22)
+		return -1400.0
 	return (108.0 if tide else 82.0) - _mouth(x) + sin(x * 0.02 + 1.0) * 8.0 + sin(x * 0.05) * 4.0
 
 
@@ -227,7 +231,7 @@ func _banks(rng: RandomNumberGenerator) -> Array:
 	var far: Array = border.get("north", ["tree/0", "tree/2", "tree/0", "mangrove/2"])
 	var near: Array = border.get("south", ["mangrove/1", "mangrove/2"])
 	var every := float(border.get("every", 58.0))
-	for row in 3:
+	for row in 0 if open_north else 3:
 		var x := -420.0
 		while x < size.x + 420.0:
 			var key := str(far[rng.randi() % far.size()])

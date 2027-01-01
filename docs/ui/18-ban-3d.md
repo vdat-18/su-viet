@@ -53,6 +53,7 @@ Một trận = **một tệp JSON** (ai là ai, màu đất, vật trang trí) v
 | `ground`, `water` | thiếu màu nào thì lấy màu bản đồ 2D. `day` = màu nắng, `sea` = `none`/`east`/`west` |
 | `features` | đổi đá, tường, chòi, rừng của bản đồ: `{"rock": {"m": "rock/2", "scale": 1.2}, "hut": "none"}`. Chân luôn đúng chỗ luật chặn |
 | `border`, `mounds`, `fx` | cây quanh bản đồ `{"north": [...], "every": 52}`; gò `{"at", "r", "h"}` (m); `{"rain", "wind", "embers"}` 0..1 |
+| `view` | `{"north": 8}`: máy quay nhìn lên phía bắc thêm chừng ấy mét (tàu ngoài khơi, núi xa); tướng vẫn ở trong hình |
 | `props` | `m`, `at` (phần của bản đồ, ngoài 0..1 là ngoài vùng đi được), `s`, `tall`, `turn` (độ; 0 = nhìn về bắc), `y`, `haze`, `extra` (bỏ khi hiệu ứng nhẹ), `thin` (mờ khi che nhân vật). Vật cao, rộng đặt **ngoài** vùng đi được: trong vùng, người chơi tưởng nó chặn đường |
 
 ### Bộ nối của một luật
@@ -107,6 +108,7 @@ Vòng dưới đất luôn đúng bằng bán kính của luật (lấy hằng c
 | đường, suối, lầy, hào, cồn, nền rừng, nền lau | một lưới dẹt, màu từ `ground.road`, `water.tone`, `ground.earth`, `ground.mud` | – |
 | rìa bản đồ | lũy hay rào nếu 2D có, rồi cây ba lớp phía bắc, hai bên, cỏ thấp phía nam; chừa chỗ đường, suối và lối địch vào | `border`: `{"north": ["tree_light/1"], "south": ["reeds/0"], "every": 60}` hoặc `"none"` |
 
+- Trận ven biển: `water.open = "north"` bỏ bờ bắc, biển chạy tới chân trời (ep22).
 - Trận trên sông: `border.north` là bờ xa, `border.south` là bờ gần; `water.sea` là phía cửa sông mở ra; `water.still` 0..1 = nước đứng (đầm).
 - Cây, đá, tường đứng trước mặt người chơi tự thưa thành chấm. Vật trong `props` nằm trong vùng đi được cũng vậy.
 - Sương: trận có `run.fog` tự có vòng sương quanh người chơi, màu `ground.mist`.
