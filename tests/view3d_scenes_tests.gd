@@ -112,6 +112,7 @@ func test_connectors(errs: Array) -> void:
 	var rules := {}
 	for ep: Dictionary in data.episodes:
 		rules[str((ep.get("mode", {}) as Dictionary).get("rule", ""))] = true
+		rules[str(Scenes.of(str(ep["id"])).get("rule", ""))] = true
 	var takes := {"cast": 1, "still": 1, "step": 4, "marks": 2, "words": 1, "edges": 1, "key": 1}
 	var n := 0
 	for f: String in ResourceLoader.list_directory("res://src/view3d/rules"):

@@ -17,6 +17,7 @@ extends RefCounted
 const Coords := preload("res://src/view3d/coords.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
 const Pal := preload("res://src/core/palette.gd")
+const Scenes := preload("res://src/view3d/scenes.gd")
 const RULES := "res://src/view3d/rules/"
 const LEAVE := 9.0           # toon.gdshader: walks off and thins out
 const MODERN := 1858         # from here on other clothes
@@ -39,6 +40,9 @@ func setup(view) -> void:
 ## By mode.rule, not run.rule: "line" (1077) lives in run.gd itself. Short, endless and boss-only battles have no rule.
 static func connector(r):
 	var name := str(r.mode.get("rule", ""))
+	if name == "" and not r.land and r.tide_mode:   # no rule module: the scene file may name a connector for things of its own (ep17)
+		name = str(Scenes.of(str(r.ep.get("id", ""))).get("rule", ""))
+		return load(RULES + name + ".gd").new() if name != "" and ResourceLoader.exists(RULES + name + ".gd") else null
 	if name == "" or (r.rule == null and not (name == "line" and r.line_rule)):
 		return null
 	var path := RULES + name + ".gd"
@@ -91,6 +95,12 @@ func step(delta: float) -> void:
 	_event()
 	if run.secrets != null and is_instance_valid(run.secrets.glint) and run.secrets.glint.visible:
 		v.glint(run.secrets.spot)
+	if run.boons != null:   # fire on the water, on the ground and on those it caught
+		for p: Dictionary in run.boons.patches:
+			v.flame(p["p"], 0.75 * clampf(float(p["t"]) * 2.0, 0.2, 1.0))
+		for b: Dictionary in run.boons.burns.values():
+			if is_instance_valid(b["e"]):
+				v.flame(b["e"].position, 0.8, 0.7)
 	if _has("step"):
 		link.step(v, run, delta, v._calm)
 
@@ -283,6 +293,7 @@ func _word(pen: Node2D, screen: Rect2, w: Dictionary) -> void:
 	var at: Vector2 = v.to_screen(w["p"], float(w.get("up", 6.0)))
 	if not screen.grow(80.0).has_point(at):
 		return
+	at = run._clear_of_hud(at, Vector2.UP)   # a place at the top of the picture: its words slide out from under the plates
 	var big := 23 if run.hud_touchy else 19
 	var bar := float(w.get("bar", -1.0))
 	if bar >= 0.0:
