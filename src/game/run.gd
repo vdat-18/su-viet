@@ -3043,13 +3043,13 @@ func _update_enemies(delta: float) -> void:
 			e.stagger_t -= delta
 		if e.slam_cd > 0.0:
 			e.slam_cd -= delta
-		if e.wind_t > 0.0 and (held or routing or e.retreating or e.is_stuck()):
+		if e.wind_t > 0.0 and (held or routing or e.retreating or e.stuck_t > 0.0):
 			e.wind_t = 0.0  # interrupted
-		if e.lunge_t > 0.0 and (held or routing or e.retreating or e.is_stuck()):
+		if e.lunge_t > 0.0 and (held or routing or e.retreating or e.stuck_t > 0.0):
 			e.lunge_t = 0.0
 		if e.guard_t > 0.0:
 			e.guard_t -= delta
-		if e.is_stuck():
+		if e.stuck_t > 0.0:
 			e.stuck_t -= delta
 			if e.stuck_t <= 0.0:
 				e.immune_t = 5.0
@@ -3176,7 +3176,7 @@ func _update_enemies(delta: float) -> void:
 			elif (e.kind == "heavy" or (e.kind == "light" and e.foe != "shield")) and (e.wind_t > 0.0 or e.recover_t > 0.0):
 				desired = Vector2.ZERO  # planted while winding up and recovering
 				e.vel = Vector2.ZERO
-		if tide_mode and not land and phase == "ebb" and e.draft > 0.0 and tide < e.draft + 0.06 and not e.is_stuck() \
+		if tide_mode and not land and phase == "ebb" and e.draft > 0.0 and tide < e.draft + 0.06 and e.stuck_t <= 0.0 \
 				and not (e.is_boss and not bool(_boss_q("allow_retreat", true, [e]))):
 			if not e.retreating:
 				e.retreating = true
@@ -3184,13 +3184,13 @@ func _update_enemies(delta: float) -> void:
 					_float_text(e.position, Loc.t("retreat"), UI.INDIGO)
 		if e.kind == "heavy" and phase in ["rise", "high"] and _tide_wave() and e.position.x > player.position.x + CL.FLOOD_FROM:
 			desired *= CL.FLOOD   # the rising water carries the big ships in
-		if e.retreating and not e.is_stuck() and e.charge_t <= 0.0:
+		if e.retreating and e.stuck_t <= 0.0 and e.charge_t <= 0.0:
 			var snag := _stake_ahead(e) if _tide_wave() and e.immune_t <= 0.0 else null
 			desired = (e.position.direction_to(snag.position) if snag != null else Vector2.RIGHT) * e.speed * (CL.EBB_PULL if snag != null else 1.15)
-		if (owned and not e.is_stuck()) or e.lunge_t > 0.0:
+		if (owned and e.stuck_t <= 0.0) or e.lunge_t > 0.0:
 			e.vel = desired
 		elif e.charge_t <= 0.0 or e.charge_t >= 0.7:
-			e.vel = e.vel.lerp(desired, clampf(delta * 3.0, 0.0, 1.0)) if not e.is_stuck() else Vector2.ZERO
+			e.vel = e.vel.lerp(desired, clampf(delta * 3.0, 0.0, 1.0)) if e.stuck_t <= 0.0 else Vector2.ZERO
 		else:
 			e.vel = desired
 		var leaping: bool = e.is_boss and not owned and _boss_leap(e, delta, dist, desired)
@@ -3199,7 +3199,7 @@ func _update_enemies(delta: float) -> void:
 		elif few and not routing and _comes_out(e, delta):
 			leaping = true
 			e.vel = e.position.direction_to(player.position) * e.speed * 1.3 * float(dm["speed"])
-		var walking: bool = terrain != null and (owned or not e.is_boss) and not routing and not e.retreating and not e.is_stuck() and e.lunge_t <= 0.0 \
+		var walking: bool = terrain != null and (owned or not e.is_boss) and not routing and not e.retreating and e.stuck_t <= 0.0 and e.lunge_t <= 0.0 \
 				and desired.length_squared() > 400.0 and desired.dot(dir) > 0.0
 		var wading := _wade(e, delta, dist, walking)
 		if wading:
@@ -3218,7 +3218,7 @@ func _update_enemies(delta: float) -> void:
 			e.position += (e.vel * smul + e.knock) * delta
 		if terrain and not routing and not leaping and not wading:
 			e.position = terrain.push_out(e.position, e.radius * 0.8)
-		if not routing and not owned and not leaping and not wading and not e.is_stuck() and not e.retreating and dist > 120.0 and desired.length() > 20.0 and e.charge_t <= 0.0 and e.lunge_t <= 0.0:
+		if not routing and not owned and not leaping and not wading and e.stuck_t <= 0.0 and not e.retreating and dist > 120.0 and desired.length() > 20.0 and e.charge_t <= 0.0 and e.lunge_t <= 0.0:
 			# stuck detector: a soldier pushing straight into a rock slides nowhere. After ~1.5 s without
 			# progress it sidesteps (alternating side) for a moment, which gets it round the obstacle.
 			if e.nudge_t > 0.0:
@@ -3233,7 +3233,7 @@ func _update_enemies(delta: float) -> void:
 					e.nudge_t = 1.2
 					e.nudge_s = -e.nudge_s
 		if e.foe == "shield" and not routing and not e.retreating:
-			if not held and not e.is_stuck():  # faces its goal, turning slowly enough to be flanked
+			if not held and e.stuck_t <= 0.0:  # faces its goal, turning slowly enough to be flanked
 				e.heading = rotate_toward(e.heading, to.angle(), CL.SHIELD_TURN * delta)
 		elif e.vel.length() > 10.0:
 			e.heading = lerp_angle(e.heading, e.vel.angle(), clampf(delta * 5.0, 0.0, 1.0))
@@ -3267,36 +3267,85 @@ func _update_enemies(delta: float) -> void:
 				target.hp -= td
 				target.flash = 1.0
 				_float_text(target.position, "-%d" % int(td), UI.RED)
-	# separation (same pair order and results as before: squared distance first, sqrt only on overlap)
+	_separate()
+
+
+## Nobody stands in another: all pairs in their order, squared distance first, sqrt only on overlap. Only pairs that can
+## touch are looked at: those whose x is close, sorted by x; if somebody is pushed farther than the margin allows for, the
+## rest goes the long way. So the result is exactly that of the plain double loop (tests/battle_perf_tests.gd).
+func _separate() -> void:
 	var en := enemies.size()
 	_sep_p.resize(en)
 	_sep_r.resize(en)
+	_sep_x.resize(en)
+	var wide := 0.0
 	for i in en:
 		var u: Unit = enemies[i]
-		_sep_p[i] = u.position
+		var p := u.position
+		_sep_p[i] = p
 		_sep_r[i] = u.radius
-	for i in en:
-		var pa := _sep_p[i]
-		var ra := _sep_r[i]
-		for j in range(i + 1, en):
-			var minimum := (ra + _sep_r[j]) * 0.8
-			var dv := pa - _sep_p[j]
-			var d2 := dv.length_squared()
-			if d2 >= minimum * minimum:
-				continue
-			var d := sqrt(d2)
-			if d > 0.01:
-				var a: Unit = enemies[i]
-				var b: Unit = enemies[j]
-				var push := dv / d * (minimum - d) * 0.5
-				if not a.is_stuck():
-					pa += push
-					a.position = pa
-				if not b.is_stuck():
-					_sep_p[j] -= push
-					b.position = _sep_p[j]
+		wide = maxf(wide, u.radius)
+		_sep_x[i] = (int(clampf(p.x, -50000.0, 50000.0) + 50000.0) << 12) | i
+	_sep_x.sort()
+	var reach := ceili(wide * 1.6) + 2 * SEP_SLACK + 2
+	_sep_pairs.clear()
+	for a in en:
+		var xa := _sep_x[a]
+		var most := (((xa >> 12) + reach) << 12) | 4095
+		var ia := xa & 4095
+		var b := a + 1
+		while b < en and _sep_x[b] <= most:
+			var ib := _sep_x[b] & 4095
+			_sep_pairs.append((ia << 12) | ib if ia < ib else (ib << 12) | ia)
+			b += 1
+	_sep_pairs.sort()
+	_sep_m.resize(en)
+	_sep_m.fill(0.0)
+	for pair in _sep_pairs:
+		var i := pair >> 12
+		var j := pair & 4095
+		var minimum := (_sep_r[i] + _sep_r[j]) * 0.8
+		var dv := _sep_p[i] - _sep_p[j]
+		if dv.length_squared() >= minimum * minimum:
+			continue
+		var far := _push_apart(i, j)
+		_sep_m[i] += far
+		_sep_m[j] += far
+		if _sep_m[i] > SEP_SLACK or _sep_m[j] > SEP_SLACK:
+			for y in range(j + 1, en):
+				_push_apart(i, y)
+			for x in range(i + 1, en):
+				for y in range(x + 1, en):
+					_push_apart(x, y)
+			return
 
 
+## Returns how far each was moved.
+func _push_apart(i: int, j: int) -> float:
+	var minimum := (_sep_r[i] + _sep_r[j]) * 0.8
+	var dv := _sep_p[i] - _sep_p[j]
+	var d2 := dv.length_squared()
+	if d2 >= minimum * minimum:
+		return 0.0
+	var d := sqrt(d2)
+	if d <= 0.01:
+		return 0.0
+	var a: Unit = enemies[i]
+	var b: Unit = enemies[j]
+	var push := dv / d * (minimum - d) * 0.5
+	if a.stuck_t <= 0.0:
+		_sep_p[i] += push
+		a.position = _sep_p[i]
+	if b.stuck_t <= 0.0:
+		_sep_p[j] -= push
+		b.position = _sep_p[j]
+	return (minimum - d) * 0.5 + 0.01
+
+
+const SEP_SLACK := 24         # pixels somebody may be pushed in one go before the short list of pairs is given up
+var _sep_x := PackedInt64Array()
+var _sep_pairs := PackedInt64Array()
+var _sep_m := PackedFloat32Array()
 var _sep_p := PackedVector2Array()   # places and sizes for the separation above (pairs: too many to ask every unit)
 var _sep_r := PackedFloat64Array()
 
@@ -3502,10 +3551,11 @@ func _update_projs(delta: float) -> void:
 			continue
 		var from: Vector2 = p.position if p.prev == Vector2.INF else p.prev
 		if p.team == 0:
-			for e in enemies:
-				if p.hit_ids.has(e.get_instance_id()):
-					continue
-				if _swept_dist(from, p.position, e.position) < e.radius + p.radius:
+			var at: Vector2 = p.position
+			var thick: float = p.radius
+			for e: Unit in enemies:   # _swept_dist, written out
+				var ep := e.position
+				if Geometry2D.get_closest_point_to_segment(ep, from, at).distance_to(ep) < e.radius + thick and not p.hit_ids.has(e.get_instance_id()):
 					p.hit_ids.append(e.get_instance_id())
 					var ally := bool(p.get_meta("ally", false))
 					var info: Dictionary = p.get_meta("info") if p.has_meta("info") else {"src": "ally" if ally else "arrow", "finisher": false, "dash_strike": false}

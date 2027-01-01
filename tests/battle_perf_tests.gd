@@ -18,7 +18,8 @@ func _initialize() -> void:
 	_save.path = "user://_battle_perf_tests_save.json"
 	_save.d = _save._defaults()
 	for t in [test_los_cache, test_unit_redraw_gating, test_coop_downed_corpse_does_not_soak_shots, test_coop_difficulty_rescales_p2,
-			test_separation_pushes_apart, test_marks_and_bars_clear, test_warnings_every_frame, test_map_memo_is_exact, test_free_leaves_no_orphan]:
+			test_separation_pushes_apart, test_marks_and_bars_clear, test_warnings_every_frame, test_map_memo_is_exact, test_free_leaves_no_orphan,
+			test_quick_walls_are_exact, test_quick_search_is_exact, test_quick_separation_is_exact]:
 		var errs: Array = []
 		await t.call(errs)
 		for m in errs:
@@ -286,3 +287,120 @@ func test_free_leaves_no_orphan(errs: Array) -> void:
 	var after := int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
 	if after > before:
 		errs.append("freeing a battle scene left %d orphan node(s)" % (after - before))
+
+
+## terrain.blocks() and los() answer from small squares; the answer is that of asking every solid.
+func test_quick_walls_are_exact(errs: Array) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	for round_ in 6:
+		var T = load("res://src/game/terrain.gd").new()
+		T.world = Vector2(2240, 1260) if round_ % 2 == 0 else Vector2(1600, 4000)
+		for i in 14:
+			var at := Vector2(rng.randf() * T.world.x, rng.randf() * T.world.y)
+			var to := at + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(60, 500)
+			var r := rng.randf_range(10, 62)
+			var round := i % 2 == 0
+			T.solids.append({"kind": 0 if round else 1, "a": at, "b": at if round else to, "r": r,
+				"box": Rect2(at, Vector2.ZERO).expand(at if round else to).grow(r)})
+		T._bucket_solids()
+		var odd := 0
+		for i in 4000:
+			var p := Vector2(rng.randf_range(-60, T.world.x + 60), rng.randf_range(-60, T.world.y + 60))
+			if T.blocks(p) != _hit(T, p):
+				odd += 1
+		for i in 1500:
+			var a := Vector2(rng.randf_range(-20, T.world.x + 20), rng.randf_range(-20, T.world.y + 20))
+			var b := a + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(0, 900)
+			var n := int(a.distance_to(b) / 22.0)
+			var open := true
+			for k in range(1, n):
+				open = open and not _hit(T, a.lerp(b, float(k) / float(n)))
+			if T.los(a, b) != open:
+				odd += 1
+		_eq(errs, odd, 0, "answers that differ in map %d" % round_)
+		T.free()
+
+
+func _hit(T, p: Vector2) -> bool:
+	for s: Dictionary in T.solids:
+		var c: Vector2 = s["a"] if s["kind"] == 0 else Geometry2D.get_closest_point_to_segment(p, s["a"], s["b"])
+		if p.distance_squared_to(c) < float(s["r"]) * float(s["r"]):
+			return true
+	return false
+
+
+## terrain._bfs() against the loop it was written out from.
+func test_quick_search_is_exact(errs: Array) -> void:
+	var T = load("res://src/game/terrain.gd").new()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	for round_ in 24:
+		var w := rng.randi_range(1, 60)
+		var h := rng.randi_range(1, 40)
+		var blocked := PackedByteArray()
+		for i in w * h:
+			blocked.append(1 if rng.randf() < 0.32 else 0)
+		var from := rng.randi() % (w * h)
+		for diag: bool in [true, false]:
+			var dist := PackedInt32Array()
+			dist.resize(w * h)
+			dist.fill(-1)
+			dist[from] = 0
+			var q := [from]
+			while not q.is_empty():
+				var c: int = q.pop_front()
+				for o: Vector2i in (T.N8 if diag else T.N4):
+					var x := c % w + o.x
+					var y := c / w + o.y
+					if x < 0 or y < 0 or x >= w or y >= h or dist[y * w + x] >= 0 or blocked[y * w + x] == 1:
+						continue
+					if o.x != 0 and o.y != 0 and (blocked[c / w * w + x] == 1 or blocked[y * w + c % w] == 1):
+						continue
+					dist[y * w + x] = dist[c] + 1
+					q.append(y * w + x)
+			_eq(errs, T._bfs(blocked, w, h, from, diag) == dist, true, "search %d" % round_)
+	T.free()
+
+
+## run._separate() against the plain loop over all pairs, to the last bit.
+func test_quick_separation_is_exact(errs: Array) -> void:
+	var run = load("res://src/game/run.gd").new()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	for round_ in 60:
+		var wide := [60.0, 300.0, 1400.0][round_ % 3] as float
+		var at := PackedVector2Array()
+		var size: Array[float] = []
+		var stuck: Array[bool] = []
+		run.enemies.clear()
+		for i in rng.randi_range(2, 48):
+			var u = load("res://src/game/unit.gd").new()
+			u.position = Vector2(rng.randf() * wide, rng.randf() * wide * 0.6)
+			u.radius = rng.randf_range(16, 60)
+			u.stuck_t = 1.0 if rng.randf() < 0.1 else 0.0
+			run.enemies.append(u)
+			at.append(u.position)
+			size.append(u.radius)
+			stuck.append(u.stuck_t > 0.0)
+		for i in at.size():
+			for j in range(i + 1, at.size()):
+				var least := (size[i] + size[j]) * 0.8
+				var dv := at[i] - at[j]
+				var d := sqrt(dv.length_squared())
+				if dv.length_squared() >= least * least or d <= 0.01:
+					continue
+				var push := dv / d * (least - d) * 0.5
+				if not stuck[i]:
+					at[i] += push
+				if not stuck[j]:
+					at[j] -= push
+		run._separate()
+		for i in at.size():
+			if run.enemies[i].position != at[i]:
+				errs.append("round %d: %s stands at %s, not %s" % [round_, i, run.enemies[i].position, at[i]])
+				break
+		for u in run.enemies:
+			u.free()
+	run.enemies.clear()
+	run.free()

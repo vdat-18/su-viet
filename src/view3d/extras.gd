@@ -95,10 +95,11 @@ func still() -> Array:
 
 func step(delta: float) -> void:
 	if run.squads != null and not run.tide_mode:
+		var bad: Color = Pal.pick("bad", Color("7a1410"))
 		for sq: Dictionary in run.squads.squads:
 			var off = sq["officer"]
 			if off != null and is_instance_valid(off) and not run.squads._rout.has(off.get_instance_id()):
-				_over(off, "flag/1", Pal.pick("bad", Color("7a1410")), 0.55)
+				_over(off, "flag/1", bad, 0.55)
 		for r: Dictionary in run.squads._rout.values():
 			if is_instance_valid(r["u"]):
 				_over(r["u"], "flag/2", Color.WHITE, 0.5)
@@ -120,8 +121,9 @@ func step(delta: float) -> void:
 
 ## On a pole at his back, clear of his head.
 func _over(u: Unit, key: String, tint: Color, size: float) -> void:
-	if u.fog_alpha > 0.5:
-		v.put(key, u.position + Vector2(u.radius * 0.8, 2.0), 0.0, size, tint, Color(0, 0, 0, fposmod(u.get_instance_id() * 0.618, 1.0)), v.height_of(u) * 0.55)
+	var a = v.actors.get(u.get_instance_id())
+	if u.fog_alpha > 0.5 and a != null and a.shown:
+		v.put(key, u.position + Vector2(u.radius * 0.8, 2.0), 0.0, size, tint, Color(0, 0, 0, fposmod(u.get_instance_id() * 0.618, 1.0)), a.top * 0.55)
 
 
 func _folk(_delta: float) -> void:

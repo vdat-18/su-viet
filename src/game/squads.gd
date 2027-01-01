@@ -181,7 +181,8 @@ func update(delta: float) -> void:
 		if float(r["t"]) > ROUT_FAILSAFE and run.enemies.has(u) and run.has_method("_remove_enemy"):
 			_rout.erase(id)
 			run._remove_enemy(u, false)
-	_place_flags(delta)
+	if not ("view3d" in run and run.view3d != null):   # there extras.gd puts them
+		_place_flags(delta)
 	if visible_now or _was_visible:
 		queue_redraw()   # no link line to draw: leave the node alone
 	_was_visible = visible_now

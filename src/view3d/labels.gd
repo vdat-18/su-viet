@@ -116,11 +116,13 @@ func _mark_hero() -> void:
 func _arrows(screen: Rect2) -> void:
 	var inner := screen.grow(-34.0)
 	var c := inner.get_center()
+	var wide := screen.grow(20.0)
+	var fog: bool = run.fog
 	for e: Unit in run.enemies:
-		if not is_instance_valid(e) or (run.fog and e.fog_alpha < 0.5):
+		if not is_instance_valid(e) or (fog and e.fog_alpha < 0.5):
 			continue
 		var p: Vector2 = view.to_screen(e.position, 1.0)
-		if screen.grow(20.0).has_point(p):
+		if wide.has_point(p):
 			continue
 		var d := p - c
 		var k := minf(absf(inner.size.x * 0.5 / maxf(absf(d.x), 0.01)), absf(inner.size.y * 0.5 / maxf(absf(d.y), 0.01)))

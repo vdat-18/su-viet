@@ -310,8 +310,17 @@ func in_zone(p: Vector2, t: String) -> bool:
 
 ## A projectile at p hits a wall / rock / palisade / hut.
 func blocks(p: Vector2) -> bool:
-	if solids.is_empty():
+	if solids.is_empty() or buckets.is_empty():
 		return false
+	if p.x >= 0.0 and p.y >= 0.0 and p.x < world.x and p.y < world.y and not _fine.is_empty():
+		var i := int(p.y / FINE) * _fine_w + int(p.x / FINE)
+		var k := _fine[i] if _fine[i] != 0 else _classify(i)
+		if k != ASK:
+			return k == FULL
+	return _blocks_exactly(p)
+
+
+func _blocks_exactly(p: Vector2) -> bool:
 	var arr: Variant = buckets.get(Vector2i(floori(p.x / BUCKET), floori(p.y / BUCKET)))
 	if arr == null:
 		return false
@@ -322,6 +331,33 @@ func blocks(p: Vector2) -> bool:
 		if p.distance_squared_to(c) < float(s["r"]) * float(s["r"]):
 			return true
 	return false
+
+
+# What blocks() answers in each small square of the map, worked out the first time somebody asks: the same answer in the
+# whole square (most of them), or ASK where the edge of a solid runs through it.
+const FINE := 16.0
+enum { FREE = 1, FULL = 2, ASK = 3 }
+var _fine := PackedByteArray()
+var _fine_w := 0
+
+
+func _classify(i: int) -> int:
+	var c := Vector2((i % _fine_w + 0.5) * FINE, (i / _fine_w + 0.5) * FINE)
+	var half := FINE * 0.70711 + 0.05   # nobody in the square is farther from its middle
+	var k := FREE
+	var arr: Variant = buckets.get(Vector2i(floori(c.x / BUCKET), floori(c.y / BUCKET)))   # holds all within 72 px
+	if arr != null:
+		for q in arr:
+			var s: Dictionary = solids[q]
+			var a: Vector2 = s["a"]
+			var d := c.distance_to(a if int(s["kind"]) == 0 else Geometry2D.get_closest_point_to_segment(c, a, s["b"])) - float(s["r"])
+			if d < -half:
+				k = FULL
+				break
+			if d < half:
+				k = ASK
+	_fine[i] = k
+	return k
 
 
 func entry_points() -> Array:
@@ -339,12 +375,26 @@ func target_start() -> Vector2:
 
 ## Optional helper: true when nothing solid lies on the straight line a -> b.
 func los(a: Vector2, b: Vector2) -> bool:
-	if solids.is_empty():
+	if solids.is_empty() or buckets.is_empty():
 		return true
 	var d := a.distance_to(b)
 	var n := int(d / 22.0)
-	for i in range(1, n):
-		if blocks(a.lerp(b, float(i) / float(n))):
+	if n < 2:
+		return true
+	if _fine.is_empty() or minf(a.x, b.x) < 0.0 or minf(a.y, b.y) < 0.0 or maxf(a.x, b.x) >= world.x or maxf(a.y, b.y) >= world.y:
+		for i in range(1, n):
+			if blocks(a.lerp(b, float(i) / float(n))):
+				return false
+		return true
+	for i in range(1, n):   # blocks(), written out: this is asked hundreds of times a frame
+		var p := a.lerp(b, float(i) / float(n))
+		var at := int(p.y / FINE) * _fine_w + int(p.x / FINE)
+		var k := _fine[at]
+		if k == FREE:
+			continue
+		if k == 0:
+			k = _classify(at)
+		if k == FULL or (k == ASK and _blocks_exactly(p)):
 			return false
 	return true
 
@@ -804,15 +854,58 @@ func _bfs(blocked: PackedByteArray, w: int, h: int, src: int, diag: bool) -> Pac
 	dist.fill(-1)
 	if src < 0 or src >= w * h:
 		return dist
-	var q := PackedInt32Array([src])
+	var q := PackedInt32Array()
+	q.resize(w * h)
+	q[0] = src
 	dist[src] = 0
 	var head := 0
-	while head < q.size():
+	var tail := 1
+	while head < tail:
 		var c := q[head]
 		head += 1
 		var cx := c % w
 		var cy := c / w
 		var d := dist[c] + 1
+		if cx > 0 and cy > 0 and cx < w - 1 and cy < h - 1:   # away from the edge: the loop below, written out
+			var e := blocked[c + 1] != 1
+			var o := blocked[c - 1] != 1
+			var s := blocked[c + w] != 1
+			var n := blocked[c - w] != 1
+			if e and dist[c + 1] < 0:
+				dist[c + 1] = d
+				q[tail] = c + 1
+				tail += 1
+			if o and dist[c - 1] < 0:
+				dist[c - 1] = d
+				q[tail] = c - 1
+				tail += 1
+			if s and dist[c + w] < 0:
+				dist[c + w] = d
+				q[tail] = c + w
+				tail += 1
+			if n and dist[c - w] < 0:
+				dist[c - w] = d
+				q[tail] = c - w
+				tail += 1
+			if not diag:
+				continue
+			if e and s and dist[c + w + 1] < 0 and blocked[c + w + 1] != 1:
+				dist[c + w + 1] = d
+				q[tail] = c + w + 1
+				tail += 1
+			if o and s and dist[c + w - 1] < 0 and blocked[c + w - 1] != 1:
+				dist[c + w - 1] = d
+				q[tail] = c + w - 1
+				tail += 1
+			if e and n and dist[c - w + 1] < 0 and blocked[c - w + 1] != 1:
+				dist[c - w + 1] = d
+				q[tail] = c - w + 1
+				tail += 1
+			if o and n and dist[c - w - 1] < 0 and blocked[c - w - 1] != 1:
+				dist[c - w - 1] = d
+				q[tail] = c - w - 1
+				tail += 1
+			continue
 		for o: Vector2i in (N8 if diag else N4):
 			var nx: int = cx + o.x
 			var ny: int = cy + o.y
@@ -824,7 +917,8 @@ func _bfs(blocked: PackedByteArray, w: int, h: int, src: int, diag: bool) -> Pac
 			if o.x != 0 and o.y != 0 and (blocked[cy * w + nx] == 1 or blocked[ny * w + cx] == 1):
 				continue
 			dist[n] = d
-			q.append(n)
+			q[tail] = n
+			tail += 1
 	return dist
 
 
@@ -895,6 +989,9 @@ func _ci(p: Vector2) -> int:
 
 func _bucket_solids() -> void:
 	buckets.clear()
+	_fine_w = int(ceil(world.x / FINE))
+	_fine = PackedByteArray()
+	_fine.resize(_fine_w * int(ceil(world.y / FINE)))
 	for i in solids.size():
 		var box: Rect2 = (solids[i]["box"] as Rect2).grow(72.0)
 		for by in range(floori(box.position.y / BUCKET), floori(box.end.y / BUCKET) + 1):

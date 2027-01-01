@@ -262,7 +262,7 @@ const MORNING := Color(1.03, 0.985, 0.90)
 const NOON := Color(1.0, 1.0, 1.0)
 const GOLD := Color(1.10, 0.955, 0.74)
 
-var still := {}           # key -> [Batch, how many of them stay with lighter effects]
+var still: Array = []    # the batches of what stands there
 var pile: Array[Transform3D] = []   # stakes that wait for their turn by the drum: view3d draws them with the planted ones
 var _folk: Batch          # people on the bank
 var _drummer: Batch
@@ -273,14 +273,9 @@ var _day := MORNING
 var _clock := 0.0
 
 
-## `batches` = what view3d planted from props(), in the same order. Essentials come first in it.
-func settle(batches: Dictionary, list: Array, water: ShaderMaterial) -> void:
-	for key: String in batches:
-		var least := 0
-		for it: Array in list:
-			if not it[5] and "%s/%d" % [it[0], it[1]] == key:
-				least += 1
-		still[key] = [batches[key], least]
+## `batches` = what view3d planted from props(), the essentials first in each (Batch.least).
+func settle(batches: Array, water: ShaderMaterial) -> void:
+	still = batches
 	_lit = [mat, MeshKit.material()]
 	if water != null:
 		_lit.append(water)
@@ -301,10 +296,11 @@ func settle(batches: Dictionary, list: Array, water: ShaderMaterial) -> void:
 
 
 func set_low(low: bool) -> void:
-	for a: Array in still.values():
-		var b: Batch = a[0]
-		b.multimesh.visible_instance_count = a[1] if low else b.count
-		b.visible = b.multimesh.visible_instance_count > 0
+	for b: Batch in still:
+		var n: int = b.least if low else b.count
+		if b.multimesh.visible_instance_count != n:
+			b.multimesh.visible_instance_count = n
+			b.visible = n > 0
 
 
 ## The hour and the people. Morning while the stakes go in, white light at high water, gold when the tide falls.

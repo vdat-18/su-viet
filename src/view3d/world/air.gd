@@ -168,17 +168,39 @@ func _fall(eye: Transform3D, focus: Vector3, dist: float, level: float) -> void:
 	var west := focus.x - box.x * 0.5
 	var north := focus.z - box.z * 0.62
 	var drift := _t * 34.0 * slant - west
-	var strokes: Array[Basis] = []
+	var r0 := PackedColorArray()   # the rows of the three strokes; only the last number of each differs from drop to drop
+	var r1 := PackedColorArray()
+	var r2 := PackedColorArray()
 	for k in 3:
-		strokes.append(Basis(eye.basis.x * 0.085, eye.basis.z, way * (2.2 + k * 0.8)))
-	for j in n:
-		var h := _seeds[j]
-		var p := Vector3(west + fposmod(h.x * box.x + drift, box.x), level + fposmod(h.y * box.y - _t * (32.0 + 6.0 * h.x), box.y), north + fposmod(h.z * box.z - north, box.z))
-		quads.add(Transform3D(strokes[j % 3], p), PALE if j % 3 == 0 else DARK, PLAIN)
-		if j % 6 == 0:   # where one has come down
-			var beat := _t * 2.2 + h.z
-			var k := fposmod(beat, 1.0)
-			quads.lay(west + fposmod(_h(j, 5.0 + floorf(beat)) * box.x - west, box.x), level + 0.08, north + fposmod(_h(j, 7.0 + floorf(beat)) * box.z - north, box.z), 0.15 + 0.55 * k, 0.15 + 0.55 * k, 0.0, Color(0.9, 0.92, 0.86, 0.5 * (1.0 - k)), 1.0, 0.72)
+		var x := eye.basis.x * 0.085
+		var y := eye.basis.z
+		var z := way * (2.2 + k * 0.8)
+		r0.append(Color(x.x, y.x, z.x))
+		r1.append(Color(x.y, y.y, z.y))
+		r2.append(Color(x.z, y.z, z.z))
+	if n > 0:
+		var buf := quads.lend(n)
+		var at := quads.count * Batch.ROWS
+		var box_y := box.y
+		for j in n:
+			var h := _seeds[j]
+			var c := r0[j % 3]
+			c.a = west + fposmod(h.x * box.x + drift, box.x)
+			buf[at] = c
+			c = r1[j % 3]
+			c.a = level + fposmod(h.y * box_y - _t * (32.0 + 6.0 * h.x), box_y)
+			buf[at + 1] = c
+			c = r2[j % 3]
+			c.a = north + fposmod(h.z * box.z - north, box.z)
+			buf[at + 2] = c
+			buf[at + 3] = PALE if j % 3 == 0 else DARK
+			buf[at + 4] = PLAIN
+			at += Batch.ROWS
+		quads.give(buf, n)
+	for j in range(0, n, 6):   # where one has come down
+		var beat := _t * 2.2 + _seeds[j].z
+		var k := fposmod(beat, 1.0)
+		quads.lay(west + fposmod(_h(j, 5.0 + floorf(beat)) * box.x - west, box.x), level + 0.08, north + fposmod(_h(j, 7.0 + floorf(beat)) * box.z - north, box.z), 0.15 + 0.55 * k, 0.15 + 0.55 * k, 0.0, Color(0.9, 0.92, 0.86, 0.5 * (1.0 - k)), 1.0, 0.72)
 	for j in int(LEAVES * wind * part):
 		var h := Vector3(_h(j, 11.0), _h(j, 12.0), _h(j, 13.0))
 		var fast := 7.0 + 13.0 * wind * (0.6 + h.y)

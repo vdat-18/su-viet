@@ -38,6 +38,8 @@ const SEE_THROUGH := 2.0    # added to the flash of toon.gdshader: this hull ope
 const SINK := 2.2           # seconds a beaten ship takes to go down
 const SIGHT := 3.2e6        # most 3D pixels drawn (edges are drawn twice as fine on top): beyond it the picture is scaled up
 const SIGHT_LOW := 0.9e6
+const PIECE_TRIS := 5000    # triangles of one kind of scenery drawn in one piece ...
+const PIECE_SIDE := 36.0    # ... and metres from which such a piece is cut in two
 const SHADOW_WATER := Color(0.07, 0.16, 0.2, 0.38)
 const SHADOW_LAND := Color(0.23, 0.14, 0.09, 0.28)
 const HIS := Color("ffc93c")       # the ring under the hero, on an ink one: reads on sand, grass and water alike
@@ -61,6 +63,7 @@ class Actor:
 	var chew_t := 0.0      # until the stake tears at it again
 	var hero := false
 	var seen := 0          # the frame it was last there
+	var shown := false     # in the picture, or nearly
 	var tip := 0.0         # 0..1, how far it hangs on a stake
 	var body: Batch        # where it is drawn
 	var kind := ""         # its entry of `cast` in the scene file ...
@@ -78,6 +81,9 @@ class Actor:
 	var turns := 0.0       # a whirl turns (radians a second) ...
 	var rolls := 0.0       # ... a stone rolls: its radius
 	var spun := 0.0
+	var as_ := "person"    # of its spec, read every frame: what it is, its colour, which way a fort looks
+	var tint := Color.WHITE
+	var front := PI
 
 
 var run
@@ -110,6 +116,16 @@ var _port: Viewport
 var _shots := 0
 var _dash_was := false
 var _inv := Transform3D()      # of eye, and pixels a metre away: every label asks for them
+var _lens := 720.0
+var _half := Vector2(640, 360)
+var _even := true              # no hills: every foot is at `level`
+var _now := 0.0                # seconds of this frame, for what sways
+var _foe := Color.WHITE        # the colours of the sides in this frame
+var _ally := Color.WHITE
+var _bar_foe := Color.WHITE
+var _bar_ally := Color.WHITE
+var _shadow := Color.WHITE
+var _shots_of := "projectile/2"   # scene.shot.enemy
 var _push := {}                # a moment the camera leans towards: {at, t, life, k}
 var _push_wait := 0.0
 var _boss_was: Object = null
@@ -174,6 +190,7 @@ func setup(r) -> void:
 	field = Field.new()
 	add_child(field)
 	field.setup(run, scene)
+	_even = field.mounds.is_empty()
 	await run._breath()
 	var cast := _cast()
 	var still: Array = land_.props() + field.props() + extras.still()
@@ -227,24 +244,47 @@ func _batch(key: String) -> Batch:
 	return batches[key]
 
 
-## What never moves: one batch for each kind, written once.
+## What never moves, written once: one batch for each kind, and a kind with many triangles in several pieces of the map, so
+## that what lies far from the camera costs nothing. Those that lighter effects leave out come last in each.
 func _plant(list: Array) -> void:
-	var still := {}
+	var kinds := {}
 	for it: Array in list:
 		var key := "%s/%d" % [it[0], it[1]]
-		if not still.has(key):
-			still[key] = Batch.new(Models.mesh(it[0], it[1]))
-			add_child(still[key])
-			await run._breath()
-		if it[5]:
-			continue
-		_root(still[key], it)
-	for it: Array in list:   # the ones that lighter effects leave out come last
-		if it[5]:
-			_root(still["%s/%d" % [it[0], it[1]]], it)
-	for b: Batch in still.values():
-		b.flush()
-	land_.settle(still, list, water.mat)
+		if not kinds.has(key):
+			kinds[key] = []
+		(kinds[key] as Array).append(it)
+	var still: Array[Batch] = []
+	for key: String in kinds:
+		var all: Array = kinds[key]
+		var m := Models.mesh(all[0][0], all[0][1])
+		for part: Array in _pieces(all, int(m.surface_get_array_index_len(0) / 3.0)):
+			var b := Batch.new(m, part.size())
+			for late: bool in [false, true]:
+				for it: Array in part:
+					if bool(it[5]) == late:
+						_root(b, it)
+				if not late:
+					b.least = b.count
+			b.settle()
+			add_child(b)
+			still.append(b)
+		await run._breath()
+	land_.settle(still, water.mat)
+
+
+## Halves the list across its longer side until a piece draws few triangles or is small enough to be in the picture as a whole.
+static func _pieces(all: Array, tris: int) -> Array:
+	if all.size() < 2 or all.size() * tris < PIECE_TRIS:
+		return [all]
+	var box := Rect2(all[0][2].origin.x, all[0][2].origin.z, 0.0, 0.0)
+	for it: Array in all:
+		box = box.expand(Vector2(it[2].origin.x, it[2].origin.z))
+	if maxf(box.size.x, box.size.y) < PIECE_SIDE:
+		return [all]
+	var axis := 0 if box.size.x >= box.size.y else 2
+	var mid: float = box.get_center().x if axis == 0 else box.get_center().y
+	return _pieces(all.filter(func(it: Array) -> bool: return it[2].origin[axis] < mid), tris) \
+		+ _pieces(all.filter(func(it: Array) -> bool: return it[2].origin[axis] >= mid), tris)
 
 
 func _root(b: Batch, it: Array) -> void:
@@ -255,7 +295,10 @@ func _root(b: Batch, it: Array) -> void:
 ## One more copy of "model/variant" in this frame, at a battle position: for extras.gd and src/view3d/rules/*.gd. `turn` 0 =
 ## its front to the north, PI = towards us; `custom` as toon.gdshader reads it; `up` = metres above the ground or the water.
 func put(key: String, p: Vector2, turn := 0.0, size := 1.0, tint := Color.WHITE, custom := Color(0, 0, 0, 0), up := 0.0) -> void:
-	_batch(key).add(Transform3D(Basis(Vector3.UP, turn).scaled(Vector3.ONE * size), Vector3(p.x * Coords.M, foot(p) + up, p.y * Coords.M)), tint, custom)
+	var b: Batch = batches.get(key)
+	if b == null:
+		b = _batch(key)
+	b.stand(p.x * Coords.M, (level if _even else foot(p)) + up, p.y * Coords.M, turn, size, tint, custom)
 
 
 ## Fire (ask for it every frame it burns), one puff of smoke, a shell in the ground, a twinkle: world/air.gd, at a battle position.
@@ -282,7 +325,7 @@ func lamp(p: Vector2, r: float, k := 1.0) -> void:
 
 ## The height on which somebody stands at a battle position: the water, or the ground with its few walls and mounds.
 func foot(p: Vector2) -> float:
-	return level + (field.lift(p) if field != null else 0.0)
+	return level if _even else level + field.lift(p)
 
 
 ## Metres from there to the health bar of a unit.
@@ -314,7 +357,11 @@ func _rehearse() -> void:
 # ---------------------------------------------------------------- looking
 
 func to_screen(p: Vector2, up := 0.0) -> Vector2:
-	return Coords.project_in(_inv, canvas, Vector3(p.x * Coords.M, foot(p) + up, p.y * Coords.M))
+	var v := _inv * Vector3(p.x * Coords.M, (level if _even else foot(p)) + up, p.y * Coords.M)
+	if v.z > -0.01:
+		return Vector2.INF
+	var k := _lens / -v.z
+	return Vector2(_half.x + v.x * k, _half.y - v.y * k)
 
 
 ## The canvas point where a unit's health bar stands.
@@ -369,6 +416,8 @@ func _look(delta: float) -> void:
 	focus = focus.lerp(want, 1.0 - exp(-7.0 * delta))
 	eye = _opening(delta) if _sweep >= 0.0 else _with_hero(_leaning(delta))
 	_inv = eye.affine_inverse()
+	_half = canvas * 0.5
+	_lens = canvas.y * 0.5 / tan(Coords.FOV * 0.5)
 	var jolt := 0.0 if _calm else minf(Fx.shake_amount, 12.0) * 0.028   # 0 when the player switched shaking off
 	if jolt > 0.0:   # two slow waves, not noise: a heave of the boat
 		var t := Time.get_ticks_msec() * 0.001
@@ -502,6 +551,12 @@ func _process(delta: float) -> void:
 	if run == null or labels == null or not run.is_built:
 		return
 	_frame += 1
+	_now = Time.get_ticks_msec() * 0.001
+	_foe = Color(run.Pal.pick("bad", FOE), 0.75)
+	_ally = Color(run.Pal.pick("ally", UI.JADE), 0.75)
+	_bar_foe = run.Pal.pick("bad", Color(0.85, 0.2, 0.15))
+	_bar_ally = run.Pal.pick("ok", UI.JADE)
+	_shadow = SHADOW_LAND if run.land else SHADOW_WATER
 	_low_wait -= delta
 	if _low_wait <= 0.0:
 		_low_wait = 0.5
@@ -601,6 +656,9 @@ func _actor(u: Unit) -> Actor:
 func _dress(a: Actor, u: Unit) -> void:
 	a.kind = Scenes.kind_of(u, run)
 	a.spec = Scenes.spec(scene, a.kind, run.land)
+	a.tint = a.spec["tint"]
+	a.as_ = a.spec["as"]
+	a.front = deg_to_rad(float(a.spec.get("turn", 180.0)))
 	a.key = Scenes.key(a.spec, run.weapon)
 	var k: float = a.spec["size"]
 	var as_: String = a.spec["as"]
@@ -661,8 +719,18 @@ func _draw_unit(u: Unit, delta: float) -> void:
 	a.wound = u.wind_t > 0.0
 	if hero and u == run.player:
 		a.blow_t = minf(run.chain_idle, 9.0)
-	var moving := pace > 20.0 and not u.is_stuck()
+	var moving := pace > 20.0 and u.stuck_t <= 0.0
 	a.beat = fposmod(a.beat + delta * (clampf(pace / 130.0, 0.35, 2.2) if moving else (0.22 if not _calm else 0.0)), 1.0)
+	a.shown = false
+	var eyed := _inv * Vector3(u.position.x * Coords.M, level, u.position.y * Coords.M)
+	if eyed.z > -0.01:
+		a.held = u.stuck_t > 0.0
+		return
+	var at := Vector2(_half.x - eyed.x * _lens / eyed.z, _half.y + eyed.y * _lens / eyed.z)
+	if at.x < -210.0 or at.x > canvas.x + 210.0 or at.y < -130.0 or at.y > canvas.y + 260.0:   # a great ship reaches so far
+		a.held = u.stuck_t > 0.0
+		return
+	a.shown = true
 	var act := ROW if moving and a.afloat else (WALK if moving else IDLE)
 	var k := 0.0
 	if u.wind_t > 0.0:
@@ -675,7 +743,7 @@ func _draw_unit(u: Unit, delta: float) -> void:
 		act = HURT
 		k = 1.0 - a.hit_t / 0.3
 	var glow := minf(u.flash, 1.0) * (0.15 if _calm or u.radius > 30.0 else 0.4)   # a great hull hit again and again must not turn white
-	var tone: Color = a.spec["tint"]   # the 2D tint is for its one picture of a soldier; here each army has its own clothes
+	var tone := a.tint   # the 2D tint is for its one picture of a soldier; here each army has its own clothes
 	if u.kind == "player2":
 		tone = Color(0.8, 0.92, 1.25)
 	elif a.afloat and u.tint != Color.WHITE:
@@ -683,12 +751,8 @@ func _draw_unit(u: Unit, delta: float) -> void:
 	if hero and u.immune_t > 0.0 and not _calm:
 		glow = maxf(glow, 0.25 + 0.25 * sin(_frame * 0.5))
 	var custom := Color(a.beat, act + minf(k, 0.98), glow, a.seed)
-	var seen := Coords.project_in(_inv, canvas, Vector3(u.position.x * Coords.M, level, u.position.y * Coords.M))
-	if seen.x < -210.0 or seen.x > canvas.x + 210.0 or seen.y < -130.0 or seen.y > canvas.y + 260.0:   # a great ship reaches so far
-		a.held = u.is_stuck()
-		return
 	if u.hp < u.max_hp and u.fog_alpha > 0.5 and u != run.target and not (u == run.boss and run.hud_boss.visible):   # his plate tells it already; the thing we guard has a bar with words (extras.gd)
-		_bar(u)
+		_bar(u, a)
 	if a.afloat:
 		_boat(u, a, custom, tone, hero, pace, delta)
 	else:
@@ -696,22 +760,25 @@ func _draw_unit(u: Unit, delta: float) -> void:
 
 
 ## Halfway to the camera and half as large: looks the same and no sail stands in front of it.
-func _bar(u: Unit) -> void:
-	var up := height_of(u)
-	var at := eye.origin.lerp(Vector3(u.position.x * Coords.M, foot(u.position) + up, u.position.y * Coords.M), 0.5)
-	var px := (eye.origin - at).dot(eye.basis.z) * tan(Coords.FOV * 0.5) * 2.0 / canvas.y   # metres for one pixel there
+func _bar(u: Unit, a: Actor) -> void:
+	var p := u.position
+	var at := eye.origin.lerp(Vector3(p.x * Coords.M, (level if _even else foot(p)) + a.top, p.y * Coords.M), 0.5)
+	var px := (eye.origin - at).dot(eye.basis.z) / _lens   # metres for one pixel there
 	var x := eye.basis.x * px * (maxf(u.radius * 2.0, 44.0) * 0.5 + 2.0)
-	fx.bars.add(Transform3D(x, eye.basis.z, -eye.basis.y * px * 6.0, at),
-		run.Pal.pick("bad", Color(0.85, 0.2, 0.15)) if u.team == 1 else run.Pal.pick("ok", UI.JADE),
+	fx.bars.add(Transform3D(x, eye.basis.z, -eye.basis.y * px * 6.0, at), _bar_foe if u.team == 1 else _bar_ally,
 		Color(6.0, clampf(u.hp / u.max_hp, 0.0, 1.0), clampf(u.bar_from / u.max_hp, 0.0, 1.0) if u.flash > 0.0 else 0.0, 1.0 if u.has_meta("champion") or u == run.player else 0.0))
 
 
 func _on_foot(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: float, delta: float) -> void:
-	var as_: String = a.spec["as"]
+	var as_ := a.as_
+	var p := u.position
+	var px := p.x * Coords.M
+	var pz := p.y * Coords.M
+	var py := level if _even else foot(p)
 	var yaw := a.yaw
 	var body := a.body
 	if as_ == "fort":   # it does not turn about: its front to us
-		yaw = deg_to_rad(float(a.spec.get("turn", 180.0)))
+		yaw = a.front
 		custom.g = 0.0
 		if not a.worn.is_empty():
 			body = _batch(a.worn[clampi(int((1.0 - u.hp / maxf(u.max_hp, 1.0)) * a.worn.size()), 0, a.worn.size() - 1)])
@@ -722,27 +789,32 @@ func _on_foot(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: f
 		yaw = a.spun
 	elif hero and a.who == "":   # he may change his weapon
 		body = _batch(Scenes.key(a.spec, run.weapon))
-	var x := Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * a.size), Vector3(u.position.x * Coords.M, foot(u.position), u.position.y * Coords.M))
 	if not hero and (u.radius > 40.0 if as_ == "cloud" else u.is_boss):   # so large that it may stand before the hero
 		custom.b += SEE_THROUGH
-	if a.rolls > 0.0:
-		a.spun = fposmod(a.spun + delta * pace * Coords.M / (a.rolls * a.size), TAU)
-		var up := Vector3(0, a.rolls, 0)
-		x = x * Transform3D(Basis(Vector3.RIGHT, -a.spun), up) * Transform3D(Basis(), -up)
-	body.add(x, tone, custom)
-	if a.who != "":
-		_batch(a.who).add(x * Transform3D(Basis(), a.at), a.spec["tint"], Color(custom.r, custom.g if int(custom.g) != WALK else 0.0, custom.b, custom.a))
-	_flat(u.position, a.wide, a.long, yaw, SHADOW_LAND if run.land else SHADOW_WATER, 0.0, 0.0)
+	if a.rolls <= 0.0 and a.who == "":
+		body.stand(px, py, pz, yaw, a.size, tone, custom)
+	else:
+		var x := Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * a.size), Vector3(px, py, pz))
+		if a.rolls > 0.0:
+			a.spun = fposmod(a.spun + delta * pace * Coords.M / (a.rolls * a.size), TAU)
+			var up := Vector3(0, a.rolls, 0)
+			x = x * Transform3D(Basis(Vector3.RIGHT, -a.spun), up) * Transform3D(Basis(), -up)
+		body.add(x, tone, custom)
+		if a.who != "":
+			_batch(a.who).add(x * Transform3D(Basis(), a.at), a.tint, Color(custom.r, custom.g if int(custom.g) != WALK else 0.0, custom.b, custom.a))
+	var flats := fx.flats
+	py += 0.03
+	flats.lay(px, py, pz, a.wide, a.long, yaw, _shadow, 0.0, 0.0)
 	var r := u.radius * Coords.M + 0.5
 	if hero:            # the rings of the rules, in the colours of the sides
-		_flat(u.position, r + 0.75, r + 0.75, 0.0, Color(UI.INK, 0.6), 1.0, 0.7)
-		_flat(u.position, r + 0.5, r + 0.5, 0.0, HIS, 1.0, 0.79)
+		flats.lay(px, py, pz, r + 0.75, r + 0.75, 0.0, Color(UI.INK, 0.6), 1.0, 0.7)
+		flats.lay(px, py, pz, r + 0.5, r + 0.5, 0.0, HIS, 1.0, 0.79)
 		if u == run.player:
 			_dust(u)
 	elif u.team == 0 and u != run.target:
-		_flat(u.position, r, r, 0.0, Color(run.Pal.pick("ally", UI.JADE), 0.75), 1.0, 0.84)
+		flats.lay(px, py, pz, r, r, 0.0, _ally, 1.0, 0.84)
 	elif u.team == 1 and as_ != "cloud" and u.fog_alpha > 0.3:
-		_flat(u.position, r, r, 0.0, Color(run.Pal.pick("bad", FOE), 0.75), 1.0, 0.87)
+		flats.lay(px, py, pz, r, r, 0.0, _foe, 1.0, 0.87)
 	if not run.land:
 		_foam(u, a, pace, delta)
 
@@ -755,13 +827,13 @@ func _dust(u: Unit) -> void:
 
 
 func _boat(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: float, delta: float) -> void:
-	a.tip = move_toward(a.tip, 1.0 if u.is_stuck() else 0.0, delta * 4.0)
+	a.tip = move_toward(a.tip, 1.0 if u.stuck_t > 0.0 else 0.0, delta * 4.0)
 	if not hero:   # its sail slips on the stake, and by half once it is nearly beaten
 		if u.team == 1:
 			custom.b += SEE_THROUGH
 		custom.a += floorf(maxf(a.tip, 0.5 if u.hp < u.max_hp * 0.35 else 0.0) * 10.0)
 	var big := u.radius > 30.0
-	var t := Time.get_ticks_msec() * 0.001 + a.seed * 40.0
+	var t := _now + a.seed * 40.0
 	var swell := 0.0 if _calm else (0.5 if big else 1.0)
 	var y := level + sin(t * 1.5) * 0.10 * swell
 	var pitch := sin(t * 1.2 + 1.0) * 0.025 * swell
@@ -796,17 +868,17 @@ func _boat(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: floa
 			_dash_was = dash
 	elif a.who != "":
 		var big_ := (CHIEF_SIZE if u.is_boss else MATE_SIZE) * float(a.spec["size"])
-		_batch(a.who).add(x * Transform3D(Basis.from_scale(Vector3.ONE * big_), a.at), a.spec["tint"], custom)
+		_batch(a.who).add(x * Transform3D(Basis.from_scale(Vector3.ONE * big_), a.at), a.tint, custom)
 	if not hero and u.team == 0:
-		_flat(u.position, u.radius * Coords.M + 1.0, u.radius * Coords.M + 1.0, 0.0, Color(run.Pal.pick("ally", UI.JADE), 0.6), 1.0, 0.92)
+		_flat(u.position, u.radius * Coords.M + 1.0, u.radius * Coords.M + 1.0, 0.0, Color(_ally, 0.6), 1.0, 0.92)
 	_foam(u, a, pace, delta)
 	var was := a.beat - delta * clampf(pace / 130.0, 0.35, 2.2)
 	if pace > 20.0 and was < 0.5 and a.beat >= 0.5 and (hero or run.enemies.size() < 26) and not low:   # the blades go in
 		var side := Vector3(cos(a.yaw), 0.0, -sin(a.yaw)) * (a.wide + 1.7)
 		for s: float in [-1.0, 1.0]:
 			fx.oar(Vector3(x.origin.x, level, x.origin.z) + side * s)
-	if u.is_stuck() != a.held:
-		a.held = u.is_stuck()
+	if (u.stuck_t > 0.0) != a.held:
+		a.held = u.stuck_t > 0.0
 		if a.held:
 			a.chew_t = 0.5
 			fx.crash(_bow(u, a), 1.0 if not big else 1.7)
@@ -839,7 +911,7 @@ func _foam(u: Unit, a: Actor, pace: float, delta: float) -> void:
 
 ## A mark flat on the water: half sizes in metres, `shape` and `inner` as in flat.gdshader.
 func _flat(p: Vector2, wide: float, long: float, yaw: float, tone: Color, shape: float, inner: float) -> void:
-	fx.flats.lay(p.x * Coords.M, foot(p) + 0.03, p.y * Coords.M, wide, long, yaw, tone, shape, inner)
+	fx.flats.lay(p.x * Coords.M, (level if _even else foot(p)) + 0.03, p.y * Coords.M, wide, long, yaw, tone, shape, inner)
 
 
 # ---------------------------------------------------------------- the fallen
