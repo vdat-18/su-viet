@@ -1,11 +1,11 @@
 {
  "rule_ven_bien_intro": {
-  "vi": "Núp sau công sự, tránh vòng đỏ!",
-  "en": "Hide in earthworks, avoid the red circles!"
+  "vi": "Thấy vòng đỏ thì chèo ra ngay!",
+  "en": "Red circle on the water? Row out of it!"
  },
  "rule_ven_bien_intro_note": {
-  "vi": "Tàu địch bắn vào bờ từ ngoài biển: thấy vòng đỏ thì chạy ra, núp sau công sự thì đạn đau ít hơn. Khi soái hạm tới, đạn bắn nhanh hơn. (Tàu bắn theo chu kỳ là thiết kế trò chơi, không phải lịch sử.)",
-  "en": "Enemy ships fire at the shore from the sea: move out of the red circles, and hide in the earthworks to take less damage. When the flagship comes, shells come faster. (Ships firing at intervals is game design, not history.)"
+  "vi": "Tàu địch thả neo ngoài khơi và bắn vào gần bờ: thấy vòng đỏ trên mặt nước thì bạn chèo ra ngay. Khi soái hạm tới, đạn bắn dày hơn. (Tàu bắn theo chu kỳ là thiết kế trò chơi, không phải lịch sử.)",
+  "en": "Enemy ships lie at anchor and fire at the water near the shore: when you see a red circle, row out of it. When the flagship comes, shells come faster. (Ships firing at intervals is game design, not history.)"
  },
  "rule_ven_bien_shell": {
   "vi": "Đạn sắp rơi! Rời vòng đỏ ngay!",
@@ -16,11 +16,11 @@
   "en": "The flagship! Clear its escorts first!"
  },
  "rule_ven_bien_hud_in": {
-  "vi": "Trong công sự",
-  "en": "In the earthworks"
+  "vi": "Có chỗ che",
+  "en": "Under cover"
  },
  "rule_ven_bien_hud_out": {
-  "vi": "Ngoài bãi: tránh vòng đỏ!",
-  "en": "In the open: avoid red circles!"
+  "vi": "Chèo ra khỏi vòng đỏ!",
+  "en": "Row out of red circles!"
  }
 }

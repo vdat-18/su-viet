@@ -8,8 +8,8 @@ const Say := preload("res://src/game/battle_say.gd")
 ## and the invaders could not advance deep inland. The research doc gives no details on guns,
 ## forts or fleet sizes, so none are claimed here.
 ## GAME DESIGN, NOT HISTORY: ships shell the shore from the sea at intervals (red warning
-## circles), earthworks (trench zones in maps.json) cut the damage, landing parties come
-## in from the beach. Timings and damage are game numbers.
+## circles), landing parties come in from the beach. Timings and damage are game numbers. The battle is fought
+## from boats: terrain.gd keeps no trench on a water map, so nothing gives cover and no text may promise it.
 
 const STR_PATH := "res://src/data/ui/rule_ven_bien.json"
 const SEA_H := 0.16                  # top part of the world is sea (look only)
