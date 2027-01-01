@@ -8,8 +8,10 @@ const DrawKit := preload("res://src/game/draw_kit.gd")
 const CORD := Color("f3e3b4")
 const STEP := 90.0          # battle pixels between two pegs
 ## The legend of the golden dragon, at the wave in which the rule tells it: up from the king's boat, over the land, away.
-const FLIGHT := [Vector3(138, 1.5, 11), Vector3(118, 8, 24), Vector3(96, 9, 36), Vector3(76, 9, 27), Vector3(56, 11, 32), Vector3(36, 15, 14), Vector3(10, 22, -12), Vector3(-30, 32, -40)]
-const FLY := 11.0           # seconds
+## The first points are on the map; the others count from the hero as he stood when it rose, so that he sees it pass.
+const FLIGHT := [Vector3(138, 1.0, 11), Vector3(122, 5, 20)]
+const PAST := [Vector3(24, 6, -17), Vector3(6, 5, -10), Vector3(-14, 6, -15), Vector3(-32, 9, -11), Vector3(-62, 16, -30), Vector3(-100, 30, -60)]
+const FLY := 15.0           # seconds
 const JOINTS := 24
 
 var _rise := -1.0
@@ -50,26 +52,30 @@ func step(v, run, delta: float, calm: bool) -> void:
 
 ## Battle metres of a joint `back` metres behind the head, `t` seconds into the flight.
 func _joint(t: float, back: float, calm: bool) -> Vector3:
-	if _path.point_count == 0:
-		for i in FLIGHT.size():
-			var way: Vector3 = (FLIGHT[mini(i + 1, FLIGHT.size() - 1)] - FLIGHT[maxi(i - 1, 0)]) * 0.17
-			_path.add_point(FLIGHT[i], -way, way)
 	var at: float = _path.get_baked_length() * (0.42 if calm else t / FLY) - back
 	var p := _path.sample_baked(clampf(at, 0.0, _path.get_baked_length()), true)
 	return p + Vector3(0, 1.0 * sin(back * 0.45 - (0.0 if calm else t * 3.0)), 2.1 * sin(back * 0.38 - (0.0 if calm else t * 2.2)))
 
 
-func _dragon(v, _run, t: float, calm: bool) -> void:
+func _dragon(v, run, t: float, calm: bool) -> void:
+	if _path.point_count == 0:
+		var hero: Vector2 = run.player.position * 0.1
+		var way := FLIGHT.duplicate()
+		for p: Vector3 in PAST:
+			way.append(Vector3(hero.x + p.x, p.y, maxf(hero.y + p.z, 8.0 + p.z * 0.2)))
+		for i in way.size():
+			var d: Vector3 = (way[mini(i + 1, way.size() - 1)] - way[maxi(i - 1, 0)]) * 0.17
+			_path.add_point(way[i], -d, d)
 	var fade := 9.0 + 0.3 + 0.28 * clampf(1.0 - t / 1.2, 0.0, 1.0) + 0.68 * clampf((t - FLY * 0.72) / (FLY * 0.28 + 2.0), 0.0, 1.0)   # thin as a cloud, thinner as it comes and goes
 	if fade >= 9.97:
 		return
 	for i in JOINTS:
-		var back := i * 1.35 + (1.2 if i > 0 else 0.0)
+		var back := i * 1.7 + (1.5 if i > 0 else 0.0)
 		if not calm and _path.point_count > 0 and _path.get_baked_length() * t / FLY < back:
 			break          # not yet out of the water
 		var p := _joint(t, back, calm)
 		var way := _joint(t, maxf(back - 0.8, 0.0), calm) - _joint(t, back + 0.8, calm)
-		var size := 1.35 * (1.0 - 0.72 * float(i) / JOINTS)
+		var size := 1.75 * (1.0 - 0.72 * float(i) / JOINTS)
 		v.put("dragon_cloud/%d" % (0 if i == 0 else (2 if i == JOINTS - 1 else 1)), Vector2(p.x, p.z) * 10.0, atan2(-way.x, -way.z), size, Color(1.0, 0.98, 0.92), Color(0, fade, 0.12, 0.0), maxf(p.y, 0.4))
 
 

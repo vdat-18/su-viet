@@ -21,7 +21,7 @@ static func ring(c: CanvasItem, p: Vector2, r: float, frac := -1.0, col := UI.GO
 ## For step(): `mine` 0 = theirs .. 1 = ours: brown, gold while it is being won, then our red. Not by colour alone: add a
 ## word() with "✓" when it is ours, and it grows a little.
 static func flag(v, p: Vector2, mine: float, size := 1.0, model := "flag/0") -> void:
-	var tone := Color("5c5348")
+	var tone := Color("b9a987")      # plain cloth: nobody's yet (dark brown read as a black flag)
 	if mine >= 1.0:
 		tone = Pal.pick("ally", UI.RED)
 	elif mine > 0.0:

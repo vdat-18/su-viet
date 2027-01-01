@@ -18,6 +18,7 @@ const DARK := Color("4a3a34")
 const INDIGO := Color("3d5488")
 const STRAW := Color("ead9ac")
 const RED := Color("c8402a")
+const COTTON := Color("ecdcb4")   # undyed: those who fight stand out from the dark bandits, also in grey
 
 
 static func build(k: MeshKit, variant := 0) -> void:
@@ -35,12 +36,12 @@ static func build(k: MeshKit, variant := 0) -> void:
 			Own.baskets(k, Color("f0d98a"))
 		4:
 			k.stance = 2
-			_man(k, TAN, Color("6b5040"), STRAW)
+			_man(k, TAN, COTTON, INDIGO, true, Color("b08a5c"))
 			Own.turban(k, INDIGO)
 			Own.pole(k, Own.BAMBOO, 1.25)
 		5:
 			k.stance = 1
-			_man(k, SKIN, INDIGO, STRAW, false)
+			_man(k, SKIN, COTTON, INDIGO, true, Color("5f78ab"))
 			Own.hair(k, false)
 			Troop.bow(k, Color("d9a24e"), STRAW, RED)
 		6:
@@ -49,8 +50,8 @@ static func build(k: MeshKit, variant := 0) -> void:
 
 
 ## Short jacket, trousers rolled above the knee.
-static func _man(k: MeshKit, skin: Color, coat: Color, edge: Color, collar := true) -> void:
-	Troop.legs(k, DARK, skin, null)
+static func _man(k: MeshKit, skin: Color, coat: Color, edge: Color, collar := true, trousers := DARK) -> void:
+	Troop.legs(k, trousers, skin, null)
 	Troop.chest(k, coat, PackedVector2Array([Vector2(0.37, 0.64), Vector2(0.3, 0.92), Vector2(0.36, 1.3), Vector2(0.17, 1.5)]), 6)
 	if collar:
 		Own.collar(k, edge, 0.025)
