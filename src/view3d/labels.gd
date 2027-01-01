@@ -12,6 +12,7 @@ var pen: Node2D
 var _was := false
 var _font: Font
 var _mark := 0.0          # 0..1, the gold point over the hero
+var _in_wood: Array[Unit] = []  # enemies under the trees, looked up every few frames
 
 
 func setup(r, v) -> void:
@@ -59,6 +60,7 @@ func _paint() -> void:
 	_at(Vector2.ZERO)
 	view.extras.paint(pen, screen)
 	_arrows(screen)
+	_mark_wood()
 	_mark_hero()
 	if run.entry_mark_t > 0.0:
 		for at: Vector2 in run.entry_marks:
@@ -81,6 +83,33 @@ func _at(p: Vector2) -> void:
 	pen.draw_set_transform(p)
 
 
+## Trees hide who stands under them, the flat picture does not: the ring of such an enemy is drawn through, and a point over a commander.
+func _mark_wood() -> void:
+	if not run.land or run.terrain == null:
+		return
+	if Engine.get_process_frames() % 8 == 0:
+		_in_wood.clear()
+		for e: Unit in run.enemies:
+			if is_instance_valid(e) and run.terrain.in_zone(e.position, "forest"):
+				_in_wood.append(e)
+	for e in _in_wood:
+		if not is_instance_valid(e) or e.fog_alpha < 0.5:
+			continue
+		var tone: Color = run.Pal.pick("bad", view.FOE)
+		_ring(e, 0.5, tone)
+		if e.is_boss:
+			var at: Vector2 = view.head(e) + Vector2(0, -8)
+			DrawKit.tri_q(pen, at + Vector2(-20, -26), at + Vector2(20, -26), at + Vector2(0, 9), UI.INK)
+			DrawKit.tri_q(pen, at + Vector2(-13.5, -22), at + Vector2(13.5, -22), at + Vector2(0, 2), tone)
+
+
+func _ring(u: Unit, more: float, tone: Color) -> void:
+	var r: float = Coords.pixels_per_metre(view.eye, view.canvas, Coords.to3(u.position, view.level)) * (u.radius * Coords.M + more)
+	pen.draw_set_transform(view.to_screen(u.position), 0.0, Vector2(r, r * sin(Coords.TILT)))
+	pen.draw_arc(Vector2.ZERO, 1.0, 0.0, TAU, 40, tone, 3.0 / r)
+	pen.draw_set_transform(Vector2.ZERO)
+
+
 ## A gold point over the hero whenever it is crowded round him, and his ring drawn through whoever stands in front of him.
 func _mark_hero() -> void:
 	var p: Unit = run.player
@@ -99,11 +128,7 @@ func _mark_hero() -> void:
 				hidden = true
 	_mark = move_toward(_mark, 1.0 if hidden or near >= 3 else 0.0, get_process_delta_time() * 4.0)
 	if hidden:
-		var c: Vector2 = view.to_screen(p.position)
-		var r: float = Coords.pixels_per_metre(view.eye, view.canvas, Coords.to3(p.position, view.level)) * (p.radius * Coords.M + (0.85 if run.land else 1.05))
-		pen.draw_set_transform(c, 0.0, Vector2(r, r * sin(Coords.TILT)))
-		pen.draw_arc(Vector2.ZERO, 1.0, 0.0, TAU, 40, view.HIS, 3.0 / r)
-		pen.draw_set_transform(Vector2.ZERO)
+		_ring(p, 0.85 if run.land else 1.05, view.HIS)
 	if _mark <= 0.0:
 		return
 	var at: Vector2 = view.head(p) + Vector2(0, -12)

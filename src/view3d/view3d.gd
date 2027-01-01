@@ -629,7 +629,7 @@ func _through(v: Vector3) -> Vector2:
 
 func _draw_units(delta: float) -> void:
 	for u: Node in run.layer_units.get_children():
-		if u is Unit and not u.is_queued_for_deletion() and ((u as Unit).fog_alpha > 0.3 or _shapes):
+		if u is Unit and not u.is_queued_for_deletion() and ((u as Unit).fog_alpha > 0.3 or _shapes or (u as Unit).is_boss):
 			_draw_unit(u, delta)
 	if _frame % 120 == 0:
 		for id: int in actors.keys():
