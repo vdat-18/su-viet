@@ -37,6 +37,8 @@ func step(v, run, _delta: float, calm: bool) -> void:
 	var y := height(r)
 	v.water_level = y if y > 0.004 else NAN
 	var t := 0.0 if calm else float(r._t)
+	if is_instance_valid(run.target):   # the store to guard is one house among many: a plain pennant over its roof says which
+		v.put("flag/0", run.target.position + Vector2(38, -22), 0.0, 1.7, UI.GOLD, Color(0, 0, 0, 0.6))
 	for i in r.yards.size():   # a dugout at every yard: on the mud, or riding at its rope
 		var p: Vector2 = r.yards[i]
 		v.put("sampan/0", p + Vector2(-150, 60), 0.5 + (0.12 * sin(t * 0.8 + i) if y > 0.2 else 0.0), 1.2, Color.WHITE, Color(0, 0, 0, 0.3), (y - 0.1 if y > 0.15 else 0.0) + (0.05 * sin(t * 1.6 + i) if y > 0.2 else 0.0))
