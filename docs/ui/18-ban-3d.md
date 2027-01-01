@@ -220,8 +220,8 @@ Chrome chạy ngầm, 1280x720, máy người dựng (nóng máy thì số xấu
 | Cảnh | 3D | 2D |
 |---|---|---|
 | Thuyền mắc cọc (`ebb`) | 60 khung/giây, mã 6,4–7,5 ms, 56–59 lệnh vẽ | 60, mã 4,3–4,5 ms, 73–75 lệnh vẽ |
-| 14 địch | 60, mã 10,8 ms (máy đang bận), 56 lệnh vẽ | – |
-| 45 địch (gấp ba mức thường của trận này) | 59–60, mã 8,7–11,9 ms, 42–45 lệnh vẽ | 60, mã 5,5–6,6 ms, 105–107 lệnh vẽ |
+| 14 địch | 60, mã 9,1 ms, 49 lệnh vẽ | – |
+| 45 địch (gấp ba mức thường của trận này) | 59–60, mã 8,7–12,6 ms, 40–45 lệnh vẽ | 60, mã 5,5–6,6 ms, 105–107 lệnh vẽ |
 
 Đo lúc nhiều Chrome khác cùng chạy thì có lần tụt còn 22–35 khung/giây; đo xen kẽ 2D và 3D trong cùng một Chrome mới so được.
 
