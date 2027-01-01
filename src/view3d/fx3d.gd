@@ -269,6 +269,8 @@ func step(delta: float, facing: Basis) -> void:
 func _step_bits(delta: float) -> void:
 	bits.begin()
 	drops.begin()
+	var list := drops.lend(_b_n)   # the most numerous: their rows are written here, not through add()
+	var at := 0
 	var i := 0
 	while i < _b_n:
 		var age := _b_age[i] + delta
@@ -313,10 +315,21 @@ func _step_bits(delta: float) -> void:
 					var long := v.length()
 					var y := v / maxf(long, 0.01)
 					var x := Vector3(y.y, -y.x, 0.0).normalized() if absf(y.z) < 0.95 else Vector3.RIGHT
-					drops.add(Transform3D(Basis(x * s * 0.62, y * s * (0.8 + long * 0.11), x.cross(y) * s * 0.62), p), _b_tone[i])
+					var z := x.cross(y) * s * 0.62
+					x = x * s * 0.62
+					y = y * s * (0.8 + long * 0.11)
+					list[at] = Color(x.x, y.x, z.x, p.x)
+					list[at + 1] = Color(x.y, y.y, z.y, p.y)
+					list[at + 2] = Color(x.z, y.z, z.z, p.z)
 				else:
-					drops.add(Transform3D(Basis.from_scale(Vector3(s, s * 0.8, s)), p), _b_tone[i])
+					list[at] = Color(s, 0.0, 0.0, p.x)
+					list[at + 1] = Color(0.0, s * 0.8, 0.0, p.y)
+					list[at + 2] = Color(0.0, 0.0, s, p.z)
+				list[at + 3] = _b_tone[i]
+				list[at + 4] = Color(0, 0, 0, 0)
+				at += Batch.ROWS
 		i += 1
+	drops.give(list, int(at / float(Batch.ROWS)))
 	bits.flush()
 	drops.flush()
 
