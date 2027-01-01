@@ -129,6 +129,8 @@ var _shadow := Color.WHITE
 var pace := Pace.new()         # eases the picture on a slow machine
 var _paced := false
 var _frame_at := 0             # microseconds
+var _work_at := 0
+var _work := 0.0               # seconds the scripts took in the last frame
 var _push := {}                # a moment the camera leans towards: {at, t, life, k}
 var _push_wait := 0.0
 var _boss_was: Object = null
@@ -215,7 +217,10 @@ func setup(r) -> void:
 	_paced = DisplayServer.get_name() != "headless" and ((stage == "" and not run.args.get("bot", false)) or stage.ends_with(":pace"))
 	if _paced:
 		pace.begin()
+		get_tree().process_frame.connect(func() -> void: _work_at = Time.get_ticks_usec())
+		RenderingServer.frame_pre_draw.connect(_worked)
 	_read_low()
+	pace.scaled = _port.scaling_3d_scale < 1.0
 	_look(100.0)
 	await _rehearse()
 	_ready_all = true
@@ -569,9 +574,13 @@ func _read_low() -> void:
 	var lean := _paced and pace.lean
 	fx.lean = lean
 	field.air.lean = lean
-	_port.msaa_3d = Viewport.MSAA_DISABLED if low or step > 1 else Viewport.MSAA_2X
+	_port.msaa_3d = Viewport.MSAA_DISABLED if low or step > 0 else Viewport.MSAA_2X
 	var px := Vector2(get_window().size) if get_window() != null else canvas
 	_port.scaling_3d_scale = clampf(sqrt((SIGHT_LOW if low else SIGHT) / maxf(px.x * px.y, 1.0)), 0.4, 1.0) * Pace.SCALE[step]
+
+
+func _worked() -> void:
+	_work = (Time.get_ticks_usec() - _work_at) * 0.000001
 
 
 ## pace.gd has not tried all it can (webguard.gd waits with its card).
@@ -593,7 +602,7 @@ func _process(delta: float) -> void:
 	_shadow = SHADOW_LAND if run.land else SHADOW_WATER
 	if _paced and run.state == "play":
 		var now := Time.get_ticks_usec()
-		if _frame_at > 0 and run.modal == null and not get_tree().paused and pace.feed((now - _frame_at) * 0.000001):
+		if _frame_at > 0 and run.modal == null and not get_tree().paused and pace.feed((now - _frame_at) * 0.000001, _work):
 			_low_wait = 0.0
 		_frame_at = now
 	_low_wait -= delta

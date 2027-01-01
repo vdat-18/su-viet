@@ -552,24 +552,33 @@ func test_moments(errs: Array) -> void:
 	await _free(r)
 
 
-## pace.gd: a machine held up by its pixels goes down until it keeps up; one held up by the rules gets its pixels back.
+## pace.gd: a machine held up by its pixels gets there in the second battle, never by scaling in mid-fight; one held up
+## by the rules keeps its pixels.
 func test_pace(errs: Array) -> void:
 	var Pace: GDScript = load("res://src/view3d/pace.gd")
-	var cost := {   # milliseconds of a frame at each resolution (share of the width)
-		"fast": func(_k: float) -> float: return 16.7,
-		"pixels": func(k: float) -> float: return 6.0 + 30.0 * k * k,
-		"rules": func(k: float) -> float: return 30.0 + 1.0 * k,
-		"hopeless": func(k: float) -> float: return 60.0 + 300.0 * k * k}
-	var want := {"fast": [0, false, false], "pixels": [3, false, false], "rules": [0, true, true], "hopeless": [3, true, true]}
+	var cost := {   # milliseconds of a frame at each step, and of its scripts
+		"fast": [func(_k: float, _s: int) -> float: return 16.7, 8.0],
+		"edges": [func(_k: float, s: int) -> float: return 16.0 if s > 0 else 24.0, 8.0],
+		"pixels": [func(k: float, s: int) -> float: return 6.0 + 30.0 * k * k + (6.0 if s == 0 else 0.0), 5.0],
+		"rules": [func(k: float, _s: int) -> float: return 30.0 + k, 26.0],
+		"hopeless": [func(k: float, _s: int) -> float: return 60.0 + 300.0 * k * k, 20.0]}
+	var want := {"fast": [[0, false, false], [0, false, false]], "edges": [[1, false, false], [1, false, false]],
+		"pixels": [[1, true, true], [4, true, false]], "rules": [[0, true, true], [0, true, true]], "hopeless": [[1, true, true], [4, true, true]]}
 	for name_: String in cost:
-		Pace._last = 0
-		Pace._last_lean = false
-		var p = Pace.new()
-		p.begin()
-		for i in 3000:
-			var ms: float = cost[name_].call(Pace.SCALE[p.step])
-			p.feed(0.5 if i % 400 == 399 else ms * 0.001)   # now and then a hitch
-		if [p.step, p.lean, p.done] != want[name_]:
-			errs.append("%s ends at step %d, lean %s, done %s" % [name_, p.step, p.lean, p.done])
-	Pace._last = 0
-	Pace._last_lean = false
+		Pace._next = 0
+		Pace._next_lean = false
+		for battle in 2:
+			var p = Pace.new()
+			p.begin()
+			p.scaled = Pace.SCALE[p.step] < 1.0
+			var began: bool = p.scaled
+			for i in 3000:
+				var ms: float = cost[name_][0].call(Pace.SCALE[p.step], p.step)
+				p.feed(0.5 if i % 400 == 399 else ms * 0.001, cost[name_][1] * 0.001)   # now and then a hitch
+				if Pace.SCALE[p.step] < 1.0 and not began:
+					errs.append("%s: scaled in mid-fight" % name_)
+					break
+			if [p.step, p.lean, p.done] != want[name_][battle]:
+				errs.append("%s, battle %d ends at step %d, lean %s, done %s" % [name_, battle + 1, p.step, p.lean, p.done])
+	Pace._next = 0
+	Pace._next_lean = false
