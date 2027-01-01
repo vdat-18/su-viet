@@ -8,7 +8,7 @@ extends RefCounted
 ## A connector (all functions optional), docs/ui/18-ban-3d.md "Viết một cảnh":
 ##   cast(run) -> Array            models it will use, "name/variant"
 ##   still(run) -> Array           things that never move, rows as world/field.gd props()
-##   step(v, run, delta, calm)     every frame: v.put(...), v.fx..., v.water_level, v.land_.want_day
+##   step(v, run, delta, calm)     every frame: v.put / flame / smoke / burst / glint, v.water_level, v.land_.want_day
 ##   marks(c, run)                 rings, arcs and lines on the ground INSTEAD of every drawing hook of the 2D rule
 ##   words(run) -> Array           rules_kit.word(...) ...
 ##   edges(run) -> Array           [{p, color}]: an arrow at the rim while p is out of the picture
@@ -89,8 +89,8 @@ func step(delta: float) -> void:
 		v.put("flag/0", run.army._banner, 0.0, 1.2, UI.RED)
 	_folk(delta)
 	_event()
-	if run.secrets != null and is_instance_valid(run.secrets.glint) and run.secrets.glint.visible and v.fx.has_method("glint"):
-		v.fx.glint(run.secrets.spot)
+	if run.secrets != null and is_instance_valid(run.secrets.glint) and run.secrets.glint.visible:
+		v.glint(run.secrets.spot)
 	if _has("step"):
 		link.step(v, run, delta, v._calm)
 

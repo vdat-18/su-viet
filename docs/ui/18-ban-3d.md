@@ -1,18 +1,100 @@
 # 18. Bản 3D của trận đánh
 
-Luật chơi vẫn là 2D. `src/game/run.gd` tính mọi thứ bằng `Vector2` như cũ; `src/view3d/` chỉ **đọc** kết quả rồi dựng hình. Không có cờ `view: "3d"` thì không một tệp nào ở đây được nạp vào trận. Trận đầu tiên có 3D là Bạch Đằng 938 (`ep11_bachdang938`).
+Luật chơi vẫn là 2D. `src/game/run.gd` tính mọi thứ bằng `Vector2` như cũ; `src/view3d/` chỉ **đọc** kết quả rồi dựng hình. Không có cờ `view: "3d"` thì không một tệp nào ở đây được nạp vào trận. Trận đầu tiên có 3D là Bạch Đằng 938 (`ep11_bachdang938`); cả 38 trận đều mở được trong 3D, mỗi trận một tệp cảnh `src/data/view3d/<mã bài>.json`.
 
 Tư liệu và phiếu dựng từng mô hình (nguồn sử, cỡ, màu): `docs/research/938-3d.md`. Đọc phiếu trước khi dựng.
 
 ## Mở bản 3D
 | Cách | Ở đâu |
 |---|---|
-| Nút "Bản 3D (thử)" trên thẻ Bạch Đằng 938 (Dòng thời gian), cả khi thẻ còn khóa | mọi bản |
-| `play/?3d=1` | trang thật lẫn localhost |
+| Nút "Bản 3D (thử)" trên thẻ của trận có `"button": true` trong tệp cảnh (Dòng thời gian), cả khi thẻ còn khóa | mọi bản |
+| `play/?3d=1` (938), `play/?3d=1&ep=ep20` (trận bất kỳ, kể cả chưa có nút) | trang thật lẫn localhost |
 | `Fx.goto("run", {"episode": "ep11_bachdang938", "view": "3d"})` | trong mã |
 | `?args=--scene=run,--ep=ep11_bachdang938,--nobrief,--view=3d` | chỉ localhost |
 
-Thêm trận khác: thêm mã bài vào `IN_3D` trong `src/ui/timeline.gd`, rồi xem trận đó (trận trên bộ và sông lớn đã mở được trong kiểm thử, nhưng chưa ai chỉnh hình).
+Làm một trận khác: mục "Viết một cảnh" ngay dưới đây.
+
+## Viết một cảnh
+Một trận = **một tệp JSON** (ai là ai, màu đất, vật trang trí) và, nếu luật của trận có đồ vật riêng, **một bộ nối** `src/view3d/rules/<mode.rule>.gd`. Không sửa `src/game`, không sửa `view3d.gd`. Trận mẫu đủ cả hai: Rạch Gầm – Xoài Mút, `src/data/view3d/ep20_taysonraygam.json` và `src/view3d/rules/rach_gam.gd`.
+
+### Các bước
+1. Đọc mục của trận trong `19-3d-moi-tran.md` và dòng `note` của tệp cảnh (phiếu tư liệu), nhất là "Tránh".
+2. Mở trận: `bash tools/shot3d.sh url out/x "--scene=run,--ep=ep20_taysonraygam,--nobrief,--view=3d,--bot" "l w9000 s:a w7000 s:b f:3000"`. Hộp xám = thiếu mô hình (bảng lỗi ghi tên).
+3. Sửa JSON, chụp lại. Rồi viết bộ nối, chụp đủ các lúc của luật (chưa có gì, đang làm, xong).
+4. `EPS=ep20 bash tools/godot.sh --headless --path . -s res://tests/view3d_scenes_tests.gd --quit-after 90000` (bỏ `EPS` = cả 38 trận).
+5. Đạt rồi mới đặt `"button": true`.
+
+### Tệp cảnh
+```json
+{
+ "note": "docs/research/3d-can-hien-dai.md",
+ "button": false,
+ "cast": {
+  "light": "siam_boat/0",
+  "boss":  {"m": "general/15", "boat": "siam_boat/3"},
+  "hero":  {"m": "hero_young", "boat": "light_boat/8"},
+  "ally:spear": "light_boat/9",
+  "hero_ally": {"m": "hero_friend/11", "boat": "light_boat/8"}
+ },
+ "end": "flee",
+ "ground": {"grass": "#5f7a44", "grass2": "#4a6a3c", "earth": "#7a664a", "day": "#ffdcc0", "mist": "#d8a888"},
+ "water": {"tone": "#4f7f80", "deep": "#2f5f6c", "sea": "none"},
+ "props": [{"m": "tree/6", "at": [0.05, -0.03], "s": 1.1}]
+}
+```
+| Khóa | Nghĩa |
+|---|---|
+| `cast` | vai → `"mô hình/kiểu"` hoặc `{m, boat, ride, size, tint, as, turn}`. Vai: `hero`, `light`, `archer`, `heavy`, `shield`, `charger` (hai vai này thiếu thì là `light`), `boss`, `hero_ally`, `target` (vật phải giữ), `ally:<loại lính>`, `stake` (cọc), `folk` (dân chờ cứu). `hero` không ghi kiểu thì kiểu 0/1/2 theo vũ khí cung/giáo/chèo |
+| `boat`, `ride` | người đứng trên thuyền, ngồi trên voi ngựa: chỗ đứng lấy từ hằng `BOSS_AT`, `RIDER_AT`, `HERO_AT` của mô hình thuyền, con vật |
+| `as` | `person` (tự cao 4,6–10 m theo vai), `boat`, `beast`, `cloud` (không đổ vòng địch), `fort` (đứng yên, quay mặt về người xem, xoay thêm bằng `turn`). Thường không cần ghi: trên bộ là `person`, dưới nước là `boat` |
+| `end` | chỉ huy thua thì: `yield` quỳ xuống (mặc định), `caught` bị bắt, `flee` chạy, `wreck` thuyền vỡ, `calm` tan đi (bão, lũ), `silent` súng im, khói |
+| `fall` | `"leave"`: lính lui khỏi trận chứ không ngã (thế kỷ 20) |
+| `shot` | `{"enemy": "projectile/4"}`: đạn của địch (2 tên lửa, 3 đá, 4 đạn súng) |
+| `ground`, `water` | thiếu màu nào thì lấy màu bản đồ 2D. `day` = màu nắng, `sea` = `none`/`east`/`west` |
+| `features` | đổi đá, tường, chòi, rừng của bản đồ: `{"rock": {"m": "rock/2", "scale": 1.2}, "hut": "none"}`. Chân luôn đúng chỗ luật chặn |
+| `border`, `mounds`, `fx` | cây quanh bản đồ `{"north": [...], "every": 52}`; gò `{"at", "r", "h"}` (m); `{"rain", "wind", "embers"}` 0..1 |
+| `props` | `m`, `at` (phần của bản đồ, ngoài 0..1 là ngoài vùng đi được), `s`, `tall`, `turn` (độ; 0 = nhìn về bắc), `y`, `haze`, `extra` (bỏ khi hiệu ứng nhẹ), `thin` (mờ khi che nhân vật). Vật cao, rộng đặt **ngoài** vùng đi được: trong vùng, người chơi tưởng nó chặn đường |
+
+### Bộ nối của một luật
+Tên tệp = `mode.rule` của trận (trận Như Nguyệt: `line.gd`). `extends RefCounted`, chỉ viết hàm nào cần, chỉ **đọc** `run.rule`, không gọi `randf()`/`randi()` chung (trận sẽ khác đi, kiểm thử báo ngay).
+
+| Hàm | Việc |
+|---|---|
+| `cast(run) -> Array` | mọi `"mô hình/kiểu"` mà `step` sẽ đặt, để dựng trước; quên thì kiểm thử báo "built in mid-fight" |
+| `still(run) -> Array` | vật đứng yên cả trận: hàng `[mô hình, kiểu, Transform3D, màu, mờ, bỏ khi nhẹ, 0.0]` |
+| `step(v, run, delta, calm)` | mỗi khung: `v.put(khóa, chỗ, góc, cỡ, màu, custom, cao)`, `v.flame(chỗ, cỡ, cao)`, `v.smoke`, `v.burst`, `v.glint`; `v.water_level = m` (lũ), `v.land_.want_day = Color` (trời tối dần). `calm` = giảm chuyển động |
+| `marks(c, run)` | vòng, vệt dưới đất, tọa độ trận, vẽ bằng `DrawKit`/`Kit.ring`. Có hàm này thì **mọi** hình 2D của luật (`draw_world`, `draw_spot`, `draw_near`, `draw_overlay`) tắt; chưa có bộ nối thì các hình ấy nằm phẳng trên đất như cũ |
+| `key(run) -> int` | dấu dưới đất chỉ vẽ lại khi số này đổi; đang nhấp nháy thì trả `Kit.beat()` |
+| `words(run) -> Array` | `Kit.word(chỗ, chữ, dòng nhỏ, thanh 0..1, cao mấy mét)`: chữ luôn đứng thẳng. Chữ lấy từ tệp chữ của luật (`run.rule._s("...")`), không viết cứng |
+| `edges(run) -> Array` | `[{"p": chỗ, "color": màu}]`: mũi tên ở mép khi chỗ ấy ngoài màn hình |
+
+Đã có sẵn cho mọi trận, đừng làm lại: cờ của đội trưởng và cờ trắng, cờ giữ chỗ của quân mình, dân chờ cứu, xe và bè của sự kiện, thanh máu vật phải giữ, lá ẩn nấp, ánh lấp lánh, tinh anh.
+
+Ví dụ rút gọn từ `rach_gam.gd`:
+```gdscript
+extends RefCounted
+const Kit := preload("res://src/view3d/rules_kit.gd")
+
+func cast(_run) -> Array:
+	return ["flag/0"]
+
+func step(v, run, _delta: float, _calm: bool) -> void:
+	var r = run.rule
+	Kit.flag(v, r._ring(), 1.0 if r.sprung else r.ring_prog)        # cờ: nâu, vàng khi đang làm, đỏ khi xong
+	for b: Dictionary in r.burning.values():
+		if is_instance_valid(b["u"]):
+			v.flame(b["u"].position, 1.4, 1.6)
+
+func marks(c: Node2D, run) -> void:
+	Kit.ring(c, run.rule._ring(), run.rule.RING_R, run.rule.ring_prog)
+
+func key(run) -> int:
+	return Kit.beat() if run.rule.ring_prog > 0.0 else 0
+
+func words(run) -> Array:
+	return [Kit.word(run.rule._ring(), run.rule._s("rg_lookout"), "✓" if run.rule.sprung else "", run.rule.meter, 9.0)]
+```
+Vòng dưới đất luôn đúng bằng bán kính của luật (lấy hằng của luật, không chép số). Không chỉ dựa vào màu: cờ kèm dấu ✓ hoặc thanh.
 
 ## Trục và đơn vị
 - 1 đơn vị = 1 mét = 10 px của trận (`Coords.M = 0.1`). Trận `(x, y)` thành `(x*0.1, cao, y*0.1)`: Đông là +X, Nam là +Z, lên là +Y.
@@ -31,7 +113,11 @@ Thêm trận khác: thêm mã bài vào `IN_3D` trong `src/ui/timeline.gd`, rồ
 | `figure_kit.gd` | một người: `person(k, look)`, `held(k, "spear")` |
 | `troop_kit.gd` | tay chân, đầu, vũ khí của lính thường hai phe (rẻ hơn `figure_kit`, cùng khớp) |
 | `troop_poses.gd` | bảng thế đứng, lấy đà, ra đòn của gươm, cung, giáo, nỏ; đổi số ở đây, không phải trong shader |
-| `models.gd` | danh sách `LIST`, `mesh(tên, kiểu)` có nhớ sẵn |
+| `models.gd` | `mesh(tên, kiểu)` có nhớ sẵn, nạp theo tên tệp; thiếu mô hình thì hộp xám và ghi vào `missing`. `LIST` = bộ của trận 938 |
+| `scenes.gd` | đọc `src/data/view3d/*.json`: ai là mô hình nào, cao bao nhiêu, thua thì ra sao |
+| `extras.gd` | những gì không phải lính, không phải đất: cờ, dân, xe, chữ, mũi tên; gọi bộ nối luật |
+| `rules_kit.gd`, `rules/` | ba mảnh sẵn và bộ nối của từng luật |
+| `world/field.gd`, `world/air.gd` | đá, tường, rừng, đường của bản đồ 2D; mưa gió, lửa khói |
 | `models/*.gd` | mỗi mô hình một tệp |
 | `world/land.gd` | hai bờ, chiều cao đất; `props()` = cây, nhà, núi đứng ở đâu (cờ cuối = bỏ khi "hiệu ứng nhẹ"); `step()` = người trên bờ, cò bay, màu theo giờ (sáng, trưa, vàng lúc triều rút: uniform `day` của ba shader) |
 | `models/sky.gd` | trời, mặt trời, mây cuối sông: chỉ thấy lúc mở màn |
@@ -114,7 +200,6 @@ Kiểu lính: `soldier_viet` 0 chèo (khăn chàm), 1 giáo và khiên gỗ, 2 c
 3. Hai phe vẫn phân biệt được khi chuyển ảnh sang đen trắng.
 
 ## Còn đơn giản
-- Xe, bè của sự kiện vẽ phẳng trên mặt nước, chưa có mô hình.
 - Trận có sương: chưa có viền sương 3D. Trận trên bộ: lính có mô hình, địa hình đá, tường thì còn sơ sài.
 - Các móc `draw_edge` của mô-đun nhiệm vụ chưa hiện trong 3D (Bạch Đằng 938 không cần).
 - Màn dạy chơi đầu tiên (`first_tide`) vẫn là 2D.
