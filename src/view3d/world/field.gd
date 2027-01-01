@@ -418,8 +418,10 @@ func _wall(t: String, a: Vector2, b: Vector2, r: float, extra := false) -> void:
 	var high := minf(lerpf(1.0, wide, 0.5), TALLEST / span.y) * _feature(t, "scale", 1.0)
 	var turn := -d.angle() + (0.0 if level else PI * 0.5)
 	var sc := Vector3(along, high, wide) if level else Vector3(wide, high, along)
+	var f = scene.get("features", {}).get(t)
+	var tint := Color(str(f.get("tint", "#ffffff"))) if f is Dictionary else Color.WHITE   # burnt earth instead of grass (ep25)
 	for i in n:
-		_put(what, a.lerp(b, (i + 0.5) / n), sc, turn, Color.WHITE, 0.0, extra, THIN)
+		_put(what, a.lerp(b, (i + 0.5) / n), sc, turn, tint, 0.0, extra, THIN)
 	counts[t] = int(counts.get(t, 0)) + n
 
 

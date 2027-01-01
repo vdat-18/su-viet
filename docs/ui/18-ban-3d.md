@@ -51,7 +51,7 @@ Một trận = **một tệp JSON** (ai là ai, màu đất, vật trang trí) v
 | `fall` | `"leave"`: lính lui khỏi trận chứ không ngã (thế kỷ 20) |
 | `shot` | `{"enemy": "projectile/4"}`: đạn của địch (2 tên lửa, 3 đá, 4 đạn súng) |
 | `ground`, `water` | thiếu màu nào thì lấy màu bản đồ 2D. `day` = màu nắng, `sea` = `none`/`east`/`west` |
-| `features` | đổi đá, tường, chòi, rừng của bản đồ: `{"rock": {"m": "rock/2", "scale": 1.2}, "hut": "none"}`. Chân luôn đúng chỗ luật chặn |
+| `features` | đổi đá, tường, chòi, rừng của bản đồ: `{"rock": {"m": "rock/2", "scale": 1.2}, "hut": "none"}`; tường, lũy thêm được `"tint"`. Chân luôn đúng chỗ luật chặn |
 | `border`, `mounds`, `fx` | cây quanh bản đồ `{"north": [...], "every": 52}`; gò `{"at", "r", "h"}` (m); `{"rain", "wind", "embers"}` 0..1 |
 | `view` | `{"north": 8}`: máy quay nhìn lên phía bắc thêm chừng ấy mét (tàu ngoài khơi, núi xa); tướng vẫn ở trong hình |
 | `patches` | mảng đất phẳng để nhìn, không chặn ai: `{"kind": "trodden", "at": [0.7, 0.5], "r": [24, 30]}` (m); `kind`: `trodden` sân nện, `road`, `marsh`, `wood` |
