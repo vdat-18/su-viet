@@ -427,6 +427,7 @@ func test_card(errs: Array) -> void:
 			t.queue_free()
 			await process_frame
 	loc.lang = lang
+	save.set_v("unlock_all", false)   # or a companion joins in the next tests, whose greeting needs the main scene
 
 
 func test_entries(errs: Array) -> void:
