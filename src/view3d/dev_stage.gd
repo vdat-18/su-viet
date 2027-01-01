@@ -10,6 +10,8 @@ extends Node
 ##   vista:10   the opening look over the river, held at that percentage of its time
 ## With ":low" behind it (gold:30:low): lighter effects.
 ##   marks      every kind of warning at once
+##   warp:60    that many seconds of the battle at five times the speed, the hero cannot die; then as usual (with --bot)
+##   boss:5     the same until five seconds after the commander has come; he cannot be beaten for half a minute
 
 var run
 var _what := ""
@@ -43,6 +45,13 @@ func _process(delta: float) -> void:
 			run.tide = 0.9
 			while run.enemies.size() < _n:
 				_put(["light", "light", "archer", "light", "heavy"][_i % 5])
+		"warp", "boss":
+			var b = run.boss if is_instance_valid(run.boss) else null
+			if b != null and _what == "boss":
+				_fall += delta
+				if _fall < 30.0 + _n:
+					b.hp = maxf(b.hp, b.max_hp * 0.4)
+			Engine.time_scale = 5.0 if (run.time_total < _n if _what == "warp" else _fall < 0.95 + _n) else 1.0
 		"low":
 			run.phase_t = 0.0
 			run.stakes_left = 3   # the flood waits for the last stake
@@ -95,7 +104,13 @@ func _process(delta: float) -> void:
 				e.lunge_len = 220.0
 
 
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
+
+
 func _begin() -> void:
+	if _what in ["warp", "boss"]:
+		return
 	run.wave_queue.clear()
 	if _what in ["ebb", "low", "marks", "tide", "fall"]:
 		var was: Vector2 = run.player.position
