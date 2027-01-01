@@ -1,0 +1,123 @@
+extends MeshInstance3D
+## The 2D marks that belong on the ground (warning circles, charge lanes, aim lines, the dash ring, event goals), drawn by
+## the very same painters as the 2D battle into a transparent viewport and laid flat on the water. One battle pixel is
+## one pixel of it, so a circle covers exactly what the rules hit. It renders only while there is something to show.
+
+const Coords := preload("res://src/view3d/coords.gd")
+const SHADER := preload("res://src/view3d/shaders/decal.gdshader")
+const DrawKit := preload("res://src/game/draw_kit.gd")
+const AREA := Vector2(1440, 960)   # battle pixels covered, round the middle of the picture
+
+var run
+var port: SubViewport
+var pen: Node2D
+var busy := false
+var renders := 0                   # how often it was painted (tests, tuning)
+var _corner := Vector2.ZERO
+var _scale := 1.0
+
+
+func setup(r) -> void:
+	run = r
+	port = SubViewport.new()
+	port.transparent_bg = true
+	port.disable_3d = true
+	port.gui_disable_input = true
+	port.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	port.render_target_clear_mode = SubViewport.CLEAR_MODE_ALWAYS
+	add_child(port)
+	pen = Node2D.new()
+	pen.draw.connect(_paint)
+	port.add_child(pen)
+	var q := PlaneMesh.new()
+	q.size = AREA * Coords.M
+	mesh = q
+	var m := ShaderMaterial.new()
+	m.shader = SHADER
+	m.render_priority = 3
+	m.set_shader_parameter("canvas", port.get_texture())
+	material_override = m
+	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	set_low(false)
+
+
+## Half the resolution under low effects.
+func set_low(low: bool) -> void:
+	_scale = 0.5 if low else 1.0
+	port.size = Vector2i(AREA * _scale)
+	pen.scale = Vector2.ONE * _scale
+
+
+## After the camera: `middle` = what it looks at (battle pixels), `y` = the height of the water or the ground.
+func step(middle: Vector2, y: float) -> void:
+	var now := _wanted()
+	if now or busy:   # once more after the last mark, to leave it empty
+		_corner = (middle - AREA * 0.5).round()
+		pen.position = -_corner * _scale
+		pen.queue_redraw()
+		port.render_target_update_mode = SubViewport.UPDATE_ONCE
+		position = Coords.to3(_corner + AREA * 0.5, y)
+		renders += 1
+	busy = now
+	visible = now
+
+
+func _wanted() -> bool:
+	if run.dash_cd_t > 0.0 or run.swing_t > 0.0 or run.line_rule or run._mark_midstream() or run.tut >= 0:
+		return true
+	if (run.zero_in != null and run.zero_in.wind_t > 0.0) or (run.coach != null and run.coach.overlay_active()):
+		return true
+	if run.elites != null and (run.elites.fire_t > 0.0 or is_instance_valid(run.elites.champ)):
+		return true
+	if run.events != null and (str(run.events.state) == "on" or run.events._tick_t > 0.0):
+		return true
+	if run.boons != null and not (run.boons.patches.is_empty() and run.boons.burns.is_empty() and run.boons.rings.is_empty() and run.boons.darts.is_empty()):
+		return true
+	for e: Unit in run.enemies:
+		if is_instance_valid(e) and (e.charge_t > 0.7 or e.has_marks()):
+			return true
+	for m in run._modules():
+		if m == null or m == run.coach or m == run.boons:
+			continue
+		if m.has_method("draw_spot") and (not "folk" in m or not m.folk.is_empty()):
+			return true
+		if m.has_method("draw_world") or (m.has_method("draw_overlay") and (not m.has_method("overlay_active") or m.overlay_active())):
+			return true
+	return false
+
+
+func _paint() -> void:
+	run._hook("draw_world", [pen])
+	if run.line_rule:
+		pen.draw_line(Vector2(-240, run.LINE_Y), Vector2(run.WW + 240.0, run.LINE_Y), Color(1, 1, 1, 0.4) if run.line_hp > 3 else Color(0.85, 0.15, 0.1, 0.8), 4.0)
+	if run._mark_midstream():
+		run._draw_midstream(pen)
+	run._hook("draw_spot", [pen])
+	if run.zero_in != null:
+		run.zero_in.draw_ground(pen)
+	if run.elites != null:
+		run.elites.draw_ground(pen)
+		if is_instance_valid(run.elites.champ) and not run.elites._marks.is_empty() and is_instance_valid(run.elites._marks[0]):
+			pen.draw_set_transform(run.elites.champ.position)
+			run.elites._marks[0].paint(pen)
+			pen.draw_set_transform(Vector2.ZERO)
+	if run.events != null:
+		run.events.draw_ground(pen)
+	for e: Unit in run.enemies:
+		if not is_instance_valid(e):
+			continue
+		if e.charge_t > 0.7:
+			DrawKit.warn_lane(pen, e.position, e.charge_dir, 392.0 + e.radius, e.radius * 1.6, 1.0 - (e.charge_t - 0.7) / 0.8,
+				run.Pal.pick("bad", UI.RED), e.charge_t <= 0.7 + run.CL.AIM_LOCK)
+		if e.has_marks():
+			pen.draw_set_transform(e.position)
+			e._draw_marks(e.fog_alpha, pen)
+			pen.draw_set_transform(Vector2.ZERO)
+	if is_instance_valid(run.player):
+		run._draw_hero_marks(pen)
+		if run.tut >= 0 and not run.hud_touchy:
+			run._draw_practice(pen)
+		run._hook("draw_near", [pen])
+	for m in run._modules():
+		if m != null and m.has_method("draw_overlay") and (not m.has_method("overlay_active") or m.overlay_active()):
+			m.draw_overlay(pen)

@@ -86,6 +86,7 @@ var _d_stuck := false
 # all units (`bars`, set by run.gd), moved with the unit and rebuilt only when it changes.
 const TURN := 0.05             # radians a shield or a self-drawn boat may turn before its marks are drawn again
 var drawn_look := false        # draws its own body in _draw() (army.gd people and animals)
+var in_3d := false             # the 3D view (src/view3d) shows this unit: nothing is drawn here
 var bars: Node2D = null        # null: the bar is part of _draw()
 var _body := RID()
 var _body_on := false
@@ -116,6 +117,9 @@ func _process(delta: float) -> void:
 	var animating := stuck_t > 0.0 or wind_t > 0.0 or ((flash > 0.0 or squash_t > 0.0) and not _body_on)   # these change every frame
 	squash_t = maxf(0.0, squash_t - delta)
 	flash = maxf(0.0, flash - delta * 4.0)
+	if in_3d:
+		_d_hp = hp
+		return
 	if bars != null and (_bar_on or hp < max_hp):
 		_sync_bar()
 	var own := tex != null and art == null and kind != "player" and not drawn_look
@@ -288,20 +292,27 @@ func _draw() -> void:
 	_draw_marks(a)
 
 
+## Anything for _draw_marks() to show?
+func has_marks() -> bool:
+	return stuck_t > 0.0 or wind_t > 0.0 or foe == "shield" or is_open()
+
+
 ## Everything over the figure: guard, openings, telegraphs, the stuck ring and (without a bar layer) the health bar.
-func _draw_marks(a: float) -> void:
+## `on`: where to draw instead of on this node, its origin at the unit (the ground canvas of the 3D view).
+func _draw_marks(a: float, on: CanvasItem = null) -> void:
+	var ci: CanvasItem = self if on == null else on
 	if foe == "shield":
-		_draw_guard(a)
+		_draw_guard(ci, a)
 	elif is_open():  # takes more damage
-		DrawKit.good_ring(self, Vector2.ZERO, radius + 9.0, Color(UI.GOLD, a))
+		DrawKit.good_ring(ci, Vector2.ZERO, radius + 9.0, Color(UI.GOLD, a))
 	if wind_t > 0.0:
-		_draw_telegraph(a)
+		_draw_telegraph(ci, a)
 	if is_stuck():
-		DrawKit.inked_ring(self, Vector2.ZERO, radius + 6.0, Color(Pal.pick("bad", Color(0.85, 0.15, 0.1)), a))
+		DrawKit.inked_ring(ci, Vector2.ZERO, radius + 6.0, Color(Pal.pick("bad", Color(0.85, 0.15, 0.1)), a))
 		for i in 3:
 			var ph := Time.get_ticks_msec() * 0.004 + i * 2.0
-			DrawKit.disc(self, Vector2(sin(ph) * 14.0, -radius - 8.0 - fmod(ph * 6.0, 18.0)), 4.0, Color(1, 1, 1, 0.5 * a))
-	if bars == null and hp < max_hp and a > 0.5:
+			DrawKit.disc(ci, Vector2(sin(ph) * 14.0, -radius - 8.0 - fmod(ph * 6.0, 18.0)), 4.0, Color(1, 1, 1, 0.5 * a))
+	if on == null and bars == null and hp < max_hp and a > 0.5:
 		_draw_bar()
 
 
@@ -324,7 +335,7 @@ func _bar_parts() -> Array:
 
 
 ## The guarded arc in front of a shield bearer: thick while up, two thin stubs while broken.
-func _draw_guard(a: float) -> void:
+func _draw_guard(ci: CanvasItem, a: float) -> void:
 	var up := guard_t <= 0.0
 	var half := deg_to_rad(CombatLogic.SHIELD_ARC_DEG)
 	var r := radius + 14.0
@@ -333,20 +344,20 @@ func _draw_guard(a: float) -> void:
 			continue
 		var p := Vector2.from_angle(heading - half + half * i / 3.0) * r
 		var q := Vector2.from_angle(heading - half + half * (i + 1) / 3.0) * r
-		DrawKit.line_q(self, p, q, 11.0 if up else 6.0, Color(0.1, 0.05, 0.02, (0.85 if up else 0.4) * a))
-		DrawKit.line_q(self, p, q, 6.0 if up else 3.0, Color(0.86, 0.9, 0.95, (1.0 if up else 0.5) * a))
+		DrawKit.line_q(ci, p, q, 11.0 if up else 6.0, Color(0.1, 0.05, 0.02, (0.85 if up else 0.4) * a))
+		DrawKit.line_q(ci, p, q, 6.0 if up else 3.0, Color(0.86, 0.9, 0.95, (1.0 if up else 0.5) * a))
 
 
 ## Flat shapes only (DrawKit marks): an archer's aim line, a charger's lunge lane, or the circle a heavy is about to slam.
-func _draw_telegraph(a: float) -> void:
+func _draw_telegraph(ci: CanvasItem, a: float) -> void:
 	var red := Color(Pal.pick("bad", Color(0.85, 0.15, 0.1)), a)
 	var k := 1.0 - clampf(wind_t / maxf(wind_max, 0.01), 0.0, 1.0)
 	var locked := wind_t <= CombatLogic.AIM_LOCK
 	if wind_kind == "heavy" or wind_kind == "hazard":
-		DrawKit.warn_ring(self, Vector2.ZERO, HAZARD_R if wind_kind == "hazard" else CombatLogic.SLAM_R, k, red, locked)
+		DrawKit.warn_ring(ci, Vector2.ZERO, HAZARD_R if wind_kind == "hazard" else CombatLogic.SLAM_R, k, red, locked)
 	elif wind_kind == "charge":
 		var dir := (aim_at - position).normalized()
-		DrawKit.warn_lane(self, dir * radius, dir, lunge_len - radius, radius * 1.5, k, red, locked)
+		DrawKit.warn_lane(ci, dir * radius, dir, lunge_len - radius, radius * 1.5, k, red, locked)
 	else:
 		var to := aim_at - position
-		DrawKit.aim_line(self, to.limit_length(radius), to, red, locked)
+		DrawKit.aim_line(ci, to.limit_length(radius), to, red, locked)

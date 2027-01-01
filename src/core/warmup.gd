@@ -32,6 +32,10 @@ const BATTLE := [
 	["res://src/game/events.gd", 70], ["res://src/game/secrets.gd", 84], ["res://src/game/target_watch.gd", 40],
 	["res://src/game/drops.gd", 15], ["res://src/game/zero_in.gd", 8],
 ]
+## A battle with args.view == "3d" compiles these first, one a frame behind the cover (run._build).
+const VIEW3D: Array[String] = [
+	"res://src/view3d/mesh_kit.gd", "res://src/view3d/models.gd", "res://src/view3d/fx3d.gd", "res://src/view3d/view3d.gd",
+]
 ## Idle menu time: what a new player opens next, then what opens in the middle of a fight, then the big screens, their larger parts on their own.
 const LATER := [
 	["res://src/game/first_tide.gd", 60], ["res://src/ui/story.gd", 157],

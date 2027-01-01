@@ -117,6 +117,7 @@ var boss_frac_left := -1.0    # health fraction of a boss that sailed away
 var cam_kick := Vector2.ZERO
 var swing_full := false
 var swing_r := 105.0
+var view3d = null              # src/view3d/view3d.gd with args.view == "3d": the same battle drawn in 3D; null = the 2D picture
 var drops = null               # drops.gd: what the hero's kills leave on the ground
 var zero_in = null             # zero_in.gd: stones at a hero who stays in one place
 var corpses: Array = []       # fading copies of dead units (cosmetic): {p, tex, h, r, rot, face, c, age}
@@ -565,7 +566,7 @@ func _ready() -> void:
 	if staged:
 		await _breath()   # the panels are laid out and drawn in one frame, the battlefield in the next
 		process_mode = Node.PROCESS_MODE_INHERIT
-		show()
+		visible = view3d == null
 	is_built = true
 	built.emit()
 
@@ -588,7 +589,7 @@ func _build() -> void:
 	short = (bool(args.get("short", false)) or OS.get_cmdline_user_args().has("--short")) and not endless  # --short: test hook
 	if short:
 		cycles = 1
-	bot =OS.get_cmdline_user_args().has("--bot")
+	bot = OS.get_cmdline_user_args().has("--bot") or bool(args.get("bot", false))
 	bot_passive = OS.get_cmdline_user_args().has("--passive")
 	heat = int(Save.get_v("heat", 0))
 	boss_only = bool(args.get("boss_only", false)) or OS.get_cmdline_user_args().has("--boss-only")  # --boss-only: test hook
@@ -627,6 +628,11 @@ func _build() -> void:
 	await _breath()
 
 	hitfx.setup(self)
+	if str(args.get("view", "")) == "3d":
+		for path: String in Warmup.VIEW3D:
+			Warmup.take(path)
+			await _breath()
+		view3d = _module("res://src/view3d/view3d.gd")
 	_make_world_layers()  # before the terrain, so they draw under it
 	terrain = _module("res://src/game/terrain.gd")
 	if terrain:
@@ -642,7 +648,8 @@ func _build() -> void:
 	bar_layer = Node2D.new()
 	layer_units.child_entered_tree.connect(func(n: Node):
 		if n is Unit:
-			(n as Unit).bars = bar_layer)
+			(n as Unit).bars = bar_layer
+			(n as Unit).in_3d = view3d != null)
 	layer_units.add_child(DrawKit.Shadows.new())  # must stay the first child
 	add_child(bar_layer)
 	layer_proj = Node2D.new()
@@ -703,6 +710,9 @@ func _build() -> void:
 		zero_in = _attach("res://src/game/zero_in.gd")
 		if zero_in != null:
 			move_child(zero_in, layer_units.get_index())
+	if view3d != null:
+		add_child(view3d)
+		await view3d.setup(self)
 	Music.play(Music.mood_for_episode(str(ep.get("id", ""))))
 	if mode.has("boss"):
 		Music.prewarm(["boss"])   # win and lose wait for the first panel (_open_quiz, _open_upgrades)
@@ -925,6 +935,11 @@ func _make_overlay() -> void:
 func _read_low_fx() -> void:
 	DrawKit.low = bool(Save.get_v("low_fx", false))
 	DrawKit.Shadows.off = DrawKit.low
+
+
+## Where a battle position is on the screen in the 3D view, `up` metres above the ground. 2D code asks the canvas.
+func _seen_at(p: Vector2, up := 0.0) -> Vector2:
+	return view3d.to_screen(p, up)
 
 
 ## The part of the world on screen (co-op may zoom out).
@@ -1526,7 +1541,7 @@ func _clear_buttons(delta: float) -> void:
 		var see := get_viewport().canvas_transform
 		for u in [player, boss, _nearest_enemy(player.position)]:
 			if u != null and is_instance_valid(u):
-				at.append(see * u.position)
+				at.append(see * u.position if view3d == null else _seen_at(u.position, 1.0))
 		touch.call("fighters_at", at)
 	touch.call("fade", delta)
 
@@ -2303,7 +2318,7 @@ func _aim_dir() -> Vector2:
 	if joy.length() > 0.4:
 		return joy.normalized()
 	if _aims_by_mouse():
-		var m := get_global_mouse_position() - player.position
+		var m: Vector2 = (get_global_mouse_position() if view3d == null else view3d.pointer()) - player.position
 		if m.length() >= 4.0:
 			return m.normalized()
 	else:
@@ -3720,6 +3735,8 @@ func _breach(e: Unit) -> void:
 func _remove_enemy(e: Unit, _killed: bool) -> void:
 	enemies.erase(e)
 	if is_instance_valid(e):
+		if view3d != null:
+			view3d.unit_left(e, _killed)
 		e.queue_free()
 
 
@@ -3933,7 +3950,7 @@ func _gain(pic: String, n: int, to: Control) -> void:
 	HudSkin.flush()
 	var size := row.get_combined_minimum_size()
 	var side := -0.5 if pic != "coin" else 0.5   # health and merit rise side by side
-	var from := player.get_global_transform_with_canvas().origin + Vector2(size.x * (side - 0.5) + 14.0 * signf(side), -player.tex_h * 0.5 - 40.0)
+	var from := (player.get_global_transform_with_canvas().origin if view3d == null else _seen_at(player.position, 1.0)) + Vector2(size.x * (side - 0.5) + 14.0 * signf(side), -player.tex_h * 0.5 - 40.0)
 	from = from.clamp(Vector2(8.0, 120.0), Vector2(VW - size.x - 8.0, H - 60.0))
 	row.position = from
 	var tw := row.create_tween()
@@ -4013,6 +4030,8 @@ func _update_fx(delta: float) -> void:
 		_tips_clear = 1.0
 		_fade_tips(1.0)
 	_warm_step()
+	if view3d != null:
+		return   # it draws itself
 	_redraw_world(delta)
 	_redraw_overlay(delta)
 
@@ -4109,6 +4128,10 @@ func _draw_top(c: Node2D) -> void:
 				c.draw_set_transform(g["p"], float(g["rot"]) + PI * 0.5, Vector2.ONE)
 			c.draw_texture_rect(t, Rect2(-sz * 0.5, sz), false, Color(0.6, 0.85, 1.0, 0.45 * (1.0 - float(g["age"]) / 0.25)))
 		c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	_draw_hero_marks(c)
+
+
+func _draw_hero_marks(c: Node2D) -> void:
 	# dash cooldown ring under the player
 	if is_instance_valid(player) and dash_cd_t > 0.0:
 		var full := 1.1 * float(mods["dash_cd"])
@@ -5125,7 +5148,10 @@ func _update_hud() -> void:
 	if boss and is_instance_valid(boss):
 		hud_boss.max_value = boss.max_hp
 		hud_boss.value = boss.hp
-		hudfx.boss_see_through(player.get_global_transform_with_canvas().origin, (boss as Node2D).get_global_transform_with_canvas().origin)
+		if view3d == null:
+			hudfx.boss_see_through(player.get_global_transform_with_canvas().origin, (boss as Node2D).get_global_transform_with_canvas().origin)
+		else:
+			hudfx.boss_see_through(_seen_at(player.position), _seen_at(boss.position))
 	if phase != _prev_phase:
 		_prev_phase = phase
 		_refresh_phase_label()
@@ -5194,6 +5220,8 @@ func _fighter_under_tips() -> bool:
 			continue
 		var half := Vector2(u.radius, u.tex_h * 0.5)
 		var box := to_screen * Rect2(u.position - half, half * 2.0)
+		if view3d != null:
+			box = Rect2(_seen_at(u.position, 1.0) - half, half * 2.0)
 		if card.intersects(box):
 			return true
 	return false
@@ -5836,6 +5864,8 @@ func _end_run(win: bool) -> void:
 		"boss_hp_frac": _boss_hp_frac(), "best_combo": best_combo, "perfect_dodges": perfect_dodges, "coop": coop != null,
 		"helper": helper, "bonus": bonus, "side": (side.title() if side != null and side.has_method("title") else ""), "formation": briefing_choice,
 		"learn": Learn.on(args), "third": Goals.third_star(third), "facts_kept": facts_kept}
+	if view3d != null:
+		res["view"] = "3d"   # "again" on the results opens the same picture
 	if bot:
 		print("BOT bonus=%s side=%s" % [bonus, res["side"]])
 	var go := func():

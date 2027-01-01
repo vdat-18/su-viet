@@ -167,6 +167,8 @@ func _ready() -> void:
 		var go := _step("next", "btn_next_ep", func(): Learn.start(str(nxt["id"]), args), 240)
 		go.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var again := {"episode": ep["id"]}
+	if args.has("view"):
+		again["view"] = args["view"]
 	var played := str(args.get("difficulty", ""))
 	if played != "" and played != Diff.current():  # started from a "try Hard" button: retry the same way
 		again["difficulty"] = played
@@ -793,6 +795,8 @@ func _goals_block(goals: Array, tips: Control) -> Control:
 		if g["action"] == "difficulty":
 			var d := str(g["difficulty"])
 			var run_args := {"episode": str(args.get("episode", "")), "difficulty": d}
+			if args.has("view"):
+				run_args["view"] = args["view"]
 			row.add_child(UI.button(Loc.t("goal_btn_" + d), func(): Fx.goto("run", run_args), Vector2(150, 56)))
 	if tips != null:
 		tips.visible = false

@@ -33,22 +33,26 @@ class Mark extends Node2D:
 	var range_r := 0.0      # drummer: how far the drum reaches
 
 	func _draw() -> void:
+		paint(self)
+
+	## The ring (text "") or the name, its origin at the unit's anchor; the 3D view paints it on its own canvas.
+	func paint(o: CanvasItem) -> void:
 		if text == "":
-			DrawKit.ring(self, Vector2.ZERO, r + 18.5, (r + 18.5) * 0.55, 0.7, Color(UI.INK, 0.8))
-			DrawKit.ring(self, Vector2.ZERO, r + 16.0, (r + 16.0) * 0.55, 0.78, color)
+			DrawKit.ring(o, Vector2.ZERO, r + 18.5, (r + 18.5) * 0.55, 0.7, Color(UI.INK, 0.8))
+			DrawKit.ring(o, Vector2.ZERO, r + 16.0, (r + 16.0) * 0.55, 0.78, color)
 			if range_r > 0.0:
-				draw_set_transform(Vector2(0, -position.y))
-				DrawKit.circle_line(self, Vector2.ZERO, range_r, Color(UI.INK, 0.25), 7.0, 64)
-				DrawKit.circle_line(self, Vector2.ZERO, range_r, Color(color, 0.5), 4.0, 64)
+				var c := Vector2(0, -position.y)
+				DrawKit.circle_line(o, c, range_r, Color(UI.INK, 0.25), 7.0, 64)
+				DrawKit.circle_line(o, c, range_r, Color(color, 0.5), 4.0, 64)
 			return
 		var f: Font = UI.FONT_STRONG
 		var w := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
 		var at := Vector2(-w * 0.5 + 11.0, 0.0)
-		draw_string_outline(f, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, 7, UI.INK)
-		draw_string(f, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UI.GOLD_LIGHT)
+		o.draw_string_outline(f, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, 7, UI.INK)
+		o.draw_string(f, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UI.GOLD_LIGHT)
 		# a drawn lozenge (no font of ours is sure to have the sign) in the affix colour, like the ring
-		DrawKit.lozenge_q(self, at + Vector2(-14.0, -8.0), 10.0, UI.INK)
-		DrawKit.lozenge_q(self, at + Vector2(-14.0, -8.0), 7.0, color)
+		DrawKit.lozenge_q(o, at + Vector2(-14.0, -8.0), 10.0, UI.INK)
+		DrawKit.lozenge_q(o, at + Vector2(-14.0, -8.0), 7.0, color)
 
 
 var run = null
@@ -246,6 +250,10 @@ func _clear() -> void:
 
 
 func _draw() -> void:
+	draw_ground(self)
+
+
+func draw_ground(o: CanvasItem) -> void:
 	if fire_t <= 0.0:
 		return
-	DrawKit.warn_ring(self, fire_at, FIRE_R, 1.0 - fire_t / FIRE_WARN, Pal.pick("bad", Color(0.85, 0.15, 0.1)), fire_t <= CombatLogic.AIM_LOCK)
+	DrawKit.warn_ring(o, fire_at, FIRE_R, 1.0 - fire_t / FIRE_WARN, Pal.pick("bad", Color(0.85, 0.15, 0.1)), fire_t <= CombatLogic.AIM_LOCK)

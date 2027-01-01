@@ -1,0 +1,368 @@
+extends SceneTree
+## Headless tests of the 3D view (src/view3d): the map between battle pixels, metres and the screen; the mouse; the
+## models; a battle opens, plays and closes in 3D without an error; the rules give the same battle with the view on
+## and off; nothing of it is there when the flag is off.
+## Run:  bash tools/godot.sh --headless --path . -s res://tests/view3d_tests.gd --quit-after 6000
+
+const EP11 := "ep11_bachdang938"
+const SIZE := Vector2(1280, 720)
+
+var Coords: GDScript
+var Models: GDScript
+var _pass := 0
+var _fail := 0
+
+
+func _initialize() -> void:
+	await process_frame
+	Coords = load("res://src/view3d/coords.gd")
+	Models = load("res://src/view3d/models.gd")
+	var save: Node = root.get_node("Save")
+	var before := JSON.stringify(save.d)
+	for t: Callable in [test_round_trip, test_camera_agrees, test_heading, test_models, test_mesh_faces_out, test_off, test_opens, test_banks,
+			test_aim, test_camera_keeps_map, test_unit_falls, test_land_battle, test_closes, test_same_battle, test_entries]:
+		var errs: Array = []
+		await t.call(errs)
+		for m in errs:
+			_fail += 1
+			print("FAIL  %s: %s" % [t.get_method(), m])
+		if errs.is_empty():
+			_pass += 1
+			print("PASS  %s" % t.get_method())
+	save.d = JSON.parse_string(before)
+	print("---- %d passed, %d failed" % [_pass, _fail])
+	quit(0 if _fail == 0 else 1)
+
+
+func _make_run(episode: String, view := "3d", more := {}) -> Node:
+	var r: Node = load("res://src/game/run.gd").new()
+	var a := {"episode": episode, "no_brief": true, "helper_asked": true}
+	if view != "":
+		a["view"] = view
+	a.merge(more)
+	r.set("args", a)
+	root.add_child(r)
+	for i in 2:
+		await process_frame
+	r.state = "play"
+	r.tut = -1
+	r.set_process(false)
+	r.learn = false
+	return r
+
+
+func _free(r: Node) -> void:
+	Engine.time_scale = 1.0
+	r.queue_free()
+	for i in 2:
+		await process_frame
+
+
+func _enemy(r: Node, kind: String, at: Vector2) -> Node:
+	r._spawn(kind, at)
+	var e: Node = r.enemies.back()
+	e.position = at
+	e.spawn_t = 0.0
+	return e
+
+
+func test_round_trip(errs: Array) -> void:
+	for p: Vector2 in [Vector2.ZERO, Vector2(1280, 720), Vector2(333, 77)]:
+		if Coords.to2(Coords.to3(p, 3.0)).distance_to(p) > 0.01:
+			errs.append("px -> m -> px moved %s" % p)
+	for aspect: Vector2 in [SIZE, Vector2(1560, 720), Vector2(960, 720)]:
+		for d: float in [Coords.DIST, Coords.DIST_TOUCH]:
+			var cam: Transform3D = Coords.camera_at(Vector3(64, 0, 36), d)
+			for at: Vector2 in [Vector2(10, 10), aspect * 0.5, aspect - Vector2(5, 5), Vector2(aspect.x * 0.8, 200)]:
+				for y: float in [-1.2, 0.0, 2.2]:
+					var g: Vector2 = Coords.ground(cam, aspect, at, y)
+					var back: Vector2 = Coords.project(cam, aspect, Coords.to3(g, y))
+					if back.distance_to(at) > 0.05:
+						errs.append("screen %s on height %.1f came back as %s" % [at, y, back])
+	# straight keys: east is right, north is up, and the middle stays in the middle
+	var c: Transform3D = Coords.camera_at(Coords.to3(Vector2(640, 360)))
+	var mid: Vector2 = Coords.project(c, SIZE, Coords.to3(Vector2(640, 360)))
+	var east: Vector2 = Coords.project(c, SIZE, Coords.to3(Vector2(740, 360)))
+	var north: Vector2 = Coords.project(c, SIZE, Coords.to3(Vector2(640, 260)))
+	if mid.distance_to(SIZE * 0.5) > 0.05 or absf(east.y - mid.y) > 0.01 or east.x <= mid.x or absf(north.x - mid.x) > 0.01 or north.y >= mid.y:
+		errs.append("the picture is turned: %s %s %s" % [mid, east, north])
+
+
+func test_camera_agrees(errs: Array) -> void:
+	var v := SubViewport.new()
+	v.size = Vector2i(SIZE)
+	root.add_child(v)
+	var cam := Camera3D.new()
+	cam.fov = rad_to_deg(Coords.FOV)
+	v.add_child(cam)
+	cam.transform = Coords.camera_at(Vector3(50, 0, 30))
+	cam.make_current()
+	await process_frame
+	for p: Vector3 in [Vector3(50, 0, 30), Vector3(20, 2, 10), Vector3(85, -1, 55)]:
+		var a: Vector2 = cam.unproject_position(p)
+		var b: Vector2 = Coords.project(cam.transform, SIZE, p)
+		if a.distance_to(b) > 0.1:
+			errs.append("Camera3D says %s, coords.gd says %s" % [a, b])
+	v.queue_free()
+
+
+func test_heading(errs: Array) -> void:
+	for h: float in [0.0, PI * 0.5, PI, -2.0]:
+		var fwd: Vector3 = Basis(Vector3.UP, Coords.yaw(h)) * Vector3.FORWARD
+		if Vector2(fwd.x, fwd.z).distance_to(Vector2.from_angle(h)) > 0.001:
+			errs.append("heading %.2f points at %s" % [h, fwd])
+
+
+func test_models(errs: Array) -> void:
+	Models.clear()
+	var t0 := Time.get_ticks_usec()
+	var sum := 0
+	for id: String in Models.LIST:
+		var file: GDScript = Models.LIST[id]
+		for v in file.VARIANTS:
+			var m: ArrayMesh = Models.mesh(id, v)
+			var n: int = Models.tris(id, v)
+			sum += n
+			if m.get_surface_count() != 1:
+				errs.append("%s/%d is %d surfaces, one is allowed" % [id, v, m.get_surface_count()])
+			if n > file.TRIS:
+				errs.append("%s/%d has %d triangles, budget %d" % [id, v, n, file.TRIS])
+			if m != Models.mesh(id, v):
+				errs.append("%s/%d is not cached" % [id, v])
+	print("      all models: %d triangles in %.0f ms" % [sum, (Time.get_ticks_usec() - t0) / 1000.0])
+	# the same every time
+	var a: PackedVector3Array = Models.mesh("tree", 0).surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	Models.clear()
+	if a != Models.mesh("tree", 0).surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+		errs.append("a model came out different the second time")
+
+
+## Every face of a closed solid looks outwards, mirrored or not.
+func test_mesh_faces_out(errs: Array) -> void:
+	var Kit: GDScript = load("res://src/view3d/mesh_kit.gd")
+	for flip: bool in [false, true]:
+		for shape: Callable in [func(k): k.box(Vector3(2, 1, 3)), func(k): k.box(Vector3(2, 1, 3), Vector3.ZERO, 0.2), func(k): k.ball(1.0), func(k): k.cone(1.0, 2.0, Vector3(0, -1, 0)),
+				func(k): k.beam(Vector3(-1, -1, 0), Vector3(1, 1, 0), 0.3, 0.2), func(k): k.tube(PackedVector3Array([Vector3(0, -1, 0), Vector3(0, 1, 0)]), 0.4)]:
+			var k = Kit.new()
+			if flip:
+				k.xf = Transform3D(Basis.from_scale(Vector3(-1, 1, 1)), Vector3.ZERO)
+			shape.call(k)
+			var arr: Array = k.commit().surface_get_arrays(0)
+			var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var n: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+			for i in range(0, k.tris * 3, 3):
+				var mid := (v[i] + v[i + 1] + v[i + 2]) / 3.0
+				if mid.length() > 0.05 and n[i].dot(mid) < -0.001:
+					errs.append("a face looks inwards (mirrored %s)" % flip)
+					break
+
+
+func test_off(errs: Array) -> void:
+	var r := await _make_run(EP11, "")
+	if r.view3d != null or not r.visible or r.hitfx.sink != null or r.player.in_3d:
+		errs.append("something of the 3D view is there without the flag")
+	if root.msaa_3d != Viewport.MSAA_DISABLED:
+		errs.append("msaa was switched on")
+	r.hitfx.cut(Vector2(300, 300), Vector2.RIGHT, Color.WHITE)
+	if not r.hitfx.active():
+		errs.append("the 2D marks are gone")
+	await _free(r)
+
+
+func test_opens(errs: Array) -> void:
+	var r := await _make_run(EP11)
+	if r.view3d == null or r.visible:
+		errs.append("no 3D view, or the 2D world is still painted")
+		return
+	if not r.player.in_3d or r.hitfx.sink == null:
+		errs.append("units or hit marks still draw in 2D")
+	for k: String in ["light", "archer", "heavy"]:
+		for i in 4:
+			_enemy(r, k, Vector2(700 + 60 * i, 250 + 60 * i))
+	r.zero_in.at = Vector2(600, 300)
+	r.zero_in._from = Vector2(900, 300)
+	r.zero_in.wind_max = 1.0
+	r.zero_in.wind_t = 0.5
+	r._drop_scroll(Vector2(500, 300))
+	r.drops.items.append({"p": Vector2(520, 320), "kind": "drum", "t": 0.5, "v": 0.0})
+	r.enemies[0].wind_t = 0.4
+	r.enemies[0].wind_max = 0.5
+	r.enemies[0].wind_kind = "archer"
+	r.enemies[0].aim_at = Vector2(500, 300)
+	r.enemies[1].hp = 5.0
+	r.phase = "prep"
+	r._place_stake()
+	r.hitfx.cut(Vector2(300, 300), Vector2.RIGHT, Color.WHITE, 5)
+	r.hitfx.star(Vector2(300, 300))
+	r.hitfx.blot(Vector2(300, 300))
+	r.hitfx.ring(Vector2(300, 300), 10, 40)
+	for i in 30:
+		r._process(1.0 / 60.0)
+		await process_frame
+	var v = r.view3d
+	if v.batches["small_ship/0"].count < 4 or v.batches["light_boat/0"].count != 1 or v.batches["hero/0"].count != 1:
+		errs.append("units are missing: %d boats" % v.batches["small_ship/0"].count)
+	if v.batches["stake/0"].count != 1 or v.batches["projectile/3"].count != 3 or v.batches["drop/0"].count != 1:
+		errs.append("a stake, the stones or the drum is missing")
+	if v.ground.renders == 0:
+		errs.append("the warning circle was never painted")
+	await _free(r)
+
+
+## The edge of the water on the picture is the edge of the rules, at every tide.
+func test_banks(errs: Array) -> void:
+	var r := await _make_run(EP11)
+	for tide: float in [0.1, 0.4, 0.7, 0.95]:
+		r.tide = tide
+		r.view3d.water.step(r, 0.0)
+		for x: float in [0.0, 400.0, 1111.0]:
+			var top: float = r._bank_top() + sin(x * 0.02 + 1.0) * 8.0 + sin(x * 0.05) * 4.0
+			var low: float = r._bank_bot() - sin(x * 0.021) * 8.0 - sin(x * 0.047 + 2.0) * 4.0
+			for y: float in [top, low]:
+				if absf(r.view3d.land_.height(Vector2(x, y)) - r.view3d.water.level) > 0.01:
+					errs.append("tide %.2f: ground %.2f, water %.2f at %s" % [tide, r.view3d.land_.height(Vector2(x, y)), r.view3d.water.level, Vector2(x, y)])
+	if absf(r.view3d.water.height_of(r.STAKE_LINE, r.STAKE_LINE)) > 0.001:
+		errs.append("the stakes do not vanish at the stake line")
+	await _free(r)
+
+
+func test_aim(errs: Array) -> void:
+	var r := await _make_run(EP11)
+	var v = r.view3d
+	v.canvas = SIZE
+	r.tide = 0.9
+	v.level = v.water.height_of(0.9, 0.4)
+	var e := _enemy(r, "heavy", Vector2(800, 300))
+	var at: Vector2 = v.to_screen(e.position, 2.0)
+	if v.aim_at(at) != e.position:
+		errs.append("the pointer on a ship does not aim at it")
+	if v.aim_at(at + Vector2(12, -10)) != e.position:
+		errs.append("... nor a little beside its middle")
+	# elsewhere: a shot along the aimed line passes under the pointer
+	for spot: Vector2 in [Vector2(300, 200), Vector2(900, 600), Vector2(1200, 150)]:
+		var goal: Vector2 = v.aim_at(spot)
+		var seen: Vector2 = Coords.project(v.eye, SIZE, Coords.to3(goal, v.level + v.FLY))
+		if seen.distance_to(spot) > 0.1:
+			errs.append("aimed at %s, the shot flies through %s" % [spot, seen])
+	await _free(r)
+
+
+func test_camera_keeps_map(errs: Array) -> void:
+	var r := await _make_run(EP11)
+	var v = r.view3d
+	for p: Vector2 in [Vector2(20, 100), Vector2(1260, 620), Vector2(640, 360)]:
+		r.player.position = p
+		r.cam.position = p
+		v._look(100.0)
+		var at: Vector2 = v.to_screen(p)
+		if not Rect2(Vector2(20, 60), v.canvas - Vector2(40, 90)).has_point(at):
+			errs.append("the hero at %s is at %s of %s" % [p, at, v.canvas])
+	await _free(r)
+
+
+func test_unit_falls(errs: Array) -> void:
+	var r := await _make_run(EP11)
+	var e := _enemy(r, "light", Vector2(700, 300))
+	var gone := _enemy(r, "light", Vector2(760, 300))
+	r._process(1.0 / 60.0)
+	await process_frame
+	await process_frame
+	r._kill(e)
+	r._remove_enemy(gone, false)
+	if r.view3d.fallen.size() != 1:
+		errs.append("%d wrecks, the killed boat alone should sink" % r.view3d.fallen.size())
+	for i in 200:
+		r.view3d._process(0.05)
+	if not r.view3d.fallen.is_empty():
+		errs.append("the wreck never goes away")
+	await _free(r)
+
+
+## Later every battle can use the view: a land battle and a big river must at least open and run.
+func test_land_battle(errs: Array) -> void:
+	for id: String in ["ep02_aduongvuong", "ep17_bachdang1288"]:
+		if root.get_node("Data").episode(id).is_empty():
+			errs.append("no episode " + id)
+			continue
+		var r := await _make_run(id)
+		for k: String in ["light", "archer", "heavy"]:
+			_enemy(r, k, r.player.position + Vector2(200, 0))
+		for i in 10:
+			r._process(1.0 / 60.0)
+			await process_frame
+		if r.view3d.actors.is_empty():
+			errs.append(id + ": nobody was drawn")
+		await _free(r)
+
+
+func test_closes(errs: Array) -> void:
+	var r := await _make_run(EP11)
+	await _free(r)
+	if root.msaa_3d != Viewport.MSAA_DISABLED or root.scaling_3d_scale != 1.0:
+		errs.append("the window keeps the settings of the 3D view")
+	if root.get_camera_3d() != null:
+		errs.append("a 3D camera is left behind")
+
+
+## Thirty seconds of the bot with the same luck: every unit at the same place, with the view and without.
+func test_same_battle(errs: Array) -> void:
+	await _record("")   # the first battle of a session differs a little from all later ones (what is loaded when): not counted
+	var a := await _record("")
+	var b := await _record("3d")
+	if a.size() != b.size():
+		errs.append("%d records against %d" % [a.size(), b.size()])
+	for i in mini(a.size(), b.size()):
+		if a[i] != b[i]:
+			errs.append("second %d differs:\n      2D %s\n      3D %s" % [i, a[i], b[i]])
+			break
+	print("      last record: %s" % a[-1])
+
+
+func _record(view: String) -> Array:
+	seed(938)
+	var r := await _make_run(EP11, view, {"bot": true, "difficulty": "normal"})
+	r.layer_units.process_mode = Node.PROCESS_MODE_DISABLED
+	r.layer_proj.process_mode = Node.PROCESS_MODE_DISABLED
+	for i in 9:   # a full field from the start
+		_enemy(r, ["light", "archer", "light", "heavy"][i % 4], Vector2(820 + 45 * i, 200 + 37 * i))
+	var out := []
+	var dt := 1.0 / 30.0
+	for i in 900:
+		seed(938 + i)   # sounds draw from the same luck and are held back by the clock on the wall: start each step anew
+		r._process(dt)
+		if r.state != "play":
+			break
+		for u in r.layer_units.get_children():
+			if "tex_h" in u:   # a unit (naming the class here would compile it before the autoloads)
+				u._process(dt)
+		for p in r.layer_proj.get_children():
+			if not p.is_queued_for_deletion():
+				p._process(dt)
+		if r.view3d != null:
+			r.view3d._process(dt)
+		if i % 3 == 0:
+			await process_frame   # freed nodes really go
+		if i % 30 == 0:
+			var line := "%s %s hp %.1f tide %.3f kills %d me %s" % [r.state, r.phase, r.player.hp, r.tide, r.kills, r.player.position.snapped(Vector2(0.1, 0.1))]
+			for e in r.enemies:
+				line += " %s%s/%.1f" % [e.kind[0], e.position.snapped(Vector2(0.1, 0.1)), e.hp]
+			out.append(line)
+	await _free(r)
+	return out
+
+
+func test_entries(errs: Array) -> void:
+	var Main: GDScript = load("res://src/main.gd")
+	if not Main.wants_3d("1") or Main.wants_3d("") or Main.wants_3d("0"):
+		errs.append("?3d=1")
+	if not Main.SCENES.has("model_room"):
+		errs.append("no model room")
+	var room: Node = load("res://src/view3d/model_room.gd").new()
+	room.args = {"model": "big_ship/1", "act": "row"}
+	root.add_child(room)
+	await process_frame
+	room.at = -1
+	room._fill()
+	await process_frame
+	room.queue_free()
+	await process_frame

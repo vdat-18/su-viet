@@ -44,6 +44,8 @@ static var _plus := PackedStringArray()
 static var _minus := PackedStringArray()
 
 var run: Object
+var sink: Object = null           # the 3D view takes cuts, chips, stars, blots and rings (fx3d.gd) ...
+var place := Callable()           # ... and says where on the screen a number or a word of battle point `at` goes
 var still := false       # no movement
 var low := false         # low effects
 var quads := 0           # what the last draw() cost
@@ -179,6 +181,9 @@ func capacity(pool: int) -> int:
 ## A chisel cut across `at` along the blow, with chips flying the same way.
 func cut(at: Vector2, dir: Vector2, tone: Color, n := 3) -> void:
 	_flags()
+	if sink != null:
+		sink.cut(at, dir, tone, n)
+		return
 	var d := _unit(dir)
 	var i := _take(CUTS, STILL if still else CUT_LIFE)
 	_c_age[i] = 0.0
@@ -191,12 +196,18 @@ func cut(at: Vector2, dir: Vector2, tone: Color, n := 3) -> void:
 ## Square chips along `dir` (a 70 degree cone), or all round when dir is ZERO.
 func chips(at: Vector2, dir: Vector2, tone: Color, n: int) -> void:
 	_flags()
+	if sink != null:
+		sink.chips(at, dir, tone, n)
+		return
 	_spray(at, dir, tone, n, false)
 
 
 ## The twelve-ray sun of the bronze drum: a finisher or a long combo. Never on a fallen figure.
 func star(at: Vector2, r := 54.0, tone := UI.GOLD) -> void:
 	_flags()
+	if sink != null:
+		sink.star(at, r, tone)
+		return
 	var i := _take(STARS, STILL if still else STAR_LIFE)
 	_s_age[i] = 0.0
 	_s_at[i] = at
@@ -206,6 +217,9 @@ func star(at: Vector2, r := 54.0, tone := UI.GOLD) -> void:
 
 func blot(at: Vector2, r := 22.0) -> void:
 	_flags()
+	if sink != null:
+		sink.blot(at, r)
+		return
 	var i := _take(BLOTS, BLOT_LIFE)
 	_b_age[i] = 0.0
 	_b_at[i] = at
@@ -215,6 +229,9 @@ func blot(at: Vector2, r := 22.0) -> void:
 ## A double ring growing from r0 to r1.
 func ring(at: Vector2, r0: float, r1: float, tone := UI.GOLD) -> void:
 	_flags()
+	if sink != null:
+		sink.ring(at, r0, r1, tone)
+		return
 	var i := _take(RINGS, RING_LIFE)
 	_r_age[i] = 0.0
 	_r_at[i] = at
@@ -467,6 +484,8 @@ func _wide(title: bool, text: String, size: int) -> float:
 
 ## Words are news: they stay on the screen, below the top plates and left of the order buttons.
 func _in_view(at: Vector2, w: float) -> Vector2:
+	if place.is_valid():   # kept on the screen when it is drawn
+		return at
 	var centre := Vector2(640.0, 360.0)
 	var cam: Variant = run.get("cam") if run != null else null
 	if cam is Camera2D and (cam as Camera2D).is_inside_tree():
@@ -622,7 +641,7 @@ func _draw_numbers(o: CanvasItem, layer: int) -> void:
 				continue
 			plates += 1
 		var life := _num_life(kind)
-		var at := _n_at[i] + Vector2(0.0, -28.0)
+		var at: Vector2 = (place.call(_n_at[i], 0.0) if place.is_valid() else _n_at[i]) + Vector2(0.0, -28.0)
 		if not still:
 			var out := 1.0 - pow(1.0 - minf(t / (life if kind == MERIT else 0.45), 1.0), 3.0)
 			at.y += out * (18.0 if kind == HURT else (-34.0 if kind == MERIT else -26.0))
@@ -634,7 +653,7 @@ func _draw_words(o: CanvasItem, layer: int) -> void:
 	for i in _w_age.size():
 		if _w_age[i] < 0.0 or (layer == 1 and (low or _w_tone[i] == UI.RED_LIGHT)):   # red on red would blur
 			continue
-		_text(o, layer, _w_at[i], _title, _w_text[i], _w_wide[i], 30, 8, _w_tone[i], _w_age[i], WORD_LIFE, true)
+		_text(o, layer, place.call(_w_at[i], _w_wide[i]) if place.is_valid() else _w_at[i], _title, _w_text[i], _w_wide[i], 30, 8, _w_tone[i], _w_age[i], WORD_LIFE, true)
 
 
 ## One layer (0 ink outline, 1 red plate, 2 face) of a string centred on `at`. The pop and the shrink scale the canvas,

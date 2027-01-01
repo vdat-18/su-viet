@@ -165,6 +165,7 @@ const SCENES := {
 	"grade": "res://src/ui/grade.gd",
 	"kidstory": "res://src/ui/kidstory.gd",
 	"vo_duong": "res://src/ui/vo_duong.gd",
+	"model_room": "res://src/view3d/model_room.gd",
 }
 const Playtime := preload("res://src/core/playtime.gd")
 const Keymap := preload("res://src/core/keymap.gd")
@@ -247,6 +248,9 @@ func _ready() -> void:
 	# a brand-new visitor (no progress, never saw it) is asked once how they want to play
 	if not forced and not (Save.d["seen"] as Array).has("first_run") and (Save.get_v("done") as Dictionary).is_empty() and int(Save.get_v("runs", 0)) == 0:
 		start = "first_run"
+	if not forced and wants_3d(_query("3d")):   # play/?3d=1 on any host: straight into the 3D trial battle
+		start = "run"
+		_start_args = {"episode": "ep11_bachdang938", "view": "3d"}
 	get_window().size_changed.connect(func(): UI.fit_canvas(get_window(), not UI._wide_ok))
 	add_child(Playtime.new())
 	if Telex.wanted():
@@ -307,17 +311,40 @@ func _user_args() -> PackedStringArray:
 	if OS.has_feature("web"):
 		var host := str(JavaScriptBridge.eval("window.location.hostname", true))
 		if host == "localhost" or host == "127.0.0.1":
-			var q := str(JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('args') || ''", true))
+			var q := _query("args")
 			if q != "":
 				out.append_array(q.split(","))
 	return out
 
 
+var _start_args := {}   # of the first screen, from the page address
+
+
+## One value of the page address ("" = not there, or not on the web).
+func _query(key: String) -> String:
+	if not OS.has_feature("web"):
+		return ""
+	return str(JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('%s') || ''" % key, true))
+
+
+## Pure: does ?3d=... ask for the 3D trial?
+static func wants_3d(value: String) -> bool:
+	return value in ["1", "true", "yes"]
+
+
 func _args_from_cmdline() -> Dictionary:
-	var out := {}
+	var out := _start_args.duplicate()
 	for a in _user_args():
 		if a.begins_with("--ep="):
 			out["episode"] = a.substr(5)
+		elif a.begins_with("--view="):  # dev: --view=3d
+			out["view"] = a.substr(7)
+		elif a.begins_with("--model="):  # dev: model_room shows this one (name or name/variant)
+			out["model"] = a.substr(8)
+		elif a.begins_with("--act=") or a.begins_with("--turn="):  # ... doing this, seen from this side
+			out[a.substr(2).get_slice("=", 0)] = a.get_slice("=", 1)
+		elif a == "--bot":  # dev: the test bot plays (web too)
+			out["bot"] = true
 		elif a == "--nobrief":  # dev: skip the briefing screen
 			out["no_brief"] = true
 		elif a.begins_with("--scrolls="):  # dev: preview the results screen with collected records

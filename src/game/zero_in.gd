@@ -124,8 +124,12 @@ func _show() -> void:
 
 
 func _draw() -> void:
+	draw_ground(self)
+
+
+func draw_ground(o: CanvasItem) -> void:
 	if wind_t > 0.0:
-		DrawKit.warn_ring(self, at, CL.ZERO_R, 1.0 - wind_t / wind_max, Pal.pick("bad", Color(0.85, 0.15, 0.1)), wind_t <= CL.AIM_LOCK)
+		DrawKit.warn_ring(o, at, CL.ZERO_R, 1.0 - wind_t / wind_max, Pal.pick("bad", Color(0.85, 0.15, 0.1)), wind_t <= CL.AIM_LOCK)
 
 
 ## Three stones in an arc from the thrower to the circle.

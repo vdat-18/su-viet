@@ -309,11 +309,19 @@ func _heal(u: Unit) -> void:
 
 # ---------------------------------------------------------------- drawing
 func _draw() -> void:
+	draw_ground(self)
+	if state == "on" and not (str(plan["id"]) == "flank" and spawned):
+		_draw_label(self, pos.clamp(Vector2(160, 110), Vector2(run.WW - 160, run.WH - 40)))
+		_draw_arrow(pos)
+
+
+## What stands on the ground (the 3D view paints it on its ground canvas; the label goes over the picture).
+func draw_ground(o: CanvasItem) -> void:
 	if _tick_t > 0.0:
 		var a := minf(1.0, _tick_t / 0.4)
 		var pts := PackedVector2Array([_tick_at + Vector2(-18, 0), _tick_at + Vector2(-5, 14), _tick_at + Vector2(20, -16)])
-		DrawKit.pline(self, pts, Color(UI.INK, a), 13.0)
-		DrawKit.pline(self, pts, Color(0.45, 0.85, 0.4, a), 7.0)
+		DrawKit.pline(o, pts, Color(UI.INK, a), 13.0)
+		DrawKit.pline(o, pts, Color(0.45, 0.85, 0.4, a), 7.0)
 	if state != "on":
 		return
 	var id := str(plan["id"])
@@ -322,51 +330,49 @@ func _draw() -> void:
 	var ink: Color = UI.INK
 	match id:
 		"cart":
-			DrawKit.circle_line(self, goal, 30.0, UI.GOLD, 3.0, 24)
-			DrawKit.line(self, goal + Vector2(0, 8), goal + Vector2(0, -44), ink, 4.0)
-			DrawKit.tri_q(self, goal + Vector2(2, -44), goal + Vector2(34, -34), goal + Vector2(2, -24), UI.GOLD)
-			_draw_cart()
+			DrawKit.circle_line(o, goal, 30.0, UI.GOLD, 3.0, 24)
+			DrawKit.line(o, goal + Vector2(0, 8), goal + Vector2(0, -44), ink, 4.0)
+			DrawKit.tri_q(o, goal + Vector2(2, -44), goal + Vector2(34, -34), goal + Vector2(2, -24), UI.GOLD)
+			_draw_cart(o)
 		"free":
-			DrawKit.circle_line(self, pos, FREE_R, Color(UI.GOLD, 0.8), 3.0, 32)
-			DrawKit.disc(self, pos, FREE_R * clampf(hold / FREE_HOLD, 0.0, 1.0), Color(UI.GREEN, 0.3))
-			DrawKit.rect(self, Rect2(pos + Vector2(-9, -6), Vector2(18, 20)), UI.INDIGO)
-			DrawKit.disc(self, pos + Vector2(0, -13), 7.0, Color(0.93, 0.78, 0.6))
-			DrawKit.tri_q(self, pos + Vector2(-14, -15), pos + Vector2(14, -15), pos + Vector2(0, -29), Color(0.93, 0.84, 0.6))
+			DrawKit.circle_line(o, pos, FREE_R, Color(UI.GOLD, 0.8), 3.0, 32)
+			DrawKit.disc(o, pos, FREE_R * clampf(hold / FREE_HOLD, 0.0, 1.0), Color(UI.GREEN, 0.3))
+			DrawKit.rect(o, Rect2(pos + Vector2(-9, -6), Vector2(18, 20)), UI.INDIGO)
+			DrawKit.disc(o, pos + Vector2(0, -13), 7.0, Color(0.93, 0.78, 0.6))
+			DrawKit.tri_q(o, pos + Vector2(-14, -15), pos + Vector2(14, -15), pos + Vector2(0, -29), Color(0.93, 0.84, 0.6))
 		"flank":
-			DrawKit.disc(self, pos.clamp(Vector2(40, 40), Vector2(run.WW - 40, run.WH - 40)), 22.0, Color(UI.RED, 0.85))
-	_draw_label(pos.clamp(Vector2(160, 110), Vector2(run.WW - 160, run.WH - 40)))
-	_draw_arrow(pos)
+			DrawKit.disc(o, pos.clamp(Vector2(40, 40), Vector2(run.WW - 40, run.WH - 40)), 22.0, Color(UI.RED, 0.85))
 
 
 ## The supplies: a raft on water, else two porters with a shoulder pole (no wheeled cart: this fits every period).
-func _draw_cart() -> void:
+func _draw_cart(o: CanvasItem) -> void:
 	var wood := Color(0.55, 0.34, 0.17)
 	if _water:
-		DrawKit.rect(self, Rect2(pos + Vector2(-28, -8), Vector2(56, 22)), wood)
+		DrawKit.rect(o, Rect2(pos + Vector2(-28, -8), Vector2(56, 22)), wood)
 		for x in [-18.0, 18.0]:
-			DrawKit.line(self, pos + Vector2(x - 14, 18), pos + Vector2(x + 14, 18), UI.INK, 5.0)
+			DrawKit.line(o, pos + Vector2(x - 14, 18), pos + Vector2(x + 14, 18), UI.INK, 5.0)
 	else:
 		for x in [-32.0, 32.0]:
-			DrawKit.rect(self, Rect2(pos + Vector2(x - 7, -6), Vector2(14, 20)), UI.INDIGO)
-			DrawKit.disc(self, pos + Vector2(x, -13), 7.0, Color(0.93, 0.78, 0.6))
-			DrawKit.tri_q(self, pos + Vector2(x - 12, -15), pos + Vector2(x + 12, -15), pos + Vector2(x, -27), Color(0.93, 0.84, 0.6))
-		DrawKit.line(self, pos + Vector2(-32, -4), pos + Vector2(32, -4), wood, 5.0)
+			DrawKit.rect(o, Rect2(pos + Vector2(x - 7, -6), Vector2(14, 20)), UI.INDIGO)
+			DrawKit.disc(o, pos + Vector2(x, -13), 7.0, Color(0.93, 0.78, 0.6))
+			DrawKit.tri_q(o, pos + Vector2(x - 12, -15), pos + Vector2(x + 12, -15), pos + Vector2(x, -27), Color(0.93, 0.84, 0.6))
+		DrawKit.line(o, pos + Vector2(-32, -4), pos + Vector2(32, -4), wood, 5.0)
 	for i in 3:  # sacks of rice
-		DrawKit.disc(self, pos + Vector2(-16 + i * 16, -12 if _water else 8), 10.0, Color(0.9, 0.82, 0.6))
+		DrawKit.disc(o, pos + Vector2(-16 + i * 16, -12 if _water else 8), 10.0, Color(0.9, 0.82, 0.6))
 
 
 ## Name and a shrinking bar for the time left, above the marker.
-func _draw_label(at: Vector2) -> void:
+func _draw_label(o: CanvasItem, at: Vector2) -> void:
 	var f: Font = ThemeDB.fallback_font
-	_text(f, at + Vector2(0, -70), _title, 22, UI.GOLD)
-	DrawKit.rect(self, Rect2(at + Vector2(-60, -60), Vector2(120, 7)), Color(0.1, 0.05, 0.02, 0.8))
-	DrawKit.rect(self, Rect2(at + Vector2(-59, -59), Vector2(118.0 * clampf(t / limit, 0.0, 1.0), 5)), UI.GOLD)
+	_text(o, f, at + Vector2(0, -70), _title, 22, UI.GOLD)
+	DrawKit.rect(o, Rect2(at + Vector2(-60, -60), Vector2(120, 7)), Color(0.1, 0.05, 0.02, 0.8))
+	DrawKit.rect(o, Rect2(at + Vector2(-59, -59), Vector2(118.0 * clampf(t / limit, 0.0, 1.0), 5)), UI.GOLD)
 
 
-func _text(f: Font, at: Vector2, s: String, size: int, color: Color) -> void:
+func _text(o: CanvasItem, f: Font, at: Vector2, s: String, size: int, color: Color) -> void:
 	var from := at - Vector2(f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x * 0.5, 0.0)
-	draw_string_outline(f, from, s, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 7, Color(0.1, 0.05, 0.02))
-	draw_string(f, from, s, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
+	o.draw_string_outline(f, from, s, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 7, Color(0.1, 0.05, 0.02))
+	o.draw_string(f, from, s, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
 
 
 ## Points from the screen edge to a marker that is off screen.
