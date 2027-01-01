@@ -14,6 +14,7 @@ extends Node
 ##   spot:83:60 the hero held at 83 % of the width and 60 % of the height of the map; the battle goes on
 ##   plain      nothing but the battle, and no card about lighter effects over the picture
 ##   boss:5     the same until five seconds after the commander has come; he cannot be beaten for half a minute
+##              (boss:5:83:60 holds the hero at that spot from then on, as "spot" does)
 
 var run
 var _what := ""
@@ -52,6 +53,9 @@ func _process(delta: float) -> void:
 			var b = run.boss if is_instance_valid(run.boss) else null
 			if b != null and _what == "boss":
 				_fall += delta
+				var at := str(run.args["stage"]).split(":")
+				if at.size() > 3:
+					run.player.position = Vector2(run.WW * int(at[2]), run.WH * int(at[3])) * 0.01
 				if _fall < 30.0 + _n:
 					b.hp = maxf(b.hp, b.max_hp * 0.4)
 			Engine.time_scale = 5.0 if (run.time_total < _n if _what == "warp" else _fall < 0.95 + _n) else 1.0

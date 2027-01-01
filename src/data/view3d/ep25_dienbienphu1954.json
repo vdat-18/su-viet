@@ -21,7 +21,7 @@
   "mist": "#cfd0c6"
  },
  "water": {"tone": "#8f8660"},
- "features": {"trench": "none", "rampart": "wall/1", "forest": "tree_light/2", "palisade": "wall/0"},
+ "features": {"trench": "none", "rampart": {"m": "wall/1", "tint": "#ffb088"}, "forest": "tree_light/2", "palisade": "wall/0"},
  "props": [
   {"m": "headland/2", "at": [0.2, -0.205], "s": 1.1, "haze": 0.45, "tint": "#d8c8a0"},
   {"m": "headland/2", "at": [0.72, -0.225], "s": 1.15, "turn": 180, "haze": 0.5, "tint": "#d8c8a0"},
