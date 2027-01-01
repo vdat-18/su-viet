@@ -29,6 +29,6 @@
   {"m": "tree/6", "at": [0.7, -0.03], "s": 1.1},
   {"m": "hut/6", "at": [0.82, -0.05], "turn": -8, "extra": true}
  ],
- "fx": {"rain": 0.6, "wind": 0.7},
+ "fx": {"rain": 0.5, "wind": 0.5},
  "shot": {"enemy": "projectile/7"}
 }

@@ -1,6 +1,6 @@
 extends RefCounted
 ## Pests of the rice (ep26b), large and funny, never disgusting: 0 brown planthopper (light, it hops), 1 winged bug that spits
-## (shoots), 2 fat worm (heavy, it crawls), 3 the great swarm: one big hopper and some forty small ones that wheel round it.
+## (shoots), 2 fat worm (heavy, it crawls), 3 the great swarm: one big bug and two dozen small hoppers that wheel round it.
 ## Sure: the brown planthopper is a real pest of rice, with outbreaks around 1978 (sheet of ep26b). Invented: the size, the
 ## colours and the faces. Metres of the scene.
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
@@ -77,26 +77,23 @@ static func _worm(k: MeshKit, h: Hazard) -> void:
 
 static func _swarm(k: MeshKit, h: Hazard) -> void:
 	var was := k.xf
-	# the great one rides in the middle, looking down at the field
-	k.xf = was * Transform3D(Basis(Vector3.RIGHT, -0.18).scaled(Vector3.ONE * 3.1), Vector3(0, 4.2, 0.3))
-	_hopper(k, h)
+	# the great one rides in the middle, a green shield bug that looks up at us: the camera is high, a back would be a heap
+	k.xf = was * Transform3D(Basis(Vector3.RIGHT, 0.42).scaled(Vector3.ONE * 3.7), Vector3(0, -0.6, 1.4))
+	_bug(k, h)
 	for s: float in [-1.0, 1.0]:   # it is angry
-		h.stroke(PackedVector3Array([Vector3(0.08 * s, 1.8, -1.36), Vector3(0.3 * s, 2.02, -1.3), Vector3(0.62 * s, 2.14, -1.05)]), PackedVector3Array([Vector3(0.2 * s, 0.75, -0.7)]), 0.16, 0.08, Color("3b2416"), 0.03)
+		h.stroke(PackedVector3Array([Vector3(0.1 * s, 3.3, -1.46), Vector3(0.34 * s, 3.5, -1.36), Vector3(0.66 * s, 3.66, -1.12)]), PackedVector3Array([Vector3(0.2 * s, 0.6, -0.8)]), 0.2, 0.1, Color("3b2416"), 0.06)
 	k.xf = was
-	for i in 46:   # two belts of small ones, tipped against each other
-		var a := i * 2.399
-		var up := i % 2 == 0
-		var r := 6.2 + 2.0 * fposmod(i * 0.618, 1.0)
+	for i in 24:   # one belt of small brown ones, each large enough to be seen as a hopper
+		var a := TAU * i / 24.0
 		var o := Vector3(cos(a), 0, sin(a))
-		var at := o * r + Vector3(0, 8.0 + (2.4 if up else -2.2) + 2.6 * fposmod(i * 0.37, 1.0) + (1.9 if up else -1.5) * sin(a), 0)
-		if o.z < -0.45:   # not before the face of the great one
-			at.y += 2.6 if up else -1.9
-		if i % 3 == 0:
+		var at := o * (7.6 + 1.3 * (i % 3)) + Vector3(0, 6.6 + 2.0 * (i % 2) + 1.2 * sin(a * 2.0), 0)
+		if i % 2 == 0:
 			h.drift(0.9, i * 0.217)
-		var go := Vector3(-o.z, 0.15, o.x) * (1.0 if up else -1.0)
+		var go := Vector3(-o.z, 0.12, o.x)
 		var side := go.cross(Vector3.UP).normalized()
 		k.line = 0.8
-		h.drop(at - go * 0.95, go * 2.1, 0.42, BROWN if i % 3 != 0 else Color("6b4a1e"))
-		h.leaf(at + Vector3(0, 0.3, 0) - go * 0.15, side * 0.62 + Vector3(0, 0.12, 0), go * 0.62, WING if i % 2 == 0 else Color("c9a24a"))
+		h.drop(at - go * 1.2, go * 2.7, 0.62, BROWN if i % 3 != 0 else Color("7d4a1e"))
+		for w: float in [-1.0, 1.0]:
+			h.leaf(at + Vector3(0, 0.4, 0) + go * 0.1, side * 1.25 * w + Vector3(0, 0.55, 0) + go * 0.4, go * 0.5, WING)
 	h.still()
 	k.line = 1.0

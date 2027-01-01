@@ -5,7 +5,7 @@
   "light": "pest/0",
   "archer": "pest/1",
   "heavy": "pest/2",
-  "boss": {"m": "pest/3", "tint": "#b5a587"},
+  "boss": "pest/3",
   "hero": "hero_young",
   "ally:villager": "people_new/0",
   "ally:sandbag": "people_new/1",

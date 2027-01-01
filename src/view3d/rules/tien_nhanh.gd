@@ -8,7 +8,7 @@ const Kit := preload("res://src/view3d/rules_kit.gd")
 const Coords := preload("res://src/view3d/coords.gd")
 const WALKERS := ["people_new/0", "people_new/1", "people_new/8", "people_new/7"]
 const PERSON := 2.4
-const SKY := [Color("cfd2cc"), Color("e6dfca"), Color("fbeed2"), Color("fffaea")]   # mist after the rain ... a clear morning
+const SKY := [Color("dedfd2"), Color("ece4cf"), Color("fbeed2"), Color("fffaea")]   # mist after the rain ... a clear morning
 const SHY := 130.0         # battle pixels: nearer to an enemy they are gone
 
 var _roads: Array = []     # the course of each road, from its post to the bridge
