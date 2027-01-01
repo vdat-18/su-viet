@@ -29,7 +29,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 				var drop := 1.0 + 0.3 * sin(i * 2.3)
 				k.tone = [Color("7f9a45"), Color("b0a557"), Color("5f7a3c")][i % 3]
 				var top: Vector3 = q[0] + Vector3(0, 0.3 - 0.04 * i, 0) * q[1]
-				Nature.blade(k, top, top + Vector3(cos(turn) * 0.95, -drop, sin(turn) * 0.95) * q[1], 0.62 * q[1], 0.0)
+				Nature.blade(k, top, top + Vector3(cos(turn) * 0.95, -drop, sin(turn) * 0.72) * q[1], 0.62 * q[1], 0.0)
 
 
 ## From the mud up: bark, the fresh cut of the axe, the iron shoe with its rim.
