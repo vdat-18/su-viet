@@ -237,7 +237,7 @@ Chưa đo trên điện thoại thật.
 
 **Luật chơi là phần tốn nhất**, không phải hình: với 45 địch `_update_enemies`, tìm đường và tầm nhìn chiếm quá nửa mã mỗi khung, 2D cũng vậy. `terrain.gd` nhớ từng ô 16 px là trống, kín hay phải hỏi kỹ (`_fine`, `_room`); `run._separate` chỉ xét cặp đứng gần. Kết quả phải **y hệt** bản chậm: `tests/battle_perf_tests.gd` so từng cái với vòng lặp gốc. Mỗi lần đọc hay ghi `position` là một lần gọi vào engine: đọc một lần vào biến.
 
-**Máy chậm** (`pace.gd`). Đo mỗi 2 giây, dài quá 20 ms một khung thì: nếu mã chiếm trên 60 % khung thì chỉ bớt giọt nước và mưa; nếu không thì tắt khử răng cưa, trận sau vẽ 3D ở 85 %, 72 %, 60 % độ phân giải. HUD, chữ giữ nguyên. Thẻ "Game hơi giật?" chỉ hiện khi đã hết cách. Đừng đổi `scaling_3d_scale` từ 1 xuống dưới 1 giữa trận: engine phải dịch một bộ shader khác, đứng hình 2–4 giây. Xem thử: `--stage=crowd:45:pace`.
+**Máy chậm** (`pace.gd`). Đo mỗi 2 giây, dài quá 20 ms một khung thì: nếu mã chiếm trên 60 % khung thì chỉ bớt giọt nước và mưa; nếu không thì tắt khử răng cưa, trận sau vẽ 3D ở 85 %, 72 %, 60 % độ phân giải. HUD, chữ giữ nguyên. Thẻ "Game hơi giật?" chỉ hiện khi đã hết cách. Đừng đổi `scaling_3d_scale` từ 1 xuống dưới 1 giữa trận: engine phải dịch một bộ shader khác, đứng hình 2–4 giây. `view3d._read_low` giữ điều này cho cả chế độ nhẹ bật giữa trận và cửa sổ phóng to: trận đang đánh giữ cách vẽ lúc mở, trận sau mới đổi. Xem thử: `--stage=crowd:45:pace`.
 
 **Mã 3D là gói riêng.** `tools/split_art.py` lấy `src/view3d/` (trừ `scenes.gd`, Dòng thời gian cần nó) ra khỏi `index.pck` của bản web thành `art_view3d.<mã>.pck`. `ArtPack.fetch_view3d()` tải gói ấy khi thẻ có nút 3D mở ra, hoặc sau màn che khi vào trận 3D; quá 45 giây hay mất mạng thì vào đúng trận đó ở 2D. Vì vậy mã ngoài `src/view3d` **không được `preload`** tệp nào trong đó, trừ `scenes.gd`. Bản Windows, Android và `shot3d.sh` vẫn có sẵn mọi thứ trong một gói.
 
@@ -269,7 +269,7 @@ Xem dáng người: `--scene=model_room,--model=sheet:soldier_viet.soldier_han,-
 Kiểu lính: `soldier_viet` 0 chèo (khăn chàm), 1 giáo và khiên gỗ, 2 cung, 3 trống, 4 chèo (nón đan dẹt, chỉ một người), 5 chèo (tóc búi), 6 lao phóng. `soldier_han` 0 chèo, 1 giáo, 2 nỏ, 3 đao và khiên cao, 4 trống, 5 nỏ mặc giáp.
 
 ## Trước khi nộp
-1. `bash tools/godot.sh --headless --path . -s res://tests/view3d_tests.gd --quit-after 20000`: gồm trần tam giác, chiều dài, và **trận có 3D ra đúng kết quả như không có 3D** với cùng hạt giống.
+1. `bash tools/godot.sh --headless --path . -s res://tests/view3d_tests.gd --quit-after 20000`: gồm trần tam giác, chiều dài, và **trận có 3D ra đúng kết quả như không có 3D** với cùng hạt giống. Và `tests/view3d_rough_tests.gd` (`EPS=all` cho cả 38 trận): tạm dừng, đổi ngôn ngữ, cỡ cửa sổ, chế độ nhẹ, hai người chơi, rời trận giữa chừng; trận chưa mở mà gói 3D không tải được vẫn là trận thử, thắng không mở bài sau.
 2. Xem cả `model` lẫn `battle`: trong trận, lính chỉ cao chừng 30 px.
 3. Hai phe vẫn phân biệt được khi chuyển ảnh sang đen trắng.
 
