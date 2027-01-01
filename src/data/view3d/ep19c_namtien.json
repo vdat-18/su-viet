@@ -15,13 +15,28 @@
  "end": "flee",
  "ground": {"grass": "#86a648", "grass2": "#6a903e", "earth": "#a87f50", "road": "#b48c5a", "day": "#fff8e4", "mist": "#e0ead0"},
  "water": {"tone": "#8f8a60"},
- "features": {"palisade": "wall/6", "hut": "hut/0"},
+ "features": {
+  "palisade": "wall/6",
+  "hut": "hut/0"
+ },
  "props": [
+  {"m": "field/3", "at": [0.06, 0.43]},
+  {"m": "field/3", "at": [0.105, 0.43]},
+  {"m": "field/3", "at": [0.06, 0.487]},
+  {"m": "field/3", "at": [0.105, 0.487]},
+  {"m": "field/3", "at": [0.06, 0.6]},
+  {"m": "field/2", "at": [0.105, 0.6]},
   {"m": "hut/0", "at": [0.2, -0.06], "turn": 10},
   {"m": "hut/0", "at": [0.27, -0.075], "turn": -12},
-  {"m": "hut/0", "at": [0.34, -0.06], "turn": 6, "extra": true},
-  {"m": "tree/6", "at": [0.5, -0.05]},
-  {"m": "tree/6", "at": [0.58, -0.06]},
-  {"m": "tree/2", "at": [0.75, -0.06]}
- ]
+  {"m": "hut/0", "at": [0.34, -0.06], "turn": 6},
+  {"m": "tree/6", "at": [0.47, -0.05]},
+  {"m": "tree/6", "at": [0.56, -0.06]},
+  {"m": "tree/2", "at": [0.75, -0.06]},
+  {"m": "tree/5", "at": [0.64, -0.06], "s": 1.1},
+  {"m": "villager/1", "at": [0.185, 0.43], "s": 2.3, "turn": 170},
+  {"m": "villager/2", "at": [0.2, 0.45], "s": 2.3, "turn": 200},
+  {"m": "goods/0", "at": [0.19, 0.57], "s": 1.1},
+  {"m": "sampan/0", "at": [0.47, 0.27], "s": 1.2, "turn": 70}
+ ],
+ "border": {"north": ["tree_light/0", "tree_light/0", "tree_light/1", "tree/6", "tree/5"], "south": ["reeds/1", "reeds/0"], "every": 52}
 }
