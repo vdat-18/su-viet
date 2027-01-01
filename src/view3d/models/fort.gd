@@ -40,7 +40,7 @@ static func _hill(k: MeshKit, rings: Array, seed_: int, sides := 11) -> void:
 	r.seed = seed_
 	var wob := PackedFloat32Array()
 	for i in sides:
-		wob.append(r.randf_range(0.84, 1.0) if i % 2 == 0 else r.randf_range(0.97, 1.1))
+		wob.append(r.randf_range(0.93, 1.05))
 	var ribs := []
 	for q: Array in rings:
 		var rib := PackedVector3Array()

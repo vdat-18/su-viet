@@ -6,7 +6,7 @@ extends RefCounted
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Kit := preload("res://src/view3d/build_kit.gd")
 const SIZE := Vector3(24.0, 2.6, 5.8)
-const SIZES := [Vector3(10, 1.5, 3), Vector3(24, 2.6, 5.8), Vector3(24, 2.6, 5.8), Vector3(24, 2.6, 5.8)]
+const SIZES := [Vector3(10, 1.5, 3.8), Vector3(24, 2.6, 5.8), Vector3(24, 2.6, 5.8), Vector3(24, 2.6, 5.8)]
 const TRIS := 500
 const VARIANTS := 4
 const DECK := 0.15
@@ -24,15 +24,15 @@ static func build(k: MeshKit, variant := 0) -> void:
 static func _small(k: MeshKit, b: Kit) -> void:
 	k.tone = Kit.WOOD_DARK
 	for x: float in [-3.3, 0.0, 3.3]:
-		for z: float in [-1.35, 1.35]:
+		for z: float in [-1.75, 1.75]:
 			b.post(Vector3(x, -1.5, z), 2.1 + 0.25 * absf(signf(x)), 0.34, 0.15)
-		k.beam(Vector3(x, -0.15, -1.6), Vector3(x, -0.15, 1.6), 0.3, 0.3)
+		k.beam(Vector3(x, -0.15, -2.0), Vector3(x, -0.15, 2.0), 0.3, 0.3)
 	for i in 4:
 		k.tone = [Color("a9793f"), Color("94683a"), Color("b98a52"), Color("9c6f3e")][i]
-		var z := -0.96 + 0.64 * i
-		k.beam(Vector3(-5.0 + 0.3 * (i % 2), 0.05, z), Vector3(4.8 + 0.25 * (i % 3), 0.05, z), 0.58, 0.2)
+		var z := -1.23 + 0.82 * i
+		k.beam(Vector3(-5.0 + 0.3 * (i % 2), 0.05, z), Vector3(4.8 + 0.25 * (i % 3), 0.05, z), 0.75, 0.2)
 	for x: float in [-3.3, 0.0, 3.3]:
-		b.floor_patch(Kit.WOOD_DARK, Vector3(x, 0.15, 0), 0.16, 2.5)
+		b.floor_patch(Kit.WOOD_DARK, Vector3(x, 0.15, 0), 0.16, 3.2)
 
 
 static func _big(k: MeshKit, b: Kit, state: int) -> void:

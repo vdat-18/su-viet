@@ -10,8 +10,8 @@ extends RefCounted
 ## which are those of the 2D rules (docs/research/3d-trung-dai.md, 3d-co-dai.md, 3d-can-hien-dai.md).
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Kit := preload("res://src/view3d/build_kit.gd")
-const SIZE := Vector3(4.0, 5.0, 5.3)
-const SIZES := [Vector3(4, 4.2, 0.8), Vector3(4, 4.2, 5.3), Vector3(4, 5.6, 5.3), Vector3(4, 5.4, 4.6), Vector3(4, 5.4, 4.6), Vector3(4, 0.75, 2.6), Vector3(4, 2.6, 0.5), Vector3(4, 3.5, 2.4)]
+const SIZE := Vector3(4.0, 4.0, 4.0)   # a middling one, longer along X than deep; the real size of each is in SIZES
+const SIZES := [Vector3(4, 4.2, 0.8), Vector3(4, 4.2, 5.1), Vector3(4, 5.6, 5.1), Vector3(4, 5.4, 4.6), Vector3(4, 5.4, 4.6), Vector3(4, 0.75, 2.6), Vector3(4, 2.6, 0.5), Vector3(4, 3.5, 2.4)]
 const TRIS := 120
 const VARIANTS := 8
 const STEP := 4.0
@@ -44,7 +44,7 @@ static func _posts(k: MeshKit, b: Kit) -> void:
 static func _earth(k: MeshKit, b: Kit) -> void:
 	k.tone = Kit.EARTH
 	var from := b.mark()
-	b.bank(PackedVector2Array([Vector2(-2.65, -0.3), Vector2(2.65, -0.3), Vector2(1.9, 2.3), Vector2(1.0, 4.1), Vector2(-1.0, 4.1), Vector2(-1.9, 2.3)]), 2.0, 1.0, 0.8)
+	b.bank(PackedVector2Array([Vector2(-2.55, -0.3), Vector2(2.55, -0.3), Vector2(1.9, 2.3), Vector2(1.0, 4.1), Vector2(-1.0, 4.1), Vector2(-1.9, 2.3)]), 2.0, 1.0, 0.8)
 	b.faces(from, func(p: Vector3, n: Vector3) -> Color:
 		return Kit.GRASS if n.y > 0.6 else (Color("9aa552") if p.y > 2.6 else Color(0, 0, 0, 0)))
 	# layers of beaten earth, tufts hanging over the edge
@@ -58,7 +58,7 @@ static func _earth(k: MeshKit, b: Kit) -> void:
 static func _earth_posts(k: MeshKit, b: Kit) -> void:
 	k.tone = Kit.EARTH
 	var from := b.mark()
-	b.bank(Kit.slope(2.65, 1.05, 3.1), 2.0, 1.0, 0.8)
+	b.bank(Kit.slope(2.55, 1.05, 3.1), 2.0, 1.0, 0.8)
 	b.tops(from, Kit.GRASS)
 	for s: float in [-1.0, 1.0]:
 		b.quad(Kit.EARTH_DARK, Vector3(-2, 1.1, 2.05 * s), Vector3(2, 1.1, 2.05 * s), Vector3(2, 1.32, 1.95 * s), Vector3(-2, 1.32, 1.95 * s), Vector3(0, 0.5, s))

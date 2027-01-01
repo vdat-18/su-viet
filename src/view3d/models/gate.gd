@@ -67,15 +67,12 @@ static func _timber(k: MeshKit, b: Kit) -> void:
 		k.box(Vector3(0.22, 4.4, 2.6), Vector3(2.95 * s, 2.4, 2.9))
 		for y: float in [1.0, 3.6]:
 			b.plate(Kit.WOOD_DARK, Vector3(2.84 * s, y, 2.9), 2.5, 0.35, Vector3(-s, 0, 0))
-			b.plate(Kit.WOOD_DARK, Vector3(3.06 * s, y, 2.9), 2.5, 0.35, Vector3(s, 0, 0))
 	k.tone = Kit.WOOD_DARK
 	k.box(Vector3(8.6, 0.5, 4.2), Vector3(0, 5.7, 0))
 	k.tone = Color("8f6238")
 	for z: float in [-1.95, 1.95]:   # the rail of the watch floor
 		k.box(Vector3(8.2, 0.9, 0.2), Vector3(0, 6.4, z))
-		for i in 5:
-			b.plate(Kit.WOOD_DARK, Vector3(-3.2 + 1.6 * i, 6.4, z * 1.05), 0.22, 0.85, Vector3(0, 0, signf(z)))
-	b.thatch(4.9, 3.2, 7.5, 10.1, Kit.STRAW, Kit.STRAW_DARK, 4)
+	b.thatch(4.9, 3.2, 7.5, 10.1, Kit.STRAW, Kit.STRAW_DARK, 2)
 
 
 static func _dai_la(k: MeshKit, b: Kit) -> void:

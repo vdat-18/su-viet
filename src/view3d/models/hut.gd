@@ -4,7 +4,7 @@ extends RefCounted
 ##   1 Dong Son house on stilts: saddle roof with raised gables and bird heads
 ##   2 Oc Eo house on stilts: heavy palm-leaf roof, screens in the gables, a boat under the floor
 ##   3 low house with a tiled roof, wooden front     4 post station of the 19th century, open porch, bronze bell
-##   5 forest shelter: one slope of leaves           6 house on stilts at a canal: y = 0 is the water
+##   5 forest shelter: leaves, no walls               6 house on stilts at a canal: y = 0 is the water
 ## Sure: stilts and raised gables on Dong Son drums; houses on posts with leaf roofs and wooden fences in the Chinese notes
 ## on Funan; tiles and timber at Dai La; clay and straw villages. Inferred: the sag of the roof, all colours. Invented:
 ## the jar, the plank, the size. The plaque of the station is blank on purpose: no writing in the models.
@@ -191,28 +191,13 @@ static func _station(k: MeshKit, b: Kit) -> void:
 
 static func _shelter(k: MeshKit, b: Kit) -> void:
 	k.tone = Color("6b4e2a")
-	for x: float in [-2.7, 0.0, 2.7]:
-		k.beam(Vector3(x, -0.3, 1.7), Vector3(x, 3.9, 1.7), 0.22, 0.22, Vector3.FORWARD)
-		k.beam(Vector3(x, -0.3, -1.9), Vector3(x, 1.5, -1.9), 0.2, 0.2, Vector3.FORWARD)
-	k.beam(Vector3(-3.1, 3.8, 1.7), Vector3(3.1, 3.8, 1.7), 0.2, 0.2)
-	# one slope of palm leaves in three courses, ragged edges
-	for i in 3:
-		k.tone = [Color("7a8a3c"), Color("93984a"), Color("6a7a34")][i]
-		var z0 := 2.5 - 1.75 * i
-		var y0 := 4.3 - 1.05 * i
-		var w := 3.25 - 0.08 * i
-		k.loft([PackedVector3Array([Vector3(-w, y0, z0), Vector3(w, y0, z0), Vector3(w, y0 + 0.24, z0), Vector3(-w, y0 + 0.24, z0)]),
-			PackedVector3Array([Vector3(-w - 0.15, y0 - 1.3, z0 - 2.15), Vector3(w + 0.15, y0 - 1.3, z0 - 2.15), Vector3(w + 0.15, y0 - 1.1, z0 - 2.15), Vector3(-w - 0.15, y0 - 1.1, z0 - 2.15)])])
-		for j in 6:
-			var x := lerpf(-2.8, 2.8, j / 5.0) + 0.2 * (i % 2)
-			b.quad(Color("4f6128"), Vector3(x - 0.08, y0 + 0.24, z0), Vector3(x + 0.08, y0 + 0.24, z0), Vector3(x + 0.05, y0 - 1.05, z0 - 2.1), Vector3(x - 0.1, y0 - 1.05, z0 - 2.1), Vector3.UP, 0.05)
-	b.quad(Color("93984a"), Vector3(-3.1, 4.56, 2.35), Vector3(3.1, 4.56, 2.35), Vector3(3.0, 4.35, 1.95), Vector3(-3.0, 4.35, 1.95), Vector3.UP, 0.06)
-	for i in 8:   # tips of the leaves hang over the edges of the courses
-		for j in 2:
-			var x := -3.1 + 0.8 * i
-			var y := 3.02 - 1.05 * j
-			var z := 0.4 - 1.75 * j
-			b.quad([Color("7a8a3c"), Color("93984a")][j], Vector3(x, y + 0.34, z + 0.12), Vector3(x + 0.7, y + 0.34, z + 0.12), Vector3(x + 0.45, y + 0.05, z - 0.55), Vector3(x + 0.25, y + 0.05, z - 0.55), Vector3.UP, 0.1)
+	for x: float in [-2.6, 2.6]:
+		for z: float in [-1.7, 1.9]:
+			k.beam(Vector3(x, -0.3, z), Vector3(x, 2.9, z), 0.22, 0.22, Vector3.FORWARD)
+		k.beam(Vector3(x, -0.3, 0.0), Vector3(x, 4.5, 0.0), 0.24, 0.24, Vector3.FORWARD)
+	# palm leaves in two courses, the older ones brown, tips hanging over
+	b.thatch(3.3, 2.75, 2.45, 4.7, Color("8d9a48"), Color("69662f"), 6)
+	b.fringe(Color("69662f"), 3.2, 2.7, 2.42, 0.25, -0.5, 9)
 	k.tone = Kit.BAMBOO   # a sleeping platform, a basket
 	k.box(Vector3(4.6, 0.2, 1.9), Vector3(-0.4, 0.75, -0.3))
 	for x: float in [-2.4, 1.6]:
