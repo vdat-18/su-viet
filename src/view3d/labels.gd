@@ -4,12 +4,14 @@ extends CanvasLayer
 
 const Coords := preload("res://src/view3d/coords.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const CROWD := 120.0      # battle pixels round the hero: three others in there and he gets his gold point
 
 var run
 var view
 var pen: Node2D
 var _was := false
 var _font: Font
+var _mark := 0.0          # 0..1, the gold point over the hero
 
 
 func setup(r, v) -> void:
@@ -79,25 +81,35 @@ func _at(p: Vector2) -> void:
 	pen.draw_set_transform(p)
 
 
-## A gold point over the hero and his ring, through whatever stands there, while a hull in front of him may hide him.
+## A gold point over the hero whenever it is crowded round him, and his ring drawn through whoever stands in front of him.
 func _mark_hero() -> void:
 	var p: Unit = run.player
 	if not is_instance_valid(p):
 		return
-	for e: Unit in run.enemies:
-		if not is_instance_valid(e):
-			continue
-		var d := e.position - p.position
-		if d.y > -20.0 and d.y < 60.0 + e.radius * 2.2 and absf(d.x) < p.radius + e.radius * 1.8:
-			var c: Vector2 = view.to_screen(p.position)
-			var r: float = Coords.pixels_per_metre(view.eye, view.canvas, Coords.to3(p.position, view.level)) * (p.radius * Coords.M + 1.2)
-			pen.draw_set_transform(c, 0.0, Vector2(r, r * sin(Coords.TILT)))
-			pen.draw_arc(Vector2.ZERO, 1.0, 0.0, TAU, 40, UI.GOLD_LIGHT, 3.0 / r)
-			pen.draw_set_transform(Vector2.ZERO)
-			var at: Vector2 = view.head(p) + Vector2(0, -12)
-			DrawKit.tri_q(pen, at + Vector2(-18, -22), at + Vector2(18, -22), at + Vector2(0, 8), UI.INK)
-			DrawKit.tri_q(pen, at + Vector2(-12, -18), at + Vector2(12, -18), at + Vector2(0, 2), UI.GOLD)
-			return
+	var near := 0
+	var hidden := false
+	for side: Array in [run.enemies, run.army.allies if run.army != null else []]:
+		for u: Unit in side:
+			if not is_instance_valid(u) or u == p:
+				continue
+			var d := u.position - p.position
+			if absf(d.x) < CROWD and absf(d.y) < CROWD:
+				near += 1
+			if d.y > -20.0 and d.y < 60.0 + u.radius * 2.2 and absf(d.x) < p.radius + u.radius * 1.8:
+				hidden = true
+	_mark = move_toward(_mark, 1.0 if hidden or near >= 3 else 0.0, get_process_delta_time() * 4.0)
+	if hidden:
+		var c: Vector2 = view.to_screen(p.position)
+		var r: float = Coords.pixels_per_metre(view.eye, view.canvas, Coords.to3(p.position, view.level)) * (p.radius * Coords.M + (0.85 if run.land else 1.05))
+		pen.draw_set_transform(c, 0.0, Vector2(r, r * sin(Coords.TILT)))
+		pen.draw_arc(Vector2.ZERO, 1.0, 0.0, TAU, 40, view.HIS, 3.0 / r)
+		pen.draw_set_transform(Vector2.ZERO)
+	if _mark <= 0.0:
+		return
+	var at: Vector2 = view.head(p) + Vector2(0, -12)
+	var k := _mark
+	DrawKit.tri_q(pen, at + Vector2(-20, -26) * k, at + Vector2(20, -26) * k, at + Vector2(0, 9) * k, UI.INK)
+	DrawKit.tri_q(pen, at + Vector2(-13.5, -22) * k, at + Vector2(13.5, -22) * k, at + Vector2(0, 2) * k, view.HIS)
 
 
 ## An arrow at the rim for every enemy you cannot see.

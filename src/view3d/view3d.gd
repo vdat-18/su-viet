@@ -40,6 +40,8 @@ const SIGHT := 3.2e6        # most 3D pixels drawn (edges are drawn twice as fin
 const SIGHT_LOW := 0.9e6
 const SHADOW_WATER := Color(0.07, 0.16, 0.2, 0.38)
 const SHADOW_LAND := Color(0.23, 0.14, 0.09, 0.28)
+const HIS := Color("ffc93c")       # the ring under the hero, on an ink one: reads on sand, grass and water alike
+const FOE := Color("c4281a")       # ... and under those against him
 const HEADS := {"light": 4.4, "archer": 4.4, "heavy": 6.6, "boss": 9.0, "player": 4.8}   # metres to the health bar
 
 
@@ -694,7 +696,7 @@ func _bar(u: Unit) -> void:
 	var x := eye.basis.x * px * (maxf(u.radius * 2.0, 44.0) * 0.5 + 2.0)
 	fx.bars.add(Transform3D(x, eye.basis.z, -eye.basis.y * px * 6.0, at),
 		run.Pal.pick("bad", Color(0.85, 0.2, 0.15)) if u.team == 1 else run.Pal.pick("ok", UI.JADE),
-		Color(6.0, clampf(u.hp / u.max_hp, 0.0, 1.0), clampf(u.bar_from / u.max_hp, 0.0, 1.0) if u.flash > 0.0 else 0.0, 1.0 if u.has_meta("champion") else 0.0))
+		Color(6.0, clampf(u.hp / u.max_hp, 0.0, 1.0), clampf(u.bar_from / u.max_hp, 0.0, 1.0) if u.flash > 0.0 else 0.0, 1.0 if u.has_meta("champion") or u == run.player else 0.0))
 
 
 func _on_foot(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: float, delta: float) -> void:
@@ -714,7 +716,7 @@ func _on_foot(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: f
 	elif hero and a.who == "":   # he may change his weapon
 		body = _batch(Scenes.key(a.spec, run.weapon))
 	var x := Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * a.size), Vector3(u.position.x * Coords.M, foot(u.position), u.position.y * Coords.M))
-	if as_ == "cloud" and u.radius > 40.0:   # so large that it may stand before the hero
+	if not hero and (u.radius > 40.0 if as_ == "cloud" else u.is_boss):   # so large that it may stand before the hero
 		custom.b += SEE_THROUGH
 	if a.rolls > 0.0:
 		a.spun = fposmod(a.spun + delta * pace * Coords.M / (a.rolls * a.size), TAU)
@@ -726,13 +728,14 @@ func _on_foot(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: f
 	_flat(u.position, a.wide, a.long, yaw, SHADOW_LAND if run.land else SHADOW_WATER, 0.0, 0.0)
 	var r := u.radius * Coords.M + 0.5
 	if hero:            # the rings of the rules, in the colours of the sides
-		_flat(u.position, r + 0.4, r + 0.4, 0.0, Color(UI.GOLD_LIGHT, 0.9), 1.0, 0.82)
+		_flat(u.position, r + 0.75, r + 0.75, 0.0, Color(UI.INK, 0.6), 1.0, 0.7)
+		_flat(u.position, r + 0.5, r + 0.5, 0.0, HIS, 1.0, 0.79)
 		if u == run.player:
 			_dust(u)
 	elif u.team == 0 and u != run.target:
 		_flat(u.position, r, r, 0.0, Color(run.Pal.pick("ally", UI.JADE), 0.75), 1.0, 0.84)
 	elif u.team == 1 and as_ != "cloud":
-		_flat(u.position, r, r, 0.0, Color(run.Pal.pick("bad", Color("8e1f17")), 0.5), 1.0, 0.9)
+		_flat(u.position, r, r, 0.0, Color(run.Pal.pick("bad", FOE), 0.75), 1.0, 0.87)
 	if not run.land:
 		_foam(u, a, pace, delta)
 
@@ -773,7 +776,8 @@ func _boat(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: floa
 		var b := x * a.at
 		var face := Coords.yaw(u.heading)
 		_batch(who).add(Transform3D(Basis(Vector3.UP, face).scaled(Vector3.ONE * HERO_SIZE), b), tone, Color(custom.r, custom.g if int(custom.g) != ROW else 0.0, custom.b, custom.a))
-		_flat(u.position, u.radius * Coords.M + 1.2, u.radius * Coords.M + 1.2, 0.0, Color(UI.GOLD_LIGHT, 0.85), 1.0, 0.9)   # his own ring: found at a glance
+		_flat(u.position, u.radius * Coords.M + 1.45, u.radius * Coords.M + 1.45, 0.0, Color(UI.INK, 0.5), 1.0, 0.82)
+		_flat(u.position, u.radius * Coords.M + 1.2, u.radius * Coords.M + 1.2, 0.0, HIS, 1.0, 0.87)   # his own ring: found at a glance
 		var dash: bool = run.dash_t > 0.0
 		if u != run.player:
 			dash = false
