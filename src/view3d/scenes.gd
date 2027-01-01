@@ -9,7 +9,7 @@ extends RefCounted
 const DIR := "res://src/data/view3d/"
 const WEAPONS := ["cung", "giao", "cheo"]   # the variants of a hero
 const TALL := {"light": 5.0, "archer": 5.0, "heavy": 7.5, "boss": 10.0, "player": 5.4, "player2": 5.4}   # metres, people on land
-const OURS := "#d8452f"   # the cloth of our camp flag: white would read as giving up
+const OURS := "#e87a5e"   # the cloth of our camp flag: white would read as giving up; no redder, its wooden foot is tinted too
 const ENDS := ["yield", "flee", "caught", "wreck", "calm", "silent"]
 const AS := ["person", "boat", "beast", "cloud", "fort"]
 const KEYS := ["note", "button", "cast", "as", "end", "ground", "water", "features", "props", "border", "mounds", "fx", "shot", "fall"]
