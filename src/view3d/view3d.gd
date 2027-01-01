@@ -22,7 +22,7 @@ const BigShip := preload("res://src/view3d/models/big_ship.gd")
 enum { IDLE, WALK, ROW, AIM, STRIKE, HURT, FALL }   # INSTANCE_CUSTOM.y of toon.gdshader
 const FLY := 1.6            # metres above the water or the ground at which shots fly and the mouse aims
 const PEOPLE := 0.035       # land: size of a person for one pixel of tex_h (a 74 px soldier stands about 5 m tall)
-const HERO_SIZE := 1.75     # on his boat
+const HERO_SIZE := 1.95     # on his boat
 const SINK := 2.2           # seconds a beaten ship takes to go down
 const SIGHT := 3.2e6        # most 3D pixels drawn (edges are drawn twice as fine on top): beyond it the picture is scaled up
 const SIGHT_LOW := 0.9e6
@@ -437,7 +437,7 @@ func _boat(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: floa
 		if u == run.player:
 			_dash_was = dash
 	elif u.is_boss:
-		_batch("boss/0").add(x * Transform3D(Basis.from_scale(Vector3.ONE * 1.9), BigShip.BOSS_AT), Color.WHITE, custom)
+		_batch("boss/0").add(x * Transform3D(Basis.from_scale(Vector3.ONE * 2.2), BigShip.BOSS_AT), Color.WHITE, custom)
 	a.wake_t -= delta
 	if pace > 45.0 and a.wake_t <= 0.0 and a.tip <= 0.0:
 		a.wake_t = 0.24 if not low else 0.48
