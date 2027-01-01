@@ -458,6 +458,7 @@ func _swap(scene: String, args: Dictionary) -> void:
 		if not await ArtPack.fetch_view3d():   # no network: the same battle in 2D
 			args = args.duplicate()
 			args.erase("view")
+			args["trial"] = true   # of a card that is still locked it stays one: a win opens no lesson
 			flat = true
 		if fade.color.a < 1.0:   # a first screen without a cover: nobody takes the card off later
 			_opening.hide()

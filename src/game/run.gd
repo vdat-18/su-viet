@@ -610,7 +610,7 @@ func _build() -> void:
 			if str(a).begins_with("--weapon=") and WEAPONS.has(str(a).get_slice("=", 1)):
 				weapon = str(a).get_slice("=", 1)
 	stakes_left = _stake_cap()
-	trial = str(args.get("view", "")) == "3d" and not endless and not short and not boss_only and not args.has("mutators") and not Data.is_unlocked(ep)
+	trial = (str(args.get("view", "")) == "3d" or bool(args.get("trial", false))) and not endless and not short and not boss_only and not args.has("mutators") and not Data.is_unlocked(ep)
 	if not short and not boss_only and not trial:
 		Save.set_v("runs", int(Save.get_v("runs", 0)) + 1)
 	if not tide_mode and not line_rule:
@@ -5954,8 +5954,8 @@ func _end_run(win: bool) -> void:
 		"boss_hp_frac": _boss_hp_frac(), "best_combo": best_combo, "perfect_dodges": perfect_dodges, "coop": coop != null,
 		"helper": helper, "bonus": bonus, "side": (side.title() if side != null and side.has_method("title") else ""), "formation": briefing_choice,
 		"learn": Learn.on(args), "third": Goals.third_star(third), "facts_kept": facts_kept}
-	if view3d != null:
-		res["view"] = "3d"   # "again" on the results opens the same picture
+	if view3d != null or trial:
+		res["view"] = "3d"   # "again" on the results opens the same picture (or tries to, when its pack did not come)
 	if trial:
 		res["trial"] = true
 	if bot:

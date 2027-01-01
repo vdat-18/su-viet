@@ -576,7 +576,10 @@ func _read_low() -> void:
 	field.air.lean = lean
 	_port.msaa_3d = Viewport.MSAA_DISABLED if low or step > 0 else Viewport.MSAA_2X
 	var px := Vector2(get_window().size) if get_window() != null else canvas
-	_port.scaling_3d_scale = clampf(sqrt((SIGHT_LOW if low else SIGHT) / maxf(px.x * px.y, 1.0)), 0.4, 1.0) * Pace.SCALE[step]
+	var fine := clampf(sqrt((SIGHT_LOW if low else SIGHT) / maxf(px.x * px.y, 1.0)), 0.4, 1.0) * Pace.SCALE[step]
+	if _ready_all:   # a scaled picture needs other shader programs, and making them holds the game for seconds: a fight stays as it began
+		fine = minf(fine, 0.99) if pace.scaled else 1.0
+	_port.scaling_3d_scale = fine
 
 
 func _worked() -> void:
