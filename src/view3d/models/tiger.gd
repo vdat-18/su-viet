@@ -25,8 +25,9 @@ static func build(k: MeshKit, _variant := 0) -> void:
 		var hip := Vector3(0.2 * s, 0.82, -0.6 if i < 2 else 0.62)
 		k.part(MeshKit.P_LEG_L if s < 0.0 else MeshKit.P_LEG_R, hip, 0.5 if i >= 2 else 0.0)
 		k.tone = BLACK
-		for y: float in [0.52]:
-			Modern.mark(k, hip * Vector3(1, 0, 1) + Vector3(0.13 * s, y, -0.15), hip * Vector3(1, 0, 1) + Vector3(0.13 * s, y + 0.03, 0.15), 0.07, Vector3(s, 0, 0), 0.06)
+		k.line = 0.0
+		k.tube(PackedVector3Array([hip + Vector3(0, -0.36, 0.0 if i < 2 else -0.045), hip + Vector3(0, -0.44, 0.0 if i < 2 else -0.06)]), 0.147, 0.14, 5)
+		k.line = 1.0
 	Beast.body(k, 0.82)
 	k.tone = FUR
 	Beast.trunk(k, BODY)
@@ -69,7 +70,7 @@ static func build(k: MeshKit, _variant := 0) -> void:
 		k.line = 0.0
 		k.tone = BLACK
 		Beast._dot(k, Vector3(0.16 * s, 1.285, -1.385), 0.055, Vector3(0.3 * s, 0.1, -1).normalized())
-		Modern.mark(k, Vector3(0.05 * s, 1.35, -1.36), Vector3(0.27 * s, 1.45, -1.2), 0.07, Vector3(0, 0.6, -0.8), 0.05)
+		Modern.mark(k, Vector3(0.05 * s, 1.35, -1.36), Vector3(0.27 * s, 1.45, -1.2), 0.07, Vector3(0, 0.6, -0.8), 0.025)
 		k.line = 1.0
 		k.tone = FUR
 		k.lathe(PackedVector2Array([Vector2(0.14, 0.0), Vector2(0.12, 0.08)]), 7, Vector3(0.25 * s, 1.47, -0.98), Basis(Vector3.RIGHT, -PI * 0.5))

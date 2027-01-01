@@ -28,7 +28,7 @@ static func _boar(k: MeshKit) -> void:
 	k.tone = Color("2a1a12")   # bristles on end along the spine
 	var z := -0.68
 	var comb := []
-	for h: float in [0.92, 1.16, 1.02, 1.2, 1.0, 1.14, 0.94, 1.02, 0.82]:
+	for h: float in [0.98, 1.16, 1.09, 1.2, 1.09, 1.15, 1.03, 1.05, 0.86]:
 		comb.append(PackedVector3Array([Vector3(-0.09, 0.84, z), Vector3(0, h, z + 0.05), Vector3(0.09, 0.84, z)]))
 		z += 0.13
 	k.loft(comb)
@@ -54,14 +54,14 @@ static func _gaur(k: MeshKit) -> void:
 	Beast.legs(k, [Vector3(0.28, 1.0, -0.72), Vector3(0.27, 1.0, 0.82)], [0.25, 0.14, 0.1, 0.13], fur, Color("f0e3c0"), Beast.INK, 0.08)
 	Beast.body(k, 1.0)
 	k.tone = fur
-	Beast.trunk(k, [[-1.15, 1.35, 0.26, 0.38, 0.2], [-0.72, 1.35, 0.46, 0.64, 0.3], [-0.2, 1.33, 0.5, 0.66, 0.2], [0.65, 1.2, 0.44, 0.46, 0.1], [1.15, 1.22, 0.18, 0.24]])
+	Beast.trunk(k, [[-1.15, 1.35, 0.26, 0.38, 0.2], [-0.62, 1.38, 0.47, 0.72, 0.3], [-0.05, 1.28, 0.5, 0.6, 0.2], [0.55, 1.18, 0.44, 0.47, 0.1], [1.15, 1.22, 0.18, 0.24]])
 	Beast.head(k, Vector3(0, 1.4, -1.05))
 	k.tone = fur.darkened(0.12)
 	Beast.trunk(k, [[-1.72, 1.02, 0.15, 0.13], [-1.55, 1.12, 0.17, 0.18], [-1.28, 1.34, 0.26, 0.28], [-1.02, 1.42, 0.24, 0.26]], 7)
 	k.tone = Color("d9c9a0")   # ash-pale brow
 	k.ball(0.2, Vector3(0, 1.58, -1.24), 5, 2, 0.85)
 	k.tone = Color("c9a88a")   # muzzle
-	k.ball(0.16, Vector3(0, 0.99, -1.71), 5, 2, 0.95)
+	k.lathe(PackedVector2Array([Vector2(0.165, 0.0), Vector2(0.12, 0.12)]), 6, Vector3(0, 1.0, -1.66), Basis(Vector3.RIGHT, -PI * 0.5 - 0.3))
 	for s: float in [-1.0, 1.0]:
 		k.tone = IVORY
 		Beast.horn(k, PackedVector3Array([Vector3(0.16 * s, 1.6, -1.18), Vector3(0.5 * s, 1.68, -1.2), Vector3(0.66 * s, 1.94, -1.26), Vector3(0.5 * s, 2.24, -1.32)]), 0.125, Color("3b2416"), 4)
@@ -84,7 +84,7 @@ static func _buffalo(k: MeshKit) -> void:
 	k.tone = hide.darkened(0.08)
 	Beast.trunk(k, [[-1.62, 0.96, 0.15, 0.12], [-1.45, 1.04, 0.17, 0.16], [-1.18, 1.2, 0.23, 0.22], [-0.95, 1.24, 0.2, 0.2]], 7)
 	k.tone = Color("3a3438")
-	k.ball(0.14, Vector3(0, 0.95, -1.62), 6, 2, 0.9)
+	k.lathe(PackedVector2Array([Vector2(0.165, 0.0), Vector2(0.12, 0.12)]), 6, Vector3(0, 0.95, -1.56), Basis(Vector3.RIGHT, -PI * 0.5 - 0.3))
 	for s: float in [-1.0, 1.0]:
 		k.tone = Color("3f3a3c")   # wide, flat and swept back, tips turned in
 		Beast.horn(k, PackedVector3Array([Vector3(0.14 * s, 1.36, -1.12), Vector3(0.52 * s, 1.4, -0.98), Vector3(0.74 * s, 1.52, -0.7), Vector3(0.62 * s, 1.66, -0.4)]), 0.1, Color("d8cdb8"), 4)
