@@ -73,6 +73,8 @@ Tên tệp = `mode.rule` của trận (trận Như Nguyệt: `line.gd`). Trận 
 | `words(run) -> Array` | `Kit.word(chỗ, chữ, dòng nhỏ, thanh 0..1, cao mấy mét)`: chữ luôn đứng thẳng. Chữ lấy từ tệp chữ của luật (`run.rule._s("...")`), không viết cứng |
 | `edges(run) -> Array` | `[{"p": chỗ, "color": màu}]`: mũi tên ở mép khi chỗ ấy ngoài màn hình |
 
+Cờ của nơi phải giữ: `standard/0..5` (chàm, đỏ, vàng đất, lục, nâu đỏ, nâu) có màu vải riêng, gỗ và đá giữ màu thật; `flag/4` thì bị nhuộm cả chân. Đồ của các trận cổ trên bộ (lúa, trống đồng, kho tên, lò gốm, giếng, cây gạo, trại vây): `old_set/0..14`. Vòng dưới đất nên dùng vàng sáng `#ffd24d`, vì `UI.GOLD` nằm trên nét mực ra màu nâu.
+
 Đã có sẵn cho mọi trận, đừng làm lại: cờ của đội trưởng và cờ trắng, cờ giữ chỗ của quân mình, dân chờ cứu, xe và bè của sự kiện, thanh máu vật phải giữ, lá ẩn nấp, ánh lấp lánh, tinh anh.
 
 Ví dụ rút gọn từ `rach_gam.gd`:
