@@ -395,7 +395,7 @@ func _stone(s: Dictionary) -> void:
 		return
 	var s2 := r * 2.0 / maxf(span.x, span.z)
 	if t == "hut":
-		_put(what, s["a"], Vector3(s2, s2 * up, s2), -(float(sd % 100) * 0.004 - 0.2), Color(tone, tone, tone), 0.0, false, THIN)
+		_put(what, s["a"], Vector3(s2, s2 * up, s2), -(float(sd % 100) * 0.004 - 0.2) + deg_to_rad(_feature(t, "turn", 0.0)), Color(tone, tone, tone), 0.0, false, THIN)
 	else:
 		_put(what, s["a"], Vector3(s2, s2 * up * lerpf(0.9, 1.3, odd), s2), odd * TAU, Color(tone, tone, tone), 0.0, false, THIN)
 

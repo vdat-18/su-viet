@@ -90,3 +90,9 @@ func edges(run) -> Array:
 	var r = run.rule
 	var p: Vector2 = r.bot_goal()       # the nearest gate that is not ours yet
 	return [{"p": p, "color": UI.RED}] if p != Vector2.INF else []
+
+
+## What the picture leans to while nobody attacks (extras.gd look()): the same place as the arrow at the rim.
+func look(run) -> Vector2:
+	var to := edges(run)
+	return to[0]["p"] if not to.is_empty() else Vector2.INF

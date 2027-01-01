@@ -81,3 +81,9 @@ func edges(run) -> Array:
 		if not po["joined"] and (best == Vector2.INF or run.player.position.distance_to(po["p"]) < run.player.position.distance_to(best)):
 			best = po["p"]
 	return [{"p": best, "color": UI.GOLD}] if best != Vector2.INF else []
+
+
+## What the picture leans to while nobody attacks (extras.gd look()): the same place as the arrow at the rim.
+func look(run) -> Vector2:
+	var to := edges(run)
+	return to[0]["p"] if not to.is_empty() else Vector2.INF

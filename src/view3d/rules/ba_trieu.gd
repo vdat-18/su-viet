@@ -93,5 +93,5 @@ func words(run) -> Array:
 	if _gone < FADE:
 		return []
 	if is_instance_valid(run.player) and r.charge_cd <= 0.0 and r.morale >= r.MORALE_NEED:
-		return [Kit.word(run.player.position, r.hud_text(), "", -1.0, 8.6)]
+		return [Kit.word(run.player.position, r.hud_text(), "", -1.0, 11.5)]
 	return []

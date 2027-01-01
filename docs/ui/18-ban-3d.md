@@ -54,6 +54,9 @@ Một trận = **một tệp JSON** (ai là ai, màu đất, vật trang trí) v
 | `features` | đổi đá, tường, chòi, rừng của bản đồ: `{"rock": {"m": "rock/2", "scale": 1.2}, "hut": "none"}`; tường, lũy thêm được `"tint"`. Chân luôn đúng chỗ luật chặn |
 | `border`, `mounds`, `fx` | cây quanh bản đồ `{"north": [...], "every": 52}`; gò `{"at", "r", "h"}` (m); `{"rain", "wind", "embers"}` 0..1 |
 | `view` | `{"north": 8}`: máy quay nhìn lên phía bắc thêm chừng ấy mét (tàu ngoài khơi, núi xa); tướng vẫn ở trong hình |
+| `fog` | `{"thick": 0.66}`: màu sương của trận nhạt đi (luật thấy xa bao nhiêu thì giữ nguyên) |
+| `features.hut.turn` | xoay mọi ngôi nhà của bản đồ (độ); nhà mái cong Đông Sơn phải xoay chéo khoảng 50, nhìn ngang thì giống chiếc thuyền |
+| dấu của tướng | vòng vàng viền mực dưới chân luôn có; mũi nhọn vàng trên đầu hiện khi có từ 3 người ở gần hoặc có ai che (`labels.gd`) |
 | `patches` | mảng đất phẳng để nhìn, trên trận bộ (đường trong hình thì dùng `paint`), không chặn ai: `{"kind": "trodden", "at": [0.7, 0.5], "r": [24, 30]}` (m); `kind`: `trodden` sân nện, `road`, `marsh`, `wood` |
 | `paint` | nước, đường, bãi cát chỉ có trong hình, luật không biết: `{"t": "river", "pts": [[0.2, -0.05], [0.2, 0.2]], "w": 9}` (nửa bề rộng, m) hoặc `{"t": "river", "at": [0.4, 0.7], "r": [14, 8], "y": 0.06}`; `y` lớn hơn thì nằm trên lớp khác (ep04b, 04c, 19) |
 | `clear` | `[[x, y, m], ...]`: trong vòng ấy không vẽ cây rừng, chừa chỗ cho nhà của luật (ep21b); luật nấp vẫn như cũ |

@@ -104,3 +104,9 @@ func edges(run) -> Array:
 		if float(pl["grain"]) > 0.0 and trodden(run, pl["p"]):
 			out.append({"p": pl["p"], "color": UI.GOLD})
 	return out
+
+
+## What the picture leans to while nobody attacks (extras.gd look()): the same place as the arrow at the rim.
+func look(run) -> Vector2:
+	var to := edges(run)
+	return to[0]["p"] if not to.is_empty() else Vector2.INF

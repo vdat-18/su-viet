@@ -21,6 +21,7 @@ func cast(_run) -> Array:
 func still(run) -> Array:
 	var p: Vector2 = run.rule.post
 	return [["tent", 0, Transform3D(Basis(Vector3.UP, 0.15).scaled(Vector3.ONE * 1.15), Coords.to3(p + Vector2(-22, -34), 0.0)), Color.WHITE, 0.0, false, -1.0],
+		["horse", 2, Transform3D(Basis(Vector3.UP, -0.9).scaled(Vector3.ONE * 2.1), Coords.to3(p + Vector2(-128, 22), 0.0)), Color.WHITE, 0.0, false, -1.0],
 		["goods", 1, Transform3D(Basis(Vector3.UP, 0.6), Coords.to3(p + Vector2(-82, -8), 0.0)), Color.WHITE, 0.0, false, -1.0]]
 
 

@@ -134,3 +134,9 @@ func words(run) -> Array:
 
 func edges(run) -> Array:
 	return run.rule.convoys.map(func(cv: Dictionary) -> Dictionary: return {"p": cv["p"], "color": UI.GOLD})
+
+
+## What the picture leans to while nobody attacks (extras.gd look()): the same place as the arrow at the rim.
+func look(run) -> Vector2:
+	var to := edges(run)
+	return to[0]["p"] if not to.is_empty() else Vector2.INF

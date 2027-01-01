@@ -93,3 +93,9 @@ func edges(run) -> Array:
 		if float(q["ship"]) > 0.0:
 			out.append({"p": q["p"], "color": UI.RED if run.rule._pirates_at(q["p"]) else UI.GOLD})
 	return out
+
+
+## What the picture leans to while nobody attacks (extras.gd look()): the same place as the arrow at the rim.
+func look(run) -> Vector2:
+	var to := edges(run)
+	return to[0]["p"] if not to.is_empty() else Vector2.INF

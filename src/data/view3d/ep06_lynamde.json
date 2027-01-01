@@ -26,6 +26,7 @@
    "boat": "sampan/0"
   }
  },
+ "fog": {"thick": 0.8},
  "end": "wreck",
  "ground": {
   "grass": "#8a9450",
