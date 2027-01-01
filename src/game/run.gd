@@ -1926,16 +1926,17 @@ func _place_tut() -> void:
 	tut_box.position = Vector2((VW - tut_box.size.x) * 0.5, 136.0 if hud_touchy else minf(H * 0.7, H - 12.0 - tut_box.size.y))
 
 
-## 3D only: on a low map (a river, a bay) the hero stands low on the screen, where the card is: it goes under him, or over him
-## while somebody talks down there.
+## 3D only: the camera looks from the south, so the hero and his first goal are where the card lies in 2D. It goes to the
+## bottom edge; while somebody talks down there it goes over a hero who stands low, or to its 2D place.
 func _clear_tut() -> void:
+	if not bark_panel.visible:
+		tut_box.position.y = H - 10.0 - tut_box.size.y
+		return
 	var y := _seen_at(player.position).y
 	if y < H * 0.62:
 		_place_tut()
-	elif bark_panel.visible:
-		tut_box.position.y = y - 130.0 - tut_box.size.y
 	else:
-		tut_box.position.y = H - 10.0 - tut_box.size.y
+		tut_box.position.y = y - 130.0 - tut_box.size.y
 
 
 ## The key caps of the practice light up under the finger.
