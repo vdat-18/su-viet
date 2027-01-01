@@ -10,6 +10,7 @@ const TRIS := 900
 const LIMITS := [900, 200, 200, 200]
 const VARIANTS := 4
 const ROLLS := {1: 1.1}   # view3d.gd rolls it as it goes: its radius
+const FACES := [0]        # the great fall keeps its red side to us
 const EARTH := Color("7a5230")
 const RED_EARTH := Color("b0592f")
 const DARK := Color("5a3a24")

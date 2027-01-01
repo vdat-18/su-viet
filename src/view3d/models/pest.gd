@@ -9,6 +9,7 @@ const SIZE := Vector3(17, 17, 15)
 const TRIS := 1200
 const LIMITS := [250, 250, 250, 1200]
 const VARIANTS := 4
+const FACES := [3]         # view3d.gd keeps the swarm turned to us
 const BROWN := Color("a06a2c")
 const WING := Color("e8cf9a")
 const WHITE := Color("fbf3d6")
