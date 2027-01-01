@@ -53,7 +53,7 @@ static func _man(k: MeshKit, skin: Color, coat: Color, edge: Color, collar := tr
 	Troop.legs(k, DARK, skin, null)
 	Troop.chest(k, coat, PackedVector2Array([Vector2(0.37, 0.64), Vector2(0.3, 0.92), Vector2(0.36, 1.3), Vector2(0.17, 1.5)]), 6)
 	if collar:
-		Own.collar(k, edge)
+		Own.collar(k, edge, 0.025)
 	Troop.arms(k, coat, skin, skin)
 	Troop.head(k, skin)
 
@@ -68,7 +68,7 @@ static func _woman(k: MeshKit) -> void:
 	k.tone = DARK
 	k.lathe(PackedVector2Array([Vector2(0.4, 0.28), Vector2(0.315, 0.99)]), 8, Vector3.ZERO, Own.wide())
 	Troop.chest(k, Color("a8523a"), PackedVector2Array([Vector2(0.28, 0.9), Vector2(0.29, 1.0), Vector2(0.35, 1.3), Vector2(0.16, 1.5)]), 7)
-	Own.collar(k, STRAW)
+	Own.collar(k, STRAW, 0.025)
 	Troop.arms(k, Color("a8523a"), FAIR, FAIR, 0.19)
 	Troop.head(k, FAIR)
 	Own.hair(k, false)

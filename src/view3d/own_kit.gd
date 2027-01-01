@@ -65,7 +65,7 @@ static func pullover(k: MeshKit, tone: Color, edge: Color, sash: Color, skin: Co
 static func jacket(k: MeshKit, tone: Color, edge: Color, sash: Color, hem := 0.62) -> void:
 	Troop.chest(k, tone, PackedVector2Array([Vector2(0.31 + (0.85 - hem) * 0.3, hem), Vector2(0.28, 0.92), Vector2(0.36, 1.3), Vector2(0.17, 1.5)]))
 	band(k, sash, 0.31, 0.86, 0.97)
-	collar(k, edge)
+	collar(k, edge, 0.025)
 
 
 ## The crossed edge of a jacket, seen from ahead.

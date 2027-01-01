@@ -31,7 +31,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 			k.stance = 2 if variant == 0 else 1
 			var coat := STRAW if variant == 0 else INDIGO
 			_body(k, SKIN if variant == 0 else TAN, coat, LEATHER if variant == 0 else STRAW, RED)
-			Own.leather_cap(k, LEATHER, Color("c98f4c"))
+			Own.leather_cap(k, LEATHER, RED)   # red cloth under it: how our men know each other (ep12: both sides are Viet)
 			if variant == 0:
 				Troop.spear(k, Own.BAMBOO, RED)
 			else:
@@ -57,7 +57,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 			_ambush(k)
 		7, 8:
 			k.stance = 2 if variant == 7 else 1
-			_body(k, SKIN, Color("8a4a30") if variant == 7 else STRAW, STRAW if variant == 7 else RED, INDIGO)
+			_body(k, SKIN, Color("8a4a30") if variant == 7 else STRAW, STRAW if variant == 7 else RED, INDIGO, 0.64, Color("e6d2a5"))
 			Own.lacquer_hat(k, Color("d2301c"), Color("f0b62f"))
 			if variant == 7:
 				Troop.spear(k, Color("a8432c"), STRAW)
@@ -65,7 +65,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 				Troop.bow(k, Color("e8bf63"), STRAW, RED)
 		9, 10:
 			k.stance = 2 if variant == 9 else 1
-			_body(k, SKIN if variant == 9 else TAN, Color("8a5f3c") if variant == 9 else INDIGO, STRAW, RED)
+			_body(k, SKIN if variant == 9 else TAN, Color("8a5f3c") if variant == 9 else INDIGO, STRAW, RED, 0.64, Color("e6d2a5"))
 			Own.headscarf(k, Color("d8321e"))
 			if variant == 9:
 				Troop.spear(k, Own.BAMBOO, RED)

@@ -149,7 +149,7 @@ static func _banner(k: MeshKit) -> void:
 	var h := Own.held_right(k, "spear")
 	k.tone = Color("8a5a2e")
 	k.beam(h + Vector3(0, -0.85, 0), h + Vector3(0, 1.9, 0), 0.08, 0.08, Vector3.FORWARD)
-	k.tone = Color("dc3a20")
+	k.tone = Color("f04a2c")
 	var ribs := []
 	for p: Array in [[0.03, 1.8, 0.85], [0.5, 1.84, 0.95], [0.98, 1.66, 0.9], [1.35, 1.74, 1.1]]:
 		var w := 0.06 if p[0] < 1.3 else 0.02
