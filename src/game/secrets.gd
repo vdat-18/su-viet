@@ -246,9 +246,11 @@ func _panel() -> Control:
 	m.set_meta("scroll", sc)
 	m.set_meta("ask", ask)
 	# keyboard / gamepad focus, a moment late: a player still tapping dash must not answer by accident
+	var late: WeakRef = weakref(row)   # an answer before that frees the row, and a lambda that holds it reports an error
 	get_tree().create_timer(0.8).timeout.connect(func():
-		if is_instance_valid(row) and row.is_visible_in_tree():
-			(row.get_child(0) as Button).grab_focus())
+		var r := late.get_ref() as Control
+		if r != null and r.is_visible_in_tree():
+			(r.get_child(0) as Button).grab_focus())
 	return m
 
 

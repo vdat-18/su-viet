@@ -115,7 +115,7 @@ func marks(c: Node2D, run) -> void:
 				var a := TAU * i / 48.0
 				var u := signf(cos(a)) * pow(absf(cos(a)), 0.25)
 				mud.append(Vector2(lerpf(half.x, half.y, 0.5 + 0.5 * u) - 6.0 * k * u, run.LINE_Y + 27.0 + sin(a) * wide + 3.0 * sin(i * 2.1)))
-			DrawKit.poly(c, mud, Color(0.50, 0.40, 0.27, 0.9) if k == 0 else Color(0.70, 0.58, 0.39, 1.0))
+			DrawKit.poly(c, mud, Color(0.66, 0.53, 0.37, 0.9) if k == 0 else Color(0.82, 0.70, 0.50, 1.0))
 	var y: float = run.LINE_Y - 26.0
 	var weak: bool = run.line_hp <= 3
 	DrawKit.dashed(c, Vector2(-200, y), Vector2(run.WW + 200.0, y), Color(UI.RED, 0.85) if weak else Color(UI.PAPER, 0.5), 5.0, 22.0)

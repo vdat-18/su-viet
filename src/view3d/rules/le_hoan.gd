@@ -105,3 +105,12 @@ func edges(run) -> Array:
 		return []
 	var pp: Vector2 = run.player.position
 	return [{"p": r.pts[0 if pp.distance_to(r.pts[0]) <= pp.distance_to(r.pts[1]) else 1], "color": UI.GOLD}]
+
+
+## While neither ground is held: the nearer one.
+func look(run) -> Vector2:
+	var r = run.rule
+	if float(r.left[0]) > 0.0 or float(r.left[1]) > 0.0:
+		return Vector2.INF
+	var me: Vector2 = run.player.position
+	return r.pts[0] if me.distance_to(r.pts[0]) <= me.distance_to(r.pts[1]) else r.pts[1]
