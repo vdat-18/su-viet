@@ -3,6 +3,7 @@ extends RefCounted
 ## water of run.STAKE_LINE, so most of it is below: the view moves only the water. They lean towards -X: the view turns
 ## that up the river, against the ebb, so that the ships of the falling tide run onto the points.
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
+const Nature := preload("res://src/view3d/nature_kit.gd")
 const SIZE := Vector3(3.0, 5.0, 1.9)
 const TRIS := 120
 const VARIANTS := 4   # 0 = plain, 1 = with fire at the tip, 2 = no iron, hidden under cut grass (ep17), 3 = low bamboo spikes on dry ground (y = 0 is the ground)
@@ -23,10 +24,12 @@ static func build(k: MeshKit, variant := 0) -> void:
 		k.cone(0.34, 1.0, Vector3(-0.2, TIP - 0.35, 0), 4)
 	elif variant == 2:   # "thick grass laid on top": a sheaf over each point
 		for q: Array in [[Vector3(-0.2, TIP, 0), 1.0], [Vector3(0.95, TIP - 0.65, 0.75), 0.75]]:
-			k.tone = Color("a39a4a")
-			k.cone(0.72 * q[1], 1.35 * q[1], q[0] + Vector3(0, -0.8, 0) * q[1], 5)
-			k.tone = Color("7f9a45")
-			k.cone(0.42 * q[1], 1.5 * q[1], q[0] + Vector3(0.4, -0.95, 0.3) * q[1], 3)
+			for i in (7 if q[1] == 1.0 else 5):   # blades thrown over the point, hanging all round it, ragged
+				var turn := i * 2.4 + 0.4
+				var drop := 1.0 + 0.3 * sin(i * 2.3)
+				k.tone = [Color("7f9a45"), Color("b0a557"), Color("5f7a3c")][i % 3]
+				var top: Vector3 = q[0] + Vector3(0, 0.3 - 0.04 * i, 0) * q[1]
+				Nature.blade(k, top, top + Vector3(cos(turn) * 0.95, -drop, sin(turn) * 0.95) * q[1], 0.62 * q[1], 0.0)
 
 
 ## From the mud up: bark, the fresh cut of the axe, the iron shoe with its rim.
