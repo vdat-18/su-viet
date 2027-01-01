@@ -47,7 +47,7 @@ const EXCLUDED := {
 	"menu": "main menu", "explore": "this hub", "story": "opened from the episode list", "run": "the run itself, started from the menu", "first_tide": "opens once before the Bach Dang 938 battle",
 	"results": "end-of-run screen", "settings": "opened from the menu", "shop": "opened from the menu", "parent": "parent area, behind a gate",
 	"transfer": "save transfer, inside settings", "wardrobe": "opened from the home strip", "profiles": "opened from the menu",
-	"worksheet": "teacher area", "exam": "teacher area", "lesson": "a lesson opened from a grade", "playtest": "developer tool",
+	"worksheet": "teacher area", "exam": "teacher area", "lesson": "a lesson opened from a grade", "playtest": "developer tool", "model_room": "developer tool",
 	"keymap": "inside settings", "data_saver": "inside settings", "access_panel": "inside settings", "bingo": "opened from the classroom",
 	"first_run": "first-start flow", "search": "opened from the menu", "season": "opened from the menu", "surprise": "opened from the menu",
 	"grade": "school mode, opened from the classroom",
