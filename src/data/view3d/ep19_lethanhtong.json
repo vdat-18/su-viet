@@ -9,7 +9,7 @@
   "hero": "hero_young",
   "ally:spear": "soldier_dai/7",
   "ally:archer": "soldier_dai/8",
-  "target": "flag/4"
+  "target": {"m": "standard/2", "size": 0.7}
  },
  "end": "yield",
  "ground": {"grass": "#9dac5e", "grass2": "#82994f", "earth": "#d2a56c", "road": "#bfa27c", "day": "#fffaea", "mist": "#f0e6cc", "mud": "#8a7a4e"},
@@ -95,5 +95,5 @@
   {"t": "river", "at": [0.424, 0.778], "r": [16, 8.6], "y": 0.07, "seed": 41}
  ],
  "border": {"north": ["tree/0"], "south": ["reeds/1"], "every": 400},
- "view": {"north": 5}
+ "view": {"north": 11}
 }

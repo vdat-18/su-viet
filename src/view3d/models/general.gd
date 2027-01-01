@@ -165,13 +165,13 @@ static func _tran_bao(k: MeshKit) -> void:
 
 
 static func _do_canh_thac(k: MeshKit) -> void:
-	Era.lord(k, {"chest": 0.33, "stance": "spear", "skin": Color("d09a62"), "coat": GREEN, "hem": 0.48, "flare": 0.47, "trim": PALE_GOLD, "lapel": PALE_GOLD, "left": true, "beard": Era.INK, "cape": Color("b8321f"), "cuff": LEATHER})
-	Era.lamellar(k, LEATHER, 2, 0.74, 1.24, 0.42, 0.35, 8, 1.08, 0.28)
-	Era.girdle(k, Color("3b2416"), PALE_GOLD, 1.08, 0.9, 0.465)
-	Era.shoulders(k, LEATHER, 0.2, 0.27, 6, Color("3b2416"))
-	Era.bowl(k, "low", Color("6a4528"), PALE_GOLD)
-	Era.curtain(k, Color("6a4528"), 1.56)
-	Era.tuft(k, RED, 2.08, 0.15, 0.5, 6)
+	# seen from above a wide rim is all there is of him: the cap of his men, narrow on top, so that face, collar and coat show
+	Era.lord(k, {"chest": 0.33, "stance": "spear", "skin": Color("d09a62"), "coat": GREEN, "hem": 0.56, "flare": 0.43, "trim": PALE_GOLD, "lapel": PALE_GOLD, "left": true, "beard": Era.INK, "cape": Color("b8321f"), "cape_end": 0.42, "cuff": LEATHER})
+	Era.lamellar(k, Color("9a6236"), 2, 0.8, 1.22, 0.385, 0.345, 8, 1.06, 0.28)
+	Era.girdle(k, Color("3b2416"), PALE_GOLD, 1.06, 0.92, 0.425)
+	Era.shoulders(k, LEATHER, 0.14, 0.23, 6, PALE_GOLD)
+	Era.square_cap(k, BLACK, PALE_GOLD)
+	Era.plume(k, RED, 2.1, 0.8)
 	Era.glaive(k, WOOD, RED, 0.9, 1.0)
 
 

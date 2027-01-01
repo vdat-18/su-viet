@@ -119,7 +119,7 @@ func marks(c: Node2D, run) -> void:
 		var a0 := TAU * i / 24.0 + turn
 		if before:
 			DrawKit.arc(c, at, wide, a0, a0 + TAU / 24.0, 6, Color(UI.INK, 0.5), 9.0)
-		DrawKit.arc(c, at, wide, a0, a0 + TAU / 24.0, 6, Color(UI.RED, 0.95 if before else 0.35), 5.0)
+		DrawKit.arc(c, at, wide, a0, a0 + TAU / 24.0, 6, Color(Color("ff5a3c"), 1.0 if before else 0.35), 6.0)
 
 
 func key(run) -> int:
@@ -135,3 +135,8 @@ func words(run) -> Array:
 
 func edges(run) -> Array:
 	return [{"p": run.rule._w(run.rule.TRAP), "color": UI.RED}] if run.rule.state in ["wait", "march"] else []
+
+
+## The flag where the ambush springs: the hero waits far from it.
+func look(run) -> Vector2:
+	return run.rule._w(run.rule.TRAP) if run.rule.state in ["wait", "march"] else Vector2.INF

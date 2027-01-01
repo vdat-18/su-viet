@@ -99,3 +99,8 @@ func edges(run) -> Array:
 		if not r.won[i] and (best == Vector2.INF or run.player.position.distance_to(r.pts[i]) < run.player.position.distance_to(best)):
 			best = r.pts[i]
 	return [{"p": best, "color": UI.GOLD}]
+
+
+func look(run) -> Vector2:
+	var e := edges(run)
+	return e[0]["p"] if not e.is_empty() else Vector2.INF

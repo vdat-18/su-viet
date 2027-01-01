@@ -13,8 +13,8 @@ const ROW := 2.0
 ## Battle pixels from the flag.
 const LOGS: Array[Vector2] = [Vector2(40, -36), Vector2(58, 6), Vector2(44, 46)]
 const MEN: Array[Vector2] = [Vector2(4, -44), Vector2(18, 2), Vector2(2, 42), Vector2(-28, 22), Vector2(-26, -20)]
-const BOATS: Array[Vector2] = [Vector2(-30, -46), Vector2(-62, 24)]
-const STAKES: Array[Vector2] = [Vector2(70, -48), Vector2(92, -12), Vector2(64, 14), Vector2(88, 48), Vector2(56, 72)]
+const BOATS: Array[Vector2] = [Vector2(-64, -52), Vector2(-104, -10)]   # back in the reeds: the fight needs the middle
+const STAKES: Array[Vector2] = [Vector2(108, -56), Vector2(126, -28), Vector2(118, 4), Vector2(130, 34), Vector2(110, 62)]
 
 
 func cast(_run) -> Array:
@@ -80,7 +80,7 @@ func marks(c: Node2D, run) -> void:
 		if on:
 			Kit.ring(c, r.pts[i], r.GROUND_R, -1.0, UI.GOLD)
 			var frac: float = float(r.left[i]) / r.GROUND_TIME
-			DrawKit.arc(c, r.pts[i], r.GROUND_R - 11.0, -PI * 0.5, -PI * 0.5 + TAU * frac, 64, Color(UI.GREEN.lerp(UI.RED, 1.0 - frac), 0.9), 8.0)
+			DrawKit.arc(c, r.pts[i], r.GROUND_R - 11.0, -PI * 0.5, -PI * 0.5 + TAU * frac, 64, Color(Kit.WON.lerp(Color("ff5a3c"), 1.0 - frac), 0.95), 8.0)
 		else:
 			Kit.ring(c, r.pts[i], r.CAP_R, float(r.cap[i]) / r.CAP_TIME, UI.PAPER)
 

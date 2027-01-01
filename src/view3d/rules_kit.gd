@@ -5,17 +5,23 @@ extends RefCounted
 const DrawKit := preload("res://src/game/draw_kit.gd")
 const Pal := preload("res://src/core/palette.gd")
 const Access := preload("res://src/core/access.gd")
+const BRIGHT := Color("ffd24d")   # UI.GOLD beside the ink stroke, on grass or water, reads as brown
+const WON := Color("3fd68a")      # the same for UI.JADE: how far it has got
 
 
 ## For marks(): a soft ring of `r` battle pixels; `frac` 0..1 fills the arc round it (< 0 = none); `beat` = asks to be entered.
 static func ring(c: CanvasItem, p: Vector2, r: float, frac := -1.0, col := UI.GOLD, beat := true) -> void:
 	var t := 0.5 if Access.reduce_motion() or not beat else 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.004)
+	if Color(col, 1.0) == UI.GOLD:
+		col = Color(BRIGHT, col.a)
+	elif Color(col, 1.0) == UI.JADE:
+		col = Color(WON, col.a)
 	DrawKit.disc(c, p, r, Color(col, 0.12 * col.a))
-	DrawKit.circle_line(c, p, r, Color(UI.INK, 0.45 * col.a), 7.0, 40)
-	DrawKit.circle_line(c, p, r, Color(col, (0.6 + 0.4 * t) * col.a), 4.0, 40)
+	DrawKit.circle_line(c, p, r, Color(UI.INK, 0.4 * col.a), 8.0, 40)
+	DrawKit.circle_line(c, p, r, Color(col, (0.7 + 0.3 * t) * col.a), 5.5, 40)
 	if frac > 0.0:
 		DrawKit.arc(c, p, r - 9.0, -PI * 0.5, -PI * 0.5 + TAU, 40, Color(UI.INK, 0.35), 10.0)
-		DrawKit.arc(c, p, r - 9.0, -PI * 0.5, -PI * 0.5 + TAU * minf(frac, 1.0), 40, UI.JADE, 8.0)
+		DrawKit.arc(c, p, r - 9.0, -PI * 0.5, -PI * 0.5 + TAU * minf(frac, 1.0), 40, WON, 8.0)
 
 
 ## For step(): `mine` 0 = theirs .. 1 = ours: brown, gold while it is being won, then our red. Not by colour alone: add a

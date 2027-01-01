@@ -117,10 +117,12 @@ var _zoom := 1.0
 var _lead := Vector2.ZERO      # towards where he strikes and where they come from (battle pixels)
 var _far := 0.0                # how far off the enemies are that count, metres ...
 var _mid := Vector2.ZERO       # ... and on which side (battle pixels from the hero)
+var _goal := Vector2.ZERO      # or, with nobody near, what the connector wants seen
 var _far_wait := 0.0
 var _sweep := -1.0             # seconds into the opening; -1 = over
 var _hurry := false
 var _stones_t := 0.0
+var _shapes := false           # scene.fog.shapes: who the fog hides is still there as a pale shape (ep14, ep18)
 var _north := 0.0              # scene.view.north: metres the picture looks farther north (ships off the coast, ep22)
 
 
@@ -155,6 +157,7 @@ func setup(r) -> void:
 	cam.make_current()
 	scene = Scenes.of(str(run.ep.get("id", "")))
 	_north = float((scene.get("view", {}) as Dictionary).get("north", 0.0))
+	_shapes = bool((scene.get("fog", {}) as Dictionary).get("shapes", false))
 	land_ = Land.new()
 	add_child(land_)
 	land_.setup(run)
@@ -382,6 +385,7 @@ func _weigh(delta: float) -> void:
 		_far_wait = 0.2
 		_far = 16.0
 		_mid = Vector2.ZERO
+		_goal = Vector2.ZERO
 		if run.coop == null and is_instance_valid(run.player):
 			var near := [INF, INF, INF, INF]
 			var n := 0
@@ -400,12 +404,15 @@ func _weigh(delta: float) -> void:
 				for d: float in near:
 					if d < INF:
 						_far = maxf(_far, d)
+			_goal = extras.look() if n == 0 else Vector2.ZERO   # nobody near: lean to what there is to do instead (a flag, a camp)
 	if _calm:
 		_zoom = 1.0
 		_lead = Vector2.ZERO
 		return
 	_zoom = lerpf(_zoom, remap(clampf(_far, 16.0, 46.0), 16.0, 46.0, 0.92, 1.18), 1.0 - exp(-0.7 * delta))
 	var lean := (_mid * 0.42).limit_length(170.0 if not run.hud_touchy else 130.0)   # _with_hero keeps him in the picture
+	if _goal != Vector2.ZERO:
+		lean = (_goal * 0.6).limit_length(230.0 if not run.hud_touchy else 150.0)
 	if is_instance_valid(run.player) and not run.enemies.is_empty() and run.coop == null:
 		lean += Vector2.from_angle(run.player.heading) * 18.0
 	_lead = _lead.lerp(lean, 1.0 - exp(-1.2 * delta))
@@ -567,7 +574,7 @@ func _through(v: Vector3) -> Vector2:
 
 func _draw_units(delta: float) -> void:
 	for u: Node in run.layer_units.get_children():
-		if u is Unit and not u.is_queued_for_deletion() and (u as Unit).fog_alpha > 0.3:
+		if u is Unit and not u.is_queued_for_deletion() and ((u as Unit).fog_alpha > 0.3 or _shapes):
 			_draw_unit(u, delta)
 	if _frame % 120 == 0:
 		for id: int in actors.keys():
@@ -611,7 +618,7 @@ func _dress(a: Actor, u: Unit) -> void:
 		if u.is_boss:   # as long as the rules draw it
 			a.size = k * u.tex_h * Coords.M / float((Models.trait_of(a.key.get_slice("/", 0), "SIZE_FLAG", box.size) as Vector3).z)
 		a.wide = u.radius * Coords.M * 0.8
-		a.long = u.tex_h * Coords.M * 0.55
+		a.long = minf(u.tex_h * Coords.M * 0.55, box.size.z * a.size * 0.55)   # a raft is shorter than the 2D ship it stands for: no shadow beyond it, or it seems to fly
 		a.top = float(HEADS.get(u.kind, 5.0)) if u.kind != "ally" else 4.4
 		return
 	match as_:
@@ -734,7 +741,7 @@ func _on_foot(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: f
 			_dust(u)
 	elif u.team == 0 and u != run.target:
 		_flat(u.position, r, r, 0.0, Color(run.Pal.pick("ally", UI.JADE), 0.75), 1.0, 0.84)
-	elif u.team == 1 and as_ != "cloud":
+	elif u.team == 1 and as_ != "cloud" and u.fog_alpha > 0.3:
 		_flat(u.position, r, r, 0.0, Color(run.Pal.pick("bad", FOE), 0.75), 1.0, 0.87)
 	if not run.land:
 		_foam(u, a, pace, delta)

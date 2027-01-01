@@ -9,7 +9,7 @@ const DrawKit := preload("res://src/game/draw_kit.gd")
 const WING := "light_boat/9"
 const CREW := "soldier_dai/0"
 const GUNS: Array[Vector2] = [Vector2(0.38, 0.0), Vector2(0.62, 0.0), Vector2(0.5, 1.0), Vector2(0.72, 1.0)]   # batteries: x of the map, 0 north bank, 1 south
-const DARK := Color(0.72, 0.76, 1.0)          # an hour before the sun, and the sun on the river
+const DARK := Color(0.88, 0.86, 1.0)          # an hour before the sun, and the sun on the river
 const SUN := Color(1.10, 0.93, 0.76)
 const ROWING := 2.0   # toon.gdshader: action 2 + progress
 
@@ -111,3 +111,8 @@ func words(run) -> Array:
 func edges(run) -> Array:
 	var r = run.rule
 	return [{"p": r._ring(), "color": UI.GREEN}] if not r.sprung and r.in_count >= r.MIN_IN and r.meter >= r.READY else []
+
+
+## The lookout and the creek behind it: the river before the hero is empty until they come.
+func look(run) -> Vector2:
+	return run.rule._ring() if not run.rule.sprung else Vector2.INF

@@ -9,7 +9,7 @@
   "hero": "hero_young",
   "ally:spear": "soldier_dai/0",
   "ally:archer": "soldier_dai/1",
-  "target": "flag/4",
+  "target": {"m": "standard/1", "size": 0.72},
   "hero_ally": "hero_friend/9",
   "ally:elephant": {"m": "elephant/1", "as": "beast"}
  },
@@ -17,7 +17,7 @@
  "ground": {"grass": "#b3a866", "grass2": "#9a9558", "earth": "#b8905a", "road": "#c49a62", "day": "#e4ebf6", "mist": "#dfe3e2"},
  "features": {"palisade": "wall/2", "hut": "hut/0"},
  "props": [
-  {"m": "gate/4", "at": [-0.06, 0.45], "s": 1.2, "turn": 90, "haze": 0.2},
+  {"m": "gate/4", "at": [-0.016, 0.5], "s": 1.05, "turn": 90},
   {"m": "hill/1", "at": [0.16, -0.16], "s": 1.9, "turn": 20, "haze": 0.5},
   {"m": "hill/0", "at": [0.52, -0.2], "s": 2.2, "turn": 70, "haze": 0.6},
   {"m": "hill/1", "at": [0.88, -0.17], "s": 2.0, "turn": 200, "haze": 0.55, "extra": true}

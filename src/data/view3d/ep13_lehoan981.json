@@ -22,19 +22,19 @@
  },
  "end": "wreck",
  "ground": {
-  "grass": "#7f9455",
+  "grass": "#86a352",
   "grass2": "#66804a",
   "earth": "#9a8a6a",
-  "day": "#d4dce0",
+  "day": "#e4ebe8",
   "mist": "#ccd4d4"
  },
  "water": {
-  "tone": "#8fa3a8",
-  "deep": "#6c8288",
+  "tone": "#7fb0ae",
+  "deep": "#568a90",
   "sea": "east"
  },
  "fx": {
-  "rain": 0.55,
+  "rain": 0.3,
   "wind": 0.25
  },
  "border": {

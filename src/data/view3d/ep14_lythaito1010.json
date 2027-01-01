@@ -9,9 +9,11 @@
   "hero": "hero_young",
   "ally:spear": "soldier_dai/0",
   "ally:archer": "soldier_dai/1",
-  "target": "flag/4"
+  "target": {"m": "standard/1", "size": 0.72}
  },
  "end": "yield",
+ "fog": {"thick": 0.72, "shapes": true},
+ "view": {"north": 5},
  "ground": {"grass": "#8aa64e", "grass2": "#6f9444", "earth": "#c09560", "road": "#c9a062", "day": "#f6ecd8", "mist": "#e6dcc4"},
  "water": {"tone": "#b07a4e", "deep": "#8f5f3c"},
  "features": {

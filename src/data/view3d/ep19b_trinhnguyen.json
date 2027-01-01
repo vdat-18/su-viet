@@ -9,7 +9,7 @@
   "hero": "hero_young",
   "ally:spear": "villager/4",
   "ally:archer": "villager/5",
-  "target": "flag/4"
+  "target": {"m": "standard/3", "size": 0.7}
  },
  "end": "yield",
  "ground": {"grass": "#a8a45c", "grass2": "#8a944c", "earth": "#e3cf9a", "road": "#e3cf9a", "day": "#fff8e0", "mist": "#f0e4c0"},

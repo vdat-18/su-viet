@@ -635,7 +635,7 @@ func step(v, delta: float, calm: bool) -> void:
 	if ground_mat != null:
 		ground_mat.set_shader_parameter("clock", _clock)
 	var mist: Variant = ground_mat.get_shader_parameter("mist") if ground_mat != null else null
-	var ring := Vector4(at.x, at.z, CLEAR, 1.0 if run.fog else 0.0)
+	var ring := Vector4(at.x, at.z, CLEAR, float((v.scene.get("fog", {}) as Dictionary).get("thick", 1.0)) if run.fog else 0.0)
 	var land = v.land_
 	for m: ShaderMaterial in land._lit if land != null else []:
 		m.set_shader_parameter("fog_ring", ring)

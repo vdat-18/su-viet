@@ -13,6 +13,7 @@ extends RefCounted
 ##   marks(c, run)                 rings, arcs and lines on the ground INSTEAD of every drawing hook of the 2D rule
 ##   words(run) -> Array           rules_kit.word(...) ...
 ##   edges(run) -> Array           [{p, color}]: an arrow at the rim while p is out of the picture
+##   look(run) -> Vector2          what the picture leans to while no enemy is near, or Vector2.INF
 ##   key(run) -> int               the marks are painted again when it changes (rules_kit.beat() while something pulses)
 
 const Coords := preload("res://src/view3d/coords.gd")
@@ -78,6 +79,12 @@ func cast() -> Array[String]:
 ## Roads and the like that only the rule knows: [{"t": "road", "pts": PackedVector2Array, "hw": half width}], battle pixels.
 func lay() -> Array:
 	return link.lay(run) if _has("lay") else []
+
+
+## Battle pixels from the hero to what the connector wants in the picture; zero = nothing.
+func look() -> Vector2:
+	var p: Vector2 = link.look(run) if _has("look") else Vector2.INF
+	return Vector2.ZERO if p == Vector2.INF else (p - run.player.position).limit_length(500.0)
 
 
 func still() -> Array:

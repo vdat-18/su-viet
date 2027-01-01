@@ -9,7 +9,7 @@
   "hero": "hero_young",
   "ally:spear": "soldier_dai/2",
   "ally:archer": "soldier_dai/3",
-  "target": "flag/4",
+  "target": {"m": "standard/1", "size": 0.72},
   "hero_ally": "hero_friend/7"
  },
  "end": "calm",
