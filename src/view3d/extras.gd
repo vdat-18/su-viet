@@ -103,10 +103,10 @@ func step(delta: float) -> void:
 		v.glint(run.secrets.spot)
 	if run.boons != null:   # fire on the water, on the ground and on those it caught
 		for p: Dictionary in run.boons.patches:
-			v.flame(p["p"], 0.75 * clampf(float(p["t"]) * 2.0, 0.2, 1.0))
+			v.flame(p["p"], 1.1 * clampf(float(p["t"]) * 2.0, 0.2, 1.0))
 		for b: Dictionary in run.boons.burns.values():
 			if is_instance_valid(b["e"]):
-				v.flame(b["e"].position, 0.8, 0.7)
+				v.flame(b["e"].position, 1.0, 0.7)
 	if _has("step"):
 		link.step(v, run, delta, v._calm)
 

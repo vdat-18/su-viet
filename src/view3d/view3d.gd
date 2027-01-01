@@ -352,15 +352,15 @@ func _look(delta: float) -> void:
 	var up := _north * clampf((run.WH * Coords.M * 0.88 - want.z) / (run.WH * Coords.M * 0.35), 0.0, 1.0)   # less and less towards the south shore
 	want.z -= (2.0 if run.hud_touchy else 3.5) + up   # the plates cover the top: the fight stands a little below the middle
 	var over := 0.0
-	if is_instance_valid(run.boss) and run.coop == null and run.tide_mode:   # his masts clear of the plates at the top
+	if is_instance_valid(run.boss) and run.coop == null and run.tide_mode:   # his masts clear of the plates at the top, his hull of the one below
 		over = 10.0
-		want.z = minf(want.z, run.boss.position.y * Coords.M + 10.0)
+		want.z = clampf(want.z, run.boss.position.y * Coords.M - (5.0 if run.hud_touchy else 9.0), run.boss.position.y * Coords.M + 10.0)
 	var half := dist * tan(Coords.FOV * 0.5) * canvas.x / canvas.y
 	want.x = _keep(want.x, half - 9.0, run.WW * Coords.M - half + (9.0 if not run.hud_touchy else 15.0))
 	var probe := Coords.camera_at(Vector3.ZERO, dist)
 	var north := -Coords.ground(probe, canvas, Vector2(canvas.x * 0.5, 0.0)).y * Coords.M
 	var south := Coords.ground(probe, canvas, Vector2(canvas.x * 0.5, canvas.y)).y * Coords.M
-	want.z = _keep(want.z, north - 15.0 - up - over, run.WH * Coords.M - south - 5.0)   # the south bank is empty: little of it
+	want.z = _keep(want.z, north - 15.0 - up - over, run.WH * Coords.M - south - 5.0 + over * 0.6)   # the south bank is empty: little of it
 	focus = focus.lerp(want, 1.0 - exp(-7.0 * delta))
 	eye = _opening(delta) if _sweep >= 0.0 else _with_hero(_leaning(delta))
 	_inv = eye.affine_inverse()
