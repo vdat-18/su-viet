@@ -328,15 +328,20 @@ func draw_ground(o: CanvasItem) -> void:
 	if id == "flank" and spawned:
 		return  # the party itself is on screen
 	var ink: Color = UI.INK
+	var flat := o != self     # the 3D view has its own flag, cart and people: only the circles are painted there
 	match id:
 		"cart":
 			DrawKit.circle_line(o, goal, 30.0, UI.GOLD, 3.0, 24)
+			if flat:
+				return
 			DrawKit.line(o, goal + Vector2(0, 8), goal + Vector2(0, -44), ink, 4.0)
 			DrawKit.tri_q(o, goal + Vector2(2, -44), goal + Vector2(34, -34), goal + Vector2(2, -24), UI.GOLD)
 			_draw_cart(o)
 		"free":
 			DrawKit.circle_line(o, pos, FREE_R, Color(UI.GOLD, 0.8), 3.0, 32)
 			DrawKit.disc(o, pos, FREE_R * clampf(hold / FREE_HOLD, 0.0, 1.0), Color(UI.GREEN, 0.3))
+			if flat:
+				return
 			DrawKit.rect(o, Rect2(pos + Vector2(-9, -6), Vector2(18, 20)), UI.INDIGO)
 			DrawKit.disc(o, pos + Vector2(0, -13), 7.0, Color(0.93, 0.78, 0.6))
 			DrawKit.tri_q(o, pos + Vector2(-14, -15), pos + Vector2(14, -15), pos + Vector2(0, -29), Color(0.93, 0.84, 0.6))
