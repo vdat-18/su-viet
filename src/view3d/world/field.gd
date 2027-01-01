@@ -575,12 +575,12 @@ func _gate(p: Vector2, pad := 20.0) -> bool:
 	return false
 
 
-## scene.props: {"m": "hill/1", "at": [0..1, 0..1, may lie outside], "s", "turn" degrees, "haze", "y", "extra"}
+## scene.props: {"m": "hill/1", "at": [0..1, 0..1, may lie outside], "s", "turn" degrees, "haze", "y", "tint", "extra"}
 func _dress() -> void:
 	for q: Dictionary in scene.get("props", []):
 		var s := float(q.get("s", 1.0))
 		var p := _at(q["at"])
-		_put(_pick(str(q["m"])), p, Vector3(s, s * float(q.get("tall", 1.0)), s), deg_to_rad(float(q.get("turn", 0.0))), Color.WHITE,
+		_put(_pick(str(q["m"])), p, Vector3(s, s * float(q.get("tall", 1.0)), s), deg_to_rad(float(q.get("turn", 0.0))), Color(str(q.get("tint", "#ffffff"))),
 			float(q.get("haze", 0.0)), bool(q.get("extra", false)), THIN if q.get("thin", Rect2(Vector2.ZERO, size).has_point(p)) else 0.0, float(q.get("y", 0.0)))
 
 

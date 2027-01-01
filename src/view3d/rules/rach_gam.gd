@@ -15,6 +15,17 @@ func cast(_run) -> Array:
 	return [WING, CREW, "flag/0"]
 
 
+## The two mouths, tongues of mud and reeds out into the river, and the lookout's post on the bank above its ring.
+func still(run) -> Array:
+	var r = run.rule
+	var out := []
+	for g: Vector2 in [r._gate_a(), r._gate_b()]:
+		var north: bool = g == r._gate_a()
+		out.append(["jetty", 1, Transform3D(Basis(Vector3.UP, PI if north else 0.0), Coords.to3(g + Vector2(0, 26 if north else -26), -0.1)), Color.WHITE, 0.0, false, -1.0])
+	out.append(["tower", 0, Transform3D(Basis(Vector3.UP, 0.15), Coords.to3(Vector2(r._ring().x - 20.0, run._bank_top() - 34.0), 2.2)), Color.WHITE, 0.0, false, 0.0])
+	return out
+
+
 ## Battle positions are the rule's own: never a second copy of the numbers here.
 func step(v, run, _delta: float, calm: bool) -> void:
 	var r = run.rule
@@ -25,7 +36,7 @@ func step(v, run, _delta: float, calm: bool) -> void:
 		for g: Vector2 in [r._gate_a(), r._gate_b()]:
 			var out := PI if g == r._gate_a() else 0.0
 			for j in 2:
-				_boat(v, g + Vector2((j * 2 - 1) * 26.0, 34.0 if out == PI else -34.0), out, 0.0, beat)
+				_boat(v, g + Vector2((j * 2 - 1) * 15.0, 30.0 if out == PI else -30.0), out, 0.0, beat)
 	elif r.spring_t < r.TRAVEL + 3.0:
 		var k: float = clampf(r.spring_t / r.TRAVEL, 0.0, 1.0)
 		for w: Dictionary in r.wings:
@@ -61,9 +72,9 @@ func key(run) -> int:
 
 func words(run) -> Array:
 	var r = run.rule
-	var out: Array = [Kit.word(r._ring(), r._s("rg_lookout"), "✓" if r.sprung else "", -1.0 if r.sprung else clampf(r.meter / r.READY, 0.0, 1.0), 9.0)]
+	var out: Array = [Kit.word(r._ring(), r._s("rg_lookout"), "✓" if r.sprung else "", -1.0 if r.sprung else clampf(r.meter / r.READY, 0.0, 1.0), 1.0)]
 	if not r.sprung:
-		out.append(Kit.word(r._gate_a() + Vector2(0, 30), r._s("rg_gate_a"), "", -1.0, 5.0, UI.PAPER))
+		out.append(Kit.word(r._gate_a() + Vector2(0, 30), r._s("rg_gate_a"), "", -1.0, 3.0, UI.PAPER))
 		out.append(Kit.word(r._gate_b() - Vector2(0, 30), r._s("rg_gate_b"), "", -1.0, 5.0, UI.PAPER))
 	return out
 

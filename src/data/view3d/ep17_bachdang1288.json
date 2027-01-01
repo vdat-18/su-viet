@@ -5,14 +5,134 @@
   "light": "small_ship/6",
   "archer": "small_ship/7",
   "heavy": "junk/0",
-  "boss": {"m": "general/11", "boat": "junk/1"},
-  "hero": {"m": "hero_young", "boat": "light_boat/6"},
+  "boss": {
+   "m": "general/11",
+   "boat": "junk/1"
+  },
+  "hero": {
+   "m": "hero_young",
+   "boat": "light_boat/6"
+  },
   "ally:spear": "light_boat/7",
   "ally:archer": "light_boat/7",
-  "hero_ally": {"m": "hero_friend/8", "boat": "light_boat/6"},
+  "hero_ally": {
+   "m": "hero_friend/8",
+   "boat": "light_boat/6"
+  },
   "stake": "stake/2"
  },
  "end": "caught",
- "ground": {"grass": "#7f9a45", "grass2": "#5f8a3c", "earth": "#a88a60", "day": "#fff6e2", "mist": "#e0e8d8"},
- "water": {"tone": "#7f9a8c", "sea": "west"}
+ "ground": {
+  "grass": "#8fae4c",
+  "grass2": "#6f9a40",
+  "earth": "#a88a60",
+  "day": "#fff6e2",
+  "mist": "#e3ead6"
+ },
+ "water": {
+  "tone": "#7f9a8c",
+  "sea": "west"
+ },
+ "rule": "bach_dang_1288",
+ "border": {
+  "north": [
+   "tree/0",
+   "tree/2",
+   "mangrove/0",
+   "mangrove/2"
+  ],
+  "south": [
+   "mangrove/1",
+   "mangrove/2"
+  ],
+  "every": 50
+ },
+ "props": [
+  {
+   "m": "hill/0",
+   "at": [
+    -0.1,
+    -0.1
+   ],
+   "s": 1.0,
+   "turn": 200,
+   "haze": 0.18
+  },
+  {
+   "m": "hill/1",
+   "at": [
+    0.04,
+    -0.24
+   ],
+   "s": 0.95,
+   "turn": 20,
+   "haze": 0.2
+  },
+  {
+   "m": "hill/0",
+   "at": [
+    -0.32,
+    -0.02
+   ],
+   "s": 1.2,
+   "turn": 70,
+   "haze": 0.35
+  },
+  {
+   "m": "hill/1",
+   "at": [
+    0.3,
+    -0.36
+   ],
+   "s": 1.0,
+   "turn": 10,
+   "haze": 0.36
+  },
+  {
+   "m": "hill/0",
+   "at": [
+    0.62,
+    -0.42
+   ],
+   "s": 0.9,
+   "turn": 130,
+   "haze": 0.42,
+   "extra": true
+  },
+  {
+   "m": "hut/0",
+   "at": [
+    0.5,
+    -0.05
+   ],
+   "s": 0.85,
+   "turn": 14
+  },
+  {
+   "m": "hut/0",
+   "at": [
+    0.58,
+    -0.08
+   ],
+   "s": 0.8,
+   "turn": -10
+  },
+  {
+   "m": "tree/2",
+   "at": [
+    0.545,
+    -0.1
+   ],
+   "s": 1.1
+  },
+  {
+   "m": "tree/3",
+   "at": [
+    0.66,
+    -0.1
+   ],
+   "s": 1.0,
+   "extra": true
+  }
+ ]
 }

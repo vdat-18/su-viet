@@ -56,10 +56,10 @@ Một trận = **một tệp JSON** (ai là ai, màu đất, vật trang trí) v
 | `view` | `{"north": 8}`: máy quay nhìn lên phía bắc thêm chừng ấy mét (tàu ngoài khơi, núi xa); tướng vẫn ở trong hình |
 | `patches` | mảng đất phẳng để nhìn, không chặn ai: `{"kind": "trodden", "at": [0.7, 0.5], "r": [24, 30]}` (m); `kind`: `trodden` sân nện, `road`, `marsh`, `wood` |
 | `paint` | nước, đường, bãi cát chỉ có trong hình, luật không biết: `{"t": "river", "pts": [[0.2, -0.05], [0.2, 0.2]], "w": 9}` (nửa bề rộng, m) hoặc `{"t": "river", "at": [0.4, 0.7], "r": [14, 8], "y": 0.06}`; `y` lớn hơn thì nằm trên lớp khác (ep04b, 04c, 19) |
-| `props` | `m`, `at` (phần của bản đồ, ngoài 0..1 là ngoài vùng đi được), `s`, `tall`, `turn` (độ; 0 = nhìn về bắc), `y`, `haze`, `extra` (bỏ khi hiệu ứng nhẹ), `thin` (mờ khi che nhân vật). Vật cao, rộng đặt **ngoài** vùng đi được: trong vùng, người chơi tưởng nó chặn đường |
+| `props` | `m`, `at` (phần của bản đồ, ngoài 0..1 là ngoài vùng đi được), `s`, `tall`, `turn` (độ; 0 = nhìn về bắc), `y`, `haze`, `tint` (màu nhuộm, cho cờ trắng `flag/*`), `extra` (bỏ khi hiệu ứng nhẹ), `thin` (mờ khi che nhân vật). Vật cao, rộng đặt **ngoài** vùng đi được: trong vùng, người chơi tưởng nó chặn đường |
 
 ### Bộ nối của một luật
-Tên tệp = `mode.rule` của trận (trận Như Nguyệt: `line.gd`). `extends RefCounted`, chỉ viết hàm nào cần, chỉ **đọc** `run.rule`, không gọi `randf()`/`randi()` chung (trận sẽ khác đi, kiểm thử báo ngay).
+Tên tệp = `mode.rule` của trận (trận Như Nguyệt: `line.gd`). Trận triều không có luật riêng (1288) thì ghi tên bộ nối vào khóa `"rule"` của tệp cảnh. `extends RefCounted`, chỉ viết hàm nào cần, chỉ **đọc** `run.rule`, không gọi `randf()`/`randi()` chung (trận sẽ khác đi, kiểm thử báo ngay).
 
 | Hàm | Việc |
 |---|---|

@@ -23,6 +23,8 @@
   "vi": "Trời sáng! Về đảo lau ẩn náu!",
   "en": "Daylight! Hide on the reed island!"
  },
+ "dt_camp": {"vi": "Trại lương", "en": "Supply camp"},
+ "dt_island": {"vi": "Đảo lau", "en": "Reed island"},
  "dt_raided": {
   "vi": "Cháy trại!",
   "en": "Camp burned!"
