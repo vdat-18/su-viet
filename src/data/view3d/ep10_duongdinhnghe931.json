@@ -1,6 +1,6 @@
 {
  "note": "docs/research/3d-trung-dai.md",
- "button": false,
+ "button": true,
  "cast": {
   "light": "soldier_han/1",
   "archer": "soldier_han/2",

@@ -1,6 +1,6 @@
 {
  "note": "docs/research/3d-can-hien-dai.md",
- "button": false,
+ "button": true,
  "cast": {
   "light": "soldier_qing/0",
   "archer": "soldier_qing/1",
