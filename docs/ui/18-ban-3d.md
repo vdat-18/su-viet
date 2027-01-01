@@ -46,7 +46,7 @@ Một trận = **một tệp JSON** (ai là ai, màu đất, vật trang trí) v
 |---|---|
 | `cast` | vai → `"mô hình/kiểu"` hoặc `{m, boat, ride, size, tint, as, turn}`. Vai: `hero`, `light`, `archer`, `heavy`, `shield`, `charger` (hai vai này thiếu thì là `light`), `boss`, `hero_ally`, `target` (vật phải giữ), `ally:<loại lính>`, `stake` (cọc), `folk` (dân chờ cứu). `hero` không ghi kiểu thì kiểu 0/1/2 theo vũ khí cung/giáo/chèo |
 | `boat`, `ride` | người đứng trên thuyền, ngồi trên voi ngựa: chỗ đứng lấy từ hằng `BOSS_AT`, `RIDER_AT`, `HERO_AT` của mô hình thuyền, con vật |
-| `as` | `person` (tự cao 4,6–10 m theo vai), `boat`, `beast`, `cloud` (không đổ vòng địch), `fort` (đứng yên, quay mặt về người xem, xoay thêm bằng `turn`). Thường không cần ghi: trên bộ là `person`, dưới nước là `boat` |
+| `as` | `person` (tự cao 4,6–10 m theo vai), `boat`, `beast`, `cloud` (không đổ vòng địch), `fort` (đứng yên, quay mặt về người xem, xoay thêm bằng `turn`), `group` (một tốp người trong một mô hình, dựng theo mét của trận, đi và đánh như người, có vòng địch). Thường không cần ghi: trên bộ là `person`, dưới nước là `boat` |
 | `end` | chỉ huy thua thì: `yield` quỳ xuống (mặc định), `caught` bị bắt, `flee` chạy, `wreck` thuyền vỡ, `calm` tan đi (bão, lũ), `silent` súng im, khói |
 | `fall` | `"leave"`: lính lui khỏi trận chứ không ngã (thế kỷ 20) |
 | `shot` | `{"enemy": "projectile/4"}`: đạn của địch (2 tên lửa, 3 đá, 4 đạn súng) |
