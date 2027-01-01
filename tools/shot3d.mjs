@@ -5,6 +5,7 @@
 //   c640,500     click or tap                                  m640,300     move the mouse
 //   b1 / b0      left button down / up                         k:Enter      press a key
 //   h:d  u:d     hold a key down / let it go                   e:EXPR       evaluate in the page and print (no spaces)
+//   n:ARGS       open another battle in the same Chrome: ?args=ARGS (then l again)
 //   g            what loading cost: shader programs built and frames over 100 ms, with the time since the page opened
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const [, , URL_, OUT, SIZE, STEPS] = process.argv;
@@ -58,6 +59,7 @@ window.__pg.push([Math.round(a),Math.round(performance.now()-a+c0),nm,x.length,(
 				if (phone) { await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); await sleep(90); await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
 				else { await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y }); for (const type of ['mousePressed', 'mouseReleased']) { await send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 }); await sleep(80); } } break;
 			}
+			case 'n': await send('Page.navigate', { url: URL_.replace(/\/\?.*/, '/?args=' + a) }); await sleep(600); break;
 			case 'k': await key('rawKeyDown', a); await sleep(90); await key('keyUp', a); break;
 			case 'h': await key('rawKeyDown', a); break;
 			case 'u': await key('keyUp', a); break;
