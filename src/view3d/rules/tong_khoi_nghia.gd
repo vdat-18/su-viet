@@ -12,11 +12,14 @@ const LAST := 20           # ... and at Ba Dinh
 const POLE := 9.0          # models/ba_dinh.gd
 const FAR := 620.0         # battle pixels from the hero: beyond it nobody sees them
 
+const STREET := 150.0      # battle pixels from one small flag on the road to the next
+
 var _up := [0.0, 0.0, 0.0, 0.0]
+var _street: Array = []    # [where, after which place it goes up, how far it is up]
 
 
 func cast(_run) -> Array:
-	return ["ba_dinh/3", "ba_dinh/4", "people_new/0", "people_new/1", "people_new/2", "people_new/5"]
+	return ["ba_dinh/3", "ba_dinh/4", "ba_dinh/5", "people_new/0", "people_new/1", "people_new/2", "people_new/5"]
 
 
 func still(run) -> Array:
@@ -28,6 +31,34 @@ func still(run) -> Array:
 	return out
 
 
+## The road from place to place is hung with small flags, one side and the other, once the place before it has risen: looking
+## back one sees how far it has spread. Never nearer to a ring than the people who stand there.
+func _hang(r, run) -> void:
+	_street = []
+	for z: Dictionary in (run.terrain.zones if run.terrain != null else []):
+		if str(z["t"]) != "road" or z["kind"] != "line":
+			continue
+		var pts: PackedVector2Array = z["pts"]
+		var gone := STREET * 0.5
+		var left := 1.0
+		for n in pts.size() - 1:
+			gone += pts[n].distance_to(pts[n + 1])
+			if gone < STREET:
+				continue
+			gone = 0.0
+			left = -left
+			var at: Vector2 = pts[n] + (pts[n + 1] - pts[n]).normalized().orthogonal() * (float(z["hw"]) + 16.0) * left
+			var after := 0
+			var free := true
+			for i in r.PLACES.size():
+				if at.x > r._place(i).x:
+					after = i + 1
+				free = free and at.distance_to(r._place(i)) > r.RING_R + 12.0
+			if free and after < 4:
+				_street.append([at, after, 0.0])
+		break
+
+
 static func _pole(i: int) -> Vector2:
 	return Vector2.ZERO if i < 3 else Vector2(-66, -88)
 
@@ -35,6 +66,14 @@ static func _pole(i: int) -> Vector2:
 func step(v, run, delta: float, calm: bool) -> void:
 	var r = run.rule
 	var wind := 0.0 if calm else fposmod(r._time * 0.5, 1.0)
+	if _street.is_empty():
+		_hang(r, run)
+	for n in _street.size():
+		var f: Array = _street[n]
+		if r.idx >= int(f[1]):      # they go up one after the other, from the place that has just risen to the next
+			f[2] = move_toward(float(f[2]), 1.0, delta * 1.6) if n == 0 or _street[n - 1][1] != f[1] or float(_street[n - 1][2]) >= 1.0 else float(f[2])
+		if float(f[2]) > 0.02 and run.player.position.distance_to(f[0]) < FAR:
+			v.put("ba_dinh/5", f[0], 0.0, 1.1 * smoothstep(0.0, 1.0, float(f[2])), Color.WHITE, Color(0.0 if calm else fposmod(r._time * 0.55 + n * 0.23, 1.0), 0.0, 0.0, fposmod(n * 0.37, 1.0)))
 	for i in r.PLACES.size():
 		var done: bool = i < r.idx or r.finished
 		var want: float = 1.0 if done else (float(r.prog[i]) * 0.9 if i == r.idx else 0.0)
