@@ -98,9 +98,10 @@ static func _wings(k: MeshKit) -> void:
 	for d: float in [-1.0, 1.0]:
 		for i in 2:
 			k.tone = Color("b8321f") if i == 0 else Color("d9a12b")
-			var a := Vector3(0.12 * d, 0.95, 3.3)
-			var b := Vector3((1.25 - 0.3 * i) * d, 2.35 + 0.2 * i, 4.5 + 0.55 * i)
-			k.beam(a, b, 0.62 - 0.12 * i, 0.1, Vector3(-d, 0.5, 0.3))
+			# one broad vane a side, its upper edge a second colour: thin ones looked like a bundle of sticks
+			var a := Vector3(0.3 * d, 0.85 + 0.5 * i, 3.2 + 0.1 * i)
+			var b := Vector3(1.15 * d, 1.75 + 0.72 * i, 5.0 - 0.1 * i)
+			k.beam(a, b, 0.95 - 0.5 * i, 0.12, Vector3(-d, 0.45, 0.0))
 
 
 ## Cut reeds stuck along both sides, for an ambush.
