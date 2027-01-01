@@ -1,58 +1,143 @@
 shader_type spatial;
-// The river: one flat sheet that world/water.gd lifts and lowers with the tide. UV2.x = height of the ground below it,
-// so depth, foam at the shore and how much shows through come from the real shape of the banks.
+// The river, printed like a woodblock: flat tones by depth, carved crests and current lines, a scalloped hem of foam.
+// One mesh, two sheets (world/water.gd builds it): the surface, which moves with the tide, and a skin on the banks
+// (UV2.y = 1) that shows the wet mud the tide leaves behind. UV2.x = height of the ground in metres.
 render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, ambient_light_disabled, fog_disabled, shadows_disabled;
-uniform vec3 deep : source_color = vec3(0.235, 0.455, 0.49);
-uniform vec3 shallow : source_color = vec3(0.56, 0.70, 0.62);
-uniform vec3 foam : source_color = vec3(0.96, 0.93, 0.83);
-uniform vec3 ink : source_color = vec3(0.13, 0.27, 0.34);
+uniform vec3 day = vec3(1.0);   // the light of the hour (world/land.gd)
+uniform vec3 deep : source_color = vec3(0.125, 0.345, 0.455);
+uniform vec3 mid : source_color = vec3(0.215, 0.465, 0.515);
+uniform vec3 shallow : source_color = vec3(0.47, 0.62, 0.52);
+uniform vec3 silt : source_color = vec3(0.62, 0.56, 0.38);   // the red-brown load of the river, seen when it runs low
+uniform vec3 foam : source_color = vec3(0.97, 0.94, 0.84);
+uniform vec3 ink : source_color = vec3(0.09, 0.22, 0.29);
+uniform vec3 mud : source_color = vec3(0.27, 0.19, 0.135);
 uniform float flow = 0.0;    // metres the water has run (east +): world/water.gd counts it from the tide
 uniform float clock = 0.0;   // seconds; stands still under reduced motion
+uniform float race = 0.0;    // how hard the tide runs, 0..1
+uniform float wet = -100.0;  // the height to which the banks are still wet
+uniform float rich = 1.0;    // 0 = low effects: no glints, no current lines
 varying vec3 v_at;
-varying float v_ground;
+varying vec2 v_ground;
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5);
 }
 
-// carved strokes: in every cell one short curved line, each with its own time to come and go
-float strokes(vec2 p, float salt) {
-	vec2 cell = floor(p);
-	vec2 f = fract(p) - 0.5;
+// how far a mark has come up out of the water, 0..1: each has its own time
+float life(float h, float speed) {
+	float t = fract(clock * speed + h);
+	return smoothstep(0.0, 0.25, t) * (1.0 - smoothstep(0.55, 1.0, t));
+}
+
+// one short curved stroke in some of the cells
+float stroke(vec2 p, vec2 size, float salt, float few) {
+	vec2 cell = floor(p / size);
+	vec2 f = p - (cell + 0.5) * size;
 	float h = hash(cell + salt);
-	float life = fract(clock * 0.16 + h);
-	float show = smoothstep(0.0, 0.25, life) * (1.0 - smoothstep(0.55, 1.0, life)) * step(0.35, hash(cell + salt + 7.0));
-	f.x += (h - 0.5) * 0.3;
-	float bend = f.y - 0.16 + 0.55 * f.x * f.x + (h - 0.5) * 0.4;
-	float width = 0.075 * show * (1.0 - smoothstep(0.1, 0.36, abs(f.x)));
-	return smoothstep(0.0, fwidth(p.y) + 0.002, width - abs(bend));
+	float rest = 0.3 * sin(cell.x * size.x * 0.13 + cell.y * size.y * 0.21 + salt);     // open water between the flocks
+	float show = life(h, 0.16) * step(few + rest, hash(cell + salt + 7.0));
+	f.x += (h - 0.5) * size.x * 0.3;
+	float bend = f.y - 0.10 * f.x * f.x + (h - 0.5) * size.y * 0.4;
+	return 0.19 * show * (1.0 - smoothstep(0.3, 2.1, abs(f.x))) - abs(bend);
+}
+
+// the crest of the folk prints: three arcs one inside the other
+float crest(vec2 p, vec2 size) {
+	float row = floor(p.y / size.y);
+	p.x += size.x * 0.5 * mod(row, 2.0);
+	vec2 cell = vec2(floor(p.x / size.x), row);
+	float h = hash(cell + 19.0);
+	float show = life(h, 0.11) * step(0.68, hash(cell + 31.0));
+	vec2 f = p - (cell + 0.5) * size - vec2((h - 0.5) * size.x * 0.4, size.y * 0.3);
+	f.y *= 1.5;
+	float r = length(f);
+	float ring = abs(mod(r + 0.3, 0.6) - 0.3);                      // at 0.6, 1.2 and 1.8 m
+	float fan = smoothstep(0.15, 0.75, -f.y / max(r, 0.01));        // only the upper side, thin at the ends
+	return 0.15 * show * fan * step(0.3, r) * step(r, 2.1) - ring;
 }
 
 void vertex() {
+	v_ground = UV2;
+	if (UV2.y > 0.5) {
+		VERTEX.y = UV2.x + 0.05 - MODEL_MATRIX[3].y;
+	}
 	v_at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	v_ground = UV2.x;
 }
 
 void fragment() {
-	float depth = v_at.y - v_ground;
-	if (depth < -0.02) {
-		discard;
-	}
-	vec2 p = v_at.xz - vec2(flow, 0.0);
+	float px = fwidth(v_at.x);
+	float level = MODEL_MATRIX[3].y;
+	float depth = level - v_ground.x;
 	float wob = sin(v_at.x * 0.9 + clock * 1.3) * 0.5 + sin(v_at.x * 0.37 - clock * 0.8) * 0.5;
-	// three flat tones from the shore to midstream
-	vec3 c = mix(shallow, deep, 0.55 * step(0.9 + 0.15 * wob, depth) + 0.45 * step(2.0 + 0.3 * wob, depth));
-	float a = mix(0.62, 0.86, step(0.9 + 0.15 * wob, depth));
-	float dark = strokes(p / vec2(7.0, 2.6), 0.0);
-	float light = strokes(p / vec2(5.2, 2.2) + vec2(0.4, 0.7), 3.0);
-	c = mix(c, ink, dark * 0.5);
-	c = mix(c, foam, light * 0.6);
-	// foam: a solid hem, then one broken line that runs in
-	float hem = 1.0 - step(0.24 + 0.08 * wob, depth);
-	float run_in = 0.55 + 0.25 * sin(clock * 0.9 + v_at.x * 0.12);
-	float second = step(abs(depth - run_in - 0.06 * wob), 0.045) * step(0.3, fract(v_at.x * 0.21 + 0.1 * wob));
-	float f = max(hem, second);
-	c = mix(c, foam, f);
-	ALBEDO = c;
-	ALPHA = max(a, f * 0.95);
+	// scallops of the foam, and the swash that runs up the bank and back
+	float lobe = abs(sin(v_at.x * 1.05 + 0.6 * sin(v_at.x * 0.31)));
+	float swash = 0.10 * sin(clock * 0.9 + v_at.x * 0.12);
+	if (v_ground.y > 0.5) {
+		// the skin: wet mud between the water and the mark of the last high tide, darkest at the water
+		float h = -depth + swash * 0.5;
+		float top = wet - level + 0.12 * wob + 0.1 * lobe;
+		if (depth > 0.02 || h > top) {
+			discard;
+		}
+		float dry = h / max(top, 0.3);
+		vec2 q = v_at.xz;
+		float line = step(0.86, fract(h * 2.1 + 0.25 * sin(q.x * 0.33) + 0.1 * sin(q.x * 1.3)));    // each pause of the falling water drew a line
+		vec2 cell = floor(q / vec2(7.7, 1.1));
+		vec2 f = q - (cell + 0.5) * vec2(7.7, 1.1);
+		float salt = hash(cell);
+		f.x += (salt - 0.5) * 2.0;
+		float pool = step(0.70 + 0.3 * dry, salt) * step(length(f * vec2(0.18 + 0.25 * fract(salt * 7.0), 1.0)), 0.30);      // puddles that hold the sky
+		vec3 c = mix(mud, mud * 0.6, line);
+		c = mix(c, mix(mid, foam, 0.22), pool);
+		ALBEDO = mix(c, foam, step(top - 0.09, h) * step(0.35, fract(q.x * 0.17 + wob * 0.1)) * 0.6);
+		ALBEDO *= mix(vec3(1.0), day, 0.75);
+		ALPHA = mix(0.78, 0.30, step(0.45, dry)) + 0.2 * max(pool, line * (1.0 - dry));
+	} else {
+		if (depth < -0.02) {
+			discard;
+		}
+		// the bed is flat in the model but not in the picture: pools and shoals stay where they are, so that as the
+		// water falls the dark pools shrink and the pale shoals come up
+		float shoal = sin(v_at.x * 0.10 + 1.7 * sin(v_at.z * 0.12)) * sin(v_at.z * 0.24 + 0.9 * sin(v_at.x * 0.06) + 0.5);
+		float d = depth - 1.25 * shoal * smoothstep(1.0, 2.2, depth) + 0.06 * wob;
+		float s1 = step(0.55, d), s2 = step(1.35, d), s3 = step(3.0, d);
+		vec3 c = mix(mix(shallow, silt, 0.35), mix(shallow, mid, 0.55 * smoothstep(1.4, 2.2, depth)), s1);
+		c = mix(c, mid, s2);
+		c = mix(c, deep, s3);
+		c = mix(c, ink, 0.22 * step(6.1, d));
+		c = mix(c, silt, 0.16 * (1.0 - smoothstep(-1.0, 1.2, level)));
+		c *= mix(vec3(1.0), day, 0.4);        // the river keeps its blue, its foam and glints take all the gold
+		vec3 lit = foam * day;
+		float a = 0.58 + 0.16 * s1 + 0.12 * s2 + 0.03 * s3;
+		vec2 p = v_at.xz - vec2(flow, 0.0);
+		float dark = max(stroke(p, vec2(7.0, 2.6), 0.0, 0.62), crest(p + vec2(0.0, -0.20), vec2(9.1, 4.3)));
+		float light = max(stroke(p + vec2(2.1, 1.5), vec2(5.2, 2.2), 3.0, 0.6), crest(p, vec2(9.1, 4.3)));
+		c = mix(c, ink, 0.55 * smoothstep(0.0, px, dark) * s1);
+		c = mix(c, lit, 0.72 * smoothstep(0.0, px, light) * s1);
+		if (rich > 0.5) {
+			// the race of the tide: long thin lines, faster than the crests
+			vec2 q = v_at.xz - vec2(flow * 1.75, 0.0);
+			vec2 cell = floor(q / vec2(18.2, 1.3));
+			vec2 f = q - (cell + 0.5) * vec2(18.2, 1.3);
+			float h = hash(cell + 51.0);
+			float w = 0.11 * race * step(0.5, h) * (1.0 - smoothstep(1.0, 8.0, abs(f.x))) - abs(f.y + (h - 0.75) * 1.2 + 0.18 * sin(v_at.x * 0.35 + h * 20.0));
+			c = mix(c, lit, 0.6 * smoothstep(0.0, px, w) * s1);
+			// the sun: lozenges that flash and go, in drifts
+			cell = floor(v_at.xz / vec2(2.6, 1.7));
+			f = v_at.xz - (cell + 0.5) * vec2(2.6, 1.7);
+			h = hash(cell + 77.0);
+			float drift = smoothstep(0.55, 0.9, sin(v_at.x * 0.075 - v_at.z * 0.11 + 0.8) * 0.5 + 0.5);
+			float on = max(0.0, sin(clock * (1.0 + h) + h * 40.0)) * step(0.74, h) * drift;
+			c = mix(c, lit, step(abs(f.x) * 0.42 + abs(f.y) * 1.9, 0.44 * on - 0.02) * 0.9);
+		}
+		// the hem: lobes of foam, a thin dark line behind them, then a broken line that runs in
+		float hem = 0.16 + 0.17 * lobe + swash;
+		float f1 = 1.0 - step(hem, depth);
+		c = mix(c, ink, 0.45 * step(hem, depth) * (1.0 - step(hem + 0.07, depth)));
+		float in2 = 0.72 + 0.14 * lobe + 2.0 * swash;
+		float f2 = step(abs(depth - in2), 0.045) * step(0.3, fract(v_at.x * 0.13 + 0.1 * wob));
+		float f = max(f1, f2);
+		ALBEDO = mix(c, lit, f);
+		ALPHA = max(a, f * 0.96);
+	}
 }

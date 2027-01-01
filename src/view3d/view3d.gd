@@ -16,6 +16,7 @@ const Ground := preload("res://src/view3d/ground_canvas.gd")
 const Labels := preload("res://src/view3d/labels.gd")
 const Fx3D := preload("res://src/view3d/fx3d.gd")
 const Access := preload("res://src/core/access.gd")
+const Stake := preload("res://src/view3d/models/stake.gd")
 const LightBoat := preload("res://src/view3d/models/light_boat.gd")
 const BigShip := preload("res://src/view3d/models/big_ship.gd")
 
@@ -255,6 +256,7 @@ func _read_low() -> void:
 	run._read_low_fx()
 	low = bool(Save.get_v("low_fx", false))
 	fx.low = low
+	water.set_low(low)
 	land_.set_low(low)
 	if ground._scale != (0.5 if low else 1.0):
 		ground.set_low(low)
@@ -298,17 +300,34 @@ func _process(delta: float) -> void:
 
 
 func _draw_stakes() -> void:
+	var out := water.race < -0.15
+	var drench := clampf((water.wet - 0.2) * 0.8, 0.0, 1.0)   # dark after a flood, paler as they dry
+	var tone := Color.WHITE.lerp(Color(0.84, 0.85, 0.90), drench)
+	var t := 0.0 if _calm else Time.get_ticks_msec() * 0.001
 	for x: Transform3D in land_.pile:
 		_batch("stake/0").add(x)
 	for s in run.stakes:
 		if not is_instance_valid(s):
 			continue
 		var p: Vector2 = s.position
-		var turn := fposmod(p.x * 0.37 + p.y * 0.21, TAU)
-		_batch("stake/1" if s.fire else "stake/0").add(Transform3D(Basis(Vector3.UP, turn), Coords.to3(p)))
-		# where it meets the water, or where it waits below
-		var deep := clampf(level / 1.2, 0.0, 1.0)
-		_flat(p, 0.75, 0.75, 0.0, Color(UI.PAPER_LIGHT, lerpf(0.75, 0.3, deep)), 1.0, 0.72)
+		var odd := fposmod(p.x * 0.37 + p.y * 0.21, 1.0)
+		var turn := (odd - 0.5) * 1.6
+		_batch("stake/1" if s.fire else "stake/0").add(Transform3D(Basis(Vector3.UP, turn), Coords.to3(p)), tone)
+		var up := Stake.TIP - level                       # how much stands out of the water
+		var lean := Vector2.from_angle(-turn) * 3.5       # the trunk at the surface lies east of its point
+		if up > 0.0:   # a collar of foam, drawn out by the current
+			var r := 1.05 + 0.1 * sin(t * 2.0 + odd * 6.0)
+			var long := r * (1.0 + 1.1 * absf(water.race))
+			_flat(p + lean * (up - 0.5) + Vector2((1.0 if out else -1.0) * long * 3.5, 0.0), r, long, PI * (0.5 if out else -0.5), Color(UI.PAPER_LIGHT, 0.9), 3.0, fposmod(t * 0.5 + odd, 1.0))
+		else:          # a dark shape that waits below
+			var a := _through(Vector3(p.x * Coords.M, Stake.TIP, p.y * Coords.M))
+			var b := _through(Vector3(p.x * Coords.M + lean.x * 0.17, Stake.TIP - 1.7, p.y * Coords.M + lean.y * 0.17))
+			_flat((a + b) * 0.5, 0.5, a.distance_to(b) * 0.05 + 0.3, atan2(b.x - a.x, b.y - a.y), Color(0.03, 0.10, 0.15, lerpf(0.5, 0.26, clampf(-up / 1.4, 0.0, 1.0))), 0.0, 0.0)
+
+
+## Where on the water a thing below it is seen from here (battle pixels).
+func _through(v: Vector3) -> Vector2:
+	return Coords.to2(v.lerp(eye.origin, (level - v.y) / (eye.origin.y - v.y)))
 
 
 func _draw_units(delta: float) -> void:

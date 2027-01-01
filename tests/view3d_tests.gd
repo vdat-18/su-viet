@@ -19,7 +19,7 @@ func _initialize() -> void:
 	Models = load("res://src/view3d/models.gd")
 	var save: Node = root.get_node("Save")
 	var before := JSON.stringify(save.d)
-	for t: Callable in [test_round_trip, test_camera_agrees, test_heading, test_models, test_mesh_faces_out, test_ships_break, test_off, test_opens, test_banks,
+	for t: Callable in [test_round_trip, test_camera_agrees, test_heading, test_models, test_mesh_faces_out, test_ships_break, test_off, test_opens, test_banks, test_water,
 			test_aim, test_camera_keeps_map, test_unit_falls, test_land_battle, test_closes, test_same_battle, test_card, test_entries]:
 		var errs: Array = []
 		await t.call(errs)
@@ -246,6 +246,25 @@ func test_banks(errs: Array) -> void:
 					errs.append("tide %.2f: ground %.2f, water %.2f at %s" % [tide, r.view3d.land_.height(Vector2(x, y)), r.view3d.water.level, Vector2(x, y)])
 	if absf(r.view3d.water.height_of(r.STAKE_LINE, r.STAKE_LINE)) > 0.001:
 		errs.append("the stakes do not vanish at the stake line")
+	await _free(r)
+
+
+## Falling water runs out to sea, leaves the banks wet above it, and bares the tips only near the line of the rules.
+func test_water(errs: Array) -> void:
+	var r := await _make_run(EP11)
+	var w = r.view3d.water
+	r.tide = 0.95
+	w.step(r, 0.1)
+	for i in 50:
+		r.tide -= 0.01
+		w.step(r, 0.1)
+	if w.race > -0.5 or w.wet < w.level + 1.0:
+		errs.append("the ebb does not show: race %.2f, level %.2f, wet to %.2f" % [w.race, w.level, w.wet])
+	var bare: float = r.STAKE_LINE + load("res://src/view3d/models/stake.gd").TIP / w.RANGE
+	if bare < r.STAKE_LINE or bare > 0.7:
+		errs.append("the stakes come out of the water at tide %.2f" % bare)
+	if w.mesh.get_surface_count() != 1:
+		errs.append("the water is more than one draw call")
 	await _free(r)
 
 

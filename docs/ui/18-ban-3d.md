@@ -16,7 +16,7 @@ Thêm trận khác: thêm mã bài vào `IN_3D` trong `src/ui/timeline.gd`, rồ
 
 ## Trục và đơn vị
 - 1 đơn vị = 1 mét = 10 px của trận (`Coords.M = 0.1`). Trận `(x, y)` thành `(x*0.1, cao, y*0.1)`: Đông là +X, Nam là +Z, lên là +Y.
-- Mô hình **nhìn về -Z**, bên trái là -X. `y = 0` là mặt đất, hoặc mớn nước của thuyền. Riêng cọc: `y = 0` là mực nước lúc mũi cọc vừa ló.
+- Mô hình **nhìn về -Z**, bên trái là -X. `y = 0` là mặt đất, hoặc mớn nước của thuyền. Riêng cọc: `y = 0` là mực nước ở `STAKE_LINE`; mũi cọc cao hơn 1,05 m (`stake.TIP`) nên ló ra từ triều 0,66, trước lúc thuyền lớn bắt đầu mắc (đo: 0,61).
 - Hướng `h` của trận (`Vector2.from_angle(h)`) đổi sang góc quay bằng `Coords.yaw(h)`.
 - Mực nước = `(tide - STAKE_LINE) * 4` m. Cọc và đất đứng yên, chỉ nước lên xuống.
 - Máy quay nghiêng 50°, góc mở 32°, cách 88 m (màn hình cảm ứng 76 m). Mọi phép đổi giữa trận và màn hình chỉ nằm ở `coords.gd`.
@@ -33,7 +33,7 @@ Thêm trận khác: thêm mã bài vào `IN_3D` trong `src/ui/timeline.gd`, rồ
 | `models/*.gd` | mỗi mô hình một tệp |
 | `world/land.gd` | hai bờ, chiều cao đất; `props()` = cây, nhà, núi đứng ở đâu (cờ cuối = bỏ khi "hiệu ứng nhẹ"); `step()` = người trên bờ, cò bay, màu theo giờ (sáng, trưa, vàng lúc triều rút: uniform `day` của ba shader) |
 | `models/sky.gd` | trời, mặt trời, mây cuối sông: chỉ thấy lúc mở màn |
-| `world/water.gd` | mặt nước và mực nước |
+| `world/water.gd` | mặt nước và mực nước; `race` sức nước chảy (âm = rút ra biển), `wet` bờ còn ướt tới đâu. Một lưới hai lớp: mặt sông, và lớp da bùn ướt trên bờ |
 | `ground_canvas.gd` | vẽ các dấu cảnh báo 2D có sẵn (`draw_ground`) lên một tấm phủ sát mặt nước |
 | `labels.gd` | lớp 2D dưới HUD: thanh máu, số sát thương, tên, mũi tên chỉ địch ngoài màn hình |
 | `fx3d.gd` | nước bắn, gỗ vụn, vệt nước, vòng sóng; nhận dấu đánh từ `hit_fx.gd` |
@@ -98,7 +98,7 @@ bash tools/shot3d.sh base                                 # xuất lại từ đ
 ```
 Nhiều người làm song song: mỗi người một tiền tố ảnh riêng; cổng tự chọn; dùng chung bản xuất bằng `SHOT3D_BASE=<thư mục>`. Bước `l` chỉ báo trò chơi đã vẽ, chưa phải đã vào trận: chờ thêm `w9000` trở lên. Xuất đầy đủ có thể đụng vào `assets/*.import`; trả lại bằng `git checkout -- assets`.
 
-Cảnh dựng sẵn, thêm `,--stage=<tên>` vào chuỗi của `shot3d.sh url` (2D cũng chạy): `low` nước cạn có cọc, `ebb` thuyền mắc cọc, `marks` mọi loại cảnh báo, `crowd:45` đông quân để đo. `land:30`, `gold:30` bờ sông không HUD (số âm = bờ nam), `vista:10` cảnh mở màn đứng yên; thêm `:low` sau cùng để xem hiệu ứng nhẹ. `--boss` vào thẳng đợt Lưu Hoằng Tháo.
+Cảnh dựng sẵn, thêm `,--stage=<tên>` vào chuỗi của `shot3d.sh url` (2D cũng chạy): `low` nước cạn có cọc, `tide:55` giữ nước ở mức đó, `fall` nước rút trong 20 giây (không có địch), `ebb` thuyền mắc cọc, `marks` mọi loại cảnh báo, `crowd:45` đông quân để đo. `land:30`, `gold:30` bờ sông không HUD (số âm = bờ nam), `vista:10` cảnh mở màn đứng yên; thêm `:low` sau cùng để xem hiệu ứng nhẹ. `--boss` vào thẳng đợt Lưu Hoằng Tháo.
 
 Trong phòng mô hình (`--scene=model_room`): trái/phải đổi mô hình, lên/xuống đổi động tác, cách dừng xoay.
 
