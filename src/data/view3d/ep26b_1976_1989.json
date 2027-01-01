@@ -1,6 +1,6 @@
 {
  "note": "docs/research/3d-can-hien-dai.md: harvest time in the delta, a field shared out among families; pests and weather are the foe, never a person; no sprayer, no machine, no slogan",
- "button": false,
+ "button": true,
  "cast": {
   "light": "pest/0",
   "archer": "pest/1",

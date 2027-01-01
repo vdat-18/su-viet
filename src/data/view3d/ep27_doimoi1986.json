@@ -1,6 +1,6 @@
 {
  "note": "docs/research/3d-can-hien-dai.md: a river market on stilts in the delta of the Cuu Long in a typhoon; sampans, nipa and coconut; no brand, no sign, no modern bridge or ship",
- "button": false,
+ "button": true,
  "rule": "cho_noi",
  "cast": {
   "light": "gust/3",

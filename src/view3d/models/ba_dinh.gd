@@ -1,7 +1,7 @@
 extends RefCounted
 ## August 1945, ep24 only. 0 the wooden platform of Ba Dinh, 2 September: EMPTY on purpose (what was said there is told in
 ## words; no leader is a figure of the game); 1 the flag one brings there, on a foot of timber and stones; 2 a bare pole; 3 the
-## flag alone, its upper corner at 0, 0, 0: the rule pulls it up the pole.
+## flag alone, its upper corner at 0, 0, 0: the rule pulls it up the pole; 4 a small paper flag on a stick, held in a hand at 0, 0, 0.
 ## Sure: it was put up in a few days of wood and cloth, in the middle of the flower garden; the star before 1955 has fat arms
 ## (models/flag.gd). Inferred: all measures and how the cloth hung. No mausoleum, no tower, nothing later. Metres of the scene.
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
@@ -9,7 +9,7 @@ const Hazard := preload("res://src/view3d/hazard_kit.gd")
 const Flag := preload("res://src/view3d/models/flag.gd")
 const SIZE := Vector3(9.4, 10.0, 8.4)
 const TRIS := 600
-const VARIANTS := 4
+const VARIANTS := 5
 const WOOD := Color("a9743a")
 const DARK := Color("6b4524")
 const RED := Color("c8281e")
@@ -34,7 +34,11 @@ static func build(k: MeshKit, variant := 0) -> void:
 			k.tone = WOOD
 			k.cylinder(0.16, POLE + 0.3, Vector3.ZERO, 6, 0.1)
 			h.blob(Vector3(0, POLE + 0.45, 0), Vector3(0.22, 0.3, 0.22), GOLD, 6, 3)
-		_: _cloth(k, Vector3.ZERO, 1.0)
+		3: _cloth(k, Vector3.ZERO, 1.0)
+		_:
+			k.tone = WOOD
+			k.beam(Vector3(0, -0.5, 0), Vector3(0, 2.3, 0), 0.13, 0.13, Vector3.BACK)
+			_cloth(k, Vector3(0.04, 2.3, 0), 0.42)
 	h.still()
 
 

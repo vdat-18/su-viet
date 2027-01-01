@@ -1,6 +1,6 @@
 {
  "note": "docs/research/3d-can-hien-dai.md: villages of Nghe Tinh on a night of rain, a fire in the yard of the communal house; no emblem, nobody is hunted or falls",
- "button": false,
+ "button": true,
  "cast": {
   "light": "gust/1",
   "archer": "gust/0",

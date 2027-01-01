@@ -1,6 +1,6 @@
 {
  "note": "docs/research/3d-can-hien-dai.md: a night class round an oil lamp, a cold squall; thatch, bamboo, areca; no electric light, no soldier, no portrait",
- "button": false,
+ "button": true,
  "rule": "lop_dem",
  "cast": {
   "light": "gust/0",

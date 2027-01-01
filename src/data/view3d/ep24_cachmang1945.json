@@ -1,6 +1,6 @@
 {
  "note": "docs/research/3d-can-hien-dai.md: August and September 1945 in clear autumn light; the flag with the fat star of before 1955; the platform of Ba Dinh stays empty; no leader, no soldier, no later building",
- "button": false,
+ "button": true,
  "cast": {
   "light": "gust/0",
   "archer": "gust/1",

@@ -16,7 +16,7 @@ var _up := [0.0, 0.0, 0.0, 0.0]
 
 
 func cast(_run) -> Array:
-	return ["ba_dinh/3", "people_new/0", "people_new/1", "people_new/2", "people_new/5"]
+	return ["ba_dinh/3", "ba_dinh/4", "people_new/0", "people_new/1", "people_new/2", "people_new/5"]
 
 
 func still(run) -> Array:
@@ -64,6 +64,9 @@ func _people(v, r, i: int, c: Vector2, done: bool, calm: bool) -> void:
 		var act := 1.0 if k < 1.0 and not calm else 0.0
 		if done and not calm and fposmod(r._time * 0.35 + j * 0.31, 1.0) < 0.55:
 			act = 3.16 + 0.16 * sin(r._time * 6.0 + j)
+		if j % 3 != 1:   # a small flag in the hand, higher and waving once the big one is up
+			var high := 3.0 + (0.5 * absf(sin(r._time * 4.0 + j)) if act > 3.0 else 0.0)
+			v.put("ba_dinh/4", p + Vector2(8.5, 3.0), 0.0, 0.95, Color.WHITE, Color(0.0 if calm else fposmod(r._time * 0.8 + j * 0.3, 1.0), 0.0, 0.0, fposmod(j * 0.37, 1.0)), high)
 		v.put(LOOKS[j % LOOKS.size()], p, Coords.yaw((c + _pole(i) * 0.6 - at).angle()), PERSON * (0.94 + 0.1 * fposmod(j * 0.37, 1.0)), [Color.WHITE, Color(1.04, 1.0, 0.92), Color(0.9, 0.96, 1.02)][j % 3],
 			Color(fposmod(r._time * (1.0 if k < 1.0 else 0.15) + j * 0.3, 1.0), act, 0.0, fposmod(j * 0.37, 1.0)))
 

@@ -1,6 +1,6 @@
 {
  "note": "docs/research/3d-can-hien-dai.md: joining the two banks; red earth, three cut roads, a wooden bridge; people with baskets and sacks; no tank, no soldier, no flag of a side, nobody wins over anybody",
- "button": false,
+ "button": true,
  "cast": {
   "light": "slide/1",
   "archer": "slide/2",
