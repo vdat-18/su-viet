@@ -6,7 +6,7 @@ extends RefCounted
 
 const Coords := preload("res://src/view3d/coords.gd")
 const SEATS := [Vector2(-46, 20), Vector2(-40, 46), Vector2(-14, 50), Vector2(16, 52), Vector2(42, 44), Vector2(48, 18), Vector2(-50, -8)]
-const NIGHT := Color("909dcb")
+const NIGHT := Color("9dabd8")
 const DAWN := Color(1.3, 1.1, 0.84)   # past white: the change is slow and the battle ends a few seconds later
 const PERSON := 2.4
 
@@ -36,6 +36,7 @@ func step(v, run, delta: float, calm: bool) -> void:
 		var p: Vector2 = t.position + SEATS[i] * lerpf(0.9, 1.08, left)
 		_sit(v, p, t.position, i)
 	v.put("people_new/5", t.position + Vector2(4, -36), PI, PERSON * 1.08, Color.WHITE, Color(fposmod(_t * 0.1, 1.0), 0.0, 0.0, 0.4))   # who teaches them
+	v.lamp(run.player.position, 8.0, 0.4)   # a little of it goes with the hero: found at once, and the wind near him seen
 	if run.army != null:
 		for a in run.army.allies:
 			if is_instance_valid(a) and str(a.type_id) == "lantern":
