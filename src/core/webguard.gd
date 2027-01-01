@@ -65,6 +65,8 @@ func _poll() -> void:
 		_win_t = 0.0
 		return
 	_in_battle_t += delta
+	if _card != null:
+		_place_card()
 	if _in_battle_t < WARMUP or _card != null:
 		return
 	if Save.get_v("low_fx", false) or (Save.get_v("seen", []) as Array).has("fps_hint_seen"):
@@ -89,8 +91,7 @@ func _show_card() -> void:
 	_card.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_card.offset_left = -300.0
 	_card.offset_right = 300.0
-	_card.offset_top = -190.0
-	_card.offset_bottom = -30.0
+	_place_card()
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 8)
 	vb.add_child(UI.label(Loc.t("wg_fps_title"), 24, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
@@ -105,6 +106,15 @@ func _show_card() -> void:
 	vb.add_child(hb)
 	_card.add_child(vb)
 	ui.add_child(_card)
+
+
+## Above the commander's plate while there is one: it would cover the buttons.
+func _place_card() -> void:
+	var r := _run_node()
+	var bar: Variant = r.get("hud_boss") if r != null else null
+	var up := 120.0 if bar is Control and (bar as Control).is_visible_in_tree() else 0.0
+	_card.offset_top = -190.0 - up
+	_card.offset_bottom = -30.0 - up
 
 
 func _close_card() -> void:

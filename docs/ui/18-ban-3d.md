@@ -208,7 +208,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 ## Ngân sách
 | | Trần | Đo ngày 02/01/2027 |
 |---|---|---|
-| Tam giác mỗi mô hình | `TRIS` trong tệp | trận 938: kiểm thử in tổng |
+| Tam giác mỗi mô hình | `TRIS` trong tệp | mọi mô hình của 38 trận: 71.982 |
 | Lệnh vẽ một khung, kể cả HUD | 90 | 42–65 (2D: 73–107) |
 | Đơn vị cùng lúc | 45 | xem dưới |
 | Gói mã 3D `art_view3d.<mã>.pck` (cả 38 trận) | 2,5 MiB | 0,8 MiB, chỉ tải khi mở trận 3D |
@@ -265,5 +265,5 @@ Kiểu lính: `soldier_viet` 0 chèo (khăn chàm), 1 giáo và khiên gỗ, 2 c
 - Trận có sương: chưa có viền sương 3D. Trận trên bộ: lính có mô hình, địa hình đá, tường thì còn sơ sài.
 - Các móc `draw_edge` của mô-đun nhiệm vụ chưa hiện trong 3D (Bạch Đằng 938 không cần).
 - Màn dạy chơi đầu tiên (`first_tide`) vẫn là 2D.
-- Ba mức 45 địch chồng lên nhau: buồm thủng quanh tướng nhưng lính quanh ông vẫn rối; trong trận thường (tới 14 địch) thì rõ.
+- 45 địch (gấp ba mức thường) chồng lên nhau: buồm thủng quanh tướng nhưng lính quanh ông vẫn rối; trong trận thường (tới 14 địch) thì rõ.
 - Băng chữ "Chủ tướng tử trận" che một phần cảnh thuyền vỡ trong 1–2 giây đầu.

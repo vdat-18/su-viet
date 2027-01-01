@@ -54,6 +54,12 @@ data = "\n".join(f.read_text(encoding="utf-8") for f in (ROOT / "src/data").glob
 said = set(re.findall(r'"(\w+)"', code + data))
 check(not [n for n in packs.get("more", []) if n in said], "nothing the game names is in the 'more' pack")
 
+# ---- the 3D view is a pack of its own on the web: nobody outside may need it at compile time
+for f in (ROOT / "src").rglob("*.gd"):
+    if "view3d" not in f.relative_to(ROOT).parts:
+        early = [p for p in re.findall(r'preload\("(res://src/view3d/[^"]+)', f.read_text(encoding="utf-8")) if p != "res://" + S.VIEW3D_STAYS]
+        check(not early, "%s preloads %s, which is not in index.pck" % (f.name, early))
+
 # ---- a small pack
 with tempfile.TemporaryDirectory() as d:
     d = Path(d)

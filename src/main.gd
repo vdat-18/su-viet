@@ -457,6 +457,8 @@ func _swap(scene: String, args: Dictionary) -> void:
 		if not await ArtPack.fetch_view3d():   # no network: the same battle in 2D
 			args = args.duplicate()
 			args.erase("view")
+		if fade.color.a < 1.0:   # a first screen without a cover: nobody takes the card off later
+			_opening.hide()
 	if scene != "menu" and scene != "settings" and scene != "explore" and scene != "results":  # opening a game counts for the daily streak
 		load("res://src/ui/home_strip.gd").record_play()
 	if current:
