@@ -7,6 +7,8 @@ const Hazard := preload("res://src/view3d/hazard_kit.gd")
 const SIZE := Vector3(7, 7, 6)
 const TRIS := 300
 const VARIANTS := 5   # 0 whirl of leaves, 1 patch of rain, 2 low cloud, 3 short wave, 4 flood wave that carries a tree
+const FACES := [1, 2]      # view3d.gd keeps these turned to us
+const TURNS := {0: -3.0}   # ... and lets this spin
 const PALE := Color("eef1ee")
 
 

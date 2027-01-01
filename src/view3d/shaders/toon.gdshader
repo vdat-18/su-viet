@@ -25,10 +25,14 @@ uniform float calm = 0.0;   // 1 = reduced motion: cloth hangs still
 uniform vec4 hero = vec4(0.0);   // his chest in the world; w = 1 while there is one (world/field.gd)
 uniform vec4 fog_ring = vec4(0.0);   // fog round him: x, z, clear radius in metres, strength
 uniform vec3 mist : source_color = vec3(0.90, 0.84, 0.68);
+uniform vec4 lamp[6];       // lights in the dark (world/field.gd lamp()): x, z, radius in metres, strength
+uniform int lamps = 0;
+uniform vec3 lamplight = vec3(1.16, 0.90, 0.58);
 
 varying vec3 v_normal;
 varying vec3 v_color;
 varying vec2 v_flash;   // flash, 1 on the ink hull
+varying flat vec3 v_day;    // the light that falls on it: of the hour, or of a lamp
 varying flat vec3 v_gone;   // how much of it has thinned out 0..1, 1 = opens up before the hero, fog 0..1
 
 vec3 rot_x(vec3 p, float a) {
@@ -280,6 +284,12 @@ void vertex() {
 	}
 	float far = distance(MODEL_MATRIX[3].xz, fog_ring.xy) - fog_ring.z;
 	v_gone.z = fog_ring.w * (0.22 * step(0.0, far) + 0.22 * step(6.0, far) + 0.2 * step(13.0, far) + 0.16 * step(21.0, far));
+	float glow = 0.0;
+	for (int i = 0; i < lamps; i++) {
+		glow = max(glow, lamp[i].w * smoothstep(1.05, 0.35, distance(MODEL_MATRIX[3].xz, lamp[i].xy) / lamp[i].z));
+	}
+	v_day = mix(day, max(day, lamplight), glow);
+	v_gone.z *= 1.0 - 0.8 * glow;
 	v_color = COLOR.rgb;
 	v_flash = vec2(INSTANCE_CUSTOM.z, hull ? 1.0 : 0.0);
 	VERTEX = view;
@@ -309,7 +319,7 @@ void fragment() {
 	// three blocks of colour; the shade is cooler, like a second woodblock printed over the first
 	vec3 c = v_color * mix(vec3(0.47, 0.44, 0.55), vec3(0.80, 0.77, 0.80), smoothstep(-0.02, 0.02, d));
 	c = mix(c, v_color * 1.06, smoothstep(0.44, 0.48, d));
-	c = mix(c * day, ink, v_flash.y);
+	c = mix(c * v_day, ink, v_flash.y);
 	c = mix(c, mist * mix(vec3(1.0), day, 0.7), v_gone.z);
 	ALBEDO = mix(c, paper, v_flash.x);
 }

@@ -70,6 +70,11 @@ class Actor:
 	var size := 1.0
 	var wide := 1.0        # half sizes of its shadow, metres
 	var long := 1.0
+	var worn: Array = []   # models of a thing that gets damaged, from whole to broken
+	var faces := false     # a cloud with a face: it keeps it turned to us
+	var turns := 0.0       # a whirl turns (radians a second) ...
+	var rolls := 0.0       # ... a stone rolls: its radius
+	var spun := 0.0
 
 
 var run
@@ -262,6 +267,11 @@ func burst(p: Vector2, size := 1.0) -> void:
 
 func glint(p: Vector2, up := 0.6) -> void:
 	field.air.glint(Vector3(p.x * Coords.M, foot(p) + up, p.y * Coords.M))
+
+
+## Light in the dark round a lamp or a fire, every frame it burns: `r` metres wide, `k` 0..1 how strong (world/field.gd).
+func lamp(p: Vector2, r: float, k := 1.0) -> void:
+	field.lamp(p, r, k)
 
 
 ## The height on which somebody stands at a battle position: the water, or the ground with its few walls and mounds.
@@ -602,6 +612,12 @@ func _dress(a: Actor, u: Unit) -> void:
 			a.size = u.tex_h * Coords.M * 0.8 / maxf(maxf(box.size.x, box.size.y), box.size.z) * k
 			a.top = box.end.y * a.size + 0.8
 		_:              # clouds, forts, houses: built in metres of the battle
+			var id := a.key.get_slice("/", 0)
+			var n := int(a.key.get_slice("/", 1))
+			a.faces = n in (Models.trait_of(id, "FACES", []) as Array)
+			a.turns = float((Models.trait_of(id, "TURNS", {}) as Dictionary).get(n, 0.0))
+			a.rolls = float((Models.trait_of(id, "ROLLS", {}) as Dictionary).get(n, 0.0))
+			a.worn = a.spec.get("worn", [])
 			a.size = k
 			a.top = minf(box.end.y * k, 13.0) + 0.8
 	a.wide = clampf(a.size * 0.55, 0.8, 4.0) if as_ == "person" else minf(box.size.x * a.size * 0.5, u.radius * Coords.M * 1.3)
@@ -680,9 +696,20 @@ func _on_foot(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: f
 	if as_ == "fort":   # it does not turn about: its front to us
 		yaw = deg_to_rad(float(a.spec.get("turn", 180.0)))
 		custom.g = 0.0
+		if not a.worn.is_empty():
+			body = _batch(a.worn[clampi(int((1.0 - u.hp / maxf(u.max_hp, 1.0)) * a.worn.size()), 0, a.worn.size() - 1)])
+	elif a.faces:
+		yaw = PI + clampf(angle_difference(PI, a.yaw), -0.55, 0.55)
+	elif a.turns != 0.0:
+		a.spun = fposmod(a.spun + delta * a.turns * (0.25 if _calm else 1.0), TAU)
+		yaw = a.spun
 	elif hero and a.who == "":   # he may change his weapon
 		body = _batch(Scenes.key(a.spec, run.weapon))
 	var x := Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * a.size), Vector3(u.position.x * Coords.M, foot(u.position), u.position.y * Coords.M))
+	if a.rolls > 0.0:
+		a.spun = fposmod(a.spun + delta * pace * Coords.M / (a.rolls * a.size), TAU)
+		var up := Vector3(0, a.rolls, 0)
+		x = x * Transform3D(Basis(Vector3.RIGHT, -a.spun), up) * Transform3D(Basis(), -up)
 	body.add(x, tone, custom)
 	if a.who != "":
 		_batch(a.who).add(x * Transform3D(Basis(), a.at), a.spec["tint"], Color(custom.r, custom.g if int(custom.g) != WALK else 0.0, custom.b, custom.a))

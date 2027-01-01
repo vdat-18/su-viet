@@ -20,6 +20,7 @@ const SPARE := {"wall": "", "hut": "house", "reeds": "mangrove", "tree_light": "
 const TALLEST := 3.0      # metres: a wall must not hide who stands behind it
 const CLEAR := 26.0       # metres round the hero without fog (run.gd hides units from there on)
 const THIN := -1.0        # custom.y of things that open up where they cover the hero (toon.gdshader)
+const LAMPS := 6          # of the shaders toon and land
 const SHORE := 0.45       # where sandbanks end, metres above the water
 
 var run
@@ -35,6 +36,8 @@ var _v: Node
 var _clock := 0.0
 var _draped := false
 var _out: Array = []
+var _lamps: Array[Vector4] = []   # asked for in this frame
+var _lit := false
 
 var _pos := PackedVector3Array()
 var _uv := PackedVector2Array()
@@ -561,7 +564,31 @@ func _dress() -> void:
 
 # ---------------------------------------------------------------- frame
 
+## Light round a lamp or a fire, asked for EVERY frame: `r` metres wide, `k` how strong 0..1. Worth it only where ground.day
+## is dark; it also opens the fog. The six strongest count.
+func lamp(p: Vector2, r: float, k := 1.0) -> void:
+	_lamps.append(Vector4(p.x * M, p.y * M, r, clampf(k, 0.0, 1.0)))
+
+
+func _shine() -> void:
+	if _lamps.is_empty() and not _lit:
+		return
+	_lit = not _lamps.is_empty()
+	if _lamps.size() > LAMPS:
+		_lamps.sort_custom(func(a: Vector4, b: Vector4) -> bool: return a.z * a.w > b.z * b.w)
+		_lamps.resize(LAMPS)
+	var n := _lamps.size()
+	while _lamps.size() < LAMPS:
+		_lamps.append(Vector4(0, 0, 1, 0))
+	for m: ShaderMaterial in [ground_mat, MeshKit.material()]:
+		if m != null:
+			m.set_shader_parameter("lamps", n)
+			m.set_shader_parameter("lamp", _lamps)
+	_lamps.clear()
+
+
 func step(v, delta: float, calm: bool) -> void:
+	_shine()
 	if not _draped:
 		_drape(v)
 	if not calm:
@@ -589,3 +616,4 @@ func step(v, delta: float, calm: bool) -> void:
 func _exit_tree() -> void:
 	MeshKit.material().set_shader_parameter("hero", Vector4.ZERO)
 	MeshKit.material().set_shader_parameter("fog_ring", Vector4.ZERO)
+	MeshKit.material().set_shader_parameter("lamps", 0)

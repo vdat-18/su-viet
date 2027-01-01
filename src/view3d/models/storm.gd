@@ -8,6 +8,8 @@ const Hazard := preload("res://src/view3d/hazard_kit.gd")
 const SIZE := Vector3(24, 24, 20)
 const TRIS := 900
 const VARIANTS := 4   # 0 night squall with the moon behind it, 1 rainstorm, 2 whirlwind, 3 typhoon with its eye
+const FACES := [0, 1]               # view3d.gd keeps these turned to us ...
+const TURNS := {2: -1.5, 3: -0.45}   # ... and lets these spin, radians a second
 const GOLD := Color("f0b62f")
 const PALE := Color("dfe6ea")
 

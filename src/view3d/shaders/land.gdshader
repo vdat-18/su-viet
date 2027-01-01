@@ -19,6 +19,9 @@ uniform float turf = 2.75;        // above this height grows grass
 uniform float haze = 0.0;         // 1 = a field (no turf) with mist beyond its edges too
 uniform float clock = 0.0;        // seconds, for streams; stands still under reduced motion
 uniform vec4 fog_ring = vec4(0.0);    // fog round the hero: x, z, clear radius in metres, strength
+uniform vec4 lamp[6];              // lights in the dark (world/field.gd lamp()): x, z, radius in metres, strength
+uniform int lamps = 0;
+uniform vec3 lamplight = vec3(1.16, 0.90, 0.58);
 varying vec3 v_at;
 varying vec2 v_on;                // what this is: 0 ground, 1 road, 2 stream, 3 marsh, 4 trench, 5 sandbank, 6 wood, 7 reeds and grass, 8 trodden; metres in from its edge
 varying vec2 v_run;               // metres along it, across it
@@ -152,9 +155,14 @@ void fragment() {
 	// morning mist over the land behind: it takes the far bank in two flat steps, as a printer would
 	float far = max(-v_at.z, v_at.x - east) + (n - 0.5) * 5.0 - 1.0;
 	c = mix(c, mist, (0.18 * step(0.0, far) + 0.2 * step(9.0, far) + 0.22 * step(30.0, far) + 0.2 * step(60.0, far)) * max(step(0.0, turf), haze));
-	c *= day;
+	float glow = 0.0;                 // printed in three rings, the edge torn like every other
+	for (int i = 0; i < lamps; i++) {
+		float q = distance(v_at.xz, lamp[i].xy) / lamp[i].z + (n - 0.5) * 0.14 + (fine - 0.5) * 0.05;
+		glow = max(glow, lamp[i].w * (0.30 * step(q, 1.0) + 0.34 * step(q, 0.70) + 0.36 * step(q, 0.42)));
+	}
+	c *= mix(day, max(day, lamplight), glow);
 	// fog: the same flat steps, all round him
 	float out_ = distance(v_at.xz, fog_ring.xy) - fog_ring.z + (n - 0.5) * 6.0;
-	c = mix(c, mist * mix(vec3(1.0), day, 0.7), fog_ring.w * (0.22 * step(0.0, out_) + 0.22 * step(6.0, out_) + 0.2 * step(13.0, out_) + 0.16 * step(21.0, out_)));
+	c = mix(c, mist * mix(vec3(1.0), day, 0.7), (1.0 - 0.8 * glow) * fog_ring.w * (0.22 * step(0.0, out_) + 0.22 * step(6.0, out_) + 0.2 * step(13.0, out_) + 0.16 * step(21.0, out_)));
 	ALBEDO = c;
 }
