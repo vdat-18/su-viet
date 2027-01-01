@@ -65,6 +65,7 @@ Tên tệp = `mode.rule` của trận (trận Như Nguyệt: `line.gd`). `extend
 |---|---|
 | `cast(run) -> Array` | mọi `"mô hình/kiểu"` mà `step` sẽ đặt, để dựng trước; quên thì kiểm thử báo "built in mid-fight" |
 | `still(run) -> Array` | vật đứng yên cả trận: hàng `[mô hình, kiểu, Transform3D, màu, mờ, bỏ khi nhẹ, 0.0]` |
+| `lay(run) -> Array` | đường, suối chỉ luật mới biết: `[{"t": "road", "pts": PackedVector2Array, "hw": nửa bề rộng}]`, trải phẳng như đường của bản đồ |
 | `step(v, run, delta, calm)` | mỗi khung: `v.put(khóa, chỗ, góc, cỡ, màu, custom, cao)`, `v.flame(chỗ, cỡ, cao)`, `v.smoke`, `v.burst`, `v.glint`; `v.water_level = m` (lũ), `v.land_.want_day = Color` (trời tối dần). `calm` = giảm chuyển động |
 | `marks(c, run)` | vòng, vệt dưới đất, tọa độ trận, vẽ bằng `DrawKit`/`Kit.ring`. Có hàm này thì **mọi** hình 2D của luật (`draw_world`, `draw_spot`, `draw_near`, `draw_overlay`) tắt; chưa có bộ nối thì các hình ấy nằm phẳng trên đất như cũ |
 | `key(run) -> int` | dấu dưới đất chỉ vẽ lại khi số này đổi; đang nhấp nháy thì trả `Kit.beat()` |

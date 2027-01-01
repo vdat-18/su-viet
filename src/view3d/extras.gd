@@ -7,6 +7,7 @@ extends RefCounted
 ##
 ## A connector (all functions optional), docs/ui/18-ban-3d.md "Viết một cảnh":
 ##   cast(run) -> Array            models it will use, "name/variant"
+##   lay(run) -> Array             roads, streams that only the rule knows, laid on the ground: {t, pts, hw}
 ##   still(run) -> Array           things that never move, rows as world/field.gd props()
 ##   step(v, run, delta, calm)     every frame: v.put / flame / smoke / burst / glint, v.water_level, v.land_.want_day
 ##   marks(c, run)                 rings, arcs and lines on the ground INSTEAD of every drawing hook of the 2D rule
@@ -72,6 +73,11 @@ func cast() -> Array[String]:
 			if not out.has(k):
 				out.append(k)
 	return out
+
+
+## Roads and the like that only the rule knows: [{"t": "road", "pts": PackedVector2Array, "hw": half width}], battle pixels.
+func lay() -> Array:
+	return link.lay(run) if _has("lay") else []
 
 
 func still() -> Array:

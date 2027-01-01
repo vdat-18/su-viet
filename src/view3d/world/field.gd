@@ -143,6 +143,9 @@ func _lay() -> void:
 	for q: Dictionary in scene.get("patches", []) if flat else []:   # a yard, a threshing floor: looks only, blocks nobody
 		var kind: int = {"road": ROAD, "marsh": MARSH, "sandbank": SANDBANK, "wood": WOOD}.get(str(q.get("kind", "")), TRODDEN)
 		_blob(_at(q["at"]), float(q["r"][0]), float(q["r"][1]), kind, 0.004, hash(str(q["at"])) % 1000)
+	if flat and _v != null and _v.get("extras") != null:
+		for z: Dictionary in _v.extras.lay():
+			_strip(z["pts"], float(z["hw"]) * M, ORDER.get(str(z["t"]), ROAD), 0.075)
 	if terrain != null:
 		var layer := 0
 		for t: String in ORDER:
