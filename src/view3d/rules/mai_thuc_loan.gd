@@ -4,6 +4,7 @@ extends RefCounted
 ## puts up one more post and draws the ring tighter.
 
 const Kit := preload("res://src/view3d/rules_kit.gd")
+const SIGN := Color("ffd24d")   # gold that stays gold over its ink line, flat on the ground
 const Coords := preload("res://src/view3d/coords.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
 const CART := "cart/0"
@@ -111,12 +112,12 @@ func marks(c: Node2D, run) -> void:
 	var m := _ctr(run)
 	for i in 40:
 		if i % 2 == 0:
-			DrawKit.arc(c, m, _rad, TAU * i / 40.0, TAU * (i + 1) / 40.0, 5, Color(UI.GOLD, 0.4), 5.0)
+			DrawKit.arc(c, m, _rad, TAU * i / 40.0, TAU * (i + 1) / 40.0, 5, Color(SIGN, 0.4), 5.0)
 	for k in r.MAX_CUT:
 		if k >= r.cut:
-			DrawKit.circle_line(c, m + Vector2.from_angle(-PI * 0.5 + TAU * k / float(r.MAX_CUT)) * _rad, 26.0, Color(UI.GOLD, 0.5), 4.0, 20)
+			DrawKit.circle_line(c, m + Vector2.from_angle(-PI * 0.5 + TAU * k / float(r.MAX_CUT)) * _rad, 26.0, Color(SIGN, 0.5), 4.0, 20)
 	for cv: Dictionary in r.convoys:
-		Kit.ring(c, cv["p"], r.CATCH_R, -1.0, UI.GOLD, true)
+		Kit.ring(c, cv["p"], r.CATCH_R, -1.0, SIGN, true)
 
 
 func key(run) -> int:

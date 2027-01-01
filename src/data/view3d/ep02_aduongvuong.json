@@ -1,9 +1,9 @@
 {
  "note": "docs/research/3d-co-dai.md: Co Loa, earth walls one inside the other, moats with lotus, the great crossbow. Dry season, red-yellow earth. No tiles, no Golden Turtle.",
  "button": false,
- "cast": {"light": "soldier_north/0", "archer": "soldier_north/1", "heavy": "soldier_north/2", "boss": "general/0", "hero": "hero_young", "ally:spear": "soldier_lac/0", "ally:archer": "soldier_lac/1", "target": "standard/4"},
+ "cast": {"light": "soldier_north/0", "archer": "soldier_north/1", "heavy": "soldier_north/2", "boss": "general/0", "hero": "hero_young", "ally:spear": "soldier_lac/0", "ally:archer": "soldier_lac/1", "target": {"m": "standard/4", "size": 0.8}},
  "end": "yield",
- "ground": {"grass": "#c98f4e", "grass2": "#a98a45", "earth": "#b56f3c", "road": "#c98a50", "day": "#ffecc6", "mist": "#f0d6a6"},
+ "ground": {"grass": "#c0a458", "grass2": "#a39a4c", "earth": "#bd7c45", "road": "#d9a468", "day": "#ffecc6", "mist": "#f0d6a6"},
  "water": {"tone": "#4f9a96", "deep": "#2f6a72"},
  "features": {"rampart": "wall/1", "palisade": "wall/0", "stakes": "stake/0"},
  "border": {"north": ["tree/2", "tree_light/1", "tree/5", "tree_light/1"], "south": ["reeds/1", "reeds/1", "tree/4"], "every": 62},

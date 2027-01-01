@@ -1,7 +1,7 @@
 {
  "note": "docs/research/3d-co-dai.md: a Dong Son village at harvest, a golden morning. Bronze drum, houses on stilts, wet rice. No stone age, no terraces.",
  "button": false,
- "cast": {"light": "beast/0", "archer": "beast/0", "heavy": "beast/1", "boss": "tiger/0", "hero": "hero_young", "ally:spear": "soldier_lac/2", "ally:archer": "soldier_lac/3", "target": "granary/4"},
+ "cast": {"light": "beast/0", "archer": "beast/0", "heavy": "beast/1", "boss": "tiger/0", "hero": "hero_young", "ally:spear": "soldier_lac/2", "ally:archer": "soldier_lac/3", "target": {"m": "old_set/13", "turn": 18, "size": 1.0}},
  "as": {"light": "beast", "archer": "beast", "heavy": "beast", "boss": "beast"},
  "end": "flee",
  "ground": {"grass": "#a5ad4a", "grass2": "#7f9a40", "earth": "#cfa962", "road": "#d8b26e", "day": "#ffedc0", "mist": "#f8e6bc"},
@@ -20,8 +20,6 @@
   {"m": "hut/1", "at": [0.33, -0.085], "turn": 6, "s": 1.3},
   {"m": "hut/1", "at": [0.62, -0.09], "turn": -8, "s": 1.3},
   {"m": "hut/1", "at": [0.74, -0.12], "turn": 10, "s": 1.2, "extra": true},
-  {"m": "old_set/3", "at": [0.44, -0.04], "s": 1.3, "turn": 8},
-  {"m": "goods/1", "at": [0.395, -0.035]},
   {"m": "tree/5", "at": [0.52, -0.07], "s": 1.3},
   {"m": "tree/5", "at": [0.04, -0.07], "s": 1.2},
   {"m": "tree/5", "at": [0.84, -0.07], "s": 1.3}

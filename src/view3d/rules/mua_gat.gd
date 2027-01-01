@@ -3,6 +3,7 @@ extends RefCounted
 ## what the beasts trod down lies flat. The edge of a field says how much, in a ring; red while beasts are in it.
 
 const Kit := preload("res://src/view3d/rules_kit.gd")
+const SIGN := Color("ffd24d")   # gold that stays gold over its ink line, flat on the ground
 const Coords := preload("res://src/view3d/coords.gd")
 const TUFTS := 34
 const RIPE := "old_set/0"
@@ -28,6 +29,8 @@ func still(run) -> Array:
 		for i in TUFTS:   # lost here and there, not from the middle out
 			order.append(spots[(i * 13 + 5) % TUFTS])
 		_at.append(order)
+	if run.target != null:   # the drum of the village stands by its store
+		out.append(["old_set", 3, Transform3D(Basis(Vector3.UP, -0.25).scaled(Vector3.ONE * 1.15), Coords.to3(run.target.position + Vector2(-95, -30), 0.0)), Color.WHITE, 0.0, false, -1.0])
 	return out
 
 
@@ -59,7 +62,7 @@ func marks(c: Node2D, run) -> void:
 		if g <= 0.0:
 			continue
 		var bad := trodden(run, pl["p"])
-		Kit.ring(c, pl["p"], run.rule.PLOT_R, g, run.Pal.pick("bad", UI.RED) if bad else UI.GOLD, bad)
+		Kit.ring(c, pl["p"], run.rule.PLOT_R, g, run.Pal.pick("bad", UI.RED) if bad else SIGN, bad)
 
 
 func key(run) -> int:

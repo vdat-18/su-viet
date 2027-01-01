@@ -5,7 +5,7 @@ extends RefCounted
 ##  3 a bronze drum hung in a wooden frame, the star up (ep00)          4 the arrow store: open thatched shelter (ep02)
 ##  5 a sheaf of bronze-headed arrows     6 lotus on a moat (ep02)      7 a potter's kiln, 8 a village well (ep08)
 ##  9 ferns, 10 a pine of the passes (ep03), 11 one post of the siege ring: short stockade, lances, a shelter (ep07)
-##  12 jars drying beside the kiln (ep08)
+##  12 jars drying beside the kiln (ep08)      13 the rice store of the village: a small house on posts like those on the drums (ep00)
 ## Sure: wet rice, drums with a star in the middle and rows of rings, three-edged bronze arrowheads by the ten thousand, pottery of
 ## Đại La. Inferred: the frame of the drum, the shelter, the shapes of kiln and well. Invented: their sizes. No writing on anything.
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
@@ -14,9 +14,9 @@ const Build := preload("res://src/view3d/build_kit.gd")
 const Nature := preload("res://src/view3d/nature_kit.gd")
 const SIZE := Vector3(25.0, 8.0, 25.0)
 const SIZES := [Vector3(3.4, 2.4, 3.4), Vector3(3.6, 0.6, 3.6), Vector3(25, 0.5, 25), Vector3(5.4, 4.6, 3.6), Vector3(9, 6.4, 6.4), Vector3(1.2, 2.4, 1.2),
-	Vector3(6, 1.2, 5), Vector3(7, 5, 6), Vector3(3.6, 3.6, 3.6), Vector3(3.2, 1.6, 3.2), Vector3(5, 10, 5), Vector3(10, 4.4, 5), Vector3(5, 1.6, 3)]
-const TRIS := 600
-const VARIANTS := 13
+	Vector3(6, 1.2, 5), Vector3(7, 5, 6), Vector3(3.6, 3.6, 3.6), Vector3(3.2, 1.6, 3.2), Vector3(5, 10, 5), Vector3(10, 4.4, 5), Vector3(5, 1.6, 3), Vector3(10, 8.4, 8)]
+const TRIS := 700
+const VARIANTS := 14
 const WOOD := Color("7a5230")
 const DARK := Color("4a3120")
 const PALE := Color("b5803f")
@@ -42,7 +42,8 @@ static func build(k: MeshKit, variant := 0) -> void:
 		9: _ferns(k)
 		10: _pine(k)
 		11: _post(k, h, b)
-		_: _jars(k)
+		12: _jars(k)
+		_: _rice_store(k, b)
 	b.flush()
 
 
@@ -162,10 +163,15 @@ static func _store(k: MeshKit, _h: Hazard, b: Build) -> void:
 	k.box(Vector3(6.6, 0.3, 1.3), Vector3(0, 1.45, -1.5))
 	# one slope of straw, high at the front: one looks in from the south
 	k.tone = Color("d3a84f")
-	k.beam(Vector3(0, 3.95, -3.9), Vector3(0, 5.9, 0.5), 9.4, 0.5)
-	k.tone = Color("9c7433")
-	k.beam(Vector3(0, 5.95, 0.15), Vector3(0, 6.1, 0.55), 9.6, 0.34)
-	k.beam(Vector3(0, 4.85, -2.3), Vector3(0, 5.0, -1.95), 9.5, 0.3)
+	k.tone = Color("c2933f")
+	k.beam(Vector3(0, 3.95, -3.9), Vector3(0, 5.9, 0.5), 9.0, 0.4)
+	for i in 11:   # bundles of straw side by side, no two as long
+		k.tone = [Color("dcb35a"), Color("c99c45"), Color("e8c673")][(i * 2) % 3]
+		var x := -4.45 + 0.89 * i
+		var low := 0.16 * float((i * 5) % 4)
+		k.beam(Vector3(x, 4.25, -3.95 - low * 0.5), Vector3(x, 6.3 - 0.75, 0.95 + low), 0.94, 0.34)
+	k.tone = Color("8f6a30")
+	k.tube(PackedVector3Array([Vector3(-4.8, 5.35, -0.9), Vector3(4.8, 5.35, -0.9)]), 0.12, 0.12, 4)
 	for i in 4:
 		_sheaf(k, Vector3(-2.9 + 1.9 * i, 0.3, 1.0 - 0.5 * (i % 2)), 0.05 * (i - 1.5))
 	for i in 3:   # baskets of loose heads
@@ -279,3 +285,49 @@ static func _jars(k: MeshKit) -> void:
 		var s := 1.0 - 0.14 * ((i * 5) % 3)
 		k.tone = [Color("b5643c"), Color("c77e4e"), Color("8f4c30")][i % 3]
 		k.lathe(PackedVector2Array([Vector2(0.3, 0) * s, Vector2(0.62, 0.55) * s, Vector2(0.5, 1.1) * s, Vector2(0.28, 1.3) * s, Vector2(0.4, 1.5) * s]), 7, at)
+
+
+## Saddle roof, its gables leaning out, two birds on the ridge; a ladder up to a shut door.
+static func _rice_store(k: MeshKit, b: Build) -> void:
+	k.tone = DARK
+	for x: float in [-2.5, 2.5]:
+		for z: float in [-1.6, 1.7]:
+			k.beam(Vector3(x, -0.3, z), Vector3(x, 2.2, z), 0.46, 0.46, Vector3.BACK)
+			k.cylinder(0.62, 0.16, Vector3(x, 1.75, z), 6)   # a board against rats
+	k.tone = WOOD
+	k.box(Vector3(6.8, 0.34, 5.2), Vector3(0, 2.2, 0.25))
+	k.tone = Color("d9b36a")   # walls of woven bamboo
+	k.box(Vector3(5.5, 2.3, 3.6), Vector3(0, 3.45, 0.0))
+	for i in 5:
+		if i != 2:
+			b.plate(Color("a87f42"), Vector3(-2.3 + 1.15 * i, 3.4, 1.8), 0.14, 2.1, Vector3.BACK)
+	b.plate(Color("6b4526"), Vector3(0, 3.3, 1.8), 1.5, 1.9, Vector3.BACK, 0.1)
+	b.plate(Color("e0b060"), Vector3(0, 3.3, 1.92), 1.7, 0.24, Vector3.BACK, 0.1)
+	k.tone = PALE
+	for s: float in [-0.45, 0.45]:
+		k.beam(Vector3(s, 0, 4.4), Vector3(s, 2.5, 2.7), 0.2, 0.2)
+	for i in 4:
+		k.beam(Vector3(-0.55, 0.5 + 0.55 * i, 4.06 - 0.37 * i), Vector3(0.55, 0.5 + 0.55 * i, 4.06 - 0.37 * i), 0.2, 0.16)
+	# the roof: sections along X, high at both ends
+	var rings := []
+	for q: Array in [[4.7, 7.9, 5.6], [2.4, 6.9, 4.45], [0.0, 6.6, 4.3], [-2.4, 6.9, 4.45], [-4.7, 7.9, 5.6]]:
+		var w := 2.5 - 0.16 * absf(q[0])
+		rings.append(PackedVector3Array([Vector3(q[0] * 0.86, q[2], w), Vector3(q[0], q[1], 0), Vector3(q[0] * 0.86, q[2], -w), Vector3(q[0] * 0.9, q[2] + 0.5, 0)]))
+	k.tone = Color("d8a94c")
+	k.loft(rings)
+	for i in 2:   # courses of straw
+		var f := 0.36 + 0.3 * i
+		var line := PackedVector3Array()
+		for r: PackedVector3Array in rings:
+			line.append(r[0].lerp(r[1], f) + Vector3(0, 0.05, 0.07))
+		k.tone = Color("b98a3a")
+		k.tube(line, 0.09, 0.09, 3)
+	k.tone = Color("8a5a2c")
+	var ridge := PackedVector3Array()
+	for r: PackedVector3Array in rings:
+		ridge.append(r[1] + Vector3(0, 0.05, 0))
+	k.tube(ridge, 0.22, 0.22, 4)
+	for s: float in [-1.0, 1.0]:   # birds
+		var at := Vector3(4.75 * s, 8.05, 0)
+		k.tone = Color("6f4526")
+		k.tube(PackedVector3Array([at, at + Vector3(0.35 * s, 0.6, 0), at + Vector3(1.0 * s, 0.5, 0)]), 0.2, 0.04, 4)

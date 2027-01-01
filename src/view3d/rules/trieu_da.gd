@@ -3,6 +3,7 @@ extends RefCounted
 ## straight and the light is cool; the tenser it gets, the harder the wind pulls at the flag and the redder the sky.
 
 const Kit := preload("res://src/view3d/rules_kit.gd")
+const SIGN := Color("ffd24d")   # gold that stays gold over its ink line, flat on the ground
 const Coords := preload("res://src/view3d/coords.gd")
 const Land := preload("res://src/view3d/world/land.gd")
 const CALM := Color("#e6efe4")
@@ -45,7 +46,7 @@ func step(v, run, delta: float, calm: bool) -> void:
 
 func marks(c: Node2D, run) -> void:
 	var r = run.rule
-	var tone: Color = UI.GREEN if r.at_post or r.state == "calm" else (run.Pal.pick("bad", UI.RED) if r.state == "tense" else UI.GOLD)
+	var tone: Color = UI.GREEN if r.at_post or r.state == "calm" else (run.Pal.pick("bad", UI.RED) if r.state == "tense" else SIGN)
 	Kit.ring(c, r.post, r.POST_R, -1.0, tone, r.at_post or r.tension >= 50.0)
 
 

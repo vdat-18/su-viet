@@ -3,6 +3,7 @@ extends RefCounted
 ## and thins out again within half a second: the LEGEND, as the words of the battle say, never a beast of the army.
 
 const Kit := preload("res://src/view3d/rules_kit.gd")
+const SIGN := Color("ffd24d")   # gold that stays gold over its ink line, flat on the ground
 const Coords := preload("res://src/view3d/coords.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
 const BEAST := "elephant/0"
@@ -77,7 +78,7 @@ func marks(c: Node2D, run) -> void:
 		var a := 1.0 - float(t["age"]) / 0.5
 		DrawKit.disc(c, t["p"], r.CHARGE_R * (0.5 + 0.5 * a), Color(r.GOLD_ROBE, 0.14 * a))
 	if not r.charging and is_instance_valid(run.player) and r.charge_cd <= 0.0 and r.morale >= r.MORALE_NEED:
-		Kit.ring(c, run.player.position, r.CHARGE_R * 0.62, -1.0, UI.GOLD, true)
+		Kit.ring(c, run.player.position, r.CHARGE_R * 0.62, -1.0, SIGN, true)
 
 
 func key(run) -> int:

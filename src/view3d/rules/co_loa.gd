@@ -3,6 +3,7 @@ extends RefCounted
 ## arrows that feeds it (src/game/rules/co_loa.gd). As many sheaves lie by the bow as it has arrows.
 
 const Kit := preload("res://src/view3d/rules_kit.gd")
+const SIGN := Color("ffd24d")   # gold that stays gold over its ink line, flat on the ground
 const Coords := preload("res://src/view3d/coords.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
 const BOW := "gun/0"
@@ -48,8 +49,8 @@ func marks(c: Node2D, run) -> void:
 	var full: bool = r.ammo >= r.MAX_AMMO
 	for i in 48:   # how far it shoots, in strokes
 		if i % 2 == 0:
-			DrawKit.arc(c, r.tower, r.RANGE, TAU * i / 48.0, TAU * (i + 1) / 48.0, 4, Color(UI.GOLD, 0.28), 4.0)
-	Kit.ring(c, r.store, r.STORE_R, r.ammo / r.MAX_AMMO, Color(UI.GOLD, 0.5) if full else (run.Pal.pick("bad", UI.RED) if r.ammo < 4.0 else UI.GOLD), not full)
+			DrawKit.arc(c, r.tower, r.RANGE, TAU * i / 48.0, TAU * (i + 1) / 48.0, 4, Color(SIGN, 0.28), 4.0)
+	Kit.ring(c, r.store, r.STORE_R, r.ammo / r.MAX_AMMO, Color(SIGN, 0.5) if full else (run.Pal.pick("bad", UI.RED) if r.ammo < 4.0 else SIGN), not full)
 
 
 func key(run) -> int:

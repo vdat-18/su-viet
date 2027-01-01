@@ -3,6 +3,7 @@ extends RefCounted
 ## come running, women and men; then the red cloth flies and they stay, a drum among them.
 
 const Kit := preload("res://src/view3d/rules_kit.gd")
+const SIGN := Color("ffd24d")   # gold that stays gold over its ink line, flat on the ground
 const Coords := preload("res://src/view3d/coords.gd")
 const RED := Color("d23a26")
 const PALE := Color("d8b48c")
@@ -26,7 +27,7 @@ func step(v, run, delta: float, calm: bool) -> void:
 		_come[i] = move_toward(_come[i], 1.0 if po["joined"] else float(po["prog"]) * 0.75, delta * 0.8)
 		var u := _up[i]
 		if u < 0.5:
-			v.put("flag/3", p, 0.0, 1.35, PALE, Color(0, -1.0, 0, 0))
+			v.put("flag/3", p, 0.0, 1.7, PALE, Color(0, -1.0, 0, 0))
 		else:
 			var spring := 1.0 + 0.18 * sin(u * PI)
 			v.put("flag/0", p, 0.0, 1.65 * spring, RED, Color(0, -1.0, 0, float(i) * 0.2))
@@ -51,9 +52,9 @@ func marks(c: Node2D, run) -> void:
 	var r = run.rule
 	for po: Dictionary in r.posts:
 		if po["joined"]:
-			Kit.ring(c, po["p"], r.RALLY_R * 0.62, -1.0, Color(UI.GREEN, 0.55), false)
+			Kit.ring(c, po["p"], r.RALLY_R * 0.55, -1.0, Color(UI.GREEN, 0.55), false)
 		else:
-			Kit.ring(c, po["p"], r.RALLY_R, float(po["prog"]), UI.GOLD, true)
+			Kit.ring(c, po["p"], r.RALLY_R, float(po["prog"]), SIGN, true)
 
 
 func key(run) -> int:
