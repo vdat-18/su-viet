@@ -59,9 +59,8 @@ func _make_flood() -> void:
 	mat = ShaderMaterial.new()
 	mat.shader = SHADER
 	_colour(_land.scene.get("water", {}))
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 4
-	mesh = _two_sheets(_land._sheet(func(p: Vector2) -> Vector3: return Vector3(p.x * 0.1, 0.0, p.y * 0.1), func(_p: Vector2) -> float: return rng.randf_range(-0.35, 0.3)), false)
+	mat.set_shader_parameter("flood", 1.0)
+	mesh = _two_sheets(_land._sheet(func(p: Vector2) -> Vector3: return Vector3(p.x * 0.1, 0.0, p.y * 0.1), func(_p: Vector2) -> float: return -0.4), false)
 	material_override = mat
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_land._lit.append(mat)

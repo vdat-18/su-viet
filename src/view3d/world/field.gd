@@ -172,7 +172,8 @@ func _lay() -> void:
 
 
 func _corner(p: Vector2, y: float, run_: Vector2, kind: int, e: float) -> void:
-	_pos.append(Coords.to3(p, y + lift(p)))
+	var up := lift(p)
+	_pos.append(Coords.to3(p, y + up + (0.14 * minf(1.0, up) if kind != GROUND else 0.0)))
 	_uv.append(run_)
 	_uv2.append(Vector2(kind, e))
 
@@ -181,7 +182,7 @@ func _corner(p: Vector2, y: float, run_: Vector2, kind: int, e: float) -> void:
 func _strip(line: PackedVector2Array, w: float, kind: int, y: float) -> void:
 	var pts := PackedVector2Array()
 	for p in line:   # the smoothed line has a point every 24 px; streams and roads do not need them all
-		if pts.is_empty() or p.distance_to(pts[-1]) > 34.0 or p == line[-1]:
+		if pts.is_empty() or p.distance_to(pts[-1]) > (34.0 if mounds.is_empty() else 16.0) or p == line[-1]:
 			pts.append(p)
 	if pts.size() < 2:
 		return
@@ -191,7 +192,8 @@ func _strip(line: PackedVector2Array, w: float, kind: int, y: float) -> void:
 		for last: bool in [true, false]:
 			var end := pts[-1] if last else pts[0]
 			var way := (end - (pts[-2] if last else pts[1])).normalized()
-			var out := not Rect2(Vector2.ONE * 30.0, size - Vector2.ONE * 60.0).has_point(end)
+			var near := 140.0 if kind == STREAM else 30.0   # no brook begins out of nothing a few steps from the edge
+			var out := not Rect2(Vector2.ONE * near, size - Vector2.ONE * near * 2.0).has_point(end)
 			for k: float in ([70.0] if out else [w * 0.5, w, w + 1.4]):   # one that leaves the map runs on out of the picture
 				var p := end + way * k / M
 				pts.insert(pts.size() if last else 0, p)
@@ -201,6 +203,10 @@ func _strip(line: PackedVector2Array, w: float, kind: int, y: float) -> void:
 	var across: Array = [[-w - margin, 0.0], [0.0, 0.0], [w + margin, 0.0]]
 	if kind == TRENCH:
 		across = [[-w - 1.1, 0.0], [-w - 0.1, 0.7], [-w + 0.7, 0.55], [-w + 1.1, 0.03], [w - 1.1, 0.03], [w - 0.7, 0.55], [w + 0.1, 0.7], [w + 1.1, 0.0]]
+	elif not mounds.is_empty():   # bends over a hill with the ground under it
+		across.clear()
+		for i in 9:
+			across.append([(w + margin) * (i - 4) / 4.0, 0.0])
 	var n := across.size()
 	var first := _pos.size()
 	var far := 0.0
@@ -223,7 +229,7 @@ func _blob(c: Vector2, rx: float, ry: float, kind: int, y: float, seed_: int) ->
 	var margin := 1.2
 	var small := minf(rx, ry)
 	var hump := 0.0 if kind != SANDBANK else SHORE
-	var rings: Array = [0.0, 0.55, 1.0]
+	var rings: Array = [0.0, 0.55, 1.0] if mounds.is_empty() else [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
 	var first := _pos.size()
 	var ph := float(seed_ % 628) * 0.01
 	for k: float in rings:
@@ -237,7 +243,7 @@ func _blob(c: Vector2, rx: float, ry: float, kind: int, y: float, seed_: int) ->
 		for i in sides:
 			var a := first + j * sides + i
 			var b := first + j * sides + (i + 1) % sides
-			_idx.append_array([a, b, b + sides, a, b + sides, a + sides])
+			_idx.append_array([a, b + sides, b, a, a + sides, b + sides])
 
 
 func _mound(m: Array) -> void:
@@ -247,17 +253,17 @@ func _mound(m: Array) -> void:
 	var first := _pos.size()
 	var along := (b - a).normalized() if a != b else Vector2.RIGHT
 	var side := Vector2(-along.y, along.x)
-	var steps := maxi(1, int(a.distance_to(b) * M / 3.0))
-	var nx := steps + 9          # columns: two round ends and the length between them
-	var ny := 13
+	var steps := maxi(1, int(a.distance_to(b) * M / 1.6))
+	var nx := steps + 17          # columns: two round ends and the length between them
+	var ny := 23
 	for i in nx:
 		var u: float
-		if i < 5:
-			u = lerpf(-r, 0.0, i / 4.0) / M
-		elif i >= nx - 4:
-			u = a.distance_to(b) + lerpf(0.0, r, (i - nx + 5) / 4.0) / M
+		if i < 9:
+			u = lerpf(-r, 0.0, i / 8.0) / M
+		elif i >= nx - 8:
+			u = a.distance_to(b) + lerpf(0.0, r, (i - nx + 9) / 8.0) / M
 		else:
-			u = a.distance_to(b) * (i - 4) / steps
+			u = a.distance_to(b) * (i - 8) / steps
 		for j in ny:
 			var p := a + along * u + side * lerpf(-r, r, j / (ny - 1.0)) / M
 			_corner(p, -0.02, Vector2.ZERO, GROUND, 0.0)
@@ -516,16 +522,17 @@ func _rim() -> void:
 					n += 1
 					_put(what, p, Vector3(s, s, s), turn, Color.WHITE, 0.06 * row, row == 1, THIN)
 				y += every * 1.15
-	var x := -200.0
-	while x < w + 200.0:   # south: only what reaches the knee of the picture
-		var p := Vector2(x, h + 34.0 + rng.randf_range(0, 40))
-		var what := _pick(south[rng.randi() % south.size()])
-		var s := rng.randf_range(0.9, 1.3)
-		var turn := rng.randf() * TAU
-		if not _gate(p, 20.0):
-			n += 1
-			_put(what, p, Vector3(s, s, s), turn, Color(0.86, 0.86, 0.86), 0.0, n % 2 == 0)
-		x += every * 0.8
+	for row in 2:          # south: only what reaches the knee of the picture, in loose drifts
+		var x := -200.0
+		while x < w + 200.0:
+			var p := Vector2(x + rng.randf_range(-18, 18), h + 30.0 + row * 44.0 + rng.randf_range(0, 46))
+			var what := _pick(south[rng.randi() % south.size()])
+			var s := rng.randf_range(0.8, 1.35)
+			var turn := rng.randf() * TAU
+			if sin(x * 0.013 + row * 2.0) + 0.6 * sin(x * 0.041) > -0.55 and not _gate(p, 20.0):
+				n += 1
+				_put(what, p, Vector3(s, s, s), turn, Color(0.86, 0.86, 0.86), 0.0, n % 2 == 0)
+			x += every * 0.62
 	counts["rim"] = n
 
 
@@ -564,14 +571,18 @@ func step(v, delta: float, calm: bool) -> void:
 		at = Coords.to3(run.player.position, lift(run.player.position))
 	if ground_mat != null:
 		ground_mat.set_shader_parameter("clock", _clock)
+	var mist: Variant = ground_mat.get_shader_parameter("mist") if ground_mat != null else null
 	var ring := Vector4(at.x, at.z, CLEAR, 1.0 if run.fog else 0.0)
 	var land = v.land_
 	for m: ShaderMaterial in land._lit if land != null else []:
 		m.set_shader_parameter("fog_ring", ring)
+		if mist != null:
+			m.set_shader_parameter("mist", mist)
 	var chest := at + Vector3(0, v.level + 2.2, 0)   # things that stand before him open up there
 	MeshKit.material().set_shader_parameter("hero", Vector4(chest.x, chest.y, chest.z, 1.0 if is_instance_valid(run.player) else 0.0))
 	air.low = v.low
 	air.calm = calm
+	air.light = v.land_._day
 	air.step(delta, v.eye, v.focus, v.dist, v.level)
 
 

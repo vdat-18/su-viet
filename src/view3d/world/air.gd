@@ -9,7 +9,7 @@ const Coords := preload("res://src/view3d/coords.gd")
 const Batch := preload("res://src/view3d/batch.gd")
 const Fx3D := preload("res://src/view3d/fx3d.gd")
 const PUFFS := 90
-const RAIN := 150          # streaks at rain 1
+const RAIN := 320          # streaks at rain 1
 const LEAVES := 40         # at wind 1
 const SPARKS := 60         # at embers 1
 const EARTH := Color("7a5a38")
@@ -19,6 +19,7 @@ var wind := 0.0
 var embers := 0.0
 var low := false
 var calm := false
+var light := Color.WHITE   # the hour (world/land.gd): a fire keeps its own colour in the dark
 var quads: Batch           # streaks, sparks, leaves, scorched ground
 var puffs: Batch           # smoke, flames, clods
 var _t := 0.0
@@ -57,6 +58,9 @@ func smoke(at: Vector3, size := 1.0, tone := Color("8d867a")) -> void:
 
 
 func burst(at: Vector3, size := 1.0) -> void:
+	for i in range(_spots.size() - 1, -1, -1):   # one scorched ring where two fell in the same hole
+		if _spots[i]["p"].distance_to(at) < size:
+			_spots.remove_at(i)
 	_spots.append({"p": at, "r": 1.9 * size, "t": 0.0})
 	if _spots.size() > 12:
 		_spots.pop_front()
@@ -100,7 +104,7 @@ func step(delta: float, eye: Transform3D, focus: Vector3, dist: float, level := 
 			q["v"].y -= q["fall"] * delta
 			q["p"] += q["v"] * delta
 			var s: float = lerpf(q["s"], q["grow"], k) * (smoothstep(1.0, 0.6, k) if q["fall"] <= 0.0 else 1.0)
-			puffs.add(Transform3D(Basis(Vector3.UP, k + i).scaled(Vector3(s, s * 0.85, s)), q["p"]), q["tone"])
+			puffs.add(Transform3D(Basis(Vector3.UP, k + i).scaled(Vector3(s, s * 0.85, s)), q["p"]), q["tone"], Color(0, 0.0 if q["fall"] > 0.0 else 9.0 + minf(0.35 + k * 0.6, 0.98), 0, 0))   # smoke is thin from the start
 		i -= 1
 	_burn(delta, level)
 	_twinkle(eye)
@@ -112,6 +116,7 @@ func step(delta: float, eye: Transform3D, focus: Vector3, dist: float, level := 
 
 ## Three tongues, one in the other, that lick at their own pace: a flame of the folk prints, not a cloud of sparks.
 func _burn(delta: float, level: float) -> void:
+	var own := Color(1.15 / maxf(light.r, 0.35), 1.15 / maxf(light.g, 0.35), 1.15 / maxf(light.b, 0.35))
 	for f: Array in _fires:
 		var at: Vector3 = f[0]
 		var size: float = f[1]
@@ -122,9 +127,12 @@ func _burn(delta: float, level: float) -> void:
 			var tall: float = [2.5, 1.5, 1.7, 1.35][j] * size * lick
 			var wide: float = [1.0, 0.72, 0.68, 0.6][j] * size
 			var lean := Basis(Vector3.BACK, -0.35 * wind - (0.0 if calm else 0.10 * sin(_t * 5.0 + j + ph)))
+			var tone: Color = [Color("e2582a"), Color("ef7d2e"), Color("e2582a"), Color("ffd35a")][j]
+			tone = Color(tone.r * own.r, tone.g * own.g, tone.b * own.b)
 			puffs.add(Transform3D(lean.scaled_local(Vector3(wide, tall, wide)), at + off + Vector3(0, tall * 0.42, 0)),
-				[Color("e2582a"), Color("ef7d2e"), Color("e2582a"), Color("ffd35a")][j], Color(0, 0, 0.0 if j < 3 else 0.25, 0))
-		quads.lay(at.x, level + 0.07, at.z, 2.6 * size, 2.2 * size, 0.0, Color(1.0, 0.62, 0.22, 0.28), 0.0, 0.0)
+				tone, Color(0, 0, 0.0 if j < 3 else 0.25, 0))
+		for j in 3:   # its light on the ground, in printed rings
+			quads.lay(at.x, level + 0.07 + j * 0.01, at.z, (3.3 - j * 0.9) * size, (2.8 - j * 0.8) * size, 0.0, Color(1.0, 0.62, 0.22, 0.10), 0.0, 0.0)
 		if not calm and _rng.randf() < delta * (0.8 if low else 2.2):
 			smoke(at + Vector3(0, 2.4 * size, 0), 0.8 * size, Color("6f675c"))
 	_fires.clear()
@@ -154,7 +162,7 @@ func _fall(eye: Transform3D, focus: Vector3, dist: float, level: float) -> void:
 		var p := _cell(Vector3(h.x * box.x + _t * 34.0 * slant, h.y * box.y - _t * 34.0, h.z * box.z), box, focus)
 		p.y = level + fposmod(h.y * box.y - _t * (32.0 + 6.0 * h.x), box.y)
 		var way := Vector3(-slant, 1.0, 0.0).normalized()
-		quads.add(Transform3D(eye.basis.x * 0.035, eye.basis.z, way * (0.9 + h.x * 0.6), p), Color(0.86, 0.90, 0.88, 0.5), Color(0, 0, 0, 0))
+		quads.add(Transform3D(eye.basis.x * 0.055, eye.basis.z, way * (1.5 + h.x * 1.2), p), Color(0.93, 0.96, 0.95, 0.75) if j % 3 == 0 else Color(0.26, 0.36, 0.42, 0.6), Color(0, 0, 0, 0))
 		if j % 4 == 0:   # where one has come down
 			var k := fposmod(_t * 2.2 + h.z, 1.0)
 			var q := _cell(Vector3(_h(j, 5.0 + floorf(_t * 2.2 + h.z)) * box.x, 0, _h(j, 7.0 + floorf(_t * 2.2 + h.z)) * box.z), box, focus)

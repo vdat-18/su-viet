@@ -15,6 +15,7 @@ uniform float flow = 0.0;    // metres the water has run (east +): world/water.g
 uniform float clock = 0.0;   // seconds; stands still under reduced motion
 uniform float race = 0.0;    // how hard the tide runs, 0..1
 uniform float wet = -100.0;  // the height to which the banks are still wet
+uniform float flood = 0.0;   // 1 = it comes over fields that are flat in the model: hollows fill first (world/water.gd)
 uniform float rich = 1.0;    // 0 = low effects: no glints, no current lines
 uniform vec4 fog_ring = vec4(0.0);   // fog round the hero: x, z, clear radius in metres, strength (world/field.gd)
 uniform vec3 mist : source_color = vec3(0.90, 0.84, 0.68);
@@ -70,6 +71,11 @@ void fragment() {
 	float px = fwidth(v_at.x);
 	float level = MODEL_MATRIX[3].y;
 	float depth = level - v_ground.x;
+	if (flood > 0.5) {
+		vec2 g = v_at.xz;
+		float bed = 0.55 * sin(g.x * 0.17 + 1.6 * sin(g.y * 0.13)) * sin(g.y * 0.23 + 1.2 * sin(g.x * 0.11)) + 0.28 * sin(g.x * 0.41 + g.y * 0.23) * sin(g.y * 0.47 - g.x * 0.19);
+		depth = (level - 0.42 * bed) * 4.5;
+	}
 	float wob = sin(v_at.x * 0.9 + clock * 1.3) * 0.5 + sin(v_at.x * 0.37 - clock * 0.8) * 0.5;
 	// scallops of the foam, and the swash that runs up the bank and back
 	float lobe = abs(sin(v_at.x * 1.05 + 0.6 * sin(v_at.x * 0.31)));
@@ -133,7 +139,7 @@ void fragment() {
 			c = mix(c, lit, step(abs(f.x) * 0.42 + abs(f.y) * 1.9, 0.44 * on - 0.02) * 0.9);
 		}
 		// the hem: lobes of foam, a thin dark line behind them, then a broken line that runs in
-		float hem = 0.16 + 0.17 * lobe + swash;
+		float hem = (0.16 + 0.17 * lobe + swash) * (1.0 - 0.6 * flood);
 		float f1 = 1.0 - step(hem, depth);
 		c = mix(c, ink, 0.45 * step(hem, depth) * (1.0 - step(hem + 0.07, depth)));
 		float in2 = 0.72 + 0.14 * lobe + 2.0 * swash;

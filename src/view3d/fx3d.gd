@@ -191,6 +191,38 @@ func mark(at: Vector2, r0: float, r1: float, tone: Color, life: float, inner: fl
 	_flat(Coords.to3(at, level), r0, r1, tone, life, Vector3(1.0 if inner > 0.0 else 0.0, inner, 0))
 
 
+# ---------------------------------------------------------------- weather and fire (world/air.gd, any battle)
+
+var air = null             # set by world/field.gd
+
+func weather(d: Dictionary) -> void:   # {"rain", "wind", "embers"}: 0..1
+	if air != null:
+		air.weather(d)
+
+
+## Every frame while it burns; `at` in metres (Coords.to3).
+func flame(at: Vector3, size := 1.0) -> void:
+	if air != null:
+		air.flame(at, size)
+
+
+func smoke(at: Vector3, size := 1.0) -> void:
+	if air != null:
+		air.smoke(at, size)
+
+
+## A shell goes into the ground at battle position `p`.
+func burst(p: Vector2, size := 1.0) -> void:
+	if air != null:
+		air.burst(Coords.to3(p, level), size)
+
+
+## Every frame while it lies there.
+func glint(p: Vector2) -> void:
+	if air != null:
+		air.glint(Coords.to3(p, level))
+
+
 # ---------------------------------------------------------------- frame
 
 ## `facing`: the camera's basis, for the flashes.

@@ -4,11 +4,28 @@ shader_type spatial;
 // INSTANCE_CUSTOM: x = shape (0 disc, 1 ring, 2 wake, 3 foam round a stake, 4 the warnings, 5 a trail, 6 a health bar), y = inner radius of a ring / how far a wake has spread 0..1
 render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, ambient_light_disabled, fog_disabled, shadows_disabled;
 uniform sampler2D canvas : filter_linear, repeat_disable;   // the warnings, colour times alpha
+uniform vec4 mound_at[4];     // low hills people walk on (world/field.gd): x, z of both ends, metres
+uniform vec2 mound_size[4];   // radius, height
 varying flat vec4 v_what;
 varying vec4 v_color;
 
+float hill(vec2 p) {   // the same as field.gd _hill()
+	float y = 0.0;
+	for (int i = 0; i < 4; i++) {
+		vec2 a = mound_at[i].xy, d = mound_at[i].zw - a;
+		float far = distance(p, a + d * clamp(dot(p - a, d) / max(dot(d, d), 0.0001), 0.0, 1.0));
+		y = max(y, mound_size[i].y * (1.0 - smoothstep(0.3, 1.0, far / max(mound_size[i].x, 0.1))));
+	}
+	return y;
+}
+
 void vertex() {
 	v_what = INSTANCE_CUSTOM;   // of a bar: y = what is left, z = what it was before this blow, w = a gold keyline
+	if (v_what.x < 4.5 && mound_size[0].y > 0.0) {   // what lies on the ground follows its hills
+		vec2 mid = MODEL_MATRIX[3].xz;
+		vec2 at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
+		VERTEX.y += hill(at) - (v_what.x > 3.5 ? 0.0 : hill(mid));
+	}
 	v_color = vec4(pow(COLOR.rgb, vec3(2.2)), COLOR.a);
 }
 
