@@ -12,13 +12,33 @@
   "hero_ally": "hero_friend/10"
  },
  "end": "yield",
- "ground": {"grass": "#6f8a45", "grass2": "#56723a", "earth": "#a8804e", "road": "#b8905c", "day": "#f4f0e0", "mist": "#c9d2cc"},
+ "ground": {"grass": "#7d9448", "grass2": "#5c7838", "earth": "#a8804e", "road": "#b8905c", "day": "#f2f2dc", "mist": "#cfd8d0"},
  "water": {"tone": "#6f8f88", "deep": "#56746e"},
- "features": {"forest": "tree_light/0", "tree": "tree/3"},
+ "features": {"forest": {"m": "tree_light/0", "scale": 1.05}, "tree": "tree/3", "rock": {"m": "rock/1", "scale": 1.75}, "marsh": {"m": "reeds/2", "every": 46}},
  "props": [
   {"m": "rock/4", "at": [0.08, -0.14], "s": 1.8, "haze": 0.25},
   {"m": "rock/4", "at": [0.25, -0.17], "s": 2, "turn": 60, "haze": 0.35},
   {"m": "rock/4", "at": [0.45, -0.15], "s": 1.8, "turn": 140, "haze": 0.3},
-  {"m": "hill/0", "at": [0.75, -0.2], "s": 2.2, "haze": 0.4}
- ]
+  {"m": "hill/0", "at": [0.75, -0.2], "s": 2.2, "haze": 0.4},
+  {"m": "reeds/0", "at": [0.228, 0.726], "s": 0.97, "turn": 338},
+  {"m": "reeds/0", "at": [0.21, 0.489], "s": 1.08, "turn": 122},
+  {"m": "reeds/0", "at": [0.195, 0.692], "s": 0.98, "turn": 250},
+  {"m": "reeds/0", "at": [0.184, 0.533], "s": 1.15, "turn": 93},
+  {"m": "reeds/0", "at": [0.176, 0.639], "s": 1.09, "turn": 234},
+  {"m": "reeds/0", "at": [0.172, 0.59], "s": 1.25, "turn": 100},
+  {"m": "reeds/0", "at": [0.173, 0.621], "s": 1.0, "turn": 354},
+  {"m": "reeds/0", "at": [0.178, 0.65], "s": 0.95, "turn": 267},
+  {"m": "reeds/0", "at": [0.187, 0.676], "s": 1.17, "turn": 89},
+  {"m": "reeds/0", "at": [0.2, 0.699], "s": 1.25, "turn": 120},
+  {"m": "reeds/0", "at": [0.216, 0.717], "s": 0.97, "turn": 102},
+  {"m": "reeds/0", "at": [0.234, 0.729], "s": 1.19, "turn": 294},
+  {"m": "reeds/0", "at": [0.254, 0.735], "s": 1.1, "turn": 346},
+  {"m": "reeds/0", "at": [0.273, 0.733], "s": 1.26, "turn": 252},
+  {"m": "reeds/0", "at": [0.292, 0.726], "s": 0.99, "turn": 153},
+  {"m": "rock/0", "at": [0.585, 0.24], "s": 0.5, "turn": 30},
+  {"m": "rock/2", "at": [0.72, 0.33], "s": 0.5},
+  {"m": "rock/0", "at": [0.735, 0.7], "s": 0.55, "turn": 80},
+  {"m": "rock/2", "at": [0.6, 0.79], "s": 0.45, "turn": 200}
+ ],
+ "border": {"north": ["rock/1", "tree_light/0", "tree_light/0", "rock/0", "tree/0"], "south": ["reeds/0", "reeds/0", "reeds/1"], "every": 54}
 }
