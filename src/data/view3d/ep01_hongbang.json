@@ -1,0 +1,25 @@
+{
+ "note": "docs/research/3d-co-dai.md",
+ "button": false,
+ "cast": {
+  "light": "water_folk/0",
+  "archer": "water_folk/1",
+  "heavy": "water_folk/2",
+  "boss": "flood/0",
+  "hero": {"m": "hero_young", "boat": "sampan/0"},
+  "ally:spear": {"m": "soldier_lac/0", "boat": "sampan/0"},
+  "ally:archer": {"m": "soldier_lac/1", "boat": "sampan/0"},
+  "target": "hut/1"
+ },
+ "as": {"light": "beast", "archer": "beast", "heavy": "beast", "boss": "cloud"},
+ "end": "calm",
+ "ground": {"grass": "#7f9a45", "grass2": "#5b7c40", "earth": "#c9a866", "day": "#e6ecec", "mist": "#aebfc2"},
+ "water": {"tone": "#7fb0b5", "deep": "#2f6f8f", "sea": "none"},
+ "props": [
+  {"m": "hill/1", "at": [-0.06, -0.3], "s": 2.6, "turn": 20, "haze": 0.4},
+  {"m": "hut/1", "at": [0.2, -0.06], "turn": 10},
+  {"m": "hut/1", "at": [0.27, -0.075], "turn": -12},
+  {"m": "hut/1", "at": [0.34, -0.06], "turn": 6, "extra": true}
+ ],
+ "fx": {"rain": 0.4, "wind": 0.5}
+}

@@ -1,0 +1,22 @@
+{
+ "note": "docs/research/3d-co-dai.md",
+ "button": false,
+ "cast": {
+  "light": "small_ship/2",
+  "archer": "small_ship/3",
+  "heavy": "big_ship/2",
+  "boss": {"m": "general/4", "boat": "big_ship/3"},
+  "hero": {"m": "hero_young", "boat": "sampan/0"},
+  "ally:spear": {"m": "soldier_lac/4", "boat": "sampan/0"},
+  "ally:archer": {"m": "soldier_lac/3", "boat": "sampan/0"},
+  "hero_ally": {"m": "hero_friend/2", "boat": "sampan/0"}
+ },
+ "end": "wreck",
+ "ground": {"grass": "#8f9a4a", "grass2": "#7f8a45", "earth": "#7a6a4a", "day": "#e8eeea", "mist": "#dfe6e0"},
+ "water": {"tone": "#6f8f8c", "deep": "#56746f", "still": true, "sea": "none"},
+ "features": {"reeds": "reeds/0"},
+ "props": [
+  {"m": "reeds/0", "at": [0.2, -0.02], "s": 1.6},
+  {"m": "reeds/0", "at": [0.6, -0.02], "s": 1.6}
+ ]
+}

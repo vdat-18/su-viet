@@ -1,0 +1,23 @@
+{
+ "note": "docs/research/3d-co-dai.md",
+ "button": false,
+ "cast": {
+  "light": "soldier_north/6",
+  "archer": "soldier_north/7",
+  "heavy": "soldier_north/8",
+  "boss": "general/3",
+  "hero": "hero_young",
+  "ally:spear": "soldier_lac/2",
+  "ally:archer": "soldier_lac/3",
+  "hero_ally": "hero_friend/1"
+ },
+ "end": "flee",
+ "ground": {"grass": "#5d7a3a", "grass2": "#2f5233", "earth": "#b9924f", "road": "#b9924f", "day": "#e8f0dc", "mist": "#dfe6da"},
+ "water": {"tone": "#5f8a86", "deep": "#3f6a66"},
+ "features": {"forest": "tree_light/0", "tree": "tree/3"},
+ "props": [
+  {"m": "hill/1", "at": [0.16, -0.16], "s": 1.9, "turn": 20, "haze": 0.45},
+  {"m": "hill/0", "at": [0.52, -0.2], "s": 2.2, "turn": 70, "haze": 0.55},
+  {"m": "hill/1", "at": [0.88, -0.17], "s": 2.0, "turn": 200, "haze": 0.5, "extra": true}
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "note": "docs/research/3d-trung-dai.md",
+ "button": false,
+ "cast": {
+  "light": "soldier_han/1",
+  "archer": "soldier_han/2",
+  "heavy": "officer_han/0",
+  "boss": "general/6",
+  "hero": "hero_young",
+  "ally:spear": "soldier_dai/0",
+  "ally:archer": "soldier_dai/1"
+ },
+ "end": "yield",
+ "ground": {"grass": "#a0985a", "grass2": "#8a8850", "earth": "#b88a55", "road": "#c49a62", "day": "#eef0ee", "mist": "#dcdcd0"},
+ "features": {"rampart": "wall/1", "palisade": "wall/0", "forest": "tree_light/0"},
+ "props": [
+  {"m": "hut/3", "at": [0.66, -0.05], "turn": 5},
+  {"m": "hut/3", "at": [0.74, -0.06], "turn": -6},
+  {"m": "hut/3", "at": [0.82, -0.05], "turn": 8, "extra": true}
+ ]
+}

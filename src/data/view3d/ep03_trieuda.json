@@ -1,0 +1,22 @@
+{
+ "note": "docs/research/3d-co-dai.md",
+ "button": false,
+ "cast": {
+  "light": "soldier_north/0",
+  "archer": "soldier_north/1",
+  "heavy": "soldier_north/2",
+  "boss": "general/1",
+  "hero": "hero_young",
+  "ally:spear": "soldier_lac/0",
+  "ally:archer": "soldier_lac/1"
+ },
+ "end": "yield",
+ "ground": {"grass": "#48703a", "grass2": "#3d5f36", "earth": "#b79d6e", "road": "#b79d6e", "day": "#e2ebe2", "mist": "#dfe3dc"},
+ "props": [
+  {"m": "hill/1", "at": [0.16, -0.16], "s": 1.9, "turn": 20, "haze": 0.45},
+  {"m": "hill/0", "at": [0.52, -0.2], "s": 2.2, "turn": 70, "haze": 0.55},
+  {"m": "hill/1", "at": [0.88, -0.17], "s": 2.0, "turn": 200, "haze": 0.5, "extra": true},
+  {"m": "tree/5", "at": [0.4, -0.05]},
+  {"m": "tree/5", "at": [0.74, -0.06], "s": 1.1}
+ ]
+}

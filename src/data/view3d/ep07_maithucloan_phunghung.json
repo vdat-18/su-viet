@@ -1,0 +1,26 @@
+{
+ "note": "docs/research/3d-co-dai.md",
+ "button": false,
+ "cast": {
+  "light": "soldier_han/1",
+  "archer": "soldier_han/2",
+  "heavy": "officer_han/0",
+  "boss": "general/5",
+  "hero": "hero_young",
+  "ally:spear": "soldier_viet/1",
+  "ally:archer": "soldier_viet/2",
+  "hero_ally": "hero_friend/3"
+ },
+ "end": "flee",
+ "ground": {"grass": "#8fae4e", "grass2": "#7a9a44", "earth": "#d9b56c", "road": "#d9b56c", "day": "#fff6dc", "mist": "#e8ecd0"},
+ "water": {"tone": "#a8886a", "deep": "#8a6a50"},
+ "features": {"rampart": "wall/1"},
+ "props": [
+  {"m": "hill/1", "at": [0.16, -0.16], "s": 1.9, "turn": 20, "haze": 0.5},
+  {"m": "hill/0", "at": [0.52, -0.2], "s": 2.2, "turn": 70, "haze": 0.6},
+  {"m": "hill/1", "at": [0.88, -0.17], "s": 2.0, "turn": 200, "haze": 0.55, "extra": true},
+  {"m": "hut/0", "at": [0.2, -0.06], "turn": 10},
+  {"m": "hut/0", "at": [0.27, -0.075], "turn": -12},
+  {"m": "hut/0", "at": [0.34, -0.06], "turn": 6, "extra": true}
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "note": "docs/research/3d-trung-dai.md",
+ "button": false,
+ "cast": {
+  "light": "soldier_ming/0",
+  "archer": "soldier_ming/1",
+  "heavy": "soldier_ming/2",
+  "boss": "general/12",
+  "hero": "hero_young",
+  "ally:spear": "soldier_dai/0",
+  "ally:archer": "soldier_dai/1",
+  "target": "flag/4",
+  "hero_ally": "hero_friend/9",
+  "ally:elephant": {"m": "elephant/1", "as": "beast"}
+ },
+ "end": "flee",
+ "ground": {"grass": "#b0a258", "grass2": "#98904e", "earth": "#b8905a", "road": "#c49a62", "day": "#f0f0e6", "mist": "#e0e0d2"},
+ "features": {"palisade": "wall/0", "hut": "hut/0"},
+ "props": [
+  {"m": "gate/4", "at": [-0.06, 0.45], "s": 1.2, "turn": 90, "haze": 0.2},
+  {"m": "hill/1", "at": [0.16, -0.16], "s": 1.9, "turn": 20, "haze": 0.5},
+  {"m": "hill/0", "at": [0.52, -0.2], "s": 2.2, "turn": 70, "haze": 0.6},
+  {"m": "hill/1", "at": [0.88, -0.17], "s": 2.0, "turn": 200, "haze": 0.55, "extra": true}
+ ]
+}

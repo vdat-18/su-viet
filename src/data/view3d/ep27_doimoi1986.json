@@ -1,0 +1,27 @@
+{
+ "note": "docs/research/3d-can-hien-dai.md",
+ "button": false,
+ "cast": {
+  "light": "gust/3",
+  "archer": "gust/1",
+  "heavy": "gust/4",
+  "boss": "storm/3",
+  "hero": {"m": "hero_young", "boat": "sampan/1"},
+  "ally:village_boat": {"m": "people_new/0", "boat": "sampan/1"},
+  "ally:rescue_boat": "sampan/3",
+  "target": "hut/6"
+ },
+ "as": {"light": "cloud", "archer": "cloud", "heavy": "cloud", "boss": "cloud"},
+ "end": "calm",
+ "ground": {"grass": "#6f8f48", "grass2": "#587a40", "earth": "#8f7850", "day": "#dfe6ea", "mist": "#9fb4bf"},
+ "water": {"tone": "#9a8a66", "deep": "#5f8078", "sea": "none"},
+ "props": [
+  {"m": "tree/6", "at": [0.1, -0.03]},
+  {"m": "tree/6", "at": [0.3, -0.04], "s": 1.1},
+  {"m": "hut/6", "at": [0.45, -0.05]},
+  {"m": "hut/6", "at": [0.55, -0.05], "turn": 10},
+  {"m": "tree/6", "at": [0.75, -0.03], "s": 1.1}
+ ],
+ "fx": {"rain": 0.5, "wind": 0.6},
+ "shot": {"ally:rescue_boat": "projectile/5"}
+}

@@ -1,0 +1,18 @@
+{
+ "note": "docs/research/3d-trung-dai.md",
+ "button": false,
+ "cast": {
+  "light": "small_ship/4",
+  "archer": "small_ship/5",
+  "heavy": "big_ship/4",
+  "boss": {"m": "general/8", "boat": "big_ship/5"},
+  "hero": {"m": "hero_young", "boat": "light_boat/4"},
+  "ally:spear": "light_boat/5",
+  "ally:archer": "light_boat/5",
+  "hero_ally": {"m": "hero_friend/5", "boat": "light_boat/4"}
+ },
+ "end": "wreck",
+ "ground": {"grass": "#7f9455", "grass2": "#66804a", "earth": "#9a8a6a", "day": "#e6ecec", "mist": "#ccd4d4"},
+ "water": {"tone": "#8fa3a8", "deep": "#6c8288", "sea": "east"},
+ "fx": {"rain": 0.35}
+}

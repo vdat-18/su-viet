@@ -1,0 +1,24 @@
+{
+ "note": "docs/research/3d-trung-dai.md",
+ "button": false,
+ "cast": {
+  "light": "soldier_ming/0",
+  "archer": "soldier_ming/1",
+  "heavy": "soldier_ming/2",
+  "boss": {"m": "general/13", "ride": "horse/0"},
+  "hero": "hero_young",
+  "ally:spear": "soldier_dai/4",
+  "ally:archer": "soldier_dai/5",
+  "hero_ally": "hero_friend/10"
+ },
+ "end": "yield",
+ "ground": {"grass": "#6f8a45", "grass2": "#56723a", "earth": "#a8804e", "road": "#b8905c", "day": "#f4f0e0", "mist": "#c9d2cc"},
+ "water": {"tone": "#6f8f88", "deep": "#56746e"},
+ "features": {"forest": "tree_light/0", "tree": "tree/3"},
+ "props": [
+  {"m": "rock/4", "at": [0.08, -0.14], "s": 1.8, "haze": 0.25},
+  {"m": "rock/4", "at": [0.25, -0.17], "s": 2, "turn": 60, "haze": 0.35},
+  {"m": "rock/4", "at": [0.45, -0.15], "s": 1.8, "turn": 140, "haze": 0.3},
+  {"m": "hill/0", "at": [0.75, -0.2], "s": 2.2, "haze": 0.4}
+ ]
+}

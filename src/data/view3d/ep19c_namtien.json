@@ -1,0 +1,27 @@
+{
+ "note": "docs/research/3d-can-hien-dai.md",
+ "button": false,
+ "cast": {
+  "light": "bandit/0",
+  "archer": "bandit/1",
+  "heavy": "bandit/2",
+  "boss": "tiger/0",
+  "hero": "hero_young",
+  "ally:spear": "villager/4",
+  "ally:archer": "villager/5",
+  "target": "granary/0"
+ },
+ "as": {"boss": "beast"},
+ "end": "flee",
+ "ground": {"grass": "#86a648", "grass2": "#6a903e", "earth": "#a87f50", "road": "#b48c5a", "day": "#fff8e4", "mist": "#e0ead0"},
+ "water": {"tone": "#8f8a60"},
+ "features": {"palisade": "wall/6", "hut": "hut/0"},
+ "props": [
+  {"m": "hut/0", "at": [0.2, -0.06], "turn": 10},
+  {"m": "hut/0", "at": [0.27, -0.075], "turn": -12},
+  {"m": "hut/0", "at": [0.34, -0.06], "turn": 6, "extra": true},
+  {"m": "tree/6", "at": [0.5, -0.05]},
+  {"m": "tree/6", "at": [0.58, -0.06]},
+  {"m": "tree/2", "at": [0.75, -0.06]}
+ ]
+}

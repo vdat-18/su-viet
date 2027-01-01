@@ -1,0 +1,21 @@
+{
+ "note": "docs/research/3d-trung-dai.md",
+ "button": false,
+ "cast": {
+  "light": "bandit/0",
+  "archer": "bandit/1",
+  "heavy": "bandit/2",
+  "boss": "bandit/3",
+  "hero": "hero_young",
+  "ally:spear": "soldier_dai/0",
+  "ally:archer": "soldier_dai/1",
+  "target": "jetty/0"
+ },
+ "end": "yield",
+ "ground": {"grass": "#8aa64e", "grass2": "#6f9444", "earth": "#c09560", "road": "#c9a062", "day": "#f6ecd8", "mist": "#e6dcc4"},
+ "water": {"tone": "#b07a4e", "deep": "#8f5f3c"},
+ "features": {"brick": "wall/3", "wall": "wall/3", "hut": "hut/3", "palisade": "wall/0"},
+ "props": [
+  {"m": "trade_ship/2", "at": [0.68, -0.05], "turn": 90}
+ ]
+}

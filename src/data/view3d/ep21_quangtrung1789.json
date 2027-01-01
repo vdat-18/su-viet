@@ -1,0 +1,22 @@
+{
+ "note": "docs/research/3d-can-hien-dai.md",
+ "button": false,
+ "cast": {
+  "light": "soldier_qing/0",
+  "archer": "soldier_qing/1",
+  "heavy": "soldier_qing/2",
+  "boss": "general/14",
+  "hero": "hero_young",
+  "ally:spear": "soldier_dai/9",
+  "ally:archer": "soldier_dai/10",
+  "hero_ally": "hero_friend/11",
+  "ally:elephant": {"m": "elephant/2", "as": "beast"}
+ },
+ "end": "flee",
+ "ground": {"grass": "#b59a52", "grass2": "#948648", "earth": "#a88458", "road": "#b8946a", "day": "#ffdcb8", "mist": "#d8b89a"},
+ "features": {"palisade": "wall/6", "stakes": "stake/0", "hut": "hut/0"},
+ "props": [
+  {"m": "gate/6", "at": [0.5, -0.02], "s": 1.3}
+ ],
+ "fx": {"rain": 0.2}
+}

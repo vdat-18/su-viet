@@ -1,0 +1,23 @@
+{
+ "note": "docs/research/3d-can-hien-dai.md",
+ "button": false,
+ "cast": {
+  "light": "soldier_west/6",
+  "archer": "soldier_west/7",
+  "heavy": "soldier_west/8",
+  "boss": "fort/0",
+  "hero": "hero_young",
+  "ally:soldier": "soldier_vm/0",
+  "ally:rifleman": "soldier_vm/1"
+ },
+ "as": {"boss": "fort"},
+ "end": "silent",
+ "ground": {"grass": "#5a7440", "grass2": "#2f5233", "earth": "#a07a50", "road": "#a8845a", "day": "#eef0e8", "mist": "#ccd4cc"},
+ "props": [
+  {"m": "rock/4", "at": [0.1, -0.14], "s": 1.8, "haze": 0.25},
+  {"m": "rock/4", "at": [0.3, -0.17], "s": 2, "turn": 80, "haze": 0.35},
+  {"m": "rock/4", "at": [0.6, -0.15], "s": 1.9, "turn": 190, "haze": 0.3},
+  {"m": "rock/4", "at": [0.85, -0.18], "s": 2, "turn": 30, "haze": 0.4, "extra": true}
+ ],
+ "shot": {"ally:rifleman": "projectile/4", "archer": "projectile/4", "boss": "projectile/4"}
+}

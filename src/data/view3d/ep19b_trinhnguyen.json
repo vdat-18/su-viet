@@ -1,0 +1,24 @@
+{
+ "note": "docs/research/3d-trung-dai.md",
+ "button": false,
+ "cast": {
+  "light": "bandit/0",
+  "archer": "bandit/1",
+  "heavy": "bandit/2",
+  "boss": "bandit/3",
+  "hero": "hero_young",
+  "ally:spear": "villager/4",
+  "ally:archer": "villager/5",
+  "target": "flag/4"
+ },
+ "end": "yield",
+ "ground": {"grass": "#a8a45c", "grass2": "#8a944c", "earth": "#e3cf9a", "road": "#e3cf9a", "day": "#fff8e0", "mist": "#f0e4c0"},
+ "features": {"hut": "hut/0", "palisade": "wall/0"},
+ "props": [
+  {"m": "hut/0", "at": [0.2, -0.06], "turn": 10},
+  {"m": "hut/0", "at": [0.27, -0.075], "turn": -12},
+  {"m": "hut/0", "at": [0.34, -0.06], "turn": 6, "extra": true},
+  {"m": "tree/6", "at": [0.5, -0.06]},
+  {"m": "tree/2", "at": [0.66, -0.06]}
+ ]
+}

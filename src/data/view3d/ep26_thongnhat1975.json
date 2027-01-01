@@ -1,0 +1,29 @@
+{
+ "note": "docs/research/3d-can-hien-dai.md",
+ "button": false,
+ "cast": {
+  "light": "slide/1",
+  "archer": "slide/2",
+  "heavy": "slide/3",
+  "boss": "slide/0",
+  "hero": "hero_young",
+  "ally:volunteer": "people_new/6",
+  "ally:villager": "people_new/0",
+  "ally:sandbag": "people_new/7",
+  "target": "bridge/1"
+ },
+ "as": {"light": "cloud", "archer": "cloud", "heavy": "cloud", "boss": "cloud"},
+ "end": "calm",
+ "ground": {"grass": "#7f9a48", "grass2": "#64863e", "earth": "#b8562f", "road": "#c08a58", "day": "#fff2da", "mist": "#e6e4d0"},
+ "water": {"tone": "#4f8f9a", "deep": "#3a707a"},
+ "features": {"hut": "hut/0", "palisade": "wall/6"},
+ "props": [
+  {"m": "hill/1", "at": [0.16, -0.16], "s": 1.9, "turn": 20, "haze": 0.4},
+  {"m": "hill/0", "at": [0.52, -0.2], "s": 2.2, "turn": 70, "haze": 0.5},
+  {"m": "hill/1", "at": [0.88, -0.17], "s": 2.0, "turn": 200, "haze": 0.45, "extra": true},
+  {"m": "hut/0", "at": [0.2, -0.06], "turn": 10},
+  {"m": "hut/0", "at": [0.27, -0.075], "turn": -12},
+  {"m": "hut/0", "at": [0.34, -0.06], "turn": 6, "extra": true}
+ ],
+ "shot": {"ally:sandbag": "projectile/5"}
+}

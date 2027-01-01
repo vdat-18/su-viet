@@ -1,0 +1,25 @@
+{
+ "note": "docs/research/3d-co-dai.md",
+ "button": false,
+ "cast": {
+  "light": "bandit/0",
+  "archer": "bandit/1",
+  "heavy": "bandit/2",
+  "boss": "bandit/3",
+  "hero": "hero_young",
+  "ally:spear": "soldier_cham/2",
+  "ally:archer": "soldier_cham/3",
+  "target": "hut/2"
+ },
+ "end": "yield",
+ "ground": {"grass": "#7f9a45", "grass2": "#6a8a3c", "earth": "#8a7350", "road": "#8a7350", "day": "#ffe6c4", "mist": "#e0c0a0"},
+ "water": {"tone": "#6a7c70", "deep": "#3a6a7c"},
+ "features": {"hut": "hut/2", "palisade": "wall/0"},
+ "props": [
+  {"m": "hill/0", "at": [0.7, -0.35], "s": 1.8, "haze": 0.5},
+  {"m": "hut/2", "at": [0.2, -0.06], "turn": 10},
+  {"m": "hut/2", "at": [0.27, -0.075], "turn": -12},
+  {"m": "hut/2", "at": [0.34, -0.06], "turn": 6, "extra": true},
+  {"m": "tree/5", "at": [0.5, -0.06]}
+ ]
+}

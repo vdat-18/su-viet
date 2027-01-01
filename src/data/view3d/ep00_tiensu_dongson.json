@@ -1,0 +1,26 @@
+{
+ "note": "docs/research/3d-co-dai.md",
+ "button": false,
+ "cast": {
+  "light": "beast/0",
+  "archer": "beast/0",
+  "heavy": "beast/1",
+  "boss": "tiger/0",
+  "hero": "hero_young",
+  "ally:spear": "soldier_lac/2",
+  "ally:archer": "soldier_lac/3",
+  "target": "granary/4"
+ },
+ "as": {"light": "beast", "archer": "beast", "heavy": "beast", "boss": "beast"},
+ "end": "flee",
+ "ground": {"grass": "#7f9a45", "grass2": "#6a8a3c", "earth": "#c9a866", "road": "#c9a866", "day": "#fff3d6", "mist": "#f4e6c8"},
+ "features": {"hut": "hut/1", "palisade": "wall/0"},
+ "props": [
+  {"m": "hill/1", "at": [0.16, -0.16], "s": 1.9, "turn": 20, "haze": 0.4},
+  {"m": "hill/0", "at": [0.52, -0.2], "s": 2.2, "turn": 70, "haze": 0.5},
+  {"m": "hill/1", "at": [0.88, -0.17], "s": 2.0, "turn": 200, "haze": 0.45, "extra": true},
+  {"m": "hut/1", "at": [0.2, -0.06], "turn": 10},
+  {"m": "hut/1", "at": [0.27, -0.075], "turn": -12},
+  {"m": "hut/1", "at": [0.34, -0.06], "turn": 6, "extra": true}
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "note": "docs/research/3d-can-hien-dai.md",
+ "button": false,
+ "cast": {
+  "light": "gust/0",
+  "archer": "gust/1",
+  "heavy": "gust/2",
+  "boss": "storm/0",
+  "hero": "hero_young",
+  "ally:villager": "people_new/0",
+  "ally:lantern": "people_new/2",
+  "target": "lamp/2"
+ },
+ "as": {"light": "cloud", "archer": "cloud", "heavy": "cloud", "boss": "cloud"},
+ "end": "calm",
+ "ground": {"grass": "#4f5f48", "grass2": "#435240", "earth": "#4a4038", "road": "#5a4c40", "day": "#9aa6c0", "mist": "#2a3144"},
+ "features": {"hut": "hut/0", "palisade": "wall/6"},
+ "props": [
+  {"m": "hut/0", "at": [0.2, -0.06], "turn": 10},
+  {"m": "hut/0", "at": [0.27, -0.075], "turn": -12},
+  {"m": "hut/0", "at": [0.34, -0.06], "turn": 6, "extra": true},
+  {"m": "tree/2", "at": [0.5, -0.06]},
+  {"m": "tree/2", "at": [0.7, -0.06]}
+ ],
+ "fx": {"wind": 0.6, "dark": 0.6}
+}

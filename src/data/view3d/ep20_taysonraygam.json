@@ -1,0 +1,33 @@
+{
+ "note": "docs/research/3d-can-hien-dai.md",
+ "button": false,
+ "cast": {
+  "light": "siam_boat/0",
+  "archer": "siam_boat/1",
+  "heavy": "siam_boat/2",
+  "boss": {"m": "general/15", "boat": "siam_boat/3"},
+  "hero": {"m": "hero_young", "boat": "light_boat/8"},
+  "ally:spear": "light_boat/9",
+  "ally:archer": "light_boat/9",
+  "hero_ally": {"m": "hero_friend/11", "boat": "light_boat/8"}
+ },
+ "end": "flee",
+ "ground": {"grass": "#5f7a44", "grass2": "#4a6a3c", "earth": "#7a664a", "day": "#ffdcc0", "mist": "#d8a888"},
+ "water": {"tone": "#4f7f80", "deep": "#2f5f6c", "sea": "none"},
+ "props": [
+  {"m": "tree/6", "at": [0.05, -0.03], "s": 1.1},
+  {"m": "tree/6", "at": [0.12, -0.05]},
+  {"m": "tree/6", "at": [0.2, -0.03], "s": 1.2},
+  {"m": "tree/6", "at": [0.42, -0.04]},
+  {"m": "tree/6", "at": [0.5, -0.03], "s": 1.15},
+  {"m": "tree/6", "at": [0.58, -0.05]},
+  {"m": "tree/6", "at": [0.7, -0.03], "s": 1.1},
+  {"m": "tree/6", "at": [0.9, -0.04], "s": 1.1},
+  {"m": "hut/6", "at": [0.47, -0.055], "turn": 15},
+  {"m": "hut/6", "at": [0.64, -0.05], "turn": -10},
+  {"m": "gun/2", "at": [0.38, -0.01], "s": 1.2, "turn": 180},
+  {"m": "gun/2", "at": [0.62, -0.01], "s": 1.2, "turn": 180},
+  {"m": "tree/6", "at": [0.15, 1.04], "s": 0.9, "extra": true},
+  {"m": "tree/6", "at": [0.65, 1.04], "s": 0.9, "extra": true}
+ ]
+}
