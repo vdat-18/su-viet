@@ -142,8 +142,8 @@ static func crossbow(k: MeshKit, wood: Color, prod: Color, bolt: Color) -> void:
 	k.tube(PackedVector3Array([h + Vector3(-0.66, 0.34, 0.02), h + Vector3(-0.38, 0.6, 0.02), h + Vector3(0.38, 0.6, 0.02), h + Vector3(0.66, 0.34, 0.02)]), 0.055, -1.0, 4)
 	var was := k.line
 	k.line = 0.0
-	k.tone = Color("f3e7c4")
-	_four(k, h + Vector3(-0.64, 0.35, 0.03), h + Vector3(0.64, 0.35, 0.03), h + Vector3(0, 0.05, 0.06), h + Vector3(0, 0.1, 0.1))
+	k.tone = Color("b9a27a")
+	_four(k, h + Vector3(-0.64, 0.35, 0.03), h + Vector3(0.64, 0.35, 0.03), h + Vector3(0, 0.2, 0.06), h + Vector3(0, 0.24, 0.09))
 	k.tone = bolt
 	k.beam(h + Vector3(0, 0.05, 0.1), h + Vector3(0, 0.85, 0.1), 0.05, 0.05, Vector3.FORWARD)
 	k.line = was

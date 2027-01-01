@@ -20,20 +20,22 @@ static func build(k: MeshKit, variant := 0) -> void:
 
 static func _drum(k: MeshKit) -> void:
 	k.tone = RED
-	k.lathe(PackedVector2Array([Vector2(0.66, 0.0), Vector2(0.94, 0.34), Vector2(0.94, 0.66), Vector2(0.78, 0.98)]), 10)
+	k.lathe(PackedVector2Array([Vector2(0.72, 0.0), Vector2(1.0, 0.36), Vector2(1.0, 0.72), Vector2(0.86, 1.06)]), 10)
 	k.tone = GOLD
-	k.lathe(PackedVector2Array([Vector2(0.86, 0.9), Vector2(0.84, 1.04)]), 10)
+	k.lathe(PackedVector2Array([Vector2(0.94, 0.98), Vector2(0.92, 1.12)]), 10)
 	k.tone = PAPER
-	k.lathe(PackedVector2Array([Vector2(0.74, 1.0), Vector2(0.72, 1.1)]), 10)
+	k.lathe(PackedVector2Array([Vector2(0.84, 1.08), Vector2(0.82, 1.18)]), 10)
 	k.line = 0.0
 	k.tone = RED
-	k.lathe(PackedVector2Array([Vector2(0.24, 1.08), Vector2(0.23, 1.125)]), 8)
+	k.lathe(PackedVector2Array([Vector2(0.26, 1.16), Vector2(0.25, 1.205)]), 8)
 	k.line = 1.0
-	for s: float in [-1.0, 1.0]:   # the sticks, crossed on the skin
+	k.line = 0.6
+	for s: float in [-1.0, 1.0]:   # the sticks, side by side, out over the rim
 		k.tone = Color("8a5a2e")
-		k.beam(Vector3(-0.95 * s, 1.24, 0.5), Vector3(0.62 * s, 1.2, -0.42), 0.13, 0.13)
+		k.beam(Vector3(0.3 * s, 1.25, 0.95), Vector3(0.3 * s + 0.22, 1.25, -0.2), 0.1, 0.1)
 		k.tone = RED
-		k.ball(0.17, Vector3(0.66 * s, 1.22, -0.45), 5, 3)
+		k.ball(0.15, Vector3(0.3 * s + 0.24, 1.27, -0.28), 5, 3)
+	k.line = 1.0
 
 
 static func _rice(k: MeshKit) -> void:
