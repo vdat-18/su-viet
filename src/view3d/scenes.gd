@@ -9,6 +9,7 @@ extends RefCounted
 const DIR := "res://src/data/view3d/"
 const WEAPONS := ["cung", "giao", "cheo"]   # the variants of a hero
 const TALL := {"light": 5.0, "archer": 5.0, "heavy": 7.5, "boss": 10.0, "player": 5.4, "player2": 5.4}   # metres, people on land
+const OURS := "#d8452f"   # the cloth of our camp flag: white would read as giving up
 const ENDS := ["yield", "flee", "caught", "wreck", "calm", "silent"]
 const AS := ["person", "boat", "beast", "cloud", "fort"]
 const KEYS := ["note", "button", "cast", "as", "end", "ground", "water", "features", "props", "border", "mounds", "fx", "shot", "fall"]
@@ -65,7 +66,7 @@ static func spec(scene: Dictionary, kind: String, land: bool) -> Dictionary:
 	if kind == "target" and not d.has("as"):
 		as_ = "fort"
 	return {"m": m.get_slice("/", 0), "v": int(m.get_slice("/", 1)) if m.contains("/") else -1, "boat": str(d.get("boat", "")), "ride": str(d.get("ride", "")),
-		"size": float(d.get("size", 1.0)), "tint": Color(str(d.get("tint", "#ffffff"))), "as": as_,
+		"size": float(d.get("size", 1.0)), "tint": Color(str(d.get("tint", OURS if kind == "target" and m.begins_with("flag/") else "#ffffff"))), "as": as_,
 		"turn": float(d.get("turn", 0.0 if m.begins_with("drum_flag") else 180.0))}
 
 
