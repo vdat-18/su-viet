@@ -29,7 +29,7 @@ static func build(k: MeshKit, _variant := 0) -> void:
 		var at := Vector3(0.38 * s, 1.37, 0.0)
 		var tilt := Basis(Vector3.BACK, -0.35 * s)
 		k.tone = GOLD
-		k.lathe(PackedVector2Array([Vector2(0.3, -0.17), Vector2(0.29, -0.09)]), 7, at, tilt)
+		k.lathe(PackedVector2Array([Vector2(0.345, -0.2), Vector2(0.27, -0.05)]), 7, at, tilt)
 		k.tone = INDIGO
 		k.lathe(PackedVector2Array([Vector2(0.28, -0.09), Vector2(0.22, 0.1), Vector2(0.06, 0.2)]), 7, at, tilt)
 	# ---- helmet: indigo bowl, gold rim and cheek guards, a knob, and the long plume
@@ -37,8 +37,8 @@ static func build(k: MeshKit, _variant := 0) -> void:
 	k.tone = INDIGO
 	k.lathe(PackedVector2Array([Vector2(0.34, 1.84), Vector2(0.3, 2.03), Vector2(0.1, 2.2)]), 8)
 	k.tone = GOLD
-	k.lathe(PackedVector2Array([Vector2(0.36, 1.78), Vector2(0.36, 1.88)]), 8)
-	k.box(Vector3(0.13, 0.22, 0.07), Vector3(0, 1.93, -0.34))
+	k.lathe(PackedVector2Array([Vector2(0.395, 1.76), Vector2(0.31, 1.94)]), 8)   # sloping, so that it shows from above
+	k.box(Vector3(0.16, 0.26, 0.09), Vector3(0, 1.94, -0.34))
 	k.cone(0.1, 0.3, Vector3(0, 2.16, 0), 5)
 	for s: float in [-1.0, 1.0]:
 		k.box(Vector3(0.07, 0.34, 0.24), Vector3(0.32 * s, 1.66, -0.02))

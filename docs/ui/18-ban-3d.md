@@ -55,6 +55,8 @@ static func build(k: MeshKit, variant := 0) -> void:
 - Hình: `box`, `beam`, `cylinder`, `cone`, `ball`, `lathe`, `tube`, `loft`, `hull(stations, deck)`, `cloth`, `solid`. Hình nào cũng phải kín, vì nét mực là bản sao nở ra và nhìn từ bên trong.
 - `place(vẽ, tại, cỡ, phần_tám_vòng, pha)`: đặt mô hình khác vào, ví dụ lính lên thuyền.
 - Bộ phận cử động: `part(MeshKit.P_..., chốt_xoay, pha)`. `TORSO HEAD ARM_L ARM_R LEG_L LEG_R HELD` là người; `OAR_L OAR_R` mái chèo; `FLAG` cờ; `SAIL` buồm, lá. Xong thì trở về `P_BODY`.
+- `P_CAPE`: vải trên người (choàng, dải khăn, tua mũ); đi theo thân hoặc đầu, càng xa chốt càng bay.
+- Người: `figure_kit.person(k, look)`, các khóa của `look` ghi ngay trên hàm. Khuỷu tay thấp hơn vai 0,34 m, gối ở cao 0,43 m, vũ khí dựng đứng (+Y) tại bàn tay: shader gập và xoay ở đúng các điểm đó. `k.stance` (gươm, cung, giáo, nỏ, chèo, trống) chọn thế tay; `person` tự đặt theo `held`.
 - Shader lo chuyển động. Mỗi bản sao mang `custom = (nhịp 0..1, hành động + tiến độ, chớp trắng, hạt giống)`; hành động: 0 đứng, 1 đi, 2 chèo, 3 ngắm, 4 đánh, 5 trúng đòn, 6 ngã.
 
 ## Ngân sách
