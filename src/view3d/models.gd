@@ -28,11 +28,16 @@ static var _mesh := {}    # "name/variant" -> ArrayMesh
 static var _tris := {}    # ... -> triangles, without the ink line
 
 
+## The script of a model; those outside LIST are loaded by file name the first time somebody asks.
+static func file(id: String) -> GDScript:
+	return LIST[id] if LIST.has(id) else load("res://src/view3d/models/%s.gd" % id)
+
+
 static func mesh(id: String, variant := 0) -> ArrayMesh:
 	var key := "%s/%d" % [id, variant]
 	if not _mesh.has(key):
 		var k := MeshKit.new()
-		LIST[id].build(k, variant)
+		file(id).build(k, variant)
 		_mesh[key] = k.commit()
 		_tris[key] = k.tris
 	return _mesh[key]
@@ -44,7 +49,7 @@ static func tris(id: String, variant := 0) -> int:
 
 
 static func variants(id: String) -> int:
-	return LIST[id].VARIANTS
+	return file(id).VARIANTS
 
 
 ## Forget every mesh (tests, and the model room after a script was changed).
