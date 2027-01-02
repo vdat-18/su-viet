@@ -445,7 +445,7 @@ func _style(i: int) -> void:
 	var table := _plain
 	match kind:
 		HIT, WEAK:
-			size = 34 if v >= 50 else (28 if v >= 20 else 24)
+			size = 36 if v >= 50 else (31 if v >= 20 else 27)
 			if kind == WEAK:
 				size += 4
 				tone = UI.GOLD_LIGHT

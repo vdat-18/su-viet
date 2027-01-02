@@ -787,6 +787,9 @@ func _start_intro() -> void:
 		args["helper_asked"] = true
 		_open_helper_offer()
 		return
+	_update_cycle_label()
+	_refresh_phase_label()
+	_update_hud()   # the plates come in with their numbers, not empty
 	_hud_enter()
 	var sub := "" if _briefed else _objective()   # the briefing has just said what to do
 	if view3d != null:

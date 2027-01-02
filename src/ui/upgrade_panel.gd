@@ -6,6 +6,7 @@ extends Control
 
 signal picked(u: Dictionary)
 
+const HudSkin := preload("res://src/game/hud_skin.gd")
 const Learn := preload("res://src/core/learn.gd")
 
 const CARD_W := 340.0
@@ -375,6 +376,8 @@ func _title_plate(text: String) -> Control:
 	_title.autowrap_mode = TextServer.AUTOWRAP_OFF
 	var plate := UI.lacquer(_title)
 	plate.custom_minimum_size = Vector2(620, 64)
+	plate.add_theme_stylebox_override("panel", HudSkin.board(16))   # the same board as the battle behind it
+	HudSkin.flush()
 	plate.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	plate.draw.connect(func(): CardFace.flank(plate, plate.size * 0.5, _title.get_minimum_size().x * 0.5 + 20.0, UI.GOLD, 72.0))
 	return plate
