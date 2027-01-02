@@ -7,7 +7,7 @@
  "shot": {"enemy": "projectile/3"},
  "light": {"from": 250, "high": 40, "sun": "#e9f1e4", "shade": "#6d82b0", "clouds": 1.0},
  "ground": {"grass": "#7f9c58", "grass2": "#4f7a5c", "earth": "#b08a5c", "day": "#cfdbe0", "mist": "#9fb4bc"},
- "water": {"tone": "#5f9a9c", "deep": "#1f5670", "shallow": "#9cbfae", "swell": 0.55, "sea": "none"},
+ "water": {"tone": "#68a6a6", "deep": "#25627a", "shallow": "#9cbfae", "swell": 0.55, "sea": "none"},
  "fx": {"rain": 0.55, "wind": 0.75},
  "border": {"north": ["tree/2", "tree/0", "tree/2", "reeds/0"], "south": ["reeds/0", "tree/2"], "every": 58},
  "props": [

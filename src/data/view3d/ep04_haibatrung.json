@@ -4,10 +4,10 @@
  "cast": {"light": "soldier_north/3", "archer": "soldier_north/4", "heavy": "soldier_north/5", "boss": "general/2", "hero": "hero_young", "ally:spear": "soldier_lac/0", "ally:archer": "soldier_lac/1", "hero_ally": "hero_friend/0"},
  "end": "flee",
  "light": {"from": 260, "high": 44, "sun": "#fff4dc", "shade": "#7d9ac8", "clouds": 0.6},
- "ground": {"grass": "#8fbf58", "grass2": "#579a5c", "earth": "#d9b070", "road": "#ead0a0", "day": "#fdf9e8", "mist": "#e0eedd"},
+ "ground": {"grass": "#95ba5c", "grass2": "#5f985a", "earth": "#d9b070", "road": "#ead0a0", "day": "#fdf9e8", "mist": "#e0eedd"},
  "water": {"tone": "#4fa0ae", "deep": "#2c6b82"},
  "features": {"forest": "tree_light/1", "palisade": "wall/0"},
- "border": {"north": ["tree_light/1", "tree_light/0", "tree/4", "tree_light/1"], "south": ["reeds/1", "reeds/1", "tree/4"], "every": 58},
+ "border": {"north": ["tree_light/1", "tree_light/0", "tree/4", "tree_light/1"], "south": ["reeds/1", "reeds/1", "tree/4"], "every": 68},
  "patches": [
   {"kind": "trodden", "at": [0.64, 0.5], "r": [20, 22]}
  ],
@@ -27,8 +27,13 @@
   {"m": "old_set/14", "at": [0.668, 0.767], "s": 1.05, "turn": 200},
   {"m": "old_set/14", "at": [0.729, 0.119], "turn": 40},
   {"m": "old_set/14", "at": [0.188, 0.857], "turn": 60},
-  {"m": "old_set/14", "at": [0.45, -0.012], "turn": 10, "s": 1.15, "extra": true},
   {"m": "standard/5", "at": [0.64, 0.43]},
-  {"m": "tent/1", "at": [0.665, 0.56], "turn": -20, "s": 0.85}
+  {"m": "tent/1", "at": [0.665, 0.56], "turn": -20, "s": 0.85},
+  {"m": "old_set/14", "at": [0.45, -0.03], "s": 1.25, "turn": 10},
+  {"m": "old_set/14", "at": [0.1, -0.035], "s": 1.15, "turn": 130},
+  {"m": "old_set/14", "at": [0.61, -0.04], "s": 1.2, "turn": 250},
+  {"m": "old_set/14", "at": [0.335, -0.055], "s": 1.3, "turn": 80, "haze": 0.1},
+  {"m": "old_set/14", "at": [0.79, -0.03], "s": 1.15, "turn": 190},
+  {"m": "old_set/14", "at": [-0.03, 0.36], "s": 1.15, "turn": 30}
  ]
 }

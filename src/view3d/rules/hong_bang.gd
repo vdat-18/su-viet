@@ -9,7 +9,7 @@ const Coords := preload("res://src/view3d/coords.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
 const DEEP := Color("1f5573")
 const PIECE := 57.0       # battle pixels a piece of the edge covers
-const GLOOM := Color(0.60, 0.70, 0.82)   # the light under the clouds when the water is high
+const GLOOM := Color(0.70, 0.78, 0.87)   # the light under the clouds when the water is high
 const FOLK: Array[Vector3] = [Vector3(34, 30, 1), Vector3(-18, 42, 0), Vector3(52, -12, 2)]   # where, which villager
 
 const HEARTH := Vector2(10, 46)

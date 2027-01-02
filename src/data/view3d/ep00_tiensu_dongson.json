@@ -8,7 +8,7 @@
  "ground": {"grass": "#c0b44c", "grass2": "#879c42", "earth": "#cf9f52", "road": "#eecb84", "day": "#fff0c8", "mist": "#fbe3b2"},
  "water": {"tone": "#7fa69a", "deep": "#4f8280"},
  "features": {"hut": {"m": "hut/1", "turn": 58}, "palisade": {"m": "wall/6", "scale": 1.15}, "tree": "tree/0"},
- "border": {"north": ["tree/2", "tree_light/1", "tree/5", "tree_light/0", "tree/2"], "south": ["old_set/0", "reeds/1", "old_set/0"], "every": 58},
+ "border": {"north": ["tree/2", "tree_light/1", "tree/5", "tree_light/0", "tree/2"], "south": ["old_set/0", "reeds/1", "old_set/0"], "every": 70},
  "patches": [
   {"kind": "trodden", "at": [0.135, 0.37], "r": [9, 6]}
  ],
