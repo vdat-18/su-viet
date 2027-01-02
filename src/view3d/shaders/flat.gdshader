@@ -172,7 +172,7 @@ void fragment() {
 			float tooth = R - line - (1.0 - (1.0 - turn) * 2.2) * 1.25;   // teeth point inwards: it hurts
 			float ink = max(over(m - min(R - line, tooth) + 0.24, px * 1.4) * over(R + 0.34 - m, px * 1.4), 0.0);
 			float red = over(m - min(R - line, tooth), px * 1.4) * over(R + 0.12 - m, px * 1.4);
-			tone = mix(mix(body * mix(0.95, 0.66, cut), INK, ink * (1.0 - red)), body, red);   // the cuts are darker, not only redder: seen without colours too
+			tone = mix(mix(body * mix(1.0, 0.80, cut), INK, ink * (1.0 - red)), body, red);   // the cuts are darker, not only redder: seen without colours too
 			a = max(a, max(ink * 0.95, red));
 			float core = over(0.07 - abs(m - R + 0.06), px * 1.4) * v_what.z;
 			tone = mix(tone, PAPER, core);
@@ -192,7 +192,7 @@ void fragment() {
 			float chev_ink = step(0.5, nth) * step(nth, 3.5) * over(0.47 - abs(in_ - 0.5), px * 1.4 / gap) * over(W * 0.66 + 0.14 - abs(m.x), px);
 			float red = max(over(line - rim, px) * over(rim + 0.12, px), chev * inside);
 			float ink = max(over(line + 0.24 - rim, px) * over(rim + 0.34, px), chev_ink * inside);
-			tone = mix(mix(body * mix(0.95, 0.66, cut), INK, ink * (1.0 - red)), body, red);   // the cuts are darker, not only redder: seen without colours too
+			tone = mix(mix(body * mix(1.0, 0.80, cut), INK, ink * (1.0 - red)), body, red);   // the cuts are darker, not only redder: seen without colours too
 			a = max(a, max(ink * 0.95, red));
 			float core = over(0.07 - abs(rim - 0.06), px) * still;
 			tone = mix(tone, PAPER, core);
