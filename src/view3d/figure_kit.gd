@@ -93,7 +93,7 @@ static func skull(k: MeshKit, skin: Color, sides := 8) -> void:
 	var was := k.soft
 	k.soft = 0.9
 	k.tone = skin
-	k.lathe(PackedVector2Array([Vector2(0.15, 1.42), Vector2(0.265, 1.50), Vector2(0.31, 1.65), Vector2(0.30, 1.88)]), sides)
+	k.lathe(PackedVector2Array([Vector2(0.15, 1.42), Vector2(0.265, 1.50), Vector2(0.31, 1.66), Vector2(0.285, 1.88)]), sides)
 	k.soft = was
 
 

@@ -9,7 +9,7 @@ const TRIS := 1400
 const VARIANTS := 3   # 0 bow (cung), 1 spear (giao), 2 oar (chèo)
 const RED := Color("d83c24")
 const INDIGO := Color("2f4f96")
-const GOLD := Color("f0b83a")
+const GOLD := Color("e4a83a")
 const SKIN := Color("e8ab80")
 const HAIR := Color("2e2026")
 

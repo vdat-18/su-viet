@@ -59,7 +59,7 @@ static func head(k: MeshKit, skin: Color, moustache := false) -> void:
 	k.tone = skin
 	var was := k.soft
 	k.soft = 0.9
-	k.lathe(PackedVector2Array([Vector2(0.2, 1.42), Vector2(0.31, 1.58), Vector2(0.3, 1.87)]), 8)
+	k.lathe(PackedVector2Array([Vector2(0.2, 1.42), Vector2(0.31, 1.6), Vector2(0.285, 1.87)]), 8)
 	k.soft = was
 	k.tone = INK
 	for s: float in [-1.0, 1.0]:   # eyes, large enough to be seen from above

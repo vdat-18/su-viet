@@ -346,7 +346,7 @@ void vertex() {
 	v_shade *= 1.0 - glow;
 	v_color = COLOR.rgb;
 	if (v_who > 0.5) {                     // people carry the strongest colours of the picture
-		v_color = clamp(mix(vec3(dot(v_color, vec3(0.3, 0.59, 0.11))), v_color, 1.14) * 1.14 + 0.012, 0.0, 1.2);
+		v_color = clamp(mix(vec3(dot(v_color, vec3(0.3, 0.59, 0.11))), v_color, 1.05) * 1.11 + 0.012, 0.0, 1.2);
 	} else if (CUSTOM0.x > 0.5 && CUSTOM0.x < 1.5 && !hull) {   // no two trees of a wood are mixed from the same pot
 		v_color *= mix(vec3(0.86, 0.93, 1.16), vec3(1.20, 1.02, 0.88), hash(floor(foot.xz * 4.0)));
 	} else if (!hull && INSTANCE_CUSTOM.y < -0.5 && (abs(CUSTOM0.x - 4.0) > 0.5 && CUSTOM0.x > 2.5 && CUSTOM0.x < 5.5)) {   // nor two roofs equally old

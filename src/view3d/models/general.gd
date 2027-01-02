@@ -16,11 +16,11 @@ const Troop := preload("res://src/view3d/troop_kit.gd")
 const Figure := preload("res://src/view3d/figure_kit.gd")
 const Era := preload("res://src/view3d/era_kit.gd")
 const SIZE := Vector3(1.2, 2.8, 1.4)
-const TRIS := 1000
+const TRIS := 1500
 const VARIANTS := 16
 
-const GOLD := Color("f0b62f")
-const PALE_GOLD := Color("e8c566")
+const GOLD := Color("dfa53a")
+const PALE_GOLD := Color("dcb868")
 const RED := Color("c22f1c")
 const INDIGO := Color("2b3a67")
 const GREEN := Color("3f6b3a")
@@ -88,11 +88,11 @@ static func _to_dinh(k: MeshKit) -> void:
 	k.tone = Color("7f9a6a")
 	for s: float in [-1.0, 1.0]:
 		k.part(MeshKit.P_ARM_L if s < 0.0 else MeshKit.P_ARM_R, Figure.SHOULDER_L if s < 0.0 else Figure.SHOULDER_R)
-		k.lathe(PackedVector2Array([Vector2(0.3, -0.29), Vector2(0.265, -0.2)]), 6, (Figure.SHOULDER_L if s < 0.0 else Figure.SHOULDER_R) + Figure.ELBOW)
+		Era.turned(k, PackedVector2Array([Vector2(0.3, -0.29), Vector2(0.265, -0.2)]), 6, (Figure.SHOULDER_L if s < 0.0 else Figure.SHOULDER_R) + Figure.ELBOW)
 	# the cap: a band round the head, a board leaning back over it, ties under the chin
 	Era.head(k)
 	k.tone = BLACK
-	k.lathe(PackedVector2Array([Vector2(0.325, 1.74), Vector2(0.325, 1.9), Vector2(0.24, 1.98)]), 8)
+	Era.turned(k, PackedVector2Array([Vector2(0.325, 1.74), Vector2(0.325, 1.9), Vector2(0.24, 1.98)]), 8)
 	k.loft([PackedVector3Array([Vector3(-0.2, 1.88, -0.3), Vector3(0.2, 1.88, -0.3), Vector3(0.2, 1.98, -0.3), Vector3(-0.2, 1.98, -0.3)]),
 		PackedVector3Array([Vector3(-0.25, 1.9, 0.3), Vector3(0.25, 1.9, 0.3), Vector3(0.25, 2.3, 0.26), Vector3(-0.25, 2.3, 0.26)])])
 	k.tone = GOLD
@@ -137,7 +137,7 @@ static func _cao_chinh_binh(k: MeshKit) -> void:
 	var robe := Color("b32d1e")
 	Era.lord(k, {"coat": robe, "hem": 0.16, "flare": 0.56, "girth": 1.24, "trim": Color("7d1d17"), "wide": true, "cuff": CREAM, "beard": Era.INK})
 	k.tone = GREEN   # the round collar
-	k.lathe(PackedVector2Array([Vector2(0.3, 1.41), Vector2(0.18, 1.57)]), 8, Vector3.ZERO, Era.wide(1.24))
+	Era.turned(k, PackedVector2Array([Vector2(0.3, 1.41), Vector2(0.18, 1.57)]), 8, Vector3.ZERO, Era.wide(1.24))
 	Era.girdle(k, BLACK, GOLD, 1.24, 0.86)
 	k.tone = GOLD
 	for s: float in [-1.0, 1.0]:
@@ -145,9 +145,9 @@ static func _cao_chinh_binh(k: MeshKit) -> void:
 	# the soft black cap: low in front, two lobes behind, two soft ends down his back
 	Era.head(k)
 	k.tone = BLACK
-	k.lathe(PackedVector2Array([Vector2(0.33, 1.75), Vector2(0.33, 1.92), Vector2(0.24, 2.0)]), 8)
+	Era.turned(k, PackedVector2Array([Vector2(0.33, 1.75), Vector2(0.33, 1.92), Vector2(0.24, 2.0)]), 8)
 	for s: float in [-1.0, 1.0]:
-		k.lathe(PackedVector2Array([Vector2(0.15, 1.9), Vector2(0.18, 2.1), Vector2(0.07, 2.24)]), 5, Vector3(0.1 * s, 0, 0.13))
+		Era.turned(k, PackedVector2Array([Vector2(0.15, 1.9), Vector2(0.18, 2.1), Vector2(0.07, 2.24)]), 5, Vector3(0.1 * s, 0, 0.13))
 		Figure.ribbon(k, PackedVector3Array([Vector3(0.08 * s, 1.84, 0.32), Vector3(0.14 * s, 1.6, 0.46), Vector3(0.18 * s, 1.2, 0.5)]), 0.09, 0.13)
 		Era.head(k)
 	Figure.sword(k, _hand(k), 1.25)
@@ -203,7 +203,7 @@ static func _quach_quy(k: MeshKit) -> void:
 static func _fur_helmet(k: MeshKit, iron: Color, fur: Color) -> void:
 	Era.bowl(k, "cone", iron)
 	k.tone = fur
-	k.lathe(PackedVector2Array([Vector2(0.37, 1.73), Vector2(0.47, 1.83), Vector2(0.35, 1.95)]), 8)
+	Era.turned(k, PackedVector2Array([Vector2(0.37, 1.73), Vector2(0.47, 1.83), Vector2(0.35, 1.95)]), 8)
 
 
 static func _toa_do(k: MeshKit) -> void:
@@ -262,15 +262,15 @@ static func _ton_si_nghi(k: MeshKit) -> void:
 	Era.lord(k, {"calm": true, "coat": robe, "hem": 0.14, "flare": 0.54, "girth": 1.14, "trim": GOLD, "cuff": CREAM, "sleeve": Color("26324a"), "beard": Era.INK})
 	k.part(MeshKit.P_TORSO, Figure.HIP)
 	k.tone = Color("26324a")   # the dark long jacket over the robe
-	k.lathe(PackedVector2Array([Vector2(0.48, 0.5), Vector2(0.42, 0.9), Vector2(0.4, 1.3), Vector2(0.18, 1.54)]), 8, Vector3.ZERO, Era.wide(1.14))
+	Era.turned(k, PackedVector2Array([Vector2(0.48, 0.5), Vector2(0.42, 0.9), Vector2(0.4, 1.3), Vector2(0.18, 1.54)]), 8, Vector3.ZERO, Era.wide(1.14))
 	k.tone = Color("6f5a3a")   # fur at the hem: it is the coldest month
-	k.lathe(PackedVector2Array([Vector2(0.52, 0.46), Vector2(0.475, 0.57)]), 8, Vector3.ZERO, Era.wide(1.14))
+	Era.turned(k, PackedVector2Array([Vector2(0.52, 0.46), Vector2(0.475, 0.57)]), 8, Vector3.ZERO, Era.wide(1.14))
 	k.tone = Color("6f5a3a")
-	k.lathe(PackedVector2Array([Vector2(0.27, 1.43), Vector2(0.17, 1.56)]), 8, Vector3.ZERO, Era.wide(1.1))
+	Era.turned(k, PackedVector2Array([Vector2(0.27, 1.43), Vector2(0.17, 1.56)]), 8, Vector3.ZERO, Era.wide(1.1))
 	_beads(k)
 	Era.qing_hat(k, 1.12)
 	k.tone = Color("e8684a")   # the knob on top
-	k.lathe(PackedVector2Array([Vector2(0.03, 2.18), Vector2(0.09, 2.27), Vector2(0.02, 2.37)]), 5)
+	Era.turned(k, PackedVector2Array([Vector2(0.03, 2.18), Vector2(0.09, 2.27), Vector2(0.02, 2.37)]), 5)
 	k.part(MeshKit.P_CAPE, Vector3(0, 2.1, 0.1))   # one feather down his back
 	k.tone = Color("2e7a5a")
 	k.loft([_strip(Vector3(0, 2.16, 0.12), 0.04), _strip(Vector3(0, 2.0, 0.56), 0.1), _strip(Vector3(0, 1.66, 0.84), 0.13), _strip(Vector3(0, 1.5, 0.9), 0.03)])
@@ -303,9 +303,9 @@ static func _chieu_tang(k: MeshKit) -> void:
 	# the tall pointed court hat, of the same brocade, with bands of gold
 	Era.head(k)
 	k.tone = cloth
-	k.lathe(PackedVector2Array([Vector2(0.325, 1.84), Vector2(0.25, 2.08), Vector2(0.13, 2.34)]), 8)
+	Era.turned(k, PackedVector2Array([Vector2(0.325, 1.84), Vector2(0.25, 2.08), Vector2(0.13, 2.34)]), 8)
 	k.tone = GOLD
-	k.lathe(PackedVector2Array([Vector2(0.39, 1.77), Vector2(0.4, 1.86), Vector2(0.33, 1.93)]), 8)
-	k.lathe(PackedVector2Array([Vector2(0.29, 2.06), Vector2(0.245, 2.14)]), 8)
-	k.lathe(PackedVector2Array([Vector2(0.17, 2.3), Vector2(0.1, 2.42), Vector2(0.06, 2.55), Vector2(0.005, 2.84)]), 7)
+	Era.turned(k, PackedVector2Array([Vector2(0.39, 1.77), Vector2(0.4, 1.86), Vector2(0.33, 1.93)]), 8)
+	Era.turned(k, PackedVector2Array([Vector2(0.29, 2.06), Vector2(0.245, 2.14)]), 8)
+	Era.turned(k, PackedVector2Array([Vector2(0.17, 2.3), Vector2(0.1, 2.42), Vector2(0.06, 2.55), Vector2(0.005, 2.84)]), 7)
 	Era.sabre(k, 1.35)

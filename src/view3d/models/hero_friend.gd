@@ -4,13 +4,14 @@ extends RefCounted
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Figure := preload("res://src/view3d/figure_kit.gd")
 const Own := preload("res://src/view3d/own_kit.gd")
+const Era := preload("res://src/view3d/era_kit.gd")
 const SIZE := Vector3(1.1, 2.4, 1.5)
 const TRIS := 1100
 const VARIANTS := 13   # 0 Trưng Trắc, 1 Bà Triệu, 2 Triệu Quang Phục, 3 Phùng Hưng, 4 Đinh Bộ Lĩnh, 5 Lê Hoàn, 6 Lý Thường Kiệt,
 # 7 Phạm Ngũ Lão, 8 Trần Hưng Đạo, 9 Hồ Nguyên Trừng, 10 Lê Lợi, 11 Nguyễn Huệ, 12 Nguyễn Tri Phương
 const RED := Color("d83c24")
-const GOLD := Color("f0b83a")
-const INDIGO := Color("2f4f96")
+const GOLD := Color("e2a63a")
+const INDIGO := Color("30508e")
 const GREEN := Color("2f7d52")
 const FAIR := Color("f0b88c")
 
@@ -45,7 +46,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 			var was := k.xf
 			k.xf = was * Transform3D(Basis.from_scale(Vector3(1.14, 1.07, 1.14)), Vector3.ZERO)
 			k.figure(k.xf.origin, 1.1)
-			_person(k, {"coat": Color("c4582e"), "hem": 0.44, "trim": Color("f0c878"), "belt": INDIGO, "held": "none"})
+			_person(k, {"coat": Color("b4543a"), "hem": 0.44, "trim": Color("f0c878"), "belt": INDIGO, "held": "none"})
 			Own.stand(k, "spear")
 			Own.collar(k, Color("f0c878"), 0.01)
 			_hair(k, true)
@@ -84,7 +85,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 			Own.beard(k, INK, 0.12)
 			Own.round_shield(k, Color("c9573a"), GOLD, 0.52)
 		10:  # brown cloth of the hills, green cape, the sword with the golden hilt
-			_person(k, {"coat": Color("b8683a"), "hem": 0.44, "trim": GOLD, "belt": RED, "cape": Color("3f8a50"), "cape_trim": GOLD, "cape_end": 0.34, "blade": 1.45})
+			_person(k, {"coat": Color("a4623e"), "hem": 0.44, "trim": GOLD, "belt": RED, "cape": Color("3f8a50"), "cape_trim": GOLD, "cape_end": 0.34, "blade": 1.45})
 			Own.collar(k, GOLD, 0.01)
 			_hair(k, true)
 			_scarf(k, RED)
@@ -113,7 +114,7 @@ static func _person(k: MeshKit, look: Dictionary) -> void:
 static func _mantle(k: MeshKit, tone: Color, r: float) -> void:
 	Own.torso(k)
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(r, 1.33), Vector2(0.17, 1.55)]), 8, Vector3.ZERO, Own.wide())
+	Era.turned(k, PackedVector2Array([Vector2(r, 1.33), Vector2(0.17, 1.55)]), 8, Vector3.ZERO, Own.wide())
 
 
 static func _hair(k: MeshKit, up: bool) -> void:
@@ -131,7 +132,7 @@ static func _diadem(k: MeshKit) -> void:
 	_scarf(k, RED)
 	Own.head(k)
 	k.tone = GOLD
-	k.lathe(PackedVector2Array([Vector2(0.02, 0.0), Vector2(0.15, 0.14), Vector2(0.01, 0.34)]), 4, Vector3(0, 1.82, -0.32), Basis.from_scale(Vector3(1.0, 1.0, 0.4)))
+	Era.turned(k, PackedVector2Array([Vector2(0.02, 0.0), Vector2(0.15, 0.14), Vector2(0.01, 0.34)]), 4, Vector3(0, 1.82, -0.32), Basis.from_scale(Vector3(1.0, 1.0, 0.4)))
 
 
 ## The bird of the bronze drums, spread on her chest.
@@ -157,7 +158,7 @@ static func _banner(k: MeshKit) -> void:
 		ribs.append(PackedVector3Array([h + Vector3(-0.03, p[2], p[0]), h + Vector3(w, (p[1] + p[2]) * 0.5, p[0]), h + Vector3(-0.03, p[1], p[0]), h + Vector3(-w, (p[1] + p[2]) * 0.5, p[0])]))
 	k.loft(ribs)
 	k.tone = GOLD
-	k.lathe(PackedVector2Array([Vector2(0.03, 1.86), Vector2(0.11, 2.0), Vector2(0.01, 2.3)]), 4, h)
+	Era.turned(k, PackedVector2Array([Vector2(0.03, 1.86), Vector2(0.11, 2.0), Vector2(0.01, 2.3)]), 4, h)
 
 
 ## A black turban wound in many turns, one of them catching the light.
@@ -165,7 +166,7 @@ static func _folds(k: MeshKit) -> void:
 	Own.turban(k, DARK, DARK)
 	k.line = 0.0
 	k.tone = Color("57504c")
-	k.lathe(PackedVector2Array([Vector2(0.365, 1.9), Vector2(0.325, 1.97)]), 8)
+	Era.turned(k, PackedVector2Array([Vector2(0.365, 1.9), Vector2(0.325, 1.97)]), 8)
 	k.line = 1.0
 
 
@@ -182,10 +183,10 @@ static func _long_hair(k: MeshKit) -> void:
 static func _helmet(k: MeshKit, iron: Color, rim: Color) -> void:
 	Own.head(k)
 	k.tone = iron
-	k.lathe(PackedVector2Array([Vector2(0.34, 1.84), Vector2(0.28, 2.05), Vector2(0.08, 2.2)]), 8)
+	Era.turned(k, PackedVector2Array([Vector2(0.34, 1.84), Vector2(0.28, 2.05), Vector2(0.08, 2.2)]), 8)
 	k.box(Vector3(0.54, 0.38, 0.12), Vector3(0, 1.66, 0.27))
 	k.tone = rim
-	k.lathe(PackedVector2Array([Vector2(0.38, 1.78), Vector2(0.32, 1.9)]), 8)
-	k.lathe(PackedVector2Array([Vector2(0.06, 2.17), Vector2(0.01, 2.42)]), 5)
+	Era.turned(k, PackedVector2Array([Vector2(0.38, 1.78), Vector2(0.32, 1.9)]), 8)
+	Era.turned(k, PackedVector2Array([Vector2(0.06, 2.17), Vector2(0.01, 2.42)]), 5)
 	k.tone = RED
 	Figure.ribbon(k, PackedVector3Array([Vector3(0, 2.3, 0.02), Vector3(0, 2.28, 0.4), Vector3(0, 1.95, 0.7)]), 0.1, 0.28)

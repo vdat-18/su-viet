@@ -70,13 +70,11 @@ static func jacket(k: MeshKit, tone: Color, edge: Color, sash: Color, hem := 0.6
 
 
 ## The crossed edge of a jacket, seen from ahead.
-static func collar(k: MeshKit, edge: Color, out := 0.0) -> void:
+static func collar(k: MeshKit, edge: Color, out := 0.0, w := 0.1) -> void:
 	torso(k)
-	k.line = 0.0
 	k.tone = edge
-	strip(k, [Vector2(-0.2, 1.47), Vector2(-0.07, 1.28), Vector2(0.17, 0.97)], 0.12, out + 0.015)
-	strip(k, [Vector2(0.2, 1.47), Vector2(0.06, 1.25)], 0.12, out + 0.015)
-	k.line = 1.0
+	Era.stripe(k, [Vector2(0.17, 1.47), Vector2(0.09, 1.32), Vector2(-0.02, 1.18)], w, 1.0, out + 0.016)
+	Era.stripe(k, [Vector2(-0.17, 1.47), Vector2(-0.08, 1.3), Vector2(0.08, 1.12), Vector2(0.22, 0.98)], w, 1.0, out + 0.024)
 
 
 ## A flat strip lying on a chest of the usual profile, along `path` (x, height); behind = on his back.

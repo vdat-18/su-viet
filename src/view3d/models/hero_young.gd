@@ -10,7 +10,7 @@ const SIZE := Vector3(1.2, 2.5, 1.7)
 const TRIS := 1300
 const VARIANTS := 3   # 0 bow (cung), 1 spear (giáo), 2 oar (chèo): the same order as hero.gd
 const RED := Color("d83c24")
-const GOLD := Color("f2bd3e")
+const GOLD := Color("e8ae3e")
 const GREEN := Color("2f8a5a")
 const SKIN := Color("eeb488")
 const INDIGO := Color("34539a")
@@ -21,7 +21,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 	Figure.person(k, {"coat": RED, "hem": 0.58, "trim": GOLD, "belt": GOLD, "legs": Color("f6e8c4"), "shoes": INDIGO,
 		"skin": SKIN, "big": 1.2, "face": true, "mild": true, "sleeve": RED, "cuff": SKIN, "hat_kind": "none", "cape": GREEN, "cape_end": 0.36, "cape_trim": GOLD,
 		"held": ["bow", "spear", "oar"][variant]})
-	Own.collar(k, GOLD, 0.03)
+	Own.collar(k, GOLD, 0.012, 0.075)
 	k.soft = 0.6
 	k.tone = GOLD   # the sash is knotted in front, two ends hang
 	k.box(Vector3(0.18, 0.15, 0.1), Vector3(0, 0.9, -0.3))

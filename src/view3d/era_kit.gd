@@ -142,6 +142,7 @@ static func lord(k: MeshKit, look: Dictionary) -> void:
 		lapel(k, look["lapel"], -1.0 if look.get("left", false) else 1.0, g)
 	if look.get("cape") is Color:
 		Figure.cape(k, look["cape"], float(look.get("cape_end", 0.24)), 0.2)
+		Figure.cape_border(k, look.get("cape_trim", look.get("trim", GOLD)), float(look.get("cape_end", 0.24)), 0.2)
 		k.tone = look["cape"]
 		if look.get("knot") is Color:
 			k.tone = look["knot"]
@@ -158,20 +159,10 @@ static func lord(k: MeshKit, look: Dictionary) -> void:
 	# face
 	head(k)
 	k.tone = skin
-	turned(k, PackedVector2Array([Vector2(0.15, 1.42), Vector2(0.285, 1.57), Vector2(0.3, 1.86)]), 8)
-	_brows(k, 0.005 if look.get("calm", false) else 0.045)
+	Figure.skull(k, skin)
+	Figure.face(k, skin, look.get("calm", false))
 	if look.get("beard") is Color or look.get("moustache", false):
 		beard(k, look.get("beard"), look.get("moustache", false))
-
-
-## Eyes and brows in one stroke each; `slope` 0 = calm, more = stern.
-static func _brows(k: MeshKit, slope: float) -> void:
-	var was := k.line
-	k.line = 0.0
-	k.tone = INK
-	for s: float in [-1.0, 1.0]:
-		k.beam(Vector3(0.05 * s, 1.72 - slope, -0.28), Vector3(0.17 * s, 1.72 + slope * 0.3, -0.26), 0.055, 0.05, Vector3.BACK)
-	k.line = was
 
 
 ## A moustache, and a pointed beard unless `tone` is null.
@@ -179,10 +170,11 @@ static func beard(k: MeshKit, tone: Variant, only_lip := false) -> void:
 	var was := k.line
 	k.line = 0.0
 	k.tone = tone if tone is Color else INK
-	k.box(Vector3(0.27, 0.055, 0.06), Vector3(0, 1.6, -0.28))
+	for s: float in [-1.0, 1.0]:
+		Figure.mark(k, Vector3(0.085 * s, 1.575, -0.31), 0.19, 0.07, 0.25 * s, 0.25 * -s, 4)
 	if not only_lip:
 		k.line = was * 0.5
-		turned(k, PackedVector2Array([Vector2(0.015, 1.24), Vector2(0.11, 1.45), Vector2(0.07, 1.56)]), 4, Vector3(0, 0, -0.29))
+		turned(k, PackedVector2Array([Vector2(0.015, 1.24), Vector2(0.095, 1.43), Vector2(0.07, 1.54)]), 4, Vector3(0, 0, -0.29))
 	k.line = was
 
 
