@@ -143,7 +143,7 @@ void fragment() {
 		// waves as the block cutters draw them: rows of low domes that meet in points, pale on the back, dark under the lip.
 		// They come in sets with quiet water between them; `swell` makes them high and wide (the sea) or long and flat (a river)
 		vec4 sets = texture(brush, p * vec2(0.0110, 0.022) + vec2(clock * 0.0015, -clock * 0.0045));
-		float set_ = smoothstep(0.47, 0.64, sets.r + 0.10 * (near.a - 0.5)) * s2;
+		float set_ = smoothstep(0.485, 0.66, sets.r + 0.10 * (near.a - 0.5)) * s2;
 		float dome = abs(sin(p.x * mix(0.21, 0.36, swell) + p.y * 0.16 + 2.6 * sets.a));
 		float gap = mix(3.1, 5.2, swell);
 		float ph = (p.y + mix(0.55, 1.9, swell) * sqrt(dome) + 3.0 * (sets.r - 0.5)) / gap - clock * mix(0.05, 0.11, swell);
