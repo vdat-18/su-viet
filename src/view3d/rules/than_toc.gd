@@ -11,7 +11,7 @@ const QING := Color("3f6ea8")
 const GOLD := Color("f0b62f")
 const SHIELD := "plank_shield/0"
 const FIRES := [[-1, 130, 40], [0, -70, 70], [0, 84, 46], [1, -84, 64], [1, 74, 66], [2, -92, 70], [2, 96, 62]]   # fort (-1 = our camp), pixels
-const LIGHT := ["#7c97e0", "#a8acd8", "#f0b79c", "#ffe6bc"]   # night of 30 Tết, before dawn, first light, morning
+const LIGHT := ["#9a92d2", "#c4a0c6", "#f4b795", "#ffe6bc"]   # night of 30 Tết (plum, no moon), before dawn, first light, morning
 
 var _run_up := 0.0          # how far the shields have gone, battle pixels
 
@@ -41,6 +41,8 @@ func step(v, run, delta: float, calm: bool) -> void:
 	if v.land_ != null:
 		var n: int = 3 if r.taken[2] or run.boss_dead else clampi(r.leg, 0, 2)
 		v.land_.want_day = v.land_.light_of(LIGHT[n])
+		if n < 2:   # the army marches with torches: a warm island on the cold road
+			v.lamp(run.player.position, 15.0, (0.62 if n == 0 else 0.4) + (0.0 if calm else 0.03 * sin(r._t * 7.0)))
 		for i in FIRES.size():      # watch fires: the garrisons feast and keep poor watch; they burn low by daylight
 			var f: Array = FIRES[i]
 			var at: Vector2 = (r.POSTS[f[0]]["p"] if f[0] >= 0 else r.START) + Vector2(f[1], f[2])
@@ -76,8 +78,8 @@ func marks(c: Node2D, run) -> void:
 	if r.arrived:
 		return
 	var t: float = 0.5 if Kit.Access.reduce_motion() else 0.5 + 0.5 * sin(float(r._t) * 4.0)
-	DrawKit.circle_line(c, at, r.ARRIVE_R, Color(UI.INK, 0.35), 10.0, 90)
-	DrawKit.circle_line(c, at, r.ARRIVE_R, Color(UI.GOLD, 0.5 + 0.4 * t), 6.0, 90)
+	DrawKit.circle_line(c, at, r.ARRIVE_R, Color(UI.INK, 0.16), 7.0, 90)   # a place to reach, not an alarm: thin and pale
+	DrawKit.circle_line(c, at, r.ARRIVE_R, Color(Color("ffe9b0"), 0.40 + 0.30 * t), 3.0, 90)
 
 
 func key(run) -> int:
