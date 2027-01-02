@@ -8,7 +8,7 @@ const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Nature := preload("res://src/view3d/nature_kit.gd")
 const SIZE := Vector3(96, 21, 26)
 const SIZES := [Vector3(96, 21, 26), Vector3(44, 9, 16), Vector3(96, 21, 26), Vector3(44, 9, 16)]
-const TRIS := 900
+const TRIS := 1000
 const VARIANTS := 4
 const WOOD := [Color("2f5a37"), Color("3c6a3c"), Color("4a7740")]
 const ROCK := Color("b9ab8c")
@@ -43,7 +43,7 @@ static func build(k: MeshKit, look := 0) -> void:
 	var from := k._v.size()
 	k.tone = WOOD[1]
 	k.loft(body)
-	# spurs that come down towards the water, in two greens: the folds of the mountain
+	# round spurs that come down towards the water, in three greens: the folds of the mountain
 	for i in crest.size() - 2:
 		var a: Array = crest[i + 1]
 		var x: float = a[0] * long
@@ -51,9 +51,7 @@ static func build(k: MeshKit, look := 0) -> void:
 			k.tone = WOOD[(i + (1 if s > 0.0 else 0)) % 3]
 			var h: float = a[1]
 			var w := 2.6 + h * 0.16
-			k.loft([PackedVector3Array([Vector3(x - w * 0.25, h * 0.9, 0.5 * s), Vector3(x + w * 0.25, h * 0.9, 0.5 * s), Vector3(x, h * 0.95, 1.1 * s)]),
-				PackedVector3Array([Vector3(x - w * 0.9, h * 0.35, a[2] * 0.55 * s), Vector3(x + w * 0.9, h * 0.35, a[2] * 0.55 * s), Vector3(x + 1.2, h * 0.55, a[2] * 0.72 * s)]),
-				PackedVector3Array([Vector3(x - w, 0.3, a[2] * 0.9 * s), Vector3(x + w, 0.3, a[2] * 0.9 * s), Vector3(x + 1.6, 0.6, (a[2] + 0.9) * s)])])
+			Nature.puff(k, Vector3(x + 0.8 * s, -0.2, a[2] * 0.52 * s), minf(w * 1.25, a[2] * 0.62), h * 0.74 + 0.8, k.tone, i * 1.3 + s, 7)
 	var top: float = 20.0 if variant == 0 else 8.6
 	Nature.wash(k, from, 0.0, top * 0.9, Color(0.72, 0.82, 0.96), Color(1.28, 1.20, 0.92))
 	k.made = MeshKit.M_PLAIN

@@ -399,8 +399,8 @@ void fragment() {
 		} else if (made == 2) {            // stone: each plane one wash, a few cuts of the knife in the shaded ones, moss wherever rain can lie
 			vec4 wash = texture(brush, vec2(v_at.x + 0.7 * v_at.z, v_at.y + 0.35 * v_at.z) * vec2(0.07, 0.10));
 			float dry = wash.g - 0.5;
-			c *= (1.0 + 0.16 * dry) * mix(vec3(0.93, 0.97, 1.06), vec3(1.07, 1.01, 0.90), smoothstep(0.35, 0.65, wash.r));
-			d += 0.16 * dry + 0.14;   // pale stone: a plane that only half sees the sun is not dark
+			c *= (1.0 + 0.16 * dry) * mix(vec3(1.00, 1.00, 1.02), vec3(1.14, 1.05, 0.90), smoothstep(0.35, 0.65, wash.r));
+			d += 0.16 * dry + 0.18;   // pale stone: a plane that only half sees the sun is not dark
 			float cut = abs(fract(v_at.y * 0.62 + 1.1 * wash.r + 0.16 * v_at.x) - 0.5);
 			c = mix(c, c * vec3(0.66, 0.66, 0.74), step(n.y, 0.80) * step(cut, 0.05) * smoothstep(0.50, 0.55, wash.a) * step(d, 0.5));
 			float wool = smoothstep(0.0, 0.07, n.y * 0.85 + (wash.a - 0.5) * 1.0 + (wash.r - 0.5) * 0.7 + dry * 0.3 - 0.60);

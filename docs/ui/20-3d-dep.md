@@ -68,6 +68,9 @@ Người phải khác đất ít nhất một bậc. Nét mực giữ cho ngư�
 - Nhà, tường, cầu: `made` vẽ **theo mặt phẳng của từng mặt**, tính bằng mét của mô hình, nên không cần thêm tam giác: `M_STRAW` rạ từng lớp, `M_TILE` ngói vảy, `M_BRICK` gạch, `M_CLAY` đất nện, vách đất, đá đẽo, `M_WOOD` ván đứng (sàn thì ván chạy dọc z), `M_WEAVE` phên tre. Chỉ dùng cho `P_BODY`. Mảnh dán (`Kit.quad`) nhớ chất liệu đang đặt.
 - Mái dựng bằng `build_kit.gd`: `thatch_hip` (mái rạ bốn phía, nhà đồng bằng), `thatch` (hai đầu hồi), `saddle` và `birds` (mái cong trống đồng), `tiles` (ngói hai mái), `hip` với `hip_ribs` (đình, lầu cổng, đầu đao cong), `haystack` (cây rơm). Dưới mái luôn có `under_eaves`: bóng của mái hắt lên vách.
 - Xem nhiều nhà cạnh nhau, góc nhìn như trong trận: `--scene=model_room,--model=row:hut/0.hut/3~gate/2`, phím phải sang trang sau dấu `~`.
+- Đồ nghề ở cuối `nature_kit.gd`, không tự nặn lại: `puff` một đám lá (chân lạnh, đầu ấm), `plume` cành tre, `feather` tàu cau dừa, `fan` lá cọ, `paddle` lá chuối, `bent` lá lau cỏ, `lau` bông lau, `crag` đá đẽo mảng có bậc và rêu, `sheet` lá mỏng hai mặt, `wash` loang màu theo độ cao (không tốn tam giác).
+- Lá **không** có nét mực: nét là bản sao thứ hai của cả hình, lại lộ ra thành viền đen ở mép lá. Nhờ vậy cây mới nhiều chi tiết hơn mà máy vẽ ít tam giác hơn.
+- Rêu chỉ mọc ở mặt ngửa lên (toon.gdshader tự làm), nên đá cần có bậc và đầu cắt xiên.
 - Cây cối Việt: tre (ngọn rủ), chuối, cau, cọ, đa, gạo, dừa nước, lau, sen. Không thông nhọn kiểu Âu (thông Yên Tử và vùng cao thì được).
 - Ba tầng sâu: lá ở góc gần (tự có trên máy tính, tự lùi khi có người, không có trên điện thoại và trong sương), chỗ đánh, rừng hoặc núi nhạt dần phía bắc. Trận nào phía bắc trống thì thêm `border.north` hoặc một, hai vật xa có `haze` 0.35–0.6.
 - Vật cao để ngoài vùng đi được.
