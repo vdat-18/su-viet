@@ -13,6 +13,8 @@ extends Node
 ##   marks      every kind of warning at once
 ##   warp:60    that many seconds of the battle at five times the speed, the hero cannot die; then as usual (with --bot)
 ##   spot:83:60 the hero held at 83 % of the width and 60 % of the height of the map; the battle goes on
+##   pose:42:50 the hero at that spot, seven enemies in a fixed ring round him who stand still: the same picture every time,
+##              to compare two looks of the same battle (one draws back to strike, two are wounded)
 ##   plain      nothing but the battle, and no card about lighter effects over the picture
 ##   boss:5     the same until five seconds after the commander has come; he cannot be beaten for half a minute
 ##              (boss:5:83:60 holds the hero at that spot from then on, as "spot" does)
@@ -91,6 +93,23 @@ func _process(delta: float) -> void:
 			run.stakes_left = 3
 			run.tide = 0.75 if _what == "land" else 0.45
 			run.player.position = Vector2(absi(_n) * 12.8, 150.0 if _n > 0 else 560.0)
+		"pose":
+			run.phase_t = 0.0
+			if run.tide_mode:
+				run.tide = 0.8
+			run.player.position = _here()
+			run.player.heading = 0.0
+			for k in run.enemies.size():
+				var e: Unit = run.enemies[k]
+				e.position = _here() + RING[k % RING.size()]
+				e.recover_t = 0.0
+				e.wind_t = 0.0
+				e.shoot_cd = 9.0
+				e.slam_cd = 9.0
+				e.hurt_cd = 9.0
+				e.speed = 0.0
+				e.heading = (_here() - e.position).angle()
+				e.hp = e.max_hp * (0.55 if k % 3 == 1 else 1.0)
 		"spot":
 			run.player.position = Vector2(run.WW * _n, run.WH * int(str(run.args["stage"]).get_slice(":", 2))) * 0.01
 		"vista":
@@ -118,6 +137,13 @@ func _process(delta: float) -> void:
 				e.lunge_len = 220.0
 
 
+const RING := [Vector2(150, -60), Vector2(190, 50), Vector2(260, -130), Vector2(300, -10), Vector2(250, 120), Vector2(-60, -170), Vector2(400, -90)]
+
+
+func _here() -> Vector2:
+	return Vector2(run.WW * _n, run.WH * int(str(run.args["stage"]).get_slice(":", 2))) * 0.01
+
+
 func _exit_tree() -> void:
 	Engine.time_scale = 1.0
 
@@ -140,6 +166,12 @@ func _begin() -> void:
 		run.phase = phase_was
 		if _what != "ebb" and phase_was != "prep":
 			run._set_phase("prep")
+	if _what == "pose":
+		run.player.position = _here()
+		for u: Unit in run.army.allies if run.army != null else []:
+			u.position = _here() + (u.position - run.player.position).limit_length(90.0)
+		for k in RING.size():
+			_put(["light", "archer", "light", "heavy", "light", "archer", "light"][k])
 	if _what == "crowd":
 		run._set_phase("high")
 	elif _what == "ebb":
