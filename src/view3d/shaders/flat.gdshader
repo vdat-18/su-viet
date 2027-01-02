@@ -241,7 +241,7 @@ void fragment() {
 		vec4 c = textureLod(canvas, UV, 0.0);
 		tone = pow(clamp(c.rgb / max(c.a, 0.004), 0.0, 1.0), vec3(1.6));
 		a = c.a * mix(0.62, 1.1, smoothstep(0.45, 0.8, c.a));   // a fill lets the water through, an edge is printed solid
-		float fill = smoothstep(0.17, 0.21, c.a) * (1.0 - smoothstep(0.52, 0.60, c.a));   // the red of a warning is cut like the others
+		float fill = smoothstep(0.17, 0.21, c.a) * (1.0 - smoothstep(0.52, 0.60, c.a)) * step(max(c.g, c.b), c.r);   // the red of a warning is cut like the others, a shoal is not
 		a *= mix(1.0, mix(0.8, 1.45, gouged(v_at, g)), fill);
 	} else if (v_what.x > 2.5) {  // a scalloped collar, open and torn on the side the water runs to (+1)
 		float turn = atan(p.y + 0.35, p.x);
