@@ -15,8 +15,8 @@
  },
  "as": {"light": "cloud", "archer": "cloud", "heavy": "cloud", "boss": "cloud"},
  "end": "calm",
- "ground": {"grass": "#98b052", "grass2": "#7f9c46", "earth": "#c65f33", "road": "#dd8f5e", "day": "#cfd2cc", "mist": "#dfe2d2"},
- "water": {"tone": "#4f9aa0", "deep": "#3a7a84"},
+ "ground": {"grass": "#b6ca62", "grass2": "#659a54", "earth": "#c96a42", "road": "#eba878", "day": "#eceee2", "mist": "#d8e8e4"},
+ "water": {"tone": "#3fa0a6", "deep": "#236f80", "shallow": "#9ccdb4"},
  "features": {"hut": "hut/0", "palisade": "wall/6"},
  "patches": [
   {"kind": "trodden", "at": [0.55, 0.15], "r": [17, 12]},
@@ -44,7 +44,26 @@
   {"m": "tree/1", "at": [0.245, -0.045]},
   {"m": "hut/0", "at": [0.055, -0.035], "turn": 6},
   {"m": "hut/0", "at": [0.36, -0.034], "turn": -6},
-  {"m": "hut/0", "at": [0.74, -0.034], "turn": 5, "extra": true}
+  {"m": "hut/0", "at": [0.74, -0.034], "turn": 5, "extra": true},
+  {"m": "old_set/14", "at": [0.135, -0.045], "s": 1.0},
+  {"m": "old_set/14", "at": [0.275, -0.05], "s": 1.15},
+  {"m": "old_set/14", "at": [0.155, 1.03], "s": 0.9},
+  {"m": "tree/2", "at": [0.24, 1.05], "s": 1.0},
+  {"m": "field/2", "at": [0.47, 0.33], "thin": false},
+  {"m": "field/2", "at": [0.47, 0.388], "thin": false},
+  {"m": "field/2", "at": [0.516, 0.33], "thin": false},
+  {"m": "field/2", "at": [0.516, 0.388], "thin": false},
+  {"m": "field/2", "at": [0.43, 0.565], "thin": false},
+  {"m": "field/2", "at": [0.43, 0.623], "thin": false},
+  {"m": "field/3", "at": [0.476, 0.565], "thin": false},
+  {"m": "field/3", "at": [0.476, 0.623], "thin": false},
+  {"m": "field/2", "at": [0.522, 0.565], "thin": false},
+  {"m": "field/2", "at": [0.522, 0.623], "thin": false},
+  {"m": "old_set/6", "at": [0.192, 0.25], "s": 0.8, "turn": 0, "thin": false},
+  {"m": "old_set/6", "at": [0.208, 0.56], "s": 0.8, "turn": 90, "thin": false},
+  {"m": "old_set/6", "at": [0.194, 0.86], "s": 0.8, "turn": 200, "thin": false}
  ],
- "shot": {"enemy": "projectile/3"}
+ "shot": {"enemy": "projectile/3"},
+ "light": {"from": 272, "high": 40, "sun": "#fff2cc", "shade": "#7596c8", "clouds": 0.5},
+ "border": {"north": ["tree/1", "tree_light/0", "tree_light/1", "tree/4"], "south": ["reeds/1", "tree/4", "reeds/0"]}
 }

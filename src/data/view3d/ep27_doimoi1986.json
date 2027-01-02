@@ -15,9 +15,9 @@
  },
  "as": {"light": "cloud", "archer": "cloud", "heavy": "cloud", "boss": "cloud"},
  "end": "calm",
- "ground": {"grass": "#6f9048", "grass2": "#557c40", "earth": "#97805a", "day": "#e4eaec", "mist": "#a9bcc4"},
- "border": {"north": ["tree/6", "tree/1", "tree/6"], "south": ["reeds/1"], "every": 60},
- "water": {"tone": "#a89870", "deep": "#648a80", "sea": "none"},
+ "ground": {"grass": "#6f9a5a", "grass2": "#3f7358", "earth": "#a08a60", "day": "#c3d4da", "mist": "#86a6ae"},
+ "border": {"north": ["tree/6", "palm_light/0", "tree/4", "tree/6", "palm_light/0"], "south": ["reeds/1", "tree/6"], "every": 60},
+ "water": {"tone": "#6f9a92", "deep": "#2f6068", "shallow": "#a59a70", "sea": "none", "swell": 0.45},
  "props": [
   {"m": "tree/6", "at": [0.05, -0.03]},
   {"m": "hut/6", "at": [0.14, -0.045], "turn": 8},
@@ -30,5 +30,6 @@
   {"m": "hut/6", "at": [0.82, -0.05], "turn": -8, "extra": true}
  ],
  "fx": {"rain": 0.5, "wind": 0.5},
- "shot": {"enemy": "projectile/7"}
+ "shot": {"enemy": "projectile/7"},
+ "light": {"from": 280, "high": 40, "sun": "#eef4e6", "shade": "#587a96", "clouds": 0.9}
 }

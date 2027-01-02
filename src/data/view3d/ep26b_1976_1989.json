@@ -14,9 +14,9 @@
  },
  "as": {"light": "cloud", "archer": "cloud", "heavy": "cloud", "boss": "cloud"},
  "end": "calm",
- "ground": {"grass": "#a9b34a", "grass2": "#8fa23e", "earth": "#b98d50", "road": "#d8b270", "day": "#fff2c8", "mist": "#f3e3ae"},
+ "ground": {"grass": "#c9c453", "grass2": "#8aa84c", "earth": "#c99650", "road": "#f2cf88", "day": "#fff0c8", "mist": "#fbdd9c"},
  "water": {"tone": "#7fae9c", "deep": "#5c9086"},
- "features": {"hut": "hut/0", "palisade": "wall/6"},
+ "features": {"hut": "hut/0", "palisade": "wall/6", "rock": "rock/3"},
  "props": [
   {"m": "hall/0", "at": [0.5, -0.13]},
   {"m": "harvest/0", "at": [0.1, -0.045]},
@@ -28,7 +28,26 @@
   {"m": "tree/0", "at": [0.58, -0.05], "s": 1.1},
   {"m": "hut/0", "at": [0.68, -0.085], "turn": -12, "extra": true},
   {"m": "harvest/0", "at": [0.76, -0.05]},
-  {"m": "beast/2", "at": [0.83, -0.04], "turn": -80, "s": 1.5}
+  {"m": "beast/2", "at": [0.83, -0.04], "turn": -80, "s": 1.5},
+  {"m": "field/3", "at": [0.28, 0.3], "thin": false},
+  {"m": "field/3", "at": [0.28, 0.358], "thin": false},
+  {"m": "field/3", "at": [0.28, 0.416], "thin": false},
+  {"m": "field/3", "at": [0.326, 0.3], "thin": false},
+  {"m": "field/3", "at": [0.326, 0.358], "thin": false},
+  {"m": "field/3", "at": [0.326, 0.416], "thin": false},
+  {"m": "field/3", "at": [0.28, 0.625], "thin": false},
+  {"m": "field/3", "at": [0.28, 0.683], "thin": false},
+  {"m": "field/3", "at": [0.69, 0.345], "thin": false},
+  {"m": "field/3", "at": [0.69, 0.40299999999999997], "thin": false},
+  {"m": "field/3", "at": [0.736, 0.345], "thin": false},
+  {"m": "field/3", "at": [0.736, 0.40299999999999997], "thin": false},
+  {"m": "field/3", "at": [0.7819999999999999, 0.345], "thin": false},
+  {"m": "field/3", "at": [0.7819999999999999, 0.40299999999999997], "thin": false},
+  {"m": "field/3", "at": [0.3, 1.075], "thin": false},
+  {"m": "field/3", "at": [0.346, 1.075], "thin": false},
+  {"m": "field/3", "at": [0.392, 1.075], "thin": false}
  ],
- "shot": {"enemy": "projectile/8"}
+ "shot": {"enemy": "projectile/8"},
+ "light": {"from": 264, "high": 35, "sun": "#ffe4a6", "shade": "#8c88c2", "clouds": 0.45},
+ "border": {"north": ["tree/1", "tree_light/1", "tree/4", "tree/0"], "south": ["reeds/1", "tree/4", "reeds/1"]}
 }

@@ -5,7 +5,7 @@ extends RefCounted
 
 const Coords := preload("res://src/view3d/coords.gd")
 const PERSON := 2.3
-const SKY := [Color("e4eaec"), Color("d3dce2"), Color("bccad4"), Color("8c9fb4")]
+const SKY := [Color("c3d4da"), Color("b2c5d0"), Color("a0b4c6"), Color("7f93b4")]   # the lamps of the market count for more with every wave
 const CLEAR := Color("fff6df")
 
 var _t := 0.0
@@ -14,7 +14,7 @@ var _seen_boss := false
 
 
 func cast(_run) -> Array:
-	return ["sampan/2", "sampan/1", "goods/0", "goods/1", "people_new/7", "people_new/1", "people_new/0"]
+	return ["sampan/2", "sampan/1", "goods/0", "goods/1", "lamp/0", "people_new/7", "people_new/1", "people_new/0"]
 
 
 func step(v, run, delta: float, calm: bool) -> void:
@@ -36,6 +36,13 @@ func step(v, run, delta: float, calm: bool) -> void:
 		v.put(q[0], m + q[1], q[2] + rock, 1.25, Color.WHITE, Color(0, 0, 0, 0.3), rock)
 		if q[0] == "sampan/1":
 			v.put("goods/%d" % q[3], m + q[1], q[2] + 0.4, 0.75, Color.WHITE, Color(0, 0, 0, 0), 0.45 + rock)
+	# two lanterns at the corners of the deck, the warm heart of a cold picture; two houses on the bank answer
+	for s: float in [-1.0, 1.0]:
+		var at := m + Vector2(68.0 * s, 50.0)
+		v.put("lamp/0", at, PI, 1.0, Color.WHITE, Color(0, 0, 0, 0.3 + 0.2 * s), 1.6 - _y)
+		v.lamp(at, 15.0, 0.75 + (0.0 if calm else 0.04 * sin(_t * 9.0 + s)))
+	for x: float in [0.24, 0.58]:
+		v.lamp(Vector2(run.WW * x, 4.0), 13.0, 0.6)
 	# on the deck, 1.6 m over the water the model was built for
 	for k in 3:
 		var w := fposmod(_t * 0.085 + k * 0.34, 1.0)
