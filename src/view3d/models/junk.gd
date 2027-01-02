@@ -8,7 +8,7 @@ const Ship := preload("res://src/view3d/ship_kit.gd")
 const Nature := preload("res://src/view3d/nature_kit.gd")
 const SIZE := Vector3(5.2, 12.0, 16.4)
 const SIZES := [Vector3(5.2, 12.0, 16.4), Vector3(7.0, 15.5, 22.2)]
-const TRIS := 2400    # with its crew
+const TRIS := 2700    # with its crew
 const VARIANTS := 2   # 0 = war junk, 1 = the commander's
 const BOSS_AT := Vector3(0.0, 5.55, 6.9)
 const ST := [[-8.0, 1.15, 3.5, 0.55, 1.9], [-6.3, 1.95, 2.7, 0.95, 0.0], [-3.2, 2.4, 2.0, 1.3, -0.9], [0.0, 2.55, 1.75, 1.45, -1.05],
