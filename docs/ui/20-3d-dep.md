@@ -63,6 +63,9 @@ Người phải khác đất ít nhất một bậc. Nét mực giữ cho ngư�
 ## Cây, đá, nhà
 - Dáng trước, chi tiết sau. Cây là vài tán **tròn** to nhỏ khác nhau, không phải một cục.
 - Chất liệu: `M_LEAF` với `soft = 1` cho lá và hoa; `M_STONE` với `soft = 0.6` cho đá; `M_STRAW` cho rạ; `M_BLADE` cho cỏ, mạ. Dùng xong trả về `M_PLAIN` và `soft = 0`.
+- Nhà, tường, cầu: `made` vẽ **theo mặt phẳng của từng mặt**, tính bằng mét của mô hình, nên không cần thêm tam giác: `M_STRAW` rạ từng lớp, `M_TILE` ngói vảy, `M_BRICK` gạch, `M_CLAY` đất nện, vách đất, đá đẽo, `M_WOOD` ván đứng (sàn thì ván chạy dọc z), `M_WEAVE` phên tre. Chỉ dùng cho `P_BODY`. Mảnh dán (`Kit.quad`) nhớ chất liệu đang đặt.
+- Mái dựng bằng `build_kit.gd`: `thatch_hip` (mái rạ bốn phía, nhà đồng bằng), `thatch` (hai đầu hồi), `saddle` và `birds` (mái cong trống đồng), `tiles` (ngói hai mái), `hip` với `hip_ribs` (đình, lầu cổng, đầu đao cong), `haystack` (cây rơm). Dưới mái luôn có `under_eaves`: bóng của mái hắt lên vách.
+- Xem nhiều nhà cạnh nhau, góc nhìn như trong trận: `--scene=model_room,--model=row:hut/0.hut/3~gate/2`, phím phải sang trang sau dấu `~`.
 - Cây cối Việt: tre (ngọn rủ), chuối, cau, cọ, đa, gạo, dừa nước, lau, sen. Không thông nhọn kiểu Âu (thông Yên Tử và vùng cao thì được).
 - Ba tầng sâu: lá ở góc gần (tự có trên máy tính, tự lùi khi có người, không có trên điện thoại và trong sương), chỗ đánh, rừng hoặc núi nhạt dần phía bắc. Trận nào phía bắc trống thì thêm `border.north` hoặc một, hai vật xa có `haze` 0.35–0.6.
 - Vật cao để ngoài vùng đi được.

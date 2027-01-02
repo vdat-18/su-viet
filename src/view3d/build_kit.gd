@@ -309,7 +309,7 @@ func _straw(wide: float, deep: float, low: float, high: float, ridge: float, hip
 	k.soft = was[1]
 
 
-## A stack of rice straw round its pole, `r` at its widest: a mushroom, eaten away below, the newest straw on top. 160 triangles.
+## A stack of rice straw round its pole, `r` at its widest: a mushroom, eaten away below, the newest straw on top. 210 triangles.
 func haystack(r: float, h: float, tone := STRAW, dark := STRAW_DARK) -> void:
 	var was := [k.made, k.soft]
 	k.tone = WOOD
@@ -328,11 +328,6 @@ func haystack(r: float, h: float, tone := STRAW, dark := STRAW_DARK) -> void:
 			ring.append(Vector3(cos(a) * r * q[0] * (1.0 - torn * 0.5), h * (float(q[1]) - torn * float(q[2])), sin(a) * r * q[0] * (1.0 - torn * 0.5)))
 		ribs.append(ring)
 	k.loft(ribs)
-	k.made = MeshKit.M_PLAIN   # a rope of straw round its shoulder
-	k.tone = dark.darkened(0.2)
-	k.line = 0.5
-	k.lathe(PackedVector2Array([Vector2(r * 0.64, h * 0.795), Vector2(r * 0.66, h * 0.83)]), 10)
-	k.line = 1.0
 	k.made = was[0]
 	k.soft = was[1]
 
