@@ -7,8 +7,9 @@ extends RefCounted
 const Kit := preload("res://src/view3d/rules_kit.gd")
 const Coords := preload("res://src/view3d/coords.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
-const SAND := Color(1.22, 1.10, 0.88)   # wet sand stays warm under a grey sky
-const FLAG := Color("ffd24d")
+const SAND := Color(1.20, 1.14, 1.02)   # wet sand stays warm under a grey sky
+const FLAG := Color(1.55, 1.18, 0.34)     # gold also where the cloth turns from the sky
+const CAMPS: Array[float] = [880.0, 1240.0]   # fires on the north and the south bank: x, battle pixels
 const AIM := 3.0
 const SHOOT := 4.0
 const ROW := 2.0
@@ -56,6 +57,10 @@ func step(v, run, delta: float, calm: bool) -> void:
 		if is_instance_valid(a) and a.position.distance_to(r.pts[0]) < r.CAP_R + 30.0:
 			ours += 1
 	_aside = move_toward(_aside, 1.0 if ours >= FULL else 0.0, delta * 0.5)
+	for x: float in CAMPS:      # the watch warms its hands: the one warm spot of a cold grey day
+		var up: bool = x < 1000.0
+		var p := Vector2(x, v.land_.north(x) - 36.0 if up else v.land_.south(x) + 30.0)
+		v.flame(p, 0.8, v.land_.height(p) - v.level)
 	var since: float = r.TICK - r._tick      # seconds since the last blow
 	for i in 2:
 		var p: Vector2 = r.pts[i]

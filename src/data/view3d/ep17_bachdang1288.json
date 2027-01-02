@@ -16,9 +16,9 @@
  "rule": "bach_dang_1288",
  "view": {"north": 5},
  "light": {"from": 250, "high": 48, "sun": "#fff3cc", "shade": "#7c9ecb", "clouds": 0.55},
- "ground": {"grass": "#a8c65a", "grass2": "#74aa54", "earth": "#b0875c", "day": "#fffbec", "mist": "#dff0e0"},
+ "ground": {"grass": "#a8c65a", "grass2": "#74aa54", "earth": "#a98c5e", "day": "#fffbec", "mist": "#dff0e0", "mud": "#8d7f5e"},
  "water": {"tone": "#549f8c", "deep": "#276e6e", "shallow": "#a8c08a", "sea": "west"},
- "border": {"north": ["tree/0", "tree/2", "mangrove/0", "mangrove/2"], "south": ["mangrove/1", "mangrove/2"], "every": 50},
+ "border": {"north": ["tree/0", "tree/2", "mangrove/0", "mangrove/2"], "south": ["mangrove/1", "reeds/0", "reeds/0"], "every": 50},
  "props": [
   {"m": "hill/0", "at": [-0.1, -0.1], "s": 1.0, "turn": 200, "haze": 0.18},
   {"m": "hill/1", "at": [0.04, -0.24], "s": 0.95, "turn": 20, "haze": 0.2},
