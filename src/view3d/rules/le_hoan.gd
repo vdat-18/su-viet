@@ -7,6 +7,8 @@ extends RefCounted
 const Kit := preload("res://src/view3d/rules_kit.gd")
 const Coords := preload("res://src/view3d/coords.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const SAND := Color(1.22, 1.10, 0.88)   # wet sand stays warm under a grey sky
+const FLAG := Color("ffd24d")
 const AIM := 3.0
 const SHOOT := 4.0
 const ROW := 2.0
@@ -35,7 +37,7 @@ func still(run) -> Array:
 		out.append(_row("river_set", 7, a + STAKES[i], 0.5 * i, 1.0, 0.0))
 	for i in 5:
 		out.append(_row("reeds", 0, a + Vector2(-90 + i * 17, -74 + 6 * (i % 2)), i * 1.3, 1.25 + 0.15 * (i % 2)))
-	out.append(_row("river_set", 3, b, 0.06, 1.15))
+	out.append(_row("river_set", 3, b, 0.06, 1.15, 0.0, SAND))
 	for i in LOGS.size():
 		out.append(_row("log", 0, b + LOGS[i], PI * 0.5 + 0.25 * sin(i * 2.0), 0.8, 0.1))
 	for i in 4:
@@ -43,8 +45,8 @@ func still(run) -> Array:
 	return out
 
 
-func _row(m: String, variant: int, p: Vector2, turn: float, s := 1.0, up := 0.0) -> Array:
-	return [m, variant, Transform3D(Basis(Vector3.UP, turn).scaled(Vector3.ONE * s), Coords.to3(p, up)), Color.WHITE, 0.0, false, -1.0 if m == "reeds" else 0.0]
+func _row(m: String, variant: int, p: Vector2, turn: float, s := 1.0, up := 0.0, tone := Color.WHITE) -> Array:
+	return [m, variant, Transform3D(Basis(Vector3.UP, turn).scaled(Vector3.ONE * s), Coords.to3(p, up)), tone, 0.0, false, -1.0 if m == "reeds" else 0.0]
 
 
 func step(v, run, delta: float, calm: bool) -> void:
@@ -59,7 +61,7 @@ func step(v, run, delta: float, calm: bool) -> void:
 		var p: Vector2 = r.pts[i]
 		var on: bool = float(r.left[i]) > 0.0
 		var going: float = float(r.cap[i]) / r.CAP_TIME
-		v.put("flag/0", p, 0.0, 1.15 if on else 1.0, UI.GOLD if on else UI.RED, Color(0, 0, 0, 0.2 + 0.5 * i), 0.15)
+		v.put("flag/0", p, 0.0, 1.15 if on else 1.0, FLAG if on else UI.RED, Color(0, 0, 0, 0.2 + 0.5 * i), 0.15)
 		var act := 0.0
 		if on:
 			act = (SHOOT + 0.98 * clampf(0.2 + since / r.TICK * 0.8, 0.0, 1.0)) if not calm else AIM + 0.9

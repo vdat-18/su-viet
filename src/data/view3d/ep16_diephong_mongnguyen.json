@@ -13,10 +13,17 @@
   "hero_ally": "hero_friend/7"
  },
  "end": "calm",
- "light": {"from": 264, "high": 34, "sun": "#ffe9c6", "shade": "#8290c6", "clouds": 0.85},
- "ground": {"grass": "#a8a456", "grass2": "#7c9450", "earth": "#c49a5c", "road": "#cda468", "day": "#fff0c8", "mist": "#eee0b8"},
- "water": {"tone": "#6f9a90", "deep": "#567c74"},
+ "light": {"from": 272, "high": 33, "sun": "#ffe0ae", "shade": "#7c7fc6", "clouds": 0.8},
+ "ground": {"grass": "#dabf68", "grass2": "#aeab58", "earth": "#cc9552", "road": "#e2b674", "day": "#fff0c6", "mist": "#f6dfa8"},
+ "water": {"tone": "#6aa39a", "deep": "#4b7f7c"},
  "features": {"rock": "rock/3", "hut": "hut/0", "forest": "tree_light/1", "marsh": "none"},
+ "patches": [
+  {"kind": "trodden", "at": [0.36, 0.4], "r": [7.5, 7]},
+  {"kind": "trodden", "at": [0.42, 0.18], "r": [7.5, 7]},
+  {"kind": "trodden", "at": [0.62, 0.5], "r": [7.5, 7]},
+  {"kind": "trodden", "at": [0.6, 0.8], "r": [7.5, 7]},
+  {"kind": "trodden", "at": [0.17, 0.5], "r": [17, 9]}
+ ],
  "props": [
   {"m": "field/0", "at": [0.307, 0.691], "thin": false},
   {"m": "field/1", "at": [0.307, 0.749], "thin": false},
@@ -51,12 +58,5 @@
   {"m": "hut/0", "at": [0.34, -0.06], "turn": 6, "extra": true},
   {"m": "tree/2", "at": [0.5, -0.06]},
   {"m": "tree/2", "at": [0.8, -0.06], "s": 1.1}
- ],
- "patches": [
-  {"kind": "trodden", "at": [0.36, 0.4], "r": [7.5, 7]},
-  {"kind": "trodden", "at": [0.42, 0.18], "r": [7.5, 7]},
-  {"kind": "trodden", "at": [0.62, 0.5], "r": [7.5, 7]},
-  {"kind": "trodden", "at": [0.6, 0.8], "r": [7.5, 7]},
-  {"kind": "trodden", "at": [0.17, 0.5], "r": [17, 9]}
  ]
 }

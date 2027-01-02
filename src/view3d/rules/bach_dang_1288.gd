@@ -9,6 +9,8 @@ const COVERED := 1.0      # metres of water over the mean tide: the points are u
 const DRIFT := 9.0        # seconds a sheaf of the cut grass stays on the water
 const MEN: Array[float] = [-150.0, -122.0, -94.0, -46.0, 52.0, 84.0, 116.0, 148.0]
 
+const SKY := Color("e3edd6")   # the opening looks up the river: the air of a warm spring morning, not the open sea of 938
+
 var _loose := {}          # id of a stake -> seconds since the flood lifted the grass off it
 
 
@@ -17,6 +19,8 @@ func cast(_run) -> Array:
 
 
 func step(v, run, delta: float, calm: bool) -> void:
+	if v.cam.environment.background_color != SKY:
+		v.cam.environment.background_color = SKY
 	_grass(v, run, 0.0 if calm else delta)
 	var t := Time.get_ticks_msec() * 0.001
 	var hot: bool = run.phase == "ebb"

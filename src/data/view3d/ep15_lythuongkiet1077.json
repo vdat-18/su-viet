@@ -5,176 +5,33 @@
   "light": "raft/0",
   "archer": "raft/1",
   "heavy": "raft/2",
-  "boss": {
-   "m": "general/9",
-   "boat": "raft/3"
-  },
-  "hero": {
-   "m": "hero_young",
-   "boat": "light_boat/4"
-  },
+  "boss": {"m": "general/9", "boat": "raft/3"},
+  "hero": {"m": "hero_young", "boat": "light_boat/4"},
   "ally:spear": "light_boat/5",
   "ally:archer": "light_boat/5",
-  "hero_ally": {
-   "m": "hero_friend/6",
-   "boat": "light_boat/4"
-  }
+  "hero_ally": {"m": "hero_friend/6", "boat": "light_boat/4"}
  },
  "end": "flee",
  "view": {"north": 12},
- "ground": {
-  "grass": "#9a985a",
-  "grass2": "#82864c",
-  "earth": "#a88a60",
-  "day": "#eef0ea",
-  "mist": "#dcdfd6"
- },
- "water": {
-  "tone": "#8fa9a8",
-  "deep": "#6b8685",
-  "sea": "none"
- },
+ "light": {"from": 268, "high": 34, "sun": "#ffd2a4", "shade": "#8585c4", "clouds": 0.35},
+ "ground": {"grass": "#b8a67c", "grass2": "#8d8a78", "earth": "#bd7654", "day": "#cbbbe2", "mist": "#efb698"},
+ "water": {"tone": "#a8aec6", "deep": "#6872a2", "shallow": "#dcb49a", "sea": "none"},
+ "border": {"north": ["tree/2", "reeds/0", "tree_light/2"], "south": ["reeds/0", "mangrove/2"], "every": 115},
  "props": [
-  {
-   "m": "tent/1",
-   "at": [
-    0.1,
-    0.035
-   ],
-   "turn": 8
-  },
-  {
-   "m": "tent/1",
-   "at": [
-    0.2,
-    -0.01
-   ],
-   "turn": -6
-  },
-  {
-   "m": "tent/1",
-   "at": [
-    0.33,
-    0.03
-   ],
-   "turn": 4
-  },
-  {
-   "m": "tent/1",
-   "at": [
-    0.47,
-    -0.005
-   ],
-   "turn": -10
-  },
-  {
-   "m": "tent/1",
-   "at": [
-    0.86,
-    0.02
-   ],
-   "turn": 12
-  },
-  {
-   "m": "tent/1",
-   "at": [
-    0.96,
-    -0.02
-   ],
-   "turn": -5
-  },
-  {
-   "m": "gun/3",
-   "at": [
-    0.6,
-    0.03
-   ],
-   "turn": 180
-  },
-  {
-   "m": "gun/3",
-   "at": [
-    0.27,
-    0.04
-   ],
-   "turn": 175
-  },
-  {
-   "m": "raft/0",
-   "at": [
-    0.4,
-    0.155
-   ],
-   "turn": 80,
-   "s": 0.9
-  },
-  {
-   "m": "flag/0",
-   "at": [
-    0.15,
-    0.05
-   ],
-   "s": 0.9,
-   "tint": "#b83a2e"
-  },
-  {
-   "m": "flag/0",
-   "at": [
-    0.53,
-    0.05
-   ],
-   "s": 0.9,
-   "tint": "#b83a2e"
-  },
-  {
-   "m": "drum_flag/0",
-   "at": [
-    0.5,
-    0.96
-   ],
-   "s": 1.2,
-   "turn": 0
-  },
-  {
-   "m": "hill/1",
-   "at": [
-    0.1,
-    -0.5
-   ],
-   "s": 2.2,
-   "haze": 0.5
-  },
-  {
-   "m": "hill/1",
-   "at": [
-    0.75,
-    -0.6
-   ],
-   "s": 2.6,
-   "turn": 40,
-   "haze": 0.55,
-   "extra": true
-  },
-  {
-   "m": "flag/0",
-   "at": [
-    0.53,
-    0.9
-   ],
-   "s": 0.95,
-   "tint": "#c8402a"
-  }
- ],
- "border": {
-  "north": [
-   "tree/2",
-   "reeds/0",
-   "tree_light/2"
-  ],
-  "south": [
-   "reeds/0",
-   "mangrove/2"
-  ],
-  "every": 115
- }
+  {"m": "tent/1", "at": [0.1, 0.035], "turn": 8},
+  {"m": "tent/1", "at": [0.2, -0.01], "turn": -6},
+  {"m": "tent/1", "at": [0.33, 0.03], "turn": 4},
+  {"m": "tent/1", "at": [0.47, -0.005], "turn": -10},
+  {"m": "tent/1", "at": [0.86, 0.02], "turn": 12},
+  {"m": "tent/1", "at": [0.96, -0.02], "turn": -5},
+  {"m": "gun/3", "at": [0.6, 0.03], "turn": 180},
+  {"m": "gun/3", "at": [0.27, 0.04], "turn": 175},
+  {"m": "raft/0", "at": [0.4, 0.155], "turn": 80, "s": 0.9},
+  {"m": "flag/0", "at": [0.15, 0.05], "s": 0.9, "tint": "#b83a2e"},
+  {"m": "flag/0", "at": [0.53, 0.05], "s": 0.9, "tint": "#b83a2e"},
+  {"m": "drum_flag/0", "at": [0.5, 0.96], "s": 1.2, "turn": 0},
+  {"m": "hill/1", "at": [0.1, -0.5], "s": 2.2, "haze": 0.5},
+  {"m": "hill/1", "at": [0.75, -0.6], "s": 2.6, "turn": 40, "haze": 0.55, "extra": true},
+  {"m": "flag/0", "at": [0.53, 0.9], "s": 0.95, "tint": "#c8402a"}
+ ]
 }

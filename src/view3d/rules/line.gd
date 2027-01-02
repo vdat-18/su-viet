@@ -12,6 +12,8 @@ const PIECE := 54.0        # battle pixels: two pieces make a section
 const NEAR := 130.0        # a raft so close to the line is a danger
 const SHOALS := [[170.0, 330.0, 120.0, 30.0], [480.0, 410.0, 150.0, 32.0], [790.0, 300.0, 130.0, 28.0], [1090.0, 400.0, 140.0, 32.0]]   # silt under the water: middle and half sizes, battle pixels
 const MEN := "soldier_dai/1"
+const FIRES: Array[float] = [205.0, 515.0, 1010.0]      # before the tents of the Song: x, battle pixels
+const TORCHES: Array[float] = [64.0, 576.0, 704.0, 1216.0]       # on the rampart, where the boats go through
 
 var _down: Array[int] = []     # broken sections, the oldest first
 var _hp := 10
@@ -53,11 +55,25 @@ func step(v, run, delta: float, calm: bool) -> void:
 				near = near or absf(x - _x(i)) < 110.0
 			var act := 3.0 + 0.5 + 0.48 * sin(_t * 1.3 + i) if near and not calm else (3.9 if near else 0.0)
 			v.put(MEN if i % 2 == 0 else "soldier_dai/0", Vector2(_x(i) + 14.0 * sin(i * 2.9), run.LINE_Y + 30.0), 0.15 * sin(i), 1.7, Color.WHITE, Color(beat, act if i % 2 == 0 else 0.0, 0, i * 0.13), 0.1)
+	_evening(v)
 	_homeward(v, delta)
 	_smoke -= delta
 	if _smoke <= 0.0:
 		_smoke = 0.55
 		v.smoke(Vector2(934, 152), 1.1, 1.2)
+
+
+## The last light of a winter day: both sides have lit their fires. Nothing burns but wood.
+func _evening(v) -> void:
+	for x in FIRES:
+		var p := Vector2(x, v.land_.north(x) - 42.0)
+		v.flame(p, 1.0, v.land_.height(p) - v.level)
+		v.lamp(p, 13.0, 0.9)
+	for x in TORCHES:
+		var p := Vector2(x, v.run.LINE_Y + 2.0)
+		v.flame(p, 0.6, 2.0)
+		if absf(x - v.run.WW * 0.5) < 100.0:      # six lamps are all a picture may have
+			v.lamp(p, 9.0, 0.7)
 
 
 ## Quach Quy gives up and goes back to his own bank, north, not along the river as view3d.gd lets others flee.
