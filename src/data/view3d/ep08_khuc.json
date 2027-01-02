@@ -4,7 +4,7 @@
  "rule": "khuc",
  "cast": {"light": "bandit/0", "archer": "bandit/1", "heavy": "bandit/2", "boss": "bandit/3", "hero": "hero_young", "ally:spear": "soldier_viet/1", "ally:archer": "soldier_viet/2", "target": "standard/0"},
  "end": "yield",
- "ground": {"grass": "#b5ab58", "grass2": "#9a9a4c", "earth": "#d0a067", "road": "#e8c88e", "day": "#ffe2b0", "mist": "#f3d9a8"},
+ "ground": {"grass": "#c6b65e", "grass2": "#8c9c5c", "earth": "#c98a58", "road": "#eec08a", "day": "#ffe6c4", "mist": "#f6cfa4"},
  "water": {"tone": "#8f9a84"},
  "features": {"palisade": "wall/2", "hut": {"m": "hut/3", "scale": 1.4}, "tree": "tree/3", "forest": "tree/1"},
  "border": {"north": ["tree/1", "tree/0", "tree/1", "tree/2"], "south": ["tree/4", "reeds/1", "reeds/1"], "every": 70},
@@ -101,5 +101,6 @@
   {"m": "rock/3", "at": [0.79, 1.02], "s": 0.9},
   {"m": "hut/0", "at": [-0.035, 0.72], "turn": 90, "s": 1.1},
   {"m": "hut/0", "at": [1.035, 0.66], "turn": -90, "s": 1.1}
- ]
+ ],
+ "light": {"from": 266, "high": 39, "sun": "#ffdcaa", "shade": "#8478c4", "clouds": 0.15}
 }
