@@ -24,6 +24,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 	else:
 		k.tone = Color("3a2c22")
 		k.ball(0.34, top + Vector3(0.25, -0.4, 0.3), 4, 2)
+		Nature.puff(k, top - Vector3(0, 0.15, 0), 0.75, 0.75, Color("6a9a44"), 0.0, 6)   # where the stalks meet
 	k.part(MeshKit.P_SAIL)
 	var n := 10 if variant == 0 else 9
 	for i in n:

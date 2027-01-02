@@ -1,7 +1,7 @@
 extends RefCounted
 ## Own small things of the ancient battles on land (ep00-ep08; docs/research/3d-co-dai.md). Metres of the scene, where a
 ## light soldier stands 5 m tall.
-##  0 ripe rice, a tuft of five bunches   1 the same trampled flat      2 a round wet field, 25 m, with its low bank (ep00)
+##  0 ripe rice, a tuft of four bunches   1 the same trampled flat      2 a round wet field, 25 m, with its low bank (ep00)
 ##  3 a bronze drum hung in a wooden frame, the star up (ep00)          4 the arrow store: open thatched shelter (ep02)
 ##  5 a sheaf of bronze-headed arrows     6 lotus on a moat (ep02)      7 a potter's kiln, 8 a village well (ep08)
 ##  9 ferns, 10 a pine of the passes (ep03), 11 one post of the siege ring: short stockade, lances, a shelter (ep07)
@@ -51,18 +51,21 @@ static func build(k: MeshKit, variant := 0) -> void:
 
 static func _rice(k: MeshKit) -> void:
 	k.part(MeshKit.P_SAIL)
-	k.line = 0.6
-	for i in 5:
-		var a := i * 2.51 + 0.4
-		var at := Vector3(cos(a), 0, sin(a)) * (0.0 if i == 0 else 1.25)
-		for j in 4:
-			var b := j * 1.571 + i
+	k.line = 0.0
+	for i in 4:
+		var a := i * 2.094 + 0.4
+		var at := Vector3(cos(a), 0, sin(a)) * (0.0 if i == 0 else 1.15)
+		for j in 3:
+			var b := j * 2.094 + i
 			var out := Vector3(cos(b), 0, sin(b))
-			k.tone = Color("a8a24a") if j % 2 == 0 else Color("c2ae4c")
-			Nature.blade(k, at + out * 0.12, at + out * 0.62 + Vector3(0, 1.55 + 0.2 * (j % 2), 0), 0.4, 0.2)
-			if j % 2 == 0:   # the ear hangs over
-				k.tone = Color("edc24c") if i % 2 == 0 else Color("e0b03c")
-				Nature.spindle(k, at + out * 0.5 + Vector3(0, 1.95, 0), at + out * 1.15 + Vector3(0, 1.35, 0), 0.34, 0.22)
+			Nature.bent(k, at + out * 0.10, at + out * 0.75 + Vector3(0, 1.6 + 0.2 * (j % 2), 0), 0.42, 0.2, Color("b0b050") if j % 2 == 0 else Color("d2ba54"))
+			if j < 2:   # the ear hangs over, heavy
+				var from := k._v.size()
+				k.tone = Color("f6cc55") if i % 2 == 0 else Color("e9b942")
+				Nature.spindle(k, at + out * 0.5 + Vector3(0, 2.0, 0), at + out * 1.2 + Vector3(0, 1.3, 0), 0.36, 0.22)
+				for n in range(from, k._v.size()):
+					k._n[n] = (k._n[n] * 0.7 + Vector3.UP * 0.6).normalized()
+	k.line = 1.0
 	k.part(MeshKit.P_BODY)
 
 

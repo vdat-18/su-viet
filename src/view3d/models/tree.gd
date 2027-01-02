@@ -167,6 +167,7 @@ static func _fan_palm(k: MeshKit) -> void:
 	Nature.wash(k, from, 0.0, 5.4, Color(1.06, 1.02, 0.96), Color(0.62, 0.62, 0.70))
 	k.line = 1.0
 	var c := Vector3(0.05, 5.6, 0)
+	Nature.puff(k, c - Vector3(0, 0.15, 0), 0.75, 0.75, Color("5b8c42"), 0.0, 6)   # where the stalks meet
 	k.part(MeshKit.P_SAIL)
 	for i in 5:
 		var a := TAU * i / 5.0 + 0.3
