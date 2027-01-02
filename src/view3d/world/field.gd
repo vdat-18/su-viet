@@ -13,7 +13,7 @@ const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Paint := preload("res://src/view3d/paint.gd")
 const Air := preload("res://src/view3d/world/air.gd")
 const M := Coords.M
-enum { GROUND, ROAD, STREAM, MARSH, TRENCH, SANDBANK, WOOD, REEDS, TRODDEN }   # land.gdshader, UV2.x
+enum { GROUND, ROAD, STREAM, MARSH, TRENCH, SANDBANK, WOOD, REEDS, TRODDEN, PADDY }   # land.gdshader, UV2.x; PADDY + 0..3 = the stage of models/field.gd
 const ORDER := {"river": STREAM, "sandbar": SANDBANK, "marsh": MARSH, "forest": WOOD, "reeds": REEDS, "grass": REEDS, "stakes": TRODDEN, "road": ROAD, "trench": TRENCH}
 const WALL := {"palisade": "wall/0", "rampart": "wall/1", "wall": "wall/3"}
 const ROUND := {"hut": "hut/0", "tree": "tree/3"}
@@ -171,6 +171,9 @@ func _lay() -> void:
 					_strip(PackedVector2Array([s["a"], (s["a"] + s["b"]) * 0.5, s["b"]]), float(s["r"]) * M + 0.5, TRODDEN, layer * 0.008 + 0.01)
 	for q: Dictionary in scene.get("paint", []):
 		_paint(q)
+	for q: Dictionary in scene.get("props", []) if flat else []:
+		if _is_plot(str(q["m"])):
+			_plot(_at(q["at"]), float(q.get("s", 1.0)), deg_to_rad(float(q.get("turn", 0.0))), int(str(q["m"]).get_slice("/", 1)))
 	if _idx.is_empty():
 		mesh = null
 		return
@@ -236,6 +239,17 @@ func _strip(line: PackedVector2Array, w: float, kind: int, y: float) -> void:
 		across.clear()
 		for i in 9:
 			across.append([(w + margin) * (i - 4) / 4.0, 0.0])
+	var shut := [false, false]   # a trench that ends on the field: earth closes round it
+	if kind == TRENCH and flat:
+		for last: bool in [true, false]:
+			var end := pts[-1] if last else pts[0]
+			if not Rect2(Vector2.ZERO, size).has_point(end):
+				continue
+			var way := (end - (pts[-2] if last else pts[1])).normalized()
+			shut[int(last)] = true
+			for k: float in [0.9, 1.9]:
+				pts.insert(pts.size() if last else 0, end + way * k / M)
+				beyond.insert(beyond.size() if last else 0, 0.0)
 	var n := across.size()
 	var first := _pos.size()
 	var far := 0.0
@@ -244,6 +258,13 @@ func _strip(line: PackedVector2Array, w: float, kind: int, y: float) -> void:
 		var side := Vector2(-d.y, d.x)
 		if i > 0:
 			far += pts[i].distance_to(pts[i - 1]) * M
+		var from_end := mini(i if shut[0] else 9, pts.size() - 1 - i if shut[1] else 9)
+		if from_end < 2:
+			for j in n:
+				var q: Array = across[j]
+				var x := float(q[0]) * (0.55 if from_end == 0 else 0.92)
+				_corner(pts[i] + side * x / M, y + (0.0 if from_end == 0 else maxf(float(q[1]), 0.62 if absf(q[0]) < w else 0.0)), Vector2(far, x), kind, 0.0 if from_end == 0 else minf(1.1, w + 1.1 - absf(q[0])))
+			continue
 		for q: Array in across:
 			_corner(pts[i] + side * float(q[0]) / M, y + float(q[1]), Vector2(far, q[0]), kind, w - Vector2(q[0], beyond[i]).length() if kind != TRENCH else w + 1.1 - absf(q[0]))
 	for i in pts.size() - 1:
@@ -273,6 +294,36 @@ func _blob(c: Vector2, rx: float, ry: float, kind: int, y: float, seed_: int) ->
 			var a := first + j * sides + i
 			var b := first + j * sides + (i + 1) % sides
 			_idx.append_array([a, b + sides, b, a, a + sides, b + sides])
+
+
+static func _is_plot(key: String) -> bool:
+	return key.get_slice("/", 0) == "field" and int(key.get_slice("/", 1)) < 4
+
+
+## A plot of wet rice: a low bank of mud all round it, water, mud or straw in it (land.gdshader). Its plants stand there as a
+## model of their own (models/field.gd, 4-7). Plots laid side by side share the bank between them.
+func _plot(c: Vector2, s: float, turn: float, stage: int) -> void:
+	var half := Vector2(5.62, 4.12)
+	var first := _pos.size()
+	# metres in from the edge, height
+	var rings: Array = [[0.0, -0.03], [0.30, 0.34], [0.74, 0.34], [1.02, 0.0]]
+	for q: Array in rings:
+		for i in 4:
+			var at := Vector2(1.0 if i in [1, 2] else -1.0, 1.0 if i > 1 else -1.0) * (half - Vector2.ONE * float(q[0]))
+			_corner(c + at.rotated(-turn) * s / M, 0.07 + float(q[1]), at, PADDY + stage, q[0])
+	for j in 3:
+		for i in 4:
+			var a := first + j * 4 + i
+			var b := first + j * 4 + (i + 1) % 4
+			_idx.append_array([a, b, b + 4, a, b + 4, a + 4])
+	# the floor: a ridge line in the middle carries the distance from the banks
+	var l := _pos.size()
+	var deep := half.y - 1.0
+	for x: float in [-1.0, 1.0]:
+		var at := Vector2(x * (half.x - 1.0 - deep), 0.0)
+		_corner(c + at.rotated(-turn) * s / M, 0.07, at, PADDY + stage, 1.0 + deep)
+	var r := first + 12
+	_idx.append_array([r, r + 1, l + 1, r, l + 1, l, r + 1, r + 2, l + 1, r + 2, r + 3, l, r + 2, l, l + 1, r + 3, r, l])
 
 
 func _mound(m: Array) -> void:
@@ -602,6 +653,9 @@ func _dress() -> void:
 	for q: Dictionary in scene.get("props", []):
 		var s := float(q.get("s", 1.0))
 		var p := _at(q["at"])
+		if flat and _is_plot(str(q["m"])):   # the ground of it is painted (_plot), here only what grows there
+			_put(_pick("field/%d" % (4 + int(str(q["m"]).get_slice("/", 1)))), p, Vector3.ONE * s, deg_to_rad(float(q.get("turn", 0.0))), Color.WHITE, 0.0, false, THIN, 0.05)
+			continue
 		_put(_pick(str(q["m"])), p, Vector3(s, s * float(q.get("tall", 1.0)), s), deg_to_rad(float(q.get("turn", 0.0))), Color(str(q.get("tint", "#ffffff"))),
 			float(q.get("haze", 0.0)), bool(q.get("extra", false)), THIN if q.get("thin", Rect2(Vector2.ZERO, size).has_point(p)) else 0.0, float(q.get("y", 0.0)))
 
@@ -642,6 +696,20 @@ func meadow(stands: Array) -> Array:
 		for i in 6:
 			var a := rng.randf() * TAU
 			_sprout(rng, s["a"] + Vector2.from_angle(a) * r * rng.randf_range(0.95, 1.25), [0, 3, 0, 3, 1, 0][i], i > 2)
+	for z: Dictionary in terrain.zones:   # stones and ferns along a stream, in families
+		if str(z["t"]) != "river" or z["kind"] != "line":
+			continue
+		var pts: PackedVector2Array = z["pts"]
+		for i in range(1, pts.size()):
+			var at := pts[i]
+			var side := (pts[i] - pts[i - 1]).normalized().orthogonal() * (1.0 if i % 2 == 0 else -1.0)
+			var near_bank := 13.0 if side.y > 0.0 else 27.0   # the far bank shows its whole cut: they stand above it
+			var what := rng.randi() % 5
+			if sin(at.x * 0.021 + at.y * 0.034 + i % 2) < -0.1 or _on_road(at, 46.0):
+				continue
+			at += side * (float(z["hw"]) + near_bank + rng.randf_range(0.0, 7.0))
+			_sprout(rng, at, [5, 5, 0, 3, 0][what], i % 3 == 0)
+			_sprout(rng, at + Vector2(rng.randf_range(-14, 14), side.y * rng.randf_range(4, 12)), 0, true)
 	var y := -150.0
 	while y < size.y + 90.0:
 		var x := -190.0
@@ -682,15 +750,24 @@ func meadow(stands: Array) -> Array:
 					free = false
 			if free:
 				var flowers := drift > 0.86
-				_sprout(rng, p, [0, 0, 0, 1 if flowers else 0, 1 if flowers else 0, 3, 0, 0][pick % 8], pick % 5 > 1)
+				_sprout(rng, p, [0, 0, 0, 1 if flowers else 0, 1 if flowers else 0, 3, 0, 5 if verge else 0][pick % 8], pick % 5 > 1)
+				if drift > 0.80 and pick % 3 == 0:   # where it grows well it grows together
+					_sprout(rng, p + Vector2.from_angle(pick % 7) * 13.0, 1 if flowers else 0, true)
 		y += STEP * 0.9
 	return _out
 
 
+func _on_road(p: Vector2, pad: float) -> bool:
+	for z: Dictionary in terrain.zones:
+		if str(z["t"]) == "road" and z["kind"] == "line" and terrain._dist_line(p, z["pts"]) < float(z["hw"]) + pad:
+			return true
+	return false
+
+
 func _sprout(rng: RandomNumberGenerator, p: Vector2, what: int, extra: bool) -> void:
-	var s := rng.randf_range(0.95, 1.6)
+	var s := rng.randf_range(0.95, 1.6) * (1.5 if what == 5 else 1.0)
 	var g: Color = ground_mat.get_shader_parameter("grass") if ground_mat != null and ground_mat.get_shader_parameter("grass") != null else Color("93b652")
-	var own := Color(g.r / 0.58, g.g / 0.71, g.b / 0.32).lerp(Color.WHITE, 0.35) if what in [0, 3, 4] else Color.WHITE   # the green of this battle's ground
+	var own := Color(g.r / 0.58, g.g / 0.71, g.b / 0.32).lerp(Color.WHITE, 0.35) if what in [0, 3, 4] else Color.WHITE * (1.3 if what == 5 else 1.0)   # the green of this battle's ground
 	_put(["meadow", what], p, Vector3(s, s * rng.randf_range(0.85, 1.2), s), rng.randf() * TAU, own * rng.randf_range(0.9, 1.08), 0.0, extra)
 
 
