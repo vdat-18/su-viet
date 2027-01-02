@@ -376,8 +376,11 @@ func wheel(at: Vector3, r: float, wide: float, rim: Color, face: Color, spokes :
 func sack(at: Vector3, r: Vector3, tone: Color, turn := 0.0) -> void:
 	var was := k.xf
 	k.xf = was * Transform3D(Basis(Vector3.UP, turn), at)
+	var soft := k.soft
+	k.soft = 0.5   # full and heavy, not cut from wood
 	var q := 1.3   # four corners on a circle: this makes the flat sides reach r
 	body([[Vector3(0, 0, r.z), r.x * 1.15, r.y * 0.14], [Vector3(0, 0, r.z * 0.55), r.x * q, r.y * q], [Vector3(0, 0, -r.z * 0.55), r.x * q, r.y * q], [Vector3(0, 0, -r.z), r.x * 1.15, r.y * 0.14]], tone, 4)
+	k.soft = soft
 	k.xf = was
 
 
@@ -385,8 +388,11 @@ func sack(at: Vector3, r: Vector3, tone: Color, turn := 0.0) -> void:
 func ox(at: Vector3, tone: Color) -> void:
 	var was := k.xf
 	k.xf = was * Transform3D(Basis(), at)
+	var soft := k.soft
+	k.soft = 0.5
 	body([[Vector3(0, 1.72, 1.45), 0.4, 0.42], [Vector3(0, 1.6, 0.9), 0.66, 0.72], [Vector3(0, 1.6, -0.3), 0.7, 0.76], [Vector3(0, 1.9, -0.9), 0.5, 0.72], [Vector3(0, 1.85, -1.4), 0.3, 0.42]], tone, 6)
 	body([[Vector3(0, 2.1, -1.25), 0.26, 0.3], [Vector3(0, 2.05, -1.65), 0.36, 0.34], [Vector3(0, 1.72, -2.2), 0.24, 0.22]], tone.lightened(0.08), 5)
+	k.soft = soft
 	k.tone = Color("efe2c0")
 	for s: float in [-1.0, 1.0]:
 		k.tube(PackedVector3Array([Vector3(0.15 * s, 2.25, -1.55), Vector3(0.8 * s, 2.75, -1.75)]), 0.15, 0.03, 3)

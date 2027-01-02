@@ -5,7 +5,7 @@ extends RefCounted
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Hazard := preload("res://src/view3d/hazard_kit.gd")
 const SIZE := Vector3(3.6, 3.6, 2.8)
-const TRIS := 150
+const TRIS := 190
 const VARIANTS := 5
 const SACK := Color("e2c488")
 const CLAY := Color("a4572f")
@@ -22,6 +22,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 			k.tone = Color("c7963f")   # one stands open, full of grain
 			k.lathe(PackedVector2Array([Vector2(0.42, 0), Vector2(0.5, 0.5), Vector2(0.38, 0.85)]), 6, Vector3(1.45, 0, -0.75))
 		1:
+			k.soft = 0.5
 			k.tone = CLAY
 			k.lathe(PackedVector2Array([Vector2(0.34, 0), Vector2(0.66, 0.6), Vector2(0.58, 1.05), Vector2(0.32, 1.3), Vector2(0.42, 1.5)]), 6, Vector3(-0.65, 0, 0.1))
 			k.tone = Color("6b3a24")
@@ -30,6 +31,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 			k.lathe(PackedVector2Array([Vector2(0.44, 0), Vector2(0.64, 0.55)]), 7, Vector3(0.75, 0, 0.4))
 			k.tone = Color("7f9a45")   # fruit in the basket
 			k.lathe(PackedVector2Array([Vector2(0.56, 0.5), Vector2(0.3, 0.8)]), 6, Vector3(0.75, 0, 0.4))
+			k.soft = 0.0
 		2:
 			var i := 0
 			for p: Array in [[-0.7, 0.28], [-0.1, 0.28], [0.5, 0.28], [-0.4, 0.78], [0.2, 0.78]]:
@@ -46,7 +48,11 @@ static func build(k: MeshKit, variant := 0) -> void:
 				k.beam(Vector3(x, 0, 0.68), Vector3(x, 3.1, 0.68), 0.13, 0.13, Vector3.BACK)
 				k.beam(Vector3(x, 0, -0.68), Vector3(x, 2.6, -0.68), 0.13, 0.13, Vector3.BACK)
 			k.tone = Color("d7b25a")   # a roof of palm leaf that leans forward
-			k.beam(Vector3(0, 3.25, 1.05), Vector3(0, 2.55, -1.15), 3.6, 0.16)
+			k.made = MeshKit.M_STRAW
+			for i in 4:
+				k.tone = [Color("d7b25a"), Color("b98f42"), Color("e0c06c"), Color("c49c48")][i]
+				k.beam(Vector3(-1.38 + 0.92 * i, 3.25, 1.05 + 0.14 * (i % 2)), Vector3(-1.38 + 0.92 * i, 2.55, -1.15 - 0.1 * (i % 3)), 0.95, 0.18)
+			k.made = MeshKit.M_PLAIN
 			for i in 3:
 				h.blob(Vector3(-0.9 + 0.9 * i, 1.16, -0.1), Vector3(0.38, 0.28, 0.45), [Color("c8452a"), Color("e0a92e"), Color("5d8a42")][i], 5, 3)
 		_:

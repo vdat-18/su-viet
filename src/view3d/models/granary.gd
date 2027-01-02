@@ -7,7 +7,7 @@ const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Kit := preload("res://src/view3d/build_kit.gd")
 const SIZE := Vector3(9.0, 7.5, 9.0)
 const SIZES := [Vector3(9, 7.5, 8.5), Vector3(9, 7.5, 8.5), Vector3(9, 7.5, 8.5), Vector3(9, 7.5, 8.5), Vector3(6, 6, 5)]
-const TRIS := 350
+const TRIS := 650
 const VARIANTS := 5
 
 
@@ -22,7 +22,9 @@ static func build(k: MeshKit, variant := 0) -> void:
 
 static func _sack(k: MeshKit, b: Kit, at: Vector3, turn: float, s := 1.0) -> void:
 	k.tone = Color("e0c284")
+	k.soft = 0.5
 	b.block(Vector3(1.35, 0.85, 0.95) * s, at, Vector2(0.7, 0.66), turn)
+	k.soft = 0.0
 
 
 static func _store(k: MeshKit, b: Kit, state: int) -> void:
@@ -33,17 +35,17 @@ static func _store(k: MeshKit, b: Kit, state: int) -> void:
 			k.beam(Vector3(x, -0.3, z), Vector3(x, 1.5, z), 0.5, 0.5, Vector3.FORWARD)
 			if z > 0.0:
 				k.box(Vector3(0.95, 0.16, 0.95), Vector3(x, 1.3, z))   # a board against rats
-	k.tone = Color("94683a")
+	k.made = MeshKit.M_WOOD
+	k.tone = Color("a87844")
 	k.box(Vector3(8.2, 0.32, 7.2), Vector3(0, 1.6, 0.5))
-	k.tone = Color("6f4a2a") if lost else Color("8a5a33")
-	k.box(Vector3(6.9, 2.5, 4.9), Vector3(0, 3.0, -0.3))
-	b.gables(3.4, 2.6, 4.1, 6.5)
-	for i in 6:   # planks
-		if i != 2 and i != 3:
-			b.plate(Color("5e3d22"), Vector3(-2.9 + 1.16 * i, 3.0, 2.15), 0.12, 2.4, Vector3(0, 0, 1))
-	for s: float in [-1.0, 1.0]:
-		for i in 2:
-			b.plate(Color("5e3d22"), Vector3(3.45 * s, 3.0, -1.5 + 2.0 * i), 0.12, 2.4, Vector3(s, 0, 0))
+	var wall := Color("7a5230") if lost else Color("a06c3c")
+	k.tone = wall
+	k.box(Vector3(6.9, 2.7, 4.9), Vector3(0, 3.1, -0.3))
+	b.under_eaves(wall, 3.45, 2.45, -0.3, 4.3, 0.8)
+	k.made = MeshKit.M_WEAVE
+	k.tone = Color("8a6c38") if lost else Color("b8924a")
+	b.gables(3.5, 2.6, 4.1, 6.5)
+	k.made = MeshKit.M_PLAIN
 	b.plate(Kit.HOLE if state > 0 else Color("c08e50"), Vector3(0, 2.85, 2.15), 1.9, 2.1, Vector3(0, 0, 1), 0.08)
 	if state == 0:   # shut, two bars across
 		for y: float in [2.3, 3.4]:
@@ -56,10 +58,10 @@ static func _store(k: MeshKit, b: Kit, state: int) -> void:
 			k.box(Vector3(0.95, 2.1, 0.14), Vector3(-1.5, 2.85, 2.28))
 			k.box(Vector3(0.95, 2.1, 0.14), Vector3(1.5, 2.85, 2.28))
 	var tone := Color("a07a3c") if lost else Color("d7b25a")
-	b.thatch(4.5, 3.95, 3.95, 7.1, tone, Color("6a4c26") if lost else Color("a47a36"), 3)
+	b.thatch(4.5, 3.85, 4.3, 7.1, tone, Color("6a4c26") if lost else Color("a47a36"), 3)
 	if lost:   # holes in the straw
 		for q: Array in [[-2.0, 0.55], [1.7, 0.68]]:
-			var y := lerpf(7.2, 4.77, q[1] + 0.06)
+			var y := lerpf(7.2, 4.5, q[1] - 0.1)
 			b.quad(Kit.HOLE, Vector3(q[0] - 0.8, y + 0.35, 3.0 * (q[1] - 0.14)), Vector3(q[0] + 0.5, y + 0.45, 3.0 * (q[1] - 0.16)), Vector3(q[0] + 0.9, y - 0.5, 3.0 * (q[1] + 0.16)), Vector3(q[0] - 0.4, y - 0.4, 3.0 * (q[1] + 0.14)), Vector3(0, 1, 1), 0.12)
 	k.tone = Color("94683a")
 	k.beam(Vector3(0, -0.2, 5.6), Vector3(0, 1.6, 4.0), 1.5, 0.18)
@@ -92,10 +94,7 @@ static func _small(k: MeshKit, b: Kit) -> void:
 		b.quad(Color("94683a"), Vector3(x - 0.06, 1.95, 1.11), Vector3(x + 0.06, 1.95, 1.11), Vector3(x * 1.3 + 0.06, 3.4, 1.43), Vector3(x * 1.3 - 0.06, 3.4, 1.43), Vector3(0, 0, 1))
 	k.tone = Color("8f6830")
 	k.loft([PackedVector3Array([Vector3(-2.0, 3.4, -1.35), Vector3(-2.0, 3.4, 1.35), Vector3(-2.5, 5.1, 0)]), PackedVector3Array([Vector3(2.0, 3.4, -1.35), Vector3(2.0, 3.4, 1.35), Vector3(2.5, 5.1, 0)])])
-	k.tone = Kit.STRAW_DARK
-	b.gable(2.4, 2.3, 3.1, 4.5, 0.3, 0.0, 0.7, 0.7)
-	k.tone = Color("c7963f")
-	b.gable(2.25, 1.8, 3.6, 4.95, 0.3, 0.0, 0.8, 0.7)
+	b.saddle(2.3, 2.1, 3.4, 4.95, 1.0, 0.75, Kit.STRAW, Kit.STRAW_DARK)
 	k.tone = Color("94683a")
 	k.beam(Vector3(0, -0.2, 2.9), Vector3(0, 1.8, 1.7), 0.9, 0.14)
 	_sack(k, b, Vector3(2.5, 0, 1.6), 0.4, 0.8)

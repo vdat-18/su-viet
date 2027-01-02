@@ -8,7 +8,7 @@ const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Kit := preload("res://src/view3d/build_kit.gd")
 const SIZE := Vector3(17.0, 9.5, 10.5)
 const SIZES := [Vector3(17, 9.5, 10.5), Vector3(10.5, 21, 9)]
-const TRIS := 700
+const TRIS := 900
 const VARIANTS := 2
 
 
@@ -24,13 +24,16 @@ static func build(k: MeshKit, variant := 0) -> void:
 static func _dinh(k: MeshKit, b: Kit) -> void:
 	var tile := Color("a4553a")
 	var dark := Color("6b3324")
+	k.made = MeshKit.M_BRICK
 	k.tone = Color("b9735a")
 	k.box(Vector3(16.0, 1.2, 9.0), Vector3(0, 0.3, 0))
 	k.tone = Color("c9bfa8")   # stone steps
 	k.box(Vector3(4.4, 0.6, 0.9), Vector3(0, 0.3, 4.9))
 	k.box(Vector3(5.0, 0.3, 0.9), Vector3(0, 0.1, 5.6))
+	k.made = MeshKit.M_WOOD
 	k.tone = Color("8a4f2e")
 	k.box(Vector3(12.6, 2.9, 5.6), Vector3(0, 2.3, -0.3))
+	k.made = MeshKit.M_PLAIN
 	for i in 7:   # doors of slats, the middle bays open
 		var x := -5.34 + 1.78 * i
 		b.plate(Kit.HOLE if i == 3 else (Color("6b3a22") if i % 2 == 0 else Color("7a4427")), Vector3(x, 2.15, 2.5), 1.5, 2.4, Vector3(0, 0, 1), 0.06)
@@ -48,24 +51,25 @@ static func _dinh(k: MeshKit, b: Kit) -> void:
 	k.box(Vector3(14.6, 0.4, 0.36), Vector3(0, 3.75, 3.7))
 	# the roof is two thirds of the house
 	k.tone = dark
-	b.hip(8.6, 5.3, 5.0, 3.75, 8.3, 0.4, 0.95, 0.4)
+	b.hip(8.6, 5.3, 5.0, 3.85, 8.2, 0.4, 1.35, 0.4)
+	k.made = MeshKit.M_TILE
 	k.tone = tile
-	b.hip(8.25, 5.0, 5.0, 4.2, 8.6, 0.3, 1.0, 0.4)
-	b.hip_rows(dark, 15, 8.25, 5.0, 5.0, 4.2, 8.6, 1.0, 0.4, 0.17, 0.9)
-	k.tone = dark   # hips and ridge
-	for x: float in [-1.0, 1.0]:
-		for z: float in [-1.0, 1.0]:
-			k.tube(PackedVector3Array([Vector3(5.0 * x, 8.6, 0), Vector3(6.62 * x, 6.15, 2.5 * z), Vector3(8.35 * x, 5.3, 5.1 * z), Vector3(8.7 * x, 6.0, 5.4 * z)]), 0.2, 0.1, 4)
-	k.box(Vector3(10.6, 0.5, 0.45), Vector3(0, 8.75, 0))
+	b.hip(8.25, 5.0, 5.0, 4.2, 8.6, 0.3, 1.4, 0.4)
+	k.made = MeshKit.M_PLAIN
+	k.tone = Color("c9b08a")   # hips and ridge in lime mortar
+	b.hip_ribs(8.25, 5.0, 5.0, 4.2, 8.6, 1.4, 0.4, 0.36)
+	k.tone = Color("e0b25a")   # a sun on the ridge, without a sign
+	k.lathe(PackedVector2Array([Vector2(0.5, -0.1), Vector2(0.5, 0.1)]), 9, Vector3(0, 9.45, 0), Basis(Vector3.RIGHT, PI * 0.5))
 	for s: float in [-1.0, 1.0]:
 		k.tone = Color("c97a4a")
-		k.tube(PackedVector3Array([Vector3(4.9 * s, 8.8, 0), Vector3(5.5 * s, 9.3, 0), Vector3(5.2 * s, 9.9, 0)]), 0.26, 0.08, 4)
+		k.tube(PackedVector3Array([Vector3(4.6 * s, 8.8, 0), Vector3(5.5 * s, 9.4, 0), Vector3(5.15 * s, 10.0, 0), Vector3(4.75 * s, 9.75, 0)]), 0.28, 0.08, 4)
 
 
 static func _tower(k: MeshKit, b: Kit) -> void:
 	var tone := Color("b0603a")
 	var dark := Color("7d3b24")
 	var pale := Color("cf8a5a")
+	k.made = MeshKit.M_BRICK
 	k.tone = Color("9a8468")
 	b.block(Vector3(10.0, 1.3, 9.0), Vector3(0, -0.3, 0), Vector2(0.94, 0.94))
 	# three storeys, each a smaller copy of the one below
@@ -92,12 +96,15 @@ static func _tower(k: MeshKit, b: Kit) -> void:
 					k.tone = pale
 					b.post(Vector3(w * 0.6 * x, y, w * 0.6 * z), h * 0.72, w * 0.16, h * 0.4)
 		y += h
+	k.made = MeshKit.M_PLAIN
 	k.tone = Color("c9b99a")   # the stone on top
 	k.lathe(PackedVector2Array([Vector2(1.0, y), Vector2(1.15, y + 0.5), Vector2(0.7, y + 1.5), Vector2(0.02, y + 2.6)]), 7)
 	# porch of the east door, with its pointed arch
+	k.made = MeshKit.M_BRICK
 	k.tone = tone
 	k.loft([PackedVector3Array([Vector3(3.2, 0.9, -1.35), Vector3(3.2, 0.9, 1.35), Vector3(3.2, 4.4, 1.35), Vector3(3.2, 6.4, 0), Vector3(3.2, 4.4, -1.35)]),
 		PackedVector3Array([Vector3(4.9, 0.9, -1.2), Vector3(4.9, 0.9, 1.2), Vector3(4.9, 4.1, 1.2), Vector3(4.9, 5.9, 0), Vector3(4.9, 4.1, -1.2)])])
+	k.made = MeshKit.M_PLAIN
 	b.plate(Kit.HOLE, Vector3(4.9, 2.4, 0), 1.3, 2.9, Vector3(1, 0, 0), 0.08)
 	b.quad(pale, Vector3(4.9, 4.1, -0.9), Vector3(4.9, 4.1, 0.9), Vector3(4.9, 5.3, 0.1), Vector3(4.9, 5.3, -0.1), Vector3(1, 0, 0), 0.08)
 	k.tone = Color("9a8468")

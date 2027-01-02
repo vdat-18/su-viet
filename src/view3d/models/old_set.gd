@@ -160,18 +160,21 @@ static func _store(k: MeshKit, _h: Hazard, b: Build) -> void:
 		k.beam(Vector3(x, 0, -2.9), Vector3(x, 4.3, -2.9), 0.36, 0.36, Vector3.BACK)
 		k.beam(Vector3(x, 0, 0.1), Vector3(x, 5.7, 0.1), 0.36, 0.36, Vector3.BACK)
 	k.tone = PALE   # a low floor, a bench at the back
+	k.made = MeshKit.M_WOOD
 	k.box(Vector3(8.0, 0.4, 5.4), Vector3(0, 0.1, 0))
+	k.made = MeshKit.M_PLAIN
 	k.tone = WOOD
 	k.box(Vector3(6.6, 0.3, 1.3), Vector3(0, 1.45, -1.5))
 	# one slope of straw, high at the front: one looks in from the south
-	k.tone = Color("d3a84f")
-	k.tone = Color("c2933f")
+	k.made = MeshKit.M_STRAW
+	k.tone = Color("a87c36")
 	k.beam(Vector3(0, 3.95, -3.9), Vector3(0, 5.9, 0.5), 9.0, 0.4)
 	for i in 11:   # bundles of straw side by side, no two as long
 		k.tone = [Color("dcb35a"), Color("c99c45"), Color("e8c673")][(i * 2) % 3]
 		var x := -4.45 + 0.89 * i
 		var low := 0.16 * float((i * 5) % 4)
 		k.beam(Vector3(x, 4.25, -3.95 - low * 0.5), Vector3(x, 6.3 - 0.75, 0.95 + low), 0.94, 0.34)
+	k.made = MeshKit.M_PLAIN
 	k.tone = Color("8f6a30")
 	k.tube(PackedVector3Array([Vector3(-4.8, 5.35, -0.9), Vector3(4.8, 5.35, -0.9)]), 0.12, 0.12, 4)
 	for i in 4:
@@ -203,8 +206,12 @@ static func _lotus(k: MeshKit) -> void:
 
 
 static func _kiln(k: MeshKit, h: Hazard, b: Build) -> void:
-	k.tone = CLAY   # a beehive of clay, its mouth to the south
-	k.lathe(PackedVector2Array([Vector2(2.9, -0.2), Vector2(2.85, 1.3), Vector2(2.1, 2.9), Vector2(0.95, 3.8), Vector2(0.8, 4.5)]), 10, Vector3(0, 0, -0.3))
+	k.made = MeshKit.M_CLAY
+	k.soft = 0.7
+	k.tone = Color("bb6c46")   # a beehive of clay, its mouth to the south
+	k.lathe(PackedVector2Array([Vector2(2.9, -0.2), Vector2(2.85, 1.3), Vector2(2.1, 2.9), Vector2(0.95, 3.8), Vector2(0.8, 4.5)]), 12, Vector3(0, 0, -0.3))
+	k.made = MeshKit.M_PLAIN
+	k.soft = 0.0
 	k.tone = CLAY.darkened(0.3)
 	k.cylinder(0.95, 0.35, Vector3(0, 4.35, -0.3), 8)
 	b.plate(Color("2b150d"), Vector3(0, 0.85, 2.62), 1.6, 1.7, Vector3.BACK, 0.1)
@@ -221,12 +228,22 @@ static func _kiln(k: MeshKit, h: Hazard, b: Build) -> void:
 
 
 static func _well(k: MeshKit, b: Build) -> void:
-	k.tone = Color("a4755a")
-	k.lathe(PackedVector2Array([Vector2(1.55, -0.1), Vector2(1.5, 1.1)]), 9)
+	k.made = MeshKit.M_BRICK
+	k.soft = 0.5
+	k.tone = Color("b0745a")
+	k.lathe(PackedVector2Array([Vector2(1.55, -0.1), Vector2(1.5, 1.1)]), 10)
+	k.made = MeshKit.M_PLAIN
 	k.tone = Color("c49a78")
-	k.lathe(PackedVector2Array([Vector2(1.7, 1.0), Vector2(1.7, 1.3)]), 9)
-	k.tone = Color("26424a")
-	k.cylinder(1.25, 0.04, Vector3(0, 1.3, 0), 9)
+	k.lathe(PackedVector2Array([Vector2(1.7, 1.0), Vector2(1.7, 1.3)]), 10)
+	k.soft = 0.0
+	k.line = 0.0
+	k.tone = Color("2b1d16")
+	k.cylinder(1.38, 0.03, Vector3(0, 1.3, 0), 10)
+	k.tone = Color("355f68")
+	k.cylinder(1.18, 0.03, Vector3(0, 1.32, 0.1), 10)
+	k.tone = Color("bcd6cc")   # the sky in it
+	k.beam(Vector3(-0.7, 1.36, 0.45), Vector3(0.1, 1.36, 0.6), 0.16, 0.02)
+	k.line = 1.0
 	k.tone = WOOD
 	for s: float in [-1.0, 1.0]:
 		k.beam(Vector3(1.75 * s, 0, 0), Vector3(1.5 * s, 3.3, 0), 0.28, 0.28, Vector3.BACK)
@@ -282,11 +299,17 @@ static func _post(k: MeshKit, _h: Hazard, b: Build) -> void:
 
 
 static func _jars(k: MeshKit) -> void:
+	k.soft = 0.5
 	for i in 6:
 		var at := Vector3(-2.0 + 1.35 * (i % 3) + 0.3 * (i / 3), 0, -0.8 + 1.4 * (i / 3))
 		var s := 1.0 - 0.14 * ((i * 5) % 3)
 		k.tone = [Color("b5643c"), Color("c77e4e"), Color("8f4c30")][i % 3]
-		k.lathe(PackedVector2Array([Vector2(0.3, 0) * s, Vector2(0.62, 0.55) * s, Vector2(0.5, 1.1) * s, Vector2(0.28, 1.3) * s, Vector2(0.4, 1.5) * s]), 7, at)
+		k.lathe(PackedVector2Array([Vector2(0.3, 0) * s, Vector2(0.62, 0.55) * s, Vector2(0.5, 1.1) * s, Vector2(0.28, 1.3) * s, Vector2(0.4, 1.5) * s]), 8, at)
+		k.line = 0.0   # the dark mouth, a band under the shoulder
+		k.tone = Color("3a2018")
+		k.cylinder(0.3 * s, 0.03, at + Vector3(0, 1.5 * s, 0), 7)
+		k.line = 1.0
+	k.soft = 0.0
 
 
 ## Saddle roof, its gables leaning out, two birds on the ridge; a ladder up to a shut door.
@@ -296,10 +319,15 @@ static func _rice_store(k: MeshKit, b: Build) -> void:
 		for z: float in [-1.6, 1.7]:
 			k.beam(Vector3(x, -0.3, z), Vector3(x, 2.2, z), 0.46, 0.46, Vector3.BACK)
 			k.cylinder(0.62, 0.16, Vector3(x, 1.75, z), 6)   # a board against rats
-	k.tone = WOOD
+	k.made = MeshKit.M_WOOD
+	k.tone = Color("94683a")
 	k.box(Vector3(6.8, 0.34, 5.2), Vector3(0, 2.2, 0.25))
+	k.made = MeshKit.M_WEAVE
 	k.tone = Color("d9b36a")   # walls of woven bamboo
-	k.box(Vector3(5.5, 2.3, 3.6), Vector3(0, 3.45, 0.0))
+	k.box(Vector3(5.5, 2.6, 3.6), Vector3(0, 3.6, 0.0))
+	k.tone = Color("a87a3a")
+	k.loft([PackedVector3Array([Vector3(-2.7, 4.5, -1.7), Vector3(-2.7, 4.5, 1.7), Vector3(-3.9, 7.1, 0)]), PackedVector3Array([Vector3(2.7, 4.5, -1.7), Vector3(2.7, 4.5, 1.7), Vector3(3.9, 7.1, 0)])])
+	k.made = MeshKit.M_PLAIN
 	for i in 5:
 		if i != 2:
 			b.plate(Color("a87f42"), Vector3(-2.3 + 1.15 * i, 3.4, 1.8), 0.14, 2.1, Vector3.BACK)
@@ -310,29 +338,8 @@ static func _rice_store(k: MeshKit, b: Build) -> void:
 		k.beam(Vector3(s, 0, 4.4), Vector3(s, 2.5, 2.7), 0.2, 0.2)
 	for i in 4:
 		k.beam(Vector3(-0.55, 0.5 + 0.55 * i, 4.06 - 0.37 * i), Vector3(0.55, 0.5 + 0.55 * i, 4.06 - 0.37 * i), 0.2, 0.16)
-	# the roof: sections along X, high at both ends
-	var rings := []
-	for q: Array in [[4.7, 7.9, 5.6], [2.4, 6.9, 4.45], [0.0, 6.6, 4.3], [-2.4, 6.9, 4.45], [-4.7, 7.9, 5.6]]:
-		var w := 2.5 - 0.16 * absf(q[0])
-		rings.append(PackedVector3Array([Vector3(q[0] * 0.86, q[2], w), Vector3(q[0], q[1], 0), Vector3(q[0] * 0.86, q[2], -w), Vector3(q[0] * 0.9, q[2] + 0.5, 0)]))
-	k.tone = Color("d8a94c")
-	k.loft(rings)
-	for i in 2:   # courses of straw
-		var f := 0.36 + 0.3 * i
-		var line := PackedVector3Array()
-		for r: PackedVector3Array in rings:
-			line.append(r[0].lerp(r[1], f) + Vector3(0, 0.05, 0.07))
-		k.tone = Color("b98a3a")
-		k.tube(line, 0.09, 0.09, 3)
-	k.tone = Color("8a5a2c")
-	var ridge := PackedVector3Array()
-	for r: PackedVector3Array in rings:
-		ridge.append(r[1] + Vector3(0, 0.05, 0))
-	k.tube(ridge, 0.22, 0.22, 4)
-	for s: float in [-1.0, 1.0]:   # birds
-		var at := Vector3(4.75 * s, 8.05, 0)
-		k.tone = Color("6f4526")
-		k.tube(PackedVector3Array([at, at + Vector3(0.35 * s, 0.6, 0), at + Vector3(1.0 * s, 0.5, 0)]), 0.2, 0.04, 4)
+	b.saddle(3.5, 2.6, 4.55, 6.75, 1.35, 1.1, Color("d8a94c"), Color("94692e"))
+	b.birds(4.6, 8.2)
 
 
 ## Tall grey trunk with buttresses, branches in level tiers, no leaves, red flowers.

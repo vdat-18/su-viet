@@ -7,7 +7,7 @@ const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Kit := preload("res://src/view3d/build_kit.gd")
 const Hazard := preload("res://src/view3d/hazard_kit.gd")
 const SIZE := Vector3(15.4, 8.0, 13.0)
-const TRIS := 1100
+const TRIS := 1550
 const VARIANTS := 2
 const DECK := 1.5
 const FRUIT := [Color("e0902a"), Color("d8452a"), Color("f2c81e"), Color("7fa83a")]
@@ -21,6 +21,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 		for z: float in [-5.0, 0.0, 5.0]:
 			k.beam(Vector3(x, -2.2, z), Vector3(x, DECK - 0.1, z), 0.34, 0.34, Vector3.FORWARD)
 	var planks := [Color("b98a52"), Color("a9793f"), Color("c49a60"), Color("9c6f3e")]
+	k.line = 0.5
 	for i in 10:   # planks along X, front to back
 		if variant == 1 and i in [7]:
 			continue
@@ -31,6 +32,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 			k.beam(Vector3(2.0, DECK - 0.5, z + 0.3), Vector3(6.4, DECK, z), 1.14, 0.22)
 			continue
 		k.beam(Vector3(-7.5 + 0.15 * (i % 2), DECK, z), Vector3(7.4 + 0.15 * (i % 3), DECK, z), 1.14, 0.22)
+	k.line = 1.0
 	# the roof over the back half
 	k.tone = Color("6b4a2a")
 	for x: float in [-6.2, 0.0, 6.2]:
@@ -38,7 +40,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 			k.beam(Vector3(x, DECK, z), Vector3(x, 4.9, z), 0.26, 0.26, Vector3.FORWARD)
 	var was := k.xf
 	k.xf = was * Transform3D(Basis(), Vector3(0, 0, -2.5))
-	b.thatch(7.4, 3.9, 4.6, 7.4, Color("c7963f"), Color("8a6230"), 7)
+	b.thatch(7.4, 3.85, 4.95, 7.4, Color("c7963f"), Color("8a6230"), 6)
 	b.flush()
 	k.xf = was
 	if variant == 1:   # the rafters show

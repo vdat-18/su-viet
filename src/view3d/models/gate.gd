@@ -13,7 +13,7 @@ const Kit := preload("res://src/view3d/build_kit.gd")
 const SIZE := Vector3(30.0, 13.0, 8.0)
 const SIZES := [Vector3(8, 7.5, 1.6), Vector3(9, 10, 5), Vector3(13, 13, 7), Vector3(24, 15, 7), Vector3(30, 9.5, 8), Vector3(29, 13.5, 8), Vector3(22, 14, 7), Vector3(15, 4.4, 1), Vector3(15, 4.4, 1), Vector3(15, 4, 3)]
 const WAY := [5.4, 5.6, 5.6, 5.6, 5.8, 5.2, 5.6, 13.0, 13.0, 13.0]   # metres one can walk through, in the middle
-const TRIS := 1200   # 0, 1, 7, 8, 9 stay under 250
+const TRIS := 1500   # 0, 7, 8, 9 stay under 250
 const VARIANTS := 10
 
 const TILE_GREY := Color("6b675e")
@@ -53,9 +53,7 @@ static func _bamboo(k: MeshKit, b: Kit) -> void:
 	k.tone = Kit.BAMBOO
 	k.beam(Vector3(-4.0, 5.3, 0), Vector3(4.0, 5.3, 0), 0.26, 0.26)
 	k.tone = Kit.STRAW
-	b.gable(4.2, 1.35, 5.8, 7.2, 0.34)
-	for x: float in [-3.0, -1.1, 0.9, 2.8]:
-		b.quad(Kit.STRAW_DARK, Vector3(x - 0.08, 7.1, 0.1), Vector3(x + 0.08, 7.1, 0.1), Vector3(x + 0.1, 5.85, 1.3), Vector3(x - 0.06, 5.85, 1.3), Vector3.UP, 0.12)
+	b.thatch(4.2, 1.5, 6.0, 7.2, Kit.STRAW, Kit.STRAW_DARK, 3)
 
 
 static func _timber(k: MeshKit, b: Kit) -> void:
@@ -63,16 +61,20 @@ static func _timber(k: MeshKit, b: Kit) -> void:
 		for z: float in [-1.5, 1.5]:
 			k.tone = Kit.WOOD
 			k.beam(Vector3(3.5 * s, -0.3, z), Vector3(3.3 * s, 8.0, z), 0.62, 0.62, Vector3.FORWARD)
-		k.tone = Color("8f6238")   # a leaf of planks, open
+		k.made = MeshKit.M_WOOD
+		k.tone = Color("9c6c3e")   # a leaf of planks, open
 		k.box(Vector3(0.22, 4.4, 2.6), Vector3(2.95 * s, 2.4, 2.9))
+		k.made = MeshKit.M_PLAIN
 		for y: float in [1.0, 3.6]:
 			b.plate(Kit.WOOD_DARK, Vector3(2.84 * s, y, 2.9), 2.5, 0.35, Vector3(-s, 0, 0))
 	k.tone = Kit.WOOD_DARK
 	k.box(Vector3(8.6, 0.5, 4.2), Vector3(0, 5.7, 0))
-	k.tone = Color("8f6238")
+	k.made = MeshKit.M_WOOD
+	k.tone = Color("a87844")
 	for z: float in [-1.95, 1.95]:   # the rail of the watch floor
 		k.box(Vector3(8.2, 0.9, 0.2), Vector3(0, 6.4, z))
-	b.thatch(4.9, 3.2, 7.5, 10.1, Kit.STRAW, Kit.STRAW_DARK, 2)
+	k.made = MeshKit.M_PLAIN
+	b.thatch_hip(4.9, 3.2, 7.9, 10.3, 2.9, Kit.STRAW, Kit.STRAW_DARK, 3)
 
 
 static func _dai_la(k: MeshKit, b: Kit) -> void:
@@ -80,6 +82,7 @@ static func _dai_la(k: MeshKit, b: Kit) -> void:
 	var hole := [0.0, 3.4, 5.0, 0.0]
 	var from := b.mark()
 	k.tone = Kit.EARTH
+	k.made = MeshKit.M_CLAY
 	b.slab(Kit.arched(6.5, 5.7, h, [hole]), -3.4, 3.4)
 	b.faces(from, func(p: Vector3, n: Vector3) -> Color:
 		return Color("c9a870") if n.y > 0.6 else (Kit.WOOD_DARK if absf(p.x) < 3.5 and absf(n.z) < 0.5 and p.y > -0.2 else Color(0, 0, 0, 0)))
@@ -87,12 +90,9 @@ static func _dai_la(k: MeshKit, b: Kit) -> void:
 	for s: float in [-1.0, 1.0]:
 		for d: float in [-1.0, 1.0]:   # brick facing at the foot, uneven above
 			var z := 3.4 * s
+			k.made = MeshKit.M_BRICK
 			b.quad(brick, Vector3(3.5 * d, -0.1, z), Vector3(6.45 * d, -0.1, z), Vector3(6.2 * d, 2.1, z), Vector3(3.15 * d, 2.1, z), Vector3(0, 0, s))
-			for q: Array in [[3.9, 0.4], [5.1, 0.4], [4.5, 1.0], [5.7, 1.0], [3.9, 1.6], [5.2, 1.6]]:
-				b.plate(Color("86503a"), Vector3(q[0] * d, q[1], z), 0.9, 0.3, Vector3(0, 0, s), 0.09)
-			for y: float in [3.0, 3.9, 4.8]:
-				b.quad(Kit.EARTH_DARK, Vector3(3.2 * d, y, z), Vector3(5.95 * d, y, z), Vector3(5.94 * d, y + 0.14, z), Vector3(3.2 * d, y + 0.14, z), Vector3(0, 0, s))
-			b.quad(Kit.EARTH_DARK, Vector3(6.28 * d, 1.5, -3.4), Vector3(6.28 * d, 1.5, 3.4), Vector3(6.22 * d, 1.9, 3.4), Vector3(6.22 * d, 1.9, -3.4), Vector3(d, 0, 0))
+			k.made = MeshKit.M_PLAIN
 		# the frame of the way through
 		k.tone = Kit.WOOD
 		k.beam(Vector3(-3.3, 5.15, 3.4 * s), Vector3(3.3, 5.15, 3.4 * s), 0.35, 0.5)
@@ -105,8 +105,10 @@ static func _dai_la(k: MeshKit, b: Kit) -> void:
 static func _hall(k: MeshKit, b: Kit, y: float, w: float, d: float, bays: int, tile: Color, dark: Color, tall := 2.6, roof := 2.9) -> void:
 	k.tone = Color("c9a870")
 	k.box(Vector3(w * 2.0 + 0.7, 0.35, d * 2.0 + 0.7), Vector3(0, y + 0.17, 0))
+	k.made = MeshKit.M_WOOD
 	k.tone = Color("b98a55")
 	k.box(Vector3(w * 1.72, tall, d * 1.6), Vector3(0, y + 0.3 + tall * 0.5, 0))
+	k.made = MeshKit.M_PLAIN
 	k.tone = LACQUER
 	for s: float in [-1.0, 1.0]:
 		for i in bays + 1:
@@ -116,21 +118,22 @@ static func _hall(k: MeshKit, b: Kit, y: float, w: float, d: float, bays: int, t
 			var x := lerpf(-w, w, (i + 0.5) / bays) * 0.86
 			b.plate(Kit.HOLE if i == bays / 2 or bays % 2 == 0 and i == bays / 2 - 1 else Color("5c2f22"), Vector3(x, y + 0.3 + tall * 0.52, d * 0.8 * s), w * 1.3 / bays, tall * 0.72, Vector3(0, 0, s))
 		b.plate(Color("5c2f22"), Vector3(w * 0.86 * s, y + 0.3 + tall * 0.55, 0), d * 1.0, tall * 0.6, Vector3(s, 0, 0))
-	k.tone = dark
 	var low := y + 0.3 + tall
-	b.hip(w + 1.3, d + 1.3, w * 0.62, low - 0.1, low + roof - 0.25, 0.35, 0.5)
+	b.under_eaves(Color("b98a55"), w * 0.86, d * 0.8, 0.0, low, 0.7)
+	k.tone = dark
+	b.hip(w + 1.25, d + 1.25, w * 0.62, low - 0.05, low + roof - 0.3, 0.35, 0.75)
+	k.made = MeshKit.M_TILE
 	k.tone = tile
-	b.hip(w + 0.95, d + 0.95, w * 0.62, low + 0.28, low + roof, 0.3, 0.55)
-	k.tone = dark   # ridge with turned-up ends
-	k.beam(Vector3(-w * 0.66, low + roof + 0.05, 0), Vector3(w * 0.66, low + roof + 0.05, 0), 0.4, 0.4)
-	for s: float in [-1.0, 1.0]:
-		b.post(Vector3(w * 0.66 * s, low + roof, 0), 0.95, 0.42, 0.5, Vector3(0.3 * s, 0, 0))
-	b.hip_rows(dark, 11, w + 0.95, d + 0.95, w * 0.62, low + 0.28, low + roof, 0.55)
+	b.hip(w + 1.0, d + 1.0, w * 0.62, low + 0.28, low + roof, 0.25, 0.8)
+	k.made = MeshKit.M_PLAIN
+	k.tone = dark.lerp(Color("d9c49a"), 0.35)   # ridge and ribs in lime mortar, their tips turned up
+	b.hip_ribs(w + 1.0, d + 1.0, w * 0.62, low + 0.28, low + roof, 0.8, 0.38, 0.27)
 
 
 ## Walls of a masonry gate: brick marks, a pale course, parapet with low teeth on both faces.
 static func _masonry(k: MeshKit, b: Kit, half: float, h: float, z: float, holes: Array, tone: Color, dark: Color, pale: Color, teeth: int) -> void:
 	k.tone = tone
+	k.made = MeshKit.M_BRICK
 	var from := b.mark()
 	b.slab(Kit.arched(half, half - 0.5, h, holes), -z, z)
 	b.faces(from, func(p: Vector3, n: Vector3) -> Color:
@@ -140,29 +143,29 @@ static func _masonry(k: MeshKit, b: Kit, half: float, h: float, z: float, holes:
 			return dark.darkened(0.25)
 		return Color(0, 0, 0, 0))
 	for s: float in [-1.0, 1.0]:
+		k.made = MeshKit.M_PLAIN
 		for q: Array in holes:
 			b.ring(pale, q, z * s, s, 0.65 if holes.size() == 1 else 0.42)
+			_joints(b, dark, q, z * s, s, 0.65 if holes.size() == 1 else 0.42)
 		b.quad(pale, Vector3(-half + 0.5, h - 1.0, z * s), Vector3(half - 0.5, h - 1.0, z * s), Vector3(half - 0.5, h - 0.65, z * s), Vector3(-half + 0.5, h - 0.65, z * s), Vector3(0, 0, s))
-		# bricks that show, kept off the arches
-		var row := 0
-		var y := 0.5
-		while y < h - 1.5:
-			var x := -half + 1.2 + 0.75 * (row % 3)
-			while x < half - 0.9:
-				var free := true
-				for q: Array in holes:
-					if absf(x - q[0]) < q[1] + 1.15 and y < q[2] + q[3] + 0.75:
-						free = false
-				if free:
-					b.plate(dark if (row + int(x * 2.0)) % 3 != 0 else pale, Vector3(x, y, z * s), 0.95, 0.34, Vector3(0, 0, s))
-				x += 2.6
-			y += 0.95
-			row += 1
 		if teeth > 0:
+			k.made = MeshKit.M_BRICK
 			k.tone = tone
 			k.box(Vector3(half * 2.0 - 1.0, 0.55, 0.45), Vector3(0, h + 0.27, (z - 0.25) * s))
 			for i in teeth:
 				k.box(Vector3(0.95, 0.65, 0.45), Vector3(lerpf(-half + 1.1, half - 1.1, float(i) / (teeth - 1)), h + 0.85, (z - 0.25) * s))
+	k.made = MeshKit.M_PLAIN
+
+
+## The wedge-shaped stones of an arch: the joints between them.
+static func _joints(b: Kit, dark: Color, q: Array, z: float, s: float, wide: float) -> void:
+	for i in 11:
+		var a := PI * i / 10.0
+		var p := Vector2(q[0] + cos(a) * q[1], q[2] + sin(a) * q[3])
+		var d := (p - Vector2(q[0], q[2])).normalized()
+		var n := Vector2(-d.y, d.x) * 0.05
+		var e := p + d * wide
+		b.quad(dark, Vector3(p.x - n.x, p.y - n.y, z), Vector3(p.x + n.x, p.y + n.y, z), Vector3(e.x + n.x, e.y + n.y, z), Vector3(e.x - n.x, e.y - n.y, z), Vector3(0, 0, s), 0.1)
 
 
 static func _one_arch(k: MeshKit, b: Kit, half: float, tone: Color, dark: Color, pale: Color, tile: Color, h: float) -> void:
@@ -176,14 +179,16 @@ static func _tay_do(k: MeshKit, b: Kit) -> void:
 	var holes := [[-8.2, 2.9, 3.2, 2.6], [0.0, 2.9, 3.7, 2.8], [8.2, 2.9, 3.2, 2.6]]
 	k.tone = tone
 	var from := b.mark()
+	k.made = MeshKit.M_CLAY
 	b.slab(Kit.arched(15.0, 14.5, 8.6, holes), -4.0, 4.0)
 	b.faces(from, func(p: Vector3, n: Vector3) -> Color:
 		return Color("cfc9b8") if n.y > 0.6 else (Color("6e675b") if absf(n.z) < 0.5 and absf(p.x) < 13.0 else Color(0, 0, 0, 0)))
 	k.tone = Color("cfc9b8")   # one long course on top, worn: the pavilion is gone
-	k.box(Vector3(29.4, 0.55, 8.4), Vector3(0, 8.6, 0))
+	k.box(Vector3(29.4, 0.55, 8.4), Vector3(0, 8.6, 0), 0.12)
 	k.tone = tone
 	for q: Array in [[-11.8, 2.6, 0.7], [-5.5, 3.4, 0.5], [3.6, 2.8, 0.7], [11.4, 3.6, 0.55]]:
 		b.block(Vector3(q[1], q[2], 2.2), Vector3(q[0], 8.85, -2.2), Vector2(0.9, 0.9))
+	k.made = MeshKit.M_PLAIN
 	for i in 8:   # slabs, grass in the joints
 		b.floor_patch(dark, Vector3(-12.6 + 3.6 * i, 8.87, 0.9 if i % 2 == 0 else -0.6), 0.1, 6.2)
 	b.floor_patch(dark, Vector3(0, 8.87, 0.8), 29.0, 0.1)

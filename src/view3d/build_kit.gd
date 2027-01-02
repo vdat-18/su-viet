@@ -11,7 +11,7 @@ const WOOD := Color("7a5230")
 const WOOD_DARK := Color("4f3320")
 const WOOD_PALE := Color("a9793f")
 const BAMBOO := Color("b9a24e")
-const STRAW := Color("d3a84f")
+const STRAW := Color("cfa85c")
 const STRAW_DARK := Color("9c7433")
 const STRAW_PALE := Color("ead08a")
 const EARTH := Color("a98a5a")
@@ -21,7 +21,7 @@ const PLASTER := Color("e2c48e")
 const HOLE := Color("2a1a12")
 
 var k: MeshKit
-var _p := {}   # colour -> [points, triangles]
+var _p := {}   # [colour, what it is made of] -> [points, triangles]
 
 
 func _init(kit: MeshKit) -> void:
@@ -32,19 +32,20 @@ func _init(kit: MeshKit) -> void:
 
 ## Four corners of a flat patch, seen from the side `out`; collected, drawn by flush().
 func quad(tone: Color, a: Vector3, b: Vector3, c: Vector3, d: Vector3, out: Vector3, lift := 0.05) -> void:
-	if not _p.has(tone):
-		_p[tone] = [PackedVector3Array(), PackedInt32Array()]
+	var key := [tone, k.made]
+	if not _p.has(key):
+		_p[key] = [PackedVector3Array(), PackedInt32Array()]
 	var n := (c - a).cross(b - a).normalized()
 	var turn := n.dot(out) < 0.0
 	if turn:
 		n = -n
 	n *= lift
-	var pts: PackedVector3Array = _p[tone][0]
+	var pts: PackedVector3Array = _p[key][0]
 	var i := pts.size()
 	pts.append_array([a + n, b + n, c + n, d + n])
-	var t: PackedInt32Array = _p[tone][1]
+	var t: PackedInt32Array = _p[key][1]
 	t.append_array([i, i + 2, i + 1, i, i + 3, i + 2] if turn else [i, i + 1, i + 2, i, i + 2, i + 3])
-	_p[tone] = [pts, t]
+	_p[key] = [pts, t]
 
 
 ## A patch on an upright wall that looks along `out` (x or z axis): middle, width, height.
@@ -60,14 +61,16 @@ func floor_patch(tone: Color, mid: Vector3, w: float, d: float, lift := 0.03) ->
 
 
 func flush() -> void:
-	var was := [k.line, k.tone]
+	var was := [k.line, k.tone, k.made]
 	k.line = 0.0
-	for tone: Color in _p:
-		k.tone = tone
-		k.solid(_p[tone][0], _p[tone][1])
+	for key: Array in _p:
+		k.tone = key[0]
+		k.made = key[1]
+		k.solid(_p[key][0], _p[key][1])
 	_p.clear()
 	k.line = was[0]
 	k.tone = was[1]
+	k.made = was[2]
 
 
 # ---------------------------------------------------------------- repainting
@@ -220,48 +223,130 @@ func gable(wide: float, deep: float, low: float, high: float, thick := 0.3, sag 
 
 
 ## Hipped roof with four slopes: half width and depth at the eaves, half length of the ridge, heights, and how much the
-## corners turn up. 62 triangles.
+## corners turn up: the eaves run level in the middle and sweep up and out at the corners. 108 triangles.
 func hip(wide: float, deep: float, ridge: float, low: float, high: float, thick := 0.3, curl := 0.0, mid_y := 0.38) -> void:
-	var ring8 := func(w: float, d: float, y: float, up: float) -> PackedVector3Array:
-		return PackedVector3Array([Vector3(-w, y + up, -d), Vector3(-w, y, 0), Vector3(-w, y + up, d), Vector3(0, y, d),
-			Vector3(w, y + up, d), Vector3(w, y, 0), Vector3(w, y + up, -d), Vector3(0, y, -d)])
-	k.loft([ring8.call(wide * 0.96, deep * 0.96, low - thick, curl), ring8.call(wide, deep, low, curl),
-		ring8.call(lerpf(wide, ridge, 0.5), deep * 0.5, lerpf(low, high, mid_y), curl * 0.12), ring8.call(ridge, 0.12, high, 0.0)])
+	var ring := func(w: float, d: float, y: float, up: float, out: float) -> PackedVector3Array:
+		var o := PackedVector3Array()
+		var at := func(u: float, v: float) -> void:   # u, v = -1..1 along the two sides
+			var c := pow(absf(u) * absf(v), 3.0)
+			o.append(Vector3(w * u * (1.0 + out * c), y + up * c, d * v * (1.0 + out * c)))
+		for q: Array in [[-1.0, -1.0], [-1.0, -0.6], [-1.0, 0.6], [-1.0, 1.0], [-0.72, 1.0], [0.0, 1.0], [0.72, 1.0], [1.0, 1.0], [1.0, 0.6], [1.0, -0.6], [1.0, -1.0], [0.72, -1.0], [0.0, -1.0], [-0.72, -1.0]]:
+			at.call(q[0], q[1])
+		return o
+	k.loft([ring.call(wide * 0.95, deep * 0.94, low - thick, curl, 0.03), ring.call(wide, deep, low, curl, 0.04),
+		ring.call(lerpf(wide, ridge, 0.5), deep * 0.5, lerpf(low, high, mid_y), curl * 0.16, 0.0), ring.call(ridge, 0.12, high, 0.0, 0.0)])
 
 
-## Rows of tiles on the two long slopes of the hip() with the same numbers, which lie on its skin. 4 triangles a row and side.
-func hip_rows(tone: Color, n: int, wide: float, deep: float, ridge: float, low: float, high: float, curl := 0.0, mid_y := 0.38, w := 0.16, reach := 0.86) -> void:
-	var at := func(u: float, row: int, s: float) -> Vector3:
-		match row:
-			0: return Vector3(wide * u, low + curl * absf(u), deep * s)
-			1: return Vector3(lerpf(wide, ridge, 0.5) * u, lerpf(low, high, mid_y) + curl * 0.12 * absf(u), deep * 0.5 * s)
-		return Vector3(ridge * u, high, 0.12 * s)
-	for i in n:
-		var u := lerpf(-reach, reach, float(i) / (n - 1))
-		var d := Vector3(w * 0.5, 0, 0)
-		for s: float in [-1.0, 1.0]:
-			for row in 2:
-				var a: Vector3 = at.call(u, row, s)
-				var b: Vector3 = at.call(u, row + 1, s)
-				quad(tone, a - d, a + d, b + d, b - d, Vector3(0, 1, 0.3 * s), 0.14)
+## What lies on the edges of that hip() (the same numbers): four ribs that end in an upturned tip, and the ridge, a little
+## higher at its two ends. `w` = how thick. 100 triangles.
+func hip_ribs(wide: float, deep: float, ridge: float, low: float, high: float, curl := 0.0, mid_y := 0.38, w := 0.3) -> void:
+	for x: float in [-1.0, 1.0]:
+		for z: float in [-1.0, 1.0]:
+			k.tube(PackedVector3Array([Vector3(ridge * x, high, 0), Vector3(lerpf(wide, ridge, 0.5) * x, lerpf(low, high, mid_y) + curl * 0.16 + w * 0.3, deep * 0.5 * z),
+				Vector3(wide * 1.03 * x, low + curl + w * 0.3, deep * 1.03 * z), Vector3(wide * 1.03 * x + 0.3 * x, low + curl * 1.35 + 0.35, deep * 1.03 * z + 0.25 * z)]), w * 0.62, w * 0.3, 3)
+	k.tube(PackedVector3Array([Vector3(-ridge - 0.25, high + 0.5, 0), Vector3(-ridge * 0.72, high + 0.12, 0), Vector3(ridge * 0.72, high + 0.12, 0), Vector3(ridge + 0.25, high + 0.5, 0)]), w, w, 4)
 
 
-## Two courses of straw and a ridge tied down: what makes a roof of thatch. 84 triangles and 8 for each seam.
+## Thatch on a house with two gables: one thick soft skin, its eaves cut unevenly, darker straw below it, a roll of straw along
+## the ridge held by pairs of bamboo pins (`seams` of them). About 230 triangles. `low`, `high`: eaves and ridge.
 func thatch(wide: float, deep: float, low: float, high: float, tone: Color, dark: Color, seams := 4) -> void:
-	var was := k.made
+	_straw(wide, deep, low, high, wide * 0.97, 0.0, tone, dark, seams)
+
+
+## The same with four slopes, as most houses of the delta have it: the straw comes down over the gables too.
+func thatch_hip(wide: float, deep: float, low: float, high: float, ridge: float, tone: Color, dark: Color, seams := 3) -> void:
+	_straw(wide, deep, low, high, ridge, 1.0, tone, dark, seams)
+
+
+func _straw(wide: float, deep: float, low: float, high: float, ridge: float, hips: float, tone: Color, dark: Color, seams: int) -> void:
+	var was := [k.made, k.soft]
 	k.made = MeshKit.M_STRAW
+	k.soft = 0.45
+	# round the eaves: where (-1..1 along x and z), from the left back corner on
+	var round_: Array[Vector2] = []
+	for i in 2:
+		round_.append(Vector2(-1.0, -0.9 + 1.2 * i))
+	for i in 7:
+		round_.append(Vector2(-0.95 + 1.9 * i / 6.0, 1.0))
+	for i in 2:
+		round_.append(Vector2(1.0, 0.9 - 1.2 * i))
+	for i in 7:
+		round_.append(Vector2(0.95 - 1.9 * i / 6.0, -1.0))
+	var ring := func(w: float, d: float, y: float, torn: float, sag: float) -> PackedVector3Array:
+		var o := PackedVector3Array()
+		for i in round_.size():
+			var u := round_[i]
+			var t := torn * [0.1, 0.8, 0.3, 1.0, 0.0, 0.65, 0.35][(i * 3 + i / 7) % 7] as float   # cut by hand
+			o.append(Vector3(w * u.x * (1.0 + 0.05 * t), y - t - sag * (1.0 - u.x * u.x), d * u.y * (1.0 + 0.10 * t)))
+		return o
+	var h := high - low
+	var half := lerpf(wide * 0.985, lerpf(wide, ridge, 0.42), hips)
+	var near := lerpf(wide * 0.97, lerpf(wide, ridge, 0.78), hips)
 	k.tone = dark
-	gable(wide, deep, low, high - 0.35, 0.4)
+	k.loft([ring.call(wide * 0.93, deep * 0.94, low - 0.62, 0.28, 0.0), ring.call(wide * 0.95, deep * 0.97, low - 0.2, 0.0, 0.0), ring.call(half * 0.9, deep * 0.55, low + h * 0.3, 0.0, 0.0)])
 	k.tone = tone
-	gable(wide * 0.95, deep * 0.76, lerpf(low, high, 0.26), high + 0.1, 0.36)
-	k.tone = dark
-	k.beam(Vector3(-wide * 0.97, high + 0.15, 0), Vector3(wide * 0.97, high + 0.15, 0), 0.85, 0.36)
-	var xs := []
-	for i in seams:
-		xs.append(lerpf(-wide * 0.8, wide * 0.8, (i + 0.5) / seams) + 0.25 * (i % 2))
-	strips(dark, xs, deep * 0.76, lerpf(low, high, 0.26), high + 0.1, 0.16, 0.2, 0.84)
-	fringe(tone, wide * 0.93, deep * 0.76, lerpf(low, high, 0.26), deep * 0.2, lerpf(low, high, 0.26) * 0.25 + low * 0.75 - lerpf(low, high, 0.26), 7)
-	k.made = was
+	k.loft([ring.call(wide * 0.99, deep * 0.985, low - 0.3, 0.3, 0.0), ring.call(wide, deep, low + 0.1, 0.0, 0.0), ring.call(half, deep * 0.60, low + h * 0.50, 0.0, 0.03 * h),
+		ring.call(near, deep * 0.24, low + h * 0.87, 0.0, 0.05 * h), ring.call(ridge * 0.985, 0.14, high, 0.0, 0.05 * h)])
+	# the ridge: a roll that hangs a little in the middle
+	var along := PackedVector3Array()
+	for u: float in [-1.0, -0.5, 0.0, 0.5, 1.0]:
+		along.append(Vector3((ridge + 0.18) * u, high + 0.12 - 0.05 * h * (1.0 - u * u), 0))
+	k.made = MeshKit.M_WOOD   # upright stripes: bundles bound side by side
+	k.tone = dark.lerp(tone, 0.45)
+	k.soft = 0.7
+	k.tube(along, 0.42, 0.42, 6)
+	k.made = MeshKit.M_PLAIN
+	k.soft = 0.0
+	var line := k.line
+	k.line = 0.6
+	for i in seams:   # pins: two sticks that cross over the ridge
+		var x := lerpf(-ridge, ridge, (i + 0.5) / seams) + 0.12 * (i % 2)
+		for s: float in [-1.0, 1.0]:
+			k.tone = BAMBOO if s > 0.0 else dark.darkened(0.25)
+			k.tube(PackedVector3Array([Vector3(x + 0.34 * s, high + 0.82, -0.35 * s), Vector3(x + 0.06 * s, high + 0.5, 0.2 * s), Vector3(x - 0.36 * s, high - h * 0.2, deep * 0.27 * s + 0.1)]), 0.09, 0.07, 3)
+	k.line = line
+	k.made = was[0]
+	k.soft = was[1]
+
+
+## The thatched saddle roof of the houses on the bronze drums: the ridge rises by `horn` and reaches out by `out` at both ends,
+## the eaves follow a little. Half width and depth at the eaves. About 170 triangles.
+func saddle(wide: float, deep: float, low: float, high: float, horn: float, out: float, tone: Color, dark: Color) -> void:
+	var was := [k.made, k.soft]
+	k.made = MeshKit.M_STRAW
+	k.soft = 0.35
+	var crest := PackedVector3Array()
+	for lay in 2:   # the darker under layer, then the skin
+		var ribs := []
+		for i in 9:
+			var u := -1.0 + 0.25 * i
+			var up := horn * u * u * (0.6 + 0.4 * absf(u))
+			var xr := (wide + out * u * u) * u * (1.0 if lay == 1 else 0.96)
+			var xe := (wide + out * 0.25 * u * u) * u * (1.0 if lay == 1 else 0.97)
+			var d := deep * (1.0 - 0.10 * u * u) * (0.94 if lay == 0 else 1.0)
+			var e := low + up * 0.32 - (0.42 if lay == 0 else 0.0) - 0.14 * (i * 5 % 3)
+			var m := lerpf(low + up * 0.4, high + up, 0.52) - 0.05
+			var r := high + up - (0.3 if lay == 0 else 0.0)
+			ribs.append(PackedVector3Array([Vector3(xe, e - 0.2, -d * 0.97), Vector3(xr, r - 0.45, 0), Vector3(xe, e - 0.2, d * 0.97), Vector3(xe, e + 0.15, d), Vector3((xe + xr) * 0.5, m, d * 0.55), Vector3(xr, r, 0.12),
+				Vector3(xr, r, -0.12), Vector3((xe + xr) * 0.5, m, -d * 0.55), Vector3(xe, e + 0.15, -d)]))
+			if lay == 1:
+				crest.append(Vector3(xr * 1.01, r + 0.08, 0))
+		k.tone = dark if lay == 0 else tone
+		k.loft(ribs)
+	k.made = MeshKit.M_WOOD
+	k.tone = dark.lerp(tone, 0.4)
+	k.tube(crest, 0.3, 0.3, 5)
+	k.made = was[0]
+	k.soft = was[1]
+
+
+## The two birds at the ends of such a ridge, as on the drums: x and height of the end.
+func birds(x: float, y: float) -> void:
+	for s: float in [-1.0, 1.0]:
+		k.tone = WOOD
+		k.tube(PackedVector3Array([Vector3((x - 0.45) * s, y - 0.35, 0), Vector3((x + 0.05) * s, y + 0.3, 0), Vector3((x + 0.45) * s, y + 0.42, 0)]), 0.17, 0.25, 5)
+		k.tone = Color("e6d2a5")
+		k.beam(Vector3((x + 0.4) * s, y + 0.42, 0), Vector3((x + 1.15) * s, y + 0.12, 0), 0.18, 0.18)
 
 
 ## Straw hanging over an edge at (z = +-deep, y): `n` teeth on each side, `run` further out and `fall` (negative) lower.
@@ -272,6 +357,33 @@ func fringe(tone: Color, wide: float, deep: float, y: float, run: float, fall: f
 			var x := -wide + w * i
 			var long := [1.0, 0.72, 0.9, 0.6, 1.05][(i * 2 + int(s)) % 5] as float
 			quad(tone, Vector3(x, y, deep * s), Vector3(x + w, y, deep * s), Vector3(x + w * 0.72, y + fall * long, (deep + run * long) * s), Vector3(x + w * 0.3, y + fall * long, (deep + run * long) * s), Vector3(0, 1, 0.5 * s), 0.1)
+
+
+## A tiled roof with two gables: the dark edge of the lower tiles, the skin of scale tiles, a plastered ridge that rises at its
+## ends. 110 triangles.
+func tiles(wide: float, deep: float, low: float, high: float, tone: Color, dark: Color, ridge: Color, sag := 0.07) -> void:
+	var was := k.made
+	k.tone = dark
+	gable(wide, deep, low - 0.2, high - 0.15, 0.3, sag)
+	k.made = MeshKit.M_TILE
+	k.tone = tone
+	gable(wide * 0.97, deep * 0.96, low + 0.05, high, 0.26, sag)
+	k.made = MeshKit.M_PLAIN
+	k.tone = ridge
+	k.tube(PackedVector3Array([Vector3(-wide, high + 0.62, 0), Vector3(-wide * 0.8, high + 0.16, 0), Vector3(wide * 0.8, high + 0.16, 0), Vector3(wide, high + 0.62, 0)]), 0.34, 0.34, 4)
+	for s: float in [-1.0, 1.0]:   # the edge along each gable
+		for z: float in [-1.0, 1.0]:
+			k.beam(Vector3(wide * 0.95 * s, high + 0.12, 0), Vector3(wide * 0.95 * s, low + 0.2, deep * 0.93 * z), 0.3, 0.2)
+	k.made = was
+
+
+## The shadow an overhanging roof throws on the walls of a box (half width, half depth, middle z), `deep` down from `top`.
+## Wall tone in, one step darker and cooler out; 8 triangles.
+func under_eaves(tone: Color, w: float, d: float, mid_z: float, top: float, deep := 0.8) -> void:
+	var dark := tone * Color(0.52, 0.50, 0.62)
+	for s: float in [-1.0, 1.0]:
+		plate(dark, Vector3(0, top - deep * 0.5, mid_z + d * s), w * 2.0, deep, Vector3(0, 0, s), 0.03)
+		plate(dark, Vector3(w * s, top - deep * 0.35, mid_z), d * 2.0, deep * 0.7, Vector3(s, 0, 0), 0.03)
 
 
 ## The gable wall that fills the triangle under a saddle roof.

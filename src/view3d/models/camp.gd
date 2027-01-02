@@ -5,7 +5,7 @@ extends RefCounted
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Kit := preload("res://src/view3d/build_kit.gd")
 const SIZE := Vector3(13.0, 4.6, 9.6)
-const TRIS := 420
+const TRIS := 720
 const VARIANTS := 1
 
 
@@ -30,10 +30,16 @@ static func build(k: MeshKit, _variant := 0) -> void:
 	k.tone = Color("8a5a33")
 	for x: float in [2.0, 5.2]:
 		k.beam(Vector3(x, 0, -1.3), Vector3(x, 2.9, -1.3), 0.26, 0.26, Vector3.FORWARD)
-	k.tone = Color("d7b25a")
-	k.beam(Vector3(3.6, 0.55, -4.2), Vector3(3.6, 3.15, -0.9), 4.4, 0.32)
-	for i in 3:
-		b.quad(Color("a47a36"), Vector3(1.5, 1.1 + 0.75 * i, -3.2 + 0.95 * i), Vector3(5.7, 1.1 + 0.75 * i, -3.2 + 0.95 * i), Vector3(5.7, 1.22 + 0.75 * i, -3.05 + 0.95 * i), Vector3(1.5, 1.22 + 0.75 * i, -3.05 + 0.95 * i), Vector3(0, 1, -0.5), 0.26)
+	k.made = MeshKit.M_STRAW
+	for i in 6:   # bundles side by side, no two as long
+		k.tone = [Color("d7b25a"), Color("c49c46"), Color("e2c470")][(i * 2) % 3]
+		var x := 1.75 + 0.74 * i
+		var low := 0.14 * float((i * 5) % 4)
+		k.beam(Vector3(x, 0.5, -4.25 - low), Vector3(x, 3.2 + 0.2 * low, -0.9 + 0.5 * low), 0.8, 0.34)
+	k.made = MeshKit.M_PLAIN
+	k.tone = Color("8a6230")
+	for t: float in [0.35, 0.75]:
+		k.beam(Vector3(1.3, lerpf(0.5, 3.2, t) + 0.22, lerpf(-4.25, -0.9, t) - 0.15), Vector3(5.9, lerpf(0.5, 3.2, t) + 0.22, lerpf(-4.25, -0.9, t) - 0.15), 0.12, 0.12)
 	# the fire
 	k.tone = Color("8d8577")
 	for i in 6:
@@ -55,6 +61,8 @@ static func build(k: MeshKit, _variant := 0) -> void:
 		k.beam(Vector3(-5.0 + 0.8 * i, 0, -2.9), Vector3(-4.8 + 0.8 * i, 3.9, -3.7), 0.13, 0.13, Vector3.FORWARD)
 		k.tone = Color("dcdacb")
 		k.cone(0.2, 0.7, Vector3(-4.8 + 0.8 * i, 3.85, -3.7), 4)
-	k.tone = Color("7a4a2e")
-	k.lathe(PackedVector2Array([Vector2(0.3, 0), Vector2(0.62, 0.5), Vector2(0.34, 1.05)]), 7, Vector3(-5.0, 0, 2.6))
+	k.soft = 0.5
+	k.tone = Color("8a4a2c")
+	k.lathe(PackedVector2Array([Vector2(0.3, 0), Vector2(0.62, 0.5), Vector2(0.34, 1.05), Vector2(0.42, 1.2)]), 7, Vector3(-5.0, 0, 2.6))
+	k.soft = 0.0
 	b.flush()

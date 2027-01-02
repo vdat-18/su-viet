@@ -48,12 +48,16 @@ static func _hill(k: MeshKit, rings: Array, seed_: int, sides := 11) -> void:
 			var a := -TAU * i / sides
 			rib.append(Vector3(cos(a) * q[0] * wob[i], q[2], sin(a) * q[1] * wob[i]))
 		ribs.append(rib)
+	k.soft = 0.4
 	k.loft(ribs)
+	k.soft = 0.0
 
 
 static func _bag(k: MeshKit, b: Kit, at: Vector3, turn: float, i: int, s := 1.0) -> void:
 	k.tone = BAG if i % 3 != 1 else BAG_DARK
+	k.soft = 0.45
 	b.block(Vector3(1.35, 0.62, 0.85) * s, at, Vector2(0.78, 0.68), turn)
+	k.soft = 0.0
 
 
 ## A curved row of sandbags about `mid`.
@@ -93,16 +97,20 @@ static func _dong_khe(k: MeshKit, b: Kit) -> void:
 	k.tone = Color("5e3d22")
 	k.box(Vector3(8.4, 0.35, 5.8), Vector3(0.6, 5.4, -0.2))
 	from = b.mark()
+	k.made = MeshKit.M_CLAY
 	k.tone = SOIL
 	b.block(Vector3(8.0, 0.95, 5.4), Vector3(0.6, 5.55, -0.2), Vector2(0.84, 0.76))
 	b.tops(from, Color("8f8a4e"))
+	k.made = MeshKit.M_PLAIN
 	# lookout on the corner
 	k.tone = Color("6b4526")
 	for x: float in [-5.3, -3.1]:
 		for z: float in [-3.5, -1.3]:
 			k.beam(Vector3(x, 1.6, z), Vector3(x, 7.0, z), 0.24, 0.24, Vector3.FORWARD)
 	k.tone = Color("94683a")
+	k.made = MeshKit.M_WOOD
 	k.box(Vector3(2.9, 1.1, 2.9), Vector3(-4.2, 6.9, -2.4))
+	k.made = MeshKit.M_PLAIN
 	k.tone = Color("6a6a4a")
 	k.lathe(PackedVector2Array([Vector2(2.3, 8.3), Vector2(2.35, 8.5), Vector2(0.1, 9.6)]), 4, Vector3(-4.2, 0, -2.4))
 	k.tone = Color("6b4526")
@@ -123,6 +131,7 @@ static func _a1(k: MeshKit, b: Kit) -> void:
 	_hill(k, [[13.2, 10.4, -0.1], [11.6, 9.0, 0.3], [7.6, 6.3, 0.45], [6.0, 4.9, 2.4], [5.2, 4.0, 2.7]], 54, 15)
 	b.faces(from, func(p: Vector3, n: Vector3) -> Color: return SOIL_PALE if p.y > 2.5 and n.y > 0.5 else (Color("93592f") if p.y > 0.6 and n.x + n.z < 0.0 else Color(0, 0, 0, 0)))
 	# a concrete bunker sunk into the top, 9.2 m wide as in 2D
+	k.made = MeshKit.M_CLAY
 	k.tone = CONCRETE
 	k.loft([PackedVector3Array([Vector3(-4.7, 2.3, -2.7), Vector3(-4.7, 2.3, 2.7), Vector3(4.7, 2.3, 2.7), Vector3(4.7, 2.3, -2.7)]),
 		PackedVector3Array([Vector3(-4.3, 5.1, -2.35), Vector3(-4.3, 5.1, 2.35), Vector3(4.3, 5.1, 2.35), Vector3(4.3, 5.1, -2.35)])])
@@ -133,6 +142,7 @@ static func _a1(k: MeshKit, b: Kit) -> void:
 	k.loft([PackedVector3Array([Vector3(-4.3, 5.9, -2.6), Vector3(-4.0, 5.9, 0.2), Vector3(-0.5, 5.9, 0.9), Vector3(3.2, 5.9, 0.1), Vector3(4.4, 5.9, -2.6)]),
 		PackedVector3Array([Vector3(-3.5, 6.75, -2.3), Vector3(-3.1, 6.75, -0.6), Vector3(-0.5, 6.95, -0.2), Vector3(2.5, 6.75, -0.7), Vector3(3.6, 6.75, -2.3)])])
 	b.tops(from, SOIL_PALE)
+	k.made = MeshKit.M_PLAIN
 	for i in 4:
 		_bag(k, b, Vector3(-3.6 + 1.5 * i, 5.95, 2.0), 0.08 * (i % 3 - 1), i)
 	for q: Array in [[3.0, 1.9, 0.9, 0.5], [3.9, 0.9, 0.7, 0.8], [-3.9, 0.9, 0.5, 0.9]]:   # soot and chips on the slab
