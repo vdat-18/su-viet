@@ -3,15 +3,15 @@
  "voice_packs_total": 39201204,
  "voice_pack_max": 1641496,
  "art_packs": 39,
- "art_packs_total": 35698216,
+ "art_packs_total": 35827856,
  "art_pack_max": 2371560,
  "voice_legacy": 0,
- "first_visit": 53440486,
+ "first_visit": 53452294,
  "manifest": 3231,
  "wasm": 39514754,
  "wasm_gzip": 10114291,
- "pck": 13925732,
+ "pck": 13937540,
  "voice": 39201204,
  "shell": 20391,
- "total": 129325110
+ "total": 129537330
 }
