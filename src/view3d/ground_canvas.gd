@@ -95,8 +95,9 @@ func _wanted() -> bool:
 		return true
 	if run.boons != null and not (run.boons.burns.is_empty() and run.boons.rings.is_empty() and run.boons.darts.is_empty()):
 		return true
-	for e: Unit in run.enemies:
-		if is_instance_valid(e) and _marked(e):
+	var hills: bool = not get_parent()._even
+	for e: Unit in run.enemies:   # as _marked(), written out: a crowd is asked in every frame
+		if is_instance_valid(e) and (e.stuck_t > 0.0 or (e.recover_t > 0.0 and e.kind == "light") or e.foe == "shield" or (hills and (e.wind_t > 0.0 or e.charge_t > 0.7))):
 			return true
 	for m in run._modules():
 		if m == null or m == run.coach or m == run.boons or (painted and m == run.rule):
