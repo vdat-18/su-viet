@@ -198,7 +198,7 @@ func t_parts() -> Array:
 	var run: Node = main.current
 	if frames < 5 or turned.size() < 4:
 		e.append("built in %d frames, the drum stood in %d places" % [frames, turned.size()])
-	if not run.is_built or not run.can_process() or not run.visible or run.state != "intro":
+	if not run.is_built or not run.can_process() or run.visible != (run.view3d == null) or run.state != "intro":
 		e.append("the battle does not stand after the change")
 	var briefing := false
 	for n in run.hud.get_children():
