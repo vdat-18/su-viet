@@ -12,6 +12,7 @@ var pen: Node2D
 var _was := false
 var _font: Font
 var _mark := 0.0          # 0..1, the gold point over the hero
+var _calls := {}          # the words of hit_fx.gd in this picture: battle point -> where it went (asked three times for each)
 var _in_wood: Array[Unit] = []  # enemies under the trees, looked up every few frames
 
 
@@ -45,6 +46,7 @@ func _wanted() -> bool:
 func _paint() -> void:
 	var screen := Rect2(Vector2.ZERO, view.canvas)
 	view.extras.said.clear()
+	_calls.clear()
 	if run.elites != null and is_instance_valid(run.elites.champ) and run.elites._marks.size() > 1 and is_instance_valid(run.elites._marks[1]):
 		_at(view.head(run.elites.champ) + Vector2(0, -16), 1.2)
 		run.elites._marks[1].paint(pen)
@@ -173,5 +175,10 @@ func place(at: Vector2, wide: float) -> Vector2:
 	var p: Vector2 = view.to_screen(at, 1.5)
 	if wide <= 0.0:
 		return p
+	if _calls.has(at):
+		return _calls[at]
 	var side := 200.0 if not run.hud_cmd.is_empty() else 0.0
-	return Vector2(clampf(p.x, wide * 0.5 + 8.0, view.canvas.x - side - wide * 0.5 - 8.0), clampf(p.y, 176.0, view.canvas.y - 60.0))
+	p = Vector2(clampf(p.x, wide * 0.5 + 8.0, view.canvas.x - side - wide * 0.5 - 8.0), clampf(p.y, 176.0, view.canvas.y - 60.0))
+	p = view.extras.fit(Rect2(Vector2.ZERO, view.canvas), p, wide * 0.5, 24.0, 12.0)   # not under the thumb buttons, not on each other
+	_calls[at] = p
+	return p

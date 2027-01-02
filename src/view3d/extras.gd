@@ -250,7 +250,7 @@ func arrow(pen: Node2D, screen: Rect2, p: Vector2, tone: Color) -> void:
 	var d := at - inner.get_center()
 	var k := minf(absf(inner.size.x * 0.5 / maxf(absf(d.x), 0.01)), absf(inner.size.y * 0.5 / maxf(absf(d.y), 0.01)))
 	var way := d.normalized()
-	var q: Vector2 = run._clear_of_hud(inner.get_center() + d * k, way, 14.0)
+	var q: Vector2 = fit(screen, run._clear_of_hud(inner.get_center() + d * k, way, 14.0), 23.0, 23.0, 23.0)   # off the HUD towards the middle, then off any words
 	var s := way.orthogonal()
 	DrawKit.disc(pen, q, 23.0, UI.INK)
 	DrawKit.disc(pen, q, 20.0, UI.PAPER)
@@ -373,6 +373,6 @@ static func wide(s: String, px: int) -> float:
 
 
 static func text(pen: Node2D, at: Vector2, s: String, px: int, tone: Color) -> void:
-	var from := at - Vector2(200.0, 0.0)
-	pen.draw_string_outline(UI.FONT_STRONG, from, s, HORIZONTAL_ALIGNMENT_CENTER, 400.0, px, 6, UI.INK)
-	pen.draw_string(UI.FONT_STRONG, from, s, HORIZONTAL_ALIGNMENT_CENTER, 400.0, px, tone)
+	var from := at - Vector2(450.0, 0.0)
+	pen.draw_string_outline(UI.FONT_STRONG, from, s, HORIZONTAL_ALIGNMENT_CENTER, 900.0, px, 6, UI.INK)
+	pen.draw_string(UI.FONT_STRONG, from, s, HORIZONTAL_ALIGNMENT_CENTER, 900.0, px, tone)
