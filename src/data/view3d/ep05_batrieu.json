@@ -3,17 +3,25 @@
  "button": true,
  "cast": {"light": "soldier_north/6", "archer": "soldier_north/7", "heavy": "soldier_north/8", "boss": "general/3", "hero": "hero_young", "ally:spear": "soldier_lac/2", "ally:archer": "soldier_lac/3", "hero_ally": "hero_friend/1"},
  "end": "flee",
- "ground": {"grass": "#5f8a46", "grass2": "#3d6b40", "earth": "#a98a55", "road": "#b99a62", "day": "#eaf3d2", "mist": "#c6dac4"},
+ "ground": {"grass": "#6c8f48", "grass2": "#2f6a4c", "earth": "#9a4e2e", "road": "#c07648", "mud": "#6a4f38", "day": "#eef4d6", "mist": "#cfe6c4"},
  "fog": {"thick": 0.66},
  "view": {"north": 5},
- "water": {"tone": "#5f9a8c", "deep": "#35685f"},
- "features": {"forest": "tree_light/0", "tree": "tree/3"},
- "border": {"north": ["tree_light/0", "tree_light/1", "tree_light/0"], "south": ["old_set/9", "old_set/9", "reeds/1"], "every": 72},
+ "water": {"tone": "#4f9a8e", "deep": "#2f665f"},
+ "features": {"forest": {"m": "tree_light/0", "scale": 1.08}, "tree": "tree/3"},
+ "border": {"north": ["tree_light/0", "tree_light/0", "tree_light/1", "tree/3", "tree_light/0"], "south": ["old_set/9", "meadow/4", "old_set/9", "reeds/1"], "every": 62},
  "props": [
-  {"m": "hill/1", "at": [0.16, -0.3], "s": 1.9, "turn": 20, "haze": 0.45},
-  {"m": "hill/0", "at": [0.52, -0.34], "s": 2.2, "turn": 70, "haze": 0.55},
-  {"m": "hill/1", "at": [0.88, -0.31], "s": 2.0, "turn": 200, "haze": 0.5, "extra": true},
-  {"m": "tree/3", "at": [0.36, -0.08], "s": 1.5},
-  {"m": "tree/3", "at": [0.8, -0.09], "s": 1.6}
- ]
+  {"m": "headland/2", "at": [0.3, -0.34], "s": 0.8, "turn": 4, "haze": 0.45},
+  {"m": "headland/3", "at": [0.62, -0.27], "s": 1.1, "turn": -8, "haze": 0.34},
+  {"m": "headland/2", "at": [0.95, -0.36], "s": 0.75, "turn": 184, "haze": 0.5, "extra": true},
+  {"m": "tree/3", "at": [0.36, -0.06], "s": 1.7},
+  {"m": "tree/3", "at": [0.52, -0.05], "s": 1.5, "turn": 70},
+  {"m": "tree/3", "at": [0.74, -0.055], "s": 1.75, "turn": 160},
+  {"m": "tree/2", "at": [0.44, -0.04], "s": 1.2},
+  {"m": "tree/2", "at": [0.93, -0.05], "s": 1.3, "turn": 40},
+  {"m": "tree/3", "at": [-0.03, 0.72], "s": 1.5, "turn": 30},
+  {"m": "tree/3", "at": [1.03, 0.3], "s": 1.6, "turn": 90},
+  {"m": "tree/4", "at": [0.66, -0.03], "s": 1.1},
+  {"m": "tree/4", "at": [0.285, -0.03], "turn": 50}
+ ],
+ "light": {"from": 282, "high": 36, "sun": "#ffeeb4", "shade": "#5f8f9e", "clouds": 0.9}
 }

@@ -69,7 +69,7 @@ func step(v, run, delta: float, calm: bool) -> void:
 		var p := Vector2(f.x, f.y)
 		if p.distance_squared_to(run.player.position) < 490000.0:
 			var s := f.z * (1.0 if calm else 1.0 + 0.12 * sin(r._t * 0.7 + i))
-			v.fx.flats.lay(p.x * Coords.M, 0.09, p.y * Coords.M, s * 0.7, s * 1.5, 0.6, Color(0.96, 0.93, 0.55, 0.22), 0.0, 0.0)
+			v.fx.flats.lay(p.x * Coords.M, 0.09, p.y * Coords.M, s * 0.7, s * 1.5, 0.6, Color(1.0, 0.95, 0.55, 0.38), 0.0, 0.0)
 
 
 func marks(c: Node2D, run) -> void:

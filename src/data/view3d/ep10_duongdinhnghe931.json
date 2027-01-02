@@ -1,34 +1,26 @@
 {
  "note": "docs/research/3d-trung-dai.md",
  "button": true,
- "cast": {
-  "light": "soldier_han/1",
-  "archer": "soldier_han/2",
-  "heavy": "officer_han/0",
-  "boss": "general/6",
-  "hero": "hero_young",
-  "ally:spear": "soldier_dai/0",
-  "ally:archer": "soldier_dai/1"
- },
+ "cast": {"light": "soldier_han/1", "archer": "soldier_han/2", "heavy": "officer_han/0", "boss": "general/6", "hero": "hero_young", "ally:spear": "soldier_dai/0", "ally:archer": "soldier_dai/1"},
  "end": "calm",
- "ground": {"grass": "#a9b55c", "grass2": "#87994e", "earth": "#b8946a", "road": "#d8b884", "day": "#fbe8d2", "mist": "#d6d8d4"},
- "features": {"palisade": "wall/2", "forest": "tree_light/0"},
+ "ground": {"grass": "#bcae6a", "grass2": "#8b9a68", "earth": "#b58c62", "road": "#e6c898", "day": "#f8f4ee", "mist": "#e6e5de"},
+ "features": {"palisade": "wall/2", "forest": "tree_light/1", "grass": "reeds/0"},
  "view": {"north": 4},
  "props": [
-  {"m": "field/2", "at": [0.215, 0.66], "thin": false},
-  {"m": "field/2", "at": [0.261, 0.66], "thin": false},
+  {"m": "field/0", "at": [0.215, 0.66], "thin": false},
+  {"m": "field/0", "at": [0.261, 0.66], "thin": false},
   {"m": "field/1", "at": [0.215, 0.718], "thin": false},
-  {"m": "field/2", "at": [0.261, 0.718], "thin": false},
-  {"m": "field/2", "at": [0.24, 0.3], "thin": false},
-  {"m": "field/2", "at": [0.286, 0.3], "thin": false},
-  {"m": "field/2", "at": [0.24, 0.358], "thin": false},
+  {"m": "field/0", "at": [0.261, 0.718], "thin": false},
+  {"m": "field/1", "at": [0.24, 0.3], "thin": false},
+  {"m": "field/1", "at": [0.286, 0.3], "thin": false},
+  {"m": "field/1", "at": [0.24, 0.358], "thin": false},
   {"m": "field/1", "at": [0.286, 0.358], "thin": false},
-  {"m": "field/2", "at": [0.3, 0.88], "thin": false},
+  {"m": "field/1", "at": [0.3, 0.88], "thin": false},
   {"m": "field/1", "at": [0.346, 0.88], "thin": false},
   {"m": "field/1", "at": [0.5, 0.13], "thin": false},
-  {"m": "field/2", "at": [0.546, 0.13], "thin": false},
-  {"m": "field/2", "at": [0.5, 0.85], "thin": false},
-  {"m": "field/2", "at": [0.546, 0.85], "thin": false},
+  {"m": "field/1", "at": [0.546, 0.13], "thin": false},
+  {"m": "field/1", "at": [0.5, 0.85], "thin": false},
+  {"m": "field/1", "at": [0.546, 0.85], "thin": false},
   {"m": "hut/0", "at": [-0.035, 0.38], "turn": 80, "s": 1.25},
   {"m": "hut/0", "at": [-0.03, 0.6], "turn": 100, "s": 1.2},
   {"m": "hut/0", "at": [0.2, -0.055], "turn": 8, "s": 1.25},
@@ -41,13 +33,28 @@
   {"m": "hut/3", "at": [0.69, -0.065], "turn": -6},
   {"m": "hut/3", "at": [0.755, -0.05], "turn": 8},
   {"m": "hut/3", "at": [0.83, -0.06], "turn": -4, "extra": true},
-  {"m": "gate/2", "at": [0.94, -0.07], "s": 0.8, "haze": 0.15}
+  {"m": "gate/2", "at": [0.94, -0.07], "s": 0.8, "haze": 0.15},
+  {"m": "goods/1", "at": [0.655, 0.315], "turn": 20, "thin": false},
+  {"m": "goods/0", "at": [0.783, 0.305], "turn": -20, "thin": false},
+  {"m": "goods/0", "at": [0.812, 0.42], "s": 0.9, "turn": 80, "thin": false},
+  {"m": "goods/1", "at": [0.648, 0.69], "turn": 150, "thin": false},
+  {"m": "old_set/12", "at": [0.79, 0.68], "turn": 30, "thin": false},
+  {"m": "flag/0", "at": [0.69, 0.262], "tint": "#8d8a86"},
+  {"m": "flag/0", "at": [0.75, 0.262], "tint": "#8d8a86"},
+  {"m": "peach/0", "at": [0.335, -0.035], "s": 1.1},
+  {"m": "peach/1", "at": [0.155, -0.03], "s": 1.2},
+  {"m": "tree/2", "at": [0.5, -0.05], "s": 1.3},
+  {"m": "rock/3", "at": [0.245, -0.03], "s": 0.8},
+  {"m": "rock/3", "at": [0.4, -0.03], "s": 0.9},
+  {"m": "field/1", "at": [0.09, -0.07], "thin": false}
  ],
  "patches": [
-  {"kind": "trodden", "at": [0.72, 0.5], "r": [24, 29]}
+  {"kind": "trodden", "at": [0.72, 0.5], "r": [20, 24]}
  ],
  "paint": [
   {"t": "road", "pts": [[0.58, 0.5], [0.64, 0.5], [0.69, 0.46], [0.716, 0.37], [0.72, 0.24]], "w": 2.6, "y": 0.015},
   {"t": "road", "pts": [[0.64, 0.5], [0.69, 0.545], [0.716, 0.64], [0.72, 0.76]], "w": 2.6, "y": 0.02}
- ]
+ ],
+ "light": {"from": 286, "high": 41, "sun": "#fff0d6", "shade": "#7a8fba", "clouds": 0.6},
+ "border": {"north": ["tree_light/2", "tree/2", "tree/0", "tree/2", "tree/1"], "south": ["reeds/0", "reeds/1", "reeds/0"], "every": 62}
 }
