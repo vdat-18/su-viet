@@ -13,8 +13,9 @@
   "hero_ally": "hero_friend/7"
  },
  "end": "calm",
- "ground": {"grass": "#b0a050", "grass2": "#8a9a48", "earth": "#c49a5c", "road": "#cda468", "day": "#fff0c8", "mist": "#eee0b8"},
- "water": {"tone": "#8a9a80", "deep": "#6c7c66"},
+ "light": {"from": 264, "high": 34, "sun": "#ffe9c6", "shade": "#8290c6", "clouds": 0.85},
+ "ground": {"grass": "#a8a456", "grass2": "#7c9450", "earth": "#c49a5c", "road": "#cda468", "day": "#fff0c8", "mist": "#eee0b8"},
+ "water": {"tone": "#6f9a90", "deep": "#567c74"},
  "features": {"rock": "rock/3", "hut": "hut/0", "forest": "tree_light/1", "marsh": "none"},
  "props": [
   {"m": "field/0", "at": [0.307, 0.691], "thin": false},

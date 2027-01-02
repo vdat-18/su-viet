@@ -13,6 +13,7 @@
   "folk": "people_new/0"
  },
  "end": "flee",
+ "light": {"from": 250, "high": 48, "sun": "#fff3da", "shade": "#7f9ccc", "clouds": 0.6},
  "ground": {
   "grass": "#b9b264",
   "grass2": "#8f9a4e",
