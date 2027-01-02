@@ -16,7 +16,7 @@ const VARIANTS := 13
 # 1954: 9 submachine gun, camouflage, 10 rifle, 11 machine gun (heavy). 12 commander of the sweep (boss of 23a)
 
 const PINK := Color("e9b48c")
-const TAN := Color("cf9257")
+const TAN := Color("dfa671")
 const NAVY := Color("2c3a63")
 const CREAM := Color("ece3c8")
 const INDIGO := Color("2b3350")

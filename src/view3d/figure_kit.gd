@@ -31,7 +31,7 @@ const INK := Color("241512")
 ##   held: "spear" | "bow" | "crossbow" | "oar" | "sword" | "drum" | "none" (rows), blade: length of the sword, shield: bool or Color}
 ## Cost: about 250 triangles bare; armor 28 a row + cord, trim 28, pads 52, face 24, beard 20, cape 38.
 static func person(k: MeshKit, look: Dictionary, legs := true) -> void:
-	var skin: Color = look.get("skin", Color("d9a06b"))
+	var skin: Color = look.get("skin", Color("e3b081"))
 	var coat: Color = look.get("coat", Color("8a5a2e"))
 	var hem := float(look.get("hem", 0.62))
 	var what := str(look.get("held", "none"))

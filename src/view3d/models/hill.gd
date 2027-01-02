@@ -21,11 +21,15 @@ static func build(k: MeshKit, variant := 0) -> void:
 
 static func _tower(k: MeshKit, at: Vector3, r: float, h: float, salt: float, i: int) -> void:
 	var n := 10 if i == 0 else 8
+	k.made = MeshKit.M_STONE
+	k.soft = 0.45
 	k.tone = ROCK[i % 3]
 	k.loft([_ring(at, r * 0.96, -3.0, salt, n), _ring(at, r * 0.86, 0.9, salt, n), _ring(at, r, 2.0, salt, n), _ring(at, r * 0.90, h * 0.66, salt, n),
 		_ring(at, r * 0.56, h * 0.93, salt, n)])
 	# woods: a cap, and thickets on the ledges towards the river
 	var top := at + Vector3(0, h * 0.84, 0)
+	k.made = MeshKit.M_LEAF
+	k.soft = 1.0
 	k.tone = GREEN[i % 3]
 	var cap := [Tree_._ring(top, r * 0.78, h * 0.05, salt, 7), Tree_._ring(top, r * 0.42, h * 0.19, salt, 7)]
 	if i == 0:
@@ -37,6 +41,8 @@ static func _tower(k: MeshKit, at: Vector3, r: float, h: float, salt: float, i: 
 		var p := at + Vector3(cos(a) * r * 0.9, y, sin(a) * r * 0.9)
 		k.tone = GREEN[(i + j + 1) % 3]
 		k.loft([Tree_._ring(p, r * 0.27, -0.3, salt + j, 5), Tree_._ring(p, r * 0.13, 1.2, salt + j, 5)])
+	k.made = MeshKit.M_PLAIN
+	k.soft = 0.0
 
 
 ## Ribs and hollows in turn: the light finds the flutes by itself.

@@ -14,7 +14,7 @@ const GOLD := Color("e0a92e")
 
 static func build(k: MeshKit, variant := 0) -> void:
 	Figure.person(k, {"coat": INDIGO, "hem": 0.5, "trim": Color("f0dfb4"), "belt": Color("3b2416"), "legs": Color("2a2438"), "shoes": Color("3b2416"),
-		"skin": Color("dba36c"), "sleeve": INDIGO, "cuff": Color("3b2416"),
+		"skin": Color("e5b280"), "sleeve": INDIGO, "cuff": Color("3b2416"),
 		"pads": GOLD, "face": true, "beard": true, "hat_kind": "none", "cape": RED, "cape_end": 0.34,
 		"held": ["bow", "spear", "oar"][variant]})
 	k.part(MeshKit.P_TORSO, Figure.HIP)

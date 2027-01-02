@@ -73,7 +73,7 @@ static func _trader(k: MeshKit) -> void:
 		k.tone = Color("7a5230")
 		k.beam(Vector3(1.0 * d, 3.5, 5.0), Vector3(1.75 * d, 0.2, 5.9), 0.14, 0.14)
 		k.beam(Vector3(1.62 * d, 0.9, 5.75), Vector3(1.9 * d, -0.7, 6.15), 0.5, 0.12, Vector3.RIGHT)
-	var hand := {"skin": Color("b87a44"), "coat": Color("b87a44"), "legs": Color("f0e2bd"), "sash": Color("b8562f"), "hat": "band", "hat_tone": Color("f0e2bd")}
+	var hand := {"skin": Color("cf9460"), "coat": Color("b87a44"), "legs": Color("f0e2bd"), "sash": Color("b8562f"), "hat": "band", "hat_tone": Color("f0e2bd")}
 	var two := hand.duplicate()
 	two.merge({"coat": Color("3f6b78"), "hat_tone": Color("b8562f"), "held": "pole"}, true)
 	Nature.crew(k, [[0.0, 1.5, 5.4, 0, hand], [0.3, 1.45, -4.9, 1, two]], 1.35)
@@ -110,7 +110,7 @@ static func _funan(k: MeshKit) -> void:
 	for e: Array in [[Vector3(0, 3.9, 8.5), Color("c0552c"), 1.25], [Vector3(0, 1.5, 9.1), Color("d9a84a"), -1.1]]:
 		k.tone = e[1]
 		Nature.fin(k, Vector3(0, 1.6, 7.0), e[0], e[2], 0.2)
-	var paddler := {"skin": Color("b87a44"), "legs": Color("b87a44"), "sash": Color("f0e2bd"), "hat": "bare"}
+	var paddler := {"skin": Color("cf9460"), "legs": Color("b87a44"), "sash": Color("f0e2bd"), "hat": "bare"}
 	Nature.rowers(k, s, [-3.4, -0.6, 2.4], paddler, 0.35, 1.5)
 	paddler["held"] = "pole"
 	Nature.crew(k, [[0, 0.5, 5.3, 0, paddler]], 1.35)
@@ -151,7 +151,7 @@ static func _royal(k: MeshKit) -> void:
 		s.patch(Color("d9a12b"), Vector3(p[0] - 0.48, 1.36, p[2] - 0.1), Vector3(p[0] + 0.48, 1.36, p[2] - 0.1), Vector3(p[0] + 0.48, 1.36, p[2] + 0.1), Vector3(p[0] - 0.48, 1.36, p[2] + 0.1), Vector3.UP, 0.02)
 	s.flush()
 	Nature.pennant(k, Vector3(0.0, 2.2, 6.6), 3.6, Color("d9a12b"), 1.8, 0.7)
-	var hand := {"skin": Color("cf9257"), "coat": Color("84502c"), "legs": Color("4a3626"), "hat": "band", "hat_tone": Color("b8321f")}
+	var hand := {"skin": Color("dfa671"), "coat": Color("84502c"), "legs": Color("4a3626"), "hat": "band", "hat_tone": Color("b8321f")}
 	Nature.rowers(k, s, [-2.4, -0.6], hand, 0.55, 2.0, 0.85)
 	hand["held"] = "pole"
 	Nature.crew(k, [[0, 1.3, 5.7, 0, hand]], 1.3)

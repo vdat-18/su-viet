@@ -12,7 +12,7 @@ uniform vec3 day = vec3(1.0);     // the light of the hour
 uniform vec3 bed : source_color = vec3(0.30, 0.38, 0.34);
 uniform vec3 road : source_color = vec3(0.82, 0.72, 0.48);
 uniform vec3 stream : source_color = vec3(0.25, 0.49, 0.53);
-uniform vec3 sun = vec3(-0.42, 0.78, 0.46);
+uniform vec3 sun = vec3(-0.70, 0.66, 0.16);
 uniform float level = -100.0;     // of the water, metres
 uniform float east = 1000.0;      // metres: beyond it the mist of the sea
 uniform float turf = 2.75;        // above this height grows grass
@@ -21,10 +21,23 @@ uniform float clock = 0.0;        // seconds, for streams; stands still under re
 uniform vec4 fog_ring = vec4(0.0);    // fog round the hero: x, z, clear radius in metres, strength
 uniform vec4 lamp[6];              // lights in the dark (world/field.gd lamp()): x, z, radius in metres, strength
 uniform int lamps = 0;
-uniform vec3 lamplight = vec3(1.16, 0.90, 0.58);
+uniform vec3 lamplight = vec3(1.38, 1.02, 0.62);
 varying vec3 v_at;
 varying vec2 v_on;                // what this is: 0 ground, 1 road, 2 stream, 3 marsh, 4 trench, 5 sandbank, 6 wood, 7 reeds and grass, 8 trodden; metres in from its edge
 varying vec2 v_run;               // metres along it, across it
+
+// Clouds pass over the whole picture, and the picture is darker towards its corners: one light for ground, water and models.
+float drift(vec2 p, float t) {   // 0 = under a cloud, 1 = in the sun
+	p = p * 0.045 - vec2(t * 0.035, t * 0.012);
+	float a = sin(p.x + 1.3 * sin(p.y * 0.9 + 0.4)) + sin(p.y * 1.25 + 1.1 * sin(p.x * 0.7 + 2.0)) + 0.45 * sin(p.x * 2.3 + p.y * 1.7);
+	return smoothstep(-1.15, -0.45, a);
+}
+
+vec3 frame(vec3 c, vec2 uv, float away, vec3 air, vec3 hour) {   // away = metres from the camera
+	c = mix(c, air * mix(vec3(1.0), hour, 0.8), 0.62 * smoothstep(74.0, 175.0, away));   // far things go into the air
+	vec2 q = (uv - vec2(0.5, 0.52)) * vec2(1.0, 0.86);
+	return c * mix(vec3(1.0), vec3(0.50, 0.52, 0.64), smoothstep(0.36, 0.82, length(q)));
+}
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5);
@@ -58,15 +71,20 @@ void fragment() {
 	float h = v_at.y + (fine - 0.5) * 0.35;
 	float on = floor(v_on.x + 0.5);
 	float e = v_on.y;
-	vec3 c = mix(grass, grass2, step(0.52, n + (fine - 0.5) * 0.2));
-	if (haze > 0.5) {   // a wide field: bare patches as well, or it is a carpet
-		c = mix(c, mix(earth, grass, 0.45), step(0.66, soft(at * 0.075 + 31.0) + (fine - 0.5) * 0.14));
+	// a wash of two greens with a soft edge, then strokes of a dry brush along the lie of the land
+	float wash = smoothstep(0.30, 0.74, 0.5 + 0.19 * sin(at.x * 0.083 + 1.9 * sin(at.y * 0.061)) + 0.15 * sin(at.y * 0.107 + 1.4 * sin(at.x * 0.047 + 2.0)) + 0.36 * (n - 0.5));
+	vec3 c = mix(grass, grass2, wash * 0.9);
+	vec2 comb = vec2(v_at.x * 0.62 + v_at.z * 0.35, v_at.z * 1.15 - v_at.x * 0.28 + 1.2 * sin(v_at.x * 0.17));
+	float brush = soft(comb) * 0.68 + fine * 0.32;
+	c *= mix(vec3(0.93, 0.95, 0.99), vec3(1.07, 1.05, 0.97), smoothstep(0.40, 0.60, brush));
+	if (haze > 0.5) {   // a wide field: here and there the earth comes through
+		c = mix(c, mix(earth, grass, 0.5), 0.55 * smoothstep(0.66, 0.84, soft(at * 0.075 + 31.0) + (brush - 0.5) * 0.3));
 	}
-	// tufts: short carved strokes on the grass
-	vec2 g = v_at.xz * vec2(0.7, 1.1);
+	// tufts: short carved strokes on the grass, in drifts
+	vec2 g = v_at.xz * vec2(1.1, 1.7);
 	vec2 gf = fract(g) - 0.5;
-	float tuft = step(0.72, hash(floor(g))) * step(abs(gf.x + gf.y * 0.4), 0.05) * step(abs(gf.y), 0.22);
-	c = mix(c, c * 0.72, tuft);
+	float tuft = step(0.70, hash(floor(g))) * step(abs(gf.x + gf.y * 0.5), 0.07) * step(abs(gf.y), 0.26) * step(0.5, n);
+	c = mix(c, c * 0.80, tuft);
 	// trodden earth: a path along the bank, as wide as the noise lets it
 	float path = step(0.030 + 0.022 * fine, abs(v_at.y - turf - 0.435 - 0.05 * (n - 0.5)));
 	c = mix(mix(earth, grass, 0.25), c, turf > 0.0 ? path : 1.0);
@@ -89,8 +107,9 @@ void fragment() {
 		if (on < 1.5) {            // road: a worn verge, two ruts, stones
 			e += torn * 0.7;
 			if (e < 0.0) discard;
-			c = mix(mix(earth, c, 0.45), road, step(0.55, e));
-			c = mix(c, road * 1.07, step(1.7, e + torn));
+			c = mix(mix(earth, c, 0.62), road * 0.92, smoothstep(0.25, 0.95, e + (brush - 0.5) * 0.7));
+			c = mix(c, road * 1.09, smoothstep(0.9, 2.2, e + torn));
+			c *= 0.94 + 0.12 * soft(run * vec2(0.35, 2.6));
 			float rut = abs(abs(run.y) - 1.05 - 0.12 * sin(run.x * 0.35));
 			c = mix(c, earth * 0.86, 0.5 * step(rut, 0.16) * step(0.3, soft(run * vec2(0.5, 3.0))));
 			c = mix(c, earth * 0.7, 0.7 * dash(run, vec2(3.1, 1.3), 0.86, 0.07));
@@ -143,26 +162,33 @@ void fragment() {
 		} else {                   // bare, trodden: round the foot of rocks, huts and big trees
 			e += torn * 0.5;
 			if (e < 0.0) discard;
-			c = mix(mix(earth, c, 0.4), mix(earth, ink, 0.18), step(0.45, e));
+			c = mix(c, mix(earth, c, 0.25) * 0.94, 0.85 * smoothstep(0.1, 1.3, e + (brush - 0.5) * 0.9));
 		}
 	}
 	vec3 nrm = normalize(cross(dFdy(v_at), dFdx(v_at)));
 	if (nrm.y < 0.0) {
 		nrm = -nrm;
 	}
-	float d = dot(nrm, normalize(sun));
-	c *= mix(0.80, 1.0, smoothstep(0.55, 0.62, d));
+	vec2 tilt = nrm.xz / max(nrm.y, 0.2);
+	if (on < 0.5 && haze > 0.5) tilt = -v_run;   // a field brings its own smooth slope (world/land.gd)
+	if (haze > 0.5) {   // low swells in the light only: everybody still stands on flat ground
+		tilt += 0.30 * vec2(cos(v_at.x * 0.115 + 1.4 * sin(v_at.z * 0.07)), 0.8 * cos(v_at.z * 0.14 + 1.1 * sin(v_at.x * 0.06 + 1.0)));
+	}
+	float d = dot(normalize(vec3(tilt.x, 1.0, tilt.y)), normalize(sun)) + (brush - 0.5) * 0.10;
+	c *= mix(vec3(0.58, 0.64, 0.74), vec3(0.96, 0.95, 0.93), smoothstep(0.36, 0.62, d));
+	c *= mix(vec3(1.0), vec3(1.20, 1.10, 0.86), smoothstep(0.64, 0.86, d));
 	// morning mist over the land behind: it takes the far bank in two flat steps, as a printer would
 	float far = max(-v_at.z, v_at.x - east) + (n - 0.5) * 5.0 - 1.0;
 	c = mix(c, mist, (0.18 * step(0.0, far) + 0.2 * step(9.0, far) + 0.22 * step(30.0, far) + 0.2 * step(60.0, far)) * max(step(0.0, turf), haze));
-	float glow = 0.0;                 // printed in three rings, the edge torn like every other
+	float glow = 0.0;                 // it fades outwards, with one torn step like a second printing
 	for (int i = 0; i < lamps; i++) {
 		float q = distance(v_at.xz, lamp[i].xy) / lamp[i].z + (n - 0.5) * 0.14 + (fine - 0.5) * 0.05;
-		glow = max(glow, lamp[i].w * (0.30 * step(q, 1.0) + 0.34 * step(q, 0.70) + 0.36 * step(q, 0.42)));
+		glow = max(glow, lamp[i].w * (0.85 * smoothstep(1.05, 0.15, q) + 0.15 * step(q, 0.62)));
 	}
 	c *= mix(day, max(day, lamplight), glow);
+	c *= mix(vec3(0.56, 0.62, 0.80), vec3(1.0), max(max(drift(v_at.xz, clock), glow), 1.7 - day.g * 1.7));
 	// fog: the same flat steps, all round him
 	float out_ = distance(v_at.xz, fog_ring.xy) - fog_ring.z + (n - 0.5) * 6.0;
 	c = mix(c, mist * mix(vec3(1.0), day, 0.7), (1.0 - 0.8 * glow) * fog_ring.w * (0.22 * step(0.0, out_) + 0.22 * step(6.0, out_) + 0.2 * step(13.0, out_) + 0.16 * step(21.0, out_)));
-	ALBEDO = c;
+	ALBEDO = frame(c, SCREEN_UV, -VERTEX.z, mist, day);
 }

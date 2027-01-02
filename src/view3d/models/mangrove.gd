@@ -3,7 +3,7 @@ extends RefCounted
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Tree_ := preload("res://src/view3d/models/tree.gd")
 const SIZE := Vector3(4.6, 4.2, 4.0)
-const TRIS := 350
+const TRIS := 420
 const VARIANTS := 3   # 0 = on arched stilt roots (đước), 1 = reeds, 2 = forked trunk with breathing roots round it (bần)
 
 

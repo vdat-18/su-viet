@@ -10,8 +10,8 @@ const SIZE := Vector3(0.9, 1.9, 2.3)   # the porter with his baskets; the others
 const TRIS := 350
 const VARIANTS := 7   # 0 man, 1 woman, 2 child, 3 porter with two baskets, 4 man with a staff, 5 man with a bow, 6 student
 
-const SKIN := Color("cf9257")
-const TAN := Color("b87a44")
+const SKIN := Color("dfa671")
+const TAN := Color("cf9460")
 const FAIR := Color("dba36c")
 const BROWN := Color("8a5f3c")
 const DARK := Color("4a3a34")

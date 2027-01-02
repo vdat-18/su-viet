@@ -19,7 +19,12 @@ const Poses := preload("res://src/view3d/troop_poses.gd")
 enum { P_BODY, P_TORSO, P_HEAD, P_ARM_L, P_ARM_R, P_LEG_L, P_LEG_R, P_HELD, P_OAR_L, P_OAR_R, P_FLAG, P_SAIL,
 	P_CAPE }   # cloth on a figure (cape, ribbons, plume): goes with him, sways with the distance from its pivot
 
+## What a shape is made of: toon.gdshader paints over it (dabs of leaves, layers and moss, combed straw; grass pale at the tips).
+enum { M_PLAIN, M_LEAF, M_STONE, M_STRAW, M_BLADE }
+
 var tone := Color.WHITE
+var made := M_PLAIN
+var soft := 0.0          # 0 = every face its own light (cut wood), 1 = round (a crown of leaves, a worn stone)
 var line := 1.0          # width of the ink line, times the usual 2 px; 0 = none (small things on top of others)
 var xf := Transform3D()  # every shape goes through this (place a part, mirror it, tilt it)
 var tris := 0            # triangles without the ink hull
@@ -279,6 +284,13 @@ func solid(pts: PackedVector3Array, t: PackedInt32Array, sway := PackedFloat32Ar
 			_uv[at + 1].x = sway[b]
 			_uv[at + 2].x = sway[c]
 		at += 3
+	if soft > 0.0 or made != M_PLAIN:
+		for i in count:
+			var j := at - count + i
+			if soft > 0.0:
+				var q := _tmp[t[i - i % 3 + [0, 2, 1][i % 3]] if flip else t[i]].normalized()
+				_n[j] = _n[j].lerp(q, soft).normalized()
+			_c0[j * 4] = made
 	tris += count / 3
 	if line <= 0.0:
 		return

@@ -12,7 +12,7 @@ const DRY := 0.045        # metres a second that the wet mark sinks: after a who
 const DEEP := [Color("205874"), Color("467470")]
 const MID := [Color("37777f"), Color("658a76")]
 const SHALLOW := [Color("789e85"), Color("a89a6a")]
-const TURN := 364.0       # flow starts again here: a whole number of every cell of the shader
+const TURN := 3640.0      # flow starts again here, after an hour or more: a whole number of every cell of the shader
 
 var level := 0.0
 var race := 0.0

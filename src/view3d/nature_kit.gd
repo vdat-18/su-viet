@@ -19,7 +19,7 @@ const CREW := 1.45   # people are drawn larger than life on boats
 ##   hat: "band" | "helmet" | "cap" | "four" | "felt" | "fur" | "cone" | "leaf" | "kepi" | "boater" | "bare", hat_tone, tuft: Color,
 ##   held: "spear" | "bow" | "crossbow" | "musket" | "pole" | "oar" | "none" (rows), shield: Color}
 static func man(k: MeshKit, look: Dictionary) -> void:
-	var skin: Color = look.get("skin", Color("cf9257"))
+	var skin: Color = look.get("skin", Color("dfa671"))
 	var coat: Color = look.get("coat", skin)
 	var what := str(look.get("held", "none"))
 	var hem := float(look.get("hem", 0.62))

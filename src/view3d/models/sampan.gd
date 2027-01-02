@@ -52,7 +52,7 @@ static func _three_planks(k: MeshKit) -> void:
 		k.box(Vector3(s.rib(z)[1] * 2.0 + 0.06, 0.1, 0.28), Vector3(0, s.rib(z)[2] - 0.02, z))
 	k.tone = Color("c7963f")   # two round baskets
 	k.cylinder(0.26, 0.38, Vector3(-0.3, 0.25, 0.38), 6, 0.34)
-	k.place(Nature.man.bind({"skin": Color("cf9257"), "coat": Color("6b4a34"), "legs": Color("4a3626"), "hat": "band", "hat_tone": Color("b8321f")}), Vector3(0, 0.2, 1.7), 1.4)
+	k.place(Nature.man.bind({"skin": Color("dfa671"), "coat": Color("6b4a34"), "legs": Color("4a3626"), "hat": "band", "hat_tone": Color("b8321f")}), Vector3(0, 0.2, 1.7), 1.4)
 	for d: float in [-1.0, 1.0]:
 		Nature.oar(k, s.gun(1.1, d, 0.05), d, 1.9)
 
@@ -95,7 +95,7 @@ static func _rescue(k: MeshKit) -> void:
 	k.box(Vector3(0.42, 0.5, 0.55), Vector3(0.45, 1.25, 3.45), 0.08)
 	k.beam(Vector3(0.45, 1.2, 3.6), Vector3(0.6, -0.1, 5.0), 0.09, 0.09)
 	k.beam(Vector3(0.45, 1.35, 3.3), Vector3(0.2, 1.5, 2.6), 0.07, 0.07)
-	var vest := {"skin": Color("cf9257"), "coat": Color("5b4a78"), "plates": Color("e0762c"), "legs": Color("2f3440"), "hat": "leaf", "hat_tone": Color("ecd9a4"), "held": "pole"}
+	var vest := {"skin": Color("dfa671"), "coat": Color("5b4a78"), "plates": Color("e0762c"), "legs": Color("2f3440"), "hat": "leaf", "hat_tone": Color("ecd9a4"), "held": "pole"}
 	var two := vest.duplicate()
 	two.merge({"coat": Color("7a4a2c"), "hat": "band", "hat_tone": Color("f4ead0"), "held": "none"}, true)
 	Nature.crew(k, [[-0.1, 0.45, 2.4, 0, two], [0.35, 0.45, -1.6, 7, vest]], 1.3)

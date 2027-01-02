@@ -85,12 +85,22 @@ func _mouth(x: float) -> float:
 
 func height(p: Vector2) -> float:
 	if flat:
-		return 0.0
+		return _rise(p)
 	var inland := maxf(north(p.x) - p.y, p.y - south(p.x))
 	var h := maxf(inland * SLOPE, BED)
 	if h > CREST:   # the flat top still rises a little
 		h = CREST + (inland * SLOPE - CREST) * 0.05
 	return h
+
+
+## Round a field the land rises out of the picture, so that the battle lies in a hollow: nothing within 9 m of the map, where
+## somebody may walk; low on the south side, or it would hide who stands behind it.
+func _rise(p: Vector2) -> float:
+	var out := Vector2(maxf(-p.x, p.x - size.x), maxf(-p.y, p.y - size.y)).max(Vector2.ZERO).length() * Coords.M - 9.0
+	if out <= 0.0:
+		return 0.0
+	var k := smoothstep(0.0, 46.0, out)
+	return k * (5.5 + 2.2 * sin(p.x * 0.011 + 1.0) + 1.4 * sin(p.y * 0.013 + p.x * 0.004)) * (0.3 if p.y > size.y else 1.0)
 
 
 ## A sheet over the whole scene whose rows follow the banks. `at` (pixel -> world point), `under` (pixel -> UV2.x) optional.
@@ -102,21 +112,24 @@ func _sheet(at: Callable, under: Callable) -> ArrayMesh:
 	for far: float in [730.0, 860.0, 1020.0, 1200.0]:   # out to the sea
 		xs.append(size.x + far)
 	var cols := xs.size()
-	var rows := ROWS.size() * 2
+	var rows := ROWS.size() * 2 if not flat else 46
 	var v := PackedVector3Array()
 	var u := PackedVector2Array()
+	var w := PackedVector2Array()
 	for j in rows:
 		for i in cols:
 			var x := xs[i]
 			var y: float
 			if flat:
-				y = lerpf(-OUT, size.y + OUT, float(j) / (rows - 1))
+				y = lerpf(-OUT, 0.0, j / 17.0) if j < 17 else (size.y * (j - 17) / 11.0 if j < 29 else size.y + OUT * (j - 28) / 17.0)
 			elif j < ROWS.size():
 				y = north(x) + ROWS[j]
 			else:
 				y = south(x) - ROWS[rows - 1 - j]
 			var p := Vector2(x, y)
 			v.append(at.call(p))
+			if flat:   # its slope, for a round light (land.gdshader)
+				w.append(Vector2(_rise(p + Vector2(10, 0)) - _rise(p - Vector2(10, 0)), _rise(p + Vector2(0, 10)) - _rise(p - Vector2(0, 10))) * 0.5)
 			if under.is_valid():
 				u.append(Vector2(under.call(p), 0.0))
 	var t := PackedInt32Array()
@@ -129,6 +142,8 @@ func _sheet(at: Callable, under: Callable) -> ArrayMesh:
 	arr[Mesh.ARRAY_VERTEX] = v
 	if not u.is_empty():
 		arr[Mesh.ARRAY_TEX_UV2] = u
+	if flat:
+		arr[Mesh.ARRAY_TEX_UV] = w
 	arr[Mesh.ARRAY_INDEX] = t
 	var m := ArrayMesh.new()
 	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)

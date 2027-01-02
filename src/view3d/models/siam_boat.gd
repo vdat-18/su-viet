@@ -17,7 +17,7 @@ const RED := Color("a8281c")
 const GOLD := Color("d9a12b")
 const COAT := Color("6a3a2a")
 const CLOTH := Color("3b3226")
-const ROWER := {"skin": Color("b87a4a"), "coat": COAT, "legs": Color("b87a4a"), "sash": CLOTH, "hat": "bare"}
+const ROWER := {"skin": Color("cf9464"), "coat": COAT, "legs": Color("b87a4a"), "sash": CLOTH, "hat": "bare"}
 
 
 static func build(k: MeshKit, variant := 0) -> void:

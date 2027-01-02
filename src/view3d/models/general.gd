@@ -166,7 +166,7 @@ static func _tran_bao(k: MeshKit) -> void:
 
 static func _do_canh_thac(k: MeshKit) -> void:
 	# seen from above a wide rim is all there is of him: the cap of his men, narrow on top, so that face, collar and coat show
-	Era.lord(k, {"chest": 0.33, "stance": "spear", "skin": Color("d09a62"), "coat": GREEN, "hem": 0.56, "flare": 0.43, "trim": PALE_GOLD, "lapel": PALE_GOLD, "left": true, "beard": Era.INK, "cape": Color("b8321f"), "cape_end": 0.42, "cuff": LEATHER})
+	Era.lord(k, {"chest": 0.33, "stance": "spear", "skin": Color("dfab78"), "coat": GREEN, "hem": 0.56, "flare": 0.43, "trim": PALE_GOLD, "lapel": PALE_GOLD, "left": true, "beard": Era.INK, "cape": Color("b8321f"), "cape_end": 0.42, "cuff": LEATHER})
 	Era.lamellar(k, Color("9a6236"), 2, 0.8, 1.22, 0.385, 0.345, 8, 1.06, 0.28)
 	Era.girdle(k, Color("3b2416"), PALE_GOLD, 1.06, 0.92, 0.425)
 	Era.shoulders(k, LEATHER, 0.14, 0.23, 6, PALE_GOLD)
@@ -294,7 +294,7 @@ static func _beads(k: MeshKit) -> void:
 
 static func _chieu_tang(k: MeshKit) -> void:
 	var cloth := Color("8e1f17")
-	Era.lord(k, {"calm": true, "skin": Color("c98c58"), "coat": cloth, "hem": 0.62, "flare": 0.43, "trim": GOLD, "legs": Color("c4952b"), "boots": Color("c98c58"), "thick": 0.3, "moustache": true, "cape": Color("2f6b5f"), "knot": GOLD, "cuff": GOLD})
+	Era.lord(k, {"calm": true, "skin": Color("dba270"), "coat": cloth, "hem": 0.62, "flare": 0.43, "trim": GOLD, "legs": Color("c4952b"), "boots": Color("c98c58"), "thick": 0.3, "moustache": true, "cape": Color("2f6b5f"), "knot": GOLD, "cuff": GOLD})
 	Era.girdle(k, GOLD, CREAM)
 	k.tone = GOLD   # brocade down the front
 	k.beam(Vector3(0, 1.4, -0.33), Vector3(0, 0.66, -0.45), 0.15, 0.06, Vector3.BACK)

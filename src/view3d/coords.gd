@@ -5,10 +5,10 @@ extends RefCounted
 ## The camera looks north: it never turns, so W / A / S / D stay straight up / left / down / right on the screen.
 
 const M := 0.1                  # metres in one battle pixel
-const TILT := deg_to_rad(43.0)  # how far the camera looks down in the fight (90 = straight from above)
+const TILT := deg_to_rad(39.5)  # how far the camera looks down in the fight (90 = straight from above)
 const FOV := deg_to_rad(38.0)   # vertical: near ships loom, and far up the picture one still sees who is coming
-const DIST := 62.0              # metres from the camera to what it looks at
-const DIST_TOUCH := 54.0        # nearer on a phone: the boats must be big enough for a small screen
+const DIST := 58.0              # metres from the camera to what it looks at
+const DIST_TOUCH := 51.0        # nearer on a phone: the boats must be big enough for a small screen
 const NEAR := 10.0
 const FAR := 340.0
 

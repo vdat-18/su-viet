@@ -21,13 +21,14 @@ const Access := preload("res://src/core/access.gd")
 const Scenes := preload("res://src/view3d/scenes.gd")
 const Extras := preload("res://src/view3d/extras.gd")
 const Field := preload("res://src/view3d/world/field.gd")
+const Life := preload("res://src/view3d/world/life.gd")
 const Stake := preload("res://src/view3d/models/stake.gd")
 
 enum { IDLE, WALK, ROW, AIM, STRIKE, HURT, FALL, WRECK, YIELD, LEAVE }   # INSTANCE_CUSTOM.y of toon.gdshader
 const BLOW := 0.5           # seconds of a blow or a shot, with the way back (toon.gdshader, action 4)
 const FLY := 1.6            # metres above the water or the ground at which shots fly and the mouse aims
 const HUMAN := 1.8          # metres from sole to crown of a person model: life size, drawn Scenes.tall(u) high
-const LAND_BACK := 1.22     # a land battle is wider: the camera stands so much farther off
+const LAND_BACK := 1.17     # a land battle is wider: the camera stands so much farther off
 const HERO_SIZE := 1.95     # on his boat; the others there:
 const CHIEF_SIZE := 2.2
 const MATE_SIZE := 1.6
@@ -41,8 +42,11 @@ const SIGHT := 3.2e6        # most 3D pixels drawn (edges are drawn twice as fin
 const SIGHT_LOW := 0.9e6
 const PIECE_TRIS := 5000    # triangles of one kind of scenery drawn in one piece ...
 const PIECE_SIDE := 36.0    # ... and metres from which such a piece is cut in two
-const SHADOW_WATER := Color(0.07, 0.16, 0.2, 0.38)
-const SHADOW_LAND := Color(0.23, 0.14, 0.09, 0.28)
+const SHADOW_WATER := Color(0.04, 0.10, 0.18, 0.62)
+const SHADOW_LAND := Color(0.09, 0.11, 0.18, 0.55)
+const LEAN := Field.LEAN           # of a shadow for each metre of height
+const LEAN_YAW := 1.7935            # atan2(LEAN.x, LEAN.y)
+const CAST := Field.SHADE
 const HIS := Color("ffc93c")       # the ring under the hero, on an ink one: reads on sand, grass and water alike
 const FOE := Color("c4281a")       # ... and under those against him
 const HEADS := {"light": 4.4, "archer": 4.4, "heavy": 6.6, "boss": 9.0, "player": 4.8}   # metres to the health bar
@@ -102,6 +106,7 @@ var fx: Fx3D
 var batches := {}              # "model/variant" -> Batch
 var scene := {}                # src/data/view3d/<episode>.json (scenes.gd)
 var extras: Extras             # flags, people to rescue, words, the rule's own things
+var life := Life.new()          # birds, butterflies, smoke, leaves at the corners
 var field: Field               # rocks, walls, woods, roads of the rules
 var water_level := NAN         # a rule connector may set it (a flood)
 var built_late: Array[String] = []   # models that had to be built in mid-fight: should stay empty (tests)
@@ -148,6 +153,8 @@ var _north := 0.0              # scene.view.north: metres the picture looks fart
 
 
 func _exit_tree() -> void:
+	if is_instance_valid(run) and is_instance_valid(run.hud_map):
+		run.hud_map.self_modulate = Color.WHITE
 	if run != null and run.hitfx != null:
 		run.hitfx.sink = null
 		run.hitfx.place = Callable()
@@ -200,11 +207,14 @@ func setup(r) -> void:
 	await run._breath()
 	var cast := _cast()
 	var still: Array = land_.props() + field.props() + extras.still()
+	still.append_array(field.meadow(still))
 	Models.keep(cast + still.map(func(it: Array) -> String: return "%s/%d" % [it[0], it[1]]))
 	for key: String in cast:
 		_batch(key)
 		await run._breath()
 	await _plant(still)
+	add_child(field.shadows(still))
+	life.setup(still)
 	ground = Ground.new()
 	add_child(ground)
 	ground.setup(run)
@@ -224,6 +234,8 @@ func setup(r) -> void:
 	_look(100.0)
 	await _rehearse()
 	_ready_all = true
+	if is_instance_valid(run.hud_map):   # the small map is paper in the shade, not a white card
+		run.hud_map.self_modulate = Color(0.90, 0.85, 0.74)
 
 
 ## Every model file the scene names is compiled behind the cover, a few a frame: all at once would hold the picture still.
@@ -248,7 +260,7 @@ func _cast() -> Array[String]:
 	var out: Array[String] = ["projectile/0", "projectile/1", "projectile/2", "projectile/3", "drop/0", "drop/1", "drop/2"]
 	if run.tide_mode:
 		out.append_array([_stake_key(), "stake/1"])
-	for key: String in (scene["shot"] as Dictionary).values() + Scenes.cast_keys(scene, run) + extras.cast():
+	for key: String in (scene["shot"] as Dictionary).values() + Scenes.cast_keys(scene, run) + extras.cast() + Life.cast():
 		if not out.has(key):
 			out.append(key)
 	if run.army != null:
@@ -287,7 +299,8 @@ func _plant(list: Array) -> void:
 	for key: String in kinds:
 		var all: Array = kinds[key]
 		var m := Models.mesh(all[0][0], all[0][1])
-		for part: Array in _pieces(all, int(m.surface_get_array_index_len(0) / 3.0)):
+		var tris := int(m.surface_get_array_index_len(0) / 3.0)
+		for part: Array in _pieces(all, tris if key.get_slice("/", 0) != "meadow" else maxi(1, tris / 16)):   # grass is cheap: few pieces
 			var b := Batch.new(m, part.size())
 			for late: bool in [false, true]:
 				for it: Array in part:
@@ -638,6 +651,7 @@ func _process(delta: float) -> void:
 	_draw_shots()
 	_draw_drops()
 	extras.step(live)
+	life.step(self, run, live, _calm, low)
 	fx.step(live, eye.basis)
 	fx.flats.flush()
 	fx.bars.flush()
@@ -854,8 +868,12 @@ func _on_foot(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: f
 		if a.who != "":
 			_batch(a.who).add(x * Transform3D(Basis(), a.at), a.tint, Color(custom.r, custom.g if int(custom.g) != WALK else 0.0, custom.b, custom.a))
 	var flats := fx.flats
-	py += 0.03
-	flats.lay(px, py, pz, a.wide, a.long, yaw, _shadow, 0.0, 0.0)
+	py += 0.10 if run.land else 0.03   # over the roads and brooks of world/field.gd
+	if run.land and as_ == "person":   # a long one, away from the low sun, with the dark spot under his feet
+		var tall := a.top * 0.64
+		flats.lay(px + LEAN.x * tall * 0.78, py, pz + LEAN.y * tall * 0.78, a.size * 0.62, tall * 1.087, LEAN_YAW, CAST, 7.0, 0.0)
+	else:
+		flats.lay(px, py, pz, a.wide, a.long, yaw, _shadow, 0.0, 0.0)
 	var r := u.radius * Coords.M + 0.5
 	if hero:            # the rings of the rules, in the colours of the sides
 		flats.lay(px, py, pz, r + 0.75, r + 0.75, 0.0, Color(UI.INK, 0.6), 1.0, 0.7)
@@ -900,7 +918,7 @@ func _boat(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: floa
 		turned = turned.scaled(Vector3.ONE * a.size)
 	var x := Transform3D(turned, Vector3(u.position.x * Coords.M, y, u.position.y * Coords.M))
 	a.body.add(x, tone, custom)
-	_flat(u.position, a.wide, a.long, a.yaw, SHADOW_WATER, 0.0, 0.0)
+	_flat(u.position + Vector2(8.0 + a.wide * 3.0, 3.0), a.wide * 1.25, a.long * 1.05, a.yaw, SHADOW_WATER, 0.0, 0.0)
 	if hero:
 		var who := Scenes.key(a.spec, run.weapon)
 		var b := x * a.at

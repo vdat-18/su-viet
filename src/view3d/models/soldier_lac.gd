@@ -11,8 +11,8 @@ const SIZE := Vector3(0.9, 1.9, 1.3)
 const TRIS := 450
 const VARIANTS := 5   # loincloth: 0 spear and shield, 1 crossbow; pullover cloth: 2 spear, 3 crossbow, 4 boat pole
 
-const SKIN := Color("cf9257")
-const TAN := Color("b87a44")
+const SKIN := Color("dfa671")
+const TAN := Color("cf9460")
 const INDIGO := Color("34497f")
 const BROWN := Color("8f6236")
 const STRAW := Color("ead9ac")

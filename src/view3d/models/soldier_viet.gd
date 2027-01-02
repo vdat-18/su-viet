@@ -9,8 +9,8 @@ const SIZE := Vector3(0.9, 1.9, 1.2)   # metres, width x height x length
 const TRIS := 450                      # most triangles, without the ink line
 const VARIANTS := 7   # 0 rower, 1 spear and wooden shield, 2 bow, 3 drummer, 4 rower in a woven hat, 5 rower, hair in a knot, 6 javelins
 
-const SKIN := Color("cf9257")
-const TAN := Color("b87a44")
+const SKIN := Color("dfa671")
+const TAN := Color("cf9460")
 const BROWN := Color("84502c")
 const INDIGO := Color("34497f")
 const STRAW := Color("ead9ac")

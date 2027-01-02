@@ -13,7 +13,7 @@ const VARIANTS := 3   # 0 light (spear), 1 bow, 2 heavy
 const EARTH := Color("7a3a1a")
 const DARK := Color("3f2415")
 const HIDE := Color("6e4729")
-const SKIN := Color("c98c55")
+const SKIN := Color("dba26e")
 
 
 static func build(k: MeshKit, variant := 0) -> void:

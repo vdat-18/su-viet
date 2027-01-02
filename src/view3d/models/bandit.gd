@@ -10,7 +10,7 @@ const SIZE := Vector3(1.1, 2.3, 1.3)
 const TRIS := 900      # 0-2 stay under 450
 const VARIANTS := 4    # 0 light, 1 bow, 2 heavy, 3 chief
 
-const SKIN := Color("d09a66")
+const SKIN := Color("dfab7a")
 const BROWN := Color("4f3422")
 const HIDE := Color("7d5430")
 const CLOTH := Color("a33a22")

@@ -11,8 +11,8 @@ const SIZE := Vector3(0.9, 1.9, 1.3)
 const TRIS := 450
 const VARIANTS := 4   # Champa, rattan armour: 0 spear and shield, 1 crossbow; people of Óc Eo: 2 spear, 3 bow
 
-const SKIN := Color("c98c52")
-const TAN := Color("b87a44")
+const SKIN := Color("dba26c")
+const TAN := Color("cf9460")
 const COTTON := Color("f4e6c8")
 const RED := Color("b8321f")
 const BLUE := Color("2e6f8e")

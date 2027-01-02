@@ -248,6 +248,8 @@ func hip_rows(tone: Color, n: int, wide: float, deep: float, ridge: float, low: 
 
 ## Two courses of straw and a ridge tied down: what makes a roof of thatch. 84 triangles and 8 for each seam.
 func thatch(wide: float, deep: float, low: float, high: float, tone: Color, dark: Color, seams := 4) -> void:
+	var was := k.made
+	k.made = MeshKit.M_STRAW
 	k.tone = dark
 	gable(wide, deep, low, high - 0.35, 0.4)
 	k.tone = tone
@@ -259,6 +261,7 @@ func thatch(wide: float, deep: float, low: float, high: float, tone: Color, dark
 		xs.append(lerpf(-wide * 0.8, wide * 0.8, (i + 0.5) / seams) + 0.25 * (i % 2))
 	strips(dark, xs, deep * 0.76, lerpf(low, high, 0.26), high + 0.1, 0.16, 0.2, 0.84)
 	fringe(tone, wide * 0.93, deep * 0.76, lerpf(low, high, 0.26), deep * 0.2, lerpf(low, high, 0.26) * 0.25 + low * 0.75 - lerpf(low, high, 0.26), 7)
+	k.made = was
 
 
 ## Straw hanging over an edge at (z = +-deep, y): `n` teeth on each side, `run` further out and `fall` (negative) lower.

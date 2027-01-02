@@ -1,7 +1,7 @@
 shader_type spatial;
 // Everything see-through that is one quad: blob shadows, rings, wakes, the trail of an arrow, and the sheet with the
 // warnings (ground_canvas.gd). One program for all of them: every further shader costs half a second of loading.
-// INSTANCE_CUSTOM: x = shape (0 disc, 1 ring, 2 wake, 3 foam round a stake, 4 the warnings, 5 a trail, 6 a health bar), y = inner radius of a ring / how far a wake has spread 0..1
+// INSTANCE_CUSTOM: x = shape (0 disc, 1 ring, 2 wake, 3 foam round a stake, 4 the warnings, 5 a trail, 6 a health bar, 7 the long shadow of a person, 8 of a tree, a stone, a house (y = where its crown begins), 9 of a wall), y = inner radius of a ring / how far a wake has spread 0..1
 render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, ambient_light_disabled, fog_disabled, shadows_disabled;
 uniform sampler2D canvas : filter_linear, repeat_disable;   // the warnings, colour times alpha
 uniform vec4 mound_at[4];     // low hills people walk on (world/field.gd): x, z of both ends, metres
@@ -36,9 +36,26 @@ void fragment() {
 	float a;
 	vec3 tone = v_color.rgb;
 	if (v_what.x < 0.5) {
-		a = 1.0 - smoothstep(1.0 - e * 2.0, 1.0, r);
+		a = 1.0 - smoothstep(0.55, 1.0, r);
 	} else if (v_what.x < 1.5) {
 		a = (1.0 - smoothstep(1.0 - e * 2.0, 1.0, r)) * smoothstep(v_what.y - e, v_what.y + e, r);
+	} else if (v_what.x > 8.5) {
+		a = (1.0 - smoothstep(0.72, 1.0, abs(p.x))) * (1.0 - smoothstep(0.97, 1.0, abs(p.y)));
+	} else if (v_what.x > 7.5) {  // foot at -1, top at +1; the rim is leaves or broken stone
+		float t = (p.y + 1.0) * 0.5, crown = v_what.y;
+		float mid = mix(0.5, 0.5 + crown * 0.5, step(0.01, crown));
+		vec2 q = vec2(p.x, (t - mid) / max(1.0 - mid, 0.05));
+		float rim = length(q) + 0.07 * sin(atan(q.y, q.x) * 7.0 + v_what.z * 9.0) + 0.04 * sin(atan(q.y, q.x) * 13.0);
+		a = 1.0 - smoothstep(0.80, 0.97, rim);
+		a = max(a, step(0.01, crown) * (1.0 - smoothstep(0.06, 0.10, abs(p.x))) * step(t, mid));
+		a *= 1.0 - 0.35 * t;
+	} else if (v_what.x > 6.5) {  // legs, chest, head, a little softer the farther from his feet
+		float t = (p.y + 0.78) / 1.78, x = abs(p.x), soft_ = 0.10 + 0.16 * max(t, 0.0);   // his feet stand at y = -0.78, in a round dark spot
+		float wide = mix(0.36, 0.74, smoothstep(0.05, 0.45, t)) * (1.0 - 0.55 * smoothstep(0.58, 0.72, t));
+		a = (1.0 - smoothstep(wide - soft_ * 0.5, wide + soft_, x)) * step(0.0, t) * step(t, 0.80);
+		a = max(a, 1.0 - smoothstep(0.80, 1.15, length(vec2(p.x / 0.56, (t - 0.80) / 0.17))));
+		a *= 1.0 - 0.45 * max(t, 0.0);
+		a = max(a, 1.25 * (1.0 - smoothstep(0.45, 1.0, length(vec2(p.x / 0.98, (p.y + 0.76) / 0.24)))));
 	} else if (v_what.x > 5.5) {
 		vec2 q = vec2(UV.x * (1.0 + 2.0 * 0.05) - 0.05, UV.y * 1.5 - 0.25);   // the inside is 0..1
 		a = 1.0;

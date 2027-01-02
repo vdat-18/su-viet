@@ -10,6 +10,7 @@ const VARIANTS := 3   # 0 = reeds with plumes, 1 = tall grass, 2 = marsh sedge
 
 static func build(k: MeshKit, variant := 0) -> void:
 	k.part(MeshKit.P_SAIL)
+	k.made = MeshKit.M_BLADE
 	k.line = 0.6
 	var many: int = [9, 15, 13][variant]
 	var tones: Array = [[Color("8fa04c"), Color("6f8040"), Color("b0a557")], [Color("9aa84a"), Color("7a8f3e"), Color("c2b45c")], [Color("5f7a3c"), Color("4f6a3a"), Color("84924a")]][variant]
@@ -25,4 +26,5 @@ static func build(k: MeshKit, variant := 0) -> void:
 		if variant == 0 and i % 3 == 0:
 			k.tone = Color("f1e4bc")
 			Nature.spindle(k, tip + Vector3(0, -0.5, 0) - out * 0.06, tip + Vector3(0, 0.75, 0) + out * 0.3, 0.46, 0.13 * h)
+	k.made = MeshKit.M_PLAIN
 	k.part(MeshKit.P_BODY)

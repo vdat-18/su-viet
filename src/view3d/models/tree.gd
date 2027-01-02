@@ -2,7 +2,7 @@ extends RefCounted
 ## Trees of the banks and the villages.
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const SIZE := Vector3(5.0, 7.5, 5.0)
-const TRIS := 350
+const TRIS := 430
 const VARIANTS := 7   # 0 = broad crown, 1 = areca palm, 2 = bamboo clump, 3 = banyan, 4 = banana, 5 = fan palm, 6 = nipa palm (no trunk, at the water)
 
 
@@ -42,15 +42,20 @@ static func build(k: MeshKit, variant := 0) -> void:
 
 ## A crown as a wood block prints it: a dark, lumpy dome with a lighter cap on the side of the sun.
 static func crown(k: MeshKit, at: Vector3, r: float, h: float, tone: Color, salt := 0.0, sides := 7, cap := true) -> void:
-	k.tone = tone
-	k.loft([_ring(at, r * 0.62, 0.0, salt, sides), _ring(at, r, h * 0.28, salt, sides), _ring(at, r * 0.86, h * 0.68, salt, sides), _ring(at, r * 0.34, h, salt, sides)])
-	if cap:
-		var was := k.line
-		k.line = 0.0
-		k.tone = tone.lerp(Color("b9c45a"), 0.42)
-		var c := at + Vector3(-r * 0.16, 0, r * 0.14)
-		k.loft([_ring(c, r * 0.70, h * 0.76, salt + 1.7, sides), _ring(c, r * 0.30, h * 1.05, salt + 1.7, sides)])
-		k.line = was
+	var was := [k.line, k.made, k.soft]
+	k.made = MeshKit.M_LEAF
+	k.soft = 1.0
+	k.tone = tone.lerp(Color("7fa046"), 0.25)
+	k.line = 0.6
+	k.loft([_ring(at, r * 0.50, h * 0.02, salt, sides), _ring(at, r * 0.95, h * 0.24, salt, sides), _ring(at, r * 0.98, h * 0.55, salt, sides), _ring(at, r * 0.70, h * 0.86, salt, sides), _ring(at, r * 0.22, h * 1.02, salt, sides)])
+	k.line = 0.0
+	if cap:   # a second, smaller head of leaves towards the sun
+		k.tone = tone.lerp(Color("b4c25a"), 0.45)
+		var c := at + Vector3(-r * 0.42, h * 0.34, r * 0.34)
+		k.ball(r * 0.52, c, 6, 3, 0.85)
+	k.line = was[0]
+	k.made = was[1]
+	k.soft = was[2]
 
 
 static func _ring(at: Vector3, r: float, y: float, salt: float, sides: int) -> PackedVector3Array:

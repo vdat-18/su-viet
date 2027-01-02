@@ -14,8 +14,8 @@ const TRIS := 450
 const VARIANTS := 15   # leather cap 0 spear, 1 bow; Trần 2 javelins, 3 crossbow; Lam Sơn 4 spear, 5 bow, 6 crouching in a bush;
 # lacquered hat (1460-97) 7 spear, 8 bow; Tây Sơn 9 spear, 10 bow; Nguyễn 11 spear and shield, 12 bow; Yên Thế 13 spear, 14 gun
 
-const SKIN := Color("cf9257")
-const TAN := Color("b87a44")
+const SKIN := Color("dfa671")
+const TAN := Color("cf9460")
 const LEATHER := Color("5e3d22")
 const INDIGO := Color("34497f")
 const STRAW := Color("ead9ac")

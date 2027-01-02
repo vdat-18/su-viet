@@ -20,7 +20,7 @@ const RED := Color("b8321f")
 ## hull, log, mended board, cord, band at the bow, shields, flag; a rower; who stands there: file, variant
 const ERAS := [[Color("c08a4a"), Color("7a5836"), Color("9a7044"), Color("e6d2a5"), Color("2b3a67"), Color("2b3a67"), Color("b8321f")],
 	[Color("a9743a"), Color("6b4524"), Color("8a5a30"), Color("d7b25a"), Color("a4472f"), Color("a4472f"), Color("a4472f"),
-		{"skin": Color("b87a44"), "sash": Color("a4472f"), "hat": "band", "hat_tone": Color("e6d2a5")}, "soldier_lac", 1],
+		{"skin": Color("cf9460"), "sash": Color("a4472f"), "hat": "band", "hat_tone": Color("e6d2a5")}, "soldier_lac", 1],
 	[Color("b98a52"), Color("6a4a32"), Color("94683c"), Color("e6d2a5"), Color("b8321f"), Color("7a3a24"), Color("b8321f"),
 		{"coat": Color("7d4f30"), "sash": Color("ead9ac"), "hat": "four", "hat_tone": Color("5e3d22")}, "soldier_dai", 1],
 	[Color("b07f48"), Color("4a3626"), Color("8a6238"), Color("e6d2a5"), Color("b8321f"), Color("3a302e"), Color("b8321f"),

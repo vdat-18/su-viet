@@ -54,9 +54,11 @@ static func _tuft(k: MeshKit, h: Hazard, at: Vector3, w: float, high: float, ton
 	var p := PackedVector3Array([at - Vector3(0, 0.05, 0)])
 	for i in 3:
 		var a := turn + TAU * i / 3.0
-		p.append(at + Vector3(cos(a) * w, high * (0.8 + 0.1 * i), sin(a) * w))
+		p.append(at + Vector3(cos(a) * w * 0.8, high * (0.95 + 0.14 * i), sin(a) * w * 0.8))
 	p.append(at + Vector3(0.03, high * 0.52, 0.02))
 	var t := PackedInt32Array([0, 1, 2, 0, 2, 3, 0, 3, 1, 4, 2, 1, 4, 3, 2, 4, 1, 3])
 	MeshKit._outward(p, t)
 	k.tone = tone
+	k.made = MeshKit.M_BLADE
 	k.solid(p, t)
+	k.made = MeshKit.M_PLAIN

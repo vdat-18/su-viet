@@ -12,7 +12,7 @@ const TRIS := 400
 const VARIANTS := 11   # 0 man in a leaf hat, 1 woman, 2 with a lantern, 3 with a woven screen against wind and rain, 4 sitting,
 # 5 scholar in a long tunic with a book, 6 with a shovel, 7 with a bag of earth, 8 porter with a back load, 9 the same under leaves, 10 postal runner
 
-const SKIN := Color("d9a06b")
+const SKIN := Color("e3b081")
 const TAN := Color("c68a52")
 const BROWN := Color("8a5636")
 const INDIGO := Color("34497f")

@@ -12,9 +12,9 @@ static func build(k: MeshKit, _variant := 0) -> void:
 	k.tone = white
 	k.lathe(PackedVector2Array([Vector2(0.03, -0.8), Vector2(0.2, -0.1), Vector2(0.16, 0.4), Vector2(0.05, 0.95)]), 4, Vector3.ZERO, Basis(Vector3.RIGHT, -PI * 0.5))
 	k.tone = Color("d9a12b")
-	k.beam(Vector3(0, 0, -0.9), Vector3(0, -0.02, -1.35), 0.09, 0.09)
-	k.tone = Color("3b2416")
-	k.beam(Vector3(0, 0, 0.75), Vector3(0, 0.0, 1.35), 0.08, 0.06)
+	k.beam(Vector3(0, 0, -0.9), Vector3(0, -0.02, -1.15), 0.09, 0.09)
+	k.tone = Color("b9a58c")
+	k.beam(Vector3(0, 0, 0.75), Vector3(0, 0.0, 1.15), 0.08, 0.06)
 	k.part(MeshKit.P_FLAG)
 	for s: float in [-1.0, 1.0]:
 		k.tone = white

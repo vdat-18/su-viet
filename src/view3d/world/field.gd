@@ -11,6 +11,8 @@ const Coords := preload("res://src/view3d/coords.gd")
 const Models := preload("res://src/view3d/models.gd")
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Air := preload("res://src/view3d/world/air.gd")
+const Batch := preload("res://src/view3d/batch.gd")
+const Fx3D := preload("res://src/view3d/fx3d.gd")
 const M := Coords.M
 enum { GROUND, ROAD, STREAM, MARSH, TRENCH, SANDBANK, WOOD, REEDS, TRODDEN }   # land.gdshader, UV2.x
 const ORDER := {"river": STREAM, "sandbar": SANDBANK, "marsh": MARSH, "forest": WOOD, "reeds": REEDS, "grass": REEDS, "stakes": TRODDEN, "road": ROAD, "trench": TRENCH}
@@ -200,7 +202,7 @@ func _paint(q: Dictionary) -> void:
 
 func _corner(p: Vector2, y: float, run_: Vector2, kind: int, e: float) -> void:
 	var up := lift(p)
-	_pos.append(Coords.to3(p, y + up + (0.14 * minf(1.0, up) if kind != GROUND else 0.0)))
+	_pos.append(Coords.to3(p, y + up + (_rise(p) if flat else 0.0) + (0.14 * minf(1.0, up) if kind != GROUND else 0.0)))
 	_uv.append(run_)
 	_uv2.append(Vector2(kind, e))
 
@@ -221,7 +223,7 @@ func _strip(line: PackedVector2Array, w: float, kind: int, y: float) -> void:
 			var way := (end - (pts[-2] if last else pts[1])).normalized()
 			var near := 140.0 if kind == STREAM else 30.0   # no brook begins out of nothing a few steps from the edge
 			var out := not Rect2(Vector2.ONE * near, size - Vector2.ONE * near * 2.0).has_point(end)
-			for k: float in ([70.0] if out else [w * 0.5, w, w + 1.4]):   # one that leaves the map runs on out of the picture
+			for k: float in ([9.0, 15.0, 21.0, 28.0, 36.0, 46.0, 58.0, 70.0] if out else [w * 0.5, w, w + 1.4]):   # one that leaves the map runs on out of the picture
 				var p := end + way * k / M
 				pts.insert(pts.size() if last else 0, p)
 				beyond.insert(beyond.size() if last else 0, 0.0 if out else k)
@@ -365,8 +367,14 @@ func _span(id: String, variant := 0) -> Vector3:
 
 
 func _put(what: Array, p: Vector2, scale_: Vector3, turn: float, tint := Color.WHITE, haze := 0.0, extra := false, thin := 0.0, y := 0.0) -> void:
-	var at := Coords.to3(p, y + lift(p) + (0.0 if flat else _bank(p)))
+	var at := Coords.to3(p, y + lift(p) + (_rise(p) if flat else _bank(p)))
 	_out.append([what[0], what[1], Transform3D(Basis(Vector3.UP, turn).scaled_local(scale_), at), Color(tint.r, tint.g, tint.b, 1.0 - haze), haze, extra, thin])
+
+
+## Beyond the edges of a field the land goes up (world/land.gd).
+func _rise(p: Vector2) -> float:
+	var land = _v.get("land_") if _v != null else null
+	return land.height(p) if land != null and land.flat else 0.0
 
 
 ## On a river the same solids stand on the slope of the bank or in the shallows.
@@ -598,6 +606,134 @@ func _dress() -> void:
 			float(q.get("haze", 0.0)), bool(q.get("extra", false)), THIN if q.get("thin", Rect2(Vector2.ZERO, size).has_point(p)) else 0.0, float(q.get("y", 0.0)))
 
 
+# ---------------------------------------------------------------- small growth and long shadows
+
+const STEP := 31.0        # battle pixels between two places where something may grow
+const LEAN := Vector2(1.06, -0.24)   # of a shadow, metres for each metre of height: uniform sun of toon.gdshader
+const SHADE := Color(0.09, 0.13, 0.24, 0.46)
+const CROWNS := {"tree": 0.34, "tree_light": 0.30, "palm_light": 0.55, "peach": 0.35, "old_set": 0.30}   # where the leaves begin
+const BARE := ["reeds", "meadow", "field", "hill", "headland", "sky", "harvest", "survey", "crater", "trench"]   # no shadow of their own
+
+## Grass, flowers, ferns, pebbles: rows like props(), in drifts, thick along the edges of roads, woods and the map, thin where
+## the fight is. Only looks; nothing on roads, water, yards and plots.
+func meadow(stands: Array) -> Array:
+	_out = []
+	if not flat or terrain == null or str(scene.get("meadow", "")) == "none":
+		return _out
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(str(terrain.ep_id) + "meadow")
+	var bare: Array = []      # [point, metres]: what stands there already, or is painted there
+	var lines: Array = []     # [points, metres]
+	for q: Array in stands:
+		if str(q[0]) in ["field", "hut", "granary", "tent", "house", "market_stilt", "hall", "camp", "gate"]:
+			bare.append([Coords.to2(q[2].origin), 6.2 if q[0] == "field" else 5.0])
+	for q: Dictionary in scene.get("patches", []):
+		bare.append([_at(q["at"]), maxf(q["r"][0], q["r"][1]) * 0.9])
+	for q: Dictionary in scene.get("paint", []):
+		if q.has("pts"):
+			var pts := PackedVector2Array()
+			for a: Array in q["pts"]:
+				pts.append(_at(a))
+			lines.append([pts, float(q.get("w", 5.0)) + 0.8])
+		else:
+			bare.append([_at(q["at"]), maxf(q["r"][0], q["r"][1]) * 0.9])
+	if _v != null and _v.get("extras") != null:
+		for z: Dictionary in _v.extras.lay():
+			lines.append([z["pts"], float(z["hw"]) * M + 0.8])
+	for s: Dictionary in terrain.solids:   # round the foot of every stone and tree
+		if int(s["kind"]) != 0 or str(s["t"]) == "hut":
+			continue
+		var r := float(s["r"]) + 4.0
+		for i in 6:
+			var a := rng.randf() * TAU
+			_sprout(rng, s["a"] + Vector2.from_angle(a) * r * rng.randf_range(0.95, 1.25), [0, 3, 0, 4, 1, 0][i], i > 2)
+	var y := -150.0
+	while y < size.y + 90.0:
+		var x := -190.0
+		while x < size.x + 190.0:
+			var p := Vector2(x + rng.randf_range(-15, 15), y + rng.randf_range(-15, 15))
+			var dice := rng.randf()
+			var pick := rng.randi()
+			x += STEP
+			var drift := 0.5 + 0.28 * sin(p.x * 0.019 + 1.7 * sin(p.y * 0.011)) + 0.28 * sin(p.y * 0.023 + 1.3 * sin(p.x * 0.013 + 2.0))
+			var rim := maxf(maxf(-p.x, p.x - size.x), maxf(-p.y, p.y - size.y))
+			var want := smoothstep(0.52, 1.0, drift) * 0.55 + 0.015 + (0.16 if rim > 0.0 else 0.0)
+			var verge := false
+			var free := true
+			for z: Dictionary in terrain.zones:
+				var t := str(z["t"])
+				if t in ["road", "river"] and z["kind"] == "line":
+					var d: float = terrain._dist_line(p, z["pts"]) - float(z["hw"])
+					if d < 7.0:
+						free = false
+						break
+					verge = verge or d < 26.0
+				elif terrain._zone_has(z, p):
+					free = t in ["forest", "grass"]
+					want = 0.22 if t == "forest" else 0.0
+					if not free:
+						break
+			if not free or dice > want + (0.24 if verge else 0.0):
+				continue
+			for b: Array in bare:
+				if p.distance_to(b[0]) * M < float(b[1]):
+					free = false
+					break
+			for l: Array in lines:
+				if free and terrain._dist_line(p, l[0]) * M < float(l[1]):
+					free = false
+			for s: Dictionary in terrain.solids:
+				if free and terrain._solid_dist(s, p) < 4.0:
+					free = false
+			if free:
+				var flowers := drift > 0.86
+				_sprout(rng, p, [0, 0, 0, 1 if flowers else 0, 1 if flowers else 0, 3, 0, 4 if pick % 3 == 0 else 0][pick % 8], pick % 5 > 1)
+		y += STEP * 0.9
+	return _out
+
+
+func _sprout(rng: RandomNumberGenerator, p: Vector2, what: int, extra: bool) -> void:
+	var s := rng.randf_range(0.95, 1.6)
+	var g: Color = ground_mat.get_shader_parameter("grass") if ground_mat != null and ground_mat.get_shader_parameter("grass") != null else Color("93b652")
+	var own := Color(g.r / 0.58, g.g / 0.71, g.b / 0.32).lerp(Color.WHITE, 0.35) if what in [0, 3, 4] else Color.WHITE   # the green of this battle's ground
+	_put(["meadow", what], p, Vector3(s, s * rng.randf_range(0.85, 1.2), s), rng.randf() * TAU, own * rng.randf_range(0.9, 1.08), 0.0, extra)
+
+
+## One quad on the ground for the shadow of each thing that stands: one draw call, never touched again (flat.gdshader 8, 9).
+func shadows(rows: Array) -> Batch:
+	var b := Batch.new(Fx3D.quad_mesh(), 64)
+	if flat:
+		var yaw := atan2(LEAN.x, LEAN.y)
+		for q: Array in rows:
+			var id := str(q[0])
+			if id in BARE or float(q[4]) > 0.16:
+				continue
+			var x: Transform3D = q[2]
+			var box: AABB = Models.mesh(id, q[1]).get_aabb()
+			var s := x.basis.get_scale()
+			var high := minf(box.end.y * s.y, 12.0)
+			if high < 0.5:
+				continue
+			var at := x.origin
+			if id == "wall":   # pieces that close up: each lies beside its own piece
+				var level: bool = box.size.x >= box.size.z
+				var along := Vector2(x.basis.x.x, x.basis.x.z).normalized() if level else Vector2(x.basis.z.x, x.basis.z.z).normalized()
+				var side := Vector2(-along.y, along.x)
+				var off := side * LEAN.dot(side) * high * 0.5
+				b.lay(at.x + off.x, at.y + 0.10, at.z + off.y, off.length() + 0.5, (box.size.x * s.x if level else box.size.z * s.z) * 0.5, atan2(along.x, along.y), SHADE, 9.0, 0.0)
+				continue
+			var crown: float = CROWNS.get(id, 0.0)
+			var long := high * LEAN.length()
+			var wide := minf(box.size.x * s.x, box.size.z * s.z) * 0.5
+			var from := -wide * 0.55 if crown == 0.0 else 0.0
+			var half := (long + wide * 0.5 - from) * 0.5
+			var mid := LEAN.normalized() * (from + half)
+			b.lay(at.x + mid.x, at.y + 0.10, at.z + mid.y, wide * (1.0 if crown > 0.0 else 1.08), half, yaw, Color(SHADE, SHADE.a * (0.62 if id == "tree_light" else 1.0)), 8.0, crown)
+	b.settle()
+	b.multimesh.visible_instance_count = b.count
+	return b
+
+
 # ---------------------------------------------------------------- frame
 
 ## Light round a lamp or a fire, asked for EVERY frame: `r` metres wide, `k` how strong 0..1. Worth it only where ground.day
@@ -642,6 +778,7 @@ func step(v, delta: float, calm: bool) -> void:
 		if mist != null:
 			m.set_shader_parameter("mist", mist)
 	var chest := at + Vector3(0, v.level + 2.2, 0)   # things that stand before him open up there
+	MeshKit.material().set_shader_parameter("clock", _clock)
 	MeshKit.material().set_shader_parameter("hero", Vector4(chest.x, chest.y, chest.z, 1.0 if is_instance_valid(run.player) else 0.0))
 	air.low = v.low
 	air.calm = calm

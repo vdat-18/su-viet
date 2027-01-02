@@ -11,7 +11,7 @@ const SIZE := Vector3(1.0, 2.2, 1.6)
 const TRIS := 500
 const VARIANTS := 5   # 1950: 0 storm trooper with bayonet, 1 rifle; 1954: 2 submachine gun, 3 rifle; 4 with a shovel
 
-const SKIN := Color("cf9257")
+const SKIN := Color("dfa671")
 const BROWN := Color("7c4a2a")
 const INDIGO := Color("2f4468")
 const VEST := Color("566b34")

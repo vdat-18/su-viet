@@ -16,20 +16,16 @@ const MOSS := Color("7f9a45")
 static func build(k: MeshKit, variant := 0) -> void:
 	match variant:
 		0:
-			k.tone = Color("a9a392")
-			_rough(k, Vector3.ZERO, [[2.95, -0.3], [2.75, 1.25], [1.7, 2.75]], 7, 0.4)
-			k.tone = MOSS
-			_rough(k, Vector3(-0.25, 0, -0.25), [[1.75, 2.45], [1.0, 3.05]], 5, 1.0)
+			_worn(k, Vector3(-0.3, 0, -0.35), 2.55, 3.1, Color("aaa596"), 0.4, 0.2)
+			_worn(k, Vector3(1.75, 0, 1.25), 1.15, 1.25, Color("b8b2a2"), 1.9, 0.0)
+			_worn(k, Vector3(-1.6, 0, 1.75), 0.85, 0.8, Color("9d988a"), 3.1, 0.0)
 		1:
-			k.tone = Color("9c9788")
-			_rough(k, Vector3(-0.35, 0, -0.3), [[2.6, -0.3], [2.1, 2.3], [1.0, 4.2]], 6, 2.2, Vector3(0.14, 0, 0.0))
-			k.tone = Color("b9b3a3")
-			_rough(k, Vector3(1.5, 0, 1.45), [[0.95, -0.2], [0.6, 1.2]], 5, 0.8)
+			_worn(k, Vector3(-0.45, 0, -0.5), 2.2, 4.5, Color("a29d8f"), 2.2, 0.5)
+			_worn(k, Vector3(1.35, 0, 0.35), 1.45, 2.4, Color("b3ad9d"), 0.8, 0.3)
+			_worn(k, Vector3(-1.1, 0, 1.75), 1.0, 1.0, Color("a8a293"), 4.0, 0.0)
 		2:
-			k.tone = Color("b0aa99")
-			_rough(k, Vector3(-0.8, 0, -0.5), [[2.15, -0.3], [1.9, 1.9], [0.9, 2.9]], 6, 3.3)
-			k.tone = Color("958f80")
-			_rough(k, Vector3(1.25, 0, 1.15), [[1.3, -0.3], [0.85, 1.5]], 6, 1.5, Vector3(0.15, 0, 0))
+			_worn(k, Vector3(-0.9, 0, -0.6), 2.05, 3.0, Color("b0aa9a"), 3.3, 0.3)
+			_worn(k, Vector3(1.4, 0, 0.95), 1.5, 1.9, Color("a19c8d"), 1.5, 0.2)
 		3:
 			k.tone = Color("dcb25c")
 			k.lathe(PackedVector2Array([Vector2(2.35, 0.0), Vector2(2.75, 1.3), Vector2(2.3, 1.9)]), 9)
@@ -41,6 +37,27 @@ static func build(k: MeshKit, variant := 0) -> void:
 			k.beam(Vector3(0, 3.7, 0), Vector3(0.05, 5.1, 0), 0.2, 0.2)
 		4:
 			_cliff(k)
+
+
+## A stone the rain has worn: a broad foot, a shoulder, a rounded head; the light goes round it (soft), the layers and the
+## moss are painted by toon.gdshader. `lean` metres to the right at the top.
+static func _worn(k: MeshKit, at: Vector3, r: float, h: float, tone: Color, salt: float, lean: float) -> void:
+	var was := [k.made, k.soft]
+	k.made = MeshKit.M_STONE
+	k.soft = 0.62
+	k.tone = tone
+	var ribs := []
+	for q: Array in [[0.98, -0.3], [1.0, 0.22], [0.86, 0.58], [0.60, 0.86], [0.24, 1.0]]:
+		var ring := PackedVector3Array()
+		for i in 8:
+			var a := TAU * i / 8.0 + salt
+			var w: float = r * q[0] * (0.90 + 0.10 * sin(i * 2.6 + salt * 2.0 + float(q[1])))
+			var y: float = h * q[1] * (1.0 + 0.09 * sin(a - salt * 1.7)) if float(q[1]) > 0.0 else float(q[1])
+			ring.append(at + Vector3(cos(a) * w + lean * maxf(0.0, q[1]), y, sin(a) * w))
+		ribs.append(ring)
+	k.loft(ribs)
+	k.made = was[0]
+	k.soft = was[1]
 
 
 ## Broken, not round: corners and hollows in turn, the top cut off at a slant. `rings` = [radius, height] from below.

@@ -6,7 +6,7 @@ render_mode unshaded, cull_back, skip_vertex_transform, ambient_light_disabled, 
 
 // written by mesh_kit.gd:
 //   COLOR.rgb colour, COLOR.a width of the ink line (hull vertices only)
-//   CUSTOM0   smooth normal xyz of a hull vertex (0 0 0 on the body), w = part (mesh_kit.P_*), +100 on the hull
+//   CUSTOM0   smooth normal xyz of a hull vertex (on the body x = what it is made of, mesh_kit.M_*), w = part (mesh_kit.P_*), +100 on the hull
 //   CUSTOM1   pivot of the part xyz, w = facing of the figure in eighths of a turn + 8 x stance + its place in the beat 0..1
 //   UV        x = size of the figure, or how far a cloth vertex may sway; y = height of the figure's feet
 //   UV2       x, z of the figure's feet
@@ -15,25 +15,45 @@ render_mode unshaded, cull_back, skip_vertex_transform, ambient_light_disabled, 
 //                    plus whole steps 0..10 of how far a ship hangs on a stake (its sail slips); action 7 = a ship breaks in two,
 //                    8 = he gives up (drops what he holds, kneels, thins out), 9 = he leaves (walks on, thins out);
 //                    -1 = a thing of the field that opens up where it hides the hero (world/field.gd)
-uniform vec3 sun = vec3(-0.42, 0.78, 0.46);
+uniform vec3 sun = vec3(-0.70, 0.66, 0.16);   // low from the west: long shadows to the right (view3d.gd SHADE)
 uniform vec3 ink : source_color = vec3(0.16, 0.09, 0.055);
 uniform vec3 paper : source_color = vec3(0.984, 0.953, 0.867);
 uniform float ink_px = 2.0;
 uniform vec3 day = vec3(1.0);   // the light of the hour (world/land.gd)
 uniform vec4 pose[36];       // how a man holds himself, troop_poses.gd
+uniform float clock = 0.0;   // seconds, for the clouds (world/field.gd)
 uniform float calm = 0.0;   // 1 = reduced motion: cloth hangs still
 uniform vec4 hero = vec4(0.0);   // his chest in the world; w = 1 while there is one (world/field.gd)
 uniform vec4 fog_ring = vec4(0.0);   // fog round him: x, z, clear radius in metres, strength
 uniform vec3 mist : source_color = vec3(0.90, 0.84, 0.68);
 uniform vec4 lamp[6];       // lights in the dark (world/field.gd lamp()): x, z, radius in metres, strength
 uniform int lamps = 0;
-uniform vec3 lamplight = vec3(1.16, 0.90, 0.58);
+uniform vec3 lamplight = vec3(1.38, 1.02, 0.62);
 
 varying vec3 v_normal;
 varying vec3 v_color;
+varying vec3 v_at;
+varying vec2 v_made;    // what it is made of; metres above its foot
 varying vec2 v_flash;   // flash, 1 on the ink hull
 varying flat vec3 v_day;    // the light that falls on it: of the hour, or of a lamp
 varying flat vec3 v_gone;   // how much of it has thinned out 0..1, 1 = opens up before the hero, fog 0..1
+
+// Clouds pass over the whole picture, and the picture is darker towards its corners: one light for ground, water and models.
+float drift(vec2 p, float t) {   // 0 = under a cloud, 1 = in the sun
+	p = p * 0.045 - vec2(t * 0.035, t * 0.012);
+	float a = sin(p.x + 1.3 * sin(p.y * 0.9 + 0.4)) + sin(p.y * 1.25 + 1.1 * sin(p.x * 0.7 + 2.0)) + 0.45 * sin(p.x * 2.3 + p.y * 1.7);
+	return smoothstep(-1.15, -0.45, a);
+}
+
+vec3 frame(vec3 c, vec2 uv, float away, vec3 air, vec3 hour) {   // away = metres from the camera
+	c = mix(c, air * mix(vec3(1.0), hour, 0.8), 0.62 * smoothstep(74.0, 175.0, away));   // far things go into the air
+	vec2 q = (uv - vec2(0.5, 0.52)) * vec2(1.0, 0.86);
+	return c * mix(vec3(1.0), vec3(0.50, 0.52, 0.64), smoothstep(0.36, 0.82, length(q)));
+}
+
+float hash(vec2 p) {
+	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5);
+}
 
 vec3 rot_x(vec3 p, float a) {
 	float c = cos(a), s = sin(a);
@@ -290,7 +310,10 @@ void vertex() {
 	}
 	v_day = mix(day, max(day, lamplight), glow);
 	v_gone.z *= 1.0 - 0.8 * glow;
+	v_day *= mix(vec3(0.68, 0.72, 0.86), vec3(1.0), max(max(drift(MODEL_MATRIX[3].xz, clock), glow), 1.7 - day.g * 1.7));
 	v_color = COLOR.rgb;
+	v_at = world;
+	v_made = vec2(hull ? 0.0 : CUSTOM0.x, world.y - MODEL_MATRIX[3].y);
 	v_flash = vec2(INSTANCE_CUSTOM.z > 1.5 ? INSTANCE_CUSTOM.z - 2.0 : INSTANCE_CUSTOM.z, hull ? 1.0 : 0.0);
 	VERTEX = view;
 	NORMAL = mat3(VIEW_MATRIX) * v_normal;
@@ -315,11 +338,41 @@ void fragment() {
 			discard;
 		}
 	}
-	float d = dot(normalize(v_normal), normalize(sun));
-	// three blocks of colour; the shade is cooler, like a second woodblock printed over the first
-	vec3 c = v_color * mix(vec3(0.47, 0.44, 0.55), vec3(0.80, 0.77, 0.80), smoothstep(-0.02, 0.02, d));
-	c = mix(c, v_color * 1.06, smoothstep(0.44, 0.48, d));
-	c = mix(c * v_day, ink, v_flash.y);
+	vec3 n = normalize(v_normal);
+	float d = dot(n, normalize(sun));
+	vec3 c = v_color;
+	int made = int(v_made.x + 0.5);
+	if (made > 0) {                        // painted over, in the plane of the picture: the camera never turns
+		vec2 q = vec2(v_at.x, v_at.y * 0.73 - v_at.z * 0.68);
+		if (made == 1) {                   // leaves: dabs of a round brush, light ones where the sun comes in, gaps at the rim
+			vec2 g = q * vec2(1.9, 2.3) + vec2(0.35 * sin(q.y * 2.1), 0.0);
+			vec2 cell = floor(g);
+			float h = hash(cell);
+			vec2 f = g - cell - 0.5 - vec2(h - 0.5, fract(h * 17.0) - 0.5) * 0.5;
+			f = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * f * vec2(1.0, 1.7);
+			float dab = 1.0 - smoothstep(0.30, 0.36, length(f));
+			d += dab * (h - 0.42) * 0.75;
+			c *= mix(vec3(1.0), mix(vec3(0.74, 0.86, 0.90), vec3(1.30, 1.18, 0.74), h), 0.75 * dab);
+			if (dot(n, normalize((INV_VIEW_MATRIX * vec4(-VERTEX, 0.0)).xyz)) < 0.30 - 0.3 * dab) discard;
+		} else if (made == 2) {            // stone: worn layers, moss where rain stays
+			float run = v_at.y * 2.2 + 0.7 * sin(v_at.x * 0.9) + 0.5 * sin(v_at.z * 1.1);
+			c *= 1.0 - 0.10 * smoothstep(0.55, 0.75, fract(run * 0.55)) * step(0.3, hash(floor(q * 0.7))) * step(n.y, 0.8);
+			d += 0.12 * (hash(floor(q * 1.6)) - 0.5);
+			float wool = n.y + 0.22 * sin(v_at.x * 2.3 + 1.7 * sin(v_at.z * 1.9)) + 0.10 * sin(v_at.z * 6.1 + v_at.x * 4.0);
+			c = mix(c, vec3(0.19, 0.27, 0.075), 0.85 * smoothstep(0.80, 0.86, wool));
+		} else if (made == 4) {            // grass: dark at the root, the sun in its tips
+			c *= mix(0.72, 1.42, smoothstep(0.0, 0.95, v_made.y));
+			d = max(d, 0.10) + 0.25;
+		} else {                           // straw and wood: combed down
+			c *= 0.88 + 0.24 * step(0.5, hash(floor(vec2(q.x * 3.2, q.y * 0.5 + q.x))));
+		}
+	}
+	// three blocks of colour; the shade is cool, like a second woodblock printed over the first, the light warm
+	vec3 lit = mix(vec3(0.30, 0.31, 0.50), vec3(0.72, 0.69, 0.74), smoothstep(-0.10, 0.02, d));
+	lit = mix(lit, vec3(1.16, 1.06, 0.90), smoothstep(0.34, 0.46, d));
+	lit *= mix(vec3(0.66, 0.66, 0.80), vec3(1.0), made == 4 ? 1.0 : smoothstep(-0.3, 1.5, max(v_made.y, v_at.y - 0.6)));   // darker at the foot: it stands on the ground
+	c = mix(c * lit * v_day, ink * mix(vec3(1.0), v_day, 0.5), v_flash.y);
 	c = mix(c, mist * mix(vec3(1.0), day, 0.7), v_gone.z);
+	c = frame(c, SCREEN_UV, -VERTEX.z, mist, day);
 	ALBEDO = mix(c, paper, v_flash.x);
 }
