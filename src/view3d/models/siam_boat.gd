@@ -45,13 +45,21 @@ static func _slender(k: MeshKit, gun: bool) -> void:
 	_tail(k, Vector3(0, 1.75, 4.6), 1.0)
 	if gun:
 		_cannon(k, Vector3(0, 1.0, -3.0), 1.0)
+		k.soft = 0.8
 		Nature.rowers(k, s, [0.2, 1.7, 3.0], ROWER, 0.32, 1.9)
+		k.soft = 0.0
+		k.soft = 0.8
 		Nature.crew(k, [[0.0, 0.4, -1.5, 0, _with("none", {"coat": RED, "hat": "band", "hat_tone": RED})]])
+		k.soft = 0.0
 	else:
 		k.tone = GOLD   # the lifted bow, bound with cord
 		k.box(Vector3(0.34, 0.3, 0.14), Vector3(0, 1.45, -4.55))
+		k.soft = 0.8
 		Nature.rowers(k, s, [-1.6, -0.1, 1.4, 2.8], ROWER, 0.32, 1.9)
+		k.soft = 0.0
+		k.soft = 0.8
 		Nature.crew(k, [[0.0, 0.5, -3.1, 0, _with("spear", {"coat": RED, "hat": "band", "hat_tone": RED})]])
+		k.soft = 0.0
 	k.tone = Color("3b2416")
 	Nature.pennant(k, Vector3(0.0, 1.1, 3.9), 2.9, GOLD if gun else RED, 1.5, 0.6)
 
@@ -95,8 +103,12 @@ static func _large(k: MeshKit) -> void:
 	_cannon(k, Vector3(0, 2.6, -5.6), 1.15)
 	_sail(k, s, Vector3(0, 1.0, -1.5), 9.2, 2.5, 5.0)
 	Nature.pennant(k, Vector3(-1.3, 3.4, 7.0), 3.4, RED, 1.9, 0.8)
+	k.soft = 0.8
 	Nature.rowers(k, s, [-3.0, 2.6], ROWER, 0.95, 2.4, 1.05)
+	k.soft = 0.0
+	k.soft = 0.8
 	Nature.crew(k, [[-1.1, 1.6, -4.3, 1, _with("spear", {"coat": RED, "hat": "band", "hat_tone": RED})], [0.0, 3.5, 5.7, 0, _with("spear", {"coat": RED, "hat": "band", "hat_tone": RED})]])
+	k.soft = 0.0
 
 
 ## The square painted stern of a junk, and a cabin before it with a flat deck for a roof.
@@ -167,4 +179,6 @@ static func _flagship(k: MeshKit) -> void:
 		var z := -6.0 + 1.9 * i
 		for d: float in [-1.0, 1.0]:
 			Nature.oar(k, s.side(z - 0.5 + (0.1 if i == 3 else 0.0), 0.95, d), d, 2.7, 0.08 * i)
+	k.soft = 0.8
 	Nature.crew(k, [[-1.0, 1.0, -5.3, 1, ROWER], [1.1, 1.0, -4.9, 7, _with("spear")], [-1.1, 1.0, 1.7, 2, _with("spear")]])
+	k.soft = 0.0

@@ -35,7 +35,9 @@ static func _dugout(k: MeshKit) -> void:
 	s.flush()
 	k.tone = Color("d9b774")   # a bundle of stores under a mat
 	k.box(Vector3(0.7, 0.4, 1.0), Vector3(0, 0.5, 0.75), 0.15)
+	k.soft = 0.8
 	Nature.crew(k, [[0, 0.2, 2.5, 0, {"coat": Color("cf9257"), "sash": Color("2b3a67"), "legs": Color("cf9257"), "hat": "band", "hat_tone": Color("b8321f"), "held": "pole"}]], 1.35)
+	k.soft = 0.0
 
 
 static func _three_planks(k: MeshKit) -> void:
@@ -52,7 +54,9 @@ static func _three_planks(k: MeshKit) -> void:
 		k.box(Vector3(s.rib(z)[1] * 2.0 + 0.06, 0.1, 0.28), Vector3(0, s.rib(z)[2] - 0.02, z))
 	k.tone = Color("c7963f")   # two round baskets
 	k.cylinder(0.26, 0.38, Vector3(-0.3, 0.25, 0.38), 6, 0.34)
+	k.soft = 0.8
 	k.place(Nature.man.bind({"skin": Color("dfa671"), "coat": Color("6b4a34"), "legs": Color("4a3626"), "hat": "band", "hat_tone": Color("b8321f")}), Vector3(0, 0.2, 1.7), 1.4)
+	k.soft = 0.0
 	for d: float in [-1.0, 1.0]:
 		Nature.oar(k, s.gun(1.1, d, 0.05), d, 1.9)
 
@@ -71,7 +75,9 @@ static func _roofed(k: MeshKit) -> void:
 	s.flush()
 	k.tone = Color("d9b774")
 	k.ball(0.42, Vector3(0.1, 0.8, -2.4), 6, 3, 0.8)
+	k.soft = 0.8
 	Nature.crew(k, [[0, 0.45, 2.7, 0, {"coat": Color("84502c"), "legs": Color("4a3626"), "hat": "cone", "hat_tone": Color("e6c67c"), "held": "pole"}]], 1.3)
+	k.soft = 0.0
 
 
 static func _rescue(k: MeshKit) -> void:
@@ -98,7 +104,9 @@ static func _rescue(k: MeshKit) -> void:
 	var vest := {"skin": Color("dfa671"), "coat": Color("5b4a78"), "plates": Color("e0762c"), "legs": Color("2f3440"), "hat": "leaf", "hat_tone": Color("ecd9a4"), "held": "pole"}
 	var two := vest.duplicate()
 	two.merge({"coat": Color("7a4a2c"), "hat": "band", "hat_tone": Color("f4ead0"), "held": "none"}, true)
+	k.soft = 0.8
 	Nature.crew(k, [[-0.1, 0.45, 2.4, 0, two], [0.35, 0.45, -1.6, 7, vest]], 1.3)
+	k.soft = 0.0
 
 
 ## Longboat of the fleet: rowed by sailors, soldiers between them with bayonets fixed. No flag.
@@ -116,7 +124,11 @@ static func _landing(k: MeshKit) -> void:
 		k.box(Vector3(s.rib(z)[1] * 2.0 - 0.1, 0.1, 0.3), Vector3(0, s.rib(z)[2] - 0.04, z))
 	var sailor := {"skin": Color("dcae80"), "coat": Color("f0e8d4"), "legs": Color("f0e8d4"), "sash": Color("2a3350"), "hat": "boater", "hat_tone": Color("d9b15a")}
 	var marine := {"skin": Color("dcae80"), "coat": Color("2a3350"), "legs": Color("d9d2bd"), "hem": 0.5, "sash": Color("f0e8d4"), "hat": "kepi", "hat_tone": Color("f4eedd"), "held": "musket"}
+	k.soft = 0.8
 	Nature.rowers(k, s, [-1.2, 1.1, 2.5], sailor, 0.38, 1.9)
+	k.soft = 0.0
+	k.soft = 0.8
 	Nature.crew(k, [[0.0, 0.4, -2.6, 0, marine], [0.45, 0.4, -0.35, 7, marine], [-0.45, 0.4, 0.4, 1, marine]], 1.3)
+	k.soft = 0.0
 	k.tone = Color("8a5a30")   # the rudder
 	k.box(Vector3(0.1, 1.5, 0.45), Vector3(0, 0.55, 4.2))

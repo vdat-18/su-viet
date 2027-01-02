@@ -8,7 +8,7 @@ const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Troop := preload("res://src/view3d/troop_kit.gd")
 const Era := preload("res://src/view3d/era_kit.gd")
 const SIZE := Vector3(0.9, 2.2, 1.2)
-const TRIS := 550      # light and crossbow stay under 450
+const TRIS := 850      # light and crossbow stay under 650
 const VARIANTS := 12
 
 const TAN := Color("8a5a2b")      # Nam Việt
@@ -55,7 +55,7 @@ static func _nam_viet(k: MeshKit, job: int, heavy: bool) -> void:
 static func _leather_cap(k: MeshKit, tone: Color) -> void:
 	Era.head(k)
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(0.35, 1.76), Vector2(0.33, 1.95), Vector2(0.17, 2.1)]), 7)
+	Era.turned(k, PackedVector2Array([Vector2(0.35, 1.76), Vector2(0.33, 1.95), Vector2(0.17, 2.1)]), 7)
 	for s: float in [-1.0, 1.0]:
 		k.box(Vector3(0.07, 0.26, 0.26), Vector3(0.315 * s, 1.68, 0.04))
 
@@ -73,7 +73,7 @@ static func _han(k: MeshKit, job: int, heavy: bool) -> void:
 	# the red-brown head-cloth of the Han: a band across the brow, a soft roof rising to the back
 	Era.head(k)
 	k.tone = Color("6f2a1a")
-	k.lathe(PackedVector2Array([Vector2(0.34, 1.76), Vector2(0.325, 1.93)]), 8)
+	Era.turned(k, PackedVector2Array([Vector2(0.34, 1.76), Vector2(0.325, 1.93)]), 8)
 	k.tone = Color("8a3a24")
 	k.loft([_edge(0.2, 1.9, 1.95, -0.27), _edge(0.27, 1.9, 2.16, 0.12), _edge(0.22, 1.9, 2.1, 0.3)])
 	if job == 1:
@@ -117,7 +117,7 @@ static func _liang(k: MeshKit, job: int, heavy: bool) -> void:
 	# a small cap close to the head, a low ridge on it
 	Era.head(k)
 	k.tone = INDIGO
-	k.lathe(PackedVector2Array([Vector2(0.335, 1.77), Vector2(0.31, 1.95), Vector2(0.15, 2.05)]), 7)
+	Era.turned(k, PackedVector2Array([Vector2(0.335, 1.77), Vector2(0.31, 1.95), Vector2(0.15, 2.05)]), 7)
 	k.box(Vector3(0.16, 0.2, 0.3), Vector3(0, 2.1, 0.08))
 	if job == 1:
 		_bow(k)

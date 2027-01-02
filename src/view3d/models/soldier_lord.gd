@@ -7,7 +7,7 @@ const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Troop := preload("res://src/view3d/troop_kit.gd")
 const Era := preload("res://src/view3d/era_kit.gd")
 const SIZE := Vector3(0.9, 2.2, 1.2)
-const TRIS := 450
+const TRIS := 650
 const VARIANTS := 3   # 0 light (spear), 1 bow, 2 heavy
 
 const EARTH := Color("8e4224")

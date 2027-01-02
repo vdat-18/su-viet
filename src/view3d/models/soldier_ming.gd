@@ -7,7 +7,7 @@ const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Troop := preload("res://src/view3d/troop_kit.gd")
 const Era := preload("res://src/view3d/era_kit.gd")
 const SIZE := Vector3(0.9, 2.5, 1.2)
-const TRIS := 550      # 0 and 1 stay under 450
+const TRIS := 850      # light and crossbow stay under 650
 const VARIANTS := 3    # 0 spear, 1 bow, 2 laced armour and shield
 
 const COAT := Color("a8362a")
@@ -40,5 +40,5 @@ static func build(k: MeshKit, variant := 0) -> void:
 static func _hat(k: MeshKit) -> void:
 	Era.head(k)
 	k.tone = Era.IRON.lightened(0.12)
-	k.lathe(PackedVector2Array([Vector2(0.46, 1.76), Vector2(0.33, 1.9), Vector2(0.03, 2.38)]), 7)
+	Era.turned(k, PackedVector2Array([Vector2(0.46, 1.76), Vector2(0.33, 1.9), Vector2(0.03, 2.38)]), 7)
 	Era.tassel(k, Era.RED, 2.46, 0.17, 0.24, 5)

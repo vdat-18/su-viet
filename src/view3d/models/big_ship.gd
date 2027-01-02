@@ -19,8 +19,9 @@ const BOSS_AT := Vector3(0.0, 5.0, 4.9)   # flagship: where the commander (boss.
 const ST := [[-7.6, 1.95, 2.6, 1.6, 0.9], [-6.0, 2.3, 2.15, 1.85, -0.3], [-3.0, 2.4, 1.85, 2.0, -0.8], [0.0, 2.45, 1.8, 2.05, -0.9],
 	[3.2, 2.4, 1.9, 2.0, -0.8], [6.0, 2.3, 2.3, 1.85, -0.3], [7.5, 2.0, 2.85, 1.65, 0.9]]
 
-const WOOD := Color("6b4524")
+const WOOD := Color("8a5a32")
 const DARK := Color("3b2416")
+const TAR := Color("57361f")
 const PALE := Color("a9743a")
 static var RED := Color("8e1f17")
 static var GOLD := Color("d9a12b")
@@ -92,9 +93,9 @@ static func _ship(k: MeshKit, f: bool, era: int) -> void:
 
 
 static func _hull(k: MeshKit, s: Ship, f: bool) -> void:
-	s.hull(Color("5e3a22") if f else WOOD)
-	s.strake(DARK, 0.0, 0.45, -7.5, 7.4)            # tar up to the water line and a little over it
-	s.strake(Color("8a5c30"), 0.62, 0.72, -7.2, 7.1)   # one lighter strake
+	s.hull(Color("7d4e2c") if f else WOOD)
+	s.strake(TAR, 0.0, 0.45, -7.5, 7.4)            # tar up to the water line and a little over it
+	s.strake(Color("b07a42"), 0.62, 0.72, -7.2, 7.1)   # one lighter strake
 	s.strake(PALE, 0.5, 0.6, -5.2, -3.6, 1.0)       # boards that were mended
 	s.strake(PALE, 0.5, 0.6, 1.0, 2.4, -1.0)
 	s.strake(Color("7d5630"), 0.74, 0.86, 3.6, 5.6)

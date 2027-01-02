@@ -14,8 +14,9 @@ const BOSS_AT := Vector3(0.0, 5.55, 6.9)
 const ST := [[-8.0, 1.15, 3.5, 0.55, 1.9], [-6.3, 1.95, 2.7, 0.95, 0.0], [-3.2, 2.4, 2.0, 1.3, -0.9], [0.0, 2.55, 1.75, 1.45, -1.05],
 	[3.2, 2.5, 2.0, 1.4, -0.9], [6.0, 2.3, 2.9, 1.2, -0.2], [8.0, 1.95, 4.0, 1.0, 1.3]]
 const TEAL := Color("1f7a6d")
-const WOOD := Color("7d5630")
+const WOOD := Color("94683a")
 const DARK := Color("3b2416")
+const TAR := Color("57361f")
 const MAT := Color("c7963f")
 const LOOK := {"skin": Color("d9a873"), "coat": Color("2f6591"), "legs": Color("2c2a2a"), "hem": 0.38, "sash": Color("c9892f"), "hat": "fur", "hat_tone": Color("7d5232"), "held": "spear"}
 
@@ -47,12 +48,14 @@ static func build(k: MeshKit, variant := 0) -> void:
 		m[0] *= q.x
 		m[1] *= q.y
 		m[2] *= q.z
+	k.soft = 0.8
 	Nature.crew(k, men)
+	k.soft = 0.0
 
 
 static func _hull(k: MeshKit, s: Ship, f: bool) -> void:
-	s.hull(WOOD if not f else Color("6b4a2c"))
-	s.strake(DARK, 0.0, 0.42, -7.6, 7.7)
+	s.hull(WOOD if not f else Color("84582f"))
+	s.strake(TAR, 0.0, 0.42, -7.6, 7.7)
 	s.strake(Color("b98a52"), 0.6, 0.68, -7.8, 7.8)
 	s.strake(TEAL if not f else Color("c8922a"), 0.82, 0.97, -7.8, 7.8)
 	s.ribs([-6.6, -4.8, -2.4, 0.1, 2.4, 4.8, 6.6], Color("4a2f1c"), 0.45, 0.8)

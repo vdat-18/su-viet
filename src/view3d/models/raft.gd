@@ -24,12 +24,16 @@ static func build(k: MeshKit, variant := 0) -> void:
 	match variant:
 		0:
 			_poler(k, Vector3(-0.9, 0.42, 2.4))
+			k.soft = 0.8
 			Nature.crew(k, [[-0.95, 0.42, -1.9, 0, LIGHT], [0.9, 0.42, -1.3, 0, LIGHT], [0.1, 0.42, 0.5, 0, _with(LIGHT, {"shield": Color("7a3a24")})]])
+			k.soft = 0.0
 		1:
 			_screen(k, s, 1.75, -2.5)
 			var bow := _with(LIGHT, {"held": "crossbow", "hem": 0.55})
 			_poler(k, Vector3(0.9, 0.42, 2.4))
+			k.soft = 0.8
 			Nature.crew(k, [[-1.0, 0.42, -1.3, 0, bow], [0.75, 0.42, -1.2, 0, bow], [-0.2, 0.42, 0.5, 0, bow]])
+			k.soft = 0.0
 		2:
 			for i in 5:   # shields standing along the front
 				k.tone = [Color("7a3a24"), Color("8f4a2c")][i % 2]
@@ -39,7 +43,9 @@ static func build(k: MeshKit, variant := 0) -> void:
 			var at := []
 			for i in 6:
 				at.append([[-1.5, 0.0, 1.5][i % 3] + (0.3 if i > 2 else 0.0), 0.46, -2.3 if i < 3 else -0.4, 0, HEAVY])
+			k.soft = 0.8
 			Nature.crew(k, at, 1.5)
+			k.soft = 0.0
 			_poler(k, Vector3(-1.7, 0.46, 3.3))
 		3:
 			k.tone = Color("8a5a30")   # a low platform for him
@@ -54,7 +60,9 @@ static func build(k: MeshKit, variant := 0) -> void:
 			Nature.parasol(k, Vector3(1.15, 1.2, 1.7), 7.0, 1.1, RED, Color("d9a12b"))
 			Nature.pennant(k, Vector3(-2.3, 0.4, 3.9), 5.6, RED, 2.2, 0.9)
 			Nature.pennant(k, Vector3(2.4, 0.4, -3.3), 4.4, Color("d9a12b"), 1.6, 0.8, 0.4)
+			k.soft = 0.8
 			Nature.crew(k, [[-1.6, 0.46, -2.2, 0, HEAVY], [1.5, 0.46, -2.2, 0, HEAVY], [0.0, 0.46, -1.4, 0, _with(HEAVY, {"held": "crossbow"})], [-2.1, 0.46, 1.1, 1, HEAVY], [2.1, 0.46, 1.1, 7, HEAVY]])
+			k.soft = 0.0
 			_poler(k, Vector3(0.9, 0.46, 4.1))
 
 
@@ -65,7 +73,9 @@ static func _with(look: Dictionary, more: Dictionary) -> Dictionary:
 
 
 static func _poler(k: MeshKit, at: Vector3) -> void:
+	k.soft = 0.8
 	Nature.crew(k, [[at.x, at.y, at.z, 0, _with(LIGHT, {"coat": Color("8a5a3c"), "hat": "band", "hat_tone": Color("2a1c1c"), "held": "pole"})]], 1.35)
+	k.soft = 0.0
 
 
 ## Bamboo lashed to cross poles, uneven at the ends; every stem in two lengths that part at z = 0.

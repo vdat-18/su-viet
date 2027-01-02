@@ -230,9 +230,28 @@ static func battened(k: MeshKit, head: Vector3, half: float, down: float, drop: 
 		t.append_array([i + 1, i, n + i, i + 1, n + i, n + i + 1, b, b + 1, n + b + 1, b, n + b + 1, n + b])
 	MeshKit._outward(pts, t)
 	k.tone = tone
-	k.solid(pts, t)
-	k.tone = stick
 	var was := k.line
+	k.solid(pts, t)
+	# before and behind: panels of matting of different age, the seams between their strips, one patch of new cloth
+	k.line = 0.0
+	for side: float in [-1.0, 1.0]:
+		for j in rows:
+			for u: float in [-1.0, -0.5, 0.0, 0.5]:
+				var age := (j * 3 + int(u * 2.0 + 2.0) * 2) % 5
+				k.tone = tone.lerp(Color("a8642e"), 0.6) if j == rows - 2 and u == 0.0 else tone.darkened([0.02, 0.10, 0.0, 0.15, 0.06][age])
+				var q := PackedVector3Array()
+				for c: Vector2 in [Vector2(u + 0.015, j + 0.08), Vector2(u + 0.485, j + 0.08), Vector2(u + 0.485, j + 0.92), Vector2(u + 0.015, j + 0.92)]:
+					q.append((at.call(c.x, c.y / rows, 0.035 + 0.06 * side) as Vector3))
+				var w := PackedInt32Array([0, 1, 2, 0, 2, 3])
+				if ((q[2] - q[0]).cross(q[1] - q[0]).z > 0.0) != (side > 0.0):
+					w = PackedInt32Array([0, 2, 1, 0, 3, 2])
+				k.solid(q, w)
+	k.line = 0.4      # the sheets: a rope from the end of each batten, gathered at the deck
+	k.tone = ROPE
+	for j in range(1, rows + 1):
+		k.beam(at.call(1.06, float(j) / rows, 0.03), at.call(0.82, 1.0, 0.03) + Vector3(0, -1.1, 1.3), 0.045, 0.045)
+	k.line = was
+	k.tone = stick
 	for j in rows + 1:
 		k.line = was if j == 0 or j == rows else 0.5
 		var v := float(j) / rows

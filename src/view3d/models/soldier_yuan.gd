@@ -8,7 +8,7 @@ const Troop := preload("res://src/view3d/troop_kit.gd")
 const Figure := preload("res://src/view3d/figure_kit.gd")
 const Era := preload("res://src/view3d/era_kit.gd")
 const SIZE := Vector3(0.9, 2.3, 1.2)
-const TRIS := 550      # 0 and 1 stay under 450
+const TRIS := 850      # light and crossbow stay under 650
 const VARIANTS := 3    # 0 spear, 1 bow, 2 laced armour
 
 const COAT := Color("2f6591")
@@ -42,11 +42,11 @@ static func build(k: MeshKit, variant := 0) -> void:
 static func _hat(k: MeshKit) -> void:
 	Era.head(k)
 	k.tone = FUR
-	k.lathe(PackedVector2Array([Vector2(0.35, 1.74), Vector2(0.45, 1.84), Vector2(0.34, 1.96)]), 7)
+	Era.turned(k, PackedVector2Array([Vector2(0.35, 1.74), Vector2(0.45, 1.84), Vector2(0.34, 1.96)]), 7)
 	k.tone = NIGHT
-	k.lathe(PackedVector2Array([Vector2(0.32, 1.93), Vector2(0.05, 2.22)]), 7)
+	Era.turned(k, PackedVector2Array([Vector2(0.32, 1.93), Vector2(0.05, 2.22)]), 7)
 	k.tone = Era.RED
-	k.lathe(PackedVector2Array([Vector2(0.07, 2.18), Vector2(0.02, 2.34)]), 4)
+	Era.turned(k, PackedVector2Array([Vector2(0.07, 2.18), Vector2(0.02, 2.34)]), 4)
 
 
 ## Short and strongly bent, its ends curling forward.

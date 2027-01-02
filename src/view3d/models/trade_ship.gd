@@ -13,6 +13,7 @@ const TRIS := 1500
 const VARIANTS := 3   # 0 = southern trader, 1 = Funan boat, 2 = royal boat
 const CORD := Color("e6d2a5")
 const DARK := Color("3b2416")
+const TAR := Color("57361f")
 
 
 static func build(k: MeshKit, variant := 0) -> void:
@@ -25,7 +26,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 static func _trader(k: MeshKit) -> void:
 	var s := Ship.new(k, [[-6.8, 0.2, 3.3, 0.08, 1.9], [-5.2, 1.1, 2.3, 0.45, 0.1], [-2.8, 1.75, 1.7, 0.8, -0.75], [0.0, 1.95, 1.5, 0.95, -0.95], [2.8, 1.8, 1.75, 0.8, -0.75], [5.2, 1.2, 2.4, 0.5, 0.1], [6.6, 0.35, 3.4, 0.1, 1.9]], 0.5)
 	s.hull(Color("8a5a30"))
-	s.strake(DARK, 0.05, 0.42, -6.3, 6.2)
+	s.strake(TAR, 0.05, 0.42, -6.3, 6.2)
 	s.strake(Color("b07a42"), 0.56, 0.74, -6.6, 6.4)
 	for i in 13:   # cord through the edges of the planks
 		var z := -5.55 + 0.95 * i
@@ -76,7 +77,9 @@ static func _trader(k: MeshKit) -> void:
 	var hand := {"skin": Color("cf9460"), "coat": Color("b87a44"), "legs": Color("f0e2bd"), "sash": Color("b8562f"), "hat": "band", "hat_tone": Color("f0e2bd")}
 	var two := hand.duplicate()
 	two.merge({"coat": Color("3f6b78"), "hat_tone": Color("b8562f"), "held": "pole"}, true)
+	k.soft = 0.8
 	Nature.crew(k, [[0.0, 1.5, 5.4, 0, hand], [0.3, 1.45, -4.9, 1, two]], 1.35)
+	k.soft = 0.0
 
 
 static func _funan(k: MeshKit) -> void:
@@ -111,9 +114,13 @@ static func _funan(k: MeshKit) -> void:
 		k.tone = e[1]
 		Nature.fin(k, Vector3(0, 1.6, 7.0), e[0], e[2], 0.2)
 	var paddler := {"skin": Color("cf9460"), "legs": Color("b87a44"), "sash": Color("f0e2bd"), "hat": "bare"}
+	k.soft = 0.8
 	Nature.rowers(k, s, [-3.4, -0.6, 2.4], paddler, 0.35, 1.5)
+	k.soft = 0.0
 	paddler["held"] = "pole"
+	k.soft = 0.8
 	Nature.crew(k, [[0, 0.5, 5.3, 0, paddler]], 1.35)
+	k.soft = 0.0
 
 
 static func _oval(z: float, w: float, y: float, h: float) -> PackedVector3Array:
@@ -123,7 +130,7 @@ static func _oval(z: float, w: float, y: float, h: float) -> PackedVector3Array:
 static func _royal(k: MeshKit) -> void:
 	var s := Ship.new(k, [[-7.1, 0.45, 2.3, 0.2, 1.2], [-5.4, 1.15, 1.5, 0.6, -0.1], [-2.8, 1.55, 1.1, 0.95, -0.5], [0.0, 1.65, 1.0, 1.05, -0.6], [2.8, 1.55, 1.15, 0.95, -0.5], [5.4, 1.2, 1.7, 0.65, -0.1], [7.0, 0.65, 2.7, 0.3, 1.2]], 0.4)
 	s.hull(Color("8e2f1c"))
-	s.strake(DARK, 0.0, 0.42, -6.8, 6.8)
+	s.strake(TAR, 0.0, 0.42, -6.8, 6.8)
 	s.strake(Color("d9a12b"), 0.8, 0.96, -6.9, 6.8)
 	s.strake(Color("c99a5b"), 0.5, 0.56, -6.8, 6.7)
 	s.planks(-6.0, -0.05, 0.6, Color("b98a52"), Color("d2a468"))
@@ -152,9 +159,13 @@ static func _royal(k: MeshKit) -> void:
 	s.flush()
 	Nature.pennant(k, Vector3(0.0, 2.2, 6.6), 3.6, Color("d9a12b"), 1.8, 0.7)
 	var hand := {"skin": Color("dfa671"), "coat": Color("84502c"), "legs": Color("4a3626"), "hat": "band", "hat_tone": Color("b8321f")}
+	k.soft = 0.8
 	Nature.rowers(k, s, [-2.4, -0.6], hand, 0.55, 2.0, 0.85)
+	k.soft = 0.0
 	hand["held"] = "pole"
+	k.soft = 0.8
 	Nature.crew(k, [[0, 1.3, 5.7, 0, hand]], 1.3)
+	k.soft = 0.0
 
 
 static func _roof(z: float, lift: float) -> PackedVector3Array:

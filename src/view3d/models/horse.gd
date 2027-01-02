@@ -7,7 +7,7 @@ const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Beast := preload("res://src/view3d/beast_kit.gd")
 const Modern := preload("res://src/view3d/modern_kit.gd")
 const SIZE := Vector3(0.7, 1.9, 2.3)   # without the rider
-const TRIS := 600
+const TRIS := 700
 const VARIANTS := 3   # 0 saddled, no rider, 1 with rider and lance, 2 pack horse
 
 const IVORY := Color("f3e7c4")
@@ -45,6 +45,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 	k.part(Beast.TAIL, Vector3(0, 1.22, 0.72))
 	k.tone = mane
 	k.tube(PackedVector3Array([Vector3(0, 1.22, 0.7), Vector3(0.02, 1.1, 0.92), Vector3(0.05, 0.55, 1.0)]), 0.07, 0.12, 4 if variant != 1 else 3)
+	k.soft = 0.5
 	k.part(Beast.LOAD, Vector3(0, 1.3, 0))
 	if variant == 2:
 		_load(k)
@@ -52,6 +53,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 		_saddle(k)
 	else:
 		_rider(k)
+	k.soft = 0.0
 	k.part(MeshKit.P_BODY)
 
 
@@ -110,4 +112,6 @@ static func _rider(k: MeshKit) -> void:
 	k.tone = Color("a9743a")
 	k.beam(Vector3(0.4, 1.0, -0.1), Vector3(0.4, 3.3, -0.62), 0.08, 0.08, Vector3.FORWARD)
 	k.tone = Color("dcdacb")
-	k.cone(0.13, 0.5, Vector3(0.4, 3.24, -0.62), 3)
+	k.cone(0.13, 0.5, Vector3(0.4, 3.24, -0.62), 4)
+	k.tone = Color("c8321f")   # horsehair under the point
+	k.lathe(PackedVector2Array([Vector2(0.13, -0.26), Vector2(0.05, 0.0)]), 5, Vector3(0.4, 3.24, -0.6))

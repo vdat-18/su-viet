@@ -7,6 +7,7 @@ extends RefCounted
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Troop := preload("res://src/view3d/troop_kit.gd")
 const Figure := preload("res://src/view3d/figure_kit.gd")
+const Era := preload("res://src/view3d/era_kit.gd")
 const STEEL := Color("4a4c52")
 const BRIGHT := Color("dcdacb")
 const WOOD := Color("8a5228")
@@ -50,6 +51,7 @@ static func on_chest(y: float, turn: float, r: float) -> Vector3:
 ## Rings of a hat from the brim up: [radius, height, how much higher at the sides, how much lower in front and behind].
 static func hat(k: MeshKit, rings: Array, sides := 8, deep := 1.0) -> void:
 	var out := []
+	sides = maxi(sides, 10)
 	for r: Array in rings:
 		var ring := PackedVector3Array()
 		for i in sides:
@@ -57,18 +59,21 @@ static func hat(k: MeshKit, rings: Array, sides := 8, deep := 1.0) -> void:
 			var lift: float = (r[2] if r.size() > 2 else 0.0) * absf(cos(a)) - (r[3] if r.size() > 3 else 0.0) * absf(sin(a))
 			ring.append(Vector3(cos(a) * r[0], r[1] + lift, sin(a) * r[0] * deep))
 		out.append(ring)
+	var was := k.soft
+	k.soft = 0.85
 	k.loft(out)
+	k.soft = was
 
 
 ## The palm-leaf cone of the countryside, wide and low enough to leave the face free; `ring` = the hoop inside shows through.
 static func cone_hat(k: MeshKit, tone := Color("ecd9a0"), r := 0.6, ring := true) -> void:
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(r, 1.79), Vector2(r * 0.5, 2.03), Vector2(0.02, 2.26)]), 8)
+	Era.turned(k, PackedVector2Array([Vector2(r, 1.79), Vector2(r * 0.5, 2.03), Vector2(0.02, 2.26)]), 8)
 	if ring:
 		k.tone = tone.darkened(0.28)
 		var was := k.line
 		k.line = 0.0
-		k.lathe(PackedVector2Array([Vector2(r * 0.68, 1.965), Vector2(r * 0.6, 2.005)]), 8)
+		Era.turned(k, PackedVector2Array([Vector2(r * 0.68, 1.965), Vector2(r * 0.6, 2.005)]), 8)
 		k.line = was
 
 
@@ -87,20 +92,20 @@ static func _bar(half: float, y: float, z: float, t: float) -> PackedVector3Arra
 
 ## A sailor's straw hat: flat crown, flat brim, black ribbon with its two ends behind.
 static func straw_hat(k: MeshKit) -> void:
-	k.tone = Color("ecd48c")
+	k.tone = Color("dfc377")
 	hat(k, [[0.54, 1.84], [0.53, 1.9], [0.31, 1.91], [0.29, 2.09]], 8)
 	k.tone = INK
-	k.lathe(PackedVector2Array([Vector2(0.33, 1.9), Vector2(0.32, 1.99)]), 8)
+	Era.turned(k, PackedVector2Array([Vector2(0.33, 1.9), Vector2(0.32, 1.99)]), 8)
 	k.box(Vector3(0.16, 0.34, 0.04), Vector3(0.05, 1.72, 0.44))
 
 
 ## Headcloth wound over the knot of hair, and on it the small flat lacquered hat of the native riflemen, 1884-1912.
 static func flat_hat(k: MeshKit) -> void:
 	k.tone = INK
-	k.lathe(PackedVector2Array([Vector2(0.325, 1.77), Vector2(0.34, 1.86), Vector2(0.26, 1.95)]), 7)
+	Era.turned(k, PackedVector2Array([Vector2(0.325, 1.77), Vector2(0.34, 1.86), Vector2(0.26, 1.95)]), 7)
 	k.box(Vector3(0.24, 0.2, 0.16), Vector3(0, 1.7, 0.36))
 	k.tone = Color("dda23c")
-	k.lathe(PackedVector2Array([Vector2(0.43, 1.94), Vector2(0.43, 1.99), Vector2(0.1, 2.08)]), 9)
+	Era.turned(k, PackedVector2Array([Vector2(0.43, 1.94), Vector2(0.43, 1.99), Vector2(0.1, 2.08)]), 9)
 	k.tone = Color("f2d37a")
 	k.cone(0.07, 0.12, Vector3(0, 2.06, 0), 4)
 	k.tone = Color("c8351f")   # its ribbons, tied behind
@@ -157,7 +162,7 @@ static func woven_helmet(k: MeshKit, tone: Color, leaves: int, green := Color("5
 	k.tone = tone
 	hat(k, [[0.47, 1.77], [0.36, 1.86], [0.31, 2.02], [0.13, 2.13]], 7, 1.06)
 	k.tone = Color("c8281e")
-	k.lathe(PackedVector2Array([Vector2(0.075, 0.0), Vector2(0.06, 0.05)]), 4, Vector3(0, 1.94, -0.32), Basis(Vector3.RIGHT, -PI * 0.5 + 0.3))
+	Era.turned(k, PackedVector2Array([Vector2(0.075, 0.0), Vector2(0.06, 0.05)]), 4, Vector3(0, 1.94, -0.32), Basis(Vector3.RIGHT, -PI * 0.5 + 0.3))
 	for i in leaves:
 		var a := 0.9 + 4.5 * i / leaves + 0.35 * (i % 2)   # none over the brow
 		var d := Vector3(cos(a - 0.9), 0, sin(a - 0.9))
@@ -174,7 +179,7 @@ static func woven_helmet(k: MeshKit, tone: Color, leaves: int, green := Color("5
 static func webbing(k: MeshKit, tone: Color, braces := true, pouches := 2) -> void:
 	k.part(MeshKit.P_TORSO, Figure.HIP)
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(0.345, 0.85), Vector2(0.345, 0.95)]), 6, Vector3.ZERO, Basis.from_scale(Figure.WIDE))
+	Era.turned(k, PackedVector2Array([Vector2(0.345, 0.85), Vector2(0.345, 0.95)]), 6, Vector3.ZERO, Basis.from_scale(Figure.WIDE))
 	for i in pouches:
 		var s := -1.0 if i % 2 == 0 else 1.0
 		k.box(Vector3(0.17, 0.17, 0.1), Vector3(0.18 * s, 0.9, -0.3))
@@ -239,7 +244,7 @@ static func rifle(k: MeshKit, stance: String, long := 1.1, fore := 0.85, bayonet
 	k.line = was
 	if bayonet > 0.0:
 		k.tone = BRIGHT
-		k.lathe(PackedVector2Array([Vector2(0.055 if blade else 0.035, long - 0.06), Vector2(0.05 if blade else 0.03, long + bayonet * 0.7), Vector2(0.004, long + bayonet)]), 4,
+		Era.turned(k, PackedVector2Array([Vector2(0.055 if blade else 0.035, long - 0.06), Vector2(0.05 if blade else 0.03, long + bayonet * 0.7), Vector2(0.004, long + bayonet)]), 4,
 			h + Vector3(0, 0, -0.03 if blade else 0.06), Basis.from_scale(Vector3(0.5, 1, 1.3)) if blade else Basis())
 
 
@@ -265,7 +270,7 @@ static func drum_gun(k: MeshKit) -> void:
 	k.loft([_slab(h, -0.56, -0.19, 0.0, 0.1), _slab(h, -0.14, -0.07, 0.04, 0.09), _slab(h, 0.26, -0.05, 0.03, 0.09)])
 	k.tone = STEEL
 	k.box(Vector3(0.1, 0.84, 0.1), h + Vector3(0, 0.34, 0.06))
-	k.lathe(PackedVector2Array([Vector2(0.18, 0.2), Vector2(0.18, 0.33)]), 7, h + Vector3(0, 0, -0.17))
+	Era.turned(k, PackedVector2Array([Vector2(0.18, 0.2), Vector2(0.18, 0.33)]), 7, h + Vector3(0, 0, -0.17))
 
 
 ## Light machine gun of 1924-29: wooden butt, magazine standing on top, two legs under the muzzle.
@@ -292,7 +297,7 @@ static func cutlass(k: MeshKit, long := 1.0) -> void:
 	k.tone = BRIGHT
 	k.loft([_slab(h, 0.08, -0.07, 0.07, 0.05), _slab(h, long * 0.65, -0.12, 0.04, 0.05), _slab(h, long, -0.07, -0.05, 0.02)])
 	k.tone = INK
-	k.lathe(PackedVector2Array([Vector2(0.1, -0.1), Vector2(0.16, 0.06), Vector2(0.03, 0.12)]), 6, h)
+	Era.turned(k, PackedVector2Array([Vector2(0.1, -0.1), Vector2(0.16, 0.06), Vector2(0.03, 0.12)]), 6, h)
 
 
 ## A shovel for trenches and roads, blade up, used like a spear.

@@ -8,8 +8,9 @@ const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Troop := preload("res://src/view3d/troop_kit.gd")
 const Figure := preload("res://src/view3d/figure_kit.gd")
 const Modern := preload("res://src/view3d/modern_kit.gd")
+const Era := preload("res://src/view3d/era_kit.gd")
 const SIZE := Vector3(1.0, 2.2, 1.6)
-const TRIS := 900   # the commander; 0-11 stay under 500
+const TRIS := 1100   # the commander; 0-11 stay under 750
 const VARIANTS := 13
 # 1858: 0 sailor with cutlass, 1 marine firing, 2 marine with pack and bayonet (heavy). 1909: 3 native rifleman with bayonet,
 # 4 native rifleman firing (khaki), 5 French soldier in a sun helmet (heavy). 1950: 6 submachine gun, 7 rifle, 8 machine gun (heavy).
@@ -18,13 +19,13 @@ const VARIANTS := 13
 const PINK := Color("e9b48c")
 const TAN := Color("dfa671")
 const NAVY := Color("2c3a63")
-const CREAM := Color("ece3c8")
+const CREAM := Color("ddd3b6")
 const INDIGO := Color("2b3350")
-const KHAKI := Color("cfae74")
+const KHAKI := Color("bb9352")
 const RED := Color("c8351f")
-const OLIVE := Color("aaa468")    # 1950, sun-bleached
-const GREEN := Color("8f8e55")    # 1954
-const WEB := Color("e0d3a0")
+const OLIVE := Color("9a9258")    # 1950, sun-bleached
+const GREEN := Color("94855a")    # 1954
+const WEB := Color("d3c088")
 const BOOT := Color("3a2a20")
 
 
@@ -33,7 +34,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 		0:
 			_body(k, NAVY, CREAM, CREAM, BOOT, PINK, 0.68)
 			k.tone = CREAM    # the wide collar on his shoulders
-			k.lathe(PackedVector2Array([Vector2(0.36, 1.33), Vector2(0.2, 1.53)]), 6, Vector3.ZERO, Basis.from_scale(Figure.WIDE))
+			Era.turned(k, PackedVector2Array([Vector2(0.36, 1.33), Vector2(0.2, 1.53)]), 6, Vector3.ZERO, Basis.from_scale(Figure.WIDE))
 			_belt(k, INK)
 			Troop.head(k, PINK)
 			Modern.straw_hat(k)
@@ -58,7 +59,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 			var coat := INDIGO if variant == 3 else KHAKI
 			_body(k, coat, coat, coat.darkened(0.25), null, TAN, 0.56, 0.02)
 			k.tone = RED    # the red sash, its ends hanging in front
-			k.lathe(PackedVector2Array([Vector2(0.36, 0.84), Vector2(0.36, 1.0)]), 7, Vector3.ZERO, Basis.from_scale(Figure.WIDE))
+			Era.turned(k, PackedVector2Array([Vector2(0.36, 0.84), Vector2(0.36, 1.0)]), 7, Vector3.ZERO, Basis.from_scale(Figure.WIDE))
 			k.box(Vector3(0.24, 0.44, 0.06), Vector3(0.05, 0.7, -0.35))
 			if variant == 4:
 				Modern.sash(k, BOOT, 1.0, 0.09)
@@ -69,7 +70,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 			else:
 				Modern.rifle(k, "crossbow", 1.15, 0.92)
 		5:
-			_body(k, KHAKI, KHAKI, Color("b08f5a"), BOOT, PINK, 0.5, 0.04)
+			_body(k, KHAKI, KHAKI, Color("8f6f40"), BOOT, PINK, 0.5, 0.04)
 			Modern.webbing(k, BOOT, true, 2)
 			Modern.pack(k, Color("8a6a42"), Color("c8a86a"))
 			Troop.head(k, PINK, true)
@@ -79,12 +80,12 @@ static func build(k: MeshKit, variant := 0) -> void:
 			_body(k, OLIVE, OLIVE, WEB, BOOT, PINK, 0.68 if variant < 8 else 0.6, 0.0 if variant < 8 else 0.04)
 			Modern.webbing(k, WEB, true, 2)
 			if variant == 8:
-				Modern.pack(k, Color("8f8a58"))
+				Modern.pack(k, Color("6b6238"))
 			Troop.head(k, PINK)
 			if variant == 8:
-				Modern.steel_helmet(k, Color("94966a"))
+				Modern.steel_helmet(k, Color("6f7448"))
 			else:
-				Modern.bush_hat(k, Color("c2ba80"), 0.16 if variant == 6 else 0.06)
+				Modern.bush_hat(k, Color("aa9f63"), 0.16 if variant == 6 else 0.06)
 			[Modern.mat49, _mas36, Modern.machine_gun][variant - 6].call(k)
 		9, 10, 11:
 			_body(k, GREEN, GREEN, GREEN.darkened(0.12), BOOT, PINK, 0.6, 0.0 if variant < 11 else 0.04)
@@ -92,12 +93,12 @@ static func build(k: MeshKit, variant := 0) -> void:
 				_camouflage(k, 10 if variant == 9 else 7)
 			Modern.webbing(k, WEB, true, 2)
 			if variant == 11:
-				Modern.pack(k, Color("a39a63"))
+				Modern.pack(k, Color("7a623a"))
 			Troop.head(k, PINK)
 			if variant == 10:
-				Modern.bush_hat(k, Color("b5ad74"), 0.14)
+				Modern.bush_hat(k, Color("a5976a"), 0.14)
 			else:
-				Modern.steel_helmet(k, Color("9a9a6c"))
+				Modern.steel_helmet(k, Color("7f7c50"))
 			[Modern.mat49, _mas36, Modern.machine_gun][variant - 9].call(k)
 		12:
 			_commander(k)
@@ -118,7 +119,7 @@ static func _body(k: MeshKit, coat: Color, trousers: Color, shins: Color, shoe: 
 static func _belt(k: MeshKit, tone: Color) -> void:
 	k.part(MeshKit.P_TORSO, Figure.HIP)
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(0.35, 0.85), Vector2(0.35, 0.95)]), 6, Vector3.ZERO, Basis.from_scale(Figure.WIDE))
+	Era.turned(k, PackedVector2Array([Vector2(0.35, 0.85), Vector2(0.35, 0.95)]), 6, Vector3.ZERO, Basis.from_scale(Figure.WIDE))
 
 
 ## Fringed shoulder pads.
@@ -157,14 +158,14 @@ static func _commander(k: MeshKit) -> void:
 		k.box(Vector3(0.07, 0.07, 0.05), Vector3(0.11 * (-1.0 if i % 2 == 0 else 1.0), 1.06 + 0.13 * (i / 2), -0.3))
 	k.line = 1.0
 	k.tone = Color("2a3a6c")
-	k.lathe(PackedVector2Array([Vector2(0.2, 1.43), Vector2(0.19, 1.54)]), 7)
+	Era.turned(k, PackedVector2Array([Vector2(0.2, 1.43), Vector2(0.19, 1.54)]), 7)
 	Modern.sash(k, CREAM, 1.0, 0.13)
 	k.tone = Color("5a3a22")   # the scabbard at his left
 	k.beam(Vector3(-0.38, 0.95, -0.1), Vector3(-0.48, 0.3, 0.52), 0.09, 0.07)
 	for s: float in [-1.0, 1.0]:
 		k.part(MeshKit.P_ARM_L if s < 0.0 else MeshKit.P_ARM_R, Figure.SHOULDER_L if s < 0.0 else Figure.SHOULDER_R)
 		k.tone = gold
-		k.lathe(PackedVector2Array([Vector2(0.27, -0.13), Vector2(0.23, 0.0), Vector2(0.06, 0.1)]), 8, Vector3(0.39 * s, 1.43, 0), Basis(Vector3.BACK, -0.2 * s))
+		Era.turned(k, PackedVector2Array([Vector2(0.27, -0.13), Vector2(0.23, 0.0), Vector2(0.06, 0.1)]), 8, Vector3(0.39 * s, 1.43, 0), Basis(Vector3.BACK, -0.2 * s))
 		k.beam(Vector3(0.345 * s, 0.87, -0.05), Vector3(0.345 * s, 0.93, -0.05), 0.2, 0.2, Vector3.FORWARD)
 	k.part(MeshKit.P_HEAD, Vector3(0, 1.45, 0))
 	k.tone = Color("7a4a26")   # moustache, curled up at the ends

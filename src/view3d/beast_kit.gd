@@ -15,6 +15,7 @@ const INK := Color("241512")
 static func start(k: MeshKit, hips: float) -> void:
 	k.figure(k.xf.origin, hips / 0.85 * k.xf.basis.get_scale().y, 0)
 	k.stance = BEAST
+	k.soft = 0.85      # round to the light; each animal puts it back before its harness
 
 
 ## Skin over sections along z, from the front (-Z) back: [z, height of the middle, half width, half height].

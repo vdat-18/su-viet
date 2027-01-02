@@ -52,7 +52,11 @@ func hull(tone: Color, raw := Color("c99a5b")) -> void:
 		else:
 			part.push_front(rib(0.02))
 		k.tone = tone
+		k.soft = 0.55          # the planking bends round the ribs
+		k.made = MeshKit.M_HULL
 		k.hull(part, deck)
+		k.made = MeshKit.M_PLAIN
+		k.soft = 0.0
 		# the broken end: pale wood just inside the skin, hidden until the halves part
 		var e := rib(0.0)
 		k.tone = raw
@@ -81,10 +85,12 @@ func patch(tone: Color, a: Vector3, b: Vector3, c: Vector3, d: Vector3, out: Vec
 func flush() -> void:
 	var was := k.line
 	k.line = 0.0
+	k.made = MeshKit.M_HULL
 	for tone: Color in _p:
 		k.tone = tone
 		k.solid(_p[tone][0], _p[tone][1])
 	_p.clear()
+	k.made = MeshKit.M_PLAIN
 	k.line = was
 
 
@@ -121,16 +127,16 @@ func pieces(z0: float, z1: float) -> Array:
 	return out
 
 
-## Planks across the deck in two colours, every `step` metres; every third one is worn pale.
+## Planks across the deck, every `step` metres, between `tone` and `worn`.
 func planks(z0: float, z1: float, step: float, tone: Color, worn: Color) -> void:
 	var i := 0
 	var z := z0
 	while z < z1 - 0.01:
 		var e := minf(z + step, z1)
-		if not (z < 0.0 and e > 0.0) and i % 2 == 0:
-			var a := rib(z + 0.04)
-			var b := rib(e - 0.04)
-			patch(worn if i % 6 == 0 else tone, Vector3(-a[1] + 0.13, a[2] - deck, a[0]), Vector3(a[1] - 0.13, a[2] - deck, a[0]),
+		if not (z < 0.0 and e > 0.0):   # a dark seam between two boards, and no two boards quite alike
+			var a := rib(z + 0.035)
+			var b := rib(e - 0.035)
+			patch([worn, tone.lerp(worn, 0.45), tone, tone.lerp(worn, 0.7), tone.darkened(0.07), tone.lerp(worn, 0.3)][i % 6], Vector3(-a[1] + 0.13, a[2] - deck, a[0]), Vector3(a[1] - 0.13, a[2] - deck, a[0]),
 				Vector3(b[1] - 0.13, b[2] - deck, b[0]), Vector3(-b[1] + 0.13, b[2] - deck, b[0]), Vector3.UP, 0.02)
 		z = e
 		i += 1

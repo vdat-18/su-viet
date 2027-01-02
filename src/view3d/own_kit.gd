@@ -7,6 +7,7 @@ extends RefCounted
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Figure := preload("res://src/view3d/figure_kit.gd")
 const Troop := preload("res://src/view3d/troop_kit.gd")
+const Era := preload("res://src/view3d/era_kit.gd")
 const INK := Color("241512")
 const BRONZE := Color("d09a45")
 const IRON := Color("dcdacb")
@@ -43,7 +44,7 @@ static func head(k: MeshKit) -> void:
 static func loincloth(k: MeshKit, skin: Color, cloth: Color, flap := 0.46) -> void:
 	Troop.chest(k, skin, PackedVector2Array([Vector2(0.27, 0.86), Vector2(0.27, 1.0), Vector2(0.36, 1.3), Vector2(0.17, 1.5)]))
 	k.tone = cloth
-	k.lathe(PackedVector2Array([Vector2(0.27, 0.72), Vector2(0.32, 0.97)]), 7, Vector3.ZERO, wide())
+	Era.turned(k, PackedVector2Array([Vector2(0.27, 0.72), Vector2(0.32, 0.97)]), 7, Vector3.ZERO, wide())
 	k.box(Vector3(0.24, flap, 0.06), Vector3(0, 0.92 - flap * 0.5, -0.29))
 	k.box(Vector3(0.2, flap * 0.75, 0.06), Vector3(0, 0.92 - flap * 0.375, 0.29))
 
@@ -107,7 +108,7 @@ static func band(k: MeshKit, tone: Color, r: float, from: float, to: float, line
 	torso(k)
 	k.line = line
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(r + 0.01, from), Vector2(r, to)]), 8, Vector3.ZERO, wide())
+	Era.turned(k, PackedVector2Array([Vector2(r + 0.01, from), Vector2(r, to)]), 8, Vector3.ZERO, wide())
 	k.line = 1.0
 
 
@@ -115,10 +116,10 @@ static func band(k: MeshKit, tone: Color, r: float, from: float, to: float, line
 static func wrap(k: MeshKit, tone: Color, edge: Color, hem := 0.5, flare := 0.37) -> void:
 	torso(k)
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(flare, hem), Vector2(0.3, 1.0)]), 6, Vector3.ZERO, wide())
+	Era.turned(k, PackedVector2Array([Vector2(flare, hem), Vector2(0.3, 1.0)]), 6, Vector3.ZERO, wide())
 	k.line = 0.0
 	k.tone = edge
-	k.lathe(PackedVector2Array([Vector2(flare + 0.012, hem - 0.01), Vector2(flare, hem + 0.1)]), 6, Vector3.ZERO, wide())
+	Era.turned(k, PackedVector2Array([Vector2(flare + 0.012, hem - 0.01), Vector2(flare, hem + 0.1)]), 6, Vector3.ZERO, wide())
 	k.line = 1.0
 
 
@@ -136,7 +137,7 @@ static func sash(k: MeshKit, tone: Color) -> void:
 static func rattan_armour(k: MeshKit) -> void:
 	torso(k)
 	k.tone = RATTAN
-	k.lathe(PackedVector2Array([Vector2(0.38, 0.82), Vector2(0.325, 0.98), Vector2(0.395, 1.3), Vector2(0.22, 1.48)]), 8, Vector3.ZERO, wide())
+	Era.turned(k, PackedVector2Array([Vector2(0.38, 0.82), Vector2(0.325, 0.98), Vector2(0.395, 1.3), Vector2(0.22, 1.48)]), 8, Vector3.ZERO, wide())
 	k.line = 0.0
 	k.tone = Color("8f5f2a")   # a darker strand runs up and down through it
 	var ribs := []
@@ -158,15 +159,15 @@ static func rattan_armour(k: MeshKit) -> void:
 static func hair(k: MeshKit, up := true, tone := INK) -> void:
 	head(k)
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(0.315, 1.62), Vector2(0.315, 1.84), Vector2(0.18, 2.03)]), 6, Vector3(0, 0, 0.04))
-	k.lathe(PackedVector2Array([Vector2(0.07, -0.13), Vector2(0.16, 0.0), Vector2(0.06, 0.14)]), 5, Vector3(0, 2.13, 0.08) if up else Vector3(0, 1.73, 0.38))
+	Era.turned(k, PackedVector2Array([Vector2(0.315, 1.62), Vector2(0.315, 1.84), Vector2(0.18, 2.03)]), 6, Vector3(0, 0, 0.04))
+	Era.turned(k, PackedVector2Array([Vector2(0.07, -0.13), Vector2(0.16, 0.0), Vector2(0.06, 0.14)]), 5, Vector3(0, 2.13, 0.08) if up else Vector3(0, 1.73, 0.38))
 
 
 ## A strip of cloth round the brow, its ends at the back.
 static func headband(k: MeshKit, tone: Color, ends := true) -> void:
 	head(k)
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(0.375, 1.79), Vector2(0.35, 1.92)]), 7, Vector3(0, 0, 0.035))
+	Era.turned(k, PackedVector2Array([Vector2(0.375, 1.79), Vector2(0.35, 1.92)]), 7, Vector3(0, 0, 0.035))
 	if ends:
 		k.beam(Vector3(0.0, 1.86, 0.37), Vector3(0.14, 1.52, 0.5), 0.15, 0.05, Vector3.BACK)
 
@@ -175,16 +176,16 @@ static func headband(k: MeshKit, tone: Color, ends := true) -> void:
 static func turban(k: MeshKit, tone: Color, top := INK) -> void:
 	head(k)
 	k.tone = top
-	k.lathe(PackedVector2Array([Vector2(0.29, 1.88), Vector2(0.2, 2.1), Vector2(0.09, 2.17)]), 6)
+	Era.turned(k, PackedVector2Array([Vector2(0.29, 1.88), Vector2(0.2, 2.1), Vector2(0.09, 2.17)]), 6)
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(0.325, 1.78), Vector2(0.39, 1.87), Vector2(0.31, 1.98)]), 8)
+	Era.turned(k, PackedVector2Array([Vector2(0.325, 1.78), Vector2(0.39, 1.87), Vector2(0.31, 1.98)]), 8)
 
 
 ## Cloth over the whole head, tied behind, two ends flying: the red scarf of Tây Sơn.
 static func headscarf(k: MeshKit, tone: Color) -> void:
 	head(k)
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(0.335, 1.72), Vector2(0.36, 1.85), Vector2(0.17, 2.08)]), 8)
+	Era.turned(k, PackedVector2Array([Vector2(0.335, 1.72), Vector2(0.36, 1.85), Vector2(0.17, 2.08)]), 8)
 	k.box(Vector3(0.2, 0.16, 0.14), Vector3(0, 1.8, 0.36))
 	k.beam(Vector3(0.05, 1.8, 0.4), Vector3(0.2, 1.46, 0.56), 0.16, 0.05, Vector3.BACK)
 	k.beam(Vector3(-0.05, 1.8, 0.4), Vector3(-0.12, 1.55, 0.6), 0.14, 0.05, Vector3.BACK)
@@ -194,12 +195,12 @@ static func headscarf(k: MeshKit, tone: Color) -> void:
 static func leather_cap(k: MeshKit, tone: Color, edge: Color) -> void:
 	head(k)
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(0.455, 1.8), Vector2(0.33, 2.18)]), 4)
+	Era.turned(k, PackedVector2Array([Vector2(0.455, 1.8), Vector2(0.33, 2.18)]), 4)
 	k.box(Vector3(0.5, 0.34, 0.09), Vector3(0, 1.66, 0.3))
 	k.tone = edge
-	k.lathe(PackedVector2Array([Vector2(0.485, 1.79), Vector2(0.46, 1.88)]), 4)
+	Era.turned(k, PackedVector2Array([Vector2(0.485, 1.79), Vector2(0.46, 1.88)]), 4)
 	k.line = 0.0
-	k.lathe(PackedVector2Array([Vector2(0.23, 2.17), Vector2(0.21, 2.2)]), 4)
+	Era.turned(k, PackedVector2Array([Vector2(0.23, 2.17), Vector2(0.21, 2.2)]), 4)
 	k.line = 1.0
 
 
@@ -207,9 +208,9 @@ static func leather_cap(k: MeshKit, tone: Color, edge: Color) -> void:
 static func lacquer_hat(k: MeshKit, tone: Color, knob: Color, r := 0.52, h := 0.28, round_ := 0.55, cord := true) -> void:
 	head(k)
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(r, 1.79), Vector2(r * round_, 1.79 + h * 0.72), Vector2(0.06, 1.79 + h)]), 9)
+	Era.turned(k, PackedVector2Array([Vector2(r, 1.79), Vector2(r * round_, 1.79 + h * 0.72), Vector2(0.06, 1.79 + h)]), 9)
 	k.tone = knob
-	k.lathe(PackedVector2Array([Vector2(0.07, 1.77 + h), Vector2(0.01, 1.95 + h)]), 4)
+	Era.turned(k, PackedVector2Array([Vector2(0.07, 1.77 + h), Vector2(0.01, 1.95 + h)]), 4)
 	if not cord:
 		return
 	k.line = 0.0
@@ -222,7 +223,7 @@ static func lacquer_hat(k: MeshKit, tone: Color, knob: Color, r := 0.52, h := 0.
 static func flat_hat(k: MeshKit, tone := Color("e6c67c")) -> void:
 	head(k)
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(0.57, 1.8), Vector2(0.53, 1.87), Vector2(0.22, 2.05)]), 7)
+	Era.turned(k, PackedVector2Array([Vector2(0.57, 1.8), Vector2(0.53, 1.87), Vector2(0.22, 2.05)]), 7)
 
 
 ## A leaf: a thin folded blade of 4 triangles.
@@ -251,7 +252,7 @@ static func beard(k: MeshKit, tone: Color, long := 0.2) -> void:
 	k.line = 0.0
 	k.tone = tone
 	k.box(Vector3(0.26, 0.05, 0.06), Vector3(0, 1.59, -0.265))
-	k.lathe(PackedVector2Array([Vector2(0.01, 1.54 - long), Vector2(0.1, 1.55)]), 4, Vector3(0, 0, -0.235))
+	Era.turned(k, PackedVector2Array([Vector2(0.01, 1.54 - long), Vector2(0.1, 1.55)]), 4, Vector3(0, 0, -0.235))
 	k.line = 1.0
 
 
@@ -270,9 +271,9 @@ static func spear(k: MeshKit, wood: Color, tone: Color, tuft: Variant = null, up
 	k.beam(h + Vector3(0, -0.85, 0), h + Vector3(0, up + 0.05, 0), 0.075, 0.075, Vector3.FORWARD)
 	if tuft is Color:
 		k.tone = tuft
-		k.lathe(PackedVector2Array([Vector2(0.14, up - 0.22), Vector2(0.05, up + 0.03)]), 4, h)
+		Era.turned(k, PackedVector2Array([Vector2(0.14, up - 0.22), Vector2(0.05, up + 0.03)]), 4, h)
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(0.04, up), Vector2(broad, up + 0.2), Vector2(0.005, up + 0.64)]), 4, h, Basis.from_scale(Vector3(1.0, 1.0, 0.7)))
+	Era.turned(k, PackedVector2Array([Vector2(0.04, up), Vector2(broad, up + 0.2), Vector2(0.005, up + 0.64)]), 4, h, Basis.from_scale(Vector3(1.0, 1.0, 0.7)))
 
 
 ## A plain pole: a staff, or with `up` and `down` long the one that pushes a boat.
@@ -307,10 +308,10 @@ static func round_shield(k: MeshKit, tone: Color, rim: Color, r := 0.46) -> void
 	var c := Figure.HAND_L + Vector3(0.04, 0.04, -0.14)
 	var ahead := Basis(Vector3.RIGHT, -PI * 0.5)   # a lathe turned to face -Z
 	k.tone = rim
-	k.lathe(PackedVector2Array([Vector2(r, 0.0), Vector2(r * 0.94, 0.07)]), 7, c, ahead)
+	Era.turned(k, PackedVector2Array([Vector2(r, 0.0), Vector2(r * 0.94, 0.07)]), 7, c, ahead)
 	k.line = 0.0
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(r * 0.84, 0.05), Vector2(r * 0.3, 0.17)]), 7, c, ahead)
+	Era.turned(k, PackedVector2Array([Vector2(r * 0.84, 0.05), Vector2(r * 0.3, 0.17)]), 7, c, ahead)
 	k.line = 1.0
 
 
@@ -331,8 +332,8 @@ static func baskets(k: MeshKit, load: Color) -> void:
 	k.beam(Vector3(0.36, 1.53, -1.0), Vector3(0.36, 1.53, 1.0), 0.1, 0.06)
 	for z: float in [-0.95, 0.95]:
 		k.tone = Color("8a5a2e")
-		k.lathe(PackedVector2Array([Vector2(0.3, 0.78), Vector2(0.02, 1.52)]), 3, Vector3(0.36, 0, z))
+		Era.turned(k, PackedVector2Array([Vector2(0.3, 0.78), Vector2(0.02, 1.52)]), 3, Vector3(0.36, 0, z))
 		k.tone = RATTAN
-		k.lathe(PackedVector2Array([Vector2(0.2, 0.42), Vector2(0.34, 0.8)]), 6, Vector3(0.36, 0, z))
+		Era.turned(k, PackedVector2Array([Vector2(0.2, 0.42), Vector2(0.34, 0.8)]), 6, Vector3(0.36, 0, z))
 		k.tone = load
-		k.lathe(PackedVector2Array([Vector2(0.3, 0.8), Vector2(0.08, 0.96)]), 4, Vector3(0.36, 0, z))
+		Era.turned(k, PackedVector2Array([Vector2(0.3, 0.8), Vector2(0.08, 0.96)]), 4, Vector3(0.36, 0, z))

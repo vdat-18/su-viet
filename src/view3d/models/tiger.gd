@@ -90,4 +90,5 @@ static func build(k: MeshKit, _variant := 0) -> void:
 	for i in 5:
 		k.tone = FUR if i % 2 == 0 and i < 4 else BLACK
 		k.tube(PackedVector3Array([path[i], path[i + 1]]), 0.08, 0.077, 4)
+	k.soft = 0.0
 	k.part(MeshKit.P_BODY)

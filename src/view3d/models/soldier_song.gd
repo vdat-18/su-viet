@@ -6,12 +6,12 @@ const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Troop := preload("res://src/view3d/troop_kit.gd")
 const Era := preload("res://src/view3d/era_kit.gd")
 const SIZE := Vector3(0.9, 2.3, 1.2)
-const TRIS := 550      # 0 and 1 stay under 450
+const TRIS := 850      # light and crossbow stay under 650
 const VARIANTS := 3    # 0 spear, 1 crossbow, 2 laced armour and shield
 
 const COAT := Color("a8402c")
 const BLACK := Color("2a1c1c")
-const FELT := Color("efe0bd")
+const FELT := Color("dccb9f")
 
 
 static func build(k: MeshKit, variant := 0) -> void:
@@ -38,5 +38,11 @@ static func build(k: MeshKit, variant := 0) -> void:
 static func _hat(k: MeshKit) -> void:
 	Era.head(k)
 	k.tone = FELT
-	k.lathe(PackedVector2Array([Vector2(0.52, 1.84), Vector2(0.48, 1.9), Vector2(0.27, 1.96), Vector2(0.22, 2.12)]), 7)
-	Era.tuft(k, Era.RED, 2.1, 0.13, 0.26, 4)
+	Era.turned(k, PackedVector2Array([Vector2(0.53, 1.80), Vector2(0.5, 1.87), Vector2(0.3, 1.93)]), 10)
+	k.tone = Color("c9a66a")
+	Era.turned(k, PackedVector2Array([Vector2(0.325, 1.9), Vector2(0.29, 2.08), Vector2(0.16, 2.17)]), 8)
+	k.tone = BLACK
+	k.line = 0.0
+	Era.turned(k, PackedVector2Array([Vector2(0.335, 1.91), Vector2(0.325, 1.99)]), 8)
+	k.line = 1.0
+	Era.tuft(k, Era.RED, 2.14, 0.13, 0.3, 6)

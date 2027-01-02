@@ -7,10 +7,10 @@ const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Beast := preload("res://src/view3d/beast_kit.gd")
 const Troop := preload("res://src/view3d/troop_kit.gd")
 const SIZE := Vector3(2.0, 3.0, 4.6)   # without saddle and men
-const TRIS := 900
+const TRIS := 1100
 const VARIANTS := 3   # 0 no saddle (05), 1 army of the Hồ, 2 Tây Sơn in red headcloths
 
-const HIDE := Color("928e8c")
+const HIDE := Color("8f8a90")
 const IVORY := Color("fbf0cf")
 const GOLD := Color("f0b62f")
 const RED := Color("c8321f")
@@ -71,6 +71,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 			_saddle(k, RED.darkened(0.15), GOLD)
 			_man(k, Vector3(0, 2.62, -1.0), Color("7c4a2a"), RED, false)
 			_man(k, Vector3(0, 3.1, 0.16), Color("6a4a32"), RED, true)
+	k.soft = 0.0
 	k.part(MeshKit.P_BODY)
 
 
@@ -83,6 +84,16 @@ static func _cloth(k: MeshKit, tone: Color, border: Color, low: float) -> void:
 	k.tone = tone
 	k.line = 0.0
 	k.loft([cut.call(-0.5, 0.025, low), cut.call(0.6, 0.025, low)])
+	k.soft = 0.0
+	for s: float in [-1.0, 1.0]:   # a row of lozenges woven in, and tassels along the border
+		for i in 3:
+			var c := Vector3(1.035 * s, lerpf(low, 1.95, 0.5), -0.28 + 0.33 * i)
+			k.tone = border
+			k.solid(PackedVector3Array([c + Vector3(0, -0.15, 0), c + Vector3(0, 0, 0.12), c + Vector3(0, 0.15, 0), c + Vector3(0, 0, -0.12), c + Vector3(0.03 * s, 0, 0)]),
+				PackedInt32Array([0, 1, 4, 1, 2, 4, 2, 3, 4, 3, 0, 4] if s < 0.0 else [1, 0, 4, 2, 1, 4, 3, 2, 4, 0, 3, 4]))
+		for i in 5:
+			k.tone = border if i % 2 == 0 else tone
+			k.lathe(PackedVector2Array([Vector2(0.075, -0.24), Vector2(0.03, 0.02)]), 4, Vector3(1.0 * s, low - 0.14, -0.52 + 0.285 * i))
 	k.line = 1.0
 
 
@@ -92,6 +103,10 @@ static func _saddle(k: MeshKit, tone: Color, edge: Color) -> void:
 	k.box(Vector3(1.16, 0.34, 1.16), Vector3(0, 3.0, 0.1))
 	k.tone = edge
 	k.box(Vector3(1.28, 0.1, 1.28), Vector3(0, 3.2, 0.1))
+	k.tone = tone.darkened(0.25)   # the floor inside the rim
+	k.line = 0.0
+	k.box(Vector3(1.06, 0.04, 1.06), Vector3(0, 3.24, 0.1))
+	k.line = 1.0
 
 
 ## A man up there from the waist up, `at` = his seat. He goes with the elephant (beast_kit LOAD).
@@ -99,6 +114,7 @@ static func _man(k: MeshKit, at: Vector3, coat: Color, scarf: Color, spear: bool
 	var was := k.xf
 	k.xf = k.xf * Transform3D(Basis(), at)
 	var skin := Color("cf9257")
+	k.soft = 0.8
 	k.tone = coat
 	k.lathe(PackedVector2Array([Vector2(0.37, 0.0), Vector2(0.38, 0.52), Vector2(0.18, 0.76)]), 6, Vector3.ZERO, Basis.from_scale(Vector3(1.1, 1, 0.85)))
 	k.tone = skin
@@ -118,4 +134,5 @@ static func _man(k: MeshKit, at: Vector3, coat: Color, scarf: Color, spear: bool
 		k.tone = Color("3b2c20")
 		for s: float in [-1.0, 1.0]:
 			k.beam(Vector3(0.2 * s, 0.05, -0.05), Vector3(0.5 * s, -0.25, -0.05), 0.22, 0.22, Vector3.FORWARD)
+	k.soft = 0.0
 	k.xf = was

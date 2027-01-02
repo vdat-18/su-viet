@@ -284,6 +284,7 @@ void vertex() {
 		float a = TIME * 5.0 + seed * 6.28 - UV.x * 4.0;
 		p.x += sin(a) * 0.22 * w;
 		p.y += sin(a * 0.7 + 1.0) * 0.10 * w;
+		if (!hull) n = normalize(n + vec3(-0.25, 0.9, 0.1));   // light comes through the cloth
 	} else if (part == 11) {               // sails and leaves: they only breathe
 		float a = TIME * 1.3 + seed * 6.28 + CUSTOM1.w * 6.28;
 		p += vec3(sin(a), 0.0, cos(a * 0.8)) * UV.x * (1.0 - calm);
@@ -294,7 +295,7 @@ void vertex() {
 		float brace = -sign(yaw) * 0.95 * smoothstep(0.0, 1.3, abs(yaw)) * (1.0 - smoothstep(1.75, 2.6, abs(yaw)));
 		p = rot_y(p - CUSTOM1.xyz, brace) + CUSTOM1.xyz;
 		n = rot_y(n, brace);
-		if (!hull) n = normalize(n + vec3(0.0, 0.7, 0.0));   // light comes through matting: no hard shade on it
+		if (!hull) n = normalize(n + vec3(-0.3, 1.1, 0.0));   // light comes through matting: no hard shade on it
 	}
 	if (hung + wreck > 0.0) {              // ships only: what hangs on the mast (pivot above 4 m), and the two halves of the hull
 		bool rig = (part == 10 || part == 11) && CUSTOM1.y > 4.0;
@@ -348,7 +349,7 @@ void vertex() {
 	} else if (CUSTOM0.x > 0.5 && CUSTOM0.x < 1.5 && !hull) {   // no two trees of a wood are mixed from the same pot
 		v_color *= mix(vec3(0.86, 0.93, 1.16), vec3(1.20, 1.02, 0.88), hash(floor(foot.xz * 4.0)));
 	}
-	v_at = world;
+	v_at = CUSTOM0.x > 9.5 && !hull ? VERTEX : world;   // a boat carries its planks with it
 	v_made = vec2(hull ? 0.0 : CUSTOM0.x, world.y - MODEL_MATRIX[3].y);
 	v_flash = vec2(INSTANCE_CUSTOM.z > 1.5 ? INSTANCE_CUSTOM.z - 2.0 : INSTANCE_CUSTOM.z, hull ? 1.0 : 0.0);
 	VERTEX = view;
@@ -402,6 +403,18 @@ void fragment() {
 		} else if (made == 4) {            // grass: dark at the root, the sun in its tips
 			c *= mix(0.72, 1.42, smoothstep(0.0, 0.95, v_made.y));
 			d = max(d, 0.10) + 0.25;
+		} else if (made == 10) {           // planks of a boat: seams that rise with the bow, grain along them, wet at the water line
+			vec2 g = n.y < 0.75 ? vec2((v_at.y - 0.016 * v_at.z * v_at.z) * 2.1, v_at.z) : v_at.zx * vec2(0.4, 1.0);
+			float dry = texture(brush, vec2(g.y * 0.045, g.x * 0.21)).g - 0.5;
+			c *= 1.0 + 0.55 * dry;
+			if (n.y < 0.75) {
+				float row = floor(g.x), h = hash(vec2(row, 5.0));
+				float seam = max(smoothstep(0.42, 0.47, abs(fract(g.x) - 0.5)), smoothstep(0.487, 0.493, abs(fract(g.y * 0.24 + h) - 0.5)));
+				c *= (0.90 + 0.22 * h) * (1.0 - 0.42 * seam);
+				c *= mix(vec3(0.66, 0.74, 0.74), vec3(1.0), smoothstep(0.05, 0.35, v_at.y + 0.12 * dry));
+				d += 0.42;                 // the light the water throws up
+			}
+			d += 0.3 * dry;
 		} else {                           // straw and wood: combed down
 			c *= 0.88 + 0.24 * step(0.5, hash(floor(vec2(q.x * 3.2, q.y * 0.5 + q.x))));
 		}

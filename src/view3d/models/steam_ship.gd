@@ -42,7 +42,9 @@ static func build(k: MeshKit, variant := 0) -> void:
 		m[0] *= q.x
 		m[1] *= q.y
 		m[2] *= q.z
+	k.soft = 0.8
 	Nature.crew(k, men, 1.25)
+	k.soft = 0.0
 
 
 static func _hull(k: MeshKit, s: Ship, f: bool) -> void:

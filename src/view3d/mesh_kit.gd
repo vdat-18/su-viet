@@ -22,6 +22,7 @@ enum { P_BODY, P_TORSO, P_HEAD, P_ARM_L, P_ARM_R, P_LEG_L, P_LEG_R, P_HELD, P_OA
 
 ## What a shape is made of: toon.gdshader paints over it (dabs of leaves, layers and moss, combed straw; grass pale at the tips).
 enum { M_PLAIN, M_LEAF, M_STONE, M_STRAW, M_BLADE }
+const M_HULL := 10   # the planking of a boat, along it, in metres of the model
 
 var tone := Color.WHITE
 var made := M_PLAIN

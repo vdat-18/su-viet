@@ -15,6 +15,7 @@ const IVORY := Color("f3e7c4")
 
 static func build(k: MeshKit, variant := 0) -> void:
 	[_boar, _gaur, _buffalo][variant].call(k)
+	k.soft = 0.0
 	k.part(MeshKit.P_BODY)
 
 

@@ -18,14 +18,15 @@ const ERAS := [[Color("8e1f17"), Color("d9a12b"), Color("e6d2a5"), Color("a4472f
 const CREW := 1.45
 const ST := [[-3.8, 0.8, 1.3, 0.6, 0.45], [-2.6, 1.1, 0.95, 0.8, -0.25], [0.0, 1.25, 0.8, 0.95, -0.45], [2.6, 1.15, 0.95, 0.8, -0.25], [3.7, 0.9, 1.35, 0.7, 0.45]]
 const DARK := Color("3b2416")
+const TAR := Color("57361f")
 
 
 static func build(k: MeshKit, kind := 0) -> void:
 	var variant := kind % 2
 	var era: Array = ERAS[kind / 2]
 	var s := Ship.new(k, ST, 0.35)
-	s.hull(Color("6b4524"))
-	s.strake(DARK, 0.1, 0.5, -3.7, 3.6)
+	s.hull(Color("8a5a32"))
+	s.strake(TAR, 0.1, 0.5, -3.7, 3.6)
 	s.strake(era[6], 0.62, 0.76, -3.5, 3.4)
 	s.ribs([-2.7, -1.4, 0.08, 1.4, 2.7], Color("4a2f1c"))
 	s.planks(-3.5, -0.05, 0.43, Color("8a6238"), Color("a67c4a"))

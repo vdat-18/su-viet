@@ -66,7 +66,9 @@ static func build(k: MeshKit, kind := 0) -> void:
 		if kind < 2:
 			k.place(Soldier.build.bind([0, 4][i]), Vector3(0.0, 0.34, 1.2 + 1.5 * i), CREW, 0, 0.1 * i)
 		else:
+			k.soft = 0.8
 			k.place(Nature.man.bind(era[7]), Vector3(0.0, 0.34, 1.2 + 1.5 * i), CREW, 0, 0.1 * i)
+			k.soft = 0.0
 		for d: float in [-1.0, 1.0]:
 			oar(k, s.gun(0.6 + 1.5 * i, d, 0.04), d, 2.0, 0.1 * i)
 	if kind == 1:

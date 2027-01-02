@@ -8,7 +8,7 @@ const Troop := preload("res://src/view3d/troop_kit.gd")
 const Figure := preload("res://src/view3d/figure_kit.gd")
 const Era := preload("res://src/view3d/era_kit.gd")
 const SIZE := Vector3(1.0, 2.3, 1.2)
-const TRIS := 550      # 0 and 1 stay under 450
+const TRIS := 850      # light and crossbow stay under 650
 const VARIANTS := 3    # 0 sabre, 1 bow, 2 rattan shield
 
 const COAT := Color("2b3a67")
@@ -38,9 +38,9 @@ static func _jacket(k: MeshKit, tone: Color, heavy: bool, edge: bool) -> void:
 	var g := 1.1 if heavy else 1.0
 	if edge:
 		k.tone = PALE
-		k.lathe(PackedVector2Array([Vector2(0.43, 0.8), Vector2(0.405, 0.9)]), 7, Vector3.ZERO, Era.wide(g))
+		Era.turned(k, PackedVector2Array([Vector2(0.43, 0.8), Vector2(0.405, 0.9)]), 7, Vector3.ZERO, Era.wide(g))
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(0.415, 0.87), Vector2(0.385, 1.3), Vector2(0.17, 1.53)]), 7, Vector3.ZERO, Era.wide(g))
+	Era.turned(k, PackedVector2Array([Vector2(0.415, 0.87), Vector2(0.385, 1.3), Vector2(0.17, 1.53)]), 7, Vector3.ZERO, Era.wide(g))
 	var was := k.line
 	k.line = 0.0
 	k.tone = PALE

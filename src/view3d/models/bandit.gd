@@ -50,7 +50,7 @@ static func _man(k: MeshKit, coat: Color, pants: Color, stance: String, girth :=
 static func _vest(k: MeshKit, tone: Color, g: float) -> void:
 	k.part(MeshKit.P_TORSO, Figure.HIP)
 	k.tone = tone
-	k.lathe(PackedVector2Array([Vector2(0.36, 1.0), Vector2(0.39, 1.32), Vector2(0.24, 1.5)]), 7, Vector3.ZERO, Era.wide(g))
+	Era.turned(k, PackedVector2Array([Vector2(0.36, 1.0), Vector2(0.39, 1.32), Vector2(0.24, 1.5)]), 7, Vector3.ZERO, Era.wide(g))
 
 
 static func _patch(k: MeshKit) -> void:
@@ -68,7 +68,7 @@ static func _chief(k: MeshKit) -> void:
 	# hide over his shoulders, its edge ragged; a broad belt; a strap across
 	k.part(MeshKit.P_TORSO, Figure.HIP)
 	k.tone = HIDE
-	k.lathe(PackedVector2Array([Vector2(0.4, 1.02), Vector2(0.42, 1.28), Vector2(0.24, 1.5)]), 7, Vector3.ZERO, Era.wide(1.1))
+	Era.turned(k, PackedVector2Array([Vector2(0.4, 1.02), Vector2(0.42, 1.28), Vector2(0.24, 1.5)]), 7, Vector3.ZERO, Era.wide(1.1))
 	Era.girdle(k, CLOTH, Color("b98a45"), 1.16)
 	k.tone = PATCH
 	k.box(Vector3(0.24, 0.2, 0.06), Vector3(0.2, 0.7, -0.4))
