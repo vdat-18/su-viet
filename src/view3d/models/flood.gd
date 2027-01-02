@@ -78,11 +78,12 @@ static func _forest(k: MeshKit, h: Hazard) -> void:
 	var mud := Color("8c6638")
 	var foam := Color("f0e2bd")
 	h.drift(0.35, 0.0)
-	h.breaker(Vector3(0, -0.5, 1.4), Vector3(16.5, 10.8, 8.0), mud, 7, 7, 6, foam, 0.0, 0.4)
+	h.breaker(Vector3(0, -0.5, 1.4), Vector3(16.5, 10.8, 8.0), mud, 7, 0, 6, foam, 0.0, 0.4)
+	_streaks(k, h, Vector3(0, -0.5, 1.4), Vector3(16.5, 10.8, 8.0), mud)
 	h.drift(0.35, 0.35)
-	h.breaker(Vector3(-3.6, -0.4, -3.0), Vector3(7.4, 4.6, 4.2), mud.lightened(0.13), 4, 3, 0, foam, 0.25)
+	h.breaker(Vector3(-3.6, -0.4, -3.0), Vector3(7.4, 4.6, 4.2), mud.lightened(0.13), 4, 0, 0, foam, 0.25)
 	h.drift(0.35, 0.7)
-	h.breaker(Vector3(4.4, -0.4, -2.6), Vector3(6.4, 3.8, 3.8), mud.lightened(0.13), 4, 3, 0, foam, -0.3)
+	h.breaker(Vector3(4.4, -0.4, -2.6), Vector3(6.4, 3.8, 3.8), mud.lightened(0.13), 4, 0, 0, foam, -0.3)
 	# what it carries: three trunks and a whole tree, roots first
 	h.drift(0.3, 0.15)
 	h.trunk(Vector3(-7.6, 5.6, -0.6), Vector3(-1.4, 7.4, -4.6), 0.75, 0.6, BARK, WOOD, 7)
@@ -96,3 +97,24 @@ static func _forest(k: MeshKit, h: Hazard) -> void:
 		k.tube(PackedVector3Array([Vector3(1.3, 9.1, -3.2), Vector3(1.0, 9.0, -3.4) + a]), 0.3, 0.06, 4)
 	h.blob(Vector3(6.2, 12.3, 1.4), Vector3(2.5, 1.7, 2.2), Color("3f6b35"), 7, 4)
 	h.blob(Vector3(4.4, 12.3, 0.2), Vector3(1.6, 1.2, 1.5), Color("5d8a42"), 6, 3)
+
+
+## Water that runs up the back of the great wave and down its face: thin strokes of a dry brush, long and short, mostly of
+## its own brown; only two are foam. (The even white bars of `breaker` looked like planks from the side.)
+static func _streaks(k: MeshKit, h: Hazard, at: Vector3, size: Vector3, mud: Color) -> void:
+	var n := 7
+	var ribs := []   # the same ribs as breaker()
+	for i in n:
+		var u := 2.0 * i / (n - 1) - 1.0
+		ribs.append([u * size.x * 0.5, size.y * lerpf(0.4, 1.0, sqrt(maxf(0.0, 1.0 - u * u))) * (1.0 if i % 2 == 0 else 0.92), size.z * lerpf(0.6, 1.0, 1.0 - u * u), size.z * 0.34 * u * u])
+	var was := k.xf
+	k.xf = was * Transform3D(Basis(), at)
+	var side := PackedVector2Array(Hazard.CUT)
+	var tones := [mud.lightened(0.26), mud.darkened(0.22), Color("ead7ab"), mud.lightened(0.16), mud.darkened(0.14)]
+	for i in 10:
+		var u := 0.35 + 5.3 * i / 9.0
+		var back: Array = [[0.4, 1.2, 2.2], [1.1, 2.1, 3.1, 3.9], [0.7, 1.6, 2.5]][i % 3]
+		h.run(side, ribs, back, u, [0.34, 0.2, 0.26][i % 3], tones[i % 5])
+		if i % 2 == 0:
+			h.run(side, ribs, [9.0, 8.0, 7.2], clampf(u + 0.25, 0.0, n - 1.001), 0.26, tones[(i + 1) % 5])
+	k.xf = was
