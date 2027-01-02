@@ -28,8 +28,6 @@
   {"m": "field/3", "at": [0.25, 1.075]},
   {"m": "field/3", "at": [0.295, 1.075]},
   {"m": "field/3", "at": [0.34, 1.08], "extra": true},
-  {"m": "tree/4", "at": [0.11, 1.05], "s": 1.1},
-  {"m": "tree/4", "at": [0.222, 1.045], "s": 0.9},
   {"m": "field/3", "at": [0.44, 0.662], "thin": false},
   {"m": "field/3", "at": [0.44, 0.7200000000000001], "thin": false},
   {"m": "field/3", "at": [0.486, 0.662], "thin": false},
@@ -48,7 +46,7 @@
   {"m": "field/3", "at": [0.852, 0.40299999999999997], "thin": false}
  ],
  "view": {"north": 9},
- "border": {"north": ["tree_light/0", "reeds/0", "rock/1", "reeds/0", "tree/0"], "south": ["reeds/0", "reeds/0", "tree/4", "reeds/1"], "every": 90},
+ "border": {"north": ["tree_light/0", "reeds/0", "rock/1", "reeds/0"], "south": ["reeds/0"], "every": 90},
  "shot": {"enemy": "projectile/4"},
  "fall": "leave",
  "light": {"from": 284, "high": 36, "sun": "#fff0c6", "shade": "#7590cc", "clouds": 0.5},

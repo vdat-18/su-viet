@@ -40,7 +40,7 @@
  "view": {"north": 4},
  "shot": {"enemy": "projectile/4"},
  "fall": "leave",
- "border": {"north": ["tree_light/2", "reeds/0", "rock/1", "reeds/0"], "south": ["reeds/0", "tree_light/2", "reeds/1"], "every": 90},
+ "border": {"north": ["tree_light/2", "reeds/0", "rock/1", "reeds/0"], "south": ["reeds/0", "tree_light/2"], "every": 90},
  "fx": {"embers": 0.25, "wind": 0.2},
  "light": {"from": 262, "high": 34, "sun": "#ffdca6", "shade": "#8078b8", "clouds": 0.6},
  "patches": [

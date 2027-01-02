@@ -49,5 +49,5 @@
  ],
  "shot": {"enemy": "projectile/8"},
  "light": {"from": 264, "high": 35, "sun": "#ffe4a6", "shade": "#8c88c2", "clouds": 0.45},
- "border": {"north": ["tree/1", "tree_light/1", "tree/4", "tree/0"], "south": ["reeds/1", "tree/4", "reeds/1"]}
+ "border": {"north": ["tree_light/1", "tree_light/0", "tree/0"], "south": ["reeds/1"]}
 }
